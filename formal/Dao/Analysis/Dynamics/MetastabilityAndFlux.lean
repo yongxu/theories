@@ -1,5 +1,4 @@
 import Dao.Core.Meta
-import Dao.Analysis.Probability.Divergences
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Fintype.BigOperators
@@ -36,7 +35,6 @@ namespace Dao.Analysis.Dynamics.MetastabilityAndFlux
 
 open scoped BigOperators
 open Classical
-open Dao.Analysis.Probability.Divergences
 
 /-! ## 6. Discrete Metastable Escape Lower Bound (Zero Itô Axioms) -/
 

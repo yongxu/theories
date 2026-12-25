@@ -1,7 +1,5 @@
 import Dao.Core.Meta
-import Dao.Analysis.Decision.SequentialDetection
 import Dao.Analysis.Probability.Divergences
-import Dao.Analysis.Quotients.QuantitativeLift
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic
@@ -11,8 +9,7 @@ import Mathlib.Tactic
 
 Rank-1 Mathlib stochastic substrate (`0 sorryAx`, standard axioms `[propext, Classical.choice,
 Quot.sound]` only, domain-free) formalizing the exact-rational finite stochastic slice (`F5`) and
-its soundness homomorphism into `Probability.Divergences`, `Decision.SequentialDetection` and
-`Quotients.QuantitativeLift`:
+its soundness homomorphism into `Probability.Divergences`:
 
 1. **Strict Separation of Convex Mixing and Independent Tensor Products (`convexMixDist`,
    `marginalFst`, `marginalSnd`, `IsIndependentProduct`, `corrCoinJointDist`,
@@ -24,16 +21,13 @@ its soundness homomorphism into `Probability.Divergences`, `Decision.SequentialD
    tensor kernels preserve independent product laws.
 2. **Exact-Rational `F5` Homomorphism Soundness & Classical Bayesian Recovery (`RatFinDist`,
    `RatFinKernel`, `ratToRealDist`, `ratPushMapSound`, `ratPushKernelSound`, `ratProdDistSound`,
-   `ratTvDistSound`, `ratIndependentCheckIff`, `ratEpsQuotientCheckSound`,
-   `ratSupermartingaleCheckSound`, `ratSupermartingaleVilleBound`, `ratBayesRecover`,
+   `ratTvDistSound`, `ratIndependentCheckIff`, `ratBayesRecover`,
    `ratBayesRecoverSound`):**
    Establishes zero-floating-point rational finite distributions and Markov kernels, proves exact
    commutation with real pushforwards, kernel composition, product laws, and total variation,
-   bridges decidable `Bool` checkers for independence, `ε`-approximate quotients, and finite-state
-   supermartingales into `QuantitativeLift.epsQuotientTStepTvBound` and
-   `SequentialDetection.anytimeVilleInequality`, and formalizes exact rational Bayesian inversion
-   (`ratBayesRecover`, the commutative diagonal specialization of Petz recovery) together with
-   exact prior reconstruction and total-variation contraction.
+   bridges the decidable `Bool` checker for independence, and formalizes exact rational Bayesian
+   inversion (`ratBayesRecover`, the commutative diagonal specialization of Petz recovery) together
+   with exact prior reconstruction and total-variation contraction.
 
 Boundary note: classical Bayesian inversion `ratBayesRecover` and classical total-variation /
 Pinsker–KL recovery inequalities belong strictly to the commutative diagonal layer. On the
@@ -46,8 +40,6 @@ namespace Dao.Analysis.Probability.RationalStochastic
 
 open scoped BigOperators
 open Dao.Analysis.Probability.Divergences
-open Dao.Analysis.Decision.SequentialDetection
-open Dao.Analysis.Quotients.QuantitativeLift
 
 /-! ## 1. Convex Mixing and Strict Separation of Independent Product vs. Correlated Coupling -/
 
@@ -436,101 +428,6 @@ theorem ratCorrCoinWitness :
     have hHalf : ((1 / 2 : ℚ) : ℝ) = (1 / 2 : ℝ) := by norm_num
     rw [hHalf]
     exact corrJointTvToProductEqHalf
-
-/-- Computable `F5` checker for rational `ε`-approximate stochastic quotients. -/
-def checkRatEpsQuotient {S Q Act : Type*} [Fintype S] [Fintype Q] [Fintype Act] [DecidableEq Q]
-    (q : S → Q) (K : S → Act → RatFinDist S) (KBar : Q → Act → RatFinDist Q) (ε : ℚ) : Bool :=
-  decide (∀ s : S, ∀ a : Act, ratTvDist (ratPushMap q (K s a)) (KBar (q s) a) ≤ ε)
-
-/-- **`F5` `ε`-Quotient Checker Soundness (`ratEpsQuotientCheckSound`, P3 construction):**
-when `checkRatEpsQuotient` returns `true`, the embedded real kernels satisfy
-`QuantitativeLift.IsEpsApproxQuotient` and therefore obey the `T`-step rollout TV bound `T * ε`. -/
-@[pillar P3 construction]
-theorem ratEpsQuotientCheckSound {S Q Act : Type*} [Fintype S] [Fintype Q] [Fintype Act]
-    [DecidableEq Q]
-    (q : S → Q) (K : S → Act → RatFinDist S) (KBar : Q → Act → RatFinDist Q) (ε : ℚ)
-    (hOk : checkRatEpsQuotient q K KBar ε = true) :
-    IsEpsApproxQuotient q (fun s a => ratToRealDist (K s a))
-      (fun z a => ratToRealDist (KBar z a)) (ε : ℝ) ∧
-    ∀ (a : Act) (p₀ : RatFinDist S) (T : ℕ),
-      tvDist (pushMap q (iterKernel (fun s => ratToRealDist (K s a)) T (ratToRealDist p₀)))
-        (iterKernel (fun z => ratToRealDist (KBar z a)) T (pushMap q (ratToRealDist p₀))) ≤
-        (T : ℝ) * (ε : ℝ) := by
-  unfold checkRatEpsQuotient at hOk
-  have hRat : ∀ s a, ratTvDist (ratPushMap q (K s a)) (KBar (q s) a) ≤ ε :=
-    decide_eq_true_iff.mp hOk
-  have hEps : IsEpsApproxQuotient q (fun s a => ratToRealDist (K s a))
-      (fun z a => ratToRealDist (KBar z a)) (ε : ℝ) := by
-    intro s a
-    rw [← ratPushMapSound q (K s a), ← ratTvDistSound]
-    exact Rat.cast_le.mpr (hRat s a)
-  exact ⟨hEps, fun a p₀ T => epsQuotientTStepTvBound q _ _ hEps a (ratToRealDist p₀) T⟩
-
-/-- Computable `F5` checker for a nonnegative finite-state rational Markov supermartingale. -/
-def checkRatSupermartingale {S : Type*} [Fintype S]
-    (K : RatFinKernel S S) (V : S → ℚ) : Bool :=
-  decide ((∀ s : S, 0 ≤ V s) ∧ (∀ s : S, ∑ s' : S, (K s).w s' * V s' ≤ V s))
-
-/-- Lift a finite-state Markov kernel `K` from initial state `s₀` to a history-indexed kernel. -/
-noncomputable def markovHistoryKernel {S : Type*} [Fintype S]
-    (K : FinKernel S S) (s₀ : S) : List S → FinDist S
-  | [] => K s₀
-  | s :: _ => K s
-
-/-- Lift a state potential `V` from initial state `s₀` to a history-indexed adapted process. -/
-def markovHistoryProcess {S : Type*} (V : S → ℝ) (s₀ : S) : List S → ℝ
-  | [] => V s₀
-  | s :: _ => V s
-
-/-- **`F5` Supermartingale Checker Soundness (`ratSupermartingaleCheckSound`, P2 construction):**
-when `checkRatSupermartingale K V` returns `true`, `V` casts to a real nonnegative Markov
-supermartingale and induces a `SequentialDetection.IsNonnegSupermartingale` from every `s₀`. -/
-@[pillar P2 construction]
-theorem ratSupermartingaleCheckSound {S : Type*} [Fintype S]
-    (K : RatFinKernel S S) (V : S → ℚ)
-    (hOk : checkRatSupermartingale K V = true) :
-    (∀ s : S, 0 ≤ (V s : ℝ)) ∧
-    (∀ s : S, ∑ s' : S, (ratToRealKernel K s).w s' * (V s' : ℝ) ≤ (V s : ℝ)) ∧
-    (∀ s₀ : S,
-      IsNonnegSupermartingale
-        (markovHistoryKernel (ratToRealKernel K) s₀)
-        (markovHistoryProcess (fun s => (V s : ℝ)) s₀)) := by
-  unfold checkRatSupermartingale at hOk
-  obtain ⟨hNonneg, hStep⟩ := decide_eq_true_iff.mp hOk
-  have hNonnegR : ∀ s : S, 0 ≤ (V s : ℝ) := fun s => Rat.cast_nonneg.mpr (hNonneg s)
-  have hStepR : ∀ s : S, ∑ s' : S, (ratToRealKernel K s).w s' * (V s' : ℝ) ≤ (V s : ℝ) := by
-    intro s
-    have hEq : ∑ s' : S, (ratToRealKernel K s).w s' * (V s' : ℝ) =
-        ((∑ s' : S, (K s).w s' * V s' : ℚ) : ℝ) := by
-      rw [ratCastSum]
-      refine Finset.sum_congr rfl fun s' _ => ?_
-      dsimp only [ratToRealKernel, ratToRealDist]
-      exact (Rat.cast_mul ((K s).w s') (V s')).symm
-    rw [hEq]
-    exact Rat.cast_le.mpr (hStep s)
-  refine ⟨hNonnegR, hStepR, fun s₀ => ⟨?_, ?_⟩⟩
-  · intro h
-    cases h with
-    | nil => exact hNonnegR s₀
-    | cons s _ => exact hNonnegR s
-  · intro h
-    cases h with
-    | nil => exact hStepR s₀
-    | cons s _ => exact hStepR s
-
-/-- Anytime-valid Ville crossing bound induced directly by `checkRatSupermartingale`. -/
-theorem ratSupermartingaleVilleBound {S : Type*} [Fintype S]
-    (K : RatFinKernel S S) (V : S → ℚ)
-    (hOk : checkRatSupermartingale K V = true)
-    (s₀ : S) (hInit : V s₀ ≤ 1) {α : ℝ} (hα : 0 < α) (T : ℕ) :
-    treeProb (markovHistoryKernel (ratToRealKernel K) s₀)
-      (crossed (markovHistoryProcess (fun s => (V s : ℝ)) s₀) (1 / α)) [] T ≤ α := by
-  have hSm := (ratSupermartingaleCheckSound K V hOk).2.2 s₀
-  have hInitR : markovHistoryProcess (fun s => (V s : ℝ)) s₀ [] ≤ 1 := by
-    change (V s₀ : ℝ) ≤ (1 : ℝ)
-    rw [← Rat.cast_one]
-    exact Rat.cast_le.mpr hInit
-  exact anytimeVilleInequality _ _ hα hSm hInitR T
 
 /-- **Exact Rational Bayesian Recovery (`ratBayesRecover`):**
 computable classical Bayesian inversion (commutative diagonal Petz recovery kernel)

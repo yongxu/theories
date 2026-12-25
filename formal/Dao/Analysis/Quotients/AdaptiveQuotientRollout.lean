@@ -30,7 +30,7 @@ history-dependent adaptive macro policies (`0 sorryAx`, standard Mathlib axioms 
    policy `Prod.snd` produces `TV = 1/2` on the uniform fiber mix against every macro policy
    `Bool → Bool` and `TV = 1` on a fiber point mass (even though `1 * 0 = 0`).
 5. **Computable `F5` Rational Bridge (`ratEpsQuotientAdaptiveCheckSound`):**
-   Bridges `checkRatEpsQuotient q K KBar ε = true` from `RationalStochastic` into all
+   Bridges `checkRatEpsQuotient q K KBar ε = true` into all
    open-loop, Markov feedback, and history-dependent adaptive rollout bounds.
 -/
 
@@ -528,6 +528,35 @@ theorem microAdaptivePolicyBreaksMacroBound :
     cases piMacro false <;> norm_num [tvDist, diracDist, Fintype.sum_bool]
 
 /-! ## 5. Computable `F5` Rational Bridge -/
+
+/-- Computable `F5` checker for rational `ε`-approximate stochastic quotients. -/
+def checkRatEpsQuotient {S Q Act : Type*} [Fintype S] [Fintype Q] [Fintype Act] [DecidableEq Q]
+    (q : S → Q) (K : S → Act → RatFinDist S) (KBar : Q → Act → RatFinDist Q) (ε : ℚ) : Bool :=
+  decide (∀ s : S, ∀ a : Act, ratTvDist (ratPushMap q (K s a)) (KBar (q s) a) ≤ ε)
+
+/-- **`F5` `ε`-Quotient Checker Soundness (`ratEpsQuotientCheckSound`, P3 construction):**
+when `checkRatEpsQuotient` returns `true`, the embedded real kernels satisfy
+`QuantitativeLift.IsEpsApproxQuotient` and therefore obey the `T`-step rollout TV bound `T * ε`. -/
+@[pillar P3 construction]
+theorem ratEpsQuotientCheckSound {S Q Act : Type*} [Fintype S] [Fintype Q] [Fintype Act]
+    [DecidableEq Q]
+    (q : S → Q) (K : S → Act → RatFinDist S) (KBar : Q → Act → RatFinDist Q) (ε : ℚ)
+    (hOk : checkRatEpsQuotient q K KBar ε = true) :
+    IsEpsApproxQuotient q (fun s a => ratToRealDist (K s a))
+      (fun z a => ratToRealDist (KBar z a)) (ε : ℝ) ∧
+    ∀ (a : Act) (p₀ : RatFinDist S) (T : ℕ),
+      tvDist (pushMap q (iterKernel (fun s => ratToRealDist (K s a)) T (ratToRealDist p₀)))
+        (iterKernel (fun z => ratToRealDist (KBar z a)) T (pushMap q (ratToRealDist p₀))) ≤
+        (T : ℝ) * (ε : ℝ) := by
+  unfold checkRatEpsQuotient at hOk
+  have hRat : ∀ s a, ratTvDist (ratPushMap q (K s a)) (KBar (q s) a) ≤ ε :=
+    decide_eq_true_iff.mp hOk
+  have hEps : IsEpsApproxQuotient q (fun s a => ratToRealDist (K s a))
+      (fun z a => ratToRealDist (KBar z a)) (ε : ℝ) := by
+    intro s a
+    rw [← ratPushMapSound q (K s a), ← ratTvDistSound]
+    exact Rat.cast_le.mpr (hRat s a)
+  exact ⟨hEps, fun a p₀ T => epsQuotientTStepTvBound q _ _ hEps a (ratToRealDist p₀) T⟩
 
 /-- **`F5` Adaptive Quotient Checker Soundness (`ratEpsQuotientAdaptiveCheckSound`):**
 whenever the computable rational checker `checkRatEpsQuotient q K KBar eps` returns `true`, the

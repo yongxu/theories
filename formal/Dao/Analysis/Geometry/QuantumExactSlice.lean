@@ -1,8 +1,6 @@
 import Dao.Core.Kernel.Observation
 import Dao.Core.Meta
 import Dao.Analysis.Geometry.BaseNorm
-import Dao.Analysis.Probability.Divergences
-import Dao.Analysis.Probability.RationalStochastic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.NumberTheory.Real.Irrational
@@ -44,8 +42,6 @@ namespace Dao.Analysis.Geometry.QuantumExactSlice
 
 open scoped BigOperators
 open Dao.Analysis.Geometry.BaseNorm
-open Dao.Analysis.Probability.Divergences
-open Dao.Analysis.Probability.RationalStochastic
 
 /-! ## 1. Exact Field `QRoot2I` (`ℚ(√2, i)`) & Exact Matrices `QMat n` -/
 
