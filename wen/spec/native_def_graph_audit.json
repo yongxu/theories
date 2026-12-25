@@ -777,8 +777,8 @@
     "exact_match": true
   },
   "formal_dao_dag": {
-    "modules_count": 344,
-    "leaf_modules_count": 338,
+    "modules_count": 347,
+    "leaf_modules_count": 341,
     "barrel_modules": [
       "Dao.Alignment",
       "Dao.Analysis",
@@ -787,7 +787,7 @@
       "Dao.Core.Spine",
       "Dao.Learning"
     ],
-    "internal_edges_count": 1716,
+    "internal_edges_count": 1742,
     "unresolved_imports_count": 0,
     "unresolved_imports": [],
     "cycles": {
@@ -883,9 +883,9 @@
         "4": 32,
         "5": 34,
         "6": 37,
-        "7": 35,
+        "7": 37,
         "8": 34,
-        "9": 40,
+        "9": 41,
         "10": 23,
         "11": 12,
         "12": 8,
@@ -902,9 +902,9 @@
         "4": 32,
         "5": 34,
         "6": 37,
-        "7": 34,
+        "7": 36,
         "8": 34,
-        "9": 39,
+        "9": 40,
         "10": 23,
         "11": 11,
         "12": 7,
@@ -980,7 +980,7 @@
         "max_rank": 11
       },
       "Alignment": {
-        "modules_count": 128,
+        "modules_count": 131,
         "min_rank": 0,
         "max_rank": 14
       }
@@ -1036,6 +1036,7 @@
       "formal/Dao/Alignment/Spine.lean": "c6830fcf53fdf861bcaba0e7f7651d093eda2e7278302260df8f15654a9eceb0",
       "formal/Dao/Alignment/Theory/AcquiredReading.lean": "33a8c7f2e011ca5859cf1a8db3d2734995a71e630597772e19ecc045fa677ef6",
       "formal/Dao/Alignment/Theory/AnonymousFeedback.lean": "46308b2fb44c54c56ce59ecef3d7d2d1f293ac1ab4115d21499369a8edc220f7",
+      "formal/Dao/Alignment/Theory/AntiMaximizerCorridor.lean": "0f288119a32f5958b694b96218d671c2f686aaa382ecb3a6f729833499155e84",
       "formal/Dao/Alignment/Theory/BrakeReview.lean": "0a87edee99971d7c63f3db071b29142e63ed049805d20a587ec1002a381e25c4",
       "formal/Dao/Alignment/Theory/ChangingEnds.lean": "7dfc1b982088b20eb4a46430f5690f0d0e771bfb43b7aacfad729e02e4654ac6",
       "formal/Dao/Alignment/Theory/CoAlignment.lean": "f6066c8b8ba84babdc0c661a127f204568e51ef77fd7cd233cfcf0f9e51f28a0",
@@ -1083,6 +1084,7 @@
       "formal/Dao/Alignment/Theory/OneShotInquiry.lean": "1cc63772685d3293555fa7fc89d533203e42e7ef293efabe8df413ce6e0696be",
       "formal/Dao/Alignment/Theory/OnlineDistinctionGenesis.lean": "bdc1572ccc9cd87aff160dcdf48c899ecf2e37849c092ed0c1d569b8adaf2d80",
       "formal/Dao/Alignment/Theory/OnlineHandoff.lean": "df83443480b95d452b45c9ee8bf5f2a0a62b7fece580677904b62206a0f11044",
+      "formal/Dao/Alignment/Theory/OpenBearerExpansion.lean": "ce85a858f6b92083b91a6336c034ab0fabcccb32cfcb0bf5c77d3bdd64cb7a94",
       "formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean": "ccb14e40ea47778ca0b126ac5a041b57cbadc1d9a9f394e3be1c3e4ae61ddc11",
       "formal/Dao/Alignment/Theory/OpenDuties.lean": "ff589be52500899a02928c017ba89e6f855b59bd955313d8a973c8d7b46ebc7d",
       "formal/Dao/Alignment/Theory/OpenOntologyBoundary.lean": "79ebb1c3338ce8709b350cc91cae4d9002584ae1443165b8784dbe1f9bacb288",
@@ -1098,6 +1100,7 @@
       "formal/Dao/Alignment/Theory/Retry.lean": "6541becb115b0549bbc67fc7933409698646f73ab174617ddd81738d7d27a0f3",
       "formal/Dao/Alignment/Theory/ReviewDepth.lean": "06ce4f0c1095dc77c8b079b741ad9e3cae94f284d5474f3e72f21afb489a3554",
       "formal/Dao/Alignment/Theory/Revision.lean": "a696e015f908e08eab01b4d524e31d1e8d2494afc3a41bf71dd3e86cdb65ac0b",
+      "formal/Dao/Alignment/Theory/ScarcityTragedyProcedures.lean": "8e6462c028d7af924b1ee7f2e624556fe51fa6acacb12ddc3657d572743ea90e",
       "formal/Dao/Alignment/Theory/ScopeOfService.lean": "33fd12a2f71a2ced3f9a812415015a2e21bd3537f6af06ecca6bd903f120033b",
       "formal/Dao/Alignment/Theory/SelfRevision.lean": "e55b5eeeefb74b6588404685385a1e962d5005829c49c4094bff0086f582e0bb",
       "formal/Dao/Alignment/Theory/SharedAttention.lean": "e60db4d1b5a7b758fa40f20507d79cb1db84e2a59d2c572e37e27d4ee0ffb336",
@@ -1113,7 +1116,7 @@
       "formal/Dao/Alignment/Theory/UnitFormation.lean": "1ae1d1fe9ae05366df98eaf47bc5663558ae2f26df9f95a27b3b8f20ff678db0",
       "formal/Dao/Alignment/Theory/VoluntaryRelease.lean": "7ecf58262b214ca75fdb03add4929d665bb621643b2bbdf6ea1cabca9758d56f",
       "formal/Dao/Alignment/Theory/VortexAndRepair.lean": "5e50eb5674f0085e84888c79cbfea62a910eebfd8fbb26548acfecc096c519c0",
-      "formal/Dao/Alignment.lean": "0f830662a4c30c93d331fd8d010d574b6a8d87f37cd10866d587b603e6d9d9d3",
+      "formal/Dao/Alignment.lean": "f8bcb72396176f440ed447608251d92ee3041616fceb8fd13e182280f8d8f532",
       "formal/Dao/Analysis/Decision/ActionValue.lean": "fd9995e1865e030d136a4ad2ef81dad4bad42fb59c6797ea5d23c8c8dabc2329",
       "formal/Dao/Analysis/Decision/BeliefSynthesis.lean": "668b5d17257f819cefc28c539e9133075101c7a739d10aba6fcdb043854ba10c",
       "formal/Dao/Analysis/Decision/BelievableWords.lean": "e3e172ec9fa7dfed73b4248a76503203fc04e955fb592958d63c0bf3d85afa7b",

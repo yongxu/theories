@@ -81,6 +81,9 @@ import Dao.Alignment.Theory.MetaRevision
 import Dao.Alignment.Theory.EndogenousSplittingBoundary
 import Dao.Alignment.Theory.DynamicAntiCapture
 import Dao.Alignment.Theory.HandoffMetaBridge
+import Dao.Alignment.Theory.OpenBearerExpansion
+import Dao.Alignment.Theory.ScarcityTragedyProcedures
+import Dao.Alignment.Theory.AntiMaximizerCorridor
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState

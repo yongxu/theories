@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `352`
-- Axiom tiers: `235` strict `#[]`, `0` legacy `.injEq` exempt, `96` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `93` `spine`, `239` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `355`
+- Axiom tiers: `238` strict `#[]`, `0` legacy `.injEq` exempt, `96` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `93` `spine`, `242` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `99` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -450,6 +450,7 @@ that the header does not name one yet.
 |---|---|---|---|---|---|---|
 | [`Dao.Alignment.Theory.AcquiredReading`](Dao/Alignment/Theory/AcquiredReading.lean) | Acquiring a reading from one's own experiments | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.AnonymousFeedback`](Dao/Alignment/Theory/AnonymousFeedback.lean) | Which tray failed when several reports are outstanding? | — | 0-ax strict `#[]` | — | extension | `narrowed` |
+| [`Dao.Alignment.Theory.AntiMaximizerCorridor`](Dao/Alignment/Theory/AntiMaximizerCorridor.lean) | Multi-Agent Anti-Maximizer Corridor | `unguardedMaximizerBreachesFloorIff`, `mixedPopulationCollapseExact`, `nonSovereignContainmentPreservesFloor`, `squeezeRegimeDichotomy`, `splittingWithoutLagReductionInvariance`, `discreteCoexistenceCorridorIff`, `deterrenceVsObsFreedomIff`, `scaleOrLatencyCollapsesDeterrenceCorridor` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.BrakeReview`](Dao/Alignment/Theory/BrakeReview.lean) | Constitutional Brake Formal Scope Boundaries | — | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.ChangingEnds`](Dao/Alignment/Theory/ChangingEnds.lean) | How often must an explanation of successive choices change? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.CoAlignment`](Dao/Alignment/Theory/CoAlignment.lean) | Shared definitions and small models for co-alignment | — | 0-ax strict `#[]` | — | spine | `nanoda-v1`, `nanoda-v3` |
@@ -497,6 +498,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.OneShotInquiry`](Dao/Alignment/Theory/OneShotInquiry.lean) | Can every proper subfamily be easy while the whole family is impossible? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OnlineDistinctionGenesis`](Dao/Alignment/Theory/OnlineDistinctionGenesis.lean) | Limits before probing, and finding the active port with given probes | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | — | — | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.OpenBearerExpansion`](Dao/Alignment/Theory/OpenBearerExpansion.lean) | Dynamic Open Bearer Expansion, Slack Viability & Admission Gates | `slackAdmitsAnyBoundedNewcomer` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | Model-External Blindspots & Interactive Boundary Learning Under Survivable Cost & Verifiable Restoration | — | 0-ax strict `#[]` | 7× `extension_zero_axiom` | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenDuties`](Dao/Alignment/Theory/OpenDuties.lean) | An open task can outlive its name | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OpenOntologyBoundary`](Dao/Alignment/Theory/OpenOntologyBoundary.lean) | Fixed menus, merged readings, and conditions on a claimed new distinction | — | 0-ax strict `#[]` | — | extension | — |
@@ -512,6 +514,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.Retry`](Dao/Alignment/Theory/Retry.lean) | How many chances before a request can be served without knowing the code? | `deadlineIff` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ReviewDepth`](Dao/Alignment/Theory/ReviewDepth.lean) | How many consecutive reviews suffice? | `gfpIffRounds` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Revision`](Dao/Alignment/Theory/Revision.lean) | A correction that can itself be corrected | — | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.ScarcityTragedyProcedures`](Dao/Alignment/Theory/ScarcityTragedyProcedures.lean) | Scarcity Tragedy Procedures: Rotation, Deficit Ledgers, Consent Gates, and Hard Floors | `twoTierRotationViableIff`, `greedyLocksOutForeverAndBeatsOutput`, `priorityRepaymentRestoresAgency`, `outcomeObserverBlindToConsent`, `hardScarcityThresholdIff`, `scarcityTragedyIsOughtBoundary` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ScopeOfService`](Dao/Alignment/Theory/ScopeOfService.lean) | What changed when a later arrival began to count? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.SelfRevision`](Dao/Alignment/Theory/SelfRevision.lean) | Which changes of a binary response rule are compelled by the trials? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.SharedAttention`](Dao/Alignment/Theory/SharedAttention.lean) | One schedule for several concerns | — | 0-ax strict `#[]` | — | extension | — |
