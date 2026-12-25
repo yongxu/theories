@@ -390,6 +390,10 @@ impl JsonWriter {
         self.push_str(&s.name);
         self.push_key(&mut first, "source");
         self.push_opt_str(s.source.as_deref());
+        if let Some(orig) = &s.origin_chapter {
+            self.push_key(&mut first, "origin_chapter");
+            self.push_str(orig);
+        }
         self.push_key(&mut first, "says");
         self.push_str(&s.says);
         self.push_key(&mut first, "premise");
@@ -478,6 +482,10 @@ impl JsonWriter {
         self.push_implicits(&ch.implicits_after);
         self.push_key(&mut first, "imported_chapters");
         self.push_str_slice(&ch.imported_chapters);
+        if let Some(from) = &ch.carried_from {
+            self.push_key(&mut first, "carried_from");
+            self.push_str(from);
+        }
         if !ch.stated.is_empty() {
             self.push_key(&mut first, "stated");
             self.push_raw("[");
@@ -533,6 +541,10 @@ impl GeneralBundle {
             if !ch.imported_chapters.is_empty() {
                 h.update(b"IMPORTS_V1");
                 hash_imports(&mut h, &ch.imported_chapters);
+            }
+            if let Some(from) = &ch.carried_from {
+                h.update(b"CARRIED_FROM_V1");
+                hash_str(&mut h, from);
             }
         }
         h.finalize()

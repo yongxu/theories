@@ -20,6 +20,7 @@ use crate::classical::general::bundle::{CarryNote, StatedThing};
 use crate::classical::general::notation::{
     each_part, own_binders, BinderOrigin, EqStep, Fixity, GenArm, MixfixTemplate, OpNotation,
 };
+use crate::classical::general::precedence::{Assoc, PrecEdge};
 use crate::classical::general::printer::{render_decl_statement, render_term_readable_with_implicits, Plain};
 
 
@@ -44,6 +45,8 @@ type Names = BTreeSet<String>;
 struct Stated {
     name: String,
     source: Option<String>,
+    /// Earlier chapter id from which this `设` was carried over (`承设`), if any.
+    origin_chapter: Option<String>,
     /// Its type, written out; its words are [`GenTerm::Word`]s, whatever is bound around it.
     ty: GenTerm,
     /// The type as it was lowered, with what `needs` names, in their order, around it.
@@ -65,6 +68,7 @@ struct Stated {
 #[derive(Clone)]
 struct Carrier {
     name: String,
+    reach: Reach,
     takes: Vec<String>,
     /// Premises that it takes and never comes to need.
     idle: Names,
@@ -122,6 +126,28 @@ pub(super) struct Carry {
     /// What the chapters before had stated, and the signs that ended with it. The text knows
     /// these names, though they stand for nothing any more.
     ended: Names,
+    /// Earlier chapter id carried over into the active chapter via `承设`, if any.
+    carried_from: Option<String>,
+    /// Effective zero-arg, zero-posited `例曰` witnesses inherited from carried chapter(s):
+    /// `(stated_len_at_example, "CH_ID.name")`.
+    inherited_fits: Vec<(usize, String)>,
+}
+
+/// Read-only snapshot of a sealed chapter's `设`/`改` context, stored for explicit
+/// cross-chapter carry-over (`续篇 ... 承设`).
+#[derive(Clone)]
+pub(in crate::classical::general::elab_bridge) struct SavedCarry {
+    stated: Vec<Stated>,
+    words: BTreeMap<String, Carrier>,
+    settled: Names,
+    op_notations: Vec<OpNotation>,
+    mixfix_templates: Vec<MixfixTemplate>,
+    prec_edges: Vec<PrecEdge>,
+    prec_assoc: Vec<(String, Assoc)>,
+    fits: Vec<(usize, String)>,
+    /// If non-empty, why this chapter's carry context cannot be exported across chapters
+    /// (e.g. a `Stated::term` or carry-dependent notation referenced a `Reach::In` item).
+    unexportable_reason: Option<String>,
 }
 
 /// A note on one statement, until the chapter is sealed.

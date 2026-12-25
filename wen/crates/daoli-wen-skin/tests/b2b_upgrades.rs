@@ -6,7 +6,7 @@
 //! 4. Ergonomic equational rewrite & congruence sugar (`同传`/`同映` variadic, `于 <ctx>`, `换 [...]`).
 
 use daoli_wen_skin::classical::general::bundle::compare_bundles;
-use daoli_wen_skin::classical::general::{compile_document, GeneralSession};
+use daoli_wen_skin::classical::general::{compile_document, render_carried, GeneralSession};
 
 // ===========================================================================
 // Upgrade 1: User-defined `句曰` Binder Slots (`〔定 x〕` / `〔定 x : T〕`)
@@ -238,4 +238,230 @@ fn binder_slots_negative_controls_zero_drop_scope_a1_and_carry() {
     assert_eq!(sess.chapters().len(), 1);
     assert_eq!(sess.chapters()[0].face, f1);
     assert_eq!(sess.chapters()[0].root, r1);
+}
+
+// ===========================================================================
+// Upgrade 2: Explicit Cross-Chapter `设` / `改` / `例曰` Carry-Over (`承设`)
+// ===========================================================================
+
+#[test]
+fn cross_chapter_carry_over_chained_separate_compiles_and_expand_provenance() {
+    let ch1 = r#"
+篇 POND-1 「池塘上」 「Pond1」。
+引 通用记法。
+设 鱼 「原文」 : Type 0。
+设 在 「添」 : 数 → 鱼 → 理境。
+设 今 「原文」 : 数。
+定义 有鱼|has_fish : 理境 := ∃ (x : 鱼), 在 今 x。
+记法 前缀 明年 〔P〕 := 改 今 为 数继 今; 〔P〕。
+记法 前缀 今年 〔P〕 := 改 今 为 今; 〔P〕。
+设 今有 「原文」 : 有鱼。
+例曰 初始可合|base_fits : 有鱼
+  证 := 成(数, λ (_ : 数) (_ : 数) => 真, 数零, 成(数零, 真立), 成(数零, 真立))。
+律曰 首篇有鱼|ch1_has : 有鱼 证 := 今有。
+"#;
+    let ch2 = r#"
+续篇 POND-2 「池塘中」 「Pond2」 承设。
+// Uses CH1's carried definition `有鱼`, notation `明年`, and stated premise `今有`
+律曰 承前有鱼|ch2_has : 有鱼 证 := 首篇有鱼。
+// Adds a new premise on top of carried `设`
+设 年年相继 「新添」 : ∀ (年 : 数), 改 今 为 年; (有鱼 → 明年 有鱼)。
+律曰 来岁犹有|ch2_next : 明年 有鱼 证 := 年年相继 今 今有。
+"#;
+    let ch3 = r#"
+续篇 POND-3 「池塘下」 「Pond3」 承设。
+// Chained carry-over from CH1 -> CH2 -> CH3
+律曰 后岁犹有|ch3_after_next : 改 今 为 数继 (数继 今); 有鱼
+  证 := 年年相继 (数继 今) 来岁犹有。
+例曰 三篇同合|all_fits : 明年 有鱼
+  证 := 成(数, λ (_ : 数) (_ : 数) => 真, 数零, 成(数零, 真立), λ (_ : 数) (h : ∃ (x : 数), 真) => h, 成(数零, 真立))。
+"#;
+    let ch4_plain = r#"
+续篇 POND-4 「池塘结」 「Pond4」。
+// Ordinary `续篇` without `承设` terminates carry-over cleanly
+律曰 显式复用|explicit_after_end (鱼 : Type 0) (在 : 数 → 鱼 → 理境) (今 : 数)
+  (今有 : 有鱼 鱼 在 今) : 有鱼 鱼 在 今
+  证 := 首篇有鱼 鱼 在 今 今有。
+"#;
+
+    // Compile across separate `sess.compile` calls (proving multi-turn session continuity)
+    let mut sess = GeneralSession::with_bootstrap().unwrap();
+    let b1 = sess.compile(ch1).expect("CH1 must compile");
+    let f1 = b1.chapters[0].face;
+    let r1 = b1.chapters[0].root;
+    let ch1_shown_before = b1.chapters[0].carried.last().unwrap().shown_by.clone();
+
+    let b2 = sess.compile(ch2).expect("CH2 with 承设 must compile");
+    let b3 = sess.compile(ch3).expect("CH3 with chained 承设 must compile");
+    let b4 = sess.compile(ch4_plain).expect("CH4 plain 续篇 must compile");
+
+    assert_eq!(b4.chapters.len(), 4);
+    for ch in &b4.chapters {
+        assert_eq!(ch.wall_bits, 0, "chapter {} must stay pure Li", ch.id);
+        assert!(ch.dual_edition_verified, "chapter {} must pass dual-edition", ch.id);
+    }
+
+    // Non-retroactivity: CH1 FaceId/RootId/shown_by unchanged after CH2..CH4
+    assert_eq!(b4.chapters[0].face, f1);
+    assert_eq!(b4.chapters[0].root, r1);
+    assert_eq!(b4.chapters[0].carried.last().unwrap().shown_by, ch1_shown_before);
+    assert_eq!(b4.chapters[0].carried_from, None);
+    assert_eq!(b4.chapters[1].carried_from.as_deref(), Some("POND-1"));
+    assert_eq!(b4.chapters[2].carried_from.as_deref(), Some("POND-2"));
+    assert_eq!(b4.chapters[3].carried_from, None);
+
+    // Cross-chapter `shown_by` soundness:
+    // - `承前有鱼` in CH2 depends ONLY on CH1's premises -> validly witnessed by `POND-1.初始可合`
+    // - `来岁犹有` in CH2 depends on CH2's new `设 年年相继` -> MUST NOT cite `POND-1.初始可合`!
+    let ch2_notes = &b2.chapters[1].carried;
+    let ch2_has_note = ch2_notes.iter().find(|n| n.name == "承前有鱼").unwrap();
+    let ch2_next_note = ch2_notes.iter().find(|n| n.name == "来岁犹有").unwrap();
+    assert_eq!(ch2_has_note.shown_by.as_deref(), Some("POND-1.初始可合"));
+    assert_eq!(ch2_next_note.shown_by, None, "must not cite CH1 example for CH2 new premise");
+
+    // In CH3, `三篇同合` covers all premises including `年年相继`, witnessing `后岁犹有`
+    let ch3_note = b3.chapters[2].carried.iter().find(|n| n.name == "后岁犹有").unwrap();
+    assert_eq!(ch3_note.shown_by.as_deref(), Some("三篇同合"));
+
+    // `--expand` (`render_carried`) reports exact provenance (`承自 POND-1` and `承自 POND-2`)
+    let exp2 = render_carried(&b2.chapters[1]);
+    assert!(exp2.contains("所设（承自 POND-1）："), "{exp2}");
+    assert!(exp2.contains("出处：原文（承自 POND-1）"), "{exp2}");
+    assert!(exp2.contains("出处：新添"), "{exp2}");
+    let exp3 = render_carried(&b3.chapters[2]);
+    assert!(exp3.contains("出处：原文（承自 POND-1）"), "{exp3}");
+    assert!(exp3.contains("出处：新添（承自 POND-2）"), "{exp3}");
+
+    // Single-call `compile_document` produces bit-identical FaceId/RootId to multi-call
+    let combined = format!("{ch1}\n{ch2}\n{ch3}\n{ch4_plain}");
+    let b_single = compile_document(&combined).expect("single-call combined must compile");
+    for (a, b) in b4.chapters.iter().zip(&b_single.chapters) {
+        assert_eq!(a.face, b.face);
+        assert_eq!(a.root, b.root);
+    }
+}
+
+#[test]
+fn cross_chapter_carry_over_preserves_8_rules_named_target_reach_in_and_rollback() {
+    let base = r#"
+篇 CC-A 「前篇」 「CcA」。
+引 通用记法。
+设 鱼 : Type 0。
+设 在 : 数 → 鱼 → 理境。
+设 今 : 数。
+定义 有鱼|has_fish : 理境 := ∃ (x : 鱼), 在 今 x。
+定义 大旱|drought : 理境 := 真。
+记法 前缀 明年 〔P〕 := 改 今 为 数继 今; 〔P〕。
+记法 前缀 今年 〔P〕 := 改 今 为 今; 〔P〕。
+律曰 占位|a0 : 有鱼 → 有鱼 证 := λ (h : _) => h。
+"#;
+
+    // 1. Misreading rules enforced across chapter boundary:
+    // Rule 1: nearer same-kind variable
+    let e_r1 = compile_document(&format!(
+        "{base}\n续篇 CC-B 承设。\n律曰 误一 : (∀ (年 : 数), 有鱼) → 真 证 := λ (_ : _) => 真立。"
+    ))
+    .unwrap_err();
+    assert_eq!(e_r1.code, "E-GEN-AMBIGUOUS", "got {e_r1}");
+
+    // Rule 2: unmarked drift after `明年`
+    let e_r2 = compile_document(&format!(
+        "{base}\n续篇 CC-B 承设。\n律曰 误二 : ((明年 有鱼) ∧ 有鱼) → 真 证 := λ (_ : _) => 真立。"
+    ))
+    .unwrap_err();
+    assert_eq!(e_r2.code, "E-GEN-AMBIGUOUS", "got {e_r2}");
+
+    // Rule 5: bystander sentence from CH1 inside `明年`
+    let e_r5 = compile_document(&format!(
+        "{base}\n续篇 CC-B 承设。\n律曰 误五 : (明年 (有鱼 ∧ 大旱)) → 真 证 := λ (_ : _) => 真立。"
+    ))
+    .unwrap_err();
+    assert_eq!(e_r5.code, "E-GEN-AMBIGUOUS", "got {e_r5}");
+
+    // Rule 8: stating another thing of same kind `数` after `有鱼` carried `今`
+    let e_r8 = compile_document(&format!(
+        "{base}\n续篇 CC-B 承设。\n设 明 : 数。"
+    ))
+    .unwrap_err();
+    assert_eq!(e_r8.code, "E-GEN-AMBIGUOUS", "got {e_r8}");
+
+    // 2. Named target `续篇 CC-C 承设 CC-A` across an unrelated intermediate chapter
+    let named_ok = compile_document(&format!(
+        "{base}\n续篇 CC-MID 「插曲」 「Mid」。\n定义 闲|idle : 数 := 1。\n续篇 CC-C 承设 CC-A。\n律曰 跨插曲 : (明年 有鱼) → (明年 有鱼) 证 := λ (h : _) => h。"
+    ))
+    .expect("named target carry-over across unrelated chapter must work");
+    assert_eq!(named_ok.chapters[2].carried_from.as_deref(), Some("CC-A"));
+    assert!(named_ok.chapters[2].dual_edition_verified);
+
+    // 3. `承设` on `篇` rejected
+    let e_first = compile_document("篇 BAD 承设。 律曰 一 : 真 证 := 真立。").unwrap_err();
+    assert_eq!(e_first.code, "E-GEN-CARRY", "got {e_first}");
+
+    // 4. `承设` when previous chapter has no `设` rejected
+    let e_empty = compile_document("篇 NO-STATE。 律曰 一 : 真 证 := 真立。\n续篇 S2 承设。").unwrap_err();
+    assert_eq!(e_empty.code, "E-GEN-CARRY", "got {e_empty}");
+
+    // 5. `Reach::In` private item referenced by `设` or carry-notation refused on `承设`
+    let e_priv_stated = compile_document(
+        r#"
+篇 PRIV-1。
+引 通用记法。
+内 定义 秘型|priv_ty : Type 0 := 数。
+设 秘值 : 秘型。
+内 律曰 一 : 秘值 = 秘值 证 := 展。
+律曰 公开 : 真 证 := 真立。
+续篇 PRIV-2 承设。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_priv_stated.code, "E-GEN-CARRY", "got {e_priv_stated}");
+
+    let e_priv_note = compile_document(
+        r#"
+篇 PRIV-N1。
+引 通用记法。
+设 今 : 数。
+内 定义 秘移|priv_shift (n : 数) : 数 := 数继 n。
+记法 前缀 秘明 〔P〕 := 改 今 为 秘移 今; 〔P〕。
+定义 早 : 理境 := 今 = 0。
+内 律曰 一 : 秘明 早 → 秘明 早 证 := λ (h : _) => h。
+续篇 PRIV-N2 承设。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_priv_note.code, "E-GEN-CARRY", "got {e_priv_note}");
+
+    // 6. Transactional rollback on failing `续篇 ... 承设`: session stays clean!
+    let mut sess = GeneralSession::with_bootstrap().unwrap();
+    let b1 = sess.compile(base).unwrap();
+    let f1 = b1.chapters[0].face;
+    let r1 = b1.chapters[0].root;
+    assert!(sess
+        .compile("续篇 CC-FAIL 承设。 设 错 : _。")
+        .is_err());
+    // Session must still have 1 chapter, clean notations (no leaked `明年`), and valid rollback
+    assert_eq!(sess.chapters().len(), 1);
+    assert_eq!(sess.chapters()[0].face, f1);
+    assert_eq!(sess.chapters()[0].root, r1);
+    assert!(sess.notations().get_prefix("明年").is_none());
+    // And a subsequent valid `续篇 CC-OK 承设` still succeeds cleanly!
+    let b2 = sess
+        .compile("续篇 CC-OK 承设。 律曰 复通 : (明年 有鱼) → (明年 有鱼) 证 := λ (h : _) => h。")
+        .expect("subsequent 承设 after rollback must succeed");
+    assert_eq!(b2.chapters.len(), 2);
+    assert!(b2.chapters[1].dual_edition_verified);
+
+    // 7. G2 surface hash distinguishes `carried_from`
+    let b_plain = compile_document(
+        "篇 G2-A。 引 通用记法。 设 今 : 数。 律曰 一 : 今 = 今 证 := 展。\n续篇 G2-B。 律曰 二 : 真 证 := 真立。",
+    )
+    .unwrap();
+    let b_carry = compile_document(
+        "篇 G2-A。 引 通用记法。 设 今 : 数。 律曰 一 : 今 = 今 证 := 展。\n续篇 G2-B 承设。 律曰 二 : 真 证 := 真立。",
+    )
+    .unwrap();
+    assert_eq!(b_plain.chapters[1].face, b_carry.chapters[1].face);
+    let cmp = compare_bundles(&b_plain, &b_carry);
+    assert!(cmp.kernel_identical_but_surface_divergent);
+    assert_ne!(b_plain.surface_conventions_sha256(), b_carry.surface_conventions_sha256());
 }

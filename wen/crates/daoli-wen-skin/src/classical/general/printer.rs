@@ -123,18 +123,28 @@ pub fn render_carried(ch: &VerifiedChapter) -> String {
     if ch.stated.is_empty() {
         return out;
     }
-    let from = |name: &str| ch.stated.iter().find(|s| s.name == name).and_then(|s| s.source.as_deref());
+    let find_stated = |name: &str| ch.stated.iter().find(|s| s.name == name);
     let list = |names: &[String]| -> String {
-        let one = |n: &String| match from(n) {
-            Some(source) => format!("{n}（{source}）"),
-            None => n.clone(),
+        let one = |n: &String| match find_stated(n).map(|s| (s.source.as_deref(), s.origin_chapter.as_deref())) {
+            Some((Some(source), Some(orig))) => format!("{n}（{source}，承自 {orig}）"),
+            Some((Some(source), None)) => format!("{n}（{source}）"),
+            Some((None, Some(orig))) => format!("{n}（承自 {orig}）"),
+            _ => n.clone(),
         };
         names.iter().map(one).collect::<Vec<_>>().join("、")
     };
-    out.push_str("所设：\n");
+    match &ch.carried_from {
+        Some(from) => out.push_str(&format!("所设（承自 {from}）：\n")),
+        None => out.push_str("所设：\n"),
+    }
     for s in &ch.stated {
         let what = if s.premise { "前提" } else { "所论" };
-        let source = s.source.as_deref().map(|t| format!("　出处：{t}")).unwrap_or_default();
+        let source = match (s.source.as_deref(), s.origin_chapter.as_deref()) {
+            (Some(t), Some(orig)) => format!("　出处：{t}（承自 {orig}）"),
+            (Some(t), None) => format!("　出处：{t}"),
+            (None, Some(orig)) => format!("　出处：承自 {orig}"),
+            (None, None) => String::new(),
+        };
         out.push_str(&format!("  {what} {} : {}{source}\n", s.name, s.says));
         for remark in &s.remarks {
             out.push_str(&format!("    留意：{remark}\n"));

@@ -27,6 +27,8 @@ impl GeneralSession {
             verbatim_sources: Vec::new(),
             fillback_counter: 0,
             carry: carry::Carry::default(),
+            chapter_carries: BTreeMap::new(),
+            last_chapter_id: None,
             undecided: RefCell::default(),
             library: None,
             library_units: Vec::new(),
@@ -59,6 +61,8 @@ impl GeneralSession {
             verbatim_sources: Vec::new(),
             fillback_counter: 0,
             carry: carry::Carry::default(),
+            chapter_carries: BTreeMap::new(),
+            last_chapter_id: None,
             undecided: RefCell::default(),
             library: None,
             library_units: Vec::new(),
@@ -142,6 +146,8 @@ impl GeneralSession {
         let saved_verbatim_len = self.verbatim_sources.len();
         let saved_fb = self.fillback_counter;
         let saved_carry = self.carry.clone();
+        let saved_chapter_carries = self.chapter_carries.clone();
+        let saved_last_chapter_id = self.last_chapter_id.clone();
         let saved_library_len = self.library_units.len();
         let mut store_touched = false;
 
@@ -155,6 +161,8 @@ impl GeneralSession {
             self.known_words = saved_words;
             self.fillback_counter = saved_fb;
             self.carry = saved_carry;
+            self.chapter_carries = saved_chapter_carries;
+            self.last_chapter_id = saved_last_chapter_id;
             self.verbatim_sources.truncate(saved_verbatim_len);
             if store_touched
                 || self.chapters.len() > saved_chapters_len
@@ -208,7 +216,7 @@ impl GeneralSession {
         for (offset, slice) in stmts_raw {
             let stmt = parse_statement(slice, offset, &self.notations, &self.prec, &self.known_words)?;
             match stmt {
-                Stmt::Chapter { id, zh_label, en_label, stratum, is_continuation } => {
+                Stmt::Chapter { id, zh_label, en_label, stratum, is_continuation, carry_over } => {
                     if let Some(prev) = draft.take() {
                         *store_touched = true;
                         self.seal_chapter(prev)?;
@@ -219,6 +227,9 @@ impl GeneralSession {
                             offset,
                             "「续篇」之前尚无已封存的前篇",
                         ));
+                    }
+                    if let Some(target) = carry_over {
+                        self.restore_carry(target.as_deref(), offset)?;
                     }
                     draft = Some(ChapterDraft {
                         id,
@@ -932,10 +943,13 @@ impl GeneralSession {
             imported_chapters: self.imported_chapters.clone(),
             stated: Vec::new(),
             carried: Vec::new(),
+            carried_from: None,
         };
+        let ch_id = chapter.id.clone();
         let implicits = self.implicits.clone();
-        let (stated, carried) = self.put_down(draft.carried, &implicits);
-        self.chapters.push(VerifiedChapter { stated, carried, ..chapter });
+        let (stated, carried, carried_from) = self.put_down(&ch_id, draft.carried, &implicits);
+        self.chapters.push(VerifiedChapter { stated, carried, carried_from, ..chapter });
+        self.last_chapter_id = Some(ch_id);
 
         // Independent dual-edition reload verification from an EMPTY store!
         if let Err(e) = self.verify_dual_edition_all() {
@@ -1038,7 +1052,9 @@ pub(super) fn push_admitted_chapter(session: &mut GeneralSession, u: UnitAst, fa
         imported_chapters: session.imported_chapters.clone(),
         stated: Vec::new(),
         carried: Vec::new(),
+        carried_from: None,
     });
+    session.last_chapter_id = Some(session.chapters.last().unwrap().id.clone());
     Ok(())
 }
 

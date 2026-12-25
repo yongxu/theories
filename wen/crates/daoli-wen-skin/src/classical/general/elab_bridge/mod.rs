@@ -181,6 +181,10 @@ pub struct GeneralSession {
     fillback_counter: usize,
     /// What the chapter at hand has stated (`设`).
     carry: carry::Carry,
+    /// Saved read-only carry snapshots keyed by sealed chapter id (for explicit `续篇 ... 承设`).
+    chapter_carries: BTreeMap<String, carry::SavedCarry>,
+    /// Most recently sealed chapter id (default source for bare `承设`).
+    last_chapter_id: Option<String>,
     /// Why a limit stopped the kernel on a question that the statement at hand asked, if one did.
     undecided: RefCell<Option<String>>,
     /// The library as far as it has been read; `None` until a text imports from it.

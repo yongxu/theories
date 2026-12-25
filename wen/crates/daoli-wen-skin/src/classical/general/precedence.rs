@@ -159,6 +159,25 @@ impl PrecTable {
         Ok(format!("「{}」定为{}。", op, assoc.label_zh()))
     }
 
+    /// Snapshot direct precedence edges and associativity rules touching any operator in `ops`.
+    pub(super) fn rules_involving(&self, ops: &BTreeSet<String>) -> (Vec<PrecEdge>, Vec<(String, Assoc)>) {
+        let mut edges = Vec::new();
+        for (a, bs) in &self.direct {
+            for b in bs {
+                if ops.contains(a) || ops.contains(b) {
+                    edges.push(PrecEdge { tighter: a.clone(), looser: b.clone() });
+                }
+            }
+        }
+        let assoc = self
+            .assoc
+            .iter()
+            .filter(|(k, _)| ops.contains(*k))
+            .map(|(k, &v)| (k.clone(), v))
+            .collect();
+        (edges, assoc)
+    }
+
     /// `op` is no sign any more: what was settled about it goes too.
     pub(super) fn forget(&mut self, op: &str) {
         self.assoc.remove(op);

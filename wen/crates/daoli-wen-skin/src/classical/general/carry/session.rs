@@ -435,8 +435,19 @@ impl GeneralSession {
                 return Err(GeneralError::new(TWO, pos, UNTYPED));
             }
         }
-        let mut new =
-            Stated { name, source, ty, term, premise, says_after: None, thing: false, one: false, needs: takes, remarks: w.remarks };
+        let mut new = Stated {
+            name,
+            source,
+            origin_chapter: None,
+            ty,
+            term,
+            premise,
+            says_after: None,
+            thing: false,
+            one: false,
+            needs: takes,
+            remarks: w.remarks,
+        };
         let around = self.carry.around();
         let kind = new.kind_in(&around);
         let end = self.ends(prior, &kind);
@@ -529,6 +540,7 @@ impl GeneralSession {
             let says = says.or_else(|| same(&decl.ty, &Term::Prop).then_some(0));
             let carrier = Carrier {
                 name: after.name.zh.clone(),
+                reach: decl.reach,
                 of_kind: takes.iter().filter(of_kind).cloned().collect(),
                 says_after: says.filter(|_| kind == Kind::Def).map(|n| n + given),
                 holds,
@@ -591,22 +603,126 @@ impl GeneralSession {
         Ok(())
     }
 
-    /// The chapter ends, and with it what was stated. Returns what was, and what each
-    /// statement made of it. A word that carried something is from now on an ordinary word
-    /// with all its parameters, and a 记法 that spoke of it is gone.
-    pub(in crate::classical::general::elab_bridge) fn put_down(&mut self, carried: Vec<Draft>, implicits: &BTreeMap<String, Vec<bool>>) -> (Vec<StatedThing>, Vec<CarryNote>) {
+    /// True iff `name` resolves in `self.table` to an exported (`Reach::Out`) kernel item.
+    fn is_exported_global(&self, name: &str) -> bool {
+        let Some(r) = self.table.lookup(name) else {
+            return false;
+        };
+        let (face, item) = match r {
+            NameRef::Item { face, item }
+            | NameRef::Ctor { face, item, .. }
+            | NameRef::Rec { face, item } => (face, item),
+        };
+        self.store
+            .get(face)
+            .and_then(|u| u.items().get(usize::from(item.0)))
+            .is_some_and(|m| m.reach == Reach::Out)
+    }
+
+    /// The chapter ends, and with it what was stated. Returns what was, what each
+    /// statement made of it, and the source chapter id if this chapter used `承设`.
+    /// Saves a read-only [`SavedCarry`] snapshot for any subsequent `续篇 ... 承设`,
+    /// then reverts active carried words to ordinary explicit-parameter words and
+    /// withdraws carry-dependent notations (preserving single-chapter defaults).
+    pub(in crate::classical::general::elab_bridge) fn put_down(
+        &mut self,
+        chapter_id: &str,
+        carried: Vec<Draft>,
+        implicits: &BTreeMap<String, Vec<bool>>,
+    ) -> (Vec<StatedThing>, Vec<CarryNote>, Option<String>) {
         let mut carry = core::mem::take(&mut self.carry);
         self.carry.past = core::mem::take(&mut carry.past);
         self.carry.settled = core::mem::take(&mut carry.settled);
         self.carry.ended = core::mem::take(&mut carry.ended);
+        let carried_from = carry.carried_from.take();
         if carry.stated.is_empty() {
-            return (Vec::new(), Vec::new());
+            return (Vec::new(), Vec::new(), carried_from);
         }
         self.notations.mark_blanks = false;
         let signs = self.notations.signs();
-        for sign in self.notations.withdraw(|body| carry.is_in(body)) {
-            self.prec.forget(&sign);
+        let (taken_ops, taken_mix, lost_infix) = self.notations.take_matching(|body| carry.is_in(body));
+        let lost_infix_set: BTreeSet<String> = lost_infix.iter().cloned().collect();
+        let (prec_edges, prec_assoc) = self.prec.rules_involving(&lost_infix_set);
+        for sign in &lost_infix {
+            self.prec.forget(sign);
         }
+
+        // Validate `Reach::Out` exportability for any future `续篇 ... 承设`:
+        // `admit_unit` has already populated `self.table` with ONLY `Reach::Out` items.
+        let stated_names: Names = carry.stated.iter().map(|s| s.name.clone()).collect();
+        let mut unexportable_reason: Option<String> = None;
+        for s in &carry.stated {
+            let bound: BTreeSet<String> = s
+                .needs
+                .iter()
+                .enumerate()
+                .map(|(i, n)| written(n, i))
+                .collect();
+            let mut refs = BTreeSet::new();
+            collect_term_free_ast_refs(&s.term, &bound, &mut refs);
+            if let Some(priv_ref) = refs.iter().find(|r| !self.is_exported_global(r)) {
+                unexportable_reason = Some(format!(
+                    "前篇「{chapter_id}」的所设「{}」依赖了篇内私有项「{priv_ref}」，无法跨篇承接",
+                    s.name
+                ));
+                break;
+            }
+        }
+        if unexportable_reason.is_none() {
+            let check_notations = taken_ops
+                .iter()
+                .map(|o| (o.symbol.as_str(), &o.body))
+                .chain(taken_mix.iter().map(|m| (m.raw_pattern.as_str(), &m.body)));
+            for (label, body) in check_notations {
+                let mut ar = Around::default();
+                free_idents(body, &BTreeSet::new(), &mut ar);
+                if let Some(priv_ref) = ar
+                    .names
+                    .iter()
+                    .find(|r| !stated_names.contains(*r) && !self.is_exported_global(r))
+                {
+                    unexportable_reason = Some(format!(
+                        "前篇「{chapter_id}」的关联记法/句式「{label}」引用了篇内私有项「{priv_ref}」，无法跨篇承接"
+                    ));
+                    break;
+                }
+            }
+        }
+        let exported_words: BTreeMap<String, Carrier> = carry
+            .words
+            .iter()
+            .filter(|(_, c)| c.reach == Reach::Out)
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect();
+        let saved_stated: Vec<Stated> = carry
+            .stated
+            .iter()
+            .map(|s| Stated {
+                origin_chapter: s.origin_chapter.clone().or_else(|| Some(String::from(chapter_id))),
+                ..s.clone()
+            })
+            .collect();
+        let mut saved_fits = carry.inherited_fits.clone();
+        for d in &carried {
+            if let Some(n) = d.fits {
+                saved_fits.push((n, format!("{chapter_id}.{}", d.note.name)));
+            }
+        }
+        self.chapter_carries.insert(
+            String::from(chapter_id),
+            SavedCarry {
+                stated: saved_stated,
+                words: exported_words,
+                settled: self.carry.settled.clone(),
+                op_notations: taken_ops,
+                mixfix_templates: taken_mix,
+                prec_edges,
+                prec_assoc,
+                fits: saved_fits,
+                unexportable_reason,
+            },
+        );
+
         self.carry.ended.extend(signs.difference(&self.notations.signs()).cloned());
         for s in &carry.stated {
             self.carry.ended.insert(s.name.clone());
@@ -616,12 +732,17 @@ impl GeneralSession {
         let (notes, prec) = (&self.notations, &self.prec);
         let fits: Vec<(usize, String)> =
             carried.iter().filter_map(|d| Some((d.fits?, d.note.name.clone()))).collect();
+        let inherited_fits = &carry.inherited_fits;
         let done = carried.into_iter().map(|d| {
             let mut note = d.note;
             note.whole = render_decl_statement(&d.statement, &d.mask, notes, prec, implicits);
             let last = carry.stated.iter().rposition(|s| note.takes.contains(&s.name));
             if let (true, Some(last)) = (note.kind == "律", last) {
-                note.shown_by = fits.iter().find(|(n, _)| *n > last).map(|(_, name)| name.clone());
+                note.shown_by = fits
+                    .iter()
+                    .chain(inherited_fits.iter())
+                    .find(|(n, _)| *n > last)
+                    .map(|(_, name)| name.clone());
             }
             note
         });
@@ -630,11 +751,123 @@ impl GeneralSession {
             says: render_term_readable_with_implicits(&Plain::to_print(notes, implicits).term(&s.term), notes, prec, implicits),
             name: s.name,
             source: s.source,
+            origin_chapter: s.origin_chapter,
             premise: s.premise,
             granted: s.premise || !plainly_there(&s.term),
             remarks: s.remarks,
         });
-        (stated.collect(), done)
+        (stated.collect(), done, carried_from)
+    }
+
+    /// Explicitly restore a sealed earlier chapter's `设`/`改` context for `续篇 ... 承设`.
+    /// Validates `Reach::Out` exportability, name collisions, notation/skeleton conflicts,
+    /// and precedence acyclicity (`E-GEN-PREC-CYCLE`).
+    pub(in crate::classical::general::elab_bridge) fn restore_carry(
+        &mut self,
+        target: Option<&str>,
+        pos: usize,
+    ) -> R<()> {
+        let src_id = match target {
+            Some(t) => self
+                .chapters
+                .iter()
+                .find(|c| c.id == t || c.zh_label == t || c.en_label == t)
+                .map(|c| c.id.clone())
+                .ok_or_else(|| {
+                    GeneralError::new(CARRY, pos, format!("「承设」所指源篇「{t}」尚未封存或不存在"))
+                })?,
+            None => self.last_chapter_id.clone().ok_or_else(|| {
+                GeneralError::new(CARRY, pos, "「承设」之前尚无已封存的前篇")
+            })?,
+        };
+        let saved = self.chapter_carries.get(&src_id).cloned().ok_or_else(|| {
+            GeneralError::new(CARRY, pos, format!("源篇「{src_id}」没有立下任何「设」，无法「承设」"))
+        })?;
+        if let Some(why) = saved.unexportable_reason {
+            return Err(GeneralError::new(CARRY, pos, why));
+        }
+        for s in &saved.stated {
+            if self.table.lookup(&s.name).is_some()
+                || self.notations.is_operator(&s.name)
+                || self.known_words.contains(&s.name)
+            {
+                return Err(GeneralError::new(
+                    CARRY,
+                    pos,
+                    format!("「承设」引入的所设名「{}」与当前已有定义或算符冲突", s.name),
+                ));
+            }
+        }
+        // Re-check all withdrawn carry-notations against current `self.notations` & `self.table`.
+        let stated_names: Names = saved.stated.iter().map(|s| s.name.clone()).collect();
+        for op in &saved.op_notations {
+            let mut ar = Around::default();
+            free_idents(&op.body, &BTreeSet::new(), &mut ar);
+            if let Some(missing) = ar
+                .names
+                .iter()
+                .find(|r| !stated_names.contains(*r) && !self.is_exported_global(r))
+            {
+                return Err(GeneralError::new(
+                    CARRY,
+                    pos,
+                    format!("「承设」恢复记法「{}」失败：引用的词「{missing}」未导出", op.symbol),
+                ));
+            }
+            self.notations
+                .add_op(op.clone())
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        }
+        for tmpl in &saved.mixfix_templates {
+            let mut ar = Around::default();
+            free_idents(&tmpl.body, &BTreeSet::new(), &mut ar);
+            if let Some(missing) = ar
+                .names
+                .iter()
+                .find(|r| !stated_names.contains(*r) && !self.is_exported_global(r))
+            {
+                return Err(GeneralError::new(
+                    CARRY,
+                    pos,
+                    format!("「承设」恢复句式「{}」失败：引用的词「{missing}」未导出", tmpl.raw_pattern),
+                ));
+            }
+            self.notations
+                .add_mixfix(tmpl.clone())
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        }
+        // Re-run precedence acyclicity and associativity conflict checks.
+        for (op, assoc) in &saved.prec_assoc {
+            if self.notations.has_infix(op) && self.prec.assoc_of(op) != Some(*assoc) {
+                self.prec
+                    .declare_assoc(op, *assoc)
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+            }
+        }
+        for edge in &saved.prec_edges {
+            if self.notations.has_infix(&edge.tighter)
+                && self.notations.has_infix(&edge.looser)
+                && !self.prec.is_tighter(&edge.tighter, &edge.looser)
+            {
+                self.prec
+                    .declare_tighter(&edge.tighter, &edge.looser)
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+            }
+        }
+        for s in &saved.stated {
+            self.carry.ended.remove(&s.name);
+            self.known_words.insert(s.name.clone());
+        }
+        for word in saved.words.keys() {
+            self.carry.past.remove(word);
+        }
+        self.carry.stated = saved.stated;
+        self.carry.words = saved.words;
+        self.carry.settled.extend(saved.settled);
+        self.carry.carried_from = Some(src_id);
+        self.carry.inherited_fits = saved.fits;
+        self.notations.mark_blanks = true;
+        Ok(())
     }
 }
 

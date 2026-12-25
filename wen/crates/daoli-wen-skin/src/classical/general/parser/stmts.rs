@@ -117,17 +117,42 @@ impl<'a> Parser<'a> {
         } else {
             (id.clone(), id.clone())
         };
-        let stratum = if self.eat_ident("格") {
-            match self.bump()? {
-                GenToken { tok: GenTok::Nat(n), .. } => {
-                    Some(u16::try_from(*n).map_err(|_| ParseError::new("E-GEN-SYNTAX", self.pos(), "格层数过大"))?)
+        let mut stratum = None;
+        let mut carry_over: Option<Option<String>> = None;
+        loop {
+            if self.eat_ident("格") {
+                if stratum.is_some() {
+                    return self.err("E-GEN-SYNTAX", "篇头不能重复声明「格」");
                 }
-                other => return self.err("E-GEN-SYNTAX", format!("格后须跟自然数，实得 {:?}", other.tok)),
+                match self.bump()? {
+                    GenToken { tok: GenTok::Nat(n), .. } => {
+                        stratum = Some(
+                            u16::try_from(*n)
+                                .map_err(|_| ParseError::new("E-GEN-SYNTAX", self.pos(), "格层数过大"))?,
+                        );
+                    }
+                    other => return self.err("E-GEN-SYNTAX", format!("格后须跟自然数，实得 {:?}", other.tok)),
+                }
+            } else if self.eat_ident("承设") || self.eat_ident("carry") {
+                if !is_continuation {
+                    return self.err("E-GEN-CARRY", "「承设」只能用在「续篇」上，用于显式承接前篇所设");
+                }
+                if carry_over.is_some() {
+                    return self.err("E-GEN-SYNTAX", "篇头不能重复声明「承设」");
+                }
+                let target = if matches!(self.peek(), Some(GenTok::Quote(_) | GenTok::Str(_))) {
+                    Some(self.parse_label_str()?)
+                } else if matches!(self.peek(), Some(GenTok::Ident(s)) if s != "格") {
+                    Some(self.parse_unit_id()?)
+                } else {
+                    None
+                };
+                carry_over = Some(target);
+            } else {
+                break;
             }
-        } else {
-            None
-        };
-        Ok(Stmt::Chapter { id, zh_label, en_label, stratum, is_continuation })
+        }
+        Ok(Stmt::Chapter { id, zh_label, en_label, stratum, is_continuation, carry_over })
     }
 
     pub(super) fn parse_import(&mut self) -> R<Stmt> {

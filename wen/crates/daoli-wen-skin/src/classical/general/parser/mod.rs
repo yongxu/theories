@@ -64,13 +64,17 @@ pub struct GenCtorDecl {
 /// Top-level statements in a general Wen chapter/document.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Stmt {
-    /// `篇 <id> [「zh」 「en」] [格 <n>]。`
+    /// `篇 <id> [「zh」 「en」] [格 <n>]。` or `续篇 <id> [「zh」 「en」] [承设 [<src>]] [格 <n>]。`
     Chapter {
         id: String,
         zh_label: String,
         en_label: String,
         stratum: Option<u16>,
         is_continuation: bool,
+        /// `None`: do not carry `设` from previous chapter.
+        /// `Some(None)`: carry from immediately preceding chapter (`承设`).
+        /// `Some(Some(target))`: carry from named chapter (`承设 <target>`).
+        carry_over: Option<Option<String>>,
     },
     /// `引 <name>。`: module/file import statement.
     Import(String),

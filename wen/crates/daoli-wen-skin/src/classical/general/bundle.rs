@@ -56,6 +56,8 @@ pub struct StatedThing {
     pub name: String,
     /// Where it comes from, in the author's words. Nobody checks it.
     pub source: Option<String>,
+    /// The earlier chapter id from which this `设` was carried over (`承设`), if any.
+    pub origin_chapter: Option<String>,
     /// Its type, written out in full.
     pub says: String,
     /// It is a proposition taken to hold, not a thing spoken of.
@@ -115,6 +117,8 @@ pub struct VerifiedChapter {
     /// What the chapter states (`设`), and what its statements took from it.
     pub stated: Vec<StatedThing>,
     pub carried: Vec<CarryNote>,
+    /// Earlier chapter id carried over via `承设`, if any.
+    pub carried_from: Option<String>,
 }
 
 /// Complete intent-preserving handoff bundle emitted by the general Wen compiler.
@@ -252,6 +256,7 @@ pub fn compare_bundles(a: &GeneralBundle, b: &GeneralBundle) -> BundleComparison
                 && x.precedence_after == y.precedence_after
                 && x.implicits_after == y.implicits_after
                 && x.imported_chapters == y.imported_chapters
+                && x.carried_from == y.carried_from
         });
 
     let surface_conventions_equal = notation_diffs.is_empty()

@@ -633,16 +633,32 @@ impl NotationTable {
         ops.chain(words).cloned().collect()
     }
 
-    /// Take back every 记法 and 句曰 whose body `gone` picks out. Returns the infix signs
-    /// that no longer are one.
-    pub(super) fn withdraw(&mut self, gone: impl Fn(&GenTerm) -> bool) -> Vec<String> {
+    /// Take back every 记法 and 句曰 whose body `gone` picks out, returning the
+    /// withdrawn `OpNotation`s, `MixfixTemplate`s, and infix signs that no longer exist.
+    pub(super) fn take_matching(
+        &mut self,
+        gone: impl Fn(&GenTerm) -> bool,
+    ) -> (Vec<OpNotation>, Vec<MixfixTemplate>, Vec<String>) {
         let before: Vec<String> = self.infix.keys().cloned().collect();
+        let mut ops = Vec::new();
+        for o in self.prefix.values().chain(self.infix.values()).chain(self.postfix.values()) {
+            if gone(&o.body) {
+                ops.push(o.clone());
+            }
+        }
+        let mut mix = Vec::new();
+        for m in &self.mixfix {
+            if gone(&m.body) {
+                mix.push(m.clone());
+            }
+        }
         self.prefix.retain(|_, o| !gone(&o.body));
         self.infix.retain(|_, o| !gone(&o.body));
         self.postfix.retain(|_, o| !gone(&o.body));
         self.mixfix.retain(|m| !gone(&m.body));
         self.symbols = self.signs();
-        before.into_iter().filter(|s| !self.infix.contains_key(s)).collect()
+        let lost_infix = before.into_iter().filter(|s| !self.infix.contains_key(s)).collect();
+        (ops, mix, lost_infix)
     }
 
     /// Put `said` (what stands in each blank, in the order of the text) into `body`.
