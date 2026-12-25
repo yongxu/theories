@@ -6448,7 +6448,7 @@
       "dao": {
         "file": "formal/Dao/Core/Kernel/Observation.lean",
         "name": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
-        "source_sha256": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a"
+        "source_sha256": "bbc873eed8aeef589674c8cd2b0b6d5246acca7399adba5c9665d54b2eba5cfd"
       },
       "export_sha256": "8786d9ff5d5e8ef68e85c7256b88ce51c029bf9690ef48cbe99b38e67d797e47",
       "guard": {
@@ -6605,7 +6605,7 @@
       "dao": {
         "file": "formal/Dao/Core/Kernel/Fixpoint.lean",
         "name": "Dao.Core.Kernel.Fixpoint.gfpFixed",
-        "source_sha256": "5acb30ce837522a2a509ff1546ddee772e242a7619f6c20148f7b5882dad2344"
+        "source_sha256": "75d4848e5c55192205affd6ef8d09380e4b0b9bda6e2182d0b2b379e0d6f1aa7"
       },
       "export_sha256": "8786d9ff5d5e8ef68e85c7256b88ce51c029bf9690ef48cbe99b38e67d797e47",
       "guard": {
@@ -6804,7 +6804,7 @@
       "dao": {
         "file": "formal/Dao/Core/Kernel/Boundaries.lean",
         "name": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
-        "source_sha256": "27194fdc2b13651891ab6265ce773483bcc4b225dd5b3125a87ec18c2c7d5ec7"
+        "source_sha256": "4e101a049687caa5303add677bf36840531065ad92bbd5b7da6fbc7baa46a837"
       },
       "export_sha256": "8786d9ff5d5e8ef68e85c7256b88ce51c029bf9690ef48cbe99b38e67d797e47",
       "guard": {
@@ -6989,7 +6989,7 @@
       "dao": {
         "file": "formal/Dao/Core/Kernel/Boundaries.lean",
         "name": "Dao.Core.Kernel.Boundaries.prefixFactoredClosed",
-        "source_sha256": "27194fdc2b13651891ab6265ce773483bcc4b225dd5b3125a87ec18c2c7d5ec7"
+        "source_sha256": "4e101a049687caa5303add677bf36840531065ad92bbd5b7da6fbc7baa46a837"
       },
       "export_sha256": "8786d9ff5d5e8ef68e85c7256b88ce51c029bf9690ef48cbe99b38e67d797e47",
       "guard": {
@@ -7252,7 +7252,7 @@
       "dao": {
         "file": "formal/Dao/Core/Kernel/Unfolding.lean",
         "name": "Dao.Core.Kernel.Unfolding.projectionExactIff",
-        "source_sha256": "2b93d42b5669aac5b2afa4315375c8cb8d204b1443d0bb27ed5f63c55a16bda3"
+        "source_sha256": "a4b3cd355e3ac3920383fbea9710576e5b38f1c4c2bf26041711687764b0c1ba"
       },
       "export_sha256": "8786d9ff5d5e8ef68e85c7256b88ce51c029bf9690ef48cbe99b38e67d797e47",
       "guard": {
@@ -7511,7 +7511,7 @@
       "dao": {
         "file": "formal/Dao/Core/Kernel/Boundaries.lean",
         "name": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
-        "source_sha256": "27194fdc2b13651891ab6265ce773483bcc4b225dd5b3125a87ec18c2c7d5ec7"
+        "source_sha256": "4e101a049687caa5303add677bf36840531065ad92bbd5b7da6fbc7baa46a837"
       },
       "export_sha256": "8786d9ff5d5e8ef68e85c7256b88ce51c029bf9690ef48cbe99b38e67d797e47",
       "guard": {
@@ -14999,21 +14999,21 @@
     "formal/Dao/Core/Dissipation/TimeEnvelope.lean": "005b1bd31423e1fc688a165c4b96cd87f9fa8969e072cf78e8c934cdf30cbe76",
     "formal/Dao/Core/Kernel/Arithmetic.lean": "18984170e6ce4f65cbed98e57380bb93d77bf3dd512b8a5c6840ff8ab7db1925",
     "formal/Dao/Core/Kernel/BeliefFilter.lean": "0251239181558b780acbb5906e87e0cc2ed96eaf3eb102741d3cf447bef52bed",
-    "formal/Dao/Core/Kernel/Boundaries.lean": "27194fdc2b13651891ab6265ce773483bcc4b225dd5b3125a87ec18c2c7d5ec7",
+    "formal/Dao/Core/Kernel/Boundaries.lean": "4e101a049687caa5303add677bf36840531065ad92bbd5b7da6fbc7baa46a837",
     "formal/Dao/Core/Kernel/Continuation.lean": "4f7fd06d1538e952465609f833df58feb7d02b598aa6254901b09bb525c367e3",
     "formal/Dao/Core/Kernel/FiniteLog.lean": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f",
     "formal/Dao/Core/Kernel/FiniteResponse.lean": "11e79fe9d5db8927d63622dff0d41a750f826afce2bbc1f19bc49d5a5ec7f290",
-    "formal/Dao/Core/Kernel/Fixpoint.lean": "5acb30ce837522a2a509ff1546ddee772e242a7619f6c20148f7b5882dad2344",
+    "formal/Dao/Core/Kernel/Fixpoint.lean": "75d4848e5c55192205affd6ef8d09380e4b0b9bda6e2182d0b2b379e0d6f1aa7",
     "formal/Dao/Core/Kernel/Guarantee.lean": "8180e8a22748b7511f5c6b067c09a601565fed8f06657594cf0bcee64f6164a2",
     "formal/Dao/Core/Kernel/Handoff.lean": "63eafc8e816fc602cb08a807fb303db0ef3ffbab2960a42c898ff571fcbfc394",
-    "formal/Dao/Core/Kernel/JointKernel.lean": "f3a644c7986a7217584be4ef8afa92842c421a4425ba9b3a447bca572f14d955",
+    "formal/Dao/Core/Kernel/JointKernel.lean": "e4cb04e9d518c5a8f5c664b3294f71fcf16d451a3bd78449f0ae3aa94bee4c3b",
     "formal/Dao/Core/Kernel/Link.lean": "3e9bbbe577fa8fe6e5f6e7cc965507d5d58957fa0e01603fb732d7b0ca0ec59f",
-    "formal/Dao/Core/Kernel/Observation.lean": "7ea2487a894e92a06af3ac35daca848e2e09aa940affc960e3609df8b82cc20a",
+    "formal/Dao/Core/Kernel/Observation.lean": "bbc873eed8aeef589674c8cd2b0b6d5246acca7399adba5c9665d54b2eba5cfd",
     "formal/Dao/Core/Kernel/Openness.lean": "bf453ae3939df007ad190b70361c67a1205800d38eebfb88fd26ee3fbda4accd",
-    "formal/Dao/Core/Kernel/Unfolding.lean": "2b93d42b5669aac5b2afa4315375c8cb8d204b1443d0bb27ed5f63c55a16bda3",
-    "formal/Dao/Core/Kernel/Unit.lean": "30ddf8b9f59e4c018bb2b507a43a8d4e9602f3709d516bd35fb2c602a760ef3f",
+    "formal/Dao/Core/Kernel/Unfolding.lean": "a4b3cd355e3ac3920383fbea9710576e5b38f1c4c2bf26041711687764b0c1ba",
+    "formal/Dao/Core/Kernel/Unit.lean": "46651a775dbf546267889f1e182e281ee4252d10cae5ffd5810de12ea5ab7872",
     "formal/Dao/Core/Meta.lean": "60b05f26a16656c072a7f874026e33d01bed4fd7f440891979dc267933e4e69b",
-    "formal/Dao/Core/Models/LandedCatch.lean": "7f73889ca70ed6efdfdbe99ca6d18ce4b311c21f3e796bdb433b821848e32e56",
+    "formal/Dao/Core/Models/LandedCatch.lean": "6098b76735ff65136ee60fd81d3e0331349c05a63365d64d4fb7a6e3c3673bb3",
     "formal/Dao/Core/Structure/Carrier.lean": "f1d72884278353b0707705f63c6da74a985e41c02468c246f0bf0734f849e60e",
     "formal/Dao/Core/Structure/CausalCompression.lean": "d7e0b5791e1959663efdd4a3536a30fd0bd52a5cbb0f178166007f01d417a742",
     "formal/Dao/Core/Structure/DynamicWriteGraph.lean": "c43a9750702c75447b88b5bfe01962d54f52ac671a44df2f7e3bfc05eeae5aed",
