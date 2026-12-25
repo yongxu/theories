@@ -107,16 +107,17 @@
   - 新增 [`formal/Dao/Core/Extensions/SituatedProjection.lean`](../../formal/Dao/Core/Extensions/SituatedProjection.lean)（Rank 0 `extension`；因 `CounterMachine` 导入 `CoveringAndGluing`，置于 `Dao.Core.Structure` 会触发 `Structure → Number → Structure` 环，故放入 `Dao.Core.Extensions`，**零改 `layers.toml` 或 `header_baseline.json`**，64 条公开声明）；
   - [`formal/Dao/Core.lean`](../../formal/Dao/Core.lean)（`+1` 行：`import Dao.Core.Extensions.SituatedProjection`）；
   - [`formal/Dao/Alignment/Theory/CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean#L2017)（`+1` 行导入，末尾追加第 8 节 `SituatedProjectionBridge`，6 条公开声明，**零改既有定理陈述**）；
-  - Phase B 索引与审计刷新：[`formal/INDEX.md`](../../formal/INDEX.md)（`640` 行）、[`wen/atlas/dynamics_catalog.json`](../../wen/atlas/dynamics_catalog.json)（新增 `D-CORE-097`，`total_leaf_modules=338`、`dynamics=232`）与 [`wen/spec/native_def_graph_audit.json`](../../wen/spec/native_def_graph_audit.json)（刷新 `CompatBoundary.lean` 哈希锚定 `:1042` 并纳入 `SituatedProjection`，`dao_modules=344`、`dao_acyclic=true`）。
+  - Phase B 索引与审计刷新：[`formal/INDEX.md`](../../formal/INDEX.md)（汇合 `main @ 140ac26a69` 后重算为 `643` 行）、[`wen/atlas/dynamics_catalog.json`](../../wen/atlas/dynamics_catalog.json)（新增 `D-CORE-097`，`total_leaf_modules=338`、`dynamics=232`）、[`wen/spec/native_def_graph_audit.json`](../../wen/spec/native_def_graph_audit.json)（刷新 `CompatBoundary.lean` 哈希锚定 `:1042` 并纳入 `SituatedProjection` 及 `140ac26a69` 三模块，`dao_modules=347`、`dao_acyclic=true`）与 [`wen/bridges/general/general_bridges_ledger.json`](../../wen/bridges/general/general_bridges_ledger.json)（`formalizer` 提交 `29fc757fab` / 本分支 `b488cc466e`：仅刷新 4 处 `CompatBoundary.lean` SHA-256 字段 `b9aedbd5...dfeacc` → `16158996...65d7fa`，未动任何 `export_sha256` 或其他条目）。
 - **严守模块冻结**：**零新增独立 `formal/Dao/Alignment/Theory/*.lean` 模块**（严守 [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md:55`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L55)），未触碰 `CompatCore.lean`、`Dao.Alignment.Spine.lean` 或任何 `nanoda-v3` 锁死模块。
 - **验证账本与未跑范围（`formalizer` `#24`/`#28`、`reviewer` `#25`）**：
   - `check_architecture.py`（完整模式，不加 `--skip-index`）→ 退出 `0`（`ARCH_FULL_OK`）；`check_headers.py` → 退出 `0`（`HEADERS_OK`）；
-  - `sync_formal_docs.py --write` → 退出 `0`；`audit_native_def_graph.py --write` → 退出 `0`（`wenz_decls=1097`、`wenz_acyclic=true`、`dao_modules=344`、`dao_acyclic=true`）；
+  - `sync_formal_docs.py --write` → 退出 `0`（汇合 `main @ 140ac26a69` 后 `643` 行）；`audit_native_def_graph.py --write` → 退出 `0`（`wenz_decls=1097`、`wenz_acyclic=true`、`dao_modules=347`、`dao_acyclic=true`）；
   - `atlas_tool.py validate` → 退出 `0`（`PASS | modules=338/338 reexports=2 dynamics=232 anchors=2494/2494 glyphs=621 senses=2335 pairs(G/Y/R)=2073/1524/20`）；
   - `./formal/scripts/in_slot.sh` 下 `lake build Dao.Core.Extensions.SituatedProjection Dao.Alignment.Theory.CompatBoundary` → 退出 `0`（`45` jobs，零错零警告）；
+  - 桥文件聚焦核验（`formalizer` `#34`，`-DwarningAsError=true`）：补编 `UnifiedDynamicsBus` 与 `XingUnifiedMeta`（`23/23`）后编译 `GeneralCorpus.lean`、`Common.lean` 与 [`wen/bridges/general/ShengshengBoundaryBridge.lean`](../../wen/bridges/general/ShengshengBoundaryBridge.lean) → `SHENGSHENG_BRIDGE_OK`（3 个 `CompatBoundary` 桥 `sb_persistent_compat_empty_iff`、`sb_persistent_compat_rights_antitone`、`sb_persistent_compat_reductions` 及同文件其余 6 桥全部 `guard passed` 且 `does not depend on any axioms`）；
   - 临时脚本逐条 `#print axioms` → **全部 `70/70` 公开声明 `does not depend on any axioms`**（`#[]`）；临时脚本已删。
   - `reviewer` 只读审阅（Board `#25`）：**`SIGN-OFF`（`0` 致命 P0、`0` 阻塞 P1、2 条非阻塞范围说明、2 条 P2 注解）**。
-  - **本机未跑（留待服务器/发布门禁）**：全量 `./lakew build` / `./lakew test`、`Dao.Test.Axioms` 整树公理检查、全量测试套件、`nanoda-v3` 第二独立核重验、`atlas_tool.py render`（静态视图未动）；整合分支 `cutover_verify.py --static-only --diff-range main..HEAD` 随后在汇合提交上执行。
+  - **本机未跑（留待服务器/CI）**：完整 92 模块 `verify_general_bridges.py --check --no-regen`（54 个无关 `.olean` 如 `GovExec.olean` 未在本聚焦工作树构建）、全量 `./lakew build` / `./lakew test`、`Dao.Test.Axioms` 整树公理检查、全量测试套件、`nanoda-v3` 第二独立核重验、`atlas_tool.py render`（静态视图未动）；整合分支 `cutover_verify.py --static-only --diff-range main..HEAD` 随后在汇合提交上执行。
 
 ### 5.1 第二轮在 `#[]` 下正面解决的两类缺口 + 特化桥
 
@@ -177,7 +178,7 @@
   - `scribe`（Board `#15`）：`swarm-scribe-cf48d6f5` · `014e8ac06a`（`cutover_verify.py` `23/25` PASS、`2` FAIL，**未合入 `main`**）。
   - `core-mapper`（Board `#7`）：只读 Lean 接口审计（§四.1）。
   - `reviewer`（Board `#9`、`#13`）：`SIGN-OFF WITH CAVEATS`、`STOP_RECOMMENDED_ONTOLOGY_CLARIFICATION_ONLY`。
-- **第二轮（基线 `ae7a2ca92b`，已汇合于 `swarm-doc-integrator-b6bd8951`）**：
-  - `formalizer`（Board `#24`、`#28`）：`swarm-formalizer-4692b00c` · Phase A `e5dd7a4fbe`（本分支 `527c9e9d4a`：[`SituatedProjection.lean`](../../formal/Dao/Core/Extensions/SituatedProjection.lean) + [`Core.lean`](../../formal/Dao/Core.lean) + [`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean#L2017) §8；70/70 `#[]` 零公理验证）+ Phase B `7eed60372c`（本分支 `e9faa06143`：[`formal/INDEX.md`](../../formal/INDEX.md) + [`dynamics_catalog.json`](../../wen/atlas/dynamics_catalog.json) `D-CORE-097` + [`native_def_graph_audit.json`](../../wen/spec/native_def_graph_audit.json)）。
+- **第二轮（基线 `ae7a2ca92b`，已汇合 `main @ 140ac26a69` 于 `swarm-doc-integrator-b6bd8951`）**：
+  - `formalizer`（Board `#24`、`#28`、`#34`）：`swarm-formalizer-4692b00c` · Phase A `e5dd7a4fbe`（本分支 `527c9e9d4a`：[`SituatedProjection.lean`](../../formal/Dao/Core/Extensions/SituatedProjection.lean) + [`Core.lean`](../../formal/Dao/Core.lean) + [`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean#L2017) §8；70/70 `#[]` 零公理验证）+ Phase B `7eed60372c`（本分支 `e9faa06143`：[`formal/INDEX.md`](../../formal/INDEX.md) + [`dynamics_catalog.json`](../../wen/atlas/dynamics_catalog.json) `D-CORE-097` + [`native_def_graph_audit.json`](../../wen/spec/native_def_graph_audit.json)）+ 桥哈希刷新 `29fc757fab`（[`general_bridges_ledger.json`](../../wen/bridges/general/general_bridges_ledger.json) 4 字段刷新，`ShengshengBoundaryBridge.lean` 聚焦编译通过；完整 92 模块 `verify_general_bridges.py --check --no-regen` 留待服务器/CI）。
   - `reviewer`（Board `#25`）：Phase A 只读审阅 `SIGN-OFF`（`0` P0、`0` 阻塞 P1、`2` 范围说明、`2` P2 注解）。
-  - `doc-integrator`：本页与 [`docs/design/README.md`](README.md) 单条 Category A2 索引，及汇合分支 `cutover_verify.py --static-only --diff-range main..HEAD` 静态门禁验证（待 `reviewer` 终审）。
+  - `doc-integrator`：本页与 [`docs/design/README.md`](README.md) 单条 Category A2 索引、汇合 `main @ 140ac26a69` 及 `cutover_verify.py --static-only --diff-range main..HEAD` 静态门禁验证（待 `reviewer` 终审）。
