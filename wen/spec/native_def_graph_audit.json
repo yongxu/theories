@@ -1304,7 +1304,7 @@
       "formal/Dao/Core/WenSemantics/XingInferSound.lean": "40c398938723bc1d230b22642d14723ea86dc35dab89686d7de08402b70a1851",
       "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean": "d753303e3ccd03e8df1a0c1743c22e2483b900d46549e5740fe4e6de35152879",
       "formal/Dao/Core.lean": "bfc863e5cf7d9ab5d48ca414b2fc4a23d998ce40498a94563e474c0ea3a97573",
-      "formal/Dao/Learning/Discrete/RelationalGenesis.lean": "54716e9bea768a258aa7e5f58a27a33f6e4dae088dca968baf0e973fa58ac957",
+      "formal/Dao/Learning/Discrete/RelationalGenesis.lean": "f26046c16ba2d4b8629b44b4a53c3aea861bd487c1f31a2a28b29f054cbc5c2b",
       "formal/Dao/Learning/Neural/AttentionAndICL.lean": "b22cd763f951f03ba3405db3b23721febf34e4311a46d4739fcc159334c6d7b9",
       "formal/Dao/Learning/Neural/CompressionAndGrokking.lean": "7c53499b6f6fa9a0d21e8ef299ac466225be3dc983d85ff328dab5f515ba1b86",
       "formal/Dao/Learning/Neural/CompressionBridge.lean": "2549eda83a8030a97362eda50e71e067f151a04505b6727fd3d1c181b6bce46c",

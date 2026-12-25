@@ -27,13 +27,18 @@ Proved inside this model:
 
 External assumptions & scope (DE-30):
 - The former 12-way spliced conjunction `relationalGenesisMasterTheorem` has been retired in favor
-  of the 10 atomic theorems above (which cover all 12 conjuncts verbatim:
-  1. `pureChainDrainsVsResidualBusPreserves`, 2–3. `unboundedResidualExplosionWall`,
-  4. `fixedTopologyFiberSplitVsDynamicGluing`, 5. `singleHeadCrossedObstructionVsMultihead`,
-  6–7. `linearTransportBlindToParityVsExpandCut`, 8. `boundedSlotsForceCollision`,
-  9. `entangledSubstrateSurgeryDilemma`, 10. `anchoredCouplingSurvivesVsUnanchoredStripped`,
-  11. `coopStatePrefixSwitchEscape`, 12. `sharedSubstrateCouplingIsOughtBoundary`).
-  The original declaration remains preserved at `refs/salvage/pre-lean-refactor-20261220`.
+  of the 10 atomic theorems above:
+  - Conjuncts 1–10 remain live as 8 atomic theorems under their retired statements
+    (1. `pureChainDrainsVsResidualBusPreserves`, 2–3. `unboundedResidualExplosionWall`,
+    4. `fixedTopologyFiberSplitVsDynamicGluing`, 5. `singleHeadCrossedObstructionVsMultihead`,
+    6–7. `linearTransportBlindToParityVsExpandCut`, 8. `boundedSlotsForceCollision` — renamed from
+    `dissipativePressureForcesCompression`, 9. `entangledSubstrateSurgeryDilemma`,
+    10. `anchoredCouplingSurvivesVsUnanchoredStripped`).
+  - Conjuncts 11–12 (`finiteTrainingPrefixNeverCertifies`, `relationalGenesisNotEntailsOrientation`)
+    were replaced by conceptual dynamics successors over `CoopState`
+    (11. `coopStatePrefixSwitchEscape`, 12. `sharedSubstrateCouplingIsOughtBoundary`).
+  The original statements remain preserved at `refs/salvage/pre-lean-refactor-20261220` and
+  `history/pieces/formal-retired/2026-12/relationalGenesisMasterTheorem.lean`.
 
 Contract:
 - `Dao.Learning.Discrete` is strictly `0`-axiom `#[]` (removed from `legacy_inj_eq_exempt`).
