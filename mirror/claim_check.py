@@ -39,6 +39,7 @@ from .contracts import (
 )
 from .evidence_packet import (
     EVIDENCE_PACKET_SCHEMA,
+    FORMAL_PATH_UNRESOLVABLE,
     EvidencePacket,
     acquire_empirical_packet,
     acquire_formal_packet,
@@ -891,10 +892,26 @@ def evaluate_claim(
     allow_execution_when_satisfied: bool = False,
 ) -> dict[str, Any]:
     """Evaluate a claim across all applicable domains in parallel."""
-    root = Path(repo_root).resolve() if repo_root is not None else _default_repo_root()
     findings: list[Finding] = []
     required_checks: list[str] = []
     source_texts: dict[str, str] = {}
+    try:
+        root = Path(repo_root).resolve() if repo_root is not None else _default_repo_root()
+    except (OSError, RuntimeError) as exc:
+        # Nothing under an unresolvable root (a symlink loop, say) can be read: block, never raise.
+        root = Path(repo_root) if repo_root is not None else Path(__file__).parent.parent
+        required_checks.append("repo_root.resolvable")
+        findings.append(Finding(
+            check_id="repo_root.resolvable",
+            subject_id="claim",
+            state=CheckState.CONTRADICTED,
+            reason_code=FORMAL_PATH_UNRESOLVABLE,
+            witness={"repo_root": str(root), "error": type(exc).__name__},
+            detail=f"Cannot resolve repo_root ({type(exc).__name__}: {exc}); no anchor can be read.",
+        ))
+        anchor_paths = ()
+        asserted_digests = None
+        citation_record = None
 
     # Advisory scan of 64-hex digests inside free prose (NEVER hard-blocks).
     prose_digest_notes = _collect_prose_digest_notes(claim)
@@ -1073,6 +1090,7 @@ def evaluate_claim(
                 conflict_state = (
                     CheckState.CONTRADICTED
                     if conflict.code in NANODA_V3_CONTRADICTED_REASON_CODES
+                    or conflict.code == FORMAL_PATH_UNRESOLVABLE
                     else CheckState.UNKNOWN
                 )
                 findings.append(Finding(

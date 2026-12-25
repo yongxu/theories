@@ -1694,6 +1694,7 @@ NANODA_V3_CONTRADICTED_REASON_CODES: frozenset[str] = frozenset({
     "SOURCE_PATH_ESCAPE",
     "SOURCE_FILE_MISSING",
     "CLOSURE_READER_UNAVAILABLE",
+    "INVALID_CLOSURE_MODULE_NAME",
 })
 _V3_SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
 _V3_MOD_PART_RE = re.compile(r"^[A-Za-z0-9_]+$")
@@ -1805,7 +1806,8 @@ def _v3_compute_closure(root: Path, module_name: str) -> tuple[list[str], str]:
     canonical JSON of {formal/<build input>: sha256, formal/Dao/...lean: sha256 for every module
     in the closure, the module itself included}. Raises `_V3ClosureError` (fail closed):
     `SOURCE_FILE_MISSING` for the module's own file, `CLOSURE_FILE_MISSING` for a build input or
-    an imported module, `SOURCE_PATH_ESCAPE`, `INVALID_MODULE_NAME` or
+    an imported module, `SOURCE_PATH_ESCAPE`, `INVALID_MODULE_NAME` (the module itself),
+    `INVALID_CLOSURE_MODULE_NAME` (an import that has no file name here) or
     `CLOSURE_READER_UNAVAILABLE`.
     """
     # Same static reader as generate_receipts.py and mirror/second_checker.py; loaded from this
@@ -1833,9 +1835,17 @@ def _v3_compute_closure(root: Path, module_name: str) -> tuple[list[str], str]:
         missing_code = "SOURCE_FILE_MISSING" if name == module_name else "CLOSURE_FILE_MISSING"
         rel = _v3_module_to_rel_path(name) if isinstance(name, str) else None
         if rel is None:
+            # The module itself is a caller's malformed name; an import the reader found that
+            # maps to no file here means the closure cannot be bound at all.
+            if name == module_name:
+                raise _V3ClosureError(
+                    "INVALID_MODULE_NAME",
+                    f"Module {name!r} does not map cleanly under formal/Dao/.",
+                )
             raise _V3ClosureError(
-                "INVALID_MODULE_NAME",
-                f"Closure module {name!r} does not map cleanly under formal/Dao/.",
+                "INVALID_CLOSURE_MODULE_NAME",
+                f"Imported module {name!r} in the closure of {module_name} does not map "
+                "cleanly under formal/Dao/, so the closure cannot be bound.",
             )
         path = _v3_inside_root(root, rel, missing_code)
         data = _v3_read_bytes(path, rel, missing_code)
@@ -2238,8 +2248,9 @@ def _validate_import_only_v3_entry(
 
 def _v3_deeper_module_on_disk(root: Path, mod: str, tgt: str) -> str | None:
     """The first module strictly between `mod` and `tgt` (or `tgt` itself) that has its own
-    `formal/....lean` file: a receipt for `mod` never covers a separate child module.
-    A filesystem error counts as present (fail closed)."""
+    `formal/....lean` entry: a receipt for `mod` never covers a separate child module.
+    Only a missing path is absent; any other filesystem error (a symlink loop included, which
+    `Path.is_file()` would hide) counts as present, so coverage fails closed."""
     mod_len = len(mod.split("."))
     parts = tgt.split(".")
     for end in range(mod_len + 1, len(parts) + 1):
@@ -2248,10 +2259,12 @@ def _v3_deeper_module_on_disk(root: Path, mod: str, tgt: str) -> str | None:
         if rel is None:
             continue
         try:
-            if (root / rel).is_file():
-                return candidate
+            (root / rel).stat()
+        except (FileNotFoundError, NotADirectoryError):
+            continue
         except (OSError, RuntimeError):
             return candidate
+        return candidate
     return None
 
 
@@ -2295,11 +2308,16 @@ def validate_nanoda_v3_receipt(
     `LIVE_INDEPENDENTLY_RECHECKED` or `DING` from an unsigned caller-supplied receipt; clean
     receipts are strictly capped at `DIGEST_CONSISTENT` / `caller_declared` / `WEI`.
     """
-    root = (
-        Path(repo_root).resolve()
-        if repo_root is not None
-        else Path(__file__).resolve().parent.parent
-    )
+    root_error: str | None = None
+    try:
+        root = (
+            Path(repo_root).resolve()
+            if repo_root is not None
+            else Path(__file__).resolve().parent.parent
+        )
+    except (OSError, RuntimeError) as exc:
+        root = Path(repo_root) if repo_root is not None else Path(__file__).parent.parent
+        root_error = f"{type(exc).__name__}: {exc}"
     base: dict[str, Any] = {
         "receipt_schema": None,
         "module": None,
@@ -2324,6 +2342,15 @@ def validate_nanoda_v3_receipt(
     if _v3_contains_float(dict(receipt)):
         return _v3_not_clean(
             base, "FLOAT_REJECTED", "Receipt contains disallowed floating-point values."
+        )
+
+    if root_error is not None:
+        base["receipt_schema"] = receipt.get("schema")
+        return _v3_fail_closed(
+            base,
+            "CLOSURE_FILE_MISSING",
+            f"Cannot resolve repo_root {str(root)!r} ({root_error}); no file the receipt binds "
+            "can be read.",
         )
 
     schema_val = receipt.get("schema")

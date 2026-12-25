@@ -38,6 +38,9 @@ from .second_checker import (
 )
 
 EVIDENCE_PACKET_SCHEMA = "open-mirror-evidence-packet/v1"
+# Conflict code for a formal anchor or repo root that cannot be resolved (e.g. a symlink loop):
+# the named source cannot be read, so the claim resting on it is blocked, not left open.
+FORMAL_PATH_UNRESOLVABLE = "FORMAL_PATH_UNRESOLVABLE"
 
 PROOF_STANDINGS: tuple[str, ...] = (
     "SUPPLIED_UNVERIFIED",
@@ -725,12 +728,26 @@ def acquire_formal_packet(
     - Malformed `phi_export` binder/axiom records are rejected via
       `mirror.lean_obligations.validate_phi_export_decl`.
     """
-    root = (repo_root if repo_root is not None else Path(__file__).resolve().parent.parent).resolve()
     cleaned_anchors = tuple(str(a) for a in anchor_paths)
     missing_anchors: list[str] = []
     header_sha: str | None = None
     coverage_gaps: list[str] = []
     conflicts: list[SourceConflict] = []
+    # A path that cannot be resolved (a symlink loop, say) is reported as a conflict, never raised.
+    path_unresolvable = False
+    try:
+        root = (repo_root if repo_root is not None else Path(__file__).resolve().parent.parent).resolve()
+    except (OSError, RuntimeError) as exc:
+        root = repo_root if repo_root is not None else Path(__file__).parent.parent
+        path_unresolvable = True
+        conflicts.append(SourceConflict(
+            code=FORMAL_PATH_UNRESOLVABLE,
+            left_source="repo_root",
+            left_value=str(root),
+            right_source="filesystem",
+            right_value="UNRESOLVABLE",
+            detail=f"Cannot resolve repo_root ({type(exc).__name__}: {exc}).",
+        ))
 
     resolved_sources: list[Path] = []
     for raw in cleaned_anchors:
@@ -738,7 +755,20 @@ def acquire_formal_packet(
         if not cleaned:
             missing_anchors.append(raw)
             continue
-        p = (root / cleaned).resolve()
+        try:
+            p = (root / cleaned).resolve()
+        except (OSError, RuntimeError) as exc:
+            missing_anchors.append(raw)
+            path_unresolvable = True
+            conflicts.append(SourceConflict(
+                code=FORMAL_PATH_UNRESOLVABLE,
+                left_source="anchor_path",
+                left_value=raw,
+                right_source="filesystem",
+                right_value="UNRESOLVABLE",
+                detail=f"Cannot resolve formal anchor {raw!r} ({type(exc).__name__}: {exc}).",
+            ))
+            continue
         try:
             p.relative_to(root)
         except ValueError:
@@ -954,6 +984,8 @@ def acquire_formal_packet(
 
     if missing_anchors:
         coverage_gaps.append(f"MISSING_ANCHORS:{len(missing_anchors)}")
+    if path_unresolvable:
+        evidence = "conflict"
 
     formal_pkt = FormalPacket(
         declaration=declaration,

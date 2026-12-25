@@ -57,6 +57,7 @@ from mirror.freeze_locks import (
 )
 from mirror.receipt_adapters import (
     NANODA_V3_BUNDLE_SCHEMA,
+    NANODA_V3_CONTRADICTED_REASON_CODES,
     NANODA_V3_MODULE_SCHEMA,
     _v3_compute_closure,
     validate_nanoda_v3_receipt,
@@ -633,9 +634,16 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
                 validate_nanoda_v3_receipt(entry("Dao.Gap"), repo_root=root), "CLOSURE_FILE_MISSING"
             )
 
-    def _claim(self, entry_or_bundle: dict, declaration: str, *, root: Path = REPO_ROOT) -> dict:
+    def _claim(
+        self,
+        entry_or_bundle: dict | None,
+        declaration: str,
+        *,
+        root: Path = REPO_ROOT,
+        anchor: str | None = None,
+    ) -> dict:
         parts = declaration.split(".")
-        rel = next(  # the longest module prefix with a source file is the anchor
+        rel = anchor or next(  # the longest module prefix with a source file is the anchor
             r
             for r in ("formal/" + "/".join(parts[:end]) + ".lean" for end in range(len(parts), 1, -1))
             if (root / r).is_file()
@@ -845,6 +853,88 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
             self._assert_fail_closed(
                 validate_nanoda_v3_receipt(barrel_claim, repo_root=root), "BARREL_CLAIMED_VERIFIED", tampered=True
             )
+
+    def test_v3_invalid_imported_module_name_blocks_end_to_end(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_name:
+            root = self._toy_repo(Path(tmp_name).resolve())
+            odd = root / "formal" / "Dao" / "Core" / "Odd.lean"
+            odd.write_text("import Dao.Core.\u00aba-b\u00bb\ntheorem x : True := trivial\n", encoding="utf-8")
+            entry = {
+                "schema": NANODA_V3_MODULE_SCHEMA,
+                "module": "Dao.Core.Odd",
+                "source_sha256": hashlib.sha256(odd.read_bytes()).hexdigest(),
+                "closure_sha256": "0" * 64,
+                "export_sha256": "a" * 64,
+                "status": "VERIFIED",
+                "checked_declarations": 1,
+                "axioms": [],
+            }
+            res = validate_nanoda_v3_receipt(entry, repo_root=root)
+            self._assert_fail_closed(res, "INVALID_CLOSURE_MODULE_NAME")
+            self.assertIn("INVALID_CLOSURE_MODULE_NAME", NANODA_V3_CONTRADICTED_REASON_CODES)
+            barrel_like = {k: entry[k] for k in ("schema", "module", "source_sha256", "closure_sha256")}
+            res_io = validate_nanoda_v3_receipt({**barrel_like, "status": "IMPORT_ONLY"}, repo_root=root)
+            self._assert_fail_closed(res_io, "INVALID_CLOSURE_MODULE_NAME")
+            self._assert_claim_blocked(
+                self._claim(entry, "Dao.Core.Odd.x", root=root), "INVALID_CLOSURE_MODULE_NAME"
+            )
+            # A malformed primary module name stays a schema problem, not a closure one.
+            bad_primary = validate_nanoda_v3_receipt({**entry, "module": "Dao.Core.\u00aba-b\u00bb"}, repo_root=root)
+            self.assertEqual(bad_primary["reason_code"], "INVALID_MODULE_NAME")
+
+    def test_v3_child_module_symlink_loop_blocks_coverage(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_name:
+            root = self._toy_repo(Path(tmp_name).resolve())
+            loop = root / "formal" / "Dao" / "Core" / "Foo" / "Loop.lean"
+            loop.symlink_to(loop)
+            self.assertFalse(loop.is_file())  # Python 3.11 hides ELOOP here; stat() does not
+            foo = self._toy_entry(root, "Dao.Core.Foo")
+            target = "Dao.Core.Foo.Loop.x"
+            res = validate_nanoda_v3_receipt(foo, repo_root=root, expected_target=target)
+            self._assert_fail_closed(res, "TARGET_MODULE_MISMATCH")
+            self.assertIn("Dao.Core.Foo.Loop", res["detail"])
+            plural = {
+                "schema": NANODA_V3_BUNDLE_SCHEMA,
+                "modules": [{k: v for k, v in foo.items() if k != "schema"}],
+            }
+            plural["digest_sha256"] = _bundle_digest(plural)
+            res_plural = validate_nanoda_v3_receipt(plural, repo_root=root, expected_target=target)
+            self._assert_fail_closed(res_plural, "TARGET_MODULE_MISMATCH")
+            # A child path that is genuinely absent still lets the module cover its declaration.
+            own = validate_nanoda_v3_receipt(foo, repo_root=root, expected_target="Dao.Core.Foo.Absent.x")
+            self.assertEqual(own["reason_code"], "CALLER_DECLARED_DIGEST_CONSISTENT", own.get("detail"))
+
+    def test_unresolvable_anchor_and_repo_root_block_without_raising(self) -> None:
+        from mirror.evidence_packet import FORMAL_PATH_UNRESOLVABLE, acquire_formal_packet
+
+        with tempfile.TemporaryDirectory() as tmp_name:
+            base = Path(tmp_name).resolve()
+            root = self._toy_repo(base)
+            # Looping primary anchor (formal/Dao/Loop.lean -> itself).
+            res = self._claim(None, "Dao.Loop.x", root=root, anchor="formal/Dao/Loop.lean")
+            self._assert_claim_blocked(res, FORMAL_PATH_UNRESOLVABLE)
+            loop_entry = {
+                "schema": NANODA_V3_MODULE_SCHEMA,
+                "module": "Dao.Loop",
+                "source_sha256": "0" * 64,
+                "closure_sha256": "0" * 64,
+                "status": "IMPORT_ONLY",
+            }
+            res_receipt = self._claim(loop_entry, "Dao.Loop.x", root=root, anchor="formal/Dao/Loop.lean")
+            self._assert_claim_blocked(res_receipt, FORMAL_PATH_UNRESOLVABLE)
+
+            # Looping repo root.
+            root_loop = base / "root-loop"
+            root_loop.symlink_to(root_loop)
+            res_root = self._claim(loop_entry, "Dao.Loop.x", root=root_loop, anchor="formal/Dao/Loop.lean")
+            self._assert_claim_blocked(res_root, FORMAL_PATH_UNRESOLVABLE)
+            v3_root = validate_nanoda_v3_receipt(loop_entry, repo_root=root_loop)
+            self._assert_fail_closed(v3_root, "CLOSURE_FILE_MISSING")
+            packet = acquire_formal_packet(
+                ["formal/Dao/Loop.lean"], declaration="Dao.Loop.x", receipt=loop_entry, repo_root=root_loop
+            )
+            self.assertEqual(packet.evidence, "conflict")
+            self.assertIn(FORMAL_PATH_UNRESOLVABLE, {c.code for c in packet.conflicts})
 
     def test_v3_barrel_only_bundle_vouches_for_no_proof(self) -> None:
         from mirror.evidence_packet import acquire_formal_packet
