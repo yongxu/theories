@@ -136,6 +136,7 @@ require_explicit_spine = true
 "Dao.Core.Structure.CoupledWeb" = "spine"
 "Dao.Core.Structure.CoveringAndGluing" = "spine"
 "Dao.Core.Structure.DynamicWriteGraph" = "spine"
+"Dao.Core.Structure.EncounterSediment" = "spine"
 "Dao.Core.Structure.GluingObstruction" = "extension"
 "Dao.Core.Structure.GroupFactorization" = "spine"
 "Dao.Core.Structure.HeytingCoproduct" = "extension"

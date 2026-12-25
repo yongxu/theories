@@ -11,6 +11,7 @@ import Dao.Core.Structure.CausalCompression
 import Dao.Core.Structure.CoupledWeb
 import Dao.Core.Structure.CoveringAndGluing
 import Dao.Core.Structure.DynamicWriteGraph
+import Dao.Core.Structure.EncounterSediment
 import Dao.Core.Structure.GroupFactorization
 import Dao.Core.Structure.HorizonAtlas
 import Dao.Core.Structure.OpenCarrierDynamics
