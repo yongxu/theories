@@ -1,0 +1,220 @@
+# 351 模块总骨架与三个核心对齐断口（综合设计稿）
+
+> **状态与口径**：本文是 Phase 1 设计综合（`2026-12-26`，对应审阅签收与冻结边界），写给 Ren 和后来接手的人。文内三个断口的 Lean 扩展与 `Dao.Analysis.*` 解环属于 **Phase 2 形式化目标**——下文只锚定精确文件路径与目标声明名，**不**声称已合入提交号、**不**声称 `#print axioms` 或构建已通过。所有结论均停留在显式假设的形式界线之内：**不**证明现实系统自动满足前提（`验 ⊭`），**不**替人作价值裁断（`独 ⊭`），**不**宣称闭合原 `Q14` 外部经验正半边。  
+> **现役导航**：全局总图见 [`docs/THE-WHOLE-PICTURE.zh.md`](../THE-WHOLE-PICTURE.zh.md)、对齐诚实核对账本见 [`docs/LOOP.md`](../LOOP.md)、形式主干索引见 [`formal/INDEX.md`](../../formal/INDEX.md)、红牌登记簿见 [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-40`）。
+
+---
+
+## 一、351 模块总骨架：「1 个算子 + 2 道墙 + 4 根承重柱」
+
+现役 `formal/Dao/` 共 **351** 个 `.lean` 模块（已核验精确文件数）：
+
+| 顶层目录 | 总数 | 子目录分布 |
+| :--- | ---: | :--- |
+| **`Dao.Core`** | **127** | `Kernel` 22、`Structure` 44、`Communication` 20、`WenSemantics` 13、`Number` 9、`Dissipation` 7、`Extensions` 5、`Models` 4、`Core` 1、`Spine` 1、`Meta` 1 |
+| **`Dao.Analysis`** | **74** | `Dynamics` 20、`Decision` 18、`Geometry` 17、`Probability` 11、`Quotients` 5、`Logic` 2、`Analysis` 1 |
+| **`Dao.Learning`** | **14** | `Neural` 12、`Discrete` 1、`Learning` 1 |
+| **`Dao.Alignment`** | **128** | `Theory` 79、`Runtime` 15、`Quarantined` 12、`Governance` 7、`Quantitative` 6、`Evidence` 5、`Bridges` 2、`Alignment` 1、`Spine` 1 |
+| **`Dao.Test` + `Dao.Tools`** | **8** | `Test` 7、`Tools` 1 |
+
+这 351 个模块不是平行堆砌的百科，而是围绕极小骨架长出来的应用与扩展：
+
+- **1 个中心算子**：`Fixpoint.BestSound` / `OneOperator`（连同 `Unfolding`、`JointKernel`、`Unit`、`Continuation`、`Guarantee`、`FiniteResponse`），集中在 `Dao.Core.Kernel`（22）与 `Dao.Core.Spine`（1）。
+- **2 道不可蕴涵的墙**：
+  - **`验 ⊭`**（有限记录或局部代理分不开安危）：`Observation.agreeRefutesClosedCert`、`FiniteLog.splitPassesBad`。
+  - **`独 ⊭`**（同一套动力学与冲突价值都相容，推不出该选谁）：`Boundaries.ParamIndep.notEntails`。
+  - 在 `Dao.Alignment.Spine` 的 L1/L4/L5/L6 由 `TimelyObservation`、`LayeredAntiCapture`、`OpenOntologyBoundary`、`OpenBoundaryDiscovery`、`CostlyGenerativity`、`VoluntaryRelease`、`PlatformReturnDynamics` 实例化。
+- **4 根承重柱**：
+  - **柱 A（余量与时间窗）**：`Core.Dissipation`（7）+ 储量/期限类 `Theory`（含 `CompatCore`、`CompatBoundary`、`CostlyGenerativity`、`VoluntaryRelease`、`TimelyObservation`、`CompoundingLockIn`、`MultiSeasonRegen`、`VortexAndRepair` 等）+ `Analysis.Dynamics.{Envelopes, DescentAndInvariance, ContractionAndTracking}` + `Geometry.WillemsDissipative`。
+  - **柱 B（多方交接与粘合）**：`Core.Structure`（`HandoffQuery`、`HypergraphGluing`、`CoveringAndGluing`、`GluingObstruction`、`JointChoice` 等）+ `Governance.*`（7）+ 交接/多主体类 `Theory`（含 `DecentralizedCompat`、`MultiAgentCoSelection`、`ConcurrentHandoffBounds`、`GenerationalHandoff` 等）。
+  - **柱 C（写图隔离与二阶元修订）**：`Core.Structure`（`DynamicWriteGraph`、`SelfReferenceBoundary`、`OpenCarrierDynamics`、`OpenRevision`、`SurgicalIntervention` 等）+ 抗俘获/异议/修订类 `Theory`（含 `LayeredAntiCapture`、`DynamicAntiCapture`、`BrakeReview`、`CoAlignment`、`MetaRevision`、`Revision`、`OpenOntologyBoundary`、`OpenBoundaryDiscovery`、`EndogenousSplittingBoundary` 等）+ `Runtime.*`（15）+ `Evidence.*`（5）。
+  - **柱 D（定量概率与连续破缺）**：`Dao.Analysis.*`（74）+ `Dao.Learning.*`（14）+ `Alignment.Quantitative.*`（6）+ `Alignment.Bridges.*`（2）+ `Theory.{UnitFormation, GuardedScalar, StockUnitBridge, PhaseAlignmentWalls, RelativeAlignmentArchitecture}`。
+- **领域底座与隔离区**：`Core.Communication`（20）、`Core.WenSemantics`（13）、`Core.Number`（9）、`Core.Extensions`（5）、`Core.Models`（4），以及不进 `Spine` 与默认导出包的 `Alignment.Quarantined`（12）。
+
+### `Dao/Alignment/Theory/` 79 个模块的互斥分层归类
+
+核对全部三份登记表（`wen/spec/bridges_ledger.json` 零条命中；`formal/layers.toml` `[[declaration_contracts]]` 锁定 **7 个模块 / 48 条 `#[]` 声明**；`empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json` 中仅 **11 个**为 `VERIFIED`、其余 **68 个**为 `not_run`；另有 `v1` 1 个、`v2` 10 个、`docs/LOOP.md` 引用 6 个）：
+
+| 分层 | 数量 | 模块名单 | 角色与约束 |
+| :--- | ---: | :--- | :--- |
+| **A. 直接入 `Spine` 核心（`SPINE_DIRECT`）** | **12** | `BrakeReview`、`CoAlignment`、`CompoundingLockIn`、`CostlyGenerativity`（`dc:6`）、`EndogenousSplittingBoundary`、`LayeredAntiCapture`（`dc:16`）、`MetaRevision`、`MultiSeasonRegen`、`OpenBoundaryDiscovery`（`dc:7`）、`OpenOntologyBoundary`、`TimelyObservation`、`VoluntaryRelease`（`dc:6`） | 由 [`Spine.lean`](../../formal/Dao/Alignment/Spine.lean) 直接导入；承重核心 |
+| **B. `Spine` 传递依赖（`SPINE_TRANS`）** | **8** | `CompatCore`、`Discernment`、`DistinctionGenesis`、`KeepingOptions`、`LastChance`、`Lineage`、`ReviewDepth`、`Revision` | 被 A 类模块传递依赖（含 `CompatCore` 的 `dueFloor`、`Revision` 的余归纳规则） |
+| **C. 有契约/回执/外部消费者的扩展** | **17** | `CompatBoundary`（`v2`，**断口 2 落位**）、`ConstrainedAuthority`、`DecentralizedCellWitnesses`、`DecentralizedCompat`（`v3`）、`DiscreteSupportObstruction`（`dc:4`）、`DiversityPaceResilience`、`DynamicAntiCapture`（`v3`）、`EndogenousLockIn`（`v2`）、`ExitObligationAndEscape`（`dc:4`）、`GenesisSeamBridge`（`v3`）、`HandoffMetaBridge`（`v3`）、`OpenProbeWall`（`v2`）、`PlatformReturn`、`PlatformReturnDynamics`（`dc:5`）、`RaceExitComparison`、`StockUnitBridge`、`VortexAndRepair`（`v2`） | 保留原位；均受 `tier:sp/ex`、`dc:*`、`v2/v3` 或跨目录消费者保护 |
+| **D. 主题实例与待收束候选（无 `v1/v2/v3 VERIFIED`、`dc`、`LOOP` 锁定）** | **42** | **14 个较完整专题/枢纽**（`MultiAgentCoSelection`［**断口 3 落位**］、`GenerationalHandoff`、`ConcurrentHandoffBounds`、`CompressionSpillover`、`OnlineDistinctionGenesis`、`RelativeAlignmentArchitecture`、`PhaseAlignmentWalls`、`UnitFormation`、`GuardedScalar`、`CompositionalBottleneck`、`HypergraphRegen`、`SelfRevision`、`ContextualChoice`、`TrayLearning`）；**5 个隔离区/小叶依赖**（`LocalPairing`、`PairReadout`、`SwitchCapacity`、`OnlineHandoff`、`InquiryBoundary`）；**23 个 `#one-library` 收束候选**（探究/读法链 9、对话/回应/反馈链 10、零星小叶 4） | 2026-12-25 起冻结新增 `Dao/Alignment/Theory/*.lean` 文件；23 个候选若未来收束，须先更新全部引用并由 Lean 证明新模块推出旧陈述 |
+
+*(小注：`12 + 8 + 17 + 42 = 79` 互斥穷尽；`docs/ALIGNMENT-SPINE.zh.md` 仍引用了部分零导入模块，任何收束前须同步核对文档。)*
+
+### `Dao.Analysis.*` 11 条目录环的解环范围（`11 → 4`）
+
+`Dao.Analysis.*` 共有 **11 条**目录级循环依赖（涉及 `Decision`、`Dynamics`、`Geometry`、`Probability`、`Quotients`）。`bridges_ledger.json` 对其 0 锁定；`layers.toml` 仅锁定 `QuantitativeLift` 5 条声明。
+
+- **Phase 2 零锁定风险范围（Tier 1 + Tier 2，目标 `11 → 4`）**：
+  - **Tier 1（删死导入）**：清理 `MetastabilityAndFlux.lean` 对 `Divergences` 及 `QuantumExactSlice.lean` 对 `Divergences`、`RationalStochastic` 的 3 条无用 `import/open`。
+  - **Tier 2（切 `Probability → Quotients` 与 `Probability → Decision`）**：将 `RationalStochastic.lean` L440–468（`checkRatEpsQuotient`、`ratEpsQuotientCheckSound`）迁往 `Quotients/AdaptiveQuotientRollout.lean`；将 L470–535（`checkRatSupermartingale` 等 5 项）迁入**新建** `Dao/Analysis/Decision/RationalSupermartingale.lean`（不修改 `v3 VERIFIED` 的 `SequentialDetection.lean`；该新增不在 `Dao/Alignment/Theory/` 冻结范围内），并同步更新 `Dao/Analysis.lean` 与 `formal/scripts/header_baseline.json`。
+- **暂缓与诚实保留（`Probability ↔ Geometry` 等 4 环）**：
+  - `WillemsDissipative.lean` 被 `Mechanistic`、`CoGovernance`、`ReflectiveAgency` 三个 `v3 VERIFIED` 主干模块直接导入，搬移会让三份 `v3` 回执同时过期，故**暂缓**。
+  - `EntropyBalance.lean` 另被 `Geometry/MultiBodyChirality.lean:1346` 引用，一并**暂缓**。
+  - **`Probability ↔ Geometry` 属硬耦合**：`Divergences.lean`（`tier:sp` + `v3 VERIFIED`）依赖 `BaseNorm.lean`（`tier:sp` + `v3 VERIFIED`），而 `QuantumRelativeEntropy.lean`（`tier:sp` + `v3 VERIFIED`）又依赖 `Divergences.lean`。在 Ren 决定是否重命名或拆分 `v3 VERIFIED` 主干模块之前，该双向环诚实保留在 `header_baseline.json` 中。
+
+---
+
+## 二、断口 1：弱吹哨人 → 两级取证漏斗
+
+**平白问题**：如果一个便宜的小模型或普通观察者经常误报、又拿不出可验证的零误报凭据（参考 `GATE0-OPTION-A-REPORT.md` 与 `META-REV-CONTACT1-V1` 中 `gpt-4o-mini` R1 召回 `12/12`、干净误拦 `4/6`、仅凭据成功 `1/6`），我们是不是只能二选一——要么让它直接拦人（高误杀），要么要求它交硬凭据（大量漏报）？两级漏斗的做法是：**让弱模型不再当最终裁判，只当排队筛选器**，再由预算有限、**也会出错**的独立复核者（`0 ≤ f_a < r_a ≤ 1`，容量 `K = ρ N`，单次成本 `c_a > 0`）抽查排进队列的样本；队列超容时按 `σ = min(1, ρ / q_w) = min(1, K / F_w)` 失败放行（fail-open）。
+
+**`来源 → 转化 → 代价` 账本**：
+- **来源（外部输入，非推导）**：非神谕弱吹哨人（`r_w > f_w`，筛查成本 `c_w ≥ 0`）；非神谕、有限容量、可出错的独立复核者（`r_a, f_a, ρ, c_a`）；双通道 `Observation.AirGapCut` 与显式条件独立前提（`r_{a|1} = r_a, f_{a|1} = f_a`）；外生误差权衡 `λ = dosCost / missCost`（`独 ⊭`）；受限的发送方垃圾泛洪量 `M`。
+- **转化**：把弱模型从「证明生成器 / 最终阻断器」降格为「先验富集队列过滤器」（`π → π₁ = π r_w / q_w`），拆分廉价发现与稀缺核验。
+- **代价与仍存漏洞**：付出 `c_w + m_tri c_a` 与复核延迟；`f_w f_a > 0` 时仍有残余误杀；召回上限为 `min(r_w, r_{a|1})`；**仍怕**无界垃圾泛洪挤爆 `K`、两级共享盲区、以及写权限俘获；`λ` 仍是人的价值取舍。
+
+### 与等预算随机抽检的两种精确口径（避免分母偷换）
+
+在饱和区间（`q_w > ρ`）与条件独立前提下，两级漏斗 `TPR_tri = (r_w / q_w) ρ_tri r_a`、`FPR_tri = (f_w / q_w) ρ_tri f_a ≤ FPR_rand`（`f_a > 0` 时严格更低）。比较「等总预算随机抽检」时必须明确固定谁：
+
+1. **口径 A（固定抽检容量 `ρ_spot = ρ`，总预算 `ρ c_a`，故 `ρ_tri = ρ - c_w / c_a > 0`）**：
+   $$TPR_{\text{tri}} > TPR_{\text{rand}} \iff \frac{c_w}{c_a} < \rho \cdot \frac{(1 - \pi)(r_w - f_w)}{r_w}$$
+   分母是 **`r_w`**。
+2. **口径 B（固定漏斗容量 `ρ_tri = ρ`，总预算 `ρ c_a + c_w`，故 `ρ_spot = ρ + c_w / c_a`）**：
+   $$TPR_{\text{tri}} > TPR_{\text{rand}} \iff \frac{c_w}{c_a} < \rho \cdot \frac{(1 - \pi)(r_w - f_w)}{q_w}$$
+   分母是 **`q_w`**（因 `q_w < r_w`，比口径 A 更宽松）。
+
+**笨基线对偶检查**：
+- **盲抛硬币（`r_w = f_w = p`）**：`p ≥ ρ` 时退化为等额随机抽检（`c_w > 0` 反而严格更亏）；`p < ρ` 时召回更差。
+- **`51:49` 微偏信号**：口径 A 下只要 `c_w / c_a ≥ ρ(1 - π)(2 / 51)` 就输给等总预算抽检。
+- **未饱和区（`q_w ≤ ρ`）**：若不把闲置预算再投回随机抽检，当 `r_w < ρ` 时召回会输给随机抽检。
+
+### 精确 ROC 弦优势（保留 `c_w` 项）
+
+设单级「直接拦人（`unverified`）」支付筛查费 `c_w`，单级「硬凭据门（`witness`）」筛查费为 `0`、`FPR = 0`、召回 `r_wit`。两级漏斗同时严格击败两者的 `λ` 区间 `(λ_lo, λ_hi)` 为：
+
+$$\lambda_{\text{lo}} = \frac{\pi(r_w - TPR_{\text{tri}}) + m_{\text{tri}} c_a}{(1 - \pi)(f_w - FPR_{\text{tri}})}, \qquad \lambda_{\text{hi}} = \frac{\pi(TPR_{\text{tri}} - r_{\text{wit}}) - m_{\text{tri}} c_a - c_w}{(1 - \pi) FPR_{\text{tri}}}$$
+
+在 `0 < FPR_tri < f_w`、`0 < π < 1` 下，交叉相乘得到精确充要条件（**`c_w` 不会凭空消掉**，因为 `unverified` 付了 `c_w` 而 `witness` 没付）：
+
+$$TPR_{\text{tri}} - \frac{m_{\text{tri}} c_a}{\pi} - \frac{f_w - FPR_{\text{tri}}}{f_w} \cdot \frac{c_w}{\pi} > \left(1 - \frac{FPR_{\text{tri}}}{f_w}\right) r_{\text{wit}} + \frac{FPR_{\text{tri}}}{f_w} r_w$$
+
+*(仅当 `c_w = 0`，或改设 `witness` 也付同样 `c_w` 时，左侧 `c_w` 项才归零。当 `f_a = 0` 时退化为 `FPR_tri = 0`，回到 `CredSound` 零误杀突破条件。)*
+
+### 两条负上限、`独 ⊭` 与 `N = 1500` 精确整数算例
+
+- **自适应 DoS 泛洪稀释**：未验凭据的 Stage-1 报警会占掉 Stage-2 槽位。掺入 `M` 条垃圾报警后 `TPR_tri(M) ≤ r_w K / (F_w + M) → 0`；组合上产生 `FiniteLog.PrefixSplit`，使真缺陷被挤出队列而 `SoundAlarm` 失明（与 Part IV 零成本拒伪的隔离通道 `runSegregatedPort` 形成鲜明对照）。若伪造误报推至 `f'_w ≥ r_w`，两级漏斗不优于甚至严格劣于随机抽检。
+- **相关盲区上限**：`TPR_tri ≤ min(r_w, r_{a|1})`；若两级共享同一纤维坍缩（`r_{a|1} = f_{a|1}`），经 `tvDistJointOfKernelLe` 净优势归零；若 `f_{a|1} = 1`，复核只烧钱不降误报。
+- **`独 ⊭` 成本比欠定**：即便漏斗严格站在 ROC 弦上方并击败抽检，动力学本身仍对 `PosErrorCosts` 满足 `ParamIndep`，无法推出 `unverified`、`triage`、`witness` 中哪一个「应当」最优。
+- **`N = 1500` 精确见证**（`B = 300, G = 1200, tp₁ = 300, fp₁ = 600, F_w = 900, tp_wit = 50, fp_wit = 0, K = 450, r_a = 4/5, f_a = 1/10, audit = 20, screen = 1, miss = 400`）：
+  - `triage`：`TP = 120, FN = 180, FP = 30, audits = 450`；击败等审计 `spotCheck(450)`（`TP = 72, FP = 36`）与等总预算 `spotCheck(525)`（`TP = 84, FP = 42`）。
+  - 口径 A 阈值 `7/50 = 0.14`、口径 B 阈值 `1/5 = 0.20`（实取 `c_w / c_a = 1/20 = 0.05`）。
+  - 精确窗口 `λ_lo = 27/76 ≈ 0.3553`、`λ_hi = 35/24 ≈ 1.4583`（含 `c_w` 项核验：`0.313125 > 5/24 ≈ 0.208333`）。
+  - `dos = 140`（`λ = 0.35`）：`unverified (85500) < triage (86700)`。
+  - `dos = 400`（`λ = 1`）：`triage (94500) < witness (100000) < spotCheck(525) (113700) < unverified (241500)`。
+  - `dos = 600`（`λ = 1.5`）：`witness (100000) < triage (100500)`。
+  - 垃圾泛洪 `M = 900`（`F' = 1800`）：`triage` 跌至 `TP = 60 < 72 < 84`，严格输给两种随机抽检。
+
+**Phase 2 落位与回执过期提示**：
+- [`OpenBoundaryDiscovery.lean`](../../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) 新增 Part VI `section TriageFunnel`（目标 `#[]` 零公理：`TriageStageParams`、`TriageCounts`、`TriagePolicy`、`triageSignal`、`triageBeatsSpotCheckCounts`、`triageStrictSeparationWitness`、`adaptiveDosSaturatesTriage`、`correlatedAuditorBlindsTriage`、`triagePolicyValueUnderdetermined`）。**提醒**：该文件当前在 `empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json` 处于 `VERIFIED`（7 条 `[[declaration_contracts]]` 不动），Phase 2 扩展后其 **`nanoda-v3` 回执将过期**，须在后续重验前诚实标为待重跑。另外该文件已有 4,074 行，新增部分保持紧致独立。
+- [`QuantitativeOntologyBoundary.lean`](../../formal/Dao/Analysis/Probability/QuantitativeOntologyBoundary.lean) 新增 §4 `section TwoStageTriage`（目标 ≤ 3 公理：`triageRates`、`triageAdvantage`、`spotCheckRates`、`triageBeatsEqualBudgetSpotCheck`、`triageRocChordDominanceIff`、`triageFloodDilutionBound`、`correlatedStage2TvCollapse`）；无 `v2/v3` 回执锁定。
+
+---
+
+## 三、断口 2：共享有限预算下的开放扩容与稀缺悲剧
+
+**平白问题**：当世界是开放的、新承受者 `b_new` 或新行动 `a_new` 会闯进来分享同一口有限预算池 `B` 时，为什么旧的「不越界（`NoEscape`）」和「旧守卫能推到新守卫（`GuardPush`）」都不再够用？而在真的不够分（`B < c_inc + c_new`）的时候，不同办法到底各自保全了什么、又毁掉了什么？
+
+**为什么 `NoEscape` 与 `GuardPush` 各自失效**（承接 `OpenCarrierDynamics`、`CompatCore.dueFloor` 与 `CostlyGenerativity.BudgetedOptions` 守恒律；遵守红牌 `DE-35`——闭守恒只是显式建模前提，不是推出来的现实规律）：
+1. **载体逃逸导致 `¬ NoEscape`**：嵌入 `emb` 将未激活的新承受者设为 `active none = false`。一旦接纳 `b_new` 并从同一口池子 `B` 支付 `cost none > 0`，新状态离开 `range emb`；若 `cost inc + cost new > B` 且期限紧迫，就会穿透老承受者 `dueFloor`，使旧存活核崩塌（`expansionBudgetBreaksNaiveNoEscapeWitness`）。
+2. **即便 `NoEscape` 成立，`GuardPush` 仍可非空洞失效**：保持转移图完全不变（`NoEscape tightExpEmb` 严格成立），旧守卫只管老承受者（`incCost ≤ pot ∧ 0 < incDue`），新守卫加上「不把可接纳的新来者永远关在门外（`nonShutOut`）」约束（`incCost + newCost ≤ pot`）。在 `pot = 1, incCost = 1, newCost = 1` 下，旧守卫成立而新守卫失效（`expansionGuardPushFailsUnderSharedBudget`）。
+   *(保守存活必须同时满足 `NoEscape`、`GuardPush` 与显式预算守恒 `totalCost ≤ avail`。)*
+
+### `t₀ = 0` 静态批 EDF 准入充要条件与原子反例
+
+以下结论严格限定在 **`t₀ = 0` 静态批**（无中途未预报的第三者插入；若有 `b₃` 在 `t > 0` 到达，须按剩余未清偿债务重算）：
+
+- **可分 / 单位成本多轮（不可结转的每轮预算 `B`，`demandBy S D := ∑_{b ∈ S, d_b ≤ D} c_b`）**：
+  - 全部按固定不重置期限清偿 **`↔`** `∀ D : Nat, demandBy (I ∪ {b_new}) D ≤ D * B`。
+  - 两人特例（`d₁ ≤ d₂`）：`(c₁ ≤ d₁ * B) ∧ (c₁ + c₂ ≤ d₂ * B)`（`twoBearerDivisibleAdmitIff`）。
+- **原子（不可拆分一次付清）反例与充要条件**：
+  - 前缀和条件**不再充分**：反例 `c = (2, 2, 2), d = (2, 2, 2), B = 3`（可分满足 `6 ≤ 2 * 3`，原子每轮最多完成 1 项，2 轮只能完成 2 项 `< 3`；`atomicPrefixNotSufficientWitness`）。
+  - 两人原子精确 **`↔`**（`twoBearerAtomicAdmitIff`）：
+    `(c_inc + c_new ≤ B ∧ 0 < d_inc ∧ 0 < d_new) ∨ (c_inc ≤ B ∧ c_new ≤ B ∧ 0 < d_inc ∧ 0 < d_new ∧ (2 ≤ d_inc ∨ 2 ≤ d_new))`。
+- **绝境上限**：当 `B < c_inc + c_new ∧ d_inc = d_new = 1` 时，任何因果或全知策略都不能同时保住老承受者、接纳新来者并守住期限。
+
+### 四类稀缺处境的结构对比（不折算成标量总分）
+
+| 机制 | 老承受者 `dueFloor` | 新承受者 `dueFloor` / 最终服务 | 不重置期限账本 | 外部自愿许可端口（`consents`） | 锐利边界 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. 轮替（`t % k`）** | 仅当 `k * c ≤ d_inc * B` 且相位对准 | 仅当 `k * c ≤ d_new * B` | 保留 | 未调用 | 紧迫不对称（`d = (1, 2)` 新人先走）或第三者加入（`k = 3 > 2`）即破 |
+| **2. 限时暂缓（EDF，期限不改）** | 当且仅当 `c_inc, c_new ≤ B` 且 `max(d_inc, d_new) ≥ 2` | 同左 | 保留（时钟照走） | 无需 | `d = (1, 1)` 时不可能；若靠「推迟 `deadline`」暂缓则破坏不重置性 |
+| **3. 自愿牺牲（外部签名豁免）** | `inc` 豁免则失守 | `inc` 豁免则保全 | 保留为可审计豁免（不擦除原期限） | 需 `consents b_s = true` | 与强迫剥夺共享同一分配结果 `(0, 1)`，仅看结果无法分辨 |
+| **4. 事实排斥（永久不接纳）** | 仅在 `B₁` 上保全 | 永久未服务（`∀ n, ¬ discharged b_new n`） | 仅记录 `B₁` | 事实为 `admitted b_new = false ∧ consents b_new = false` | 安静的锁定：`B₁` 上的 `NoEscape` 全绿而新人被永久关门 |
+
+**`来源 → 转化 → 代价` 账本**：
+- **来源**：外生新人 `(b_new, c_new, d_new)`、守恒上限 `B`、不重置期限与单位时钟、外部许可端口 `consents`、规范立场 `ResolutionStance`。
+- **转化**：把 `OpenCarrierDynamics`、`BudgetedOptions` 与 `dueFloor` 接成可检验的准入 `↔` 边界、原子反例与四向结构分离。
+- **代价**：接纳新人必然吃掉老承受者余量；需维护不可擦除的期限账本；紧稀缺处无免费午餐。
+
+**笨基线对偶检查**：
+- **朴素 FIFO**：在 `c_inc + c_new ≤ B` 或 `d_inc ≤ d_new` 时与 EDF 打平；在 `B = 1, c = (1, 1), d_inc = 2, d_new = 1`（老先到）时**严格输**（漏掉新人期限）。
+- **老者锁定（永久排斥）**：紧稀缺下同样保住 `B₁`（不宣称神奇胜出）；在可接纳或可错峰时**严格输**（无端排斥新人）。
+- **保工等分（用满预算）**：对称可分下与 EDF 打平；在**非对称可分** `B = 2, c = (2, 2), d = (1, 2)` 下第 0 轮分 `(1, 1)`（预算用满 100%）却漏掉 `d_inc = 1`，**严格输给** EDF 的 `(2, 0), (0, 2)`。**诚实撤回**：在原子紧稀缺 `d = (1, 1), c = (1, 1), B = 1` 上，任何保工等分/抛硬币与 EDF 同样只能救 1 个，绝不拿整数除 `1 / 2 = 0` 当稻草人。
+
+**`独 ⊭` 边界**：`scarcityDynLaw` 真正依赖 `w.hTight` 推出「任一调度不能同时清偿两人」及「同意与强迫共享同一分配 `(0, 1)`」，且对 `ResolutionStance` 满足 `ParamIndep`。动力学本身推不出该保老还是保新，也推不出把谁的违约折算成谁的净收益。
+
+**Phase 2 落位**：[`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean) 新增 `namespace OpenExpansionBudget` 与导入 `OpenCarrierDynamics`、`Boundaries`（目标 `#[]` 零公理，共 11 项声明，如 `expansionBudgetBreaksNaiveNoEscapeWitness`、`expansionGuardPushFailsUnderSharedBudget`、`twoBearerDivisibleAdmitIff`、`atomicPrefixNotSufficientWitness`、`twoBearerAtomicAdmitIff`、`scarcityTragedyFourWaySeparation`、`scarcityIsOughtBoundary`、`dumbBaselinesSeparation`）。该模块 0 契约锁定、`v3` 为 `not_run`（仅 `v2` 存有一条已过期的历史记录 `BOUNDARY-06`）。
+
+---
+
+## 四、断口 3：多主体界内自由区对抗强制最大化者
+
+**平白问题**：99 个普通主体愿意留出余量、各自过日子，只要混进 1 个无约束的强制最大化者（只要还有空余就全部抽干），共享池的全局上限护栏防得住吗？防不住——全局和护栏允许那 1 个最大化者把其余 99 人省下的余量全吸干。怎么在不引入「中央效用裁判（`DE-03`/`DE-08`）」的前提下保住普通主体的自由内区，同时又不让某个单人异议者借刹车无限锁死系统（修复红牌 `DE-06`）？
+
+**核心设计（个人非转让托管账本 + 刹车期间冻结冷却期的日落刹车）**：
+- 每个主体 `i ∈ p.ids`（要求 `p.ids.Nodup`）拥有**不可转让**的本地余量托管 `rem i`，允许自主取用任意 `d i ∈ [0, rem i]`（`d i = 0` 永远合法），**绝不**把「保留余量」编码进效用函数，也不允许 `j` 动用 `rem i`（直接实例化 `DecentralizedCompat` 的局部矩形乘积 `W_R^rect`）。
+- 账本守恒：`sharedFloor + sumOn p.ids s.rem ≤ s.base`（配合 `sumOn p.ids p.refill ≤ p.refillBudget`）。
+- **日落刹车与冷却期（修正 `DE-06` 关键规则）**：触发 `.invokeBrake c` 需 `c ∈ p.ids ∧ p.ids.Nodup ∧ brakeLeft = 0 ∧ cool c = 0`，将 `brakeLeft := T_max`、`cool c := C_min`。**在 `0 < brakeLeft` 的刹车期间，所有人的 `cool i` 冻结不减**；只有在 `brakeLeft = 0` 的未刹车 `.draw` 步才递减 `1`。
+
+### 精确占空比、联盟突发上界与残余 Sybil 墙
+
+- **单人不锁死（`dissentBrakeNoSingleAgentLock`）**：每次触发后的区段内保持不变量 **`unbrakedCount + cool c ≥ C_min`**。因此同一主体 `c` 至少要等 **`C_min` 个未刹车 `.draw` 步**才能再次刹车，单人刹车 `.draw` 拍占空比严格满足：
+  $$\text{duty}_{\text{solo}} \le \frac{T_{\max}}{T_{\max} + C_{\min}}$$
+  *(对比变体：若允许刹车期间递减冷却期，则一旦 `C_min ≤ T_max` 单人即可永久锁死，占空比退化为 `T_max / max(T_max, C_min)`——这正是必须冻结冷却期的原因。)*
+- **联盟突发上界（`coalitionBrakeBurstBound`）**：任意无重复联盟 `coalition`（`coalition.Nodup`）在任何少于 `C_min` 个未刹车 `.draw` 步的区段内，每个成员至多触发 1 次，连续刹车 `.draw` 拍上限为 **`≤ coalition.length * T_max`**。
+- **诚实承认残余墙**：有限固定身份集虽然不会永久锁死，但大 `N = p.ids.length` 仍允许长有限停摆（`N * T_max / (N * T_max + C_min)`）；且一旦允许**无界 Sybil 造假身份**绕过固定 `p.ids`，就会重现 `BrakeReview.repeated` 的永久锁死。
+
+### 托管与刹车各自赢在哪里（又在哪里与笨基线 `M1` 打平）
+
+| 机制 | 耗尽池（`G=0`）含 1 最大化者 | 稳态无冲击、精确归因、非突发 | 突发延迟修复（`q < c ≤ rem_i`） | 有限干旱（时长 `≤ T_max`） | 单人可锁死？ | 需中央效用裁判？ |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **M0：无约束共享（笨）** | **败**（1 步抽干） | 余量归零 | **败** | **败** | 无 | 否 |
+| **M1：固定均匀上限 `d_i ≤ q`（无存余、无刹车，笨）** | 无差异（同总托管） | **胜（与 M3 打平！）** | **败**（未用额度过期） | **败**（击穿底线 `F`） | 否 | 否 |
+| **M2：中央主权效用仲裁** | `u_max > u_ord` 时**败** | **败**（Engine C `s*=0`） | 依赖神谕 | 依赖神谕 | 主权垄断 | **是** |
+| **M3：托管账本 + 冻结冷却日落刹车** | **胜** | **胜**（付闲置税） | **胜**（可存余） | **胜**（仅限有界干旱） | **否** | 否（冻结宪法 `独 ⊭`） |
+
+- **反过家家撤回声明**：在稳态、无冲击、精确归因、无突发修复的处境下，**笨固定上限 `M1` 与完整机制 `M3` 完全打平**（`fixedCapTiesEscrowStationary`），此时不宣称需要托管或刹车。
+- **职责拆分（反神谕）**：**托管账本**只赢在突发延迟修复（`fixedCapFailsBurstRepairWhileEscrowSucceeds`）；**日落刹车**只赢在**有界干旱**（时长 `≤ T_max`）且配备非神谕公开库存触发器 `s.base ≤ F + θ`（`θ ≥ L_obs * sumOn p.ids (fun _ => q)`，`fixedCapFailsDroughtWhileBrakeHolds`）。它只争取至多 `T_max` 拍的协商/恢复窗口，**不**解决无限期干旱（需外部重定 `refill`，`独 ⊭`）。
+
+### 匿名与滞后归约回 `FiniteLog.PrefixSplit`
+
+- **缺归因即盲（`anonymousDrawSplitsMaximizer`）**：只看匿名总流出量时，合法双人先后取用与隐藏最大化者连续双取共享同一前缀，归约到 `FiniteLog.PrefixSplit`（`splitPassesBad`）。换成逐人归因即可在第 0 步拆开（`attributedDrawEliminatesSplit`）。
+- **滞后即盲（`laggedObsSplitsBurstMaximizer`）**：即便归因精确，只要观测滞后 `L` 拍且突发速率满足 `L * r > headRoom`，好坏轨迹在 `0..L-1` 前缀完全一致，同样归约到 `FiniteLog.PrefixSplit`——除非满足及时性 `L * r ≤ headRoom` 或在离线端硬性执行本地托管限额。
+
+**`来源 → 转化 → 代价` 账本**：
+- **来源**：`(F, B_0, G)`、外部分配向量 `(rem_i(0), refill_i)`（`独 ⊭`）、防 Sybil 身份绑定与归因通道、经 `AirGapCut` 隔离的异议端口、`(T_max, C_min)` 与公开触发缓冲 `θ`。
+- **转化**：将耦合全局池约束转化为局部不可转让矩形乘积 `W_R^rect` + 冻结冷却日落刹车。
+- **代价**：稳态闲置税；归因与防 Sybil 开销；及时性或离线托管执行成本；异议端口维护与至多 `T_max` 拍暂停；未决的宪法分配问题。
+
+**`独 ⊭` 边界**：可行性定律 `ledgerValid` 对 `CommonsNorm`（`growthOverMargin | reserveOverGrowth`）及等总量下的任意分配向量满足 `ParamIndep`。动力学本身推不出「增长优先还是余量优先」，也推不出该怎样在普通主体与最大化者之间切分额度。
+
+**Phase 2 落位**：[`MultiAgentCoSelection.lean`](../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean) 新增导入 `Dao.Core.Kernel.FiniteLog` 与纯增量 Part IV（不动 Parts I–III，不碰 `ConcurrentHandoffBounds.lean`；目标 `#[]` 零公理，避免 `.injEq` 而用 `Nat.beq`）。主要目标声明：`unconstrainedMaximizerDrainsOrdinarySlackWitness`、`nonSovereignEscrowPreservesFreedom`、`nonSovereignPermRectWitness`、`dissentBrakeNoSingleAgentLock`、`coalitionBrakeBurstBound`、`fixedCapTiesEscrowStationary`、`fixedCapFailsDroughtWhileBrakeHolds`、`fixedCapFailsBurstRepairWhileEscrowSucceeds`、`anonymousDrawSplitsMaximizer`、`attributedDrawEliminatesSplit`、`laggedObsSplitsBurstMaximizer`、`commonsAllocationParamIndep`。该模块在 `layers.toml`/`v1`/`v2`/`v3` 均零锁定。
+
+---
+
+## 五、诚实边界与未解前沿
+
+把本文和接下来的 Phase 2 形式化放在正确的位置上，必须守住五条线：
+
+1. **都是条件定理，不是现实担保（`验 ⊭`）**：两级漏斗需要条件独立、非神谕通道和受限泛洪；开放预算扩容需要静态批与显式守恒（`DE-35`）；多主体托管需要防 Sybil 身份、精确归因、公开触发与离线执行。**形式证明不保证现实系统自动满足这些前提。**
+2. **绝不替人裁断价值（`独 ⊭`）**：三个断口各自都留出了显式 `ParamIndep` 边界——误差成本比 `λ`、紧稀缺下的保老/保新取舍、以及共享池的分配比例与增长/余量排序，都属于人的宪法选择，不属于数学推导。
+3. **不闭合原 `Q14` 外部经验正半边**：这三个断口补的是机制结构、准入界线与抗最大化者护栏，不是「开放新区分内生起源」的外部经验证据；原 `Q14` 正半边仍维持 `open`（见 [`docs/LOOP.md`](../LOOP.md)）。
+4. **Phase 2 验证与回执待执行**：本文撰写时 Phase 2 代码尚未合入、未运行 `check_architecture.py` / `./lakew build` / `#print axioms`；一旦 `OpenBoundaryDiscovery.lean` 扩展落地，其 `nanoda-v3` 回执将正式过期，须待后续重验。
+5. **留待 Ren 拍板的两件事**：
+   - 是否授权对 `OpenBoundaryDiscovery.lean`（以及后续全仓）重跑 **`nanoda-v3` 独立核覆核**；
+   - 是否要为了彻底消除 `Dao.Analysis.*` 最后 4 条目录环（核心是 `Probability ↔ Geometry`），重命名或拆分 **`Divergences` / `BaseNorm` / `QuantumRelativeEntropy`** 这三个 `tier:sp` 且 `v3 VERIFIED` 的主干模块（以及关联的 `WillemsDissipative` 与 `EntropyBalance`）。
