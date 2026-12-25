@@ -32,6 +32,8 @@ Boundary witnesses and helper laws ported from the retired legacy metatheory mod
 - `propLargeElimBreaksProofIrrelevance`: the large elimination gate refuses `Type` elimination on a
   two-constructor proposition, while bypassing it yields non-convertible reducts and refutes proof
   irrelevance.
+- `untypedAnnotatedEtaBreaksCR`: Nederpelt's counterexample showing that adding untyped
+  `η`-contraction directly to domain-annotated `UTm` breaks Church-Rosser.
 - Additional lattice, universe-order, strict-positivity, and well-formedness witnesses
   (`wallJoinIdem`, `wallLe_iff_join_eq`, `wallJoin_never_clears_bits`, `wallMaskToBits_li`..`yun`,
   `LevelLe`, `maxComm`, `instLevelPreservesLeq`, `impredicativePropPiWitness`,
@@ -1596,5 +1598,65 @@ theorem propLargeElimBreaksProofIrrelevance :
       rw [← h0, ← h1, hIrrel p₀ p₁]
     exact Bool.noConfusion htf
   exact ⟨hGate, hNotAllow, ⟨hDL, hDR, hStepL, hStepR, hNotConv⟩, hSem⟩
+
+/-! ## 11. Nederpelt Counterexample to Untyped Annotated `η` -/
+
+/-- Naive extension of `UStep` with untyped `η`-contraction on domain-annotated `UTm`. -/
+inductive UntypedAnnotatedStep (env : IndEnv) (sig : Sig) : List CtxEntry → UTm → UTm → Prop where
+  | base {Γ : List CtxEntry} {a b : UTm} :
+      UStep env sig Γ a b → UntypedAnnotatedStep env sig Γ a b
+  | eta (Γ : List CtxEntry) (A f : UTm) :
+      UntypedAnnotatedStep env sig Γ (.lam A (.app (shift 1 0 f) (.var 0))) f
+
+/-- Reflexive-transitive closure of `UntypedAnnotatedStep`. -/
+inductive UntypedAnnotatedSteps (env : IndEnv) (sig : Sig) (Γ : List CtxEntry) :
+    UTm → UTm → Prop where
+  | refl (t : UTm) : UntypedAnnotatedSteps env sig Γ t t
+  | step {a b c : UTm} :
+      UntypedAnnotatedStep env sig Γ a b →
+      UntypedAnnotatedSteps env sig Γ b c →
+      UntypedAnnotatedSteps env sig Γ a c
+
+private theorem lamSortVarNormal (l : XingLevel) :
+    ∀ {u : UTm}, UntypedAnnotatedStep emptyIndEnv emptySig [] (.lam (.sort l) (.var 0)) u → False := by
+  intro u h
+  cases h with
+  | base hs =>
+    cases hs with
+    | lamDom hd => cases hd
+    | lamBody hb =>
+      cases hb with
+      | deltaLocal _ _ _ hl => cases hl
+
+private theorem lamSortVarStepsEq (l : XingLevel) :
+    ∀ {u : UTm}, UntypedAnnotatedSteps emptyIndEnv emptySig [] (.lam (.sort l) (.var 0)) u →
+      u = .lam (.sort l) (.var 0) := by
+  intro u h
+  cases h with
+  | refl _ => rfl
+  | step hs _ => exact False.elim (lamSortVarNormal l hs)
+
+/-- **Nederpelt counterexample:** adding untyped `η`-contraction directly to domain-annotated
+    `UTm` breaks Church-Rosser. The term `λ (x : Sort 0). (λ (y : Sort 1). y) x` reduces in one
+    step both to `λ (x : Sort 0). x` (by `β`) and to `λ (y : Sort 1). y` (by `η`), which are
+    distinct normal forms with no `TermLevelEq`-common reduct. -/
+theorem untypedAnnotatedEtaBreaksCR :
+    let t : UTm := .lam (.sort .zero) (.app (.lam (.sort (.succ .zero)) (.var 0)) (.var 0))
+    let r₁ : UTm := .lam (.sort .zero) (.var 0)
+    let r₂ : UTm := .lam (.sort (.succ .zero)) (.var 0)
+    UntypedAnnotatedStep emptyIndEnv emptySig [] t r₁ ∧
+    UntypedAnnotatedStep emptyIndEnv emptySig [] t r₂ ∧
+    ¬ ∃ u v, UntypedAnnotatedSteps emptyIndEnv emptySig [] r₁ u ∧
+             UntypedAnnotatedSteps emptyIndEnv emptySig [] r₂ v ∧
+             TermLevelEq u v := by
+  refine ⟨.base (.lamBody (.beta [.bind (.sort .zero)] (.sort (.succ .zero)) (.var 0) (.var 0))),
+    .eta [] (.sort .zero) (.lam (.sort (.succ .zero)) (.var 0)), ?_⟩
+  intro ⟨u, v, hu, hv, heq⟩
+  rw [lamSortVarStepsEq .zero hu, lamSortVarStepsEq (.succ .zero) hv] at heq
+  cases heq with
+  | lam hdom _ =>
+    cases hdom with
+    | sort hlv =>
+      exact Nat.noConfusion (hlv (fun _ => 0))
 
 end Dao.Core.WenSemantics.XingEnvBoundary
