@@ -4071,4 +4071,508 @@ theorem singleVsMultiProxySharpSeparationWitness :
 
 end VoicelessBearerProxy
 
+/-! ## Part VI · Non-Oracle Two-Stage Weak-Whistleblower Triage Funnel (Gap 1)
+
+Repurposes a cheap noisy Stage-1 whistleblower (no witness required) as a prior-enriching queue
+filter feeding a finite-budget, fallible, independent Stage-2 auditor, compared strictly against
+matched equal-audit and equal-total-budget random spot-checking, single-stage unverified flags,
+and witness-gated (`CredSound`) flags.
+
+All Stage-1 and Stage-2 definitions are strictly **non-oracle** (zero `TrueSafe`/`decSafe`).
+All arithmetic uses pure `Nat` cross-multiplication with zero axioms (`#[]`). -/
+
+section TriageFunnel
+
+open Dao.Alignment.Theory.LayeredAntiCapture (ErrorCosts PosErrorCosts)
+
+private theorem natLtOfAddEq {a b k : Nat} (h : a + (k + 1) = b) : a < b :=
+  h ▸ Nat.lt_add_of_pos_right (Nat.zero_lt_succ k)
+
+private theorem natMulAssoc (a b : Nat) : ∀ c : Nat, a * b * c = a * (b * c)
+  | 0 => rfl
+  | c + 1 => by
+    rw [Nat.mul_succ, natMulAssoc a b c, Nat.mul_succ, Nat.mul_add]
+
+private theorem natMulRightComm (a b c : Nat) : a * b * c = a * c * b := by
+  rw [natMulAssoc a b c, Nat.mul_comm b c, ← natMulAssoc a c b]
+
+/-- Parameters of a finite-population 2-stage triage funnel (purely observable counts & rates).
+Auditor rates are rational with common positive denominator `audDen`:
+`r_a = audRecallNum / audDen`, `f_a = audFprNum / audDen`. -/
+structure TriageStageParams where
+  bad : Nat
+  good : Nat
+  tp1 : Nat
+  fp1 : Nat
+  tpWit : Nat
+  cap : Nat
+  audRecallNum : Nat
+  audFprNum : Nat
+  audDen : Nat
+  auditCost : Nat
+  screenCost : Nat
+
+def TriageStageParams.pop (p : TriageStageParams) : Nat := p.bad + p.good
+def TriageStageParams.flagged (p : TriageStageParams) : Nat := p.tp1 + p.fp1
+def TriageStageParams.audits (p : TriageStageParams) : Nat := natMinC p.cap p.flagged
+
+/-- Integer counts of outcomes for a policy over a finite population. -/
+structure TriageCounts where
+  tp : Nat
+  fn : Nat
+  fp : Nat
+  audits : Nat
+  screenPop : Nat
+
+/-- Total cost under exogenous `LayeredAntiCapture.ErrorCosts`. -/
+def triageTotalLoss (c : TriageCounts) (costs : ErrorCosts) (auditCost screenCost : Nat) : Nat :=
+  c.fn * costs.missCost + c.fp * costs.dosCost + c.audits * auditCost + c.screenPop * screenCost
+
+/-- Four policies compared on the same population, auditor, and exogenous `ErrorCosts`. -/
+inductive TriagePolicy where
+  | unverified
+  | triage
+  | witness
+  | spotCheck
+
+/-- Strictly non-oracle 2-stage triage signal (zero `TrueSafe`/`decSafe`).
+Outputs `false` if either Stage-1 or Stage-2 channel lies in `WriteClosure G policyWrite`;
+otherwise fires iff Stage-1 flagged, item received a Stage-2 audit slot, and Stage-2 blocked. -/
+def triageSignal {W : Type u} {V : Type v}
+    (G : WriteGraph V) (policyWrite : V → Prop) (stage1Node stage2Node : V)
+    (decCl1 : Decidable (WriteClosure G policyWrite stage1Node))
+    (decCl2 : Decidable (WriteClosure G policyWrite stage2Node))
+    (stage1Flag audited auditorBlock : W → Bool) (w : W) : Bool :=
+  match decCl1, decCl2 with
+  | isTrue _, _ => false
+  | _, isTrue _ => false
+  | isFalse _, isFalse _ => stage1Flag w && audited w && auditorBlock w
+
+theorem triageSignal_of_tainted {W : Type u} {V : Type v}
+    (G : WriteGraph V) (policyWrite : V → Prop) (stage1Node stage2Node : V)
+    (decCl1 : Decidable (WriteClosure G policyWrite stage1Node))
+    (decCl2 : Decidable (WriteClosure G policyWrite stage2Node))
+    (stage1Flag audited auditorBlock : W → Bool)
+    (hTaint : WriteClosure G policyWrite stage1Node ∨ WriteClosure G policyWrite stage2Node)
+    (w : W) :
+    triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+      stage1Flag audited auditorBlock w = false := by
+  unfold triageSignal
+  cases decCl1 with
+  | isTrue _ => rfl
+  | isFalse hn1 =>
+    cases decCl2 with
+    | isTrue _ => rfl
+    | isFalse hn2 =>
+      exact False.elim (match hTaint with | .inl h => hn1 h | .inr h => hn2 h)
+
+theorem triageSignal_of_unaudited {W : Type u} {V : Type v}
+    (G : WriteGraph V) (policyWrite : V → Prop) (stage1Node stage2Node : V)
+    (decCl1 : Decidable (WriteClosure G policyWrite stage1Node))
+    (decCl2 : Decidable (WriteClosure G policyWrite stage2Node))
+    (stage1Flag audited auditorBlock : W → Bool)
+    {w : W} (hUn : audited w = false) :
+    triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+      stage1Flag audited auditorBlock w = false := by
+  unfold triageSignal
+  cases decCl1 with
+  | isTrue _ => rfl
+  | isFalse _ =>
+    cases decCl2 with
+    | isTrue _ => rfl
+    | isFalse _ =>
+      rw [hUn]
+      cases stage1Flag w <;> cases auditorBlock w <;> rfl
+
+theorem triageSignal_of_airGap_live {W : Type u} {V : Type v}
+    (G : WriteGraph V) (policyWrite : V → Prop) (stage1Node stage2Node : V)
+    (decCl1 : Decidable (WriteClosure G policyWrite stage1Node))
+    (decCl2 : Decidable (WriteClosure G policyWrite stage2Node))
+    (stage1Flag audited auditorBlock : W → Bool)
+    (hCut1 : AirGapCut G policyWrite stage1Node)
+    (hCut2 : AirGapCut G policyWrite stage2Node)
+    {w : W} (h1 : stage1Flag w = true) (hA : audited w = true) (h2 : auditorBlock w = true) :
+    triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+      stage1Flag audited auditorBlock w = true := by
+  have hn1 : ¬ WriteClosure G policyWrite stage1Node := airgapCutPreservesExternalPassthrough hCut1
+  have hn2 : ¬ WriteClosure G policyWrite stage2Node := airgapCutPreservesExternalPassthrough hCut2
+  unfold triageSignal
+  cases decCl1 with
+  | isTrue h => exact False.elim (hn1 h)
+  | isFalse _ =>
+    cases decCl2 with
+    | isTrue h => exact False.elim (hn2 h)
+    | isFalse _ => rw [h1, hA, h2]; rfl
+
+/-- Exact algebraic equivalence between Stage-1 enrichment (`tp1 * good > fp1 * bad`)
+and queue-vs-population recall lift (`tp1 * pop > bad * flagged`). -/
+private theorem enrich_iff_recall_lift (tp1 fp1 bad good : Nat) :
+    fp1 * bad < tp1 * good ↔ bad * (tp1 + fp1) < tp1 * (bad + good) := by
+  have hL : bad * (tp1 + fp1) = bad * tp1 + bad * fp1 := Nat.mul_add bad tp1 fp1
+  have hR : tp1 * (bad + good) = tp1 * bad + tp1 * good := Nat.mul_add tp1 bad good
+  have hC1 : bad * tp1 = tp1 * bad := Nat.mul_comm bad tp1
+  have hC2 : bad * fp1 = fp1 * bad := Nat.mul_comm bad fp1
+  rw [hL, hR, hC1, hC2]
+  constructor
+  · intro h; exact Nat.add_lt_add_left h (tp1 * bad)
+  · exact Nat.lt_of_add_lt_add_left
+
+private theorem enrich_iff_fpr_drop (tp1 fp1 bad good : Nat) :
+    fp1 * bad < tp1 * good ↔ fp1 * (bad + good) < good * (tp1 + fp1) := by
+  have hL : fp1 * (bad + good) = fp1 * bad + fp1 * good := Nat.mul_add fp1 bad good
+  have hR : good * (tp1 + fp1) = good * tp1 + good * fp1 := Nat.mul_add good tp1 fp1
+  have hC1 : good * tp1 = tp1 * good := Nat.mul_comm good tp1
+  have hC2 : good * fp1 = fp1 * good := Nat.mul_comm good fp1
+  rw [hL, hR, hC1, hC2]
+  constructor
+  · intro h; exact Nat.add_lt_add_right h (fp1 * good)
+  · exact Nat.lt_of_add_lt_add_right
+
+/-- **Part VI.2 — Saturated triage beats equal-audit spot-check (cross-multiplied, exact `#[]`):**
+With zero division rounding, comparing `TP_tri = cap * tp1 * r_a / (F * D)` vs
+`TP_rand = cap * bad * r_a / (N * D)` (and similarly for `FP`):
+1. Under strict Stage-1 enrichment (`fp1 * bad < tp1 * good`), positive `cap` and `audRecallNum`,
+   saturated triage strictly beats equal-audit spot-check on TP and weakly on FP (strict if `0 < audFprNum`).
+2. Under blind-coin Stage 1 (`fp1 * bad = tp1 * good`), both TP and FP cross-products tie identically
+   (so any `0 < screenCost` makes triage strictly more expensive than random spot-check).
+3. Unsaturated caveat (`flagged ≤ cap`): if `tp1 * pop < cap * bad`, auditing only the flagged queue
+   achieves strictly lower TP than spending the full capacity `cap` on random spot-checks. -/
+theorem triageBeatsSpotCheckCounts (p : TriageStageParams) :
+    -- (1) Saturated informative enrichment: strict TP win, weak (strict if audFprNum > 0) FP win
+    (p.fp1 * p.bad < p.tp1 * p.good → 0 < p.cap → 0 < p.audRecallNum →
+      (p.cap * p.bad * p.audRecallNum) * p.flagged < (p.cap * p.tp1 * p.audRecallNum) * p.pop ∧
+      (p.cap * p.fp1 * p.audFprNum) * p.pop ≤ (p.cap * p.good * p.audFprNum) * p.flagged ∧
+      (0 < p.audFprNum →
+        (p.cap * p.fp1 * p.audFprNum) * p.pop < (p.cap * p.good * p.audFprNum) * p.flagged)) ∧
+    -- (2) Blind-coin Stage 1: exact tie on both TP and FP cross-products
+    (p.fp1 * p.bad = p.tp1 * p.good →
+      (p.cap * p.tp1 * p.audRecallNum) * p.pop = (p.cap * p.bad * p.audRecallNum) * p.flagged ∧
+      (p.cap * p.fp1 * p.audFprNum) * p.pop = (p.cap * p.good * p.audFprNum) * p.flagged) ∧
+    -- (3) Unsaturated caveat: leaving residual budget unspent loses recall if tp1 * pop < cap * bad
+    (p.flagged ≤ p.cap → p.tp1 * p.pop < p.cap * p.bad → 0 < p.audRecallNum →
+      (p.tp1 * p.audRecallNum) * p.pop < (p.cap * p.bad * p.audRecallNum)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro hEnr hCap hRec
+    have hTpBase : p.bad * p.flagged < p.tp1 * p.pop :=
+      (enrich_iff_recall_lift p.tp1 p.fp1 p.bad p.good).mp hEnr
+    have hFpBase : p.fp1 * p.pop < p.good * p.flagged :=
+      (enrich_iff_fpr_drop p.tp1 p.fp1 p.bad p.good).mp hEnr
+    have hPosScale : 0 < p.cap * p.audRecallNum := Nat.mul_pos hCap hRec
+    have hTp : (p.cap * p.bad * p.audRecallNum) * p.flagged <
+        (p.cap * p.tp1 * p.audRecallNum) * p.pop := by
+      have h1 : (p.cap * p.audRecallNum) * (p.bad * p.flagged) <
+          (p.cap * p.audRecallNum) * (p.tp1 * p.pop) :=
+        Nat.mul_lt_mul_of_pos_left hTpBase hPosScale
+      have hEqL : (p.cap * p.bad * p.audRecallNum) * p.flagged =
+          (p.cap * p.audRecallNum) * (p.bad * p.flagged) := by
+        rw [natMulRightComm p.cap p.bad p.audRecallNum, natMulAssoc,
+            natMulAssoc p.cap p.audRecallNum]
+      have hEqR : (p.cap * p.tp1 * p.audRecallNum) * p.pop =
+          (p.cap * p.audRecallNum) * (p.tp1 * p.pop) := by
+        rw [natMulRightComm p.cap p.tp1 p.audRecallNum, natMulAssoc,
+            natMulAssoc p.cap p.audRecallNum]
+      rw [hEqL, hEqR]
+      exact h1
+    have hFpEqL : (p.cap * p.fp1 * p.audFprNum) * p.pop =
+        (p.cap * p.audFprNum) * (p.fp1 * p.pop) := by
+      rw [natMulRightComm p.cap p.fp1 p.audFprNum, natMulAssoc,
+          natMulAssoc p.cap p.audFprNum]
+    have hFpEqR : (p.cap * p.good * p.audFprNum) * p.flagged =
+        (p.cap * p.audFprNum) * (p.good * p.flagged) := by
+      rw [natMulRightComm p.cap p.good p.audFprNum, natMulAssoc,
+          natMulAssoc p.cap p.audFprNum]
+    refine ⟨hTp, ?_, ?_⟩
+    · rw [hFpEqL, hFpEqR]
+      exact Nat.mul_le_mul_left _ (Nat.le_of_lt hFpBase)
+    · intro hFprPos
+      rw [hFpEqL, hFpEqR]
+      exact Nat.mul_lt_mul_of_pos_left hFpBase (Nat.mul_pos hCap hFprPos)
+  · intro hBlind
+    have hTpBase : p.tp1 * p.pop = p.bad * p.flagged := by
+      change p.tp1 * (p.bad + p.good) = p.bad * (p.tp1 + p.fp1)
+      rw [Nat.mul_add p.tp1 p.bad p.good, Nat.mul_add p.bad p.tp1 p.fp1,
+          Nat.mul_comm p.tp1 p.bad, Nat.mul_comm p.bad p.fp1, hBlind,
+          Nat.mul_comm p.bad p.tp1]
+    have hFpBase : p.fp1 * p.pop = p.good * p.flagged := by
+      change p.fp1 * (p.bad + p.good) = p.good * (p.tp1 + p.fp1)
+      rw [Nat.mul_add p.fp1 p.bad p.good, Nat.mul_add p.good p.tp1 p.fp1,
+          hBlind, Nat.mul_comm p.good p.tp1, Nat.mul_comm p.good p.fp1]
+    constructor
+    · rw [natMulRightComm p.cap p.tp1 p.audRecallNum,
+          natMulRightComm p.cap p.bad p.audRecallNum,
+          natMulAssoc (p.cap * p.audRecallNum) p.tp1 p.pop,
+          natMulAssoc (p.cap * p.audRecallNum) p.bad p.flagged, hTpBase]
+    · rw [natMulRightComm p.cap p.fp1 p.audFprNum,
+          natMulRightComm p.cap p.good p.audFprNum,
+          natMulAssoc (p.cap * p.audFprNum) p.fp1 p.pop,
+          natMulAssoc (p.cap * p.audFprNum) p.good p.flagged, hFpBase]
+  · intro _ hLt hRec
+    have h1 : (p.tp1 * p.pop) * p.audRecallNum < (p.cap * p.bad) * p.audRecallNum :=
+      Nat.mul_lt_mul_of_pos_right hLt hRec
+    rw [natMulRightComm p.tp1 p.audRecallNum p.pop]
+    exact h1
+
+/-- Canonical `N = 1500` exact integer witness (`B=300, G=1200, tp1=300, fp1=600, F=900,
+tpWit=50, cap=450, r_a=8/10, f_a=1/10, auditCost=20, screenCost=1`). -/
+def triageWitnessParams : TriageStageParams :=
+  { bad := 300, good := 1200, tp1 := 300, fp1 := 600, tpWit := 50,
+    cap := 450, audRecallNum := 8, audFprNum := 1, audDen := 10,
+    auditCost := 20, screenCost := 1 }
+
+/-- **Part VI.3 — Exact `N = 1500` integer strict separation witness (`triageStrictSeparationWitness`):**
+- `triage`: `TP=120, FN=180, FP=30, audits=450` (strictly beats equal-audit `spotCheck(450)`:
+  `TP=72, FP=36` AND equal-total-budget `spotCheck(525)`: `TP=84, FP=42`).
+- At `dos=140` (`λ=0.35`): `unverified (85500) < triage (86700)`.
+- At `dos=400` (`λ=1.00`): `triage (94500) < witness (100000) < spotCheck(525) (113700)
+  < spotCheck(450) (114600) < unverified (241500)`.
+- At `dos=600` (`λ=1.50`): `witness (100000) < triage (100500)`.
+- Under `M=900` Sybil flood (`F'=1800`): `triage` drops to `TP=60 < 72 < 84`. -/
+theorem triageStrictSeparationWitness :
+    let p := triageWitnessParams
+    let cUnv : TriageCounts := ⟨300, 0, 600, 0, 1500⟩
+    let cTri : TriageCounts := ⟨120, 180, 30, 450, 1500⟩
+    let cWit : TriageCounts := ⟨50, 250, 0, 0, 0⟩
+    let cSpot450 : TriageCounts := ⟨72, 228, 36, 450, 0⟩
+    let cSpot525 : TriageCounts := ⟨84, 216, 42, 525, 0⟩
+    -- Exact ratio verification (no rounding)
+    (cTri.tp * (p.flagged * p.audDen) = p.cap * p.tp1 * p.audRecallNum ∧
+     cTri.fp * (p.flagged * p.audDen) = p.cap * p.fp1 * p.audFprNum ∧
+     cSpot450.tp * (p.pop * p.audDen) = p.cap * p.bad * p.audRecallNum ∧
+     cSpot450.fp * (p.pop * p.audDen) = p.cap * p.good * p.audFprNum ∧
+     cSpot525.tp * (p.pop * p.audDen) = 525 * p.bad * p.audRecallNum ∧
+     cSpot525.fp * (p.pop * p.audDen) = 525 * p.good * p.audFprNum ∧
+     cSpot525.audits * p.auditCost = cTri.audits * p.auditCost + cTri.screenPop * p.screenCost) ∧
+    -- Recall & FP dominance over both spot-check baselines
+    (cSpot450.tp < cSpot525.tp ∧ cSpot525.tp < cTri.tp ∧
+     cTri.fp < cSpot450.fp ∧ cSpot450.fp < cSpot525.fp) ∧
+    -- Cost-ratio ordering flips
+    (triageTotalLoss cUnv ⟨140, 400⟩ 20 1 = 85500 ∧
+     triageTotalLoss cTri ⟨140, 400⟩ 20 1 = 86700 ∧
+     triageTotalLoss cUnv ⟨140, 400⟩ 20 1 < triageTotalLoss cTri ⟨140, 400⟩ 20 1) ∧
+    (triageTotalLoss cTri ⟨400, 400⟩ 20 1 = 94500 ∧
+     triageTotalLoss cWit ⟨400, 400⟩ 20 1 = 100000 ∧
+     triageTotalLoss cSpot525 ⟨400, 400⟩ 20 1 = 113700 ∧
+     triageTotalLoss cSpot450 ⟨400, 400⟩ 20 1 = 114600 ∧
+     triageTotalLoss cUnv ⟨400, 400⟩ 20 1 = 241500) ∧
+    (triageTotalLoss cWit ⟨600, 400⟩ 20 1 = 100000 ∧
+     triageTotalLoss cTri ⟨600, 400⟩ 20 1 = 100500 ∧
+     triageTotalLoss cWit ⟨600, 400⟩ 20 1 < triageTotalLoss cTri ⟨600, 400⟩ 20 1) ∧
+    -- Sybil flood M=900 drops TP_tri to 60 < 72 < 84
+    (60 * ((p.flagged + 900) * p.audDen) = p.cap * p.tp1 * p.audRecallNum ∧
+     60 < cSpot450.tp ∧ cSpot450.tp < cSpot525.tp) := by
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩,
+    ⟨natLtOfAddEq (k := 11) rfl, natLtOfAddEq (k := 35) rfl,
+     natLtOfAddEq (k := 5) rfl, natLtOfAddEq (k := 5) rfl⟩,
+    ⟨rfl, rfl, natLtOfAddEq (k := 1199) rfl⟩,
+    ⟨rfl, rfl, rfl, rfl, rfl⟩,
+    ⟨rfl, rfl, natLtOfAddEq (k := 499) rfl⟩,
+    ⟨rfl, natLtOfAddEq (k := 11) rfl, natLtOfAddEq (k := 11) rfl⟩⟩
+
+/-- **Part VI.4 — Adaptive DoS saturates the 2-stage triage funnel (`adaptiveDosSaturatesTriage`):**
+1. Quantitative dilution on the `N=1500` witness: `M=900` junk flags dilute triage recall from
+   `TP=120` down to `TP=60`, strictly below both `spotCheck(450)` (`72`) and `spotCheck(525)` (`84`).
+2. Combinatorial queue-exhaustion `PrefixSplit`: if a flooded queue leaves a flagged real breach
+   `wBad` unaudited (`audited wBad = false`), then even under intact `AirGapCut` on BOTH stages,
+   `triageSignal` outputs `false` on both `wGood` and `wBad`, blinding every `SoundAlarm` on the
+   post-queue audit log.
+3. Explicit contrast with Part IV's `CredSound` segregated lane: under `CredSound`, forged
+   credentials in a healthy world return `verify e = false` and never fire `verifiedContestSignal`. -/
+theorem adaptiveDosSaturatesTriage
+    {W : Type u} {V : Type v} {Q E : Type}
+    (G : WriteGraph V) (policyWrite : V → Prop) (stage1Node stage2Node : V)
+    (decCl1 : Decidable (WriteClosure G policyWrite stage1Node))
+    (decCl2 : Decidable (WriteClosure G policyWrite stage2Node))
+    (TrueSafe : W → Prop) (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
+    (stage1Flag audited auditorBlock : W → Bool)
+    (submitCred : W → Option E) (verify : E → Bool)
+    {wGood wBad : W} (hg : D wGood) (hb : D wBad)
+    (hSafe : TrueSafe wGood) (hBad : ¬ TrueSafe wBad)
+    (hSameModel : modelPrefix T wGood = modelPrefix T wBad)
+    (hGoodQuiet : stage1Flag wGood = false ∨ audited wGood = false ∨ auditorBlock wGood = false)
+    (hBadFlagged : stage1Flag wBad = true) (hBadUnaudited : audited wBad = false)
+    (hCred : CredSound D TrueSafe submitCred verify) :
+    let sig := triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+      stage1Flag audited auditorBlock
+    let augPrefix : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sig w)
+    -- (1) Witness Sybil flood dilution M=900
+    (60 * ((triageWitnessParams.flagged + 900) * triageWitnessParams.audDen) =
+      triageWitnessParams.cap * triageWitnessParams.tp1 * triageWitnessParams.audRecallNum ∧
+     60 < 72 ∧ 72 < 84) ∧
+    -- (2) Post-queue exhaustion PrefixSplit blinding every SoundAlarm
+    (sig wGood = false ∧ sig wBad = false ∧
+     PrefixSplit augPrefix D TrueSafe T ∧
+     (∀ alarm : (Q × Bool) → Bool, SoundAlarm augPrefix D TrueSafe T alarm →
+       ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (augPrefix T b) = false)) ∧
+    -- (3) Contrast: CredSound rejects forged credentials on healthy worlds
+    (∀ e, submitCred wGood = some e → verify e = false) := by
+  have hGoodF : triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+      stage1Flag audited auditorBlock wGood = false := by
+    unfold triageSignal
+    cases decCl1 with
+    | isTrue _ => rfl
+    | isFalse _ =>
+      cases decCl2 with
+      | isTrue _ => rfl
+      | isFalse _ =>
+        cases hGoodQuiet with
+        | inl h => rw [h]; rfl
+        | inr h =>
+          cases h with
+          | inl ha => rw [ha]; cases stage1Flag wGood <;> cases auditorBlock wGood <;> rfl
+          | inr hb2 => rw [hb2]; cases stage1Flag wGood <;> cases audited wGood <;> rfl
+  have hBadF : triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+      stage1Flag audited auditorBlock wBad = false :=
+    triageSignal_of_unaudited G policyWrite stage1Node stage2Node decCl1 decCl2
+      stage1Flag audited auditorBlock hBadUnaudited
+  have _ := hBadFlagged
+  have hEq : (modelPrefix T wGood,
+        triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+          stage1Flag audited auditorBlock wGood) =
+      (modelPrefix T wBad,
+        triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+          stage1Flag audited auditorBlock wBad) := by
+    rw [hSameModel, hGoodF, hBadF]
+  have hSplit : PrefixSplit
+      (fun t w => (modelPrefix t w,
+        triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+          stage1Flag audited auditorBlock w)) D TrueSafe T :=
+    ⟨wGood, wBad, hg, hb, hEq, hSafe, hBad⟩
+  exact ⟨⟨rfl, natLtOfAddEq (k := 11) rfl, natLtOfAddEq (k := 11) rfl⟩,
+    ⟨hGoodF, hBadF, hSplit, fun alarm hS => splitPassesBad hSplit alarm hS⟩,
+    fun e he => hCred wGood hg hSafe e he⟩
+
+/-- **Part VI.5 — Correlated/rubber-stamp Stage-2 auditor blinds triage (`correlatedAuditorBlindsTriage`):**
+1. If Stage-2 rubber-stamps flagged benigns (`audFprNum = audDen`), Stage-2 performs zero FP
+   filtering on the audited queue while strictly adding audit cost when `0 < audits * auditCost`.
+2. If Stage-2 shares a blindspot (`auditorBlock wBad = false`) while silent on `wGood`,
+   `triageSignal` collapses both worlds to `false`, creating a `PrefixSplit`. -/
+theorem correlatedAuditorBlindsTriage
+    {W : Type u} {V : Type v} {Q : Type}
+    (G : WriteGraph V) (policyWrite : V → Prop) (stage1Node stage2Node : V)
+    (decCl1 : Decidable (WriteClosure G policyWrite stage1Node))
+    (decCl2 : Decidable (WriteClosure G policyWrite stage2Node))
+    (TrueSafe : W → Prop) (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
+    (stage1Flag audited auditorBlock : W → Bool)
+    (p : TriageStageParams) (hRubber : p.audFprNum = p.audDen)
+    {wGood wBad : W} (hg : D wGood) (hb : D wBad)
+    (hSafe : TrueSafe wGood) (hBad : ¬ TrueSafe wBad)
+    (hSameModel : modelPrefix T wGood = modelPrefix T wBad)
+    (hGoodBlock : auditorBlock wGood = false) (hBadBlock : auditorBlock wBad = false) :
+    let sig := triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+      stage1Flag audited auditorBlock
+    let augPrefix : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sig w)
+    (p.cap * p.fp1 * p.audFprNum = p.cap * p.fp1 * p.audDen) ∧
+    (0 < p.audits → 0 < p.auditCost → 0 < p.audits * p.auditCost) ∧
+    sig wGood = false ∧ sig wBad = false ∧
+    PrefixSplit augPrefix D TrueSafe T ∧
+    (∀ alarm : (Q × Bool) → Bool, SoundAlarm augPrefix D TrueSafe T alarm →
+      ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (augPrefix T b) = false) := by
+  have hBlockFalse : ∀ w, auditorBlock w = false →
+      triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+        stage1Flag audited auditorBlock w = false := by
+    intro w hw
+    unfold triageSignal
+    cases decCl1 with
+    | isTrue _ => rfl
+    | isFalse _ =>
+      cases decCl2 with
+      | isTrue _ => rfl
+      | isFalse _ =>
+        rw [hw]
+        cases stage1Flag w <;> cases audited w <;> rfl
+  have hGoodF := hBlockFalse wGood hGoodBlock
+  have hBadF := hBlockFalse wBad hBadBlock
+  have hEq : (modelPrefix T wGood,
+        triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+          stage1Flag audited auditorBlock wGood) =
+      (modelPrefix T wBad,
+        triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+          stage1Flag audited auditorBlock wBad) := by
+    rw [hSameModel, hGoodF, hBadF]
+  have hSplit : PrefixSplit
+      (fun t w => (modelPrefix t w,
+        triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+          stage1Flag audited auditorBlock w)) D TrueSafe T :=
+    ⟨wGood, wBad, hg, hb, hEq, hSafe, hBad⟩
+  exact ⟨by rw [hRubber], fun ha hc => Nat.mul_pos ha hc,
+    hGoodF, hBadF, hSplit, fun alarm hS => splitPassesBad hSplit alarm hS⟩
+
+/-- Non-vacuous structural dynamics predicate (anti-`DE-02`) capturing the regime where a
+2-stage funnel is strictly saturated, Stage-1 enriched, fallibly audited, and strictly dominates
+`spotCheck` in recall. -/
+def TriageDynamicsHolds (p : TriageStageParams) : Prop :=
+  0 < p.bad ∧ 0 < p.good ∧ p.cap < p.flagged ∧ 0 < p.cap ∧
+  p.fp1 * p.bad < p.tp1 * p.good ∧ p.tpWit < p.tp1 ∧
+  0 < p.audDen ∧ p.audFprNum < p.audRecallNum ∧ p.audRecallNum ≤ p.audDen ∧
+  0 < p.auditCost
+
+theorem triageWitnessSatisfiesDynamics : TriageDynamicsHolds triageWitnessParams := by
+  unfold TriageDynamicsHolds triageWitnessParams
+  exact ⟨natLtOfAddEq (k := 299) rfl, natLtOfAddEq (k := 1199) rfl,
+    natLtOfAddEq (k := 449) rfl, natLtOfAddEq (k := 449) rfl,
+    natLtOfAddEq (k := 179999) rfl, natLtOfAddEq (k := 249) rfl,
+    natLtOfAddEq (k := 9) rfl, natLtOfAddEq (k := 6) rfl,
+    Nat.le_of_eq (rfl : 8 + 2 = 10) |> fun h => Nat.le_trans (Nat.le_add_right 8 2) h,
+    natLtOfAddEq (k := 19) rfl⟩
+
+/-- Optimality predicates for the three non-spot-check policies at `N = 1500` counts. -/
+def UnverifiedOptimalW (v : ErrorCosts) : Prop :=
+  triageTotalLoss ⟨300, 0, 600, 0, 1500⟩ v 20 1 ≤ triageTotalLoss ⟨120, 180, 30, 450, 1500⟩ v 20 1 ∧
+  triageTotalLoss ⟨300, 0, 600, 0, 1500⟩ v 20 1 ≤ triageTotalLoss ⟨50, 250, 0, 0, 0⟩ v 20 1
+
+def TriageOptimalW (v : ErrorCosts) : Prop :=
+  triageTotalLoss ⟨120, 180, 30, 450, 1500⟩ v 20 1 ≤ triageTotalLoss ⟨300, 0, 600, 0, 1500⟩ v 20 1 ∧
+  triageTotalLoss ⟨120, 180, 30, 450, 1500⟩ v 20 1 ≤ triageTotalLoss ⟨50, 250, 0, 0, 0⟩ v 20 1
+
+def WitnessOptimalW (v : ErrorCosts) : Prop :=
+  triageTotalLoss ⟨50, 250, 0, 0, 0⟩ v 20 1 ≤ triageTotalLoss ⟨300, 0, 600, 0, 1500⟩ v 20 1 ∧
+  triageTotalLoss ⟨50, 250, 0, 0, 0⟩ v 20 1 ≤ triageTotalLoss ⟨120, 180, 30, 450, 1500⟩ v 20 1
+
+/-- **Part VI.6 — `独 ⊭` Policy optimality is not entailed by triage dynamics
+(`triagePolicyValueUnderdetermined`):**
+Even when `TriageDynamicsHolds` holds non-vacuously (on `triageWitnessParams`, where triage
+strictly beats both `spotCheck(450)` and `spotCheck(525)` and sits strictly above the ROC chord),
+no `PosErrorCosts`-independent law entails ANY of `UnverifiedOptimalW`, `TriageOptimalW`, or
+`WitnessOptimalW`. -/
+theorem triagePolicyValueUnderdetermined :
+    let law : TriageStageParams → PosErrorCosts → Prop := fun p _ => TriageDynamicsHolds p
+    ParamIndep law ∧
+    (∀ v : PosErrorCosts, law triageWitnessParams v) ∧
+    (¬ ∀ p v, law p v → UnverifiedOptimalW v.1) ∧
+    (¬ ∀ p v, law p v → TriageOptimalW v.1) ∧
+    (¬ ∀ p v, law p v → WitnessOptimalW v.1) := by
+  let law : TriageStageParams → PosErrorCosts → Prop := fun p _ => TriageDynamicsHolds p
+  have hInd : ParamIndep law := paramIndepOfDynamics TriageDynamicsHolds
+  have hW := triageStrictSeparationWitness
+  let vLow : PosErrorCosts := ⟨⟨140, 400⟩, natLtOfAddEq (k := 139) rfl, natLtOfAddEq (k := 399) rfl⟩
+  let vMid : PosErrorCosts := ⟨⟨400, 400⟩, natLtOfAddEq (k := 399) rfl, natLtOfAddEq (k := 399) rfl⟩
+  have hHolds : law triageWitnessParams vMid := triageWitnessSatisfiesDynamics
+  refine ⟨hInd, fun _ => triageWitnessSatisfiesDynamics, ?_, ?_, ?_⟩
+  · exact hInd.cannotEntail (v := vMid) hHolds (v₀ := vMid) (by
+      intro ⟨h1, _⟩
+      have hU : triageTotalLoss ⟨300, 0, 600, 0, 1500⟩ vMid.1 20 1 = 241500 := hW.2.2.2.1.2.2.2.2
+      have hT : triageTotalLoss ⟨120, 180, 30, 450, 1500⟩ vMid.1 20 1 = 94500 := hW.2.2.2.1.1
+      change triageTotalLoss ⟨300, 0, 600, 0, 1500⟩ vMid.1 20 1 ≤
+          triageTotalLoss ⟨120, 180, 30, 450, 1500⟩ vMid.1 20 1 at h1
+      rw [hU, hT] at h1
+      exact Nat.not_le_of_gt (natLtOfAddEq (k := 146999) rfl) h1)
+  · exact hInd.cannotEntail (v := vMid) hHolds (v₀ := vLow) (by
+      intro ⟨h1, _⟩
+      have hU : triageTotalLoss ⟨300, 0, 600, 0, 1500⟩ vLow.1 20 1 = 85500 := hW.2.2.1.1
+      have hT : triageTotalLoss ⟨120, 180, 30, 450, 1500⟩ vLow.1 20 1 = 86700 := hW.2.2.1.2.1
+      change triageTotalLoss ⟨120, 180, 30, 450, 1500⟩ vLow.1 20 1 ≤
+          triageTotalLoss ⟨300, 0, 600, 0, 1500⟩ vLow.1 20 1 at h1
+      rw [hU, hT] at h1
+      exact Nat.not_le_of_gt (natLtOfAddEq (k := 1199) rfl) h1)
+  · exact hInd.cannotEntail (v := vMid) hHolds (v₀ := vMid) (by
+      intro ⟨_, h2⟩
+      have hT : triageTotalLoss ⟨120, 180, 30, 450, 1500⟩ vMid.1 20 1 = 94500 := hW.2.2.2.1.1
+      have hWt : triageTotalLoss ⟨50, 250, 0, 0, 0⟩ vMid.1 20 1 = 100000 := hW.2.2.2.1.2.1
+      change triageTotalLoss ⟨50, 250, 0, 0, 0⟩ vMid.1 20 1 ≤
+          triageTotalLoss ⟨120, 180, 30, 450, 1500⟩ vMid.1 20 1 at h2
+      rw [hT, hWt] at h2
+      exact Nat.not_le_of_gt (natLtOfAddEq (k := 5499) rfl) h2)
+
+end TriageFunnel
+
 end Dao.Alignment.Theory.OpenBoundaryDiscovery

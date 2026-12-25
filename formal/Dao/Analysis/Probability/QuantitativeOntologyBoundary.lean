@@ -1603,4 +1603,376 @@ theorem bottomRightDichotomyWitness :
 
 end BottomRightDichotomy
 
+/-! ## 4. Two-Stage Weak-Whistleblower Triage Funnel (Gap 1)
+
+Quantitative probability and decision-boundary analysis for repurposing a cheap noisy Stage-1
+whistleblower (`r_w, f_w, c_w`) as a prior-enriching queue filter feeding a finite-budget,
+fallible, independent Stage-2 auditor (`r_a, f_a, ρ, c_a`), compared against matched
+equal-audit-budget and equal-total-budget random spot-checking, single-stage unverified flags,
+and witness-gated (`FPR = 0`) flags.
+
+All threshold formulas match the exact P1-verified expressions (preserving the `-c_w` screening-cost
+term in `λ_hi` and distinguishing Framing A denominator `r_w` from Framing B denominator `q_w`). -/
+
+section TwoStageTriage
+
+/-- Stage-1 flag rate `q_w = π r_w + (1 - π) f_w`. -/
+def flagRate (π r_w f_w : ℝ) : ℝ := π * r_w + (1 - π) * f_w
+
+/-- Stage-2 audit probability per flagged item `σ = min(1, ρ / q_w)`. -/
+noncomputable def auditFrac (ρ q_w : ℝ) : ℝ := min 1 (ρ / q_w)
+
+/-- Effective `(TPR_tri, FPR_tri)` of the 2-stage triage funnel. -/
+noncomputable def triageRates (π r_w f_w r_a f_a ρ : ℝ) : ℝ × ℝ :=
+  let σ := auditFrac ρ (flagRate π r_w f_w)
+  (r_w * σ * r_a, f_w * σ * f_a)
+
+/-- Testing advantage `TPR_tri - FPR_tri` of the 2-stage triage funnel. -/
+noncomputable def triageAdvantage (π r_w f_w r_a f_a ρ : ℝ) : ℝ :=
+  (triageRates π r_w f_w r_a f_a ρ).1 - (triageRates π r_w f_w r_a f_a ρ).2
+
+/-- Effective `(TPR_rand, FPR_rand)` of random spot-checking with audit fraction `ρ`. -/
+def spotCheckRates (r_a f_a ρ : ℝ) : ℝ × ℝ := (ρ * r_a, ρ * f_a)
+
+/-- Per-item expected loss under normalized `missCost = 1` and `dosCost = lam ≥ 0`. -/
+def triageLoss (π tpr fpr m c_a c_scr lam : ℝ) : ℝ :=
+  π * (1 - tpr) + (1 - π) * lam * fpr + m * c_a + c_scr
+
+/-- Lower threshold `λ_lo` where `triage` ties `unverified` (`c_w` cancels because both pay it). -/
+noncomputable def triageLambdaLo (π r_w f_w tpr fpr m c_a : ℝ) : ℝ :=
+  (π * (r_w - tpr) + m * c_a) / ((1 - π) * (f_w - fpr))
+
+/-- Upper threshold `λ_hi` where `triage` ties `witness` (keeps `- c_w` since `c_scr(witness) = 0`). -/
+noncomputable def triageLambdaHi (π r_wit tpr fpr m c_a c_w : ℝ) : ℝ :=
+  (π * (tpr - r_wit) - m * c_a - c_w) / ((1 - π) * fpr)
+
+/-- **Equal-Budget Spot-Check Dominance (`triageBeatsEqualBudgetSpotCheck`):**
+Covers equal-audit-budget dominance plus both exact equal-total-budget framings (`#13`):
+1. Equal-audit (`ρ_spot = ρ_tri = ρ < q_w`): strict recall lift and weak FPR drop (strict if `0 < f_a`).
+2. **Framing A** (fix `ρ_spot = ρ`, `b_tot = ρ c_a`, so `ρ_tri = ρ - c_w / c_a > 0`, saturated `ρ_tri < q_w`):
+   `TPR_tri > ρ * r_a ↔ c_w / c_a < ρ * (1 - π) * (r_w - f_w) / r_w` (denominator `r_w`),
+   and `FPR_tri ≤ ρ * f_a` automatically (strict if `0 < f_a`).
+3. **Framing B** (fix `ρ_tri = ρ`, `b_tot = ρ c_a + c_w`, so `ρ_spot = ρ + c_w / c_a`, saturated `ρ < q_w`):
+   `TPR_tri > ρ_spot * r_a ↔ c_w / c_a < ρ * (1 - π) * (r_w - f_w) / q_w` (denominator `q_w`),
+   and `FPR_tri ≤ ρ_spot * f_a` automatically (strict if `0 < f_a`).
+4. **`51:49` corollary**: under Framing A with `r_w = 51/100, f_w = 49/100`, triage fails to beat
+   equal-total-budget spot-check whenever `c_w / c_a ≥ ρ * (1 - π) * (2 / 51)`. -/
+theorem triageBeatsEqualBudgetSpotCheck
+    {π r_w f_w r_a f_a ρ c_a c_w : ℝ}
+    (hπ0 : 0 < π) (hπ1 : π < 1)
+    (hfw0 : 0 ≤ f_w) (hEnr : f_w < r_w)
+    (hra0 : 0 < r_a) (hfa0 : 0 ≤ f_a)
+    (hca0 : 0 < c_a) (hcw0 : 0 ≤ c_w) (hρ0 : 0 < ρ) :
+    let q_w := flagRate π r_w f_w
+    -- (1) Equal audit budget (saturated: ρ < q_w)
+    (ρ < q_w →
+      (spotCheckRates r_a f_a ρ).1 < (triageRates π r_w f_w r_a f_a ρ).1 ∧
+      (triageRates π r_w f_w r_a f_a ρ).2 ≤ (spotCheckRates r_a f_a ρ).2 ∧
+      (0 < f_a → (triageRates π r_w f_w r_a f_a ρ).2 < (spotCheckRates r_a f_a ρ).2)) ∧
+    -- (2) Framing A: fixed ρ_spot = ρ, ρ_tri = ρ - c_w / c_a
+    (0 < ρ - c_w / c_a → ρ - c_w / c_a < q_w →
+      ((spotCheckRates r_a f_a ρ).1 < (triageRates π r_w f_w r_a f_a (ρ - c_w / c_a)).1 ↔
+        c_w / c_a < ρ * (1 - π) * (r_w - f_w) / r_w) ∧
+      (triageRates π r_w f_w r_a f_a (ρ - c_w / c_a)).2 ≤ (spotCheckRates r_a f_a ρ).2 ∧
+      (0 < f_a → (triageRates π r_w f_w r_a f_a (ρ - c_w / c_a)).2 < (spotCheckRates r_a f_a ρ).2)) ∧
+    -- (3) Framing B: fixed ρ_tri = ρ, ρ_spot = ρ + c_w / c_a
+    (ρ < q_w →
+      ((spotCheckRates r_a f_a (ρ + c_w / c_a)).1 < (triageRates π r_w f_w r_a f_a ρ).1 ↔
+        c_w / c_a < ρ * (1 - π) * (r_w - f_w) / q_w) ∧
+      (triageRates π r_w f_w r_a f_a ρ).2 ≤ (spotCheckRates r_a f_a (ρ + c_w / c_a)).2 ∧
+      (0 < f_a → (triageRates π r_w f_w r_a f_a ρ).2 < (spotCheckRates r_a f_a (ρ + c_w / c_a)).2)) ∧
+    -- (4) 51:49 micro-bias corollary under Framing A
+    (r_w = 51 / 100 → f_w = 49 / 100 →
+      0 < ρ - c_w / c_a → ρ - c_w / c_a < q_w →
+      ρ * (1 - π) * (2 / 51) ≤ c_w / c_a →
+      (triageRates π r_w f_w r_a f_a (ρ - c_w / c_a)).1 ≤ (spotCheckRates r_a f_a ρ).1) := by
+  intro q_w
+  have hrw0 : 0 < r_w := lt_of_le_of_lt hfw0 hEnr
+  have hqPos : 0 < q_w := by
+    dsimp only [q_w, flagRate]
+    nlinarith
+  have hqLtRw : q_w < r_w := by
+    dsimp only [q_w, flagRate]
+    nlinarith
+  have hfwLtQ : f_w < q_w := by
+    dsimp only [q_w, flagRate]
+    nlinarith
+  have hRatioGap : r_w - q_w = (1 - π) * (r_w - f_w) := by
+    dsimp only [q_w, flagRate]
+    ring
+  have hSatAudit : ∀ ρ' : ℝ, ρ' < q_w → auditFrac ρ' q_w = ρ' / q_w := by
+    intro ρ' hLt
+    unfold auditFrac
+    exact min_eq_right ((div_le_one hqPos).mpr hLt.le)
+  have hSatFpr : ∀ ρ' ρs : ℝ, 0 < ρ' → ρ' < q_w → ρ' ≤ ρs →
+      (triageRates π r_w f_w r_a f_a ρ').2 ≤ (spotCheckRates r_a f_a ρs).2 ∧
+      (0 < f_a → (triageRates π r_w f_w r_a f_a ρ').2 < (spotCheckRates r_a f_a ρs).2) := by
+    intro ρ' ρs hρ'Pos hρ'Lt hLe
+    dsimp only [triageRates, spotCheckRates]
+    rw [hSatAudit ρ' hρ'Lt]
+    have hCoeff : f_w * (ρ' / q_w) < ρs := by
+      have h1 : f_w * (ρ' / q_w) < q_w * (ρ' / q_w) :=
+        mul_lt_mul_of_pos_right hfwLtQ (div_pos hρ'Pos hqPos)
+      have h2 : q_w * (ρ' / q_w) = ρ' := mul_div_cancel₀ ρ' hqPos.ne'
+      linarith
+    constructor
+    · nlinarith
+    · intro hfaPos
+      nlinarith
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro hSat
+    have hF := hSatFpr ρ ρ hρ0 hSat le_rfl
+    refine ⟨?_, hF.1, hF.2⟩
+    dsimp only [triageRates, spotCheckRates]
+    rw [hSatAudit ρ hSat]
+    have h1 : ρ * q_w < ρ * r_w := mul_lt_mul_of_pos_left hqLtRw hρ0
+    have h2 : ρ < r_w * (ρ / q_w) := by
+      rw [mul_div_assoc', lt_div_iff₀ hqPos]
+      linarith
+    nlinarith
+  · intro hρTriPos hρTriSat
+    have hcNonneg : 0 ≤ c_w / c_a := div_nonneg hcw0 hca0.le
+    have hF := hSatFpr (ρ - c_w / c_a) ρ hρTriPos hρTriSat (by linarith)
+    refine ⟨?_, hF.1, hF.2⟩
+    dsimp only [triageRates, spotCheckRates]
+    rw [hSatAudit (ρ - c_w / c_a) hρTriSat]
+    have hCancelRa : ρ * r_a < r_w * ((ρ - c_w / c_a) / q_w) * r_a ↔
+        ρ < r_w * ((ρ - c_w / c_a) / q_w) := by
+      constructor
+      · intro h; nlinarith
+      · intro h; nlinarith
+    rw [hCancelRa, mul_div_assoc', lt_div_iff₀ hqPos, lt_div_iff₀ hrw0]
+    constructor
+    · intro h; nlinarith [hRatioGap]
+    · intro h; nlinarith [hRatioGap]
+  · intro hSat
+    have hcNonneg : 0 ≤ c_w / c_a := div_nonneg hcw0 hca0.le
+    have hF := hSatFpr ρ (ρ + c_w / c_a) hρ0 hSat (by linarith)
+    refine ⟨?_, hF.1, hF.2⟩
+    dsimp only [triageRates, spotCheckRates]
+    rw [hSatAudit ρ hSat]
+    have hCancelRa : (ρ + c_w / c_a) * r_a < r_w * (ρ / q_w) * r_a ↔
+        ρ + c_w / c_a < r_w * (ρ / q_w) := by
+      constructor
+      · intro h; nlinarith
+      · intro h; nlinarith
+    rw [hCancelRa, mul_div_assoc', lt_div_iff₀ hqPos, lt_div_iff₀ hqPos]
+    constructor
+    · intro h; nlinarith [hRatioGap]
+    · intro h; nlinarith [hRatioGap]
+  · intro hrw51 hfw49 hρTriPos hρTriSat hGe
+    have hNot : ¬ (spotCheckRates r_a f_a ρ).1 <
+        (triageRates π r_w f_w r_a f_a (ρ - c_w / c_a)).1 := by
+      have hIff : (spotCheckRates r_a f_a ρ).1 <
+          (triageRates π r_w f_w r_a f_a (ρ - c_w / c_a)).1 ↔
+          c_w / c_a < ρ * (1 - π) * (r_w - f_w) / r_w := by
+        dsimp only [triageRates, spotCheckRates]
+        rw [hSatAudit (ρ - c_w / c_a) hρTriSat]
+        have hCancelRa : ρ * r_a < r_w * ((ρ - c_w / c_a) / q_w) * r_a ↔
+            ρ < r_w * ((ρ - c_w / c_a) / q_w) := ⟨fun h => by nlinarith, fun h => by nlinarith⟩
+        rw [hCancelRa, mul_div_assoc', lt_div_iff₀ hqPos, lt_div_iff₀ hrw0]
+        exact ⟨fun h => by nlinarith [hRatioGap], fun h => by nlinarith [hRatioGap]⟩
+      rw [hIff]
+      have hEq : ρ * (1 - π) * (r_w - f_w) / r_w = ρ * (1 - π) * (2 / 51) := by
+        rw [hrw51, hfw49]
+        ring
+      rw [hEq]
+      linarith
+    exact le_of_not_gt hNot
+
+/-- **Exact ROC-Chord Dominance Characterization (`triageRocChordDominanceIff`):**
+With `c_scr(triage) = c_scr(unverified) = c_w` and `c_scr(witness) = 0` (`#13`),
+1. `triageLambdaLo < triageLambdaHi` iff
+   `tpr - m * c_a / π - ((f_w - fpr) / f_w) * (c_w / π) > (1 - fpr / f_w) * r_wit + (fpr / f_w) * r_w`.
+2. For any `lam`, `triage` strictly beats both `unverified` and `witness` iff
+   `triageLambdaLo < lam ∧ lam < triageLambdaHi`.
+3. Consequently, there exists `lam` where `triage` strictly beats both single-stage ports iff
+   the exact chord inequality holds (sharp converse: on/below the chord, no `lam` works).
+4. Zero-FP recovery (`fpr = 0`): `triage` strictly beats `witness` for every `lam ≥ 0` iff
+   `π * (tpr - r_wit) > m * c_a + c_w`. -/
+theorem triageRocChordDominanceIff
+    {π r_w f_w r_wit tpr fpr m c_a c_w : ℝ}
+    (hπ0 : 0 < π) (hπ1 : π < 1)
+    (hfpr0 : 0 < fpr) (hfprLt : fpr < f_w) :
+    let lo := triageLambdaLo π r_w f_w tpr fpr m c_a
+    let hi := triageLambdaHi π r_wit tpr fpr m c_a c_w
+    let chordIneq : Prop :=
+      (1 - fpr / f_w) * r_wit + (fpr / f_w) * r_w <
+        tpr - m * c_a / π - ((f_w - fpr) / f_w) * (c_w / π)
+    (lo < hi ↔ chordIneq) ∧
+    (∀ lam : ℝ,
+      (triageLoss π tpr fpr m c_a c_w lam < triageLoss π r_w f_w 0 c_a c_w lam ∧
+       triageLoss π tpr fpr m c_a c_w lam < triageLoss π r_wit 0 0 c_a 0 lam) ↔
+      (lo < lam ∧ lam < hi)) ∧
+    ((∃ lam : ℝ,
+        triageLoss π tpr fpr m c_a c_w lam < triageLoss π r_w f_w 0 c_a c_w lam ∧
+        triageLoss π tpr fpr m c_a c_w lam < triageLoss π r_wit 0 0 c_a 0 lam) ↔
+      chordIneq) ∧
+    (∀ lam : ℝ,
+      (triageLoss π tpr 0 m c_a c_w lam < triageLoss π r_wit 0 0 c_a 0 lam) ↔
+      m * c_a + c_w < π * (tpr - r_wit)) := by
+  intro lo hi chordIneq
+  have h1mπ : 0 < 1 - π := by linarith
+  have hfwPos : 0 < f_w := lt_trans hfpr0 hfprLt
+  have hDiffPos : 0 < f_w - fpr := sub_pos.mpr hfprLt
+  have hDenLo : 0 < (1 - π) * (f_w - fpr) := mul_pos h1mπ hDiffPos
+  have hDenHi : 0 < (1 - π) * fpr := mul_pos h1mπ hfpr0
+  have hLoIff : ∀ lam : ℝ,
+      triageLoss π tpr fpr m c_a c_w lam < triageLoss π r_w f_w 0 c_a c_w lam ↔ lo < lam := by
+    intro lam
+    dsimp only [triageLoss, lo, triageLambdaLo]
+    rw [div_lt_iff₀ hDenLo]
+    constructor <;> intro h <;> nlinarith
+  have hHiIff : ∀ lam : ℝ,
+      triageLoss π tpr fpr m c_a c_w lam < triageLoss π r_wit 0 0 c_a 0 lam ↔ lam < hi := by
+    intro lam
+    dsimp only [triageLoss, hi, triageLambdaHi]
+    rw [lt_div_iff₀ hDenHi]
+    constructor <;> intro h <;> nlinarith
+  have hChord : lo < hi ↔ chordIneq := by
+    dsimp only [lo, hi, triageLambdaLo, triageLambdaHi, chordIneq]
+    rw [div_lt_div_iff₀ hDenLo hDenHi]
+    have hClear : (1 - fpr / f_w) * r_wit + (fpr / f_w) * r_w <
+        tpr - m * c_a / π - ((f_w - fpr) / f_w) * (c_w / π) ↔
+        π * f_w * ((1 - fpr / f_w) * r_wit + (fpr / f_w) * r_w) <
+        π * f_w * (tpr - m * c_a / π - ((f_w - fpr) / f_w) * (c_w / π)) := by
+      have hPos : 0 < π * f_w := mul_pos hπ0 hfwPos
+      exact ⟨fun h => mul_lt_mul_of_pos_left h hPos,
+        fun h => lt_of_mul_lt_mul_left h hPos.le⟩
+    rw [hClear]
+    have hLhsEq : π * f_w * ((1 - fpr / f_w) * r_wit + (fpr / f_w) * r_w) =
+        π * ((f_w - fpr) * r_wit + fpr * r_w) := by
+      field_simp [hfwPos.ne']
+    have hRhsEq : π * f_w * (tpr - m * c_a / π - ((f_w - fpr) / f_w) * (c_w / π)) =
+        π * f_w * tpr - f_w * m * c_a - (f_w - fpr) * c_w := by
+      field_simp [hfwPos.ne', hπ0.ne']
+    rw [hLhsEq, hRhsEq]
+    constructor <;> intro h <;> nlinarith
+  refine ⟨hChord, fun lam => ⟨fun ⟨h1, h2⟩ => ⟨(hLoIff lam).mp h1, (hHiIff lam).mp h2⟩,
+      fun ⟨h1, h2⟩ => ⟨(hLoIff lam).mpr h1, (hHiIff lam).mpr h2⟩⟩, ?_, ?_⟩
+  · constructor
+    · rintro ⟨lam, h1, h2⟩
+      exact hChord.mp (lt_trans ((hLoIff lam).mp h1) ((hHiIff lam).mp h2))
+    · intro hCh
+      have hLt : lo < hi := hChord.mpr hCh
+      exact ⟨(lo + hi) / 2, (hLoIff _).mpr (by linarith), (hHiIff _).mpr (by linarith)⟩
+  · intro lam
+    dsimp only [triageLoss]
+    constructor <;> intro h <;> nlinarith
+
+/-- **Flood Dilution & Benign-Spoofing Reversal (`triageFloodDilutionBound`):**
+1. Under additive Sybil flood `M ≥ 0` sharing fixed audit capacity `K > 0` on `F_w > 0` real flags,
+   `TPR_tri(M) = r_w * min(1, K / (F_w + M)) * r_a ≤ r_w * K / (F_w + M)` and vanishes as `M → ∞`.
+2. If an adversary spoofs benign items up to `f'_w ≥ r_w`, triage loses its enrichment advantage:
+   in the saturated regime `ρ < q'_w`, `TPR_tri ≤ ρ * r_a` and `FPR_tri ≥ ρ * f_a` (strict reversal
+   when `r_w < f'_w`, `0 < r_a`, `0 < f_a`). -/
+theorem triageFloodDilutionBound
+    {r_w r_a f_a K F_w : ℝ}
+    (hrw0 : 0 ≤ r_w) (hra0 : 0 ≤ r_a) (hra1 : r_a ≤ 1) (hK0 : 0 < K) (hFw0 : 0 < F_w) :
+    (∀ M : ℝ, 0 ≤ M →
+      r_w * min 1 (K / (F_w + M)) * r_a ≤ r_w * K / (F_w + M)) ∧
+    (∀ ε : ℝ, 0 < ε → ∃ M₀ : ℝ, 0 ≤ M₀ ∧ ∀ M : ℝ, M₀ ≤ M →
+      r_w * min 1 (K / (F_w + M)) * r_a < ε) ∧
+    (∀ {π f'_w ρ : ℝ}, 0 < π → π < 1 → r_w ≤ f'_w → 0 < ρ → ρ < flagRate π r_w f'_w →
+      0 ≤ f_a →
+      (triageRates π r_w f'_w r_a f_a ρ).1 ≤ (spotCheckRates r_a f_a ρ).1 ∧
+      (spotCheckRates r_a f_a ρ).2 ≤ (triageRates π r_w f'_w r_a f_a ρ).2 ∧
+      (r_w < f'_w → 0 < r_a → 0 < f_a →
+        (triageRates π r_w f'_w r_a f_a ρ).1 < (spotCheckRates r_a f_a ρ).1 ∧
+        (spotCheckRates r_a f_a ρ).2 < (triageRates π r_w f'_w r_a f_a ρ).2)) := by
+  have hBound : ∀ M : ℝ, 0 ≤ M →
+      r_w * min 1 (K / (F_w + M)) * r_a ≤ r_w * K / (F_w + M) := by
+    intro M hM
+    have hDen : 0 < F_w + M := by linarith
+    have hMin : min 1 (K / (F_w + M)) ≤ K / (F_w + M) := min_le_right _ _
+    have h1 : r_w * min 1 (K / (F_w + M)) ≤ r_w * (K / (F_w + M)) :=
+      mul_le_mul_of_nonneg_left hMin hrw0
+    have h2 : r_w * (K / (F_w + M)) * r_a ≤ r_w * (K / (F_w + M)) * 1 :=
+      mul_le_mul_of_nonneg_left hra1 (mul_nonneg hrw0 (div_nonneg hK0.le hDen.le))
+    have h3 : r_w * min 1 (K / (F_w + M)) * r_a ≤ r_w * (K / (F_w + M)) * r_a :=
+      mul_le_mul_of_nonneg_right h1 hra0
+    calc r_w * min 1 (K / (F_w + M)) * r_a
+        ≤ r_w * (K / (F_w + M)) * r_a := h3
+      _ ≤ r_w * (K / (F_w + M)) * 1 := h2
+      _ = r_w * K / (F_w + M) := by ring
+  refine ⟨hBound, ?_, ?_⟩
+  · intro ε hε
+    let M₀ : ℝ := r_w * K / ε
+    have hM₀ : 0 ≤ M₀ := div_nonneg (mul_nonneg hrw0 hK0.le) hε.le
+    refine ⟨M₀, hM₀, fun M hM => ?_⟩
+    have hM0 : 0 ≤ M := le_trans hM₀ hM
+    have hDen : 0 < F_w + M := by linarith
+    have hLt : r_w * K / (F_w + M) < ε := by
+      rw [div_lt_iff₀ hDen]
+      have h1 : r_w * K ≤ M * ε := by
+        have h := (div_le_iff₀ hε).mp hM
+        linarith
+      nlinarith
+    exact lt_of_le_of_lt (hBound M hM0) hLt
+  · intro π f'_w ρ hπ0 hπ1 hSpoof hρ0 hSat hfa0
+    have hqPos : 0 < flagRate π r_w f'_w := lt_trans hρ0 hSat
+    have hSatEq : auditFrac ρ (flagRate π r_w f'_w) = ρ / flagRate π r_w f'_w := by
+      unfold auditFrac
+      exact min_eq_right ((div_le_one hqPos).mpr hSat.le)
+    have hrwLeQ : r_w ≤ flagRate π r_w f'_w := by
+      dsimp only [flagRate]; nlinarith
+    have hqLeFw : flagRate π r_w f'_w ≤ f'_w := by
+      dsimp only [flagRate]; nlinarith
+    dsimp only [triageRates, spotCheckRates]
+    rw [hSatEq]
+    have hTpRatio : r_w * (ρ / flagRate π r_w f'_w) ≤ ρ := by
+      rw [mul_div_assoc', div_le_iff₀ hqPos]; nlinarith
+    have hFpRatio : ρ ≤ f'_w * (ρ / flagRate π r_w f'_w) := by
+      rw [mul_div_assoc', le_div_iff₀ hqPos]; nlinarith
+    refine ⟨mul_le_mul_of_nonneg_right hTpRatio hra0,
+      mul_le_mul_of_nonneg_right hFpRatio hfa0, ?_⟩
+    intro hStrict hraPos hfaPos
+    have hrwLtQ : r_w < flagRate π r_w f'_w := by dsimp only [flagRate]; nlinarith
+    have hqLtFw : flagRate π r_w f'_w < f'_w := by dsimp only [flagRate]; nlinarith
+    have hTpLt : r_w * (ρ / flagRate π r_w f'_w) < ρ := by
+      rw [mul_div_assoc', div_lt_iff₀ hqPos]; nlinarith
+    have hFpLt : ρ < f'_w * (ρ / flagRate π r_w f'_w) := by
+      rw [mul_div_assoc', lt_div_iff₀ hqPos]; nlinarith
+    exact ⟨mul_lt_mul_of_pos_right hTpLt hraPos, mul_lt_mul_of_pos_right hFpLt hfaPos⟩
+
+/-- **Correlated Stage-2 TV Collapse (`correlatedStage2TvCollapse`):**
+Direct application of `tvDistJointOfKernelLe`:
+1. If Stage-2 kernel `K₂` is conditionally blind (`K₂_b = K₂_g`), every coupled alarm on
+   `(Stage-1, Stage-2)` has testing advantage capped by `tvDist P₁_b P₁_g` (zero net gain from
+   Stage 2; if Stage 1 is also blind on a fiber, advantage collapses to `0`).
+2. Scalar form: when `r_{a|1} = f_{a|1}`, `TPR_tri - FPR_tri = σ * (r_w - f_w) * r_{a|1}`
+   (so if `r_w = f_w`, net advantage is `0`). When `r_{a|1} = f_{a|1} = 1`, Stage 2 performs zero
+   FP filtering (`FPR_tri = f_w * σ`). -/
+theorem correlatedStage2TvCollapse {Q₁ Q₂ : Type*} [Fintype Q₁] [Fintype Q₂]
+    (P₁_b P₁_g : FinDist Q₁) (K₂_b K₂_g : FinKernel Q₁ Q₂) :
+    (∀ A : FinKernel (Q₁ × Q₂) Bool,
+      testAdvantage A (jointOfKernel P₁_b K₂_b) (jointOfKernel P₁_g K₂_g) ≤
+        tvDist P₁_b P₁_g + ∑ q : Q₁, P₁_g.w q * tvDist (K₂_b q) (K₂_g q)) ∧
+    (K₂_b = K₂_g →
+      ∀ A : FinKernel (Q₁ × Q₂) Bool,
+        testAdvantage A (jointOfKernel P₁_b K₂_b) (jointOfKernel P₁_g K₂_g) ≤
+          tvDist P₁_b P₁_g) ∧
+    (∀ π r_w f_w r_a ρ : ℝ,
+      triageAdvantage π r_w f_w r_a r_a ρ =
+        auditFrac ρ (flagRate π r_w f_w) * (r_w - f_w) * r_a ∧
+      triageRates π r_w f_w 1 1 ρ =
+        (r_w * auditFrac ρ (flagRate π r_w f_w), f_w * auditFrac ρ (flagRate π r_w f_w))) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro A
+    exact ((le_abs_self _).trans (absTestAdvantageLeTv A _ _)).trans
+      (tvDistJointOfKernelLe P₁_b P₁_g K₂_b K₂_g)
+  · intro hEq A
+    subst hEq
+    have h := ((le_abs_self _).trans (absTestAdvantageLeTv A _ _)).trans
+      (tvDistJointOfKernelLe P₁_b P₁_g K₂_b K₂_b)
+    have hZero : ∑ q : Q₁, P₁_g.w q * tvDist (K₂_b q) (K₂_b q) = 0 := by
+      simp [tvDistSelf]
+    linarith
+  · intro π r_w f_w r_a ρ
+    constructor
+    · dsimp only [triageAdvantage, triageRates]; ring
+    · dsimp only [triageRates]; ring_nf
+
+end TwoStageTriage
+
 end Dao.Analysis.Probability.QuantitativeOntologyBoundary
