@@ -106,6 +106,7 @@
 | [**实验教会了我们什么**](../empirical/README.md) · [**`TESTS.zh.md`**](../empirical/TESTS.zh.md) · [**`TESTS.md`**](../empirical/TESTS.md) | EN · 中文 | **实证**：前一页按问题讲学到了什么，以及怎样新添一项研究；后两页是每项检验一行的登记册 |
 | [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **定日旗舰长文与 10 分钟实作入口**（2026-12-10 稿，非现役全局总览；现役总览见[全局一页纸](THE-WHOLE-PICTURE.zh.md)）：从同一份记录能容许的不同后果，谈 AI 对齐与共同判断 |
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **形式数学核导读**：从单个观测单元 `Triple`/`ZiCore` 经同一条算子 `BestSound`、有人选择时的 `CanKeep` 和往回看的 `Link`，再经 `SpineBus`、`RecursiveUnit`、`GluingObstruction`、`MorphismTower`、`OpenRevision` 到 `验 ⊭`/`独 ⊭` 与四层主干 |
+| [**`ALIGNMENT-SPINE.zh.md`**](ALIGNMENT-SPINE.zh.md) | 中文 | **对齐六层主干导读**（与 `KERNEL.zh.md` 对偶）：`Dao.Alignment.Spine` L1–L6 共享载体耦合定理、TCB 边界、`Core` 拆环收束与 `#one-library` 模块审计留档 |
 | [**`../formal/README.md`**](../formal/README.md) · [**`../formal/INDEX.md`**](../formal/INDEX.md) | EN | **Lean 4 主干一页入口与全自动模块总表**：五句话说清理论、阅读次序、构建命令、隔离证据与自动清单 |
 | [**`SDK.md`**](SDK.md) | EN | **怎样使用这些证明**与不用 Lean 的工具：各到了哪一步，从别的项目怎样引用，按需要找定理 |
 | [**`design/README.md`**](design/README.md) | 中文 · EN | **分层设计档案索引**：区分现役规格、定日审阅与历史/已取代蓝图 |

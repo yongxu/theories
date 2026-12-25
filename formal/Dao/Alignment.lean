@@ -79,6 +79,8 @@ import Dao.Alignment.Theory.ExitObligationAndEscape
 import Dao.Alignment.Theory.DiscreteSupportObstruction
 import Dao.Alignment.Theory.MetaRevision
 import Dao.Alignment.Theory.EndogenousSplittingBoundary
+import Dao.Alignment.Theory.DynamicAntiCapture
+import Dao.Alignment.Theory.HandoffMetaBridge
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
@@ -103,6 +105,7 @@ import Dao.Alignment.Runtime.VerdictWasmCuts
 import Dao.Alignment.Runtime.VerdictWasmModule
 import Dao.Alignment.Runtime.GovExecWasmCore
 import Dao.Alignment.Runtime.GovExecWasmModule
+import Dao.Alignment.Runtime.GovExecRefinement
 import Dao.Alignment.Runtime.VerdictAdapters
 
 -- Alignment Empirical Evidence Bridges (`0`-axiom `Init`-only, Tier 2 Extension)
