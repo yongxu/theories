@@ -21,6 +21,21 @@ being right or complete.
 
 `ordinaryEnvWf` checks that the conditions still admit ordinary inductive types.
 
+Boundary witnesses and helper laws ported from the retired legacy metatheory modules:
+
+- `naiveSubstBreaksTyping`: omitting de Bruijn shifting under a binder breaks typing, whereas
+  capture-avoiding substitution preserves the type of the same redex.
+- `fixNotConvSort`: `fix` is not convertible to `Sort 0` in any well-formed environment and closed
+  signature, even though operational unfolding is typed under `yunBit`.
+- `nonPositiveInductiveRefutesConsistency`: `StrictPos` rejects a negative self-reference, while
+  admitting it both inhabits the empty type and refutes consistency semantically.
+- `propLargeElimBreaksProofIrrelevance`: the large elimination gate refuses `Type` elimination on a
+  two-constructor proposition, while bypassing it yields non-convertible reducts and refutes proof
+  irrelevance.
+- Additional lattice, universe-order, and strict-positivity laws (`wallJoinIdem`,
+  `wallLe_iff_join_eq`, `wallJoin_never_clears_bits`, `LevelLe`, `instLevelPreservesLeq`,
+  `strictPosSelfDirect`, `fieldSpecIsStrictPos`).
+
 **Not shown:** that the remaining conditions are enough. Consistency and normalization of the
 calculus are unproved.
 -/
@@ -745,5 +760,574 @@ theorem ordinaryEnvWf : EnvWf ordinaryEnv ∧ EnvTypesWf ordinaryEnv emptySig :=
         cases hm with
         | head => exact fun _ _ => ⟨.ind 2 [] ⟨.succ .zero, [⟨[]⟩, ⟨[.directRec]⟩], true⟩ rfl, trivial⟩
         | tail _ h => cases h
+
+/-! ## 6. Wall Lattice, Universe Level Order & Strict Positivity Laws -/
+
+private theorem wallMaskExt {a b : WallMask}
+    (h1 : a.yan = b.yan) (h2 : a.yuan = b.yuan) (h3 : a.wen = b.wen) (h4 : a.yun = b.yun) :
+    a = b := by
+  cases a; cases b
+  cases h1; cases h2; cases h3; cases h4
+  rfl
+
+private theorem boolOrIdem (x : Bool) : Bool.or x x = x := by cases x <;> rfl
+
+private theorem boolLeIffOrEq (x y : Bool) : boolLe x y ↔ Bool.or x y = y := by
+  constructor
+  · intro h; cases x <;> cases y
+    · rfl
+    · rfl
+    · exact (h rfl).symm
+    · rfl
+  · intro h hx; rw [hx] at h; rw [← h]; rfl
+
+theorem wallJoinIdem (a : WallMask) : wallJoin a a = a :=
+  wallMaskExt (boolOrIdem a.yan) (boolOrIdem a.yuan) (boolOrIdem a.wen) (boolOrIdem a.yun)
+
+theorem wallLe_iff_join_eq (a b : WallMask) : wallLe a b ↔ wallJoin a b = b :=
+  ⟨fun h => wallMaskExt ((boolLeIffOrEq _ _).mp h.1) ((boolLeIffOrEq _ _).mp h.2.1)
+      ((boolLeIffOrEq _ _).mp h.2.2.1) ((boolLeIffOrEq _ _).mp h.2.2.2),
+   fun h => ⟨(boolLeIffOrEq _ _).mpr (congrArg WallMask.yan h),
+      (boolLeIffOrEq _ _).mpr (congrArg WallMask.yuan h),
+      (boolLeIffOrEq _ _).mpr (congrArg WallMask.wen h),
+      (boolLeIffOrEq _ _).mpr (congrArg WallMask.yun h)⟩⟩
+
+/-- Joining never clears any non-`LI` bit (`YAN`, `YUAN`, `WEN`, `YUN`). -/
+theorem wallJoin_never_clears_bits (a b : WallMask) :
+    (a.yan = true → (wallJoin a b).yan = true) ∧
+    (a.yuan = true → (wallJoin a b).yuan = true) ∧
+    (a.wen = true → (wallJoin a b).wen = true) ∧
+    (a.yun = true → (wallJoin a b).yun = true) ∧
+    (b.yan = true → (wallJoin a b).yan = true) ∧
+    (b.yuan = true → (wallJoin a b).yuan = true) ∧
+    (b.wen = true → (wallJoin a b).wen = true) ∧
+    (b.yun = true → (wallJoin a b).yun = true) :=
+  ⟨(wallLeJoinLeft a b).1, (wallLeJoinLeft a b).2.1,
+   (wallLeJoinLeft a b).2.2.1, (wallLeJoinLeft a b).2.2.2,
+   (wallLeJoinRight a b).1, (wallLeJoinRight a b).2.1,
+   (wallLeJoinRight a b).2.2.1, (wallLeJoinRight a b).2.2.2⟩
+
+private theorem natMaxZeroRight : ∀ (a : Nat), natMax a 0 = a
+  | 0 => rfl
+  | _ + 1 => rfl
+
+private theorem natMaxIdem : ∀ (a : Nat), natMax a a = a
+  | 0 => rfl
+  | a + 1 => congrArg Nat.succ (natMaxIdem a)
+
+private theorem natMaxAssoc : ∀ (a b c : Nat), natMax (natMax a b) c = natMax a (natMax b c)
+  | 0, _, _ => rfl
+  | _ + 1, 0, _ => rfl
+  | _ + 1, _ + 1, 0 => rfl
+  | a + 1, b + 1, c + 1 => congrArg Nat.succ (natMaxAssoc a b c)
+
+private theorem natMaxLeLeft : ∀ (a b : Nat), a ≤ natMax a b
+  | 0, _ => Nat.zero_le _
+  | a + 1, 0 => Nat.le_refl (a + 1)
+  | a + 1, b + 1 => Nat.succ_le_succ (natMaxLeLeft a b)
+
+private theorem natMaxLeRight : ∀ (a b : Nat), b ≤ natMax a b
+  | 0, b => Nat.le_refl b
+  | _ + 1, 0 => Nat.zero_le _
+  | a + 1, b + 1 => Nat.succ_le_succ (natMaxLeRight a b)
+
+private theorem natMaxLub : ∀ {a b c : Nat}, a ≤ c → b ≤ c → natMax a b ≤ c
+  | 0, _, _, _, hb => hb
+  | _ + 1, 0, _, ha, _ => ha
+  | _ + 1, _ + 1, 0, ha, _ => absurd ha (Nat.not_succ_le_zero _)
+  | _ + 1, _ + 1, _ + 1, ha, hb =>
+    Nat.succ_le_succ (natMaxLub (Nat.le_of_succ_le_succ ha) (Nat.le_of_succ_le_succ hb))
+
+private theorem natMaxMono {a₁ a₂ b₁ b₂ : Nat} (ha : a₁ ≤ a₂) (hb : b₁ ≤ b₂) :
+    natMax a₁ b₁ ≤ natMax a₂ b₂ :=
+  natMaxLub (Nat.le_trans ha (natMaxLeLeft a₂ b₂)) (Nat.le_trans hb (natMaxLeRight a₂ b₂))
+
+private theorem imaxNatZeroLeft : ∀ (b : Nat), imaxNat 0 b = b
+  | 0 => rfl
+  | _ + 1 => rfl
+
+private theorem imaxNatIdem : ∀ (a : Nat), imaxNat a a = a
+  | 0 => rfl
+  | a + 1 => natMaxIdem (a + 1)
+
+private theorem imaxNatMono {a₁ a₂ b₁ b₂ : Nat} (ha : a₁ ≤ a₂) (hb : b₁ ≤ b₂) :
+    imaxNat a₁ b₁ ≤ imaxNat a₂ b₂ := by
+  cases b₁ with
+  | zero => exact Nat.zero_le _
+  | succ _ =>
+    cases b₂ with
+    | zero => exact absurd hb (Nat.not_succ_le_zero _)
+    | succ _ => exact natMaxMono ha hb
+
+/-- Semantic ordering on universe levels across all parameter valuations. -/
+abbrev LevelLe (a b : XingLevel) : Prop := levelLeq a b
+
+theorem levelLeRefl (a : XingLevel) : LevelLe a a :=
+  fun val => Nat.le_refl (evalLevel val a)
+
+theorem levelLeTrans {a b c : XingLevel} (h1 : LevelLe a b) (h2 : LevelLe b c) : LevelLe a c :=
+  fun val => Nat.le_trans (h1 val) (h2 val)
+
+theorem levelLeSucc {a b : XingLevel} (h : LevelLe a b) : LevelLe (.succ a) (.succ b) :=
+  fun val => Nat.succ_le_succ (h val)
+
+theorem levelLeMax {a₁ a₂ b₁ b₂ : XingLevel} (ha : LevelLe a₁ a₂) (hb : LevelLe b₁ b₂) :
+    LevelLe (.max a₁ b₁) (.max a₂ b₂) :=
+  fun val => natMaxMono (ha val) (hb val)
+
+theorem levelLeImax {a₁ a₂ b₁ b₂ : XingLevel} (ha : LevelLe a₁ a₂) (hb : LevelLe b₁ b₂) :
+    LevelLe (.imax a₁ b₁) (.imax a₂ b₂) :=
+  fun val => imaxNatMono (ha val) (hb val)
+
+theorem imaxZeroLeft (b : XingLevel) : LevelEq (.imax .zero b) b :=
+  fun val => imaxNatZeroLeft (evalLevel val b)
+
+theorem imaxIdem (a : XingLevel) : LevelEq (.imax a a) a :=
+  fun val => imaxNatIdem (evalLevel val a)
+
+theorem maxZeroLeft (b : XingLevel) : LevelEq (.max .zero b) b := fun _ => rfl
+
+theorem maxZeroRight (a : XingLevel) : LevelEq (.max a .zero) a :=
+  fun val => natMaxZeroRight (evalLevel val a)
+
+theorem maxIdem (a : XingLevel) : LevelEq (.max a a) a :=
+  fun val => natMaxIdem (evalLevel val a)
+
+theorem maxAssoc (a b c : XingLevel) : LevelEq (.max (.max a b) c) (.max a (.max b c)) :=
+  fun val => natMaxAssoc (evalLevel val a) (evalLevel val b) (evalLevel val c)
+
+theorem instLevelPreservesLeq (sub : Nat → XingLevel) {a b : XingLevel}
+    (h : LevelLe a b) : LevelLe (instLevel sub a) (instLevel sub b) := by
+  intro val
+  rw [instLevelEval val sub a, instLevelEval val sub b]
+  exact h (fun p => evalLevel val (sub p))
+
+theorem strictPosSelfDirect : StrictPos 0 .selfInd :=
+  StrictPos.selfApp [] rfl rfl
+
+/-- Project a `FieldSpec` to its syntactic `IndTy` shape so every `FieldSpec` satisfies
+    `StrictPos 0`. -/
+def fieldSpecToIndTy : FieldSpec → IndTy
+  | .nonRec _ _ => .base 0
+  | .directRec => .selfInd
+  | .posArrow doms _ =>
+    let rec go : List UTm → IndTy
+      | [] => .selfInd
+      | _ :: ds => .pi (.base 0) (go ds)
+    go doms
+
+theorem fieldSpecIsStrictPos : ∀ f : FieldSpec, StrictPos 0 (fieldSpecToIndTy f)
+  | .nonRec _ _ => StrictPos.nonRec (.base 0) rfl
+  | .directRec => strictPosSelfDirect
+  | .posArrow doms _ =>
+    have hgo : ∀ ds : List UTm, StrictPos 0 (fieldSpecToIndTy.go ds) := fun ds => by
+      induction ds with
+      | nil => exact strictPosSelfDirect
+      | cons _ _ ih => exact StrictPos.posArrow (.base 0) _ rfl ih
+    hgo doms
+
+/-! ## 7. Naive Non-Shifting Substitution Witness -/
+
+namespace NaiveSubstWitness
+
+/-- Minimal simply-typed Level-0 types for the de Bruijn capture counterexample. -/
+inductive L0Ty where
+  | base (id : Nat)
+  | arr (dom : L0Ty) (cod : L0Ty)
+
+/-- Minimal Level-0 de Bruijn terms. -/
+inductive L0Tm where
+  | var (idx : Nat)
+  | lam (dom : L0Ty) (body : L0Tm)
+  | app (fn : L0Tm) (arg : L0Tm)
+  | letBind (ty : L0Ty) (val : L0Tm) (body : L0Tm)
+  | const (id : Nat) (ty : L0Ty)
+
+/-- Exact de Bruijn index shift. -/
+def shift (d c : Nat) : L0Tm → L0Tm
+  | .var k =>
+    match natBle c k with
+    | true => .var (k + d)
+    | false => .var k
+  | .const id ty => .const id ty
+  | .lam dom body => .lam dom (shift d (c + 1) body)
+  | .app fn arg => .app (shift d c fn) (shift d c arg)
+  | .letBind ty val body => .letBind ty (shift d c val) (shift d (c + 1) body)
+
+/-- Capture-avoiding single-variable substitution. -/
+def substAt (j : Nat) (s : L0Tm) : L0Tm → L0Tm
+  | .var k =>
+    match natCmp k j with
+    | .lt => .var k
+    | .eq => s
+    | .gt => .var (k - 1)
+  | .const id ty => .const id ty
+  | .lam dom body => .lam dom (substAt (j + 1) (shift 1 0 s) body)
+  | .app fn arg => .app (substAt j s fn) (substAt j s arg)
+  | .letBind ty val body => .letBind ty (substAt j s val) (substAt (j + 1) (shift 1 0 s) body)
+
+/-- Buggy substitution that omits `shift 1 0 s` when descending under `lam` and `letBind`. -/
+def naiveSubst (j : Nat) (s : L0Tm) : L0Tm → L0Tm
+  | .var k =>
+    match natCmp k j with
+    | .lt => .var k
+    | .eq => s
+    | .gt => .var (k - 1)
+  | .const id ty => .const id ty
+  | .lam dom body => .lam dom (naiveSubst (j + 1) s body)
+  | .app fn arg => .app (naiveSubst j s fn) (naiveSubst j s arg)
+  | .letBind ty val body => .letBind ty (naiveSubst j s val) (naiveSubst (j + 1) s body)
+
+/-- Relational context lookup for de Bruijn indices. -/
+inductive Lookup : List L0Ty → Nat → L0Ty → Prop where
+  | here (Γ : List L0Ty) (A : L0Ty) : Lookup (A :: Γ) 0 A
+  | there (Γ : List L0Ty) (A B : L0Ty) (k : Nat) :
+      Lookup Γ k A → Lookup (B :: Γ) (k + 1) A
+
+/-- Simple typing judgment for the Level-0 de Bruijn calculus. -/
+inductive HasType : List L0Ty → L0Tm → L0Ty → Prop where
+  | var {Γ : List L0Ty} {k : Nat} {A : L0Ty} :
+      Lookup Γ k A → HasType Γ (.var k) A
+  | const {Γ : List L0Ty} {id : Nat} {A : L0Ty} :
+      HasType Γ (.const id A) A
+  | lam {Γ : List L0Ty} {A B : L0Ty} {body : L0Tm} :
+      HasType (A :: Γ) body B → HasType Γ (.lam A body) (.arr A B)
+  | app {Γ : List L0Ty} {fn arg : L0Tm} {A B : L0Ty} :
+      HasType Γ fn (.arr A B) → HasType Γ arg A → HasType Γ (.app fn arg) B
+  | letBind {Γ : List L0Ty} {val body : L0Tm} {A B : L0Ty} :
+      HasType Γ val A → HasType (A :: Γ) body B → HasType Γ (.letBind A val body) B
+
+/-- Explicit counterexample: under `Γ = [base 0]`, the β-redex
+    `(λ (_ : base 0). λ (_ : base 1). #1) #0` has type `base 1 → base 0`.
+    Capture-avoiding `substAt` yields `λ (_ : base 1). #1 : base 1 → base 0`,
+    whereas `naiveSubst` captures `#0` under `λ (_ : base 1)`, yielding
+    `λ (_ : base 1). #0`, which cannot have type `base 1 → base 0`. -/
+theorem naiveSubstBreaksTyping :
+    HasType [L0Ty.base 0]
+      (.app (.lam (L0Ty.base 0) (.lam (L0Ty.base 1) (.var 1))) (.var 0))
+      (.arr (L0Ty.base 1) (L0Ty.base 0)) ∧
+    HasType [L0Ty.base 0]
+      (substAt 0 (.var 0) (.lam (L0Ty.base 1) (.var 1)))
+      (.arr (L0Ty.base 1) (L0Ty.base 0)) ∧
+    ¬ HasType [L0Ty.base 0]
+      (naiveSubst 0 (.var 0) (.lam (L0Ty.base 1) (.var 1)))
+      (.arr (L0Ty.base 1) (L0Ty.base 0)) := by
+  have hRedex :
+      HasType [L0Ty.base 0]
+        (.app (.lam (L0Ty.base 0) (.lam (L0Ty.base 1) (.var 1))) (.var 0))
+        (.arr (L0Ty.base 1) (L0Ty.base 0)) :=
+    HasType.app
+      (HasType.lam (HasType.lam (HasType.var (Lookup.there _ _ _ 0 (Lookup.here _ _)))))
+      (HasType.var (Lookup.here _ _))
+  have hGood :
+      HasType [L0Ty.base 0]
+        (substAt 0 (.var 0) (.lam (L0Ty.base 1) (.var 1)))
+        (.arr (L0Ty.base 1) (L0Ty.base 0)) :=
+    HasType.lam (HasType.var (Lookup.there _ _ _ 0 (Lookup.here _ _)))
+  have hBad :
+      ¬ HasType [L0Ty.base 0]
+        (naiveSubst 0 (.var 0) (.lam (L0Ty.base 1) (.var 1)))
+        (.arr (L0Ty.base 1) (L0Ty.base 0)) := by
+    intro h
+    have hlam : HasType [L0Ty.base 0] (.lam (L0Ty.base 1) (.var 0))
+        (.arr (L0Ty.base 1) (L0Ty.base 0)) := h
+    cases hlam with
+    | lam hbody =>
+      cases hbody with
+      | var lk => cases lk
+  exact ⟨hRedex, hGood, hBad⟩
+
+end NaiveSubstWitness
+
+/-- Re-export of the de Bruijn naive-substitution capture counterexample. -/
+theorem naiveSubstBreaksTyping :
+    NaiveSubstWitness.HasType [NaiveSubstWitness.L0Ty.base 0]
+      (.app (.lam (NaiveSubstWitness.L0Ty.base 0)
+        (.lam (NaiveSubstWitness.L0Ty.base 1) (.var 1))) (.var 0))
+      (.arr (NaiveSubstWitness.L0Ty.base 1) (NaiveSubstWitness.L0Ty.base 0)) ∧
+    NaiveSubstWitness.HasType [NaiveSubstWitness.L0Ty.base 0]
+      (NaiveSubstWitness.substAt 0 (.var 0) (.lam (NaiveSubstWitness.L0Ty.base 1) (.var 1)))
+      (.arr (NaiveSubstWitness.L0Ty.base 1) (NaiveSubstWitness.L0Ty.base 0)) ∧
+    ¬ NaiveSubstWitness.HasType [NaiveSubstWitness.L0Ty.base 0]
+      (NaiveSubstWitness.naiveSubst 0 (.var 0) (.lam (NaiveSubstWitness.L0Ty.base 1) (.var 1)))
+      (.arr (NaiveSubstWitness.L0Ty.base 1) (NaiveSubstWitness.L0Ty.base 0)) :=
+  NaiveSubstWitness.naiveSubstBreaksTyping
+
+/-! ## 8. `fix` Non-Conversion Witness -/
+
+/-- `fix (self : Sort 0). self` is not convertible to `Sort 0` in any well-formed
+    environment and closed signature, under any local context `Γ`, even though operational
+    `fix` unfolding is well-typed under `WallMask.yunBit`. -/
+theorem fixNotConvSort (env : IndEnv) (sig : Sig) (Γ : List CtxEntry)
+    (he : EnvWf env) (hc : SigClosed sig) :
+    ¬ UConv env sig Γ (.fix (.sort .zero) (.var 0)) (.sort .zero) := by
+  intro h
+  have ⟨_, _, h1, h2, heq⟩ := uConvChurchRosser hc he h
+  have hfixInv : ∀ {x y : UTm}, USteps env sig Γ x y →
+      x = .fix (.sort .zero) (.var 0) → y = .fix (.sort .zero) (.var 0) := by
+    intro x y hxy
+    induction hxy with
+    | refl _ => intro hx; exact hx
+    | step hs _ _ =>
+      intro hx; rw [hx] at hs
+      cases hs with
+      | fixTy hty => cases hty
+      | fixBody hb =>
+        cases hb with
+        | deltaLocal _ _ _ hk => cases hk
+  have hsortInv : ∀ {x y : UTm}, USteps env sig Γ x y →
+      x = .sort .zero → y = .sort .zero := by
+    intro x y hxy
+    induction hxy with
+    | refl _ => intro hx; exact hx
+    | step hs _ _ => intro hx; rw [hx] at hs; cases hs
+  rw [hfixInv h1 rfl, hsortInv h2 rfl] at heq
+  cases heq
+
+/-! ## 9. Non-Positive Inductive Refutes Consistency (Curry / Mendler Paradox) -/
+
+/-- Simple types for the unrestricted negative-inductive calculus. -/
+inductive NegTy where
+  | empty
+  | bad
+  | arr (dom cod : NegTy)
+
+/-- Terms of the unrestricted calculus adding `mk : (Bad → Empty) → Bad` and
+    `out : Bad → (Bad → Empty)`. -/
+inductive NegTm where
+  | var (k : Nat)
+  | lam (dom : NegTy) (body : NegTm)
+  | app (fn arg : NegTm)
+  | mk (fn : NegTm)
+  | out (x : NegTm)
+
+inductive NegLookup : List NegTy → Nat → NegTy → Prop where
+  | here (Γ : List NegTy) (A : NegTy) : NegLookup (A :: Γ) 0 A
+  | there (Γ : List NegTy) (A B : NegTy) (k : Nat) :
+      NegLookup Γ k A → NegLookup (B :: Γ) (k + 1) A
+
+/-- Typing judgment permitting the non-strictly-positive inductive `(Bad → Empty) → Bad`. -/
+inductive NegHasType : List NegTy → NegTm → NegTy → Prop where
+  | var {Γ : List NegTy} {k : Nat} {A : NegTy} :
+      NegLookup Γ k A → NegHasType Γ (.var k) A
+  | lam {Γ : List NegTy} {A B : NegTy} {body : NegTm} :
+      NegHasType (A :: Γ) body B → NegHasType Γ (.lam A body) (.arr A B)
+  | app {Γ : List NegTy} {fn arg : NegTm} {A B : NegTy} :
+      NegHasType Γ fn (.arr A B) → NegHasType Γ arg A → NegHasType Γ (.app fn arg) B
+  | mk {Γ : List NegTy} {fn : NegTm} :
+      NegHasType Γ fn (.arr .bad .empty) → NegHasType Γ (.mk fn) .bad
+  | out {Γ : List NegTy} {x : NegTm} :
+      NegHasType Γ x .bad → NegHasType Γ (.out x) (.arr .bad .empty)
+
+/-- The non-strictly-positive constructor field `(SelfInd → False) → SelfInd` is
+    rejected by `StrictPos`, yet admitting it produces both a closed well-typed term
+    of `Empty` and a direct semantic refutation of `False`. -/
+theorem nonPositiveInductiveRefutesConsistency :
+    ¬ StrictPos 0 (.pi (.pi .selfInd (.base 0)) .selfInd) ∧
+    (∃ t : NegTm, NegHasType [] t .empty) ∧
+    (∀ (D : Type) (mk : (D → False) → D) (out : D → (D → False)),
+      (∀ f : D → False, out (mk f) = f) → False) := by
+  have hReject : ¬ StrictPos 0 (.pi (.pi .selfInd (.base 0)) .selfInd) :=
+    strictPosRejectsNegArrow
+  let delta : NegTm := .lam .bad (.app (.out (.var 0)) (.var 0))
+  have hDelta : NegHasType [] delta (.arr .bad .empty) :=
+    NegHasType.lam
+      (NegHasType.app
+        (NegHasType.out (NegHasType.var (NegLookup.here [] .bad)))
+        (NegHasType.var (NegLookup.here [] .bad)))
+  let omega : NegTm := .mk delta
+  have hOmega : NegHasType [] omega .bad := NegHasType.mk hDelta
+  have hEmpty : ∃ t : NegTm, NegHasType [] t .empty :=
+    ⟨.app delta omega, NegHasType.app hDelta hOmega⟩
+  have hFalse : ∀ (D : Type) (mk : (D → False) → D) (out : D → (D → False)),
+      (∀ f : D → False, out (mk f) = f) → False := by
+    intro D mk out _
+    let selfNeg : D → False := fun x => out x x
+    exact selfNeg (mk selfNeg)
+  exact ⟨hReject, hEmpty, hFalse⟩
+
+/-! ## 10. Large Elimination from `Prop` Breaks Proof Irrelevance -/
+
+def tagBool : Nat := 1
+def tagTwoProp : Nat := 6
+
+def boolEntry : IndEntry :=
+  { arityLvl := .succ .zero, ctors := [⟨[]⟩, ⟨[]⟩], largeElim := true }
+
+def twoPropEntry : IndEntry :=
+  { arityLvl := .zero, ctors := [⟨[]⟩, ⟨[]⟩], largeElim := false }
+
+def twoPropUnsafeEntry : IndEntry :=
+  { arityLvl := .zero, ctors := [⟨[]⟩, ⟨[]⟩], largeElim := true }
+
+def safePropEnv : IndEnv
+  | 1 => some boolEntry
+  | 6 => some twoPropEntry
+  | _ => none
+
+def unsafePropEnv : IndEnv
+  | 1 => some boolEntry
+  | 6 => some twoPropUnsafeEntry
+  | _ => none
+
+theorem safePropEnvWf : EnvWf safePropEnv := by
+  have never : levelNeverZero (.succ .zero) := fun _ h => Nat.noConfusion h
+  intro tag entry he spec hsp
+  match tag, he with
+  | 1, he =>
+    cases Option.some.inj he
+    match hsp with
+    | ⟨0, h⟩ | ⟨1, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨rfl, rfl, .inr (fun _ hf => nomatch hf), fun _ => .inl never⟩
+  | 6, he =>
+    cases Option.some.inj he
+    match hsp with
+    | ⟨0, h⟩ | ⟨1, h⟩ =>
+      cases Option.some.inj h
+      exact ⟨rfl, rfl, .inl (fun _ => rfl), fun h => Bool.noConfusion h⟩
+
+private theorem lookupCtorSpecUnsafeToSafe (tag ci : Nat) :
+    lookupCtorSpec unsafePropEnv tag ci = lookupCtorSpec safePropEnv tag ci := by
+  match tag with
+  | 0 => rfl
+  | 1 => rfl
+  | 2 => rfl
+  | 3 => rfl
+  | 4 => rfl
+  | 5 => rfl
+  | 6 => rfl
+  | _ + 7 => rfl
+
+mutual
+  private theorem uStepMapEnv {env₁ env₂ : IndEnv} {sig : Sig}
+      (heq : ∀ tag ci, lookupCtorSpec env₁ tag ci = lookupCtorSpec env₂ tag ci) :
+      ∀ {Γ : List CtxEntry} {a b : UTm}, UStep env₁ sig Γ a b → UStep env₂ sig Γ a b
+    | _, _, _, .beta Γ dom body arg => .beta Γ dom body arg
+    | _, _, _, .zeta Γ ty val body => .zeta Γ ty val body
+    | _, _, _, .deltaLocal Γ k val hk => .deltaLocal Γ k val hk
+    | _, _, _, .deltaConst Γ id ls d hd hlen => .deltaConst Γ id ls d hd hlen
+    | _, _, _, .iota Γ tag ci ml lvls clvls m mins args spec hspec hlen hci =>
+      .iota Γ tag ci ml lvls clvls m mins args spec ((heq tag ci).symm.trans hspec) hlen hci
+    | _, _, _, .piDom hs => .piDom (uStepMapEnv heq hs)
+    | _, _, _, .piCod hs => .piCod (uStepMapEnv heq hs)
+    | _, _, _, .lamDom hs => .lamDom (uStepMapEnv heq hs)
+    | _, _, _, .lamBody hs => .lamBody (uStepMapEnv heq hs)
+    | _, _, _, .appFun hs => .appFun (uStepMapEnv heq hs)
+    | _, _, _, .appArg hs => .appArg (uStepMapEnv heq hs)
+    | _, _, _, .letTy hs => .letTy (uStepMapEnv heq hs)
+    | _, _, _, .letVal hs => .letVal (uStepMapEnv heq hs)
+    | _, _, _, .letBody hs => .letBody (uStepMapEnv heq hs)
+    | _, _, _, .fixTy hs => .fixTy (uStepMapEnv heq hs)
+    | _, _, _, .fixBody hs => .fixBody (uStepMapEnv heq hs)
+    | _, _, _, .ctorArgs hs => .ctorArgs (uStepListMapEnv heq hs)
+    | _, _, _, .recMotive hs => .recMotive (uStepMapEnv heq hs)
+    | _, _, _, .recMinors hs => .recMinors (uStepListMapEnv heq hs)
+    | _, _, _, .recMajor hs => .recMajor (uStepMapEnv heq hs)
+
+  private theorem uStepListMapEnv {env₁ env₂ : IndEnv} {sig : Sig}
+      (heq : ∀ tag ci, lookupCtorSpec env₁ tag ci = lookupCtorSpec env₂ tag ci) :
+      ∀ {Γ : List CtxEntry} {xs ys : List UTm}, UStepList env₁ sig Γ xs ys → UStepList env₂ sig Γ xs ys
+    | _, _, _, .head hs => .head (uStepMapEnv heq hs)
+    | _, _, _, .tail hs => .tail (uStepListMapEnv heq hs)
+end
+
+private theorem uConvMapEnv {env₁ env₂ : IndEnv} {sig : Sig}
+    (heq : ∀ tag ci, lookupCtorSpec env₁ tag ci = lookupCtorSpec env₂ tag ci)
+    {Γ : List CtxEntry} {a b : UTm} (h : UConv env₁ sig Γ a b) : UConv env₂ sig Γ a b := by
+  induction h with
+  | refl t => exact .refl t
+  | step hs => exact .step (uStepMapEnv heq hs)
+  | level hl => exact .level hl
+  | symm _ ih => exact .symm ih
+  | trans _ _ ih₁ ih₂ => exact .trans ih₁ ih₂
+
+/-- **Large Elimination from `Prop` Breaks Proof Irrelevance:**
+    1. `canLargeElim` refuses large elimination on `TwoProp` and `¬ allowsMotive twoPropEntry (.succ .zero)`.
+    2. Bypassing the gate (`unsafePropEnv`) yields a well-typed discriminator `TwoProp → Bool`
+       mapping `left` to `Bool.true` and `right` to `Bool.false` via ι-reduction, making the
+       two results provably non-convertible (`¬ UConv`).
+    3. Semantically, an eliminator `elim : P → Bool` separating `p₀ p₁ : P` refutes proof
+       irrelevance (`¬ ∀ a b : P, a = b`). -/
+theorem propLargeElimBreaksProofIrrelevance :
+    (canLargeElim .zero 2 false = false) ∧
+    (¬ allowsMotive twoPropEntry (.succ .zero)) ∧
+    (let boolTy := UTm.ind tagBool []
+     let twoTy  := UTm.ind tagTwoProp []
+     let motive := UTm.lam twoTy boolTy
+     let bTrue  := UTm.ctor tagBool 0 [] []
+     let bFalse := UTm.ctor tagBool 1 [] []
+     let pLeft  := UTm.ctor tagTwoProp 0 [] []
+     let pRight := UTm.ctor tagTwoProp 1 [] []
+     let dLeft  := UTm.recTm tagTwoProp (.succ .zero) [] motive [bTrue, bFalse] pLeft
+     let dRight := UTm.recTm tagTwoProp (.succ .zero) [] motive [bTrue, bFalse] pRight
+     UHasType unsafePropEnv emptySig WallMask.li [] dLeft (.app motive pLeft) ∧
+     UHasType unsafePropEnv emptySig WallMask.li [] dRight (.app motive pRight) ∧
+     UStep unsafePropEnv emptySig [] dLeft bTrue ∧
+     UStep unsafePropEnv emptySig [] dRight bFalse ∧
+     ¬ UConv unsafePropEnv emptySig [] dLeft dRight) ∧
+    (∀ (P : Prop) (p₀ p₁ : P) (elim : P → Bool),
+      elim p₀ = true → elim p₁ = false → ¬ (∀ a b : P, a = b)) := by
+  have hGate : canLargeElim .zero 2 false = false := rfl
+  have hNotAllow : ¬ allowsMotive twoPropEntry (.succ .zero) := by
+    intro h
+    cases h with
+    | inl hFalse => exact Bool.noConfusion hFalse
+    | inr hZero =>
+      have h10 : (1 : Nat) = 0 := hZero (fun _ => 0)
+      exact Nat.noConfusion h10
+  let boolTy := UTm.ind tagBool []
+  let twoTy  := UTm.ind tagTwoProp []
+  let motive := UTm.lam twoTy boolTy
+  let bTrue  := UTm.ctor tagBool 0 [] []
+  let bFalse := UTm.ctor tagBool 1 [] []
+  let pLeft  := UTm.ctor tagTwoProp 0 [] []
+  let pRight := UTm.ctor tagTwoProp 1 [] []
+  let dLeft  := UTm.recTm tagTwoProp (.succ .zero) [] motive [bTrue, bFalse] pLeft
+  let dRight := UTm.recTm tagTwoProp (.succ .zero) [] motive [bTrue, bFalse] pRight
+  have hMotive : UHasType unsafePropEnv emptySig WallMask.li [] motive (.pi twoTy (.sort (.succ .zero))) :=
+    UHasType.lam (UHasType.ind tagTwoProp [] twoPropUnsafeEntry rfl)
+      (UHasType.ind tagBool [] boolEntry rfl)
+  have hBoolTrue : UHasType unsafePropEnv emptySig WallMask.li [] bTrue boolTy :=
+    UHasType.ctor tagBool 0 [] [] boolEntry ⟨[]⟩ rfl rfl UArgsHaveType.nil
+  have hBoolFalse : UHasType unsafePropEnv emptySig WallMask.li [] bFalse boolTy :=
+    UHasType.ctor tagBool 1 [] [] boolEntry ⟨[]⟩ rfl rfl UArgsHaveType.nil
+  have hLeft : UHasType unsafePropEnv emptySig WallMask.li [] pLeft twoTy :=
+    UHasType.ctor tagTwoProp 0 [] [] twoPropUnsafeEntry ⟨[]⟩ rfl rfl UArgsHaveType.nil
+  have hRight : UHasType unsafePropEnv emptySig WallMask.li [] pRight twoTy :=
+    UHasType.ctor tagTwoProp 1 [] [] twoPropUnsafeEntry ⟨[]⟩ rfl rfl UArgsHaveType.nil
+  have hMinor0 : UHasType unsafePropEnv emptySig WallMask.li [] bTrue (minorType tagTwoProp 0 [] motive []) := by
+    unfold minorType mkMinorTypeAux mkIhPis
+    exact UHasType.conv hBoolTrue (UHasType.app hMotive hLeft) (.symm (.step (.beta [] twoTy boolTy pLeft)))
+  have hMinor1 : UHasType unsafePropEnv emptySig WallMask.li [] bFalse (minorType tagTwoProp 1 [] motive []) := by
+    unfold minorType mkMinorTypeAux mkIhPis
+    exact UHasType.conv hBoolFalse (UHasType.app hMotive hRight) (.symm (.step (.beta [] twoTy boolTy pRight)))
+  have hMinors : UMinorsHaveType unsafePropEnv emptySig WallMask.li [] tagTwoProp [] motive 0 twoPropUnsafeEntry.ctors [bTrue, bFalse] :=
+    UMinorsHaveType.cons hMinor0 (UMinorsHaveType.cons hMinor1 (UMinorsHaveType.nil 2))
+  have hDL : UHasType unsafePropEnv emptySig WallMask.li [] dLeft (.app motive pLeft) :=
+    UHasType.recTm tagTwoProp (.succ .zero) [] motive [bTrue, bFalse] pLeft
+      twoPropUnsafeEntry rfl (.inl rfl) hMotive hMinors hLeft
+  have hDR : UHasType unsafePropEnv emptySig WallMask.li [] dRight (.app motive pRight) :=
+    UHasType.recTm tagTwoProp (.succ .zero) [] motive [bTrue, bFalse] pRight
+      twoPropUnsafeEntry rfl (.inl rfl) hMotive hMinors hRight
+  have hStepL : UStep unsafePropEnv emptySig [] dLeft bTrue :=
+    UStep.iota [] tagTwoProp 0 (.succ .zero) [] [] motive [bTrue, bFalse] [] ⟨[]⟩ rfl rfl (Nat.succ_pos _)
+  have hStepR : UStep unsafePropEnv emptySig [] dRight bFalse :=
+    UStep.iota [] tagTwoProp 1 (.succ .zero) [] [] motive [bTrue, bFalse] [] ⟨[]⟩ rfl rfl (Nat.succ_lt_succ (Nat.succ_pos _))
+  have hNotConv : ¬ UConv unsafePropEnv emptySig [] dLeft dRight := by
+    intro hConv
+    have h3 : UConv unsafePropEnv emptySig [] bTrue bFalse :=
+      .trans (.symm (.step hStepL)) (.trans hConv (.step hStepR))
+    have h3Safe : UConv safePropEnv emptySig [] bTrue bFalse :=
+      uConvMapEnv lookupCtorSpecUnsafeToSafe h3
+    have ⟨_, hci, _⟩ := uConvCtorInj emptySigWf.closedDef safePropEnvWf h3Safe
+    exact Nat.noConfusion hci
+  have hSem : ∀ (P : Prop) (p₀ p₁ : P) (elim : P → Bool),
+      elim p₀ = true → elim p₁ = false → ¬ (∀ a b : P, a = b) := by
+    intro P p₀ p₁ elim h0 h1 hIrrel
+    have htf : true = false := by
+      rw [← h0, ← h1, hIrrel p₀ p₁]
+    exact Bool.noConfusion htf
+  exact ⟨hGate, hNotAllow, ⟨hDL, hDR, hStepL, hStepR, hNotConv⟩, hSem⟩
 
 end Dao.Core.WenSemantics.XingEnvBoundary
