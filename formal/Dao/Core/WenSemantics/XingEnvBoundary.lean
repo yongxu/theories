@@ -32,9 +32,12 @@ Boundary witnesses and helper laws ported from the retired legacy metatheory mod
 - `propLargeElimBreaksProofIrrelevance`: the large elimination gate refuses `Type` elimination on a
   two-constructor proposition, while bypassing it yields non-convertible reducts and refutes proof
   irrelevance.
-- Additional lattice, universe-order, and strict-positivity laws (`wallJoinIdem`,
-  `wallLe_iff_join_eq`, `wallJoin_never_clears_bits`, `LevelLe`, `instLevelPreservesLeq`,
-  `strictPosSelfDirect`, `fieldSpecIsStrictPos`).
+- Additional lattice, universe-order, strict-positivity, and well-formedness witnesses
+  (`wallJoinIdem`, `wallLe_iff_join_eq`, `wallJoin_never_clears_bits`, `wallMaskToBits_li`..`yun`,
+  `LevelLe`, `maxComm`, `instLevelPreservesLeq`, `impredicativePropPiWitness`,
+  `strictPosSelfDirect`, `fieldSpecIsStrictPos`, `boolPolarityTagSeparated`,
+  `unsafePropEnvNotWf`, `nonRecFieldAccepted`, `polySigWfExample`, `instUnivId`,
+  `wallTaintMonotonicMulti`, `convWallPreserved`).
 
 **Not shown:** that the remaining conditions are enough. Consistency and normalization of the
 calculus are unproved.
@@ -807,6 +810,12 @@ theorem wallJoin_never_clears_bits (a b : WallMask) :
    (wallLeJoinRight a b).1, (wallLeJoinRight a b).2.1,
    (wallLeJoinRight a b).2.2.1, (wallLeJoinRight a b).2.2.2⟩
 
+theorem wallMaskToBits_li : wallMaskToBits WallMask.li = 0 := rfl
+theorem wallMaskToBits_yan : wallMaskToBits WallMask.yanBit = 1 := rfl
+theorem wallMaskToBits_yuan : wallMaskToBits WallMask.yuanBit = 2 := rfl
+theorem wallMaskToBits_wen : wallMaskToBits WallMask.wenBit = 4 := rfl
+theorem wallMaskToBits_yun : wallMaskToBits WallMask.yunBit = 8 := rfl
+
 private theorem natMaxZeroRight : ∀ (a : Nat), natMax a 0 = a
   | 0 => rfl
   | _ + 1 => rfl
@@ -814,6 +823,12 @@ private theorem natMaxZeroRight : ∀ (a : Nat), natMax a 0 = a
 private theorem natMaxIdem : ∀ (a : Nat), natMax a a = a
   | 0 => rfl
   | a + 1 => congrArg Nat.succ (natMaxIdem a)
+
+private theorem natMaxComm : ∀ (a b : Nat), natMax a b = natMax b a
+  | 0, 0 => rfl
+  | 0, _ + 1 => rfl
+  | _ + 1, 0 => rfl
+  | a + 1, b + 1 => congrArg Nat.succ (natMaxComm a b)
 
 private theorem natMaxAssoc : ∀ (a b c : Nat), natMax (natMax a b) c = natMax a (natMax b c)
   | 0, _, _ => rfl
@@ -893,6 +908,9 @@ theorem maxZeroRight (a : XingLevel) : LevelEq (.max a .zero) a :=
 theorem maxIdem (a : XingLevel) : LevelEq (.max a a) a :=
   fun val => natMaxIdem (evalLevel val a)
 
+theorem maxComm (a b : XingLevel) : LevelEq (.max a b) (.max b a) :=
+  fun val => natMaxComm (evalLevel val a) (evalLevel val b)
+
 theorem maxAssoc (a b c : XingLevel) : LevelEq (.max (.max a b) c) (.max a (.max b c)) :=
   fun val => natMaxAssoc (evalLevel val a) (evalLevel val b) (evalLevel val c)
 
@@ -901,6 +919,11 @@ theorem instLevelPreservesLeq (sub : Nat → XingLevel) {a b : XingLevel}
   intro val
   rw [instLevelEval val sub a, instLevelEval val sub b]
   exact h (fun p => evalLevel val (sub p))
+
+/-- Impredicative `Prop` witness: `Sort u → Sort 0` lives in `Sort 0` (`imax u 0 ≡ 0`). -/
+theorem impredicativePropPiWitness (u : XingLevel) :
+    LevelEq (.imax u .zero) .zero ∧ levelNorm (.imax u .zero) = .zero :=
+  ⟨imaxZeroRight u, rfl⟩
 
 theorem strictPosSelfDirect : StrictPos 0 .selfInd :=
   StrictPos.selfApp [] rfl rfl
@@ -925,6 +948,244 @@ theorem fieldSpecIsStrictPos : ∀ f : FieldSpec, StrictPos 0 (fieldSpecToIndTy 
       | nil => exact strictPosSelfDirect
       | cons _ _ ih => exact StrictPos.posArrow (.base 0) _ rfl ih
     hgo doms
+
+/-- Concrete nominal tag separation witness: `Bool` (tag 1) and `Polarity` (tag 2) have identical
+    shape yet remain provably distinct `IndDecl`s. -/
+def boolIndDecl : IndDecl :=
+  { tag := 1
+    numParams := 0
+    arity := .sort (.succ .zero)
+    arityLvl := .succ .zero
+    ctorTys := [.selfInd, .selfInd]
+    largeElim := true }
+
+def polarityIndDecl : IndDecl :=
+  { tag := 2
+    numParams := 0
+    arity := .sort (.succ .zero)
+    arityLvl := .succ .zero
+    ctorTys := [.selfInd, .selfInd]
+    largeElim := true }
+
+theorem boolPolarityTagSeparated : boolIndDecl ≠ polarityIndDecl :=
+  equalShapeDistinctTagSeparated boolIndDecl polarityIndDecl rfl rfl rfl
+    (fun h => Nat.noConfusion (congrArg (fun n => n - 1) h))
+
+private theorem congr2B {α β γ : Type} (f : α → β → γ)
+    {a₁ a₂ : α} {b₁ b₂ : β} (ha : a₁ = a₂) (hb : b₁ = b₂) : f a₁ b₁ = f a₂ b₂ :=
+  match ha, hb with
+  | rfl, rfl => rfl
+
+private theorem congr3B {α β γ δ : Type} (f : α → β → γ → δ)
+    {a₁ a₂ : α} {b₁ b₂ : β} {c₁ c₂ : γ} (ha : a₁ = a₂) (hb : b₁ = b₂) (hc : c₁ = c₂) :
+    f a₁ b₁ c₁ = f a₂ b₂ c₂ :=
+  match ha, hb, hc with
+  | rfl, rfl, rfl => rfl
+
+private theorem congr5B {α β γ δ ε ζ : Type} (f : α → β → γ → δ → ε → ζ)
+    {a₁ a₂ : α} {b₁ b₂ : β} {c₁ c₂ : γ} {d₁ d₂ : δ} {e₁ e₂ : ε}
+    (ha : a₁ = a₂) (hb : b₁ = b₂) (hc : c₁ = c₂) (hd : d₁ = d₂) (he : e₁ = e₂) :
+    f a₁ b₁ c₁ d₁ e₁ = f a₂ b₂ c₂ d₂ e₂ :=
+  match ha, hb, hc, hd, he with
+  | rfl, rfl, rfl, rfl, rfl => rfl
+
+private theorem listMapIdB {α : Type} (f : α → α) (hf : ∀ x, f x = x) :
+    ∀ xs : List α, xs.map f = xs
+  | [] => rfl
+  | x :: xs => congr2B List.cons (hf x) (listMapIdB f hf xs)
+
+mutual
+  /-- Identity universe instantiation leaves every `UTm` unchanged. -/
+  theorem instUnivId : ∀ t : UTm, instUnivTm XingLevel.param t = t
+    | .var _ => rfl
+    | .sort l => congrArg UTm.sort (instLevelId l)
+    | .const id ls => congrArg (UTm.const id) (listMapIdB _ instLevelId ls)
+    | .ind tag ls => congrArg (UTm.ind tag) (listMapIdB _ instLevelId ls)
+    | .pi d c => congr2B UTm.pi (instUnivId d) (instUnivId c)
+    | .lam d b => congr2B UTm.lam (instUnivId d) (instUnivId b)
+    | .app f a => congr2B UTm.app (instUnivId f) (instUnivId a)
+    | .letBind t v b => congr3B UTm.letBind (instUnivId t) (instUnivId v) (instUnivId b)
+    | .fix t b => congr2B UTm.fix (instUnivId t) (instUnivId b)
+    | .ctor tag ci ls args =>
+      congr2B (UTm.ctor tag ci) (listMapIdB _ instLevelId ls) (instUnivListId args)
+    | .recTm tag ml ls m mins maj =>
+      congr5B (UTm.recTm tag) (instLevelId ml) (listMapIdB _ instLevelId ls)
+        (instUnivId m) (instUnivListId mins) (instUnivId maj)
+
+  theorem instUnivListId : ∀ xs : List UTm, instUnivList XingLevel.param xs = xs
+    | [] => rfl
+    | x :: xs => congr2B List.cons (instUnivId x) (instUnivListId xs)
+end
+
+/-- Multi-step wall taint monotonicity over `USteps`. -/
+theorem wallTaintMonotonicMulti (env : IndEnv) (sig : Sig)
+    (hwb : SigWallBound sig) (hewb : EnvWallLi env sig)
+    {w : WallMask} {Γ : List CtxEntry} {t t' : UTm}
+    (hcw : CtxWallBound sig w Γ) (hs : USteps env sig Γ t t')
+    (ht : wallLe (wallOfTm sig t) w) :
+    wallLe (wallOfTm sig t') w := by
+  induction hs with
+  | refl _ => exact ht
+  | step hstep _ ih => exact ih (uWallTaintMonotonic env sig hwb hewb hcw hstep ht)
+
+mutual
+  private theorem termLevelEqWall (sig : Sig) :
+      ∀ {a b : UTm}, TermLevelEq a b → wallOfTm sig a = wallOfTm sig b
+    | _, _, .var _ => rfl
+    | _, _, .sort _ => rfl
+    | _, _, .const _ _ => rfl
+    | _, _, .ind _ _ => rfl
+    | _, _, .pi ha hb => congr2B wallJoin (termLevelEqWall sig ha) (termLevelEqWall sig hb)
+    | _, _, .lam ha hb => congr2B wallJoin (termLevelEqWall sig ha) (termLevelEqWall sig hb)
+    | _, _, .app hf ha => congr2B wallJoin (termLevelEqWall sig hf) (termLevelEqWall sig ha)
+    | _, _, .letBind ht hv hb =>
+      congr2B wallJoin (termLevelEqWall sig ht)
+        (congr2B wallJoin (termLevelEqWall sig hv) (termLevelEqWall sig hb))
+    | _, _, .fix ht hb =>
+      congrArg (wallJoin WallMask.yunBit)
+        (congr2B wallJoin (termLevelEqWall sig ht) (termLevelEqWall sig hb))
+    | _, _, .ctor _ _ _ hargs => termListLevelEqWall sig hargs
+    | _, _, .recTm _ _ _ hm hms hmaj =>
+      congr2B wallJoin (termLevelEqWall sig hm)
+        (congr2B wallJoin (termListLevelEqWall sig hms) (termLevelEqWall sig hmaj))
+
+  private theorem termListLevelEqWall (sig : Sig) :
+      ∀ {xs ys : List UTm}, TermListLevelEq xs ys → wallOfList sig xs = wallOfList sig ys
+    | _, _, .nil => rfl
+    | _, _, .cons h hs => congr2B wallJoin (termLevelEqWall sig h) (termListLevelEqWall sig hs)
+end
+
+/-- Convertible terms join at reducts with identical wall taint bounded by their respective
+    context wall ceilings. -/
+theorem convWallPreserved {env : IndEnv} {sig : Sig}
+    (hc : SigClosed sig) (he : EnvWf env)
+    (hwb : SigWallBound sig) (hewb : EnvWallLi env sig)
+    {w₁ w₂ : WallMask} {Γ : List CtxEntry} {t₁ t₂ : UTm}
+    (hcw₁ : CtxWallBound sig w₁ Γ) (hcw₂ : CtxWallBound sig w₂ Γ)
+    (h : UConv env sig Γ t₁ t₂)
+    (ht₁ : wallLe (wallOfTm sig t₁) w₁) (ht₂ : wallLe (wallOfTm sig t₂) w₂) :
+    ∃ u₁ u₂, USteps env sig Γ t₁ u₁ ∧ USteps env sig Γ t₂ u₂ ∧ TermLevelEq u₁ u₂ ∧
+      wallLe (wallOfTm sig u₁) w₁ ∧
+      wallLe (wallOfTm sig u₂) w₂ ∧
+      wallOfTm sig u₁ = wallOfTm sig u₂ := by
+  have ⟨u₁, u₂, h1, h2, heq⟩ := uConvChurchRosser hc he h
+  exact ⟨u₁, u₂, h1, h2, heq,
+    wallTaintMonotonicMulti env sig hwb hewb hcw₁ h1 ht₁,
+    wallTaintMonotonicMulti env sig hwb hewb hcw₂ h2 ht₂,
+    termLevelEqWall sig heq⟩
+
+/-- Concrete environment containing `Bool` (tag 0) and a non-recursive two-field `Pair` (tag 1)
+    to witness that `EnvWf` and `EnvTypesWf` admit `.nonRec` constructor fields. -/
+def nonRecEnv : IndEnv
+  | 0 => some ⟨.succ .zero, [⟨[]⟩, ⟨[]⟩], true⟩
+  | 1 => some ⟨.succ .zero, [⟨[.nonRec (.ind 0 []) (.succ .zero), .nonRec (.ind 0 []) (.succ .zero)]⟩], true⟩
+  | _ => none
+
+theorem nonRecFieldAccepted : EnvWf nonRecEnv ∧ EnvTypesWf nonRecEnv emptySig := by
+  have never : levelNeverZero (.succ .zero) := fun _ h => Nat.noConfusion h
+  constructor
+  · intro tag entry he spec hsp
+    match tag, he with
+    | 0, he =>
+      cases Option.some.inj he
+      match hsp with
+      | ⟨0, h⟩ | ⟨1, h⟩ =>
+        cases Option.some.inj h
+        exact ⟨rfl, rfl, .inr (fun _ hf => nomatch hf), fun _ => .inl never⟩
+    | 1, he =>
+      cases Option.some.inj he
+      match hsp with
+      | ⟨0, h⟩ =>
+        cases Option.some.inj h
+        refine ⟨rfl, rfl, .inr ?_, fun _ => .inl never⟩
+        intro f hf
+        cases hf with
+        | head => exact fun _ => Nat.le.refl
+        | tail _ hf' =>
+          cases hf' with
+          | head => exact fun _ => Nat.le.refl
+          | tail _ h2 => cases h2
+  · intro tag entry he spec hsp
+    match tag, he with
+    | 0, he =>
+      cases Option.some.inj he
+      match hsp with
+      | ⟨0, h⟩ | ⟨1, h⟩ =>
+        cases Option.some.inj h
+        exact ⟨(fun _ _ h => nomatch h), (fun _ _ h => nomatch h)⟩
+    | 1, he =>
+      cases Option.some.inj he
+      match hsp with
+      | ⟨0, h⟩ =>
+        cases Option.some.inj h
+        constructor
+        · intro ty l hm Γ lvls
+          cases hm with
+          | head => exact UHasType.ind 0 [] ⟨.succ .zero, [⟨[]⟩, ⟨[]⟩], true⟩ rfl
+          | tail _ hm' =>
+            cases hm' with
+            | head => exact UHasType.ind 0 [] ⟨.succ .zero, [⟨[]⟩, ⟨[]⟩], true⟩ rfl
+            | tail _ h2 => cases h2
+        · intro _ _ hm
+          cases hm with
+          | tail _ hm' =>
+            cases hm' with
+            | tail _ h2 => cases h2
+
+/-- Concrete universe-polymorphic identity constant (`arity 0 = 1`) witnessing non-vacuous `SigWf`
+    and `SigDefsWf`. -/
+def polySig : Sig where
+  arity := fun
+    | 0 => 1
+    | _ => 0
+  tyOf := fun
+    | 0 => some (.pi (.sort (.param 0)) (.pi (.var 0) (.var 1)))
+    | _ => none
+  defOf := fun
+    | 0 => some (.lam (.sort (.param 0)) (.lam (.var 0) (.var 0)))
+    | _ => none
+  wallOf := fun _ => WallMask.li
+
+theorem polySigWfExample :
+    polySig.arity 0 = 1 ∧ SigWf emptyIndEnv polySig ∧ SigDefsWf emptyIndEnv polySig := by
+  refine ⟨rfl, ?_, ?_⟩
+  · exact
+      { closedDef := fun
+          | 0, _, h => by cases Option.some.inj h; rfl
+          | _ + 1, _, h => nomatch h
+        wallBound := fun
+          | 0, _, h => by cases Option.some.inj h; exact wallLeRefl _
+          | _ + 1, _, h => nomatch h
+        closedTy := fun
+          | 0, _, h => by cases Option.some.inj h; rfl
+          | _ + 1, _, h => nomatch h
+        tyValid := fun
+          | 0, _, h => by
+            cases Option.some.inj h
+            exact ⟨.imax (.succ (.param 0)) (.imax (.param 0) (.param 0)),
+              UHasType.pi (.sort (.param 0)) (UHasType.pi (.var rfl) (.var rfl))⟩
+          | _ + 1, _, h => nomatch h
+        declOrdered := ⟨id, fun id t ht c hm => by
+          match id with
+          | 0 =>
+            cases ht with
+            | inl hty => cases Option.some.inj hty; exact Bool.noConfusion hm
+            | inr hd => cases Option.some.inj hd; exact Bool.noConfusion hm
+          | _ + 1 =>
+            cases ht with
+            | inl hty => exact nomatch hty
+            | inr hd => exact nomatch hd⟩
+        noAxiomLi := fun
+          | 0, _, _, h => nomatch h
+          | _ + 1, _, h, _ => nomatch h
+        fieldsConstSafe := fun _ _ h => nomatch h }
+  · intro id d ty hd ht
+    match id with
+    | 0 =>
+      cases Option.some.inj hd
+      cases Option.some.inj ht
+      exact UHasType.lam (.sort (.param 0)) (UHasType.lam (.var rfl) (.var rfl))
+    | _ + 1 => exact nomatch hd
 
 /-! ## 7. Naive Non-Shifting Substitution Witness -/
 
@@ -1186,6 +1447,12 @@ theorem safePropEnvWf : EnvWf safePropEnv := by
     | ⟨0, h⟩ | ⟨1, h⟩ =>
       cases Option.some.inj h
       exact ⟨rfl, rfl, .inl (fun _ => rfl), fun h => Bool.noConfusion h⟩
+
+/-- The gate that `EnvWf` enforces (`LargeElimOk`) is exactly what `unsafePropEnv` violates. -/
+theorem unsafePropEnvNotWf : ¬ EnvWf unsafePropEnv := fun h =>
+  match (h 6 twoPropUnsafeEntry rfl ⟨[]⟩ ⟨0, rfl⟩).2.2.2 rfl with
+  | .inl never => never (fun _ => 0) rfl
+  | .inr one => Nat.noConfusion (Nat.succ.inj one.1)
 
 private theorem lookupCtorSpecUnsafeToSafe (tag ci : Nat) :
     lookupCtorSpec unsafePropEnv tag ci = lookupCtorSpec safePropEnv tag ci := by
