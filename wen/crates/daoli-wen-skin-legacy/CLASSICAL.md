@@ -1,10 +1,10 @@
 # The classical skin (文言皮): grammar of stages 0 and 1
 
-For complete authored definitions, local notation, proofs and counterexamples in the self-map fragment, see [一义数书](ART.zh.md). The signature grammar below is unchanged.
+For complete authored definitions, local notation, proofs and counterexamples in the self-map fragment, see [一义数书](../../history/wen-skin-art-archive/ART.zh.md). The signature grammar below is unchanged.
 
 > **Status (2026-12-11).** Stages 0 and 1 of lane C of [`ROUTE.zh.md`](../../../docs/design/wen-unification/ROUTE.zh.md):
 > the bracketless classical skin for **signatures** over the native store.
-> Implemented in [`src/classical/`](src/classical/mod.rs), gated by
+> Implemented in [`src/classical/`](src/lib.rs), gated by
 > [`tests/classical_gates.rs`](tests/classical_gates.rs).
 >
 > **Measured on the generated trunk.** All 929 signatures of 28 native units
@@ -323,7 +323,7 @@ budget (four million steps). The one
 derivation must be the tree the deterministic reader read, or the text is
 refused (`E-CLS-INTERNAL`: the two readers disagree, a bug).
 
-The second reader ([`src/classical/readings.rs`](src/classical/readings.rs))
+The second reader ([`src/classical/readings.rs`](src/readings.rs))
 shares with the first only the word classes and the class of a given string
 (L3 to L6's tie rule: a string that is a keyword is a keyword, else a
 registered name, else a local name, else a numeral). It does not share where
