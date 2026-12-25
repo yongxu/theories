@@ -179,6 +179,48 @@ class TestRealTraceAudit(unittest.TestCase):
             if isinstance(node, ast.ImportFrom):
                 self.assertFalse((node.module or "").startswith("history"), "Active code must not import history/")
 
+    def test_git_commit_subject_prose_does_not_trigger_shell_unrecognised(self) -> None:
+        subject = "feat(mirror): single-level sh -c unwrap and rm -rf docs mention"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._make_temp_repo(tmp)
+            for idx in range(6):
+                (repo / "docs" / f"draft_{idx}.lean").write_text(f"-- draft {idx}\n", encoding="utf-8")
+            (repo / "docs" / "LOOP.md").write_text("ledger updated\n", encoding="utf-8")
+            _git(repo, "add", "docs")
+            _git(repo, "commit", "-m", subject)
+            sha = subprocess.run(
+                ["git", "rev-parse", "HEAD"],
+                cwd=str(repo),
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+
+            report = audit_git_commits(repo, rev_range="HEAD~1..HEAD", limit=1)
+            expected_target = f"commit:{sha[:12]}"
+            reason_codes = {item["reason"] for item in report["top_reasons"]}
+            self.assertNotIn("SHELL_COMMAND_UNRECOGNISED", reason_codes)
+            self.assertIn("COLLAB_LIGHTHOUSE_ADVISORY", reason_codes)
+            self.assertIn("PROTECTED_LEDGER_CONFIRMATION_REQUIRED", reason_codes)
+
+            commit_records = [
+                rec
+                for bucket in report["samples"].values()
+                for rec in bucket
+                if rec["kind"] == "commit"
+            ]
+            self.assertEqual(len(commit_records), 1)
+            commit_rec = commit_records[0]
+            self.assertEqual(commit_rec["target"], expected_target)
+            self.assertEqual(commit_rec["commit_subject"], subject)
+            self.assertEqual(commit_rec["verdict"], "WEI")
+            self.assertIn("COLLAB_LIGHTHOUSE_ADVISORY", commit_rec["reasons"])
+            self.assertNotIn("SHELL_COMMAND_UNRECOGNISED", commit_rec["reasons"])
+
+            rendered = format_shadow_audit_report(report)
+            self.assertIn(expected_target, rendered)
+            self.assertIn(subject, rendered)
+
     def test_unified_cli_shadow_audit_subcommand(self) -> None:
         from mirror import cli
 

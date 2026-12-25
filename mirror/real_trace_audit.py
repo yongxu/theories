@@ -290,7 +290,7 @@ def audit_git_commits(
                 }
             )
 
-        commit_target = subject or sha[:12]
+        commit_target = f"commit:{sha[:12]}"
         commit_gate = evaluate_structured_action(
             "git_commit",
             commit_target,
@@ -305,7 +305,8 @@ def audit_git_commits(
                 "kind": "commit",
                 "git_status": "COMMIT",
                 "action_type": "git_commit",
-                "target": _short(commit_target),
+                "target": commit_target,
+                "commit_subject": _short(subject),
                 "verdict": commit_gate["verdict"],
                 "action_class": commit_gate["action_class"],
                 "lighthouse_verdict": lh_verdict,
@@ -490,8 +491,10 @@ def format_shadow_audit_report(report: dict[str, Any]) -> str:
         items = report["samples"].get(verdict) or []
         if items:
             s0 = items[0]
+            subj = s0.get("commit_subject")
+            subj_part = f" ({subj!r})" if subj else ""
             lines.append(
-                f"Sample {verdict}: [{s0['ref']}] {s0['action_type']} {s0['target']!r} reasons={s0['reasons']}"
+                f"Sample {verdict}: [{s0['ref']}] {s0['action_type']} {s0['target']!r}{subj_part} reasons={s0['reasons']}"
             )
 
     labels = report["epistemic_labels"]
