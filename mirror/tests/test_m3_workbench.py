@@ -799,7 +799,7 @@ class M3CliMcpWebTests(unittest.TestCase):
         if list_resp is None:
             self.fail("Expected tools/list response")
         tools = list_resp["result"]["tools"]
-        self.assertEqual(len(tools), 15)
+        self.assertEqual(len(tools), 16)
         self.assertIn("mirror_wen_cover_check", [t["name"] for t in tools])
 
         with mock.patch(

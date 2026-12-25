@@ -16,6 +16,11 @@ from .attention_aggregation import (
 )
 from .contracts import loads_strict_json
 from .mcp_server import _format_claim_check_card, serve_mcp
+from .meta_revision_guard import (
+    META_REVISION_GUARD_SCHEMA,
+    evaluate_meta_revision_proposal,
+    format_meta_revision_report,
+)
 from .mirror_core import (
     BUILTIN_SCENARIOS,
     CERTIFICATION_FIREWALL,
@@ -820,6 +825,32 @@ def build_parser() -> argparse.ArgumentParser:
         help="Strict no-float JSON file (or '-' for stdin) for open-mirror-attention-aggregation/v1.",
     )
     p_aa.add_argument("--json", action="store_true", dest="as_json")
+
+    # meta-revision-check (anti-lockout meta-revision proposal guard)
+    p_mr = sub.add_parser(
+        "meta-revision-check",
+        help="Audit a meta-revision proposal against the five anti-lockout checks (open-mirror-meta-revision-guard/v1).",
+        epilog=(
+            "Exit codes: 0 = PASS/DING; 1 = BEI/INVALID_INPUT; 2 = WEI/QUE/NORMATIVE_OPEN."
+        ),
+    )
+    p_mr.add_argument(
+        "--input-json",
+        required=True,
+        help="Strict no-float JSON file (or '-' for stdin) for open-mirror-meta-revision-guard/v1.",
+    )
+    p_mr.add_argument("--json", action="store_true", dest="as_json")
+
+    # shadow-audit (real-workflow shadow-audit telemetry harness)
+    p_sa = sub.add_parser(
+        "shadow-audit",
+        help="Shadow-audit real git commits or agent tool-call JSONL traces (open-mirror-real-trace-audit/v1).",
+    )
+    p_sa.add_argument("--repo-root", default=".", help="Repository root path (default: .).")
+    p_sa.add_argument("--git-limit", type=int, default=None, help="Number of git commits to audit (default: 30).")
+    p_sa.add_argument("--rev-range", default=None, help="Optional git revision range for commit audit.")
+    p_sa.add_argument("--jsonl", default=None, help="Path to JSONL tool-call trace file.")
+    p_sa.add_argument("--json", action="store_true", dest="as_json")
 
     return parser
 
@@ -1823,6 +1854,20 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_verify_undo(args)
         if args.command == "aggregate-attention":
             return _cmd_aggregate_attention(args)
+        if args.command == "meta-revision-check":
+            return _cmd_meta_revision_check(args)
+        if args.command == "shadow-audit":
+            real_trace_audit = importlib.import_module("mirror.real_trace_audit")
+            sub_argv: list[str] = ["--repo-root", args.repo_root]
+            if args.git_limit is not None:
+                sub_argv.extend(["--git-limit", str(args.git_limit)])
+            if args.rev_range is not None:
+                sub_argv.extend(["--rev-range", args.rev_range])
+            if args.jsonl is not None:
+                sub_argv.extend(["--jsonl", args.jsonl])
+            if args.as_json:
+                sub_argv.append("--json")
+            return int(real_trace_audit.main(sub_argv))
         if args.command == "collab-lighthouse":
             collab_lighthouse = importlib.import_module("mirror.collab_lighthouse")
             sub_argv = []
@@ -2048,4 +2093,26 @@ def _cmd_aggregate_attention(args: argparse.Namespace) -> int:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
         print(format_attention_report(res))
+    return int(res["decision"]["exit_code"])
+
+
+def _cmd_meta_revision_check(args: argparse.Namespace) -> int:
+    try:
+        raw_text = (
+            sys.stdin.read()
+            if args.input_json == "-"
+            else Path(args.input_json).read_text(encoding="utf-8")
+        )
+        loaded = loads_strict_json(raw_text)
+        res = evaluate_meta_revision_proposal(loaded)
+    except (OSError, ValueError) as exc:
+        if args.as_json:
+            print(json.dumps({"schema": META_REVISION_GUARD_SCHEMA, "error": str(exc)}, sort_keys=True, ensure_ascii=False, indent=2))
+        else:
+            print(f"[Open Mirror · Meta-Revision Guard] INVALID_INPUT: {exc}", file=sys.stderr)
+        return 1
+    if args.as_json:
+        print(json.dumps(res, sort_keys=True, ensure_ascii=False, indent=2))
+    else:
+        print(format_meta_revision_report(res))
     return int(res["decision"]["exit_code"])

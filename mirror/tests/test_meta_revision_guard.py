@@ -644,6 +644,49 @@ class ValidationAndHygieneTests(unittest.TestCase):
         # Zero bare `assert` statements guarantees semantics survive `python3 -B -O`.
         self.assertEqual(asserts, [])
 
+    def test_unified_cli_and_mcp_meta_revision_check_roundtrip(self) -> None:
+        from mirror import cli, mcp_server
+
+        payload = _valid_proposal_payload()
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "prop.json"
+            p.write_text(json.dumps(payload), encoding="utf-8")
+            buf = io.StringIO()
+            with patch("sys.stdout", buf):
+                rc = cli.main(["meta-revision-check", "--input-json", str(p), "--json"])
+            self.assertEqual(rc, 0)
+            cli_res = json.loads(buf.getvalue())
+            self.assertEqual(cli_res["decision"]["verdict"], "DING")
+
+            p_float = Path(tmp) / "bad_float.json"
+            p_float.write_text('{"reserve": 12.5}', encoding="utf-8")
+            err_buf = io.StringIO()
+            with patch("sys.stderr", err_buf):
+                rc_bad = cli.main(["meta-revision-check", "--input-json", str(p_float)])
+            self.assertEqual(rc_bad, 1)
+
+        resp = mcp_server.handle_rpc_request({
+            "jsonrpc": "2.0",
+            "id": 77,
+            "method": "tools/call",
+            "params": {"name": "mirror_meta_revision_check", "arguments": payload},
+        })
+        self.assertIsNotNone(resp)
+        self.assertFalse(resp["result"]["isError"])
+        self.assertEqual(
+            resp["result"]["structuredContent"]["report_sha256"],
+            cli_res["report_sha256"],
+        )
+
+        bad_resp = mcp_server.handle_rpc_request({
+            "jsonrpc": "2.0",
+            "id": 78,
+            "method": "tools/call",
+            "params": {"name": "mirror_meta_revision_check", "arguments": {"unknown_key": 1}},
+        })
+        self.assertIsNotNone(bad_resp)
+        self.assertTrue("error" in bad_resp or bad_resp.get("result", {}).get("isError"))
+
 
 if __name__ == "__main__":
     unittest.main()

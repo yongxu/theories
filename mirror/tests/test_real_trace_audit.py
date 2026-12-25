@@ -179,6 +179,19 @@ class TestRealTraceAudit(unittest.TestCase):
             if isinstance(node, ast.ImportFrom):
                 self.assertFalse((node.module or "").startswith("history"), "Active code must not import history/")
 
+    def test_unified_cli_shadow_audit_subcommand(self) -> None:
+        from mirror import cli
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self._make_temp_repo(tmp)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = cli.main(["shadow-audit", "--repo-root", str(repo), "--git-limit", "2", "--json"])
+            self.assertEqual(rc, 0)
+            parsed = json.loads(out.getvalue())
+            self.assertEqual(parsed["schema"], REAL_TRACE_AUDIT_SCHEMA)
+            self.assertEqual(parsed["commit_count"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

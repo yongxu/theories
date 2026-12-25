@@ -38,6 +38,10 @@ from .attention_aggregation import (
 from .contracts import loads_strict_json
 from .collab_lighthouse import CollabThresholds, evaluate_git_history, format_report as format_collab_report
 from .m0_draft_bridge import draft_m0_quad
+from .meta_revision_guard import (
+    evaluate_meta_revision_proposal,
+    format_meta_revision_report,
+)
 from .prw_phi import (
     DEFAULT_PRW_PHI_LEDGER,
     adjudicate_prw_phi_ledger,
@@ -476,6 +480,76 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "required": ["submissions", "policy"],
         },
     },
+    {
+        "name": "mirror_meta_revision_check",
+        "description": (
+            "Read-only anti-lockout meta-revision proposal guard "
+            "(open-mirror-meta-revision-guard/v1). Pure int/bool validation (zero floats), "
+            "caller-declared structured records only (DE-30; CALLER_DECLARED). Checks core "
+            "challenge anchor, external dissent ports, anti-self-endorsement, cross-seat "
+            "handoff, and three-clock reserve (验⊭/独⊭). Unknown fields are refused."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "proposal_id": {"type": "string", "description": "Optional proposal identifier."},
+                "before_core_challenges": {
+                    "type": "array",
+                    "items": {"type": "object"},
+                    "description": "Pre-revision core challenges [{challenge_id, affected_bearer, entitled_challengers, required_port?}].",
+                },
+                "after_core_challenges": {
+                    "type": "array",
+                    "items": {"type": "object"},
+                    "description": "Post-revision core challenges [{challenge_id, affected_bearer, entitled_challengers, required_port?}].",
+                },
+                "after_ports": {
+                    "type": "array",
+                    "items": {"type": "object"},
+                    "description": "Post-revision dissent ports [{port_id, open, external_controlled, responder_deadline_rounds?}].",
+                },
+                "after_elig_agents": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Agents eligible to initiate meta-revision after the change.",
+                },
+                "after_veto_agents": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Agents holding veto power over meta-revision after the change.",
+                },
+                "witnessed_splits": {
+                    "type": "array",
+                    "items": {"type": "object"},
+                    "description": "Witnessed good/bad splits [{split_id, challenge_id, good_state_id, bad_state_id, pre_obs_good, pre_obs_bad, post_obs_good, post_obs_bad, ...}].",
+                },
+                "seat_custody": {
+                    "type": "object",
+                    "description": "Seat custody state for cross-seat handoff check.",
+                },
+                "three_clock_budget": {
+                    "type": "object",
+                    "description": "Three-clock reserve budget parameters (strict integers).",
+                },
+                "normative_alternatives": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional explicit open normative alternatives (独⊭).",
+                },
+                "scope_note": {"type": "string", "description": "Optional caller scope note."},
+            },
+            "required": [
+                "before_core_challenges",
+                "after_core_challenges",
+                "after_ports",
+                "after_elig_agents",
+                "after_veto_agents",
+                "witnessed_splits",
+                "seat_custody",
+                "three_clock_budget",
+            ],
+        },
+    },
 )
 
 
@@ -763,6 +837,10 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
     if name == "mirror_aggregate_attention":
         res = evaluate_attention_payload(arguments)
         return _tool_result(format_attention_report(res), res)
+
+    if name == "mirror_meta_revision_check":
+        res = evaluate_meta_revision_proposal(arguments)
+        return _tool_result(format_meta_revision_report(res), res)
 
     raise KeyError(f"Unknown tool {name!r}")
 
