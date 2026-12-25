@@ -341,6 +341,89 @@ class TestClaimCheckTrack2AAndMultiDomain(unittest.TestCase):
             self.assertEqual(res["verdict"], "WEI")
             _assert_no_floats(self, res)
 
+    def test_anchor_checked_by_asserted_digests_not_marked_unrecognised(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "mirror" / "sample.py"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(b"VALUE = 1\n")
+            good_sha = hashlib.sha256(b"VALUE = 1\n").hexdigest()
+
+            res_known = evaluate_claim(
+                "Sample matches its digest.",
+                anchor_paths=["mirror/sample.py"],
+                asserted_digests=[{"path": "mirror/sample.py", "sha256": good_sha}],
+                repo_root=root,
+            )
+            reasons_known = {f["reason_code"] for f in res_known["findings"]}
+            self.assertIn("EXPLICIT_DIGEST_VERIFIED", reasons_known)
+            self.assertNotIn("ANCHOR_NOT_RECOGNISED", reasons_known)
+            # Non-empty free prose still stays WEI with PROSE_NOT_SEMANTICALLY_REVIEWED.
+            self.assertIn("PROSE_NOT_SEMANTICALLY_REVIEWED", reasons_known)
+            self.assertEqual(res_known["verdict"], "WEI")
+
+            res_extra = evaluate_claim(
+                "Sample and unknown doc.",
+                anchor_paths=["mirror/sample.py", "notes/unclassified.txt"],
+                asserted_digests=[{"path": "mirror/sample.py", "sha256": good_sha}],
+                repo_root=root,
+            )
+            unread_findings = [f for f in res_extra["findings"] if f["reason_code"] == "ANCHOR_NOT_RECOGNISED"]
+            self.assertEqual(len(unread_findings), 1)
+            self.assertEqual(unread_findings[0]["witness"]["anchors"], ["notes/unclassified.txt"])
+
+    def test_pure_digest_only_claim_empty_prose_clears_or_blocks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "mirror" / "sample.py"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(b"VALUE = 2\n")
+            good_sha = hashlib.sha256(b"VALUE = 2\n").hexdigest()
+            bad_sha = ("0" if good_sha[0] != "0" else "1") + good_sha[1:]
+
+            res_ok = evaluate_claim(
+                "",
+                anchor_paths=["mirror/sample.py"],
+                asserted_digests=[{"path": "mirror/sample.py", "sha256": good_sha}],
+                repo_root=root,
+            )
+            self.assertEqual(res_ok["verdict"], "DING")
+            self.assertEqual({f["reason_code"] for f in res_ok["findings"]}, {"EXPLICIT_DIGEST_VERIFIED"})
+            _assert_no_floats(self, res_ok)
+
+            res_bad = evaluate_claim(
+                "   ",
+                anchor_paths=["mirror/sample.py"],
+                asserted_digests=[{"path": "mirror/sample.py", "sha256": bad_sha}],
+                repo_root=root,
+            )
+            self.assertEqual(res_bad["verdict"], "BEI")
+            self.assertIn("EXPLICIT_DIGEST_MISMATCH", {f["reason_code"] for f in res_bad["findings"]})
+
+            res_empty = evaluate_claim("", anchor_paths=[], asserted_digests=[], repo_root=root)
+            self.assertEqual(res_empty["verdict"], "WEI")
+            self.assertIn("NO_EVIDENCE_ANCHOR", {f["reason_code"] for f in res_empty["findings"]})
+
+            # Non-empty prose with verified digest MUST remain WEI (DE-30 firewall).
+            res_prose = evaluate_claim(
+                "VALUE is safe in production.",
+                anchor_paths=["mirror/sample.py"],
+                asserted_digests=[{"path": "mirror/sample.py", "sha256": good_sha}],
+                repo_root=root,
+            )
+            self.assertEqual(res_prose["verdict"], "WEI")
+            self.assertIn("PROSE_NOT_SEMANTICALLY_REVIEWED", {f["reason_code"] for f in res_prose["findings"]})
+
+            # Malformed digest with empty prose MUST still fail closed (not DING).
+            res_malformed = evaluate_claim(
+                "",
+                anchor_paths=["mirror/sample.py"],
+                asserted_digests=[{"path": "mirror/sample.py", "sha256": "not-a-sha"}],
+                repo_root=root,
+            )
+            self.assertNotEqual(res_malformed["verdict"], "DING")
+            self.assertIn("MALFORMED_ASSERTED_DIGEST", {f["reason_code"] for f in res_malformed["findings"]})
+
 
 if __name__ == "__main__":
     unittest.main()

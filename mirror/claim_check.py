@@ -917,14 +917,30 @@ def evaluate_claim(
     prose_digest_notes = _collect_prose_digest_notes(claim)
 
     # 1. Explicit asserted_digests obligation (independent of status.json / routing).
+    digest_checked_paths: set[str] = set()
     if asserted_digests is not None:
         digest_findings, digest_reqs = _check_asserted_digests(asserted_digests, root)
         findings.extend(digest_findings)
         required_checks.extend(digest_reqs)
+        for df in digest_findings:
+            if df.reason_code in (
+                "EXPLICIT_DIGEST_VERIFIED",
+                "EXPLICIT_DIGEST_MISMATCH",
+                "EXPLICIT_DIGEST_TARGET_MISSING",
+            ):
+                p = df.witness.get("path") if isinstance(df.witness, Mapping) else None
+                if isinstance(p, str) and p:
+                    digest_checked_paths.add(_clean_anchor_path(p).replace("\\", "/"))
 
     # Classify anchor paths into empirical and formal sets.
     emp_anchors, formal_anchors = _classify_anchors(anchor_paths, root)
-    unread = [str(raw) for raw in anchor_paths if raw not in emp_anchors and raw not in formal_anchors]
+    unread = [
+        str(raw)
+        for raw in anchor_paths
+        if raw not in emp_anchors
+        and raw not in formal_anchors
+        and _clean_anchor_path(raw).replace("\\", "/") not in digest_checked_paths
+    ]
     if unread:  # say so, or a named source would seem to have been read
         required_checks.append("anchors.recognised")
         findings.append(Finding(
@@ -1202,18 +1218,21 @@ def evaluate_claim(
                 detail="semantic_review_mode must be 'off', 'cached', or 'live'.",
             ))
         elif combined_packet is None:
-            required_checks.append("semantic.review")
-            findings.append(Finding(
-                check_id="semantic.review",
-                subject_id="claim",
-                state=CheckState.UNKNOWN,
-                reason_code="NO_EVIDENCE_ANCHOR" if asserted_digests is None else "PROSE_NOT_SEMANTICALLY_REVIEWED",
-                detail=(
-                    "No empirical or formal evidence anchor provided."
-                    if asserted_digests is None
-                    else "Prose claim was not semantically reviewed against an evidence packet."
-                ),
-            ))
+            if bool(asserted_digests) and not claim.strip():
+                pass  # Pure structured digest verification (zero free prose to review).
+            else:
+                required_checks.append("semantic.review")
+                findings.append(Finding(
+                    check_id="semantic.review",
+                    subject_id="claim",
+                    state=CheckState.UNKNOWN,
+                    reason_code="NO_EVIDENCE_ANCHOR" if not asserted_digests else "PROSE_NOT_SEMANTICALLY_REVIEWED",
+                    detail=(
+                        "No empirical or formal evidence anchor provided."
+                        if not asserted_digests
+                        else "Prose claim was not semantically reviewed against an evidence packet."
+                    ),
+                ))
         elif semantic_review_mode == "off":
             required_checks.append("semantic.review")
             findings.append(Finding(
