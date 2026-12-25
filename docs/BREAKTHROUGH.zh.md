@@ -1,13 +1,10 @@
 # 一动、元与道
 
-> **定日历史快照（`2026-12-10`，路径冻结、正文存史）：** 现役形式主干、自动模块清单、数学导读与对齐总账请见 [`formal/README.md`](../formal/README.md)、[`formal/INDEX.md`](../formal/INDEX.md)、[`docs/KERNEL.zh.md`](KERNEL.zh.md) 与 [`docs/LOOP.md`](LOOP.md)。
-
-> [English](BREAKTHROUGH.md) · [首页](../README.md) · [文档总览](README.md) · [一体之言 LIVING-SEED](LIVING-SEED.zh.md) · [v1.0 本体稿 ONTOLOGY-100](ONTOLOGY-100.zh.md) · [形式主干 formal/](../formal/README.md) · [向〔生〕 THEWAY](../THEWAY.md)
+> **已取代的定日历史快照（`2026-12-10` 立案，`2026-12-11`–`12` 修订；路径冻结、正文存史）：** 本稿保存 v1.0 阶段提出「一动（过程底盘）→ 元（开放元结构）→ 道（自由行向）」三层定界的架构综合，旨在解除「道」字过载，**并非**现行总入口。现行总览、问题地图、数学主干、对齐账本与《文》现状请直接阅读[**全局一页纸 (`docs/THE-WHOLE-PICTURE.zh.md`)**](THE-WHOLE-PICTURE.zh.md)、[**文档地图 (`docs/README.md`)**](README.md)、[**形式数学核 (`docs/KERNEL.zh.md`)**](KERNEL.zh.md)、[**对齐账本 (`docs/LOOP.md`)**](LOOP.md) 与 [**`wen/README.md`**](../wen/README.md)（下文第三节所列 `stage1 == stage2 == stage3` 自举编译器与第四节 `8 入口` 布局均属 `2026-12-10` 快照水位，现行《文》已转向 `.gwen` 写作面且不自编译，详见 [`wen/README.md`](../wen/README.md)）。
 >
-> **历史快照状态说明（`2026-12-10` 立案，`2026-12-11`–`12` 修订）：** 本稿保存 v1.0 阶段提出「一动（过程底盘）→ 元（开放元结构）→ 道（自由行向）」三层定界的架构综合，旨在解除「道」字过载，**并非**与现行总览并列的第二套总入口。冷启动读者请优先阅读[**全景八行地图 (`docs/README.md`)**](README.md)、[**形式数学核 (`docs/KERNEL.zh.md`)**](KERNEL.zh.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](LOOP.md) 与[**全史考古图谱 (`history/archaeology/README.zh.md`)**](../history/archaeology/README.zh.md)。
+> [English](BREAKTHROUGH.md) · [首页](../README.md) · [全局一页纸](THE-WHOLE-PICTURE.zh.md) · [文档地图](README.md) · [形式数学核](KERNEL.zh.md) · [形式主干](../formal/README.md) · [自动模块表](../formal/INDEX.md) · [向〔生〕 THEWAY](../THEWAY.md) · [全史考古](../history/archaeology/README.zh.md) · [v1.0 本体稿](ONTOLOGY-100.zh.md) · [2026-12-12–16 探索档案](../history/explorations/direction-review-20261216/README.md)
 >
-> **一动为底，元律为镜，生生为道。**  
-> 紧随其后的 `2026-12-12–16` 冻结探索档案保存于只读目录 [`history/explorations/direction-review-20261216/README.md`](../history/explorations/direction-review-20261216/README.md)。
+> **一动为底，元律为镜，生生为道。**
 
 ---
 
@@ -50,7 +47,7 @@ flowchart LR
   - 局部无矛盾（`PairwiseOverlapConsistent`）的覆境拼合在一起，仍可能因全局和乐扭结而不存在整体截面（[`CoproductAndCovering.coverTwistHolonomyRefutesGlue`](../formal/Dao/Core/Structure/CoveringAndGluing.lean) 与 [`ScaleUnit.twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/Structure/HorizonAtlas.lean)）；而在随机 `ε`-商下，$T$ 步漂移受控于 $T\cdot\varepsilon$，按 $1+\eta$ 折减的单步 e 值，其期望对数增长 $\mu - \log(1+\eta)$ 在临界半径 $\eta^* = e^\mu - 1$ 处变号（[`QuantitativeLift.concreteEtaStarPhaseWitness`](../formal/Dao/Analysis/Quotients/QuantitativeLift.lean#L1514)）。
 - **`P4` 展与开**
   - 给定相应的无不动点条件，[对角论证](../formal/Dao/Core/Kernel/Openness.lean#L63)构造出一个原读数族表达不了的区别。另有[不可径行放行的判据](../formal/Dao/Core/Kernel/Openness.lean#L245)，前提是当前处境与一个不安全的处境仍无法分开。
-  - [有限推演的具体样本](../formal/Dao/Core/Structure/HorizonAtlas.lean)验证在给定预算内进入、推演与回滚的若干性质。推演能力的形成仍待解释。
+  - [有限推演的具体样本](../formal/Dao/Core/WenSemantics/RehearsalAndMing.lean)验证在给定预算内进入、推演与回滚的若干性质。推演能力的形成仍待解释。
 
 ### 2. 以量子因果梳检视早期分类
 [早期推演](design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md)提出如下分组。
@@ -59,7 +56,7 @@ flowchart LR
    - **II · 纤维态–效对偶与余归纳标尺**（`同 · 非 · 凡 · 有 + 迭 · 量`，其中对象级可自由复制的对角 `Δ` 与笛卡尔等同并非宇宙最底层原初物，而是沿 `CPTP → CommCPTP → Stoch → Det → C₀` 在退相干与交换限制下**经典涌现**的结构）；
    - **III · 外部四壁边界分级 `Gr_格`**（`称 · 愿` + 四壁 `理 · 验 · 愿 · 闻`）。
 2. **两道永久防火墙竟然是 `P1` 同一几何的两个特例：**
-   - **有限记录的适用范围（验 ⊭）**　给定容许的轨迹类，若有两条轨迹前缀相同而安全性相反，任何不误报的前缀警报都会放过其中的坏轨。若没有这种分裂，且安全性对双重否定稳定，则存在精确的命题判据。见 [FiniteLog.exactRange](../formal/Dao/Core/Kernel/FiniteLog.lean#L143)。现实是否满足这些条件，需要另行查验。
+   - **有限记录的适用范围（验 ⊭）**　给定容许的轨迹类，若有两条轨迹前缀相同而安全性相反，任何不误报的前缀警报都会放过其中的坏轨。若没有这种分裂，且安全性对双重否定稳定，则存在精确的命题判据。见 [FiniteLog.exactRange](../formal/Dao/Core/Kernel/FiniteLog.lean#L146)。现实是否满足这些条件，需要另行查验。
    - **律义之界（`独 ⊭`，[`Boundaries.ParamIndep.notEntails`](../formal/Dao/Core/Kernel/Boundaries.lean#L164)）：** 对评价参数不变的动力学律，永不蕴含“应当如何选择”的规范立场。
 
 ---

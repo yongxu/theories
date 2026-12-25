@@ -1,9 +1,11 @@
 # 理想《文》语法—动力学原语谱与五大谱系道理总谱（`IDEAL-WEN-GRAMMAR-AND-CANON-ATLAS`）
 
-> **定位**：把 Wave 5 Phase-A/B 已合入的 6 条工作线（2 个 Rank-0 `#[]` 零公理 Lean 元模块、1 套 `#![no_std]` 零浮点运行时与 CLI 扩展、6 篇纯「理」壁双语同核 General 《文》语料）、Wave 1–4 既有 7 篇语料、Phase-5A 五卷正典（`wen/examples/general/canon/`），以及 Wave 6 新增的 P1 声明式桥综合器、P1.5 Lean↔Rust 共享向量对齐与第四内核 `nanoda_bin` 收据、P2 非可信神谕与 `daoli-smt` 认证器，连同 Wave 6 时的 **49 座**（分布于 **16** 个桥文件；`18/18` `.gwen` 全量导出；现行总数以 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json) 为准）`GeneralGuard` 零公理跨核桥，收束为单一权威索引图谱。  
+> **已取代的 Wave 5–6 阶段快照（路径冻结、正文存史）：** 本页保存 Wave 5–6（Step 2A 合典之前）的理想《文》语法—动力学原语谱与桥接阶段快照，**不再**作为现役唯一索引图谱。现行《文》规范与实时桥/正典总数请见 [`wen/README.md`](../../../wen/README.md)、[`wen/bridges/README.md`](../../../wen/bridges/README.md)、[`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) 与 [`DONG-AND-SHUO-ENGINE.zh.md`](DONG-AND-SHUO-ENGINE.zh.md)（实时通用桥台账见 [`general_bridges_ledger.json`](../../../wen/bridges/general/general_bridges_ledger.json)）。正文中的五卷正典、`18` 篇 `.gwen`、`49` 座通用桥与 `420` 锥等数字均属 Step 2A 之前的历史快照。
+>
+> **原阶段记录范围**：记录 Wave 5 Phase-A/B 已合入的 6 条工作线（2 个 Rank-0 `#[]` 零公理 Lean 元模块、1 套 `#![no_std]` 零浮点运行时与 CLI 扩展、6 篇纯「理」壁双语同核 General 《文》语料）、Wave 1–4 既有 7 篇语料、Phase-5A 五卷正典（`wen/examples/general/canon/`），以及 Wave 6 新增的 P1 声明式桥综合器、P1.5 Lean↔Rust 共享向量对齐与第四内核 `nanoda_bin` 收据、P2 非可信神谕与 `daoli-smt` 认证器，连同 Wave 6 时的 **49 座**（分布于 **16** 个桥文件；`18/18` `.gwen` 全量导出）`GeneralGuard` 零公理跨核桥。  
 > **基线与合入状态**：Wave 5 Phase-A/B 基线 `main`（`5a9f51abcd493772566f795fcfa67080674d2dad`），Wave 6 三条工作线（P1 / P1.5 / P2）已按序合入 `main`（`b323aeeb29`）之上；30 座顶层原生桥（`wen/bridges/*.lean` / `bridges_ledger.json`）保持锁定未触碰。  
 > **诚实契约**：严格区分「已证（`#[]` 零公理 `Init`-only）」「已桥接（`GeneralGuard.run` 核验）」「待桥接」「永久数学边界」「本阶段显式排除」与「外部待验欠账」；**不**虚标未验证状态，**不**篡改或臆造未见声明名，**不**把受控模型或有界见证夸大为完备。  
-> **相关正典**：[`DONG-AND-SHUO-ENGINE.zh.md`](DONG-AND-SHUO-ENGINE.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) · [`docs/LOOP.md`](../../LOOP.md)
+> **现役入口与相关档案**：[`wen/README.md`](../../../wen/README.md) · [`wen/bridges/README.md`](../../../wen/bridges/README.md) · [`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) · [`DONG-AND-SHUO-ENGINE.zh.md`](DONG-AND-SHUO-ENGINE.zh.md) · [`ONE-WEN.zh.md`](ONE-WEN.zh.md) · [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md) · [`STRUCTURES-AND-DYNAMICS-MAP.zh.md`](STRUCTURES-AND-DYNAMICS-MAP.zh.md) · [`docs/LOOP.md`](../../LOOP.md)
 
 ---
 

@@ -1,5 +1,7 @@
 # 《文》五谱系道理总谱（`WEN-CANON-ATLAS`）
 
+> **已取代的 Phase-5A/5B 阶段快照（路径冻结、正文存史）：** 本页保留 Step 2A 合典前的五卷正典与 `318` 锥阶段导读，**不是**《文》的现行主入口或实时台账。现役《文》入口、核心规格、Wave 7 引擎与实时正典/桥接计数请见 [`wen/README.md`](../../../wen/README.md)、[`wen/bridges/README.md`](../../../wen/bridges/README.md)、[`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) 与 [`DONG-AND-SHUO-ENGINE.zh.md`](DONG-AND-SHUO-ENGINE.zh.md)（全仓总览见 [`docs/THE-WHOLE-PICTURE.zh.md`](../../THE-WHOLE-PICTURE.zh.md)）。
+
 > **给读者的开场白**：这份总谱是写给**人**看的。如果你没有跟着跑过 Lean 编译，也没读过上万行 `.gwen` 源码，只要顺着这一篇读下来，就能看清我们在《文》的纯「理」壁（`wall_bits == 0`、零公设、中英双语同核）里到底立住了哪些道理、每一条道理靠什么才成立、缺了哪一步就会翻车、以及**哪些事数学和程序永远替我们做不了主**。
 >
 > **一条总纲（来自 [`ONE-WEN.zh.md`](ONE-WEN.zh.md) §1）**：一条**道理**从来不是一句悬空的格言，而是一条理连同它成立所需的境——

@@ -1,7 +1,7 @@
 # 共同路线与状态：一个《文》、一个算子、一个库
 
-> **接手先看[当前路线](../../../history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md#versions)与[暂停记录](../../../history/explorations/direction-review-20261216/SITUATION-2026-12-11.zh.md#L172)。** 下文保留当时分工与第 6 节合入约定。新核批次仍停，资源和并发依[现行总纲](../../../AGENTS.md#what-to-work-on)。
-> 最后更新：2026-12-11 21:35。
+> **已取代的 `2026-12-11` 路线快照（新核批次已暂停，路径冻结、正文存史）：** 本文保留 `2026-12-11` 当时的旧分工与第 6 节合入约定，**不再**作为接手路线。现役《文》入口、零阶核心规格与 Wave 7 引擎请看 [`wen/README.md`](../../../wen/README.md)、[`wen/bridges/README.md`](../../../wen/bridges/README.md)、[`WEN-CORE-SPEC-V1.zh.md`](WEN-CORE-SPEC-V1.zh.md) 与 [`DONG-AND-SHUO-ENGINE.zh.md`](DONG-AND-SHUO-ENGINE.zh.md)（全仓总览见 [`docs/THE-WHOLE-PICTURE.zh.md`](../../THE-WHOLE-PICTURE.zh.md)，资源与并发纪律依[现行总纲](../../../AGENTS.md#what-to-work-on)）。历史冻结路线与暂停记录另存档于 [`ROADMAP-2026-12-12.zh.md`](../../../history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md#versions) 与 [`SITUATION-2026-12-11.zh.md`](../../../history/explorations/direction-review-20261216/SITUATION-2026-12-11.zh.md#L172)。
+> 快照时间：2026-12-11 21:35。
 
 设计依据：[`ONE-WEN.zh.md`](ONE-WEN.zh.md)（一个《文》：证、懂、说）与 [`../formal-spine-review/SPINE-REVIEW.zh.md`](../formal-spine-review/SPINE-REVIEW.zh.md)（Lean 主干的审阅与方向，§8）。方向由 Ren 于 2026-12-11 确定，见 [`AGENTS.md`](../../../AGENTS.md) 开篇。
 

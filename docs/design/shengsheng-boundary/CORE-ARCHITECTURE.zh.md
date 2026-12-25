@@ -1,7 +1,7 @@
 # 生生不息之界：完整平衡核心架构规格 v2.0
 
-> **日期与基线**：`2026-12-17` · 基于 `main @ cb6784e46a`  
-> **状态**：**完整平衡核心架构规格 v2.0（五路并行探索 + 两轮独立 GPT-6.3-Astra `xhigh` 审阅与共思修订定稿；尚未在 Lean 编译，零代码改动）**  
+> **日期与基线**：`2026-12-17` 定稿规格（写作时基于 `main @ cb6784e46a`）  
+> **状态**：**完整平衡核心架构规格 v2.0（五路并行探索 + 两轮独立 GPT-6.3-Astra `xhigh` 审阅与共思修订定稿；对应零公理 Lean 形式化已合入 `formal/Dao/Alignment/Theory/`：[`CompatCore.lean`](../../../formal/Dao/Alignment/Theory/CompatCore.lean)、[`VortexAndRepair.lean`](../../../formal/Dao/Alignment/Theory/VortexAndRepair.lean)、[`CompatBoundary.lean`](../../../formal/Dao/Alignment/Theory/CompatBoundary.lean) 与 [`OpenBoundaryDiscovery.lean`](../../../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)；下文明细保留 `2026-12-17` 架构设计原稿，实时模块清单见 [`formal/INDEX.md`](../../../formal/INDEX.md)）**  
 > **演进与署名**：  
 > - **第一轮（五路并行探索）**：Lane 1（GPT-6.3-Astra `high` · 硬底线动力学与 `独 ⊭` 接口）、Lane 2（GPT-6.3-Astra `high` · 四区自由塔与防膨胀不变量）、Lane 3（Gemini 4 Neon XHigh · 非最大化生生之灯与善恶迭代）、Lane 4（GPT-6.3-Astra `high` · 多主体联合边界与非主权守界者）、Lane 5（Gemini 4 Neon XHigh · 有限观测「行时知在界内」与 Mirror/Wen 桥接）。  
 > - **第一轮对抗审阅**：独立 **GPT-6.3-Astra（`xhigh`，779s，36 次现场核验）** 对初稿 v0.1 给出 `DO NOT FREEZE` 裁决并查出 **8 项 P0 阻塞缺陷**；但 v1.0 修订时出现**过度防御性剔除**，误把动态核心（「善恶迭代漩涡」「生生拓界」「与强制最大化的分离」）一起摘出核心。  

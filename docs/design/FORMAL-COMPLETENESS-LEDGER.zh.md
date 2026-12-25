@@ -1,6 +1,6 @@
 # 第一阶「理」完备性诚实总账 · Formal Completeness Ledger (Stage 1)
 
-> **定日历史快照（`2026-12-16–19` Stage 1–2 历史审计基线，路径冻结、不再追加手写计数补丁）：** 现役 4 层 / 19 子命名空间自动模块清单、公理分层与对齐总账请见 [`formal/README.md`](../../formal/README.md)、[`formal/INDEX.md`](../../formal/INDEX.md)、[`docs/KERNEL.zh.md`](../KERNEL.zh.md) 与 [`docs/LOOP.md`](../LOOP.md)。
+> **定日历史快照（`2026-12-16–19` Stage 1–2 历史审计基线，路径冻结、不再追加手写计数补丁）：** 现役自动生成的全库模块清单与分层请见 [`formal/INDEX.md`](../../formal/INDEX.md)，全仓总览、形式主干导读与对齐总账请见 [`docs/THE-WHOLE-PICTURE.zh.md`](../THE-WHOLE-PICTURE.zh.md)、[`formal/README.md`](../../formal/README.md)、[`docs/KERNEL.zh.md`](../KERNEL.zh.md) 与 [`docs/LOOP.md`](../LOOP.md)。
 
 > **定位（严守 `DE-30` 与求真总纲）**：本总账记录第一阶——把形式化之「理」（[`formal/Dao/`](../../formal/Dao/)）在**真实数学边界内**证闭——的完整结果、公理审计基线、跨模型独立审阅与修订闭环，以及明确留在边界之外的永久之墙与未闭欠账。  
 > **核心原则**：不借形式定理证明力掩盖真实处境的开放假设；把已证条件、模型内构作与未封闭的外部语义/物理对应拆开写透（见 [`docs/LOOP.md`](../LOOP.md) 与 [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) `DE-30` / `DE-31`）。

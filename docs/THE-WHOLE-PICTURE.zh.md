@@ -47,7 +47,7 @@
 - **为评判散文多加的一层，没有显出好处。** 那句话已经撤回（[结果](../empirical/mirror/real-repo-incidents-v6/RESULTS.md)）。
 - **一项安全漏洞的研究建立在错误的标签上。** 文件锁好了，重放也分毫不差，标签却是错的（[撤回](../empirical/agents/l5-oss-commit-split-v2/RESULTS.md)）。
 
-[实验教会了我们什么](../empirical/README.md)（英文）按问题把这些逐一讲完。[对齐账本](LOOP.md)给每条对齐论断写明答案。[不再重提的说法](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)记着我们已经收回了什么。
+[实验教会了我们什么](../empirical/README.md)（英文）按问题把这些逐一讲完。[对齐账本](LOOP.md)（英文）给每条对齐论断写明答案。[不再重提的说法](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)记着我们已经收回了什么。
 
 **几条线现在停在哪里。** 以下是到目前为止的结果，或 Ren 作出的决定。它们不是禁令，有了新的根据都可以重开。寻找成对安全漏洞的那条线，由 Ren 决定停在第六版。眼下没有理由再为散文加一层审阅。暂不做真人和真实机构的试验，这也是 Ren 的决定；这里的机器日志都不能说明有人看懂了。
 
