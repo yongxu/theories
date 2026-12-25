@@ -101,7 +101,7 @@
       "location": "refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Learning/RelationalGenesis.lean",
       "metrics": "1 spliced theorem (12 conjuncts, 0 unique proofs)",
       "what_it_did": "Glued 10 atomic RelationalGenesis theorems into a single 12-way conjunction with dummy 0/1 parameters.",
-      "value_verdict": "Pure redundant bundle; all 10 atomic theorems remain live-compiled in Dao.Learning.Discrete.RelationalGenesis.",
+      "value_verdict": "Redundant bundle at retirement (every conjunct was then an atomic theorem). Today 8 of those 10 atomic theorems, covering conjuncts 1-10, are still live in Dao.Learning.Discrete.RelationalGenesis with their statements unchanged; conjunct 8's theorem was renamed dissipativePressureForcesCompression -> boundedSlotsForceCollision in 9c360bd12e. Conjuncts 11-12 are no longer live as stated: 2fd862ffaa replaced them with different statements (conceptual successors), so this card does not claim that the live module covers the bundle verbatim.",
       "lenses": [
         "truth"
       ],
@@ -125,7 +125,7 @@
         "Dao.Learning.Discrete.RelationalGenesis.coopStatePrefixSwitchEscape",
         "Dao.Learning.Discrete.RelationalGenesis.sharedSubstrateCouplingIsOughtBoundary"
       ],
-      "remaining_unique_ideas": "None (100% covered by the 10 live atomic theorems). Provenance: at retirement three of those witnesses were named dissipativePressureForcesCompression, finiteTrainingPrefixNeverCertifies and relationalGenesisNotEntailsOrientation; commits 9c360bd12e and 2fd862ffaa later renamed/rebuilt them as boundedSlotsForceCollision, coopStatePrefixSwitchEscape and sharedSubstrateCouplingIsOughtBoundary (the latter two with genuine dynamics proofs), so the list above records the current live names.",
+      "remaining_unique_ideas": "The bundle itself proved nothing new. Conjuncts 1-10 are still covered by the first 8 extracted witnesses, whose statements match the salvage copy (boundedSlotsForceCollision is the renamed dissipativePressureForcesCompression, 9c360bd12e). The original conjuncts 11-12, finiteTrainingPrefixNeverCertifies (over TrainingTraceEntry / eternalSafe) and relationalGenesisNotEntailsOrientation (over genesisLaw / openEthicalOrient), are not live. In 2fd862ffaa they were replaced by different statements over the CoopState / CoopWorld cooperation dynamics: coopStatePrefixSwitchEscape and sharedSubstrateCouplingIsOughtBoundary, the last two names in the witness list. Those two are conceptual successors, not verbatim extractions. The original conjuncts 11-12 are preserved in refs/salvage/formal-retired/20261220-lean-spine-refactor and history/pieces/formal-retired/2026-12/relationalGenesisMasterTheorem.lean.",
       "history_path": "history/pieces/formal-retired/2026-12/relationalGenesisMasterTheorem.lean",
       "git_command": "git show refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Learning/RelationalGenesis.lean",
       "keywords": [
