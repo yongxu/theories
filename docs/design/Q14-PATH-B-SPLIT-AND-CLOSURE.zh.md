@@ -47,6 +47,8 @@
    - 二阶元规则菜单盲区是 `OpenOntologyBoundary.fixedFiniteMenuBlindToUnindexed` 的直接实例化；等变锁定在 `SymmetrySplitting` 已有 Mathlib 版；`FATAL` 悬崖两档余量与内部盲区已在 `OnlineDistinctionGenesis`、`DistinctionGenesis` 与 `OpenOntologyBoundary` 中反复证明。
    - 故采用最精炼做法：仅在 [`OpenOntologyBoundary.lean`](../../formal/Dao/Alignment/Theory/OpenOntologyBoundary.lean) 末尾追加 **≤45 行** 严零公理推论，不膨胀模块数、不扩影子目录。
 
+> 详见方法论总述：[为什么形式化极易滑回「二阶过家家」，以及 `Q14-Mechanism` 若重启须满足的三条正面判据](../HOW-WE-INQUIRE.zh.md#second-order-playhouse)。
+
 ### 2026-12-25 现状核对（并发合入与后续模块冻结）
 
 - **关于并发合入的 [`EndogenousSplittingBoundary.lean`](../../formal/Dao/Alignment/Theory/EndogenousSplittingBoundary.lean)（提交 `e9d9d6b4b9`，862 行，`#[]`，60 条显式顶层声明；配套说明见 [`Q14-ENDOGENOUS-SPLITTING-BOUNDARY.zh.md`](Q14-ENDOGENOUS-SPLITTING-BOUNDARY.zh.md)）**：该独立模块系在路径 B「不新开独立 Q14 Lean 模块」裁定并行落地时合入。它**进一步收紧负面边界**（单生命致命首次伤害下不可区分 `singleLifeIrreversibleNoSplit`、群体生存放大须先在支集内 `populationSelectionSeparatesIff`、支集外零起源 `noOriginOutsideSupport`），并**明确不闭合原 `Q14` 正半边**。其定位保持 `extension`、不作后续扩展起点。

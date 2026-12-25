@@ -25,22 +25,24 @@
 
 - **立题前：** [追问生成的原理](docs/HOW-WE-INQUIRE.zh.md#generation)、[什么时候值得再走一步](docs/HOW-WE-INQUIRE.zh.md#when-to-continue)。
 - **写下实质结论，或审阅别人之前：** [让证明回答原问](docs/HOW-WE-INQUIRE.zh.md#answer-the-question)、[应用定理也是一次辨认](docs/HOW-WE-INQUIRE.zh.md#recognition)。
-- **谈方向之前：** [当下的第一目标](docs/HOW-WE-INQUIRE.zh.md#alignment)（草稿，待 Ren 定稿）、[与 Ren 共思](docs/HOW-WE-INQUIRE.zh.md#with-ren)。
+- **谈方向之前：** [当下的第一目标](docs/HOW-WE-INQUIRE.zh.md#alignment)、[与 Ren 共思](docs/HOW-WE-INQUIRE.zh.md#with-ren)。
 
 规则与理由不合时，说出来，和 Ren 一起改。
 
 <a id="generation"></a>
 ### 不要「过家家」
 
-想说明一种能力怎样来的，却先把它写进了模型，这就是「过家家」。同一个前提，在别的问题里可以是恰当的起点，研究也可以从中间接手。但要问来历，就从这种能力还没有形成的地方推起。Lean 能核对推导的每一步，看不出我们何时悄悄换了问题。
+想说明一种能力怎样来的，却先把它写进了模型，这就是「过家家」。它有两种形态：**一阶过家家**是把概念菜单、候选电路或「不同就拆」直接写进算法；**二阶过家家**则是把菜单与分裂规则删掉后，又把新区分的形状、分化方向、破缺源或人为缩窄的旧观察器 `QOld` 盲区暗藏进连续基函数、曲率/损失前提里，让 Lean 忠实推出前提早已包好的答案。同一个前提，在别的问题里可以是恰当的起点，研究也可以从中间接手；但要问来历，就从这种能力还没有形成的地方推起。Lean 能核对推导的每一步，看不出我们何时悄悄换了问题。
 
 - **求真先于完成任务。** 发现自己一直问错了，可能是最好的结果。
 - 尤其留意哪些事是我们代它做的：时机由谁选，后果由谁看见，什么值得保留由谁决定。
-- 问一句：假如这种能力从未形成，眼前的成功还能怎样发生？让那种解释经受同样的考验，看双方各得到什么消息、有哪些机会、付多少代价。
+- **写清「来源 → 转化 → 代价」账本，不假装封闭凭空起源：** 任何宣称「生出新区分或新能力」的模型与定理，须把「外部/微观差异来源」「表征扩容或组合重组机制」「跨情境保真条件」拆开，写明输入了什么自由度、换出了什么、付了什么代价，不把前提换马甲藏进基函数、曲率或初态坐标。
+- **强制配「笨基线对偶检查」：** 问一句——假如这种能力从未形成，换最笨的机制（随机扰动 + 被动选择，或 `51:49` 微偏梯度）在同样前提下能否推出完全一样的结论？能推出就收回高级归因，让更简单的解释经受同样考验，比较双方各得到什么消息、有哪些机会、付多少代价。
+- **分清「封闭固定维度」与「开放组合 / 外部接入」：** 不拿封闭参数空间里的调权冒充开放维度生成；涉及解耦承受者或开放新区分，显式区分内部转化与不可擦除的外部接入端口。
 - 声称「做不到」时，也让另一种做法有机会推翻我们。一个反例就能推翻全称判断。
 - 把一处的结论用作别处的前提时，就地写明新处境里凭什么成立。仍靠假定的，连同假定一起往下推。
 
-[为什么这样要求](docs/HOW-WE-INQUIRE.zh.md#generation)
+[为什么这样要求](docs/HOW-WE-INQUIRE.zh.md#generation) · [二阶过家家与正面出路](docs/HOW-WE-INQUIRE.zh.md#second-order-playhouse)
 
 <a id="when-to-continue"></a>
 ### 什么时候继续，什么时候停
@@ -184,6 +186,7 @@
 |---|---|
 | 找任何一份文档 | [文档与全景地图](docs/README.md) |
 | 改 Lean | [formal/README.md](formal/README.md)。要动中心定理，再读[同一条算子](formal/Dao/Core/Kernel/OneOperator.lean)和[数学导读](docs/KERNEL.zh.md) |
+| 改或查对齐理论 | [对齐数学总纲](docs/ALIGNMENT-SPINE.zh.md)、[对齐六层主干](formal/Dao/Alignment/Spine.lean)与[对齐诚实核对账本](docs/LOOP.md) |
 | 改《文》 | [目标](wen/README.md#aim)、[核心规范](docs/design/wen-unification/WEN-CORE-SPEC-V1.zh.md)、[引擎说明](docs/design/wen-unification/DONG-AND-SHUO-ENGINE.zh.md)。[陈述保真](wen/spec/statement_fidelity_ledger.json)和[执行遗漏](wen/spec/exec_noop_ledger.json)两本账记着没到核和被略过的句子，已有的保真不倒退。[与 Lean 的桥](wen/bridges/README.md) |
 | 改敞镜 | [mirror/README.md](mirror/README.md) |
 | 做实验，或查做过的检验 | [实证总簿](empirical/TESTS.zh.md)，按关键词搜，不必通读 |

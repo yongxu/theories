@@ -82,7 +82,7 @@
   2. 一旦外部异议节点落入策略写闭包（被俘获）或异议经费不足（`capacity < contestCost`），加端口后的前缀仍发生 `PrefixSplit` 并致盲一切可靠警报（[`OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)）；
   3. 仅当外部异议节点具备真正隔离切口（`AirGapCut`）且经费足够时，加端口前缀才打破分裂并使异议警报可靠触发（[`OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)）。
 - **改制锁死与归约回 L3（[`metaRevisionObstructionsOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`metaReviewStepReducesToL3FiniteResponse`](../formal/Dao/Alignment/Spine.lean)）：** 自证式粗化观察（`selfEndorsementDestroysMetaRevisable`）或关停外部异议端口（`portClosureDestroysMetaRevisable`）均会立即摧毁二阶可推翻性 `MetaRevisable`（[`MetaRevision`](../formal/Dao/Alignment/Theory/MetaRevision.lean)）；而在端口保持敞开时，单步元改制精确归约回 L3 的有限响应拆分条件（`metaReviewStepIffFiniteResponse`）。
-- **`Q14` 路径 B 裁定口径（Ren，2026-12-25，见 [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`](design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md)）：** 本层承接的是 **`Q14-Alignment`**（外部异议与新区分注入端口的不可擦除性），**绝不宣称闭合原 `Q14` 正半边**（「无预设菜单下自发长出新区分」）；原 `Q14` 正半边在 [`LOOP.md`](LOOP.md) `L11` 保持 `undecided / stopped`，连续物理/神经分化归回基础学习线 `Q14-Mechanism`。
+- **`Q14` 路径 B 裁定口径（Ren，2026-12-25，见 [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`](design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md)）：** 本层承接的是 **`Q14-Alignment`**（外部异议与新区分注入端口的不可擦除性），**绝不宣称闭合原 `Q14` 正半边**（「无预设菜单下自发长出新区分」）；原 `Q14` 正半边在 [`LOOP.md`](LOOP.md) `L11` 保持 `undecided / stopped`，连续物理/神经分化归回基础学习线 `Q14-Mechanism`。之所以宁可诚实留白也不强写封闭正向定理来「关账」，是因为形式化极易滑回把前提藏进基函数、曲率或 `QOld` 盲区的「二阶过家家」；未来若在纯数学上重启 `Q14-Mechanism`，须满足的五股引力诊断与三条正面判据统一见 [`HOW-WE-INQUIRE.zh.md#second-order-playhouse`](HOW-WE-INQUIRE.zh.md#second-order-playhouse)。
 
 ---
 
