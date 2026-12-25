@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `334`
-- Axiom tiers: `225` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `90` `spine`, `224` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `338`
+- Axiom tiers: `228` strict `#[]`, `0` legacy `.injEq` exempt, `89` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `90` `spine`, `228` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `91` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -207,6 +207,9 @@ that the header does not name one yet.
 | [`Dao.Core.WenSemantics.RehearsalAndMing`](Dao/Core/WenSemantics/RehearsalAndMing.lean) | Bounded Rehearsal Sections & Ming Condensation | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.SituationOperator`](Dao/Core/WenSemantics/SituationOperator.lean) | Situation-Operator Unified Bridge | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingConvSound`](Dao/Core/WenSemantics/XingConvSound.lean) | When the conversion checker says yes, are the two terms really equal? | `uConvFuelSound` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.WenSemantics.XingDesc`](Dao/Core/WenSemantics/XingDesc.lean) | Descriptive Inductive Families and Curried Term Calculus | `indDescAlwaysStrictlyPositive`, `indDescAlwaysParamUniform`, `nonUniformCtorUnrepresentable`, `negArrowCtorUnrepresentable` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.WenSemantics.XingDescCheck`](Dao/Core/WenSemantics/XingDescCheck.lean) | Semantic Universe Level Deciders and Sound Bidirectional Type Checker | `levelEqDecSound`, `levelLeqDecSound`, `levelListEqDecSound`, `dWhnfFuelSound`, `dConvFuelSound`, `dSortOfFuelSound`, `dInferFuelSound`, `dCheckFuelSound`, `dCheckFuelSoundClosed`, `dCheckFuelSoundEmpty` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.WenSemantics.XingDescTyping`](Dao/Core/WenSemantics/XingDescTyping.lean) | Declarative Typing, Typed Conversion with Function Eta, and Domain-Erased Confluence | `erConvChurchRosser`, `deqTm_to_erConv`, `dInfer_to_dHasType`, `dCheck_to_dHasType`, `dWeakening`, `dSubstPreservesTyping`, `dSubstPreservesTypingDefn`, `dInstUnivPreservesTyping`, `dCtxWf`, `dHasTypeValidType`, `dWallTaintMonotonic`, `dXingSubjectReduction`, `eqSymmTyped`, `eqTransTyped`, `eqSubstTyped`, `existsElimTyped`, `hiddenConstNotDefEqBody`, `fixInLiWallRefused`, `declOrderNeededDesc` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingEnvBoundary`](Dao/Core/WenSemantics/XingEnvBoundary.lean) | Why admission needs more than strict positivity | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingInferSound`](Dao/Core/WenSemantics/XingInferSound.lean) | When the type checker gives a term a type, does the term have it? | `uInferFuelSound` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingUnifiedMeta`](Dao/Core/WenSemantics/XingUnifiedMeta.lean) | Zero-Axiom Unified `Xing` Dependent + Inductive + Local-`let` Metatheory | — | 0-ax strict `#[]` | — | extension | — |
@@ -285,6 +288,12 @@ that the header does not name one yet.
 | [`Dao.Analysis.Geometry.ReturnDimension`](Dao/Analysis/Geometry/ReturnDimension.lean) | When a return experiment selects three directions | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.SignalDimension`](Dao/Analysis/Geometry/SignalDimension.lean) | How many events can be distinguished by sending and receiving? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.WillemsDissipative`](Dao/Analysis/Geometry/WillemsDissipative.lean) | Willems Dissipative Open Systems, Cyclic Networks & Small-Gain | — | Mathlib 3-ax | — | extension | — |
+
+### R1 Analysis · Logic
+
+| Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
+|---|---|---|---|---|---|---|
+| [`Dao.Analysis.Logic.AczelUniverse`](Dao/Analysis/Logic/AczelUniverse.lean) | Quotiented Aczel Set Universe and Generic Indexed Inductive Families | `zMemExt`, `zPi_mem_zU`, `zBeta`, `zEta`, `zPropInd_lfp`, `zPropSubsingleton_largeElim_iota`, `zTypeInd_mem_zU`, `zTypeIndRec_iota` | Mathlib 3-ax | — | extension | — |
 
 ### R1 Analysis · Probability
 

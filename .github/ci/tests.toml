@@ -155,6 +155,7 @@ kind = "unittest"
 files = [
   "wen/tests/test_audit_citations.py",
   "wen/tests/test_audit_native_def_graph.py",
+  "wen/tests/test_kernel0_inductive_coverage.py",
   "wen/tests/test_named_links.py",
   "wen/tests/test_order_bridge.py",
   "wen/tests/test_reading_bridge.py",

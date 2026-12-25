@@ -67,11 +67,12 @@ import Dao.Analysis.Decision.ProbeControl
 import Dao.Analysis.Decision.ReadBudget
 import Dao.Analysis.Decision.SignalStructureVariational
 import Dao.Analysis.Decision.UnifiedCommunicationCost
+import Dao.Analysis.Logic.AczelUniverse
 
 /-!
 # Domain-Free Mathlib Substrate Barrel (`Dao.Analysis`, Rank 1)
 
-Re-exports all `Dao.Analysis` modules across 5 sub-namespaces: `Geometry`, `Probability`,
-`Dynamics`, `Quotients`, and `Decision`. Standard axioms `[propext, Classical.choice, Quot.sound]`
+Re-exports all `Dao.Analysis` modules across 6 sub-namespaces: `Geometry`, `Probability`,
+`Dynamics`, `Quotients`, `Decision`, and `Logic`. Standard axioms `[propext, Classical.choice, Quot.sound]`
 only (`0 sorryAx`), except `Quotients.QuantitativeLift` Lift-1 declarations pinned to `#[]`.
 -/

@@ -143,7 +143,7 @@
       "consumers": [
         "wen/spec/compression_tree_v1.json:816",
         "wen/spec/native_def_graph_audit.json:783",
-        "wen/spec/native_def_graph_audit.json:913"
+        "wen/spec/native_def_graph_audit.json:915"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment.lean",
@@ -183,7 +183,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:803",
-        "wen/spec/native_def_graph_audit.json:852"
+        "wen/spec/native_def_graph_audit.json:856"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Quantitative/MarketRegimeDynamics.lean",
@@ -197,7 +197,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:804",
-        "wen/spec/native_def_graph_audit.json:834"
+        "wen/spec/native_def_graph_audit.json:836"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Quarantined/PairErasure.lean",
@@ -223,7 +223,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:943",
+        "wen/spec/native_def_graph_audit.json:945",
         "wen/spec/verified_gov_exec_wasm_manifest.json:4"
       ],
       "kind": "module",
@@ -498,7 +498,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:948"
+        "wen/spec/native_def_graph_audit.json:950"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/ConcurrentHandoffBounds.lean",
@@ -512,7 +512,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:805",
-        "wen/spec/native_def_graph_audit.json:835"
+        "wen/spec/native_def_graph_audit.json:837"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/ConstrainedAuthority.lean",
@@ -526,7 +526,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:806",
-        "wen/spec/native_def_graph_audit.json:836"
+        "wen/spec/native_def_graph_audit.json:838"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/DiversityPaceResilience.lean",
@@ -539,7 +539,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:953"
+        "wen/spec/native_def_graph_audit.json:955"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/HandoffReports.lean",
@@ -553,7 +553,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:807",
-        "wen/spec/native_def_graph_audit.json:837"
+        "wen/spec/native_def_graph_audit.json:839"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/KeepingOptions.lean",
@@ -567,7 +567,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:808",
-        "wen/spec/native_def_graph_audit.json:838"
+        "wen/spec/native_def_graph_audit.json:840"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/LocalPairing.lean",
@@ -581,7 +581,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:809",
-        "wen/spec/native_def_graph_audit.json:839"
+        "wen/spec/native_def_graph_audit.json:841"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/PairReadout.lean",
@@ -595,7 +595,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:810",
-        "wen/spec/native_def_graph_audit.json:840"
+        "wen/spec/native_def_graph_audit.json:842"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/RaceExitComparison.lean",
@@ -608,7 +608,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:923"
+        "wen/spec/native_def_graph_audit.json:925"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/SuccessorReading.lean",
@@ -622,7 +622,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:811",
-        "wen/spec/native_def_graph_audit.json:841"
+        "wen/spec/native_def_graph_audit.json:843"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/SwitchCapacity.lean",
@@ -642,7 +642,7 @@
         "wen/crates/daoli-kernel-v2/src/lean_export.rs:31",
         "wen/spec/compression_tree_v1.json:814",
         "wen/spec/native_def_graph_audit.json:784",
-        "wen/spec/native_def_graph_audit.json:918",
+        "wen/spec/native_def_graph_audit.json:920",
         "wen/web/wen4_workbench.mjs:113"
       ],
       "kind": "module",
@@ -657,7 +657,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:812",
-        "wen/spec/native_def_graph_audit.json:853"
+        "wen/spec/native_def_graph_audit.json:857"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Decision/DelayedQuestion.lean",
@@ -671,7 +671,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:813",
-        "wen/spec/native_def_graph_audit.json:854"
+        "wen/spec/native_def_graph_audit.json:858"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Decision/ReadBudget.lean",
@@ -723,7 +723,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:958"
+        "wen/spec/native_def_graph_audit.json:960"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Decision/SignalStructureVariational.lean",
@@ -737,7 +737,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:814",
-        "wen/spec/native_def_graph_audit.json:855"
+        "wen/spec/native_def_graph_audit.json:859"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Decision/TimelyReply.lean",
@@ -866,7 +866,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:815",
-        "wen/spec/native_def_graph_audit.json:856"
+        "wen/spec/native_def_graph_audit.json:860"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/EligibilitySNR.lean",
@@ -880,7 +880,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:816",
-        "wen/spec/native_def_graph_audit.json:857"
+        "wen/spec/native_def_graph_audit.json:861"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/FeedbackWeight.lean",
@@ -894,7 +894,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:817",
-        "wen/spec/native_def_graph_audit.json:858"
+        "wen/spec/native_def_graph_audit.json:862"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/FieldNoether.lean",
@@ -921,7 +921,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:818",
-        "wen/spec/native_def_graph_audit.json:859"
+        "wen/spec/native_def_graph_audit.json:863"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/NoetherConservation.lean",
@@ -935,7 +935,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:819",
-        "wen/spec/native_def_graph_audit.json:860"
+        "wen/spec/native_def_graph_audit.json:864"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/PhaseResponse.lean",
@@ -949,7 +949,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:820",
-        "wen/spec/native_def_graph_audit.json:861"
+        "wen/spec/native_def_graph_audit.json:865"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/RecentInput.lean",
@@ -963,7 +963,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:821",
-        "wen/spec/native_def_graph_audit.json:862"
+        "wen/spec/native_def_graph_audit.json:866"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/ReciprocalResponse.lean",
@@ -977,7 +977,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:822",
-        "wen/spec/native_def_graph_audit.json:863"
+        "wen/spec/native_def_graph_audit.json:867"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/SymmetryFlowBridge.lean",
@@ -1146,7 +1146,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:823",
-        "wen/spec/native_def_graph_audit.json:864"
+        "wen/spec/native_def_graph_audit.json:868"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Geometry/RenouNetwork.lean",
@@ -1160,12 +1160,26 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:824",
-        "wen/spec/native_def_graph_audit.json:865"
+        "wen/spec/native_def_graph_audit.json:869"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Geometry/SignalDimension.lean",
       "lean_line": 1,
       "lean_name": "Dao.Analysis.Geometry.SignalDimension",
+      "resolution": "module"
+    },
+    {
+      "anchor": "Dao.Analysis.Logic.AczelUniverse",
+      "axiom_status": "sweep_covered_static",
+      "axioms_registered": true,
+      "consumers": [
+        "wen/spec/native_def_graph_audit.json:825",
+        "wen/spec/native_def_graph_audit.json:844"
+      ],
+      "kind": "module",
+      "lean_file": "formal/Dao/Analysis/Logic/AczelUniverse.lean",
+      "lean_line": 1,
+      "lean_name": "Dao.Analysis.Logic.AczelUniverse",
       "resolution": "module"
     },
     {
@@ -1525,7 +1539,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:928"
+        "wen/spec/native_def_graph_audit.json:930"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Quotients/MorphismTower.lean",
@@ -1538,7 +1552,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:933"
+        "wen/spec/native_def_graph_audit.json:935"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Quotients/ProbAdaptiveSync.lean",
@@ -1607,7 +1621,7 @@
         "wen/crates/daoli-kernel-v2/src/lean_export.rs:100",
         "wen/spec/compression_tree_v1.json:761",
         "wen/spec/native_def_graph_audit.json:785",
-        "wen/spec/native_def_graph_audit.json:938",
+        "wen/spec/native_def_graph_audit.json:940",
         "wen/spec/wen4_canon_05.json:715"
       ],
       "kind": "module",
@@ -1621,8 +1635,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:825",
-        "wen/spec/native_def_graph_audit.json:842"
+        "wen/spec/native_def_graph_audit.json:826",
+        "wen/spec/native_def_graph_audit.json:845"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Core/Communication/LocalDependence.lean",
@@ -1650,8 +1664,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:826",
-        "wen/spec/native_def_graph_audit.json:843"
+        "wen/spec/native_def_graph_audit.json:827",
+        "wen/spec/native_def_graph_audit.json:846"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Core/Communication/ProjectionAudit.lean",
@@ -3495,8 +3509,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:827",
-        "wen/spec/native_def_graph_audit.json:844",
+        "wen/spec/native_def_graph_audit.json:828",
+        "wen/spec/native_def_graph_audit.json:847",
         "wen/spec/wen_core_dao_map_v1.json:25"
       ],
       "kind": "module",
@@ -3644,7 +3658,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Boundaries.lean",
-      "lean_line": 137,
+      "lean_line": 132,
       "lean_name": "Dao.Core.Kernel.Boundaries.ParamIndep",
       "resolution": "exact"
     },
@@ -3659,7 +3673,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Boundaries.lean",
-      "lean_line": 214,
+      "lean_line": 208,
       "lean_name": "Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal",
       "resolution": "exact"
     },
@@ -3681,7 +3695,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Boundaries.lean",
-      "lean_line": 164,
+      "lean_line": 158,
       "lean_name": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
       "resolution": "exact"
     },
@@ -3696,7 +3710,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Boundaries.lean",
-      "lean_line": 141,
+      "lean_line": 136,
       "lean_name": "Dao.Core.Kernel.Boundaries.paramIndepIffClosed",
       "resolution": "exact"
     },
@@ -3711,7 +3725,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Boundaries.lean",
-      "lean_line": 58,
+      "lean_line": 54,
       "lean_name": "Dao.Core.Kernel.Boundaries.prefixFactoredClosed",
       "resolution": "exact"
     },
@@ -3726,7 +3740,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Boundaries.lean",
-      "lean_line": 78,
+      "lean_line": 73,
       "lean_name": "Dao.Core.Kernel.Boundaries.prefixMonitorRefutesClosedCert",
       "resolution": "exact"
     },
@@ -3749,7 +3763,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Boundaries.lean",
-      "lean_line": 68,
+      "lean_line": 63,
       "lean_name": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
       "resolution": "exact"
     },
@@ -3790,7 +3804,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 41,
+      "lean_line": 35,
       "lean_name": "Dao.Core.Kernel.Fixpoint.Gfp",
       "resolution": "exact"
     },
@@ -3804,7 +3818,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 33,
+      "lean_line": 27,
       "lean_name": "Dao.Core.Kernel.Fixpoint.MonotoneOp",
       "resolution": "exact"
     },
@@ -3817,7 +3831,7 @@
       ],
       "kind": "structure",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 272,
+      "lean_line": 266,
       "lean_name": "Dao.Core.Kernel.Fixpoint.ViabilityCert",
       "resolution": "exact"
     },
@@ -3830,7 +3844,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 289,
+      "lean_line": 283,
       "lean_name": "Dao.Core.Kernel.Fixpoint.ViabilityCert.kernel",
       "resolution": "exact"
     },
@@ -3845,7 +3859,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 267,
+      "lean_line": 261,
       "lean_name": "Dao.Core.Kernel.Fixpoint.ViabilityKernel",
       "resolution": "exact"
     },
@@ -3858,7 +3872,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 321,
+      "lean_line": 315,
       "lean_name": "Dao.Core.Kernel.Fixpoint.ViabilityKernel.mono",
       "resolution": "exact"
     },
@@ -3873,7 +3887,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 63,
+      "lean_line": 57,
       "lean_name": "Dao.Core.Kernel.Fixpoint.gfpFixed",
       "resolution": "exact"
     },
@@ -3886,7 +3900,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 45,
+      "lean_line": 39,
       "lean_name": "Dao.Core.Kernel.Fixpoint.gfpGreatest",
       "resolution": "exact"
     },
@@ -3899,7 +3913,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 50,
+      "lean_line": 44,
       "lean_name": "Dao.Core.Kernel.Fixpoint.gfpPostfixed",
       "resolution": "exact"
     },
@@ -3912,7 +3926,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 55,
+      "lean_line": 49,
       "lean_name": "Dao.Core.Kernel.Fixpoint.gfpPrefixed",
       "resolution": "exact"
     },
@@ -3925,7 +3939,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 183,
+      "lean_line": 177,
       "lean_name": "Dao.Core.Kernel.Fixpoint.gfpStepViabilityIffCert",
       "resolution": "exact"
     },
@@ -3939,7 +3953,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 294,
+      "lean_line": 288,
       "lean_name": "Dao.Core.Kernel.Fixpoint.kernelCert",
       "resolution": "exact"
     },
@@ -3954,7 +3968,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 282,
+      "lean_line": 276,
       "lean_name": "Dao.Core.Kernel.Fixpoint.kernelIffCert",
       "resolution": "exact"
     },
@@ -3969,7 +3983,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 277,
+      "lean_line": 271,
       "lean_name": "Dao.Core.Kernel.Fixpoint.kernelIffGfp",
       "resolution": "exact"
     },
@@ -3982,7 +3996,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 100,
+      "lean_line": 94,
       "lean_name": "Dao.Core.Kernel.Fixpoint.lfpLeast",
       "resolution": "exact"
     },
@@ -3995,7 +4009,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 110,
+      "lean_line": 104,
       "lean_name": "Dao.Core.Kernel.Fixpoint.lfpPostfixed",
       "resolution": "exact"
     },
@@ -4008,7 +4022,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Fixpoint.lean",
-      "lean_line": 105,
+      "lean_line": 99,
       "lean_name": "Dao.Core.Kernel.Fixpoint.lfpPrefixed",
       "resolution": "exact"
     },
@@ -4024,7 +4038,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 53,
+      "lean_line": 54,
       "lean_name": "Dao.Core.Kernel.JointKernel.JointKernel",
       "resolution": "exact"
     },
@@ -4038,7 +4052,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 58,
+      "lean_line": 59,
       "lean_name": "Dao.Core.Kernel.JointKernel.KnowsAlways",
       "resolution": "exact"
     },
@@ -4051,7 +4065,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 72,
+      "lean_line": 73,
       "lean_name": "Dao.Core.Kernel.JointKernel.ReachLift",
       "resolution": "exact"
     },
@@ -4064,7 +4078,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 77,
+      "lean_line": 78,
       "lean_name": "Dao.Core.Kernel.JointKernel.RecallLift",
       "resolution": "exact"
     },
@@ -4077,7 +4091,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 297,
+      "lean_line": 302,
       "lean_name": "Dao.Core.Kernel.JointKernel.canStepClosedOfFiberLift",
       "resolution": "exact"
     },
@@ -4090,7 +4104,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 312,
+      "lean_line": 317,
       "lean_name": "Dao.Core.Kernel.JointKernel.canStepObserved",
       "resolution": "exact"
     },
@@ -4104,7 +4118,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 318,
+      "lean_line": 323,
       "lean_name": "Dao.Core.Kernel.JointKernel.canStepObservedIff",
       "resolution": "exact"
     },
@@ -4117,7 +4131,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 601,
+      "lean_line": 572,
       "lean_name": "Dao.Core.Kernel.JointKernel.closureStepIffReach",
       "resolution": "exact"
     },
@@ -4130,7 +4144,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 278,
+      "lean_line": 282,
       "lean_name": "Dao.Core.Kernel.JointKernel.fiberLiftTrace",
       "resolution": "exact"
     },
@@ -4145,7 +4159,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 178,
+      "lean_line": 179,
       "lean_name": "Dao.Core.Kernel.JointKernel.fourLevels",
       "resolution": "exact"
     },
@@ -4158,7 +4172,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 428,
+      "lean_line": 433,
       "lean_name": "Dao.Core.Kernel.JointKernel.fourSeparates",
       "resolution": "exact"
     },
@@ -4171,7 +4185,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 94,
+      "lean_line": 95,
       "lean_name": "Dao.Core.Kernel.JointKernel.jointKernelCert",
       "resolution": "exact"
     },
@@ -4184,7 +4198,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 143,
+      "lean_line": 144,
       "lean_name": "Dao.Core.Kernel.JointKernel.jointKernelCongr",
       "resolution": "exact"
     },
@@ -4197,7 +4211,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 135,
+      "lean_line": 136,
       "lean_name": "Dao.Core.Kernel.JointKernel.jointKernelExactIff",
       "resolution": "exact"
     },
@@ -4210,7 +4224,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 114,
+      "lean_line": 115,
       "lean_name": "Dao.Core.Kernel.JointKernel.jointKernelIffBestSound",
       "resolution": "exact"
     },
@@ -4225,7 +4239,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 225,
+      "lean_line": 229,
       "lean_name": "Dao.Core.Kernel.JointKernel.jointKernelIffObservedKernel",
       "resolution": "exact"
     },
@@ -4239,7 +4253,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 103,
+      "lean_line": 104,
       "lean_name": "Dao.Core.Kernel.JointKernel.jointKernelLargest",
       "resolution": "exact"
     },
@@ -4252,7 +4266,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 129,
+      "lean_line": 130,
       "lean_name": "Dao.Core.Kernel.JointKernel.jointKernelSubKernel",
       "resolution": "exact"
     },
@@ -4266,7 +4280,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 338,
+      "lean_line": 343,
       "lean_name": "Dao.Core.Kernel.JointKernel.jointLiveIffObservedLive",
       "resolution": "exact"
     },
@@ -4279,7 +4293,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 327,
+      "lean_line": 332,
       "lean_name": "Dao.Core.Kernel.JointKernel.jointLiveToObservedLive",
       "resolution": "exact"
     },
@@ -4292,7 +4306,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 210,
+      "lean_line": 211,
       "lean_name": "Dao.Core.Kernel.JointKernel.jumpReachOfObsTrace",
       "resolution": "exact"
     },
@@ -4305,7 +4319,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 242,
+      "lean_line": 246,
       "lean_name": "Dao.Core.Kernel.JointKernel.kernelClosedOfReachLift",
       "resolution": "exact"
     },
@@ -4318,7 +4332,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 156,
+      "lean_line": 157,
       "lean_name": "Dao.Core.Kernel.JointKernel.knowsAlwaysCert",
       "resolution": "exact"
     },
@@ -4331,7 +4345,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 169,
+      "lean_line": 170,
       "lean_name": "Dao.Core.Kernel.JointKernel.knowsAlwaysIffBestSound",
       "resolution": "exact"
     },
@@ -4346,7 +4360,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 262,
+      "lean_line": 266,
       "lean_name": "Dao.Core.Kernel.JointKernel.knowsAlwaysIsJointIff",
       "resolution": "exact"
     },
@@ -4359,7 +4373,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 163,
+      "lean_line": 164,
       "lean_name": "Dao.Core.Kernel.JointKernel.knowsAlwaysLargest",
       "resolution": "exact"
     },
@@ -4373,7 +4387,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 612,
+      "lean_line": 583,
       "lean_name": "Dao.Core.Kernel.JointKernel.localExactKernelIff",
       "resolution": "exact"
     },
@@ -4386,7 +4400,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 196,
+      "lean_line": 197,
       "lean_name": "Dao.Core.Kernel.JointKernel.obsReachOfJumpTrace",
       "resolution": "exact"
     },
@@ -4399,7 +4413,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 375,
+      "lean_line": 380,
       "lean_name": "Dao.Core.Kernel.JointKernel.observedLiveNotJointLive",
       "resolution": "exact"
     },
@@ -4414,7 +4428,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 251,
+      "lean_line": 255,
       "lean_name": "Dao.Core.Kernel.JointKernel.reachLiftIffReadableKernelsClosed",
       "resolution": "exact"
     },
@@ -4427,7 +4441,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 290,
+      "lean_line": 295,
       "lean_name": "Dao.Core.Kernel.JointKernel.reachLiftOfFiberLift",
       "resolution": "exact"
     },
@@ -4440,7 +4454,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 355,
+      "lean_line": 360,
       "lean_name": "Dao.Core.Kernel.JointKernel.readableLiveKernelsIff",
       "resolution": "exact"
     },
@@ -4453,7 +4467,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/JointKernel.lean",
-      "lean_line": 532,
+      "lean_line": 521,
       "lean_name": "Dao.Core.Kernel.JointKernel.sixSeparates",
       "resolution": "exact"
     },
@@ -4486,7 +4500,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 34,
+      "lean_line": 33,
       "lean_name": "Dao.Core.Kernel.Observation.Box",
       "resolution": "exact"
     },
@@ -4503,7 +4517,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 38,
+      "lean_line": 37,
       "lean_name": "Dao.Core.Kernel.Observation.Closed",
       "resolution": "exact"
     },
@@ -4517,7 +4531,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 407,
+      "lean_line": 420,
       "lean_name": "Dao.Core.Kernel.Observation.Exceeds",
       "resolution": "exact"
     },
@@ -4531,7 +4545,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 105,
+      "lean_line": 104,
       "lean_name": "Dao.Core.Kernel.Observation.FiberSplit",
       "resolution": "exact"
     },
@@ -4551,7 +4565,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 260,
+      "lean_line": 258,
       "lean_name": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
       "resolution": "exact"
     },
@@ -4564,7 +4578,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 42,
+      "lean_line": 41,
       "lean_name": "Dao.Core.Kernel.Observation.boxMono",
       "resolution": "exact"
     },
@@ -4579,7 +4593,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 119,
+      "lean_line": 118,
       "lean_name": "Dao.Core.Kernel.Observation.closedIffNotFiberSplit",
       "resolution": "exact"
     },
@@ -4594,7 +4608,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 342,
+      "lean_line": 339,
       "lean_name": "Dao.Core.Kernel.Observation.exactSummaryIffFibers",
       "resolution": "exact"
     },
@@ -4607,7 +4621,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 326,
+      "lean_line": 323,
       "lean_name": "Dao.Core.Kernel.Observation.fiberDecodeExactIff",
       "resolution": "exact"
     },
@@ -4622,7 +4636,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 456,
+      "lean_line": 471,
       "lean_name": "Dao.Core.Kernel.Observation.leastOfRoom",
       "resolution": "exact"
     },
@@ -4637,7 +4651,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 527,
+      "lean_line": 542,
       "lean_name": "Dao.Core.Kernel.Observation.optimaLackIffBounded",
       "resolution": "exact"
     },
@@ -4652,7 +4666,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 333,
+      "lean_line": 330,
       "lean_name": "Dao.Core.Kernel.Observation.readsOffIffFibers",
       "resolution": "exact"
     },
@@ -4668,7 +4682,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 387,
+      "lean_line": 384,
       "lean_name": "Dao.Core.Kernel.Observation.realizedQuotientExistsIff",
       "resolution": "exact"
     },
@@ -4686,7 +4700,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Observation.lean",
-      "lean_line": 289,
+      "lean_line": 286,
       "lean_name": "Dao.Core.Kernel.Observation.wideningRefinesSeparates",
       "resolution": "exact"
     },
@@ -4989,6 +5003,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
+        "wen/spec/native_def_graph_audit.json:829",
+        "wen/spec/native_def_graph_audit.json:848",
         "wen/web/worker.mjs:1671"
       ],
       "kind": "module",
@@ -5006,7 +5022,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 438,
+      "lean_line": 384,
       "lean_name": "Dao.Core.Kernel.Unfolding.Invariant.reach",
       "resolution": "exact"
     },
@@ -5019,7 +5035,7 @@
       ],
       "kind": "structure",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 28,
+      "lean_line": 27,
       "lean_name": "Dao.Core.Kernel.Unfolding.Process",
       "resolution": "exact"
     },
@@ -5036,7 +5052,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 396,
+      "lean_line": 342,
       "lean_name": "Dao.Core.Kernel.Unfolding.Reach",
       "resolution": "exact"
     },
@@ -5049,7 +5065,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 414,
+      "lean_line": 360,
       "lean_name": "Dao.Core.Kernel.Unfolding.Reach.lift",
       "resolution": "exact"
     },
@@ -5063,7 +5079,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 409,
+      "lean_line": 355,
       "lean_name": "Dao.Core.Kernel.Unfolding.Reach.map",
       "resolution": "exact"
     },
@@ -5076,7 +5092,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 402,
+      "lean_line": 348,
       "lean_name": "Dao.Core.Kernel.Unfolding.Reach.ofStep",
       "resolution": "exact"
     },
@@ -5089,7 +5105,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 405,
+      "lean_line": 351,
       "lean_name": "Dao.Core.Kernel.Unfolding.Reach.trans",
       "resolution": "exact"
     },
@@ -5103,7 +5119,7 @@
       ],
       "kind": "inductive",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 37,
+      "lean_line": 36,
       "lean_name": "Dao.Core.Kernel.Unfolding.Trace",
       "resolution": "exact"
     },
@@ -5118,7 +5134,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 262,
+      "lean_line": 225,
       "lean_name": "Dao.Core.Kernel.Unfolding.localExactIffTraceExact",
       "resolution": "exact"
     },
@@ -5133,7 +5149,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 246,
+      "lean_line": 213,
       "lean_name": "Dao.Core.Kernel.Unfolding.projectionExactIff",
       "resolution": "exact"
     },
@@ -5146,7 +5162,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 57,
+      "lean_line": 51,
       "lean_name": "Dao.Core.Kernel.Unfolding.traceConsIff",
       "resolution": "exact"
     },
@@ -5159,7 +5175,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 222,
+      "lean_line": 190,
       "lean_name": "Dao.Core.Kernel.Unfolding.traceLift",
       "resolution": "exact"
     },
@@ -5172,7 +5188,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 214,
+      "lean_line": 182,
       "lean_name": "Dao.Core.Kernel.Unfolding.traceMap",
       "resolution": "exact"
     },
@@ -5185,7 +5201,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 48,
+      "lean_line": 47,
       "lean_name": "Dao.Core.Kernel.Unfolding.traceNilIff",
       "resolution": "exact"
     },
@@ -5198,7 +5214,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unfolding.lean",
-      "lean_line": 66,
+      "lean_line": 56,
       "lean_name": "Dao.Core.Kernel.Unfolding.traceSingletonIff",
       "resolution": "exact"
     },
@@ -5211,7 +5227,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unit.lean",
-      "lean_line": 81,
+      "lean_line": 82,
       "lean_name": "Dao.Core.Kernel.Unit.Triple.bodyCert",
       "resolution": "exact"
     },
@@ -5240,7 +5256,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Unit.lean",
-      "lean_line": 87,
+      "lean_line": 88,
       "lean_name": "Dao.Core.Kernel.Unit.Triple.bodyLargest",
       "resolution": "exact"
     },
@@ -5253,7 +5269,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Core/Kernel/Unit.lean",
-      "lean_line": 46,
+      "lean_line": 47,
       "lean_name": "Dao.Core.Kernel.Unit.Triple.liveGuard",
       "resolution": "exact"
     },
@@ -5266,7 +5282,7 @@
       ],
       "kind": "field",
       "lean_file": "formal/Dao/Core/Kernel/Unit.lean",
-      "lean_line": 61,
+      "lean_line": 62,
       "lean_name": "Dao.Core.Kernel.Unit.ZiCore.alive",
       "resolution": "exact"
     },
@@ -5275,8 +5291,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:828",
-        "wen/spec/native_def_graph_audit.json:849"
+        "wen/spec/native_def_graph_audit.json:830",
+        "wen/spec/native_def_graph_audit.json:853"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Core/Meta.lean",
@@ -5584,7 +5600,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Core/Kernel/Boundaries.lean",
-      "lean_line": 164,
+      "lean_line": 158,
       "lean_name": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
       "resolution": "module_elided"
     },
@@ -5621,8 +5637,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:829",
-        "wen/spec/native_def_graph_audit.json:845"
+        "wen/spec/native_def_graph_audit.json:831",
+        "wen/spec/native_def_graph_audit.json:849"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Core/Structure/Carrier.lean",
@@ -6938,8 +6954,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:830",
-        "wen/spec/native_def_graph_audit.json:846"
+        "wen/spec/native_def_graph_audit.json:832",
+        "wen/spec/native_def_graph_audit.json:850"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean",
@@ -7327,8 +7343,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:831",
-        "wen/spec/native_def_graph_audit.json:866"
+        "wen/spec/native_def_graph_audit.json:833",
+        "wen/spec/native_def_graph_audit.json:870"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Learning/Neural/SymmetrySplitting.lean",

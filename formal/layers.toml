@@ -78,6 +78,8 @@ standalone_analysis_modules = [
   "Dao.Analysis.Geometry.RenouNetwork",
   "Dao.Analysis.Geometry.ReturnDimension",
   "Dao.Analysis.Geometry.SignalDimension",
+  # Logic: quotiented Aczel set universe for semantic consistency models
+  "Dao.Analysis.Logic.AczelUniverse",
 ]
 optional_targets = []
 # Require every 'spine' module (including barrels and Dao.Core.Kernel.*) to appear as an
@@ -199,6 +201,7 @@ require_explicit_spine = true
 "Dao.Analysis.Decision.Blackwell" = "spine"
 "Dao.Analysis.Decision.BeliefSynthesis" = "spine"
 "Dao.Analysis.Decision.SequentialDetection" = "spine"
+"Dao.Analysis.Logic" = "extension"
 "Dao.Analysis" = "extension"
 # Pre-existing spine status preserved verbatim below for Learning.Discrete, Alignment.Quantitative,
 # and Alignment.Bridges (directory prefixes default to 'extension' so new modules opt in explicitly).
