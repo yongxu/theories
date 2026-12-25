@@ -10,7 +10,7 @@
 //! Layer 1 ([`parse_signature`]) uses the empty notation table. Layer 2
 //! ([`parse_raw_signature`]) adds the S1+S2 productions of
 //! `CLASSICAL-NOTATION.md` §5.1–§5.2 and §7 (`句一`–`句九`, `序二`), verified in
-//! lockstep by [`super::readings::raw_readings`] under rule A1.
+//! lockstep by [`crate::readings::raw_readings`] under rule A1.
 
 use alloc::boxed::Box;
 use alloc::collections::BTreeSet;
@@ -19,10 +19,10 @@ use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
 
-use super::lexer::{ck_text, lex, numeral, Ck, Lexicon, Tok, Token};
-use super::notation::{Note, NoteClass, Notation};
-use super::ClassicalError;
-use crate::ast::{Arm, Binder, CtorAst, DeclAst, LevelAst, Term};
+use crate::lexer::{ck_text, lex, numeral, Ck, Lexicon, Tok, Token};
+use crate::notation::{Note, NoteClass, Notation};
+use crate::ClassicalError;
+use daoli_wen_skin::{Arm, Binder, CtorAst, DeclAst, LevelAst, Term};
 
 /// Bound on nested clauses, terms and levels in classical text.
 pub const MAX_CLASSICAL_NESTING: u32 = 128;
@@ -57,7 +57,7 @@ pub struct ClassicalItem {
     pub rec_name: Option<String>,
 }
 
-pub use super::complete::{RawBinder, RawItem, RawTerm};
+pub use crate::complete::{RawBinder, RawItem, RawTerm};
 
 pub(super) fn is_unary_arrow(t: &RawTerm) -> bool {
     matches!(t, RawTerm::Arrow { doms, .. } if doms.len() == 1)
@@ -1321,10 +1321,10 @@ impl<'a> P<'a> {
 }
 
 /// Read one item's pre-completion signature from Layer-2 classical text.
-/// Fail closed under rule A1 via [`super::readings::raw_readings`].
+/// Fail closed under rule A1 via [`crate::readings::raw_readings`].
 pub fn parse_raw_signature(src: &str, lexicon: &Lexicon) -> Result<RawItem, ClassicalError> {
     let item = parse_raw_signature_deterministic(src, lexicon)?;
-    let r = super::readings::raw_readings(src, lexicon)?;
+    let r = crate::readings::raw_readings(src, lexicon)?;
     match (r.derivations, r.trees.first()) {
         (1, Some(t)) if *t == item => Ok(item),
         (0, _) | (1, _) => Err(ClassicalError {

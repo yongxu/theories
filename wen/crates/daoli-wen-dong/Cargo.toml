@@ -14,5 +14,6 @@ daoli-wen-li = { path = "../daoli-wen-li" }
 
 [dev-dependencies]
 daoli-wen-skin = { path = "../daoli-wen-skin" }
+daoli-wen-skin-legacy = { path = "../daoli-wen-skin-legacy" }
 daoli-smt = { path = "../daoli-smt" }
 daoli-core = { path = "../daoli-core" }

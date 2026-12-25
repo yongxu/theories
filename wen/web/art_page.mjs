@@ -423,7 +423,7 @@ async function start(){
   try {check=await reader(await (await asset('./wen_art.wasm')).arrayBuffer());}
   catch(e){
     message('status','未载入本地核，仍可起草和存原文。'+e.message,true);
-    $('out').append(el('pre','在 wen 目录下构建本页所用的核\ncargo build -p daoli-wen-skin --release --target wasm32-unknown-unknown --example wen_art'));
+    $('out').append(el('pre','wen_art 已归档至 wen/history/wen-skin-art-archive/（保留点 refs/salvage/wen-skin-art-pre-archive-20261225）。\n如需重新构建，请先检出该保留点，再在 wen 目录下运行：\ncargo build -p daoli-wen-skin --release --target wasm32-unknown-unknown --example wen_art'));
     return;
   }
   if(carryMode){

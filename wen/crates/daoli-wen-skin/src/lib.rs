@@ -20,9 +20,9 @@
 //! * [`unit_to_wenz`] prints an admitted unit back in either skin. Re-parsing and
 //!   re-elaborating the printed text from an empty store gives the same
 //!   [`daoli_wen_ti::FaceId`] and [`daoli_wen_ti::RootId`], bit for bit.
-//! * [`classical`] is a third skin, bracketless classical Chinese, for
-//!   signatures so far (`CLASSICAL.md`): it prints from the same nodes and
-//!   reads into the same surface tree, so the same elaborator lowers it.
+//! * [`classical`] hosts the general formal Classical Chinese authoring layer
+//!   ([`classical::general`], `.gwen`). The frozen bracketless signature skin
+//!   lives in `daoli-wen-skin-legacy`.
 //!
 //! `no_std`, no `unsafe`, no floating point; every recursion is bounded by
 //! [`MAX_DEPTH`] and every reduction by a step budget, so a `wasm32` host cannot

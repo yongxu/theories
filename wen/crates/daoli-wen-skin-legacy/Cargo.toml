@@ -1,0 +1,14 @@
+[package]
+name = "daoli-wen-skin-legacy"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+description = "Frozen compatibility crate for the legacy bracketless classical Chinese signature skin (文言皮)."
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+daoli-wen-ti = { path = "../daoli-wen-ti" }
+daoli-wen-li = { path = "../daoli-wen-li" }
+daoli-wen-skin = { path = "../daoli-wen-skin" }

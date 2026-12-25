@@ -8,7 +8,7 @@
 //! The grammar these gates hold the code to is `CLASSICAL.md`.
 
 use daoli_wen_li::{WenLiLaw, Xing};
-use daoli_wen_skin::classical::{
+use daoli_wen_skin_legacy::{
     count_clause_derivations, is_local_name, lex, local_name, numeral, numeral_value, parse_raw_signature,
     parse_signature, parse_signature_deterministic, raw_readings, readings, signature_to_classical,
     unit_signatures_to_classical, unit_signatures_with, Admission, Ck, ClassicalError, ClassicalSig, Lexicon,
@@ -103,9 +103,9 @@ fn round_trip_with(notation: &Notation) -> Vec<Row> {
                 if notation.is_empty() {
                     parse_signature(&s.text, &lexicon).and_then(|it| it.graft(decl)).map_err(|e| e.to_string())
                 } else {
-                    daoli_wen_skin::classical::parse_raw_signature(&s.text, &lexicon)
+                    daoli_wen_skin_legacy::parse_raw_signature(&s.text, &lexicon)
                         .and_then(|raw| {
-                            daoli_wen_skin::classical::complete_item(&raw, full.store.view(), &full.table, Some(want.face), j)
+                            daoli_wen_skin_legacy::complete_item(&raw, full.store.view(), &full.table, Some(want.face), j)
                                 .map(|(it, _)| it)
                         })
                         .and_then(|it| it.graft(decl))
@@ -693,7 +693,7 @@ fn status_table() -> String {
                 let d = if notation.is_empty() {
                     readings(&s.text, &lexicon).map_or_else(|e| String::from(e.code), |x| x.derivations.to_string())
                 } else {
-                    daoli_wen_skin::classical::raw_readings(&s.text, &lexicon)
+                    daoli_wen_skin_legacy::raw_readings(&s.text, &lexicon)
                         .map_or_else(|e| String::from(e.code), |x| x.derivations.to_string())
                 };
                 (kind_word(s.kind), status, d, s.naming.len().to_string(), chars(&s.text).to_string())
@@ -1128,7 +1128,7 @@ fn plain_possessive_spellings_preserve_fresh_applications() {
     let before = load();
     let mut probed = Vec::new();
     for row in report.runtime.entries().iter().chain(&report.provisional) {
-        if row.class != daoli_wen_skin::classical::NoteClass::Poss || row.word != row.item || row.omits() {
+        if row.class != daoli_wen_skin_legacy::NoteClass::Poss || row.word != row.item || row.omits() {
             continue;
         }
         let (face, i) = l.table.item_by_name(&row.item).unwrap();
@@ -1866,7 +1866,7 @@ fn layer2_non_omitting_forms_round_trip_and_yin3() {
 /// Measures and prints every `CLASSICAL-NOTATION.md §15` metric honestly.
 #[test]
 fn every_signature_reads_back_with_trunk_notation() {
-    use daoli_wen_skin::classical::{complete_item, parse_raw_signature, raw_readings, CompletionKind, READINGS_BUDGET};
+    use daoli_wen_skin_legacy::{complete_item, parse_raw_signature, raw_readings, CompletionKind, READINGS_BUDGET};
     let full = load();
     let asts = corpus_asts();
     let report = Notation::for_table(TRUNK_NOTATION, full.store.view(), &full.table).unwrap();
@@ -2051,7 +2051,7 @@ fn json_escape(s: &str) -> String {
 #[test]
 #[ignore]
 fn dump_pilot_classical_json() {
-    use daoli_wen_skin::classical::{complete_item, parse_raw_signature, raw_readings, READINGS_BUDGET};
+    use daoli_wen_skin_legacy::{complete_item, parse_raw_signature, raw_readings, READINGS_BUDGET};
     let out_path = std::env::var("PILOT_DUMP_OUT").expect("set PILOT_DUMP_OUT=/path/to/dump.json");
     let targets = ["闭蕴破证", "合核极", "验过坏", "余地至低", "达升判", "微子涌现宏子"];
     let full = load();

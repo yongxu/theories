@@ -11,7 +11,7 @@ use alloc::vec::Vec;
 use daoli_wen_li::{Level, Xing};
 use daoli_wen_ti::{FaceId, Import};
 
-use crate::ast::MAX_LEVEL_LIT;
+use crate::ast::{LevelAst, MAX_LEVEL_LIT};
 use crate::{MAX_DEPTH, STEP_BUDGET};
 
 pub(crate) type R<X> = Result<X, String>;
@@ -102,6 +102,45 @@ pub(crate) fn level_literal(n: u32) -> R<Level> {
         return Err(format!("universe literal {n} is above the cap {MAX_LEVEL_LIT}"));
     }
     Ok((0..n).fold(Level::Zero, |acc, _| Level::succ(acc)))
+}
+
+fn level_lit(l: &Level) -> Option<u32> {
+    let mut n = 0u32;
+    let mut cur = l;
+    while let Level::Succ(a) = cur {
+        n = n.checked_add(1)?;
+        cur = a;
+    }
+    matches!(cur, Level::Zero).then_some(n)
+}
+
+/// Convert a kernel [`Level`] back into a syntactic [`LevelAst`] using the
+/// enclosing item's exact universe parameter names.
+pub(crate) fn level_to_ast(l: &Level, univs: &[String]) -> R<LevelAst> {
+    level_to_ast_d(l, univs, 0)
+}
+
+fn level_to_ast_d(l: &Level, univs: &[String], d: u32) -> R<LevelAst> {
+    let d = deeper(d)?;
+    if let Some(n) = level_lit(l) {
+        return Ok(if n == 0 { LevelAst::Zero } else { LevelAst::Lit(n) });
+    }
+    Ok(match l {
+        Level::Zero => LevelAst::Zero,
+        Level::Succ(a) => LevelAst::Succ(alloc::boxed::Box::new(level_to_ast_d(a, univs, d)?)),
+        Level::Max(a, b) => LevelAst::Max(
+            alloc::boxed::Box::new(level_to_ast_d(a, univs, d)?),
+            alloc::boxed::Box::new(level_to_ast_d(b, univs, d)?),
+        ),
+        Level::IMax(a, b) => LevelAst::IMax(
+            alloc::boxed::Box::new(level_to_ast_d(a, univs, d)?),
+            alloc::boxed::Box::new(level_to_ast_d(b, univs, d)?),
+        ),
+        Level::Param(p) => match univs.get(*p as usize) {
+            Some(u) => LevelAst::Param(u.clone()),
+            None => return Err(format!("universe parameter {} out of range", p)),
+        },
+    })
 }
 
 /// Charge one step of the budget behind `steps`.

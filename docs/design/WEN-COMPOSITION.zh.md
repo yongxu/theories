@@ -149,7 +149,7 @@ u ≈ u′，v ≈ v′   ⇒   合(u,v) ≈ 合(u′,v′)
 
 | 原问 | 可查到的机制 | 还需谁提供什么 |
 |---|---|---|
-| 换了词库，原句还只有一读吗？ | [原生文言读者](../../wen/crates/daoli-wen-skin/src/classical/readings.rs#L1)在预算内按受控语法搜索切分与推导，拒绝歧义和超限。[回归例](../../wen/crates/daoli-wen-skin/tests/classical_gates.rs#L785)中，原来「幂大于己」是一个名字，加入「幂大」后还可读作把幂大施于己，最长匹配照样选得出，完整检查却拒绝 | 词典、语法、局部名字都已给定。增词会破坏旧句的唯一读法，需重验受影响的旧句 |
+| 换了词库，原句还只有一读吗？ | [原生文言读者](../../wen/crates/daoli-wen-skin-legacy/src/readings.rs#L1)在预算内按受控语法搜索切分与推导，拒绝歧义和超限。[回归例](../../wen/crates/daoli-wen-skin-legacy/tests/classical_gates.rs#L785)中，原来「幂大于己」是一个名字，加入「幂大」后还可读作把幂大施于己，最长匹配照样选得出，完整检查却拒绝 | 词典、语法、局部名字都已给定。增词会破坏旧句的唯一读法，需重验受影响的旧句 |
 | 换人后，「其」「之」还能指对吗？ | [文4目标层用例](../../wen/crates/daoli-wen4-goal/tests/wen4_goal_corpus.rs#L606)里「绝其粮道」的候选仅赵军时可定，两军同权时报歧义。[形式模型](../../formal/Dao/Core/WenSemantics/FocusCombinators.lean#L124)按给定提示、深度和权重选取 | 谁提出候选、把求和冉有认作同一人、知道公西华在引述？这些前提没有由挑选最高者的证明给出 |
 | 「者、所、以、于、使」可以统一成缩小范围吗？ | [组合子定义](../../formal/Dao/Core/WenSemantics/FocusCombinators.lean#L829)分别用带证明的子类型、关系的像、中介条件、锚点不变和干预表示几种读法 | 「治人者、治於人者」仍须先给不同谓词。加条件只保证不扩大，恒真条件不缩小。干预的效果和隔离也各有前提 |
 | 「而」连接的动作可以换序吗？ | [`situationNarrowComp`](../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L536)在同一状态、同一假设下把准入条件取交。只看准入时交换两项仍同答 | 完整记录里 `mu` 取左项，引用跨度也有优先次序。更不能用同一时刻取交代替击鼓、消耗和下一次行动 |

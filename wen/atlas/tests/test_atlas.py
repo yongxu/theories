@@ -1546,8 +1546,8 @@ class Phase4ArchitectureTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             atlas, formal = self._make_two_dyn_fixture(root)
-            skin_dir = atlas.parent / "crates" / "daoli-wen-skin"
-            lexer_path = skin_dir / "src" / "classical" / "lexer.rs"
+            skin_dir = atlas.parent / "crates" / "daoli-wen-skin-legacy"
+            lexer_path = skin_dir / "src" / "lexer.rs"
             notation_path = skin_dir / "notation" / "trunk.tsv"
             # Confirm daoli-wen-skin source files do not exist in temp dir
             self.assertFalse(lexer_path.exists())
@@ -1636,9 +1636,9 @@ class Phase4ArchitectureTest(unittest.TestCase):
             "浅近说理体 (sanwen)",
             "经说双层体 (jingshuo)",
             "不在浏览器中运行 Lean 或 WASM",
-            "CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates",
-            "wen/crates/daoli-wen-skin/src/classical/lexer.rs",
-            "wen/crates/daoli-wen-skin/notation/trunk.tsv",
+            "CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin-legacy --test classical_gates",
+            "wen/crates/daoli-wen-skin-legacy/src/lexer.rs",
+            "wen/crates/daoli-wen-skin-legacy/notation/trunk.tsv",
         ):
             self.assertIn(marker, html_out)
         for retired in (

@@ -2056,9 +2056,9 @@ CLASSICAL_WEN_PRESETS: list[dict[str, str]] = [
         "id": "snow_crab_l3",
         "label": "雪蟹并发违界 (L3 Claim)",
         "channel": "B",
-        "source_ref": "Channel B L3 claim (CLI: CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates)",
+        "source_ref": "Channel B L3 claim (CLI: CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin-legacy --test classical_gates)",
         "wall": "验",
-        "note": "Channel B L3 陈述预览（〔验〕墙）：展示表面三体排版与词界检查；真实古典皮肤与门禁核验请运行 CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates。",
+        "note": "Channel B L3 陈述预览（〔验〕墙）：展示表面三体排版与词界检查；真实古典皮肤与门禁核验请运行 CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin-legacy --test classical_gates。",
         "wenz": (
             '境「雪蟹并发违界」〔验〕：\n'
             '设：群额将空，两队并发取之，季末无余。\n'
@@ -2075,7 +2075,7 @@ CLASSICAL_WEN_PRESETS: list[dict[str, str]] = [
         "channel": "B",
         "source_ref": "Channel B L3 normative wall (DE-30 separated from 〔理〕)",
         "wall": "愿",
-        "note": "Channel B 规范墙〔愿〕预览（严守 DE-30）：正门槛刹停与期满解禁属规范取舍，不得降格为〔理〕定理；核验请运行 CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates。",
+        "note": "Channel B 规范墙〔愿〕预览（严守 DE-30）：正门槛刹停与期满解禁属规范取舍，不得降格为〔理〕定理；核验请运行 CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin-legacy --test classical_gates。",
         "wenz": (
             '境「宪制刹停」〔愿〕：\n'
             '设：启刹之阈为正，众议难撤，唯期满乃解。\n'
@@ -2189,15 +2189,15 @@ def _parse_trunk_notation_tsv(tsv_path: Path) -> list[tuple[str, str, str]]:
 
 
 def load_classical_keywords(atlas_root: Path) -> dict[str, Any]:
-    """Load classical keywords statically from Rust ``daoli-wen-skin`` sources.
+    """Load classical keywords statically from Rust ``daoli-wen-skin-legacy`` sources.
 
-    Reads ``wen/crates/daoli-wen-skin/src/classical/lexer.rs``
-    (``CLASSICAL_KEYWORDS``) and ``wen/crates/daoli-wen-skin/notation/trunk.tsv``
+    Reads ``wen/crates/daoli-wen-skin-legacy/src/lexer.rs``
+    (``CLASSICAL_KEYWORDS``) and ``wen/crates/daoli-wen-skin-legacy/notation/trunk.tsv``
     relative to ``atlas_root`` without executing any code. Gracefully returns an
     empty fallback when absent (e.g. isolated temp-dir fixtures).
     """
-    skin_dir = atlas_root.parent / "crates" / "daoli-wen-skin"
-    lexer_path = skin_dir / "src" / "classical" / "lexer.rs"
+    skin_dir = atlas_root.parent / "crates" / "daoli-wen-skin-legacy"
+    lexer_path = skin_dir / "src" / "lexer.rs"
     notation_path = skin_dir / "notation" / "trunk.tsv"
     empty: dict[str, Any] = {
         "schema_version": None,
@@ -2610,7 +2610,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
       </summary>
       <div class="cw-note">
         <b>诚实边界说明：</b>本栏仅执行浏览器端确定性表面升降/排版与字义预警预览，<b>不在浏览器中运行 Lean 或 WASM</b>。
-        真实古典皮肤往返与门禁校验，请运行：<code>CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates</code>（词表源：<code>wen/crates/daoli-wen-skin/src/classical/lexer.rs</code>、<code>wen/crates/daoli-wen-skin/notation/trunk.tsv</code>）。
+        真实古典皮肤往返与门禁校验，请运行：<code>CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin-legacy --test classical_gates</code>（词表源：<code>wen/crates/daoli-wen-skin-legacy/src/lexer.rs</code>、<code>wen/crates/daoli-wen-skin-legacy/notation/trunk.tsv</code>）。
       </div>
       <div class="cw-controls">
         <div class="cw-group" id="cw-style-toggle">
@@ -4202,7 +4202,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
 
   function cwRenderKeywords(text) {{
     if (!CW_KW_LIST.length) {{
-      cwKeywordsEl.innerHTML = `<span class="meta-line" style="margin:0">未加载 wen/crates/daoli-wen-skin/{{src/classical/lexer.rs,notation/trunk.tsv}}（离线精简夹具模式）。</span>`;
+      cwKeywordsEl.innerHTML = `<span class="meta-line" style="margin:0">未加载 wen/crates/daoli-wen-skin-legacy/{{src/lexer.rs,notation/trunk.tsv}}（离线精简夹具模式）。</span>`;
       return;
     }}
     const found = [];
@@ -4248,7 +4248,7 @@ table.data-table tr:last-child td {{ border-bottom: none; }}
         const warns = cwCollectWarnings("l3", [ast.wall], prose, trimmed);
         const previewJson = JSON.stringify({{
           kind: "l3_claim_preview",
-          note: "仅前端结构预览；真实古典皮肤与门禁核验请运行 CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates",
+          note: "仅前端结构预览；真实古典皮肤与门禁核验请运行 CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin-legacy --test classical_gates",
           claim_id: ast.claim_id,
           wall: ast.wall,
           clauses: ast.clauses,

@@ -18,7 +18,7 @@ use daoli_wen_dong::situation::{abstract_posits, ask, law_order, law_statement, 
 use daoli_wen_dong::usage::usage_in;
 use daoli_wen_dong::{EntryKind, ItemAt, Pool, Split, Verdict, WenStore, Witness};
 use daoli_wen_li::{WenLiLaw, Xing};
-use daoli_wen_skin::classical::{signature_to_classical, unit_signatures_to_classical};
+use daoli_wen_skin_legacy::{signature_to_classical, unit_signatures_to_classical};
 use daoli_wen_skin::{
     admit_source, admit_unit, candidate_to_wenz, elaborate_unit, parse_term, parse_wenz,
     DualName, ItemNames, Skin, SkinSideTable, UnitAst, UnitNames,
@@ -687,7 +687,7 @@ pub mod json {
 /// unit elaborated); `Err` when the text does not read or does not elaborate.
 /// The words are those of `lexicon_table` (the full corpus, as §1 printed them).
 pub fn read_back_face(lexicon_table: &SkinSideTable, text: &str) -> Result<FaceId, String> {
-    use daoli_wen_skin::classical::{parse_signature, Lexicon};
+    use daoli_wen_skin_legacy::{parse_signature, Lexicon};
     let (store, table, mut unit) = before_horizon()?;
     let lexicon = Lexicon::from_table(lexicon_table);
     let item = parse_signature(text, &lexicon).map_err(|x| x.to_string())?;

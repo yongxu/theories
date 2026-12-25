@@ -10,7 +10,8 @@ const allowedExternal=new Map([
   ['/spec/compound_dynamics_v1.json',await realpath(path.join(root,'../spec/compound_dynamics_v1.json'))],
   ['/spec/statement_fidelity_ledger.json',await realpath(path.join(root,'../spec/statement_fidelity_ledger.json'))],
 ]);
-// Built on demand. The other pages do not require a Rust target directory.
+// Archived: `wen_art` moved to wen/history/wen-skin-art-archive/ (refs/salvage/wen-skin-art-pre-archive-20261225).
+// Set WEN_ART_WASM to serve a prebuilt copy from that salvage ref.
 allowedExternal.set('/wen_art.wasm',process.env.WEN_ART_WASM ??
   path.resolve(root,'../target/wasm32-unknown-unknown/release/examples/wen_art.wasm'));
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.wasm':'application/wasm'};

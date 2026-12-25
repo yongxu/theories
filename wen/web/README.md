@@ -89,7 +89,7 @@ All 12 standalone specimen pages are preserved read-only and linked from the `�
 | [`words.html`](words.html) | 名与实（多义词分辨与反例下载） | [`../examples/in-use/README.md#words`](../examples/in-use/README.md#words) |
 | [`letters.html`](letters.html) | 用字写字（由旧词造新字） | [`../examples/in-use/README.md#letters`](../examples/in-use/README.md#letters) |
 | [`across.html`](across.html) | 同字异用（跨载体迁移检验） | [`../examples/in-use/README.md#across`](../examples/in-use/README.md#across) |
-| [`art.html`](art.html) | 一义数书（`carry` / `reading` / `rules` / `make` / `order`） | [`../crates/daoli-wen-skin/ART.zh.md`](../crates/daoli-wen-skin/ART.zh.md) |
+| [`art.html`](art.html) | 一义数书（已归档：`carry` / `reading` / `rules` / `make` / `order`） | [`../history/wen-skin-art-archive/ART.zh.md`](../history/wen-skin-art-archive/ART.zh.md) |
 
 ### Honest Ledgers & Phase C-1..C-4 Archival Notes
 

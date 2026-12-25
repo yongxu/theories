@@ -202,6 +202,7 @@ crates = [
   "daoli-wen-ti",
   "daoli-wen-li",
   "daoli-wen-skin",
+  "daoli-wen-skin-legacy",
   "daoli-wen-dong",
   "daoli-wen-referee",
   "daoli-wen-native-wasm",

@@ -2,7 +2,7 @@
 
 > **状态：正典定案（2026-12-21）。** 基线为 `main` 提交 `4d25579484`，改前完整现场已保护至只读抢救锚点 `refs/salvage/wen-pre-generalize-1221`。
 >
-> **来历与证据地位。** 本文据 Codex 会话 `01a29717` 全部 **21 轮用户输入**（2026-12-21T05:34Z–15:20Z 两段 rollout 记录）逐轮审计，并对照 `5ddf770f..4d255794` 提交史、[`wen/crates/daoli-wen-skin/src/classical/`](../../../wen/crates/daoli-wen-skin/src/classical/mod.rs)、`daoli-wen-kernel`、`daoli-wen-ti` 与 [`wen/web/`](../../../wen/web/README.md) 实码逐项核对而成。本文与 [`ONE-WEN.zh.md`](ONE-WEN.zh.md)（架构总纲：“境 Γ ⊢ 路 p : 结论 C”与八项底座不变量）、[`CLASSICAL.md`](../../../wen/crates/daoli-wen-skin/CLASSICAL.md) / [`CLASSICAL-NOTATION.md`](../../../wen/crates/daoli-wen-skin/CLASSICAL-NOTATION.md)（第一、二层文言签名皮）相衔接，并正式冻结 [`ART.zh.md`](../../../wen/crates/daoli-wen-skin/ART.zh.md) 所记单域原型。
+> **来历与证据地位。** 本文据 Codex 会话 `01a29717` 全部 **21 轮用户输入**（2026-12-21T05:34Z–15:20Z 两段 rollout 记录）逐轮审计，并对照 `5ddf770f..4d255794` 提交史、[`wen/crates/daoli-wen-skin/src/classical/`](../../../wen/crates/daoli-wen-skin/src/classical/mod.rs)、`daoli-wen-kernel`、`daoli-wen-ti` 与 [`wen/web/`](../../../wen/web/README.md) 实码逐项核对而成。本文与 [`ONE-WEN.zh.md`](ONE-WEN.zh.md)（架构总纲：“境 Γ ⊢ 路 p : 结论 C”与八项底座不变量）、[`CLASSICAL.md`](../../../wen/crates/daoli-wen-skin-legacy/CLASSICAL.md) / [`CLASSICAL-NOTATION.md`](../../../wen/crates/daoli-wen-skin-legacy/CLASSICAL-NOTATION.md)（第一、二层文言签名皮）相衔接，并正式冻结 [`ART.zh.md`](../../../wen/history/wen-skin-art-archive/ART.zh.md) 所记单域原型。
 
 ---
 
@@ -46,7 +46,7 @@
 - **“以文言为骨，以数学为理，中英数符号平等混用。”**（Turn 17）
   - 数学符号与文言之字本质上都是符号；
   - 通用正式表层以文言句法为骨架，同时将**文言、现代汉语、英文标识符、希腊字母与数学符号（`→`、`↦`、`∘`、`∀`、`∃`、`λ`、`=`、`+`、`×`、圆括号等）**平等纳入同一套词法与文法，使懂文言、现代中文、英文或数学的人皆可无障碍读写，而不被人为禁字符隔离。
-  - *(注：第一/二层纯汉字无括号签名皮 [`CLASSICAL.md`](../../../wen/crates/daoli-wen-skin/CLASSICAL.md) 仍作为严格受控视图完整保留，与通用多文字作者层并行共存、同归单一核心 AST 与 `FaceId`/`RootId`。)*
+  - *(注：第一/二层纯汉字无括号签名皮 [`CLASSICAL.md`](../../../wen/crates/daoli-wen-skin-legacy/CLASSICAL.md) 仍作为严格受控视图完整保留，与通用多文字作者层并行共存、同归单一核心 AST 与 `FaceId`/`RootId`。)*
 
 ### 2.4 无需修改编译器的四层自扩展体系（Turns 17–21）
 
@@ -67,15 +67,15 @@
 
 | 编号 | 名称 | 来源锚点 | 揭示的根本教训 | 通用编译器必须满足的约束 |
 |---|---|---|---|---|
-| **G1** | **核绿 ≠ 忠于原意（跨篇静默漂移）** | `18ad8e9628` · [`art_carry.txt`](../../../wen/web/art_carry.txt) · [`tests/carry.rs`](../../../wen/crates/daoli-wen-skin/tests/carry.rs) | 上篇定义 `增 = +2`，下篇续问 `今有三，增，得几何？`。旧版丢弃上篇定义并静默回落内置 `数继`（`+1`），先得 5 后得 4，**两次核验全绿**——因为送进核的命题本身被悄悄换掉了。 | `续篇` 必须结构性持久继承全部作者定义、记法、句式、定读与推式，彻底消灭向内置词义的静默回落。 |
-| **G2** | **同核异字续篇得 13 vs 9** | `d665fb6408` · [`tests/reading.rs`](../../../wen/crates/daoli-wen-skin/tests/reading.rs) | 两稿让 `夹`/`绕` 皆行 `f, g, f`，同时对调名字与左右结合方向。上篇编译出的内核项逐字节相同（**`FaceId` 与 `RootId` 完全一致**），续接同一句 `增夹倍夹恒` 却分别得 **13** 与 **9**。 | 仅凭 `FaceId`/`RootId` 不足以证明表层约定未漂移；交接包 `GeneralBundle` 必须随带原文与生效的记法/定读表，并提供“同核异表”显式比对告警。 |
-| **G3** | **两端同归掩盖中间异读（五读反例）** | [`art_five.txt`](../../../wen/web/art_five.txt) · [`tests/readings_all.rs`](../../../wen/crates/daoli-wen-skin/tests/readings_all.rs) | `f 连 g 倒 f 连 g` 有 5 种合法括号树：最左结合与最右结合皆行 `f, f, g, g`（从 1 取 `+1`/`×2` 皆得 12），唯有中间树 `(f 连 g) 倒 (f 连 g)` 行 `f, g, f, g`（得 10）。只测“左结合 vs 右结合”会漏掉真歧义。 | `问读` 必须穷举全部合法分组树，而非只比最左与最右两极。 |
+| **G1** | **核绿 ≠ 忠于原意（跨篇静默漂移）** | `18ad8e9628` · [`art_carry.txt`](../../../wen/web/art_carry.txt) · [`tests/carry.rs`](../../../wen/history/wen-skin-art-archive/tests/carry.rs) | 上篇定义 `增 = +2`，下篇续问 `今有三，增，得几何？`。旧版丢弃上篇定义并静默回落内置 `数继`（`+1`），先得 5 后得 4，**两次核验全绿**——因为送进核的命题本身被悄悄换掉了。 | `续篇` 必须结构性持久继承全部作者定义、记法、句式、定读与推式，彻底消灭向内置词义的静默回落。 |
+| **G2** | **同核异字续篇得 13 vs 9** | `d665fb6408` · [`tests/reading.rs`](../../../wen/history/wen-skin-art-archive/tests/reading.rs) | 两稿让 `夹`/`绕` 皆行 `f, g, f`，同时对调名字与左右结合方向。上篇编译出的内核项逐字节相同（**`FaceId` 与 `RootId` 完全一致**），续接同一句 `增夹倍夹恒` 却分别得 **13** 与 **9**。 | 仅凭 `FaceId`/`RootId` 不足以证明表层约定未漂移；交接包 `GeneralBundle` 必须随带原文与生效的记法/定读表，并提供“同核异表”显式比对告警。 |
+| **G3** | **两端同归掩盖中间异读（五读反例）** | [`art_five.txt`](../../../wen/web/art_five.txt) · [`tests/readings_all.rs`](../../../wen/history/wen-skin-art-archive/tests/readings_all.rs) | `f 连 g 倒 f 连 g` 有 5 种合法括号树：最左结合与最右结合皆行 `f, f, g, g`（从 1 取 `+1`/`×2` 皆得 12），唯有中间树 `(f 连 g) 倒 (f 连 g)` 行 `f, g, f, g`（得 10）。只测“左结合 vs 右结合”会漏掉真歧义。 | `问读` 必须穷举全部合法分组树，而非只比最左与最右两极。 |
 | **G4** | **改读法使旧证断裂与一对括号修复** | `2513e044ed` · [`art_bracket.txt`](../../../wen/web/art_bracket.txt) | 将 `夹` 由右结合改为左结合，`复 = 甲夹(恒夹恒)` 的无括号写法从 2 步变为 4 步，导致下游消去律证明在展开处断裂；保留新全局读法、仅在旧定义处补一对括号即可复原旧证。 | 读法变更后必须沿依赖精确暴露断裂点，且支持以局部显式括号定向修复而不强迫推翻全局约定。 |
 | **G5** | **回填保真与“偷偷多清一次”** | `2473e01396` · [`end_action.wenz`](../../../wen/examples/in-use/end_action.wenz) · [`art_letters.mjs`](../../../wen/web/art_letters.mjs) | 将 `收(甲) = 甲, 清空` 抽成二参 `收(甲, 乙) = 先甲而后乙`。若误把第二步多清一次，因清空幂等，仅看末态完全查不出；唯将原动作回填并由核验证 `gen(..., orig_arg) = orig` 方可捉住。另只将末步换为 `撤末项`，即可精确分开 `四东 → 东` 与 `只填东 → 空`。 | 提供通用的内核核验 `回填核对`：对任意原定义 `orig` 与参数化泛化 `gen`，自动生成并经核证明 `gen(..., concrete_args) = orig`；夹带多余步骤必须失败。 |
-| **G6** | **重叠歧义拒收与“未用前提”拦截** | `399af565db` · [`tests/rules.rs`](../../../wen/crates/daoli-wen-skin/tests/rules.rs) | (a) 当 `〔甲〕与〔乙〕` 句式与法名 `东`、`东同功` 重叠，`东与东同功` 可同时读成 `东 = 东`（真）与 `东 与 东同功`（假）——绝不可因其中一读可证就悄悄择一；(b) 证明实际未用到所声明前提的律（`ignores_premise`），不得充作消耗前提的续接推式。 | 词法/模板双读一律按规则 A1 严拒。`推曰` 检查所依定理的证明体化简后是否仍引用各命题前提。 |
+| **G6** | **重叠歧义拒收与“未用前提”拦截** | `399af565db` · [`tests/rules.rs`](../../../wen/history/wen-skin-art-archive/tests/rules.rs) | (a) 当 `〔甲〕与〔乙〕` 句式与法名 `东`、`东同功` 重叠，`东与东同功` 可同时读成 `东 = 东`（真）与 `东 与 东同功`（假）——绝不可因其中一读可证就悄悄择一；(b) 证明实际未用到所声明前提的律（`ignores_premise`），不得充作消耗前提的续接推式。 | 词法/模板双读一律按规则 A1 严拒。`推曰` 检查所依定理的证明体化简后是否仍引用各命题前提。 |
 | **G7** | **前瞻前沿：两人各造一字相遇辨同异** | Turn 22 收尾 · [`art_order.txt`](../../../wen/web/art_order.txt) vs [`art_altered.txt`](../../../wen/web/art_altered.txt) | 两位作者各自立义后相遇（如普通 `倍` 与分段 `倍` 在起点 `3` 上步步相同皆得 `8, 7`，到起点 `1` 却分岔为 `4, 3` vs `4, 4`），系统必须清晰分辨：(a) 普遍可证等价；(b) 有具体见证分歧；(c) 仅在既往试例上碰巧同答（`未`）。 | `GeneralBundle` 比对接口与核查工具须支持独立来稿的对照，严禁把“有限样例同答”偷换为“普遍同义”（守 `验 ⊭`）。 |
 
-**G6 检查到哪一步？** 给 `n = n` 的自反证明加上 `let tmp : 空 := h in`，旧检查就会把 `h` 算作已用。[现行检查](../../../wen/crates/daoli-wen-skin/src/classical/general/elab_bridge.rs)沿证明项化简函数应用和局部绑定，展开可见定义，计算可归约的归纳消去。[回归例](../../../wen/crates/daoli-wen-skin/tests/general_compiler.rs)中闲置的 `tmp` 被消去，登记推式时会拒收。传给不透明常量的参数仍算引用。即使这份证明化简后还引用某个前提，另一份证明也可能不需要它。
+**G6 检查到哪一步？** 给 `n = n` 的自反证明加上 `let tmp : 空 := h in`，旧检查就会把 `h` 算作已用。[现行检查](../../../wen/crates/daoli-wen-skin/src/classical/general/elab_bridge/rules.rs)沿证明项化简函数应用和局部绑定，展开可见定义，计算可归约的归纳消去。[回归例](../../../wen/crates/daoli-wen-skin/tests/general_compiler.rs)中闲置的 `tmp` 被消去，登记推式时会拒收。传给不透明常量的参数仍算引用。即使这份证明化简后还引用某个前提，另一份证明也可能不需要它。
 
 推式模板另查一次。若把所依律的调用藏在闲置的 `let` 赋值里，或只把某个参数交给随即丢弃它的函数，登记时也会拒收。此时实参还没给出，检查把所依律和各槽看成不同的自由变量，化简局部绑定、函数应用和可见的辅助定义。模式匹配和嵌套推式只按结构检查。具体代入后，哪些引用仍会保留，可能随实参改变。
 
@@ -94,7 +94,7 @@
   - Turn 22（`14:55:39Z`，语音转写“理这个模型”=“你这个模型”、“推播”=“推进”）：“请确保你没有在过家家。我们最近的 work 非常受到很多过家家的 work 的影响…保证严格的我们没有过家家的这个原则”。
 - **`01a29717` 实际缩水**：
   - 对 `crates/daoli-wen-kernel/`、`crates/daoli-wen-ti/` 与通用 `crates/daoli-wen-skin/src/classical/{lexer,parser,notation,readings,complete,printer}.rs` **零实质改动**（仅在 `classical/mod.rs` 挂了一行 `pub mod art;`）。
-  - 另建 18 个文件的封闭沙盒 [`src/classical/art/`](../../../wen/crates/daoli-wen-skin/src/classical/art/mod.rs)，靠字符串拼接（`format!("(出 律 ...)")`）只服务单一硬编码领域：单一集合 `X : Type 0` 上的一元自映射 `f : X → X`（`art/mod.rs:44-46`：`[境 : (型 零)] [法k : (箭 境 境)]`）。
+  - 另建 18 个文件的封闭沙盒 [`src/classical/art/`](../../../wen/history/wen-skin-art-archive/src/mod.rs)，靠字符串拼接（`format!("(出 律 ...)")`）只服务单一硬编码领域：单一集合 `X : Type 0` 上的一元自映射 `f : X → X`（`art/mod.rs:44-46`：`[境 : (型 零)] [法k : (箭 境 境)]`）。
   - 通用 `classical/lexer.rs` 依旧禁用括号、ASCII 与数学符号；`classical/notation.rs` 依旧只读静态 `notation/trunk.tsv`。
 - **通用编译器纠偏**：直接在 `daoli-wen-skin` 中构建通用多文字正式文言前端与自扩展层，直接产出标准 `crate::ast::{UnitAst, DeclAst, Term, Binder}`，交由原生 `elaborate_unit` 与 `daoli_wen_ti::StoreView` 检验，支持任意依赖类型、宇宙阶、归纳类型、多参/高阶函数、λ 项与真实证明项，零领域硬编码。
 
@@ -145,7 +145,7 @@
    - `refs/salvage/wen-pre-generalize-1221` 已指向 `main` 基线 `4d2557948404ed275420ef0848f92cb232aef94f`。
    - `01a29717` 遗留的 **20 个僵尸 `node --no-maglev wen/web/serve_local.mjs`** 后台进程已全部清零（验证残余 `0`）。
 2. **冻结对象 A：`src/classical/art/` 单域原型（Stage-0 标本）**
-   - 范围：[`wen/crates/daoli-wen-skin/src/classical/art/`](../../../wen/crates/daoli-wen-skin/src/classical/art/mod.rs)（18 个源文件）、[`ART.zh.md`](../../../wen/crates/daoli-wen-skin/ART.zh.md)、相关测试（`tests/{art,order,make,rules,reading,readings_all,carry}.rs`）及 [`wen/web/art_*.txt`](../../../wen/web/README.md) / `art_*.mjs`。
+   - 范围：[`wen/history/wen-skin-art-archive/`](../../../wen/history/wen-skin-art-archive/src/mod.rs)（原 `wen/crates/daoli-wen-skin/src/classical/art/`，18 个源文件）、[`ART.zh.md`](../../../wen/history/wen-skin-art-archive/ART.zh.md)、相关测试（`wen/history/wen-skin-art-archive/tests/{art,order,make,rules,reading,readings_all,carry}.rs`）及 [`wen/web/art_*.txt`](../../../wen/web/README.md) / `art_*.mjs`。
    - 处置：**保留不删、正式冻结。** 仅作为记录 `G1–G6` 历史反例与 Stage-0 探路轨迹的可复算标本；**禁止继续在 `art/` 上叠加新特性，禁止以其冒充通用《文》编译器。**
 3. **冻结对象 B：11 个 2026-12-21 一次性单题 HTML 演示页（Stage-0 标本）**
    - 在三座既有工作台（`index.html`、`wen4_workbench.html`、`seed_workbench.html`）之外，2026-12-21 `15:11–20:11` 密集新增了 **11 个单题专题页**（同日 `05:06` 先行的 `reading.html` 属同族早期交互试样）：

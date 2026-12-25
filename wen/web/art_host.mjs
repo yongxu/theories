@@ -11,7 +11,7 @@ export async function reader(bytes) {
     if(input.length>(native?1048576:16384)) throw new Error(native?'带原稿的联稿超过 1 MiB。':'每篇至多 16 KiB。请分篇核对。');
     api.art_begin();
     for(const b of input) api.art_push_byte(b);
-    if(native&&!api.art_check_native) throw new Error('此版本尚不能核验联稿，请重新构建 wen_art.wasm。');
+    if(native&&!api.art_check_native) throw new Error('此版本尚不能核验联稿；wen_art 已归档至 wen/history/wen-skin-art-archive/（refs/salvage/wen-skin-art-pre-archive-20261225），请从保留点重建 wen_art.wasm。');
     const n=native?api.art_check_native():api.art_verify();
     const fields=decoder.decode(new Uint8Array(api.memory.buffer,api.art_result_ptr(),n)).split('\0');
     if(fields[0]==='error') throw new Error(fields[1]);

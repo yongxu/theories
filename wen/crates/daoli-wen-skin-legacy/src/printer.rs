@@ -33,12 +33,12 @@ use daoli_wen_li::level::level_is_always_zero;
 use daoli_wen_li::{Level, Xing};
 use daoli_wen_ti::{Body, CandidateZi, FaceId, Fuel, ItemMeta, Role, StoreView};
 
-use super::lexer::{ck_text, lex, local_name, numeral, numeral_value, Ck, Lexicon, Tok};
-use super::notation::{Note, NoteClass, Notation};
-use super::parser::SigKind;
-use super::ClassicalError;
+use crate::lexer::{ck_text, lex, local_name, numeral, numeral_value, Ck, Lexicon, Tok};
+use crate::notation::{Note, NoteClass, Notation};
+use crate::parser::SigKind;
+use crate::ClassicalError;
 use crate::engine::{Entry, ItemSem, Sem, SemBody};
-use crate::table::{ItemNames, SkinSideTable, UnitNames};
+use daoli_wen_skin::{ItemNames, SkinSideTable, UnitNames};
 use crate::tm::{decode, deeper, has_var, inst_univ, spine, tick, DNode, GRef, Nodes, Tm, R, T};
 
 /// Wave-2 completion hook for the printer (`印一`, `阶二`, `阶三`, `省一`).
@@ -2014,7 +2014,7 @@ pub fn unit_signatures_to_classical(
 /// As [`unit_signatures_to_classical`], in the second layer: with the
 /// notation table `notation` (`CLASSICAL-NOTATION.md`). Layer 1
 /// (`notation.is_empty()`) keeps [`default_omit_check`]; non-empty Layer-2
-/// tables run [`super::complete::complete_omit_check`].
+/// tables run [`crate::complete::complete_omit_check`].
 pub fn unit_signatures_with(
     view: StoreView<'_, Xing>,
     table: &SkinSideTable,
@@ -2025,7 +2025,7 @@ pub fn unit_signatures_with(
         let mut hook = default_omit_check;
         unit_signatures_with_hook(view, table, face, notation, &mut hook)
     } else {
-        let mut hook = super::complete::complete_omit_check;
+        let mut hook = crate::complete::complete_omit_check;
         unit_signatures_with_hook(view, table, face, notation, &mut hook)
     }
 }
@@ -2212,7 +2212,7 @@ pub fn signature_with(
         let mut hook = default_omit_check;
         signature_with_hook(view, table, name, notation, &mut hook)
     } else {
-        let mut hook = super::complete::complete_omit_check;
+        let mut hook = crate::complete::complete_omit_check;
         signature_with_hook(view, table, name, notation, &mut hook)
     }
 }

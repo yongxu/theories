@@ -92,7 +92,7 @@ fn the_selected_proof_is_the_one_read() {
 fn a_changed_binder_changes_the_face_or_fails() {
     let (store, table) = transcript::load_corpus().unwrap();
     let (face, _) = table.item_by_name(transcript::LAW).unwrap();
-    let text = daoli_wen_skin::classical::signature_to_classical(store.view(), &table, transcript::LAW).unwrap().text;
+    let text = daoli_wen_skin_legacy::signature_to_classical(store.view(), &table, transcript::LAW).unwrap().text;
     let golden = std::fs::read_to_string(golden_path()).unwrap();
     assert!(golden.contains(text.trim_end()), "the golden file prints this very text");
     assert_eq!(transcript::read_back_face(&table, &text), Ok(face), "the printed sentence reads back to the law's face");
