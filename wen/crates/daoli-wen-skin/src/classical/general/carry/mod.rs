@@ -17,7 +17,9 @@
 
 use super::*;
 use crate::classical::general::bundle::{CarryNote, StatedThing};
-use crate::classical::general::notation::{each_part, own_binders, EqStep, Fixity, GenArm, MixfixTemplate, OpNotation};
+use crate::classical::general::notation::{
+    each_part, own_binders, BinderOrigin, EqStep, Fixity, GenArm, MixfixTemplate, OpNotation,
+};
 use crate::classical::general::printer::{render_decl_statement, render_term_readable_with_implicits, Plain};
 
 
@@ -256,7 +258,7 @@ impl Carry {
     }
 
     fn binders(&self, takes: &[String]) -> Vec<GenBinder> {
-        let binder = |s: &Stated| GenBinder { name: s.name.clone(), ty: s.ty.clone(), implicit: false };
+        let binder = |s: &Stated| GenBinder::plain(s.name.clone(), s.ty.clone(), false);
         takes.iter().filter_map(|n| self.find(n)).map(binder).collect()
     }
 

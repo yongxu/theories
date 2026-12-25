@@ -83,14 +83,14 @@ impl<'a> Writer<'a> {
                 p.said = Flow { holds: core::mem::take(&mut p.said.holds), ..Flow::default() };
             }
         }
-        let name = self.bind(&b.name, written_type(&ty))?;
+        let name = self.bind(&b.name, written_type(&ty), b.origin == BinderOrigin::FromSlot)?;
         // Nobody expects a proof to be spoken of again.
         let is_proof = self.is_sentence(&b.ty);
         self.scope.last_mut().expect("bound just now").used = is_proof || b.ty.is_omitted();
-        Ok((GenBinder { name, ty, implicit: b.implicit }, flow.holds))
+        Ok((GenBinder { name, ty, implicit: b.implicit, origin: b.origin }, flow.holds))
     }
 
-    pub(super) fn bind(&mut self, name: &str, key: Option<String>) -> R<String> {
+    pub(super) fn bind(&mut self, name: &str, key: Option<String>, from_slot: bool) -> R<String> {
         if let Some(stated) = self.carry.find(name) {
             let how = match stated.premise || !self.read {
                 true => String::from("请换一个名字"),
@@ -121,7 +121,7 @@ impl<'a> Writer<'a> {
             stands_for: None,
             value: None,
             any: true,
-            of_phrase: self.phrase().is_some(),
+            of_phrase: !from_slot && self.phrase().is_some(),
             used: true,
         });
         self.bound += 1;
@@ -291,6 +291,7 @@ impl<'a> Writer<'a> {
                 ty: Box::new(kind),
                 val: Box::new(what),
                 body: Box::new(GenTerm::Omitted),
+                origin: BinderOrigin::Own,
             });
         }
         self.doubts.push(why);
@@ -409,7 +410,7 @@ impl<'a> Writer<'a> {
     }
 
     pub(super) fn names(&mut self, names: &[String]) -> R<Vec<String>> {
-        names.iter().map(|n| self.bind(n, None)).collect()
+        names.iter().map(|n| self.bind(n, None, false)).collect()
     }
 
     /// What `t` says once it is written out, and what that does to what comes after it.
@@ -640,7 +641,7 @@ impl<'a> Writer<'a> {
     }
 
     /// `置 name : ty 为 val; body`
-    pub(super) fn named(&mut self, name: &str, ty: &GenTerm, val: &GenTerm, body: &GenTerm, flow: &mut Flow) -> R<GenTerm> {
+    pub(super) fn named(&mut self, name: &str, ty: &GenTerm, val: &GenTerm, body: &GenTerm, origin: BinderOrigin, flow: &mut Flow) -> R<GenTerm> {
         let ty = self.next_box(ty, flow)?;
         let sentence = matches!(ty.as_ref(), GenTerm::Prop) || self.is_sentence(val);
         let any = self.for_any(val);
@@ -661,11 +662,11 @@ impl<'a> Writer<'a> {
             }
             _ => None,
         };
-        let name = self.bind(name, written_type(&ty))?;
+        let name = self.bind(name, written_type(&ty), origin == BinderOrigin::FromSlot)?;
         let local = self.scope.last_mut().expect("bound just now");
         local.rests_on = of.behind.union(&bare).cloned().collect();
         (local.stands_for, local.value, local.any) = (stands_for, Some((of, sentence)), any);
-        Ok(GenTerm::Let { name, ty, val: Box::new(val), body: self.next_box(body, flow)? })
+        Ok(GenTerm::Let { name, ty, val: Box::new(val), body: self.next_box(body, flow)?, origin })
     }
 
     pub(super) fn cases(&mut self, scrutinee: &GenTerm, motive: &GenTerm, arms: &[GenArm], flow: &mut Flow) -> R<GenTerm> {
@@ -747,20 +748,20 @@ impl<'a> Writer<'a> {
             }
             GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => self.over(t, binders, body, &mut flow)?,
             GenTerm::App { head, args } => self.given_to(head, args, &mut flow)?,
-            GenTerm::Let { name, ty, val, body } => self.named(name, ty, val, body, &mut flow)?,
+            GenTerm::Let { name, ty, val, body, origin } => self.named(name, ty, val, body, *origin, &mut flow)?,
             GenTerm::Match { scrutinee, motive, arms } => self.cases(scrutinee, motive, arms, &mut flow)?,
-            GenTerm::Fix { name, ty, body } => {
+            GenTerm::Fix { name, ty, body, origin } => {
                 let ty = self.next_box(ty, &mut flow)?;
-                let name = self.bind(name, written_type(&ty))?;
-                GenTerm::Fix { name, ty, body: self.next_box(body, &mut flow)? }
+                let name = self.bind(name, written_type(&ty), *origin == BinderOrigin::FromSlot)?;
+                GenTerm::Fix { name, ty, body: self.next_box(body, &mut flow)?, origin: *origin }
             }
             GenTerm::InferType(e) => GenTerm::InferType(Box::new(self.quietly(e)?)),
             GenTerm::InferCtx(e) => {
                 self.looks = true;
                 GenTerm::InferCtx(Box::new(self.quietly(e)?))
             }
-            GenTerm::InBlank { binders, said } => {
-                GenTerm::InBlank { binders: *binders, said: self.next_box(said, &mut flow)? }
+            GenTerm::InBlank { hidden, said } => {
+                GenTerm::InBlank { hidden: hidden.clone(), said: self.next_box(said, &mut flow)? }
             }
             GenTerm::EqChain { start, steps } => self.in_steps(start, steps, &mut flow)?,
             GenTerm::RuleCall { rule, args } => {

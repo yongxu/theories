@@ -45,7 +45,7 @@ pub use elab_bridge::{DerivedRule, FillBackReport, GeneralError, GeneralSession,
 pub use library::{library_index, replay_library, LibraryEntry, LibraryUnit, NATIVE_LIBRARY, PUBLIC_CHAPTERS};
 pub use lexer::{lex_general, GenTok, GenToken, LexError};
 pub use notation::{
-    EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm, MixfixPart,
+    BinderOrigin, EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm, MixfixPart,
     MixfixTemplate, NotationError, NotationSnapshot, NotationTable, OpNotation,
 };
 pub use parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stmt};

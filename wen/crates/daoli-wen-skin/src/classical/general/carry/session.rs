@@ -422,7 +422,7 @@ impl GeneralSession {
             Err(e) if stopped(&e.msg) => return Err(e),
             Err(_) => {
                 let mut params = params.clone();
-                params.push(GenBinder { name: name.clone(), ty: ty.clone(), implicit: false });
+                params.push(GenBinder::plain(name.clone(), ty.clone(), false));
                 match admits(params, GenTerm::Omitted, GenTerm::Prop) {
                     Ok(mut decl) => (false, decl.params.pop().expect("given above").ty),
                     Err(e) => return no(format!("「设 {name}」：冒号后面不是一个型。{}", e.msg)),
@@ -769,7 +769,7 @@ impl Writer<'_> {
                     args: vec![s.ty.clone(), says],
                 };
             }
-            let binder = GenBinder { name: s.name.clone(), ty: s.ty.clone(), implicit: false };
+            let binder = GenBinder::plain(s.name.clone(), s.ty.clone(), false);
             GenTerm::App {
                 head: Box::new(GenTerm::Inst {
                     name: String::from("有"),

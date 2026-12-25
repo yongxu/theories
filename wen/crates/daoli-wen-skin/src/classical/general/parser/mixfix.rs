@@ -105,8 +105,73 @@ pub(super) fn parse_mixfix_pattern(raw: &str, symbols: &BTreeSet<String>, pos: u
     for tk in toks {
         match tk.tok {
             GenTok::Slot(s) => {
-                slots.push(s.clone());
-                parts.push(MixfixPart::Hole(s));
+                if let Some(rest) = s
+                    .strip_prefix("定")
+                    .filter(|r| r.starts_with(char::is_whitespace))
+                    .or_else(|| s.strip_prefix("bind").filter(|r| r.starts_with(char::is_whitespace)))
+                {
+                    let rest = rest.trim();
+                    let (bname, bty) = if let Some((lhs, rhs)) = rest.split_once(':').or_else(|| rest.split_once('：')) {
+                        let lhs = lhs.trim();
+                        let rhs = rhs.trim();
+                        (lhs, Some(rhs))
+                    } else {
+                        (rest, None)
+                    };
+                    let valid_slot_ident = |w: &str| {
+                        !w.is_empty()
+                            && w != "_"
+                            && !is_reserved(w)
+                            && !w.chars().any(char::is_whitespace)
+                            && lex_general(w, &BTreeSet::new())
+                                .is_ok_and(|ts| matches!(&ts[..], [GenToken { tok: GenTok::Ident(id), .. }] if id == w))
+                    };
+                    if !valid_slot_ident(bname) {
+                        return Err(ParseError::new(
+                            "E-GEN-NOTE",
+                            pos + tk.start,
+                            format!("句式绑定槽名「{bname}」须为合法单个标识符（不得为保留词或 `_`）"),
+                        ));
+                    }
+                    if let Some(ty_slot) = bty {
+                        if !valid_slot_ident(ty_slot) {
+                            return Err(ParseError::new(
+                                "E-GEN-NOTE",
+                                pos + tk.start,
+                                format!("句式绑定类型槽名「{ty_slot}」须为合法单个标识符（不得为保留词或 `_`）"),
+                            ));
+                        }
+                        if ty_slot == bname {
+                            return Err(ParseError::new(
+                                "E-GEN-NOTE",
+                                pos + tk.start,
+                                format!("句式绑定槽「定 {bname} : {ty_slot}」中变量槽与类型槽不能同名"),
+                            ));
+                        }
+                        slots.push(String::from(bname));
+                        slots.push(String::from(ty_slot));
+                        parts.push(MixfixPart::Binder {
+                            name: String::from(bname),
+                            ty: Some(String::from(ty_slot)),
+                        });
+                    } else {
+                        slots.push(String::from(bname));
+                        parts.push(MixfixPart::Binder {
+                            name: String::from(bname),
+                            ty: None,
+                        });
+                    }
+                } else {
+                    if s.chars().any(|c| c.is_whitespace() || c == ':' || c == '：') {
+                        return Err(ParseError::new(
+                            "E-GEN-NOTE",
+                            pos + tk.start,
+                            format!("句式占位符「〔{s}〕」含空格或冒号；若要声明绑定槽请写「〔定 x〕」或「〔定 x : T〕」"),
+                        ));
+                    }
+                    slots.push(s.clone());
+                    parts.push(MixfixPart::Hole(s));
+                }
             }
             GenTok::Ident(s) if s == "_" || (parts.is_empty() && opens_form(&s)) => {
                 return Err(ParseError::new(

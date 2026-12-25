@@ -202,7 +202,7 @@ impl<'a> Parser<'a> {
             return Ok(Some(GenTerm::Fun { binders, body: Box::new(body) }));
         }
         if self.eat_ident("let") || self.eat_ident("置") {
-            let name = self.bind_ident("局部变量名")?;
+            let (name, origin) = self.bind_ident_or_slot("局部变量名")?;
             self.expect(&GenTok::Colon, "`:`")?;
             let ty = self.parse_expr_until_ident_or(&["为"], &[GenTok::Assign])?;
             if !self.eat(&GenTok::Assign) && !self.eat_ident("为") {
@@ -212,13 +212,16 @@ impl<'a> Parser<'a> {
             if !self.eat_ident("in") && !self.eat(&GenTok::Semi) {
                 self.eat(&GenTok::Comma);
             }
-            self.give(&name);
+            if origin == BinderOrigin::Own {
+                self.give(&name);
+            }
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
             return Ok(Some(GenTerm::Let {
                 name,
                 ty: Box::new(ty),
                 val: Box::new(val),
                 body: Box::new(body),
+                origin,
             }));
         }
         if self.eat_ident("改") || self.eat_ident("change") {
@@ -250,16 +253,18 @@ impl<'a> Parser<'a> {
         }
         if self.eat_ident("驻") || self.eat_ident("fix") {
             self.expect(&GenTok::LParen, "`(`")?;
-            let name = self.bind_ident("不动点名")?;
+            let (name, origin) = self.bind_ident_or_slot("不动点名")?;
             self.expect(&GenTok::Colon, "`:`")?;
             let ty = self.parse_expr_until(&[GenTok::RParen])?;
             self.expect(&GenTok::RParen, "`)`")?;
-            self.give(&name);
+            if origin == BinderOrigin::Own {
+                self.give(&name);
+            }
             if !self.eat(&GenTok::FatArrow) && !self.eat(&GenTok::MapsTo) {
                 self.eat(&GenTok::Comma);
             }
             let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
-            return Ok(Some(GenTerm::Fix { name, ty: Box::new(ty), body: Box::new(body) }));
+            return Ok(Some(GenTerm::Fix { name, ty: Box::new(ty), body: Box::new(body), origin }));
         }
         if self.eat_ident("步证") {
             let braced = self.eat(&GenTok::LBrace);

@@ -30,6 +30,8 @@ enum Kind {
     Pattern,
     /// ∀, λ, 置, `(x : A) →` and the like, with all that follows.
     Form,
+    /// A matched binder slot (`v` or `(v : ty)`) inside a `句曰` pattern.
+    Binder,
 }
 
 enum Node {
@@ -38,9 +40,12 @@ enum Node {
     /// A form whose own body has several readings, or could not be read to the end.
     Open(ParseError),
     Arrow(Rc<Reading>, Rc<Reading>),
-    /// The body of a notation or pattern, its blanks in order, and what fills them. If it is
-    /// a pattern, how that is written.
+    /// The body of an operator notation, its blanks in order, and what fills them.
     Filled { body: GenTerm, slots: Vec<String>, words: Vec<bool>, by: Vec<Rc<Reading>>, pattern: Option<String> },
+    /// A `句曰` mixfix template (possibly with binder slots) and its matched sub-readings.
+    FilledMixfix { tmpl: MixfixTemplate, by: Vec<Rc<Reading>> },
+    /// A matched binder slot (`v` or `(v : ty)`).
+    Binder { name: String, ty: Option<Rc<Reading>> },
 }
 
 struct Reading {
@@ -57,7 +62,9 @@ impl Reading {
         match &self.node {
             Node::Done { .. } | Node::Open(_) => Vec::new(),
             Node::Arrow(a, b) => vec![a, b],
-            Node::Filled { by, .. } => by.iter().collect(),
+            Node::Filled { by, .. } | Node::FilledMixfix { by, .. } => by.iter().collect(),
+            Node::Binder { ty: Some(t), .. } => vec![t],
+            Node::Binder { ty: None, .. } => Vec::new(),
         }
     }
 
@@ -75,6 +82,7 @@ impl Reading {
             Some(part) => part.pattern_with_word(at),
             None => match &self.node {
                 Node::Filled { pattern: Some(pattern), .. } => Some(pattern),
+                Node::FilledMixfix { tmpl, .. } => Some(&tmpl.raw_pattern),
                 _ => None,
             },
         }
@@ -88,6 +96,36 @@ impl Reading {
     }
 
     fn term(&self, notes: &NotationTable) -> R<GenTerm> {
+        if let Node::FilledMixfix { tmpl, by } = &self.node {
+            let mut expr_said = Vec::new();
+            let mut binder_env = BTreeMap::new();
+            let mut idx = 0usize;
+            for part in &tmpl.parts {
+                match part {
+                    MixfixPart::Lit(_) => {}
+                    MixfixPart::Hole(slot) => {
+                        let t = by[idx].term(notes)?;
+                        expr_said.push((slot.clone(), t));
+                        idx += 1;
+                    }
+                    MixfixPart::Binder { name: bslot, ty: ty_slot } => {
+                        let Node::Binder { name: user_name, ty: ty_r } = &by[idx].node else {
+                            unreachable!("binder part always filled by Node::Binder");
+                        };
+                        binder_env.insert(bslot.clone(), user_name.clone());
+                        if let Some(ts) = ty_slot {
+                            let ty_term = match ty_r {
+                                Some(tr) => tr.term(notes)?,
+                                None => GenTerm::Omitted,
+                            };
+                            expr_said.push((ts.clone(), ty_term));
+                        }
+                        idx += 1;
+                    }
+                }
+            }
+            return Ok(notes.fill_mixfix(tmpl, expr_said, binder_env));
+        }
         let mut inside = Vec::new();
         for part in self.parts() {
             inside.push(part.term(notes)?);
@@ -112,6 +150,7 @@ impl Reading {
             Node::Filled { body, slots, words, .. } => {
                 Ok(notes.fill(body, slots, words.clone(), inside))
             }
+            Node::FilledMixfix { .. } | Node::Binder { .. } => unreachable!(),
         }
     }
 
@@ -119,6 +158,12 @@ impl Reading {
     /// more than one word. A word of a pattern that is read as a name stands in parentheses of
     /// its own.
     fn text(&self, p: &Parser, full: bool) -> String {
+        if let Node::Binder { name, ty } = &self.node {
+            return match ty {
+                Some(t) => format!("({name} : {})", t.text(p, full)),
+                None => name.clone(),
+            };
+        }
         let mut out = String::new();
         let mut from = self.start;
         if let Node::Done { names, .. } = &self.node {
@@ -153,6 +198,7 @@ impl Reading {
             p.prec.may_be_child(child, parent, left) && !p.prec.may_be_child(parent, child, !left)
         };
         match (&self.kind, &part.kind) {
+            (_, Kind::Binder) => true,
             _ if part.end == part.start + 1 => true,
             (_, Kind::Applied | Kind::AppliedToList) => true,
             (_, Kind::Item) if full || self.kind == Kind::Pattern => p.toks[part.end - 1].tok == GenTok::RParen,
@@ -221,9 +267,9 @@ struct Sentence<'p, 'a> {
     outside: Vec<bool>,
     /// Some ∀-like form starts outside all brackets.
     has_forms: bool,
-    cells: BTreeMap<(usize, usize), Cell>,
-    fills: BTreeMap<(usize, usize, usize, usize), Fills>,
-    atoms: BTreeMap<usize, Option<(usize, GenTerm)>>,
+    cells: BTreeMap<(usize, usize, Vec<String>), Cell>,
+    fills: BTreeMap<(usize, usize, usize, usize, Vec<String>), Fills>,
+    atoms: BTreeMap<(usize, Vec<String>), Option<(usize, GenTerm)>>,
     steps: usize,
 }
 
@@ -290,6 +336,7 @@ impl<'a> Parser<'a> {
         if stuck {
             let pattern = [a, b].into_iter().find_map(|r| match &r.node {
                 Node::Filled { pattern: Some(pattern), .. } => Some(format!("句式「{pattern}」")),
+                Node::FilledMixfix { tmpl, .. } => Some(format!("句式「{}」", tmpl.raw_pattern)),
                 _ => None,
             });
             let which = pattern.unwrap_or_else(|| String::from("没有括号的那一种"));
@@ -372,8 +419,13 @@ impl<'p, 'a> Sentence<'p, 'a> {
         if self.outside[at - self.start] { token_lit(&p.toks[at].tok) } else { None }
     }
 
+    fn given_key(&self) -> Vec<String> {
+        self.p.shared.given.borrow().clone()
+    }
+
     fn read(&mut self, i: usize, j: usize) -> R<Cell> {
-        if let Some(known) = self.cells.get(&(i, j)) {
+        let key = (i, j, self.given_key());
+        if let Some(known) = self.cells.get(&key) {
             return Ok(known.clone());
         }
         let mut found = Found { start: i, end: j, readings: Vec::new() };
@@ -381,7 +433,7 @@ impl<'p, 'a> Sentence<'p, 'a> {
             self.inside(1, |s| s.read_new(i, j, &mut found))?;
         }
         let cell = Rc::new(found.readings);
-        self.cells.insert((i, j), cell.clone());
+        self.cells.insert(key, cell.clone());
         Ok(cell)
     }
 
@@ -489,21 +541,100 @@ impl<'p, 'a> Sentence<'p, 'a> {
     fn read_patterns(&mut self, i: usize, j: usize, found: &mut Found) -> R<()> {
         for (n, tmpl) in self.p.notations.mixfix_templates().iter().enumerate() {
             for (tail, by) in self.fill(n, 0, i, j)?.iter() {
-                let slots = tmpl.parts.iter().filter_map(|part| match part {
-                    MixfixPart::Hole(slot) => Some(slot.clone()),
-                    MixfixPart::Lit(_) => None,
-                });
-                let (body, slots) = (tmpl.body.clone(), slots.collect());
-                let node = Node::Filled { body, slots, words: tmpl.words(), by: by.clone(), pattern: Some(tmpl.raw_pattern.clone()) };
+                let node = Node::FilledMixfix { tmpl: tmpl.clone(), by: by.clone() };
                 found.add(Kind::Pattern, *tail, node);
             }
         }
         Ok(())
     }
 
+    /// Match `toks[i..cut]` as a single binder slot (`v`, or `(v : ty)` when `allow_ty`).
+    /// Strictly refuses bare `v : ty` (Rule A1 / WEN-CORE-SPEC §4: no `:` in mixfix).
+    fn match_binder_span(&mut self, i: usize, cut: usize, allow_ty: bool) -> R<Option<(String, Rc<Reading>)>> {
+        if i >= cut {
+            return Ok(None);
+        }
+        // Bare single binder identifier: `v` (or `_`)
+        if cut == i + 1 {
+            let mut sub = self.p.part(i, cut);
+            let Ok(name) = sub.bind_ident("绑定名") else {
+                return Ok(None);
+            };
+            if sub.i != cut {
+                return Ok(None);
+            }
+            return Ok(Some((
+                name.clone(),
+                Rc::new(Reading {
+                    kind: Kind::Binder,
+                    start: i,
+                    end: cut,
+                    tail: false,
+                    node: Node::Binder { name, ty: None },
+                }),
+            )));
+        }
+        // Typed binder: strictly parenthesized `(v : ty)`
+        if allow_ty
+            && cut >= i + 5
+            && self.p.toks[i].tok == GenTok::LParen
+            && self.p.toks[cut - 1].tok == GenTok::RParen
+            && self.p.toks[i + 2].tok == GenTok::Colon
+        {
+            // Verify the opening `(` at `i` matches the closing `)` at `cut - 1`.
+            let mut depth = 0usize;
+            for k in i..cut - 1 {
+                match self.p.toks[k].tok {
+                    GenTok::LParen => depth += 1,
+                    GenTok::RParen => {
+                        depth = depth.saturating_sub(1);
+                        if depth == 0 {
+                            return Ok(None);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            if depth != 1 {
+                return Ok(None);
+            }
+            let mut sub = self.p.part(i + 1, i + 2);
+            let Ok(name) = sub.bind_ident("绑定名") else {
+                return Ok(None);
+            };
+            if sub.i != i + 2 {
+                return Ok(None);
+            }
+            let Some(mut ty_term) = self.p.read_blank(i + 3, cut - 1)? else {
+                return Ok(None);
+            };
+            if ty_term == GenTerm::Hole {
+                ty_term = GenTerm::Omitted;
+            }
+            let ty_reading = Rc::new(Reading {
+                kind: Kind::Item,
+                start: i + 3,
+                end: cut - 1,
+                tail: false,
+                node: Node::Done { term: ty_term, names: Vec::new() },
+            });
+            return Ok(Some((
+                name.clone(),
+                Rc::new(Reading {
+                    kind: Kind::Binder,
+                    start: i,
+                    end: cut,
+                    tail: false,
+                    node: Node::Binder { name, ty: Some(ty_reading) },
+                }),
+            )));
+        }
+        Ok(None)
+    }
+
     /// The ways to read `toks[i..j]` by `parts[at..]` of the `n`th pattern.
     fn fill(&mut self, n: usize, at: usize, i: usize, j: usize) -> R<Fills> {
-        let key = (n, at, i, j);
+        let key = (n, at, i, j, self.given_key());
         if let Some(known) = self.fills.get(&key) {
             return Ok(known.clone());
         }
@@ -522,11 +653,53 @@ impl<'p, 'a> Sentence<'p, 'a> {
                 found = self.read(i, j)?.iter().map(|r| (r.tail, vec![r.clone()])).collect();
                 keep_two(&mut found);
             }
+            (Some(MixfixPart::Binder { ty, .. }), Some(MixfixPart::Lit(next))) => {
+                let allow_ty = ty.is_some();
+                let next = next.clone();
+                self.fill_binder_up_to(&next, allow_ty, (n, at, i, j), &mut found)?;
+            }
+            (Some(MixfixPart::Binder { ty, .. }), None) => {
+                let allow_ty = ty.is_some();
+                if let Some((_, br)) = self.match_binder_span(i, j, allow_ty)? {
+                    found.push((false, vec![br]));
+                }
+            }
             _ => {}
         }
         let fills = Rc::new(found);
         self.fills.insert(key, fills.clone());
         Ok(fills)
+    }
+
+    #[inline(never)]
+    fn fill_binder_up_to(
+        &mut self,
+        next: &str,
+        allow_ty: bool,
+        (n, at, i, j): (usize, usize, usize, usize),
+        found: &mut Vec<(bool, Vec<Rc<Reading>>)>,
+    ) -> R<()> {
+        for cut in i + 1..j {
+            if self.word(cut) != Some(next) {
+                continue;
+            }
+            let Some((bname, br)) = self.match_binder_span(i, cut, allow_ty)? else {
+                continue;
+            };
+            let saved_given = self.p.shared.given.borrow().len();
+            self.p.give(&bname);
+            let rest = self.fill(n, at + 2, cut + 1, j);
+            self.p.shared.given.borrow_mut().truncate(saved_given);
+            let rest = rest?;
+            if rest.is_empty() {
+                continue;
+            }
+            for (tail, by) in rest.iter() {
+                found.push((*tail, [br.clone()].into_iter().chain(by.iter().cloned()).collect()));
+            }
+            keep_two(found);
+        }
+        Ok(())
     }
 
     /// The same where `parts[at]` is a blank and the word `next` comes after it.
@@ -592,13 +765,15 @@ impl<'p, 'a> Sentence<'p, 'a> {
             head = GenTerm::App { head: Box::new(head), args };
         }
         // One word and no more: what follows starts another item or is a sign.
-        starts.retain(|&at| matches!(self.atoms.get(&at), Some(Some((end, _))) if *end == at + 1));
+        let gk = self.given_key();
+        starts.retain(|&at| matches!(self.atoms.get(&(at, gk.clone())), Some(Some((end, _))) if *end == at + 1));
         Ok(Some((kind, head, starts)))
     }
 
     /// The item at `i` with the postfix signs after it, as far as `j`, and where it ends.
     fn item(&mut self, i: usize, j: usize) -> R<Option<(usize, GenTerm)>> {
-        if !self.atoms.contains_key(&i) {
+        let akey = (i, self.given_key());
+        if !self.atoms.contains_key(&akey) {
             let mut here = self.p.part(i, self.end);
             let given = here.shared.given.borrow().len();
             let read = here.parse_atom();
@@ -608,9 +783,9 @@ impl<'p, 'a> Sentence<'p, 'a> {
                 Err(e) if e.leaves_reading_open() => return Err(e),
                 Err(_) => None,
             };
-            self.atoms.insert(i, atom);
+            self.atoms.insert(akey.clone(), atom);
         }
-        let Some((mut at, mut t)) = self.atoms[&i].clone() else { return Ok(None) };
+        let Some((mut at, mut t)) = self.atoms[&akey].clone() else { return Ok(None) };
         if at > j {
             return Ok(None);
         }

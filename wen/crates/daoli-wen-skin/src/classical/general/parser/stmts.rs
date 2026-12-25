@@ -267,13 +267,17 @@ impl<'a> Parser<'a> {
     }
 
     /// True if tokens from `self.i` form a non-empty run of bare binder identifiers
-    /// immediately followed by `,` (for `∀ x, body` / `∃ x y, body`).
+    /// (or binder slots when `allow_slots`) immediately followed by `,` (for `∀ x, body`).
     pub(super) fn has_untyped_binder_tail(&self) -> bool {
         let mut j = self.i;
         let mut count = 0usize;
         while let Some(tk) = self.toks.get(j) {
             match &tk.tok {
                 GenTok::Ident(s) if !is_reserved(s) => {
+                    count += 1;
+                    j += 1;
+                }
+                GenTok::Slot(_) if self.allow_slots => {
                     count += 1;
                     j += 1;
                 }
@@ -301,16 +305,18 @@ impl<'a> Parser<'a> {
             } else if self.at(&GenTok::LBracket) {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RBracket, false)?);
-            } else if matches!(self.peek(), Some(GenTok::Ident(s)) if !is_reserved(s))
+            } else if (matches!(self.peek(), Some(GenTok::Ident(s)) if !is_reserved(s))
+                || (self.allow_slots && matches!(self.peek(), Some(GenTok::Slot(_)))))
                 && self.has_untyped_binder_tail()
             {
-                while let Some(GenTok::Ident(s)) = self.peek() {
-                    if is_reserved(s) {
-                        break;
+                while matches!(self.peek(), Some(GenTok::Ident(s)) if !is_reserved(s))
+                    || (self.allow_slots && matches!(self.peek(), Some(GenTok::Slot(_))))
+                {
+                    let (name, origin) = self.bind_ident_or_slot("参数名")?;
+                    if origin == BinderOrigin::Own {
+                        self.give(&name);
                     }
-                    let name = self.bind_ident("参数名")?;
-                    self.give(&name);
-                    out.push(GenBinder { name, ty: GenTerm::Omitted, implicit: false });
+                    out.push(GenBinder { name, ty: GenTerm::Omitted, implicit: false, origin });
                 }
                 break;
             } else {
@@ -336,10 +342,14 @@ impl<'a> Parser<'a> {
             } else if self.at(&GenTok::LBracket) {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RBracket, false)?);
-            } else if matches!(self.peek(), Some(GenTok::Ident(s)) if !is_reserved(s)) {
-                let name = self.bind_ident("参数名")?;
-                self.give(&name);
-                out.push(GenBinder { name, ty: GenTerm::Omitted, implicit: false });
+            } else if matches!(self.peek(), Some(GenTok::Ident(s)) if !is_reserved(s))
+                || (self.allow_slots && matches!(self.peek(), Some(GenTok::Slot(_))))
+            {
+                let (name, origin) = self.bind_ident_or_slot("参数名")?;
+                if origin == BinderOrigin::Own {
+                    self.give(&name);
+                }
+                out.push(GenBinder { name, ty: GenTerm::Omitted, implicit: false, origin });
             } else {
                 break;
             }
@@ -365,6 +375,10 @@ impl<'a> Parser<'a> {
                     return false;
                 }
                 GenTok::Ident(_) => {
+                    count += 1;
+                    j += 1;
+                }
+                GenTok::Slot(_) if self.allow_slots => {
                     count += 1;
                     j += 1;
                 }
@@ -397,17 +411,21 @@ impl<'a> Parser<'a> {
     pub(super) fn parse_binder_group_inner(&mut self, close: GenTok, implicit: bool) -> R<Vec<GenBinder>> {
         let mut names = Vec::new();
         let mut seen = BTreeSet::new();
-        while matches!(self.peek(), Some(GenTok::Ident(_))) {
-            let name = self.bind_ident("参数名")?;
-            if name != "_" && !seen.insert(name.clone()) {
+        while matches!(self.peek(), Some(GenTok::Ident(_)))
+            || (self.allow_slots && matches!(self.peek(), Some(GenTok::Slot(_))))
+        {
+            let (name, origin) = self.bind_ident_or_slot("参数名")?;
+            if origin == BinderOrigin::Own && name != "_" && !seen.insert(name.clone()) {
                 return self.err(
                     "E-GEN-SYNTAX",
                     format!("绑定组内参数名「{}」重复", name),
                 );
             }
-            names.push(name);
+            names.push((name, origin));
             if self.eat(&GenTok::Comma) || self.eat(&GenTok::Pause) {
-                if !matches!(self.peek(), Some(GenTok::Ident(_))) {
+                if !matches!(self.peek(), Some(GenTok::Ident(_)))
+                    && !(self.allow_slots && matches!(self.peek(), Some(GenTok::Slot(_))))
+                {
                     return self.err("E-GEN-SYNTAX", "绑定组逗号/顿号后缺少参数名");
                 }
             }
@@ -421,10 +439,14 @@ impl<'a> Parser<'a> {
             ty = GenTerm::Omitted;
         }
         self.expect(&close, "闭合括号")?;
-        names.iter().for_each(|name| self.give(name));
+        for (name, origin) in &names {
+            if *origin == BinderOrigin::Own {
+                self.give(name);
+            }
+        }
         Ok(names
             .into_iter()
-            .map(|name| GenBinder { name, ty: ty.clone(), implicit })
+            .map(|(name, origin)| GenBinder { name, ty: ty.clone(), implicit, origin })
             .collect())
     }
 

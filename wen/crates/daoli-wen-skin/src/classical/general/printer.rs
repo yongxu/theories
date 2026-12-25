@@ -624,6 +624,9 @@ fn match_author_mixfix<'a>(
 ) -> Option<(&'a MixfixTemplate, BTreeMap<&'a str, usize>)> {
     let mut found: Option<(&'a MixfixTemplate, BTreeMap<&'a str, usize>)> = None;
     for tmpl in notations.mixfix_templates() {
+        if tmpl.has_binder_slots() {
+            continue;
+        }
         let GenTerm::App { head, args: body_args } = &tmpl.body else {
             continue;
         };
@@ -994,7 +997,7 @@ fn render_term_prec(
                                 || notations.get_prefix(l).is_some()
                                 || notations.get_postfix(l).is_some()
                         }
-                        MixfixPart::Hole(_) => false,
+                        MixfixPart::Hole(_) | MixfixPart::Binder { .. } => false,
                     });
                     let mut parts = Vec::with_capacity(tmpl.parts.len());
                     for (idx, part) in tmpl.parts.iter().enumerate() {
@@ -1006,6 +1009,7 @@ fn render_term_prec(
                                 let inner_bp = if has_sign { 90 } else if inside { ARROW + 1 } else { 81 };
                                 parts.push(render_term_prec(arg, notations, prec, ParentCtx::Bp(inner_bp), implicits));
                             }
+                            MixfixPart::Binder { .. } => {}
                         }
                     }
                     return wrap_for_ctx(parts.join(" "), ctx, prec, None, PHRASE);

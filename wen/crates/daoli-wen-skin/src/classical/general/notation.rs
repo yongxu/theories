@@ -36,12 +36,31 @@ pub enum GenLevel {
     InferSortOf(Box<GenTerm>),
 }
 
+/// Origin of a binder in a [`GenTerm`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum BinderOrigin {
+    /// Ordinary binder (user-written directly, or template's own binder).
+    #[default]
+    Own,
+    /// Uninstantiated binder slot `〔x〕` inside a `句曰` template body.
+    Slot,
+    /// Instantiated binder coming from a user binder slot in an expanded `句曰`.
+    FromSlot,
+}
+
 /// Binder in a [`GenTerm`].
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct GenBinder {
     pub name: String,
     pub ty: GenTerm,
     pub implicit: bool,
+    pub origin: BinderOrigin,
+}
+
+impl GenBinder {
+    pub fn plain(name: String, ty: GenTerm, implicit: bool) -> Self {
+        Self { name, ty, implicit, origin: BinderOrigin::Own }
+    }
 }
 
 /// Match arm in a [`GenTerm`].
@@ -113,6 +132,7 @@ pub enum GenTerm {
         ty: Box<GenTerm>,
         val: Box<GenTerm>,
         body: Box<GenTerm>,
+        origin: BinderOrigin,
     },
     Match {
         scrutinee: Box<GenTerm>,
@@ -123,15 +143,17 @@ pub enum GenTerm {
         name: String,
         ty: Box<GenTerm>,
         body: Box<GenTerm>,
+        origin: BinderOrigin,
     },
     /// `省型(e)`: recover the inferred type of `e`.
     InferType(Box<GenTerm>),
     /// `省境(T)`: the one variable of type `T` among those its writer can see.
     InferCtx(Box<GenTerm>),
     /// What was said in a blank of a form (`said`): of the variables in sight there,
-    /// the nearest `binders` are the form's own, and whoever said it cannot see them.
+    /// those at 0-based innermost offsets `hidden` are the form's own, and whoever
+    /// said it cannot see them.
     InBlank {
-        binders: usize,
+        hidden: Vec<usize>,
         said: Box<GenTerm>,
     },
     /// `步证`: `起 e0 = e1 由 pf1 = e2 由 pf2 止`.
@@ -245,6 +267,8 @@ pub enum MixfixPart {
     Lit(String),
     /// Named expression hole `〔name〕`.
     Hole(String),
+    /// Named binder slot `〔定 name〕` or `〔定 name : ty〕`.
+    Binder { name: String, ty: Option<String> },
 }
 
 /// One general mixfix sentence template (`句曰 「...」 := body`).
@@ -264,9 +288,48 @@ impl MixfixTemplate {
             match p {
                 MixfixPart::Lit(w) => *words.last_mut().unwrap() |= w.chars().any(char::is_alphanumeric),
                 MixfixPart::Hole(_) => words.push(false),
+                MixfixPart::Binder { ty: Some(_), .. } => words.push(false),
+                MixfixPart::Binder { ty: None, .. } => {}
             }
         }
         words
+    }
+
+    pub(super) fn has_binder_slots(&self) -> bool {
+        self.parts.iter().any(|p| matches!(p, MixfixPart::Binder { .. }))
+    }
+
+    /// Declared binder-name slots.
+    pub(super) fn binder_slot_names(&self) -> BTreeSet<String> {
+        self.parts
+            .iter()
+            .filter_map(|p| match p {
+                MixfixPart::Binder { name, .. } => Some(name.clone()),
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// Map from binder type slot name -> owning binder slot name.
+    pub(super) fn binder_ty_owners(&self) -> BTreeMap<String, String> {
+        self.parts
+            .iter()
+            .filter_map(|p| match p {
+                MixfixPart::Binder { name, ty: Some(t) } => Some((t.clone(), name.clone())),
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// Compute for each expression/type slot which binder slots enclose it in `body`.
+    /// A binder type slot `T` of `〔定 x : T〕` is never captured by `x`.
+    pub(super) fn bound_by_map(&self) -> BTreeMap<String, BTreeSet<String>> {
+        let binders = self.binder_slot_names();
+        let ty_owners = self.binder_ty_owners();
+        let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+        let mut active = Vec::new();
+        collect_slot_enclosing(&self.body, &binders, &ty_owners, &mut active, &mut out);
+        out
     }
 }
 
@@ -379,6 +442,15 @@ impl NotationTable {
                 format!("记法「{}」的两个占位符不能同名（「{}」）", note.symbol, note.slots[0]),
             ));
         }
+        // Check that OpNotation body contains no binder slots (only `句曰` supports binder slots).
+        let mut binder_slot_refs = BTreeSet::new();
+        collect_binder_slot_positions(&note.body, &mut binder_slot_refs);
+        if let Some(bs) = binder_slot_refs.iter().next() {
+            return Err(NotationError::new(
+                "E-GEN-NOTE",
+                format!("记法「{}」不支持绑定变量槽〔{}〕，请使用「句曰」声明带绑定槽的句式", note.symbol, bs),
+            ));
+        }
         // Check that all slots referenced in body are declared.
         let mut refs = BTreeSet::new();
         collect_slots(&note.body, &mut refs);
@@ -467,14 +539,14 @@ impl NotationTable {
                 format!("句式「{}」须包含至少一个固定词/记号以锚定句式", tmpl.raw_pattern),
             ));
         }
-        // Forbid two adjacent holes with no separator literal between them (always ambiguous).
-        if tmpl.parts.windows(2).any(|w| matches!(w, [MixfixPart::Hole(_), MixfixPart::Hole(_)])) {
+        // Forbid two adjacent non-literal slots with no separator literal between them (always ambiguous).
+        if tmpl.parts.windows(2).any(|w| !matches!(w[0], MixfixPart::Lit(_)) && !matches!(w[1], MixfixPart::Lit(_))) {
             return Err(NotationError::new(
                 "E-GEN-NOTE",
-                format!("句式「{}」中两个〔占位符〕不得直接相邻（缺乏分隔词必生歧义）", tmpl.raw_pattern),
+                format!("句式「{}」中两个〔占位符/绑定槽〕不得直接相邻（缺乏分隔词必生歧义）", tmpl.raw_pattern),
             ));
         }
-        // Check duplicate slot names.
+        // Check duplicate slot names across holes, binder names, and binder type slots.
         let mut seen = BTreeSet::new();
         for s in &tmpl.slots {
             if !seen.insert(s.clone()) {
@@ -484,20 +556,35 @@ impl NotationTable {
                 ));
             }
         }
-        // Check body slot references.
-        let mut refs = BTreeSet::new();
-        collect_slots(&tmpl.body, &mut refs);
-        for r in &refs {
-            if !seen.contains(r) {
+        // Audit binder slots, binder type slots, and expression holes (scope + zero silent drops).
+        let binder_slots = tmpl.binder_slot_names();
+        let ty_owners = tmpl.binder_ty_owners();
+        let mut audit = SlotAudit {
+            pattern: &tmpl.raw_pattern,
+            declared: &seen,
+            binder_slots: &binder_slots,
+            ty_owners: &ty_owners,
+            active_binders: Vec::new(),
+            used_binders: BTreeSet::new(),
+            used_expr_slots: BTreeSet::new(),
+            hole_scopes: BTreeMap::new(),
+        };
+        audit.check(&tmpl.body)?;
+        // Zero silent slot drops: every declared binder slot must be bound >= 1 time,
+        // and every declared expression / binder-type slot must be referenced >= 1 time.
+        for b in &binder_slots {
+            if !audit.used_binders.contains(b) {
                 return Err(NotationError::new(
                     "E-GEN-NOTE",
-                    format!("句式「{}」展开式引用了未声明的占位符「{}」", tmpl.raw_pattern, r),
+                    format!(
+                        "句式「{}」声明了绑定槽「{}」，但在展开式中未作为绑定变量使用（禁止静默忽略参数）",
+                        tmpl.raw_pattern, b
+                    ),
                 ));
             }
         }
-        // Check that every declared slot is actually used in body (zero silent drops).
         for s in &tmpl.slots {
-            if !refs.contains(s) {
+            if !binder_slots.contains(s) && !audit.used_expr_slots.contains(s) {
                 return Err(NotationError::new(
                     "E-GEN-NOTE",
                     format!(
@@ -507,7 +594,7 @@ impl NotationTable {
                 ));
             }
         }
-        // Refuse structurally identical skeleton (same sequence of literals & hole positions).
+        // Refuse structurally identical skeleton (same sequence of literals & hole/binder positions).
         let skel = mixfix_skeleton(&tmpl.parts);
         for existing in &self.mixfix {
             if mixfix_skeleton(&existing.parts) == skel {
@@ -541,7 +628,7 @@ impl NotationTable {
         let ops = self.prefix.keys().chain(self.infix.keys()).chain(self.postfix.keys());
         let words = self.mixfix.iter().flat_map(|m| &m.parts).filter_map(|p| match p {
             MixfixPart::Lit(w) => Some(w),
-            MixfixPart::Hole(_) => None,
+            MixfixPart::Hole(_) | MixfixPart::Binder { .. } => None,
         });
         ops.chain(words).cloned().collect()
     }
@@ -568,6 +655,32 @@ impl NotationTable {
         let env = slots.iter().cloned().zip(said.into_iter().enumerate().map(blank)).collect();
         let term = instantiate_template(body, &env);
         if marked { GenTerm::Phrase { words, body: Box::new(term) } } else { term }
+    }
+
+    /// Instantiate a [`MixfixTemplate`] that may declare binder slots as well as expression holes.
+    pub(super) fn fill_mixfix(
+        &self,
+        tmpl: &MixfixTemplate,
+        expr_said: Vec<(String, GenTerm)>,
+        binder_env: BTreeMap<String, String>,
+    ) -> GenTerm {
+        let marked = self.mark_blanks;
+        let mut expr_env = BTreeMap::new();
+        for (at, (slot, said)) in expr_said.into_iter().enumerate() {
+            let val = if marked {
+                GenTerm::Blank { at, said: Box::new(said) }
+            } else {
+                said
+            };
+            expr_env.insert(slot, val);
+        }
+        let bound_by = tmpl.bound_by_map();
+        let term = instantiate_template_with_binders(&tmpl.body, &expr_env, &binder_env, &bound_by);
+        if marked {
+            GenTerm::Phrase { words: tmpl.words(), body: Box::new(term) }
+        } else {
+            term
+        }
     }
 
     /// Snapshot all active notations in deterministic canonical order.
@@ -611,9 +724,360 @@ fn mixfix_skeleton(parts: &[MixfixPart]) -> Vec<Option<&str>> {
         .iter()
         .map(|p| match p {
             MixfixPart::Lit(s) => Some(s.as_str()),
-            MixfixPart::Hole(_) => None,
+            MixfixPart::Hole(_) | MixfixPart::Binder { .. } => None,
         })
         .collect()
+}
+
+/// Collect all binder-slot names appearing in binder positions of `t`.
+fn collect_binder_slot_positions(t: &GenTerm, out: &mut BTreeSet<String>) {
+    each_part(t, &mut |p| match p {
+        GenTerm::Forall { binders, .. } | GenTerm::Fun { binders, .. } => {
+            for b in binders {
+                if b.origin == BinderOrigin::Slot {
+                    out.insert(b.name.clone());
+                }
+            }
+        }
+        GenTerm::Let { name, origin: BinderOrigin::Slot, .. }
+        | GenTerm::Fix { name, origin: BinderOrigin::Slot, .. } => {
+            out.insert(name.clone());
+        }
+        _ => {}
+    });
+}
+
+struct SlotAudit<'a> {
+    pattern: &'a str,
+    declared: &'a BTreeSet<String>,
+    binder_slots: &'a BTreeSet<String>,
+    ty_owners: &'a BTreeMap<String, String>,
+    active_binders: Vec<String>,
+    used_binders: BTreeSet<String>,
+    used_expr_slots: BTreeSet<String>,
+    hole_scopes: BTreeMap<String, BTreeSet<String>>,
+}
+
+impl<'a> SlotAudit<'a> {
+    fn check(&mut self, t: &GenTerm) -> Result<(), NotationError> {
+        match t {
+            GenTerm::Prop
+            | GenTerm::Ident(_)
+            | GenTerm::Word(_)
+            | GenTerm::Hole
+            | GenTerm::Omitted
+            | GenTerm::Refl => Ok(()),
+            GenTerm::Type(l) | GenTerm::Sort(l) => self.check_level(l),
+            GenTerm::Slot(s) => {
+                if !self.declared.contains(s) {
+                    return Err(NotationError::new(
+                        "E-GEN-NOTE",
+                        format!("句式「{}」展开式引用了未声明的占位符「{}」", self.pattern, s),
+                    ));
+                }
+                if self.binder_slots.contains(s) {
+                    if !self.active_binders.iter().any(|b| b == s) {
+                        return Err(NotationError::new(
+                            "E-GEN-NOTE",
+                            format!(
+                                "句式「{}」的绑定槽「{}」只能在其绑定作用域内引用，不得在作用域外使用",
+                                self.pattern, s
+                            ),
+                        ));
+                    }
+                    return Ok(());
+                }
+                self.used_expr_slots.insert(s.clone());
+                if !self.ty_owners.contains_key(s) {
+                    let cur_scope: BTreeSet<String> = self.active_binders.iter().cloned().collect();
+                    if let Some(prev) = self.hole_scopes.get(s) {
+                        if *prev != cur_scope {
+                            return Err(NotationError::new(
+                                "E-GEN-NOTE",
+                                format!(
+                                    "句式「{}」的占位符「{}」在展开式中同时出现在不同绑定槽作用域下（作用域不一致）",
+                                    self.pattern, s
+                                ),
+                            ));
+                        }
+                    } else {
+                        self.hole_scopes.insert(s.clone(), cur_scope);
+                    }
+                }
+                Ok(())
+            }
+            GenTerm::Inst { levels, .. } => {
+                for l in levels {
+                    self.check_level(l)?;
+                }
+                Ok(())
+            }
+            GenTerm::Arrow { doms, cod } => {
+                for d in doms {
+                    self.check(d)?;
+                }
+                self.check(cod)
+            }
+            GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
+                let outer = self.active_binders.len();
+                for b in binders {
+                    self.check(&b.ty)?;
+                    if b.origin == BinderOrigin::Slot {
+                        self.push_binder_slot(&b.name)?;
+                    }
+                }
+                let res = self.check(body);
+                self.active_binders.truncate(outer);
+                res
+            }
+            GenTerm::App { head, args } => {
+                self.check(head)?;
+                for a in args {
+                    self.check(a)?;
+                }
+                Ok(())
+            }
+            GenTerm::Let { name, ty, val, body, origin } => {
+                self.check(ty)?;
+                self.check(val)?;
+                let outer = self.active_binders.len();
+                if *origin == BinderOrigin::Slot {
+                    self.push_binder_slot(name)?;
+                }
+                let res = self.check(body);
+                self.active_binders.truncate(outer);
+                res
+            }
+            GenTerm::Fix { name, ty, body, origin } => {
+                self.check(ty)?;
+                let outer = self.active_binders.len();
+                if *origin == BinderOrigin::Slot {
+                    self.push_binder_slot(name)?;
+                }
+                let res = self.check(body);
+                self.active_binders.truncate(outer);
+                res
+            }
+            GenTerm::Match { scrutinee, motive, arms } => {
+                self.check(scrutinee)?;
+                self.check(motive)?;
+                for arm in arms {
+                    self.check(&arm.body)?;
+                }
+                Ok(())
+            }
+            GenTerm::InferType(e)
+            | GenTerm::InferCtx(e)
+            | GenTerm::InBlank { said: e, .. }
+            | GenTerm::Phrase { body: e, .. }
+            | GenTerm::Bracketed(e)
+            | GenTerm::Blank { said: e, .. } => self.check(e),
+            GenTerm::Change { what, body } => {
+                for (_, val) in what {
+                    self.check(val)?;
+                }
+                self.check(body)
+            }
+            GenTerm::EqChain { start, steps } => {
+                self.check(start)?;
+                for st in steps {
+                    self.check(&st.rhs)?;
+                    match &st.justification {
+                        EqJustification::DefEq => {}
+                        EqJustification::Proof(pf) | EqJustification::SymProof(pf) => self.check(pf)?,
+                        EqJustification::Rewrite { eq, .. } => self.check(eq)?,
+                    }
+                }
+                Ok(())
+            }
+            GenTerm::RuleCall { args, .. } | GenTerm::Construct(args) => {
+                for a in args {
+                    self.check(a)?;
+                }
+                Ok(())
+            }
+            GenTerm::Unpack { scrutinee, body, .. } => {
+                self.check(scrutinee)?;
+                self.check(body)
+            }
+            GenTerm::Rewrite { eq, body, .. } => {
+                self.check(eq)?;
+                self.check(body)
+            }
+        }
+    }
+
+    fn push_binder_slot(&mut self, name: &str) -> Result<(), NotationError> {
+        if !self.binder_slots.contains(name) {
+            return Err(NotationError::new(
+                "E-GEN-NOTE",
+                format!(
+                    "句式「{}」展开式将「{}」用作绑定变量槽，但它未以「〔定 {}〕」声明为绑定槽",
+                    self.pattern, name, name
+                ),
+            ));
+        }
+        if self.active_binders.iter().any(|b| b == name) {
+            return Err(NotationError::new(
+                "E-GEN-NOTE",
+                format!(
+                    "句式「{}」展开式在同一作用域内嵌套重复绑定了绑定槽「{}」（仅允许互不相交的兄弟作用域）",
+                    self.pattern, name
+                ),
+            ));
+        }
+        self.used_binders.insert(String::from(name));
+        self.active_binders.push(String::from(name));
+        Ok(())
+    }
+
+    fn check_level(&mut self, l: &GenLevel) -> Result<(), NotationError> {
+        match l {
+            GenLevel::Concrete(_) => Ok(()),
+            GenLevel::Succ(a) => self.check_level(a),
+            GenLevel::Max(a, b) | GenLevel::IMax(a, b) => {
+                self.check_level(a)?;
+                self.check_level(b)
+            }
+            GenLevel::InferOf(e) | GenLevel::InferSortOf(e) => self.check(e),
+        }
+    }
+}
+
+fn collect_slot_enclosing(
+    t: &GenTerm,
+    binders: &BTreeSet<String>,
+    ty_owners: &BTreeMap<String, String>,
+    active: &mut Vec<String>,
+    out: &mut BTreeMap<String, BTreeSet<String>>,
+) {
+    match t {
+        GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Word(_) | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl => {}
+        GenTerm::Type(l) | GenTerm::Sort(l) => collect_level_enclosing(l, binders, ty_owners, active, out),
+        GenTerm::Slot(s) => {
+            if !binders.contains(s) {
+                let mut set: BTreeSet<String> = active.iter().cloned().collect();
+                if let Some(owner) = ty_owners.get(s) {
+                    set.remove(owner);
+                }
+                out.entry(s.clone()).or_default().extend(set);
+            }
+        }
+        GenTerm::Inst { levels, .. } => {
+            for l in levels {
+                collect_level_enclosing(l, binders, ty_owners, active, out);
+            }
+        }
+        GenTerm::Arrow { doms, cod } => {
+            for d in doms {
+                collect_slot_enclosing(d, binders, ty_owners, active, out);
+            }
+            collect_slot_enclosing(cod, binders, ty_owners, active, out);
+        }
+        GenTerm::Forall { binders: bs, body } | GenTerm::Fun { binders: bs, body } => {
+            let outer = active.len();
+            for b in bs {
+                collect_slot_enclosing(&b.ty, binders, ty_owners, active, out);
+                if b.origin == BinderOrigin::Slot {
+                    active.push(b.name.clone());
+                }
+            }
+            collect_slot_enclosing(body, binders, ty_owners, active, out);
+            active.truncate(outer);
+        }
+        GenTerm::App { head, args } => {
+            collect_slot_enclosing(head, binders, ty_owners, active, out);
+            for a in args {
+                collect_slot_enclosing(a, binders, ty_owners, active, out);
+            }
+        }
+        GenTerm::Let { name, ty, val, body, origin } => {
+            collect_slot_enclosing(ty, binders, ty_owners, active, out);
+            collect_slot_enclosing(val, binders, ty_owners, active, out);
+            let outer = active.len();
+            if *origin == BinderOrigin::Slot {
+                active.push(name.clone());
+            }
+            collect_slot_enclosing(body, binders, ty_owners, active, out);
+            active.truncate(outer);
+        }
+        GenTerm::Fix { name, ty, body, origin } => {
+            collect_slot_enclosing(ty, binders, ty_owners, active, out);
+            let outer = active.len();
+            if *origin == BinderOrigin::Slot {
+                active.push(name.clone());
+            }
+            collect_slot_enclosing(body, binders, ty_owners, active, out);
+            active.truncate(outer);
+        }
+        GenTerm::Match { scrutinee, motive, arms } => {
+            collect_slot_enclosing(scrutinee, binders, ty_owners, active, out);
+            collect_slot_enclosing(motive, binders, ty_owners, active, out);
+            for arm in arms {
+                collect_slot_enclosing(&arm.body, binders, ty_owners, active, out);
+            }
+        }
+        GenTerm::InferType(e)
+        | GenTerm::InferCtx(e)
+        | GenTerm::InBlank { said: e, .. }
+        | GenTerm::Phrase { body: e, .. }
+        | GenTerm::Bracketed(e)
+        | GenTerm::Blank { said: e, .. } => collect_slot_enclosing(e, binders, ty_owners, active, out),
+        GenTerm::Change { what, body } => {
+            for (_, v) in what {
+                collect_slot_enclosing(v, binders, ty_owners, active, out);
+            }
+            collect_slot_enclosing(body, binders, ty_owners, active, out);
+        }
+        GenTerm::EqChain { start, steps } => {
+            collect_slot_enclosing(start, binders, ty_owners, active, out);
+            for st in steps {
+                collect_slot_enclosing(&st.rhs, binders, ty_owners, active, out);
+                match &st.justification {
+                    EqJustification::DefEq => {}
+                    EqJustification::Proof(pf) | EqJustification::SymProof(pf) => {
+                        collect_slot_enclosing(pf, binders, ty_owners, active, out);
+                    }
+                    EqJustification::Rewrite { eq, .. } => {
+                        collect_slot_enclosing(eq, binders, ty_owners, active, out);
+                    }
+                }
+            }
+        }
+        GenTerm::RuleCall { args, .. } | GenTerm::Construct(args) => {
+            for a in args {
+                collect_slot_enclosing(a, binders, ty_owners, active, out);
+            }
+        }
+        GenTerm::Unpack { scrutinee, body, .. } => {
+            collect_slot_enclosing(scrutinee, binders, ty_owners, active, out);
+            collect_slot_enclosing(body, binders, ty_owners, active, out);
+        }
+        GenTerm::Rewrite { eq, body, .. } => {
+            collect_slot_enclosing(eq, binders, ty_owners, active, out);
+            collect_slot_enclosing(body, binders, ty_owners, active, out);
+        }
+    }
+}
+
+fn collect_level_enclosing(
+    l: &GenLevel,
+    binders: &BTreeSet<String>,
+    ty_owners: &BTreeMap<String, String>,
+    active: &mut Vec<String>,
+    out: &mut BTreeMap<String, BTreeSet<String>>,
+) {
+    match l {
+        GenLevel::Concrete(_) => {}
+        GenLevel::Succ(a) => collect_level_enclosing(a, binders, ty_owners, active, out),
+        GenLevel::Max(a, b) | GenLevel::IMax(a, b) => {
+            collect_level_enclosing(a, binders, ty_owners, active, out);
+            collect_level_enclosing(b, binders, ty_owners, active, out);
+        }
+        GenLevel::InferOf(e) | GenLevel::InferSortOf(e) => {
+            collect_slot_enclosing(e, binders, ty_owners, active, out);
+        }
+    }
 }
 
 /// Collect all `GenTerm::Slot` names referenced in `t`.
@@ -845,7 +1309,9 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
             let mut b2 = bound.clone();
             for b in binders {
                 free_idents(&b.ty, &b2, out);
-                b2.insert(b.name.clone());
+                if b.origin != BinderOrigin::Slot {
+                    b2.insert(b.name.clone());
+                }
             }
             free_idents(body, &b2, out);
         }
@@ -855,11 +1321,13 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
                 free_idents(a, bound, out);
             }
         }
-        GenTerm::Let { name, ty, val, body } => {
+        GenTerm::Let { name, ty, val, body, origin } => {
             free_idents(ty, bound, out);
             free_idents(val, bound, out);
             let mut b2 = bound.clone();
-            b2.insert(name.clone());
+            if *origin != BinderOrigin::Slot {
+                b2.insert(name.clone());
+            }
             free_idents(body, &b2, out);
         }
         GenTerm::Match { scrutinee, motive, arms } => {
@@ -874,10 +1342,12 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
                 free_idents(&arm.body, &b2, out);
             }
         }
-        GenTerm::Fix { name, ty, body } => {
+        GenTerm::Fix { name, ty, body, origin } => {
             free_idents(ty, bound, out);
             let mut b2 = bound.clone();
-            b2.insert(name.clone());
+            if *origin != BinderOrigin::Slot {
+                b2.insert(name.clone());
+            }
             free_idents(body, &b2, out);
         }
         GenTerm::InferType(e) => free_idents(e, bound, out),
@@ -938,10 +1408,18 @@ fn free_idents_level(l: &GenLevel, bound: &BTreeSet<String>, out: &mut Around) {
     }
 }
 
-/// Settle a template by itself: its own words become [`GenTerm::Word`], and a
-/// binder that shares a name with one of them is renamed.
+/// Settle a template by itself: its own words become [`GenTerm::Word`], a
+/// binder that shares a name with one of them is renamed, any `FromSlot` from
+/// an inner expanded template becomes `Own` (it belongs to this template's body),
+/// and `BinderOrigin::Slot` stays untouched for later instantiation.
 pub(super) fn close_template(template: &GenTerm) -> GenTerm {
-    instantiate_template(template, &BTreeMap::new())
+    instantiate_template_inner(
+        template,
+        &BTreeMap::new(),
+        &BTreeMap::new(),
+        &BTreeMap::new(),
+        true,
+    )
 }
 
 /// Capture-avoiding instantiation of `GenTerm::Slot(k)` using `env`. What the
@@ -950,170 +1428,331 @@ pub fn instantiate_template(
     template: &GenTerm,
     env: &BTreeMap<String, GenTerm>,
 ) -> GenTerm {
-    let mut around = Around::default();
-    let empty = BTreeSet::new();
-    for v in env.values() {
-        free_idents(v, &empty, &mut around);
-    }
-    free_idents(template, &empty, &mut around);
-    subst_slots(template, env, &mut Vec::new(), &around.names)
+    instantiate_template_inner(template, env, &BTreeMap::new(), &BTreeMap::new(), false)
 }
 
-/// The template binders in scope, outermost first: as written, and as now called.
-type Own = Vec<(String, String)>;
+/// Capture-avoiding instantiation supporting both expression slots (`expr_env`)
+/// and binder slots (`binder_env`), where `bound_by[slot]` lists the binder
+/// slots that capture into `slot`.
+pub fn instantiate_template_with_binders(
+    template: &GenTerm,
+    expr_env: &BTreeMap<String, GenTerm>,
+    binder_env: &BTreeMap<String, String>,
+    bound_by: &BTreeMap<String, BTreeSet<String>>,
+) -> GenTerm {
+    instantiate_template_inner(template, expr_env, binder_env, bound_by, false)
+}
 
-/// Bind `name` in a template, under a new name if the old one is spoken for: by
-/// `avoid`, or by a binder around it that was itself renamed.
-fn bind_name(name: &str, own: &mut Own, avoid: &BTreeSet<String>) -> String {
+fn instantiate_template_inner(
+    template: &GenTerm,
+    expr_env: &BTreeMap<String, GenTerm>,
+    binder_env: &BTreeMap<String, String>,
+    bound_by: &BTreeMap<String, BTreeSet<String>>,
+    closing: bool,
+) -> GenTerm {
+    let empty = BTreeSet::new();
+    let mut template_around = Around::default();
+    free_idents(template, &empty, &mut template_around);
+    let mut avoid = template_around.names.clone();
+    let mut slot_frees: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for (k, v) in expr_env {
+        let mut ar = Around::default();
+        free_idents(v, &empty, &mut ar);
+        avoid.extend(ar.names.iter().cloned());
+        slot_frees.insert(k.clone(), ar.names);
+    }
+    for u in binder_env.values() {
+        if u != "_" {
+            avoid.insert(u.clone());
+        }
+    }
+    let ctx = SubstCtx {
+        expr_env,
+        binder_env,
+        bound_by,
+        template_words: &template_around.names,
+        slot_frees: &slot_frees,
+        avoid: &avoid,
+        closing,
+    };
+    let mut state = SubstState::default();
+    subst_slots(template, &ctx, &mut state)
+}
+
+struct SubstCtx<'a> {
+    expr_env: &'a BTreeMap<String, GenTerm>,
+    binder_env: &'a BTreeMap<String, String>,
+    bound_by: &'a BTreeMap<String, BTreeSet<String>>,
+    template_words: &'a BTreeSet<String>,
+    slot_frees: &'a BTreeMap<String, BTreeSet<String>>,
+    avoid: &'a BTreeSet<String>,
+    closing: bool,
+}
+
+struct OwnEntry {
+    said: String,
+    now: String,
+    is_user_slot: bool,
+    hidden_here: bool,
+}
+
+#[derive(Default)]
+struct SubstState {
+    own: Vec<OwnEntry>,
+    /// Active instantiated binder-slot renames `(slot_name, user_name, actual_name)`.
+    active_slot_renames: Vec<(String, String, String)>,
+}
+
+/// Bind a template-own binder `name`, under a fresh name if `name` is spoken for.
+fn bind_own_name(name: &str, state: &mut SubstState, avoid: &BTreeSet<String>) -> String {
     let mut new = String::from(name);
     let mut k = 0u32;
-    while avoid.contains(&new) || own.iter().any(|(said, now)| said != name && *now == new) {
+    while name != "_"
+        && (avoid.contains(&new)
+            || state
+                .own
+                .iter()
+                .any(|e| (!e.is_user_slot && e.said != name && e.now == new) || (e.is_user_slot && e.now == new)))
+    {
         new = format!("{name}_g{k}");
         k += 1;
     }
-    own.push((String::from(name), new.clone()));
+    state.own.push(OwnEntry {
+        said: String::from(name),
+        now: new.clone(),
+        is_user_slot: false,
+        hidden_here: false,
+    });
     new
 }
 
-/// What the reader said, put into a blank with the binders `own` around it. It is
-/// only marked if it can take a variable without naming it, by itself or by a rule.
-fn in_blank(said: &GenTerm, own: &Own) -> GenTerm {
-    let mut around = Around::default();
-    free_idents(said, &BTreeSet::new(), &mut around);
-    if own.is_empty() || !(around.looks || !around.rules.is_empty()) {
-        return said.clone();
+/// Bind a `BinderOrigin::Slot` named `slot` (or keep it intact during `close_template`).
+fn bind_slot_name(slot: &str, ctx: &SubstCtx<'_>, state: &mut SubstState) -> (String, BinderOrigin) {
+    let Some(user_name) = ctx.binder_env.get(slot) else {
+        // Closing template: keep binder slot intact, do not rename.
+        state.own.push(OwnEntry {
+            said: String::from(slot),
+            now: String::from(slot),
+            is_user_slot: true,
+            hidden_here: false,
+        });
+        return (String::from(slot), BinderOrigin::Slot);
+    };
+    if user_name == "_" {
+        state.own.push(OwnEntry {
+            said: String::from(slot),
+            now: String::from("_"),
+            is_user_slot: true,
+            hidden_here: false,
+        });
+        return (String::from("_"), BinderOrigin::FromSlot);
     }
-    GenTerm::InBlank { binders: own.len(), said: Box::new(said.clone()) }
+    let collides_unbound_slot = ctx.slot_frees.iter().any(|(k, frees)| {
+        let is_bound = ctx.bound_by.get(k).is_some_and(|bs| bs.contains(slot));
+        !is_bound && frees.contains(user_name)
+    });
+    let collides_active = state.own.iter().any(|e| e.now == *user_name);
+    let needs_rename = ctx.template_words.contains(user_name) || collides_unbound_slot || collides_active;
+    let actual = if !needs_rename {
+        user_name.clone()
+    } else {
+        let mut cand = format!("{user_name}_g0");
+        let mut k = 1u32;
+        while ctx.avoid.contains(&cand) || state.own.iter().any(|e| e.now == cand) {
+            cand = format!("{user_name}_g{k}");
+            k += 1;
+        }
+        cand
+    };
+    state.own.push(OwnEntry {
+        said: String::from(slot),
+        now: actual.clone(),
+        is_user_slot: true,
+        hidden_here: false,
+    });
+    state
+        .active_slot_renames
+        .push((String::from(slot), user_name.clone(), actual.clone()));
+    (actual, BinderOrigin::FromSlot)
 }
 
-fn subst_slots_level(
+/// Capture-avoidingly rename free occurrences of `from -> to` in `t` (skipping
+/// `Word`, `Inst`, `Hole`, and any inner binder that shadows `from`).
+fn rename_free_idents(t: &GenTerm, renames: &BTreeMap<String, String>) -> GenTerm {
+    if renames.is_empty() {
+        return t.clone();
+    }
+    let mut blocked = BTreeSet::new();
+    let mut avoid: BTreeSet<String> = renames.values().cloned().collect();
+    let mut ar = Around::default();
+    free_idents(t, &BTreeSet::new(), &mut ar);
+    avoid.extend(ar.names);
+    rename_rec(t, renames, &mut blocked, &avoid)
+}
+
+fn rename_level_rec(
     l: &GenLevel,
-    env: &BTreeMap<String, GenTerm>,
-    own: &mut Own,
+    renames: &BTreeMap<String, String>,
+    blocked: &mut BTreeSet<String>,
     avoid: &BTreeSet<String>,
 ) -> GenLevel {
     match l {
         GenLevel::Concrete(c) => GenLevel::Concrete(c.clone()),
-        GenLevel::Succ(a) => GenLevel::Succ(Box::new(subst_slots_level(a, env, own, avoid))),
+        GenLevel::Succ(a) => GenLevel::Succ(Box::new(rename_level_rec(a, renames, blocked, avoid))),
         GenLevel::Max(a, b) => GenLevel::Max(
-            Box::new(subst_slots_level(a, env, own, avoid)),
-            Box::new(subst_slots_level(b, env, own, avoid)),
+            Box::new(rename_level_rec(a, renames, blocked, avoid)),
+            Box::new(rename_level_rec(b, renames, blocked, avoid)),
         ),
         GenLevel::IMax(a, b) => GenLevel::IMax(
-            Box::new(subst_slots_level(a, env, own, avoid)),
-            Box::new(subst_slots_level(b, env, own, avoid)),
+            Box::new(rename_level_rec(a, renames, blocked, avoid)),
+            Box::new(rename_level_rec(b, renames, blocked, avoid)),
         ),
-        GenLevel::InferOf(e) => GenLevel::InferOf(Box::new(subst_slots(e, env, own, avoid))),
-        GenLevel::InferSortOf(e) => GenLevel::InferSortOf(Box::new(subst_slots(e, env, own, avoid))),
+        GenLevel::InferOf(e) => GenLevel::InferOf(Box::new(rename_rec(e, renames, blocked, avoid))),
+        GenLevel::InferSortOf(e) => GenLevel::InferSortOf(Box::new(rename_rec(e, renames, blocked, avoid))),
     }
 }
 
-fn subst_slots(
+fn rename_rec(
     t: &GenTerm,
-    env: &BTreeMap<String, GenTerm>,
-    own: &mut Own,
+    renames: &BTreeMap<String, String>,
+    blocked: &mut BTreeSet<String>,
     avoid: &BTreeSet<String>,
 ) -> GenTerm {
     match t {
-        GenTerm::Prop => GenTerm::Prop,
-        GenTerm::Hole => GenTerm::Hole,
-        GenTerm::Omitted => GenTerm::Omitted,
-        GenTerm::Refl => GenTerm::Refl,
-        GenTerm::Type(l) => GenTerm::Type(subst_slots_level(l, env, own, avoid)),
-        GenTerm::Sort(l) => GenTerm::Sort(subst_slots_level(l, env, own, avoid)),
-        GenTerm::Ident(s) => match own.iter().rev().find(|(said, _)| said == s) {
-            Some((_, now)) => GenTerm::Ident(now.clone()),
-            None => GenTerm::Word(s.clone()),
-        },
-        GenTerm::Word(s) => GenTerm::Word(s.clone()),
-        GenTerm::Slot(s) => env.get(s).map_or_else(|| t.clone(), |said| in_blank(said, own)),
-        GenTerm::InBlank { binders, said } => {
-            // `said` cannot see these, so nothing in it is under them.
-            let hidden = own.split_off(own.len() - binders);
-            let said = Box::new(subst_slots(said, env, own, avoid));
-            own.extend(hidden);
-            GenTerm::InBlank { binders: *binders, said }
+        GenTerm::Prop | GenTerm::Word(_) | GenTerm::Slot(_) | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl => {
+            t.clone()
+        }
+        GenTerm::Type(l) => GenTerm::Type(rename_level_rec(l, renames, blocked, avoid)),
+        GenTerm::Sort(l) => GenTerm::Sort(rename_level_rec(l, renames, blocked, avoid)),
+        GenTerm::Ident(s) => {
+            if !blocked.contains(s) {
+                if let Some(to) = renames.get(s) {
+                    return GenTerm::Ident(to.clone());
+                }
+            }
+            t.clone()
         }
         GenTerm::Inst { name, levels } => GenTerm::Inst {
             name: name.clone(),
-            levels: levels.iter().map(|l| subst_slots_level(l, env, own, avoid)).collect(),
+            levels: levels.iter().map(|l| rename_level_rec(l, renames, blocked, avoid)).collect(),
         },
         GenTerm::Arrow { doms, cod } => GenTerm::Arrow {
-            doms: doms.iter().map(|d| subst_slots(d, env, own, avoid)).collect(),
-            cod: Box::new(subst_slots(cod, env, own, avoid)),
+            doms: doms.iter().map(|d| rename_rec(d, renames, blocked, avoid)).collect(),
+            cod: Box::new(rename_rec(cod, renames, blocked, avoid)),
         },
         GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
             let is_pi = matches!(t, GenTerm::Forall { .. });
-            let outer = own.len();
-            let mut new_binders = Vec::with_capacity(binders.len());
+            let mut local_blocked = blocked.clone();
+            let mut local_renames = renames.clone();
+            let mut new_bs = Vec::with_capacity(binders.len());
             for b in binders {
-                let ty = subst_slots(&b.ty, env, own, avoid);
-                let new_name = bind_name(&b.name, own, avoid);
-                new_binders.push(GenBinder { name: new_name, ty, implicit: b.implicit });
+                let ty = rename_rec(&b.ty, &local_renames, &mut local_blocked, avoid);
+                let new_name = if b.name != "_" && local_renames.values().any(|v| v == &b.name) {
+                    let mut cand = format!("{}_r0", b.name);
+                    let mut k = 1u32;
+                    while avoid.contains(&cand) || local_renames.values().any(|v| v == &cand) {
+                        cand = format!("{}_r{k}", b.name);
+                        k += 1;
+                    }
+                    local_renames.insert(b.name.clone(), cand.clone());
+                    local_blocked.remove(&b.name);
+                    cand
+                } else {
+                    local_blocked.insert(b.name.clone());
+                    b.name.clone()
+                };
+                new_bs.push(GenBinder { name: new_name, ty, implicit: b.implicit, origin: b.origin });
             }
-            let new_body = Box::new(subst_slots(body, env, own, avoid));
-            own.truncate(outer);
+            let new_body = Box::new(rename_rec(body, &local_renames, &mut local_blocked, avoid));
             if is_pi {
-                GenTerm::Forall { binders: new_binders, body: new_body }
+                GenTerm::Forall { binders: new_bs, body: new_body }
             } else {
-                GenTerm::Fun { binders: new_binders, body: new_body }
+                GenTerm::Fun { binders: new_bs, body: new_body }
             }
         }
         GenTerm::App { head, args } => GenTerm::App {
-            head: Box::new(subst_slots(head, env, own, avoid)),
-            args: args.iter().map(|a| subst_slots(a, env, own, avoid)).collect(),
+            head: Box::new(rename_rec(head, renames, blocked, avoid)),
+            args: args.iter().map(|a| rename_rec(a, renames, blocked, avoid)).collect(),
         },
-        GenTerm::Let { name, ty, val, body } => {
-            let ty = Box::new(subst_slots(ty, env, own, avoid));
-            let val = Box::new(subst_slots(val, env, own, avoid));
-            let outer = own.len();
-            let new_name = bind_name(name, own, avoid);
-            let body = Box::new(subst_slots(body, env, own, avoid));
-            own.truncate(outer);
-            GenTerm::Let { name: new_name, ty, val, body }
-        }
-        GenTerm::Match { scrutinee, motive, arms } => {
-            let scrutinee = Box::new(subst_slots(scrutinee, env, own, avoid));
-            let motive = Box::new(subst_slots(motive, env, own, avoid));
-            let mut new_arms = Vec::with_capacity(arms.len());
-            for arm in arms {
-                let outer = own.len();
-                let mut new_bs = Vec::with_capacity(arm.binders.len());
-                for bn in &arm.binders {
-                    new_bs.push(bind_name(bn, own, avoid));
+        GenTerm::Let { name, ty, val, body, origin } => {
+            let ty = Box::new(rename_rec(ty, renames, blocked, avoid));
+            let val = Box::new(rename_rec(val, renames, blocked, avoid));
+            let mut local_blocked = blocked.clone();
+            let mut local_renames = renames.clone();
+            let new_name = if name != "_" && local_renames.values().any(|v| v == name) {
+                let mut cand = format!("{name}_r0");
+                let mut k = 1u32;
+                while avoid.contains(&cand) || local_renames.values().any(|v| v == &cand) {
+                    cand = format!("{name}_r{k}");
+                    k += 1;
                 }
-                let body = subst_slots(&arm.body, env, own, avoid);
-                own.truncate(outer);
-                new_arms.push(GenArm { ctor: arm.ctor.clone(), binders: new_bs, body });
-            }
-            GenTerm::Match { scrutinee, motive, arms: new_arms }
+                local_renames.insert(name.clone(), cand.clone());
+                local_blocked.remove(name);
+                cand
+            } else {
+                local_blocked.insert(name.clone());
+                name.clone()
+            };
+            let body = Box::new(rename_rec(body, &local_renames, &mut local_blocked, avoid));
+            GenTerm::Let { name: new_name, ty, val, body, origin: *origin }
         }
-        GenTerm::Fix { name, ty, body } => {
-            let ty = Box::new(subst_slots(ty, env, own, avoid));
-            let outer = own.len();
-            let new_name = bind_name(name, own, avoid);
-            let body = Box::new(subst_slots(body, env, own, avoid));
-            own.truncate(outer);
-            GenTerm::Fix { name: new_name, ty, body }
+        GenTerm::Fix { name, ty, body, origin } => {
+            let ty = Box::new(rename_rec(ty, renames, blocked, avoid));
+            let mut local_blocked = blocked.clone();
+            let mut local_renames = renames.clone();
+            let new_name = if name != "_" && local_renames.values().any(|v| v == name) {
+                let mut cand = format!("{name}_r0");
+                let mut k = 1u32;
+                while avoid.contains(&cand) || local_renames.values().any(|v| v == &cand) {
+                    cand = format!("{name}_r{k}");
+                    k += 1;
+                }
+                local_renames.insert(name.clone(), cand.clone());
+                local_blocked.remove(name);
+                cand
+            } else {
+                local_blocked.insert(name.clone());
+                name.clone()
+            };
+            let body = Box::new(rename_rec(body, &local_renames, &mut local_blocked, avoid));
+            GenTerm::Fix { name: new_name, ty, body, origin: *origin }
         }
-        GenTerm::InferType(e) => GenTerm::InferType(Box::new(subst_slots(e, env, own, avoid))),
-        GenTerm::InferCtx(e) => GenTerm::InferCtx(Box::new(subst_slots(e, env, own, avoid))),
+        GenTerm::Match { scrutinee, motive, arms } => GenTerm::Match {
+            scrutinee: Box::new(rename_rec(scrutinee, renames, blocked, avoid)),
+            motive: Box::new(rename_rec(motive, renames, blocked, avoid)),
+            arms: arms
+                .iter()
+                .map(|arm| {
+                    let mut lb = blocked.clone();
+                    for bn in &arm.binders {
+                        lb.insert(bn.clone());
+                    }
+                    GenArm {
+                        ctor: arm.ctor.clone(),
+                        binders: arm.binders.clone(),
+                        body: rename_rec(&arm.body, renames, &mut lb, avoid),
+                    }
+                })
+                .collect(),
+        },
+        GenTerm::InferType(e) => GenTerm::InferType(Box::new(rename_rec(e, renames, blocked, avoid))),
+        GenTerm::InferCtx(e) => GenTerm::InferCtx(Box::new(rename_rec(e, renames, blocked, avoid))),
+        GenTerm::InBlank { hidden, said } => GenTerm::InBlank {
+            hidden: hidden.clone(),
+            said: Box::new(rename_rec(said, renames, blocked, avoid)),
+        },
         GenTerm::EqChain { start, steps } => GenTerm::EqChain {
-            start: Box::new(subst_slots(start, env, own, avoid)),
+            start: Box::new(rename_rec(start, renames, blocked, avoid)),
             steps: steps
                 .iter()
                 .map(|st| EqStep {
-                    rhs: subst_slots(&st.rhs, env, own, avoid),
+                    rhs: rename_rec(&st.rhs, renames, blocked, avoid),
                     justification: match &st.justification {
                         EqJustification::DefEq => EqJustification::DefEq,
-                        EqJustification::Proof(pf) => {
-                            EqJustification::Proof(subst_slots(pf, env, own, avoid))
-                        }
-                        EqJustification::SymProof(pf) => {
-                            EqJustification::SymProof(subst_slots(pf, env, own, avoid))
-                        }
+                        EqJustification::Proof(pf) => EqJustification::Proof(rename_rec(pf, renames, blocked, avoid)),
+                        EqJustification::SymProof(pf) => EqJustification::SymProof(rename_rec(pf, renames, blocked, avoid)),
                         EqJustification::Rewrite { eq, reverse } => EqJustification::Rewrite {
-                            eq: subst_slots(eq, env, own, avoid),
+                            eq: rename_rec(eq, renames, blocked, avoid),
                             reverse: *reverse,
                         },
                     },
@@ -1122,32 +1761,277 @@ fn subst_slots(
         },
         GenTerm::RuleCall { rule, args } => GenTerm::RuleCall {
             rule: rule.clone(),
-            args: args.iter().map(|a| subst_slots(a, env, own, avoid)).collect(),
+            args: args.iter().map(|a| rename_rec(a, renames, blocked, avoid)).collect(),
         },
         GenTerm::Unpack { scrutinee, binders, body } => {
-            let scrutinee = Box::new(subst_slots(scrutinee, env, own, avoid));
-            let outer = own.len();
+            let scrutinee = Box::new(rename_rec(scrutinee, renames, blocked, avoid));
+            let mut lb = blocked.clone();
+            for bn in binders {
+                lb.insert(bn.clone());
+            }
+            let body = Box::new(rename_rec(body, renames, &mut lb, avoid));
+            GenTerm::Unpack { scrutinee, binders: binders.clone(), body }
+        }
+        GenTerm::Construct(elems) => GenTerm::Construct(
+            elems.iter().map(|e| rename_rec(e, renames, blocked, avoid)).collect(),
+        ),
+        GenTerm::Rewrite { eq, reverse, body } => GenTerm::Rewrite {
+            eq: Box::new(rename_rec(eq, renames, blocked, avoid)),
+            reverse: *reverse,
+            body: Box::new(rename_rec(body, renames, blocked, avoid)),
+        },
+        GenTerm::Change { what, body } => GenTerm::Change {
+            what: what.iter().map(|(n, v)| (n.clone(), rename_rec(v, renames, blocked, avoid))).collect(),
+            body: Box::new(rename_rec(body, renames, blocked, avoid)),
+        },
+        GenTerm::Phrase { words, body } => GenTerm::Phrase {
+            words: words.clone(),
+            body: Box::new(rename_rec(body, renames, blocked, avoid)),
+        },
+        GenTerm::Blank { at, said } => GenTerm::Blank {
+            at: *at,
+            said: Box::new(rename_rec(said, renames, blocked, avoid)),
+        },
+        GenTerm::Bracketed(e) => GenTerm::Bracketed(Box::new(rename_rec(e, renames, blocked, avoid))),
+    }
+}
+
+/// What the reader said, put into a blank with `state.own` around it. It is
+/// only marked if it can take a variable without naming it, by itself or by a rule,
+/// and only hides template-own binders (keeping user binder-slot variables visible).
+fn in_blank(said: &GenTerm, state: &SubstState) -> GenTerm {
+    let hidden: Vec<usize> = state
+        .own
+        .iter()
+        .rev()
+        .filter(|e| !e.hidden_here)
+        .enumerate()
+        .filter(|(_, e)| !e.is_user_slot)
+        .map(|(off, _)| off)
+        .collect();
+    if hidden.is_empty() {
+        return said.clone();
+    }
+    let mut around = Around::default();
+    free_idents(said, &BTreeSet::new(), &mut around);
+    if !(around.looks || !around.rules.is_empty()) {
+        return said.clone();
+    }
+    GenTerm::InBlank { hidden, said: Box::new(said.clone()) }
+}
+
+fn subst_slots_level(l: &GenLevel, ctx: &SubstCtx<'_>, state: &mut SubstState) -> GenLevel {
+    match l {
+        GenLevel::Concrete(c) => GenLevel::Concrete(c.clone()),
+        GenLevel::Succ(a) => GenLevel::Succ(Box::new(subst_slots_level(a, ctx, state))),
+        GenLevel::Max(a, b) => GenLevel::Max(
+            Box::new(subst_slots_level(a, ctx, state)),
+            Box::new(subst_slots_level(b, ctx, state)),
+        ),
+        GenLevel::IMax(a, b) => GenLevel::IMax(
+            Box::new(subst_slots_level(a, ctx, state)),
+            Box::new(subst_slots_level(b, ctx, state)),
+        ),
+        GenLevel::InferOf(e) => GenLevel::InferOf(Box::new(subst_slots(e, ctx, state))),
+        GenLevel::InferSortOf(e) => GenLevel::InferSortOf(Box::new(subst_slots(e, ctx, state))),
+    }
+}
+
+fn subst_slots(t: &GenTerm, ctx: &SubstCtx<'_>, state: &mut SubstState) -> GenTerm {
+    match t {
+        GenTerm::Prop => GenTerm::Prop,
+        GenTerm::Hole => GenTerm::Hole,
+        GenTerm::Omitted => GenTerm::Omitted,
+        GenTerm::Refl => GenTerm::Refl,
+        GenTerm::Type(l) => GenTerm::Type(subst_slots_level(l, ctx, state)),
+        GenTerm::Sort(l) => GenTerm::Sort(subst_slots_level(l, ctx, state)),
+        GenTerm::Ident(s) => match state.own.iter().rev().find(|e| !e.hidden_here && !e.is_user_slot && e.said == *s) {
+            Some(e) => GenTerm::Ident(e.now.clone()),
+            None => GenTerm::Word(s.clone()),
+        },
+        GenTerm::Word(s) => GenTerm::Word(s.clone()),
+        GenTerm::Slot(s) => {
+            if ctx.binder_env.contains_key(s) {
+                if let Some(e) = state.own.iter().rev().find(|e| !e.hidden_here && e.is_user_slot && e.said == *s) {
+                    return GenTerm::Ident(e.now.clone());
+                }
+            }
+            if let Some(said) = ctx.expr_env.get(s) {
+                let mut renames = BTreeMap::new();
+                if let Some(enclosing) = ctx.bound_by.get(s) {
+                    for (slot_name, user_name, actual_name) in &state.active_slot_renames {
+                        if enclosing.contains(slot_name) && user_name != actual_name && user_name != "_" {
+                            renames.insert(user_name.clone(), actual_name.clone());
+                        }
+                    }
+                }
+                let renamed = rename_free_idents(said, &renames);
+                return in_blank(&renamed, state);
+            }
+            t.clone()
+        }
+        GenTerm::InBlank { hidden, said } => {
+            // `said` cannot see the entries at active reverse offsets `hidden`.
+            let visible_indices: Vec<usize> = state
+                .own
+                .iter()
+                .enumerate()
+                .rev()
+                .filter(|(_, e)| !e.hidden_here)
+                .map(|(idx, _)| idx)
+                .collect();
+            let mut masked = Vec::new();
+            for &off in hidden {
+                if let Some(&idx) = visible_indices.get(off) {
+                    state.own[idx].hidden_here = true;
+                    masked.push(idx);
+                }
+            }
+            let said = Box::new(subst_slots(said, ctx, state));
+            for idx in masked {
+                state.own[idx].hidden_here = false;
+            }
+            GenTerm::InBlank { hidden: hidden.clone(), said }
+        }
+        GenTerm::Inst { name, levels } => GenTerm::Inst {
+            name: name.clone(),
+            levels: levels.iter().map(|l| subst_slots_level(l, ctx, state)).collect(),
+        },
+        GenTerm::Arrow { doms, cod } => GenTerm::Arrow {
+            doms: doms.iter().map(|d| subst_slots(d, ctx, state)).collect(),
+            cod: Box::new(subst_slots(cod, ctx, state)),
+        },
+        GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
+            let is_pi = matches!(t, GenTerm::Forall { .. });
+            let outer_own = state.own.len();
+            let outer_ren = state.active_slot_renames.len();
+            let mut new_binders = Vec::with_capacity(binders.len());
+            for b in binders {
+                let ty = subst_slots(&b.ty, ctx, state);
+                let (new_name, new_origin) = match b.origin {
+                    BinderOrigin::Slot => bind_slot_name(&b.name, ctx, state),
+                    BinderOrigin::Own | BinderOrigin::FromSlot => {
+                        let n = bind_own_name(&b.name, state, ctx.avoid);
+                        let orig = if ctx.closing { BinderOrigin::Own } else { b.origin };
+                        (n, orig)
+                    }
+                };
+                new_binders.push(GenBinder { name: new_name, ty, implicit: b.implicit, origin: new_origin });
+            }
+            let new_body = Box::new(subst_slots(body, ctx, state));
+            state.own.truncate(outer_own);
+            state.active_slot_renames.truncate(outer_ren);
+            if is_pi {
+                GenTerm::Forall { binders: new_binders, body: new_body }
+            } else {
+                GenTerm::Fun { binders: new_binders, body: new_body }
+            }
+        }
+        GenTerm::App { head, args } => GenTerm::App {
+            head: Box::new(subst_slots(head, ctx, state)),
+            args: args.iter().map(|a| subst_slots(a, ctx, state)).collect(),
+        },
+        GenTerm::Let { name, ty, val, body, origin } => {
+            let ty = Box::new(subst_slots(ty, ctx, state));
+            let val = Box::new(subst_slots(val, ctx, state));
+            let outer_own = state.own.len();
+            let outer_ren = state.active_slot_renames.len();
+            let (new_name, new_origin) = match origin {
+                BinderOrigin::Slot => bind_slot_name(name, ctx, state),
+                BinderOrigin::Own | BinderOrigin::FromSlot => {
+                    let n = bind_own_name(name, state, ctx.avoid);
+                    let orig = if ctx.closing { BinderOrigin::Own } else { *origin };
+                    (n, orig)
+                }
+            };
+            let body = Box::new(subst_slots(body, ctx, state));
+            state.own.truncate(outer_own);
+            state.active_slot_renames.truncate(outer_ren);
+            GenTerm::Let { name: new_name, ty, val, body, origin: new_origin }
+        }
+        GenTerm::Match { scrutinee, motive, arms } => {
+            let scrutinee = Box::new(subst_slots(scrutinee, ctx, state));
+            let motive = Box::new(subst_slots(motive, ctx, state));
+            let mut new_arms = Vec::with_capacity(arms.len());
+            for arm in arms {
+                let outer = state.own.len();
+                let mut new_bs = Vec::with_capacity(arm.binders.len());
+                for bn in &arm.binders {
+                    new_bs.push(bind_own_name(bn, state, ctx.avoid));
+                }
+                let body = subst_slots(&arm.body, ctx, state);
+                state.own.truncate(outer);
+                new_arms.push(GenArm { ctor: arm.ctor.clone(), binders: new_bs, body });
+            }
+            GenTerm::Match { scrutinee, motive, arms: new_arms }
+        }
+        GenTerm::Fix { name, ty, body, origin } => {
+            let ty = Box::new(subst_slots(ty, ctx, state));
+            let outer_own = state.own.len();
+            let outer_ren = state.active_slot_renames.len();
+            let (new_name, new_origin) = match origin {
+                BinderOrigin::Slot => bind_slot_name(name, ctx, state),
+                BinderOrigin::Own | BinderOrigin::FromSlot => {
+                    let n = bind_own_name(name, state, ctx.avoid);
+                    let orig = if ctx.closing { BinderOrigin::Own } else { *origin };
+                    (n, orig)
+                }
+            };
+            let body = Box::new(subst_slots(body, ctx, state));
+            state.own.truncate(outer_own);
+            state.active_slot_renames.truncate(outer_ren);
+            GenTerm::Fix { name: new_name, ty, body, origin: new_origin }
+        }
+        GenTerm::InferType(e) => GenTerm::InferType(Box::new(subst_slots(e, ctx, state))),
+        GenTerm::InferCtx(e) => GenTerm::InferCtx(Box::new(subst_slots(e, ctx, state))),
+        GenTerm::EqChain { start, steps } => GenTerm::EqChain {
+            start: Box::new(subst_slots(start, ctx, state)),
+            steps: steps
+                .iter()
+                .map(|st| EqStep {
+                    rhs: subst_slots(&st.rhs, ctx, state),
+                    justification: match &st.justification {
+                        EqJustification::DefEq => EqJustification::DefEq,
+                        EqJustification::Proof(pf) => EqJustification::Proof(subst_slots(pf, ctx, state)),
+                        EqJustification::SymProof(pf) => EqJustification::SymProof(subst_slots(pf, ctx, state)),
+                        EqJustification::Rewrite { eq, reverse } => EqJustification::Rewrite {
+                            eq: subst_slots(eq, ctx, state),
+                            reverse: *reverse,
+                        },
+                    },
+                })
+                .collect(),
+        },
+        GenTerm::RuleCall { rule, args } => GenTerm::RuleCall {
+            rule: rule.clone(),
+            args: args.iter().map(|a| subst_slots(a, ctx, state)).collect(),
+        },
+        GenTerm::Unpack { scrutinee, binders, body } => {
+            let scrutinee = Box::new(subst_slots(scrutinee, ctx, state));
+            let outer = state.own.len();
             let mut new_bs = Vec::with_capacity(binders.len());
             for bn in binders {
-                new_bs.push(bind_name(bn, own, avoid));
+                new_bs.push(bind_own_name(bn, state, ctx.avoid));
             }
-            let body = Box::new(subst_slots(body, env, own, avoid));
-            own.truncate(outer);
+            let body = Box::new(subst_slots(body, ctx, state));
+            state.own.truncate(outer);
             GenTerm::Unpack { scrutinee, binders: new_bs, body }
         }
         GenTerm::Construct(elems) => GenTerm::Construct(
-            elems.iter().map(|e| subst_slots(e, env, own, avoid)).collect(),
+            elems.iter().map(|e| subst_slots(e, ctx, state)).collect(),
         ),
         GenTerm::Change { what, body } => GenTerm::Change {
-            what: what.iter().map(|(n, v)| (n.clone(), subst_slots(v, env, own, avoid))).collect(),
-            body: Box::new(subst_slots(body, env, own, avoid)),
+            what: what.iter().map(|(n, v)| (n.clone(), subst_slots(v, ctx, state))).collect(),
+            body: Box::new(subst_slots(body, ctx, state)),
         },
         // Which blank is which matters where a phrase is used, not inside another's body.
-        GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => subst_slots(e, env, own, avoid),
+        GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => {
+            subst_slots(e, ctx, state)
+        }
         GenTerm::Rewrite { eq, reverse, body } => GenTerm::Rewrite {
-            eq: Box::new(subst_slots(eq, env, own, avoid)),
+            eq: Box::new(subst_slots(eq, ctx, state)),
             reverse: *reverse,
-            body: Box::new(subst_slots(body, env, own, avoid)),
+            body: Box::new(subst_slots(body, ctx, state)),
         },
     }
 }
@@ -1209,8 +2093,9 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
         }
         // A question of `carry.rs` is no part of what was said.
         GenTerm::Let { name, body, .. } if name.starts_with(super::elab_bridge::ASK) => fmt_gen_term(body),
-        GenTerm::Let { name, ty, val, body } => {
-            format!("(let {} : {} := {} in {})", name, fmt_gen_term(ty), fmt_gen_term(val), fmt_gen_term(body))
+        GenTerm::Let { name, ty, val, body, origin } => {
+            let nm = fmt_binder_name(name, *origin);
+            format!("(let {} : {} := {} in {})", nm, fmt_gen_term(ty), fmt_gen_term(val), fmt_gen_term(body))
         }
         GenTerm::Match { scrutinee, motive, arms } => {
             let as_: Vec<String> = arms
@@ -1219,12 +2104,13 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
                 .collect();
             format!("(match {} : {} {{ {} }})", fmt_gen_term(scrutinee), fmt_gen_term(motive), as_.join(" "))
         }
-        GenTerm::Fix { name, ty, body } => {
-            format!("(fix ({} : {}) => {})", name, fmt_gen_term(ty), fmt_gen_term(body))
+        GenTerm::Fix { name, ty, body, origin } => {
+            let nm = fmt_binder_name(name, *origin);
+            format!("(fix ({} : {}) => {})", nm, fmt_gen_term(ty), fmt_gen_term(body))
         }
         GenTerm::InferType(e) => format!("省型({})", fmt_gen_term(e)),
         GenTerm::InferCtx(e) => format!("省境({})", fmt_gen_term(e)),
-        GenTerm::InBlank { binders, said } => format!("空格{binders}({})", fmt_gen_term(said)),
+        GenTerm::InBlank { hidden, said } => format!("空格{}({})", hidden.len(), fmt_gen_term(said)),
         GenTerm::EqChain { start, steps } => {
             let mut s = format!("步证[{}", fmt_gen_term(start));
             for st in steps {
@@ -1268,10 +2154,19 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
     }
 }
 
-fn fmt_gen_binder(b: &GenBinder) -> String {
-    if b.implicit {
-        format!("{{{} : {}}}", b.name, fmt_gen_term(&b.ty))
+fn fmt_binder_name(name: &str, origin: BinderOrigin) -> String {
+    if origin == BinderOrigin::Slot {
+        format!("〔{name}〕")
     } else {
-        format!("({} : {})", b.name, fmt_gen_term(&b.ty))
+        String::from(name)
+    }
+}
+
+fn fmt_gen_binder(b: &GenBinder) -> String {
+    let nm = fmt_binder_name(&b.name, b.origin);
+    if b.implicit {
+        format!("{{{} : {}}}", nm, fmt_gen_term(&b.ty))
+    } else {
+        format!("({} : {})", nm, fmt_gen_term(&b.ty))
     }
 }

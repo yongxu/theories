@@ -70,8 +70,8 @@ pub(super) fn unasked(mut t: GenTerm) -> (GenTerm, Vec<GenTerm>) {
     let mut asked = Vec::new();
     loop {
         match t {
-            GenTerm::Let { name, ty, val, body } if name.starts_with(ASK) => {
-                asked.push(GenTerm::Let { name, ty, val, body: Box::new(GenTerm::Omitted) });
+            GenTerm::Let { name, ty, val, body, origin } if name.starts_with(ASK) => {
+                asked.push(GenTerm::Let { name, ty, val, body: Box::new(GenTerm::Omitted), origin });
                 t = *body;
             }
             t => return (t, asked),
@@ -81,7 +81,7 @@ pub(super) fn unasked(mut t: GenTerm) -> (GenTerm, Vec<GenTerm>) {
 
 pub(super) fn asking(asked: Vec<GenTerm>, t: GenTerm) -> GenTerm {
     asked.into_iter().rev().fold(t, |t, q| match q {
-        GenTerm::Let { name, ty, val, .. } => GenTerm::Let { name, ty, val, body: Box::new(t) },
+        GenTerm::Let { name, ty, val, origin, .. } => GenTerm::Let { name, ty, val, body: Box::new(t), origin },
         _ => t,
     })
 }
@@ -247,7 +247,7 @@ pub(super) fn name_as_written(t: &mut Term, by: By) {
             }
         }
         Term::Let { name, ty, val, body } => {
-            let Some(GenTerm::Let { name: by_name, ty: by_ty, val: by_val, body: by_body }) = by.term() else { return };
+            let Some(GenTerm::Let { name: by_name, ty: by_ty, val: by_val, body: by_body, .. }) = by.term() else { return };
             name_as_written(ty, By::Term(by_ty));
             name_as_written(val, By::Term(by_val));
             if name.starts_with('@') && by_name != "_" {

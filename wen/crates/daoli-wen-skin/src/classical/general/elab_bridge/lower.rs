@@ -70,9 +70,12 @@ impl LowerScope {
     }
 
     /// Where the variables stand that whoever is speaking can see, innermost first.
-    /// (The compiler's own have no name before the `@`, and nobody sees them.)
+    /// (The compiler's own have no name before the `@`, and `_` is unnamed/unreferable.)
     pub(super) fn visible(&self) -> impl Iterator<Item = usize> + '_ {
-        let named = |at: &usize| !self.names[*at].split('@').next().unwrap_or("").is_empty();
+        let named = |at: &usize| {
+            let prefix = self.names[*at].split('@').next().unwrap_or("");
+            !prefix.is_empty() && prefix != "_"
+        };
         (0..self.names.len()).rev().filter(named).filter(|at| !self.unseen.contains(at))
     }
 
@@ -81,11 +84,15 @@ impl LowerScope {
         self.visible().map(|at| (self.names.len() - 1 - at) as u32).collect()
     }
 
-    /// Hide the nearest `binders` variables in sight; returns what was hidden before.
-    pub(super) fn step_out(&mut self, binders: usize) -> BTreeSet<usize> {
+    /// Hide the variables in sight at 0-based innermost offsets `hidden`; returns what was hidden before.
+    pub(super) fn step_out_offsets(&mut self, hidden: &[usize]) -> BTreeSet<usize> {
         let before = self.unseen.clone();
-        let own: Vec<usize> = self.visible().take(binders).collect();
-        self.unseen.extend(own);
+        let vis: Vec<usize> = self.visible().collect();
+        for &off in hidden {
+            if let Some(&at) = vis.get(off) {
+                self.unseen.insert(at);
+            }
+        }
         before
     }
 
@@ -526,7 +533,7 @@ impl<'v> Lowerer<'v> {
                 }
                 Ok((Term::App { head: Box::new(ha), args: ast_args }, ht))
             }
-            GenTerm::Let { name, ty, val, body } => {
+            GenTerm::Let { name, ty, val, body, .. } => {
                 let (ta, tt) = self.lower_term(univs, self_ind, sc, ty, pos)?;
                 let (va, vt) = self.lower_term(univs, self_ind, sc, val, pos)?;
                 let name = sc.push_let(name, tt.clone(), vt.clone());
@@ -543,7 +550,7 @@ impl<'v> Lowerer<'v> {
                     mk(Tm::Let(tt, vt, bt)),
                 ))
             }
-            GenTerm::Fix { name, ty, body } => {
+            GenTerm::Fix { name, ty, body, .. } => {
                 let (ta, tt) = self.lower_term(univs, self_ind, sc, ty, pos)?;
                 let name = sc.push(name, tt.clone());
                 let res = self.lower_term(univs, self_ind, sc, body, pos);
@@ -599,8 +606,8 @@ impl<'v> Lowerer<'v> {
                     )),
                 }
             }
-            GenTerm::InBlank { binders, said } => {
-                let before = sc.step_out(*binders);
+            GenTerm::InBlank { hidden, said } => {
+                let before = sc.step_out_offsets(hidden);
                 let r = self.lower_term(univs, self_ind, sc, said, pos);
                 sc.unseen = before;
                 r

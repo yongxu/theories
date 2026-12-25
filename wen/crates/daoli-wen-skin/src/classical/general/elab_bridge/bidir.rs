@@ -547,7 +547,7 @@ impl<'v> Lowerer<'v> {
                 }
                 Ok(f_u)
             }
-            GenTerm::Let { name, ty, val, body } if name.starts_with(ASK) => {
+            GenTerm::Let { name, ty, val, body, .. } if name.starts_with(ASK) => {
                 let number = name[ASK.len()..].parse().expect("written by `carry.rs`");
                 let like = self.lower_term_bidir(mctx, univs, self_ind, sc, ty, None, pos)?;
                 let var = self.lower_term_bidir(mctx, univs, self_ind, sc, val, None, pos)?;
@@ -556,7 +556,7 @@ impl<'v> Lowerer<'v> {
                 self.asked.push(Asked { number, names: sc.names.clone(), around: sc.utys.clone(), short_for, is, like });
                 self.lower_term_bidir(mctx, univs, self_ind, sc, body, expected, pos)
             }
-            GenTerm::Let { name, ty, val, body } => {
+            GenTerm::Let { name, ty, val, body, .. } => {
                 let ty_u = if ty.is_omitted() {
                     let u = mctx.fresh_level_meta();
                     let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
@@ -576,7 +576,7 @@ impl<'v> Lowerer<'v> {
                 sc.pop(1);
                 Ok(UTm::Let(Box::new(ty_u), Box::new(val_u), Box::new(res?)))
             }
-            GenTerm::Fix { name, ty, body } => {
+            GenTerm::Fix { name, ty, body, .. } => {
                 let ty_u = self.lower_term_bidir(mctx, univs, self_ind, sc, ty, None, pos)?;
                 sc.push_u(name, ty_u.clone());
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, None, pos);
@@ -652,8 +652,8 @@ impl<'v> Lowerer<'v> {
             GenTerm::EqChain { start, steps } => {
                 self.lower_eq_chain_bidir(mctx, univs, self_ind, sc, start, steps, pos)
             }
-            GenTerm::InBlank { binders, said } => {
-                let before = sc.step_out(*binders);
+            GenTerm::InBlank { hidden, said } => {
+                let before = sc.step_out_offsets(hidden);
                 let r = self.lower_term_bidir(mctx, univs, self_ind, sc, said, expected, pos);
                 sc.unseen = before;
                 r

@@ -23,7 +23,7 @@ use crate::MAX_PARSE_DEPTH;
 
 use super::lexer::{lex_general, GenTok, GenToken};
 use super::notation::{
-    EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
+    BinderOrigin, EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
     MixfixPart, MixfixTemplate, NotationTable, OpNotation,
 };
 use super::precedence::{enumerate_all_groupings, Assoc, GroupTree, PrecTable};
@@ -487,6 +487,19 @@ impl<'a> Parser<'a> {
         let name = self.new_name(what)?;
         self.refuse_pattern_word(&name, pos)?;
         Ok(name)
+    }
+
+    /// Either an ordinary variable name, or (inside a `句曰` template body where
+    /// `allow_slots == true`) a binder slot `〔x〕`.
+    fn bind_ident_or_slot(&mut self, what: &str) -> R<(String, BinderOrigin)> {
+        if self.allow_slots {
+            if let Some(GenTok::Slot(s)) = self.peek() {
+                let s = s.clone();
+                self.i += 1;
+                return Ok((s, BinderOrigin::Slot));
+            }
+        }
+        Ok((self.bind_ident(what)?, BinderOrigin::Own))
     }
 
     /// From here on, until `given` is cut back, `name` can be used.
