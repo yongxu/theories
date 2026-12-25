@@ -1,7 +1,7 @@
 [meta]
 height = 4
 phase = 3
-one_way_bridge_suffixes = ["Mechanistic", "Substrate"]
+one_way_bridge_suffixes = ["Mechanistic", "Substrate", "GenesisMechanismBridge"]
 
 [policy]
 # Single source of truth mechanically parity-checked by formal/scripts/check_architecture.py against:
