@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `332`
-- Axiom tiers: `223` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `90` `spine`, `222` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `333`
+- Axiom tiers: `224` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `90` `spine`, `223` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `86` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -173,6 +173,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.MacroUnit`](Dao/Core/Structure/MacroUnit.lean) | The Macro Unit of a Coupled Web, with a Frame | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.MutualMaking`](Dao/Core/Structure/MutualMaking.lean) | When a thing and its surroundings make each other | `needsOtherIff`, `theOtherIsMade`, `cutOffStops` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.OpenCarrierDynamics`](Dao/Core/Structure/OpenCarrierDynamics.lean) | Open-Carrier Dynamics, Vocabulary Refinement & Non-Retroactive Extension | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Structure.OpenInterfaceContracts`](Dao/Core/Structure/OpenInterfaceContracts.lean) | Open Interface Contracts, Composition, and Live Component Replacement | `closeContractKernel`, `replaceContractViable`, `rewriteStepViable`, `widenInterfaceHealsBlindness` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.OpenRevision`](Dao/Core/Structure/OpenRevision.lean) | What a Given Revision Step Preserves | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
 | [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | Anti-Ranking Preorders, Pigeonhole & Cycle Closure | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.Rebuilding`](Dao/Core/Structure/Rebuilding.lean) | What a store is worth depends on where the reader is rebuilt from | `storeHorizon`, `supplyHorizon`, `neverReturns` | 0-ax strict `#[]` | — | extension | — |

@@ -11,6 +11,7 @@ import Dao.Core.Structure.HeytingCoproduct
 import Dao.Core.Structure.JointChoice
 import Dao.Core.Structure.MacroUnit
 import Dao.Core.Structure.MutualMaking
+import Dao.Core.Structure.OpenInterfaceContracts
 import Dao.Core.Structure.OpenRevision
 import Dao.Core.Structure.Rebuilding
 import Dao.Core.Structure.RecordedFeeding
