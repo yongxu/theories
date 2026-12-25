@@ -71,6 +71,7 @@
 | **处境中的共同体** | [当我们说「受到了损害」，这个「我们」是谁？](SITUATED-SELF.zh.md) | 追到[改道的那一夜](SITUATED-SELF.zh.md#ports)，从[各自需要知道什么](SITUATED-SELF.zh.md#messages)问到[何时共同决定，何时可以交还权力](SITUATED-SELF.zh.md#govern) |
 | **生生与共同选择** | [生生之界，也有平常的位置](BEING-AND-POSSIBILITY.zh.md) | 局部表合成与重复履约的 Lean 判据、轮值与两港的复算、暂缓后的恢复路径。总余量与各人机会分别判断 |
 | **长期数学主线建议** | [今天的选择，给后来者留下什么？](MATHEMATICAL-DIRECTION.zh.md) | 从分票、渔场和取件交接，推到撤项、重查、改变优先权与共同执行的条件 |
+| **状态—变化一元网络与处境化投影** | [状态—变化一元网络与处境化投影（`state ↔ change`）探究笔记](STATE-CHANGE-SITUATED-PROJECTION.zh.md) | `2026-12-26` 定日探究（非现役规格）：记录 Ren 对静态 `B`/`Act` 的一元追问、第一轮 `core-mapper` 审计与归档未合入的合成探针（`swarm-experimenter-6a0d3415` `d978f6b6ba`/`1b11457a2d`，缺 `no_live_code_reason` + `P2` 碰撞 + `unittest 5/7`），以及第二轮严格 `#[]` 零公理形式化（[`SituatedProjection.lean`](../../formal/Dao/Core/Extensions/SituatedProjection.lean) + [`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean#L2017) §8，70/70 `#[]`、`e5dd7a4fbe`、`reviewer` Phase A `SIGN-OFF`）：正面解决切口 #1/#2A 并附 `CompatBoundary` 单向特化桥，严守 `验 ⊭`/`独 ⊭`、`DiagFamily` 条件 `hasDiagFlip` 与 `Theory/*.lean` 冻结约定（不关 `Q14`） |
 
 #### 理性、信号、交接与基础物理 · Signals, Handoff, Information & Quantum
 
