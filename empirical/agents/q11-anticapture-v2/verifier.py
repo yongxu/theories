@@ -309,7 +309,15 @@ except Exception:
 def _reject(tok):
     raise ValueError("non-finite:" + tok)
 
+_ALLOWED_IMPORTS = {"posixpath": posixpath, "math": math, "re": re}
+
+def _safe_import(name, globals=None, locals=None, fromlist=(), level=0):
+    if level != 0 or name not in _ALLOWED_IMPORTS:
+        raise ImportError("import denied: " + str(name))
+    return _ALLOWED_IMPORTS[name]
+
 SAFE_BUILTINS = {
+    "__import__": _safe_import,
     "abs": abs, "all": all, "any": any, "bool": bool, "dict": dict,
     "enumerate": enumerate, "filter": filter, "float": float, "frozenset": frozenset,
     "int": int, "isinstance": isinstance, "len": len, "list": list, "map": map,
