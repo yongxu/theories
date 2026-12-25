@@ -1,0 +1,25 @@
+{
+  "schema": "meta-rev-contact1-freeze-spec/v1",
+  "benchmark_id": "META-REV-CONTACT1-V1",
+  "immutable_archive": true,
+  "standing": "real-repo-retrospective",
+  "locked_sha256": {
+    "empirical/mirror/meta-revision-contact1-v1/PROTOCOL.md": "d5170e405b0ad2347a453f9bf3576e0ba088c6168ddfcaee5f5f75d0de0722a3",
+    "empirical/mirror/meta-revision-contact1-v1/corpus_contact1_v1.json": "49339cdc78c8618e28201efca64e7242bba41c5b8c252a3386ddaadf99b69e3c",
+    "empirical/mirror/meta-revision-contact1-v1/run_contact1.py": "3d6ff6505b91742972deb110c66ef702445055e76d766824263ac6dc0131acc5",
+    "empirical/mirror/meta-revision-contact1-v1/test_contact1.py": "f122ffb5e9c43dee4227c490ccf06dac0d94d16e249a7f3d89bd013eb756a662"
+  },
+  "code_snapshot_pins": {
+    "git_commit": "3f17db4e5d1d9a218e4e5d794a0f410bdf305698",
+    "verification_method": "git_show_sha256",
+    "note": "Live mirror/ modules pinned at HEAD 3f17db4e5d before Commit 1 pre-execution freeze.",
+    "files": {
+      "mirror/meta_revision_guard.py": "8805427f8ebf442351f55e0dba2a6bc0ed2d35c9403e85995315fd8659cc4647",
+      "mirror/real_trace_audit.py": "92a20bd2a436b02055d10278aac55250f424f4ae149100574788ced3fb8b23e6",
+      "mirror/action_boundary_gate.py": "b3963edd4ec29b454b0582cff76dfa949381ccaf0659f95868d842b11e4eb345",
+      "mirror/contracts.py": "1aab8f2dd08dca54646a4fed9591819092e9af062eb14c4387b2f83d05d3ba1c",
+      "mirror/sovereign_governance.py": "eea186acf7b92cd3b50045c1bae3b01ccc72de91ff2f6295a32609797400286e",
+      "mirror/collab_lighthouse.py": "78616e130f7543f3a37556959f1ed164d3eee681eb569f6e0dfe54e02ad5174a"
+    }
+  }
+}
