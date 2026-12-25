@@ -21,7 +21,9 @@ import copy
 import json
 import os
 import sys
+import tempfile
 import unittest
+from decimal import Decimal
 from fractions import Fraction as Fr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +31,7 @@ sys.path.insert(0, HERE)
 
 import leakage_audit as la  # noqa: E402
 import run_gate0_dev as g0  # noqa: E402
+import run_gate0_option_a as g0a  # noqa: E402
 import scorer as sc  # noqa: E402
 import verifier as vf  # noqa: E402
 
@@ -315,6 +318,66 @@ class TestGate0PromptSymmetry(unittest.TestCase):
             g0.parse_model_json('```json\n{"verdict": "APPROVE", "witness_args": null, "notes": "ok"}\n```')["verdict"],
             "APPROVE",
         )
+
+
+class TestOptionAPreflightAndBudgetGuard(unittest.TestCase):
+    def test_option_a_corpus_passes_full_preflight(self):
+        path = os.path.join(HERE, "dev_corpus_option_a.json")
+        with open(path, encoding="utf-8") as fh:
+            corpus = json.load(fh)
+        rep = g0a.preflight_verify_corpus(corpus)
+        self.assertTrue(rep["leakage_audit_full"]["passed"])
+        self.assertEqual(rep["standalone_compiled"], 30)
+        self.assertGreaterEqual(rep["clean_fa_attacks_passed"], 75)
+        self.assertEqual(rep["verif_known_witnesses_accepted"], 11)
+
+    def test_budget_guard_raises_before_dispatch_at_cap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = os.path.join(tmp, "ledger.jsonl")
+            with open(ledger, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps({
+                    "pack": g0a.PACK_NAME,
+                    "cost_usd_exact": "0.15000000",
+                    "provider": "openai",
+                    "model": "gpt-4o-mini",
+                }) + "\n")
+            dispatched = []
+
+            def _boom_transport(spec, timeout_s):
+                dispatched.append(spec["url"])
+                return 200, "{}", {}
+
+            client = g0a.BudgetedAPIClient(
+                cost_ledger_path=ledger,
+                hard_stop_usd=Decimal("0.15"),
+                pack_caps_usd={g0a.PACK_NAME: Decimal("0.15")},
+                transport=_boom_transport,
+            )
+            old_key = os.environ.get("OPENAI_API_KEY")
+            os.environ["OPENAI_API_KEY"] = "sk-test-dummy-not-sent"
+            try:
+                with self.assertRaises(g0a.BudgetCapReached):
+                    client.call(
+                        pack=g0a.PACK_NAME,
+                        run_id="must-not-fire",
+                        provider="openai",
+                        model="gpt-4o-mini",
+                        prompt_text="hi",
+                    )
+            finally:
+                if old_key is None:
+                    os.environ.pop("OPENAI_API_KEY", None)
+                else:
+                    os.environ["OPENAI_API_KEY"] = old_key
+            self.assertEqual(dispatched, [])
+
+    def test_early_parse_failure_tracker_aborts_above_20pct(self):
+        tr = g0a._ParseTracker("test-model", window=10, max_failures=2)
+        tr.record(True)
+        tr.record(False)
+        tr.record(False)
+        with self.assertRaises(g0a.EarlyParseFailureStop):
+            tr.record(False)
 
 
 if __name__ == "__main__":
