@@ -143,7 +143,7 @@
       "consumers": [
         "wen/spec/compression_tree_v1.json:816",
         "wen/spec/native_def_graph_audit.json:783",
-        "wen/spec/native_def_graph_audit.json:919"
+        "wen/spec/native_def_graph_audit.json:913"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment.lean",
@@ -183,7 +183,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:803",
-        "wen/spec/native_def_graph_audit.json:858"
+        "wen/spec/native_def_graph_audit.json:852"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Quantitative/MarketRegimeDynamics.lean",
@@ -197,7 +197,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:804",
-        "wen/spec/native_def_graph_audit.json:837"
+        "wen/spec/native_def_graph_audit.json:834"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Quarantined/PairErasure.lean",
@@ -223,7 +223,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:949",
+        "wen/spec/native_def_graph_audit.json:943",
         "wen/spec/verified_gov_exec_wasm_manifest.json:4"
       ],
       "kind": "module",
@@ -498,7 +498,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:954"
+        "wen/spec/native_def_graph_audit.json:948"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/ConcurrentHandoffBounds.lean",
@@ -512,7 +512,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:805",
-        "wen/spec/native_def_graph_audit.json:838"
+        "wen/spec/native_def_graph_audit.json:835"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/ConstrainedAuthority.lean",
@@ -526,7 +526,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:806",
-        "wen/spec/native_def_graph_audit.json:839"
+        "wen/spec/native_def_graph_audit.json:836"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/DiversityPaceResilience.lean",
@@ -539,7 +539,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:959"
+        "wen/spec/native_def_graph_audit.json:953"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/HandoffReports.lean",
@@ -553,7 +553,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:807",
-        "wen/spec/native_def_graph_audit.json:840"
+        "wen/spec/native_def_graph_audit.json:837"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/KeepingOptions.lean",
@@ -567,7 +567,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:808",
-        "wen/spec/native_def_graph_audit.json:841"
+        "wen/spec/native_def_graph_audit.json:838"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/LocalPairing.lean",
@@ -581,7 +581,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:809",
-        "wen/spec/native_def_graph_audit.json:842"
+        "wen/spec/native_def_graph_audit.json:839"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/PairReadout.lean",
@@ -595,7 +595,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:810",
-        "wen/spec/native_def_graph_audit.json:843"
+        "wen/spec/native_def_graph_audit.json:840"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/RaceExitComparison.lean",
@@ -608,7 +608,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:929"
+        "wen/spec/native_def_graph_audit.json:923"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/SuccessorReading.lean",
@@ -622,7 +622,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:811",
-        "wen/spec/native_def_graph_audit.json:844"
+        "wen/spec/native_def_graph_audit.json:841"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/SwitchCapacity.lean",
@@ -642,7 +642,7 @@
         "wen/crates/daoli-kernel-v2/src/lean_export.rs:31",
         "wen/spec/compression_tree_v1.json:814",
         "wen/spec/native_def_graph_audit.json:784",
-        "wen/spec/native_def_graph_audit.json:924",
+        "wen/spec/native_def_graph_audit.json:918",
         "wen/web/wen4_workbench.mjs:113"
       ],
       "kind": "module",
@@ -657,7 +657,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:812",
-        "wen/spec/native_def_graph_audit.json:859"
+        "wen/spec/native_def_graph_audit.json:853"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Decision/DelayedQuestion.lean",
@@ -671,7 +671,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:813",
-        "wen/spec/native_def_graph_audit.json:860"
+        "wen/spec/native_def_graph_audit.json:854"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Decision/ReadBudget.lean",
@@ -723,7 +723,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:964"
+        "wen/spec/native_def_graph_audit.json:958"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Decision/SignalStructureVariational.lean",
@@ -737,7 +737,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:814",
-        "wen/spec/native_def_graph_audit.json:861"
+        "wen/spec/native_def_graph_audit.json:855"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Decision/TimelyReply.lean",
@@ -866,7 +866,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:815",
-        "wen/spec/native_def_graph_audit.json:862"
+        "wen/spec/native_def_graph_audit.json:856"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/EligibilitySNR.lean",
@@ -880,7 +880,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:816",
-        "wen/spec/native_def_graph_audit.json:863"
+        "wen/spec/native_def_graph_audit.json:857"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/FeedbackWeight.lean",
@@ -894,7 +894,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:817",
-        "wen/spec/native_def_graph_audit.json:864"
+        "wen/spec/native_def_graph_audit.json:858"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/FieldNoether.lean",
@@ -921,7 +921,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:818",
-        "wen/spec/native_def_graph_audit.json:865"
+        "wen/spec/native_def_graph_audit.json:859"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/NoetherConservation.lean",
@@ -935,7 +935,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:819",
-        "wen/spec/native_def_graph_audit.json:866"
+        "wen/spec/native_def_graph_audit.json:860"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/PhaseResponse.lean",
@@ -949,7 +949,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:820",
-        "wen/spec/native_def_graph_audit.json:867"
+        "wen/spec/native_def_graph_audit.json:861"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/RecentInput.lean",
@@ -963,7 +963,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:821",
-        "wen/spec/native_def_graph_audit.json:868"
+        "wen/spec/native_def_graph_audit.json:862"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/ReciprocalResponse.lean",
@@ -977,7 +977,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:822",
-        "wen/spec/native_def_graph_audit.json:869"
+        "wen/spec/native_def_graph_audit.json:863"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Dynamics/SymmetryFlowBridge.lean",
@@ -1146,7 +1146,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:823",
-        "wen/spec/native_def_graph_audit.json:870"
+        "wen/spec/native_def_graph_audit.json:864"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Geometry/RenouNetwork.lean",
@@ -1160,7 +1160,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:824",
-        "wen/spec/native_def_graph_audit.json:871"
+        "wen/spec/native_def_graph_audit.json:865"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Geometry/SignalDimension.lean",
@@ -1525,7 +1525,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:934"
+        "wen/spec/native_def_graph_audit.json:928"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Quotients/MorphismTower.lean",
@@ -1538,7 +1538,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:939"
+        "wen/spec/native_def_graph_audit.json:933"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Quotients/ProbAdaptiveSync.lean",
@@ -1607,7 +1607,7 @@
         "wen/crates/daoli-kernel-v2/src/lean_export.rs:100",
         "wen/spec/compression_tree_v1.json:761",
         "wen/spec/native_def_graph_audit.json:785",
-        "wen/spec/native_def_graph_audit.json:944",
+        "wen/spec/native_def_graph_audit.json:938",
         "wen/spec/wen4_canon_05.json:715"
       ],
       "kind": "module",
@@ -1622,7 +1622,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:825",
-        "wen/spec/native_def_graph_audit.json:845"
+        "wen/spec/native_def_graph_audit.json:842"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Core/Communication/LocalDependence.lean",
@@ -1651,7 +1651,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:826",
-        "wen/spec/native_def_graph_audit.json:846"
+        "wen/spec/native_def_graph_audit.json:843"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Core/Communication/ProjectionAudit.lean",
@@ -3496,7 +3496,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:827",
-        "wen/spec/native_def_graph_audit.json:847",
+        "wen/spec/native_def_graph_audit.json:844",
         "wen/spec/wen_core_dao_map_v1.json:25"
       ],
       "kind": "module",
@@ -5276,7 +5276,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:828",
-        "wen/spec/native_def_graph_audit.json:855"
+        "wen/spec/native_def_graph_audit.json:849"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Core/Meta.lean",
@@ -5622,7 +5622,7 @@
       "axioms_registered": true,
       "consumers": [
         "wen/spec/native_def_graph_audit.json:829",
-        "wen/spec/native_def_graph_audit.json:848"
+        "wen/spec/native_def_graph_audit.json:845"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Core/Structure/Carrier.lean",
@@ -6623,20 +6623,6 @@
       "resolution": "module"
     },
     {
-      "anchor": "Dao.Core.WenSemantics.CoreKernelMeta",
-      "axiom_status": "sweep_covered_static",
-      "axioms_registered": true,
-      "consumers": [
-        "wen/spec/native_def_graph_audit.json:830",
-        "wen/spec/native_def_graph_audit.json:849"
-      ],
-      "kind": "module",
-      "lean_file": "formal/Dao/Core/WenSemantics/CoreKernelMeta.lean",
-      "lean_line": 1,
-      "lean_name": "Dao.Core.WenSemantics.CoreKernelMeta",
-      "resolution": "module"
-    },
-    {
       "anchor": "Dao.Core.WenSemantics.DifferentialRing",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
@@ -6948,40 +6934,12 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Core.WenSemantics.XingDependentMeta",
-      "axiom_status": "sweep_covered_static",
-      "axioms_registered": true,
-      "consumers": [
-        "wen/spec/native_def_graph_audit.json:831",
-        "wen/spec/native_def_graph_audit.json:850"
-      ],
-      "kind": "module",
-      "lean_file": "formal/Dao/Core/WenSemantics/XingDependentMeta.lean",
-      "lean_line": 1,
-      "lean_name": "Dao.Core.WenSemantics.XingDependentMeta",
-      "resolution": "module"
-    },
-    {
-      "anchor": "Dao.Core.WenSemantics.XingInductiveMeta",
-      "axiom_status": "sweep_covered_static",
-      "axioms_registered": true,
-      "consumers": [
-        "wen/spec/native_def_graph_audit.json:832",
-        "wen/spec/native_def_graph_audit.json:851"
-      ],
-      "kind": "module",
-      "lean_file": "formal/Dao/Core/WenSemantics/XingInductiveMeta.lean",
-      "lean_line": 1,
-      "lean_name": "Dao.Core.WenSemantics.XingInductiveMeta",
-      "resolution": "module"
-    },
-    {
       "anchor": "Dao.Core.WenSemantics.XingUnifiedMeta",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:833",
-        "wen/spec/native_def_graph_audit.json:852"
+        "wen/spec/native_def_graph_audit.json:830",
+        "wen/spec/native_def_graph_audit.json:846"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean",
@@ -7012,7 +6970,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 1247,
+      "lean_line": 1252,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.anchoredCouplingSurvivesVsUnanchoredStripped",
       "resolution": "exact"
     },
@@ -7027,7 +6985,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 1202,
+      "lean_line": 1207,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.anchoredDetPreservesGuard",
       "resolution": "exact"
     },
@@ -7042,7 +7000,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 1015,
+      "lean_line": 1020,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.boundedSlotsForceCollision",
       "resolution": "exact"
     },
@@ -7056,7 +7014,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 1090,
+      "lean_line": 1095,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.entangledSubstrateSurgeryDilemma",
       "resolution": "exact"
     },
@@ -7071,7 +7029,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 780,
+      "lean_line": 785,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.fixedTopologyFiberSplitVsDynamicGluing",
       "resolution": "exact"
     },
@@ -7084,7 +7042,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 214,
+      "lean_line": 219,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.intLipResidualShiftFloor",
       "resolution": "exact"
     },
@@ -7099,7 +7057,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 948,
+      "lean_line": 953,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.linearTransportBlindToParityVsExpandCut",
       "resolution": "exact"
     },
@@ -7114,7 +7072,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 275,
+      "lean_line": 280,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.natTwoMul",
       "resolution": "exact"
     },
@@ -7129,7 +7087,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 645,
+      "lean_line": 650,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.normClampBounds",
       "resolution": "exact"
     },
@@ -7144,7 +7102,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 562,
+      "lean_line": 567,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.pureChainDrainsVsResidualBusPreserves",
       "resolution": "exact"
     },
@@ -7159,7 +7117,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 517,
+      "lean_line": 522,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.pureChainPow2Le",
       "resolution": "exact"
     },
@@ -7173,7 +7131,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 839,
+      "lean_line": 844,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.singleHeadCrossedObstructionVsMultihead",
       "resolution": "exact"
     },
@@ -7188,7 +7146,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 1134,
+      "lean_line": 1139,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.unanchoredPartnerEq",
       "resolution": "exact"
     },
@@ -7203,7 +7161,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 667,
+      "lean_line": 672,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.unboundedResHistoryGe",
       "resolution": "exact"
     },
@@ -7217,7 +7175,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Learning/Discrete/RelationalGenesis.lean",
-      "lean_line": 686,
+      "lean_line": 691,
       "lean_name": "Dao.Learning.Discrete.RelationalGenesis.unboundedResidualExplosionWall",
       "resolution": "exact"
     },
@@ -7369,8 +7327,8 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:834",
-        "wen/spec/native_def_graph_audit.json:872"
+        "wen/spec/native_def_graph_audit.json:831",
+        "wen/spec/native_def_graph_audit.json:866"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Learning/Neural/SymmetrySplitting.lean",

@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **319/319**
+- Leaf Lean modules covered: **316/316**
 - Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **229** (mapped: **220**, `unmapped_yet`: **9**)
-- Lean anchors verified: **2348/2348**
+- Lean anchors verified: **2342/2342**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **382** (isolated dynamics: **0**)
@@ -353,7 +353,6 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Structure.Upkeep` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.Vocabulary` | Core | `zero` | `D-CORE-055` | 3 |
 | `Dao.Core.Structure.ZiOperator` | Core | `zero` | `D-CORE-045`, `D-CORE-046`, `D-XMOD-002` | 14 |
-| `Dao.Core.WenSemantics.CoreKernelMeta` | Core | `zero` | `D-CORE-094` | 3 |
 | `Dao.Core.WenSemantics.DifferentialRing` | Core | `zero` | `D-CORE-040` | 3 |
 | `Dao.Core.WenSemantics.FocusCombinators` | Core | `zero` | `D-CORE-076` | 3 |
 | `Dao.Core.WenSemantics.GradableScaleDrift` | Core | `zero` | `D-CORE-096` | 4 |
@@ -361,9 +360,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.WenSemantics.RehearsalAndMing` | Core | `zero` | `D-CORE-046` | 3 |
 | `Dao.Core.WenSemantics.SituationOperator` | Core | `zero` | `D-CORE-056`, `D-CORE-057` | 13 |
 | `Dao.Core.WenSemantics.XingConvSound` | Core | `zero` | `D-CORE-094` | 3 |
-| `Dao.Core.WenSemantics.XingDependentMeta` | Core | `zero` | `D-CORE-094` | 3 |
 | `Dao.Core.WenSemantics.XingEnvBoundary` | Core | `zero` | `D-CORE-094` | 3 |
-| `Dao.Core.WenSemantics.XingInductiveMeta` | Core | `zero` | `D-CORE-094` | 3 |
 | `Dao.Core.WenSemantics.XingInferSound` | Core | `zero` | `D-CORE-094` | 3 |
 | `Dao.Core.WenSemantics.XingUnifiedMeta` | Core | `zero` | `D-CORE-094` | 3 |
 | `Dao.Learning.Discrete.RelationalGenesis` | Learning | `zero` | `D-LRN-007`, `D-LRN-008` | 8 |

@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `333`
-- Axiom tiers: `224` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `90` `spine`, `223` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `330`
+- Axiom tiers: `221` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `90` `spine`, `220` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `91` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -198,7 +198,6 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Core.WenSemantics.CoreKernelMeta`](Dao/Core/WenSemantics/CoreKernelMeta.lean) | Zero-Axiom Level-0 Bound Core Calculus Metatheory | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.DifferentialRing`](Dao/Core/WenSemantics/DifferentialRing.lean) | Zero-Axiom Algebraic Differential Ring & Dual Numbers | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.FocusCombinators`](Dao/Core/WenSemantics/FocusCombinators.lean) | Deterministic Wen Focus Combinator Algebra | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.GradableScaleDrift`](Dao/Core/WenSemantics/GradableScaleDrift.lean) | Gradable Predicates & Finite Threshold Drift | — | 0-ax strict `#[]` | — | extension | — |
@@ -206,9 +205,7 @@ that the header does not name one yet.
 | [`Dao.Core.WenSemantics.RehearsalAndMing`](Dao/Core/WenSemantics/RehearsalAndMing.lean) | Bounded Rehearsal Sections & Ming Condensation | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.SituationOperator`](Dao/Core/WenSemantics/SituationOperator.lean) | Situation-Operator Unified Bridge | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingConvSound`](Dao/Core/WenSemantics/XingConvSound.lean) | When the conversion checker says yes, are the two terms really equal? | `uConvFuelSound` | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.WenSemantics.XingDependentMeta`](Dao/Core/WenSemantics/XingDependentMeta.lean) | Zero-Axiom Dependent `Xing` PTS Metatheory | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingEnvBoundary`](Dao/Core/WenSemantics/XingEnvBoundary.lean) | Why admission needs more than strict positivity | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.WenSemantics.XingInductiveMeta`](Dao/Core/WenSemantics/XingInductiveMeta.lean) | Zero-Axiom Inductive Types, Strict Positivity, Dependent `Rec`, and Boundary Witnesses | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingInferSound`](Dao/Core/WenSemantics/XingInferSound.lean) | When the type checker gives a term a type, does the term have it? | `uInferFuelSound` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.WenSemantics.XingUnifiedMeta`](Dao/Core/WenSemantics/XingUnifiedMeta.lean) | Zero-Axiom Unified `Xing` Dependent + Inductive + Local-`let` Metatheory | — | 0-ax strict `#[]` | — | extension | — |
 
