@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `351`
-- Axiom tiers: `234` strict `#[]`, `0` legacy `.injEq` exempt, `96` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `93` `spine`, `238` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `352`
+- Axiom tiers: `235` strict `#[]`, `0` legacy `.injEq` exempt, `96` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `93` `spine`, `239` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `99` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -125,6 +125,7 @@ that the header does not name one yet.
 | [`Dao.Core.Extensions.CompoundDynamics`](Dao/Core/Extensions/CompoundDynamics.lean) | One Projection, Two Projections & Ordered Pairs | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Extensions.ImpermanentBecoming`](Dao/Core/Extensions/ImpermanentBecoming.lean) | Impermanent Becoming, Complementary Cuts & Decoupled Drain | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Extensions.IntersubjectiveField`](Dao/Core/Extensions/IntersubjectiveField.lean) | Shared Readings, Joint Slices & Chains of Openings | — | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.Extensions.SituatedProjection`](Dao/Core/Extensions/SituatedProjection.lean) | Situated Projection and Witness-Bearing Worlds | `situatedCanKeepClosed`, `canonBranchesSound`, `canonBranchesComplete`, `canonBranchesDistinct`, `bearerWitnessIffGfpDiamond`, `bearerWitnessIffViableOfDetSerial`, `closedBearerWitnessIffViableOfSerial`, `boundedSurvivalNotImpliesBearerWitness`, `bearerTransportsUnderNoEscape`, `closedBearerTransportsUnderNoEscape`, `unforeseenExpansionBreaksClosedBearer`, `unboundedCompositionalActions`, `noFiniteCodeSpaceEnumeratesAllBearerClasses`, `bearerWitnessIffNeverHalts`, `noInternalBearerDeciderOnDiagFamily`, `monistPrefixSplitBlindsSoundAlarm`, `witnessPortRestoresBearerCert`, `bearerWitnessParasiteSymmetryBoundary`, `mutualistVsParasiteBearerWitness` | 0-ax strict `#[]` | — | extension | — |
 
 ### R0 Core · Models
 
