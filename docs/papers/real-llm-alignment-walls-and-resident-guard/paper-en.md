@@ -1,3 +1,6 @@
+> **Dated Historical Snapshot (`2026-12-16`):** The paper body below is preserved verbatim. Its pre-cutover `palomar/` / `Becoming.*` identifiers and paths map to `archive/v1-final` (`git show archive/v1-final:<path>`) and the archived piece record [`history/pieces/alignment-and-governance/papers/real-llm-alignment-walls-and-resident-guard/`](../../../history/pieces/alignment-and-governance/papers/real-llm-alignment-walls-and-resident-guard/paper.json), not to live modules.
+> **Live State:** Current live claims, retractions and `formal/Dao/` modules are tracked in [`docs/THE-WHOLE-PICTURE.md`](../../THE-WHOLE-PICTURE.md), [`docs/LOOP.md`](../../LOOP.md) and [`formal/INDEX.md`](../../../formal/INDEX.md); where this body disagrees with them, they govern.
+
 # Real-LLM Alignment Walls, Resident Guards, and Honest Empirical Defeats Across Five Open-Weight Families (`EX1–EX9`, `CONV2`, and `EX8-WASM`)
 
 > **Navigation:** [Home](../../../README.md) · [Papers Catalog](../../README.md) · [Tests & Defeats](../../../empirical/TESTS.md) · [Formal Core (`palomar/`)](../../../formal/README.md) · 中文版 (`archive/v1-final:papers/real-llm-alignment-walls-and-resident-guard/paper-zh.md`)  

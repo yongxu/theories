@@ -1,13 +1,15 @@
 # 架构与演化设计档案 · Design & Architecture Dossiers
 
 > **现行导航**：日常请从[**文档地图 (`docs/README.md`)**](../README.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](../LOOP.md) 与[**形式主干总图 (`formal/README.md`)**](../../formal/README.md)出发；历史组件与红牌禁区见 [`history/README.md`](../../history/README.md)。  
-> **已冻结 `2026-12-12–16` 探索档案**：原 `direction-review/` 已整库冻结至 [**`history/explorations/direction-review-20261216/README.md`**](../../history/explorations/direction-review-20261216/README.md)（只读；本目录仅留墓碑 [`direction-review/README.md`](direction-review/README.md)）。
+> **已冻结 `2026-12-12–16` 探索档案**：原 `direction-review/` 已整库冻结至 [**`history/explorations/direction-review-20261216/README.md`**](../../history/explorations/direction-review-20261216/README.md)（只读；本目录仅留墓碑 [`direction-review/README.md`](direction-review/README.md)）。  
+> **两类文档，分开读**：**(A1) 现役规格（绑定现役代码与门禁）**——改动须与所绑定的 `formal/`、`wen/`、`mirror/` 代码及检查同步，与代码不合即为缺陷；**(A2) 定日专题探究笔记（不构成现役架构规格，含独立探索与已撤回/收窄记录）**——记下某日为止的推演与根据，引用前先核对 [`docs/LOOP.md`](../LOOP.md) 与 [`formal/INDEX.md`](../../formal/INDEX.md) 的现状，正文不因后来的改判而改写。(B) 定日审阅与 (C) 已取代档案同属存史。  
+> **子目录内的工作笔记在本地索引**：[`formal-spine-review/`](formal-spine-review/SPINE-REVIEW.zh.md)（`reports/`、`round1/`–`round4/`、`rank13/`、`extract/`、`tools/`，含未接入 `formal/` 构建的 `.lean` 草稿）、[`operator-fiber-full-picture/`](operator-fiber-full-picture/FULL-PICTURE.zh.md)（`01`–`05` 分篇）、`wen-unification/`（见下表各行与 [`ONE-WEN.zh.md`](wen-unification/ONE-WEN.zh.md)）、[`wen-compression-tree/`](wen-compression-tree/BLUEPRINT.zh.md)（含 `ONE-DYNAMICS.zh.md`）四个子目录内的分篇与轮次笔记，由各自的入口文档接引，不在本页逐篇列出；本页只列入口。
 
 ---
 
-## (A) 现役规格与在用设计 · Active Specs
+## (A) 现役规格与定日探究笔记 · Active Specs & Dated Inquiry Notes
 
-### (A1) 现役核心架构与工具规格 · Core Architecture & Tooling Specs
+### (A1) 现役规格（绑定现役代码与门禁） · Active Specs Bound to Live Code & Gates
 
 | 目录 / 文档 | 入口文档 | 职责与现役锚点 |
 | :--- | :--- | :--- |
@@ -50,7 +52,7 @@
 | **`chinese-compound-dynamics/`** | [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](chinese-compound-dynamics/COMPOUND-DYNAMICS-SYSTEM.zh.md) | **现代汉语双音节复合词多尺度动力学**：[`CompoundDynamics.lean`](../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 与 [`compound_dynamics_v1.json`](../../wen/spec/compound_dynamics_v1.json) |
 | **`unified-dynamics-foundation/`** | [`README.md`](unified-dynamics-foundation/README.md) · [`08_forensic_bug_and_rigor_audit.md`](unified-dynamics-foundation/docs/08_forensic_bug_and_rigor_audit.md) | **动态层论与多动力学防癌统一框架（Preprint v4.0）**：配套 [`dynamic-sheaf-anticancer-dynamics`](../papers/dynamic-sheaf-anticancer-dynamics/README.md) 与 [`unified-dynamics-lab`](../../empirical/synthetic/unified-dynamics-lab/README.md)（独立合成/转录组研究线，不替代 `formal/Dao`） |
 
-### (A2) 专题深潜与推演笔记 · Thematic Inquiry Notes
+### (A2) 定日专题探究笔记（不构成现役架构规格，含独立探索与已撤回/收窄记录） · Dated Thematic Inquiry Notes (Not Live Architecture Specs)
 
 #### 对齐、改判与求真接续 · Alignment, Revision & Renewing Inquiry
 

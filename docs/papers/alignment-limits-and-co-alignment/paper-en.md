@@ -1,3 +1,6 @@
+> **Dated Historical Snapshot (`2026-12-23`):** The paper body below is preserved verbatim. Its pre-cutover `palomar/` / `Becoming.*` identifiers and paths map to `archive/v1-final` (`git show archive/v1-final:<path>`) and the archived piece record [`history/pieces/alignment-and-governance/papers/alignment-limits-and-co-alignment/`](../../../history/pieces/alignment-and-governance/papers/alignment-limits-and-co-alignment/paper.json), not to live modules.
+> **Live State:** Current live claims, retractions and `formal/Dao/` modules are tracked in [`docs/THE-WHOLE-PICTURE.md`](../../THE-WHOLE-PICTURE.md), [`docs/LOOP.md`](../../LOOP.md) and [`formal/INDEX.md`](../../../formal/INDEX.md); where this body disagrees with them, they govern.
+
 # The Theoretical Limits of AI Alignment, the Open Mirror (`nonSovereignMirror`), and Human–AI–Ecology Bidirectional Co-Alignment
 
 > **Navigation:** [Home](../../../README.md) · [Papers Catalog](../../README.md) · [Tests & Defeats](../../../empirical/TESTS.md) · [Formal Core (`formal/`)](../../../formal/README.md) · 中文版 (`archive/v1-final:papers/alignment-limits-and-co-alignment/paper-zh.md`)  

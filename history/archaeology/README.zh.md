@@ -1,5 +1,7 @@
 # 見道 · 全史考古图谱与一页全景制高点（2021-05 → 2026-12-16）
 
+> **有意冻结（2026-12-25 注）**：这份静态图谱按设计**冻结于 `36e7c10268`（`2026-12-16`）**，此后不再随现役仓库补录分期、模块或实验。现在 [`data/atlas.json`](data/atlas.json) 共 **`254`** 张卡（含红牌 `DE-01..DE-40`；`DE-34..DE-40` 与 `RET-*` 为冻结后追加的登记，下文正文的 `243` 张、`DE-01..DE-33` 是追加前的口径，以 `atlas.json` 的 `summary` 为准）。**2026-12-16 之后的现役状态**不在这里，而由能自动校验的现役索引承担：[`formal/INDEX.md`](../../formal/INDEX.md)（Lean 模块，与磁盘逐一对照）、[`wen/atlas/`](../../wen/atlas/README.md)（《文》字义与律）、[`empirical/TESTS.md`](../../empirical/TESTS.md)（实证总簿）、[`docs/LOOP.md`](../../docs/LOOP.md)（对齐诚实核对账本）。
+
 > **历史快照状态横幅（Frozen Baseline Notice）**：本考古图谱严格冻结于 **`36e7c10268`**（`2026-12-16 01:41 +07:00`）审计瞬间，下文第 1/5/6 节中以现在时描述的欠账（`CoAlignment` 刹车未修、`EX9` `* 2` 重复、`wen4-kernel`/`compiler` 3/3 失败）均指 **R1–R4 闭环之前**的快照现场。查看 **R1–R4 闭环之后**的实时现役状态与剩余敞口，请直接阅读 [**`docs/LOOP.md`（对齐闭环总账）**](../../docs/LOOP.md) 与 [**`docs/README.md`（全景八行地图）**](../../docs/README.md)。
 >
 > **快照与状态刷新（13dacad3d7）**：`atlas.json` 的 `snapshot_commit` 仍为 **`36e7c10268`**（审计口径不变），另设 `status_as_of = 13dacad3d7` 标明红牌**状态覆盖层**的刷新点：`DE-01..DE-33` 每张卡现有 `status`（`standing` / `narrowed` / `resolved`）；仅 `DE-06`（R1，`resolved`，收窄而非翻案）与 `DE-28`（R3，`narrowed`，`458→434`）经逐卡复核改判，其余 31 张未逐卡复核、保持 `standing`（红线仍立，不是“已证无进展”）。同时新增 5 张整合卡（`《大同未来》`、`《中华变化论》`、`theories/` 十五主题、`MEOS1`、`wen4-syntax-metaphor-ops`），故现为 **243** 张卡；下文第三、四节的分期/板块矩阵仍以 `36e7c10268` 口径叙述，凡与 `data/atlas.json` 的 `summary` 不一致处以后者为准。

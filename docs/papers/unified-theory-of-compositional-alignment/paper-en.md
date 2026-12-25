@@ -1,3 +1,6 @@
+> **Dated Historical Snapshot (`2026-12-20`):** The paper body below is preserved verbatim. Its pre-cutover `palomar/` / `Becoming.*` identifiers and paths map to `archive/v1-final` (`git show archive/v1-final:<path>`) and the archived piece record [`history/pieces/alignment-and-governance/papers/unified-theory-of-compositional-alignment/`](../../../history/pieces/alignment-and-governance/papers/unified-theory-of-compositional-alignment/paper.json), not to live modules.
+> **Live State:** Current live claims, retractions and `formal/Dao/` modules are tracked in [`docs/THE-WHOLE-PICTURE.md`](../../THE-WHOLE-PICTURE.md), [`docs/LOOP.md`](../../LOOP.md) and [`formal/INDEX.md`](../../../formal/INDEX.md); where this body disagrees with them, they govern.
+
 # A Grand Subtraction Theory of Compositional AI Alignment: Minimal Mother Structures, Deep Continuous & Complexity Walls, Self-Referential Co-Governance, and Honest Empirical Defeats
 
 > **Document Status (`Track C` — Internal Repository Documentation):** Retained in place as internal repository technical documentation under R3 (`Row AF3` Master Theorem & Synthesis Index); machine-verified Lean theorems hold strictly inside their stated models and finite empirical logs preserve all defeats verbatim (`NEVER_CERTIFIED_BY_FINITE_LOGS`).

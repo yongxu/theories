@@ -1,3 +1,6 @@
+> **定日历史快照（`2026-12-15`，落后于 [`paper-en.md`](paper-en.md)）：** 下文正文按原样保留，未随英文版 `2026-12-20` 的修订同步。文中切换前的 `palomar/` / `Becoming.*` 标识与路径对应 `archive/v1-final`（`git show archive/v1-final:<路径>`）与归档条目 [`history/pieces/alignment-and-governance/papers/unified-theory-of-compositional-alignment/`](../../../history/pieces/alignment-and-governance/papers/unified-theory-of-compositional-alignment/paper.json)，不指向现役模块。
+> **现役状态：** 现行论断、撤回记录与 `formal/Dao/` 模块以 [`docs/THE-WHOLE-PICTURE.md`](../../THE-WHOLE-PICTURE.md)、[`docs/LOOP.md`](../../LOOP.md) 与 [`formal/INDEX.md`](../../../formal/INDEX.md) 为准；正文与之不合处，以它们为准。
+
 # 组合 AI 对齐的减法大统一理论：极简母结构、连续与复杂度深水壁、自指共治及诚实实证败绩
 
 > **文档定位（`Track C` — 仓库内部技术文档）：** 依据 R3 保留为仓库内部技术文档（Row `AF3` 定理与实证总索引 · [English Version](paper-en.md)）；机检 Lean 定理仅在显式模型内成立，有限实证日志按原样留存全部败绩（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。
