@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "generated_date": "2026-12-25",
-  "base_main_sha": "ba3773430a",
+  "base_main_sha": "ed2052a2ea",
   "summary": {
-    "total_refs": 1586,
-    "distinct_objects": 1424,
+    "total_refs": 1587,
+    "distinct_objects": 1425,
     "unique_only_refs": 871,
     "unique_only_objects": 821,
-    "in_main_or_v1_refs": 715,
-    "in_main_or_v1_objects": 603,
+    "in_main_or_v1_refs": 716,
+    "in_main_or_v1_objects": 604,
     "duplicate_object_refs": 162,
     "reachability": {
       "both": 696,
-      "main": 19,
+      "main": 20,
       "unique": 871
     },
     "types": {
       "blob": 4,
-      "commit": 1582
+      "commit": 1583
     },
     "blob_refs": 4,
-    "commit_refs": 1582,
+    "commit_refs": 1583,
     "families": {
-      "named-historical": 776,
+      "named-historical": 777,
       "branch-cleanup-20261222": 191,
       "branches": 123,
       "worktree-prune": 104,
@@ -17566,6 +17566,17 @@
       "family": "named-historical",
       "subject": "salvage(t16): preserve pre-freeze empirical/external/t16-platform-return-v1 (111 files; Task 1D osi_part2 and coder_b pending)",
       "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/t16-platform-return-prefreeze-1223"
+    },
+    {
+      "ref": "refs/salvage/wen-skin-art-pre-archive-20261225",
+      "short_ref": "wen-skin-art-pre-archive-20261225",
+      "object": "ba3773430a22ba61479bb2ffe52af021227e32ba",
+      "type": "commit",
+      "date": "2026-12-25",
+      "reachability": "main",
+      "family": "named-historical",
+      "subject": "fix(mirror): close 3 residual Astra edge cases in nanoda v3 and anchor resolution",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/wen-skin-art-pre-archive-20261225"
     }
   ]
 }

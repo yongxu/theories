@@ -148,6 +148,7 @@ jobs:
         run: |
           lake exe cache get || true
           lake build DaoCore \
+            Dao.Alignment.Governance.VoteHandoff \
             Dao.Alignment.Theory.BrakeReview \
             Dao.Alignment.Theory.CoAlignment \
             Dao.Alignment.Theory.CompatBoundary \

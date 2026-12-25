@@ -512,20 +512,20 @@ class HistoryQueryRegressionTests(unittest.TestCase):
         self.assertEqual(rc_ref, 0)
         self.assertIn("No references found", out_ref)
 
-    def test_salvage_index_1586_and_object_deduplication(self) -> None:
+    def test_salvage_index_1587_and_object_deduplication(self) -> None:
         raw = json.loads((HISTORY_DIR / "SALVAGE-INDEX.json").read_text(encoding="utf-8"))
         summary = raw["summary"]
         refs = raw["refs"]
-        self.assertEqual(len(refs), 1586)
-        self.assertEqual(summary["total_refs"], 1586)
+        self.assertEqual(len(refs), 1587)
+        self.assertEqual(summary["total_refs"], 1587)
         all_objs = {str(r["object"]) for r in refs}
         unique_refs = [r for r in refs if r["reachability"] == "unique"]
         unique_objs = {str(r["object"]) for r in unique_refs}
         self.assertEqual(summary["distinct_objects"], len(all_objs))
         self.assertEqual(summary["unique_only_refs"], len(unique_refs))
         self.assertEqual(summary["unique_only_objects"], len(unique_objs))
-        self.assertEqual(summary["in_main_or_v1_refs"] + summary["unique_only_refs"], 1586)
-        self.assertEqual(summary["duplicate_object_refs"] + summary["distinct_objects"], 1586)
+        self.assertEqual(summary["in_main_or_v1_refs"] + summary["unique_only_refs"], 1587)
+        self.assertEqual(summary["duplicate_object_refs"] + summary["distinct_objects"], 1587)
 
         bc = _run_json(["--salvage", "branch-cleanup-20261222", "--limit", "5"])
         self.assertEqual(bc["salvage_total_matched"], 191)
