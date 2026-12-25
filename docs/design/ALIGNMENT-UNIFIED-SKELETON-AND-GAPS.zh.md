@@ -44,14 +44,15 @@
 
 *(小注：`12 + 8 + 17 + 42 = 79` 互斥穷尽；`docs/ALIGNMENT-SPINE.zh.md` 仍引用了部分零导入模块，任何收束前须同步核对文档。)*
 
-### `Dao.Analysis.*` 11 条目录环的解环范围（`11 → 4`）
+### `Dao.Analysis.*` 11 条目录环的解环范围（`11 → 5`）
 
 `Dao.Analysis.*` 共有 **11 条**目录级循环依赖（涉及 `Decision`、`Dynamics`、`Geometry`、`Probability`、`Quotients`）。`bridges_ledger.json` 对其 0 锁定；`layers.toml` 仅锁定 `QuantitativeLift` 5 条声明。
 
-- **Phase 2 零锁定风险范围（Tier 1 + Tier 2，目标 `11 → 4`）**：
+- **Phase 2 零锁定风险范围（Tier 1 + Tier 2，目标 `11 → 5`）**：
   - **Tier 1（删死导入）**：清理 `MetastabilityAndFlux.lean` 对 `Divergences` 及 `QuantumExactSlice.lean` 对 `Divergences`、`RationalStochastic` 的 3 条无用 `import/open`。
-  - **Tier 2（切 `Probability → Quotients` 与 `Probability → Decision`）**：将 `RationalStochastic.lean` L440–468（`checkRatEpsQuotient`、`ratEpsQuotientCheckSound`）迁往 `Quotients/AdaptiveQuotientRollout.lean`；将 L470–535（`checkRatSupermartingale` 等 5 项）迁入**新建** `Dao/Analysis/Decision/RationalSupermartingale.lean`（不修改 `v3 VERIFIED` 的 `SequentialDetection.lean`；该新增不在 `Dao/Alignment/Theory/` 冻结范围内），并同步更新 `Dao/Analysis.lean` 与 `formal/scripts/header_baseline.json`。
-- **暂缓与诚实保留（`Probability ↔ Geometry` 等 4 环）**：
+  - **Tier 2（切 `Probability → Quotients` 与 `Probability → Decision`）**：将 `RationalStochastic.lean` L440–468（`checkRatEpsQuotient`、`ratEpsQuotientCheckSound`）迁往 `Quotients/AdaptiveQuotientRollout.lean`；将 L470–535（`checkRatSupermartingale` 等 5 项）迁入**新建** `Dao/Analysis/Decision/RationalSupermartingale.lean`（不修改 `v3 VERIFIED` 的 `SequentialDetection.lean`；该新增不在 `Dao/Alignment/Theory/` 冻结范围内），并同步更新 `Dao/Analysis.lean` 与 `formal/scripts/header_baseline.json`。移出 `Decision`/`Quotients` 涉及的 6 条环（`Decision -> Probability`、`Probability -> Decision`、`Probability -> Quotients`、`Quotients -> Decision`、`Quotients -> Geometry`、`Quotients -> Probability`），`11 - 6 = 5`。
+- **暂缓与诚实保留（`{Dynamics, Geometry, Probability}` 不可约 SCC 的 5 环）**：
+  - 其余 5 条目录环为：`Dynamics -> Geometry`、`Dynamics -> Probability`、`Geometry -> Dynamics`、`Geometry -> Probability`、`Probability -> Geometry`。
   - `WillemsDissipative.lean` 被 `Mechanistic`、`CoGovernance`、`ReflectiveAgency` 三个 `v3 VERIFIED` 主干模块直接导入，搬移会让三份 `v3` 回执同时过期，故**暂缓**。
   - `EntropyBalance.lean` 另被 `Geometry/MultiBodyChirality.lean:1346` 引用，一并**暂缓**。
   - **`Probability ↔ Geometry` 属硬耦合**：`Divergences.lean`（`tier:sp` + `v3 VERIFIED`）依赖 `BaseNorm.lean`（`tier:sp` + `v3 VERIFIED`），而 `QuantumRelativeEntropy.lean`（`tier:sp` + `v3 VERIFIED`）又依赖 `Divergences.lean`。在 Ren 决定是否重命名或拆分 `v3 VERIFIED` 主干模块之前，该双向环诚实保留在 `header_baseline.json` 中。
@@ -217,4 +218,4 @@ $$TPR_{\text{tri}} - \frac{m_{\text{tri}} c_a}{\pi} - \frac{f_w - FPR_{\text{tri
 4. **Phase 2 验证与回执待执行**：本文撰写时 Phase 2 代码尚未合入、未运行 `check_architecture.py` / `./lakew build` / `#print axioms`；一旦 `OpenBoundaryDiscovery.lean` 扩展落地，其 `nanoda-v3` 回执将正式过期，须待后续重验。
 5. **留待 Ren 拍板的两件事**：
    - 是否授权对 `OpenBoundaryDiscovery.lean`（以及后续全仓）重跑 **`nanoda-v3` 独立核覆核**；
-   - 是否要为了彻底消除 `Dao.Analysis.*` 最后 4 条目录环（核心是 `Probability ↔ Geometry`），重命名或拆分 **`Divergences` / `BaseNorm` / `QuantumRelativeEntropy`** 这三个 `tier:sp` 且 `v3 VERIFIED` 的主干模块（以及关联的 `WillemsDissipative` 与 `EntropyBalance`）。
+   - 是否要为了彻底消除 `Dao.Analysis.*` 最后 5 条目录环（`{Dynamics, Geometry, Probability}` 不可约 SCC，核心是 `Probability ↔ Geometry`），重命名或拆分 **`Divergences` / `BaseNorm` / `QuantumRelativeEntropy`** 这三个 `tier:sp` 且 `v3 VERIFIED` 的主干模块（以及关联的 `WillemsDissipative` 与 `EntropyBalance`）。
