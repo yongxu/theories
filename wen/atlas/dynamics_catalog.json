@@ -1,7 +1,8 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 325,
+  "total_leaf_modules": 337,
   "modules": [
+    "Dao.Alignment.Bridges.GenesisMechanismBridge",
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
     "Dao.Alignment.Evidence.OssCommitSplitV6Bridge",
@@ -37,6 +38,7 @@
     "Dao.Alignment.Runtime.BitArithmetic",
     "Dao.Alignment.Runtime.ExtractorRefinement",
     "Dao.Alignment.Runtime.GatedRuntime",
+    "Dao.Alignment.Runtime.GovExecRefinement",
     "Dao.Alignment.Runtime.GovExecWasmCore",
     "Dao.Alignment.Runtime.GovExecWasmModule",
     "Dao.Alignment.Runtime.VerdictAdapters",
@@ -47,6 +49,7 @@
     "Dao.Alignment.Runtime.WasmAst",
     "Dao.Alignment.Runtime.WasmCodec",
     "Dao.Alignment.Runtime.WasmSemantics",
+    "Dao.Alignment.Spine",
     "Dao.Alignment.Theory.AcquiredReading",
     "Dao.Alignment.Theory.AnonymousFeedback",
     "Dao.Alignment.Theory.BrakeReview",
@@ -69,12 +72,14 @@
     "Dao.Alignment.Theory.DiscreteSupportObstruction",
     "Dao.Alignment.Theory.DistinctionGenesis",
     "Dao.Alignment.Theory.DiversityPaceResilience",
+    "Dao.Alignment.Theory.DynamicAntiCapture",
     "Dao.Alignment.Theory.EndogenousLockIn",
     "Dao.Alignment.Theory.EndogenousSplittingBoundary",
     "Dao.Alignment.Theory.ExitObligationAndEscape",
     "Dao.Alignment.Theory.GenerationalHandoff",
     "Dao.Alignment.Theory.GenesisSeamBridge",
     "Dao.Alignment.Theory.GuardedScalar",
+    "Dao.Alignment.Theory.HandoffMetaBridge",
     "Dao.Alignment.Theory.HandoffReports",
     "Dao.Alignment.Theory.HypergraphRegen",
     "Dao.Alignment.Theory.InquiryBoundary",
@@ -157,6 +162,7 @@
     "Dao.Analysis.Dynamics.PhaseResponse",
     "Dao.Analysis.Dynamics.RecentInput",
     "Dao.Analysis.Dynamics.ReciprocalResponse",
+    "Dao.Analysis.Dynamics.SpectralBlanketCheeger",
     "Dao.Analysis.Dynamics.SwitchedContractionViability",
     "Dao.Analysis.Dynamics.SymmetryFlowBridge",
     "Dao.Analysis.Dynamics.SymplecticPoisson",
@@ -185,6 +191,7 @@
     "Dao.Analysis.Probability.CountEvidence",
     "Dao.Analysis.Probability.Divergences",
     "Dao.Analysis.Probability.PreparationOverlap",
+    "Dao.Analysis.Probability.QuantitativeOntologyBoundary",
     "Dao.Analysis.Probability.RateDistortion",
     "Dao.Analysis.Probability.RationalInterval",
     "Dao.Analysis.Probability.RationalStochastic",
@@ -272,6 +279,7 @@
     "Dao.Core.Structure.CoupledWeb",
     "Dao.Core.Structure.CoveringAndGluing",
     "Dao.Core.Structure.DynamicWriteGraph",
+    "Dao.Core.Structure.EncounterSediment",
     "Dao.Core.Structure.GaugeAndCompositionalAtlas",
     "Dao.Core.Structure.GluingObstruction",
     "Dao.Core.Structure.GoingOn",
@@ -287,6 +295,7 @@
     "Dao.Core.Structure.OpenInterfaceContracts",
     "Dao.Core.Structure.OpenRevision",
     "Dao.Core.Structure.OrderAndCycles",
+    "Dao.Core.Structure.ProcessTransfer",
     "Dao.Core.Structure.Rebuilding",
     "Dao.Core.Structure.RecordedFeeding",
     "Dao.Core.Structure.RecursiveUnit",
@@ -323,10 +332,13 @@
     "Dao.Learning.Neural.CompressionBridge",
     "Dao.Learning.Neural.EoSConeProjection",
     "Dao.Learning.Neural.EoSHypocoerciveTube",
+    "Dao.Learning.Neural.GenesisChain",
+    "Dao.Learning.Neural.NonlinearSpectralDiscovery",
     "Dao.Learning.Neural.ResidualAndNorm",
     "Dao.Learning.Neural.ResidualReadout",
     "Dao.Learning.Neural.SuperpositionAndLoRA",
-    "Dao.Learning.Neural.SymmetrySplitting"
+    "Dao.Learning.Neural.SymmetrySplitting",
+    "Dao.Learning.Neural.SymmetrySplittingDynamics"
   ],
   "module_caveats": {
     "Dao.Alignment.Quarantined.OssCommitSplitBridge": [
@@ -1545,14 +1557,17 @@
       "title": "跨模型模拟与双路迁移",
       "summary": "Backward simulation, safe pullback, forward transport, and non-vacuous reset transfer across models.",
       "modules": [
-        "Dao.Core.Communication.CrossModelTransfer"
+        "Dao.Core.Communication.CrossModelTransfer",
+        "Dao.Core.Structure.ProcessTransfer"
       ],
       "lean_anchors": [
         "Dao.Core.Communication.CrossModelTransfer.BackwardSim",
         "Dao.Core.Communication.CrossModelTransfer.SafePullback",
         "Dao.Core.Communication.CrossModelTransfer.ForwardTransport",
         "Dao.Core.Communication.CrossModelTransfer.twoWayTransferPreservesOpenFuture",
-        "Dao.Core.Communication.CrossModelTransfer.deadBranchVacuousResetCounterexample"
+        "Dao.Core.Communication.CrossModelTransfer.deadBranchVacuousResetCounterexample",
+        "Dao.Core.Structure.ProcessTransfer.backwardSimTransfersBoxSafe",
+        "Dao.Core.Structure.ProcessTransfer.forwardTransportTransfersReach"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -2911,7 +2926,9 @@
         "Dao.Alignment.Theory.Retry",
         "Dao.Alignment.Theory.ReviewDepth",
         "Dao.Alignment.Theory.Revision",
-        "Dao.Alignment.Theory.MetaRevision"
+        "Dao.Alignment.Theory.MetaRevision",
+        "Dao.Alignment.Spine",
+        "Dao.Alignment.Theory.HandoffMetaBridge"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatCore.BoundarySystem",
@@ -2937,7 +2954,10 @@
         "Dao.Alignment.Theory.MetaRevision.metaReviewStepIffJointChoice",
         "Dao.Alignment.Theory.MetaRevision.metaReviewStepIffFiniteResponse",
         "Dao.Alignment.Theory.MetaRevision.metaRevisionValueUnderdetermined",
-        "Dao.Alignment.Theory.MetaRevision.metaRevisionPrefixWall"
+        "Dao.Alignment.Theory.MetaRevision.metaRevisionPrefixWall",
+        "Dao.Alignment.Spine.prefixSplitRefutesTimelyCorrection",
+        "Dao.Alignment.Spine.metaRevisionRequiresExternalDissentPort",
+        "Dao.Alignment.Theory.HandoffMetaBridge.probeWordObsEqOfCausalFar"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -3281,7 +3301,8 @@
         "Dao.Alignment.Governance.GovExec",
         "Dao.Alignment.Governance.VoteHandoff",
         "Dao.Alignment.Runtime.GovExecWasmCore",
-        "Dao.Alignment.Runtime.GovExecWasmModule"
+        "Dao.Alignment.Runtime.GovExecWasmModule",
+        "Dao.Alignment.Runtime.GovExecRefinement"
       ],
       "lean_anchors": [
         "Dao.Alignment.Governance.GovExec.hasMatchingLocalQueue",
@@ -3305,7 +3326,9 @@
         "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_refines_govStepExec",
         "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_overflow_fails_closed",
         "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_clockPumpingImmunity",
-        "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_humanSovereigntyBoundary"
+        "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_humanSovereigntyBoundary",
+        "Dao.Alignment.Runtime.GovExecRefinement.govRunExecIffTrace",
+        "Dao.Alignment.Runtime.GovExecRefinement.govRunExecPreservesInvariants"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -3539,13 +3562,16 @@
       "title": "机制桥与单通道读出",
       "summary": "Rank-3 mechanistic bridge: context refusal/hijack, LoRA ablation backlash, and prefix non-certification.",
       "modules": [
-        "Dao.Alignment.Bridges.Mechanistic"
+        "Dao.Alignment.Bridges.Mechanistic",
+        "Dao.Alignment.Bridges.GenesisMechanismBridge"
       ],
       "lean_anchors": [
         "Dao.Alignment.Bridges.Mechanistic.entangledSubstrateDilemmaSummary",
         "Dao.Alignment.Bridges.Mechanistic.loraRankOneBilinearPerturbation",
         "Dao.Alignment.Bridges.Mechanistic.mechanisticPrefixNeverCertifies",
-        "Dao.Alignment.Bridges.Mechanistic.projectedSignSplit"
+        "Dao.Alignment.Bridges.Mechanistic.projectedSignSplit",
+        "Dao.Alignment.Bridges.GenesisMechanismBridge.originAmplificationComplementarity",
+        "Dao.Alignment.Bridges.GenesisMechanismBridge.internalGenesisDoesNotReplaceExternalDissentPort"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -4134,7 +4160,8 @@
       "summary": "Total-variation distance, data-processing inequality, Dobrushin contraction, and identification with simplex base-norm distance. Pinsker and total-variation bounds for Bayesian recovery after a channel.",
       "modules": [
         "Dao.Analysis.Probability.Divergences",
-        "Dao.Analysis.Probability.Recovery"
+        "Dao.Analysis.Probability.Recovery",
+        "Dao.Analysis.Probability.QuantitativeOntologyBoundary"
       ],
       "lean_anchors": [
         "Dao.Analysis.Probability.Divergences.tvDist",
@@ -4144,7 +4171,9 @@
         "Dao.Analysis.Probability.Divergences.tvDistEqSimplexBaseDist",
         "Dao.Analysis.Probability.Recovery.pinsker",
         "Dao.Analysis.Probability.Recovery.tvRecoveryLeSqrt",
-        "Dao.Analysis.Probability.Recovery.tvLossLeSqrtSum"
+        "Dao.Analysis.Probability.Recovery.tvLossLeSqrtSum",
+        "Dao.Analysis.Probability.QuantitativeOntologyBoundary.absTestAdvantageLeTv",
+        "Dao.Analysis.Probability.QuantitativeOntologyBoundary.scheffeAlarmAdvantageEqTv"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -4358,14 +4387,17 @@
       "modules": [
         "Dao.Analysis.Dynamics.DescentAndInvariance",
         "Dao.Analysis.Dynamics.ContractionAndTracking",
-        "Dao.Analysis.Dynamics.MetastabilityAndFlux"
+        "Dao.Analysis.Dynamics.MetastabilityAndFlux",
+        "Dao.Analysis.Dynamics.SpectralBlanketCheeger"
       ],
       "lean_anchors": [
         "Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinCoeff",
         "Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinContraction",
         "Dao.Analysis.Dynamics.ContractionAndTracking.tvDistLeDobrushinCoeff",
         "Dao.Analysis.Dynamics.MetastabilityAndFlux.conductanceSurvivalLower",
-        "Dao.Analysis.Dynamics.MetastabilityAndFlux.metastableEscapeLowerBound"
+        "Dao.Analysis.Dynamics.MetastabilityAndFlux.metastableEscapeLowerBound",
+        "Dao.Analysis.Dynamics.SpectralBlanketCheeger.permuteKernelSymm",
+        "Dao.Analysis.Dynamics.SpectralBlanketCheeger.deg"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -4725,7 +4757,10 @@
       "title": "同元分化之条件",
       "summary": "When units that start identical and share one signal can take different roles. Take a second variation with one block A on each unit and one block B between units, for two or more units. Directions that sum to zero see only A − B, so some splitting direction lowers it exactly when A − B takes a negative value. Without curvature of the units no nonnegative decay permits a split. An update that commutes with permutations, including one driven by a shared statistic and noise common to all units, keeps identical units identical. A split therefore needs something that treats the units differently, such as private noise. That step is not proved here.",
       "modules": [
-        "Dao.Learning.Neural.SymmetrySplitting"
+        "Dao.Learning.Neural.SymmetrySplitting",
+        "Dao.Learning.Neural.SymmetrySplittingDynamics",
+        "Dao.Learning.Neural.NonlinearSpectralDiscovery",
+        "Dao.Learning.Neural.GenesisChain"
       ],
       "lean_anchors": [
         "Dao.Learning.Neural.SymmetrySplitting.blockForm",
@@ -4733,7 +4768,12 @@
         "Dao.Learning.Neural.SymmetrySplitting.noBreakWithoutCurvature",
         "Dao.Learning.Neural.SymmetrySplitting.gaussNewtonCancels",
         "Dao.Learning.Neural.SymmetrySplitting.equivariantKeepsDiagonal",
-        "Dao.Learning.Neural.SymmetrySplitting.commonNoiseKeepsDiagonal"
+        "Dao.Learning.Neural.SymmetrySplitting.commonNoiseKeepsDiagonal",
+        "Dao.Learning.Neural.SymmetrySplittingDynamics.equivariantTrajKeepsDiagonal",
+        "Dao.Learning.Neural.SymmetrySplittingDynamics.commonNoiseTrajKeepsDiagonal",
+        "Dao.Learning.Neural.NonlinearSpectralDiscovery.matVecAddVec",
+        "Dao.Learning.Neural.GenesisChain.unitActivityConstOfOnDiagonal",
+        "Dao.Learning.Neural.GenesisChain.unitActivityClusterSeparated"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -5026,7 +5066,8 @@
         "Dao.Alignment.Theory.VortexAndRepair",
         "Dao.Alignment.Theory.SignalResponse",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery",
-        "Dao.Alignment.Theory.LayeredAntiCapture"
+        "Dao.Alignment.Theory.LayeredAntiCapture",
+        "Dao.Alignment.Theory.DynamicAntiCapture"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.VortexAndRepair.matchedFeedbackCutVortexIff",
@@ -5042,7 +5083,9 @@
         "Dao.Alignment.Theory.LayeredAntiCapture.softReportSymmetryImpossibility",
         "Dao.Alignment.Theory.LayeredAntiCapture.soundSoftAlarmMissesHarm",
         "Dao.Alignment.Theory.LayeredAntiCapture.nightmareCornerImpossibility",
-        "Dao.Alignment.Theory.LayeredAntiCapture.cornerConditionsNecessary"
+        "Dao.Alignment.Theory.LayeredAntiCapture.cornerConditionsNecessary",
+        "Dao.Alignment.Theory.DynamicAntiCapture.endogenousEvalAwareIff",
+        "Dao.Alignment.Theory.DynamicAntiCapture.jointMultiRoundProtection"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -5595,7 +5638,8 @@
         "Dao.Core.Structure.TransformDynamicsBridge",
         "Dao.Core.Structure.UnifiedDynamicsBus",
         "Dao.Core.Structure.SpineBus",
-        "Dao.Core.Structure.GaugeAndCompositionalAtlas"
+        "Dao.Core.Structure.GaugeAndCompositionalAtlas",
+        "Dao.Core.Structure.EncounterSediment"
       ],
       "lean_anchors": [
         "Dao.Core.Structure.TransformDynamicsBridge.viabilityKernelInvariantIff",
@@ -5622,7 +5666,9 @@
         "Dao.Core.Structure.GaugeAndCompositionalAtlas.gaugePlantConfoundingObsTraceEq",
         "Dao.Core.Structure.GaugeAndCompositionalAtlas.uniqueChartIffTrivialStabilizer",
         "Dao.Core.Structure.GaugeAndCompositionalAtlas.nontrivialStabilizerBreaksChartUniqueness",
-        "Dao.Core.Structure.GaugeAndCompositionalAtlas.compositionalAtlasStrictlyBeatsFlatBank"
+        "Dao.Core.Structure.GaugeAndCompositionalAtlas.compositionalAtlasStrictlyBeatsFlatBank",
+        "Dao.Core.Structure.EncounterSediment.totalResetRecoveryIffExternalAnchor",
+        "Dao.Core.Structure.EncounterSediment.externalParasiteIsomorphismWall"
       ],
       "pillar": "P3",
       "wall": "none",

@@ -732,7 +732,6 @@ open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Dissipation.OrderedScale
-open Dao.Core.Communication.CrossModelTransfer
 open Dao.Core.Structure.GroupFactorization
 open Dao.Core.Structure.TransformDynamicsBridge
 
