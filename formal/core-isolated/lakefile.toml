@@ -17,6 +17,7 @@ globs = [
   "Dao.Alignment.Governance.+",
   "Dao.Alignment.Runtime.+",
   "Dao.Alignment.Evidence.+",
+  "Dao.Alignment.Spine",
 ]
 
 [[lean_lib]]

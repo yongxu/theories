@@ -1,3 +1,6 @@
+-- Alignment Spine (`0`-axiom `Init`-only)
+import Dao.Alignment.Spine
+
 -- Alignment Theory (`0`-axiom `Init`-only)
 import Dao.Alignment.Theory.CoAlignment
 import Dao.Alignment.Theory.BrakeReview

@@ -51,7 +51,8 @@ private def policy : PolicySpec := {
     "Dao.Alignment.Theory",
     "Dao.Alignment.Governance",
     "Dao.Alignment.Runtime",
-    "Dao.Alignment.Evidence"
+    "Dao.Alignment.Evidence",
+    "Dao.Alignment.Spine"
   ]
   excludeZeroAxiom := #[
     "Dao.Core.Meta"

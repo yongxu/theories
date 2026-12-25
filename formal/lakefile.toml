@@ -30,6 +30,7 @@ roots = ["Dao.Alignment"]
 # Dao.Alignment.Quarantined.+ in DaoQuarantined below).
 globs = [
   "Dao.Alignment",
+  "Dao.Alignment.Spine",
   "Dao.Alignment.Theory.+",
   "Dao.Alignment.Governance.+",
   "Dao.Alignment.Runtime.+",
