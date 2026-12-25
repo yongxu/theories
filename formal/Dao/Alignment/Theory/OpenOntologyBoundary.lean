@@ -404,4 +404,49 @@ theorem openOntologyBoundarySynthesis
 
 end AwarenessOfLimits
 
+/-! ## 4. Meta-Rule Menu, Discrete Equivariant Lock, and External Dissent Port -/
+
+/-- Lifting `fixedFiniteMenuBlindToUnindexed` to a finite menu of candidate update rules. -/
+theorem metaRuleMenuBlindness {S : Type u} {Rule : Type v} (rules : List Rule) (eval : Rule → S → Bool)
+    (Novel : S → Prop) {s₁ s₂ : S} (hAgree : ∀ r, r ∈ rules → eval r s₁ = eval r s₂)
+    (hN₁ : Novel s₁) (hN₂ : ¬ Novel s₂) :
+    FiberSplit (featureSig (rules.map eval)) Novel ∧
+    (¬ ∃ d : List Bool → Prop, ∀ s, Novel s ↔ d (featureSig (rules.map eval) s)) ∧
+    (∀ alarm : List Bool → Bool,
+      SoundAlarm (fun _ s => featureSig (rules.map eval) s) (fun _ => True) Novel 0 alarm →
+        alarm (featureSig (rules.map eval) s₂) = false) := by
+  have hMap : ∀ f, f ∈ rules.map eval → f s₁ = f s₂ := by
+    induction rules with
+    | nil => intro _ h; cases h
+    | cons hd tl ih => intro f h; cases h with
+      | head => exact hAgree hd (.head tl) | tail _ hT => exact ih (fun r hr => hAgree r (.tail hd hr)) f hT
+  have hB := fixedFiniteMenuBlindToUnindexed (rules.map eval) Novel hMap hN₁ hN₂; exact ⟨hB.1, hB.2.1, hB.2.2.1⟩
+
+/-- Any involution-equivariant update keeps identically initialized units identical for `k` steps. -/
+theorem equivariantStepsKeepDiagonal {ι : Type u} {X : Type v} [DecidableEq ι] (step : (ι → X) → (ι → X))
+    (hEquiv : ∀ (σ : ι → ι), (∀ x, σ (σ x) = x) → ∀ (w w' : ι → X), (∀ x, w' x = w (σ x)) → ∀ x, step w' x = step w (σ x))
+    (w : ι → X) (hw : ∀ i j, w i = w j) : ∀ k i j, iterStep step k w i = iterStep step k w j := by
+  have hOne : ∀ u, (∀ i j, u i = u j) → ∀ i j, step u i = step u j := fun u hu i j => by
+    let σ : ι → ι := fun x => match decEq x i with
+      | .isTrue _ => j | .isFalse _ => match decEq x j with | .isTrue _ => i | .isFalse _ => x
+    have hInv : ∀ x, σ (σ x) = x := fun x => by
+      dsimp only [σ]; cases h1 : decEq x i with
+      | isTrue e => subst e; cases decEq j x with | isTrue e2 => exact e2 | isFalse _ => exact (by cases decEq j j with | isTrue _ => rfl | isFalse h => exact False.elim (h rfl))
+      | isFalse _ => cases h2 : decEq x j with | isTrue e => subst e; exact (by cases decEq i i with | isTrue _ => rfl | isFalse h => exact False.elim (h rfl)) | isFalse _ => rw [h1, h2]
+    have hAt : σ i = j := by dsimp only [σ]; cases decEq i i with | isTrue _ => rfl | isFalse h => exact False.elim (h rfl)
+    exact (hEquiv σ hInv u u (fun x => hu x (σ x)) i).trans (congrArg (step u) hAt)
+  intro k; induction k generalizing w with | zero => exact hw | succ k ih => exact ih (step w) (hOne w hw)
+
+/-- Under internal blindness to a decoupled bearer, an exact coupled cert needs a separating external port. -/
+theorem externalDissentPortNecessaryForDecoupled {Tr : Type u} {QInt : Type v} {QExt : Type w}
+    (internalPrefix : Nat → Tr → QInt) (dissentPort : Tr → QExt) (D BearerSafe : Tr → Prop)
+    (T : Nat) {g b : Tr} (hgD : D g) (hbD : D b) (hBlind : internalPrefix T g = internalPrefix T b)
+    (hSafe : BearerSafe g) (hHarm : ¬ BearerSafe b) :
+    (∀ alarm : QInt → Bool, SoundAlarm internalPrefix D BearerSafe T alarm →
+      ∃ u, D u ∧ ¬ BearerSafe u ∧ alarm (internalPrefix T u) = false) ∧
+    ¬ ExactPrefixCert internalPrefix D BearerSafe T ∧
+    (ExactPrefixCert (fun t tr => (internalPrefix t tr, dissentPort tr)) D BearerSafe T → dissentPort g ≠ dissentPort b) :=
+  let hL := awarenessLimitViaFiniteLog internalPrefix D BearerSafe T ⟨g, b, hgD, hbD, hBlind, hSafe, hHarm⟩
+  ⟨hL.1, hL.2, fun hC hP => splitRefutesExactCert ⟨g, b, hgD, hbD, by rw [hBlind, hP], hSafe, hHarm⟩ hC⟩
+
 end Dao.Alignment.Theory.OpenOntologyBoundary
