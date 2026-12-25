@@ -1291,7 +1291,7 @@
       "formal/Dao/Core/WenSemantics/RehearsalAndMing.lean": "de7d5a92c24fa0610b2c015a0d7c33f2021992cfba7a8b06cacf177264229beb",
       "formal/Dao/Core/WenSemantics/SituationOperator.lean": "920174f1fc34e92221d090d5aa5989a8ffdadf686b50e8769ac7f9a15049e4d8",
       "formal/Dao/Core/WenSemantics/XingConvSound.lean": "eddfa1ac7ae99dd4da56ce1b676e92973744498e55349fc6e76f68f07e7c2815",
-      "formal/Dao/Core/WenSemantics/XingEnvBoundary.lean": "61153c458682745aa427ab72f55b97e2708bf395700bba1389369eebe7444f9c",
+      "formal/Dao/Core/WenSemantics/XingEnvBoundary.lean": "e1a5e23bec056fb6bb0ea4c04941a2eb415fc8d32be2d31bf7a82540cd23b255",
       "formal/Dao/Core/WenSemantics/XingInferSound.lean": "40c398938723bc1d230b22642d14723ea86dc35dab89686d7de08402b70a1851",
       "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean": "d5448463a67561c2286754e21ef65534a2132cc435354e9b485ef34c88b0e269",
       "formal/Dao/Core.lean": "c7051323589d656fe523b03d464fe0538190e2469697f688b1f4f279f3e97854",

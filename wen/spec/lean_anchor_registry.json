@@ -4776,7 +4776,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen-probe/src/grammar_runtime/rat.rs:191"
+        "wen/crates/daoli-wen-probe/src/grammar_runtime/rat.rs:222"
       ],
       "kind": "inductive",
       "lean_file": "formal/Dao/Core/Kernel/Openness.lean",
@@ -6670,7 +6670,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/crates/daoli-wen-probe/src/grammar_runtime/focus.rs:18"
+        "wen/crates/daoli-wen-probe/src/grammar_runtime/focus.rs:20"
       ],
       "kind": "inductive",
       "lean_file": "formal/Dao/Core/WenSemantics/FocusCombinators.lean",
