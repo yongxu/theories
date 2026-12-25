@@ -311,23 +311,26 @@ def _is_prop_valued_type(expr: Expr) -> bool:
     return False
 
 
-def _is_premise_domain(expr: Expr, prop_valued_vars: Optional[set[str]] = None) -> bool:
+def _is_premise_domain(
+    expr: Expr,
+    prop_valued_vars: Optional[set[str]] = None,
+    prop_valued_consts: Optional[set[str]] = None,
+) -> bool:
     """Return True if a binder domain inhabits `Prop` (`Sort 0`)."""
+    known_prop_consts = {
+        "False", "True", "Not", "And", "Or", "Exists", "Eq", "DLe",
+        "CsIsTotal", "CsSafeOrder", "CkMoves", "CkSays",
+        "RightCancellative", "Interchange", "scale_le",
+    }
+    if prop_valued_consts:
+        known_prop_consts = known_prop_consts | prop_valued_consts
     if isinstance(expr, Forall):
-        return _is_premise_domain(expr.body, prop_valued_vars)
+        return _is_premise_domain(expr.body, prop_valued_vars, prop_valued_consts)
     if isinstance(expr, Const):
-        return expr.name in {
-            "False", "True", "Not", "And", "Or", "Exists", "Eq", "DLe",
-            "CsIsTotal", "CsSafeOrder", "CkMoves", "CkSays",
-            "RightCancellative", "Interchange",
-        }
+        return expr.name in known_prop_consts
     if isinstance(expr, App):
         if isinstance(expr.fn, Const):
-            return expr.fn.name in {
-                "False", "True", "Not", "And", "Or", "Exists", "Eq", "DLe",
-                "CsIsTotal", "CsSafeOrder", "CkMoves", "CkSays",
-                "RightCancellative", "Interchange", "scale_le",
-            }
+            return expr.fn.name in known_prop_consts
         if prop_valued_vars and isinstance(expr.fn, Var) and expr.fn.name in prop_valued_vars:
             return True
     if prop_valued_vars and isinstance(expr, Var) and expr.name in prop_valued_vars:
@@ -944,10 +947,15 @@ def _synth_relational_prop(spec: Dict[str, object], cone: ParsedCone) -> str:
         var_map[raw_b] = pretty
 
     # Classify binders as carrier vs premise by checking if domain inhabits Prop (`Sort 0`).
+    prop_valued_consts = {
+        dname
+        for dname, (_, dty_src, _) in cone.decls.items()
+        if _is_prop_valued_type(parse_lean_expr(dty_src))
+    }
     entry_kinds: List[str] = []
     prop_valued_vars: set[str] = set()
     for raw_b, dom in binders:
-        is_prem = _is_premise_domain(dom, prop_valued_vars)
+        is_prem = _is_premise_domain(dom, prop_valued_vars, prop_valued_consts)
         entry_kinds.append("premise" if is_prem else "carrier")
         if not is_prem and _is_prop_valued_type(dom):
             prop_valued_vars.add(raw_b)

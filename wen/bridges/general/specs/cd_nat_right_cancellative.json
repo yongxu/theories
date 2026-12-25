@@ -7,8 +7,8 @@
   "wen": {
     "name_zh": "自然尺度右消",
     "name_en": "cd_nat_right_cancellative",
-    "unit": "DAO-CANON-02-DISSIPATION-LAWS",
-    "file": "wen/examples/general/canon_02_dissipation_laws.gwen"
+    "unit": "DAO-DISSIPATION-CANON",
+    "file": "wen/examples/general/canon/02_dissipation_canon.gwen"
   },
   "dao": {
     "import": "Dao.Core.Dissipation.OrderedScale",

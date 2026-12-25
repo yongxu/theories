@@ -36,8 +36,8 @@ python3 -B -O wen/bridges/general/synth_bridge.py --spec wen/bridges/general/spe
 |---|---|---|---|
 | `cd_nat_right_cancellative.json` | `自然尺度右消\|cd_nat_right_cancellative` | `OrderedScale.natOrderedScaleRightCancellative` | `../DissipationRightCancBridge.lean` |
 | `cd_nat_interchange.json` | `自然尺度互换\|cd_nat_interchange` | `OrderedScale.natOrderedScaleInterchange` | `../DissipationInterchangeBridge.lean` |
-| `ck_lawvere_gap_unsaid.json` | `展隙\|ck_lawvere_gap_unsaid` | `Openness.gapUnsaid` | `../OpennessCanonBridge.lean` |
-| `cs_total_refutes_crossed.json` | `全序破交\|cs_total_refutes_crossed` | `OrderAndCycles.totalRefutesCrossedRelations` | `../StructureCanonBridge.lean` |
+| `ck_lawvere_gap_unsaid.json` | `隙不可言\|canon_k_gapUnsaid` | `Openness.gapUnsaid` | `../OpennessCanonBridge.lean` |
+| `cs_total_refutes_crossed.json` | `全序斥交叉\|canon_s_total_refutes_crossed_relations` | `OrderAndCycles.totalRefutesCrossedRelations` | `../StructureCanonBridge.lean` |
 
 ## Anti-cheating
 

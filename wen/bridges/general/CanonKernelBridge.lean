@@ -3,12 +3,11 @@ import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.Boundaries
-import Dao.Core.Kernel.Openness
 
 /-!
 # General Bridges: `01_kernel_canon.gwen` ↔ `Dao.Core.Kernel.*`
 
-Seven zero-axiom (`#[]`), bidirectionally transported (`direction: both`) bridges between the
+Six zero-axiom (`#[]`), bidirectionally transported (`direction: both`) bridges between the
 exported pure-`理` flagship laws of `wen/examples/general/canon/01_kernel_canon.gwen` and their
 exact counterparts in `formal/Dao/Core/Kernel/`:
 
@@ -18,9 +17,11 @@ exact counterparts in `formal/Dao/Core/Kernel/`:
 4. `前缀因闭|canon_k_prefixFactoredClosed` ↔ `Dao.Core.Kernel.Boundaries.prefixFactoredClosed`
 5. `无误前监纵险|canon_k_soundPrefixMonitorPassesBad` ↔ `Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`
 6. `参独不推|canon_k_paramIndepNotEntails` ↔ `Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`
-7. `隙不可言|canon_k_gapUnsaid` ↔ `Dao.Core.Kernel.Openness.gapUnsaid`
 
-All seven are exact statement-equivalent bidirectional transports (`wenFromDao` and `daoFromWen`).
+(The seventh flagship law, `隙不可言|canon_k_gapUnsaid` ↔ `Dao.Core.Kernel.Openness.gapUnsaid`,
+is bridged declaratively in `wen/bridges/general/OpennessCanonBridge.lean` via `synth_bridge.py`.)
+
+All six are exact statement-equivalent bidirectional transports (`wenFromDao` and `daoFromWen`).
 They carry `grade := "c"`, `relation := "instance"` solely because `Common.lean`'s current
 `Guard.run` configuration requires `grade == "c"`. No `propext`, `funext`, `Classical`, or `simp`.
 -/
@@ -1768,193 +1769,5 @@ def spec : Guard.Spec where
 #print axioms daoFromWen
 
 end ParamIndepNotEntailsBridge
-
-/-! ## 7. `隙不可言|canon_k_gapUnsaid` ↔ `Openness.gapUnsaid` -/
-
-namespace GapUnsaid
-
-open WenCone.canon_k_gapUnsaid
-
-theorem falseIff : DaoliKernelV2Export.False ↔ False :=
-  ⟨fun h => DaoliKernelV2Export.False.rec (motive := fun _ => False) h,
-   fun h => False.elim h⟩
-
-theorem notIff (p : Prop) : DaoliKernelV2Export.Not p ↔ ¬ p :=
-  ⟨fun h hp => falseIff.mp (h hp),
-   fun h hp => falseIff.mpr (h hp)⟩
-
-theorem existsIff {α : Sort u} (p : α → Prop) : DaoliKernelV2Export.Exists α p ↔ ∃ x, p x :=
-  ⟨fun h => DaoliKernelV2Export.Exists.rec (motive := fun _ => ∃ x, p x)
-     (fun x hx => Exists.intro x hx) h,
-   fun h => Exists.rec (motive := fun _ => DaoliKernelV2Export.Exists α p)
-     (fun x hx => DaoliKernelV2Export.Exists.intro α p x hx) h⟩
-
-theorem movesIff {B : Type v} (same : B → B → Prop) (f : B → B) :
-    DaoliKernelV2Export.canon_k_Moves B same f ↔ Dao.Core.Kernel.Openness.Moves same f :=
-  ⟨fun h b => (notIff _).mp (h b),
-   fun h b => (notIff _).mpr (h b)⟩
-
-theorem saysIff {A : Type u} {B : Type v} (same : B → B → Prop) (ψ : A → A → B) (g : A → B) :
-    DaoliKernelV2Export.canon_k_Says A B same ψ g ↔ Dao.Core.Kernel.Openness.Says same ψ g :=
-  existsIff (fun a => ∀ x, same (ψ a x) (g x))
-
-def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
-  (``DaoliKernelV2Export.False, ``False, ``falseIff),
-  (``DaoliKernelV2Export.Not, ``Not, ``notIff),
-  (``DaoliKernelV2Export.Exists, ``Exists, ``existsIff),
-  (``DaoliKernelV2Export.canon_k_Moves, ``Dao.Core.Kernel.Openness.Moves, ``movesIff),
-  (``DaoliKernelV2Export.canon_k_Says, ``Dao.Core.Kernel.Openness.Says, ``saysIff)]
-
-end GapUnsaid
-
-namespace GapUnsaidBridge
-
-open WenBridges.General.CanonKernel.GapUnsaid
-open WenCone.canon_k_gapUnsaid
-
-namespace WenEntry
-
-def hMoves {B : Type v} (same : B → B → Prop) (f : B → B) : Prop :=
-  DaoliKernelV2Export.canon_k_Moves B same f
-
-def conclusion {A : Type u} {B : Type v}
-    (same : B → B → Prop) (f : B → B) (ψ : A → A → B) : Prop :=
-  DaoliKernelV2Export.Not
-    (DaoliKernelV2Export.canon_k_Says A B same ψ (DaoliKernelV2Export.canon_k_gap A B f ψ))
-
-end WenEntry
-
-set_option linter.unusedVariables false in
-def WenStatement.{w1, w2} : Prop :=
-  ∀ (A : Type w1) (B : Type w2)
-    (same : B → B → Prop) (f : B → B)
-    (moves : WenEntry.hMoves same f)
-    (ψ : A → A → B),
-    WenEntry.conclusion same f ψ
-
-theorem wenStatementIsExport : WenStatement.{u, v} :=
-  @DaoliKernelV2Export.canon_k_gapUnsaid
-
-namespace DaoEntry
-
-def hMoves {B : Type v} (same : B → B → Prop) (f : B → B) : Prop :=
-  Dao.Core.Kernel.Openness.Moves same f
-
-def conclusion {A : Type u} {B : Type v}
-    (same : B → B → Prop) (f : B → B) (ψ : A → A → B) : Prop :=
-  ¬ Dao.Core.Kernel.Openness.Says same ψ (Dao.Core.Kernel.Openness.gap f ψ)
-
-end DaoEntry
-
-def DaoStatement.{w1, w2} : Prop :=
-  ∀ {A : Type w1} {B : Type w2} {same : B → B → Prop} {f : B → B},
-    DaoEntry.hMoves same f → ∀ (ψ : A → A → B), DaoEntry.conclusion same f ψ
-
-theorem daoStatementIsDao : DaoStatement.{u, v} :=
-  @Dao.Core.Kernel.Openness.gapUnsaid
-
-section Substitutions
-set_option linter.unusedVariables false
-
-def sigmaA (A : Type u) (B : Type v) (same : B → B → Prop) (f : B → B)
-    (moves : WenEntry.hMoves same f) (ψ : A → A → B) : Type u := A
-
-def sigmaB (A : Type u) (B : Type v) (same : B → B → Prop) (f : B → B)
-    (moves : WenEntry.hMoves same f) (ψ : A → A → B) : Type v := B
-
-def sigmaSame (A : Type u) (B : Type v) (same : B → B → Prop) (f : B → B)
-    (moves : WenEntry.hMoves same f) (ψ : A → A → B) : B → B → Prop := same
-
-def sigmaF (A : Type u) (B : Type v) (same : B → B → Prop) (f : B → B)
-    (moves : WenEntry.hMoves same f) (ψ : A → A → B) : B → B := f
-
-def sigmaPsi (A : Type u) (B : Type v) (same : B → B → Prop) (f : B → B)
-    (moves : WenEntry.hMoves same f) (ψ : A → A → B) : A → A → B := ψ
-
-theorem movesGlue (A : Type u) (B : Type v) (same : B → B → Prop) (f : B → B)
-    (moves : WenEntry.hMoves same f) (ψ : A → A → B) :
-    DaoEntry.hMoves
-      (sigmaSame A B same f moves ψ)
-      (sigmaF A B same f moves ψ) :=
-  (movesIff same f).mp moves
-
-theorem conclusionGlue (A : Type u) (B : Type v) (same : B → B → Prop) (f : B → B)
-    (moves : WenEntry.hMoves same f) (ψ : A → A → B)
-    (hDao : DaoEntry.conclusion
-      (sigmaSame A B same f moves ψ)
-      (sigmaF A B same f moves ψ)
-      (sigmaPsi A B same f moves ψ)) :
-    WenEntry.conclusion same f ψ :=
-  (notIff _).mpr fun hS =>
-    hDao ((saysIff same ψ (Dao.Core.Kernel.Openness.gap f ψ)).mp hS)
-
-end Substitutions
-
-theorem wenFromDao : WenStatement.{u, v} :=
-  fun A B same f moves ψ =>
-    conclusionGlue A B same f moves ψ
-      (@Dao.Core.Kernel.Openness.gapUnsaid
-        (sigmaA A B same f moves ψ)
-        (sigmaB A B same f moves ψ)
-        (sigmaSame A B same f moves ψ)
-        (sigmaF A B same f moves ψ)
-        (movesGlue A B same f moves ψ)
-        (sigmaPsi A B same f moves ψ))
-
-theorem daoFromWen : DaoStatement.{u, v} :=
-  fun {A B same f} moves ψ =>
-    fun hS =>
-      (notIff _).mp
-        (DaoliKernelV2Export.canon_k_gapUnsaid A B same f ((movesIff same f).mpr moves) ψ)
-        ((saysIff same ψ (Dao.Core.Kernel.Openness.gap f ψ)).mpr hS)
-
-def spec : Guard.Spec where
-  id := "canon_k_gapUnsaid"
-  wenZh := "隙不可言"
-  wenEn := "canon_k_gapUnsaid"
-  wenUnit := "CANON-K-OPEN"
-  wenFile := "wen/examples/general/canon/01_kernel_canon.gwen"
-  wenThm := ``DaoliKernelV2Export.canon_k_gapUnsaid
-  daoThm := ``Dao.Core.Kernel.Openness.gapUnsaid
-  daoFile := "formal/Dao/Core/Kernel/Openness.lean"
-  wenStatement := ``WenStatement
-  daoStatement := ``DaoStatement
-  wenStatementIsExport := ``wenStatementIsExport
-  daoStatementIsDao := ``daoStatementIsDao
-  dataBridges := GapUnsaid.dataBridges
-  helpers := []
-  wenFromDao := ``wenFromDao
-  daoFromWen := ``daoFromWen
-  grade := "c"
-  relation := "instance"
-  specialised := "exact bidirectional equivalence over False/Not/Exists/Moves/Says bijections (no domain specialization)"
-  wenSide := [
-    { sort := "carrier", index := 0, name := "A" },
-    { sort := "carrier", index := 1, name := "B" },
-    { sort := "carrier", index := 2, name := "same" },
-    { sort := "carrier", index := 3, name := "f" },
-    { sort := "premise", index := 4, name := "moves", entry := ``WenEntry.hMoves },
-    { sort := "carrier", index := 5, name := "ψ" },
-    { sort := "conclusion", index := 6, name := "conclusion", entry := ``WenEntry.conclusion }]
-  daoSide := [
-    { sort := "carrier", index := 0, name := "A", glue := ``sigmaA },
-    { sort := "carrier", index := 1, name := "B", glue := ``sigmaB },
-    { sort := "carrier", index := 2, name := "same", glue := ``sigmaSame },
-    { sort := "carrier", index := 3, name := "f", glue := ``sigmaF },
-    { sort := "premise", index := 4, name := "moves", entry := ``DaoEntry.hMoves, glue := ``movesGlue },
-    { sort := "carrier", index := 5, name := "ψ", glue := ``sigmaPsi },
-    { sort := "conclusion", index := 6, name := "conclusion",
-      entry := ``DaoEntry.conclusion, glue := ``conclusionGlue }]
-
-#eval Guard.run spec `WenBridges.General.CanonKernel.GapUnsaidBridge
-
-#print axioms wenStatementIsExport
-#print axioms daoStatementIsDao
-#print axioms movesGlue
-#print axioms conclusionGlue
-#print axioms wenFromDao
-#print axioms daoFromWen
-
-end GapUnsaidBridge
 
 end WenBridges.General.CanonKernel
