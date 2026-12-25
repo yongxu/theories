@@ -51,7 +51,7 @@
 - `省阶(e)`：推断 `type_of(e) : Sort u` 中的 `u`；
 - `省型阶(T)`：推断 `T : Sort u` 中的 `u`。
 
-### 2.3 绑定器与核心表层语法（[`parser.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/parser.rs)）
+### 2.3 绑定器与核心表层语法（[`parser/`](../../../wen/crates/daoli-wen-skin/src/classical/general/parser/mod.rs)）
 
 - 全称/非依赖箭：`∀ (x : T), B` / `凡 (x : T), B` / `(x : T) → B` / `A → B`；
 - 存在：`∃ (x : T), P x` / `存在 (x : T), P x`（去糖为基础库 `(@ 有 省型阶(T)) T (λ (x : T) => P x)`）；
@@ -141,7 +141,7 @@
 4. **词界歧义检查**：
    - 无空格多字汉字标识符若可被词表与记法符号切分为 ≥2 种且含记法切分，按规则 A1 报 `E-GEN-AMBIGUOUS`。
 
-### 4.1 承接上文：`设`、`改`、`例曰`（[`carry.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/carry.rs)）
+### 4.1 承接上文：`设`、`改`、`例曰`（[`carry/`](../../../wen/crates/daoli-wen-skin/src/classical/general/carry/mod.rs)）
 
 篇首把地方、时候和前提说一次，后文默认说的都是它，不必每句重写。
 
