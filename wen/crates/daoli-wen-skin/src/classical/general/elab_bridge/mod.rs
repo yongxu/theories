@@ -104,7 +104,7 @@ enum LocalTarget {
     Rec(GRef),
 }
 
-#[path = "../carry.rs"]
+#[path = "../carry/mod.rs"]
 mod carry;
 pub(super) use carry::ASK;
 
