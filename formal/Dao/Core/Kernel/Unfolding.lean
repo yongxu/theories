@@ -1,4 +1,5 @@
-import Dao.Core.Kernel.Arithmetic
+prelude
+import Init.Data.List.Basic
 
 set_option genInjectivity false
 
@@ -15,12 +16,10 @@ feasibility (`Feasible`), synchronized product composition (`productProcess`), p
 exactness (`projectedTraceIff`, `projectionExactIff`, `localExactIffTraceExact`), frames (`Frame`),
 infinite runs (`Run`), courses with a last step (`Runs`) and what keeps two of them related
 (`relatedUntil`), reachability (`Reach`), one-step relation (`stepRel`), and
-invariants (`Invariant`) with strictly `#[]` axioms (`Init` + `Dao.Core.Kernel.Arithmetic` only).
+invariants (`Invariant`) with strictly `#[]` axioms (`prelude` + `Init.Data.List.Basic` only).
 -/
 
 namespace Dao.Core.Kernel.Unfolding
-
-open Dao.Core.Kernel.Arithmetic
 
 universe u v w x
 
@@ -31,7 +30,7 @@ structure Process (State : Type u) (Action : Type v) where
 /-- Existential one-step admissibility at state `s` under action `a`. -/
 def Enabled {State : Type u} {Action : Type v}
     (P : Process State Action) (s : State) (a : Action) : Prop :=
-  ∃ t, P.step s a t
+  Exists fun t => P.step s a t
 
 /-- Finite execution trace carrying every intermediate state. -/
 inductive Trace {State : Type u} {Action : Type v}
@@ -45,64 +44,42 @@ section TraceLaws
 variable {State : Type u} {Action : Type v} {Other : Type w}
 variable {P : Process State Action}
 
-theorem traceNilIff {s t : State} : Trace P s [] t ↔ s = t := by
-  constructor
-  · intro h
-    cases h
-    rfl
-  · intro h
-    subst t
-    exact .nil s
+theorem traceNilIff {s t : State} : Trace P s [] t ↔ s = t :=
+  ⟨fun h => match h with | .nil _ => rfl,
+   fun h => by subst t; exact .nil s⟩
 
 theorem traceConsIff {s t : State} {a : Action} {as : List Action} :
-    Trace P s (a :: as) t ↔ ∃ m, P.step s a m ∧ Trace P m as t := by
-  constructor
-  · intro h
-    cases h with
-    | cons hs ht => exact ⟨_, hs, ht⟩
-  · rintro ⟨m, hs, ht⟩
-    exact .cons hs ht
+    Trace P s (a :: as) t ↔ Exists fun m => P.step s a m ∧ Trace P m as t :=
+  ⟨fun h => match h with | .cons hs ht => ⟨_, hs, ht⟩,
+   fun ⟨_, hs, ht⟩ => .cons hs ht⟩
 
 theorem traceSingletonIff {s t : State} {a : Action} :
-    Trace P s [a] t ↔ P.step s a t := by
-  constructor
-  · intro h
-    obtain ⟨m, hs, ht⟩ := traceConsIff.mp h
-    have hmt := traceNilIff.mp ht
-    subst m
-    exact hs
-  · intro h
-    exact .cons h (.nil t)
+    Trace P s [a] t ↔ P.step s a t :=
+  ⟨fun h => match traceConsIff.mp h with
+     | ⟨m, hs, ht⟩ => by
+       have hmt := traceNilIff.mp ht
+       subst m
+       exact hs,
+   fun h => .cons h (.nil t)⟩
 
 /-- Trace concatenation holds iff an actual boundary state mediates prefix and suffix. -/
 theorem traceAppendIff {s t : State} {xs ys : List Action} :
-    Trace P s (xs ++ ys) t ↔ ∃ m, Trace P s xs m ∧ Trace P m ys t := by
+    Trace P s (xs ++ ys) t ↔ Exists fun m => Trace P s xs m ∧ Trace P m ys t := by
   induction xs generalizing s with
   | nil =>
-    constructor
-    · intro h
-      exact ⟨s, .nil s, h⟩
-    · rintro ⟨m, hm, ht⟩
-      cases hm
-      exact ht
+    exact ⟨fun h => ⟨s, .nil s, h⟩,
+           fun ⟨_, hm, ht⟩ => match hm with | .nil _ => ht⟩
   | cons a xs ih =>
-    constructor
-    · intro h
-      obtain ⟨n, hs, ht⟩ := traceConsIff.mp h
-      obtain ⟨m, hx, hy⟩ := ih.mp ht
-      exact ⟨m, .cons hs hx, hy⟩
-    · rintro ⟨m, hx, hy⟩
-      obtain ⟨n, hs, ht⟩ := traceConsIff.mp hx
-      exact .cons hs (ih.mpr ⟨m, ht, hy⟩)
+    exact ⟨fun h => match traceConsIff.mp h with
+             | ⟨_, hs, ht⟩ => match ih.mp ht with
+               | ⟨m, hx, hy⟩ => ⟨m, .cons hs hx, hy⟩,
+           fun ⟨m, hx, hy⟩ => match traceConsIff.mp hx with
+             | ⟨_, hs, ht⟩ => .cons hs (ih.mpr ⟨m, ht, hy⟩)⟩
 
 theorem enabledIffSingletonTrace {s : State} {a : Action} :
-    Enabled P s a ↔ ∃ t, Trace P s [a] t := by
-  constructor
-  · rintro ⟨t, h⟩
-    exact ⟨t, .cons h (.nil t)⟩
-  · rintro ⟨t, h⟩
-    obtain ⟨m, hs, _⟩ := traceConsIff.mp h
-    exact ⟨m, hs⟩
+    Enabled P s a ↔ Exists fun t => Trace P s [a] t :=
+  ⟨fun ⟨t, h⟩ => ⟨t, .cons h (.nil t)⟩,
+   fun ⟨_, h⟩ => match traceConsIff.mp h with | ⟨m, hs, _⟩ => ⟨m, hs⟩⟩
 
 theorem enabledDifferenceImpliesStateDifference {s t : State} {a : Action}
     (hs : Enabled P s a) (ht : ¬ Enabled P t a) : s ≠ t := by
@@ -112,26 +89,23 @@ theorem enabledDifferenceImpliesStateDifference {s t : State} {a : Action}
 
 /-- Feasibility of a finite action word from state `s`. -/
 def Feasible (P : Process State Action) (s : State) (as : List Action) : Prop :=
-  ∃ t, Trace P s as t
+  Exists fun t => Trace P s as t
 
 theorem feasibleAppendIff {s : State} {xs ys : List Action} :
-    Feasible P s (xs ++ ys) ↔ ∃ m, Trace P s xs m ∧ Feasible P m ys := by
-  constructor
-  · rintro ⟨t, h⟩
-    obtain ⟨m, hx, hy⟩ := traceAppendIff.mp h
-    exact ⟨m, hx, t, hy⟩
-  · rintro ⟨m, hx, t, hy⟩
-    exact ⟨t, traceAppendIff.mpr ⟨m, hx, hy⟩⟩
+    Feasible P s (xs ++ ys) ↔ Exists fun m => Trace P s xs m ∧ Feasible P m ys :=
+  ⟨fun ⟨t, h⟩ => match traceAppendIff.mp h with
+     | ⟨m, hx, hy⟩ => ⟨m, hx, t, hy⟩,
+   fun ⟨m, hx, t, hy⟩ => ⟨t, traceAppendIff.mpr ⟨m, hx, hy⟩⟩⟩
 
 theorem feasiblePrefix {s : State} {xs ys : List Action}
-    (h : Feasible P s (xs ++ ys)) : Feasible P s xs := by
-  obtain ⟨m, hx, _⟩ := feasibleAppendIff.mp h
-  exact ⟨m, hx⟩
+    (h : Feasible P s (xs ++ ys)) : Feasible P s xs :=
+  match feasibleAppendIff.mp h with
+  | ⟨m, hx, _⟩ => ⟨m, hx⟩
 
 /-- Trace prefix-suffix split at length `k ≤ w.length` without `propext`. -/
 theorem traceSplit :
     ∀ (k : Nat) {s u : State} {w : List Action}, k ≤ w.length → Trace P s w u →
-      ∃ (w₁ w₂ : List Action) (m : State),
+      Exists fun w₁ : List Action => Exists fun w₂ : List Action => Exists fun m : State =>
         w₁.length = k ∧ w₁.length + w₂.length = w.length ∧
         Trace P s w₁ m ∧ Trace P m w₂ u
   | 0, s, _, w, _, tr =>
@@ -142,11 +116,14 @@ theorem traceSplit :
     | cons hs rest =>
       rename_i m a ws
       have hSub : k ≤ ws.length := Nat.le_of_succ_le_succ hk
-      obtain ⟨w₁, w₂, mid, hl1, hlSum, tr1, tr2⟩ := traceSplit k hSub rest
-      exact ⟨a :: w₁, w₂, mid, congrArg Nat.succ hl1, by
-        change (w₁.length + 1) + w₂.length = ws.length + 1
-        rw [Nat.add_assoc, Nat.add_comm 1 w₂.length, ← Nat.add_assoc, hlSum],
-        .cons hs tr1, tr2⟩
+      cases traceSplit k hSub rest with
+      | intro w₁ rest1 => cases rest1 with
+        | intro w₂ rest2 => cases rest2 with
+          | intro mid rest3 =>
+            exact ⟨a :: w₁, w₂, mid, congrArg Nat.succ rest3.1, by
+              change (w₁.length + 1) + w₂.length = ws.length + 1
+              rw [Nat.add_assoc, Nat.add_comm 1 w₂.length, ← Nat.add_assoc, rest3.2.1],
+              .cons hs rest3.2.2.1, rest3.2.2.2⟩
 
 /-! ## Synchronized Product Composition -/
 
@@ -157,12 +134,9 @@ def productProcess (P : Process State Action) (Q : Process Other Action) :
 
 theorem enabledProductIff {Q : Process Other Action}
     {s : State} {q : Other} {a : Action} :
-    Enabled (productProcess P Q) (s, q) a ↔ Enabled P s a ∧ Enabled Q q a := by
-  constructor
-  · rintro ⟨⟨t, r⟩, hp, hq⟩
-    exact ⟨⟨t, hp⟩, ⟨r, hq⟩⟩
-  · rintro ⟨⟨t, hp⟩, ⟨r, hq⟩⟩
-    exact ⟨(t, r), hp, hq⟩
+    Enabled (productProcess P Q) (s, q) a ↔ Enabled P s a ∧ Enabled Q q a :=
+  ⟨fun ⟨⟨t, r⟩, hp, hq⟩ => ⟨⟨t, hp⟩, ⟨r, hq⟩⟩,
+   fun ⟨⟨t, hp⟩, ⟨r, hq⟩⟩ => ⟨(t, r), hp, hq⟩⟩
 
 theorem traceProductLeft {Q : Process Other Action}
     {s t : State × Other} {as : List Action}
@@ -187,27 +161,21 @@ theorem traceProductMk {Q : Process Other Action}
     cases hq
     exact .nil _
   | cons hs _ ih =>
-    obtain ⟨m, hqm, hmr⟩ := traceConsIff.mp hq
-    exact .cons ⟨hs, hqm⟩ (ih hmr)
+    cases traceConsIff.mp hq with
+    | intro m hm => exact .cons ⟨hs, hm.1⟩ (ih hm.2)
 
 theorem traceProductIff {Q : Process Other Action}
     {s t : State} {q r : Other} {as : List Action} :
     Trace (productProcess P Q) (s, q) as (t, r) ↔
-      Trace P s as t ∧ Trace Q q as r := by
-  constructor
-  · intro h
-    exact ⟨traceProductLeft h, traceProductRight h⟩
-  · rintro ⟨hp, hq⟩
-    exact traceProductMk hp hq
+      Trace P s as t ∧ Trace Q q as r :=
+  ⟨fun h => ⟨traceProductLeft h, traceProductRight h⟩,
+   fun ⟨hp, hq⟩ => traceProductMk hp hq⟩
 
 theorem feasibleProductIff {Q : Process Other Action}
     {s : State} {q : Other} {as : List Action} :
-    Feasible (productProcess P Q) (s, q) as ↔ Feasible P s as ∧ Feasible Q q as := by
-  constructor
-  · rintro ⟨⟨t, r⟩, h⟩
-    exact ⟨⟨t, traceProductLeft h⟩, ⟨r, traceProductRight h⟩⟩
-  · rintro ⟨⟨t, hp⟩, ⟨r, hq⟩⟩
-    exact ⟨(t, r), traceProductMk hp hq⟩
+    Feasible (productProcess P Q) (s, q) as ↔ Feasible P s as ∧ Feasible Q q as :=
+  ⟨fun ⟨⟨t, r⟩, h⟩ => ⟨⟨t, traceProductLeft h⟩, ⟨r, traceProductRight h⟩⟩,
+   fun ⟨⟨t, hp⟩, ⟨r, hq⟩⟩ => ⟨(t, r), traceProductMk hp hq⟩⟩
 
 /-! ## Projection, Lifting & Faithfulness -/
 
@@ -220,88 +188,67 @@ theorem traceMap {Q : Process Other Action} {f : State → Other}
   | cons hs _ ih => exact .cons (hstep _ _ _ hs) ih
 
 theorem traceLift {Q : Process Other Action} {q : State → Other}
-    (hlift : ∀ s a r, Q.step (q s) a r → ∃ t, P.step s a t ∧ q t = r)
+    (hlift : ∀ s a r, Q.step (q s) a r → Exists fun t => P.step s a t ∧ q t = r)
     {s : State} {r : Other} {as : List Action}
-    (h : Trace Q (q s) as r) : ∃ t, Trace P s as t ∧ q t = r := by
+    (h : Trace Q (q s) as r) : Exists fun t => Trace P s as t ∧ q t = r := by
   induction as generalizing s with
   | nil =>
     exact ⟨s, .nil s, traceNilIff.mp h⟩
   | cons a as ih =>
-    obtain ⟨m, hstep, htail⟩ := traceConsIff.mp h
-    obtain ⟨t, ht, hqt⟩ := hlift s a m hstep
-    have tail : Trace Q (q t) as r := hqt ▸ htail
-    obtain ⟨u, hu, hqu⟩ := ih tail
-    exact ⟨u, .cons ht hu, hqu⟩
+    cases traceConsIff.mp h with
+    | intro m hm =>
+      cases hlift s a m hm.1 with
+      | intro t ht =>
+        have tail : Trace Q (q t) as r := ht.2 ▸ hm.2
+        cases ih tail with
+        | intro u hu => exact ⟨u, .cons ht.1 hu.1, hu.2⟩
 
 theorem projectedTraceIff {Q : Process Other Action} {q : State → Other}
     (hpreserve : ∀ s a t, P.step s a t → Q.step (q s) a (q t))
-    (hlift : ∀ s a r, Q.step (q s) a r → ∃ t, P.step s a t ∧ q t = r)
+    (hlift : ∀ s a r, Q.step (q s) a r → Exists fun t => P.step s a t ∧ q t = r)
     {s : State} {r : Other} {as : List Action} :
-    Trace Q (q s) as r ↔ ∃ t, Trace P s as t ∧ q t = r := by
-  constructor
-  · exact traceLift hlift
-  · rintro ⟨t, h, hqt⟩
-    exact hqt ▸ traceMap hpreserve h
+    Trace Q (q s) as r ↔ Exists fun t => Trace P s as t ∧ q t = r :=
+  ⟨traceLift hlift, fun ⟨_, h, hqt⟩ => hqt ▸ traceMap hpreserve h⟩
 
 theorem projectionExactIff {Q : Process Other Action} {q : State → Other} :
     ((∀ s a t, P.step s a t → Q.step (q s) a (q t)) ∧
-      (∀ s a r, Q.step (q s) a r → ∃ t, P.step s a t ∧ q t = r)) ↔
-    (∀ s as r, Trace Q (q s) as r ↔ ∃ t, Trace P s as t ∧ q t = r) := by
-  constructor
-  · rintro ⟨hpreserve, hlift⟩ s as r
-    exact projectedTraceIff hpreserve hlift
-  · intro hexact
-    constructor
-    · intro s a t h
-      have traceQ := (hexact s [a] (q t)).mpr ⟨t, traceSingletonIff.mpr h, rfl⟩
-      exact traceSingletonIff.mp traceQ
-    · intro s a r h
-      obtain ⟨t, ht, hqt⟩ := (hexact s [a] r).mp (traceSingletonIff.mpr h)
-      exact ⟨t, traceSingletonIff.mp ht, hqt⟩
+      (∀ s a r, Q.step (q s) a r → Exists fun t => P.step s a t ∧ q t = r)) ↔
+    (∀ s as r, Trace Q (q s) as r ↔ Exists fun t => Trace P s as t ∧ q t = r) :=
+  ⟨fun ⟨hpreserve, hlift⟩ _ _ _ => projectedTraceIff hpreserve hlift,
+   fun hexact =>
+     ⟨fun s a t h =>
+        traceSingletonIff.mp ((hexact s [a] (q t)).mpr ⟨t, traceSingletonIff.mpr h, rfl⟩),
+      fun s a r h =>
+        match (hexact s [a] r).mp (traceSingletonIff.mpr h) with
+        | ⟨t, ht, hqt⟩ => ⟨t, traceSingletonIff.mp ht, hqt⟩⟩⟩
 
 theorem localExactIffTraceExact {Q : Process Other Action} {q : State → Other} :
-    (∀ s a r, Q.step (q s) a r ↔ ∃ t, P.step s a t ∧ q t = r) ↔
-    (∀ s as r, Trace Q (q s) as r ↔ ∃ t, Trace P s as t ∧ q t = r) := by
-  constructor
-  · intro hlocal
-    apply projectionExactIff.mp
-    constructor
-    · intro s a t h
-      exact (hlocal s a (q t)).mpr ⟨t, h, rfl⟩
-    · intro s a r h
-      exact (hlocal s a r).mp h
-  · intro hglobal s a r
-    constructor
-    · intro h
-      obtain ⟨t, ht, hqt⟩ := (hglobal s [a] r).mp (traceSingletonIff.mpr h)
-      exact ⟨t, traceSingletonIff.mp ht, hqt⟩
-    · rintro ⟨t, ht, hqt⟩
-      exact traceSingletonIff.mp
-        ((hglobal s [a] r).mpr ⟨t, traceSingletonIff.mpr ht, hqt⟩)
+    (∀ s a r, Q.step (q s) a r ↔ Exists fun t => P.step s a t ∧ q t = r) ↔
+    (∀ s as r, Trace Q (q s) as r ↔ Exists fun t => Trace P s as t ∧ q t = r) :=
+  ⟨fun hlocal => projectionExactIff.mp
+     ⟨fun s a t h => (hlocal s a (q t)).mpr ⟨t, h, rfl⟩,
+      fun s a r h => (hlocal s a r).mp h⟩,
+   fun hglobal s a r =>
+     ⟨fun h => match (hglobal s [a] r).mp (traceSingletonIff.mpr h) with
+        | ⟨t, ht, hqt⟩ => ⟨t, traceSingletonIff.mp ht, hqt⟩,
+      fun ⟨t, ht, hqt⟩ => traceSingletonIff.mp
+        ((hglobal s [a] r).mpr ⟨t, traceSingletonIff.mpr ht, hqt⟩)⟩⟩
 
 theorem enabledProjectionIff {Q : Process Other Action} {q : State → Other}
     (hpreserve : ∀ s a t, P.step s a t → Q.step (q s) a (q t))
-    (hlift : ∀ s a r, Q.step (q s) a r → ∃ t, P.step s a t ∧ q t = r)
+    (hlift : ∀ s a r, Q.step (q s) a r → Exists fun t => P.step s a t ∧ q t = r)
     {s : State} {a : Action} :
-    Enabled P s a ↔ Enabled Q (q s) a := by
-  constructor
-  · rintro ⟨t, h⟩
-    exact ⟨q t, hpreserve s a t h⟩
-  · rintro ⟨r, h⟩
-    obtain ⟨t, ht, _⟩ := hlift s a r h
-    exact ⟨t, ht⟩
+    Enabled P s a ↔ Enabled Q (q s) a :=
+  ⟨fun ⟨t, h⟩ => ⟨q t, hpreserve s a t h⟩,
+   fun ⟨r, h⟩ => match hlift s a r h with | ⟨t, ht, _⟩ => ⟨t, ht⟩⟩
 
 theorem feasibleProjectionIff {Q : Process Other Action} {q : State → Other}
     (hpreserve : ∀ s a t, P.step s a t → Q.step (q s) a (q t))
-    (hlift : ∀ s a r, Q.step (q s) a r → ∃ t, P.step s a t ∧ q t = r)
+    (hlift : ∀ s a r, Q.step (q s) a r → Exists fun t => P.step s a t ∧ q t = r)
     {s : State} {as : List Action} :
-    Feasible P s as ↔ Feasible Q (q s) as := by
-  constructor
-  · rintro ⟨t, h⟩
-    exact ⟨q t, traceMap hpreserve h⟩
-  · rintro ⟨r, h⟩
-    obtain ⟨t, ht, _⟩ := traceLift hlift h
-    exact ⟨t, ht⟩
+    Feasible P s as ↔ Feasible Q (q s) as :=
+  ⟨fun ⟨t, h⟩ => ⟨q t, traceMap hpreserve h⟩,
+   fun ⟨_, h⟩ => match traceLift hlift h with | ⟨t, ht, _⟩ => ⟨t, ht⟩⟩
 
 theorem feasibleDifferenceImpliesProjectionDifference
     {Q : Process Other Action} {q : State → Other}
@@ -316,17 +263,16 @@ theorem feasibleDifferenceImpliesProjectionDifference
 
 theorem traceFaithfulIff {Q : Process Other Action} {q : State → Other}
     (hpreserve : ∀ s a t, P.step s a t → Q.step (q s) a (q t))
-    (hlift : ∀ s a r, Q.step (q s) a r → ∃ t, P.step s a t ∧ q t = r)
+    (hlift : ∀ s a r, Q.step (q s) a r → Exists fun t => P.step s a t ∧ q t = r)
     (hinjective : ∀ s t, q s = q t → s = t)
     {s t : State} {as : List Action} :
-    Trace P s as t ↔ Trace Q (q s) as (q t) := by
-  constructor
-  · exact traceMap hpreserve
-  · intro h
-    obtain ⟨u, hu, hqu⟩ := traceLift hlift h
-    have hut := hinjective u t hqu
-    subst u
-    exact hu
+    Trace P s as t ↔ Trace Q (q s) as (q t) :=
+  ⟨traceMap hpreserve, fun h =>
+     match traceLift hlift h with
+     | ⟨u, hu, hqu⟩ => by
+       have hut := hinjective u t hqu
+       subst u
+       exact hu⟩
 
 end TraceLaws
 
@@ -394,7 +340,7 @@ theorem relatedUntil {S : Type u} {S' : Type v} {A : Type w} {A' : Type x}
 
 /-- Some finite admissible path leads from `s` to `t`. -/
 def Reach (P : Process S A) (s t : S) : Prop :=
-  ∃ as, Trace P s as t
+  Exists fun as => Trace P s as t
 
 theorem Reach.refl (P : Process S A) (s : S) : Reach P s s :=
   ⟨[], .nil s⟩
@@ -412,8 +358,8 @@ theorem Reach.map {S' : Type w} {P : Process S A} {Q : Process S' A} {f : S → 
   | ⟨as, h⟩ => ⟨as, traceMap preserve h⟩
 
 theorem Reach.lift {S' : Type w} {P : Process S A} {Q : Process S' A} {q : S → S'}
-    (lift : ∀ s a r, Q.step (q s) a r → ∃ t, P.step s a t ∧ q t = r) {s : S} {r : S'} :
-    Reach Q (q s) r → ∃ t, Reach P s t ∧ q t = r
+    (lift : ∀ s a r, Q.step (q s) a r → Exists fun t => P.step s a t ∧ q t = r) {s : S} {r : S'} :
+    Reach Q (q s) r → Exists fun t => Reach P s t ∧ q t = r
   | ⟨_, h⟩ => match traceLift lift h with
     | ⟨t, path, same⟩ => ⟨t, ⟨_, path⟩, same⟩
 
@@ -423,7 +369,7 @@ theorem Run.reach {P : Process S A} (r : Run P) (n k : Nat) :
 
 /-- One-step unlabeled transition relation induced by `P`. -/
 def stepRel (P : Process S A) (s t : S) : Prop :=
-  ∃ a, P.step s a t
+  Exists fun a => P.step s a t
 
 /-- A predicate preserved by every admissible step of `P`. -/
 def Invariant (P : Process S A) (I : S → Prop) : Prop :=
@@ -451,7 +397,7 @@ def detProcess {S : Type u} (step : S → S) : Process S Unit :=
 
 /-- A claim of `reading` realized at `t` and not recorded as realized `before`. -/
 def Novel (F : Frame S A C) (reading : C → Prop) (before : S → C → Prop) (t : S) : Prop :=
-  ∃ c, reading c ∧ F.realized t c ∧ ¬ before t c
+  Exists fun c => reading c ∧ F.realized t c ∧ ¬ before t c
 
 theorem Novel.mono {F : Frame S A C} {reading reading' : C → Prop} {before : S → C → Prop}
     {t : S} (sub : ∀ c, reading c → reading' c) : Novel F reading before t → Novel F reading' before t

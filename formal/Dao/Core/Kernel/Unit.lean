@@ -1,3 +1,4 @@
+prelude
 import Dao.Core.Kernel.JointKernel
 
 set_option genInjectivity false
@@ -68,7 +69,7 @@ def Triple.AsWhole (T : Triple S A O) : Prop :=
 exactly the readings of the steps of `P` from `s` under `a`, for every `s` and `a`. -/
 theorem liftIffExactStep (P : Process S A) (q : S → O) :
     FiberLift P q ↔
-      ∀ s a z, (observedProcess P q).step (q s) a z ↔ ∃ t, P.step s a t ∧ q t = z :=
+      ∀ s a z, (observedProcess P q).step (q s) a z ↔ Exists fun t => P.step s a t ∧ q t = z :=
   ⟨fun hL s a _ =>
      ⟨fun ⟨r, t, hr, hStep, hz⟩ =>
         match hL s r hr.symm a t hStep with
@@ -105,16 +106,15 @@ No condition is needed on the other fibres. -/
 theorem Triple.outerExactIff (T : Triple S A O) (g : O → Prop)
     (hG : ∀ a, T.guard a ↔ g (T.window a)) :
     (∀ s, T.body s ↔ T.outerLive g (T.window s)) ↔
-      ∀ s, T.outerLive g (T.window s) → CanStep T.proc s := by
-  constructor
-  · exact fun agree s live => (T.bodyCert.1.within s ((agree s).mpr live)).2
-  · intro progress s
-    have cert := kernelCert T.outer (fun r => g r ∧ CanStep T.outer r)
-    refine ⟨T.bodyToOuter g (fun t => (hG t).mp) s, T.bodyLargest
-      (K := fun t => T.outerLive g (T.window t)) ⟨?_, ?_⟩ ?_ s⟩
-    · exact fun t h => ⟨(hG t).mpr (cert.within _ h).1, progress t h⟩
-    · exact fun t a u step h => cert.closed _ a _ ⟨t, u, rfl, step, rfl⟩ h
-    · exact fun _ h _ e => Eq.subst (motive := T.outerLive g) e h
+      ∀ s, T.outerLive g (T.window s) → CanStep T.proc s :=
+  ⟨fun agree s live => (T.bodyCert.1.within s ((agree s).mpr live)).2,
+   fun progress s =>
+     have cert := kernelCert T.outer (fun r => g r ∧ CanStep T.outer r)
+     ⟨T.bodyToOuter g (fun t => (hG t).mp) s,
+      T.bodyLargest (K := fun t => T.outerLive g (T.window t))
+        ⟨fun t h => ⟨(hG t).mpr (cert.within _ h).1, progress t h⟩,
+         fun t a u step h => cert.closed _ a _ ⟨t, u, rfl, step, rfl⟩ h⟩
+        (fun _ h _ e => Eq.subst (motive := T.outerLive g) e h) s⟩⟩
 
 /-- If `T.AsWhole` holds and the guard is `g` read through the window, then `s` is in the body if
 and only if `T.window s` is in the invariance kernel of "`g` and can step" for `T.outer`. -/

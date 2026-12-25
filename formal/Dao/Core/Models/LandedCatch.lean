@@ -1,3 +1,4 @@
+import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Unit
 
 set_option genInjectivity false

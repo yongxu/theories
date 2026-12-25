@@ -1,3 +1,4 @@
+import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Observation
 
 set_option genInjectivity false

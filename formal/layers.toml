@@ -17,6 +17,23 @@ zero_axiom_prefixes = [
 ]
 # Exact module names only. No descendant inherits this exception.
 exclude_zero_axiom = ["Dao.Core.Meta"]
+# Minimal-prelude core centre: every module here starts with `prelude`, imports only
+# `minimal_prelude_allowed_init` and earlier modules in this list (no full `Init`, no
+# `Init.Classical`, no `Dao.Core.Meta`/`Lean`, no `Dao.Core.Kernel.Arithmetic`).
+minimal_prelude_modules = [
+  "Dao.Core.Kernel.Unfolding",
+  "Dao.Core.Kernel.Observation",
+  "Dao.Core.Kernel.Fixpoint",
+  "Dao.Core.Kernel.JointKernel",
+  "Dao.Core.Kernel.Unit",
+  "Dao.Core.Kernel.OneOperator",
+  "Dao.Core.Kernel.Boundaries",
+]
+minimal_prelude_allowed_init = [
+  "Init.Prelude",
+  "Init.Core",
+  "Init.Data.List.Basic",
+]
 # Tier-3 quarantined sub-namespace (`Dao.Alignment.Quarantined.*`): strict #[] zero-axiom,
 # excluded from default rank barrels and DaoAlignment/DaoZeroAxiomDomains globs, imported only
 # by DaoQuarantined (`Dao.Alignment.Quarantined.+`) / Dao.Test.Axioms.

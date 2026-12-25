@@ -37,7 +37,7 @@ Read the files in this order. Each builds on the ones before it.
 
 ## What is assumed, and what is not claimed
 
-Everything in the centre is proved without axioms and without Mathlib. Each theorem holds under the premises it states, and [SpineSharpness](Dao/Test/SpineSharpness.lean) records, for the main ones, what is known about whether those premises are needed.
+Everything in the centre is proved without axioms and without Mathlib. The seven-module centre ([Unfolding](Dao/Core/Kernel/Unfolding.lean), [Observation](Dao/Core/Kernel/Observation.lean), [Fixpoint](Dao/Core/Kernel/Fixpoint.lean), [JointKernel](Dao/Core/Kernel/JointKernel.lean), [Unit](Dao/Core/Kernel/Unit.lean), [OneOperator](Dao/Core/Kernel/OneOperator.lean), and [Boundaries](Dao/Core/Kernel/Boundaries.lean)) uses `prelude` + `Init.Data.List.Basic` (15 `Init` modules instead of full `Init`'s 590), with no `Init.Classical`, `Dao.Core.Meta`/`Lean`, or `Arithmetic` in its transitive import closure; [`check_architecture.py`](scripts/check_architecture.py) enforces this against [`layers.toml`](layers.toml). Each theorem holds under the premises it states, and [SpineSharpness](Dao/Test/SpineSharpness.lean) records, for the main ones, what is known about whether those premises are needed.
 
 A proof says nothing about whether a real situation meets its premises. Nor can a finite record always tell a safe future from an unsafe one ([FiniteLog](Dao/Core/Kernel/FiniteLog.lean)). Where conflicting values fit the same dynamics, the dynamics alone do not say which to choose ([Boundaries](Dao/Core/Kernel/Boundaries.lean)). Most of the mathematics is classical; [the guide lists the counterparts](../docs/KERNEL.md#ch10-counterparts-boundaries).
 

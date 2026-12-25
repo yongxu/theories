@@ -91,7 +91,7 @@ For decisions with a deadline, pass `TimelyOK ok probe` as the acceptance test. 
 <a id="from-another-project"></a>
 ## From another Lake project
 
-Choose [`Dao.Core.Kernel`](../formal/Dao/Core/Kernel.lean) for the basic constructions, [`Dao.Core.Spine`](../formal/Dao/Core/Spine.lean) to include dissipation, structure and communication, or [`Dao.Core`](../formal/Dao/Core.lean) for the complete rank including models and language semantics. The [architecture check](../formal/scripts/check_architecture.py) checks both smaller import closures against [the layer policy](../formal/layers.toml). Both still load Lean via the attribute provider `Dao.Core.Meta`. Its axiom exception covers only that file.
+Choose [`Dao.Core.Kernel`](../formal/Dao/Core/Kernel.lean) for the basic constructions, [`Dao.Core.Spine`](../formal/Dao/Core/Spine.lean) to include dissipation, structure and communication, or [`Dao.Core`](../formal/Dao/Core.lean) for the complete rank including models and language semantics. The [architecture check](../formal/scripts/check_architecture.py) checks both smaller import closures against [the layer policy](../formal/layers.toml). Importing [`Dao.Core.Kernel.OneOperator`](../formal/Dao/Core/Kernel/OneOperator.lean) or [`Dao.Core.Kernel.Boundaries`](../formal/Dao/Core/Kernel/Boundaries.lean) directly avoids `Dao.Core.Meta` (`Lean`) and full `Init` (keeping only 15 `Init` modules via `Init.Data.List.Basic`). The `Dao.Core.Kernel` and `Dao.Core.Spine` barrels still load Lean via the attribute provider `Dao.Core.Meta` (through `Openness` and other tagged modules); its axiom exception covers only that file.
 
 Copy [`formal/lean-toolchain`](../formal/lean-toolchain) into your project: the version must match exactly. Then choose one of these.
 

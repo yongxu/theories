@@ -1,5 +1,5 @@
-import Dao.Core.Meta
-import Dao.Core.Kernel.Arithmetic
+prelude
+import Init.Data.List.Basic
 import Dao.Core.Kernel.Unfolding
 
 set_option genInjectivity false
@@ -18,12 +18,11 @@ Unifies relational modal box/closure (`Box`, `Closed`), the indistinguishability
 `exactSummaryIffFibers`), un-coupled hidden-stock floors (`Exceeds`, `Rising`, `Room`, `Frontier`,
 `optimaLackOfBound`, `optimumEndsBeyond`), closed-capture self-sealing locks (`Unread`, `paced`,
 `Locked`, `lockedStays`), and backward provenance write-graph cuts (`WriteGraph`, `AirGapCut`,
-`airgapCutPreservesExternalPassthrough`) with strictly `#[]` axioms.
+`airgapCutPreservesExternalPassthrough`) with strictly `#[]` axioms (`prelude` + `Init.Data.List.Basic` only).
 -/
 
 namespace Dao.Core.Kernel.Observation
 
-open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
 
 universe u v w x
@@ -103,7 +102,7 @@ theorem Closed.cannotEntail {U : Type u} {R : U → U → Prop} {P Target : U �
 
 /-- A predicate `P` splits a fiber of `proj` when two states with equal projection differ on `P`. -/
 def FiberSplit {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (P : S₁ → Prop) : Prop :=
-  ∃ x y, proj x = proj y ∧ P x ∧ ¬ P y
+  Exists fun x => Exists fun y => proj x = proj y ∧ P x ∧ ¬ P y
 
 theorem notClosedOfFiberSplit {S₁ : Type u} {S₂ : Type v}
     {proj : S₁ → S₂} {P : S₁ → Prop} (hSplit : FiberSplit proj P) :
@@ -231,14 +230,14 @@ theorem mergedRefutesJudge {S : Type u} {Q : Type v} {W : Type w} {V : Type x}
     (hOne : ∀ w a b, reads w a → reads w b → same a b)
     {D : S → Prop} {q : S → Q} {f : S → V} {s t : S}
     (hs : D s) (ht : D t) (hq : q s = q t) (hApart : ¬ same (f s) (f t)) :
-    ¬ ∃ judge : Q → W, ∀ u, D u → reads (judge (q u)) (f u) :=
+    ¬ Exists fun judge : Q → W => ∀ u, D u → reads (judge (q u)) (f u) :=
   fun ⟨_, hJudge⟩ => hApart (judgeAlikeOn hOne hJudge s t hs ht hq)
 
 theorem realizedJudgeExact {S : Type u} {Q : Type v} {W : Type w} {V : Type x}
     {reads : W → V → Prop} {same : V → V → Prop}
     (hResp : ∀ w a b, reads w a → same a b → reads w b)
     {D : S → Prop} {q : S → Q} {f : S → V} {pick : Q → W}
-    (hPick : ∀ s, D s → ∃ t, D t ∧ q t = q s ∧ reads (pick (q s)) (f t))
+    (hPick : ∀ s, D s → Exists fun t => D t ∧ q t = q s ∧ reads (pick (q s)) (f t))
     (hAlike : ∀ s t, D s → D t → q s = q t → same (f s) (f t)) :
     ∀ s, D s → reads (pick (q s)) (f s) :=
   fun s hs =>
@@ -247,7 +246,7 @@ theorem realizedJudgeExact {S : Type u} {Q : Type v} {W : Type w} {V : Type x}
 
 /-- An `Agree`-closed certificate pointwise equivalent to `PropU` exists iff `PropU` is `Agree`-closed. -/
 theorem factorizingCertIffClosed {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop} :
-    (∃ cert : U → Prop, Closed Agree cert ∧ ∀ u, cert u ↔ PropU u) ↔
+    (Exists fun cert : U → Prop => Closed Agree cert ∧ ∀ u, cert u ↔ PropU u) ↔
     Closed Agree PropU :=
   ⟨fun ⟨_, hClosed, hEq⟩ x hx y hAgree =>
      (hEq y).mp (hClosed x ((hEq x).mpr hx) y hAgree),
@@ -256,7 +255,6 @@ theorem factorizingCertIffClosed {U : Type u} {Agree : U → U → Prop} {PropU 
 /-- **Common Indistinguishability Bus (P1 obstruction):**
 whenever `Agree u₁ u₂` while `PropU u₁` and `¬ PropU u₂`, any `Agree`-closed certificate `cert`
 cannot be both complete and sound. -/
-@[pillar P1 obstruction]
 theorem agreeRefutesClosedCert {U : Type u} {Agree : U → U → Prop} {PropU : U → Prop}
     {u₁ u₂ : U} (hAgree : Agree u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂)
     (cert : U → Prop) (hClosed : Closed Agree cert) :
@@ -285,16 +283,15 @@ when `AgreeWide` refines `AgreeCoarse` (`hRefines`), `AgreeCoarse` merges a witn
 (2) `AgreeCoarse` admits no exact closed certificate for `PropU`,
 (3) `AgreeWide` separates `u₁` from `u₂`, and
 (4) `AgreeWide` strictly refines `AgreeCoarse`. -/
-@[pillar P1 construction, refines agreeRefutesClosedCert]
 theorem wideningRefinesSeparates {U : Type u} {AgreeCoarse AgreeWide : U → U → Prop}
     {PropU : U → Prop}
     (hRefines : ∀ x y, AgreeWide x y → AgreeCoarse x y)
     {u₁ u₂ : U} (hCoarse : AgreeCoarse u₁ u₂) (hYes : PropU u₁) (hNo : ¬ PropU u₂)
-    (hWide : ∃ cert : U → Prop, Closed AgreeWide cert ∧ ∀ u, cert u ↔ PropU u) :
+    (hWide : Exists fun cert : U → Prop => Closed AgreeWide cert ∧ ∀ u, cert u ↔ PropU u) :
     (∀ cert : U → Prop, Closed AgreeCoarse cert → Closed AgreeWide cert) ∧
-    (¬ ∃ cert : U → Prop, Closed AgreeCoarse cert ∧ ∀ u, cert u ↔ PropU u) ∧
+    (¬ Exists fun cert : U → Prop => Closed AgreeCoarse cert ∧ ∀ u, cert u ↔ PropU u) ∧
     (¬ AgreeWide u₁ u₂) ∧
-    (∃ x y, AgreeCoarse x y ∧ ¬ AgreeWide x y) :=
+    (Exists fun x => Exists fun y => AgreeCoarse x y ∧ ¬ AgreeWide x y) :=
   have hWideClosed : Closed AgreeWide PropU := factorizingCertIffClosed.mp hWide
   have hSep : ¬ AgreeWide u₁ u₂ := wideningPairBreaksAgree hYes hNo hWideClosed
   ⟨fun _ hC => wideningPreservesClosed hRefines hC,
@@ -317,11 +314,11 @@ def ContextDominates {C : Type u} {S : Type v} (live : C → S → Prop) (s t : 
 /-- Pointwise exact summary `q : S → Q` admitting a context-indexed decoder. -/
 def ExactSummary {C : Type u} {S : Type v} {Q : Type w}
     (live : C → S → Prop) (q : S → Q) : Prop :=
-  ∃ decode : C → Q → Prop, ∀ c s, decode c (q s) ↔ live c s
+  Exists fun decode : C → Q → Prop => ∀ c s, decode c (q s) ↔ live c s
 
 /-- Canonical `Prop`-valued decoder of `P` through `q`. -/
 def fiberDecode {S : Type u} {Q : Type v} (q : S → Q) (P : S → Prop) (z : Q) : Prop :=
-  ∃ s, q s = z ∧ P s
+  Exists fun s => q s = z ∧ P s
 
 theorem fiberDecodeExactIff {S : Type u} {Q : Type v} (q : S → Q) (P : S → Prop) :
     (∀ s, fiberDecode q P (q s) ↔ P s) ↔ ∀ s t, q s = q t → P s → P t :=
@@ -331,7 +328,7 @@ theorem fiberDecodeExactIff {S : Type u} {Q : Type v} (q : S → Q) (P : S → P
    fun hFib s => ⟨fun ⟨s', hq, hs'⟩ => hFib s' s hq hs', fun hs => ⟨s, rfl, hs⟩⟩⟩
 
 theorem readsOffIffFibers {S : Type u} {Q : Type v} (q : S → Q) (P : S → Prop) :
-    (∃ d : Q → Prop, ∀ s, P s ↔ d (q s)) ↔ ∀ s t, q s = q t → (P s ↔ P t) :=
+    (Exists fun d : Q → Prop => ∀ s, P s ↔ d (q s)) ↔ ∀ s t, q s = q t → (P s ↔ P t) :=
   ⟨fun ⟨d, hd⟩ s t hq =>
      mergedReadsAlike (reads := fun w a => a ↔ w) (same := Iff)
        (fun _ _ _ h h' => h.trans h'.symm) (judge := d) hq (hd s) (hd t),
@@ -358,7 +355,7 @@ theorem exactSummaryIffClosedFibers {C : Type u} {S : Type v} {Q : Type w}
 
 theorem fiberSplitRefutesReadsOff {S₁ : Type u} {S₂ : Type v}
     {proj : S₁ → S₂} {P : S₁ → Prop} (hSplit : FiberSplit proj P) :
-    ¬ ∃ d : S₂ → Prop, ∀ s, P s ↔ d (proj s) :=
+    ¬ Exists fun d : S₂ → Prop => ∀ s, P s ↔ d (proj s) :=
   match hSplit with
   | ⟨x, y, hEq, hx, hy⟩ => fun hRead =>
     hy (((readsOffIffFibers proj P).mp hRead x y hEq).mp hx)
@@ -373,7 +370,7 @@ theorem fiberSplitRefutesClosedCert {S₁ : Type u} {S₂ : Type v}
 
 /-- Quotient image of a relation `R : S → S → Prop` along `q : S → Q`. -/
 def quotRel {S : Type u} {Q : Type v} (q : S → Q) (R : S → S → Prop) (k k' : Q) : Prop :=
-  ∃ s t, q s = k ∧ R s t ∧ q t = k'
+  Exists fun s => Exists fun t => q s = k ∧ R s t ∧ q t = k'
 
 theorem quotRelFunctionalIff {S : Type u} {Q : Type v} (q : S → Q) (R : S → S → Prop) :
     (∀ k y z, quotRel q R k y → quotRel q R k z → y = z) ↔
@@ -387,7 +384,7 @@ theorem quotRelFunctionalIff {S : Type u} {Q : Type v} (q : S → Q) (R : S → 
 theorem realizedQuotientExistsIff {S : Type u} {Q : Type v} {A : Type w}
     (next : S → A → S) (q : S → Q) (sectionMap : Q → S)
     (hBack : ∀ k, q (sectionMap k) = k) :
-    (∃ reduced : Q → A → Q, ∀ s a, q (next s a) = reduced (q s) a) ↔
+    (Exists fun reduced : Q → A → Q => ∀ s a, q (next s a) = reduced (q s) a) ↔
       ∀ s t, q s = q t → ∀ a, q (next s a) = q (next t a) :=
   ⟨fun ⟨reduced, hComm⟩ s t hq a =>
      mergedReadsAlike (reads := fun w b => b = w)
@@ -399,13 +396,29 @@ theorem realizedQuotientExistsIff {S : Type u} {Q : Type v} {A : Type w}
 
 /-! ## 4. Optimum Un-Coupled Hidden-Stock Floor -/
 
+private theorem memConsCases {α : Type u} {a b : α} {q : List α} :
+    b ∈ a :: q → b = a ∨ b ∈ q
+  | .head _ => .inl rfl
+  | .tail _ h => .inr h
+
+/-- Sum of `q` over a list `as` (local helper keeping `Observation` independent of `Arithmetic`). -/
+def sumOver {α : Type u} : List α → (α → Nat) → Nat
+  | [], _ => 0
+  | a :: as, q => q a + sumOver as q
+
+private theorem sumOverLe {α : Type u} {p q : α → Nat} :
+    ∀ as : List α, (∀ a, a ∈ as → p a ≤ q a) → sumOver as p ≤ sumOver as q
+  | [], _ => Nat.le_refl 0
+  | a :: as, h =>
+    Nat.add_le_add (h a (.head as)) (sumOverLe as fun b hb => h b (.tail a hb))
+
 /-- The eligible alternatives no eligible alternative betters. -/
 def Frontier {H : Type u} (eligible : H → Prop) (better : H → H → Prop) (a : H) : Prop :=
   eligible a ∧ ∀ b, eligible b → ¬ better b a
 
 /-- One outcome exceeds another on a family `ds`. -/
 def Exceeds {C : Type u} (ds : List C) (o' o : C → Nat) : Prop :=
-  (∀ c, c ∈ ds → o c ≤ o' c) ∧ ∃ c, c ∈ ds ∧ o c < o' c
+  (∀ c, c ∈ ds → o c ≤ o' c) ∧ Exists fun c => c ∈ ds ∧ o c < o' c
 
 /-- An order rises with a family `ds`: it ranks every outcome exceeding another on `ds` above it. -/
 def Rising {C : Type u} (ds : List C) (better : (C → Nat) → (C → Nat) → Prop) : Prop :=
@@ -414,25 +427,27 @@ def Rising {C : Type u} (ds : List C) (better : (C → Nat) → (C → Nat) → 
 /-- Room beyond: an eligible outcome above another at a condition in `rest` is exceeded on `ds`. -/
 def Room {C : Type u} (ds rest : List C) (eligible : (C → Nat) → Prop) : Prop :=
   ∀ o o', eligible o → eligible o' → ∀ c, c ∈ rest → o' c < o c →
-    ∃ o'', eligible o'' ∧ Exceeds ds o'' o
+    Exists fun o'' => eligible o'' ∧ Exceeds ds o'' o
 
 /-- At the least level beyond: no eligible outcome stands lower at any condition in `rest`. -/
 def Least {C : Type u} (rest : List C) (eligible : (C → Nat) → Prop) (o : C → Nat) : Prop :=
   ∀ c, c ∈ rest → ∀ o', eligible o' → o c ≤ o' c
 
 theorem Exceeds.totalLt {C : Type u} {o o' : C → Nat} :
-    ∀ {ds : List C}, Exceeds ds o' o → total ds o < total ds o'
+    ∀ {ds : List C}, Exceeds ds o' o → sumOver ds o < sumOver ds o'
   | [], ⟨_, _, mem, _⟩ => nomatch mem
   | a :: ds, ⟨le, c, mem, lt⟩ => match memConsCases mem with
     | .inl same =>
-      Nat.add_lt_add_of_lt_of_le (Eq.subst (motive := fun y => o y < o' y) same lt)
-        (totalLe ds fun b listed => le b (.tail a listed))
+      Eq.subst (motive := fun n => n ≤ o' a + sumOver ds o')
+        (Nat.succ_add (o a) (sumOver ds o))
+        (Nat.add_le_add (Eq.subst (motive := fun y => o y < o' y) same lt)
+          (sumOverLe ds fun b listed => le b (.tail a listed)))
     | .inr rest =>
-      Nat.add_lt_add_of_le_of_lt (le a (.head ds))
+      Nat.add_le_add (le a (.head ds))
         (Exceeds.totalLt ⟨fun b listed => le b (.tail a listed), c, rest, lt⟩)
 
 /-- The family's total stock is a rising order. -/
-theorem risingTotal {C : Type u} (ds : List C) : Rising ds fun o' o => total ds o < total ds o' :=
+theorem risingTotal {C : Type u} (ds : List C) : Rising ds fun o' o => sumOver ds o < sumOver ds o' :=
   fun _ _ exceeds => exceeds.totalLt
 
 theorem Rising.mono {C : Type u} {ds : List C} {better better' : (C → Nat) → (C → Nat) → Prop}
@@ -442,7 +457,7 @@ theorem Rising.mono {C : Type u} {ds : List C} {better better' : (C → Nat) →
 theorem leastIff {C : Type u} {ds rest : List C} {eligible : (C → Nat) → Prop} :
     (∀ better, Rising ds better → ∀ o, Frontier eligible better o → Least rest eligible o) ↔
       ∀ o o', eligible o → eligible o' → ∀ c, c ∈ rest → o' c < o c →
-        ¬ ¬ ∃ o'', eligible o'' ∧ Exceeds ds o'' o :=
+        ¬ ¬ Exists fun o'' => eligible o'' ∧ Exceeds ds o'' o :=
   ⟨fun drives o o' eligibleO eligibleO' c mem lower unbeaten =>
       Nat.not_le_of_gt lower
         (drives (fun o₁ o₂ => Exceeds ds o₁ o₂) (fun _ _ exceeds => exceeds) o
@@ -498,7 +513,7 @@ theorem leastOfShared {C : Type u} [DecidableEq C] {ds rest : List C} {eligible 
   leastOfRoom rising (shared.room apart inside) optimum
 
 theorem risingOptimumIff {C : Type u} {ds : List C} {eligible : (C → Nat) → Prop} {o : C → Nat} :
-    (∃ better, Rising ds better ∧ Frontier eligible better o) ↔
+    (Exists fun better => Rising ds better ∧ Frontier eligible better o) ↔
       eligible o ∧ ∀ o', eligible o' → ¬ Exceeds ds o' o :=
   ⟨fun ⟨_, rising, optimum⟩ => ⟨optimum.1, fun o' eligibleO' exceeds =>
       optimum.2 o' eligibleO' (rising o o' exceeds)⟩,
@@ -526,7 +541,7 @@ theorem optimaLackOfBound {C : Type u} {ds rest : List C} {eligible : (C → Nat
 
 theorem optimaLackIffBounded {C : Type u} {ds rest : List C} {c : C} (mem : c ∈ rest) {B : Nat}
     {acceptable : (C → Nat) → Prop} :
-    (∀ eligible' : (C → Nat) → Prop, Room ds rest eligible' → (∃ o, eligible' o ∧ o c < B) →
+    (∀ eligible' : (C → Nat) → Prop, Room ds rest eligible' → (Exists fun o => eligible' o ∧ o c < B) →
         ∀ better, Rising ds better → ∀ o, Frontier eligible' better o → ¬ acceptable o) ↔
       ∀ o, acceptable o → B ≤ o c :=
   ⟨fun lacking o acceptableO => Nat.ge_of_not_lt fun below =>
@@ -727,7 +742,7 @@ theorem WriteReach.trans {V : Type u} {G : WriteGraph V} {a b c : V}
 
 /-- Nodes reachable in zero or more write hops from `policyWrite`. -/
 def WriteClosure {V : Type u} (G : WriteGraph V) (policyWrite : V → Prop) (v : V) : Prop :=
-  policyWrite v ∨ ∃ p, policyWrite p ∧ WriteReach G p v
+  policyWrite v ∨ Exists fun p => policyWrite p ∧ WriteReach G p v
 
 theorem policyWriteMemWriteClosure {V : Type u} (G : WriteGraph V)
     {policyWrite : V → Prop} {p : V} (hp : policyWrite p) :
@@ -740,8 +755,8 @@ theorem writeClosureClosed {V : Type u} (G : WriteGraph V) (policyWrite : V → 
   cases hu with
   | inl hp => exact Or.inr ⟨u, hp, WriteReach.one hEdge⟩
   | inr h =>
-    rcases h with ⟨p, hp, hReach⟩
-    exact Or.inr ⟨p, hp, WriteReach.trans hReach (WriteReach.one hEdge)⟩
+    cases h with
+    | intro p hp => exact Or.inr ⟨p, hp.1, WriteReach.trans hp.2 (WriteReach.one hEdge)⟩
 
 theorem unprotectedBackedgeTaintsJudge {V : Type u} (G : WriteGraph V)
     {policyWrite : V → Prop} {p j : V} (hp : policyWrite p) (hPath : WriteReach G p j) :
@@ -772,8 +787,9 @@ theorem airgapCutPreservesExternalPassthrough {V : Type u} {G : WriteGraph V}
   cases hCl with
   | inl hp => exact hCut.policyDisjoint anchor hp hCut.anchorIn
   | inr h =>
-    rcases h with ⟨p, hp, hReach⟩
-    exact hCut.policyDisjoint p hp (backwardClosedReach hCut.backwardClosed hReach hCut.anchorIn)
+    cases h with
+    | intro p hp =>
+      exact hCut.policyDisjoint p hp.1 (backwardClosedReach hCut.backwardClosed hp.2 hCut.anchorIn)
 
 /-- When two states agree on all `WriteClosure` readouts while splitting `Survives`, no
 `WriteClosure`-closed certificate can be both sound and complete. -/
@@ -807,12 +823,12 @@ def Common (B : S → Prop) (q : S → Q) (ok : S → A → Prop) (z : Q) (a : A
 
 /-- The decision maker has a single total rule, including at unused records. -/
 def Shared (B : S → Prop) (q : S → Q) (ok : S → A → Prop) : Prop :=
-  ∃ f : Q → A, ∀ s, B s → ok s (f (q s))
+  Exists fun f : Q → A => ∀ s, B s → ok s (f (q s))
 
 /-- Keep the selector in the conclusion. Pointwise existence of a common
 action does not itself supply a function selecting one on every fibre. -/
 theorem sharedIffCommon (B : S → Prop) (q : S → Q) (ok : S → A → Prop) :
-    Shared B q ok ↔ ∃ f : Q → A, ∀ z, Common B q ok z (f z) :=
+    Shared B q ok ↔ Exists fun f : Q → A => ∀ z, Common B q ok z (f z) :=
   ⟨fun ⟨f, h⟩ => ⟨f, fun _ s b e => e ▸ h s b⟩,
    fun ⟨f, h⟩ => ⟨f, fun s b => h _ s b rfl⟩⟩
 
@@ -822,8 +838,8 @@ theorem conflict {B : S → Prop} {q : S → Q} {ok : S → A → Prop} {s t : S
     (bs : B s) (bt : B t) (same : q s = q t) (apart : ∀ a, ok s a → ok t a → False) :
     ¬ Shared B q ok := by
   intro h
-  obtain ⟨f, hf⟩ := (sharedIffCommon B q ok).mp h
-  exact apart (f (q t)) (hf _ s bs same) (hf _ t bt rfl)
+  cases (sharedIffCommon B q ok).mp h with
+  | intro f hf => exact apart (f (q t)) (hf _ s bs same) (hf _ t bt rfl)
 
 /-- If every successful action reveals a required value, and that value
 suffices to construct a successful action, deciding is exactly recovering
@@ -832,15 +848,12 @@ theorem sharedIffDecode {K : Type x} (B : S → Prop) (q : S → Q) (ok : S → 
     (need : S → K) (tell : A → K) (act : K → A)
     (forced : ∀ s, B s → ∀ a, ok s a → tell a = need s)
     (enough : ∀ s, B s → ok s (act (need s))) :
-    Shared B q ok ↔ ∃ d : Q → K, ∀ s, B s → d (q s) = need s := by
-  constructor
-  · rintro ⟨f, hf⟩
-    exact ⟨fun z => tell (f z), fun s b => forced s b _ (hf s b)⟩
-  · rintro ⟨d, hd⟩
-    refine ⟨fun z => act (d z), fun s b => ?_⟩
-    change ok s (act (d (q s)))
-    rw [hd s b]
-    exact enough s b
+    Shared B q ok ↔ Exists fun d : Q → K => ∀ s, B s → d (q s) = need s :=
+  ⟨fun ⟨f, hf⟩ => ⟨fun z => tell (f z), fun s b => forced s b _ (hf s b)⟩,
+   fun ⟨d, hd⟩ => ⟨fun z => act (d z), fun s b => by
+     change ok s (act (d (q s)))
+     rw [hd s b]
+     exact enough s b⟩⟩
 
 /-- No choice or decidability is needed. The witness may depend on the
 occupied fibre. Conversely, asking for the truth of just one question
@@ -849,17 +862,16 @@ theorem exactSummaryIffCommon {C : Type w} (live : C → S → Prop) (q : S → 
     ExactSummary live q ↔
       ∀ (R : Type x) (ok : S → R → Prop),
         (∀ s t, ContextEq live s t → ∀ a, ok s a → ok t a) →
-        (∀ s, ∃ a, ok s a) →
-        ∀ s, ∃ a, Common (fun _ => True) q ok (q s) a := by
-  refine (exactSummaryIffFibers live q).trans ?_
-  constructor
-  · intro answers R ok respects possible s
-    obtain ⟨a, ha⟩ := possible s
-    exact ⟨a, fun t _ e => respects s t (answers s t e.symm) a ha⟩
-  · intro allTasks s t eq c
-    obtain ⟨a, ha⟩ := allTasks (ULift.{x} Prop) (fun y r => live c y ↔ r.down)
-      (fun _ _ same _ h => (same c).symm.trans h) (fun y => ⟨⟨live c y⟩, Iff.rfl⟩) t
-    exact (ha s trivial eq).trans (ha t trivial rfl).symm
+        (∀ s, Exists fun a => ok s a) →
+        ∀ s, Exists fun a => Common (fun _ => True) q ok (q s) a :=
+  (exactSummaryIffFibers live q).trans
+    ⟨fun answers _ _ respects possible s =>
+       match possible s with
+       | ⟨a, ha⟩ => ⟨a, fun t _ e => respects s t (answers s t e.symm) a ha⟩,
+     fun allTasks s t eq c =>
+       match allTasks (ULift.{x} Prop) (fun y r => live c y ↔ r.down)
+         (fun _ _ same _ h => (same c).symm.trans h) (fun y => ⟨⟨live c y⟩, Iff.rfl⟩) t with
+       | ⟨_, ha⟩ => (ha s trivial eq).trans (ha t trivial rfl).symm⟩
 
 end Response
 

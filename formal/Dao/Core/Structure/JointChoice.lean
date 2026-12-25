@@ -1,3 +1,4 @@
+import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Fixpoint
 
 set_option genInjectivity false

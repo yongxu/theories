@@ -1,3 +1,4 @@
+prelude
 import Dao.Core.Kernel.Unit
 
 set_option genInjectivity false
@@ -65,7 +66,7 @@ theorem oneOperator (T : Triple S A O) (s : S) :
 /-- One action that works for every state with the present reading: the guard holds there, the
 action can be taken there, and every outcome lands in `K`. -/
 def chooseOp (T : Triple S A O) (K : S → Prop) (s : S) : Prop :=
-  ∃ a, ∀ r, T.window s = T.window r →
+  Exists fun a => ∀ r, T.window s = T.window r →
     T.guard r ∧ Enabled T.proc r a ∧ ∀ t, T.proc.step r a t → K t
 
 theorem chooseOpMono (T : Triple S A O) : MonotoneOp (chooseOp T) :=
@@ -83,7 +84,7 @@ def CanKeep (T : Triple S A O) : S → Prop :=
 the guard holds at every state with its reading, and one action can be taken at all of them and
 always lands in `K`. -/
 theorem canKeepIff (T : Triple S A O) (s : S) :
-    CanKeep T s ↔ ∃ K : S → Prop, K s ∧ ∀ r, K r → chooseOp T K r :=
+    CanKeep T s ↔ Exists fun K : S → Prop => K s ∧ ∀ r, K r → chooseOp T K r :=
   ⟨fun h => ⟨CanKeep T, h, fun r hr => (gfpFixed (chooseOpMono T) r).mp hr⟩,
    fun ⟨_, h, post⟩ => gfpGreatest post s h⟩
 
@@ -96,7 +97,7 @@ theorem canKeepReadable (T : Triple S A O) {s r : S} (e : T.window s = T.window 
 /-- When equal readings mean equal states, choosing is the familiar "some action, every outcome". -/
 theorem chooseOpSeeingAll (T : Triple S A O) (sees : ∀ s r, T.window s = T.window r → s = r)
     (K : S → Prop) (s : S) :
-    chooseOp T K s ↔ T.guard s ∧ ∃ a, Enabled T.proc s a ∧ ∀ t, T.proc.step s a t → K t :=
+    chooseOp T K s ↔ T.guard s ∧ Exists fun a => Enabled T.proc s a ∧ ∀ t, T.proc.step s a t → K t :=
   ⟨fun ⟨a, ok⟩ => ⟨(ok s rfl).1, a, (ok s rfl).2⟩,
    fun ⟨g, a, ok⟩ => ⟨a, fun r e => by cases sees s r e; exact ⟨g, ok⟩⟩⟩
 
@@ -104,7 +105,7 @@ theorem chooseOpSeeingAll (T : Triple S A O) (sees : ∀ s r, T.window s = T.win
 and, at each state, some action can be taken all of whose outcomes stay in the region. -/
 theorem canKeepSeeingAll (T : Triple S A O) (sees : ∀ s r, T.window s = T.window r → s = r) (s : S) :
     CanKeep T s ↔
-      Gfp (fun K r => T.guard r ∧ ∃ a, Enabled T.proc r a ∧ ∀ t, T.proc.step r a t → K t) s :=
+      Gfp (fun K r => T.guard r ∧ Exists fun a => Enabled T.proc r a ∧ ∀ t, T.proc.step r a t → K t) s :=
   ⟨gfpMono (fun K r => (chooseOpSeeingAll T sees K r).mp) s,
    gfpMono (fun K r => (chooseOpSeeingAll T sees K r).mpr) s⟩
 
@@ -118,24 +119,25 @@ def noChoice (T : Triple S A O) : Triple S PUnit.{1} O where
 
 /-- The body of a unit is `CanKeep` of the same unit with all its actions merged into one. -/
 theorem bodyIffNoChoice (T : Triple S A O) (s : S) :
-    T.body s ↔ CanKeep (noChoice T) s := by
-  constructor
-  · refine fun h => (canKeepIff (noChoice T) s).mpr ⟨T.body, h, fun r hr => ⟨⟨⟩, fun x e => ?_⟩⟩
-    have hx : T.body x := T.bodyCert.2 r hr x e
-    have ⟨g, a, t, st⟩ := T.bodyCert.1.within x hx
-    exact ⟨g, ⟨t, a, st⟩, fun y ⟨b, sty⟩ => T.bodyCert.1.closed x b y sty hx⟩
-  · refine T.bodyLargest ⟨fun r hr => ?_, fun r a t st hr => ?_⟩
-      (fun _ hr _ e => canKeepReadable (noChoice T) e hr) s
-    · have ⟨_, ok⟩ := (gfpFixed (chooseOpMono (noChoice T)) r).mp hr
-      have ⟨g, ⟨t, a, st⟩, _⟩ := ok r rfl
-      exact ⟨g, a, t, st⟩
-    · have ⟨_, ok⟩ := (gfpFixed (chooseOpMono (noChoice T)) r).mp hr
-      exact (ok r rfl).2.2 t ⟨a, st⟩
+    T.body s ↔ CanKeep (noChoice T) s :=
+  ⟨fun h => (canKeepIff (noChoice T) s).mpr ⟨T.body, h, fun r hr => ⟨⟨⟩, fun x e =>
+     have hx : T.body x := T.bodyCert.2 r hr x e
+     have ⟨g, a, t, st⟩ := T.bodyCert.1.within x hx
+     ⟨g, ⟨t, a, st⟩, fun y ⟨b, sty⟩ => T.bodyCert.1.closed x b y sty hx⟩⟩⟩,
+   T.bodyLargest
+     ⟨fun r hr =>
+        have ⟨_, ok⟩ := (gfpFixed (chooseOpMono (noChoice T)) r).mp hr
+        have ⟨g, ⟨t, a, st⟩, _⟩ := ok r rfl
+        ⟨g, a, t, st⟩,
+      fun r a t st hr =>
+        have ⟨_, ok⟩ := (gfpFixed (chooseOpMono (noChoice T)) r).mp hr
+        (ok r rfl).2.2 t ⟨a, st⟩⟩
+     (fun _ hr _ e => canKeepReadable (noChoice T) e hr) s⟩
 
 /-- Inside the body every action is safe. A chooser can use this if, for each reading that occurs in
 the body, one and the same action can be taken at every state with that reading. -/
 theorem canKeepOfBody (T : Triple S A O)
-    (shared : ∀ s, T.body s → ∃ a, ∀ r, T.window s = T.window r → Enabled T.proc r a)
+    (shared : ∀ s, T.body s → Exists fun a => ∀ r, T.window s = T.window r → Enabled T.proc r a)
     (s : S) (h : T.body s) : CanKeep T s := by
   refine (canKeepIff T s).mpr ⟨T.body, h, fun r hr => ?_⟩
   have ⟨a, on⟩ := shared r hr
@@ -146,7 +148,7 @@ theorem canKeepOfBody (T : Triple S A O)
 /-- That premise is exact: without it, some state of the body is outside `CanKeep`. -/
 theorem bodyInCanKeepIff (T : Triple S A O) :
     (∀ s, T.body s → CanKeep T s) ↔
-      ∀ s, T.body s → ∃ a, ∀ r, T.window s = T.window r → Enabled T.proc r a :=
+      ∀ s, T.body s → Exists fun a => ∀ r, T.window s = T.window r → Enabled T.proc r a :=
   ⟨fun sub s h =>
      have ⟨a, ok⟩ := (gfpFixed (chooseOpMono T) s).mp (sub s h)
      ⟨a, fun r e => (ok r e).2.1⟩,
@@ -162,14 +164,12 @@ def careful : Triple Bool Bool Bool where
   guard s := s = true
 
 /-- A good choice keeps the guard, though not every action does. -/
-theorem choiceMatters : CanKeep careful true ∧ ¬ careful.body true := by
-  constructor
-  · refine (canKeepIff careful true).mpr ⟨fun s => s = true, rfl, fun r hr => ⟨true, fun x e => ?_⟩⟩
-    have hx : x = true := (show r = x from e).symm.trans hr
-    exact ⟨hx, ⟨x && true, rfl⟩, fun t (st : t = (x && true)) => by rw [st, hx]; rfl⟩
-  · intro h
-    have := (careful.bodyCert.1.within false (careful.bodyCert.1.closed true false false rfl h)).1
-    exact Bool.noConfusion this
+theorem choiceMatters : CanKeep careful true ∧ ¬ careful.body true :=
+  ⟨(canKeepIff careful true).mpr ⟨fun s => s = true, rfl, fun r hr => ⟨true, fun x e =>
+     have hx : x = true := (show r = x from e).symm.trans hr
+     ⟨hx, ⟨x && true, rfl⟩, fun t (st : t = (x && true)) => by rw [st, hx]; rfl⟩⟩⟩,
+   fun h => Bool.noConfusion
+     ((careful.bodyCert.1.within false (careful.bodyCert.1.closed true false false rfl h)).1)⟩
 
 /-- Two places that need opposite actions, and a place where the guard is lost. -/
 inductive Place where
@@ -242,15 +242,13 @@ def noSharedMove : Triple Bool Bool PUnit.{1} where
 
 /-- Being safe is not yet being able to choose: nothing can go wrong here, but no single action is
 available at both states. So `canKeepOfBody` needs its premise. -/
-theorem safeWithoutChoice : (∀ s, noSharedMove.body s) ∧ ∀ s, ¬ CanKeep noSharedMove s := by
-  constructor
-  · intro s
-    exact noSharedMove.bodyLargest (K := fun _ => True)
-      ⟨fun r _ => ⟨trivial, r, r, rfl, rfl⟩, fun _ _ _ _ _ => trivial⟩ (fun _ _ _ _ => trivial) s trivial
-  · intro s h
-    have ⟨a, ok⟩ := (gfpFixed (chooseOpMono _) s).mp h
-    have ⟨_, onTrue, _⟩ := (ok true rfl).2.1
-    have ⟨_, onFalse, _⟩ := (ok false rfl).2.1
-    exact Bool.noConfusion (onTrue.symm.trans onFalse)
+theorem safeWithoutChoice : (∀ s, noSharedMove.body s) ∧ ∀ s, ¬ CanKeep noSharedMove s :=
+  ⟨fun s => noSharedMove.bodyLargest (K := fun _ => True)
+     ⟨fun r _ => ⟨trivial, r, r, rfl, rfl⟩, fun _ _ _ _ _ => trivial⟩ (fun _ _ _ _ => trivial) s trivial,
+   fun s h =>
+     have ⟨_, ok⟩ := (gfpFixed (chooseOpMono _) s).mp h
+     have ⟨_, onTrue, _⟩ := (ok true rfl).2.1
+     have ⟨_, onFalse, _⟩ := (ok false rfl).2.1
+     Bool.noConfusion (onTrue.symm.trans onFalse)⟩
 
 end Dao.Core.Kernel.OneOperator

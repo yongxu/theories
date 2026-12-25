@@ -734,6 +734,68 @@ def check_analysis_connectivity(
             )
 
 
+PRELUDE_HEADER_RE = re.compile(r"\s*(?:module\s+)?prelude\b")
+
+
+def check_minimal_prelude_core(
+    repo_root: Path,
+    layers: dict,
+    disk_rank_mods: dict[str, str],
+    errors: list[str],
+) -> None:
+    """Enforce that every module in [policy].minimal_prelude_modules starts with `prelude`
+    and imports only [policy].minimal_prelude_allowed_init and modules in the same set."""
+    policy = layers.get("policy", {})
+    raw_mods = policy.get("minimal_prelude_modules")
+    if raw_mods is None:
+        return
+    raw_init = policy.get("minimal_prelude_allowed_init", [])
+    if not isinstance(raw_mods, list) or not all(isinstance(v, str) for v in raw_mods):
+        errors.append("formal/layers.toml:1: minimal_prelude_modules must be a list of strings")
+        return
+    if not isinstance(raw_init, list) or not all(isinstance(v, str) for v in raw_init):
+        errors.append("formal/layers.toml:1: minimal_prelude_allowed_init must be a list of strings")
+        return
+    allowed_mods: set[str] = set()
+    for mod in raw_mods:
+        if mod in allowed_mods:
+            errors.append(f"formal/layers.toml:1: duplicate entry '{mod}' in minimal_prelude_modules")
+        allowed_mods.add(mod)
+    allowed_init: set[str] = set()
+    for mod in raw_init:
+        if mod in allowed_init:
+            errors.append(f"formal/layers.toml:1: duplicate entry '{mod}' in minimal_prelude_allowed_init")
+        allowed_init.add(mod)
+
+    for mod in sorted(allowed_mods):
+        if mod not in disk_rank_mods:
+            errors.append(
+                f"formal/layers.toml:1: stale minimal_prelude_modules entry '{mod}' "
+                "(module does not exist on disk)"
+            )
+            continue
+        rel_path = disk_rank_mods[mod]
+        src_path = repo_root / rel_path
+        scrubbed = scrub_lean_comments_and_strings(src_path.read_text(encoding="utf-8"))
+        if not PRELUDE_HEADER_RE.match(scrubbed):
+            errors.append(
+                f"{rel_path}:1: minimal-prelude module '{mod}' must begin with `prelude`"
+            )
+        for lineno, imps in sorted(import_lines(scrubbed).items()):
+            for imp in imps:
+                if imp.startswith("Dao."):
+                    if imp not in allowed_mods:
+                        errors.append(
+                            f"{rel_path}:{lineno}: minimal-prelude module '{mod}' imports "
+                            f"'{imp}' outside [policy].minimal_prelude_modules"
+                        )
+                elif imp not in allowed_init:
+                    errors.append(
+                        f"{rel_path}:{lineno}: minimal-prelude module '{mod}' imports "
+                        f"'{imp}' outside [policy].minimal_prelude_allowed_init"
+                    )
+
+
 def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
     formal_dir = repo_root / "formal"
     layers_path = formal_dir / "layers.toml"
@@ -1070,6 +1132,7 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
         check_policy_spec(axioms_path, expected_policy, errors)
         check_parity_and_barrels(formal_dir, layers, all_adj, disk_rank_mods, rank_zero, errors)
         check_analysis_connectivity(layers, all_adj, disk_rank_mods, errors)
+        check_minimal_prelude_core(repo_root, layers, disk_rank_mods, errors)
 
     # Module headers: a title in words, a main theorem that exists, a namespace that fits the path
     if layers.get("headers", {}).get("check", False):

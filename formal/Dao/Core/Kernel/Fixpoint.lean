@@ -1,5 +1,4 @@
-import Dao.Core.Meta
-import Dao.Core.Kernel.Arithmetic
+prelude
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Observation
 
@@ -12,16 +11,11 @@ set_option genInjectivity false
 
 **External assumptions & scope (`DE-30`):** Carrier-polymorphic predicates over `Process`; no metric/real structure or normative claims.
 
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+**Contract:** `#[]` strict `prelude` + `Init.Data.List.Basic` | `Tier 1 Spine`
 -/
 
 namespace Dao.Core.Kernel.Fixpoint
 
-open Dao.Core.Kernel.Arithmetic
-open Dao.Core.Kernel.Unfolding
-open Dao.Core.Kernel.Observation
-
-open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Observation
 
@@ -39,7 +33,7 @@ def PostFixed {S : Type u} (F : (S → Prop) → (S → Prop)) (K : S → Prop) 
 
 /-- Impredicative `0`-axiom Knaster–Tarski greatest fixed point of `F`: union of all post-fixed points. -/
 def Gfp {S : Type u} (F : (S → Prop) → (S → Prop)) (x : S) : Prop :=
-  ∃ K, PostFixed F K ∧ K x
+  Exists fun K => PostFixed F K ∧ K x
 
 /-- Every post-fixed point of `F` lies inside `Gfp F` (coinduction principle). -/
 theorem gfpGreatest {S : Type u} {F : (S → Prop) → (S → Prop)} {K : S → Prop}
@@ -71,7 +65,7 @@ theorem gfpMono {S : Type u} {F G : (S → Prop) → (S → Prop)}
 
 /-- Relational modal diamond (dual of `Box`): some `R`-successor of `x` satisfies `P`. -/
 def Diamond {S : Type u} (R : S → S → Prop) (P : S → Prop) (x : S) : Prop :=
-  ∃ y, R x y ∧ P y
+  Exists fun y => R x y ∧ P y
 
 theorem diamondMono {S : Type u} {R : S → S → Prop} {P Q : S → Prop}
     (hSub : ∀ x, P x → Q x) {x : S} (hDia : Diamond R P x) : Diamond R Q x :=
@@ -172,10 +166,10 @@ theorem postFixedTracePreserved {S : Type u} {A : Type v}
 theorem gfpStepViability {S : Type u} {A : Type v}
     (P : Process S A) (guard : S → Prop) (s : S) :
     Gfp (guardBoxOp (stepRel P) guard) s ↔
-      ∀ t, (∃ as, Trace P s as t) → guard t :=
+      ∀ t, (Exists fun as => Trace P s as t) → guard t :=
   ⟨fun ⟨_, hPost, hs⟩ t ⟨_, hTr⟩ => (hPost t (postFixedTracePreserved hPost hTr hs)).1,
    fun hReach =>
-     ⟨fun u => ∀ t, (∃ as, Trace P u as t) → guard t,
+     ⟨fun u => ∀ t, (Exists fun as => Trace P u as t) → guard t,
       fun u hu => ⟨hu u ⟨[], .nil u⟩, fun _ ⟨a, hStep⟩ t ⟨as, hTr⟩ => hu t ⟨a :: as, .cons hStep hTr⟩⟩,
       hReach⟩⟩
 
@@ -183,7 +177,7 @@ theorem gfpStepViability {S : Type u} {A : Type v}
 theorem gfpStepViabilityIffCert {S : Type u} {A : Type v}
     (P : Process S A) (guard : S → Prop) (s : S) :
     Gfp (guardBoxOp (stepRel P) guard) s ↔
-      ∃ K : S → Prop, K s ∧ (∀ x, K x → guard x) ∧ (∀ x a y, P.step x a y → K x → K y) :=
+      Exists fun K : S → Prop => K s ∧ (∀ x, K x → guard x) ∧ (∀ x a y, P.step x a y → K x → K y) :=
   ⟨fun ⟨K, hPost, hs⟩ =>
      ⟨K, hs, ((postFixedGuardBoxOpIff (stepRel P) guard K).mp hPost).1,
       closedIffProcessInvariant.mp ((postFixedGuardBoxOpIff (stepRel P) guard K).mp hPost).2⟩,
@@ -216,7 +210,7 @@ def relClosure {S : Type u} (Q : S → S → Prop) (x y : S) : Prop :=
 
 /-- Sequential composition of two relations `R₁` and `R₂`. -/
 def seqRel {S : Type u} (R₁ R₂ : S → S → Prop) (x z : S) : Prop :=
-  ∃ y, R₁ x y ∧ R₂ y z
+  Exists fun y => R₁ x y ∧ R₂ y z
 
 theorem relClosureRefl {S : Type u} (Q : S → S → Prop) (x : S) : relClosure Q x x :=
   fun _ _ hx => hx
@@ -241,10 +235,10 @@ theorem notNotRelClosureOfLe {S : Type u} {Q : S → S → Prop} {g : Nat → S}
 /-- Global non-recurrence from `Lfp (Box R)` (`0` axioms). -/
 theorem lfpBoxNonrecurrent {S : Type u} {R : S → S → Prop} {g : Nat → S} {T : Nat}
     (hLfp : Lfp (Box R) (g T)) :
-    ¬ ∀ N, T ≤ N → ¬¬ ∃ t, N ≤ t ∧ R (g N) (g (t + 1)) :=
+    ¬ ∀ N, T ≤ N → ¬¬ Exists fun t => N ≤ t ∧ R (g N) (g (t + 1)) :=
   fun hRec =>
     (hLfp (fun x => ∀ T', g T' = x →
-        (∀ N, T' ≤ N → ¬¬ ∃ t, N ≤ t ∧ R (g N) (g (t + 1))) → False)
+        (∀ N, T' ≤ N → ¬¬ Exists fun t => N ≤ t ∧ R (g N) (g (t + 1))) → False)
       fun _ hBox T' hx hRec' =>
         hRec' T' (Nat.le_refl T') fun ⟨t, hLe, hR⟩ =>
           hBox (g (t + 1)) (Eq.subst (motive := fun z => R z (g (t + 1))) hx hR)
@@ -256,7 +250,7 @@ theorem lfpBoxNonrecurrent {S : Type u} {R : S → S → Prop} {g : Nat → S} {
 theorem lfpBoxClosureNonrecurrent {S : Type u} {Q F : S → S → Prop} {g : Nat → S} {T : Nat}
     (hStill : ∀ t, T ≤ t → ¬¬ Q (g t) (g (t + 1)))
     (hLfp : Lfp (Box (seqRel (relClosure Q) F)) (g T)) :
-    ¬ ∀ N, T ≤ N → ¬¬ ∃ t, N ≤ t ∧ F (g t) (g (t + 1)) :=
+    ¬ ∀ N, T ≤ N → ¬¬ Exists fun t => N ≤ t ∧ F (g t) (g (t + 1)) :=
   fun hRec =>
     lfpBoxNonrecurrent hLfp fun N hTN hNo =>
       hRec N hTN fun ⟨t, hNt, hFall⟩ =>
@@ -281,7 +275,7 @@ theorem kernelIffGfp {S : Type u} {A : Type v}
 
 theorem kernelIffCert {S : Type u} {A : Type v}
     {P : Process S A} {guard : S → Prop} {s : S} :
-    ViabilityKernel P guard s ↔ ∃ K : S → Prop, K s ∧ ViabilityCert P guard K :=
+    ViabilityKernel P guard s ↔ Exists fun K : S → Prop => K s ∧ ViabilityCert P guard K :=
   (kernelIffGfp.trans (gfpStepViabilityIffCert P guard s)).trans
     ⟨fun ⟨K, hs, hWithin, hInv⟩ => ⟨K, hs, ⟨hWithin, hInv⟩⟩,
      fun ⟨K, hs, cert⟩ => ⟨K, hs, cert.within, cert.closed⟩⟩
@@ -349,7 +343,7 @@ Transplanted from retired `Dao.Alignment.BasisPullbacks.lfpGeneratorWitness`. -/
 theorem natLtLfpNonrecurrentWitness :
     let ltRel : Nat → Nat → Prop := fun s t => t < s
     Lfp (Box ltRel) 1 ∧ ¬ Gfp (Diamond ltRel) 1 ∧
-    ¬ ∀ N, 1 ≤ N → ¬¬ ∃ t, N ≤ t ∧ ltRel N (t + 1) :=
+    ¬ ∀ N, 1 ≤ N → ¬¬ Exists fun t => N ≤ t ∧ ltRel N (t + 1) :=
   let ltRel : Nat → Nat → Prop := fun s t => t < s
   have hMono : MonotoneOp (Box ltRel) :=
     fun _ _ hSub _ hBox y hy => hSub y (hBox y hy)

@@ -1,6 +1,4 @@
-import Dao.Core.Meta
-import Dao.Core.Kernel.Arithmetic
-import Dao.Core.Kernel.Unfolding
+prelude
 import Dao.Core.Kernel.Observation
 
 /-!
@@ -26,13 +24,11 @@ Unifies both foundational non-entailment boundaries directly as fiber specializa
    and the three necessity countermodels (`independentNecessaryCountermodel`,
    `counterparameterNecessaryCountermodel`, `witnessNecessaryCountermodel`).
 
-All definitions and theorems are `Init`-only with strictly `#[]` axioms.
+All definitions and theorems use `prelude` + `Init.Data.List.Basic` only with strictly `#[]` axioms.
 -/
 
 namespace Dao.Core.Kernel.Boundaries
 
-open Dao.Core.Kernel.Arithmetic
-open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Observation
 
 universe u v w x
@@ -64,7 +60,6 @@ theorem prefixFactoredClosed {Tr : Type u} {Q : Type v}
 every sound finite-prefix Boolean refuter `refutes : Q → Bool`
 (`TailProp tr → refutes (prefixOf T tr) = false`) must return `false` on `tBad` whenever
 `tGood` and `tBad` share `prefixOf T` and `TailProp tGood`. -/
-@[pillar P1 obstruction]
 theorem soundPrefixMonitorPassesBad {Tr : Type u} {Q : Type v}
     (prefixOf : Nat → Tr → Q) (T : Nat) {TailProp : Tr → Prop}
     {tGood tBad : Tr} (hAgree : prefixOf T tGood = prefixOf T tBad)
@@ -108,8 +103,8 @@ routes selection preservation across an agreeing witness through `Observation.Cl
 theorem unselectedBeyondAgree {U : Type u} {Agree : U → U → Prop}
     {C select Tail : U → Prop} {g : U}
     (through : ∀ x y, Agree x y → (select x ↔ select y))
-    (hWitness : ∃ h, C h ∧ Agree h g ∧ Tail h) (chosen : select g) :
-    ∃ h, C h ∧ select h ∧ Agree h g ∧ Tail h :=
+    (hWitness : Exists fun h => C h ∧ Agree h g ∧ Tail h) (chosen : select g) :
+    Exists fun h => C h ∧ select h ∧ Agree h g ∧ Tail h :=
   match hWitness with
   | ⟨h, hC, hAgree, hTail⟩ =>
     ⟨h, hC, (throughClosed through).2 g chosen h hAgree, hAgree, hTail⟩
@@ -160,7 +155,6 @@ theorem ParamIndep.admitsRival {D : Type u} {V : Type v} {law : D → V → Prop
 the independence `ParamIndep law` is a premise, not something shown of every descriptive law. It is
 derived directly from `Observation.Closed.notEntails` via `paramIndepIffClosed`: if `law` is
 independent of `V`, entails `Target`, and `v₀` fails `Target`, then `law d v` holds nowhere. -/
-@[pillar P1 obstruction]
 theorem ParamIndep.notEntails {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndep law) {Target : V → Prop}
     (entails : ∀ d v, law d v → Target v)
@@ -238,7 +232,7 @@ theorem ParamIndep.notStrictlyWeaker {D : Type u} {V : Type v} {help : D → V �
     (ind : ParamIndep help) {Target premise : V → Prop} {d : D}
     (entails : ∀ v, premise v → help d v → Target v)
     {v₀ : V} (holds : help d v₀) :
-    ¬ ∃ v, premise v ∧ ¬ Target v :=
+    ¬ Exists fun v => premise v ∧ ¬ Target v :=
   fun ⟨_, given, fails⟩ => fails (ind.impliesTarget entails holds given)
 
 /-- A premise implied by `Target` that entails `Target` beside `V`-independent help is equivalent to `Target`. -/

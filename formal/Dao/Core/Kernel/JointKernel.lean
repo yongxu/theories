@@ -1,3 +1,4 @@
+prelude
 import Dao.Core.Kernel.Fixpoint
 
 set_option genInjectivity false
@@ -61,25 +62,25 @@ def KnowsAlways (P : Process S A) (q : S → O) (G : S → Prop) (s : S) : Prop 
 /-- The process on readings: `z` steps to `z'` under `a` when some state read as `z` steps under
 `a` to some state read as `z'`. -/
 def observedProcess (P : Process S A) (q : S → O) : Process O A where
-  step z a z' := ∃ s t, q s = z ∧ P.step s a t ∧ q t = z'
+  step z a z' := Exists fun s => Exists fun t => q s = z ∧ P.step s a t ∧ q t = z'
 
 /-- Some step of `P` leaves `s`. -/
 def CanStep (P : Process S A) (s : S) : Prop :=
-  ∃ a t, P.step s a t
+  Exists fun a => Exists fun t => P.step s a t
 
 /-- States with equal reading reach the same readings: whatever `t` reaches, `s` reaches a state
 with the same reading. -/
 def ReachLift (P : Process S A) (q : S → O) : Prop :=
-  ∀ s t, q s = q t → ∀ t', Reach P t t' → ∃ s', Reach P s s' ∧ q s' = q t'
+  ∀ s t, q s = q t → ∀ t', Reach P t t' → Exists fun s' => Reach P s s' ∧ q s' = q t'
 
 /-- A path followed by a jump can be replaced by a jump followed by a path: if `s` reaches `s'`
 and `t'` has the reading of `s'`, some state with the reading of `s` reaches `t'`. -/
 def RecallLift (P : Process S A) (q : S → O) : Prop :=
-  ∀ s s' t', Reach P s s' → q s' = q t' → ∃ t, q s = q t ∧ Reach P t t'
+  ∀ s s' t', Reach P s s' → q s' = q t' → Exists fun t => q s = q t ∧ Reach P t t'
 
 /-- States with equal reading have, under each action, steps to equal readings. -/
 def FiberLift (P : Process S A) (q : S → O) : Prop :=
-  ∀ s t, q s = q t → ∀ a t', P.step t a t' → ∃ s', P.step s a s' ∧ q s' = q t'
+  ∀ s t, q s = q t → ∀ a t', P.step t a t' → Exists fun s' => P.step s a s' ∧ q s' = q t'
 
 end Definitions
 
@@ -209,16 +210,19 @@ theorem obsReachOfJumpTrace {P : Process S A} {q : S → O} {s t : S} {l : List 
 
 theorem jumpReachOfObsTrace {P : Process S A} {q : S → O} {z z' : O} {l : List A}
     (h : Trace (observedProcess P q) z l z') :
-    ∀ s, q s = z → ∃ t, Reach (withJumps P q) s t ∧ q t = z' := by
+    ∀ s, q s = z → Exists fun t => Reach (withJumps P q) s t ∧ q t = z' := by
   induction h with
   | nil z => exact fun s hs => ⟨s, Reach.refl (withJumps P q) s, hs⟩
   | @cons z m z' a l hStep _ ih =>
     intro s hs
-    obtain ⟨s₁, t₁, hq1, hst, hq2⟩ := hStep
-    obtain ⟨t, hr, ht⟩ := ih t₁ hq2
-    have j : (withJumps P q).step s none s₁ := hs.trans hq1.symm
-    have k : (withJumps P q).step s₁ (some a) t₁ := hst
-    exact ⟨t, Reach.trans (Reach.ofStep j) (Reach.trans (Reach.ofStep k) hr), ht⟩
+    cases hStep with
+    | intro s₁ rest1 => cases rest1 with
+      | intro t₁ h1 =>
+        cases ih t₁ h1.2.2 with
+        | intro t ht =>
+          have j : (withJumps P q).step s none s₁ := hs.trans h1.1.symm
+          have k : (withJumps P q).step s₁ (some a) t₁ := h1.2.1
+          exact ⟨t, Reach.trans (Reach.ofStep j) (Reach.trans (Reach.ofStep k) ht.1), ht.2⟩
 
 /-- For a guard `g` on readings, with no premise on `P` or `q`: `s` is in the joint kernel of
 `g ∘ q` if and only if `q s` is in the invariance kernel of `g` for the observed process. -/
@@ -254,7 +258,7 @@ theorem reachLiftIffReadableKernelsClosed (P : Process S A) (q : S → O) :
   ⟨fun hRL g => kernelClosedOfReachLift hRL
       (fun _ hs _ hEq => Eq.subst (motive := g) hEq hs),
    fun hAll s t hEq t' hReach =>
-     hAll (fun z => ∃ s', Reach P s s' ∧ q s' = z) s
+     hAll (fun z => Exists fun s' => Reach P s s' ∧ q s' = z) s
        (fun u hu => ⟨u, hu, rfl⟩) t hEq t' hReach⟩
 
 /-- `RecallLift P q` holds if and only if, for every guard `G`, `KnowsAlways P q G` lies in
@@ -270,21 +274,22 @@ theorem knowsAlwaysIsJointIff (P : Process S A) (q : S → O) :
           | ⟨t, hst, hR⟩ => fun u hu => hs t hst u (Reach.trans hR hu)⟩
        (knowsAlwaysCert P q G).2,
    fun hAll s s' t' hR hEq =>
-     have hJ : JointKernel P q (fun u => ∃ t, q s = q t ∧ Reach P t u) s :=
+     have hJ : JointKernel P q (fun u => Exists fun t => q s = q t ∧ Reach P t u) s :=
        hAll _ s (fun t ht _ hu => ⟨t, ht, hu⟩)
-     have c := jointKernelCert P q (fun u => ∃ t, q s = q t ∧ Reach P t u)
+     have c := jointKernelCert P q (fun u => Exists fun t => q s = q t ∧ Reach P t u)
      c.1.within t' (c.2 s' (c.1.closed.reach hR hJ) t' hEq)⟩
 
 theorem fiberLiftTrace {P : Process S A} {q : S → O} (hL : FiberLift P q)
     {t t' : S} {l : List A} (h : Trace P t l t') :
-    ∀ s, q s = q t → ∃ s', Trace P s l s' ∧ q s' = q t' := by
+    ∀ s, q s = q t → Exists fun s' => Trace P s l s' ∧ q s' = q t' := by
   induction h with
   | nil t => exact fun s e => ⟨s, .nil s, e⟩
   | @cons t m t' a l hStep _ ih =>
     intro s e
-    obtain ⟨m', hm, hqm⟩ := hL s t e a m hStep
-    obtain ⟨s', htr, hq⟩ := ih m' hqm
-    exact ⟨s', .cons hm htr, hq⟩
+    cases hL s t e a m hStep with
+    | intro m' hm =>
+      cases ih m' hm.2 with
+      | intro s' hs' => exact ⟨s', .cons hm.1 hs'.1, hs'.2⟩
 
 /-- `FiberLift P q` implies `ReachLift P q`. -/
 theorem reachLiftOfFiberLift {P : Process S A} {q : S → O} (hL : FiberLift P q) :
@@ -356,9 +361,9 @@ theorem readableLiveKernelsIff (P : Process S A) (q : S → O) :
     (∀ g : O → Prop, Closed (fun s t => q s = q t)
       (ViabilityKernel P (fun a => g (q a) ∧ CanStep P a))) ↔
     (∀ s t, q s = q t → ViabilityKernel P (CanStep P) s →
-      ∀ v, Reach P t v → CanStep P v ∧ ∃ u, Reach P s u ∧ q u = q v) :=
+      ∀ v, Reach P t v → CanStep P v ∧ Exists fun u => Reach P s u ∧ q u = q v) :=
   ⟨fun h s t e live v tr =>
-     have kv := h (fun z => ∃ u, Reach P s u ∧ q u = z) s
+     have kv := h (fun z => Exists fun u => Reach P s u ∧ q u = z) s
        (fun a path => ⟨⟨a, path, rfl⟩, live a path⟩) t e v tr
      ⟨kv.2, kv.1⟩,
    fun h g s ks t e v tr =>
@@ -437,23 +442,17 @@ theorem fourSeparates :
     exact hm2 Four.bad (Reach.ofStep st2)
   refine ⟨?_, hNot, fun h => hNot ((fourLevels fourProc fourObs fourGuard Four.x).1 h)⟩
   intro t e
-  cases t
-  · refine ViabilityCert.kernel (K := fourSafe) ⟨?_, ?_⟩ trivial
-    · intro c hc
-      cases c
-      · exact trivial
-      · exact trivial
-      · exact False.elim hc
-      · exact False.elim hc
-    · intro c _ d h hk
-      have h' : FourStep c d := h
-      cases h'
-      · exact trivial
-      · exact trivial
-      · exact False.elim hk
-  · exact Mark.noConfusion e
-  · exact Mark.noConfusion e
-  · exact Mark.noConfusion e
+  cases t with
+  | x =>
+    exact ViabilityCert.kernel (K := fourSafe)
+      ⟨fun c hc => match c with
+        | .x => trivial | .m1 => trivial | .m2 => False.elim hc | .bad => False.elim hc,
+       fun c _ d h hk => match (h : FourStep c d) with
+        | .xm => trivial | .mm => trivial | .mb => False.elim hk⟩
+      trivial
+  | m1 => exact Mark.noConfusion e
+  | m2 => exact Mark.noConfusion e
+  | bad => exact Mark.noConfusion e
 
 /-- Six states. -/
 inductive Six where
@@ -506,25 +505,15 @@ def sixFirst : Six → Prop
   | .v => False
   | .bad => False
 
-theorem sixSafeKernel : ∀ a, sixSafe a → ViabilityKernel sixProc sixGuard a := by
-  intro a ha
-  refine ViabilityCert.kernel (K := sixSafe) ⟨?_, ?_⟩ ha
-  · intro c hc
-    cases c
-    · exact trivial
-    · exact trivial
-    · exact trivial
-    · exact trivial
-    · exact False.elim hc
-    · exact False.elim hc
-  · intro c _ d h hk
-    have h' : SixStep c d := h
-    cases h'
-    · exact trivial
-    · exact trivial
-    · exact trivial
-    · exact trivial
-    · exact False.elim hk
+theorem sixSafeKernel : ∀ a, sixSafe a → ViabilityKernel sixProc sixGuard a :=
+  fun _ ha => ViabilityCert.kernel (K := sixSafe)
+    ⟨fun c hc => match c with
+      | .s => trivial | .s' => trivial | .u => trivial | .u' => trivial
+      | .v => False.elim hc | .bad => False.elim hc,
+     fun c _ d h hk => match (h : SixStep c d) with
+      | .ss' => trivial | .s's' => trivial | .uu' => trivial | .u'u' => trivial
+      | .vbad => False.elim hk⟩
+    ha
 
 /-- In the six-state model all three inclusions of `fourLevels` are strict: `u'` is in the
 invariance kernel and not in `KnowsAlways`; `u` is in `KnowsAlways` and not in its invariance
@@ -534,62 +523,44 @@ theorem sixSeparates :
     (KnowsAlways sixProc sixObs sixGuard Six.u ∧
       ¬ ViabilityKernel sixProc (KnowsAlways sixProc sixObs sixGuard) Six.u) ∧
     (ViabilityKernel sixProc (KnowsAlways sixProc sixObs sixGuard) Six.s ∧
-      ¬ JointKernel sixProc sixObs sixGuard Six.s) := by
-  have hNotU' : ¬ KnowsAlways sixProc sixObs sixGuard Six.u' := by
-    intro h
-    have st : sixProc.step Six.v () Six.bad := SixStep.vbad
-    exact h Six.v rfl Six.bad (Reach.ofStep st)
-  have hKs : KnowsAlways sixProc sixObs sixGuard Six.s := by
-    intro t e
-    cases t
-    · exact sixSafeKernel Six.s trivial
-    · exact Mark.noConfusion e
-    · exact Mark.noConfusion e
-    · exact Mark.noConfusion e
-    · exact Mark.noConfusion e
-    · exact Mark.noConfusion e
-  have hMid : ∀ t, sixObs Six.s' = sixObs t → ViabilityKernel sixProc sixGuard t := by
-    intro t e
-    cases t
-    · exact Mark.noConfusion e
-    · exact sixSafeKernel Six.s' trivial
-    · exact sixSafeKernel Six.u trivial
-    · exact Mark.noConfusion e
-    · exact Mark.noConfusion e
-    · exact Mark.noConfusion e
-  have hKs' : KnowsAlways sixProc sixObs sixGuard Six.s' := hMid
-  have hKu : KnowsAlways sixProc sixObs sixGuard Six.u := hMid
-  refine ⟨⟨sixSafeKernel Six.u' trivial, hNotU'⟩, ⟨hKu, ?_⟩, ?_, ?_⟩
-  · intro h
-    have st : sixProc.step Six.u () Six.u' := SixStep.uu'
-    exact hNotU' (h Six.u' (Reach.ofStep st))
-  · intro t hr
-    have hInv : Invariant sixProc sixFirst := by
-      intro c _ d h hk
-      have h' : SixStep c d := h
-      cases h'
-      · exact trivial
-      · exact trivial
-      · exact False.elim hk
-      · exact False.elim hk
-      · exact False.elim hk
-    have hA : sixFirst t := hInv.reach hr trivial
-    cases t
-    · exact hKs
-    · exact hKs'
-    · exact False.elim hA
-    · exact False.elim hA
-    · exact False.elim hA
-    · exact False.elim hA
-  · intro h
-    have j1 : (withJumps sixProc sixObs).step Six.s (some ()) Six.s' := SixStep.ss'
-    have j2 : (withJumps sixProc sixObs).step Six.s' none Six.u := rfl
-    have j3 : (withJumps sixProc sixObs).step Six.u (some ()) Six.u' := SixStep.uu'
-    have j4 : (withJumps sixProc sixObs).step Six.u' none Six.v := rfl
-    have j5 : (withJumps sixProc sixObs).step Six.v (some ()) Six.bad := SixStep.vbad
-    exact h Six.bad
-      (Reach.trans (Reach.ofStep j1) (Reach.trans (Reach.ofStep j2)
-        (Reach.trans (Reach.ofStep j3) (Reach.trans (Reach.ofStep j4) (Reach.ofStep j5)))))
+      ¬ JointKernel sixProc sixObs sixGuard Six.s) :=
+  have hNotU' : ¬ KnowsAlways sixProc sixObs sixGuard Six.u' := fun h =>
+    h Six.v rfl Six.bad (Reach.ofStep (show sixProc.step Six.v () Six.bad from SixStep.vbad))
+  have hKs : KnowsAlways sixProc sixObs sixGuard Six.s := fun t e => match t with
+    | .s => sixSafeKernel Six.s trivial
+    | .s' => Mark.noConfusion e
+    | .u => Mark.noConfusion e
+    | .u' => Mark.noConfusion e
+    | .v => Mark.noConfusion e
+    | .bad => Mark.noConfusion e
+  have hMid : ∀ t, sixObs Six.s' = sixObs t → ViabilityKernel sixProc sixGuard t := fun t e =>
+    match t with
+    | .s => Mark.noConfusion e
+    | .s' => sixSafeKernel Six.s' trivial
+    | .u => sixSafeKernel Six.u trivial
+    | .u' => Mark.noConfusion e
+    | .v => Mark.noConfusion e
+    | .bad => Mark.noConfusion e
+  ⟨⟨sixSafeKernel Six.u' trivial, hNotU'⟩,
+   ⟨hMid, fun h => hNotU' (h Six.u' (Reach.ofStep (show sixProc.step Six.u () Six.u' from SixStep.uu')))⟩,
+   fun t hr =>
+     have hInv : Invariant sixProc sixFirst := fun c _ d h hk =>
+       match (h : SixStep c d) with
+       | .ss' => trivial | .s's' => trivial
+       | .uu' => False.elim hk | .u'u' => False.elim hk | .vbad => False.elim hk
+     have hA : sixFirst t := hInv.reach hr trivial
+     match t with
+     | .s => hKs | .s' => hMid
+     | .u => False.elim hA | .u' => False.elim hA | .v => False.elim hA | .bad => False.elim hA,
+   fun h =>
+     have j1 : (withJumps sixProc sixObs).step Six.s (some ()) Six.s' := SixStep.ss'
+     have j2 : (withJumps sixProc sixObs).step Six.s' none Six.u := rfl
+     have j3 : (withJumps sixProc sixObs).step Six.u (some ()) Six.u' := SixStep.uu'
+     have j4 : (withJumps sixProc sixObs).step Six.u' none Six.v := rfl
+     have j5 : (withJumps sixProc sixObs).step Six.v (some ()) Six.bad := SixStep.vbad
+     h Six.bad
+       (Reach.trans (Reach.ofStep j1) (Reach.trans (Reach.ofStep j2)
+         (Reach.trans (Reach.ofStep j3) (Reach.trans (Reach.ofStep j4) (Reach.ofStep j5)))))⟩
 
 /-! ## 8. Two transfer lemmas -/
 
@@ -610,7 +581,7 @@ theorem closureStepIffReach (P : Process S A) (s t : S) :
 and only if `q s` is in the invariance kernel of `G` for `Q`. A corollary of
 `Unfolding.localExactIffTraceExact` and the definition of `ViabilityKernel`. -/
 theorem localExactKernelIff (P : Process S A) (Q : Process O A) (q : S → O)
-    (h : ∀ s a z, Q.step (q s) a z ↔ ∃ t, P.step s a t ∧ q t = z)
+    (h : ∀ s a z, Q.step (q s) a z ↔ Exists fun t => P.step s a t ∧ q t = z)
     (G : O → Prop) (s : S) :
     ViabilityKernel P (fun a => G (q a)) s ↔ ViabilityKernel Q G (q s) :=
   ⟨fun safe z hr => hr.elim fun as path =>
