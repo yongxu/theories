@@ -354,9 +354,6 @@ impl<'v> Lowerer<'v> {
         expected: Option<&UTm>,
         pos: usize,
     ) -> R<UTm> {
-        if binders.is_empty() {
-            return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解至少需要一个绑定名"));
-        }
         let s_u = self.lower_term_bidir(mctx, univs, self_ind, sc, scrutinee, None, pos)?;
         let s_tm = mctx
             .zonk_tm_at(&s_u, sc.ctx.len())
@@ -366,58 +363,121 @@ impl<'v> Lowerer<'v> {
             .sem
             .infer(&mut zctx, &s_tm, 0)
             .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解对象推断类型失败: {e}")))?;
-        let info = inspect_single_ctor(&mut self.sem, &zctx, &sty)
-            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e.msg))?;
+        let info = inspect_single_ctor(&mut self.sem, &zctx, &sty).map_err(|e| {
+            GeneralError::new(
+                "E-GEN-UNPACK",
+                pos,
+                format!("「拆 … 得 (…)」仅适用于单构造子归纳类型（多构造子或非归纳类型请改用显式「析 … 归」）：{}", e.msg),
+            )
+        })?;
         if info.is_recursive || !info.indices.is_empty() {
+            let reason = if info.is_recursive { "递归" } else { "带索引" };
             return Err(GeneralError::new(
                 "E-GEN-UNPACK",
                 pos,
-                "「拆 … 得 (…)」仅适用于非递归、无索引的单构造子归纳类型；请改用显式「析 … 归」",
+                format!("「拆 … 得 (…)」不支持{reason}归纳类型，请改用显式「析 … 归」"),
             ));
         }
-        let plan = plan_construct_arity(&info, binders.len())
-            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e.msg))?;
+        let plan = plan_construct_arity(&info, binders.len()).map_err(|e| {
+            GeneralError::new(
+                "E-GEN-UNPACK",
+                pos,
+                format!(
+                    "「拆 … 得 (…)」字段数不匹配：该构造子有 {} 个字段，实际给出了 {} 个绑定名（{}）",
+                    info.fields,
+                    binders.len(),
+                    e.msg
+                ),
+            )
+        })?;
+
+        // Check whether a concrete expected type depends on the scrutinee (needs dependent motive).
+        let concrete_exp = expected.and_then(|eu| {
+            let z = mctx.zonk_utm_at(eu, sc.ctx.len()).ok()?;
+            if z.has_any_meta() { None } else { z.to_tm().ok() }
+        });
+        let exp_depends_on_scrut = concrete_exp.as_ref().is_some_and(|etm| {
+            abstract_all_tm(etm, &s_tm, 0, 0, self.sem.steps())
+                .map(|(_, cnt)| cnt > 0)
+                .unwrap_or(false)
+        });
 
         match plan {
             ConstructPlan::Flat => {
                 let k = info.fields;
                 let doms = info.field_tys.clone();
+                let mut pushed_names = Vec::with_capacity(k);
                 for (bname, d) in binders.iter().zip(&doms) {
-                    sc.push(bname, d.clone());
+                    pushed_names.push(sc.push(bname, d.clone()));
                 }
                 let inner_exp = expected.and_then(|e| e.shift(k as u32, 0, 0).ok());
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, inner_exp.as_ref(), pos);
-                let bt_and_ty = res.and_then(|bu| {
-                    let btm = mctx
-                        .zonk_tm_at(&bu, sc.ctx.len())
-                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-                    let bty = match expected {
-                        Some(eu) => mctx
-                            .zonk_tm_at(eu, sc.ctx.len() - k)
-                            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?,
-                        None => {
-                            let inferred = self
-                                .sem
-                                .infer(&mut sc.ctx, &btm, 0)
-                                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解体推断类型失败: {e}")))?;
-                            let iw = self.sem.whnf(&sc.ctx, &inferred).unwrap_or(inferred);
-                            for vi in 0..k {
-                                if has_var(&iw, vi as u32, 0, self.sem.steps()).unwrap_or(true) {
-                                    return Err(GeneralError::new(
-                                        "E-GEN-UNPACK",
-                                        pos,
-                                        "拆解结果的结论类型依赖于被拆出的内部变量，请改用显式「析 … 归」",
-                                    ));
+                let bt_and_ty = res
+                    .and_then(|bu| {
+                        let btm = mctx
+                            .zonk_tm_at(&bu, sc.ctx.len())
+                            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                        let bty = match &concrete_exp {
+                            Some(etm) => {
+                                if exp_depends_on_scrut {
+                                    let mut inner_zctx = zonked_ctx(mctx, sc);
+                                    if let Ok(inf) = self.sem.infer(&mut inner_zctx, &btm, 0) {
+                                        if let Ok(shifted_exp) = shift(etm, k as u32, 0, 0, self.sem.steps()) {
+                                            if def_eq_ground(&mut self.sem, &inner_zctx, &inf, &shifted_exp) == Ok(false) {
+                                                return Err(GeneralError::new(
+                                                    "E-GEN-UNPACK",
+                                                    pos,
+                                                    "拆解目标类型依赖于被拆解项（需依赖动机），请改用显式「析 … 归」",
+                                                ));
+                                            }
+                                        }
+                                    }
                                 }
+                                etm.clone()
                             }
-                            unshift(&iw, k as u32, 0, 0, self.sem.steps())
-                                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?
+                            None => {
+                                let mut inner_zctx = zonked_ctx(mctx, sc);
+                                let inferred = self
+                                    .sem
+                                    .infer(&mut inner_zctx, &btm, 0)
+                                    .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解体推断类型失败: {e}")))?;
+                                let iw = self.sem.whnf(&inner_zctx, &inferred).unwrap_or(inferred);
+                                for vi in 0..k {
+                                    if has_var(&iw, vi as u32, 0, self.sem.steps()).unwrap_or(true) {
+                                        let dep_var = said(&pushed_names[k - 1 - vi]);
+                                        return Err(GeneralError::new(
+                                            "E-GEN-UNPACK",
+                                            pos,
+                                            format!("拆解结果的结论类型依赖于被拆出的内部变量「{dep_var}」，请改用显式「析 … 归」给出依赖动机"),
+                                        ));
+                                    }
+                                }
+                                unshift(&iw, k as u32, 0, 0, self.sem.steps())
+                                    .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?
+                            }
+                        };
+                        Ok((btm, bty))
+                    })
+                    .map_err(|e| {
+                        if exp_depends_on_scrut && e.code != "E-GEN-UNPACK" {
+                            GeneralError::new(
+                                "E-GEN-UNPACK",
+                                pos,
+                                format!("拆解目标类型依赖于被拆解项（需依赖动机），请改用显式「析 … 归」（{}）", e.msg),
+                            )
+                        } else {
+                            e
                         }
-                    };
-                    Ok((btm, bty))
-                });
+                    });
                 sc.pop(k);
                 let (body_tm, outer_ty) = bt_and_ty?;
+                if concrete_exp.is_none() {
+                    if let Some(eu) = expected {
+                        let outer_u = UTm::from_tm(&outer_ty);
+                        let zctx_now = zonked_ctx(mctx, sc);
+                        let _ = mctx.unify_tm(&mut self.sem, &zctx_now, &outer_u, eu);
+                    }
+                }
                 let m_tm = mk(Tm::Lam(
                     sty.clone(),
                     shift(&outer_ty, 1, 0, 0, self.sem.steps())
@@ -438,7 +498,7 @@ impl<'v> Lowerer<'v> {
             ConstructPlan::RightNested => {
                 let dom0 = info.field_tys[0].clone();
                 let dom1 = info.field_tys[1].clone();
-                sc.push(&binders[0], dom0.clone());
+                let b0_name = sc.push(&binders[0], dom0.clone());
                 let tmp_name = own_var(&sc.names);
                 sc.enter(&tmp_name, dom1.clone(), None);
                 let next_scrut = GenTerm::Ident(tmp_name.clone());
@@ -454,37 +514,71 @@ impl<'v> Lowerer<'v> {
                     inner_exp.as_ref(),
                     pos,
                 );
-                let bt_and_ty = res.and_then(|bu| {
-                    let btm = mctx
-                        .zonk_tm_at(&bu, sc.ctx.len())
-                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-                    let bty = match expected {
-                        Some(eu) => mctx
-                            .zonk_tm_at(eu, sc.ctx.len() - 2)
-                            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?,
-                        None => {
-                            let inferred = self
-                                .sem
-                                .infer(&mut sc.ctx, &btm, 0)
-                                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解体推断类型失败: {e}")))?;
-                            let iw = self.sem.whnf(&sc.ctx, &inferred).unwrap_or(inferred);
-                            if has_var(&iw, 0, 0, self.sem.steps()).unwrap_or(true)
-                                || has_var(&iw, 1, 0, self.sem.steps()).unwrap_or(true)
-                            {
-                                return Err(GeneralError::new(
-                                    "E-GEN-UNPACK",
-                                    pos,
-                                    "拆解结果的结论类型依赖于被拆出的内部变量，请改用显式「析 … 归」",
-                                ));
+                let bt_and_ty = res
+                    .and_then(|bu| {
+                        let btm = mctx
+                            .zonk_tm_at(&bu, sc.ctx.len())
+                            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                        let bty = match &concrete_exp {
+                            Some(etm) => {
+                                if exp_depends_on_scrut {
+                                    let mut inner_zctx = zonked_ctx(mctx, sc);
+                                    if let Ok(inf) = self.sem.infer(&mut inner_zctx, &btm, 0) {
+                                        if let Ok(shifted_exp) = shift(etm, 2, 0, 0, self.sem.steps()) {
+                                            if def_eq_ground(&mut self.sem, &inner_zctx, &inf, &shifted_exp) == Ok(false) {
+                                                return Err(GeneralError::new(
+                                                    "E-GEN-UNPACK",
+                                                    pos,
+                                                    "拆解目标类型依赖于被拆解项（需依赖动机），请改用显式「析 … 归」",
+                                                ));
+                                            }
+                                        }
+                                    }
+                                }
+                                etm.clone()
                             }
-                            unshift(&iw, 2, 0, 0, self.sem.steps())
-                                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?
+                            None => {
+                                let mut inner_zctx = zonked_ctx(mctx, sc);
+                                let inferred = self
+                                    .sem
+                                    .infer(&mut inner_zctx, &btm, 0)
+                                    .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解体推断类型失败: {e}")))?;
+                                let iw = self.sem.whnf(&inner_zctx, &inferred).unwrap_or(inferred);
+                                if has_var(&iw, 0, 0, self.sem.steps()).unwrap_or(true)
+                                    || has_var(&iw, 1, 0, self.sem.steps()).unwrap_or(true)
+                                {
+                                    return Err(GeneralError::new(
+                                        "E-GEN-UNPACK",
+                                        pos,
+                                        format!("拆解结果的结论类型依赖于被拆出的内部变量（{}），请改用显式「析 … 归」给出依赖动机", said(&b0_name)),
+                                    ));
+                                }
+                                unshift(&iw, 2, 0, 0, self.sem.steps())
+                                    .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?
+                            }
+                        };
+                        Ok((btm, bty))
+                    })
+                    .map_err(|e| {
+                        if exp_depends_on_scrut && e.code != "E-GEN-UNPACK" {
+                            GeneralError::new(
+                                "E-GEN-UNPACK",
+                                pos,
+                                format!("拆解目标类型依赖于被拆解项（需依赖动机），请改用显式「析 … 归」（{}）", e.msg),
+                            )
+                        } else {
+                            e
                         }
-                    };
-                    Ok((btm, bty))
-                });
+                    });
                 sc.pop(2);
                 let (body_tm, outer_ty) = bt_and_ty?;
+                if concrete_exp.is_none() {
+                    if let Some(eu) = expected {
+                        let outer_u = UTm::from_tm(&outer_ty);
+                        let zctx_now = zonked_ctx(mctx, sc);
+                        let _ = mctx.unify_tm(&mut self.sem, &zctx_now, &outer_u, eu);
+                    }
+                }
                 let m_tm = mk(Tm::Lam(
                     sty.clone(),
                     shift(&outer_ty, 1, 0, 0, self.sem.steps())

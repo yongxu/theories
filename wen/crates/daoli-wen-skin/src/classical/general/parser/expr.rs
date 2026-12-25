@@ -317,9 +317,6 @@ impl<'a> Parser<'a> {
                 }
             }
             self.expect(&GenTok::RParen, "`)`")?;
-            if binders.is_empty() {
-                return self.err("E-GEN-SYNTAX", "拆/unpack 至少须绑定一个名字（如 `(a)` 或 `(a, b)`）");
-            }
             if !self.eat(&GenTok::Semi) && !self.eat(&GenTok::FatArrow) && !self.eat(&GenTok::MapsTo) {
                 self.eat(&GenTok::Comma);
             }
@@ -331,10 +328,11 @@ impl<'a> Parser<'a> {
             }));
         }
 
-        // Dependent arrow or maps-to shorthand: `(x : A) → B`, `{x : A} → B`, or `(x : A) ↦ body`
+        // Dependent arrow or maps-to shorthand: `(x : A) → B`, `{x : A} → B`, `{x} → B`, or `(x : A) ↦ body`
         if (self.at(&GenTok::LParen) && self.looks_like_binder_group(GenTok::LParen, GenTok::RParen))
             || (self.at(&GenTok::LBrace)
-                && self.looks_like_binder_group(GenTok::LBrace, GenTok::RBrace))
+                && (self.looks_like_binder_group(GenTok::LBrace, GenTok::RBrace)
+                    || self.looks_like_untyped_brace_group()))
         {
             let save = self.i;
             let given = self.shared.given.borrow().len();
@@ -458,7 +456,16 @@ impl<'a> Parser<'a> {
                 GenTok::LBracket if any => GenTok::RBracket,
                 _ => break,
             };
-            if open != GenTok::LBracket && !self.part(j, end).looks_like_binder_group(open, close.clone()) {
+            let is_group = match open {
+                GenTok::LBracket => true,
+                GenTok::LBrace => {
+                    let sub = self.part(j, end);
+                    sub.looks_like_binder_group(GenTok::LBrace, GenTok::RBrace)
+                        || sub.looks_like_untyped_brace_group()
+                }
+                _ => self.part(j, end).looks_like_binder_group(open, close.clone()),
+            };
+            if !is_group {
                 break;
             }
             j = self.find_span_end(j + 1, &[close], &[], &[]) + 1;

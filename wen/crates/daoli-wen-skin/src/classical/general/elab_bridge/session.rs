@@ -533,6 +533,14 @@ impl GeneralSession {
             }
             Stmt::Ind { reach, body_kind, name, rec_name, univs, walls, params, arity, ctors } => {
                 let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
+                let ctor_masks: Vec<(DualName, Vec<bool>)> = ctors
+                    .iter()
+                    .map(|c| {
+                        let mut m = imp_mask.clone();
+                        m.extend(c.fields.iter().map(|f| f.implicit));
+                        (c.name.clone(), m)
+                    })
+                    .collect();
                 let decl = self.lower_ind(
                     &draft.decls,
                     reach,
@@ -548,11 +556,14 @@ impl GeneralSession {
                 )?;
                 self.record_decl_words(&decl);
                 self.record_implicits(&decl.name, &imp_mask);
+                for (cname, cmask) in &ctor_masks {
+                    self.record_implicits(cname, cmask);
+                }
                 draft.decls.push(decl);
                 Ok(())
             }
             Stmt::Def { reach, body_kind, name, univs, walls, params, ty, value } => {
-                let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
+                let imp_mask = Self::decl_implicit_mask(&params, &ty);
                 let decl = self.lower_def(
                     &draft.decls,
                     reach,
@@ -575,7 +586,7 @@ impl GeneralSession {
                 Ok(())
             }
             Stmt::Theorem { reach, body_kind, name, univs, walls, params, ty, proof } => {
-                let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
+                let imp_mask = Self::decl_implicit_mask(&params, &ty);
                 let decl = self.lower_def(
                     &draft.decls,
                     reach,
@@ -642,6 +653,14 @@ impl GeneralSession {
             self.known_words.insert(c.name.zh.clone());
             self.known_words.insert(c.name.en.clone());
         }
+    }
+
+    pub(super) fn decl_implicit_mask(params: &[GenBinder], ty: &GenTerm) -> Vec<bool> {
+        let mut mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
+        if let Some(ty_mask) = LowerScope::leading_implicit_mask(ty) {
+            mask.extend(ty_mask);
+        }
+        mask
     }
 
     pub(super) fn record_implicits(&mut self, name: &DualName, mask: &[bool]) {
@@ -768,7 +787,10 @@ impl GeneralSession {
         let mut l = self.build_lowerer(prior_decls)?;
         let mut sc = LowerScope::default();
         let use_bidir = answers.is_some()
-            || params.iter().any(|b| l.term_uses_bidir(&sc, &b.ty))
+            || params.iter().any(|b| {
+                b.implicit || b.ty.is_omitted() || LowerScope::has_implicit_binder(&b.ty) || l.term_uses_bidir(&sc, &b.ty)
+            })
+            || LowerScope::has_implicit_binder(&ty)
             || l.term_uses_bidir(&sc, &ty)
             || value.as_ref().is_some_and(|v| l.term_uses_bidir(&sc, v));
 
@@ -807,11 +829,12 @@ impl GeneralSession {
             let ty_u = if b.ty.is_omitted() {
                 let u = mctx.fresh_level_meta();
                 let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
+                mctx.set_term_meta_label(m, format!("参数「{}」的省略类型", b.name));
                 UTm::Meta(m, vec![])
             } else {
                 l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &b.ty, None, pos)?
             };
-            sc.push_u(&b.name, ty_u.clone());
+            sc.push_u_with_implicits(&b.name, ty_u.clone(), LowerScope::leading_implicit_mask(&b.ty));
             param_us.push(ty_u);
         }
         let body_ctx_len = sc.ctx.len();

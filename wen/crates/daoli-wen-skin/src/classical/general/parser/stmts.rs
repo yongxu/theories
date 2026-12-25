@@ -269,7 +269,7 @@ impl<'a> Parser<'a> {
     }
 
     /// Parse zero or more parameter groups: `(x : T)`, `(a b : T)`, `(a, b : T)`,
-    /// implicit `{x : T}`, `{a b : T}`, `{a, b : T}`, or `[x : T]`.
+    /// implicit `{x : T}`, `{a b : T}`, `{a, b : T}`, untyped `{x}`, or `[x : T]`.
     pub(super) fn parse_param_list(&mut self) -> R<Vec<GenBinder>> {
         let mut out = Vec::new();
         loop {
@@ -281,6 +281,9 @@ impl<'a> Parser<'a> {
             {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RBrace, true)?);
+            } else if self.at(&GenTok::LBrace) && self.looks_like_untyped_brace_group() {
+                self.i += 1;
+                out.extend(self.parse_untyped_brace_group()?);
             } else if self.at(&GenTok::LBracket) {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RBracket, false)?);
@@ -289,6 +292,67 @@ impl<'a> Parser<'a> {
             }
         }
         Ok(out)
+    }
+
+    /// True if tokens from `self.i` form `{ ident+ }` (untyped implicit binder group).
+    pub(super) fn looks_like_untyped_brace_group(&self) -> bool {
+        if !self.at(&GenTok::LBrace) {
+            return false;
+        }
+        let mut j = self.i + 1;
+        let mut count = 0usize;
+        while let Some(tk) = self.toks.get(j) {
+            match &tk.tok {
+                GenTok::Ident(s) if !is_reserved(s) => {
+                    count += 1;
+                    j += 1;
+                }
+                GenTok::Slot(_) if self.allow_slots => {
+                    count += 1;
+                    j += 1;
+                }
+                GenTok::Pause | GenTok::Comma if count > 0 => {
+                    j += 1;
+                }
+                GenTok::RBrace if count > 0 => return true,
+                _ => return false,
+            }
+        }
+        false
+    }
+
+    pub(super) fn parse_untyped_brace_group(&mut self) -> R<Vec<GenBinder>> {
+        let mut names = Vec::new();
+        let mut seen = BTreeSet::new();
+        while matches!(self.peek(), Some(GenTok::Ident(_)))
+            || (self.allow_slots && matches!(self.peek(), Some(GenTok::Slot(_))))
+        {
+            let (name, origin) = self.bind_ident_or_slot("隐式参数名")?;
+            if origin == BinderOrigin::Own && name != "_" && !seen.insert(name.clone()) {
+                return self.err("E-GEN-SYNTAX", format!("隐式绑定组内参数名「{}」重复", name));
+            }
+            names.push((name, origin));
+            if self.eat(&GenTok::Comma) || self.eat(&GenTok::Pause) {
+                if !matches!(self.peek(), Some(GenTok::Ident(_)))
+                    && !(self.allow_slots && matches!(self.peek(), Some(GenTok::Slot(_))))
+                {
+                    return self.err("E-GEN-SYNTAX", "隐式绑定组逗号/顿号后缺少参数名");
+                }
+            }
+        }
+        if names.is_empty() {
+            return self.err("E-GEN-SYNTAX", "隐式绑定组中缺少参数名");
+        }
+        self.expect(&GenTok::RBrace, "`}`")?;
+        for (name, origin) in &names {
+            if *origin == BinderOrigin::Own {
+                self.give(name);
+            }
+        }
+        Ok(names
+            .into_iter()
+            .map(|(name, origin)| GenBinder { name, ty: GenTerm::Omitted, implicit: true, origin })
+            .collect())
     }
 
     /// True if tokens from `self.i` form a non-empty run of bare binder identifiers
@@ -327,6 +391,9 @@ impl<'a> Parser<'a> {
             {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RBrace, true)?);
+            } else if self.at(&GenTok::LBrace) && self.looks_like_untyped_brace_group() {
+                self.i += 1;
+                out.extend(self.parse_untyped_brace_group()?);
             } else if self.at(&GenTok::LBracket) {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RBracket, false)?);
@@ -364,6 +431,9 @@ impl<'a> Parser<'a> {
             {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RBrace, true)?);
+            } else if self.at(&GenTok::LBrace) && self.looks_like_untyped_brace_group() {
+                self.i += 1;
+                out.extend(self.parse_untyped_brace_group()?);
             } else if self.at(&GenTok::LBracket) {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RBracket, false)?);
@@ -492,6 +562,12 @@ impl<'a> Parser<'a> {
         self.active_univs = univs.clone();
         let walls = self.parse_optional_walls()?;
         let params = self.parse_param_list()?;
+        if let Some(b) = params.iter().find(|b| b.ty.is_omitted()) {
+            return self.err(
+                "E-GEN-SYNTAX",
+                format!("「立型」的参数「{}」须写出类型（暂不支持无型 `{{{}}}`），请写 `{{{} : 型}}`", b.name, b.name, b.name),
+            );
+        }
         self.expect(&GenTok::Colon, "`:`")?;
         let arity = self.parse_expr_until_ident_or(&["构", "ctor"], &[GenTok::Stop, GenTok::Pipe])?;
         let mut ctors = Vec::new();
@@ -502,6 +578,12 @@ impl<'a> Parser<'a> {
             let cname = self.parse_dual_name()?;
             let given = self.shared.given.borrow().len();
             let fields = self.parse_param_list()?;
+            if let Some(f) = fields.iter().find(|f| f.ty.is_omitted()) {
+                return self.err(
+                    "E-GEN-SYNTAX",
+                    format!("「构 {}」的字段「{}」须写出类型（暂不支持无型 `{{{}}}`），请写 `{{{} : 型}}`", cname.zh, f.name, f.name, f.name),
+                );
+            }
             self.expect(&GenTok::Colon, "`:`")?;
             let ret = self.parse_expr_until_ident_or(&["构", "ctor"], &[GenTok::Stop, GenTok::Pipe])?;
             self.shared.given.borrow_mut().truncate(given);

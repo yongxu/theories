@@ -769,6 +769,8 @@ struct TermMetaEntry {
     solution: Option<UTm>,
     /// Where the variables stand that the solution may not use.
     unseen: BTreeSet<usize>,
+    /// Optional human-readable diagnostic label (e.g. implicit parameter name & callee).
+    label: Option<String>,
 }
 
 /// Elaborator-side metavariable context.
@@ -796,8 +798,21 @@ impl MetaCtx {
     /// `ctx_len` with expected type `expected_ty`.
     pub fn fresh_term_meta(&mut self, ctx_len: usize, expected_ty: UTm) -> TermMeta {
         let id = self.term_metas.len() as u32;
-        self.term_metas.push(TermMetaEntry { ctx_len, expected_ty, solution: None, unseen: BTreeSet::new() });
+        self.term_metas.push(TermMetaEntry {
+            ctx_len,
+            expected_ty,
+            solution: None,
+            unseen: BTreeSet::new(),
+            label: None,
+        });
         TermMeta(id)
+    }
+
+    /// Attach a human-readable diagnostic label (such as an implicit parameter site) to `m`.
+    pub fn set_term_meta_label(&mut self, m: TermMeta, label: String) {
+        if let Some(entry) = self.term_metas.get_mut(m.0 as usize) {
+            entry.label = Some(label);
+        }
     }
 
     /// Whoever wrote `m` cannot see the variables that stand at `unseen`.
@@ -976,7 +991,29 @@ impl MetaCtx {
     /// remains unsolved.
     pub fn zonk_tm_at(&self, t: &UTm, cur_ctx_len: usize) -> Result<T, UnifyError> {
         let z = self.zonk_utm_at(t, cur_ctx_len)?;
-        z.to_tm()
+        z.to_tm().map_err(|e| {
+            if e.code != "E-GEN-UNSOLVED-META" {
+                return e;
+            }
+            let mut tmetas = BTreeSet::new();
+            let mut lmetas = BTreeSet::new();
+            z.collect_metas(&mut tmetas, &mut lmetas);
+            let mut notes = Vec::new();
+            for m in &tmetas {
+                if let Some(Some(lbl)) = self.term_metas.get(m.0 as usize).map(|ent| &ent.label) {
+                    notes.push(format!("?{} ({lbl})", m.0));
+                }
+            }
+            if notes.is_empty() {
+                e
+            } else {
+                UnifyError::unsolved(format!(
+                    "规则 A1 无法唯一确定隐式参数或空洞：{}；请补充类型注解或使用 `(@ 词)` 显式传参 ({})",
+                    notes.join("、"),
+                    e.msg
+                ))
+            }
+        })
     }
 
     /// Convenience wrapper for zonking a [`UTm`] in the empty (closed) context.

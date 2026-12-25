@@ -10,6 +10,8 @@ pub(super) struct LowerScope {
     pub(super) names: Vec<String>,
     pub(super) ctx: Vec<Entry>,
     pub(super) utys: Vec<UTm>,
+    /// Optional implicit parameter mask for local higher-order variables (`f : ∀ {A}, ...`).
+    pub(super) local_implicits: Vec<Option<Vec<bool>>>,
     /// Where the variables stand that belong to a form, while what was said in one
     /// of its blanks is read.
     pub(super) unseen: BTreeSet<usize>,
@@ -21,6 +23,7 @@ impl LowerScope {
         self.names.push(String::from(var));
         self.utys.push(UTm::from_tm(&ty));
         self.ctx.push(Entry { ty, val });
+        self.local_implicits.push(None);
     }
 
     /// Bind what the reader calls `name`; returns how it is written.
@@ -36,10 +39,15 @@ impl LowerScope {
     }
 
     pub(super) fn push_u(&mut self, name: &str, ty_u: UTm) {
+        self.push_u_with_implicits(name, ty_u, None);
+    }
+
+    pub(super) fn push_u_with_implicits(&mut self, name: &str, ty_u: UTm, mask: Option<Vec<bool>>) {
         let fallback_ty = ty_u.to_tm().unwrap_or_else(|_| mk(Tm::Sort(Level::Zero)));
         self.names.push(self.var(name));
         self.utys.push(ty_u);
         self.ctx.push(Entry { ty: fallback_ty, val: None });
+        self.local_implicits.push(mask);
     }
 
     pub(super) fn push_let(&mut self, name: &str, ty: T, val: T) -> String {
@@ -49,11 +57,22 @@ impl LowerScope {
     }
 
     pub(super) fn push_let_u(&mut self, name: &str, ty_u: UTm, val_u: UTm) {
+        self.push_let_u_with_implicits(name, ty_u, val_u, None);
+    }
+
+    pub(super) fn push_let_u_with_implicits(
+        &mut self,
+        name: &str,
+        ty_u: UTm,
+        val_u: UTm,
+        mask: Option<Vec<bool>>,
+    ) {
         let fallback_ty = ty_u.to_tm().unwrap_or_else(|_| mk(Tm::Sort(Level::Zero)));
         let fallback_val = val_u.to_tm().ok();
         self.names.push(self.var(name));
         self.utys.push(ty_u);
         self.ctx.push(Entry { ty: fallback_ty, val: fallback_val });
+        self.local_implicits.push(mask);
     }
 
     pub(super) fn pop(&mut self, n: usize) {
@@ -61,6 +80,57 @@ impl LowerScope {
         self.names.truncate(k);
         self.utys.truncate(k);
         self.ctx.truncate(k);
+        self.local_implicits.truncate(k);
+    }
+
+    /// Retrieve the implicit parameter mask of local variable de Bruijn index `i`, if any.
+    pub(super) fn local_implicit_mask(&self, i: u32) -> Option<Vec<bool>> {
+        let idx = self.local_implicits.len().checked_sub(i as usize + 1)?;
+        self.local_implicits[idx].clone()
+    }
+
+    /// Extract leading implicit mask from a `GenTerm` Pi/Arrow type (e.g. `∀ {A : Type 0}, A → A`).
+    pub(super) fn leading_implicit_mask(t: &GenTerm) -> Option<Vec<bool>> {
+        let mut mask = Vec::new();
+        let mut cur = t;
+        loop {
+            match cur {
+                GenTerm::Bracketed(inner)
+                | GenTerm::Phrase { body: inner, .. }
+                | GenTerm::Blank { said: inner, .. }
+                | GenTerm::InBlank { said: inner, .. } => cur = inner,
+                GenTerm::Forall { binders, body } => {
+                    for b in binders {
+                        mask.push(b.implicit);
+                    }
+                    cur = body;
+                }
+                GenTerm::Arrow { doms, cod } => {
+                    for _ in doms {
+                        mask.push(false);
+                    }
+                    cur = cod;
+                }
+                _ => break,
+            }
+        }
+        if let Some(last_true) = mask.iter().rposition(|&b| b) {
+            mask.truncate(last_true + 1);
+            Some(mask)
+        } else {
+            None
+        }
+    }
+
+    /// True if `t` contains any implicit binder `{x : T}` or `{x}` anywhere inside it.
+    pub(super) fn has_implicit_binder(t: &GenTerm) -> bool {
+        let mut found = false;
+        notation::each_part(t, &mut |p| {
+            if let GenTerm::Forall { binders, .. } | GenTerm::Fun { binders, .. } = p {
+                found |= binders.iter().any(|b| b.implicit);
+            }
+        });
+        found
     }
 
     /// The innermost variable the reader calls `name`.

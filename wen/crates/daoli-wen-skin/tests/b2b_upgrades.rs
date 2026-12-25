@@ -465,3 +465,184 @@ fn cross_chapter_carry_over_preserves_8_rules_named_target_reach_in_and_rollback
     assert!(cmp.kernel_identical_but_surface_divergent);
     assert_ne!(b_plain.surface_conventions_sha256(), b_carry.surface_conventions_sha256());
 }
+
+// ===========================================================================
+// Upgrade 3: Generalized `拆 ... 得` (0/1/2/3+ fields) & Deterministic `{α}`
+// ===========================================================================
+
+#[test]
+fn generalized_unpack_0_1_2_3_fields_and_parameterized_records() {
+    let src = r#"
+篇 B2B-UNPACK 「泛化拆解」 「B2bUnpack」。
+引 通用记法。
+
+// 0-field single-constructor inductive (`真` and parameterized 0-field record)
+定义 拆真|unpack_true (u : 真) : 数 := 拆 u 得 (); 42。
+律曰 拆真验|unpack_true_ok : 拆真 真立 = 42 证 := 展。
+
+立型 标记|Tag (A : Type 0) : Type 0
+  构 标记立|Tag.mk : 标记 A。
+
+定义 拆标|unpack_tag (A : Type 0) (t : 标记 A) : 数 := 拆 t 得 (); 7。
+律曰 拆标验|unpack_tag_ok : 拆标 数 (标记立 数) = 7 证 := 展。
+
+// 1-field parameterized single-constructor inductive
+立型 盒|Box (A : Type 0) : Type 0
+  构 盒立|Box.mk (val : A) : 盒 A。
+
+定义 取盒|unbox (A : Type 0) (b : 盒 A) : A := 拆 b 得 (v); v。
+律曰 取盒验|unbox_ok (n : 数) : 取盒 数 (盒立 数 n) = n 证 := 展。
+
+// 3-field parameterized dependent record + omitted return type (`: _`)
+立型 依三|DepTriple (A : Type 0) (P : A → 理境) : Type 0
+  构 依三立|DepTriple.mk (x : A) (hx : P x) (tag : 数) : 依三 A P。
+
+定义 取依三标|dep_triple_tag (A : Type 0) (P : A → 理境) (d : 依三 A P) : _ :=
+  拆 d 得 (x, hx, t); t。
+
+律曰 取依三标验|dep_triple_tag_ok (n : 数) :
+  取依三标 数 (λ (k : 数) => k = k) (依三立 数 (λ (k : 数) => k = k) n 展 9) = 9
+  证 := 展。
+
+// Right-nested 2-field pair with omitted return type (`: _`)
+定义 嵌套省返|nested_omitted (p : (@ 积 0 0) 数 ((@ 积 0 0) 数 然否)) : _ :=
+  拆 p 得 (a, b, c); c。
+
+律曰 嵌套省返验|nested_omitted_ok : 嵌套省返 ⟨1, 2, 真然⟩ = 真然 证 := 展。
+"#;
+    let bundle = compile_document(src).expect("generalized 拆 must compile");
+    let ch = &bundle.chapters[0];
+    assert_eq!(ch.wall_bits, 0);
+    assert!(ch.dual_edition_verified);
+}
+
+#[test]
+fn generalized_unpack_negative_controls_and_prop_large_elim_gate() {
+    // 1. Multi-constructor inductive refused (`E-GEN-UNPACK`)
+    let e_multi = compile_document(
+        "篇 UN1。 定义 bad (b : 然否) : 数 := 拆 b 得 (); 0。",
+    )
+    .unwrap_err();
+    assert_eq!(e_multi.code, "E-GEN-UNPACK", "got {e_multi}");
+
+    // 2. Indexed inductive (`同`) refused (`E-GEN-UNPACK`)
+    let e_idx = compile_document(
+        "篇 UN2。 引 通用记法。 定义 bad (a b : 数) (h : a = b) : 数 := 拆 h 得 (); 0。",
+    )
+    .unwrap_err();
+    assert_eq!(e_idx.code, "E-GEN-UNPACK", "got {e_idx}");
+
+    // 3. Arity mismatch: 0 binders on 1-field, 1 binder on 0-field, 2 binders on 3-field
+    let e_a1 = compile_document(
+        "篇 UN3A。 立型 盒 : Type 0 构 盒立 (x : 数) : 盒。 定义 bad (b : 盒) : 数 := 拆 b 得 (); 0。",
+    )
+    .unwrap_err();
+    assert_eq!(e_a1.code, "E-GEN-UNPACK", "got {e_a1}");
+
+    let e_a2 = compile_document(
+        "篇 UN3B。 定义 bad (u : 真) : 数 := 拆 u 得 (x); 0。",
+    )
+    .unwrap_err();
+    assert_eq!(e_a2.code, "E-GEN-UNPACK", "got {e_a2}");
+
+    let e_a3 = compile_document(
+        "篇 UN3C。 立型 三 : Type 0 构 三立 (a b c : 数) : 三。 定义 bad (t : 三) : 数 := 拆 t 得 (a, b); a。",
+    )
+    .unwrap_err();
+    assert_eq!(e_a3.code, "E-GEN-UNPACK", "got {e_a3}");
+
+    // 4. Dependent result type referencing unpacked inner variable refused (`E-GEN-UNPACK`)
+    let e_dep_var = compile_document(
+        "篇 UN4。 引 通用记法。 定义 bad (P : 数 → 理境) (h : ∃ (x : 数), P x) : _ := 拆 h 得 (x, hx); hx。",
+    )
+    .unwrap_err();
+    assert_eq!(e_dep_var.code, "E-GEN-UNPACK", "got {e_dep_var}");
+
+    // 5. Scrutinee-dependent motive goal refused (`E-GEN-UNPACK`)
+    let e_dep_scrut = compile_document(
+        "篇 UN5。 引 通用记法。 律曰 bad (p : (@ 积 0 0) 数 数) : p = p 证 := 拆 p 得 (a, b); (λ (h : (@ 积立 0 0) 数 数 a b = (@ 积立 0 0) 数 数 a b) => h) 展。",
+    )
+    .unwrap_err();
+    assert_eq!(e_dep_scrut.code, "E-GEN-UNPACK", "got {e_dep_scrut}");
+
+    // 6. Prop large elimination gate: `拆` on `有` (`Prop`) eliminating into `Type 0` MUST be rejected!
+    let e_prop_elim = compile_document(
+        "篇 UN6。 引 通用记法。 定义 bad (h : ∃ (x : 数), x = 0) : 数 := 拆 h 得 (x, _hx); x。",
+    )
+    .unwrap_err();
+    assert!(
+        matches!(e_prop_elim.code, "E-GEN-KERNEL" | "E-GEN-UNPACK" | "E-GEN-MATCH"),
+        "Prop large elim via 拆 must be refused, got {e_prop_elim}"
+    );
+}
+
+#[test]
+fn deterministic_implicits_ctor_fields_higher_order_local_and_a1_refusals() {
+    let src = r#"
+篇 B2B-IMPLICIT 「确定性隐参」 「B2bImplicit」。
+引 通用记法。
+
+// 1) Constructor `{...}` fields concatenated with inductive `{...}` params
+立型 双箱|PairBox {A : Type 0} : Type 1
+  构 双箱立|PairBox.mk {B : Type 0} (a : A) (b : B) : 双箱 A。
+
+定义 造箱|mk_box : (@ 双箱) 数 := 双箱立 7 真然。
+律曰 造箱同|mk_box_eq : 造箱 = (@ 双箱立) 数 然否 7 真然 证 := 展。
+
+// Also test explicit inductive param `(A : Type 0)` + implicit ctor field `{B : Type 0}`
+立型 混箱|MixBox (A : Type 0) : Type 1
+  构 混箱立|MixBox.mk {B : Type 0} (a : A) (b : B) : 混箱 A。
+
+定义 造混箱|mk_mix : 混箱 数 := 混箱立 数 7 真然。
+律曰 造混箱同|mk_mix_eq : 造混箱 = (@ 混箱立) 数 然否 7 真然 证 := 展。
+
+// 2) Leading `∀ {A : Type 0}` in declaration return type + untyped `{A}` in lambda
+定义 恒返|poly_id : ∀ {A : Type 0}, A → A := λ {A} (x : A) => x。
+律曰 恒返验|poly_id_ok : 恒返 5 = 5 证 := 展。
+
+// 3) Local higher-order parameter `(f : ∀ {A : Type 0}, A → A)`:
+//    - applied directly (`f 5`, `f 真然`)
+//    - passed unapplied to another higher-order consumer expecting `∀ {A : Type 0}, A → A`
+//    - aliased via `置 g : _ 为 f; g 5`
+定义 吞多态|take_poly (h : ∀ {A : Type 0}, A → A) : 数 := h 3。
+
+定义 传与用|pass_and_use (f : ∀ {A : Type 0}, A → A) : 数 :=
+  置 g : _ 为 f;
+  (吞多态 f) + (g 4)。
+
+律曰 传与用验|pass_and_use_ok : 传与用 (@ 恒返) = 7 证 := 展。
+"#;
+    let bundle = compile_document(src).expect("deterministic implicits suite must compile");
+    let ch = &bundle.chapters[0];
+    assert_eq!(ch.wall_bits, 0);
+    assert!(ch.dual_edition_verified);
+
+    // Negative 1: Unconstrained implicit parameter fails closed with Rule A1 diagnostic naming callee
+    let e_unsolved = compile_document(
+        r#"
+篇 IMP-N1。
+定义 虚参|phantom {A : Type 0} (n : 数) : 数 := n。
+定义 bad : 数 := 虚参 0。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_unsolved.code, "E-GEN-UNSOLVED-META", "got {e_unsolved}");
+    assert!(
+        e_unsolved.msg.contains("虚参") && e_unsolved.msg.contains("隐式参数"),
+        "expected diagnostic naming callee & implicit param, got: {}",
+        e_unsolved.msg
+    );
+
+    // Negative 2: Untyped `{A}` refused in `立型` and `构`
+    let e_ind_untyped = compile_document(
+        "篇 IMP-N2。 立型 坏 {A} : Type 0 构 坏立 : 坏。",
+    )
+    .unwrap_err();
+    assert_eq!(e_ind_untyped.code, "E-GEN-SYNTAX", "got {e_ind_untyped}");
+
+    let e_ctor_untyped = compile_document(
+        "篇 IMP-N3。 立型 坏 : Type 1 构 坏立 {A} (x : A) : 坏。",
+    )
+    .unwrap_err();
+    assert_eq!(e_ctor_untyped.code, "E-GEN-SYNTAX", "got {e_ctor_untyped}");
+}

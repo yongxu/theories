@@ -44,7 +44,9 @@ impl<'v> Lowerer<'v> {
                 false
             }
             GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => {
-                binders.iter().any(|b| b.ty.is_omitted() || self.term_uses_bidir(sc, &b.ty))
+                binders
+                    .iter()
+                    .any(|b| b.implicit || b.ty.is_omitted() || self.term_uses_bidir(sc, &b.ty))
                     || self.term_uses_bidir(sc, body)
             }
             GenTerm::Arrow { doms, cod } => {
@@ -103,7 +105,7 @@ impl<'v> Lowerer<'v> {
                     || args.iter().any(|a| self.term_uses_bidir(sc, a))
             }
             GenTerm::Unpack { scrutinee, binders, body } => {
-                binders.len() == 1
+                binders.len() != 2
                     || self.term_uses_bidir(sc, scrutinee)
                     || self.term_uses_bidir(sc, body)
             }
@@ -366,6 +368,22 @@ impl<'v> Lowerer<'v> {
             }
             GenTerm::Ident(name) | GenTerm::Word(name) => {
                 if let Some((_, Some(i))) = sc.word(t) {
+                    if let Some(mask) = sc.local_implicit_mask(i) {
+                        if let Some(exp_u) = expected {
+                            // Never mis-insert `?m` if caller already expects the polymorphic `Pi` itself!
+                            if let Ok(raw_ty) = self.infer_utm(mctx, sc, &UTm::Var(i), pos) {
+                                let mut probe = mctx.clone();
+                                if probe.unify_tm(&mut self.sem, &sc.ctx, &raw_ty, exp_u).is_ok() {
+                                    *mctx = probe;
+                                    self.propagate_meta_sorts(mctx, sc);
+                                    return Ok(UTm::Var(i));
+                                }
+                            }
+                            return self.apply_local_implicit_bidir(
+                                mctx, univs, self_ind, sc, name, UTm::Var(i), &mask, &[], Some(exp_u), pos,
+                            );
+                        }
+                    }
                     return Ok(UTm::Var(i));
                 }
                 if self_ind.is_some_and(|s| s.is(name)) {
@@ -422,7 +440,7 @@ impl<'v> Lowerer<'v> {
                     } else {
                         self.lower_term_bidir(mctx, univs, self_ind, sc, &b.ty, None, pos)?
                     };
-                    sc.push_u(&b.name, dt.clone());
+                    sc.push_u_with_implicits(&b.name, dt.clone(), LowerScope::leading_implicit_mask(&b.ty));
                     u_doms.push(dt);
                 }
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, None, pos);
@@ -456,7 +474,7 @@ impl<'v> Lowerer<'v> {
                         explicit_d
                     };
                     cur_exp = exp_pi.map(|(_, cod)| cod);
-                    sc.push_u(&b.name, dt.clone());
+                    sc.push_u_with_implicits(&b.name, dt.clone(), LowerScope::leading_implicit_mask(&b.ty));
                     u_doms.push(dt);
                 }
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, cur_exp.as_ref(), pos);
@@ -464,6 +482,13 @@ impl<'v> Lowerer<'v> {
                 Ok(wrap_lam_u(&u_doms, res?))
             }
             GenTerm::App { head, args } => {
+                if let Some((name, Some(i))) = sc.word(head) {
+                    if let Some(mask) = sc.local_implicit_mask(i) {
+                        return self.apply_local_implicit_bidir(
+                            mctx, univs, self_ind, sc, name, UTm::Var(i), &mask, args, expected, pos,
+                        );
+                    }
+                }
                 if let Some((name, None)) = sc.word(head) {
                     if let Some(eq_u) =
                         self.try_lower_eq_sugar_bidir(mctx, univs, self_ind, sc, name, args, pos)?
@@ -570,7 +595,14 @@ impl<'v> Lowerer<'v> {
                         let _ = mctx.unify_tm(&mut self.sem, &sc.ctx, &vt, &ty_u);
                     }
                 }
-                sc.push_let_u(name, ty_u.clone(), val_u.clone());
+                let let_mask = LowerScope::leading_implicit_mask(ty).or_else(|| {
+                    if let Some((_, Some(i))) = sc.word(val) {
+                        sc.local_implicit_mask(i)
+                    } else {
+                        None
+                    }
+                });
+                sc.push_let_u_with_implicits(name, ty_u.clone(), val_u.clone(), let_mask);
                 let exp_shifted = expected.and_then(|e| e.shift(1, 0, 0).ok());
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, exp_shifted.as_ref(), pos);
                 sc.pop(1);
@@ -809,6 +841,7 @@ impl<'v> Lowerer<'v> {
                     names: sc.names[..mlen].to_vec(),
                     ctx: sc.ctx[..mlen].to_vec(),
                     utys: sc.utys[..mlen].to_vec(),
+                    local_implicits: sc.local_implicits[..mlen].to_vec(),
                     unseen: BTreeSet::new(),
                 };
                 if let Ok(sol_ty) = self.infer_utm(mctx, &mut sub_sc, &sol, 0) {
@@ -874,7 +907,7 @@ impl<'v> Lowerer<'v> {
 
         let mut arg_idx = 0usize;
         let mut param_idx = 0usize;
-        let mut deferred: Vec<(UTm, UTm)> = Vec::new();
+        let mut deferred: Vec<(UTm, UTm, super::unify::UnifyError)> = Vec::new();
 
         while arg_idx < args.len() || (param_idx < mask.len() && mask[param_idx]) {
             let is_imp = mask.get(param_idx).copied().unwrap_or(false);
@@ -892,6 +925,7 @@ impl<'v> Lowerer<'v> {
                     UTm::Meta(m, vec![])
                 });
                 let m = mctx.fresh_term_meta(sc.ctx.len(), dom_ty);
+                mctx.set_term_meta_label(m, format!("「{name}」的第 {} 个隐式参数", param_idx + 1));
                 let mu = UTm::Meta(m, vec![]);
                 head_u = UTm::app(head_u, mu.clone());
                 head_ty = dom_cod.and_then(|(_, cod)| cod.inst(&mu).ok());
@@ -911,10 +945,9 @@ impl<'v> Lowerer<'v> {
                 )?;
                 if let Some((ref dom, _)) = dom_cod {
                     if let Ok(aty) = self.infer_utm(mctx, sc, &a_u, pos) {
-                        if mctx.unify_tm(&mut self.sem, &sc.ctx, &aty, dom).is_ok() {
-                            self.propagate_meta_sorts(mctx, sc);
-                        } else {
-                            deferred.push((aty, dom.clone()));
+                        match mctx.unify_tm(&mut self.sem, &sc.ctx, &aty, dom) {
+                            Ok(()) => self.propagate_meta_sorts(mctx, sc),
+                            Err(e) => deferred.push((aty, dom.clone(), e)),
                         }
                     }
                 }
@@ -924,10 +957,9 @@ impl<'v> Lowerer<'v> {
         }
 
         if let (Some(exp_u), Some(ref ret_ty)) = (expected, &head_ty) {
-            if mctx.unify_tm(&mut self.sem, &sc.ctx, ret_ty, exp_u).is_ok() {
-                self.propagate_meta_sorts(mctx, sc);
-            } else {
-                deferred.push((ret_ty.clone(), exp_u.clone()));
+            match mctx.unify_tm(&mut self.sem, &sc.ctx, ret_ty, exp_u) {
+                Ok(()) => self.propagate_meta_sorts(mctx, sc),
+                Err(e) => deferred.push((ret_ty.clone(), exp_u.clone(), e)),
             }
         }
 
@@ -937,20 +969,142 @@ impl<'v> Lowerer<'v> {
         while !deferred.is_empty() {
             let mut next = Vec::new();
             let mut progressed = false;
-            for (lhs, rhs) in deferred {
-                if mctx.unify_tm(&mut self.sem, &sc.ctx, &lhs, &rhs).is_ok() {
-                    self.propagate_meta_sorts(mctx, sc);
-                    progressed = true;
-                } else {
-                    next.push((lhs, rhs));
+            for (lhs, rhs, _) in deferred {
+                match mctx.unify_tm(&mut self.sem, &sc.ctx, &lhs, &rhs) {
+                    Ok(()) => {
+                        self.propagate_meta_sorts(mctx, sc);
+                        progressed = true;
+                    }
+                    Err(e) => next.push((lhs, rhs, e)),
                 }
             }
             if !progressed {
+                deferred = next;
                 break;
             }
             deferred = next;
         }
+        Self::surface_hard_unify_errors(&deferred, pos)?;
         Ok(head_u)
+    }
+
+    /// Apply a local higher-order variable `head_u` carrying an implicit parameter mask `mask`.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn apply_local_implicit_bidir(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        name: &str,
+        mut head_u: UTm,
+        mask: &[bool],
+        args: &[GenTerm],
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<UTm> {
+        let mut head_ty = self.infer_utm(mctx, sc, &head_u, pos).ok();
+        let mut arg_idx = 0usize;
+        let mut param_idx = 0usize;
+        let mut deferred: Vec<(UTm, UTm, super::unify::UnifyError)> = Vec::new();
+
+        while arg_idx < args.len() || (param_idx < mask.len() && mask[param_idx]) {
+            let is_imp = mask.get(param_idx).copied().unwrap_or(false);
+            let dom_cod = match &head_ty {
+                Some(ty) => match self.whnf_utm(mctx, sc, ty, pos) {
+                    Ok(UTm::Pi(d, c)) => Some((*d, *c)),
+                    _ => None,
+                },
+                None => None,
+            };
+            if is_imp {
+                let dom_ty = dom_cod.as_ref().map(|(d, _)| d.clone()).unwrap_or_else(|| {
+                    let u = mctx.fresh_level_meta();
+                    let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
+                    UTm::Meta(m, vec![])
+                });
+                let m = mctx.fresh_term_meta(sc.ctx.len(), dom_ty);
+                mctx.set_term_meta_label(m, format!("局部高阶变量「{name}」的第 {} 个隐式参数", param_idx + 1));
+                let mu = UTm::Meta(m, vec![]);
+                head_u = UTm::app(head_u, mu.clone());
+                head_ty = dom_cod.and_then(|(_, cod)| cod.inst(&mu).ok());
+                param_idx += 1;
+            } else {
+                let a = &args[arg_idx];
+                arg_idx += 1;
+                param_idx += 1;
+                let a_u = self.lower_term_bidir(
+                    mctx,
+                    univs,
+                    self_ind,
+                    sc,
+                    a,
+                    dom_cod.as_ref().map(|(d, _)| d),
+                    pos,
+                )?;
+                if let Some((ref dom, _)) = dom_cod {
+                    if let Ok(aty) = self.infer_utm(mctx, sc, &a_u, pos) {
+                        match mctx.unify_tm(&mut self.sem, &sc.ctx, &aty, dom) {
+                            Ok(()) => self.propagate_meta_sorts(mctx, sc),
+                            Err(e) => deferred.push((aty, dom.clone(), e)),
+                        }
+                    }
+                }
+                head_u = UTm::app(head_u, a_u.clone());
+                head_ty = dom_cod.and_then(|(_, cod)| cod.inst(&a_u).ok());
+            }
+        }
+
+        if let (Some(exp_u), Some(ref ret_ty)) = (expected, &head_ty) {
+            match mctx.unify_tm(&mut self.sem, &sc.ctx, ret_ty, exp_u) {
+                Ok(()) => self.propagate_meta_sorts(mctx, sc),
+                Err(e) => deferred.push((ret_ty.clone(), exp_u.clone(), e)),
+            }
+        }
+
+        while !deferred.is_empty() {
+            let mut next = Vec::new();
+            let mut progressed = false;
+            for (lhs, rhs, _) in deferred {
+                match mctx.unify_tm(&mut self.sem, &sc.ctx, &lhs, &rhs) {
+                    Ok(()) => {
+                        self.propagate_meta_sorts(mctx, sc);
+                        progressed = true;
+                    }
+                    Err(e) => next.push((lhs, rhs, e)),
+                }
+            }
+            if !progressed {
+                deferred = next;
+                break;
+            }
+            deferred = next;
+        }
+        Self::surface_hard_unify_errors(&deferred, pos)?;
+        Ok(head_u)
+    }
+
+    /// Surface persistent hard unification errors (`E-GEN-AMBIGUOUS`, `E-GEN-OCCURS`,
+    /// `E-GEN-SCOPE`) rather than silently swallowing them; ordinary `E-GEN-UNIFY`
+    /// mismatches remain for `WenLiLaw` to report with full type diagnostics.
+    fn surface_hard_unify_errors(
+        deferred: &[(UTm, UTm, super::unify::UnifyError)],
+        pos: usize,
+    ) -> R<()> {
+        if let Some((_, _, e)) = deferred.iter().find(|(_, _, e)| e.code == "E-GEN-AMBIGUOUS") {
+            return Err(GeneralError::new(
+                "E-GEN-AMBIGUOUS",
+                pos,
+                format!("规则 A1 拒收隐式参数歧义：{}", e.msg),
+            ));
+        }
+        if let Some((_, _, e)) = deferred
+            .iter()
+            .find(|(_, _, e)| matches!(e.code, "E-GEN-OCCURS" | "E-GEN-SCOPE"))
+        {
+            return Err(GeneralError::new(e.code, pos, e.msg.clone()));
+        }
+        Ok(())
     }
 
     #[allow(clippy::too_many_arguments)]

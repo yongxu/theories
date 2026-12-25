@@ -147,11 +147,13 @@ fn parses_match_without_motive_and_eq_chain_forms() {
     assert_eq!(*motive, GenTerm::Omitted);
     assert_eq!(arms.len(), 2);
 
-    // Unpack with 1 binder accepted at surface parse layer; 0 binders rejected
+    // Unpack with 1 binder or 0 binders accepted at surface parse layer
     let s = parse_one("定义 u1 : T := 拆 x 得 (a); a。").unwrap();
     let Stmt::Def { value: Some(GenTerm::Unpack { binders, .. }), .. } = s else { panic!() };
     assert_eq!(binders, vec!["a"]);
-    assert_eq!(parse_one("定义 u0 : T := 拆 x 得 (); a。").unwrap_err().code, "E-GEN-SYNTAX");
+    let s0 = parse_one("定义 u0 : T := 拆 x 得 (); a。").unwrap();
+    let Stmt::Def { value: Some(GenTerm::Unpack { binders: b0, .. }), .. } = s0 else { panic!() };
+    assert!(b0.is_empty());
 
     // Direct `起 ... 止` without `步证`, plus every EqJustification form
     let src = "律曰 ch : T := 起 a = b = c 由 展 = d 由 逆 h1 = e 由 换 h2 = f 由 逆换 h3 = g 由 pf 止。";

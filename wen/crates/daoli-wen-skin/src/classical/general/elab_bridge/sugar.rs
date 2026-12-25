@@ -263,9 +263,6 @@ impl<'v> Lowerer<'v> {
         body: &GenTerm,
         pos: usize,
     ) -> R<(Term, T)> {
-        if binders.is_empty() {
-            return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解至少需要一个绑定名"));
-        }
         if binders.len() != 2 {
             let mut mctx = MetaCtx::new();
             let out_u = self.lower_unpack_bidir(
