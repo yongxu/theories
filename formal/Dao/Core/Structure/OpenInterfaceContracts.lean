@@ -56,7 +56,8 @@ module in `archive/v1-final`, building on `Arithmetic.natMax`, `Arithmetic.subAn
    `composeCloseInterchange`.
 4. **Contract refinement, heterogeneous replacement, and live rewrite** (§4): `ContractRefines`,
    `replaceContractViable`, `contractRefinesComposeLeft`, `contractRefinesComposeRight`,
-   `replaceLeftViable`, `ReconfigAct`, `ReconfigProcess`, and `rewriteStepViable`.
+   `replaceLeftViable`, `ReconfigAct`, `ReconfigProcess`, `rewriteStepViable`,
+   `ReversibleReconfigAct`, `ReversibleReconfigProcess`, and `reversibleReconfigViable`.
 5. **Interface widening witness** (§5): `orbit`, `WideningWitness` (`gShared`, `gSharedRises`,
    `narrowBlindCrashes`, `widenedAgent`, `widenedContract`, `widenedHealsKernel`), and
    `widenInterfaceHealsBlindness`.
@@ -1068,6 +1069,166 @@ theorem rewriteStepViable
             exact cert₂.closed st₂ (env, d') _ ⟨⟨envOk, tolOk⟩, rfl⟩ hInv
         | reconfig _ => exact False.elim hstep
   exact fullCert.kernel v₁.1
+
+/-- Actions of a bidirectional live structural rewrite process permitting repeated swaps and
+rollbacks between `A` and `A'`. -/
+inductive ReversibleReconfigAct (Env Dist₁ Dist₁' S₁ S₁' : Type) where
+  | stepLeft : Env → Dist₁ → ReversibleReconfigAct Env Dist₁ Dist₁' S₁ S₁'
+  | stepRight : Env → Dist₁' → ReversibleReconfigAct Env Dist₁ Dist₁' S₁ S₁'
+  | reconfigRight : S₁' → ReversibleReconfigAct Env Dist₁ Dist₁' S₁ S₁'
+  | reconfigLeft : S₁ → ReversibleReconfigAct Env Dist₁ Dist₁' S₁ S₁'
+
+/-- Bidirectional live rewrite process between `A` and `A'`. Both swap and rollback explicitly
+re-verify the target contract's `closedInv` on the live substrate (preventing rollback into a higher
+draw-cap contract without sufficient margin) and require a non-empty target disturbance tolerance
+`tol` (preventing deadlock vacuity). -/
+def ReversibleReconfigProcess
+    {S₁ S₁' Obs₁ Obs₁' Dist₁ Dist₁' Int₁ Int₁' Ext Env : Type}
+    (A : OpenComponent S₁ Obs₁ Dist₁ Int₁ Ext)
+    (A' : OpenComponent S₁' Obs₁' Dist₁' Int₁' Ext)
+    {init₁ : S₁} {init₁' : S₁'}
+    (cA : InterfaceContract A init₁)
+    (cA' : InterfaceContract A' init₁')
+    (obs₁ : (Ext → Nat) → Obs₁)
+    (obs₁' : (Ext → Nat) → Obs₁')
+    (channel : Bool → Nat → Env → Bool)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat)
+    (envCap x_crit : Ext → Nat)
+    (jointAdm : Env → Prop) :
+    Process (Sum ((Ext → Nat) × S₁) ((Ext → Nat) × S₁'))
+      (ReversibleReconfigAct Env Dist₁ Dist₁' S₁ S₁') where
+  step st act st' := match st with
+    | .inl st₁ => match act with
+      | .stepLeft env d =>
+        jointAdm env ∧ (∀ ob, cA.tol ob d) ∧
+        st' = .inl (closedStep A obs₁ channel G envDraw st₁ (env, d))
+      | .stepRight _ _ => False
+      | .reconfigRight s' =>
+        closedInv cA' envCap x_crit (st₁.1, s') ∧
+        (∃ d', ∀ ob, cA'.tol ob d') ∧
+        st' = .inr (st₁.1, s')
+      | .reconfigLeft _ => False
+    | .inr st₂ => match act with
+      | .stepLeft _ _ => False
+      | .stepRight env d' =>
+        jointAdm env ∧ (∀ ob, cA'.tol ob d') ∧
+        st' = .inr (closedStep A' obs₁' channel G envDraw st₂ (env, d'))
+      | .reconfigRight _ => False
+      | .reconfigLeft s =>
+        closedInv cA envCap x_crit (st₂.1, s) ∧
+        (∃ d, ∀ ob, cA.tol ob d) ∧
+        st' = .inl (st₂.1, s)
+
+/-- Bidirectional live rewrite safety and non-deadlock progress: across arbitrary admissible swaps
+and rollbacks between `A` and `A'`, `ReversibleReconfigProcess` preserves the active `closedGuard`
+above `x_crit` (`ViabilityKernel`) and retains an enabled ordinary step at every reachable state
+whenever an admissible environment and initial disturbance exist. -/
+theorem reversibleReconfigViable
+    {S₁ S₁' Obs₁ Obs₁' Dist₁ Dist₁' Int₁ Int₁' Ext Env : Type}
+    (A : OpenComponent S₁ Obs₁ Dist₁ Int₁ Ext)
+    (A' : OpenComponent S₁' Obs₁' Dist₁' Int₁' Ext)
+    {init₁ : S₁} {init₁' : S₁'}
+    (cA : InterfaceContract A init₁)
+    (cA' : InterfaceContract A' init₁')
+    (obs₁ : (Ext → Nat) → Obs₁)
+    (obs₁' : (Ext → Nat) → Obs₁')
+    (channel : Bool → Nat → Env → Bool)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat) (envCap : Ext → Nat) (jointAdm : Env → Prop)
+    (env_within : ∀ env, jointAdm env → ∀ k, envDraw env k ≤ envCap k)
+    (x_crit warnLevel H_safe x₀ : Ext → Nat)
+    (cap_le : ∀ k, cA'.preCapExt k ≤ cA.preCapExt k)
+    (post_le : ∀ k, cA'.postBudgetExt k ≤ cA.postBudgetExt k)
+    (sil_le : cA'.maxSilence ≤ cA.maxSilence)
+    (lag_le : cA'.maxLag ≤ cA.maxLag)
+    (obs_detects₁ : ∀ x k, x k < warnLevel k → cA.warnObs (obs₁ x))
+    (obs_detects₂ : ∀ x k, x k < warnLevel k → cA'.warnObs (obs₁' x))
+    (channel_fires : ∀ load env, jointAdm env → load ≤ cA.maxSilence →
+      channel true load env = true)
+    (G_rises : ∀ k, Rises (G k))
+    (post_viable : ∀ k, x_crit k ≤ coupledStep G H_safe x_crit k)
+    (post_budget : ∀ k, cA.postBudgetExt k + envCap k ≤ H_safe k)
+    (warn_margin : ∀ k, x_crit k + (cA.maxLag + 1) * (cA.preCapExt k + envCap k) ≤ warnLevel k)
+    (init_margin : ∀ k, x_crit k + cA.eta init₁ * (cA.preCapExt k + envCap k) ≤ x₀ k)
+    (hasEnv : ∃ env, jointAdm env)
+    (hasDist₁ : ∃ d, ∀ ob, cA.tol ob d) :
+    let P := ReversibleReconfigProcess A A' cA cA' obs₁ obs₁' channel G envDraw envCap x_crit jointAdm
+    ViabilityKernel P
+      (fun st => match st with
+        | .inl st₁ => closedGuard A cA x_crit st₁
+        | .inr st₂ => closedGuard A' cA' x_crit st₂)
+      (.inl (x₀, init₁)) ∧
+    ∀ st, Reach P (.inl (x₀, init₁)) st → ∃ act st', P.step st act st' := by
+  intro P
+  let Inv : Sum ((Ext → Nat) × S₁) ((Ext → Nat) × S₁') → Prop
+    | .inl st₁ => closedInv cA envCap x_crit st₁ ∧ ∃ d, ∀ ob, cA.tol ob d
+    | .inr st₂ => closedInv cA' envCap x_crit st₂ ∧ ∃ d', ∀ ob, cA'.tol ob d'
+  have v₁ := closeContractViable A cA obs₁ channel G envDraw envCap jointAdm env_within
+    x_crit warnLevel H_safe x₀ obs_detects₁ channel_fires G_rises post_viable post_budget
+    warn_margin init_margin
+  have cert₂ := (closeContractViable A' cA' obs₁' channel G envDraw envCap jointAdm env_within
+    x_crit warnLevel H_safe
+    (fun k => x_crit k + cA'.eta init₁' * (cA'.preCapExt k + envCap k))
+    obs_detects₂
+    (fun load env adm le => channel_fires load env adm (Nat.le_trans le sil_le))
+    G_rises post_viable
+    (fun k => Nat.le_trans (Nat.add_le_add_right (post_le k) _) (post_budget k))
+    (fun k => Nat.le_trans
+      (Nat.add_le_add_left (Nat.mul_le_mul (Nat.succ_le_succ lag_le)
+        (Nat.add_le_add_right (cap_le k) _)) _)
+      (warn_margin k))
+    (fun _ => Nat.le_refl _)).2
+  have fullCert : ViabilityCert P
+      (fun st => match st with
+        | .inl st₁ => closedGuard A cA x_crit st₁
+        | .inr st₂ => closedGuard A' cA' x_crit st₂)
+      Inv := by
+    refine ⟨?_, ?_⟩
+    · intro st hInv
+      cases st with
+      | inl st₁ => exact v₁.2.within st₁ hInv.1
+      | inr st₂ => exact cert₂.within st₂ hInv.1
+    · intro st act st' hstep hInv
+      cases st with
+      | inl st₁ =>
+        cases act with
+        | stepLeft env d =>
+          match hstep with
+          | ⟨envOk, tolOk, hEq⟩ =>
+            subst hEq
+            exact ⟨v₁.2.closed st₁ (env, d) _ ⟨⟨envOk, tolOk⟩, rfl⟩ hInv.1, hInv.2⟩
+        | stepRight _ _ => exact False.elim hstep
+        | reconfigRight s' =>
+          match hstep with
+          | ⟨hInv', hTol', hEq⟩ =>
+            subst hEq
+            exact ⟨hInv', hTol'⟩
+        | reconfigLeft _ => exact False.elim hstep
+      | inr st₂ =>
+        cases act with
+        | stepLeft _ _ => exact False.elim hstep
+        | stepRight env d' =>
+          match hstep with
+          | ⟨envOk, tolOk, hEq⟩ =>
+            subst hEq
+            exact ⟨cert₂.closed st₂ (env, d') _ ⟨⟨envOk, tolOk⟩, rfl⟩ hInv.1, hInv.2⟩
+        | reconfigRight _ => exact False.elim hstep
+        | reconfigLeft s =>
+          match hstep with
+          | ⟨hInv₁, hTol₁, hEq⟩ =>
+            subst hEq
+            exact ⟨hInv₁, hTol₁⟩
+  refine ⟨fullCert.kernel ⟨v₁.1, hasDist₁⟩, fun st hReach => ?_⟩
+  have hInv : Inv st := fullCert.closed.reach hReach ⟨v₁.1, hasDist₁⟩
+  obtain ⟨env, hEnv⟩ := hasEnv
+  cases st with
+  | inl st₁ =>
+    obtain ⟨d, hTol⟩ := hInv.2
+    exact ⟨.stepLeft env d, .inl (closedStep A obs₁ channel G envDraw st₁ (env, d)), hEnv, hTol, rfl⟩
+  | inr st₂ =>
+    obtain ⟨d', hTol'⟩ := hInv.2
+    exact ⟨.stepRight env d', .inr (closedStep A' obs₁' channel G envDraw st₂ (env, d')), hEnv, hTol', rfl⟩
 
 /-! ## 5. Interface widening escapes blindness -/
 
