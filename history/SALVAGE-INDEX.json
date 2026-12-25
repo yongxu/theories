@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "generated_date": "2026-12-23",
-  "base_main_sha": "e56fc5fe8e",
+  "generated_date": "2026-12-25",
+  "base_main_sha": "ba3773430a",
   "summary": {
-    "total_refs": 1577,
-    "distinct_objects": 1415,
-    "unique_only_refs": 863,
-    "unique_only_objects": 813,
-    "in_main_or_v1_refs": 714,
-    "in_main_or_v1_objects": 602,
+    "total_refs": 1586,
+    "distinct_objects": 1424,
+    "unique_only_refs": 871,
+    "unique_only_objects": 821,
+    "in_main_or_v1_refs": 715,
+    "in_main_or_v1_objects": 603,
     "duplicate_object_refs": 162,
     "reachability": {
       "both": 696,
-      "main": 18,
-      "unique": 863
+      "main": 19,
+      "unique": 871
     },
     "types": {
       "blob": 4,
-      "commit": 1573
+      "commit": 1582
     },
     "blob_refs": 4,
-    "commit_refs": 1573,
+    "commit_refs": 1582,
     "families": {
-      "named-historical": 767,
+      "named-historical": 776,
       "branch-cleanup-20261222": 191,
       "branches": 123,
       "worktree-prune": 104,
@@ -17467,6 +17467,105 @@
       "family": "named-historical",
       "subject": "seam-b-coupled(C2): freeze protocol, runner, and tests before held-out run",
       "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/formal-pre-retracted-quarantine-20261223"
+    },
+    {
+      "ref": "refs/salvage/pre-merge-integrator-1223",
+      "short_ref": "pre-merge-integrator-1223",
+      "object": "d123ae64f6abe23cb1ef04ab79b3fd480a362eff",
+      "type": "commit",
+      "date": "2026-12-23",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "feat(t1-16): add zero-axiom PlatformReturn Lean boundaries and bridge doc",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/pre-merge-integrator-1223"
+    },
+    {
+      "ref": "refs/salvage/pre-merge-line-b-1223",
+      "short_ref": "pre-merge-line-b-1223",
+      "object": "32d3a47278bcbe6bbbc6f05befacbcdff98f06ad",
+      "type": "commit",
+      "date": "2026-12-23",
+      "reachability": "main",
+      "family": "named-historical",
+      "subject": "docs(design): record P0 pre-flight, unconditional Lean modules, and compositional MIXED verdict",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/pre-merge-line-b-1223"
+    },
+    {
+      "ref": "refs/salvage/read-back-generator-1224",
+      "short_ref": "read-back-generator-1224",
+      "object": "c7bdc99ad829caf80dd2958ed742887a5464920f",
+      "type": "commit",
+      "date": "2026-12-24",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "tool(wen): print random sentences and compile the text again; kept for later use, not for main",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/read-back-generator-1224"
+    },
+    {
+      "ref": "refs/salvage/reading-classical-chinese-1224",
+      "short_ref": "reading-classical-chinese-1224",
+      "object": "55757c9e556c8d9f376067517ff8f174da2b81c0",
+      "type": "commit",
+      "date": "2026-12-24",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "empirical: revise records and programs after a third reading",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/reading-classical-chinese-1224"
+    },
+    {
+      "ref": "refs/salvage/related-until-1225",
+      "short_ref": "related-until-1225",
+      "object": "e029511d9c836df8d4fdbd5141280072a439c933",
+      "type": "commit",
+      "date": "2026-12-25",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "One law for two related courses, with a last step: proof that it gives runsRelated, cutKeeps and alikeUntilReached",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/related-until-1225"
+    },
+    {
+      "ref": "refs/salvage/situation-questions-1224",
+      "short_ref": "situation-questions-1224",
+      "object": "422cf1378116d28da3204ddf273cbe06d4e80d07",
+      "type": "commit",
+      "date": "2026-12-24",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "wip(dong): keep the shared-pond chapter and the disturbance tool on this branch",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/situation-questions-1224"
+    },
+    {
+      "ref": "refs/salvage/situation-supplied-parameter-1224",
+      "short_ref": "situation-supplied-parameter-1224",
+      "object": "c9db42a9055deab7ae84ef73eed88e6077b8c380",
+      "type": "commit",
+      "date": "2026-12-24",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "wip(wen): the situation-supplied parameter and the 使 chapter; not for main",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/situation-supplied-parameter-1224"
+    },
+    {
+      "ref": "refs/salvage/situation-words-probe-1224",
+      "short_ref": "situation-words-probe-1224",
+      "object": "058a13abcc62f76bcd93e867f803c7b2ca256eed",
+      "type": "commit",
+      "date": "2026-12-24",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "probe(wen): situation words lost their own exam; the stated situation did the work",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/situation-words-probe-1224"
+    },
+    {
+      "ref": "refs/salvage/t16-platform-return-prefreeze-1223",
+      "short_ref": "t16-platform-return-prefreeze-1223",
+      "object": "c16908e75334b4d4ebcacc99c77315a91df043ec",
+      "type": "commit",
+      "date": "2026-12-23",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "salvage(t16): preserve pre-freeze empirical/external/t16-platform-return-v1 (111 files; Task 1D osi_part2 and coder_b pending)",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/t16-platform-return-prefreeze-1223"
     }
   ]
 }

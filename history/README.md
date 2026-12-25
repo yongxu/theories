@@ -68,7 +68,7 @@ Start here to understand **when** an idea arose, **what** falsified or narrowed 
 
 ### View B · Missing-Piece Domain Pull (`history/pieces/`)
 
-Start here to inspect **curated, sanitized historical source pieces** (primarily A/B packages plus atlas-referenced C/D anchors) directly in the repository without hunting through Git tags (637 text files, 29.61 MB; full provenance & SHA-256 mapping in [`pieces/MANIFEST.json`](pieces/MANIFEST.json)):
+Start here to inspect **curated, sanitized historical source pieces** (primarily A/B packages plus atlas-referenced C/D anchors) directly in the repository without hunting through Git tags (642 text files, 31.10 MB; full provenance & SHA-256 mapping in [`pieces/MANIFEST.json`](pieces/MANIFEST.json)):
 
 | Domain Package | Descriptor (`PIECE.md`) | Unpacked Contents | Source & Status |
 |---|---|---|---|
@@ -94,7 +94,7 @@ Retired `formal/Dao/` wrappers and stitched conjunction bundles (`RET-01` `Dao.C
 
 ### View E · Raw Archive & Salvage Index (`RAW-ARCHIVE.md` & `SALVAGE-INDEX.json`)
 
-For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untouched in Git tags (`archive/v1-final` and `1,577` `refs/salvage/*` snapshots, **863** unique refs / **813** unique objects, `714` reachable, indexed in [`SALVAGE-INDEX.json`](SALVAGE-INDEX.json) and queryable via `history/query.py --salvage`), see [`RAW-ARCHIVE.md`](RAW-ARCHIVE.md).
+For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untouched in Git tags (`archive/v1-final` and `1,586` `refs/salvage/*` snapshots, **871** unique refs / **821** unique objects, `715` reachable, indexed in [`SALVAGE-INDEX.json`](SALVAGE-INDEX.json) and queryable via `history/query.py --salvage`), see [`RAW-ARCHIVE.md`](RAW-ARCHIVE.md).
 
 ### Wave 0 Archived Design Dossiers & Retired Protocols (`2026-12-22`)
 
