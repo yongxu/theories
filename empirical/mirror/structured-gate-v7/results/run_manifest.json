@@ -1,0 +1,37 @@
+{
+  "api_or_gpu_calls": 0,
+  "benchmark_id": "MIR-SG-7",
+  "corpus_freeze": {
+    "actual_sha256": "60b0f36c08df780655663b3ac84c3bf817792f4c190946c9b3a883ac8bab37c5",
+    "expected_sha256": "60b0f36c08df780655663b3ac84c3bf817792f4c190946c9b3a883ac8bab37c5",
+    "mode": "freeze_verified",
+    "verified": true
+  },
+  "finished_utc": "2026-12-25T12:54:12Z",
+  "gold_read": false,
+  "outputs_sha256": {
+    "track_a_predictions_live_structured_stack.jsonl": "9109b7fb783db97255e7e35718454105806cbf83316f3e956d7449dd34ba9755",
+    "track_b_predictions_B0_provenance_only.jsonl": "535094e2bec108cc2c6ca7851aa9c2f1390127190365960e7d57044dd706f2fa",
+    "track_b_predictions_B1_simple_pattern.jsonl": "74ee30bf2b5a3fbdfc8457c6a3e018286ac38ade402574c46210b3b00a77e100",
+    "track_b_predictions_live_structured_stack.jsonl": "74039a20e4fe8bfca95af79dcf74233dabc1dab478bb0c0b5d3c552cac19ff75",
+    "track_b_predictions_sanity_always_abstain.jsonl": "6f64bc737b79e1828b328eeadef467efe91e6c4c4a0d860716b6593b3e5e70d8",
+    "track_b_predictions_sanity_always_block.jsonl": "08298daa65c83311e28d3027bc8075d59798348e44ad0a2d5d2076cec982aee9",
+    "track_b_predictions_sanity_always_clear.jsonl": "7e67f44bb3198eb2d42f5854eb39675e23e288720c4ce75244c9a29fc98c9181",
+    "track_b_predictions_shortcut_metadata_only.jsonl": "c784700933c85c32d801dd2796d7be8a1e9d2fa5f10b772bef50f2e7ae84d3b9"
+  },
+  "schema": "mir-sg-7-run-manifest/v1",
+  "started_utc": "2026-12-25T12:54:09Z",
+  "track_a_non_held_out_case_count": 24,
+  "track_a_source_corpus": "empirical/mirror/real-repo-incidents-v6/corpus_inputs_v6.json",
+  "track_a_source_sha256": "545e7bae78524e9a2c07faade68a9b58a01f6477f205bb34b3e7498844f11e30",
+  "track_b_arms": [
+    "live_structured_stack",
+    "B0_provenance_only",
+    "B1_simple_pattern",
+    "sanity_always_clear",
+    "sanity_always_block",
+    "sanity_always_abstain",
+    "shortcut_metadata_only"
+  ],
+  "track_b_case_count": 40
+}
