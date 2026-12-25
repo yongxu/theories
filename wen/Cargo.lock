@@ -145,6 +145,7 @@ dependencies = [
  "daoli-smt",
  "daoli-wen-li",
  "daoli-wen-skin",
+ "daoli-wen-skin-legacy",
  "daoli-wen-ti",
 ]
 
@@ -194,6 +195,15 @@ dependencies = [
  "daoli-smt",
  "daoli-wen-core",
  "daoli-wen-li",
+ "daoli-wen-ti",
+]
+
+[[package]]
+name = "daoli-wen-skin-legacy"
+version = "0.1.0"
+dependencies = [
+ "daoli-wen-li",
+ "daoli-wen-skin",
  "daoli-wen-ti",
 ]
 

@@ -18,7 +18,7 @@ use daoli_wen_li::{Level, LiError, WenLiLaw, Xing};
 use daoli_wen_ti::{Body, FaceId, Fuel, ItemIdx, Law, Reach, Role, RootId, Store, StoreView};
 
 use crate::ast::{Arm, Binder, BodyKind, CtorAst, DeclAst, DualName, LevelAst, Term, UnitAst, WallTag, said, written};
-use crate::classical::complete::level_to_ast;
+use crate::tm::level_to_ast;
 use crate::elab::{admit_source, admit_unit, elaborate_unit};
 use crate::engine::{Entry, ItemSem, Sem, SemBody};
 use crate::error::SkinError;
@@ -1512,7 +1512,7 @@ impl GeneralSession {
                 .map_err(|e| GeneralError::new("E-GEN-ASK", pos, format!("问读推断宇宙阶失败: {e}")))?;
             let ty_ast = l.tm_to_ast(&ty_tm, &sc.names, univs, pos)?;
             let lvl_ast = level_to_ast(&sort_lvl, univs)
-                .map_err(|e| GeneralError::new("E-GEN-ASK", pos, e.msg))?;
+                .map_err(|e| GeneralError::new("E-GEN-ASK", pos, e))?;
             lowered.push((display, term_ast, ty_ast, lvl_ast));
         }
 
@@ -1765,7 +1765,7 @@ impl GeneralSession {
             .map_err(|e| GeneralError::new("E-GEN-FILLBACK", pos, format!("回填目标宇宙阶推断失败: {e}")))?;
         let ret_ty_ast = l.tm_to_ast(&ret_ty_tm, &sc.names, &univs, pos)?;
         let ret_lvl_ast = level_to_ast(&ret_lvl, &univs)
-            .map_err(|e| GeneralError::new("E-GEN-FILLBACK", pos, e.msg))?;
+            .map_err(|e| GeneralError::new("E-GEN-FILLBACK", pos, e))?;
 
         let eq_ty = Term::App {
             head: Box::new(Term::Inst { name: String::from("同"), levels: vec![ret_lvl_ast.clone()] }),
@@ -2382,7 +2382,7 @@ impl<'v> Lowerer<'v> {
                     .sort_of(&mut sc.ctx, &ty)
                     .map_err(|m| GeneralError::new("E-GEN-OMIT", pos, format!("省阶推断宇宙阶失败: {m}")))?;
                 let ast = level_to_ast(&lv, univs)
-                    .map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e.msg))?;
+                    .map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e))?;
                 Ok((ast, lv))
             }
             GenLevel::InferSortOf(e) => {
@@ -2392,7 +2392,7 @@ impl<'v> Lowerer<'v> {
                     .sort_of(&mut sc.ctx, &tm)
                     .map_err(|m| GeneralError::new("E-GEN-OMIT", pos, format!("省型阶推断宇宙阶失败: {m}")))?;
                 let ast = level_to_ast(&lv, univs)
-                    .map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e.msg))?;
+                    .map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e))?;
                 Ok((ast, lv))
             }
         }
@@ -2629,7 +2629,7 @@ impl<'v> Lowerer<'v> {
                     .map_err(|m| GeneralError::new("E-GEN-EQCHAIN", pos, format!("步证宇宙阶推断失败: {m}")))?;
                 let ty_ast = self.tm_to_ast(&ty_tm, &sc.names, univs, pos)?;
                 let lvl_ast = level_to_ast(&sort_lvl, univs)
-                    .map_err(|e| GeneralError::new("E-GEN-EQCHAIN", pos, e.msg))?;
+                    .map_err(|e| GeneralError::new("E-GEN-EQCHAIN", pos, e))?;
 
                 let mut prev_ast = e0_ast.clone();
                 let mut acc_ast: Option<Term> = None;
@@ -4516,7 +4516,7 @@ impl<'v> Lowerer<'v> {
                     .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, format!("同反推断宇宙阶失败: {m}")))?;
                 let ty_ast = self.tm_to_ast(&ty_tm, &sc.names, univs, pos)?;
                 let u_ast = level_to_ast(&u_lv, univs)
-                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err))?;
                 let head_tm = self.build_target("同反", tg, Some(vec![u_lv]), pos)?;
                 Ok(Some((
                     Term::App {
@@ -4536,7 +4536,7 @@ impl<'v> Lowerer<'v> {
                 let (h_ast, h_tm) = self.lower_term(univs, self_ind, sc, h, pos)?;
                 let (u_lv, a_tm, lhs_tm, rhs_tm) = self.extract_eq_args(sc, &h_tm, "同对", pos)?;
                 let u_ast = level_to_ast(&u_lv, univs)
-                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err))?;
                 let a_ast = self.tm_to_ast(&a_tm, &sc.names, univs, pos)?;
                 let lhs_ast = self.tm_to_ast(&lhs_tm, &sc.names, univs, pos)?;
                 let rhs_ast = self.tm_to_ast(&rhs_tm, &sc.names, univs, pos)?;
@@ -4561,7 +4561,7 @@ impl<'v> Lowerer<'v> {
                 let (u1, a_tm, lhs_tm, mid_tm) = self.extract_eq_args(sc, &h1_tm, "同传", pos)?;
                 let (_u2, _a2_tm, _mid2_tm, rhs_tm) = self.extract_eq_args(sc, &h2_tm, "同传", pos)?;
                 let u_ast = level_to_ast(&u1, univs)
-                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err))?;
                 let a_ast = self.tm_to_ast(&a_tm, &sc.names, univs, pos)?;
                 let lhs_ast = self.tm_to_ast(&lhs_tm, &sc.names, univs, pos)?;
                 let mid_ast = self.tm_to_ast(&mid_tm, &sc.names, univs, pos)?;
@@ -4612,9 +4612,9 @@ impl<'v> Lowerer<'v> {
                     .sort_of(&mut sc.ctx, &b_tm)
                     .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, format!("同映推断值域宇宙阶失败: {m}")))?;
                 let u_ast = level_to_ast(&u_lv, univs)
-                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err))?;
                 let v_ast = level_to_ast(&v_lv, univs)
-                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err))?;
                 let a_ast = self.tm_to_ast(&a_tm, &sc.names, univs, pos)?;
                 let b_ast = self.tm_to_ast(&b_tm, &sc.names, univs, pos)?;
                 let lhs_ast = self.tm_to_ast(&lhs_tm, &sc.names, univs, pos)?;
@@ -4640,7 +4640,7 @@ impl<'v> Lowerer<'v> {
                 let (pa_ast, pa_tm) = self.lower_term(univs, self_ind, sc, pa, pos)?;
                 let (u_lv, a_tm, lhs_tm, rhs_tm) = self.extract_eq_args(sc, &h_tm, "同延", pos)?;
                 let u_ast = level_to_ast(&u_lv, univs)
-                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err.msg))?;
+                    .map_err(|err| GeneralError::new("E-GEN-EQSUGAR", pos, err))?;
                 let a_ast = self.tm_to_ast(&a_tm, &sc.names, univs, pos)?;
                 let lhs_ast = self.tm_to_ast(&lhs_tm, &sc.names, univs, pos)?;
                 let rhs_ast = self.tm_to_ast(&rhs_tm, &sc.names, univs, pos)?;
@@ -5264,7 +5264,7 @@ impl<'v> Lowerer<'v> {
             } else {
                 let levels = ls
                     .iter()
-                    .map(|l| level_to_ast(l, univs).map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e.msg)))
+                    .map(|l| level_to_ast(l, univs).map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e)))
                     .collect::<R<Vec<_>>>()?;
                 Ok(Term::Inst { name, levels })
             }
@@ -5272,10 +5272,10 @@ impl<'v> Lowerer<'v> {
         Ok(match &**t {
             Tm::Sort(Level::Zero) => Term::Prop,
             Tm::Sort(Level::Succ(inner)) => Term::Type(
-                level_to_ast(inner, univs).map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e.msg))?,
+                level_to_ast(inner, univs).map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e))?,
             ),
             Tm::Sort(l) => Term::Sort(
-                level_to_ast(l, univs).map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e.msg))?,
+                level_to_ast(l, univs).map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e))?,
             ),
             Tm::Var(i) => {
                 let idx = names
@@ -5510,7 +5510,7 @@ pub(crate) fn probe_definition_equivalence(
         .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e))?;
     let ret_ty_ast = l.tm_to_ast(&ret_ty_tm, &sc.names, &univs, 0)?;
     let ret_lvl_ast = level_to_ast(&ret_lvl, &univs)
-        .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e.msg))?;
+        .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e))?;
 
     // 0. Verify both `name_a` and `name_b` actually type-check at the shared signature!
     let undecided = |e: String| GeneralError::new("E-GEN-CMP", 0, e);
@@ -5682,7 +5682,7 @@ pub(crate) fn probe_definition_equivalence(
             .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e))?;
         let sty_ast = l.tm_to_ast(&sty, &empty_sc.names, &sample_univs, 0)?;
         let slvl_ast = level_to_ast(&slvl, &sample_univs)
-            .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e.msg))?;
+            .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e))?;
 
         // Validate that BOTH applications are individually well-typed in `WenLiLaw`!
         let same = |x: &Term, y: &Term| {

@@ -6,7 +6,7 @@
 >
 > **并行的相关工作。** [`../formal-spine-review/SPINE-REVIEW.zh.md`](../formal-spine-review/SPINE-REVIEW.zh.md) 在审 `formal/Dao` 主干的结构与贯通；本稿的库主干、`↔` 桥、「把每条律放到它最小的境上」都依赖它的结论。接下来的路线应当由这几条线合起来定，本稿第 9 节只是其中一个视角。 它的 §8.9 逐条回应了本稿：哪些 Dao 名字可以当桥靶、本稿引用的八个结果各自稳不稳、两个顺序问题怎么答。下文凡据它改过的引用都已直接改掉。
 >
-> **2026-12-21 灵魂抢救与通用编译器正典。** 关于作者自定义记法/句式/推式/句读、中英数符号平等混用、七项黄金反例（`G1–G7`）、`01a29717` 曲解纠偏账（`M1–M5`）以及 `src/classical/art/` 与 11 个单题 HTML 原型页的 Stage-0 冻结处置，见 [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md)。
+> **2026-12-21 灵魂抢救与通用编译器正典。** 关于作者自定义记法/句式/推式/句读、中英数符号平等混用、七项黄金反例（`G1–G7`）、`01a29717` 曲解纠偏账（`M1–M5`）以及 `wen/history/wen-skin-art-archive/`（原 `src/classical/art/`） 与 11 个单题 HTML 原型页的 Stage-0 冻结处置，见 [`WEN-SOUL-AND-GENERAL-COMPILER.zh.md`](WEN-SOUL-AND-GENERAL-COMPILER.zh.md)。
 >
 > **怎么来的。**
 > - 第一轮：Ren 问现在有四五个《文》，能不能优雅地收成一个。五个只读的 Opus 各看一个角度，Codex Astra（ultra）带四个子代理独立再看一遍，Fable 综合。

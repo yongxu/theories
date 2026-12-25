@@ -104,7 +104,7 @@ jobs:
       - name: Test live native General Wen & Lock A Rust crates
         run: |
           cargo test --manifest-path wen/Cargo.toml \
-            -p daoli-wen-ti -p daoli-wen-li -p daoli-wen-skin \
+            -p daoli-wen-ti -p daoli-wen-li -p daoli-wen-skin -p daoli-wen-skin-legacy \
             -p daoli-wen-dong -p daoli-wen-referee \
             -p daoli-wen-native-wasm -p daoli-verdict-wasm
       - name: Test the second kernel, its WASM face, Seed & the Wen4 goal layer

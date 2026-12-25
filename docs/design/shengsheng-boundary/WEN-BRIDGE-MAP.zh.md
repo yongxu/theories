@@ -56,7 +56,7 @@
 2. **乘积许可蕴含矩形闭包 $\operatorname{Rect}_q$ 的单向一致性归约** — **`(b)` 组合可推**：
    - 在固定投影族 $q = (q_i)$ 下，若每主体许可 $P_i(q_i(h), a_i)$ 在联合动作内，则因每维只读 $q_i(h)$ 与 $a_i$，沿纤维相等代换（`同延` + `读出判` 思路）可推出乘积对矩形闭包算子 $\operatorname{Rect}_q$ 封闭。
 3. **无阻塞去中心化乘积充要等价 $\exists D,\ (\forall h\,\exists a\, D(h,a)) \land \operatorname{Rect}_q(R \cup D) \subseteq J$（含 `factorIff`）** — **`(c)` 原语缺失**：
-   - 缺失原语：多主体依赖函数配置 `(全 ([i : I]) (A i))`、矩形闭包算子 $\operatorname{Rect}_q(R)(h, a) := \forall i,\, \exists h' a',\, R(h', a') \land q_i(h') = q_i(h) \land a'_i = a_i$、以及排除空乘积真空解的非阻塞扩展见证 $D$（$\forall h\,\exists a,\, D(h, a)$）。注：`.wenz` 核心语法原生支持依赖积 `(全 ([i : I]) (A i))`，但无括号古典皮 [`CLASSICAL.md`](../../../wen/crates/daoli-wen-skin/CLASSICAL.md#L181-L236) 的箭头缩写 `自…至…之映` 仅覆盖非依赖箭头，依赖配置需用 `凡甲属乙，…`（C2）书写。
+   - 缺失原语：多主体依赖函数配置 `(全 ([i : I]) (A i))`、矩形闭包算子 $\operatorname{Rect}_q(R)(h, a) := \forall i,\, \exists h' a',\, R(h', a') \land q_i(h') = q_i(h) \land a'_i = a_i$、以及排除空乘积真空解的非阻塞扩展见证 $D$（$\forall h\,\exists a,\, D(h, a)$）。注：`.wenz` 核心语法原生支持依赖积 `(全 ([i : I]) (A i))`，但无括号古典皮 [`CLASSICAL.md`](../../../wen/crates/daoli-wen-skin-legacy/CLASSICAL.md#L181-L236) 的箭头缩写 `自…至…之映` 仅覆盖非依赖箭头，依赖配置需用 `凡甲属乙，…`（C2）书写。
 
 #### 族 4：`eventualLossIffWriteClosure`（下半部 §3.1 & §3.2）
 1. **闭证被反例击破之核与有限步写隔离 / 增益旁系** — **`(a)` 部分覆盖（含底层墙，不含图闭包充要对偶）**：

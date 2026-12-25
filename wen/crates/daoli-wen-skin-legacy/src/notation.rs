@@ -28,18 +28,16 @@ use alloc::vec::Vec;
 use daoli_wen_li::{Level, Xing};
 use daoli_wen_ti::{Body, Reach, Role, StoreView};
 
-use super::complete::{complete_item, complete_omit_check, tm_to_ast};
-use super::lexer::{is_local_name, numeral, numeral_value, reserved_keyword, Lexicon, CLASSICAL_KEYWORDS};
-use super::parser::parse_raw_signature;
-use super::printer::candidate_item_signature_with_hook;
-use super::ClassicalError;
-use crate::ast::{Binder, BodyKind, DeclAst, DualName, LevelAst, Term, UnitAst, WallTag};
-use crate::elab::elaborate_unit;
-use crate::table::{NameRef, SkinSideTable};
+use crate::complete::{complete_item, complete_omit_check, tm_to_ast};
+use crate::lexer::{is_local_name, numeral, numeral_value, reserved_keyword, Lexicon, CLASSICAL_KEYWORDS};
+use crate::parser::parse_raw_signature;
+use crate::printer::candidate_item_signature_with_hook;
+use crate::ClassicalError;
+use daoli_wen_skin::{elaborate_unit, Binder, BodyKind, DeclAst, DualName, LevelAst, NameRef, SkinSideTable, Term, UnitAst, WallTag};
 use crate::tm::{decode, inst_univ, tick, DNode, GRef, Tm, T};
 
 /// The trunk's notation table, hand-written and reviewed (`notation/trunk.tsv`).
-pub const TRUNK_NOTATION: &str = include_str!("../../notation/trunk.tsv");
+pub const TRUNK_NOTATION: &str = include_str!("../notation/trunk.tsv");
 
 /// The class of a notation: which fixed sentence form it fills.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -468,7 +466,7 @@ impl Notation {
             }
             // 表四: collision with the fixed words.
             let w = n.word.as_str();
-            if w.is_empty() || !w.chars().all(super::lexer::is_han) {
+            if w.is_empty() || !w.chars().all(crate::lexer::is_han) {
                 return terr(format!("{}: a word is made of Han characters", who));
             }
             if reserved_keyword(w) && !matches!(n.class, NoteClass::And | NoteClass::Or) {
@@ -647,8 +645,8 @@ fn probe_note_row(row: &Note, view: StoreView<'_, Xing>, table: &SkinSideTable) 
     probe_note_row_inner(row, view, table).is_ok()
 }
 
-fn probe_uses_note(tokens: &[super::lexer::Tok], row: &Note) -> bool {
-    use super::lexer::{Ck, Tok};
+fn probe_uses_note(tokens: &[crate::lexer::Tok], row: &Note) -> bool {
+    use crate::lexer::{Ck, Tok};
     match row.class {
         NoteClass::And => tokens.iter().any(|t| matches!(t, Tok::Kw(Ck::And))),
         NoteClass::Or => tokens.iter().any(|t| matches!(t, Tok::Kw(Ck::Or))),

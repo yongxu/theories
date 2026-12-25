@@ -1,6 +1,6 @@
 //! Every reading of a classical text: the fail-closed rule made mechanical.
 //!
-//! The reader of [`super::parser`] is deterministic: longest match at the
+//! The reader of [`crate::parser`] is deterministic: longest match at the
 //! lexer, no backtracking in the grammar. That alone does not show that a text
 //! has *one* legal reading; it shows that the reader picks one. This module is
 //! a second, independent reader that picks nothing. It reads the grammar of
@@ -8,7 +8,7 @@
 //! `序二`) as a relation, over **every segmentation** of the text into words,
 //! and returns every complete derivation it finds.
 //!
-//! [`super::parse_raw_signature`] accepts a text only when this reader finds
+//! [`crate::parse_raw_signature`] accepts a text only when this reader finds
 //! exactly one derivation and that derivation is the deterministic reader's
 //! tree (rule A1). Two derivations are refused (`E-CLS-AMBIGUOUS`), even when
 //! they happen to give the same tree; a search that does not end within its
@@ -21,10 +21,10 @@ use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
 
-use super::lexer::{is_han, is_local_name, lex, numeral_value, punct, Ck, Lexicon, Tok, CLASSICAL_KEYWORDS};
-use super::notation::{Note, NoteClass, Notation};
-use super::parser::{is_unary_arrow, is_unary_fun, make_note_app, ClassicalItem, RawBinder, RawItem, RawTerm, SigKind, MAX_CLASSICAL_NESTING};
-use super::ClassicalError;
+use crate::lexer::{is_han, is_local_name, lex, numeral_value, punct, Ck, Lexicon, Tok, CLASSICAL_KEYWORDS};
+use crate::notation::{Note, NoteClass, Notation};
+use crate::parser::{is_unary_arrow, is_unary_fun, make_note_app, ClassicalItem, RawBinder, RawItem, RawTerm, SigKind, MAX_CLASSICAL_NESTING};
+use crate::ClassicalError;
 
 /// Steps the search may take for one text before it gives up (and the text
 /// is refused). The longest corpus signature takes well under a tenth of it.
@@ -413,8 +413,8 @@ impl<'a> E<'a> {
 
     // ------------------------------------------------------------ levels
 
-    fn level(&mut self, i: usize, sc: &Sc, d: u32) -> Vec<(super::super::ast::LevelAst, usize)> {
-        use crate::ast::LevelAst;
+    fn level(&mut self, i: usize, sc: &Sc, d: u32) -> Vec<(daoli_wen_skin::LevelAst, usize)> {
+        use daoli_wen_skin::LevelAst;
         let mut out = Vec::new();
         if self.deep(d) || !self.tick() {
             return out;
@@ -448,7 +448,7 @@ impl<'a> E<'a> {
     /// `级、级阶之型` / `…阶之界` / `…阶之名`.
     fn ranked(&mut self, i: usize, sc: &Sc, d: u32) -> Vec<(RawTerm, usize)> {
         let mut out = Vec::new();
-        let mut todo: Vec<(Vec<crate::ast::LevelAst>, usize)> =
+        let mut todo: Vec<(Vec<daoli_wen_skin::LevelAst>, usize)> =
             self.level(i, sc, d + 1).into_iter().map(|(l, e)| (vec![l], e)).collect();
         while let Some((ls, p)) = todo.pop() {
             if !self.tick() {

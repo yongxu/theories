@@ -39,13 +39,12 @@ use alloc::vec::Vec;
 use daoli_wen_li::{Level, Xing};
 use daoli_wen_ti::{Body, FaceId, ItemIdx, Reach, StoreView};
 
-use super::lexer::local_name;
-use super::notation::{Note, NoteClass, Omit};
-use super::parser::{ClassicalItem, SigKind};
-use super::ClassicalError;
-use crate::ast::{Binder, LevelAst, Term};
+use crate::lexer::local_name;
+use crate::notation::{Note, NoteClass, Omit};
+use crate::parser::{ClassicalItem, SigKind};
+use crate::ClassicalError;
+use daoli_wen_skin::{Binder, LevelAst, NameRef, SkinSideTable, Term};
 use crate::engine::{Entry, ItemSem, Sem, SemBody};
-use crate::table::SkinSideTable;
 use crate::tm::{apps, decode, deeper, has_var, inst_univ, level_literal, mk, spine, tick, DNode, GRef, Tm, T};
 
 /// A binder in a [`RawTerm`] or [`RawItem`].
@@ -866,11 +865,11 @@ impl<'v, 't> Completer<'v, 't> {
             return Ok(None);
         };
         let (face, item, t) = match r {
-            crate::table::NameRef::Item { face, item } => (face, item, Target::Item(GRef::Ext(face, item.0))),
-            crate::table::NameRef::Ctor { face, item, ctor } => {
+            NameRef::Item { face, item } => (face, item, Target::Item(GRef::Ext(face, item.0))),
+            NameRef::Ctor { face, item, ctor } => {
                 (face, item, Target::Ctor(GRef::Ext(face, item.0), ctor))
             }
-            crate::table::NameRef::Rec { face, item } => (face, item, Target::Rec(GRef::Ext(face, item.0))),
+            NameRef::Rec { face, item } => (face, item, Target::Rec(GRef::Ext(face, item.0))),
         };
         match self.view.item_meta(face, item) {
             None => Err(cerr("E-CLS-NODE", format!("`{}` names a unit not in the store", name))),
@@ -1356,13 +1355,13 @@ pub(crate) fn complete_omit_check(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{admit_source, admit_unit, elaborate_unit, parse_wenz, Skin, UnitAst, UnitNames};
+    use daoli_wen_skin::{admit_source, admit_unit, elaborate_unit, parse_wenz, Skin, UnitAst, UnitNames};
     use daoli_wen_li::WenLiLaw;
     use daoli_wen_ti::{Fuel, Store};
 
-    const C0: &str = include_str!("../../../../wen-native/00_c0_bootstrap.wenz");
-    const C1: &str = include_str!("../../../../wen-native/01_c1_four_laws.wenz");
-    const C2: &str = include_str!("../../../../wen-native/02_c2_emergence_and_genesis.wenz");
+    const C0: &str = include_str!("../../../wen-native/00_c0_bootstrap.wenz");
+    const C1: &str = include_str!("../../../wen-native/01_c1_four_laws.wenz");
+    const C2: &str = include_str!("../../../wen-native/02_c2_emergence_and_genesis.wenz");
     const CORPUS: [&str; 3] = [C0, C1, C2];
 
     fn fuel() -> Fuel {

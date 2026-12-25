@@ -9,9 +9,9 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use core::ops::Bound;
 
-use super::notation::Notation;
-use super::ClassicalError;
-use crate::table::{ItemNames, SkinSideTable};
+use crate::notation::Notation;
+use crate::ClassicalError;
+use daoli_wen_skin::{ItemNames, SkinSideTable};
 
 /// Every keyword of the classical skin.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

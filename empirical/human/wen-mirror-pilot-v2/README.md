@@ -60,7 +60,7 @@ From the repository root, export the live dump outside the repository and pass i
 
 ```bash
 pilot_tmp="$(mktemp -d)" &&
-(cd wen && PILOT_DUMP_OUT="$pilot_tmp/dump.json" cargo test -p daoli-wen-skin \
+(cd wen && PILOT_DUMP_OUT="$pilot_tmp/dump.json" cargo test -p daoli-wen-skin-legacy \
   --test classical_gates dump_pilot_classical_json -- --ignored --exact) &&
 python3 -B empirical/human/wen-mirror-pilot-v2/build_pilot_pack.py \
   --classical-dump "$pilot_tmp/dump.json" \

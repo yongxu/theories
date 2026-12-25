@@ -728,7 +728,7 @@ The dump of all 929 texts with their status:
 
 ```sh
 CARGO_BUILD_JOBS=2 RUSTFLAGS='-D warnings' cargo test --manifest-path wen/Cargo.toml \
-  -p daoli-wen-skin --test classical_gates -- --ignored --nocapture dump_every
+  -p daoli-wen-skin-legacy --test classical_gates -- --ignored --nocapture dump_every
 ```
 
 ## 15. Not covered, known oddities, and what would come next
@@ -806,9 +806,9 @@ of the printer's choices:
 
 ```sh
 CARGO_BUILD_JOBS=2 RUSTFLAGS='-D warnings' CLASSICAL_FREEZE=1 cargo test \
-  --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates _frozen
+  --manifest-path wen/Cargo.toml -p daoli-wen-skin-legacy --test classical_gates _frozen
 CARGO_BUILD_JOBS=2 RUSTFLAGS='-D warnings' cargo test --manifest-path wen/Cargo.toml \
-  -p daoli-wen-skin --test classical_gates -- --ignored --nocapture print_the_appendix
+  -p daoli-wen-skin-legacy --test classical_gates -- --ignored --nocapture print_the_appendix
 ```
 
 ## Appendix: ten laws as the printer gives them
