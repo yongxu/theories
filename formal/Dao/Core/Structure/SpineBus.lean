@@ -5,6 +5,8 @@ import Dao.Core.Structure.OpenCarrierDynamics
 import Dao.Core.Structure.CoveringAndGluing
 import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Core.Structure.OrderAndCycles
+import Dao.Core.Structure.CausalCompression
+import Dao.Core.Dissipation.QuasiMetric
 import Dao.Core.Kernel.FiniteResponse
 import Dao.Core.Kernel.ResponseDiagnosis
 import Dao.Core.Kernel.FiniteReading
@@ -121,6 +123,34 @@ path of steps and of jumps between states with one observation stays in the guar
    `ofMonitorVerdict`, `ofGluingOutcome`, `ofFiniteResponseReply`, `ofResponseDiagnosis`,
    `ofFiniteReadingAnswer`). These do not mention `DynSys` or `DynHom`.
 
+7. **Quotient existence unification (`PassiveClosed`, `ModularSurgicalQuotient`, `IsCausalQuotient`, `DynHom`):**
+   - `passiveClosedIffQuotientDynHom` (exact equivalence between `SurgicalIntervention.PassiveClosed`
+     and existence of a quotient `DiscreteFlow` with a `DynHom`).
+   - `reducedModularDynSys`, `modularQuotientDynHom`, and `modularSurgicalQuotientIffDynHom`
+     (bridging `ModularSurgicalQuotient` / `surgicalQuotientExistsIff` into `DynHom`).
+   - `isCausalQuotientIffSpineBundle` (bridging `CausalCompression.IsCausalQuotient` to
+     `ExactSummary` + `PassiveClosed` + `ModularSurgicalQuotient`).
+   - Sharpness witness `passiveClosedNotModularSurgicalQuotientWitness`.
+   - Honest boundary: `NondetSerialSync.NoisyQuotientSyncedOn` lives in `Dao.Core.Communication`
+     and is intentionally not imported here so the `Dao.Core` folder DAG stays acyclic.
+
+8. **Remaining write-isolation unification (`ReadoutIsolated` & `NoEscape` ↔ `AirGapCut`):**
+   - `airGapCutImpliesReadoutIsolated` and `modularWriteIsolatedAirGapImpliesReadoutIsolated`
+     (bridging `AirGapCut` / `ZiWriteIsolated` / `ModularWriteIsolated` into
+     `GroupFactorization.ReadoutIsolated` and `writeIsolatedShuTransfersLaw`).
+   - `stepWriteGraph`, `inRange`, `noEscapeInducesRangeAirGapCut`, and `noEscapeIffRangeAirGapCut`
+     (constructive `NoEscape` ↔ backward-closed complement `AirGapCut` on the forward step graph).
+   - Sharpness witness `readoutIsolatedNotModularWriteIsolatedWitness`.
+   - Honest boundary: `CausalPoset.FramedAction` and `MacroUnit.FramedWeb` are `extension` modules
+     outside `Dao.Core.Spine` closure, and `SerialStream.outerFramesPreserved` lives in
+     `Dao.Core.Communication`.
+
+9. **Iteration operator unification (`DiscreteFlow.flow`, `QuasiMetric.iterMap`, `Unfolding.Run`, `Observation.paced`):**
+   - `discreteFlowEqIterMap`, `iterMapReachIffDiscreteFlow`, `iterMapReachIffRelClosure`.
+   - `discreteFlowToRun` and `runOfDiscreteFlowUnique`.
+   - `pacedToClockedFlow`, `pacedEqClockedFlow`, `pacedConstTrueEqIterMap`,
+     `pacedConstFalseEqIterMap`, and sharpness witness `nonConstPacedNotAutonomousFlowWitness`.
+
 ## What Is Not Stated on `DynSys` / `DynHom`
 
 Sharing this module does not put a result on the bus. These statements mention neither `DynSys`
@@ -182,8 +212,10 @@ open Dao.Core.Structure.DynamicWriteGraph
 open Dao.Core.Structure.OrderAndCycles
 open Dao.Core.Structure.SelfReferenceBoundary
 open Dao.Core.Structure.TransformDynamicsBridge
+open Dao.Core.Structure.CausalCompression
+open Dao.Core.Dissipation.QuasiMetric
 
-universe u v w x z u' v' w'
+universe u v w x z q u' v' w' x'
 
 /-! ## 1. `Unit.Triple` Embedding & `JointKernel` Lifting Along `DynHom` -/
 
@@ -1311,5 +1343,388 @@ theorem ofFiniteReadingAnswer_split_eq {S : Type u} {O : Type v}
     (a b : Dao.Core.Kernel.FiniteReading.Row xs)
     (indist : see a = see b) (yes : q a = true) (no : q b ≠ true) :
     ofFiniteReadingAnswer (.split a b indist yes no) = .obstruct := rfl
+
+/-! ## 7. Quotient Existence Unification (`PassiveClosed` / `ModularSurgicalQuotient` / `IsCausalQuotient` / `DynHom`) -/
+
+/-- Exact equivalence between `SurgicalIntervention.PassiveClosed` on a `DiscreteFlow` and the
+existence of a quotient `DiscreteFlow` admitting a `DynHom` with `onState = q` and `onObs = id`. -/
+theorem passiveClosedIffQuotientDynHom {S : Type u} {Q : Type v}
+    (F : DiscreteFlow S) (q : S → Q) (sec : Q → S) (hBack : ∀ k, q (sec k) = k)
+    (G : Q → Prop) :
+    PassiveClosed q F.step ↔
+      ∃ (Fq : DiscreteFlow Q)
+        (f : DynHom (F.toDynSys q (fun s => G (q s))) (Fq.toDynSys id G)),
+        f.onState = q ∧ f.onObs = id := by
+  constructor
+  · intro hPass
+    have hFib := (passiveClosedIffFiberFunctional q F.step).mp hPass
+    let Fq : DiscreteFlow Q := ⟨fun k => q (F.step (sec k))⟩
+    exact ⟨Fq,
+      { onState := q
+        onObs := id
+        stepForward := fun s _ t ht =>
+          ⟨(), (congrArg q ht).trans (hFib s (sec (q s)) (hBack (q s)).symm)⟩
+        obsComm := fun _ => rfl
+        guardPull := fun _ hG => hG },
+      rfl, rfl⟩
+  · rintro ⟨Fq, f, hSt, _⟩
+    refine (passiveClosedIffFiberFunctional q F.step).mpr fun s s' hEq => ?_
+    obtain ⟨_, hS⟩ := f.stepForward s () (F.step s) rfl
+    obtain ⟨_, hS'⟩ := f.stepForward s' () (F.step s') rfl
+    have h1 : q (F.step s) = Fq.step (q s) := by
+      have hL : f.onState (F.step s) = q (F.step s) := congrFun hSt (F.step s)
+      have hR : f.onState s = q s := congrFun hSt s
+      exact hL.symm.trans (hS.trans (congrArg Fq.step hR))
+    have h2 : q (F.step s') = Fq.step (q s') := by
+      have hL : f.onState (F.step s') = q (F.step s') := congrFun hSt (F.step s')
+      have hR : f.onState s' = q s' := congrFun hSt s'
+      exact hL.symm.trans (hS'.trans (congrArg Fq.step hR))
+    exact h1.trans ((congrArg Fq.step hEq).trans h2.symm)
+
+/-- Reduced `DynSys` on quotient space `Q` induced by reduced passive and surgical maps. -/
+def reducedModularDynSys {Q : Type u} {Idx : Type v} {Mech : Type z}
+    (nextPass : Q → Q) (nextDo : Q → Idx → Mech → Q)
+    (I : Idx → Mech → Prop) (G : Q → Prop) : DynSys Q (Option (Idx × Mech)) Q where
+  proc := ⟨fun k a k' =>
+    match a with
+    | none => k' = nextPass k
+    | some p => I p.1 p.2 ∧ k' = nextDo k p.1 p.2⟩
+  obs := id
+  guard := G
+
+/-- Canonical `DynHom` from `modularSystemToDynSys` into `reducedModularDynSys` whenever `q`
+commutes with both `passiveStep` and every allowed `doStep`. -/
+def modularQuotientDynHom
+    {S : Type u} {Q : Type u'} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+    (M : ModularSystem S Idx Val Mech) (sys : Idx → Mech) (I : Idx → Mech → Prop)
+    (q : S → Q) (G : Q → Prop)
+    (nextPass : Q → Q) (nextDo : Q → Idx → Mech → Q)
+    (hPass : ∀ s, q (passiveStep M sys s) = nextPass (q s))
+    (hDo : ∀ i m', I i m' → ∀ s, q (doStep M sys i m' s) = nextDo (q s) i m') :
+    DynHom (modularSystemToDynSys M sys I q (fun s => G (q s)))
+      (reducedModularDynSys nextPass nextDo I G) where
+  onState := q
+  onObs := id
+  stepForward s a _ hStep := ⟨a, by
+    cases a with
+    | none => exact (congrArg q hStep).trans (hPass s)
+    | some p => exact ⟨hStep.1, (congrArg q hStep.2).trans (hDo p.1 p.2 hStep.1 s)⟩⟩
+  obsComm _ := rfl
+  guardPull _ hG := hG
+
+/-- Unification of `PassiveClosed` and `ModularSurgicalQuotient` (`surgicalQuotientExistsIff`)
+with existence of a quotient `DynHom` on `modularSystemToDynSys` plus `ModularWriteIsolated`. -/
+theorem modularSurgicalQuotientIffDynHom
+    {S : Type u} {Q : Type u'} {Idx : Type v} {Val : Idx → Type w} {Mech : Type z}
+    (q : S → Q) (sec : Q → S) (hBack : ∀ k, q (sec k) = k)
+    (M : ModularSystem S Idx Val Mech) (sys : Idx → Mech)
+    (CausalScope : Idx → Idx → Prop) (I : Idx → Mech → Prop) (G : Q → Prop) :
+    (PassiveClosed q (passiveStep M sys) ∧ ModularSurgicalQuotient q M sys CausalScope I) ↔
+      (∃ (nextPass : Q → Q) (nextDo : Q → Idx → Mech → Q),
+        (∀ s, q (passiveStep M sys s) = nextPass (q s)) ∧
+        (∀ i m', I i m' → ∀ s, q (doStep M sys i m' s) = nextDo (q s) i m') ∧
+        Nonempty (DynHom (modularSystemToDynSys M sys I q (fun s => G (q s)))
+          (reducedModularDynSys nextPass nextDo I G))) ∧
+      ModularWriteIsolated M sys CausalScope I := by
+  constructor
+  · rintro ⟨hPass, ⟨nextDo, hDo⟩, hIso⟩
+    have hFib := (passiveClosedIffFiberFunctional q (passiveStep M sys)).mp hPass
+    let nextPass : Q → Q := fun k => q (passiveStep M sys (sec k))
+    have hPassEq : ∀ s, q (passiveStep M sys s) = nextPass (q s) :=
+      fun s => hFib s (sec (q s)) (hBack (q s)).symm
+    exact ⟨⟨nextPass, nextDo, hPassEq, hDo,
+      ⟨modularQuotientDynHom M sys I q G nextPass nextDo hPassEq hDo⟩⟩, hIso⟩
+  · rintro ⟨⟨nextPass, nextDo, hPassEq, hDo, _⟩, hIso⟩
+    refine ⟨(passiveClosedIffFiberFunctional q (passiveStep M sys)).mpr ?_, ⟨nextDo, hDo⟩, hIso⟩
+    intro s s' hEq
+    exact (hPassEq s).trans ((congrArg nextPass hEq).trans (hPassEq s').symm)
+
+/-- Unification of `CausalCompression.IsCausalQuotient` with `Observation.ExactSummary`,
+`SurgicalIntervention.PassiveClosed`, and `SurgicalIntervention.ModularSurgicalQuotient`
+(reusing `surgicalQuotientExistsIff`). -/
+theorem isCausalQuotientIffSpineBundle
+    {S : Type u} {Q : Type x} {Q' : Type x'} {Idx : Type v} {Val : Idx → Type w}
+    {Mech : Type z} {Out : Type q}
+    (C : CausalCompressionSystem S Q Idx Val Mech Out)
+    (q : S → Q') (sec : Q' → S) (hBack : ∀ k, q (sec k) = k)
+    (hIso : ModularWriteIsolated C.modular C.sys C.causalScope C.interventions) :
+    IsCausalQuotient C q ↔
+      ExactSummary (fun (o : Out) (s : S) => C.eval s = o) q ∧
+      PassiveClosed q (passiveStep C.modular C.sys) ∧
+      ModularSurgicalQuotient q C.modular C.sys C.causalScope C.interventions := by
+  constructor
+  · intro hCQ
+    refine ⟨?_, hCQ.passiveClosed, ?_⟩
+    · refine ⟨fun o k => C.eval (sec k) = o, fun o s => ?_⟩
+      have hEq := hCQ.evalClosed (sec (q s)) s (hBack (q s))
+      exact ⟨fun h => hEq.symm.trans h, fun h => hEq.trans h⟩
+    · exact (surgicalQuotientExistsIff q sec hBack C.modular C.sys C.causalScope C.interventions).mpr
+        ⟨hCQ.surgicalClosed, hIso⟩
+  · rintro ⟨⟨dec, hDec⟩, hPass, hMod⟩
+    refine ⟨?_, hPass, ?_⟩
+    · intro s t hEq
+      have h1 : dec (C.eval s) (q s) := (hDec (C.eval s) s).mpr rfl
+      have h2 : dec (C.eval s) (q t) := Eq.subst (motive := dec (C.eval s)) hEq h1
+      exact ((hDec (C.eval s) t).mp h2).symm
+    · exact ((surgicalQuotientExistsIff q sec hBack C.modular C.sys C.causalScope C.interventions).mp
+        hMod).1
+
+/-- Sharpness witness: `PassiveClosed` under `q = Prod.fst` does NOT imply
+`ModularSurgicalQuotient`, even when `ModularWriteIsolated` holds, because an allowed surgical
+override can read the unobserved second coordinate and split a `q`-fiber. -/
+theorem passiveClosedNotModularSurgicalQuotientWitness :
+    let M : ModularSystem (Bool × Bool) Bool (fun _ => Bool) (Bool × Bool → Bool) :=
+      { channel := fun b s => Bool.casesOn b s.1 s.2
+        mech := fun b s => Bool.casesOn b s.1 s.2
+        stepOf := fun f s => (f false s, f true s)
+        override := fun f i m' j => Bool.casesOn i
+          (Bool.casesOn j m' (f true))
+          (Bool.casesOn j (f false) m')
+        overrideEq := fun _ i _ => by cases i <;> rfl
+        overrideNe := fun _ i _ j hne => by
+          cases i <;> cases j
+          · exact absurd rfl hne
+          · rfl
+          · rfl
+          · exact absurd rfl hne }
+    let scope : Bool → Bool → Prop := fun i j => i = j
+    PassiveClosed (Prod.fst : Bool × Bool → Bool) (passiveStep M M.mech) ∧
+    ModularWriteIsolated M M.mech scope (fun _ _ => True) ∧
+    ¬ ModularSurgicalQuotient (Prod.fst : Bool × Bool → Bool) M M.mech scope (fun _ _ => True) := by
+  intro M scope
+  refine ⟨(passiveClosedIffFiberFunctional Prod.fst (passiveStep M M.mech)).mpr
+      (fun _ _ h => h), ⟨fun _ => rfl, ?_⟩, ?_⟩
+  · intro i _ j s _ hNot
+    cases i <;> cases j
+    · exact False.elim (hNot rfl)
+    · rfl
+    · rfl
+    · exact False.elim (hNot rfl)
+  · rintro ⟨⟨reducedDo, hDo⟩, _⟩
+    have h0 : false = reducedDo false false (fun s => s.2) :=
+      hDo false (fun s => s.2) trivial (false, false)
+    have h1 : true = reducedDo false false (fun s => s.2) :=
+      hDo false (fun s => s.2) trivial (false, true)
+    exact Bool.noConfusion (h0.trans h1.symm)
+
+/-! ## 8. Remaining Write-Isolation Unification (`ReadoutIsolated` & `NoEscape` ↔ `AirGapCut`) -/
+
+/-- Under transitive `causalScope`, `ZiWriteIsolated` plus an `AirGapCut` from `{i}` to `j`
+implies `GroupFactorization.ReadoutIsolated` on channel `j` with the identity subsystem step. -/
+theorem airGapCutImpliesReadoutIsolated
+    {State : Type u} {Chan : Type v} {ChanVal : Type x} {Act : Type w}
+    (mc : ZiModularChannels State Chan ChanVal Act)
+    (hTrans : ∀ a b c, mc.causalScope a b → mc.causalScope b c → mc.causalScope a c)
+    (hZi : ZiWriteIsolated mc)
+    {i j : Chan} (a : Act)
+    (hCut : Nonempty (AirGapCut (ziCausalGraph mc) (fun c => c = i) j)) :
+    GroupFactorization.ReadoutIsolated
+      (fun v v' : ChanVal => v' = v)
+      (fun s s' : State => s' = mc.intervene i a s)
+      (mc.readChan j) := by
+  intro s s' hStep
+  have hPres := (ziWriteIsolatedIffAirGapPreserves mc hTrans).mp hZi i j a s hCut
+  exact (congrArg (mc.readChan j) hStep).trans hPres
+
+/-- Combining `modularWriteIsolatedIffAirGapPreserves` with
+`GroupFactorization.readoutIsolatedOfModularWriteIsolatedPassiveClosed` and
+`GroupFactorization.writeIsolatedShuTransfersLaw`: under an `AirGapCut` separating `{i}` from
+`j`, surgical overrides at `i` are `ReadoutIsolated` on channel `j`. -/
+theorem modularWriteIsolatedAirGapImpliesReadoutIsolated
+    {S : Type u} {Idx : Type v} {V : Type w} {Mech : Type z}
+    (M : ModularSystem S Idx (fun _ => V) Mech) (sys : Idx → Mech)
+    (CausalScope : Idx → Idx → Prop)
+    (hRefl : ∀ i, CausalScope i i)
+    (hTrans : ∀ a b c, CausalScope a b → CausalScope b c → CausalScope a c)
+    (I₀ : Mech → Prop)
+    (hPassiveId : ∀ j s, M.channel j (passiveStep M sys s) = M.channel j s)
+    (hIso : ModularWriteIsolated M sys CausalScope (fun _ m' => I₀ m'))
+    {i j : Idx} {m' : Mech} (hm' : I₀ m')
+    (hCut : Nonempty (AirGapCut (ziCausalGraph (ziChannelsOfModular M sys CausalScope hRefl I₀))
+      (fun c => c = i) j)) :
+    GroupFactorization.ReadoutIsolated
+      (fun v v' : V => v' = v)
+      (fun s s' : S => s' = doStep M sys i m' s)
+      (M.channel j) := by
+  intro s s' hStep
+  have hPres :=
+    (modularWriteIsolatedIffAirGapPreserves M sys CausalScope hRefl hTrans I₀ hPassiveId).mp
+      hIso i j m' s hm' hCut
+  exact (congrArg (M.channel j) hStep).trans hPres
+
+/-- Forward transition graph `s → t` (`∃ a, P.step s a t`) of a `Process`. -/
+def stepWriteGraph {S : Type u} {A : Type v} (P : Process S A) : WriteGraph S where
+  edge s t := ∃ a, P.step s a t
+
+/-- Image predicate `range e.emb` of a `CarrierExpansion`. -/
+def inRange {S₁ : Type u} {S₂ : Type v} {A : Type w}
+    {P₁ : Process S₁ A} {P₂ : Process S₂ A}
+    (e : CarrierExpansion P₁ P₂) (s₂ : S₂) : Prop :=
+  ∃ s₁, s₂ = e.emb s₁
+
+/-- Constructive `NoEscape → AirGapCut`: on the forward step graph `stepWriteGraph P₂`,
+`NoEscape e` shields every outside state `x ∉ inRange e` from `policyWrite := inRange e`, because
+`¬ inRange e` is backward-closed under forward transitions. -/
+def noEscapeInducesRangeAirGapCut
+    {S₁ : Type u} {S₂ : Type v} {A : Type w}
+    {P₁ : Process S₁ A} {P₂ : Process S₂ A}
+    (e : CarrierExpansion P₁ P₂) (hNoEsc : NoEscape e)
+    {x : S₂} (hOut : ¬ inRange e x) :
+    AirGapCut (stepWriteGraph P₂) (inRange e) x where
+  shielded s₂ := ¬ inRange e s₂
+  anchorIn := hOut
+  policyDisjoint _ hIn hNot := hNot hIn
+  backwardClosed v hv u hEdge hInU := by
+    obtain ⟨a, hStep⟩ := hEdge
+    obtain ⟨s₁, hEqU⟩ := hInU
+    have hStep' : P₂.step (e.emb s₁) a v :=
+      Eq.subst (motive := fun z => P₂.step z a v) hEqU hStep
+    exact hv (hNoEsc s₁ a v hStep')
+
+/-- Exact constructive equivalence between `OpenCarrierDynamics.NoEscape` and `Observation.AirGapCut`
+separation of every outside state on `stepWriteGraph P₂`, assuming decidable range membership. -/
+theorem noEscapeIffRangeAirGapCut
+    {S₁ : Type u} {S₂ : Type v} {A : Type w}
+    {P₁ : Process S₁ A} {P₂ : Process S₂ A}
+    (e : CarrierExpansion P₁ P₂)
+    (decRange : ∀ s₂, Decidable (inRange e s₂)) :
+    NoEscape e ↔
+      ∀ x, ¬ inRange e x → Nonempty (AirGapCut (stepWriteGraph P₂) (inRange e) x) := by
+  constructor
+  · intro hNoEsc x hOut
+    exact ⟨noEscapeInducesRangeAirGapCut e hNoEsc hOut⟩
+  · intro hAir s₁ a t₂ hStep
+    match decRange t₂ with
+    | isTrue hIn => exact hIn
+    | isFalse hOut =>
+      obtain ⟨hCut⟩ := hAir t₂ hOut
+      have hSh : hCut.shielded (e.emb s₁) :=
+        hCut.backwardClosed t₂ hCut.anchorIn (e.emb s₁) ⟨a, hStep⟩
+      exact False.elim (hCut.policyDisjoint (e.emb s₁) ⟨s₁, rfl⟩ hSh)
+
+/-- Sharpness witness: `GroupFactorization.ReadoutIsolated` under the identity channel step on
+`doStep` does NOT imply `ModularWriteIsolated` when `passiveStep` mutates the non-downstream
+channel while `doStep` leaves it unchanged. -/
+theorem readoutIsolatedNotModularWriteIsolatedWitness :
+    let M : ModularSystem (Bool × Bool) Bool (fun _ => Bool) (Bool → Bool) :=
+      { channel := fun b s => Bool.casesOn b s.1 s.2
+        mech := fun b x => Bool.casesOn b (!x) x
+        stepOf := fun f s => (f false s.1, f false (f true s.2))
+        override := fun f i m' j => Bool.casesOn i
+          (Bool.casesOn j m' (f true))
+          (Bool.casesOn j (f false) m')
+        overrideEq := fun _ i _ => by cases i <;> rfl
+        overrideNe := fun _ i _ j hne => by
+          cases i <;> cases j
+          · exact absurd rfl hne
+          · rfl
+          · rfl
+          · exact absurd rfl hne }
+    let scope : Bool → Bool → Prop := fun i j => i = j
+    GroupFactorization.ReadoutIsolated
+      (fun v v' : Bool => v' = v)
+      (fun s s' : Bool × Bool => s' = doStep M M.mech false id s)
+      (M.channel true) ∧
+    ¬ ModularWriteIsolated M M.mech scope (fun _ _ => True) := by
+  intro M scope
+  refine ⟨fun s s' hStep => congrArg Prod.snd hStep, fun hIso => ?_⟩
+  have hBad : false = true :=
+    hIso.2 false id true (false, false) trivial (fun h => Bool.noConfusion h)
+  exact Bool.noConfusion hBad
+
+/-! ## 9. Iteration Operator Unification (`DiscreteFlow.flow` / `QuasiMetric.iterMap` / `Unfolding.Run` / `Observation.paced`) -/
+
+/-- Exact pointwise equality between left-recursive `UnifiedDynamicsBus.DiscreteFlow.flow` and
+tail-recursive `Dissipation.QuasiMetric.iterMap`. -/
+theorem discreteFlowEqIterMap {S : Type u} (F : DiscreteFlow S) :
+    ∀ (n : Nat) (s : S), F.flow n s = iterMap F.step n s
+  | 0, _ => rfl
+  | n + 1, s =>
+    (congrArg F.step (discreteFlowEqIterMap F n s)).trans (iterMapSuccApply F.step n s).symm
+
+/-- Existential `QuasiMetric.iterMap` reachability coincides with `Unfolding.Reach F.toProcess`. -/
+theorem iterMapReachIffDiscreteFlow {S : Type u} (F : DiscreteFlow S) (s t : S) :
+    (∃ n : Nat, iterMap F.step n s = t) ↔ Reach F.toProcess s t :=
+  ⟨fun ⟨n, hn⟩ => (discreteFlowExistsIffReach F s t).mp ⟨n, (discreteFlowEqIterMap F n s).trans hn⟩,
+   fun hR =>
+     let ⟨n, hn⟩ := (discreteFlowExistsIffReach F s t).mpr hR
+     ⟨n, (discreteFlowEqIterMap F n s).symm.trans hn⟩⟩
+
+/-- Existential `QuasiMetric.iterMap` reachability coincides with `Fixpoint.relClosure` of the
+one-step graph of `F.step`. -/
+theorem iterMapReachIffRelClosure {S : Type u} (F : DiscreteFlow S) (s t : S) :
+    (∃ n : Nat, iterMap F.step n s = t) ↔ relClosure (fun x y => y = F.step x) s t :=
+  (iterMapReachIffDiscreteFlow F s t).trans (discreteFlowReachIffRelClosure F s t)
+
+/-- Canonical `Unfolding.Run` generated by a `DiscreteFlow` from initial state `s`. -/
+def discreteFlowToRun {S : Type u} (F : DiscreteFlow S) (s : S) : Run F.toProcess where
+  state n := F.flow n s
+  act _ := ()
+  step _ := rfl
+
+/-- Every `Unfolding.Run` of `F.toProcess` is uniquely determined by its initial state `r.state 0`
+and agrees pointwise with both `F.flow` and `QuasiMetric.iterMap`. -/
+theorem runOfDiscreteFlowUnique {S : Type u} (F : DiscreteFlow S) (r : Run F.toProcess) :
+    ∀ n : Nat, r.state n = F.flow n (r.state 0) ∧ r.state n = iterMap F.step n (r.state 0)
+  | 0 => ⟨rfl, rfl⟩
+  | n + 1 =>
+    let ih := runOfDiscreteFlowUnique F r n
+    let hFlow : r.state (n + 1) = F.flow (n + 1) (r.state 0) :=
+      (r.step n).trans (congrArg F.step ih.1)
+    ⟨hFlow, hFlow.trans (discreteFlowEqIterMap F (n + 1) (r.state 0))⟩
+
+/-- Embed any scheduled two-level `Observation.paced` system into a clocked `DiscreteFlow` on
+`Nat × (S × R)`. -/
+def pacedToClockedFlow {S : Type u} {R : Type v}
+    (f : S → R → S) (h : S → R → R) (reads : Nat → Bool) :
+    DiscreteFlow (Nat × (S × R)) where
+  step p := (p.1 + 1, turn f h (reads p.1) p.2)
+
+/-- Exact correspondence between `Observation.paced` and the clocked `DiscreteFlow` (and hence
+`QuasiMetric.iterMap` and `Unfolding.Run`). -/
+theorem pacedEqClockedFlow {S : Type u} {R : Type v}
+    (f : S → R → S) (h : S → R → R) (reads : Nat → Bool) (c : S × R) :
+    ∀ t : Nat, (pacedToClockedFlow f h reads).flow t (0, c) = (t, paced f h reads c t)
+  | 0 => rfl
+  | t + 1 =>
+    congrArg (pacedToClockedFlow f h reads).step (pacedEqClockedFlow f h reads c t)
+
+/-- A constantly-reading `Observation.paced` schedule coincides pointwise with `iterMap (turn f h true)`. -/
+theorem pacedConstTrueEqIterMap {S : Type u} {R : Type v}
+    (f : S → R → S) (h : S → R → R) (c : S × R) :
+    ∀ t : Nat, paced f h (fun _ => true) c t = iterMap (turn f h true) t c
+  | 0 => rfl
+  | t + 1 =>
+    (congrArg (turn f h true) (pacedConstTrueEqIterMap f h c t)).trans
+      (iterMapSuccApply (turn f h true) t c).symm
+
+/-- A never-reading `Observation.paced` schedule coincides pointwise with `iterMap (turn f h false)`. -/
+theorem pacedConstFalseEqIterMap {S : Type u} {R : Type v}
+    (f : S → R → S) (h : S → R → R) (c : S × R) :
+    ∀ t : Nat, paced f h (fun _ => false) c t = iterMap (turn f h false) t c
+  | 0 => rfl
+  | t + 1 =>
+    (congrArg (turn f h false) (pacedConstFalseEqIterMap f h c t)).trans
+      (iterMapSuccApply (turn f h false) t c).symm
+
+/-- Sharpness witness: a non-constant `Observation.paced` schedule cannot factor through any
+unclocked autonomous `DiscreteFlow` on `S × R`, demonstrating why `pacedToClockedFlow` requires
+the `Nat` clock coordinate. -/
+theorem nonConstPacedNotAutonomousFlowWitness :
+    let f : Unit → Bool → Unit := fun _ _ => ()
+    let h : Unit → Bool → Bool := fun _ r => !r
+    let reads : Nat → Bool := fun t => match t with | 0 => false | _ => true
+    let c : Unit × Bool := ((), false)
+    paced f h reads c 0 = ((), false) ∧
+    paced f h reads c 1 = ((), false) ∧
+    paced f h reads c 2 = ((), true) ∧
+    ¬ ∃ F : DiscreteFlow (Unit × Bool), ∀ t, F.flow t c = paced f h reads c t := by
+  intro f h reads c
+  refine ⟨rfl, rfl, rfl, ?_⟩
+  rintro ⟨F, hEq⟩
+  have h1 : F.step c = c := hEq 1
+  have h2 : F.step (F.step c) = ((), true) := hEq 2
+  have hBad : ((), false) = ((), true) := h1.symm.trans ((congrArg F.step h1).symm.trans h2)
+  exact Bool.noConfusion (congrArg Prod.snd hBad)
 
 end Dao.Core.Structure.SpineBus
