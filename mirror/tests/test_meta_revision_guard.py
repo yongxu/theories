@@ -550,6 +550,122 @@ class GovMetaRevisionWrapperTests(unittest.TestCase):
         self.assertEqual(r_unknown["decision"]["exit_code"], 1)
         self.assertIn("UNKNOWN_GOV_ACTION", _reason_codes(r_unknown))
 
+    def test_require_fresh_epoch_after_expiry_blocks_until_epoch_advances(self) -> None:
+        inner = _base_gov_state(clock=10, valid_until=100)
+        w_open = mrg.GovMetaRevisionWrapper(
+            gov_state=inner,
+            require_fresh_epoch_after_expiry=True,
+        ).open_dissent(
+            dissent_id="d-late",
+            port_id="port_ext_1",
+            challenge_id="c-bearer-harm",
+            response_deadline=12,
+        )
+        self.assertTrue(w_open.require_fresh_epoch_after_expiry)
+        self.assertIsNone(w_open.expired_dissent_lock_epoch)
+
+        # Resolve late (clock 13 > deadline 12) at stage_epoch=0.
+        w_late = replace(w_open, gov_state=replace(inner, clock=13))
+        w_res = w_late.resolve_dissent("d-late", resolution_note="Late resolution")
+        self.assertEqual(w_res.expired_dissent_lock_epoch, 0)
+        self.assertTrue(w_res.require_fresh_epoch_after_expiry)
+
+        # Progress and renewal stay blocked until stage_epoch advances beyond 0.
+        for action in sorted(mrg.PROGRESS_OR_RENEWAL_ACTIONS):
+            r_blk = w_res.check_gov_action(action)
+            self.assertEqual(r_blk["decision"]["verdict"], "BEI", action)
+            self.assertIn("EXPIRED_DISSENT_REQUIRES_FRESH_EPOCH", _reason_codes(r_blk))
+            self.assertFalse(r_blk["decision"]["execution_permitted"], action)
+            self.assertEqual(r_blk["expired_dissent_lock_epoch"], 0)
+            self.assertTrue(r_blk["require_fresh_epoch_after_expiry"])
+
+        # Remediation actions remain unblocked (DING).
+        for action in sorted(mrg.REMEDIATION_ACTIONS):
+            r_rem = w_res.check_gov_action(action)
+            self.assertEqual(r_rem["decision"]["verdict"], "DING", action)
+            self.assertTrue(r_rem["decision"]["execution_permitted"], action)
+
+        # Helper transitions preserve both policy flag and lock epoch.
+        w_hist = w_res.record_obligation_history(
+            obl_id=1, digest=55, deadline=80, action="amended", note="keep lock"
+        )
+        self.assertTrue(w_hist.require_fresh_epoch_after_expiry)
+        self.assertEqual(w_hist.expired_dissent_lock_epoch, 0)
+
+        # Advancing stage_epoch past the lock epoch restores progress on clean inner state.
+        w_fresh = replace(w_res, gov_state=replace(w_res.gov_state, stage_epoch=1))
+        for action in sorted(mrg.PROGRESS_OR_RENEWAL_ACTIONS):
+            r_ok = w_fresh.check_gov_action(action)
+            self.assertEqual(r_ok["decision"]["verdict"], "DING", action)
+            self.assertNotIn("EXPIRED_DISSENT_REQUIRES_FRESH_EPOCH", _reason_codes(r_ok))
+
+    def test_require_fresh_epoch_policy_ontime_false_and_monotonic_max(self) -> None:
+        inner = _base_gov_state(clock=10, valid_until=100)
+        # Default False restores immediately after late resolution when inner state is clean.
+        w_default = mrg.GovMetaRevisionWrapper(gov_state=inner).open_dissent(
+            dissent_id="d-late-default",
+            port_id="port_ext_1",
+            challenge_id="c-bearer-harm",
+            response_deadline=12,
+        )
+        w_default_res = replace(
+            w_default, gov_state=replace(inner, clock=13)
+        ).resolve_dissent("d-late-default", resolution_note="Late but toggle off")
+        self.assertFalse(w_default_res.require_fresh_epoch_after_expiry)
+        self.assertIsNone(w_default_res.expired_dissent_lock_epoch)
+        r_def = w_default_res.check_gov_action("humanReauthorize")
+        self.assertEqual(r_def["decision"]["verdict"], "DING")
+        self.assertNotIn("require_fresh_epoch_after_expiry", r_def)
+
+        # On-time resolution (clock == deadline) does not set the epoch lock.
+        w_ontime = mrg.GovMetaRevisionWrapper(
+            gov_state=inner,
+            require_fresh_epoch_after_expiry=True,
+        ).open_dissent(
+            dissent_id="d-ontime",
+            port_id="port_ext_1",
+            challenge_id="c-bearer-harm",
+            response_deadline=12,
+        )
+        w_ontime_res = w_ontime.resolve_dissent(
+            "d-ontime", resolution_note="Resolved on deadline", resolved_at_clock=12
+        )
+        self.assertIsNone(w_ontime_res.expired_dissent_lock_epoch)
+        self.assertEqual(
+            w_ontime_res.check_gov_action("fenceCommit")["decision"]["verdict"],
+            "DING",
+        )
+
+        # Monotonic max keeps an existing higher lock epoch.
+        w_max = mrg.GovMetaRevisionWrapper(
+            gov_state=replace(inner, clock=15, stage_epoch=1),
+            require_fresh_epoch_after_expiry=True,
+            expired_dissent_lock_epoch=3,
+        ).open_dissent(
+            dissent_id="d-late-lower",
+            port_id="port_ext_1",
+            challenge_id="c-bearer-harm",
+            response_deadline=12,
+            opened_at_clock=10,
+        )
+        w_max_res = w_max.resolve_dissent("d-late-lower", resolution_note="Late at lower epoch")
+        self.assertEqual(w_max_res.expired_dissent_lock_epoch, 3)
+
+    def test_require_fresh_epoch_strict_bool_and_int_validation(self) -> None:
+        inner = _base_gov_state(clock=10, valid_until=100)
+        for bad_flag in (1, 0, "true", None):
+            with self.assertRaises(ValueError):
+                mrg.GovMetaRevisionWrapper(
+                    gov_state=inner,
+                    require_fresh_epoch_after_expiry=bad_flag,  # type: ignore[arg-type]
+                )
+        for bad_epoch in (True, False, json.loads("1" + ".0"), -1, "0"):
+            with self.assertRaises(ValueError):
+                mrg.GovMetaRevisionWrapper(
+                    gov_state=inner,
+                    expired_dissent_lock_epoch=bad_epoch,  # type: ignore[arg-type]
+                )
+
 
 class ValidationAndHygieneTests(unittest.TestCase):
     def test_unknown_key_float_and_strict_bool_rejection(self) -> None:
@@ -686,6 +802,70 @@ class ValidationAndHygieneTests(unittest.TestCase):
         })
         self.assertIsNotNone(bad_resp)
         self.assertTrue("error" in bad_resp or bad_resp.get("result", {}).get("isError"))
+
+        # Confirm MCP tool count remains 16 and inputSchema explicitly forbids extra properties.
+        self.assertEqual(len(mcp_server.MCP_TOOLS), 16)
+        meta_tool = next(
+            t for t in mcp_server.MCP_TOOLS if t["name"] == "mirror_meta_revision_check"
+        )
+        self.assertIs(meta_tool["inputSchema"].get("additionalProperties"), False)
+        mcp_src = (MODULE_PATH.parent / "mcp_server.py").read_text(encoding="utf-8")
+        mcp_tree = ast.parse(mcp_src)
+        found_explicit_false = False
+        for node in ast.walk(mcp_tree):
+            if not isinstance(node, ast.Dict):
+                continue
+            entries = {
+                k.value: v
+                for k, v in zip(node.keys, node.values)
+                if isinstance(k, ast.Constant) and isinstance(k.value, str)
+            }
+            name_node = entries.get("name")
+            if (
+                isinstance(name_node, ast.Constant)
+                and name_node.value == "mirror_meta_revision_check"
+            ):
+                schema_node = entries.get("inputSchema")
+                if isinstance(schema_node, ast.Dict):
+                    schema_entries = {
+                        k.value: v
+                        for k, v in zip(schema_node.keys, schema_node.values)
+                        if isinstance(k, ast.Constant) and isinstance(k.value, str)
+                    }
+                    ap = schema_entries.get("additionalProperties")
+                    found_explicit_false = isinstance(ap, ast.Constant) and ap.value is False
+        self.assertTrue(found_explicit_false)
+
+        # Verify cli.py shadow-audit forwards --transcript and --allow-undeclared-provenance.
+        captured: dict[str, list[str]] = {}
+
+        def _fake_rta_main(argv: list[str]) -> int:
+            captured["argv"] = list(argv)
+            return 0
+
+        fake_mod = type("FakeRTA", (), {"main": staticmethod(_fake_rta_main)})()
+        with patch.dict("sys.modules", {"mirror.real_trace_audit": fake_mod}):
+            rc_sa = cli.main([
+                "shadow-audit",
+                "--repo-root",
+                "/tmp/repo",
+                "--transcript",
+                "/tmp/transcript.jsonl",
+                "--allow-undeclared-provenance",
+                "--json",
+            ])
+        self.assertEqual(rc_sa, 0)
+        self.assertEqual(
+            captured["argv"],
+            [
+                "--repo-root",
+                "/tmp/repo",
+                "--transcript",
+                "/tmp/transcript.jsonl",
+                "--allow-undeclared-provenance",
+                "--json",
+            ],
+        )
 
 
 if __name__ == "__main__":

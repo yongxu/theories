@@ -548,6 +548,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                 "seat_custody",
                 "three_clock_budget",
             ],
+            "additionalProperties": False,
         },
     },
 )

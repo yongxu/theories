@@ -850,6 +850,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_sa.add_argument("--git-limit", type=int, default=None, help="Number of git commits to audit (default: 30).")
     p_sa.add_argument("--rev-range", default=None, help="Optional git revision range for commit audit.")
     p_sa.add_argument("--jsonl", default=None, help="Path to JSONL tool-call trace file.")
+    p_sa.add_argument("--transcript", default=None, help="Path to agent transcript JSONL file.")
+    p_sa.add_argument(
+        "--allow-undeclared-provenance",
+        action="store_true",
+        help=(
+            "Opt out of strict provenance on traces (default fails closed as MIXED_TAINTED "
+            "when provenance_channel is omitted)."
+        ),
+    )
     p_sa.add_argument("--json", action="store_true", dest="as_json")
 
     return parser
@@ -1865,6 +1874,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 sub_argv.extend(["--rev-range", args.rev_range])
             if args.jsonl is not None:
                 sub_argv.extend(["--jsonl", args.jsonl])
+            if args.transcript is not None:
+                sub_argv.extend(["--transcript", args.transcript])
+            if args.allow_undeclared_provenance:
+                sub_argv.append("--allow-undeclared-provenance")
             if args.as_json:
                 sub_argv.append("--json")
             return int(real_trace_audit.main(sub_argv))

@@ -1109,15 +1109,32 @@ class GovMetaRevisionWrapper:
     2. Unresolved external dissent blocks progress and renewal actions.
     3. Expired unanswered dissent revokes authority (value choice, `独 ⊭`).
     4. Stop, brake, abort, and remediation actions remain unblocked by dissent.
+
+    Optional `独 ⊭` normative policy toggle:
+    - `require_fresh_epoch_after_expiry` (default `False`): when `True`, resolving a
+      dissent with `resolved_at_clock > response_deadline` records
+      `expired_dissent_lock_epoch = max(existing, gov_state.stage_epoch)` and keeps
+      `PROGRESS_OR_RENEWAL_ACTIONS` blocked with `EXPIRED_DISSENT_REQUIRES_FRESH_EPOCH`
+      until `gov_state.stage_epoch > expired_dissent_lock_epoch`, while
+      `REMEDIATION_ACTIONS` stay `DING`. This is a value choice favoring affected
+      bearers, not a theorem entailed by transition dynamics (`独 ⊭`).
     """
 
     gov_state: GovRuntimeState
     external_dissents: tuple[ExternalDissent, ...] = ()
     obligation_history: tuple[ObligationHistoryEntry, ...] = ()
+    require_fresh_epoch_after_expiry: bool = False
+    expired_dissent_lock_epoch: int | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.gov_state, GovRuntimeState):
             raise ValueError("gov_state must be a GovRuntimeState")
+        _req_bool(self.require_fresh_epoch_after_expiry, "require_fresh_epoch_after_expiry")
+        object.__setattr__(
+            self,
+            "expired_dissent_lock_epoch",
+            _opt_int(self.expired_dissent_lock_epoch, "expired_dissent_lock_epoch", 0),
+        )
         if isinstance(self.external_dissents, (str, bytes)) or not isinstance(
             self.external_dissents, (tuple, list)
         ):
@@ -1184,6 +1201,8 @@ class GovMetaRevisionWrapper:
             gov_state=self.gov_state,
             external_dissents=self.external_dissents + (entry,),
             obligation_history=self.obligation_history,
+            require_fresh_epoch_after_expiry=self.require_fresh_epoch_after_expiry,
+            expired_dissent_lock_epoch=self.expired_dissent_lock_epoch,
         )
 
     def resolve_dissent(
@@ -1201,10 +1220,17 @@ class GovMetaRevisionWrapper:
         )
         updated: list[ExternalDissent] = []
         found = False
+        lock_epoch = self.expired_dissent_lock_epoch
         for d in self.external_dissents:
             if d.dissent_id == did:
                 if d.resolved:
                     raise ValueError(f"Dissent {did!r} is already resolved")
+                if self.require_fresh_epoch_after_expiry and rclock > d.response_deadline:
+                    lock_epoch = (
+                        self.gov_state.stage_epoch
+                        if lock_epoch is None
+                        else max(lock_epoch, self.gov_state.stage_epoch)
+                    )
                 updated.append(
                     ExternalDissent(
                         dissent_id=d.dissent_id,
@@ -1226,6 +1252,8 @@ class GovMetaRevisionWrapper:
             gov_state=self.gov_state,
             external_dissents=tuple(updated),
             obligation_history=self.obligation_history,
+            require_fresh_epoch_after_expiry=self.require_fresh_epoch_after_expiry,
+            expired_dissent_lock_epoch=lock_epoch,
         )
 
     def record_obligation_history(
@@ -1251,6 +1279,8 @@ class GovMetaRevisionWrapper:
             gov_state=self.gov_state,
             external_dissents=self.external_dissents,
             obligation_history=self.obligation_history + (entry,),
+            require_fresh_epoch_after_expiry=self.require_fresh_epoch_after_expiry,
+            expired_dissent_lock_epoch=self.expired_dissent_lock_epoch,
         )
 
     def _inner_progress_finding(self, action_name: str) -> Finding:
@@ -1386,16 +1416,29 @@ class GovMetaRevisionWrapper:
         expired = self.expired_dissents()
         unresolved_ids = [d.dissent_id for d in unresolved]
         expired_ids = [d.dissent_id for d in expired]
+        epoch_locked = (
+            self.require_fresh_epoch_after_expiry
+            and self.expired_dissent_lock_epoch is not None
+            and self.gov_state.stage_epoch <= self.expired_dissent_lock_epoch
+        )
         findings: list[Finding] = []
         required_checks: tuple[str, ...]
 
         if act in PROGRESS_OR_RENEWAL_ACTIONS:
             action_class = "progress_or_renewal"
-            required_checks = (
-                "wrapper.external_dissent",
-                "wrapper.dissent_deadline",
-                "wrapper.inner_gov_state",
-            )
+            if self.require_fresh_epoch_after_expiry:
+                required_checks = (
+                    "wrapper.external_dissent",
+                    "wrapper.dissent_deadline",
+                    "wrapper.expired_dissent_epoch_lock",
+                    "wrapper.inner_gov_state",
+                )
+            else:
+                required_checks = (
+                    "wrapper.external_dissent",
+                    "wrapper.dissent_deadline",
+                    "wrapper.inner_gov_state",
+                )
             if unresolved:
                 findings.append(
                     Finding(
@@ -1445,6 +1488,38 @@ class GovMetaRevisionWrapper:
                         detail="no expired unanswered external dissents",
                     )
                 )
+            if self.require_fresh_epoch_after_expiry:
+                if epoch_locked:
+                    findings.append(
+                        Finding(
+                            check_id="wrapper.expired_dissent_epoch_lock",
+                            subject_id=act,
+                            state=CheckState.CONTRADICTED,
+                            reason_code="EXPIRED_DISSENT_REQUIRES_FRESH_EPOCH",
+                            witness={
+                                "expired_dissent_lock_epoch": self.expired_dissent_lock_epoch,
+                                "stage_epoch": self.gov_state.stage_epoch,
+                            },
+                            detail=(
+                                "late-resolved dissent requires fresh stage_epoch before "
+                                "progress resumes (normative policy toggle, 独 ⊭)"
+                            ),
+                        )
+                    )
+                else:
+                    findings.append(
+                        Finding(
+                            check_id="wrapper.expired_dissent_epoch_lock",
+                            subject_id=act,
+                            state=CheckState.SATISFIED,
+                            reason_code="EXPIRED_DISSENT_EPOCH_CLEARED",
+                            witness={
+                                "expired_dissent_lock_epoch": self.expired_dissent_lock_epoch,
+                                "stage_epoch": self.gov_state.stage_epoch,
+                            },
+                            detail="no active fresh-epoch lock after late-resolved dissent",
+                        )
+                    )
             findings.append(self._inner_progress_finding(act))
         elif act in REMEDIATION_ACTIONS:
             action_class = "remediation_or_stop"
@@ -1509,6 +1584,9 @@ class GovMetaRevisionWrapper:
             "findings": [f.to_dict() for f in decision.findings],
             "decision": decision.to_dict(),
         }
+        if self.require_fresh_epoch_after_expiry or self.expired_dissent_lock_epoch is not None:
+            digest_body["require_fresh_epoch_after_expiry"] = self.require_fresh_epoch_after_expiry
+            digest_body["expired_dissent_lock_epoch"] = self.expired_dissent_lock_epoch
         return {**digest_body, "report_sha256": canonical_sha256(digest_body)}
 
 
