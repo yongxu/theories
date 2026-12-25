@@ -46,7 +46,7 @@ pub use library::{library_index, replay_library, LibraryEntry, LibraryUnit, NATI
 pub use lexer::{lex_general, GenTok, GenToken, LexError};
 pub use notation::{
     BinderOrigin, EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm, MixfixPart,
-    MixfixTemplate, NotationError, NotationSnapshot, NotationTable, OpNotation,
+    MixfixTemplate, NotationError, NotationSnapshot, NotationTable, OpNotation, RewriteItem,
 };
 pub use parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stmt};
 pub use precedence::{

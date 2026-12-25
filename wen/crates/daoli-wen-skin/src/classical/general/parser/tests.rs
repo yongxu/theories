@@ -165,11 +165,33 @@ fn parses_match_without_motive_and_eq_chain_forms() {
     assert_eq!(steps[2].justification, EqJustification::SymProof(GenTerm::Ident("h1".into())));
     assert_eq!(
         steps[3].justification,
-        EqJustification::Rewrite { eq: GenTerm::Ident("h2".into()), reverse: false }
+        EqJustification::Rewrite { eq: GenTerm::Ident("h2".into()), reverse: false, ctx: None }
     );
     assert_eq!(
         steps[4].justification,
-        EqJustification::Rewrite { eq: GenTerm::Ident("h3".into()), reverse: true }
+        EqJustification::Rewrite { eq: GenTerm::Ident("h3".into()), reverse: true, ctx: None }
     );
     assert_eq!(steps[5].justification, EqJustification::Proof(GenTerm::Ident("pf".into())));
+
+    // Contextual rewrite & sequential rewrite chains
+    let src2 = "律曰 ch2 : T := 起 a = b 由 换 h1 于 (λ z => z) = c 由 换 [h2, 逆 h3 于 f] 止。";
+    let s2 = parse_one(src2).unwrap();
+    let Stmt::Theorem { proof: GenTerm::EqChain { steps: steps2, .. }, .. } = s2 else { panic!() };
+    assert_eq!(steps2.len(), 2);
+    assert!(matches!(steps2[0].justification, EqJustification::Rewrite { reverse: false, ctx: Some(_), .. }));
+    assert!(matches!(steps2[1].justification, EqJustification::RewriteChain(ref items) if items.len() == 2 && !items[0].reverse && items[1].reverse && items[1].ctx.is_some()));
+
+    // Transport with ctx & chain, plus syntax rejections
+    let s3 = parse_one("律曰 tr1 : P := 换 h 于 (λ z => Q z) 得 pf。").unwrap();
+    let Stmt::Theorem { proof: p3, .. } = s3 else { panic!() };
+    assert!(matches!(p3, GenTerm::Rewrite { reverse: false, ctx: Some(_), .. }));
+
+    let s4 = parse_one("律曰 tr2 : P := 换 [h1, 逆 h2] 得 pf。").unwrap();
+    let Stmt::Theorem { proof: p4, .. } = s4 else { panic!() };
+    assert!(matches!(p4, GenTerm::RewriteChain { ref steps, .. } if steps.len() == 2));
+
+    assert_eq!(parse_one("律曰 bad1 : T := 起 a = b 由 换 [] 止。").unwrap_err().code, "E-GEN-SYNTAX");
+    assert_eq!(parse_one("律曰 bad2 : T := 起 a = b 由 逆换 [h1] 止。").unwrap_err().code, "E-GEN-SYNTAX");
+    assert_eq!(parse_one("律曰 bad3 : P := 换 [] 得 pf。").unwrap_err().code, "E-GEN-SYNTAX");
+    assert_eq!(parse_one("律曰 bad4 : P := 逆换 [h1] 得 pf。").unwrap_err().code, "E-GEN-SYNTAX");
 }

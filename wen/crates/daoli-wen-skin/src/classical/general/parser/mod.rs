@@ -24,7 +24,7 @@ use crate::MAX_PARSE_DEPTH;
 use super::lexer::{lex_general, GenTok, GenToken};
 use super::notation::{
     BinderOrigin, EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
-    MixfixPart, MixfixTemplate, NotationTable, OpNotation,
+    MixfixPart, MixfixTemplate, NotationTable, OpNotation, RewriteItem,
 };
 use super::precedence::{enumerate_all_groupings, Assoc, GroupTree, PrecTable};
 
@@ -391,12 +391,12 @@ fn takes(opener: &GenTok, stop: &GenTok) -> bool {
             matches!(stop, GenTok::Colon | GenTok::Assign | GenTok::Semi | GenTok::Comma) || is(&["为", "in"])
         }
         "改" | "change" => matches!(stop, GenTok::Pause | GenTok::Semi | GenTok::Comma) || is(&["为"]),
-        "换" | "逆换" => is(&["得"]),
+        "换" | "逆换" => is(&["于", "得"]),
         "拆" | "unpack" => {
             matches!(stop, GenTok::Semi | GenTok::Comma | GenTok::FatArrow | GenTok::MapsTo) || is(&["得", "as"])
         }
         "析" | "match" => matches!(stop, GenTok::Colon | GenTok::LBrace) || is(&["归"]),
-        "步证" | "起" => is(&["=", "由", "by", "止"]),
+        "步证" | "起" => is(&["=", "由", "by", "于", "止"]),
         _ => false,
     }
 }

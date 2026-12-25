@@ -61,18 +61,58 @@ impl<'v> Lowerer<'v> {
                     &[a_u, lhs_u, rhs_u, h_u],
                 )))
             }
-            ("同传", [h1, h2]) => {
+            ("同传", hs) if hs.len() >= 2 => {
                 let Some(tg) = self.eq_sugar_target("同传", 1) else {
                     return Ok(None);
                 };
-                let h1_u = self.lower_term_bidir(mctx, univs, self_ind, sc, h1, None, pos)?;
-                let h2_u = self.lower_term_bidir(mctx, univs, self_ind, sc, h2, None, pos)?;
-                let (u1, a_u, lhs_u, mid_u) = self.extract_eq_args_utm(mctx, sc, &h1_u, "同传", pos)?;
-                let (_u2, _a2, _mid2, rhs_u) = self.extract_eq_args_utm(mctx, sc, &h2_u, "同传", pos)?;
-                Ok(Some(UTm::apps(
-                    Self::build_head_utm(tg, vec![u1]),
-                    &[a_u, lhs_u, mid_u, rhs_u, h1_u, h2_u],
-                )))
+                // 6-argument disambiguation: if the first argument is a Type/Sort, fall
+                // through to explicit `同传 A a b c h1 h2`.
+                if hs.len() == 6 {
+                    let mut probe = mctx.clone();
+                    if let Ok(a0) = self.lower_term_bidir(&mut probe, univs, self_ind, sc, &hs[0], None, pos) {
+                        if let Ok(t0) = self.infer_utm(&mut probe, sc, &a0, pos) {
+                            if matches!(self.whnf_utm(&probe, sc, &t0, pos), Ok(UTm::Sort(_))) {
+                                return Ok(None);
+                            }
+                        }
+                    }
+                }
+                let h0_u = self.lower_term_bidir(mctx, univs, self_ind, sc, &hs[0], None, pos)?;
+                let (u0, a0, start_lhs, mut cur_rhs) =
+                    self.extract_eq_args_utm(mctx, sc, &h0_u, "同传", pos)?;
+                let mut acc = h0_u;
+                for (idx, h_ast) in hs[1..].iter().enumerate() {
+                    let hi_u = self.lower_term_bidir(mctx, univs, self_ind, sc, h_ast, None, pos)?;
+                    let (ui, ai, lhs_i, rhs_i) =
+                        self.extract_eq_args_utm(mctx, sc, &hi_u, "同传", pos)?;
+                    mctx.unify_level(&u0, &ui).map_err(|e| {
+                        GeneralError::new(
+                            "E-GEN-EQSUGAR",
+                            pos,
+                            format!("「同传」第 {} 步等式宇宙阶不匹配: {}", idx + 2, e.msg),
+                        )
+                    })?;
+                    mctx.unify_tm(&mut self.sem, &sc.ctx, &a0, &ai).map_err(|e| {
+                        GeneralError::new(
+                            "E-GEN-EQSUGAR",
+                            pos,
+                            format!("「同传」第 {} 步等式载体类型不匹配: {}", idx + 2, e.msg),
+                        )
+                    })?;
+                    mctx.unify_tm(&mut self.sem, &sc.ctx, &cur_rhs, &lhs_i).map_err(|e| {
+                        GeneralError::new(
+                            "E-GEN-EQSUGAR",
+                            pos,
+                            format!("「同传」第 {} 步等式首尾未衔接: {}", idx + 2, e.msg),
+                        )
+                    })?;
+                    acc = UTm::apps(
+                        Self::build_head_utm(tg, vec![u0.clone()]),
+                        &[a0.clone(), start_lhs.clone(), cur_rhs.clone(), rhs_i.clone(), acc, hi_u],
+                    );
+                    cur_rhs = rhs_i;
+                }
+                Ok(Some(acc))
             }
             ("同映", [f, h]) => {
                 let Some(tg) = self.eq_sugar_target("同映", 2) else {
@@ -83,9 +123,12 @@ impl<'v> Lowerer<'v> {
                 let (u_lv, a_u, lhs_u, rhs_u) = self.extract_eq_args_utm(mctx, sc, &h_u, "同映", pos)?;
                 let f_ty = self.infer_utm(mctx, sc, &f_u, pos)?;
                 let f_w = self.whnf_utm(mctx, sc, &f_ty, pos)?;
-                let UTm::Pi(_, cod) = f_w else {
+                let UTm::Pi(dom, cod) = f_w else {
                     return Err(GeneralError::new("E-GEN-EQSUGAR", pos, "「同映」首参须为函数 `A → B`"));
                 };
+                mctx.unify_tm(&mut self.sem, &sc.ctx, &dom, &a_u).map_err(|e| {
+                    GeneralError::new("E-GEN-EQSUGAR", pos, format!("「同映」函数参数类型与等式载体不匹配: {}", e.msg))
+                })?;
                 let cod_tm = mctx
                     .zonk_tm_at(&cod, sc.ctx.len() + 1)
                     .map_err(|e| GeneralError::new("E-GEN-EQSUGAR", pos, e.msg))?;
@@ -106,6 +149,137 @@ impl<'v> Lowerer<'v> {
                     Self::build_head_utm(tg, vec![u_lv, v_lv]),
                     &[a_u, b_u, f_u, lhs_u, rhs_u, h_u],
                 )))
+            }
+            ("同映", all_args) if all_args.len() >= 3 => {
+                let Some(tg) = self.eq_sugar_target("同映", 2) else {
+                    return Ok(None);
+                };
+                // 6-argument disambiguation: if the first argument is a Type/Sort, fall
+                // through to explicit `同映 A B f a b h`.
+                if all_args.len() == 6 {
+                    let mut probe = mctx.clone();
+                    if let Ok(a0) = self.lower_term_bidir(&mut probe, univs, self_ind, sc, &all_args[0], None, pos) {
+                        if let Ok(t0) = self.infer_utm(&mut probe, sc, &a0, pos) {
+                            if matches!(self.whnf_utm(&probe, sc, &t0, pos), Ok(UTm::Sort(_))) {
+                                return Ok(None);
+                            }
+                        }
+                    }
+                }
+                let Some(trans_tg) = self.eq_sugar_target("同传", 1) else {
+                    return Err(GeneralError::new(
+                        "E-GEN-EQSUGAR",
+                        pos,
+                        "多元「同映(f, h1, h2, ...)」需要「同传」(eq_trans) 在作用域内",
+                    ));
+                };
+                let f_u = self.lower_term_bidir(mctx, univs, self_ind, sc, &all_args[0], None, pos)?;
+                let k = all_args.len() - 1;
+                let mut eqs = Vec::with_capacity(k);
+                for h_ast in &all_args[1..] {
+                    let h_u = self.lower_term_bidir(mctx, univs, self_ind, sc, h_ast, None, pos)?;
+                    let (u_j, dom_j, a_j, b_j) =
+                        self.extract_eq_args_utm(mctx, sc, &h_u, "同映", pos)?;
+                    eqs.push((u_j, dom_j, a_j, b_j, h_u));
+                }
+                let mut cur_ty = self.infer_utm(mctx, sc, &f_u, pos)?;
+                for (j, (_, dom_j, _, _, _)) in eqs.iter().enumerate() {
+                    let w = self.whnf_utm(mctx, sc, &cur_ty, pos)?;
+                    let UTm::Pi(dom, cod) = w else {
+                        return Err(GeneralError::new(
+                            "E-GEN-EQSUGAR",
+                            pos,
+                            format!("「同映」首参函数参数不足：需要至少 {k} 个非依赖参数"),
+                        ));
+                    };
+                    mctx.unify_tm(&mut self.sem, &sc.ctx, &dom, dom_j).map_err(|e| {
+                        GeneralError::new(
+                            "E-GEN-EQSUGAR",
+                            pos,
+                            format!("「同映」第 {} 个等式载体与函数参数类型不匹配: {}", j + 1, e.msg),
+                        )
+                    })?;
+                    let cod_tm = mctx
+                        .zonk_tm_at(&cod, sc.ctx.len() + 1)
+                        .map_err(|e| GeneralError::new("E-GEN-EQSUGAR", pos, e.msg))?;
+                    if has_var(&cod_tm, 0, 0, self.sem.steps())
+                        .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, m))?
+                    {
+                        return Err(GeneralError::new(
+                            "E-GEN-EQSUGAR",
+                            pos,
+                            format!(
+                                "「同映」第 {} 个参数位置为依赖函数类型；仅适用于非依赖函数 `A₁ → … → Aₖ → R`，依赖映射请改用显式 `(@ 同延 ...)`",
+                                j + 1
+                            ),
+                        ));
+                    }
+                    let next_tm = unshift(&cod_tm, 1, 0, 0, self.sem.steps())
+                        .map_err(|m| GeneralError::new("E-GEN-EQSUGAR", pos, m))?;
+                    cur_ty = UTm::from_tm(&next_tm);
+                }
+                let r_u = cur_ty;
+                let v_lv = self.sort_of_utm(mctx, sc, &r_u, pos)?;
+                let f_sh = f_u
+                    .shift(1, 0, 0)
+                    .map_err(|e| GeneralError::new("E-GEN-EQSUGAR", pos, e.msg))?;
+                let mut a_sh = Vec::with_capacity(k);
+                let mut b_sh = Vec::with_capacity(k);
+                for (_, _, a_j, b_j, _) in &eqs {
+                    a_sh.push(
+                        a_j.shift(1, 0, 0)
+                            .map_err(|e| GeneralError::new("E-GEN-EQSUGAR", pos, e.msg))?,
+                    );
+                    b_sh.push(
+                        b_j.shift(1, 0, 0)
+                            .map_err(|e| GeneralError::new("E-GEN-EQSUGAR", pos, e.msg))?,
+                    );
+                }
+                let mut start_lhs = f_u.clone();
+                for (_, _, a_j, _, _) in &eqs {
+                    start_lhs = UTm::app(start_lhs, a_j.clone());
+                }
+                let mut acc: Option<UTm> = None;
+                let mut prev_rhs = start_lhs.clone();
+                for j in 0..k {
+                    let (ref u_j, ref dom_j, ref a_j, ref b_j, ref h_j) = eqs[j];
+                    let mut body = f_sh.clone();
+                    for item_b in b_sh.iter().take(j) {
+                        body = UTm::app(body, item_b.clone());
+                    }
+                    body = UTm::app(body, UTm::Var(0));
+                    for item_a in a_sh.iter().skip(j + 1) {
+                        body = UTm::app(body, item_a.clone());
+                    }
+                    let ctx_lam = UTm::Lam(Box::new(dom_j.clone()), Box::new(body));
+                    let step_pf = UTm::apps(
+                        Self::build_head_utm(tg, vec![u_j.clone(), v_lv.clone()]),
+                        &[dom_j.clone(), r_u.clone(), ctx_lam, a_j.clone(), b_j.clone(), h_j.clone()],
+                    );
+                    let mut step_rhs = f_u.clone();
+                    for (_, _, _, bm, _) in eqs.iter().take(j + 1) {
+                        step_rhs = UTm::app(step_rhs, bm.clone());
+                    }
+                    for (_, _, am, _, _) in eqs.iter().skip(j + 1) {
+                        step_rhs = UTm::app(step_rhs, am.clone());
+                    }
+                    acc = Some(match acc {
+                        None => step_pf,
+                        Some(prev_acc) => UTm::apps(
+                            Self::build_head_utm(trans_tg, vec![v_lv.clone()]),
+                            &[
+                                r_u.clone(),
+                                start_lhs.clone(),
+                                prev_rhs.clone(),
+                                step_rhs.clone(),
+                                prev_acc,
+                                step_pf,
+                            ],
+                        ),
+                    });
+                    prev_rhs = step_rhs;
+                }
+                Ok(acc)
             }
             ("同延", [pred, h, pa]) => {
                 let Some(tg) = self.eq_sugar_target("同延", 1) else {
@@ -673,20 +847,103 @@ impl<'v> Lowerer<'v> {
                         &[ty_tm.clone(), rhs_tm.clone(), prev_tm.clone(), pf_tm],
                     )
                 }
-                EqJustification::Rewrite { eq, reverse } => {
+                EqJustification::Rewrite { eq, reverse, ctx } => {
                     let eq_u = self.lower_term_bidir(mctx, univs, self_ind, sc, eq, None, pos)?;
                     let eq_tm = mctx
                         .zonk_tm_at(&eq_u, sc.ctx.len())
                         .map_err(|e| GeneralError::new("E-GEN-REWRITE", pos, e.msg))?;
+                    let ctx_tm = match ctx {
+                        Some(c) => {
+                            let zctx_hint = zonked_ctx(mctx, sc);
+                            let ctx_exp = eq_carrier_hint(&mut self.sem, &zctx_hint, comb.eq, &eq_tm)
+                                .and_then(|car| {
+                                    let ty_sh = ty_u.shift(1, 0, 0).ok()?;
+                                    Some(UTm::Pi(Box::new(UTm::from_tm(&car)), Box::new(ty_sh)))
+                                });
+                            let c_u = self.lower_term_bidir(
+                                mctx,
+                                univs,
+                                self_ind,
+                                sc,
+                                c,
+                                ctx_exp.as_ref(),
+                                pos,
+                            )?;
+                            Some(
+                                mctx.zonk_tm_at(&c_u, sc.ctx.len())
+                                    .map_err(|e| GeneralError::new("E-GEN-REWRITE", pos, e.msg))?,
+                            )
+                        }
+                        None => None,
+                    };
                     let zctx = zonked_ctx(mctx, sc);
-                    let sol = plan_rewrite(
+                    let sol = match ctx_tm {
+                        Some(ref cf) => plan_contextual_rewrite(
+                            &mut self.sem,
+                            &zctx,
+                            comb.eq,
+                            &prev_tm,
+                            &rhs_tm,
+                            &eq_tm,
+                            cf,
+                            *reverse,
+                            comb,
+                        ),
+                        None => plan_rewrite(
+                            &mut self.sem,
+                            &zctx,
+                            comb.eq,
+                            &prev_tm,
+                            &rhs_tm,
+                            &eq_tm,
+                            *reverse,
+                            comb,
+                        ),
+                    }
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    sol.proof_tm
+                }
+                EqJustification::RewriteChain(items) => {
+                    let mut lowered_items = Vec::with_capacity(items.len());
+                    for item in items {
+                        let eq_u = self.lower_term_bidir(mctx, univs, self_ind, sc, &item.eq, None, pos)?;
+                        let eq_tm = mctx
+                            .zonk_tm_at(&eq_u, sc.ctx.len())
+                            .map_err(|e| GeneralError::new("E-GEN-REWRITE", pos, e.msg))?;
+                        let ctx_tm = match &item.ctx {
+                            Some(c) => {
+                                let zctx_hint = zonked_ctx(mctx, sc);
+                                let ctx_exp = eq_carrier_hint(&mut self.sem, &zctx_hint, comb.eq, &eq_tm)
+                                    .and_then(|car| {
+                                        let ty_sh = ty_u.shift(1, 0, 0).ok()?;
+                                        Some(UTm::Pi(Box::new(UTm::from_tm(&car)), Box::new(ty_sh)))
+                                    });
+                                let c_u = self.lower_term_bidir(
+                                    mctx,
+                                    univs,
+                                    self_ind,
+                                    sc,
+                                    c,
+                                    ctx_exp.as_ref(),
+                                    pos,
+                                )?;
+                                Some(
+                                    mctx.zonk_tm_at(&c_u, sc.ctx.len())
+                                        .map_err(|e| GeneralError::new("E-GEN-REWRITE", pos, e.msg))?,
+                                )
+                            }
+                            None => None,
+                        };
+                        lowered_items.push((eq_tm, item.reverse, ctx_tm));
+                    }
+                    let zctx = zonked_ctx(mctx, sc);
+                    let sol = plan_rewrite_chain(
                         &mut self.sem,
                         &zctx,
                         comb.eq,
                         &prev_tm,
                         &rhs_tm,
-                        &eq_tm,
-                        *reverse,
+                        &lowered_items,
                         comb,
                     )
                     .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;

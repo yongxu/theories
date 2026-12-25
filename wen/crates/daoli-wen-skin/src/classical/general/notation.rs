@@ -71,6 +71,14 @@ pub struct GenArm {
     pub body: GenTerm,
 }
 
+/// One item inside a sequential rewrite/transport chain (`换 [r1, r2, ...]`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct RewriteItem {
+    pub eq: GenTerm,
+    pub reverse: bool,
+    pub ctx: Option<GenTerm>,
+}
+
 /// Justification for a step in an equational proof chain (`步证`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum EqJustification {
@@ -80,8 +88,10 @@ pub enum EqJustification {
     Proof(GenTerm),
     /// Reversed equality proof (`由 逆 <pf>`).
     SymProof(GenTerm),
-    /// Single-step equational rewrite (`由 换 <eq>` / `由 逆换 <eq>`).
-    Rewrite { eq: GenTerm, reverse: bool },
+    /// Single-step equational rewrite (`由 换 <eq> [于 <ctx>]` / `由 逆换 <eq> [于 <ctx>]`).
+    Rewrite { eq: GenTerm, reverse: bool, ctx: Option<GenTerm> },
+    /// Sequential equational rewrite chain (`由 换 [r1, r2, ...]`).
+    RewriteChain(Vec<RewriteItem>),
 }
 
 /// A step in an equational proof chain (`步证`).
@@ -181,10 +191,16 @@ pub enum GenTerm {
     Construct(Vec<GenTerm>),
     /// `展`: definitional reflexivity.
     Refl,
-    /// `换 <eq> 得 <body>` or `逆换 <eq> 得 <body>`: predicate transport / rewrite.
+    /// `换 <eq> [于 <pred>] 得 <body>` or `逆换 <eq> [于 <pred>] 得 <body>`: predicate transport / rewrite.
     Rewrite {
         eq: Box<GenTerm>,
         reverse: bool,
+        ctx: Option<Box<GenTerm>>,
+        body: Box<GenTerm>,
+    },
+    /// `换 [r1, r2, ...] 得 <body>`: sequential predicate transport chain.
+    RewriteChain {
+        steps: Vec<RewriteItem>,
         body: Box<GenTerm>,
     },
     /// `改 甲、乙 为 v、w; body`: in `body` the stated 甲 and 乙, and the words that carry
@@ -901,7 +917,20 @@ impl<'a> SlotAudit<'a> {
                     match &st.justification {
                         EqJustification::DefEq => {}
                         EqJustification::Proof(pf) | EqJustification::SymProof(pf) => self.check(pf)?,
-                        EqJustification::Rewrite { eq, .. } => self.check(eq)?,
+                        EqJustification::Rewrite { eq, ctx, .. } => {
+                            self.check(eq)?;
+                            if let Some(c) = ctx {
+                                self.check(c)?;
+                            }
+                        }
+                        EqJustification::RewriteChain(items) => {
+                            for item in items {
+                                self.check(&item.eq)?;
+                                if let Some(c) = &item.ctx {
+                                    self.check(c)?;
+                                }
+                            }
+                        }
                     }
                 }
                 Ok(())
@@ -916,8 +945,20 @@ impl<'a> SlotAudit<'a> {
                 self.check(scrutinee)?;
                 self.check(body)
             }
-            GenTerm::Rewrite { eq, body, .. } => {
+            GenTerm::Rewrite { eq, ctx, body, .. } => {
                 self.check(eq)?;
+                if let Some(c) = ctx {
+                    self.check(c)?;
+                }
+                self.check(body)
+            }
+            GenTerm::RewriteChain { steps, body } => {
+                for item in steps {
+                    self.check(&item.eq)?;
+                    if let Some(c) = &item.ctx {
+                        self.check(c)?;
+                    }
+                }
                 self.check(body)
             }
         }
@@ -1054,8 +1095,19 @@ fn collect_slot_enclosing(
                     EqJustification::Proof(pf) | EqJustification::SymProof(pf) => {
                         collect_slot_enclosing(pf, binders, ty_owners, active, out);
                     }
-                    EqJustification::Rewrite { eq, .. } => {
+                    EqJustification::Rewrite { eq, ctx, .. } => {
                         collect_slot_enclosing(eq, binders, ty_owners, active, out);
+                        if let Some(c) = ctx {
+                            collect_slot_enclosing(c, binders, ty_owners, active, out);
+                        }
+                    }
+                    EqJustification::RewriteChain(items) => {
+                        for item in items {
+                            collect_slot_enclosing(&item.eq, binders, ty_owners, active, out);
+                            if let Some(c) = &item.ctx {
+                                collect_slot_enclosing(c, binders, ty_owners, active, out);
+                            }
+                        }
                     }
                 }
             }
@@ -1069,8 +1121,20 @@ fn collect_slot_enclosing(
             collect_slot_enclosing(scrutinee, binders, ty_owners, active, out);
             collect_slot_enclosing(body, binders, ty_owners, active, out);
         }
-        GenTerm::Rewrite { eq, body, .. } => {
+        GenTerm::Rewrite { eq, ctx, body, .. } => {
             collect_slot_enclosing(eq, binders, ty_owners, active, out);
+            if let Some(c) = ctx {
+                collect_slot_enclosing(c, binders, ty_owners, active, out);
+            }
+            collect_slot_enclosing(body, binders, ty_owners, active, out);
+        }
+        GenTerm::RewriteChain { steps, body } => {
+            for item in steps {
+                collect_slot_enclosing(&item.eq, binders, ty_owners, active, out);
+                if let Some(c) = &item.ctx {
+                    collect_slot_enclosing(c, binders, ty_owners, active, out);
+                }
+            }
             collect_slot_enclosing(body, binders, ty_owners, active, out);
         }
     }
@@ -1162,8 +1226,19 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
                     EqJustification::Proof(pf) | EqJustification::SymProof(pf) => {
                         collect_slots(pf, out);
                     }
-                    EqJustification::Rewrite { eq, .. } => {
+                    EqJustification::Rewrite { eq, ctx, .. } => {
                         collect_slots(eq, out);
+                        if let Some(c) = ctx {
+                            collect_slots(c, out);
+                        }
+                    }
+                    EqJustification::RewriteChain(items) => {
+                        for item in items {
+                            collect_slots(&item.eq, out);
+                            if let Some(c) = &item.ctx {
+                                collect_slots(c, out);
+                            }
+                        }
                     }
                 }
             }
@@ -1182,8 +1257,20 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
                 collect_slots(e, out);
             }
         }
-        GenTerm::Rewrite { eq, body, .. } => {
+        GenTerm::Rewrite { eq, ctx, body, .. } => {
             collect_slots(eq, out);
+            if let Some(c) = ctx {
+                collect_slots(c, out);
+            }
+            collect_slots(body, out);
+        }
+        GenTerm::RewriteChain { steps, body } => {
+            for item in steps {
+                collect_slots(&item.eq, out);
+                if let Some(c) = &item.ctx {
+                    collect_slots(c, out);
+                }
+            }
             collect_slots(body, out);
         }
     }
@@ -1236,14 +1323,42 @@ pub(super) fn each_part(t: &GenTerm, see: &mut dyn FnMut(&GenTerm)) {
                 each_part(&st.rhs, see);
                 match &st.justification {
                     EqJustification::DefEq => {}
-                    EqJustification::Proof(e) | EqJustification::SymProof(e)
-                    | EqJustification::Rewrite { eq: e, .. } => each_part(e, see),
+                    EqJustification::Proof(e) | EqJustification::SymProof(e) => each_part(e, see),
+                    EqJustification::Rewrite { eq: e, ctx, .. } => {
+                        each_part(e, see);
+                        if let Some(c) = ctx {
+                            each_part(c, see);
+                        }
+                    }
+                    EqJustification::RewriteChain(items) => {
+                        for item in items {
+                            each_part(&item.eq, see);
+                            if let Some(c) = &item.ctx {
+                                each_part(c, see);
+                            }
+                        }
+                    }
                 }
             }
         }
         GenTerm::RuleCall { args, .. } | GenTerm::Construct(args) => args.iter().for_each(|a| each_part(a, see)),
         GenTerm::Unpack { scrutinee, body, .. } => [scrutinee, body].into_iter().for_each(|e| each_part(e, see)),
-        GenTerm::Rewrite { eq, body, .. } => [eq, body].into_iter().for_each(|e| each_part(e, see)),
+        GenTerm::Rewrite { eq, ctx, body, .. } => {
+            each_part(eq, see);
+            if let Some(c) = ctx {
+                each_part(c, see);
+            }
+            each_part(body, see);
+        }
+        GenTerm::RewriteChain { steps, body } => {
+            for item in steps {
+                each_part(&item.eq, see);
+                if let Some(c) = &item.ctx {
+                    each_part(c, see);
+                }
+            }
+            each_part(body, see);
+        }
         GenTerm::Change { what, body } => {
             what.iter().for_each(|(_, v)| each_part(v, see));
             each_part(body, see);
@@ -1380,8 +1495,19 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
                     EqJustification::Proof(pf) | EqJustification::SymProof(pf) => {
                         free_idents(pf, bound, out);
                     }
-                    EqJustification::Rewrite { eq, .. } => {
+                    EqJustification::Rewrite { eq, ctx, .. } => {
                         free_idents(eq, bound, out);
+                        if let Some(c) = ctx {
+                            free_idents(c, bound, out);
+                        }
+                    }
+                    EqJustification::RewriteChain(items) => {
+                        for item in items {
+                            free_idents(&item.eq, bound, out);
+                            if let Some(c) = &item.ctx {
+                                free_idents(c, bound, out);
+                            }
+                        }
                     }
                 }
             }
@@ -1405,8 +1531,20 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
                 free_idents(e, bound, out);
             }
         }
-        GenTerm::Rewrite { eq, body, .. } => {
+        GenTerm::Rewrite { eq, ctx, body, .. } => {
             free_idents(eq, bound, out);
+            if let Some(c) = ctx {
+                free_idents(c, bound, out);
+            }
+            free_idents(body, bound, out);
+        }
+        GenTerm::RewriteChain { steps, body } => {
+            for item in steps {
+                free_idents(&item.eq, bound, out);
+                if let Some(c) = &item.ctx {
+                    free_idents(c, bound, out);
+                }
+            }
             free_idents(body, bound, out);
         }
     }
@@ -1767,10 +1905,21 @@ fn rename_rec(
                         EqJustification::DefEq => EqJustification::DefEq,
                         EqJustification::Proof(pf) => EqJustification::Proof(rename_rec(pf, renames, blocked, avoid)),
                         EqJustification::SymProof(pf) => EqJustification::SymProof(rename_rec(pf, renames, blocked, avoid)),
-                        EqJustification::Rewrite { eq, reverse } => EqJustification::Rewrite {
+                        EqJustification::Rewrite { eq, reverse, ctx } => EqJustification::Rewrite {
                             eq: rename_rec(eq, renames, blocked, avoid),
                             reverse: *reverse,
+                            ctx: ctx.as_ref().map(|c| rename_rec(c, renames, blocked, avoid)),
                         },
+                        EqJustification::RewriteChain(items) => EqJustification::RewriteChain(
+                            items
+                                .iter()
+                                .map(|item| RewriteItem {
+                                    eq: rename_rec(&item.eq, renames, blocked, avoid),
+                                    reverse: item.reverse,
+                                    ctx: item.ctx.as_ref().map(|c| rename_rec(c, renames, blocked, avoid)),
+                                })
+                                .collect(),
+                        ),
                     },
                 })
                 .collect(),
@@ -1791,9 +1940,21 @@ fn rename_rec(
         GenTerm::Construct(elems) => GenTerm::Construct(
             elems.iter().map(|e| rename_rec(e, renames, blocked, avoid)).collect(),
         ),
-        GenTerm::Rewrite { eq, reverse, body } => GenTerm::Rewrite {
+        GenTerm::Rewrite { eq, reverse, ctx, body } => GenTerm::Rewrite {
             eq: Box::new(rename_rec(eq, renames, blocked, avoid)),
             reverse: *reverse,
+            ctx: ctx.as_ref().map(|c| Box::new(rename_rec(c, renames, blocked, avoid))),
+            body: Box::new(rename_rec(body, renames, blocked, avoid)),
+        },
+        GenTerm::RewriteChain { steps, body } => GenTerm::RewriteChain {
+            steps: steps
+                .iter()
+                .map(|item| RewriteItem {
+                    eq: rename_rec(&item.eq, renames, blocked, avoid),
+                    reverse: item.reverse,
+                    ctx: item.ctx.as_ref().map(|c| rename_rec(c, renames, blocked, avoid)),
+                })
+                .collect(),
             body: Box::new(rename_rec(body, renames, blocked, avoid)),
         },
         GenTerm::Change { what, body } => GenTerm::Change {
@@ -2010,10 +2171,21 @@ fn subst_slots(t: &GenTerm, ctx: &SubstCtx<'_>, state: &mut SubstState) -> GenTe
                         EqJustification::DefEq => EqJustification::DefEq,
                         EqJustification::Proof(pf) => EqJustification::Proof(subst_slots(pf, ctx, state)),
                         EqJustification::SymProof(pf) => EqJustification::SymProof(subst_slots(pf, ctx, state)),
-                        EqJustification::Rewrite { eq, reverse } => EqJustification::Rewrite {
+                        EqJustification::Rewrite { eq, reverse, ctx: rw_ctx } => EqJustification::Rewrite {
                             eq: subst_slots(eq, ctx, state),
                             reverse: *reverse,
+                            ctx: rw_ctx.as_ref().map(|c| subst_slots(c, ctx, state)),
                         },
+                        EqJustification::RewriteChain(items) => EqJustification::RewriteChain(
+                            items
+                                .iter()
+                                .map(|item| RewriteItem {
+                                    eq: subst_slots(&item.eq, ctx, state),
+                                    reverse: item.reverse,
+                                    ctx: item.ctx.as_ref().map(|c| subst_slots(c, ctx, state)),
+                                })
+                                .collect(),
+                        ),
                     },
                 })
                 .collect(),
@@ -2044,9 +2216,21 @@ fn subst_slots(t: &GenTerm, ctx: &SubstCtx<'_>, state: &mut SubstState) -> GenTe
         GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => {
             subst_slots(e, ctx, state)
         }
-        GenTerm::Rewrite { eq, reverse, body } => GenTerm::Rewrite {
+        GenTerm::Rewrite { eq, reverse, ctx: rw_ctx, body } => GenTerm::Rewrite {
             eq: Box::new(subst_slots(eq, ctx, state)),
             reverse: *reverse,
+            ctx: rw_ctx.as_ref().map(|c| Box::new(subst_slots(c, ctx, state))),
+            body: Box::new(subst_slots(body, ctx, state)),
+        },
+        GenTerm::RewriteChain { steps, body } => GenTerm::RewriteChain {
+            steps: steps
+                .iter()
+                .map(|item| RewriteItem {
+                    eq: subst_slots(&item.eq, ctx, state),
+                    reverse: item.reverse,
+                    ctx: item.ctx.as_ref().map(|c| subst_slots(c, ctx, state)),
+                })
+                .collect(),
             body: Box::new(subst_slots(body, ctx, state)),
         },
     }
@@ -2134,9 +2318,16 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
                     EqJustification::DefEq => String::from("展"),
                     EqJustification::Proof(pf) => fmt_gen_term(pf),
                     EqJustification::SymProof(pf) => format!("逆 {}", fmt_gen_term(pf)),
-                    EqJustification::Rewrite { eq, reverse } => {
+                    EqJustification::Rewrite { eq, reverse, ctx } => {
                         let kw = if *reverse { "逆换" } else { "换" };
-                        format!("{} {}", kw, fmt_gen_term(eq))
+                        match ctx {
+                            Some(c) => format!("{} {} 于 {}", kw, fmt_gen_term(eq), fmt_gen_term(c)),
+                            None => format!("{} {}", kw, fmt_gen_term(eq)),
+                        }
+                    }
+                    EqJustification::RewriteChain(items) => {
+                        let ps: Vec<String> = items.iter().map(fmt_rewrite_item).collect();
+                        format!("换 [{}]", ps.join(", "))
                     }
                 };
                 s.push_str(&format!(" = {} 由 {}", fmt_gen_term(&st.rhs), just));
@@ -2157,9 +2348,16 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
             format!("成({})", ps.join(", "))
         }
         GenTerm::Refl => String::from("展"),
-        GenTerm::Rewrite { eq, reverse, body } => {
+        GenTerm::Rewrite { eq, reverse, ctx, body } => {
             let kw = if *reverse { "逆换" } else { "换" };
-            format!("{} {} 得 {}", kw, fmt_gen_term(eq), fmt_gen_term(body))
+            match ctx {
+                Some(c) => format!("{} {} 于 {} 得 {}", kw, fmt_gen_term(eq), fmt_gen_term(c), fmt_gen_term(body)),
+                None => format!("{} {} 得 {}", kw, fmt_gen_term(eq), fmt_gen_term(body)),
+            }
+        }
+        GenTerm::RewriteChain { steps, body } => {
+            let ps: Vec<String> = steps.iter().map(fmt_rewrite_item).collect();
+            format!("换 [{}] 得 {}", ps.join(", "), fmt_gen_term(body))
         }
         GenTerm::Change { what, body } => {
             let names: Vec<&str> = what.iter().map(|(n, _)| n.as_str()).collect();
@@ -2167,6 +2365,14 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
             format!("(改 {} 为 {}; {})", names.join("、"), vals.join("、"), fmt_gen_term(body))
         }
         GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } => fmt_gen_term(e),
+    }
+}
+
+fn fmt_rewrite_item(item: &RewriteItem) -> String {
+    let prefix = if item.reverse { "逆 " } else { "" };
+    match &item.ctx {
+        Some(c) => format!("{}{} 于 {}", prefix, fmt_gen_term(&item.eq), fmt_gen_term(c)),
+        None => format!("{}{}", prefix, fmt_gen_term(&item.eq)),
     }
 }
 

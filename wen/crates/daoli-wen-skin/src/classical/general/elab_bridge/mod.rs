@@ -40,7 +40,10 @@ use super::notation::{
 };
 use super::parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stmt};
 use super::precedence::PrecTable;
-use super::rewrite::{def_eq_ground, plan_rewrite, plan_transport, EqCombinators};
+use super::rewrite::{
+    def_eq_ground, eq_carrier_hint, plan_contextual_rewrite, plan_contextual_transport, plan_rewrite,
+    plan_rewrite_chain, plan_transport, plan_transport_chain, EqCombinators,
+};
 use super::unify::{
     fits, inspect_single_ctor, plan_construct_arity, stopped, ConstructPlan, MetaCtx, ULevel, UTm,
 };

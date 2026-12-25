@@ -711,7 +711,8 @@ impl<'v> Lowerer<'v> {
                         EqJustification::Proof(pf) => self.lower_term(univs, self_ind, sc, pf, pos)?,
                         EqJustification::DefEq
                         | EqJustification::SymProof(_)
-                        | EqJustification::Rewrite { .. } => {
+                        | EqJustification::Rewrite { .. }
+                        | EqJustification::RewriteChain(_) => {
                             let mut mctx = MetaCtx::new();
                             let out_u = self.lower_eq_chain_bidir(
                                 &mut mctx, univs, self_ind, sc, start, steps, pos,
@@ -824,7 +825,12 @@ impl<'v> Lowerer<'v> {
             GenTerm::Unpack { scrutinee, binders, body } => {
                 self.lower_unpack(univs, self_ind, sc, scrutinee, binders, body, pos)
             }
-            GenTerm::Hole | GenTerm::Omitted | GenTerm::Construct(_) | GenTerm::Refl | GenTerm::Rewrite { .. } => {
+            GenTerm::Hole
+            | GenTerm::Omitted
+            | GenTerm::Construct(_)
+            | GenTerm::Refl
+            | GenTerm::Rewrite { .. }
+            | GenTerm::RewriteChain { .. } => {
                 let mut mctx = MetaCtx::new();
                 let out_u = self.lower_term_bidir(&mut mctx, univs, self_ind, sc, t, None, pos)?;
                 let out_tm = mctx

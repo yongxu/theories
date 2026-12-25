@@ -25,7 +25,8 @@ impl<'v> Lowerer<'v> {
             | GenTerm::Omitted
             | GenTerm::Construct(_)
             | GenTerm::Refl
-            | GenTerm::Rewrite { .. } => true,
+            | GenTerm::Rewrite { .. }
+            | GenTerm::RewriteChain { .. } => true,
             GenTerm::Ident(_) | GenTerm::Word(_) => {
                 let Some((name, None)) = sc.word(t) else {
                     return false;
@@ -66,7 +67,12 @@ impl<'v> Lowerer<'v> {
                         ) && self
                             .eq_sugar_target(name, if name == "同映" { 2 } else { 1 })
                             .is_some();
-                        if !is_eq_sugar && self.target_univ_count(tg).unwrap_or(0) > 0 {
+                        let is_variadic_eq_sugar = matches!(name, "同传" | "同映")
+                            && args.len() >= 3
+                            && self
+                                .eq_sugar_target(name, if name == "同映" { 2 } else { 1 })
+                                .is_some();
+                        if is_variadic_eq_sugar || (!is_eq_sugar && self.target_univ_count(tg).unwrap_or(0) > 0) {
                             return true;
                         }
                     }
@@ -92,7 +98,10 @@ impl<'v> Lowerer<'v> {
                     || steps.iter().any(|st| {
                         self.term_uses_bidir(sc, &st.rhs)
                             || match &st.justification {
-                                EqJustification::DefEq | EqJustification::SymProof(_) | EqJustification::Rewrite { .. } => true,
+                                EqJustification::DefEq
+                                | EqJustification::SymProof(_)
+                                | EqJustification::Rewrite { .. }
+                                | EqJustification::RewriteChain(_) => true,
                                 EqJustification::Proof(pf) => self.term_uses_bidir(sc, pf),
                             }
                     })
@@ -198,6 +207,7 @@ impl<'v> Lowerer<'v> {
         Ok(EqCombinators {
             eq,
             eq_symm: req("同对")?,
+            eq_trans: req("同传")?,
             eq_cong: req("同映")?,
             eq_subst: req("同延")?,
         })
@@ -641,7 +651,7 @@ impl<'v> Lowerer<'v> {
                     .map_err(|e| GeneralError::new("E-GEN-REFL", pos, format!("「展」两边不等: {}", e.msg)))?;
                 Ok(UTm::apps(UTm::Ctor(eq_g, 0, vec![u_lv]), &[a_ty, lhs]))
             }
-            GenTerm::Rewrite { eq, reverse, body } => {
+            GenTerm::Rewrite { eq, reverse, ctx, body } => {
                 let exp_u = expected.ok_or_else(|| {
                     GeneralError::new(
                         "E-GEN-REWRITE",
@@ -656,21 +666,114 @@ impl<'v> Lowerer<'v> {
                 let eq_tm = mctx
                     .zonk_tm_at(&eq_u, sc.ctx.len())
                     .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                let comb = self.eq_combinators(pos)?;
+                let pred_tm = match ctx {
+                    Some(c) => {
+                        let zctx_hint = zonked_ctx(mctx, sc);
+                        let pred_exp = eq_carrier_hint(&mut self.sem, &zctx_hint, comb.eq, &eq_tm).map(|car| {
+                            UTm::Pi(Box::new(UTm::from_tm(&car)), Box::new(UTm::Sort(ULevel::Zero)))
+                        });
+                        let c_u = self.lower_term_bidir(
+                            mctx,
+                            univs,
+                            self_ind,
+                            sc,
+                            c,
+                            pred_exp.as_ref(),
+                            pos,
+                        )?;
+                        Some(
+                            mctx.zonk_tm_at(&c_u, sc.ctx.len())
+                                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?,
+                        )
+                    }
+                    None => None,
+                };
                 let body_u = self.lower_term_bidir(mctx, univs, self_ind, sc, body, None, pos)?;
                 let body_tm = mctx
                     .zonk_tm_at(&body_u, sc.ctx.len())
                     .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-                let comb = self.eq_combinators(pos)?;
                 self.propagate_meta_sorts(mctx, sc);
                 let zctx = zonked_ctx(mctx, sc);
-                let sol = plan_transport(
+                let sol = match pred_tm {
+                    Some(ref pred) => plan_contextual_transport(
+                        &mut self.sem,
+                        &zctx,
+                        comb,
+                        &exp_tm,
+                        &body_tm,
+                        &eq_tm,
+                        pred,
+                        *reverse,
+                    ),
+                    None => plan_transport(
+                        &mut self.sem,
+                        &zctx,
+                        comb,
+                        &exp_tm,
+                        &body_tm,
+                        &eq_tm,
+                        *reverse,
+                    ),
+                }
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                Ok(UTm::from_tm(&sol.proof_tm))
+            }
+            GenTerm::RewriteChain { steps, body } => {
+                let exp_u = expected.ok_or_else(|| {
+                    GeneralError::new(
+                        "E-GEN-REWRITE",
+                        pos,
+                        "「换 [...] 得 ...」需要期望目标类型",
+                    )
+                })?;
+                let exp_tm = mctx
+                    .zonk_tm_at(exp_u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                let comb = self.eq_combinators(pos)?;
+                let mut lowered_items = Vec::with_capacity(steps.len());
+                for item in steps {
+                    let eq_u = self.lower_term_bidir(mctx, univs, self_ind, sc, &item.eq, None, pos)?;
+                    let eq_tm = mctx
+                        .zonk_tm_at(&eq_u, sc.ctx.len())
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    let pred_tm = match &item.ctx {
+                        Some(c) => {
+                            let zctx_hint = zonked_ctx(mctx, sc);
+                            let pred_exp = eq_carrier_hint(&mut self.sem, &zctx_hint, comb.eq, &eq_tm).map(|car| {
+                                UTm::Pi(Box::new(UTm::from_tm(&car)), Box::new(UTm::Sort(ULevel::Zero)))
+                            });
+                            let c_u = self.lower_term_bidir(
+                                mctx,
+                                univs,
+                                self_ind,
+                                sc,
+                                c,
+                                pred_exp.as_ref(),
+                                pos,
+                            )?;
+                            Some(
+                                mctx.zonk_tm_at(&c_u, sc.ctx.len())
+                                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?,
+                            )
+                        }
+                        None => None,
+                    };
+                    lowered_items.push((eq_tm, item.reverse, pred_tm));
+                }
+                let body_u = self.lower_term_bidir(mctx, univs, self_ind, sc, body, None, pos)?;
+                let body_tm = mctx
+                    .zonk_tm_at(&body_u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                self.propagate_meta_sorts(mctx, sc);
+                let zctx = zonked_ctx(mctx, sc);
+                let sol = plan_transport_chain(
                     &mut self.sem,
                     &zctx,
                     comb,
                     &exp_tm,
                     &body_tm,
-                    &eq_tm,
-                    *reverse,
+                    &lowered_items,
                 )
                 .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
                 Ok(UTm::from_tm(&sol.proof_tm))

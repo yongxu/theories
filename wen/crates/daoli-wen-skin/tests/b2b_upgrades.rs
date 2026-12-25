@@ -646,3 +646,302 @@ fn deterministic_implicits_ctor_fields_higher_order_local_and_a1_refusals() {
     .unwrap_err();
     assert_eq!(e_ctor_untyped.code, "E-GEN-SYNTAX", "got {e_ctor_untyped}");
 }
+
+#[test]
+fn upgrade4_variadic_trans_and_multi_arg_cong_with_6arg_fallback() {
+    let src = r#"
+篇 B2B-EQSUGAR 「多元同传同映」 「B2bEqSugar」。
+引 通用记法。
+
+// 1) Variadic 同传 (4 equalities)
+律曰 四步同传|trans4 (a b c d e : 数) (h1 : a = b) (h2 : b = c) (h3 : c = d) (h4 : d = e) : a = e
+  证 := 同传(h1, h2, h3, h4)。
+
+// 2) Variadic 同传 with 6 equalities (must NOT be misclassified as explicit 6-arg call)
+律曰 六步同传|trans6 (x0 x1 x2 x3 x4 x5 x6 : 数)
+    (h1 : x0 = x1) (h2 : x1 = x2) (h3 : x2 = x3)
+    (h4 : x3 = x4) (h5 : x4 = x5) (h6 : x5 = x6) : x0 = x6
+  证 := 同传(h1, h2, h3, h4, h5, h6)。
+
+// 3) Explicit 6-arg fallback: 同传 A a b c h1 h2
+律曰 显式六参同传|explicit_trans6 (a b c : 数) (h1 : a = b) (h2 : b = c) : a = c
+  证 := 同传 数 a b c h1 h2。
+
+// 4) Multi-arg 同映 (2 args: 数加)
+律曰 二元同映|cong2 (a b c d : 数) (h1 : a = b) (h2 : c = d) : a + c = b + d
+  证 := 同映(数加, h1, h2)。
+
+// 5) Multi-arg 同映 (3 args, mixed domain types)
+定义 三合|tri_combine (x : 数) (flag : 然否) (y : 数) : 数 :=
+  析 flag 归 (λ (_ : 然否) => 数) { | 真然 => x + y | 假然 => y }。
+
+律曰 三元同映|cong3 (a b : 数) (p q : 然否) (c d : 数)
+    (h1 : a = b) (h2 : p = q) (h3 : c = d) : 三合 a p c = 三合 b q d
+  证 := 同映(三合, h1, h2, h3)。
+
+// 6) Explicit 6-arg fallback: 同映 A B f a b h
+律曰 显式六参同映|explicit_cong6 (f : 数 → 数) (a b : 数) (h : a = b) : f a = f b
+  证 := 同映 数 数 f a b h。
+"#;
+    let bundle = compile_document(src).expect("variadic 同传/同映 & 6-arg fallback must compile");
+    let ch = &bundle.chapters[0];
+    assert_eq!(ch.wall_bits, 0);
+    assert!(ch.dual_edition_verified);
+
+    // Negative 1: Dependent function refused by multi-arg 同映
+    let e_dep = compile_document(
+        r#"
+篇 EQS-N1。
+引 通用记法。
+立型 依盒|DepBox (n : 数) : Type 0 构 依盒立|DepBox.mk (k : 数) : 依盒 n。
+定义 依函|dep_fn (n : 数) (b : 依盒 n) : 依盒 n := b。
+律曰 bad (a b : 数) (h1 : a = b) (x y : 依盒 a) (h2 : x = y) : 依函 a x = 依函 a y
+  证 := 同映(依函, h1, h2)。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_dep.code, "E-GEN-EQSUGAR", "got {e_dep}");
+
+    // Negative 2: Mismatched endpoints in variadic 同传 refused
+    let e_mismatch = compile_document(
+        r#"
+篇 EQS-N2。
+引 通用记法。
+律曰 bad (a b c d : 数) (h1 : a = b) (h2 : c = d) (h3 : d = a) : a = a
+  证 := 同传(h1, h2, h3)。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_mismatch.code, "E-GEN-EQSUGAR", "got {e_mismatch}");
+}
+
+#[test]
+fn upgrade4_contextual_rewrite_and_transport_resolving_rule_a1() {
+    // 1) Baseline: bare `由 换 加零右` on `(a + 0) + 0 = a + 0` MUST fail with Rule A1 ambiguity
+    let e_ambig = compile_document(
+        r#"
+篇 CTX-AMBIG。
+引 通用记法。
+律曰 amb (a : 数) : (a + 0) + 0 = a + 0
+  证以步：
+    起 (a + 0) + 0
+     = a + 0 由 换 加零右
+    止。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_ambig.code, "E-GEN-REWRITE-AMBIGUOUS", "got {e_ambig}");
+
+    // 2) Positive: explicit `于 <ctx>` resolves Rule A1 in BOTH inner and outer positions,
+    //    supports reverse `逆换 ... 于 <ctx>`, and supports contextual transport `换 ... 于 P 得 pf`.
+    let src = r#"
+篇 B2B-CTX-RW 「带上下文换写」 「B2bCtxRw」。
+引 通用记法。
+
+// Resolve Rule A1 by picking inner redex: ctx = λ z => z + 0
+律曰 内层消歧|inner_ctx (a : 数) : (a + 0) + 0 = a + 0
+  证以步：
+    起 (a + 0) + 0
+     = a + 0 由 换 加零右 于 (λ z => z + 0)
+    止。
+
+// Resolve Rule A1 by picking outer redex: ctx = λ z => z
+律曰 外层消歧|outer_ctx (a : 数) : (a + 0) + 0 = a + 0
+  证以步：
+    起 (a + 0) + 0
+     = a + 0 由 换 加零右 于 (λ z => z)
+    止。
+
+// Contextual reverse rewrite: a + 0 = (a + 0) + 0 via inner context
+律曰 逆向带境|rev_ctx (a : 数) : a + 0 = (a + 0) + 0
+  证以步：
+    起 a + 0
+     = (a + 0) + 0 由 逆换 加零右 于 (λ z => z + 0)
+    止。
+
+// Contextual predicate transport resolving Rule A1 ambiguity
+律曰 带境传输|ctx_transport (a : 数) (pf : (a + 0) + 0 = (a + 0) + 0) : a + 0 = (a + 0) + 0
+  证 := 换 加零右 于 (λ z => z + 0 = (a + 0) + 0) 得 pf。
+
+// Contextual reverse predicate transport
+律曰 逆向带境传输|rev_ctx_transport (a b : 数) (h : a = b) (pf : b = 0) : a = 0
+  证 := 逆换 h 于 (λ z => z = 0) 得 pf。
+"#;
+    let bundle = compile_document(src).expect("contextual rewrite & transport must compile");
+    let ch = &bundle.chapters[0];
+    assert_eq!(ch.wall_bits, 0);
+    assert!(ch.dual_edition_verified);
+
+    // Negative 1: Non-function `于 0` in 步证 refused with E-GEN-REWRITE-TYPE
+    let e_nonfn = compile_document(
+        r#"
+篇 CTX-N1。
+引 通用记法。
+律曰 bad (a b : 数) (h : a = b) : a = b
+  证以步：
+    起 a = b 由 换 h 于 0 止。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_nonfn.code, "E-GEN-REWRITE-TYPE", "got {e_nonfn}");
+
+    // Negative 2: Dependent context function in 步证 refused with E-GEN-REWRITE-TYPE
+    let e_depctx = compile_document(
+        r#"
+篇 CTX-N2。
+引 通用记法。
+立型 依箱|DepBox (n : 数) : Type 0 构 依箱立|DepBox.mk : 依箱 n。
+律曰 bad (a b : 数) (h : a = b) : 依箱立 a = 依箱立 a
+  证以步：
+    起 依箱立 a = 依箱立 a 由 换 h 于 (λ (z : 数) => 依箱立 z) 止。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_depctx.code, "E-GEN-REWRITE-TYPE", "got {e_depctx}");
+
+    // Negative 3: Non-Prop predicate in `换 ... 于 P 得 pf` refused with E-GEN-REWRITE-TYPE
+    let e_nonprop = compile_document(
+        r#"
+篇 CTX-N3。
+引 通用记法。
+律曰 bad (a b : 数) (h : a = b) (pf : a = 0) : b = 0
+  证 := 换 h 于 (λ (z : 数) => z + 1) 得 pf。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_nonprop.code, "E-GEN-REWRITE-TYPE", "got {e_nonprop}");
+
+    // Negative 4: Unconstrained ∀ lemma parameter in `于` refused (Rule A1, zero guessing)
+    let e_unsolved = compile_document(
+        r#"
+篇 CTX-N4。
+引 通用记法。
+律曰 bad : 0 = 0
+  证以步：
+    起 0 = 0 由 换 加零右 于 (λ (_ : 数) => 0) 止。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_unsolved.code, "E-GEN-UNSOLVED-META", "got {e_unsolved}");
+}
+
+#[test]
+fn upgrade4_sequential_rewrite_and_transport_chains_and_rollback() {
+    let src = r#"
+篇 B2B-RW-CHAIN 「序列换写链」 「B2bRwChain」。
+引 通用记法。
+
+// 1) Multi-step rewrite chain inside 步证 combining forward, reverse, and contextual steps
+律曰 步证换链|step_rw_chain (a b c : 数) (h1 : a = b) (h2 : c = b) :
+  (a + 0) + 0 = c
+  证以步：
+    起 (a + 0) + 0
+     = c 由 换 [加零右 于 (λ z => z + 0), 加零右, h1, 逆 h2]
+    止。
+
+// 2) Single-item rewrite chain
+律曰 单项换链|single_rw_chain (a b : 数) (h : a = b) : a + 1 = b + 1
+  证以步：
+    起 a + 1
+     = b + 1 由 换 [h]
+    止。
+
+// 3) Sequential predicate transport chain: forward + reverse
+律曰 传输换链|transport_chain (P : 数 → 数 → 理境) (a b c d : 数)
+    (h1 : a = b) (h2 : c = b) (h3 : d = 0) (pf : P a d) : P c 0
+  证 := 换 [h1, 逆 h2, h3] 得 pf。
+
+// 4) Sequential predicate transport chain with explicit intermediate predicate
+律曰 带境传输链|ctx_transport_chain (a b : 数) (h1 : a = b) (pf : a + a = a + a) : b + a = a + a
+  证 := 换 [h1 于 (λ z => z + a = a + a)] 得 pf。
+
+律曰 两步带境传输链|two_step_ctx_transport (a b c : 数) (h1 : a = b) (h2 : b = c)
+    (pf : a + a = 0) : c + a = 0
+  证 := 换 [h1 于 (λ z => z + a = 0), h2] 得 pf。
+"#;
+    let bundle = compile_document(src).expect("sequential rewrite & transport chains must compile");
+    let ch = &bundle.chapters[0];
+    assert_eq!(ch.wall_bits, 0);
+    assert!(ch.dual_edition_verified);
+
+    // Negative 1: Intermediate step with 2 occurrences of `a` MUST be rejected (Rule A1, zero guessing!)
+    let e_multi_occ = compile_document(
+        r#"
+篇 RWC-N1。
+引 通用记法。
+律曰 bad (a b c : 数) (h1 : a = b) (h2 : b = c) : c + a = c + a
+  证以步：
+    起 a + a = c + a 由 换 [h1, h2] 止。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_multi_occ.code, "E-GEN-REWRITE-AMBIGUOUS", "got {e_multi_occ}");
+
+    // Negative 2: Intermediate step with 2 distinct ∀ instantiations (`(a + 0) + 0`) rejected
+    let e_multi_inst = compile_document(
+        r#"
+篇 RWC-N2。
+引 通用记法。
+律曰 bad (a : 数) : (a + 0) + 0 = a
+  证以步：
+    起 (a + 0) + 0 = a 由 换 [加零右, 加零右] 止。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_multi_inst.code, "E-GEN-REWRITE-AMBIGUOUS", "got {e_multi_inst}");
+
+    // Negative 3: Intermediate transport step with 2 occurrences of `a` rejected
+    let e_tr_ambig = compile_document(
+        r#"
+篇 RWC-N3。
+引 通用记法。
+律曰 bad (a b c : 数) (h1 : a = b) (h2 : b = c) (pf : a + a = 0) : c + a = 0
+  证 := 换 [h1, h2] 得 pf。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_tr_ambig.code, "E-GEN-REWRITE-AMBIGUOUS", "got {e_tr_ambig}");
+
+    // Negative 4: Empty list and `逆换 [...]` refused at parse layer
+    for bad in [
+        "篇 RWC-S1。 引 通用记法。 律曰 bad (a : 数) : a = a 证以步： 起 a = a 由 换 [] 止。",
+        "篇 RWC-S2。 引 通用记法。 律曰 bad (a b : 数) (h : a = b) : b = a 证以步： 起 b = a 由 逆换 [h] 止。",
+        "篇 RWC-S3。 引 通用记法。 律曰 bad (a : 数) (pf : a = a) : a = a 证 := 换 [] 得 pf。",
+        "篇 RWC-S4。 引 通用记法。 律曰 bad (a b : 数) (h : a = b) (pf : b = b) : a = b 证 := 逆换 [h] 得 pf。",
+    ] {
+        let err = compile_document(bad).unwrap_err();
+        assert_eq!(err.code, "E-GEN-SYNTAX", "expected syntax error for `{bad}`, got {err}");
+    }
+
+    // Negative 5: Transactional rollback after failed rewrite chain leaves session clean
+    let mut sess = GeneralSession::with_bootstrap().expect("bootstrap");
+    let err = sess
+        .compile(
+            r#"
+篇 RWC-ROLLBACK-BAD。
+引 通用记法。
+定义 脏项|dirty_item : 数 := 42。
+律曰 bad (a : 数) : (a + 0) + 0 = a
+  证以步：
+    起 (a + 0) + 0 = a 由 换 [加零右, 加零右] 止。
+"#,
+        )
+        .unwrap_err();
+    assert_eq!(err.code, "E-GEN-REWRITE-AMBIGUOUS", "got {err}");
+
+    let clean_bundle = sess
+        .compile(
+            r#"
+篇 RWC-ROLLBACK-OK。
+引 通用记法。
+定义 脏项|dirty_item : 数 := 7。
+律曰 干净|clean (a : 数) : (a + 0) + 0 = a
+  证以步：
+    起 (a + 0) + 0 = a 由 换 [加零右 于 (λ z => z + 0), 加零右] 止。
+"#,
+        )
+        .expect("session must roll back cleanly after failed rewrite chain");
+    assert_eq!(clean_bundle.chapters.len(), 1);
+    assert_eq!(clean_bundle.chapters[0].id, "RWC-ROLLBACK-OK");
+    assert!(clean_bundle.chapters[0].dual_edition_verified);
+}

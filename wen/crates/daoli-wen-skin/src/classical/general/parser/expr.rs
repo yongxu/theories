@@ -278,7 +278,20 @@ impl<'a> Parser<'a> {
             return self.parse_eq_chain().map(Some);
         }
         if self.eat_ident("换") {
-            let eq = self.parse_expr_slice_until_ident(stops, &["得"], "换")?;
+            if self.eat(&GenTok::LBracket) {
+                let steps = self.parse_rewrite_item_list()?;
+                if !self.eat_ident("得") {
+                    return self.err("E-GEN-SYNTAX", "换 [...] 后须写「得 <目标项>」");
+                }
+                let body = self.parse_expr_bounded(stops, stop_idents, stop_syms)?;
+                return Ok(Some(GenTerm::RewriteChain { steps, body: Box::new(body) }));
+            }
+            let eq = self.parse_expr_slice_until_ident(stops, &["于", "得"], "换")?;
+            let ctx = if self.eat_ident("于") {
+                Some(Box::new(self.parse_expr_slice_until_ident(stops, &["得"], "换 … 于")?))
+            } else {
+                None
+            };
             if !self.eat_ident("得") {
                 return self.err("E-GEN-SYNTAX", "换 后须写「得 <目标项>」");
             }
@@ -286,11 +299,23 @@ impl<'a> Parser<'a> {
             return Ok(Some(GenTerm::Rewrite {
                 eq: Box::new(eq),
                 reverse: false,
+                ctx,
                 body: Box::new(body),
             }));
         }
         if self.eat_ident("逆换") {
-            let eq = self.parse_expr_slice_until_ident(stops, &["得"], "逆换")?;
+            if self.at(&GenTok::LBracket) {
+                return self.err(
+                    "E-GEN-SYNTAX",
+                    "不支持「逆换 [...]」，请在列表中为各项写「逆」，如「换 [逆 h1, ...] 得 ...」",
+                );
+            }
+            let eq = self.parse_expr_slice_until_ident(stops, &["于", "得"], "逆换")?;
+            let ctx = if self.eat_ident("于") {
+                Some(Box::new(self.parse_expr_slice_until_ident(stops, &["得"], "逆换 … 于")?))
+            } else {
+                None
+            };
             if !self.eat_ident("得") {
                 return self.err("E-GEN-SYNTAX", "逆换 后须写「得 <目标项>」");
             }
@@ -298,6 +323,7 @@ impl<'a> Parser<'a> {
             return Ok(Some(GenTerm::Rewrite {
                 eq: Box::new(eq),
                 reverse: true,
+                ctx,
                 body: Box::new(body),
             }));
         }

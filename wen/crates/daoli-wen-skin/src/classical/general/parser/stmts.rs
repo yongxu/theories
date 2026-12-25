@@ -663,7 +663,39 @@ impl<'a> Parser<'a> {
         ))
     }
 
-    /// Parse `起 e0 = e1 [由 (展 | 逆 <pf> | 换 <eq> | 逆换 <eq> | <pf>)] ... 止`.
+    /// Parse `[r1, r2, ...]` after `[` has been consumed, where each item is `[逆] <eq> [于 <ctx>]`.
+    pub(super) fn parse_rewrite_item_list(&mut self) -> R<Vec<RewriteItem>> {
+        if self.at(&GenTok::RBracket) {
+            return self.err("E-GEN-SYNTAX", "「换 [...]」列表不能为空");
+        }
+        let mut items = Vec::new();
+        loop {
+            let reverse = if self.at_ident("逆") {
+                self.refuse_two_meanings("逆", "倒转等式", true)?;
+                self.i += 1;
+                true
+            } else {
+                false
+            };
+            let eq = self.parse_expr_until_ident_or(&["于"], &[GenTok::Comma, GenTok::RBracket])?;
+            let ctx = if self.eat_ident("于") {
+                Some(self.parse_expr_until(&[GenTok::Comma, GenTok::RBracket])?)
+            } else {
+                None
+            };
+            items.push(RewriteItem { eq, reverse, ctx });
+            if !self.eat(&GenTok::Comma) {
+                break;
+            }
+            if self.at(&GenTok::RBracket) {
+                return self.err("E-GEN-SYNTAX", "「换 [...]」列表逗号后缺少等式项");
+            }
+        }
+        self.expect(&GenTok::RBracket, "`]`")?;
+        Ok(items)
+    }
+
+    /// Parse `起 e0 = e1 [由 (展 | 逆 <pf> | 换 <eq> [于 <ctx>] | 逆换 <eq> [于 <ctx>] | 换 [...] | <pf>)] ... 止`.
     pub(super) fn parse_eq_chain(&mut self) -> R<GenTerm> {
         self.expect_kw_ident("起", "步证起点「起」")?;
         let start = self.parse_expr_until_sym_or(&["="], &[GenTok::Stop, GenTok::RBrace])?;
@@ -681,23 +713,53 @@ impl<'a> Parser<'a> {
                 } else if self.at_ident("逆换") {
                     let at = self.i;
                     self.i += 1;
+                    if self.at(&GenTok::LBracket) {
+                        return self.err(
+                            "E-GEN-SYNTAX",
+                            "不支持「逆换 [...]」，请在列表中为各项写「逆」，如「由 换 [逆 h1, ...]」",
+                        );
+                    }
                     let eq = self.parse_expr_until_ident_or_sym(
-                        &["止"],
+                        &["于", "止"],
                         &["="],
                         &[GenTok::Stop, GenTok::RBrace],
                     )?;
+                    let ctx = if self.eat_ident("于") {
+                        Some(self.parse_expr_until_ident_or_sym(
+                            &["止"],
+                            &["="],
+                            &[GenTok::Stop, GenTok::RBrace],
+                        )?)
+                    } else {
+                        None
+                    };
                     self.refuse_term_as_step(at)?;
-                    EqJustification::Rewrite { eq, reverse: true }
+                    EqJustification::Rewrite { eq, reverse: true, ctx }
                 } else if self.at_ident("换") {
                     let at = self.i;
                     self.i += 1;
-                    let eq = self.parse_expr_until_ident_or_sym(
-                        &["止"],
-                        &["="],
-                        &[GenTok::Stop, GenTok::RBrace],
-                    )?;
-                    self.refuse_term_as_step(at)?;
-                    EqJustification::Rewrite { eq, reverse: false }
+                    if self.eat(&GenTok::LBracket) {
+                        let items = self.parse_rewrite_item_list()?;
+                        self.refuse_term_as_step(at)?;
+                        EqJustification::RewriteChain(items)
+                    } else {
+                        let eq = self.parse_expr_until_ident_or_sym(
+                            &["于", "止"],
+                            &["="],
+                            &[GenTok::Stop, GenTok::RBrace],
+                        )?;
+                        let ctx = if self.eat_ident("于") {
+                            Some(self.parse_expr_until_ident_or_sym(
+                                &["止"],
+                                &["="],
+                                &[GenTok::Stop, GenTok::RBrace],
+                            )?)
+                        } else {
+                            None
+                        };
+                        self.refuse_term_as_step(at)?;
+                        EqJustification::Rewrite { eq, reverse: false, ctx }
+                    }
                 } else if self.at_ident("逆") {
                     self.refuse_two_meanings("逆", "倒转等式", true)?;
                     self.i += 1;

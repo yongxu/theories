@@ -696,8 +696,29 @@ impl<'a> Writer<'a> {
                 EqJustification::DefEq => EqJustification::DefEq,
                 EqJustification::Proof(e) => EqJustification::Proof(self.next(e, flow)?),
                 EqJustification::SymProof(e) => EqJustification::SymProof(self.next(e, flow)?),
-                EqJustification::Rewrite { eq, reverse } => {
-                    EqJustification::Rewrite { eq: self.next(eq, flow)?, reverse: *reverse }
+                EqJustification::Rewrite { eq, reverse, ctx } => EqJustification::Rewrite {
+                    eq: self.next(eq, flow)?,
+                    reverse: *reverse,
+                    ctx: match ctx {
+                        Some(c) => Some(self.next(c, flow)?),
+                        None => None,
+                    },
+                },
+                EqJustification::RewriteChain(items) => {
+                    let mut out_items = Vec::with_capacity(items.len());
+                    for item in items {
+                        let eq = self.next(&item.eq, flow)?;
+                        let ctx = match &item.ctx {
+                            Some(c) => Some(self.next(c, flow)?),
+                            None => None,
+                        };
+                        out_items.push(super::super::notation::RewriteItem {
+                            eq,
+                            reverse: item.reverse,
+                            ctx,
+                        });
+                    }
+                    EqJustification::RewriteChain(out_items)
                 }
             };
             out.push(EqStep { rhs, justification });
@@ -774,10 +795,30 @@ impl<'a> Writer<'a> {
                 GenTerm::Unpack { scrutinee, binders, body: self.next_box(body, &mut flow)? }
             }
             GenTerm::Construct(es) => GenTerm::Construct(self.walk_all(es, &mut flow)?),
-            GenTerm::Rewrite { eq, reverse, body } => GenTerm::Rewrite {
+            GenTerm::Rewrite { eq, reverse, ctx, body } => GenTerm::Rewrite {
                 eq: self.next_box(eq, &mut flow)?,
                 reverse: *reverse,
+                ctx: match ctx {
+                    Some(c) => Some(self.next_box(c, &mut flow)?),
+                    None => None,
+                },
                 body: self.next_box(body, &mut flow)?,
+            },
+            GenTerm::RewriteChain { steps, body } => {
+                let mut out_items = Vec::with_capacity(steps.len());
+                for item in steps {
+                    let eq = self.next(&item.eq, &mut flow)?;
+                    let ctx = match &item.ctx {
+                        Some(c) => Some(self.next(c, &mut flow)?),
+                        None => None,
+                    };
+                    out_items.push(super::super::notation::RewriteItem {
+                        eq,
+                        reverse: item.reverse,
+                        ctx,
+                    });
+                }
+                GenTerm::RewriteChain { steps: out_items, body: self.next_box(body, &mut flow)? }
             },
             GenTerm::Change { what, body } => {
                 let (body, after) = self.change(what, body)?;

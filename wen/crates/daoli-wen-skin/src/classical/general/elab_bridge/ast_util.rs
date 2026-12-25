@@ -306,12 +306,26 @@ impl TemplateUsage<'_, '_> {
                 result = app(result, self.project(start, d)?);
                 for step in steps {
                     result = app(result, self.project(&step.rhs, d)?);
-                    let proof = match &step.justification {
-                        EqJustification::DefEq => continue,
-                        EqJustification::Proof(p) | EqJustification::SymProof(p) => p,
-                        EqJustification::Rewrite { eq, .. } => eq,
-                    };
-                    result = app(result, self.project(proof, d)?);
+                    match &step.justification {
+                        EqJustification::DefEq => {}
+                        EqJustification::Proof(p) | EqJustification::SymProof(p) => {
+                            result = app(result, self.project(p, d)?);
+                        }
+                        EqJustification::Rewrite { eq, ctx, .. } => {
+                            result = app(result, self.project(eq, d)?);
+                            if let Some(c) = ctx {
+                                result = app(result, self.project(c, d)?);
+                            }
+                        }
+                        EqJustification::RewriteChain(items) => {
+                            for item in items {
+                                result = app(result, self.project(&item.eq, d)?);
+                                if let Some(c) = &item.ctx {
+                                    result = app(result, self.project(c, d)?);
+                                }
+                            }
+                        }
+                    }
                 }
             }
             GenTerm::RuleCall { args, .. } | GenTerm::Construct(args) => {
@@ -321,8 +335,20 @@ impl TemplateUsage<'_, '_> {
                 result = app(result, self.project(scrutinee, d)?);
                 result = app(result, self.under(binders, body, d)?);
             }
-            GenTerm::Rewrite { eq, body, .. } => {
+            GenTerm::Rewrite { eq, ctx, body, .. } => {
                 result = app(result, self.project(eq, d)?);
+                if let Some(c) = ctx {
+                    result = app(result, self.project(c, d)?);
+                }
+                result = app(result, self.project(body, d)?);
+            }
+            GenTerm::RewriteChain { steps, body } => {
+                for item in steps {
+                    result = app(result, self.project(&item.eq, d)?);
+                    if let Some(c) = &item.ctx {
+                        result = app(result, self.project(c, d)?);
+                    }
+                }
                 result = app(result, self.project(body, d)?);
             }
             GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::InferType(_)

@@ -75,12 +75,13 @@ impl core::fmt::Display for RewriteError {
     }
 }
 
-/// Global references to the bootstrap equality family (`同`, `同对`,
+/// Global references to the bootstrap equality family (`同`, `同对`, `同传`,
 /// `同映`, `同延`). Note: `同反` (`Eq.refl`) is constructor 0 of `同`.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct EqCombinators {
     pub eq: GRef,
     pub eq_symm: GRef,
+    pub eq_trans: GRef,
     pub eq_cong: GRef,
     pub eq_subst: GRef,
 }
@@ -951,6 +952,769 @@ pub(crate) fn plan_rewrite(
     )))
 }
 
+fn apply_utm_ctx(ctx_u: &UTm, arg: &UTm) -> Result<UTm, RewriteError> {
+    match ctx_u {
+        UTm::Lam(_, b) => b.inst(arg).map_err(|e| RewriteError::rewrite(e.msg)),
+        _ => Ok(UTm::app(ctx_u.clone(), arg.clone())),
+    }
+}
+
+fn beta_apply_tm_ctx(sem: &mut Sem, ctx_fn: &T, arg: &T) -> Result<T, RewriteError> {
+    match &**ctx_fn {
+        Tm::Lam(_, b) => inst(b, arg, sem.steps()).map_err(RewriteError::rewrite),
+        _ => Ok(mk(Tm::App(ctx_fn.clone(), arg.clone()))),
+    }
+}
+
+/// Extract a concrete (meta-free) carrier type hint from an equality lemma
+/// `∀ ..., (@ 同 u) A a b`, if `A` does not depend on any leading `∀` binder.
+pub(crate) fn eq_carrier_hint(sem: &mut Sem, ctx: &[Entry], eq_gref: GRef, eq_proof_tm: &T) -> Option<T> {
+    let opened = open_eq_lemma(sem, ctx, eq_gref, eq_proof_tm).ok()?;
+    opened.mctx.zonk_tm_at(&opened.carrier_ty, ctx.len()).ok()
+}
+
+/// Plan a contextual single-step equational rewrite `lhs = rhs` using an explicit
+/// non-dependent context function `ctx_fn : A → B` (`由 换 eq 于 ctx` / `由 逆换 eq 于 ctx`).
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn plan_contextual_rewrite(
+    sem: &mut Sem,
+    ctx: &[Entry],
+    eq_gref: GRef,
+    lhs: &T,
+    rhs: &T,
+    eq_proof_tm: &T,
+    ctx_fn: &T,
+    reverse: bool,
+    comb: EqCombinators,
+) -> Result<RewriteSolution, RewriteError> {
+    let mut opened = open_eq_lemma(sem, ctx, eq_gref, eq_proof_tm)?;
+    let mut cx = ctx.to_vec();
+    let fn_ty = sem
+        .infer(&mut cx, ctx_fn, 0)
+        .map_err(|e| RewriteError::eq_type(format!("上下文函数类型推断失败: {e}")))?;
+    let fn_w = sem
+        .whnf(ctx, &fn_ty)
+        .map_err(|e| RewriteError::eq_type(format!("上下文函数类型归约失败: {e}")))?;
+    let Tm::Pi(dom_tm, cod_tm) = &*fn_w else {
+        return Err(RewriteError::eq_type("「由 换 … 于 <ctx>」期望非依赖函数 `A → B`"));
+    };
+    let Some(cod_outer) = unshift_if_independent(cod_tm, 1, 0, 0, sem.steps())
+        .map_err(RewriteError::eq_type)?
+    else {
+        return Err(RewriteError::eq_type(
+            "「由 换 … 于 <ctx>」仅适用于非依赖函数 `A → B`；依赖谓词请改用「换 … 于 P 得 pf」",
+        ));
+    };
+
+    let dom_u = UTm::from_tm_paid(dom_tm, sem.steps()).map_err(undecided)?;
+    opened
+        .mctx
+        .unify_tm(sem, ctx, &dom_u, &opened.carrier_ty)
+        .map_err(|e| RewriteError::eq_type(format!("上下文函数定义域与等式载体类型不匹配: {}", e.msg)))?;
+
+    let (src_pat, dst_pat) = if reverse {
+        (opened.orig_b.clone(), opened.orig_a.clone())
+    } else {
+        (opened.orig_a.clone(), opened.orig_b.clone())
+    };
+    let ctx_u = UTm::from_tm_paid(ctx_fn, sem.steps()).map_err(undecided)?;
+    let lhs_u = UTm::from_tm_paid(lhs, sem.steps()).map_err(undecided)?;
+    let rhs_u = UTm::from_tm_paid(rhs, sem.steps()).map_err(undecided)?;
+
+    let ctx_src = apply_utm_ctx(&ctx_u, &src_pat)?;
+    opened
+        .mctx
+        .unify_tm(sem, ctx, &ctx_src, &lhs_u)
+        .map_err(|e| RewriteError::rewrite(format!("显式上下文 `ctx(src)` 与左式不等: {}", e.msg)))?;
+
+    let ctx_dst = apply_utm_ctx(&ctx_u, &dst_pat)?;
+    opened
+        .mctx
+        .unify_tm(sem, ctx, &ctx_dst, &rhs_u)
+        .map_err(|e| RewriteError::rewrite(format!("显式上下文 `ctx(dst)` 与右式不等: {}", e.msg)))?;
+
+    let ctx_len = ctx.len();
+    let proof_args = opened
+        .arg_metas
+        .iter()
+        .map(|m| opened.mctx.zonk_tm_at(m, ctx_len))
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|e| {
+            RewriteError::new(
+                "E-GEN-UNSOLVED-META",
+                format!("规则 A1 拒收：等式引理的前置量词参数未能由上下文唯一确定（{}）", e.msg),
+            )
+        })?;
+    let carrier_ty = opened
+        .mctx
+        .zonk_tm_at(&opened.carrier_ty, ctx_len)
+        .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+    let orig_a = opened
+        .mctx
+        .zonk_tm_at(&opened.orig_a, ctx_len)
+        .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+    let orig_b = opened
+        .mctx
+        .zonk_tm_at(&opened.orig_b, ctx_len)
+        .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+
+    if sem.exhausted() {
+        return Err(RewriteError::rewrite(STEPS_SPENT));
+    }
+
+    let (src_val, dst_val) = if reverse {
+        (orig_b.clone(), orig_a.clone())
+    } else {
+        (orig_a.clone(), orig_b.clone())
+    };
+    let raw_h = apps(eq_proof_tm.clone(), &proof_args);
+    let oriented_h = if reverse {
+        apps(
+            mk(Tm::Const(comb.eq_symm, vec![opened.u_level.clone()].into())),
+            &[carrier_ty.clone(), orig_a, orig_b, raw_h],
+        )
+    } else {
+        raw_h
+    };
+    let proof_tm = if matches!(&**ctx_fn, Tm::Lam(_, b) if is_identity_body(b)) {
+        oriented_h
+    } else {
+        let v_level = sem
+            .sort_of(&mut cx, &cod_outer)
+            .map_err(|e| RewriteError::rewrite(format!("无法推断上下文返回类型宇宙阶: {e}")))?;
+        apps(
+            mk(Tm::Const(comb.eq_cong, vec![opened.u_level.clone(), v_level].into())),
+            &[carrier_ty, cod_outer, ctx_fn.clone(), src_val, dst_val, oriented_h],
+        )
+    };
+
+    Ok(RewriteSolution {
+        proof_tm,
+        #[cfg(test)]
+        proof_args,
+        #[cfg(test)]
+        used_sym: reverse,
+        #[cfg(test)]
+        unfolded: false,
+        #[cfg(test)]
+        occurrence_count: 1,
+    })
+}
+
+/// Plan a contextual predicate transport (`换 eq 于 pred 得 pf` / `逆换 eq 于 pred 得 pf`)
+/// using an explicit predicate `pred : A → Prop` via `(@ 同延 u)`.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn plan_contextual_transport(
+    sem: &mut Sem,
+    ctx: &[Entry],
+    comb: EqCombinators,
+    expected: &T,
+    body_pf: &T,
+    eq_proof_tm: &T,
+    pred_fn: &T,
+    reverse: bool,
+) -> Result<RewriteSolution, RewriteError> {
+    let body_ty = sem
+        .infer(&mut ctx.to_vec(), body_pf, 0)
+        .map_err(|e| RewriteError::rewrite(format!("failed to infer body proof type: {e}")))?;
+    plan_contextual_transport_with_ty(
+        sem,
+        ctx,
+        comb,
+        expected,
+        body_pf,
+        &body_ty,
+        eq_proof_tm,
+        pred_fn,
+        reverse,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn plan_contextual_transport_with_ty(
+    sem: &mut Sem,
+    ctx: &[Entry],
+    comb: EqCombinators,
+    expected: &T,
+    body_pf: &T,
+    body_ty: &T,
+    eq_proof_tm: &T,
+    pred_fn: &T,
+    reverse: bool,
+) -> Result<RewriteSolution, RewriteError> {
+    let mut opened = open_eq_lemma(sem, ctx, comb.eq, eq_proof_tm)?;
+    let mut cx = ctx.to_vec();
+    let fn_ty = sem
+        .infer(&mut cx, pred_fn, 0)
+        .map_err(|e| RewriteError::eq_type(format!("谓词类型推断失败: {e}")))?;
+    let fn_w = sem
+        .whnf(ctx, &fn_ty)
+        .map_err(|e| RewriteError::eq_type(format!("谓词类型归约失败: {e}")))?;
+    let Tm::Pi(dom_tm, cod_tm) = &*fn_w else {
+        return Err(RewriteError::eq_type("「换 … 于 P 得 …」期望谓词 `P : A → 理境`"));
+    };
+    let mut inner_ctx = ctx.to_vec();
+    inner_ctx.push(Entry { ty: dom_tm.clone(), val: None });
+    let cod_w = sem
+        .whnf(&inner_ctx, cod_tm)
+        .map_err(|e| RewriteError::eq_type(format!("谓词返回类型归约失败: {e}")))?;
+    if !matches!(*cod_w, Tm::Sort(Level::Zero)) {
+        return Err(RewriteError::eq_type(
+            "「换 … 于 P 得 …」要求谓词 `P : A → 理境`（返回类型非理境/Prop）",
+        ));
+    }
+
+    let dom_u = UTm::from_tm_paid(dom_tm, sem.steps()).map_err(undecided)?;
+    opened
+        .mctx
+        .unify_tm(sem, ctx, &dom_u, &opened.carrier_ty)
+        .map_err(|e| RewriteError::eq_type(format!("谓词定义域与等式载体类型不匹配: {}", e.msg)))?;
+
+    let (src_pat, dst_pat) = if reverse {
+        (opened.orig_b.clone(), opened.orig_a.clone())
+    } else {
+        (opened.orig_a.clone(), opened.orig_b.clone())
+    };
+    let pred_u = UTm::from_tm_paid(pred_fn, sem.steps()).map_err(undecided)?;
+    let body_ty_u = UTm::from_tm_paid(body_ty, sem.steps()).map_err(undecided)?;
+    let exp_u = UTm::from_tm_paid(expected, sem.steps()).map_err(undecided)?;
+
+    let pred_src = apply_utm_ctx(&pred_u, &src_pat)?;
+    opened
+        .mctx
+        .unify_tm(sem, ctx, &pred_src, &body_ty_u)
+        .map_err(|e| RewriteError::rewrite(format!("显式谓词 `P(src)` 与证明体类型不匹配: {}", e.msg)))?;
+
+    let pred_dst = apply_utm_ctx(&pred_u, &dst_pat)?;
+    opened
+        .mctx
+        .unify_tm(sem, ctx, &pred_dst, &exp_u)
+        .map_err(|e| RewriteError::rewrite(format!("显式谓词 `P(dst)` 与期望目标不匹配: {}", e.msg)))?;
+
+    let ctx_len = ctx.len();
+    let proof_args = opened
+        .arg_metas
+        .iter()
+        .map(|m| opened.mctx.zonk_tm_at(m, ctx_len))
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|e| {
+            RewriteError::new(
+                "E-GEN-UNSOLVED-META",
+                format!("规则 A1 拒收：等式引理的前置量词参数未能由谓词唯一确定（{}）", e.msg),
+            )
+        })?;
+    let carrier_ty = opened
+        .mctx
+        .zonk_tm_at(&opened.carrier_ty, ctx_len)
+        .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+    let orig_a = opened
+        .mctx
+        .zonk_tm_at(&opened.orig_a, ctx_len)
+        .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+    let orig_b = opened
+        .mctx
+        .zonk_tm_at(&opened.orig_b, ctx_len)
+        .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+
+    if sem.exhausted() {
+        return Err(RewriteError::rewrite(STEPS_SPENT));
+    }
+
+    let (src_val, dst_val) = if reverse {
+        (orig_b.clone(), orig_a.clone())
+    } else {
+        (orig_a.clone(), orig_b.clone())
+    };
+    let raw_h = apps(eq_proof_tm.clone(), &proof_args);
+    let oriented_h = if reverse {
+        apps(
+            mk(Tm::Const(comb.eq_symm, vec![opened.u_level.clone()].into())),
+            &[carrier_ty.clone(), orig_a, orig_b, raw_h],
+        )
+    } else {
+        raw_h
+    };
+    let proof_tm = apps(
+        mk(Tm::Const(comb.eq_subst, vec![opened.u_level.clone()].into())),
+        &[carrier_ty, pred_fn.clone(), src_val, dst_val, oriented_h, body_pf.clone()],
+    );
+
+    Ok(RewriteSolution {
+        proof_tm,
+        #[cfg(test)]
+        proof_args,
+        #[cfg(test)]
+        used_sym: reverse,
+        #[cfg(test)]
+        unfolded: false,
+        #[cfg(test)]
+        occurrence_count: 1,
+    })
+}
+
+/// Candidate for an intermediate (target-unknown) step in a rewrite/transport chain.
+struct IntermediateCand {
+    path: Vec<NavStep>,
+    proof_args: Vec<T>,
+    carrier_ty: T,
+    orig_a: T,
+    orig_b: T,
+    src_val: T,
+    dst_val: T,
+    pred_body: T,
+    next_cur: T,
+}
+
+/// Search `cur` for single-occurrence matches of `src_pat` without knowing the next
+/// target term. Every distinct position or distinct instantiation counts as a separate
+/// candidate so Rule A1 rejects `>= 2` matches (never guesses which occurrence!).
+fn find_intermediate_candidates(
+    sem: &mut Sem,
+    ctx: &[Entry],
+    opened: &OpenedEq,
+    cur: &T,
+    reverse: bool,
+    allow_def_eq: bool,
+) -> Result<Vec<IntermediateCand>, RewriteError> {
+    let src_pat = if reverse { &opened.orig_b } else { &opened.orig_a };
+    let positions = collect_subpositions(cur, sem.steps())?;
+    let mut cands: Vec<IntermediateCand> = Vec::new();
+    let ctx_len = ctx.len();
+
+    for pos in &positions {
+        if cands.len() >= MAX_SOLUTIONS_COLLECTED {
+            break;
+        }
+        let mut mctx = opened.mctx.clone();
+        let sub_u = UTm::from_tm_paid(&pos.sub_outer, sem.steps()).map_err(undecided)?;
+        let unify_res = if allow_def_eq {
+            mctx.unify_tm(sem, ctx, src_pat, &sub_u)
+        } else {
+            mctx.unify_tm_strict(sem, ctx, src_pat, &sub_u)
+        };
+        if !fits(unify_res).map_err(undecided)? {
+            continue;
+        }
+        let Ok(proof_args) = opened
+            .arg_metas
+            .iter()
+            .map(|m| mctx.zonk_tm_at(m, ctx_len))
+            .collect::<Result<Vec<_>, _>>()
+        else {
+            continue;
+        };
+        let Ok(carrier_ty) = mctx.zonk_tm_at(&opened.carrier_ty, ctx_len) else {
+            continue;
+        };
+        let Ok(orig_a) = mctx.zonk_tm_at(&opened.orig_a, ctx_len) else {
+            continue;
+        };
+        let Ok(orig_b) = mctx.zonk_tm_at(&opened.orig_b, ctx_len) else {
+            continue;
+        };
+        let (src_val, dst_val) = if reverse {
+            (orig_b.clone(), orig_a.clone())
+        } else {
+            (orig_a.clone(), orig_b.clone())
+        };
+        let Ok(pred_body) = abstract_at_path(cur, &pos.path, 0, 0, sem.steps()) else {
+            continue;
+        };
+        let Ok(next_cur) = inst(&pred_body, &dst_val, sem.steps()) else {
+            continue;
+        };
+        let dup = cands.iter().any(|c| c.path == pos.path && c.proof_args == proof_args);
+        if !dup {
+            cands.push(IntermediateCand {
+                path: pos.path.clone(),
+                proof_args,
+                carrier_ty,
+                orig_a,
+                orig_b,
+                src_val,
+                dst_val,
+                pred_body,
+                next_cur,
+            });
+        }
+    }
+
+    if sem.exhausted() {
+        return Err(RewriteError::rewrite(STEPS_SPENT));
+    }
+    Ok(cands)
+}
+
+fn find_unique_intermediate(
+    sem: &mut Sem,
+    ctx: &[Entry],
+    opened: &OpenedEq,
+    cur: &T,
+    reverse: bool,
+    step_idx: usize,
+) -> Result<IntermediateCand, RewriteError> {
+    let strict = find_intermediate_candidates(sem, ctx, opened, cur, reverse, false)?;
+    if strict.len() == 1 {
+        return Ok(strict.into_iter().next().unwrap());
+    }
+    if strict.len() > 1 {
+        return Err(RewriteError::ambiguous(format!(
+            "Rule A1 拒收：换写链第 {} 步存在 {} 处匹配（多处出现或多组实例化），请在该项显式写「于 (λ z => ...)」指定替换位置",
+            step_idx + 1,
+            strict.len()
+        )));
+    }
+
+    let mut cur_unfolded = cur.clone();
+    for wave in 0..=MAX_REWRITE_UNFOLD_WAVES {
+        if wave > 0 {
+            let (next_c, changed) = unfold_one_wave(sem, ctx, &cur_unfolded, 0)?;
+            if !changed {
+                break;
+            }
+            cur_unfolded = next_c;
+        }
+        let cands = find_intermediate_candidates(sem, ctx, opened, &cur_unfolded, reverse, true)?;
+        if cands.len() == 1 {
+            return Ok(cands.into_iter().next().unwrap());
+        }
+        if cands.len() > 1 {
+            return Err(RewriteError::ambiguous(format!(
+                "Rule A1 拒收：换写链第 {} 步经透明展开后存在 {} 处匹配，请在该项显式写「于 (λ z => ...)」指定替换位置",
+                step_idx + 1,
+                cands.len()
+            )));
+        }
+    }
+
+    Err(RewriteError::rewrite(format!(
+        "换写链第 {} 步在当前项中未找到匹配（请检查方向「逆」或补充实参/「于 <ctx>」）",
+        step_idx + 1
+    )))
+}
+
+/// Plan a sequential equational rewrite chain `由 换 [r_0, ..., r_{k-1}]` proving `lhs = rhs`.
+/// Intermediate steps `0..k-1` require a strictly unique match (or explicit `于 <ctx>`)
+/// under Rule A1; the final step `k-1` proves `cur_{k-1} = rhs`. All steps chain via `(@ 同传 u)`.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn plan_rewrite_chain(
+    sem: &mut Sem,
+    ctx: &[Entry],
+    eq_gref: GRef,
+    lhs: &T,
+    rhs: &T,
+    items: &[(T, bool, Option<T>)],
+    comb: EqCombinators,
+) -> Result<RewriteSolution, RewriteError> {
+    if items.is_empty() {
+        return Err(RewriteError::rewrite("换写链不能为空"));
+    }
+    let mut cx = ctx.to_vec();
+    let carrier_ty_all = sem
+        .infer(&mut cx, lhs, 0)
+        .map_err(|e| RewriteError::rewrite(format!("无法推断步证左式类型: {e}")))?;
+    let sort_lvl_all = sem
+        .sort_of(&mut cx, &carrier_ty_all)
+        .map_err(|e| RewriteError::rewrite(format!("无法推断步证载体宇宙阶: {e}")))?;
+
+    let mut cur = lhs.clone();
+    let mut acc_pf: Option<T> = None;
+    let last_idx = items.len() - 1;
+
+    for (idx, (eq_tm, reverse, ctx_fn)) in items.iter().enumerate() {
+        let (step_pf, next_cur) = if idx == last_idx {
+            let sol = match ctx_fn {
+                Some(cf) => plan_contextual_rewrite(
+                    sem, ctx, eq_gref, &cur, rhs, eq_tm, cf, *reverse, comb,
+                )?,
+                None => plan_rewrite(sem, ctx, eq_gref, &cur, rhs, eq_tm, *reverse, comb)?,
+            };
+            (sol.proof_tm, rhs.clone())
+        } else if let Some(cf) = ctx_fn {
+            let mut opened = open_eq_lemma(sem, ctx, eq_gref, eq_tm)?;
+            let fn_ty = sem
+                .infer(&mut cx, cf, 0)
+                .map_err(|e| RewriteError::eq_type(format!("上下文函数类型推断失败: {e}")))?;
+            let fn_w = sem
+                .whnf(ctx, &fn_ty)
+                .map_err(|e| RewriteError::eq_type(format!("上下文函数类型归约失败: {e}")))?;
+            let Tm::Pi(dom_tm, cod_tm) = &*fn_w else {
+                return Err(RewriteError::eq_type("「换 […]」中「于 <ctx>」期望非依赖函数 `A → B`"));
+            };
+            let Some(cod_outer) = unshift_if_independent(cod_tm, 1, 0, 0, sem.steps())
+                .map_err(RewriteError::eq_type)?
+            else {
+                return Err(RewriteError::eq_type("「换 […]」中「于 <ctx>」仅适用于非依赖函数 `A → B`"));
+            };
+            let dom_u = UTm::from_tm_paid(dom_tm, sem.steps()).map_err(undecided)?;
+            opened
+                .mctx
+                .unify_tm(sem, ctx, &dom_u, &opened.carrier_ty)
+                .map_err(|e| RewriteError::eq_type(format!("上下文函数定义域与等式载体类型不匹配: {}", e.msg)))?;
+            let src_pat = if *reverse { opened.orig_b.clone() } else { opened.orig_a.clone() };
+            let ctx_u = UTm::from_tm_paid(cf, sem.steps()).map_err(undecided)?;
+            let cur_u = UTm::from_tm_paid(&cur, sem.steps()).map_err(undecided)?;
+            let ctx_src = apply_utm_ctx(&ctx_u, &src_pat)?;
+            opened
+                .mctx
+                .unify_tm(sem, ctx, &ctx_src, &cur_u)
+                .map_err(|e| {
+                    RewriteError::rewrite(format!(
+                        "换写链第 {} 步显式上下文 `ctx(src)` 与当前式不等: {}",
+                        idx + 1,
+                        e.msg
+                    ))
+                })?;
+            let ctx_len = ctx.len();
+            let proof_args = opened
+                .arg_metas
+                .iter()
+                .map(|m| opened.mctx.zonk_tm_at(m, ctx_len))
+                .collect::<Result<Vec<_>, _>>()
+                .map_err(|e| {
+                    RewriteError::new(
+                        "E-GEN-UNSOLVED-META",
+                        format!("规则 A1 拒收：换写链第 {} 步引理参数未决（{}）", idx + 1, e.msg),
+                    )
+                })?;
+            let carrier_ty = opened
+                .mctx
+                .zonk_tm_at(&opened.carrier_ty, ctx_len)
+                .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+            let orig_a = opened
+                .mctx
+                .zonk_tm_at(&opened.orig_a, ctx_len)
+                .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+            let orig_b = opened
+                .mctx
+                .zonk_tm_at(&opened.orig_b, ctx_len)
+                .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+            let (src_val, dst_val) = if *reverse {
+                (orig_b.clone(), orig_a.clone())
+            } else {
+                (orig_a.clone(), orig_b.clone())
+            };
+            let raw_h = apps(eq_tm.clone(), &proof_args);
+            let oriented_h = if *reverse {
+                apps(
+                    mk(Tm::Const(comb.eq_symm, vec![opened.u_level.clone()].into())),
+                    &[carrier_ty.clone(), orig_a, orig_b, raw_h],
+                )
+            } else {
+                raw_h
+            };
+            let step_pf = if matches!(&**cf, Tm::Lam(_, b) if is_identity_body(b)) {
+                oriented_h
+            } else {
+                let v_level = sem
+                    .sort_of(&mut cx, &cod_outer)
+                    .map_err(|e| RewriteError::rewrite(format!("无法推断上下文返回类型宇宙阶: {e}")))?;
+                apps(
+                    mk(Tm::Const(comb.eq_cong, vec![opened.u_level.clone(), v_level].into())),
+                    &[carrier_ty, cod_outer, cf.clone(), src_val, dst_val.clone(), oriented_h],
+                )
+            };
+            let next_cur = beta_apply_tm_ctx(sem, cf, &dst_val)?;
+            (step_pf, next_cur)
+        } else {
+            let opened = open_eq_lemma(sem, ctx, eq_gref, eq_tm)?;
+            let cand = find_unique_intermediate(sem, ctx, &opened, &cur, *reverse, idx)?;
+            let next_cur = cand.next_cur.clone();
+            let raw = RawCandidate {
+                proof_args: cand.proof_args,
+                carrier_ty: cand.carrier_ty,
+                orig_a: cand.orig_a,
+                orig_b: cand.orig_b,
+                src_val: cand.src_val,
+                dst_val: cand.dst_val,
+                pred_body: cand.pred_body,
+                occurrence_count: 1,
+            };
+            let sol = finalize_rewrite(
+                sem,
+                ctx,
+                comb,
+                eq_tm,
+                opened.u_level,
+                &cur,
+                raw,
+                *reverse,
+                false,
+            )?;
+            (sol.proof_tm, next_cur)
+        };
+
+        acc_pf = Some(match acc_pf {
+            None => step_pf,
+            Some(prev_pf) => apps(
+                mk(Tm::Const(comb.eq_trans, vec![sort_lvl_all.clone()].into())),
+                &[
+                    carrier_ty_all.clone(),
+                    lhs.clone(),
+                    cur.clone(),
+                    next_cur.clone(),
+                    prev_pf,
+                    step_pf,
+                ],
+            ),
+        });
+        cur = next_cur;
+    }
+
+    Ok(RewriteSolution {
+        proof_tm: acc_pf.unwrap(),
+        #[cfg(test)]
+        proof_args: Vec::new(),
+        #[cfg(test)]
+        used_sym: false,
+        #[cfg(test)]
+        unfolded: false,
+        #[cfg(test)]
+        occurrence_count: items.len(),
+    })
+}
+
+/// Plan a sequential predicate transport chain `换 [r_0, ..., r_{k-1}] 得 pf`,
+/// transforming `pf` forward step-by-step via nested `(@ 同延 u)` to match `expected`.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn plan_transport_chain(
+    sem: &mut Sem,
+    ctx: &[Entry],
+    comb: EqCombinators,
+    expected: &T,
+    body_pf: &T,
+    items: &[(T, bool, Option<T>)],
+) -> Result<RewriteSolution, RewriteError> {
+    if items.is_empty() {
+        return Err(RewriteError::rewrite("换写链不能为空"));
+    }
+    let mut cur_pf = body_pf.clone();
+    let mut cur_ty = sem
+        .infer(&mut ctx.to_vec(), body_pf, 0)
+        .map_err(|e| RewriteError::rewrite(format!("failed to infer body proof type: {e}")))?;
+    let last_idx = items.len() - 1;
+
+    for (idx, (eq_tm, reverse, ctx_fn)) in items.iter().enumerate() {
+        if idx == last_idx {
+            let sol = match ctx_fn {
+                Some(pred) => plan_contextual_transport_with_ty(
+                    sem, ctx, comb, expected, &cur_pf, &cur_ty, eq_tm, pred, *reverse,
+                )?,
+                None => plan_transport_with_ty(
+                    sem, ctx, comb, expected, &cur_pf, &cur_ty, eq_tm, *reverse,
+                )?,
+            };
+            return Ok(sol);
+        }
+
+        if let Some(pred) = ctx_fn {
+            let mut opened = open_eq_lemma(sem, ctx, comb.eq, eq_tm)?;
+            let mut cx = ctx.to_vec();
+            let fn_ty = sem
+                .infer(&mut cx, pred, 0)
+                .map_err(|e| RewriteError::eq_type(format!("谓词类型推断失败: {e}")))?;
+            let fn_w = sem
+                .whnf(ctx, &fn_ty)
+                .map_err(|e| RewriteError::eq_type(format!("谓词类型归约失败: {e}")))?;
+            let Tm::Pi(dom_tm, cod_tm) = &*fn_w else {
+                return Err(RewriteError::eq_type("「换 […] 得 …」中「于 P」期望谓词 `P : A → 理境`"));
+            };
+            let mut inner_ctx = ctx.to_vec();
+            inner_ctx.push(Entry { ty: dom_tm.clone(), val: None });
+            let cod_w = sem
+                .whnf(&inner_ctx, cod_tm)
+                .map_err(|e| RewriteError::eq_type(format!("谓词返回类型归约失败: {e}")))?;
+            if !matches!(*cod_w, Tm::Sort(Level::Zero)) {
+                return Err(RewriteError::eq_type(
+                    "「换 […] 得 …」中「于 P」要求谓词 `P : A → 理境`（返回类型非理境/Prop）",
+                ));
+            }
+            let dom_u = UTm::from_tm_paid(dom_tm, sem.steps()).map_err(undecided)?;
+            opened
+                .mctx
+                .unify_tm(sem, ctx, &dom_u, &opened.carrier_ty)
+                .map_err(|e| RewriteError::eq_type(format!("谓词定义域与等式载体类型不匹配: {}", e.msg)))?;
+            let src_pat = if *reverse { opened.orig_b.clone() } else { opened.orig_a.clone() };
+            let pred_u = UTm::from_tm_paid(pred, sem.steps()).map_err(undecided)?;
+            let cur_ty_u = UTm::from_tm_paid(&cur_ty, sem.steps()).map_err(undecided)?;
+            let pred_src = apply_utm_ctx(&pred_u, &src_pat)?;
+            opened
+                .mctx
+                .unify_tm(sem, ctx, &pred_src, &cur_ty_u)
+                .map_err(|e| {
+                    RewriteError::rewrite(format!(
+                        "换写链第 {} 步显式谓词 `P(src)` 与当前证明类型不匹配: {}",
+                        idx + 1,
+                        e.msg
+                    ))
+                })?;
+            let ctx_len = ctx.len();
+            let proof_args = opened
+                .arg_metas
+                .iter()
+                .map(|m| opened.mctx.zonk_tm_at(m, ctx_len))
+                .collect::<Result<Vec<_>, _>>()
+                .map_err(|e| {
+                    RewriteError::new(
+                        "E-GEN-UNSOLVED-META",
+                        format!("规则 A1 拒收：换写链第 {} 步引理参数未决（{}）", idx + 1, e.msg),
+                    )
+                })?;
+            let carrier_ty = opened
+                .mctx
+                .zonk_tm_at(&opened.carrier_ty, ctx_len)
+                .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+            let orig_a = opened
+                .mctx
+                .zonk_tm_at(&opened.orig_a, ctx_len)
+                .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+            let orig_b = opened
+                .mctx
+                .zonk_tm_at(&opened.orig_b, ctx_len)
+                .map_err(|e| RewriteError::new("E-GEN-UNSOLVED-META", e.msg))?;
+            let (src_val, dst_val) = if *reverse {
+                (orig_b.clone(), orig_a.clone())
+            } else {
+                (orig_a.clone(), orig_b.clone())
+            };
+            let raw_h = apps(eq_tm.clone(), &proof_args);
+            let oriented_h = if *reverse {
+                apps(
+                    mk(Tm::Const(comb.eq_symm, vec![opened.u_level.clone()].into())),
+                    &[carrier_ty.clone(), orig_a, orig_b, raw_h],
+                )
+            } else {
+                raw_h
+            };
+            cur_pf = apps(
+                mk(Tm::Const(comb.eq_subst, vec![opened.u_level.clone()].into())),
+                &[carrier_ty, pred.clone(), src_val, dst_val.clone(), oriented_h, cur_pf],
+            );
+            cur_ty = beta_apply_tm_ctx(sem, pred, &dst_val)?;
+        } else {
+            let opened = open_eq_lemma(sem, ctx, comb.eq, eq_tm)?;
+            let cand = find_unique_intermediate(sem, ctx, &opened, &cur_ty, *reverse, idx)?;
+            let raw_h = apps(eq_tm.clone(), &cand.proof_args);
+            let oriented_h = if *reverse {
+                apps(
+                    mk(Tm::Const(comb.eq_symm, vec![opened.u_level.clone()].into())),
+                    &[cand.carrier_ty.clone(), cand.orig_a, cand.orig_b, raw_h],
+                )
+            } else {
+                raw_h
+            };
+            let pred = eta_contract_pred(&cand.carrier_ty, &cand.pred_body, sem.steps());
+            cur_pf = apps(
+                mk(Tm::Const(comb.eq_subst, vec![opened.u_level.clone()].into())),
+                &[cand.carrier_ty, pred, cand.src_val, cand.dst_val, oriented_h, cur_pf],
+            );
+            cur_ty = cand.next_cur;
+        }
+    }
+
+    unreachable!("items is non-empty and last_idx always returns")
+}
+
 /// Plan a predicate transport (`换 h 得 pf` / `逆换 h 得 pf`) via `同延`:
 /// abstracts `b` (or `a` when `reverse == true`) out of `expected` into
 /// `P : A → Prop` such that `P[src] ≡ typeof(body_pf)`.
@@ -964,10 +1728,33 @@ pub(crate) fn plan_transport(
     eq_proof_tm: &T,
     reverse: bool,
 ) -> Result<RewriteSolution, RewriteError> {
-    let opened = open_eq_lemma(sem, ctx, eq_combinators.eq, eq_proof_tm)?;
     let body_ty = sem
         .infer(&mut ctx.to_vec(), body_pf, 0)
         .map_err(|e| RewriteError::rewrite(format!("failed to infer body proof type: {e}")))?;
+    plan_transport_with_ty(
+        sem,
+        ctx,
+        eq_combinators,
+        expected,
+        body_pf,
+        &body_ty,
+        eq_proof_tm,
+        reverse,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn plan_transport_with_ty(
+    sem: &mut Sem,
+    ctx: &[Entry],
+    eq_combinators: EqCombinators,
+    expected: &T,
+    body_pf: &T,
+    body_ty: &T,
+    eq_proof_tm: &T,
+    reverse: bool,
+) -> Result<RewriteSolution, RewriteError> {
+    let opened = open_eq_lemma(sem, ctx, eq_combinators.eq, eq_proof_tm)?;
 
     // Try Step A (strict goal) first, then Step B (bounded transparent unfold).
     let mut cur_expected = expected.clone();
@@ -1083,6 +1870,7 @@ mod tests {
         EqCombinators {
             eq,
             eq_symm: item_gref(table, "同对"),
+            eq_trans: item_gref(table, "同传"),
             eq_cong: item_gref(table, "同映"),
             eq_subst: item_gref(table, "同延"),
         }
