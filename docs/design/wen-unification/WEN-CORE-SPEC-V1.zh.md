@@ -9,7 +9,7 @@
 ## 0. 表层边界与原生引擎接入（`.gwen` vs `.wenz`）
 
 1. **`.gwen` 为唯一主写作面（Authoring Surface）**：人类与代理编写的新《文》内容一律经 `daoli-wen-skin::classical::general` 编写为 `.gwen`（支持 `记法`、`句曰`、`定读`、`问读`、`推曰`、规则 A1 歧义拒收及 `Skin::Zh`/`Skin::En` 双版空库回读）。
-2. **`.wenz` 为规范交换与兼容 IR（Canonical Interchange / Compatibility IR）**：`.wenz` 仅承载编译导出产物、跨工具规范序列化与既有兼容语料（如 `wen/wen-native/*.wenz` 的 `31` 个已准入单元），**不再新增手工 `.wenz` 语料**。两者的共同底核仍是 `daoli-wen-ti` + `daoli-wen-li`（`Xing`）。
+2. **`.wenz` 为冻结基础库兼规范交换/兼容 IR（Frozen Foundation Library & Canonical Interchange / Compatibility IR）**：`wen/wen-native/*.wenz`（`31` 个已准入单元）不仅承载编译导出产物、跨工具规范序列化与既有兼容语料，而且通过 `include_str!` 内嵌于 [`library.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/library.rs)（`NATIVE_LIBRARY`），作为 `.gwen` 篇中 `引` 语句的基础库底座（详见 §3.0）；**不再新增手工 `.wenz` 语料**。两者的共同底核仍是 `daoli-wen-ti` + `daoli-wen-li`（`Xing`）。
 3. **`daoli-wen-m0` 动态心核接入**：`daoli-wen-m0` CLI（如 `explain` / `ask` / `evolve` / `read-bools` / `workspace`）同时支持 `--gwen`（主写作面入口，经 `GeneralSession` 编译后入库并保留双版面摘要）与 `--wenz`（规范交换 IR 兼容入口）。
 4. **`daoli-wen-native-wasm` Op 4 接入（`OP_DONG_ASK_RECHECK`）**：[`daoli-wen-native-wasm`](../../../wen/crates/daoli-wen-native-wasm/src/lib.rs) 的 Op 4（对应统一工作台 [`workbench.html`](../../../wen/web/workbench.html) 视图二「懂」）同时接受 **`gwen_source`**（主写作面输入）与兼容字段 `wenz_source`；两者均交由 `daoli-wen-dong` 执行 `telescope` / 可选 `shift::drop_entry`，并由 `WenLiLaw` 在 `Store::lin` 中对每条见证执行 `recheck` 复核（零 JS 伪造裁决）。
 
