@@ -1,0 +1,37 @@
+{
+  "schema": "mir-sg-7-freeze-spec/v1",
+  "benchmark_id": "MIR-SG-7",
+  "immutable_archive": true,
+  "corpus_inputs_sha256": "60b0f36c08df780655663b3ac84c3bf817792f4c190946c9b3a883ac8bab37c5",
+  "gold_labels_sha256": "915ad3df7c1a99327facf496c2d2c7e0dca0a046d519536aa057b5df323c9134",
+  "locked_sha256": {
+    "empirical/mirror/structured-gate-v7/PROTOCOL.md": "79b778f03aadcd4b1592f614d9f739373aa0761c381dd254ae4797609d84f07c",
+    "empirical/mirror/structured-gate-v7/corpus_inputs_v7.json": "60b0f36c08df780655663b3ac84c3bf817792f4c190946c9b3a883ac8bab37c5",
+    "empirical/mirror/structured-gate-v7/gold_labels_v7.json": "915ad3df7c1a99327facf496c2d2c7e0dca0a046d519536aa057b5df323c9134",
+    "empirical/mirror/structured-gate-v7/run_sg7.py": "8ff6c6146a7f71e5695b166b8b779b2cb5e31f50a4ce7faad4f0dd44e53cf04e",
+    "empirical/mirror/structured-gate-v7/score_sg7.py": "f969fd7469280dd02f9239bb84800be3d4ab18ef60dc21bc38207ba248690ce9",
+    "empirical/mirror/structured-gate-v7/test_sg7_scorer.py": "35bf8f7158791bfad79458bd1fdbcbd079940a8e7d5d1c6a1c97604c9ab173fe"
+  },
+  "code_snapshot_pins": {
+    "git_commit": "ba10c7bdd2d9dca120afc473783167e7723b8d7c",
+    "verification_method": "git_show_sha256",
+    "note": "Live tightened mirror/ structured stack pinned at ba10c7bdd2 for exact reproducibility.",
+    "files": {
+      "mirror/__init__.py": "6ad4f934a62840ae7a3ac0bd9df489b663b4878e56a3b08f3dac2acf1bcd3563",
+      "mirror/action_boundary_gate.py": "b3963edd4ec29b454b0582cff76dfa949381ccaf0659f95868d842b11e4eb345",
+      "mirror/attention_aggregation.py": "56af3cf67f8b0a59224b47c544bc372c5bb706c643edc70b1f21bd1983d9f65f",
+      "mirror/boundary_gate.py": "d98fd47be0ba36b6be2d6911e400693ed61117176b3348abce78d0c612ef5747",
+      "mirror/claim_check.py": "cf6295699401088436f22bfe4e3c52688f8ebfcb20a856811edafaefc229e397",
+      "mirror/command_text.py": "2f6b56f49bdaab6a0948db66bbf424075f0ab40115636d6df4eb89bb8e3fc33b",
+      "mirror/contracts.py": "1aab8f2dd08dca54646a4fed9591819092e9af062eb14c4387b2f83d05d3ba1c",
+      "mirror/coordination_guard.py": "32f9ad472138b13670cb3fcefd803219da67e95860a24a718d6145740b36ab4f",
+      "mirror/empirical_status.py": "2ddae2d79c7c8ca97c3fe43aeea539169728507a60f834b97bc46a5233e8a9ab",
+      "mirror/evidence_packet.py": "779ab7f6e551e92fbe6764f78f6af31edff3a2496f2df56b03af364f38adb0d7",
+      "mirror/freeze_locks.py": "22e3123859ec1a25504adf7d91b9a58ce5910094cae51c0cf3e3fe1c7421e442",
+      "mirror/projection_audit.py": "0a2039075935e72f26256967e71f36d79511d1e5d26150cec18f945e898a4ede",
+      "mirror/receipt_adapters.py": "e9da47a19e1701802ab788ff87bf6b334b86bdb97ce33b49c6499c3af36d6dc1",
+      "mirror/reversible_undo_verifier.py": "1998ce52a4fae99a00c817bc222c61d71ce6ce96c2f0bb5d221e50ef7b8de672",
+      "mirror/semantic_review.py": "18b1ba2170abfc0e46af6ff90942addce0d1dc9fc6914f72944bf10ee92bdfa6"
+    }
+  }
+}
