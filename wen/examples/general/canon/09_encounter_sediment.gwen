@@ -1,0 +1,1852 @@
+篇 DAO-ENCOUNTER-SEDIMENT-A 「遇合沉淀典·一·端口耦合与行为结合坍缩」 「DaoEncounterSedimentA」。
+
+// 纯「理」壁（wall_bits == 0），零立据公设，零 sorry，双语同核（dual_edition_verified == true）。
+// 全部自定义类型、构造子、递归子、定义、律皆冠以全局唯一前缀 `es_`。
+// 对应 `formal/Dao/Core/Structure/EncounterSediment.lean` 四层晶体：
+//   - 第一篇（§1）：`portCouplingPreservesAllCongruence`、`behavioralAssocCollapsesStages`、`assocCollapsesStages`
+//   - 第二篇（§2）：`hammingSupportLowerBound`、`cotransitiveMakesQuotient`、`totalResetEliminatesAllInternalDistinctions`、`selfFilterLfpGfpDilemma`
+//   - 第三篇（§3）：`totalResetRecoveryIffExternalAnchor`
+//   - 第四篇（§4）：`externalParasiteIsomorphismWall`、`scaleExpansionBreaksLocalParasite`、`scaleClosureRegressWall`
+//
+// 自然运用 Stage B2b 表达力：自定义绑定 `句曰`、多字段 `拆 ... 得`、`{α}` 隐式参数、`同传`/`同映`/`换 [...]`。
+
+引 通用记法。
+
+句曰 「凡境 〔定 s : T〕 必 〔P〕」 := ∀ (〔s〕 : 〔T〕), 〔P〕。
+句曰 「存证 〔定 x : T〕 使 〔P〕」 := ∃ (〔x〕 : 〔T〕), 〔P〕。
+句曰 「无一 〔定 x : T〕 能 〔P〕」 := ¬ (∃ (〔x〕 : 〔T〕), 〔P〕)。
+句曰 「沿阶 〔定 n〕 皆 〔P〕」 := ∀ (〔n〕 : 数), 〔P〕。
+
+// ============================================================
+// 第零章：通用容器、可判、观测续同与闭系引理
+// ============================================================
+
+立型 遇列|es_List 归 遇列归|es_List.rec 设阶 u (α : Type u) : Type u
+  | 构 遇空|es_List.nil : (@ 遇列 u) α
+  | 构 遇接|es_List.cons (hd : α) (tl : (@ 遇列 u) α) : (@ 遇列 u) α。
+
+定义 遇长|es_length 设阶 u (α : Type u) (xs : (@ 遇列 u) α) : 数 :=
+  析 xs 归 (λ (_ : (@ 遇列 u) α) => 数) {
+    | 遇空 () => 0
+    | 遇接 (_ _ ih) => 数继 ih
+  }。
+
+定义 遇折|es_foldl 设阶 u v (S : Type u) (A : Type v) (step : S → A → S)
+    (ws : (@ 遇列 v) A) : S → S :=
+  析 ws 归 (λ (_ : (@ 遇列 v) A) => S → S) {
+    | 遇空 () => λ (s : S) => s
+    | 遇接 (a _rest ih) => λ (s : S) => ih (step s a)
+  }。
+
+立型 遇细|es_Subtype 归 遇细归|es_Subtype.rec 设阶 u (α : Type u) (p : α → 理境) : Type u
+  | 构 遇细立|es_Subtype.mk (val : α) (property : p val) : (@ 遇细 u) α p。
+
+定义 遇细值|es_sub_val 设阶 u (α : Type u) (p : α → 理境) (x : (@ 遇细 u) α p) : α :=
+  拆 x 得 (v, _hp); v。
+
+立型 遇和|es_Sum 归 遇和归|es_Sum.rec 设阶 u v (α : Type u) (β : Type v) : Type (大 u v)
+  | 构 遇左|es_Sum.inl (val : α) : (@ 遇和 u v) α β
+  | 构 遇右|es_Sum.inr (val : β) : (@ 遇和 u v) α β。
+
+// B2b 隐参 `{α}` 轻巧工具：双投影积构造等式
+律曰 积两同|es_prod_ext 设阶 u v {A : Type u} {B : Type v}
+    (a1 : A) (a2 : A) (b1 : B) (b2 : B)
+    (ha : a1 = a2) (hb : b1 = b2) :
+    (@ 积立 u v) A B a1 b1 = (@ 积立 u v) A B a2 b2
+  证 :=
+    同传(
+      同映(λ (z : A) => (@ 积立 u v) A B z b1, ha),
+      同映(λ (w : B) => (@ 积立 u v) A B a2 w, hb)
+    )。
+
+// 观测问答与续同（Continuation.Same）
+定义 遇问|es_obsAsk 设阶 u v (U : Type u) (O : Type v) (obs : U → O) (o : O) (s : U) : 理境 :=
+  obs s = o。
+
+定义 遇境同|es_ContextEq 设阶 u v (C : Type u) (S : Type v) (ask : C → S → 理境) (s : S) (t : S) : 理境 :=
+  ∀ (c : C), ask c s ↔ ask c t。
+
+定义 遇后|es_after 设阶 u v w (S : Type u) (A : Type v) (C : Type w)
+    (step : S → A → S) (ask : C → S → 理境)
+    (k : (@ 积 v w) ((@ 遇列 v) A) C) (s : S) : 理境 :=
+  ask ((@ 积次 v w) ((@ 遇列 v) A) C k)
+    ((@ 遇折 u v) S A step ((@ 积首 v w) ((@ 遇列 v) A) C k) s)。
+
+定义 遇同|es_Same 设阶 u v w (S : Type u) (A : Type v) (C : Type w)
+    (step : S → A → S) (ask : C → S → 理境) (s : S) (t : S) : 理境 :=
+  (@ 遇境同 (大 v w) u) ((@ 积 v w) ((@ 遇列 v) A) C) S ((@ 遇后 u v w) S A C step ask) s t。
+
+律曰 遇问境同充要|es_context_eq_obs_ask_iff 设阶 u v (U : Type u) (O : Type v)
+    (obs : U → O) (s : U) (t : U) :
+    (@ 遇境同 v u) O U ((@ 遇问 u v) U O obs) s t ↔ obs s = obs t
+  证 :=
+    成(
+      λ (h : (@ 遇境同 v u) O U ((@ 遇问 u v) U O obs) s t) =>
+        拆 (h (obs s)) 得 (h1, _h2);
+        同对(h1 展),
+      λ (he : obs s = obs t) (o : O) =>
+        成(
+          λ (hs : obs s = o) => 同传(同对(he), hs),
+          λ (ht : obs t = o) => 同传(he, ht)
+        )
+    )。
+
+律曰 遇同今|es_same_now 设阶 u v w (S : Type u) (A : Type v) (C : Type w)
+    (step : S → A → S) (ask : C → S → 理境) (s : S) (t : S)
+    (h : (@ 遇同 u v w) S A C step ask s t) :
+    (@ 遇境同 w u) C S ask s t
+  证 :=
+    λ (c : C) => h ((@ 积立 v w) ((@ 遇列 v) A) C ((@ 遇空 v) A) c)。
+
+律曰 遇同单步|es_same_step 设阶 u v w (S : Type u) (A : Type v) (C : Type w)
+    (step : S → A → S) (ask : C → S → 理境) (s : S) (t : S)
+    (h : (@ 遇同 u v w) S A C step ask s t) (a : A) :
+    (@ 遇同 u v w) S A C step ask (step s a) (step t a)
+  证 :=
+    λ (k : (@ 积 v w) ((@ 遇列 v) A) C) =>
+      h ((@ 积立 v w) ((@ 遇列 v) A) C
+           ((@ 遇接 v) A a ((@ 积首 v w) ((@ 遇列 v) A) C k))
+           ((@ 积次 v w) ((@ 遇列 v) A) C k))。
+
+律曰 遇同由闭|es_same_of_closed 设阶 u v w (S : Type u) (A : Type v) (C : Type w)
+    (step : S → A → S) (ask : C → S → 理境) (R : S → S → 理境)
+    (now : ∀ (s : S) (t : S), R s t → (@ 遇境同 w u) C S ask s t)
+    (next : ∀ (s : S) (t : S), R s t → ∀ (a : A), R (step s a) (step t a))
+    (s : S) (t : S) (hst : R s t) :
+    (@ 遇同 u v w) S A C step ask s t
+  证 :=
+    λ (k : (@ 积 v w) ((@ 遇列 v) A) C) =>
+      析 k 归 (λ (k0 : (@ 积 v w) ((@ 遇列 v) A) C) =>
+        (@ 遇后 u v w) S A C step ask k0 s ↔ (@ 遇后 u v w) S A C step ask k0 t) {
+        | 积立 (word c) =>
+            (析 word 归 (λ (ws : (@ 遇列 v) A) =>
+              ∀ (p : S) (q : S), R p q →
+                ask c ((@ 遇折 u v) S A step ws p) ↔ ask c ((@ 遇折 u v) S A step ws q)) {
+              | 遇空 () => λ (p : S) (q : S) (hpq : R p q) => now p q hpq c
+              | 遇接 (a _rest ih) => λ (p : S) (q : S) (hpq : R p q) =>
+                  ih (step p a) (step q a) (next p q hpq a)
+            }) s t hst
+      }。
+
+// ============================================================
+// 第一章：双向端口耦合守恒与阶段行为结合坍缩（桥 #1–#2）
+// ============================================================
+
+立型 端口机|es_PortMachine 归 端口机归|es_PortMachine.rec 设阶 u v w
+    (S : Type u) (I : Type v) (O : Type w) : Type (大 (大 u v) w)
+  | 构 端口机立|es_PortMachine.mk (step : S → I → S) (out : S → O) : (@ 端口机 u v w) S I O。
+
+定义 端口步|es_pm_step 设阶 u v w (S : Type u) (I : Type v) (O : Type w)
+    (M : (@ 端口机 u v w) S I O) : S → I → S :=
+  拆 M 得 (st, _o); st。
+
+定义 端口出|es_pm_out 设阶 u v w (S : Type u) (I : Type v) (O : Type w)
+    (M : (@ 端口机 u v w) S I O) : S → O :=
+  拆 M 得 (_st, o); o。
+
+定义 耦合步|es_coupleStep 设阶 u (SX : Type u) (IX : Type u) (OX : Type u)
+    (SY : Type u) (IY : Type u) (OY : Type u) (E : Type u)
+    (MX : (@ 端口机 u u u) SX IX OX) (MY : (@ 端口机 u u u) SY IY OY)
+    (wireX : E → OY → IX) (wireY : E → OX → IY)
+    (p : (@ 积 u u) SX SY) (e : E) : (@ 积 u u) SX SY :=
+  (@ 积立 u u) SX SY
+    ((@ 端口步 u u u) SX IX OX MX ((@ 积首 u u) SX SY p)
+      (wireX e ((@ 端口出 u u u) SY IY OY MY ((@ 积次 u u) SX SY p))))
+    ((@ 端口步 u u u) SY IY OY MY ((@ 积次 u u) SX SY p)
+      (wireY e ((@ 端口出 u u u) SX IX OX MX ((@ 积首 u u) SX SY p))))。
+
+定义 耦合出|es_coupleOut 设阶 u (SX : Type u) (IX : Type u) (OX : Type u)
+    (SY : Type u) (IY : Type u) (OY : Type u)
+    (MX : (@ 端口机 u u u) SX IX OX) (MY : (@ 端口机 u u u) SY IY OY)
+    (p : (@ 积 u u) SX SY) : (@ 积 u u) OX OY :=
+  (@ 积立 u u) OX OY
+    ((@ 端口出 u u u) SX IX OX MX ((@ 积首 u u) SX SY p))
+    ((@ 端口出 u u u) SY IY OY MY ((@ 积次 u u) SX SY p))。
+
+// 桥 #1: `Dao.Core.Structure.EncounterSediment.portCouplingPreservesAllCongruence`
+律曰 端口耦合保同余|es_port_coupling_preserves_all_congruence 设阶 u
+    (SX : Type u) (IX : Type u) (OX : Type u)
+    (SY : Type u) (IY : Type u) (OY : Type u) (E : Type u)
+    (MX : (@ 端口机 u u u) SX IX OX) (MY : (@ 端口机 u u u) SY IY OY)
+    (wireX : E → OY → IX) (wireY : E → OX → IY)
+    (x1 : SX) (x2 : SX) (y1 : SY) (y2 : SY)
+    (hx : (@ 遇同 u u u) SX IX OX ((@ 端口步 u u u) SX IX OX MX) ((@ 遇问 u u) SX OX ((@ 端口出 u u u) SX IX OX MX)) x1 x2)
+    (hy : (@ 遇同 u u u) SY IY OY ((@ 端口步 u u u) SY IY OY MY) ((@ 遇问 u u) SY OY ((@ 端口出 u u u) SY IY OY MY)) y1 y2) :
+    (@ 遇同 u u u) ((@ 积 u u) SX SY) E ((@ 积 u u) OX OY)
+      ((@ 耦合步 u) SX IX OX SY IY OY E MX MY wireX wireY)
+      ((@ 遇问 u u) ((@ 积 u u) SX SY) ((@ 积 u u) OX OY) ((@ 耦合出 u) SX IX OX SY IY OY MX MY))
+      ((@ 积立 u u) SX SY x1 y1) ((@ 积立 u u) SX SY x2 y2)
+  证 :=
+    (@ 遇同由闭 u u u) ((@ 积 u u) SX SY) E ((@ 积 u u) OX OY)
+      ((@ 耦合步 u) SX IX OX SY IY OY E MX MY wireX wireY)
+      ((@ 遇问 u u) ((@ 积 u u) SX SY) ((@ 积 u u) OX OY) ((@ 耦合出 u) SX IX OX SY IY OY MX MY))
+      (λ (p : (@ 积 u u) SX SY) (q : (@ 积 u u) SX SY) =>
+        (@ 遇同 u u u) SX IX OX ((@ 端口步 u u u) SX IX OX MX) ((@ 遇问 u u) SX OX ((@ 端口出 u u u) SX IX OX MX))
+          ((@ 积首 u u) SX SY p) ((@ 积首 u u) SX SY q) ∧
+        (@ 遇同 u u u) SY IY OY ((@ 端口步 u u u) SY IY OY MY) ((@ 遇问 u u) SY OY ((@ 端口出 u u u) SY IY OY MY))
+          ((@ 积次 u u) SX SY p) ((@ 积次 u u) SX SY q))
+      (λ (p : (@ 积 u u) SX SY) (q : (@ 积 u u) SX SY)
+         (hpq : (@ 遇同 u u u) SX IX OX ((@ 端口步 u u u) SX IX OX MX) ((@ 遇问 u u) SX OX ((@ 端口出 u u u) SX IX OX MX))
+                  ((@ 积首 u u) SX SY p) ((@ 积首 u u) SX SY q) ∧
+                (@ 遇同 u u u) SY IY OY ((@ 端口步 u u u) SY IY OY MY) ((@ 遇问 u u) SY OY ((@ 端口出 u u u) SY IY OY MY))
+                  ((@ 积次 u u) SX SY p) ((@ 积次 u u) SX SY q)) =>
+        拆 hpq 得 (h1, h2);
+        拆 ((@ 遇问境同充要 u u) SX OX ((@ 端口出 u u u) SX IX OX MX) ((@ 积首 u u) SX SY p) ((@ 积首 u u) SX SY q)) 得 (hox1, _hox2);
+        拆 ((@ 遇问境同充要 u u) SY OY ((@ 端口出 u u u) SY IY OY MY) ((@ 积次 u u) SX SY p) ((@ 积次 u u) SX SY q)) 得 (hoy1, _hoy2);
+        拆 ((@ 遇问境同充要 u u) ((@ 积 u u) SX SY) ((@ 积 u u) OX OY) ((@ 耦合出 u) SX IX OX SY IY OY MX MY) p q) 得 (_hco1, hco2);
+        hco2 ((@ 积两同 u u) OX OY
+          ((@ 端口出 u u u) SX IX OX MX ((@ 积首 u u) SX SY p))
+          ((@ 端口出 u u u) SX IX OX MX ((@ 积首 u u) SX SY q))
+          ((@ 端口出 u u u) SY IY OY MY ((@ 积次 u u) SX SY p))
+          ((@ 端口出 u u u) SY IY OY MY ((@ 积次 u u) SX SY q))
+          (hox1 ((@ 遇同今 u u u) SX IX OX ((@ 端口步 u u u) SX IX OX MX) ((@ 遇问 u u) SX OX ((@ 端口出 u u u) SX IX OX MX))
+                  ((@ 积首 u u) SX SY p) ((@ 积首 u u) SX SY q) h1))
+          (hoy1 ((@ 遇同今 u u u) SY IY OY ((@ 端口步 u u u) SY IY OY MY) ((@ 遇问 u u) SY OY ((@ 端口出 u u u) SY IY OY MY))
+                  ((@ 积次 u u) SX SY p) ((@ 积次 u u) SX SY q) h2))))
+      (λ (p : (@ 积 u u) SX SY) (q : (@ 积 u u) SX SY)
+         (hpq : (@ 遇同 u u u) SX IX OX ((@ 端口步 u u u) SX IX OX MX) ((@ 遇问 u u) SX OX ((@ 端口出 u u u) SX IX OX MX))
+                  ((@ 积首 u u) SX SY p) ((@ 积首 u u) SX SY q) ∧
+                (@ 遇同 u u u) SY IY OY ((@ 端口步 u u u) SY IY OY MY) ((@ 遇问 u u) SY OY ((@ 端口出 u u u) SY IY OY MY))
+                  ((@ 积次 u u) SX SY p) ((@ 积次 u u) SX SY q))
+         (e : E) =>
+        拆 hpq 得 (h1, h2);
+        拆 ((@ 遇问境同充要 u u) SX OX ((@ 端口出 u u u) SX IX OX MX) ((@ 积首 u u) SX SY p) ((@ 积首 u u) SX SY q)) 得 (hox1, _hox2);
+        拆 ((@ 遇问境同充要 u u) SY OY ((@ 端口出 u u u) SY IY OY MY) ((@ 积次 u u) SX SY p) ((@ 积次 u u) SX SY q)) 得 (hoy1, _hoy2);
+        置 ox : (@ 端口出 u u u) SX IX OX MX ((@ 积首 u u) SX SY p) = (@ 端口出 u u u) SX IX OX MX ((@ 积首 u u) SX SY q) 为
+          hox1 ((@ 遇同今 u u u) SX IX OX ((@ 端口步 u u u) SX IX OX MX) ((@ 遇问 u u) SX OX ((@ 端口出 u u u) SX IX OX MX))
+                  ((@ 积首 u u) SX SY p) ((@ 积首 u u) SX SY q) h1);
+        置 oy : (@ 端口出 u u u) SY IY OY MY ((@ 积次 u u) SX SY p) = (@ 端口出 u u u) SY IY OY MY ((@ 积次 u u) SX SY q) 为
+          hoy1 ((@ 遇同今 u u u) SY IY OY ((@ 端口步 u u u) SY IY OY MY) ((@ 遇问 u u) SY OY ((@ 端口出 u u u) SY IY OY MY))
+                  ((@ 积次 u u) SX SY p) ((@ 积次 u u) SX SY q) h2);
+        成(
+          换 oy 于 (λ z => (@ 遇同 u u u) SX IX OX ((@ 端口步 u u u) SX IX OX MX) ((@ 遇问 u u) SX OX ((@ 端口出 u u u) SX IX OX MX))
+            ((@ 端口步 u u u) SX IX OX MX ((@ 积首 u u) SX SY p) (wireX e ((@ 端口出 u u u) SY IY OY MY ((@ 积次 u u) SX SY p))))
+            ((@ 端口步 u u u) SX IX OX MX ((@ 积首 u u) SX SY q) (wireX e z))) 得
+            ((@ 遇同单步 u u u) SX IX OX ((@ 端口步 u u u) SX IX OX MX) ((@ 遇问 u u) SX OX ((@ 端口出 u u u) SX IX OX MX))
+              ((@ 积首 u u) SX SY p) ((@ 积首 u u) SX SY q) h1 (wireX e ((@ 端口出 u u u) SY IY OY MY ((@ 积次 u u) SX SY p)))),
+          换 ox 于 (λ z => (@ 遇同 u u u) SY IY OY ((@ 端口步 u u u) SY IY OY MY) ((@ 遇问 u u) SY OY ((@ 端口出 u u u) SY IY OY MY))
+            ((@ 端口步 u u u) SY IY OY MY ((@ 积次 u u) SX SY p) (wireY e ((@ 端口出 u u u) SX IX OX MX ((@ 积首 u u) SX SY p))))
+            ((@ 端口步 u u u) SY IY OY MY ((@ 积次 u u) SX SY q) (wireY e z))) 得
+            ((@ 遇同单步 u u u) SY IY OY ((@ 端口步 u u u) SY IY OY MY) ((@ 遇问 u u) SY OY ((@ 端口出 u u u) SY IY OY MY))
+              ((@ 积次 u u) SX SY p) ((@ 积次 u u) SX SY q) h2 (wireY e ((@ 端口出 u u u) SX IX OX MX ((@ 积首 u u) SX SY p))))
+        ))
+      ((@ 积立 u u) SX SY x1 y1) ((@ 积立 u u) SX SY x2 y2) (成(hx, hy))。
+
+// 累积阶段生成与行为结合坍缩
+定义 阶段生|es_Gen 设阶 u (U : Type u) (meet : U → U → U) (G0 : U → 理境) (n : 数) : U → 理境 :=
+  析 n 归 (λ (_ : 数) => U → 理境) {
+    | 数零 () => G0
+    | 数继 (_k ih) => λ (u : U) =>
+        ih u ∨ 存证 (a : U) 使 (存证 (b : U) 使 (ih a ∧ (ih b ∧ u = meet a b)))
+  }。
+
+定义 阶段步|es_stageStep 设阶 u (U : Type u) (meet : U → U → U) (G0 : U → 理境) (n : 数)
+    (s : U)
+    (act : (@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))
+                        ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))) : U :=
+  析 act 归 (λ (_ : (@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))
+                                ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))) => U) {
+    | 遇左 (u) => meet s ((@ 遇细值 u) U ((@ 阶段生 u) U meet G0 n) u)
+    | 遇右 (u) => meet ((@ 遇细值 u) U ((@ 阶段生 u) U meet G0 n) u) s
+  }。
+
+定义 阶段同|es_StageSame 设阶 u v (U : Type u) (O : Type v)
+    (meet : U → U → U) (obs : U → O) (G0 : U → 理境) (n : 数) (s : U) (t : U) : 理境 :=
+  (@ 遇同 u u v) U
+    ((@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))
+                  ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n)))
+    O
+    ((@ 阶段步 u) U meet G0 n)
+    ((@ 遇问 u v) U O obs)
+    s t。
+
+律曰 阶段同反调|es_stage_same_antitone 设阶 u v (U : Type u) (O : Type v)
+    (meet : U → U → U) (obs : U → O) (G0 : U → 理境) (n : 数) (s : U) (t : U)
+    (h : (@ 阶段同 u v) U O meet obs G0 (数继 n) s t) :
+    (@ 阶段同 u v) U O meet obs G0 n s t
+  证 :=
+    (@ 遇同由闭 u u v) U
+      ((@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))
+                    ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n)))
+      O
+      ((@ 阶段步 u) U meet G0 n)
+      ((@ 遇问 u v) U O obs)
+      ((@ 阶段同 u v) U O meet obs G0 (数继 n))
+      (λ (p : U) (q : U) (e : (@ 阶段同 u v) U O meet obs G0 (数继 n) p q) =>
+        (@ 遇同今 u u v) U
+          ((@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 (数继 n)))
+                        ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 (数继 n))))
+          O ((@ 阶段步 u) U meet G0 (数继 n)) ((@ 遇问 u v) U O obs) p q e)
+      (λ (p : U) (q : U) (e : (@ 阶段同 u v) U O meet obs G0 (数继 n) p q)
+         (act : (@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))
+                             ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))) =>
+        析 act 归 (λ (a0 : (@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))
+                                        ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))) =>
+          (@ 阶段同 u v) U O meet obs G0 (数继 n)
+            ((@ 阶段步 u) U meet G0 n p a0) ((@ 阶段步 u) U meet G0 n q a0)) {
+          | 遇左 (u) =>
+              析 u 归 (λ (u0 : (@ 遇细 u) U ((@ 阶段生 u) U meet G0 n)) =>
+                (@ 阶段同 u v) U O meet obs G0 (数继 n)
+                  (meet p ((@ 遇细值 u) U ((@ 阶段生 u) U meet G0 n) u0))
+                  (meet q ((@ 遇细值 u) U ((@ 阶段生 u) U meet G0 n) u0))) {
+                | 遇细立 (uv hu) =>
+                    (@ 遇同单步 u u v) U
+                      ((@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 (数继 n)))
+                                    ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 (数继 n))))
+                      O ((@ 阶段步 u) U meet G0 (数继 n)) ((@ 遇问 u v) U O obs) p q e
+                      ((@ 遇左 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 (数继 n)))
+                                    ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 (数继 n)))
+                        ((@ 遇细立 u) U ((@ 阶段生 u) U meet G0 (数继 n)) uv
+                          (分命左 ((@ 阶段生 u) U meet G0 n uv)
+                            (∃ (a : U), ∃ (b : U), (@ 阶段生 u) U meet G0 n a ∧ ((@ 阶段生 u) U meet G0 n b ∧ uv = meet a b))
+                            hu)))
+              }
+          | 遇右 (u) =>
+              析 u 归 (λ (u0 : (@ 遇细 u) U ((@ 阶段生 u) U meet G0 n)) =>
+                (@ 阶段同 u v) U O meet obs G0 (数继 n)
+                  (meet ((@ 遇细值 u) U ((@ 阶段生 u) U meet G0 n) u0) p)
+                  (meet ((@ 遇细值 u) U ((@ 阶段生 u) U meet G0 n) u0) q)) {
+                | 遇细立 (uv hu) =>
+                    (@ 遇同单步 u u v) U
+                      ((@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 (数继 n)))
+                                    ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 (数继 n))))
+                      O ((@ 阶段步 u) U meet G0 (数继 n)) ((@ 遇问 u v) U O obs) p q e
+                      ((@ 遇右 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 (数继 n)))
+                                    ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 (数继 n)))
+                        ((@ 遇细立 u) U ((@ 阶段生 u) U meet G0 (数继 n)) uv
+                          (分命左 ((@ 阶段生 u) U meet G0 n uv)
+                            (∃ (a : U), ∃ (b : U), (@ 阶段生 u) U meet G0 n a ∧ ((@ 阶段生 u) U meet G0 n b ∧ uv = meet a b))
+                            hu)))
+              }
+        }) s t h。
+
+律曰 阶段同归零|es_stage_same_to_zero 设阶 u v (U : Type u) (O : Type v)
+    (meet : U → U → U) (obs : U → O) (G0 : U → 理境) (n : 数) :
+    ∀ (s : U) (t : U), (@ 阶段同 u v) U O meet obs G0 n s t → (@ 阶段同 u v) U O meet obs G0 0 s t
+  证 :=
+    析 n 归 (λ (m : 数) =>
+      ∀ (s : U) (t : U), (@ 阶段同 u v) U O meet obs G0 m s t → (@ 阶段同 u v) U O meet obs G0 0 s t) {
+      | 数零 () => λ (s : U) (t : U) (h : (@ 阶段同 u v) U O meet obs G0 0 s t) => h
+      | 数继 (k ih) => λ (s : U) (t : U) (h : (@ 阶段同 u v) U O meet obs G0 (数继 k) s t) =>
+          ih s t ((@ 阶段同反调 u v) U O meet obs G0 k s t h)
+    }。
+
+定义 行为结合|es_BehavioralAssoc 设阶 u v (U : Type u) (O : Type v)
+    (meet : U → U → U) (obs : U → O) (G0 : U → 理境) : 理境 :=
+  ∀ (a : U) (b : U) (c : U), (@ 阶段同 u v) U O meet obs G0 0 (meet (meet a b) c) (meet a (meet b c))。
+
+律曰 行为结合保生|es_behavioral_assoc_preserves_gen 设阶 u v (U : Type u) (O : Type v)
+    (meet : U → U → U) (obs : U → O) (G0 : U → 理境)
+    (hBA : (@ 行为结合 u v) U O meet obs G0) (n : 数) :
+    ∀ (u : U), (@ 阶段生 u) U meet G0 n u →
+      ∀ (s : U) (t : U), (@ 阶段同 u v) U O meet obs G0 0 s t →
+        (@ 阶段同 u v) U O meet obs G0 0 (meet s u) (meet t u) ∧
+        (@ 阶段同 u v) U O meet obs G0 0 (meet u s) (meet u t)
+  证 :=
+    析 n 归 (λ (m : 数) =>
+      ∀ (u : U), (@ 阶段生 u) U meet G0 m u →
+        ∀ (s : U) (t : U), (@ 阶段同 u v) U O meet obs G0 0 s t →
+          (@ 阶段同 u v) U O meet obs G0 0 (meet s u) (meet t u) ∧
+          (@ 阶段同 u v) U O meet obs G0 0 (meet u s) (meet u t)) {
+      | 数零 () =>
+          λ (u : U) (hu : G0 u) (s : U) (t : U) (hst : (@ 阶段同 u v) U O meet obs G0 0 s t) =>
+            成(
+              (@ 遇同单步 u u v) U
+                ((@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0))
+                              ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0)))
+                O ((@ 阶段步 u) U meet G0 0) ((@ 遇问 u v) U O obs) s t hst
+                ((@ 遇左 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0))
+                              ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0))
+                  ((@ 遇细立 u) U ((@ 阶段生 u) U meet G0 0) u hu)),
+              (@ 遇同单步 u u v) U
+                ((@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0))
+                              ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0)))
+                O ((@ 阶段步 u) U meet G0 0) ((@ 遇问 u v) U O obs) s t hst
+                ((@ 遇右 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0))
+                              ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0))
+                  ((@ 遇细立 u) U ((@ 阶段生 u) U meet G0 0) u hu))
+            )
+      | 数继 (k ih) =>
+          λ (u : U) (hu : (@ 阶段生 u) U meet G0 (数继 k) u) (s : U) (t : U) (hst : (@ 阶段同 u v) U O meet obs G0 0 s t) =>
+            析 hu 归 (λ (_ : (@ 阶段生 u) U meet G0 (数继 k) u) =>
+              (@ 阶段同 u v) U O meet obs G0 0 (meet s u) (meet t u) ∧
+              (@ 阶段同 u v) U O meet obs G0 0 (meet u s) (meet u t)) {
+              | 分命左 (hOld) => ih u hOld s t hst
+              | 分命右 (hNew) =>
+                  拆 hNew 得 (a, b, ha, hb, heq);
+                  拆 (ih a ha s t hst) 得 (hsa, _has);
+                  拆 (ih b hb (meet s a) (meet t a) hsa) 得 (hsab, _hbas);
+                  拆 (ih b hb s t hst) 得 (_hsb, hbs);
+                  拆 (ih a ha (meet b s) (meet b t) hbs) 得 (_hbsa, habs);
+                  置 hR : (@ 阶段同 u v) U O meet obs G0 0 (meet s (meet a b)) (meet t (meet a b)) 为
+                    λ (ctx : (@ 积 u v) ((@ 遇列 u) ((@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0))
+                                                                    ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0)))) O) =>
+                      拆 (hBA s a b ctx) 得 (hL1, hL2);
+                      拆 (hsab ctx) 得 (hM1, hM2);
+                      拆 (hBA t a b ctx) 得 (hR1, hR2);
+                      成(λ (x : _) => hR1 (hM1 (hL2 x)), λ (x : _) => hL1 (hM2 (hR2 x)));
+                  置 hL : (@ 阶段同 u v) U O meet obs G0 0 (meet (meet a b) s) (meet (meet a b) t) 为
+                    λ (ctx : (@ 积 u v) ((@ 遇列 u) ((@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0))
+                                                                    ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0)))) O) =>
+                      拆 (hBA a b s ctx) 得 (hL1, hL2);
+                      拆 (habs ctx) 得 (hM1, hM2);
+                      拆 (hBA a b t ctx) 得 (hR1, hR2);
+                      成(λ (x : _) => hR2 (hM1 (hL1 x)), λ (x : _) => hL2 (hM2 (hR1 x)));
+                  成(
+                    逆换 heq 于 (λ z => (@ 阶段同 u v) U O meet obs G0 0 (meet s z) (meet t z)) 得 hR,
+                    逆换 heq 于 (λ z => (@ 阶段同 u v) U O meet obs G0 0 (meet z s) (meet z t)) 得 hL
+                  )
+            }
+    }。
+
+// 桥 #2: `Dao.Core.Structure.EncounterSediment.behavioralAssocCollapsesStages`
+律曰 行为结合坍阶|es_behavioral_assoc_collapses_stages 设阶 u v (U : Type u) (O : Type v)
+    (meet : U → U → U) (obs : U → O) (G0 : U → 理境)
+    (hBA : (@ 行为结合 u v) U O meet obs G0) :
+    沿阶 n 皆 (∀ (s : U) (t : U), (@ 阶段同 u v) U O meet obs G0 n s t ↔ (@ 阶段同 u v) U O meet obs G0 0 s t)
+  证 :=
+    λ (n : 数) (s : U) (t : U) =>
+      成(
+        (@ 阶段同归零 u v) U O meet obs G0 n s t,
+        (@ 遇同由闭 u u v) U
+          ((@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))
+                        ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n)))
+          O ((@ 阶段步 u) U meet G0 n) ((@ 遇问 u v) U O obs)
+          ((@ 阶段同 u v) U O meet obs G0 0)
+          (λ (p : U) (q : U) (e : (@ 阶段同 u v) U O meet obs G0 0 p q) =>
+            (@ 遇同今 u u v) U
+              ((@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0))
+                            ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 0)))
+              O ((@ 阶段步 u) U meet G0 0) ((@ 遇问 u v) U O obs) p q e)
+          (λ (p : U) (q : U) (e : (@ 阶段同 u v) U O meet obs G0 0 p q)
+             (act : (@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))
+                                 ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))) =>
+            析 act 归 (λ (a0 : (@ 遇和 u u) ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))
+                                            ((@ 遇细 u) U ((@ 阶段生 u) U meet G0 n))) =>
+              (@ 阶段同 u v) U O meet obs G0 0
+                ((@ 阶段步 u) U meet G0 n p a0) ((@ 阶段步 u) U meet G0 n q a0)) {
+              | 遇左 (u) =>
+                  析 u 归 (λ (u0 : (@ 遇细 u) U ((@ 阶段生 u) U meet G0 n)) =>
+                    (@ 阶段同 u v) U O meet obs G0 0
+                      (meet p ((@ 遇细值 u) U ((@ 阶段生 u) U meet G0 n) u0))
+                      (meet q ((@ 遇细值 u) U ((@ 阶段生 u) U meet G0 n) u0))) {
+                    | 遇细立 (uv hu) =>
+                        拆 ((@ 行为结合保生 u v) U O meet obs G0 hBA n uv hu p q e) 得 (h1, _h2);
+                        h1
+                  }
+              | 遇右 (u) =>
+                  析 u 归 (λ (u0 : (@ 遇细 u) U ((@ 阶段生 u) U meet G0 n)) =>
+                    (@ 阶段同 u v) U O meet obs G0 0
+                      (meet ((@ 遇细值 u) U ((@ 阶段生 u) U meet G0 n) u0) p)
+                      (meet ((@ 遇细值 u) U ((@ 阶段生 u) U meet G0 n) u0) q)) {
+                    | 遇细立 (uv hu) =>
+                        拆 ((@ 行为结合保生 u v) U O meet obs G0 hBA n uv hu p q e) 得 (_h1, h2);
+                        h2
+                  }
+            })
+          s t
+      )。
+
+// 推论：字面结合律坍缩所有阶段
+律曰 字面结合坍阶|es_assoc_collapses_stages 设阶 u v (U : Type u) (O : Type v)
+    (meet : U → U → U) (obs : U → O) (G0 : U → 理境)
+    (hAssoc : ∀ (a : U) (b : U) (c : U), meet (meet a b) c = meet a (meet b c)) :
+    沿阶 n 皆 (∀ (s : U) (t : U), (@ 阶段同 u v) U O meet obs G0 n s t ↔ (@ 阶段同 u v) U O meet obs G0 0 s t)
+  证 :=
+    (@ 行为结合坍阶 u v) U O meet obs G0
+      (λ (a : U) (b : U) (c : U) =>
+        置 hRefl : (@ 阶段同 u v) U O meet obs G0 0 (meet (meet a b) c) (meet (meet a b) c) 为
+          λ (_k : _) => 成(λ (x : _) => x, λ (x : _) => x);
+        换 (hAssoc a b c) 于 (λ z => (@ 阶段同 u v) U O meet obs G0 0 (meet (meet a b) c) z) 得 hRefl)。
+
+// ============================================================
+// 第二篇：多方因子重置界、共传成商与自滤铁墙（§2，桥 #3）
+// ============================================================
+
+续篇 DAO-ENCOUNTER-SEDIMENT-B 「遇合沉淀典·二·多方因子重置界与自滤铁墙」 「DaoEncounterSedimentB」。
+引 通用记法。
+
+// 通用不动点与至稳核（Fixpoint.Gfp / Lfp / BestSound）
+定义 算单|es_MonotoneOp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) : 理境 :=
+  ∀ (P : S → 理境) (Q : S → 理境), (∀ (x : S), P x → Q x) → ∀ (x : S), F P x → F Q x。
+
+定义 后固|es_PostFixed 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (K : S → 理境) : 理境 :=
+  凡境 (x : S) 必 (K x → F K x)。
+
+定义 前固|es_PreFixed 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (K : S → 理境) : 理境 :=
+  凡境 (x : S) 必 (F K x → K x)。
+
+定义 极大不动|es_Gfp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (x : S) : 理境 :=
+  存证 (K : S → 理境) 使 ((@ 后固 u) S F K ∧ K x)。
+
+定义 极小不动|es_Lfp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (x : S) : 理境 :=
+  ∀ (K : S → 理境), (@ 前固 u) S F K → K x。
+
+定义 守箱|es_guardBoxOp 设阶 u (S : Type u) (R : S → S → 理境) (G : S → 理境) (K : S → 理境) (x : S) : 理境 :=
+  G x ∧ ∀ (y : S), R x y → K y。
+
+定义 至稳|es_BestSound 设阶 u (S : Type u) (R : S → S → 理境) (G : S → 理境) (x : S) : 理境 :=
+  (@ 极大不动 u) S ((@ 守箱 u) S R G) x。
+
+定义 序关|es_seqRel 设阶 u (S : Type u) (R1 : S → S → 理境) (R2 : S → S → 理境) (x : S) (z : S) : 理境 :=
+  存证 (y : S) 使 (R1 x y ∧ R2 y z)。
+
+定义 对关|es_pairRel 设阶 u (S : Type u) (R : S → S → 理境)
+    (p : (@ 积 u u) S S) (q : (@ 积 u u) S S) : 理境 :=
+  R ((@ 积首 u u) S S p) ((@ 积首 u u) S S q) ∧ R ((@ 积次 u u) S S p) ((@ 积次 u u) S S q)。
+
+// 构造性判等（复用基础库 `可判` / `可判非` / `可判是`）、列表成员、因子状态与坐标重置
+定义 判等|es_DecidableEq 设阶 u (α : Type u) : Type u :=
+  ∀ (a : α) (b : α), 可判 (a = b)。
+
+立型 遇属|es_Mem 归 遇属归|es_Mem.rec 设阶 u (α : Type u) (a : α) : (@ 遇列 u) α → 理境
+  | 构 遇首属|es_Mem.head (as : (@ 遇列 u) α) : (@ 遇属 u) α a ((@ 遇接 u) α a as)
+  | 构 遇尾属|es_Mem.tail (b : α) (as : (@ 遇列 u) α) (h : (@ 遇属 u) α a as) :
+      (@ 遇属 u) α a ((@ 遇接 u) α b as)。
+
+定义 判属|es_memList 设阶 u (α : Type u) (dec : (@ 判等 u) α) (a : α) (L : (@ 遇列 u) α) : 然否 :=
+  析 L 归 (λ (_ : (@ 遇列 u) α) => 然否) {
+    | 遇空 () => 假然
+    | 遇接 (b _bs ih) =>
+        析 (dec a b) 归 (λ (_ : 可判 (a = b)) => 然否) {
+          | 可判非 (_hn) => ih
+          | 可判是 (_he) => 真然
+        }
+  }。
+
+律曰 判属真由属|es_mem_list_true_of_mem 设阶 u (α : Type u) (dec : (@ 判等 u) α)
+    (a : α) (L : (@ 遇列 u) α) (h : (@ 遇属 u) α a L) :
+    (@ 判属 u) α dec a L = 真然
+  证 :=
+    析 h 归 (λ (xs : (@ 遇列 u) α) (_ : (@ 遇属 u) α a xs) => (@ 判属 u) α dec a xs = 真然) {
+      | 遇首属 (as) =>
+          析 (dec a a) 归 (λ (d : 可判 (a = a)) =>
+            (析 d 归 (λ (_ : 可判 (a = a)) => 然否) {
+              | 可判非 (_hn) => (@ 判属 u) α dec a as
+              | 可判是 (_he) => 真然
+            }) = 真然) {
+            | 可判非 (hn) => 空消命 (((@ 判属 u) α dec a as) = 真然) (hn 展)
+            | 可判是 (_he) => 展
+          }
+      | 遇尾属 (b as _hm ih) =>
+          析 (dec a b) 归 (λ (d : 可判 (a = b)) =>
+            (析 d 归 (λ (_ : 可判 (a = b)) => 然否) {
+              | 可判非 (_hn) => (@ 判属 u) α dec a as
+              | 可判是 (_he) => 真然
+            }) = 真然) {
+            | 可判非 (_hn) => ih
+            | 可判是 (_he) => 展
+          }
+    }。
+
+定义 因子态|es_FactorState 设阶 u v (I : Type u) (V : I → Type v) : Type (大 u v) :=
+  ∀ (i : I), V i。
+
+定义 因子异|es_FactorApart 设阶 u v (I : Type u) (V : I → Type v)
+    (s : (@ 因子态 u v) I V) (t : (@ 因子态 u v) I V) : 理境 :=
+  存证 (i : I) 使 (¬ (s i = t i))。
+
+定义 坐标重置|es_coordReset 设阶 u v (I : Type u) (V : I → Type v) (dec : (@ 判等 u) I)
+    (C : (@ 遇列 u) I) (blank : (@ 因子态 u v) I V) (s : (@ 因子态 u v) I V) : (@ 因子态 u v) I V :=
+  λ (i : I) =>
+    析 ((@ 判属 u) I dec i C) 归 (λ (_ : 然否) => V i) {
+      | 真然 () => blank i
+      | 假然 () => s i
+    }。
+
+定义 抹去界|es_wipeK 设阶 u v (I : Type u) (V : I → Type v) (dec : (@ 判等 u) I)
+    (k : 数) (blank : (@ 因子态 u v) I V)
+    (p : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V))
+    (m : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)) : 理境 :=
+  m = p ∨
+    存证 (C : (@ 遇列 u) I) 使 ((@ 遇长 u) I C ≤ k ∧
+      m = (@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)
+            ((@ 坐标重置 u v) I V dec C blank ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p))
+            ((@ 坐标重置 u v) I V dec C blank ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p)))。
+
+定义 因子守|es_factorGuard 设阶 u v (I : Type u) (V : I → Type v) (dec : (@ 判等 u) I)
+    (k : 数) (blank : (@ 因子态 u v) I V) (recover : (@ 因子态 u v) I V → (@ 因子态 u v) I V → 理境)
+    (p : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)) : 理境 :=
+  (@ 因子异 u v) I V
+    ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p)
+    ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p) ∧
+  ∀ (m : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)),
+    (@ 抹去界 u v) I V dec k blank p m →
+    (@ 因子异 u v) I V
+      ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m)
+      ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m) ∧
+    存证 (q : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)) 使
+      ((@ 对关 (大 u v)) ((@ 因子态 u v) I V) recover m q)。
+
+定义 因子沉淀|es_FactorSediment 设阶 u v (I : Type u) (V : I → Type v) (dec : (@ 判等 u) I)
+    (k : 数) (blank : (@ 因子态 u v) I V) (recover : (@ 因子态 u v) I V → (@ 因子态 u v) I V → 理境)
+    (s : (@ 因子态 u v) I V) (t : (@ 因子态 u v) I V) : 理境 :=
+  (@ 至稳 (大 u v)) ((@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V))
+    ((@ 序关 (大 u v)) ((@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V))
+      ((@ 抹去界 u v) I V dec k blank) ((@ 对关 (大 u v)) ((@ 因子态 u v) I V) recover))
+    ((@ 因子守 u v) I V dec k blank recover)
+    ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) s t)。
+
+律曰 因子沉淀反自反|es_factor_sediment_irrefl 设阶 u v (I : Type u) (V : I → Type v) (dec : (@ 判等 u) I)
+    (k : 数) (blank : (@ 因子态 u v) I V) (recover : (@ 因子态 u v) I V → (@ 因子态 u v) I V → 理境)
+    (s : (@ 因子态 u v) I V) :
+    ¬ ((@ 因子沉淀 u v) I V dec k blank recover s s)
+  证 :=
+    λ (h : (@ 因子沉淀 u v) I V dec k blank recover s s) =>
+      拆 h 得 (K, hPost, hKs);
+      拆 (hPost ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) s s) hKs) 得 (hG, _hSt);
+      拆 hG 得 (hAp, _hW);
+      拆 hAp 得 (i, hne);
+      hne 展。
+
+律曰 抹去界对换|es_wipe_k_swap 设阶 u v (I : Type u) (V : I → Type v) (dec : (@ 判等 u) I)
+    (k : 数) (blank : (@ 因子态 u v) I V)
+    (s : (@ 因子态 u v) I V) (t : (@ 因子态 u v) I V)
+    (m1 : (@ 因子态 u v) I V) (m2 : (@ 因子态 u v) I V)
+    (h : (@ 抹去界 u v) I V dec k blank
+          ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) s t)
+          ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m1 m2)) :
+    (@ 抹去界 u v) I V dec k blank
+      ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) t s)
+      ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m2 m1)
+  证 :=
+    析 h 归 (λ (_ : (@ 抹去界 u v) I V dec k blank
+          ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) s t)
+          ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m1 m2)) =>
+      (@ 抹去界 u v) I V dec k blank
+        ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) t s)
+        ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m2 m1)) {
+      | 分命左 (he) =>
+          置 e1 : m1 = s 为 同映((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V), he);
+          置 e2 : m2 = t 为 同映((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V), he);
+          分命左
+            (((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m2 m1) =
+             ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) t s))
+            (∃ (C : (@ 遇列 u) I), (@ 遇长 u) I C ≤ k ∧
+              ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m2 m1) =
+              ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)
+                ((@ 坐标重置 u v) I V dec C blank t) ((@ 坐标重置 u v) I V dec C blank s)))
+            ((@ 积两同 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m2 t m1 s e2 e1)
+      | 分命右 (hC) =>
+          拆 hC 得 (C, hLen, he);
+          置 e1 : m1 = (@ 坐标重置 u v) I V dec C blank s 为
+            同映((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V), he);
+          置 e2 : m2 = (@ 坐标重置 u v) I V dec C blank t 为
+            同映((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V), he);
+          分命右
+            (((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m2 m1) =
+             ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) t s))
+            (∃ (C0 : (@ 遇列 u) I), (@ 遇长 u) I C0 ≤ k ∧
+              ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m2 m1) =
+              ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)
+                ((@ 坐标重置 u v) I V dec C0 blank t) ((@ 坐标重置 u v) I V dec C0 blank s)))
+            (成(C, 成(hLen,
+              (@ 积两同 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)
+                m2 ((@ 坐标重置 u v) I V dec C blank t)
+                m1 ((@ 坐标重置 u v) I V dec C blank s) e2 e1)))
+    }。
+
+律曰 因子沉淀对称|es_factor_sediment_symm 设阶 u v (I : Type u) (V : I → Type v) (dec : (@ 判等 u) I)
+    (k : 数) (blank : (@ 因子态 u v) I V) (recover : (@ 因子态 u v) I V → (@ 因子态 u v) I V → 理境)
+    (s : (@ 因子态 u v) I V) (t : (@ 因子态 u v) I V)
+    (h : (@ 因子沉淀 u v) I V dec k blank recover s t) :
+    (@ 因子沉淀 u v) I V dec k blank recover t s
+  证 :=
+    成(
+      λ (p : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)) =>
+        (@ 因子沉淀 u v) I V dec k blank recover
+          ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p)
+          ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p),
+      成(
+        λ (p : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V))
+          (hp : (@ 因子沉淀 u v) I V dec k blank recover
+                  ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p)
+                  ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p)) =>
+          析 p 归 (λ (p0 : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)) =>
+            (@ 因子沉淀 u v) I V dec k blank recover
+              ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p0)
+              ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p0) →
+            (@ 守箱 (大 u v)) ((@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V))
+              ((@ 序关 (大 u v)) ((@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V))
+                ((@ 抹去界 u v) I V dec k blank) ((@ 对关 (大 u v)) ((@ 因子态 u v) I V) recover))
+              ((@ 因子守 u v) I V dec k blank recover)
+              (λ (r : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)) =>
+                (@ 因子沉淀 u v) I V dec k blank recover
+                  ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) r)
+                  ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) r))
+              p0) {
+            | 积立 (p1 p2) =>
+                λ (hp0 : (@ 因子沉淀 u v) I V dec k blank recover p2 p1) =>
+                  拆 hp0 得 (K, hPost, hKp);
+                  拆 (hPost ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p2 p1) hKp) 得 (hG, hSt);
+                  拆 hG 得 (hAp, hWipe);
+                  拆 hAp 得 (i0, hne0);
+                  成(
+                    成(
+                      成(i0, λ (e : p1 i0 = p2 i0) => hne0 (同对(e))),
+                      λ (m : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V))
+                        (hw : (@ 抹去界 u v) I V dec k blank
+                                ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p1 p2) m) =>
+                        析 m 归 (λ (m0 : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)) =>
+                          (@ 抹去界 u v) I V dec k blank
+                            ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p1 p2) m0 →
+                          (@ 因子异 u v) I V
+                            ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m0)
+                            ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m0) ∧
+                          ∃ (q : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)),
+                            (@ 对关 (大 u v)) ((@ 因子态 u v) I V) recover m0 q) {
+                          | 积立 (m1 m2) =>
+                              λ (hw0 : (@ 抹去界 u v) I V dec k blank
+                                        ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p1 p2)
+                                        ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m1 m2)) =>
+                                拆 (hWipe ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m2 m1)
+                                     ((@ 抹去界对换 u v) I V dec k blank p1 p2 m1 m2 hw0))
+                                  得 (hmAp, hmEx);
+                                拆 hmAp 得 (im, hnem);
+                                拆 hmEx 得 (q, hq1, hq2);
+                                成(
+                                  成(im, λ (e : m1 im = m2 im) => hnem (同对(e))),
+                                  成((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)
+                                       ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) q)
+                                       ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) q),
+                                     成(hq2, hq1))
+                                )
+                        } hw
+                    ),
+                    λ (q : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V))
+                      (hseq : (@ 序关 (大 u v)) ((@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V))
+                                ((@ 抹去界 u v) I V dec k blank) ((@ 对关 (大 u v)) ((@ 因子态 u v) I V) recover)
+                                ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p1 p2) q) =>
+                      拆 hseq 得 (m, hw, hr1, hr2);
+                      析 m 归 (λ (m0 : (@ 积 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)) =>
+                        (@ 抹去界 u v) I V dec k blank
+                          ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p1 p2) m0 →
+                        recover ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m0)
+                                ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) q) →
+                        recover ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m0)
+                                ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) q) →
+                        (@ 因子沉淀 u v) I V dec k blank recover
+                          ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) q)
+                          ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) q)) {
+                        | 积立 (m1 m2) =>
+                            λ (hw0 : (@ 抹去界 u v) I V dec k blank
+                                      ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) p1 p2)
+                                      ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m1 m2))
+                              (ha1 : recover m1 ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) q))
+                              (ha2 : recover m2 ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) q)) =>
+                              成(K, 成(hPost,
+                                hSt ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)
+                                  ((@ 积次 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) q)
+                                  ((@ 积首 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) q))
+                                (成((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) m2 m1,
+                                  成((@ 抹去界对换 u v) I V dec k blank p1 p2 m1 m2 hw0, 成(ha2, ha1))))))
+                      } hw hr1 hr2
+                  )
+          } hp,
+        h
+      )
+    )。
+
+// §2 原生核心律：汉明支集重置下界（`hammingSupportLowerBound`）
+律曰 汉明支集重置下界|es_hamming_support_lower_bound 设阶 u v (I : Type u) (V : I → Type v) (dec : (@ 判等 u) I)
+    (k : 数) (blank : (@ 因子态 u v) I V) (recover : (@ 因子态 u v) I V → (@ 因子态 u v) I V → 理境)
+    (s : (@ 因子态 u v) I V) (t : (@ 因子态 u v) I V)
+    (C : (@ 遇列 u) I) (hLen : (@ 遇长 u) I C ≤ k)
+    (hCover : ∀ (i : I), ¬ ((@ 遇属 u) I i C) → s i = t i) :
+    ¬ ((@ 因子沉淀 u v) I V dec k blank recover s t)
+  证 :=
+    λ (h : (@ 因子沉淀 u v) I V dec k blank recover s t) =>
+      拆 h 得 (K, hPost, hKs);
+      拆 (hPost ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) s t) hKs) 得 (hG, _hSt);
+      拆 hG 得 (_hAp, hWipe);
+      置 hWipeC : (@ 抹去界 u v) I V dec k blank
+          ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) s t)
+          ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)
+            ((@ 坐标重置 u v) I V dec C blank s) ((@ 坐标重置 u v) I V dec C blank t)) 为
+        分命右
+          (((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)
+              ((@ 坐标重置 u v) I V dec C blank s) ((@ 坐标重置 u v) I V dec C blank t)) =
+           ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V) s t))
+          (∃ (C0 : (@ 遇列 u) I), (@ 遇长 u) I C0 ≤ k ∧
+            ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)
+              ((@ 坐标重置 u v) I V dec C blank s) ((@ 坐标重置 u v) I V dec C blank t)) =
+            ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)
+              ((@ 坐标重置 u v) I V dec C0 blank s) ((@ 坐标重置 u v) I V dec C0 blank t)))
+          (成(C, 成(hLen, 展)));
+      拆 (hWipe
+            ((@ 积立 (大 u v) (大 u v)) ((@ 因子态 u v) I V) ((@ 因子态 u v) I V)
+              ((@ 坐标重置 u v) I V dec C blank s) ((@ 坐标重置 u v) I V dec C blank t))
+            hWipeC)
+        得 (hmAp, _hmRec);
+      拆 hmAp 得 (i, hne);
+      (析 ((@ 判属 u) I dec i C) 归 (λ (b : 然否) =>
+        (@ 判属 u) I dec i C = b →
+        ¬ ((析 b 归 (λ (_ : 然否) => V i) { | 真然 () => blank i | 假然 () => s i }) =
+           (析 b 归 (λ (_ : 然否) => V i) { | 真然 () => blank i | 假然 () => t i })) → 空) {
+        | 真然 () => λ (_hb : (@ 判属 u) I dec i C = 真然) (hbad : ¬ (blank i = blank i)) => hbad 展
+        | 假然 () => λ (hb : (@ 判属 u) I dec i C = 假然) (hbad : ¬ (s i = t i)) =>
+            hbad (hCover i (λ (hi : (@ 遇属 u) I i C) =>
+              真异假 (同传(同对((@ 判属真由属 u) I dec i C hi), hb))))
+      }) 展 hne。
+
+// §2 原生核心律：共传性生成等价商关系（`cotransitiveMakesQuotient`）
+律曰 共传成商律|es_cotransitive_makes_quotient 设阶 u v (I : Type u) (V : I → Type v) (dec : (@ 判等 u) I)
+    (k : 数) (blank : (@ 因子态 u v) I V) (recover : (@ 因子态 u v) I V → (@ 因子态 u v) I V → 理境)
+    (K : (@ 因子态 u v) I V → 理境)
+    (hCo : ∀ (a : (@ 因子态 u v) I V) (b : (@ 因子态 u v) I V) (c : (@ 因子态 u v) I V),
+      K a → K b → K c →
+      (@ 因子沉淀 u v) I V dec k blank recover a c →
+      (@ 因子沉淀 u v) I V dec k blank recover a b ∨ (@ 因子沉淀 u v) I V dec k blank recover b c) :
+    (∀ (a : (@ 因子态 u v) I V), K a → ¬ ((@ 因子沉淀 u v) I V dec k blank recover a a)) ∧
+    ((∀ (a : (@ 因子态 u v) I V) (b : (@ 因子态 u v) I V), K a → K b →
+        ¬ ((@ 因子沉淀 u v) I V dec k blank recover a b) → ¬ ((@ 因子沉淀 u v) I V dec k blank recover b a)) ∧
+     (∀ (a : (@ 因子态 u v) I V) (b : (@ 因子态 u v) I V) (c : (@ 因子态 u v) I V), K a → K b → K c →
+        ¬ ((@ 因子沉淀 u v) I V dec k blank recover a b) →
+        ¬ ((@ 因子沉淀 u v) I V dec k blank recover b c) →
+        ¬ ((@ 因子沉淀 u v) I V dec k blank recover a c)))
+  证 :=
+    成(
+      λ (a : (@ 因子态 u v) I V) (_ha : K a) => (@ 因子沉淀反自反 u v) I V dec k blank recover a,
+      成(
+        λ (a : (@ 因子态 u v) I V) (b : (@ 因子态 u v) I V) (_ha : K a) (_hb : K b)
+          (hab : ¬ ((@ 因子沉淀 u v) I V dec k blank recover a b))
+          (hba : (@ 因子沉淀 u v) I V dec k blank recover b a) =>
+          hab ((@ 因子沉淀对称 u v) I V dec k blank recover b a hba),
+        λ (a : (@ 因子态 u v) I V) (b : (@ 因子态 u v) I V) (c : (@ 因子态 u v) I V)
+          (ha : K a) (hb : K b) (hc : K c)
+          (hab : ¬ ((@ 因子沉淀 u v) I V dec k blank recover a b))
+          (hbc : ¬ ((@ 因子沉淀 u v) I V dec k blank recover b c))
+          (hac : (@ 因子沉淀 u v) I V dec k blank recover a c) =>
+          析 (hCo a b c ha hb hc hac) 归 (λ (_ : (@ 因子沉淀 u v) I V dec k blank recover a b ∨ (@ 因子沉淀 u v) I V dec k blank recover b c) => 空) {
+            | 分命左 (h1) => hab h1
+            | 分命右 (h2) => hbc h2
+          }
+      )
+    )。
+
+// §3 预备推论：全坐标重置清零全部内部区分（`totalResetEliminatesAllInternalDistinctions`）
+律曰 全坐标重置清内分|es_total_reset_eliminates_all_internal 设阶 u v (I : Type u) (V : I → Type v) (dec : (@ 判等 u) I)
+    (k : 数) (blank : (@ 因子态 u v) I V) (recover : (@ 因子态 u v) I V → (@ 因子态 u v) I V → 理境)
+    (allCoords : (@ 遇列 u) I) (hAll : ∀ (i : I), (@ 遇属 u) I i allCoords) (hLen : (@ 遇长 u) I allCoords ≤ k)
+    (s : (@ 因子态 u v) I V) (t : (@ 因子态 u v) I V) :
+    ¬ ((@ 因子沉淀 u v) I V dec k blank recover s t)
+  证 :=
+    (@ 汉明支集重置下界 u v) I V dec k blank recover s t allCoords hLen
+      (λ (i : I) (hn : ¬ ((@ 遇属 u) I i allCoords)) => 空消命 (s i = t i) (hn (hAll i)))。
+
+// §2 铁墙 I-b：自滤异分算子的 Lfp/Gfp 两难（桥 #3）
+定义 自滤算|es_selfFilterApartOp 设阶 u v (U : Type u) (O : Type v)
+    (meet : U → U → U) (obs : U → O) (blank : U)
+    (A : (@ 积 u u) U U → 理境) (p : (@ 积 u u) U U) : 理境 :=
+  ¬ (obs ((@ 积首 u u) U U p) = obs ((@ 积次 u u) U U p)) ∨
+    存证 (u : U) 使
+      (A ((@ 积立 u u) U U u blank) ∧
+        (A ((@ 积立 u u) U U (meet ((@ 积首 u u) U U p) u) (meet ((@ 积次 u u) U U p) u)) ∨
+         A ((@ 积立 u u) U U (meet u ((@ 积首 u u) U U p)) (meet u ((@ 积次 u u) U U p)))))。
+
+// 桥 #3: `Dao.Core.Structure.EncounterSediment.selfFilterLfpGfpDilemma`
+律曰 自滤极点两难|es_self_filter_lfp_gfp_dilemma 设阶 u v (U : Type u) (O : Type v)
+    (meet : U → U → U) (obs : U → O) (blank : U) :
+    (@ 算单 u) ((@ 积 u u) U U) ((@ 自滤算 u v) U O meet obs blank) ∧
+    ((∀ (C : (@ 积 u u) U U → 理境),
+        (∀ (p : (@ 积 u u) U U), C p →
+          存证 (u : U) 使 (C ((@ 积立 u u) U U u blank) ∧
+            (C ((@ 积立 u u) U U (meet ((@ 积首 u u) U U p) u) (meet ((@ 积次 u u) U U p) u)) ∨
+             C ((@ 积立 u u) U U (meet u ((@ 积首 u u) U U p)) (meet u ((@ 积次 u u) U U p)))))) →
+        ∀ (p : (@ 积 u u) U U), C p → (@ 极大不动 u) ((@ 积 u u) U U) ((@ 自滤算 u v) U O meet obs blank) p) ∧
+     ((∀ (u : U), ¬ (obs u = obs blank) → ∀ (s : U) (t : U), meet s u = meet t u ∧ meet u s = meet u t) →
+        ∀ (p : (@ 积 u u) U U),
+          (@ 极小不动 u) ((@ 积 u u) U U) ((@ 自滤算 u v) U O meet obs blank) p ↔
+            ¬ (obs ((@ 积首 u u) U U p) = obs ((@ 积次 u u) U U p))))
+  证 :=
+    置 hMono : (@ 算单 u) ((@ 积 u u) U U) ((@ 自滤算 u v) U O meet obs blank) 为
+      λ (P : (@ 积 u u) U U → 理境) (Q : (@ 积 u u) U U → 理境)
+        (hSub : ∀ (x : (@ 积 u u) U U), P x → Q x) (p : (@ 积 u u) U U)
+        (hp : (@ 自滤算 u v) U O meet obs blank P p) =>
+        析 hp 归 (λ (_ : (@ 自滤算 u v) U O meet obs blank P p) => (@ 自滤算 u v) U O meet obs blank Q p) {
+          | 分命左 (ho) =>
+              分命左 (¬ (obs ((@ 积首 u u) U U p) = obs ((@ 积次 u u) U U p)))
+                (∃ (u : U), Q ((@ 积立 u u) U U u blank) ∧
+                  (Q ((@ 积立 u u) U U (meet ((@ 积首 u u) U U p) u) (meet ((@ 积次 u u) U U p) u)) ∨
+                   Q ((@ 积立 u u) U U (meet u ((@ 积首 u u) U U p)) (meet u ((@ 积次 u u) U U p))))) ho
+          | 分命右 (hex) =>
+              拆 hex 得 (u, hu, hs);
+              分命右 (¬ (obs ((@ 积首 u u) U U p) = obs ((@ 积次 u u) U U p)))
+                (∃ (u0 : U), Q ((@ 积立 u u) U U u0 blank) ∧
+                  (Q ((@ 积立 u u) U U (meet ((@ 积首 u u) U U p) u0) (meet ((@ 积次 u u) U U p) u0)) ∨
+                   Q ((@ 积立 u u) U U (meet u0 ((@ 积首 u u) U U p)) (meet u0 ((@ 积次 u u) U U p)))))
+                (成(u, 成(hSub ((@ 积立 u u) U U u blank) hu,
+                  析 hs 归 (λ (_ : P ((@ 积立 u u) U U (meet ((@ 积首 u u) U U p) u) (meet ((@ 积次 u u) U U p) u)) ∨
+                                   P ((@ 积立 u u) U U (meet u ((@ 积首 u u) U U p)) (meet u ((@ 积次 u u) U U p)))) =>
+                    Q ((@ 积立 u u) U U (meet ((@ 积首 u u) U U p) u) (meet ((@ 积次 u u) U U p) u)) ∨
+                    Q ((@ 积立 u u) U U (meet u ((@ 积首 u u) U U p)) (meet u ((@ 积次 u u) U U p)))) {
+                    | 分命左 (h1) =>
+                        分命左
+                          (Q ((@ 积立 u u) U U (meet ((@ 积首 u u) U U p) u) (meet ((@ 积次 u u) U U p) u)))
+                          (Q ((@ 积立 u u) U U (meet u ((@ 积首 u u) U U p)) (meet u ((@ 积次 u u) U U p))))
+                          (hSub ((@ 积立 u u) U U (meet ((@ 积首 u u) U U p) u) (meet ((@ 积次 u u) U U p) u)) h1)
+                    | 分命右 (h2) =>
+                        分命右
+                          (Q ((@ 积立 u u) U U (meet ((@ 积首 u u) U U p) u) (meet ((@ 积次 u u) U U p) u)))
+                          (Q ((@ 积立 u u) U U (meet u ((@ 积首 u u) U U p)) (meet u ((@ 积次 u u) U U p))))
+                          (hSub ((@ 积立 u u) U U (meet u ((@ 积首 u u) U U p)) (meet u ((@ 积次 u u) U U p))) h2)
+                  })))
+        };
+    成(
+      hMono,
+      成(
+        λ (C : (@ 积 u u) U U → 理境)
+          (hCl : ∀ (p : (@ 积 u u) U U), C p →
+            ∃ (u : U), C ((@ 积立 u u) U U u blank) ∧
+              (C ((@ 积立 u u) U U (meet ((@ 积首 u u) U U p) u) (meet ((@ 积次 u u) U U p) u)) ∨
+               C ((@ 积立 u u) U U (meet u ((@ 积首 u u) U U p)) (meet u ((@ 积次 u u) U U p)))))
+          (p : (@ 积 u u) U U) (hp : C p) =>
+          成(C, 成(
+            λ (q : (@ 积 u u) U U) (hq : C q) =>
+              分命右 (¬ (obs ((@ 积首 u u) U U q) = obs ((@ 积次 u u) U U q)))
+                (∃ (u : U), C ((@ 积立 u u) U U u blank) ∧
+                  (C ((@ 积立 u u) U U (meet ((@ 积首 u u) U U q) u) (meet ((@ 积次 u u) U U q) u)) ∨
+                   C ((@ 积立 u u) U U (meet u ((@ 积首 u u) U U q)) (meet u ((@ 积次 u u) U U q)))))
+                (hCl q hq),
+            hp)),
+        λ (hAbs : ∀ (u : U), ¬ (obs u = obs blank) → ∀ (s : U) (t : U), meet s u = meet t u ∧ meet u s = meet u t)
+          (p : (@ 积 u u) U U) =>
+          成(
+            λ (hLfp : (@ 极小不动 u) ((@ 积 u u) U U) ((@ 自滤算 u v) U O meet obs blank) p) =>
+              hLfp (λ (q : (@ 积 u u) U U) => ¬ (obs ((@ 积首 u u) U U q) = obs ((@ 积次 u u) U U q)))
+                (λ (q : (@ 积 u u) U U) (hq : (@ 自滤算 u v) U O meet obs blank
+                   (λ (r : (@ 积 u u) U U) => ¬ (obs ((@ 积首 u u) U U r) = obs ((@ 积次 u u) U U r))) q) =>
+                  析 hq 归 (λ (_ : (@ 自滤算 u v) U O meet obs blank
+                     (λ (r : (@ 积 u u) U U) => ¬ (obs ((@ 积首 u u) U U r) = obs ((@ 积次 u u) U U r))) q) =>
+                    ¬ (obs ((@ 积首 u u) U U q) = obs ((@ 积次 u u) U U q))) {
+                    | 分命左 (ho) => ho
+                    | 分命右 (hex) =>
+                        拆 hex 得 (u, hu, hs);
+                        拆 (hAbs u hu ((@ 积首 u u) U U q) ((@ 积次 u u) U U q)) 得 (hR, hL);
+                        析 hs 归 (λ (_ : ¬ (obs (meet ((@ 积首 u u) U U q) u) = obs (meet ((@ 积次 u u) U U q) u)) ∨
+                                         ¬ (obs (meet u ((@ 积首 u u) U U q)) = obs (meet u ((@ 积次 u u) U U q)))) =>
+                          ¬ (obs ((@ 积首 u u) U U q) = obs ((@ 积次 u u) U U q))) {
+                          | 分命左 (h1) => 空消命 (¬ (obs ((@ 积首 u u) U U q) = obs ((@ 积次 u u) U U q))) (h1 (同映(obs, hR)))
+                          | 分命右 (h2) => 空消命 (¬ (obs ((@ 积首 u u) U U q) = obs ((@ 积次 u u) U U q))) (h2 (同映(obs, hL)))
+                        }
+                  }),
+            λ (hObs : ¬ (obs ((@ 积首 u u) U U p) = obs ((@ 积次 u u) U U p)))
+              (K : (@ 积 u u) U U → 理境)
+              (hPre : (@ 前固 u) ((@ 积 u u) U U) ((@ 自滤算 u v) U O meet obs blank) K) =>
+              hPre p (分命左 (¬ (obs ((@ 积首 u u) U U p) = obs ((@ 积次 u u) U U p)))
+                (∃ (u : U), K ((@ 积立 u u) U U u blank) ∧
+                  (K ((@ 积立 u u) U U (meet ((@ 积首 u u) U U p) u) (meet ((@ 积次 u u) U U p) u)) ∨
+                   K ((@ 积立 u u) U U (meet u ((@ 积首 u u) U U p)) (meet u ((@ 积次 u u) U U p)))))
+                hObs)
+          )
+      )
+    )。
+
+// ============================================================
+// 第三篇：全主体重置与精确外部锚定充要定理（§3，桥 #4）
+// ============================================================
+
+续篇 DAO-ENCOUNTER-SEDIMENT-C 「遇合沉淀典·三·全主体重置与外部锚定」 「DaoEncounterSedimentC」。
+引 通用记法。
+
+定义 抹主体|es_wipeAgent 设阶 u v (A : Type u) (E : Type v) (blank : A) (s : (@ 积 u v) A E) : (@ 积 u v) A E :=
+  (@ 积立 u v) A E blank ((@ 积次 u v) A E s)。
+
+定义 重置同步|es_resetSync 设阶 u v (A : Type u) (E : Type v)
+    (blank : A) (recover : (@ 积 u v) A E → (@ 积 u v) A E → 理境)
+    (p : (@ 积 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E))
+    (q : (@ 积 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E)) : 理境 :=
+  recover ((@ 抹主体 u v) A E blank ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p))
+          ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) q) ∧
+  recover ((@ 抹主体 u v) A E blank ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p))
+          ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) q)。
+
+定义 外锚步|es_ExtAnchorStep 设阶 u v (A : Type u) (E : Type v)
+    (blank : A) (recover : (@ 积 u v) A E → (@ 积 u v) A E → 理境)
+    (p : (@ 积 v v) E E) (q : (@ 积 v v) E E) : 理境 :=
+  (存证 (a1' : A) 使 (recover ((@ 积立 u v) A E blank ((@ 积首 v v) E E p))
+                                ((@ 积立 u v) A E a1' ((@ 积首 v v) E E q)))) ∧
+  (存证 (a2' : A) 使 (recover ((@ 积立 u v) A E blank ((@ 积次 v v) E E p))
+                                ((@ 积立 u v) A E a2' ((@ 积次 v v) E E q))))。
+
+定义 外印异|es_ExtImprintApart 设阶 u v (A : Type u) (E : Type v)
+    (blank : A) (recover : (@ 积 u v) A E → (@ 积 u v) A E → 理境)
+    (p : (@ 积 v v) E E) : 理境 :=
+  (存证 (t1 : (@ 积 u v) A E) 使 (recover ((@ 积立 u v) A E blank ((@ 积首 v v) E E p)) t1)) ∧
+  ((存证 (t2 : (@ 积 u v) A E) 使 (recover ((@ 积立 u v) A E blank ((@ 积次 v v) E E p)) t2)) ∧
+   (∀ (t1 : (@ 积 u v) A E) (t2 : (@ 积 u v) A E),
+      recover ((@ 积立 u v) A E blank ((@ 积首 v v) E E p)) t1 →
+      recover ((@ 积立 u v) A E blank ((@ 积次 v v) E E p)) t2 →
+      ¬ ((@ 积首 u v) A E t1 = (@ 积首 u v) A E t2)))。
+
+定义 全重置沉淀|es_TotalResetSediment 设阶 u v (A : Type u) (E : Type v)
+    (blank : A) (recover : (@ 积 u v) A E → (@ 积 u v) A E → 理境)
+    (s1 : (@ 积 u v) A E) (s2 : (@ 积 u v) A E) : 理境 :=
+  (@ 至稳 (大 u v)) ((@ 积 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E))
+    ((@ 重置同步 u v) A E blank recover)
+    (λ (p : (@ 积 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E)) =>
+      ¬ ((@ 积首 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p) =
+         (@ 积首 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p)) ∧
+      (@ 外印异 u v) A E blank recover
+        ((@ 积立 v v) E E
+          ((@ 积次 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p))
+          ((@ 积次 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p))))
+    ((@ 积立 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) s1 s2)。
+
+定义 外部锚定|es_ExternalAnchored 设阶 u v (A : Type u) (E : Type v)
+    (blank : A) (recover : (@ 积 u v) A E → (@ 积 u v) A E → 理境)
+    (e1 : E) (e2 : E) : 理境 :=
+  (@ 至稳 v) ((@ 积 v v) E E)
+    ((@ 外锚步 u v) A E blank recover)
+    ((@ 外印异 u v) A E blank recover)
+    ((@ 积立 v v) E E e1 e2)。
+
+// 桥 #4: `Dao.Core.Structure.EncounterSediment.totalResetRecoveryIffExternalAnchor`
+律曰 全重置复原充要外锚|es_total_reset_recovery_iff_external_anchor 设阶 u v (A : Type u) (E : Type v)
+    (blank : A) (recover : (@ 积 u v) A E → (@ 积 u v) A E → 理境)
+    (a1 : A) (a2 : A) (e1 : E) (e2 : E) :
+    ((@ 全重置沉淀 u v) A E blank recover ((@ 积立 u v) A E a1 e1) ((@ 积立 u v) A E a2 e2) ↔
+      (¬ (a1 = a2) ∧ (@ 外部锚定 u v) A E blank recover e1 e2)) ∧
+    ((@ 外部锚定 u v) A E blank recover e1 e2 → ¬ (e1 = e2))
+  证 :=
+    成(
+      成(
+        λ (h : (@ 全重置沉淀 u v) A E blank recover ((@ 积立 u v) A E a1 e1) ((@ 积立 u v) A E a2 e2)) =>
+          拆 h 得 (Kh, hPosth, hKh);
+          拆 (hPosth ((@ 积立 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E)
+                        ((@ 积立 u v) A E a1 e1) ((@ 积立 u v) A E a2 e2)) hKh) 得 (hGh, _hSth);
+          拆 hGh 得 (hne, _hImp);
+          成(
+            hne,
+            成(
+              λ (pe : (@ 积 v v) E E) =>
+                ∃ (x1 : A), ∃ (x2 : A),
+                  (@ 全重置沉淀 u v) A E blank recover
+                    ((@ 积立 u v) A E x1 ((@ 积首 v v) E E pe))
+                    ((@ 积立 u v) A E x2 ((@ 积次 v v) E E pe)),
+              成(
+                λ (pe : (@ 积 v v) E E)
+                  (hpe : ∃ (x1 : A), ∃ (x2 : A),
+                    (@ 全重置沉淀 u v) A E blank recover
+                      ((@ 积立 u v) A E x1 ((@ 积首 v v) E E pe))
+                      ((@ 积立 u v) A E x2 ((@ 积次 v v) E E pe))) =>
+                  拆 hpe 得 (x1, x2, hx);
+                  拆 hx 得 (Kx, hPostx, hKx);
+                  拆 (hPostx ((@ 积立 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E)
+                                ((@ 积立 u v) A E x1 ((@ 积首 v v) E E pe))
+                                ((@ 积立 u v) A E x2 ((@ 积次 v v) E E pe))) hKx) 得 (hGx, hStx);
+                  拆 hGx 得 (_hxn, hImp);
+                  置 hImpPe : (@ 外印异 u v) A E blank recover pe 为
+                    析 pe 归 (λ (pe0 : (@ 积 v v) E E) =>
+                      (@ 外印异 u v) A E blank recover
+                        ((@ 积立 v v) E E ((@ 积首 v v) E E pe0) ((@ 积次 v v) E E pe0)) →
+                      (@ 外印异 u v) A E blank recover pe0) {
+                      | 积立 (u1 u2) => λ (z : (@ 外印异 u v) A E blank recover ((@ 积立 v v) E E u1 u2)) => z
+                    } hImp;
+                  成(
+                    hImpPe,
+                    λ (qe : (@ 积 v v) E E) (hqe : (@ 外锚步 u v) A E blank recover pe qe) =>
+                      拆 hqe 得 (h1, h2);
+                      拆 h1 得 (a1', hr1);
+                      拆 h2 得 (a2', hr2);
+                      成(a1', 成(a2',
+                        成(Kx, 成(hPostx,
+                          hStx ((@ 积立 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E)
+                            ((@ 积立 u v) A E a1' ((@ 积首 v v) E E qe))
+                            ((@ 积立 u v) A E a2' ((@ 积次 v v) E E qe)))
+                          (成(hr1, hr2))))))
+                  ),
+                成(a1, 成(a2, h))
+              )
+            )
+          ),
+        λ (hPair : ¬ (a1 = a2) ∧ (@ 外部锚定 u v) A E blank recover e1 e2) =>
+          拆 hPair 得 (hne, hExt);
+          成(
+            λ (p : (@ 积 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E)) =>
+              ¬ ((@ 积首 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p) =
+                 (@ 积首 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p)) ∧
+              (@ 外部锚定 u v) A E blank recover
+                ((@ 积次 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p))
+                ((@ 积次 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p)),
+            成(
+              λ (p : (@ 积 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E))
+                (hp : ¬ ((@ 积首 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p) =
+                         (@ 积首 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p)) ∧
+                      (@ 外部锚定 u v) A E blank recover
+                        ((@ 积次 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p))
+                        ((@ 积次 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p))) =>
+                拆 hp 得 (hpne, hpE);
+                拆 hpE 得 (KE, hPostE, hKE);
+                拆 (hPostE ((@ 积立 v v) E E
+                    ((@ 积次 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p))
+                    ((@ 积次 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p))) hKE) 得 (hImp, hStE);
+                成(
+                  成(hpne, hImp),
+                  λ (q : (@ 积 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E))
+                    (hstep : (@ 重置同步 u v) A E blank recover p q) =>
+                    拆 hstep 得 (hq1, hq2);
+                    拆 hImp 得 (_ht1, _ht2, hAp);
+                    析 q 归 (λ (q0 : (@ 积 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E)) =>
+                      recover ((@ 抹主体 u v) A E blank ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p))
+                              ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) q0) →
+                      recover ((@ 抹主体 u v) A E blank ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p))
+                              ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) q0) →
+                      ¬ ((@ 积首 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) q0) =
+                         (@ 积首 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) q0)) ∧
+                      (@ 外部锚定 u v) A E blank recover
+                        ((@ 积次 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) q0))
+                        ((@ 积次 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) q0))) {
+                      | 积立 (q1 q2) =>
+                          析 q1 归 (λ (q10 : (@ 积 u v) A E) =>
+                            recover ((@ 抹主体 u v) A E blank ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p)) q10 →
+                            recover ((@ 抹主体 u v) A E blank ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p)) q2 →
+                            ¬ ((@ 积首 u v) A E q10 = (@ 积首 u v) A E q2) ∧
+                            (@ 外部锚定 u v) A E blank recover ((@ 积次 u v) A E q10) ((@ 积次 u v) A E q2)) {
+                            | 积立 (qa1 qe1) =>
+                                析 q2 归 (λ (q20 : (@ 积 u v) A E) =>
+                                  recover ((@ 抹主体 u v) A E blank ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p)) ((@ 积立 u v) A E qa1 qe1) →
+                                  recover ((@ 抹主体 u v) A E blank ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p)) q20 →
+                                  ¬ (qa1 = (@ 积首 u v) A E q20) ∧
+                                  (@ 外部锚定 u v) A E blank recover qe1 ((@ 积次 u v) A E q20)) {
+                                  | 积立 (qa2 qe2) =>
+                                      λ (hr1 : recover ((@ 抹主体 u v) A E blank ((@ 积首 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p)) ((@ 积立 u v) A E qa1 qe1))
+                                        (hr2 : recover ((@ 抹主体 u v) A E blank ((@ 积次 (大 u v) (大 u v)) ((@ 积 u v) A E) ((@ 积 u v) A E) p)) ((@ 积立 u v) A E qa2 qe2)) =>
+                                        成(
+                                          hAp ((@ 积立 u v) A E qa1 qe1) ((@ 积立 u v) A E qa2 qe2) hr1 hr2,
+                                          成(KE, 成(hPostE,
+                                            hStE ((@ 积立 v v) E E qe1 qe2)
+                                              (成(成(qa1, hr1), 成(qa2, hr2)))))
+                                        )
+                                }
+                          }
+                    } hq1 hq2
+                ),
+              成(hne, hExt)
+            )
+          )
+      ),
+      λ (hExt : (@ 外部锚定 u v) A E blank recover e1 e2) (heq : e1 = e2) =>
+        置 hExtEq : (@ 外部锚定 u v) A E blank recover e1 e1 为
+          逆换 heq 于 (λ z => (@ 外部锚定 u v) A E blank recover e1 z) 得 hExt;
+        拆 hExtEq 得 (K, hPost, hKe);
+        拆 (hPost ((@ 积立 v v) E E e1 e1) hKe) 得 (hImp, _hSt);
+        拆 hImp 得 (hEx1, _hEx2, hAp);
+        拆 hEx1 得 (t1, ht1);
+        hAp t1 t1 ht1 ht1 展
+    )。
+
+// ============================================================
+// 第四篇：动态外寄生同构铁墙与尺度相对性（§4，桥 #5–#6）
+// ============================================================
+
+续篇 DAO-ENCOUNTER-SEDIMENT-D 「遇合沉淀典·四·外寄生同构铁墙与尺度相对性」 「DaoEncounterSedimentD」。
+引 通用记法。
+
+// 过程、步关、可达、单元与可守核
+立型 进程|es_Process 归 进程归|es_Process.rec 设阶 u v (S : Type u) (A : Type v) : Type (大 u v)
+  | 构 进程立|es_Process.mk (step : S → A → S → 理境) : (@ 进程 u v) S A。
+
+定义 进程步|es_pstep 设阶 u v (S : Type u) (A : Type v) (P : (@ 进程 u v) S A) : S → A → S → 理境 :=
+  拆 P 得 (st); st。
+
+定义 步关|es_stepRel 设阶 u v (S : Type u) (A : Type v) (P : (@ 进程 u v) S A) (s : S) (t : S) : 理境 :=
+  存证 (a : A) 使 ((@ 进程步 u v) S A P s a t)。
+
+定义 可步|es_CanStep 设阶 u v (S : Type u) (A : Type v) (P : (@ 进程 u v) S A) (s : S) : 理境 :=
+  存证 (a : A) 使 (存证 (t : S) 使 ((@ 进程步 u v) S A P s a t))。
+
+立型 轨迹|es_Trace 归 轨迹归|es_Trace.rec 设阶 u v (S : Type u) (A : Type v) (P : (@ 进程 u v) S A) :
+    S → (@ 遇列 v) A → S → 理境
+  | 构 轨空|es_Trace.nil (s : S) : (@ 轨迹 u v) S A P s ((@ 遇空 v) A) s
+  | 构 轨步|es_Trace.cons (s : S) (m : S) (t : S) (a : A) (as : (@ 遇列 v) A)
+      (hs : (@ 进程步 u v) S A P s a m) (ht : (@ 轨迹 u v) S A P m as t) :
+      (@ 轨迹 u v) S A P s ((@ 遇接 v) A a as) t。
+
+定义 可达|es_Reach 设阶 u v (S : Type u) (A : Type v) (P : (@ 进程 u v) S A) (s : S) (t : S) : 理境 :=
+  存证 (as : (@ 遇列 v) A) 使 ((@ 轨迹 u v) S A P s as t)。
+
+立型 单元|es_Triple 归 单元归|es_Triple.rec 设阶 u v w (S : Type u) (A : Type v) (O : Type w) : Type (大 (大 u v) w)
+  | 构 单元立|es_Triple.mk (proc : (@ 进程 u v) S A) (window : S → O) (guard : S → 理境) : (@ 单元 u v w) S A O。
+
+定义 单元程|es_triple_proc 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) : (@ 进程 u v) S A :=
+  拆 T 得 (p, _w, _g); p。
+
+定义 单元窗|es_triple_window 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) : S → O :=
+  拆 T 得 (_p, w, _g); w。
+
+定义 单元守|es_triple_guard 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) : S → 理境 :=
+  拆 T 得 (_p, _w, g); g。
+
+定义 择算|es_chooseOp 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) (K : S → 理境) (s : S) : 理境 :=
+  存证 (a : A) 使
+    (∀ (r : S), (@ 单元窗 u v w) S A O T s = (@ 单元窗 u v w) S A O T r →
+      (@ 单元守 u v w) S A O T r ∧
+      ((存证 (t : S) 使 ((@ 进程步 u v) S A ((@ 单元程 u v w) S A O T) r a t)) ∧
+       (∀ (t : S), (@ 进程步 u v) S A ((@ 单元程 u v w) S A O T) r a t → K t)))。
+
+定义 可守|es_CanKeep 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) (s : S) : 理境 :=
+  (@ 极大不动 u) S ((@ 择算 u v w) S A O T) s。
+
+// 双外部耦合系统（3 字段记录）、双外态/行与过程自同构（9 字段记录）
+定义 双外态|es_DualState 设阶 u v (A : Type u) (E : Type v) : Type (大 u v) :=
+  (@ 积 u v) A ((@ 积 v v) E E)。
+
+定义 双外行|es_DualAct 设阶 w (Act : Type w) : Type w :=
+  (@ 积 w w) Act Act。
+
+立型 双外系|es_DualExteriorSys 归 双外系归|es_DualExteriorSys.rec 设阶 u v w
+    (A : Type u) (E : Type v) (Act : Type w) : Type (大 (大 u v) w)
+  | 构 双外系立|es_DualExteriorSys.mk
+      (stepA : A → E → E → Act → Act → A → 理境)
+      (stepE1 : E → A → Act → E → 理境)
+      (stepE2 : E → A → Act → E → 理境) : (@ 双外系 u v w) A E Act。
+
+定义 双外主步|es_des_stepA 设阶 u v w (A : Type u) (E : Type v) (Act : Type w)
+    (M : (@ 双外系 u v w) A E Act) : A → E → E → Act → Act → A → 理境 :=
+  拆 M 得 (sa, _e1, _e2); sa。
+
+定义 双外一步|es_des_stepE1 设阶 u v w (A : Type u) (E : Type v) (Act : Type w)
+    (M : (@ 双外系 u v w) A E Act) : E → A → Act → E → 理境 :=
+  拆 M 得 (_sa, e1, _e2); e1。
+
+定义 双外二步|es_des_stepE2 设阶 u v w (A : Type u) (E : Type v) (Act : Type w)
+    (M : (@ 双外系 u v w) A E Act) : E → A → Act → E → 理境 :=
+  拆 M 得 (_sa, _e1, e2); e2。
+
+定义 双外化程|es_toProcess 设阶 u v w (A : Type u) (E : Type v) (Act : Type w)
+    (M : (@ 双外系 u v w) A E Act) :
+    (@ 进程 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) :=
+  (@ 进程立 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act)
+    (λ (s : (@ 双外态 u v) A E) (act : (@ 双外行 w) Act) (t : (@ 双外态 u v) A E) =>
+      (@ 双外主步 u v w) A E Act M
+        ((@ 积首 u v) A ((@ 积 v v) E E) s)
+        ((@ 积首 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s))
+        ((@ 积次 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s))
+        ((@ 积首 w w) Act Act act)
+        ((@ 积次 w w) Act Act act)
+        ((@ 积首 u v) A ((@ 积 v v) E E) t) ∧
+      ((@ 双外一步 u v w) A E Act M
+        ((@ 积首 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s))
+        ((@ 积首 u v) A ((@ 积 v v) E E) s)
+        ((@ 积首 w w) Act Act act)
+        ((@ 积首 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) t)) ∧
+       (@ 双外二步 u v w) A E Act M
+        ((@ 积次 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s))
+        ((@ 积首 u v) A ((@ 积 v v) E E) s)
+        ((@ 积次 w w) Act Act act)
+        ((@ 积次 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) t))))。
+
+定义 外对称|es_SymmetricExterior 设阶 u v w (A : Type u) (E : Type v) (Act : Type w)
+    (M : (@ 双外系 u v w) A E Act) : 理境 :=
+  (∀ (a : A) (e1 : E) (e2 : E) (c1 : Act) (c2 : Act) (a' : A),
+    (@ 双外主步 u v w) A E Act M a e1 e2 c1 c2 a' ↔ (@ 双外主步 u v w) A E Act M a e2 e1 c2 c1 a') ∧
+  (∀ (e : E) (a : A) (c : Act) (e' : E),
+    (@ 双外一步 u v w) A E Act M e a c e' ↔ (@ 双外二步 u v w) A E Act M e a c e')。
+
+定义 换外|es_swapExt 设阶 u v (A : Type u) (E : Type v)
+    (s : (@ 双外态 u v) A E) : (@ 双外态 u v) A E :=
+  (@ 积立 u v) A ((@ 积 v v) E E)
+    ((@ 积首 u v) A ((@ 积 v v) E E) s)
+    ((@ 积立 v v) E E
+      ((@ 积次 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s))
+      ((@ 积首 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s)))。
+
+定义 换行|es_swapAct 设阶 w (Act : Type w) (act : (@ 双外行 w) Act) : (@ 双外行 w) Act :=
+  (@ 积立 w w) Act Act ((@ 积次 w w) Act Act act) ((@ 积首 w w) Act Act act)。
+
+律曰 换外对合|es_swap_ext_invol 设阶 u v (A : Type u) (E : Type v)
+    (s : (@ 双外态 u v) A E) :
+    (@ 换外 u v) A E ((@ 换外 u v) A E s) = s
+  证 :=
+    析 s 归 (λ (s0 : (@ 双外态 u v) A E) => (@ 换外 u v) A E ((@ 换外 u v) A E s0) = s0) {
+      | 积立 (a ee) =>
+          析 ee 归 (λ (ee0 : (@ 积 v v) E E) =>
+            (@ 换外 u v) A E ((@ 换外 u v) A E ((@ 积立 u v) A ((@ 积 v v) E E) a ee0)) =
+            (@ 积立 u v) A ((@ 积 v v) E E) a ee0) {
+            | 积立 (_e1 _e2) => 展
+          }
+    }。
+
+律曰 换行对合|es_swap_act_invol 设阶 w (Act : Type w) (act : (@ 双外行 w) Act) :
+    (@ 换行 w) Act ((@ 换行 w) Act act) = act
+  证 :=
+    析 act 归 (λ (a0 : (@ 双外行 w) Act) => (@ 换行 w) Act ((@ 换行 w) Act a0) = a0) {
+      | 积立 (_c1 _c2) => 展
+    }。
+
+定义 外异一|es_extDist1 设阶 u v (A : Type u) (E : Type v)
+    (s : (@ 双外态 u v) A E) (s2 : (@ 双外态 u v) A E) : 理境 :=
+  ¬ ((@ 积首 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s) =
+     (@ 积首 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s2))。
+
+// 直接以 `es_swapExt` 拉回定义 `es_extDist2`，保证无 `Prod` η 时亦定义相等
+定义 外异二|es_extDist2 设阶 u v (A : Type u) (E : Type v)
+    (s : (@ 双外态 u v) A E) (s2 : (@ 双外态 u v) A E) : 理境 :=
+  (@ 外异一 u v) A E ((@ 换外 u v) A E s) ((@ 换外 u v) A E s2)。
+
+律曰 外异二即次外异|es_ext_dist2_iff 设阶 u v (A : Type u) (E : Type v)
+    (s : (@ 双外态 u v) A E) (s2 : (@ 双外态 u v) A E) :
+    (@ 外异二 u v) A E s s2 ↔
+      ¬ ((@ 积次 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s) =
+         (@ 积次 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s2))
+  证 :=
+    成(
+      λ (h : (@ 外异二 u v) A E s s2) => h,
+      λ (h : ¬ ((@ 积次 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s) =
+                (@ 积次 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s2))) => h
+    )。
+
+// 9 字段过程自同构 `ProcessAuto`（B2b 多字段 `拆 ... 得`）
+立型 进程自同|es_ProcessAuto 归 进程自同归|es_ProcessAuto.rec 设阶 u v
+    (S : Type u) (Act : Type v) (P : (@ 进程 u v) S Act) : Type (大 u v)
+  | 构 进程自同立|es_ProcessAuto.mk
+      (fwd : S → S) (inv : S → S)
+      (actFwd : Act → Act) (actInv : Act → Act)
+      (leftInv : ∀ (s : S), inv (fwd s) = s)
+      (rightInv : ∀ (s : S), fwd (inv s) = s)
+      (actLeft : ∀ (a : Act), actInv (actFwd a) = a)
+      (actRight : ∀ (a : Act), actFwd (actInv a) = a)
+      (stepIff : ∀ (s : S) (a : Act) (t : S),
+        (@ 进程步 u v) S Act P (fwd s) (actFwd a) (fwd t) ↔ (@ 进程步 u v) S Act P s a t) :
+      (@ 进程自同 u v) S Act P。
+
+定义 自同正|es_pa_fwd 设阶 u v (S : Type u) (Act : Type v) (P : (@ 进程 u v) S Act)
+    (phi : (@ 进程自同 u v) S Act P) : S → S :=
+  拆 phi 得 (f, _i, _af, _ai, _li, _ri, _al, _ar, _si); f。
+
+律曰 换外步等价|es_swap_step_iff 设阶 u v w (A : Type u) (E : Type v) (Act : Type w)
+    (M : (@ 双外系 u v w) A E Act) (hSym : (@ 外对称 u v w) A E Act M)
+    (s : (@ 双外态 u v) A E) (act : (@ 双外行 w) Act) (t : (@ 双外态 u v) A E) :
+    (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+      ((@ 换外 u v) A E s) ((@ 换行 w) Act act) ((@ 换外 u v) A E t) ↔
+    (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) s act t
+  证 :=
+    拆 hSym 得 (hSA, hSE);
+    拆 (hSA ((@ 积首 u v) A ((@ 积 v v) E E) s)
+            ((@ 积首 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s))
+            ((@ 积次 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s))
+            ((@ 积首 w w) Act Act act) ((@ 积次 w w) Act Act act)
+            ((@ 积首 u v) A ((@ 积 v v) E E) t)) 得 (hSA1, hSA2);
+    拆 (hSE ((@ 积次 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s))
+            ((@ 积首 u v) A ((@ 积 v v) E E) s) ((@ 积次 w w) Act Act act)
+            ((@ 积次 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) t))) 得 (hE21, hE22);
+    拆 (hSE ((@ 积首 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) s))
+            ((@ 积首 u v) A ((@ 积 v v) E E) s) ((@ 积首 w w) Act Act act)
+            ((@ 积首 v v) E E ((@ 积次 u v) A ((@ 积 v v) E E) t))) 得 (hE11, hE12);
+    成(
+      λ (h : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+               ((@ 换外 u v) A E s) ((@ 换行 w) Act act) ((@ 换外 u v) A E t)) =>
+        拆 h 得 (hA, h1, h2); 成(hSA2 hA, 成(hE12 h2, hE21 h1)),
+      λ (h : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) s act t) =>
+        拆 h 得 (hA, h1, h2); 成(hSA1 hA, 成(hE22 h2, hE11 h1))
+    )。
+
+定义 换外自同|es_swapAuto 设阶 u v w (A : Type u) (E : Type v) (Act : Type w)
+    (M : (@ 双外系 u v w) A E Act) (hSym : (@ 外对称 u v w) A E Act M) :
+    (@ 进程自同 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) :=
+  (@ 进程自同立 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+    ((@ 换外 u v) A E) ((@ 换外 u v) A E)
+    ((@ 换行 w) Act) ((@ 换行 w) Act)
+    ((@ 换外对合 u v) A E) ((@ 换外对合 u v) A E)
+    ((@ 换行对合 w) Act) ((@ 换行对合 w) Act)
+    ((@ 换外步等价 u v w) A E Act M hSym)。
+
+// 桥 #5: `Dao.Core.Structure.EncounterSediment.externalParasiteIsomorphismWall`（全 7 合取项）
+律曰 外寄生同构铁墙|es_external_parasite_isomorphism_wall 设阶 u v w
+    (A : Type u) (E : Type v) (Act : Type w)
+    (M : (@ 双外系 u v w) A E Act) (hSym : (@ 外对称 u v w) A E Act M) (blank : A) :
+    (∀ (s : (@ 双外态 u v) A E) (act : (@ 双外行 w) Act) (t : (@ 双外态 u v) A E),
+      (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+        ((@ 换外 u v) A E s) ((@ 换行 w) Act act) ((@ 换外 u v) A E t) ↔
+      (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) s act t) ∧
+    ((∀ (s : (@ 双外态 u v) A E),
+      (@ 可步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) ((@ 换外 u v) A E s) ↔
+      (@ 可步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) s) ∧
+    ((∀ (O : Type u) (T : (@ 单元 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O),
+      (@ 单元程 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T = (@ 双外化程 u v w) A E Act M →
+      (∀ (s : (@ 双外态 u v) A E),
+        (@ 单元守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E s) ↔
+        (@ 单元守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T s) →
+      (∀ (s : (@ 双外态 u v) A E) (r : (@ 双外态 u v) A E),
+        (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E s) =
+        (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E r) ↔
+        (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T s =
+        (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T r) →
+      ∀ (s : (@ 双外态 u v) A E),
+        (@ 可守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E s) ↔
+        (@ 可守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T s) ∧
+    ((∀ (s : (@ 双外态 u v) A E),
+      (@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 换外 u v) A E s) =
+      (@ 换外 u v) A E ((@ 抹主体 u v) A ((@ 积 v v) E E) blank s)) ∧
+    ((∀ (s1 : (@ 双外态 u v) A E) (s2 : (@ 双外态 u v) A E),
+      (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+        ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M))
+        ((@ 换外 u v) A E s1) ((@ 换外 u v) A E s2) ↔
+      (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+        ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)) s1 s2) ∧
+    ((∀ (F : (((@ 双外态 u v) A E) → 理境) → (((@ 双外态 u v) A E) → 理境)),
+      (∀ (P : ((@ 双外态 u v) A E) → 理境) (s : (@ 双外态 u v) A E),
+        F (λ (z : (@ 双外态 u v) A E) => P ((@ 换外 u v) A E z)) ((@ 换外 u v) A E s) ↔ F P s) →
+      (∀ (s : (@ 双外态 u v) A E),
+        (@ 极大不动 (大 u v)) ((@ 双外态 u v) A E) F ((@ 换外 u v) A E s) ↔
+        (@ 极大不动 (大 u v)) ((@ 双外态 u v) A E) F s) ∧
+      (∀ (s : (@ 双外态 u v) A E),
+        (@ 极小不动 (大 u v)) ((@ 双外态 u v) A E) F ((@ 换外 u v) A E s) ↔
+        (@ 极小不动 (大 u v)) ((@ 双外态 u v) A E) F s)) ∧
+    (∀ (Sed : (((@ 双外态 u v) A E) → ((@ 双外态 u v) A E) → 理境) → 理境),
+      (∀ (phi : (@ 进程自同 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M))
+         (D : ((@ 双外态 u v) A E) → ((@ 双外态 u v) A E) → 理境),
+        Sed (λ (s : (@ 双外态 u v) A E) (s2 : (@ 双外态 u v) A E) =>
+          D ((@ 自同正 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) phi s)
+            ((@ 自同正 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) phi s2)) ↔ Sed D) →
+      (Sed ((@ 外异一 u v) A E) ↔ Sed ((@ 外异二 u v) A E))))))))
+  证 :=
+    置 phi : (@ 进程自同 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) 为
+      (@ 换外自同 u v w) A E Act M hSym;
+    置 hStepIff : ∀ (s : (@ 双外态 u v) A E) (act : (@ 双外行 w) Act) (t : (@ 双外态 u v) A E),
+      (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+        ((@ 换外 u v) A E s) ((@ 换行 w) Act act) ((@ 换外 u v) A E t) ↔
+      (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) s act t 为
+      (@ 换外步等价 u v w) A E Act M hSym;
+    置 hSR : ∀ (s : (@ 双外态 u v) A E) (t : (@ 双外态 u v) A E),
+      (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) ((@ 换外 u v) A E s) ((@ 换外 u v) A E t) ↔
+      (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) s t 为
+      λ (s : (@ 双外态 u v) A E) (t : (@ 双外态 u v) A E) =>
+        成(
+          λ (h : (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) ((@ 换外 u v) A E s) ((@ 换外 u v) A E t)) =>
+            拆 h 得 (a, hs);
+            拆 (hStepIff s ((@ 换行 w) Act a) t) 得 (h1, _h2);
+            置 hs' : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+              ((@ 换外 u v) A E s) ((@ 换行 w) Act ((@ 换行 w) Act a)) ((@ 换外 u v) A E t) 为
+              逆换 ((@ 换行对合 w) Act a) 于
+                (λ c => (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) ((@ 换外 u v) A E s) c ((@ 换外 u v) A E t)) 得 hs;
+            成((@ 换行 w) Act a, h1 hs'),
+          λ (h : (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) s t) =>
+            拆 h 得 (a, hs);
+            拆 (hStepIff s a t) 得 (_h1, h2);
+            成((@ 换行 w) Act a, h2 hs)
+        );
+    置 hCK : ∀ (O : Type u) (T : (@ 单元 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O),
+      (@ 单元程 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T = (@ 双外化程 u v w) A E Act M →
+      (∀ (s : (@ 双外态 u v) A E),
+        (@ 单元守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E s) ↔
+        (@ 单元守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T s) →
+      (∀ (s : (@ 双外态 u v) A E) (r : (@ 双外态 u v) A E),
+        (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E s) =
+        (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E r) ↔
+        (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T s =
+        (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T r) →
+      ∀ (s : (@ 双外态 u v) A E),
+        (@ 可守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E s) ↔
+        (@ 可守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T s 为
+      λ (O : Type u) (T : (@ 单元 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O)
+        (hP : (@ 单元程 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T = (@ 双外化程 u v w) A E Act M)
+        (hG : ∀ (s : (@ 双外态 u v) A E),
+          (@ 单元守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E s) ↔
+          (@ 单元守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T s)
+        (hW : ∀ (s : (@ 双外态 u v) A E) (r : (@ 双外态 u v) A E),
+          (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E s) =
+          (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E r) ↔
+          (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T s =
+          (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T r) =>
+        置 hDir : ∀ (s : (@ 双外态 u v) A E),
+          (@ 可守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E s) →
+          (@ 可守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T s 为
+          λ (s : (@ 双外态 u v) A E)
+            (hs : (@ 可守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E s)) =>
+            拆 hs 得 (K, hPost, hKs);
+            成(
+              λ (z : (@ 双外态 u v) A E) => K ((@ 换外 u v) A E z),
+              成(
+                λ (r : (@ 双外态 u v) A E) (hr : K ((@ 换外 u v) A E r)) =>
+                  拆 (hPost ((@ 换外 u v) A E r) hr) 得 (act, ok);
+                  成((@ 换行 w) Act act,
+                    λ (z : (@ 双外态 u v) A E)
+                      (ez : (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T r =
+                            (@ 单元窗 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T z) =>
+                      拆 (hW r z) 得 (_hw1, hw2);
+                      拆 (ok ((@ 换外 u v) A E z) (hw2 ez)) 得 (hgr, hEx, hAll);
+                      拆 (hG z) 得 (hg1, _hg2);
+                      拆 hEx 得 (t0, hst0);
+                      置 hstM : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) ((@ 换外 u v) A E z) act t0 为
+                        换 hP 于 (λ pr => (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) pr ((@ 换外 u v) A E z) act t0) 得 hst0;
+                      拆 (hStepIff z ((@ 换行 w) Act act) ((@ 换外 u v) A E t0)) 得 (hs1, _hs2);
+                      置 hstM_a : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                        ((@ 换外 u v) A E z) ((@ 换行 w) Act ((@ 换行 w) Act act)) t0 为
+                        逆换 ((@ 换行对合 w) Act act) 于
+                          (λ c => (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) ((@ 换外 u v) A E z) c t0) 得 hstM;
+                      置 hstM_b : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                        ((@ 换外 u v) A E z) ((@ 换行 w) Act ((@ 换行 w) Act act)) ((@ 换外 u v) A E ((@ 换外 u v) A E t0)) 为
+                        逆换 ((@ 换外对合 u v) A E t0) 于
+                          (λ y => (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                            ((@ 换外 u v) A E z) ((@ 换行 w) Act ((@ 换行 w) Act act)) y) 得 hstM_a;
+                      置 hstSwap : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) z ((@ 换行 w) Act act) ((@ 换外 u v) A E t0) 为
+                        hs1 hstM_b;
+                      置 hstSwapT : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 单元程 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T) z ((@ 换行 w) Act act) ((@ 换外 u v) A E t0) 为
+                        逆换 hP 于 (λ pr => (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) pr z ((@ 换行 w) Act act) ((@ 换外 u v) A E t0)) 得 hstSwap;
+                      成(
+                        hg1 hgr,
+                        成(
+                          成((@ 换外 u v) A E t0, hstSwapT),
+                          λ (t : (@ 双外态 u v) A E)
+                            (hst : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 单元程 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T) z ((@ 换行 w) Act act) t) =>
+                            置 hstM2 : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) z ((@ 换行 w) Act act) t 为
+                              换 hP 于 (λ pr => (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) pr z ((@ 换行 w) Act act) t) 得 hst;
+                            拆 (hStepIff z ((@ 换行 w) Act act) t) 得 (_hs3, hs4);
+                            置 hstBack : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) ((@ 换外 u v) A E z) act ((@ 换外 u v) A E t) 为
+                              换 ((@ 换行对合 w) Act act) 于
+                                (λ c => (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) ((@ 换外 u v) A E z) c ((@ 换外 u v) A E t)) 得
+                                (hs4 hstM2);
+                            置 hstBackT : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 单元程 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T) ((@ 换外 u v) A E z) act ((@ 换外 u v) A E t) 为
+                              逆换 hP 于 (λ pr => (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) pr ((@ 换外 u v) A E z) act ((@ 换外 u v) A E t)) 得 hstBack;
+                            hAll ((@ 换外 u v) A E t) hstBackT
+                        )
+                      )),
+                hKs
+              )
+            );
+        λ (s : (@ 双外态 u v) A E) =>
+          成(
+            hDir s,
+            λ (hs : (@ 可守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T s) =>
+              置 hs2 : (@ 可守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T ((@ 换外 u v) A E ((@ 换外 u v) A E s)) 为
+                逆换 ((@ 换外对合 u v) A E s) 于 (λ z => (@ 可守 (大 u v) w u) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) O T z) 得 hs;
+              hDir ((@ 换外 u v) A E s) hs2
+          );
+    置 hTotDir : ∀ (s1 : (@ 双外态 u v) A E) (s2 : (@ 双外态 u v) A E),
+      (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+        ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M))
+        ((@ 换外 u v) A E s1) ((@ 换外 u v) A E s2) →
+      (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+        ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)) s1 s2 为
+      λ (s1 : (@ 双外态 u v) A E) (s2 : (@ 双外态 u v) A E)
+        (h : (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+               ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M))
+               ((@ 换外 u v) A E s1) ((@ 换外 u v) A E s2)) =>
+        成(
+          λ (p : (@ 积 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E)) =>
+            (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+              ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M))
+              ((@ 换外 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p))
+              ((@ 换外 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p)),
+          成(
+            λ (p : (@ 积 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E))
+              (hp : (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+                ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M))
+                ((@ 换外 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p))
+                ((@ 换外 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p))) =>
+              拆 hp 得 (Kp, hPostp, hKp);
+              拆 (hPostp ((@ 积立 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E)
+                    ((@ 换外 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p))
+                    ((@ 换外 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p))) hKp) 得 (hGp, hStp);
+              拆 hGp 得 (hne, hImp);
+              拆 hImp 得 (hEx1, hEx2, hAp);
+              拆 hEx1 得 (t1, ht1);
+              拆 hEx2 得 (t2, ht2);
+              置 ht1' : (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                ((@ 换外 u v) A E ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p)))
+                ((@ 换外 u v) A E ((@ 换外 u v) A E t1)) 为
+                逆换 ((@ 换外对合 u v) A E t1) 于
+                  (λ y => (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                    ((@ 换外 u v) A E ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p))) y) 得 ht1;
+              置 hSR1 : (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p)) ((@ 换外 u v) A E t1) 为
+                拆 (hSR ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p)) ((@ 换外 u v) A E t1)) 得 (a, _b); a ht1';
+              置 ht2' : (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                ((@ 换外 u v) A E ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p)))
+                ((@ 换外 u v) A E ((@ 换外 u v) A E t2)) 为
+                逆换 ((@ 换外对合 u v) A E t2) 于
+                  (λ y => (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                    ((@ 换外 u v) A E ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p))) y) 得 ht2;
+              置 hSR2 : (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p)) ((@ 换外 u v) A E t2) 为
+                拆 (hSR ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p)) ((@ 换外 u v) A E t2)) 得 (a, _b); a ht2';
+              成(
+                成(
+                  hne,
+                  成(
+                    成((@ 换外 u v) A E t1, hSR1),
+                    成(
+                      成((@ 换外 u v) A E t2, hSR2),
+                      λ (u1 : (@ 双外态 u v) A E) (u2 : (@ 双外态 u v) A E)
+                        (hu1 : (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                                 ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p)) u1)
+                        (hu2 : (@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                                 ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p)) u2) =>
+                        拆 (hSR ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p)) u1) 得 (_a1, b1);
+                        拆 (hSR ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p)) u2) 得 (_a2, b2);
+                        hAp ((@ 换外 u v) A E u1) ((@ 换外 u v) A E u2) (b1 hu1) (b2 hu2)
+                    )
+                  )
+                ),
+                λ (q : (@ 积 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E))
+                  (hq : (@ 重置同步 u v) A ((@ 积 v v) E E) blank
+                          ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)) p q) =>
+                  拆 hq 得 (hq1, hq2);
+                  拆 (hSR ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p))
+                          ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) q)) 得 (_a1, b1);
+                  拆 (hSR ((@ 抹主体 u v) A ((@ 积 v v) E E) blank ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) p))
+                          ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) q)) 得 (_a2, b2);
+                  成(Kp, 成(hPostp,
+                    hStp ((@ 积立 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E)
+                      ((@ 换外 u v) A E ((@ 积首 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) q))
+                      ((@ 换外 u v) A E ((@ 积次 (大 u v) (大 u v)) ((@ 双外态 u v) A E) ((@ 双外态 u v) A E) q)))
+                    (成(b1 hq1, b2 hq2))))
+              ),
+            h
+          )
+        );
+    成(
+      hStepIff,
+      成(
+        λ (s : (@ 双外态 u v) A E) =>
+          成(
+            λ (h : (@ 可步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) ((@ 换外 u v) A E s)) =>
+              拆 h 得 (a, t, hs);
+              拆 (hStepIff s ((@ 换行 w) Act a) ((@ 换外 u v) A E t)) 得 (h1, _h2);
+              置 hs_a : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                ((@ 换外 u v) A E s) ((@ 换行 w) Act ((@ 换行 w) Act a)) t 为
+                逆换 ((@ 换行对合 w) Act a) 于
+                  (λ c => (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) ((@ 换外 u v) A E s) c t) 得 hs;
+              置 hs_b : (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                ((@ 换外 u v) A E s) ((@ 换行 w) Act ((@ 换行 w) Act a)) ((@ 换外 u v) A E ((@ 换外 u v) A E t)) 为
+                逆换 ((@ 换外对合 u v) A E t) 于
+                  (λ y => (@ 进程步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)
+                    ((@ 换外 u v) A E s) ((@ 换行 w) Act ((@ 换行 w) Act a)) y) 得 hs_a;
+              成((@ 换行 w) Act a, 成((@ 换外 u v) A E t, h1 hs_b)),
+            λ (h : (@ 可步 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) s) =>
+              拆 h 得 (a, t, hs);
+              拆 (hStepIff s a t) 得 (_h1, h2);
+              成((@ 换行 w) Act a, 成((@ 换外 u v) A E t, h2 hs))
+          ),
+        成(
+          hCK,
+          成(
+            λ (_s : (@ 双外态 u v) A E) => 展,
+            成(
+              λ (s1 : (@ 双外态 u v) A E) (s2 : (@ 双外态 u v) A E) =>
+                成(
+                  hTotDir s1 s2,
+                  λ (h : (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+                           ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)) s1 s2) =>
+                    置 h_a : (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+                      ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M))
+                      s1 ((@ 换外 u v) A E ((@ 换外 u v) A E s2)) 为
+                      逆换 ((@ 换外对合 u v) A E s2) 于
+                        (λ y => (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+                          ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M)) s1 y) 得 h;
+                    置 h_b : (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+                      ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M))
+                      ((@ 换外 u v) A E ((@ 换外 u v) A E s1)) ((@ 换外 u v) A E ((@ 换外 u v) A E s2)) 为
+                      逆换 ((@ 换外对合 u v) A E s1) 于
+                        (λ x => (@ 全重置沉淀 u v) A ((@ 积 v v) E E) blank
+                          ((@ 步关 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M))
+                          x ((@ 换外 u v) A E ((@ 换外 u v) A E s2))) 得 h_a;
+                    hTotDir ((@ 换外 u v) A E s1) ((@ 换外 u v) A E s2) h_b
+                ),
+              成(
+                // 合取项 6（Gfp/Lfp）：以 `hEq K (es_swapExt z)` + `换外对合` 零 funext 闭环！
+                λ (F : (((@ 双外态 u v) A E) → 理境) → (((@ 双外态 u v) A E) → 理境))
+                  (hEq : ∀ (P : ((@ 双外态 u v) A E) → 理境) (s : (@ 双外态 u v) A E),
+                    F (λ (z : (@ 双外态 u v) A E) => P ((@ 换外 u v) A E z)) ((@ 换外 u v) A E s) ↔ F P s) =>
+                  置 hGfpShift : ∀ (s : (@ 双外态 u v) A E),
+                    (@ 极大不动 (大 u v)) ((@ 双外态 u v) A E) F ((@ 换外 u v) A E s) →
+                    (@ 极大不动 (大 u v)) ((@ 双外态 u v) A E) F s 为
+                    λ (s : (@ 双外态 u v) A E)
+                      (hG : (@ 极大不动 (大 u v)) ((@ 双外态 u v) A E) F ((@ 换外 u v) A E s)) =>
+                      拆 hG 得 (K, hP, hKs);
+                      成(
+                        λ (z : (@ 双外态 u v) A E) => K ((@ 换外 u v) A E z),
+                        成(
+                          λ (z : (@ 双外态 u v) A E) (hz : K ((@ 换外 u v) A E z)) =>
+                            拆 (hEq K ((@ 换外 u v) A E z)) 得 (_he1, he2);
+                            换 ((@ 换外对合 u v) A E z) 于 (λ y => F (λ (w : (@ 双外态 u v) A E) => K ((@ 换外 u v) A E w)) y) 得
+                              (he2 (hP ((@ 换外 u v) A E z) hz)),
+                          hKs
+                        )
+                      );
+                  置 hLfpShift : ∀ (s : (@ 双外态 u v) A E),
+                    (@ 极小不动 (大 u v)) ((@ 双外态 u v) A E) F s →
+                    (@ 极小不动 (大 u v)) ((@ 双外态 u v) A E) F ((@ 换外 u v) A E s) 为
+                    λ (s : (@ 双外态 u v) A E)
+                      (hL : (@ 极小不动 (大 u v)) ((@ 双外态 u v) A E) F s)
+                      (K : ((@ 双外态 u v) A E) → 理境)
+                      (hPre : (@ 前固 (大 u v)) ((@ 双外态 u v) A E) F K) =>
+                      hL (λ (z : (@ 双外态 u v) A E) => K ((@ 换外 u v) A E z))
+                        (λ (z : (@ 双外态 u v) A E) (hf : F (λ (w : (@ 双外态 u v) A E) => K ((@ 换外 u v) A E w)) z) =>
+                          拆 (hEq K ((@ 换外 u v) A E z)) 得 (he1, _he2);
+                          置 hf' : F (λ (w : (@ 双外态 u v) A E) => K ((@ 换外 u v) A E w)) ((@ 换外 u v) A E ((@ 换外 u v) A E z)) 为
+                            逆换 ((@ 换外对合 u v) A E z) 于
+                              (λ y => F (λ (w : (@ 双外态 u v) A E) => K ((@ 换外 u v) A E w)) y) 得 hf;
+                          hPre ((@ 换外 u v) A E z) (he1 hf'));
+                  成(
+                    λ (s : (@ 双外态 u v) A E) =>
+                      成(
+                        hGfpShift s,
+                        λ (hG : (@ 极大不动 (大 u v)) ((@ 双外态 u v) A E) F s) =>
+                          置 hG' : (@ 极大不动 (大 u v)) ((@ 双外态 u v) A E) F ((@ 换外 u v) A E ((@ 换外 u v) A E s)) 为
+                            逆换 ((@ 换外对合 u v) A E s) 于 (λ z => (@ 极大不动 (大 u v)) ((@ 双外态 u v) A E) F z) 得 hG;
+                          hGfpShift ((@ 换外 u v) A E s) hG'
+                      ),
+                    λ (s : (@ 双外态 u v) A E) =>
+                      成(
+                        λ (hL : (@ 极小不动 (大 u v)) ((@ 双外态 u v) A E) F ((@ 换外 u v) A E s)) =>
+                          换 ((@ 换外对合 u v) A E s) 于 (λ z => (@ 极小不动 (大 u v)) ((@ 双外态 u v) A E) F z) 得
+                            (hLfpShift ((@ 换外 u v) A E s) hL),
+                        hLfpShift s
+                      )
+                  ),
+                // 合取项 7：因 `es_extDist2` 定义为 `es_swapExt` 拉回，直接应用 `hInv phi es_extDist1`
+                λ (Sed : (((@ 双外态 u v) A E) → ((@ 双外态 u v) A E) → 理境) → 理境)
+                  (hInv : ∀ (phi0 : (@ 进程自同 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M))
+                            (D : ((@ 双外态 u v) A E) → ((@ 双外态 u v) A E) → 理境),
+                    Sed (λ (s : (@ 双外态 u v) A E) (s2 : (@ 双外态 u v) A E) =>
+                      D ((@ 自同正 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) phi0 s)
+                        ((@ 自同正 (大 u v) w) ((@ 双外态 u v) A E) ((@ 双外行 w) Act) ((@ 双外化程 u v w) A E Act M) phi0 s2)) ↔ Sed D) =>
+                  拆 (hInv phi ((@ 外异一 u v) A E)) 得 (h1, h2);
+                  成(h2, h1)
+              )
+            )
+          )
+        )
+      )
+    )。
+
+// 正面尺度外扩破局部寄生（桥 #6）
+定义 扩尺态|es_ExpState 设阶 u v w (A : Type u) (E : Type v) (Env : Type w) : Type (大 (大 u v) w) :=
+  (@ 积 (大 u v) w) ((@ 双外态 u v) A E) Env。
+
+定义 换外抬|es_swapLift 设阶 u v w (A : Type u) (E : Type v) (Env : Type w)
+    (z : (@ 扩尺态 u v w) A E Env) : (@ 扩尺态 u v w) A E Env :=
+  (@ 积立 (大 u v) w) ((@ 双外态 u v) A E) Env
+    ((@ 换外 u v) A E ((@ 积首 (大 u v) w) ((@ 双外态 u v) A E) Env z))
+    ((@ 积次 (大 u v) w) ((@ 双外态 u v) A E) Env z)。
+
+// 通用步关保达引理（用于 `es_scale_expansion_breaks_local_parasite`）
+律曰 步映保达|es_reach_map_of_step 设阶 u v (S : Type u) (A : Type v)
+    (P : (@ 进程 u v) S A) (f : S → S)
+    (hStep : ∀ (s : S) (t : S), (@ 步关 u v) S A P s t → (@ 步关 u v) S A P (f s) (f t))
+    (s : S) (t : S) (as : (@ 遇列 v) A) (htr : (@ 轨迹 u v) S A P s as t) :
+    (@ 可达 u v) S A P (f s) (f t)
+  证 :=
+    析 htr 归 (λ (x0 : S) (_ws : (@ 遇列 v) A) (y0 : S) (_ : (@ 轨迹 u v) S A P x0 _ws y0) =>
+      (@ 可达 u v) S A P (f x0) (f y0)) {
+      | 轨空 (x0) =>
+          置 res : (@ 可达 u v) S A P (f x0) (f x0) 为
+            成((@ 遇空 v) A, (@ 轨空 u v) S A P (f x0));
+          res
+      | 轨步 (x0 m0 y0 a0 _rest hs0 _ht0 ih0) =>
+          置 hst0 : (@ 步关 u v) S A P x0 m0 为 成(a0, hs0);
+          析 (hStep x0 m0 hst0) 归 (λ (_ : (@ 步关 u v) S A P (f x0) (f m0)) => (@ 可达 u v) S A P (f x0) (f y0)) {
+            | 有立 (b0 hb0) =>
+                析 ih0 归 (λ (_ : (@ 可达 u v) S A P (f m0) (f y0)) => (@ 可达 u v) S A P (f x0) (f y0)) {
+                  | 有立 (bs0 hbs0) =>
+                      置 res : (@ 可达 u v) S A P (f x0) (f y0) 为
+                        成((@ 遇接 v) A b0 bs0, (@ 轨步 u v) S A P (f x0) (f m0) (f y0) b0 bs0 hb0 hbs0);
+                      res
+                }
+          }
+    }。
+
+// 桥 #6: `Dao.Core.Structure.EncounterSediment.scaleExpansionBreaksLocalParasite`
+律曰 扩尺破局部寄生|es_scale_expansion_breaks_local_parasite 设阶 u v w x
+    (A : Type u) (E : Type v) (Env : Type w) (ActE : Type x)
+    (P_exp : (@ 进程 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE)
+    (w0 : (@ 扩尺态 u v w) A E Env)
+    (hSep :
+      ((@ 可步 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp w0 ∧
+       ¬ ((@ 可步 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp ((@ 换外抬 u v w) A E Env w0))) ∨
+      存证 (T : ((@ 扩尺态 u v w) A E Env) → 理境) 使
+        ((∀ (s : (@ 扩尺态 u v w) A E Env), T ((@ 换外抬 u v w) A E Env s) ↔ T s) ∧
+         ((存证 (s' : (@ 扩尺态 u v w) A E Env) 使
+            ((@ 可达 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp w0 s' ∧ T s')) ∧
+          ¬ (存证 (s' : (@ 扩尺态 u v w) A E Env) 使
+            ((@ 可达 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp ((@ 换外抬 u v w) A E Env w0) s' ∧ T s'))))) :
+    无一 (phi : (@ 进程自同 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp) 能
+      ((@ 自同正 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp phi = (@ 换外抬 u v w) A E Env)
+  证 :=
+    λ (hEx : ∃ (phi : (@ 进程自同 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp),
+        (@ 自同正 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp phi = (@ 换外抬 u v w) A E Env) =>
+      拆 hEx 得 (phi, hfwd);
+      析 phi 归 (λ (phi0 : (@ 进程自同 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp) =>
+        (@ 自同正 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp phi0 = (@ 换外抬 u v w) A E Env → 空) {
+        | 进程自同立 (fwd _inv actFwd _actInv _li _ri _al _ar stepIff) =>
+            λ (hf : fwd = (@ 换外抬 u v w) A E Env) =>
+              置 hStep : ∀ (s : (@ 扩尺态 u v w) A E Env) (t : (@ 扩尺态 u v w) A E Env),
+                (@ 步关 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp s t →
+                (@ 步关 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp ((@ 换外抬 u v w) A E Env s) ((@ 换外抬 u v w) A E Env t) 为
+                λ (s : (@ 扩尺态 u v w) A E Env) (t : (@ 扩尺态 u v w) A E Env)
+                  (hst : (@ 步关 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp s t) =>
+                  拆 hst 得 (a, hs);
+                  拆 (stepIff s a t) 得 (_h1, h2);
+                  成(actFwd a,
+                    换 hf 于 (λ f => (@ 进程步 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp (f s) (actFwd a) (f t)) 得 (h2 hs));
+              析 hSep 归 (λ (_ :
+                ((@ 可步 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp w0 ∧
+                 ¬ ((@ 可步 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp ((@ 换外抬 u v w) A E Env w0))) ∨
+                (∃ (T : ((@ 扩尺态 u v w) A E Env) → 理境),
+                  ((∀ (s : (@ 扩尺态 u v w) A E Env), T ((@ 换外抬 u v w) A E Env s) ↔ T s) ∧
+                   ((∃ (s' : (@ 扩尺态 u v w) A E Env),
+                       (@ 可达 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp w0 s' ∧ T s') ∧
+                    ¬ (∃ (s' : (@ 扩尺态 u v w) A E Env),
+                       (@ 可达 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp ((@ 换外抬 u v w) A E Env w0) s' ∧ T s'))))) => 空) {
+                | 分命左 (hCS) =>
+                    拆 hCS 得 (hCan, hNo);
+                    拆 hCan 得 (a, t, hs);
+                    置 hst : (@ 步关 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp w0 t 为 成(a, hs);
+                    拆 (hStep w0 t hst) 得 (b, hb);
+                    置 hCanLift : (@ 可步 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp ((@ 换外抬 u v w) A E Env w0) 为
+                      成(b, 成((@ 换外抬 u v w) A E Env t, hb));
+                    hNo hCanLift
+                | 分命右 (hR) =>
+                    拆 hR 得 (T, hT, hReach, hNo);
+                    拆 hReach 得 (s', hAs, hTs);
+                    拆 hAs 得 (as, htr);
+                    拆 (hT s') 得 (_ht1, ht2);
+                    置 hReachLift : ∃ (s'' : (@ 扩尺态 u v w) A E Env),
+                      (@ 可达 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp ((@ 换外抬 u v w) A E Env w0) s'' ∧ T s'' 为
+                      成((@ 换外抬 u v w) A E Env s',
+                         成((@ 步映保达 (大 (大 u v) w) x) ((@ 扩尺态 u v w) A E Env) ActE P_exp ((@ 换外抬 u v w) A E Env) hStep w0 s' as htr,
+                            ht2 hTs));
+                    hNo hReachLift
+              }
+      } hfwd。
+
+// §4 原生核心律：闭尺回归墙（`scaleClosureRegressWall`）
+律曰 闭尺回归墙|es_scale_closure_regress_wall 设阶 u v w
+    (A_L : Type u) (E_L : Type v) (Act_L : Type w)
+    (M : (@ 双外系 u v w) A_L E_L Act_L) (hSym : (@ 外对称 u v w) A_L E_L Act_L M) (Target : 然否 → 理境) :
+    (∀ (Sed : (((@ 双外态 u v) A_L E_L) → ((@ 双外态 u v) A_L E_L) → 理境) → 理境),
+      (∀ (phi : (@ 进程自同 (大 u v) w) ((@ 双外态 u v) A_L E_L) ((@ 双外行 w) Act_L) ((@ 双外化程 u v w) A_L E_L Act_L M))
+         (D : ((@ 双外态 u v) A_L E_L) → ((@ 双外态 u v) A_L E_L) → 理境),
+        Sed (λ (s : (@ 双外态 u v) A_L E_L) (s2 : (@ 双外态 u v) A_L E_L) =>
+          D ((@ 自同正 (大 u v) w) ((@ 双外态 u v) A_L E_L) ((@ 双外行 w) Act_L) ((@ 双外化程 u v w) A_L E_L Act_L M) phi s)
+            ((@ 自同正 (大 u v) w) ((@ 双外态 u v) A_L E_L) ((@ 双外行 w) Act_L) ((@ 双外化程 u v w) A_L E_L Act_L M) phi s2)) ↔ Sed D) →
+      (Sed ((@ 外异一 u v) A_L E_L) ↔ Sed ((@ 外异二 u v) A_L E_L))) ∧
+    (((∀ (M' : (@ 双外系 u v w) A_L E_L Act_L) (v' : 然否), (@ 外对称 u v w) A_L E_L Act_L M' → Target v') ↔
+       ∀ (v' : 然否), Target v') ∧
+     ¬ (∀ (M' : (@ 双外系 u v w) A_L E_L Act_L) (v' : 然否), (@ 外对称 u v w) A_L E_L Act_L M' → v' = 假然))
+  证 :=
+    成(
+      λ (Sed : (((@ 双外态 u v) A_L E_L) → ((@ 双外态 u v) A_L E_L) → 理境) → 理境)
+        (hInv : ∀ (phi : (@ 进程自同 (大 u v) w) ((@ 双外态 u v) A_L E_L) ((@ 双外行 w) Act_L) ((@ 双外化程 u v w) A_L E_L Act_L M))
+                  (D : ((@ 双外态 u v) A_L E_L) → ((@ 双外态 u v) A_L E_L) → 理境),
+          Sed (λ (s : (@ 双外态 u v) A_L E_L) (s2 : (@ 双外态 u v) A_L E_L) =>
+            D ((@ 自同正 (大 u v) w) ((@ 双外态 u v) A_L E_L) ((@ 双外行 w) Act_L) ((@ 双外化程 u v w) A_L E_L Act_L M) phi s)
+              ((@ 自同正 (大 u v) w) ((@ 双外态 u v) A_L E_L) ((@ 双外行 w) Act_L) ((@ 双外化程 u v w) A_L E_L Act_L M) phi s2)) ↔ Sed D) =>
+        拆 (hInv ((@ 换外自同 u v w) A_L E_L Act_L M hSym) ((@ 外异一 u v) A_L E_L)) 得 (h1, h2);
+        成(h2, h1),
+      成(
+        成(
+          λ (hAll : ∀ (M' : (@ 双外系 u v w) A_L E_L Act_L) (v' : 然否), (@ 外对称 u v w) A_L E_L Act_L M' → Target v') (v' : 然否) => hAll M v' hSym,
+          λ (hU : ∀ (v' : 然否), Target v') (_M' : (@ 双外系 u v w) A_L E_L Act_L) (v' : 然否) (_hs : (@ 外对称 u v w) A_L E_L Act_L _M') => hU v'
+        ),
+        λ (hBad : ∀ (M' : (@ 双外系 u v w) A_L E_L Act_L) (v' : 然否), (@ 外对称 u v w) A_L E_L Act_L M' → v' = 假然) => 真异假 (hBad M 真然 hSym)
+      )
+    )。

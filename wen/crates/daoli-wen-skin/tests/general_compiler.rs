@@ -1560,6 +1560,11 @@ fn regression_meta_corpus_gwen_files_pure_li_and_dual_edition() {
             include_str!("../../../examples/general/canon/08_dynamic_meta_bridges.gwen"),
         ),
         (
+            "canon/09_encounter_sediment.gwen",
+            4,
+            include_str!("../../../examples/general/canon/09_encounter_sediment.gwen"),
+        ),
+        (
             "ideal_wen_prelude.gwen",
             1,
             include_str!("../../../examples/general/ideal_wen_prelude.gwen"),
@@ -1598,6 +1603,39 @@ fn regression_meta_corpus_gwen_files_pure_li_and_dual_edition() {
                 ch.id, ch.wall_bits
             );
         }
+    }
+}
+
+#[test]
+fn canon_09_encounter_sediment_all_chapters_pure_li_and_dual_edition() {
+    let src = include_str!("../../../examples/general/canon/09_encounter_sediment.gwen");
+    let mut sess = GeneralSession::with_bootstrap().unwrap();
+    let bundle = sess
+        .compile(src)
+        .unwrap_or_else(|e| panic!("canon/09_encounter_sediment.gwen failed to compile: {e:?}"));
+    let expected_ids = [
+        "DAO-ENCOUNTER-SEDIMENT-A",
+        "DAO-ENCOUNTER-SEDIMENT-B",
+        "DAO-ENCOUNTER-SEDIMENT-C",
+        "DAO-ENCOUNTER-SEDIMENT-D",
+    ];
+    assert_eq!(bundle.chapters.len(), expected_ids.len());
+    for (ch, expected_id) in bundle.chapters.iter().zip(expected_ids.iter()) {
+        assert_eq!(ch.id, *expected_id);
+        assert!(
+            ch.dual_edition_verified,
+            "{} must pass dual-edition ZH/EN bit-identity",
+            ch.id
+        );
+        assert_eq!(
+            ch.wall_bits, 0,
+            "{} must be pure Li wall (wall_bits == 0), got {}",
+            ch.id, ch.wall_bits
+        );
+        println!(
+            "CANON09 {} wall_bits={} dual={} face={} root={}",
+            ch.id, ch.wall_bits, ch.dual_edition_verified, ch.face_hex, ch.root_hex
+        );
     }
 }
 
