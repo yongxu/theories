@@ -12,15 +12,23 @@ derivations and boundary witnesses over `XingDesc`.
 `dCheck_to_dHasType`, `dWeakening`, `dSubstPreservesTyping`, `dSubstPreservesTypingDefn`,
 `dInstUnivPreservesTyping`, `dCtxWf`, `dHasTypeValidType`, `dWallTaintMonotonic`,
 `dXingSubjectReduction`, `eqSymmTyped`, `eqTransTyped`, `eqSubstTyped`, `existsElimTyped`,
-`hiddenConstNotDefEqBody`, `fixInLiWallRefused`, `declOrderNeededDesc`: every typed conversion
-erases to a confluent domain-erased conversion (`β + ζ + ι + δ_local + δ_const + η`),
+`hiddenConstNotDefEqBody`, `fixInLiWallRefused`, `declOrderNeededDesc`,
+`emptyDescEnvTypesWf`, `falseDescEnvTypesWf`, `badDeclaredFieldLvlRejected`: every typed
+conversion erases to a confluent domain-erased conversion (`β + ζ + ι + δ_local + δ_const + η`),
 establishing syntactic `Sort` injectivity and `Sort`/`Pi`/`Ind`/`Ctor` disjointness even in the
 presence of typed function η; bidirectional rules embed faithfully into declarative typing;
-weakening, substitution, universe instantiation, type validity, and wall taint monotonicity hold
-unconditionally; subject reduction holds unconditionally for `ζ`/`δ`/typed redexes and for full
-`DStep` under `DTypeInj`; and the concrete `wen-native` witnesses inhabit `Eq.symm`, `Eq.trans`,
-`Eq.subst`, `Exists.elim`, function η, and opaque `Hidden` constants under the pure wall while
-refusing `fix` and exposing `DescSigDeclOrdered` and `LargeElimOk` necessity boundaries.
+weakening, substitution, universe instantiation, and wall taint monotonicity hold under the stated
+well-formedness premises (`DescEnvWf`, `DescSigWf`, `DescSigDefsWf`, `DCtxWf`); type validity
+(`dHasTypeValidType`) holds under `DescEnvWf`, `DescEnvTypesWf` (including exact constructor-field
+declared-level typing `fieldsTyped`), `DescSigWf`, `DescSigDefsWf`, and `DCtxWf`; subject reduction
+holds for `ζ`/`δ_local`/`δ_const`/typed-`β` under those premises, `dSubjectReductionTypedIota`
+packages typed `ι`-conversion given an already-typed RHS (`hR`), and full untyped `DStep` subject
+reduction (`dXingSubjectReduction`) holds under explicit `DTypeInj` (which assumes both typed `Pi`
+injectivity and the untyped `ι`-preservation case `iotaStep`); and the concrete witnesses inhabit
+`Eq.symm`, `Eq.trans`, `Eq.subst`, `Exists.elim`, function η, opaque `Hidden` constants, and
+`DescEnvTypesWf` (`emptyDescEnvTypesWf`, `falseDescEnvTypesWf`) while refusing `fix` and exposing
+`DescSigDeclOrdered`, `LargeElimOk`, and misdeclared field-universe (`badDeclaredFieldLvlRejected`)
+boundaries.
 
 ## Scope & Honest Boundaries
 
@@ -28,12 +36,16 @@ refusing `fix` and exposing `DescSigDeclOrdered` and `LargeElimOk` necessity bou
   `δ_local`, transparent `δ_const` via `DSig.unfoldOf`, typed function `η`, semantic `LevelEq`,
   equivalence, type conversion, and congruences); no `Pi`/`Ind` injectivity rule is postulated in
   `DEqTm`, keeping `DEqTm` directly sound for set-theoretic / proof-irrelevant models.
-- Unconditional syntactic `Sort` injectivity, head disjointness, and erased `Pi`/`Ind`/`Ctor`
-  injectivity follow from `erConvChurchRosser` + `deqTm_to_erConv`.
-- Type validity (`dHasTypeValidType`) holds unconditionally via `dEqTmSortInj`.
-- Subject reduction holds unconditionally for `ζ`, `δ_local`, `δ_const`, and typed-redex `β`/`ι`,
-  and holds for arbitrary untyped `DStep` (`β + ζ + ι + δ_local + δ_const` + congruences) under
-  explicit `DTypeInj` (typed `Pi` injectivity + typed `ι` redexes).
+- Syntactic `Sort` injectivity, head disjointness, and erased `Pi`/`Ind`/`Ctor` injectivity follow
+  from `erConvChurchRosser` + `deqTm_to_erConv` under `DescSigUnfoldClosed` and `DescEnvWf`.
+- Type validity (`dHasTypeValidType`) requires `DescEnvWf`, `DescEnvTypesWf` (which enforces both
+  synthesized arity/ctor/recursor validity and exact constructor-field declared sort typing via
+  `FieldsDeclaredLevelsWf`), `DescSigWf`, `DescSigDefsWf`, and `DCtxWf`.
+- Subject reduction is proved for `ζ`, `δ_local`, `δ_const`, and typed-redex `β` under the
+  well-formedness premises; `dSubjectReductionTypedIota` is a typed `ι`-conversion witness taking
+  RHS typing `hR` as a hypothesis (it does not independently derive preservation of `ι`); and full
+  subject reduction for arbitrary untyped `DStep` (`β + ζ + ι + δ_local + δ_const` + congruences)
+  holds under explicit `DTypeInj` (whose `iotaStep` field assumes the untyped `ι`-preservation case).
 -/
 
 set_option autoImplicit false
@@ -2091,7 +2103,43 @@ structure DescSigDefsWf (env : DescIndEnv) (sig : DSig) : Prop where
   defTyped : ∀ id ty body, sig.tyOf id = some ty → sig.defOf id = some body →
     DHasType env sig (sig.wallOf id) [] body ty
 
-/-- Synthesized arity, constructor, and recursor types of every inductive in `env` are valid types. -/
+/-- Extend a local context `Γ` with a telescope of binder types `[A₀, …, A_{k-1}]` in left-to-right
+    binding order (matching `mkPis`, so `A_{k-1}` becomes de Bruijn index `0`). -/
+def pushBindTel : List DCtxEntry → List DTm → List DCtxEntry
+  | Γ, [] => Γ
+  | Γ, A :: As => pushBindTel (.bind A :: Γ) As
+
+/-- Every binder `(dom, lvl)` in telescope `bs`, instantiated at `lvls`, has its exact declared sort
+    `instLevel (levelAt lvls) lvl` under `WallMask.li` in its running binder context. -/
+def TelDeclaredLevelsWf (env : DescIndEnv) (sig : DSig) (lvls : List XingLevel) :
+    List DCtxEntry → List (DTm × XingLevel) → Prop
+  | _, [] => True
+  | Γ, (dom, lvl) :: rest =>
+      let dom' := instUnivTm (levelAt lvls) dom
+      DHasType env sig WallMask.li Γ dom' (.sort (instLevel (levelAt lvls) lvl)) ∧
+      TelDeclaredLevelsWf env sig lvls (.bind dom' :: Γ) rest
+
+/-- Every constructor field has its declared universe level(s) verified by `DHasType` under
+    `WallMask.li` in the exact instantiated parameter and prior-field context matching `ctorType`:
+    - `.plain ty lvl`: `instUnivTm (levelAt lvls) ty : .sort (instLevel (levelAt lvls) lvl)`
+    - `.recField binders _`: each binder `(dom, w)` in `binders` has type
+      `.sort (instLevel (levelAt lvls) w)` in its extended binder context. -/
+def FieldsDeclaredLevelsWf (env : DescIndEnv) (sig : DSig)
+    (tag : Nat) (lvls : List XingLevel) (numParams : Nat) :
+    Nat → List DCtxEntry → List DescField → Prop
+  | _, _, [] => True
+  | j, Γ, f :: rest =>
+      let fieldTy := ctorFieldType tag lvls numParams j f
+      (match f with
+       | .plain ty lvl =>
+           DHasType env sig WallMask.li Γ
+             (instUnivTm (levelAt lvls) ty) (.sort (instLevel (levelAt lvls) lvl))
+       | .recField binders _ =>
+           TelDeclaredLevelsWf env sig lvls Γ binders) ∧
+      FieldsDeclaredLevelsWf env sig tag lvls numParams (j + 1) (.bind fieldTy :: Γ) rest
+
+/-- Synthesized arity, constructor, and recursor types of every inductive in `env` are valid types,
+    and every constructor field actually has its declared universe sort (`fieldsTyped`). -/
 structure DescEnvTypesWf (env : DescIndEnv) (sig : DSig) : Prop where
   arityTyped : ∀ tag d lvls, env tag = some d → lvls.length = d.univParams →
     ∃ l, DHasType env sig WallMask.li [] (indArity d lvls) (.sort l)
@@ -2100,6 +2148,10 @@ structure DescEnvTypesWf (env : DescIndEnv) (sig : DSig) : Prop where
     ∃ l, DHasType env sig WallMask.li [] (ctorType tag d c lvls) (.sort l)
   recTyped : ∀ tag d recLvls, env tag = some d → recLvls.length = recLevelArity d →
     ∃ l, DHasType env sig WallMask.li [] (recType tag d recLvls) (.sort l)
+  fieldsTyped : ∀ tag ci d c lvls, env tag = some d → getCtorDesc d.ctors ci = some c →
+    lvls.length = d.univParams →
+    FieldsDeclaredLevelsWf env sig tag lvls d.params.length 0
+      (pushBindTel [] (instUnivList (levelAt lvls) (d.params.map Prod.fst))) c.fields
 
 /-! ## 3. Bidirectional Typing (`DInfer` and `DCheck`) Matching `daoli-wen-li/src/check.rs` -/
 
@@ -9825,8 +9877,9 @@ theorem dFixInv {env : DescIndEnv} {sig : DSig} {w : WallMask}
       DTypeChain env sig w Γ ty T :=
   dFixInvAux h rfl
 
-/-- Unconditional type validity: every well-typed term in a well-formed context, signature, and
-    inductive environment has a valid type living in some `Sort l`. -/
+/-- Type validity (regularity): every well-typed term in a well-formed context (`DCtxWf`),
+    inductive environment (`DescEnvWf`, `DescEnvTypesWf`), and signature (`DescSigWf`,
+    `DescSigDefsWf`) has a valid type living in some `Sort l`. -/
 theorem dHasTypeValidType {env : DescIndEnv} {sig : DSig} {w : WallMask}
     (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
     (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig) :
@@ -9864,9 +9917,9 @@ theorem dHasTypeValidType {env : DescIndEnv} {sig : DSig} {w : WallMask}
     ⟨l, dWeakeningClosed he hs (dWallMono (wallLeLi w) hty) Γ (recTypeClosed (he tag d hd) recLvls) rfl⟩
   | _, _, _, _, .conv _ hB _ => ⟨_, hB⟩
 
-/-! #### Unconditional Single-Redex Subject Reduction on `DHasType` -/
+/-! #### Single-Redex Subject Reduction and Typed `ι`-Conversion on `DHasType` -/
 
-/-- Unconditional subject reduction for local `let` (`ζ`) reduction on `DHasType`. -/
+/-- Subject reduction for local `let` (`ζ`) reduction on `DHasType` (under `DescEnvWf` and `DescSigWf`). -/
 theorem dSubjectReductionZeta {env : DescIndEnv} {sig : DSig} {w : WallMask}
     (he : DescEnvWf env) (hs : DescSigWf env sig)
     {Γ : List DCtxEntry} {ty val body T : DTm}
@@ -9917,7 +9970,10 @@ theorem dSubjectReductionTypedBeta {env : DescIndEnv} {sig : DSig} {w : WallMask
     DEqTm env sig w Γ (.app (.lam A body) arg) (substTop arg body) (substTop arg B) :=
   ⟨dSubstTopPreservesTyping he hs hb ha, .beta hA hb ha⟩
 
-/-- Unconditional subject reduction for a canonical typed `ι`-redex on `DHasType`. -/
+/-- Typed `ι`-conversion witness on `DHasType`: given typing derivations for both the canonical
+    `ι`-redex (`hL`) and its RHS (`hR`), pairs `hR` with the `DEqTm.iota` conversion proof.
+    Note that `hR` is taken as a hypothesis; this lemma does not independently derive type
+    preservation of `ι`-reduction from `hL` alone. -/
 theorem dSubjectReductionTypedIota {env : DescIndEnv} {sig : DSig} {w : WallMask}
     {Γ : List DCtxEntry} (tag ci : Nat) (d : IndDesc) (c : CtorDesc)
     (recLvls : List XingLevel) (params : List DTm) (motive : DTm) (minors fields : List DTm)
@@ -9952,8 +10008,9 @@ theorem dSubjectReductionTypedIota {env : DescIndEnv} {sig : DSig} {w : WallMask
           [appList (.ctor tag ci (recIndLvls d recLvls)) (params ++ fields)])) :=
   ⟨hR, .iota tag ci d c recLvls params motive minors fields hd hc hr hp hm hf hL hR⟩
 
-/-- Explicit typed `Pi` injectivity + untyped `ι`-redex typing hypothesis for full subject reduction
-    of arbitrary untyped `DStep` reductions on `DHasType`. -/
+/-- Explicit typed `Pi` injectivity and untyped `ι`-preservation hypothesis for full subject
+    reduction of arbitrary untyped `DStep` reductions on `DHasType`. Note that `iotaStep` assumes
+    both typing and `DEqTm` preservation for untyped `ι`-reduction steps rather than deriving them. -/
 structure DTypeInj (env : DescIndEnv) (sig : DSig) (w : WallMask) : Prop where
   piInj : ∀ Γ A₁ A₂ B₁ B₂ l₁ l₂ lB₁ lB₂,
     DHasType env sig w Γ A₁ (.sort l₁) →
@@ -9982,7 +10039,9 @@ structure DTypeInj (env : DescIndEnv) (sig : DSig) (w : WallMask) : Prop where
       (iotaRhs tag ci d c recLvls params motive minors fields) T
 
 /-- Full Subject Reduction (`dXingSubjectReduction`) for `DStep` (`β + ζ + ι + δ_local + δ_const`
-    and all term congruences) on `DHasType`, simultaneously yielding `DEqTm env sig w Γ t u T`. -/
+    and all term congruences) on `DHasType`, simultaneously yielding `DEqTm env sig w Γ t u T`,
+    under `DescEnvWf`, `DescEnvTypesWf`, `DescSigWf`, `DescSigDefsWf`, `DCtxWf`, and `DTypeInj`
+    (whose `iotaStep` field assumes untyped `ι`-preservation). -/
 theorem dXingSubjectReduction {env : DescIndEnv} {sig : DSig} {w : WallMask}
     (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
     (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig)
@@ -10984,6 +11043,115 @@ theorem orLargeElimRefused : ¬ LargeElimOk { descOr with largeElim := true } :=
     | inr hsingle =>
       have ⟨_, hceq, _⟩ := hsingle
       cases List.cons.inj hceq |>.2
+
+/-- Empty descriptive inductive environment (no declared inductive families). -/
+def emptyDescEnv : DescIndEnv := fun _ => none
+
+/-- Inhabitation witness: `DescEnvTypesWf` holds for `(emptyDescEnv, emptyDSig)`. -/
+theorem emptyDescEnvTypesWf : DescEnvTypesWf emptyDescEnv emptyDSig where
+  arityTyped := fun _ _ _ h => nomatch h
+  ctorTyped := fun _ _ _ _ _ h => nomatch h
+  recTyped := fun _ _ _ h => nomatch h
+  fieldsTyped := fun _ _ _ _ _ h => nomatch h
+
+/-- Minimal non-empty inductive environment containing only `descFalse` at tag `0`. -/
+def falseOnlyDescEnv : DescIndEnv
+  | 0 => some descFalse
+  | _ => none
+
+/-- Non-vacuous inhabitation witness: `DescEnvTypesWf` holds for `(falseOnlyDescEnv, emptyDSig)`. -/
+theorem falseDescEnvTypesWf : DescEnvTypesWf falseOnlyDescEnv emptyDSig where
+  arityTyped := fun tag d lvls hd hlen => by
+    cases tag with
+    | zero =>
+      cases Option.some.inj hd
+      cases lvls with
+      | nil => exact ⟨.succ .zero, .sort .zero⟩
+      | cons _ _ => exact Nat.noConfusion hlen
+    | succ _ => cases hd
+  ctorTyped := fun tag ci d c lvls hd hc _ => by
+    cases tag with
+    | zero => cases Option.some.inj hd; cases hc
+    | succ _ => cases hd
+  recTyped := fun tag d recLvls hd hlen => by
+    cases tag with
+    | zero =>
+      cases Option.some.inj hd
+      cases recLvls with
+      | nil => exact Nat.noConfusion hlen
+      | cons ml rest =>
+        cases rest with
+        | nil =>
+          have hInd0 : DHasType falseOnlyDescEnv emptyDSig WallMask.li [] (.ind 0 []) (.sort .zero) :=
+            .ind 0 [] descFalse rfl rfl
+          have hMotiveTy : DHasType falseOnlyDescEnv emptyDSig WallMask.li []
+              (.pi (.ind 0 []) (.sort ml)) (.sort (.imax .zero (.succ ml))) :=
+            .pi hInd0 (.sort ml)
+          have hInd1 : DHasType falseOnlyDescEnv emptyDSig WallMask.li
+              [.bind (.pi (.ind 0 []) (.sort ml))] (.ind 0 []) (.sort .zero) :=
+            .ind 0 [] descFalse rfl rfl
+          have hVar1 : DHasType falseOnlyDescEnv emptyDSig WallMask.li
+              [.bind (.ind 0 []), .bind (.pi (.ind 0 []) (.sort ml))]
+              (.var 1) (.pi (.ind 0 []) (.sort ml)) := .var rfl
+          have hVar0 : DHasType falseOnlyDescEnv emptyDSig WallMask.li
+              [.bind (.ind 0 []), .bind (.pi (.ind 0 []) (.sort ml))]
+              (.var 0) (.ind 0 []) := .var rfl
+          have hApp : DHasType falseOnlyDescEnv emptyDSig WallMask.li
+              [.bind (.ind 0 []), .bind (.pi (.ind 0 []) (.sort ml))]
+              (.app (.var 1) (.var 0)) (.sort ml) :=
+            .app hVar1 hVar0
+          exact ⟨.imax (.imax .zero (.succ ml)) (.imax .zero ml),
+            .pi hMotiveTy (.pi hInd1 hApp)⟩
+        | cons _ _ => exact Nat.noConfusion (Nat.succ.inj hlen)
+    | succ _ => cases hd
+  fieldsTyped := fun tag ci d c lvls hd hc _ => by
+    cases tag with
+    | zero => cases Option.some.inj hd; cases hc
+    | succ _ => cases hd
+
+/-- Singleton `Prop` inductive whose constructor misdeclares its field's universe level:
+    `.plain (.sort .zero) .zero` passes syntactic `CtorUnivOk` and `LargeElimOk`, even though
+    `Sort 0` actually has type `Sort 1`, not `Sort 0`. -/
+def badBoxDesc : IndDesc where
+  univParams := 0
+  params := []
+  indices := []
+  resultLvl := .zero
+  ctors := [{ fields := [.plain (.sort .zero) .zero], retIndices := [] }]
+  largeElim := true
+
+def badBoxEnv : DescIndEnv
+  | 0 => some badBoxDesc
+  | _ => none
+
+/-- `badBoxEnv` passes every syntactic `DescEnvWf` check (including `CtorUnivOk` and `LargeElimOk`). -/
+theorem badBoxEnvWf : DescEnvWf badBoxEnv := by
+  intro tag d hd
+  cases tag with
+  | zero =>
+    cases Option.some.inj hd
+    exact {
+      paramsWf := rfl
+      indicesWf := rfl
+      resultLvlWf := rfl
+      ctorsWf := rfl
+      ctorUnivOk := fun _ _ => .inl (fun _ => rfl)
+      largeElimOk := fun _ => .inr (.inr ⟨{ fields := [.plain (.sort .zero) .zero], retIndices := [] },
+        rfl, fun f hf => by cases hf with | head => exact fun _ => rfl | tail _ h => cases h⟩)
+    }
+  | succ _ => cases hd
+
+/-- Misdeclared field-universe soundness witness: `badBoxEnv` passes syntactic `DescEnvWf`
+    (`badBoxEnvWf`), yet is rejected by `DescEnvTypesWf` because `.sort .zero : .sort 1`, not
+    `.sort 0`. -/
+theorem badDeclaredFieldLvlRejected : ¬ DescEnvTypesWf badBoxEnv emptyDSig := by
+  intro h
+  have hSort : DHasType badBoxEnv emptyDSig WallMask.li [] (.sort .zero) (.sort .zero) :=
+    (h.fieldsTyped 0 0 badBoxDesc { fields := [.plain (.sort .zero) .zero], retIndices := [] } []
+      rfl rfl rfl).1
+  have hLvl := dTypeChainSortInj (descSigWfToUnfoldClosed (emptyDSigWf badBoxEnv)) badBoxEnvWf
+    (dSortInv hSort)
+  exact Nat.noConfusion (hLvl (fun _ => 0))
 
 end Dao.Core.WenSemantics.XingDescTyping
 

@@ -33,8 +33,11 @@ represented in `IndDesc`.
    Exact curried recursor and Î¹-reduction inductive hypothesis synthesis with universe-instantiation
    naturality lemmas.
 5. **Well-Formedness (`CtorUnivOk`, `LargeElimOk`, `IndDescWf`, `DescEnvWf`, `DescSigWf`):**
-   Tag stratification, binder scoping, universe parameter bounds, field universe bounds, large
-   elimination gating, declaration ordering, and hidden-body admission under the pure wall.
+   Tag stratification, binder scoping, universe parameter bounds, syntactic declared field universe
+   bounds (`CtorUnivOk`), large elimination gating, declaration ordering, and hidden-body admission
+   under the pure wall. Note that `IndDescWf` checks syntactic scoping and declared-level bounds
+   only; verifying that each constructor field actually has its declared sort under `DHasType` is
+   enforced separately by `XingDescTyping.DescEnvTypesWf` (`fieldsTyped`).
 6. **Format-Level Unrepresentability (`RawStrictlyPositiveAndUniform`):**
    Expansion of `IndDesc` into raw `SelfInd`-bearing syntax (`RawTm`), unconditional proofs of
    strict positivity and literal parameter uniformity, and non-vacuity unrepresentability witnesses.
@@ -2027,13 +2030,14 @@ def ctorsDescWfBool (tag univBound numParams numIndices : Nat) : List CtorDesc â
     ctorDescWfBool tag univBound numParams numIndices c &&
     ctorsDescWfBool tag univBound numParams numIndices cs
 
-/-- Complete structural and semantic well-formedness of a descriptive inductive declaration at
-    nominal tag `tag`:
+/-- Complete syntactic well-formedness and declared-level guards for a descriptive inductive
+    declaration at nominal tag `tag` (actual field-type sort checking against declared field levels
+    is enforced separately by `DescEnvTypesWf.fieldsTyped` in `XingDescTyping`):
     - dependent parameter and index telescopes are well-scoped, tag-stratified (`< tag`), and
       universe-parameter bounded;
     - every constructor's fields and return indices match `params.length` / `indices.length`,
       respect binder depth, mention only tags `< tag`, and stay within `univParams`;
-    - every constructor satisfies `CtorUnivOk`;
+    - every constructor satisfies syntactic `CtorUnivOk`;
     - the family satisfies `LargeElimOk`. -/
 structure IndDescWf (tag : Nat) (d : IndDesc) : Prop where
   paramsWf : telWfBool tag d.univParams 0 d.params = true

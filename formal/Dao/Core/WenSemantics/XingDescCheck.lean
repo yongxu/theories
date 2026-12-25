@@ -13,10 +13,15 @@ soundness proofs targeting `DHasType` and `DEqTm`.
 `dWhnfFuelSound`, `dConvFuelSound`, `dSortOfFuelSound`, `dInferFuelSound`, `dCheckFuelSound`,
 `dCheckFuelSoundClosed`, `dCheckFuelSoundEmpty`: every `true` answer of `levelEqDec` or
 `levelLeqDec` entails semantic `LevelEq` or `levelLeq` (including `max u v = max v u` and
-`imax` distribution); every successful `dWhnfFuel` and `dConvFuel` run (covering lazy δ,
-indexed ι, semantic level equality, and `lam`-vs-non-`lam` function η while keeping `Hidden`
-constants and `fix` opaque) produces a `DEqTm` derivation; and every accepted `dCheckFuel` run
-produces a declarative `DHasType` derivation.
+`imax` distribution; beyond `maxSplitParams = 12` distinct `imax`-RHS parameters, both deciders
+fail closed by returning `false`, so `false` does not prove semantic inequality, whereas Rust
+`daoli-wen-li/src/level.rs` allows up to 32 split parameters subject to fuel); under `DescEnvWf`,
+`DescEnvTypesWf` (including constructor-field declared sort typing `fieldsTyped`), `DescSigWf`,
+`DescSigDefsWf`, and `DCtxWf`, every successful `dWhnfFuel` and `dConvFuel` run on well-typed
+operands (covering lazy δ, indexed ι, semantic level equality, and `lam`-vs-non-`lam` function η
+while keeping `Hidden` constants and `fix` opaque) produces a `DEqTm` derivation, and every
+accepted `dInferFuel` or `dCheckFuel` run (given a valid expected type for `dCheckFuel`) produces
+a declarative `DHasType` derivation (returning `none` or `false` proves nothing).
 -/
 
 set_option autoImplicit false
@@ -382,7 +387,9 @@ def dedupNat : List Nat → List Nat
     | true => dedupNat xs
     | false => x :: dedupNat xs
 
-/-- Branch split budget (2^12 = 4096 branches max). -/
+/-- Branch split budget (`2^12 = 4096` branches max). Beyond `12` distinct `imax`-RHS parameters,
+    `levelLeqDec` and `levelEqDec` fail closed by returning `false` (budget exhaustion does not
+    entail semantic inequality; Rust `daoli-wen-li/src/level.rs` allows up to 32 subject to fuel). -/
 def maxSplitParams : Nat := 12
 
 def checkBranches (check : List (Nat × Bool) → Bool) :
@@ -465,8 +472,10 @@ private theorem checkLeqAtSound (a b : XingLevel) (env : List (Nat × Bool))
       rw [← evalBranchSound env val hm ha, ← evalBranchSound env val hm hb]
       exact normLeqSound val h
 
-/-- Semantic level inequality decider (`a ≤ b` under every parameter valuation), matching
-    `daoli-wen-li/src/level.rs::level_leq`. -/
+/-- Sound semantic level inequality decider (`a ≤ b` under every parameter valuation), modeled on
+    `daoli-wen-li/src/level.rs::level_leq`. Returns `false` if more than `maxSplitParams` (`12`)
+    distinct `imax`-RHS parameters occur (budget exhaustion ≠ semantic inequality; Rust allows up
+    to 32 subject to fuel). -/
 def levelLeqDec (a b : XingLevel) : Bool :=
   match levelSynEqBool a b with
   | true => true
@@ -497,8 +506,10 @@ theorem levelLeqDecSound {a b : XingLevel} (h : levelLeqDec a b = true) : levelL
       intro val
       exact checkBranchesSound (checkLeqAtSound a b) ps [] h val (branchMatchesNil val)
 
-/-- Semantic level equality decider (`a = b` under every parameter valuation), matching
-    `daoli-wen-li/src/level.rs::level_eq` and accepting `max u v = max v u`. -/
+/-- Sound semantic level equality decider (`a = b` under every parameter valuation), modeled on
+    `daoli-wen-li/src/level.rs::level_eq` and accepting `max u v = max v u`. Fails closed by
+    returning `false` if more than `maxSplitParams` (`12`) distinct `imax`-RHS parameters occur
+    (budget exhaustion ≠ semantic inequality; Rust allows up to 32 subject to fuel). -/
 def levelEqDec (a b : XingLevel) : Bool :=
   match levelSynEqBool a b with
   | true => true
