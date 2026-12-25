@@ -67,7 +67,7 @@ DEFAULT_CHECK_SPECS: tuple[SeedCheckSpec, ...] = (
     ),
     SeedCheckSpec(
         name="wen_general_bridges_63",
-        description="Verify 63/63 general .gwen↔Dao bridges (verify_general_bridges.py)",
+        description="Verify 59/59 general .gwen↔Dao bridges (verify_general_bridges.py)",
     ),
     SeedCheckSpec(
         name="governance_3way_parity",

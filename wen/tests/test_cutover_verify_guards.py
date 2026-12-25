@@ -384,7 +384,8 @@ class TestCutoverVerifyGuards(unittest.TestCase):
     def test_guard5_general_bridges_ledger_real_and_tampered(self) -> None:
         res_real = CV.check_general_bridges_ledger(REPO_ROOT)
         self.assertTrue(res_real["ok"], res_real)
-        self.assertGreaterEqual(res_real["bridges"], 63)
+        self.assertGreaterEqual(res_real["bridges"], 59)
+        self.assertGreaterEqual(res_real["distinct_dao_theorems"], 59)
         self.assertGreaterEqual(res_real["bridge_files"], 18)
         self.assertGreaterEqual(res_real["dao_sources_checked"], 48)
 
@@ -395,6 +396,52 @@ class TestCutoverVerifyGuards(unittest.TestCase):
             lp.write_text(json.dumps({"bridges": [], "export": {}, "dao_sources_sha256": {}}), encoding="utf-8")
             res_bad = CV.check_general_bridges_ledger(root)
             self.assertFalse(res_bad["ok"])
+
+            # Duplicate Dao theorem padding (>= 59 entries, < 59 distinct Dao theorems) MUST fail.
+            exp_path = root / "wen" / "bridges" / "general" / "export" / "GeneralCorpus.lean"
+            exp_path.parent.mkdir(parents=True, exist_ok=True)
+            exp_bytes = b"import Init\n"
+            exp_path.write_bytes(exp_bytes)
+            exp_sha = _sha256_bytes(exp_bytes)
+            gwen_path = root / "wen" / "examples" / "general" / "sample.gwen"
+            gwen_path.parent.mkdir(parents=True, exist_ok=True)
+            gwen_path.write_text("-- sample\n", encoding="utf-8")
+            dao_map: dict[str, str] = {}
+            for i in range(48):
+                dp = root / "formal" / "Dao" / f"M{i}.lean"
+                dp.parent.mkdir(parents=True, exist_ok=True)
+                raw = f"-- M{i}\n".encode("utf-8")
+                dp.write_bytes(raw)
+                dao_map[f"formal/Dao/M{i}.lean"] = _sha256_bytes(raw)
+            bridges = []
+            for i in range(59):
+                sp = root / "wen" / "bridges" / "general" / f"B{i % 18}.lean"
+                sp.write_text("-- bridge\n", encoding="utf-8")
+                bridges.append({
+                    "id": f"dup_{i}",
+                    "source": f"wen/bridges/general/B{i % 18}.lean",
+                    "export_sha256": exp_sha,
+                    "wen": {"file": "wen/examples/general/sample.gwen"},
+                    "dao": {
+                        "name": "Dao.M0.sameTheorem" if i < 2 else f"Dao.M{i % 48}.thm{i}",
+                        "file": f"formal/Dao/M{i % 48}.lean",
+                        "source_sha256": dao_map[f"formal/Dao/M{i % 48}.lean"],
+                    },
+                    "axioms": [{"theorem": f"B{i}.wenFromDao", "axioms": []}],
+                })
+            lp.write_text(
+                json.dumps({
+                    "bridges": bridges,
+                    "export": {"path": "wen/bridges/general/export/GeneralCorpus.lean", "sha256": exp_sha},
+                    "dao_sources_sha256": dao_map,
+                }),
+                encoding="utf-8",
+            )
+            res_dup = CV.check_general_bridges_ledger(root)
+            self.assertFalse(res_dup["ok"])
+            self.assertEqual(res_dup["bridges"], 59)
+            self.assertEqual(res_dup["distinct_dao_theorems"], 58)
+            self.assertTrue(any("distinct Dao theorems" in f for f in res_dup["failures"]))
 
     def test_guard5_verified_verdict_wasm_non_silent_and_require_flag(self) -> None:
         # Static manifest check passes with explicit warning when binary is absent locally
