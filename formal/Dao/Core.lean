@@ -15,6 +15,7 @@ import Dao.Core.Structure.OpenRevision
 import Dao.Core.Structure.Rebuilding
 import Dao.Core.Structure.RecursiveUnit
 import Dao.Core.Structure.Renewal
+import Dao.Core.Structure.ReserveDuration
 import Dao.Core.Structure.RunningDown
 import Dao.Core.Structure.SelfKeeping
 import Dao.Core.Structure.StandardSoundness

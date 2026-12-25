@@ -777,8 +777,8 @@
     "exact_match": true
   },
   "formal_dao_dag": {
-    "modules_count": 322,
-    "leaf_modules_count": 316,
+    "modules_count": 323,
+    "leaf_modules_count": 317,
     "barrel_modules": [
       "Dao.Alignment",
       "Dao.Analysis",
@@ -787,7 +787,7 @@
       "Dao.Core.Spine",
       "Dao.Learning"
     ],
-    "internal_edges_count": 1533,
+    "internal_edges_count": 1535,
     "unresolved_imports_count": 0,
     "unresolved_imports": [],
     "cycles": {
@@ -879,7 +879,7 @@
       "num_strata": 16,
       "per_stratum_counts": {
         "0": 32,
-        "1": 13,
+        "1": 14,
         "2": 7,
         "3": 13,
         "4": 19,
@@ -899,7 +899,7 @@
       "leaf_only_num_strata": 15,
       "leaf_only_per_stratum_counts": {
         "0": 32,
-        "1": 13,
+        "1": 14,
         "2": 7,
         "3": 13,
         "4": 19,
@@ -969,7 +969,7 @@
     },
     "by_category": {
       "Core": {
-        "modules_count": 120,
+        "modules_count": 121,
         "min_rank": 0,
         "max_rank": 14
       },
@@ -1275,6 +1275,7 @@
       "formal/Dao/Core/Structure/Rebuilding.lean": "46a6e2e38c5f35b914cebcee9d47b177cc32fccfa078d9986f8e8fbee4bc961c",
       "formal/Dao/Core/Structure/RecursiveUnit.lean": "6a19e73bc6e05ae55bfd832723a768d651b9f1fb5613d6e97afd96848af6d883",
       "formal/Dao/Core/Structure/Renewal.lean": "068bd0bcdb52f85f42b58603837c8064f9cceb1861069ba3b61282fee6a35f48",
+      "formal/Dao/Core/Structure/ReserveDuration.lean": "001e1ac962c231d3e68b5dc4d59efe887817423173ba8ce6bc46f9a28c7ff561",
       "formal/Dao/Core/Structure/RunningDown.lean": "74d084b2a2f1647ba902c0d418992d66e174c220152fd37de9bf64bac5218a29",
       "formal/Dao/Core/Structure/SelfKeeping.lean": "ca5a1a0c63885233d5a9cfffec67b4de00f69d8385b9cade25d165bd27b3303c",
       "formal/Dao/Core/Structure/SelfReferenceBoundary.lean": "d1d966fd3d0b14cea6e6e9ed6ab9e730eadf5aba4a9a8671b06c89ad0ea88b31",
@@ -1300,7 +1301,7 @@
       "formal/Dao/Core/WenSemantics/XingInductiveMeta.lean": "4c90c2d029654d00029a8f373d3d1ee4f36817de2199ac16667c75e75876eb5a",
       "formal/Dao/Core/WenSemantics/XingInferSound.lean": "40c398938723bc1d230b22642d14723ea86dc35dab89686d7de08402b70a1851",
       "formal/Dao/Core/WenSemantics/XingUnifiedMeta.lean": "d753303e3ccd03e8df1a0c1743c22e2483b900d46549e5740fe4e6de35152879",
-      "formal/Dao/Core.lean": "de2d53bfc6fcf89c62686c2c9e413d65ea971606a7d8616995a681b312d4112c",
+      "formal/Dao/Core.lean": "ffdb604c6234251b51125f54f5f10cafd4365cce8f970beae93ae52ee2f48c70",
       "formal/Dao/Learning/Discrete/RelationalGenesis.lean": "54716e9bea768a258aa7e5f58a27a33f6e4dae088dca968baf0e973fa58ac957",
       "formal/Dao/Learning/Neural/AttentionAndICL.lean": "b22cd763f951f03ba3405db3b23721febf34e4311a46d4739fcc159334c6d7b9",
       "formal/Dao/Learning/Neural/CompressionAndGrokking.lean": "7c53499b6f6fa9a0d21e8ef299ac466225be3dc983d85ff328dab5f515ba1b86",
