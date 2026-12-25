@@ -65,6 +65,7 @@ import Dao.Core.Extensions.AttentionAndCompression
 import Dao.Core.Extensions.CompoundDynamics
 import Dao.Core.Extensions.ImpermanentBecoming
 import Dao.Core.Extensions.IntersubjectiveField
+import Dao.Core.Extensions.SituatedProjection
 
 /-!
 # Core
