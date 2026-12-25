@@ -1458,7 +1458,7 @@ private def memBool [DecidableEq D] (d : D) : List D → Bool
 private theorem memBoolIff [DecidableEq D] (d : D) : ∀ xs : List D, memBool d xs = true ↔ d ∈ xs
   | [] => ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
   | x :: xs => by
-    unfold memBool
+    change (match decEq d x with | .isTrue _ => true | .isFalse _ => memBool d xs) = true ↔ d ∈ x :: xs
     cases decEq d x with
     | isTrue heq => exact ⟨fun _ => heq ▸ .head xs, fun _ => rfl⟩
     | isFalse hne =>

@@ -1274,7 +1274,7 @@
       "formal/Dao/Core/Structure/OpenRevision.lean": "69feeecaf1100d2038ee8d3727128f74ec11d11ed58d5240848b76c4403e4384",
       "formal/Dao/Core/Structure/OrderAndCycles.lean": "24e93e2d06d465f9d4e8947a666b58d923dfd12ebe8fbc67f2d99b51316ceb7f",
       "formal/Dao/Core/Structure/Rebuilding.lean": "46a6e2e38c5f35b914cebcee9d47b177cc32fccfa078d9986f8e8fbee4bc961c",
-      "formal/Dao/Core/Structure/RecordedFeeding.lean": "2a791146f8fe31134a8aa5d52cf4f9d4020e24b8ffa154e9adeba47848731b46",
+      "formal/Dao/Core/Structure/RecordedFeeding.lean": "9ce1fb247bf00ece82ff2ab7ee2521c3623c02c03c0e60e93f8a696ea672008f",
       "formal/Dao/Core/Structure/RecursiveUnit.lean": "6a19e73bc6e05ae55bfd832723a768d651b9f1fb5613d6e97afd96848af6d883",
       "formal/Dao/Core/Structure/Renewal.lean": "068bd0bcdb52f85f42b58603837c8064f9cceb1861069ba3b61282fee6a35f48",
       "formal/Dao/Core/Structure/ReserveDuration.lean": "001e1ac962c231d3e68b5dc4d59efe887817423173ba8ce6bc46f9a28c7ff561",
