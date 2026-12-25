@@ -1,0 +1,1185 @@
+篇 DAO-LEVEL0-XING-KERNEL 「零层形核最小自举篇」 「DaoLevel0XingKernel」 格 1。
+
+// ============================================================================
+// 严格分层与诚实边界声明（遵 formal/Dao/Core/Structure/SelfReferenceBoundary.lean
+// 及 DE-27 / DE-28 零静默丢槽原则）：
+//   1. 本篇显式立于第 1 层（`格 1`，`stratum=1`），形式化独立的第 0 层对象语言
+//      `零层形|L0Xing`、四位只增不减壁格、最小规约 `单步规约|XStep` 与最小良型
+//      `良型|XHasType`，纯「理」壁（`wall_bits=0`, `pure_li=true`），零 `立据` 公设，
+//      零自指真谓词，双版（中/英）空库回读一致（`dual_edition_verified=true`）。
+//   2. 诚实边界：本篇为最小 8 构造子零层核基础模型（`sort/var/const/pi/lam/app/letBind/fix`），
+//      不包含归纳族 `Ind/Rec`、宇宙多态、转换检查或主体归约，亦不宣称证明系统一致性
+//      或与 Rust `daoli-wen-li` 实现的精化等价。
+// ============================================================================
+
+记法 中缀 〔a〕 = 〔b〕 := (@ 同 省阶(〔a〕)) 省型(〔a〕) 〔a〕 〔b〕。
+记法 前缀 ¬ 〔P〕 := 非 〔P〕。
+记法 中缀 〔P〕 ∧ 〔Q〕 := 合 〔P〕 〔Q〕。
+定读 = 先于 ∧。
+定读 ∧ 右结合。
+定读 = 不结合。
+
+// ============================================================================
+// 第一部分：分层界与对角自指障碍（对标 SelfReferenceBoundary.lean）
+// ============================================================================
+
+立型 层位|Stratum 归 层位归|Stratum.rec : Type 0
+  | 构 形名|Stratum.xingMing : 层位
+  | 构 体面|Stratum.tiMian : 层位
+  | 构 理律|Stratum.liLv : 层位
+  | 构 验证|Stratum.yanZheng : 层位。
+
+定义 层序|stratum_rank (s : 层位) : 数 :=
+  析 s 归 (λ (_ : 层位) => 数) {
+    | 形名 () => 0
+    | 体面 () => 1
+    | 理律 () => 2
+    | 验证 () => 3
+  }。
+
+// 层间严格单向依赖：仅许高层依赖严格低层（u.rank < t.rank）
+定义 层依|stratum_uses (t : 层位) (u : 层位) : 理境 :=
+  严小 (层序 u) (层序 t)。
+
+律曰 层依降阶|stratum_uses_lowers_rank (t : 层位) (u : 层位) (h : 层依 t u) :
+  严小 (层序 u) (层序 t)
+  证 := h。
+
+// 第 0 层「形名」不依赖任何层，是四层图上的唯一基元
+律曰 形名为基元|xing_ming_is_primitive (u : 层位) :
+  ¬ (层依 形名 u)
+  证 :=
+    λ (h : 严小 (层序 u) 0) => 继不逾零 (层序 u) h。
+
+// 康托 / Lawvere 对角障碍：任何无不动点布尔移位不可被自求值编码表示
+律曰 康托对角障碍|cantor_diag_obstruction 设阶 u
+  (Code : Type u) (eval : Code → Code → 然否)
+  (f : 然否 → 然否) (hMoves : ∀ (b : 然否), ¬ (b = f b)) :
+  ¬ ((@ 有 (升 u)) Code (λ (c : Code) => ∀ (x : Code), eval c x = f (eval x x)))
+  证 :=
+    λ (hEx : (@ 有 (升 u)) Code (λ (c : Code) => ∀ (x : Code), eval c x = f (eval x x))) =>
+      析 hEx 归 (λ (_ : (@ 有 (升 u)) Code (λ (c : Code) => ∀ (x : Code), eval c x = f (eval x x))) => 空) {
+        | 有立 (c hc) => hMoves (eval c c) (hc c)
+      }。
+
+// 无内生全自指真谓词（对标 SelfReferenceBoundary.noTotalSelfTruthPredicate）
+律曰 无自指真谓词|no_self_truth_predicate 设阶 u
+  (Code : Type u) (eval : Code → Code → 然否)
+  (hNeg : ∀ (c : Code), (@ 有 (升 u)) Code (λ (nc : Code) => ∀ (x : Code), eval nc x = 然反 (eval c x))) :
+  ¬ ((@ 有 (升 u)) Code (λ (t : Code) => ∀ (x : Code), eval t x = eval x x))
+  证 :=
+    λ (hT : (@ 有 (升 u)) Code (λ (t : Code) => ∀ (x : Code), eval t x = eval x x)) =>
+      析 hT 归 (λ (_ : (@ 有 (升 u)) Code (λ (t : Code) => ∀ (x : Code), eval t x = eval x x)) => 空) {
+        | 有立 (t ht) =>
+          析 (hNeg t) 归 (λ (_ : (@ 有 (升 u)) Code (λ (nc : Code) => ∀ (x : Code), eval nc x = 然反 (eval t x))) => 空) {
+            | 有立 (nt hnt) =>
+              (@ 康托对角障碍 u) Code eval 然反 然不自反
+                ((@ 有立 (升 u)) Code (λ (c : Code) => ∀ (x : Code), eval c x = 然反 (eval x x))
+                  nt
+                  (λ (x : Code) => 同传(hnt x, 同映(然反, ht x))))
+          }
+      }。
+
+// ============================================================================
+// 第二部分：四位正交只增不减壁格（理=0x00 / 验 / 愿 / 闻 / 运）
+// ============================================================================
+
+立型 壁格|XingWall 归 壁格归|XingWall.rec : Type 0
+  | 构 壁格立|XingWall.mk (yan : 然否) (yuan : 然否) (wen : 然否) (yun : 然否) : 壁格。
+
+定义 理壁|xw_li : 壁格 := 壁格立 假然 假然 假然 假然。
+定义 验壁|xw_yan : 壁格 := 壁格立 真然 假然 假然 假然。
+定义 愿壁|xw_yuan : 壁格 := 壁格立 假然 真然 假然 假然。
+定义 闻壁|xw_wen : 壁格 := 壁格立 假然 假然 真然 假然。
+定义 运壁|xw_yun : 壁格 := 壁格立 假然 假然 假然 真然。
+
+定义 含验|xw_has_yan (w : 壁格) : 然否 :=
+  析 w 归 (λ (_ : 壁格) => 然否) { | 壁格立 (y _u _w _n) => y }。
+
+定义 含愿|xw_has_yuan (w : 壁格) : 然否 :=
+  析 w 归 (λ (_ : 壁格) => 然否) { | 壁格立 (_y u _w _n) => u }。
+
+定义 含闻|xw_has_wen (w : 壁格) : 然否 :=
+  析 w 归 (λ (_ : 壁格) => 然否) { | 壁格立 (_y _u w0 _n) => w0 }。
+
+定义 含运|xw_has_yun (w : 壁格) : 然否 :=
+  析 w 归 (λ (_ : 壁格) => 然否) { | 壁格立 (_y _u _w n) => n }。
+
+定义 壁并|xw_join (a : 壁格) (b : 壁格) : 壁格 :=
+  析 a 归 (λ (_ : 壁格) => 壁格) {
+    | 壁格立 (y1 u1 w1 n1) =>
+      析 b 归 (λ (_ : 壁格) => 壁格) {
+        | 壁格立 (y2 u2 w2 n2) =>
+          壁格立 (然或 y1 y2) (然或 u1 u2) (然或 w1 w2) (然或 n1 n2)
+      }
+  }。
+
+// 壁格偏序：a ≤ b ⟺ wall_join a b = b
+定义 壁序|xw_le (a : 壁格) (b : 壁格) : 理境 :=
+  壁并 a b = b。
+
+// 布尔或基础律
+律曰 然或幂等|xw_or_idem (x : 然否) : 然或 x x = x
+  证 :=
+    析 x 归 (λ (b : 然否) => 然或 b b = b) {
+      | 真然 () => 同反(真然)
+      | 假然 () => 同反(假然)
+    }。
+
+律曰 然或交换|xw_or_comm (x : 然否) (y : 然否) : 然或 x y = 然或 y x
+  证 :=
+    析 x 归 (λ (a : 然否) => 然或 a y = 然或 y a) {
+      | 真然 () =>
+        析 y 归 (λ (b : 然否) => 然或 真然 b = 然或 b 真然) {
+          | 真然 () => 同反(真然)
+          | 假然 () => 同反(真然)
+        }
+      | 假然 () =>
+        析 y 归 (λ (b : 然否) => 然或 假然 b = 然或 b 假然) {
+          | 真然 () => 同反(真然)
+          | 假然 () => 同反(假然)
+        }
+    }。
+
+律曰 然或结合|xw_or_assoc (x : 然否) (y : 然否) (z : 然否) :
+  然或 (然或 x y) z = 然或 x (然或 y z)
+  证 :=
+    析 x 归 (λ (a : 然否) => 然或 (然或 a y) z = 然或 a (然或 y z)) {
+      | 真然 () => 同反(真然)
+      | 假然 () => 同反(然或 y z)
+    }。
+
+律曰 然或假右|xw_or_false_right (x : 然否) : 然或 x 假然 = x
+  证 :=
+    析 x 归 (λ (b : 然否) => 然或 b 假然 = b) {
+      | 真然 () => 同反(真然)
+      | 假然 () => 同反(假然)
+    }。
+
+律曰 然或假反|xw_or_eq_false_inv (x : 然否) (y : 然否) (h : 然或 x y = 假然) :
+  (x = 假然) ∧ (y = 假然)
+  证 :=
+    (析 x 归 (λ (a : 然否) => (然或 a y = 假然) → (a = 假然) ∧ (y = 假然)) {
+      | 真然 () => λ (ht : 真然 = 假然) => 空消命 ((真然 = 假然) ∧ (y = 假然)) (真异假 ht)
+      | 假然 () => λ (hy : y = 假然) => 合立 (假然 = 假然) (y = 假然) (同反(假然)) hy
+    }) h。
+
+律曰 壁格立同证|xw_mk_eq
+  (y1 : 然否) (y2 : 然否) (u1 : 然否) (u2 : 然否)
+  (w1 : 然否) (w2 : 然否) (n1 : 然否) (n2 : 然否)
+  (hy : y1 = y2) (hu : u1 = u2) (hw : w1 = w2) (hn : n1 = n2) :
+  壁格立 y1 u1 w1 n1 = 壁格立 y2 u2 w2 n2
+  证 :=
+    同传(
+      (@ 同双映 1 1 1) 然否 然否 壁格 (λ (a : 然否) (b : 然否) => 壁格立 a b w1 n1) y1 y2 u1 u2 hy hu,
+      (@ 同双映 1 1 1) 然否 然否 壁格 (λ (c : 然否) (d : 然否) => 壁格立 y2 u2 c d) w1 w2 n1 n2 hw hn)。
+
+律曰 理壁单位元|xw_li_unit (a : 壁格) :
+  (壁并 理壁 a = a) ∧ (壁并 a 理壁 = a)
+  证 :=
+    析 a 归 (λ (x : 壁格) => (壁并 理壁 x = x) ∧ (壁并 x 理壁 = x)) {
+      | 壁格立 (y u w n) =>
+        合立 (壁并 理壁 (壁格立 y u w n) = 壁格立 y u w n)
+             (壁并 (壁格立 y u w n) 理壁 = 壁格立 y u w n)
+          (同反(壁格立 y u w n))
+          (壁格立同证 (然或 y 假然) y (然或 u 假然) u (然或 w 假然) w (然或 n 假然) n
+            (然或假右 y) (然或假右 u) (然或假右 w) (然或假右 n))
+    }。
+
+律曰 壁并幂等|xw_join_idem (a : 壁格) : 壁并 a a = a
+  证 :=
+    析 a 归 (λ (x : 壁格) => 壁并 x x = x) {
+      | 壁格立 (y u w n) =>
+        壁格立同证 (然或 y y) y (然或 u u) u (然或 w w) w (然或 n n) n
+          (然或幂等 y) (然或幂等 u) (然或幂等 w) (然或幂等 n)
+    }。
+
+律曰 壁并交换|xw_join_comm (a : 壁格) (b : 壁格) : 壁并 a b = 壁并 b a
+  证 :=
+    析 a 归 (λ (x : 壁格) => 壁并 x b = 壁并 b x) {
+      | 壁格立 (y1 u1 w1 n1) =>
+        析 b 归 (λ (z : 壁格) => 壁并 (壁格立 y1 u1 w1 n1) z = 壁并 z (壁格立 y1 u1 w1 n1)) {
+          | 壁格立 (y2 u2 w2 n2) =>
+            壁格立同证
+              (然或 y1 y2) (然或 y2 y1)
+              (然或 u1 u2) (然或 u2 u1)
+              (然或 w1 w2) (然或 w2 w1)
+              (然或 n1 n2) (然或 n2 n1)
+              (然或交换 y1 y2) (然或交换 u1 u2) (然或交换 w1 w2) (然或交换 n1 n2)
+        }
+    }。
+
+律曰 壁并结合|xw_join_assoc (a : 壁格) (b : 壁格) (c : 壁格) :
+  壁并 (壁并 a b) c = 壁并 a (壁并 b c)
+  证 :=
+    析 a 归 (λ (x : 壁格) => 壁并 (壁并 x b) c = 壁并 x (壁并 b c)) {
+      | 壁格立 (y1 u1 w1 n1) =>
+        析 b 归 (λ (y : 壁格) =>
+          壁并 (壁并 (壁格立 y1 u1 w1 n1) y) c = 壁并 (壁格立 y1 u1 w1 n1) (壁并 y c)) {
+          | 壁格立 (y2 u2 w2 n2) =>
+            析 c 归 (λ (z : 壁格) =>
+              壁并 (壁并 (壁格立 y1 u1 w1 n1) (壁格立 y2 u2 w2 n2)) z =
+              壁并 (壁格立 y1 u1 w1 n1) (壁并 (壁格立 y2 u2 w2 n2) z)) {
+              | 壁格立 (y3 u3 w3 n3) =>
+                壁格立同证
+                  (然或 (然或 y1 y2) y3) (然或 y1 (然或 y2 y3))
+                  (然或 (然或 u1 u2) u3) (然或 u1 (然或 u2 u3))
+                  (然或 (然或 w1 w2) w3) (然或 w1 (然或 w2 w3))
+                  (然或 (然或 n1 n2) n3) (然或 n1 (然或 n2 n3))
+                  (然或结合 y1 y2 y3) (然或结合 u1 u2 u3) (然或结合 w1 w2 w3) (然或结合 n1 n2 n3)
+            }
+        }
+    }。
+
+律曰 壁序自反|xw_le_refl (a : 壁格) : 壁序 a a
+  证 := 壁并幂等 a。
+
+律曰 壁序理底|xw_le_li_bot (a : 壁格) : 壁序 理壁 a
+  证 := 合左 (壁并 理壁 a = a) (壁并 a 理壁 = a) (理壁单位元 a)。
+
+律曰 壁序传递|xw_le_trans (a : 壁格) (b : 壁格) (c : 壁格)
+  (hab : 壁序 a b) (hbc : 壁序 b c) : 壁序 a c
+  证 :=
+    同传(
+      同映(壁并 a, 同对(hbc)),
+      同传(
+        同对(壁并结合 a b c),
+        同传(同映(λ (x : 壁格) => 壁并 x c, hab), hbc)))。
+
+律曰 壁并单调左|xw_join_mono_left (a : 壁格) (b : 壁格) : 壁序 a (壁并 a b)
+  证 :=
+    同传(
+      同对(壁并结合 a a b),
+      同映(λ (x : 壁格) => 壁并 x b, 壁并幂等 a))。
+
+律曰 壁并单调右|xw_join_mono_right (a : 壁格) (b : 壁格) : 壁序 b (壁并 a b)
+  证 :=
+    同传(
+      同传(
+        同映(λ (x : 壁格) => 壁并 b x, 壁并交换 a b),
+        壁并单调左 b a),
+      壁并交换 b a)。
+
+律曰 壁并单调|xw_join_mono (a : 壁格) (b : 壁格) :
+  壁序 a (壁并 a b) ∧ 壁序 b (壁并 a b)
+  证 :=
+    合立 (壁序 a (壁并 a b)) (壁序 b (壁并 a b))
+      (壁并单调左 a b)
+      (壁并单调右 a b)。
+
+// 壁格最小上界律：a ≤ w ∧ b ≤ w ⇒ wall_join a b ≤ w
+律曰 壁并上界|xw_join_lub (a : 壁格) (b : 壁格) (w : 壁格)
+  (ha : 壁序 a w) (hb : 壁序 b w) : 壁序 (壁并 a b) w
+  证 :=
+    同传(
+      壁并结合 a b w,
+      同传(同映(壁并 a, hb), ha))。
+
+律曰 壁并保序|xw_join_mono_both (a1 : 壁格) (b1 : 壁格) (a2 : 壁格) (b2 : 壁格)
+  (h1 : 壁序 a1 b1) (h2 : 壁序 a2 b2) :
+  壁序 (壁并 a1 a2) (壁并 b1 b2)
+  证 :=
+    壁并上界 a1 a2 (壁并 b1 b2)
+      (壁序传递 a1 b1 (壁并 b1 b2) h1 (壁并单调左 b1 b2))
+      (壁序传递 a2 b2 (壁并 b1 b2) h2 (壁并单调右 b1 b2))。
+
+// 四位逐位不可擦除定理（任一壁位一旦置真，经壁并绝不归假）
+律曰 壁位不可擦|xw_never_clears_bits (a : 壁格) (b : 壁格) :
+  ((含验 a = 真然 → 含验 (壁并 a b) = 真然) ∧
+   (含愿 a = 真然 → 含愿 (壁并 a b) = 真然)) ∧
+  ((含闻 a = 真然 → 含闻 (壁并 a b) = 真然) ∧
+   (含运 a = 真然 → 含运 (壁并 a b) = 真然))
+  证 :=
+    析 a 归 (λ (x : 壁格) =>
+      ((含验 x = 真然 → 含验 (壁并 x b) = 真然) ∧
+       (含愿 x = 真然 → 含愿 (壁并 x b) = 真然)) ∧
+      ((含闻 x = 真然 → 含闻 (壁并 x b) = 真然) ∧
+       (含运 x = 真然 → 含运 (壁并 x b) = 真然))) {
+      | 壁格立 (y1 u1 w1 n1) =>
+        析 b 归 (λ (z : 壁格) =>
+          ((y1 = 真然 → 含验 (壁并 (壁格立 y1 u1 w1 n1) z) = 真然) ∧
+           (u1 = 真然 → 含愿 (壁并 (壁格立 y1 u1 w1 n1) z) = 真然)) ∧
+          ((w1 = 真然 → 含闻 (壁并 (壁格立 y1 u1 w1 n1) z) = 真然) ∧
+           (n1 = 真然 → 含运 (壁并 (壁格立 y1 u1 w1 n1) z) = 真然))) {
+          | 壁格立 (y2 u2 w2 n2) =>
+            合立
+              ((y1 = 真然 → 然或 y1 y2 = 真然) ∧ (u1 = 真然 → 然或 u1 u2 = 真然))
+              ((w1 = 真然 → 然或 w1 w2 = 真然) ∧ (n1 = 真然 → 然或 n1 n2 = 真然))
+              (合立
+                (y1 = 真然 → 然或 y1 y2 = 真然)
+                (u1 = 真然 → 然或 u1 u2 = 真然)
+                (λ (hy : y1 = 真然) => 同映(λ (t : 然否) => 然或 t y2, hy))
+                (λ (hu : u1 = 真然) => 同映(λ (t : 然否) => 然或 t u2, hu)))
+              (合立
+                (w1 = 真然 → 然或 w1 w2 = 真然)
+                (n1 = 真然 → 然或 n1 n2 = 真然)
+                (λ (hw : w1 = 真然) => 同映(λ (t : 然否) => 然或 t w2, hw))
+                (λ (hn : n1 = 真然) => 同映(λ (t : 然否) => 然或 t n2, hn)))
+        }
+    }。
+
+// 纯「理」壁不可伪造定理：壁并得理壁，则两元皆必为理壁
+律曰 理壁不可伪造|xw_join_eq_li_inv (a : 壁格) (b : 壁格) (h : 壁并 a b = 理壁) :
+  (a = 理壁) ∧ (b = 理壁)
+  证 :=
+    (析 a 归 (λ (x : 壁格) => (壁并 x b = 理壁) → (x = 理壁) ∧ (b = 理壁)) {
+      | 壁格立 (y1 u1 w1 n1) =>
+        析 b 归 (λ (z : 壁格) => (壁并 (壁格立 y1 u1 w1 n1) z = 理壁) → (壁格立 y1 u1 w1 n1 = 理壁) ∧ (z = 理壁)) {
+          | 壁格立 (y2 u2 w2 n2) =>
+            λ (hEq : 壁格立 (然或 y1 y2) (然或 u1 u2) (然或 w1 w2) (然或 n1 n2) = 理壁) =>
+              拆 (然或假反 y1 y2 (同映(含验, hEq))) 得 (hy1, hy2);
+              拆 (然或假反 u1 u2 (同映(含愿, hEq))) 得 (hu1, hu2);
+              拆 (然或假反 w1 w2 (同映(含闻, hEq))) 得 (hw1, hw2);
+              拆 (然或假反 n1 n2 (同映(含运, hEq))) 得 (hn1, hn2);
+              合立 (壁格立 y1 u1 w1 n1 = 理壁) (壁格立 y2 u2 w2 n2 = 理壁)
+                (壁格立同证 y1 假然 u1 假然 w1 假然 n1 假然 hy1 hu1 hw1 hn1)
+                (壁格立同证 y2 假然 u2 假然 w2 假然 n2 假然 hy2 hu2 hw2 hn2)
+        }
+    }) h。
+
+// 非理壁不可降格为理壁的直接反证（运壁 / 闻壁）
+律曰 运非理|xw_yun_not_le_li : ¬ (壁序 运壁 理壁)
+  证 :=
+    λ (h : 壁并 运壁 理壁 = 理壁) =>
+      真异假 (同映(含运, h))。
+
+律曰 闻非理|xw_wen_not_le_li : ¬ (壁序 闻壁 理壁)
+  证 :=
+    λ (h : 壁并 闻壁 理壁 = 理壁) =>
+      真异假 (同映(含闻, h))。
+
+// ============================================================================
+// 第三部分：Level-0 最小 Xing 核心项语法（8 构造子，零静默丢槽反 DE-27/DE-28）
+// ============================================================================
+
+立型 零层形|L0Xing 归 零层形归|L0Xing.rec : Type 0
+  | 构 形界|L0Xing.sort (u : 数) : 零层形
+  | 构 形变|L0Xing.var (idx : 数) : 零层形
+  | 构 形常|L0Xing.const (cid : 数) : 零层形
+  | 构 形箭|L0Xing.pi (dom : 零层形) (cod : 零层形) : 零层形
+  | 构 形函|L0Xing.lam (dom : 零层形) (body : 零层形) : 零层形
+  | 构 形应|L0Xing.app (fn_t : 零层形) (arg_t : 零层形) : 零层形
+  | 构 形置|L0Xing.letBind (ty_t : 零层形) (val_t : 零层形) (body : 零层形) : 零层形
+  | 构 形固|L0Xing.fix (ty_t : 零层形) (body : 零层形) : 零层形。
+
+// 结构投影（用于构造子槽位单射保真与反 DE-27 见证）
+定义 取界阶|lx_sort_lvl (t : 零层形) : 数 :=
+  析 t 归 (λ (_ : 零层形) => 数) {
+    | 形界 (u) => u
+    | 形变 (_k) => 0
+    | 形常 (_cid) => 0
+    | 形箭 (_d _c _ih1 _ih2) => 0
+    | 形函 (_d _b _ih1 _ih2) => 0
+    | 形应 (_f _a _ih1 _ih2) => 0
+    | 形置 (_ty _v _b _ih1 _ih2 _ih3) => 0
+    | 形固 (_ty _b _ih1 _ih2) => 0
+  }。
+
+定义 取变号|lx_var_idx (t : 零层形) : 数 :=
+  析 t 归 (λ (_ : 零层形) => 数) {
+    | 形界 (_u) => 0
+    | 形变 (k) => k
+    | 形常 (_cid) => 0
+    | 形箭 (_d _c _ih1 _ih2) => 0
+    | 形函 (_d _b _ih1 _ih2) => 0
+    | 形应 (_f _a _ih1 _ih2) => 0
+    | 形置 (_ty _v _b _ih1 _ih2 _ih3) => 0
+    | 形固 (_ty _b _ih1 _ih2) => 0
+  }。
+
+定义 取首槽|lx_slot1 (t : 零层形) : 零层形 :=
+  析 t 归 (λ (_ : 零层形) => 零层形) {
+    | 形界 (u) => 形界 u
+    | 形变 (k) => 形变 k
+    | 形常 (cid) => 形常 cid
+    | 形箭 (d _c _ih1 _ih2) => d
+    | 形函 (d _b _ih1 _ih2) => d
+    | 形应 (f _a _ih1 _ih2) => f
+    | 形置 (ty _v _b _ih1 _ih2 _ih3) => ty
+    | 形固 (ty _b _ih1 _ih2) => ty
+  }。
+
+定义 取次槽|lx_slot2 (t : 零层形) : 零层形 :=
+  析 t 归 (λ (_ : 零层形) => 零层形) {
+    | 形界 (u) => 形界 u
+    | 形变 (k) => 形变 k
+    | 形常 (cid) => 形常 cid
+    | 形箭 (_d c _ih1 _ih2) => c
+    | 形函 (_d b _ih1 _ih2) => b
+    | 形应 (_f a _ih1 _ih2) => a
+    | 形置 (_ty v _b _ih1 _ih2 _ih3) => v
+    | 形固 (_ty b _ih1 _ih2) => b
+  }。
+
+定义 取三槽|lx_slot3 (t : 零层形) : 零层形 :=
+  析 t 归 (λ (_ : 零层形) => 零层形) {
+    | 形界 (u) => 形界 u
+    | 形变 (k) => 形变 k
+    | 形常 (cid) => 形常 cid
+    | 形箭 (_d c _ih1 _ih2) => c
+    | 形函 (_d b _ih1 _ih2) => b
+    | 形应 (_f a _ih1 _ih2) => a
+    | 形置 (_ty _v b _ih1 _ih2 _ih3) => b
+    | 形固 (_ty b _ih1 _ih2) => b
+  }。
+
+律曰 形界单射|lx_sort_inj (u1 : 数) (u2 : 数) (h : 形界 u1 = 形界 u2) : u1 = u2
+  证 := 同映(取界阶, h)。
+
+律曰 形变单射|lx_var_inj (m : 数) (n : 数) (h : 形变 m = 形变 n) : m = n
+  证 := 同映(取变号, h)。
+
+// 零静默丢槽保真：`形函` / `形置` 完整保留域型、值与体全部槽位
+律曰 形函双单射|lx_lam_inj (d1 : 零层形) (d2 : 零层形) (b1 : 零层形) (b2 : 零层形)
+  (h : 形函 d1 b1 = 形函 d2 b2) : (d1 = d2) ∧ (b1 = b2)
+  证 := 合立 (d1 = d2) (b1 = b2) (同映(取首槽, h)) (同映(取次槽, h))。
+
+律曰 形置三单射|lx_let_inj
+  (t1 : 零层形) (t2 : 零层形) (v1 : 零层形) (v2 : 零层形) (b1 : 零层形) (b2 : 零层形)
+  (h : 形置 t1 v1 b1 = 形置 t2 v2 b2) : ((t1 = t2) ∧ (v1 = v2)) ∧ (b1 = b2)
+  证 :=
+    合立 ((t1 = t2) ∧ (v1 = v2)) (b1 = b2)
+      (合立 (t1 = t2) (v1 = v2) (同映(取首槽, h)) (同映(取次槽, h)))
+      (同映(取三槽, h))。
+
+// DE-27 反例见证：若静默丢弃 `形函` 的域型槽（只留 body），必将两异项折叠为一，丧失单射性
+定义 丢域函|drop_lam_dom (t : 零层形) : 零层形 :=
+  析 t 归 (λ (_ : 零层形) => 零层形) {
+    | 形界 (u) => 形界 u
+    | 形变 (k) => 形变 k
+    | 形常 (cid) => 形常 cid
+    | 形箭 (d c _ih1 _ih2) => 形箭 d c
+    | 形函 (_d b _ih1 _ih2) => b
+    | 形应 (f a _ih1 _ih2) => 形应 f a
+    | 形置 (ty v b _ih1 _ih2 _ih3) => 形置 ty v b
+    | 形固 (ty b _ih1 _ih2) => 形固 ty b
+  }。
+
+律曰 静默丢域槽失单射|silent_drop_dom_not_injective :
+  ¬ (∀ (x : 零层形) (y : 零层形), 丢域函 x = 丢域函 y → x = y)
+  证 :=
+    λ (hInj : ∀ (x : 零层形) (y : 零层形), 丢域函 x = 丢域函 y → x = y) =>
+      继非零 0
+        (同对(形界单射 0 1
+          (合左 (形界 0 = 形界 1) (形变 0 = 形变 0)
+            (形函双单射 (形界 0) (形界 1) (形变 0) (形变 0)
+              (hInj (形函 (形界 0) (形变 0)) (形函 (形界 1) (形变 0)) (同反(形变 0)))))))。
+
+// ============================================================================
+// 第四部分：de Bruijn 移位、捕获规避平行代换与壁污点守恒/单调律
+// ============================================================================
+
+定义 形移核|xshift_aux (d : 数) (t : 零层形) : 数 → 零层形 :=
+  析 t 归 (λ (_ : 零层形) => 数 → 零层形) {
+    | 形界 (u) => λ (_c : 数) => 形界 u
+    | 形变 (k) => λ (c : 数) =>
+      析 (数逾然 c k) 归 (λ (_ : 然否) => 零层形) {
+        | 真然 () => 形变 (数加 k d)
+        | 假然 () => 形变 k
+      }
+    | 形常 (cid) => λ (_c : 数) => 形常 cid
+    | 形箭 (_d _cod ih_d ih_c) => λ (c : 数) => 形箭 (ih_d c) (ih_c (数继 c))
+    | 形函 (_d _body ih_d ih_b) => λ (c : 数) => 形函 (ih_d c) (ih_b (数继 c))
+    | 形应 (_f _a ih_f ih_a) => λ (c : 数) => 形应 (ih_f c) (ih_a c)
+    | 形置 (_ty _v _b ih_t ih_v ih_b) => λ (c : 数) => 形置 (ih_t c) (ih_v c) (ih_b (数继 c))
+    | 形固 (_ty _b ih_t ih_b) => λ (c : 数) => 形固 (ih_t c) (ih_b (数继 c))
+  }。
+
+定义 形移|xshift (d : 数) (c : 数) (t : 零层形) : 零层形 :=
+  形移核 d t c。
+
+// 移位零律：∀ c t, xshift 0 c t = t（8 构造子全结构归纳）
+律曰 形移零律|xshift_zero (c : 数) (t : 零层形) : 形移 0 c t = t
+  证 :=
+    (析 t 归 (λ (s : 零层形) => ∀ (cut : 数), 形移 0 cut s = s) {
+      | 形界 (u) => λ (_cut : 数) => 同反(形界 u)
+      | 形变 (k) => λ (cut : 数) =>
+        (析 (数逾然 cut k)
+          归 (λ (b : 然否) =>
+            (析 b 归 (λ (_ : 然否) => 零层形) {
+              | 真然 () => 形变 (数加 k 0)
+              | 假然 () => 形变 k
+            }) = 形变 k) {
+          | 真然 () => 同映(形变, 加零右 k)
+          | 假然 () => 同反(形变 k)
+        })
+      | 形常 (cid) => λ (_cut : 数) => 同反(形常 cid)
+      | 形箭 (dom cod ih_d ih_c) => λ (cut : 数) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形箭
+          (形移 0 cut dom) dom (形移 0 (数继 cut) cod) cod
+          (ih_d cut) (ih_c (数继 cut))
+      | 形函 (dom body ih_d ih_b) => λ (cut : 数) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形函
+          (形移 0 cut dom) dom (形移 0 (数继 cut) body) body
+          (ih_d cut) (ih_b (数继 cut))
+      | 形应 (fn_t arg_t ih_f ih_a) => λ (cut : 数) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形应
+          (形移 0 cut fn_t) fn_t (形移 0 cut arg_t) arg_t
+          (ih_f cut) (ih_a cut)
+      | 形置 (ty_t val_t body ih_t ih_v ih_b) => λ (cut : 数) =>
+        同传(
+          (@ 同双映 1 1 1) 零层形 零层形 零层形 (λ (x : 零层形) (y : 零层形) => 形置 x y (形移 0 (数继 cut) body))
+            (形移 0 cut ty_t) ty_t (形移 0 cut val_t) val_t
+            (ih_t cut) (ih_v cut),
+          同映(形置 ty_t val_t, ih_b (数继 cut)))
+      | 形固 (ty_t body ih_t ih_b) => λ (cut : 数) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形固
+          (形移 0 cut ty_t) ty_t (形移 0 (数继 cut) body) body
+          (ih_t cut) (ih_b (数继 cut))
+    }) c。
+
+// 捕获规避环境抬升与平行代换
+定义 形抬|xup (rho : 数 → 零层形) (k : 数) : 零层形 :=
+  析 k 归 (λ (_ : 数) => 零层形) {
+    | 数零 () => 形变 0
+    | 数继 (j _ih) => 形移 1 0 (rho j)
+  }。
+
+定义 形代换核|xsubst_aux (t : 零层形) : (数 → 零层形) → 零层形 :=
+  析 t 归 (λ (_ : 零层形) => (数 → 零层形) → 零层形) {
+    | 形界 (u) => λ (_rho : 数 → 零层形) => 形界 u
+    | 形变 (k) => λ (rho : 数 → 零层形) => rho k
+    | 形常 (cid) => λ (_rho : 数 → 零层形) => 形常 cid
+    | 形箭 (_d _c ih_d ih_c) => λ (rho : 数 → 零层形) => 形箭 (ih_d rho) (ih_c (形抬 rho))
+    | 形函 (_d _b ih_d ih_b) => λ (rho : 数 → 零层形) => 形函 (ih_d rho) (ih_b (形抬 rho))
+    | 形应 (_f _a ih_f ih_a) => λ (rho : 数 → 零层形) => 形应 (ih_f rho) (ih_a rho)
+    | 形置 (_ty _v _b ih_t ih_v ih_b) => λ (rho : 数 → 零层形) => 形置 (ih_t rho) (ih_v rho) (ih_b (形抬 rho))
+    | 形固 (_ty _b ih_t ih_b) => λ (rho : 数 → 零层形) => 形固 (ih_t rho) (ih_b (形抬 rho))
+  }。
+
+定义 形代换|xsubst (rho : 数 → 零层形) (t : 零层形) : 零层形 :=
+  形代换核 t rho。
+
+// 单点 β/ζ 代换环境：0 ↦ arg，j+1 ↦ 形变 j
+定义 单代境|xbeta_env (arg : 零层形) (k : 数) : 零层形 :=
+  析 k 归 (λ (_ : 数) => 零层形) {
+    | 数零 () => arg
+    | 数继 (j _ih) => 形变 j
+  }。
+
+律曰 形抬外延律|xup_ext
+  (r1 : 数 → 零层形) (r2 : 数 → 零层形)
+  (hExt : ∀ (i : 数), r1 i = r2 i) (k : 数) :
+  形抬 r1 k = 形抬 r2 k
+  证 :=
+    析 k 归 (λ (n : 数) => 形抬 r1 n = 形抬 r2 n) {
+      | 数零 () => 同反(形变 0)
+      | 数继 (j _ih) => 同映(形移 1 0, hExt j)
+    }。
+
+律曰 形代换外延律|xsubst_ext
+  (r1 : 数 → 零层形) (r2 : 数 → 零层形)
+  (hExt : ∀ (i : 数), r1 i = r2 i) (t : 零层形) :
+  形代换 r1 t = 形代换 r2 t
+  证 :=
+    (析 t 归 (λ (s : 零层形) =>
+      ∀ (a : 数 → 零层形) (b : 数 → 零层形),
+        (∀ (i : 数), a i = b i) → 形代换 a s = 形代换 b s) {
+      | 形界 (u) => λ (_a : 数 → 零层形) (_b : 数 → 零层形) (_h : ∀ (i : 数), _a i = _b i) => 同反(形界 u)
+      | 形变 (k) => λ (a : 数 → 零层形) (b : 数 → 零层形) (h : ∀ (i : 数), a i = b i) => h k
+      | 形常 (cid) => λ (_a : 数 → 零层形) (_b : 数 → 零层形) (_h : ∀ (i : 数), _a i = _b i) => 同反(形常 cid)
+      | 形箭 (dom cod ih_d ih_c) => λ (a : 数 → 零层形) (b : 数 → 零层形) (h : ∀ (i : 数), a i = b i) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形箭
+          (形代换 a dom) (形代换 b dom)
+          (形代换 (形抬 a) cod) (形代换 (形抬 b) cod)
+          (ih_d a b h) (ih_c (形抬 a) (形抬 b) (形抬外延律 a b h))
+      | 形函 (dom body ih_d ih_b) => λ (a : 数 → 零层形) (b : 数 → 零层形) (h : ∀ (i : 数), a i = b i) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形函
+          (形代换 a dom) (形代换 b dom)
+          (形代换 (形抬 a) body) (形代换 (形抬 b) body)
+          (ih_d a b h) (ih_b (形抬 a) (形抬 b) (形抬外延律 a b h))
+      | 形应 (fn_t arg_t ih_f ih_a) => λ (a : 数 → 零层形) (b : 数 → 零层形) (h : ∀ (i : 数), a i = b i) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形应
+          (形代换 a fn_t) (形代换 b fn_t)
+          (形代换 a arg_t) (形代换 b arg_t)
+          (ih_f a b h) (ih_a a b h)
+      | 形置 (ty_t val_t body ih_t ih_v ih_b) => λ (a : 数 → 零层形) (b : 数 → 零层形) (h : ∀ (i : 数), a i = b i) =>
+        同传(
+          (@ 同双映 1 1 1) 零层形 零层形 零层形 (λ (x : 零层形) (y : 零层形) => 形置 x y (形代换 (形抬 a) body))
+            (形代换 a ty_t) (形代换 b ty_t)
+            (形代换 a val_t) (形代换 b val_t)
+            (ih_t a b h) (ih_v a b h),
+          同映(形置 (形代换 b ty_t) (形代换 b val_t), ih_b (形抬 a) (形抬 b) (形抬外延律 a b h)))
+      | 形固 (ty_t body ih_t ih_b) => λ (a : 数 → 零层形) (b : 数 → 零层形) (h : ∀ (i : 数), a i = b i) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形固
+          (形代换 a ty_t) (形代换 b ty_t)
+          (形代换 (形抬 a) body) (形代换 (形抬 b) body)
+          (ih_t a b h) (ih_b (形抬 a) (形抬 b) (形抬外延律 a b h))
+    }) r1 r2 hExt。
+
+律曰 形抬恒律|xup_id (k : 数) : 形抬 形变 k = 形变 k
+  证 :=
+    析 k 归 (λ (n : 数) => 形抬 形变 n = 形变 n) {
+      | 数零 () => 同反(形变 0)
+      | 数继 (j _ih) => 同映(形变, 同传(加换 j 1, 同反(数继 j)))
+    }。
+
+律曰 形代换恒等律|xsubst_id (t : 零层形) : 形代换 形变 t = t
+  证 :=
+    析 t 归 (λ (s : 零层形) => 形代换 形变 s = s) {
+      | 形界 (u) => 同反(形界 u)
+      | 形变 (k) => 同反(形变 k)
+      | 形常 (cid) => 同反(形常 cid)
+      | 形箭 (dom cod ih_d ih_c) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形箭
+          (形代换 形变 dom) dom
+          (形代换 (形抬 形变) cod) cod
+          ih_d
+          (同传(形代换外延律 (形抬 形变) 形变 形抬恒律 cod, ih_c))
+      | 形函 (dom body ih_d ih_b) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形函
+          (形代换 形变 dom) dom
+          (形代换 (形抬 形变) body) body
+          ih_d
+          (同传(形代换外延律 (形抬 形变) 形变 形抬恒律 body, ih_b))
+      | 形应 (fn_t arg_t ih_f ih_a) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形应
+          (形代换 形变 fn_t) fn_t (形代换 形变 arg_t) arg_t ih_f ih_a
+      | 形置 (ty_t val_t body ih_t ih_v ih_b) =>
+        同传(
+          (@ 同双映 1 1 1) 零层形 零层形 零层形 (λ (x : 零层形) (y : 零层形) => 形置 x y (形代换 (形抬 形变) body))
+            (形代换 形变 ty_t) ty_t (形代换 形变 val_t) val_t ih_t ih_v,
+          同映(形置 ty_t val_t, 同传(形代换外延律 (形抬 形变) 形变 形抬恒律 body, ih_b)))
+      | 形固 (ty_t body ih_t ih_b) =>
+        (@ 同双映 1 1 1) 零层形 零层形 零层形 形固
+          (形代换 形变 ty_t) ty_t
+          (形代换 (形抬 形变) body) body
+          ih_t
+          (同传(形代换外延律 (形抬 形变) 形变 形抬恒律 body, ih_b))
+    }。
+
+// 项的静态四位壁格污点（形固强制注入运壁）
+定义 形壁|xwall (cw : 数 → 壁格) (t : 零层形) : 壁格 :=
+  析 t 归 (λ (_ : 零层形) => 壁格) {
+    | 形界 (_u) => 理壁
+    | 形变 (_k) => 理壁
+    | 形常 (cid) => cw cid
+    | 形箭 (_d _c ih_d ih_c) => 壁并 ih_d ih_c
+    | 形函 (_d _b ih_d ih_b) => 壁并 ih_d ih_b
+    | 形应 (_f _a ih_f ih_a) => 壁并 ih_f ih_a
+    | 形置 (_ty _v _b ih_t ih_v ih_b) => 壁并 ih_t (壁并 ih_v ih_b)
+    | 形固 (_ty _b ih_t ih_b) => 壁并 运壁 (壁并 ih_t ih_b)
+  }。
+
+// 移位严格不改变任何项的壁格污点
+律曰 形移保壁律|xshift_preserves_wall
+  (cw : 数 → 壁格) (d : 数) (c : 数) (t : 零层形) :
+  形壁 cw (形移 d c t) = 形壁 cw t
+  证 :=
+    (析 t 归 (λ (s : 零层形) => ∀ (cut : 数), 形壁 cw (形移 d cut s) = 形壁 cw s) {
+      | 形界 (_u) => λ (_cut : 数) => 同反(理壁)
+      | 形变 (k) => λ (cut : 数) =>
+        (析 (数逾然 cut k)
+          归 (λ (b : 然否) =>
+            形壁 cw (析 b 归 (λ (_ : 然否) => 零层形) {
+              | 真然 () => 形变 (数加 k d)
+              | 假然 () => 形变 k
+            }) = 理壁) {
+          | 真然 () => 同反(理壁)
+          | 假然 () => 同反(理壁)
+        })
+      | 形常 (cid) => λ (_cut : 数) => 同反(cw cid)
+      | 形箭 (dom cod ih_d ih_c) => λ (cut : 数) =>
+        (@ 同双映 1 1 1) 壁格 壁格 壁格 壁并
+          (形壁 cw (形移 d cut dom)) (形壁 cw dom)
+          (形壁 cw (形移 d (数继 cut) cod)) (形壁 cw cod)
+          (ih_d cut) (ih_c (数继 cut))
+      | 形函 (dom body ih_d ih_b) => λ (cut : 数) =>
+        (@ 同双映 1 1 1) 壁格 壁格 壁格 壁并
+          (形壁 cw (形移 d cut dom)) (形壁 cw dom)
+          (形壁 cw (形移 d (数继 cut) body)) (形壁 cw body)
+          (ih_d cut) (ih_b (数继 cut))
+      | 形应 (fn_t arg_t ih_f ih_a) => λ (cut : 数) =>
+        (@ 同双映 1 1 1) 壁格 壁格 壁格 壁并
+          (形壁 cw (形移 d cut fn_t)) (形壁 cw fn_t)
+          (形壁 cw (形移 d cut arg_t)) (形壁 cw arg_t)
+          (ih_f cut) (ih_a cut)
+      | 形置 (ty_t val_t body ih_t ih_v ih_b) => λ (cut : 数) =>
+        (@ 同双映 1 1 1) 壁格 壁格 壁格 壁并
+          (形壁 cw (形移 d cut ty_t)) (形壁 cw ty_t)
+          (壁并 (形壁 cw (形移 d cut val_t)) (形壁 cw (形移 d (数继 cut) body)))
+          (壁并 (形壁 cw val_t) (形壁 cw body))
+          (ih_t cut)
+          ((@ 同双映 1 1 1) 壁格 壁格 壁格 壁并
+            (形壁 cw (形移 d cut val_t)) (形壁 cw val_t)
+            (形壁 cw (形移 d (数继 cut) body)) (形壁 cw body)
+            (ih_v cut) (ih_b (数继 cut)))
+      | 形固 (ty_t body ih_t ih_b) => λ (cut : 数) =>
+        同映(壁并 运壁,
+          (@ 同双映 1 1 1) 壁格 壁格 壁格 壁并
+            (形壁 cw (形移 d cut ty_t)) (形壁 cw ty_t)
+            (形壁 cw (形移 d (数继 cut) body)) (形壁 cw body)
+            (ih_t cut) (ih_b (数继 cut)))
+    }) c。
+
+// 代换壁只增不减：对任意代换 rho 与任意项 t，代换绝不擦除 t 的任何已有壁位
+律曰 形代换壁只增不减|xsubst_wall_mono
+  (cw : 数 → 壁格) (rho : 数 → 零层形) (t : 零层形) :
+  壁序 (形壁 cw t) (形壁 cw (形代换 rho t))
+  证 :=
+    (析 t 归 (λ (s : 零层形) => ∀ (env : 数 → 零层形), 壁序 (形壁 cw s) (形壁 cw (形代换 env s))) {
+      | 形界 (_u) => λ (_env : 数 → 零层形) => 壁序自反 理壁
+      | 形变 (k) => λ (env : 数 → 零层形) => 壁序理底 (形壁 cw (env k))
+      | 形常 (cid) => λ (_env : 数 → 零层形) => 壁序自反 (cw cid)
+      | 形箭 (dom cod ih_d ih_c) => λ (env : 数 → 零层形) =>
+        壁并保序 (形壁 cw dom) (形壁 cw (形代换 env dom))
+          (形壁 cw cod) (形壁 cw (形代换 (形抬 env) cod))
+          (ih_d env) (ih_c (形抬 env))
+      | 形函 (dom body ih_d ih_b) => λ (env : 数 → 零层形) =>
+        壁并保序 (形壁 cw dom) (形壁 cw (形代换 env dom))
+          (形壁 cw body) (形壁 cw (形代换 (形抬 env) body))
+          (ih_d env) (ih_b (形抬 env))
+      | 形应 (fn_t arg_t ih_f ih_a) => λ (env : 数 → 零层形) =>
+        壁并保序 (形壁 cw fn_t) (形壁 cw (形代换 env fn_t))
+          (形壁 cw arg_t) (形壁 cw (形代换 env arg_t))
+          (ih_f env) (ih_a env)
+      | 形置 (ty_t val_t body ih_t ih_v ih_b) => λ (env : 数 → 零层形) =>
+        壁并保序 (形壁 cw ty_t) (形壁 cw (形代换 env ty_t))
+          (壁并 (形壁 cw val_t) (形壁 cw body))
+          (壁并 (形壁 cw (形代换 env val_t)) (形壁 cw (形代换 (形抬 env) body)))
+          (ih_t env)
+          (壁并保序 (形壁 cw val_t) (形壁 cw (形代换 env val_t))
+            (形壁 cw body) (形壁 cw (形代换 (形抬 env) body))
+            (ih_v env) (ih_b (形抬 env)))
+      | 形固 (ty_t body ih_t ih_b) => λ (env : 数 → 零层形) =>
+        壁并保序 运壁 运壁
+          (壁并 (形壁 cw ty_t) (形壁 cw body))
+          (壁并 (形壁 cw (形代换 env ty_t)) (形壁 cw (形代换 (形抬 env) body)))
+          (壁序自反 运壁)
+          (壁并保序 (形壁 cw ty_t) (形壁 cw (形代换 env ty_t))
+            (形壁 cw body) (形壁 cw (形代换 (形抬 env) body))
+            (ih_t env) (ih_b (形抬 env)))
+    }) rho。
+
+// 环境抬升保持壁上界
+律曰 形抬壁封顶|xup_wall_bound
+  (cw : 数 → 壁格) (w : 壁格) (rho : 数 → 零层形)
+  (hEnv : ∀ (k : 数), 壁序 (形壁 cw (rho k)) w) (k : 数) :
+  壁序 (形壁 cw (形抬 rho k)) w
+  证 :=
+    析 k 归 (λ (n : 数) => 壁序 (形壁 cw (形抬 rho n)) w) {
+      | 数零 () => 壁序理底 w
+      | 数继 (j _ih) =>
+        (@ 同延 1) 壁格 (λ (x : 壁格) => 壁序 x w) (形壁 cw (rho j)) (形壁 cw (形移 1 0 (rho j)))
+          (同对(形移保壁律 cw 1 0 (rho j))) (hEnv j)
+    }。
+
+// 代换壁上界封闭律：若项与环境均受限于壁 w，则代换结果亦受限于壁 w
+律曰 形代换壁封顶|xsubst_wall_bound
+  (cw : 数 → 壁格) (w : 壁格) (rho : 数 → 零层形) (t : 零层形)
+  (ht : 壁序 (形壁 cw t) w) (hEnv : ∀ (k : 数), 壁序 (形壁 cw (rho k)) w) :
+  壁序 (形壁 cw (形代换 rho t)) w
+  证 :=
+    (析 t 归 (λ (s : 零层形) =>
+      ∀ (env : 数 → 零层形),
+        壁序 (形壁 cw s) w →
+        (∀ (k : 数), 壁序 (形壁 cw (env k)) w) →
+        壁序 (形壁 cw (形代换 env s)) w) {
+      | 形界 (_u) => λ (_env : 数 → 零层形) (_h1 : 壁序 理壁 w) (_h2 : ∀ (k : 数), 壁序 (形壁 cw (_env k)) w) => 壁序理底 w
+      | 形变 (k) => λ (env : 数 → 零层形) (_h1 : 壁序 理壁 w) (h2 : ∀ (i : 数), 壁序 (形壁 cw (env i)) w) => h2 k
+      | 形常 (cid) => λ (_env : 数 → 零层形) (h1 : 壁序 (cw cid) w) (_h2 : ∀ (k : 数), 壁序 (形壁 cw (_env k)) w) => h1
+      | 形箭 (dom cod ih_d ih_c) => λ (env : 数 → 零层形) (h1 : 壁序 (壁并 (形壁 cw dom) (形壁 cw cod)) w) (h2 : ∀ (k : 数), 壁序 (形壁 cw (env k)) w) =>
+        壁并上界 (形壁 cw (形代换 env dom)) (形壁 cw (形代换 (形抬 env) cod)) w
+          (ih_d env (壁序传递 (形壁 cw dom) (壁并 (形壁 cw dom) (形壁 cw cod)) w (壁并单调左 (形壁 cw dom) (形壁 cw cod)) h1) h2)
+          (ih_c (形抬 env) (壁序传递 (形壁 cw cod) (壁并 (形壁 cw dom) (形壁 cw cod)) w (壁并单调右 (形壁 cw dom) (形壁 cw cod)) h1) (形抬壁封顶 cw w env h2))
+      | 形函 (dom body ih_d ih_b) => λ (env : 数 → 零层形) (h1 : 壁序 (壁并 (形壁 cw dom) (形壁 cw body)) w) (h2 : ∀ (k : 数), 壁序 (形壁 cw (env k)) w) =>
+        壁并上界 (形壁 cw (形代换 env dom)) (形壁 cw (形代换 (形抬 env) body)) w
+          (ih_d env (壁序传递 (形壁 cw dom) (壁并 (形壁 cw dom) (形壁 cw body)) w (壁并单调左 (形壁 cw dom) (形壁 cw body)) h1) h2)
+          (ih_b (形抬 env) (壁序传递 (形壁 cw body) (壁并 (形壁 cw dom) (形壁 cw body)) w (壁并单调右 (形壁 cw dom) (形壁 cw body)) h1) (形抬壁封顶 cw w env h2))
+      | 形应 (fn_t arg_t ih_f ih_a) => λ (env : 数 → 零层形) (h1 : 壁序 (壁并 (形壁 cw fn_t) (形壁 cw arg_t)) w) (h2 : ∀ (k : 数), 壁序 (形壁 cw (env k)) w) =>
+        壁并上界 (形壁 cw (形代换 env fn_t)) (形壁 cw (形代换 env arg_t)) w
+          (ih_f env (壁序传递 (形壁 cw fn_t) (壁并 (形壁 cw fn_t) (形壁 cw arg_t)) w (壁并单调左 (形壁 cw fn_t) (形壁 cw arg_t)) h1) h2)
+          (ih_a env (壁序传递 (形壁 cw arg_t) (壁并 (形壁 cw fn_t) (形壁 cw arg_t)) w (壁并单调右 (形壁 cw fn_t) (形壁 cw arg_t)) h1) h2)
+      | 形置 (ty_t val_t body ih_t ih_v ih_b) => λ (env : 数 → 零层形) (h1 : 壁序 (壁并 (形壁 cw ty_t) (壁并 (形壁 cw val_t) (形壁 cw body))) w) (h2 : ∀ (k : 数), 壁序 (形壁 cw (env k)) w) =>
+        置 hVB : 壁序 (壁并 (形壁 cw val_t) (形壁 cw body)) w 为
+          壁序传递 (壁并 (形壁 cw val_t) (形壁 cw body)) (壁并 (形壁 cw ty_t) (壁并 (形壁 cw val_t) (形壁 cw body))) w
+            (壁并单调右 (形壁 cw ty_t) (壁并 (形壁 cw val_t) (形壁 cw body))) h1;
+        壁并上界 (形壁 cw (形代换 env ty_t)) (壁并 (形壁 cw (形代换 env val_t)) (形壁 cw (形代换 (形抬 env) body))) w
+          (ih_t env (壁序传递 (形壁 cw ty_t) (壁并 (形壁 cw ty_t) (壁并 (形壁 cw val_t) (形壁 cw body))) w (壁并单调左 (形壁 cw ty_t) (壁并 (形壁 cw val_t) (形壁 cw body))) h1) h2)
+          (壁并上界 (形壁 cw (形代换 env val_t)) (形壁 cw (形代换 (形抬 env) body)) w
+            (ih_v env (壁序传递 (形壁 cw val_t) (壁并 (形壁 cw val_t) (形壁 cw body)) w (壁并单调左 (形壁 cw val_t) (形壁 cw body)) hVB) h2)
+            (ih_b (形抬 env) (壁序传递 (形壁 cw body) (壁并 (形壁 cw val_t) (形壁 cw body)) w (壁并单调右 (形壁 cw val_t) (形壁 cw body)) hVB) (形抬壁封顶 cw w env h2)))
+      | 形固 (ty_t body ih_t ih_b) => λ (env : 数 → 零层形) (h1 : 壁序 (壁并 运壁 (壁并 (形壁 cw ty_t) (形壁 cw body))) w) (h2 : ∀ (k : 数), 壁序 (形壁 cw (env k)) w) =>
+        置 hTB : 壁序 (壁并 (形壁 cw ty_t) (形壁 cw body)) w 为
+          壁序传递 (壁并 (形壁 cw ty_t) (形壁 cw body)) (壁并 运壁 (壁并 (形壁 cw ty_t) (形壁 cw body))) w
+            (壁并单调右 运壁 (壁并 (形壁 cw ty_t) (形壁 cw body))) h1;
+        壁并上界 运壁 (壁并 (形壁 cw (形代换 env ty_t)) (形壁 cw (形代换 (形抬 env) body))) w
+          (壁序传递 运壁 (壁并 运壁 (壁并 (形壁 cw ty_t) (形壁 cw body))) w (壁并单调左 运壁 (壁并 (形壁 cw ty_t) (形壁 cw body))) h1)
+          (壁并上界 (形壁 cw (形代换 env ty_t)) (形壁 cw (形代换 (形抬 env) body)) w
+            (ih_t env (壁序传递 (形壁 cw ty_t) (壁并 (形壁 cw ty_t) (形壁 cw body)) w (壁并单调左 (形壁 cw ty_t) (形壁 cw body)) hTB) h2)
+            (ih_b (形抬 env) (壁序传递 (形壁 cw body) (壁并 (形壁 cw ty_t) (形壁 cw body)) w (壁并单调右 (形壁 cw ty_t) (形壁 cw body)) hTB) (形抬壁封顶 cw w env h2)))
+    }) rho ht hEnv。
+
+律曰 单代境壁封顶|xbeta_env_wall_bound
+  (cw : 数 → 壁格) (w : 壁格) (arg : 零层形) (hArg : 壁序 (形壁 cw arg) w) (k : 数) :
+  壁序 (形壁 cw (单代境 arg k)) w
+  证 :=
+    析 k 归 (λ (n : 数) => 壁序 (形壁 cw (单代境 arg n)) w) {
+      | 数零 () => hArg
+      | 数继 (_j _ih) => 壁序理底 w
+    }。
+
+// ============================================================================
+// 第五部分：最小单步规约（β + ζ + 同余，禁展 fix）与壁封顶/不展开定理
+// ============================================================================
+
+立型 单步规约|XStep 归 单步规约归|XStep.rec : 零层形 → 零层形 → 理境
+  | 构 规约贝塔|XStep.beta (dom : 零层形) (body : 零层形) (arg : 零层形) :
+      单步规约 (形应 (形函 dom body) arg) (形代换 (单代境 arg) body)
+  | 构 规约泽塔|XStep.zeta (ty_t : 零层形) (val_t : 零层形) (body : 零层形) :
+      单步规约 (形置 ty_t val_t body) (形代换 (单代境 val_t) body)
+  | 构 规约箭域|XStep.piDom (d1 : 零层形) (d2 : 零层形) (cod : 零层形) (h : 单步规约 d1 d2) :
+      单步规约 (形箭 d1 cod) (形箭 d2 cod)
+  | 构 规约箭果|XStep.piCod (dom : 零层形) (c1 : 零层形) (c2 : 零层形) (h : 单步规约 c1 c2) :
+      单步规约 (形箭 dom c1) (形箭 dom c2)
+  | 构 规约函域|XStep.lamDom (d1 : 零层形) (d2 : 零层形) (body : 零层形) (h : 单步规约 d1 d2) :
+      单步规约 (形函 d1 body) (形函 d2 body)
+  | 构 规约函体|XStep.lamBody (dom : 零层形) (b1 : 零层形) (b2 : 零层形) (h : 单步规约 b1 b2) :
+      单步规约 (形函 dom b1) (形函 dom b2)
+  | 构 规约应左|XStep.appFn (f1 : 零层形) (f2 : 零层形) (arg : 零层形) (h : 单步规约 f1 f2) :
+      单步规约 (形应 f1 arg) (形应 f2 arg)
+  | 构 规约应右|XStep.appArg (fn_t : 零层形) (a1 : 零层形) (a2 : 零层形) (h : 单步规约 a1 a2) :
+      单步规约 (形应 fn_t a1) (形应 fn_t a2)
+  | 构 规约置型|XStep.letTy (t1 : 零层形) (t2 : 零层形) (v : 零层形) (b : 零层形) (h : 单步规约 t1 t2) :
+      单步规约 (形置 t1 v b) (形置 t2 v b)
+  | 构 规约置值|XStep.letVal (ty : 零层形) (v1 : 零层形) (v2 : 零层形) (b : 零层形) (h : 单步规约 v1 v2) :
+      单步规约 (形置 ty v1 b) (形置 ty v2 b)
+  | 构 规约置体|XStep.letBody (ty : 零层形) (v : 零层形) (b1 : 零层形) (b2 : 零层形) (h : 单步规约 b1 b2) :
+      单步规约 (形置 ty v b1) (形置 ty v b2)
+  | 构 规约固型|XStep.fixTy (t1 : 零层形) (t2 : 零层形) (b : 零层形) (h : 单步规约 t1 t2) :
+      单步规约 (形固 t1 b) (形固 t2 b)
+  | 构 规约固体|XStep.fixBody (ty : 零层形) (b1 : 零层形) (b2 : 零层形) (h : 单步规约 b1 b2) :
+      单步规约 (形固 ty b1) (形固 ty b2)。
+
+// 规约保壁上界：单步 β/ζ/同余规约绝不突破既定壁格上界 w
+律曰 规约保壁上界|xstep_preserves_wall_bound
+  (cw : 数 → 壁格) (w : 壁格) (t1 : 零层形) (t2 : 零层形)
+  (hStep : 单步规约 t1 t2) (hBound : 壁序 (形壁 cw t1) w) :
+  壁序 (形壁 cw t2) w
+  证 :=
+    (单步规约归
+      (λ (a : 零层形) (b : 零层形) (_ : 单步规约 a b) => 壁序 (形壁 cw a) w → 壁序 (形壁 cw b) w)
+      (λ (dom : 零层形) (body : 零层形) (arg : 零层形) (h : 壁序 (壁并 (壁并 (形壁 cw dom) (形壁 cw body)) (形壁 cw arg)) w) =>
+        置 hLam : 壁序 (壁并 (形壁 cw dom) (形壁 cw body)) w 为
+          壁序传递 (壁并 (形壁 cw dom) (形壁 cw body)) (壁并 (壁并 (形壁 cw dom) (形壁 cw body)) (形壁 cw arg)) w
+            (壁并单调左 (壁并 (形壁 cw dom) (形壁 cw body)) (形壁 cw arg)) h;
+        形代换壁封顶 cw w (单代境 arg) body
+          (壁序传递 (形壁 cw body) (壁并 (形壁 cw dom) (形壁 cw body)) w (壁并单调右 (形壁 cw dom) (形壁 cw body)) hLam)
+          (单代境壁封顶 cw w arg
+            (壁序传递 (形壁 cw arg) (壁并 (壁并 (形壁 cw dom) (形壁 cw body)) (形壁 cw arg)) w
+              (壁并单调右 (壁并 (形壁 cw dom) (形壁 cw body)) (形壁 cw arg)) h)))
+      (λ (ty_t : 零层形) (val_t : 零层形) (body : 零层形) (h : 壁序 (壁并 (形壁 cw ty_t) (壁并 (形壁 cw val_t) (形壁 cw body))) w) =>
+        置 hVB : 壁序 (壁并 (形壁 cw val_t) (形壁 cw body)) w 为
+          壁序传递 (壁并 (形壁 cw val_t) (形壁 cw body)) (壁并 (形壁 cw ty_t) (壁并 (形壁 cw val_t) (形壁 cw body))) w
+            (壁并单调右 (形壁 cw ty_t) (壁并 (形壁 cw val_t) (形壁 cw body))) h;
+        形代换壁封顶 cw w (单代境 val_t) body
+          (壁序传递 (形壁 cw body) (壁并 (形壁 cw val_t) (形壁 cw body)) w (壁并单调右 (形壁 cw val_t) (形壁 cw body)) hVB)
+          (单代境壁封顶 cw w val_t
+            (壁序传递 (形壁 cw val_t) (壁并 (形壁 cw val_t) (形壁 cw body)) w (壁并单调左 (形壁 cw val_t) (形壁 cw body)) hVB)))
+      (λ (d1 : 零层形) (d2 : 零层形) (cod : 零层形) (_h : 单步规约 d1 d2) (ih : 壁序 (形壁 cw d1) w → 壁序 (形壁 cw d2) w)
+         (hb : 壁序 (壁并 (形壁 cw d1) (形壁 cw cod)) w) =>
+        壁并上界 (形壁 cw d2) (形壁 cw cod) w
+          (ih (壁序传递 (形壁 cw d1) (壁并 (形壁 cw d1) (形壁 cw cod)) w (壁并单调左 (形壁 cw d1) (形壁 cw cod)) hb))
+          (壁序传递 (形壁 cw cod) (壁并 (形壁 cw d1) (形壁 cw cod)) w (壁并单调右 (形壁 cw d1) (形壁 cw cod)) hb))
+      (λ (dom : 零层形) (c1 : 零层形) (c2 : 零层形) (_h : 单步规约 c1 c2) (ih : 壁序 (形壁 cw c1) w → 壁序 (形壁 cw c2) w)
+         (hb : 壁序 (壁并 (形壁 cw dom) (形壁 cw c1)) w) =>
+        壁并上界 (形壁 cw dom) (形壁 cw c2) w
+          (壁序传递 (形壁 cw dom) (壁并 (形壁 cw dom) (形壁 cw c1)) w (壁并单调左 (形壁 cw dom) (形壁 cw c1)) hb)
+          (ih (壁序传递 (形壁 cw c1) (壁并 (形壁 cw dom) (形壁 cw c1)) w (壁并单调右 (形壁 cw dom) (形壁 cw c1)) hb)))
+      (λ (d1 : 零层形) (d2 : 零层形) (body : 零层形) (_h : 单步规约 d1 d2) (ih : 壁序 (形壁 cw d1) w → 壁序 (形壁 cw d2) w)
+         (hb : 壁序 (壁并 (形壁 cw d1) (形壁 cw body)) w) =>
+        壁并上界 (形壁 cw d2) (形壁 cw body) w
+          (ih (壁序传递 (形壁 cw d1) (壁并 (形壁 cw d1) (形壁 cw body)) w (壁并单调左 (形壁 cw d1) (形壁 cw body)) hb))
+          (壁序传递 (形壁 cw body) (壁并 (形壁 cw d1) (形壁 cw body)) w (壁并单调右 (形壁 cw d1) (形壁 cw body)) hb))
+      (λ (dom : 零层形) (b1 : 零层形) (b2 : 零层形) (_h : 单步规约 b1 b2) (ih : 壁序 (形壁 cw b1) w → 壁序 (形壁 cw b2) w)
+         (hb : 壁序 (壁并 (形壁 cw dom) (形壁 cw b1)) w) =>
+        壁并上界 (形壁 cw dom) (形壁 cw b2) w
+          (壁序传递 (形壁 cw dom) (壁并 (形壁 cw dom) (形壁 cw b1)) w (壁并单调左 (形壁 cw dom) (形壁 cw b1)) hb)
+          (ih (壁序传递 (形壁 cw b1) (壁并 (形壁 cw dom) (形壁 cw b1)) w (壁并单调右 (形壁 cw dom) (形壁 cw b1)) hb)))
+      (λ (f1 : 零层形) (f2 : 零层形) (arg : 零层形) (_h : 单步规约 f1 f2) (ih : 壁序 (形壁 cw f1) w → 壁序 (形壁 cw f2) w)
+         (hb : 壁序 (壁并 (形壁 cw f1) (形壁 cw arg)) w) =>
+        壁并上界 (形壁 cw f2) (形壁 cw arg) w
+          (ih (壁序传递 (形壁 cw f1) (壁并 (形壁 cw f1) (形壁 cw arg)) w (壁并单调左 (形壁 cw f1) (形壁 cw arg)) hb))
+          (壁序传递 (形壁 cw arg) (壁并 (形壁 cw f1) (形壁 cw arg)) w (壁并单调右 (形壁 cw f1) (形壁 cw arg)) hb))
+      (λ (fn_t : 零层形) (a1 : 零层形) (a2 : 零层形) (_h : 单步规约 a1 a2) (ih : 壁序 (形壁 cw a1) w → 壁序 (形壁 cw a2) w)
+         (hb : 壁序 (壁并 (形壁 cw fn_t) (形壁 cw a1)) w) =>
+        壁并上界 (形壁 cw fn_t) (形壁 cw a2) w
+          (壁序传递 (形壁 cw fn_t) (壁并 (形壁 cw fn_t) (形壁 cw a1)) w (壁并单调左 (形壁 cw fn_t) (形壁 cw a1)) hb)
+          (ih (壁序传递 (形壁 cw a1) (壁并 (形壁 cw fn_t) (形壁 cw a1)) w (壁并单调右 (形壁 cw fn_t) (形壁 cw a1)) hb)))
+      (λ (ty1 : 零层形) (ty2 : 零层形) (v : 零层形) (b : 零层形) (_h : 单步规约 ty1 ty2) (ih : 壁序 (形壁 cw ty1) w → 壁序 (形壁 cw ty2) w)
+         (hb : 壁序 (壁并 (形壁 cw ty1) (壁并 (形壁 cw v) (形壁 cw b))) w) =>
+        壁并上界 (形壁 cw ty2) (壁并 (形壁 cw v) (形壁 cw b)) w
+          (ih (壁序传递 (形壁 cw ty1) (壁并 (形壁 cw ty1) (壁并 (形壁 cw v) (形壁 cw b))) w (壁并单调左 (形壁 cw ty1) (壁并 (形壁 cw v) (形壁 cw b))) hb))
+          (壁序传递 (壁并 (形壁 cw v) (形壁 cw b)) (壁并 (形壁 cw ty1) (壁并 (形壁 cw v) (形壁 cw b))) w (壁并单调右 (形壁 cw ty1) (壁并 (形壁 cw v) (形壁 cw b))) hb))
+      (λ (ty : 零层形) (v1 : 零层形) (v2 : 零层形) (b : 零层形) (_h : 单步规约 v1 v2) (ih : 壁序 (形壁 cw v1) w → 壁序 (形壁 cw v2) w)
+         (hb : 壁序 (壁并 (形壁 cw ty) (壁并 (形壁 cw v1) (形壁 cw b))) w) =>
+        置 hVB : 壁序 (壁并 (形壁 cw v1) (形壁 cw b)) w 为
+          壁序传递 (壁并 (形壁 cw v1) (形壁 cw b)) (壁并 (形壁 cw ty) (壁并 (形壁 cw v1) (形壁 cw b))) w
+            (壁并单调右 (形壁 cw ty) (壁并 (形壁 cw v1) (形壁 cw b))) hb;
+        壁并上界 (形壁 cw ty) (壁并 (形壁 cw v2) (形壁 cw b)) w
+          (壁序传递 (形壁 cw ty) (壁并 (形壁 cw ty) (壁并 (形壁 cw v1) (形壁 cw b))) w (壁并单调左 (形壁 cw ty) (壁并 (形壁 cw v1) (形壁 cw b))) hb)
+          (壁并上界 (形壁 cw v2) (形壁 cw b) w
+            (ih (壁序传递 (形壁 cw v1) (壁并 (形壁 cw v1) (形壁 cw b)) w (壁并单调左 (形壁 cw v1) (形壁 cw b)) hVB))
+            (壁序传递 (形壁 cw b) (壁并 (形壁 cw v1) (形壁 cw b)) w (壁并单调右 (形壁 cw v1) (形壁 cw b)) hVB)))
+      (λ (ty : 零层形) (v : 零层形) (b1 : 零层形) (b2 : 零层形) (_h : 单步规约 b1 b2) (ih : 壁序 (形壁 cw b1) w → 壁序 (形壁 cw b2) w)
+         (hb : 壁序 (壁并 (形壁 cw ty) (壁并 (形壁 cw v) (形壁 cw b1))) w) =>
+        置 hVB : 壁序 (壁并 (形壁 cw v) (形壁 cw b1)) w 为
+          壁序传递 (壁并 (形壁 cw v) (形壁 cw b1)) (壁并 (形壁 cw ty) (壁并 (形壁 cw v) (形壁 cw b1))) w
+            (壁并单调右 (形壁 cw ty) (壁并 (形壁 cw v) (形壁 cw b1))) hb;
+        壁并上界 (形壁 cw ty) (壁并 (形壁 cw v) (形壁 cw b2)) w
+          (壁序传递 (形壁 cw ty) (壁并 (形壁 cw ty) (壁并 (形壁 cw v) (形壁 cw b1))) w (壁并单调左 (形壁 cw ty) (壁并 (形壁 cw v) (形壁 cw b1))) hb)
+          (壁并上界 (形壁 cw v) (形壁 cw b2) w
+            (壁序传递 (形壁 cw v) (壁并 (形壁 cw v) (形壁 cw b1)) w (壁并单调左 (形壁 cw v) (形壁 cw b1)) hVB)
+            (ih (壁序传递 (形壁 cw b1) (壁并 (形壁 cw v) (形壁 cw b1)) w (壁并单调右 (形壁 cw v) (形壁 cw b1)) hVB))))
+      (λ (ty1 : 零层形) (ty2 : 零层形) (b : 零层形) (_h : 单步规约 ty1 ty2) (ih : 壁序 (形壁 cw ty1) w → 壁序 (形壁 cw ty2) w)
+         (hb : 壁序 (壁并 运壁 (壁并 (形壁 cw ty1) (形壁 cw b))) w) =>
+        置 hTB : 壁序 (壁并 (形壁 cw ty1) (形壁 cw b)) w 为
+          壁序传递 (壁并 (形壁 cw ty1) (形壁 cw b)) (壁并 运壁 (壁并 (形壁 cw ty1) (形壁 cw b))) w
+            (壁并单调右 运壁 (壁并 (形壁 cw ty1) (形壁 cw b))) hb;
+        壁并上界 运壁 (壁并 (形壁 cw ty2) (形壁 cw b)) w
+          (壁序传递 运壁 (壁并 运壁 (壁并 (形壁 cw ty1) (形壁 cw b))) w (壁并单调左 运壁 (壁并 (形壁 cw ty1) (形壁 cw b))) hb)
+          (壁并上界 (形壁 cw ty2) (形壁 cw b) w
+            (ih (壁序传递 (形壁 cw ty1) (壁并 (形壁 cw ty1) (形壁 cw b)) w (壁并单调左 (形壁 cw ty1) (形壁 cw b)) hTB))
+            (壁序传递 (形壁 cw b) (壁并 (形壁 cw ty1) (形壁 cw b)) w (壁并单调右 (形壁 cw ty1) (形壁 cw b)) hTB)))
+      (λ (ty : 零层形) (b1 : 零层形) (b2 : 零层形) (_h : 单步规约 b1 b2) (ih : 壁序 (形壁 cw b1) w → 壁序 (形壁 cw b2) w)
+         (hb : 壁序 (壁并 运壁 (壁并 (形壁 cw ty) (形壁 cw b1))) w) =>
+        置 hTB : 壁序 (壁并 (形壁 cw ty) (形壁 cw b1)) w 为
+          壁序传递 (壁并 (形壁 cw ty) (形壁 cw b1)) (壁并 运壁 (壁并 (形壁 cw ty) (形壁 cw b1))) w
+            (壁并单调右 运壁 (壁并 (形壁 cw ty) (形壁 cw b1))) hb;
+        壁并上界 运壁 (壁并 (形壁 cw ty) (形壁 cw b2)) w
+          (壁序传递 运壁 (壁并 运壁 (壁并 (形壁 cw ty) (形壁 cw b1))) w (壁并单调左 运壁 (壁并 (形壁 cw ty) (形壁 cw b1))) hb)
+          (壁并上界 (形壁 cw ty) (形壁 cw b2) w
+            (壁序传递 (形壁 cw ty) (壁并 (形壁 cw ty) (形壁 cw b1)) w (壁并单调左 (形壁 cw ty) (形壁 cw b1)) hTB)
+            (ih (壁序传递 (形壁 cw b1) (壁并 (形壁 cw ty) (形壁 cw b1)) w (壁并单调右 (形壁 cw ty) (形壁 cw b1)) hTB))))
+      t1 t2 hStep) hBound。
+
+// 推论：纯理项经任意单步规约仍为纯理项
+律曰 规约保纯理|xstep_preserves_pure_li
+  (cw : 数 → 壁格) (t1 : 零层形) (t2 : 零层形)
+  (hStep : 单步规约 t1 t2) (hPure : 形壁 cw t1 = 理壁) :
+  形壁 cw t2 = 理壁
+  证 :=
+    合左 (形壁 cw t2 = 理壁) (理壁 = 理壁)
+      (理壁不可伪造 (形壁 cw t2) 理壁
+        (规约保壁上界 cw 理壁 t1 t2 hStep
+          (同传(同映(λ (x : 壁格) => 壁并 x 理壁, hPure), 同反(理壁)))))。
+
+// 固壳不展开：形固外层永不因规约消去（严格匹配 daoli-wen-li 不展开 Fix 之纪律）
+定义 具固壳|is_fix_shell (t : 零层形) : 理境 :=
+  析 t 归 (λ (_ : 零层形) => 理境) {
+    | 形界 (_u) => 空
+    | 形变 (_k) => 空
+    | 形常 (_cid) => 空
+    | 形箭 (_d _c _ih1 _ih2) => 空
+    | 形函 (_d _b _ih1 _ih2) => 空
+    | 形应 (_f _a _ih1 _ih2) => 空
+    | 形置 (_ty _v _b _ih1 _ih2 _ih3) => 空
+    | 形固 (_ty _b _ih1 _ih2) => 真
+  }。
+
+律曰 固壳不展开|fix_head_never_unfolds
+  (ty : 零层形) (body : 零层形) (t2 : 零层形) (hStep : 单步规约 (形固 ty body) t2) :
+  (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => t2 = 形固 ty2 body2))
+  证 :=
+    (单步规约归
+      (λ (a : 零层形) (b : 零层形) (_ : 单步规约 a b) =>
+        具固壳 a → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => b = 形固 ty2 body2)))
+      (λ (_d : 零层形) (_b : 零层形) (_a : 零层形) (hf : 空) => 空消命 ((@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形代换 (单代境 _a) _b = 形固 ty2 body2))) hf)
+      (λ (_t : 零层形) (_v : 零层形) (_b : 零层形) (hf : 空) => 空消命 ((@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形代换 (单代境 _v) _b = 形固 ty2 body2))) hf)
+      (λ (d1 : 零层形) (d2 : 零层形) (c : 零层形) (_h : 单步规约 d1 d2) (_ih : 具固壳 d1 → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => d2 = 形固 ty2 body2))) (hf : 空) =>
+        空消命 ((@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形箭 d2 c = 形固 ty2 body2))) hf)
+      (λ (d : 零层形) (c1 : 零层形) (c2 : 零层形) (_h : 单步规约 c1 c2) (_ih : 具固壳 c1 → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => c2 = 形固 ty2 body2))) (hf : 空) =>
+        空消命 ((@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形箭 d c2 = 形固 ty2 body2))) hf)
+      (λ (d1 : 零层形) (d2 : 零层形) (b : 零层形) (_h : 单步规约 d1 d2) (_ih : 具固壳 d1 → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => d2 = 形固 ty2 body2))) (hf : 空) =>
+        空消命 ((@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形函 d2 b = 形固 ty2 body2))) hf)
+      (λ (d : 零层形) (b1 : 零层形) (b2 : 零层形) (_h : 单步规约 b1 b2) (_ih : 具固壳 b1 → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => b2 = 形固 ty2 body2))) (hf : 空) =>
+        空消命 ((@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形函 d b2 = 形固 ty2 body2))) hf)
+      (λ (f1 : 零层形) (f2 : 零层形) (a : 零层形) (_h : 单步规约 f1 f2) (_ih : 具固壳 f1 → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => f2 = 形固 ty2 body2))) (hf : 空) =>
+        空消命 ((@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形应 f2 a = 形固 ty2 body2))) hf)
+      (λ (f : 零层形) (a1 : 零层形) (a2 : 零层形) (_h : 单步规约 a1 a2) (_ih : 具固壳 a1 → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => a2 = 形固 ty2 body2))) (hf : 空) =>
+        空消命 ((@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形应 f a2 = 形固 ty2 body2))) hf)
+      (λ (t1 : 零层形) (t20 : 零层形) (v : 零层形) (b : 零层形) (_h : 单步规约 t1 t20) (_ih : 具固壳 t1 → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => t20 = 形固 ty2 body2))) (hf : 空) =>
+        空消命 ((@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形置 t20 v b = 形固 ty2 body2))) hf)
+      (λ (ty0 : 零层形) (v1 : 零层形) (v2 : 零层形) (b : 零层形) (_h : 单步规约 v1 v2) (_ih : 具固壳 v1 → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => v2 = 形固 ty2 body2))) (hf : 空) =>
+        空消命 ((@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形置 ty0 v2 b = 形固 ty2 body2))) hf)
+      (λ (ty0 : 零层形) (v : 零层形) (b1 : 零层形) (b2 : 零层形) (_h : 单步规约 b1 b2) (_ih : 具固壳 b1 → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => b2 = 形固 ty2 body2))) (hf : 空) =>
+        空消命 ((@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形置 ty0 v b2 = 形固 ty2 body2))) hf)
+      (λ (t1 : 零层形) (t20 : 零层形) (b : 零层形) (_h : 单步规约 t1 t20) (_ih : 具固壳 t1 → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => t20 = 形固 ty2 body2))) (_ht : 真) =>
+        (@ 有立 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形固 t20 b = 形固 ty2 body2)) t20
+          ((@ 有立 1) 零层形 (λ (body2 : 零层形) => 形固 t20 b = 形固 t20 body2) b (同反(形固 t20 b))))
+      (λ (ty0 : 零层形) (b1 : 零层形) (b2 : 零层形) (_h : 单步规约 b1 b2) (_ih : 具固壳 b1 → (@ 有 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => b2 = 形固 ty2 body2))) (_ht : 真) =>
+        (@ 有立 1) 零层形 (λ (ty2 : 零层形) => (@ 有 1) 零层形 (λ (body2 : 零层形) => 形固 ty0 b2 = 形固 ty2 body2)) ty0
+          ((@ 有立 1) 零层形 (λ (body2 : 零层形) => 形固 ty0 b2 = 形固 ty0 body2) b2 (同反(形固 ty0 b2))))
+      (形固 ty body) t2 hStep) 真立。
+
+// 具体 β 与 ζ 规约正向见证
+律曰 贝塔规约见证|beta_step_witness :
+  单步规约 (形应 (形函 (形界 0) (形变 0)) (形界 0)) (形界 0)
+  证 := 规约贝塔 (形界 0) (形变 0) (形界 0)。
+
+律曰 泽塔规约见证|zeta_step_witness :
+  单步规约 (形置 (形界 1) (形界 0) (形变 0)) (形界 0)
+  证 := 规约泽塔 (形界 1) (形界 0) (形变 0)。
+
+// ============================================================================
+// 第六部分：最小良型判定规则（含壁预算门控与纯理禁固/禁闻反证）
+// ============================================================================
+
+定义 阶大核|lx_max_aux (a : 数) : 数 → 数 :=
+  析 a 归 (λ (_ : 数) => 数 → 数) {
+    | 数零 () => λ (b : 数) => b
+    | 数继 (k ih) => λ (b : 数) =>
+      析 b 归 (λ (_ : 数) => 数) {
+        | 数零 () => 数继 k
+        | 数继 (j _ih2) => 数继 (ih j)
+      }
+  }。
+
+定义 阶限|lx_imax (a : 数) (b : 数) : 数 :=
+  析 b 归 (λ (_ : 数) => 数) {
+    | 数零 () => 0
+    | 数继 (j _ih) => 阶大核 a (数继 j)
+  }。
+
+立型 型境|TyCtx 归 型境归|TyCtx.rec : Type 0
+  | 构 空境|TyCtx.nil : 型境
+  | 构 扩境|TyCtx.cons (ty : 零层形) (rest : 型境) : 型境。
+
+立型 查境|CtxLookup 归 查境归|CtxLookup.rec : 型境 → 数 → 零层形 → 理境
+  | 构 查境首|CtxLookup.here (ty : 零层形) (rest : 型境) :
+      查境 (扩境 ty rest) 0 (形移 1 0 ty)
+  | 构 查境继|CtxLookup.there (hd : 零层形) (rest : 型境) (k : 数) (ty : 零层形)
+      (h : 查境 rest k ty) :
+      查境 (扩境 hd rest) (数继 k) (形移 1 0 ty)。
+
+// 最小带壁预算良型判定（const 须满足 cw cid ≤ w；fix 须满足 运壁 ≤ w）
+立型 良型|XHasType 归 良型归|XHasType.rec (cw : 数 → 壁格) (ct : 数 → 零层形) (w : 壁格) :
+  型境 → 零层形 → 零层形 → 理境
+  | 构 良界|XHasType.sort (g : 型境) (u : 数) :
+      良型 cw ct w g (形界 u) (形界 (数继 u))
+  | 构 良变|XHasType.var (g : 型境) (k : 数) (ty : 零层形) (h : 查境 g k ty) :
+      良型 cw ct w g (形变 k) ty
+  | 构 良常|XHasType.const (g : 型境) (cid : 数) (hw : 壁序 (cw cid) w) :
+      良型 cw ct w g (形常 cid) (ct cid)
+  | 构 良箭|XHasType.pi (g : 型境) (dom : 零层形) (cod : 零层形) (u1 : 数) (u2 : 数)
+      (hd : 良型 cw ct w g dom (形界 u1))
+      (hc : 良型 cw ct w (扩境 dom g) cod (形界 u2)) :
+      良型 cw ct w g (形箭 dom cod) (形界 (阶限 u1 u2))
+  | 构 良函|XHasType.lam (g : 型境) (dom : 零层形) (body : 零层形) (cod : 零层形) (u : 数)
+      (hd : 良型 cw ct w g dom (形界 u))
+      (hb : 良型 cw ct w (扩境 dom g) body cod) :
+      良型 cw ct w g (形函 dom body) (形箭 dom cod)
+  | 构 良应|XHasType.app (g : 型境) (fn_t : 零层形) (arg_t : 零层形) (dom : 零层形) (cod : 零层形)
+      (hf : 良型 cw ct w g fn_t (形箭 dom cod))
+      (ha : 良型 cw ct w g arg_t dom) :
+      良型 cw ct w g (形应 fn_t arg_t) (形代换 (单代境 arg_t) cod)
+  | 构 良置|XHasType.letBind (g : 型境) (ty_t : 零层形) (val_t : 零层形) (body : 零层形) (ret_t : 零层形) (u : 数)
+      (ht : 良型 cw ct w g ty_t (形界 u))
+      (hv : 良型 cw ct w g val_t ty_t)
+      (hb : 良型 cw ct w (扩境 ty_t g) body ret_t) :
+      良型 cw ct w g (形置 ty_t val_t body) (形代换 (单代境 val_t) ret_t)
+  | 构 良固|XHasType.fix (g : 型境) (ty_t : 零层形) (body : 零层形) (u : 数)
+      (hYun : 壁序 运壁 w)
+      (ht : 良型 cw ct w g ty_t (形界 u))
+      (hb : 良型 cw ct w (扩境 ty_t g) body (形移 1 0 ty_t)) :
+      良型 cw ct w g (形固 ty_t body) ty_t。
+
+// 良型壁预算单调性：放宽壁格预算 w1 ≤ w2 保持一切已证良型判断
+律曰 良型壁单调|xhastype_wall_mono
+  (cw : 数 → 壁格) (ct : 数 → 零层形) (w1 : 壁格) (w2 : 壁格)
+  (g : 型境) (t : 零层形) (ty : 零层形)
+  (hTy : 良型 cw ct w1 g t ty) (hLe : 壁序 w1 w2) :
+  良型 cw ct w2 g t ty
+  证 :=
+    良型归 cw ct w1
+      (λ (gg : 型境) (tt : 零层形) (tyy : 零层形) (_ : 良型 cw ct w1 gg tt tyy) => 良型 cw ct w2 gg tt tyy)
+      (λ (gg : 型境) (u : 数) => 良界 cw ct w2 gg u)
+      (λ (gg : 型境) (k : 数) (tyy : 零层形) (hl : 查境 gg k tyy) => 良变 cw ct w2 gg k tyy hl)
+      (λ (gg : 型境) (cid : 数) (hw : 壁序 (cw cid) w1) => 良常 cw ct w2 gg cid (壁序传递 (cw cid) w1 w2 hw hLe))
+      (λ (gg : 型境) (dom : 零层形) (cod : 零层形) (u1 : 数) (u2 : 数)
+         (_hd : 良型 cw ct w1 gg dom (形界 u1)) (_hc : 良型 cw ct w1 (扩境 dom gg) cod (形界 u2))
+         (ihd : 良型 cw ct w2 gg dom (形界 u1)) (ihc : 良型 cw ct w2 (扩境 dom gg) cod (形界 u2)) =>
+        良箭 cw ct w2 gg dom cod u1 u2 ihd ihc)
+      (λ (gg : 型境) (dom : 零层形) (body : 零层形) (cod : 零层形) (u : 数)
+         (_hd : 良型 cw ct w1 gg dom (形界 u)) (_hb : 良型 cw ct w1 (扩境 dom gg) body cod)
+         (ihd : 良型 cw ct w2 gg dom (形界 u)) (ihb : 良型 cw ct w2 (扩境 dom gg) body cod) =>
+        良函 cw ct w2 gg dom body cod u ihd ihb)
+      (λ (gg : 型境) (fn_t : 零层形) (arg_t : 零层形) (dom : 零层形) (cod : 零层形)
+         (_hf : 良型 cw ct w1 gg fn_t (形箭 dom cod)) (_ha : 良型 cw ct w1 gg arg_t dom)
+         (ihf : 良型 cw ct w2 gg fn_t (形箭 dom cod)) (iha : 良型 cw ct w2 gg arg_t dom) =>
+        良应 cw ct w2 gg fn_t arg_t dom cod ihf iha)
+      (λ (gg : 型境) (ty_t : 零层形) (val_t : 零层形) (body : 零层形) (ret_t : 零层形) (u : 数)
+         (_ht : 良型 cw ct w1 gg ty_t (形界 u)) (_hv : 良型 cw ct w1 gg val_t ty_t) (_hb : 良型 cw ct w1 (扩境 ty_t gg) body ret_t)
+         (iht : 良型 cw ct w2 gg ty_t (形界 u)) (ihv : 良型 cw ct w2 gg val_t ty_t) (ihb : 良型 cw ct w2 (扩境 ty_t gg) body ret_t) =>
+        良置 cw ct w2 gg ty_t val_t body ret_t u iht ihv ihb)
+      (λ (gg : 型境) (ty_t : 零层形) (body : 零层形) (u : 数)
+         (hYun : 壁序 运壁 w1) (_ht : 良型 cw ct w1 gg ty_t (形界 u)) (_hb : 良型 cw ct w1 (扩境 ty_t gg) body (形移 1 0 ty_t))
+         (iht : 良型 cw ct w2 gg ty_t (形界 u)) (ihb : 良型 cw ct w2 (扩境 ty_t gg) body (形移 1 0 ty_t)) =>
+        良固 cw ct w2 gg ty_t body u (壁序传递 运壁 w1 w2 hYun hLe) iht ihb)
+      g t ty hTy。
+
+// 良型壁健全律：任意在壁 w 下良型的项，其静态四位壁污点必不越界 w
+律曰 良型壁健全|xhastype_wall_sound
+  (cw : 数 → 壁格) (ct : 数 → 零层形) (w : 壁格)
+  (g : 型境) (t : 零层形) (ty : 零层形) (hTy : 良型 cw ct w g t ty) :
+  壁序 (形壁 cw t) w
+  证 :=
+    良型归 cw ct w
+      (λ (_gg : 型境) (tt : 零层形) (_tyy : 零层形) (_ : 良型 cw ct w _gg tt _tyy) => 壁序 (形壁 cw tt) w)
+      (λ (_gg : 型境) (_u : 数) => 壁序理底 w)
+      (λ (_gg : 型境) (_k : 数) (_tyy : 零层形) (_hl : 查境 _gg _k _tyy) => 壁序理底 w)
+      (λ (_gg : 型境) (_cid : 数) (hw : 壁序 (cw _cid) w) => hw)
+      (λ (_gg : 型境) (dom : 零层形) (cod : 零层形) (_u1 : 数) (_u2 : 数)
+         (_hd : 良型 cw ct w _gg dom (形界 _u1)) (_hc : 良型 cw ct w (扩境 dom _gg) cod (形界 _u2))
+         (ihd : 壁序 (形壁 cw dom) w) (ihc : 壁序 (形壁 cw cod) w) =>
+        壁并上界 (形壁 cw dom) (形壁 cw cod) w ihd ihc)
+      (λ (_gg : 型境) (dom : 零层形) (body : 零层形) (_cod : 零层形) (_u : 数)
+         (_hd : 良型 cw ct w _gg dom (形界 _u)) (_hb : 良型 cw ct w (扩境 dom _gg) body _cod)
+         (ihd : 壁序 (形壁 cw dom) w) (ihb : 壁序 (形壁 cw body) w) =>
+        壁并上界 (形壁 cw dom) (形壁 cw body) w ihd ihb)
+      (λ (_gg : 型境) (fn_t : 零层形) (arg_t : 零层形) (_dom : 零层形) (_cod : 零层形)
+         (_hf : 良型 cw ct w _gg fn_t (形箭 _dom _cod)) (_ha : 良型 cw ct w _gg arg_t _dom)
+         (ihf : 壁序 (形壁 cw fn_t) w) (iha : 壁序 (形壁 cw arg_t) w) =>
+        壁并上界 (形壁 cw fn_t) (形壁 cw arg_t) w ihf iha)
+      (λ (_gg : 型境) (ty_t : 零层形) (val_t : 零层形) (body : 零层形) (_ret : 零层形) (_u : 数)
+         (_ht : 良型 cw ct w _gg ty_t (形界 _u)) (_hv : 良型 cw ct w _gg val_t ty_t) (_hb : 良型 cw ct w (扩境 ty_t _gg) body _ret)
+         (iht : 壁序 (形壁 cw ty_t) w) (ihv : 壁序 (形壁 cw val_t) w) (ihb : 壁序 (形壁 cw body) w) =>
+        壁并上界 (形壁 cw ty_t) (壁并 (形壁 cw val_t) (形壁 cw body)) w
+          iht (壁并上界 (形壁 cw val_t) (形壁 cw body) w ihv ihb))
+      (λ (_gg : 型境) (ty_t : 零层形) (body : 零层形) (_u : 数)
+         (hYun : 壁序 运壁 w) (_ht : 良型 cw ct w _gg ty_t (形界 _u)) (_hb : 良型 cw ct w (扩境 ty_t _gg) body (形移 1 0 ty_t))
+         (iht : 壁序 (形壁 cw ty_t) w) (ihb : 壁序 (形壁 cw body) w) =>
+        壁并上界 运壁 (壁并 (形壁 cw ty_t) (形壁 cw body)) w
+          hYun (壁并上界 (形壁 cw ty_t) (形壁 cw body) w iht ihb))
+      g t ty hTy。
+
+// 反例门控 1：纯「理」壁下绝不放行任何一般递归 `形固`（fix）
+律曰 纯理拒固|fix_refused_in_pure_li
+  (cw : 数 → 壁格) (ct : 数 → 零层形) (g : 型境) (ty_t : 零层形) (body : 零层形) (ret_t : 零层形) :
+  ¬ (良型 cw ct 理壁 g (形固 ty_t body) ret_t)
+  证 :=
+    λ (h : 良型 cw ct 理壁 g (形固 ty_t body) ret_t) =>
+      运非理
+        (壁序传递 运壁 (壁并 运壁 (壁并 (形壁 cw ty_t) (形壁 cw body))) 理壁
+          (壁并单调左 运壁 (壁并 (形壁 cw ty_t) (形壁 cw body)))
+          (良型壁健全 cw ct 理壁 g (形固 ty_t body) ret_t h))。
+
+// 反例门控 2：纯「理」壁下绝不放行「闻」壁（立据/传闻）常项
+律曰 纯理拒闻常|wen_const_refused_in_pure_li
+  (cw : 数 → 壁格) (ct : 数 → 零层形) (g : 型境) (cid : 数) (ret_t : 零层形)
+  (hWen : cw cid = 闻壁) :
+  ¬ (良型 cw ct 理壁 g (形常 cid) ret_t)
+  证 :=
+    λ (h : 良型 cw ct 理壁 g (形常 cid) ret_t) =>
+      闻非理
+        ((@ 同延 1) 壁格 (λ (x : 壁格) => 壁序 x 理壁) (cw cid) 闻壁 hWen
+          (良型壁健全 cw ct 理壁 g (形常 cid) ret_t h))。
+
+// 正向见证：纯「理」壁下的空环境恒等函数 λ (x : Sort 0) => x : Sort 0 → Sort 0
+律曰 纯理恒等函良型|id_lam_well_typed (cw : 数 → 壁格) (ct : 数 → 零层形) :
+  良型 cw ct 理壁 空境 (形函 (形界 0) (形变 0)) (形箭 (形界 0) (形界 0))
+  证 :=
+    良函 cw ct 理壁 空境 (形界 0) (形变 0) (形界 0) 1
+      (良界 cw ct 理壁 空境 0)
+      (良变 cw ct 理壁 (扩境 (形界 0) 空境) 0 (形界 0)
+        (查境首 (形界 0) 空境))。
