@@ -307,6 +307,17 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 | `dropOcapNoPullCapturesAnchor` | `ocapNoPullProcess`（改为允许 `relaxedPushAddEdgeStep`） | `NoEscape`、`GuardPush`、`VocabStep`、`NonRetroactiveCone` | `.anchor` 被卷入 `WriteClosure`，一切 `AirGapCut` 破灭，合法 `policyPut` 可改写为 `1` |
 | `dropOcapDeputyCapturesAnchor` | `externalAddEdge` 上的 `¬ policyTainted src`（混乱代理） | `NoEscape`、`GuardPush`、`VocabStep`、`NonRetroactiveCone` | `.anchor` 被捕获，随后合法 `copyEdge .ai .anchor` 改写为 `1` |
 
+### 相遇闭包、多方沉淀与尺度相对性
+
+在无预设目标函数的多系统相遇与开放组合中，[`EncounterSediment`](../formal/Dao/Core/Structure/EncounterSediment.lean) 沿 `Continuation.Same`、`Fixpoint.BestSound`、`OneOperator.CanKeep` 与 `Boundaries.ParamIndep` 划出四层精确能力界与不可能性墙：
+
+1. **端口守恒与行为结合律坍缩：** 固定端口双向耦合不细化全端口同余（`portCouplingPreservesAllCongruence`）。在从初始种子 `G₀` 累积生成的分段相遇闭包 `StageSame n` 上，只要相遇运算模 `StageSame 0` 满足行为结合律，一切高阶阶段皆坍缩回第 0 阶（[`behavioralAssocCollapsesStages`](../formal/Dao/Core/Structure/EncounterSediment.lean)；字面结合律 `assocCollapsesStages` 为 2 行推论，3 态见证 `nonLiteralBehavioralAssocCollapseWitness` 证明字面结合律过强）；反之，单种子非结合 3 行运算 `towerMeet` 生成无穷严格细化塔（`nonAssocInfiniteTowerWitness`），同时也构成算术组合垃圾发生器。
+2. **多方因子重置的容错持久界与铁墙 I：** 以多方乘积上的规范坐标重置 `wipeK` 与单态同步恢复定义 `FactorSediment := BestSound (seqRel (wipeK k blank) (pairRel recover)) (factorGuard ...)`。凡相异坐标可被长度 `≤ k` 列表覆盖者一轮归零（`hammingSupportLowerBound`），清除瞬态、孤立死时钟、非耦合锁存器与 `≤ k` 回音室；3 态鞍点 `saddleRefutesTransitivity` 表明它本质是吸引盆分离 apartness 而非等价商，在子集 `K` 上余传递时其否定才成等价关系（`cotransitiveMakesQuotient`，可判定下充要 `cotransitiveIffQuotientDecidable`）。但容错持久性对任意字母表的 `(2k+1)`-份多数表决复制哈希完全盲目（`replicatedHashPassesFactorSediment`），而裸相遇系统内的自滤算子则撞上 `Lfp`/`Gfp` 两难（`selfFilterLfpGfpDilemma`：`Gfp` 放行孤立寄生团伙，`Lfp` 在吸收种子下坍缩回 `Ker obs`）。
+3. **全主体重置与精确外部锚定：** 对封闭主体擦除全部坐标令一切内部 `FactorSediment` 区分归零（`totalResetEliminatesAllInternalDistinctions`）；在耦合载体 `A × E` 上，主体区分跨全主体重置可恢复当且仅当当前主体分离且外部载体锚定（[`totalResetRecoveryIffExternalAnchor`](../formal/Dao/Core/Structure/EncounterSediment.lean)，并蕴含 `e₁ ≠ e₂`；见 `externalAnchorWitness`）。
+4. **动态外部寄生同构墙与尺度相对性：** 即使同时送出主客切割与全主体重置，只要可变主体 `A` 耦合到动力学对称的双外部伙伴 `E₁, E₂`（`DualExteriorSys.SymmetricExterior`），`swapExt` 即为精确过程自同构，保持转移、`CanStep`、`CanKeep`、全主体重置与等变 `Gfp`/`Lfp`，迫使一切自同构不变的无目标判据对 `E₁` 与 `E₂` 一视同仁（[`externalParasiteIsomorphismWall`](../formal/Dao/Core/Structure/EncounterSediment.lean)；2-bit 见证 `parasiteTwoBitWitness` 中两者皆深度耦合生死且扛住全主体重置）。外扩尺度可借跨环境对照（`crossEnvControlWitness`）或独立第三方伙伴 `E₃` 的开放/排他锁死（`thirdPartnerOpennessWitness`）打破局部寄生同构（`scaleExpansionBreaksLocalParasite`）；但在任意封闭尺度 `A_L` 上，共延对称寄生锁都会原样复现同构墙，并经 `Boundaries.ParamIndep.entailsIffUniversal` 归回 `独 ⊭`（`scaleClosureRegressWall`）。
+
+本模块标定的是无目标相遇与沉淀的能力边界与同构不可能性墙，**不**宣称闭合原 `Q14` 正半边（「无预设目标下自发长出有意义新区分」）。
+
 ---
 
 <a id="ch9-alignment-sharpness"></a>
@@ -409,7 +420,7 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 | **`P1` 观与盲** | 摘要合并何时致盲、有限日志与参数纤维边界 | [`Observation`](../formal/Dao/Core/Kernel/Observation.lean) · [`FiniteLog`](../formal/Dao/Core/Kernel/FiniteLog.lean) · [`Boundaries`](../formal/Dao/Core/Kernel/Boundaries.lean) · [`SurgicalIntervention`](../formal/Dao/Core/Structure/SurgicalIntervention.lean) · [`MorphismTower`](../formal/Dao/Analysis/Quotients/MorphismTower.lean) |
 | **`P2` 存与耗** | 存续核 `Gfp`、信念过滤、耗散预算与干预死线 | [`Fixpoint`](../formal/Dao/Core/Kernel/Fixpoint.lean) · [`JointKernel`](../formal/Dao/Core/Kernel/JointKernel.lean) · [`BeliefFilter`](../formal/Dao/Core/Kernel/BeliefFilter.lean) · [`OrderedScale`](../formal/Dao/Core/Dissipation/OrderedScale.lean) · [`Deadlines`](../formal/Dao/Core/Dissipation/Deadlines.lean) · [`ReserveDuration`](../formal/Dao/Core/Structure/ReserveDuration.lean) |
 | **`P3` 合与阻** | 跨尺度递归闭合、局部一致与全局粘合阻障 | [`RecursiveUnit`](../formal/Dao/Core/Structure/RecursiveUnit.lean) · [`GluingObstruction`](../formal/Dao/Core/Structure/GluingObstruction.lean) · [`OrderAndCycles`](../formal/Dao/Core/Structure/OrderAndCycles.lean) · [`HorizonAtlas`](../formal/Dao/Core/Structure/HorizonAtlas.lean) · [`CoupledWeb`](../formal/Dao/Core/Structure/CoupledWeb.lean) · [`ReservePool`](../formal/Dao/Core/Dissipation/ReservePool.lean) · [`RecordedFeeding`](../formal/Dao/Core/Structure/RecordedFeeding.lean) · [`OpenInterfaceContracts`](../formal/Dao/Core/Structure/OpenInterfaceContracts.lean) |
-| **`P4` 展与开** | 对角化不可尽言、自指边界与开放修订 | [`Openness`](../formal/Dao/Core/Kernel/Openness.lean) · [`SelfReferenceBoundary`](../formal/Dao/Core/Structure/SelfReferenceBoundary.lean) · [`OpenRevision`](../formal/Dao/Core/Structure/OpenRevision.lean) · [`SpineBus`](../formal/Dao/Core/Structure/SpineBus.lean) · [`CausalCompression`](../formal/Dao/Core/Structure/CausalCompression.lean) · [`StandardSoundness`](../formal/Dao/Core/Structure/StandardSoundness.lean) |
+| **`P4` 展与开** | 对角化不可尽言、自指边界与开放修订 | [`Openness`](../formal/Dao/Core/Kernel/Openness.lean) · [`SelfReferenceBoundary`](../formal/Dao/Core/Structure/SelfReferenceBoundary.lean) · [`OpenRevision`](../formal/Dao/Core/Structure/OpenRevision.lean) · [`SpineBus`](../formal/Dao/Core/Structure/SpineBus.lean) · [`CausalCompression`](../formal/Dao/Core/Structure/CausalCompression.lean) · [`StandardSoundness`](../formal/Dao/Core/Structure/StandardSoundness.lean) · [`EncounterSediment`](../formal/Dao/Core/Structure/EncounterSediment.lean) |
 
 ### 术语对照
 
