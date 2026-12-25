@@ -13,6 +13,7 @@ import Dao.Core.Structure.MacroUnit
 import Dao.Core.Structure.MutualMaking
 import Dao.Core.Structure.OpenRevision
 import Dao.Core.Structure.Rebuilding
+import Dao.Core.Structure.RecordedFeeding
 import Dao.Core.Structure.RecursiveUnit
 import Dao.Core.Structure.Renewal
 import Dao.Core.Structure.ReserveDuration
