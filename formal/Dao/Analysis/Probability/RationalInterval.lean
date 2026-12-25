@@ -2,7 +2,6 @@ import Dao.Core.Kernel.Observation
 import Dao.Core.Meta
 import Dao.Analysis.Probability.Divergences
 import Dao.Analysis.Probability.RationalStochastic
-import Dao.Analysis.Quotients.QuantitativeLift
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Data.Fintype.BigOperators
@@ -40,7 +39,6 @@ namespace Dao.Analysis.Probability.RationalInterval
 
 open scoped BigOperators
 open Dao.Analysis.Probability.Divergences
-open Dao.Analysis.Quotients.QuantitativeLift
 open Dao.Analysis.Probability.RationalStochastic
 
 /-! ## 1. Rational Intervals & Outward Dyadic Rounding -/

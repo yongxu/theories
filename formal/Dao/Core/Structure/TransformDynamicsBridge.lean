@@ -5,7 +5,8 @@ import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.Boundaries
-import Dao.Core.Communication.CrossModelTransfer
+import Dao.Core.Kernel.Continuation
+import Dao.Core.Structure.ProcessTransfer
 import Dao.Core.Structure.SelfReferenceBoundary
 
 set_option autoImplicit false
@@ -78,7 +79,7 @@ open Dao.Core.Kernel.Continuation
 open Dao.Core.Kernel.JointKernel
 open Dao.Core.Kernel.Unit
 open Dao.Core.Dissipation.Deadlines
-open Dao.Core.Communication.CrossModelTransfer
+open Dao.Core.Structure.ProcessTransfer
 open Dao.Core.Structure.GroupFactorization
 open Dao.Core.Structure.SelfReferenceBoundary
 

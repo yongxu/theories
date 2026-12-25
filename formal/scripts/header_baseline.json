@@ -292,7 +292,6 @@
     "Dao.Learning.Neural.SymmetrySplitting": ["main"]
   },
   "folder_cycles": [
-    "Dao.Analysis.Decision -> Dao.Analysis.Dynamics",
     "Dao.Analysis.Decision -> Dao.Analysis.Probability",
     "Dao.Analysis.Dynamics -> Dao.Analysis.Geometry",
     "Dao.Analysis.Dynamics -> Dao.Analysis.Probability",
@@ -303,15 +302,6 @@
     "Dao.Analysis.Probability -> Dao.Analysis.Quotients",
     "Dao.Analysis.Quotients -> Dao.Analysis.Decision",
     "Dao.Analysis.Quotients -> Dao.Analysis.Geometry",
-    "Dao.Analysis.Quotients -> Dao.Analysis.Probability",
-    "Dao.Core.Communication -> Dao.Core.Extensions",
-    "Dao.Core.Communication -> Dao.Core.Models",
-    "Dao.Core.Communication -> Dao.Core.Structure",
-    "Dao.Core.Extensions -> Dao.Core.Structure",
-    "Dao.Core.Extensions -> Dao.Core.WenSemantics",
-    "Dao.Core.Models -> Dao.Core.Structure",
-    "Dao.Core.Models -> Dao.Core.WenSemantics",
-    "Dao.Core.Structure -> Dao.Core.Communication",
-    "Dao.Core.WenSemantics -> Dao.Core.Structure"
+    "Dao.Analysis.Quotients -> Dao.Analysis.Probability"
   ]
 }

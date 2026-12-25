@@ -144,6 +144,7 @@ require_explicit_spine = true
 "Dao.Core.Structure.OpenCarrierDynamics" = "spine"
 "Dao.Core.Structure.OpenRevision" = "extension"
 "Dao.Core.Structure.OrderAndCycles" = "spine"
+"Dao.Core.Structure.ProcessTransfer" = "spine"
 "Dao.Core.Structure.RecursiveUnit" = "extension"
 "Dao.Core.Structure.SelfReferenceBoundary" = "spine"
 "Dao.Core.Structure.SpineBus" = "spine"

@@ -15,6 +15,7 @@ import Dao.Core.Structure.GroupFactorization
 import Dao.Core.Structure.HorizonAtlas
 import Dao.Core.Structure.OpenCarrierDynamics
 import Dao.Core.Structure.OrderAndCycles
+import Dao.Core.Structure.ProcessTransfer
 import Dao.Core.Structure.SelfReferenceBoundary
 import Dao.Core.Structure.SpineBus
 import Dao.Core.Structure.SurgicalIntervention

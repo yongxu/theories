@@ -6,7 +6,7 @@ import Dao.Core.Kernel.Boundaries
 import Dao.Core.Dissipation.OrderedScale
 import Dao.Core.Structure.GroupFactorization
 import Dao.Core.Structure.TransformDynamicsBridge
-import Dao.Core.Communication.CrossModelTransfer
+import Dao.Core.Structure.ProcessTransfer
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -77,7 +77,7 @@ open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Dissipation.OrderedScale
-open Dao.Core.Communication.CrossModelTransfer
+open Dao.Core.Structure.ProcessTransfer
 open Dao.Core.Structure.GroupFactorization
 open Dao.Core.Structure.TransformDynamicsBridge
 

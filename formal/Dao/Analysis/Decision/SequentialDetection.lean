@@ -1,7 +1,6 @@
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Meta
-import Dao.Analysis.Dynamics.ContractionAndTracking
 import Dao.Analysis.Probability.Divergences
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
