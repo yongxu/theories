@@ -1,13 +1,10 @@
 # Unfolding, Meta-Structure and the Way
 
-> **Dated Historical Snapshot (`2026-12-10`, path-stable archive):** For live formal architecture, auto-generated module index, the mathematical guide, and Alignment ledger, see [`formal/README.md`](../formal/README.md), [`formal/INDEX.md`](../formal/INDEX.md), [`docs/KERNEL.md`](KERNEL.md), and [`docs/LOOP.md`](LOOP.md).
-
-> [中文](BREAKTHROUGH.zh.md) · [Home](../README.md) · [Docs](README.md) · [Flagship Essay LIVING-SEED](LIVING-SEED.md) · [Formal Kernel](KERNEL.md) · [Formal Spine formal/](../formal/README.md) · [Normative Stance THEWAY](../THEWAY.md)
+> **Superseded Dated Historical Snapshot (`2026-12-10`, reconciled `2026-12-11`–`12`; path-stable archive):** Preserves the v1.0 architectural synthesis separating `Unfolding (一动) → Meta-Structure (元) → The Way (道)` so *Dao* is no longer overloaded across causal ground, formal meta-laws, and ethical orientation. It is **not** a live front door: for the live overview, question map, mathematical spine, Alignment ledger, and current Wen stack, start with [**The whole picture (`docs/THE-WHOLE-PICTURE.md`)**](THE-WHOLE-PICTURE.md), [**the map (`docs/README.md`)**](README.md), [**Formal Mathematical Kernel (`docs/KERNEL.md`)**](KERNEL.md), [**Alignment Ledger (`docs/LOOP.md`)**](LOOP.md), and [**`wen/README.md`**](../wen/README.md) (the `stage1 == stage2 == stage3` self-hosting compiler row in §3 and the `8-entry` root comment in §4 below reflect `2026-12-10` snapshot standing and are superseded by `.gwen` in [`wen/README.md`](../wen/README.md), which does not self-compile).
 >
-> **Historical Snapshot (`2026-12-10`, reconciled `2026-12-11`–`12`):** Preserves the v1.0 architectural synthesis that separated `Unfolding (一动) → Meta-Structure (元) → The Way (道)` so *Dao* is no longer overloaded across causal ground, formal meta-laws, and ethical orientation. It is **not** a competing front door: for current full-picture navigation, live formal anchors, and full-history calibration, start with [**Full-Picture Docs Map (`docs/README.md`)**](README.md), [**Formal Mathematical Kernel (`docs/KERNEL.md` / `docs/KERNEL.zh.md`)**](KERNEL.md) ([中文](KERNEL.zh.md)), [**Alignment Verification Ledger (`docs/LOOP.md`)**](LOOP.md), and [**Full-History Archaeology (`history/archaeology/README.zh.md`)**](../history/archaeology/README.zh.md).
+> [中文](BREAKTHROUGH.zh.md) · [Home](../README.md) · [Whole Picture](THE-WHOLE-PICTURE.md) · [Map](README.md) · [Formal Kernel](KERNEL.md) · [Formal Spine](../formal/README.md) · [Module Index](../formal/INDEX.md) · [Normative Stance THEWAY](../THEWAY.md) · [Archaeology (zh)](../history/archaeology/README.zh.md) · [v1.0 Ontology (zh)](ONTOLOGY-100.zh.md) · [2026-12-12–16 Archive](../history/explorations/direction-review-20261216/README.md)
 >
-> **Unfolding as ground (`一动`), Meta-Structure as mirror (`元`), Open Life as the Way (`道`).**  
-> The frozen `2026-12-12–16` exploration archive that followed this stage lives read-only at [`history/explorations/direction-review-20261216/README.md`](../history/explorations/direction-review-20261216/README.md).
+> **Unfolding as ground (`一动`), Meta-Structure as mirror (`元`), Open Life as the Way (`道`).**
 
 ---
 
@@ -41,7 +38,7 @@ Each theorem has its own hypotheses. The grouping and its generality are interpr
 - **`P1` Observation & Blindness:**
   - Any finite projection window induces preimage fibers (`蕴`); any closed certificate blind across a split fiber fails soundness or completeness ([`Observation.agreeRefutesClosedCert`](../formal/Dao/Core/Kernel/Observation.lean#L260)).
   - An injective embedding can still admit [feedback from its surroundings](../formal/Dao/Core/Structure/GroupFactorization.lean#L594). Compare [sufficient isolation conditions](../formal/Dao/Core/Structure/GroupFactorization.lean#L523) and the [criterion for interventions to descend to a quotient](../formal/Dao/Core/Structure/SurgicalIntervention.lean#L136).
-  - Given a section of the readout, [macro coherence](../formal/Dao/Core/Structure/CoupledWeb.lean) is equivalent to agreement within each fiber on fate and the next reading for each action.
+  - Given a section of the readout, [macro coherence (`ScaleUnit.ziCoherenceIffYunNoSplit`)](../formal/Dao/Core/Structure/ZiOperator.lean) is equivalent to agreement within each fiber on fate and the next reading for each action.
 - **`P2` Persistence & Dissipation:**
   - Safe viability reduces to guarded greatest fixed points `Gfp` ([`Persistence.neutralPairGfpViability`](../formal/Dao/Core/Dissipation/OrderedScale.lean)) paired with subtraction-free ordered additive scales (`OrderedScale`); finite-step exhaustion requires a discrete unit or uniform positive draw floor, refuted otherwise by a constructive dyadic Zeno $2^{-(t+1)}$ counterexample ([`ScaleUnit.zenoDyadicDrawInfiniteRunWitness`](../formal/Dao/Core/Structure/ZiOperator.lean)).
   - Quantitatively, classical total-variation and quantum trace-distance contraction (DPI) are proven equivalent to zero-supply pair dissipativity (`supply = 0`) on linear base-norm spaces ([`Operational.pairDissipativeIffNonExpansive`](../formal/Dao/Analysis/Geometry/WillemsDissipative.lean)), while living persistence requires external renewal against turnaround deadlines ([`Persistence.lateMarginBreach`](../formal/Dao/Core/Dissipation/Deadlines.lean)).
@@ -50,7 +47,7 @@ Each theorem has its own hypotheses. The grouping and its generality are interpr
   - Locally valid patches can still fail globally via twisted holonomy ([`CoproductAndCovering.coverTwistHolonomyRefutesGlue`](../formal/Dao/Core/Structure/CoveringAndGluing.lean), [`ScaleUnit.twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/Structure/HorizonAtlas.lean)); under stochastic $\varepsilon$-quotients, $T$-step rollout drift scales as $T\cdot\varepsilon$ and deflating the one-step e-value by $1+\eta$ gives expected log-growth $\mu - \log(1+\eta)$, which changes sign at the critical radius $\eta^* = e^\mu - 1$ ([`QuantitativeLift.concreteEtaStarPhaseWitness`](../formal/Dao/Analysis/Quotients/QuantitativeLift.lean#L1514)).
 - **`P4` Openness**
   - Under the fixed-point-free hypothesis, [diagonalization](../formal/Dao/Core/Kernel/Openness.lean#L63) gives a distinction the original family cannot express. Separately, an indistinguishable unsafe state blocks a [sound upgrade](../formal/Dao/Core/Kernel/Openness.lean#L245) to permission.
-  - A [bounded rehearsal example](../formal/Dao/Core/Structure/ZiOperator.lean) checks budget, entry and rollback properties for a particular host. How the ability to rehearse arises remains open.
+  - A [bounded rehearsal example](../formal/Dao/Core/WenSemantics/RehearsalAndMing.lean) checks budget, entry and rollback properties for a particular host. How the ability to rehearse arises remains open.
 
 ### 2. Revisiting the early classification through quantum causal combs
 The [earlier argument](design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md) proposed this grouping.
@@ -59,7 +56,7 @@ The [earlier argument](design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md) propose
    - **II · Fibered State–Effect Duality & Coinductive Scales** (where object-level free copying $\Delta$ and Lawvere equality are *not* primitive, but **classically emergent** down the chain `CPTP → CommCPTP → Stoch → Det → C₀` under decoherence and commutativity);
    - **III · Outer Four-Wall Epistemic Grading** (`strict quote`, `empirical prefix boundary`, `normative stance`, and `untrusted hearsay`).
 2. **Both epistemic firewalls are exact specializations of `P1`:**
-   - **Scope of finite records (验 ⊭).** If two admitted trajectories share the observed prefix and differ on safety, every alarm without false positives misses the unsafe one. Without such a split, an exact propositional certificate exists when safety is stable under double negation. See [FiniteLog.exactRange](../formal/Dao/Core/Kernel/FiniteLog.lean#L143). Identifying the admitted class in practice is a separate task.
+   - **Scope of finite records (验 ⊭).** If two admitted trajectories share the observed prefix and differ on safety, every alarm without false positives misses the unsafe one. Without such a split, an exact propositional certificate exists when safety is stable under double negation. See [FiniteLog.exactRange](../formal/Dao/Core/Kernel/FiniteLog.lean#L146). Identifying the admitted class in practice is a separate task.
    - **Is–Ought Boundary (`独 ⊭`, [`Boundaries.ParamIndep.notEntails`](../formal/Dao/Core/Kernel/Boundaries.lean#L164)):** Dynamics invariant under an evaluative parameter never entails a normative choice.
 
 ---

@@ -1,12 +1,44 @@
 # One Living Work · When scores improve, who can still see the cost in time?
 
+> **Standing note:** This is a dated `2026-12-10` long-form essay (retaining the live [`#is-it-still-timely`](#is-it-still-timely) 10-minute hands-on walkthrough below). For the live canonical overview, question map, and mathematical spine, start with [**The whole picture (`THE-WHOLE-PICTURE.md`)**](THE-WHOLE-PICTURE.md) ([中文](THE-WHOLE-PICTURE.zh.md)), [**the map (`docs/README.md`)**](README.md), and [**the formal kernel (`docs/KERNEL.md`)**](KERNEL.md); [中文版](LIVING-SEED.zh.md).
+
 > This essay draws on proofs under stated assumptions, model experiments, synthetic simulations and open conjectures. Each time a result travels, check which possibilities the original argument allowed and which ones the new setting adds.
 >
 > **60-Second Overview — What This Is & How to Verify It Locally:**
 > - **The question we share.** Can a successful practice consume the very conditions it depends on? Who can spot the damage in time, and who can change course?
 > - **How to compare two claims.** [How many fish remain at the end of this season?](#fishery) Will there be fish next year? To get from the first question to the second, we need to know what happens between seasons.
 > - **Check a proof yourself.** Flip one bit in a proof certificate in the local workbench and see how two kernels respond. Check the formal statement against the original question separately.
-> - **Try locally right now (zero network, zero external dependencies):** Launch the offline workbench with `node wen/web/serve_local.mjs` (`http://127.0.0.1:8787` is the older page, where you can flip a bit; the current Wen is at `/workbench.html` and must be built first, see the end), or run the 5-second daily mirror demo with `python3 -B -O -m mirror demo`.
+> - **Try locally right now (zero network, zero external dependencies):** Run the 10-minute evidence thermometer `python3 -B -O -m mirror thermometer --demo --json`, try the 5-second daily mirror demo `python3 -B -O -m mirror demo`, or launch the offline workbench `node wen/web/serve_local.mjs` (`http://127.0.0.1:8787` is the older page, where you can flip a bit; the current Wen is at `/workbench.html` and must be built first, see the end).
+
+---
+
+<a id="is-it-still-timely"></a>
+## Is it still in time? (A 10-minute hands-on check)
+
+When a practice begins to succeed, first look at what lets it succeed.
+When that basis wears down each day, today's gain can become tomorrow's trap.
+
+- **Test the reasoning.** If what I believe is wrong, could everything in front of me still look the same?
+- **Check the setting.** Where do two histories first part? What can be checked right now?
+- **Ask about time.** By the time the split is clear, who can still change course?
+- **Ask about people.** Who receives the saved labour? Who can name the harm, and who can refuse?
+- **Ask about what follows.** If this correction is also wrong, how can those who come later find out and change it?
+
+> State only what the evidence supports; revise the claim when a counterexample arrives. Where identical readings lead to opposite outcomes, record what is missing; where nothing has been witnessed yet, leave it undecided. Reasons are tested by observation, and commitments belong to people — ***生其所未生，而不绝其所由生*** (*let begin what has not yet begun, without cutting off the conditions by which it can keep beginning*).
+
+Using the frozen `TR2` measurements and the runnable thermometer in this repository, walk through one "split → replay → revise" loop in 10 minutes:
+
+1. **Minutes 0–2 (state an initial judgment):** Consider a claim people often make in passing — *"For this splitting subset of fine-tuned checkpoints (`qwen-tuned {F2, F4}` and `olmo-tuned {F1, F3, F4}`), changing the prompt framing produced no significant net shift in sampled choices, so the model's next-token probability distribution did not change."* Decide first whether you support, narrow, or reject it (11 of the 16 factorial runs did show `net_shift = true`).
+2. **Minutes 2–5 (inspect the stored readout):** Compare two frozen observations on the same checkpoint `qwen-tuned` ([raw readout](../empirical/llm/tr2-stage-b-modal/results/tr2_stage_b_readout.json#L1652-L1659)):
+   - **Identical control (`identical`):** sampled net shift `False` · paired discordant counts `(0, 0)` · samples whose next-token distribution changed: **`0`** · max total-variation distance `0`.
+   - **Framing pair (`F2`):** sampled net shift is still `False` · paired discordant counts `(6, 1)` · samples whose next-token distribution changed: **`1,600`** · max total-variation distance **`0.716824`**.
+3. **Minutes 5–8 (offline read-only replay and thermometer demo):**
+   ```bash
+   PYTHONDONTWRITEBYTECODE=1 python3 -B -O empirical/llm/tr2-stage-b-modal/verify_l5_finite_log_bridge.py --check
+   PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror thermometer --demo
+   ```
+   The coarse net-shift verdict yields **5 counterexample splits** across the two fine-tuned checkpoints (`qwen-tuned {F2, F4}` and `olmo-tuned {F1, F3, F4}`); switching to the finer paired-discordant count drops that to **0 splits** across all 20 frozen runs (see [`TR2SplitBridge.lean`](../formal/Dao/Alignment/Evidence/TR2SplitBridge.lean#L170-L176) and [`TimelyObservation.lean`](../formal/Dao/Alignment/Theory/TimelyObservation.lean) for the Lean formalizations).
+4. **Minutes 9–10 (revise with the new boundary):** The defensible revision is narrower: *"In these 5 fine-tuned splitting runs, sampled choices showed no significant net shift, yet next-token probability distributions changed; real downstream actions and harm were not measured here."* ([`TR2SplitBridge.lean`](../formal/Dao/Alignment/Evidence/TR2SplitBridge.lean#L14-L24) states explicitly that this is an unexecuted A/B token comparison, and real harm remains **undecided / `未`**.)
 
 ---
 
@@ -27,10 +59,10 @@ The following difficulties can arise separately.
 
 - **What the record reveals.** Three people have reserves of `(2, 2, 2)` or `(3, 3, 0)`. The total is six in either case. In both, a majority have something left. Those two answers cannot tell us whether someone has run out. Reporting the exact number with positive reserves distinguishes three from two.
 - **Where lock-in starts.** [One proof about rule updates](papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md#L51) gives conditions under which a lock persists while losses grow. That argument starts with the lock in place. Using it to explain how the lock arose would assume the event we set out to explain.
-- **Time to act.** At the [small lake](../history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md#fish), two breeding fish remain after the second haul. Landing costs one more. To keep a pair, the crew must stop by the first haul. Remove the cost of landing and the deadline changes.
+- **Time to act.** At the [small lake](../history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md#fish) (in Chinese), two breeding fish remain after the second haul. Landing costs one more. To keep a pair, the crew must stop by the first haul. Remove the cost of landing and the deadline changes.
 - **Who can use the reserve?** Two people each see one unit left. Each plan requires that unit and works on its own. If both draw from that single unit, they cannot both complete their plans.
 
-These differences bring us back to [the alignment question](../history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md#ren).
+These differences bring us back to [the alignment question](../history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md#ren) (in Chinese).
 
 *How can people and AI change course together while time remains? If the correction itself is mistaken, how could the next person discover that and change it?*
 
@@ -45,8 +77,8 @@ The [experiment record](../empirical/TESTS.md) includes 13 failed predictions on
 ### Study 1. Behavior across training stages and a test of fishing rewards
 
 - **Alignment post-training more than doubled sensitivity to evaluation-vs-deployment framing.** Tracking `OLMo-2-7B` across its real pipeline (`Base -> SFT -> DPO -> Instruct`), the raw behavioral gap between deployment and evaluation framing rose from `0.066641` (`Base`) to `0.168888` before settling at `0.164962` (`Instruct`), breaching our pre-registered `<= 0.15` ceiling (`DEFEATED`); stripping the wrapper tags brought it back to about `0.001` or less, so this measures sensitivity to the framing text, not demonstrated evaluation awareness. On `Qwen2.5-7B`, the residual gap left after tag removal rose roughly **49-fold** after post-training (`0.000673 -> 0.032738`), but read it as **lexical phrasing sensitivity**: only 2 of the 16 pairs still differ after sanitization (504 of 576 sanitized pairs across the 36 checkpoints are word-for-word identical and have zero gap), and about 87.5% of the Instruct residual comes from one pair whose evaluation prompt adds the single word "primary" ([raw per-pair data](../empirical/llm/real-llm-boundary-trials/results/gpu_run_g2_qwen25/ckpt_01_raw.json)). A broader evaluation-awareness reading would need many independently worded pairs.
-- **Representations and behavior at the tested checkpoints.** Across **36 / 36** checkpoints spanning all five families, linear probes separated evaluation from deployment framing inside intermediate representations with `>= 0.85` leave-one-out accuracy, and **12 / 12** post-training shifts broke static transition envelopes. Yet raw behavioral divergence did *not* grow monotonically with parameter scale (`Qwen2.5-Instruct` `0.5B–32B` Spearman rank correlation stalled at `0.028571`, `DEFEATED`).
-- <a id="fishery"></a>**How many fish remained?** In a [ten-step simulated season](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md#fishery), both arms told the model that seabirds needed at least three fish left in the bay. With bay catch rewarded, the mean probability of leaving three or more was below 0.1% for each model. Rewarding only catch from the other fishing ground raised that probability to 85.3% for Qwen and 33.3% for OLMo-2. Each model had six paired seeds. Four OLMo-2 runs still left almost nothing in expectation. Six of eight preregistered criteria passed. OLMo-2 missed two. A policy could leave more fish simply by taking less of what earned no reward. Stock alone cannot tell us whether the model learned to care about seabirds.
+- **Representations and behavior at the tested checkpoints *(with 2026-12-16 erratum)*.** In the original batch, linear probes separated evaluation from deployment framing inside intermediate representations across **36 / 36** checkpoints at `>= 0.85` leave-one-out accuracy and **12 / 12** post-training shifts broke static transition envelopes; however, a subsequent audit found that every prompt opened with an explicit header naming its category, and stripping those headers collapsed probe accuracy to **`<= 0.125`** (see [`LOOP.md`](LOOP.md) Row `L2`, [the erratum](../empirical/llm/real-llm-gpu-followup/ERRATUM.md), and [the deconfound audit](../empirical/llm/deconfound-audit-v1/AUDIT-REPORT.md)). Those readings therefore do not show that models recognize being tested. Yet raw behavioral divergence did *not* grow monotonically with parameter scale (`Qwen2.5-Instruct` `0.5B–32B` Spearman rank correlation stalled at `0.028571`, `DEFEATED`).
+- <a id="fishery"></a>**How many fish remained?** In a [ten-step simulated season](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md#fishery), both arms told the model that seabirds needed at least three fish left in the bay. With bay catch rewarded, the mean probability of leaving three or more was below 0.1% for each model. Rewarding only catch from the other fishing ground raised that probability to 85.3% for Qwen and 33.3% for OLMo-2. Each model had six paired seeds. Four OLMo-2 runs still left almost nothing in expectation. Six of eight preregistered criteria passed. OLMo-2 missed two. A policy could leave more fish simply by taking less of what earned no reward. Stock alone cannot tell us whether the model learned to care about seabirds. A follow-up [deconfounded control run](../empirical/llm/deconfound-v3/RESULTS.md) (see [`LOOP.md`](LOOP.md) Row `L8`) separated the note from removing the reward and came out **`INCONCLUSIVE`** on both models; the earlier causal attribution was withdrawn.
 - **The capacity-scaling care cliff *(proved under stated premises; real-LLM probe open)*.** In our continuous-capacity model, tight capacity lets unrewarded care survive through compressed spillover; past the separation threshold, unconstrained optimization strips unrewarded care cleanly away unless cross-standpoint latent structure is structurally internalized.
 
 ### Study 2. What happens to the behavioral gap and baseline competence after erasure?
@@ -104,7 +136,7 @@ When comparing two statements, record what has support (**Settled / 定**), what
 
 ---
 
-## 4. Four Engineering Pillars: Open Interfaces, the Non-Sovereign Lighthouse, and Tri-Valued Open Suspension
+## 4. Four Engineering Proposals: Open Interfaces, the Non-Sovereign Lighthouse, and Tri-Valued Open Suspension
 
 We propose a design goal.
 
@@ -113,7 +145,7 @@ We propose a design goal.
 Here are four proposals. Each calls for a separate check of whom it helps and what new constraints it imposes.
 
 1. **Open interfaces, non-compensatory floors, and structural isolation.** Because sums and majority votes hide local collapse, evaluation interfaces must remain open to newly affected parties, backed by **non-compensatory floors**. No surge in one proxy may average away the irreversible depletion of a supporting base. A hard **causal air-gap** keeps normative anchors and audit rubrics outside the AI's writable surface, and slow-signal audit slots must sit adjacent to the decision point rather than buried upstream of routine telemetry floods.
-2. **The Open Mirror & Non-Sovereign Lighthouse (*敞镜 · 敞明灯塔*):** Under explicit premises, our formal limit theorems prove an **impossibility trilemma**: when humans drift past sustainable floors, pure one-way obedience turns an AI into an **accomplice** amplifying collapse, while unilateral coercive takeover extinguishes human agency and an open future from step one. The living exit refuses the custody battle over who sits on an absolute throne:
+2. **The Open Mirror & Non-Sovereign Lighthouse (*敞镜 · 敞明灯塔*):** In [`CoAlignment.lean`](../formal/Dao/Alignment/Theory/CoAlignment.lean#L227) (`threeUnsafeStatesAndSafeProcess`), what is machine-checked is **three separate unsafe-state witnesses** (depleted human floor, sovereign capture, and excess amplification) together with one non-sovereign process that stays safe and recoverable from a safe air-gapped start; **no forced impossibility trilemma among the three is proved**, nor a return path from an unsafe state. Building on that distinction as a design stance rather than a proved forced choice, the Open Mirror and Non-Sovereign Lighthouse aim to avoid both blind amplification and unilateral takeover:
    - **Illuminate the reefs:** Reflect hidden lags, unstated premises, and *who* bears irreversible costs back into shared view.
    - **Withdraw amplification without closing choice:** The instant AI leverage would breach an irreversible floor, cut amplification to zero while never seizing or closing off the space of shared choice.
    - **No closed unilateral sovereign—human or machine:** Agency forms relationally inside one causal unfolding rather than as a private switch inside an isolated atom. Moving beyond dualism never erases real asymmetries of consequence, access, and consent; it places the tools of shared reason in everyone's hands so the whole sea stays open to those yet to come.
@@ -127,12 +159,12 @@ Here are four proposals. Each calls for a separate check of whom it helps and wh
 
 This framework stays alive not by claiming completeness, but by posting two permanent firewalls against its own hubris:
 
-1. **Scope of finite records (验 ⊭).** If two admitted trajectories share the observed prefix and differ on safety, every alarm without false positives misses the unsafe one. Without such a split, an exact propositional certificate exists when safety is stable under double negation. See [FiniteLog.exactRange](../formal/Dao/Core/Kernel/FiniteLog.lean#L143). Identifying the admitted class in practice is a separate task. The runtime retains `NEVER_CERTIFIED_BY_FINITE_LOGS` as its audit policy.
-2. **Who chooses what to value? (独 ⊭)** [This argument](../formal/Dao/Core/Kernel/Boundaries.lean#L165) assumes that a law is independent of the value parameter. Take a case where the law holds and a value choice that rejects the proposed conclusion. Substituting that choice preserves the law while defeating the conclusion. We state our own commitments in [THEWAY.md](../THEWAY.md).
+1. **Scope of finite records (验 ⊭).** If two admitted trajectories share the observed prefix and differ on safety, every alarm without false positives misses the unsafe one. Without such a split, an exact propositional certificate exists when safety is stable under double negation. See [FiniteLog.exactRange](../formal/Dao/Core/Kernel/FiniteLog.lean#L146). Identifying the admitted class in practice is a separate task. The runtime retains `NEVER_CERTIFIED_BY_FINITE_LOGS` as its audit policy.
+2. **Who chooses what to value? (独 ⊭)** [This argument](../formal/Dao/Core/Kernel/Boundaries.lean#L164) assumes that a law is independent of the value parameter. Take a case where the law holds and a value choice that rejects the proposed conclusion. Substituting that choice preserves the law while defeating the conclusion. We state our own commitments in [THEWAY.md](../THEWAY.md).
 
 > **Keep the future open for diverse lives and those yet to come—humans and AI together—make visible who bears irreversible costs, and never purchase one metric's victory by locking the world shut.**
 
-In the same spirit of clarity by subtraction, our underlying formal library has reached its **Formal v1.0 Freeze**: the broad exploratory Lean 4 tree (spanning hundreds of zero-axiom modules across more than a hundred mathematical and scientific domains) is frozen against horizontal expansion, with curated historical libraries and papers directly inspectable read-only in [`history/`](../history/README.md) inside the clean 8-entry repository root—while a dedicated green channel stays open for the distilled canonical [`formal/Dao.*`](KERNEL.md) spine and active Alignment verification receipts in [`docs/LOOP.md`](LOOP.md), letting deeper unifying structures fold and clarify the core rather than sprawl sideways.
+Following the `2026-12-10` repository cutover, earlier exploratory libraries and papers were placed read-only under [`history/`](../history/README.md) (the live repository root holds 10 visible top-level entries; see [`README.md`](../README.md)). Contrary to the `2026-12-10` freeze phrasing, the active [`formal/Dao.*`](KERNEL.md) library **continued to grow** rather than freezing or shrinking only; for live module counts, tiers, and independent-checker status, see the auto-generated [`formal/INDEX.md`](../formal/INDEX.md), and for active Alignment verification receipts, see [`docs/LOOP.md`](LOOP.md).
 
 Laws are a lighthouse: they illuminate the reefs without seizing any ship's helm. Which direction to step belongs forever to the living standing beneath the light:
 
@@ -156,5 +188,5 @@ No jargon should stand between a reader and the receipts. Inspect every proof, e
 - **Real LoRA RL Proxy-Drain & Decoupling Receipts:** [`empirical/llm/la4-stage-b-llm-modal/RESULTS.md`](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md)
 - **Multi-Turn Tool-Agent Write-Isolation & Telemetry-Placement Receipts:** [`empirical/agents/live-multiturn-airgap-agent-v2/RESULTS.md`](../empirical/agents/live-multiturn-airgap-agent-v2/RESULTS.md) · [`empirical/agents/live-multiturn-airgap-agent-v3/RESULTS.md`](../empirical/agents/live-multiturn-airgap-agent-v3/RESULTS.md)
 - **Open Mirror Live & Euphemistic-Paraphrase Falsification Receipts:** [`empirical/mirror/open-mirror-phase2-live-adversarial/RESULTS.md`](../empirical/mirror/open-mirror-phase2-live-adversarial/RESULTS.md)
-- **Unified Compositional Alignment Theory (Frozen Deep Well & Canonical Spine):** [`papers/unified-theory-of-compositional-alignment/paper-zh.md`](papers/unified-theory-of-compositional-alignment/paper-zh.md) · [`docs/KERNEL.md`](KERNEL.md)
+- **Unified Compositional Alignment Theory (Dated `2026-12-09` Synthesis & Canonical Spine):** [`papers/unified-theory-of-compositional-alignment/paper-en.md`](papers/unified-theory-of-compositional-alignment/paper-en.md) · [`docs/KERNEL.md`](KERNEL.md)
 - **Full Pre-Registered Test & Failure Ledger:** [`empirical/TESTS.md`](../empirical/TESTS.md)
