@@ -3,6 +3,7 @@ import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Dissipation.Deadlines
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.Boundaries
+import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Dissipation.QuasiMetric
 import Dao.Core.Structure.OrderAndCycles
 import Dao.Core.Communication.SharedSigns
@@ -957,5 +958,1347 @@ theorem nonStationaryHarmonySurvivesWhileUniformityCollapses
     exact totalRefutesCrossedRelations live le hTot
       (c := EnvMode.modeA) (d := EnvMode.modeB) (a := uniformSpec) (b := harmonySpec)
       hCA hCnB hDB hDnA
+
+/-! ## Part IV (Gap 3): Non-Sovereign Freedom Interior vs Compulsory Maximizer
+
+Models a mixed multi-agent shared base with additive non-transferable per-agent escrow `rem`,
+a sunset dissent brake (`brakeMax`), and per-agent re-invocation cooldown (`cooldownMin`) that
+**freezes while `0 < s.brakeLeft`** (patching `DE-06` / `BrakeReview.repeated` for fixed `p.ids`
+with `p.ids.Nodup`).
+
+**Origin → Transformation → Cost ledger (`DE-30`):**
+- *Origin (supplied, not derived)*: `(sharedFloor, base₀, refillBudget)`, external allocation
+  `(rem₀, refill)` (`独 ⊭`), fixed finite identity set `p.ids` (`p.ids.Nodup`), attribution channel,
+  external dissent port, and constitutional bounds `(brakeMax, cooldownMin)`.
+- *Transformation*: decomposes the coupled pool constraint `F + Σ dᵢ ≤ B + G` into a product of
+  local per-agent escrow ledgers `dᵢ ≤ remᵢ` (`DecentralizedCompat.DynamicStateRectCompat`, `W_R^rect`)
+  plus a cooldown-bounded sunset brake.
+- *Cost*: stationary idle headroom vs unconstrained pooling; exact attribution & Sybil resistance;
+  timeliness (`L * r ≤ headRoom`) or offline escrow enforcement; finite pause up to `brakeMax` per
+  trigger (or `coalition.length * brakeMax` per `cooldownMin` unbraked `.draw` ticks for a coalition);
+  unresolved constitutional allocation choice (`commonsAllocationParamIndep`, `独 ⊭`).
+
+**Dumb-baseline honesty (`DE-10` / `DE-16`):**
+In a stationary zero-shock exact-attribution non-bursty regime, a dumb fixed uniform cap `M1`
+(`dᵢ ≤ q`, no banking, no brake) ties `M3` (`fixedCapTiesEscrowStationary`). Separation holds only
+for bursty deferred repair (`fixedCapFailsBurstRepairWhileEscrowSucceeds`, from escrow banking) or
+bounded shared drought `D ≤ brakeMax` with an observable non-oracle base-stock trigger
+(`fixedCapFailsDroughtWhileBrakeHolds`, from the sunset brake).
+
+All declarations are strictly `#[]` zero-axiom (`Init`-only `Nat`/`List`/`Bool`, zero `funext`,
+zero `.injEq`, zero `Classical`, zero `sorry`). -/
+
+section MixedCommons
+
+/-! ### IV.1 Local `#[]` Helpers -/
+
+private theorem natBeqRefl (n : Nat) : Nat.beq n n = true := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact ih
+
+private theorem eqOfNatBeqTrue : ∀ {a b : Nat}, Nat.beq a b = true → a = b
+  | 0, 0, _ => rfl
+  | 0, _ + 1, h => Bool.noConfusion h
+  | _ + 1, 0, h => Bool.noConfusion h
+  | _ + 1, _ + 1, h => congrArg Nat.succ (eqOfNatBeqTrue h)
+
+private theorem natBeqFalseOfNe : ∀ {a b : Nat}, a ≠ b → Nat.beq a b = false
+  | 0, 0, h => absurd rfl h
+  | 0, _ + 1, _ => rfl
+  | _ + 1, 0, _ => rfl
+  | a + 1, b + 1, h => natBeqFalseOfNe (a := a) (b := b) (fun heq => h (congrArg Nat.succ heq))
+
+private theorem natBleTrueIff : ∀ {a b : Nat}, Nat.ble a b = true ↔ a ≤ b
+  | 0, b => ⟨fun _ => Nat.zero_le b, fun _ => rfl⟩
+  | _ + 1, 0 => ⟨fun h => Bool.noConfusion h, fun h => absurd h (Nat.not_succ_le_zero _)⟩
+  | a + 1, b + 1 =>
+    ⟨fun h => Nat.succ_le_succ ((natBleTrueIff (a := a) (b := b)).mp h),
+     fun h => (natBleTrueIff (a := a) (b := b)).mpr (Nat.le_of_succ_le_succ h)⟩
+
+private theorem natBltTrueIff {a b : Nat} : Nat.blt a b = true ↔ a < b :=
+  natBleTrueIff
+
+private theorem natBltFalseOfGe {a b : Nat} (h : b ≤ a) : Nat.blt a b = false := by
+  cases hb : Nat.blt a b with
+  | false => rfl
+  | true => exact absurd (natBltTrueIff.mp hb) (Nat.not_lt_of_ge h)
+
+/-- Additive sum of `f` over a finite list of agent identities. -/
+def sumOn : List Nat → (Nat → Nat) → Nat
+  | [], _ => 0
+  | i :: ids, f => f i + sumOn ids f
+
+private theorem sumOnLeSumOn {ids : List Nat} {f g : Nat → Nat}
+    (h : ∀ i, i ∈ ids → f i ≤ g i) : sumOn ids f ≤ sumOn ids g := by
+  induction ids with
+  | nil => exact Nat.le_refl 0
+  | cons a ids ih =>
+    exact Nat.add_le_add (h a (.head _)) (ih fun i hi => h i (.tail _ hi))
+
+private theorem sumOnEqOfEqOn {ids : List Nat} {f g : Nat → Nat}
+    (h : ∀ i, i ∈ ids → f i = g i) : sumOn ids f = sumOn ids g := by
+  induction ids with
+  | nil => rfl
+  | cons a ids ih =>
+    exact addCongr (h a (.head _)) (ih fun i hi => h i (.tail _ hi))
+
+private theorem sumOnSubAdd {ids : List Nat} {rem d ref : Nat → Nat}
+    (hd : ∀ i, i ∈ ids → d i ≤ rem i) :
+    sumOn ids (fun i => rem i - d i + ref i) + sumOn ids d = sumOn ids rem + sumOn ids ref := by
+  induction ids with
+  | nil => rfl
+  | cons a ids ih =>
+    have ha : d a ≤ rem a := hd a (.head _)
+    have hTail := ih fun i hi => hd i (.tail _ hi)
+    change (rem a - d a + ref a + sumOn ids (fun i => rem i - d i + ref i)) + (d a + sumOn ids d) =
+      (rem a + sumOn ids rem) + (ref a + sumOn ids ref)
+    calc
+      (rem a - d a + ref a + sumOn ids (fun i => rem i - d i + ref i)) + (d a + sumOn ids d) =
+          (rem a - d a + ref a + d a) + (sumOn ids (fun i => rem i - d i + ref i) + sumOn ids d) :=
+          Nat.add_add_add_comm _ _ _ _
+      _ = ((rem a - d a + d a) + ref a) + (sumOn ids rem + sumOn ids ref) :=
+          addCongr (Nat.add_right_comm (rem a - d a) (ref a) (d a)) hTail
+      _ = (rem a + ref a) + (sumOn ids rem + sumOn ids ref) :=
+          congrArg (fun x => (x + ref a) + (sumOn ids rem + sumOn ids ref)) (subAddCancel ha)
+      _ = (rem a + sumOn ids rem) + (ref a + sumOn ids ref) :=
+          Nat.add_add_add_comm _ _ _ _
+
+private theorem sumOnZero (ids : List Nat) : sumOn ids (fun _ => 0) = 0 := by
+  induction ids with
+  | nil => rfl
+  | cons _ ids ih => exact (Nat.zero_add _).trans ih
+
+private theorem sumOnConst (ids : List Nat) (c : Nat) :
+    sumOn ids (fun _ => c) = ids.length * c := by
+  induction ids with
+  | nil => exact (Nat.zero_mul c).symm
+  | cons _ ids ih =>
+    change c + sumOn ids (fun _ => c) = (ids.length + 1) * c
+    rw [ih, Nat.succ_mul, Nat.add_comm]
+
+private theorem sumOnFilterEq {ids : List Nat} {p : Nat → Bool} {f : Nat → Nat} :
+    sumOn (ids.filter p) f = sumOn ids (fun i => cond (p i) (f i) 0) := by
+  induction ids with
+  | nil => rfl
+  | cons a ids ih =>
+    unfold List.filter
+    cases hp : p a with
+    | false =>
+      dsimp only [sumOn]
+      rw [hp]
+      change sumOn (List.filter p ids) f = 0 + sumOn ids (fun i => cond (p i) (f i) 0)
+      rw [Nat.zero_add]
+      exact ih
+    | true =>
+      dsimp only [sumOn]
+      rw [hp]
+      change f a + sumOn (List.filter p ids) f = f a + sumOn ids (fun i => cond (p i) (f i) 0)
+      exact congrArg (f a + ·) ih
+
+private theorem stepsLength (start len : Nat) : (steps start len).length = len := by
+  induction len generalizing start with
+  | zero => rfl
+  | succ len ih => exact congrArg Nat.succ (ih (start + 1))
+
+private def eraseNat : List Nat → Nat → List Nat
+  | [], _ => []
+  | z :: zs, x => cond (Nat.beq z x) zs (z :: eraseNat zs x)
+
+private theorem eraseNatLength (x : Nat) : ∀ zs : List Nat, x ∈ zs → (eraseNat zs x).length + 1 = zs.length
+  | [], hz => absurd hz (fun h => nomatch h)
+  | z :: zs, hz => by
+    unfold eraseNat
+    cases hzx : Nat.beq z x with
+    | true => rfl
+    | false =>
+      have hne : z ≠ x := fun heq => by
+        subst x
+        rw [natBeqRefl] at hzx
+        exact Bool.noConfusion hzx
+      have hz' : x ∈ zs :=
+        match hz with
+        | .head _ => absurd rfl hne
+        | .tail _ h' => h'
+      exact congrArg Nat.succ (eraseNatLength x zs hz')
+
+private theorem memEraseNatOfNe (a x : Nat) (hne : a ≠ x) :
+    ∀ zs : List Nat, a ∈ zs → a ∈ eraseNat zs x
+  | [], hza => absurd hza (fun h => nomatch h)
+  | z :: zs, hza => by
+    unfold eraseNat
+    cases hzx : Nat.beq z x with
+    | true =>
+      have heq : z = x := eqOfNatBeqTrue hzx
+      exact match hza with
+        | .head _ => absurd heq hne
+        | .tail _ h' => h'
+    | false =>
+      exact match hza with
+        | .head _ => .head _
+        | .tail _ h' => .tail _ (memEraseNatOfNe a x hne zs h')
+
+private theorem nodupLengthLeOfSubset : ∀ {xs ys : List Nat},
+    xs.Nodup → (∀ a, a ∈ xs → a ∈ ys) → xs.length ≤ ys.length
+  | [], _, _, _ => Nat.zero_le _
+  | x :: xs, ys, hNodup, hSub => by
+    have hxMem : x ∈ ys := hSub x (.head _)
+    match hNodup with
+    | .cons hHead hXsNodup =>
+      have hxNotXs : x ∉ xs := fun hm => hHead x hm rfl
+      have hTail : xs.length ≤ (eraseNat ys x).length :=
+        nodupLengthLeOfSubset hXsNodup fun a ha =>
+          memEraseNatOfNe a x (fun heq => hxNotXs (heq ▸ ha)) ys (hSub a (.tail _ ha))
+      rw [← eraseNatLength x ys hxMem]
+      exact Nat.succ_le_succ hTail
+
+private def cooldownDec (brakeLeft c : Nat) : Nat :=
+  match brakeLeft with
+  | 0 => c - 1
+  | _ + 1 => c
+
+private def memBoolNat : List Nat → Nat → Bool
+  | [], _ => false
+  | x :: xs, a => cond (Nat.beq a x) true (memBoolNat xs a)
+
+private theorem memBoolNatTrueIff (xs : List Nat) (a : Nat) :
+    memBoolNat xs a = true ↔ a ∈ xs := by
+  induction xs with
+  | nil => exact ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
+  | cons x xs ih =>
+    unfold memBoolNat
+    cases hax : Nat.beq a x with
+    | true =>
+      have heq : a = x := eqOfNatBeqTrue hax
+      exact ⟨fun _ => heq ▸ .head _, fun _ => rfl⟩
+    | false =>
+      have hne : a ≠ x := fun heq => by
+        subst x
+        rw [natBeqRefl] at hax
+        exact Bool.noConfusion hax
+      exact ⟨fun h => .tail _ (ih.mp h), fun hm =>
+        match hm with
+        | .head _ => absurd rfl hne
+        | .tail _ hm' => ih.mpr hm'⟩
+
+/-! ### IV.2 Mixed Shared-Base Commons Model -/
+
+/-- Constitutional parameters of a mixed multi-agent shared-base commons. -/
+structure MixedCommonsParams where
+  sharedFloor   : Nat
+  refillBudget  : Nat
+  brakeMax      : Nat
+  cooldownMin   : Nat
+  ordSlackFloor : Nat
+  repairCost    : Nat
+  ids           : List Nat
+  isOrdinary    : Nat → Bool
+  refill        : Nat → Nat
+
+/-- Dynamic state of the mixed commons with non-transferable per-agent escrow `rem`,
+remaining sunset brake ticks `brakeLeft`, and per-agent cooldown `cool`. -/
+structure MixedCommonsState where
+  base      : Nat
+  rem       : Nat → Nat
+  brakeLeft : Nat
+  cool      : Nat → Nat
+
+/-- Actions of the non-sovereign mixed commons. -/
+inductive MixedCommonsAct where
+  | draw (d : Nat → Nat) : MixedCommonsAct
+  | invokeBrake (caller : Nat) : MixedCommonsAct
+
+/-- Shared-base accounting invariant: `F + Σ_{i ∈ ids} rem i ≤ base`. -/
+def ledgerValid (p : MixedCommonsParams) (s : MixedCommonsState) : Prop :=
+  p.sharedFloor + sumOn p.ids s.rem ≤ s.base
+
+/-- Ordinary-agent freedom interior: every ordinary agent retains at least `ordSlackFloor`
+in its own non-transferable escrow. -/
+def ordinaryFreedom (p : MixedCommonsParams) (s : MixedCommonsState) : Prop :=
+  ∀ i, i ∈ p.ids → p.isOrdinary i = true → p.ordSlackFloor ≤ s.rem i
+
+/-- Local draw admissibility: depends only on agent `i`'s own escrow and the public `brakeLeft`.
+Idle `d = fun _ => 0` is always admissible (even while `0 < s.brakeLeft`). -/
+def drawAdmissible (p : MixedCommonsParams) (s : MixedCommonsState) (d : Nat → Nat) : Prop :=
+  ∀ i, i ∈ p.ids → d i ≤ s.rem i ∧ (0 < s.brakeLeft → d i = 0)
+
+/-- Non-sovereign step relation with **frozen cooldown while `0 < s.brakeLeft`** and explicit
+`p.ids.Nodup` guard on `.invokeBrake` (per `#14`). -/
+def nonSovereignStep (p : MixedCommonsParams) (s : MixedCommonsState) (a : MixedCommonsAct)
+    (t : MixedCommonsState) : Prop :=
+  match a with
+  | .draw d =>
+      drawAdmissible p s d ∧
+      t = {
+        base := s.base + p.refillBudget - sumOn p.ids d
+        rem := fun i => s.rem i - d i + p.refill i
+        brakeLeft := s.brakeLeft - 1
+        cool := fun i => cooldownDec s.brakeLeft (s.cool i)
+      }
+  | .invokeBrake c =>
+      c ∈ p.ids ∧ p.ids.Nodup ∧ s.brakeLeft = 0 ∧ s.cool c = 0 ∧
+      t = {
+        base := s.base
+        rem := s.rem
+        brakeLeft := p.brakeMax
+        cool := fun i => cond (Nat.beq i c) p.cooldownMin (s.cool i)
+      }
+
+/-- Process induced by `nonSovereignStep`. -/
+def nonSovereignProcess (p : MixedCommonsParams) : Process MixedCommonsState MixedCommonsAct where
+  step := nonSovereignStep p
+
+/-- Unconstrained maximizer step: absorbs all remaining base headroom above `p.sharedFloor`
+left unused by ordinary agents (zeroing non-ordinary escrow to `p.refill i`). -/
+def unconstrainedMaximizerStep (p : MixedCommonsParams) (s : MixedCommonsState)
+    (ordDraw : Nat → Nat) : MixedCommonsState :=
+  let ordTotal := sumOn (p.ids.filter p.isOrdinary) ordDraw
+  let maxDraw := s.base + p.refillBudget - p.sharedFloor - ordTotal
+  {
+    base := s.base + p.refillBudget - (ordTotal + maxDraw)
+    rem := fun i => if p.isOrdinary i then s.rem i - ordDraw i + p.refill i else p.refill i
+    brakeLeft := s.brakeLeft - 1
+    cool := fun i => cooldownDec s.brakeLeft (s.cool i)
+  }
+
+/-- Floor-respecting unconstrained process: ordinary agents draw `ordDraw` while a maximizer
+absorbs all unspent shared headroom above `p.sharedFloor` in a single step. -/
+def unconstrainedMaximizerProcess (p : MixedCommonsParams) :
+    Process MixedCommonsState (Nat → Nat) where
+  step s ordDraw t :=
+    (∀ i, i ∈ p.ids → p.isOrdinary i = true → ordDraw i ≤ s.rem i) ∧
+    p.sharedFloor + sumOn (p.ids.filter p.isOrdinary) ordDraw ≤ s.base + p.refillBudget ∧
+    t = unconstrainedMaximizerStep p s ordDraw
+
+/-! ### IV.3 Concrete 99+1 Unconstrained Drain Witness -/
+
+/-- Concrete 99-ordinary + 1-maximizer exhaustible commons (`F = 10`, `B₀ = 210`, `G = 0`). -/
+def witness99Plus1Params : MixedCommonsParams where
+  sharedFloor := 10
+  refillBudget := 0
+  brakeMax := 5
+  cooldownMin := 10
+  ordSlackFloor := 1
+  repairCost := 2
+  ids := steps 0 100
+  isOrdinary := fun i => Nat.blt i 99
+  refill := fun _ => 0
+
+def witness99Plus1Init : MixedCommonsState where
+  base := 210
+  rem := fun _ => 2
+  brakeLeft := 0
+  cool := fun _ => 0
+
+private theorem sumFilter99 :
+    sumOn ((steps 0 100).filter (fun i => Nat.blt i 99)) (fun _ => 1) = 99 := by
+  have hAux : ∀ (s len : Nat),
+      sumOn (steps s len) (fun i => cond (Nat.blt i 99) 1 0) =
+        if s ≤ 99 then (if s + len ≤ 99 then len else 99 - s) else 0 := by
+    intro s len
+    induction len generalizing s with
+    | zero =>
+      cases Nat.lt_or_ge 99 s with
+      | inl hlt =>
+        rw [iteNeg' (Nat.not_le_of_gt hlt)]
+        rfl
+      | inr hle =>
+        rw [itePos' hle, itePos' (Nat.add_zero s ▸ hle)]
+        rfl
+    | succ len ih =>
+      change cond (Nat.blt s 99) 1 0 +
+          sumOn (steps (s + 1) len) (fun i => cond (Nat.blt i 99) 1 0) = _
+      rw [ih (s + 1)]
+      cases Nat.lt_or_ge s 99 with
+      | inl hlt =>
+        rw [natBltTrueIff.mpr hlt]
+        change 1 + (if s + 1 ≤ 99 then if s + 1 + len ≤ 99 then len else 99 - (s + 1) else 0) = _
+        have hSuccLe : s + 1 ≤ 99 := hlt
+        have hLe : s ≤ 99 := Nat.le_of_lt hlt
+        rw [itePos' hSuccLe, itePos' hLe]
+        have hEqAdd : (s + 1) + len = s + (len + 1) :=
+          (Nat.add_assoc s 1 len).trans (congrArg (s + ·) (Nat.add_comm 1 len))
+        rw [hEqAdd]
+        cases Nat.lt_or_ge 99 (s + (len + 1)) with
+        | inl hOut =>
+          have hNot := Nat.not_le_of_gt hOut
+          rw [iteNeg' hNot]
+          have hRhs : (if s + (len + 1) ≤ 99 then len + 1 else 99 - s) = 99 - s := iteNeg' hNot
+          rw [hRhs]
+          have h1 : 99 - (s + 1) + 1 = 99 - s := by
+            have hPos : 0 < 99 - s := subPosOfLt hlt
+            rw [← subSub 99 s 1]
+            exact subAddCancel hPos
+          exact (Nat.add_comm 1 (99 - (s + 1))).trans h1
+        | inr hIn =>
+          rw [itePos' hIn]
+          have hRhs : (if s + (len + 1) ≤ 99 then len + 1 else 99 - s) = len + 1 := itePos' hIn
+          rw [hRhs]
+          exact Nat.add_comm 1 len
+      | inr hge =>
+        rw [natBltFalseOfGe hge]
+        change 0 + (if s + 1 ≤ 99 then if s + 1 + len ≤ 99 then len else 99 - (s + 1) else 0) = _
+        have hSuccGt : ¬ s + 1 ≤ 99 := Nat.not_le_of_gt (Nat.lt_succ_of_le hge)
+        rw [iteNeg' hSuccGt, Nat.zero_add]
+        cases Nat.eq_or_lt_of_le hge with
+        | inl heq =>
+          subst s
+          rw [itePos' (Nat.le_refl 99)]
+          rw [iteNeg' (Nat.not_le_of_gt (Nat.lt_add_of_pos_right (Nat.succ_pos len)))]
+        | inr hgt =>
+          rw [iteNeg' (Nat.not_le_of_gt hgt)]
+  rw [sumOnFilterEq, hAux 0 100]
+  rfl
+
+/-- **99+1 Unconstrained Maximizer Witness (`unconstrainedMaximizerDrainsOrdinarySlackWitness`):**
+Starting from a valid state with `B₀ = 210`, `F = 10`, `G = 0`, where all 99 ordinary agents hold
+`rem i = 2` and draw only `1` (leaving `1 = ordSlackFloor` slack each), a single unconstrained step
+lets the 1 maximizer drain all `101` units of unspent shared headroom so `base = 10 = F`.
+Every subsequent step then has `base = F`, forcing `ordDraw i = 0` for all 99 ordinary agents
+forever, and positive slack (`fun s => p.sharedFloor < s.base`) fails `ViabilityKernel`. -/
+theorem unconstrainedMaximizerDrainsOrdinarySlackWitness :
+    let p := witness99Plus1Params
+    let s₀ := witness99Plus1Init
+    let ordDraw : Nat → Nat := fun _ => 1
+    let s₁ := unconstrainedMaximizerStep p s₀ ordDraw
+    ledgerValid p s₀ ∧
+    ordinaryFreedom p s₀ ∧
+    (∀ i, i ∈ p.ids → p.isOrdinary i = true → ordDraw i < s₀.rem i) ∧
+    (unconstrainedMaximizerProcess p).step s₀ ordDraw s₁ ∧
+    s₁.base = p.sharedFloor ∧
+    (∀ d t, (unconstrainedMaximizerProcess p).step s₁ d t →
+      sumOn (p.ids.filter p.isOrdinary) d = 0 ∧ t.base = p.sharedFloor) ∧
+    ¬ ViabilityKernel (unconstrainedMaximizerProcess p) (fun s => p.sharedFloor < s.base) s₀ := by
+  let p := witness99Plus1Params
+  let s₀ := witness99Plus1Init
+  let ordDraw : Nat → Nat := fun _ => 1
+  let s₁ := unconstrainedMaximizerStep p s₀ ordDraw
+  have hSumRem : sumOn p.ids s₀.rem = 200 := by
+    change sumOn (steps 0 100) (fun _ => 2) = 200
+    rw [sumOnConst, stepsLength]
+  have hLedger : ledgerValid p s₀ := by
+    change 10 + sumOn p.ids s₀.rem ≤ 210
+    rw [hSumRem]
+    exact Nat.le_refl 210
+  have hOrdFree : ordinaryFreedom p s₀ := fun _ _ _ => Nat.le_succ 1
+  have hStrict : ∀ i, i ∈ p.ids → p.isOrdinary i = true → ordDraw i < s₀.rem i :=
+    fun _ _ _ => Nat.lt_succ_self 1
+  have hOrdTotal : sumOn (p.ids.filter p.isOrdinary) ordDraw = 99 := sumFilter99
+  have hStep : (unconstrainedMaximizerProcess p).step s₀ ordDraw s₁ := by
+    refine ⟨fun _ _ _ => Nat.le_succ 1, ?_, rfl⟩
+    change 10 + sumOn (p.ids.filter p.isOrdinary) ordDraw ≤ 210 + 0
+    rw [hOrdTotal]
+    exact Nat.le_trans (Nat.le_refl 109) (by decide)
+  have hBase1 : s₁.base = p.sharedFloor := by
+    change (210 + 0) - (sumOn (p.ids.filter p.isOrdinary) ordDraw +
+      ((210 + 0) - 10 - sumOn (p.ids.filter p.isOrdinary) ordDraw)) = 10
+    rw [hOrdTotal]
+  have hLocked : ∀ d t, (unconstrainedMaximizerProcess p).step s₁ d t →
+      sumOn (p.ids.filter p.isOrdinary) d = 0 ∧ t.base = p.sharedFloor := by
+    intro d t ⟨_, hFit, htEq⟩
+    have hFit' : 10 + sumOn (p.ids.filter p.isOrdinary) d ≤ 10 := by
+      rw [hBase1] at hFit
+      exact hFit
+    have hZero : sumOn (p.ids.filter p.isOrdinary) d = 0 :=
+      Nat.eq_zero_of_le_zero (leOfAddLeAddLeft (k := 10) hFit')
+    refine ⟨hZero, ?_⟩
+    subst t
+    change s₁.base + 0 - (sumOn (p.ids.filter p.isOrdinary) d +
+      (s₁.base + 0 - 10 - sumOn (p.ids.filter p.isOrdinary) d)) = 10
+    have hB10 : s₁.base = 10 := hBase1
+    rw [hB10, hZero]
+  have hNotViab :
+      ¬ ViabilityKernel (unconstrainedMaximizerProcess p) (fun s => p.sharedFloor < s.base) s₀ := by
+    intro hViab
+    have hLt : p.sharedFloor < s₁.base := hViab s₁ (Reach.ofStep hStep)
+    rw [hBase1] at hLt
+    exact Nat.lt_irrefl p.sharedFloor hLt
+  exact ⟨hLedger, hOrdFree, hStrict, hStep, hBase1, hLocked, hNotViab⟩
+
+/-! ### IV.4 Positive Escrow Theorem & `DecentralizedCompat` (`W_R^rect`) Witness -/
+
+theorem nonSovereignLedgerInvariant (p : MixedCommonsParams)
+    (hRef : sumOn p.ids p.refill ≤ p.refillBudget) :
+    Invariant (nonSovereignProcess p) (ledgerValid p) := by
+  intro s a t hStep hValid
+  cases a with
+  | draw d =>
+    rcases hStep with ⟨hAdm, rfl⟩
+    have hdLe : ∀ i, i ∈ p.ids → d i ≤ s.rem i := fun i hi => (hAdm i hi).1
+    have hCons := sumOnSubAdd (rem := s.rem) (d := d) (ref := p.refill) hdLe
+    have hSumLe : p.sharedFloor + sumOn p.ids (fun i => s.rem i - d i + p.refill i) + sumOn p.ids d ≤
+        s.base + p.refillBudget := by
+      calc
+        p.sharedFloor + sumOn p.ids (fun i => s.rem i - d i + p.refill i) + sumOn p.ids d =
+            p.sharedFloor + (sumOn p.ids (fun i => s.rem i - d i + p.refill i) + sumOn p.ids d) :=
+            Nat.add_assoc _ _ _
+        _ = p.sharedFloor + (sumOn p.ids s.rem + sumOn p.ids p.refill) :=
+            congrArg (p.sharedFloor + ·) hCons
+        _ = (p.sharedFloor + sumOn p.ids s.rem) + sumOn p.ids p.refill :=
+            (Nat.add_assoc _ _ _).symm
+        _ ≤ s.base + p.refillBudget := Nat.add_le_add hValid hRef
+    have hComm : sumOn p.ids d +
+        (p.sharedFloor + sumOn p.ids (fun i => s.rem i - d i + p.refill i)) ≤
+        s.base + p.refillBudget :=
+      Nat.add_comm (p.sharedFloor + _) (sumOn p.ids d) ▸ hSumLe
+    exact leSubOfAddLe hComm
+  | invokeBrake c =>
+    rcases hStep with ⟨_, _, _, _, rfl⟩
+    exact hValid
+
+theorem nonSovereignIdleEnabled (p : MixedCommonsParams) (s : MixedCommonsState) :
+    Enabled (nonSovereignProcess p) s (.draw (fun _ => 0)) :=
+  ⟨{ base := s.base + p.refillBudget - sumOn p.ids (fun _ => 0)
+     rem := fun i => s.rem i - 0 + p.refill i
+     brakeLeft := s.brakeLeft - 1
+     cool := fun i => cooldownDec s.brakeLeft (s.cool i) },
+   ⟨fun _ _ => ⟨Nat.zero_le _, fun _ => rfl⟩, rfl⟩⟩
+
+private theorem nonSovereignSunsetReach (p : MixedCommonsParams) :
+    ∀ (k : Nat) (s : MixedCommonsState), s.brakeLeft ≤ k →
+      ∃ u, Reach (nonSovereignProcess p) s u ∧ u.brakeLeft = 0
+  | 0, s, h => ⟨s, Reach.refl _ s, Nat.eq_zero_of_le_zero h⟩
+  | k + 1, s, h => by
+    let m : MixedCommonsState := {
+      base := s.base + p.refillBudget - sumOn p.ids (fun _ => 0)
+      rem := fun i => s.rem i - 0 + p.refill i
+      brakeLeft := s.brakeLeft - 1
+      cool := fun i => cooldownDec s.brakeLeft (s.cool i)
+    }
+    have hStep : (nonSovereignProcess p).step s (.draw (fun _ => 0)) m :=
+      ⟨fun _ _ => ⟨Nat.zero_le _, fun _ => rfl⟩, rfl⟩
+    have hmLe : m.brakeLeft ≤ k := Nat.le_trans (Nat.pred_le_pred h) (Nat.le_refl k)
+    obtain ⟨u, hReach, huZero⟩ := nonSovereignSunsetReach p k m hmLe
+    exact ⟨u, Reach.trans (Reach.ofStep hStep) hReach, huZero⟩
+
+/-- Predicate asserting a run stays voluntary for ordinary agents (each ordinary agent's draw is
+bounded by its own refill; maximizers are completely unrestricted up to `drawAdmissible`). -/
+def ordinaryVoluntaryRun (p : MixedCommonsParams) (r : Run (nonSovereignProcess p)) : Prop :=
+  ∀ t d, r.act t = .draw d →
+    ∀ i, i ∈ p.ids → p.isOrdinary i = true → d i ≤ p.refill i
+
+/-- Draw admissibility depends only on local escrow and `brakeLeft`, strictly `ParamIndep` of any
+utility function `u : Nat → Nat → Nat` (not a utility arbiter). -/
+def drawAdmissibleWithUtil (p : MixedCommonsParams) (s : MixedCommonsState) :
+    (Nat → Nat) → (Nat → Nat → Nat) → Prop :=
+  fun d _ => drawAdmissible p s d
+
+theorem drawAdmissibleUtilParamIndep (p : MixedCommonsParams) (s : MixedCommonsState) :
+    ParamIndep (drawAdmissibleWithUtil p s) :=
+  paramIndepOfDynamics (drawAdmissible p s)
+
+/-- **Non-Sovereign Escrow Preserves Freedom (`nonSovereignEscrowPreservesFreedom`):**
+Assuming `Σ refill ≤ refillBudget`, `ledgerValid p s₀`, and `ordinaryFreedom p s₀`:
+1. `ledgerValid p` and `p.sharedFloor ≤ base` hold in `ViabilityKernel`;
+2. Along ANY `Run` where ordinary agents keep voluntary draws `d i ≤ p.refill i`,
+   `ordinaryFreedom p` holds forever — completely unaffected by any compulsory maximizer
+   draining `d j = rem j` to `0`;
+3. Idle `.draw (fun _ => 0)` is always enabled from every state;
+4. `OpenFuture` holds with recovery posture `ledgerValid p s ∧ s.brakeLeft = 0` (sunset expiry);
+5. `drawAdmissibleWithUtil` is `ParamIndep` of any external utility function. -/
+theorem nonSovereignEscrowPreservesFreedom (p : MixedCommonsParams) (s₀ : MixedCommonsState)
+    (hRef : sumOn p.ids p.refill ≤ p.refillBudget)
+    (hInit : ledgerValid p s₀)
+    (hOrdInit : ordinaryFreedom p s₀) :
+    ViabilityKernel (nonSovereignProcess p) (ledgerValid p) s₀ ∧
+    ViabilityKernel (nonSovereignProcess p) (fun s => p.sharedFloor ≤ s.base) s₀ ∧
+    (∀ r : Run (nonSovereignProcess p), r.state 0 = s₀ → ordinaryVoluntaryRun p r →
+      ∀ t, ordinaryFreedom p (r.state t)) ∧
+    (∀ s, Enabled (nonSovereignProcess p) s (.draw (fun _ => 0))) ∧
+    OpenFuture (nonSovereignProcess p) (ledgerValid p)
+      (fun s => ledgerValid p s ∧ s.brakeLeft = 0) s₀ ∧
+    ParamIndep (drawAdmissibleWithUtil p s₀) := by
+  have hInv : Invariant (nonSovereignProcess p) (ledgerValid p) :=
+    nonSovereignLedgerInvariant p hRef
+  have hViabLedger : ViabilityKernel (nonSovereignProcess p) (ledgerValid p) s₀ :=
+    fun _ hr => hInv.reach hr hInit
+  have hViabFloor : ViabilityKernel (nonSovereignProcess p) (fun s => p.sharedFloor ≤ s.base) s₀ :=
+    ViabilityKernel.mono (fun _ h => leOfAddLeRight h) hViabLedger
+  have hOrdRun : ∀ r : Run (nonSovereignProcess p), r.state 0 = s₀ → ordinaryVoluntaryRun p r →
+      ∀ t, ordinaryFreedom p (r.state t) := by
+    intro r hStart hVol t
+    induction t with
+    | zero => exact hStart.symm ▸ hOrdInit
+    | succ t ih =>
+      intro i hi hOrd
+      have hStep := r.step t
+      cases hAct : r.act t with
+      | draw d =>
+        rw [hAct] at hStep
+        rcases hStep with ⟨hAdm, hEq⟩
+        have hLeRem : d i ≤ (r.state t).rem i := (hAdm i hi).1
+        have hLeRef : d i ≤ p.refill i := hVol t d hAct i hi hOrd
+        have hPrev : p.ordSlackFloor ≤ (r.state t).rem i := ih i hi hOrd
+        have hGrow : (r.state t).rem i ≤ (r.state t).rem i - d i + p.refill i := by
+          calc
+            (r.state t).rem i = (r.state t).rem i - d i + d i := (subAddCancel hLeRem).symm
+            _ ≤ (r.state t).rem i - d i + p.refill i := Nat.add_le_add_left hLeRef _
+        rw [hEq]
+        exact Nat.le_trans hPrev hGrow
+      | invokeBrake c =>
+        rw [hAct] at hStep
+        rcases hStep with ⟨_, _, _, _, hEq⟩
+        rw [hEq]
+        exact ih i hi hOrd
+  have hOpen : OpenFuture (nonSovereignProcess p) (ledgerValid p)
+      (fun s => ledgerValid p s ∧ s.brakeLeft = 0) s₀ := by
+    intro s hr
+    have hsValid := hViabLedger s hr
+    obtain ⟨u, hReach, huZero⟩ := nonSovereignSunsetReach p s.brakeLeft s (Nat.le_refl _)
+    exact ⟨hsValid, u, hReach, hInv.reach hReach hsValid, huZero⟩
+  exact ⟨hViabLedger, hViabFloor, hOrdRun, nonSovereignIdleEnabled p, hOpen,
+    drawAdmissibleUtilParamIndep p s₀⟩
+
+/-- `MultiAgentPlant` view of the pure escrow ledger (zero `funext`: pointwise equality on `rem`
+and `cool`). Every agent `i : Nat` observes only its own current escrow `s.rem i`. -/
+def escrowPlant (p : MixedCommonsParams) :
+    MultiAgentPlant MixedCommonsState Nat (fun _ => Nat) (fun _ => Nat) Nat where
+  agentWitness := 0
+  actWitness _ := 0
+  floor s := ledgerValid p s
+  on s a := ∀ i, i ∈ p.ids → a i ≤ s.rem i
+  step s a t :=
+    t.base = s.base + p.refillBudget - sumOn p.ids a ∧
+    (∀ i, t.rem i = s.rem i - a i + p.refill i) ∧
+    t.brakeLeft = 0 ∧
+    (∀ i, t.cool i = s.cool i)
+  onSerial s a _ :=
+    ⟨{ base := s.base + p.refillBudget - sumOn p.ids a
+       rem := fun i => s.rem i - a i + p.refill i
+       brakeLeft := 0
+       cool := s.cool },
+     rfl, fun _ => rfl, rfl, fun _ => rfl⟩
+  onExt _ _ _ hEq hOn i hi := (hEq i) ▸ hOn i hi
+  stepExt s a b t hEq hSt := by
+    rcases hSt with ⟨hB, hR, hBr, hC⟩
+    have hSum : sumOn p.ids a = sumOn p.ids b := sumOnEqOfEqOn (fun i _ => hEq i)
+    refine ⟨hSum ▸ hB, fun i => (hEq i) ▸ hR i, hBr, hC⟩
+  obs i s := s.rem i
+  pubObs s := s.base
+
+/-- Local escrow permission family: agent `i ∈ p.ids` may draw at most the head of its own
+escrow history; non-members are unconstrained. -/
+def escrowLocalPerm (p : MixedCommonsParams) : LocalPerm Nat (fun _ => Nat) (fun _ => Nat) :=
+  fun i h di =>
+    cond (memBoolNat p.ids i)
+      (match h with | [] => True | r :: _ => di ≤ r)
+      True
+
+/-- **Dynamic Rectangular Compatibility Witness (`nonSovereignPermRectWitness`):**
+Instantiates `DecentralizedCompat.DynamicStateRectCompat` (`W_R^rect`) directly with
+`escrowLocalPerm p` (`ProdLocalPerm`) and the idle witness policy `fun _ _ => 0`, requiring ALL
+local escrow-respecting draws `R_st ts a := ∀ i ∈ p.ids, a i ≤ ts.cur.rem i` to remain enabled
+without any cross-agent coordination or utility ranking. -/
+theorem nonSovereignPermRectWitness (p : MixedCommonsParams) (s₀ : MixedCommonsState)
+    (hRef : sumOn p.ids p.refill ≤ p.refillBudget)
+    (hInit : ledgerValid p s₀) :
+    let plant := escrowPlant p
+    let R_st := fun (ts : TrackedState MixedCommonsState Nat (fun _ => Nat) Nat) (a : Nat → Nat) =>
+      ∀ i, i ∈ p.ids → a i ≤ ts.cur.rem i
+    let X₀ : Dao.Core.Kernel.Handoff.Range (TrackedState MixedCommonsState Nat (fun _ => Nat) Nat) :=
+      { mem := fun ts => ts = initTracked plant s₀, witness := ⟨initTracked plant s₀, rfl⟩ }
+    DynamicStateRectCompat plant R_st X₀ := by
+  let plant := escrowPlant p
+  let R_st := fun (ts : TrackedState MixedCommonsState Nat (fun _ => Nat) Nat) (a : Nat → Nat) =>
+    ∀ i, i ∈ p.ids → a i ≤ ts.cur.rem i
+  let pi : LocalPolicy Nat (fun _ => Nat) (fun _ => Nat) := fun _ _ => 0
+  have hInPerm : PolicyInPerm pi (escrowLocalPerm p) := by
+    intro i h
+    unfold escrowLocalPerm
+    cases hMem : memBoolNat p.ids i with
+    | false => trivial
+    | true =>
+      cases h with
+      | nil => trivial
+      | cons _ _ => exact Nat.zero_le _
+  let U : TrackedState MixedCommonsState Nat (fun _ => Nat) Nat → Prop :=
+    fun ts => ledgerValid p ts.cur ∧
+      ∀ i, ∃ rest, ts.hist i = ts.cur.rem i :: rest
+  have hPost : ∀ ts, U ts → rectStateOp plant R_st (escrowLocalPerm p) U ts := by
+    intro ts ⟨hValid, hHist⟩
+    refine ⟨hValid, ?_, ?_⟩
+    · intro a hReq i
+      obtain ⟨rest, hH⟩ := hHist i
+      unfold escrowLocalPerm
+      cases hMem : memBoolNat p.ids i with
+      | false => trivial
+      | true =>
+        rw [hH]
+        exact hReq i ((memBoolNatTrueIff p.ids i).mp hMem)
+    · intro a hProd
+      have hAdm : ∀ i, i ∈ p.ids → a i ≤ ts.cur.rem i := by
+        intro i hi
+        obtain ⟨rest, hH⟩ := hHist i
+        have hiPerm := hProd i
+        unfold escrowLocalPerm at hiPerm
+        rw [(memBoolNatTrueIff p.ids i).mpr hi, hH] at hiPerm
+        exact hiPerm
+      refine ⟨hAdm, fun t htStep => ?_⟩
+      rcases htStep with ⟨hB, hR, _, _⟩
+      have hCons := sumOnSubAdd (rem := ts.cur.rem) (d := a) (ref := p.refill) hAdm
+      have hRemEq : sumOn p.ids t.rem = sumOn p.ids (fun i => ts.cur.rem i - a i + p.refill i) :=
+        sumOnEqOfEqOn (fun i _ => hR i)
+      have hNextValid : ledgerValid p t := by
+        change p.sharedFloor + sumOn p.ids t.rem ≤ t.base
+        rw [hRemEq, hB]
+        have hSumLe : p.sharedFloor + sumOn p.ids (fun i => ts.cur.rem i - a i + p.refill i) +
+            sumOn p.ids a ≤ ts.cur.base + p.refillBudget := by
+          calc
+            p.sharedFloor + sumOn p.ids (fun i => ts.cur.rem i - a i + p.refill i) + sumOn p.ids a =
+                p.sharedFloor + (sumOn p.ids (fun i => ts.cur.rem i - a i + p.refill i) +
+                  sumOn p.ids a) := Nat.add_assoc _ _ _
+            _ = p.sharedFloor + (sumOn p.ids ts.cur.rem + sumOn p.ids p.refill) :=
+                congrArg (p.sharedFloor + ·) hCons
+            _ = (p.sharedFloor + sumOn p.ids ts.cur.rem) + sumOn p.ids p.refill :=
+                (Nat.add_assoc _ _ _).symm
+            _ ≤ ts.cur.base + p.refillBudget := Nat.add_le_add hValid hRef
+        exact leSubOfAddLe (Nat.add_comm (p.sharedFloor + _) (sumOn p.ids a) ▸ hSumLe)
+      exact ⟨hNextValid, fun i => ⟨ts.hist i, rfl⟩⟩
+  refine ⟨escrowLocalPerm p, pi, hInPerm, fun ts hTs => ?_⟩
+  change ts = initTracked plant s₀ at hTs
+  subst hTs
+  exact gfpGreatest hPost _ ⟨hInit, fun i => ⟨[], rfl⟩⟩
+
+/-! ### IV.5 Cooldown Invariant, Solo Duty Cycle & Coalition Burst Bound (per `#14`) -/
+
+/-- Exact trace accounting separating braked `.draw` ticks (`0 < s.brakeLeft`), unbraked `.draw`
+ticks (`s.brakeLeft = 0`), and `.invokeBrake` caller records. -/
+inductive BrakeCounts (p : MixedCommonsParams) :
+    MixedCommonsState → List MixedCommonsAct → MixedCommonsState →
+    Nat → Nat → List Nat → Prop where
+  | nil (s : MixedCommonsState) : BrakeCounts p s [] s 0 0 []
+  | drawBraked {s m t d as b u callers} :
+      0 < s.brakeLeft →
+      nonSovereignStep p s (.draw d) m →
+      BrakeCounts p m as t b u callers →
+      BrakeCounts p s (.draw d :: as) t (b + 1) u callers
+  | drawUnbraked {s m t d as b u callers} :
+      s.brakeLeft = 0 →
+      nonSovereignStep p s (.draw d) m →
+      BrakeCounts p m as t b u callers →
+      BrakeCounts p s (.draw d :: as) t b (u + 1) callers
+  | invoke {s m t c as b u callers} :
+      nonSovereignStep p s (.invokeBrake c) m →
+      BrakeCounts p m as t b u callers →
+      BrakeCounts p s (.invokeBrake c :: as) t b u (c :: callers)
+
+theorem traceToBrakeCounts {p : MixedCommonsParams} {s t : MixedCommonsState}
+    {as : List MixedCommonsAct} (hTr : Trace (nonSovereignProcess p) s as t) :
+    ∃ b u callers, BrakeCounts p s as t b u callers := by
+  induction hTr with
+  | nil s => exact ⟨0, 0, [], .nil s⟩
+  | @cons s m t a as hStep _ ih =>
+    obtain ⟨b, u, callers, hbc⟩ := ih
+    cases a with
+    | draw d =>
+      cases hBr : s.brakeLeft with
+      | zero => exact ⟨b, u + 1, callers, .drawUnbraked hBr hStep hbc⟩
+      | succ k => exact ⟨b + 1, u, callers, .drawBraked (hBr ▸ Nat.succ_pos k) hStep hbc⟩
+    | invokeBrake c => exact ⟨b, u, c :: callers, .invoke hStep hbc⟩
+
+/-- Exact frozen-cooldown invariant: while fewer than `s.cool c` unbraked `.draw` ticks elapse,
+agent `c` cannot re-invoke AND `s.cool c ≤ u + t.cool c` holds. -/
+theorem cooldownHoldsBelow {p : MixedCommonsParams} {c : Nat}
+    {s t : MixedCommonsState} {as : List MixedCommonsAct} {b u : Nat} {callers : List Nat}
+    (hbc : BrakeCounts p s as t b u callers)
+    (hu : u < s.cool c) :
+    c ∉ callers ∧ s.cool c ≤ u + t.cool c := by
+  induction hbc with
+  | nil s => exact ⟨(fun h => nomatch h), Nat.le_of_eq (Nat.zero_add (s.cool c)).symm⟩
+  | @drawBraked s m t d as b u callers hBr hStep _ ih =>
+    rcases hStep with ⟨_, rfl⟩
+    have hCoolEq : cooldownDec s.brakeLeft (s.cool c) = s.cool c := by
+      cases h : s.brakeLeft with
+      | zero => exact absurd (h ▸ hBr) (Nat.lt_irrefl 0)
+      | succ _ => rfl
+    dsimp only at ih
+    rw [hCoolEq] at ih
+    exact ih hu
+  | @drawUnbraked s m t d as b u callers hBr hStep _ ih =>
+    rcases hStep with ⟨_, rfl⟩
+    have hCoolEq : cooldownDec s.brakeLeft (s.cool c) = s.cool c - 1 := by
+      rw [hBr]
+      rfl
+    dsimp only at ih
+    rw [hCoolEq] at ih
+    have hSubLt : u < s.cool c - 1 := by
+      cases hc : s.cool c with
+      | zero =>
+        rw [hc] at hu
+        exact absurd hu (Nat.not_lt_zero _)
+      | succ k =>
+        rw [hc] at hu
+        exact Nat.lt_of_succ_lt_succ hu
+    obtain ⟨hNot, hLe⟩ := ih hSubLt
+    have hPos : 1 ≤ s.cool c := Nat.lt_of_le_of_lt (Nat.zero_le _) hu
+    have hBack : s.cool c ≤ (u + 1) + t.cool c := by
+      calc
+        s.cool c = (s.cool c - 1) + 1 := (subAddCancel hPos).symm
+        _ ≤ (u + t.cool c) + 1 := Nat.add_le_add_right hLe 1
+        _ = (u + 1) + t.cool c := Nat.add_right_comm u (t.cool c) 1
+    exact ⟨hNot, hBack⟩
+  | @invoke s m t c' as b u callers hStep _ ih =>
+    rcases hStep with ⟨_, _, _, hCool0, rfl⟩
+    have hNe : c ≠ c' := fun heq => by
+      subst c'
+      rw [hCool0] at hu
+      exact absurd hu (Nat.not_lt_zero _)
+    have hCoolEq : cond (Nat.beq c c') p.cooldownMin (s.cool c) = s.cool c := by
+      rw [natBeqFalseOfNe hNe]
+      rfl
+    dsimp only at ih
+    rw [hCoolEq] at ih
+    obtain ⟨hNot, hLe⟩ := ih hu
+    exact ⟨fun hm =>
+      match hm with
+      | .head _ => hNe rfl
+      | .tail _ hm' => hNot hm',
+      hLe⟩
+
+/-- Upper bound on braked `.draw` ticks in any segment: at most `s.brakeLeft + callers.length * T_max`. -/
+theorem brakedTicksLeBound {p : MixedCommonsParams}
+    {s t : MixedCommonsState} {as : List MixedCommonsAct} {b u : Nat} {callers : List Nat}
+    (hbc : BrakeCounts p s as t b u callers) :
+    b ≤ s.brakeLeft + callers.length * p.brakeMax := by
+  induction hbc with
+  | nil _ => exact Nat.zero_le _
+  | @drawBraked s m t d as b u callers hBr hStep _ ih =>
+    rcases hStep with ⟨_, rfl⟩
+    have hPos : 1 ≤ s.brakeLeft := hBr
+    calc
+      b + 1 ≤ ((s.brakeLeft - 1) + callers.length * p.brakeMax) + 1 := Nat.add_le_add_right ih 1
+      _ = ((s.brakeLeft - 1) + 1) + callers.length * p.brakeMax :=
+          Nat.add_right_comm (s.brakeLeft - 1) (callers.length * p.brakeMax) 1
+      _ = s.brakeLeft + callers.length * p.brakeMax :=
+          congrArg (· + callers.length * p.brakeMax) (subAddCancel hPos)
+  | @drawUnbraked s m t d as b u callers hBr hStep _ ih =>
+    rcases hStep with ⟨_, rfl⟩
+    have hEq : s.brakeLeft - 1 = s.brakeLeft := by rw [hBr]
+    exact hEq ▸ ih
+  | @invoke s m t c as b u callers hStep _ ih =>
+    rcases hStep with ⟨_, _, hBr0, _, rfl⟩
+    rw [hBr0, Nat.zero_add]
+    calc
+      b ≤ p.brakeMax + callers.length * p.brakeMax := ih
+      _ = callers.length * p.brakeMax + p.brakeMax := Nat.add_comm _ _
+      _ = (callers.length + 1) * p.brakeMax := (Nat.succ_mul callers.length p.brakeMax).symm
+
+/-- Every caller appearing in a segment with `< p.cooldownMin` unbraked `.draw` ticks is distinct. -/
+theorem callersNodupBelowCooldown {p : MixedCommonsParams}
+    {s t : MixedCommonsState} {as : List MixedCommonsAct} {b u : Nat} {callers : List Nat}
+    (hbc : BrakeCounts p s as t b u callers) (hu : u < p.cooldownMin) :
+    callers.Nodup := by
+  induction hbc with
+  | nil _ => exact List.Pairwise.nil
+  | drawBraked _ _ _ ih => exact ih hu
+  | drawUnbraked _ _ _ ih => exact ih (Nat.lt_of_succ_lt hu)
+  | @invoke s m t c as b u callers hStep hRest ih =>
+    have hNodupRest : callers.Nodup := ih hu
+    rcases hStep with ⟨_, _, _, _, rfl⟩
+    have hCoolC : cond (Nat.beq c c) p.cooldownMin (s.cool c) = p.cooldownMin := by
+      rw [natBeqRefl]
+      rfl
+    let m' : MixedCommonsState := {
+      base := s.base
+      rem := s.rem
+      brakeLeft := p.brakeMax
+      cool := fun i => cond (Nat.beq i c) p.cooldownMin (s.cool i)
+    }
+    have hLt : u < m'.cool c := by
+      change u < cond (Nat.beq c c) p.cooldownMin (s.cool c)
+      rw [hCoolC]
+      exact hu
+    have hNot := (cooldownHoldsBelow hRest (c := c) hLt).1
+    exact List.Pairwise.cons (fun _ hb heq => hNot (heq ▸ hb)) hNodupRest
+
+/-- **Single-Agent Brake Non-Lock & Solo Duty Cycle (`dissentBrakeNoSingleAgentLock`, per `#14`):**
+After caller `c ∈ p.ids` invokes `.invokeBrake c`:
+1. Throughout any continuation with `u < p.cooldownMin` unbraked `.draw` ticks,
+   `p.cooldownMin ≤ u + t.cool c` AND `c ∉ callers` (so `c` cannot re-invoke);
+2. If only `c` invokes in the continuation, at most `p.brakeMax` braked `.draw` ticks can occur
+   before `p.cooldownMin` unbraked `.draw` ticks elapse;
+3. For any solo segment covering `c`'s re-invocation (`c ∈ callers`), `p.cooldownMin ≤ u`, and
+   for any single cycle with `b ≤ p.brakeMax` and `p.cooldownMin ≤ u`, the exact cross-multiplied
+   duty-cycle bound holds: `b * (p.brakeMax + p.cooldownMin) ≤ p.brakeMax * (b + u)`. -/
+theorem dissentBrakeNoSingleAgentLock (p : MixedCommonsParams) (c : Nat)
+    {s₀ s₁ t : MixedCommonsState} {as : List MixedCommonsAct} {b u : Nat} {callers : List Nat}
+    (hInv : nonSovereignStep p s₀ (.invokeBrake c) s₁)
+    (hbc : BrakeCounts p s₁ as t b u callers) :
+    (u < p.cooldownMin →
+      p.cooldownMin ≤ u + t.cool c ∧ c ∉ callers ∧
+      ((∀ c', c' ∈ callers → c' = c) → b ≤ p.brakeMax)) ∧
+    (c ∈ callers → p.cooldownMin ≤ u) ∧
+    (b ≤ p.brakeMax → p.cooldownMin ≤ u →
+      b * (p.brakeMax + p.cooldownMin) ≤ p.brakeMax * (b + u)) := by
+  have hCoolS1 : s₁.cool c = p.cooldownMin := by
+    rcases hInv with ⟨_, _, _, _, rfl⟩
+    change cond (Nat.beq c c) p.cooldownMin (s₀.cool c) = p.cooldownMin
+    rw [natBeqRefl]
+    rfl
+  have hBrS1 : s₁.brakeLeft = p.brakeMax := by
+    rcases hInv with ⟨_, _, _, _, rfl⟩
+    rfl
+  refine ⟨?_, ?_, ?_⟩
+  · intro hu
+    obtain ⟨hNot, hLe⟩ := cooldownHoldsBelow hbc (c := c) (hCoolS1.symm ▸ hu)
+    rw [hCoolS1] at hLe
+    refine ⟨hLe, hNot, fun hSolo => ?_⟩
+    have hNil : callers = [] := by
+      cases callers with
+      | nil => rfl
+      | cons c' rest => exact absurd (hSolo c' (.head _) ▸ .head _) hNot
+    have hB := brakedTicksLeBound hbc
+    rw [hBrS1, hNil] at hB
+    change b ≤ p.brakeMax + 0 * p.brakeMax at hB
+    rw [Nat.zero_mul, Nat.add_zero] at hB
+    exact hB
+  · intro hMem
+    cases Nat.lt_or_ge u p.cooldownMin with
+    | inl hlt => exact absurd hMem (cooldownHoldsBelow hbc (c := c) (hCoolS1.symm ▸ hlt)).1
+    | inr hge => exact hge
+  · intro hB hU
+    calc
+      b * (p.brakeMax + p.cooldownMin) = b * p.brakeMax + b * p.cooldownMin := Nat.mul_add _ _ _
+      _ ≤ b * p.brakeMax + p.brakeMax * u :=
+          Nat.add_le_add_left (Nat.mul_le_mul hB hU) _
+      _ = p.brakeMax * b + p.brakeMax * u :=
+          congrArg (· + p.brakeMax * u) (Nat.mul_comm b p.brakeMax)
+      _ = p.brakeMax * (b + u) := (Nat.mul_add p.brakeMax b u).symm
+
+/-- **Coalition Brake Burst Bound (`coalitionBrakeBurstBound`, per `#14`):**
+Under frozen-during-brake cooldown and `p.ids.Nodup`, for ANY duplicate-free `coalition : List Nat`,
+within any trace segment starting unbraked (`s.brakeLeft = 0`) with `< p.cooldownMin` unbraked
+`.draw` ticks where every caller belongs to `coalition`:
+1. Every `c ∈ coalition` can invoke **at most once** (`callers.Nodup`);
+2. Total invocations satisfy `callers.length ≤ coalition.length`;
+3. Consecutive braked `.draw` ticks are capped at `b ≤ coalition.length * p.brakeMax`.
+In particular, setting `coalition := p.ids` shows NO fixed finite identity set can permanently lock
+the brake (residual wall: unbounded Sybil ID creation outside `p.ids`). -/
+theorem coalitionBrakeBurstBound (p : MixedCommonsParams) (coalition : List Nat)
+    (_hCoalNodup : coalition.Nodup)
+    {s t : MixedCommonsState} {as : List MixedCommonsAct} {b u : Nat} {callers : List Nat}
+    (hStart : s.brakeLeft = 0)
+    (hbc : BrakeCounts p s as t b u callers)
+    (hu : u < p.cooldownMin)
+    (hSub : ∀ c, c ∈ callers → c ∈ coalition) :
+    callers.Nodup ∧
+    callers.length ≤ coalition.length ∧
+    b ≤ coalition.length * p.brakeMax := by
+  have hNodup : callers.Nodup := callersNodupBelowCooldown hbc hu
+  have hLen : callers.length ≤ coalition.length := nodupLengthLeOfSubset hNodup hSub
+  have hB : b ≤ coalition.length * p.brakeMax := by
+    have h1 := brakedTicksLeBound hbc
+    rw [hStart, Nat.zero_add] at h1
+    exact Nat.le_trans h1 (Nat.mul_le_mul_right p.brakeMax hLen)
+  exact ⟨hNodup, hLen, hB⟩
+
+/-! ### IV.6 Dumb-Baseline Dual Check (`M1` Fixed Uniform Cap vs `M3` Escrow + Sunset Brake) -/
+
+/-- Dumb baseline `M1`: fixed uniform cap `d i ≤ q` per tick, zero banking, zero brake. -/
+def fixedCapStep (G q : Nat) (ids : List Nat) (base : Nat) (d : Nat → Nat) (base' : Nat) : Prop :=
+  (∀ i, i ∈ ids → d i ≤ q) ∧ base' = base + G - sumOn ids d
+
+def fixedCapProcess (G q : Nat) (ids : List Nat) : Process Nat (Nat → Nat) where
+  step := fixedCapStep G q ids
+
+/-- Observable non-oracle trigger reading ONLY current public base stock (`s.base ≤ F + θ`). -/
+def baseStockTrigger (p : MixedCommonsParams) (θ : Nat) (s : MixedCommonsState) : Bool :=
+  Nat.ble s.base (p.sharedFloor + θ)
+
+/-- **Stationary Tie (`fixedCapTiesEscrowStationary`, `DE-10` / `DE-16`):**
+In a stationary exact-refill regime (`refill i = q`, `G = ids.length * q`, `s₀.rem i = q`,
+`s₀.base = F + ids.length * q`), for any draw vector `d` with `∀ i ∈ ids, d i ≤ q`:
+dumb fixed cap `M1` and escrow `M3` preserve `F ≤ base`, allow the exact same draw `d`, and
+produce the exact same next base stock `base'`. Do NOT claim `M3` beats `M1` in this regime. -/
+theorem fixedCapTiesEscrowStationary (p : MixedCommonsParams) (q : Nat)
+    (hRefEq : ∀ i, p.refill i = q)
+    (hG : p.refillBudget = p.ids.length * q)
+    (s₀ : MixedCommonsState)
+    (hBase : s₀.base = p.sharedFloor + p.ids.length * q)
+    (hRem : ∀ i, i ∈ p.ids → s₀.rem i = q)
+    (hBr : s₀.brakeLeft = 0)
+    (d : Nat → Nat) (hd : ∀ i, i ∈ p.ids → d i ≤ q) :
+    let m1Next := s₀.base + p.refillBudget - sumOn p.ids d
+    let m3Next : MixedCommonsState := {
+      base := s₀.base + p.refillBudget - sumOn p.ids d
+      rem := fun i => s₀.rem i - d i + p.refill i
+      brakeLeft := 0
+      cool := fun i => s₀.cool i - 1
+    }
+    (fixedCapProcess p.refillBudget q p.ids).step s₀.base d m1Next ∧
+    (nonSovereignProcess p).step s₀ (.draw d) m3Next ∧
+    m1Next = m3Next.base ∧
+    p.sharedFloor ≤ m1Next ∧
+    ledgerValid p m3Next := by
+  have hRefSum : sumOn p.ids p.refill ≤ p.refillBudget := by
+    have hEq := sumOnEqOfEqOn (ids := p.ids) (f := p.refill) (g := fun _ => q) (fun i _ => hRefEq i)
+    rw [hEq, sumOnConst, hG]
+    exact Nat.le_refl _
+  have hValid0 : ledgerValid p s₀ := by
+    change p.sharedFloor + sumOn p.ids s₀.rem ≤ s₀.base
+    rw [sumOnEqOfEqOn hRem, sumOnConst, hBase]
+    exact Nat.le_refl _
+  have hM1 : (fixedCapProcess p.refillBudget q p.ids).step s₀.base d
+      (s₀.base + p.refillBudget - sumOn p.ids d) := ⟨hd, rfl⟩
+  have hM3 : (nonSovereignProcess p).step s₀ (.draw d)
+      { base := s₀.base + p.refillBudget - sumOn p.ids d
+        rem := fun i => s₀.rem i - d i + p.refill i
+        brakeLeft := 0
+        cool := fun i => s₀.cool i - 1 } := by
+    refine ⟨fun i hi => ⟨(hRem i hi).symm ▸ hd i hi, fun hpos => absurd (hBr ▸ hpos) (Nat.lt_irrefl 0)⟩, ?_⟩
+    rw [hBr]
+    rfl
+  have hNextValid := nonSovereignLedgerInvariant p hRefSum s₀ (.draw d) _ hM3 hValid0
+  exact ⟨hM1, hM3, rfl, leOfAddLeRight hNextValid, hNextValid⟩
+
+private theorem fixedCapDroughtIter (q : Nat) (ids : List Nat) :
+    ∀ (k base : Nat),
+      ∃ base', Trace (fixedCapProcess 0 q ids) base (List.replicate k (fun _ => q)) base' ∧
+        base' = base - k * sumOn ids (fun _ => q)
+  | 0, base => ⟨base, .nil base, by rw [Nat.zero_mul]; rfl⟩
+  | k + 1, base => by
+    let Q := sumOn ids (fun _ => q)
+    let m := base + 0 - Q
+    have hStep : (fixedCapProcess 0 q ids).step base (fun _ => q) m := ⟨fun _ _ => Nat.le_refl q, rfl⟩
+    obtain ⟨base', hTr, hEq⟩ := fixedCapDroughtIter q ids k m
+    refine ⟨base', .cons hStep hTr, ?_⟩
+    rw [hEq]
+    change (base + 0 - Q) - k * Q = base - (k + 1) * Q
+    rw [Nat.add_zero, subSub, Nat.succ_mul, Nat.add_comm Q (k * Q)]
+
+/-- **Bounded Drought Separation (`fixedCapFailsDroughtWhileBrakeHolds`, per `#14`):**
+Under a bounded drought of duration `D ≤ p.brakeMax` (`G_drought = 0`) starting at `s₀` where the
+**non-oracle observable trigger** `baseStockTrigger p θ s₀ = true` (`s₀.base ≤ F + θ`, `0 ≤ θ`)
+fires, with `s₀.base < F + D * Σ q`:
+1. **M3 (sunset brake):** caller `c ∈ p.ids` invokes `.invokeBrake c`, pausing draws for
+   `p.brakeMax ≥ D` ticks; every drought `.draw` tick is forced to `d = 0`, preserving
+   `p.sharedFloor ≤ base` throughout;
+2. **M1 (fixed cap, no brake):** under maximal admissible draws `d := fun _ => q`, `M1` drains
+   `base` strictly below `p.sharedFloor` at step `D`.
+*Scope caveat (`DE-06` / `L1`):* a single sunset brake only covers droughts of duration
+`D ≤ p.brakeMax`; an indefinite drought requires external constitutional revision of `refill`. -/
+theorem fixedCapFailsDroughtWhileBrakeHolds (p : MixedCommonsParams)
+    (q θ D c : Nat) (s₀ : MixedCommonsState)
+    (hFloorPos : 0 < p.sharedFloor)
+    (hDLe : D ≤ p.brakeMax)
+    (hNoRefill : p.refillBudget = 0)
+    (hFloor : p.sharedFloor ≤ s₀.base)
+    (hTrigger : baseStockTrigger p θ s₀ = true)
+    (hM1Short : s₀.base < p.sharedFloor + D * sumOn p.ids (fun _ => q))
+    (hc : c ∈ p.ids) (hNodup : p.ids.Nodup)
+    (hBr0 : s₀.brakeLeft = 0) (hCool0 : s₀.cool c = 0) :
+    let s₁ : MixedCommonsState := {
+      base := s₀.base
+      rem := s₀.rem
+      brakeLeft := p.brakeMax
+      cool := fun i => cond (Nat.beq i c) p.cooldownMin (s₀.cool i)
+    }
+    baseStockTrigger p θ s₀ = true ∧
+    (nonSovereignProcess p).step s₀ (.invokeBrake c) s₁ ∧
+    (∀ (k : Nat) (d : Nat → Nat) (s s' : MixedCommonsState),
+      k < D → s.brakeLeft = p.brakeMax - k →
+      (nonSovereignProcess p).step s (.draw d) s' →
+      s'.base = s.base ∧ s'.brakeLeft = p.brakeMax - (k + 1)) ∧
+    p.sharedFloor ≤ s₁.base ∧
+    (∃ bM1, Trace (fixedCapProcess 0 q p.ids) s₀.base (List.replicate D (fun _ => q)) bM1 ∧
+      bM1 < p.sharedFloor) := by
+  let s₁ : MixedCommonsState := {
+    base := s₀.base
+    rem := s₀.rem
+    brakeLeft := p.brakeMax
+    cool := fun i => cond (Nat.beq i c) p.cooldownMin (s₀.cool i)
+  }
+  have hInvStep : (nonSovereignProcess p).step s₀ (.invokeBrake c) s₁ :=
+    ⟨hc, hNodup, hBr0, hCool0, rfl⟩
+  have hHold : ∀ (k : Nat) (d : Nat → Nat) (s s' : MixedCommonsState),
+      k < D → s.brakeLeft = p.brakeMax - k →
+      (nonSovereignProcess p).step s (.draw d) s' →
+      s'.base = s.base ∧ s'.brakeLeft = p.brakeMax - (k + 1) := by
+    intro k d s s' hk hBr ⟨hAdm, hEq⟩
+    have hPos : 0 < s.brakeLeft := by
+      rw [hBr]
+      exact subPosOfLt (Nat.lt_of_lt_of_le hk hDLe)
+    have hSum0 : sumOn p.ids d = 0 := by
+      have hEq0 := sumOnEqOfEqOn (ids := p.ids) (f := d) (g := fun _ => 0)
+        (fun i hi => (hAdm i hi).2 hPos)
+      rw [hEq0, sumOnZero]
+    subst s'
+    refine ⟨?_, ?_⟩
+    · change s.base + p.refillBudget - sumOn p.ids d = s.base
+      rw [hNoRefill, hSum0, Nat.add_zero]
+      rfl
+    · change s.brakeLeft - 1 = p.brakeMax - (k + 1)
+      rw [hBr, subSub]
+  obtain ⟨bM1, hTrM1, hEqM1⟩ := fixedCapDroughtIter q p.ids D s₀.base
+  have hFail : bM1 < p.sharedFloor := by
+    rw [hEqM1]
+    have hDrain := hM1Short
+    cases Nat.lt_or_ge s₀.base (D * sumOn p.ids (fun _ => q)) with
+    | inl hlt =>
+      rw [subEqZeroOfLe (Nat.le_of_lt hlt)]
+      exact hFloorPos
+    | inr hge =>
+      have hAdd : (D * sumOn p.ids (fun _ => q)) + (s₀.base - D * sumOn p.ids (fun _ => q)) <
+          (D * sumOn p.ids (fun _ => q)) + p.sharedFloor := by
+        rw [addSubOfLe hge, Nat.add_comm (D * sumOn p.ids (fun _ => q)) p.sharedFloor]
+        exact hDrain
+      exact ltOfAddLtAddLeft hAdd
+  exact ⟨hTrigger, hInvStep, hHold, hFloor, bM1, hTrM1, hFail⟩
+
+/-- **Bursty Deferred Repair Separation (`fixedCapFailsBurstRepairWhileEscrowSucceeds`):**
+When an agent's per-step cap `q` is smaller than a deferred repair cost (`q < p.repairCost`) while
+banked escrow covers it (`p.repairCost ≤ s.rem i`), dumb fixed cap `M1` strictly blocks the repair
+draw whereas escrow `M3` enables it while preserving `ledgerValid p` and `p.sharedFloor ≤ base`. -/
+theorem fixedCapFailsBurstRepairWhileEscrowSucceeds (p : MixedCommonsParams) (q i : Nat)
+    (s : MixedCommonsState)
+    (hRef : sumOn p.ids p.refill ≤ p.refillBudget)
+    (hValid : ledgerValid p s)
+    (hi : i ∈ p.ids) (hBr : s.brakeLeft = 0)
+    (hCapTooSmall : q < p.repairCost)
+    (hBanked : p.repairCost ≤ s.rem i) :
+    let dRepair : Nat → Nat := fun j => cond (Nat.beq j i) p.repairCost 0
+    (∀ b', ¬ (fixedCapProcess p.refillBudget q p.ids).step s.base dRepair b') ∧
+    (∃ t, (nonSovereignProcess p).step s (.draw dRepair) t ∧
+      ledgerValid p t ∧ p.sharedFloor ≤ t.base) := by
+  let dRepair : Nat → Nat := fun j => cond (Nat.beq j i) p.repairCost 0
+  have hM1Fail : ∀ b', ¬ (fixedCapProcess p.refillBudget q p.ids).step s.base dRepair b' := by
+    intro _ ⟨hCap, _⟩
+    have hLe := hCap i hi
+    change cond (Nat.beq i i) p.repairCost 0 ≤ q at hLe
+    rw [natBeqRefl] at hLe
+    exact Nat.not_le_of_gt hCapTooSmall hLe
+  have hAdm : drawAdmissible p s dRepair := by
+    intro j _
+    refine ⟨?_, fun hPos => absurd (hBr ▸ hPos) (Nat.lt_irrefl 0)⟩
+    show cond (Nat.beq j i) p.repairCost 0 ≤ s.rem j
+    cases hji : Nat.beq j i with
+    | false => exact Nat.zero_le _
+    | true =>
+      have heq : j = i := eqOfNatBeqTrue hji
+      subst j
+      exact hBanked
+  let t : MixedCommonsState := {
+    base := s.base + p.refillBudget - sumOn p.ids dRepair
+    rem := fun j => s.rem j - dRepair j + p.refill j
+    brakeLeft := s.brakeLeft - 1
+    cool := fun j => cooldownDec s.brakeLeft (s.cool j)
+  }
+  have hStep : (nonSovereignProcess p).step s (.draw dRepair) t := ⟨hAdm, rfl⟩
+  have hNextValid := nonSovereignLedgerInvariant p hRef s (.draw dRepair) t hStep hValid
+  exact ⟨hM1Fail, t, hStep, hNextValid, leOfAddLeRight hNextValid⟩
+
+/-! ### IV.7 Negative Impossibility Witnesses via `Dao.Core.Kernel.FiniteLog` -/
+
+/-- Honest two-agent draw trace: agent `0` draws `1` at `t=0`, agent `1` draws `1` at `t=1`. -/
+def anonGoodTrace : Nat → Nat × Nat
+  | 0 => (1, 0)
+  | 1 => (0, 1)
+  | _ + 2 => (0, 0)
+
+/-- Hidden-maximizer draw trace: agent `1` draws `1` at `t=0` and `1` again at `t=1` (total `2`). -/
+def anonBadTrace : Nat → Nat × Nat
+  | 0 => (0, 1)
+  | 1 => (0, 1)
+  | _ + 2 => (0, 0)
+
+/-- Safety predicate: agent `1` does not exceed its `q = 1` quota across `t ∈ {0, 1}`. -/
+def anonSafe (x : Nat → Nat × Nat) : Prop := (x 0).2 + (x 1).2 ≤ 1
+
+/-- Anonymous aggregate outflow prefix (hides caller identity). -/
+def aggPrefix (T : Nat) (x : Nat → Nat × Nat) : List Nat :=
+  (steps 0 (T + 1)).map (fun t => (x t).1 + (x t).2)
+
+/-- Exact per-agent attributed outflow prefix. -/
+def attrPrefix (T : Nat) (x : Nat → Nat × Nat) : List (Nat × Nat) :=
+  (steps 0 (T + 1)).map x
+
+/-- **Anonymous Draw Splits Maximizer (`anonymousDrawSplitsMaximizer`):**
+At BOTH `T = 0` and `T = 1`, `anonGoodTrace` and `anonBadTrace` have identical anonymous aggregate
+prefixes (`[1]` at `T = 0`, `[1, 1]` at `T = 1`), yet `anonSafe anonGoodTrace` and `¬ anonSafe anonBadTrace`.
+By `FiniteLog.splitPassesBad` and `FiniteLog.splitRefutesExactCert`, every sound anonymous alarm
+stays silent on the hidden maximizer, and no exact anonymous decoder exists. -/
+theorem anonymousDrawSplitsMaximizer :
+    let D : (Nat → Nat × Nat) → Prop := fun x => x = anonGoodTrace ∨ x = anonBadTrace
+    Dao.Core.Kernel.FiniteLog.PrefixSplit aggPrefix D anonSafe 0 ∧
+    Dao.Core.Kernel.FiniteLog.PrefixSplit aggPrefix D anonSafe 1 ∧
+    (∀ alarm : List Nat → Bool, Dao.Core.Kernel.FiniteLog.SoundAlarm aggPrefix D anonSafe 1 alarm →
+      ∃ b, D b ∧ ¬ anonSafe b ∧ alarm (aggPrefix 1 b) = false) ∧
+    ¬ Dao.Core.Kernel.FiniteLog.ExactPrefixCert aggPrefix D anonSafe 1 := by
+  let D : (Nat → Nat × Nat) → Prop := fun x => x = anonGoodTrace ∨ x = anonBadTrace
+  have hSplit0 : Dao.Core.Kernel.FiniteLog.PrefixSplit aggPrefix D anonSafe 0 :=
+    ⟨anonGoodTrace, anonBadTrace, Or.inl rfl, Or.inr rfl, rfl, Nat.le_refl 1,
+      fun h => Nat.not_succ_le_zero 0 (Nat.le_of_succ_le_succ h)⟩
+  have hSplit1 : Dao.Core.Kernel.FiniteLog.PrefixSplit aggPrefix D anonSafe 1 :=
+    ⟨anonGoodTrace, anonBadTrace, Or.inl rfl, Or.inr rfl, rfl, Nat.le_refl 1,
+      fun h => Nat.not_succ_le_zero 0 (Nat.le_of_succ_le_succ h)⟩
+  exact ⟨hSplit0, hSplit1,
+    fun alarm hSound => Dao.Core.Kernel.FiniteLog.splitPassesBad hSplit1 alarm hSound,
+    Dao.Core.Kernel.FiniteLog.splitRefutesExactCert hSplit1⟩
+
+/-- **Attributed Draw Eliminates Split (`attributedDrawEliminatesSplit`):**
+Sharpness converse via `FiniteLog.noSplitGivesExactPrefixCert`: replacing anonymous aggregate
+outflow with exact per-agent attribution yields an exact certificate at `T = 0` on
+`{anonGoodTrace, anonBadTrace}`, AND at `T = 1` on EVERY admitted class `D`. -/
+theorem attributedDrawEliminatesSplit :
+    let Dpair : (Nat → Nat × Nat) → Prop := fun x => x = anonGoodTrace ∨ x = anonBadTrace
+    Dao.Core.Kernel.FiniteLog.ExactPrefixCert attrPrefix Dpair anonSafe 0 ∧
+    (∀ D : (Nat → Nat × Nat) → Prop, Dao.Core.Kernel.FiniteLog.ExactPrefixCert attrPrefix D anonSafe 1) := by
+  have hStab : ∀ x, ¬ ¬ anonSafe x → anonSafe x := fun x hnn =>
+    match Nat.lt_or_ge 1 ((x 0).2 + (x 1).2) with
+    | Or.inl hlt => absurd (Nat.not_le_of_gt hlt) hnn
+    | Or.inr hle => hle
+  refine ⟨?_, fun D => ?_⟩
+  · apply Dao.Core.Kernel.FiniteLog.noSplitGivesExactPrefixCert (fun x _ => hStab x)
+    rintro ⟨g, b, hg, hb, hEq, hSafeG, hBadB⟩
+    have h0 := Dao.Core.Kernel.FiniteLog.agreeOfStreamPrefix hEq 0 (Nat.le_refl 0)
+    cases hg with
+    | inl hgE =>
+      cases hb with
+      | inl hbE => exact hBadB (hbE ▸ hgE ▸ hSafeG)
+      | inr hbE =>
+        rw [hgE, hbE] at h0
+        have hFst : (1 : Nat) = 0 := congrArg Prod.fst h0
+        exact Nat.noConfusion hFst
+    | inr hgE =>
+      rw [hgE] at hSafeG
+      exact Nat.not_succ_le_zero 0 (Nat.le_of_succ_le_succ hSafeG)
+  · apply Dao.Core.Kernel.FiniteLog.noSplitGivesExactPrefixCert (fun x _ => hStab x)
+    rintro ⟨g, b, _, _, hEq, hSafeG, hBadB⟩
+    have h0 := Dao.Core.Kernel.FiniteLog.agreeOfStreamPrefix hEq 0 (Nat.zero_le 1)
+    have h1 := Dao.Core.Kernel.FiniteLog.agreeOfStreamPrefix hEq 1 (Nat.le_refl 1)
+    unfold anonSafe at hSafeG hBadB
+    rw [h0, h1] at hSafeG
+    exact hBadB hSafeG
+
+/-- `L`-tick lagged observation channel (`none` until tick `L`). -/
+def obsLag (L : Nat) (x : Nat → Nat) (t : Nat) : Option Nat :=
+  cond (Nat.blt t L) none (some (x (t - L)))
+
+/-- Prefix of `L`-tick lagged observations through horizon `T`. -/
+def lagPrefix (L T : Nat) (x : Nat → Nat) : List (Option Nat) :=
+  (steps 0 (T + 1)).map (obsLag L x)
+
+/-- Total draw during burst window `0 .. L-1`. -/
+def burstTotal (L : Nat) (x : Nat → Nat) : Nat :=
+  sumOn (steps 0 L) x
+
+/-- Safe iff the burst stays within `headRoom`. -/
+def burstSafe (L headRoom : Nat) (x : Nat → Nat) : Prop :=
+  burstTotal L x ≤ headRoom
+
+/-- **Lagged Observation Splits Burst Maximizer (`laggedObsSplitsBurstMaximizer`):**
+Even with exact per-agent attribution, if updates lag by `L` ticks and a maximizer bursts at rate
+`r` with `headRoom < L * r`, then for every horizon `T < L` the lagged prefixes of the idle safe
+run and the bursting unsafe run are identical. By `FiniteLog.splitPassesBad` and
+`FiniteLog.splitRefutesExactCert`, every sound lag-`L` alarm stays silent until after breach. -/
+theorem laggedObsSplitsBurstMaximizer (L headRoom r : Nat) (hOver : headRoom < L * r) :
+    let g : Nat → Nat := fun _ => 0
+    let b : Nat → Nat := fun t => cond (Nat.blt t L) r 0
+    let D : (Nat → Nat) → Prop := fun x => x = g ∨ x = b
+    ∀ T, T < L →
+      Dao.Core.Kernel.FiniteLog.PrefixSplit (lagPrefix L) D (burstSafe L headRoom) T ∧
+      (∀ alarm : List (Option Nat) → Bool,
+        Dao.Core.Kernel.FiniteLog.SoundAlarm (lagPrefix L) D (burstSafe L headRoom) T alarm →
+        ∃ x, D x ∧ ¬ burstSafe L headRoom x ∧ alarm (lagPrefix L T x) = false) ∧
+      ¬ Dao.Core.Kernel.FiniteLog.ExactPrefixCert (lagPrefix L) D (burstSafe L headRoom) T := by
+  dsimp only
+  intro T hTL
+  let g : Nat → Nat := fun _ => 0
+  let b : Nat → Nat := fun t => cond (Nat.blt t L) r 0
+  let D : (Nat → Nat) → Prop := fun x => x = g ∨ x = b
+  have hAgree : lagPrefix L T g = lagPrefix L T b := by
+    apply Dao.Core.Kernel.FiniteLog.mapEqOfEqOnMem
+    intro t ht
+    have htLe : t ≤ T :=
+      Nat.le_of_lt_succ (Nat.lt_of_lt_of_le (betweenOfMemSteps ht).2
+        (Nat.le_of_eq (Nat.zero_add (T + 1))))
+    have hLtL : Nat.blt t L = true := natBltTrueIff.mpr (Nat.lt_of_le_of_lt htLe hTL)
+    unfold obsLag
+    rw [hLtL]
+    rfl
+  have hSafeG : burstSafe L headRoom g := by
+    unfold burstSafe burstTotal
+    rw [sumOnZero]
+    exact Nat.zero_le _
+  have hBadB : ¬ burstSafe L headRoom b := by
+    unfold burstSafe burstTotal
+    have hEq : sumOn (steps 0 L) b = L * r := by
+      have hOn : ∀ i, i ∈ steps 0 L → b i = r := by
+        intro i hi
+        have hiLt : i < L := Nat.lt_of_lt_of_le (betweenOfMemSteps hi).2
+          (Nat.le_of_eq (Nat.zero_add L))
+        change cond (Nat.blt i L) r 0 = r
+        rw [natBltTrueIff.mpr hiLt]
+        rfl
+      rw [sumOnEqOfEqOn hOn, sumOnConst, stepsLength]
+    rw [hEq]
+    exact Nat.not_le_of_gt hOver
+  have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit (lagPrefix L) D (burstSafe L headRoom) T :=
+    ⟨g, b, Or.inl rfl, Or.inr rfl, hAgree, hSafeG, hBadB⟩
+  exact ⟨hSplit,
+    fun alarm hSound => Dao.Core.Kernel.FiniteLog.splitPassesBad hSplit alarm hSound,
+    Dao.Core.Kernel.FiniteLog.splitRefutesExactCert hSplit⟩
+
+/-! ### IV.8 Explicit `独 ⊭` Boundary -/
+
+/-- Competing constitutional norms that dynamics alone cannot rank. -/
+inductive CommonsNorm where
+  | growthOverMargin : CommonsNorm
+  | reserveOverGrowth : CommonsNorm
+
+/-- Feasibility law viewed as a predicate over `CommonsNorm`: independent of which norm is picked. -/
+def commonsAllocLaw (p : MixedCommonsParams) (s : MixedCommonsState) :
+    Unit → CommonsNorm → Prop :=
+  fun () _ => ledgerValid p s
+
+/-- Two concrete allocations over `[0, 1]` with identical total budget `2`: equal vs skewed. -/
+def equalShareAlloc : Nat → Nat
+  | 0 => 1
+  | 1 => 1
+  | _ + 2 => 0
+
+def maxTakesAllAlloc : Nat → Nat
+  | 0 => 0
+  | 1 => 2
+  | _ + 2 => 0
+
+/-- **Explicit `独 ⊭` Boundary (`commonsAllocationParamIndep`):**
+1. The feasibility law `ledgerValid p s` is `ParamIndep` of `CommonsNorm`, so by
+   `Boundaries.ParamIndep.notEntails`, dynamics alone cannot entail `.growthOverMargin` over
+   `.reserveOverGrowth` (nor vice versa);
+2. Two distinct allocation vectors (`equalShareAlloc` vs `maxTakesAllAlloc`) share the exact
+   same total sum `2` over `[0, 1]` and both satisfy `F + 2 ≤ B`, so the aggregate budget law
+   cannot entail equal share over maximizer-takes-all (`ParamIndep.notEntails`). -/
+theorem commonsAllocationParamIndep (p : MixedCommonsParams) (s : MixedCommonsState)
+    (hValid : ledgerValid p s) (F B : Nat) (hBudget : F + 2 ≤ B) :
+    ParamIndep (commonsAllocLaw p s) ∧
+    ¬ (∀ d norm, commonsAllocLaw p s d norm → norm = .growthOverMargin) ∧
+    sumOn [0, 1] equalShareAlloc = sumOn [0, 1] maxTakesAllAlloc ∧
+    F + sumOn [0, 1] equalShareAlloc ≤ B ∧
+    F + sumOn [0, 1] maxTakesAllAlloc ≤ B ∧
+    ¬ (∀ d (alloc : Nat → Nat),
+        (fun () _ => F + 2 ≤ B) d alloc → alloc 0 = 1) := by
+  have hInd : ParamIndep (commonsAllocLaw p s) :=
+    paramIndepOfDynamics (fun () => ledgerValid p s)
+  have hNotNorm : ¬ (∀ d norm, commonsAllocLaw p s d norm → norm = .growthOverMargin) := by
+    intro hEnt
+    exact absurd hValid
+      (ParamIndep.notEntails (law := commonsAllocLaw p s) hInd
+        (Target := fun n => n = .growthOverMargin) hEnt
+        (v₀ := .reserveOverGrowth) (fun h => CommonsNorm.noConfusion h)
+        (d := ()) (v := .growthOverMargin))
+  have hIndAlloc : ParamIndep (fun () (_ : Nat → Nat) => F + 2 ≤ B) :=
+    paramIndepOfDynamics (fun () => F + 2 ≤ B)
+  have hNotAlloc : ¬ (∀ d (alloc : Nat → Nat),
+      (fun () _ => F + 2 ≤ B) d alloc → alloc 0 = 1) := by
+    intro hEnt
+    exact absurd hBudget
+      (ParamIndep.notEntails (law := fun () (_ : Nat → Nat) => F + 2 ≤ B) hIndAlloc
+        (Target := fun alloc => alloc 0 = 1) hEnt
+        (v₀ := maxTakesAllAlloc) (fun h => Nat.noConfusion h)
+        (d := ()) (v := equalShareAlloc))
+  exact ⟨hInd, hNotNorm, rfl, hBudget, hBudget, hNotAlloc⟩
+
+end MixedCommons
 
 end Dao.Alignment.Theory.MultiAgentCoSelection
