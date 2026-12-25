@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `345`
-- Axiom tiers: `233` strict `#[]`, `0` legacy `.injEq` exempt, `91` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `92` `spine`, `233` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `350`
+- Axiom tiers: `233` strict `#[]`, `0` legacy `.injEq` exempt, `96` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `92` `spine`, `238` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `98` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -263,6 +263,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Dynamics.PhaseResponse`](Dao/Analysis/Dynamics/PhaseResponse.lean) | What a bank of linear oscillators misses about a squared signal | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.RecentInput`](Dao/Analysis/Dynamics/RecentInput.lean) | Recovering the latest of two inputs from decaying sums | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.ReciprocalResponse`](Dao/Analysis/Dynamics/ReciprocalResponse.lean) | Which side of a reciprocal response survives? | — | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.SpectralBlanketCheeger`](Dao/Analysis/Dynamics/SpectralBlanketCheeger.lean) | Coordinate-Free Spectral Blankets, Two-Sided Cheeger Inequality, and Equivariant Plasticity | `twoSidedDiscreteCheeger`, `equivariantHebbianFlowConstPreservesExpander`, `equivariantHebbianFlowCondensation`, `thermalHomogenizeDestroysBlanketWall`, `obsBFiberSplitIffPosConductance`, `spectralBlanketFiniteLogWall`, `spectralBlanketEvaluativeNonEntailment` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.SwitchedContractionViability`](Dao/Analysis/Dynamics/SwitchedContractionViability.lean) | Switched Contraction, Equivariant Feedback & Sylvester Conditioning | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.SymmetryFlowBridge`](Dao/Analysis/Dynamics/SymmetryFlowBridge.lean) | Linear Representations, Invariant Decoupling & Continuous-Time Flows | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.SymplecticPoisson`](Dao/Analysis/Dynamics/SymplecticPoisson.lean) | Symplectic Geometry, Poisson Brackets & Hamiltonian Flows | — | Mathlib 3-ax | — | extension | — |
@@ -344,10 +345,13 @@ that the header does not name one yet.
 | [`Dao.Learning.Neural.CompressionBridge`](Dao/Learning/Neural/CompressionBridge.lean) | Parametric `ε`-Bridge, Readout Bisimulation & Surgical Resolution | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.EoSConeProjection`](Dao/Learning/Neural/EoSConeProjection.lean) | Multi-Eigenvalue EoS Cone Projection & Mode-Selection LCP | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.EoSHypocoerciveTube`](Dao/Learning/Neural/EoSHypocoerciveTube.lean) | Multi-Eigenvalue EoS Hypocoercive Tube & Escape Wall | — | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.GenesisChain`](Dao/Learning/Neural/GenesisChain.lean) | Unified Genesis Mechanism Chain: Symmetry Breaking, Spectral Discovery, and Cheeger Blanket Condensation | `symmetryBreakDrivesEquivariantBlanketCondensation`, `spectralDiscoveryToTrackingChain`, `tripleNoFreeGenesisWalls`, `genesisChainConcreteWitness` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.NonlinearSpectralDiscovery`](Dao/Learning/Neural/NonlinearSpectralDiscovery.lean) | Rotation-Invariant Nonlinear Spectral Discovery and Finite-Sample Ladder Walls | `secondOrderSteinRotateLaw`, `secondOrderSteinBilinearOfIsotropic4`, `steinRank2OpOrthogonalInvariant`, `finiteSampleChebyshevNCrit`, `degreeDHypercubeLeCamSampleFloor`, `driftVelocityCadenceOutrunsGapMargin` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.ResidualAndNorm`](Dao/Learning/Neural/ResidualAndNorm.lean) | Residual Streams, RMSNorm, AdamW & Edge of Stability | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.ResidualReadout`](Dao/Learning/Neural/ResidualReadout.lean) | When can a preserved difference become visible? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.SuperpositionAndLoRA`](Dao/Learning/Neural/SuperpositionAndLoRA.lean) | Head Nullspace, Superposition, ReLU Kink & LoRA Rank | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.SymmetrySplitting`](Dao/Learning/Neural/SymmetrySplitting.lean) | When identical units under one shared signal split into different roles | — | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.SymmetrySplittingDynamics`](Dao/Learning/Neural/SymmetrySplittingDynamics.lean) | Role-free symmetry-breaking trajectories, phase boundaries, and observation splits | `transversePhaseDichotomy`, `nlBreakingFiniteSeparation`, `nlSplittingBreaksClosedInputIntrinsic`, `finiteLogCannotCertifyNoBreak`, `symmetryDynamicsDoesNotEntailNorm` | Mathlib 3-ax | — | extension | — |
 
 ### R3 Systemic · import lists
 
@@ -365,6 +369,7 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
+| [`Dao.Alignment.Bridges.GenesisMechanismBridge`](Dao/Alignment/Bridges/GenesisMechanismBridge.lean) | Bridge Between Endogenous Genesis Mechanisms and Alignment Boundaries | `originAmplificationComplementarity`, `internalGenesisDoesNotReplaceExternalDissentPort`, `genesisMechanismBridgeConcreteWitness` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | Projected reports and a catalogue of mechanistic examples | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 
 ### R3 Systemic · Evidence

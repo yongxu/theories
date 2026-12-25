@@ -55,6 +55,16 @@
 - **后续冻结约定**：自 2026-12-25 起，**冻结新建独立的 `formal/Dao/Alignment/Theory/*.lean` 模块**，除非某模块为现役运行时规格所直接必需，或按 [`AGENTS.md#one-library`](../../AGENTS.md#one-library) 用于替换/退役现有模块。
 - **账本同步注**：§6 公共账本草稿中的主体条目已分别通过 `ca5ef9eb69` 与本轮同步落地至 [`docs/LOOP.md`](../LOOP.md)、[`docs/LOOP-NOTES.md`](../LOOP-NOTES.md) 与 [`docs/design/README.md`](README.md)。
 
+### 2026-12-26 进展注记：`Q14-Mechanism` 形式理论正半边补齐与对齐边界衔接
+
+- **遵守模块冻结约定**：本轮在纯数学机制侧补齐 `Q14-Mechanism` 正半边与三重上限时，**零新增 `formal/Dao/Alignment/Theory/*.lean` 独立模块**；新增 5 个 Mathlib 扩展模块均落在其各自所属层级：
+  1. [`formal/Dao/Analysis/Dynamics/SpectralBlanketCheeger.lean`](../../formal/Dao/Analysis/Dynamics/SpectralBlanketCheeger.lean)（Rank 1）：坐标无关谱毯、双侧离散 Cheeger 不等式、无块参数等变局部 Hebbian 凝结 vs. 膨胀图/热均匀化壁垒；
+  2. [`formal/Dao/Learning/Neural/SymmetrySplittingDynamics.lean`](../../formal/Dao/Learning/Neural/SymmetrySplittingDynamics.lean)（Rank 2）：零角色菜单的精确非线性 2-单元对称破缺有限步分离与打破对角线 `Observation.Closed` 盲区，对偶无私有微扰与无曲率锁死；
+  3. [`formal/Dao/Learning/Neural/NonlinearSpectralDiscovery.lean`](../../formal/Dao/Learning/Neural/NonlinearSpectralDiscovery.lean)（Rank 2）：旋转不变二阶 Stein 算子恢复、Chebyshev 有限样本集中与可行追踪走廊，对偶 3 次交互盲区、度-$d$ 超立方体指数 Le Cam 样本下界与移动目标漂移/储备挤压墙；
+  4. [`formal/Dao/Learning/Neural/GenesisChain.lean`](../../formal/Dao/Learning/Neural/GenesisChain.lean)（Rank 2）：端到端把 `nlTraj` 直接喂入无块参数等变 Hebbian 流（正分支以 `ε` 驱动谱毯凝结，对角线与超阈值 `γ > 1` 两反分支永久保持一致膨胀下界），并联立旋转不变谱涌现与三重无免费起源上限；
+  5. [`formal/Dao/Alignment/Bridges/GenesisMechanismBridge.lean`](../../formal/Dao/Alignment/Bridges/GenesisMechanismBridge.lean)（Rank 3 单向桥，与 `Mechanistic.lean` 并列）：在共享载体上证明**起源-放大互补律**（`originAmplificationComplementarity`：衔接 `EndogenousSplittingBoundary.noOriginOutsideSupport` 与 `populationSelectionSeparatesIff`）与**对齐不可替代律**（`internalGenesisDoesNotReplaceExternalDissentPort`：即便内部 `GenesisChain` 完整成功，对解耦承受者仍严格盲目，L5 不可擦除外部异议端口仍不可省）。
+- **诚实边界不变**：上述结果补齐的是 `Q14-Mechanism` 在显式数学前提下的形式理论正半边与硬上限；**不宣称**已在真实外部开放世界完成 `Q14` 经验闭合，[`docs/LOOP.md`](../LOOP.md) `L11` 维持 `open`、外部/GPU 实验维持 `paused`、合成 `Q14` 维持 `stopped`。
+
 ---
 
 ## 四、形式收口补丁与 `Q14-Mechanism` / `Q14-Alignment` 精确拆分边界

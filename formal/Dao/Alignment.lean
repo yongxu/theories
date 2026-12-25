@@ -123,8 +123,9 @@ import Dao.Alignment.Quantitative.ContactHistory
 import Dao.Alignment.Quantitative.ContextualProgress
 import Dao.Alignment.Quantitative.MarketRegimeDynamics
 
--- Sole One-Way Mechanistic Bridge (`Mathlib` 3-axiom; imports `Dao.Learning.*`)
+-- One-Way Mechanistic Bridges (`Mathlib` 3-axiom; import `Dao.Learning.*`)
 import Dao.Alignment.Bridges.Mechanistic
+import Dao.Alignment.Bridges.GenesisMechanismBridge
 
 /-!
 # Alignment, Governance, Runtime & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
