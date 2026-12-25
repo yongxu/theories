@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
   "generated_date": "2026-12-25",
-  "base_main_sha": "14155d05a9",
+  "base_main_sha": "ff39c4897c",
   "summary": {
-    "total_refs": 1595,
-    "distinct_objects": 1433,
-    "unique_only_refs": 878,
-    "unique_only_objects": 828,
+    "total_refs": 1599,
+    "distinct_objects": 1437,
+    "unique_only_refs": 882,
+    "unique_only_objects": 832,
     "in_main_or_v1_refs": 717,
     "in_main_or_v1_objects": 605,
     "duplicate_object_refs": 162,
     "reachability": {
       "both": 696,
       "main": 21,
-      "unique": 878
+      "unique": 882
     },
     "types": {
       "blob": 4,
-      "commit": 1591
+      "commit": 1595
     },
     "blob_refs": 4,
-    "commit_refs": 1591,
+    "commit_refs": 1595,
     "families": {
-      "named-historical": 785,
+      "named-historical": 789,
       "branch-cleanup-20261222": 191,
       "branches": 123,
       "worktree-prune": 104,
@@ -17665,6 +17665,50 @@
       "family": "named-historical",
       "subject": "fix(phase1): address Codex Astra and Claude Opus 5.6 review findings",
       "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/xing-legacy-meta-pre-retire-20261225"
+    },
+    {
+      "ref": "refs/salvage/meta-revision-pre-rebase-q11-drafts",
+      "short_ref": "meta-revision-pre-rebase-q11-drafts",
+      "object": "f3146d913fe7fe0690a96554065e74f1a84cba06",
+      "type": "commit",
+      "date": "2026-12-25",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "On swarm-meta-revision-runtime-a1b144d3: salvage: pre-existing q11 drafts in swarm-meta-revision-runtime-a1b144d3",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/meta-revision-pre-rebase-q11-drafts"
+    },
+    {
+      "ref": "refs/salvage/mirror-usability-pre-rebase-q11-drafts",
+      "short_ref": "mirror-usability-pre-rebase-q11-drafts",
+      "object": "5fffb911e642d9447dbdb22ee73846bc6631a888",
+      "type": "commit",
+      "date": "2026-12-25",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "On swarm-mirror-usability-1cba93fa: mirror-usability pre-rebase stale q11 drafts",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/mirror-usability-pre-rebase-q11-drafts"
+    },
+    {
+      "ref": "refs/salvage/q11-anticapture-canary-v2-orig-20261225",
+      "short_ref": "q11-anticapture-canary-v2-orig-20261225",
+      "object": "3f2f5f6743fd5f8ed43221cea79ff1b880d60c6a",
+      "type": "commit",
+      "date": "2026-12-25",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "empirical(q11-v2): single-shot held-out results and status manifest (Commit 2)",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/q11-anticapture-canary-v2-orig-20261225"
+    },
+    {
+      "ref": "refs/salvage/xing-eta-paramind-line-b-20261225",
+      "short_ref": "xing-eta-paramind-line-b-20261225",
+      "object": "051fc0b8465ae2060b404b601faf672dfc2931b4",
+      "type": "commit",
+      "date": "2026-12-25",
+      "reachability": "unique",
+      "family": "named-historical",
+      "subject": "salvage(xing): archive Line B XingEtaMeta and XingParamIndMeta verbatim (2026-12-25)",
+      "inspect_cmd": "git -c core.fsmonitor=false show --stat refs/salvage/xing-eta-paramind-line-b-20261225"
     }
   ]
 }

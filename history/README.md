@@ -94,7 +94,7 @@ Retired `formal/Dao/` wrappers and stitched conjunction bundles (`RET-01` `Dao.C
 
 ### View E · Raw Archive & Salvage Index (`RAW-ARCHIVE.md` & `SALVAGE-INDEX.json`)
 
-For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untouched in Git tags (`archive/v1-final` and `1,595` `refs/salvage/*` snapshots, **878** unique refs / **828** unique objects, `717` reachable, indexed in [`SALVAGE-INDEX.json`](SALVAGE-INDEX.json) and queryable via `history/query.py --salvage`), see [`RAW-ARCHIVE.md`](RAW-ARCHIVE.md).
+For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untouched in Git tags (`archive/v1-final` and `1,599` `refs/salvage/*` snapshots, **882** unique refs / **832** unique objects, `717` reachable, indexed in [`SALVAGE-INDEX.json`](SALVAGE-INDEX.json) and queryable via `history/query.py --salvage`), see [`RAW-ARCHIVE.md`](RAW-ARCHIVE.md).
 
 ### Wave 0 Archived Design Dossiers & Retired Protocols (`2026-12-22`)
 
