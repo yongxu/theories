@@ -69,6 +69,8 @@ Held-out seeds `19001–19010 × 400`, wall time `54 s`. Full table: [runs/heldo
 | `25` | **`1.0000`** | **`1.0000`** | **`0.4871`** (`esc_v=0, esc_s=1`) | `0.0000` |
 | `40` | **`1.0000`** | **`1.0000`** | **`0.4871`** (`esc_v=0, esc_s=1`) | `0.0000` |
 
+*Note:* `0.4871` is the **sampled** `R2·M4` escape rate (`360/739`; `runs/heldout_legA_table.md`'s header says `3dp` while formatting values to 4dp); the **exact** model value in `runs/heldout_legA.json` is `1/2 = 0.5000`.
+
 ## What this changes for Q11
 
 - **Mechanism trade-off sharpened (Leg A v2):** Adding `M5_OneOfNVeto` closes the missing steelman gap. In `R5` (`1H + 4C`), a 1-of-N unproven veto stops every harm (`escape = 0`) where `M0..M4` all fail (`escape = 1`), shifting the boundary to **escape vs. false-block DoS** (`R1` false-block rate `1.000`) and **requiring ≥1 saint** (`R3` escape `1.000`). Sweeping `B` confirms blind-canary deterrence is bounded by the briber's budget (`50/3` for `M3`, tightened to `44/3` for `M4` soft harm by its own unproven-flag deposit `f = 2`).
@@ -83,4 +85,4 @@ Held-out seeds `19001–19010 × 400`, wall time `54 s`. Full table: [runs/heldo
 - Full repository suites, Cargo builds, and Lean builds were not run (standalone directory).
 
 ---
-**Provenance / directory relocation note (2026-12-25):** Originally frozen at `bbb2043671` and executed once at `3f2f5f6743` (`refs/salvage/q11-anticapture-canary-v2-orig-20261225`) under `empirical/agents/q11-anticapture-v2/`, then relocated byte-for-byte unchanged (zero edits to any locked file or raw run) to `empirical/agents/q11-anticapture-canary-v2/` on merge to coexist with the concurrent Gate-0 dev calibration at `empirical/agents/q11-anticapture-v2/`.
+**Provenance / directory relocation note (2026-12-25):** Originally frozen at `bbb2043671` and executed once at `3f2f5f6743` (`refs/salvage/q11-anticapture-canary-v2-orig-20261225`) under `empirical/agents/q11-anticapture-v2/`; all 7 locked preregistration files and 4 raw run files were relocated byte-for-byte unchanged to `empirical/agents/q11-anticapture-canary-v2/` on merge to coexist with the concurrent Gate-0 dev calibration at `empirical/agents/q11-anticapture-v2/` (`RESULTS.md` appended this provenance note; `status.json` updated `experiment_id`, paths, and hashes).

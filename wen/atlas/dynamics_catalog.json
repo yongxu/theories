@@ -2816,8 +2816,7 @@
         "Dao.Alignment.Theory.ConcurrentHandoffBounds",
         "Dao.Alignment.Theory.ExitObligationAndEscape",
         "Dao.Alignment.Theory.RaceExitComparison",
-        "Dao.Alignment.Quantitative.MarketRegimeDynamics",
-        "Dao.Alignment.Theory.EndogenousSplittingBoundary"
+        "Dao.Alignment.Quantitative.MarketRegimeDynamics"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.EndogenousLockIn.TrialState",
