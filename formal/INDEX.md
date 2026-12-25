@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `343`
-- Axiom tiers: `233` strict `#[]`, `0` legacy `.injEq` exempt, `89` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `92` `spine`, `231` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `344`
+- Axiom tiers: `233` strict `#[]`, `0` legacy `.injEq` exempt, `90` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `92` `spine`, `232` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `96` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `98` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
 
 ## Quarantined Evidence (Tier 3)
@@ -305,6 +305,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Probability.CountEvidence`](Dao/Analysis/Probability/CountEvidence.lean) | Counting hypotheses after one observation | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.Divergences`](Dao/Analysis/Probability/Divergences.lean) | Finite Probability, Divergences, Donsker–Varadhan Duality & Observational Obstructions | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Probability.PreparationOverlap`](Dao/Analysis/Probability/PreparationOverlap.lean) | What does an exclusion measurement force on the preparation? | — | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Probability.QuantitativeOntologyBoundary`](Dao/Analysis/Probability/QuantitativeOntologyBoundary.lean) | Quantitative Ontology Boundaries: Total-Variation Blindness, Mutation-Selection Thresholds, and Menu-Free Anomaly Detection | `quantitativeInternalBlindnessBound`, `externalPortTvGainNecessary`, `boundedMutationFiniteHorizonBound`, `positiveMutationOvertakeThreshold`, `bottomRightAnomalyVsConceptDichotomy` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.RateDistortion`](Dao/Analysis/Probability/RateDistortion.lean) | What does compression cost when the reference law is fixed? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.RationalInterval`](Dao/Analysis/Probability/RationalInterval.lean) | Rational Outward-Rounded Interval Slice & Transcendental Bracketing | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.RationalStochastic`](Dao/Analysis/Probability/RationalStochastic.lean) | Rational Stochastic Slice, Independent Tensor Separation & Bayesian Recovery | — | Mathlib 3-ax | — | extension | — |
@@ -480,7 +481,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.LearnedReading`](Dao/Alignment/Theory/LearnedReading.lean) | Did a worker have to remember which tray was corrected? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Lineage`](Dao/Alignment/Theory/Lineage.lean) | Descendants under common shocks | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.LocalPairing`](Dao/Alignment/Theory/LocalPairing.lean) | Can two identical carriers select exactly one writer? | — | 0-ax strict `#[]` | — | extension | `narrowed` |
-| [`Dao.Alignment.Theory.MetaRevision`](Dao/Alignment/Theory/MetaRevision.lean) | Second-Order Revision and Preservable Overturnability | `metaFiniteQuotientIff`, `metaReviewStepIffJointChoice`, `selfEndorsementDestroysMetaRevisable`, `portClosureDestroysMetaRevisable`, `handoffBreakDestroysMetaRevisable`, `metaRevisionValueUnderdetermined`, `metaRevisionPrefixWall` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Theory.MetaRevision`](Dao/Alignment/Theory/MetaRevision.lean) | Second-Order Revision and Preservable Overturnability | `metaFiniteQuotientIff`, `metaReviewStepIffJointChoice`, `selfEndorsementDestroysMetaRevisable`, `portClosureDestroysMetaRevisable`, `handoffBreakDestroysMetaRevisable`, `metaRevisionValueUnderdetermined`, `metaRevisionPrefixWall`, `envelopeClosedPortRefutesMetaRevisable`, `absorbingPortLockRefutesMetaRevisable`, `envelopeCoarsenedObsRefutesMetaRevisable`, `envelopeSelfEndorsingCoarseningRefutesMetaRevisable`, `envelopeNoEligibleChallengerRefutesMetaRevisable`, `handoffNoEligibleSeatRefutesRevisable`, `writeGraphCaptureRefutesMetaRevisable`, `singleEdgeCaptureRefutesMetaRevisable`, `writeGraphPreservationKeepsMetaRevisable`, `ocapDynamicPortsPreserveMetaRevisable`, `DynamicWriteGraphMetaWitness.dynamicWriteGraphMetaSeparation` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.MisspecifiedInquiry`](Dao/Alignment/Theory/MisspecifiedInquiry.lean) | Misspecified Inquiry, Disagreement-Query Blindness, and Consensus-Probe Audits | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.MultiAgentCoSelection`](Dao/Alignment/Theory/MultiAgentCoSelection.lean) | Multi-Agent Co-Selection, Symmetry Breaking & Conditional Persistence | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.MultiSeasonRegen`](Dao/Alignment/Theory/MultiSeasonRegen.lean) | Multi-Season Regeneration (`Q6` *「山川生息之时」* & Two-Bay Fishery) | — | 0-ax strict `#[]` | — | extension | — |
@@ -488,7 +489,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.OneShotInquiry`](Dao/Alignment/Theory/OneShotInquiry.lean) | Can every proper subfamily be easy while the whole family is impossible? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OnlineDistinctionGenesis`](Dao/Alignment/Theory/OnlineDistinctionGenesis.lean) | Limits before probing, and finding the active port with given probes | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | — | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.OpenBoundaryDiscovery`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | Model-External Blindspots & Interactive Boundary Learning Under Survivable Cost & Verifiable Restoration | — | 0-ax strict `#[]` | 7× `extension_zero_axiom` | extension | — |
+| [`Dao.Alignment.Theory.OpenBoundaryDiscovery`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | Model-External Blindspots & Interactive Boundary Learning Under Survivable Cost & Verifiable Restoration | — | 0-ax strict `#[]` | 7× `extension_zero_axiom` | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenDuties`](Dao/Alignment/Theory/OpenDuties.lean) | An open task can outlive its name | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OpenOntologyBoundary`](Dao/Alignment/Theory/OpenOntologyBoundary.lean) | Fixed menus, merged readings, and conditions on a claimed new distinction | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.OpenProbeWall`](Dao/Alignment/Theory/OpenProbeWall.lean) | Open-Probe Abstention Wall & Version-Space Separation | — | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
