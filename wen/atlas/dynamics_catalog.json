@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 324,
+  "total_leaf_modules": 325,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -179,6 +179,7 @@
     "Dao.Analysis.Geometry.SignalDimension",
     "Dao.Analysis.Geometry.WillemsDissipative",
     "Dao.Analysis.Logic.AczelUniverse",
+    "Dao.Analysis.Logic.XingConsistency",
     "Dao.Analysis.Probability.Coding",
     "Dao.Analysis.Probability.CorrelatedPreparation",
     "Dao.Analysis.Probability.CountEvidence",
@@ -5717,7 +5718,7 @@
       "rank": "Core",
       "family": "07_walls_logic_particles",
       "title": "形演算之型保持与准入条件",
-      "summary": "Lean zero-axiom models of the dependent Xing calculus behind the Wen kernel across the frozen Gen-1 anchor (XingUnifiedMeta, XingConvSound, XingInferSound; lacks function eta, parameters, indices, and dependent fields), boundary counterexamples (XingEnvBoundary), and the active Gen-2 descriptive inductive stack (XingDesc, XingDescTyping, XingDescCheck). In Gen-1, one reduction step preserves typing in a well-formed environment, convertible terms join up to universe level with matching wall taint, general recursion is refused without its mark (and fix (x : Sort 0). x is not convertible to Sort 0), uConvFuelSound yields convertibility on yes (vacuous if definitions are open; no proves nothing), uInferFuelSound yields a typing derivation under well-formed signature/inductives/context (failure proves nothing), and XingEnvBoundary proves the necessity of large elimination gating, field universe bounds, and declaration ordering alongside naiveSubstBreaksTyping, nonPositiveInductiveRefutesConsistency, propLargeElimBreaksProofIrrelevance, and Nederpelt's untypedAnnotatedEtaBreaksCR (untyped eta on domain-annotated lambdas breaks Church-Rosser). In Gen-2, XingDesc models curried dependent inductive families (parameters, indices, dependent constructor fields, checked Hidden definitions, syntactic IndDescWf guards) and proves format-level strict positivity and parameter uniformity (indDescAlwaysStrictlyPositive, indDescAlwaysParamUniform, nonUniformCtorUnrepresentable, negArrowCtorUnrepresentable); XingDescTyping proves domain-erased beta-zeta-iota-delta-eta confluence (erConvChurchRosser), structural typing metatheory and type validity under DescEnvWf/DescEnvTypesWf/DescSigWf/DescSigDefsWf/DCtxWf (with DescEnvTypesWf.fieldsTyped enforcing exact declared constructor-field sorts, witnessed by emptyDescEnvTypesWf, falseDescEnvTypesWf, and badDeclaredFieldLvlRejected), wall taint monotonicity, typed iota-conversion dSubjectReductionTypedIota (taking RHS typing hR as a hypothesis), and full untyped DStep subject reduction under explicit DTypeInj (whose iotaStep field assumes untyped iota-preservation); XingDescCheck proves soundness of symbolic universe-level deciders (levelEqDecSound, levelLeqDecSound; returns false beyond 12 split params vs Python 20 raising and Rust 32 subject to fuel) and the eta-aware fuel-bounded bidirectional checker (dWhnfFuelSound, dConvFuelSound, dInferFuelSound, dCheckFuelSound under the well-formedness premises; none/false proves nothing). Relative consistency (Dao.Analysis.Logic.XingConsistency, bounded Sort 0..3 over AczelUniverse) is still in progress and not yet merged on main; strong normalization and refinement to Rust daoli-wen-li are not proved.",
+      "summary": "Lean zero-axiom models of the dependent Xing calculus behind the Wen kernel across the frozen Gen-1 anchor (XingUnifiedMeta, XingConvSound, XingInferSound; lacks function eta, parameters, indices, and dependent fields), boundary counterexamples (XingEnvBoundary), and the active Gen-2 descriptive inductive stack (XingDesc, XingDescTyping, XingDescCheck). In Gen-1, one reduction step preserves typing in a well-formed environment, convertible terms join up to universe level with matching wall taint, general recursion is refused without its mark (and fix (x : Sort 0). x is not convertible to Sort 0), uConvFuelSound yields convertibility on yes (vacuous if definitions are open; no proves nothing), uInferFuelSound yields a typing derivation under well-formed signature/inductives/context (failure proves nothing), and XingEnvBoundary proves the necessity of large elimination gating, field universe bounds, and declaration ordering alongside naiveSubstBreaksTyping, nonPositiveInductiveRefutesConsistency, propLargeElimBreaksProofIrrelevance, and Nederpelt's untypedAnnotatedEtaBreaksCR (untyped eta on domain-annotated lambdas breaks Church-Rosser). In Gen-2, XingDesc models curried dependent inductive families (parameters, indices, dependent constructor fields, checked Hidden definitions, syntactic IndDescWf guards) and proves format-level strict positivity and parameter uniformity (indDescAlwaysStrictlyPositive, indDescAlwaysParamUniform, nonUniformCtorUnrepresentable, negArrowCtorUnrepresentable); XingDescTyping proves domain-erased beta-zeta-iota-delta-eta confluence (erConvChurchRosser), structural typing metatheory and type validity under DescEnvWf/DescEnvTypesWf/DescSigWf/DescSigDefsWf/DCtxWf (with DescEnvTypesWf.fieldsTyped enforcing exact declared constructor-field sorts, witnessed by emptyDescEnvTypesWf, falseDescEnvTypesWf, and badDeclaredFieldLvlRejected), wall taint monotonicity, typed iota-conversion dSubjectReductionTypedIota (taking RHS typing hR as a hypothesis), and full untyped DStep subject reduction under explicit DTypeInj (whose iotaStep field assumes untyped iota-preservation); XingDescCheck proves soundness of symbolic universe-level deciders (levelEqDecSound, levelLeqDecSound; returns false beyond 12 split params vs Python 20 raising and Rust 32 subject to fuel) and the eta-aware fuel-bounded bidirectional checker (dWhnfFuelSound, dConvFuelSound, dInferFuelSound, dCheckFuelSound under the well-formedness premises; none/false proves nothing). Relative consistency for the bounded Sort 0..3 pure-WallMask.li fragment (excluding fix) is proved in Dao.Analysis.Logic.XingConsistency over AczelUniverse (D-ANAL-040, standard axioms [propext, Classical.choice, Quot.sound]); strong normalization, unbounded universes beyond Sort 3, and refinement to Rust daoli-wen-li are not proved.",
       "modules": [
         "Dao.Core.WenSemantics.XingUnifiedMeta",
         "Dao.Core.WenSemantics.XingEnvBoundary",
@@ -5940,7 +5941,7 @@
       "rank": "Analysis",
       "family": "07_walls_logic_particles",
       "title": "商化 Aczel 集合宇宙与索引归纳族",
-      "summary": "Quotiented Aczel iterative set universe ZFCSet with extensionality (zMemExt), an impredicative proposition universe zPropU separated from Kuratowski pairs by the three-element witness zStar, a bounded cumulative universe tower zU 0..3 closed under dependent products (zPi_mem_zU) with exact beta and eta equality (zBeta, zEta), level-0 impredicative Knaster-Tarski least fixed points (closure propIndPred_closed, inversion propIndPred_inv, and definitional Iff.rfl bridge zPropInd_lfp) with subsingleton large elimination (zPropSubsingleton_largeElim_iota), and level 1..3 small indexed well-founded trees with exact iota-reduction (zTypeInd_mem_zU, zTypeIndRec_iota). Standard axioms [propext, Classical.choice, Quot.sound] only (0 sorryAx); bounded to Sort 0..3 (not unbounded Sort n). The relative consistency bridge Dao.Analysis.Logic.XingConsistency connecting XingDesc/XingDescTyping/XingDescCheck to AczelUniverse is still in progress and not yet merged on main; strong normalization and Rust daoli-wen-li refinement are not proved.",
+      "summary": "Quotiented Aczel iterative set universe ZFCSet with extensionality (zMemExt), an impredicative proposition universe zPropU separated from Kuratowski pairs by the three-element witness zStar, a bounded cumulative universe tower zU 0..3 closed under dependent products (zPi_mem_zU) with exact beta and eta equality (zBeta, zEta), level-0 impredicative Knaster-Tarski least fixed points (closure propIndPred_closed, inversion propIndPred_inv, and definitional Iff.rfl bridge zPropInd_lfp) with subsingleton large elimination (zPropSubsingleton_largeElim_iota), and level 1..3 small indexed well-founded trees with exact iota-reduction (zTypeInd_mem_zU, zTypeIndRec_iota). Standard axioms [propext, Classical.choice, Quot.sound] only (0 sorryAx); bounded to Sort 0..3 (not unbounded Sort n). Consumed by Dao.Analysis.Logic.XingConsistency (D-ANAL-040) to prove bounded Sort 0..3 pure-WallMask.li relative consistency of XingDesc/XingDescTyping/XingDescCheck; strong normalization, unbounded universes beyond Sort 3, and Rust daoli-wen-li refinement are not proved.",
       "modules": [
         "Dao.Analysis.Logic.AczelUniverse"
       ],
@@ -5962,6 +5963,40 @@
         "Dao.Analysis.Logic.AczelUniverse.zPropSubsingleton_largeElim_iota",
         "Dao.Analysis.Logic.AczelUniverse.zTypeInd_mem_zU",
         "Dao.Analysis.Logic.AczelUniverse.zTypeIndRec_iota"
+      ],
+      "pillar": "none",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-040",
+      "rank": "Analysis",
+      "family": "07_walls_logic_particles",
+      "title": "有界纯理形演算相对一致性模型",
+      "summary": "Set-theoretic relative consistency model in AczelUniverse.ZFCSet.{3} (zU 0..3 tower) for a specifically defined pure-wall (WallMask.li, excluding fix), bounded-universe (Sort 0..3) fragment of the Gen-2 descriptive inductive calculus (XingDesc, XingDescTyping, XingDescCheck), covering dependent parameter/index telescopes, dependent constructor fields, function eta, impredicative Prop with empty/subsingleton large elimination, Type 0..2 indexed well-founded trees, bounded universe polymorphism, and transparent/checked Hidden definitions. All three consistency theorems require PureLiEnvWf 3 and PureLiSigWf 3 (checked definitions, declaration ordering, globally pure wall including DescSigWf.noAxiomLi forbidding pure-wall axioms, envWallLi, transitive constant-dependency stratification, bounded declaration typing against restricted envs/sigs, and noRecRef forbidding later fields/return indices from referencing earlier recursive fields—strictly stronger than DescEnvWf; note also PureLiSigWf.declTyped/IndDescTypedVal quantify over all valuations passing tmSortsOkVal, whose level-argument guard excludes polymorphic declarations like cast.{u} whose u=2 body needs Eq.{3} at level 4). Proves: (1) typing consistency xingPureLiConsistent over DHasTypeBound 3 (free universe params evaluated at 0; one-way embeddings dHasTypeBoundToDHasType, deqTmBoundToDEqTm); (2a) universe-bounded fuel checker consistency xingCheckerBoundConsistent over dCheckFuelBound 3 (conjoining the <=3 core with dCheckFuel); (2b) direct unmodified XingDescCheck.dCheckFuel consistency xingCheckerConsistent on tmLevelsLe 1 terms (evaluated at 0) under the additional SmallEnvSig1 premise (which excludes Type u-parameterized inductives such as List, Prod, Sum, Sigma, Trace, LTrace, OrderedScale—7 of the 15 flagship wenCoreDescEnv inductives—so SmallEnvSig1 wenCoreDescEnv sig is false for any sig); and unconditional non-vacuity witnesses concretePureLiConsistent, concreteCheckerBoundConsistent, and concreteCheckerConsistent on concreteEnv/concreteSig (the 5 concreteEnv inductives descFalse, descEq, descNat, descAnd, descExists plus checked Hidden definitions). Standard axioms [propext, Classical.choice, Quot.sound] only (0 sorryAx). Not proved: strong normalization, unbounded universes beyond Sort 3, non-li/fix fragments, or refinement to Rust daoli-wen-li.",
+      "modules": [
+        "Dao.Analysis.Logic.XingConsistency"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Logic.XingConsistency.DHasTypeBound",
+        "Dao.Analysis.Logic.XingConsistency.DEqTmBound",
+        "Dao.Analysis.Logic.XingConsistency.dHasTypeBoundToDHasType",
+        "Dao.Analysis.Logic.XingConsistency.deqTmBoundToDEqTm",
+        "Dao.Analysis.Logic.XingConsistency.SemModelOk",
+        "Dao.Analysis.Logic.XingConsistency.PureLiEnvWf",
+        "Dao.Analysis.Logic.XingConsistency.PureLiSigWf",
+        "Dao.Analysis.Logic.XingConsistency.dCheckFuelBound",
+        "Dao.Analysis.Logic.XingConsistency.tmLevelsLe",
+        "Dao.Analysis.Logic.XingConsistency.SmallEnvSig1",
+        "Dao.Analysis.Logic.XingConsistency.xingPureLiConsistent",
+        "Dao.Analysis.Logic.XingConsistency.xingCheckerBoundConsistent",
+        "Dao.Analysis.Logic.XingConsistency.xingCheckerConsistent",
+        "Dao.Analysis.Logic.XingConsistency.concretePureLiEnvWf",
+        "Dao.Analysis.Logic.XingConsistency.concretePureLiSigWf",
+        "Dao.Analysis.Logic.XingConsistency.concreteSmallEnvSig1",
+        "Dao.Analysis.Logic.XingConsistency.concretePureLiConsistent",
+        "Dao.Analysis.Logic.XingConsistency.concreteCheckerBoundConsistent",
+        "Dao.Analysis.Logic.XingConsistency.concreteCheckerConsistent"
       ],
       "pillar": "none",
       "wall": "none",

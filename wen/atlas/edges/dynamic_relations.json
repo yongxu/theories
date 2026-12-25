@@ -2680,7 +2680,21 @@
       "to": "D-ANAL-039",
       "type": "analogous_to",
       "evidence": "math_dual",
-      "note": "AczelUniverse provides the bounded Sort 0..3 extensional set universe (zPi/zBeta/zEta, impredicative zPropU with lfp and subsingleton large elimination, levels 1..3 indexed well-founded trees) designed to interpret the Gen-2 descriptive inductive calculus (XingDesc/XingDescTyping/XingDescCheck); the relative consistency bridge module XingConsistency is still in progress and not yet merged on main."
+      "note": "AczelUniverse provides the bounded Sort 0..3 extensional set universe (zPi/zBeta/zEta, impredicative zPropU with lfp and subsingleton large elimination, levels 1..3 indexed well-founded trees) used by XingConsistency (D-ANAL-040) to interpret the Gen-2 descriptive inductive calculus (XingDesc/XingDescTyping/XingDescCheck)."
+    },
+    {
+      "from": "D-CORE-094",
+      "to": "D-ANAL-040",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "XingConsistency imports XingDescCheck and interprets the bounded Sort 0..3 pure-WallMask.li fragment (excluding fix) in ZFCSet.{3}, proving xingPureLiConsistent, xingCheckerBoundConsistent, and direct tmLevelsLe 1 xingCheckerConsistent over SmallEnvSig1."
+    },
+    {
+      "from": "D-ANAL-039",
+      "to": "D-ANAL-040",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "XingConsistency imports AczelUniverse to construct SemModelOk in ZFCSet.{3} and establish bounded Sort 0..3 pure-WallMask.li relative consistency (standard axioms [propext, Classical.choice, Quot.sound] only)."
     }
   ]
 }

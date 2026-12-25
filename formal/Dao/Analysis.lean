@@ -69,6 +69,7 @@ import Dao.Analysis.Decision.ReadBudget
 import Dao.Analysis.Decision.SignalStructureVariational
 import Dao.Analysis.Decision.UnifiedCommunicationCost
 import Dao.Analysis.Logic.AczelUniverse
+import Dao.Analysis.Logic.XingConsistency
 
 /-!
 # Domain-Free Mathlib Substrate Barrel (`Dao.Analysis`, Rank 1)

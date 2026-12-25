@@ -2,15 +2,15 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **324/324**
+- Leaf Lean modules covered: **325/331**
 - Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
-- Dynamics catalog entries: **230** (mapped: **220**, `unmapped_yet`: **10**)
-- Lean anchors verified: **2422/2422**
+- Dynamics catalog entries: **231** (mapped: **220**, `unmapped_yet`: **11**)
+- Lean anchors verified: **2441/2441**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
-- Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **383** (isolated dynamics: **0**)
-- **L1+L2 Lexical Precision**: **170/230** total (**170/225** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **81**
+- Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **385** (isolated dynamics: **0**)
+- **L1+L2 Lexical Precision**: **170/231** total (**170/226** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **81**
 - Of the 213 compounds, **116** are names made here for a dynamic. **53** dynamics have an exact match only through such a name, which is no evidence that Chinese already says it.
 
 ## 4-Layer Architectural Coverage (`L1–L4` Disjoint)
@@ -19,24 +19,24 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 
 | Layer | Dynamics | Share |
 |---|---:|---:|
-| `L1_primitive` | 117 | 50.9% |
-| `L2_combinator` | 53 | 23.0% |
-| `L3_law` | 51 | 22.2% |
+| `L1_primitive` | 117 | 50.6% |
+| `L2_combinator` | 53 | 22.9% |
+| `L3_law` | 51 | 22.1% |
 | `L4_contract` | 6 | 2.6% |
-| `unrepresented` | 3 | 1.3% |
+| `unrepresented` | 4 | 1.7% |
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
-- Total edges: **383** | Isolated dynamics (degree 0): **0**
-- By type: `refines` **55**, `analogous_to` **24**, `instantiates` **60**, `lifts_to` **114**, `dual_of` **8**, `obstructs` **6**, `composes_with` **113**, `counter_regime_of` **3**
-- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **214**, `xmod_spine` **60**, `math_dual` **37**
+- Total edges: **385** | Isolated dynamics (degree 0): **0**
+- By type: `refines` **55**, `analogous_to` **24**, `instantiates` **60**, `lifts_to` **115**, `dual_of` **8**, `obstructs` **6**, `composes_with` **114**, `counter_regime_of` **3**
+- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **216**, `xmod_spine` **60**, `math_dual` **37**
 
 ## Coverage by Rank
 
 | Rank | Dynamics | Mapped | `unmapped_yet` |
 |---|---:|---:|---:|
 | Core | 96 | 96 | 0 |
-| Analysis | 39 | 38 | 1 |
+| Analysis | 40 | 38 | 2 |
 | Learning | 23 | 23 | 0 |
 | Alignment | 60 | 51 | 9 |
 | CrossRank | 12 | 12 | 0 |
@@ -92,6 +92,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Runtime.BitArithmetic` | Alignment | `zero` | `D-ALN-026`, `D-ALN-029` | 2 |
 | `Dao.Alignment.Runtime.ExtractorRefinement` | Alignment | `zero` | `D-ALN-028`, `D-XMOD-010` | 8 |
 | `Dao.Alignment.Runtime.GatedRuntime` | Alignment | `zero` | `D-ALN-019` | 2 |
+| `Dao.Alignment.Runtime.GovExecRefinement` | Alignment | `?` | MISSING | 0 |
 | `Dao.Alignment.Runtime.GovExecWasmCore` | Alignment | `zero` | `D-ALN-023` | 3 |
 | `Dao.Alignment.Runtime.GovExecWasmModule` | Alignment | `zero` | `D-ALN-023` | 3 |
 | `Dao.Alignment.Runtime.VerdictAdapters` | Alignment | `zero` | `D-ALN-024` | 6 |
@@ -102,6 +103,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Runtime.WasmAst` | Alignment | `zero` | `D-ALN-029` | 0 |
 | `Dao.Alignment.Runtime.WasmCodec` | Alignment | `zero` | `D-ALN-029`, `D-ALN-030` | 0 |
 | `Dao.Alignment.Runtime.WasmSemantics` | Alignment | `zero` | `D-ALN-030` | 0 |
+| `Dao.Alignment.Spine` | Alignment | `?` | MISSING | 0 |
 | `Dao.Alignment.Theory.AcquiredReading` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.AnonymousFeedback` **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.BrakeReview` | Alignment | `zero` | `D-ALN-015` | 4 |
@@ -124,12 +126,14 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.DiscreteSupportObstruction` | Alignment | `zero` | `D-ALN-004` | 8 |
 | `Dao.Alignment.Theory.DistinctionGenesis` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.DiversityPaceResilience` | Alignment | `zero` | `D-ALN-006` | 13 |
+| `Dao.Alignment.Theory.DynamicAntiCapture` | Alignment | `?` | MISSING | 0 |
 | `Dao.Alignment.Theory.EndogenousLockIn` | Alignment | `mathlib` | `D-ALN-005` | 3 |
 | `Dao.Alignment.Theory.EndogenousSplittingBoundary` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.ExitObligationAndEscape` | Alignment | `mathlib` | `D-ALN-005` | 3 |
 | `Dao.Alignment.Theory.GenerationalHandoff` | Alignment | `zero` | `D-ALN-018`, `D-XMOD-009` | 26 |
 | `Dao.Alignment.Theory.GenesisSeamBridge` | Alignment | `zero` | `D-ALN-060` | 0 |
 | `Dao.Alignment.Theory.GuardedScalar` | Alignment | `zero` | `D-ALN-054` | 19 |
+| `Dao.Alignment.Theory.HandoffMetaBridge` | Alignment | `?` | MISSING | 0 |
 | `Dao.Alignment.Theory.HandoffReports` | Alignment | `zero` | `D-ALN-018` | 5 |
 | `Dao.Alignment.Theory.HypergraphRegen` | Alignment | `zero` | `D-ALN-006` | 13 |
 | `Dao.Alignment.Theory.InquiryBoundary` | Alignment | `zero` | `D-ALN-001` | 5 |
@@ -234,11 +238,13 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Geometry.SignalDimension` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Geometry.WillemsDissipative` | Analysis | `mathlib` | `D-ANAL-016`, `D-ANAL-032` | 8 |
 | `Dao.Analysis.Logic.AczelUniverse` | Analysis | `mathlib` | `D-ANAL-039` | 0 |
+| `Dao.Analysis.Logic.XingConsistency` | Analysis | `mathlib` | `D-ANAL-040` | 0 |
 | `Dao.Analysis.Probability.Coding` | Analysis | `mathlib` | `D-ANAL-008` | 4 |
 | `Dao.Analysis.Probability.CorrelatedPreparation` | Analysis | `mathlib` | `D-ANAL-008` | 4 |
 | `Dao.Analysis.Probability.CountEvidence` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
 | `Dao.Analysis.Probability.Divergences` | Analysis | `mathlib` | `D-ANAL-008`, `D-ANAL-023`, `D-ANAL-024`, `D-ANAL-025`, `D-ANAL-026`, `D-XMOD-005`, `D-XMOD-007` | 27 |
 | `Dao.Analysis.Probability.PreparationOverlap` | Analysis | `mathlib` | `D-ANAL-008` | 4 |
+| `Dao.Analysis.Probability.QuantitativeOntologyBoundary` | Analysis | `?` | MISSING | 0 |
 | `Dao.Analysis.Probability.RateDistortion` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
 | `Dao.Analysis.Probability.RationalInterval` | Analysis | `mathlib` | `D-ANAL-020` | 2 |
 | `Dao.Analysis.Probability.RationalStochastic` | Analysis | `mathlib` | `D-ANAL-021` | 2 |
@@ -341,6 +347,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Structure.OpenInterfaceContracts` | Core | `zero` | `D-CORE-044` | 8 |
 | `Dao.Core.Structure.OpenRevision` | Core | `zero` | `D-CORE-092` | 4 |
 | `Dao.Core.Structure.OrderAndCycles` | Core | `zero` | `D-CORE-035`, `D-CORE-036`, `D-CORE-071`, `D-CORE-072`, `D-XMOD-004` | 24 |
+| `Dao.Core.Structure.ProcessTransfer` | Core | `?` | MISSING | 0 |
 | `Dao.Core.Structure.Rebuilding` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.RecordedFeeding` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.RecursiveUnit` | Core | `zero` | `D-CORE-044` | 8 |
@@ -382,7 +389,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Learning.Neural.SuperpositionAndLoRA` | Learning | `mathlib` | `D-LRN-010`, `D-LRN-018`, `D-LRN-019` | 10 |
 | `Dao.Learning.Neural.SymmetrySplitting` | Learning | `mathlib` | `D-LRN-023` | 3 |
 
-## `unmapped_yet` Dynamics (10)
+## `unmapped_yet` Dynamics (11)
 
 | ID | Rank | Family | Title | Modules |
 |---|---|---|---|---|
@@ -396,3 +403,4 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `D-ALN-059` | Alignment | `02_observation_fiber` | 窄道分拆与零样本组合 | `Dao.Alignment.Theory.CompositionalBottleneck` |
 | `D-ALN-060` | Alignment | `04_boundary_gluing_feedback` | 扩容承接与二付偿界 | `Dao.Alignment.Theory.GenesisSeamBridge` |
 | `D-ANAL-039` | Analysis | `07_walls_logic_particles` | 商化 Aczel 集合宇宙与索引归纳族 | `Dao.Analysis.Logic.AczelUniverse` |
+| `D-ANAL-040` | Analysis | `07_walls_logic_particles` | 有界纯理形演算相对一致性模型 | `Dao.Analysis.Logic.XingConsistency` |

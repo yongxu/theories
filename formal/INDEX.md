@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `344`
-- Axiom tiers: `233` strict `#[]`, `0` legacy `.injEq` exempt, `90` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `92` `spine`, `232` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `345`
+- Axiom tiers: `233` strict `#[]`, `0` legacy `.injEq` exempt, `91` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `92` `spine`, `233` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `98` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -295,6 +295,7 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Analysis.Logic.AczelUniverse`](Dao/Analysis/Logic/AczelUniverse.lean) | Quotiented Aczel Set Universe and Generic Indexed Inductive Families | `zMemExt`, `zPi_mem_zU`, `zBeta`, `zEta`, `zPropInd_lfp`, `zPropSubsingleton_largeElim_iota`, `zTypeInd_mem_zU`, `zTypeIndRec_iota` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Logic.XingConsistency`](Dao/Analysis/Logic/XingConsistency.lean) | Relative Consistency of the Bounded Pure-Wall Descriptive Inductive Calculus | `xingPureLiConsistent`, `xingCheckerBoundConsistent`, `xingCheckerConsistent`, `concretePureLiConsistent`, `concreteCheckerBoundConsistent`, `concreteCheckerConsistent` | Mathlib 3-ax | — | extension | — |
 
 ### R1 Analysis · Probability
 

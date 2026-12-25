@@ -219,11 +219,24 @@
       "resolution": "module"
     },
     {
+      "anchor": "Dao.Alignment.Runtime.GovExecRefinement",
+      "axiom_status": "sweep_covered_static",
+      "axioms_registered": true,
+      "consumers": [
+        "wen/spec/native_def_graph_audit.json:930"
+      ],
+      "kind": "module",
+      "lean_file": "formal/Dao/Alignment/Runtime/GovExecRefinement.lean",
+      "lean_line": 1,
+      "lean_name": "Dao.Alignment.Runtime.GovExecRefinement",
+      "resolution": "module"
+    },
+    {
       "anchor": "Dao.Alignment.Runtime.GovExecWasmModule",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:945",
+        "wen/spec/native_def_graph_audit.json:935",
         "wen/spec/verified_gov_exec_wasm_manifest.json:4"
       ],
       "kind": "module",
@@ -454,6 +467,19 @@
       "resolution": "exact"
     },
     {
+      "anchor": "Dao.Alignment.Spine",
+      "axiom_status": "sweep_covered_static",
+      "axioms_registered": true,
+      "consumers": [
+        "wen/spec/native_def_graph_audit.json:940"
+      ],
+      "kind": "module",
+      "lean_file": "formal/Dao/Alignment/Spine.lean",
+      "lean_line": 1,
+      "lean_name": "Dao.Alignment.Spine",
+      "resolution": "module"
+    },
+    {
       "anchor": "Dao.Alignment.Theory.CoAlignment",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
@@ -498,7 +524,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:950"
+        "wen/spec/native_def_graph_audit.json:945"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/ConcurrentHandoffBounds.lean",
@@ -539,7 +565,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:955"
+        "wen/spec/native_def_graph_audit.json:950"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/HandoffReports.lean",
@@ -608,7 +634,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:925"
+        "wen/spec/native_def_graph_audit.json:920"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Alignment/Theory/SuccessorReading.lean",
@@ -642,7 +668,7 @@
         "wen/crates/daoli-kernel-v2/src/lean_export.rs:31",
         "wen/spec/compression_tree_v1.json:814",
         "wen/spec/native_def_graph_audit.json:784",
-        "wen/spec/native_def_graph_audit.json:920",
+        "wen/spec/native_def_graph_audit.json:925",
         "wen/web/wen4_workbench.mjs:113"
       ],
       "kind": "module",
@@ -701,7 +727,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Decision/SequentialDetection.lean",
-      "lean_line": 171,
+      "lean_line": 170,
       "lean_name": "Dao.Analysis.Decision.SequentialDetection.stoppedWealthStepOfCrossed",
       "resolution": "exact"
     },
@@ -714,7 +740,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Decision/SequentialDetection.lean",
-      "lean_line": 71,
+      "lean_line": 70,
       "lean_name": "Dao.Analysis.Decision.SequentialDetection.treeExpMono",
       "resolution": "exact"
     },
@@ -723,7 +749,7 @@
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
-        "wen/spec/native_def_graph_audit.json:960"
+        "wen/spec/native_def_graph_audit.json:955"
       ],
       "kind": "module",
       "lean_file": "formal/Dao/Analysis/Decision/SignalStructureVariational.lean",
@@ -743,6 +769,19 @@
       "lean_file": "formal/Dao/Analysis/Decision/TimelyReply.lean",
       "lean_line": 1,
       "lean_name": "Dao.Analysis.Decision.TimelyReply",
+      "resolution": "module"
+    },
+    {
+      "anchor": "Dao.Analysis.Decision.UnifiedCommunicationCost",
+      "axiom_status": "sweep_covered_static",
+      "axioms_registered": true,
+      "consumers": [
+        "wen/spec/native_def_graph_audit.json:960"
+      ],
+      "kind": "module",
+      "lean_file": "formal/Dao/Analysis/Decision/UnifiedCommunicationCost.lean",
+      "lean_line": 1,
+      "lean_name": "Dao.Analysis.Decision.UnifiedCommunicationCost",
       "resolution": "module"
     },
     {
@@ -1251,7 +1290,7 @@
       ],
       "kind": "structure",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 49,
+      "lean_line": 47,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.RatInterval",
       "resolution": "exact"
     },
@@ -1264,7 +1303,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 157,
+      "lean_line": 155,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.intervalAddSound",
       "resolution": "exact"
     },
@@ -1278,7 +1317,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 273,
+      "lean_line": 271,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.intervalLtSound",
       "resolution": "exact"
     },
@@ -1291,7 +1330,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 209,
+      "lean_line": 207,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.intervalMulSound",
       "resolution": "exact"
     },
@@ -1306,7 +1345,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 291,
+      "lean_line": 289,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.intervalOverlapNotSepWitness",
       "resolution": "exact"
     },
@@ -1320,7 +1359,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 112,
+      "lean_line": 110,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.outwardRoundDyadicSound",
       "resolution": "exact"
     },
@@ -1333,7 +1372,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 595,
+      "lean_line": 593,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.ratEtaStarIntervalSound",
       "resolution": "exact"
     },
@@ -1348,7 +1387,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 434,
+      "lean_line": 432,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.ratExpIntervalSound",
       "resolution": "exact"
     },
@@ -1362,7 +1401,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 355,
+      "lean_line": 353,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.ratExpPt",
       "resolution": "exact"
     },
@@ -1376,7 +1415,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 368,
+      "lean_line": 366,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.ratExpPtSound",
       "resolution": "exact"
     },
@@ -1389,7 +1428,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 617,
+      "lean_line": 615,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.ratKlIntervalSound",
       "resolution": "exact"
     },
@@ -1404,7 +1443,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 578,
+      "lean_line": 576,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.ratLogIntervalSound",
       "resolution": "exact"
     },
@@ -1417,7 +1456,7 @@
       ],
       "kind": "def",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 471,
+      "lean_line": 469,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.ratLogPt",
       "resolution": "exact"
     },
@@ -1431,7 +1470,7 @@
       ],
       "kind": "theorem",
       "lean_file": "formal/Dao/Analysis/Probability/RationalInterval.lean",
-      "lean_line": 479,
+      "lean_line": 477,
       "lean_name": "Dao.Analysis.Probability.RationalInterval.ratLogPtSound",
       "resolution": "exact"
     },
@@ -1535,32 +1574,6 @@
       "resolution": "exact"
     },
     {
-      "anchor": "Dao.Analysis.Quotients.MorphismTower",
-      "axiom_status": "sweep_covered_static",
-      "axioms_registered": true,
-      "consumers": [
-        "wen/spec/native_def_graph_audit.json:930"
-      ],
-      "kind": "module",
-      "lean_file": "formal/Dao/Analysis/Quotients/MorphismTower.lean",
-      "lean_line": 1,
-      "lean_name": "Dao.Analysis.Quotients.MorphismTower",
-      "resolution": "module"
-    },
-    {
-      "anchor": "Dao.Analysis.Quotients.ProbAdaptiveSync",
-      "axiom_status": "sweep_covered_static",
-      "axioms_registered": true,
-      "consumers": [
-        "wen/spec/native_def_graph_audit.json:935"
-      ],
-      "kind": "module",
-      "lean_file": "formal/Dao/Analysis/Quotients/ProbAdaptiveSync.lean",
-      "lean_line": 1,
-      "lean_name": "Dao.Analysis.Quotients.ProbAdaptiveSync",
-      "resolution": "module"
-    },
-    {
       "anchor": "Dao.Analysis.Quotients.QuantitativeLift",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
@@ -1621,7 +1634,6 @@
         "wen/crates/daoli-kernel-v2/src/lean_export.rs:100",
         "wen/spec/compression_tree_v1.json:761",
         "wen/spec/native_def_graph_audit.json:785",
-        "wen/spec/native_def_graph_audit.json:940",
         "wen/spec/wen4_canon_05.json:715"
       ],
       "kind": "module",
