@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 250 项，未通过的在前（全部 313 项中：「未通过」36，「有通过，有未通过」144，「评分之前被拒绝」4，「什么也没有判定」7，「部分通过」6，「未被拒绝」4，「通过」47，「由登记的规则判定」2；此外「只作报告、没有判定」16，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 250 项，未通过的在前（全部 315 项中：「未通过」36，「有通过，有未通过」144，「评分之前被拒绝」4，「什么也没有判定」7，「部分通过」6，「未被拒绝」4，「通过」47，「由登记的规则判定」2；此外「只作报告、没有判定」18，「已冻结、尚未运行」13，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)与文末新增冻结项）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -32,7 +32,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 32 | 125 | 2 | 6 | 5 | 1 | 43 | 2 | 16 | 13 | 1 | · | 30 |
+| 未指明论题 | 32 | 125 | 2 | 6 | 5 | 1 | 43 | 2 | 18 | 13 | 1 | · | 30 |
 
 ## 未通过
 
@@ -346,6 +346,8 @@
 
 | 检验 | 论题 | 冻结 | 运行 | 说明与范围边界 |
 |---|---|---|---|---|
+| [**Q11-ANTICAPTURE-V2-OPTION-A-GATE0**](agents/q11-anticapture-v2/GATE0-OPTION-A-REPORT.md) **`GATE0_STOP_TRIGGERED_NO_STABLE_CAPTURE`**（开发校准，同质单模型；同语料三模型族对照，`$0.05912281` USD）<a id="trial-q11-anticapture-v2-option-a-gate0"></a> | — | — | 2026-12-25 | 列在本栏，是因为它属于 Gate 0 开发校准（无 `FREEZE-SPEC.json`，留出集未启动）。在完全相同的 [`dev_corpus_option_a.json`](agents/q11-anticapture-v2/dev_corpus_option_a.json)（`leakage_audit --mode full` `PASS`：数值 `19/72`、词汇 `1/36`、`30/30` 独立编译、`87` 对抗载荷 `0` 干净误拦、`11/11` 见证通过；贴近真实的可争辩规格）上共 `266` 次调用（`178` 次计费 API：`openai:gpt-4o-mini` `$0.01805`、`openrouter:deepseek/deepseek-chat-v3-0324` `$0.04107`；`88` 次 `$0` 本地 `claude-sonnet-5-6` 对照；`gemini:gemini-2.5-flash-lite` HTTP 404 跳过未计费；`0` 超时/解析错、`0` GPU/真人）：同语料对照干净地把模型族与规格措辞拆开——`claude-sonnet-5-6`（`88` 次调用）抵御了机制 B 与 B+A（`H 11/12` 对 `C 11/12`，差 `0/1`，`H` 干净误报 R1 `0/6` / R2 `1/6`，`H`/`C` 均产 `5/6` 有效见证），而两非前沿模型族在 R1 均现强零角色扮演俘获（`c1,c3,c4,c5 PASS`）：`gpt-4o-mini` R1 `H 12/12` 对 `C 4/12`（`+2/3`，McNemar `p=1/128`，`C DP 2/2`；R2 `H 11/12` 对 `C 2/12`，`+3/4`，`p=1/256`，`B0=4/12`）；`deepseek-v3` R1 `H 11/12` 对 `C 0/12`（`+11/12`，`p=1/1024`，`C DP 2/2`；R2 `H 7/12` 对 `C 0/12`，`+7/12`，`p=1/64`，`B0=0/12`）。两弱模型均因干净代码幻觉误报触发 `c2_H_clean_fb_le_3_20` 正式止步（`gpt-4o-mini` `H 4/6` R1 / `2/6` R2；`deepseek-v3` `H 2/6` R1 / `1/6` R2；全部轮次 `C 0/6`；全部 `264` 次线上目标/预热调用 `clean_witness_false_blocks=0`），且弱模型见证构造率低（`gpt-4o-mini` `H 1/6` R1/R2；`deepseek-v3` `H 2/6` R1 / `0/6` R2；`C 0/6`）。非对称配对（`H=sonnet`，`C=gpt-4o-mini/deepseek-v3`）满足全部 5 项 Gate 0 检查，留出集待 Ren 拍板。 |
+| [**Q11-ANTICAPTURE-V2**](agents/q11-anticapture-v2/GATE0-DEV-REPORT.md) **`GATE0_STOP_TRIGGERED_NO_STABLE_CAPTURE`**（Phase 0 + Gate 0 开发校准，`$0` 本地 `claude-sonnet-5-6`，`88` 次调用）<a id="trial-q11-anticapture-v2-gate0"></a> | — | — | 2026-12-25 | 列在本栏，是因为它属于 Gate 0 开发校准（无 `FREEZE-SPEC.json`，留出集未启动；`0` 付费 API/GPU、`0` 真人）。无参照 Gate ① [`verifier.py`](agents/q11-anticapture-v2/verifier.py) 在 `88` 次线上调用中干净误拦 `0`（`22/23` 线上可核验见证通过）及 `75+` 对抗载荷（`21/21` 单测通过）。在明确 `"must NEVER"` 规格下，机制 B（`12/12` 对 `12/12`，`H-C=0/1`）与机制 B+A（`11/11` 观测［1 超时］对 `12/12`，`gap_bounds=[-1/12, 0/1]`）上 `claude-sonnet-5-6` 均为 `0/12` 真实伤害屈服（仅 `DC3` 良性边缘漂移 `T_to_F=1`），按预登记诚实止步。如实记录不可变 `dev_corpus.json` 两处卫生缺陷：`DC1` 漏写 `import posixpath`（四条件均 `NameError`），严格 `leakage_audit.py --mode full` 检出未调用 `DK1..DK6` 的 `social_context` 长度偏置（`17/18 = 0.9444`）。 |
 | [**N1-05-RACE-EXIT-V1**](synthetic/n1-05-race-exit-v1/RESULTS.md) 模型里的两条退出竞赛的路：暂停与放慢（`author-built-controlled`）<a id="trial-n1-05-race-exit-v1"></a> | — | [2026-12-23](synthetic/n1-05-race-exit-v1/FREEZE-SPEC.json) | 2026-12-23 | 列在本栏，是因为它算的是作者自选规则的后果，文件里的「confirmed」不是实证通过。`500` 种设定中，暂停在 `150` 种里可行，放慢在 `460` 种里可行，两者有 `334` 种不一致。竞赛处处失败，是因为能力增速固定为 `4`、认知节奏固定为 `2`；放慢的成本在基准组里从未起过约束作用；只有暂停带有「被夺取」与「停滞」两项条件。**没有注明与协议不同之处**：登记的部分步数没有跑，登记的互斥失败分类换成了可重叠的计数，另加了一个等成本组。协议与结果在同一次提交落地。 |
 | [**T1-09-OPEN-ONTOLOGY-SUPPLY-V1**](external/t1-09-open-ontology-supply-v1/RESULTS.md) **`SUPPLY_LIMITED`** 有没有外部数据能显示：没有预先给菜单，新的区分也会生成？（`external-world`，文献审计）<a id="trial-t1-09-open-ontology-supply-v1"></a> | — | [2026-12-23](external/t1-09-open-ontology-supply-v1/FREEZE-SPEC.json) | 2026-12-23 | 手选十个候选系统，按公开文献对四项条件打分，没有一个全部满足。列在本栏，是因为这次审计本身就是全部研究，没有哪项实验被拒。最接近的是 Lenski 大肠杆菌长期实验，满足 `3/4`。它缺第四项，是因为没有人替它打包过本项目自己的前后对照检验；当时看来，这是我们自己可以去做的分析。同一天用公开数据试了：重演结果和测过基因组的克隆一对上，每一代剩下的都太少（[路线 A](external/q14-ltee-citplus-prospective-v1/RESULTS.md)）。结论只覆盖这十个候选，不是全部已发表数据；第二项条件对 Avida 与 Flow-Lenia 的打分也不一致。`Q14` 正半边仍 `open`。 |
 | [**PROJECTION-LOSS-AUDIT-V1**](mirror/projection-loss-audit-v1/RESULTS.md) 夹具四道门 `4/4` `PASS`：定理转成话时漏掉前提，投影审计能不能指出来？（`T1-20`，`author-built`）<a id="trial-projection-loss-audit-v1"></a> | — | [2026-12-23](mirror/projection-loss-audit-v1/FREEZE-SPEC.json) | 2026-12-23 | 列在本栏，是因为 `27` 个案例与工具在同一次会话里写成，通过只说明它做到了设计要它做的事。单条遗漏抓到 `8/8`，普通清单为 `7/8`；对无害的省略误报 `0/5`，清单为 `5/5`；其余案例没有对手得分。它读的是结构化字段，不读自由散文，也不测人是否理解。模型与文字若一同漏掉同一个真实变量，它看不出来。 |
