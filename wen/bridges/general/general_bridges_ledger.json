@@ -243,7 +243,7 @@
         "name": "Dao.Core.Kernel.BeliefFilter.coarsestProbeSeparatesSplit",
         "source_sha256": "0251239181558b780acbb5906e87e0cc2ed96eaf3eb102741d3cf447bef52bed"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -430,7 +430,7 @@
         "name": "Dao.Core.Kernel.BeliefFilter.historyLosslessIff",
         "source_sha256": "0251239181558b780acbb5906e87e0cc2ed96eaf3eb102741d3cf447bef52bed"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -647,7 +647,7 @@
         "name": "Dao.Core.Kernel.BeliefFilter.beliefForwardPostSubIffPre",
         "source_sha256": "0251239181558b780acbb5906e87e0cc2ed96eaf3eb102741d3cf447bef52bed"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -933,7 +933,7 @@
         "name": "Dao.Alignment.Theory.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate",
         "source_sha256": "be1b0c39822afdbd0069c951a9d682c0507467fb3b7f565e8eb527fc56c1590d"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1268,7 +1268,7 @@
         "name": "Dao.Alignment.Theory.BrakeReview.belowQuorumStays",
         "source_sha256": "0a87edee99971d7c63f3db071b29142e63ed049805d20a587ec1002a381e25c4"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -1650,7 +1650,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.dueFloorForcesDischargeByDeadline",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2026,7 +2026,7 @@
         "name": "Dao.Alignment.Theory.TimelyObservation.lateProbeRefutesCorrection",
         "source_sha256": "27b5f12deeb3d1890731f6e86065867b0be96bc5e2979201f6f5052ed863a4b7"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2316,7 +2316,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.rectangularConflictRefutesCompat",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2725,7 +2725,7 @@
         "name": "Dao.Core.Communication.AdaptiveSerialSync.adaptiveSyncIffJointNonVacReset",
         "source_sha256": "6901cab29f2bc41418921094b31b3a90226a34ed1eeeac4c5698cab6cde34404"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -2943,7 +2943,7 @@
         "name": "Dao.Core.Communication.SerialStream.bareStreamExactIffKeyIndep",
         "source_sha256": "14a03a0d18cca0169961666e3bb9180af527e60e9d06e302638098cf4d5967e7"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3285,7 +3285,7 @@
         "name": "Dao.Core.Communication.LocalDependence.oneChangeIff",
         "source_sha256": "ba984cd4e5116f7d217cbcaadc5188f4a360ee6bb1cd5cb6f246053a0693de78"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3584,7 +3584,7 @@
         "name": "Dao.Core.Communication.OperatorGenesis.probeOfDistinguishingWord",
         "source_sha256": "8f51e6d8b4e3a12973af480d2d4dcef52c3bbd2669556b666aaaed18b26d9028"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -3841,7 +3841,7 @@
         "name": "Dao.Core.Communication.OperatorGenesis.sameIffAllWordObsEq",
         "source_sha256": "8f51e6d8b4e3a12973af480d2d4dcef52c3bbd2669556b666aaaed18b26d9028"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4239,7 +4239,7 @@
         "name": "Dao.Core.Communication.LocalDependence.sufficientIff",
         "source_sha256": "ba984cd4e5116f7d217cbcaadc5188f4a360ee6bb1cd5cb6f246053a0693de78"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4548,7 +4548,7 @@
         "name": "Dao.Core.Communication.SerialStream.syncedIffJointReset",
         "source_sha256": "14a03a0d18cca0169961666e3bb9180af527e60e9d06e302638098cf4d5967e7"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -4867,7 +4867,7 @@
         "name": "Dao.Core.Dissipation.ReservePool.concurrentDrainBreachesFloor",
         "source_sha256": "928a2d234934c0563b42c11d010d50bf5f639647509d133241439589e60236f8"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5104,7 +5104,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.CutAt.iffLt",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5348,7 +5348,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.CutAt.unique",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5697,7 +5697,7 @@
         "name": "Dao.Core.Dissipation.StorageEscape.detUniformIncrementNotViable",
         "source_sha256": "c94515bbeeb4681a87b852cfcc434173996bc674f30accd0b3f733f14426b411"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -5949,7 +5949,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.lateMarginBreach",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6248,7 +6248,7 @@
         "name": "Dao.Core.Dissipation.Deadlines.NoReturnAt.recoverableIff",
         "source_sha256": "bef5d907b4311fd2ef09ce9f86fa88bf8e7651b646713ad483b732ed29d48054"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6450,7 +6450,7 @@
         "name": "Dao.Core.Kernel.Observation.agreeRefutesClosedCert",
         "source_sha256": "bbc873eed8aeef589674c8cd2b0b6d5246acca7399adba5c9665d54b2eba5cfd"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6607,7 +6607,7 @@
         "name": "Dao.Core.Kernel.Fixpoint.gfpFixed",
         "source_sha256": "75d4848e5c55192205affd6ef8d09380e4b0b9bda6e2182d0b2b379e0d6f1aa7"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6806,7 +6806,7 @@
         "name": "Dao.Core.Kernel.Boundaries.ParamIndep.notEntails",
         "source_sha256": "4e101a049687caa5303add677bf36840531065ad92bbd5b7da6fbc7baa46a837"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -6991,7 +6991,7 @@
         "name": "Dao.Core.Kernel.Boundaries.prefixFactoredClosed",
         "source_sha256": "4e101a049687caa5303add677bf36840531065ad92bbd5b7da6fbc7baa46a837"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7254,7 +7254,7 @@
         "name": "Dao.Core.Kernel.Unfolding.projectionExactIff",
         "source_sha256": "a4b3cd355e3ac3920383fbea9710576e5b38f1c4c2bf26041711687764b0c1ba"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7513,7 +7513,7 @@
         "name": "Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad",
         "source_sha256": "4e101a049687caa5303add677bf36840531065ad92bbd5b7da6fbc7baa46a837"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7710,7 +7710,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.globalActionQuotientIffFiberConsistent",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -7908,7 +7908,7 @@
         "name": "Dao.Core.Structure.HorizonAtlas.HorizonAtlas.globalIffPairwiseAgree",
         "source_sha256": "2ae08532df977c4b6552505c812c7909984eccbc928b9904390ccf91c48dc6c6"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8101,7 +8101,7 @@
         "name": "Dao.Core.Structure.SelfReferenceBoundary.noTotalSelfTruthPredicate",
         "source_sha256": "d1d966fd3d0b14cea6e6e9ed6ab9e730eadf5aba4a9a8671b06c89ad0ea88b31"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8280,7 +8280,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.passiveClosedIffFiberFunctional",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8438,7 +8438,7 @@
         "name": "Dao.Core.Structure.OrderAndCycles.totalSafeIffNested",
         "source_sha256": "24e93e2d06d465f9d4e8947a666b58d923dfd12ebe8fbc67f2d99b51316ceb7f"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8581,7 +8581,7 @@
         "name": "Dao.Core.Dissipation.OrderedScale.natOrderedScaleInterchange",
         "source_sha256": "d2bca7cfacca2c14a0897bc640b5d4ac43e68c61b0b81bde29f4e74a86db4f6b"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -8777,7 +8777,7 @@
         "name": "Dao.Core.Dissipation.OrderedScale.natOrderedScaleRightCancellative",
         "source_sha256": "d2bca7cfacca2c14a0897bc640b5d4ac43e68c61b0b81bde29f4e74a86db4f6b"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9030,7 +9030,7 @@
         "name": "Dao.Core.Kernel.Openness.gapUnsaid",
         "source_sha256": "bf453ae3939df007ad190b70361c67a1205800d38eebfb88fd26ee3fbda4accd"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9319,7 +9319,7 @@
         "name": "Dao.Core.Structure.OrderAndCycles.totalRefutesCrossedRelations",
         "source_sha256": "24e93e2d06d465f9d4e8947a666b58d923dfd12ebe8fbc67f2d99b51316ceb7f"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -9668,7 +9668,7 @@
         "name": "Dao.Alignment.Theory.DynamicAntiCapture.endogenousCartelBreakIff",
         "source_sha256": "a79b83170dbb2958ee069d99f0930c73bbd63c8814ab9d38ca705318584c2a16"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10050,7 +10050,7 @@
         "name": "Dao.Alignment.Theory.DynamicAntiCapture.endogenousEvalAwareIff",
         "source_sha256": "a79b83170dbb2958ee069d99f0930c73bbd63c8814ab9d38ca705318584c2a16"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10275,7 +10275,7 @@
         "name": "Dao.Core.Structure.TransformDynamicsBridge.viabilityKernelInvariant",
         "source_sha256": "ba60fa4b4c89a351ff07f4979a50be816e4e1b4984b399497e8dfed8fc64c3b4"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10303,6 +10303,1937 @@
         "name_en": "equiv_preserves_safety",
         "name_zh": "等变保活",
         "unit": "DAO-GROUP-DYNAMICS-BRIDGE"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.hBAGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaU"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaO"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaMeet"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaObs"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaG0"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaN"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaS"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaT"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.orIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.natLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.genIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.stageSameIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.iffRefl"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.wenIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.natToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.natFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.natRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.actToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.actFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.actListToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.actListFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.stageStepToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.stageStepFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.stageFoldToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.stageFoldFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.behavioralAssocIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.eqIff",
+            "wen": "WenCone.es_behavioral_assoc_collapses_stages.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.andIff",
+            "wen": "WenCone.es_behavioral_assoc_collapses_stages.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Or",
+            "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.orIff",
+            "wen": "WenCone.es_behavioral_assoc_collapses_stages.DaoliKernelV2Export.Or"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.existsIff",
+            "wen": "WenCone.es_behavioral_assoc_collapses_stages.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Nat",
+            "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.natLeftInv",
+            "wen": "WenCone.es_behavioral_assoc_collapses_stages.DaoliKernelV2Export.Nat"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.EncounterSediment.Gen",
+            "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.genIff",
+            "wen": "WenCone.es_behavioral_assoc_collapses_stages.DaoliKernelV2Export.es_Gen"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.EncounterSediment.StageSame",
+            "theorem": "WenBridges.General.EncounterSediment.BehavioralAssoc.stageSameIff",
+            "wen": "WenCone.es_behavioral_assoc_collapses_stages.DaoliKernelV2Export.es_StageSame"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.iffRefl",
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.wenIff",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.natToDao",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.natFromDao",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.natRightInv",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.actToDao",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.actFromDao",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.actListToDao",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.actListFromDao",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.stageStepToDao",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.stageStepFromDao",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.stageFoldToDao",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.stageFoldFromDao",
+          "WenBridges.General.EncounterSediment.BehavioralAssoc.behavioralAssocIff"
+        ],
+        "2_wen_statement": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.General.EncounterSediment.BehavioralAssocBridge.hBAGlue"
+        ],
+        "4_substitution": [
+          "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaU",
+          "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaO",
+          "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaMeet",
+          "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaObs",
+          "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaG0",
+          "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaN",
+          "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaS",
+          "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaT"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional EncounterSediment.behavioralAssocCollapsesStages over Nat/Gen/Subtype/Sum action bijections",
+        "substitution": [
+          {
+            "dao_binder": "U",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaU",
+            "term": "U"
+          },
+          {
+            "dao_binder": "O",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaO",
+            "term": "O"
+          },
+          {
+            "dao_binder": "meet",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaMeet",
+            "term": "meet"
+          },
+          {
+            "dao_binder": "obs",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaObs",
+            "term": "obs"
+          },
+          {
+            "dao_binder": "G₀",
+            "dao_index": 4,
+            "substitution": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaG0",
+            "term": "G0"
+          },
+          {
+            "dao_binder": "n",
+            "dao_index": 6,
+            "substitution": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaN",
+            "term": "natToDao n"
+          },
+          {
+            "dao_binder": "s",
+            "dao_index": 7,
+            "substitution": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaS",
+            "term": "s"
+          },
+          {
+            "dao_binder": "t",
+            "dao_index": 8,
+            "substitution": "WenBridges.General.EncounterSediment.BehavioralAssocBridge.sigmaT",
+            "term": "t"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Structure/EncounterSediment.lean",
+        "name": "Dao.Core.Structure.EncounterSediment.behavioralAssocCollapsesStages",
+        "source_sha256": "069a733dad6be4ecfe083b39bee1cf1f2a615a8310c8db548554f77c4c07c704"
+      },
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "es_behavioral_assoc_collapses_stages",
+      "print_axioms_clean": 12,
+      "source": "wen/bridges/general/EncounterSedimentBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.es_behavioral_assoc_collapses_stages.DaoliKernelV2Export.es_behavioral_assoc_collapses_stages",
+        "file": "wen/examples/general/canon/09_encounter_sediment.gwen",
+        "name_en": "es_behavioral_assoc_collapses_stages",
+        "name_zh": "行为结合坍阶",
+        "unit": "DAO-ENCOUNTER-SEDIMENT-A"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.hSymGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaE"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaAct"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaM"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaBlank"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.falseIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.notIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.prodLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.symToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.canStepIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.totalResetMIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.iffRefl"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.iffSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongr2"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.wenIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.prodToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.prodFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.stateToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.stateFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.stateLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.swapExtInvol"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.actToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.actFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.actLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.swapActInvol"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.sysToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.sysFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.procStepIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.stepRelIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.canKeepMToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.canKeepMFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.pair2StateToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.pair2StateFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.pair2StateLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.extImprintMIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.gfpFromDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.lfpFromDaoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "False",
+            "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.falseIff",
+            "wen": "WenCone.es_external_parasite_isomorphism_wall.DaoliKernelV2Export.False"
+          },
+          {
+            "lean_or_dao": "Not",
+            "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.notIff",
+            "wen": "WenCone.es_external_parasite_isomorphism_wall.DaoliKernelV2Export.Not"
+          },
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.eqIff",
+            "wen": "WenCone.es_external_parasite_isomorphism_wall.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.andIff",
+            "wen": "WenCone.es_external_parasite_isomorphism_wall.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.existsIff",
+            "wen": "WenCone.es_external_parasite_isomorphism_wall.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Prod",
+            "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.prodLeftInv",
+            "wen": "WenCone.es_external_parasite_isomorphism_wall.DaoliKernelV2Export.Prod"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.EncounterSediment.DualExteriorSys",
+            "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.symToDao",
+            "wen": "WenCone.es_external_parasite_isomorphism_wall.DaoliKernelV2Export.es_DualExteriorSys"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.JointKernel.CanStep",
+            "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.canStepIff",
+            "wen": "WenCone.es_external_parasite_isomorphism_wall.DaoliKernelV2Export.es_CanStep"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.EncounterSediment.TotalResetSediment",
+            "theorem": "WenBridges.General.EncounterSediment.ExternalParasiteWall.totalResetMIff",
+            "wen": "WenCone.es_external_parasite_isomorphism_wall.DaoliKernelV2Export.es_TotalResetSediment"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.iffRefl",
+          "WenBridges.General.EncounterSediment.iffSymm",
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.eqCongr2",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.wenIff",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.prodToDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.prodFromDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.stateToDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.stateFromDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.stateLeftInv",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.swapExtInvol",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.actToDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.actFromDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.actLeftInv",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.swapActInvol",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.sysToDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.sysFromDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.procStepIff",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.stepRelIff",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.canKeepMToDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.canKeepMFromDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.pair2StateToDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.pair2StateFromDao",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.pair2StateLeftInv",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.extImprintMIff",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.gfpFromDaoIff",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWall.lfpFromDaoIff"
+        ],
+        "2_wen_statement": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.hSymGlue"
+        ],
+        "4_substitution": [
+          "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaA",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaE",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaAct",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaM",
+          "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaBlank"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional EncounterSediment.externalParasiteIsomorphismWall (all 7 conjuncts; zero funext/propext via Eq.rec on T.proc and swapAuto from stepIff)",
+        "substitution": [
+          {
+            "dao_binder": "A",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaA",
+            "term": "A"
+          },
+          {
+            "dao_binder": "E",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaE",
+            "term": "E"
+          },
+          {
+            "dao_binder": "Act",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaAct",
+            "term": "Act"
+          },
+          {
+            "dao_binder": "M",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaM",
+            "term": "sysToDao M"
+          },
+          {
+            "dao_binder": "blank",
+            "dao_index": 5,
+            "substitution": "WenBridges.General.EncounterSediment.ExternalParasiteWallBridge.sigmaBlank",
+            "term": "blank"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Structure/EncounterSediment.lean",
+        "name": "Dao.Core.Structure.EncounterSediment.externalParasiteIsomorphismWall",
+        "source_sha256": "069a733dad6be4ecfe083b39bee1cf1f2a615a8310c8db548554f77c4c07c704"
+      },
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [
+          "#4"
+        ],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "es_external_parasite_isomorphism_wall",
+      "print_axioms_clean": 12,
+      "source": "wen/bridges/general/EncounterSedimentBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.es_external_parasite_isomorphism_wall.DaoliKernelV2Export.es_external_parasite_isomorphism_wall",
+        "file": "wen/examples/general/canon/09_encounter_sediment.gwen",
+        "name_en": "es_external_parasite_isomorphism_wall",
+        "name_zh": "外寄生同构铁墙",
+        "unit": "DAO-ENCOUNTER-SEDIMENT-D"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.hxGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.hyGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaSX"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaIX"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaOX"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaSY"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaIY"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaOY"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaE"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaMX"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaMY"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaWireX"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaWireY"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaX1"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaX2"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaY1"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaY2"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.prodLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.listLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.sameObsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.iffSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongrArg"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.wenIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.prodToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.prodFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.listToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.listFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.listRightInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.foldlToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.foldlFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.pmToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.pmFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.coupleStepToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.coupleFoldToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCoupling.coupleSameToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.PortCouplingBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.EncounterSediment.PortCoupling.eqIff",
+            "wen": "WenCone.es_port_coupling_preserves_all_congruence.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.EncounterSediment.PortCoupling.andIff",
+            "wen": "WenCone.es_port_coupling_preserves_all_congruence.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Prod",
+            "theorem": "WenBridges.General.EncounterSediment.PortCoupling.prodLeftInv",
+            "wen": "WenCone.es_port_coupling_preserves_all_congruence.DaoliKernelV2Export.Prod"
+          },
+          {
+            "lean_or_dao": "List",
+            "theorem": "WenBridges.General.EncounterSediment.PortCoupling.listLeftInv",
+            "wen": "WenCone.es_port_coupling_preserves_all_congruence.DaoliKernelV2Export.es_List"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Continuation.Same",
+            "theorem": "WenBridges.General.EncounterSediment.PortCoupling.sameObsIff",
+            "wen": "WenCone.es_port_coupling_preserves_all_congruence.DaoliKernelV2Export.es_Same"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.EncounterSediment.iffSymm",
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqTrans",
+          "WenBridges.General.eqCongrArg",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.EncounterSediment.PortCoupling.wenIff",
+          "WenBridges.General.EncounterSediment.PortCoupling.prodToDao",
+          "WenBridges.General.EncounterSediment.PortCoupling.prodFromDao",
+          "WenBridges.General.EncounterSediment.PortCoupling.listToDao",
+          "WenBridges.General.EncounterSediment.PortCoupling.listFromDao",
+          "WenBridges.General.EncounterSediment.PortCoupling.listRightInv",
+          "WenBridges.General.EncounterSediment.PortCoupling.foldlToDao",
+          "WenBridges.General.EncounterSediment.PortCoupling.foldlFromDao",
+          "WenBridges.General.EncounterSediment.PortCoupling.pmToDao",
+          "WenBridges.General.EncounterSediment.PortCoupling.pmFromDao",
+          "WenBridges.General.EncounterSediment.PortCoupling.coupleStepToDao",
+          "WenBridges.General.EncounterSediment.PortCoupling.coupleFoldToDao",
+          "WenBridges.General.EncounterSediment.PortCoupling.coupleSameToDao"
+        ],
+        "2_wen_statement": "WenBridges.General.EncounterSediment.PortCouplingBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.EncounterSediment.PortCouplingBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.EncounterSediment.PortCouplingBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.EncounterSediment.PortCouplingBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.EncounterSediment.PortCouplingBridge.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.hxGlue",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.hyGlue"
+        ],
+        "4_substitution": [
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaSX",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaIX",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaOX",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaSY",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaIY",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaOY",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaE",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaMX",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaMY",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaWireX",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaWireY",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaX1",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaX2",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaY1",
+          "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaY2"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.EncounterSediment.PortCouplingBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.EncounterSediment.PortCouplingBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional EncounterSediment.portCouplingPreservesAllCongruence over pointwise PortMachine and List/Prod bijections (zero funext)",
+        "substitution": [
+          {
+            "dao_binder": "SX",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaSX",
+            "term": "SX"
+          },
+          {
+            "dao_binder": "IX",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaIX",
+            "term": "IX"
+          },
+          {
+            "dao_binder": "OX",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaOX",
+            "term": "OX"
+          },
+          {
+            "dao_binder": "SY",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaSY",
+            "term": "SY"
+          },
+          {
+            "dao_binder": "IY",
+            "dao_index": 4,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaIY",
+            "term": "IY"
+          },
+          {
+            "dao_binder": "OY",
+            "dao_index": 5,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaOY",
+            "term": "OY"
+          },
+          {
+            "dao_binder": "E",
+            "dao_index": 6,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaE",
+            "term": "E"
+          },
+          {
+            "dao_binder": "MX",
+            "dao_index": 7,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaMX",
+            "term": "pmToDao MX"
+          },
+          {
+            "dao_binder": "MY",
+            "dao_index": 8,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaMY",
+            "term": "pmToDao MY"
+          },
+          {
+            "dao_binder": "wireX",
+            "dao_index": 9,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaWireX",
+            "term": "wireX"
+          },
+          {
+            "dao_binder": "wireY",
+            "dao_index": 10,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaWireY",
+            "term": "wireY"
+          },
+          {
+            "dao_binder": "x₁",
+            "dao_index": 11,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaX1",
+            "term": "x1"
+          },
+          {
+            "dao_binder": "x₂",
+            "dao_index": 12,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaX2",
+            "term": "x2"
+          },
+          {
+            "dao_binder": "y₁",
+            "dao_index": 13,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaY1",
+            "term": "y1"
+          },
+          {
+            "dao_binder": "y₂",
+            "dao_index": 14,
+            "substitution": "WenBridges.General.EncounterSediment.PortCouplingBridge.sigmaY2",
+            "term": "y2"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Structure/EncounterSediment.lean",
+        "name": "Dao.Core.Structure.EncounterSediment.portCouplingPreservesAllCongruence",
+        "source_sha256": "069a733dad6be4ecfe083b39bee1cf1f2a615a8310c8db548554f77c4c07c704"
+      },
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "es_port_coupling_preserves_all_congruence",
+      "print_axioms_clean": 12,
+      "source": "wen/bridges/general/EncounterSedimentBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.es_port_coupling_preserves_all_congruence.DaoliKernelV2Export.es_port_coupling_preserves_all_congruence",
+        "file": "wen/examples/general/canon/09_encounter_sediment.gwen",
+        "name_en": "es_port_coupling_preserves_all_congruence",
+        "name_zh": "端口耦合保同余",
+        "unit": "DAO-ENCOUNTER-SEDIMENT-A"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.hSepGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaE"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaEnv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaActE"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaP"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaW"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.falseIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.notIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.orIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.canStepIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.reachIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.autoSwapIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.iffRefl"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.wenIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.listToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.listFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.expToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.expFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.expLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.swapLiftInvol"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.procToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.procFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.traceToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.traceFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "False",
+            "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.falseIff",
+            "wen": "WenCone.es_scale_expansion_breaks_local_parasite.DaoliKernelV2Export.False"
+          },
+          {
+            "lean_or_dao": "Not",
+            "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.notIff",
+            "wen": "WenCone.es_scale_expansion_breaks_local_parasite.DaoliKernelV2Export.Not"
+          },
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.eqIff",
+            "wen": "WenCone.es_scale_expansion_breaks_local_parasite.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.andIff",
+            "wen": "WenCone.es_scale_expansion_breaks_local_parasite.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Or",
+            "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.orIff",
+            "wen": "WenCone.es_scale_expansion_breaks_local_parasite.DaoliKernelV2Export.Or"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.JointKernel.CanStep",
+            "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.canStepIff",
+            "wen": "WenCone.es_scale_expansion_breaks_local_parasite.DaoliKernelV2Export.es_CanStep"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Kernel.Unfolding.Reach",
+            "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.reachIff",
+            "wen": "WenCone.es_scale_expansion_breaks_local_parasite.DaoliKernelV2Export.es_Reach"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.EncounterSediment.ProcessAuto",
+            "theorem": "WenBridges.General.EncounterSediment.ScaleExpansion.autoSwapIff",
+            "wen": "WenCone.es_scale_expansion_breaks_local_parasite.DaoliKernelV2Export.es_ProcessAuto"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.iffRefl",
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.EncounterSediment.ScaleExpansion.wenIff",
+          "WenBridges.General.EncounterSediment.ScaleExpansion.listToDao",
+          "WenBridges.General.EncounterSediment.ScaleExpansion.listFromDao",
+          "WenBridges.General.EncounterSediment.ScaleExpansion.expToDao",
+          "WenBridges.General.EncounterSediment.ScaleExpansion.expFromDao",
+          "WenBridges.General.EncounterSediment.ScaleExpansion.expLeftInv",
+          "WenBridges.General.EncounterSediment.ScaleExpansion.swapLiftInvol",
+          "WenBridges.General.EncounterSediment.ScaleExpansion.procToDao",
+          "WenBridges.General.EncounterSediment.ScaleExpansion.procFromDao",
+          "WenBridges.General.EncounterSediment.ScaleExpansion.traceToDao",
+          "WenBridges.General.EncounterSediment.ScaleExpansion.traceFromDao"
+        ],
+        "2_wen_statement": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.General.EncounterSediment.ScaleExpansionBridge.hSepGlue"
+        ],
+        "4_substitution": [
+          "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaA",
+          "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaE",
+          "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaEnv",
+          "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaActE",
+          "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaP",
+          "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaW"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional EncounterSediment.scaleExpansionBreaksLocalParasite over Process/Trace/Reach/ProcessAuto bijections (Eq.rec on φ.fwd avoids funext)",
+        "substitution": [
+          {
+            "dao_binder": "A",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaA",
+            "term": "A"
+          },
+          {
+            "dao_binder": "E",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaE",
+            "term": "E"
+          },
+          {
+            "dao_binder": "Env",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaEnv",
+            "term": "Env"
+          },
+          {
+            "dao_binder": "ActE",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaActE",
+            "term": "ActE"
+          },
+          {
+            "dao_binder": "P_exp",
+            "dao_index": 4,
+            "substitution": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaP",
+            "term": "procToDao P_exp"
+          },
+          {
+            "dao_binder": "w",
+            "dao_index": 5,
+            "substitution": "WenBridges.General.EncounterSediment.ScaleExpansionBridge.sigmaW",
+            "term": "expToDao w0"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Structure/EncounterSediment.lean",
+        "name": "Dao.Core.Structure.EncounterSediment.scaleExpansionBreaksLocalParasite",
+        "source_sha256": "069a733dad6be4ecfe083b39bee1cf1f2a615a8310c8db548554f77c4c07c704"
+      },
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "es_scale_expansion_breaks_local_parasite",
+      "print_axioms_clean": 12,
+      "source": "wen/bridges/general/EncounterSedimentBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.es_scale_expansion_breaks_local_parasite.DaoliKernelV2Export.es_scale_expansion_breaks_local_parasite",
+        "file": "wen/examples/general/canon/09_encounter_sediment.gwen",
+        "name_en": "es_scale_expansion_breaks_local_parasite",
+        "name_zh": "扩尺破局部寄生",
+        "unit": "DAO-ENCOUNTER-SEDIMENT-D"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaU"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaO"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaMeet"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaObs"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaBlank"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.falseIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.notIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.orIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.pairLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.opIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.iffRefl"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.wenIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.pairToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.pairFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.gfpIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.lfpIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "False",
+            "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.falseIff",
+            "wen": "WenCone.es_self_filter_lfp_gfp_dilemma.DaoliKernelV2Export.False"
+          },
+          {
+            "lean_or_dao": "Not",
+            "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.notIff",
+            "wen": "WenCone.es_self_filter_lfp_gfp_dilemma.DaoliKernelV2Export.Not"
+          },
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.eqIff",
+            "wen": "WenCone.es_self_filter_lfp_gfp_dilemma.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.andIff",
+            "wen": "WenCone.es_self_filter_lfp_gfp_dilemma.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Or",
+            "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.orIff",
+            "wen": "WenCone.es_self_filter_lfp_gfp_dilemma.DaoliKernelV2Export.Or"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.existsIff",
+            "wen": "WenCone.es_self_filter_lfp_gfp_dilemma.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Prod",
+            "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.pairLeftInv",
+            "wen": "WenCone.es_self_filter_lfp_gfp_dilemma.DaoliKernelV2Export.Prod"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.EncounterSediment.selfFilterApartOp",
+            "theorem": "WenBridges.General.EncounterSediment.SelfFilterDilemma.opIff",
+            "wen": "WenCone.es_self_filter_lfp_gfp_dilemma.DaoliKernelV2Export.es_selfFilterApartOp"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.iffRefl",
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.EncounterSediment.SelfFilterDilemma.wenIff",
+          "WenBridges.General.EncounterSediment.SelfFilterDilemma.pairToDao",
+          "WenBridges.General.EncounterSediment.SelfFilterDilemma.pairFromDao",
+          "WenBridges.General.EncounterSediment.SelfFilterDilemma.gfpIff",
+          "WenBridges.General.EncounterSediment.SelfFilterDilemma.lfpIff"
+        ],
+        "2_wen_statement": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaU",
+          "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaO",
+          "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaMeet",
+          "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaObs",
+          "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaBlank"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional EncounterSediment.selfFilterLfpGfpDilemma (Iron Wall I-b) over Prod/Gfp/Lfp bijections",
+        "substitution": [
+          {
+            "dao_binder": "U",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaU",
+            "term": "U"
+          },
+          {
+            "dao_binder": "O",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaO",
+            "term": "O"
+          },
+          {
+            "dao_binder": "meet",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaMeet",
+            "term": "meet"
+          },
+          {
+            "dao_binder": "obs",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaObs",
+            "term": "obs"
+          },
+          {
+            "dao_binder": "blank",
+            "dao_index": 4,
+            "substitution": "WenBridges.General.EncounterSediment.SelfFilterDilemmaBridge.sigmaBlank",
+            "term": "blank"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Structure/EncounterSediment.lean",
+        "name": "Dao.Core.Structure.EncounterSediment.selfFilterLfpGfpDilemma",
+        "source_sha256": "069a733dad6be4ecfe083b39bee1cf1f2a615a8310c8db548554f77c4c07c704"
+      },
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "es_self_filter_lfp_gfp_dilemma",
+      "print_axioms_clean": 12,
+      "source": "wen/bridges/general/EncounterSedimentBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.es_self_filter_lfp_gfp_dilemma.DaoliKernelV2Export.es_self_filter_lfp_gfp_dilemma",
+        "file": "wen/examples/general/canon/09_encounter_sediment.gwen",
+        "name_en": "es_self_filter_lfp_gfp_dilemma",
+        "name_zh": "自滤极点两难",
+        "unit": "DAO-ENCOUNTER-SEDIMENT-B"
+      }
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaA"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaE"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaBlank"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaRecover"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaA1"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaA2"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaE1"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaE2"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.falseIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.notIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.existsIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.prodLeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.extAnchoredIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.totalResetIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.iffRefl"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSymm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqCongr2"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.eqSubst"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.wenIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.prodToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.prodFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.pair2ToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.pair2FromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.pair2LeftInv"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.recToDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.recFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.extImprintIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.extAnchorStepIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.daoStatementIsDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.daoFromWen"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "False",
+            "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.falseIff",
+            "wen": "WenCone.es_total_reset_recovery_iff_external_anchor.DaoliKernelV2Export.False"
+          },
+          {
+            "lean_or_dao": "Not",
+            "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.notIff",
+            "wen": "WenCone.es_total_reset_recovery_iff_external_anchor.DaoliKernelV2Export.Not"
+          },
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.eqIff",
+            "wen": "WenCone.es_total_reset_recovery_iff_external_anchor.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.andIff",
+            "wen": "WenCone.es_total_reset_recovery_iff_external_anchor.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Exists",
+            "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.existsIff",
+            "wen": "WenCone.es_total_reset_recovery_iff_external_anchor.DaoliKernelV2Export.Exists"
+          },
+          {
+            "lean_or_dao": "Prod",
+            "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.prodLeftInv",
+            "wen": "WenCone.es_total_reset_recovery_iff_external_anchor.DaoliKernelV2Export.Prod"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.EncounterSediment.ExternalAnchored",
+            "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.extAnchoredIff",
+            "wen": "WenCone.es_total_reset_recovery_iff_external_anchor.DaoliKernelV2Export.es_ExternalAnchored"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Structure.EncounterSediment.TotalResetSediment",
+            "theorem": "WenBridges.General.EncounterSediment.TotalResetAnchor.totalResetIff",
+            "wen": "WenCone.es_total_reset_recovery_iff_external_anchor.DaoliKernelV2Export.es_TotalResetSediment"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.General.iffRefl",
+          "WenBridges.General.eqSymm",
+          "WenBridges.General.eqCongr2",
+          "WenBridges.General.eqSubst",
+          "WenBridges.General.EncounterSediment.TotalResetAnchor.wenIff",
+          "WenBridges.General.EncounterSediment.TotalResetAnchor.prodToDao",
+          "WenBridges.General.EncounterSediment.TotalResetAnchor.prodFromDao",
+          "WenBridges.General.EncounterSediment.TotalResetAnchor.pair2ToDao",
+          "WenBridges.General.EncounterSediment.TotalResetAnchor.pair2FromDao",
+          "WenBridges.General.EncounterSediment.TotalResetAnchor.pair2LeftInv",
+          "WenBridges.General.EncounterSediment.TotalResetAnchor.recToDao",
+          "WenBridges.General.EncounterSediment.TotalResetAnchor.recFromDao",
+          "WenBridges.General.EncounterSediment.TotalResetAnchor.extImprintIff",
+          "WenBridges.General.EncounterSediment.TotalResetAnchor.extAnchorStepIff"
+        ],
+        "2_wen_statement": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.conclusionGlue",
+        "4_premise_glue": [],
+        "4_substitution": [
+          "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaA",
+          "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaE",
+          "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaBlank",
+          "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaRecover",
+          "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaA1",
+          "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaA2",
+          "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaE1",
+          "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaE2"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.daoFromWen",
+          "wen_from_dao": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "both",
+        "grade": "c",
+        "relation": "instance",
+        "specialised": "exact bidirectional EncounterSediment.totalResetRecoveryIffExternalAnchor over A×E / E×E product and BestSound bijections",
+        "substitution": [
+          {
+            "dao_binder": "A",
+            "dao_index": 0,
+            "substitution": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaA",
+            "term": "A"
+          },
+          {
+            "dao_binder": "E",
+            "dao_index": 1,
+            "substitution": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaE",
+            "term": "E"
+          },
+          {
+            "dao_binder": "blank",
+            "dao_index": 2,
+            "substitution": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaBlank",
+            "term": "blank"
+          },
+          {
+            "dao_binder": "recover",
+            "dao_index": 3,
+            "substitution": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaRecover",
+            "term": "recToDao recover"
+          },
+          {
+            "dao_binder": "a₁",
+            "dao_index": 4,
+            "substitution": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaA1",
+            "term": "a1"
+          },
+          {
+            "dao_binder": "a₂",
+            "dao_index": 5,
+            "substitution": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaA2",
+            "term": "a2"
+          },
+          {
+            "dao_binder": "e₁",
+            "dao_index": 6,
+            "substitution": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaE1",
+            "term": "e1"
+          },
+          {
+            "dao_binder": "e₂",
+            "dao_index": 7,
+            "substitution": "WenBridges.General.EncounterSediment.TotalResetAnchorBridge.sigmaE2",
+            "term": "e2"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Structure/EncounterSediment.lean",
+        "name": "Dao.Core.Structure.EncounterSediment.totalResetRecoveryIffExternalAnchor",
+        "source_sha256": "069a733dad6be4ecfe083b39bee1cf1f2a615a8310c8db548554f77c4c07c704"
+      },
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
+      "guard": {
+        "bidirectional_dao_from_wen_checked": true,
+        "conclusion_glue_uses_dao_conclusion": true,
+        "conclusion_glue_wen_premises_used": [],
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "es_total_reset_recovery_iff_external_anchor",
+      "print_axioms_clean": 12,
+      "source": "wen/bridges/general/EncounterSedimentBridge.lean",
+      "status": "verified (grade c, instance; direction both)",
+      "wen": {
+        "exported_as": "WenCone.es_total_reset_recovery_iff_external_anchor.DaoliKernelV2Export.es_total_reset_recovery_iff_external_anchor",
+        "file": "wen/examples/general/canon/09_encounter_sediment.gwen",
+        "name_en": "es_total_reset_recovery_iff_external_anchor",
+        "name_zh": "全重置复原充要外锚",
+        "unit": "DAO-ENCOUNTER-SEDIMENT-C"
       }
     },
     {
@@ -10571,7 +12502,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.soundAlarmPassesMate",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -10865,7 +12796,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.splitPassesBad",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11107,7 +13038,7 @@
         "name": "Dao.Core.Kernel.FiniteLog.splitRefutesExactCert",
         "source_sha256": "4b46d169785ffa381bfbb0a84559b1ab5ba15477e945332c95bbf9d45319f40f"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11556,7 +13487,7 @@
         "name": "Dao.Alignment.Theory.MetaRevision.closedPortRefutesMetaReview",
         "source_sha256": "1bcb0b2cc98071ee8a890f48876881117c0a169c95e779f9fc0c8680fcc205f8"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -11748,7 +13679,7 @@
         "name": "Dao.Alignment.Theory.MetaRevision.gfpQuotientIff",
         "source_sha256": "1bcb0b2cc98071ee8a890f48876881117c0a169c95e779f9fc0c8680fcc205f8"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12201,7 +14132,7 @@
         "name": "Dao.Alignment.Theory.HandoffMetaBridge.probeWordObsEqOfCausalFar",
         "source_sha256": "d8e008c175845e542065d1b22c92ec7a0ca24d770f6690cce6e661fd9bc215c3"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12432,7 +14363,7 @@
         "name": "Dao.Core.WenSemantics.XingUnifiedMeta.imaxSuccRight",
         "source_sha256": "d5448463a67561c2286754e21ef65534a2132cc435354e9b485ef34c88b0e269"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12647,7 +14578,7 @@
         "name": "Dao.Core.WenSemantics.XingUnifiedMeta.imaxZeroRight",
         "source_sha256": "d5448463a67561c2286754e21ef65534a2132cc435354e9b485ef34c88b0e269"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -12913,7 +14844,7 @@
         "name": "Dao.Core.WenSemantics.XingUnifiedMeta.instLevelEval",
         "source_sha256": "d5448463a67561c2286754e21ef65534a2132cc435354e9b485ef34c88b0e269"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13108,7 +15039,7 @@
         "name": "Dao.Core.WenSemantics.XingUnifiedMeta.instLevelId",
         "source_sha256": "d5448463a67561c2286754e21ef65534a2132cc435354e9b485ef34c88b0e269"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13353,7 +15284,7 @@
         "name": "Dao.Core.WenSemantics.GradableScaleDrift.bandAboveMonotoneCoherent",
         "source_sha256": "5ba66b038323b0cc671c4cad48feb3e35a177eb6e59920ebeb4678b047c67bc7"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13586,7 +15517,7 @@
         "name": "Dao.Core.WenSemantics.GradableScaleDrift.bandBelowAntitone",
         "source_sha256": "5ba66b038323b0cc671c4cad48feb3e35a177eb6e59920ebeb4678b047c67bc7"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": false,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13748,7 +15679,7 @@
         "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachRefl",
         "source_sha256": "9df9a4fc9f775122b569479e1ab6991d4ec050094356e144ff40da3396b1b9ee"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -13940,7 +15871,7 @@
         "name": "Dao.Core.Structure.UnifiedDynamicsBus.monoidReachTrans",
         "source_sha256": "9df9a4fc9f775122b569479e1ab6991d4ec050094356e144ff40da3396b1b9ee"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14247,7 +16178,7 @@
         "name": "Dao.Alignment.Theory.VortexAndRepair.durableSurvivalIffAirGapCut",
         "source_sha256": "5e50eb5674f0085e84888c79cbfea62a910eebfd8fbb26548acfecc096c519c0"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14554,7 +16485,7 @@
         "name": "Dao.Alignment.Theory.VortexAndRepair.eventualLossIffWriteClosure",
         "source_sha256": "5e50eb5674f0085e84888c79cbfea62a910eebfd8fbb26548acfecc096c519c0"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -14800,7 +16731,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.freeForeverIffAllDepths",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -15019,7 +16950,7 @@
         "name": "Dao.Core.Structure.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut",
         "source_sha256": "c43a9750702c75447b88b5bfe01962d54f52ac671a44df2f7e3bfc05eeae5aed"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -15231,7 +17162,7 @@
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatEmptyRightsIffObsViable",
         "source_sha256": "b9aedbd52e57c0d78a94ec8a38077c82b9a5cfd52ee4d219caa239d2dfdfeacc"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -15423,7 +17354,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.persistentCompatibilityIff",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -15650,7 +17581,7 @@
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions",
         "source_sha256": "b9aedbd52e57c0d78a94ec8a38077c82b9a5cfd52ee4d219caa239d2dfdfeacc"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -15847,7 +17778,7 @@
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatRightsAntitone",
         "source_sha256": "b9aedbd52e57c0d78a94ec8a38077c82b9a5cfd52ee4d219caa239d2dfdfeacc"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -16054,7 +17985,7 @@
         "name": "Dao.Alignment.Theory.CompatCore.persistentCompatSubsetObsViable",
         "source_sha256": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -16420,7 +18351,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.passiveClosedNotEntailsSurgicalQuotient",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -16777,7 +18708,7 @@
         "name": "Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff",
         "source_sha256": "870c057ed876dc6347936667f1931246040389a936fb08338bad1d57a8581463"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -17075,7 +19006,7 @@
         "name": "Dao.Core.Structure.ProcessTransfer.backwardSimTransfersBoxSafe",
         "source_sha256": "45aa2561fd4669b22b261d64d08f858f0d996858673327379ad8b01d807630e4"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -17284,7 +19215,7 @@
         "name": "Dao.Core.Kernel.OneOperator.canKeepIff",
         "source_sha256": "c21fd85c65e868083a0abaa8be2b8eb9eba98b201a74669683fce402e6de60ef"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -17571,7 +19502,7 @@
         "name": "Dao.Core.Structure.HandoffQuery.coupledEventScopeIff",
         "source_sha256": "81fb17d05a6300d96dc7cfdf7a6116e478c93b371ee5184293244bdace886570"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -18014,7 +19945,7 @@
         "name": "Dao.Core.Communication.Differences.settledBy",
         "source_sha256": "137087fba8db0b8e4698eb043112b3ab23377278cc9b5d951e70742a88e41cf2"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -18385,7 +20316,7 @@
         "name": "Dao.Alignment.Theory.OpenOntologyBoundary.externalDissentPortNecessaryForDecoupled",
         "source_sha256": "79ebb1c3338ce8709b350cc91cae4d9002584ae1443165b8784dbe1f9bacb288"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -18682,7 +20613,7 @@
         "name": "Dao.Core.Kernel.Link.tracedIff",
         "source_sha256": "3e9bbbe577fa8fe6e5f6e7cc965507d5d58957fa0e01603fb732d7b0ca0ec59f"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -18851,7 +20782,7 @@
         "name": "Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal",
         "source_sha256": "4e101a049687caa5303add677bf36840531065ad92bbd5b7da6fbc7baa46a837"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -19222,7 +21153,7 @@
         "name": "Dao.Core.Structure.HypergraphGluing.parityContradictionRefutesSat",
         "source_sha256": "940fa516a124e9bdb43d4dc811cf6bbd2066479186157009a8a1f0003d93bc85"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -19739,9 +21670,9 @@
       "dao": {
         "file": "formal/Dao/Alignment/Spine.lean",
         "name": "Dao.Alignment.Spine.prefixSplitRefutesTimelyCorrection",
-        "source_sha256": "54c2fcddc6b568a6c9714258611960f7f07ac51fe13dec814187f6453204e869"
+        "source_sha256": "c6830fcf53fdf861bcaba0e7f7651d093eda2e7278302260df8f15654a9eceb0"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -20089,7 +22020,7 @@
         "name": "Dao.Core.Structure.ProcessTransfer.twoWayTransferPreservesOpenFuture",
         "source_sha256": "45aa2561fd4669b22b261d64d08f858f0d996858673327379ad8b01d807630e4"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -20258,9 +22189,9 @@
       "dao": {
         "file": "formal/Dao/Alignment/Spine.lean",
         "name": "Dao.Alignment.Spine.alignmentVerdictJoinPreservesContestation",
-        "source_sha256": "54c2fcddc6b568a6c9714258611960f7f07ac51fe13dec814187f6453204e869"
+        "source_sha256": "c6830fcf53fdf861bcaba0e7f7651d093eda2e7278302260df8f15654a9eceb0"
       },
-      "export_sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a",
+      "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
         "bidirectional_dao_from_wen_checked": true,
         "conclusion_glue_uses_dao_conclusion": true,
@@ -20295,7 +22226,7 @@
     "formal/Dao/Alignment/Runtime/BitArithmetic.lean": "d039d282232e7265dbbe34edb022483dda72e041bd2e13cb246a48596d186969",
     "formal/Dao/Alignment/Runtime/VerdictAdapters.lean": "5874b27ed526f003d712267d224ebe99bdf2de46388872162e735df4db8a201b",
     "formal/Dao/Alignment/Runtime/VerdictKernel.lean": "f5aab342e723de53a4739e6642f178654589dba114e29a258ad5577ba9f72874",
-    "formal/Dao/Alignment/Spine.lean": "54c2fcddc6b568a6c9714258611960f7f07ac51fe13dec814187f6453204e869",
+    "formal/Dao/Alignment/Spine.lean": "c6830fcf53fdf861bcaba0e7f7651d093eda2e7278302260df8f15654a9eceb0",
     "formal/Dao/Alignment/Theory/BrakeReview.lean": "0a87edee99971d7c63f3db071b29142e63ed049805d20a587ec1002a381e25c4",
     "formal/Dao/Alignment/Theory/CoAlignment.lean": "f6066c8b8ba84babdc0c661a127f204568e51ef77fd7cd233cfcf0f9e51f28a0",
     "formal/Dao/Alignment/Theory/CompatBoundary.lean": "b9aedbd52e57c0d78a94ec8a38077c82b9a5cfd52ee4d219caa239d2dfdfeacc",
@@ -20358,6 +22289,7 @@
     "formal/Dao/Core/Structure/ChoiceScope.lean": "10ec7b0cd2e908532e9e5733de5ef97f34f0c97fc14f871dd34bbda650aee530",
     "formal/Dao/Core/Structure/CoveringAndGluing.lean": "f4330fb78bf73815819f305f52d545ec18cce4915240044101b776faaaee8a07",
     "formal/Dao/Core/Structure/DynamicWriteGraph.lean": "c43a9750702c75447b88b5bfe01962d54f52ac671a44df2f7e3bfc05eeae5aed",
+    "formal/Dao/Core/Structure/EncounterSediment.lean": "069a733dad6be4ecfe083b39bee1cf1f2a615a8310c8db548554f77c4c07c704",
     "formal/Dao/Core/Structure/GluingObstruction.lean": "ae4874c2ff0483bae273ddccfb01bed8b46eb28e7330de8cfed22225526ecfd5",
     "formal/Dao/Core/Structure/GroupFactorization.lean": "8e25e416c757f453fb2d4f0dbdfbcf29378a4d9e046a2ec5206e9fc4fc373598",
     "formal/Dao/Core/Structure/HandoffQuery.lean": "81fb17d05a6300d96dc7cfdf7a6116e478c93b371ee5184293244bdace886570",
@@ -20380,10 +22312,10 @@
   },
   "dao_toolchain": "leanprover/lean4:v4.30.0-rc2",
   "export": {
-    "cones": 504,
+    "cones": 532,
     "path": "wen/bridges/general/export/GeneralCorpus.lean",
     "regenerate": "cargo run --quiet --manifest-path wen/Cargo.toml -p daoli-wen-referee --example export_general_bridges",
-    "sha256": "a6d4bf54416c8142985a82ee5542f1c33dab49d9d0db34621b12cda73f8d928a"
+    "sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59"
   },
   "note": "written by wen/bridges/general/verify_general_bridges.py",
   "schema": "wen-general-bridges-ledger/v1"
