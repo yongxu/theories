@@ -1270,7 +1270,7 @@
       "formal/Dao/Core/Structure/MacroUnit.lean": "fc832f8f0adb413ee40a7143879b5d8b55e299b7aeec55d1c031f9bdfd9bdfeb",
       "formal/Dao/Core/Structure/MutualMaking.lean": "78f54d7ed5ed8d535479fa5af76568fc818cd2e935f69f917c50c28079c55e3b",
       "formal/Dao/Core/Structure/OpenCarrierDynamics.lean": "95722932d53970adef289c91a69f71923d17be44da32bc38cd432f348fbfb873",
-      "formal/Dao/Core/Structure/OpenInterfaceContracts.lean": "71737ea8a7400d84ef25bf115295f253a2a7877499c75ea32a559d4a205cdae7",
+      "formal/Dao/Core/Structure/OpenInterfaceContracts.lean": "82db32cee10a976b0358fafc099f3e14b44999bcdb03af9b13ced1be47e7564a",
       "formal/Dao/Core/Structure/OpenRevision.lean": "69feeecaf1100d2038ee8d3727128f74ec11d11ed58d5240848b76c4403e4384",
       "formal/Dao/Core/Structure/OrderAndCycles.lean": "24e93e2d06d465f9d4e8947a666b58d923dfd12ebe8fbc67f2d99b51316ceb7f",
       "formal/Dao/Core/Structure/Rebuilding.lean": "46a6e2e38c5f35b914cebcee9d47b177cc32fccfa078d9986f8e8fbee4bc961c",

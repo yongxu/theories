@@ -14,7 +14,7 @@
 - Axiom tiers: `224` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
 - Lifecycle tiers: `90` `spine`, `223` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `86` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `91` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
 
 ## Quarantined Evidence (Tier 3)
@@ -164,7 +164,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | CoverSite, WallTaint, Precondition Fibers & Yu Maps | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.DynamicWriteGraph`](Dao/Core/Structure/DynamicWriteGraph.lean) | Dynamic `WriteGraph` Evolution & Object-Capability Isolation | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.GaugeAndCompositionalAtlas`](Dao/Core/Structure/GaugeAndCompositionalAtlas.lean) | Gauge Confounding, Controllable Chart Uniqueness & Compositional Atlas | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.Structure.GluingObstruction`](Dao/Core/Structure/GluingObstruction.lean) | Gluing Obstructions for Partial-Observation Multi-Agent Systems | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
+| [`Dao.Core.Structure.GluingObstruction`](Dao/Core/Structure/GluingObstruction.lean) | Gluing Obstructions for Partial-Observation Multi-Agent Systems | — | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.GoingOn`](Dao/Core/Structure/GoingOn.lean) | What can go on for ever comes back to no less than it had | `goesOnIff`, `comesWithIff`, `hasADate` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.GroupFactorization`](Dao/Core/Structure/GroupFactorization.lean) | Carrier–Group Factorization (`归 ∘ 契 ∘ 属`), Vertical Chaining & Atom Separations | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.HeytingCoproduct`](Dao/Core/Structure/HeytingCoproduct.lean) | Heyting Coproduct Independence & Universal Property | — | 0-ax strict `#[]` | — | extension | — |
@@ -174,11 +174,11 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.MutualMaking`](Dao/Core/Structure/MutualMaking.lean) | When a thing and its surroundings make each other | `needsOtherIff`, `theOtherIsMade`, `cutOffStops` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.OpenCarrierDynamics`](Dao/Core/Structure/OpenCarrierDynamics.lean) | Open-Carrier Dynamics, Vocabulary Refinement & Non-Retroactive Extension | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.OpenInterfaceContracts`](Dao/Core/Structure/OpenInterfaceContracts.lean) | Open Interface Contracts, Composition, and Live Component Replacement | `closeContractKernel`, `replaceContractViable`, `rewriteStepViable`, `widenInterfaceHealsBlindness` | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.Structure.OpenRevision`](Dao/Core/Structure/OpenRevision.lean) | What a Given Revision Step Preserves | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
+| [`Dao.Core.Structure.OpenRevision`](Dao/Core/Structure/OpenRevision.lean) | What a Given Revision Step Preserves | — | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.OrderAndCycles`](Dao/Core/Structure/OrderAndCycles.lean) | Anti-Ranking Preorders, Pigeonhole & Cycle Closure | — | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.Rebuilding`](Dao/Core/Structure/Rebuilding.lean) | What a store is worth depends on where the reader is rebuilt from | `storeHorizon`, `supplyHorizon`, `neverReturns` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.RecordedFeeding`](Dao/Core/Structure/RecordedFeeding.lean) | Recorded Feeding Loops, Multi-Part Living as One, and Escalating Draw | `lastingCompositionPluralLoop`, `loopInTimeWithinCapacity`, `liveAsOneIffCrossings`, `halfStands` | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Core.Structure.RecursiveUnit`](Dao/Core/Structure/RecursiveUnit.lean) | Cross-Scale Recursive Closure | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
+| [`Dao.Core.Structure.RecursiveUnit`](Dao/Core/Structure/RecursiveUnit.lean) | Cross-Scale Recursive Closure | — | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.Renewal`](Dao/Core/Structure/Renewal.lean) | When a whole whose parts wear out can keep making its parts | `goesOnIffRenews`, `keepsOnIff`, `helpedInCircle`, `lastTurn` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.ReserveDuration`](Dao/Core/Structure/ReserveDuration.lean) | Reserves, Dormancy Bounds, and Lagged Coextinction | `Web.Carries.lastsWithin`, `Web.lateReturnFindsNone`, `Web.lpoOfEnding` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.RunningDown`](Dao/Core/Structure/RunningDown.lean) | Either it can be paid for, or something runs down | `paysOrRunsDown`, `boundedOrForEver` | 0-ax strict `#[]` | — | extension | — |
@@ -410,7 +410,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Runtime.GatedRuntime`](Dao/Alignment/Runtime/GatedRuntime.lean) | 后继审计放行的过程 | — | 0-ax strict `#[]` | — | extension | `nanoda-v1` |
 | [`Dao.Alignment.Runtime.GovExecWasmCore`](Dao/Alignment/Runtime/GovExecWasmCore.lean) | Verified Zero-Import, Zero-Float WASM32 Governance ABI & Helpers | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Runtime.GovExecWasmModule`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | Verified Zero-Import, Zero-Float WASM32 Governance Stepper | — | 0-ax strict `#[]` | 3× `spine_api` | spine | `nanoda-v3` |
-| [`Dao.Alignment.Runtime.VerdictAdapters`](Dao/Alignment/Runtime/VerdictAdapters.lean) | Alignment Verdict Adapters | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
+| [`Dao.Alignment.Runtime.VerdictAdapters`](Dao/Alignment/Runtime/VerdictAdapters.lean) | Alignment Verdict Adapters | — | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictKernel`](Dao/Alignment/Runtime/VerdictKernel.lean) | Full `daoli-verdict-wasm` Specification, Fixed-Point Soundness & 4-Cut Coherence | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictWasmCuts`](Dao/Alignment/Runtime/VerdictWasmCuts.lean) | — | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Runtime.VerdictWasmModule`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | Verified Zero-Import, Zero-Float WASM32 Verdict Compiler & Refinement | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3` |
@@ -448,7 +448,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.EndogenousLockIn`](Dao/Alignment/Theory/EndogenousLockIn.lean) | Win-to-compute feedback: lock-in after a given lead, and leads that dissolve | — | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
 | [`Dao.Alignment.Theory.ExitObligationAndEscape`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | Exit Obligations, Recursive-Source Indistinguishability, and Custody Deterrence | — | 0-ax strict `#[]` | 4× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | Conditional Generational Followability (`被 follow`) vs Rigid Dogma & Opaque Success | — | 0-ax strict `#[]` | — | extension | — |
-| [`Dao.Alignment.Theory.GenesisSeamBridge`](Dao/Alignment/Theory/GenesisSeamBridge.lean) | Genesis Seam Joint Witnesses: Post-Scaling Affordability/Detection & Two-Payment Solvency | — | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
+| [`Dao.Alignment.Theory.GenesisSeamBridge`](Dao/Alignment/Theory/GenesisSeamBridge.lean) | Genesis Seam Joint Witnesses: Post-Scaling Affordability/Detection & Two-Payment Solvency | — | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GuardedScalar`](Dao/Alignment/Theory/GuardedScalar.lean) | Four-Guard `GuardedScalar` | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.HandoffReports`](Dao/Alignment/Theory/HandoffReports.lean) | How much of the previous report must survive replacement? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.HypergraphRegen`](Dao/Alignment/Theory/HypergraphRegen.lean) | Conjunctive Hypergraph Regeneration, Shared-Cut Collapse, and Capacity Crowding | — | 0-ax strict `#[]` | — | extension | — |
