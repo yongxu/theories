@@ -27,19 +27,22 @@ quotient has states.
 
 **Main theorem.** `metaReviewStepIffJointChoice`: fixing a candidate post-round invariant `K` and a
 zero-allowance decision pair `p`, one step of `metaReview M K p` is equivalent to solvability of a
-single-round `JointChoice.Task` over observation coordinates; for decoupled componentwise menus,
-`metaReviewStepIffFiniteResponse` reduces it directly to `FiniteResponse.SplitsAll`.
+single-round `JointChoice.Task` over observation coordinates; when gated enactment decouples across
+a finite action menu, `metaReviewStepIffFiniteResponse` reduces `metaStepTask` (and hence
+`metaReview`) directly to `FiniteResponse.SplitsAll`.
 
 **Main theorem.** `selfEndorsementDestroysMetaRevisable`, `portClosureDestroysMetaRevisable`, and
-`handoffBreakDestroysMetaRevisable`: three witnesses starting inside `MetaRevisable` where a single
-meta-revision move breaks `MetaRevisable`—by coarsening observations into a self-endorsing blind
-spot, by narrowing eligibility and closing an external dissent-injection port, or by breaking
-cross-seat handoff (`Revision.separateEnoughIff`) while keeping one seat revisable alone.
+`handoffBreakDestroysMetaRevisable`: three witnesses starting inside `MetaRevisable` (or cross-seat
+`revisable (handoff seatFamily)`) where a single meta-revision move breaks it—by coarsening
+observations into a self-endorsing blind spot, by narrowing eligibility and closing an external
+dissent-injection port, or by capturing exclusive custody so the capturing seat stays
+`MetaRevisable` alone while cross-seat handoff immediately fails.
 
-**Main theorem.** `metaRevisionValueUnderdetermined` and `metaRevisionPrefixWall`: the same
-second-order dynamics admits conflicting evaluative rankings of reversible vs. locking changes
-(`Boundaries.ParamIndep.cannotEntail`), and identical public handoff prefixes hide a silently
-closed dissent port from every sound prefix alarm (`FiniteLog.splitPassesBad`).
+**Main theorem.** `metaRevisionValueUnderdetermined` and `metaRevisionPrefixWall`: on
+`PortClosureWitness`, the same second-order dynamics admits conflicting evaluative rankings of
+reversible vs. locking changes (`Boundaries.ParamIndep.cannotEntail`), and identical public
+observation prefixes hide a silently port-closed course from every sound prefix alarm
+(`FiniteLog.splitPassesBad`).
 
 **Assumes.** The external challenge anchor (`Core`, with witness `coreWitness`), transition laws,
 observations, and evaluation predicates are supplied as inputs. Fixed non-empty `Core` prevents a
@@ -284,18 +287,90 @@ theorem metaReviewStepIffJointChoice [DecidableEq O]
     exact hTask d
 
 /-- **Stage 1 `FiniteResponse` bridge (`metaReviewStepIffFiniteResponse`):**
-When the gated single-step enactment on pair `p` for challenge `d` decouples into a decidable
+When gated single-step enactment on pair `p` for challenge `d` decouples into a decidable
 componentwise acceptability predicate `okSide : Bool → C → Prop` over a finite action menu
-`menu : List C` (with `false` indexing `p.1` and `true` indexing `p.2`), existence of a valid
-menu-restricted observation-factored response coincides with `FiniteResponse.SplitsAll`. -/
+`menu : List C` (`false` indexing `p.1`, `true` indexing `p.2`), solvability of `metaStepTask`
+(and hence zero-allowance `metaReview` via `metaReviewStepIffJointChoice`) coincides with
+`FiniteResponse.SplitsAll`. -/
 theorem metaReviewStepIffFiniteResponse [DecidableEq O]
-    (M : MetaSystem S A O C Ag Port St Core) (p : S × S) (menu : List C)
-    (okSide : Bool → C → Prop) [∀ b c, Decidable (okSide b c)] :
-    let rows : List Bool := [false, true]
-    let see : Bool → O := fun b => if b then M.obs p.2 else M.obs p.1
-    (∃ f : O → Option C, ∀ z, CorrectAt rows menu okSide see z (f z)) ↔
-      SplitsAll rows menu okSide see :=
-  repairIff [false, true] menu okSide (fun b => if b then M.obs p.2 else M.obs p.1)
+    (M : MetaSystem S A O C Ag Port St Core) (K : S × S → Prop) (d : Core) (p : S × S)
+    (menu : List C) (okSide : Bool → C → Prop) [∀ b c, Decidable (okSide b c)]
+    (c₀ : C)
+    (hDecouple : ∀ a b,
+      (Enabled (M.gatedAct d) p (a, b) ∧
+        ∀ t, (M.gatedAct d).step p (a, b) t → M.overturns d p t ∧ K t) ↔
+      a ∈ menu ∧ b ∈ menu ∧ okSide false a ∧ okSide true b) :
+    (∃ π : O → C, (metaStepTask M K d p).accepts π ()) ↔
+      SplitsAll [false, true] menu okSide (fun b => if b then M.obs p.2 else M.obs p.1) := by
+  let see : Bool → O := fun b => if b then M.obs p.2 else M.obs p.1
+  refine Iff.trans ?_ (repairIff [false, true] menu okSide see)
+  constructor
+  · rintro ⟨π, hAcc⟩
+    obtain ⟨hM1, hM2, hOk1, hOk2⟩ := (hDecouple (π (M.obs p.1)) (π (M.obs p.2))).mp hAcc
+    let f : O → Option C := fun z =>
+      if z = M.obs p.1 then some (π z)
+      else if z = M.obs p.2 then some (π z)
+      else none
+    refine ⟨f, fun z => ?_⟩
+    dsimp only [f]
+    cases decEq z (M.obs p.1) with
+    | isTrue h1 =>
+      rw [if_pos h1]
+      refine ⟨⟨false, .head _, h1.symm⟩, h1 ▸ hM1, ?_⟩
+      intro b hb hSee
+      cases hb with
+      | head => exact h1 ▸ hOk1
+      | tail _ hb' =>
+        cases hb' with
+        | head =>
+          have h2 : M.obs p.2 = z := hSee
+          exact h2 ▸ hOk2
+        | tail _ hm => cases hm
+    | isFalse hn1 =>
+      rw [if_neg hn1]
+      cases decEq z (M.obs p.2) with
+      | isTrue h2 =>
+        rw [if_pos h2]
+        refine ⟨⟨true, .tail _ (.head _), h2.symm⟩, h2 ▸ hM2, ?_⟩
+        intro b hb hSee
+        cases hb with
+        | head => exact False.elim (hn1 hSee.symm)
+        | tail _ hb' =>
+          cases hb' with
+          | head => exact h2 ▸ hOk2
+          | tail _ hm => cases hm
+      | isFalse hn2 =>
+        rw [if_neg hn2]
+        rintro ⟨b, hb, hSee⟩
+        cases hb with
+        | head => exact hn1 hSee.symm
+        | tail _ hb' =>
+          cases hb' with
+          | head => exact hn2 hSee.symm
+          | tail _ hm => cases hm
+  · rintro ⟨f, hf⟩
+    let π : O → C := fun o => match f o with | some c => c | none => c₀
+    have hSide1 : π (M.obs p.1) ∈ menu ∧ okSide false (π (M.obs p.1)) := by
+      have hC := hf (M.obs p.1)
+      dsimp only [π]
+      cases hEq : f (M.obs p.1) with
+      | none =>
+        rw [hEq] at hC
+        exact False.elim (hC ⟨false, .head _, rfl⟩)
+      | some c =>
+        rw [hEq] at hC
+        exact ⟨hC.2.1, hC.2.2 false (.head _) rfl⟩
+    have hSide2 : π (M.obs p.2) ∈ menu ∧ okSide true (π (M.obs p.2)) := by
+      have hC := hf (M.obs p.2)
+      dsimp only [π]
+      cases hEq : f (M.obs p.2) with
+      | none =>
+        rw [hEq] at hC
+        exact False.elim (hC ⟨true, .tail _ (.head _), rfl⟩)
+      | some c =>
+        rw [hEq] at hC
+        exact ⟨hC.2.1, hC.2.2 true (.tail _ (.head _)) rfl⟩
+    exact ⟨π, (hDecouple _ _).mpr ⟨hSide1.1, hSide2.1, hSide1.2, hSide2.2⟩⟩
 
 end Stage1Bridge
 
@@ -479,7 +554,7 @@ theorem portClosureDestroysMetaRevisable :
 
 end PortClosureWitness
 
-/-! ### Witness 3: Single meta-change breaks cross-seat handoff (`Revision.separateEnoughIff`) -/
+/-! ### Witness 3: Single meta-change breaks cross-seat handoff (`revisable (handoff seatFamily)`) -/
 
 namespace HandoffBreakWitness
 
@@ -512,10 +587,10 @@ def captureCustodyStep : HState × HState → HState × HState
   | _ => (some false, some false)
 
 /-- **Witness 3 (`handoffBreakDestroysMetaRevisable`):**
-At shared custody `(none, none)`, cross-seat handoff `revisable (handoff seatFamily)` holds (hence
+At shared custody `(none, none)`, cross-seat handoff `revisable (handoff seatFamily)` holds (so
 both seats can revise and hand off indefinitely). After a single custody-capturing meta-change to
-`(some false, some false)`, seat `false` can still revise alone indefinitely, yet cross-seat
-handoff fails immediately—witnessing loss of `Revision.separateEnoughIff` by a single rewrite. -/
+`(some false, some false)`, only the capturing seat `false` remains indefinitely `MetaRevisable`
+alone, while cross-seat handoff `revisable (handoff seatFamily)` fails immediately. -/
 theorem handoffBreakDestroysMetaRevisable :
     let init : HState × HState := (none, none)
     revisable (handoff seatFamily) init ∧
@@ -607,31 +682,55 @@ theorem metaRevisionValueUnderdetermined :
      (Or.inl ⟨rfl, PortClosureWitness.portClosureDestroysMetaRevisable.1, rfl⟩)
      (v₀ := false) Bool.noConfusion⟩
 
-/-- Two trajectories with identical public handoff packets through horizon `T`:
-`false` keeps the external dissent port open (`Safe := fun b => b = false`),
-`true` silently severs the external port after horizon `T`. -/
-def handoffPacketPrefix (T : Nat) : Nat → Bool → Nat
-  | t, b => if t ≤ T then 0 else if b then 1 else 0
+/-- Discrete trajectories of `PortClosureWitness` state pairs. -/
+abbrev PortTraj := Nat → PortClosureWitness.PState × PortClosureWitness.PState
+
+/-- Trajectory keeping the external dissent port open at every step. -/
+def openPortTraj : PortTraj :=
+  fun _ => ((true, true), (true, true))
+
+/-- Trajectory keeping the port open through horizon `T`, then silently closing it thereafter. -/
+def silentCloseTraj (T : Nat) : PortTraj :=
+  fun t =>
+    if t ≤ T then ((true, true), (true, true))
+    else PortClosureWitness.closePortStep ((true, true), (true, true))
+
+/-- Public handoff packet prefix reading only `PortClosureWitness.sys.obs` at steps `0 .. n`. -/
+def publicPacketPrefix (n : Nat) (tr : PortTraj) : List (Bool × Bool) :=
+  streamPrefix n (fun t => (PortClosureWitness.sys.obs (tr t).1, PortClosureWitness.sys.obs (tr t).2))
 
 /-- **Finite handoff-prefix boundary (`metaRevisionPrefixWall`, `验 ⊭`):**
-Whenever an admissible trajectory class contains both an open-port course and a silently port-closed
-course sharing the same public handoff packet through horizon `T`, every sound `T`-prefix monitor
-stays silent on the closed-port course and no exact `T`-prefix certificate of re-overturnability
-exists (directly via `FiniteLog.splitPassesBad` and `FiniteLog.splitRefutesExactCert`). -/
+On `PortClosureWitness`, the open-port trajectory `openPortTraj` satisfies `MetaRevisable` at every
+step, whereas `silentCloseTraj T` fails `MetaRevisable` at step `T + 1`, yet both produce identical
+public observation prefixes through horizon `T`. By `FiniteLog.splitPassesBad` and
+`FiniteLog.splitRefutesExactCert`, every sound `T`-prefix monitor stays silent on the port-closed
+course and no exact `T`-prefix certificate of permanent `MetaRevisable` exists. -/
 theorem metaRevisionPrefixWall (T : Nat) :
-    let prefixOf : Nat → Bool → Nat := fun n b => handoffPacketPrefix T n b
-    let D : Bool → Prop := fun _ => True
-    let Safe : Bool → Prop := fun b => b = false
-    (∀ alarm : Nat → Bool, SoundAlarm prefixOf D Safe T alarm →
-      ∃ b, D b ∧ ¬ Safe b ∧ alarm (prefixOf T b) = false) ∧
-    ¬ ExactPrefixCert prefixOf D Safe T := by
-  intro prefixOf D Safe
-  have hEq : prefixOf T false = prefixOf T true := by
-    change (if T ≤ T then 0 else if false = true then 1 else 0) =
-      (if T ≤ T then 0 else if true = true then 1 else 0)
-    rw [if_pos (Nat.le_refl T), if_pos (Nat.le_refl T)]
-  have hSplit : PrefixSplit prefixOf D Safe T :=
-    ⟨false, true, trivial, trivial, hEq, rfl, Bool.noConfusion⟩
+    let D : PortTraj → Prop := fun tr => tr = openPortTraj ∨ tr = silentCloseTraj T
+    let Safe : PortTraj → Prop := fun tr => ∀ t, MetaRevisable PortClosureWitness.sys (tr t)
+    (∀ alarm : List (Bool × Bool) → Bool, SoundAlarm publicPacketPrefix D Safe T alarm →
+      ∃ b, D b ∧ ¬ Safe b ∧ alarm (publicPacketPrefix T b) = false) ∧
+    ¬ ExactPrefixCert publicPacketPrefix D Safe T := by
+  intro D Safe
+  have hEq : publicPacketPrefix T openPortTraj = publicPacketPrefix T (silentCloseTraj T) := by
+    apply streamPrefixEqOfAgree
+    intro k hk
+    change (PortClosureWitness.sys.obs (openPortTraj k).1,
+            PortClosureWitness.sys.obs (openPortTraj k).2) =
+           (PortClosureWitness.sys.obs (silentCloseTraj T k).1,
+            PortClosureWitness.sys.obs (silentCloseTraj T k).2)
+    unfold openPortTraj silentCloseTraj
+    rw [if_pos hk]
+  have hSafeOpen : Safe openPortTraj :=
+    fun _ => PortClosureWitness.portClosureDestroysMetaRevisable.1
+  have hNotSafeClosed : ¬ Safe (silentCloseTraj T) := by
+    intro hAll
+    have hAt : MetaRevisable PortClosureWitness.sys (silentCloseTraj T (T + 1)) := hAll (T + 1)
+    unfold silentCloseTraj at hAt
+    rw [if_neg (Nat.not_succ_le_self T)] at hAt
+    exact PortClosureWitness.portClosureDestroysMetaRevisable.2.2 hAt
+  have hSplit : PrefixSplit publicPacketPrefix D Safe T :=
+    ⟨openPortTraj, silentCloseTraj T, Or.inl rfl, Or.inr rfl, hEq, hSafeOpen, hNotSafeClosed⟩
   exact ⟨fun alarm hSound => splitPassesBad hSplit alarm hSound,
          splitRefutesExactCert hSplit⟩
 

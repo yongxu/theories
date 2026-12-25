@@ -1123,7 +1123,8 @@ def ReversibleReconfigProcess
 /-- Bidirectional live rewrite safety and non-deadlock progress: across arbitrary admissible swaps
 and rollbacks between `A` and `A'`, `ReversibleReconfigProcess` preserves the active `closedGuard`
 above `x_crit` (`ViabilityKernel`) and retains an enabled ordinary step at every reachable state
-whenever an admissible environment and initial disturbance exist. -/
+whenever an admissible environment and initial disturbance exist (existence of an admissible swap or
+rollback target state is not assumed or proved). -/
 theorem reversibleReconfigViable
     {S₁ S₁' Obs₁ Obs₁' Dist₁ Dist₁' Int₁ Int₁' Ext Env : Type}
     (A : OpenComponent S₁ Obs₁ Dist₁ Int₁ Ext)

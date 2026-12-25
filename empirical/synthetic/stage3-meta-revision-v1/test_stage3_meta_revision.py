@@ -115,7 +115,7 @@ class TestStage3MetaRevision(unittest.TestCase):
         sm_lock = simulate_regime("B1_close_port", num_rounds=5)
         sm_b0 = simulate_regime("B0_fixed", num_rounds=5)
 
-        # Reversible keeps every round in handoff Gfp and overturns all 3 scheduled defects.
+        # Reversible keeps every round in handoff Gfp and overturns all 2 scheduled defects.
         self.assertTrue(all(rec.in_handoff_gfp_after for rec in sm_rev.records))
         self.assertEqual(sm_rev.overturn_rate, Fraction(1, 1))
         self.assertEqual(sm_b0.overturn_rate, Fraction(0, 1))
