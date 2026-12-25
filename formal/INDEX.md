@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `330`
-- Axiom tiers: `221` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `90` `spine`, `220` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `331`
+- Axiom tiers: `222` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `90` `spine`, `221` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `91` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -443,6 +443,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.DistinctionGenesis`](Dao/Alignment/Theory/DistinctionGenesis.lean) | What can a learner distinguish? (`Q14`, `Dao.Alignment.Theory.DistinctionGenesis`) | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.DiversityPaceResilience`](Dao/Alignment/Theory/DiversityPaceResilience.lean) | Failure-Mode Diversity, Constructive Turnover, and Situational Pace Gaps | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.EndogenousLockIn`](Dao/Alignment/Theory/EndogenousLockIn.lean) | Win-to-compute feedback: lock-in after a given lead, and leads that dissolve | — | 0-ax strict `#[]` | — | extension | `nanoda-v2` |
+| [`Dao.Alignment.Theory.EndogenousSplittingBoundary`](Dao/Alignment/Theory/EndogenousSplittingBoundary.lean) | Population Survival Amplification vs. Endogenous Origin of New Distinctions | `singleLifeIrreversibleNoSplit`, `populationSelectionSeparatesIff`, `noOriginOutsideSupport` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ExitObligationAndEscape`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | Exit Obligations, Recursive-Source Indistinguishability, and Custody Deterrence | — | 0-ax strict `#[]` | 4× `extension_zero_axiom` | extension | — |
 | [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | Conditional Generational Followability (`被 follow`) vs Rigid Dogma & Opaque Success | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.GenesisSeamBridge`](Dao/Alignment/Theory/GenesisSeamBridge.lean) | Genesis Seam Joint Witnesses: Post-Scaling Affordability/Detection & Two-Payment Solvency | — | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
