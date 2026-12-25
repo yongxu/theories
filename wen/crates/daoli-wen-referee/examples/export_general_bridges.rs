@@ -37,6 +37,8 @@ const CORPUS_FILES: &[&str] = &[
     "canon/04_communication_canon.gwen",
     "canon/05_alignment_canon.gwen",
     "canon/06_shengsheng_boundary.gwen",
+    "canon/07_core_alignment_spine.gwen",
+    "canon/08_dynamic_meta_bridges.gwen",
     "ideal_wen_prelude.gwen",
     "ideal_wen_scale_drift.gwen",
     "finite_log_readable.gwen",
