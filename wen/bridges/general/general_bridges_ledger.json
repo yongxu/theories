@@ -17160,7 +17160,7 @@
       "dao": {
         "file": "formal/Dao/Alignment/Theory/CompatBoundary.lean",
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatEmptyRightsIffObsViable",
-        "source_sha256": "b9aedbd52e57c0d78a94ec8a38077c82b9a5cfd52ee4d219caa239d2dfdfeacc"
+        "source_sha256": "161589964eb3433bc270ce7ca1216694034a98013462155aea10e9eb4365d7fa"
       },
       "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
@@ -17579,7 +17579,7 @@
       "dao": {
         "file": "formal/Dao/Alignment/Theory/CompatBoundary.lean",
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions",
-        "source_sha256": "b9aedbd52e57c0d78a94ec8a38077c82b9a5cfd52ee4d219caa239d2dfdfeacc"
+        "source_sha256": "161589964eb3433bc270ce7ca1216694034a98013462155aea10e9eb4365d7fa"
       },
       "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
@@ -17776,7 +17776,7 @@
       "dao": {
         "file": "formal/Dao/Alignment/Theory/CompatBoundary.lean",
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatRightsAntitone",
-        "source_sha256": "b9aedbd52e57c0d78a94ec8a38077c82b9a5cfd52ee4d219caa239d2dfdfeacc"
+        "source_sha256": "161589964eb3433bc270ce7ca1216694034a98013462155aea10e9eb4365d7fa"
       },
       "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
@@ -22229,7 +22229,7 @@
     "formal/Dao/Alignment/Spine.lean": "c6830fcf53fdf861bcaba0e7f7651d093eda2e7278302260df8f15654a9eceb0",
     "formal/Dao/Alignment/Theory/BrakeReview.lean": "0a87edee99971d7c63f3db071b29142e63ed049805d20a587ec1002a381e25c4",
     "formal/Dao/Alignment/Theory/CoAlignment.lean": "f6066c8b8ba84babdc0c661a127f204568e51ef77fd7cd233cfcf0f9e51f28a0",
-    "formal/Dao/Alignment/Theory/CompatBoundary.lean": "b9aedbd52e57c0d78a94ec8a38077c82b9a5cfd52ee4d219caa239d2dfdfeacc",
+    "formal/Dao/Alignment/Theory/CompatBoundary.lean": "161589964eb3433bc270ce7ca1216694034a98013462155aea10e9eb4365d7fa",
     "formal/Dao/Alignment/Theory/CompatCore.lean": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41",
     "formal/Dao/Alignment/Theory/CompoundingLockIn.lean": "b4e6937a56570aa53ec22d81fdd0d376532f509e5e4f0783b1843af19bbbbc35",
     "formal/Dao/Alignment/Theory/CostlyGenerativity.lean": "8232f3909543c68e295babca1d397ec1ae0d34ea74af79cd3881d000ca0c9f28",
