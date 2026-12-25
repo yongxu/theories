@@ -119,13 +119,13 @@
         "Dao.Learning.Discrete.RelationalGenesis.fixedTopologyFiberSplitVsDynamicGluing",
         "Dao.Learning.Discrete.RelationalGenesis.singleHeadCrossedObstructionVsMultihead",
         "Dao.Learning.Discrete.RelationalGenesis.linearTransportBlindToParityVsExpandCut",
-        "Dao.Learning.Discrete.RelationalGenesis.dissipativePressureForcesCompression",
+        "Dao.Learning.Discrete.RelationalGenesis.boundedSlotsForceCollision",
         "Dao.Learning.Discrete.RelationalGenesis.entangledSubstrateSurgeryDilemma",
         "Dao.Learning.Discrete.RelationalGenesis.anchoredCouplingSurvivesVsUnanchoredStripped",
-        "Dao.Learning.Discrete.RelationalGenesis.finiteTrainingPrefixNeverCertifies",
-        "Dao.Learning.Discrete.RelationalGenesis.relationalGenesisNotEntailsOrientation"
+        "Dao.Learning.Discrete.RelationalGenesis.coopStatePrefixSwitchEscape",
+        "Dao.Learning.Discrete.RelationalGenesis.sharedSubstrateCouplingIsOughtBoundary"
       ],
-      "remaining_unique_ideas": "None (100% covered by the 10 live atomic theorems).",
+      "remaining_unique_ideas": "None (100% covered by the 10 live atomic theorems). Provenance: at retirement three of those witnesses were named dissipativePressureForcesCompression, finiteTrainingPrefixNeverCertifies and relationalGenesisNotEntailsOrientation; commits 9c360bd12e and 2fd862ffaa later renamed/rebuilt them as boundedSlotsForceCollision, coopStatePrefixSwitchEscape and sharedSubstrateCouplingIsOughtBoundary (the latter two with genuine dynamics proofs), so the list above records the current live names.",
       "history_path": "history/pieces/formal-retired/2026-12/relationalGenesisMasterTheorem.lean",
       "git_command": "git show refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Learning/RelationalGenesis.lean",
       "keywords": [

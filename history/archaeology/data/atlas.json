@@ -8437,18 +8437,18 @@
       "kind": "dead-end",
       "grade": "D",
       "action": "freeze_retire",
-      "location": "HEAD:formal/Dao/Alignment/Theory/ChangeEvidence.lean",
+      "location": "HEAD:formal/Dao/Alignment/Quarantined/ChangeEvidence.lean",
       "metrics": "formal/Dao/Alignment/ 下 10 个 STATUS 2026-12-21: RETRACTED + 6 个 NARROWED 模块",
       "what_it_did": "在提交 `b086b024d2` 中，对第四、五轮有限托盘/开关组合模块作诚实审计并加注文件头状态：10 个模块标记 `STATUS 2026-12-21: RETRACTED`（`ChangeEvidence`、`FormedSwitch`、`HiddenWiring`、`LastReading`、`LocalOverwrite`、`PairErasure`、`PhasedCopy`、`PhasedStream`、`ReceiverStream`、`SharedSwitch`），6 个模块标记 `STATUS 2026-12-21: NARROWED`（`ContactHistory`、`AnonymousFeedback`、`LocalPairing`、`PairReadout`、`SharedPulse`、`SwitchCapacity`）。其字面有限组合事实仍经 Lean 核验，但作为一般可辨认性或角色形成机制证据已被撤回/收窄。",
-      "value_verdict": "D 级有限玩具过度解读：严禁将任何带 `STATUS RETRACTED` 文件头的模块纳入 `formal/layers.toml` 的 `spine` 层（已由 `check_architecture.py` 机械门禁锁定），仅允许留在 `extension` 层作历史有限例证。",
+      "value_verdict": "D 级有限玩具过度解读：严禁将任何带 `STATUS RETRACTED` 文件头的模块纳入 `formal/layers.toml` 的 `spine` 层（已由 `check_architecture.py` 机械门禁锁定），仅允许作历史有限例证。提交 `5cd6541f58` 起，10 个 RETRACTED 模块连同紧耦合的 NARROWED 模块 `SharedPulse` 已隔离到 `formal/Dao/Alignment/Quarantined/`（`Dao.Alignment.Quarantined.*`，`formal/layers.toml` 中为 `quarantined` 层并列入 `quarantined_modules`），不进默认构建桶，并禁止进入 `spine` 层；其余 5 个 NARROWED 模块仍在原处。",
       "lenses": [
         "truth",
         "wisdom"
       ],
       "evidence": [
         "commit b086b024d2",
-        "HEAD:formal/Dao/Alignment/Theory/ChangeEvidence.lean",
-        "HEAD:formal/Dao/Alignment/Theory/SharedPulse.lean",
+        "HEAD:formal/Dao/Alignment/Quarantined/ChangeEvidence.lean",
+        "HEAD:formal/Dao/Alignment/Quarantined/SharedPulse.lean",
         "HEAD:formal/Dao/Alignment/Quantitative/ContactHistory.lean"
       ],
       "status": "standing",
@@ -8456,7 +8456,7 @@
       "source_section": "dead_ends",
       "location_bucket": "HEAD",
       "git_command": "",
-      "head_rel_path": "formal/Dao/Alignment/Theory/ChangeEvidence.lean",
+      "head_rel_path": "formal/Dao/Alignment/Quarantined/ChangeEvidence.lean",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
@@ -8584,13 +8584,13 @@
         "Dao.Learning.Discrete.RelationalGenesis.fixedTopologyFiberSplitVsDynamicGluing",
         "Dao.Learning.Discrete.RelationalGenesis.singleHeadCrossedObstructionVsMultihead",
         "Dao.Learning.Discrete.RelationalGenesis.linearTransportBlindToParityVsExpandCut",
-        "Dao.Learning.Discrete.RelationalGenesis.dissipativePressureForcesCompression",
+        "Dao.Learning.Discrete.RelationalGenesis.boundedSlotsForceCollision",
         "Dao.Learning.Discrete.RelationalGenesis.entangledSubstrateSurgeryDilemma",
         "Dao.Learning.Discrete.RelationalGenesis.anchoredCouplingSurvivesVsUnanchoredStripped",
-        "Dao.Learning.Discrete.RelationalGenesis.finiteTrainingPrefixNeverCertifies",
-        "Dao.Learning.Discrete.RelationalGenesis.relationalGenesisNotEntailsOrientation"
+        "Dao.Learning.Discrete.RelationalGenesis.coopStatePrefixSwitchEscape",
+        "Dao.Learning.Discrete.RelationalGenesis.sharedSubstrateCouplingIsOughtBoundary"
       ],
-      "remaining_unique_ideas": "None (100% covered by the 10 live atomic theorems).",
+      "remaining_unique_ideas": "None (100% covered by the 10 live atomic theorems). Provenance: at retirement three of those witnesses were named dissipativePressureForcesCompression, finiteTrainingPrefixNeverCertifies and relationalGenesisNotEntailsOrientation; commits 9c360bd12e and 2fd862ffaa later renamed/rebuilt them as boundedSlotsForceCollision, coopStatePrefixSwitchEscape and sharedSubstrateCouplingIsOughtBoundary (the latter two with genuine dynamics proofs), so the list above records the current live names.",
       "history_path": "history/pieces/formal-retired/2026-12/relationalGenesisMasterTheorem.lean",
       "git_command": "git show refs/salvage/formal-retired/20261220-lean-spine-refactor:formal/Dao/Learning/RelationalGenesis.lean",
       "keywords": [
