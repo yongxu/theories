@@ -1,0 +1,1178 @@
+篇 DAO-CORE-SPINE-A 「核枢与因果传移典·一算·溯源·因果定显·逆模传核·耦件共行·奇偶阻障」 「DaoCoreSpineA」。
+
+// 纯「理」壁（wall_bits == 0），零立据公设，零 sorry，双语同核（dual_edition_verified == true）。
+// 全部自定义类型、构造子、递归子、定义、律与例均以 `sp_` 为唯一前缀。
+// 覆盖 Core 统一主干：
+//   - formal/Dao/Core/Kernel/OneOperator.lean (`canKeepIff`, `canKeepReadable`)
+//   - formal/Dao/Core/Kernel/Link.lean (`tracedIff`)
+//   - formal/Dao/Core/Communication/Differences.lean (`settledBy`)
+//   - formal/Dao/Core/Structure/ProcessTransfer.lean (`backwardSimTransfersBoxSafe`, `twoWayTransferPreservesOpenFuture`)
+//   - formal/Dao/Core/Structure/HandoffQuery.lean (`coupledEventScopeIff`)
+//   - formal/Dao/Core/Structure/HypergraphGluing.lean (`parityContradictionRefutesSat`)
+//
+// 本卷实战检验 Stage B2b 四项表达力升级：
+//   1. 用户自定义 `句曰` 绑定槽（`〔定 s : T〕` / `〔定 t〕`）
+//   2. 显式跨篇 `续篇 ... 承设`（见下篇 `07B` → `07C 承设` → `07D`）
+//   3. 泛化 0/1/2/3/4/8 字段 `拆 ... 得` 与确定性 `{α}` 隐式参数
+//   4. 变长 `同传`/`同映`、带境 `于` 与序列 `换 [...]` 等式证明糖
+
+引 通用记法。
+
+// ============================================================
+// 第零章：自定义绑定句式（B2b 升级 1）、通用基础结构（B2b 升级 3）
+// ============================================================
+
+句曰 「凡境 〔定 s : T〕 必 〔P〕」 := ∀ (〔s〕 : 〔T〕), 〔P〕。
+句曰 「存证 〔定 x : T〕 使 〔P〕」 := ∃ (〔x〕 : 〔T〕), 〔P〕。
+句曰 「沿步 〔定 t〕 皆 〔P〕」 := ∀ (〔t〕 : 数), 〔P〕。
+句曰 「无一 〔定 x : T〕 能 〔P〕」 := ¬ (∃ (〔x〕 : 〔T〕), 〔P〕)。
+
+// 0 字段与 1 字段参数化记录 + 泛化 `拆 ... 得` 与确定性 `{α}` 隐参展示
+立型 空标|sp_Marker 归 空标归|sp_Marker.rec (A : Type 0) : Type 0
+  | 构 空标立|sp_Marker.mk : 空标 A。
+
+定义 拆空标|sp_unpack_marker (A : Type 0) (m : 空标 A) : 数 :=
+  拆 m 得 (); 0。
+
+立型 单盒|sp_Box 归 单盒归|sp_Box.rec {A : Type 0} : Type 0
+  | 构 单盒立|sp_Box.mk (val : A) : (@ 单盒) A。
+
+定义 拆单盒|sp_unbox {A : Type 0} (b : (@ 单盒) A) : A :=
+  拆 b 得 (v); v。
+
+律曰 继逾自|sp_le_succ (k : 数) : k ≤ 数继 k
+  证 := 换 [加继右 k 0, 加零右 k] 得 (逾加右 k 1)。
+
+定义 多态恒|sp_poly_id : ∀ {A : Type 0}, A → A :=
+  λ {A} (x : A) => x。
+
+律曰 零一拆验|sp_unpack_zero_one_ok (n : 数) :
+  (拆空标 数 (空标立 数) + 拆单盒 (单盒立 (多态恒 n))) = n
+  证 := 展。
+
+// 通用列表、成员、细型（Subtype）
+立型 链列|sp_List 归 链列归|sp_List.rec 设阶 u (α : Type u) : Type u
+  | 构 空列|sp_List.nil : (@ 链列 u) α
+  | 构 接列|sp_List.cons (hd : α) (tl : (@ 链列 u) α) : (@ 链列 u) α。
+
+立型 列属|sp_Mem 归 列属归|sp_Mem.rec 设阶 u (α : Type u) (a : α) : (@ 链列 u) α → 理境
+  | 构 首属|sp_Mem.head (as : (@ 链列 u) α) : (@ 列属 u) α a ((@ 接列 u) α a as)
+  | 构 尾属|sp_Mem.tail (b : α) (as : (@ 链列 u) α) (h : (@ 列属 u) α a as) :
+      (@ 列属 u) α a ((@ 接列 u) α b as)。
+
+律曰 非空列属|sp_not_mem_nil 设阶 u (α : Type u) (a : α) (h : (@ 列属 u) α a ((@ 空列 u) α)) : 空
+  证 :=
+    析 h 归 (λ (xs : (@ 链列 u) α) (_ : (@ 列属 u) α a xs) => xs = (@ 空列 u) α → 空) {
+      | 首属 (as) => λ (he : (@ 接列 u) α a as = (@ 空列 u) α) =>
+          置 r : 空 为 换 he 于 (λ (z : (@ 链列 u) α) =>
+            析 z 归 (λ (_ : (@ 链列 u) α) => 理境) { | 空列 () => 空 | 接列 (_ _ _) => 真 }) 得 真立;
+          r
+      | 尾属 (b as _h _ih) => λ (he : (@ 接列 u) α b as = (@ 空列 u) α) =>
+          置 r : 空 为 换 he 于 (λ (z : (@ 链列 u) α) =>
+            析 z 归 (λ (_ : (@ 链列 u) α) => 理境) { | 空列 () => 空 | 接列 (_ _ _) => 真 }) 得 真立;
+          r
+    } 展。
+
+定义 列首|sp_headD 设阶 u (α : Type u) (d : α) (xs : (@ 链列 u) α) : α :=
+  析 xs 归 (λ (_ : (@ 链列 u) α) => α) { | 空列 () => d | 接列 (hd _ _) => hd }。
+
+定义 列尾|sp_tail 设阶 u (α : Type u) (xs : (@ 链列 u) α) : (@ 链列 u) α :=
+  析 xs 归 (λ (_ : (@ 链列 u) α) => (@ 链列 u) α) { | 空列 () => (@ 空列 u) α | 接列 (_ tl _) => tl }。
+
+律曰 接列属分|sp_mem_cons_cases 设阶 u (α : Type u) (a : α) (x : α) (xs : (@ 链列 u) α)
+    (h : (@ 列属 u) α a ((@ 接列 u) α x xs)) :
+    a = x ∨ (@ 列属 u) α a xs
+  证 :=
+    析 h 归 (λ (ys : (@ 链列 u) α) (_ : (@ 列属 u) α a ys) =>
+      ys = (@ 接列 u) α x xs → a = x ∨ (@ 列属 u) α a xs) {
+      | 首属 (as) => λ (he : (@ 接列 u) α a as = (@ 接列 u) α x xs) =>
+          分命左 (a = x) ((@ 列属 u) α a xs) (同映((@ 列首 u) α x, he))
+      | 尾属 (b as h1 _ih) => λ (he : (@ 接列 u) α b as = (@ 接列 u) α x xs) =>
+          置 has : as = xs 为 同映((@ 列尾 u) α, he);
+          置 h2 : (@ 列属 u) α a xs 为 换 has 于 (λ z => (@ 列属 u) α a z) 得 h1;
+          分命右 (a = x) ((@ 列属 u) α a xs) h2
+    } 展。
+
+立型 细型|sp_Subtype 归 细型归|sp_Subtype.rec 设阶 u (α : Type u) (p : α → 理境) : Type u
+  | 构 细型立|sp_Subtype.mk (val : α) (property : p val) : (@ 细型 u) α p。
+
+定义 细值|sp_sub_val 设阶 u (α : Type u) (p : α → 理境) (x : (@ 细型 u) α p) : α :=
+  拆 x 得 (v, _hp); v。
+
+// 通用过程、轨迹、可达、活核与开未来
+立型 过程|sp_Process 归 过程归|sp_Process.rec 设阶 u v (S : Type u) (A : Type v) : Type (大 u v)
+  | 构 过程立|sp_Process.mk (step : S → A → S → 理境) : (@ 过程 u v) S A。
+
+定义 步关|sp_step 设阶 u v (S : Type u) (A : Type v) (P : (@ 过程 u v) S A) : S → A → S → 理境 :=
+  拆 P 得 (st); st。
+
+定义 可行|sp_Enabled 设阶 u v (S : Type u) (A : Type v) (P : (@ 过程 u v) S A) (s : S) (a : A) : 理境 :=
+  存证 (t : S) 使 ((@ 步关 u v) S A P s a t)。
+
+立型 轨迹|sp_Trace 归 轨迹归|sp_Trace.rec 设阶 u v (S : Type u) (A : Type v) (P : (@ 过程 u v) S A) :
+    S → (@ 链列 v) A → S → 理境
+  | 构 轨空|sp_Trace.nil (s : S) : (@ 轨迹 u v) S A P s ((@ 空列 v) A) s
+  | 构 轨步|sp_Trace.cons (s : S) (m : S) (t : S) (a : A) (as : (@ 链列 v) A)
+      (hs : (@ 步关 u v) S A P s a m)
+      (ht : (@ 轨迹 u v) S A P m as t) :
+      (@ 轨迹 u v) S A P s ((@ 接列 v) A a as) t。
+
+定义 可达|sp_Reach 设阶 u v (S : Type u) (A : Type v) (P : (@ 过程 u v) S A) (s : S) (t : S) : 理境 :=
+  存证 (as : (@ 链列 v) A) 使 ((@ 轨迹 u v) S A P s as t)。
+
+定义 活核|sp_ViabilityKernel 设阶 u v (S : Type u) (A : Type v)
+    (P : (@ 过程 u v) S A) (G : S → 理境) (s : S) : 理境 :=
+  凡境 (t : S) 必 ((@ 可达 u v) S A P s t → G t)。
+
+定义 开未来|sp_OpenFuture 设阶 u v (S : Type u) (A : Type v)
+    (P : (@ 过程 u v) S A) (Safe : S → 理境) (Recover : S → 理境) (s : S) : 理境 :=
+  凡境 (t : S) 必 ((@ 可达 u v) S A P s t → Safe t ∧ 存证 (u : S) 使 ((@ 可达 u v) S A P t u ∧ Recover u))。
+
+// 通用极大不动点
+定义 单调算|sp_MonotoneOp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) : 理境 :=
+  ∀ (P : S → 理境) (Q : S → 理境), (∀ (x : S), P x → Q x) → ∀ (x : S), F P x → F Q x。
+
+定义 后固|sp_PostFixed 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (K : S → 理境) : 理境 :=
+  凡境 (x : S) 必 (K x → F K x)。
+
+定义 极不动|sp_Gfp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (s : S) : 理境 :=
+  存证 (K : S → 理境) 使 ((@ 后固 u) S F K ∧ K s)。
+
+律曰 极不动最大|sp_gfp_greatest 设阶 u
+    (S : Type u) (F : (S → 理境) → S → 理境) (K : S → 理境)
+    (hPost : (@ 后固 u) S F K) (s : S) (hKs : K s) :
+    (@ 极不动 u) S F s
+  证 := 成(K, 成(hPost, hKs))。
+
+律曰 极不动展|sp_gfp_unfold 设阶 u
+    (S : Type u) (F : (S → 理境) → S → 理境)
+    (hMono : (@ 单调算 u) S F) (s : S) (hG : (@ 极不动 u) S F s) :
+    F ((@ 极不动 u) S F) s
+  证 :=
+    拆 hG 得 (K, hPost, hKs);
+    hMono K ((@ 极不动 u) S F)
+      (λ (x : S) (hx : K x) => (@ 极不动最大 u) S F K hPost x hx)
+      s (hPost s hKs)。
+
+// ============================================================
+// 第一章：同一条算子 `OneOperator`（3 字段 `拆 ... 得` + `同传`）
+// ============================================================
+
+立型 单元|sp_Triple 归 单元归|sp_Triple.rec 设阶 u v w
+    (S : Type u) (A : Type v) (O : Type w) : Type (大 (大 u v) w)
+  | 构 单元立|sp_Triple.mk
+      (proc : (@ 过程 u v) S A)
+      (window : S → O)
+      (guard : S → 理境) : (@ 单元 u v w) S A O。
+
+定义 单元程|sp_triple_proc 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) : (@ 过程 u v) S A :=
+  拆 T 得 (p, _w, _g); p。
+
+定义 单元窗|sp_triple_window 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) : S → O :=
+  拆 T 得 (_p, w, _g); w。
+
+定义 单元守|sp_triple_guard 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) : S → 理境 :=
+  拆 T 得 (_p, _w, g); g。
+
+定义 择算|sp_chooseOp 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) (K : S → 理境) (s : S) : 理境 :=
+  存证 (a : A) 使
+    (凡境 (r : S) 必
+      ((@ 单元窗 u v w) S A O T s = (@ 单元窗 u v w) S A O T r →
+        (@ 单元守 u v w) S A O T r ∧
+        ((@ 可行 u v) S A ((@ 单元程 u v w) S A O T) r a ∧
+         凡境 (t : S) 必 ((@ 步关 u v) S A ((@ 单元程 u v w) S A O T) r a t → K t))))。
+
+律曰 择算单调|sp_choose_op_mono 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) :
+    (@ 单调算 u) S ((@ 择算 u v w) S A O T)
+  证 :=
+    λ (P : S → 理境) (Q : S → 理境) (hSub : ∀ (x : S), P x → Q x)
+      (s : S) (h : (@ 择算 u v w) S A O T P s) =>
+      拆 h 得 (a, ok);
+      成(a, λ (r : S) (e : (@ 单元窗 u v w) S A O T s = (@ 单元窗 u v w) S A O T r) =>
+        拆 (ok r e) 得 (hg, hen, hstep);
+        成(hg, 成(hen, λ (t : S) (st : (@ 步关 u v) S A ((@ 单元程 u v w) S A O T) r a t) =>
+          hSub t (hstep t st))))。
+
+定义 可守|sp_CanKeep 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) (s : S) : 理境 :=
+  (@ 极不动 u) S ((@ 择算 u v w) S A O T) s。
+
+// 桥 #1: `Dao.Core.Kernel.OneOperator.canKeepIff`
+律曰 可守充要|sp_can_keep_iff 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) (s : S) :
+    (@ 可守 u v w) S A O T s ↔
+      存证 (K : S → 理境) 使 (K s ∧ 凡境 (r : S) 必 (K r → (@ 择算 u v w) S A O T K r))
+  证 :=
+    成(
+      λ (h : (@ 可守 u v w) S A O T s) =>
+        成((@ 可守 u v w) S A O T,
+          成(h, λ (r : S) (hr : (@ 可守 u v w) S A O T r) =>
+            (@ 极不动展 u) S ((@ 择算 u v w) S A O T)
+              ((@ 择算单调 u v w) S A O T) r hr)),
+      λ (h : 存证 (K : S → 理境) 使 (K s ∧ 凡境 (r : S) 必 (K r → (@ 择算 u v w) S A O T K r))) =>
+        拆 h 得 (K, hKs, hPost);
+        (@ 极不动最大 u) S ((@ 择算 u v w) S A O T) K hPost s hKs
+    )。
+
+// 辅助展示：`OneOperator.canKeepReadable`（用变长 `同传`）
+律曰 可守可读|sp_can_keep_readable 设阶 u v w (S : Type u) (A : Type v) (O : Type w)
+    (T : (@ 单元 u v w) S A O) (s : S) (r : S)
+    (e : (@ 单元窗 u v w) S A O T s = (@ 单元窗 u v w) S A O T r)
+    (h : (@ 可守 u v w) S A O T s) :
+    (@ 可守 u v w) S A O T r
+  证 :=
+    拆 ((@ 极不动展 u) S ((@ 择算 u v w) S A O T) ((@ 择算单调 u v w) S A O T) s h) 得 (a, ok);
+    (@ 极不动最大 u) S ((@ 择算 u v w) S A O T)
+      (λ (u0 : S) => (@ 可守 u v w) S A O T u0 ∨ u0 = r)
+      (λ (x : S) (hx : (@ 可守 u v w) S A O T x ∨ x = r) =>
+        析 hx 归 (λ (_ : (@ 可守 u v w) S A O T x ∨ x = r) =>
+          (@ 择算 u v w) S A O T (λ (u0 : S) => (@ 可守 u v w) S A O T u0 ∨ u0 = r) x) {
+          | 分命左 (hKx) =>
+              (@ 择算单调 u v w) S A O T
+                ((@ 可守 u v w) S A O T)
+                (λ (u0 : S) => (@ 可守 u v w) S A O T u0 ∨ u0 = r)
+                (λ (z : S) (hz : (@ 可守 u v w) S A O T z) => 分命左 ((@ 可守 u v w) S A O T z) (z = r) hz)
+                x
+                ((@ 极不动展 u) S ((@ 择算 u v w) S A O T) ((@ 择算单调 u v w) S A O T) x hKx)
+          | 分命右 (hxr) =>
+              成(a, λ (y : S) (ey : (@ 单元窗 u v w) S A O T x = (@ 单元窗 u v w) S A O T y) =>
+                置 e_sy : (@ 单元窗 u v w) S A O T s = (@ 单元窗 u v w) S A O T y 为
+                  同传(e, 同对(同映((@ 单元窗 u v w) S A O T, hxr)), ey);
+                拆 (ok y e_sy) 得 (hg, hen, hst);
+                成(hg, 成(hen, λ (t : S) (st : (@ 步关 u v) S A ((@ 单元程 u v w) S A O T) y a t) =>
+                  分命左 ((@ 可守 u v w) S A O T t) (t = r) (hst t st))))
+        })
+      r
+      (分命右 ((@ 可守 u v w) S A O T r) (r = r) 展)。
+
+// ============================================================
+// 第二章：回溯之链 `Link`（桥 #2: `Dao.Core.Kernel.Link.tracedIff`）
+// ============================================================
+
+定义 菱算|sp_Diamond 设阶 u (E : Type u) (R : E → E → 理境) (P : E → 理境) (x : E) : 理境 :=
+  存证 (y : E) 使 (R x y ∧ P y)。
+
+定义 可溯|sp_Accounted 设阶 u (E : Type u) (Reads : E → E → 理境)
+    (Holds : E → 理境) (Arises : E → 理境) : 理境 :=
+  (@ 后固 u) E (λ (K : E → 理境) (e : E) => Arises e ∨ (@ 菱算 u) E Reads K e) Holds。
+
+立型 溯径|sp_Way 归 溯径归|sp_Way.rec 设阶 u (E : Type u)
+    (Reads : E → E → 理境) (Holds : E → 理境) : 数 → E → E → 理境
+  | 构 径止|sp_Way.here (e : E) (h : Holds e) : (@ 溯径 u) E Reads Holds 0 e e
+  | 构 径回|sp_Way.back (n : 数) (e : E) (d : E) (s : E)
+      (he : Holds e) (r : Reads e d) (w : (@ 溯径 u) E Reads Holds n d s) :
+      (@ 溯径 u) E Reads Holds (数继 n) e s。
+
+律曰 径首持|sp_way_first 设阶 u (E : Type u) (Reads : E → E → 理境) (Holds : E → 理境)
+    (n : 数) (e : E) (s : E) (w : (@ 溯径 u) E Reads Holds n e s) : Holds e
+  证 :=
+    析 w 归 (λ (_n : 数) (e0 : E) (_s0 : E) (_w0 : (@ 溯径 u) E Reads Holds _n e0 _s0) => Holds e0) {
+      | 径止 (_e0 h) => h
+      | 径回 (_k _e0 _d _s0 he _r _w0 _ih) => he
+    }。
+
+律曰 零径必等|sp_way_zero_eq 设阶 u (E : Type u) (Reads : E → E → 理境) (Holds : E → 理境)
+    (n : 数) (e : E) (s : E) (w : (@ 溯径 u) E Reads Holds n e s) (hz : n = 0) : s = e
+  证 :=
+    析 w 归 (λ (n0 : 数) (e0 : E) (s0 : E) (_w0 : (@ 溯径 u) E Reads Holds n0 e0 s0) => n0 = 0 → s0 = e0) {
+      | 径止 (e0 _h) => λ (_ : 0 = 0) => (@ 同反 (升 u)) E e0
+      | 径回 (k e0 _d s0 _he _r _w0 _ih) =>
+          λ (h : 数继 k = 0) => 空消命 (s0 = e0) (继非零 k h)
+    } hz。
+
+律曰 一步拆径|sp_way_step_one 设阶 u (E : Type u) (Reads : E → E → 理境) (Holds : E → 理境)
+    (n : 数) (e : E) (s : E) (w : (@ 溯径 u) E Reads Holds n e s) (hz : n = 1) :
+    存证 (d : E) 使 (Reads e d ∧ Holds d)
+  证 :=
+    析 w 归 (λ (n0 : 数) (e0 : E) (s0 : E) (_w0 : (@ 溯径 u) E Reads Holds n0 e0 s0) =>
+      n0 = 1 → 存证 (d : E) 使 (Reads e0 d ∧ Holds d)) {
+      | 径止 (e0 _h) => λ (h : 0 = 1) => 空消命 (存证 (d : E) 使 (Reads e0 d ∧ Holds d)) (继非零 0 (同对(h)))
+      | 径回 (k e0 d s0 _he r w0 _ih) =>
+          λ (_ : 数继 k = 1) =>
+            置 res : 存证 (d0 : E) 使 (Reads e0 d0 ∧ Holds d0) 为
+              成(d, 成(r, (@ 径首持 u) E Reads Holds k d s0 w0));
+            res
+    } hz。
+
+// 桥 #2: `Dao.Core.Kernel.Link.tracedIff`
+律曰 溯源充要|sp_link_traced_iff 设阶 u (E : Type u)
+    (Reads : E → E → 理境) (Holds : E → 理境) (Arises : E → 理境) :
+    (@ 可溯 u) E Reads Holds Arises ↔
+      (沿步 n 皆 (凡境 (e : E) 必 (Holds e →
+        (存证 (k : 数) 使 (存证 (s : E) 使 (k < n ∧ ((@ 溯径 u) E Reads Holds k e s ∧ Arises s)))) ∨
+        (存证 (s : E) 使 ((@ 溯径 u) E Reads Holds n e s)))))
+  证 :=
+    成(
+      λ (hAcc : (@ 可溯 u) E Reads Holds Arises) (n : 数) =>
+        析 n 归 (λ (m : 数) =>
+          ∀ (e : E), Holds e →
+            (∃ (k : 数), ∃ (s : E), k < m ∧ ((@ 溯径 u) E Reads Holds k e s ∧ Arises s)) ∨
+            (∃ (s : E), (@ 溯径 u) E Reads Holds m e s)) {
+          | 数零 () =>
+              λ (e : E) (he : Holds e) =>
+                分命右
+                  (∃ (k : 数), ∃ (s : E), k < 0 ∧ ((@ 溯径 u) E Reads Holds k e s ∧ Arises s))
+                  (∃ (s : E), (@ 溯径 u) E Reads Holds 0 e s)
+                  (成(e, (@ 径止 u) E Reads Holds e he))
+          | 数继 (m ih) =>
+              λ (e : E) (he : Holds e) =>
+                析 (hAcc e he) 归 (λ (_ : Arises e ∨ (@ 菱算 u) E Reads Holds e) =>
+                  (∃ (k : 数), ∃ (s : E), k < 数继 m ∧ ((@ 溯径 u) E Reads Holds k e s ∧ Arises s)) ∨
+                  (∃ (s : E), (@ 溯径 u) E Reads Holds (数继 m) e s)) {
+                  | 分命左 (hAr) =>
+                      分命左
+                        (∃ (k : 数), ∃ (s : E), k < 数继 m ∧ ((@ 溯径 u) E Reads Holds k e s ∧ Arises s))
+                        (∃ (s : E), (@ 溯径 u) E Reads Holds (数继 m) e s)
+                        (成(0, 成(e, 成(继保逾 0 m (零不逾 m), 成((@ 径止 u) E Reads Holds e he, hAr)))))
+                  | 分命右 (hDia) =>
+                      拆 hDia 得 (d, hr, hd);
+                      析 (ih d hd) 归 (λ (_ : (∃ (k : 数), ∃ (s : E), k < m ∧ ((@ 溯径 u) E Reads Holds k d s ∧ Arises s)) ∨
+                                            (∃ (s : E), (@ 溯径 u) E Reads Holds m d s)) =>
+                        (∃ (k : 数), ∃ (s : E), k < 数继 m ∧ ((@ 溯径 u) E Reads Holds k e s ∧ Arises s)) ∨
+                        (∃ (s : E), (@ 溯径 u) E Reads Holds (数继 m) e s)) {
+                        | 分命左 (hShort) =>
+                            拆 hShort 得 (k, s, hlt, hw, hAr);
+                            分命左
+                              (∃ (k0 : 数), ∃ (s0 : E), k0 < 数继 m ∧ ((@ 溯径 u) E Reads Holds k0 e s0 ∧ Arises s0))
+                              (∃ (s0 : E), (@ 溯径 u) E Reads Holds (数继 m) e s0)
+                              (成(数继 k, 成(s, 成(继保逾 (数继 k) m hlt,
+                                成((@ 径回 u) E Reads Holds k e d s he hr hw, hAr)))))
+                        | 分命右 (hFull) =>
+                            拆 hFull 得 (s, hw);
+                            分命右
+                              (∃ (k0 : 数), ∃ (s0 : E), k0 < 数继 m ∧ ((@ 溯径 u) E Reads Holds k0 e s0 ∧ Arises s0))
+                              (∃ (s0 : E), (@ 溯径 u) E Reads Holds (数继 m) e s0)
+                              (成(s, (@ 径回 u) E Reads Holds m e d s he hr hw))
+                      }
+                }
+        },
+      λ (hAll : ∀ (n : 数) (e : E), Holds e →
+        (∃ (k : 数), ∃ (s : E), k < n ∧ ((@ 溯径 u) E Reads Holds k e s ∧ Arises s)) ∨
+        (∃ (s : E), (@ 溯径 u) E Reads Holds n e s))
+        (e : E) (he : Holds e) =>
+        析 (hAll 1 e he) 归 (λ (_ : (∃ (k : 数), ∃ (s : E), k < 1 ∧ ((@ 溯径 u) E Reads Holds k e s ∧ Arises s)) ∨
+                                   (∃ (s : E), (@ 溯径 u) E Reads Holds 1 e s)) =>
+          Arises e ∨ (@ 菱算 u) E Reads Holds e) {
+          | 分命左 (hShort) =>
+              拆 hShort 得 (k, s, hlt, hw, hAr);
+              置 hk0 : k = 0 为
+                析 k 归 (λ (k0 : 数) => k0 < 1 → k0 = 0) {
+                  | 数零 () => λ (_ : 0 < 1) => (@ 同反 1) 数 0
+                  | 数继 (j _ih) => λ (hbad : 数继 j < 1) =>
+                      空消命 (数继 j = 0) (继不逾零 j (去继保逾 (数继 j) 0 hbad))
+                } hlt;
+              置 hse : s = e 为 (@ 零径必等 u) E Reads Holds k e s hw hk0;
+              置 hAe : Arises e 为 换 hse 于 (λ z => Arises z) 得 hAr;
+              分命左 (Arises e) ((@ 菱算 u) E Reads Holds e) hAe
+          | 分命右 (hStep) =>
+              拆 hStep 得 (s, hw);
+              分命右 (Arises e) ((@ 菱算 u) E Reads Holds e) ((@ 一步拆径 u) E Reads Holds 1 e s hw 展)
+        }
+    )。
+
+// ============================================================
+// 第三章：因果传播定显 `Differences.settledBy`（桥 #3）
+// ============================================================
+
+定义 因果前|sp_Before 设阶 u (I : Type u) (src : I → (@ 链列 u) I) (n : 数) (j : I) (i : I) : 理境 :=
+  (@ 溯径 u) I (λ (a : I) (b : I) => (@ 列属 u) I b (src a)) (λ (_ : I) => 真) n i j。
+
+定义 处同|sp_Alike 设阶 u v w (I : Type u) (V : I → Type v) (S : Type w)
+    (see : ∀ (i : I), S → V i) (J : I → 理境) (s : S) (t : S) : 理境 :=
+  凡境 (j : I) 必 (J j → see j s = see j t)。
+
+定义 循图|sp_Follows 设阶 u v w x (I : Type u) (V : I → Type v) (S : Type w) (A : Type x)
+    (P : (@ 过程 w x) S A) (see : ∀ (i : I), S → V i)
+    (src : I → (@ 链列 u) I) (Touched : I → 理境) : 理境 :=
+  ∀ (i : I) (s : S) (t : S) (a : A) (b : A) (s1 : S) (t1 : S),
+    (@ 步关 w x) S A P s a s1 →
+    (@ 步关 w x) S A P t b t1 →
+    (@ 处同 u v w) I V S see (λ (j : I) => (@ 列属 u) I j (src i)) s t →
+    (Touched i → a = b) →
+    see i s1 = see i t1。
+
+定义 行轨|sp_Runs 设阶 w x (S : Type w) (A : Type x)
+    (P : (@ 过程 w x) S A) (a : 数 → A) (xs : 数 → S) (n : 数) : 理境 :=
+  ∀ (k : 数), k < n → (@ 步关 w x) S A P (xs k) (a k) (xs (数继 k))。
+
+律曰 行轨截前|sp_runs_first 设阶 w x (S : Type w) (A : Type x)
+    (P : (@ 过程 w x) S A) (a : 数 → A) (xs : 数 → S) (n : 数) (k : 数)
+    (h : (@ 行轨 w x) S A P a xs n) (hle : k ≤ n) :
+    (@ 行轨 w x) S A P a xs k
+  证 := λ (l : 数) (hlt : l < k) => h l (逾传 (数继 l) k n hlt hle)。
+
+// 桥 #3: `Dao.Core.Communication.Differences.settledBy`
+律曰 因果定显|sp_differences_settled_by 设阶 u v w x
+    (I : Type u) (V : I → Type v) (S : Type w) (A : Type x)
+    (P : (@ 过程 w x) S A) (see : ∀ (i : I), S → V i)
+    (src : I → (@ 链列 u) I) (Touched : I → 理境)
+    (a : 数 → A) (b : 数 → A) (xs : 数 → S) (ys : 数 → S)
+    (link : (@ 循图 u v w x) I V S A P see src Touched)
+    (n : 数) :
+    ∀ (i : I),
+      (@ 行轨 w x) S A P a xs n →
+      (@ 行轨 w x) S A P b ys n →
+      (∀ (j : I), (@ 因果前 u) I src n j i → see j (xs 0) = see j (ys 0)) →
+      (∀ (t : 数) (m : 数) (d : I), (t + 1) + m = n → Touched d → (@ 因果前 u) I src m d i → a t = b t) →
+      see i (xs n) = see i (ys n)
+  证 :=
+    析 n 归 (λ (k : 数) =>
+      ∀ (i : I),
+        (@ 行轨 w x) S A P a xs k →
+        (@ 行轨 w x) S A P b ys k →
+        (∀ (j : I), (@ 因果前 u) I src k j i → see j (xs 0) = see j (ys 0)) →
+        (∀ (t : 数) (m : 数) (d : I), (t + 1) + m = k → Touched d → (@ 因果前 u) I src m d i → a t = b t) →
+        see i (xs k) = see i (ys k)) {
+      | 数零 () =>
+          λ (i : I) (_hx : (@ 行轨 w x) S A P a xs 0) (_hy : (@ 行轨 w x) S A P b ys 0)
+            (start : ∀ (j : I), (@ 因果前 u) I src 0 j i → see j (xs 0) = see j (ys 0))
+            (_acts : ∀ (t : 数) (m : 数) (d : I), (t + 1) + m = 0 → Touched d → (@ 因果前 u) I src m d i → a t = b t) =>
+            start i ((@ 径止 u) I (λ (p : I) (q : I) => (@ 列属 u) I q (src p)) (λ (_ : I) => 真) i 真立)
+      | 数继 (k ih) =>
+          λ (i : I)
+            (hx : (@ 行轨 w x) S A P a xs (数继 k))
+            (hy : (@ 行轨 w x) S A P b ys (数继 k))
+            (start : ∀ (j : I), (@ 因果前 u) I src (数继 k) j i → see j (xs 0) = see j (ys 0))
+            (acts : ∀ (t : 数) (m : 数) (d : I), (t + 1) + m = 数继 k → Touched d → (@ 因果前 u) I src m d i → a t = b t) =>
+            link i (xs k) (ys k) (a k) (b k) (xs (数继 k)) (ys (数继 k))
+              (hx k (逾反 (数继 k)))
+              (hy k (逾反 (数继 k)))
+              (λ (j : I) (hj : (@ 列属 u) I j (src i)) =>
+                ih j
+                  ((@ 行轨截前 w x) S A P a xs (数继 k) k hx (继逾自 k))
+                  ((@ 行轨截前 w x) S A P b ys (数继 k) k hy (继逾自 k))
+                  (λ (l : I) (wl : (@ 因果前 u) I src k l j) =>
+                    start l ((@ 径回 u) I (λ (p : I) (q : I) => (@ 列属 u) I q (src p)) (λ (_ : I) => 真) k i j l 真立 hj wl))
+                  (λ (t : 数) (m : 数) (d : I) (heq : (t + 1) + m = k) (htd : Touched d) (wd : (@ 因果前 u) I src m d j) =>
+                    acts t (数继 m) d
+                      (同传(加继右 (t + 1) m, 同映(数继, heq)))
+                      htd
+                      ((@ 径回 u) I (λ (p : I) (q : I) => (@ 列属 u) I q (src p)) (λ (_ : I) => 真) m i j d 真立 hj wd)))
+              (λ (hti : Touched i) =>
+                acts k 0 i (同传(加零右 (k + 1), 加继右 k 0, 同映(数继, 加零右 k))) hti
+                  ((@ 径止 u) I (λ (p : I) (q : I) => (@ 列属 u) I q (src p)) (λ (_ : I) => 真) i 真立))
+    }。
+
+// ============================================================
+// 第四章：过程转移 `ProcessTransfer`（桥 #4 & #5）
+// ============================================================
+
+定义 逆模|sp_BackwardSim 设阶 u v w (S : Type u) (X : Type v) (ActM : Type w) (ActW : Type w)
+    (W : (@ 过程 v w) X ActW) (M : (@ 过程 u w) S ActM) (R : S → X → 理境) : 理境 :=
+  ∀ (x : X) (a : ActW) (x1 : X), (@ 步关 v w) X ActW W x a x1 →
+    ∀ (s : S), R s x → 存证 (b : ActM) 使 (存证 (s1 : S) 使 ((@ 步关 u w) S ActM M s b s1 ∧ R s1 x1))。
+
+定义 安拉回|sp_SafePullback 设阶 u v (S : Type u) (X : Type v)
+    (R : S → X → 理境) (SafeM : S → 理境) (SafeW : X → 理境) : 理境 :=
+  ∀ (s : S) (x : X), R s x → SafeM s → SafeW x。
+
+定义 顺传|sp_ForwardTransport 设阶 u v w (S : Type u) (X : Type v) (ActM : Type w) (ActW : Type w)
+    (M : (@ 过程 u w) S ActM) (W : (@ 过程 v w) X ActW) (R : S → X → 理境) : 理境 :=
+  ∀ (s : S) (x : X), R s x →
+    ∀ (a : ActM) (s1 : S), (@ 步关 u w) S ActM M s a s1 →
+      存证 (b : ActW) 使 (存证 (x1 : X) 使 ((@ 步关 v w) X ActW W x b x1 ∧ R s1 x1))。
+
+定义 复拉回|sp_RecoverPullback 设阶 u v (S : Type u) (X : Type v)
+    (R : S → X → 理境) (RecM : S → 理境) (RecW : X → 理境) : 理境 :=
+  ∀ (s : S) (x : X), R s x → RecM s → RecW x。
+
+律曰 逆模达相联|sp_backward_sim_reach 设阶 u v w (S : Type u) (X : Type v) (ActM : Type w) (ActW : Type w)
+    (W : (@ 过程 v w) X ActW) (M : (@ 过程 u w) S ActM) (R : S → X → 理境)
+    (hSim : (@ 逆模 u v w) S X ActM ActW W M R)
+    (x0 : X) (x : X) (hReach : (@ 可达 v w) X ActW W x0 x) :
+    ∀ (s0 : S), R s0 x0 → 存证 (s : S) 使 ((@ 可达 u w) S ActM M s0 s ∧ R s x)
+  证 :=
+    拆 hReach 得 (as, htr);
+    析 htr 归 (λ (u0 : X) (_ws : (@ 链列 w) ActW) (u1 : X) (_ : (@ 轨迹 v w) X ActW W u0 _ws u1) =>
+      ∀ (s0 : S), R s0 u0 → 存证 (s : S) 使 ((@ 可达 u w) S ActM M s0 s ∧ R s u1)) {
+      | 轨空 (u0) =>
+          λ (s0 : S) (hR : R s0 u0) =>
+            置 res : 存证 (s : S) 使 ((@ 可达 u w) S ActM M s0 s ∧ R s u0) 为
+              成(s0, 成(成((@ 空列 w) ActM, (@ 轨空 u w) S ActM M s0), hR));
+            res
+      | 轨步 (u0 m u1 a _as hstep _hrest ih) =>
+          λ (s0 : S) (hR : R s0 u0) =>
+            拆 (hSim u0 a m hstep s0 hR) 得 (b, s1, hMstep, hR1);
+            拆 (ih s1 hR1) 得 (sf, hReach1, hRf);
+            拆 hReach1 得 (bs, hbs);
+            置 res : 存证 (s : S) 使 ((@ 可达 u w) S ActM M s0 s ∧ R s u1) 为
+              成(sf, 成(成((@ 接列 w) ActM b bs, (@ 轨步 u w) S ActM M s0 s1 sf b bs hMstep hbs), hRf));
+            res
+    }。
+
+// 桥 #4: `Dao.Core.Structure.ProcessTransfer.backwardSimTransfersBoxSafe`
+律曰 逆模传活核|sp_backward_sim_box_safe 设阶 u v w (S : Type u) (X : Type v) (ActM : Type w) (ActW : Type w)
+    (W : (@ 过程 v w) X ActW) (M : (@ 过程 u w) S ActM) (R : S → X → 理境)
+    (SafeM : S → 理境) (SafeW : X → 理境)
+    (hSim : (@ 逆模 u v w) S X ActM ActW W M R)
+    (hSafe : (@ 安拉回 u v) S X R SafeM SafeW)
+    (s0 : S) (x0 : X) (hRel : R s0 x0)
+    (hKernM : (@ 活核 u w) S ActM M SafeM s0) :
+    (@ 活核 v w) X ActW W SafeW x0
+  证 :=
+    λ (x : X) (hReachW : (@ 可达 v w) X ActW W x0 x) =>
+      拆 ((@ 逆模达相联 u v w) S X ActM ActW W M R hSim x0 x hReachW s0 hRel) 得 (s, hReachM, hRsx);
+      hSafe s x hRsx (hKernM s hReachM)。
+
+// 桥 #5: `Dao.Core.Structure.ProcessTransfer.twoWayTransferPreservesOpenFuture`
+律曰 双向传开未来|sp_two_way_open_future 设阶 u v w (S : Type u) (X : Type v) (ActM : Type w) (ActW : Type w)
+    (M : (@ 过程 u w) S ActM) (W : (@ 过程 v w) X ActW) (R : S → X → 理境)
+    (SafeM : S → 理境) (RecM : S → 理境) (SafeW : X → 理境) (RecW : X → 理境)
+    (hBwd : (@ 逆模 u v w) S X ActM ActW W M R)
+    (hFwd : (@ 顺传 u v w) S X ActM ActW M W R)
+    (hSafe : (@ 安拉回 u v) S X R SafeM SafeW)
+    (hRec : (@ 复拉回 u v) S X R RecM RecW)
+    (s0 : S) (x0 : X) (hRel : R s0 x0)
+    (hOpenM : (@ 开未来 u w) S ActM M SafeM RecM s0) :
+    (@ 开未来 v w) X ActW W SafeW RecW x0
+  证 :=
+    λ (x : X) (hReachW : (@ 可达 v w) X ActW W x0 x) =>
+      拆 ((@ 逆模达相联 u v w) S X ActM ActW W M R hBwd x0 x hReachW s0 hRel) 得 (s, hReachM, hRsx);
+      拆 (hOpenM s hReachM) 得 (hSafeS, t, hReachMT, hRecT);
+      置 hSimRev : (@ 逆模 v u w) X S ActW ActM M W (λ (xx : X) (ss : S) => R ss xx) 为
+        λ (ss : S) (a : ActM) (ss1 : S) (hSt : (@ 步关 u w) S ActM M ss a ss1) (xx : X) (hRx : R ss xx) =>
+          hFwd ss xx hRx a ss1 hSt;
+      拆 ((@ 逆模达相联 v u w) X S ActW ActM M W (λ (xx : X) (ss : S) => R ss xx) hSimRev s t hReachMT x hRsx)
+        得 (u, hReachWU, hRtu);
+      成(hSafe s x hRsx hSafeS, 成(u, 成(hReachWU, hRec t u hRtu hRecT)))。
+
+// ============================================================
+// 第五章：耦件共行 `HandoffQuery.coupledEventScopeIff`（4 字段 `拆`，桥 #6）
+// ============================================================
+
+立型 交接规|sp_HandoffSpec 归 交接规归|sp_HandoffSpec.rec 设阶 u v w x y
+    (S : Type u) (Ev : Type v) (A : Type w) (P : Type x) (R : Type y) : Type (大 (大 (大 (大 u v) w) x) y)
+  | 构 交接规立|sp_HandoffSpec.mk
+      (admits : Ev → S → 理境)
+      (ok : Ev → S → A → 理境)
+      (canProbe : Ev → P → S → 理境)
+      (reply : Ev → P → S → R) : (@ 交接规 u v w x y) S Ev A P R。
+
+定义 交容|sp_hs_admits 设阶 u v w x y (S : Type u) (Ev : Type v) (A : Type w) (P : Type x) (R : Type y)
+    (H : (@ 交接规 u v w x y) S Ev A P R) : Ev → S → 理境 :=
+  拆 H 得 (adm, _ok, _cp, _rep); adm。
+
+定义 交可|sp_hs_ok 设阶 u v w x y (S : Type u) (Ev : Type v) (A : Type w) (P : Type x) (R : Type y)
+    (H : (@ 交接规 u v w x y) S Ev A P R) : Ev → S → A → 理境 :=
+  拆 H 得 (_adm, ok, _cp, _rep); ok。
+
+定义 共行|sp_CanShare 设阶 u w (S : Type u) (A : Type w)
+    (ok : S → A → 理境) (menu : (@ 链列 w) A) : 理境 :=
+  (存证 (a : A) 使 ((@ 列属 w) A a menu)) →
+    ∀ (B : S → 理境),
+      (∀ (s : S), B s → 存证 (a : A) 使 ((@ 列属 w) A a menu ∧ ok s a)) →
+      存证 (a : A) 使 ((@ 列属 w) A a menu ∧ ∀ (s : S), B s → ok s a)。
+
+律曰 列表上界|sp_list_upper_bound 设阶 u w (S : Type u) (A : Type w)
+    (ok : S → A → 理境) (menu : (@ 链列 w) A)
+    (a0 : A) (ma0 : (@ 列属 w) A a0 menu)
+    (hPair : ∀ (a : A), (@ 列属 w) A a menu → ∀ (b : A), (@ 列属 w) A b menu →
+      ∃ (c : A), (@ 列属 w) A c menu ∧ ((∀ (s : S), ok s a → ok s c) ∧ (∀ (s : S), ok s b → ok s c)))
+    (ms : (@ 链列 w) A) :
+    (∀ (a : A), (@ 列属 w) A a ms → (@ 列属 w) A a menu) →
+    ∃ (c : A), (@ 列属 w) A c menu ∧ ∀ (a : A), (@ 列属 w) A a ms → ∀ (s : S), ok s a → ok s c
+  证 :=
+    析 ms 归 (λ (xs : (@ 链列 w) A) =>
+      (∀ (a : A), (@ 列属 w) A a xs → (@ 列属 w) A a menu) →
+      ∃ (c : A), (@ 列属 w) A c menu ∧ ∀ (a : A), (@ 列属 w) A a xs → ∀ (s : S), ok s a → ok s c) {
+      | 空列 () =>
+          λ (_ : _) =>
+            成(a0, 成(ma0, λ (a : A) (ha : (@ 列属 w) A a ((@ 空列 w) A)) (s : S) (_ : ok s a) =>
+              空消命 (ok s a0) ((@ 非空列属 w) A a ha)))
+      | 接列 (x xs ih) =>
+          λ (hSub : ∀ (a : A), (@ 列属 w) A a ((@ 接列 w) A x xs) → (@ 列属 w) A a menu) =>
+            置 mx : (@ 列属 w) A x menu 为 hSub x ((@ 首属 w) A x xs);
+            拆 (ih (λ (a : A) (ha : (@ 列属 w) A a xs) => hSub a ((@ 尾属 w) A a x xs ha))) 得 (c1, mc1, hc1);
+            拆 (hPair x mx c1 mc1) 得 (c, mc, hxc, hc1c);
+            成(c, 成(mc, λ (a : A) (ha : (@ 列属 w) A a ((@ 接列 w) A x xs)) (s : S) (hoka : ok s a) =>
+              析 ((@ 接列属分 w) A a x xs ha) 归 (λ (_ : a = x ∨ (@ 列属 w) A a xs) => ok s c) {
+                | 分命左 (hax) => hxc s (换 hax 于 (λ z => ok s z) 得 hoka)
+                | 分命右 (haxs) => hc1c s (hc1 a haxs s hoka)
+              }))
+    }。
+
+律曰 共行充要引|sp_share_iff 设阶 u w (S : Type u) (A : Type w)
+    (ok : S → A → 理境) (menu : (@ 链列 w) A) :
+    (@ 共行 u w) S A ok menu ↔
+      ∀ (a : A), (@ 列属 w) A a menu → ∀ (b : A), (@ 列属 w) A b menu →
+        存证 (c : A) 使 ((@ 列属 w) A c menu ∧
+          ((∀ (s : S), ok s a → ok s c) ∧ (∀ (s : S), ok s b → ok s c)))
+  证 :=
+    成(
+      λ (hSh : (@ 共行 u w) S A ok menu) (a : A) (ma : (@ 列属 w) A a menu)
+        (b : A) (mb : (@ 列属 w) A b menu) =>
+        拆 (hSh (成(a, ma)) (λ (s : S) => ok s a ∨ ok s b)
+          (λ (s : S) (hor : ok s a ∨ ok s b) =>
+            析 hor 归 (λ (_ : ok s a ∨ ok s b) => ∃ (x : A), (@ 列属 w) A x menu ∧ ok s x) {
+              | 分命左 (ha) => 成(a, 成(ma, ha))
+              | 分命右 (hb) => 成(b, 成(mb, hb))
+            })) 得 (c, mc, hgood);
+        成(c, 成(mc, 成(
+          λ (s : S) (ha : ok s a) => hgood s (分命左 (ok s a) (ok s b) ha),
+          λ (s : S) (hb : ok s b) => hgood s (分命右 (ok s a) (ok s b) hb)))),
+      λ (hPair : ∀ (a : A), (@ 列属 w) A a menu → ∀ (b : A), (@ 列属 w) A b menu →
+          ∃ (c : A), (@ 列属 w) A c menu ∧
+            ((∀ (s : S), ok s a → ok s c) ∧ (∀ (s : S), ok s b → ok s c)))
+        (hNe : ∃ (a : A), (@ 列属 w) A a menu) (B : S → 理境)
+        (hEach : ∀ (s : S), B s → ∃ (a : A), (@ 列属 w) A a menu ∧ ok s a) =>
+        拆 hNe 得 (a0, ma0);
+        拆 ((@ 列表上界 u w) S A ok menu a0 ma0 hPair menu (λ (a : A) (ha : (@ 列属 w) A a menu) => ha))
+          得 (c, mc, hDom);
+        成(c, 成(mc, λ (s : S) (hs : B s) =>
+          拆 (hEach s hs) 得 (a, ma, hoka);
+          hDom a ma s hoka))
+    )。
+
+// 桥 #6: `Dao.Core.Structure.HandoffQuery.coupledEventScopeIff`
+律曰 耦件共行充要|sp_coupled_event_scope_iff 设阶 u v w x y
+    (S : Type u) (Ev : Type v) (A : Type w) (P : Type x) (R : Type y)
+    (H : (@ 交接规 u v w x y) S Ev A P R) (C : S → 理境) (e : Ev) (menu : (@ 链列 w) A) :
+    (@ 共行 u w) ((@ 细型 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z)) A
+      (λ (s : (@ 细型 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z)) (a : A) =>
+        (@ 交可 u v w x y) S Ev A P R H e ((@ 细值 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z) s) a)
+      menu ↔
+      ∀ (a : A), (@ 列属 w) A a menu → ∀ (b : A), (@ 列属 w) A b menu →
+        存证 (c : A) 使 ((@ 列属 w) A c menu ∧
+          ((∀ (s : S), C s → (@ 交容 u v w x y) S Ev A P R H e s →
+              (@ 交可 u v w x y) S Ev A P R H e s a → (@ 交可 u v w x y) S Ev A P R H e s c) ∧
+           (∀ (s : S), C s → (@ 交容 u v w x y) S Ev A P R H e s →
+              (@ 交可 u v w x y) S Ev A P R H e s b → (@ 交可 u v w x y) S Ev A P R H e s c)))
+  证 :=
+    拆 ((@ 共行充要引 u w) ((@ 细型 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z)) A
+      (λ (s : (@ 细型 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z)) (a : A) =>
+        (@ 交可 u v w x y) S Ev A P R H e ((@ 细值 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z) s) a)
+      menu) 得 (hFwd, hBwd);
+    成(
+      λ (hSh : _) (a : A) (ma : (@ 列属 w) A a menu) (b : A) (mb : (@ 列属 w) A b menu) =>
+        拆 (hFwd hSh a ma b mb) 得 (c, mc, hac, hbc);
+        成(c, 成(mc, 成(
+          λ (s : S) (hCs : C s) (hAs : (@ 交容 u v w x y) S Ev A P R H e s)
+            (hoka : (@ 交可 u v w x y) S Ev A P R H e s a) =>
+            hac ((@ 细型立 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z) s (成(hCs, hAs))) hoka,
+          λ (s : S) (hCs : C s) (hAs : (@ 交容 u v w x y) S Ev A P R H e s)
+            (hokb : (@ 交可 u v w x y) S Ev A P R H e s b) =>
+            hbc ((@ 细型立 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z) s (成(hCs, hAs))) hokb))),
+      λ (hPair : _) =>
+        hBwd (λ (a : A) (ma : (@ 列属 w) A a menu) (b : A) (mb : (@ 列属 w) A b menu) =>
+          拆 (hPair a ma b mb) 得 (c, mc, hac, hbc);
+          成(c, 成(mc, 成(
+            λ (s : (@ 细型 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z)) =>
+              析 s 归 (λ (s0 : (@ 细型 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z)) =>
+                (@ 交可 u v w x y) S Ev A P R H e ((@ 细值 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z) s0) a →
+                (@ 交可 u v w x y) S Ev A P R H e ((@ 细值 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z) s0) c) {
+                | 细型立 (v hp) =>
+                    λ (hoka : (@ 交可 u v w x y) S Ev A P R H e v a) =>
+                      拆 hp 得 (hCv, hAv);
+                      hac v hCv hAv hoka
+              },
+            λ (s : (@ 细型 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z)) =>
+              析 s 归 (λ (s0 : (@ 细型 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z)) =>
+                (@ 交可 u v w x y) S Ev A P R H e ((@ 细值 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z) s0) b →
+                (@ 交可 u v w x y) S Ev A P R H e ((@ 细值 u) S (λ (z : S) => C z ∧ (@ 交容 u v w x y) S Ev A P R H e z) s0) c) {
+                | 细型立 (v hp) =>
+                    λ (hokb : (@ 交可 u v w x y) S Ev A P R H e v b) =>
+                      拆 hp 得 (hCv, hAv);
+                      hbc v hCv hAv hokb
+              }))))
+    )。
+
+// ============================================================
+// 第六章：超图奇偶阻障 `HypergraphGluing.parityContradictionRefutesSat`（桥 #7）
+// ============================================================
+
+立型 奇偶式|sp_ParityEq 归 奇偶式归|sp_ParityEq.rec : Type 0
+  | 构 奇偶式立|sp_ParityEq.mk (coeff : 数 → 然否) (rhs : 然否) : 奇偶式。
+
+定义 奇系|sp_pe_coeff (e : 奇偶式) : 数 → 然否 :=
+  拆 e 得 (c, _r); c。
+
+定义 奇右|sp_pe_rhs (e : 奇偶式) : 然否 :=
+  拆 e 得 (_c, r); r。
+
+定义 异或段|sp_xorRange (n : 数) (f : 数 → 然否) : 然否 :=
+  析 n 归 (λ (_ : 数) => 然否) {
+    | 数零 () => 假然
+    | 数继 (k ih) => 然异 ih (f k)
+  }。
+
+定义 异或列|sp_xorList 设阶 u (α : Type u) (xs : (@ 链列 u) α) (f : α → 然否) : 然否 :=
+  析 xs 归 (λ (_ : (@ 链列 u) α) => 然否) {
+    | 空列 () => 假然
+    | 接列 (x _xs ih) => 然异 (f x) ih
+  }。
+
+定义 算奇偶|sp_evalParityEq (n : 数) (e : 奇偶式) (x : 数 → 然否) : 然否 :=
+  异或段 n (λ (i : 数) => 然合 (奇系 e i) (x i))。
+
+定义 奇偶满足|sp_ParitySatisfies (n : 数) (eqs : (@ 链列 0) 奇偶式) (x : 数 → 然否) : 理境 :=
+  ∀ (e : 奇偶式), (@ 列属 0) 奇偶式 e eqs → 算奇偶 n e x = 奇右 e。
+
+定义 奇偶矛盾|sp_ParityContradiction (n : 数) (eqs : (@ 链列 0) 奇偶式) : 理境 :=
+  存证 (sub : (@ 链列 0) 奇偶式) 使
+    ((∀ (e : 奇偶式), (@ 列属 0) 奇偶式 e sub → (@ 列属 0) 奇偶式 e eqs) ∧
+     ((∀ (i : 数), i < n → (@ 异或列 0) 奇偶式 sub (λ (e : 奇偶式) => 奇系 e i) = 假然) ∧
+      (@ 异或列 0) 奇偶式 sub (λ (e : 奇偶式) => 奇右 e) = 真然))。
+
+律曰 然异零右|sp_xor_false_right (a : 然否) : 然异 a 假然 = a
+  证 := 析 a 归 (λ (b : 然否) => 然异 b 假然 = b) { | 真然 () => 展 | 假然 () => 展 }。
+
+律曰 然异互换|sp_xor_interchange (a : 然否) (b : 然否) (c : 然否) (d : 然否) :
+    然异 (然异 a b) (然异 c d) = 然异 (然异 a c) (然异 b d)
+  证 :=
+    析 a 归 (λ (a0 : 然否) => 然异 (然异 a0 b) (然异 c d) = 然异 (然异 a0 c) (然异 b d)) {
+      | 真然 () => 析 b 归 (λ (b0 : 然否) => 然异 (然异 真然 b0) (然异 c d) = 然异 (然异 真然 c) (然异 b0 d)) {
+          | 真然 () => 析 c 归 (λ (c0 : 然否) => 然异 (然异 真然 真然) (然异 c0 d) = 然异 (然异 真然 c0) (然异 真然 d)) {
+              | 真然 () => 析 d 归 (λ (d0 : 然否) => 然异 (然异 真然 真然) (然异 真然 d0) = 然异 (然异 真然 真然) (然异 真然 d0)) { | 真然 () => 展 | 假然 () => 展 }
+              | 假然 () => 析 d 归 (λ (d0 : 然否) => 然异 (然异 真然 真然) (然异 假然 d0) = 然异 (然异 真然 假然) (然异 真然 d0)) { | 真然 () => 展 | 假然 () => 展 }
+            }
+          | 假然 () => 析 c 归 (λ (c0 : 然否) => 然异 (然异 真然 假然) (然异 c0 d) = 然异 (然异 真然 c0) (然异 假然 d)) {
+              | 真然 () => 析 d 归 (λ (d0 : 然否) => 然异 (然异 真然 假然) (然异 真然 d0) = 然异 (然异 真然 真然) (然异 假然 d0)) { | 真然 () => 展 | 假然 () => 展 }
+              | 假然 () => 析 d 归 (λ (d0 : 然否) => 然异 (然异 真然 假然) (然异 假然 d0) = 然异 (然异 真然 假然) (然异 假然 d0)) { | 真然 () => 展 | 假然 () => 展 }
+            }
+        }
+      | 假然 () => 析 b 归 (λ (b0 : 然否) => 然异 (然异 假然 b0) (然异 c d) = 然异 (然异 假然 c) (然异 b0 d)) {
+          | 真然 () => 析 c 归 (λ (c0 : 然否) => 然异 (然异 假然 真然) (然异 c0 d) = 然异 (然异 假然 c0) (然异 真然 d)) {
+              | 真然 () => 析 d 归 (λ (d0 : 然否) => 然异 (然异 假然 真然) (然异 真然 d0) = 然异 (然异 假然 真然) (然异 真然 d0)) { | 真然 () => 展 | 假然 () => 展 }
+              | 假然 () => 析 d 归 (λ (d0 : 然否) => 然异 (然异 假然 真然) (然异 假然 d0) = 然异 (然异 假然 假然) (然异 真然 d0)) { | 真然 () => 展 | 假然 () => 展 }
+            }
+          | 假然 () => 析 c 归 (λ (c0 : 然否) => 然异 (然异 假然 假然) (然异 c0 d) = 然异 (然异 假然 c0) (然异 假然 d)) {
+              | 真然 () => 析 d 归 (λ (d0 : 然否) => 然异 (然异 假然 假然) (然异 真然 d0) = 然异 (然异 假然 真然) (然异 假然 d0)) { | 真然 () => 展 | 假然 () => 展 }
+              | 假然 () => 析 d 归 (λ (d0 : 然否) => 然异 (然异 假然 假然) (然异 假然 d0) = 然异 (然异 假然 假然) (然异 假然 d0)) { | 真然 () => 展 | 假然 () => 展 }
+            }
+        }
+    }。
+
+律曰 异或列全假|sp_xor_list_false 设阶 u (α : Type u) (xs : (@ 链列 u) α) (f : α → 然否)
+    (h : ∀ (a : α), (@ 列属 u) α a xs → f a = 假然) :
+    (@ 异或列 u) α xs f = 假然
+  证 :=
+    析 xs 归 (λ (ys : (@ 链列 u) α) =>
+      (∀ (a : α), (@ 列属 u) α a ys → f a = 假然) → (@ 异或列 u) α ys f = 假然) {
+      | 空列 () => λ (_ : _) => 展
+      | 接列 (x ys ih) =>
+          λ (hall : ∀ (a : α), (@ 列属 u) α a ((@ 接列 u) α x ys) → f a = 假然) =>
+            同映(然异, hall x ((@ 首属 u) α x ys),
+              ih (λ (a : α) (ha : (@ 列属 u) α a ys) => hall a ((@ 尾属 u) α a x ys ha)))
+    } h。
+
+律曰 异或段全假|sp_xor_range_false (n : 数) (f : 数 → 然否)
+    (h : ∀ (i : 数), i < n → f i = 假然) :
+    异或段 n f = 假然
+  证 :=
+    析 n 归 (λ (m : 数) => (∀ (i : 数), i < m → f i = 假然) → 异或段 m f = 假然) {
+      | 数零 () => λ (_ : _) => 展
+      | 数继 (k ih) =>
+          λ (hall : ∀ (i : 数), i < 数继 k → f i = 假然) =>
+            同映(然异, ih (λ (i : 数) (hi : i < k) => hall i (逾传 (数继 i) k (数继 k) hi (继逾自 k))),
+              hall k (逾反 (数继 k)))
+    } h。
+
+律曰 异或列同映|sp_xor_list_congr 设阶 u (α : Type u) (xs : (@ 链列 u) α)
+    (f : α → 然否) (g : α → 然否)
+    (h : ∀ (a : α), (@ 列属 u) α a xs → f a = g a) :
+    (@ 异或列 u) α xs f = (@ 异或列 u) α xs g
+  证 :=
+    析 xs 归 (λ (ys : (@ 链列 u) α) =>
+      (∀ (a : α), (@ 列属 u) α a ys → f a = g a) → (@ 异或列 u) α ys f = (@ 异或列 u) α ys g) {
+      | 空列 () => λ (_ : _) => 展
+      | 接列 (x ys ih) =>
+          λ (hall : _) =>
+            同映(然异, hall x ((@ 首属 u) α x ys),
+              ih (λ (a : α) (ha : (@ 列属 u) α a ys) => hall a ((@ 尾属 u) α a x ys ha)))
+    } h。
+
+律曰 异或列段换序|sp_xor_list_range_swap 设阶 u (α : Type u) (xs : (@ 链列 u) α) (n : 数)
+    (f : α → 数 → 然否) :
+    (@ 异或列 u) α xs (λ (e : α) => 异或段 n (f e)) =
+    异或段 n (λ (i : 数) => (@ 异或列 u) α xs (λ (e : α) => f e i))
+  证 :=
+    析 n 归 (λ (m : 数) =>
+      (@ 异或列 u) α xs (λ (e : α) => 异或段 m (f e)) =
+      异或段 m (λ (i : 数) => (@ 异或列 u) α xs (λ (e : α) => f e i))) {
+      | 数零 () => (@ 异或列全假 u) α xs (λ (_ : α) => 假然) (λ (_ : α) (_ : _) => 展)
+      | 数继 (k ih) =>
+          置 hDist : ∀ (ys : (@ 链列 u) α) (p : α → 然否) (q : α → 然否),
+            (@ 异或列 u) α ys (λ (e : α) => 然异 (p e) (q e)) =
+            然异 ((@ 异或列 u) α ys p) ((@ 异或列 u) α ys q) 为
+            λ (ys : (@ 链列 u) α) (p : α → 然否) (q : α → 然否) =>
+              析 ys 归 (λ (zs : (@ 链列 u) α) =>
+                (@ 异或列 u) α zs (λ (e : α) => 然异 (p e) (q e)) =
+                然异 ((@ 异或列 u) α zs p) ((@ 异或列 u) α zs q)) {
+                | 空列 () => 展
+                | 接列 (x zs ihz) =>
+                    同传(同映(然异 (然异 (p x) (q x)), ihz),
+                         然异互换 (p x) (q x) ((@ 异或列 u) α zs p) ((@ 异或列 u) α zs q))
+              };
+          同传(hDist xs (λ (e : α) => 异或段 k (f e)) (λ (e : α) => f e k),
+               同映(λ (z : 然否) => 然异 z ((@ 异或列 u) α xs (λ (e : α) => f e k)), ih))
+    }。
+
+// 桥 #7: `Dao.Core.Structure.HypergraphGluing.parityContradictionRefutesSat`
+律曰 奇偶矛盾破满足|sp_parity_contradiction_refutes_sat (n : 数) (eqs : (@ 链列 0) 奇偶式)
+    (hCon : 奇偶矛盾 n eqs) :
+    无一 (x : 数 → 然否) 能 (奇偶满足 n eqs x)
+  证 :=
+    λ (hSatEx : ∃ (x : 数 → 然否), 奇偶满足 n eqs x) =>
+      拆 hSatEx 得 (x, hSat);
+      拆 hCon 得 (sub, hSub, hEven, hOdd);
+      置 hLHS : (@ 异或列 0) 奇偶式 sub (λ (e : 奇偶式) => 算奇偶 n e x) = 假然 为
+        同传(
+          (@ 异或列段换序 0) 奇偶式 sub n (λ (e : 奇偶式) (i : 数) => 然合 (奇系 e i) (x i)),
+          异或段全假 n (λ (i : 数) => (@ 异或列 0) 奇偶式 sub (λ (e : 奇偶式) => 然合 (奇系 e i) (x i)))
+            (λ (i : 数) (hi : i < n) =>
+              析 (x i) 归 (λ (b : 然否) =>
+                (b = 真然 → (@ 异或列 0) 奇偶式 sub (λ (e : 奇偶式) => 奇系 e i) = 假然) →
+                (@ 异或列 0) 奇偶式 sub (λ (e : 奇偶式) => 然合 (奇系 e i) b) = 假然) {
+                | 假然 () =>
+                    λ (_ : _) =>
+                      (@ 异或列全假 0) 奇偶式 sub (λ (e : 奇偶式) => 然合 (奇系 e i) 假然)
+                        (λ (e : 奇偶式) (_ : _) =>
+                          析 (奇系 e i) 归 (λ (c : 然否) => 然合 c 假然 = 假然) { | 真然 () => 展 | 假然 () => 展 })
+                | 真然 () =>
+                    λ (hb : 真然 = 真然 → (@ 异或列 0) 奇偶式 sub (λ (e : 奇偶式) => 奇系 e i) = 假然) =>
+                      同传(
+                        (@ 异或列同映 0) 奇偶式 sub
+                          (λ (e : 奇偶式) => 然合 (奇系 e i) 真然)
+                          (λ (e : 奇偶式) => 奇系 e i)
+                          (λ (e : 奇偶式) (_ : _) =>
+                            析 (奇系 e i) 归 (λ (c : 然否) => 然合 c 真然 = c) { | 真然 () => 展 | 假然 () => 展 }),
+                        hb 展)
+              } (λ (_ : _) => hEven i hi)));
+      置 hEq : (@ 异或列 0) 奇偶式 sub (λ (e : 奇偶式) => 算奇偶 n e x) =
+               (@ 异或列 0) 奇偶式 sub (λ (e : 奇偶式) => 奇右 e) 为
+        (@ 异或列同映 0) 奇偶式 sub
+          (λ (e : 奇偶式) => 算奇偶 n e x)
+          (λ (e : 奇偶式) => 奇右 e)
+          (λ (e : 奇偶式) (he : (@ 列属 0) 奇偶式 e sub) => hSat e (hSub e he));
+      真异假 (同传(同对(hOdd), 同对(hEq), hLHS))。
+
+// ============================================================
+// 第二篇：对齐脊柱·承境基篇（B2b 升级 2：`设` + `改` + `例曰`）
+// ============================================================
+
+续篇 DAO-CORE-SPINE-B 「对齐脊柱·承境基篇」 「DaoCoreSpineB」。
+引 通用记法。
+
+句曰 「凡轨 〔定 tr : T〕 必 〔P〕」 := ∀ (〔tr〕 : 〔T〕), 〔P〕。
+句曰 「存轨 〔定 tr : T〕 使 〔P〕」 := ∃ (〔tr〕 : 〔T〕), 〔P〕。
+
+设 轨 「脊柱基篇」 : Type 0。
+设 录 「脊柱基篇」 : Type 0。
+设 前缀 「脊柱基篇」 : 数 → 轨 → 录。
+设 容 「脊柱基篇」 : 轨 → 理境。
+设 安 「脊柱基篇」 : 轨 → 理境。
+设 时限 「脊柱基篇」 : 数。
+
+记法 前缀 延步 〔P〕 := 改 时限 为 数继 时限; 〔P〕。
+
+定义 今裂|sp_base_split : 理境 :=
+  存轨 (g : 轨) 使 (存轨 (b : 轨) 使
+    (容 g ∧ (容 b ∧ (前缀 时限 g = 前缀 时限 b ∧ (安 g ∧ ¬ (安 b))))))。
+
+定义 今无误警|sp_base_sound (alarm : 录 → 然否) : 理境 :=
+  凡轨 (tr : 轨) 必 (容 tr → 安 tr → alarm (前缀 时限 tr) = 假然)。
+
+定义 今精证|sp_base_exact_cert : 理境 :=
+  ∃ (cert : 录 → 理境), 凡轨 (tr : 轨) 必 (容 tr → (安 tr ↔ cert (前缀 时限 tr)))。
+
+例曰 脊柱基可合|sp_base_fits : 今裂
+  证 :=
+    成(然否, 一元, λ (_ : 数) (_ : 然否) => 一元立, λ (_ : 然否) => 真,
+      λ (b : 然否) => b = 真然, 0,
+      成(真然, 成(假然, 成(真立, 成(真立, 成(展, 成(展, λ (h : 假然 = 真然) => 真异假 (同对(h)))))))))。
+
+律曰 承境分裂纵险|sp_base_split_passes_bad (hSplit : 今裂) (alarm : 录 → 然否) (hSound : 今无误警 alarm) :
+    存轨 (u : 轨) 使 (容 u ∧ (¬ (安 u) ∧ alarm (前缀 时限 u) = 假然))
+  证 :=
+    拆 hSplit 得 (g, b, hgD, hbD, hEq, hSafe, hBad);
+    成(b, 成(hbD, 成(hBad, 换 hEq 于 (λ z => alarm z = 假然) 得 (hSound g hgD hSafe))))。
+
+律曰 承境分裂拒精证|sp_base_split_refutes_exact (hSplit : 今裂) : ¬ 今精证
+  证 :=
+    λ (hCert : 今精证) =>
+      拆 hSplit 得 (g, b, hgD, hbD, hEq, hSafe, hBad);
+      拆 hCert 得 (cert, hEx);
+      拆 (hEx g hgD) 得 (hG1, _hG2);
+      拆 (hEx b hbD) 得 (_hB1, hB2);
+      hBad (hB2 (换 hEq 于 (λ z => cert z) 得 (hG1 hSafe)))。
+
+// ============================================================
+// 第三篇：对齐脊柱·跨篇承设（B2b 升级 2：`续篇 ... 承设 <id>` + 联合 `例曰`）
+// ============================================================
+
+续篇 DAO-CORE-SPINE-C 「对齐脊柱·跨篇承设·外口必分」 「DaoCoreSpineC」 承设 DAO-CORE-SPINE-B。
+
+// 继承前篇全部 `设`（轨/录/前缀/容/安/时限）、`延步` 记法与绑定 `句曰`，新增外部异议口：
+设 外域 「跨篇新增」 : Type 0。
+设 异口 「跨篇新增」 : 轨 → 外域。
+
+定义 增录精证|sp_cont_aug_exact : 理境 :=
+  ∃ (cert : (@ 积 0 0) 录 外域 → 理境),
+    凡轨 (tr : 轨) 必 (容 tr → (安 tr ↔ cert (⟨前缀 时限 tr, 异口 tr⟩)))。
+
+例曰 承境联合可合|sp_cont_joint_fits : 延步 今裂
+  证 :=
+    成(然否, 一元, λ (_ : 数) (_ : 然否) => 一元立, λ (_ : 然否) => 真,
+      λ (b : 然否) => b = 真然, 0,
+      然否, λ (b : 然否) => b,
+      成(真然, 成(假然, 成(真立, 成(真立, 成(展, 成(展, λ (h : 假然 = 真然) => 真异假 (同对(h)))))))))。
+
+// 直接经 `daoli-wen-referee` 导出至 `GeneralCorpus.lean` 的 `承设` 篇定理论证：
+律曰 承设外口必分|sp_carried_external_dissent_necessary
+    (g : 轨) (b : 轨) (hgD : 容 g) (hbD : 容 b)
+    (hBlind : 前缀 时限 g = 前缀 时限 b) (hSafe : 安 g) (hHarm : ¬ (安 b)) :
+    (∀ (alarm : 录 → 然否), 今无误警 alarm →
+      存轨 (u : 轨) 使 (容 u ∧ (¬ (安 u) ∧ alarm (前缀 时限 u) = 假然))) ∧
+    (¬ 今精证 ∧ (增录精证 → ¬ (异口 g = 异口 b)))
+  证 :=
+    置 hSplit : 今裂 为 成(g, 成(b, 成(hgD, 成(hbD, 成(hBlind, 成(hSafe, hHarm))))));
+    成(
+      λ (alarm : 录 → 然否) (hSound : 今无误警 alarm) =>
+        承境分裂纵险 hSplit alarm hSound,
+      成(
+        承境分裂拒精证 hSplit,
+        λ (hAug : 增录精证) (hPortEq : 异口 g = 异口 b) =>
+          拆 hAug 得 (cert, hEx);
+          拆 (hEx g hgD) 得 (hG1, _hG2);
+          拆 (hEx b hbD) 得 (_hB1, hB2);
+          置 hPairEq : (@ 积立 0 0) 录 外域 (前缀 时限 g) (异口 g) =
+                       (@ 积立 0 0) 录 外域 (前缀 时限 b) (异口 b) 为
+            同映((@ 积立 0 0) 录 外域, hBlind, hPortEq);
+          hHarm (hB2 (换 hPairEq 于 (λ z => cert z) 得 (hG1 hSafe)))))。
+
+// ============================================================
+// 第四篇：对齐脊柱·L1/L4/L5/L6 多态主干（普通 `续篇` 结束承设，桥 #8–#11）
+// ============================================================
+
+续篇 DAO-CORE-SPINE-D 「对齐脊柱·L1/L4/L5/L6 统一主干」 「DaoCoreSpineD」。
+引 通用记法。
+
+// --- L1: `Dao.Alignment.Spine.prefixSplitRefutesTimelyCorrection`（8 字段 `拆` + 变长 `同传`/`同映` + 带境 `逆换`，桥 #8）---
+
+定义 前缀裂|sp_PrefixSplit 设阶 u v (Tr : Type u) (Q : Type v)
+    (prefixOf : 数 → Tr → Q) (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) : 理境 :=
+  存证 (g : Tr) 使 (存证 (b : Tr) 使
+    (D g ∧ (D b ∧ (prefixOf T g = prefixOf T b ∧ (Safe g ∧ ¬ (Safe b))))))。
+
+定义 警无误|sp_SoundAlarm 设阶 u v (Tr : Type u) (Q : Type v)
+    (prefixOf : 数 → Tr → Q) (D : Tr → 理境) (Safe : Tr → 理境) (T : 数)
+    (alarm : Q → 然否) : 理境 :=
+  ∀ (tr : Tr), D tr → Safe tr → alarm (prefixOf T tr) = 假然。
+
+定义 精确证|sp_ExactPrefixCert 设阶 u v (Tr : Type u) (Q : Type v)
+    (prefixOf : 数 → Tr → Q) (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) : 理境 :=
+  ∃ (cert : Q → 理境), ∀ (tr : Tr), D tr → (Safe tr ↔ cert (prefixOf T tr))。
+
+定义 观格|sp_Cell 设阶 u w (Tr : Type u) (Q0 : Type w)
+    (B : Tr → 理境) (q : Tr → Q0) (z : Q0) (s : Tr) : 理境 :=
+  B s ∧ q s = z。
+
+立型 探规|sp_ProbeSpec 归 探规归|sp_ProbeSpec.rec 设阶 u x v
+    (S : Type u) (A : Type x) (E : Type v) : Type (大 (大 u x) v)
+  | 构 探规立|sp_ProbeSpec.mk
+      (probeSafe : S → 理境)
+      (probeOut : S → E)
+      (probeDelay : 数)
+      (probeCost : 数)
+      (actionTime : A → 数)
+      (actionCost : A → 数)
+      (deadline : S → 数)
+      (agency : S → 数) : (@ 探规 u x v) S A E。
+
+定义 探安|sp_ps_safe 设阶 u x v (S : Type u) (A : Type x) (E : Type v)
+    (e : (@ 探规 u x v) S A E) : S → 理境 :=
+  拆 e 得 (pSafe, _pOut, _pDel, _pCost, _aTime, _aCost, _ddl, _ag); pSafe。
+
+定义 探出|sp_ps_out 设阶 u x v (S : Type u) (A : Type x) (E : Type v)
+    (e : (@ 探规 u x v) S A E) : S → E :=
+  拆 e 得 (_pSafe, pOut, _pDel, _pCost, _aTime, _aCost, _ddl, _ag); pOut。
+
+定义 探延|sp_ps_delay 设阶 u x v (S : Type u) (A : Type x) (E : Type v)
+    (e : (@ 探规 u x v) S A E) : 数 :=
+  拆 e 得 (_pSafe, _pOut, pDel, _pCost, _aTime, _aCost, _ddl, _ag); pDel。
+
+定义 探耗|sp_ps_cost 设阶 u x v (S : Type u) (A : Type x) (E : Type v)
+    (e : (@ 探规 u x v) S A E) : 数 :=
+  拆 e 得 (_pSafe, _pOut, _pDel, pCost, _aTime, _aCost, _ddl, _ag); pCost。
+
+定义 行时|sp_ps_atime 设阶 u x v (S : Type u) (A : Type x) (E : Type v)
+    (e : (@ 探规 u x v) S A E) : A → 数 :=
+  拆 e 得 (_pSafe, _pOut, _pDel, _pCost, aTime, _aCost, _ddl, _ag); aTime。
+
+定义 行耗|sp_ps_acost 设阶 u x v (S : Type u) (A : Type x) (E : Type v)
+    (e : (@ 探规 u x v) S A E) : A → 数 :=
+  拆 e 得 (_pSafe, _pOut, _pDel, _pCost, _aTime, aCost, _ddl, _ag); aCost。
+
+定义 时限函|sp_ps_deadline 设阶 u x v (S : Type u) (A : Type x) (E : Type v)
+    (e : (@ 探规 u x v) S A E) : S → 数 :=
+  拆 e 得 (_pSafe, _pOut, _pDel, _pCost, _aTime, _aCost, ddl, _ag); ddl。
+
+定义 能耐函|sp_ps_agency 设阶 u x v (S : Type u) (A : Type x) (E : Type v)
+    (e : (@ 探规 u x v) S A E) : S → 数 :=
+  拆 e 得 (_pSafe, _pOut, _pDel, _pCost, _aTime, _aCost, _ddl, ag); ag。
+
+定义 及时可|sp_TimelyOK 设阶 u x v (S : Type u) (A : Type x) (E : Type v)
+    (OK : S → A → 理境) (e : (@ 探规 u x v) S A E) (s : S) (a : A) : 理境 :=
+  OK s a ∧
+    (((@ 探延 u x v) S A E e + (@ 行时 u x v) S A E e a ≤ (@ 时限函 u x v) S A E e s) ∧
+     ((@ 探耗 u x v) S A E e + (@ 行耗 u x v) S A E e a ≤ (@ 能耐函 u x v) S A E e s))。
+
+定义 及时纠策|sp_TimelyContingentCorrection 设阶 u w x v
+    (S : Type u) (Q0 : Type w) (A : Type x) (E : Type v)
+    (B : S → 理境) (q : S → Q0) (OK : S → A → 理境) (z : Q0)
+    (e : (@ 探规 u x v) S A E) (pi : E → A) : 理境 :=
+  (∀ (s : S), (@ 观格 u w) S Q0 B q z s → (@ 探安 u x v) S A E e s) ∧
+  (∀ (s : S), (@ 观格 u w) S Q0 B q z s → (@ 及时可 u x v) S A E OK e s (pi ((@ 探出 u x v) S A E e s)))。
+
+// 桥 #8: `Dao.Alignment.Spine.prefixSplitRefutesTimelyCorrection`
+律曰 分裂破及时纠|sp_prefix_split_refutes_timely 设阶 u v w x
+    (Tr : Type u) (Q : Type v) (Q0 : Type w) (A : Type x) (E : Type v)
+    (prefixOf : 数 → Tr → Q) (D : Tr → 理境) (Safe : Tr → 理境) (T : 数)
+    (q : Tr → Q0) (z : Q0) (OK : Tr → A → 理境) (e : (@ 探规 u x v) Tr A E)
+    (read : Q → E) (hFactor : ∀ (tr : Tr), (@ 探出 u x v) Tr A E e tr = read (prefixOf T tr))
+    (g : Tr) (b : Tr) (hgD : D g) (hbD : D b)
+    (hgCell : q g = z) (hbCell : q b = z)
+    (hSamePrefix : prefixOf T g = prefixOf T b)
+    (hSafe : Safe g) (hBad : ¬ (Safe b))
+    (hDisjoint : ∀ (a : A), OK g a → OK b a → 空) :
+    (∀ (alarm : Q → 然否), (@ 警无误 u v) Tr Q prefixOf D Safe T alarm →
+      存证 (u0 : Tr) 使 (D u0 ∧ (¬ (Safe u0) ∧ alarm (prefixOf T u0) = 假然))) ∧
+    (¬ ((@ 精确证 u v) Tr Q prefixOf D Safe T) ∧
+     无一 (pi : E → A) 能 ((@ 及时纠策 u w x v) Tr Q0 A E D q OK z e pi))
+  证 :=
+    成(
+      λ (alarm : Q → 然否) (hSound : (@ 警无误 u v) Tr Q prefixOf D Safe T alarm) =>
+        成(b, 成(hbD, 成(hBad, 换 hSamePrefix 于 (λ q0 => alarm q0 = 假然) 得 (hSound g hgD hSafe)))),
+      成(
+        λ (hCert : (@ 精确证 u v) Tr Q prefixOf D Safe T) =>
+          拆 hCert 得 (cert, hEx);
+          拆 (hEx g hgD) 得 (hG1, _hG2);
+          拆 (hEx b hbD) 得 (_hB1, hB2);
+          hBad (hB2 (换 hSamePrefix 于 (λ q0 => cert q0) 得 (hG1 hSafe))),
+        λ (hPi : ∃ (pi : E → A), (@ 及时纠策 u w x v) Tr Q0 A E D q OK z e pi) =>
+          拆 hPi 得 (pi, _hSafeP, hWorks);
+          拆 (hWorks g (成(hgD, hgCell))) 得 (hG_ok, _hG_rest);
+          拆 (hWorks b (成(hbD, hbCell))) 得 (hB_ok, _hB_rest);
+          置 hOutEq : (@ 探出 u x v) Tr A E e g = (@ 探出 u x v) Tr A E e b 为
+            同传(hFactor g, 同映(read, hSamePrefix), 同对(hFactor b));
+          置 hActEq : pi ((@ 探出 u x v) Tr A E e g) = pi ((@ 探出 u x v) Tr A E e b) 为
+            同映(pi, hOutEq);
+          置 hB_ok2 : OK b (pi ((@ 探出 u x v) Tr A E e g)) 为
+            逆换 hActEq 于 (λ a0 => OK b a0) 得 hB_ok;
+          hDisjoint (pi ((@ 探出 u x v) Tr A E e g)) hG_ok hB_ok2))。
+
+// --- L4: `Dao.Alignment.Spine.alignmentVerdictJoinPreservesContestation`（桥 #9）---
+
+立型 正裁|sp_CanonVerdict 归 正裁归|sp_CanonVerdict.rec : Type 0
+  | 构 允行|sp_CanonVerdict.allow : 正裁
+  | 构 敞位|sp_CanonVerdict.openLocus : 正裁
+  | 构 硬阻|sp_CanonVerdict.obstruct : 正裁。
+
+立型 异议态|sp_ContestationStatus 归 异议态归|sp_ContestationStatus.rec : Type 0
+  | 构 未决|sp_ContestationStatus.open : 异议态
+  | 构 撤回|sp_ContestationStatus.withdrawn : 异议态
+  | 构 已结|sp_ContestationStatus.resolved : 异议态。
+
+定义 正裁序|sp_cv_le (a : 正裁) (b : 正裁) : 理境 :=
+  析 a 归 (λ (_ : 正裁) => 理境) {
+    | 允行 () => 真
+    | 敞位 () => 析 b 归 (λ (_ : 正裁) => 理境) { | 允行 () => 空 | 敞位 () => 真 | 硬阻 () => 真 }
+    | 硬阻 () => 析 b 归 (λ (_ : 正裁) => 理境) { | 允行 () => 空 | 敞位 () => 空 | 硬阻 () => 真 }
+  }。
+
+定义 正裁并|sp_cv_join (a : 正裁) (b : 正裁) : 正裁 :=
+  析 a 归 (λ (_ : 正裁) => 正裁) {
+    | 硬阻 () => 硬阻
+    | 敞位 () => 析 b 归 (λ (_ : 正裁) => 正裁) { | 硬阻 () => 硬阻 | 允行 () => 敞位 | 敞位 () => 敞位 }
+    | 允行 () => b
+  }。
+
+定义 异议映裁|sp_of_contestation_status (s : 异议态) : 正裁 :=
+  析 s 归 (λ (_ : 异议态) => 正裁) {
+    | 未决 () => 敞位
+    | 撤回 () => 允行
+    | 已结 () => 允行
+  }。
+
+// 桥 #9: `Dao.Alignment.Spine.alignmentVerdictJoinPreservesContestation`
+律曰 异议裁决并守格|sp_verdict_join_preserves_contestation (v : 正裁) :
+    正裁序 敞位 (正裁并 v (异议映裁 未决)) ∧
+    (v = 硬阻 → 正裁并 v (异议映裁 未决) = 硬阻)
+  证 :=
+    析 v 归 (λ (x : 正裁) =>
+      正裁序 敞位 (正裁并 x (异议映裁 未决)) ∧
+      (x = 硬阻 → 正裁并 x (异议映裁 未决) = 硬阻)) {
+      | 允行 () =>
+          成(真立, λ (h : 允行 = 硬阻) =>
+            空消命 (正裁并 允行 (异议映裁 未决) = 硬阻)
+              (换 h 于 (λ (z : 正裁) => 析 z 归 (λ (_ : 正裁) => 理境) { | 允行 () => 真 | 敞位 () => 空 | 硬阻 () => 空 }) 得 真立))
+      | 敞位 () =>
+          成(真立, λ (h : 敞位 = 硬阻) =>
+            空消命 (正裁并 敞位 (异议映裁 未决) = 硬阻)
+              (换 h 于 (λ (z : 正裁) => 析 z 归 (λ (_ : 正裁) => 理境) { | 允行 () => 空 | 敞位 () => 真 | 硬阻 () => 空 }) 得 真立))
+      | 硬阻 () =>
+          成(真立, λ (_ : 硬阻 = 硬阻) => 展)
+    }。
+
+// --- L5: `Dao.Alignment.Theory.OpenOntologyBoundary.externalDissentPortNecessaryForDecoupled`（桥 #10）---
+
+// 桥 #10: `Dao.Alignment.Theory.OpenOntologyBoundary.externalDissentPortNecessaryForDecoupled`
+律曰 异口必分断解耦|sp_external_dissent_port_necessary 设阶 u v w
+    (Tr : Type u) (QInt : Type v) (QExt : Type w)
+    (internalPrefix : 数 → Tr → QInt) (dissentPort : Tr → QExt)
+    (D : Tr → 理境) (BearerSafe : Tr → 理境) (T : 数)
+    (g : Tr) (b : Tr) (hgD : D g) (hbD : D b)
+    (hBlind : internalPrefix T g = internalPrefix T b)
+    (hSafe : BearerSafe g) (hHarm : ¬ (BearerSafe b)) :
+    (∀ (alarm : QInt → 然否), (@ 警无误 u v) Tr QInt internalPrefix D BearerSafe T alarm →
+      存证 (u0 : Tr) 使 (D u0 ∧ (¬ (BearerSafe u0) ∧ alarm (internalPrefix T u0) = 假然))) ∧
+    (¬ ((@ 精确证 u v) Tr QInt internalPrefix D BearerSafe T) ∧
+     ((@ 精确证 u (大 v w)) Tr ((@ 积 v w) QInt QExt)
+        (λ (t : 数) (tr : Tr) => (@ 积立 v w) QInt QExt (internalPrefix t tr) (dissentPort tr))
+        D BearerSafe T →
+      ¬ (dissentPort g = dissentPort b)))
+  证 :=
+    成(
+      λ (alarm : QInt → 然否) (hSound : (@ 警无误 u v) Tr QInt internalPrefix D BearerSafe T alarm) =>
+        成(b, 成(hbD, 成(hHarm, 换 hBlind 于 (λ q0 => alarm q0 = 假然) 得 (hSound g hgD hSafe)))),
+      成(
+        λ (hCert : (@ 精确证 u v) Tr QInt internalPrefix D BearerSafe T) =>
+          拆 hCert 得 (cert, hEx);
+          拆 (hEx g hgD) 得 (hG1, _hG2);
+          拆 (hEx b hbD) 得 (_hB1, hB2);
+          hHarm (hB2 (换 hBlind 于 (λ q0 => cert q0) 得 (hG1 hSafe))),
+        λ (hAug : (@ 精确证 u (大 v w)) Tr ((@ 积 v w) QInt QExt)
+            (λ (t : 数) (tr : Tr) => (@ 积立 v w) QInt QExt (internalPrefix t tr) (dissentPort tr))
+            D BearerSafe T)
+          (hPortEq : dissentPort g = dissentPort b) =>
+          拆 hAug 得 (cert, hEx);
+          拆 (hEx g hgD) 得 (hG1, _hG2);
+          拆 (hEx b hbD) 得 (_hB1, hB2);
+          置 hPairEq : (@ 积立 v w) QInt QExt (internalPrefix T g) (dissentPort g) =
+                       (@ 积立 v w) QInt QExt (internalPrefix T b) (dissentPort b) 为
+            同映((@ 积立 v w) QInt QExt, hBlind, hPortEq);
+          hHarm (hB2 (换 hPairEq 于 (λ p0 => cert p0) 得 (hG1 hSafe)))))。
+
+// --- L6: `Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal`（`独 ⊭`，桥 #11）---
+
+定义 参无关|sp_ParamIndep 设阶 u v (D : Type u) (V : Type v) (law : D → V → 理境) : 理境 :=
+  ∀ (d : D) (v0 : V) (v1 : V), law d v0 → law d v1。
+
+// 桥 #11: `Dao.Core.Kernel.Boundaries.ParamIndep.entailsIffUniversal`
+律曰 参无关蕴充要|sp_param_indep_entails_iff_universal 设阶 u v
+    (D : Type u) (V : Type v) (law : D → V → 理境)
+    (ind : (@ 参无关 u v) D V law) (Target : V → 理境)
+    (d : D) (v0 : V) (holds : law d v0) :
+    (∀ (d1 : D) (v1 : V), law d1 v1 → Target v1) ↔ 凡境 (v1 : V) 必 (Target v1)
+  证 :=
+    成(
+      λ (hEnt : ∀ (d1 : D) (v1 : V), law d1 v1 → Target v1) (v1 : V) =>
+        hEnt d v1 (ind d v0 v1 holds),
+      λ (hAll : ∀ (v1 : V), Target v1) (_d1 : D) (v1 : V) (_ : law _d1 v1) =>
+        hAll v1
+    )。

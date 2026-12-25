@@ -1550,6 +1550,16 @@ fn regression_meta_corpus_gwen_files_pure_li_and_dual_edition() {
             include_str!("../../../examples/general/canon/06_shengsheng_boundary.gwen"),
         ),
         (
+            "canon/07_core_alignment_spine.gwen",
+            4,
+            include_str!("../../../examples/general/canon/07_core_alignment_spine.gwen"),
+        ),
+        (
+            "canon/08_dynamic_meta_bridges.gwen",
+            4,
+            include_str!("../../../examples/general/canon/08_dynamic_meta_bridges.gwen"),
+        ),
+        (
             "ideal_wen_prelude.gwen",
             1,
             include_str!("../../../examples/general/ideal_wen_prelude.gwen"),

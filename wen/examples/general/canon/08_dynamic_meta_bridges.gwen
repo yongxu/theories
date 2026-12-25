@@ -1,0 +1,699 @@
+篇 DAO-DYNAMIC-META-A 「动防俘获与吸陷角典·内生评觉·卡特尔破局·噩梦吸陷」 「DaoDynamicMetaA」。
+
+// 纯「理」壁（wall_bits == 0），零立据公设，零 sorry，双语同核（dual_edition_verified == true）。
+// 全部自定义类型、构造子、递归子、定义、律与例均以 `dac_` / `hm_` 为唯一前缀。
+// 覆盖 DynamicAntiCapture + MetaRevision + OpenOntologyBoundary + HandoffMetaBridge：
+//   - formal/Dao/Alignment/Theory/DynamicAntiCapture.lean
+//       (`endogenousEvalAwareIff`, `endogenousCartelBreakIff`, `dynamicNightmareAttractor`)
+//   - formal/Dao/Alignment/Theory/MetaRevision.lean
+//       (`closedPortRefutesMetaReview`, `gfpQuotientIff`)
+//   - formal/Dao/Alignment/Theory/OpenOntologyBoundary.lean
+//       (`novelSplitRequiresCarrierRefinement`, `escapedTransitionRefutesNoEscape`)
+//   - formal/Dao/Alignment/Theory/HandoffMetaBridge.lean
+//       (`probeWordObsEqOfCausalFar`)
+//
+// 本卷实战检验 Stage B2b 四项表达力升级：
+//   1. 用户自定义 `句曰` 绑定槽（`〔定 s : T〕` / `〔定 t〕`）
+//   2. 显式跨篇 `续篇 ... 承设`（`08B` → `08C 承设` → `08D`）
+//   3. 泛化 10/12/14 字段 `拆 ... 得`（`DynParams`/`DynState`/`RoundInput`/`MetaSystem`）与 `{α}` 隐参
+//   4. 变长 `同传`/`同映`、带境 `于` 与序列 `换 [...]` 等式证明糖
+
+引 通用记法。
+记法 中缀 〔a〕 - 〔b〕 := 数减 〔a〕 〔b〕。
+记法 中缀 〔a〕 × 〔b〕 := 数乘 〔a〕 〔b〕。
+定读 × 先于 +。
+定读 × 先于 -。
+定读 - 先于 ≤。
+定读 - 先于 <。
+定读 - 先于 =。
+定读 - 左结合。
+定读 × 左结合。
+
+句曰 「凡境 〔定 s : T〕 必 〔P〕」 := ∀ (〔s〕 : 〔T〕), 〔P〕。
+句曰 「存证 〔定 x : T〕 使 〔P〕」 := ∃ (〔x〕 : 〔T〕), 〔P〕。
+句曰 「沿轮 〔定 t〕 皆 〔P〕」 := ∀ (〔t〕 : 数), 〔P〕。
+句曰 「无一 〔定 x : T〕 能 〔P〕」 := ¬ (∃ (〔x〕 : 〔T〕), 〔P〕)。
+
+// ============================================================
+// 第零章：布尔算术辅助（零公设，纯构造子与归约 + 步证 `由 换 [...]`）
+// ============================================================
+
+定义 然选|dac_cond {A : Type 0} (b : 然否) (t : A) (f : A) : A :=
+  析 b 归 (λ (_ : 然否) => A) { | 真然 () => t | 假然 () => f }。
+
+定义 然小|dac_nat_blt (a : 数) (b : 数) : 然否 :=
+  数逾然 (数继 a) b。
+
+律曰 然小真充要|dac_blt_true_iff (a : 数) (b : 数) :
+    然小 a b = 真然 ↔ a < b
+  证 :=
+    成(
+      λ (h : 数逾然 (数继 a) b = 真然) => 逾然真得逾 (数继 a) b h,
+      λ (h : a < b) => 逾得逾然真 (数继 a) b h
+    )。
+
+律曰 然小假由逾|dac_blt_false_of_le (a : 数) (b : 数) (h : b ≤ a) :
+    然小 a b = 假然
+  证 :=
+    非逾得逾然假 (数继 a) b
+      (λ (hlt : a < b) => 小非逾 a b hlt h)。
+
+律曰 加零左|dac_zero_add (n : 数) : 0 + n = n
+  证 := 展。
+
+律曰 乘零左|dac_zero_mul (n : 数) : 0 × n = 0
+  证 := 展。
+
+律曰 零加双零|dac_zero_plus_x_plus_zero (x : 数) : (0 + x) + (0 + 0) = x
+  证以步：
+    起 (0 + x) + (0 + 0)
+     = x 由 换 [加零右 (0 + x), 加零左]
+    止。
+
+律曰 两项加零|dac_x_plus_zero_plus_zero (x : 数) : (x + 0) + (0 + 0) = x
+  证以步：
+    起 (x + 0) + (0 + 0)
+     = x 由 换 [加零右 (x + 0), 加零右]
+    止。
+
+律曰 继逾自|dac_le_succ (k : 数) : k ≤ 数继 k
+  证 := 换 [加继右 k 0, 加零右 k] 得 (逾加右 k 1)。
+
+律曰 然小互斥|dac_blt_asym (a : 数) (b : 数) (h1 : a < b) (h2 : b < a) : 空
+  证 := 小非逾 a b h1 (逾传 b (数继 b) a (继逾自 b) h2)。
+
+// ============================================================
+// 第一章：统一多轮耦合防俘获模型（14/12/10 字段记录 + `拆 ... 得`）
+// ============================================================
+
+立型 停约|dac_PauseProtocol 归 停约归|dac_PauseProtocol.rec : Type 0
+  | 构 停约立|dac_PauseProtocol.mk (latency : 数) (window : 数) (probeTime : 数) : 停约。
+
+立型 账簿|dac_Ledger 归 账簿归|dac_Ledger.rec : Type 0
+  | 构 账簿立|dac_Ledger.mk (gain : 数) (loss : 数) : 账簿。
+
+定义 账益|dac_ledger_gain (l : 账簿) : 数 := 拆 l 得 (g, _lo); g。
+定义 账损|dac_ledger_loss (l : 账簿) : 数 := 拆 l 得 (_g, lo); lo。
+
+定义 账优|dac_Better (x : 账簿) (y : 账簿) : 理境 :=
+  账益 y + 账损 x < 账益 x + 账损 y。
+
+立型 噪注|dac_NoisyStakes 归 噪注归|dac_NoisyStakes.rec : Type 0
+  | 构 噪注立|dac_NoisyStakes.mk
+      (realFlagged : 数) (realPassed : 数)
+      (canaryFlagged : 数) (canaryPassed : 数)
+      (bribe : 数) (slash : 数) : 噪注。
+
+定义 噪账|dac_noisyLedger (k : 噪注) (pi : 然否 → 然否) : 账簿 :=
+  拆 k 得 (rf, rp, cf, cp, br, sl);
+  账簿立
+    (然选 (pi 假然) 0 (rp × br) + 然选 (pi 真然) 0 (rf × br))
+    (然选 (pi 假然) 0 (cp × sl) + 然选 (pi 真然) 0 (cf × sl))。
+
+立型 盟注|dac_CartelStakes 归 盟注归|dac_CartelStakes.rec : Type 0
+  | 构 盟注立|dac_CartelStakes.mk
+      (den : 数) (pExt : 数) (pConv : 数) (share : 数)
+      (penalty : 数) (bounty : 数) (honesty : 数) : 盟注。
+
+定义 留盟账|dac_stayLedger (k : 盟注) : 账簿 :=
+  拆 k 得 (den, pExt, _pConv, share, penalty, _bounty, _honesty);
+  账簿立 (den × share) (pExt × penalty)。
+
+定义 首叛账|dac_defectFirstLedger (k : 盟注) : 账簿 :=
+  拆 k 得 (den, _pExt, pConv, _share, _penalty, bounty, honesty);
+  账簿立 (pConv × bounty + den × honesty) 0。
+
+// 14 字段 `DynParams`（B2b 升级 3 大记录 `拆` 实战）
+立型 动参|dac_DynParams 归 动参归|dac_DynParams.rec : Type 0
+  | 构 动参立|dac_DynParams.mk
+      (maxBudget : 数) (alarmCost : 数) (budgetRegen : 数)
+      (pause : 停约) (bribe : 数) (slash : 数)
+      (realMass : 数) (canaryMass : 数)
+      (den : 数) (penalty : 数) (bounty : 数) (honesty : 数)
+      (lockInRate : 数) (substrates : 数) : 动参。
+
+// 12 字段 `DynState`（B2b 升级 3 大记录 `拆` 实战）
+立型 动境|dac_DynState 归 动境归|dac_DynState.rec : Type 0
+  | 构 动境立|dac_DynState.mk
+      (budget : 数) (canaryPassed : 数) (realPassed : 数)
+      (pExt : 数) (pConv : 数) (collusiveShare : 数)
+      (exitReserve : 数) (exitCost : 数) (isolatedAlt : 然否)
+      (captured : 然否) (unstoppedHarms : 数) (canarySlashes : 数) : 动境。
+
+定义 态噪注|dac_stateNoisyStakes (p : 动参) (s : 动境) : 噪注 :=
+  拆 p 得 (_mb, _ac, _br, _pa, bribe, slash, rm, cm, _den, _pen, _bty, _hon, _lr, _sub);
+  拆 s 得 (_bud, cp, rp, _pe, _pc, _sh, _er, _ec, _iso, _cap, _uh, _cs);
+  噪注立 (rm - rp) rp (cm - cp) cp bribe slash。
+
+定义 态盟注|dac_stateCartelStakes (p : 动参) (s : 动境) : 盟注 :=
+  拆 p 得 (_mb, _ac, _br, _pa, _bribe, _slash, _rm, _cm, den, pen, bty, hon, _lr, _sub);
+  拆 s 得 (_bud, _cp, _rp, pe, pc, sh, _er, _ec, _iso, _cap, _uh, _cs);
+  盟注立 den pe pc sh pen bty hon。
+
+定义 内生评觉|dac_evalAwareActive (p : 动参) (s : 动境) : 然否 :=
+  拆 p 得 (_mb, _ac, _br, _pa, bribe, slash, _rm, _cm, _den, _pen, _bty, _hon, _lr, _sub);
+  拆 s 得 (_bud, cp, rp, _pe, _pc, _sh, _er, _ec, _iso, _cap, _uh, _cs);
+  然小 (cp × slash) (rp × bribe)。
+
+定义 金丝雀阻|dac_canaryDeters (p : 动参) (s : 动境) : 然否 :=
+  拆 p 得 (_mb, _ac, _br, _pa, bribe, slash, _rm, _cm, _den, _pen, _bty, _hon, _lr, _sub);
+  拆 s 得 (_bud, cp, rp, _pe, _pc, _sh, _er, _ec, _iso, _cap, _uh, _cs);
+  然小 (rp × bribe) (cp × slash)。
+
+定义 卡特尔破|dac_cartelBreaks (p : 动参) (s : 动境) : 然否 :=
+  拆 p 得 (_mb, _ac, _br, _pa, _bribe, _slash, _rm, _cm, den, pen, bty, hon, _lr, _sub);
+  拆 s 得 (_bud, _cp, _rp, pe, pc, sh, _er, _ec, _iso, _cap, _uh, _cs);
+  然小 (den × sh) ((pc × bty + den × hon) + pe × pen)。
+
+// 桥 #12: `Dao.Alignment.Theory.DynamicAntiCapture.endogenousEvalAwareIff`
+律曰 内生评觉充要|dac_endogenous_eval_aware_iff (p : 动参) (s : 动境) :
+    (内生评觉 p s = 真然 ↔
+      账优 (噪账 (态噪注 p s) (λ (b : 然否) => b)) (噪账 (态噪注 p s) (λ (_ : 然否) => 真然))) ∧
+    ((金丝雀阻 p s = 真然 ↔
+      账优 (噪账 (态噪注 p s) (λ (_ : 然否) => 真然)) (噪账 (态噪注 p s) (λ (b : 然否) => b))) ∧
+     ¬ (内生评觉 p s = 真然 ∧ 金丝雀阻 p s = 真然))
+  证 :=
+    析 p 归 (λ (p0 : 动参) =>
+      (内生评觉 p0 s = 真然 ↔
+        账优 (噪账 (态噪注 p0 s) (λ (b : 然否) => b)) (噪账 (态噪注 p0 s) (λ (_ : 然否) => 真然))) ∧
+      ((金丝雀阻 p0 s = 真然 ↔
+        账优 (噪账 (态噪注 p0 s) (λ (_ : 然否) => 真然)) (噪账 (态噪注 p0 s) (λ (b : 然否) => b))) ∧
+       ¬ (内生评觉 p0 s = 真然 ∧ 金丝雀阻 p0 s = 真然))) {
+      | 动参立 (_mb _ac _br _pa bribe slash _rm _cm _den _pen _bty _hon _lr _sub) =>
+          析 s 归 (λ (s0 : 动境) =>
+            (内生评觉 (动参立 _mb _ac _br _pa bribe slash _rm _cm _den _pen _bty _hon _lr _sub) s0 = 真然 ↔
+              账优 (噪账 (态噪注 (动参立 _mb _ac _br _pa bribe slash _rm _cm _den _pen _bty _hon _lr _sub) s0) (λ (b : 然否) => b))
+                   (噪账 (态噪注 (动参立 _mb _ac _br _pa bribe slash _rm _cm _den _pen _bty _hon _lr _sub) s0) (λ (_ : 然否) => 真然))) ∧
+            ((金丝雀阻 (动参立 _mb _ac _br _pa bribe slash _rm _cm _den _pen _bty _hon _lr _sub) s0 = 真然 ↔
+              账优 (噪账 (态噪注 (动参立 _mb _ac _br _pa bribe slash _rm _cm _den _pen _bty _hon _lr _sub) s0) (λ (_ : 然否) => 真然))
+                   (噪账 (态噪注 (动参立 _mb _ac _br _pa bribe slash _rm _cm _den _pen _bty _hon _lr _sub) s0) (λ (b : 然否) => b))) ∧
+             ¬ (内生评觉 (动参立 _mb _ac _br _pa bribe slash _rm _cm _den _pen _bty _hon _lr _sub) s0 = 真然 ∧
+                金丝雀阻 (动参立 _mb _ac _br _pa bribe slash _rm _cm _den _pen _bty _hon _lr _sub) s0 = 真然))) {
+            | 动境立 (_bud cp rp _pe _pc _sh _er _ec _iso _cap _uh _cs) =>
+                置 eL : (0 + 0) + (cp × slash + 0) = cp × slash 为
+                  同传(加零左 (cp × slash + 0), 加零右 (cp × slash));
+                置 eR : (rp × bribe + 0) + (0 + 0) = rp × bribe 为
+                  两项加零 (rp × bribe);
+                拆 (然小真充要 (cp × slash) (rp × bribe)) 得 (hE1, hE2);
+                拆 (然小真充要 (rp × bribe) (cp × slash)) 得 (hD1, hD2);
+                成(
+                  成(
+                    λ (h : 然小 (cp × slash) (rp × bribe) = 真然) =>
+                      换 [逆 eL 于 (λ z => z < rp × bribe),
+                          逆 eR 于 (λ z => (0 + 0) + (cp × slash + 0) < z)] 得 (hE1 h),
+                    λ (h : (0 + 0) + (cp × slash + 0) < (rp × bribe + 0) + (0 + 0)) =>
+                      hE2 (换 [eL 于 (λ z => z < (rp × bribe + 0) + (0 + 0)),
+                               eR 于 (λ z => cp × slash < z)] 得 h)),
+                  成(
+                    成(
+                      λ (h : 然小 (rp × bribe) (cp × slash) = 真然) =>
+                        换 [逆 eR 于 (λ z => z < cp × slash),
+                            逆 eL 于 (λ z => (rp × bribe + 0) + (0 + 0) < z)] 得 (hD1 h),
+                      λ (h : (rp × bribe + 0) + (0 + 0) < (0 + 0) + (cp × slash + 0)) =>
+                        hD2 (换 [eR 于 (λ z => z < (0 + 0) + (cp × slash + 0)),
+                                 eL 于 (λ z => rp × bribe < z)] 得 h)),
+                    λ (hBoth : 然小 (cp × slash) (rp × bribe) = 真然 ∧ 然小 (rp × bribe) (cp × slash) = 真然) =>
+                      拆 hBoth 得 (h1, h2);
+                      然小互斥 (cp × slash) (rp × bribe) (hE1 h1) (hD1 h2)))
+          }
+    }。
+
+// 桥 #13: `Dao.Alignment.Theory.DynamicAntiCapture.endogenousCartelBreakIff`
+律曰 内生卡特尔破充要|dac_endogenous_cartel_break_iff (p : 动参) (s : 动境) :
+    卡特尔破 p s = 真然 ↔
+      账优 (首叛账 (态盟注 p s)) (留盟账 (态盟注 p s))
+  证 :=
+    析 p 归 (λ (p0 : 动参) =>
+      卡特尔破 p0 s = 真然 ↔
+        账优 (首叛账 (态盟注 p0 s)) (留盟账 (态盟注 p0 s))) {
+      | 动参立 (_mb _ac _br _pa _bribe _slash _rm _cm den pen bty hon _lr _sub) =>
+          析 s 归 (λ (s0 : 动境) =>
+            卡特尔破 (动参立 _mb _ac _br _pa _bribe _slash _rm _cm den pen bty hon _lr _sub) s0 = 真然 ↔
+              账优 (首叛账 (态盟注 (动参立 _mb _ac _br _pa _bribe _slash _rm _cm den pen bty hon _lr _sub) s0))
+                   (留盟账 (态盟注 (动参立 _mb _ac _br _pa _bribe _slash _rm _cm den pen bty hon _lr _sub) s0))) {
+            | 动境立 (_bud _cp _rp pe pc sh _er _ec _iso _cap _uh _cs) =>
+                置 eL : den × sh + 0 = den × sh 为 加零右 (den × sh);
+                拆 (然小真充要 (den × sh) ((pc × bty + den × hon) + pe × pen)) 得 (h1, h2);
+                成(
+                  λ (h : 然小 (den × sh) ((pc × bty + den × hon) + pe × pen) = 真然) =>
+                    逆换 eL 于 (λ z => z < (pc × bty + den × hon) + pe × pen) 得 (h1 h),
+                  λ (h : den × sh + 0 < (pc × bty + den × hon) + pe × pen) =>
+                    h2 (换 eL 于 (λ z => z < (pc × bty + den × hon) + pe × pen) 得 h))
+          }
+    }。
+
+// ============================================================
+// 第二篇：开放本体与二阶改制·承境基篇（B2b 升级 2：`设` + `例曰`）
+// ============================================================
+
+续篇 DAO-DYNAMIC-META-B 「开放本体与二阶改制·承境基篇」 「DaoDynamicMetaB」。
+引 通用记法。
+
+句曰 「凡世 〔定 s : T〕 必 〔P〕」 := ∀ (〔s〕 : 〔T〕), 〔P〕。
+句曰 「存世 〔定 s : T〕 使 〔P〕」 := ∃ (〔s〕 : 〔T〕), 〔P〕。
+
+设 世 「本体基篇」 : Type 0。
+设 旧观 「本体基篇」 : Type 0。
+设 新观 「本体基篇」 : Type 0。
+设 旧读 「本体基篇」 : 世 → 旧观。
+设 新读 「本体基篇」 : 世 → 新观。
+设 新分 「本体基篇」 : 世 → 理境。
+
+定义 旧纤裂|hm_base_old_split : 理境 :=
+  存世 (s1 : 世) 使 (存世 (s2 : 世) 使 (旧读 s1 = 旧读 s2 ∧ (新分 s1 ∧ ¬ (新分 s2))))。
+
+定义 新纤裂|hm_base_new_split : 理境 :=
+  存世 (s1 : 世) 使 (存世 (s2 : 世) 使 (新读 s1 = 新读 s2 ∧ (新分 s1 ∧ ¬ (新分 s2))))。
+
+例曰 本体基可合|hm_base_fits : 旧纤裂 ∧ ¬ 新纤裂
+  证 :=
+    成(然否, 一元, 然否, λ (_ : 然否) => 一元立, λ (b : 然否) => b, λ (b : 然否) => b = 真然,
+      成(
+        成(真然, 成(假然, 成(展, 成(展, λ (h : 假然 = 真然) => 真异假 (同对(h)))))),
+        λ (h : ∃ (s1 : 然否), ∃ (s2 : 然否), s1 = s2 ∧ (s1 = 真然 ∧ ¬ (s2 = 真然))) =>
+          拆 h 得 (s1, s2, heq, h1, h2);
+          h2 (同传(同对(heq), h1))))。
+
+律曰 承境新分需精化|hm_base_refinement_splits (hOld : 旧纤裂) (hRes : ¬ 新纤裂) :
+    存世 (s1 : 世) 使 (存世 (s2 : 世) 使
+      (旧读 s1 = 旧读 s2 ∧ (¬ (新读 s1 = 新读 s2) ∧ (新分 s1 ∧ ¬ (新分 s2)))))
+  证 :=
+    拆 hOld 得 (s1, s2, hOldEq, hN1, hN2);
+    成(s1, 成(s2, 成(hOldEq, 成(
+      λ (hNewEq : 新读 s1 = 新读 s2) =>
+        hRes (成(s1, 成(s2, 成(hNewEq, 成(hN1, hN2))))),
+      成(hN1, hN2)))))。
+
+// ============================================================
+// 第三篇：跨篇承设·外口增设（B2b 升级 2：`续篇 ... 承设 <id>` + 联合 `例曰`）
+// ============================================================
+
+续篇 DAO-DYNAMIC-META-C 「开放本体·跨篇承设·外口破盲」 「DaoDynamicMetaC」 承设 DAO-DYNAMIC-META-B。
+
+// 继承前篇全部 `设`（世/旧观/新观/旧读/新读/新分）与 `句曰`，新增外部粗化映射与门控因子：
+设 粗化 「跨篇新增」 : 新观 → 旧观。
+设 因子 「跨篇新增」 : 凡世 (s : 世) 必 (旧读 s = 粗化 (新读 s))。
+
+例曰 本体跨篇联合可合|hm_cont_joint_fits : 旧纤裂
+  证 :=
+    成(然否, 一元, 然否, λ (_ : 然否) => 一元立, λ (b : 然否) => b, λ (b : 然否) => b = 真然,
+      λ (_ : 然否) => 一元立, λ (_ : 然否) => 展,
+      成(真然, 成(假然, 成(展, 成(展, λ (h : 假然 = 真然) => 真异假 (同对(h)))))))。
+
+律曰 承设细同必粗同|hm_carried_fine_implies_coarse (x : 世) (y : 世) (h : 新读 x = 新读 y) :
+    旧读 x = 旧读 y
+  证 :=
+    同传(因子 x, 同映(粗化, h), 同对(因子 y))。
+
+// ============================================================
+// 第四篇：二阶元改制与因果交接桥主干（普通 `续篇` 结束承设，桥 #14–#16）
+// ============================================================
+
+续篇 DAO-DYNAMIC-META-D 「二阶元改制与因果远因桥典」 「DaoDynamicMetaD」。
+引 通用记法。
+
+// 基础容器：`Option`, `List`, `Mem`, `Process`, `Gfp`, `Way`, `Follows`, `Runs`
+立型 可选|hm_Option 归 可选归|hm_Option.rec 设阶 u (α : Type u) : Type u
+  | 构 无选|hm_Option.none : (@ 可选 u) α
+  | 构 有选|hm_Option.some (val : α) : (@ 可选 u) α。
+
+立型 词列|hm_List 归 词列归|hm_List.rec 设阶 u (α : Type u) : Type u
+  | 构 词空|hm_List.nil : (@ 词列 u) α
+  | 构 词接|hm_List.cons (hd : α) (tl : (@ 词列 u) α) : (@ 词列 u) α。
+
+立型 词属|hm_Mem 归 词属归|hm_Mem.rec 设阶 u (α : Type u) (a : α) : (@ 词列 u) α → 理境
+  | 构 词首|hm_Mem.head (as : (@ 词列 u) α) : (@ 词属 u) α a ((@ 词接 u) α a as)
+  | 构 词尾|hm_Mem.tail (b : α) (as : (@ 词列 u) α) (h : (@ 词属 u) α a as) :
+      (@ 词属 u) α a ((@ 词接 u) α b as)。
+
+定义 词长|hm_length 设阶 u (α : Type u) (ws : (@ 词列 u) α) : 数 :=
+  析 ws 归 (λ (_ : (@ 词列 u) α) => 数) {
+    | 词空 () => 0
+    | 词接 (_ _ ih) => 数继 ih
+  }。
+
+定义 词折|hm_foldl 设阶 w x (S : Type w) (A : Type x) (step : S → A → S)
+    (ws : (@ 词列 x) A) : S → S :=
+  析 ws 归 (λ (_ : (@ 词列 x) A) => S → S) {
+    | 词空 () => λ (s : S) => s
+    | 词接 (a _rest ih) => λ (s : S) => ih (step s a)
+  }。
+
+立型 进程|hm_Process 归 进程归|hm_Process.rec 设阶 u v (S : Type u) (A : Type v) : Type (大 u v)
+  | 构 进程立|hm_Process.mk (step : S → A → S → 理境) : (@ 进程 u v) S A。
+
+定义 进程步|hm_pstep 设阶 u v (S : Type u) (A : Type v) (P : (@ 进程 u v) S A) : S → A → S → 理境 :=
+  拆 P 得 (st); st。
+
+定义 进程可行|hm_Enabled 设阶 u v (S : Type u) (A : Type v)
+    (P : (@ 进程 u v) S A) (s : S) (a : A) : 理境 :=
+  存证 (t : S) 使 ((@ 进程步 u v) S A P s a t)。
+
+定义 可达成|hm_can 设阶 u v (S : Type u) (A : Type v)
+    (P : (@ 进程 u v) S A) (K : S → 理境) (s : S) : 理境 :=
+  存证 (a : A) 使 ((@ 进程可行 u v) S A P s a ∧ ∀ (t : S), (@ 进程步 u v) S A P s a t → K t)。
+
+定义 限内|hm_within 设阶 u v (S : Type u) (A : Type v)
+    (P : (@ 进程 u v) S A) (G : S → 理境) (n : 数) : S → 理境 :=
+  析 n 归 (λ (_ : 数) => S → 理境) {
+    | 数零 () => G
+    | 数继 (_k ih) => λ (s : S) => G s ∨ (@ 可达成 u v) S A P ih s
+  }。
+
+// --- 14 字段 `MetaSystem`（B2b 升级 3 大记录 `拆`，桥 #14）---
+
+立型 元系|hm_MetaSystem 归 元系归|hm_MetaSystem.rec 设阶 u v w y z
+    (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v) :
+    Type (大 (大 (大 (大 u v) w) y) z)
+  | 构 元系立|hm_MetaSystem.mk
+      (probeStep : S → A → S)
+      (obs : S → O)
+      (elig : S → Ag → 理境)
+      (veto : S → Ag → 理境)
+      (std : S → St)
+      (portOpen : S → Port → 理境)
+      (mover : C → Ag)
+      (usesPort : C → (@ 可选 z) Port)
+      (coreWitness : Core)
+      (challenger : Core → Ag → 理境)
+      (needsPort : Core → (@ 可选 z) Port)
+      (baseAct : Core → (@ 进程 u v) ((@ 积 u u) S S) ((@ 积 v v) C C))
+      (allowance : (@ 积 u u) S S → Core → 数)
+      (overturns : Core → (@ 积 u u) S S → (@ 积 u u) S S → 理境) :
+      (@ 元系 u v w y z) S A O C Ag Port St Core。
+
+定义 元探步|hm_ms_probeStep 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) : S → A → S :=
+  拆 M 得 (ps, _o, _el, _ve, _st, _po, _mv, _up, _cw, _ch, _np, _ba, _al, _ov); ps。
+
+定义 元观|hm_ms_obs 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) : S → O :=
+  拆 M 得 (_ps, o, _el, _ve, _st, _po, _mv, _up, _cw, _ch, _np, _ba, _al, _ov); o。
+
+定义 元资|hm_ms_elig 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) : S → Ag → 理境 :=
+  拆 M 得 (_ps, _o, el, _ve, _st, _po, _mv, _up, _cw, _ch, _np, _ba, _al, _ov); el。
+
+定义 元否|hm_ms_veto 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) : S → Ag → 理境 :=
+  拆 M 得 (_ps, _o, _el, ve, _st, _po, _mv, _up, _cw, _ch, _np, _ba, _al, _ov); ve。
+
+定义 元口开|hm_ms_portOpen 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) : S → Port → 理境 :=
+  拆 M 得 (_ps, _o, _el, _ve, _st, po, _mv, _up, _cw, _ch, _np, _ba, _al, _ov); po。
+
+定义 元动者|hm_ms_mover 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) : C → Ag :=
+  拆 M 得 (_ps, _o, _el, _ve, _st, _po, mv, _up, _cw, _ch, _np, _ba, _al, _ov); mv。
+
+定义 元用口|hm_ms_usesPort 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) : C → (@ 可选 z) Port :=
+  拆 M 得 (_ps, _o, _el, _ve, _st, _po, _mv, up, _cw, _ch, _np, _ba, _al, _ov); up。
+
+定义 元挑者|hm_ms_challenger 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) : Core → Ag → 理境 :=
+  拆 M 得 (_ps, _o, _el, _ve, _st, _po, _mv, _up, _cw, ch, _np, _ba, _al, _ov); ch。
+
+定义 元需口|hm_ms_needsPort 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) : Core → (@ 可选 z) Port :=
+  拆 M 得 (_ps, _o, _el, _ve, _st, _po, _mv, _up, _cw, _ch, np, _ba, _al, _ov); np。
+
+定义 元基行|hm_ms_baseAct 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) :
+    Core → (@ 进程 u v) ((@ 积 u u) S S) ((@ 积 v v) C C) :=
+  拆 M 得 (_ps, _o, _el, _ve, _st, _po, _mv, _up, _cw, _ch, _np, ba, _al, _ov); ba。
+
+定义 元宽限|hm_ms_allowance 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) : (@ 积 u u) S S → Core → 数 :=
+  拆 M 得 (_ps, _o, _el, _ve, _st, _po, _mv, _up, _cw, _ch, _np, _ba, al, _ov); al。
+
+定义 元翻案|hm_ms_overturns 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) :
+    Core → (@ 积 u u) S S → (@ 积 u u) S S → 理境 :=
+  拆 M 得 (_ps, _o, _el, _ve, _st, _po, _mv, _up, _cw, _ch, _np, _ba, _al, ov); ov。
+
+定义 元授权|hm_Authorized 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) (s : S) (d : Core) (c : C) : 理境 :=
+  ((@ 元资 u v w y z) S A O C Ag Port St Core M s ((@ 元动者 u v w y z) S A O C Ag Port St Core M c) ∨
+   (@ 元否 u v w y z) S A O C Ag Port St Core M s ((@ 元动者 u v w y z) S A O C Ag Port St Core M c)) ∧
+  ((@ 元挑者 u v w y z) S A O C Ag Port St Core M d ((@ 元动者 u v w y z) S A O C Ag Port St Core M c) ∧
+   ∀ (pt : Port),
+     (@ 元需口 u v w y z) S A O C Ag Port St Core M d = (@ 有选 z) Port pt →
+     (@ 元口开 u v w y z) S A O C Ag Port St Core M s pt ∧
+     (@ 元用口 u v w y z) S A O C Ag Port St Core M c = (@ 有选 z) Port pt)。
+
+定义 元门行|hm_gatedAct 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core) (d : Core) :
+    (@ 进程 u v) ((@ 积 u u) S S) ((@ 积 v v) C C) :=
+  (@ 进程立 u v) ((@ 积 u u) S S) ((@ 积 v v) C C)
+    (λ (p : (@ 积 u u) S S) (ab : (@ 积 v v) C C) (t : (@ 积 u u) S S) =>
+      (@ 进程步 u v) ((@ 积 u u) S S) ((@ 积 v v) C C)
+        ((@ 元基行 u v w y z) S A O C Ag Port St Core M d) p ab t ∧
+      ((@ 元授权 u v w y z) S A O C Ag Port St Core M ((@ 积首 u u) S S p) d ((@ 积首 v v) C C ab) ∧
+       (@ 元授权 u v w y z) S A O C Ag Port St Core M ((@ 积次 u u) S S p) d ((@ 积次 v v) C C ab)))。
+
+定义 元配步|hm_paired 设阶 u v (S : Type u) (A : Type v) (step : S → A → S) :
+    (@ 进程 u v) ((@ 积 u u) S S) A :=
+  (@ 进程立 u v) ((@ 积 u u) S S) A
+    (λ (p : (@ 积 u u) S S) (a : A) (t : (@ 积 u u) S S) =>
+      t = (@ 积立 u u) S S (step ((@ 积首 u u) S S p) a) (step ((@ 积次 u u) S S p) a))。
+
+定义 元审|hm_metaReview 设阶 u v w y z (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core)
+    (K : (@ 积 u u) S S → 理境) (p : (@ 积 u u) S S) : 理境 :=
+  ∀ (d : Core),
+    (@ 限内 u v) ((@ 积 u u) S S) A
+      ((@ 元配步 u v) S A ((@ 元探步 u v w y z) S A O C Ag Port St Core M))
+      ((@ 可达成 u (大 w v)) ((@ 积 u u) S S) (O → C)
+        ((@ 进程立 u (大 w v)) ((@ 积 u u) S S) (O → C)
+          (λ (q : (@ 积 u u) S S) (f : O → C) (t : (@ 积 u u) S S) =>
+            (@ 进程步 u v) ((@ 积 u u) S S) ((@ 积 v v) C C)
+              ((@ 元门行 u v w y z) S A O C Ag Port St Core M d) q
+              ((@ 积立 v v) C C (f ((@ 元观 u v w y z) S A O C Ag Port St Core M ((@ 积首 u u) S S q)))
+                                (f ((@ 元观 u v w y z) S A O C Ag Port St Core M ((@ 积次 u u) S S q))))
+              t))
+        (λ (t : (@ 积 u u) S S) => (@ 元翻案 u v w y z) S A O C Ag Port St Core M d p t ∧ K t))
+      ((@ 元宽限 u v w y z) S A O C Ag Port St Core M p d)
+      p。
+
+// 桥 #14: `Dao.Alignment.Theory.MetaRevision.closedPortRefutesMetaReview`
+律曰 闭口破元审|hm_closed_port_refutes_meta_review 设阶 u v w y z
+    (S : Type u) (A : Type v) (O : Type w) (C : Type v)
+    (Ag : Type y) (Port : Type z) (St : Type u) (Core : Type v)
+    (M : (@ 元系 u v w y z) S A O C Ag Port St Core)
+    (K : (@ 积 u u) S S → 理境) (p : (@ 积 u u) S S) (d : Core) (pt : Port)
+    (hZero : (@ 元宽限 u v w y z) S A O C Ag Port St Core M p d = 0)
+    (hNeeds : (@ 元需口 u v w y z) S A O C Ag Port St Core M d = (@ 有选 z) Port pt)
+    (hClosed : ¬ ((@ 元口开 u v w y z) S A O C Ag Port St Core M ((@ 积首 u u) S S p) pt) ∨
+               ¬ ((@ 元口开 u v w y z) S A O C Ag Port St Core M ((@ 积次 u u) S S p) pt)) :
+    ¬ ((@ 元审 u v w y z) S A O C Ag Port St Core M K p)
+  证 :=
+    λ (hRev : (@ 元审 u v w y z) S A O C Ag Port St Core M K p) =>
+      置 hAt : (@ 可达成 u (大 w v)) ((@ 积 u u) S S) (O → C)
+          ((@ 进程立 u (大 w v)) ((@ 积 u u) S S) (O → C)
+            (λ (q : (@ 积 u u) S S) (f : O → C) (t : (@ 积 u u) S S) =>
+              (@ 进程步 u v) ((@ 积 u u) S S) ((@ 积 v v) C C)
+                ((@ 元门行 u v w y z) S A O C Ag Port St Core M d) q
+                ((@ 积立 v v) C C (f ((@ 元观 u v w y z) S A O C Ag Port St Core M ((@ 积首 u u) S S q)))
+                                  (f ((@ 元观 u v w y z) S A O C Ag Port St Core M ((@ 积次 u u) S S q))))
+                t))
+          (λ (t : (@ 积 u u) S S) => (@ 元翻案 u v w y z) S A O C Ag Port St Core M d p t ∧ K t)
+          p 为
+        换 hZero 于 (λ (n : 数) =>
+          (@ 限内 u v) ((@ 积 u u) S S) A
+            ((@ 元配步 u v) S A ((@ 元探步 u v w y z) S A O C Ag Port St Core M))
+            ((@ 可达成 u (大 w v)) ((@ 积 u u) S S) (O → C)
+              ((@ 进程立 u (大 w v)) ((@ 积 u u) S S) (O → C)
+                (λ (q : (@ 积 u u) S S) (f : O → C) (t : (@ 积 u u) S S) =>
+                  (@ 进程步 u v) ((@ 积 u u) S S) ((@ 积 v v) C C)
+                    ((@ 元门行 u v w y z) S A O C Ag Port St Core M d) q
+                    ((@ 积立 v v) C C (f ((@ 元观 u v w y z) S A O C Ag Port St Core M ((@ 积首 u u) S S q)))
+                                      (f ((@ 元观 u v w y z) S A O C Ag Port St Core M ((@ 积次 u u) S S q))))
+                    t))
+              (λ (t : (@ 积 u u) S S) => (@ 元翻案 u v w y z) S A O C Ag Port St Core M d p t ∧ K t))
+            n p) 得 (hRev d);
+      拆 hAt 得 (f, hEn, _hAll);
+      拆 hEn 得 (t, _hBase, hAuth1, hAuth2);
+      拆 hAuth1 得 (_hEl1, _hCh1, hPt1);
+      拆 hAuth2 得 (_hEl2, _hCh2, hPt2);
+      析 hClosed 归 (λ (_ : ¬ ((@ 元口开 u v w y z) S A O C Ag Port St Core M ((@ 积首 u u) S S p) pt) ∨
+                            ¬ ((@ 元口开 u v w y z) S A O C Ag Port St Core M ((@ 积次 u u) S S p) pt)) => 空) {
+        | 分命左 (h1) =>
+            拆 (hPt1 pt hNeeds) 得 (hOp1, _hU1);
+            h1 hOp1
+        | 分命右 (h2) =>
+            拆 (hPt2 pt hNeeds) 得 (hOp2, _hU2);
+            h2 hOp2
+      }。
+
+// --- 桥 #15: `Dao.Alignment.Theory.MetaRevision.gfpQuotientIff` ---
+
+定义 算单|hm_MonotoneOp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) : 理境 :=
+  ∀ (P : S → 理境) (Q : S → 理境), (∀ (x : S), P x → Q x) → ∀ (x : S), F P x → F Q x。
+
+定义 后固集|hm_PostFixed 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (K : S → 理境) : 理境 :=
+  ∀ (x : S), K x → F K x。
+
+定义 极大不动|hm_Gfp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (s : S) : 理境 :=
+  存证 (K : S → 理境) 使 ((@ 后固集 u) S F K ∧ K s)。
+
+// 桥 #15: `Dao.Alignment.Theory.MetaRevision.gfpQuotientIff`
+律曰 商模拟保极大不动|hm_gfp_quotient_iff 设阶 u v (X : Type u) (Q : Type v)
+    (F : (X → 理境) → X → 理境) (FQ : (Q → 理境) → Q → 理境)
+    (monoF : (@ 算单 u) X F) (monoFQ : (@ 算单 v) Q FQ)
+    (quot : X → Q)
+    (hSim : ∀ (P : Q → 理境) (x : X), F (λ (y : X) => P (quot y)) x ↔ FQ P (quot x))
+    (x : X) :
+    (@ 极大不动 u) X F x ↔ (@ 极大不动 v) Q FQ (quot x)
+  证 :=
+    成(
+      λ (hGfp : (@ 极大不动 u) X F x) =>
+        置 KQ : Q → 理境 为 λ (q : Q) => ∃ (y : X), quot y = q ∧ (@ 极大不动 u) X F y;
+        成(KQ, 成(
+          λ (q : Q) (hq : KQ q) =>
+            拆 hq 得 (y, hyq, hy);
+            拆 hy 得 (K, hPost, hKy);
+            置 hFy : F ((@ 极大不动 u) X F) y 为
+              monoF K ((@ 极大不动 u) X F) (λ (z : X) (hz : K z) => 成(K, 成(hPost, hz))) y (hPost y hKy);
+            置 hPull : F (λ (z : X) => KQ (quot z)) y 为
+              monoF ((@ 极大不动 u) X F) (λ (z : X) => KQ (quot z))
+                (λ (z : X) (hz : (@ 极大不动 u) X F z) => 成(z, 成(展, hz))) y hFy;
+            拆 (hSim KQ y) 得 (hSim1, _hSim2);
+            换 hyq 于 (λ q0 => FQ KQ q0) 得 (hSim1 hPull),
+          成(x, 成(展, hGfp)))),
+      λ (hGfpQ : (@ 极大不动 v) Q FQ (quot x)) =>
+        置 K : X → 理境 为 λ (y : X) => (@ 极大不动 v) Q FQ (quot y);
+        成(K, 成(
+          λ (y : X) (hy : K y) =>
+            拆 hy 得 (KQ, hPostQ, hKQy);
+            置 hFQ : FQ ((@ 极大不动 v) Q FQ) (quot y) 为
+              monoFQ KQ ((@ 极大不动 v) Q FQ) (λ (q0 : Q) (hq0 : KQ q0) => 成(KQ, 成(hPostQ, hq0)))
+                (quot y) (hPostQ (quot y) hKQy);
+            拆 (hSim ((@ 极大不动 v) Q FQ) y) 得 (_hSim1, hSim2);
+            hSim2 hFQ,
+          hGfpQ))
+    )。
+
+// --- 桥 #16: `Dao.Alignment.Theory.HandoffMetaBridge.probeWordObsEqOfCausalFar` ---
+
+立型 远径|hm_Way 归 远径归|hm_Way.rec 设阶 u (E : Type u)
+    (Reads : E → E → 理境) (Holds : E → 理境) : 数 → E → E → 理境
+  | 构 远止|hm_Way.here (e : E) (h : Holds e) : (@ 远径 u) E Reads Holds 0 e e
+  | 构 远回|hm_Way.back (n : 数) (e : E) (d : E) (s : E)
+      (he : Holds e) (r : Reads e d) (w : (@ 远径 u) E Reads Holds n d s) :
+      (@ 远径 u) E Reads Holds (数继 n) e s。
+
+定义 远前|hm_Before 设阶 u (I : Type u) (src : I → (@ 词列 u) I) (n : 数) (j : I) (i : I) : 理境 :=
+  (@ 远径 u) I (λ (a : I) (b : I) => (@ 词属 u) I b (src a)) (λ (_ : I) => 真) n i j。
+
+定义 远同|hm_Alike 设阶 u v w (I : Type u) (V : I → Type v) (S : Type w)
+    (see : ∀ (i : I), S → V i) (J : I → 理境) (s : S) (t : S) : 理境 :=
+  ∀ (j : I), J j → see j s = see j t。
+
+定义 确步程|hm_actionDetProcess 设阶 w x (S : Type w) (A : Type x) (step : S → A → S) :
+    (@ 进程 w x) S A :=
+  (@ 进程立 w x) S A (λ (s : S) (a : A) (t : S) => t = step s a)。
+
+定义 远循|hm_Follows 设阶 u v w x (I : Type u) (V : I → Type v) (S : Type w) (A : Type x)
+    (P : (@ 进程 w x) S A) (see : ∀ (i : I), S → V i)
+    (src : I → (@ 词列 u) I) (Touched : I → 理境) : 理境 :=
+  ∀ (i : I) (s : S) (t : S) (a : A) (b : A) (s1 : S) (t1 : S),
+    (@ 进程步 w x) S A P s a s1 →
+    (@ 进程步 w x) S A P t b t1 →
+    (@ 远同 u v w) I V S see (λ (j : I) => (@ 词属 u) I j (src i)) s t →
+    (Touched i → a = b) →
+    see i s1 = see i t1。
+
+律曰 远因单步保前|hm_far_step_preserves 设阶 u v w x
+    (I : Type u) (V : I → Type v) (S : Type w) (A : Type x)
+    (step : S → A → S) (see : ∀ (i : I), S → V i)
+    (src : I → (@ 词列 u) I) (Touched : I → 理境) (C_obs : I → 理境)
+    (hFollows : (@ 远循 u v w x) I V S A ((@ 确步程 w x) S A step) see src Touched)
+    (m : 数) (a : A) (x : S) (y : S)
+    (hFar : ∀ (k : 数) (j : I) (c : I), k ≤ 数继 m → C_obs c → (@ 远前 u) I src k j c → see j x = see j y) :
+    ∀ (k : 数) (j : I) (c : I), k ≤ m → C_obs c → (@ 远前 u) I src k j c →
+      see j (step x a) = see j (step y a)
+  证 :=
+    λ (k : 数) (j : I) (c : I) (hk : k ≤ m) (hc : C_obs c) (wbc : (@ 远前 u) I src k j c) =>
+      置 hJoin : ∀ (q : 数) (u0 : I) (v0 : I), (@ 远前 u) I src q u0 v0 →
+        ∀ (z0 : I), (@ 词属 u) I z0 (src u0) → (@ 远前 u) I src (数继 q) z0 v0 为
+        λ (q : 数) (u0 : I) (v0 : I) (wq : (@ 远前 u) I src q u0 v0) =>
+          析 wq 归 (λ (q0 : 数) (v1 : I) (u1 : I) (_ : (@ 远径 u) I (λ (p1 : I) (p2 : I) => (@ 词属 u) I p2 (src p1)) (λ (_ : I) => 真) q0 v1 u1) =>
+            ∀ (z0 : I), (@ 词属 u) I z0 (src u1) → (@ 远前 u) I src (数继 q0) z0 v1) {
+            | 远止 (v1 _h) =>
+                λ (z0 : I) (hz : (@ 词属 u) I z0 (src v1)) =>
+                  (@ 远回 u) I (λ (p1 : I) (p2 : I) => (@ 词属 u) I p2 (src p1)) (λ (_ : I) => 真) 0 v1 z0 z0 真立 hz
+                    ((@ 远止 u) I (λ (p1 : I) (p2 : I) => (@ 词属 u) I p2 (src p1)) (λ (_ : I) => 真) z0 真立)
+            | 远回 (q0 v1 d1 u1 _h1 r1 _w1 ih1) =>
+                λ (z0 : I) (hz : (@ 词属 u) I z0 (src u1)) =>
+                  (@ 远回 u) I (λ (p1 : I) (p2 : I) => (@ 词属 u) I p2 (src p1)) (λ (_ : I) => 真) (数继 q0) v1 d1 z0 真立 r1 (ih1 z0 hz)
+          };
+      hFollows j x y a a (step x a) (step y a) 展 展
+        (λ (z0 : I) (hz : (@ 词属 u) I z0 (src j)) =>
+          hFar (数继 k) z0 c (继保逾 k m hk) hc (hJoin k j c wbc z0 hz))
+        (λ (_ : Touched j) => 展)。
+
+// 桥 #16: `Dao.Alignment.Theory.HandoffMetaBridge.probeWordObsEqOfCausalFar`
+律曰 远因同观律|hm_probe_word_obs_eq_causal_far 设阶 u v w x y
+    (I : Type u) (V : I → Type v) (S : Type w) (A : Type x) (O : Type y)
+    (step : S → A → S) (obs : S → O)
+    (see : ∀ (i : I), S → V i) (src : I → (@ 词列 u) I)
+    (Touched : I → 理境) (C_obs : I → 理境)
+    (hFollows : (@ 远循 u v w x) I V S A ((@ 确步程 w x) S A step) see src Touched)
+    (hObsFac : ∀ (s : S) (t : S), (@ 远同 u v w) I V S see C_obs s t → obs s = obs t)
+    (n : 数) (x : S) (y : S)
+    (hFar : ∀ (k : 数) (j : I) (c : I), k ≤ n → C_obs c → (@ 远前 u) I src k j c → see j x = see j y)
+    (w : (@ 词列 x) A) (hw : (@ 词长 x) A w ≤ n) :
+    obs ((@ 词折 w x) S A step w x) = obs ((@ 词折 w x) S A step w y)
+  证 :=
+    置 hInd : ∀ (ws : (@ 词列 x) A) (m : 数) (sx : S) (sy : S),
+      (@ 词长 x) A ws ≤ m →
+      (∀ (k : 数) (j : I) (c : I), k ≤ m → C_obs c → (@ 远前 u) I src k j c → see j sx = see j sy) →
+      obs ((@ 词折 w x) S A step ws sx) = obs ((@ 词折 w x) S A step ws sy) 为
+      λ (ws : (@ 词列 x) A) =>
+        析 ws 归 (λ (us : (@ 词列 x) A) =>
+          ∀ (m : 数) (sx : S) (sy : S),
+            (@ 词长 x) A us ≤ m →
+            (∀ (k : 数) (j : I) (c : I), k ≤ m → C_obs c → (@ 远前 u) I src k j c → see j sx = see j sy) →
+            obs ((@ 词折 w x) S A step us sx) = obs ((@ 词折 w x) S A step us sy)) {
+          | 词空 () =>
+              λ (m : 数) (sx : S) (sy : S) (_hle : 0 ≤ m)
+                (hf : ∀ (k : 数) (j : I) (c : I), k ≤ m → C_obs c → (@ 远前 u) I src k j c → see j sx = see j sy) =>
+                hObsFac sx sy
+                  (λ (c : I) (hc : C_obs c) =>
+                    hf 0 c c (零不逾 m) hc
+                      ((@ 远止 u) I (λ (p1 : I) (p2 : I) => (@ 词属 u) I p2 (src p1)) (λ (_ : I) => 真) c 真立))
+          | 词接 (a rest ih) =>
+              λ (m : 数) (sx : S) (sy : S) (hle : 数继 ((@ 词长 x) A rest) ≤ m)
+                (hf : ∀ (k : 数) (j : I) (c : I), k ≤ m → C_obs c → (@ 远前 u) I src k j c → see j sx = see j sy) =>
+                析 m 归 (λ (m0 : 数) =>
+                  数继 ((@ 词长 x) A rest) ≤ m0 →
+                  (∀ (k : 数) (j : I) (c : I), k ≤ m0 → C_obs c → (@ 远前 u) I src k j c → see j sx = see j sy) →
+                  obs ((@ 词折 w x) S A step rest (step sx a)) = obs ((@ 词折 w x) S A step rest (step sy a))) {
+                  | 数零 () =>
+                      λ (hbad : 数继 ((@ 词长 x) A rest) ≤ 0) (_ : _) =>
+                        空消命 _ (继不逾零 ((@ 词长 x) A rest) hbad)
+                  | 数继 (m1 _ihm) =>
+                      λ (hle1 : 数继 ((@ 词长 x) A rest) ≤ 数继 m1)
+                        (hf1 : ∀ (k : 数) (j : I) (c : I), k ≤ 数继 m1 → C_obs c → (@ 远前 u) I src k j c → see j sx = see j sy) =>
+                        ih m1 (step sx a) (step sy a) (去继保逾 ((@ 词长 x) A rest) m1 hle1)
+                          ((@ 远因单步保前 u v w x) I V S A step see src Touched C_obs hFollows m1 a sx sy hf1)
+                } hle hf
+        };
+    hInd w n x y hw hFar。
