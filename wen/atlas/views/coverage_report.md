@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **315/315**
+- Leaf Lean modules covered: **319/319**
 - Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **229** (mapped: **220**, `unmapped_yet`: **9**)
-- Lean anchors verified: **2292/2292**
+- Lean anchors verified: **2348/2348**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **382** (isolated dynamics: **0**)
@@ -333,15 +333,19 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Structure.MacroUnit` | Core | `zero` | `D-CORE-044` | 8 |
 | `Dao.Core.Structure.MutualMaking` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.OpenCarrierDynamics` | Core | `zero` | `D-CORE-092` | 4 |
+| `Dao.Core.Structure.OpenInterfaceContracts` | Core | `zero` | `D-CORE-044` | 8 |
 | `Dao.Core.Structure.OpenRevision` | Core | `zero` | `D-CORE-092` | 4 |
 | `Dao.Core.Structure.OrderAndCycles` | Core | `zero` | `D-CORE-035`, `D-CORE-036`, `D-CORE-071`, `D-CORE-072`, `D-XMOD-004` | 24 |
 | `Dao.Core.Structure.Rebuilding` | Core | `zero` | `D-CORE-032` | 18 |
+| `Dao.Core.Structure.RecordedFeeding` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.RecursiveUnit` | Core | `zero` | `D-CORE-044` | 8 |
 | `Dao.Core.Structure.Renewal` | Core | `zero` | `D-CORE-032` | 18 |
+| `Dao.Core.Structure.ReserveDuration` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.RunningDown` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.SelfKeeping` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.SelfReferenceBoundary` | Core | `zero` | `D-CORE-055` | 3 |
 | `Dao.Core.Structure.SpineBus` | Core | `zero` | `D-CORE-091` | 4 |
+| `Dao.Core.Structure.StandardSoundness` | Core | `zero` | `D-CORE-092` | 4 |
 | `Dao.Core.Structure.SurgicalIntervention` | Core | `zero` | `D-CORE-020`, `D-CORE-073`, `D-CORE-074`, `D-XMOD-002`, `D-XMOD-006` | 28 |
 | `Dao.Core.Structure.SymmetryComposition` | Core | `zero` | `D-CORE-095` | 3 |
 | `Dao.Core.Structure.TransformDynamicsBridge` | Core | `zero` | `D-CORE-091` | 4 |
