@@ -691,6 +691,7 @@ files = [
   "empirical/mirror/real-repo-incidents-v3/test_real_incidents_v3.py",
   "empirical/mirror/real-repo-incidents-v6/test_rri6_scorer.py",
   "empirical/mirror/structured-gate-v7/test_sg7_scorer.py",
+  "empirical/mirror/structured-gate-v8/test_sg8_scorer.py",
   "empirical/synthetic/compositional-chart-control-v1/test_compositional_chart_control.py",
   "empirical/synthetic/compression-frontiers-v1/test_frontier1.py",
   "empirical/synthetic/compression-frontiers-v1/test_frontier2.py",
