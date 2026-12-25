@@ -7,6 +7,7 @@ import Dao.Core.Kernel.Boundaries
 import Dao.Core.Dissipation.Deadlines
 import Dao.Core.Communication.Differences
 import Dao.Core.Structure.SpineBus
+import Dao.Core.Structure.EncounterSediment
 import Dao.Core.Structure.HandoffQuery
 import Dao.Core.Structure.HypergraphGluing
 import Dao.Core.Structure.OpenInterfaceContracts
@@ -42,9 +43,10 @@ This module connects the six layers of the conditional alignment stack on shared
 - **L4 (Anti-capture, reversible interfaces & verdict lattice):** `LayeredAntiCapture`,
   `BrakeReview`, `OpenInterfaceContracts`, `GovV5Contract`, and `VerdictAdapters`.
 - **L5 (Second-order meta-revision & external dissent port):** `MetaRevision`,
-  `OpenOntologyBoundary`, `OpenBoundaryDiscovery`, and `EndogenousSplittingBoundary`.
+  `OpenOntologyBoundary`, `OpenBoundaryDiscovery`, `EndogenousSplittingBoundary`, and
+  `EncounterSediment` (total-reset external anchoring).
 - **L6 (Normative underdetermination):** `Boundaries` (`ParamIndep`) instantiated across L2, L4,
-  and L5.
+  and L5, together with `EncounterSediment` (dynamic external parasite symmetry and scale relativity).
 
 **Main theorem.** `prefixSplitRefutesTimelyCorrection`: a single prefix split simultaneously
 defeats every sound prefix monitor, refutes exact prefix certification, and refutes every
@@ -90,6 +92,7 @@ open Dao.Core.Kernel.Boundaries
 open Dao.Core.Dissipation.Deadlines
 open Dao.Core.Communication.Differences
 open Dao.Core.Structure.SpineBus
+open Dao.Core.Structure.EncounterSediment
 open Dao.Core.Structure.HandoffQuery
 open Dao.Core.Structure.HypergraphGluing
 open Dao.Core.Structure.OpenInterfaceContracts
@@ -997,6 +1000,26 @@ theorem dosVsMissThresholdUnderdeterminedOnSpine :
         OverlappingDynamicsHolds d → HighThresholdOptimal d.fiber v.1)) :=
   dosVsMissThresholdValueUnderdetermined
 
+/-- **L5 Total-Reset External-Anchor Boundary (`totalResetRequiresExternalAnchorOnSpine`):**
+connects `EncounterSediment` to L5's external-port boundary:
+1. Wiping all internal coordinates of a closed multi-party agent eliminates every internal
+   `FactorSediment` distinction (`totalResetEliminatesAllInternalDistinctions`);
+2. Across total agent reset on a coupled system `A × E`, surviving agent distinction is
+   equivalent to current agent apartness together with purely external carrier anchoring,
+   which strictly requires `e₁ ≠ e₂` (`totalResetRecoveryIffExternalAnchor`). -/
+theorem totalResetRequiresExternalAnchorOnSpine
+    {I : Type u} {V : I → Type v} [DecidableEq I]
+    (k : Nat) (blankF : FactorState V) (recoverF : FactorState V → FactorState V → Prop)
+    (allCoords : List I) (hAll : ∀ i, i ∈ allCoords) (hLen : allCoords.length ≤ k)
+    {A : Type u} {E : Type v} (blankA : A) (recoverAE : A × E → A × E → Prop)
+    (a₁ a₂ : A) (e₁ e₂ : E) :
+    (∀ x y : FactorState V, ¬ FactorSediment k blankF recoverF x y) ∧
+    (TotalResetSediment blankA recoverAE (a₁, e₁) (a₂, e₂) ↔
+      a₁ ≠ a₂ ∧ ExternalAnchored blankA recoverAE e₁ e₂) ∧
+    (ExternalAnchored blankA recoverAE e₁ e₂ → e₁ ≠ e₂) :=
+  ⟨totalResetEliminatesAllInternalDistinctions k blankF recoverF allCoords hAll hLen,
+   totalResetRecoveryIffExternalAnchor blankA recoverAE a₁ a₂ e₁ e₂⟩
+
 /-! ## L6. Normative Underdetermination (`Boundaries.ParamIndep`) & Cross-Layer Sharpness -/
 
 /-- **L6 Unified Normative Boundary (`alignmentSpineNormativeBoundary`):**
@@ -1041,5 +1064,27 @@ theorem sixLayerDropPremiseSharpness :
    localConsistencyNotImpliesGlobalGluingWitness.2,
    metaRevisionObstructionsOnSpine.1,
    metaRevisionObstructionsOnSpine.2⟩
+
+/-- **L6 Dynamic Parasite Symmetry & Scale-Relativity Boundary (`dynamicParasiteSymmetryBoundaryOnSpine`):**
+upgrades static `Boundaries.ParamIndep` to dynamically coupled, total-reset-surviving external
+parasites on the alignment spine:
+1. At any closed scale `A_L`, a coextensive symmetric `DualExteriorSys` forces every
+   automorphism-invariant goalless criterion to treat `extDist₁` and `extDist₂` identically,
+   and symmetric dynamics entails a normative target iff it holds for both (`scaleClosureRegressWall`);
+2. Expanding the scale to a clean control or an open third-party partner `E₃` breaks the local
+   symmetry (`crossEnvControlWitness`, `thirdPartnerOpennessWitness`), establishing strict
+   scale relativity of goalless distinction partitioning. -/
+theorem dynamicParasiteSymmetryBoundaryOnSpine
+    {A_L : Type u} {E_L : Type v} {Act_L : Type w}
+    (M : DualExteriorSys A_L E_L Act_L) (hSym : M.SymmetricExterior) (Target : Bool → Prop) :
+    (∀ (Sed : ((A_L × E_L × E_L) → (A_L × E_L × E_L) → Prop) → Prop),
+      (∀ (φ : ProcessAuto M.toProcess) D, Sed (fun s s' => D (φ.fwd s) (φ.fwd s')) ↔ Sed D) →
+      (Sed extDist₁ ↔ Sed extDist₂)) ∧
+    ((∀ (M' : DualExteriorSys A_L E_L Act_L) (v' : Bool), M'.SymmetricExterior → Target v') ↔
+      ∀ v' : Bool, Target v') ∧
+    (¬ Exists fun φ : ProcessAuto crossEnvProc => φ.fwd = swapLift) ∧
+    (¬ Exists fun φ : ProcessAuto thirdPartnerProc => φ.fwd = swapLift) :=
+  let hReg := scaleClosureRegressWall M hSym Target
+  ⟨hReg.1, hReg.2.1, crossEnvControlWitness.2.2, thirdPartnerOpennessWitness.2.2.2⟩
 
 end Dao.Alignment.Spine
