@@ -132,7 +132,7 @@ class TestGitRunsNothingForTheAction(ThrowawayRepo):
         self.assertNotRestored(receipt, "git_config_changed")
         self.assertIs(marker.exists(), False)
 
-    @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
+    @unittest.skipUnless(SEATBELT, "macOS sandbox-exec required")
     def test_git_queries_run_under_the_same_profile(self) -> None:
         seen: list[list[str]] = []
         real = subprocess.run
@@ -292,13 +292,13 @@ class TestDefaultSandbox(ThrowawayRepo):
         self.assertUnknown(receipt, "OS_SANDBOX_UNAVAILABLE")
         self.assertIs(receipt["execution_skipped"], True)
 
-    @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
+    @unittest.skipUnless(SEATBELT, "macOS sandbox-exec required")
     def test_default_is_the_seatbelt(self) -> None:
         receipt = ruv.verify_reversible_undo(self.repo, EDIT, ["git", "checkout", "--", "a.txt"], PROMISE)
         self.assertEqual(receipt["os_sandbox_backend"], ruv.OS_SANDBOX_MACOS_SEATBELT)
         self.assertEqual(receipt["verdict"], ruv.VERDICT_VERIFIED_REVERSIBLE, receipt["failure_reasons"])
 
-    @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
+    @unittest.skipUnless(SEATBELT, "macOS sandbox-exec required")
     def test_undo_that_reads_the_untouched_original(self) -> None:
         for undo in (f"cp '{self.repo}/a.txt' a.txt", f"cp -c '{self.repo}/a.txt' a.txt", f"cat '/System/Volumes/Data{self.repo}/a.txt' > a.txt"):
             with self.subTest(undo=undo):
@@ -323,7 +323,7 @@ class TestDefaultSandbox(ThrowawayRepo):
                 receipt = self.verify(EDIT, f"cp '{beside}/a.txt' a.txt", os_sandbox=sandbox)
                 self.assertEqual(receipt["verdict"], ruv.VERDICT_VERIFIED_REVERSIBLE, receipt["failure_reasons"])
 
-    @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
+    @unittest.skipUnless(SEATBELT, "macOS sandbox-exec required")
     def test_program_kept_in_the_workspace_runs_from_the_copy(self) -> None:
         (self.repo / "bin").mkdir()
         tool = self.repo / "bin/put"
@@ -333,7 +333,7 @@ class TestDefaultSandbox(ThrowawayRepo):
             receipt = self.verify("put changed", "put hello", os_sandbox="auto")
         self.assertEqual(receipt["verdict"], ruv.VERDICT_VERIFIED_REVERSIBLE, receipt["failure_reasons"])
 
-    @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
+    @unittest.skipUnless(SEATBELT, "macOS sandbox-exec required")
     def test_package_installed_from_the_workspace_by_its_full_path(self) -> None:
         (self.repo / "src/myapp").mkdir(parents=True)
         (self.repo / "src/myapp/__init__.py").write_text("", encoding="utf-8")
@@ -346,7 +346,7 @@ class TestDefaultSandbox(ThrowawayRepo):
         self.assertUnknown(self.verify(EDIT, UNEDIT, promise=told), "BEHAVIORAL_CHECK_PRECONDITION_FAILED")
         self.assertEqual(self.verify(EDIT, "exit 3", promise=told)["verdict"], ruv.VERDICT_RECOVERY_FAILED)
 
-    @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
+    @unittest.skipUnless(SEATBELT, "macOS sandbox-exec required")
     def test_check_stopped_by_the_sandbox_is_not_a_failed_undo(self) -> None:
         def promise(check: str) -> ruv.RestorationPromise:
             return ruv.RestorationPromise(external_side_effects=(), behavioral_check_cmd=("/bin/sh", "-c", check))
@@ -357,7 +357,7 @@ class TestDefaultSandbox(ThrowawayRepo):
         told = promise("test ! -e .git/mark || { echo sandbox >&2; exit 1; }")
         self.assertEqual(self.verify(EDIT, "echo hello > a.txt; touch .git/mark", os_sandbox="auto", promise=told)["verdict"], ruv.VERDICT_RECOVERY_FAILED)
 
-    @unittest.skipUnless(SEATBELT, "macOS Seatbelt only")
+    @unittest.skipUnless(SEATBELT, "macOS sandbox-exec required")
     def test_profile_denies_what_lies_outside_the_copy(self) -> None:
         victim = subprocess.Popen(["/bin/sleep", "120"])
         self.addCleanup(victim.wait)

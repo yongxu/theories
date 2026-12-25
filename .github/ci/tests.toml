@@ -124,7 +124,6 @@ files = [
   "wen/tests/test_use_review.mjs",
   "wen/tests/test_use_review_cli.mjs",
   "wen/tests/test_use_review_handoff.mjs",
-  "wen/tests/test_vote_replay.mjs",
   "wen/tests/test_word_actions.mjs",
   "wen/tests/test_word_basis.mjs",
   "wen/tests/test_word_classes.mjs",
@@ -169,7 +168,6 @@ files = [
   "wen/examples/induction/test_ticket_words.py",
   "wen/examples/induction/test_inspect_reuse.py",
   "wen/examples/induction/test_allocation_scope.py",
-  "wen/examples/induction/test_collision_boundary.py",
   "wen/examples/induction/test_learn.py",
 ]
 
@@ -282,6 +280,7 @@ files = [
   "wen/tests/test_letter_proof.mjs",
   "wen/tests/test_letter_script.mjs",
   "wen/tests/test_review_wenz.mjs",
+  "wen/tests/test_vote_replay.mjs",
   "wen/tests/test_word_wenz.mjs",
 ]
 
@@ -296,6 +295,7 @@ files = [
   "wen/examples/induction/test_native.py",
   "wen/examples/induction/test_handoff.py",
   "wen/examples/induction/test_collision.py",
+  "wen/examples/induction/test_collision_boundary.py",
   "wen/examples/induction/test_collision_native.py",
   "wen/examples/induction/test_opportunity.py",
   "wen/examples/induction/test_opportunity_native.py",
