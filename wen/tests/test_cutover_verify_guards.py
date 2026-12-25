@@ -443,6 +443,24 @@ class TestCutoverVerifyGuards(unittest.TestCase):
             self.assertEqual(res_dup["distinct_dao_theorems"], 58)
             self.assertTrue(any("distinct Dao theorems" in f for f in res_dup["failures"]))
 
+            # Duplicate bridge id and whitespace-only dao.name MUST also fail.
+            bridges_bad = [dict(b, dao=dict(b["dao"])) for b in bridges]
+            bridges_bad[0]["dao"]["name"] = "Dao.M0.thm0"
+            bridges_bad[1]["id"] = bridges_bad[0]["id"]
+            bridges_bad[2]["dao"]["name"] = "   "
+            lp.write_text(
+                json.dumps({
+                    "bridges": bridges_bad,
+                    "export": {"path": "wen/bridges/general/export/GeneralCorpus.lean", "sha256": exp_sha},
+                    "dao_sources_sha256": dao_map,
+                }),
+                encoding="utf-8",
+            )
+            res_malformed = CV.check_general_bridges_ledger(root)
+            self.assertFalse(res_malformed["ok"])
+            self.assertTrue(any("duplicate bridge id" in f for f in res_malformed["failures"]))
+            self.assertTrue(any("missing dao.name" in f for f in res_malformed["failures"]))
+
     def test_guard5_verified_verdict_wasm_non_silent_and_require_flag(self) -> None:
         # Static manifest check passes with explicit warning when binary is absent locally
         res_local = CV.check_verified_verdict_wasm(REPO_ROOT, require_built_wasm=False)

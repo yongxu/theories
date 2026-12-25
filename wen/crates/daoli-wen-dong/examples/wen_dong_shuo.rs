@@ -1603,9 +1603,9 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
 
     // Honest governance properties of the SAME brake system (NOT mutually exclusive options!):
     // - `限期刹可解` proves a timer-expiry resolution path exists from any safe state.
-    // - `正槛刹不可撤` proves positive quorum disables *vote-based* revocation (`众撤`)
-    //   while active (and an infinite `启刹` self-loop exists: possible ≠ inevitable);
-    //   it does NOT claim that `刹开态` (with remaining_ticks=1) cannot expire by timer.
+    // - `正槛刹不可撤` proves positive quorum disables *vote-based* revocation (`表决撤`)
+    //   while active (and an infinite `引刹` self-loop exists: possible ≠ inevitable);
+    //   it does NOT claim that `刹启态` (with remaining_ticks=1) cannot expire by timer.
     let compatible_props = jarr(&[
         jobj(&[
             ("law", jstr("限期刹可解|ca_sunset_brake_resolvable")),

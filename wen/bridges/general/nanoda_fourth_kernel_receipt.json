@@ -1,7 +1,7 @@
 {
   "schema": "nanoda-fourth-kernel-receipt/v1",
   "generated_at_utc": "2026-12-25T09:30:07Z",
-  "base_commit": "3c4a079692",
+  "base_commit": "9dbe140f12",
   "checker": "nanoda_bin",
   "checker_path": "~/.local/bin/nanoda_bin",
   "checker_version": "nanoda_bin 0.4.33",
@@ -99,5 +99,5 @@
     }
   ],
   "statement_fidelity_note": "nanoda_bin independently verifies proof-object type-checking soundness and strict zero-axiom closure (permitted_axioms=[], unpermitted_axiom_hard_error=true) over the lean4export v3.1.0 NDJSON declaration cones ONLY. It does NOT establish prose-to-statement fidelity, empirical validity, or cross-language AST equivalence (which are audited separately by check_xing_lean_rust_parity.py and statement review).",
-  "receipt_digest_sha256": "57bce78354edaf283037f6d16c0c2797c1ac1121f7a64bb1b1a1b76a729f68ff"
+  "receipt_digest_sha256": "d12f40ff280fc58ffc1cd693c2e2c7dfa0226a14e223e251b1fb87db3954d583"
 }

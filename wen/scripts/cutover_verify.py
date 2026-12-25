@@ -2615,6 +2615,7 @@ def check_general_bridges_ledger(root: Path) -> dict[str, Any]:
         failures.append(f"{export_rel} moved: its sha256 differs from {ledger_rel}")
 
     dao_map = dict(ledger.get("dao_sources_sha256") or {})
+    seen_ids: set[str] = set()
     bridge_sources: set[str] = set()
     gwen_sources: set[str] = set()
     dao_theorems: set[str] = set()
@@ -2622,7 +2623,16 @@ def check_general_bridges_ledger(root: Path) -> dict[str, Any]:
         if not isinstance(b, dict):
             failures.append(f"bridges[{idx}] is not an object")
             continue
-        bid = str(b.get("id") or f"bridges[{idx}]")
+        raw_id = b.get("id")
+        if isinstance(raw_id, str) and raw_id.strip():
+            bid = raw_id.strip()
+            if bid in seen_ids:
+                failures.append(f"{bid}: duplicate bridge id in {ledger_rel}")
+            else:
+                seen_ids.add(bid)
+        else:
+            bid = f"bridges[{idx}]"
+            failures.append(f"{bid}: missing or blank bridge id")
         src_rel = str(b.get("source") or "")
         if not src_rel or not (root / src_rel).is_file():
             failures.append(f"{bid}: bridge source {src_rel or '(none)'} is missing")
@@ -2636,8 +2646,8 @@ def check_general_bridges_ledger(root: Path) -> dict[str, Any]:
             gwen_sources.add(gwen_rel)
         d_info = b.get("dao") if isinstance(b.get("dao"), dict) else {}
         d_name = d_info.get("name")
-        if isinstance(d_name, str) and d_name:
-            dao_theorems.add(d_name)
+        if isinstance(d_name, str) and d_name.strip():
+            dao_theorems.add(d_name.strip())
         else:
             failures.append(f"{bid}: missing dao.name")
         d_file = d_info.get("file")
