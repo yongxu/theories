@@ -4,5 +4,13 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+[features]
+# `legacy-stack` keeps the Wen3/v1 modules and `daoli-kernel` dependency enabled by default for
+# compatibility callers (`daoli-smt`, `daoli-cgg`, `daoli-elab`, `daoli-stage0`, `daoli-core-wasm`).
+# Active Mirror Lock B (`daoli-seed`) opts out via `default-features = false` to depend only on
+# the `#![no_std]` zero-dep `json` / `rat` utilities without pulling in legacy `daoli-kernel`.
+default = ["legacy-stack"]
+legacy-stack = ["dep:daoli-kernel"]
+
 [dependencies]
-daoli-kernel = { path = "../daoli-kernel" }
+daoli-kernel = { path = "../daoli-kernel", optional = true }

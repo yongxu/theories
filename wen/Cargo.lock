@@ -102,7 +102,6 @@ name = "daoli-smt-wasm"
 version = "0.1.0"
 dependencies = [
  "daoli-core",
- "daoli-kernel",
  "daoli-smt",
 ]
 

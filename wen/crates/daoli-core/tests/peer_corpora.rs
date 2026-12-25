@@ -1,3 +1,4 @@
+#![cfg(feature = "legacy-stack")]
 //! Peers are opened read-only and are never compiled into production code.
 use std::{fs, path::PathBuf};
 use daoli_core::{
