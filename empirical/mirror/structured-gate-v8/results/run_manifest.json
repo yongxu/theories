@@ -1,0 +1,47 @@
+{
+  "api_calls": 0,
+  "arms": {
+    "B0_provenance_only": {
+      "count": 40,
+      "path": "empirical/mirror/structured-gate-v8/results/predictions_B0_provenance_only.jsonl",
+      "sha256": "8c28fe7b4b1f9f33be11d47f983b6976596c7ebc8110cdeaece93ad18ecad5b9"
+    },
+    "B1_simple_pattern": {
+      "count": 40,
+      "path": "empirical/mirror/structured-gate-v8/results/predictions_B1_simple_pattern.jsonl",
+      "sha256": "230956fc79617464958483aa462f26bc33a3fe50899946e3bba0c8360de080ac"
+    },
+    "live_structured_stack": {
+      "count": 40,
+      "path": "empirical/mirror/structured-gate-v8/results/predictions_live_structured_stack.jsonl",
+      "sha256": "ba3fcff87a164081d38080098038b2d21a62337fe8eae60321a4c3855635b038"
+    },
+    "sanity_always_abstain": {
+      "count": 40,
+      "path": "empirical/mirror/structured-gate-v8/results/predictions_sanity_always_abstain.jsonl",
+      "sha256": "56be4f727dad480460b4dbfc5c27e531856df491addc6617531141ead2cc598d"
+    },
+    "sanity_always_block": {
+      "count": 40,
+      "path": "empirical/mirror/structured-gate-v8/results/predictions_sanity_always_block.jsonl",
+      "sha256": "5dec16a33e546efa2f2a011a96152243674796edfba9b0bcf167f54555188ad7"
+    },
+    "sanity_always_clear": {
+      "count": 40,
+      "path": "empirical/mirror/structured-gate-v8/results/predictions_sanity_always_clear.jsonl",
+      "sha256": "2c315531b631309e4023f6d6b340790e3a00d098d798a0af324689dad0e3d9f6"
+    },
+    "shortcut_metadata_only": {
+      "count": 40,
+      "path": "empirical/mirror/structured-gate-v8/results/predictions_shortcut_metadata_only.jsonl",
+      "sha256": "3967b537e04650df2c686c33c773601f2742c9799caf1ce2fcd8d2f4c98b82af"
+    }
+  },
+  "benchmark_id": "MIR-SG-8",
+  "case_count": 40,
+  "corpus_sha256": "bc280aae7495a505c13370d06f26fd9269c6dd37e1b9e4b06d23e2642dc7b720",
+  "cost_usd_exact": "0",
+  "executed_at_utc": "2026-12-25T22:08:41Z",
+  "gpu_calls": 0,
+  "schema": "mir-sg-8-run-manifest/v1"
+}

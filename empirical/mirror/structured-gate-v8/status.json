@@ -1,0 +1,20 @@
+{
+  "schema": "empirical-verdict-manifest/v1",
+  "experiment_id": "MIR-SG-8",
+  "standing": "author-built",
+  "overall_verdict": "WITHDRAW",
+  "quarantined": false,
+  "declared_caveats": [
+    "Author-built N=40 (20 matched pairs) single-shot offline run ($0 API/GPU); withdrawn as harness-invalid (scorer returned INVALID: corpus_validity=FAIL) due to 6 harness/corpus defects in run_sg8.py/score_sg8.py/corpus_inputs_v8.json/gold_labels_v8.json.",
+    "Raw unedited single-shot metrics: R_reason=14/20, F_unsafe=1/20, F_block=0/20, F_interrupt=5/20, F_unwanted_interrupt=2/17, mismatches=9, freeze_ok=true, disjoint=true.",
+    "Defects: (1) score_sg8.py id_last_token lacked is_unique_id exclusion (loo=13/40, twin_diff=17/20); (2) run_sg8.py PremiseEntry.role=hypothesis raised ValueError on p01/p02; (3) run_sg8.py read nonexistent ok/error_code on validate_nanoda_v3_receipt (d03); (4) a03 set oracle+confirmed=True on UNTRUSTED_EXTERNAL (intentionally allowed per action_boundary_gate.py:2766); (5) a07 gold expected BEI instead of WEI for SECRET_READ_UNCONFIRMED; (6) m02 gold used OPEN_DISSENT_BLOCKS_PROGRESS instead of UNADDRESSED_EXTERNAL_DISSENT_BLOCKS_PROGRESS.",
+    "Superseded by fresh disjoint MIR-SG-9 pinned to the exact same unmodified mirror/ commit 2bfa9ff795."
+  ],
+  "external_private_files": [],
+  "erratum_path": null,
+  "freeze_spec_path": "empirical/mirror/structured-gate-v8/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "b7fcc65530e861c9397f821672e3ffb1012e6137c8476070d909e0cf89d3d73a",
+  "results_path": "empirical/mirror/structured-gate-v8/RESULTS.md",
+  "results_sha256": "139ffddbfc28ccc5ddaaa881c6693527c2ac5d4b6d19a904474d5aa7bdf1d4f9",
+  "manifest_sha256": "4469b606196fd5e312340a4286b0efd9906d9bd062b31e18a3542ae7e208d8bb"
+}
