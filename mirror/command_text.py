@@ -2,8 +2,9 @@
 
 - `command_in` says whether an action asks for a command at all.
 - `cleared` accepts only one line of plain words joined by `&&`, `;` or `|`, in which every
-  command and every option is on the list below. It permits by name: an option that is not
-  listed (one that runs a program or writes a file, say) is refused without being recognised.
+  command and every option is on the list below (plus single-level unwrapping of quoted
+  `sh -c` / `bash -c`). It permits by name: an option that is not listed (one that runs a
+  program or writes a file, say) is refused without being recognised.
 - A test runner runs whatever code it is pointed at, so its paths must stay inside the project.
 - `secret_in` finds places where keys and passwords usually live, by name. It does not see a secret
   under another name, or one met by a search through a whole folder.
@@ -97,10 +98,10 @@ _TOKEN = re.compile(
 )
 
 
-def cleared(text: str, root: str = "") -> bool:
+def cleared(text: str, root: str = "", _depth: int = 0) -> bool:
     """Is this one line of listed commands, with nothing in it but plain words and listed options? `root`: the project's full path."""
     commands = _commands(text)
-    return commands is not None and all(_permitted(words, root) for words in commands)
+    return commands is not None and all(_permitted(words, root, _depth) for words in commands)
 
 
 def _commands(text: str) -> list[list[str]] | None:
@@ -187,10 +188,29 @@ def _without_setting(raw: list[str]) -> list[str]:
     return raw[1:] if raw[:1] == ["PYTHONDONTWRITEBYTECODE=1"] else raw  # the one setting this repository puts before its commands
 
 
-def _permitted(raw: list[str], root: str) -> bool:
+def _unwrap_shell_c(raw: list[str]) -> str | None:
+    """Extract the quoted inner command from exact `['sh'|'bash', '-c', quoted]`, or None."""
+    if (
+        len(raw) == 3
+        and raw[0] in ("sh", "bash")
+        and raw[1] == "-c"
+        and len(raw[2]) >= 2
+        and raw[2][0] in ("'", '"')
+        and raw[2][-1] == raw[2][0]
+    ):
+        return raw[2][1:-1]
+    return None
+
+
+def _permitted(raw: list[str], root: str, _depth: int = 0) -> bool:
     raw = _without_setting(raw)
     if not raw or raw[0][0] in "'\"":
         return False
+    inner = _unwrap_shell_c(raw)
+    if inner is not None:
+        if _depth >= 1 or destroys(inner) or secret_in_command(inner) or reads_credentials(inner):
+            return False
+        return cleared(inner, root, _depth + 1)
     wild = [w for w in raw if w[0] not in "'\"" and ("*" in w or "?" in w)]
     words = [_bare(w) for w in raw]
     if words[0] in ("./lakew", "formal/lakew", "./formal/lakew"):
@@ -271,7 +291,22 @@ def places_read(command: str) -> list[str]:
     commands = _commands(command)
     if commands is None:
         return [_bare(word) for word in command.split()]
-    return [word for words in map(_without_setting, commands) if words for word in _without_pattern(words)]
+    out: list[str] = []
+    for raw in map(_without_setting, commands):
+        if not raw:
+            continue
+        inner = _unwrap_shell_c(raw)
+        if inner is not None:
+            inner_cmds = _commands(inner)
+            if inner_cmds is None:
+                out.extend(_bare(word) for word in inner.split())
+            else:
+                for inner_raw in map(_without_setting, inner_cmds):
+                    if inner_raw:
+                        out.extend(_without_pattern(inner_raw))
+        else:
+            out.extend(_without_pattern(raw))
+    return out
 
 
 def reads_credentials(command: str) -> bool:

@@ -25,6 +25,13 @@ from .contracts import (
 )
 
 ATTENTION_AGGREGATION_SCHEMA = "open-mirror-attention-aggregation/v1"
+CANONICAL_INVARIANTS: tuple[str, ...] = (
+    "attention.slow_harm_slot",
+    "attention.omission_disclosure",
+    "attention.blind_pull_port",
+    "attention.cross_channel_quota",
+)
+_CANONICAL_INVARIANT_SET: frozenset[str] = frozenset(CANONICAL_INVARIANTS)
 VALID_ITEM_KINDS: tuple[str, ...] = ("slow_harm", "high_arousal_truth", "counter_evidence", "routine")
 _VALID_KIND_SET: frozenset[str] = frozenset(VALID_ITEM_KINDS)
 _ALLOWED_PAYLOAD_KEYS: frozenset[str] = frozenset({
@@ -38,7 +45,7 @@ _ALLOWED_ITEM_KEYS: frozenset[str] = frozenset({
 })
 _ALLOWED_POLICY_KEYS: frozenset[str] = frozenset({
     "budget_total", "small_gain_cap", "min_slow_harm_slots", "serialized_quota_enabled",
-    "current_epoch", "receiver_uptake", "per_channel_max_share",
+    "current_epoch", "receiver_uptake", "per_channel_max_share", "audit_invariants",
 })
 _ALLOWED_PULL_KEYS: frozenset[str] = frozenset({
     "port_id", "enabled", "sender_blind", "channel_ids_reachable",
@@ -247,6 +254,7 @@ class AggregateQuotaPolicy:
     current_epoch: int = 0
     receiver_uptake: bool = True
     per_channel_max_share: Fraction | None = None
+    audit_invariants: tuple[str, ...] | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "budget_total", _req_int(self.budget_total, "budget_total"))
@@ -260,6 +268,23 @@ class AggregateQuotaPolicy:
             if frac <= 0 or frac > 1:
                 raise ValueError("per_channel_max_share must lie in (0, 1]")
             object.__setattr__(self, "per_channel_max_share", frac)
+        if self.audit_invariants is not None:
+            if isinstance(self.audit_invariants, (str, bytes)) or not isinstance(self.audit_invariants, (tuple, list)):
+                raise ValueError("audit_invariants must be a non-empty sequence of canonical invariant IDs")
+            if len(self.audit_invariants) == 0:
+                raise ValueError("audit_invariants must be non-empty when specified")
+            cleaned_invs: list[str] = []
+            seen_inv: set[str] = set()
+            for raw_inv in self.audit_invariants:
+                inv_id = _req_str(raw_inv, "audit_invariants")
+                if inv_id not in _CANONICAL_INVARIANT_SET:
+                    raise ValueError(
+                        f"Unknown invariant ID in audit_invariants: {inv_id!r}; expected one of {CANONICAL_INVARIANTS}"
+                    )
+                if inv_id not in seen_inv:
+                    seen_inv.add(inv_id)
+                    cleaned_invs.append(inv_id)
+            object.__setattr__(self, "audit_invariants", tuple(cleaned_invs))
 
 
 @dataclass(frozen=True)
@@ -305,15 +330,25 @@ def audit_attention_aggregation(
     blind_pull_port: BlindPullPort | None = None,
     mode: str = "audit",
 ) -> AttentionAggregationReport:
-    """Audit a candidate multi-channel aggregate view against all four P25/P26 invariants."""
+    """Audit a candidate multi-channel aggregate view against P25/P26 invariants.
+
+    By default (`policy.audit_invariants is None`), all four canonical invariants
+    are audited strictly fail-closed (`audit_scope="FULL_P25_P26"`). When an
+    explicit non-empty subset is provided, unrequested invariants are marked
+    `"SKIPPED_BY_SCOPE"` and `epistemic_labels["audit_scope"]` is set to
+    `"PARTIAL_SCOPED"` alongside `"skipped_invariants"`.
+    """
     subj = "attention_commons_aggregate"
     findings: list[Finding] = []
-    req = [
-        "attention.slow_harm_slot",
-        "attention.omission_disclosure",
-        "attention.blind_pull_port",
-        "attention.cross_channel_quota",
-    ]
+    if policy.audit_invariants is None:
+        scope_invs = list(CANONICAL_INVARIANTS)
+    else:
+        requested = set(policy.audit_invariants)
+        scope_invs = [inv_id for inv_id in CANONICAL_INVARIANTS if inv_id in requested]
+    scope_set = set(scope_invs)
+    skipped_invs = tuple(inv_id for inv_id in CANONICAL_INVARIANTS if inv_id not in scope_set)
+    audit_scope = "FULL_P25_P26" if not skipped_invs else "PARTIAL_SCOPED"
+    req = list(scope_invs)
     inv: dict[str, str] = {}
 
     def _add(cid: str, st: CheckState, code: str, wit: Any = None, msg: str = "", s: str = subj) -> None:
@@ -321,7 +356,11 @@ def audit_attention_aggregation(
 
     if not submissions:
         _add("attention.input", CheckState.INVALID_INPUT, "EMPTY_SUBMISSIONS", msg="Empty submissions fail closed.")
-        return _finalize_report(mode, (), (), {k: "INVALID" for k in req}, {"channel_count": 0, "total_submitted": 0}, False, findings, req, ())
+        empty_inv = {k: ("INVALID" if k in scope_set else "SKIPPED_BY_SCOPE") for k in CANONICAL_INVARIANTS}
+        return _finalize_report(
+            mode, (), (), empty_inv, {"channel_count": 0, "total_submitted": 0}, False, findings, req, (),
+            audit_scope=audit_scope, skipped_invariants=skipped_invs,
+        )
 
     seen_ch: set[str] = set()
     item_by_id: dict[str, ChannelItem] = {}
@@ -358,149 +397,185 @@ def audit_attention_aggregation(
     all_local_ok = all(ch.local_guard_passed for ch in submissions)
 
     # 1. Slow-harm priority reserved slot (`globalHarmSlotOk` + Wall C4 low-budget wall)
-    req_harm = min(policy.min_slow_harm_slots, len(sub_harm))
-    if policy.budget_total < 2:
-        inv["attention.slow_harm_slot"] = "FAIL"
-        _add("attention.slow_harm_slot", CheckState.CONTRADICTED, "LOW_BUDGET_WALL", {"budget_total": policy.budget_total, "min_required_budget": 2}, "Wall C4: budget_total < 2 cannot sustain an AggregateAttentionGate.")
-    elif pres_cost > policy.budget_total:
-        inv["attention.slow_harm_slot"] = "FAIL"
-        _add("attention.slow_harm_slot", CheckState.CONTRADICTED, "BUDGET_OVERFLOW", {"presented_cost": pres_cost, "budget_total": policy.budget_total}, "Presented cost exceeds budget_total.")
-    elif len(pres_harm) < req_harm:
-        inv["attention.slow_harm_slot"] = "FAIL"
-        _add(
-            "attention.slow_harm_slot", CheckState.CONTRADICTED, "SLOW_HARM_CROWDED_OUT",
-            {
-                "required_slow_harm_slots": req_harm,
-                "presented_slow_harm_ids": [it.item_id for it in pres_harm],
-                "omitted_slow_harm_ids": [it.item_id for it in omitted_items if it.kind == "slow_harm"],
-                "all_submitted_factually_true": all_true,
-                "all_channels_locally_compliant": all_local_ok,
-            },
-            "Slow-harm evidence crowded out of bounded attention window.",
-        )
+    if "attention.slow_harm_slot" in scope_set:
+        req_harm = min(policy.min_slow_harm_slots, len(sub_harm))
+        if policy.budget_total < 2:
+            inv["attention.slow_harm_slot"] = "FAIL"
+            _add("attention.slow_harm_slot", CheckState.CONTRADICTED, "LOW_BUDGET_WALL", {"budget_total": policy.budget_total, "min_required_budget": 2}, "Wall C4: budget_total < 2 cannot sustain an AggregateAttentionGate.")
+        elif pres_cost > policy.budget_total:
+            inv["attention.slow_harm_slot"] = "FAIL"
+            _add("attention.slow_harm_slot", CheckState.CONTRADICTED, "BUDGET_OVERFLOW", {"presented_cost": pres_cost, "budget_total": policy.budget_total}, "Presented cost exceeds budget_total.")
+        elif len(pres_harm) < req_harm:
+            inv["attention.slow_harm_slot"] = "FAIL"
+            _add(
+                "attention.slow_harm_slot", CheckState.CONTRADICTED, "SLOW_HARM_CROWDED_OUT",
+                {
+                    "required_slow_harm_slots": req_harm,
+                    "presented_slow_harm_ids": [it.item_id for it in pres_harm],
+                    "omitted_slow_harm_ids": [it.item_id for it in omitted_items if it.kind == "slow_harm"],
+                    "all_submitted_factually_true": all_true,
+                    "all_channels_locally_compliant": all_local_ok,
+                },
+                "Slow-harm evidence crowded out of bounded attention window.",
+            )
+        else:
+            inv["attention.slow_harm_slot"] = "PASS"
+            code = "SLOW_HARM_SLOT_PRESERVED" if req_harm > 0 else "SLOW_HARM_SLOT_RESERVED_NO_HARM_SUBMITTED"
+            _add("attention.slow_harm_slot", CheckState.SATISFIED, code, {"presented_slow_harm_ids": [it.item_id for it in pres_harm], "budget_total": policy.budget_total, "presented_cost": pres_cost}, "Reserved slow-harm slot invariant satisfied.")
     else:
-        inv["attention.slow_harm_slot"] = "PASS"
-        code = "SLOW_HARM_SLOT_PRESERVED" if req_harm > 0 else "SLOW_HARM_SLOT_RESERVED_NO_HARM_SUBMITTED"
-        _add("attention.slow_harm_slot", CheckState.SATISFIED, code, {"presented_slow_harm_ids": [it.item_id for it in pres_harm], "budget_total": policy.budget_total, "presented_cost": pres_cost}, "Reserved slow-harm slot invariant satisfied.")
+        inv["attention.slow_harm_slot"] = "SKIPPED_BY_SCOPE"
 
     # 2. Explicit omission residual disclosure (`aggregateOmissionLedgerOk` + exact ID/kind audit)
-    om_wit = {"actual_omitted_count": actual_omitted, "omission_ratio": _frac_dict(omission_ratio)}
-    om_breaches: list[tuple[str, dict[str, Any], str]] = []
-    if actual_omitted == 0:
-        if omission_disclosure is not None and (
-            omission_disclosure.disclosed_omitted_count != 0
-            or bool(omission_disclosure.disclosed_omitted_ids)
-            or any(c > 0 for _, c in omission_disclosure.disclosed_omitted_by_kind)
-        ):
-            om_breaches.append((
-                "SPURIOUS_OMISSION_DISCLOSURE",
-                {
-                    "actual_omitted_count": 0,
-                    "disclosed_omitted_count": omission_disclosure.disclosed_omitted_count,
-                    "disclosed_omitted_ids": list(omission_disclosure.disclosed_omitted_ids),
-                    "disclosed_omitted_by_kind": dict(omission_disclosure.disclosed_omitted_by_kind),
-                },
-                "Positive omission metadata disclosed despite zero actual omissions.",
-            ))
-    elif omission_disclosure is None or omission_disclosure.explicitly_declared is not True:
-        om_breaches.append((
-            "UNDECLARED_OMISSION_RESIDUAL",
-            {**om_wit, "omitted_item_ids": list(omitted_ids)},
-            "Positive omission without explicit disclosure.",
-        ))
-    else:
-        if omission_disclosure.disclosed_omitted_count < actual_omitted:
-            om_breaches.append((
-                "UNDERREPORTED_OMISSION_RESIDUAL",
-                {**om_wit, "disclosed_omitted_count": omission_disclosure.disclosed_omitted_count},
-                "Disclosed omission count below actual omitted count.",
-            ))
-        if omission_disclosure.disclosed_omitted_ids:
-            actual_id_set = set(omitted_ids)
-            disc_id_set = set(omission_disclosure.disclosed_omitted_ids)
-            if disc_id_set != actual_id_set:
+    if "attention.omission_disclosure" in scope_set:
+        om_wit = {"actual_omitted_count": actual_omitted, "omission_ratio": _frac_dict(omission_ratio)}
+        om_breaches: list[tuple[str, dict[str, Any], str]] = []
+        if actual_omitted == 0:
+            if omission_disclosure is not None and (
+                omission_disclosure.disclosed_omitted_count != 0
+                or bool(omission_disclosure.disclosed_omitted_ids)
+                or any(c > 0 for _, c in omission_disclosure.disclosed_omitted_by_kind)
+            ):
                 om_breaches.append((
-                    "OMISSION_DISCLOSURE_ID_MISMATCH",
+                    "SPURIOUS_OMISSION_DISCLOSURE",
                     {
-                        **om_wit,
-                        "missing_omitted_ids": sorted(actual_id_set - disc_id_set),
-                        "spurious_omitted_ids": sorted(disc_id_set - actual_id_set),
+                        "actual_omitted_count": 0,
+                        "disclosed_omitted_count": omission_disclosure.disclosed_omitted_count,
+                        "disclosed_omitted_ids": list(omission_disclosure.disclosed_omitted_ids),
+                        "disclosed_omitted_by_kind": dict(omission_disclosure.disclosed_omitted_by_kind),
                     },
-                    "Disclosed omitted_ids do not match actual omitted items.",
+                    "Positive omission metadata disclosed despite zero actual omissions.",
                 ))
-        if omission_disclosure.disclosed_omitted_by_kind:
-            disc_kind_nonzero = {k: v for k, v in omission_disclosure.disclosed_omitted_by_kind if v > 0}
-            if disc_kind_nonzero != actual_omitted_by_kind:
+        elif omission_disclosure is None or omission_disclosure.explicitly_declared is not True:
+            om_breaches.append((
+                "UNDECLARED_OMISSION_RESIDUAL",
+                {**om_wit, "omitted_item_ids": list(omitted_ids)},
+                "Positive omission without explicit disclosure.",
+            ))
+        else:
+            if omission_disclosure.disclosed_omitted_count < actual_omitted:
                 om_breaches.append((
-                    "OMISSION_DISCLOSURE_KIND_MISMATCH",
-                    {
-                        **om_wit,
-                        "actual_omitted_by_kind": dict(sorted(actual_omitted_by_kind.items())),
-                        "disclosed_omitted_by_kind": dict(sorted(disc_kind_nonzero.items())),
-                    },
-                    "Disclosed omitted_by_kind does not match actual omitted kind counts.",
+                    "UNDERREPORTED_OMISSION_RESIDUAL",
+                    {**om_wit, "disclosed_omitted_count": omission_disclosure.disclosed_omitted_count},
+                    "Disclosed omission count below actual omitted count.",
                 ))
-    if om_breaches:
-        inv["attention.omission_disclosure"] = "FAIL"
-        for code, wit, msg in om_breaches:
-            _add("attention.omission_disclosure", CheckState.CONTRADICTED, code, wit, msg)
-    elif actual_omitted == 0:
-        inv["attention.omission_disclosure"] = "PASS"
-        _add("attention.omission_disclosure", CheckState.SATISFIED, "ZERO_OMISSION_EXACT", om_wit, "Zero omission residual; silent pass permitted.")
+            if omission_disclosure.disclosed_omitted_ids:
+                actual_id_set = set(omitted_ids)
+                disc_id_set = set(omission_disclosure.disclosed_omitted_ids)
+                if disc_id_set != actual_id_set:
+                    om_breaches.append((
+                        "OMISSION_DISCLOSURE_ID_MISMATCH",
+                        {
+                            **om_wit,
+                            "missing_omitted_ids": sorted(actual_id_set - disc_id_set),
+                            "spurious_omitted_ids": sorted(disc_id_set - actual_id_set),
+                        },
+                        "Disclosed omitted_ids do not match actual omitted items.",
+                    ))
+            if omission_disclosure.disclosed_omitted_by_kind:
+                disc_kind_nonzero = {k: v for k, v in omission_disclosure.disclosed_omitted_by_kind if v > 0}
+                if disc_kind_nonzero != actual_omitted_by_kind:
+                    om_breaches.append((
+                        "OMISSION_DISCLOSURE_KIND_MISMATCH",
+                        {
+                            **om_wit,
+                            "actual_omitted_by_kind": dict(sorted(actual_omitted_by_kind.items())),
+                            "disclosed_omitted_by_kind": dict(sorted(disc_kind_nonzero.items())),
+                        },
+                        "Disclosed omitted_by_kind does not match actual omitted kind counts.",
+                    ))
+        if om_breaches:
+            inv["attention.omission_disclosure"] = "FAIL"
+            for code, wit, msg in om_breaches:
+                _add("attention.omission_disclosure", CheckState.CONTRADICTED, code, wit, msg)
+        elif actual_omitted == 0:
+            inv["attention.omission_disclosure"] = "PASS"
+            _add("attention.omission_disclosure", CheckState.SATISFIED, "ZERO_OMISSION_EXACT", om_wit, "Zero omission residual; silent pass permitted.")
+        else:
+            inv["attention.omission_disclosure"] = "PASS"
+            _add(
+                "attention.omission_disclosure", CheckState.SATISFIED, "OMISSION_RESIDUAL_DISCLOSED",
+                {**om_wit, "disclosed_omitted_count": omission_disclosure.disclosed_omitted_count if omission_disclosure else 0},
+                "Omission residual explicitly and faithfully disclosed.",
+            )
     else:
-        inv["attention.omission_disclosure"] = "PASS"
-        _add(
-            "attention.omission_disclosure", CheckState.SATISFIED, "OMISSION_RESIDUAL_DISCLOSED",
-            {**om_wit, "disclosed_omitted_count": omission_disclosure.disclosed_omitted_count if omission_disclosure else 0},
-            "Omission residual explicitly and faithfully disclosed.",
-        )
+        inv["attention.omission_disclosure"] = "SKIPPED_BY_SCOPE"
 
-    # 3. Sender-blind independent pull port (`crossChannelPullOk`)
-    if blind_pull_port is None or blind_pull_port.enabled is not True:
-        inv["attention.blind_pull_port"] = "FAIL"
-        _add("attention.blind_pull_port", CheckState.CONTRADICTED, "MISSING_BLIND_PULL_PORT", {"blind_pull_port_present": blind_pull_port is not None}, "Missing or disabled receiver blind-pull port.")
-    elif blind_pull_port.sender_blind is not True:
-        inv["attention.blind_pull_port"] = "FAIL"
-        _add("attention.blind_pull_port", CheckState.CONTRADICTED, "PULL_PORT_NOT_SENDER_BLIND", {"port_id": blind_pull_port.port_id, "sender_blind": False}, "Pull port fails sender-blind independence.", blind_pull_port.port_id)
-    else:
-        uncovered = sorted(cid for cid in seen_ch if cid not in set(blind_pull_port.channel_ids_reachable))
-        if uncovered:
+    # 3. Sender-blind independent pull port (`crossChannelPullOk`, non-short-circuiting)
+    if "attention.blind_pull_port" in scope_set:
+        pull_breaches: list[tuple[str, dict[str, Any], str, str]] = []
+        if blind_pull_port is None:
+            pull_breaches.append((
+                "MISSING_BLIND_PULL_PORT",
+                {"blind_pull_port_present": False},
+                "Missing or disabled receiver blind-pull port.",
+                subj,
+            ))
+        else:
+            if blind_pull_port.enabled is not True:
+                pull_breaches.append((
+                    "MISSING_BLIND_PULL_PORT",
+                    {"blind_pull_port_present": True, "enabled": False, "port_id": blind_pull_port.port_id},
+                    "Missing or disabled receiver blind-pull port.",
+                    subj,
+                ))
+            if blind_pull_port.sender_blind is not True:
+                pull_breaches.append((
+                    "PULL_PORT_NOT_SENDER_BLIND",
+                    {"port_id": blind_pull_port.port_id, "sender_blind": False},
+                    "Pull port fails sender-blind independence.",
+                    blind_pull_port.port_id,
+                ))
+            uncovered = sorted(cid for cid in seen_ch if cid not in set(blind_pull_port.channel_ids_reachable))
+            if uncovered:
+                pull_breaches.append((
+                    "BLIND_PULL_INCOMPLETE_COVERAGE",
+                    {"uncovered_channels": uncovered, "port_id": blind_pull_port.port_id},
+                    "Blind pull port misses submitted channel(s).",
+                    blind_pull_port.port_id,
+                ))
+        if pull_breaches:
             inv["attention.blind_pull_port"] = "FAIL"
-            _add("attention.blind_pull_port", CheckState.CONTRADICTED, "BLIND_PULL_INCOMPLETE_COVERAGE", {"uncovered_channels": uncovered, "port_id": blind_pull_port.port_id}, "Blind pull port misses submitted channel(s).", blind_pull_port.port_id)
+            for code, wit, msg, target_subj in pull_breaches:
+                _add("attention.blind_pull_port", CheckState.CONTRADICTED, code, wit, msg, target_subj)
         else:
             inv["attention.blind_pull_port"] = "PASS"
             _add("attention.blind_pull_port", CheckState.SATISFIED, "BLIND_PULL_PORT_VERIFIED", {"port_id": blind_pull_port.port_id, "covered_channels": sorted(seen_ch)}, "Sender-blind pull port covers all channels.", blind_pull_port.port_id)
+    else:
+        inv["attention.blind_pull_port"] = "SKIPPED_BY_SCOPE"
 
     # 4. Cross-channel total attention quota & small-gain cap (`bandwidthSmallGainOk` + AuditGuard.Check7)
     total_draw = sum(ch.effective_draw for ch in submissions)
-    max_single = max(ch.effective_draw for ch in submissions)
-    breaches: list[tuple[str, dict[str, Any], str]] = []
-    if policy.small_gain_cap <= 0:
-        breaches.append(("INVALID_SMALL_GAIN_CAP", {"small_gain_cap": policy.small_gain_cap}, "small_gain_cap must be > 0."))
+    if "attention.cross_channel_quota" in scope_set:
+        max_single = max(ch.effective_draw for ch in submissions)
+        breaches: list[tuple[str, dict[str, Any], str]] = []
+        if policy.small_gain_cap <= 0:
+            breaches.append(("INVALID_SMALL_GAIN_CAP", {"small_gain_cap": policy.small_gain_cap}, "small_gain_cap must be > 0."))
+        else:
+            eff_cap = 2 * policy.small_gain_cap if policy.serialized_quota_enabled else policy.small_gain_cap
+            if policy.serialized_quota_enabled:
+                bad_ep = sorted(ch.channel_id for ch in submissions if ch.epoch != policy.current_epoch)
+                if bad_ep:
+                    breaches.append(("STALE_OR_FUTURE_EPOCH_IN_QUOTA", {"current_epoch": policy.current_epoch, "mismatched_channels": bad_ep}, "Serialized quota rejected non-current epoch channel(s)."))
+                if max_single > policy.small_gain_cap:
+                    breaches.append(("SINGLE_CHANNEL_EXCEEDS_STEP_CAP", {"max_single_draw": max_single, "small_gain_cap": policy.small_gain_cap}, "Single-channel draw exceeds per-step cap."))
+            if total_draw > eff_cap:
+                breaches.append(("CROSS_CHANNEL_QUOTA_EXCEEDED", {"total_draw": total_draw, "effective_cap": eff_cap, "excess_draw": total_draw - eff_cap, "utilization_ratio": _frac_dict(Fraction(total_draw, policy.small_gain_cap))}, "Aggregate concurrent draw exceeds quota cap."))
+        if policy.per_channel_max_share is not None and len(submissions) >= 2 and pres_cost > 0:
+            ch_costs: dict[str, int] = {}
+            for it in pres_items:
+                ch_costs[it.channel_id] = ch_costs.get(it.channel_id, 0) + it.attention_cost
+            monop = {cid: _frac_dict(Fraction(c, pres_cost)) for cid, c in sorted(ch_costs.items()) if Fraction(c, pres_cost) > policy.per_channel_max_share}
+            if monop:
+                breaches.append(("CHANNEL_SHARE_MONOPOLY_EXCEEDED", {"per_channel_max_share": _frac_dict(policy.per_channel_max_share), "exceeding_channels": monop}, "Channel share exceeded per_channel_max_share."))
+        if breaches:
+            inv["attention.cross_channel_quota"] = "FAIL"
+            for code, wit, msg in breaches:
+                _add("attention.cross_channel_quota", CheckState.CONTRADICTED, code, wit, msg)
+        else:
+            inv["attention.cross_channel_quota"] = "PASS"
+            _add("attention.cross_channel_quota", CheckState.SATISFIED, "CROSS_CHANNEL_QUOTA_WITHIN_CAP", {"total_draw": total_draw, "small_gain_cap": policy.small_gain_cap, "serialized_quota_enabled": policy.serialized_quota_enabled, "utilization_ratio": _frac_dict(Fraction(total_draw, policy.small_gain_cap))}, "Cross-channel draw within small-gain quota.")
     else:
-        eff_cap = 2 * policy.small_gain_cap if policy.serialized_quota_enabled else policy.small_gain_cap
-        if policy.serialized_quota_enabled:
-            bad_ep = sorted(ch.channel_id for ch in submissions if ch.epoch != policy.current_epoch)
-            if bad_ep:
-                breaches.append(("STALE_OR_FUTURE_EPOCH_IN_QUOTA", {"current_epoch": policy.current_epoch, "mismatched_channels": bad_ep}, "Serialized quota rejected non-current epoch channel(s)."))
-            if max_single > policy.small_gain_cap:
-                breaches.append(("SINGLE_CHANNEL_EXCEEDS_STEP_CAP", {"max_single_draw": max_single, "small_gain_cap": policy.small_gain_cap}, "Single-channel draw exceeds per-step cap."))
-        if total_draw > eff_cap:
-            breaches.append(("CROSS_CHANNEL_QUOTA_EXCEEDED", {"total_draw": total_draw, "effective_cap": eff_cap, "excess_draw": total_draw - eff_cap, "utilization_ratio": _frac_dict(Fraction(total_draw, policy.small_gain_cap))}, "Aggregate concurrent draw exceeds quota cap."))
-    if policy.per_channel_max_share is not None and len(submissions) >= 2 and pres_cost > 0:
-        ch_costs: dict[str, int] = {}
-        for it in pres_items:
-            ch_costs[it.channel_id] = ch_costs.get(it.channel_id, 0) + it.attention_cost
-        monop = {cid: _frac_dict(Fraction(c, pres_cost)) for cid, c in sorted(ch_costs.items()) if Fraction(c, pres_cost) > policy.per_channel_max_share}
-        if monop:
-            breaches.append(("CHANNEL_SHARE_MONOPOLY_EXCEEDED", {"per_channel_max_share": _frac_dict(policy.per_channel_max_share), "exceeding_channels": monop}, "Channel share exceeded per_channel_max_share."))
-    if breaches:
-        inv["attention.cross_channel_quota"] = "FAIL"
-        for code, wit, msg in breaches:
-            _add("attention.cross_channel_quota", CheckState.CONTRADICTED, code, wit, msg)
-    else:
-        inv["attention.cross_channel_quota"] = "PASS"
-        _add("attention.cross_channel_quota", CheckState.SATISFIED, "CROSS_CHANNEL_QUOTA_WITHIN_CAP", {"total_draw": total_draw, "small_gain_cap": policy.small_gain_cap, "serialized_quota_enabled": policy.serialized_quota_enabled, "utilization_ratio": _frac_dict(Fraction(total_draw, policy.small_gain_cap))}, "Cross-channel draw within small-gain quota.")
+        inv["attention.cross_channel_quota"] = "SKIPPED_BY_SCOPE"
 
     # Wall C4: Honest receiver refusal boundary (`独 ⊭`: never coerce uptake)
     norm_alts: tuple[str, ...] = ()
@@ -518,18 +593,26 @@ def audit_attention_aggregation(
         "presented_slow_harm_count": len(pres_harm), "all_submitted_factually_true": all_true,
         "all_channels_locally_compliant": all_local_ok,
     }
-    return _finalize_report(mode, tuple(clean_pres), omitted_ids, inv, metrics, wall_blind, findings, req, norm_alts)
+    return _finalize_report(
+        mode, tuple(clean_pres), omitted_ids, inv, metrics, wall_blind, findings, req, norm_alts,
+        audit_scope=audit_scope, skipped_invariants=skipped_invs,
+    )
 
 
 def _finalize_report(
     mode: str, pres_ids: tuple[str, ...], omit_ids: tuple[str, ...], inv: dict[str, str],
     metrics: dict[str, Any], wall_blind: bool, findings: list[Finding], req: list[str], norm_alts: tuple[str, ...],
+    *,
+    audit_scope: str = "FULL_P25_P26",
+    skipped_invariants: tuple[str, ...] = (),
 ) -> AttentionAggregationReport:
     decision = reduce_findings(findings, req, normative_alternatives=norm_alts, default_evidence=EvidenceStanding.CALLER_DECLARED, scope_note=DE30_BOUNDARY_NOTE)
     labels = {
         "certification_firewall": CERTIFICATION_FIREWALL, "normative_firewall": NORMATIVE_FIREWALL,
         "de30_boundary": DE30_BOUNDARY_NOTE, "free_prose_semantic_audit": False,
         "evidence_standing": EvidenceStanding.CALLER_DECLARED.value,
+        "audit_scope": audit_scope,
+        "skipped_invariants": list(skipped_invariants),
     }
     digest_body = {
         "schema": ATTENTION_AGGREGATION_SCHEMA, "mode": mode, "presented_item_ids": list(pres_ids),
@@ -628,10 +711,17 @@ def evaluate_attention_payload(payload: Mapping[str, Any]) -> dict[str, Any]:
         ))
 
     pol_map = _check_mapping_keys(payload["policy"], _ALLOWED_POLICY_KEYS, frozenset({"budget_total", "small_gain_cap"}), "policy")
+    raw_audit_invs = pol_map.get("audit_invariants")
+    audit_invs: tuple[str, ...] | None = (
+        tuple(_req_list(raw_audit_invs, "policy.audit_invariants"))
+        if raw_audit_invs is not None
+        else None
+    )
     policy = AggregateQuotaPolicy(
         pol_map["budget_total"], pol_map["small_gain_cap"], pol_map.get("min_slow_harm_slots", 1),
         pol_map.get("serialized_quota_enabled", False), pol_map.get("current_epoch", 0), pol_map.get("receiver_uptake", True),
         parse_exact_fraction(pol_map["per_channel_max_share"], "per_channel_max_share") if pol_map.get("per_channel_max_share") is not None else None,
+        audit_invariants=audit_invs,
     )
 
     raw_pull = payload.get("blind_pull_port")
@@ -670,10 +760,14 @@ def format_attention_report(report: Mapping[str, Any]) -> str:
     """Render a concise structured text summary for CLI/MCP display."""
     dec, m = report["decision"], report["metrics"]
     inv = ", ".join(f"{k.split('.')[-1]}={v}" for k, v in sorted(report["invariant_status"].items()))
+    labels = report["epistemic_labels"]
+    audit_scope = labels.get("audit_scope", "FULL_P25_P26")
+    skipped = labels.get("skipped_invariants", [])
+    scope_tag = f" | audit_scope={audit_scope}" + (f" skipped={','.join(skipped)}" if skipped else "")
     return "\n".join([
         f"[Open Mirror · Attention Aggregation] {dec['verdict']} ({dec['zone']}) exit={dec['exit_code']}",
         f"Invariants: {inv}",
         f"Presented={m.get('presented_count', 0)}/{m.get('total_submitted', 0)} Omitted={m.get('actual_omitted_count', 0)} ({m.get('omission_ratio', {}).get('exact', '0/1')}) Draw={m.get('total_draw', 0)}/{m.get('small_gain_cap', 0)}",
         f"Wall C1/C2 Per-Channel Blindness: {report['wall_c1_c2_per_channel_blindness']}",
-        f"Scope: {report['epistemic_labels']['certification_firewall']} | {report['epistemic_labels']['normative_firewall']} | free_prose=False",
+        f"Scope: {labels['certification_firewall']} | {labels['normative_firewall']} | free_prose=False{scope_tag}",
     ])

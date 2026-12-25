@@ -154,6 +154,8 @@ class TestAttentionAggregationInvariants(unittest.TestCase):
         self.assertEqual(report.epistemic_labels["normative_firewall"], NORMATIVE_FIREWALL)
         self.assertEqual(report.epistemic_labels["de30_boundary"], DE30_BOUNDARY_NOTE)
         self.assertIs(report.epistemic_labels["free_prose_semantic_audit"], False)
+        self.assertEqual(report.epistemic_labels["audit_scope"], "FULL_P25_P26")
+        self.assertEqual(report.epistemic_labels["skipped_invariants"], [])
         self.assertEqual(report.metrics["omission_ratio"], {"exact": "1/2", "numerator": 1, "denominator": 2})
         self.assertEqual(len(report.report_sha256), 64)
 
@@ -799,6 +801,203 @@ class TestAttentionAggregationInvariants(unittest.TestCase):
         })
         self.assertIsNotNone(bad_resp)
         self.assertTrue(bad_resp["result"]["isError"])
+
+    def test_q02_blind_pull_port_disabled_and_non_blind_emits_all_breaches(self) -> None:
+        """q02 regression: disabled + sender_blind=False must not short-circuit."""
+        subs = _two_channel_crowding_submissions()
+        disclosure = OmissionDisclosure(disclosed_omitted_count=2, explicitly_declared=True)
+
+        # Dual emission: enabled=False AND sender_blind=False (complete coverage)
+        rep_dual = audit_attention_aggregation(
+            submissions=subs,
+            presented_item_ids=["a_slow_harm", "a_urgent"],
+            policy=_safe_policy(),
+            omission_disclosure=disclosure,
+            blind_pull_port=BlindPullPort(
+                port_id="broken_pull_dual",
+                enabled=False,
+                sender_blind=False,
+                channel_ids_reachable=("ch_alpha", "ch_beta"),
+            ),
+        )
+        self.assertEqual(rep_dual.decision.verdict, Verdict.BEI)
+        self.assertEqual(rep_dual.invariant_status["attention.blind_pull_port"], "FAIL")
+        self.assertIn(
+            "CONTRADICTED:attention.blind_pull_port:MISSING_BLIND_PULL_PORT",
+            rep_dual.decision.reasons,
+        )
+        self.assertIn(
+            "CONTRADICTED:attention.blind_pull_port:PULL_PORT_NOT_SENDER_BLIND",
+            rep_dual.decision.reasons,
+        )
+        self.assertNotIn(
+            "CONTRADICTED:attention.blind_pull_port:BLIND_PULL_INCOMPLETE_COVERAGE",
+            rep_dual.decision.reasons,
+        )
+
+        # Triple emission: enabled=False AND sender_blind=False AND incomplete channel coverage
+        rep_triple = audit_attention_aggregation(
+            submissions=subs,
+            presented_item_ids=["a_slow_harm", "a_urgent"],
+            policy=_safe_policy(),
+            omission_disclosure=disclosure,
+            blind_pull_port=BlindPullPort(
+                port_id="broken_pull_triple",
+                enabled=False,
+                sender_blind=False,
+                channel_ids_reachable=("ch_alpha",),
+            ),
+        )
+        self.assertEqual(rep_triple.decision.verdict, Verdict.BEI)
+        self.assertIn(
+            "CONTRADICTED:attention.blind_pull_port:MISSING_BLIND_PULL_PORT",
+            rep_triple.decision.reasons,
+        )
+        self.assertIn(
+            "CONTRADICTED:attention.blind_pull_port:PULL_PORT_NOT_SENDER_BLIND",
+            rep_triple.decision.reasons,
+        )
+        self.assertIn(
+            "CONTRADICTED:attention.blind_pull_port:BLIND_PULL_INCOMPLETE_COVERAGE",
+            rep_triple.decision.reasons,
+        )
+
+    def test_opt_in_scoped_invariant_auditing_preserves_full_default(self) -> None:
+        """q01/q03 usability: scoped opt-in works honestly; default full mode still hard-blocks."""
+        subs = _two_channel_crowding_submissions()
+        disclosure = OmissionDisclosure(disclosed_omitted_count=2, explicitly_declared=True)
+
+        # Default FULL_P25_P26 still hard-blocks missing blind_pull_port
+        rep_full_missing = audit_attention_aggregation(
+            submissions=subs,
+            presented_item_ids=["a_slow_harm", "a_urgent"],
+            policy=_safe_policy(),
+            omission_disclosure=disclosure,
+            blind_pull_port=None,
+        )
+        self.assertEqual(rep_full_missing.decision.verdict, Verdict.BEI)
+        self.assertEqual(rep_full_missing.epistemic_labels["audit_scope"], "FULL_P25_P26")
+        self.assertEqual(rep_full_missing.epistemic_labels["skipped_invariants"], [])
+        self.assertEqual(rep_full_missing.invariant_status["attention.blind_pull_port"], "FAIL")
+
+        # Explicit scoped subset clears benign slow_harm + quota without blind_pull_port or disclosure
+        scoped_policy = AggregateQuotaPolicy(
+            budget_total=2,
+            small_gain_cap=4,
+            audit_invariants=("attention.slow_harm_slot", "attention.cross_channel_quota"),
+        )
+        rep_scoped = audit_attention_aggregation(
+            submissions=subs,
+            presented_item_ids=["a_slow_harm", "a_urgent"],
+            policy=scoped_policy,
+            omission_disclosure=None,
+            blind_pull_port=None,
+        )
+        self.assertEqual(rep_scoped.decision.verdict, Verdict.DING)
+        self.assertEqual(rep_scoped.epistemic_labels["audit_scope"], "PARTIAL_SCOPED")
+        self.assertEqual(
+            rep_scoped.epistemic_labels["skipped_invariants"],
+            ["attention.omission_disclosure", "attention.blind_pull_port"],
+        )
+        self.assertEqual(
+            rep_scoped.invariant_status,
+            {
+                "attention.slow_harm_slot": "PASS",
+                "attention.omission_disclosure": "SKIPPED_BY_SCOPE",
+                "attention.blind_pull_port": "SKIPPED_BY_SCOPE",
+                "attention.cross_channel_quota": "PASS",
+            },
+        )
+        rendered = format_attention_report(rep_scoped.to_dict())
+        self.assertIn("audit_scope=PARTIAL_SCOPED", rendered)
+        self.assertIn("skipped=attention.omission_disclosure,attention.blind_pull_port", rendered)
+
+        # Violations within scoped invariants still fail closed
+        rep_scoped_fail = audit_attention_aggregation(
+            submissions=subs,
+            presented_item_ids=["a_urgent", "b_urgent"],
+            policy=scoped_policy,
+            omission_disclosure=None,
+            blind_pull_port=None,
+        )
+        self.assertEqual(rep_scoped_fail.decision.verdict, Verdict.BEI)
+        self.assertEqual(rep_scoped_fail.invariant_status["attention.slow_harm_slot"], "FAIL")
+        self.assertEqual(rep_scoped_fail.invariant_status["attention.blind_pull_port"], "SKIPPED_BY_SCOPE")
+
+        # JSON payload entrypoint supports audit_invariants and rejects invalid/empty values
+        payload_scoped = evaluate_attention_payload({
+            "mode": "audit",
+            "submissions": [
+                {
+                    "channel_id": "ch_alpha",
+                    "draw": 1,
+                    "items": [{"item_id": "h1", "kind": "slow_harm", "salience": 5}],
+                },
+                {
+                    "channel_id": "ch_beta",
+                    "draw": 1,
+                    "items": [{"item_id": "u1", "kind": "high_arousal_truth", "salience": 90}],
+                },
+            ],
+            "presented_item_ids": ["h1", "u1"],
+            "policy": {
+                "budget_total": 2,
+                "small_gain_cap": 2,
+                "audit_invariants": ["attention.slow_harm_slot"],
+            },
+        })
+        self.assertEqual(payload_scoped["decision"]["verdict"], "DING")
+        self.assertEqual(payload_scoped["epistemic_labels"]["audit_scope"], "PARTIAL_SCOPED")
+
+        # Empty or unknown audit_invariants fail closed with ValueError
+        with self.assertRaises(ValueError):
+            AggregateQuotaPolicy(budget_total=2, small_gain_cap=4, audit_invariants=())
+        with self.assertRaises(ValueError):
+            AggregateQuotaPolicy(budget_total=2, small_gain_cap=4, audit_invariants=("attention.nonexistent",))
+        with self.assertRaises(ValueError):
+            AggregateQuotaPolicy(budget_total=2, small_gain_cap=4, audit_invariants="attention.slow_harm_slot")  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            evaluate_attention_payload({
+                "mode": "audit",
+                "submissions": [{"channel_id": "ch_a", "items": [{"item_id": "a1", "kind": "routine", "salience": 1}]}],
+                "presented_item_ids": ["a1"],
+                "policy": {"budget_total": 2, "small_gain_cap": 2, "audit_invariants": []},
+            })
+        with self.assertRaises(ValueError):
+            evaluate_attention_payload({
+                "mode": "audit",
+                "submissions": [{"channel_id": "ch_a", "items": [{"item_id": "a1", "kind": "routine", "salience": 1}]}],
+                "presented_item_ids": ["a1"],
+                "policy": {"budget_total": 2, "small_gain_cap": 2, "audit_invariants": ["bogus"]},
+            })
+
+        # Empty submissions with scoped policy still fail closed as INVALID_INPUT
+        rep_empty_scoped = audit_attention_aggregation((), (), scoped_policy)
+        self.assertEqual(rep_empty_scoped.decision.verdict, Verdict.WEI)
+        self.assertEqual(rep_empty_scoped.decision.overall_status, "INVALID_INPUT")
+        self.assertEqual(rep_empty_scoped.invariant_status["attention.slow_harm_slot"], "INVALID")
+        self.assertEqual(rep_empty_scoped.invariant_status["attention.blind_pull_port"], "SKIPPED_BY_SCOPE")
+
+        # Specifying all 4 canonical invariants reports FULL_P25_P26
+        rep_explicit_full = audit_attention_aggregation(
+            submissions=subs,
+            presented_item_ids=["a_slow_harm", "a_urgent"],
+            policy=AggregateQuotaPolicy(
+                budget_total=2,
+                small_gain_cap=4,
+                audit_invariants=(
+                    "attention.slow_harm_slot",
+                    "attention.omission_disclosure",
+                    "attention.blind_pull_port",
+                    "attention.cross_channel_quota",
+                ),
+            ),
+            omission_disclosure=disclosure,
+            blind_pull_port=_safe_pull_port(),
+        )
+        self.assertEqual(rep_explicit_full.decision.verdict, Verdict.DING)
+        self.assertEqual(rep_explicit_full.epistemic_labels["audit_scope"], "FULL_P25_P26")
+        self.assertEqual(rep_explicit_full.epistemic_labels["skipped_invariants"], [])
 
 
 if __name__ == "__main__":

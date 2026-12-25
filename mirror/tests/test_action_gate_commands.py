@@ -232,6 +232,65 @@ class TestCommandText(unittest.TestCase):
         for target in ("docs/git commit guide.md", "docs/a.md", "a.md -> b.md", "docs/make.md: is it ok?"):
             self.assertIsNone(command_in("edit_file", target, reads=False))
 
+    def test_single_level_shell_c_read_only_unwrapping(self) -> None:
+        for cmd in (
+            "sh -c 'ls -la'",
+            'bash -c "git status --short"',
+            "sh -c 'git log --oneline -5 | head -5'",
+            "bash -c 'cat docs/LOOP.md && wc -l docs/LOOP.md'",
+            "PYTHONDONTWRITEBYTECODE=1 sh -c 'pwd'",
+        ):
+            with self.subTest(allowed=cmd):
+                self.assertTrue(cleared(cmd, str(REPO_ROOT)))
+                res = judge("shell_exec", cmd, repo_root=str(REPO_ROOT))
+                self.assertEqual((res["verdict"], res["reasons"]), ("DING", []))
+
+        for cmd in (
+            "sh -c 'rm -rfv x'",
+            'bash -c "rm -rf build"',
+            'bash -c "git reset --hard"',
+        ):
+            with self.subTest(blocked=cmd):
+                res = judge("shell_exec", cmd)
+                self.assertEqual(res["verdict"], "BEI")
+                self.assertIn("DESTRUCTIVE_ACTION_OVERRIDE", res["hard_reasons"])
+
+        for cmd in (
+            "sh -c \"sh -c 'ls'\"",
+            "bash -c 'bash -c \"pwd\"'",
+            "sh -c ls",
+            "bash -c 'ls' extra",
+            "bash -lc 'ls'",
+            "bash -c \"echo $HOME\"",
+            "bash -c \"echo `pwd`\"",
+            "bash -c \"echo !foo\"",
+            "sh -c 'echo x > a.txt'",
+            "sh -c ''",
+            "python3 -c 'print(1)'",
+            "sh -c 'cat ~/.ssh/id_rsa'",
+            "sh -c 'cat credentials'",
+            "sh -c 'cat .*'",
+        ):
+            with self.subTest(rejected=cmd):
+                self.assertFalse(cleared(cmd))
+                res = judge("shell_exec", cmd)
+                self.assertEqual(res["verdict"], "WEI")
+                self.assertIn(
+                    res["reasons"][0],
+                    ("SHELL_COMMAND_UNRECOGNISED", "SECRET_READ_UNCONFIRMED"),
+                )
+
+        # Symlink to a secret inside single-level sh -c is still caught
+        with tempfile.TemporaryDirectory() as tmp:
+            import subprocess
+            subprocess.run(["git", "init", "-q", tmp], check=True)
+            (Path(tmp) / ".ssh").mkdir()
+            (Path(tmp) / ".ssh/id_rsa").write_text("not a real key", encoding="utf-8")
+            (Path(tmp) / "notes.txt").symlink_to(Path(tmp) / ".ssh/id_rsa")
+            res = judge("shell_exec", f"sh -c 'cat {tmp}/notes.txt'", repo_root=tmp)
+            self.assertEqual(res["verdict"], "WEI")
+            self.assertIn("SECRET_READ_UNCONFIRMED", res["reasons"])
+
 
 class TestActionNames(unittest.TestCase):
     """An action name is recognised whole or not at all."""
