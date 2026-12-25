@@ -56,9 +56,12 @@ pub use reality::{
 };
 pub use receipt_io::{
     hex32_lower, parse_alt_entries, parse_cover_check_json, parse_domain_bundle_json,
-    parse_evolution_proposal_json, parse_exact_rational, parse_genesis_env_json, parse_hex_32,
-    parse_quad_draft_json, parse_receipt_json, prior_hash_from_label, push_json_escaped,
-    CoverChartOp, CoverCheckPatchSpec, CoverCheckSpec, DomainBundle, DraftIntakeError,
+    parse_dong_audit_request_json, parse_evolution_proposal_json, parse_exact_rational,
+    parse_genesis_env_json, parse_hex_32, parse_quad_draft_json, parse_receipt_json,
+    prior_hash_from_label, push_json_escaped, CoverChartOp, CoverCheckPatchSpec, CoverCheckSpec,
+    DomainBundle, DongAuditDeadlineSpec, DongAuditFiberSplitSpec, DongAuditFrontierCandidate,
+    DongAuditKernelSplitSpec, DongAuditLawSpec, DongAuditRequest, DongAuditStancePreference,
+    DongAuditWorldTrace, DongAuditYuanFrontierSpec, DongAuditYuanStance, DraftIntakeError,
     GenesisEnvSpec, ParsedEvolutionProposal, ParsedReceipt, QuadDraft, ReceiptParseError,
 };
 pub use stream::{

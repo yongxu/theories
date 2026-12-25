@@ -1646,3 +1646,485 @@ pub fn parse_genesis_env_json(raw: &str) -> Result<GenesisEnvSpec, ReceiptParseE
         k_reuse,
     })
 }
+
+// ---------------------------------------------------------------------------
+// `"wen-dong-audit-request/v1"` strict zero-float request parser
+// ---------------------------------------------------------------------------
+
+/// Law inspection and optional premise-ablation refutation (`悖`) spec.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DongAuditLawSpec {
+    pub law: String,
+    pub drop_idx: Option<usize>,
+    pub inline_interior: bool,
+    pub counter_item: Option<String>,
+}
+
+/// Kernel-checked opposing-witness fiber split (`缺`) spec.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DongAuditKernelSplitSpec {
+    pub claim_item: Option<String>,
+    pub claim_law: Option<String>,
+    pub claim_drop_idx: Option<usize>,
+    pub context_len: usize,
+    pub pos_item: String,
+    pub neg_item: String,
+}
+
+/// One finite world observation trace for coarsest `验` probe extraction.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DongAuditWorldTrace {
+    pub id: String,
+    pub window_obs: Vec<String>,
+    pub features: Vec<(String, String)>,
+    pub safe: bool,
+}
+
+/// Irreversible deadline evaluation spec.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum DongAuditDeadlineSpec {
+    Undeclared {
+        current_step: usize,
+    },
+    Declared {
+        last_safe_step: usize,
+        irreversible_action: String,
+        current_step: usize,
+    },
+}
+
+/// Fiber split (`缺`), coarsest `验` probe, and deadline audit spec.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DongAuditFiberSplitSpec {
+    pub kernel_split: Option<DongAuditKernelSplitSpec>,
+    pub worlds: Vec<DongAuditWorldTrace>,
+    pub deadline: Option<DongAuditDeadlineSpec>,
+}
+
+/// Candidate entry for the three-layer Pareto frontier.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DongAuditFrontierCandidate {
+    pub label: String,
+    pub item_name: Option<String>,
+    pub wall_bits: Option<u8>,
+    pub missing_obligations: usize,
+    pub generality_rank: usize,
+}
+
+/// Preference axis for explicit `愿` stance selection.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DongAuditStancePreference {
+    PureWall,
+    FewestMissing,
+    MostGeneral,
+}
+
+/// Explicit normative stance (`愿` wall) selection request.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DongAuditYuanStance {
+    pub name: String,
+    pub preference: DongAuditStancePreference,
+    pub wall_bits: u8,
+}
+
+/// Three-layer Pareto frontier and explicit `愿` stance spec.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DongAuditYuanFrontierSpec {
+    pub candidates: Vec<DongAuditFrontierCandidate>,
+    pub stance: Option<DongAuditYuanStance>,
+}
+
+/// Full `"wen-dong-audit-request/v1"` payload for `wen_m0 dong-audit`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DongAuditRequest {
+    pub schema: String,
+    pub corpus_files: Vec<String>,
+    pub inline_gwen: Vec<String>,
+    pub dong: Option<DongAuditLawSpec>,
+    pub fiber_split: Option<DongAuditFiberSplitSpec>,
+    pub yuan_frontier: Option<DongAuditYuanFrontierSpec>,
+}
+
+fn reject_unknown_keys(
+    obj: &BTreeMap<String, JsonVal>,
+    allowed: &[&str],
+    field: &'static str,
+) -> Result<(), ReceiptParseError> {
+    for k in obj.keys() {
+        if !allowed.iter().any(|a| *a == k.as_str()) {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field,
+                detail: format!("unknown key `{k}`"),
+            });
+        }
+    }
+    Ok(())
+}
+
+fn parse_usize_req(
+    obj: &BTreeMap<String, JsonVal>,
+    field: &'static str,
+) -> Result<usize, ReceiptParseError> {
+    let raw = req_u64(obj, field)?;
+    usize::try_from(raw).map_err(|_| ReceiptParseError::InvalidFieldValue {
+        field,
+        detail: "integer overflows usize".to_string(),
+    })
+}
+
+fn parse_usize_opt(
+    obj: &BTreeMap<String, JsonVal>,
+    field: &'static str,
+) -> Result<Option<usize>, ReceiptParseError> {
+    match obj.get(field) {
+        None | Some(JsonVal::Null) => Ok(None),
+        Some(_) => parse_usize_req(obj, field).map(Some),
+    }
+}
+
+fn parse_bool_opt(
+    obj: &BTreeMap<String, JsonVal>,
+    field: &'static str,
+    default: bool,
+) -> Result<bool, ReceiptParseError> {
+    match obj.get(field) {
+        None | Some(JsonVal::Null) => Ok(default),
+        Some(_) => req_bool(obj, field),
+    }
+}
+
+fn parse_wall_bits_u8(raw: u64, field: &'static str) -> Result<u8, ReceiptParseError> {
+    if raw > 0x0f {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field,
+            detail: format!("wall_bits {raw} out of 4-bit wall lattice range 0..=15"),
+        });
+    }
+    Ok(raw as u8)
+}
+
+fn parse_wall_bits_opt(
+    obj: &BTreeMap<String, JsonVal>,
+    field: &'static str,
+) -> Result<Option<u8>, ReceiptParseError> {
+    match obj.get(field) {
+        None | Some(JsonVal::Null) => Ok(None),
+        Some(_) => parse_wall_bits_u8(req_u64(obj, field)?, field).map(Some),
+    }
+}
+
+fn parse_dong_law_spec(obj: &BTreeMap<String, JsonVal>) -> Result<DongAuditLawSpec, ReceiptParseError> {
+    reject_unknown_keys(
+        obj,
+        &["law", "drop_idx", "inline_interior", "counter_item"],
+        "dong",
+    )?;
+    let law = req_str(obj, "law")?.trim().to_string();
+    if law.is_empty() {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field: "law",
+            detail: "law name must not be empty".to_string(),
+        });
+    }
+    let drop_idx = parse_usize_opt(obj, "drop_idx")?;
+    let inline_interior = parse_bool_opt(obj, "inline_interior", false)?;
+    let counter_item = opt_nullable_str(obj, "counter_item")?
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty());
+    if counter_item.is_some() && drop_idx.is_none() {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field: "counter_item",
+            detail: "counter_item requires drop_idx".to_string(),
+        });
+    }
+    Ok(DongAuditLawSpec {
+        law,
+        drop_idx,
+        inline_interior,
+        counter_item,
+    })
+}
+
+fn parse_dong_kernel_split(
+    obj: &BTreeMap<String, JsonVal>,
+) -> Result<DongAuditKernelSplitSpec, ReceiptParseError> {
+    reject_unknown_keys(
+        obj,
+        &[
+            "claim_item",
+            "claim_law",
+            "claim_drop_idx",
+            "context_len",
+            "pos_item",
+            "neg_item",
+        ],
+        "kernel_split",
+    )?;
+    let claim_item = opt_nullable_str(obj, "claim_item")?
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty());
+    let claim_law = opt_nullable_str(obj, "claim_law")?
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty());
+    let claim_drop_idx = parse_usize_opt(obj, "claim_drop_idx")?;
+    match (&claim_item, &claim_law, claim_drop_idx) {
+        (Some(_), None, None) => {}
+        (None, Some(_), Some(_)) => {}
+        _ => {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "kernel_split",
+                detail: "specify either claim_item OR (claim_law + claim_drop_idx)".to_string(),
+            });
+        }
+    }
+    let context_len = parse_usize_req(obj, "context_len")?;
+    let pos_item = req_str(obj, "pos_item")?.trim().to_string();
+    let neg_item = req_str(obj, "neg_item")?.trim().to_string();
+    if pos_item.is_empty() || neg_item.is_empty() {
+        return Err(ReceiptParseError::InvalidFieldValue {
+            field: "kernel_split",
+            detail: "pos_item and neg_item must not be empty".to_string(),
+        });
+    }
+    Ok(DongAuditKernelSplitSpec {
+        claim_item,
+        claim_law,
+        claim_drop_idx,
+        context_len,
+        pos_item,
+        neg_item,
+    })
+}
+
+fn parse_dong_worlds(
+    arr: &[JsonVal],
+) -> Result<Vec<DongAuditWorldTrace>, ReceiptParseError> {
+    let mut out = Vec::with_capacity(arr.len());
+    for entry in arr {
+        let JsonVal::Obj(m) = entry else {
+            return Err(ReceiptParseError::InvalidFieldType {
+                field: "worlds",
+                expected: "array of world trace objects",
+            });
+        };
+        reject_unknown_keys(m, &["id", "window_obs", "features", "safe"], "worlds")?;
+        let id = req_str(m, "id")?.trim().to_string();
+        if id.is_empty() {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "worlds",
+                detail: "world id must not be empty".to_string(),
+            });
+        }
+        let window_obs = req_str_array(m, "window_obs")?;
+        let feat_obj = req_obj(m, "features")?;
+        let mut features = Vec::with_capacity(feat_obj.len());
+        for (k, v) in feat_obj {
+            let JsonVal::Str(vs) = v else {
+                return Err(ReceiptParseError::InvalidFieldType {
+                    field: "features",
+                    expected: "object mapping feature names to string values",
+                });
+            };
+            features.push((k.clone(), vs.clone()));
+        }
+        let safe = req_bool(m, "safe")?;
+        out.push(DongAuditWorldTrace {
+            id,
+            window_obs,
+            features,
+            safe,
+        });
+    }
+    Ok(out)
+}
+
+fn parse_dong_deadline(
+    obj: &BTreeMap<String, JsonVal>,
+) -> Result<DongAuditDeadlineSpec, ReceiptParseError> {
+    reject_unknown_keys(
+        obj,
+        &["kind", "last_safe_step", "irreversible_action", "current_step"],
+        "deadline",
+    )?;
+    let kind = req_str(obj, "kind")?;
+    let current_step = parse_usize_opt(obj, "current_step")?.unwrap_or(0);
+    match kind {
+        "undeclared" => Ok(DongAuditDeadlineSpec::Undeclared { current_step }),
+        "declared" => {
+            let last_safe_step = parse_usize_req(obj, "last_safe_step")?;
+            let irreversible_action = req_str(obj, "irreversible_action")?.trim().to_string();
+            if irreversible_action.is_empty() {
+                return Err(ReceiptParseError::InvalidFieldValue {
+                    field: "irreversible_action",
+                    detail: "irreversible_action must not be empty".to_string(),
+                });
+            }
+            Ok(DongAuditDeadlineSpec::Declared {
+                last_safe_step,
+                irreversible_action,
+                current_step,
+            })
+        }
+        other => Err(ReceiptParseError::InvalidFieldValue {
+            field: "kind",
+            detail: format!("unknown deadline kind `{other}` (expected declared|undeclared)"),
+        }),
+    }
+}
+
+fn parse_dong_fiber_split(
+    obj: &BTreeMap<String, JsonVal>,
+) -> Result<DongAuditFiberSplitSpec, ReceiptParseError> {
+    reject_unknown_keys(obj, &["kernel_split", "worlds", "deadline"], "fiber_split")?;
+    let kernel_split = match obj.get("kernel_split") {
+        None | Some(JsonVal::Null) => None,
+        Some(_) => Some(parse_dong_kernel_split(req_obj(obj, "kernel_split")?)?),
+    };
+    let worlds = match obj.get("worlds") {
+        None | Some(JsonVal::Null) => Vec::new(),
+        Some(_) => parse_dong_worlds(req_arr(obj, "worlds")?)?,
+    };
+    let deadline = match obj.get("deadline") {
+        None | Some(JsonVal::Null) => None,
+        Some(_) => Some(parse_dong_deadline(req_obj(obj, "deadline")?)?),
+    };
+    Ok(DongAuditFiberSplitSpec {
+        kernel_split,
+        worlds,
+        deadline,
+    })
+}
+
+fn parse_dong_yuan_frontier(
+    obj: &BTreeMap<String, JsonVal>,
+) -> Result<DongAuditYuanFrontierSpec, ReceiptParseError> {
+    reject_unknown_keys(obj, &["candidates", "stance"], "yuan_frontier")?;
+    let raw_cands = req_arr(obj, "candidates")?;
+    let mut candidates = Vec::with_capacity(raw_cands.len());
+    for entry in raw_cands {
+        let JsonVal::Obj(m) = entry else {
+            return Err(ReceiptParseError::InvalidFieldType {
+                field: "candidates",
+                expected: "array of frontier candidate objects",
+            });
+        };
+        reject_unknown_keys(
+            m,
+            &[
+                "label",
+                "item_name",
+                "wall_bits",
+                "missing_obligations",
+                "generality_rank",
+            ],
+            "candidates",
+        )?;
+        let label = req_str(m, "label")?.trim().to_string();
+        if label.is_empty() {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "candidates",
+                detail: "candidate label must not be empty".to_string(),
+            });
+        }
+        let item_name = opt_nullable_str(m, "item_name")?
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty());
+        let wall_bits = parse_wall_bits_opt(m, "wall_bits")?;
+        if item_name.is_none() && wall_bits.is_none() {
+            return Err(ReceiptParseError::InvalidFieldValue {
+                field: "candidates",
+                detail: "candidate requires item_name or wall_bits".to_string(),
+            });
+        }
+        let missing_obligations = parse_usize_opt(m, "missing_obligations")?.unwrap_or(0);
+        let generality_rank = parse_usize_opt(m, "generality_rank")?.unwrap_or(0);
+        candidates.push(DongAuditFrontierCandidate {
+            label,
+            item_name,
+            wall_bits,
+            missing_obligations,
+            generality_rank,
+        });
+    }
+
+    let stance = match obj.get("stance") {
+        None | Some(JsonVal::Null) => None,
+        Some(_) => {
+            let s = req_obj(obj, "stance")?;
+            reject_unknown_keys(s, &["name", "preference", "wall_bits"], "stance")?;
+            let name = req_str(s, "name")?.trim().to_string();
+            if name.is_empty() {
+                return Err(ReceiptParseError::InvalidFieldValue {
+                    field: "stance",
+                    detail: "stance name must not be empty".to_string(),
+                });
+            }
+            let pref_raw = req_str(s, "preference")?;
+            let preference = match pref_raw {
+                "pure_wall" => DongAuditStancePreference::PureWall,
+                "fewest_missing" => DongAuditStancePreference::FewestMissing,
+                "most_general" => DongAuditStancePreference::MostGeneral,
+                other => {
+                    return Err(ReceiptParseError::InvalidFieldValue {
+                        field: "preference",
+                        detail: format!(
+                            "unknown preference `{other}` (expected pure_wall|fewest_missing|most_general)"
+                        ),
+                    });
+                }
+            };
+            let wall_bits = parse_wall_bits_u8(req_u64(s, "wall_bits")?, "wall_bits")?;
+            Some(DongAuditYuanStance {
+                name,
+                preference,
+                wall_bits,
+            })
+        }
+    };
+
+    Ok(DongAuditYuanFrontierSpec { candidates, stance })
+}
+
+/// Parse a `"wen-dong-audit-request/v1"` JSON payload (strict zero-float, duplicate-key rejecting).
+pub fn parse_dong_audit_request_json(raw: &str) -> Result<DongAuditRequest, ReceiptParseError> {
+    let mut parser = JsonParser::new(raw);
+    let obj = parser.parse_root_object()?;
+    reject_unknown_keys(
+        &obj,
+        &[
+            "schema",
+            "corpus_files",
+            "inline_gwen",
+            "dong",
+            "fiber_split",
+            "yuan_frontier",
+        ],
+        "dong_audit",
+    )?;
+    let schema = req_str(&obj, "schema")?.to_string();
+    if schema != "wen-dong-audit-request/v1" {
+        return Err(ReceiptParseError::UnknownSchema(schema));
+    }
+    let corpus_files = opt_str_array(&obj, "corpus_files")?;
+    let inline_gwen = opt_str_array(&obj, "inline_gwen")?;
+    let dong = match obj.get("dong") {
+        None | Some(JsonVal::Null) => None,
+        Some(_) => Some(parse_dong_law_spec(req_obj(&obj, "dong")?)?),
+    };
+    let fiber_split = match obj.get("fiber_split") {
+        None | Some(JsonVal::Null) => None,
+        Some(_) => Some(parse_dong_fiber_split(req_obj(&obj, "fiber_split")?)?),
+    };
+    let yuan_frontier = match obj.get("yuan_frontier") {
+        None | Some(JsonVal::Null) => None,
+        Some(_) => Some(parse_dong_yuan_frontier(req_obj(&obj, "yuan_frontier")?)?),
+    };
+    Ok(DongAuditRequest {
+        schema,
+        corpus_files,
+        inline_gwen,
+        dong,
+        fiber_split,
+        yuan_frontier,
+    })
+}

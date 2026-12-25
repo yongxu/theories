@@ -7,6 +7,8 @@ use std::process::ExitCode;
 mod cli_parse;
 #[path = "wen_m0/cmd_core.rs"]
 mod cmd_core;
+#[path = "wen_m0/cmd_dong.rs"]
+mod cmd_dong;
 #[path = "wen_m0/cmd_m3.rs"]
 mod cmd_m3;
 #[path = "wen_m0/cmd_workspace.rs"]
@@ -42,7 +44,8 @@ fn print_usage() {
              no action discharges an obligation; contestations are outside the proof;\n  \
              an amendment overwrites)\n  \
            cover-check <spec.json|-> [--json]\n  \
-           genesis-probe <env.json|-> [--json]"
+           genesis-probe <env.json|-> [--json]\n  \
+           dong-audit <spec.json|-> [--json]"
     );
 }
 
@@ -65,6 +68,7 @@ fn main() -> ExitCode {
         "workspace" => cmd_workspace::cmd_workspace(rest),
         "cover-check" => cmd_m3::cmd_cover_check(rest),
         "genesis-probe" => cmd_m3::cmd_genesis_probe(rest),
+        "dong-audit" => cmd_dong::cmd_dong_audit(rest),
         "--help" | "-h" | "help" => {
             print_usage();
             0
