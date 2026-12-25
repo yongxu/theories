@@ -12989,6 +12989,45 @@ private theorem concreteEnvTypesWf : DescEnvTypesWf concreteEnv concreteSig wher
                 (.pi (.app (.app (.ind tagExists [u] descExists rfl rfl) (.var rfl)) (.var rfl))
                   (.app (A := appList (.ind tagExists [u]) [.var 4, .var 3]) (B := .sort .zero) (.var rfl) (.var rfl))))))⟩
     | 1 | 3 | 6 | 7 | 8 | _ + 10 => cases hd
+  fieldsTyped := fun tag ci d c lvls hd hgc hlen => by
+    match tag with
+    | 0 => cases Option.some.inj hd; cases ci <;> cases hgc
+    | 2 =>
+      cases Option.some.inj hd
+      cases ci with
+      | succ _ => cases hgc
+      | zero => cases Option.some.inj hgc; trivial
+    | 4 =>
+      cases Option.some.inj hd
+      cases ci with
+      | zero => cases Option.some.inj hgc; trivial
+      | succ ci' =>
+        cases ci' with
+        | zero => cases Option.some.inj hgc; exact ⟨trivial, trivial⟩
+        | succ _ => cases hgc
+    | 5 =>
+      cases Option.some.inj hd
+      cases ci with
+      | succ _ => cases hgc
+      | zero =>
+        cases Option.some.inj hgc
+        cases lvls with
+        | cons _ _ => cases hlen
+        | nil => exact ⟨.var rfl, .var rfl, trivial⟩
+    | 9 =>
+      cases Option.some.inj hd
+      cases ci with
+      | succ _ => cases hgc
+      | zero =>
+        cases Option.some.inj hgc
+        cases lvls with
+        | nil => cases hlen
+        | cons u rest =>
+          cases rest with
+          | cons _ _ => cases hlen
+          | nil =>
+            exact ⟨.var rfl, .app (A := .var 2) (B := .sort .zero) (.var rfl) (.var rfl), trivial⟩
+    | 1 | 3 | 6 | 7 | 8 | _ + 10 => cases hd
 
 /-- Unconditional proof that `concreteEnv` satisfies `PureLiEnvWf 3 concreteEnv concreteSig`. -/
 theorem concretePureLiEnvWf : PureLiEnvWf 3 concreteEnv concreteSig where
