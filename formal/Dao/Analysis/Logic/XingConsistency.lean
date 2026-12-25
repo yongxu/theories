@@ -17,18 +17,50 @@ well-founded trees at `Type 0..2` (`Sort 1..3`), universe polymorphism for insta
 staying within `Sort 0..3`, and both transparent (`isHidden = false`) and checked opaque
 (`isHidden = true`) definitions under `WallMask.li`.
 
-**Why the `Sort 0..3` bound is necessary.** By Gödel's second incompleteness theorem and Lean's
-fixed-level universe hierarchy, a single relative consistency proof inside `ZFCSet.{3}` models
-the cumulative tower `zU 0 ∈ zU 1 ∈ zU 2 ∈ zU 3` (`Sort 0..3`, where `Sort l : Sort (l + 1)`
-holds for `l ≤ 2`), not unbounded `Sort n : Sort (n + 1)` for arbitrary `n : Nat`. Accordingly,
-`DHasTypeBound 3` / `DEqTmBound 3` capture the exact `Sort 0..3` restriction of `DHasType` /
-`DEqTm` (with faithful embeddings `dHasTypeBoundToDHasType` and `deqTmBoundToDEqTm`), and
-`dCheckFuelBound 3` adds the matching universe-level gate to `dCheckFuel`. In addition,
-`xingCheckerConsistent` directly establishes consistency of unmodified `XingDescCheck.dCheckFuel`
-on bounded-level terms (`tmLevelsLe 1 t = true`) over small pure-wall environments.
+**Why the `Sort 0..3` bound is used.** This construction targets the fixed four-level cumulative
+tower `zU 0 ∈ zU 1 ∈ zU 2 ∈ zU 3` inside `AczelUniverse.ZFCSet.{3}` (where `zU_mem_succ` holds
+for `n ≤ 2`, modeling `Sort l : Sort (l + 1)` for `l ≤ 2`), rather than unbounded
+`Sort n : Sort (n + 1)` for arbitrary `n : Nat` (modeling an unbounded universe tower would
+require a stronger ambient hierarchy than a single fixed-level `ZFCSet.{3}` universe).
+Accordingly, `DHasTypeBound 3` and `DEqTmBound 3` instantiate `DHasTypeVal` / `DEqTmVal` at the
+all-zero parameter valuation `fun _ => 0` (evaluating free universe parameters at `0`, while
+`semSoundTy` and `semSoundEq` handle arbitrary valuations given `DHasTypeVal` / `DEqTmVal`), with
+one-way embeddings `dHasTypeBoundToDHasType` and `deqTmBoundToDEqTm` into unrestricted `DHasType` /
+`DEqTm`. Likewise, `dCheckFuelBound 3` conjoins the explicit `≤ 3` core with unmodified
+`XingDescCheck.dCheckFuel` (`dCheckFuelBoundCore 3 ... && dCheckFuel ...`, making faithfulness
+`dCheckFuelBoundToDCheckFuel` a projection), and `xingCheckerConsistent` directly establishes
+consistency of unmodified `XingDescCheck.dCheckFuel` on bounded-level terms (`tmLevelsLe 1 t = true`,
+evaluating explicit level arguments at valuation `0`) over small pure-wall environments.
 
-**Not shown.** Strong normalization, unbounded universe polymorphism beyond `Sort 3`, and
-refinement to the Rust implementation `daoli-wen-li` are not proved here.
+**Fragment premises and scope boundaries.**
+- *Shared premises across all three theorems (`PureLiEnvWf 3` & `PureLiSigWf 3`):* All three
+  consistency theorems (`xingPureLiConsistent`, `xingCheckerBoundConsistent`,
+  `xingCheckerConsistent`) require BOTH `PureLiEnvWf 3 env sig` and `PureLiSigWf 3 env sig`
+  (checked definitions, declaration-rank ordering, globally pure `WallMask.li` including
+  `DescSigWf.noAxiomLi` forbidding pure-wall axioms—without `noAxiomLi`, even a level-small
+  `False` axiom would pass `SmallEnvSig1`—plus `envWallLi` retained as part of the fragment
+  specification and bounded body typing against smaller declaration ranks). For Theorem 2b
+  (`xingCheckerConsistent`), `SmallEnvSig1 env sig` is an *additional* premise on top of
+  `PureLiEnvWf 3` and `PureLiSigWf 3`.
+- *Stronger inductive restriction (`PureLiEnvWf.noRecRef`):* `PureLiEnvWf 3` requires
+  `indNoRecRef d = true` (no later constructor field or return index references an earlier
+  recursive `recField` variable, strictly stronger than `DescEnvWf`), transitive
+  constant-dependency stratification (`indConstDeps`), and bounded declaration typing
+  (`indTypedVal`) against restricted environments/signatures (`envBelow`, `sigAtTag`).
+- *Universe-polymorphism valuation guard:* `PureLiSigWf.declTyped` and `IndDescTypedVal` require
+  bounded derivations at *every* valuation passing `tmSortsOkVal`, whose guard for
+  `.ind`/`.ctor`/`.recTm`/`.const` checks only level arguments (so e.g.
+  `cast.{u} : Π (A B : Sort u), Eq.{u+1} (Sort u) A B → A → B` passes `tmSortsOkVal` at `u = 2`,
+  while its body needs `Eq.{3}` with parameter level `4 > 3`, making `PureLiSigWf 3` false for a
+  signature declaring `cast` even if only used at `u = 0`).
+- *`SmallEnvSig1` exclusion in Theorem 2b:* `SmallEnvSig1` requires `tyLvlsLe2 (indArity d lvls) = true`
+  for every inductive at every level argument `≤ 1`, which excludes `Type u`-parameterized
+  inductives such as `List`, `Prod`, `Sum`, `Sigma`, `Trace`, `LTrace`, and `OrderedScale`
+  (7 of the 15 flagship `wenCoreDescEnv` inductives); thus `SmallEnvSig1 wenCoreDescEnv sig` is
+  false for any `sig`.
+
+**Not shown.** Strong normalization, unbounded universe polymorphism beyond `Sort 3`, non-`li` /
+`fix` fragments, and refinement to the Rust implementation `daoli-wen-li` are not proved here.
 
 **Main theorem.** `xingPureLiConsistent`: no closed term inhabits `descFalse` in the bounded
 pure-wall typing judgment `DHasTypeBound 3` over any `PureLiEnvWf 3` and `PureLiSigWf 3`.
@@ -1003,12 +1035,12 @@ abbrev DHasTypeBound (bound : Nat) (env : DescIndEnv) (sig : DSig) (w : WallMask
     (Γ : List DCtxEntry) (t T : DTm) : Prop :=
   DHasTypeVal (fun _ => 0) bound env sig w Γ t T
 
-/-- Ground universe-bounded typed conversion (`Sort 0..bound`). -/
+/-- Ground universe-bounded typed conversion (`Sort 0..bound`, evaluating free universe parameters at `0`). -/
 abbrev DEqTmBound (bound : Nat) (env : DescIndEnv) (sig : DSig) (w : WallMask)
     (Γ : List DCtxEntry) (t u T : DTm) : Prop :=
   DEqTmVal (fun _ => 0) bound env sig w Γ t u T
 
--- Faithful embedding of `DHasTypeVal` and `DEqTmVal` into unrestricted `DHasType` / `DEqTm`.
+-- One-way embedding of `DHasTypeVal` and `DEqTmVal` into unrestricted `DHasType` / `DEqTm`.
 mutual
   theorem dHasTypeValToDHasType {val : Nat → Nat} {bound : Nat}
       {env : DescIndEnv} {sig : DSig} {w : WallMask} {Γ : List DCtxEntry} {t T : DTm} :
@@ -1514,7 +1546,7 @@ theorem semTmParamVars (T : SemTables) (val : Nat → Nat)
       simpa [List.reverse_cons, List.append_assoc] using h
     exact congr2 List.cons hHead hTail
 
-/-- Syntactic check that variable `k` does not occur free in `t` at binder depth `depth`. -/
+/-- Syntactic check that de Bruijn index `target` does not occur free in `t`. -/
 def tmVarUnused (target : Nat) : DTm → Bool
   | .var k => !natEqBool k target
   | .sort _ => true
@@ -1565,7 +1597,8 @@ def ctorFieldsNoRecRef : List DescField → List DescField → Bool
     ctorFieldsNoRecRef (pre ++ [.recField binders retIndices]) rest
 
 /-- Syntactic check that no constructor field or return index of `c` references an earlier
-    `recField` variable (holds by `rfl` on all 15 flagship `wen-native` inductives). -/
+    `recField` variable (checked by `rfl` on the 5 `concreteEnv` inductives: `descFalse`, `descEq`,
+    `descNat`, `descAnd`, `descExists`; strictly stronger than `DescEnvWf`). -/
 def ctorNoRecRef (c : CtorDesc) : Bool :=
   ctorFieldsNoRecRef [] c.fields && tmListNoRecFieldRef c.fields 0 c.retIndices
 
@@ -3920,7 +3953,7 @@ private theorem semInstRetIndicesEq (T : SemTables) (val : Nat → Nat) (ρ : Li
         (by rw [List.length_map]; exact hfLen) (hnr t List.mem_cons_self)).symm
   exact aux c.retIndices (isClosedAtListMem hRetClosed) (tmListNoRecFieldRefGet c.fields 0 c.retIndices hRetNoRec)
 
-/-! ## 5. Semantic Model Specification (`SemModelOk`) and Simultaneous Soundness (`semSoundOfModel`) -/
+/-! ## 5. Semantic Model Specification (`SemModelOk`) and Simultaneous Soundness (`semSoundTy`, `semSoundEq`) -/
 
 /-- Semantic soundness specification for a `SemTables` `T` interpreting `(env, sig)` in `ZFCSet.{3}`
     over the bounded pure-wall fragment `Sort 0..3`. -/
@@ -5184,7 +5217,12 @@ def IndDescTypedVal (bound : Nat) (env₀ : DescIndEnv) (sig₀ : DSig) (d : Ind
         (plainFieldsCtx c.fields (telCtx d.params [])) d.indices c.retIndices []
 
 /-- Well-formedness of a pure-wall (`WallMask.li`), universe-bounded (`Sort 0..bound`)
-    descriptive inductive environment `env` relative to signature `sig`. -/
+    descriptive inductive environment `env` relative to signature `sig`.
+    Note: strictly stronger than `DescEnvWf` via `noRecRef` (forbidding later constructor fields or
+    return indices from referencing an earlier `recField`), transitive constant-dependency
+    stratification (`indConstDeps`), `envWallLi` (retained as part of the fragment specification),
+    and bounded declaration typing (`indTypedVal`) against restricted environments/signatures
+    (`envBelow`, `sigAtTag`) at every valuation passing `tmSortsOkVal`. -/
 structure PureLiEnvWf (bound : Nat) (env : DescIndEnv) (sig : DSig) : Prop where
   envWf : DescEnvWf env
   envTypesWf : DescEnvTypesWf env sig
@@ -5197,7 +5235,11 @@ structure PureLiEnvWf (bound : Nat) (env : DescIndEnv) (sig : DSig) : Prop where
 
 /-- Well-formedness of a pure-wall (`WallMask.li`), universe-bounded (`Sort 0..bound`)
     global signature `sig` (supporting BOTH transparent `isHidden = false` and checked opaque
-    `isHidden = true` definitions). -/
+    `isHidden = true` definitions). Enforces `DescSigWf` (including `noAxiomLi`, which forbids
+    pure-wall axioms), `DescSigDefsWf`, globally pure `wallLi`, declaration-rank ordering, and
+    bounded body typing (`declTyped`) against smaller ranks at every valuation passing
+    `tmSortsOkVal` (whose guard for `.ind`/`.ctor`/`.recTm`/`.const` checks only level arguments,
+    excluding e.g. polymorphic `cast.{u}` whose `u = 2` body requires `Eq.{3}` at parameter level 4). -/
 structure PureLiSigWf (bound : Nat) (env : DescIndEnv) (sig : DSig) : Prop where
   sigWf : DescSigWf env sig
   sigDefsWf : DescSigDefsWf env sig
@@ -5468,7 +5510,7 @@ private theorem zStarNotMemTypeIndFamilyAt (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) 
       exact (Nat.not_succ_le_zero k
         (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hl.2)))).elim
 
-/-- Public inversion lemma for single-constructor all-`Prop`-field inductives: whenever
+/-- Private inversion lemma for single-constructor all-`Prop`-field inductives: whenever
     `PropIndPred S idx` holds, every `recField` binder telescope along `zStar` plain values is
     non-empty and uninhabited. -/
 private theorem propSubsingletonRecEmpty (S : IndShape) (c : CtorShape)
@@ -8312,8 +8354,8 @@ private theorem semTmDescFalseEmpty {env : DescIndEnv} {sig : DSig}
   exact zPropEmpty_eq_empty _ rfl (zTuple [])
 
 /-- **Theorem 1 (`xingPureLiConsistent`)**: Relative consistency of the pure-`WallMask.li`,
-    bounded-universe (`Sort 0..3`) fragment of the descriptive inductive calculus
-    (`DHasTypeBound 3`): no closed term inhabits `descFalse`. -/
+    bounded-universe (`Sort 0..3`) fragment (`DHasTypeBound 3`, evaluating free universe parameters
+    at `0`) under `PureLiEnvWf 3` and `PureLiSigWf 3`: no closed term inhabits `descFalse`. -/
 theorem xingPureLiConsistent {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
     (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
     (hFalse : env emptyTag = some descFalse) :
@@ -9118,13 +9160,13 @@ mutual
           | _, _ => false
 end
 
-/-- Public universe-bounded fuel checker pairing the explicit `≤ bound` core with unmodified
-    `XingDescCheck.dCheckFuel` so faithfulness (`dCheckFuelBound → dCheckFuel`) holds by definition. -/
+/-- Public universe-bounded fuel checker conjoining the explicit `≤ bound` core with unmodified
+    `XingDescCheck.dCheckFuel`, so faithfulness (`dCheckFuelBoundToDCheckFuel`) is a projection. -/
 def dCheckFuelBound (bound : Nat) (env : DescIndEnv) (sig : DSig) (w : WallMask)
     (Γ : List DCtxEntry) (fuel : Nat) (t T : DTm) : Bool :=
   dCheckFuelBoundCore bound env sig w Γ fuel t T && dCheckFuel env sig w Γ fuel t T
 
-/-- Faithfulness of `dCheckFuelBound` to `XingDescCheck.dCheckFuel`. -/
+/-- Projection faithfulness of `dCheckFuelBound` to `XingDescCheck.dCheckFuel`. -/
 theorem dCheckFuelBoundToDCheckFuel {bound : Nat} {env : DescIndEnv} {sig : DSig}
     {w : WallMask} {Γ : List DCtxEntry} {fuel : Nat} {t T : DTm}
     (h : dCheckFuelBound bound env sig w Γ fuel t T = true) :
@@ -10357,7 +10399,7 @@ theorem dCheckFuelBoundSemSound {env : DescIndEnv} {sig : DSig}
   (semCheckBoundAtAll (fullTablesModelOk hEnv hSig) fuel).checkSound [] t ty (boolAndTrue h).1 [] trivial
 
 /-- **Theorem 2a (`xingCheckerBoundConsistent`)**: Consistency of the universe-bounded fuel checker
-    `dCheckFuelBound 3` over any well-formed pure-`WallMask.li` environment and signature:
+    `dCheckFuelBound 3` under `PureLiEnvWf 3` and `PureLiSigWf 3`:
     for all `fuel` and all terms `t`, `dCheckFuelBound 3 env sig WallMask.li [] fuel t (.ind emptyTag []) = false`. -/
 theorem xingCheckerBoundConsistent {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
     (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
@@ -10403,8 +10445,13 @@ def CtxLvlsOk : List DCtxEntry → Prop
   | .defn ty v :: Γ => tyLvlsLe2 ty = true ∧ tmLevelsLe 1 v = true ∧ CtxLvlsOk Γ
 
 /-- Level-1 boundedness of an inductive environment and global signature: every level-`≤ 1`
-    instantiation stays within `Sort 0..3` and produces `tyLvlsLe2` types and `tmLevelsLe 1`
-    unfolded bodies / constructor index terms. -/
+    instantiation (evaluating free universe params at `0`) stays within `Sort 0..3` and produces
+    `tyLvlsLe2` types and `tmLevelsLe 1` unfolded bodies / constructor index terms.
+    Used as an *additional* premise alongside `PureLiEnvWf 3` and `PureLiSigWf 3` in
+    `xingCheckerConsistent` (it does not replace `DescSigWf.noAxiomLi`). Note that requiring
+    `tyLvlsLe2 (indArity d lvls) = true` at level `1` excludes `Type u`-parameterized inductives
+    (`List`, `Prod`, `Sum`, `Sigma`, `Trace`, `LTrace`, `OrderedScale` — 7 of the 15 flagship
+    `wenCoreDescEnv` inductives), so `SmallEnvSig1 wenCoreDescEnv sig` is false for any `sig`. -/
 structure SmallEnvSig1 (env : DescIndEnv) (sig : DSig) : Prop where
   indInst : ∀ tag d lvls, env tag = some d → lvls.length = d.univParams →
     levelsLeZeroBool 1 lvls = true →
@@ -12501,8 +12548,9 @@ theorem dCheckFuelDirectSemSound {env : DescIndEnv} {sig : DSig}
     [] t ty .nil trivial ht hty h [] trivial
 
 /-- **Theorem 2b (`xingCheckerConsistent`)**: Direct consistency of unmodified
-    `XingDescCheck.dCheckFuel` over any well-formed pure-`WallMask.li` `SmallEnvSig1` environment
-    and signature: for all `fuel` and all level-`≤ 1` terms `t`,
+    `XingDescCheck.dCheckFuel` under `PureLiEnvWf 3`, `PureLiSigWf 3`, and the additional
+    `SmallEnvSig1` premise: for all `fuel` and all terms `t` with `tmLevelsLe 1 t = true`
+    (evaluating explicit level arguments at `0`),
     `dCheckFuel env sig WallMask.li [] fuel t (.ind emptyTag []) = false`. -/
 theorem xingCheckerConsistent {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
     (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
