@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `350`
-- Axiom tiers: `233` strict `#[]`, `0` legacy `.injEq` exempt, `96` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `92` `spine`, `238` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `351`
+- Axiom tiers: `234` strict `#[]`, `0` legacy `.injEq` exempt, `96` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `93` `spine`, `238` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `98` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `99` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
 
 ## Quarantined Evidence (Tier 3)
@@ -163,6 +163,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | Coupled Zi Web & Its Pooled Macro Unit | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | CoverSite, WallTaint, Precondition Fibers & Yu Maps | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.DynamicWriteGraph`](Dao/Core/Structure/DynamicWriteGraph.lean) | Dynamic `WriteGraph` Evolution & Object-Capability Isolation | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Structure.EncounterSediment`](Dao/Core/Structure/EncounterSediment.lean) | Staged Encounters, Factor Sedimentation, and Scale Relativity | `behavioralAssocCollapsesStages`, `hammingSupportLowerBound`, `totalResetRecoveryIffExternalAnchor`, `externalParasiteIsomorphismWall` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.GaugeAndCompositionalAtlas`](Dao/Core/Structure/GaugeAndCompositionalAtlas.lean) | Gauge Confounding, Controllable Chart Uniqueness & Compositional Atlas | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.GluingObstruction`](Dao/Core/Structure/GluingObstruction.lean) | Gluing Obstructions for Partial-Observation Multi-Agent Systems | — | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.GoingOn`](Dao/Core/Structure/GoingOn.lean) | What can go on for ever comes back to no less than it had | `goesOnIff`, `comesWithIff`, `hasADate` | 0-ax strict `#[]` | — | extension | — |
