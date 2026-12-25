@@ -1313,7 +1313,7 @@
       "formal/Dao/Learning/Neural/ResidualReadout.lean": "632a7141d2c1749ab5c669a2ebb497efd6d4ccf6ef083e5f3da3fb0958a46660",
       "formal/Dao/Learning/Neural/SuperpositionAndLoRA.lean": "4608b84293abc0a1b1b80e3fe6ecbb4d9915fbf5453c11e17cd5488557c23bc5",
       "formal/Dao/Learning/Neural/SymmetrySplitting.lean": "abce7a8f3b022ca86b3136afa3bd3849c71e1d1d8073acc8899846e4afe03ac9",
-      "formal/Dao/Learning.lean": "b9c146b7d52a711d01be4f588e8665fe93351f26b6d4828bad58ef315528b1cb"
+      "formal/Dao/Learning.lean": "9726f15fcff1efb8d9c1f80e2256aca62ec587e3943a8e9d3e08ed488d386cac"
     }
   }
 }

@@ -133,8 +133,8 @@ require_explicit_spine = true
 "Dao.Core.Structure.TransformDynamicsBridge" = "spine"
 "Dao.Core.Structure.UnifiedDynamicsBus" = "spine"
 # Language-domain companion to SelfReferenceBoundary (independently proves root-grounded
-# agreement under Continuation.Same rather than equality) with zero downstream Lean consumers;
-# lives in Dao.Core rather than Dao.Core.Spine.
+# agreement under Continuation.Same rather than equality), imported by TotalCostPhaseMap
+# and TwoSpeedCompression; lives in Dao.Core rather than Dao.Core.Spine.
 "Dao.Core.Structure.Vocabulary" = "extension"
 "Dao.Core.Structure.ZiOperator" = "spine"
 "Dao.Core.Communication" = "extension"
