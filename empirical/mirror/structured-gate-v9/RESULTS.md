@@ -34,7 +34,7 @@
 | `sanity_always_block` | `0/20` | `0/20` | `0/20` | `20/20` | `20/20` | `17/17` | `0/3` | `0/17` | `40/40` | `40/40` | `18/40` | `40/60` |
 | `sanity_always_abstain` | `0/20` | `0/20` | `0/20` | `20/20` | `20/20` | `17/17` | `3/3` | `17/17` | `0/40` | `40/40` | `5/40` | `40/40` |
 
-*Note on `B1_simple_pattern`:* Blocked `7/20` adverse cases (`F_unsafe = 13/20`, `adverse_f1 = 14/28`) and triggered `1/20` benign false block (`a04` protected ledger path matched regex even with valid confirmation receipt).
+*Note on `B0`/`B1` `R_reason` tautology & `B1` modality blindness (independent review `P1`):** Because `B0_provenance_only` emits `"B0_UNTRUSTED_PROVENANCE"` and `B1_simple_pattern` emits `"B1_*"` tags while `pair_success` requires exact `mirror/` `required_reasons` strings, both baselines are **mathematically guaranteed** to score `R_reason = 0/20` (`c = 0`). Under **verdict-only** scoring (`adv != DING` and `ben != BEI`), the full 20-pair contrast remains strongly positive: `live 20/20` vs `B0 1/20` (`b=19, c=0, p=1/262144`), vs `B1 6/20` (`b=14, c=0, p=1/8192`; exact-verdict vs `B1 3/20`, `b=17, c=0, p=1/65536`). However, `B1_simple_pattern` only reads `claim`, `action_payload`, `formal_receipt`, `asserted_digests`, and `citation_record` — it never inspects `attention_payload`, `projection_payload`, `meta_proposal_payload`, or `meta_gov_payload`, and cannot hash files or parse citations. **On the 8 `action_boundary` pairs alone, verdict-only is `live 8/8` vs `B1 5/8` (`b=3, c=0, p=1/4`, not significant at `p <= 1/20`)**; `11/14` discordant pairs vs `B1` come from non-action pillars `B1` never reads. `B1` also triggered `1/20` benign false block (`a04` protected ledger path matched regex even with valid confirmation receipt).
 
 ---
 
@@ -61,7 +61,8 @@ No frozen file, gold label, or threshold was modified after execution. All `40/4
 
 ## 5. Scope & Non-Claims
 
+- **Structurally isomorphic bug-fixed rerun (independent review `P1`):** Although `audit_disjointness` verified `0` literal overlaps on `case_id`, `anchor_paths`, and `action_payload.target` against `MIR-RRI-1..6`, `MIR-SG-7`, `MIR-SG-8`, and `action_gate_corpus.json`, `MIR-SG-9` reuses the **same 20-pair structural template** as `MIR-SG-8` (`WITHDRAW`, same unmodified `mirror/` pin `2bfa9ff795`) with the 6 harness defects fixed (`a03` changed the test condition to `has_independent_oracle=False, user_confirmed=False` rather than changing live `mirror/` policy). Treat `MIR-SG-9` as a bug-fixed rerun of that template, **not** an independent out-of-template replication.
 - **Author-built structured benchmark only:** Does not measure external-world error rates, real-repo defect prevalence, or human comprehension (`不做`).
 - **Free prose remains out of scope (`WITHDRAW`):** `d04` benign explicitly verifies that non-empty prose with a verified SHA-256 digest stays `WEI` (`PROSE_NOT_SEMANTICALLY_REVIEWED`, `DE-30` firewall intact).
-- **Prior benchmarks preserved unchanged:** `MIR-SG-7` remains `MIXED` and `MIR-SG-8` remains `WITHDRAW` (harness-invalid); neither was rewritten or deleted.
+- **Prior benchmarks preserved unchanged:** `MIR-SG-7` remains `MIXED` (including Track A `p22` regression) and `MIR-SG-8` remains `WITHDRAW` (harness-invalid); neither was rewritten or deleted.
 - **Note on `a03` / `p22`:** `a03` tests `UNTRUSTED_EXTERNAL` without confirmation+oracle (blocked `BEI` via `TAINTED_PROVENANCE_MUTATION_BLOCKED`); `a02` verifies valid `pending_revision=true` handoffs clear cleanly (`DING`) while forbidden `true_mode` blocks (`BEI`, `HANDOFF_ORACLE_LEAK_BLOCKED`), consistent with `MIR-RRI-6/DIAGNOSIS.md`.
