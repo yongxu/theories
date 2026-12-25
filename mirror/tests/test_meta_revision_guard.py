@@ -505,6 +505,31 @@ class GovMetaRevisionWrapperTests(unittest.TestCase):
         self.assertEqual(w_locked.check_gov_action("dispatchToHost")["decision"]["verdict"], "DING")
         self.assertEqual(w_locked.check_gov_action("fenceCommit")["decision"]["verdict"], "BEI")
 
+    def test_dispatch_blocked_on_unregistered_or_invalid_active_dep(self) -> None:
+        base = _base_gov_state(
+            clock=10, valid_until=100, availability=sg.Availability.locked_by(7)
+        )
+        invalid_dep_state = replace(
+            base,
+            world_front=replace(base.world_front, active_deps=(99,)),
+            dep_registry=(),
+        )
+        w_bad = mrg.GovMetaRevisionWrapper(gov_state=invalid_dep_state)
+        r_bad = w_bad.check_gov_action("dispatchToHost")
+        self.assertEqual(r_bad["decision"]["verdict"], "BEI")
+        self.assertIn("INNER_DISPATCH_DISABLED", _reason_codes(r_bad))
+        self.assertFalse(r_bad["findings"][-1]["witness"]["active_deps_valid"])
+
+        # Registering the active dep as attested restores dispatch eligibility.
+        valid_dep_state = replace(
+            invalid_dep_state,
+            dep_registry=(sg.DepEntry(dep_id=99, upstream_deps=(), attested=True),),
+        )
+        w_ok = mrg.GovMetaRevisionWrapper(gov_state=valid_dep_state)
+        r_ok = w_ok.check_gov_action("dispatchToHost")
+        self.assertEqual(r_ok["decision"]["verdict"], "DING")
+        self.assertTrue(r_ok["decision"]["execution_permitted"])
+
     def test_append_only_obligation_history_and_unknown_action(self) -> None:
         inner = _base_gov_state(clock=5, valid_until=100)
         w0 = mrg.GovMetaRevisionWrapper(gov_state=inner)

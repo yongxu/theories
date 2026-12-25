@@ -40,6 +40,7 @@ from .contracts import (
 )
 from .sovereign_governance import (
     GovRuntimeState,
+    all_valid_deps,
     is_active_brake,
     is_clean_state,
     v5_fence_enabled,
@@ -1335,8 +1336,14 @@ class GovMetaRevisionWrapper:
                 detail="inner v5_fence_enabled(gov_state) is True",
             )
         # dispatchToHost: world availability may be lockedBy(attempt_id), so check core flags
+        # plus active dependency validity (matching sovereign_governance.is_clean_state).
+        active_deps_valid = all_valid_deps(
+            s.dep_registry, s.world_front, s.world_front.active_deps
+        )
+        witness["active_deps_valid"] = active_deps_valid
         dispatch_ok = (
             len(s.world_front.taint_set) == 0
+            and active_deps_valid
             and not s.exec_norm.suspended_by_brake
             and not brake_active
             and not expired_norm
@@ -1348,7 +1355,10 @@ class GovMetaRevisionWrapper:
                 state=CheckState.CONTRADICTED,
                 reason_code="INNER_DISPATCH_DISABLED",
                 witness=witness,
-                detail="inner state blocks dispatch (tainted, suspended, braked, or expired)",
+                detail=(
+                    "inner state blocks dispatch (tainted, invalid active dep, "
+                    "suspended, braked, or expired)"
+                ),
             )
         return Finding(
             check_id="wrapper.inner_gov_state",
