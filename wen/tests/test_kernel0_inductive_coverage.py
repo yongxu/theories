@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -504,6 +505,142 @@ class TestIndDescNegativeMutations(unittest.TestCase):
         self.assertFalse(aud.level_is_always_zero(aud.Level.mk_imax(u, v)))
         self.assertTrue(aud.level_can_be_zero(aud.Level.mk_imax(aud.Level.succ(u), v)))
         self.assertTrue(aud.level_leq(aud.Level.mk_imax(u, v), aud.Level.mk_max(u, v)))
+        # Cutoff > MAX_SPLIT_PARAMS (20) raises AuditParseError
+        many = aud.Level.zero()
+        for idx in range(aud.MAX_SPLIT_PARAMS + 1):
+            many = aud.Level.mk_max(many, aud.Level.mk_imax(u, aud.Level.mk_param(f"p{idx}")))
+        with self.assertRaises(aud.AuditParseError):
+            aud.level_leq(many, many)
+
+    # --- 5. Shadowed explicit `(@ I)` negative self-reference (Astra P1 #2) ---
+
+    def test_rejects_shadowed_explicit_inst_negative_self_ref(self) -> None:
+        src_wenz = """
+        (出 体 透 坏|Bad 坏归|Bad.rec (理) () : (型 零)
+          (构 坏构|Bad.mk ([f : (全 ([坏 : 理境]) (箭 (@ 坏) 空))]) : 坏))
+        """
+        rep_w = aud.audit_wenz_decl_source(src_wenz)
+        self.assertFalse(rep_w["conforms_ind_desc"])
+        self.assertIn("non_positive_rec_field", _error_codes(rep_w))
+
+        src_gwen = """
+        立型 坏|BadG 归 坏归|BadG.rec : Type 0
+          | 构 坏构|BadG.mk (f : ∀ (坏 : 理境), (@ 坏) → 空) : 坏。
+        """
+        rep_g = aud.audit_gwen_inductive_source(src_gwen)[0]
+        self.assertFalse(rep_g["conforms_ind_desc"])
+        self.assertIn("non_positive_rec_field", _error_codes(rep_g))
+
+        # Contrast: bare Ident `坏` IS shadowed by a local binder of the same name (elab.rs:181),
+        # whereas explicit `(@ 坏)` bypasses local shadowing (elab.rs:195).
+        self.assertFalse(aud.mentions_self(("Ident", "坏"), frozenset({"坏"}), ["坏"]))
+        self.assertTrue(aud.mentions_self(("Inst", "坏", []), frozenset({"坏"}), ["坏"]))
+
+    # --- 6. Oversized field universe bound (Opus P2 #4 / inductive.rs:214) ---
+
+    def test_rejects_oversized_field_universe_bound(self) -> None:
+        src_wenz = """
+        (出 体 透 超阶|BigField 超阶归|BigField.rec (理) () : (型 零)
+          (构 超构|BigField.mk ([X : (型 零)]) : 超阶))
+        """
+        rep_w = aud.audit_wenz_decl_source(src_wenz)
+        self.assertFalse(rep_w["conforms_ind_desc"])
+        self.assertIn("field_universe_exceeds_result", _error_codes(rep_w))
+
+        src_poly = """
+        (出 体 透 多超|PolyBig 多超归|PolyBig.rec [u] (理) () : (型 u)
+          (构 多超构|PolyBig.mk ([X : (型 u)]) : (@ 多超 u)))
+        """
+        rep_p = aud.audit_wenz_decl_source(src_poly)
+        self.assertFalse(rep_p["conforms_ind_desc"])
+        self.assertIn("field_universe_exceeds_result", _error_codes(rep_p))
+
+        src_gwen = """
+        立型 超阶|BigFieldG 归 超阶归|BigFieldG.rec : Type 0
+          | 构 超构|BigFieldG.mk (X : Type 0) : 超阶。
+        """
+        rep_g = aud.audit_gwen_inductive_source(src_gwen)[0]
+        self.assertFalse(rep_g["conforms_ind_desc"])
+        self.assertIn("field_universe_exceeds_result", _error_codes(rep_g))
+
+        # Contrast: impredicative Prop (Sort 0) may hold a Type 0 field (with large_elim = False).
+        src_prop = """
+        (出 体 透 命盒|PropBox 命盒归|PropBox.rec (理) () : 理境
+          (构 命盒构|PropBox.mk ([X : (型 零)]) : 命盒))
+        """
+        rep_prop = aud.audit_wenz_decl_source(src_prop)
+        self.assertTrue(rep_prop["conforms_ind_desc"], msg=str(rep_prop["errors"]))
+        self.assertFalse(rep_prop["large_elim"])
+
+    # --- 7. Cross-file Fix and non-conforming dependency exclusion (Astra P2 #4) ---
+
+    def test_cross_file_fix_and_nonconforming_dependency_exclusion(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            wenz_dir = root / "wen" / "wen-native"
+            wenz_dir.mkdir(parents=True)
+            gwen_dir = root / "wen" / "examples" / "general"
+            gwen_dir.mkdir(parents=True)
+
+            # File 0: clean `真|True`, Fix-bearing `循|Loop`, and non-conforming `坏|Bad`
+            (root / aud.WENZ_FILES[0]).write_text(
+                '(子 U0|"基础"|"Base"\n'
+                "  (出 体 透 真|True 真归|True.rec (理) () : 理境\n"
+                "    (构 真立|True.intro () : 真))\n"
+                "  (出 用 透 循|Loop (运) () : 真 := (驻 [x : 真] x))\n"
+                "  (出 体 透 坏|Bad 坏归|Bad.rec (理) () : (型 零)\n"
+                "    (构 坏构|Bad.mk ([f : (箭 坏 真)]) : 坏)))\n",
+                encoding="utf-8",
+            )
+            # File 1: cross-file consumers of `循` (Fix) and `坏` (non-conforming), plus one clean law
+            (root / aud.WENZ_FILES[1]).write_text(
+                '(子 U1|"引用"|"Uses"\n'
+                "  (出 用 透 用循定|UsesLoopDef (运) () : 真 := 循)\n"
+                "  (出 用 透 清定|CleanDef (理) () : 真 := 真立)\n"
+                "  (出 律 藏 用循律|UsesLoop (运) () : 真 := 用循定)\n"
+                "  (出 律 藏 用坏律|UsesBad (理) () : (箭 坏 真) := (函 ([x : 坏]) 真立))\n"
+                "  (出 律 藏 清律|CleanLaw (理) () : 真 := 清定))\n",
+                encoding="utf-8",
+            )
+            for idx in range(2, len(aud.WENZ_FILES)):
+                (root / aud.WENZ_FILES[idx]).write_text(
+                    f'(子 U{idx}|"空"|"Empty")\n',
+                    encoding="utf-8",
+                )
+
+            (gwen_dir / "cross_test.gwen").write_text(
+                "篇 CROSS-TEST 「跨文件」 「Cross」。\n"
+                "定义 局循|LocalFixDef : 真 := 驻 (x : 真) => x。\n"
+                "定义 局清|LocalCleanDef : 真 := 真立。\n"
+                "律曰 跨循律|GUsesWenzFix : 真 证 := 循。\n"
+                "律曰 跨坏律|GUsesWenzBad : 坏 → 真 证 := λ (x : 坏) => 真立。\n"
+                "律曰 局循律|GUsesLocalFix : 真 证 := 局循。\n"
+                "律曰 清通律|GCleanLaw : 真 证 := 局清。\n",
+                encoding="utf-8",
+            )
+
+            rep = aud.run_full_audit(root)
+            self.assertFalse(rep["ok"])
+
+            # .wenz: per-file and aggregate counts match and exclude transitive Fix & Bad deps
+            w = rep["wenz"]
+            wa = w["coverage_comparison"]["after_xing_desc"]
+            self.assertEqual(wa["laws_covered"]["count"], 1)
+            self.assertEqual(wa["laws_covered"]["total"], 3)
+            self.assertEqual(
+                sum(pf["laws_after_xing_desc"] for pf in w["per_file"]),
+                wa["laws_covered"]["count"],
+            )
+            self.assertEqual(wa["defs_covered"]["count"], 1)
+            self.assertEqual(wa["defs_covered"]["total"], 3)
+
+            # .gwen: excludes cross-file native Fix (`循`), native non-conforming (`坏`), and local transitive Fix (`局循`)
+            g = rep["gwen"]
+            ga = g["coverage_comparison"]["after_xing_desc"]
+            self.assertEqual(ga["laws_covered"]["count"], 1)
+            self.assertEqual(ga["laws_covered"]["total"], 4)
+            self.assertEqual(ga["defs_covered"]["count"], 1)
+            self.assertEqual(ga["defs_covered"]["total"], 2)
 
 
 class TestCliAndCodeHygiene(unittest.TestCase):

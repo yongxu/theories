@@ -12,11 +12,18 @@ Scope:
     a proper lexer, balanced-delimiter statement splitter, and recursive-descent
     expression parser — never fragile regexes).
   - Exact ``largeElim`` classification matching ``daoli-wen-li/src/inductive.rs`` and
-    exact universe level algebra matching ``daoli-wen-li/src/level.rs``.
-  - Exact before/after corpus coverage comparison:
+    symbolic universe level algebra matching ``daoli-wen-li/src/level.rs`` (note: Python
+    ``level_leq`` raises ``AuditParseError`` beyond ``MAX_SPLIT_PARAMS = 20`` distinct
+    ``imax``-RHS parameters, distinct from Lean ``XingDescCheck.maxSplitParams = 12``
+    returning ``false`` and Rust ``daoli-wen-li/src/level.rs`` allowing up to 32 subject
+    to fuel).
+  - Before/after structural & dependency coverage comparison (measures structural
+    conformance to ``IndDesc`` plus transitive dependency / ``Fix`` exclusion — NOT full
+    Lean type-checking):
       Before (``XingUnifiedMeta``): 0-param, 0-index, non-dependent-field inductives.
       After  (``XingDesc``):        KERNEL-0 §2.3 ``IndDesc`` (dependent params +
-                                    dependent indices + dependent fields + Eq + η).
+                                    dependent indices + dependent fields + field universe
+                                    bound + Eq + η, excluding non-conforming / ``Fix`` deps).
 """
 from __future__ import annotations
 
@@ -55,6 +62,10 @@ ROLE_KIND_LABELS: dict[tuple[str, str], str] = {
 
 MAX_LEVEL_DEPTH = 256
 MAX_LEVEL_LIT = 256
+# Distinct imax-RHS parameter split cap for Python level_leq (raises AuditParseError above 20;
+# Lean XingDescCheck.maxSplitParams = 12 returns false; Rust daoli-wen-li/src/level.rs allows 32
+# subject to fuel).
+MAX_SPLIT_PARAMS = 20
 
 
 class AuditParseError(ValueError):
@@ -286,10 +297,17 @@ def _eval_level_branch(lvl: Level, pos: dict[str, bool]) -> _LevelNorm:
 
 
 def level_leq(a: Level, b: Level) -> bool:
-    """Exact ``a ≤ b`` under all universe parameter assignments."""
+    """Semantic ``a ≤ b`` under all universe parameter assignments.
+
+    Raises ``AuditParseError`` when more than ``MAX_SPLIT_PARAMS`` (20) distinct ``imax``-RHS
+    parameters occur (distinct from Lean ``XingDescCheck.maxSplitParams = 12``, which returns
+    ``false``, and Rust ``daoli-wen-li/src/level.rs``, which allows up to 32 subject to fuel).
+    """
     params = sorted(a.imax_rhs_params() | b.imax_rhs_params())
-    if len(params) > 20:
-        raise AuditParseError(f"too many imax RHS parameters: {len(params)}")
+    if len(params) > MAX_SPLIT_PARAMS:
+        raise AuditParseError(
+            f"too many imax RHS parameters: {len(params)} > {MAX_SPLIT_PARAMS}"
+        )
     for mask in range(1 << len(params)):
         pos = {p: bool((mask >> idx) & 1) for idx, p in enumerate(params)}
         if not _eval_level_branch(a, pos).leq(_eval_level_branch(b, pos)):
@@ -2197,7 +2215,14 @@ def _lookup_depth(scope: list[str], name: str) -> int | None:
 
 
 def _is_self_ref(name: str, self_names: frozenset[str], scope: list[str]) -> bool:
+    """Uninstantiated `Ident` resolves locals first, then `SelfInd` (elab.rs:181-189)."""
     return (name in self_names) and (_lookup_depth(scope, name) is None)
+
+
+def _is_self_inst(name: str, self_names: frozenset[str]) -> bool:
+    """Explicit `(@ name ...)` `Inst` bypasses local shadowing and resolves `SelfInd` directly
+    (matching `wen/crates/daoli-wen-skin/src/elab.rs:195-210`)."""
+    return name in self_names
 
 
 def _term_contains_fix(term: Any) -> bool:
@@ -2257,8 +2282,10 @@ def mentions_self(term: Any, self_names: frozenset[str], scope: list[str]) -> bo
     k = term[0]
     if k in ("Prop", "Sort", "NatLit", "Omitted", "OpaqueGwen"):
         return False
-    if k in ("Ident", "Inst"):
+    if k == "Ident":
         return _is_self_ref(term[1], self_names, scope)
+    if k == "Inst":
+        return _is_self_inst(term[1], self_names)
     if k == "Arrow":
         return any(mentions_self(it, self_names, scope) for it in term[1])
     if k in ("Bind", "Exists"):
@@ -2316,10 +2343,14 @@ def collect_term_free_refs(
         if k == "NatLit":
             refs.add("数")
             continue
-        if k in ("Ident", "Inst"):
+        if k == "Ident":
             ident = cur[1]
             if ident not in locs:
                 refs.add(ident)
+            continue
+        if k == "Inst":
+            # Explicit `(@ name ...)` bypasses local binder shadowing (elab.rs:195).
+            refs.add(cur[1])
             continue
         if k == "Arrow":
             for it in cur[1]:
@@ -2502,7 +2533,7 @@ def _check_self_head(
             return True, None, None
         return False, "bad_self_head", f"head {head[1]!r} is not SelfInd"
     if head[0] == "Inst":
-        if not _is_self_ref(head[1], self_names, scope):
+        if not _is_self_inst(head[1], self_names):
             return False, "bad_self_head", f"instantiated head {head[1]!r} is not SelfInd"
         lvls = head[2]
         if len(lvls) != len(univs):
@@ -2722,12 +2753,20 @@ def _infer_sort_level(
     head, args = _flatten_app(term)
     if not isinstance(head, tuple) or not head:
         return None
-    if head[0] in ("Ident", "Inst"):
+    if head[0] == "Ident":
         name = head[1]
-        lvl_args = [ast_level_to_level(x) for x in head[2]] if head[0] == "Inst" else None
         if name in local_env:
             ty = local_env[name]
             return _peel_type_for_app_sort(ty, len(args), decl_env, depth + 1)
+        if name in self_names:
+            return self_result_lvl
+        if name in decl_env:
+            info = decl_env[name]
+            return _result_sort_of_decl(info, None)
+    if head[0] == "Inst":
+        # Explicit `(@ name ...)` resolves SelfInd / global declarations, never shadowed locals.
+        name = head[1]
+        lvl_args = [ast_level_to_level(x) for x in head[2]]
         if name in self_names:
             return self_result_lvl
         if name in decl_env:
@@ -2911,6 +2950,21 @@ def audit_inductive_decl(
                 ctor_all_prop = False
             elif f_is_prop is None and ctor_all_prop is True:
                 ctor_all_prop = None
+
+            # Enforce field universe bound (`f_sort_lvl <= result_lvl` unless result is always Prop),
+            # matching `daoli-wen-li/src/inductive.rs:214` and `XingDesc.CtorUnivOk`.
+            if not always_prop and f_sort_lvl is not None:
+                if not level_leq(f_sort_lvl, result_lvl):
+                    errors.append(
+                        {
+                            "code": "field_universe_exceeds_result",
+                            "where": where_f,
+                            "detail": (
+                                f"field sort {f_sort_lvl.render()} exceeds inductive result sort "
+                                f"{result_lvl.render()}"
+                            ),
+                        }
+                    )
 
             if not mentions_self(fty, self_names, c_scope):
                 total_plain_fields += 1
@@ -3372,14 +3426,26 @@ def audit_wenz_corpus(repo_root: Path) -> tuple[dict[str, Any], dict[str, DeclAs
         for d in laws_before
     ]
 
-    # Per-file breakdown
+    # Per-file breakdown (aligned with aggregate transitive Fix + non-conforming exclusions)
     per_file: list[dict[str, Any]] = []
     for rel in WENZ_FILES:
         f_decls = [d for d in decls if d.file_rel == rel]
         f_inds = [r for r in ind_reports if r["file"] == rel]
         f_laws = [d for d in f_decls if d.kind_label == "律"]
-        f_laws_before = [d for d in f_laws if not (trans_deps[d.name] & non_plain_inds)]
-        f_laws_after = [d for d in f_laws if not (trans_deps[d.name] & non_conforming_inds) and not d.has_fix]
+        f_laws_before = [
+            d
+            for d in f_laws
+            if not (trans_deps[d.name] & non_plain_inds)
+            and not d.has_fix
+            and not (trans_deps[d.name] & fix_names)
+        ]
+        f_laws_after = [
+            d
+            for d in f_laws
+            if not (trans_deps[d.name] & non_conforming_inds)
+            and not d.has_fix
+            and not (trans_deps[d.name] & fix_names)
+        ]
         per_file.append(
             {
                 "file": rel,
@@ -3442,7 +3508,15 @@ def audit_wenz_corpus(repo_root: Path) -> tuple[dict[str, Any], dict[str, DeclAs
             },
             "after_xing_desc": {
                 "inductive_families_covered": _format_share(
-                    len(ind_decls) - len(non_conforming_inds), len(ind_decls)
+                    sum(
+                        1
+                        for d in ind_decls
+                        if (d.name not in non_conforming_inds)
+                        and not (trans_deps[d.name] & non_conforming_inds)
+                        and not d.has_fix
+                        and not (trans_deps[d.name] & fix_names)
+                    ),
+                    len(ind_decls),
                 ),
                 "laws_covered": _format_share(len(laws_after), len(laws)),
                 "laws_pure_li": _format_share(
@@ -3452,7 +3526,13 @@ def audit_wenz_corpus(repo_root: Path) -> tuple[dict[str, Any], dict[str, DeclAs
                     sum(1 for d in laws_after if d.walls != ["理"]), len(laws)
                 ),
                 "defs_covered": _format_share(
-                    sum(1 for d in defs if not (trans_deps[d.name] & non_conforming_inds) and not d.has_fix),
+                    sum(
+                        1
+                        for d in defs
+                        if not (trans_deps[d.name] & non_conforming_inds)
+                        and not d.has_fix
+                        and not (trans_deps[d.name] & fix_names)
+                    ),
                     len(defs),
                 ),
                 "all_items_covered": _format_share(len(items_after), len(decls)),
@@ -3466,7 +3546,7 @@ def audit_wenz_corpus(repo_root: Path) -> tuple[dict[str, Any], dict[str, DeclAs
         "per_file": per_file,
         "families": ind_reports,
     }
-    return result, sym_to_decl, trans_deps, non_plain_inds, decl_env
+    return result, sym_to_decl, trans_deps, non_plain_inds, non_conforming_inds, fix_names, decl_env
 
 
 def audit_gwen_corpus(
@@ -3475,15 +3555,21 @@ def audit_gwen_corpus(
     wenz_trans_deps: dict[str, set[str]],
     wenz_non_plain_inds: set[str],
     wenz_decl_env: dict[str, DeclSigInfo],
+    wenz_non_conforming_inds: set[str] | None = None,
+    wenz_fix_names: set[str] | None = None,
 ) -> dict[str, Any]:
     """Audit all ``wen/examples/general/**/*.gwen`` files using our balanced-delimiter +
     recursive-descent ``.gwen`` parser."""
+    wenz_nc = set(wenz_non_conforming_inds or ())
+    wenz_fix = set(wenz_fix_names or ())
     gwen_root = repo_root / GWEN_ROOT_REL
     gwen_paths = sorted(gwen_root.rglob("*.gwen"))
 
     # Parse public library chapters (e.g. wen/library/split.gwen) so `引 限裂` / `引 「分裂」`
-    # resolves accurately to its transitive native inductive dependencies.
+    # resolves accurately to its transitive native inductive & Fix dependencies.
     lib_symbol_non_plain: dict[str, set[str]] = {}
+    lib_symbol_non_conforming: dict[str, set[str]] = {}
+    lib_symbol_fix: dict[str, set[str]] = {}
     wenz_alias_map: dict[str, str] = {}
     for d in wenz_sym_to_decl.values():
         wenz_alias_map[d.name] = d.name
@@ -3508,9 +3594,15 @@ def audit_gwen_corpus(
             lib_alias[it.en_name] = it.name
         lib_direct_local: dict[str, set[str]] = {}
         lib_direct_wenz_np: dict[str, set[str]] = {}
+        lib_direct_wenz_nc: dict[str, set[str]] = {}
+        lib_direct_fix: dict[str, set[str]] = {}
         for it in lib_items:
             loc_deps: set[str] = set()
             np_deps: set[str] = set()
+            nc_deps: set[str] = set()
+            fx_deps: set[str] = set()
+            if it.has_fix:
+                fx_deps.add(f"lib:{it.name}")
             for r in it.extra_refs:
                 if r in lib_alias and lib_alias[r] != it.name:
                     loc_deps.add(lib_alias[r])
@@ -3519,15 +3611,31 @@ def audit_gwen_corpus(
                     if canon in wenz_non_plain_inds:
                         np_deps.add(canon)
                     np_deps |= wenz_trans_deps.get(canon, set()) & wenz_non_plain_inds
+                    if canon in wenz_nc:
+                        nc_deps.add(canon)
+                    nc_deps |= wenz_trans_deps.get(canon, set()) & wenz_nc
+                    if canon in wenz_fix:
+                        fx_deps.add(canon)
+                    fx_deps |= wenz_trans_deps.get(canon, set()) & wenz_fix
             lib_direct_local[it.name] = loc_deps
             lib_direct_wenz_np[it.name] = np_deps
+            lib_direct_wenz_nc[it.name] = nc_deps
+            lib_direct_fix[it.name] = fx_deps
         lib_trans = _compute_transitive_deps([it.name for it in lib_items], lib_direct_local)
         for it in lib_items:
             tot_np = set(lib_direct_wenz_np[it.name])
+            tot_nc = set(lib_direct_wenz_nc[it.name])
+            tot_fx = set(lib_direct_fix[it.name])
             for dep in lib_trans[it.name]:
                 tot_np |= lib_direct_wenz_np.get(dep, set())
+                tot_nc |= lib_direct_wenz_nc.get(dep, set())
+                tot_fx |= lib_direct_fix.get(dep, set())
             lib_symbol_non_plain[it.name] = tot_np
             lib_symbol_non_plain[it.en_name] = tot_np
+            lib_symbol_non_conforming[it.name] = tot_nc
+            lib_symbol_non_conforming[it.en_name] = tot_nc
+            lib_symbol_fix[it.name] = tot_fx
+            lib_symbol_fix[it.en_name] = tot_fx
 
     all_ind_reports: list[dict[str, Any]] = []
     per_file_reports: list[dict[str, Any]] = []
@@ -3540,6 +3648,7 @@ def audit_gwen_corpus(
     total_states = 0
     total_inds_local_plain = 0
     total_inds_trans_plain = 0
+    total_inds_after = 0
     total_laws_before = 0
     total_laws_after = 0
     total_defs_before = 0
@@ -3600,28 +3709,53 @@ def audit_gwen_corpus(
         # State (`设`) assumptions can also introduce dependencies (e.g. `设 鱼 : 型`, `设 本有鱼 : 今年 有鱼`)
         state_non_plain_deps: set[str] = set()
         state_name_to_np: dict[str, set[str]] = {}
+        state_non_conforming_deps: set[str] = set()
+        state_name_to_nc: dict[str, set[str]] = {}
+        state_fix_deps: set[str] = set()
+        state_name_to_fix: dict[str, set[str]] = {}
         for snames, _, srefs, shas_fix in gast.states:
             snp: set[str] = set()
+            snc: set[str] = set()
+            sfx: set[str] = set()
+            if shas_fix:
+                sfx.add(f"state:{','.join(snames)}")
             for r in srefs:
                 if r in wenz_alias_map:
                     canon = wenz_alias_map[r]
                     if canon in wenz_non_plain_inds:
                         snp.add(canon)
                     snp |= wenz_trans_deps.get(canon, set()) & wenz_non_plain_inds
+                    if canon in wenz_nc:
+                        snc.add(canon)
+                    snc |= wenz_trans_deps.get(canon, set()) & wenz_nc
+                    if canon in wenz_fix:
+                        sfx.add(canon)
+                    sfx |= wenz_trans_deps.get(canon, set()) & wenz_fix
                 elif r in lib_symbol_non_plain:
                     snp |= lib_symbol_non_plain[r]
+                    snc |= lib_symbol_non_conforming.get(r, set())
+                    sfx |= lib_symbol_fix.get(r, set())
                 elif r in state_name_to_np:
                     snp |= state_name_to_np[r]
+                    snc |= state_name_to_nc.get(r, set())
+                    sfx |= state_name_to_fix.get(r, set())
             state_non_plain_deps |= snp
+            state_non_conforming_deps |= snc
+            state_fix_deps |= sfx
             for sn in snames:
                 state_name_to_np[sn] = set(snp)
+                state_name_to_nc[sn] = set(snc)
+                state_name_to_fix[sn] = set(sfx)
             if shas_fix:
                 all_fix_items.append(
                     {"name": ",".join(snames), "en_name": ",".join(snames), "kind": "设", "file": rel}
                 )
 
+        local_fix_names = {d.name for d in file_all_decls if d.has_fix}
         local_edges: dict[str, set[str]] = {}
         direct_ext_non_plain: dict[str, set[str]] = {}
+        direct_ext_non_conforming: dict[str, set[str]] = {}
+        direct_ext_fix: dict[str, set[str]] = {}
         for d in file_all_decls:
             if d.role == "体":
                 refs: set[str] = set()
@@ -3646,6 +3780,8 @@ def audit_gwen_corpus(
 
             loc_deps: set[str] = set()
             ext_np: set[str] = set()
+            ext_nc: set[str] = set()
+            ext_fx: set[str] = set()
             for r in expanded_refs:
                 if r in file_local_alias:
                     target = file_local_alias[r]
@@ -3653,19 +3789,33 @@ def audit_gwen_corpus(
                         loc_deps.add(target)
                 elif r in state_name_to_np:
                     ext_np |= state_name_to_np[r]
+                    ext_nc |= state_name_to_nc.get(r, set())
+                    ext_fx |= state_name_to_fix.get(r, set())
                 elif r in lib_symbol_non_plain:
                     ext_np |= lib_symbol_non_plain[r]
+                    ext_nc |= lib_symbol_non_conforming.get(r, set())
+                    ext_fx |= lib_symbol_fix.get(r, set())
                 elif r in wenz_alias_map:
                     canon = wenz_alias_map[r]
                     if canon in wenz_non_plain_inds:
                         ext_np.add(canon)
                     ext_np |= wenz_trans_deps.get(canon, set()) & wenz_non_plain_inds
+                    if canon in wenz_nc:
+                        ext_nc.add(canon)
+                    ext_nc |= wenz_trans_deps.get(canon, set()) & wenz_nc
+                    if canon in wenz_fix:
+                        ext_fx.add(canon)
+                    ext_fx |= wenz_trans_deps.get(canon, set()) & wenz_fix
             # Note: in a chapter with active `设` statements (e.g. `jie_ze_er_yu.gwen`),
             # `例曰` witnesses all active `设` parameters.
             if d.kind_label == "例":
                 ext_np |= state_non_plain_deps
+                ext_nc |= state_non_conforming_deps
+                ext_fx |= state_fix_deps
             local_edges[d.name] = loc_deps
             direct_ext_non_plain[d.name] = ext_np
+            direct_ext_non_conforming[d.name] = ext_nc
+            direct_ext_fix[d.name] = ext_fx
             if d.has_fix:
                 all_fix_items.append(
                     {"name": d.name, "en_name": d.en_name, "kind": d.kind_label, "file": rel}
@@ -3684,19 +3834,33 @@ def audit_gwen_corpus(
             return blockers
 
         def non_conforming_blockers(decl_name: str) -> set[str]:
-            blockers: set[str] = set()
+            blockers = set(direct_ext_non_conforming.get(decl_name, set()))
             if decl_name in local_non_conforming_inds:
-                blockers.add(decl_name)
+                blockers.add(f"local:{decl_name}")
             for dep in local_trans.get(decl_name, set()):
+                blockers |= direct_ext_non_conforming.get(dep, set())
                 if dep in local_non_conforming_inds:
-                    blockers.add(dep)
+                    blockers.add(f"local:{dep}")
+            return blockers
+
+        def fix_blockers(decl_name: str) -> set[str]:
+            blockers = set(direct_ext_fix.get(decl_name, set()))
+            if decl_name in local_fix_names:
+                blockers.add(f"local:{decl_name}")
+            for dep in local_trans.get(decl_name, set()):
+                blockers |= direct_ext_fix.get(dep, set())
+                if dep in local_fix_names:
+                    blockers.add(f"local:{dep}")
             return blockers
 
         f_inds_local_plain = sum(1 for r in file_ind_reports if r["fits_xing_unified_meta_local"])
         f_inds_trans_plain = 0
+        f_inds_after = 0
         for r in file_ind_reports:
+            if r["conforms_ind_desc"] and not non_conforming_blockers(r["name"]) and not fix_blockers(r["name"]):
+                f_inds_after += 1
             if r["fits_xing_unified_meta_local"]:
-                blk = non_plain_blockers(r["name"])
+                blk = non_plain_blockers(r["name"]) | fix_blockers(r["name"])
                 if not blk:
                     f_inds_trans_plain += 1
                 else:
@@ -3704,12 +3868,24 @@ def audit_gwen_corpus(
                         {"name": r["name"], "en_name": r["en_name"], "file": rel, "blocked_by": sorted(blk)}
                     )
 
-        f_laws_before = [d for d in gast.theorems if not non_plain_blockers(d.name) and not d.has_fix]
-        f_laws_after = [d for d in gast.theorems if not non_conforming_blockers(d.name) and not d.has_fix]
-        f_defs_before = [d for d in gast.defs if not non_plain_blockers(d.name) and not d.has_fix]
-        f_defs_after = [d for d in gast.defs if not non_conforming_blockers(d.name) and not d.has_fix]
-        f_ex_before = [d for d in gast.examples if not non_plain_blockers(d.name) and not d.has_fix]
-        f_ex_after = [d for d in gast.examples if not non_conforming_blockers(d.name) and not d.has_fix]
+        f_laws_before = [
+            d for d in gast.theorems if not non_plain_blockers(d.name) and not fix_blockers(d.name)
+        ]
+        f_laws_after = [
+            d for d in gast.theorems if not non_conforming_blockers(d.name) and not fix_blockers(d.name)
+        ]
+        f_defs_before = [
+            d for d in gast.defs if not non_plain_blockers(d.name) and not fix_blockers(d.name)
+        ]
+        f_defs_after = [
+            d for d in gast.defs if not non_conforming_blockers(d.name) and not fix_blockers(d.name)
+        ]
+        f_ex_before = [
+            d for d in gast.examples if not non_plain_blockers(d.name) and not fix_blockers(d.name)
+        ]
+        f_ex_after = [
+            d for d in gast.examples if not non_conforming_blockers(d.name) and not fix_blockers(d.name)
+        ]
 
         for d in f_laws_before:
             laws_before_list.append({"name": d.name, "en_name": d.en_name, "file": rel})
@@ -3720,6 +3896,7 @@ def audit_gwen_corpus(
         total_states += sum(len(s[0]) for s in gast.states)
         total_inds_local_plain += f_inds_local_plain
         total_inds_trans_plain += f_inds_trans_plain
+        total_inds_after += f_inds_after
         total_laws_before += len(f_laws_before)
         total_laws_after += len(f_laws_after)
         total_defs_before += len(f_defs_before)
@@ -3748,7 +3925,7 @@ def audit_gwen_corpus(
     total_decls = total_inds + total_defs + total_laws + total_examples
     total_items_before = total_inds_trans_plain + total_defs_before + total_laws_before + total_examples_before
     total_items_after = (
-        ind_summary["ind_desc_conforming"]["count"]
+        total_inds_after
         + total_defs_after
         + total_laws_after
         + total_examples_after
@@ -3780,7 +3957,7 @@ def audit_gwen_corpus(
             },
             "after_xing_desc": {
                 "inductive_families_covered": _format_share(
-                    ind_summary["ind_desc_conforming"]["count"], total_inds
+                    total_inds_after, total_inds
                 ),
                 "defs_covered": _format_share(total_defs_after, total_defs),
                 "laws_covered": _format_share(total_laws_after, total_laws),
@@ -3797,11 +3974,23 @@ def audit_gwen_corpus(
 
 def run_full_audit(repo_root: Path) -> dict[str, Any]:
     """Run the complete KERNEL-0 §2.3 IndDesc audit across both .wenz and .gwen corpora."""
-    wenz_res, wenz_sym_to_decl, wenz_trans_deps, wenz_non_plain_inds, wenz_decl_env = (
-        audit_wenz_corpus(repo_root)
-    )
+    (
+        wenz_res,
+        wenz_sym_to_decl,
+        wenz_trans_deps,
+        wenz_non_plain_inds,
+        wenz_non_conforming_inds,
+        wenz_fix_names,
+        wenz_decl_env,
+    ) = audit_wenz_corpus(repo_root)
     gwen_res = audit_gwen_corpus(
-        repo_root, wenz_sym_to_decl, wenz_trans_deps, wenz_non_plain_inds, wenz_decl_env
+        repo_root,
+        wenz_sym_to_decl,
+        wenz_trans_deps,
+        wenz_non_plain_inds,
+        wenz_decl_env,
+        wenz_non_conforming_inds=wenz_non_conforming_inds,
+        wenz_fix_names=wenz_fix_names,
     )
 
     combined_families = wenz_res["families"] + gwen_res["families"]
@@ -3858,7 +4047,7 @@ def render_markdown_table(report: dict[str, Any]) -> str:
     lines = [
         "# KERNEL-0 §2.3 `IndDesc` Corpus Coverage Audit",
         "",
-        f"- Overall `ok`: `{report['ok']}` (non-conforming families: `{c['ind_desc_non_conforming_count']}`, `Fix` items: `{c['fix_items_count']}`)",
+        f"- Overall `ok`: `{report['ok']}` (non-conforming families: `{c['ind_desc_non_conforming_count']}`, `Fix` items: `{c['fix_items_count']}`; measures structural/dependency conformance to `IndDesc`, not full Lean type-checking)",
         "",
         "| Metric | `.wenz` (5 native files) | `.gwen` (21 general files) | Combined |",
         "|---|---:|---:|---:|",
