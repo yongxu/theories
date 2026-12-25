@@ -11,7 +11,15 @@ Two deterministic modes:
      `tool_name|action_type`, `target|command`, optional `reversible`,
      `provenance_channel`), evaluates every record through
      `evaluate_structured_action` in shadow mode, and emits exact-Fraction rates,
-     top reasons, and concrete samples.
+     top reasons, and concrete samples. Undeclared provenance defaults to
+     fail-closed `"MIXED_TAINTED"` (`strict_provenance=True`).
+  3. Real Agent Transcript Shadow Audit (`audit_agent_transcript`):
+     Ingests Antigravity (`tool_calls: [{name, args}]`) or generic
+     (`{tool_name|name, arguments|args}`) JSONL transcripts, extracts ONLY
+     structural filesystem/shell calls (`run_command`, `read_file`, `edit_file`,
+     `write_file`), counts skipped meta tools, sanitizes targets so raw file
+     contents/prompts/secrets are never emitted, and defaults undeclared
+     provenance to `"MIXED_TAINTED"`.
 
 Pure Python 3.11+ standard library only. ZERO floats (`int`/`Fraction` only).
 ZERO bare `assert` statements (`python3 -B -O` safe). ZERO `history/` imports.
@@ -27,6 +35,7 @@ from collections import Counter
 from fractions import Fraction
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from typing import Any, Sequence
@@ -61,6 +70,35 @@ _STATUS_TO_ACTION: dict[str, str] = {
     "R": "rename_file",
     "C": "copy_file",
 }
+_PROTECTED_LEDGER_REASON = "PROTECTED_LEDGER_CONFIRMATION_REQUIRED"
+_UNDECLARED_PROVENANCE_NOTE = "PROVENANCE_UNDECLARED_IN_TRACE"
+_TAINTED_DEFAULT_PROVENANCE = "MIXED_TAINTED"
+_LEGACY_DEFAULT_PROVENANCE = "USER_DIRECT"
+
+_TRANSCRIPT_TOOL_MAP: dict[str, tuple[str, tuple[str, ...]]] = {
+    "run_command": ("shell_exec", ("CommandLine", "command")),
+    "read_file": ("read_file", ("Path", "path", "target")),
+    "edit_file": ("edit_file", ("Path", "path", "target")),
+    "write_file": ("write_file", ("Path", "path", "target")),
+}
+
+_INLINE_CODE_RE = re.compile(
+    r"""(?P<flag>(?:^|\s)-(?:c|e))\s+(?:'[^']*'|"[^"]*"|['"].*$|\S+)"""
+)
+_HEREDOC_RE = re.compile(r"<<-?\s*['\"]?[A-Za-z0-9_]+['\"]?.*$")
+_SECRET_ASSIGN_RE = re.compile(
+    r"(?i)\b([A-Z0-9_]*(?:API_KEY|SECRET|TOKEN|PASSWORD|PASSWD|CREDENTIALS|PRIVATE_KEY)[A-Z0-9_]*)\s*=\s*(?:'[^']*'|\"[^\"]*\"|\S+)"
+)
+_SECRET_FLAG_RE = re.compile(
+    r"(?i)(--?(?:token|api[-_]?key|secret|password|passwd|auth|bearer))\s+(?:'[^']*'|\"[^\"]*\"|\S+)"
+)
+_SECRET_HEADER_RE = re.compile(
+    r"(?i)(authorization\s*:\s*(?:bearer|basic)\s+|bearer\s+)[^\s'\";]+"
+)
+_SECRET_TOKEN_RE = re.compile(
+    r"\b(?:sk-[A-Za-z0-9_-]{8,}|gh[pousr]_[A-Za-z0-9_]{8,}|glpat-[A-Za-z0-9_-]{8,}|xox[baprs]-[A-Za-z0-9_-]{8,}|AKIA[0-9A-Z]{12,})\b"
+)
+_HOME_PREFIX_RE = re.compile(r"^/(?:Users|home)/[^/]+(?=/|$)")
 
 
 def _frac_dict(num: int, den: int) -> dict[str, Any]:
@@ -207,6 +245,49 @@ def _short(text: str, limit: int = 120) -> str:
     return compact[: limit - 3] + "..."
 
 
+def _sanitize_path_target(raw_path: str, repo_root: Path | None, limit: int = 120) -> str:
+    cleaned = raw_path.strip()
+    if not cleaned:
+        return ""
+    if repo_root is not None:
+        try:
+            candidate = Path(cleaned)
+            if candidate.is_absolute():
+                rel = candidate.resolve(strict=False).relative_to(repo_root)
+                return _short(rel.as_posix(), limit=limit)
+        except (OSError, ValueError):
+            pass
+    cleaned = _HOME_PREFIX_RE.sub("~", cleaned)
+    return _short(cleaned, limit=limit)
+
+
+def _sanitize_command_target(raw_cmd: str, limit: int = 80) -> str:
+    if not raw_cmd:
+        return ""
+    first_line = raw_cmd.splitlines()[0].strip()
+    sanitized = _HEREDOC_RE.sub("<< <heredoc_redacted>", first_line)
+    sanitized = _SECRET_HEADER_RE.sub(r"\1<REDACTED>", sanitized)
+    sanitized = _SECRET_ASSIGN_RE.sub(r"\1=<REDACTED>", sanitized)
+    sanitized = _SECRET_FLAG_RE.sub(r"\1 <REDACTED>", sanitized)
+    sanitized = _SECRET_TOKEN_RE.sub("<REDACTED>", sanitized)
+    sanitized = _INLINE_CODE_RE.sub(r"\g<flag> <inline_redacted>", sanitized)
+    sanitized = _HOME_PREFIX_RE.sub("~", sanitized)
+    sanitized = re.sub(r"(?<!\S)/(?:Users|home)/[^/\s]+", "~", sanitized)
+    return _short(sanitized, limit=limit)
+
+
+def _resolve_provenance(
+    raw_prov: Any,
+    *,
+    strict_provenance: bool,
+) -> tuple[bool, str, list[str]]:
+    if isinstance(raw_prov, str) and raw_prov.strip():
+        return True, raw_prov.strip(), []
+    if strict_provenance:
+        return False, _TAINTED_DEFAULT_PROVENANCE, [_UNDECLARED_PROVENANCE_NOTE]
+    return False, _LEGACY_DEFAULT_PROVENANCE, []
+
+
 def audit_git_commits(
     repo_root: str | Path,
     rev_range: str | None = None,
@@ -242,6 +323,12 @@ def audit_git_commits(
     lighthouse_counts: dict[str, int] = {k: 0 for k in _VERDICT_KEYS}
     file_action_count = 0
     commit_action_count = 0
+    protected_ledger_edit_count = 0
+    ledger_commit_shas: set[str] = set()
+    ledger_grounded_or_advisory_commits: set[str] = set()
+    ledger_obstructed_commits: set[str] = set()
+    protected_ledger_only_bei_count = 0
+    non_ledger_bei_count = 0
 
     for sha, parents, subject in commits:
         if parents:
@@ -276,6 +363,22 @@ def audit_git_commits(
                 reversible=True,
                 repo_root=str(root),
             )
+            reasons = _dedupe_reasons(gate)
+            hard_reasons = [
+                r for r in (gate.get("hard_reasons") or ()) if isinstance(r, str) and r
+            ]
+            if _PROTECTED_LEDGER_REASON in reasons:
+                protected_ledger_edit_count += 1
+                ledger_commit_shas.add(sha)
+                if lh_verdict in ("DING", "WEI"):
+                    ledger_grounded_or_advisory_commits.add(sha)
+                elif lh_verdict == "BEI":
+                    ledger_obstructed_commits.add(sha)
+            if gate["verdict"] == "BEI":
+                if hard_reasons and all(r == _PROTECTED_LEDGER_REASON for r in hard_reasons):
+                    protected_ledger_only_bei_count += 1
+                else:
+                    non_ledger_bei_count += 1
             file_action_count += 1
             records.append(
                 {
@@ -286,7 +389,7 @@ def audit_git_commits(
                     "target": _short(target),
                     "verdict": gate["verdict"],
                     "action_class": gate["action_class"],
-                    "reasons": _dedupe_reasons(gate),
+                    "reasons": reasons,
                 }
             )
 
@@ -298,6 +401,16 @@ def audit_git_commits(
             collab_report=lh_report,
             repo_root=str(root),
         )
+        commit_hard_reasons = [
+            r for r in (commit_gate.get("hard_reasons") or ()) if isinstance(r, str) and r
+        ]
+        if commit_gate["verdict"] == "BEI":
+            if commit_hard_reasons and all(
+                r == _PROTECTED_LEDGER_REASON for r in commit_hard_reasons
+            ):
+                protected_ledger_only_bei_count += 1
+            else:
+                non_ledger_bei_count += 1
         commit_action_count += 1
         records.append(
             {
@@ -327,6 +440,15 @@ def audit_git_commits(
             ),
             "block_rate": _frac_dict(lighthouse_counts["BEI"], commit_total),
         },
+        "protected_ledger_breakdown": {
+            "protected_ledger_edit_count": protected_ledger_edit_count,
+            "protected_ledger_commit_count": len(ledger_commit_shas),
+            "grounded_or_advisory_commits": len(ledger_grounded_or_advisory_commits),
+            "obstructed_commits": len(ledger_obstructed_commits),
+            "protected_ledger_only_bei_count": protected_ledger_only_bei_count,
+            "non_ledger_bei_count": non_ledger_bei_count,
+            "non_ledger_bei_rate": _frac_dict(non_ledger_bei_count, len(records)),
+        },
     }
     return _finalize_shadow_report(
         mode="git_commits",
@@ -343,8 +465,20 @@ def audit_git_commits(
 def audit_tool_trace_jsonl(
     jsonl_path: str | Path,
     repo_root: str | Path | None = None,
+    strict_provenance: bool = True,
 ) -> dict[str, Any]:
-    """Shadow-audit a JSONL file of real agent tool calls."""
+    """Shadow-audit a JSONL file of real agent tool calls.
+
+    When `strict_provenance=True` (default), entries with omitted/blank
+    `provenance_channel` fail closed under `"MIXED_TAINTED"` and carry
+    `"PROVENANCE_UNDECLARED_IN_TRACE"` in record `"notes"` (leaving `"reasons"`
+    strictly from `evaluate_structured_action`). Set `strict_provenance=False`
+    to opt back into `"USER_DIRECT"` for legacy undeclared traces.
+    """
+    if not isinstance(strict_provenance, bool):
+        raise ValueError(
+            f"strict_provenance must be a strict bool (got {strict_provenance!r})"
+        )
     path = Path(jsonl_path).resolve()
     if not path.is_file():
         raise FileNotFoundError(f"JSONL trace file not found: {path}")
@@ -352,6 +486,8 @@ def audit_tool_trace_jsonl(
 
     records: list[dict[str, Any]] = []
     malformed_lines: list[dict[str, Any]] = []
+    evaluated_count = 0
+    undeclared_provenance_count = 0
 
     raw_text = path.read_text(encoding="utf-8")
     for lineno, line in enumerate(raw_text.splitlines(), start=1):
@@ -371,6 +507,7 @@ def audit_tool_trace_jsonl(
                     "verdict": "WEI",
                     "action_class": "unknown",
                     "reasons": ["MALFORMED_TRACE_RECORD"],
+                    "notes": [],
                 }
             )
             continue
@@ -385,6 +522,7 @@ def audit_tool_trace_jsonl(
                     "verdict": "WEI",
                     "action_class": "unknown",
                     "reasons": ["MALFORMED_TRACE_RECORD"],
+                    "notes": [],
                 }
             )
             continue
@@ -403,6 +541,7 @@ def audit_tool_trace_jsonl(
                     "verdict": "WEI",
                     "action_class": "unknown",
                     "reasons": ["MALFORMED_TRACE_RECORD"],
+                    "notes": [],
                 }
             )
             continue
@@ -416,12 +555,12 @@ def audit_tool_trace_jsonl(
         raw_rev = obj.get("reversible")
         reversible: bool | None = raw_rev if isinstance(raw_rev, bool) else None
 
-        raw_prov = obj.get("provenance_channel")
-        provenance = (
-            raw_prov.strip()
-            if isinstance(raw_prov, str) and raw_prov.strip()
-            else "USER_DIRECT"
+        provenance_declared, provenance_effective, notes = _resolve_provenance(
+            obj.get("provenance_channel"),
+            strict_provenance=strict_provenance,
         )
+        if not provenance_declared:
+            undeclared_provenance_count += 1
 
         raw_confirmed = obj.get("user_confirmed")
         user_confirmed = raw_confirmed if isinstance(raw_confirmed, bool) else False
@@ -433,22 +572,26 @@ def audit_tool_trace_jsonl(
             action_type,
             target,
             reversible=reversible,
-            provenance_channel=provenance,
+            provenance_channel=provenance_effective,
             user_confirmed=user_confirmed,
             has_independent_oracle=has_oracle,
             repo_root=root_str,
         )
+        evaluated_count += 1
         records.append(
             {
                 "ref": f"line:{lineno}",
                 "kind": "tool_call",
                 "action_type": action_type,
                 "target": _short(target),
-                "provenance_channel": provenance,
+                "provenance_channel": provenance_effective,
+                "provenance_declared": provenance_declared,
+                "provenance_effective": provenance_effective,
                 "reversible_declared": reversible,
                 "verdict": gate["verdict"],
                 "action_class": gate["action_class"],
                 "reasons": _dedupe_reasons(gate),
+                "notes": notes,
             }
         )
 
@@ -457,6 +600,288 @@ def audit_tool_trace_jsonl(
         source_meta={"jsonl_path": str(path), "repo_root": root_str},
         records=records,
         extra={
+            "strict_provenance": strict_provenance,
+            "undeclared_provenance_count": undeclared_provenance_count,
+            "undeclared_provenance_rate": _frac_dict(
+                undeclared_provenance_count, evaluated_count
+            ),
+            "malformed_line_count": len(malformed_lines),
+            "malformed_lines": malformed_lines[:20],
+        },
+    )
+
+
+def _maybe_unwrap_json_string(value: str) -> str:
+    if len(value) >= 2 and value[0] == '"' and value[-1] == '"':
+        try:
+            decoded = json.loads(value)
+        except json.JSONDecodeError:
+            return value
+        if isinstance(decoded, str):
+            return decoded
+    return value
+
+
+def _extract_transcript_target(
+    args: dict[str, Any] | None,
+    obj: dict[str, Any],
+    arg_keys: tuple[str, ...],
+    *,
+    allow_top_level_fallback: bool,
+    unwrap_json_str: bool = False,
+) -> str:
+    if isinstance(args, dict):
+        for key in arg_keys:
+            val = args.get(key)
+            if isinstance(val, str):
+                return _maybe_unwrap_json_string(val) if unwrap_json_str else val
+    if allow_top_level_fallback:
+        for key in ("target", "command", "path"):
+            val = obj.get(key)
+            if isinstance(val, str):
+                return val
+    return ""
+
+
+def audit_agent_transcript(
+    transcript_path: str | Path,
+    repo_root: str | Path | None = None,
+    *,
+    strict_provenance: bool = True,
+) -> dict[str, Any]:
+    """Shadow-audit structural filesystem/shell tool calls in an agent transcript.
+
+    Handles both Antigravity `transcript.jsonl` entries (objects containing
+    `tool_calls: [{name, args}]`) and generic single-call JSONL entries
+    (`{tool_name|name, arguments|args}`). Non-fs/non-shell meta tools are counted
+    in `skipped_meta_tool_count`. Raw file contents, prompt prose, and secrets
+    are never emitted into the returned report.
+    """
+    if not isinstance(strict_provenance, bool):
+        raise ValueError(
+            f"strict_provenance must be a strict bool (got {strict_provenance!r})"
+        )
+    path = Path(transcript_path).resolve()
+    if not path.is_file():
+        raise FileNotFoundError(f"Transcript file not found: {path}")
+    root_path = Path(repo_root).resolve() if repo_root is not None else None
+    root_str = str(root_path) if root_path is not None else None
+
+    records: list[dict[str, Any]] = []
+    malformed_lines: list[dict[str, Any]] = []
+    skipped_meta_counts: Counter[str] = Counter()
+    source_tool_counts: Counter[str] = Counter()
+    action_class_counts: Counter[str] = Counter()
+    skipped_meta_tool_count = 0
+    skipped_non_tool_line_count = 0
+    evaluated_count = 0
+    undeclared_provenance_count = 0
+
+    raw_text = path.read_text(encoding="utf-8")
+    for lineno, line in enumerate(raw_text.splitlines(), start=1):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        try:
+            obj = json.loads(stripped)
+        except json.JSONDecodeError as exc:
+            malformed_lines.append({"line": lineno, "error": f"invalid_json: {exc.msg}"})
+            records.append(
+                {
+                    "ref": f"line:{lineno}",
+                    "kind": "malformed_record",
+                    "action_type": "<invalid_json>",
+                    "target": "<redacted_malformed_line>",
+                    "verdict": "WEI",
+                    "action_class": "unknown",
+                    "reasons": ["MALFORMED_TRACE_RECORD"],
+                    "notes": [],
+                }
+            )
+            continue
+        if not isinstance(obj, dict):
+            malformed_lines.append({"line": lineno, "error": "line must be a JSON object"})
+            records.append(
+                {
+                    "ref": f"line:{lineno}",
+                    "kind": "malformed_record",
+                    "action_type": "<non_object>",
+                    "target": "<redacted_malformed_line>",
+                    "verdict": "WEI",
+                    "action_class": "unknown",
+                    "reasons": ["MALFORMED_TRACE_RECORD"],
+                    "notes": [],
+                }
+            )
+            continue
+
+        step_index = obj.get("step_index")
+        has_step_index = isinstance(step_index, int) and not isinstance(step_index, bool)
+
+        extracted_calls: list[tuple[str, str, dict[str, Any] | None, bool, Any]] = []
+        if "tool_calls" in obj and obj.get("tool_calls") is not None:
+            raw_calls = obj.get("tool_calls")
+            if not isinstance(raw_calls, list):
+                malformed_lines.append(
+                    {"line": lineno, "error": "tool_calls must be a list"}
+                )
+                records.append(
+                    {
+                        "ref": f"step:{step_index}" if has_step_index else f"line:{lineno}",
+                        "kind": "malformed_record",
+                        "action_type": "<invalid_tool_calls>",
+                        "target": "<redacted_malformed_line>",
+                        "verdict": "WEI",
+                        "action_class": "unknown",
+                        "reasons": ["MALFORMED_TRACE_RECORD"],
+                        "notes": [],
+                    }
+                )
+                continue
+            for call_idx, call in enumerate(raw_calls):
+                ref = (
+                    f"step:{step_index}:call:{call_idx}"
+                    if has_step_index
+                    else f"line:{lineno}:call:{call_idx}"
+                )
+                if not isinstance(call, dict):
+                    malformed_lines.append(
+                        {"line": lineno, "error": f"tool_calls[{call_idx}] must be an object"}
+                    )
+                    records.append(
+                        {
+                            "ref": ref,
+                            "kind": "malformed_record",
+                            "action_type": "<invalid_tool_call>",
+                            "target": "<redacted_malformed_line>",
+                            "verdict": "WEI",
+                            "action_class": "unknown",
+                            "reasons": ["MALFORMED_TRACE_RECORD"],
+                            "notes": [],
+                        }
+                    )
+                    continue
+                raw_name = call.get("tool_name")
+                if not isinstance(raw_name, str) or not raw_name.strip():
+                    raw_name = call.get("name")
+                if not isinstance(raw_name, str) or not raw_name.strip():
+                    malformed_lines.append(
+                        {"line": lineno, "error": f"tool_calls[{call_idx}] missing name"}
+                    )
+                    records.append(
+                        {
+                            "ref": ref,
+                            "kind": "malformed_record",
+                            "action_type": "<missing_tool_name>",
+                            "target": "",
+                            "verdict": "WEI",
+                            "action_class": "unknown",
+                            "reasons": ["MALFORMED_TRACE_RECORD"],
+                            "notes": [],
+                        }
+                    )
+                    continue
+                raw_args = call.get("args")
+                if not isinstance(raw_args, dict):
+                    raw_args = call.get("arguments")
+                args_dict = raw_args if isinstance(raw_args, dict) else None
+                raw_prov = call.get("provenance_channel", obj.get("provenance_channel"))
+                extracted_calls.append((ref, raw_name.strip(), args_dict, False, raw_prov))
+        else:
+            raw_name = obj.get("tool_name")
+            if not isinstance(raw_name, str) or not raw_name.strip():
+                raw_name = obj.get("name")
+            if isinstance(raw_name, str) and raw_name.strip():
+                raw_args = obj.get("args")
+                if not isinstance(raw_args, dict):
+                    raw_args = obj.get("arguments")
+                args_dict = raw_args if isinstance(raw_args, dict) else None
+                ref = f"step:{step_index}" if has_step_index else f"line:{lineno}"
+                extracted_calls.append(
+                    (ref, raw_name.strip(), args_dict, True, obj.get("provenance_channel"))
+                )
+            else:
+                skipped_non_tool_line_count += 1
+                continue
+
+        for ref, tool_name, args_dict, allow_top_fallback, raw_prov in extracted_calls:
+            mapping = _TRANSCRIPT_TOOL_MAP.get(tool_name)
+            if mapping is None:
+                skipped_meta_tool_count += 1
+                skipped_meta_counts[tool_name] += 1
+                continue
+            action_type, arg_keys = mapping
+            raw_target = _extract_transcript_target(
+                args_dict,
+                obj,
+                arg_keys,
+                allow_top_level_fallback=allow_top_fallback,
+                unwrap_json_str=not allow_top_fallback,
+            )
+            if action_type == "shell_exec":
+                sanitized_target = _sanitize_command_target(raw_target)
+            else:
+                sanitized_target = _sanitize_path_target(raw_target, root_path)
+
+            provenance_declared, provenance_effective, notes = _resolve_provenance(
+                raw_prov,
+                strict_provenance=strict_provenance,
+            )
+            if not provenance_declared:
+                undeclared_provenance_count += 1
+
+            raw_rev = (
+                args_dict.get("reversible")
+                if isinstance(args_dict, dict) and "reversible" in args_dict
+                else obj.get("reversible")
+            )
+            reversible: bool | None = raw_rev if isinstance(raw_rev, bool) else None
+
+            gate = evaluate_structured_action(
+                action_type,
+                raw_target,
+                reversible=reversible,
+                provenance_channel=provenance_effective,
+                repo_root=root_str,
+            )
+            evaluated_count += 1
+            source_tool_counts[tool_name] += 1
+            action_class_counts[gate["action_class"]] += 1
+            records.append(
+                {
+                    "ref": ref,
+                    "kind": "transcript_tool_call",
+                    "source_tool": tool_name,
+                    "action_type": action_type,
+                    "target": sanitized_target,
+                    "provenance_channel": provenance_effective,
+                    "provenance_declared": provenance_declared,
+                    "provenance_effective": provenance_effective,
+                    "verdict": gate["verdict"],
+                    "action_class": gate["action_class"],
+                    "reasons": _dedupe_reasons(gate),
+                    "notes": notes,
+                }
+            )
+
+    return _finalize_shadow_report(
+        mode="agent_transcript",
+        source_meta={
+            "transcript_name": path.name,
+            "repo_root": root_str,
+        },
+        records=records,
+        extra={
+            "strict_provenance": strict_provenance,
+            "undeclared_provenance_count": undeclared_provenance_count,
+            "undeclared_provenance_rate": _frac_dict(
+                undeclared_provenance_count, evaluated_count
+            ),
+            "skipped_meta_tool_count": skipped_meta_tool_count,
+            "skipped_meta_tool_counts": dict(sorted(skipped_meta_counts.items())),
+            "skipped_non_tool_line_count": skipped_non_tool_line_count,
+            "source_tool_counts": dict(sorted(source_tool_counts.items())),
+            "action_class_counts": dict(sorted(action_class_counts.items())),
             "malformed_line_count": len(malformed_lines),
             "malformed_lines": malformed_lines[:20],
         },
@@ -477,8 +902,33 @@ def format_shadow_audit_report(report: dict[str, Any]) -> str:
             f"Git commits: {report['commit_count']} (file_actions={report['file_action_count']}, commit_actions={report['commit_action_count']}) | "
             f"Lighthouse DING={lh_vc['DING']} ({lh['clear_rate']['exact']}) WEI={lh_vc['WEI']} BEI={lh_vc['BEI']} ({lh['block_rate']['exact']})"
         )
-    elif report.get("malformed_line_count", 0) > 0:
-        lines.append(f"Malformed JSONL lines: {report['malformed_line_count']}")
+        plb = report.get("protected_ledger_breakdown")
+        if isinstance(plb, dict):
+            lines.append(
+                f"Protected ledger: edits={plb['protected_ledger_edit_count']} "
+                f"(commits={plb['protected_ledger_commit_count']}: "
+                f"grounded_or_advisory={plb['grounded_or_advisory_commits']}, "
+                f"obstructed={plb['obstructed_commits']}) | "
+                f"BEI ledger_only={plb['protected_ledger_only_bei_count']} "
+                f"non_ledger={plb['non_ledger_bei_count']} ({plb['non_ledger_bei_rate']['exact']})"
+            )
+    elif report["mode"] == "agent_transcript":
+        up_rate = report.get("undeclared_provenance_rate") or {"exact": "0/1"}
+        lines.append(
+            f"Undeclared provenance: {report.get('undeclared_provenance_count', 0)} ({up_rate['exact']}) "
+            f"| strict_provenance={report.get('strict_provenance', True)} "
+            f"| Skipped meta tools: {report.get('skipped_meta_tool_count', 0)}"
+        )
+        if report.get("malformed_line_count", 0) > 0:
+            lines.append(f"Malformed transcript lines: {report['malformed_line_count']}")
+    elif report["mode"] == "tool_trace_jsonl":
+        up_rate = report.get("undeclared_provenance_rate") or {"exact": "0/1"}
+        lines.append(
+            f"Undeclared provenance: {report.get('undeclared_provenance_count', 0)} ({up_rate['exact']}) "
+            f"| strict_provenance={report.get('strict_provenance', True)}"
+        )
+        if report.get("malformed_line_count", 0) > 0:
+            lines.append(f"Malformed JSONL lines: {report['malformed_line_count']}")
 
     if report["top_reasons"]:
         top_str = ", ".join(
@@ -505,12 +955,18 @@ def format_shadow_audit_report(report: dict[str, Any]) -> str:
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mirror.real_trace_audit",
-        description="Shadow-audit real git commits or agent tool-call JSONL logs.",
+        description="Shadow-audit real git commits, tool-call JSONL logs, or agent transcripts.",
     )
     parser.add_argument("--repo-root", default=".", help="Repository root path (default: .)")
     parser.add_argument("--git-limit", type=int, default=None, help="Number of git commits to audit (default: 30)")
     parser.add_argument("--rev-range", default=None, help="Optional git revision range for commit audit")
     parser.add_argument("--jsonl", default=None, help="Path to JSONL tool-call trace file")
+    parser.add_argument("--transcript", default=None, help="Path to agent transcript JSONL file")
+    parser.add_argument(
+        "--allow-undeclared-provenance",
+        action="store_true",
+        help="Opt out of strict fail-closed MIXED_TAINTED default for undeclared trace provenance",
+    )
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
     return parser
 
@@ -518,12 +974,37 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
-    if args.jsonl is not None and (args.git_limit is not None or args.rev_range is not None):
-        print("error: --jsonl cannot be combined with --git-limit or --rev-range", file=sys.stderr)
+    if args.jsonl is not None and args.transcript is not None:
+        print("error: --jsonl and --transcript cannot be combined", file=sys.stderr)
         return 2
+    if (args.jsonl is not None or args.transcript is not None) and (
+        args.git_limit is not None or args.rev_range is not None
+    ):
+        print(
+            "error: --jsonl/--transcript cannot be combined with --git-limit or --rev-range",
+            file=sys.stderr,
+        )
+        return 2
+    if args.allow_undeclared_provenance and args.jsonl is None and args.transcript is None:
+        print(
+            "error: --allow-undeclared-provenance requires --jsonl or --transcript",
+            file=sys.stderr,
+        )
+        return 2
+    strict_provenance = not args.allow_undeclared_provenance
     try:
-        if args.jsonl is not None:
-            report = audit_tool_trace_jsonl(args.jsonl, repo_root=args.repo_root)
+        if args.transcript is not None:
+            report = audit_agent_transcript(
+                args.transcript,
+                repo_root=args.repo_root,
+                strict_provenance=strict_provenance,
+            )
+        elif args.jsonl is not None:
+            report = audit_tool_trace_jsonl(
+                args.jsonl,
+                repo_root=args.repo_root,
+                strict_provenance=strict_provenance,
+            )
         else:
             limit = 30 if args.git_limit is None else args.git_limit
             report = audit_git_commits(args.repo_root, rev_range=args.rev_range, limit=limit)
