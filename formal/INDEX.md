@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `330`
-- Axiom tiers: `221` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `90` `spine`, `220` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `333`
+- Axiom tiers: `224` strict `#[]`, `0` legacy `.injEq` exempt, `88` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `90` `spine`, `223` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `91` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -167,8 +167,10 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.GluingObstruction`](Dao/Core/Structure/GluingObstruction.lean) | Gluing Obstructions for Partial-Observation Multi-Agent Systems | — | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.GoingOn`](Dao/Core/Structure/GoingOn.lean) | What can go on for ever comes back to no less than it had | `goesOnIff`, `comesWithIff`, `hasADate` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.GroupFactorization`](Dao/Core/Structure/GroupFactorization.lean) | Carrier–Group Factorization (`归 ∘ 契 ∘ 属`), Vertical Chaining & Atom Separations | — | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Structure.HandoffQuery`](Dao/Core/Structure/HandoffQuery.lean) | Coupled events and one adaptive follow-up probe at a handoff | `coupledCellIff`, `finiteOneProbeCapacityIffCover`, `coupledEventScopeIff`, `eventLeakStrictlyWeakensNested`, `ticketsFourSixFourTwo` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.HeytingCoproduct`](Dao/Core/Structure/HeytingCoproduct.lean) | Heyting Coproduct Independence & Universal Property | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.HorizonAtlas`](Dao/Core/Structure/HorizonAtlas.lean) | Multi-Patch Horizon Atlas & Loop Holonomy | — | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Structure.HypergraphGluing`](Dao/Core/Structure/HypergraphGluing.lean) | Local-to-global gluing on hypergraphs, group bundles, and parity systems | `joinTreeOfferIff`, `acyclicOverlapGluesGlobalOfJoinTree`, `relCycleGluesIffDiag`, `principalBundleGluesIffCyclesTrivial`, `parityGluesIffNoContradiction`, `kConsistentParityUnsat`, `k4TseitinThreeConsistentUnsat` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.JointChoice`](Dao/Core/Structure/JointChoice.lean) | Compatible local decisions and what survives a change of partner | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.MacroUnit`](Dao/Core/Structure/MacroUnit.lean) | The Macro Unit of a Coupled Web, with a Frame | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.MutualMaking`](Dao/Core/Structure/MutualMaking.lean) | When a thing and its surroundings make each other | `needsOtherIff`, `theOtherIsMade`, `cutOffStops` | 0-ax strict `#[]` | — | extension | — |
@@ -458,6 +460,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.LearnedReading`](Dao/Alignment/Theory/LearnedReading.lean) | Did a worker have to remember which tray was corrected? | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.Lineage`](Dao/Alignment/Theory/Lineage.lean) | Descendants under common shocks | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.LocalPairing`](Dao/Alignment/Theory/LocalPairing.lean) | Can two identical carriers select exactly one writer? | — | 0-ax strict `#[]` | — | extension | `narrowed` |
+| [`Dao.Alignment.Theory.MetaRevision`](Dao/Alignment/Theory/MetaRevision.lean) | Second-Order Revision and Preservable Overturnability | `metaFiniteQuotientIff`, `metaReviewStepIffJointChoice`, `selfEndorsementDestroysMetaRevisable`, `portClosureDestroysMetaRevisable`, `handoffBreakDestroysMetaRevisable`, `metaRevisionValueUnderdetermined`, `metaRevisionPrefixWall` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.MisspecifiedInquiry`](Dao/Alignment/Theory/MisspecifiedInquiry.lean) | Misspecified Inquiry, Disagreement-Query Blindness, and Consensus-Probe Audits | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.MultiAgentCoSelection`](Dao/Alignment/Theory/MultiAgentCoSelection.lean) | Multi-Agent Co-Selection, Symmetry Breaking & Conditional Persistence | — | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.MultiSeasonRegen`](Dao/Alignment/Theory/MultiSeasonRegen.lean) | Multi-Season Regeneration (`Q6` *「山川生息之时」* & Two-Bay Fishery) | — | 0-ax strict `#[]` | — | extension | — |

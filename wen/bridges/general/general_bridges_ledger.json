@@ -931,7 +931,7 @@
       "dao": {
         "file": "formal/Dao/Alignment/Theory/MultiSeasonRegen.lean",
         "name": "Dao.Alignment.Theory.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate",
-        "source_sha256": "4430f96edb0b9024d78111a1c8ec2169a08499b5770dd0e58f4548dc083761df"
+        "source_sha256": "be1b0c39822afdbd0069c951a9d682c0507467fb3b7f565e8eb527fc56c1590d"
       },
       "export_sha256": "8786d9ff5d5e8ef68e85c7256b88ce51c029bf9690ef48cbe99b38e67d797e47",
       "guard": {
@@ -14982,7 +14982,7 @@
     "formal/Dao/Alignment/Theory/CompatBoundary.lean": "b9aedbd52e57c0d78a94ec8a38077c82b9a5cfd52ee4d219caa239d2dfdfeacc",
     "formal/Dao/Alignment/Theory/CompatCore.lean": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41",
     "formal/Dao/Alignment/Theory/CompoundingLockIn.lean": "b4e6937a56570aa53ec22d81fdd0d376532f509e5e4f0783b1843af19bbbbc35",
-    "formal/Dao/Alignment/Theory/MultiSeasonRegen.lean": "4430f96edb0b9024d78111a1c8ec2169a08499b5770dd0e58f4548dc083761df",
+    "formal/Dao/Alignment/Theory/MultiSeasonRegen.lean": "be1b0c39822afdbd0069c951a9d682c0507467fb3b7f565e8eb527fc56c1590d",
     "formal/Dao/Alignment/Theory/TimelyObservation.lean": "27b5f12deeb3d1890731f6e86065867b0be96bc5e2979201f6f5052ed863a4b7",
     "formal/Dao/Alignment/Theory/VortexAndRepair.lean": "5e50eb5674f0085e84888c79cbfea62a910eebfd8fbb26548acfecc096c519c0",
     "formal/Dao/Core/Communication/AdaptiveSerialSync.lean": "6901cab29f2bc41418921094b31b3a90226a34ed1eeeac4c5698cab6cde34404",

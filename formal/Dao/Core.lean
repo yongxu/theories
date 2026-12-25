@@ -7,7 +7,9 @@ import Dao.Core.Structure.CoupledEndogenousRevision
 import Dao.Core.Structure.GaugeAndCompositionalAtlas
 import Dao.Core.Structure.GluingObstruction
 import Dao.Core.Structure.GoingOn
+import Dao.Core.Structure.HandoffQuery
 import Dao.Core.Structure.HeytingCoproduct
+import Dao.Core.Structure.HypergraphGluing
 import Dao.Core.Structure.JointChoice
 import Dao.Core.Structure.MacroUnit
 import Dao.Core.Structure.MutualMaking

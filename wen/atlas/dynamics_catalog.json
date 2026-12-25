@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 316,
+  "total_leaf_modules": 319,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
@@ -85,6 +85,7 @@
     "Dao.Alignment.Theory.LearnedReading",
     "Dao.Alignment.Theory.Lineage",
     "Dao.Alignment.Theory.LocalPairing",
+    "Dao.Alignment.Theory.MetaRevision",
     "Dao.Alignment.Theory.MisspecifiedInquiry",
     "Dao.Alignment.Theory.MultiAgentCoSelection",
     "Dao.Alignment.Theory.MultiSeasonRegen",
@@ -272,8 +273,10 @@
     "Dao.Core.Structure.GluingObstruction",
     "Dao.Core.Structure.GoingOn",
     "Dao.Core.Structure.GroupFactorization",
+    "Dao.Core.Structure.HandoffQuery",
     "Dao.Core.Structure.HeytingCoproduct",
     "Dao.Core.Structure.HorizonAtlas",
+    "Dao.Core.Structure.HypergraphGluing",
     "Dao.Core.Structure.JointChoice",
     "Dao.Core.Structure.MacroUnit",
     "Dao.Core.Structure.MutualMaking",
@@ -576,16 +579,23 @@
       "rank": "Core",
       "family": "01_unfolding_time",
       "title": "交接与可达前像覆盖",
-      "summary": "Inter-agent handoff of source records with nonempty preimage coverage and sensor separation.",
+      "summary": "Inter-agent handoff of source records with nonempty preimage coverage and sensor separation. Coupled event-withdrawal handoffs with one adaptive probe unify cell survival, finite-cover capacity, and regime separation (4/6/4/2 on the six ticket boards).",
       "modules": [
-        "Dao.Core.Kernel.Handoff"
+        "Dao.Core.Kernel.Handoff",
+        "Dao.Core.Structure.HandoffQuery"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Handoff.Channel",
         "Dao.Core.Kernel.Handoff.Common",
         "Dao.Core.Kernel.Handoff.Covers",
         "Dao.Core.Kernel.Handoff.handoffIff",
-        "Dao.Core.Kernel.Handoff.sensorSeparation"
+        "Dao.Core.Kernel.Handoff.sensorSeparation",
+        "Dao.Core.Structure.HandoffQuery.coupledCellIff",
+        "Dao.Core.Structure.HandoffQuery.coupledSupplementIff",
+        "Dao.Core.Structure.HandoffQuery.totalFixedPickIff",
+        "Dao.Core.Structure.HandoffQuery.finiteOneProbeCapacityIffCover",
+        "Dao.Core.Structure.HandoffQuery.coupledEventScopeIff",
+        "Dao.Core.Structure.HandoffQuery.TicketBoards.ticketsFourSixFourTwo"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2877,14 +2887,15 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "生生骨架与截止履责",
-      "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance. A review must leave the ability to answer the next demand. With a finite cover of review states, checking as many rounds as the cover length suffices. Without that cover, every fixed horizon can pass while indefinite revision fails. Separate guarantees for individual reviewers can also fail on replacement. Repeated inquiry requires a correct submission after finitely many probes in each round. Finite information states and decidable finite tests with enumerable outcomes yield exact failure levels.",
+      "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance. A review must leave the ability to answer the next demand. With a finite cover of review states, checking as many rounds as the cover length suffices. Without that cover, every fixed horizon can pass while indefinite revision fails. Separate guarantees for individual reviewers can also fail on replacement. Repeated inquiry requires a correct submission after finitely many probes in each round. Finite information states and decidable finite tests with enumerable outcomes yield exact failure levels. Second-order meta-revision extends revision-depth gfp over state pairs with an external dissent-injection port, reducing single-step meta-review to JointChoice and FiniteResponse, characterizing finite-quotient convergence, and proving prefix-wall blindness and value underdetermination.",
       "modules": [
         "Dao.Alignment.Theory.CompatCore",
         "Dao.Alignment.Theory.InquiryRenewal",
         "Dao.Alignment.Theory.OpenDuties",
         "Dao.Alignment.Theory.Retry",
         "Dao.Alignment.Theory.ReviewDepth",
-        "Dao.Alignment.Theory.Revision"
+        "Dao.Alignment.Theory.Revision",
+        "Dao.Alignment.Theory.MetaRevision"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatCore.BoundarySystem",
@@ -2903,7 +2914,14 @@
         "Dao.Alignment.InquiryRenewal.renewableIff",
         "Dao.Alignment.InquiryRenewal.losesIff",
         "Dao.Alignment.InquiryRenewal.finiteIff",
-        "Dao.Alignment.InquiryRenewal.notRenewableIff"
+        "Dao.Alignment.InquiryRenewal.notRenewableIff",
+        "Dao.Alignment.Theory.MetaRevision.metaRevisableIff",
+        "Dao.Alignment.Theory.MetaRevision.closedPortRefutesMetaReview",
+        "Dao.Alignment.Theory.MetaRevision.metaFiniteQuotientIff",
+        "Dao.Alignment.Theory.MetaRevision.metaReviewStepIffJointChoice",
+        "Dao.Alignment.Theory.MetaRevision.metaReviewStepIffFiniteResponse",
+        "Dao.Alignment.Theory.MetaRevision.metaRevisionValueUnderdetermined",
+        "Dao.Alignment.Theory.MetaRevision.metaRevisionPrefixWall"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -3942,11 +3960,12 @@
       "rank": "Core",
       "family": "04_boundary_gluing_feedback",
       "title": "扭曲和乐与余积不可定义",
-      "summary": "Twisted cover holonomy obstructing global gluing and intuitionistic coproduct undefinability from negation and product. Constraints supported on a tree glue when the root has a value and each value extends to every child. On a cycle of deterministic constraints a joint assignment exists exactly when going once round has a fixed point that stays inside every domain. Three agents who must all differ over two values pass every two-agent test and have no joint answer, and no shared bit repairs this.",
+      "summary": "Twisted cover holonomy obstructing global gluing and intuitionistic coproduct undefinability from negation and product. Constraints supported on a tree glue when the root has a value and each value extends to every child. On a cycle of deterministic constraints a joint assignment exists exactly when going once round has a fixed point that stays inside every domain. Three agents who must all differ over two values pass every two-agent test and have no joint answer, and no shared bit repairs this. Hypergraph gluing generalizes this to join-tree RIP elimination with additive budgets, relational cycles, full-domain principal G-bundle fundamental-cycle holonomy, GF(2) parity elimination, and parameterized k-consistent unsatisfiable parity cycles and K4 Tseitin witnesses.",
       "modules": [
         "Dao.Core.Structure.CoveringAndGluing",
         "Dao.Core.Structure.HeytingCoproduct",
-        "Dao.Core.Structure.GluingObstruction"
+        "Dao.Core.Structure.GluingObstruction",
+        "Dao.Core.Structure.HypergraphGluing"
       ],
       "lean_anchors": [
         "Dao.Core.Structure.CoveringAndGluing.CoverTwistHolonomy",
@@ -3959,7 +3978,14 @@
         "Dao.Core.Structure.GluingObstruction.cycleGluesIffHolonomyFixpoint",
         "Dao.Core.Structure.GluingObstruction.threePartyXorCycleObstruction",
         "Dao.Core.Structure.GluingObstruction.noBitRepairsXor",
-        "Dao.Core.Structure.GluingObstruction.oneBitRepairsTableIff"
+        "Dao.Core.Structure.GluingObstruction.oneBitRepairsTableIff",
+        "Dao.Core.Structure.HypergraphGluing.joinTreeBudgetIff",
+        "Dao.Core.Structure.HypergraphGluing.acyclicOverlapGluesGlobalOfJoinTree",
+        "Dao.Core.Structure.HypergraphGluing.relCycleGluesIffDiag",
+        "Dao.Core.Structure.HypergraphGluing.principalBundleGluesIffCyclesTrivial",
+        "Dao.Core.Structure.HypergraphGluing.parityGluesIffNoContradiction",
+        "Dao.Core.Structure.HypergraphGluing.kConsistentParityUnsat",
+        "Dao.Core.Structure.HypergraphGluing.k4TseitinThreeConsistentUnsat"
       ],
       "pillar": "P3",
       "wall": "W3",
