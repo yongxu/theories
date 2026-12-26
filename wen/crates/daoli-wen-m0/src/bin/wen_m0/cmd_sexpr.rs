@@ -1,4 +1,4 @@
-//! Thin CLI adapter for `wen_m0 sexpr <file|-> [--expand] [--ast] [--json]`.
+//! Thin CLI adapter for `wen_m0 sexpr <file|-> [--expand] [--ast] [--wen] [--from-wen] [--roundtrip] [--json]`.
 //!
 //! Delegates ALL Stratum C Dong-audit execution and closed-loop verdict
 //! reduction to the shared `daoli_wen_dong::audit_exec` runner inside
@@ -13,7 +13,10 @@ use daoli_wen_dong::audit_exec::{
 use daoli_wen_dong::probe_split::{DeadlineSpec, StancePreference, WorldTrace, YuanStance};
 use daoli_wen_dong::{ItemAt, Pool};
 use daoli_wen_m0::push_json_escaped;
-use daoli_wen_skin::sexpr::{compile_sexpr, op_ast_to_json, render_op_ast, AuditDirective};
+use daoli_wen_skin::sexpr::{
+    compile_sexpr, compile_wen_zh, op_ast_to_json, parse_wen_zh, print_wen_zh, render_op_ast,
+    AuditDirective, SexprCompileResult,
+};
 use daoli_wen_skin::{SkinSideTable, WallTag};
 use daoli_wen_ti::{Fuel, Wall};
 
@@ -58,18 +61,65 @@ fn param_names_of(table: &SkinSideTable, at: ItemAt) -> Vec<String> {
     table.item_names(at.face, at.item).map(|n| n.params.clone()).unwrap_or_default()
 }
 
+fn verify_roundtrip(orig: &SexprCompileResult, rendered_wen_zh: &str) -> Result<(), String> {
+    let rt = compile_wen_zh(rendered_wen_zh)
+        .map_err(|e| format!("round-trip re-compile failed: {e}"))?;
+    if orig.bundle.chapters.len() != rt.bundle.chapters.len() {
+        return Err(format!(
+            "round-trip chapter count drift: {} vs {}",
+            orig.bundle.chapters.len(),
+            rt.bundle.chapters.len()
+        ));
+    }
+    if orig.operators_sha256 != rt.operators_sha256 {
+        return Err(format!(
+            "round-trip operators_sha256 drift: {} vs {}",
+            orig.operators_sha256, rt.operators_sha256
+        ));
+    }
+    for (c0, c1) in orig.bundle.chapters.iter().zip(rt.bundle.chapters.iter()) {
+        if c0.id != c1.id
+            || c0.face_hex != c1.face_hex
+            || c0.root_hex != c1.root_hex
+            || c0.wall_bits != c1.wall_bits
+            || !c1.dual_edition_verified
+        {
+            return Err(format!(
+                "round-trip hash drift on `{}`: face {} vs {}, root {} vs {}, wall_bits 0x{:02x} vs 0x{:02x}, dual={}",
+                c0.id,
+                c0.face_hex,
+                c1.face_hex,
+                c0.root_hex,
+                c1.root_hex,
+                c0.wall_bits,
+                c1.wall_bits,
+                c1.dual_edition_verified
+            ));
+        }
+    }
+    Ok(())
+}
+
 pub fn cmd_sexpr(args: &[String]) -> i32 {
     let mut path: Option<String> = None;
     let mut include_expand = false;
     let mut include_ast = false;
+    let mut include_wen = false;
+    let mut from_wen = false;
+    let mut do_roundtrip = false;
     let mut as_json = false;
     for a in args {
         match a.as_str() {
             "--expand" => include_expand = true,
             "--ast" => include_ast = true,
+            "--wen" => include_wen = true,
+            "--from-wen" => from_wen = true,
+            "--roundtrip" => do_roundtrip = true,
             "--json" => as_json = true,
             "--help" | "-h" => {
-                eprintln!("usage: wen_m0 sexpr <file|-> [--expand] [--ast] [--json]");
+                eprintln!(
+                    "usage: wen_m0 sexpr <file|-> [--expand] [--ast] [--wen] [--from-wen] [--roundtrip] [--json]"
+                );
                 return 0;
             }
             s if s.starts_with('-') && s != "-" => {
@@ -96,7 +146,11 @@ pub fn cmd_sexpr(args: &[String]) -> i32 {
             return 2;
         }
     };
-    let mut res = match compile_sexpr(&src) {
+    let mut res = match if from_wen {
+        compile_wen_zh(&src)
+    } else {
+        compile_sexpr(&src)
+    } {
         Ok(r) => r,
         Err(e) => {
             if as_json {
@@ -113,6 +167,48 @@ pub fn cmd_sexpr(args: &[String]) -> i32 {
             return 1;
         }
     };
+
+    let rendered_wen_zh = if include_wen || do_roundtrip {
+        let printed = if from_wen {
+            parse_wen_zh(&src).and_then(|canonical_sexpr| print_wen_zh(&canonical_sexpr))
+        } else {
+            print_wen_zh(&src)
+        };
+        match printed {
+            Ok(w) => Some(w),
+            Err(e) => {
+                if as_json {
+                    let op = e.operator.as_deref().map(jstr).unwrap_or_else(|| "null".to_string());
+                    let sl = e.slot.as_deref().map(jstr).unwrap_or_else(|| "null".to_string());
+                    println!(
+                        "{{\"schema\":\"wen-sexpr-bundle/v1\",\"ok\":false,\"code\":{},\"operator\":{op},\"slot\":{sl},\"msg\":{}}}",
+                        jstr(e.code),
+                        jstr(&e.msg)
+                    );
+                } else {
+                    eprintln!("error: {e}");
+                }
+                return 1;
+            }
+        }
+    } else {
+        None
+    };
+
+    if do_roundtrip {
+        let rendered = rendered_wen_zh.as_deref().unwrap_or("");
+        if let Err(msg) = verify_roundtrip(&res, rendered) {
+            if as_json {
+                println!(
+                    "{{\"schema\":\"wen-sexpr-bundle/v1\",\"ok\":false,\"code\":\"E-WEN-ROUNDTRIP-DRIFT\",\"roundtrip_hash_verified\":false,\"msg\":{}}}",
+                    jstr(&msg)
+                );
+            } else {
+                eprintln!("error: E-WEN-ROUNDTRIP-DRIFT: {msg}");
+            }
+            return 1;
+        }
+    }
 
     let table = res.session.table().clone();
     let audits = res.audits.clone();
@@ -267,6 +363,7 @@ pub fn cmd_sexpr(args: &[String]) -> i32 {
         let mut parts = vec![
             "\"schema\":\"wen-sexpr-bundle/v1\"".to_string(),
             "\"ok\":true".to_string(),
+            format!("\"surface\":{}", jstr(if from_wen { "wen_zh" } else { "sexpr" })),
             format!("\"unit_id\":{}", jstr(unit_id)),
             format!("\"face_hex\":{}", jstr(face_hex)),
             format!("\"root_hex\":{}", jstr(root_hex)),
@@ -288,11 +385,29 @@ pub fn cmd_sexpr(args: &[String]) -> i32 {
             parts.push(format!("\"op_ast\":{}", op_ast_to_json(&res.op_ast)));
             parts.push(format!("\"op_ast_text\":{}", jstr(&render_op_ast(&res.op_ast))));
         }
+        if let Some(rendered) = &rendered_wen_zh {
+            parts.push(format!("\"rendered_wen_zh\":{}", jstr(rendered)));
+        }
+        if do_roundtrip {
+            parts.push("\"roundtrip_hash_verified\":true".to_string());
+        }
         println!("{{{}}}", parts.join(","));
+    } else if include_wen && !include_expand && !include_ast && !do_roundtrip {
+        if let Some(rendered) = &rendered_wen_zh {
+            println!("{rendered}");
+        }
     } else {
         println!("unit={unit_id} face={face_hex} root={root_hex} wall_bits={wall_bits} dual={dual}");
         println!("verdict={} zone={} exec_permitted={}", summary.verdict, summary.zone, summary.execution_permitted);
         println!("operators_sha256={} tokens={} audits={}", res.operators_sha256, res.token_count, audit_jsons.len());
+        if do_roundtrip {
+            println!("roundtrip_hash_verified=true");
+        }
+        if include_wen {
+            if let Some(rendered) = &rendered_wen_zh {
+                println!("--- Classical Chinese (wen_zh) ---\n{rendered}");
+            }
+        }
         if include_ast {
             println!("--- OpAst ---\n{}", render_op_ast(&res.op_ast));
         }

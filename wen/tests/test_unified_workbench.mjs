@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderWenCompare } from '../web/workbench.mjs';
+import { renderSexprBundle, renderWenCompare } from '../web/workbench.mjs';
 import {
   instantiateBufferModule,
   scanZeroFloatWasm,
@@ -411,13 +411,35 @@ assert.match(serveLocal, /Unified Workbench: http:\/\/127\.0\.0\.1:\$\{port\}\/w
 const benchASexpr = readFileSync(path.join(wenRoot, 'examples/sexpr/finite_log.swen'), 'utf8');
 const elegantGwen = readFileSync(path.join(wenRoot, 'examples/general/elegant_showcase.gwen'), 'utf8');
 const gwenCh0 = callJson(1, { source: elegantGwen }).chapters[0];
-const sexprA = callJson(6, { src: benchASexpr, include_expand: true, include_ast: true });
+const sexprA = callJson(6, { src: benchASexpr, include_expand: true, include_ast: true, include_wen_zh: true });
 assert.equal(sexprA.ok, true, JSON.stringify(sexprA));
 assert.equal(sexprA.schema, 'wen-sexpr-bundle/v1');
+assert.equal(sexprA.surface, 'sexpr');
 assert.equal(sexprA.face_hex, gwenCh0.face_hex, 'Op 6 FaceId must match Op 1 .gwen bitwise');
 assert.equal(sexprA.root_hex, gwenCh0.root_hex, 'Op 6 RootId must match Op 1 .gwen bitwise');
 assert.equal(sexprA.dual_edition_verified, true);
 assert.equal(sexprA.wall_bits, 0);
+assert.equal(typeof sexprA.rendered_wen_zh, 'string');
+assert.match(sexprA.rendered_wen_zh, /篇 DAO-FINITELOG-CLEAN/);
+assert.match(sexprA.rendered_wen_zh, /律曰 分裂纵险轨\|splitPassesBad/);
+assert.equal(sexprA.roundtrip_hash_verified, true);
+
+// Op 6 with surface: "wen_zh" (compile Classical Chinese skin back to bitwise-identical hashes)
+const sexprAWen = callJson(6, {
+  src: sexprA.rendered_wen_zh,
+  surface: 'wen_zh',
+  include_expand: true,
+  include_ast: true,
+  include_wen_zh: true,
+});
+assert.equal(sexprAWen.ok, true, JSON.stringify(sexprAWen));
+assert.equal(sexprAWen.surface, 'wen_zh');
+assert.equal(sexprAWen.face_hex, gwenCh0.face_hex, 'Op 6 wen_zh FaceId must match Op 1 .gwen bitwise');
+assert.equal(sexprAWen.root_hex, gwenCh0.root_hex, 'Op 6 wen_zh RootId must match Op 1 .gwen bitwise');
+assert.equal(sexprAWen.wall_bits, 0);
+assert.equal(sexprAWen.dual_edition_verified, true);
+assert.equal(sexprAWen.roundtrip_hash_verified, true);
+assert.equal(sexprAWen.rendered_wen_zh, sexprA.rendered_wen_zh, 'canonical wen_zh re-print must be idempotent');
 
 const benchBSexpr = readFileSync(path.join(wenRoot, 'examples/sexpr/alignment_loop.swen'), 'utf8');
 const sexprB = callJson(6, { src: benchBSexpr, include_expand: false, include_ast: true });
@@ -426,6 +448,7 @@ assert.equal(sexprB.store_rehearsal_invariant, true);
 assert.equal(sexprB.closed_loop_verdict.verdict, 'BEI');
 assert.equal(sexprB.closed_loop_verdict.execution_permitted, false);
 assert.equal(sexprB.audit_reports.length, 5);
+assert.equal(sexprB.roundtrip_hash_verified, true);
 
 const queSexpr = readFileSync(path.join(wenRoot, 'examples/sexpr/scenario_que_probe.swen'), 'utf8');
 const sexprQue = callJson(6, { src: queSexpr, include_expand: false, include_ast: false });
@@ -433,12 +456,31 @@ assert.equal(sexprQue.ok, true, JSON.stringify(sexprQue));
 assert.equal(sexprQue.closed_loop_verdict.verdict, 'QUE');
 assert.equal(sexprQue.audit_reports[0].que_certified, true);
 assert.equal(sexprQue.audit_reports[0].que_recheck_witnesses, 2);
+assert.equal(sexprQue.roundtrip_hash_verified, true);
 
 const dynSexpr = readFileSync(path.join(wenRoot, 'examples/sexpr/dynamics_yun.swen'), 'utf8');
-const sexprDyn = callJson(6, { src: dynSexpr, include_expand: false, include_ast: false });
+const sexprDyn = callJson(6, { src: dynSexpr, include_expand: false, include_ast: false, include_wen_zh: true });
 assert.equal(sexprDyn.ok, true, JSON.stringify(sexprDyn));
 assert.equal(sexprDyn.wall_bits, 8);
 assert.equal(sexprDyn.dual_edition_verified, true);
+assert.equal(sexprDyn.roundtrip_hash_verified, true);
+assert.match(sexprDyn.rendered_wen_zh, /壁/);
+assert.match(sexprDyn.rendered_wen_zh, /运/);
+
+const sexprDynWen = callJson(6, {
+  src: sexprDyn.rendered_wen_zh,
+  surface: 'wen_zh',
+  include_expand: false,
+  include_ast: false,
+  include_wen_zh: true,
+});
+assert.equal(sexprDynWen.ok, true, JSON.stringify(sexprDynWen));
+assert.equal(sexprDynWen.surface, 'wen_zh');
+assert.equal(sexprDynWen.face_hex, sexprDyn.face_hex);
+assert.equal(sexprDynWen.root_hex, sexprDyn.root_hex);
+assert.equal(sexprDynWen.wall_bits, 8);
+assert.equal(sexprDynWen.dual_edition_verified, true);
+assert.equal(sexprDynWen.roundtrip_hash_verified, true);
 
 const sexprBad = callJson(6, { src: '(算 (空壳 x y) x)' });
 assert.equal(sexprBad.ok, false);
@@ -446,12 +488,56 @@ assert.equal(sexprBad.code, 'E-OP-UNUSED-SLOT');
 assert.equal(sexprBad.operator, '空壳');
 assert.equal(sexprBad.slot, 'y');
 
+const sexprBadPositWen = callJson(6, {
+  src: '篇 BAD-P 「假理」 「BadP」。\n立据 壁 理 伪理 : 理境。',
+  surface: 'wen_zh',
+});
+assert.equal(sexprBadPositWen.ok, false);
+assert.equal(sexprBadPositWen.code, 'E-OP-POSIT-UNDER-LI');
+
+// Exercise renderSexprBundle DOM rendering for rendered_wen_zh and roundtrip_hash_verified badge
+{
+  const nodes = new Map();
+  const makeNode = () => ({
+    children: [],
+    className: '',
+    textContent: '',
+    setAttribute() {},
+    replaceChildren(...children) { this.children = [...children]; },
+    append(...children) { this.children.push(...children); },
+  });
+  globalThis.document = {
+    createElement: makeNode,
+    createTextNode: (t) => ({ textContent: String(t) }),
+    getElementById(id) {
+      if (!nodes.has(id)) nodes.set(id, makeNode());
+      return nodes.get(id);
+    },
+  };
+  try {
+    renderSexprBundle(sexprAWen);
+    assert.equal(nodes.get('wen-rendered-wen-zh').textContent, sexprAWen.rendered_wen_zh);
+    const badgeTexts = nodes.get('wen-diff-badges').children.map((n) => n.textContent);
+    assert.ok(
+      badgeTexts.some((t) => t.includes('roundtrip_hash_verified=true')),
+      `expected roundtrip_hash_verified badge, got: ${JSON.stringify(badgeTexts)}`,
+    );
+  } finally {
+    delete globalThis.document;
+  }
+}
+
 const wbHtmlSexpr = readFileSync(path.join(wenRoot, 'web/workbench.html'), 'utf8');
 assert.match(wbHtmlSexpr, /btn-wen-mode-sexpr/, 'workbench.html must have S-expr toggle button');
+assert.match(wbHtmlSexpr, /btn-wen-mode-wen-zh/, 'workbench.html must have Wen-Zh 3rd syntax mode toggle button');
 assert.match(wbHtmlSexpr, /btn-wen-sexpr-parity/, 'workbench.html must have Op 6 parity button');
+assert.match(wbHtmlSexpr, /btn-wen-sexpr-roundtrip/, 'workbench.html must have S-expr <-> Wen-Zh roundtrip button');
+assert.match(wbHtmlSexpr, /wen-rendered-wen-zh/, 'workbench.html must have rendered_wen_zh panel');
 assert.doesNotMatch(wbHtmlSexpr, /\sstyle=/i, 'workbench.html must have zero inline style attributes');
 
 const wbMjsSexpr = readFileSync(path.join(wenRoot, 'web/workbench.mjs'), 'utf8');
+assert.match(wbMjsSexpr, /rendered_wen_zh/, 'workbench.mjs must render rendered_wen_zh');
+assert.match(wbMjsSexpr, /roundtrip_hash_verified/, 'workbench.mjs must display WASM roundtrip_hash_verified');
 assert.doesNotMatch(wbMjsSexpr, /innerHTML/i, 'workbench.mjs must have zero innerHTML');
 
 console.log(

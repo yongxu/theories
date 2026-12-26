@@ -655,7 +655,13 @@ export function renderSexprBundle(data) {
   const readings = $('wen-readings');
   const diffBadges = $('wen-diff-badges');
   const diffList = $('wen-diff-list');
-  clear(summary, chapters, readings, diffBadges, diffList);
+  const renderedPre = $('wen-rendered-wen-zh');
+  summary.replaceChildren();
+  chapters.replaceChildren();
+  readings.replaceChildren();
+  diffBadges.replaceChildren();
+  diffList.replaceChildren();
+  if (renderedPre) renderedPre.textContent = '';
 
   if (data.ok !== true || data.schema !== 'wen-sexpr-bundle/v1') {
     resetGlobalBadge();
@@ -670,18 +676,22 @@ export function renderSexprBundle(data) {
     return;
   }
 
-  const kv = (k, v) => el('div', { class: 'wb-kv' }, el('span', { class: 'wb-k' }, k), el('span', { class: 'wb-v' }, String(v)));
-  summary.append(
-    kv('unit_id', data.unit_id || '-'),
-    kv('face_hex', (data.face_hex || '').slice(0, 24) + (data.face_hex ? '…' : '')),
-    kv('root_hex', (data.root_hex || '').slice(0, 24) + (data.root_hex ? '…' : '')),
-    kv('wall_bits', `0x${Number(data.wall_bits || 0).toString(16).padStart(2, '0')}`),
-    kv('dual_edition_verified', String(Boolean(data.dual_edition_verified))),
-    kv('operators_sha256', (data.operators_sha256 || '').slice(0, 24) + '…'),
-    kv('token_count', String(data.token_count ?? 0)),
-    kv('store_rehearsal_invariant', String(Boolean(data.store_rehearsal_invariant))),
-  );
+  renderKv(summary, [
+    ['surface', data.surface || 'sexpr'],
+    ['unit_id', data.unit_id || '-'],
+    ['face_hex', (data.face_hex || '').slice(0, 24) + (data.face_hex ? '…' : '')],
+    ['root_hex', (data.root_hex || '').slice(0, 24) + (data.root_hex ? '…' : '')],
+    ['wall_bits', `${wallHex(data.wall_bits)} [${wallLabels(data.wall_bits).join(', ')}]`],
+    ['dual_edition_verified', String(Boolean(data.dual_edition_verified))],
+    ['roundtrip_hash_verified', typeof data.roundtrip_hash_verified === 'boolean' ? String(data.roundtrip_hash_verified) : '未执行'],
+    ['operators_sha256', (data.operators_sha256 || '').slice(0, 24) + '…'],
+    ['token_count', String(data.token_count ?? 0)],
+    ['store_rehearsal_invariant', String(Boolean(data.store_rehearsal_invariant))],
+  ]);
 
+  if (renderedPre && typeof data.rendered_wen_zh === 'string') {
+    renderedPre.textContent = data.rendered_wen_zh;
+  }
   if (data.op_ast_text) {
     chapters.append(el('pre', { class: 'wb-pre' }, data.op_ast_text));
   }
@@ -698,7 +708,15 @@ export function renderSexprBundle(data) {
     );
   }
   diffBadges.append(
-    makeBadge(data.dual_edition_verified ? '定 · 双版位等' : '未 · 未双验', data.dual_edition_verified ? 'ok' : 'warn'),
+    makeBadge(data.dual_edition_verified === true ? '双版位等: true' : '未 · 未双验', data.dual_edition_verified === true ? 'ok' : 'warn'),
+    makeBadge(
+      data.roundtrip_hash_verified === true
+        ? '往返核验: 一致 (WASM roundtrip_hash_verified=true)'
+        : data.roundtrip_hash_verified === false
+          ? '往返核验: 失败 (roundtrip_hash_verified=false)'
+          : '往返核验: 未执行',
+      data.roundtrip_hash_verified === true ? 'ok' : data.roundtrip_hash_verified === false ? 'bad' : 'warn',
+    ),
     makeBadge(`懂审 ${audits.length} 项`, 'info'),
   );
   for (const a of audits) {
@@ -725,11 +743,24 @@ export function renderSexprBundle(data) {
   if (!audits.length) {
     diffList.append(el('div', { class: 'wb-row is-info' }, '纯核单元（无 Stratum C 懂审指令）'));
   }
-  $('wen-status').textContent = `定 · Op 6 编译通过 (${data.unit_id || 'sexpr'}, audits=${audits.length})`;
+  const rtOk = data.roundtrip_hash_verified === true;
+  const clvOk = !clv || clv.verdict === 'DING';
+  if (data.dual_edition_verified === true && rtOk && clvOk) {
+    setGlobalResult('wen', `已检 · Op 6 (${data.surface || 'sexpr'}, 往返一致)`, 'ok');
+  } else {
+    setGlobalResult(
+      'wen',
+      `${clv?.verdict === 'BEI' ? '悖' : '未'} · Op 6 (${data.surface || 'sexpr'}, roundtrip=${String(data.roundtrip_hash_verified)})`,
+      clv?.verdict === 'BEI' || data.roundtrip_hash_verified === false ? 'bad' : 'warn',
+    );
+  }
+  $('wen-status').textContent = `Op 6 编译完成 (${data.surface || 'sexpr'}:${data.unit_id || 'sexpr'}, roundtrip=${String(data.roundtrip_hash_verified)}, audits=${audits.length})`;
 }
 
 export function renderWenBundle(data) {
   $('wen-raw-json').textContent = JSON.stringify(data, null, 2);
+  const renderedPre = $('wen-rendered-wen-zh');
+  if (renderedPre) renderedPre.textContent = '';
   const chapters = Array.isArray(data.chapters) ? data.chapters : [];
   if (data.ok !== true || data.schema !== 'wen-general-bundle/v1' || chapters.length === 0) {
     $('wen-status').textContent = `${data.verdict_zh || '未'} · ${data.code || 'ERROR'}: ${data.message || ''}`;
@@ -1425,18 +1456,39 @@ function wireEvents() {
     $('wen-status').textContent = '已载入 G7 样例示例（0 与 2 一致，1 分歧）';
   });
   function setWenMode(mode) {
-    wenSourceMode = mode === 'sexpr' ? 'sexpr' : 'gwen';
+    wenSourceMode = mode === 'sexpr' || mode === 'wen_zh' ? mode : 'gwen';
     $('btn-wen-mode-gwen').setAttribute('aria-pressed', wenSourceMode === 'gwen' ? 'true' : 'false');
     $('btn-wen-mode-sexpr').setAttribute('aria-pressed', wenSourceMode === 'sexpr' ? 'true' : 'false');
-    $('wen-source-a-label').textContent = wenSourceMode === 'sexpr' ? '甲稿 · Lisp+算子 (S-expr)' : '甲稿 · Draft A';
-    $('wen-source-a-schema').textContent = wenSourceMode === 'sexpr' ? 'wen-sexpr-bundle/v1' : 'wen-general-bundle/v1';
-    $('btn-wen-compile').textContent = wenSourceMode === 'sexpr' ? 'Op 6 · 编译 S-expr + 懂审' : 'Op 1 · 编译甲稿';
+    $('btn-wen-mode-wen-zh').setAttribute('aria-pressed', wenSourceMode === 'wen_zh' ? 'true' : 'false');
+    $('wen-source-a-label').textContent =
+      wenSourceMode === 'sexpr'
+        ? '甲稿 · Lisp+算子 (S-expr)'
+        : wenSourceMode === 'wen_zh'
+          ? '甲稿 · 文言算子皮 (Wen-Zh)'
+          : '甲稿 · Draft A';
+    $('wen-source-a-schema').textContent =
+      wenSourceMode === 'gwen'
+        ? 'wen-general-bundle/v1'
+        : `wen-sexpr-bundle/v1 (surface=${wenSourceMode})`;
+    $('btn-wen-compile').textContent =
+      wenSourceMode === 'sexpr'
+        ? 'Op 6 · 编译 S-expr + 懂审'
+        : wenSourceMode === 'wen_zh'
+          ? 'Op 6 · 编译文言算子皮 (Wen-Zh)'
+          : 'Op 1 · 编译甲稿';
     markOutdated('wen');
-    $('wen-status').textContent = `已切换至 ${wenSourceMode === 'sexpr' ? 'Lisp+算子 (S-expr)' : '.gwen'} 模式`;
+    const label =
+      wenSourceMode === 'sexpr'
+        ? 'Lisp+算子 (S-expr)'
+        : wenSourceMode === 'wen_zh'
+          ? '文言算子皮 (Wen-Zh)'
+          : '.gwen';
+    $('wen-status').textContent = `已切换至 ${label} 模式`;
   }
 
   $('btn-wen-mode-gwen').addEventListener('click', () => setWenMode('gwen'));
   $('btn-wen-mode-sexpr').addEventListener('click', () => setWenMode('sexpr'));
+  $('btn-wen-mode-wen-zh').addEventListener('click', () => setWenMode('wen_zh'));
   $('btn-wen-load-sexpr-a').addEventListener('click', () => {
     setWenMode('sexpr');
     $('wen-source-a').value = SAMPLE_SEXPR_BENCH_A;
@@ -1462,7 +1514,13 @@ function wireEvents() {
     $('wen-status').textContent = '已载入基准 C · 动力学 (录 + 析 + 步证 + 运壁驻)';
   });
   $('btn-wen-sexpr-parity').addEventListener('click', () => {
-    const sRes = invokeJson('native', 6, { src: SAMPLE_SEXPR_BENCH_A, include_expand: true, include_ast: true });
+    const sRes = invokeJson('native', 6, {
+      src: SAMPLE_SEXPR_BENCH_A,
+      surface: 'sexpr',
+      include_expand: true,
+      include_ast: true,
+      include_wen_zh: true,
+    });
     const gRes = invokeJson('native', 1, { source: SAMPLE_SEXPR_GWEN_PARITY });
     renderSexprBundle(sRes);
     const diffBadges = $('wen-diff-badges');
@@ -1482,17 +1540,72 @@ function wireEvents() {
         ),
       );
       $('wen-status').textContent = sameFace && sameRoot
-        ? '定 · S-expr 与 .gwen 逐比特同 FaceId / RootId'
+        ? 'Op 6 与 Op 1 逐比特同 FaceId / RootId'
         : '悖 · S-expr 与 .gwen 指纹不同';
     }
   });
+  $('btn-wen-sexpr-roundtrip').addEventListener('click', () => {
+    if (wenSourceMode === 'gwen') {
+      setWenMode('sexpr');
+      $('wen-source-a').value = SAMPLE_SEXPR_BENCH_A;
+    }
+    const surface = wenSourceMode === 'wen_zh' ? 'wen_zh' : 'sexpr';
+    const firstRes = invokeJson('native', 6, {
+      src: $('wen-source-a').value,
+      surface,
+      include_expand: true,
+      include_ast: true,
+      include_wen_zh: true,
+    });
+    renderSexprBundle(firstRes);
+    if (!firstRes || firstRes.ok !== true || typeof firstRes.rendered_wen_zh !== 'string' || !firstRes.rendered_wen_zh) {
+      return;
+    }
+    $('wen-source-b').value = firstRes.rendered_wen_zh;
+    const rtRes = invokeJson('native', 6, {
+      src: firstRes.rendered_wen_zh,
+      surface: 'wen_zh',
+      include_expand: true,
+      include_ast: true,
+      include_wen_zh: true,
+    });
+    const diffBadges = $('wen-diff-badges');
+    const diffList = $('wen-diff-list');
+    const verified =
+      firstRes.roundtrip_hash_verified === true
+      && rtRes.ok === true
+      && rtRes.roundtrip_hash_verified === true
+      && rtRes.face_hex === firstRes.face_hex
+      && rtRes.root_hex === firstRes.root_hex
+      && rtRes.wall_bits === firstRes.wall_bits;
+    diffBadges.append(
+      makeBadge(
+        verified ? 'S-expr ↔ Wen-Zh 往返位等: true' : 'S-expr ↔ Wen-Zh 往返失败',
+        verified ? 'ok' : 'bad',
+      ),
+    );
+    diffList.append(
+      el(
+        'div',
+        { class: verified ? 'wb-row is-ok' : 'wb-row is-bad' },
+        rtRes.ok === true
+          ? `WASM 实核往返 (${surface} → wen_zh): face=${rtRes.face_hex === firstRes.face_hex} (${rtRes.face_hex.slice(0, 16)}…), root=${rtRes.root_hex === firstRes.root_hex} (${rtRes.root_hex.slice(0, 16)}…), wall=${wallHex(rtRes.wall_bits)}, roundtrip_hash_verified=${String(firstRes.roundtrip_hash_verified && rtRes.roundtrip_hash_verified)}`
+          : `WASM 实核往返失败: ${rtRes.code || 'ERROR'} ${rtRes.msg || rtRes.message || ''}`,
+      ),
+    );
+    $('wen-status').textContent = verified
+      ? `WASM 往返核验一致 (face=${rtRes.face_hex.slice(0, 12)}…, wall=${wallHex(rtRes.wall_bits)})`
+      : '未 · S-expr ↔ 文言往返核验未通过';
+  });
 
   $('btn-wen-compile').addEventListener('click', () => {
-    if (wenSourceMode === 'sexpr') {
+    if (wenSourceMode === 'sexpr' || wenSourceMode === 'wen_zh') {
       const res = invokeJson('native', 6, {
         src: $('wen-source-a').value,
+        surface: wenSourceMode,
         include_expand: true,
         include_ast: true,
+        include_wen_zh: true,
       });
       renderSexprBundle(res);
     } else {

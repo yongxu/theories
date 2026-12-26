@@ -423,3 +423,108 @@ fn op_compile_sexpr_parity_audits_and_red_card_rejection() {
     assert_eq!(ev.get("operator").and_then(JsonVal::as_str), Some("空壳"), "{et}");
     assert_eq!(ev.get("slot").and_then(JsonVal::as_str), Some("y"), "{et}");
 }
+
+#[test]
+fn op_compile_sexpr_wen_zh_surface_and_live_roundtrip_hash_verified() {
+    use daoli_wen_native_wasm::OP_COMPILE_SEXPR;
+
+    // 1. Benchmark A: S-expr -> rendered_wen_zh + live roundtrip_hash_verified == true
+    let gwen_src = include_str!("../../../examples/general/elegant_showcase.gwen");
+    let (_, gv) = parse_resp(&invoke_bytes(OP_COMPILE_GENERAL, gwen_src.as_bytes()));
+    let gwen_face = gv
+        .get("chapters")
+        .and_then(JsonVal::as_arr)
+        .and_then(|arr| arr.first())
+        .and_then(|c| c.get("face_hex"))
+        .and_then(JsonVal::as_str)
+        .expect("gwen ch0 face_hex");
+    let gwen_root = gv
+        .get("chapters")
+        .and_then(JsonVal::as_arr)
+        .and_then(|arr| arr.first())
+        .and_then(|c| c.get("root_hex"))
+        .and_then(JsonVal::as_str)
+        .expect("gwen ch0 root_hex");
+
+    let bench_a = include_str!("../../../examples/sexpr/finite_log.swen");
+    let req_a = format!(
+        r#"{{"src":{},"surface":"sexpr","include_expand":false,"include_ast":false,"include_wen_zh":true}}"#,
+        quoted(bench_a),
+    );
+    let (at, av) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, req_a.as_bytes()));
+    assert_eq!(av.get("ok"), Some(&JsonVal::Bool(true)), "{at}");
+    assert_eq!(av.get("surface").and_then(JsonVal::as_str), Some("sexpr"), "{at}");
+    assert_eq!(av.get("roundtrip_hash_verified"), Some(&JsonVal::Bool(true)), "{at}");
+    let wen_a = av
+        .get("rendered_wen_zh")
+        .and_then(JsonVal::as_str)
+        .expect("rendered_wen_zh");
+    assert!(wen_a.contains("篇 DAO-FINITELOG-CLEAN"), "{wen_a}");
+    assert!(wen_a.contains("律曰 分裂纵险轨|splitPassesBad"), "{wen_a}");
+
+    // 2. Compile rendered_wen_zh via surface: "wen_zh" -> bitwise FaceId & RootId match .gwen!
+    let req_a_wen = format!(
+        r#"{{"src":{},"surface":"wen_zh","include_expand":false,"include_ast":true,"include_wen_zh":true}}"#,
+        quoted(wen_a),
+    );
+    let (awt, awv) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, req_a_wen.as_bytes()));
+    assert_eq!(awv.get("ok"), Some(&JsonVal::Bool(true)), "{awt}");
+    assert_eq!(awv.get("surface").and_then(JsonVal::as_str), Some("wen_zh"), "{awt}");
+    assert_eq!(awv.get("face_hex").and_then(JsonVal::as_str), Some(gwen_face), "{awt}");
+    assert_eq!(awv.get("root_hex").and_then(JsonVal::as_str), Some(gwen_root), "{awt}");
+    assert_eq!(awv.get("wall_bits").and_then(JsonVal::as_u64), Some(0), "{awt}");
+    assert_eq!(awv.get("dual_edition_verified"), Some(&JsonVal::Bool(true)), "{awt}");
+    assert_eq!(awv.get("roundtrip_hash_verified"), Some(&JsonVal::Bool(true)), "{awt}");
+    assert_eq!(
+        awv.get("rendered_wen_zh").and_then(JsonVal::as_str),
+        Some(wen_a),
+        "canonical re-print must be idempotent"
+    );
+
+    // 3. Domain 3 (dynamics_yun.swen): wall_bits == 8 preserved across sexpr <-> wen_zh
+    let dyn_src = include_str!("../../../examples/sexpr/dynamics_yun.swen");
+    let req_d = format!(
+        r#"{{"src":{},"surface":"sexpr","include_expand":false,"include_ast":false,"include_wen_zh":true}}"#,
+        quoted(dyn_src),
+    );
+    let (dt, dv) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, req_d.as_bytes()));
+    assert_eq!(dv.get("ok"), Some(&JsonVal::Bool(true)), "{dt}");
+    assert_eq!(dv.get("wall_bits").and_then(JsonVal::as_u64), Some(8), "{dt}");
+    assert_eq!(dv.get("roundtrip_hash_verified"), Some(&JsonVal::Bool(true)), "{dt}");
+    let wen_d = dv
+        .get("rendered_wen_zh")
+        .and_then(JsonVal::as_str)
+        .expect("dynamics rendered_wen_zh");
+    assert!(wen_d.contains("壁") && wen_d.contains("运"), "{wen_d}");
+
+    let req_d_wen = format!(
+        r#"{{"src":{},"surface":"wen_zh","include_expand":false,"include_ast":false,"include_wen_zh":true}}"#,
+        quoted(wen_d),
+    );
+    let (dwt, dwv) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, req_d_wen.as_bytes()));
+    assert_eq!(dwv.get("ok"), Some(&JsonVal::Bool(true)), "{dwt}");
+    assert_eq!(dwv.get("surface").and_then(JsonVal::as_str), Some("wen_zh"), "{dwt}");
+    assert_eq!(dwv.get("face_hex"), dv.get("face_hex"), "{dwt}");
+    assert_eq!(dwv.get("root_hex"), dv.get("root_hex"), "{dwt}");
+    assert_eq!(dwv.get("wall_bits").and_then(JsonVal::as_u64), Some(8), "{dwt}");
+    assert_eq!(dwv.get("dual_edition_verified"), Some(&JsonVal::Bool(true)), "{dwt}");
+    assert_eq!(dwv.get("roundtrip_hash_verified"), Some(&JsonVal::Bool(true)), "{dwt}");
+
+    // 4. Negative checks: invalid surface & anti-bleaching 立据 壁 理 under surface: "wen_zh"
+    let bad_surface = r#"{"src":"(子 T)","surface":"unknown"}"#;
+    let (bst, bsv) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, bad_surface.as_bytes()));
+    assert_eq!(bsv.get("ok"), Some(&JsonVal::Bool(false)), "{bst}");
+    assert_eq!(bsv.get("code").and_then(JsonVal::as_str), Some("E-OP-PARSE"), "{bst}");
+
+    let bad_posit = format!(
+        r#"{{"src":{},"surface":"wen_zh"}}"#,
+        quoted("篇 BAD-P 「假理」 「BadP」。\n立据 壁 理 伪理 : 理境。"),
+    );
+    let (bpt, bpv) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, bad_posit.as_bytes()));
+    assert_eq!(bpv.get("ok"), Some(&JsonVal::Bool(false)), "{bpt}");
+    assert_eq!(
+        bpv.get("code").and_then(JsonVal::as_str),
+        Some("E-OP-POSIT-UNDER-LI"),
+        "{bpt}"
+    );
+}

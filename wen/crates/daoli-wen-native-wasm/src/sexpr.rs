@@ -1,8 +1,10 @@
 //! Thin `#![no_std]` WASM host adapter for `OP_COMPILE_SEXPR = 6`.
 //!
-//! Compiles via `daoli_wen_skin::sexpr::compile_sexpr` and delegates ALL Stratum C
-//! Dong-audit execution and closed-loop verdict reduction to the shared
-//! `daoli_wen_dong::audit_exec` runner inside `session.with_rehearsal_store(...)`.
+//! Compiles via `daoli_wen_skin::sexpr::compile_sexpr` (or `compile_wen_zh` when
+//! `"surface": "wen_zh"`), computes live Rust-side `rendered_wen_zh` and
+//! `roundtrip_hash_verified`, and delegates ALL Stratum C Dong-audit execution
+//! and closed-loop verdict reduction to the shared `daoli_wen_dong::audit_exec`
+//! runner inside `session.with_rehearsal_store(...)`.
 
 #![forbid(unsafe_code)]
 
@@ -19,7 +21,8 @@ use daoli_wen_dong::audit_exec::{
 use daoli_wen_dong::probe_split::{DeadlineSpec, StancePreference, WorldTrace, YuanStance};
 use daoli_wen_dong::{ItemAt, Pool};
 use daoli_wen_skin::sexpr::{
-    compile_sexpr, op_ast_to_json, render_op_ast, AuditDirective, SexprError,
+    compile_sexpr, compile_wen_zh, op_ast_to_json, parse_wen_zh, print_wen_zh, render_op_ast,
+    AuditDirective, SexprCompileResult, SexprError,
 };
 use daoli_wen_skin::{SkinSideTable, WallTag};
 use daoli_wen_ti::{Fuel, Wall};
@@ -96,6 +99,29 @@ fn sexpr_err_json(e: &SexprError) -> Vec<u8> {
     w.out
 }
 
+fn verify_roundtrip_hash(orig: &SexprCompileResult, rendered_wen_zh: &str) -> bool {
+    let Ok(rt) = compile_wen_zh(rendered_wen_zh) else {
+        return false;
+    };
+    if orig.bundle.chapters.len() != rt.bundle.chapters.len() {
+        return false;
+    }
+    if orig.operators_sha256 != rt.operators_sha256 {
+        return false;
+    }
+    orig.bundle
+        .chapters
+        .iter()
+        .zip(rt.bundle.chapters.iter())
+        .all(|(c0, c1)| {
+            c0.id == c1.id
+                && c0.face_hex == c1.face_hex
+                && c0.root_hex == c1.root_hex
+                && c0.wall_bits == c1.wall_bits
+                && c1.dual_edition_verified
+        })
+}
+
 pub fn op_compile_sexpr(input: &[u8]) -> Vec<u8> {
     let raw = match core::str::from_utf8(input) {
         Ok(s) => s.trim(),
@@ -107,7 +133,8 @@ pub fn op_compile_sexpr(input: &[u8]) -> Vec<u8> {
             ));
         }
     };
-    let (src, include_expand, include_ast) = if raw.starts_with('{') {
+    let (src, surface_wen_zh, include_expand, include_ast, include_wen_zh) = if raw.starts_with('{')
+    {
         match parse_json(raw.as_bytes()) {
             Ok(JsonVal::Obj(obj)) => {
                 let Some(src) = obj
@@ -122,6 +149,20 @@ pub fn op_compile_sexpr(input: &[u8]) -> Vec<u8> {
                         "JSON payload missing string field `src`",
                     ));
                 };
+                let surface_wen_zh = match obj.iter().find(|(k, _)| k == "surface") {
+                    None => false,
+                    Some((_, v)) => match v.as_str() {
+                        Some("sexpr") => false,
+                        Some("wen_zh") => true,
+                        _ => {
+                            return sexpr_err_json(&SexprError::new(
+                                "E-OP-PARSE",
+                                Default::default(),
+                                "JSON field `surface` must be \"sexpr\" or \"wen_zh\"",
+                            ));
+                        }
+                    },
+                };
                 let inc_exp = obj
                     .iter()
                     .find(|(k, _)| k == "include_expand")
@@ -132,7 +173,12 @@ pub fn op_compile_sexpr(input: &[u8]) -> Vec<u8> {
                     .find(|(k, _)| k == "include_ast")
                     .and_then(|(_, v)| v.as_bool())
                     .unwrap_or(true);
-                (src, inc_exp, inc_ast)
+                let inc_wen = obj
+                    .iter()
+                    .find(|(k, _)| k == "include_wen_zh")
+                    .and_then(|(_, v)| v.as_bool())
+                    .unwrap_or(true);
+                (src, surface_wen_zh, inc_exp, inc_ast, inc_wen)
             }
             _ => {
                 return sexpr_err_json(&SexprError::new(
@@ -143,12 +189,34 @@ pub fn op_compile_sexpr(input: &[u8]) -> Vec<u8> {
             }
         }
     } else {
-        (String::from(raw), true, true)
+        (String::from(raw), false, true, true, true)
     };
 
-    let mut res = match compile_sexpr(&src) {
+    let mut res = match if surface_wen_zh {
+        compile_wen_zh(&src)
+    } else {
+        compile_sexpr(&src)
+    } {
         Ok(r) => r,
         Err(e) => return sexpr_err_json(&e),
+    };
+
+    let want_wen_zh = include_ast || include_wen_zh;
+    let wen_roundtrip = if want_wen_zh {
+        let printed = if surface_wen_zh {
+            parse_wen_zh(&src).and_then(|canonical_sexpr| print_wen_zh(&canonical_sexpr))
+        } else {
+            print_wen_zh(&src)
+        };
+        match printed {
+            Ok(rendered) => {
+                let verified = verify_roundtrip_hash(&res, &rendered);
+                Some((rendered, verified))
+            }
+            Err(_) => Some((String::new(), false)),
+        }
+    } else {
+        None
     };
 
     let table = res.session.table().clone();
@@ -480,6 +548,8 @@ pub fn op_compile_sexpr(input: &[u8]) -> Vec<u8> {
     w.push_str("wen-sexpr-bundle/v1");
     w.push_key(&mut f, "ok");
     w.push_bool(true);
+    w.push_key(&mut f, "surface");
+    w.push_str(if surface_wen_zh { "wen_zh" } else { "sexpr" });
     w.push_key(&mut f, "unit_id");
     w.push_str(id);
     w.push_key(&mut f, "face_hex");
@@ -515,6 +585,12 @@ pub fn op_compile_sexpr(input: &[u8]) -> Vec<u8> {
         w.push_str(&render_op_ast(&res.op_ast));
         w.push_key(&mut f, "op_ast");
         w.push_raw(&op_ast_to_json(&res.op_ast));
+    }
+    if let Some((rendered, verified)) = &wen_roundtrip {
+        w.push_key(&mut f, "rendered_wen_zh");
+        w.push_str(rendered);
+        w.push_key(&mut f, "roundtrip_hash_verified");
+        w.push_bool(*verified);
     }
     w.push_key(&mut f, "audit_reports");
     w.push_raw("[");
