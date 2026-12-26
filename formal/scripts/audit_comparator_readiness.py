@@ -1,0 +1,491 @@
+#!/usr/bin/env python3
+"""Audit Palomar/Comparator readiness for the 14 flagship `Dao.Alignment.Spine` theorems.
+
+Standalone Python 3.11+ standard-library checker (safe under `python3 -B -O`, zero bare `assert`).
+Builds directly on `formal/scripts/check_spine_contract.py` (zero duplication) and cross-checks:
+  1. `formal/Dao/Test/SpineChallengeContract.lean` passes all contract, hygiene, pinned-digest,
+     and `formal/Dao/Alignment/Spine.lean` target checks via `check_spine_contract.check_repo`.
+  2. `formal/Dao/Test/spine_comparator_manifest.json` matches:
+       - `schema_version == "dao-comparator-manifest-v1"`
+       - `challenge_module == "Dao.Test.SpineChallengeContract"`
+       - `solution_module == "Dao.Alignment.Spine"`
+       - `allowed_axioms == []` (strict `#[]` zero-axiom policy)
+       - `lean_toolchain` == `formal/lean-toolchain`
+       - `contract_sha256` == SHA-256 of `formal/Dao/Test/SpineChallengeContract.lean`
+       - `theorems`: exact ordered list of all 14 `{challenge_decl, target_decl, signature_sha256}`
+         entries matching `SpineChallengeContract.lean` and `check_spine_contract.PINNED_MANIFEST`.
+  3. `formal/layers.toml` lists `Dao.Alignment.Spine` in `policy.zero_axiom_prefixes` and NOT in
+     `policy.exclude_zero_axiom` (nor `policy.quarantined_modules`).
+
+Modes:
+  --check (default): verify all checks, print a deterministic PASS/FAIL summary, exit 0 or 1.
+  --write          : verify contract/toolchain/layers prerequisites and deterministically
+                     regenerate `formal/Dao/Test/spine_comparator_manifest.json`.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+import tomllib
+from typing import Any
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import check_spine_contract as csc  # noqa: E402
+
+SCHEMA_VERSION = "dao-comparator-manifest-v1"
+CHALLENGE_MODULE = "Dao.Test.SpineChallengeContract"
+SOLUTION_MODULE = "Dao.Alignment.Spine"
+
+MANIFEST_REL = "formal/Dao/Test/spine_comparator_manifest.json"
+TOOLCHAIN_REL = "formal/lean-toolchain"
+LAYERS_REL = "formal/layers.toml"
+
+REQUIRED_TOP_KEYS = (
+    "schema_version",
+    "challenge_module",
+    "solution_module",
+    "allowed_axioms",
+    "lean_toolchain",
+    "contract_sha256",
+    "theorems",
+)
+REQUIRED_THEOREM_KEYS = (
+    "challenge_decl",
+    "target_decl",
+    "signature_sha256",
+)
+
+
+def _display_rel(path: Path, repo_root: Path, fallback: str) -> str:
+    try:
+        return path.resolve().relative_to(repo_root.resolve()).as_posix()
+    except ValueError:
+        return fallback
+
+
+def read_lean_toolchain(repo_root: Path) -> tuple[str | None, list[str]]:
+    toolchain_path = repo_root / TOOLCHAIN_REL
+    if not toolchain_path.is_file():
+        return None, [f"{TOOLCHAIN_REL}:1: missing lean-toolchain file"]
+    try:
+        raw = toolchain_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        return None, [f"{TOOLCHAIN_REL}:1: failed to read lean-toolchain: {exc}"]
+    lines = [line.strip() for line in raw.splitlines() if line.strip()]
+    if len(lines) != 1:
+        return None, [
+            f"{TOOLCHAIN_REL}:1: expected exactly 1 non-empty toolchain line, got {len(lines)}"
+        ]
+    return lines[0], []
+
+
+def check_layers_policy(repo_root: Path) -> list[str]:
+    layers_path = repo_root / LAYERS_REL
+    if not layers_path.is_file():
+        return [f"{LAYERS_REL}:1: missing layers.toml policy file"]
+    try:
+        data = tomllib.loads(layers_path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        return [f"{LAYERS_REL}:1: failed to parse layers.toml: {exc}"]
+
+    policy = data.get("policy")
+    if not isinstance(policy, dict):
+        return [f"{LAYERS_REL}:1: missing [policy] table"]
+
+    errors: list[str] = []
+    zero_prefixes = policy.get("zero_axiom_prefixes")
+    if not isinstance(zero_prefixes, list) or not all(isinstance(x, str) for x in zero_prefixes):
+        errors.append(f"{LAYERS_REL}:1: policy.zero_axiom_prefixes must be a list of strings")
+    elif SOLUTION_MODULE not in zero_prefixes:
+        errors.append(
+            f"{LAYERS_REL}:1: '{SOLUTION_MODULE}' is missing from policy.zero_axiom_prefixes"
+        )
+
+    exclude_zero = policy.get("exclude_zero_axiom")
+    if not isinstance(exclude_zero, list) or not all(isinstance(x, str) for x in exclude_zero):
+        errors.append(f"{LAYERS_REL}:1: policy.exclude_zero_axiom must be a list of strings")
+    elif SOLUTION_MODULE in exclude_zero:
+        errors.append(
+            f"{LAYERS_REL}:1: '{SOLUTION_MODULE}' must NOT appear in policy.exclude_zero_axiom"
+        )
+
+    quarantined = policy.get("quarantined_modules")
+    if quarantined is not None:
+        if not isinstance(quarantined, list) or not all(isinstance(x, str) for x in quarantined):
+            errors.append(f"{LAYERS_REL}:1: policy.quarantined_modules must be a list of strings")
+        elif SOLUTION_MODULE in quarantined:
+            errors.append(
+                f"{LAYERS_REL}:1: '{SOLUTION_MODULE}' must NOT appear in policy.quarantined_modules"
+            )
+
+    return errors
+
+
+def _build_theorems_list(declarations: dict[str, dict[str, str]]) -> list[dict[str, str]]:
+    return [
+        {
+            "challenge_decl": f"{CHALLENGE_MODULE}.{short_name}",
+            "target_decl": info["target"],
+            "signature_sha256": info["signature_sha256"],
+        }
+        for short_name, info in declarations.items()
+    ]
+
+
+def compute_expected_manifest(
+    repo_root: Path,
+    *,
+    check_spine: bool = True,
+) -> tuple[dict[str, Any] | None, list[str]]:
+    """Run prerequisite checks and compute the canonical manifest dict from repo state."""
+    errors: list[str] = []
+
+    # 1. Reuse check_spine_contract.py directly (zero duplication).
+    errors.extend(csc.check_repo(repo_root, check_spine=check_spine))
+
+    # 2. Verify layers.toml zero-axiom policy for Dao.Alignment.Spine.
+    errors.extend(check_layers_policy(repo_root))
+
+    # 3. Read lean-toolchain.
+    toolchain, tc_errors = read_lean_toolchain(repo_root)
+    errors.extend(tc_errors)
+
+    # 4. Derive contract SHA-256 and ordered theorem list from SpineChallengeContract.lean.
+    contract_path = repo_root / csc.CONTRACT_REL
+    if not contract_path.is_file():
+        return None, errors
+
+    try:
+        raw_bytes = contract_path.read_bytes()
+        raw_text = raw_bytes.decode("utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        errors.append(f"{csc.CONTRACT_REL}:1: failed to read UTF-8 contract file: {exc}")
+        return None, errors
+
+    file_sha256 = csc.sha256_bytes(raw_bytes)
+    built, _parse_errs = csc.build_manifest(raw_text, rel_path=csc.CONTRACT_REL)
+    if file_sha256 != built["file_sha256"]:
+        errors.append(
+            f"{csc.CONTRACT_REL}:1: raw byte SHA-256 ({file_sha256[:16]}...) differs from "
+            f"UTF-8 decoded SHA-256 ({built['file_sha256'][:16]}...)"
+        )
+
+    built_order = list(built["declarations"].keys())
+    pinned_order = list(csc.PINNED_MANIFEST.get("declarations", {}).keys())
+    if built_order != pinned_order and set(built_order) == set(pinned_order):
+        errors.append(
+            f"{csc.CONTRACT_REL}:1: theorem declaration order differs from "
+            "check_spine_contract.PINNED_MANIFEST"
+        )
+
+    scrubbed_lines = {
+        " ".join(line.strip().split())
+        for line in csc.scrub_lean_comments_and_strings(raw_text).splitlines()
+    }
+    if f"namespace {CHALLENGE_MODULE}" not in scrubbed_lines:
+        errors.append(
+            f"{csc.CONTRACT_REL}:1: expected 'namespace {CHALLENGE_MODULE}' declaration"
+        )
+
+    expected: dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION,
+        "challenge_module": CHALLENGE_MODULE,
+        "solution_module": SOLUTION_MODULE,
+        "allowed_axioms": [],
+        "lean_toolchain": toolchain if toolchain is not None else "",
+        "contract_sha256": file_sha256,
+        "theorems": _build_theorems_list(built["declarations"]),
+    }
+    return expected, errors
+
+
+def render_manifest_json(manifest: dict[str, Any]) -> str:
+    return json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+
+
+def validate_manifest_data(
+    manifest: Any,
+    expected: dict[str, Any],
+    *,
+    manifest_rel: str = MANIFEST_REL,
+) -> list[str]:
+    """Validate decoded manifest JSON against the expected canonical manifest."""
+    if not isinstance(manifest, dict):
+        return [f"{manifest_rel}:1: manifest root must be a JSON object"]
+
+    errors: list[str] = []
+
+    missing_keys = [k for k in REQUIRED_TOP_KEYS if k not in manifest]
+    if missing_keys:
+        errors.append(f"{manifest_rel}:1: missing required top-level key(s): {missing_keys}")
+    extra_keys = sorted(set(manifest.keys()) - set(REQUIRED_TOP_KEYS))
+    if extra_keys:
+        errors.append(f"{manifest_rel}:1: unexpected top-level key(s): {extra_keys}")
+
+    if manifest.get("schema_version") != expected["schema_version"]:
+        errors.append(
+            f"{manifest_rel}:1: schema_version mismatch "
+            f"(got {manifest.get('schema_version')!r}, expected {expected['schema_version']!r})"
+        )
+
+    if manifest.get("challenge_module") != expected["challenge_module"]:
+        errors.append(
+            f"{manifest_rel}:1: challenge_module mismatch "
+            f"(got {manifest.get('challenge_module')!r}, expected {expected['challenge_module']!r})"
+        )
+
+    if manifest.get("solution_module") != expected["solution_module"]:
+        errors.append(
+            f"{manifest_rel}:1: solution_module mismatch "
+            f"(got {manifest.get('solution_module')!r}, expected {expected['solution_module']!r})"
+        )
+
+    allowed_axioms = manifest.get("allowed_axioms")
+    if not isinstance(allowed_axioms, list) or len(allowed_axioms) != 0:
+        errors.append(
+            f"{manifest_rel}:1: allowed_axioms must be empty [] (strict zero-axiom), "
+            f"got {allowed_axioms!r}"
+        )
+
+    got_toolchain = manifest.get("lean_toolchain")
+    if not isinstance(got_toolchain, str) or not got_toolchain.strip():
+        errors.append(
+            f"{manifest_rel}:1: lean_toolchain must be a non-empty string, got {got_toolchain!r}"
+        )
+    elif expected["lean_toolchain"] and got_toolchain != expected["lean_toolchain"]:
+        errors.append(
+            f"{manifest_rel}:1: lean_toolchain mismatch "
+            f"(got {got_toolchain!r}, expected {expected['lean_toolchain']!r})"
+        )
+
+    if manifest.get("contract_sha256") != expected["contract_sha256"]:
+        got_sha = manifest.get("contract_sha256")
+        exp_sha = expected["contract_sha256"]
+        got_disp = got_sha[:16] + "..." if isinstance(got_sha, str) else repr(got_sha)
+        errors.append(
+            f"{manifest_rel}:1: contract_sha256 drift "
+            f"(got {got_disp}, expected {exp_sha[:16]}...)"
+        )
+
+    raw_theorems = manifest.get("theorems")
+    exp_theorems: list[dict[str, str]] = expected["theorems"]
+    if not isinstance(raw_theorems, list):
+        errors.append(f"{manifest_rel}:1: 'theorems' must be a JSON array")
+        return errors
+
+    if len(raw_theorems) != len(exp_theorems):
+        errors.append(
+            f"{manifest_rel}:1: theorem count mismatch "
+            f"(got {len(raw_theorems)}, expected {len(exp_theorems)})"
+        )
+
+    seen_challenges: dict[str, dict[str, str]] = {}
+    seen_targets: set[str] = set()
+    actual_order: list[str] = []
+    structural_ok = True
+
+    for idx, entry in enumerate(raw_theorems):
+        if not isinstance(entry, dict):
+            errors.append(f"{manifest_rel}:1: theorems[{idx}] must be a JSON object")
+            structural_ok = False
+            continue
+        missing_e = [k for k in REQUIRED_THEOREM_KEYS if k not in entry]
+        extra_e = sorted(set(entry.keys()) - set(REQUIRED_THEOREM_KEYS))
+        if missing_e:
+            errors.append(f"{manifest_rel}:1: theorems[{idx}] missing key(s): {missing_e}")
+            structural_ok = False
+            continue
+        if extra_e:
+            errors.append(f"{manifest_rel}:1: theorems[{idx}] unexpected key(s): {extra_e}")
+            structural_ok = False
+        if not all(isinstance(entry[k], str) and entry[k] for k in REQUIRED_THEOREM_KEYS):
+            errors.append(
+                f"{manifest_rel}:1: theorems[{idx}] fields {list(REQUIRED_THEOREM_KEYS)} "
+                "must be non-empty strings"
+            )
+            structural_ok = False
+            continue
+        c_decl = entry["challenge_decl"]
+        t_decl = entry["target_decl"]
+        if c_decl in seen_challenges:
+            errors.append(f"{manifest_rel}:1: duplicate challenge_decl '{c_decl}'")
+            structural_ok = False
+            continue
+        if t_decl in seen_targets:
+            errors.append(f"{manifest_rel}:1: duplicate target_decl '{t_decl}'")
+            structural_ok = False
+        seen_challenges[c_decl] = entry
+        seen_targets.add(t_decl)
+        actual_order.append(c_decl)
+
+    exp_by_challenge = {e["challenge_decl"]: e for e in exp_theorems}
+    exp_order = [e["challenge_decl"] for e in exp_theorems]
+
+    for exp_entry in exp_theorems:
+        c_decl = exp_entry["challenge_decl"]
+        if c_decl not in seen_challenges:
+            errors.append(
+                f"{manifest_rel}:1: missing theorem entry '{c_decl}' -> '{exp_entry['target_decl']}'"
+            )
+            continue
+        got_entry = seen_challenges[c_decl]
+        if got_entry["target_decl"] != exp_entry["target_decl"]:
+            errors.append(
+                f"{manifest_rel}:1: theorem '{c_decl}' target_decl mismatch "
+                f"(got {got_entry['target_decl']!r}, expected {exp_entry['target_decl']!r})"
+            )
+        if got_entry["signature_sha256"] != exp_entry["signature_sha256"]:
+            errors.append(
+                f"{manifest_rel}:1: theorem '{c_decl}' signature_sha256 drift "
+                f"(got {got_entry['signature_sha256'][:16]}..., "
+                f"expected {exp_entry['signature_sha256'][:16]}...)"
+            )
+
+    for c_decl in actual_order:
+        if c_decl not in exp_by_challenge:
+            errors.append(f"{manifest_rel}:1: unexpected theorem entry '{c_decl}'")
+
+    if structural_ok and set(actual_order) == set(exp_order) and actual_order != exp_order:
+        errors.append(
+            f"{manifest_rel}:1: 'theorems' order does not match {csc.CONTRACT_REL}"
+        )
+
+    return errors
+
+
+def audit_repo(
+    repo_root: Path,
+    *,
+    manifest_path: Path | None = None,
+    check_spine: bool = True,
+) -> tuple[list[str], dict[str, Any] | None]:
+    """Run all comparator-readiness checks on `repo_root`."""
+    expected, errors = compute_expected_manifest(repo_root, check_spine=check_spine)
+    target_manifest = manifest_path if manifest_path is not None else (repo_root / MANIFEST_REL)
+    manifest_rel = _display_rel(target_manifest, repo_root, MANIFEST_REL)
+
+    if not target_manifest.is_file():
+        errors.append(f"{manifest_rel}:1: missing comparator manifest file (run --write)")
+        return errors, expected
+
+    try:
+        loaded = json.loads(target_manifest.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        errors.append(f"{manifest_rel}:1: invalid JSON manifest: {exc}")
+        return errors, expected
+
+    if expected is not None:
+        errors.extend(validate_manifest_data(loaded, expected, manifest_rel=manifest_rel))
+
+    return errors, expected
+
+
+def write_manifest(
+    repo_root: Path,
+    *,
+    manifest_path: Path | None = None,
+    check_spine: bool = True,
+) -> tuple[list[str], dict[str, Any] | None]:
+    """Deterministically regenerate `spine_comparator_manifest.json` after prerequisite checks."""
+    expected, errors = compute_expected_manifest(repo_root, check_spine=check_spine)
+    if errors or expected is None:
+        return errors, None
+
+    target_manifest = manifest_path if manifest_path is not None else (repo_root / MANIFEST_REL)
+    target_manifest.parent.mkdir(parents=True, exist_ok=True)
+    target_manifest.write_text(render_manifest_json(expected), encoding="utf-8", newline="\n")
+    return [], expected
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--root",
+        type=Path,
+        default=Path(__file__).resolve().parents[2],
+        help="repository root directory",
+    )
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=None,
+        help=f"override manifest path (default: <root>/{MANIFEST_REL})",
+    )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--check",
+        action="store_true",
+        help="verify comparator manifest and readiness invariants (default)",
+    )
+    mode.add_argument(
+        "--write",
+        action="store_true",
+        help="deterministically regenerate the comparator manifest",
+    )
+    parser.add_argument(
+        "--skip-spine-check",
+        action="store_true",
+        help="skip cross-checking target theorem existence in formal/Dao/Alignment/Spine.lean",
+    )
+    args = parser.parse_args(argv)
+
+    repo_root = args.root.resolve()
+    manifest_path = args.manifest.resolve() if args.manifest is not None else None
+    display_manifest = _display_rel(
+        manifest_path if manifest_path is not None else (repo_root / MANIFEST_REL),
+        repo_root,
+        MANIFEST_REL,
+    )
+
+    if args.write:
+        errors, written = write_manifest(
+            repo_root,
+            manifest_path=manifest_path,
+            check_spine=not args.skip_spine_check,
+        )
+        if errors or written is None:
+            for err in errors:
+                print(err, file=sys.stderr)
+            print(f"FAIL: {display_manifest} ({len(errors)} error(s))", file=sys.stderr)
+            return 1
+        print(
+            f"PASS: wrote {display_manifest} "
+            f"(schema={written['schema_version']}, "
+            f"toolchain={written['lean_toolchain']}, "
+            f"theorems={len(written['theorems'])}, "
+            f"allowed_axioms=[], "
+            f"contract_sha256={written['contract_sha256'][:16]}..., "
+            f"layers_policy=zero_axiom)"
+        )
+        return 0
+
+    errors, expected = audit_repo(
+        repo_root,
+        manifest_path=manifest_path,
+        check_spine=not args.skip_spine_check,
+    )
+    if errors or expected is None:
+        for err in errors:
+            print(err, file=sys.stderr)
+        print(f"FAIL: {display_manifest} ({len(errors)} error(s))", file=sys.stderr)
+        return 1
+
+    print(
+        f"PASS: {display_manifest} "
+        f"(schema={expected['schema_version']}, "
+        f"toolchain={expected['lean_toolchain']}, "
+        f"theorems={len(expected['theorems'])}, "
+        f"allowed_axioms=[], "
+        f"contract_sha256={expected['contract_sha256'][:16]}..., "
+        f"layers_policy=zero_axiom)"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
