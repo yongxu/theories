@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `358`
-- Axiom tiers: `230` strict `#[]`, `0` legacy `.injEq` exempt, `107` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `93` `spine`, `245` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `364`
+- Axiom tiers: `230` strict `#[]`, `0` legacy `.injEq` exempt, `112` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `93` `spine`, `250` `extension`, `12` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `244` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -231,6 +231,7 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Analysis.Decision.ActionValue`](Dao/Analysis/Decision/ActionValue.lean) | Which observations may share a message? | `valueThroughEqIff` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Decision.AdversarialViabilityGames`](Dao/Analysis/Decision/AdversarialViabilityGames.lean) | Adversarial Viability Games, Mean-Payoff Drift, and Parallel Repetition Gaps | `positionalStrategySufficientForViabilityGame` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.BeliefSynthesis`](Dao/Analysis/Decision/BeliefSynthesis.lean) | Partial-Observation Belief Synthesis | `winningBeliefIffSafePolicy` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Decision.BelievableWords`](Dao/Analysis/Decision/BelievableWords.lean) | How many words for an amount can still be believed | `believableIff` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.Blackwell`](Dao/Analysis/Decision/Blackwell.lean) | Finite comparison of experiments | `dominatesIff` | Mathlib 3-ax | — | spine | `nanoda-v1`, `nanoda-v3` |
@@ -282,6 +283,7 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Analysis.Geometry.BaseNorm`](Dao/Analysis/Geometry/BaseNorm.lean) | Real Ordered Scales, Base-Norm Spaces & Base-Seminorm DPI | `orderUnitBaseSeminormEqSSup` | Mathlib 3-ax | — | spine | `nanoda-v3` |
+| [`Dao.Analysis.Geometry.CoboundaryLocalTesting`](Dao/Analysis/Geometry/CoboundaryLocalTesting.lean) | Quantitative Coboundary Expansion and Local Triangle Testing on Finite Complexes | `coboundaryExpanderLocalDetectionFloor`, `coboundaryExpansionSharpnessWitness` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.EuclideanProjection`](Dao/Analysis/Geometry/EuclideanProjection.lean) | Finite-Dimensional Euclidean Projections, Welch Bound & Bessel Decay | `welchFrameLowerBound` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Geometry.QuantumExactSlice`](Dao/Analysis/Geometry/QuantumExactSlice.lean) | Exact `ℚ(√2, i)` Quantum Slice, Measurement Back-Action & Commutant Isolation | `bellChshExactTwoRootTwo` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.RenouNetwork`](Dao/Analysis/Geometry/RenouNetwork.lean) | Independent-Source Bell Network Separation (Renou et al., 2021) | `renouComplexStrictlyBeatsEveryRealNetwork` | Mathlib 3-ax | — | extension | — |
@@ -309,6 +311,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Probability.CorrelatedPreparation`](Dao/Analysis/Probability/CorrelatedPreparation.lean) | The sharp independence cost of one two-copy PBR table | `sharp` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.CountEvidence`](Dao/Analysis/Probability/CountEvidence.lean) | Counting hypotheses after one observation | `freeEnergyGapEqKl` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.Divergences`](Dao/Analysis/Probability/Divergences.lean) | Finite Probability, Divergences, Donsker–Varadhan Duality & Observational Obstructions | `klDivNonneg` | Mathlib 3-ax | — | spine | `nanoda-v3` |
+| [`Dao.Analysis.Probability.NoisyHandoffThreshold`](Dao/Analysis/Probability/NoisyHandoffThreshold.lean) | Noisy Handoff Thresholds: Serial Chain Contraction, Broadcast Tree Reconstruction, and Deletion Blindness | `bscTvContractionExact`, `serialChainTvDecay`, `kestenStigumSnrRecursion`, `kestenStigumSharpWitness`, `deletionChannelPrefixSplit` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.PreparationOverlap`](Dao/Analysis/Probability/PreparationOverlap.lean) | What does an exclusion measurement force on the preparation? | `nCopyBound` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.QuantitativeOntologyBoundary`](Dao/Analysis/Probability/QuantitativeOntologyBoundary.lean) | Quantitative Ontology Boundaries: Total-Variation Blindness, Mutation-Selection Thresholds, and Menu-Free Anomaly Detection | `quantitativeInternalBlindnessBound`, `externalPortTvGainNecessary`, `boundedMutationFiniteHorizonBound`, `positiveMutationOvertakeThreshold`, `bottomRightAnomalyVsConceptDichotomy` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.RateDistortion`](Dao/Analysis/Probability/RateDistortion.lean) | What does compression cost when the reference law is fixed? | `rateSplit` | Mathlib 3-ax | — | extension | — |
@@ -360,6 +363,7 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Learning.Neural.AttentionAndICL`](Dao/Learning/Neural/AttentionAndICL.lean) | Attention Mixing, Bigram Wall and In-Context Learning | `positionBlindAttentionBigramWall`, `linearAttentionEqOneStepGd` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.BoundedMemorySampleWall`](Dao/Learning/Neural/BoundedMemorySampleWall.lean) | Bounded-Memory Sample and Hypothesis Tradeoff Walls | `boundedMemoryCollisionPrefixSplit`, `boundedMemoryBayesErrorFloor`, `boundedMemoryKBitErrorFloor`, `boundedMemoryVsFullMemoryWitness`, `boundedMemoryTradeoffParamIndep` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.CompressionAndGrokking`](Dao/Learning/Neural/CompressionAndGrokking.lean) | Weight Decay, Parity Walls and Metastability | `decayStripsUnusedKeepsMargin`, `kXorZeroLinearGradientWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.CompressionBridge`](Dao/Learning/Neural/CompressionBridge.lean) | Parametric ε-Bridge, Readout Bisimulation and Surgical Resolution | `weightDecayReadoutConvergesToGivenQuotient`, `readoutBisimZeroIff` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.EoSConeProjection`](Dao/Learning/Neural/EoSConeProjection.lean) | Multi-Eigenvalue EoS Cone Projection and Mode-Selection LCP | `multiEosLcpIffConeProjection`, `multiEosLcpExistsUniqueOfSpd` | Mathlib 3-ax | — | extension | — |
@@ -426,6 +430,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Quantitative.NonConcentratedAuditors`](Dao/Alignment/Quantitative/NonConcentratedAuditors.lean) | Non-Concentrated Multi-Auditor Coverage, Capture Resilience & Two-Stage Residual Walls | `nonConcentratedRosterSeparatesUnknownRisk` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | When can one extra number recover a projected score? | `exactIff` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.ReflectiveAgency`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | Finite graph isolation, diagonal gaps, and bounded decision models | `threeCutValuationInvariance` | Mathlib 3-ax | 4× `mathlib_zero_axiom` | spine | `nanoda-v3` |
+| [`Dao.Alignment.Quantitative.SafeguardAuditWalls`](Dao/Alignment/Quantitative/SafeguardAuditWalls.lean) | Cryptographic Safeguard Audit Walls: Extraction, Censoring, Post-Hoc Lag & Disclosure (`验 ⊭` & `独 ⊭`) | `adaptiveProbeEvasionPrefixSplit` | Mathlib 3-ax | — | extension | — |
 
 ### R3 Systemic · Quarantined
 
@@ -549,6 +554,7 @@ that the header does not name one yet.
 | [`Dao.Test.BookingClient`](Dao/Test/BookingClient.lean) | Can we book a time while one reply is missing? | — | Audit driver | — | tooling | — |
 | [`Dao.Test.ReadingClient`](Dao/Test/ReadingClient.lean) | — | — | Audit driver | — | tooling | — |
 | [`Dao.Test.ResponseClient`](Dao/Test/ResponseClient.lean) | — | — | Audit driver | — | tooling | — |
+| [`Dao.Test.SpineChallengeContract`](Dao/Test/SpineChallengeContract.lean) | Alignment Spine Statement-Pinning Challenge Contract | — | Audit driver | — | tooling | — |
 | [`Dao.Test.SpineSharpness`](Dao/Test/SpineSharpness.lean) | Spine Sharpness Matrix | — | Audit driver | — | tooling | — |
 
 ### Tools

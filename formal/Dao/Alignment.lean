@@ -114,6 +114,7 @@ import Dao.Alignment.Quantitative.NonConcentratedAuditors
 import Dao.Alignment.Quantitative.ContactHistory
 import Dao.Alignment.Quantitative.ContextualProgress
 import Dao.Alignment.Quantitative.MarketRegimeDynamics
+import Dao.Alignment.Quantitative.SafeguardAuditWalls
 
 -- One-Way Mechanistic Bridges (`Mathlib` 3-axiom; import `Dao.Learning.*`)
 import Dao.Alignment.Bridges.Mechanistic
