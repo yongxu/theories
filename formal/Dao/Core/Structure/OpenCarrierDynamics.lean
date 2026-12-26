@@ -15,10 +15,15 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Open-Carrier Dynamics, Vocabulary Refinement & Non-Retroactive Extension (`Dao.Core.Structure.OpenCarrierDynamics`)
+# Open-Carrier Dynamics, Vocabulary Refinement & Non-Retroactive Extension
 
-Strict `#[]` zero-axiom (`Init`-only; zero `sorry`, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `.injEq` exemptions) Rank-0 formalization of three structural laws for
+**Main theorem.** `conservativeExtensionViabilityIff`: under `NoEscape` and matching guards on
+embedded states, viability in the expanded process agrees with viability in the original process.
+**Main theorem.** `nonRetroactiveExtPreservesCone`: when a grounded dependency cone satisfies
+matching local specs without rebinding its primitives, valuations agree at the root and across the
+entire cone.
+
+Constructive `Init`-only formalization of three structural laws for
 evolving formal systems:
 
 1. **Open-Carrier Evolution (`CarrierExpansion`):**
@@ -58,7 +63,7 @@ evolving formal systems:
      asymmetric leaky transition breaks `ViabilityKernel` symmetry AND refutes the existence of
      ANY lifted `ℤ/2` action on `Option Bool` making the expanded process `StepEquivariant`).
 
-## Scope & Honesty (`DE-30`)
+## Scope & Honesty
 
 This module proves structural theorems about abstract processes, projections, finite-rank
 definition graphs, and group actions. It does **not** claim that any empirical software system or

@@ -7,7 +7,9 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Choice-Free Belief Filtering, History-Lossless Criterion, Coarsest Probe & Irreversible Deadlines (`Dao.Core.Kernel.BeliefFilter`)
+# Belief Filtering, History-Lossless Criterion, Coarsest Probe & Irreversible Deadlines
+
+**Main theorem.** `safePolicyIffWinningBelief`: an initial belief set belongs to `WinningBelief` for an explicit belief-based action selector if and only if the induced observation-history policy preserves `safe`.
 
 **Proved inside this model:**
 1. **Belief filtering & exact Galois adjunction:** `BeliefSet`, `SubBelief`, `SameBelief`,
@@ -19,7 +21,7 @@ set_option backward.match.sparseCases false
    (`revFiberCommNotFiberLift`, `fiberLiftNotRevFiberComm`), and the concrete
    "reveal zero / reveal one -> choose now" witness (`historyDropBreaksSafetyWitness`)
    showing a history-aware policy wins while every step-indexed memoryless policy fails.
-3. **Choice-free explicit belief safety certificate:** `ExplicitBeliefPolicy`,
+3. **Explicit belief safety certificate:** `ExplicitBeliefPolicy`,
    `AdmissibleAct`, `BeliefGuardOp`, `WinningBelief` (via `Fixpoint.Gfp`),
    `beliefAtHist`, `obsPolicyFromBelief`, `memBeliefAtHistIffObsRun`,
    `winningBeliefGfpSafe`, `safePolicyFromWinningBelief`, and `safePolicyIffWinningBelief`.
@@ -28,11 +30,9 @@ set_option backward.match.sparseCases false
    `CoarsestProbe`, `coarsestProbeOfDecidable`, `coarsestProbeMinimal`,
    `coarsestProbeSeparatesSplit`, and `deadlineIrreversibleWitness`.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 - Carrier-polymorphic relational transition systems with observation readouts.
-- Strictly constructive (`#[]` zero axioms: no `propext`, `Classical.choice`, or `Quot.sound`).
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+- Strictly constructive, built over `Init` only.
 -/
 
 namespace Dao.Core.Kernel.BeliefFilter
@@ -43,7 +43,7 @@ open Dao.Core.Kernel.Fixpoint
 
 universe u v w z
 
-/-! ## 0. Zero-Axiom List Helpers (`#[]`, avoiding `Init` `propext` lemmas) -/
+/-! ## 0. Constructive List Helpers (avoiding `Init` extensionality lemmas) -/
 
 private theorem listAppendNil {α : Type w} : ∀ xs : List α, xs ++ [] = xs
   | [] => rfl
@@ -576,7 +576,7 @@ theorem historyDropBreaksSafetyWitness :
       ⟨[.zeroObs, .pickObs, .badObs], .bad, .step h2 hStepBad, fun h => h⟩
   exact ⟨hSplit, hHistWins, hStepMemFails, fun m₀ => hStepMemFails (fun _ => m₀)⟩
 
-/-! ## 3. Choice-Free Explicit Belief Safety Certificate (`Fixpoint.Gfp`, `#[]`) -/
+/-! ## 3. Explicit Belief Safety Certificate (`Fixpoint.Gfp`) -/
 
 /-- Explicit belief-state action selector: selects an action directly from a `BeliefSet`
 without invoking `Classical.choice`. -/

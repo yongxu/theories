@@ -27,6 +27,11 @@ weakened from equality to `Continuation.Same`. It answers one half of question Q
 `docs/ORIGINAL-QUESTIONS-AUDIT.zh.md`: shared roots and definitions that end in them suffice for
 agreement. It says
 nothing about whether any way of living together leads people to such a vocabulary.
+
+**Main theorem.** `tracesToRoots`: if following definitions below a word terminates, the word has a
+spelling in roots alone that acts identically for every reader keeping those definitions.
+**Main theorem.** `sharedVocabulary`: on a well-founded vocabulary, readers who keep the same
+definitions and agree on the roots agree on every text up to `Continuation.Same`.
 -/
 
 namespace Dao.Core.Structure.Vocabulary

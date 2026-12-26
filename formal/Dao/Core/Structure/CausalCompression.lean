@@ -13,9 +13,14 @@ import Dao.Core.Kernel.Continuation
 set_option genInjectivity false
 
 /-!
-# Causal Compression, Minimal Quotients & Open Codebook Limits (`Dao.Core.Structure.CausalCompression`)
+# Causal Compression, Minimal Quotients & Open Codebook Limits
 
-Pure `0`-axiom (`Init` + `Dao.Core.*` only) mathematical core of causal compression,
+**Main theorem.** `minimalCausalQuotientUniversal`: given a map `qMin` whose fibers are the
+`CausalEquiv` classes under `ModularWriteIsolated`, every causally closed quotient refines
+`qMin`, `qMin` itself is a causal quotient (and a `ModularSurgicalQuotient` when equipped with a
+section), and it satisfies the pairwise-separation size lower bound.
+
+Constructive (`Init` + `Dao.Core.*` only) mathematical core of causal compression,
 reusing `Dao.Core.Kernel.{Arithmetic, Unfolding, Observation, Fixpoint, Openness, Boundaries,
 Continuation}` and `Dao.Core.Structure.{Carrier, SurgicalIntervention, OrderAndCycles}` without
 duplication:
@@ -60,7 +65,7 @@ duplication:
      `openByProbe` breaks sealing. It does not say which compression is optimal, and it
      is not one claim about codebooks.
 
-All definitions and theorems are `Init`-only with strictly `#[]` axioms.
+All definitions and theorems depend only on `Init` and `Dao.Core.*`.
 Not proved (Rule 2 / `验 ⊭` / `独 ⊭`): whether any empirical system realizes a given
 `CausalCompressionSystem` or `ModularWriteIsolated` scope.
 -/

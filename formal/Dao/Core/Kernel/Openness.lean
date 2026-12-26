@@ -5,11 +5,11 @@ import Dao.Core.Kernel.Observation
 set_option genInjectivity false
 
 /-!
-# Open Diagonalization, Constructive Unfolding & Non-Sealing (`Dao.Core.Kernel.Openness`, P4 展与开)
+# Open Diagonalization, Constructive Unfolding & Non-Sealing (P4 展与开)
 
-Distilled from:
-- `Becoming.Kernel.Diagonal` (`b543dedac8`)
-- `OpenOntology.Core` (`5f48ced9d0`)
+Distilled from earlier diagonal-kernel and open-ontology modules.
+
+**Main theorem.** `gapUnsaid`: whenever an endomap `f` has no fixed point up to `same`, no member of the family `ψ` realizes the diagonal function `gap f ψ`.
 
 Formalizes:
 1. **Lawvere Cartesian Diagonalization:** `Says`, `gap`, `Moves`, `gapUnsaid` (`@[pillar P4 obstruction]`),
@@ -31,7 +31,7 @@ Formalizes:
    flagged class, set by the test, is an `OpenDimExtension`. How a system finds the test, the two
    states and the flag is not treated.
 
-All definitions and theorems are `Init`-only with strictly `#[]` axioms.
+All definitions and theorems are built over `Init` only.
 -/
 
 namespace Dao.Core.Kernel.Openness

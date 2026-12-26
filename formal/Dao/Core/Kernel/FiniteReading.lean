@@ -3,6 +3,8 @@ import Dao.Core.Kernel.Observation
 /-!
 # Reading a Boolean answer from a finite list of cases
 
+**Main theorem.** `extendIff`: adding a new case to a list with a valid reader still admits a valid reader if and only if the old reader already agrees on the new case or its observation was previously unseen.
+
 The list fixes the scope of the result. Different cases may have the same
 record, even when the records contain every available observation.
 -/

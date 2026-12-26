@@ -11,11 +11,14 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Coupled Endogenous Revision (`Dao.Core.Structure.CoupledEndogenousRevision`)
+# Coupled Endogenous Revision
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` only; zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `sorryAx`, zero `.injEq`, zero `Dao.Alignment.*` or `Quarantined/` imports)
-Rank-0 `extension` module addressing four structural gaps left open by
+**Main theorem.** `disagreementOnlySealsException`: inside `disagreementOnlySys`, any query `x`
+outside the revision scope of every fired observation `some (q, b)` in the `n`-step trace keeps
+its prior value `base x`.
+
+Constructive (`Init` + `Dao.Core.*` only, without `Dao.Alignment.*` or `Quarantined/` imports)
+extension module addressing four structural gaps left open by
 `Dao.Core.Structure.OpenRevision` and `Dao.Core.Kernel.Openness`:
 
 1. **Coupled endogenous transition (`CoupledEndogenousSystem`, `coupledStep`):**
@@ -37,7 +40,7 @@ Rank-0 `extension` module addressing four structural gaps left open by
    - Connects `ObsTraceEq` to `Continuation.Same` and proves that trace-indistinguishable worlds
      induce identical local revision trajectories and observation traces at every step `n`.
 4. **Self-sealing hazard (`coupledSkipIff`, `flipRequiresConsequenceObservation`,
-   `disagreementOnlySealsException`) & two finite-carrier anti-`DE-02` ablation countermodels:**
+   `disagreementOnlySealsException`) & two finite-carrier ablation countermodels:**
    - Inside a disagreement-only `CoupledEndogenousSystem` modeled on `SelfRevision.skipIff`
      (redefined locally to keep `Dao.Core.*` free of `Dao.Alignment.*` imports), unprobed queries
      remain pinned to the prior rule `base` unless an independent consequence observation
@@ -47,7 +50,7 @@ Rank-0 `extension` module addressing four structural gaps left open by
      cutting the error-feedback wire (`cutErrorFeedbackSys`) or the self-observation / local-state
      retention wire (`cutSelfObsSys`) each destroys recovery.
 
-## Scope & Honesty (`DE-30`, `DE-02`)
+## Scope & Honesty
 
 - All results are constructive structural theorems on abstract state-action-observation loops.
 - They do not claim that any empirical software system, institution, or runtime satisfies the
@@ -731,7 +734,7 @@ theorem disagreementOnlySealedTwoPointWitness (n : Nat) :
   rw [hLog n 0]
   rfl
 
-/-! ## 5. Two Concrete Finite-Carrier Anti-`DE-02` Ablation Countermodels -/
+/-! ## 5. Two Concrete Finite-Carrier Ablation Countermodels -/
 
 /-- Shared finite carrier dynamics: `World = Local = Act = Obs = Bool`.
 Action `true` applies the patch (`worldStep _ true = false`, healthy);

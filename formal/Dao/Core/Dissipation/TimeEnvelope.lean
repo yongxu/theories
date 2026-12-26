@@ -3,6 +3,8 @@ import Dao.Core.Dissipation.QuasiMetric
 /-!
 # 过程的逐时包络
 
+**Main theorem.** `envelopeCert`: 若单调更新控制每个容许步且预算覆盖该更新，则逐时上界构成加钟过程的存续证书。
+
 把时刻写入状态，逐时上界就成为一个守卫。过程、误差读数和单调更新均可随时刻变化。
 -/
 

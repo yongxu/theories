@@ -9,9 +9,11 @@ import Dao.Core.Extensions.AttentionAndCompression
 set_option genInjectivity false
 
 /-!
-# Shared Readings, Joint Slices & Chains of Openings (`Dao.Core.Extensions.IntersubjectiveField`)
+# Shared Readings, Joint Slices & Chains of Openings
 
-Pure, domain-agnostic `0`-axiom (`Init`-only) facts in 5 groups, most of them about
+**Main theorem.** `emergentGraphCoheresOfFiberRespecting`: when dynamics transport across a slice fiber and `Safe` is fiber-closed, induced edges lift cleanly from any representative and `Box dyn Safe` is fiber-closed and agrees pointwise with `Box (inducedEdge F dims dyn) Safe`.
+
+Pure, domain-agnostic facts in 5 groups, most of them about
 states read through lists of slices. Each follows from its own premises:
 
 1. **Relational Mutual Constitution (`点由线生，线以点驻，共织成象`):**
@@ -23,7 +25,7 @@ states read through lists of slices. Each follows from its own premises:
      pointwise with `Box (inducedEdge F dims dyn) Safe`.
    - `emergentNodeSplitRefutesClosedCert`:
      whenever two states in the same emergent node split `Box dyn Safe`, every node-closed cert fails.
-   - `mutualConstitutionWitness`: finite `0`-axiom witness on `Bool × Bool` with a genuine
+   - `mutualConstitutionWitness`: finite witness on `Bool × Bool` with a genuine
      non-identity state-flip transition `(true, false) ↦ (false, true)` invoking both theorems.
    - `nodeImage`, `emergentNodeSplit` & `nodeSplitOpensDimension`
      (instance of `Dao.Core.Kernel.Openness.openByProbeOfAgreeWitness`):
@@ -45,7 +47,7 @@ states read through lists of slices. Each follows from its own premises:
    - `joinedListSeparatesBothMerges`:
      composing distinct slice families (`dimsA ++ dimsB`) without erasing either refines both
      perspectives. That the joint reading decides `SharedBase` is a premise.
-   - `singleAndJoinedListsWitness`: finite `0`-axiom contrast of the three cases.
+   - `singleAndJoinedListsWitness`: finite contrast of the three cases.
    - `crossContextScalarCollapseRefutesHarmony`:
      crossed intersubjective demands cannot be faithfully flattened into a scalar total preorder.
 4. **Chains of Given Openings:**
@@ -59,8 +61,6 @@ states read through lists of slices. Each follows from its own premises:
      carriers `S_A, S_B` linked by a directional fiber-respecting bridge `h : S_A → S_B`, invariants
      pull back faithfully from `B` to `A` and blindspots on `A` diagnose blindspots on `B`.
 Generic permanent firewalls (`验 ⊭` & `独 ⊭`) live directly in `Dao.Core.Kernel.Boundaries`.
-
-All definitions and theorems are `Init`-only with strictly `#[]` axioms across 100% of constants.
 -/
 
 namespace Dao.Core.Extensions.IntersubjectiveField

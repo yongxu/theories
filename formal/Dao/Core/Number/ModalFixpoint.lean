@@ -10,12 +10,15 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Positive Modal μ-Calculus, Constructive Duality & Kleene Approximants (`Dao.Core.Number.ModalFixpoint`)
+# Positive Modal μ-Calculus, Constructive Duality and Kleene Approximants
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+**Main theorem.** `notMuReachIffNuAvoid`: given a complementary atom pair `t` and `notT`, the negation of the least-fixed-point reachability formula holds at `s` exactly when the greatest-fixed-point avoidance invariant holds at `s`.
 
-This module gives a strictly `#[]`-axiom (`Init`-only, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`, zero `.injEq` exemption) positive modal μ-calculus with explicit
+**Main theorem.** `notNuSafeConverseImpliesDeMorgan`: exhibits a two-branch state `SplitState` where the converse implication `¬ν(G ∧ □X) → μ(¬G ∨ ◇X)` implies De Morgan's law `¬(P ∧ Q) → ¬P ∨ ¬Q` for arbitrary `P, Q : Prop`.
+
+## Honest Scope, Assumptions & Boundaries
+
+This module gives a constructive (`Init`-only, without `funext` or `.injEq`) positive modal μ-calculus with explicit
 nested `μ`/`ν` variable binders, interpreted directly via the impredicative Knaster–Tarski
 operators `Dao.Core.Kernel.Fixpoint.Lfp` and `Dao.Core.Kernel.Fixpoint.Gfp`.
 
@@ -59,7 +62,7 @@ Four explicit boundaries govern this formalization:
   compiler-generated `Nat`-valued `SizeOf` declarations exist for data inductives; `collectAxioms`
   does not exclude those. Variable equality is supplied explicitly as `eqV : Var → Var → Bool` with
   a reflection proof `ReflectsEq eqV` rather than classical `DecidableEq`. All environment and
-  fixed-point equalities are stated pointwise via `↔` (never `propext` or `funext`).
+  fixed-point equalities are stated pointwise via `↔` (without `funext`).
 
 ## Assumed / Not Proved
 - Impredicative `Prop` fixed points (`Lfp`, `Gfp`) live in `Prop`; a purely predicative

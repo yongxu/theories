@@ -6,6 +6,8 @@ set_option genInjectivity false
 /-!
 # When are two expressions one?
 
+**Main theorem.** `alikeIffReplaceable`: two texts are equivalent under `Alike` if and only if either can replace the other inside every longer text from every situation for every final question.
+
 `Continuation.Same` says when two *situations* need not be told apart. Here the same tests are read
 from the other side: when need two *texts* not be told apart? A sign acts on a situation, a text is
 a finite run of signs, and a question is asked at the end.

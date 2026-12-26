@@ -14,7 +14,11 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 
 /-!
-# Multi-Eigenvalue EoS Hypocoercive Tube & Escape Wall (`Dao.Learning.Neural.EoSHypocoerciveTube`)
+# Multi-Eigenvalue EoS Hypocoercive Tube and Escape Wall
+
+**Main theorem.** `multiEosDiscreteHypocoerciveContraction`: establishes local hypocoercive contraction of the discrete multi-eigenvalue EoS surrogate map around `(zStar, uStar)`.
+
+**Main theorem.** `multiEosCrossModeHardeningEscapeWall`: exhibits a `k = 2, m = 2` cross-mode coupling (`q < c`) where cross-mode hardening produces escape from the stability tube.
 
 Proved inside this model:
 - Exact discrete anti-symplectic energy growth when `Q = 0` (`multiEosPureCubicEnergyIdentity`).
@@ -26,16 +30,15 @@ Proved inside this model:
   migrated from `@[refines]` to `@[analogous_to twoTimescaleDecouplingBound]`).
 - Prefix-escape blindness `multiEosSingleModeAndPrefixEscapeBlindness` (`验 ⊭`).
 
-External assumptions & scope (DE-30):
+External assumptions & scope:
 - Split from the former `MultiEigenvalueEoS.lean` (3,313 LOC, Decision 3 = A).
 - **Surrogate-map scope:** `multiEosStep` is a surrogate fixed-point map, not full-network GD.
 - **Unused hypothesis note:** `hQSymm : Q.transpose = Q` is retained verbatim in
   `multiEosDiscreteHypocoerciveContraction` and `multiEosIssStabilityTubeViability` as a
   signature-compatibility hypothesis and is not used in their proofs (documented inline).
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
-- Rank-2 Mathlib extension (`Dao.Learning.Neural`); zero imports from `Dao.Alignment`.
+- Mathlib extension (`Dao.Learning.Neural`); zero imports from `Dao.Alignment`.
 -/
 
 namespace Dao.Learning.Neural.EoSHypocoerciveTube

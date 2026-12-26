@@ -16,10 +16,13 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Eleven-Family Grammar ↔ Dynamics Semantic Bridge (`Dao.Core.WenSemantics.GrammarDynamicsMap`)
+# Eleven-Family Grammar and Dynamics Semantic Bridge
 
-Strict Rank-0 `Init`-only (`#[]` zero axioms, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `.injEq` exemptions, zero `deriving Repr`) formalization of the
+**Main theorem.** `grammarFamilyDynamicsCoverage`: the table `allGrammarFamilies` covers all 11 grammar families without duplicate primitives, dynamics kinds, or codepoints.
+
+**Main theorem.** `roleBoundSitOpPreservesNarrowing`: narrowing two role-bound situation operators admits a state exactly when the underlying narrowed operator admits it and both role-frame guards hold.
+
+Constructive (`Init`-only, without `.injEq` or `deriving Repr`) formalization of the
 11-family Grammar ↔ Dynamics semantic bridge mapped to collision-free Classical Chinese
 single-character primitives (using `垣` for boundary instead of bootstrap keyword `界`, and
 `辨` for vocabulary split instead of bootstrap keyword `析`):
@@ -49,7 +52,7 @@ single-character primitives (using `垣` for boundary instead of bootstrap keywo
    `pureLiClauseChainStaysPureLi`, `anyWenClauseQuarantinesSentence`,
    `clauseChainMonotoneStratum`, and `anyYuanClauseBreaksCleanLi`.
 
-**External assumptions & scope (`DE-30`):** The map from grammar families to glyphs, dynamics kinds
+**External assumptions & scope:** The map from grammar families to glyphs, dynamics kinds
 and target names is a table written by hand. `grammarFamilyDynamicsCoverage` checks that the table
 is complete, that no two families share a glyph or a dynamics kind, and that target names are
 nonempty. It does not check that a family means its target. The module formalizes structural
@@ -57,7 +60,7 @@ correspondences inside the
 Rank-0 `Dao.Core` model; does not assert that natural-language pragmatics (irony, metaphor,
 prosody) or unparsed external texts obey these algebraic laws.
 
-**Contract:** `#[]` strict `Init`-only | `Tier 2 Extension`
+**Contract:** `Init`-only extension.
 -/
 
 namespace Dao.Core.WenSemantics.GrammarDynamicsMap

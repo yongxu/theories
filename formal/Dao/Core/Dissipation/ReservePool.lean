@@ -7,13 +7,13 @@ import Dao.Core.Dissipation.OrderedScale
 set_option genInjectivity false
 
 /-!
-# Separable Linear Gluing & Reserve Drain, Together or in Turn (`Dao.Core.Dissipation.ReservePool`)
+# Separable Linear Gluing & Reserve Drain, Together or in Turn
+
+**Main theorem.** `concurrentDrainBreachesFloor`: when two drains each preserve a positive reserve floor individually but their sum exceeds available storage plus supply, applying them concurrently breaches the floor.
 
 **Proved inside this model:** `CommMonoid`, `AdditiveHom`, `LinearSystem`, `ReservePool`, `concurrentDrainBreachesFloor`, and `serialSchedulePreservesFloor`.
 
-**External assumptions & scope (`DE-30`):** Additive discrete resource accounting; no continuous queueing or game-theoretic bidding.
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+**External assumptions & scope:** Additive discrete resource accounting; no continuous queueing or game-theoretic bidding.
 -/
 
 namespace Dao.Core.Dissipation.ReservePool

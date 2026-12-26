@@ -14,7 +14,11 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic
 
 /-!
-# Weight Decay, Parity Walls & Metastability (`Dao.Learning.Neural.CompressionAndGrokking`)
+# Weight Decay, Parity Walls and Metastability
+
+**Main theorem.** `decayStripsUnusedKeepsMargin`: under weight decay with step `η * lam < 1`, unused directions decay while a component whose gradient stays at least `qMin` maintains margin above `δSlack < qMin / lam`.
+
+**Main theorem.** `kXorZeroLinearGradientWall`: for `n ≥ 3`, Walsh parities form an orthogonal basis on `{Bool}^n`, forcing zero linear correlation on higher-order parity targets.
 
 Proved inside this model:
 - Weight decay with given gradients (`weightDecayThreeFactsGivenQuotient`,
@@ -28,12 +32,11 @@ Proved inside this model:
 - Finite-horizon separatrix prefix split `weightDecaySeparatrixPrefixSplit` (`验 ⊭`) and flatness
   interpolant non-entailment `flatnessInterpolantSpuriousNonEntailment` (`独 ⊭`).
 
-External assumptions & scope (DE-30):
+External assumptions & scope:
 - Absorbs the former micro-shard `QuarticFlatness.lean`.
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
-- Rank-2 Mathlib extension (`Dao.Learning.Neural`); zero imports from `Dao.Alignment`.
+- Mathlib extension (`Dao.Learning.Neural`); zero imports from `Dao.Alignment`.
 -/
 
 namespace Dao.Learning.Neural.CompressionAndGrokking

@@ -4,7 +4,9 @@ import Dao.Core.Kernel.JointKernel
 set_option genInjectivity false
 
 /-!
-# Margin Transfer Between Two Worlds With the Same Reading (`Dao.Core.Dissipation.MarginTransfer`)
+# Margin Transfer Between Two Worlds With the Same Reading
+
+**Main theorem.** `blindSafetyLeavesOffset`: when two states share a reading and differ in hidden margin by `δ`, any viability kernel keeping the thin state above `need` also keeps the thick state above `need + δ`.
 
 A process `P` is read through a window `q`; a readable score `u ∘ q` is paid one for one from a
 hidden margin `m` while the margin is at least `need` (`PaidFromMargin`). Under `ReachLift`
@@ -37,8 +39,7 @@ state is in it again, so a run that breaches was never in the kernel. `unreadIff
 `unreadCourse` and `lockedStays`) is combined with is exactly `FiberLift` of the reading step on
 the window (share, rule).
 
-All of this is the standard theory of knowledge and time on a transition system, formalised with
-strictly `#[]` axioms; no new mathematics is claimed. Nothing here says that optimising on a window
+All of this is the standard theory of knowledge and time on a transition system; no new mathematics is claimed. Nothing here says that optimising on a window
 drives a system into a blind region or out of its kernel.
 -/
 

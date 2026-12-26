@@ -3,6 +3,8 @@ import Dao.Core.Kernel.FiniteResponse
 /-!
 # What could change a failed decision?
 
+**Main theorem.** `repairableIff`: a table has a pointwise valid action on every row if and only if some finite index message within `menu.length` splits every obstruction.
+
 `diagnose` looks beyond the first conflict. If even one row has no
 acceptable action on the menu, no signal suffices. Otherwise the index of
 an acceptable action gives a finite repair, if someone can observe enough

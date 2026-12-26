@@ -8,9 +8,14 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Async Causal Event Nets (`先`/`隔`) & Simultaneous Feedback (`互饲`) (`Dao.Core.Structure.CausalPoset`)
+# Async Causal Event Nets (`先`/`隔`) & Simultaneous Feedback (`互饲`)
 
-Rank-0 `Init`-only, strictly `0`-axiom (`[]`) core formalization for Wave 1 operators:
+**Main theorem.** `spacelikeMutationPreservesReadout`: changing only an event spacelike to `e`
+leaves every readout depending solely on the past causal cone of `e` unchanged.
+**Main theorem.** `discreteSmallGainUniformBound`: under the coupled gain bounds of
+`IntGainFeedback`, `(d * d - n₁ * n₂) * u₁ ≤ d * (d * c₁ + n₁ * c₂)`.
+
+Constructive `Init`-only core formalization for Wave 1 operators:
 1. **Partial-Order Causal Event Net (`先` `prec` / `隔` `Spacelike`):**
    - `CausalEventNet`, strict partial order asymmetry `precAsymm`, inductive `CausalChain`
      with length and concatenation (`causalChainLenAppend`, `causalChainImpliesPrec`),
@@ -32,8 +37,8 @@ Rank-0 `Init`-only, strictly `0`-axiom (`[]`) core formalization for Wave 1 oper
      unchanged, surgical steps leave channels outside the mask unchanged iff the system is both
      `ZiWriteIsolated` and `SurgicalIntervention.ModularWriteIsolated`.
 
-All definitions and theorems are strictly `Init`-only with `#[]` axioms (zero `propext`,
-zero `Classical.choice`, zero `Quot.sound`, zero `deriving Repr`, zero wildcard arms).
+All definitions and theorems are `Init`-only, written without `deriving Repr` or wildcard match
+arms.
 -/
 
 namespace Dao.Core.Structure.CausalPoset

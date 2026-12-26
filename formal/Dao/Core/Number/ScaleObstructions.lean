@@ -15,18 +15,21 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Obstructions to Number, Scale, Groupification & Commensurability (`Dao.Core.Number.ScaleObstructions`)
+# Obstructions to Number, Scale, Groupification and Commensurability
 
-Strict `#[]` zero-axiom (`Init`-only) formalization of where numeric aggregation, ordered scales,
+**Main theorem.** `grothEmbedInjectiveIffEqCancel`: the canonical embedding `v ↦ (v, zero)` into the Grothendieck relation `grothEq` is injective if and only if the scale satisfies right equality cancellation `RightEqCancellative`.
+
+**Main theorem.** `threeComparisonsRefuteAdditiveScale`: three pairwise comparisons suffice to refute any commutative, associative, pairwise-additive irreflexive comparison relation without assuming cancellation, subtraction, asymmetry, or totality.
+
+Constructive (`Init`-only) formalization of where numeric aggregation, ordered scales,
 Grothendieck groupification, and commensurable exchange rates collapse or erase essential
 distinctions. Reuses `Dao.Core.Kernel.Arithmetic`, `Dao.Core.Kernel.Observation`, `Dao.Core.Dissipation.OrderedScale`,
 `Dao.Core.Dissipation.QuasiMetric`, `Dao.Core.Structure.OrderAndCycles`,
 `Dao.Core.Dissipation.ReservePool`, `Dao.Core.Structure.GroupFactorization`,
 `Dao.Core.Structure.ZiOperator`, and
-`Dao.Core.Kernel.Boundaries` directly (no `Quot`, no `funext`, no `Classical.choice`, no `propext`,
-no `.injEq`, no `omega`, no `simp`).
+`Dao.Core.Kernel.Boundaries` directly (no `Quot`, no `funext`, no `.injEq`, no `omega`, no `simp`).
 
-## Honest Scope & Boundaries (`DE-30`)
+## Honest Scope & Boundaries
 
 - **Proved here:**
   1. **Local orbit non-repetition & finite dichotomy (§1):** Without `Interchange` or
@@ -53,7 +56,7 @@ no `.injEq`, no `omega`, no `simp`).
      `calibratedTradeLinearIff` restores all preconditions of the archived `Trade.lean`
      (`total`, `trans`, `background`, `second`, `0 < p`, and exact tie) — note that `R` is a
      total *preorder* (not necessarily antisymmetric) and `Nat × Nat` presupposes repeatable
-     counting units. `threeComparisonsRefuteAdditiveScale` strengthens `Trade.conflict` by dropping
+     counting units. `threeComparisonsRefuteAdditiveScale` strengthens Trade.conflict by dropping
      cancellation, subtraction, asymmetry, and totality (requiring only commutativity,
      associativity, pairwise additivity, and irreflexivity). `pseudoCommensurabilityDeletionIndistinguishable`
      exposes how deleting a single request category from a visible price table hides a `420`
@@ -65,7 +68,7 @@ no `.injEq`, no `omega`, no `simp`).
      compatible numbering exactly when the terms can be matched. No common unit is inferred.
 - **Assumed, not proved:** That any empirical resource ledger, pricing report, or preference
   system satisfies `CalibratedPreorder`, `ExactCalibration`, exact additivity, or honest listing
-  of all request categories (`DE-30` boundary).
+  of all request categories.
 - **Relation to existing theorems:** Order-cancellation (`OrderedScale.RightCancellative`) is kept
   distinct from equality-cancellation (`RightEqCancellative`). The brief bridge at the end of §4
   connects directly to `OrderAndCycles.totalSafeIffNested`,

@@ -4,7 +4,9 @@ import Dao.Core.Kernel.Unit
 set_option genInjectivity false
 
 /-!
-# A Fishery Read Through Its Landed Catch (`Dao.Core.Models.LandedCatch`)
+# A Fishery Read Through Its Landed Catch
+
+**Main theorem.** `seasonBodyInhabitedIff`: on the states reachable from the two admitted lakes, the unit body is inhabited over season `H` if and only if `H ≤ 1` or `H = 4`.
 
 A finite model. A state holds a number of breeders and the cumulative landed catch, at sea or
 moored. A haul needs two breeders and an open season `n < H`; it lands the one recruit they
@@ -28,8 +30,8 @@ ended (`admittedBodyIff`). There the window is lossy, the guard is not constant,
 inclusions of `JointKernel.fourLevels` only the first is strict (`admittedLevels`). Over every
 season `H` the body there is inhabited exactly when `H ≤ 1` or `H = 4` (`seasonBodyInhabitedIff`).
 
-The kernels used are the standard theory of knowledge and time over a transition system,
-formalised with strictly `#[]` axioms; no new mathematics is claimed. The module does not say
+The kernels used are the standard theory of knowledge and time over a transition system;
+no new mathematics is claimed. The module does not say
 that optimising a readable score must ruin what the score does not read: the season length, the
 two lakes and the one-for-one cost are choices of this model. The reader in the deadline
 statements is a function of the supplied record; the reader in `KnowsAlways` and in the body is

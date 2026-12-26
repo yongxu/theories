@@ -8,12 +8,15 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Zero from Given Merge and Drain Laws & Observation Boundaries (`Dao.Core.Number.ZeroBoundary`)
+# Zero from Given Merge and Drain Laws and Observation Boundaries
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+**Main theorem.** `zeroIsBoundaryRelative`: on one `Bool × Bool` carrier with coordinatewise `Bool.or`, `(false, true)` is a boundary zero under channel-1 observation `worldB1` yet is neither neutral nor a boundary zero under two-channel observation `worldB2`.
 
-This module gives a strictly `#[]`-axiom (`Init`-only, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`) Lean 4 formalization of zero without a given `empty`
+**Main theorem.** `behavioralBridgeToNumberGenesis`: given a data-level boundary zero and modulo-`PreBehEq` operational laws `BehOpLaws`, the induced `UnitSystem` satisfies `SameUnit`, `UnitRetrievable`, `EmptySeparated`, and `drain z ~ z`.
+
+## Honest Scope, Assumptions & Boundaries
+
+This module gives a constructive (`Init`-only, without `funext`) Lean 4 formalization of zero without a given `empty`
 field. If a merge is associative, cancellative and respects behavior, a drain terminates, stability
 is decidable, and drain-stable states are idempotent under the merge, then the drain reaches a zero.
 The module also shows how zero shifts with observation boundaries, and how it bridges back to

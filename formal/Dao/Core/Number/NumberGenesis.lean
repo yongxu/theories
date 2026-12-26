@@ -14,12 +14,15 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Counting from Given Add and Remove Laws (`Dao.Core.Number.NumberGenesis`)
+# Counting from Given Add and Remove Laws
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+**Main theorem.** `sameUnitOfLocalOpLaws`: from local operational laws (emptiness separation, tag-blind observation factoring through `isEmpty`, exact retrieval, and `removeAct empty = empty`), all added units are behaviorally interchangeable (`SameUnit`).
 
-This module gives a strictly `#[]`-axiom (`Init`-only, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`) Lean 4 formalization of counting without `Nat`. Given are
+**Main theorem.** `iterAddInjIffBehEq`: given an `InitialUnfolding N`, `SameUnit`, `UnitRetrievable`, and `EmptySeparated`, two count elements are equal exactly when iterated additions from `empty` are behaviorally equivalent.
+
+## Honest Scope, Assumptions & Boundaries
+
+This module gives a constructive (`Init`-only, without `funext`) Lean 4 formalization of counting without `Nat`. Given are
 operations that add and remove, with the laws that removing undoes adding, that the empty state
 stays empty and differs from any added state, and that questions see only emptiness. Then all units
 are interchangeable (§1), and given an `InitialUnfolding` the reachable states are numbered up to
@@ -42,7 +45,7 @@ behavior (§3):
   false equivalence `InitialUnfolding ↔ Lfp`:
   1. `initialImpliesLfpGenerated`: `InitialUnfolding` yields `Lfp` generation plus `stepNeZero`/`stepInj`;
   2. `lfpGenSepImpliesUniqueRelRec`: `Lfp` generation plus separation yields unique relational
-     recursion (`RelRec`) in `Prop` (zero `Classical.choice`);
+     recursion (`RelRec`) in `Prop` (without classical choice);
   3. `initialOfComputableDecomp` (and its converse `initialImpliesComputableDecomp`): constructing
      data-level `fold : ... → A → B` in `Type u` requires a computable predecessor `predOpt` with
      accessibility `Acc`.

@@ -8,9 +8,11 @@ import Dao.Core.WenSemantics.SituationOperator
 set_option genInjectivity false
 
 /-!
-# One Projection, Two Projections & Ordered Pairs (`Dao.Core.Extensions.CompoundDynamics`)
+# One Projection, Two Projections & Ordered Pairs
 
-Pure, domain-agnostic `0`-axiom (`Init`-only) facts about two-component carriers, in five
+**Main theorem.** `binaryKernelIntersectionSeparates`: pairing two projections whose kernels intersect trivially yields a jointly injective pair that separates every target function.
+
+Pure, domain-agnostic facts about two-component carriers, in five
 separate groups:
 
 1. **One Lossy Projection, and Two That Together Separate:**
@@ -19,7 +21,7 @@ separate groups:
    - `binaryKernelIntersectionSeparates` (`@[pillar P1 construction]`): pairing two projections
      `(p₁, p₂)` whose kernels have trivial intersection separates every two states (that the pair
      is jointly injective is the premise).
-   - `binaryMinimalityWitness`: concrete `0`-axiom finite witness on a 4-state carrier proving
+   - `binaryMinimalityWitness`: concrete finite witness on a 4-state carrier proving
      every 1-bit channel collides (pigeonhole) while an orthogonal 2-bit pair recovers every state.
 2. **Non-Commutative Headed Fibered Composition (`AB ≠ BA`):**
    - `symmetricProductBlindToOrder` (`@[pillar P1 obstruction]`): any commutative projection
@@ -43,8 +45,6 @@ separate groups:
    - `asymmetricCompanionPreservesRecovery` (`@[pillar P2 construction]`): a companion coordinate
      that is redundant in noiseless channels preserves exact recovery under single-slot corruption
      where the bare primary symbol collides.
-
-All definitions and theorems are `Init`-only with strictly `#[]` axioms.
 -/
 
 namespace Dao.Core.Extensions.CompoundDynamics

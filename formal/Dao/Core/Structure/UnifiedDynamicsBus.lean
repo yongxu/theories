@@ -13,10 +13,12 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Unified Dynamics Bus (`Dao.Core.Structure.UnifiedDynamicsBus`)
+# Unified Dynamics Bus
 
-Strict `#[]` zero-axiom (`Init`-only; zero `sorry`, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `.injEq` exemptions) morphism bus unifying:
+**Main theorem.** `dynHomTransfersViability`: a `DynHom` from `D₁` to `D₂` pulls back
+`ViabilityKernel` membership from `f.onState s₀` in `D₂` to `s₀` in `D₁`.
+
+Constructive `Init`-only morphism bus unifying:
 
 1. **Unified Dynamics Morphism Bus (`DynSys`, `DynHom`):**
    - `DynSys` bundles a state carrier `S`, action alphabet `A`, observation space `O`,

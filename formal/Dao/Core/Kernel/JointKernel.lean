@@ -4,7 +4,9 @@ import Dao.Core.Kernel.Fixpoint
 set_option genInjectivity false
 
 /-!
-# Kernels of a Process Read Through a Window (`Dao.Core.Kernel.JointKernel`)
+# Kernels of a Process Read Through a Window
+
+**Main theorem.** `fourLevels`: `JointKernel P q G` implies `ViabilityKernel P (KnowsAlways P q G)`, which implies `KnowsAlways P q G`, which implies `ViabilityKernel P G`.
 
 For a process `P`, a window `q : S → O` and a guard `G`, this module places four nested sets of
 states, `JointKernel P q G ⊆ ViabilityKernel P (KnowsAlways P q G) ⊆ KnowsAlways P q G ⊆
@@ -19,8 +21,8 @@ a four-state and a six-state model that separate the levels, and two small trans
 
 This is the standard theory of knowledge and time over a transition system (the box of a union of
 two relations against the composites of their boxes, with the frame conditions known as no
-learning and perfect recall), formalised here on the library's own objects with strictly `#[]`
-axioms; no new mathematics is claimed. It does not say that any given system satisfies either
+learning and perfect recall), formalised here on the library's own objects; no new mathematics is
+claimed. It does not say that any given system satisfies either
 lifting condition. The reader is memoryless: `KnowsAlways` quantifies over the states with the
 current reading, not over histories, and nothing here speaks of policies. `JointKernel` is the
 largest readable invariant, not the best one-time certificate through the window (that is

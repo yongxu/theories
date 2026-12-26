@@ -7,18 +7,21 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Zero-Axiom Algebraic Differential Ring & Dual Numbers (`Dao.Core.WenSemantics.DifferentialRing`)
+# Algebraic Differential Ring and Dual Numbers
 
-Rank-0 `Init`-only, strictly `#[]`-axiom formalization of the `导` (algebraic derivation) operator:
+**Main theorem.** `symDerivEqDualEval`: evaluating a symbolic ring expression on first-order dual numbers computes the exact pair `(eval e, eval (symDeriv e))` and commutes with substitution via the chain rule.
+
+**Main theorem.** `diffDomainGuardBlocksZeroLn`: when zero does not satisfy `isPos`, `ln` applied to an expression evaluating to zero fails `DiffDomainValid`.
+
+Constructive (`Init`-only) formalization of the `导` (algebraic derivation) operator:
 
 1. **Constructive Commutative Ring & Derivation (`CommRingData`, `DiffRing`, `derivZero`, `derivNeg`):**
-   Purely equational commutative-ring and Leibniz derivation axioms without `Classical.choice`,
-   `propext`, or `Quot.sound`.
+   Purely equational commutative-ring and Leibniz derivation axioms.
 2. **First-Order Dual Numbers (`DualNumber`, `dualAdd`, `dualNeg`, `dualMul`, `dualChainRule`):**
    Exact first-order tangent algebra `R[ε]/(ε² = 0)` and compositional chain rule.
 3. **Symbolic Expressions vs. Dual Evaluation (`RingExpr`, `symDerivRing`, `evalDualRing`,
    `symDerivEqDualEval`, `symDerivChainRule`):**
-   Proves with `0` axioms (`@[pillar P2 construction]`) that dual-number execution computes the
+   Proves (`@[pillar P2 construction]`) that dual-number execution computes the
    exact pair `(eval e, eval (symDeriv e))` and commutes with substitution via the chain rule.
 4. **Domain-Guarded Calculus (`GuardedDiffExpr`, `DiffDomainValid`, `diffDomainGuardBlocksZeroLn`):**
    Expressions with `inv` and `ln`, and a validity judgment that asks for a nonzero or positive

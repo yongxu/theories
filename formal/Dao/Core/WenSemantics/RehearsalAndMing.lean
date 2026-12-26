@@ -11,16 +11,20 @@ import Dao.Core.Structure.ZiOperator
 set_option genInjectivity false
 
 /-!
-# Bounded Rehearsal Sections & Ming Condensation (`Dao.Core.WenSemantics.RehearsalAndMing`)
+# Bounded Rehearsal Sections and Ming Condensation
+
+**Main theorem.** `structMingTracksMacroXiang`: a structural `Ming` condensation places the dependent code at a distinct rank and intertwines code rollout with micro rollout via `qiIso`.
+
+**Main theorem.** `macroZiBoundedRehearsalSection`: exhibits a concrete inhabited host macro-`Zi` with a viable basin whose bounded rehearsal frames and active branch slots stay within available headroom.
 
 **Proved inside this model:** `ModeLedger`, `RehearsalFrame`, `AmbiguityPool`,
 `boundedPoolBind` (compat alias `ambBind`; non-associative at `cap=2`), `LinSection`,
 `StructMingCondensation`, `CalibratedMingCondensation`, and M1–M5 as separate results, with
 examples.
 
-**External assumptions & scope (`DE-30`):** Finite capacity-clipped rehearsal inside a macro-`Zi`; `boundedPoolBind` is explicitly not a monad.
+**External assumptions & scope:** Finite capacity-clipped rehearsal inside a macro-`Zi`; `boundedPoolBind` is explicitly not a monad.
 
-**Contract:** `#[]` strict `Init`-only | `Tier 2 Extension`
+**Contract:** `Init`-only extension.
 -/
 
 namespace Dao.Core.WenSemantics.RehearsalAndMing

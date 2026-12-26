@@ -14,10 +14,14 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Transform–Dynamics Bridge (`Dao.Core.Structure.TransformDynamicsBridge`)
+# Transform–Dynamics Bridge
 
-Strict `#[]` zero-axiom (`Init`-only; zero `sorry`, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `.injEq` exemptions) theorems on group symmetries, cross-group
+**Main theorem.** `viabilityKernelInvariantIff`: under a `G`-equivariant transition relation and a
+`G`-invariant guard, `ViabilityKernel P guard` is invariant under the group action.
+**Main theorem.** `equivHomTransfersViability`: an equivariant homomorphism with forward step
+preservation and guard pullback pulls back `ViabilityKernel` from the target to the source.
+
+Constructive `Init`-only theorems on group symmetries, cross-group
 equivariant dynamics transfer, surface-to-core convention drift, and one ranked definition graph.
 
 Reuses `Dao.Core.Structure.GroupFactorization` (`GroupStruct`, `CarrierGroupSys`, `EquivHom`,

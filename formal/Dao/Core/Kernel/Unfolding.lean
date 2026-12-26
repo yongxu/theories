@@ -4,19 +4,18 @@ import Init.Data.List.Basic
 set_option genInjectivity false
 
 /-!
-# Processes, Traces & Projections (`Dao.Core.Kernel.Unfolding`, 一动)
+# Processes, Traces & Projections (一动)
 
-Distilled from:
-- `GenerativeCore` (`26f6d0b99d`)
-- `Becoming.Frame` (`fb3fdb6313`)
-- `related_until` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LevelsRelated.lean`)
+Distilled from earlier generative-core, frame, and level-relation modules.
+
+**Main theorem.** `projectedTraceIff`: a projected trace matches an underlying trace when the projection is exact.
 
 Formalizes discrete action-labelled processes (`Process`), finite execution traces (`Trace`),
 feasibility (`Feasible`), synchronized product composition (`productProcess`), projection/lifting
 exactness (`projectedTraceIff`, `projectionExactIff`, `localExactIffTraceExact`), frames (`Frame`),
 infinite runs (`Run`), courses with a last step (`Runs`) and what keeps two of them related
-(`relatedUntil`), reachability (`Reach`), one-step relation (`stepRel`), and
-invariants (`Invariant`) with strictly `#[]` axioms (`prelude` + `Init.Data.List.Basic` only).
+(`relatedUntil`), reachability (`Reach`), one-step relation (`stepRel`), and invariants (`Invariant`),
+built over `prelude` + `Init.Data.List.Basic` only.
 -/
 
 namespace Dao.Core.Kernel.Unfolding

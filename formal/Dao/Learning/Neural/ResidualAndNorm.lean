@@ -16,9 +16,13 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
 /-!
-# Residual Streams, RMSNorm, AdamW & Edge of Stability (`Dao.Learning.Neural.ResidualAndNorm`)
+# Residual Streams, RMSNorm, AdamW and Edge of Stability
 
-Rank-2 Mathlib domain module (`0 sorryAx`, standard axioms `[propext, Classical.choice, Quot.sound]`)
+**Main theorem.** `preRmsNormSphereInvariance`: any positive `0`-homogeneous functional has radial-orthogonal gradient, yielding spherical equilibrium under normalized gradient updates.
+
+**Main theorem.** `edgeOfStabilityInstabilityWall`: on the quadratic objective with `η > 2 / β`, gradient descent diverges geometrically, while `0 < η < 2 / L` yields smooth descent.
+
+Mathlib domain module
 distilling residual stream normalization, optimizer spherical equilibria, edge-of-stability walls,
 and two-timescale plasticity bounds directly onto `Dao.Core` and `Dao.Analysis`:
 

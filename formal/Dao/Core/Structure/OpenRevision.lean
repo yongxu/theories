@@ -12,10 +12,14 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# What a Given Revision Step Preserves (`Dao.Core.Structure.OpenRevision`)
+# What a Given Revision Step Preserves
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` only; zero `sorryAx`, zero `propext`, zero
-`Classical.choice`, zero `Quot.sound`, zero `.injEq` exemptions) Rank-0 model of simultaneous
+**Main theorem.** `openRevisionPreserves`: given an `OpenRevisionStep` with `NoEscape`,
+`GuardPush`, `VocabStep`, `NonRetroactiveCone`, and a well-formed write state with an allocated
+untainted anchor, the revision step preserves the dependency-cone valuation, viability kernel,
+observation distinctions, anchor non-capture, and prior question rows.
+
+Constructive (`Init` + `Dao.Core.*` only) model of simultaneous
 open revision across five bundled components:
 
 1. State carrier and transition relation (`OpenCarrierDynamics.CarrierExpansion`);
@@ -78,7 +82,7 @@ facts.
     (`openRevisionNonCapture`, `openRevisionFrozenAnchorInvariance`);
   - question-table retention, and diagonal incompleteness / `neverReturns` across open unfolding
     chains that satisfy `hEmbId` and `hChase` (`openRevisionDiagonalOpenness`, `openRevisionBoolUnfoldingWitness`).
-- **Explicitly NOT answered (`DE-30`, `验 ⊭`, `独 ⊭`)**:
+- **Explicitly NOT answered (`验 ⊭`, `独 ⊭`)**:
   - conditional preservation proves which structural invariants survive *if* the listed guards
     hold; it does **not** claim that any empirical software system, institution, or runtime
     satisfies `NoEscape`, `GuardPush`, `VocabStep`, `NonRetroactiveCone`, or `ocapNoPullProcess`;
@@ -88,7 +92,7 @@ facts.
 
 ## Classical Mathematical Counterparts (Zero Fake Novelty)
 
-All proofs are constructive (`#[]`-axiom) combinations of standard formal-methods constructions:
+All proofs are constructive combinations of standard formal-methods constructions:
 - Conservative model extensions & well-founded definitional stratification (`DefGraph`, `DepCone`,
   `NonRetroactiveCone`);
 - Transition-system simulations, bisimulation-style refinement, and invariance kernels,

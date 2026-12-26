@@ -13,9 +13,11 @@ import Dao.Core.Extensions.IntersubjectiveField
 set_option genInjectivity false
 
 /-!
-# Impermanent Becoming, Complementary Cuts & Decoupled Drain (`Dao.Core.Extensions.ImpermanentBecoming`)
+# Impermanent Becoming, Complementary Cuts & Decoupled Drain
 
-Pure, domain-agnostic `0`-axiom (`Init`-only) module that builds on
+**Main theorem.** `impermanenceBreaksFrozenName`: once drift at epoch `T` splits a constituent slice across a predicate `ViableT`, a token compiled from epoch `0` still merges the two states, refuting every token-closed certificate and frozen decoder.
+
+Pure, domain-agnostic module that builds on
 `AttentionAndCompression` and `IntersubjectiveField`, with 6 separate groups of results:
 
 1. **Impermanence & Shifting Cuts (`道可道，非常道` / Temporary Factorization):**
@@ -26,14 +28,14 @@ Pure, domain-agnostic `0`-axiom (`Init`-only) module that builds on
      once temporal drift splits `d ∈ C.dims` at epoch `T` across `ViableT`, the frozen token
      compiled at `t = 0` collapses `(s₁, s₂)`, refuting every `C.token`-closed certificate and every
      frozen decoder.
-   - `shiftingCutLanguageWitness`: finite `0`-axiom witness on `Bool × Bool` invoking both theorems.
+   - `shiftingCutLanguageWitness`: finite witness on `Bool × Bool` invoking both theorems.
 2. **Non-Commuting Complementary Cuts (`波粒/测不准` Conceptual Relational Geometry):**
    - `DisturbingCut` & `nonCommutingCutsRefuteStaticProperties`:
      order-dependent intervention/readout cuts admit no static simultaneous value map matching
      both observation orders.
    - `RelCut`, `IsSharp`, `HasSpread`, & `complementaryCutsForbidJointSharpness`:
      mutual complementarity forbids joint sharpness and forces spread on post-measurement states.
-   - `CompState` & `complementaryFourStateWitness`: concrete 4-state `0`-axiom witness verifying
+   - `CompState` & `complementaryFourStateWitness`: concrete 4-state witness verifying
      mutual complementarity, no joint sharpness, and sequential non-commutativity `P → P` vs `P → W → P`.
 3. **Three Separate Cases (`恒僵` / `纯乱` / `生生不息`), With No Range Between Them Proved:**
    - `frozenWorldTrivialReflexSuffices`: in a totally static world,
@@ -55,7 +57,7 @@ Pure, domain-agnostic `0`-axiom (`Init`-only) module that builds on
      if two rollouts that start with the same local summary come apart, `Unread` fails
      (`readsBeyondOfApart`). That they come apart, and that the rollout decides `Viable`, are
      premises. Nothing is concluded about `Locked`.
-   - `fixationVsCoBecomingWitness`: concrete `0`-axiom witness contrasting both regimes.
+   - `fixationVsCoBecomingWitness`: concrete witness contrasting both regimes.
 5. **Decoupled Proliferation & Host-Substrate Drain (`癌` as Abstract Multi-Scale Case):**
    - `HostSubState`, `coupledFeedbackPreservesHostGfp`:
      if no step takes the host from at or above its floor to below it, a state that starts at or
@@ -63,7 +65,7 @@ Pure, domain-agnostic `0`-axiom (`Init`-only) module that builds on
    - `decoupledProliferationExhaustsHostAndSelf`:
      monotone local `subMass` growth decoupled from `hostReserve` drains the host strictly to `0`
      at step `(run 0).hostReserve`, keeps it `0`, and destroys `SubViable`.
-   - `subMassOnlyProxyBlindToHostCollapse` & `decoupledProliferationWitness`: concrete `0`-axiom
+   - `subMassOnlyProxyBlindToHostCollapse` & `decoupledProliferationWitness`: concrete
      witness contrasting coupled permanence vs. finite-step host-and-self collapse.
 6. **Permanent Epistemic Firewall (`验 ⊭`):**
    - `subMassPrefixBlindToHostDrain`: concrete `subMass` prefix split between a coupled
@@ -71,8 +73,6 @@ Pure, domain-agnostic `0`-axiom (`Init`-only) module that builds on
      (`coupledFeedbackPreservesHostGfp`, `decoupledProliferationExhaustsHostAndSelf`,
      `Boundaries.soundPrefixMonitorPassesBad`, `Boundaries.prefixMonitorRefutesClosedCert`;
      generic `独 ⊭` lives in `Dao.Core.Kernel.Boundaries`).
-
-All definitions and theorems are `Init`-only with strictly `#[]` axioms across 100% of constants.
 -/
 
 namespace Dao.Core.Extensions.ImpermanentBecoming

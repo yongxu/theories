@@ -9,7 +9,14 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Gluing Obstructions for Partial-Observation Multi-Agent Systems (`Dao.Core.Structure.GluingObstruction`)
+# Gluing Obstructions for Partial-Observation Multi-Agent Systems
+
+**Main theorem.** `acyclicOverlapGluesGlobal`: on a tree-structured `OverlapSystem (Fin n) V`
+whose constraints are supported on the tree (`SupportedOnTree`), parent-before-child elimination
+yields a `GlobalSection`.
+**Main theorem.** `cycleGluesIffHolonomyFixpoint`: a finite deterministic cycle glues globally if
+and only if its composed cycle holonomy has a fixed point whose intermediate iterates stay inside
+every vertex domain.
 
 **Proved inside this model:**
 1. Finite/indexed patch-agent overlap systems (`OverlapSystem`, `LocalChoice`, `PairwiseCompat`,
@@ -46,7 +53,7 @@ set_option backward.match.sparseCases false
    the stronger `GlobalSection` fails. For `cycleGluesIffHolonomyFixpoint`:
    `holonomyFixpointWithoutDomainStayInsufficient` drops domain-staying on intermediate iterates.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 All results are pure discrete/combinatorial theorems over explicitly supplied finite tables,
 domains, compatibility relations, and observation maps (`验 ⊭`, `独 ⊭`). They do not prove that a
 real-world system obeys the modeled overlap graph, that a proposed signal is observable in time,
@@ -59,8 +66,6 @@ that agents share incentives, or that any learning process discovered the policy
 - Graph 2-coloring / odd-cycle parity obstruction ($C_3$ XOR-SAT inconsistency).
 - Decentralized information patterns and team decision theory (Witsenhausen 1968; Marschak–Radner).
 - Hypergraph 2-coloring / minimal separating bit codes for finite response tables.
-
-**Contract:** `#[]` strict `Init`-only | `Dao.Core.*` imports only (Rank-0)
 -/
 
 namespace Dao.Core.Structure.GluingObstruction

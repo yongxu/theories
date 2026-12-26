@@ -3,6 +3,8 @@ import Dao.Core.Kernel.FiniteResponse
 /-!
 # Which new choices do complete examples justify?
 
+**Main theorem.** `guaranteedIff`: a choice `g` is accepted by every table admitting the examples `f` if and only if each row value of `g` appears in some example and `g` merges every pair of rows that all examples agree on.
+
 With two rows, demonstrations AB and BA suffice to justify AA and BB.
 Demonstrations AA and BB cover exactly the same row values but leave open
 whether both rows must use the same action.

@@ -6,13 +6,14 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Heyting Coproduct Independence & Universal Property (`Dao.Core.Structure.HeytingCoproduct`)
+# Heyting Coproduct Independence & Universal Property
+
+**Main theorem.** `coproductUniversalIff`: a map out of `Sum α β` agrees pointwise with
+`sumElim f g` if and only if it agrees with `f` on `.inl` and with `g` on `.inr`.
 
 **Proved inside this model:** Five-element Heyting algebra `HeytingFive`, `IpcFormula`, `IpcProof`, non-definability of disjunction from `{⊥, ⊤, ∧, →, ¬}`, and pointwise coproduct universal property `coproductUniversalIff`.
 
-**External assumptions & scope (`DE-30`):** Propositional IPC fragment only; no classical LEM or full predicate logic completeness.
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+**External assumptions & scope:** Propositional IPC fragment only; no classical LEM or full predicate logic completeness.
 -/
 
 namespace Dao.Core.Structure.HeytingCoproduct

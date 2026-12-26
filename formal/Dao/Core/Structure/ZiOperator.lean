@@ -9,13 +9,17 @@ import Dao.Core.Kernel.Openness
 set_option genInjectivity false
 
 /-!
-# Cross-Scale Operator Unit (`Zi`), Write-Isolation Lift & Preimage Duality (`Dao.Core.Structure.ZiOperator`)
+# Cross-Scale Operator Unit (`Zi`), Write-Isolation Lift & Preimage Duality
+
+**Main theorem.** `coupledZiWriteIsolatedLift`: when each site satisfies `ZiWriteIsolated` and
+`(getSite, setSite)` obey orthogonal lens laws, `liftSiteChannels` preserves `ZiWriteIsolated` at
+the macro scale.
+**Main theorem.** `ziCoherenceIffYunNoSplit`: given a horizon section, `ZiMacroCoherent` holds if
+and only if the preimage decomposition is `YunTearFree`.
 
 **Proved inside this model:** `ZiModularChannels`, `Zi`, dyadic rational Zeno `2^{-(t+1)}` countermodel, `YunPreimage`, `StaticXiang`, `DynamicXiang`, `ziCoherenceIffYunNoSplit`, and vertical nested preimage factorization.
 
-**External assumptions & scope (`DE-30`):** Finite traces never certify eternal external reality (`验 ⊭`); persistence never entails normative values (`独 ⊭`).
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+**External assumptions & scope:** Finite traces never certify eternal external reality (`验 ⊭`); persistence never entails normative values (`独 ⊭`).
 -/
 
 namespace Dao.Core.Structure.ZiOperator

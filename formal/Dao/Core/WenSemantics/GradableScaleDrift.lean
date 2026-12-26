@@ -6,10 +6,14 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Gradable Predicates & Finite Threshold Drift (`Dao.Core.WenSemantics.GradableScaleDrift`, 度/阈/移/顺)
+# Gradable Predicates and Finite Threshold Drift (度/阈/移/顺)
 
-Strict Rank-0 `Init`-only (`#[]` zero axioms, zero `sorry`/`admit`/`axiom`/`native_decide`/
-`unsafe`/`.injEq`/`deriving Repr`) formalization of lossless tracking for gradable/vague
+**Main theorem.** `bandEvalPreservesOrder`: under a sound boolean order test `leB`, evaluating a threshold band preserves the three-state monotonicity order `bei ≤ que ≤ ding`.
+
+**Main theorem.** `driftPreservesValidity`: along a coherent `ScaleDriftStep`, monotonicity/antitonicity coherence and prior `BandAbove` judgments are preserved across the scale morphism.
+
+Constructive (`Init`-only, without `sorry`, `admit`, `native_decide`, `unsafe`, `.injEq`, or
+`deriving Repr`) formalization of lossless tracking for gradable/vague
 predicates and threshold drift over preordered additive scales (`OrderedScale`):
 
 1. **Four-State Verdict (`GradableVerdict`: `定`/`悖`/`缺`/`未`):**
@@ -28,14 +32,14 @@ predicates and threshold drift over preordered additive scales (`OrderedScale`):
 4. **Scale Morphisms & Finite Drift Traces (`ScaleHom`, `ScaleStage`, `ScaleDriftStep`, `ScaleDriftTrace` / `移`):**
    Proves `scaleHomPreservesAbove`, `driftPreservesValidity`, `driftTraceCoherentAllSteps`,
    `driftBandGraySound`, and `wideningDriftPreservesGray`.
-5. **Non-Vacuous `#[]` Counterexamples:**
+5. **Non-Vacuous Counterexamples:**
    - `nonMonotoneThresholdSelfContradiction`: explicit witness on `natOrderedScale` violating `顺`.
    - `uncalibratedDriftInvalidatesOldClaim`: explicit witness where uncalibrated threshold drift
      turns an earlier `定` verdict into `缺` (`BandGray`) and `悖` (`BandBelow`) while state `x`
      remains unchanged. Both new bands fail `highCovariant`, so `driftPreservesValidity` does not
      apply to them.
 
-All definitions and theorems are pure camelCase/PascalCase, `Init`-only, with strictly `#[]` axioms.
+All definitions and theorems are pure camelCase/PascalCase and `Init`-only.
 -/
 
 namespace Dao.Core.WenSemantics.GradableScaleDrift
@@ -547,7 +551,7 @@ theorem wideningDriftPreservesGray {V : Type u} {src dst : ScaleStage V}
      dst.scale.leTrans (f.mapLe hGray.2) hHighWiden⟩
   ⟨hG, (evalBandGraySound hSound dst.band hG).1⟩
 
-/-! ## 5. Constructive `Nat` Order Test & Sharp Non-Vacuous `#[]` Counterexamples -/
+/-! ## 5. Constructive `Nat` Order Test & Sharp Non-Vacuous Counterexamples -/
 
 /-- Structural boolean `≤` on `Nat` (strictly zero axioms). -/
 def natLeBool : Nat → Nat → Bool

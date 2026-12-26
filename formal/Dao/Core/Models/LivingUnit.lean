@@ -1,7 +1,9 @@
 import Dao.Core.Kernel.Unit
 
 /-!
-# A Unit Whose Body Holds Its Start and Keeps Moving (`Dao.Core.Models.LivingUnit`)
+# A Unit Whose Body Holds Its Start and Keeps Moving
+
+**Main theorem.** `stationBodyIff`: the body of `stationUnit` is exactly the set of states with a positive pooled store, holding its start while its window merges distinct states on one run.
 
 **Two general facts about a `Unit.Triple`.** From every state of the body the triple's process
 can step, and every state it reaches is again in the body and can step (`bodyLives`). If the
@@ -37,8 +39,8 @@ inside fibres, the guard therefore holds. The unit shows a body that holds its s
 moving under a window that merges states of one run; it does not show a guard that can be lost.
 It is a mechanism sample, not a theorem about any `CoupledZiWeb`.
 
-Everything here is proved with strictly `#[]` axioms over the standard theory of knowledge and
-time on a transition system; no new mathematics is claimed.
+Everything here is built over the standard theory of knowledge and time on a transition system;
+no new mathematics is claimed.
 -/
 
 namespace Dao.Core.Models.LivingUnit

@@ -9,16 +9,20 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Self-Reference Boundary & Definition Stratification (`Dao.Core.Structure.SelfReferenceBoundary`, Q2)
+# Self-Reference Boundary & Definition Stratification (Q2)
 
-Strict `0`-axiom `Init`-only (`#[]`, zero `propext`, zero `Classical.choice`, zero `Quot.sound`,
-zero `.injEq` exemption, zero `sorry`) Rank-0 formalization of **Root Question Q2**
+**Main theorem.** `totalFinDefGraphHasCycle`: any finite definition dependency graph on `Fin (n + 1)`
+with no undefined primitives contains a cycle.
+**Main theorem.** `noTotalSelfTruthPredicate`: no negation-closed code space with
+`eval : Code → Code → Bool` internally computes its own diagonal truth predicate.
+
+Constructive `Init`-only formalization of **Root Question Q2**
 (*A World of Possibility*, 2022-04-07, L21):
 
 > *"We couldn't make every concept, such as 'world', 'order', 'pattern' and many others well
 > defined. Or it will inevitably become self-referential."*
 
-## Scope & Honesty (`DE-30`)
+## Scope & Honesty
 
 This module proves separate facts about **formal definition dependency graphs** (`DefGraph`,
 `FinDefGraph`) and **boolean self-evaluation code spaces** (`Code → Code → Bool`). It establishes
@@ -38,7 +42,7 @@ natural-language semantics or explain how human readers *"get the point, eventua
      and `wellFoundedExistsValuation` (via `WellFounded.fix`).
 3. **Negative Half — Q2 Inevitability of Undefined Primitives or Circularity:**
    - `totalFinDefGraphHasCycle`: on `Fin (n + 1)`, zero undefined primitives forces `HasCycle`
-     (constructive `#[]` via `Dao.Core.Kernel.Link.lateOrRound`).
+     (via `Dao.Core.Kernel.Link.lateOrRound`).
    - `acyclicFinDefGraphHasPrimitive`: contrapositive — every acyclic `FinDefGraph (n + 1)` leaves
      at least one undefined primitive (`∃ p, IsPrimitive ... p`).
    - `acyclicFinDefGraphWellFounded` and `acyclicFinDefGraphHasRank` (`Acyclic ↔ RankedDef`

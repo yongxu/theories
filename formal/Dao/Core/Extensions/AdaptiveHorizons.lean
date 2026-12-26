@@ -14,9 +14,11 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Adaptive Horizons: Compressibility Priors, Embodied Drift & Externalized Recurrence (`Dao.Core.Extensions.AdaptiveHorizons`)
+# Adaptive Horizons: Compressibility Priors, Embodied Drift & Externalized Recurrence
 
-Pure, domain-agnostic `0`-axiom (`Init`-only) collection of separate results in three
+**Main theorem.** `boundedDepthDagParityWall`: every depth-`D` binary-fan-in feedforward circuit over `N > 2^D` wires leaves at least `N - 2^D` wires unread, splits sequential parity across a fiber, and admits no sound-and-complete output-closed certificate or decoder for it.
+
+Pure, domain-agnostic collection of separate results in three
 groups:
 
 1. **Horizon 1 — Unstructured Worlds, Local Compositionality, Symmetry & the `验 ⊭` Meta-Wall:**
@@ -70,8 +72,6 @@ groups:
      transitions respect the scratchpad quotient.
 
 Generic permanent firewalls (`验 ⊭` & `独 ⊭`) live directly in `Dao.Core.Kernel.Boundaries`.
-
-All definitions and theorems are `Init`-only with strictly `#[]` axioms across 100% of constants.
 -/
 
 namespace Dao.Core.Extensions.AdaptiveHorizons

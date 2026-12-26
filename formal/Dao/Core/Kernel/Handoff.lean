@@ -5,6 +5,8 @@ set_option genInjectivity false
 /-!
 # Transfer on the evidence left by actual moves
 
+**Main theorem.** `handoffIff`: every greatest-fixed-point positive test holding at every reachable source range transfers to the target system if and only if `Covers` holds at every reachable source range.
+
 No report with an empty preimage is a successor. A handoff may occur at
 any reachable source record. At that point the recipient gets precisely
 the prior compatible with the record. Subsequent actions and sensors may

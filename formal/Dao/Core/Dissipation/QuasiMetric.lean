@@ -8,13 +8,13 @@ import Dao.Core.Dissipation.OrderedScale
 set_option genInjectivity false
 
 /-!
-# Ordered-Scale Quasi-Metrics, DPI & Lax Simulations (`Dao.Core.Dissipation.QuasiMetric`)
+# Ordered-Scale Quasi-Metrics, DPI & Lax Simulations
+
+**Main theorem.** `VSimulation.absorbingRadiusTransfer`: under a lax simulation whose error gain absorbs a radius, greatest-fixpoint viability transfers from the target process to the simulated process across states within that radius.
 
 **Proved inside this model:** `QuasiDist`, `IsScaleDPI`, `ContractiveSublevel`, `ScaleTube`, `VSimulation`, and `VSimulation.absorbingRadiusTransfer`.
 
-**External assumptions & scope (`DE-30`):** Directed scale-valued inequalities without symmetry or real-valued topology.
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+**External assumptions & scope:** Directed scale-valued inequalities without symmetry or real-valued topology.
 -/
 
 namespace Dao.Core.Dissipation.QuasiMetric

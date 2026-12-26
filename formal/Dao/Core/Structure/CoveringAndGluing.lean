@@ -12,13 +12,14 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# CoverSite, WallTaint, Precondition Fibers & Yu Maps (`Dao.Core.Structure.CoveringAndGluing`)
+# CoverSite, WallTaint, Precondition Fibers & Yu Maps
+
+**Main theorem.** `globalGlueIffCompatCocone`: a `CoverSite` admits a globally admissible glued
+section if and only if it admits a pairwise-agreeing `CompatCocone`.
 
 **Proved inside this model:** Constructive `CoverSite` (explicit extension of `HorizonAtlas` carrying `chartOf`, `chartCovers`, and sheaf locality `localRespects`), `WallTaint`, `StepMachine`, `PrecondFiber`, `CompCompat`, `YuLaxFunctor`, cross-stage cover gluing, and primitive unifications.
 
-**External assumptions & scope (`DE-30`):** Preserves `CoverSite` constructive choice fields distinctly from `HorizonAtlas` (never collapsed); no `Classical.choice`.
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+**External assumptions & scope:** Preserves `CoverSite` constructive choice fields distinctly from `HorizonAtlas` (never collapsed).
 -/
 
 namespace Dao.Core.Structure.CoveringAndGluing

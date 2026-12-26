@@ -4,9 +4,11 @@ import Dao.Core.Kernel.Continuation
 import Dao.Core.Communication.SerialStream
 
 /-!
-# Probes From a Given Word, Macros & Coordinate Focusing (`Dao.Core.Communication.OperatorGenesis`)
+# Probes From a Given Word, Macros & Coordinate Focusing
 
-Pure `0`-axiom `Init`-only Rank-0 module with facts on three topics. Despite the module name, how an
+**Main theorem.** `sameIffAllWordObsEq`: two states are continuation-equivalent under single-step observations iff every finite action word produces the same observed output from both.
+
+Rank-0 module with facts on three topics. Despite the module name, how an
 operator or a probe first comes about is not modelled; words, readouts and tests are given:
 
 1. **Probes Built From a Given Word and Existing Readings (`演化回来`):**

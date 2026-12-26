@@ -2,7 +2,9 @@ import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Boundaries
 
 /-!
-# The Finite-Log Boundary, Stated Once With Its Range (`Dao.Core.Kernel.FiniteLog`, `验 ⊭`)
+# The Finite-Log Boundary, Stated Once With Its Range (`验 ⊭`)
+
+**Main theorem.** `exactRange`: when `Safe` is double-negation stable on the admitted class `D`, an exact `T`-prefix certificate exists if and only if there is no `PrefixSplit` at horizon `T`.
 
 A trajectory is read through its `T`-prefix (`prefixOf T : Tr → Q`). An admitted class `D` says
 which trajectories the world may produce; `Safe` is the property to be certified for ever. Three
@@ -53,7 +55,6 @@ Sections 1–4 apply the fact that a prefix-reading decoder is constant on prefi
 Section 5 allows revisions without a deadline. A diagonal argument rules out eventual
 correctness for some questions even with full prefix memory. Section 6 characterises
 which questions admit such a rule by two numbered families of refutable hypotheses.
-All proofs use strictly `#[]` axioms.
 -/
 
 namespace Dao.Core.Kernel.FiniteLog

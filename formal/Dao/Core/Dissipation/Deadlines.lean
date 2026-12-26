@@ -8,13 +8,13 @@ import Dao.Core.Kernel.FiniteLog
 set_option genInjectivity false
 
 /-!
-# Competing-Clock Deadlines & Point of No Return (`Dao.Core.Dissipation.Deadlines`)
+# Competing-Clock Deadlines & Point of No Return
+
+**Main theorem.** `CutAt.turnInTimeIff`: given an antitone recoverability predicate with cutoff `N`, turning at time `t` with delay `δ` remains recoverable iff `t + δ < N`.
 
 **Proved inside this model:** `AgreeUpTo`, `CutAt`, `lateMarginBreach`, `NoReturnAt`, `MonitorVerdict`, `PremiseMonitor`, `MonitorControlledPlant`, and `monitorPlantEarlySavesVsBlindCollapse`.
 
-**External assumptions & scope (`DE-30`):** Finite/discrete step deadlines and open-future plant races; external physical clocks remain unmodeled.
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+**External assumptions & scope:** Finite/discrete step deadlines and open-future plant races; external physical clocks remain unmodeled.
 -/
 
 namespace Dao.Core.Dissipation.Deadlines

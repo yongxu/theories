@@ -1,6 +1,8 @@
 /-!
 # Which independent inputs must remain distinguishable?
 
+**Main theorem.** `sufficientIff`: for a locally dependent Boolean field, a message profile suffices to detect loss of return iff every needed coordinate sends distinct messages for `false` and `true`.
+
 A field has returned to a reference when every output agrees with it.
 The domain of inputs is a full product. An input matters if changing it
 alone can spoil a return. No list of relevant inputs is supplied.

@@ -1,7 +1,9 @@
 /-!
-# Dao.Core.Communication.ProjectionAudit — Dual-Projection Loss, Discourse Seams & Attribution
+# Dual-Projection Loss, Discourse Seams & Attribution
 
-Pure `Init`-only, strictly zero-axiom (`#[]`) formalization of the forward dual-projection
+**Main theorem.** `modelFiberSplitRefutesEveryVerbalRefinement`: when the modeling map merges two real worlds with opposite outcomes, no refinement of the verbal map inside the model can yield a sound and complete verbal certificate for reality.
+
+Formalization of the forward dual-projection
 structure (`World —πModel→ Full —πLang→ Verbal`) introduced in `T1-20` (`PRC3`).
 
 Scope and honest boundaries:
@@ -15,7 +17,7 @@ Scope and honest boundaries:
   real worlds with opposite outcomes, *no* refinement of `πLang` inside `Full` can make a
   verbal rule both sound and complete for reality.
 - Does **not** address unmodeled variables omitted by *both* `πModel` and `πLang`, nor does
-  it certify free natural-language extraction (`DE-34`).
+  it certify free natural-language extraction.
 -/
 
 set_option autoImplicit false

@@ -1,7 +1,9 @@
 import Lean
 
 /-!
-# Pillar & Refinement Metadata Attributes (`Dao.Core.Meta`)
+# Pillar & Refinement Metadata Attributes
+
+**Main definition.** `PillarId`: enumerates the four structural pillars (`p1`–`p4`) tagged by compile-time metadata attributes.
 
 Compile-time attribute infrastructure for tagging pillar obstructions/constructions (`P1`–`P4`)
 and refinement links across `Dao.Core.*`.

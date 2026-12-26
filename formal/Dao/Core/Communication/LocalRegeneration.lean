@@ -6,6 +6,8 @@ set_option genInjectivity false
 /-!
 # Local regeneration on the integer line
 
+**Main theorem.** `repairIffSupport`: between the two seeds, recovery holds iff site `3` is active at tick `1`.
+
 In each of two finite seeds a central pair oscillates between the same two readings forever.
 Deleting its right event at tick 1 separates the seeds. At gap six the full orbit is restored
 at tick 2. At gap seven the centre stays empty while activity on both sides persists.

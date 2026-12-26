@@ -4,7 +4,9 @@ import Dao.Core.Kernel.JointKernel
 set_option genInjectivity false
 
 /-!
-# A Unit as a Triple with an Inhabited Body (`Dao.Core.Kernel.Unit`)
+# A Unit as a Triple with an Inhabited Body
+
+**Main theorem.** `Triple.outerExactIff`: for a guard read through the window, the outer live kernel recovers the body exactly when every state it accepts can actually step.
 
 A `Triple` is a process, a window and a guard. Its `body` is the joint kernel
 (`Dao.Core.Kernel.JointKernel`) of "guard and can still step", with `CanStep` taken in the triple's own
@@ -15,8 +17,8 @@ readings. For a guard read through the window, the outer live kernel recovers th
 when each state it accepts can actually step (`Triple.outerExactIff`). Matching every labelled
 step suffices for this (`Triple.bodyIffOuter`).
 
-These are definitions over the standard theory of knowledge and time on a transition system,
-formalised with strictly `#[]` axioms; no new mathematics is claimed. The body speaks only of
+These are definitions over the standard theory of knowledge and time on a transition system;
+no new mathematics is claimed. The body speaks only of
 persisting without a split under the window. It does not say that an exact process on readings
 exists (an inhabited body does not give `AsWhole`), and it says nothing about channels or ledgers
 (see `ofZi` in `Dao.Core.Structure.CoupledWeb`).

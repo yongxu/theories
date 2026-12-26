@@ -8,7 +8,11 @@ import Mathlib.Tactic
 import Mathlib.Topology.Compactness.Compact
 
 /-!
-# Multi-Eigenvalue EoS Cone Projection & Mode-Selection LCP (`Dao.Learning.Neural.EoSConeProjection`)
+# Multi-Eigenvalue EoS Cone Projection and Mode-Selection LCP
+
+**Main theorem.** `multiEosLcpIffConeProjection`: for nonnegative `uStar`, solving the multi-eigenvalue EoS linear complementarity problem is equivalent to cone projection of the central-flow drift.
+
+**Main theorem.** `multiEosLcpExistsUniqueOfSpd`: when `Γ` is uniformly bounded below in norm (`lamMin > 0`), the mode-selection LCP has a unique solution `uStar`.
 
 Proved inside this model:
 - Euclidean matrix algebra, `MultiEosSystem` / `multiEosStep` surrogate fixed-point map, and
@@ -18,15 +22,14 @@ Proved inside this model:
   a one-step bound for a suppressed mode (`multiEosSuppressedModeExtinction`): its sharpness drops
   by at least `η * Δ_j / 2` while the coupling deviation is at most `Δ_j` (`§2`).
 
-External assumptions & scope (DE-30):
+External assumptions & scope:
 - Split from the former `MultiEigenvalueEoS.lean` (3,313 LOC, Decision 3 = A).
 - `multiEosStep` is a discrete-time **surrogate fixed-point map** modeling `k ≥ 1` EoS and `m ≥ 1`
   slow coordinates, NOT full-network gradient descent (any link to full-network GD relies on an
   unformalized ISS remainder hypothesis).
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
-- Rank-2 Mathlib extension (`Dao.Learning.Neural`); zero imports from `Dao.Alignment`.
+- Mathlib extension (`Dao.Learning.Neural`); zero imports from `Dao.Alignment`.
 -/
 
 namespace Dao.Learning.Neural.EoSConeProjection

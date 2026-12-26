@@ -8,9 +8,11 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Total-Cost Phase Map for Multi-Speaker Communication (`Dao.Core.Communication.TotalCostPhaseMap`)
+# Total-Cost Phase Map for Multi-Speaker Communication
 
-Pure `0`-axiom (`Init` + `Dao.Core.*` only) parameterized lifecycle cost model comparing four
+**Main theorem.** `twoSpeedDominatesBothInMixedRegime`: when cache lookup beats compositional wire cost, cache savings exceed initialization and churn maintenance, and compositional grammar beats the opaque table, the two-speed hybrid strictly beats both.
+
+Parameterized lifecycle cost model comparing four
 communication architectures across wire, learning, grounding, repair, and strategic-distortion
 costs:
 
@@ -42,7 +44,6 @@ passed off as general results):
    core traffic, zero wire savings, or high cache maintenance makes `pureCompositional` strictly
    beat `twoSpeedHybrid`.
 
-All definitions and theorems are `Init`-only with strictly `#[]` axioms.
 Not proved: whether any concrete empirical stream realizes given cost weights or satisfies the
 strategic conflict bound.
 -/

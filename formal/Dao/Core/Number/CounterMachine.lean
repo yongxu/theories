@@ -17,13 +17,16 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Finite-Control Counter Machines & Honest Program Boundaries (`Dao.Core.Number.CounterMachine`)
+# Finite-Control Counter Machines and Honest Program Boundaries
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+**Main theorem.** `cmHaltsIffMuFormula`: a finite-control counter machine halts from configuration `c` exactly when the modal least-fixed-point formula `cmHaltsFormula` holds at `c`.
 
-This module supplies a strictly `#[]`-axiom (`Init`-only, zero `sorry`, zero `admit`,
-zero `axiom`, zero `native_decide`, zero `unsafe`, zero `propext` — zero `.injEq` exemption —
-zero `Classical.choice`, zero `Quot.sound`, zero `funext`, and zero handwritten `sizeOf`) Lean 4 formalization of
+**Main theorem.** `noInternalDiagonalHaltingDecider`: for any program family `DiagFamily` closed under the diagonal flip transform up to halting equivalence, no member program decides halting for every program in the family.
+
+## Honest Scope, Assumptions & Boundaries
+
+This module supplies a constructive (`Init`-only, without `sorry`, `admit`, `native_decide`,
+`unsafe`, `funext`, `.injEq`, or handwritten `sizeOf`) Lean 4 formalization of
 finite-control Minsky counter machines directly connected to `StockInitiality`, `NumberArithmetic`,
 and `ModalFixpoint`, together with three honest program boundaries.
 
@@ -114,7 +117,7 @@ open Dao.Core.Number.ModalFixpoint
 
 universe u w
 
-/-! ## §0. Small `Bool` & Register Helpers (zero `propext`, zero `funext`) -/
+/-! ## §0. Small `Bool` & Register Helpers (without `funext`) -/
 
 private theorem falseNeTrue : false ≠ true :=
   fun h => Eq.subst (motive := fun b => Bool.casesOn b False True) h.symm trivial
