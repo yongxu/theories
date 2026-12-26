@@ -40,6 +40,7 @@ const CORPUS_FILES: &[&str] = &[
     "canon/07_core_alignment_spine.gwen",
     "canon/08_dynamic_meta_bridges.gwen",
     "canon/09_encounter_sediment.gwen",
+    "canon/10_orthogonal_axes_and_situated.gwen",
     "ideal_wen_prelude.gwen",
     "ideal_wen_scale_drift.gwen",
     "finite_log_readable.gwen",

@@ -1,0 +1,962 @@
+篇 DAO-ORTHOGONAL-AXES-A 「正交轴典·一·异步交错与马祖尔凯维奇迹」 「DaoOrthogonalAxesA」。
+
+// 纯「理」壁（wall_bits == 0），零立据公设，零 sorry，双语同核（dual_edition_verified == true）。
+// 全部自定义类型、构造子、递归子、定义、律皆冠以全局唯一前缀 `oa7_` / `oa8_` / `oa9_`。
+// 对应三组 2026-12-26 零公理正交轴与位置投影核心模块：
+//   - 第一篇（Class 7）：`formal/Dao/Core/Communication/AsyncInterleaving.lean`
+//       (`traceEquivPreservesFinalState`, `traceEquivPreservesViability`)
+//   - 第二篇（Class 8）：`formal/Dao/Core/Extensions/StrategicMultiAgent.lean`
+//       (`kCoalitionStrongEqMono`, `kCoalitionStrongEqOneIffPureNash`)
+//   - 第三篇（SituatedProjection）：`formal/Dao/Core/Extensions/SituatedProjection.lean`
+//       (`bearerWitnessIffGfpDiamond`, `bearerWitnessIffViableOfDetSerial`, `monistPrefixSplitBlindsSoundAlarm`)
+
+引 通用记法。
+
+句曰 「凡境 〔定 s : T〕 必 〔P〕」 := ∀ (〔s〕 : 〔T〕), 〔P〕。
+句曰 「存证 〔定 x : T〕 使 〔P〕」 := ∃ (〔x〕 : 〔T〕), 〔P〕。
+
+// ============================================================
+// 第一篇（Class 7）：异步交错、类空框行与马祖尔凯维奇迹等价
+// ============================================================
+
+律曰 然真非假|oa7_true_ne_false (h : 真然 = 假然) : 空
+  证 :=
+    析 h 归 (λ (b : 然否) (_ : 真然 = b) =>
+      析 b 归 (λ (_ : 然否) => 理境) {
+        | 真然 () => 空 → 空
+        | 假然 () => 空
+      }) {
+      | 同反 () => λ (e : 空) => e
+    }。
+
+律曰 然假非真|oa7_false_ne_true (h : 假然 = 真然) : 空
+  证 := 然真非假 (同对(h))。
+
+立型 框列|oa7_List 归 框列归|oa7_List.rec 设阶 u (α : Type u) : Type u
+  | 构 框空|oa7_List.nil : (@ 框列 u) α
+  | 构 框接|oa7_List.cons (hd : α) (tl : (@ 框列 u) α) : (@ 框列 u) α。
+
+定义 框连|oa7_append 设阶 u (α : Type u) (xs : (@ 框列 u) α) (ys : (@ 框列 u) α) : (@ 框列 u) α :=
+  析 xs 归 (λ (_ : (@ 框列 u) α) => (@ 框列 u) α) {
+    | 框空 () => ys
+    | 框接 (a _as ih) => (@ 框接 u) α a ih
+  }。
+
+律曰 框空非接|oa7_nil_ne_cons 设阶 u (α : Type u) (a : α) (as : (@ 框列 u) α)
+    (h : (@ 框空 u) α = (@ 框接 u) α a as) : 空
+  证 :=
+    析 h 归 (λ (l : (@ 框列 u) α) (_ : (@ 框空 u) α = l) =>
+      析 l 归 (λ (_ : (@ 框列 u) α) => 理境) {
+        | 框空 () => 空 → 空
+        | 框接 (_ _ _) => 空
+      }) {
+      | 同反 () => λ (e : 空) => e
+    }。
+
+定义 框首取|oa7_head_or 设阶 u (α : Type u) (d : α) (l : (@ 框列 u) α) : α :=
+  析 l 归 (λ (_ : (@ 框列 u) α) => α) {
+    | 框空 () => d
+    | 框接 (x _ _) => x
+  }。
+
+定义 框尾取|oa7_tail 设阶 u (α : Type u) (l : (@ 框列 u) α) : (@ 框列 u) α :=
+  析 l 归 (λ (_ : (@ 框列 u) α) => (@ 框列 u) α) {
+    | 框空 () => (@ 框空 u) α
+    | 框接 (_ xs _) => xs
+  }。
+
+律曰 框接首同|oa7_cons_inj_hd 设阶 u (α : Type u) (a b : α) (as bs : (@ 框列 u) α)
+    (h : (@ 框接 u) α a as = (@ 框接 u) α b bs) : a = b
+  证 := 同映((@ 框首取 u) α a, h)。
+
+律曰 框接尾同|oa7_cons_inj_tl 设阶 u (α : Type u) (a b : α) (as bs : (@ 框列 u) α)
+    (h : (@ 框接 u) α a as = (@ 框接 u) α b bs) : as = bs
+  证 := 同映((@ 框尾取 u) α, h)。
+
+// 框行 FramedAction（读写足迹显式宣告）
+立型 框行|oa7_FramedAction 归 框行归|oa7_FramedAction.rec 设阶 u v
+    (Chan : Type u) (Val : Type v) : Type (大 u v)
+  | 构 框行立|oa7_FramedAction.mk
+      (readMem : Chan → 然否)
+      (writeMem : Chan → 然否)
+      (exec : (Chan → Val) → Chan → Val)
+      (writesOnly : ∀ (s : Chan → Val) (c : Chan), writeMem c = 假然 → exec s c = s c)
+      (readsOnly : ∀ (s1 : Chan → Val) (s2 : Chan → Val),
+        (∀ (r : Chan), readMem r = 真然 → s1 r = s2 r) →
+        ∀ (c : Chan), writeMem c = 真然 → exec s1 c = exec s2 c) :
+      (@ 框行 u v) Chan Val。
+
+定义 框读|oa7_fa_readMem 设阶 u v (Chan : Type u) (Val : Type v) (a : (@ 框行 u v) Chan Val) : Chan → 然否 :=
+  拆 a 得 (rm, _wm, _ex, _wo, _ro); rm。
+
+定义 框写|oa7_fa_writeMem 设阶 u v (Chan : Type u) (Val : Type v) (a : (@ 框行 u v) Chan Val) : Chan → 然否 :=
+  拆 a 得 (_rm, wm, _ex, _wo, _ro); wm。
+
+定义 框执|oa7_fa_exec 设阶 u v (Chan : Type u) (Val : Type v) (a : (@ 框行 u v) Chan Val) : (Chan → Val) → Chan → Val :=
+  拆 a 得 (_rm, _wm, ex, _wo, _ro); ex。
+
+律曰 框唯写|oa7_fa_writesOnly 设阶 u v (Chan : Type u) (Val : Type v) (a : (@ 框行 u v) Chan Val) :
+    ∀ (s : Chan → Val) (c : Chan),
+      (@ 框写 u v) Chan Val a c = 假然 → (@ 框执 u v) Chan Val a s c = s c
+  证 :=
+    析 a 归 (λ (a0 : (@ 框行 u v) Chan Val) =>
+      ∀ (s : Chan → Val) (c : Chan),
+        (@ 框写 u v) Chan Val a0 c = 假然 → (@ 框执 u v) Chan Val a0 s c = s c) {
+      | 框行立 (_rm _wm _ex wo _ro) => wo
+    }。
+
+律曰 框唯读|oa7_fa_readsOnly 设阶 u v (Chan : Type u) (Val : Type v) (a : (@ 框行 u v) Chan Val) :
+    ∀ (s1 : Chan → Val) (s2 : Chan → Val),
+      (∀ (r : Chan), (@ 框读 u v) Chan Val a r = 真然 → s1 r = s2 r) →
+      ∀ (c : Chan), (@ 框写 u v) Chan Val a c = 真然 →
+        (@ 框执 u v) Chan Val a s1 c = (@ 框执 u v) Chan Val a s2 c
+  证 :=
+    析 a 归 (λ (a0 : (@ 框行 u v) Chan Val) =>
+      ∀ (s1 : Chan → Val) (s2 : Chan → Val),
+        (∀ (r : Chan), (@ 框读 u v) Chan Val a0 r = 真然 → s1 r = s2 r) →
+        ∀ (c : Chan), (@ 框写 u v) Chan Val a0 c = 真然 →
+          (@ 框执 u v) Chan Val a0 s1 c = (@ 框执 u v) Chan Val a0 s2 c) {
+      | 框行立 (_rm _wm _ex _wo ro) => ro
+    }。
+
+// 类空隔离 SpacelikeActions
+定义 类空隔|oa7_SpacelikeActions 设阶 u v (Chan : Type u) (Val : Type v)
+    (a1 : (@ 框行 u v) Chan Val) (a2 : (@ 框行 u v) Chan Val) : 理境 :=
+  (∀ (c : Chan), (@ 框写 u v) Chan Val a1 c = 真然 → (@ 框写 u v) Chan Val a2 c = 真然 → 空) ∧
+  ((∀ (c : Chan), (@ 框写 u v) Chan Val a1 c = 真然 → (@ 框读 u v) Chan Val a2 c = 真然 → 空) ∧
+   (∀ (c : Chan), (@ 框写 u v) Chan Val a2 c = 真然 → (@ 框读 u v) Chan Val a1 c = 真然 → 空))。
+
+律曰 然否非真则假|oa7_bool_false_of_not_true (b : 然否) (h : b = 真然 → 空) : b = 假然
+  证 :=
+    析 b 归 (λ (x : 然否) => (x = 真然 → 空) → x = 假然) {
+      | 真然 () => λ (hn : 真然 = 真然 → 空) => 空消命 (真然 = 假然) (hn 展)
+      | 假然 () => λ (_hn : 假然 = 真然 → 空) => 展
+    } h。
+
+律曰 类空框行交换|oa7_spacelike_commute 设阶 u v (Chan : Type u) (Val : Type v)
+    (a1 : (@ 框行 u v) Chan Val) (a2 : (@ 框行 u v) Chan Val)
+    (hSp : (@ 类空隔 u v) Chan Val a1 a2) (s : Chan → Val) (c : Chan) :
+    (@ 框执 u v) Chan Val a2 ((@ 框执 u v) Chan Val a1 s) c =
+    (@ 框执 u v) Chan Val a1 ((@ 框执 u v) Chan Val a2 s) c
+  证 :=
+    拆 hSp 得 (hWW, hWRpair);
+    拆 hWRpair 得 (hWR12, hWR21);
+    (析 ((@ 框写 u v) Chan Val a1 c) 归 (λ (b1 : 然否) =>
+      (@ 框写 u v) Chan Val a1 c = b1 →
+      (@ 框执 u v) Chan Val a2 ((@ 框执 u v) Chan Val a1 s) c =
+      (@ 框执 u v) Chan Val a1 ((@ 框执 u v) Chan Val a2 s) c) {
+      | 真然 () => λ (hw1 : (@ 框写 u v) Chan Val a1 c = 真然) =>
+          置 hw2 : (@ 框写 u v) Chan Val a2 c = 假然 为
+            然否非真则假 ((@ 框写 u v) Chan Val a2 c) (λ (h2 : (@ 框写 u v) Chan Val a2 c = 真然) => hWW c hw1 h2);
+          置 hLhs : (@ 框执 u v) Chan Val a2 ((@ 框执 u v) Chan Val a1 s) c = (@ 框执 u v) Chan Val a1 s c 为
+            (@ 框唯写 u v) Chan Val a2 ((@ 框执 u v) Chan Val a1 s) c hw2;
+          置 hRhs : (@ 框执 u v) Chan Val a1 ((@ 框执 u v) Chan Val a2 s) c = (@ 框执 u v) Chan Val a1 s c 为
+            (@ 框唯读 u v) Chan Val a1 ((@ 框执 u v) Chan Val a2 s) s
+              (λ (r : Chan) (hr : (@ 框读 u v) Chan Val a1 r = 真然) =>
+                (@ 框唯写 u v) Chan Val a2 s r
+                  (然否非真则假 ((@ 框写 u v) Chan Val a2 r) (λ (h2r : (@ 框写 u v) Chan Val a2 r = 真然) => hWR21 r h2r hr)))
+              c hw1;
+          同传(hLhs, 同对(hRhs))
+      | 假然 () => λ (hw1 : (@ 框写 u v) Chan Val a1 c = 假然) =>
+          (析 ((@ 框写 u v) Chan Val a2 c) 归 (λ (b2 : 然否) =>
+            (@ 框写 u v) Chan Val a2 c = b2 →
+            (@ 框执 u v) Chan Val a2 ((@ 框执 u v) Chan Val a1 s) c =
+            (@ 框执 u v) Chan Val a1 ((@ 框执 u v) Chan Val a2 s) c) {
+            | 真然 () => λ (hw2 : (@ 框写 u v) Chan Val a2 c = 真然) =>
+                置 hLhs : (@ 框执 u v) Chan Val a2 ((@ 框执 u v) Chan Val a1 s) c = (@ 框执 u v) Chan Val a2 s c 为
+                  (@ 框唯读 u v) Chan Val a2 ((@ 框执 u v) Chan Val a1 s) s
+                    (λ (r : Chan) (hr : (@ 框读 u v) Chan Val a2 r = 真然) =>
+                      (@ 框唯写 u v) Chan Val a1 s r
+                        (然否非真则假 ((@ 框写 u v) Chan Val a1 r) (λ (h1r : (@ 框写 u v) Chan Val a1 r = 真然) => hWR12 r h1r hr)))
+                    c hw2;
+                置 hRhs : (@ 框执 u v) Chan Val a1 ((@ 框执 u v) Chan Val a2 s) c = (@ 框执 u v) Chan Val a2 s c 为
+                  (@ 框唯写 u v) Chan Val a1 ((@ 框执 u v) Chan Val a2 s) c hw1;
+                同传(hLhs, 同对(hRhs))
+            | 假然 () => λ (hw2 : (@ 框写 u v) Chan Val a2 c = 假然) =>
+                置 h1 : (@ 框执 u v) Chan Val a2 ((@ 框执 u v) Chan Val a1 s) c = (@ 框执 u v) Chan Val a1 s c 为
+                  (@ 框唯写 u v) Chan Val a2 ((@ 框执 u v) Chan Val a1 s) c hw2;
+                置 h2 : (@ 框执 u v) Chan Val a1 s c = s c 为
+                  (@ 框唯写 u v) Chan Val a1 s c hw1;
+                置 h3 : (@ 框执 u v) Chan Val a1 ((@ 框执 u v) Chan Val a2 s) c = (@ 框执 u v) Chan Val a2 s c 为
+                  (@ 框唯写 u v) Chan Val a1 ((@ 框执 u v) Chan Val a2 s) c hw1;
+                置 h4 : (@ 框执 u v) Chan Val a2 s c = s c 为
+                  (@ 框唯写 u v) Chan Val a2 s c hw2;
+                同传(同传(h1, h2), 同对(同传(h3, h4)))
+          }) 展
+    }) 展。
+
+// 逐通道态同 StateEq
+定义 态同|oa7_StateEq 设阶 u v (Chan : Type u) (Val : Type v) (s1 : Chan → Val) (s2 : Chan → Val) : 理境 :=
+  ∀ (c : Chan), s1 c = s2 c。
+
+律曰 框执外延|oa7_framed_exec_ext 设阶 u v (Chan : Type u) (Val : Type v)
+    (a : (@ 框行 u v) Chan Val) (s1 : Chan → Val) (s2 : Chan → Val)
+    (hEq : (@ 态同 u v) Chan Val s1 s2) :
+    (@ 态同 u v) Chan Val ((@ 框执 u v) Chan Val a s1) ((@ 框执 u v) Chan Val a s2)
+  证 :=
+    λ (c : Chan) =>
+      (析 ((@ 框写 u v) Chan Val a c) 归 (λ (b : 然否) =>
+        (@ 框写 u v) Chan Val a c = b →
+        (@ 框执 u v) Chan Val a s1 c = (@ 框执 u v) Chan Val a s2 c) {
+        | 真然 () => λ (hw : (@ 框写 u v) Chan Val a c = 真然) =>
+            (@ 框唯读 u v) Chan Val a s1 s2 (λ (r : Chan) (_hr : (@ 框读 u v) Chan Val a r = 真然) => hEq r) c hw
+        | 假然 () => λ (hw : (@ 框写 u v) Chan Val a c = 假然) =>
+            同传((@ 框唯写 u v) Chan Val a s1 c hw, 同传(hEq c, 同对((@ 框唯写 u v) Chan Val a s2 c hw)))
+      }) 展。
+
+// 过程、迹、可达、永活核
+立型 框程|oa7_Process 归 框程归|oa7_Process.rec 设阶 u v (S : Type u) (A : Type v) : Type (大 u v)
+  | 构 框程立|oa7_Process.mk (step : S → A → S → 理境) : (@ 框程 u v) S A。
+
+定义 框步|oa7_pstep 设阶 u v (S : Type u) (A : Type v) (P : (@ 框程 u v) S A) : S → A → S → 理境 :=
+  拆 P 得 (st); st。
+
+立型 框迹|oa7_Trace 归 框迹归|oa7_Trace.rec 设阶 u v (S : Type u) (A : Type v) (P : (@ 框程 u v) S A) :
+    S → (@ 框列 v) A → S → 理境
+  | 构 框迹空|oa7_Trace.nil (s : S) : (@ 框迹 u v) S A P s ((@ 框空 v) A) s
+  | 构 框迹接|oa7_Trace.cons (s : S) (m : S) (t : S) (a : A) (as : (@ 框列 v) A)
+      (hs : (@ 框步 u v) S A P s a m) (hr : (@ 框迹 u v) S A P m as t) :
+      (@ 框迹 u v) S A P s ((@ 框接 v) A a as) t。
+
+定义 框达|oa7_Reach 设阶 u v (S : Type u) (A : Type v) (P : (@ 框程 u v) S A) (s : S) (t : S) : 理境 :=
+  存证 (ws : (@ 框列 v) A) 使 ((@ 框迹 u v) S A P s ws t)。
+
+定义 框永活|oa7_ViabilityKernel 设阶 u v (S : Type u) (A : Type v) (P : (@ 框程 u v) S A)
+    (G : S → 理境) (s : S) : 理境 :=
+  ∀ (t : S), (@ 框达 u v) S A P s t → G t。
+
+定义 框动程|oa7_framedProcess 设阶 u v w (Chan : Type u) (Val : Type v) (Ev : Type w)
+    (act : Ev → (@ 框行 u v) Chan Val) : (@ 框程 (大 u v) w) (Chan → Val) Ev :=
+  (@ 框程立 (大 u v) w) (Chan → Val) Ev
+    (λ (s : Chan → Val) (e : Ev) (s' : Chan → Val) =>
+      (@ 态同 u v) Chan Val s' ((@ 框执 u v) Chan Val (act e) s))。
+
+定义 框运|oa7_framedRun 设阶 u v w (Chan : Type u) (Val : Type v) (Ev : Type w)
+    (act : Ev → (@ 框行 u v) Chan Val) (ws : (@ 框列 w) Ev) : (Chan → Val) → (Chan → Val) :=
+  析 ws 归 (λ (_ : (@ 框列 w) Ev) => (Chan → Val) → (Chan → Val)) {
+    | 框空 () => λ (s : Chan → Val) => s
+    | 框接 (e _es ih) => λ (s : Chan → Val) => ih ((@ 框执 u v) Chan Val (act e) s)
+  }。
+
+律曰 框运成迹|oa7_framedRunTrace 设阶 u v w (Chan : Type u) (Val : Type v) (Ev : Type w)
+    (act : Ev → (@ 框行 u v) Chan Val) (ws : (@ 框列 w) Ev) :
+    ∀ (s : Chan → Val),
+      (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act)
+        s ws ((@ 框运 u v w) Chan Val Ev act ws s)
+  证 :=
+    析 ws 归 (λ (l : (@ 框列 w) Ev) =>
+      ∀ (s : Chan → Val),
+        (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act)
+          s l ((@ 框运 u v w) Chan Val Ev act l s)) {
+      | 框空 () => λ (s : Chan → Val) =>
+          (@ 框迹空 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s
+      | 框接 (e es ih) => λ (s : Chan → Val) =>
+          (@ 框迹接 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act)
+            s ((@ 框执 u v) Chan Val (act e) s)
+            ((@ 框运 u v w) Chan Val Ev act es ((@ 框执 u v) Chan Val (act e) s))
+            e es
+            (λ (c : Chan) => 同反((@ 框执 u v) Chan Val (act e) s c))
+            (ih ((@ 框执 u v) Chan Val (act e) s))
+    }。
+
+律曰 框迹空同|oa7_trace_nil_eq 设阶 u v (S : Type u) (A : Type v) (P : (@ 框程 u v) S A)
+    (s : S) (t : S) (hT : (@ 框迹 u v) S A P s ((@ 框空 v) A) t) : s = t
+  证 :=
+    (析 hT 归 (λ (s0 : S) (w0 : (@ 框列 v) A) (t0 : S) (_ : (@ 框迹 u v) S A P s0 w0 t0) =>
+      w0 = (@ 框空 v) A → s0 = t0) {
+      | 框迹空 (s0) => λ (_ : (@ 框空 v) A = (@ 框空 v) A) => 同反(s0)
+      | 框迹接 (s0 _m t0 a as _hs _hr _ih) =>
+          λ (heq : (@ 框接 v) A a as = (@ 框空 v) A) =>
+            空消命 (s0 = t0) ((@ 框空非接 v) A a as (同对(heq)))
+    }) 展。
+
+律曰 框迹接拆|oa7_trace_cons_elim 设阶 u v (S : Type u) (A : Type v) (P : (@ 框程 u v) S A)
+    (s : S) (a : A) (as : (@ 框列 v) A) (t : S)
+    (hT : (@ 框迹 u v) S A P s ((@ 框接 v) A a as) t) :
+    存证 (m : S) 使 ((@ 框步 u v) S A P s a m ∧ (@ 框迹 u v) S A P m as t)
+  证 :=
+    (析 hT 归 (λ (s0 : S) (w0 : (@ 框列 v) A) (t0 : S) (_ : (@ 框迹 u v) S A P s0 w0 t0) =>
+      ∀ (a1 : A) (as1 : (@ 框列 v) A), w0 = (@ 框接 v) A a1 as1 →
+        存证 (m : S) 使 ((@ 框步 u v) S A P s0 a1 m ∧ (@ 框迹 u v) S A P m as1 t0)) {
+      | 框迹空 (s0) => λ (a1 : A) (as1 : (@ 框列 v) A) (heq : (@ 框空 v) A = (@ 框接 v) A a1 as1) =>
+          空消命 (存证 (m : S) 使 ((@ 框步 u v) S A P s0 a1 m ∧ (@ 框迹 u v) S A P m as1 s0))
+            ((@ 框空非接 v) A a1 as1 heq)
+      | 框迹接 (s0 m0 t0 a0 as0 hs0 hr0 _ih) =>
+          λ (a1 : A) (as1 : (@ 框列 v) A) (heq : (@ 框接 v) A a0 as0 = (@ 框接 v) A a1 as1) =>
+            置 ha : a0 = a1 为 (@ 框接首同 v) A a0 a1 as0 as1 heq;
+            置 has : as0 = as1 为 (@ 框接尾同 v) A a0 a1 as0 as1 heq;
+            置 hs1 : (@ 框步 u v) S A P s0 a1 m0 为
+              析 ha 归 (λ (x : A) (_ : a0 = x) => (@ 框步 u v) S A P s0 x m0) { | 同反 () => hs0 };
+            置 hr1 : (@ 框迹 u v) S A P m0 as1 t0 为
+              析 has 归 (λ (xs : (@ 框列 v) A) (_ : as0 = xs) => (@ 框迹 u v) S A P m0 xs t0) { | 同反 () => hr0 };
+            成(m0, 成(hs1, hr1))
+    }) a as 展。
+
+律曰 框迹连拆|oa7_trace_append_elim 设阶 u v (S : Type u) (A : Type v) (P : (@ 框程 u v) S A)
+    (u1 : (@ 框列 v) A) (v1 : (@ 框列 v) A) :
+    ∀ (s : S) (t : S),
+      (@ 框迹 u v) S A P s ((@ 框连 v) A u1 v1) t →
+      存证 (m : S) 使 ((@ 框迹 u v) S A P s u1 m ∧ (@ 框迹 u v) S A P m v1 t)
+  证 :=
+    析 u1 归 (λ (l : (@ 框列 v) A) =>
+      ∀ (s : S) (t : S),
+        (@ 框迹 u v) S A P s ((@ 框连 v) A l v1) t →
+        存证 (m : S) 使 ((@ 框迹 u v) S A P s l m ∧ (@ 框迹 u v) S A P m v1 t)) {
+      | 框空 () => λ (s : S) (t : S) (hT : (@ 框迹 u v) S A P s v1 t) =>
+          成(s, 成((@ 框迹空 u v) S A P s, hT))
+      | 框接 (a rest ih) => λ (s : S) (t : S) (hT : (@ 框迹 u v) S A P s ((@ 框接 v) A a ((@ 框连 v) A rest v1)) t) =>
+          拆 ((@ 框迹接拆 u v) S A P s a ((@ 框连 v) A rest v1) t hT) 得 (m1, hp1);
+          拆 hp1 得 (hst, hrest);
+          拆 (ih m1 t hrest) 得 (m2, hp2);
+          拆 hp2 得 (hu', hv');
+          成(m2, 成((@ 框迹接 u v) S A P s m1 m2 a rest hst hu', hv'))
+    }。
+
+律曰 框迹外延|oa7_trace_ext 设阶 u v w (Chan : Type u) (Val : Type v) (Ev : Type w)
+    (act : Ev → (@ 框行 u v) Chan Val) (ws : (@ 框列 w) Ev) :
+    ∀ (s1 : Chan → Val) (s2 : Chan → Val) (t1 : Chan → Val) (t2 : Chan → Val),
+      (@ 态同 u v) Chan Val s1 s2 →
+      (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s1 ws t1 →
+      (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s2 ws t2 →
+      (@ 态同 u v) Chan Val t1 t2
+  证 :=
+    析 ws 归 (λ (l : (@ 框列 w) Ev) =>
+      ∀ (s1 : Chan → Val) (s2 : Chan → Val) (t1 : Chan → Val) (t2 : Chan → Val),
+        (@ 态同 u v) Chan Val s1 s2 →
+        (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s1 l t1 →
+        (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s2 l t2 →
+        (@ 态同 u v) Chan Val t1 t2) {
+      | 框空 () => λ (s1 : Chan → Val) (s2 : Chan → Val) (t1 : Chan → Val) (t2 : Chan → Val)
+          (hEq : (@ 态同 u v) Chan Val s1 s2)
+          (hT1 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s1 ((@ 框空 w) Ev) t1)
+          (hT2 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s2 ((@ 框空 w) Ev) t2) =>
+          置 e1 : s1 = t1 为 (@ 框迹空同 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s1 t1 hT1;
+          置 e2 : s2 = t2 为 (@ 框迹空同 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s2 t2 hT2;
+          λ (c : Chan) =>
+            同传(同映(λ (f : Chan → Val) => f c, 同对(e1)),
+              同传(hEq c, 同映(λ (f : Chan → Val) => f c, e2)))
+      | 框接 (e es ih) => λ (s1 : Chan → Val) (s2 : Chan → Val) (t1 : Chan → Val) (t2 : Chan → Val)
+          (hEq : (@ 态同 u v) Chan Val s1 s2)
+          (hT1 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s1 ((@ 框接 w) Ev e es) t1)
+          (hT2 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s2 ((@ 框接 w) Ev e es) t2) =>
+          拆 ((@ 框迹接拆 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s1 e es t1 hT1) 得 (m1, hp1);
+          拆 hp1 得 (hs1, hr1);
+          拆 ((@ 框迹接拆 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s2 e es t2 hT2) 得 (m2, hp2);
+          拆 hp2 得 (hs2, hr2);
+          置 hMid : (@ 态同 u v) Chan Val m1 m2 为
+            λ (c : Chan) =>
+              同传(hs1 c, 同传((@ 框执外延 u v) Chan Val (act e) s1 s2 hEq c, 同对(hs2 c)));
+          ih m1 m2 t1 t2 hMid hr1 hr2
+    }。
+
+律曰 邻换保态|oa7_swap_preserves_state 设阶 u v w (Chan : Type u) (Val : Type v) (Ev : Type w)
+    (act : Ev → (@ 框行 u v) Chan Val) (a : Ev) (b : Ev)
+    (hSp : (@ 类空隔 u v) Chan Val (act a) (act b))
+    (s : Chan → Val) (t1 : Chan → Val) (t2 : Chan → Val)
+    (hAB : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s
+      ((@ 框接 w) Ev a ((@ 框接 w) Ev b ((@ 框空 w) Ev))) t1)
+    (hBA : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s
+      ((@ 框接 w) Ev b ((@ 框接 w) Ev a ((@ 框空 w) Ev))) t2) :
+    (@ 态同 u v) Chan Val t1 t2
+  证 :=
+    拆 ((@ 框迹接拆 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s a ((@ 框接 w) Ev b ((@ 框空 w) Ev)) t1 hAB) 得 (m1, hp1);
+    拆 hp1 得 (h1, h1r);
+    拆 ((@ 框迹接拆 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) m1 b ((@ 框空 w) Ev) t1 h1r) 得 (u1, hq1);
+    拆 hq1 得 (h2, h1nil);
+    置 hu1 : u1 = t1 为 (@ 框迹空同 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) u1 t1 h1nil;
+    拆 ((@ 框迹接拆 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s b ((@ 框接 w) Ev a ((@ 框空 w) Ev)) t2 hBA) 得 (m2, hp2);
+    拆 hp2 得 (h3, h2r);
+    拆 ((@ 框迹接拆 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) m2 a ((@ 框空 w) Ev) t2 h2r) 得 (u2, hq2);
+    拆 hq2 得 (h4, h2nil);
+    置 hu2 : u2 = t2 为 (@ 框迹空同 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) u2 t2 h2nil;
+    λ (c : Chan) =>
+      置 hL : t1 c = (@ 框执 u v) Chan Val (act b) ((@ 框执 u v) Chan Val (act a) s) c 为
+        同传(同映(λ (f : Chan → Val) => f c, 同对(hu1)),
+          同传(h2 c, (@ 框执外延 u v) Chan Val (act b) m1 ((@ 框执 u v) Chan Val (act a) s) h1 c));
+      置 hR : t2 c = (@ 框执 u v) Chan Val (act a) ((@ 框执 u v) Chan Val (act b) s) c 为
+        同传(同映(λ (f : Chan → Val) => f c, 同对(hu2)),
+          同传(h4 c, (@ 框执外延 u v) Chan Val (act a) m2 ((@ 框执 u v) Chan Val (act b) s) h3 c));
+      同传(hL, 同传((@ 类空框行交换 u v) Chan Val (act a) (act b) hSp s c, 同对(hR)))。
+
+// 马祖尔凯维奇迹等价 TraceEquiv
+立型 迹等价|oa7_TraceEquiv 归 迹等价归|oa7_TraceEquiv.rec 设阶 w (Ev : Type w) (indep : Ev → Ev → 理境) :
+    (@ 框列 w) Ev → (@ 框列 w) Ev → 理境
+  | 构 迹等反|oa7_TraceEquiv.refl (w0 : (@ 框列 w) Ev) :
+      (@ 迹等价 w) Ev indep w0 w0
+  | 构 迹等对|oa7_TraceEquiv.symm (w1 : (@ 框列 w) Ev) (w2 : (@ 框列 w) Ev)
+      (h : (@ 迹等价 w) Ev indep w1 w2) :
+      (@ 迹等价 w) Ev indep w2 w1
+  | 构 迹等传|oa7_TraceEquiv.trans (w1 : (@ 框列 w) Ev) (w2 : (@ 框列 w) Ev) (w3 : (@ 框列 w) Ev)
+      (h1 : (@ 迹等价 w) Ev indep w1 w2) (h2 : (@ 迹等价 w) Ev indep w2 w3) :
+      (@ 迹等价 w) Ev indep w1 w3
+  | 构 迹等换|oa7_TraceEquiv.swap (u0 : (@ 框列 w) Ev) (v0 : (@ 框列 w) Ev) (a : Ev) (b : Ev)
+      (hi : indep a b) :
+      (@ 迹等价 w) Ev indep
+        ((@ 框连 w) Ev ((@ 框连 w) Ev u0 ((@ 框接 w) Ev a ((@ 框接 w) Ev b ((@ 框空 w) Ev)))) v0)
+        ((@ 框连 w) Ev ((@ 框连 w) Ev u0 ((@ 框接 w) Ev b ((@ 框接 w) Ev a ((@ 框空 w) Ev)))) v0)。
+
+// ★ 桥 1 ↔ Dao.Core.Communication.AsyncInterleaving.traceEquivPreservesFinalState
+律曰 马迹保终态|oa7_trace_equiv_preserves_final_state 设阶 u v w
+    (Chan : Type u) (Val : Type v) (Ev : Type w)
+    (act : Ev → (@ 框行 u v) Chan Val)
+    (w1 : (@ 框列 w) Ev) (w2 : (@ 框列 w) Ev)
+    (hEqv : (@ 迹等价 w) Ev (λ (a : Ev) (b : Ev) => (@ 类空隔 u v) Chan Val (act a) (act b)) w1 w2)
+    (s : Chan → Val) (t1 : Chan → Val) (t2 : Chan → Val)
+    (hT1 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s w1 t1)
+    (hT2 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s w2 t2) :
+    (@ 态同 u v) Chan Val t1 t2
+  证 :=
+    (析 hEqv 归 (λ (l1 : (@ 框列 w) Ev) (l2 : (@ 框列 w) Ev)
+      (_ : (@ 迹等价 w) Ev (λ (a : Ev) (b : Ev) => (@ 类空隔 u v) Chan Val (act a) (act b)) l1 l2) =>
+      ∀ (s0 : Chan → Val) (u1 : Chan → Val) (u2 : Chan → Val),
+        (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s0 l1 u1 →
+        (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s0 l2 u2 →
+        (@ 态同 u v) Chan Val u1 u2) {
+      | 迹等反 (l0) => λ (s0 : Chan → Val) (u1 : Chan → Val) (u2 : Chan → Val)
+          (ht1 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s0 l0 u1)
+          (ht2 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s0 l0 u2) =>
+          (@ 框迹外延 u v w) Chan Val Ev act l0 s0 s0 u1 u2 (λ (c : Chan) => 同反(s0 c)) ht1 ht2
+      | 迹等对 (_l1 _l2 _h ih) => λ (s0 : Chan → Val) (u1 : Chan → Val) (u2 : Chan → Val)
+          (ht1 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s0 _l2 u1)
+          (ht2 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s0 _l1 u2) =>
+          λ (c : Chan) => 同对(ih s0 u2 u1 ht2 ht1 c)
+      | 迹等传 (_l1 l2 _l3 _h1 _h2 ih1 ih2) => λ (s0 : Chan → Val) (u1 : Chan → Val) (u3 : Chan → Val)
+          (ht1 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s0 _l1 u1)
+          (ht3 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s0 _l3 u3) =>
+          置 hMid : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act)
+            s0 l2 ((@ 框运 u v w) Chan Val Ev act l2 s0) 为
+            (@ 框运成迹 u v w) Chan Val Ev act l2 s0;
+          λ (c : Chan) => 同传(ih1 s0 u1 ((@ 框运 u v w) Chan Val Ev act l2 s0) ht1 hMid c,
+            ih2 s0 ((@ 框运 u v w) Chan Val Ev act l2 s0) u3 hMid ht3 c)
+      | 迹等换 (u0 v0 a b hSp) => λ (s0 : Chan → Val) (u1 : Chan → Val) (u2 : Chan → Val)
+          (ht1 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s0
+            ((@ 框连 w) Ev ((@ 框连 w) Ev u0 ((@ 框接 w) Ev a ((@ 框接 w) Ev b ((@ 框空 w) Ev)))) v0) u1)
+          (ht2 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s0
+            ((@ 框连 w) Ev ((@ 框连 w) Ev u0 ((@ 框接 w) Ev b ((@ 框接 w) Ev a ((@ 框空 w) Ev)))) v0) u2) =>
+          拆 ((@ 框迹连拆 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act)
+            ((@ 框连 w) Ev u0 ((@ 框接 w) Ev a ((@ 框接 w) Ev b ((@ 框空 w) Ev)))) v0 s0 u1 ht1) 得 (k1, hk1);
+          拆 hk1 得 (hUAB1, hV1);
+          拆 ((@ 框迹连拆 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act)
+            u0 ((@ 框接 w) Ev a ((@ 框接 w) Ev b ((@ 框空 w) Ev))) s0 k1 hUAB1) 得 (m1, hm1);
+          拆 hm1 得 (hU1, hAB);
+          拆 ((@ 框迹连拆 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act)
+            ((@ 框连 w) Ev u0 ((@ 框接 w) Ev b ((@ 框接 w) Ev a ((@ 框空 w) Ev)))) v0 s0 u2 ht2) 得 (k2, hk2);
+          拆 hk2 得 (hUBA2, hV2);
+          拆 ((@ 框迹连拆 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act)
+            u0 ((@ 框接 w) Ev b ((@ 框接 w) Ev a ((@ 框空 w) Ev))) s0 k2 hUBA2) 得 (m2, hm2);
+          拆 hm2 得 (hU2, hBA);
+          置 hMidEq : (@ 态同 u v) Chan Val m1 m2 为
+            (@ 框迹外延 u v w) Chan Val Ev act u0 s0 s0 m1 m2 (λ (c : Chan) => 同反(s0 c)) hU1 hU2;
+          置 ba : (@ 框列 w) Ev 为 (@ 框接 w) Ev b ((@ 框接 w) Ev a ((@ 框空 w) Ev));
+          置 hBA' : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act)
+            m1 ba ((@ 框运 u v w) Chan Val Ev act ba m1) 为
+            (@ 框运成迹 u v w) Chan Val Ev act ba m1;
+          置 hSwapEq : (@ 态同 u v) Chan Val k1 ((@ 框运 u v w) Chan Val Ev act ba m1) 为
+            (@ 邻换保态 u v w) Chan Val Ev act a b hSp m1 k1 ((@ 框运 u v w) Chan Val Ev act ba m1) hAB hBA';
+          置 hBAPush : (@ 态同 u v) Chan Val ((@ 框运 u v w) Chan Val Ev act ba m1) k2 为
+            (@ 框迹外延 u v w) Chan Val Ev act ba m1 m2 ((@ 框运 u v w) Chan Val Ev act ba m1) k2 hMidEq hBA' hBA;
+          (@ 框迹外延 u v w) Chan Val Ev act v0 k1 k2 u1 u2
+            (λ (c : Chan) => 同传(hSwapEq c, hBAPush c)) hV1 hV2
+    }) s t1 t2 hT1 hT2。
+
+// ★ 桥 2 ↔ Dao.Core.Communication.AsyncInterleaving.traceEquivPreservesViability
+律曰 马迹保永活|oa7_trace_equiv_preserves_viability 设阶 u v w
+    (Chan : Type u) (Val : Type v) (Ev : Type w)
+    (act : Ev → (@ 框行 u v) Chan Val)
+    (G : (Chan → Val) → 理境)
+    (hExt : ∀ (s1 : Chan → Val) (s2 : Chan → Val), (@ 态同 u v) Chan Val s1 s2 → G s1 → G s2)
+    (w1 : (@ 框列 w) Ev) (w2 : (@ 框列 w) Ev)
+    (hEqv : (@ 迹等价 w) Ev (λ (a : Ev) (b : Ev) => (@ 类空隔 u v) Chan Val (act a) (act b)) w1 w2)
+    (s : Chan → Val) (t1 : Chan → Val) (t2 : Chan → Val)
+    (hT1 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s w1 t1)
+    (hT2 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) s w2 t2)
+    (hViab : (@ 框永活 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) G t1) :
+    (@ 框永活 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) G t2
+  证 :=
+    置 hEq : (@ 态同 u v) Chan Val t1 t2 为
+      (@ 马迹保终态 u v w) Chan Val Ev act w1 w2 hEqv s t1 t2 hT1 hT2;
+    λ (u0 : Chan → Val) (hReach : (@ 框达 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act) t2 u0) =>
+      拆 hReach 得 (ws, hTr);
+      置 hTr1 : (@ 框迹 (大 u v) w) (Chan → Val) Ev ((@ 框动程 u v w) Chan Val Ev act)
+        t1 ws ((@ 框运 u v w) Chan Val Ev act ws t1) 为
+        (@ 框运成迹 u v w) Chan Val Ev act ws t1;
+      置 hUeq : (@ 态同 u v) Chan Val ((@ 框运 u v w) Chan Val Ev act ws t1) u0 为
+        (@ 框迹外延 u v w) Chan Val Ev act ws t1 t2 ((@ 框运 u v w) Chan Val Ev act ws t1) u0 hEq hTr1 hTr;
+      hExt ((@ 框运 u v w) Chan Val Ev act ws t1) u0 hUeq
+        (hViab ((@ 框运 u v w) Chan Val Ev act ws t1) (成(ws, hTr1)))。
+
+// ============================================================
+// 第二篇（Class 8）：序数博弈、k-联盟强均衡与纯策略纳什等价
+// ============================================================
+
+续篇 DAO-ORTHOGONAL-AXES-B 「正交轴典·二·博弈强均衡与纳什等价」 「DaoOrthogonalAxesB」。
+引 通用记法。
+
+立型 博列|oa8_List 归 博列归|oa8_List.rec 设阶 u (α : Type u) : Type u
+  | 构 博空|oa8_List.nil : (@ 博列 u) α
+  | 构 博接|oa8_List.cons (hd : α) (tl : (@ 博列 u) α) : (@ 博列 u) α。
+
+定义 博长|oa8_length 设阶 u (α : Type u) (xs : (@ 博列 u) α) : 数 :=
+  析 xs 归 (λ (_ : (@ 博列 u) α) => 数) {
+    | 博空 () => 0
+    | 博接 (_ _ ih) => 数继 ih
+  }。
+
+立型 博属|oa8_Mem 归 博属归|oa8_Mem.rec 设阶 u (α : Type u) (a : α) : (@ 博列 u) α → 理境
+  | 构 博首属|oa8_Mem.head (as : (@ 博列 u) α) : (@ 博属 u) α a ((@ 博接 u) α a as)
+  | 构 博尾属|oa8_Mem.tail (b : α) (as : (@ 博列 u) α) (h : (@ 博属 u) α a as) :
+      (@ 博属 u) α a ((@ 博接 u) α b as)。
+
+立型 博无重|oa8_Nodup 归 博无重归|oa8_Nodup.rec 设阶 u (α : Type u) : (@ 博列 u) α → 理境
+  | 构 博无重空|oa8_Nodup.nil : (@ 博无重 u) α ((@ 博空 u) α)
+  | 构 博无重接|oa8_Nodup.cons (a : α) (l : (@ 博列 u) α)
+      (hNot : ¬ ((@ 博属 u) α a l)) (hTl : (@ 博无重 u) α l) :
+      (@ 博无重 u) α ((@ 博接 u) α a l)。
+
+定义 博判等|oa8_DecidableEq 设阶 u (I : Type u) : Type u :=
+  ∀ (a : I) (b : I), 可判 (a = b)。
+
+定义 博等对|oa8_symm 设阶 u (I : Type u) (x : I) (y : I) (h : x = y) : y = x :=
+  析 h 归 (λ (z : I) (_ : x = z) => z = x) { | 同反 () => 同反(x) }。
+
+定义 博移|oa8_transp 设阶 u v (I : Type u) (Act : I → Type v) (x : I) (y : I)
+    (h : x = y) (w : Act x) : Act y :=
+  析 h 归 (λ (z : I) (_ : x = z) => Act z) { | 同反 () => w }。
+
+定义 博规|oa8_nu 设阶 u (I : Type u) (dec : (@ 博判等 u) I) (x : I) (y : I) (p : x = y) : x = y :=
+  析 (dec x y) 归 (λ (_ : 可判 (x = y)) => x = y) {
+    | 可判非 (_hn) => p
+    | 可判是 (c) => c
+  }。
+
+律曰 博规常移|oa8_nu_const 设阶 u v (I : Type u) (Act : I → Type v) (dec : (@ 博判等 u) I)
+    (x : I) (y : I) (p : x = y) (q : x = y) (w : Act x) :
+    (@ 博移 u v) I Act x y ((@ 博规 u) I dec x y p) w =
+    (@ 博移 u v) I Act x y ((@ 博规 u) I dec x y q) w
+  证 :=
+    析 (dec x y) 归 (λ (d : 可判 (x = y)) =>
+      (@ 博移 u v) I Act x y (析 d 归 (λ (_ : 可判 (x = y)) => x = y) { | 可判非 (_hn) => p | 可判是 (c) => c }) w =
+      (@ 博移 u v) I Act x y (析 d 归 (λ (_ : 可判 (x = y)) => x = y) { | 可判非 (_hn) => q | 可判是 (c) => c }) w) {
+      | 可判非 (hn) => 空消命 ((@ 博移 u v) I Act x y p w = (@ 博移 u v) I Act x y q w) (hn p)
+      | 可判是 (c) => 同反((@ 博移 u v) I Act x y c w)
+    }。
+
+律曰 博移右消|oa8_transp_cancel_right 设阶 u v (I : Type u) (Act : I → Type v)
+    (x : I) (y : I) (q : x = y) (w : Act y) :
+    (@ 博移 u v) I Act x y q ((@ 博移 u v) I Act y x ((@ 博等对 u) I x y q) w) = w
+  证 :=
+    (析 q 归 (λ (z : I) (r : x = z) =>
+      ∀ (u0 : Act z), (@ 博移 u v) I Act x z r ((@ 博移 u v) I Act z x ((@ 博等对 u) I x z r) u0) = u0) {
+      | 同反 () => λ (u0 : Act x) => 同反(u0)
+    }) w。
+
+律曰 博移赫德伯格|oa8_transp_hedberg 设阶 u v (I : Type u) (Act : I → Type v) (dec : (@ 博判等 u) I)
+    (x : I) (y : I) (p : x = y) (w : Act x) :
+    (@ 博移 u v) I Act x y p w =
+    (@ 博移 u v) I Act x y ((@ 博规 u) I dec x y p)
+      ((@ 博移 u v) I Act x x ((@ 博等对 u) I x x ((@ 博规 u) I dec x x (同反(x)))) w)
+  证 :=
+    析 p 归 (λ (z : I) (r : x = z) =>
+      (@ 博移 u v) I Act x z r w =
+      (@ 博移 u v) I Act x z ((@ 博规 u) I dec x z r)
+        ((@ 博移 u v) I Act x x ((@ 博等对 u) I x x ((@ 博规 u) I dec x x (同反(x)))) w)) {
+      | 同反 () => 同对((@ 博移右消 u v) I Act x x ((@ 博规 u) I dec x x (同反(x))) w)
+    }。
+
+律曰 博移自恒|oa8_transp_self 设阶 u v (I : Type u) (Act : I → Type v) (dec : (@ 博判等 u) I)
+    (i : I) (h : i = i) (w : Act i) :
+    (@ 博移 u v) I Act i i h w = w
+  证 :=
+    置 invW : Act i 为 (@ 博移 u v) I Act i i ((@ 博等对 u) I i i ((@ 博规 u) I dec i i (同反(i)))) w;
+    同传(
+      (@ 博移赫德伯格 u v) I Act dec i i h w,
+      同传(
+        (@ 博规常移 u v) I Act dec i i h (同反(i)) invW,
+        (@ 博移右消 u v) I Act i i ((@ 博规 u) I dec i i (同反(i))) w))。
+
+定义 改策|oa8_updateAct 设阶 u v (I : Type u) (Act : I → Type v)
+    (dec : (@ 博判等 u) I) (a : ∀ (i : I), Act i) (i : I) (ai' : Act i) (j : I) : Act j :=
+  析 (dec j i) 归 (λ (_ : 可判 (j = i)) => Act j) {
+    | 可判非 (_hn) => a j
+    | 可判是 (hEq) => (@ 博移 u v) I Act i j ((@ 博等对 u) I j i hEq) ai'
+  }。
+
+律曰 改策自|oa8_updateAct_self 设阶 u v (I : Type u) (Act : I → Type v)
+    (dec : (@ 博判等 u) I) (a : ∀ (i : I), Act i) (i : I) (ai' : Act i) :
+    (@ 改策 u v) I Act dec a i ai' i = ai'
+  证 :=
+    析 (dec i i) 归 (λ (d : 可判 (i = i)) =>
+      (析 d 归 (λ (_ : 可判 (i = i)) => Act i) {
+        | 可判非 (_hn) => a i
+        | 可判是 (hEq) => (@ 博移 u v) I Act i i ((@ 博等对 u) I i i hEq) ai'
+      }) = ai') {
+      | 可判非 (hn) => 空消命 (a i = ai') (hn (同反(i)))
+      | 可判是 (hEq) => (@ 博移自恒 u v) I Act dec i ((@ 博等对 u) I i i hEq) ai'
+    }。
+
+律曰 改策异|oa8_updateAct_ne 设阶 u v (I : Type u) (Act : I → Type v)
+    (dec : (@ 博判等 u) I) (a : ∀ (i : I), Act i) (i : I) (j : I)
+    (hNe : ¬ (j = i)) (ai' : Act i) :
+    (@ 改策 u v) I Act dec a i ai' j = a j
+  证 :=
+    析 (dec j i) 归 (λ (d : 可判 (j = i)) =>
+      (析 d 归 (λ (_ : 可判 (j = i)) => Act j) {
+        | 可判非 (_hn) => a j
+        | 可判是 (hEq) => (@ 博移 u v) I Act i j ((@ 博等对 u) I j i hEq) ai'
+      }) = a j) {
+      | 可判非 (_hn) => 展
+      | 可判是 (hEq) => 空消命 (((@ 博移 u v) I Act i j ((@ 博等对 u) I j i hEq) ai') = a j) (hNe hEq)
+    }。
+
+立型 博局|oa8_StrategicGame 归 博局归|oa8_StrategicGame.rec 设阶 u v w
+    (I : Type u) (Act : I → Type v) (Out : Type w) : Type (大 (大 u v) w)
+  | 构 博局立|oa8_StrategicGame.mk
+      (outcome : (∀ (i : I), Act i) → Out)
+      (pref : I → Out → Out → 理境)
+      (prefExt : ∀ (i : I) (a1 : ∀ (j : I), Act j) (a2 : ∀ (j : I), Act j)
+        (b1 : ∀ (j : I), Act j) (b2 : ∀ (j : I), Act j),
+        (∀ (j : I), a1 j = a2 j) → (∀ (j : I), b1 j = b2 j) →
+        pref i (outcome a1) (outcome b1) → pref i (outcome a2) (outcome b2)) :
+      (@ 博局 u v w) I Act Out。
+
+定义 博果|oa8_sg_outcome 设阶 u v w (I : Type u) (Act : I → Type v) (Out : Type w)
+    (G : (@ 博局 u v w) I Act Out) : (∀ (i : I), Act i) → Out :=
+  拆 G 得 (out, _pr, _pe); out。
+
+定义 博偏|oa8_sg_pref 设阶 u v w (I : Type u) (Act : I → Type v) (Out : Type w)
+    (G : (@ 博局 u v w) I Act Out) : I → Out → Out → 理境 :=
+  拆 G 得 (_out, pr, _pe); pr。
+
+律曰 博偏外延|oa8_sg_prefExt 设阶 u v w (I : Type u) (Act : I → Type v) (Out : Type w)
+    (G : (@ 博局 u v w) I Act Out) :
+    ∀ (i : I) (a1 : ∀ (j : I), Act j) (a2 : ∀ (j : I), Act j)
+      (b1 : ∀ (j : I), Act j) (b2 : ∀ (j : I), Act j),
+      (∀ (j : I), a1 j = a2 j) → (∀ (j : I), b1 j = b2 j) →
+      (@ 博偏 u v w) I Act Out G i ((@ 博果 u v w) I Act Out G a1) ((@ 博果 u v w) I Act Out G b1) →
+      (@ 博偏 u v w) I Act Out G i ((@ 博果 u v w) I Act Out G a2) ((@ 博果 u v w) I Act Out G b2)
+  证 :=
+    析 G 归 (λ (G0 : (@ 博局 u v w) I Act Out) =>
+      ∀ (i : I) (a1 : ∀ (j : I), Act j) (a2 : ∀ (j : I), Act j)
+        (b1 : ∀ (j : I), Act j) (b2 : ∀ (j : I), Act j),
+        (∀ (j : I), a1 j = a2 j) → (∀ (j : I), b1 j = b2 j) →
+        (@ 博偏 u v w) I Act Out G0 i ((@ 博果 u v w) I Act Out G0 a1) ((@ 博果 u v w) I Act Out G0 b1) →
+        (@ 博偏 u v w) I Act Out G0 i ((@ 博果 u v w) I Act Out G0 a2) ((@ 博果 u v w) I Act Out G0 b2)) {
+      | 博局立 (_out _pr pe) => pe
+    }。
+
+定义 纯纳什|oa8_PureNashProfile 设阶 u v w (I : Type u) (Act : I → Type v) (Out : Type w)
+    (dec : (@ 博判等 u) I) (G : (@ 博局 u v w) I Act Out) (a : ∀ (i : I), Act i) : 理境 :=
+  ∀ (i : I) (ai' : Act i),
+    ¬ ((@ 博偏 u v w) I Act Out G i
+      ((@ 博果 u v w) I Act Out G a)
+      ((@ 博果 u v w) I Act Out G ((@ 改策 u v) I Act dec a i ai')))。
+
+定义 盟偏|oa8_CoalitionDev 设阶 u v (I : Type u) (Act : I → Type v)
+    (C : (@ 博列 u) I) (a : ∀ (i : I), Act i) (a' : ∀ (i : I), Act i) : 理境 :=
+  ∀ (j : I), ¬ ((@ 博属 u) I j C) → a' j = a j。
+
+定义 强均|oa8_KCoalitionStrongEq 设阶 u v w (I : Type u) (Act : I → Type v) (Out : Type w)
+    (G : (@ 博局 u v w) I Act Out) (k : 数) (a : ∀ (i : I), Act i) : 理境 :=
+  ∀ (C : (@ 博列 u) I), (@ 博无重 u) I C → 1 ≤ (@ 博长 u) I C → (@ 博长 u) I C ≤ k →
+    ∀ (a' : ∀ (i : I), Act i), (@ 盟偏 u v) I Act C a a' →
+      ¬ (∀ (i : I), (@ 博属 u) I i C →
+        (@ 博偏 u v w) I Act Out G i ((@ 博果 u v w) I Act Out G a) ((@ 博果 u v w) I Act Out G a'))。
+
+// ★ 桥 3 ↔ Dao.Core.Extensions.StrategicMultiAgent.kCoalitionStrongEqMono
+律曰 强均单调|oa8_k_coalition_strong_eq_mono 设阶 u v w
+    (I : Type u) (Act : I → Type v) (Out : Type w)
+    (G : (@ 博局 u v w) I Act Out)
+    (k1 : 数) (k2 : 数) (hk : k1 ≤ k2)
+    (a : ∀ (i : I), Act i)
+    (h : (@ 强均 u v w) I Act Out G k2 a) :
+    (@ 强均 u v w) I Act Out G k1 a
+  证 :=
+    λ (C : (@ 博列 u) I) (hNd : (@ 博无重 u) I C) (h1 : 1 ≤ (@ 博长 u) I C) (hLe : (@ 博长 u) I C ≤ k1) =>
+      h C hNd h1 (逾传 ((@ 博长 u) I C) k1 k2 hLe hk)。
+
+律曰 博空无属|oa8_not_mem_nil 设阶 u (I : Type u) (x : I) (h : (@ 博属 u) I x ((@ 博空 u) I)) : 空
+  证 :=
+    (析 h 归 (λ (l : (@ 博列 u) I) (_ : (@ 博属 u) I x l) => l = (@ 博空 u) I → 空) {
+      | 博首属 (as) => λ (heq : (@ 博接 u) I x as = (@ 博空 u) I) =>
+          析 heq 归 (λ (l : (@ 博列 u) I) (_ : (@ 博接 u) I x as = l) =>
+            析 l 归 (λ (_ : (@ 博列 u) I) => 理境) {
+              | 博空 () => 空
+              | 博接 (_ _ _) => 空 → 空
+            }) { | 同反 () => λ (e : 空) => e }
+      | 博尾属 (b as _hm _ih) => λ (heq : (@ 博接 u) I b as = (@ 博空 u) I) =>
+          析 heq 归 (λ (l : (@ 博列 u) I) (_ : (@ 博接 u) I b as = l) =>
+            析 l 归 (λ (_ : (@ 博列 u) I) => 理境) {
+              | 博空 () => 空
+              | 博接 (_ _ _) => 空 → 空
+            }) { | 同反 () => λ (e : 空) => e }
+    }) 展。
+
+定义 博首取|oa8_head_or 设阶 u (I : Type u) (d : I) (l : (@ 博列 u) I) : I :=
+  析 l 归 (λ (_ : (@ 博列 u) I) => I) {
+    | 博空 () => d
+    | 博接 (x _ _) => x
+  }。
+
+定义 博尾取|oa8_tail 设阶 u (I : Type u) (l : (@ 博列 u) I) : (@ 博列 u) I :=
+  析 l 归 (λ (_ : (@ 博列 u) I) => (@ 博列 u) I) {
+    | 博空 () => (@ 博空 u) I
+    | 博接 (_ tl _) => tl
+  }。
+
+律曰 博单属同|oa8_mem_singleton_eq 设阶 u (I : Type u) (i : I) (j : I)
+    (h : (@ 博属 u) I j ((@ 博接 u) I i ((@ 博空 u) I))) : j = i
+  证 :=
+    (析 h 归 (λ (l : (@ 博列 u) I) (_ : (@ 博属 u) I j l) =>
+      ∀ (i0 : I), l = (@ 博接 u) I i0 ((@ 博空 u) I) → j = i0) {
+      | 博首属 (as) => λ (i0 : I) (heq : (@ 博接 u) I j as = (@ 博接 u) I i0 ((@ 博空 u) I)) =>
+          同映((@ 博首取 u) I j, heq)
+      | 博尾属 (b as hm _ih) => λ (i0 : I) (heq : (@ 博接 u) I b as = (@ 博接 u) I i0 ((@ 博空 u) I)) =>
+          置 has : as = (@ 博空 u) I 为 同映((@ 博尾取 u) I, heq);
+          空消命 (j = i0) ((@ 博空无属 u) I j
+            (析 has 归 (λ (l : (@ 博列 u) I) (_ : as = l) => (@ 博属 u) I j l) { | 同反 () => hm }))
+    }) i 展。
+
+// ★ 桥 4 ↔ Dao.Core.Extensions.StrategicMultiAgent.kCoalitionStrongEqOneIffPureNash
+律曰 一盟强均充要纳什|oa8_k_coalition_strong_eq_one_iff_pure_nash 设阶 u v w
+    (I : Type u) (Act : I → Type v) (Out : Type w)
+    (dec : (@ 博判等 u) I) (G : (@ 博局 u v w) I Act Out) (a : ∀ (i : I), Act i) :
+    (@ 强均 u v w) I Act Out G 1 a ↔ (@ 纯纳什 u v w) I Act Out dec G a
+  证 :=
+    成(
+      λ (hK : (@ 强均 u v w) I Act Out G 1 a) (i : I) (ai' : Act i)
+        (hGain : (@ 博偏 u v w) I Act Out G i
+          ((@ 博果 u v w) I Act Out G a)
+          ((@ 博果 u v w) I Act Out G ((@ 改策 u v) I Act dec a i ai'))) =>
+        置 single : (@ 博列 u) I 为 (@ 博接 u) I i ((@ 博空 u) I);
+        置 hNd : (@ 博无重 u) I single 为
+          (@ 博无重接 u) I i ((@ 博空 u) I) ((@ 博空无属 u) I i) ((@ 博无重空 u) I);
+        置 hDev : (@ 盟偏 u v) I Act single a ((@ 改策 u v) I Act dec a i ai') 为
+          λ (j : I) (hj : ¬ ((@ 博属 u) I j single)) =>
+            (@ 改策异 u v) I Act dec a i j
+              (λ (heq : j = i) => hj
+                (析 (同对(heq)) 归 (λ (z : I) (_ : i = z) => (@ 博属 u) I z single) {
+                  | 同反 () => (@ 博首属 u) I i ((@ 博空 u) I)
+                })) ai';
+        hK single hNd (逾反 1) (逾反 1) ((@ 改策 u v) I Act dec a i ai') hDev
+          (λ (j : I) (hj : (@ 博属 u) I j single) =>
+            置 hji : j = i 为 (@ 博单属同 u) I i j hj;
+            析 (同对(hji)) 归 (λ (z : I) (_ : i = z) =>
+              (@ 博偏 u v w) I Act Out G z
+                ((@ 博果 u v w) I Act Out G a)
+                ((@ 博果 u v w) I Act Out G ((@ 改策 u v) I Act dec a i ai'))) {
+              | 同反 () => hGain
+            }),
+      λ (hN : (@ 纯纳什 u v w) I Act Out dec G a)
+        (C : (@ 博列 u) I) (_hNd : (@ 博无重 u) I C) (h1 : 1 ≤ (@ 博长 u) I C) (hLe : (@ 博长 u) I C ≤ 1)
+        (a' : ∀ (i : I), Act i) (hDev : (@ 盟偏 u v) I Act C a a')
+        (hAll : ∀ (i : I), (@ 博属 u) I i C →
+          (@ 博偏 u v w) I Act Out G i ((@ 博果 u v w) I Act Out G a) ((@ 博果 u v w) I Act Out G a')) =>
+        (析 C 归 (λ (l : (@ 博列 u) I) =>
+          1 ≤ (@ 博长 u) I l → (@ 博长 u) I l ≤ 1 →
+          (@ 盟偏 u v) I Act l a a' →
+          (∀ (i : I), (@ 博属 u) I i l →
+            (@ 博偏 u v w) I Act Out G i ((@ 博果 u v w) I Act Out G a) ((@ 博果 u v w) I Act Out G a')) → 空) {
+          | 博空 () => λ (hz : 1 ≤ 0) _ _ _ => 继不逾零 0 hz
+          | 博接 (i rest _ih) => λ _ (hLen1 : 数继 ((@ 博长 u) I rest) ≤ 1)
+              (hD : (@ 盟偏 u v) I Act ((@ 博接 u) I i rest) a a')
+              (hA : ∀ (k : I), (@ 博属 u) I k ((@ 博接 u) I i rest) →
+                (@ 博偏 u v w) I Act Out G k ((@ 博果 u v w) I Act Out G a) ((@ 博果 u v w) I Act Out G a')) =>
+              (析 rest 归 (λ (r : (@ 博列 u) I) =>
+                数继 ((@ 博长 u) I r) ≤ 1 →
+                (@ 盟偏 u v) I Act ((@ 博接 u) I i r) a a' →
+                (∀ (k : I), (@ 博属 u) I k ((@ 博接 u) I i r) →
+                  (@ 博偏 u v w) I Act Out G k ((@ 博果 u v w) I Act Out G a) ((@ 博果 u v w) I Act Out G a')) → 空) {
+                | 博空 () => λ _ (hD0 : (@ 盟偏 u v) I Act ((@ 博接 u) I i ((@ 博空 u) I)) a a')
+                    (hA0 : ∀ (k : I), (@ 博属 u) I k ((@ 博接 u) I i ((@ 博空 u) I)) →
+                      (@ 博偏 u v w) I Act Out G k ((@ 博果 u v w) I Act Out G a) ((@ 博果 u v w) I Act Out G a')) =>
+                    置 hPoint : ∀ (j : I), a' j = (@ 改策 u v) I Act dec a i (a' i) j 为
+                      λ (j : I) =>
+                        析 (dec j i) 归 (λ (_ : 可判 (j = i)) => a' j = (@ 改策 u v) I Act dec a i (a' i) j) {
+                          | 可判是 (heq) =>
+                              析 (同对(heq)) 归 (λ (z : I) (_ : i = z) => a' z = (@ 改策 u v) I Act dec a i (a' i) z) {
+                                | 同反 () => 同对((@ 改策自 u v) I Act dec a i (a' i))
+                              }
+                          | 可判非 (hne) =>
+                              同传(
+                                hD0 j (λ (hm : (@ 博属 u) I j ((@ 博接 u) I i ((@ 博空 u) I))) =>
+                                  hne ((@ 博单属同 u) I i j hm)),
+                                同对((@ 改策异 u v) I Act dec a i j hne (a' i)))
+                        };
+                    置 hGain : (@ 博偏 u v w) I Act Out G i
+                      ((@ 博果 u v w) I Act Out G a)
+                      ((@ 博果 u v w) I Act Out G ((@ 改策 u v) I Act dec a i (a' i))) 为
+                      (@ 博偏外延 u v w) I Act Out G i a a a' ((@ 改策 u v) I Act dec a i (a' i))
+                        (λ (j : I) => 同反(a j)) hPoint
+                        (hA0 i ((@ 博首属 u) I i ((@ 博空 u) I)));
+                    hN i (a' i) hGain
+                | 博接 (_x rest2 _ih2) => λ (hTwo : 数继 (数继 ((@ 博长 u) I rest2)) ≤ 1) _ _ =>
+                    继不逾零 ((@ 博长 u) I rest2) (去继保逾 (数继 ((@ 博长 u) I rest2)) 0 hTwo)
+              }) hLen1 hD hA
+        }) h1 hLe hDev hAll
+    )。
+
+// ============================================================
+// 第三篇（SituatedProjection）：独世承证、极大不动点与前分盲警
+// ============================================================
+
+续篇 DAO-ORTHOGONAL-AXES-C 「正交轴典·三·位置投影与独世承证」 「DaoOrthogonalAxesC」。
+引 通用记法。
+
+立型 独世|oa9_MonistWorld 归 独世归|oa9_MonistWorld.rec 设阶 u (S : Type u) : Type u
+  | 构 独世立|oa9_MonistWorld.mk (step : S → S → 理境) : (@ 独世 u) S。
+
+定义 独步|oa9_mw_step 设阶 u (S : Type u) (W : (@ 独世 u) S) : S → S → 理境 :=
+  拆 W 得 (st); st。
+
+立型 独非空|oa9_Nonempty 归 独非空归|oa9_Nonempty.rec 设阶 u (α : Type u) : 理境
+  | 构 独非空立|oa9_Nonempty.intro (val : α) : (@ 独非空 u) α。
+
+定义 独钻|oa9_Diamond 设阶 u (S : Type u) (R : S → S → 理境) (P : S → 理境) (x : S) : 理境 :=
+  存证 (y : S) 使 (R x y ∧ P y)。
+
+定义 独极大|oa9_Gfp 设阶 u (S : Type u) (F : (S → 理境) → S → 理境) (x : S) : 理境 :=
+  (@ 有 (升 u)) (S → 理境) (λ (K : S → 理境) => (∀ (y : S), K y → F K y) ∧ K x)。
+
+立型 承证|oa9_BearerWitness 归 承证归|oa9_BearerWitness.rec 设阶 u (S : Type u)
+    (W : (@ 独世 u) S) (G : S → 理境) (s : S) : Type (升 u)
+  | 构 承证立|oa9_BearerWitness.mk
+      (inv : S → 理境)
+      (holdsNow : inv s)
+      (insideGuard : ∀ (x : S), inv x → G x)
+      (selfMaintained : ∀ (x : S), inv x → 存证 (y : S) 使 ((@ 独步 u) S W x y ∧ inv y)) :
+      (@ 承证 u) S W G s。
+
+// ★ 桥 5 ↔ Dao.Core.Extensions.SituatedProjection.bearerWitnessIffGfpDiamond
+律曰 承证充要极大钻|oa9_bearer_witness_iff_gfp_diamond 设阶 u
+    (S : Type u) (W : (@ 独世 u) S) (G : S → 理境) (s : S) :
+    (@ 独非空 (升 u)) ((@ 承证 u) S W G s) ↔
+    (@ 独极大 u) S (λ (K : S → 理境) (x : S) => G x ∧ (@ 独钻 u) S ((@ 独步 u) S W) K x) s
+  证 :=
+    置 F : (S → 理境) → S → 理境 为
+      λ (K : S → 理境) (x : S) => G x ∧ (@ 独钻 u) S ((@ 独步 u) S W) K x;
+    成(
+      λ (hNe : (@ 独非空 (升 u)) ((@ 承证 u) S W G s)) =>
+        析 hNe 归 (λ (_ : (@ 独非空 (升 u)) ((@ 承证 u) S W G s)) => (@ 独极大 u) S F s) {
+          | 独非空立 (B) =>
+              析 B 归 (λ (_ : (@ 承证 u) S W G s) => (@ 独极大 u) S F s) {
+                | 承证立 (inv holdsNow insideGuard selfMaintained) =>
+                    (@ 有立 (升 u)) (S → 理境) (λ (K : S → 理境) => (∀ (y : S), K y → F K y) ∧ K s) inv
+                      (成(λ (x : S) (hx : inv x) => 成(insideGuard x hx, selfMaintained x hx), holdsNow))
+              }
+        },
+      λ (hGfp : (@ 独极大 u) S F s) =>
+        (@ 独非空立 (升 u)) ((@ 承证 u) S W G s)
+          ((@ 承证立 u) S W G s ((@ 独极大 u) S F) hGfp
+            (λ (x : S) (hx : (@ 独极大 u) S F x) =>
+              拆 hx 得 (K, hp);
+              拆 hp 得 (hPost, hKx);
+              拆 (hPost x hKx) 得 (hGx, _hDia);
+              hGx)
+            (λ (x : S) (hx : (@ 独极大 u) S F x) =>
+              拆 hx 得 (K, hp);
+              拆 hp 得 (hPost, hKx);
+              拆 (hPost x hKx) 得 (_hGx, hDia);
+              拆 hDia 得 (y, hy);
+              拆 hy 得 (hStep, hKy);
+              成(y, 成(hStep,
+                (@ 有立 (升 u)) (S → 理境) (λ (R : S → 理境) => (∀ (z : S), R z → F R z) ∧ R y) K
+                  (成(hPost, hKy))))))
+    )。
+
+// 确定性、续行性与独世过程永活核
+定义 定世|oa9_DeterministicWorld 设阶 u (S : Type u) (W : (@ 独世 u) S) : 理境 :=
+  ∀ (x : S) (y1 : S) (y2 : S), (@ 独步 u) S W x y1 → (@ 独步 u) S W x y2 → y1 = y2。
+
+定义 续世|oa9_SerialWorld 设阶 u (S : Type u) (W : (@ 独世 u) S) : 理境 :=
+  ∀ (x : S), 存证 (y : S) 使 ((@ 独步 u) S W x y)。
+
+立型 独元|oa9_PUnit 归 独元归|oa9_PUnit.rec : Type 0
+  | 构 独元立|oa9_PUnit.unit : 独元。
+
+立型 独列|oa9_UnitList 归 独列归|oa9_UnitList.rec : Type 0
+  | 构 独列空|oa9_UnitList.nil : 独列
+  | 构 独列接|oa9_UnitList.cons (hd : 独元) (tl : 独列) : 独列。
+
+立型 独迹|oa9_MonistTrace 归 独迹归|oa9_MonistTrace.rec 设阶 u (S : Type u) (W : (@ 独世 u) S) :
+    S → 独列 → S → 理境
+  | 构 独迹空|oa9_MonistTrace.nil (s : S) : (@ 独迹 u) S W s 独列空 s
+  | 构 独迹接|oa9_MonistTrace.cons (s : S) (m : S) (t : S) (a : 独元) (as : 独列)
+      (hs : (@ 独步 u) S W s m) (hr : (@ 独迹 u) S W m as t) :
+      (@ 独迹 u) S W s (独列接 a as) t。
+
+定义 独达|oa9_MonistReach 设阶 u (S : Type u) (W : (@ 独世 u) S) (s : S) (t : S) : 理境 :=
+  存证 (ws : 独列) 使 ((@ 独迹 u) S W s ws t)。
+
+定义 独永活|oa9_MonistViabilityKernel 设阶 u (S : Type u) (W : (@ 独世 u) S)
+    (G : S → 理境) (s : S) : 理境 :=
+  ∀ (t : S), (@ 独达 u) S W s t → G t。
+
+// ★ 桥 6 ↔ Dao.Core.Extensions.SituatedProjection.bearerWitnessIffViableOfDetSerial
+律曰 定续承证充要永活|oa9_bearer_witness_iff_viable_of_det_serial 设阶 u
+    (S : Type u) (W : (@ 独世 u) S) (G : S → 理境)
+    (hDet : (@ 定世 u) S W) (hSer : (@ 续世 u) S W) (s : S) :
+    (@ 独非空 (升 u)) ((@ 承证 u) S W G s) ↔ (@ 独永活 u) S W G s
+  证 :=
+    成(
+      λ (hNe : (@ 独非空 (升 u)) ((@ 承证 u) S W G s)) =>
+        析 hNe 归 (λ (_ : (@ 独非空 (升 u)) ((@ 承证 u) S W G s)) => (@ 独永活 u) S W G s) {
+          | 独非空立 (B) =>
+              析 B 归 (λ (_ : (@ 承证 u) S W G s) => (@ 独永活 u) S W G s) {
+                | 承证立 (inv holdsNow insideGuard selfMaintained) =>
+                    λ (t : S) (hR : (@ 独达 u) S W s t) =>
+                      拆 hR 得 (ws, hTr);
+                      insideGuard t
+                        ((析 hTr 归 (λ (s0 : S) (_w0 : 独列) (t0 : S) (_ : (@ 独迹 u) S W s0 _w0 t0) =>
+                          inv s0 → inv t0) {
+                          | 独迹空 (_s0) => λ (hi : inv _s0) => hi
+                          | 独迹接 (s0 m0 _t0 _a _as hSt _hRest ih) => λ (hi : inv s0) =>
+                              拆 (selfMaintained s0 hi) 得 (m', hm');
+                              拆 hm' 得 (hSt', hm'Inv);
+                              置 hEq : m' = m0 为 hDet s0 m' m0 hSt' hSt;
+                              ih (析 hEq 归 (λ (z : S) (_ : m' = z) => inv z) { | 同反 () => hm'Inv })
+                        }) holdsNow)
+              }
+        },
+      λ (hV : (@ 独永活 u) S W G s) =>
+        (@ 独非空立 (升 u)) ((@ 承证 u) S W G s)
+          ((@ 承证立 u) S W G s ((@ 独永活 u) S W G) hV
+            (λ (x : S) (hx : (@ 独永活 u) S W G x) =>
+              hx x (成(独列空, (@ 独迹空 u) S W x)))
+            (λ (x : S) (hx : (@ 独永活 u) S W G x) =>
+              拆 (hSer x) 得 (y, hxy);
+              成(y, 成(hxy, λ (z : S) (hz : (@ 独达 u) S W y z) =>
+                拆 hz 得 (ws, hTr);
+                hx z (成(独列接 独元立 ws, (@ 独迹接 u) S W x y z 独元立 ws hxy hTr))))))
+    )。
+
+// 有限日志前分与真警（验 ⊭）
+定义 独前分|oa9_PrefixSplit 设阶 u v (Tr : Type u) (Q : Type v)
+    (prefixOf : 数 → Tr → Q) (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) : 理境 :=
+  存证 (g : Tr) 使 (存证 (b : Tr) 使
+    (D g ∧ (D b ∧ (prefixOf T g = prefixOf T b ∧ (Safe g ∧ ¬ (Safe b))))))。
+
+定义 独真警|oa9_SoundAlarm 设阶 u v (Tr : Type u) (Q : Type v)
+    (prefixOf : 数 → Tr → Q) (D : Tr → 理境) (Safe : Tr → 理境) (T : 数) (alarm : Q → 然否) : 理境 :=
+  ∀ (x : Tr), D x → Safe x → alarm (prefixOf T x) = 假然。
+
+// ★ 桥 7 ↔ Dao.Core.Extensions.SituatedProjection.monistPrefixSplitBlindsSoundAlarm
+律曰 独世前分盲真警|oa9_monist_prefix_split_blinds_sound_alarm 设阶 u v w
+    (Tr : Type u) (Q : Type v) (S : Type w)
+    (W : (@ 独世 w) S) (G : S → 理境) (init : Tr → S)
+    (prefixOf : 数 → Tr → Q) (D : Tr → 理境) (T : 数)
+    (hSplit : (@ 独前分 u v) Tr Q prefixOf D (λ (tr : Tr) => (@ 独非空 (升 w)) ((@ 承证 w) S W G (init tr))) T)
+    (alarm : Q → 然否)
+    (hSound : (@ 独真警 u v) Tr Q prefixOf D (λ (tr : Tr) => (@ 独非空 (升 w)) ((@ 承证 w) S W G (init tr))) T alarm) :
+    存证 (b : Tr) 使
+      (D b ∧ (¬ ((@ 独非空 (升 w)) ((@ 承证 w) S W G (init b))) ∧ alarm (prefixOf T b) = 假然))
+  证 :=
+    拆 hSplit 得 (g, h1);
+    拆 h1 得 (b, h2);
+    拆 h2 得 (hDg, h3);
+    拆 h3 得 (hDb, h4);
+    拆 h4 得 (hPreEq, h5);
+    拆 h5 得 (hSg, hNb);
+    置 hAlG : alarm (prefixOf T g) = 假然 为 hSound g hDg hSg;
+    置 hAlB : alarm (prefixOf T b) = 假然 为
+      同传(同映(alarm, 同对(hPreEq)), hAlG);
+    成(b, 成(hDb, 成(hNb, hAlB)))。
