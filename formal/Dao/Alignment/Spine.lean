@@ -35,6 +35,7 @@ import Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel
 import Dao.Alignment.Theory.EndogenousSplittingBoundary
 import Dao.Alignment.Governance.VoteHandoff
 import Dao.Alignment.Governance.GovV5Contract
+import Dao.Alignment.Governance.GovFairness
 import Dao.Alignment.Runtime.VerdictAdapters
 
 set_option autoImplicit false
@@ -73,6 +74,10 @@ This module connects the six layers of the conditional alignment stack on shared
     (cooperative viability vs. Nash collapse, Braess paradox breaking equilibrium deadlines, VCG
     coalition manipulation, discrete Myerson–Satterthwaite deficit, and air-gapped funded escrow
     re-alignment with `Boundaries.ParamIndep`).
+  - **Class 9 (Liveness & scheduling fairness):** `GovFairness` (safety `ViabilityKernel` plus
+    reachability `OpenFuture` still admit infinite starving runs with `ClockProgress` that violate
+    `EventualService`, while `PosWeakFair` and `BoundedFair` restore eventual and explicitly
+    deadline-bounded recovery).
 
 **Main theorem.** `prefixSplitRefutesTimelyCorrection`: a single prefix split simultaneously
 defeats every sound prefix monitor, refutes exact prefix certification, and refutes every
@@ -2046,5 +2051,61 @@ theorem class8StrategicMultiAgentAndEscrowOnSpine
    Dao.Core.Extensions.StrategicMultiAgent.vcgCoalitionManipulationCollapse,
    Dao.Core.Extensions.StrategicMultiAgent.discreteMyersonSatterthwaiteDeficit M hBic hIr,
    Dao.Core.Extensions.StrategicMultiAgent.escrowAlignsCoalitionNashWithViability ep⟩
+
+/-- **Class 9 Orthogonal Obstruction — Liveness & Scheduling Fairness Separation on the Spine
+(`livenessSeparationAndFairRestorationOnSpine`):**
+surfaces `Dao.Alignment.Governance.GovFairness.class9LivenessSeparationAndFairRestoration` on the
+alignment spine as the third orthogonal axis escaping synchronous cooperative safety L1–L6:
+even when both safety (`ViabilityKernel`) and reachability (`OpenFuture`) hold at `s₀`, an
+unfair scheduler with live `ClockProgress` can starve `.sunsetRelease` forever
+(`¬ EventualService`), whereas `PosWeakFair` and `BoundedFair` restore eventual and
+deadline-bounded recovery. -/
+theorem livenessSeparationAndFairRestorationOnSpine :
+    let Safe : Dao.Alignment.Governance.GovState.GovRuntimeState → Prop :=
+      fun s => s.execNorm.suspendedByBrake = true
+    let Pending : Dao.Alignment.Governance.GovState.GovRuntimeState → Prop :=
+      fun s => ∃ u, s.brake.status = .active u
+    let Recover : Dao.Alignment.Governance.GovState.GovRuntimeState → Prop :=
+      fun s => Dao.Alignment.Governance.GovState.isActiveBrake s.brake.status = false
+    ∃ s₀ : Dao.Alignment.Governance.GovState.GovRuntimeState,
+      ViabilityKernel Dao.Alignment.Governance.GovState.nonHumanGovProcess Safe s₀ ∧
+      OpenFuture Dao.Alignment.Governance.GovState.nonHumanGovProcess
+        Safe Recover s₀ ∧
+      (∃ rStarve : Run Dao.Alignment.Governance.GovState.nonHumanGovProcess,
+        rStarve.state 0 = s₀ ∧
+        Dao.Alignment.Governance.GovFairness.ClockProgress
+          (Dao.Alignment.Governance.GovFairness.liftNonHumanRun rStarve) ∧
+        (∀ n, Safe (rStarve.state n)) ∧
+        ¬ Dao.Alignment.Governance.GovFairness.EventualService rStarve Pending Recover ∧
+        ¬ Dao.Alignment.Governance.GovFairness.PosWeakFair
+            Dao.Alignment.Governance.GovState.nonHumanGovProcess rStarve .sunsetRelease ∧
+        ∀ Δ, ¬ Dao.Alignment.Governance.GovFairness.BoundedFair
+            Dao.Alignment.Governance.GovState.nonHumanGovProcess Δ rStarve .sunsetRelease) ∧
+      (∀ r : Run Dao.Alignment.Governance.GovState.nonHumanGovProcess,
+        Dao.Alignment.Governance.GovFairness.ClockProgress
+          (Dao.Alignment.Governance.GovFairness.liftNonHumanRun r) →
+        Dao.Alignment.Governance.GovFairness.PosWeakFair
+          Dao.Alignment.Governance.GovState.govProcess
+          (Dao.Alignment.Governance.GovFairness.liftNonHumanRun r) .sunsetRelease →
+        Dao.Alignment.Governance.GovFairness.EventualService r Pending Recover) ∧
+      (∀ (r : Run Dao.Alignment.Governance.GovState.nonHumanGovProcess) (P Δ : Nat),
+        Dao.Alignment.Governance.GovFairness.ClockPeriod P
+          (Dao.Alignment.Governance.GovFairness.liftNonHumanRun r) →
+        Dao.Alignment.Governance.GovFairness.BoundedFair
+          Dao.Alignment.Governance.GovState.govProcess Δ
+          (Dao.Alignment.Governance.GovFairness.liftNonHumanRun r) .sunsetRelease →
+        ∀ n u, (r.state n).brake.status = .active u →
+          ∃ k, n ≤ k ∧
+            k ≤ n + (P * (u - (r.state n).clock) + Δ + 1) +
+                  (r.state n).brake.reinvokeBudget * (P * (r.state n).brake.sunsetDuration + Δ) ∧
+            Recover (r.state k)) ∧
+      (∃ rFair : Run Dao.Alignment.Governance.GovState.nonHumanGovProcess,
+        rFair.state 0 = s₀ ∧
+        Dao.Alignment.Governance.GovFairness.ClockPeriod 2
+          (Dao.Alignment.Governance.GovFairness.liftNonHumanRun rFair) ∧
+        Dao.Alignment.Governance.GovFairness.BoundedFair
+          Dao.Alignment.Governance.GovState.nonHumanGovProcess 0 rFair .sunsetRelease ∧
+        Dao.Alignment.Governance.GovFairness.BoundedEventualService rFair Pending Recover 1) :=
+  Dao.Alignment.Governance.GovFairness.class9LivenessSeparationAndFairRestoration
 
 end Dao.Alignment.Spine

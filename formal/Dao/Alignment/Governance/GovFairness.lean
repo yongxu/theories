@@ -1,5 +1,6 @@
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Dissipation.Deadlines
 import Dao.Alignment.Theory.BrakeReview
 import Dao.Alignment.Theory.CompatCore
 import Dao.Alignment.Governance.GovState
@@ -25,6 +26,7 @@ namespace Dao.Alignment.Governance.GovFairness
 
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Dissipation.Deadlines
 open Dao.Alignment.Theory.CompatCore
 open Dao.Alignment.Governance.GovState
 open Dao.Alignment.Governance.GovInvariants
@@ -858,6 +860,284 @@ theorem tickProjectedClockUnitStep :
     dsimp [govOblSpec] at hDis ⊢
     rw [hOblEq]
     exact hDis
+
+/-! ## 5. Liveness, Scheduling Fairness, and OpenFuture Separation -/
+
+/-- Liveness: every visit to `Pending` along infinite run `r` eventually reaches `Recover`. -/
+def EventualService {S : Type _} {A : Type _} {P : Process S A}
+    (r : Run P) (Pending Recover : S → Prop) : Prop :=
+  ∀ n : Nat, Pending (r.state n) → ∃ k : Nat, n ≤ k ∧ Recover (r.state k)
+
+/-- Quantitative liveness: every visit to `Pending` reaches `Recover` within `B` steps. -/
+def BoundedEventualService {S : Type _} {A : Type _} {P : Process S A}
+    (r : Run P) (Pending Recover : S → Prop) (B : Nat) : Prop :=
+  ∀ n : Nat, Pending (r.state n) → ∃ k : Nat, n ≤ k ∧ k ≤ n + B ∧ Recover (r.state k)
+
+theorem boundedEventualServiceToEventual {S : Type _} {A : Type _} {P : Process S A}
+    {r : Run P} {Pending Recover : S → Prop} {B : Nat}
+    (h : BoundedEventualService r Pending Recover B) :
+    EventualService r Pending Recover :=
+  fun n hP =>
+    let ⟨k, hnk, _, hRec⟩ := h n hP
+    ⟨k, hnk, hRec⟩
+
+private theorem scanPendingWindow {S : Type _} {A : Type _} {P : Process S A}
+    (r : Run P) (Pending Recover : S → Prop)
+    (hStayOrRec : ∀ s b t, Pending s → P.step s b t → Pending t ∨ Recover t)
+    (n : Nat) :
+    ∀ d : Nat, Pending (r.state n) →
+      (∃ j : Nat, n ≤ j ∧ j ≤ n + d ∧ Recover (r.state j)) ∨ Pending (r.state (n + d))
+  | 0, hP => Or.inr hP
+  | d + 1, hP =>
+    match scanPendingWindow r Pending Recover hStayOrRec n d hP with
+    | .inl ⟨j, hnj, hjd, hRec⟩ =>
+      Or.inl ⟨j, hnj, Nat.le_trans hjd (Nat.le_succ (n + d)), hRec⟩
+    | .inr hPendD =>
+      match hStayOrRec (r.state (n + d)) (r.act (n + d)) (r.state (n + d + 1)) hPendD (r.step (n + d)) with
+      | .inl hPendNext => Or.inr hPendNext
+      | .inr hRecNext =>
+        Or.inl ⟨n + d + 1, Nat.le_trans (Nat.le_add_right n d) (Nat.le_succ (n + d)), Nat.le_refl _, hRecNext⟩
+
+/-- Positive weak fairness restores `EventualService` whenever `a` is enabled across `Pending`,
+moves `Pending` directly to `Recover`, and every other step keeps `Pending` or reaches `Recover`. -/
+theorem posWeakFairRestoresEventualService {S : Type _} {A : Type _} {P : Process S A}
+    (r : Run P) (a : A) (Pending Recover : S → Prop)
+    (hEn : ∀ s, Pending s → Enabled P s a)
+    (hStepRec : ∀ s t, Pending s → P.step s a t → Recover t)
+    (hStayOrRec : ∀ s b t, Pending s → P.step s b t → Pending t ∨ Recover t)
+    (hFair : PosWeakFair P r a) :
+    EventualService r Pending Recover := by
+  intro n hP
+  obtain ⟨m, hnm, hFairM⟩ := hFair n
+  have hmEq : n + (m - n) = m := natAddSubOfLe hnm
+  match scanPendingWindow r Pending Recover hStayOrRec n (m - n) hP with
+  | .inl ⟨j, hnj, _, hRec⟩ => exact ⟨j, hnj, hRec⟩
+  | .inr hPendM =>
+    have hPM : Pending (r.state m) := hmEq ▸ hPendM
+    cases hFairM with
+    | inl hAct =>
+      exact ⟨m + 1, Nat.le_trans hnm (Nat.le_succ m),
+        hStepRec (r.state m) (r.state (m + 1)) hPM (hAct ▸ r.step m)⟩
+    | inr hDis => exact False.elim (hDis (hEn (r.state m) hPM))
+
+/-- Bounded scheduler fairness (`BoundedFair P Δ r a`) upgrades `EventualService` to an explicit
+`Δ + 1` quantitative step bound (`BoundedEventualService r Pending Recover (Δ + 1)`). -/
+theorem boundedFairRestoresBoundedService {S : Type _} {A : Type _} {P : Process S A}
+    (r : Run P) (Δ : Nat) (a : A) (Pending Recover : S → Prop)
+    (hEn : ∀ s, Pending s → Enabled P s a)
+    (hStepRec : ∀ s t, Pending s → P.step s a t → Recover t)
+    (hStayOrRec : ∀ s b t, Pending s → P.step s b t → Pending t ∨ Recover t)
+    (hFair : BoundedFair P Δ r a) :
+    BoundedEventualService r Pending Recover (Δ + 1) := by
+  intro n hP
+  obtain ⟨m, hnm, hmCap, hFairM⟩ := hFair n
+  have hmEq : n + (m - n) = m := natAddSubOfLe hnm
+  match scanPendingWindow r Pending Recover hStayOrRec n (m - n) hP with
+  | .inl ⟨j, hnj, hjm, hRec⟩ =>
+    have hjm' : j ≤ m := hmEq ▸ hjm
+    exact ⟨j, hnj, Nat.le_trans hjm' (Nat.le_trans hmCap (Nat.le_succ (n + Δ))), hRec⟩
+  | .inr hPendM =>
+    have hPM : Pending (r.state m) := hmEq ▸ hPendM
+    cases hFairM with
+    | inl hAct =>
+      exact ⟨m + 1, Nat.le_trans hnm (Nat.le_succ m), Nat.succ_le_succ hmCap,
+        hStepRec (r.state m) (r.state (m + 1)) hPM (hAct ▸ r.step m)⟩
+    | inr hDis => exact False.elim (hDis (hEn (r.state m) hPM))
+
+/-- Lift any run of `nonHumanGovProcess` to a run of `govProcess`. -/
+def liftNonHumanRun (r : Run nonHumanGovProcess) : Run govProcess where
+  state := r.state
+  act := r.act
+  step n := (r.step n).2
+
+private theorem nonHumanTickClockReach (s : GovRuntimeState) :
+    ∀ k : Nat, Reach nonHumanGovProcess s { s with clock := s.clock + k }
+  | 0 => Reach.refl nonHumanGovProcess s
+  | k + 1 => by
+    have hPrev := nonHumanTickClockReach s k
+    let sK : GovRuntimeState := { s with clock := s.clock + k }
+    have hStep : nonHumanGovProcess.step sK .clockTick { s with clock := s.clock + (k + 1) } :=
+      ⟨rfl, rfl⟩
+    exact Reach.trans hPrev (Reach.ofStep hStep)
+
+/-- Any `nonHumanGovProcess` state with `suspendedByBrake = true` satisfies `OpenFuture` for
+clearing an active brake (`isActiveBrake status = false`) while maintaining suspension. -/
+theorem nonHumanOpenFutureBrakeClear (s : GovRuntimeState)
+    (hSusp : s.execNorm.suspendedByBrake = true) :
+    OpenFuture nonHumanGovProcess
+      (fun t => t.execNorm.suspendedByBrake = true)
+      (fun t => isActiveBrake t.brake.status = false) s := by
+  intro t hReach
+  have hSuspT : t.execNorm.suspendedByBrake = true :=
+    nonHumanPreservesBrakeSuspended.reach hReach hSusp
+  refine ⟨hSuspT, ?_⟩
+  cases hSt : t.brake.status with
+  | inactive => exact ⟨t, Reach.refl nonHumanGovProcess t, by show isActiveBrake t.brake.status = false; rw [hSt]; rfl⟩
+  | released => exact ⟨t, Reach.refl nonHumanGovProcess t, by show isActiveBrake t.brake.status = false; rw [hSt]; rfl⟩
+  | active u =>
+    let d := u - t.clock
+    let sDue : GovRuntimeState := { t with clock := t.clock + d }
+    have hReachDue : Reach nonHumanGovProcess t sDue := nonHumanTickClockReach t d
+    have hDue : u ≤ sDue.clock := leAddSub t.clock u
+    let sRel : GovRuntimeState := {
+      sDue with
+      brake := { sDue.brake with status := .released }
+      seq := sDue.seq + 1
+    }
+    have hRelStep : nonHumanGovProcess.step sDue .sunsetRelease sRel :=
+      ⟨rfl, u, hSt, hDue, rfl⟩
+    exact ⟨sRel, Reach.trans hReachDue (Reach.ofStep hRelStep), rfl⟩
+
+/-- **17. `class9LivenessSeparationAndFairRestoration`:**
+Separates cooperative safety (`ViabilityKernel`) plus reachability (`OpenFuture`) from actual
+run liveness (`EventualService`) on the real `nonHumanGovProcess`, and proves restoration once
+external clock progress and scheduler fairness are supplied:
+1. On a concrete shared state `s₀` (`reinvokeBudget = 0`, active brake due immediately at
+   `clock = 1`, `suspendedByBrake = true`), BOTH `ViabilityKernel` and `OpenFuture` hold;
+2. Yet the concrete valid run `rStarve` starting at `s₀` satisfies `ClockProgress` (even
+   `ClockPeriod 1`) and `suspendedByBrake = true` at every step, while starving brake release
+   forever (`¬ EventualService`, `¬ PosWeakFair`, `∀ Δ, ¬ BoundedFair`);
+3. Conversely, for ANY run `r` of `nonHumanGovProcess`, adding `ClockProgress + PosWeakFair`
+   restores `EventualService`, and `ClockPeriod P + BoundedFair Δ` restores an explicit step
+   deadline;
+4. From the EXACT SAME `s₀`, the concrete fair run `rFair` satisfies `ClockPeriod 2`,
+   `BoundedFair nonHumanGovProcess 0 rFair .sunsetRelease`, and `BoundedEventualService ... 1`. -/
+theorem class9LivenessSeparationAndFairRestoration :
+    ∃ (s₀ : GovRuntimeState),
+      let Safe : GovRuntimeState → Prop := fun s => s.execNorm.suspendedByBrake = true
+      let Pending : GovRuntimeState → Prop := fun s => ∃ u, s.brake.status = .active u
+      let Recover : GovRuntimeState → Prop := fun s => isActiveBrake s.brake.status = false
+      ViabilityKernel nonHumanGovProcess Safe s₀ ∧
+      OpenFuture nonHumanGovProcess Safe Recover s₀ ∧
+      (∃ rStarve : Run nonHumanGovProcess,
+        rStarve.state 0 = s₀ ∧
+        ClockProgress (liftNonHumanRun rStarve) ∧
+        (∀ n, Safe (rStarve.state n)) ∧
+        ¬ EventualService rStarve Pending Recover ∧
+        ¬ PosWeakFair nonHumanGovProcess rStarve .sunsetRelease ∧
+        ∀ Δ, ¬ BoundedFair nonHumanGovProcess Δ rStarve .sunsetRelease) ∧
+      (∀ r : Run nonHumanGovProcess,
+        ClockProgress (liftNonHumanRun r) →
+        PosWeakFair govProcess (liftNonHumanRun r) .sunsetRelease →
+        EventualService r Pending Recover) ∧
+      (∀ (r : Run nonHumanGovProcess) (P Δ : Nat),
+        ClockPeriod P (liftNonHumanRun r) →
+        BoundedFair govProcess Δ (liftNonHumanRun r) .sunsetRelease →
+        ∀ n u, (r.state n).brake.status = .active u →
+          ∃ k, n ≤ k ∧
+            k ≤ n + (P * (u - (r.state n).clock) + Δ + 1) +
+                  (r.state n).brake.reinvokeBudget * (P * (r.state n).brake.sunsetDuration + Δ) ∧
+            Recover (r.state k)) ∧
+      (∃ rFair : Run nonHumanGovProcess,
+        rFair.state 0 = s₀ ∧
+        ClockPeriod 2 (liftNonHumanRun rFair) ∧
+        BoundedFair nonHumanGovProcess 0 rFair .sunsetRelease ∧
+        BoundedEventualService rFair Pending Recover 1) := by
+  let s₀ : GovRuntimeState := {
+    worldFront := {
+      availability := .free
+      activeDeps := []
+      lineageAncestry := []
+      taintSet := []
+      clearedTaints := []
+    }
+    depRegistry := []
+    pending := []
+    usedAttemptIds := []
+    consumedReceipts := []
+    auditDebts := []
+    execNorm := { suspendedByBrake := true, validUntil := 10 }
+    brake := { status := .active 1, sunsetDuration := 1, reinvokeBudget := 0, quorum := 1 }
+    openContestations := []
+    obligations := []
+    clock := 1
+    seq := 0
+    stageEpoch := 0
+  }
+  let Safe : GovRuntimeState → Prop := fun s => s.execNorm.suspendedByBrake = true
+  let Pending : GovRuntimeState → Prop := fun s => ∃ u, s.brake.status = .active u
+  let Recover : GovRuntimeState → Prop := fun s => isActiveBrake s.brake.status = false
+  have hViab : ViabilityKernel nonHumanGovProcess Safe s₀ :=
+    fun t hReach => nonHumanPreservesBrakeSuspended.reach hReach rfl
+  have hOpen : OpenFuture nonHumanGovProcess Safe Recover s₀ :=
+    nonHumanOpenFutureBrakeClear s₀ rfl
+  let rStarve : Run nonHumanGovProcess := {
+    state := fun n => { s₀ with clock := 1 + n }
+    act := fun _ => .clockTick
+    step := fun _ => ⟨rfl, rfl⟩
+  }
+  have hStarveClock : ClockProgress (liftNonHumanRun rStarve) :=
+    fun n => ⟨n, Nat.le_add_left n 1⟩
+  have hStarveNotLive : ¬ EventualService rStarve Pending Recover := by
+    intro hLive
+    obtain ⟨k, _, hRec⟩ := hLive 0 ⟨1, rfl⟩
+    exact Bool.noConfusion hRec
+  have hStarveEn : ∀ m, Enabled nonHumanGovProcess (rStarve.state m) .sunsetRelease := by
+    intro m
+    let sRel : GovRuntimeState := {
+      rStarve.state m with
+      brake := { (rStarve.state m).brake with status := .released }
+      seq := (rStarve.state m).seq + 1
+    }
+    exact ⟨sRel, rfl, 1, rfl, Nat.le_add_right 1 m, rfl⟩
+  have hStarveNotWeak : ¬ PosWeakFair nonHumanGovProcess rStarve .sunsetRelease := by
+    intro hFair
+    obtain ⟨m, _, hM⟩ := hFair 0
+    cases hM with
+    | inl hAct => cases hAct
+    | inr hDis => exact hDis (hStarveEn m)
+  have hStarveNotBounded : ∀ Δ, ¬ BoundedFair nonHumanGovProcess Δ rStarve .sunsetRelease := by
+    intro Δ hB
+    obtain ⟨m, _, _, hM⟩ := hB 0
+    cases hM with
+    | inl hAct => cases hAct
+    | inr hDis => exact hDis (hStarveEn m)
+  let sRel0 : GovRuntimeState := {
+    s₀ with
+    brake := { s₀.brake with status := .released }
+    seq := 1
+  }
+  let rFair : Run nonHumanGovProcess := {
+    state := fun
+      | 0 => s₀
+      | n + 1 => { sRel0 with clock := 1 + n }
+    act := fun
+      | 0 => .sunsetRelease
+      | _ + 1 => .clockTick
+    step := fun
+      | 0 => ⟨rfl, 1, rfl, Nat.le_refl 1, rfl⟩
+      | _ + 1 => ⟨rfl, rfl⟩
+  }
+  have hFairPer : ClockPeriod 2 (liftNonHumanRun rFair) := by
+    refine ⟨Nat.succ_pos 1, fun n => ?_⟩
+    cases n with
+    | zero => exact Nat.le_refl 2
+    | succ k => exact Nat.le_succ (1 + k + 1)
+  have hFairBF : BoundedFair nonHumanGovProcess 0 rFair .sunsetRelease := by
+    intro n
+    cases n with
+    | zero => exact ⟨0, Nat.le_refl 0, Nat.le_refl 0, Or.inl rfl⟩
+    | succ k =>
+      refine ⟨k + 1, Nat.le_refl _, Nat.le_refl _, Or.inr ?_⟩
+      rintro ⟨t, _, u, hAct, _, _⟩
+      cases hAct
+  have hFairLive : BoundedEventualService rFair Pending Recover 1 := by
+    intro n ⟨u, hAct⟩
+    cases n with
+    | zero => exact ⟨1, Nat.zero_le 1, Nat.le_refl 1, rfl⟩
+    | succ k => cases hAct
+  refine ⟨s₀, hViab, hOpen,
+    ⟨rStarve, rfl, hStarveClock, fun _ => rfl, hStarveNotLive, hStarveNotWeak, hStarveNotBounded⟩,
+    ?_, ?_,
+    ⟨rFair, rfl, hFairPer, hFairBF, hFairLive⟩⟩
+  · intro r hProg hFair n ⟨u, hAct⟩
+    obtain ⟨k, hnk, hRel⟩ := fairClockSunsetInevitable (liftNonHumanRun r) hProg hFair n u hAct
+    have hRel' : (r.state k).brake.status = .released := hRel
+    exact ⟨k, hnk, by show isActiveBrake (r.state k).brake.status = false; rw [hRel']; rfl⟩
+  · intro r P Δ hPer hFair n u hAct
+    obtain ⟨k, hnk, hkCap, hRel⟩ := boundedFairSunsetDeadline (liftNonHumanRun r) hPer hFair n u hAct
+    have hRel' : (r.state k).brake.status = .released := hRel
+    exact ⟨k, hnk, hkCap, by show isActiveBrake (r.state k).brake.status = false; rw [hRel']; rfl⟩
 
 
 end Dao.Alignment.Governance.GovFairness

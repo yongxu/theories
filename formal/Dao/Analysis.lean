@@ -58,6 +58,7 @@ import Dao.Analysis.Quotients.MorphismTower
 import Dao.Analysis.Decision.SequentialDetection
 import Dao.Analysis.Decision.RationalSupermartingale
 import Dao.Analysis.Decision.GameEquilibrium
+import Dao.Analysis.Decision.ViablePublicGame
 import Dao.Analysis.Decision.BeliefSynthesis
 import Dao.Analysis.Decision.ActionValue
 import Dao.Analysis.Decision.PrivateRisk
