@@ -56,7 +56,7 @@ Source -> Transformation -> Cost ledger:
   into the universal `1 / 2` competitive floor.
 - **Cost & scope limits:** Irrevocability against an omniscient prophet imposes an unavoidable
   factor-`2` loss (`prophetHalfCeilingWitness`); dropping all scale information costs arbitrarily
-  small competitive ratio `≤ 1 / K` for static thresholds (`zeroSampleFixedThresholdFails`), while
+  small competitive ratio `< 1 / K` for static thresholds (`zeroSampleFixedThresholdFails`), while
   on `n = 2` stages blind uniform random stage choice still achieves `1 / 2` and only degrades as
   `1 / n` at larger horizons (`uniformRandomStageRatioBound`). All probability spaces here are
   finite (`Dao.Analysis.Probability.Divergences.FinDist`).
@@ -944,11 +944,12 @@ theorem oneSampleThresholdExpect {K c : ℝ} (hK : 1 ≤ K) (hc : 0 < c) :
   simp only [Fintype.sum_bool, hTT, hTF, hFT, hFF]
   ring
 
-/-- **One-sample threshold uniformly beats `(1 / 2) * E[M]` across all scales `c > 0`:**
+/-- **One-sample threshold strictly beats `(1 / 2) * E[M]` across all scales `c > 0`:**
 on `scaledTwoStageX K c`, drawing one independent sample achieves exact expected value
-`c * (K + 1) / 2 ≥ (1 / 2) * E[M_c]` for every `c > 0` and `K ≥ 1`. -/
+`c * (K + 1) / 2 > (1 / 2) * E[M_c]` (with strict margin `c / 4 > 0`) for every `c > 0`
+and `K ≥ 1`. -/
 theorem oneSampleThresholdBeatsHalf {K c : ℝ} (hK : 1 ≤ K) (hc : 0 < c) :
-    (1 / 2 : ℝ) * expect uniformBoolDist (prophetMax (scaledTwoStageX K c)) ≤
+    (1 / 2 : ℝ) * expect uniformBoolDist (prophetMax (scaledTwoStageX K c)) <
       expect sampleLiveDist (oneSampleStopValue (scaledTwoStageX K c)) := by
   rw [scaledTwoStageProphetExpect hK hc, oneSampleThresholdExpect hK hc]
   nlinarith
@@ -958,14 +959,14 @@ theorem oneSampleThresholdBeatsHalf {K c : ℝ} (hK : 1 ≤ K) (hc : 0 < c) :
 for every gap `K > 2`:
 1. Every zero-sample fixed threshold `τ : ℝ` suffers competitive ratio `< 1 / K` on at least one
    scale `c ∈ {1, 2 * K + 1}`.
-2. By contrast, the one-sample threshold rule achieves `E[Alg_1sample] ≥ (1 / 2) * E[M_c]`
+2. By contrast, the one-sample threshold rule achieves `E[Alg_1sample] > (1 / 2) * E[M_c]`
    uniformly across every scale `c > 0`. -/
 theorem oneSampleBeatsZeroSampleWitness {K : ℝ} (hK : 2 < K) :
     (∀ τ : ℝ, ∃ c : ℝ, (c = 1 ∨ c = 2 * K + 1) ∧ 0 < c ∧
       expect uniformBoolDist (stopValue (scaledTwoStageX K c) τ) /
         expect uniformBoolDist (prophetMax (scaledTwoStageX K c)) < 1 / K) ∧
     (∀ c : ℝ, 0 < c →
-      (1 / 2 : ℝ) * expect uniformBoolDist (prophetMax (scaledTwoStageX K c)) ≤
+      (1 / 2 : ℝ) * expect uniformBoolDist (prophetMax (scaledTwoStageX K c)) <
         expect sampleLiveDist (oneSampleStopValue (scaledTwoStageX K c))) :=
   ⟨fun τ => zeroSampleFixedThresholdFails hK τ,
    fun _ hc => oneSampleThresholdBeatsHalf (by linarith) hc⟩
