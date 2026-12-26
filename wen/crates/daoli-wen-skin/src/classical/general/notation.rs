@@ -34,6 +34,21 @@ pub enum GenLevel {
     InferOf(Box<GenTerm>),
     /// `省型阶(T)`: infer universe `u` where `T : Sort u`.
     InferSortOf(Box<GenTerm>),
+    /// Bare `型` / omitted universe level: allocated as a fresh `LevelMeta`
+    /// and generalized at the declaration signature boundary when unconstrained.
+    Omitted,
+}
+
+impl GenLevel {
+    pub fn contains_omitted(&self) -> bool {
+        match self {
+            GenLevel::Omitted => true,
+            GenLevel::Concrete(_) => false,
+            GenLevel::Succ(a) => a.contains_omitted(),
+            GenLevel::Max(a, b) | GenLevel::IMax(a, b) => a.contains_omitted() || b.contains_omitted(),
+            GenLevel::InferOf(_) | GenLevel::InferSortOf(_) => false,
+        }
+    }
 }
 
 /// Origin of a binder in a [`GenTerm`].
@@ -997,6 +1012,7 @@ impl<'a> SlotAudit<'a> {
                 self.check_level(b)
             }
             GenLevel::InferOf(e) | GenLevel::InferSortOf(e) => self.check(e),
+            GenLevel::Omitted => Ok(()),
         }
     }
 }
@@ -1148,7 +1164,7 @@ fn collect_level_enclosing(
     out: &mut BTreeMap<String, BTreeSet<String>>,
 ) {
     match l {
-        GenLevel::Concrete(_) => {}
+        GenLevel::Concrete(_) | GenLevel::Omitted => {}
         GenLevel::Succ(a) => collect_level_enclosing(a, binders, ty_owners, active, out),
         GenLevel::Max(a, b) | GenLevel::IMax(a, b) => {
             collect_level_enclosing(a, binders, ty_owners, active, out);
@@ -1278,7 +1294,7 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
 
 fn collect_level_slots(l: &GenLevel, out: &mut BTreeSet<String>) {
     match l {
-        GenLevel::Concrete(_) => {}
+        GenLevel::Concrete(_) | GenLevel::Omitted => {}
         GenLevel::Succ(a) => collect_level_slots(a, out),
         GenLevel::Max(a, b) | GenLevel::IMax(a, b) => {
             collect_level_slots(a, out);
@@ -1368,7 +1384,7 @@ pub(super) fn each_part(t: &GenTerm, see: &mut dyn FnMut(&GenTerm)) {
 
 fn each_part_of_level(l: &GenLevel, see: &mut dyn FnMut(&GenTerm)) {
     match l {
-        GenLevel::Concrete(_) => {}
+        GenLevel::Concrete(_) | GenLevel::Omitted => {}
         GenLevel::Succ(a) => each_part_of_level(a, see),
         GenLevel::Max(a, b) | GenLevel::IMax(a, b) => [a, b].into_iter().for_each(|l| each_part_of_level(l, see)),
         GenLevel::InferOf(e) | GenLevel::InferSortOf(e) => each_part(e, see),
@@ -1552,7 +1568,7 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
 
 fn free_idents_level(l: &GenLevel, bound: &BTreeSet<String>, out: &mut Around) {
     match l {
-        GenLevel::Concrete(_) => {}
+        GenLevel::Concrete(_) | GenLevel::Omitted => {}
         GenLevel::Succ(a) => free_idents_level(a, bound, out),
         GenLevel::Max(a, b) | GenLevel::IMax(a, b) => {
             free_idents_level(a, bound, out);
@@ -1752,6 +1768,7 @@ fn rename_level_rec(
 ) -> GenLevel {
     match l {
         GenLevel::Concrete(c) => GenLevel::Concrete(c.clone()),
+        GenLevel::Omitted => GenLevel::Omitted,
         GenLevel::Succ(a) => GenLevel::Succ(Box::new(rename_level_rec(a, renames, blocked, avoid))),
         GenLevel::Max(a, b) => GenLevel::Max(
             Box::new(rename_level_rec(a, renames, blocked, avoid)),
@@ -2000,6 +2017,7 @@ fn in_blank(said: &GenTerm, state: &SubstState) -> GenTerm {
 fn subst_slots_level(l: &GenLevel, ctx: &SubstCtx<'_>, state: &mut SubstState) -> GenLevel {
     match l {
         GenLevel::Concrete(c) => GenLevel::Concrete(c.clone()),
+        GenLevel::Omitted => GenLevel::Omitted,
         GenLevel::Succ(a) => GenLevel::Succ(Box::new(subst_slots_level(a, ctx, state))),
         GenLevel::Max(a, b) => GenLevel::Max(
             Box::new(subst_slots_level(a, ctx, state)),
@@ -2258,6 +2276,7 @@ pub fn fmt_gen_level(l: &GenLevel) -> String {
         GenLevel::IMax(a, b) => format!("(imax {} {})", fmt_gen_level(a), fmt_gen_level(b)),
         GenLevel::InferOf(e) => format!("省阶({})", fmt_gen_term(e)),
         GenLevel::InferSortOf(e) => format!("省型阶({})", fmt_gen_term(e)),
+        GenLevel::Omitted => String::from("_"),
     }
 }
 

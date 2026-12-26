@@ -23,7 +23,7 @@ use super::precedence::{Assoc, PrecedenceSnapshot};
 
 const SURFACE_CONV_DOMAIN_TAG: &[u8] = b"WEN_SURFACE_CONV_V1";
 
-fn hex_32(bytes: &[u8; 32]) -> String {
+pub(crate) fn hex_32(bytes: &[u8; 32]) -> String {
     const HEX: &[u8; 16] = b"0123456789abcdef";
     let mut out = String::with_capacity(64);
     for &b in bytes {

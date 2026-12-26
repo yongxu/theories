@@ -9,6 +9,8 @@ mod cli_parse;
 mod cmd_core;
 #[path = "wen_m0/cmd_dong.rs"]
 mod cmd_dong;
+#[path = "wen_m0/cmd_sexpr.rs"]
+mod cmd_sexpr;
 #[path = "wen_m0/cmd_m3.rs"]
 mod cmd_m3;
 #[path = "wen_m0/cmd_workspace.rs"]
@@ -45,7 +47,8 @@ fn print_usage() {
              an amendment overwrites)\n  \
            cover-check <spec.json|-> [--json]\n  \
            genesis-probe <env.json|-> [--json]\n  \
-           dong-audit <spec.json|-> [--json]"
+           dong-audit <spec.json|-> [--json]\n  \
+           sexpr <file|-> [--expand] [--ast] [--json]"
     );
 }
 
@@ -69,6 +72,7 @@ fn main() -> ExitCode {
         "cover-check" => cmd_m3::cmd_cover_check(rest),
         "genesis-probe" => cmd_m3::cmd_genesis_probe(rest),
         "dong-audit" => cmd_dong::cmd_dong_audit(rest),
+        "sexpr" => cmd_sexpr::cmd_sexpr(rest),
         "--help" | "-h" | "help" => {
             print_usage();
             0

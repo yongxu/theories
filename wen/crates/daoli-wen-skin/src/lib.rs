@@ -34,6 +34,7 @@ extern crate alloc;
 
 mod ast;
 pub mod classical;
+pub mod sexpr;
 mod elab;
 mod engine;
 mod error;

@@ -322,7 +322,7 @@ pub(crate) fn library_fuel() -> Fuel {
 /// parameter that is a type may be left out if the type of a later written
 /// parameter mentions it: `裂蕴 窗 问`, not `裂蕴 S Q 窗 问`. `(@ 裂蕴 u v) S Q 窗 问`
 /// still gives everything.
-fn unit_type_masks(ast: &UnitAst) -> BTreeMap<String, Vec<bool>> {
+pub(crate) fn unit_type_masks(ast: &UnitAst) -> BTreeMap<String, Vec<bool>> {
     let mut out = BTreeMap::new();
     for d in &ast.decls {
         let mask = type_mask(d);
