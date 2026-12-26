@@ -98,7 +98,13 @@ def _find_repo_root(start_path: str | Path | None = None) -> Path:
     start_dir = anchor if anchor.is_dir() else anchor.parent
     candidates = [start_dir, *start_dir.parents]
     for p in candidates:
-        if (p / "wen").is_dir() or (p / "daoli-wasm").is_dir():
+        if (
+            (p / "wen" / "spec").is_dir()
+            or (p / "wen" / "Cargo.toml").is_file()
+            or (p / "wen" / "web").is_dir()
+            or (p / "wen" / "target").is_dir()
+            or (p / "daoli-wasm").is_dir()
+        ):
             return p
     for p in candidates:
         if (p / "spec").is_dir() or (p / ".git").exists():
