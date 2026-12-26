@@ -4575,6 +4575,345 @@ theorem triagePolicyValueUnderdetermined :
       rw [hT, hWt] at h2
       exact Nat.not_le_of_gt (natLtOfAddEq (k := 5499) rfl) h2)
 
+/-! ### Part VI.7 — Correlated Stage-2 Triage & Heterogeneous Multi-Auditor Disjunction -/
+
+private theorem natMulLtMulLeftIff {k a b : Nat} (hk : 0 < k) :
+    k * a < k * b ↔ a < b :=
+  ⟨fun h =>
+    match Nat.lt_or_ge a b with
+    | .inl hlt => hlt
+    | .inr hge => False.elim (Nat.not_lt_of_ge (Nat.mul_le_mul_left k hge) h),
+   fun h => Nat.mul_lt_mul_of_pos_left h hk⟩
+
+private theorem natMulLtMulRightIff {k a b : Nat} (hk : 0 < k) :
+    a * k < b * k ↔ a < b := by
+  rw [Nat.mul_comm a k, Nat.mul_comm b k]
+  exact natMulLtMulLeftIff hk
+
+/-- Finite-population parameters for correlated 2-stage triage, separating unconditional
+(marginal) Stage-2 auditor rates `(margRecNum / audDen, margFprNum / audDen)` used by random
+spot-checking from conditional-on-Stage-1-flag rates `(condRecNum / audDen, condFprNum / audDen)`
+seen on the Stage-1 queue. -/
+structure CorrelatedTriageParams where
+  bad : Nat
+  good : Nat
+  tp1 : Nat
+  fp1 : Nat
+  cap : Nat
+  margRecNum : Nat
+  margFprNum : Nat
+  condRecNum : Nat
+  condFprNum : Nat
+  audDen : Nat
+  auditCost : Nat
+  screenCost : Nat
+
+def CorrelatedTriageParams.pop (p : CorrelatedTriageParams) : Nat := p.bad + p.good
+def CorrelatedTriageParams.flagged (p : CorrelatedTriageParams) : Nat := p.tp1 + p.fp1
+
+/-- **Part VI.7a — Exact correlated triage vs. equal-audit spot-check `↔`
+(`correlatedTriageBeatsSpotCheckCountsIff`):**
+Dropping Stage-1/Stage-2 conditional independence in the saturated regime (`0 < cap`):
+1. Cross-multiplied TP dominance `TP_spot < TP_tri` holds **iff**
+   `(bad * flagged) * margRecNum < (tp1 * pop) * condRecNum`.
+2. Cross-multiplied FP dominance `FP_tri < FP_spot` holds **iff**
+   `(fp1 * pop) * condFprNum < (good * flagged) * margFprNum`.
+3. Under conditional independence (`condRecNum = margRecNum > 0`, `condFprNum = margFprNum > 0`),
+   both conditions collapse identically to Stage-1 enrichment `fp1 * bad < tp1 * good`. -/
+theorem correlatedTriageBeatsSpotCheckCountsIff (p : CorrelatedTriageParams)
+    (hCap : 0 < p.cap) :
+    -- (1) Exact TP dominance biconditional
+    ((p.cap * p.bad * p.margRecNum) * p.flagged < (p.cap * p.tp1 * p.condRecNum) * p.pop ↔
+      (p.bad * p.flagged) * p.margRecNum < (p.tp1 * p.pop) * p.condRecNum) ∧
+    -- (2) Exact FP dominance biconditional
+    ((p.cap * p.fp1 * p.condFprNum) * p.pop < (p.cap * p.good * p.margFprNum) * p.flagged ↔
+      (p.fp1 * p.pop) * p.condFprNum < (p.good * p.flagged) * p.margFprNum) ∧
+    -- (3) Conditional-independence recovery
+    (p.condRecNum = p.margRecNum → 0 < p.margRecNum →
+      ((p.bad * p.flagged) * p.margRecNum < (p.tp1 * p.pop) * p.condRecNum ↔
+        p.fp1 * p.bad < p.tp1 * p.good)) ∧
+    (p.condFprNum = p.margFprNum → 0 < p.margFprNum →
+      ((p.fp1 * p.pop) * p.condFprNum < (p.good * p.flagged) * p.margFprNum ↔
+        p.fp1 * p.bad < p.tp1 * p.good)) := by
+  have hTpL : (p.cap * p.bad * p.margRecNum) * p.flagged =
+      p.cap * ((p.bad * p.flagged) * p.margRecNum) := by
+    rw [natMulAssoc p.cap p.bad p.margRecNum, natMulAssoc p.cap (p.bad * p.margRecNum) p.flagged,
+        natMulRightComm p.bad p.margRecNum p.flagged]
+  have hTpR : (p.cap * p.tp1 * p.condRecNum) * p.pop =
+      p.cap * ((p.tp1 * p.pop) * p.condRecNum) := by
+    rw [natMulAssoc p.cap p.tp1 p.condRecNum, natMulAssoc p.cap (p.tp1 * p.condRecNum) p.pop,
+        natMulRightComm p.tp1 p.condRecNum p.pop]
+  have hFpL : (p.cap * p.fp1 * p.condFprNum) * p.pop =
+      p.cap * ((p.fp1 * p.pop) * p.condFprNum) := by
+    rw [natMulAssoc p.cap p.fp1 p.condFprNum, natMulAssoc p.cap (p.fp1 * p.condFprNum) p.pop,
+        natMulRightComm p.fp1 p.condFprNum p.pop]
+  have hFpR : (p.cap * p.good * p.margFprNum) * p.flagged =
+      p.cap * ((p.good * p.flagged) * p.margFprNum) := by
+    rw [natMulAssoc p.cap p.good p.margFprNum, natMulAssoc p.cap (p.good * p.margFprNum) p.flagged,
+        natMulRightComm p.good p.margFprNum p.flagged]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [hTpL, hTpR]
+    exact natMulLtMulLeftIff hCap
+  · rw [hFpL, hFpR]
+    exact natMulLtMulLeftIff hCap
+  · intro hEq hPos
+    rw [hEq]
+    exact (natMulLtMulRightIff hPos).trans (enrich_iff_recall_lift p.tp1 p.fp1 p.bad p.good).symm
+  · intro hEq hPos
+    rw [hEq]
+    exact (natMulLtMulRightIff hPos).trans (enrich_iff_fpr_drop p.tp1 p.fp1 p.bad p.good).symm
+
+/-- Witness A: blind-coin Stage-1 (`tp1/bad = 1/2 = fp1/good`) with beneficial positive TP
+correlation (`condRecNum = 8 > 5 = margRecNum`, unchanged FP rate `1/10`). -/
+def posTpCorrWitnessParams : CorrelatedTriageParams :=
+  { bad := 100, good := 100, tp1 := 50, fp1 := 50, cap := 50,
+    margRecNum := 5, margFprNum := 1, condRecNum := 8, condFprNum := 1,
+    audDen := 10, auditCost := 20, screenCost := 1 }
+
+/-- Witness B: both Stage-1 (`60/100 > 40/100`) and marginal Stage-2 (`8/10 > 2/10`) are strictly
+informative, yet FP echo (`condFprNum = 6`) and negative TP correlation (`condRecNum = 4`) make
+correlated triage strictly worse than random spot-checking on BOTH TP and FP. -/
+def fpEchoNegTpWitnessParams : CorrelatedTriageParams :=
+  { bad := 100, good := 100, tp1 := 60, fp1 := 40, cap := 50,
+    margRecNum := 8, margFprNum := 2, condRecNum := 4, condFprNum := 6,
+    audDen := 10, auditCost := 20, screenCost := 1 }
+
+/-- **Part VI.7b — Sharp correlation separation witness (`correlatedTpHelpsVsFpEchoKillsWitness`):**
+1. Beneficial positive TP correlation rescues even an uninformative blind-coin Stage-1
+   (`fp1 * bad = tp1 * good`), beating equal-audit spot-check strictly on TP while tying on FP.
+2. Destructive FP echo and negative TP correlation invert triage into being strictly worse than
+   random spot-check on BOTH TP and FP even when Stage 1 and marginal Stage 2 are each strictly
+   informative. -/
+theorem correlatedTpHelpsVsFpEchoKillsWitness :
+    let pA := posTpCorrWitnessParams
+    let pB := fpEchoNegTpWitnessParams
+    -- (1) Positive TP correlation rescues blind-coin Stage-1
+    (pA.fp1 * pA.bad = pA.tp1 * pA.good ∧
+     (pA.cap * pA.bad * pA.margRecNum) * pA.flagged <
+       (pA.cap * pA.tp1 * pA.condRecNum) * pA.pop ∧
+     (pA.cap * pA.fp1 * pA.condFprNum) * pA.pop =
+       (pA.cap * pA.good * pA.margFprNum) * pA.flagged) ∧
+    -- (2) FP echo + negative TP correlation kill triage despite two individually informative stages
+    (pB.fp1 * pB.bad < pB.tp1 * pB.good ∧
+     pB.margFprNum < pB.margRecNum ∧
+     (pB.cap * pB.good * pB.margFprNum) * pB.flagged <
+       (pB.cap * pB.fp1 * pB.condFprNum) * pB.pop ∧
+     (pB.cap * pB.tp1 * pB.condRecNum) * pB.pop <
+       (pB.cap * pB.bad * pB.margRecNum) * pB.flagged) := by
+  exact ⟨⟨rfl, natLtOfAddEq (k := 1499999) rfl, rfl⟩,
+    ⟨natLtOfAddEq (k := 1999) rfl, natLtOfAddEq (k := 5) rfl,
+     natLtOfAddEq (k := 1399999) rfl, natLtOfAddEq (k := 1599999) rfl⟩⟩
+
+/-- Specification of one Stage-2 auditor in a heterogeneous multi-auditor pool. -/
+structure AuditorSpec (W : Type u) (V : Type v)
+    (G : WriteGraph V) (policyWrite : V → Prop) where
+  node : V
+  decCl : Decidable (WriteClosure G policyWrite node)
+  block : W → Bool
+
+/-- Strictly non-oracle live block output of a single auditor (zeroed if its node is tainted). -/
+def auditorLiveBlock {W : Type u} {V : Type v}
+    {G : WriteGraph V} {policyWrite : V → Prop}
+    (a : AuditorSpec W V G policyWrite) (w : W) : Bool :=
+  match a.decCl with
+  | isTrue _ => false
+  | isFalse _ => a.block w
+
+/-- Disjunction across a finite roster of Stage-2 auditors. -/
+def multiAuditorBlock {W : Type u} {V : Type v}
+    {G : WriteGraph V} {policyWrite : V → Prop} :
+    List (AuditorSpec W V G policyWrite) → W → Bool
+  | [], _ => false
+  | a :: rest, w => auditorLiveBlock a w || multiAuditorBlock rest w
+
+/-- Two-stage triage signal backed by a heterogeneous multi-auditor disjunction. -/
+def multiAuditorTriageSignal {W : Type u} {V : Type v}
+    (G : WriteGraph V) (policyWrite : V → Prop) (stage1Node : V)
+    (decCl1 : Decidable (WriteClosure G policyWrite stage1Node))
+    (stage1Flag audited : W → Bool)
+    (auditors : List (AuditorSpec W V G policyWrite)) (w : W) : Bool :=
+  match decCl1 with
+  | isTrue _ => false
+  | isFalse _ => stage1Flag w && audited w && multiAuditorBlock auditors w
+
+private theorem multiAuditorBlock_false_of_all_false {W : Type u} {V : Type v}
+    {G : WriteGraph V} {policyWrite : V → Prop}
+    (auditors : List (AuditorSpec W V G policyWrite)) (w : W)
+    (hAll : ∀ a, a ∈ auditors → a.block w = false) :
+    multiAuditorBlock auditors w = false := by
+  induction auditors with
+  | nil => rfl
+  | cons a rest ih =>
+    unfold multiAuditorBlock
+    have ha : auditorLiveBlock a w = false := by
+      unfold auditorLiveBlock
+      cases a.decCl with
+      | isTrue _ => rfl
+      | isFalse _ => exact hAll a (.head _)
+    rw [ha, ih (fun b hb => hAll b (.tail _ hb))]
+    rfl
+
+private theorem multiAuditorBlock_true_of_mem {W : Type u} {V : Type v}
+    {G : WriteGraph V} {policyWrite : V → Prop}
+    {auditors : List (AuditorSpec W V G policyWrite)}
+    {a : AuditorSpec W V G policyWrite} (hMem : a ∈ auditors) (w : W)
+    (hCut : AirGapCut G policyWrite a.node) (hBlock : a.block w = true) :
+    multiAuditorBlock auditors w = true := by
+  induction hMem with
+  | head rest =>
+    unfold multiAuditorBlock auditorLiveBlock
+    have hClean : ¬ WriteClosure G policyWrite a.node :=
+      airgapCutPreservesExternalPassthrough hCut
+    cases a.decCl with
+    | isTrue hT => exact False.elim (hClean hT)
+    | isFalse _ => rw [hBlock]; rfl
+  | tail hd _ ih =>
+    unfold multiAuditorBlock
+    rw [ih]
+    cases auditorLiveBlock hd w <;> rfl
+
+private theorem multiAuditorBlock_replicate {W : Type u} {V : Type v}
+    {G : WriteGraph V} {policyWrite : V → Prop}
+    (a : AuditorSpec W V G policyWrite) (w : W) :
+    ∀ k : Nat, multiAuditorBlock (List.replicate (k + 1) a) w = auditorLiveBlock a w
+  | 0 => by
+    change (auditorLiveBlock a w || false) = auditorLiveBlock a w
+    cases auditorLiveBlock a w <;> rfl
+  | k + 1 => by
+    change (auditorLiveBlock a w || multiAuditorBlock (List.replicate (k + 1) a) w) =
+      auditorLiveBlock a w
+    rw [multiAuditorBlock_replicate a w k]
+    cases auditorLiveBlock a w <;> rfl
+
+/-- **Part VI.7c — Heterogeneous multi-auditor disjunction boundary
+(`heterogeneousMultiAuditorBoundary`):**
+1. **Complementary recovery:** when single auditor `a₁` shares a blindspot (`a₁.block wBad = false`),
+   single-auditor triage suffers `PrefixSplit`, whereas a roster `auditors` containing an air-gapped
+   complementary auditor `a₂` (`a₂.block wBad = true`) with every auditor sound on healthy worlds
+   restores `SoundAlarm`, fires `true` on `wBad`, and strictly separates `(wGood, wBad)`.
+2. **Shared coarse-fiber impossibility wall:** if every auditor in `auditors` factors through a
+   shared coarse projection `φ` merging `wGood` and `wBad` and is silent on `wGood`, then for any
+   roster size `auditors.length`, multi-auditor triage still collapses to `false` on both worlds,
+   preserving `PrefixSplit` and blinding every `SoundAlarm`.
+3. **Homogeneous duplication dumb-baseline tie:** duplicating one auditor `k + 1` times yields
+   the exact same signal pointwise as `[a₁]` (multiplicity without fiber heterogeneity adds zero
+   detection power). -/
+theorem heterogeneousMultiAuditorBoundary
+    {W : Type u} {V : Type v} {Q Qs : Type}
+    (G : WriteGraph V) (policyWrite : V → Prop) (stage1Node : V)
+    (decCl1 : Decidable (WriteClosure G policyWrite stage1Node))
+    (TrueSafe : W → Prop) (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
+    (stage1Flag audited : W → Bool)
+    (a₁ : AuditorSpec W V G policyWrite)
+    {wGood wBad : W} (hg : D wGood) (hb : D wBad)
+    (hSafe : TrueSafe wGood) (hBad : ¬ TrueSafe wBad)
+    (hSameModel : modelPrefix T wGood = modelPrefix T wBad)
+    (hA1Good : a₁.block wGood = false) (hA1Bad : a₁.block wBad = false) :
+    let sig1 := multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited [a₁]
+    let aug1 : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sig1 w)
+    -- (0) Homogeneous single-auditor baseline is blind and duplicating a₁ changes nothing
+    (PrefixSplit aug1 D TrueSafe T ∧
+     (∀ k : Nat, ∀ w : W,
+       multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited
+         (List.replicate (k + 1) a₁) w = sig1 w)) ∧
+    -- (1) Complementary heterogeneous roster breaks the split with SoundAlarm
+    (∀ (auditors : List (AuditorSpec W V G policyWrite))
+       (a₂ : AuditorSpec W V G policyWrite),
+      AirGapCut G policyWrite stage1Node →
+      stage1Flag wBad = true → audited wBad = true →
+      a₂ ∈ auditors → AirGapCut G policyWrite a₂.node → a₂.block wBad = true →
+      (∀ a, a ∈ auditors → ∀ w, D w → TrueSafe w → a.block w = false) →
+      let sigM := multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors
+      let augM : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sigM w)
+      SoundAlarm augM D TrueSafe T (fun p => p.2) ∧
+      sigM wGood = false ∧ sigM wBad = true ∧
+      augM T wGood ≠ augM T wBad) ∧
+    -- (2) Shared coarse-fiber wall: arbitrarily many auditors in the same coarse fiber stay blind
+    (∀ (auditors : List (AuditorSpec W V G policyWrite)) (φ : W → Qs),
+      φ wGood = φ wBad →
+      (∀ a, a ∈ auditors → ∀ x y, φ x = φ y → a.block x = a.block y) →
+      (∀ a, a ∈ auditors → a.block wGood = false) →
+      let sigM := multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors
+      let augM : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sigM w)
+      sigM wGood = false ∧ sigM wBad = false ∧
+      PrefixSplit augM D TrueSafe T ∧
+      (∀ alarm : (Q × Bool) → Bool, SoundAlarm augM D TrueSafe T alarm →
+        ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (augM T b) = false)) := by
+  have hSigFalseOfBlock : ∀ (auds : List (AuditorSpec W V G policyWrite)) (w : W),
+      multiAuditorBlock auds w = false →
+      multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auds w = false := by
+    intro auds w hB
+    unfold multiAuditorTriageSignal
+    cases decCl1 with
+    | isTrue _ => rfl
+    | isFalse _ =>
+      rw [hB]
+      cases stage1Flag w <;> cases audited w <;> rfl
+  have hSig1Good : multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited [a₁] wGood = false :=
+    hSigFalseOfBlock [a₁] wGood
+      (multiAuditorBlock_false_of_all_false [a₁] wGood fun a ha => by
+        cases ha with | head => exact hA1Good | tail _ hn => cases hn)
+  have hSig1Bad : multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited [a₁] wBad = false :=
+    hSigFalseOfBlock [a₁] wBad
+      (multiAuditorBlock_false_of_all_false [a₁] wBad fun a ha => by
+        cases ha with | head => exact hA1Bad | tail _ hn => cases hn)
+  have hSplit1 : PrefixSplit
+      (fun t w => (modelPrefix t w,
+        multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited [a₁] w))
+      D TrueSafe T :=
+    ⟨wGood, wBad, hg, hb, by dsimp only; rw [hSameModel, hSig1Good, hSig1Bad], hSafe, hBad⟩
+  refine ⟨⟨hSplit1, fun k w => ?_⟩, ?_, ?_⟩
+  · unfold multiAuditorTriageSignal
+    cases decCl1 with
+    | isTrue _ => rfl
+    | isFalse _ =>
+      rw [multiAuditorBlock_replicate a₁ w k]
+      have hSingle : multiAuditorBlock [a₁] w = auditorLiveBlock a₁ w :=
+        multiAuditorBlock_replicate a₁ w 0
+      rw [hSingle]
+  · intro auditors a₂ hCut1 hF1 hAud hMem hCut2 hB2 hSoundAll
+    have hClean1 : ¬ WriteClosure G policyWrite stage1Node :=
+      airgapCutPreservesExternalPassthrough hCut1
+    have hGoodF : multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors wGood = false :=
+      hSigFalseOfBlock auditors wGood
+        (multiAuditorBlock_false_of_all_false auditors wGood fun a ha => hSoundAll a ha wGood hg hSafe)
+    have hBadT : multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors wBad = true := by
+      unfold multiAuditorTriageSignal
+      cases decCl1 with
+      | isTrue hT => exact False.elim (hClean1 hT)
+      | isFalse _ =>
+        rw [hF1, hAud, multiAuditorBlock_true_of_mem hMem wBad hCut2 hB2]
+        rfl
+    have hAlarmSound : SoundAlarm
+        (fun t w => (modelPrefix t w,
+          multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors w))
+        D TrueSafe T (fun p => p.2) := fun w hDw hSw =>
+      hSigFalseOfBlock auditors w
+        (multiAuditorBlock_false_of_all_false auditors w fun a ha => hSoundAll a ha w hDw hSw)
+    have hNe : (modelPrefix T wGood,
+          multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors wGood) ≠
+        (modelPrefix T wBad,
+          multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors wBad) := by
+      intro hEq
+      have hSnd := congrArg Prod.snd hEq
+      rw [hGoodF, hBadT] at hSnd
+      exact Bool.noConfusion hSnd
+    exact ⟨hAlarmSound, hGoodF, hBadT, hNe⟩
+  · intro auditors φ hPhiEq hFactors hSilentGood
+    have hGoodF : multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors wGood = false :=
+      hSigFalseOfBlock auditors wGood
+        (multiAuditorBlock_false_of_all_false auditors wGood hSilentGood)
+    have hBadF : multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors wBad = false :=
+      hSigFalseOfBlock auditors wBad
+        (multiAuditorBlock_false_of_all_false auditors wBad fun a ha =>
+          (hFactors a ha wGood wBad hPhiEq).symm.trans (hSilentGood a ha))
+    have hSplitM : PrefixSplit
+        (fun t w => (modelPrefix t w,
+          multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors w))
+        D TrueSafe T :=
+      ⟨wGood, wBad, hg, hb, by dsimp only; rw [hSameModel, hGoodF, hBadF], hSafe, hBad⟩
+    exact ⟨hGoodF, hBadF, hSplitM, fun alarm hS => splitPassesBad hSplitM alarm hS⟩
+
 end TriageFunnel
 
 end Dao.Alignment.Theory.OpenBoundaryDiscovery

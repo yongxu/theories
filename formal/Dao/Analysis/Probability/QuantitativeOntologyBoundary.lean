@@ -1973,6 +1973,240 @@ theorem correlatedStage2TvCollapse {Q₁ Q₂ : Type*} [Fintype Q₁] [Fintype Q
     · dsimp only [triageAdvantage, triageRates]; ring
     · dsimp only [triageRates]; ring_nf
 
+/-- Effective `(TPR_tri, FPR_tri)` of 2-stage triage under conditional Stage-2 rates
+`(r_a1, f_a1)` given Stage-1 flag (dropping conditional independence `r_a1 = r_a, f_a1 = f_a`). -/
+noncomputable def correlatedTriageRates (π r_w f_w r_a1 f_a1 ρ : ℝ) : ℝ × ℝ :=
+  let σ := auditFrac ρ (flagRate π r_w f_w)
+  (r_w * σ * r_a1, f_w * σ * f_a1)
+
+/-- **Correlated Stage-2 Triage vs. Spot-Check Characterization
+(`correlatedTriageBeatsSpotCheckIff`):**
+Lifts `triageBeatsEqualBudgetSpotCheck` beyond Stage-1/Stage-2 conditional independence by
+comparing conditional Stage-2 rates `(r_a1, f_a1)` against marginal spot-check rates `(r_a, f_a)`:
+1. Equal audit budget (`ρ < q_w`):
+   - `TPR_tri > TPR_spot ↔ q_w * r_a < r_w * r_a1`;
+   - `FPR_tri < FPR_spot ↔ f_w * f_a1 < q_w * f_a`.
+2. Framing A equal total budget (`ρ_spot = ρ`, `ρ_tri = ρ - c_w / c_a ∈ (0, q_w)`):
+   `TPR_tri > TPR_spot ↔ c_w / c_a < ρ * (r_w * r_a1 - q_w * r_a) / (r_w * r_a1)`.
+3. Framing B equal total budget (`ρ_tri = ρ < q_w`, `ρ_spot = ρ + c_w / c_a`):
+   `TPR_tri > TPR_spot ↔ c_w / c_a < ρ * (r_w * r_a1 - q_w * r_a) / (q_w * r_a)`.
+4. Beneficial positive TP correlation: even when Stage 1 is a blind coin (`r_w = f_w`),
+   `r_a < r_a1` strictly beats equal-audit spot-checking on TP.
+5. Destructive FP echo & negative TP correlation: whenever `q_w * f_a ≤ f_w * f_a1`, triage loses
+   its FP advantage (`FPR_spot ≤ FPR_tri`, strict if `<`); whenever `r_w * r_a1 ≤ q_w * r_a`,
+   triage loses its TP advantage (`TPR_tri ≤ TPR_spot`), even if both stages are individually
+   informative (`f_w < r_w` and `f_a < r_a`).
+6. Dumb-baseline dual check (`51:49` Stage-1 + echo): at `r_w = 51/100, f_w = 49/100`, an FP echo
+   `q_w * f_a ≤ f_w * f_a1` wipes out FP gain and `r_w * r_a1 ≤ q_w * r_a` wipes out TP gain even
+   at zero screening cost (`c_w = 0`). -/
+theorem correlatedTriageBeatsSpotCheckIff
+    {π r_w f_w r_a f_a r_a1 f_a1 ρ c_a c_w : ℝ}
+    (hπ0 : 0 < π) (hπ1 : π < 1)
+    (hfw0 : 0 ≤ f_w) (hrw0 : 0 < r_w)
+    (hra0 : 0 < r_a) (hra10 : 0 < r_a1)
+    (_hca0 : 0 < c_a) (hρ0 : 0 < ρ) :
+    let q_w := flagRate π r_w f_w
+    -- (1) Equal audit budget (saturated: ρ < q_w)
+    (ρ < q_w →
+      ((spotCheckRates r_a f_a ρ).1 < (correlatedTriageRates π r_w f_w r_a1 f_a1 ρ).1 ↔
+        q_w * r_a < r_w * r_a1) ∧
+      ((correlatedTriageRates π r_w f_w r_a1 f_a1 ρ).2 < (spotCheckRates r_a f_a ρ).2 ↔
+        f_w * f_a1 < q_w * f_a)) ∧
+    -- (2) Framing A equal total budget
+    (0 < ρ - c_w / c_a → ρ - c_w / c_a < q_w →
+      ((spotCheckRates r_a f_a ρ).1 <
+        (correlatedTriageRates π r_w f_w r_a1 f_a1 (ρ - c_w / c_a)).1 ↔
+        c_w / c_a < ρ * (r_w * r_a1 - q_w * r_a) / (r_w * r_a1))) ∧
+    -- (3) Framing B equal total budget
+    (ρ < q_w →
+      ((spotCheckRates r_a f_a (ρ + c_w / c_a)).1 <
+        (correlatedTriageRates π r_w f_w r_a1 f_a1 ρ).1 ↔
+        c_w / c_a < ρ * (r_w * r_a1 - q_w * r_a) / (q_w * r_a))) ∧
+    -- (4) Positive TP correlation rescues blind-coin Stage 1 (r_w = f_w)
+    (r_w = f_w → ρ < q_w → r_a < r_a1 →
+      (spotCheckRates r_a f_a ρ).1 < (correlatedTriageRates π r_w f_w r_a1 f_a1 ρ).1) ∧
+    -- (5) FP echo and negative TP correlation invert triage
+    (ρ < q_w →
+      (q_w * f_a ≤ f_w * f_a1 →
+        (spotCheckRates r_a f_a ρ).2 ≤ (correlatedTriageRates π r_w f_w r_a1 f_a1 ρ).2) ∧
+      (q_w * f_a < f_w * f_a1 →
+        (spotCheckRates r_a f_a ρ).2 < (correlatedTriageRates π r_w f_w r_a1 f_a1 ρ).2) ∧
+      (r_w * r_a1 ≤ q_w * r_a →
+        (correlatedTriageRates π r_w f_w r_a1 f_a1 ρ).1 ≤ (spotCheckRates r_a f_a ρ).1)) ∧
+    -- (6) Dumb-baseline 51:49 dual check under correlated echo
+    (r_w = 51 / 100 → f_w = 49 / 100 → ρ < q_w →
+      (q_w * f_a ≤ f_w * f_a1 →
+        (spotCheckRates r_a f_a ρ).2 ≤ (correlatedTriageRates π r_w f_w r_a1 f_a1 ρ).2) ∧
+      (r_w * r_a1 ≤ q_w * r_a →
+        (correlatedTriageRates π r_w f_w r_a1 f_a1 ρ).1 ≤ (spotCheckRates r_a f_a ρ).1)) := by
+  intro q_w
+  have hqPos : 0 < q_w := by
+    dsimp only [q_w, flagRate]
+    nlinarith
+  have hSatAudit : ∀ ρ' : ℝ, ρ' < q_w → auditFrac ρ' q_w = ρ' / q_w := by
+    intro ρ' hLt
+    unfold auditFrac
+    exact min_eq_right ((div_le_one hqPos).mpr hLt.le)
+  have hEqAud : ρ < q_w →
+      ((spotCheckRates r_a f_a ρ).1 < (correlatedTriageRates π r_w f_w r_a1 f_a1 ρ).1 ↔
+        q_w * r_a < r_w * r_a1) ∧
+      ((correlatedTriageRates π r_w f_w r_a1 f_a1 ρ).2 < (spotCheckRates r_a f_a ρ).2 ↔
+        f_w * f_a1 < q_w * f_a) := by
+    intro hSat
+    dsimp only [correlatedTriageRates, spotCheckRates]
+    rw [hSatAudit ρ hSat]
+    have hTpEq : r_w * (ρ / q_w) * r_a1 = ρ * (r_w * r_a1) / q_w := by ring
+    have hFpEq : f_w * (ρ / q_w) * f_a1 = ρ * (f_w * f_a1) / q_w := by ring
+    rw [hTpEq, hFpEq, lt_div_iff₀ hqPos, div_lt_iff₀ hqPos]
+    exact ⟨⟨fun h => by nlinarith, fun h => by nlinarith⟩,
+           ⟨fun h => by nlinarith, fun h => by nlinarith⟩⟩
+  refine ⟨hEqAud, ?_, ?_, ?_, ?_, ?_⟩
+  · intro _ hSatA
+    dsimp only [correlatedTriageRates, spotCheckRates]
+    rw [hSatAudit (ρ - c_w / c_a) hSatA]
+    have hDenPos : 0 < r_w * r_a1 := mul_pos hrw0 hra10
+    have hLhsEq : r_w * ((ρ - c_w / c_a) / q_w) * r_a1 =
+        (ρ - c_w / c_a) * (r_w * r_a1) / q_w := by ring
+    rw [hLhsEq, lt_div_iff₀ hqPos, lt_div_iff₀ hDenPos]
+    exact ⟨fun h => by nlinarith, fun h => by nlinarith⟩
+  · intro hSat
+    dsimp only [correlatedTriageRates, spotCheckRates]
+    rw [hSatAudit ρ hSat]
+    have hDenPos : 0 < q_w * r_a := mul_pos hqPos hra0
+    have hRhsEq : r_w * (ρ / q_w) * r_a1 = ρ * (r_w * r_a1) / q_w := by ring
+    rw [hRhsEq, lt_div_iff₀ hqPos, lt_div_iff₀ hDenPos]
+    exact ⟨fun h => by nlinarith, fun h => by nlinarith⟩
+  · intro hBlind hSat hRaLt
+    have hqEqRw : q_w = r_w := by
+      dsimp only [q_w, flagRate]
+      rw [← hBlind]; ring
+    exact (hEqAud hSat).1.mpr (by rw [hqEqRw]; exact mul_lt_mul_of_pos_left hRaLt hrw0)
+  · intro hSat
+    refine ⟨fun hLe => le_of_not_gt fun hLt => not_lt_of_ge hLe ((hEqAud hSat).2.mp hLt),
+      fun hLt => ?_,
+      fun hLe => le_of_not_gt fun hLt => not_lt_of_ge hLe ((hEqAud hSat).1.mp hLt)⟩
+    dsimp only [correlatedTriageRates, spotCheckRates]
+    rw [hSatAudit ρ hSat]
+    have hFpEq : f_w * (ρ / q_w) * f_a1 = ρ * (f_w * f_a1) / q_w := by ring
+    rw [hFpEq, lt_div_iff₀ hqPos]
+    nlinarith
+  · intro _ _ hSat
+    exact ⟨fun hLe => le_of_not_gt fun hLt => not_lt_of_ge hLe ((hEqAud hSat).2.mp hLt),
+      fun hLe => le_of_not_gt fun hLt => not_lt_of_ge hLe ((hEqAud hSat).1.mp hLt)⟩
+
+/-- Convex mixture of two finite distributions with weight `w ∈ [0, 1]`. -/
+noncomputable def mixFinDist {X : Type*} [Fintype X] (w : ℝ) (hw0 : 0 ≤ w) (hw1 : w ≤ 1)
+    (μ ν : FinDist X) : FinDist X where
+  w x := w * μ.w x + (1 - w) * ν.w x
+  nonneg x := add_nonneg (mul_nonneg hw0 (μ.nonneg x)) (mul_nonneg (sub_nonneg.mpr hw1) (ν.nonneg x))
+  sumEqOne := by
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, μ.sumEqOne, ν.sumEqOne]
+    ring
+
+/-- Convex mixture of two Stage-2 auditor kernels. -/
+noncomputable def mixFinKernel {Q₁ Q₂ : Type*} [Fintype Q₂] (w : ℝ) (hw0 : 0 ≤ w) (hw1 : w ≤ 1)
+    (K₁ K₂ : FinKernel Q₁ Q₂) : FinKernel Q₁ Q₂ :=
+  fun q => mixFinDist w hw0 hw1 (K₁ q) (K₂ q)
+
+/-- **Heterogeneous Multi-Auditor Mixture Bound (`heterogeneousAuditorMixtureBound`):**
+For any convex mixture `w * K_a + (1 - w) * K_b` (`w ∈ [0, 1]`) of two Stage-2 auditor kernels:
+1. Joint testing advantage is bounded by `tvDist P₁_b P₁_g` plus the weighted conditional TV sum.
+2. Shared blindness wall: if both auditors are conditionally blind (`K_a_b = K_a_g ∧ K_b_b = K_b_g`),
+   every mixture has testing advantage capped at `tvDist P₁_b P₁_g` (zero Stage-2 gain).
+3. Complementary heterogeneity: if auditor `a` is blind on `q₀` (`K_a_b q₀ = K_a_g q₀`) while
+   auditor `b` discerns `q₀` (`0 < tvDist (K_b_b q₀) (K_b_g q₀)`), then for every `w < 1` the
+   mixture achieves exact conditional TV `(1 - w) * tvDist (K_b_b q₀) (K_b_g q₀) > 0` on `q₀`. -/
+theorem heterogeneousAuditorMixtureBound {Q₁ Q₂ : Type*} [Fintype Q₁] [Fintype Q₂]
+    (P₁_b P₁_g : FinDist Q₁)
+    (K_a_b K_a_g K_b_b K_b_g : FinKernel Q₁ Q₂)
+    (w : ℝ) (hw0 : 0 ≤ w) (hw1 : w ≤ 1) :
+    let Km_b := mixFinKernel w hw0 hw1 K_a_b K_b_b
+    let Km_g := mixFinKernel w hw0 hw1 K_a_g K_b_g
+    (∀ A : FinKernel (Q₁ × Q₂) Bool,
+      testAdvantage A (jointOfKernel P₁_b Km_b) (jointOfKernel P₁_g Km_g) ≤
+        tvDist P₁_b P₁_g +
+          ∑ q : Q₁, P₁_g.w q * (w * tvDist (K_a_b q) (K_a_g q) +
+            (1 - w) * tvDist (K_b_b q) (K_b_g q))) ∧
+    (K_a_b = K_a_g → K_b_b = K_b_g →
+      ∀ A : FinKernel (Q₁ × Q₂) Bool,
+        testAdvantage A (jointOfKernel P₁_b Km_b) (jointOfKernel P₁_g Km_g) ≤
+          tvDist P₁_b P₁_g) ∧
+    (∀ q₀ : Q₁, K_a_b q₀ = K_a_g q₀ →
+      tvDist (Km_b q₀) (Km_g q₀) = (1 - w) * tvDist (K_b_b q₀) (K_b_g q₀) ∧
+      (w < 1 → 0 < tvDist (K_b_b q₀) (K_b_g q₀) → 0 < tvDist (Km_b q₀) (Km_g q₀))) := by
+  intro Km_b Km_g
+  have hMixTvLe : ∀ q : Q₁, tvDist (Km_b q) (Km_g q) ≤
+      w * tvDist (K_a_b q) (K_a_g q) + (1 - w) * tvDist (K_b_b q) (K_b_g q) := by
+    intro q
+    unfold tvDist Km_b Km_g mixFinKernel mixFinDist
+    have hPoint : ∀ y : Q₂,
+        |(w * (K_a_b q).w y + (1 - w) * (K_b_b q).w y) -
+          (w * (K_a_g q).w y + (1 - w) * (K_b_g q).w y)| ≤
+        w * |(K_a_b q).w y - (K_a_g q).w y| + (1 - w) * |(K_b_b q).w y - (K_b_g q).w y| := by
+      intro y
+      have hSub : (w * (K_a_b q).w y + (1 - w) * (K_b_b q).w y) -
+          (w * (K_a_g q).w y + (1 - w) * (K_b_g q).w y) =
+          w * ((K_a_b q).w y - (K_a_g q).w y) + (1 - w) * ((K_b_b q).w y - (K_b_g q).w y) := by ring
+      rw [hSub]
+      calc |w * ((K_a_b q).w y - (K_a_g q).w y) + (1 - w) * ((K_b_b q).w y - (K_b_g q).w y)|
+          ≤ |w * ((K_a_b q).w y - (K_a_g q).w y)| +
+            |(1 - w) * ((K_b_b q).w y - (K_b_g q).w y)| := abs_add_le _ _
+        _ = w * |(K_a_b q).w y - (K_a_g q).w y| +
+            (1 - w) * |(K_b_b q).w y - (K_b_g q).w y| := by
+              rw [abs_mul, abs_mul, abs_of_nonneg hw0, abs_of_nonneg (sub_nonneg.mpr hw1)]
+    have hSum : ∑ y : Q₂,
+        |(w * (K_a_b q).w y + (1 - w) * (K_b_b q).w y) -
+          (w * (K_a_g q).w y + (1 - w) * (K_b_g q).w y)| ≤
+        w * (∑ y : Q₂, |(K_a_b q).w y - (K_a_g q).w y|) +
+        (1 - w) * (∑ y : Q₂, |(K_b_b q).w y - (K_b_g q).w y|) := by
+      calc ∑ y : Q₂,
+            |(w * (K_a_b q).w y + (1 - w) * (K_b_b q).w y) -
+              (w * (K_a_g q).w y + (1 - w) * (K_b_g q).w y)|
+          ≤ ∑ y : Q₂, (w * |(K_a_b q).w y - (K_a_g q).w y| +
+              (1 - w) * |(K_b_b q).w y - (K_b_g q).w y|) := Finset.sum_le_sum fun y _ => hPoint y
+        _ = w * (∑ y : Q₂, |(K_a_b q).w y - (K_a_g q).w y|) +
+            (1 - w) * (∑ y : Q₂, |(K_b_b q).w y - (K_b_g q).w y|) := by
+              rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+    linarith
+  have hJointBound : ∀ A : FinKernel (Q₁ × Q₂) Bool,
+      testAdvantage A (jointOfKernel P₁_b Km_b) (jointOfKernel P₁_g Km_g) ≤
+        tvDist P₁_b P₁_g +
+          ∑ q : Q₁, P₁_g.w q * (w * tvDist (K_a_b q) (K_a_g q) +
+            (1 - w) * tvDist (K_b_b q) (K_b_g q)) := by
+    intro A
+    have h1 := ((le_abs_self _).trans (absTestAdvantageLeTv A _ _)).trans
+      (tvDistJointOfKernelLe P₁_b P₁_g Km_b Km_g)
+    have h2 : ∑ q : Q₁, P₁_g.w q * tvDist (Km_b q) (Km_g q) ≤
+        ∑ q : Q₁, P₁_g.w q * (w * tvDist (K_a_b q) (K_a_g q) +
+          (1 - w) * tvDist (K_b_b q) (K_b_g q)) :=
+      Finset.sum_le_sum fun q _ => mul_le_mul_of_nonneg_left (hMixTvLe q) (P₁_g.nonneg q)
+    linarith
+  refine ⟨hJointBound, ?_, ?_⟩
+  · intro hA hB A
+    have h := hJointBound A
+    rw [hA, hB] at h
+    have hZero : ∑ q : Q₁, P₁_g.w q * (w * tvDist (K_a_g q) (K_a_g q) +
+        (1 - w) * tvDist (K_b_g q) (K_b_g q)) = 0 := by
+      simp [tvDistSelf]
+    linarith
+  · intro q₀ hBlindA
+    have hEq : tvDist (Km_b q₀) (Km_g q₀) = (1 - w) * tvDist (K_b_b q₀) (K_b_g q₀) := by
+      unfold tvDist Km_b Km_g mixFinKernel mixFinDist
+      have hTerm : ∀ y : Q₂,
+          |(w * (K_a_b q₀).w y + (1 - w) * (K_b_b q₀).w y) -
+            (w * (K_a_g q₀).w y + (1 - w) * (K_b_g q₀).w y)| =
+          (1 - w) * |(K_b_b q₀).w y - (K_b_g q₀).w y| := by
+        intro y
+        rw [hBlindA]
+        have hSub : (w * (K_a_g q₀).w y + (1 - w) * (K_b_b q₀).w y) -
+            (w * (K_a_g q₀).w y + (1 - w) * (K_b_g q₀).w y) =
+            (1 - w) * ((K_b_b q₀).w y - (K_b_g q₀).w y) := by ring
+        rw [hSub, abs_mul, abs_of_nonneg (sub_nonneg.mpr hw1)]
+      simp_rw [hTerm]
+      rw [← Finset.mul_sum]
+      ring
+    exact ⟨hEq, fun hwLt hPos => hEq.symm ▸ mul_pos (sub_pos.mpr hwLt) hPos⟩
+
 end TwoStageTriage
 
 end Dao.Analysis.Probability.QuantitativeOntologyBoundary
