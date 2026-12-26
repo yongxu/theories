@@ -11,9 +11,9 @@ set_option autoImplicit false
 # Conservative Non-Uniqueness and Boundary-Patch Recovery
 
 **Main theorem.** `conservedBoundaryNonUniquenessPrefixSplit`: whenever two admitted trajectories
-share their initial state, match on every invariant and every boundary reading at all times, and
-disagree on an interior predicate, any finite-horizon observer reading initial state, invariants,
-and boundary history suffers a `Dao.Core.Kernel.FiniteLog.PrefixSplit` at every horizon `T`,
+share their initial state, agree on the invariant map `inv` and boundary readout `bdry` at all
+times, and disagree on an interior predicate, any finite-horizon observer reading initial state,
+`inv`, and `bdry` history suffers a `Dao.Core.Kernel.FiniteLog.PrefixSplit` at every horizon `T`,
 blinding every `Dao.Core.Kernel.FiniteLog.SoundAlarm` and refuting
 `Dao.Core.Kernel.FiniteLog.ExactPrefixCert`.
 
@@ -61,7 +61,7 @@ Proved inside this model:
    - `conservedBoundaryStanceLaw`, `branchMatchesStance`, `conservedNonUniquenessParamIndep`:
      instantiates `Dao.Core.Kernel.Boundaries.ParamIndep` on the concrete 3-node conservation and
      boundary law (`stayTraj` / `swapTraj`), refuting entailment of either opposing `Bool`
-     interior-branch selection stance, refuting entailment of stance-branch matching, and directly
+     interior-branch selection stance, refuting entailment of `branchMatchesStance`, and directly
      refuting trajectory-level determination of either branch.
 
 Source -> Transformation -> Cost ledger:
@@ -164,10 +164,10 @@ theorem conservedBoundaryPrefixEqOfAgree {S : Type u} {I : Type v} {B : Type w}
   congrArg (Sigma.mk T) (horizonObsEqOfAgree inv bdry hInit hInv hBdry)
 
 /-- **General Conservative-Boundary Indistinguishability Theorem**:
-whenever two admitted trajectories `tr₁, tr₂` share their initial state, match on every invariant
-`inv` at all times, and agree on the boundary trace `bdry` at all times, yet split an interior
-predicate `InteriorProp`, ANY finite-horizon observer reading initial state, invariants, and
-boundary history suffers an exact `FiniteLog.PrefixSplit` at every horizon `T`, blinding every
+whenever two admitted trajectories `tr₁, tr₂` share their initial state, agree on the invariant
+map `inv` and the boundary readout `bdry` at all times, yet split an interior predicate
+`InteriorProp`, ANY finite-horizon observer reading initial state, `inv`, and `bdry` history
+suffers an exact `FiniteLog.PrefixSplit` at every horizon `T`, blinding every
 `FiniteLog.SoundAlarm` and refuting `FiniteLog.ExactPrefixCert`. -/
 theorem conservedBoundaryNonUniquenessPrefixSplit
     {S : Type u} {I : Type v} {B : Type w}
@@ -547,8 +547,8 @@ on the matching interior parameter space `ℝ × ℝ` with full admissible class
    for every predicate `P : ℝ × ℝ → Prop` at every horizon `T`;
 2. `ΛGauge` assigns identical full-boundary responses to the distinct interior configurations
    `(2, 0)` and `(1, 1)`, inducing a `FiniteLog.PrefixSplit` at every horizon `T` that blinds
-   every `FiniteLog.SoundAlarm` on interior asymmetry (`interiorEqual`) and refutes
-   `FiniteLog.ExactPrefixCert`. -/
+   every `FiniteLog.SoundAlarm` for `interiorEqual` (leaving an asymmetric configuration
+   `¬ interiorEqual p` unflagged) and refutes `FiniteLog.ExactPrefixCert`. -/
 theorem boundaryPatchRecoveryVsGaugeBlindWitness :
     (∀ p : ℝ × ℝ, recoverRec (ΛRec p) = p) ∧
     Function.Injective ΛRec ∧
@@ -605,7 +605,10 @@ theorem boundaryPatchStrictWidening :
       Observation.Closed (fun p q => ΛGauge p = ΛGauge q) cert ∧
       ∀ p, cert p ↔ interiorEqual p) ∧
     (ΛRec (1, 1) ≠ ΛRec (2, 0)) ∧
-    (∃ p q : ℝ × ℝ, ΛGauge p = ΛGauge q ∧ ΛRec p ≠ ΛRec q) := by
+    (∃ p q : ℝ × ℝ, ΛGauge p = ΛGauge q ∧ ΛRec p ≠ ΛRec q) ∧
+    (∃ cert : ℝ × ℝ → Prop,
+      Observation.Closed (fun p q => ΛRec p = ΛRec q) cert ∧
+      ∀ p, cert p ↔ interiorEqual p) := by
   have hRefines : ∀ p q : ℝ × ℝ, ΛRec p = ΛRec q → ΛGauge p = ΛGauge q := by
     intro p q hEq
     funext u
@@ -624,7 +627,8 @@ theorem boundaryPatchStrictWidening :
     refine ⟨interiorEqual, ?_, fun _ => Iff.rfl⟩
     intro p hp q hEq
     rwa [← ΛRecInjective hEq]
-  exact Observation.wideningRefinesSeparates hRefines hCoarse hYes hNo hWide
+  have hSep := Observation.wideningRefinesSeparates hRefines hCoarse hYes hNo hWide
+  exact ⟨hSep.1, hSep.2.1, hSep.2.2.1, hSep.2.2.2, hWide⟩
 
 end BoundaryPatchRecovery
 
@@ -645,7 +649,7 @@ def branchMatchesStance (tr : Trajectory NodeState) (b : Bool) : Prop :=
 the 3-node conservation and boundary trajectory law `conservedBoundaryStanceLaw` satisfies
 `Boundaries.ParamIndep` over opposing interior-branch selection stances (`Bool`), is concretely
 witnessed by both `stayTraj` and `swapTraj`, entails neither the `true` stance nor the `false`
-stance, entails no stance-branch matching predicate, and leaves the interior branch itself
+stance, does not entail `branchMatchesStance`, and leaves the interior branch itself
 undetermined (`ConservedBoundaryLaw` entails neither `interiorNodeOneAtOne` nor its negation). -/
 theorem conservedNonUniquenessParamIndep :
     Boundaries.ParamIndep conservedBoundaryStanceLaw ∧
