@@ -7,3 +7,6 @@ description = "Daoli-μCIC v2 independent zero-dependency no_std micro-kernel na
 
 [lib]
 crate-type = ["rlib"]
+
+[lints]
+workspace = true

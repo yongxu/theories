@@ -16,3 +16,5 @@ daoli-kernel-v2 = { path = "../daoli-kernel-v2" }
 [dev-dependencies]
 daoli-wen-skin = { path = "../daoli-wen-skin" }
 
+[lints]
+workspace = true

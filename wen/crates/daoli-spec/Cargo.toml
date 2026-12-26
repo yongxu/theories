@@ -8,3 +8,6 @@ build = "build.rs"
 
 [lib]
 crate-type = ["rlib"]
+
+[lints]
+workspace = true

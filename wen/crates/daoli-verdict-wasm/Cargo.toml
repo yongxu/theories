@@ -9,3 +9,6 @@ description = "Pure zero-import, zero-float wasm32 Lock A verdict & WireNodeCert
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+
+[lints]
+workspace = true

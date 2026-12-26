@@ -18,3 +18,6 @@ daoli-wen-skin-legacy = { path = "../daoli-wen-skin-legacy" }
 daoli-wen-probe = { path = "../daoli-wen-probe" }
 daoli-smt = { path = "../daoli-smt" }
 daoli-core = { path = "../daoli-core" }
+
+[lints]
+workspace = true

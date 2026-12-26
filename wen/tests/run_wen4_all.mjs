@@ -109,7 +109,6 @@ const steps = [
       "-p",
       "daoli-seed",
     ],
-    extraEnv: { RUSTFLAGS: "-D warnings" },
   },
   {
     name: "compression-tree-spec-gate",
@@ -120,7 +119,7 @@ const steps = [
     name: "cargo-test-daoli-wen-core",
     cmd: "cargo",
     args: ["test", "--manifest-path", "wen/Cargo.toml", "-p", "daoli-wen-core"],
-    extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
+    extraEnv: { CARGO_BUILD_JOBS: "2" },
   },
   {
     // Kernel 1 (Rust) -> Kernel 2 (zero-import WASM, 1-bit tamper) -> Kernel 3 (Lean 4, after Cargo).
@@ -133,7 +132,6 @@ const steps = [
     name: "cargo-test-daoli-kernel-v2-wasm",
     cmd: "cargo",
     args: ["test", "--manifest-path", "wen/crates/daoli-kernel-v2-wasm/Cargo.toml"],
-    extraEnv: { RUSTFLAGS: "-D warnings" },
   },
   {
     name: "seed-engine-7gates",
@@ -263,7 +261,7 @@ const steps = [
       "-p",
       "daoli-wen-dong",
     ],
-    extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
+    extraEnv: { CARGO_BUILD_JOBS: "2" },
   },
   {
     // Promoted native M0/M2/M3 engine (daoli-wen-m0) and decoupled Lock A micro-kernel (daoli-verdict-wasm).
@@ -278,7 +276,7 @@ const steps = [
       "-p",
       "daoli-verdict-wasm",
     ],
-    extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
+    extraEnv: { CARGO_BUILD_JOBS: "2" },
   },
   {
     // Some of these ask the native kernel, so they run after cargo has built wen_m0. Without
@@ -364,7 +362,7 @@ const steps = [
     name: "wen-bridges-verify",
     cmd: py,
     args: ["-B", "-O", "wen/bridges/verify_bridges.py", "--check", "--require-fresh"],
-    extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2", LEAN_NUM_THREADS: "1" },
+    extraEnv: { CARGO_BUILD_JOBS: "2", LEAN_NUM_THREADS: "1" },
   },
   {
     // Live native General Wen WASM & Lock A micro-kernel Rust unit tests.
@@ -379,7 +377,7 @@ const steps = [
       "-p",
       "daoli-verdict-wasm",
     ],
-    extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
+    extraEnv: { CARGO_BUILD_JOBS: "2" },
   },
   {
     // General .gwen <-> Dao bridges (59 bridges across 18 files).

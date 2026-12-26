@@ -12,3 +12,6 @@ crate-type = ["cdylib", "rlib"]
 daoli-elab = { path = "../daoli-elab" }
 daoli-kernel = { path = "../daoli-kernel" }
 daoli-core = { path = "../daoli-core" }
+
+[lints]
+workspace = true

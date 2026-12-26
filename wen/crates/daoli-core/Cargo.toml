@@ -14,3 +14,6 @@ legacy-stack = ["dep:daoli-kernel"]
 
 [dependencies]
 daoli-kernel = { path = "../daoli-kernel", optional = true }
+
+[lints]
+workspace = true

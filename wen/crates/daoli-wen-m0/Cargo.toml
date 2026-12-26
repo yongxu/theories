@@ -14,3 +14,6 @@ daoli-wen-li = { path = "../daoli-wen-li" }
 daoli-wen-dong = { path = "../daoli-wen-dong" }
 daoli-wen-skin = { path = "../daoli-wen-skin" }
 daoli-wen-referee = { path = "../daoli-wen-referee" }
+
+[lints]
+workspace = true

@@ -8,3 +8,6 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 daoli-stage0 = { path = "../daoli-stage0" }
 daoli-core = { path = "../daoli-core" }
+
+[lints]
+workspace = true

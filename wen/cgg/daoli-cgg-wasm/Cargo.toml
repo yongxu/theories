@@ -13,3 +13,6 @@ diff-ref = ["daoli-cgg/diff-ref"]
 
 [dependencies]
 daoli-cgg = { path = "../daoli-cgg" }
+
+[lints]
+workspace = true

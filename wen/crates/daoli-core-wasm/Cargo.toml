@@ -7,3 +7,6 @@ license.workspace = true
 crate-type = ["cdylib", "rlib"]
 [dependencies]
 daoli-core = { path = "../daoli-core" }
+
+[lints]
+workspace = true

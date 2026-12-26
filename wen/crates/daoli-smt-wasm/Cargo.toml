@@ -10,3 +10,6 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 daoli-core = { path = "../daoli-core" }
 daoli-smt = { path = "../daoli-smt" }
+
+[lints]
+workspace = true

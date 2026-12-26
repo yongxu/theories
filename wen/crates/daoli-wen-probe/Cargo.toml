@@ -17,3 +17,6 @@ daoli-wen-skin = { path = "../daoli-wen-skin" }
 # `daoli-wen-skin` (`#![no_std]` + `alloc`, zero floats, zero unsafe).
 daoli-smt = { path = "../daoli-smt" }
 daoli-core = { path = "../daoli-core" }
+
+[lints]
+workspace = true

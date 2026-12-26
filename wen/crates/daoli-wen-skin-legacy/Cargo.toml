@@ -12,3 +12,6 @@ crate-type = ["rlib"]
 daoli-wen-ti = { path = "../daoli-wen-ti" }
 daoli-wen-li = { path = "../daoli-wen-li" }
 daoli-wen-skin = { path = "../daoli-wen-skin" }
+
+[lints]
+workspace = true

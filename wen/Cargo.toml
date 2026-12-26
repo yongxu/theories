@@ -53,6 +53,19 @@ version = "0.1.0"
 edition = "2021"
 license = "CC0-1.0"
 
+[workspace.lints.rust]
+warnings = "deny"
+
+# Benchmarked across slowest symbolic/NbE tests: opt-level = 1 + line-tables-only
+# delivers ~8x faster test execution (matching opt-level = 2) with ~36% faster
+# compilation than opt-level = 2 and smaller target/debug, while preserving
+# debug_assertions, overflow_checks, unwind panics, and file:line backtraces.
+[profile.test]
+opt-level = 1
+debug = "line-tables-only"
+debug-assertions = true
+overflow-checks = true
+
 [profile.release]
 opt-level = "z"
 lto = true

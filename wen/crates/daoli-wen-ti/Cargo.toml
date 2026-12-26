@@ -9,3 +9,6 @@ description = "Wen Layer 0 native membrane (体): logic-blind, string-free, no_s
 crate-type = ["rlib"]
 
 [dependencies]
+
+[lints]
+workspace = true

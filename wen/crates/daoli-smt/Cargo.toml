@@ -7,3 +7,6 @@ license.workspace = true
 [dependencies]
 daoli-core = { path = "../daoli-core" }
 daoli-kernel = { path = "../daoli-kernel" }
+
+[lints]
+workspace = true

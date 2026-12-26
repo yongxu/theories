@@ -10,3 +10,6 @@ crate-type = ["rlib"]
 
 [dependencies]
 daoli-kernel-v2 = { path = "../daoli-kernel-v2" }
+
+[lints]
+workspace = true

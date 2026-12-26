@@ -17,3 +17,6 @@ daoli-goal = { path = "../daoli-goal" }
 daoli-smt = { path = "../daoli-smt" }
 # Needed only to build exact `Rat` literals for `daoli_smt::expr::SmtExpr::RatLit`.
 daoli-core = { path = "../daoli-core" }
+
+[lints]
+workspace = true
