@@ -248,7 +248,7 @@ fn splice_ok_prefix(raw_json: &str, extra_kv: &str) -> Vec<u8> {
 }
 
 fn info_json() -> Vec<u8> {
-    br#"{"ok":true,"schema":"wen-native-wasm-info/v1","kernel":"daoli-wen-native-wasm","version":"0.1.0","zero_imports":true,"zero_floats":true,"ops":[0,1,2,3,4,5]}"#.to_vec()
+    br#"{"ok":true,"schema":"wen-native-wasm-info/v1","kernel":"daoli-wen-native-wasm","version":"0.1.0","zero_imports":true,"zero_floats":true,"ops":[0,1,2,3,4,5,6]}"#.to_vec()
 }
 
 fn op_compile_general(input: &[u8]) -> Vec<u8> {

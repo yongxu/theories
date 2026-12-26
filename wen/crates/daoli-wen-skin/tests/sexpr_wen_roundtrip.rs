@@ -301,4 +301,28 @@ fn neg_anti_bleaching_walls_and_posits() {
     let bad_posit_2 = "篇 BAD-P2 「假理二」 「BadP2」。\n立据 伪理 壁 (理) : 理境。";
     let err2 = compile_wen_zh(bad_posit_2).err().expect("立据 名 壁 (理) must fail closed");
     assert_eq!(err2.code, "E-OP-POSIT-UNDER-LI", "got {err2}");
+
+    // 4. Inherited enclosing `(壁 验 (据 验据 : 理境))` prints `壁 (验)` and round-trips cleanly
+    let blk_sexpr = r#"
+        (子 POSIT-BLK-YAN :名 "块壁验据|PositBlkYan"
+          (壁 验
+            (据 验据 : 理境)))
+    "#;
+    let blk_wen = print_wen_zh(blk_sexpr).expect("print_wen_zh(block wall posit)");
+    assert!(
+        blk_wen.contains("立据 壁 (验) 验据"),
+        "inherited block wall must print on 立据:\n{blk_wen}"
+    );
+    let blk_orig = compile_sexpr(blk_sexpr).expect("orig block wall posit compiles");
+    let blk_rt = compile_wen_zh(&blk_wen).expect("rt block wall posit compiles");
+    assert_eq!(blk_orig.bundle.chapters[0].face_hex, blk_rt.bundle.chapters[0].face_hex);
+    assert_eq!(blk_orig.bundle.chapters[0].root_hex, blk_rt.bundle.chapters[0].root_hex);
+    assert_eq!(blk_rt.bundle.chapters[0].wall_bits, 0x01, "inherited Wall::YAN = 0x01 preserved");
+
+    // 5. Standalone wall-less `(据 ...)` still defaults to `壁 (理)` and fails closed
+    let bare_sexpr = r#"(子 POSIT-BARE :名 "裸据|PositBare" (据 假理 : 理境))"#;
+    let bare_wen = print_wen_zh(bare_sexpr).expect("print_wen_zh(bare posit)");
+    assert!(bare_wen.contains("立据 壁 (理) 假理"), "bare posit defaults to 理:\n{bare_wen}");
+    let bare_err = compile_wen_zh(&bare_wen).err().expect("bare posit must fail closed");
+    assert_eq!(bare_err.code, "E-OP-POSIT-UNDER-LI", "got {bare_err}");
 }

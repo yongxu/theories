@@ -22,7 +22,7 @@ use daoli_wen_dong::probe_split::{DeadlineSpec, StancePreference, WorldTrace, Yu
 use daoli_wen_dong::{ItemAt, Pool};
 use daoli_wen_skin::sexpr::{
     compile_sexpr, compile_wen_zh, op_ast_to_json, parse_wen_zh, print_wen_zh, render_op_ast,
-    AuditDirective, SexprCompileResult, SexprError,
+    verify_wen_zh_roundtrip, AuditDirective, SexprError,
 };
 use daoli_wen_skin::{SkinSideTable, WallTag};
 use daoli_wen_ti::{Fuel, Wall};
@@ -97,29 +97,6 @@ fn sexpr_err_json(e: &SexprError) -> Vec<u8> {
     w.push_str(&e.msg);
     w.push_raw("}");
     w.out
-}
-
-fn verify_roundtrip_hash(orig: &SexprCompileResult, rendered_wen_zh: &str) -> bool {
-    let Ok(rt) = compile_wen_zh(rendered_wen_zh) else {
-        return false;
-    };
-    if orig.bundle.chapters.len() != rt.bundle.chapters.len() {
-        return false;
-    }
-    if orig.operators_sha256 != rt.operators_sha256 {
-        return false;
-    }
-    orig.bundle
-        .chapters
-        .iter()
-        .zip(rt.bundle.chapters.iter())
-        .all(|(c0, c1)| {
-            c0.id == c1.id
-                && c0.face_hex == c1.face_hex
-                && c0.root_hex == c1.root_hex
-                && c0.wall_bits == c1.wall_bits
-                && c1.dual_edition_verified
-        })
 }
 
 pub fn op_compile_sexpr(input: &[u8]) -> Vec<u8> {
@@ -210,7 +187,7 @@ pub fn op_compile_sexpr(input: &[u8]) -> Vec<u8> {
         };
         match printed {
             Ok(rendered) => {
-                let verified = verify_roundtrip_hash(&res, &rendered);
+                let verified = verify_wen_zh_roundtrip(&res, &rendered).is_ok();
                 Some((rendered, verified))
             }
             Err(_) => Some((String::new(), false)),

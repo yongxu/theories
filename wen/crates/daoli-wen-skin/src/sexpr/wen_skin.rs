@@ -608,6 +608,14 @@ fn print_unit(items: &[SpannedSexpr], span: Span, env: &OpEnv) -> Result<String,
 }
 
 fn print_decl(sx: &SpannedSexpr, env: &OpEnv) -> Result<String, SexprError> {
+    print_decl_with_walls(sx, env, None)
+}
+
+fn print_decl_with_walls(
+    sx: &SpannedSexpr,
+    env: &OpEnv,
+    inherited_walls: Option<&str>,
+) -> Result<String, SexprError> {
     let Some(items) = sx.as_list() else {
         return Err(SexprError::new("E-OP-PARSE", sx.span, "声明必须是列表"));
     };
@@ -632,11 +640,11 @@ fn print_decl(sx: &SpannedSexpr, env: &OpEnv) -> Result<String, SexprError> {
             let walls = format_wall_list(&items[1])?;
             let mut inner = Vec::new();
             for d in &items[2..] {
-                inner.push(format!("  {}", print_decl(d, env)?));
+                inner.push(format!("  {}", print_decl_with_walls(d, env, Some(&walls))?));
             }
             Ok(format!("壁 ({walls}) {{\n{}\n}}", inner.join("\n")))
         }
-        "定" | "律" | "据" => print_def_law_posit(head, &items[1..], sx.span, env),
+        "定" | "律" | "据" => print_def_law_posit(head, &items[1..], sx.span, env, inherited_walls),
         "型" => print_ind(&items[1..], sx.span, env),
         "录" => print_record(&items[1..], sx.span, env),
         other => Err(SexprError::new(
@@ -652,6 +660,7 @@ fn print_def_law_posit(
     args: &[SpannedSexpr],
     span: Span,
     env: &OpEnv,
+    inherited_walls: Option<&str>,
 ) -> Result<String, SexprError> {
     if args.is_empty() {
         return Err(SexprError::new("E-OP-ARITY", span, format!("「{head}」缺少名称")));
@@ -707,8 +716,12 @@ fn print_def_law_posit(
     })?;
 
     // Anti-bleaching: `据` ALWAYS prints as `立据 壁 (...)`, NEVER `律曰`!
+    // When nested inside `(壁 ...)`, inherit the enclosing block's walls instead
+    // of falling back to `理`; standalone wall-less `据` stays `理` (fail-closed).
     if head == "据" {
-        let w_s = walls.unwrap_or_else(|| String::from("理"));
+        let w_s = walls
+            .or_else(|| inherited_walls.map(String::from))
+            .unwrap_or_else(|| String::from("理"));
         let mut out = format!("立据 壁 ({w_s}) {name}");
         if reach == Some("内") {
             out.push_str(" 域 内");
@@ -4096,4 +4109,59 @@ fn preview_snippet(s: &str) -> String {
         out.push(ch);
     }
     out
+}
+
+/// Shared `#![no_std]` hash-pinned round-trip verifier for `wen_zh` output.
+///
+/// Re-compiles `rendered_wen_zh` via [`compile_wen_zh`] and verifies bitwise
+/// identity of chapter count, `operators_sha256`, Stratum C audit count, and
+/// every chapter's `id`, `face_hex`, `root_hex`, `wall_bits`, and
+/// `dual_edition_verified`.
+pub fn verify_wen_zh_roundtrip(
+    orig: &SexprCompileResult,
+    rendered_wen_zh: &str,
+) -> Result<(), String> {
+    let rt = compile_wen_zh(rendered_wen_zh)
+        .map_err(|e| format!("round-trip re-compile failed: {e}"))?;
+    if orig.bundle.chapters.len() != rt.bundle.chapters.len() {
+        return Err(format!(
+            "round-trip chapter count drift: {} vs {}",
+            orig.bundle.chapters.len(),
+            rt.bundle.chapters.len()
+        ));
+    }
+    if orig.operators_sha256 != rt.operators_sha256 {
+        return Err(format!(
+            "round-trip operators_sha256 drift: {} vs {}",
+            orig.operators_sha256, rt.operators_sha256
+        ));
+    }
+    if orig.audits.len() != rt.audits.len() {
+        return Err(format!(
+            "round-trip audit count drift: {} vs {}",
+            orig.audits.len(),
+            rt.audits.len()
+        ));
+    }
+    for (c0, c1) in orig.bundle.chapters.iter().zip(rt.bundle.chapters.iter()) {
+        if c0.id != c1.id
+            || c0.face_hex != c1.face_hex
+            || c0.root_hex != c1.root_hex
+            || c0.wall_bits != c1.wall_bits
+            || !c1.dual_edition_verified
+        {
+            return Err(format!(
+                "round-trip hash drift on `{}`: face {} vs {}, root {} vs {}, wall_bits 0x{:02x} vs 0x{:02x}, dual={}",
+                c0.id,
+                c0.face_hex,
+                c1.face_hex,
+                c0.root_hex,
+                c1.root_hex,
+                c0.wall_bits,
+                c1.wall_bits,
+                c1.dual_edition_verified
+            ));
+        }
+    }
+    Ok(())
 }

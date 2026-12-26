@@ -317,6 +317,7 @@ assert.match(wbMjs, /payload\.gwen_source/, 'workbench.mjs must send gwen_source
 
 // Op 5: Pure Rust WASM Situation Review Loop
 assert.ok(info.ops.includes(5), 'info.ops must advertise OP_SITUATION_LOOP (5)');
+assert.ok(info.ops.includes(6), 'info.ops must advertise OP_COMPILE_SEXPR (6)');
 
 const loopBei = callJson(5, {
   schema: 'wen-situation-loop-request/v1',

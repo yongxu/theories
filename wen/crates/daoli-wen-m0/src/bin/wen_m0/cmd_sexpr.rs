@@ -15,7 +15,7 @@ use daoli_wen_dong::{ItemAt, Pool};
 use daoli_wen_m0::push_json_escaped;
 use daoli_wen_skin::sexpr::{
     compile_sexpr, compile_wen_zh, op_ast_to_json, parse_wen_zh, print_wen_zh, render_op_ast,
-    AuditDirective, SexprCompileResult,
+    verify_wen_zh_roundtrip, AuditDirective,
 };
 use daoli_wen_skin::{SkinSideTable, WallTag};
 use daoli_wen_ti::{Fuel, Wall};
@@ -59,45 +59,6 @@ fn resolve_item(table: &SkinSideTable, raw: &str) -> Result<ItemAt, String> {
 
 fn param_names_of(table: &SkinSideTable, at: ItemAt) -> Vec<String> {
     table.item_names(at.face, at.item).map(|n| n.params.clone()).unwrap_or_default()
-}
-
-fn verify_roundtrip(orig: &SexprCompileResult, rendered_wen_zh: &str) -> Result<(), String> {
-    let rt = compile_wen_zh(rendered_wen_zh)
-        .map_err(|e| format!("round-trip re-compile failed: {e}"))?;
-    if orig.bundle.chapters.len() != rt.bundle.chapters.len() {
-        return Err(format!(
-            "round-trip chapter count drift: {} vs {}",
-            orig.bundle.chapters.len(),
-            rt.bundle.chapters.len()
-        ));
-    }
-    if orig.operators_sha256 != rt.operators_sha256 {
-        return Err(format!(
-            "round-trip operators_sha256 drift: {} vs {}",
-            orig.operators_sha256, rt.operators_sha256
-        ));
-    }
-    for (c0, c1) in orig.bundle.chapters.iter().zip(rt.bundle.chapters.iter()) {
-        if c0.id != c1.id
-            || c0.face_hex != c1.face_hex
-            || c0.root_hex != c1.root_hex
-            || c0.wall_bits != c1.wall_bits
-            || !c1.dual_edition_verified
-        {
-            return Err(format!(
-                "round-trip hash drift on `{}`: face {} vs {}, root {} vs {}, wall_bits 0x{:02x} vs 0x{:02x}, dual={}",
-                c0.id,
-                c0.face_hex,
-                c1.face_hex,
-                c0.root_hex,
-                c1.root_hex,
-                c0.wall_bits,
-                c1.wall_bits,
-                c1.dual_edition_verified
-            ));
-        }
-    }
-    Ok(())
 }
 
 pub fn cmd_sexpr(args: &[String]) -> i32 {
@@ -197,7 +158,7 @@ pub fn cmd_sexpr(args: &[String]) -> i32 {
 
     if do_roundtrip {
         let rendered = rendered_wen_zh.as_deref().unwrap_or("");
-        if let Err(msg) = verify_roundtrip(&res, rendered) {
+        if let Err(msg) = verify_wen_zh_roundtrip(&res, rendered) {
             if as_json {
                 println!(
                     "{{\"schema\":\"wen-sexpr-bundle/v1\",\"ok\":false,\"code\":\"E-WEN-ROUNDTRIP-DRIFT\",\"roundtrip_hash_verified\":false,\"msg\":{}}}",
