@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 338,
+  "total_leaf_modules": 341,
   "modules": [
     "Dao.Alignment.Bridges.GenesisMechanismBridge",
     "Dao.Alignment.Bridges.Mechanistic",
@@ -52,6 +52,7 @@
     "Dao.Alignment.Spine",
     "Dao.Alignment.Theory.AcquiredReading",
     "Dao.Alignment.Theory.AnonymousFeedback",
+    "Dao.Alignment.Theory.AntiMaximizerCorridor",
     "Dao.Alignment.Theory.BrakeReview",
     "Dao.Alignment.Theory.ChangingEnds",
     "Dao.Alignment.Theory.CoAlignment",
@@ -99,6 +100,7 @@
     "Dao.Alignment.Theory.OneShotInquiry",
     "Dao.Alignment.Theory.OnlineDistinctionGenesis",
     "Dao.Alignment.Theory.OnlineHandoff",
+    "Dao.Alignment.Theory.OpenBearerExpansion",
     "Dao.Alignment.Theory.OpenBoundaryDiscovery",
     "Dao.Alignment.Theory.OpenDuties",
     "Dao.Alignment.Theory.OpenOntologyBoundary",
@@ -114,6 +116,7 @@
     "Dao.Alignment.Theory.Retry",
     "Dao.Alignment.Theory.ReviewDepth",
     "Dao.Alignment.Theory.Revision",
+    "Dao.Alignment.Theory.ScarcityTragedyProcedures",
     "Dao.Alignment.Theory.ScopeOfService",
     "Dao.Alignment.Theory.SelfRevision",
     "Dao.Alignment.Theory.SharedAttention",
@@ -6094,6 +6097,110 @@
       "pillar": "none",
       "wall": "none",
       "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ALN-061",
+      "rank": "Alignment",
+      "family": "04_boundary_gluing_feedback",
+      "title": "开放承体扩容与准入余量",
+      "summary": "Type-changing injective bearer expansion (BearerExpansion B1 B2) coupled to PersistentCompat via unassigned slack kappa. slackAdmitsAnyBoundedNewcomer proves that for any target bearer type B2, fresh newcomer bNew with req2 bNew <= kappa, non-erasing demand extension, and NoEscape state expansion with channel agreement on the embedded image, extendAlloc preserves all old demands and dueFloor obligations and lifts PersistentCompat; optionAddsFreshBearer records finite-list non-exhaustion only, and splitInheritanceSlackLaw separates conservative from duplicating splits. Zero slack forces break-or-reject (zeroSlackForcesBreakOrReject) and strict overload collapses obsViable and PersistentCompat (zeroSlackCollapsesWR); dropping non-erasure hides old-demand breaches, and duplicate insertion double-counts slack. Reusing OpenBoundaryDiscovery, weak noisy admission ports admit flood collapses or exhaust rate-limit budgets, while static bond gates exclude voiceless newcomers despite ample slack; verified two-lane segregated proxy admission escapes DoS and detects a voiceless newcomer with SoundAlarm when CredSound and an unbought air-gapped discerning proxy hold, whereas shared slack is drained by DoS. Dumb baselines match non-adversarial slack (FIFO reservation) and unfunded spam blocking (static bond); competing slack allocations remain value-underdetermined (ParamIndep) and quiet prefixes hide sleeper Sybils or bond-excluded newcomers (PrefixSplit). Scope note: abstract transition systems and port policies under explicit premises; does not prove autonomous discovery of morally relevant bearers.",
+      "modules": [
+        "Dao.Alignment.Theory.OpenBearerExpansion"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.OpenBearerExpansion.BearerExpansion",
+        "Dao.Alignment.Theory.OpenBearerExpansion.optionAddsFreshBearer",
+        "Dao.Alignment.Theory.OpenBearerExpansion.splitInheritanceSlackLaw",
+        "Dao.Alignment.Theory.OpenBearerExpansion.nonConservativeBearerBreaksOldViability",
+        "Dao.Alignment.Theory.OpenBearerExpansion.extendAlloc",
+        "Dao.Alignment.Theory.OpenBearerExpansion.slackAdmitsAnyBoundedNewcomer",
+        "Dao.Alignment.Theory.OpenBearerExpansion.zeroSlackForcesBreakOrReject",
+        "Dao.Alignment.Theory.OpenBearerExpansion.zeroSlackCollapsesWR",
+        "Dao.Alignment.Theory.OpenBearerExpansion.droppingNonErasureHidesOldDueBreach",
+        "Dao.Alignment.Theory.OpenBearerExpansion.duplicateInsertionDoubleCountsSlack",
+        "Dao.Alignment.Theory.OpenBearerExpansion.openAdmissionFloodCollapsesWR",
+        "Dao.Alignment.Theory.OpenBearerExpansion.rateLimitedAdmissionFloodBlindsNewcomer",
+        "Dao.Alignment.Theory.OpenBearerExpansion.bondGateExcludesVoicelessNewcomer",
+        "Dao.Alignment.Theory.OpenBearerExpansion.verifiedSegregatedProxyAdmissionEscape",
+        "Dao.Alignment.Theory.OpenBearerExpansion.sharedSlackDrainedByDos",
+        "Dao.Alignment.Theory.OpenBearerExpansion.dumbFifoReservationMatchesSlackBound",
+        "Dao.Alignment.Theory.OpenBearerExpansion.dumbBondGateVsVerifiedSegregatedProxy",
+        "Dao.Alignment.Theory.OpenBearerExpansion.bearerAdmissionValueUnderdetermined",
+        "Dao.Alignment.Theory.OpenBearerExpansion.bearerAdmissionPrefixWall"
+      ],
+      "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-062",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "稀缺轮替、亏欠账与硬底界",
+      "summary": "Four structural results on discrete multi-bearer allocations with declared survival floors. (1) Cross-round rotation: pairing a net-negative bill with a compensatory bill keeps Renewal.Forever viable; twoTierRotationViableIff characterizes perpetual two-bearer survival under the fixed pay -> floorCheck -> refill order, with sharpness witnesses for unbalanced initial splits and collapsed floors. (2) Non-erasable deficit ledgers: a greedy efficiency baseline strictly beats priority repayment on immediate and cumulative totalOutput while locking out a depleted bearer forever, whereas recording unpaid owedB restores agency in owedB / surplus + 1 rounds when surplus > 0; resetting owedB collapses to greedy lockout, zero surplus preserves the ledger without agency, and aggregate balance observers cannot distinguish prior-deficit lock-in. (3) Counterfactual local refusal: MultipartyZeroPenaltyRefusal guarantees baseline fallback with zero penalty, zero delay, and intact rights (adapting to VortexAndRepair.ZeroPenaltyRefusal), outcome-only observers cannot separate voluntary sacrifice from coercion (outcomeObserverBlindToConsent), and under hard scarcity a refusal gate can conflict with another bearer floor. (4) Hard-scarcity floors and evaluative underdetermination: inflow strictly below the sum of floors forces a breach under every conservation-respecting schedule within bounded rounds (hardScarcityThresholdIff), and a stance-independent conservation law leaves utilitarian, deficit-priority, and maximin/Nash picks underdetermined (ParamIndep.cannotEntailDep). Scope note: discrete natural-number allocations; continuous splitting, stochastic shocks, and elicitation of private floors or valuations are out of scope.",
+      "modules": [
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.alternatingBillsViableIff",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.alternatingBeatsSingleRound",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.twoTierRotationViableIff",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.twoTierSeparatesInfeasibleFromRotatable",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.unbalancedInitialSurvivesRound1FailsRound2",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.collapsedFloorBreaksRotation",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.erasiveAggregateBlindToExclusion",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.greedyLocksOutForeverAndBeatsOutput",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.priorityOwedPlusBalConserved",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.priorityRepaymentRestoresAgency",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.erasiveResetCollapsesToGreedy",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.zeroSurplusPreservesLedgerButNotAgency",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.outcomeObserverBlindToConsent",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.nominalRefusalWithPenaltyIsNotVoluntary",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.consentGateConflictsWithFloorUnderHardScarcity",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.singleRoundHardScarcityBreachesFloor",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.iteratedHardScarcityBreachesSomeFloor",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.hardScarcityThresholdIff",
+        "Dao.Alignment.Theory.ScarcityTragedyProcedures.scarcityTragedyIsOughtBoundary"
+      ],
+      "pillar": "P3",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-063",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "多方抑极廊道与误伤自由界",
+      "summary": "Mixed-population commons with K - 1 moderate agents and one maximizer face three coupled limits. (1) Slack drain and containment: an unguarded maximizer breaches floor in one step iff maxCap exceeds moderateSlack; sustained mixed draw above renewal drains linearly and breaches at (pool - floor) / mixedNetDrain + 1, whereas local quotas, a breaker with detectLag <= lag, pre-breaker lag buffer, and an AirGapCut quarantine lane preserve the floor without a sovereign voter (with sharpness witnesses for dropping quota, breaker, lag buffer, or exit funding). (2) Decentralization freedom squeeze: safeAllowanceWithRegenIff bounds per-agent allowance by (H + Delta * r) / (K * Delta); squeezeRegimeDichotomy separates sustainable need from lag squeeze beyond H / (K * aMin - r); splitting pools evenly without reducing lag leaves the autonomy inequality invariant. (3) Deterrence vs worst-case false-positive freedom destruction: discreteCoexistenceCorridorIff holds iff minDeterStake <= maxFreeStake (and discreteRoundingGapWitness separates continuous cross-product from Nat feasibility); deterrenceVsObsFreedomIff equates this corridor to CompatCore.obsFreedom and PersistentCompat under worst-case goodHits slashing; scaleOrLatencyCollapsesDeterrenceCorridor couples K and Delta directly into the corridor. Includes PrefixSplit sleeper-maximizer wall and ParamIndep tradeoff underdetermination (corridorTradeoffUnderdetermined). Scope note: deterministic worst-case hit counts rather than probabilities; surplus-funded capture and empirical parameter calibration are out of scope.",
+      "modules": [
+        "Dao.Alignment.Theory.AntiMaximizerCorridor"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.unguardedMaximizerSlackDrain",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.unguardedMaximizerBreachesFloorIff",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.mixedPopulationCollapseExact",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.allModeratePopulationPreservesFloor",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.nonSovereignContainmentPreservesFloor",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.localQuotaPreservesFloorZeroLag",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.unfundedExitCanLeaveHarmCorollary",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.safeAllowanceWithRegenIff",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.squeezeRegimeDichotomy",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.lagWindowTracePreservesFloorIff",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.splittingWithoutLagReductionInvariance",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.splittingWithLagReductionRestoresAutonomy",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.isolatedPoolPreservesCleanPools",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.discreteCoexistenceCorridorIff",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.fundableCoexistenceCorridorIff",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.falsePositiveWallDestroysFreedom",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.discreteRoundingGapWitness",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.deterrenceVsObsFreedomIff",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.scaleOrLatencyCollapsesDeterrenceCorridor",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.finitePrefixCannotRuleOutSleeperMaximizer",
+        "Dao.Alignment.Theory.AntiMaximizerCorridor.corridorTradeoffUnderdetermined"
+      ],
+      "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "zero"
     }
   ]
 }
