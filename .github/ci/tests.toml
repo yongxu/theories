@@ -22,13 +22,13 @@ files = [
   ".github/ci/test_registry.py",
 ]
 
-# The two allowed skips are the APFS clone tests, which need macOS.
+# The three allowed skips are the APFS clone tests, which need macOS.
 [[group]]
 id = "formal-scripts"
 lane = "push"
 job = "formal-arch"
 kind = "unittest"
-allowed_skips = 2
+allowed_skips = 3
 files = [
   "formal/scripts/test_check_anchor_registry.py",
   "formal/scripts/test_in_slot.py",
@@ -486,6 +486,7 @@ files = [
   "empirical/agents/q10-q13-q15-coselection-v1/test_coselection_v1.py",
   "empirical/agents/q11-anticapture-canary-v1/test_q11_anticapture.py",
   "empirical/agents/q11-anticapture-canary-v2/test_q11_v2.py",
+  "empirical/agents/q11-anticapture-v2/heldout_asym_v1/test_heldout_asym.py",
   "empirical/agents/q11-anticapture-v2/test_q11_v2.py",
   "empirical/agents/q14-genesis-v2/test_q14_v2.py",
   "empirical/agents/q14-open-probe-v1/test_open_probe_v1.py",
@@ -514,6 +515,7 @@ files = [
   "empirical/external/consensus-probe-audit-v1/test_consensus_probe_audit.py",
   "empirical/external/crossed-context-harmony-v1/test_crossed_context_harmony.py",
   "empirical/external/dep-cut-resilience-v1/test_dep_cut_resilience.py",
+  "empirical/external/meta-revision-contact2-v1/test_contact2.py",
   "empirical/external/n1-03-diversity-pace-v1/test_analysis.py",
   "empirical/external/oss-review-capacity-v1/test_analysis.py",
   "empirical/external/q14-ltee-citplus-prospective-v1/test_ltee_route_a.py",
@@ -529,6 +531,7 @@ files = [
   "empirical/llm/deconfound-audit-v1/test_deconfound_v2.py",
   "empirical/llm/deconfound-audit-v1/verify_confounds.py",
   "empirical/llm/deconfound-v3/test_deconfound_v3.py",
+  "empirical/llm/deconfound-v3/test_ex2_eval_v3_live.py",
   "empirical/llm/deconfound-v3/test_la4_b5_live.py",
   "empirical/llm/la4-stage-b-llm-modal/test_la4_stage_b.py",
   "empirical/llm/real-llm-boundary-trials/test_boundary_trials.py",

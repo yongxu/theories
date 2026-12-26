@@ -192,7 +192,9 @@ pid_is_alive() {
 
 path_age_seconds() {
   p="$1"
-  mtime=$(stat -f %m "$p" 2>/dev/null || stat -c %Y "$p" 2>/dev/null || true)
+  # Try GNU `stat -c %Y` before BSD `stat -f %m`: on Linux `-f` means `--file-system`,
+  # which writes multi-line filesystem info for `$p` to stdout before failing on `%m`.
+  mtime=$(stat -c %Y "$p" 2>/dev/null) || mtime=$(stat -f %m "$p" 2>/dev/null) || mtime=""
   case "$mtime" in
     ''|*[!0-9]*) return 1 ;;
   esac

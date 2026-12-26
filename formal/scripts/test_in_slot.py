@@ -237,6 +237,41 @@ class InSlotTests(unittest.TestCase):
         self.assertEqual(r2.returncode, 0, r2.stderr)
         self.assertEqual(r2.stdout, "reaped-old\n")
 
+    def test_aged_lockdir_reaped_with_gnu_stat_behavior(self):
+        self._install_bonfire()
+        # Simulate GNU coreutils `stat` on Linux where `-f %m <path>` treats `-f` as
+        # `--file-system`, printing multi-line output for `<path>` and exiting 1, while
+        # `-c %Y <path>` prints the epoch mtime and exits 0.
+        old = int(time.time()) - 120
+        gnu_stat = self.bin / "stat"
+        gnu_stat.write_text(
+            "#!/bin/sh\n"
+            'if [ "$1" = "-c" ] && [ "$2" = "%Y" ]; then\n'
+            f'  echo "{old}"\n'
+            "  exit 0\n"
+            "fi\n"
+            'if [ "$1" = "-f" ]; then\n'
+            '  echo "  File: $3"\n'
+            '  echo "    ID: 0 Namelen: 255 Type: tmpfs"\n'
+            "  exit 1\n"
+            "fi\n"
+            "exit 1\n"
+        )
+        gnu_stat.chmod(0o755)
+        self.slot_dir.mkdir(parents=True)
+        lock = self.slot_dir / "slot-1.lock"
+        lock.mkdir()
+        r = self.run_it(
+            "echo", "reaped-linux",
+            tool=True,
+            DAO_SLOT_MODE="light",
+            DAO_LIGHT_SLOTS="1",
+            DAO_LIGHT_PID_GRACE_S="5",
+            DAO_SLOT_WAIT="2",
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout, "reaped-linux\n")
+
     def test_sigterm_releases_light_slot_cleanly(self):
         self._install_bonfire()
         env = {
