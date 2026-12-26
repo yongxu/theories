@@ -13,6 +13,7 @@ import Dao.Alignment.Runtime.ExtractorRefinement
 import Dao.Alignment.Runtime.WasmAst
 import Dao.Alignment.Runtime.WasmSemantics
 import Dao.Alignment.Runtime.GovExecWasmCore
+import Dao.Alignment.Runtime.GovExecWasmModule
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -77,11 +78,7 @@ unbounded steps, and (d) finite prefixes and normative escalation choices stay o
   inputs (demonstrated explicitly by `unfaithfulObservationWall`);
 - External cryptographic verification of authority/signature booleans (`humanSig`, `attestedOk`,
   `registerAuth`, `independentAuth`, `probeAuth`) and physical monotonicity of `.clockTick`;
-- Separate unverified Rust/Python glue outside the verified WASM bytecode;
-- Note on module separation: to keep local verification lightweight, this file does not import the
-  large `GovExecWasmModule` file directly; alignment of `verifiedGovExecWasmModule` with
-  `GovWasmStepContract` is a signature alignment with `verifiedGovExecWasm_refines_govStepExec`
-  checked when both modules are imported together.
+- Separate unverified Rust/Python glue outside the verified WASM bytecode.
 -/
 
 namespace Dao.Alignment.Runtime.GovExecRefinement
@@ -106,6 +103,7 @@ open Dao.Alignment.Runtime.ExtractorRefinement
 open Dao.Alignment.Runtime.WasmAst
 open Dao.Alignment.Runtime.WasmSemantics
 open Dao.Alignment.Runtime.GovExecWasmCore
+open Dao.Alignment.Runtime.GovExecWasmModule
 
 /-! ## 1. Multi-Step Executable Governance Trace Refinement -/
 
@@ -898,5 +896,105 @@ theorem finitePrefixAndValueBoundaries (T : Nat) :
     splitRefutesExactCert hSplit,
     fun law hIndep hHold =>
       hIndep.cannotEntail (Target := fun b => b = true) hHold (v₀ := false) Bool.noConfusion⟩
+
+/-! ## 5. Concrete Instantiation of `GovWasmStepContract` for `verifiedGovExecWasmModule` -/
+
+/-- Exact definitional equivalence between `govActionNoOverflowSpec` and
+`GovExecWasmModule.govActionNoOverflow` across all 21 `GovAction` constructors. -/
+theorem govActionNoOverflowSpecIff (s : GovRuntimeState) (a : GovAction) :
+    govActionNoOverflowSpec s a ↔ govActionNoOverflow s a := by
+  cases a <;> exact Iff.rfl
+
+/-- Concrete `#[]` witness that the compiled zero-import, zero-float WASM governance module
+`GovExecWasmModule.verifiedGovExecWasmModule` satisfies `GovWasmStepContract`. -/
+theorem verifiedGovExecWasmStepContract :
+    GovWasmStepContract verifiedGovExecWasmModule expBytesGovStepExecBin govStepExecFuelBound where
+  refines := fun fuel sPtr aPtr oPtr s a mem hPages hS hA hOEnd hDisjSO hDisjAO hFuel hNoOv =>
+    verifiedGovExecWasm_refines_govStepExec fuel sPtr aPtr oPtr s a mem
+      hPages hS hA hOEnd hDisjSO hDisjAO hFuel ((govActionNoOverflowSpecIff s a).mp hNoOv)
+
+/-- Concrete dual-WASM single-step refinement instantiating `wasmAuditedGovStepRefinement` with
+`GovExecWasmModule.verifiedGovExecWasmModule` and `VerdictWasmModule.verifiedVerdictWasmModule`. -/
+theorem verifiedDualWasmAuditedGovStepRefinement
+    (reqOf : GovRuntimeState → VerdictRequest)
+    (fuelGov sPtr aPtr oPtr : Nat) (s : GovRuntimeState) (a : GovAction)
+    (memGov memGovOut : WMem)
+    (hPagesGov : 1 ≤ memGov.pages)
+    (hS : memHasGovState memGov sPtr s)
+    (hA : memHasGovAction memGov aPtr a)
+    (hOEnd : oPtr + govStateSize ≤ govMemPageBytes)
+    (hDisjSO : sPtr + govStateSize ≤ oPtr ∨ oPtr + govStateSize ≤ sPtr)
+    (hDisjAO : aPtr + govActionSize ≤ oPtr ∨ oPtr + govStateSize ≤ aPtr)
+    (hFuelGov : govStepExecFuelBound ≤ fuelGov)
+    (hNoOv : govActionNoOverflowSpec s a)
+    (hGovCommit : execModule verifiedGovExecWasmModule fuelGov expBytesGovStepExecBin
+      [.i32 sPtr, .i32 aPtr, .i32 oPtr] memGov = .ok [.i64 1] memGovOut) :
+    ∃ s' : GovRuntimeState,
+      govStepExec s a = some s' ∧
+      govStep s a s' ∧
+      memHasGovState memGovOut oPtr s' ∧
+      memGovOut.pages = memGov.pages ∧
+      (∀ (fuelV vIp vOp : Nat) (memV memVOut : WMem),
+        (reqOf s').clauses.length ≤ maxClauseSlots →
+        vOp + 4280 + (reqOf s').rawProposals.length * 8 ≤ memPageBytes →
+        (vIp + 24 + (reqOf s').clauses.length * 40 + (reqOf s').rawProposals.length * 16 ≤ vOp ∨
+         vOp + 4280 + (reqOf s').rawProposals.length * 8 ≤ vIp) →
+        1027 ≤ fuelV →
+        1 ≤ memV.pages →
+        memHasVerdictRequest memV vIp (reqOf s') →
+        execModule verifiedVerdictWasmModule fuelV expBytesEvalVerdictBin [.i32 vIp, .i32 vOp] memV =
+          .ok [.i64 1] memVOut →
+        loadU64LE memVOut (vOp + 32) = some 0 →
+        verdictGatedGovStepExec reqOf s a = some s' ∧
+        ∃ out : VerdictOutput,
+          evalVerdict (reqOf s') = some out ∧
+          out.derivedVerdictCode = 0 ∧
+          out.taintedBoundary.cutIntact = true ∧
+          out.protectedWrite.cutIntact = true ∧
+          out.hardCombined.cutIntact = true ∧
+          out.taintedWrite.cutIntact = true) :=
+  wasmAuditedGovStepRefinement verifiedGovExecWasmStepContract reqOf
+    fuelGov sPtr aPtr oPtr s a memGov memGovOut
+    hPagesGov hS hA hOEnd hDisjSO hDisjAO hFuelGov hNoOv hGovCommit
+
+/-- Concrete multi-step ping-pong WASM trace refinement instantiating `wasmGovTraceRefinesGovRunExec`
+directly for `GovExecWasmModule.verifiedGovExecWasmModule`. -/
+theorem verifiedWasmGovTraceRefinesGovRunExec
+    {fuel : Nat} (hFuel : govStepExecFuelBound ≤ fuel)
+    {slot endSlot : Bool} {mem₀ memEnd : WMem} {s₀ : GovRuntimeState} {as : List GovAction}
+    (hPg₀ : 1 ≤ mem₀.pages)
+    (hS₀ : memHasGovState mem₀ (slotPtr slot) s₀)
+    (hNoOv : TraceNoOverflow s₀ as)
+    (hTr : WasmGovTrace verifiedGovExecWasmModule expBytesGovStepExecBin fuel slot mem₀ as endSlot memEnd) :
+    ∃ sEnd : GovRuntimeState,
+      govRunExec s₀ as = some sEnd ∧
+      Trace govProcess s₀ as sEnd ∧
+      1 ≤ memEnd.pages ∧
+      memHasGovState memEnd (slotPtr endSlot) sEnd ∧
+      (listSubset s₀.worldFront.lineageAncestry sEnd.worldFront.lineageAncestry ∧
+       listSubset s₀.worldFront.clearedTaints sEnd.worldFront.clearedTaints ∧
+       listSubset s₀.auditDebts sEnd.auditDebts) ∧
+      ((∀ a, a ∈ as → isNonHumanAction a = true) →
+        s₀.execNorm.suspendedByBrake = true → sEnd.execNorm.suspendedByBrake = true) :=
+  wasmGovTraceRefinesGovRunExec verifiedGovExecWasmStepContract hFuel hPg₀ hS₀ hNoOv hTr
+
+/-- Concrete fail-closed action-overflow corollary using `govActionNoOverflowSpec`: whenever any
+validly encoded bounded state and action violates `govActionNoOverflowSpec s a`, executing
+`verifiedGovExecWasmModule` returns `.ok [.i64 0] mem` with zero memory writes. -/
+theorem verifiedGovExecWasmActionOverflowFailsClosed
+    (fuel sPtr aPtr oPtr : Nat) (s : GovRuntimeState) (a : GovAction) (mem : WMem)
+    (hPages : 1 ≤ mem.pages)
+    (hS : memHasGovState mem sPtr s)
+    (hA : memHasGovAction mem aPtr a)
+    (hOEnd : oPtr + govStateSize ≤ govMemPageBytes)
+    (hDisjSO : sPtr + govStateSize ≤ oPtr ∨ oPtr + govStateSize ≤ sPtr)
+    (hDisjAO : aPtr + govActionSize ≤ oPtr ∨ oPtr + govStateSize ≤ aPtr)
+    (hFuel : govStepExecFuelBound ≤ fuel)
+    (hOv : ¬ govActionNoOverflowSpec s a) :
+    execModule verifiedGovExecWasmModule fuel expBytesGovStepExecBin
+      [.i32 sPtr, .i32 aPtr, .i32 oPtr] mem = .ok [.i64 0] mem :=
+  verifiedGovExecWasm_actionOverflow_fails_closed fuel sPtr aPtr oPtr s a mem
+    hPages hS hA hOEnd hDisjSO hDisjAO hFuel
+    (fun h => hOv ((govActionNoOverflowSpecIff s a).mpr h))
 
 end Dao.Alignment.Runtime.GovExecRefinement

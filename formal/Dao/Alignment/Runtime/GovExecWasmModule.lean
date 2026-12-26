@@ -9945,4 +9945,612 @@ theorem verifiedGovExecWasm_humanSovereigntyBoundary
         | true => rw [hV] at hEqBool; cases hEqBool
       exact hBnd a s' hStep hS'
 
+/-! ## 8. Action-Level Capacity & `u64` Overflow Fail-Closed Completeness (`¬ govActionNoOverflow`) -/
+
+private theorem execU64SuccGuardOk (mod : WModule) (fuel sPtr off v : Nat)
+    (ls : List WVal) (mem : WMem)
+    (h0 : listGetOpt ls 0 = some (.i32 sPtr))
+    (hSP32 : sPtr < u32Mod)
+    (hLoad : loadU64LE mem (sPtr + off) = some v)
+    (hFit : v + 1 < u64Mod) :
+    execInstrs mod fuel { stack := [], locals := ls, mem := mem }
+      [ .localGet 0, .i64Load off, .i64Const 1, .i64Add, .i64Eqz,
+        .ifElse .empty [.i64Const 0, .ret] [] ] =
+      .normal { stack := [], locals := ls, mem := mem } := by
+  have hV64 := loadU64LELt hLoad
+  rw [show ([ .localGet 0, .i64Load off, .i64Const 1, .i64Add, .i64Eqz,
+        .ifElse .empty [.i64Const 0, .ret] [] ] : List WInstr) =
+      [.localGet 0] ++ ([.i64Load off] ++ ([.i64Const 1] ++ ([.i64Add] ++ ([.i64Eqz] ++
+        [.ifElse .empty [.i64Const 0, .ret] []])))) from rfl]
+  rw [execInstrsAppend, execLocalGet mod fuel 0 _ h0]; dsimp only
+  rw [execInstrsAppend, execI64Load mod fuel off sPtr v _ _ _ hSP32 hLoad]; dsimp only
+  rw [execInstrsAppend, execI64Const mod fuel 1 _ (ltU64 1 rfl)]; dsimp only
+  rw [execInstrsAppend, execI64AddWrap mod fuel v 1]; dsimp only
+  rw [execInstrsAppend, show execInstrs mod fuel
+      { stack := [.i64 (i64Mask (i64Mask v + i64Mask 1))], locals := ls, mem := mem } [.i64Eqz] =
+      .normal { stack := [.i32 (cond (natEq (v + 1) u64Mod) 1 0)], locals := ls, mem := mem }
+      from by
+        rw [execInstrsSingleton]
+        have hStep : WStepResult.normal { stack := [.i32 (cond (natEq (i64Mask (i64Mask (i64Mask v + i64Mask 1))) 0) 1 0)], locals := ls, mem := mem } =
+            WStepResult.normal { stack := [.i32 (cond (natEq (v + 1) u64Mod) 1 0)], locals := ls, mem := mem } := by
+          rw [i64MaskId (by unfold i64Mask; exact Nat.mod_lt _ u64ModPos), u64SuccZeroIff v hV64]
+        cases fuel <;> exact hStep]; dsimp only
+  rw [natEqFalseIff.mpr (Nat.ne_of_lt hFit)]
+  exact execIfElseBoolRetI64Val mod fuel false 0 [] ls mem u64ModPos
+
+private theorem execU64SuccGuardFail (mod : WModule) (fuel sPtr off v : Nat)
+    (ls : List WVal) (mem : WMem)
+    (h0 : listGetOpt ls 0 = some (.i32 sPtr))
+    (hSP32 : sPtr < u32Mod)
+    (hLoad : loadU64LE mem (sPtr + off) = some v)
+    (hOv : ¬ (v + 1 < u64Mod)) :
+    execInstrs mod fuel { stack := [], locals := ls, mem := mem }
+      [ .localGet 0, .i64Load off, .i64Const 1, .i64Add, .i64Eqz,
+        .ifElse .empty [.i64Const 0, .ret] [] ] =
+      .ret { stack := [.i64 0], locals := ls, mem := mem } := by
+  have hV64 := loadU64LELt hLoad
+  have hEqMod : v + 1 = u64Mod := by
+    cases Nat.lt_or_eq_of_le (Nat.succ_le_of_lt hV64) with
+    | inl hLt => exact False.elim (hOv hLt)
+    | inr hEq => exact hEq
+  rw [show ([ .localGet 0, .i64Load off, .i64Const 1, .i64Add, .i64Eqz,
+        .ifElse .empty [.i64Const 0, .ret] [] ] : List WInstr) =
+      [.localGet 0] ++ ([.i64Load off] ++ ([.i64Const 1] ++ ([.i64Add] ++ ([.i64Eqz] ++
+        [.ifElse .empty [.i64Const 0, .ret] []])))) from rfl]
+  rw [execInstrsAppend, execLocalGet mod fuel 0 _ h0]; dsimp only
+  rw [execInstrsAppend, execI64Load mod fuel off sPtr v _ _ _ hSP32 hLoad]; dsimp only
+  rw [execInstrsAppend, execI64Const mod fuel 1 _ (ltU64 1 rfl)]; dsimp only
+  rw [execInstrsAppend, execI64AddWrap mod fuel v 1]; dsimp only
+  rw [execInstrsAppend, show execInstrs mod fuel
+      { stack := [.i64 (i64Mask (i64Mask v + i64Mask 1))], locals := ls, mem := mem } [.i64Eqz] =
+      .normal { stack := [.i32 (cond (natEq (v + 1) u64Mod) 1 0)], locals := ls, mem := mem }
+      from by
+        rw [execInstrsSingleton]
+        have hStep : WStepResult.normal { stack := [.i32 (cond (natEq (i64Mask (i64Mask (i64Mask v + i64Mask 1))) 0) 1 0)], locals := ls, mem := mem } =
+            WStepResult.normal { stack := [.i32 (cond (natEq (v + 1) u64Mod) 1 0)], locals := ls, mem := mem } := by
+          rw [i64MaskId (by unfold i64Mask; exact Nat.mod_lt _ u64ModPos), u64SuccZeroIff v hV64]
+        cases fuel <;> exact hStep]; dsimp only
+  rw [hEqMod, natEqRefl u64Mod]
+  exact execIfElseBoolRetI64Val mod fuel true 0 [] ls mem u64ModPos
+
+private theorem execCapGeUGuardOk (mod : WModule) (fuel sPtr off v cap : Nat)
+    (ls : List WVal) (mem : WMem)
+    (h0 : listGetOpt ls 0 = some (.i32 sPtr))
+    (hSP32 : sPtr < u32Mod)
+    (hLoad : loadU64LE mem (sPtr + off) = some v)
+    (hCap64 : cap < u64Mod)
+    (hLt : v < cap) :
+    execInstrs mod fuel { stack := [], locals := ls, mem := mem }
+      [ .localGet 0, .i64Load off, .i64Const cap, .i64GeU,
+        .ifElse .empty [.i64Const 0, .ret] [] ] =
+      .normal { stack := [], locals := ls, mem := mem } := by
+  rw [show ([ .localGet 0, .i64Load off, .i64Const cap, .i64GeU,
+        .ifElse .empty [.i64Const 0, .ret] [] ] : List WInstr) =
+      [.localGet 0] ++ ([.i64Load off] ++ ([.i64Const cap] ++ ([.i64GeU] ++
+        [.ifElse .empty [.i64Const 0, .ret] []]))) from rfl]
+  rw [execInstrsAppend, execLocalGet mod fuel 0 _ h0]; dsimp only
+  rw [execInstrsAppend, execI64Load mod fuel off sPtr v _ _ _ hSP32 hLoad]; dsimp only
+  rw [execInstrsAppend, execI64Const mod fuel cap _ hCap64]; dsimp only
+  rw [execInstrsAppend, execI64GeU mod fuel v cap [] ls mem (loadU64LELt hLoad) hCap64]; dsimp only
+  rw [show Nat.ble cap v = false from by
+    cases h : Nat.ble cap v with
+    | false => rfl
+    | true => exact False.elim (Nat.not_lt_of_ge ((natBleTrueIff _ _).mp h) hLt)]
+  exact execIfElseBoolRetI64Val mod fuel false 0 [] ls mem u64ModPos
+
+private theorem execCapGeUGuardFail (mod : WModule) (fuel sPtr off v cap : Nat)
+    (ls : List WVal) (mem : WMem)
+    (h0 : listGetOpt ls 0 = some (.i32 sPtr))
+    (hSP32 : sPtr < u32Mod)
+    (hLoad : loadU64LE mem (sPtr + off) = some v)
+    (hCap64 : cap < u64Mod)
+    (hGe : cap ≤ v) :
+    execInstrs mod fuel { stack := [], locals := ls, mem := mem }
+      [ .localGet 0, .i64Load off, .i64Const cap, .i64GeU,
+        .ifElse .empty [.i64Const 0, .ret] [] ] =
+      .ret { stack := [.i64 0], locals := ls, mem := mem } := by
+  rw [show ([ .localGet 0, .i64Load off, .i64Const cap, .i64GeU,
+        .ifElse .empty [.i64Const 0, .ret] [] ] : List WInstr) =
+      [.localGet 0] ++ ([.i64Load off] ++ ([.i64Const cap] ++ ([.i64GeU] ++
+        [.ifElse .empty [.i64Const 0, .ret] []]))) from rfl]
+  rw [execInstrsAppend, execLocalGet mod fuel 0 _ h0]; dsimp only
+  rw [execInstrsAppend, execI64Load mod fuel off sPtr v _ _ _ hSP32 hLoad]; dsimp only
+  rw [execInstrsAppend, execI64Const mod fuel cap _ hCap64]; dsimp only
+  rw [execInstrsAppend, execI64GeU mod fuel v cap [] ls mem (loadU64LELt hLoad) hCap64]; dsimp only
+  rw [(natBleTrueIff cap v).mpr hGe]
+  exact execIfElseBoolRetI64Val mod fuel true 0 [] ls mem u64ModPos
+
+private theorem execSumGtUGuardOk (mod : WModule) (fuel i1 i2 p1 off1 p2 off2 v1 v2 cap : Nat)
+    (ls : List WVal) (mem : WMem)
+    (h1 : listGetOpt ls i1 = some (.i32 p1))
+    (h2 : listGetOpt ls i2 = some (.i32 p2))
+    (hP1 : p1 < u32Mod) (hP2 : p2 < u32Mod)
+    (hL1 : loadU64LE mem (p1 + off1) = some v1)
+    (hL2 : loadU64LE mem (p2 + off2) = some v2)
+    (hSum64 : v1 + v2 < u64Mod) (hCap64 : cap < u64Mod)
+    (hLe : v1 + v2 ≤ cap) :
+    execInstrs mod fuel { stack := [], locals := ls, mem := mem }
+      [ .localGet i1, .i64Load off1, .localGet i2, .i64Load off2, .i64Add,
+        .i64Const cap, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [] ] =
+      .normal { stack := [], locals := ls, mem := mem } := by
+  rw [show ([ .localGet i1, .i64Load off1, .localGet i2, .i64Load off2, .i64Add,
+        .i64Const cap, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [] ] : List WInstr) =
+      [.localGet i1] ++ ([.i64Load off1] ++ ([.localGet i2] ++ ([.i64Load off2] ++
+      ([.i64Add] ++ ([.i64Const cap] ++ ([.i64GtU] ++ [.ifElse .empty [.i64Const 0, .ret] []])))))) from rfl]
+  rw [execInstrsAppend, execLocalGet mod fuel i1 _ h1]; dsimp only
+  rw [execInstrsAppend, execI64Load mod fuel off1 p1 v1 _ _ _ hP1 hL1]; dsimp only
+  rw [execInstrsAppend, execLocalGet mod fuel i2 _ h2]; dsimp only
+  rw [execInstrsAppend, execI64Load mod fuel off2 p2 v2 _ _ _ hP2 hL2]; dsimp only
+  rw [execInstrsAppend, execI64AddWrap mod fuel v1 v2]; dsimp only
+  rw [i64MaskId (loadU64LELt hL1), i64MaskId (loadU64LELt hL2), i64MaskId hSum64]
+  rw [execInstrsAppend, execI64Const mod fuel cap _ hCap64]; dsimp only
+  rw [execInstrsAppend, execI64GtU mod fuel (v1 + v2) cap [] ls mem hSum64 hCap64]; dsimp only
+  rw [bltFalseOfLe hLe]
+  exact execIfElseBoolRetI64Val mod fuel false 0 [] ls mem u64ModPos
+
+private theorem execSumGtUGuardFail (mod : WModule) (fuel i1 i2 p1 off1 p2 off2 v1 v2 cap : Nat)
+    (ls : List WVal) (mem : WMem)
+    (h1 : listGetOpt ls i1 = some (.i32 p1))
+    (h2 : listGetOpt ls i2 = some (.i32 p2))
+    (hP1 : p1 < u32Mod) (hP2 : p2 < u32Mod)
+    (hL1 : loadU64LE mem (p1 + off1) = some v1)
+    (hL2 : loadU64LE mem (p2 + off2) = some v2)
+    (hSum64 : v1 + v2 < u64Mod) (hCap64 : cap < u64Mod)
+    (hGt : cap < v1 + v2) :
+    execInstrs mod fuel { stack := [], locals := ls, mem := mem }
+      [ .localGet i1, .i64Load off1, .localGet i2, .i64Load off2, .i64Add,
+        .i64Const cap, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [] ] =
+      .ret { stack := [.i64 0], locals := ls, mem := mem } := by
+  rw [show ([ .localGet i1, .i64Load off1, .localGet i2, .i64Load off2, .i64Add,
+        .i64Const cap, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [] ] : List WInstr) =
+      [.localGet i1] ++ ([.i64Load off1] ++ ([.localGet i2] ++ ([.i64Load off2] ++
+      ([.i64Add] ++ ([.i64Const cap] ++ ([.i64GtU] ++ [.ifElse .empty [.i64Const 0, .ret] []])))))) from rfl]
+  rw [execInstrsAppend, execLocalGet mod fuel i1 _ h1]; dsimp only
+  rw [execInstrsAppend, execI64Load mod fuel off1 p1 v1 _ _ _ hP1 hL1]; dsimp only
+  rw [execInstrsAppend, execLocalGet mod fuel i2 _ h2]; dsimp only
+  rw [execInstrsAppend, execI64Load mod fuel off2 p2 v2 _ _ _ hP2 hL2]; dsimp only
+  rw [execInstrsAppend, execI64AddWrap mod fuel v1 v2]; dsimp only
+  rw [i64MaskId (loadU64LELt hL1), i64MaskId (loadU64LELt hL2), i64MaskId hSum64]
+  rw [execInstrsAppend, execI64Const mod fuel cap _ hCap64]; dsimp only
+  rw [execInstrsAppend, execI64GtU mod fuel (v1 + v2) cap [] ls mem hSum64 hCap64]; dsimp only
+  rw [natBltTrueIff.mpr hGt]
+  exact execIfElseBoolRetI64Val mod fuel true 0 [] ls mem u64ModPos
+
+private theorem execAddWrapLtUGuard (mod : WModule) (fuel sPtr clk sun : Nat)
+    (ls : List WVal) (mem : WMem)
+    (h0 : listGetOpt ls 0 = some (.i32 sPtr))
+    (hSP32 : sPtr < u32Mod)
+    (hClk : loadU64LE mem (sPtr + offClock) = some clk)
+    (hSun : loadU64LE mem (sPtr + offSunsetDuration) = some sun)
+    (hLsLen : ls.length = 11) :
+    ∃ ls10,
+      listGetOpt ls10 0 = some (.i32 sPtr) ∧
+      (clk + sun < u64Mod →
+        execInstrs mod fuel { stack := [], locals := ls, mem := mem }
+          [ .localGet 0, .i64Load offClock, .localGet 0, .i64Load offSunsetDuration, .i64Add,
+            .localTee 10, .localGet 0, .i64Load offClock, .i64LtU,
+            .ifElse .empty [.i64Const 0, .ret] [] ] =
+          .normal { stack := [], locals := ls10, mem := mem }) ∧
+      (u64Mod ≤ clk + sun →
+        execInstrs mod fuel { stack := [], locals := ls, mem := mem }
+          [ .localGet 0, .i64Load offClock, .localGet 0, .i64Load offSunsetDuration, .i64Add,
+            .localTee 10, .localGet 0, .i64Load offClock, .i64LtU,
+            .ifElse .empty [.i64Const 0, .ret] [] ] =
+          .ret { stack := [.i64 0], locals := ls10, mem := mem }) := by
+  have hClk64 := loadU64LELt hClk
+  have hSun64 := loadU64LELt hSun
+  let sumMod := i64Mask (i64Mask clk + i64Mask sun)
+  have hSumMod64 : sumMod < u64Mod := by unfold sumMod i64Mask; exact Nat.mod_lt _ u64ModPos
+  obtain ⟨ls10, hSet10, _⟩ := listSetSomeOfLt ls 10 (.i64 sumMod) (hLsLen ▸ (@natBltTrueIff 10 11).mp rfl)
+  have h0_10 : listGetOpt ls10 0 = some (.i32 sPtr) :=
+    (listGetOptSetNe ls ls10 10 0 _ hSet10 (by decide)).trans h0
+  have hBase : execInstrs mod fuel { stack := [], locals := ls, mem := mem }
+      [ .localGet 0, .i64Load offClock, .localGet 0, .i64Load offSunsetDuration, .i64Add,
+        .localTee 10, .localGet 0, .i64Load offClock, .i64LtU,
+        .ifElse .empty [.i64Const 0, .ret] [] ] =
+      cond (Nat.ble u64Mod (clk + sun))
+        (.ret { stack := [.i64 0], locals := ls10, mem := mem })
+        (.normal { stack := [], locals := ls10, mem := mem }) := by
+    rw [show ([ .localGet 0, .i64Load offClock, .localGet 0, .i64Load offSunsetDuration, .i64Add,
+          .localTee 10, .localGet 0, .i64Load offClock, .i64LtU,
+          .ifElse .empty [.i64Const 0, .ret] [] ] : List WInstr) =
+        [.localGet 0] ++ ([.i64Load offClock] ++ ([.localGet 0] ++ ([.i64Load offSunsetDuration] ++
+        ([.i64Add] ++ ([.localTee 10] ++ ([.localGet 0] ++ ([.i64Load offClock] ++
+        ([.i64LtU] ++ [.ifElse .empty [.i64Const 0, .ret] []])))))))) from rfl]
+    rw [execInstrsAppend, execLocalGet mod fuel 0 _ h0]; dsimp only
+    rw [execInstrsAppend, execI64Load mod fuel offClock sPtr clk _ _ _ hSP32 hClk]; dsimp only
+    rw [execInstrsAppend, execLocalGet mod fuel 0 _ h0]; dsimp only
+    rw [execInstrsAppend, execI64Load mod fuel offSunsetDuration sPtr sun _ _ _ hSP32 hSun]; dsimp only
+    rw [execInstrsAppend, execI64AddWrap mod fuel clk sun]; dsimp only
+    rw [execInstrsAppend, execLocalTee mod fuel 10 (.i64 sumMod) [] ls ls10 mem hSet10]; dsimp only
+    rw [execInstrsAppend, execLocalGet mod fuel 0 _ h0_10]; dsimp only
+    rw [execInstrsAppend, execI64Load mod fuel offClock sPtr clk _ _ _ hSP32 hClk]; dsimp only
+    rw [execInstrsAppend, execI64LtU mod fuel sumMod clk [] ls10 mem hSumMod64 hClk64]; dsimp only
+    rw [u64AddLtIffGe clk sun hClk64 hSun64]
+    exact execIfElseBoolRetI64Val mod fuel (Nat.ble u64Mod (clk + sun)) 0 [] ls10 mem u64ModPos
+  refine ⟨ls10, h0_10, fun hLt => ?_, fun hGe => ?_⟩
+  · rw [hBase]
+    have hF : Nat.ble u64Mod (clk + sun) = false := by
+      cases h : Nat.ble u64Mod (clk + sun) with
+      | false => rfl
+      | true => exact False.elim (Nat.not_lt_of_ge ((natBleTrueIff _ _).mp h) hLt)
+    rw [hF]; rfl
+  · rw [hBase, (natBleTrueIff u64Mod (clk + sun)).mpr hGe]; rfl
+
+/-- **Action-level overflow fail-closed completeness (`#[]` zero-axiom):**
+For ALL validly encoded bounded `GovRuntimeState` and ALL 21 `GovAction` constructors, whenever
+`¬ govActionNoOverflow s a` (any per-action capacity cap or `u64` counter addition overflow),
+executing `gov_step_exec_bin` strictly returns `.ok [.i64 0] mem` with ZERO linear-memory writes. -/
+theorem verifiedGovExecWasm_actionOverflow_fails_closed
+    (fuel sPtr aPtr oPtr : Nat) (s : GovRuntimeState) (a : GovAction) (mem : WMem)
+    (hPages : 1 ≤ mem.pages)
+    (hS : memHasGovState mem sPtr s)
+    (hA : memHasGovAction mem aPtr a)
+    (hOEnd : oPtr + govStateSize ≤ govMemPageBytes)
+    (hDisjSO : sPtr + govStateSize ≤ oPtr ∨ oPtr + govStateSize ≤ sPtr)
+    (hDisjAO : aPtr + govActionSize ≤ oPtr ∨ oPtr + govStateSize ≤ aPtr)
+    (hFuel : govStepExecFuelBound ≤ fuel)
+    (hOv : ¬ govActionNoOverflow s a) :
+    execModule verifiedGovExecWasmModule fuel expBytesGovStepExecBin
+      [.i32 sPtr, .i32 aPtr, .i32 oPtr] mem = .ok [.i64 0] mem := by
+  have hSP32 := u32LeOfLePage (Nat.le_trans (Nat.le_add_right _ _) hS.1)
+  have hAP32 := u32LeOfLePage (Nat.le_trans (Nat.le_add_right _ _) hA.1)
+  have hClkL : loadU64LE mem (sPtr + offClock) = some s.clock := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hSeqL : loadU64LE mem (sPtr + offSeq) = some s.seq := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hEpL : loadU64LE mem (sPtr + offStageEpoch) = some s.stageEpoch := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hSunL : loadU64LE mem (sPtr + offSunsetDuration) = some s.brake.sunsetDuration := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hLinLe : s.worldFront.lineageAncestry.length ≤ maxLineage := by
+    rcases hS with ⟨_, _, h, _⟩; exact h
+  have hTaintLe : s.worldFront.taintSet.length ≤ maxTaints := by
+    rcases hS with ⟨_, _, _, h, _⟩; exact h
+  have hClrLe : s.worldFront.clearedTaints.length ≤ maxCleared := by
+    rcases hS with ⟨_, _, _, _, h, _⟩; exact h
+  have hLinLenL : loadU64LE mem (sPtr + offLineageLen) = some s.worldFront.lineageAncestry.length := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hTaintLenL : loadU64LE mem (sPtr + offTaintLen) = some s.worldFront.taintSet.length := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hClrLenL : loadU64LE mem (sPtr + offClearedLen) = some s.worldFront.clearedTaints.length := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hAudLenL : loadU64LE mem (sPtr + offAuditLen) = some s.auditDebts.length := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hUsedLenL : loadU64LE mem (sPtr + offUsedAidLen) = some s.usedAttemptIds.length := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hDepLenL : loadU64LE mem (sPtr + offDepRegLen) = some s.depRegistry.length := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hConsLenL : loadU64LE mem (sPtr + offConsumedLen) = some s.consumedReceipts.length := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hPendLenL : loadU64LE mem (sPtr + offPendingLen) = some s.pending.length := by
+    rcases hS with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, h, _⟩; exact h
+  have hDisp : ∀ body,
+      listGetOpt
+        [wasmAct0, wasmAct1, wasmAct2, wasmAct3, wasmAct4, wasmAct5, wasmAct6,
+         wasmAct7, wasmAct8, wasmAct9, wasmAct10, wasmAct11, wasmAct12, wasmAct13,
+         wasmAct14, wasmAct15, wasmAct16, wasmAct17, wasmAct18, wasmAct19, wasmAct20]
+        (actionTag a) = some body →
+      (∃ ls', execInstrs verifiedGovExecWasmModule fuel
+          { stack := [], locals := [.i32 sPtr, .i32 aPtr, .i32 oPtr, .i64 (actionTag a),
+                                    .i32 0, .i32 0, .i32 0, .i64 0, .i64 0, .i64 0, .i64 0], mem := mem }
+          body = .ret { stack := [.i64 0], locals := ls', mem := mem }) →
+      execModule verifiedGovExecWasmModule fuel expBytesGovStepExecBin
+        [.i32 sPtr, .i32 aPtr, .i32 oPtr] mem = .ok [.i64 0] mem := by
+    intro body hCase ⟨ls', hBody⟩
+    obtain ⟨_, _, _, hEq, hExec⟩ :=
+      execGovStepDispatch fuel sPtr aPtr oPtr s a mem hPages hS hA hOEnd hDisjSO hDisjAO hFuel
+        body _ hCase hBody ⟨0, mem, ls', rfl⟩
+    cases hEq
+    exact hExec
+  have hDisp0 : ∀ body,
+      listGetOpt
+        [wasmAct0, wasmAct1, wasmAct2, wasmAct3, wasmAct4, wasmAct5, wasmAct6,
+         wasmAct7, wasmAct8, wasmAct9, wasmAct10, wasmAct11, wasmAct12, wasmAct13,
+         wasmAct14, wasmAct15, wasmAct16, wasmAct17, wasmAct18, wasmAct19, wasmAct20]
+        (actionTag a) = some body →
+      execInstrs verifiedGovExecWasmModule fuel
+          { stack := [], locals := [.i32 sPtr, .i32 aPtr, .i32 oPtr, .i64 (actionTag a),
+                                    .i32 0, .i32 0, .i32 0, .i64 0, .i64 0, .i64 0, .i64 0], mem := mem }
+          body = .ret { stack := [.i64 0],
+                        locals := [.i32 sPtr, .i32 aPtr, .i32 oPtr, .i64 (actionTag a),
+                                   .i32 0, .i32 0, .i32 0, .i64 0, .i64 0, .i64 0, .i64 0], mem := mem } →
+      execModule verifiedGovExecWasmModule fuel expBytesGovStepExecBin
+        [.i32 sPtr, .i32 aPtr, .i32 oPtr] mem = .ok [.i64 0] mem :=
+    fun body hCase hBody => hDisp body hCase ⟨_, hBody⟩
+  cases a with
+  | registerDep depId ups auth =>
+    apply hDisp0 wasmAct0 rfl
+    have hEq : wasmAct0 =
+        wasmCheckActionArgBool offActArg1 ++
+        (wasmCheckActionDepsLen ++
+        ([ .localGet 0, .i64Load offDepRegLen, .i64Const maxDeps, .i64GeU,
+           .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        (wasmSeqOverflowCheck ++ _))) := rfl
+    rw [hEq, execInstrsAppend, execCheckActionArgBoolOk verifiedGovExecWasmModule fuel aPtr offActArg1 auth _ mem rfl hAP32 hA.2.2.2.2.1]; dsimp only
+    rw [execInstrsAppend, execCheckActionDepsLenOk verifiedGovExecWasmModule fuel aPtr ups _ mem rfl hAP32 hA.2.2.1 hA.2.2.2.2.2.1]; dsimp only
+    cases Nat.lt_or_ge s.depRegistry.length maxDeps with
+    | inr hGe =>
+      exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+        (execCapGeUGuardFail verifiedGovExecWasmModule fuel sPtr offDepRegLen s.depRegistry.length maxDeps _ mem rfl hSP32 hDepLenL (ltU64 maxDeps rfl) hGe)
+    | inl hLt =>
+      rw [execInstrsAppend, execCapGeUGuardOk verifiedGovExecWasmModule fuel sPtr offDepRegLen s.depRegistry.length maxDeps _ mem rfl hSP32 hDepLenL (ltU64 maxDeps rfl) hLt]; dsimp only
+      exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+        (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL (fun hSeq => hOv ⟨hLt, hSeq⟩))
+  | registerDepReject _ _ _ => exact False.elim (hOv trivial)
+  | fenceCommit aid deps =>
+    apply hDisp0 wasmAct2 rfl
+    have hSum64 : s.worldFront.lineageAncestry.length + deps.length < u64Mod :=
+      Nat.lt_of_le_of_lt (Nat.add_le_add hLinLe hA.2.2.1) (ltU64 (maxLineage + maxInnerDeps) rfl)
+    have hEq : wasmAct2 =
+        wasmCheckActionDepsLen ++
+        ([ .localGet 0, .i64Load offLineageLen, .localGet 1, .i64Load offActDepsLen, .i64Add,
+           .i64Const maxLineage, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        ([ .localGet 0, .i64Load offPendingLen, .i64Const maxPending, .i64GeU,
+           .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        ([ .localGet 0, .i64Load offUsedAidLen, .i64Const maxUsedAids, .i64GeU,
+           .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        (wasmSeqOverflowCheck ++ _)))) := rfl
+    rw [hEq, execInstrsAppend, execCheckActionDepsLenOk verifiedGovExecWasmModule fuel aPtr deps _ mem rfl hAP32 hA.2.2.1 hA.2.2.2.2.1]; dsimp only
+    cases Nat.lt_or_ge maxLineage (s.worldFront.lineageAncestry.length + deps.length) with
+    | inl hGt =>
+      exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+        (execSumGtUGuardFail verifiedGovExecWasmModule fuel 0 1 sPtr offLineageLen aPtr offActDepsLen s.worldFront.lineageAncestry.length deps.length maxLineage _ mem rfl rfl hSP32 hAP32 hLinLenL hA.2.2.2.2.1 hSum64 (ltU64 maxLineage rfl) hGt)
+    | inr hLe =>
+      rw [execInstrsAppend, execSumGtUGuardOk verifiedGovExecWasmModule fuel 0 1 sPtr offLineageLen aPtr offActDepsLen s.worldFront.lineageAncestry.length deps.length maxLineage _ mem rfl rfl hSP32 hAP32 hLinLenL hA.2.2.2.2.1 hSum64 (ltU64 maxLineage rfl) hLe]; dsimp only
+      cases Nat.lt_or_ge s.pending.length maxPending with
+      | inr hGeP =>
+        exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+          (execCapGeUGuardFail verifiedGovExecWasmModule fuel sPtr offPendingLen s.pending.length maxPending _ mem rfl hSP32 hPendLenL (ltU64 maxPending rfl) hGeP)
+      | inl hLtP =>
+        rw [execInstrsAppend, execCapGeUGuardOk verifiedGovExecWasmModule fuel sPtr offPendingLen s.pending.length maxPending _ mem rfl hSP32 hPendLenL (ltU64 maxPending rfl) hLtP]; dsimp only
+        cases Nat.lt_or_ge s.usedAttemptIds.length maxUsedAids with
+        | inr hGeU =>
+          exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+            (execCapGeUGuardFail verifiedGovExecWasmModule fuel sPtr offUsedAidLen s.usedAttemptIds.length maxUsedAids _ mem rfl hSP32 hUsedLenL (ltU64 maxUsedAids rfl) hGeU)
+        | inl hLtU =>
+          rw [execInstrsAppend, execCapGeUGuardOk verifiedGovExecWasmModule fuel sPtr offUsedAidLen s.usedAttemptIds.length maxUsedAids _ mem rfl hSP32 hUsedLenL (ltU64 maxUsedAids rfl) hLtU]; dsimp only
+          exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+            (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL (fun hSeq => hOv ⟨hLe, hLtP, hLtU, hSeq⟩))
+  | fenceReject => exact False.elim (hOv trivial)
+  | abortLocalQueue _ =>
+    apply hDisp0 wasmAct4 rfl
+    have hEq : wasmAct4 = wasmSeqOverflowCheck ++ _ := rfl
+    rw [hEq]
+    exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+      (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL hOv)
+  | dispatchToHost _ =>
+    apply hDisp0 wasmAct5 rfl
+    have hEq : wasmAct5 = wasmSeqOverflowCheck ++ _ := rfl
+    rw [hEq]
+    exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+      (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL hOv)
+  | dispatchTimeout _ =>
+    apply hDisp0 wasmAct6 rfl
+    have hEq : wasmAct6 = wasmSeqOverflowCheck ++ _ := rfl
+    rw [hEq]
+    exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+      (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL hOv)
+  | confirmAttempt aid deps tok =>
+    apply hDisp wasmAct7 rfl
+    have hSum64 : s.worldFront.lineageAncestry.length + deps.length < u64Mod :=
+      Nat.lt_of_le_of_lt (Nat.add_le_add hLinLe hA.2.2.1) (ltU64 (maxLineage + maxInnerDeps) rfl)
+    obtain ⟨ls1, hTokOk, hSet6, _, _⟩ :=
+      execCheckActionTokOk verifiedGovExecWasmModule fuel aPtr tok
+        [.i32 sPtr, .i32 aPtr, .i32 oPtr, .i64 7, .i32 0, .i32 0, .i32 0, .i64 0, .i64 0, .i64 0, .i64 0]
+        mem rfl hA.1 hA.2.2.2.2.2.2 rfl
+    have h0_1 : listGetOpt ls1 0 = some (.i32 sPtr) := (listGetOptSetNe _ ls1 6 0 _ hSet6 (by decide)).trans rfl
+    have h1_1 : listGetOpt ls1 1 = some (.i32 aPtr) := (listGetOptSetNe _ ls1 6 1 _ hSet6 (by decide)).trans rfl
+    refine ⟨ls1, ?_⟩
+    dsimp only [actionTag]
+    have hEq : wasmAct7 =
+        wasmCheckActionDepsLen ++
+        (wasmCheckActionTok ++
+        ([ .localGet 0, .i64Load offLineageLen, .localGet 1, .i64Load offActDepsLen, .i64Add,
+           .i64Const maxLineage, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        ([ .localGet 0, .i64Load offConsumedLen, .i64Const maxReceipts, .i64GeU,
+           .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        (wasmSeqOverflowCheck ++ _)))) := rfl
+    rw [hEq, execInstrsAppend, execCheckActionDepsLenOk verifiedGovExecWasmModule fuel aPtr deps _ mem rfl hAP32 hA.2.2.1 hA.2.2.2.2.1]; dsimp only
+    rw [execInstrsAppend, hTokOk]; dsimp only
+    cases Nat.lt_or_ge maxLineage (s.worldFront.lineageAncestry.length + deps.length) with
+    | inl hGt =>
+      exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+        (execSumGtUGuardFail verifiedGovExecWasmModule fuel 0 1 sPtr offLineageLen aPtr offActDepsLen s.worldFront.lineageAncestry.length deps.length maxLineage ls1 mem h0_1 h1_1 hSP32 hAP32 hLinLenL hA.2.2.2.2.1 hSum64 (ltU64 maxLineage rfl) hGt)
+    | inr hLe =>
+      rw [execInstrsAppend, execSumGtUGuardOk verifiedGovExecWasmModule fuel 0 1 sPtr offLineageLen aPtr offActDepsLen s.worldFront.lineageAncestry.length deps.length maxLineage ls1 mem h0_1 h1_1 hSP32 hAP32 hLinLenL hA.2.2.2.2.1 hSum64 (ltU64 maxLineage rfl) hLe]; dsimp only
+      cases Nat.lt_or_ge s.consumedReceipts.length maxReceipts with
+      | inr hGeC =>
+        exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+          (execCapGeUGuardFail verifiedGovExecWasmModule fuel sPtr offConsumedLen s.consumedReceipts.length maxReceipts ls1 mem h0_1 hSP32 hConsLenL (ltU64 maxReceipts rfl) hGeC)
+      | inl hLtC =>
+        rw [execInstrsAppend, execCapGeUGuardOk verifiedGovExecWasmModule fuel sPtr offConsumedLen s.consumedReceipts.length maxReceipts ls1 mem h0_1 hSP32 hConsLenL (ltU64 maxReceipts rfl) hLtC]; dsimp only
+        exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+          (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq ls1 mem h0_1 hSP32 hSeqL (fun hSeq => hOv ⟨hLe, hLtC, hSeq⟩))
+  | confirmReject _ _ _ => exact False.elim (hOv trivial)
+  | resolveUncertain aid deps hc pa =>
+    apply hDisp0 wasmAct9 rfl
+    dsimp only [actionTag]
+    let ls9 : List WVal := [.i32 sPtr, .i32 aPtr, .i32 oPtr, .i64 9,
+                            .i32 0, .i32 0, .i32 0, .i64 0, .i64 0, .i64 0, .i64 0]
+    have hSum64 : s.worldFront.lineageAncestry.length + deps.length < u64Mod :=
+      Nat.lt_of_le_of_lt (Nat.add_le_add hLinLe hA.2.2.1) (ltU64 (maxLineage + maxInnerDeps) rfl)
+    have hHcL : memHasBool mem (aPtr + offActArg1) hc := hA.2.2.2.2.1
+    have hPaL : memHasBool mem (aPtr + offActArg2) pa := hA.2.2.2.2.2.1
+    have hDepsLenL : loadU64LE mem (aPtr + offActDepsLen) = some deps.length := hA.2.2.2.2.2.2.1
+    have hEq : wasmAct9 =
+        wasmCheckActionArgBool offActArg1 ++
+        (wasmCheckActionArgBool offActArg2 ++
+        (wasmCheckActionDepsLen ++
+        ([.localGet 1] ++ ([.i64Load offActArg1] ++ ([.i64Const 1] ++ ([.i64Eq] ++
+        ([.ifElse .empty
+           [ .localGet 0, .i64Load offLineageLen, .localGet 1, .i64Load offActDepsLen, .i64Add,
+             .i64Const maxLineage, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [] ] []] ++
+        (wasmSeqOverflowCheck ++ _)))))))) := rfl
+    rw [hEq, execInstrsAppend, execCheckActionArgBoolOk verifiedGovExecWasmModule fuel aPtr offActArg1 hc ls9 mem rfl hAP32 hHcL]; dsimp only
+    rw [execInstrsAppend, execCheckActionArgBoolOk verifiedGovExecWasmModule fuel aPtr offActArg2 pa ls9 mem rfl hAP32 hPaL]; dsimp only
+    rw [execInstrsAppend, execCheckActionDepsLenOk verifiedGovExecWasmModule fuel aPtr deps ls9 mem rfl hAP32 hA.2.2.1 hDepsLenL]; dsimp only
+    rw [execInstrsAppend, execLocalGet verifiedGovExecWasmModule fuel 1 _ rfl]; dsimp only
+    rw [execInstrsAppend, execI64Load verifiedGovExecWasmModule fuel offActArg1 aPtr (boolToU64 hc) _ _ _ hAP32 hHcL]; dsimp only
+    rw [execInstrsAppend, execI64Const verifiedGovExecWasmModule fuel 1 _ (ltU64 1 rfl)]; dsimp only
+    rw [execInstrsAppend, execI64Eq verifiedGovExecWasmModule fuel (boolToU64 hc) 1 [] ls9 mem (loadU64LELt hHcL) (ltU64 1 rfl)]; dsimp only
+    cases hc with
+    | false =>
+      change execInstrs verifiedGovExecWasmModule fuel { stack := [.i32 0], locals := ls9, mem := mem } _ = _
+      have hIfFalse : execInstrs verifiedGovExecWasmModule fuel { stack := [.i32 0], locals := ls9, mem := mem }
+          [.ifElse .empty
+            [ .localGet 0, .i64Load offLineageLen, .localGet 1, .i64Load offActDepsLen, .i64Add,
+              .i64Const maxLineage, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [] ] []] =
+          .normal { stack := [], locals := ls9, mem := mem } := by
+        rw [execIfElseFalse verifiedGovExecWasmModule fuel 0 [] ls9 mem .empty _ [] rfl, execInstrsNil]; rfl
+      rw [execInstrsAppend, hIfFalse]; dsimp only
+      exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+        (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq ls9 mem rfl hSP32 hSeqL
+          (fun hSeq => hOv ⟨fun h => Bool.noConfusion h, hSeq⟩))
+    | true =>
+      change execInstrs verifiedGovExecWasmModule fuel { stack := [.i32 1], locals := ls9, mem := mem } _ = _
+      cases Nat.lt_or_ge maxLineage (s.worldFront.lineageAncestry.length + deps.length) with
+      | inl hGt =>
+        have hIfRet : execInstrs verifiedGovExecWasmModule fuel { stack := [.i32 1], locals := ls9, mem := mem }
+            [.ifElse .empty
+              [ .localGet 0, .i64Load offLineageLen, .localGet 1, .i64Load offActDepsLen, .i64Add,
+                .i64Const maxLineage, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [] ] []] =
+            .ret { stack := [.i64 0], locals := ls9, mem := mem } := by
+          rw [execIfElseTrue verifiedGovExecWasmModule fuel 1 [] ls9 mem .empty _ [] (condBoolNeZero rfl),
+              execSumGtUGuardFail verifiedGovExecWasmModule fuel 0 1 sPtr offLineageLen aPtr offActDepsLen s.worldFront.lineageAncestry.length deps.length maxLineage ls9 mem rfl rfl hSP32 hAP32 hLinLenL hDepsLenL hSum64 (ltU64 maxLineage rfl) hGt]
+          rfl
+        exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _ hIfRet
+      | inr hLe =>
+        have hIfNorm : execInstrs verifiedGovExecWasmModule fuel { stack := [.i32 1], locals := ls9, mem := mem }
+            [.ifElse .empty
+              [ .localGet 0, .i64Load offLineageLen, .localGet 1, .i64Load offActDepsLen, .i64Add,
+                .i64Const maxLineage, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [] ] []] =
+            .normal { stack := [], locals := ls9, mem := mem } := by
+          rw [execIfElseTrue verifiedGovExecWasmModule fuel 1 [] ls9 mem .empty _ [] (condBoolNeZero rfl),
+              execSumGtUGuardOk verifiedGovExecWasmModule fuel 0 1 sPtr offLineageLen aPtr offActDepsLen s.worldFront.lineageAncestry.length deps.length maxLineage ls9 mem rfl rfl hSP32 hAP32 hLinLenL hDepsLenL hSum64 (ltU64 maxLineage rfl) hLe]
+          rfl
+        rw [execInstrsAppend, hIfNorm]; dsimp only
+        exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+          (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq ls9 mem rfl hSP32 hSeqL
+            (fun hSeq => hOv ⟨fun _ => hLe, hSeq⟩))
+  | lateRefute _ _ =>
+    apply hDisp0 wasmAct10 rfl
+    have hEq : wasmAct10 =
+        [ .localGet 0, .i64Load offTaintLen, .i64Const maxTaints, .i64GeU,
+          .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        ([ .localGet 0, .i64Load offAuditLen, .i64Const maxAudits, .i64GeU,
+           .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        (wasmSeqOverflowCheck ++ _)) := rfl
+    rw [hEq]
+    cases Nat.lt_or_ge s.worldFront.taintSet.length maxTaints with
+    | inr hGeT =>
+      exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+        (execCapGeUGuardFail verifiedGovExecWasmModule fuel sPtr offTaintLen s.worldFront.taintSet.length maxTaints _ mem rfl hSP32 hTaintLenL (ltU64 maxTaints rfl) hGeT)
+    | inl hLtT =>
+      rw [execInstrsAppend, execCapGeUGuardOk verifiedGovExecWasmModule fuel sPtr offTaintLen s.worldFront.taintSet.length maxTaints _ mem rfl hSP32 hTaintLenL (ltU64 maxTaints rfl) hLtT]; dsimp only
+      cases Nat.lt_or_ge s.auditDebts.length maxAudits with
+      | inr hGeA =>
+        exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+          (execCapGeUGuardFail verifiedGovExecWasmModule fuel sPtr offAuditLen s.auditDebts.length maxAudits _ mem rfl hSP32 hAudLenL (ltU64 maxAudits rfl) hGeA)
+      | inl hLtA =>
+        rw [execInstrsAppend, execCapGeUGuardOk verifiedGovExecWasmModule fuel sPtr offAuditLen s.auditDebts.length maxAudits _ mem rfl hSP32 hAudLenL (ltU64 maxAudits rfl) hLtA]; dsimp only
+        exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+          (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL (fun hSeq => hOv ⟨hLtT, hLtA, hSeq⟩))
+  | reconciliationCut _ auth =>
+    apply hDisp0 wasmAct11 rfl
+    have hSum64 : s.worldFront.clearedTaints.length + s.worldFront.taintSet.length < u64Mod :=
+      Nat.lt_of_le_of_lt (Nat.add_le_add hClrLe hTaintLe) (ltU64 (maxCleared + maxTaints) rfl)
+    have hEq : wasmAct11 =
+        wasmCheckActionArgBool offActArg1 ++
+        ([ .localGet 0, .i64Load offLineageLen, .i64Const maxLineage, .i64GeU,
+           .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        ([ .localGet 0, .i64Load offClearedLen, .localGet 0, .i64Load offTaintLen, .i64Add,
+           .i64Const maxCleared, .i64GtU, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        (wasmSeqOverflowCheck ++ _))) := rfl
+    rw [hEq, execInstrsAppend, execCheckActionArgBoolOk verifiedGovExecWasmModule fuel aPtr offActArg1 auth _ mem rfl hAP32 hA.2.2.2]; dsimp only
+    cases Nat.lt_or_ge s.worldFront.lineageAncestry.length maxLineage with
+    | inr hGeL =>
+      exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+        (execCapGeUGuardFail verifiedGovExecWasmModule fuel sPtr offLineageLen s.worldFront.lineageAncestry.length maxLineage _ mem rfl hSP32 hLinLenL (ltU64 maxLineage rfl) hGeL)
+    | inl hLtL =>
+      rw [execInstrsAppend, execCapGeUGuardOk verifiedGovExecWasmModule fuel sPtr offLineageLen s.worldFront.lineageAncestry.length maxLineage _ mem rfl hSP32 hLinLenL (ltU64 maxLineage rfl) hLtL]; dsimp only
+      cases Nat.lt_or_ge maxCleared (s.worldFront.clearedTaints.length + s.worldFront.taintSet.length) with
+      | inl hGtC =>
+        exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+          (execSumGtUGuardFail verifiedGovExecWasmModule fuel 0 0 sPtr offClearedLen sPtr offTaintLen s.worldFront.clearedTaints.length s.worldFront.taintSet.length maxCleared _ mem rfl rfl hSP32 hSP32 hClrLenL hTaintLenL hSum64 (ltU64 maxCleared rfl) hGtC)
+      | inr hLeC =>
+        rw [execInstrsAppend, execSumGtUGuardOk verifiedGovExecWasmModule fuel 0 0 sPtr offClearedLen sPtr offTaintLen s.worldFront.clearedTaints.length s.worldFront.taintSet.length maxCleared _ mem rfl rfl hSP32 hSP32 hClrLenL hTaintLenL hSum64 (ltU64 maxCleared rfl) hLeC]; dsimp only
+        exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+          (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL (fun hSeq => hOv ⟨hLtL, hLeC, hSeq⟩))
+  | invokeBrake =>
+    apply hDisp wasmAct12 rfl
+    obtain ⟨ls10, h0_10, hAddOk, hAddFail⟩ :=
+      execAddWrapLtUGuard verifiedGovExecWasmModule fuel sPtr s.clock s.brake.sunsetDuration
+        [.i32 sPtr, .i32 aPtr, .i32 oPtr, .i64 12, .i32 0, .i32 0, .i32 0, .i64 0, .i64 0, .i64 0, .i64 0]
+        mem rfl hSP32 hClkL hSunL rfl
+    refine ⟨ls10, ?_⟩
+    dsimp only [actionTag]
+    have hEq : wasmAct12 =
+        [ .localGet 0, .i64Load offClock, .localGet 0, .i64Load offSunsetDuration, .i64Add,
+          .localTee 10, .localGet 0, .i64Load offClock, .i64LtU,
+          .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        (wasmSeqOverflowCheck ++ _) := rfl
+    rw [hEq]
+    cases Nat.lt_or_ge (s.clock + s.brake.sunsetDuration) u64Mod with
+    | inr hGe =>
+      exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _ (hAddFail hGe)
+    | inl hLt =>
+      rw [execInstrsAppend, hAddOk hLt]; dsimp only
+      exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+        (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq ls10 mem h0_10 hSP32 hSeqL (fun hSeq => hOv ⟨hLt, hSeq⟩))
+  | invokeBrakeReject => exact False.elim (hOv trivial)
+  | revokeVote _ =>
+    apply hDisp0 wasmAct14 rfl
+    have hEq : wasmAct14 = wasmSeqOverflowCheck ++ _ := rfl
+    rw [hEq]
+    exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+      (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL hOv)
+  | sunsetRelease =>
+    apply hDisp0 wasmAct15 rfl
+    have hEq : wasmAct15 = wasmSeqOverflowCheck ++ _ := rfl
+    rw [hEq]
+    exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+      (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL hOv)
+  | humanReauthorize hs =>
+    apply hDisp0 wasmAct16 rfl
+    have hEq : wasmAct16 = wasmCheckActionArgBool offActArg0 ++ (wasmSeqOverflowCheck ++ _) := rfl
+    rw [hEq, execInstrsAppend, execCheckActionArgBoolOk verifiedGovExecWasmModule fuel aPtr offActArg0 hs _ mem rfl hAP32 hA.2.2]; dsimp only
+    exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+      (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL hOv)
+  | migrate =>
+    apply hDisp0 wasmAct17 rfl
+    have hEq : wasmAct17 =
+        [ .localGet 0, .i64Load offStageEpoch, .i64Const 1, .i64Add, .i64Eqz,
+          .ifElse .empty [.i64Const 0, .ret] [] ] ++
+        (wasmSeqOverflowCheck ++ _) := rfl
+    rw [hEq]
+    cases Nat.lt_or_ge (s.stageEpoch + 1) u64Mod with
+    | inr hGeEp =>
+      exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+        (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offStageEpoch s.stageEpoch _ mem rfl hSP32 hEpL (Nat.not_lt_of_ge hGeEp))
+    | inl hLtEp =>
+      rw [execInstrsAppend, execU64SuccGuardOk verifiedGovExecWasmModule fuel sPtr offStageEpoch s.stageEpoch _ mem rfl hSP32 hEpL hLtEp]; dsimp only
+      exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+        (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL (fun hSeq => hOv ⟨hLtEp, hSeq⟩))
+  | migrateReject => exact False.elim (hOv trivial)
+  | amendObligation _ _ _ consent =>
+    apply hDisp0 wasmAct19 rfl
+    have hEq : wasmAct19 = wasmCheckActionArgBool offActArg3 ++ (wasmSeqOverflowCheck ++ _) := rfl
+    rw [hEq, execInstrsAppend, execCheckActionArgBoolOk verifiedGovExecWasmModule fuel aPtr offActArg3 consent _ mem rfl hAP32 hA.2.2.2.2.2]; dsimp only
+    exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+      (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offSeq s.seq _ mem rfl hSP32 hSeqL hOv)
+  | clockTick =>
+    apply hDisp0 wasmAct20 rfl
+    have hEq : wasmAct20 =
+        [ .localGet 0, .i64Load offClock, .i64Const 1, .i64Add, .i64Eqz,
+          .ifElse .empty [.i64Const 0, .ret] [] ] ++ _ := rfl
+    rw [hEq]
+    exact execInstrsRetMatch verifiedGovExecWasmModule fuel _ _ _ _
+      (execU64SuccGuardFail verifiedGovExecWasmModule fuel sPtr offClock s.clock _ mem rfl hSP32 hClkL hOv)
+
 end Dao.Alignment.Runtime.GovExecWasmModule
