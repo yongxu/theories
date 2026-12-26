@@ -122,6 +122,7 @@ import Dao.Alignment.Evidence.SeasonReward
 import Dao.Alignment.Quantitative.CoGovernance
 import Dao.Alignment.Quantitative.ReflectiveAgency
 import Dao.Alignment.Quantitative.ProjectedReport
+import Dao.Alignment.Quantitative.NonConcentratedAuditors
 import Dao.Alignment.Quantitative.ContactHistory
 import Dao.Alignment.Quantitative.ContextualProgress
 import Dao.Alignment.Quantitative.MarketRegimeDynamics
