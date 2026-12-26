@@ -31,6 +31,7 @@ kind = "unittest"
 allowed_skips = 3
 files = [
   "formal/scripts/test_check_anchor_registry.py",
+  "formal/scripts/test_check_spine_contract.py",
   "formal/scripts/test_in_slot.py",
   "formal/scripts/test_lean_build.py",
   "formal/scripts/test_prune_stale_oleans.py",
