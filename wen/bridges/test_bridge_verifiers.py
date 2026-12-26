@@ -72,6 +72,8 @@ class CacheDirAndSafetyTests(unittest.TestCase):
                         mod.ensure_safe_cache_dir(REPO / "formal" / ".cache", fake_formal)
                     with self.assertRaises(mod.BridgeError):
                         mod.ensure_safe_cache_dir(REPO, fake_formal)
+                    with self.assertRaises(mod.BridgeError):
+                        mod.ensure_safe_cache_dir(REPO / ".cache" / "wen-bridges", fake_formal)
 
 
 class CacheKeyInvalidationTests(unittest.TestCase):
@@ -435,7 +437,8 @@ class SelectionParallelAndOnlyLedgerSafetyTests(unittest.TestCase):
     def test_only_mode_refuses_to_overwrite_full_ledger_end_to_end_mocked(self) -> None:
         """End-to-end mocked general main() with --only MUST NOT overwrite ledger and prints [PARTIAL]."""
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+            root = Path(tmp) / "repo"
+            cache_dir = Path(tmp) / "cache"
             formal = root / "formal"
             (formal / ".lake" / "build" / "lib" / "lean" / "Dao").mkdir(parents=True)
             (formal / "lean-toolchain").write_text("leanprover/lean4:v4.30.0-rc2\n", encoding="utf-8")
@@ -463,7 +466,6 @@ class SelectionParallelAndOnlyLedgerSafetyTests(unittest.TestCase):
             ledger_path = gdir / "general_bridges_ledger.json"
             sentinel = '{"sentinel":"DO_NOT_OVERWRITE"}\n'
             ledger_path.write_text(sentinel, encoding="utf-8")
-            cache_dir = root / "cache"
 
             def fake_lean_process(formal_arg, lean_bin, base_lp, lroot, module, report_dir, *, extra_paths=(), num_threads=None):
                 src = lroot / Path(*module.split(".")).with_suffix(".lean")
@@ -609,7 +611,8 @@ class SelectionParallelAndOnlyLedgerSafetyTests(unittest.TestCase):
     def test_classic_corrupt_cache_fallback_and_only_ledger_safety_mocked(self) -> None:
         """End-to-end mocked classic main(): cache hit, corrupt-cache fallback, and --only safety."""
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+            root = Path(tmp) / "repo"
+            cache_dir = Path(tmp) / "cache"
             formal = root / "formal"
             (formal / ".lake" / "build" / "lib" / "lean" / "Dao").mkdir(parents=True)
             (formal / "lean-toolchain").write_text("leanprover/lean4:v4.30.0-rc2\n", encoding="utf-8")
@@ -645,7 +648,6 @@ class SelectionParallelAndOnlyLedgerSafetyTests(unittest.TestCase):
             ledger_path.parent.mkdir(parents=True)
             sentinel = '{"sentinel":"CLASSIC_DO_NOT_OVERWRITE"}\n'
             ledger_path.write_text(sentinel, encoding="utf-8")
-            cache_dir = root / "cache"
 
             def fake_lean_process(
                 formal_arg, toolchain, lroot, module, report_dir, *,

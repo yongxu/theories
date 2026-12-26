@@ -108,8 +108,9 @@ def ensure_safe_cache_dir(cache_dir: Path, formal: Path) -> Path:
     for forbidden in (formal_res, repo_formal_res):
         if resolved == forbidden or forbidden in resolved.parents:
             raise BridgeError("cache directory must not be inside formal/: " + str(resolved))
-    if resolved == REPO.resolve():
-        raise BridgeError("cache directory must not be the repository root: " + str(resolved))
+    repo_res = REPO.resolve()
+    if resolved == repo_res or repo_res in resolved.parents:
+        raise BridgeError("cache directory must not be inside the repository: " + str(resolved))
     return resolved
 
 
@@ -340,13 +341,14 @@ def load_olean_cache(
             or not isinstance(olean_sha, str)
         ):
             raise ValueError("invalid olean metadata")
-        if olean_path.stat().st_size != olean_size:
+        olean_bytes = olean_path.read_bytes()
+        if len(olean_bytes) != olean_size:
             raise ValueError("olean size mismatch")
-        actual_sha = sha256(olean_path)
+        actual_sha = sha256_bytes(olean_bytes)
         if actual_sha != olean_sha:
             raise ValueError("olean sha256 mismatch")
         dst_olean.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(olean_path, dst_olean)
+        dst_olean.write_bytes(olean_bytes)
         return stdout, actual_sha
     except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
         print(
@@ -451,13 +453,14 @@ def load_bridge_cache(
                 or not isinstance(olean_sha, str)
             ):
                 raise ValueError("invalid olean metadata")
-            if olean_path.stat().st_size != olean_size:
+            olean_bytes = olean_path.read_bytes()
+            if len(olean_bytes) != olean_size:
                 raise ValueError("olean size mismatch")
-            actual_olean_sha = sha256(olean_path)
+            actual_olean_sha = sha256_bytes(olean_bytes)
             if actual_olean_sha != olean_sha:
                 raise ValueError("olean sha256 mismatch")
             dst_olean.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(olean_path, dst_olean)
+            dst_olean.write_bytes(olean_bytes)
         return {
             "stdout": stdout,
             "reports": parsed_reports,
