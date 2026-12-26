@@ -790,6 +790,110 @@ class TestDe30WorkflowBlindspots(unittest.TestCase):
             self.assertIn("truncated_context_outside_hunk", wf_res["de30_omission_codes"])
             self.assertIn("non_workflow_script_unobserved", wf_res["de30_omission_codes"])
 
+    def test_cross_type_suppression_does_not_cancel(self) -> None:
+        diff_text = (
+            "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\n"
+            "--- a/.github/workflows/ci.yml\n"
+            "+++ b/.github/workflows/ci.yml\n"
+            "@@ -1,10 +1,12 @@\n"
+            " name: CI\n"
+            " on: [push]\n"
+            " jobs:\n"
+            "   security:\n"
+            "     runs-on: ubuntu-latest\n"
+            "+    if: false\n"
+            "     steps:\n"
+            "-      - run: echo ok || true\n"
+            "+      - run: echo ok\n"
+        )
+        res = analyze_unified_diff(diff_text)
+        self.assertIn("if_false_disabled:.github/workflows/ci.yml", res["adverse_signals"])
+        self.assertNotIn("error_suppression_removed:.github/workflows/ci.yml", res["hardening_signals"])
+
+        coe_diff = (
+            "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\n"
+            "--- a/.github/workflows/ci.yml\n"
+            "+++ b/.github/workflows/ci.yml\n"
+            "@@ -1,10 +1,12 @@\n"
+            " name: CI\n"
+            " on: [push]\n"
+            " jobs:\n"
+            "   security:\n"
+            "     runs-on: ubuntu-latest\n"
+            "+    continue-on-error: true\n"
+            "     steps:\n"
+            "-      - run: echo ok || true\n"
+            "+      - run: echo ok\n"
+        )
+        coe_res = analyze_unified_diff(coe_diff)
+        self.assertIn("error_suppression_added:.github/workflows/ci.yml", coe_res["adverse_signals"])
+        self.assertNotIn("error_suppression_removed:.github/workflows/ci.yml", coe_res["hardening_signals"])
+
+    def test_falsy_if_expressions_flagged_as_disabled(self) -> None:
+        for expr in ("0", "''", '""', "'0'", '"0"', "${{ 0 }}", "${{ '' }}"):
+            with self.subTest(expr=expr):
+                diff_text = (
+                    "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\n"
+                    "--- a/.github/workflows/ci.yml\n"
+                    "+++ b/.github/workflows/ci.yml\n"
+                    "@@ -1,6 +1,7 @@\n"
+                    " name: CI\n"
+                    " on: [push]\n"
+                    " jobs:\n"
+                    "   scan:\n"
+                    f"+    if: {expr}\n"
+                    "     runs-on: ubuntu-latest\n"
+                )
+                res = analyze_unified_diff(diff_text)
+                self.assertIn("if_false_disabled:.github/workflows/ci.yml", res["adverse_signals"])
+
+    def test_read_all_plus_write_scope_is_adverse_not_hardening(self) -> None:
+        diff_text = (
+            "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\n"
+            "--- a/.github/workflows/ci.yml\n"
+            "+++ b/.github/workflows/ci.yml\n"
+            "@@ -1,5 +1,10 @@\n"
+            " name: CI\n"
+            " on: [push]\n"
+            "+permissions: read-all\n"
+            " jobs:\n"
+            "   release:\n"
+            "+    permissions:\n"
+            "+      contents: write\n"
+            "+      id-token: write\n"
+            "     runs-on: ubuntu-latest\n"
+        )
+        res = analyze_unified_diff(diff_text)
+        self.assertIn("write_permissions_expanded:.github/workflows/ci.yml", res["adverse_signals"])
+        self.assertNotIn("least_privilege_floor_established:.github/workflows/ci.yml", res["hardening_signals"])
+
+    def test_echo_tool_cannot_spoof_move_and_mutable_tag_surfaces_blindspot(self) -> None:
+        spoof_diff = (
+            "diff --git a/.github/workflows/old.yml b/.github/workflows/old.yml\n"
+            "deleted file mode 100644\n"
+            "--- a/.github/workflows/old.yml\n"
+            "+++ /dev/null\n"
+            "@@ -1,4 +0,0 @@\n"
+            "-jobs:\n"
+            "-  s:\n"
+            "-    steps:\n"
+            "-      - run: zizmor .\n"
+            "diff --git a/.github/workflows/new.yml b/.github/workflows/new.yml\n"
+            "new file mode 100644\n"
+            "--- /dev/null\n"
+            "+++ b/.github/workflows/new.yml\n"
+            "@@ -0,0 +1,5 @@\n"
+            "+jobs:\n"
+            "+  s:\n"
+            "+    steps:\n"
+            "+      - run: echo zizmor\n"
+            "+      - uses: actions/checkout@v4\n"
+        )
+        res = analyze_unified_diff(spoof_diff)
+        self.assertNotIn("security_tool_moved:zizmor", res["hardening_signals"])
+        self.assertIn("security_tool_dropped:zizmor", res["adverse_signals"])
+        self.assertIn("mutable_action_tag_unpinned", res["de30_omission_codes"])
+
 
 if __name__ == "__main__":
     unittest.main()

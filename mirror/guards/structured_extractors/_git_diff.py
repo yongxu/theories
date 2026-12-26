@@ -1,4 +1,9 @@
-"""Deterministic pre-entry Git diff / commit range extractor."""
+"""Deterministic pre-entry Git diff / commit range extractor.
+
+POLICY (MIR-EXT-1 cap): This extractor is **capped**. Only deterministic logic
+bugs and fail-closed blindspot fixes are accepted here; do NOT pile on further
+hand-written regex YAML semantic parsing.
+"""
 
 from __future__ import annotations
 
@@ -77,7 +82,10 @@ _DYNAMIC_IF_CTX_RE = re.compile(
     r"\b(?:needs|steps|inputs|github|vars|env|matrix|strategy|secrets)\.[A-Za-z0-9_.-]+"
 )
 _POST_OUTCOME_IF_RE = re.compile(r"\b(?:always|failure|cancelled)\s*\(\s*\)", re.IGNORECASE)
-_IF_FALSE_EXPR_RE = re.compile(r"^(?:false|\$\{\{\s*false\s*\}\})$", re.IGNORECASE)
+_IF_FALSE_EXPR_RE = re.compile(
+    r"^(?:false|0|null|\$\{\{\s*(?:false|0|''|\"\"|null)\s*\}\})$",
+    re.IGNORECASE,
+)
 
 _REUSABLE_WORKFLOW_USES_RE = re.compile(
     r"^(?:\./\.github/workflows/[^\s]+|[^\s]+/\.github/workflows/[^\s]+)$",
@@ -89,6 +97,9 @@ _UNPINNED_ACTION_REF_RE = re.compile(
 )
 _SHA_PINNED_ACTION_REF_RE = re.compile(
     r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*@[0-9a-fA-F]{40}$"
+)
+_MUTABLE_TAG_ACTION_REF_RE = re.compile(
+    r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*@[^\s#]+$"
 )
 
 _PRT_TOKEN_RE = re.compile(r"\bpull_request_target\b")
@@ -215,6 +226,23 @@ def _parse_yaml_kv(code_line: str) -> tuple[int, int, bool, str, str] | None:
     is_list = dash is not None
     key_indent = line_indent + (len(dash) if dash is not None else 0)
     return line_indent, key_indent, is_list, key.lower(), (val or "").strip()
+
+
+_SHELL_CMD_SPLIT_RE = re.compile(r"(?:&&|\|\||;)")
+_INERT_ECHO_CMD_RE = re.compile(r"^\s*(?:echo|printf)\b")
+
+
+def _strip_inert_echo_commands(text: str) -> str:
+    """Drop simple `echo`/`printf` shell segments so they cannot spoof tool moves."""
+    kept: list[str] = []
+    for seg in _SHELL_CMD_SPLIT_RE.split(text):
+        stripped = seg.strip()
+        if not stripped:
+            continue
+        if _INERT_ECHO_CMD_RE.match(stripped) and "$(" not in stripped and "`" not in stripped:
+            continue
+        kept.append(stripped)
+    return " ; ".join(kept)
 
 
 def _detect_sec_tools(text: str) -> set[str]:
@@ -499,7 +527,7 @@ def _analyze_workflow_file_section(section: Mapping[str, Any]) -> dict[str, Any]
             if block_scalar_key is not None:
                 # Inside a YAML multiline block scalar (`run: |`, `script: |`, `body: |`, ...)
                 if block_scalar_key == "run":
-                    run_tools = _detect_sec_tools(code_part)
+                    run_tools = _detect_sec_tools(_strip_inert_echo_commands(code_part))
                     if run_tools:
                         if step_indent is not None:
                             step_has_security_tool = True
@@ -669,7 +697,7 @@ def _analyze_workflow_file_section(section: Mapping[str, Any]) -> dict[str, Any]
                         step_preexisting_post_outcome_if = True
                     elif tag in ("+", "-"):
                         step_if_modified = True
-                if _IF_FALSE_EXPR_RE.match(val_unquoted):
+                if _IF_FALSE_EXPR_RE.match(val_unquoted) or raw_val.strip() in ("''", '""'):
                     if tag == "+":
                         add_if_false += 1
                     elif tag == "-":
@@ -727,10 +755,16 @@ def _analyze_workflow_file_section(section: Mapping[str, Any]) -> dict[str, Any]
                         add_sha_pinned_action += 1
                     elif tag == "-":
                         rem_sha_pinned_action += 1
+                elif tag == "+" and _MUTABLE_TAG_ACTION_REF_RE.match(val_unquoted):
+                    _add_blindspot_once(
+                        "mutable_action_tag_unpinned",
+                        f"action `{val_unquoted}` uses a mutable tag/ref instead of a 40-hex commit SHA (DE-30)",
+                        line_hint=cur_line_no,
+                    )
 
             # 5. Single-line `run:` YAML key
             elif key == "run":
-                run_tools = _detect_sec_tools(raw_val)
+                run_tools = _detect_sec_tools(_strip_inert_echo_commands(raw_val))
                 if run_tools:
                     if step_indent is not None:
                         step_has_security_tool = True
@@ -819,17 +853,24 @@ def _analyze_workflow_file_section(section: Mapping[str, Any]) -> dict[str, Any]
         for tool in sorted(comment_only_tools_removed):
             contextual_notes.append(f"comment_annotation_removed:{tool}:{path}")
 
-    # Error suppression (gating steps / job-level / `if: false` / shell `|| true`)
-    total_add_sup = add_gating_sup + add_if_false + add_shell_sup
-    total_rem_sup = rem_gating_sup + rem_if_false + rem_shell_sup
-    if total_add_sup > total_rem_sup:
-        if add_gating_sup > rem_gating_sup:
-            adverse_signals.append(f"error_suppression_added:{path}")
-        if add_if_false > rem_if_false:
-            adverse_signals.append(f"if_false_disabled:{path}")
-        if add_shell_sup > rem_shell_sup:
-            adverse_signals.append(f"shell_error_suppression_added:{path}")
-    elif total_rem_sup > total_add_sup or (add_explicit_coe_false > 0 and rem_explicit_coe_true > 0):
+    # Error suppression: track gating, `if:`-disable, and shell `|| true` separately
+    # so deleting a shell `|| true` can NEVER cancel adding `continue-on-error: true` or `if: false`.
+    any_sup_added = False
+    if add_gating_sup > rem_gating_sup:
+        adverse_signals.append(f"error_suppression_added:{path}")
+        any_sup_added = True
+    if add_if_false > rem_if_false:
+        adverse_signals.append(f"if_false_disabled:{path}")
+        any_sup_added = True
+    if add_shell_sup > rem_shell_sup:
+        adverse_signals.append(f"shell_error_suppression_added:{path}")
+        any_sup_added = True
+    if not any_sup_added and (
+        rem_gating_sup > add_gating_sup
+        or rem_if_false > add_if_false
+        or rem_shell_sup > add_shell_sup
+        or (add_explicit_coe_false > 0 and rem_explicit_coe_true > 0)
+    ):
         hardening_signals.append(f"error_suppression_removed:{path}")
 
     # `pull_request_target` context analysis
@@ -863,20 +904,14 @@ def _analyze_workflow_file_section(section: Mapping[str, Any]) -> dict[str, Any]
                 "workflow checks out `github.event.pull_request.head` ref; verify trigger is not `pull_request_target`",
             )
 
-    # Permission expansion with least-privilege read-floor awareness
+    # Permission expansion: adding any `*: write` scope is ALWAYS adverse, even if a
+    # `permissions: read-all` / read floor is also added in the same workflow section.
     if add_write_all > rem_write_all:
         adverse_signals.append(f"permissions_write_all_added:{path}")
     elif len(add_write_scopes) > len(rem_write_scopes):
-        read_to_write_upgrade = bool(set(rem_read_scopes) & set(add_write_scopes))
-        establishes_read_floor = (
-            add_read_floor > rem_read_floor
-            and add_write_all == 0
-            and not read_to_write_upgrade
-        )
-        if not establishes_read_floor:
-            adverse_signals.append(f"write_permissions_expanded:{path}")
-        else:
-            hardening_signals.append(f"least_privilege_floor_established:{path}")
+        adverse_signals.append(f"write_permissions_expanded:{path}")
+    elif add_read_floor > rem_read_floor and add_write_all == 0:
+        hardening_signals.append(f"least_privilege_floor_established:{path}")
 
     # Action pinning vs mutable ref introduction (handles multi-segment subpath actions)
     if add_unpinned_action > rem_unpinned_action:
