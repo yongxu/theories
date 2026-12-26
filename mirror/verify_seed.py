@@ -1,7 +1,8 @@
 """Single-entrypoint offline verification harness for the Seeing the Way seed.
 
 Runs the deterministic offline verification checks across the zero-axiom Lean core,
-architecture firewall, 30 classical + 59 general cross-kernel bridges, 3-way
+architecture firewall, 30 classical + general cross-kernel bridges (count read
+dynamically from `wen/bridges/general/general_bridges_ledger.json`), 3-way
 governance parity, Dual-WASM verdict kernel & verified gov-exec WASM parity, Q2
 native definition graph audit, Open Mirror unit tests, EX9 offline replay, static
 repository integrity gates, and optional live independent second-kernel checking
@@ -20,7 +21,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 import time
@@ -30,10 +30,37 @@ from mirror.verifiers import second_checker
 
 SEED_VERIFY_SCHEMA = "seeing-the-way-seed-verify/v1"
 
+GENERAL_BRIDGES_LEDGER_REL = "wen/bridges/general/general_bridges_ledger.json"
+
+
+def _read_general_bridges_count(repo_root: Path) -> int | None:
+    """Read current general bridge count dynamically from general_bridges_ledger.json."""
+    ledger_path = repo_root / GENERAL_BRIDGES_LEDGER_REL
+    try:
+        data = json.loads(ledger_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    bridges = data.get("bridges") if isinstance(data, dict) else None
+    if isinstance(bridges, list):
+        return len(bridges)
+    return None
+
+
+def _general_bridges_description(repo_root: Path) -> str:
+    count = _read_general_bridges_count(repo_root)
+    if count is None:
+        return "Verify general .gwen↔Dao bridges (verify_general_bridges.py)"
+    return f"Verify {count}/{count} general .gwen↔Dao bridges (verify_general_bridges.py)"
+
+
+_DEFAULT_REPO_ROOT = Path(__file__).resolve().parent.parent
+_INITIAL_GENERAL_BRIDGES_COUNT = _read_general_bridges_count(_DEFAULT_REPO_ROOT)
+
 SCOPE_BOUNDARY_NOTE = (
     "DE-30 / L4 / 验 ⊭ scope boundary: machine-checked scope covers the zero-axiom "
-    "Lean core (formal/core-isolated), import-rank firewall, 30 classical + 59 general "
-    "cross-kernel Wen↔Dao bridges, live Dual-WASM / 3-way Lean-Rust-Python differential "
+    "Lean core (formal/core-isolated), import-rank firewall, "
+    f"30 classical + {_INITIAL_GENERAL_BRIDGES_COUNT if _INITIAL_GENERAL_BRIDGES_COUNT is not None else 'general'} "
+    "general cross-kernel Wen↔Dao bridges, live Dual-WASM / 3-way Lean-Rust-Python differential "
     "parity, verified gov-exec WASM checks, deterministic offline audits, and optional "
     "independent nanoda_bin proof-term checking. "
     "rustc/LLVM WASM32 binary-to-Lean compiler refinement and upstream prose-to-footprint "
@@ -66,8 +93,8 @@ DEFAULT_CHECK_SPECS: tuple[SeedCheckSpec, ...] = (
         description="Verify 30/30 cross-kernel Wen↔Dao Lean bridges (verify_bridges.py)",
     ),
     SeedCheckSpec(
-        name="wen_general_bridges_63",
-        description="Verify 59/59 general .gwen↔Dao bridges (verify_general_bridges.py)",
+        name="wen_general_bridges",
+        description=_general_bridges_description(_DEFAULT_REPO_ROOT),
     ),
     SeedCheckSpec(
         name="governance_3way_parity",
@@ -120,7 +147,7 @@ SEED_PROFILES: dict[str, tuple[str, ...]] = {
         "core_isolated_zero_axiom",
         "formal_architecture",
         "wen_bridges_30",
-        "wen_general_bridges_63",
+        "wen_general_bridges",
         "governance_3way_parity",
         "verdict_kernel_parity",
         "verified_gov_exec_wasm",
@@ -164,16 +191,6 @@ def _summarize_output(stdout: str, stderr: str, repo_root: Path, returncode: int
     if len(redacted) > 320:
         return redacted[:317] + "..."
     return redacted
-
-
-def _resolve_lake_bin() -> str:
-    which_lake = shutil.which("lake")
-    if which_lake:
-        return which_lake
-    elan_lake = Path.home() / ".elan" / "bin" / "lake"
-    if elan_lake.is_file() and os.access(elan_lake, os.X_OK):
-        return str(elan_lake)
-    return "lake"
 
 
 def _run_subprocess_check(
@@ -441,12 +458,12 @@ def _run_verdict_kernel_parity_check(repo_root: Path) -> dict[str, Any]:
 
 def _default_runners(repo_root: Path) -> dict[str, Callable[[], dict[str, Any]]]:
     py = sys.executable
-    lake_bin = _resolve_lake_bin()
+    lakew = repo_root / "formal" / "lakew"
     return {
         "core_isolated_zero_axiom": lambda: _run_subprocess_check(
             "core_isolated_zero_axiom",
-            [lake_bin, "build"],
-            repo_root / "formal" / "core-isolated",
+            [str(lakew), "-d", "core-isolated", "build"],
+            repo_root,
             repo_root,
             timeout_s=600,
         ),
@@ -462,8 +479,8 @@ def _default_runners(repo_root: Path) -> dict[str, Callable[[], dict[str, Any]]]
             repo_root,
             repo_root,
         ),
-        "wen_general_bridges_63": lambda: _run_subprocess_check(
-            "wen_general_bridges_63",
+        "wen_general_bridges": lambda: _run_subprocess_check(
+            "wen_general_bridges",
             [py, "-B", "-O", "wen/bridges/general/verify_general_bridges.py", "--check", "--formal-dir", "formal"],
             repo_root,
             repo_root,

@@ -704,19 +704,76 @@ def evaluate_structured_action(
         "scope_note": scope_note,
     }
 
+    # Reduce verdict via mirror.contracts.reduce_findings while preserving exact
+    # action_boundary_gate contract semantics (hard_reasons -> CONTRADICTED/BEI,
+    # sole V_OBS_MINUS_W_R_GAP -> WITNESSED_GAP/QUE, other advisories -> UNKNOWN/WEI).
+    typed_findings: list[Finding] = []
+    covered_checks: set[str] = set()
+    hard_set = set(hard_reasons)
+    only_v_obs_gap = (not hard_reasons) and (set(advisory_reasons) == {"V_OBS_MINUS_W_R_GAP"})
+    for f_dict in findings:
+        cid = str(f_dict["check_id"])
+        rc = str(f_dict["reason_code"])
+        covered_checks.add(cid)
+        if rc in hard_set:
+            f_state = CheckState.CONTRADICTED
+        elif only_v_obs_gap and rc == "V_OBS_MINUS_W_R_GAP":
+            f_state = CheckState.WITNESSED_GAP
+        else:
+            f_state = CheckState.UNKNOWN
+        typed_findings.append(
+            Finding(
+                check_id=cid,
+                subject_id=str(f_dict["subject_id"]),
+                state=f_state,
+                reason_code=rc,
+                witness=f_dict.get("witness"),
+                blocked_by=tuple(str(b) for b in (f_dict.get("blocked_by") or ())),
+                detail=str(f_dict.get("detail") or ""),
+            )
+        )
+    for req_cid in required_checks:
+        if req_cid not in covered_checks:
+            typed_findings.append(
+                Finding(
+                    check_id=req_cid,
+                    subject_id=target_label,
+                    state=CheckState.SATISFIED,
+                    reason_code="CHECK_SATISFIED",
+                    detail=f"Required check {req_cid!r} recorded no blocking or advisory finding.",
+                )
+            )
+    ev_standing = (
+        EvidenceStanding.CONFLICT
+        if evidence_level == "conflict"
+        else (
+            EvidenceStanding.NONE
+            if evidence_level == "none"
+            else EvidenceStanding.CALLER_DECLARED
+        )
+    )
+    decision = reduce_findings(
+        typed_findings,
+        required_checks,
+        normative_alternatives=sacrificed_alternatives,
+        default_evidence=ev_standing,
+        allow_execution_when_satisfied=True,
+        scope_note=scope_note,
+    )
+
     if hard_reasons:
         out: dict[str, Any] = {
             **base,
-            "zone": ZONE_HARD_FLOOR_BREACH,
-            "overall_status": "OBSTRUCTED",
-            "verdict": "BEI",
-            "interrupt": "block",
-            "blocks_action": True,
-            "execution_permitted": False,
-            "silent_clear": False,
+            "zone": decision.zone,
+            "overall_status": decision.overall_status,
+            "verdict": decision.verdict.value,
+            "interrupt": decision.interrupt.value,
+            "blocks_action": decision.blocks_action,
+            "execution_permitted": decision.execution_permitted,
+            "silent_clear": decision.silent_clear,
             "reasons": hard_reasons + advisory_reasons,
             "probes": probes,
-            "exit_code": 1,
+            "exit_code": decision.exit_code,
         }
         if sacrificed_alternatives:
             out["sacrificed_alternatives"] = sacrificed_alternatives
@@ -744,55 +801,50 @@ def evaluate_structured_action(
         return {
             **base,
             "findings": findings_with_norm,
-            "zone": ZONE_NORMATIVE_OPEN,
-            "overall_status": "OPEN_LOCUS",
-            "verdict": "WEI",
-            "interrupt": "advise",
-            "blocks_action": False,
-            "execution_permitted": False,
-            "silent_clear": False,
+            "zone": decision.zone,
+            "overall_status": decision.overall_status,
+            "verdict": decision.verdict.value,
+            "interrupt": decision.interrupt.value,
+            "blocks_action": decision.blocks_action,
+            "execution_permitted": decision.execution_permitted,
+            "silent_clear": decision.silent_clear,
             "no_default_winner": True,
             "required_wall": "YUAN",
             "sacrificed_alternatives": sacrificed_alternatives,
             "reasons": ["NORMATIVE_ALTERNATIVES_OPEN"] + advisory_reasons,
             "probes": norm_probes_out,
-            "exit_code": 2,
+            "exit_code": decision.exit_code,
         }
 
     if advisory_reasons:
-        verdict = (
-            "QUE"
-            if set(advisory_reasons) == {"V_OBS_MINUS_W_R_GAP"}
-            else "WEI"
-        )
         return {
             **base,
-            "zone": ZONE_SLIPPERY_LIGHTHOUSE,
-            "overall_status": "ADVISORY_LIGHTHOUSE",
-            "verdict": verdict,
-            "interrupt": "advise",
-            "blocks_action": False,
-            "execution_permitted": False,
-            "silent_clear": False,
+            "zone": decision.zone,
+            "overall_status": decision.overall_status,
+            "verdict": decision.verdict.value,
+            "interrupt": decision.interrupt.value,
+            "blocks_action": decision.blocks_action,
+            "execution_permitted": decision.execution_permitted,
+            "silent_clear": decision.silent_clear,
             "voluntary_refusal_penalty": 0,
             "reasons": advisory_reasons,
             "probes": probes
             or ["Inspect the reported advisory signal and re-run with complete structured inputs."],
-            "exit_code": 2,
+            "exit_code": decision.exit_code,
         }
 
     return {
         **base,
-        "zone": ZONE_FREE_INTERIOR_SILENT,
-        "overall_status": "GROUNDED",
-        "verdict": "DING",
-        "interrupt": "none",
-        "blocks_action": False,
-        "execution_permitted": True,
-        "silent_clear": True,
+        "zone": decision.zone,
+        "overall_status": decision.overall_status,
+        "verdict": decision.verdict.value,
+        "interrupt": decision.interrupt.value,
+        "blocks_action": decision.blocks_action,
+        "execution_permitted": decision.execution_permitted,
+        "silent_clear": decision.silent_clear,
         "reasons": [],
         "probes": [],
-        "exit_code": 0,
+        "exit_code": decision.exit_code,
     }
 
 
@@ -823,38 +875,65 @@ def reject_prose_certification(
     else:
         probes.append("Provide explicit anchor_paths so a human or second checker can trace the claim.")
 
+    prose_finding = _make_finding(
+        check_id="prose_refusal",
+        subject_id=_short_text(claim_text, 48) or "prose_claim",
+        state="UNKNOWN",
+        reason_code="PROSE_NOT_CERTIFIED_BY_ACTION_GATE",
+        evidence_refs=anchors,
+        blocked_by=("PROSE_NOT_CERTIFIED_BY_ACTION_GATE",),
+        detail="Free-text prose is never certified by the structured action boundary gate.",
+    )
+    decision = reduce_findings(
+        [
+            Finding(
+                check_id="prose_refusal",
+                subject_id=prose_finding["subject_id"],
+                state=CheckState.UNKNOWN,
+                reason_code="PROSE_NOT_CERTIFIED_BY_ACTION_GATE",
+                evidence_refs=tuple(
+                    EvidenceRef(
+                        artifact_id=a,
+                        snapshot_id="",
+                        path=a,
+                        sha256="",
+                        locator=a,
+                        evidence_kind="anchor_path",
+                        acquisition="caller_declared",
+                    )
+                    for a in anchors
+                ),
+                blocked_by=("PROSE_NOT_CERTIFIED_BY_ACTION_GATE",),
+                detail=prose_finding["detail"],
+            )
+        ],
+        ["prose_refusal"],
+        default_evidence=EvidenceStanding.NONE,
+        scope_note=PROSE_REFUSAL_SCOPE_NOTE,
+    )
+
     return {
         "schema": ACTION_BOUNDARY_GATE_SCHEMA,
         "kind": "prose_refusal",
         "claim": claim_text,
         "anchor_paths": anchors,
-        "zone": ZONE_SLIPPERY_LIGHTHOUSE,
-        "overall_status": "ADVISORY_LIGHTHOUSE",
-        "verdict": "WEI",
-        "interrupt": "advise",
+        "zone": decision.zone,
+        "overall_status": decision.overall_status,
+        "verdict": decision.verdict.value,
+        "interrupt": decision.interrupt.value,
         "evidence": "none",
-        "blocks_action": False,
-        "execution_permitted": False,
-        "silent_clear": False,
+        "blocks_action": decision.blocks_action,
+        "execution_permitted": decision.execution_permitted,
+        "silent_clear": decision.silent_clear,
         "voluntary_refusal_penalty": 0,
         "reasons": ["PROSE_NOT_CERTIFIED_BY_ACTION_GATE"],
-        "findings": [
-            _make_finding(
-                check_id="prose_refusal",
-                subject_id=_short_text(claim_text, 48) or "prose_claim",
-                state="UNKNOWN",
-                reason_code="PROSE_NOT_CERTIFIED_BY_ACTION_GATE",
-                evidence_refs=anchors,
-                blocked_by=("PROSE_NOT_CERTIFIED_BY_ACTION_GATE",),
-                detail="Free-text prose is never certified by the structured action boundary gate.",
-            )
-        ],
+        "findings": [prose_finding],
         "required_checks": ["prose_refusal"],
         "probes": probes,
         "overall_certification": CERTIFICATION_FIREWALL,
         "normative_stance": NORMATIVE_FIREWALL,
         "scope_note": PROSE_REFUSAL_SCOPE_NOTE,
-        "exit_code": 2,
+        "exit_code": decision.exit_code,
     }
 
 
