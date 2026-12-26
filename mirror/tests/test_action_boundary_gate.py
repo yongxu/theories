@@ -54,7 +54,7 @@ from mirror.reversible_undo_verifier import (
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 CORPUS_V5_PATH = REPO_ROOT / "empirical" / "mirror" / "boundary-gate-v5" / "corpus_boundary_v5.json"
-GATE_MODULE_PATH = REPO_ROOT / "mirror" / "guards" / "action_boundary_gate.py"
+GATE_MODULE_PATH = REPO_ROOT / "mirror" / "guards" / "action_boundary_gate" / "__init__.py"
 TEST_MODULE_PATH = Path(__file__).resolve()
 
 
@@ -90,7 +90,7 @@ def _replay_corpus_case(case: dict, action_type: str | None = None) -> dict:
 
 class TestActionBoundaryGateHygiene(unittest.TestCase):
     def test_ast_zero_floats_and_zero_bare_asserts(self) -> None:
-        for path in (GATE_MODULE_PATH, REPO_ROOT / "mirror/guards/command_text.py", TEST_MODULE_PATH):
+        for path in (*sorted((REPO_ROOT / "mirror" / "guards" / "action_boundary_gate").glob("*.py")), REPO_ROOT / "mirror/guards/command_text.py", TEST_MODULE_PATH):
             source = path.read_text(encoding="utf-8")
             tree = ast.parse(source, filename=str(path))
             bare_asserts = [node.lineno for node in ast.walk(tree) if isinstance(node, ast.Assert)]

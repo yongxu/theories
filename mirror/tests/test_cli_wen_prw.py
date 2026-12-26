@@ -32,7 +32,7 @@ from mirror.tests.test_prw_phi import _contains_float_obj, _sample_intake_spec
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TEST_PATH = Path(__file__).resolve()
-CLI_PATH = Path(REPO_ROOT, "mirror", "cli.py")
+CLI_PATH = Path(REPO_ROOT, "mirror", "cli", "__init__.py")
 MCP_PATH = Path(REPO_ROOT, "mirror", "mcp_server.py")
 SAMPLE_SHA = "b" * 64
 

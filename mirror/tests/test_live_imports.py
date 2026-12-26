@@ -157,12 +157,19 @@ class TestLiveImportsBan(unittest.TestCase):
     def test_live_modules_contain_zero_bare_asserts_in_entrypoints(self) -> None:
         for fname in (
             "__init__.py",
-            "cli.py",
+            "cli/__init__.py",
+            "cli/_parser.py",
+            "cli/_audit_cmds.py",
+            "cli/_calc_cmds.py",
+            "cli/_wen_cmds.py",
+            "cli/_prose_cmds.py",
             "mcp_server.py",
             "web_ui.py",
             "contracts.py",
             "verifiers/claim_check.py",
-            "guards/action_boundary_gate.py",
+            "guards/action_boundary_gate/__init__.py",
+            "guards/action_boundary_gate/_policy.py",
+            "guards/action_boundary_gate/_specs.py",
         ):
             p = MIRROR_DIR / fname
             tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))

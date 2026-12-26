@@ -118,10 +118,10 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
             REPO_ROOT / "mirror" / "verifiers" / "machine_check_log.py",
             REPO_ROOT / "mirror" / "verifiers" / "empirical_status.py",
             REPO_ROOT / "mirror" / "verifiers" / "empirical_receipt_verifier.py",
-            REPO_ROOT / "mirror" / "verifiers" / "receipt_adapters.py",
+            *sorted((REPO_ROOT / "mirror" / "verifiers" / "receipt_adapters").glob("*.py")),
             REPO_ROOT / "mirror" / "verifiers" / "evidence_packet.py",
             REPO_ROOT / "mirror" / "verifiers" / "claim_check.py",
-            REPO_ROOT / "mirror" / "guards" / "action_boundary_gate.py",
+            *sorted((REPO_ROOT / "mirror" / "guards" / "action_boundary_gate").glob("*.py")),
             Path(__file__).resolve(),
         )
         for p in paths:

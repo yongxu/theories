@@ -54,7 +54,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 M3_PROPOSER_PATH = Path(REPO_ROOT, "mirror", "wen", "m3_proposer.py")
 WORKBENCH_M3_PATH = Path(REPO_ROOT, "mirror", "wen", "workbench_m3.py")
 WORKBENCH_PATH = Path(REPO_ROOT, "mirror", "wen", "workbench.py")
-CLI_PATH = Path(REPO_ROOT, "mirror", "cli.py")
+CLI_PATH = Path(REPO_ROOT, "mirror", "cli", "__init__.py")
 TEST_PATH = Path(__file__).resolve()
 
 
