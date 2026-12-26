@@ -178,13 +178,13 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertLessEqual(reexports, self.LIVE_MODULES)
         self.assertEqual(st["covered_leaf_modules"], len(self.LIVE_MODULES - reexports))
         self.assertEqual(st["live_leaf_modules"], len(self.LIVE_MODULES - reexports))
-        self.assertEqual(st["dynamics"], 231)
+        self.assertEqual(st["dynamics"], 235)
         self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(st["anchors_verified"], st["anchors_checked"])
         self.assertGreaterEqual(st["anchors_checked"], 1269)
-        self.assertEqual(st["dynamic_relations"], 385)
+        self.assertEqual(st["dynamic_relations"], 398)
         self.assertEqual(st["isolated_dynamics"], 0)
-        self.assertEqual(st["non_wasm_dynamics"], 226)
+        self.assertEqual(st["non_wasm_dynamics"], 230)
         self.assertGreaterEqual(st["combined_exact_dynamics"], st["exact_primitive_dynamics"])
         self.assertTrue((ATLAS_ROOT / "laws.json").is_file(), "laws.json must exist in repo")
         self.assertTrue((ATLAS_ROOT / "lowering_contracts.json").is_file(), "lowering_contracts.json must exist in repo")
@@ -206,7 +206,7 @@ class AtlasRepoTest(unittest.TestCase):
                 "L2_combinator": 53,
                 "L3_law": 51,
                 "L4_contract": 6,
-                "unrepresented": 4,
+                "unrepresented": 8,
             },
         )
         # Every L2 entry rests on a name made for it, not on a word Chinese already had.

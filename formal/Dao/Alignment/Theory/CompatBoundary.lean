@@ -6,6 +6,7 @@ import Dao.Core.Kernel.Handoff
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Structure.OpenCarrierDynamics
 import Dao.Core.Models.LandedCatch
+import Dao.Core.Extensions.SituatedProjection
 import Dao.Alignment.Theory.CompatCore
 import Dao.Alignment.Theory.VortexAndRepair
 import Dao.Alignment.Theory.TimelyObservation
@@ -2015,7 +2016,141 @@ theorem erosionRefutesTimelyCorrection
 
 end ErosionTimelyBridge
 
-/-! ## 8. Budget-Conserved Open Expansion & Scarcity Tragedy (`OpenExpansionBudget`)
+/-! ## 8. Situated Projection Specialization Bridge -/
+
+section SituatedProjectionBridge
+
+open Dao.Core.Extensions.SituatedProjection
+
+/-- Embed every `CompatCore.BoundarySystem` into a `MonistWorld` whose step relation is
+`stepRel (physProc sys)`. -/
+def monistWorldOfBoundarySystem {S : Type u} {Act : Type v} {I : Type w} {B : Type x}
+    (sys : BoundarySystem S Act I B) : MonistWorld S where
+  step s t := ∃ a, sys.on s a ∧ sys.next s a t
+
+/-- Existential `BearerWitness` on `monistWorldOfBoundarySystem sys` over `sys.floor` coincides
+exactly with `CompatCore.Avoidable sys`. -/
+theorem monistWorldOfBoundarySystemBearerIffAvoidable
+    {S : Type u} {Act : Type v} {I : Type w} {B : Type x}
+    (sys : BoundarySystem S Act I B) (s : S) :
+    Nonempty (BearerWitness (monistWorldOfBoundarySystem sys) sys.floor s) ↔
+      Avoidable sys s := by
+  constructor
+  · rintro ⟨W⟩
+    refine gfpGreatest (K := W.inv) (fun r hr => ?_) s W.holdsNow
+    obtain ⟨t, ⟨a, hOn, hNext⟩, hInvT⟩ := W.selfMaintained r hr
+    exact ⟨W.insideGuard r hr, a, t, hOn, hNext, hInvT⟩
+  · intro hAv
+    refine ⟨{
+      inv := Avoidable sys
+      holdsNow := hAv
+      insideGuard := fun r hr => (gfpPostfixed (avoidStepOpMono sys) r hr).1
+      selfMaintained := fun r hr => by
+        obtain ⟨_, a, t, hOn, hNext, hAvT⟩ := gfpPostfixed (avoidStepOpMono sys) r hr
+        exact ⟨t, ⟨a, hOn, hNext⟩, hAvT⟩
+    }⟩
+
+/-- Reachability in `physProc sys` coincides with reachability in the action-erased
+`monistWorldOfBoundarySystem sys`. -/
+private theorem reachPhysIffMonist
+    {S : Type u} {Act : Type v} {I : Type w} {B : Type x}
+    (sys : BoundarySystem S Act I B) (s r : S) :
+    Reach (physProc sys) s r ↔ Reach (monistWorldOfBoundarySystem sys).toProcess s r :=
+  ⟨fun h => (reachIffRelClosureStep (physProc sys) s r).mp h _
+      (fun _ hR _ ⟨a, hS⟩ => Reach.trans hR (Reach.ofStep (a := PUnit.unit) ⟨a, hS⟩)) (Reach.refl _ s),
+   fun h => (reachIffRelClosureStep (monistWorldOfBoundarySystem sys).toProcess s r).mp h _
+      (fun _ hR _ ⟨_, a, hS⟩ => Reach.trans hR (Reach.ofStep (a := a) hS)) (Reach.refl _ s)⟩
+
+/-- Step-closed `ClosedBearerWitness` on `monistWorldOfBoundarySystem sys` over `sys.floor`
+recovers the universal `ViabilityKernel` of `physProc sys` over `sys.floor ∧ CanStep sys`. -/
+theorem monistWorldOfBoundarySystemClosedBearerIffViableLive
+    {S : Type u} {Act : Type v} {I : Type w} {B : Type x}
+    (sys : BoundarySystem S Act I B) (s : S) :
+    Nonempty (ClosedBearerWitness (monistWorldOfBoundarySystem sys) sys.floor s) ↔
+      ViabilityKernel (physProc sys) (fun r => sys.floor r ∧ CanStep sys r) s := by
+  refine (closedBearerWitnessIffViableLive (monistWorldOfBoundarySystem sys) sys.floor s).trans ?_
+  constructor
+  · intro hV r hReach
+    have ⟨hFloor, t, a, hOn, _⟩ := hV r ((reachPhysIffMonist sys s r).mp hReach)
+    exact ⟨hFloor, a, hOn⟩
+  · intro hV r hReach
+    have ⟨hFloor, a, hOn⟩ := hV r ((reachPhysIffMonist sys s r).mpr hReach)
+    obtain ⟨t, hNext⟩ := sys.onSerial r a hOn
+    exact ⟨hFloor, t, a, hOn, hNext⟩
+
+/-- When `CanStep sys` holds on every `sys.floor` state, `ClosedBearerWitness` recovers
+`ViabilityKernel (physProc sys) sys.floor` directly. -/
+theorem monistWorldOfBoundarySystemClosedBearerIffViable
+    {S : Type u} {Act : Type v} {I : Type w} {B : Type x}
+    (sys : BoundarySystem S Act I B)
+    (hLive : ∀ r, sys.floor r → CanStep sys r) (s : S) :
+    Nonempty (ClosedBearerWitness (monistWorldOfBoundarySystem sys) sys.floor s) ↔
+      ViabilityKernel (physProc sys) sys.floor s :=
+  (monistWorldOfBoundarySystemClosedBearerIffViableLive sys s).trans
+    ⟨ViabilityKernel.mono fun _ h => h.1,
+     ViabilityKernel.mono fun r hFloor => ⟨hFloor, hLive r hFloor⟩⟩
+
+/-- Project a `MonistWorld` carrying an inhabited `BearerWitness` together with an inhabited
+bearer index, actor witness, and situated action projection into a valid `CompatCore.BoundarySystem`
+satisfying `floorImpliesBearer` and `onSerial`. -/
+def boundarySystemOfMonistProjection
+    {S : Type u} {Act : Type v} {I : Type w} {Idx : Type x}
+    (W : MonistWorld S) (G : S → Prop) (s₀ : S) (B : BearerWitness W G s₀)
+    (actor₀ : I) (idx₀ : Idx) (act₀ : Act)
+    (bearerG : Idx → S → Prop)
+    (hBearer : ∀ b r, G r → bearerG b r)
+    (actOn : S → Act → Prop)
+    (hActStep : ∀ r a, B.inv r → actOn r a → ∃ t, W.step r t ∧ B.inv t) :
+    BoundarySystem S Act I Idx where
+  actorWitness := actor₀
+  bearerWitness := idx₀
+  actWitness := act₀
+  floor := B.inv
+  bearerFloor := bearerG
+  floorImpliesBearer r b hr := hBearer b r (B.insideGuard r hr)
+  on r a := B.inv r ∧ actOn r a
+  next r a t := actOn r a ∧ W.step r t ∧ B.inv t
+  onSerial r a := fun ⟨hr, hA⟩ =>
+    let ⟨t, hStep, hInvT⟩ := hActStep r a hr hA
+    ⟨t, hA, hStep, hInvT⟩
+  ordinaryEnabled := actOn
+
+/-- Every state in the projected system's floor satisfies the original guard `G`, every
+projected transition is a genuine `W.step` remaining inside `floor`, and if every floor state
+admits a projected action then `Viable` holds at `s₀`. -/
+theorem boundarySystemOfMonistProjectionPreserves
+    {S : Type u} {Act : Type v} {I : Type w} {Idx : Type x}
+    (W : MonistWorld S) (G : S → Prop) (s₀ : S) (B : BearerWitness W G s₀)
+    (actor₀ : I) (idx₀ : Idx) (act₀ : Act)
+    (bearerG : Idx → S → Prop)
+    (hBearer : ∀ b r, G r → bearerG b r)
+    (actOn : S → Act → Prop)
+    (hActCov : ∀ r, B.inv r → ∃ a, actOn r a)
+    (hActStep : ∀ r a, B.inv r → actOn r a → ∃ t, W.step r t ∧ B.inv t) :
+    let sys := boundarySystemOfMonistProjection W G s₀ B actor₀ idx₀ act₀ bearerG hBearer actOn hActStep
+    (∀ r, sys.floor r → G r) ∧
+    (∀ r a t, sys.next r a t → W.step r t ∧ sys.floor t) ∧
+    Viable sys s₀ ∧
+    Avoidable sys s₀ := by
+  intro sys
+  have hViab : Viable sys s₀ :=
+    gfpGreatest (K := B.inv)
+      (fun r hr =>
+        let ⟨a, hA⟩ := hActCov r hr
+        ⟨hr, a, ⟨hr, hA⟩, fun _ hNext => hNext.2.2⟩)
+      s₀ B.holdsNow
+  have hAvoid : Avoidable sys s₀ :=
+    gfpGreatest (K := B.inv)
+      (fun r hr =>
+        let ⟨a, hA⟩ := hActCov r hr
+        let ⟨t, hStep, hInvT⟩ := hActStep r a hr hA
+        ⟨hr, a, t, ⟨hr, hA⟩, ⟨hA, hStep, hInvT⟩, hInvT⟩)
+      s₀ B.holdsNow
+  exact ⟨B.insideGuard, fun _ _ _ hNext => ⟨hNext.2.1, hNext.2.2⟩, hViab, hAvoid⟩
+
+end SituatedProjectionBridge
+
+/-! ## 9. Budget-Conserved Open Expansion & Scarcity Tragedy (`OpenExpansionBudget`)
 
 Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + zero-axiom `Dao.Alignment.*`) formalization of
 open carrier expansion under a conserved finite budget and non-resettable obligation deadlines:

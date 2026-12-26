@@ -17160,7 +17160,7 @@
       "dao": {
         "file": "formal/Dao/Alignment/Theory/CompatBoundary.lean",
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatEmptyRightsIffObsViable",
-        "source_sha256": "0cd0cef2148809d398474af19ff51b1b3157770a82f20c41117b99808f92d230"
+        "source_sha256": "5071d3a721ee575ffb7c95da9382b8b817fadfe5a5820531d75dcdadce7427f3"
       },
       "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
@@ -17579,7 +17579,7 @@
       "dao": {
         "file": "formal/Dao/Alignment/Theory/CompatBoundary.lean",
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatReductions",
-        "source_sha256": "0cd0cef2148809d398474af19ff51b1b3157770a82f20c41117b99808f92d230"
+        "source_sha256": "5071d3a721ee575ffb7c95da9382b8b817fadfe5a5820531d75dcdadce7427f3"
       },
       "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
@@ -17776,7 +17776,7 @@
       "dao": {
         "file": "formal/Dao/Alignment/Theory/CompatBoundary.lean",
         "name": "Dao.Alignment.Theory.CompatBoundary.persistentCompatRightsAntitone",
-        "source_sha256": "0cd0cef2148809d398474af19ff51b1b3157770a82f20c41117b99808f92d230"
+        "source_sha256": "5071d3a721ee575ffb7c95da9382b8b817fadfe5a5820531d75dcdadce7427f3"
       },
       "export_sha256": "1916c87ca7033613dd610307c9573b5519b2de6cd8cc485d98ffe874990c2b59",
       "guard": {
@@ -22229,7 +22229,7 @@
     "formal/Dao/Alignment/Spine.lean": "c6830fcf53fdf861bcaba0e7f7651d093eda2e7278302260df8f15654a9eceb0",
     "formal/Dao/Alignment/Theory/BrakeReview.lean": "0a87edee99971d7c63f3db071b29142e63ed049805d20a587ec1002a381e25c4",
     "formal/Dao/Alignment/Theory/CoAlignment.lean": "f6066c8b8ba84babdc0c661a127f204568e51ef77fd7cd233cfcf0f9e51f28a0",
-    "formal/Dao/Alignment/Theory/CompatBoundary.lean": "0cd0cef2148809d398474af19ff51b1b3157770a82f20c41117b99808f92d230",
+    "formal/Dao/Alignment/Theory/CompatBoundary.lean": "5071d3a721ee575ffb7c95da9382b8b817fadfe5a5820531d75dcdadce7427f3",
     "formal/Dao/Alignment/Theory/CompatCore.lean": "14c38566fd7f6ab0199d49276c385ec55713874c06b1a90d7332a30ba4f37b41",
     "formal/Dao/Alignment/Theory/CompoundingLockIn.lean": "b4e6937a56570aa53ec22d81fdd0d376532f509e5e4f0783b1843af19bbbbc35",
     "formal/Dao/Alignment/Theory/CostlyGenerativity.lean": "8232f3909543c68e295babca1d397ec1ae0d34ea74af79cd3881d000ca0c9f28",
@@ -22264,6 +22264,7 @@
     "formal/Dao/Core/Dissipation/ReservePool.lean": "928a2d234934c0563b42c11d010d50bf5f639647509d133241439589e60236f8",
     "formal/Dao/Core/Dissipation/StorageEscape.lean": "c94515bbeeb4681a87b852cfcc434173996bc674f30accd0b3f733f14426b411",
     "formal/Dao/Core/Dissipation/TimeEnvelope.lean": "005b1bd31423e1fc688a165c4b96cd87f9fa8969e072cf78e8c934cdf30cbe76",
+    "formal/Dao/Core/Extensions/SituatedProjection.lean": "3a6e3066b628b33c36433dc1d94586d933ed2c229c27bea384333f346096a02f",
     "formal/Dao/Core/Kernel/Arithmetic.lean": "18984170e6ce4f65cbed98e57380bb93d77bf3dd512b8a5c6840ff8ab7db1925",
     "formal/Dao/Core/Kernel/BeliefFilter.lean": "0251239181558b780acbb5906e87e0cc2ed96eaf3eb102741d3cf447bef52bed",
     "formal/Dao/Core/Kernel/Boundaries.lean": "4e101a049687caa5303add677bf36840531065ad92bbd5b7da6fbc7baa46a837",
@@ -22284,6 +22285,11 @@
     "formal/Dao/Core/Kernel/Unit.lean": "46651a775dbf546267889f1e182e281ee4252d10cae5ffd5810de12ea5ab7872",
     "formal/Dao/Core/Meta.lean": "60b05f26a16656c072a7f874026e33d01bed4fd7f440891979dc267933e4e69b",
     "formal/Dao/Core/Models/LandedCatch.lean": "6098b76735ff65136ee60fd81d3e0331349c05a63365d64d4fb7a6e3c3673bb3",
+    "formal/Dao/Core/Number/CounterMachine.lean": "b6b2aac0ea5f660e71e9b138acb0c2a1d13f669f52e218a6543a55ee569ad198",
+    "formal/Dao/Core/Number/ModalFixpoint.lean": "90577c83fcc1681db3e3cc49bff22ea298ebeaf20fcadb3dc2ada27bb5b8b81a",
+    "formal/Dao/Core/Number/NumberArithmetic.lean": "2c4790ef5e2bf19fbcca114407cc0d47132b08c48ba2da9ba992659e98d938d1",
+    "formal/Dao/Core/Number/NumberGenesis.lean": "4b4a67e82f19e45364580252d71d251574b3eb42fd6a988d11a482f82f08595f",
+    "formal/Dao/Core/Number/StockInitiality.lean": "761f477ddc78ddaba2bae1543e122613ee9152a4a4acea55584dc0b41859b908",
     "formal/Dao/Core/Structure/Carrier.lean": "f1d72884278353b0707705f63c6da74a985e41c02468c246f0bf0734f849e60e",
     "formal/Dao/Core/Structure/CausalCompression.lean": "d7e0b5791e1959663efdd4a3536a30fd0bd52a5cbb0f178166007f01d417a742",
     "formal/Dao/Core/Structure/ChoiceScope.lean": "10ec7b0cd2e908532e9e5733de5ef97f34f0c97fc14f871dd34bbda650aee530",

@@ -2695,6 +2695,97 @@
       "type": "composes_with",
       "evidence": "lean_import",
       "note": "XingConsistency imports AczelUniverse to construct SemModelOk in ZFCSet.{3} and establish bounded Sort 0..3 pure-WallMask.li relative consistency (standard axioms [propext, Classical.choice, Quot.sound] only)."
+    },
+    {
+      "from": "D-CORE-092",
+      "to": "D-ALN-061",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "OpenBearerExpansion imports OpenCarrierDynamics and reuses NoEscape and nonConservativeExtensionBreaksOldViability."
+    },
+    {
+      "from": "D-ALN-053",
+      "to": "D-ALN-061",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "OpenBearerExpansion imports OpenBoundaryDiscovery and LayeredAntiCapture for admission flood, bond exclusion, and verified segregated proxy escape."
+    },
+    {
+      "from": "D-ALN-007",
+      "to": "D-ALN-061",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "OpenBearerExpansion lifts CompatCore.PersistentCompat across arbitrary injective BearerExpansion and NoEscape state expansion."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-ALN-061",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "OpenBearerExpansion imports FiniteLog for bearerAdmissionPrefixWall."
+    },
+    {
+      "from": "D-CORE-053",
+      "to": "D-ALN-061",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "OpenBearerExpansion instantiates Boundaries.ParamIndep.cannotEntailDep in bearerAdmissionValueUnderdetermined."
+    },
+    {
+      "from": "D-ALN-055",
+      "to": "D-ALN-062",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "ScarcityTragedyProcedures imports CostlyGenerativity and uses BudgetedOptions.sumFin and Renewal."
+    },
+    {
+      "from": "D-ALN-009",
+      "to": "D-ALN-062",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "ScarcityTragedyProcedures imports VortexAndRepair and adapts MultipartyZeroPenaltyRefusal to ZeroPenaltyRefusal."
+    },
+    {
+      "from": "D-CORE-053",
+      "to": "D-ALN-062",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "ScarcityTragedyProcedures instantiates Boundaries.ParamIndep.cannotEntailDep in scarcityTragedyIsOughtBoundary."
+    },
+    {
+      "from": "D-CORE-036",
+      "to": "D-ALN-063",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "AntiMaximizerCorridor imports ReservePool for linear drain, collapse timing, and lag-window trace preservation."
+    },
+    {
+      "from": "D-ALN-005",
+      "to": "D-ALN-063",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "AntiMaximizerCorridor imports ExitObligationAndEscape for Margin, false-positive wall, and unfunded exit corollary."
+    },
+    {
+      "from": "D-ALN-008",
+      "to": "D-ALN-063",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "AntiMaximizerCorridor characterizes CompatCore.obsFreedom and PersistentCompat under worst-case false-positive slashing."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-ALN-063",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "AntiMaximizerCorridor imports FiniteLog for finitePrefixCannotRuleOutSleeperMaximizer."
+    },
+    {
+      "from": "D-CORE-053",
+      "to": "D-ALN-063",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "AntiMaximizerCorridor instantiates Boundaries.ParamIndep.cannotEntailDep in corridorTradeoffUnderdetermined."
     }
   ]
 }

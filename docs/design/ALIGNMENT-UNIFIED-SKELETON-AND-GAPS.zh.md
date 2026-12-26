@@ -1,23 +1,23 @@
-# 355 模块总骨架与三个核心对齐断口（综合设计稿）
+# 356 模块总骨架与三个核心对齐断口（综合设计稿）
 
-> **状态与口径**：本文是 `2026-12-26` 综合设计稿的 `main` 合入对齐版（已同步 `main` 新增的 3 个 `Dao/Alignment/Theory/` 模块：`OpenBearerExpansion.lean`、`ScarcityTragedyProcedures.lean`、`AntiMaximizerCorridor.lean`，以及本分支的 `Dao/Analysis/Decision/RationalSupermartingale.lean` 解环与三个断口扩展）。所有结论均停留在显式假设的形式界线之内：**不**证明现实系统自动满足前提（`验 ⊭`），**不**替人作价值裁断（`独 ⊭`），**不**宣称闭合原 `Q14` 外部经验正半边。  
+> **状态与口径**：本文是 `2026-12-26` 综合设计稿的 `main` 合入对齐版（已同步 `main` 新增的 3 个 `Dao/Alignment/Theory/` 模块：`OpenBearerExpansion.lean`、`ScarcityTragedyProcedures.lean`、`AntiMaximizerCorridor.lean`，`main` 新增的 `Dao/Core/Extensions/SituatedProjection.lean`，以及本分支的 `Dao/Analysis/Decision/RationalSupermartingale.lean` 解环与三个断口扩展）。所有结论均停留在显式假设的形式界线之内：**不**证明现实系统自动满足前提（`验 ⊭`），**不**替人作价值裁断（`独 ⊭`），**不**宣称闭合原 `Q14` 外部经验正半边。  
 > **现役导航**：全局总图见 [`docs/THE-WHOLE-PICTURE.zh.md`](../THE-WHOLE-PICTURE.zh.md)、对齐诚实核对账本见 [`docs/LOOP.md`](../LOOP.md)、形式主干索引见 [`formal/INDEX.md`](../../formal/INDEX.md)、红牌登记簿见 [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-40`）。
 
 ---
 
-## 一、355 模块总骨架：「1 个算子 + 2 道墙 + 4 根承重柱」
+## 一、356 模块总骨架：「1 个算子 + 2 道墙 + 4 根承重柱」
 
-现役 `formal/Dao/` 共 **355** 个 `.lean` 模块（已核验精确文件数：`find formal/Dao -name '*.lean' | wc -l`）：
+现役 `formal/Dao/` 共 **356** 个 `.lean` 模块（已核验精确文件数：`find formal/Dao -name '*.lean' | wc -l`）：
 
 | 顶层目录 | 总数 | 子目录分布 |
 | :--- | ---: | :--- |
-| **`Dao.Core`** | **127** | `Kernel` 22、`Structure` 44、`Communication` 20、`WenSemantics` 13、`Number` 9、`Dissipation` 7、`Extensions` 5、`Models` 4、`Core` 1、`Spine` 1、`Meta` 1 |
+| **`Dao.Core`** | **128** | `Kernel` 22、`Structure` 44、`Communication` 20、`WenSemantics` 13、`Number` 9、`Dissipation` 7、`Extensions` 6、`Models` 4、`Core` 1、`Spine` 1、`Meta` 1 |
 | **`Dao.Analysis`** | **75** | `Dynamics` 20、`Decision` 19、`Geometry` 17、`Probability` 11、`Quotients` 5、`Logic` 2、`Analysis` 1 |
 | **`Dao.Learning`** | **14** | `Neural` 12、`Discrete` 1、`Learning` 1 |
 | **`Dao.Alignment`** | **131** | `Theory` 82、`Runtime` 15、`Quarantined` 12、`Governance` 7、`Quantitative` 6、`Evidence` 5、`Bridges` 2、`Alignment` 1、`Spine` 1 |
 | **`Dao.Test` + `Dao.Tools`** | **8** | `Test` 7、`Tools` 1 |
 
-这 355 个模块不是平行堆砌的百科，而是围绕极小骨架长出来的应用与扩展：
+这 356 个模块不是平行堆砌的百科，而是围绕极小骨架长出来的应用与扩展：
 
 - **1 个中心算子**：`Fixpoint.BestSound` / `OneOperator`（连同 `Unfolding`、`JointKernel`、`Unit`、`Continuation`、`Guarantee`、`FiniteResponse`），集中在 `Dao.Core.Kernel`（22）与 `Dao.Core.Spine`（1）。
 - **2 道不可蕴涵的墙**：
@@ -29,7 +29,7 @@
   - **柱 B（多方交接与粘合）**：`Core.Structure`（`HandoffQuery`、`HypergraphGluing`、`CoveringAndGluing`、`GluingObstruction`、`JointChoice` 等）+ `Governance.*`（7）+ 交接/多主体类 `Theory`（含 `DecentralizedCompat`、`MultiAgentCoSelection`、`ConcurrentHandoffBounds`、`GenerationalHandoff` 等）。
   - **柱 C（写图隔离与二阶元修订）**：`Core.Structure`（`DynamicWriteGraph`、`SelfReferenceBoundary`、`OpenCarrierDynamics`、`OpenRevision`、`SurgicalIntervention` 等）+ 抗俘获/异议/修订类 `Theory`（含 `LayeredAntiCapture`、`DynamicAntiCapture`、`BrakeReview`、`CoAlignment`、`MetaRevision`、`Revision`、`OpenOntologyBoundary`、`OpenBoundaryDiscovery`、`EndogenousSplittingBoundary` 等）+ `Runtime.*`（15）+ `Evidence.*`（5）。
   - **柱 D（定量概率与连续破缺）**：`Dao.Analysis.*`（75）+ `Dao.Learning.*`（14）+ `Alignment.Quantitative.*`（6）+ `Alignment.Bridges.*`（2）+ `Theory.{UnitFormation, GuardedScalar, StockUnitBridge, PhaseAlignmentWalls, RelativeAlignmentArchitecture}`。
-- **领域底座与隔离区**：`Core.Communication`（20）、`Core.WenSemantics`（13）、`Core.Number`（9）、`Core.Extensions`（5）、`Core.Models`（4），以及不进 `Spine` 与默认导出包的 `Alignment.Quarantined`（12）。
+- **领域底座与隔离区**：`Core.Communication`（20）、`Core.WenSemantics`（13）、`Core.Number`（9）、`Core.Extensions`（6，含 `SituatedProjection`）、`Core.Models`（4），以及不进 `Spine` 与默认导出包的 `Alignment.Quarantined`（12）。
 
 ### `Dao/Alignment/Theory/` 82 个模块的互斥分层归类
 
