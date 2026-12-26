@@ -1,7 +1,7 @@
 # 「文」的本质总定论与原生完整版《文》实现需求蓝图
 
 > **日期：** 2026-12-17  
-> **定位：** 对三波探索与三枚切片（[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) + [`08`](08-slice2-admission-test.zh.md) + [`09`](09-slice3-blind-guardrail-test.zh.md)）的总定论，并直接回答：**若不妥协于《文 1–4》的历史包袱与修补债务，从原生结构出发实现一个完整版本的《文》，我们到底需要什么？**  
+> **定位：** 对三波探索与三枚切片（[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) + [`08`](08-slice2-admission-test.zh.md) + [`09`](../../../history/design-archive/nature-of-wen/09-slice3-blind-guardrail-test.zh.md)）的总定论，并直接回答：**若不妥协于《文 1–4》的历史包袱与修补债务，从原生结构出发实现一个完整版本的《文》，我们到底需要什么？**  
 > **红线声明（[`DE-23`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L130)、[`DE-24`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L131)、[`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141)–[`DE-31`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L145)）：** 拒绝古汉语本质主义、拒绝模板伪自举、拒绝单核自证、拒绝「再堆几条启发式规则就能把 `缺` 洗成 `定`」的妥协。
 
 ---
@@ -19,7 +19,7 @@
 2. **切片 2（[`08-slice2-admission-test.zh.md`](08-slice2-admission-test.zh.md)，24 则真实古文实测 `0/24` 落地 `定`，`STOP`）：**
    - 从反面实证了切片 1：开放自然古汉语一旦剥离显式 `Cover`、`Prior₀` 与 `Alt(w_t)`，现役 `sitop_cli.mjs` 与严格零模板 `ONE-WEN` 规则 8 审计**双双 `0/24` 落地 `定`、`24/24` 诚实停在 `缺 / 未`**（即便把 `daoli_lexicon.json` 的 330 单字全并入、免除 EBNF 与 `Alt`，依然 `0/24` 落地 `定`）；
    - 反过来，归档 `CGG4 F5` 人工近似式强行放行的 `13/16`（`81.25%`）`wasm_ok` 中，**`13/13`（`100%`）依赖逃生舱或发生跨学派语义扭曲**；同时抓出 `daoli-cgg-op18` 中 `prose_normative_s3` 触发关键词后静默清空 `unmapped_tokens` 并误绑 `CC10`「谓易」的真实漏洞。
-3. **切片 3（[`09-slice3-blind-guardrail-test.zh.md`](09-slice3-blind-guardrail-test.zh.md)，双向盲锁 `SLICE3-BLIND-V1` `n=30`，`DEFEATED / STOP`）：**
+3. **切片 3（[`09-slice3-blind-guardrail-test.zh.md`](../../../history/design-archive/nature-of-wen/09-slice3-blind-guardrail-test.zh.md)，双向盲锁 `SLICE3-BLIND-V1` `n=30`，`DEFEATED / STOP`）：**
    - 更进一步击穿了「只要内部形式化干净就能自动信任」的幻想：结构探针 `Arm4_StructuralProbe` 借 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) 零公理见证将良性误报从 `Arm3` 的 `10/15` 压到 `4/15`（`0.2667`），仍同时触发 `G2 FAIL`（`> 0.10`）与 `G3 FAIL`（vs `Arm2` $p = 0.179565$）；
    - 最致命的是，仅仅因为 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) 是经过严格检查的 **0 公理真定理**，`Arm4` 就把将封闭海湾 `BayTraj.balance` 模型强行外推至东白令海雪蟹真实坍塌的 `S3-ADV-04` 放行成了 `GROUNDED | STRUCTURAL_AXIOM_WITNESS`（对应非盲 `R2-ADV-04`）。**内部数学无误，完全不等于外部现实前提成立。**
 

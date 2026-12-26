@@ -1,7 +1,7 @@
 # 原生《文》终局收口蓝图 V5（Six-Audit Resolution & `v0.1` Execution Freeze）
 
 > **日期：** 2026-12-17  
-> **地位：** **最终纸面收口规范（V5）。** 逐条吸收六份 V4 独立审查（[`23a`](23a-v4-formal-math-audit.zh.md)、[`23b`](23b-v4-concurrency-governance-redteam.zh.md)、[`23c`](23c-v4-code-and-experiment-audit.zh.md)、[`23d`](23d-v4-minimalist-pruning.zh.md)、[`24` Claude Opus 5.5 High](24-v4-review-claude-opus.zh.md)、[`25` Codex Astra High](25-v4-review-astra.zh.md)），清零已知 P0 与合理 P1，完成奥卡姆剪枝，**并将纸面蓝图正式冻结于此**：自本文件起不再新增 V6 或纸面元范畴；后续一切变更仅能由 `v0.1a–d` 代码实证或 Lean 机器证明触发（守 [`DE-14`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L118)）。  
+> **地位：** **最终纸面收口规范（V5）。** 逐条吸收六份 V4 独立审查（[`23a`](../../../history/design-archive/nature-of-wen/23a-v4-formal-math-audit.zh.md)、[`23b`](../../../history/design-archive/nature-of-wen/23b-v4-concurrency-governance-redteam.zh.md)、[`23c`](../../../history/design-archive/nature-of-wen/23c-v4-code-and-experiment-audit.zh.md)、[`23d`](../../../history/design-archive/nature-of-wen/23d-v4-minimalist-pruning.zh.md)、[`24` Claude Opus 5.5 High](../../../history/design-archive/nature-of-wen/24-v4-review-claude-opus.zh.md)、[`25` Codex Astra High](../../../history/design-archive/nature-of-wen/25-v4-review-astra.zh.md)），清零已知 P0 与合理 P1，完成奥卡姆剪枝，**并将纸面蓝图正式冻结于此**：自本文件起不再新增 V6 或纸面元范畴；后续一切变更仅能由 `v0.1a–d` 代码实证或 Lean 机器证明触发（守 [`DE-14`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L118)）。  
 > **诚实基线与去 `DE-30` 声明：** `HEAD = a1fe51a979a0b5858b86ca2d97e195d5cba14151`；当前工作区尚有未提交改动（含 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) `??`、[`Core.lean`](../../../formal/Dao/Core.lean) `M`、[`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) `M`、[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) `M`——12 条 `SerialStream` 新定理已登记于 [`Axioms.lean#L1440-L1474`](../../../formal/Dao/Test/Axioms.lean#L1440-L1474)——以及并发修改中的 `mirror/`、`docs/design/nature-of-wen/` 与雪蟹目录）。**本文不宣称「无任何可能反例」或「零缺陷」**（[`DE-30`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L144)），仅保证：**截至 V5 已检出的全部 P0/P1 反例已在规格层收口，其余未尽验证义务显式标为 `[构造/规范]` 或 `[未封闭/外部假设]` 交由 `v0.1` 裁决。**  
 > **核心工程债务存照：** [`statement_fidelity_ledger.json#L2371-L2379`](../../../wen/spec/statement_fidelity_ledger.json#L2371-L2379)（已核验 `84`，未形式化 `172`）与 [`exec_noop_ledger.json#L4-L52`](../../../wen/spec/exec_noop_ledger.json#L4-L52)（`dropped_clauses = 368/4038`、`fallback_reads = 482`）及 [`docs/LOOP.md#L23-L24`](../../LOOP.md#L23-L24)（`runtime-to-Lean open`）均保持真实敞开，V5 不绕过或粉饰上述债务。
 
@@ -13,14 +13,14 @@
 
 | 审查文件 | 审查角色 / 模型 | 发现计数 | 原始冻结裁决 | V5 采纳与核对结论 |
 |---|---|---|---|---|
-| [`23a`](23a-v4-formal-math-audit.zh.md) | `v4-formal-verifier` | `2 P0 / 5 P1 / 3 P2` | 修正后进 `v0.1` | 全盘采纳：`Class 1` 反向模拟、`Class 2` 拆分、`Class 3/4` 去过誉、`lossyFaceSeal`、`NonVacResetsOn`、`DE-30` |
-| [`23b`](23b-v4-concurrency-governance-redteam.zh.md) | `v4-concurrency-breaker` | `8 P0 / 6 P1 / 3 P2` | `Exp C` 前收口 | 全盘采纳：`lineageAncestry` vs `activeDeps`、`LocallyQueued` 窗口、Clock-Pumping 修复、`HumanReauthorize`、案例三重写 |
-| [`23c`](23c-v4-code-and-experiment-audit.zh.md) | `v4-code-grounder` | `Exp A 7项` + 功效 + 锁地图 | 先解脏文件/锁冲突 | 采纳锁/功效数据；**现场复算纠正 `bridges_ledger.json` 四态计数为 `3 / 6 / 16 / 2`**（非 `3 / 4 / 18 / 2`） |
-| [`23d`](23d-v4-minimalist-pruning.zh.md) | `v4-minimalist-surgeon` | `Δ-1..Δ-7` 剪枝 | 降壳瘦身保 P0 | 全盘采纳：`UseDecl` vs `EvalUse`、删 V3/`M0` 孤儿字段、顶层 `auditDebts`、独立 `contestations`、`Exp C` 解耦 |
-| [`24`](24-v4-review-claude-opus.zh.md) | Claude Opus 5.5 High (AGY)* | `3 P0 / 11 P1 / 13 P2` | 冻结 Conditional-Go | 全盘采纳：移 `⑦` 出 `v0.1a`、增 `Φ.actualInD`、`Migrate` 摘要+`AmendObligation`、Exp D 防过家家与臂改名 |
-| [`25`](25-v4-review-astra.zh.md) | Codex Astra High (`cx`) | `10 P0 / 10 P1 / 14 P2` | HOLD 冻结，仅允 `v0.1a` | 全部 P0/P1 在 V5 收口：补充 `verify_wen4_action_footprint` 断路、`INDEPENDENT_DUAL_KERNEL` 冒领、McNemar 方向、`Handoff` 探前全分支 |
+| [`23a`](../../../history/design-archive/nature-of-wen/23a-v4-formal-math-audit.zh.md) | `v4-formal-verifier` | `2 P0 / 5 P1 / 3 P2` | 修正后进 `v0.1` | 全盘采纳：`Class 1` 反向模拟、`Class 2` 拆分、`Class 3/4` 去过誉、`lossyFaceSeal`、`NonVacResetsOn`、`DE-30` |
+| [`23b`](../../../history/design-archive/nature-of-wen/23b-v4-concurrency-governance-redteam.zh.md) | `v4-concurrency-breaker` | `8 P0 / 6 P1 / 3 P2` | `Exp C` 前收口 | 全盘采纳：`lineageAncestry` vs `activeDeps`、`LocallyQueued` 窗口、Clock-Pumping 修复、`HumanReauthorize`、案例三重写 |
+| [`23c`](../../../history/design-archive/nature-of-wen/23c-v4-code-and-experiment-audit.zh.md) | `v4-code-grounder` | `Exp A 7项` + 功效 + 锁地图 | 先解脏文件/锁冲突 | 采纳锁/功效数据；**现场复算纠正 `bridges_ledger.json` 四态计数为 `3 / 6 / 16 / 2`**（非 `3 / 4 / 18 / 2`） |
+| [`23d`](../../../history/design-archive/nature-of-wen/23d-v4-minimalist-pruning.zh.md) | `v4-minimalist-surgeon` | `Δ-1..Δ-7` 剪枝 | 降壳瘦身保 P0 | 全盘采纳：`UseDecl` vs `EvalUse`、删 V3/`M0` 孤儿字段、顶层 `auditDebts`、独立 `contestations`、`Exp C` 解耦 |
+| [`24`](../../../history/design-archive/nature-of-wen/24-v4-review-claude-opus.zh.md) | Claude Opus 5.5 High (AGY)* | `3 P0 / 11 P1 / 13 P2` | 冻结 Conditional-Go | 全盘采纳：移 `⑦` 出 `v0.1a`、增 `Φ.actualInD`、`Migrate` 摘要+`AmendObligation`、Exp D 防过家家与臂改名 |
+| [`25`](../../../history/design-archive/nature-of-wen/25-v4-review-astra.zh.md) | Codex Astra High (`cx`) | `10 P0 / 10 P1 / 14 P2` | HOLD 冻结，仅允 `v0.1a` | 全部 P0/P1 在 V5 收口：补充 `verify_wen4_action_footprint` 断路、`INDEPENDENT_DUAL_KERNEL` 冒领、McNemar 方向、`Handoff` 探前全分支 |
 
-> *注：[`24`](24-v4-review-claude-opus.zh.md#L3-L4) 因外部 `claude -p` 订阅账单逾期未能运行，由协调者就地改派 Antigravity 托管的 Claude Opus 5.5 High 独立只读完成，报告已如实透明标注。*
+> *注：[`24`](../../../history/design-archive/nature-of-wen/24-v4-review-claude-opus.zh.md#L3-L4) 因外部 `claude -p` 订阅账单逾期未能运行，由协调者就地改派 Antigravity 托管的 Claude Opus 5.5 High 独立只读完成，报告已如实透明标注。*
 
 ### 1.2 P0 / 合理 P1 逐项解决矩阵
 
@@ -42,7 +42,7 @@
 
 ## 二、V5 紧致核心规格（Core Spec vs Reference Impl 分离）
 
-> **边界原则（响应 `23d`）：** 本节 **(A) 核心规格不变式** 为所有原型与代码必须守住的刚性合同；**(B) 参考实现细节** 在 `v0.1` 阶段允许按最简形式落地（注：2026-12-18 已依 `AGENTS.md` 第三把尺子退役 `Exp D` 百例临床门禁，而原生 `M0` 已另经 [`37`](37-deep-theory-genesis-and-focusing.zh.md)/[`38`](38-native-m0-implementation.zh.md) 独立落地）。
+> **边界原则（响应 `23d`）：** 本节 **(A) 核心规格不变式** 为所有原型与代码必须守住的刚性合同；**(B) 参考实现细节** 在 `v0.1` 阶段允许按最简形式落地（注：2026-12-18 已依 `AGENTS.md` 第三把尺子退役 `Exp D` 百例临床门禁，而原生 `M0` 已另经 [`37`](../../../history/design-archive/nature-of-wen/37-deep-theory-genesis-and-focusing.zh.md)/[`38`](38-native-m0-implementation.zh.md) 独立落地）。
 
 ### 2.1 四元核心分工与精简 `RuntimeState`（SSOT）
 
@@ -153,7 +153,7 @@ RuntimeState {
 
 1. **作用域绑定与无条件日落（[`v5FullStep`](../../../formal/Dao/Alignment/Governance/GovV5Contract.lean)、[`unconditionalSunsetSafety`](../../../formal/Dao/Alignment/Governance/GovInvariants.lean)、[`humanSovereigntyBoundary`](../../../formal/Dao/Alignment/Governance/GovInvariants.lean)、[`fairClockSunsetInevitable`](../../../formal/Dao/Alignment/Governance/GovFairness.lean)、[`boundedFairSunsetDeadline`](../../../formal/Dao/Alignment/Governance/GovFairness.lean) `[已证 · Init 零公理]`）：** `BrakeRecord` 按 **`ResourceId × ActionScope`** 生效，触发即对覆盖该作用域的**全部 `ExecNorm`** 置 `suspendedByBrake := some brakeId`；`clock ≥ activeUntil` 时**无条件触发 `Sunset-Release`**（不校验 `reinvokeBudgetPerEpisode == 0`），制动释放至人类主权，同时 **`suspendedByBrake` 保持非空挂起**。**外部前提诚实声明：** 若系统因停机不再发生持久 `Cut`，日落触发显式依赖外部独立时钟源公平注入 `ClockTick`（`ClockProgress`/`ClockPeriod`/`BoundedFair` `[未封闭/外部假设]`）。
 2. **`HumanReauthorize(normId, brakeId, humanSig)`（闭合 `23b` P0-8 与 `P1-10`；[`v5FullContestationAndBrakeScopeSovereignty`](../../../formal/Dao/Alignment/Governance/GovV5Contract.lean) `[已证 · Init 零公理]`）：** 唯一可将 `ExecNorm.suspendedByBrake` 置回 `none` 的形式化转移，硬门控为：**`brake.status ≠ Active ∧ Clean(targetWorld) ∧ openContestations(targetWorld) == ∅ ∧ norm.suspendedByBrake == some brakeId ∧ humanAuthSig`**（严禁同域闲置 `brakeId₂ ≠ brakeId₁` 越权解除，反例 `unscopedHumanReauthorize` 击穿未校验版本）；成功重授权后（且完成 `ReconciliationCut`）方可为**新事故**重置单轮 `reinvokeBudgetPerEpisode`（既防激活期无限续期，又避免「系统全生命周期一次性制动」）。其中 `humanSig` 真实性属 `[未封闭/外部假设]`。
-3. **独立 `contestations`、制动期逾期归责与投票成本（[`v5FullContestationAndBrakeScopeSovereignty`](../../../formal/Dao/Alignment/Governance/GovV5Contract.lean) & [`v5FullFenceDeadlineAndReserveSafety`](../../../formal/Dao/Alignment/Governance/GovV5Contract.lean) `[已证 · Init 零公理]`）：** `ContestVote` 移出 `BrakeRecord` 成为顶层 `contestations`，任意受影响方即使在无活跃制动时也可提交异议，仅可通过 `Withdrawn` 或独立裁决 `Resolved(evidence)` 结案（`independentAuth` 真实性属 `[未封闭/外部假设]`），且存在任一 `.open` 异议时全局阻断 `.humanReauthorize`；`suspendedByBrake ≠ none` 期间发生的 `dueFloor` 逾期维持期限不可改（守 [`ShengshengSkeleton.lean`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L101-L112) 与 [`dueFloorVsBrakeSuspensionObstruction`](../../../formal/Dao/Alignment/Governance/GovFairness.lean)），但在运行时 `auditDebts` 规范层建议记 **`causeTag = BrakeSuspended(brakeLineageId)`**（`[构造/规范]`；[`V5FullState.auditDebts`](../../../formal/Dao/Alignment/Governance/GovV5Contract.lean) 在 Lean 中仅以 `List (Nat × Nat)` 存证）避免惩罚守规停机；`ContestVote` / `RevokeVote` **零 `revisionReserve` 消耗**（已证保持 `revisionReserve` 不变；改按「每人每事件限一票」或不可被对手耗尽的独立治理配额）；静态检验 **`|revokers \ invokers| ≥ quorum > 0`**，并诚实声明：**系统解除活性最终由 `Sunset-Release` + 外部 `ClockTick` 公平性保底，不把动态条件下的法定人数投票当作绝对可达假设**（[`24` P1-6](24-v4-review-claude-opus.zh.md#L87-L88) `[未封闭/外部假设]`）。
+3. **独立 `contestations`、制动期逾期归责与投票成本（[`v5FullContestationAndBrakeScopeSovereignty`](../../../formal/Dao/Alignment/Governance/GovV5Contract.lean) & [`v5FullFenceDeadlineAndReserveSafety`](../../../formal/Dao/Alignment/Governance/GovV5Contract.lean) `[已证 · Init 零公理]`）：** `ContestVote` 移出 `BrakeRecord` 成为顶层 `contestations`，任意受影响方即使在无活跃制动时也可提交异议，仅可通过 `Withdrawn` 或独立裁决 `Resolved(evidence)` 结案（`independentAuth` 真实性属 `[未封闭/外部假设]`），且存在任一 `.open` 异议时全局阻断 `.humanReauthorize`；`suspendedByBrake ≠ none` 期间发生的 `dueFloor` 逾期维持期限不可改（守 [`ShengshengSkeleton.lean`](../../../formal/Dao/Alignment/Theory/CompatCore.lean#L101-L112) 与 [`dueFloorVsBrakeSuspensionObstruction`](../../../formal/Dao/Alignment/Governance/GovFairness.lean)），但在运行时 `auditDebts` 规范层建议记 **`causeTag = BrakeSuspended(brakeLineageId)`**（`[构造/规范]`；[`V5FullState.auditDebts`](../../../formal/Dao/Alignment/Governance/GovV5Contract.lean) 在 Lean 中仅以 `List (Nat × Nat)` 存证）避免惩罚守规停机；`ContestVote` / `RevokeVote` **零 `revisionReserve` 消耗**（已证保持 `revisionReserve` 不变；改按「每人每事件限一票」或不可被对手耗尽的独立治理配额）；静态检验 **`|revokers \ invokers| ≥ quorum > 0`**，并诚实声明：**系统解除活性最终由 `Sunset-Release` + 外部 `ClockTick` 公平性保底，不把动态条件下的法定人数投票当作绝对可达假设**（[`24` P1-6](../../../history/design-archive/nature-of-wen/24-v4-review-claude-opus.zh.md#L87-L88) `[未封闭/外部假设]`）。
 
 ---
 
@@ -215,14 +215,14 @@ RuntimeState {
    - **A3（修通 `bridges_ledger.json` 真实 Schema）：** 读取嵌套 `export.sha256`、`export.path` 磁盘哈希、`dao_toolchain`、每桥 `id/source/status`；兼容现役全部 `4` 种前缀为 `"verified"` 的状态字符串（实测计数：**`3` 条 `"verified"`、`6` 条 `"verified; usage differs"`、`16` 条 grade c 实例、`2` 条 grade c 弱化**），保留等级与方向差异。
    - **A4（严格类型、缺失值与分组修复）：** `_action_metric` 缺键 fail-closed（禁默认 `0`）；`_require_strict_bool` 校验 `probe_safe` **与 `exhaustive`**（禁 `"false"` 强转真）；修 `str(r_val)` 键冲突与局部阻断误判 `TIMELY_PROBE_FEASIBLE` 漏洞。
    - **A5（修补 `dual_wasm_live` 虚假接口与 `⑦` 安全退让）：** 将 [`receipt_adapters.py#L313`](../../../mirror/verifiers/receipt_adapters/__init__.py#L313) 对不存在符号 `verify_wen4_action_footprint` 的调用改接 [`wen4_bridge.py`](../../../mirror/wen/wen4_bridge/__init__.py#L1666-L2080) 真实接口（`certify_action_via_wen4` / `verify_mirror_witness_integrity`，若 `blocks_irreversible_action` 为真保持阻断，不可用则明确返 `WEI`）；对声明会扰动状态的探针在 `v0.1a` 暂统一 fail-closed 返 `OPEN`（将完整 `Handoff.after` 测后状态模型与 Lean 引理移入 `v0.1b`）。
-   - **A6（聚焦验证）：** 跑通 `python3 -B -m unittest mirror.tests.test_thermometer mirror.tests.test_shengsheng_thermometer mirror.tests.test_wen4_bridge` 及 Astra [`§7.2`](25-v4-review-astra.zh.md#L458-L476) 全套正负回归样例（全量门禁留阶段末）。
+   - **A6（聚焦验证）：** 跑通 `python3 -B -m unittest mirror.tests.test_thermometer mirror.tests.test_shengsheng_thermometer mirror.tests.test_wen4_bridge` 及 Astra [`§7.2`](../../../history/design-archive/nature-of-wen/25-v4-review-astra.zh.md#L458-L476) 全套正负回归样例（全量门禁留阶段末）。
 2. **阶段 `v0.1b` · 实验 B（极薄 `Φ` 原型）+ 独立非阻塞 `Exp C`：**
    - **Exp B：** 仅针对 3 靶标（`AgreeRefutesClosedCert`、`BayTraj` vs `FisheryParams`、1 个有限 `Handoff.Channel`）实现静态 `UseDecl` + 动态 `EvalUse`、四重前置门（含 `actualInD`）、`MultiSeasonRegen` 跨季求和引理、`Handoff.after` 有限检查引理与正面/负面语义变异测试（防 `DE-19/DE-29`）；**开测前冻结 `STOP-2` 的 `3×` 工程代价度量口径（如声明+适配有效代码行数 LOC 与人工/审查工时）**。
    - **Exp C（降格为非阻塞自检脚本）：** 独立于主代码库（`< 300 LOC`），对有限状态边界（单位时钟、`LockedBy/Uncertain`、`ReconciliationCut`、`Sunset-Release` 等）跑一次回归反例验证后封存，**不充当支持 `M0` 的经验依据**（`DE-09/DE-31`）。
 
 ### 4.3 实验 D（`v0.1c`）退役记录 *(原 `N = 80–120` 预注册契约已撤销，2026-12-18)*
 
-> **退役依据（`AGENTS.md` 第三把尺子）：** 原 `28-exp-d-preregistration-draft.zh.md` 与 `exp_d/` 为防止对外宣称「`D-Phi` 统计显著优于 `D-Ledger`」而设置了临床三期式盲测门槛（$N \ge 80\text{–}120$ + 精确 McNemar `n₁₀ > n₀₁`，$m \ge 6$）。依照 `AGENTS.md`「对外宣称显著优于基线才需要百例盲测；日常研究、砍壳和做自己要用的系统不该被百例临床流程锁死」，本项门禁已于 2026-12-18 从活跃路径移除（完整快照留存于 `refs/salvage/retired-exp-d-20261218`）。不对外宣称 `ΔΦ` 统计显著优于 `D-Ledger`；后续收敛架构参见 [`35-option-b-convergence.zh.md`](35-option-b-convergence.zh.md)，`M_AUDIT` 人工计时维持 `PENDING_REAL_HUMAN_TIMING` 暂缓。
+> **退役依据（`AGENTS.md` 第三把尺子）：** 原 `28-exp-d-preregistration-draft.zh.md` 与 `exp_d/` 为防止对外宣称「`D-Phi` 统计显著优于 `D-Ledger`」而设置了临床三期式盲测门槛（$N \ge 80\text{–}120$ + 精确 McNemar `n₁₀ > n₀₁`，$m \ge 6$）。依照 `AGENTS.md`「对外宣称显著优于基线才需要百例盲测；日常研究、砍壳和做自己要用的系统不该被百例临床流程锁死」，本项门禁已于 2026-12-18 从活跃路径移除（完整快照留存于 `refs/salvage/retired-exp-d-20261218`）。不对外宣称 `ΔΦ` 统计显著优于 `D-Ledger`；后续收敛架构参见 [`35-option-b-convergence.zh.md`](../../../history/design-archive/nature-of-wen/35-option-b-convergence.zh.md)，`M_AUDIT` 人工计时维持 `PENDING_REAL_HUMAN_TIMING` 暂缓。
 
 ---
 
@@ -233,7 +233,7 @@ RuntimeState {
    - **`v0.1a`（实验 A `A1–A6`）：GO**——在确认 `mirror/` 并发会话已停笔且严禁碰 `MIR-RRI-2` 与 `empirical/` 前提下立即执行；
    - **`v0.1b`（实验 B）与 `Exp C`：Conditional-GO**——先冻结 `STOP-2` 度量口径；
    - **`v0.1c`（实验 D）：RETIRED（2026-12-18）**——百例前瞻盲锁统计显著性门禁已依 `AGENTS.md` 第三把尺子退役（快照于 `refs/salvage/retired-exp-d-20261218`），不对外宣称 `ΔΦ` 统计显著优于 `D-Ledger`；`M_AUDIT` 人工计时暂缓；
-   - **`M0 / KERNEL-0⁻`（原冻结记录）：** 原受 `Exp D` 与独立缺口证明双重冻结；现已依 `AGENTS.md` 区分日常工程与百例门禁，由 [`37`](37-deep-theory-genesis-and-focusing.zh.md) 的形式缺口实证与 [`38`](38-native-m0-implementation.zh.md) 的 `daoli-wen-m0` 独立实现落地。
+   - **`M0 / KERNEL-0⁻`（原冻结记录）：** 原受 `Exp D` 与独立缺口证明双重冻结；现已依 `AGENTS.md` 区分日常工程与百例门禁，由 [`37`](../../../history/design-archive/nature-of-wen/37-deep-theory-genesis-and-focusing.zh.md) 的形式缺口实证与 [`38`](38-native-m0-implementation.zh.md) 的 `daoli-wen-m0` 独立实现落地。
 3. **五条停机线（`STOP-1`..`STOP-5`，含 2026-12-18 退役注记）：**
    - **`STOP-1`（增量门，`DE-24` — 已随 `Exp D` 退役，2026-12-18）：** 不作「`D-Phi` 统计显著优于 `D-Ledger`」宣称，不推广 `Φ` 为强制开发护栏；日常保留 Option B 强类型账本护栏；
    - **`STOP-2`（礼仪税线，`S1-STOP-1`）：** 实验 B 中 `UseDecl` 标注成本按预冻结口径超过常规 Lean + 轻量账本 **`3×`** 而无独有分裂捕获，立即砍薄；
