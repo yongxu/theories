@@ -6,7 +6,9 @@ import Dao.Alignment.Theory.CompatCore
 set_option genInjectivity false
 
 /-!
-# Sovereign Governance State Model & Transition Relation (`Dao.Alignment.Governance.GovState`)
+# Governance state model and transition relation
+
+**Main theorem.** `listSubsetTrans`: List inclusion for finite governance registries is transitive (with the main content being the state and action definitions).
 
 **Proved inside this model:**
 Defines the V1–V4 operational governance state carriers (`Availability`, `AttemptStage`,
@@ -14,11 +16,11 @@ Defines the V1–V4 operational governance state carriers (`Availability`, `Atte
 `BrakeState`, `ObligationItem`, `GovRuntimeState`), pure Boolean predicates, `GovAction`, and
 `govProcess`.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Abstract discrete state machine with finite list registries; cryptographic signature checking and
 physical clock enforcement remain outside this model.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`).
+**Contract:** `Init`-only.
 -/
 
 namespace Dao.Alignment.Governance.GovState
@@ -27,7 +29,7 @@ open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Fixpoint
 open Dao.Alignment.Theory.CompatCore
 
-/-! ## 1. State Model & Pure Boolean Predicates (Zero `.injEq` / `propext`) -/
+/-! ## 1. State Model & Pure Boolean Predicates (Zero `.injEq` / extensionality) -/
 
 inductive Availability where
   | free

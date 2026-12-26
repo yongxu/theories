@@ -6,6 +6,8 @@ set_option autoImplicit false
 /-!
 # Acquiring a reading from one's own experiments
 
+**Main theorem.** `activeIff`: An active learner can settle the target on a nonempty finite hypothesis list if and only if the menu separates every pair with different targets.
+
 One unknown hypothesis persists. It assigns a reply to each repeatable
 experiment and an answer to a target, which need never appear on the menu.
 The learner has the list of possible assignments, not the hidden index.

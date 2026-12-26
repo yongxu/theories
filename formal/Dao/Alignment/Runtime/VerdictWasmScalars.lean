@@ -12,7 +12,9 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Compiled scalar functions of the verdict kernel (`Dao.Alignment.Runtime.VerdictWasmScalars`)
+# Compiled scalar functions of the verdict kernel
+
+**Main theorem.** `storeU64LEMemory`: Storing a 64-bit little-endian value within the single memory page succeeds and yields the expected memory layout.
 
 First of three modules on compiling `Dao.Alignment.Runtime.VerdictKernel` to WASM. It works in the
 execution model of `WasmSemantics`. This module contains:
@@ -41,7 +43,7 @@ open Dao.Alignment.Runtime.WasmAst
 open Dao.Alignment.Runtime.WasmSemantics
 open Dao.Alignment.Runtime.WasmCodec
 
-/-! ## 1. `#[]` Zero-Axiom Execution & Proof Combinators -/
+/-! ## 1. Execution & Proof Combinators -/
 
 /-- Boolean negation helper matching `VerdictKernel` (`!b`). -/
 theorem negBoolCond (b : Bool) : (!b) = cond b false true := by

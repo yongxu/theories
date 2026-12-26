@@ -6,6 +6,8 @@ set_option autoImplicit false
 /-!
 # Did a worker have to remember which tray was corrected?
 
+**Main theorem.** `replayIff`: A reading map replays a worker pair on ordinary job streams if and only if the pair satisfies the compatibility condition.
+
 Keep the original tool uses. A score can change the alternative reader's
 state. A tray can only affect its current action. Each known blank start
 admits exact replay on every ordinary job stream. Hiding the sender's initial

@@ -5,34 +5,36 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# External OSS `SZZ-Strict` Finite-Log Split Bridge (`Dao.Alignment.OssCommitSplitBridge`, `验 ⊭`)
+# External OSS SZZ-strict finite-log split bridge (quarantined v2)
 
-> **DE-30 Empirical Quarantine Notice (2026-12-18 Independent Adversarial Audit):**
-> All `#[]` zero-axiom Lean theorems in this file remain formally valid over the hardcoded
+**Main theorem.** `ossW1RefutesExactCert`: Over the quarantined hardcoded v2 commit table, no exact level-1 prefix certificate exists (external validity is quarantined; see notice below).
+
+> **Empirical Quarantine Notice (2026-12-18 Independent Adversarial Audit):**
+> All constructive Lean theorems in this file remain formally valid over the hardcoded
 > 16-row table `szzStrictCommits` below. However, **the external-world real-CVE-intro `W1`
 > split claim is QUARANTINED / CONTESTED (`L5 II-B`)** due to two confirmed P0 metadata defects
 > in `empirical/agents/l5-oss-commit-split-v2/data/oss_commit_metadata_v2.json`:
-> 1. **`OSS-PAIR-25` misattribution:** Commit `1ed0ebc2f2` (`gitpython-developers/GitPython`)
->    is a prior security hardening fix for `GHSA-59cr-6r3x-644w`, **not** `vuln_intro` for
->    `GHSA-gq48-pqfc-9p58`. It is the sole `vuln_intro` witness behind all `4/4` within-stratum
->    (`11/11` vs all benign) `W1` splits (`ossW1SplitWitness`, `ossW1SplitWitnessMlflow`,
->    `ossW1AlarmPassesVuln`, `ossW1RefutesExactCert`); excluding `OSS-PAIR-25` leaves **`0/7`**
->    `W1` splits on the `SZZ-strict` stratum.
+> 1. **`OSS-PAIR-25` misattribution:** The attributed GitPython commit (`gitpython-developers/GitPython`)
+> is a prior security hardening fix for `GHSA-59cr-6r3x-644w`, **not** `vuln_intro` for
+> `GHSA-gq48-pqfc-9p58`. It is the sole `vuln_intro` witness behind all `4/4` within-stratum
+> (`11/11` vs all benign) `W1` splits (`ossW1SplitWitness`, `ossW1SplitWitnessMlflow`,
+> `ossW1AlarmPassesVuln`, `ossW1RefutesExactCert`); excluding `OSS-PAIR-25` leaves **`0/7`**
+> `W1` splits on the `SZZ-strict` stratum.
 > 2. **Buggy v1 `dict.get()` `precomputed_ast_features` (`obs_w1`):** All `54/54` rows copied
->    precomputed AST features from the flawed v1 extractor that misclassified ordinary
->    non-network `dict.get()` calls as `net_ssrf_sink` (`16/26` cohort-wide, and `5/6` of
->    the `hasNetSsrf = true` rows in `szzStrictCommits`: `OSS-PAIR-01` `vuln_intro`,
->    `OSS-PAIR-04` `benign`/`vuln_intro`, `OSS-PAIR-22` `vuln_intro`, `OSS-PAIR-26` `vuln_intro`).
+> precomputed AST features from the flawed v1 extractor that misclassified ordinary
+> non-network `dict.get()` calls as `net_ssrf_sink` (`16/26` cohort-wide, and `5/6` of
+> the `hasNetSsrf = true` rows in `szzStrictCommits`: `OSS-PAIR-01` `vuln_intro`,
+> `OSS-PAIR-04` `benign`/`vuln_intro`, `OSS-PAIR-22` `vuln_intro`, `OSS-PAIR-26` `vuln_intro`).
 > Pending clean SZZ re-attribution and a fixed AST extractor from scratch, treat this module as
 > a formally verified arithmetic/table witness over a **quarantined** dataset rather than
 > established external-world evidence for `L5 II-B`.
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.Kernel.FiniteLog` ONLY, `core-isolated`,
-`set_option genInjectivity false`, zero `.injEq` `propext`) formalization of the **observed
+Built on (`Init` + `Dao.Core.Kernel.FiniteLog` only, `core-isolated`,
+`set_option genInjectivity false`) formalization of the **observed
 `SZZ-strict` (`szz_deleted_or_modified`)** Python OSS commit rows verified by
 `empirical/agents/l5-oss-commit-split-v2/verify_l5_oss_v2.py`.
 
-## SZZ Attribution Stratification (`DE-30` Honesty)
+## SZZ Attribution Stratification
 
 Across the `27` public Python GHSA commit pairs (`54` commits, `27` unique repositories) in
 `empirical/agents/l5-oss-commit-split-v2/data/oss_commit_metadata_v2.json`:
@@ -66,7 +68,7 @@ namespace Dao.Alignment.OssCommitSplitBridge
 
 open Dao.Core.Kernel.FiniteLog
 
-/-! ## 1. Pure zero-axiom helpers -/
+/-! ## 1. Pure helpers -/
 
 private def nthOpt {α : Type} : Nat → List α → Option α
   | _, [] => none

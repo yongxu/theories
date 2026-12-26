@@ -17,6 +17,8 @@ set_option autoImplicit false
 /-!
 # Two anonymous bits with a joint reader
 
+**Main theorem.** `flipsIff`: Lossless encoding with local coordinate flips over allowed history pairs exists if and only if the pair graph is three-colourable.
+
 Each carrier has a fixed local history and one writable bit. Both use the
 same encoder. For each allowed pair of histories, all four answers must
 be distinguishable. The external reader knows which history goes with

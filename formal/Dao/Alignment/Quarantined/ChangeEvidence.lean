@@ -20,6 +20,8 @@ set_option autoImplicit false
 /-!
 # What can an observer learn about a change of wiring?
 
+**Main theorem.** `oldWire`: In this finite two-rule example, both rules produce the same old-wire readings after training on 010 and any extra old-wire run.
+
 Compare the four-state `phased` rule with a three-state rule that marks
 successful contacts and never retracts a 1. After training on 010 we
 allow any finite run on the original wiring. The observer may see both

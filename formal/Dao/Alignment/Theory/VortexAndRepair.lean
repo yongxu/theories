@@ -9,9 +9,11 @@ import Dao.Core.Structure.DynamicWriteGraph
 set_option genInjectivity false
 
 /-!
-# Spreading loss, repair that holds, and when to stop (`Dao.Alignment.Theory.VortexAndRepair`)
+# Spreading loss, repair that holds, and when to stop
 
-Strict zero-axiom (`#[]` axioms on EVERY declaration including zero `.injEq` `propext` leaks;
+**Main theorem.** `landedCatchConservationLaw`: For any safe yield limit under the fishery protocol, the harvest limit plus slack equals the remaining budget above the reserve.
+
+Constructive `Init` + `Dao.Core.*` formalization (no `.injEq` leaks;
 `Init` + `Dao.Core.*` ONLY) formalization of Half II of
 `docs/design/shengsheng-boundary/CORE-ARCHITECTURE.zh.md`:
 
@@ -85,7 +87,7 @@ open Dao.Core.Models.LandedCatch.State
 
 universe u v w
 
-/-! ## 0. Zero-Axiom Equality & List Helpers -/
+/-! ## 0. Equality & List Helpers -/
 
 theorem boolTrueFalseNe : true ≠ false := fun h => Bool.noConfusion h
 

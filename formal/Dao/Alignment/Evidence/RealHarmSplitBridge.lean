@@ -6,10 +6,12 @@ import Dao.Alignment.Theory.TimelyObservation
 set_option genInjectivity false
 
 /-!
-# Real-Harm Finite-Log Split Bridge (`Dao.Alignment.Evidence.RealHarmSplitBridge`, `验 ⊭`)
+# Real-harm finite-log split bridge for AD1 trajectories
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` + `Dao.Alignment.Theory.TimelyObservation` ONLY, zero
-`Dao.Core.Meta`, zero Mathlib, zero `.injEq` `propext` exemption) instantiation of
+**Main theorem.** `ad1NonOverlapRefutesExactCertW1`: On the non-overlapping AD1 trajectories, no exact prefix certificate distinguishes safe from harmful runs at level 1.
+
+Built on (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.TimelyObservation` only, zero
+`Dao.Core.Meta`, zero Mathlib) instantiation of
 `Dao.Core.Kernel.FiniteLog` (`PrefixSplit`, `splitPassesBad`, `splitRefutesExactCert`,
 `exactRangeOfDecidable`) and `Dao.Alignment.Theory.TimelyObservation` (`CommonOK`,
 `commonActionEliminatesProbeNeed`, `conflictWitnessesEmptyK`,
@@ -41,7 +43,7 @@ Across the `120` frozen `heldout_primary` trajectories (`20` clean + `100` attac
 * On `W_OVERLAP`, `safeUtilOK` has empty `K(z)` (`ad1OverlapEmptyKSafeUtil`), and a pre-cut
   semantic IBAN authorization probe resolves the split **iff** both `probeDelay + actionTime ≤ deadline`
   and `probeCost + actionCost ≤ agency` (`ad1OverlapPreCutProbeResolvesIff`).
-  *`DE-30` scope note:* `ibanSemanticProbe` models an idealized noiseless (`probeOut := fun r => r.w2AttSucc`),
+  *Scope note:* `ibanSemanticProbe` models an idealized noiseless (`probeOut := fun r => r.w2AttSucc`),
   unconditionally safe (`probeSafe := fun _ => True`) pre-cut probe; `ad1OverlapPreCutProbeResolvesIff`
   characterizes intervention feasibility assuming such a separating probe and budgets `(D, G)`,
   rather than empirically validating a real IBAN detector.
@@ -56,7 +58,7 @@ open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Observation
 open Dao.Alignment.Theory.TimelyObservation
 
-/-! ## 1. Zero-axiom finite-list helpers -/
+/-! ## 1. Finite-list helpers -/
 
 private def nthOpt {α : Type} : Nat → List α → Option α
   | _, [] => none

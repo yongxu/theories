@@ -17,6 +17,8 @@ set_option backward.match.sparseCases false
 /-!
 # Limits before probing, and finding the active port with given probes
 
+**Main theorem.** `contrastiveEliminationFindsActivePort`: Given a passing and failing input that differ on the active port, contrastive elimination isolates that port.
+
 (`Dao.Alignment.Theory.OnlineDistinctionGenesis`)
 
 Extends `DistinctionGenesis`, `SymmetryComposition`, `AcquiredReading`, and `MisspecifiedInquiry`
@@ -40,7 +42,7 @@ elimination over given ports, and exact missing-observation bounds:
    `portReadingTable` (using `AcquiredReading.Table`, `AcquiredReading.receive`,
    `AcquiredReading.live`), `contrastiveEliminationFindsActivePort` (narrowing to singleton `[k]`
    in `≤ n + 1` steps and scoring `n + 1` out of `n + 1` on episode 2+), and
-   `openWorldShiftRefutesContrastiveSynthesis` (`DE-30` boundary instantiating both
+   `openWorldShiftRefutesContrastiveSynthesis` (scope limits boundary instantiating both
    `MisspecifiedInquiry.disagreementFiberSplit` and `MisspecifiedInquiry.consensusNecessary`).
 5. **§5 Uninformative feedback and exact missing-observation bounds:**
    `decoyFeedbackPreservesTwinBlindness`, `missingCompletionBoundsExact`,
@@ -48,16 +50,16 @@ elimination over given ports, and exact missing-observation bounds:
    (a conjunction of results from §§1–5 and
    `DistinctionGenesis.revisionThresholdNotEntailed`, `独 ⊭`).
 
-**Honest scope & compiler caveat (`DE-30`):**
+**Honest scope & compiler caveat (scope limit):**
 Lean 4.30 default `genSizeOf`/`genSizeOfSpec` generates `Nat`-valued `SizeOf` instances for data
 inductives (`SurvivableAct`, `SurvivableState`, `PortWorld`, `OpenPortWorld`, `OpenQuery`).
-All hand-written definitions and theorems below carry strictly `#[]` axioms (`Init`-only, zero
-`funext`, zero `Quot`, zero `Classical`, zero `.injEq`, zero `deriving Repr`, zero `sorry`/
+All hand-written definitions and theorems below carry strictly pure definitions (`Init`-only, zero
+`funext`, zero `Quot`, zero `Classical`, zero `.injEq`, zero `deriving Repr`, no `sorry`/
 `axiom`/`native_decide`/`unsafe`) and prove structural bounds inside finite/algebraic models.
 This module makes NO empirical claim about LLM behavior and does NOT close `docs/LOOP.md` `L11`
 or `Q14`.
 
-**Contract:** `#[]` strict `Init`-only | `Rank 3` (`Dao.Alignment.Theory`)
+**Contract:** strict `Init`-only | `Rank 3` (`Dao.Alignment.Theory`)
 -/
 
 namespace Dao.Alignment.Theory.OnlineDistinctionGenesis
@@ -76,7 +78,7 @@ open Dao.Alignment.Theory.MisspecifiedInquiry
 
 universe u v w
 
-/-! ## Helpers (Strictly `#[]`, Zero `propext`) -/
+/-! ## Helpers (No extensionality) -/
 
 private theorem memMapOfMem {A : Type u} {B : Type v} (f : A → B) {a : A} :
     ∀ {xs : List A}, a ∈ xs → f a ∈ xs.map f

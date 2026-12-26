@@ -3,9 +3,11 @@ import Dao.Core.Kernel.FiniteLog
 set_option genInjectivity false
 
 /-!
-# `TR2 Stage B` Finite-Log Split Bridge (`Dao.Alignment.Evidence.TR2SplitBridge`, `验 ⊭`)
+# TR2 Stage B finite-log split bridge
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.Kernel.FiniteLog` ONLY) instantiation of
+**Main theorem.** `countsExactCertCueLeftActs`: On the frozen TR2 Stage B readout table, the level-1 run observation yields an exact prefix certificate for cue-left behavior.
+
+Built on (`Init` + `Dao.Core.Kernel.FiniteLog` only) instantiation of
 `Dao.Core.Kernel.FiniteLog.PrefixSplit`, `splitPassesBad`, `splitRefutesExactCert`, and
 `exactRangeOfDecidable` on the frozen deterministic CUDA measurements of
 `empirical/llm/tr2-stage-b-modal/results/tr2_stage_b_readout.json`
@@ -125,7 +127,7 @@ def runObs : Nat → ArmRun → RunObs
   | 1, r => .counts r.model r.xUpOnly r.xBaseOnly
   | _, r => .exact r.model r.logitsApart r.tvAboveZero r.maxTvMicro
 
-/-! ## 2. Zero-axiom arithmetic and membership helpers -/
+/-! ## 2. Arithmetic and membership helpers -/
 
 private theorem natLeOfAdd {a b : Nat} (k : Nat) (h : a + k = b) : a ≤ b :=
   h ▸ Nat.le_add_right a k

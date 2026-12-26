@@ -7,6 +7,8 @@ set_option autoImplicit false
 /-!
 # One schedule for several concerns
 
+**Main theorem.** `scheduleIff`: A single common schedule satisfies every concern sharing a reading if and only if the cumulative load never exceeds each due date.
+
 A row can stand for a possible world, a concern in that world and one of
 its deadlines. A reading is available before service starts. Rows with the
 same reading must use one schedule, with no further feedback. At most one

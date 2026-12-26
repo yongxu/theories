@@ -17,6 +17,8 @@ set_option autoImplicit false
 /-!
 # From a shared cue to a private response
 
+**Main theorem.** `retrainsIff`: The four-state phased rule retrains across the specified pairs if and only if the carrier selector assigns opposite bits to every pair.
+
 Each worker has two carriers. A carrier knows only its own history, the
 worker's first and current cues, its private state and the common outcome.
 The histories are fixed here. Their formation is a separate question.

@@ -7,17 +7,19 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# WASM 1.0 Binary Encoder, Decoder & Byte-Level Scanners (`Dao.Alignment.Runtime.WasmCodec`)
+# WebAssembly 1.0 binary encoder, decoder, and opcode scanner
+
+**Main theorem.** `encodeModuleZeroFloatAndNoImports`: Encoding any well-formed integer-only module omits the import section, decodes back identically, and passes the zero-float byte scanner.
 
 **Proved inside this model:**
 Exact WASM 1.0 binary encoder and LEB128/module decoder, roundtrip theorem
 `decodeModuleEncodeModule`, and byte-level zero-import / zero-float scanner `scanWasmZeroFloat`.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Covers well-formed integer-only modules emitted by `encodeModule`; arbitrary invalid WASM inputs
 are rejected conservatively by returning `none` / `false`.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`); zero dependency on `VerdictKernel`.
+**Contract:** `Init`-only; zero dependency on `VerdictKernel`.
 -/
 
 namespace Dao.Alignment.Runtime.WasmCodec

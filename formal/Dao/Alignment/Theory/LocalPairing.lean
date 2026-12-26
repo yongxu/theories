@@ -17,6 +17,8 @@ set_option autoImplicit false
 /-!
 # Can two identical carriers select exactly one writer?
 
+**Main theorem.** `finiteIff`: Over a finite list of allowed pairs, identical local carriers admit a symmetry-breaking selector if and only if the pair graph has no odd cycle.
+
 Fix the public cue. A vertex is everything one carrier can read locally
 at that moment. A pair records two histories that can occur together.
 The same Boolean response must work at both sites on every allowed pair.

@@ -3,9 +3,11 @@ import Dao.Core.Dissipation.Deadlines
 import Dao.Alignment.Theory.CoAlignment
 
 /-!
-# Constitutional Brake Formal Scope Boundaries (`Dao.Alignment.Theory.BrakeReview`)
+# Formal scope boundaries of the constitutional brake model
 
-Zero-axiom core boundary audit (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.CoAlignment` only,
+**Main theorem.** `constitutionalBrakeBoundarySummary`: After invocation under a positive quorum threshold, quorum revocation is unreachable and release requires a sunset tick; recovery remains open from every safe state.
+
+Core boundary audit (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.CoAlignment` only,
 zero `Mathlib`, zero `deriving Repr`, zero `Classical.propDecidable`).
 
 Promoted from `docs/design/direction-review/rework/BrakeReview.lean` to make the exact scope

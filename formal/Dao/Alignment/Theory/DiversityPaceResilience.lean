@@ -4,6 +4,8 @@ set_option genInjectivity false
 /-!
 # Failure-Mode Diversity, Constructive Turnover, and Situational Pace Gaps
 
+**Main theorem.** `paceGapIsSituationalNotUniversal`: Depending on deployment and update rates, drift between deployment and model updates can grow without bound or close to zero.
+
 This module complements `Dao.Alignment.Theory.Lineage` without duplicating its
 single-version elimination and mutual-regeneration (`SingleHit`) theory.
 Whereas `Lineage` treats each version as an exposure type and proves when a
@@ -29,14 +31,14 @@ population persists under single-version hits, this module separates:
    `deployRate < updateRate`) closes drift to zero in finite time.
 
 Scope note: all results are discrete `Init`-only arithmetic and finite-list
-structure theorems (`#[]` axioms). Applying them to real software ecosystems
+structure theorems (pure definitions). Applying them to real software ecosystems
 or human institutions requires separate empirical verification; they prove
 structural possibilities and counter-examples, not universal empirical laws.
 -/
 
 namespace Dao.Alignment.Theory.DiversityPaceResilience
 
-/-! ## Local constructive helpers (strictly `#[]` axioms) -/
+/-! ## Local constructive helpers (strictly pure definitions) -/
 
 private theorem zeroSub (a : Nat) : 0 - a = 0 := by
   induction a with

@@ -5,9 +5,11 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Platform Return-Channel Boundaries (`Dao.Alignment.Theory.PlatformReturn`)
+# Platform return-channel identifiability and normative boundaries
 
-Pure `Init`-only, strictly zero-axiom (`#[]`) formal counterpart to the retrospective
+**Main theorem.** `confounderProducesIdenticalPrediction`: The endogenous-return world and the confounded world produce identical predictive records and model predictions.
+
+Pure `Init`-only, strictly constructive formal counterpart to the retrospective
 frozen protocol `T16-PLATFORM-RETURN-V1` (Route 3 item `T1-16`, anchored to `MID-2026-10`).
 All domain observations are defined without evaluative labels.
 

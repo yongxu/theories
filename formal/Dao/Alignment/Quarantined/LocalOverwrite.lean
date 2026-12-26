@@ -19,6 +19,8 @@ set_option autoImplicit false
 /-!
 # A pair of bits can hold two answers. Can both be rewritten?
 
+**Main theorem.** `copiesIff`: Two identical one-bit carriers reconstruct the receiver table after every finite run if and only if the allowed pairs admit a two-colouring.
+
 Copy the receiver in ReceiverStream. Both physical carriers start with a
 local history. Their programs are identical. At any later time each has
 one mutable bit and can still inspect its own fixed history. Both see the

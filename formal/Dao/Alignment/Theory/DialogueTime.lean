@@ -7,6 +7,8 @@ set_option autoImplicit false
 /-!
 # Does asking still leave time to respond?
 
+**Main theorem.** `checkIff`: Given distinct channels and a consistent initial log, the executable checker accepts if and only if a timely responding policy exists.
+
 A finite dialogue can be interleaved with work. Each transcript
 determines the time spent and work already done. A row is a duty conditional on one pair
 of readings, with an absolute deadline and channel minima. The same pair

@@ -18,17 +18,19 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Four-Guard `GuardedScalar` (`Dao.Alignment.Theory.GuardedScalar`)
+# Four-guard scalarization interface and independence countermodels
+
+**Main theorem.** `guardedScalarGuidesSafePolicy`: A scalar objective satisfying all four guards guides policy selection without violating the safety specification.
 
 **Proved inside this model:**
 `ScalarSystem`, four-guard `GuardedScalar` soundness, 4-way mutual independence countermodels
 (`DomState`, `ReadState`, `OrdState`, `ExecState`), and non-vacuous `独 ⊭` exchange-weight boundary.
 **Zero `NumberGenesis` import.**
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Finite discrete guard countermodels showing mutual independence of the four guards.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`).
+**Contract:** `Init`-only.
 -/
 
 namespace Dao.Alignment.Theory.GuardedScalar

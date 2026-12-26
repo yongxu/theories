@@ -16,6 +16,8 @@ set_option autoImplicit false
 /-!
 # What a copy of the phased receiver has to retain
 
+**Main theorem.** `faithfulIff`: An observation map reproduces the visible outputs of the phased receiver on every command stream if and only if it equals `view (run cs)`.
+
 Every one of the sixteen states occurs at each of two consecutive times.
 Even a copy asked only for the two visible outputs must distinguish these
 states. One more failure on either tray exposes its preparation bit.

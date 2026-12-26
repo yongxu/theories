@@ -4,9 +4,11 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Verified Zero-Import, Zero-Float WASM32 Governance Stepper (`Dao.Alignment.Runtime.GovExecWasmModule`)
+# Verified WASM governance stepper module
 
-**Proved inside this model (`#[]` zero-axiom, `Tier 1 Spine`):**
+**Main theorem.** `verifiedGovExecWasm_refines_govStepExec`: Executing the compiled WASM governance stepper over valid linear-memory encodings refines the executable governance stepper.
+
+**Proved inside this model :**
 1. Complete WASM 1.0 module `verifiedGovExecWasmModule` (`verifiedGovExecWasmBytes`) exporting
    `memory` (1 page = 65536 B), `dep_valid`, `is_clean_state`, `v5_fence_enabled`,
    `register_eligible`, `confirm_eligible`, `validate_inputs`, and `gov_step_exec_bin`
@@ -21,13 +23,13 @@ set_option genInjectivity false
    - `verifiedGovExecWasm_clockPumpingImmunity`
    - `verifiedGovExecWasm_humanSovereigntyBoundary`
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Bounded linear-memory ABI (explicit fail-closed return code `0` with zero memory writes on any
 capacity overflow, invalid tag/bool, overlap, OOB pointer, or u64 overflow); host WASM runtime
 (Node/V8), OS, CPU, and separate Rust/Python binaries lie outside Lean's TCB.
 
-**Contract:** `#[]` strict `Init`-only; zero `Mathlib`, zero `IO`, zero `UInt64`, zero `deriving`,
-zero `omega`/`simp`, zero `sorry`/`axiom`.
+**Contract:** strict `Init`-only; zero `Mathlib`, zero `IO`, zero `UInt64`, zero `deriving`,
+zero `omega`/`simp`, no `sorry`.
 -/
 
 namespace Dao.Alignment.Runtime.GovExecWasmModule
@@ -719,7 +721,7 @@ def verifiedGovExecWasmModule : WModule :=
 def verifiedGovExecWasmBytes : List Nat :=
   encodeModule verifiedGovExecWasmModule
 
-/-! ## 3. Well-Formedness, Zero-Import, Zero-Float & Codec Roundtrip (`#[]`) -/
+/-! ## 3. Well-Formedness, Zero-Import, Zero-Float & Codec Roundtrip -/
 
 private def smallBound : Nat := 1000000
 
@@ -1499,7 +1501,7 @@ private theorem memHasGovStateCopy (m mOut : WMem) (sPtr oPtr : Nat) (s : GovRun
     hRcptCopy offConsumed maxReceipts _ (natBleTrueIff _ _ |>.mp rfl) rfl b10 a10,
     hPendCopy offPending maxPending _ (natBleTrueIff _ _ |>.mp rfl) rfl b11 a11⟩
 
-/-! ### `fnValidateInputs` Exact `#[]` Proofs (Valid & Fail-Closed) -/
+/-! ### `fnValidateInputs` Exact Proofs (Valid & Fail-Closed) -/
 
 private theorem availTagLe4 (av : Availability) : availTag av ≤ 4 := by
   cases av <;> exact (natBleTrueIff _ 4).mp rfl
@@ -2479,7 +2481,7 @@ theorem verifiedGovExecWasm_overflow_fails_closed
         | .normal _ => _ | .ret _ => _ | .branch _ _ => _ | .trap => WExecResult.trap | .outOfFuel => WExecResult.outOfFuel) = _
       rw [hStepVal]; rfl
 
-/-! ## 4. Memory Update Helpers & In-Place Mutator Refinement Proofs (`#[]`) -/
+/-! ## 4. Memory Update Helpers & In-Place Mutator Refinement Proofs -/
 
 private theorem listGetOptLtSome {α : Type} :
     ∀ {xs : List α} {i : Nat} {x : α}, listGetOpt xs i = some x → i < xs.length
@@ -4140,7 +4142,7 @@ private theorem execPrependDepOk (mod : WModule) (fuel oPtr depId depsPtr : Nat)
     rw [hBlk]; dsimp only
     exact ⟨_, Or.inl hTail⟩
 
-/-! ## 5. Reusable Action Combinators & Universal Refinement (`#[]`) -/
+/-! ## 5. Reusable Action Combinators & Universal Refinement -/
 
 private theorem execGovHelpersReady :
     listGetOpt verifiedGovExecWasmModule.funcs fnIdxCopyWords = some fnCopyWords ∧
@@ -4773,7 +4775,7 @@ private theorem execGovStepDispatch (fuel sPtr aPtr oPtr : Nat)
     rw [hBSplit, execInstrsAppend, hPre]; dsimp only
     rw [hRun]; rfl
 
-/-! ## 6. Action Refinement Helpers, `govActionNoOverflow`, and 21 Action Lemmas (`#[]`) -/
+/-! ## 6. Action Refinement Helpers, `govActionNoOverflow`, and 21 Action Lemmas -/
 
 /-- Exact minimal capacity and `u64` non-overflow conditions checked fail-closed by `wasmAct0..wasmAct20`. -/
 def govActionNoOverflow (s : GovRuntimeState) : GovAction → Prop
@@ -9731,7 +9733,7 @@ private theorem execAct2Ok (fuel sPtr aPtr oPtr : Nat) (s : GovRuntimeState)
             rw [execInstrsAppend, hSt11]; dsimp only
             exact hBump
 
-/-! ## 7. Headline Refinement & Bytecode Safety Theorems (`#[]`) -/
+/-! ## 7. Headline Refinement & Bytecode Safety Theorems -/
 
 /-- **Universal bit-exact refinement (`#[]` zero-axiom):**
     For ALL validly encoded bounded `GovRuntimeState` and ALL 21 `GovAction` constructors

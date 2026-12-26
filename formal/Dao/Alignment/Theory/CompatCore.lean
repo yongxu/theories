@@ -9,10 +9,12 @@ import Dao.Core.Kernel.FiniteLog
 set_option genInjectivity false
 
 /-!
-# Shengsheng Boundary Skeleton — Half I (`Dao.Alignment.Theory.CompatCore`)
+# Obligation deadlines and persistent compatibility foundations
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` ONLY, zero `Mathlib`, zero `Lean`,
-zero `.injEq` `propext` exemption, zero classical choice) formalization of Half I
+**Main theorem.** `persistentCompatSubsetObsViable`: Every persistently compatible cell under a channel and obligation set is observationally viable.
+
+Built on (`Init` + `Dao.Core.*` only, zero `Mathlib`, zero `Lean`,
+ zero classical choice) formalization of Half I
 from `docs/design/shengsheng-boundary/CORE-ARCHITECTURE.zh.md`:
 
 1. **Non-resettable obligation deadline floor (`H_b^due`):**

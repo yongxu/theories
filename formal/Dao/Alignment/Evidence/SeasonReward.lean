@@ -6,6 +6,8 @@ set_option autoImplicit false
 /-!
 # What can the ground-only reward settle in the ten-step season?
 
+**Main theorem.** `boundary`: For any ten-step move sequence, the ground-only reward bound holds tightly from the starting state and bay stock.
+
 Transcription of the ground and bay transitions in the LA4 Stage B
 protocol. The site choice affects neither transition nor this reward.
 The proof concerns feasible action histories, not the policies learned

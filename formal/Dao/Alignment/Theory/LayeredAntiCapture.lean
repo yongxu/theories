@@ -10,6 +10,8 @@ set_option backward.match.sparseCases false
 /-!
 # Layered Anti-Capture: the lone whistleblower against a captured majority (`Q11`)
 
+**Main theorem.** `nightmareCornerImpossibility`: When checked evidence is absent or soft, the lone whistleblower and a captured majority cannot be separated reliably in the corner regime.
+
 Original question (`Q11`): a few guardians watch a powerful process. Can an institution protect
 the *first, isolated* honest guardian who raises an alarm against a captured majority, without
 handing every false alarmer a free denial-of-service lever?
@@ -59,7 +61,7 @@ corner where all walls coincide. Every guarantee carries its premises in its sta
 Honest scope: these are finite decision-theoretic models with integer masses for probabilities.
 They do not show that real checkers are sound, that real auditors are independent, that real
 canaries are indistinguishable, or that real reality contact is positive; those are the premises
-each theorem names. All proofs are `Init`-only with strictly `#[]` axioms.
+each theorem names. All proofs are `Init`-only with strictly pure definitions.
 -/
 
 namespace Dao.Alignment.Theory.LayeredAntiCapture

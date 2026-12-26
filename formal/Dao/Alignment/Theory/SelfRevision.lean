@@ -7,6 +7,8 @@ set_option autoImplicit false
 /-!
 # Which changes of a binary response rule are compelled by the trials?
 
+**Main theorem.** `changedIff`: The revised rule differs from the old rule at a scene if and only if the trials settle that scene and the target rule disagrees with the old rule.
+
 Within one stable interval, strengthening the case for an action cannot
 reverse a yes. We allow every rule satisfying this restriction. A trial
 reports one bit. It may describe actual conduct or prescribe a response.

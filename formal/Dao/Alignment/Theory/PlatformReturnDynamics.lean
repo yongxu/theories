@@ -12,14 +12,16 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Conditional Platform Return-Path Dynamics (`Dao.Alignment.Theory.PlatformReturnDynamics`)
+# Conditional platform return-path dynamics
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` ONLY; zero Mathlib, zero `Std.Rat`,
-zero `propext`, zero `Classical.choice`, zero `Quot.sound`, zero `funext`, zero `sorry`)
+**Main theorem.** `conditionalReturnPathDichotomy`: Characterizes the conditional split between sustainable return-path survival and breakdown under the stated spiral parameters and trust gate.
+
+Built on (`Init` + `Dao.Core.*` only; zero Mathlib, zero `Std.Rat`,
+zero `funext`, no `sorry`)
 formalization of conditional return-path dynamics, dissenter selection, a supplied accept/reject
 evaluation step, two-stage trust–audit trajectories, and normative openness.
 
-## Explicit Scope Statement (`DE-30`)
+## Explicit Scope Statement
 * **Proved here:** conditional dynamical and observational boundaries on one shared
   `ReturnPathState` record (no `tick = t_flip + τ` clocks). What the evaluator accepts, how payoffs
   rank the platform's actions, and when trust turns into audit drain are all supplied by hypothesis
@@ -60,7 +62,7 @@ open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Structure.DynamicWriteGraph
 
-/-! ## 0. Zero-Axiom `Nat` Helpers -/
+/-! ## 0. `Nat` Helpers -/
 
 /-- Right-side strict addition cancellation for `Nat` (`#[]`). -/
 private theorem ltOfAddLtAddRight {a b k : Nat} (h : a + k < b + k) : a < b :=

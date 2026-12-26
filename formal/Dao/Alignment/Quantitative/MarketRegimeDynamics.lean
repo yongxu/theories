@@ -1,9 +1,11 @@
 import Mathlib.Tactic
 
 /-!
-# Parameterized Market Regime Dynamics (`Dao.Alignment.Quantitative.MarketRegimeDynamics`)
+# Parameterized market regime dynamics
 
-Rank 3 `extension` module (standard Mathlib axioms only, zero `sorry` / `axiom`).
+**Main theorem.** `projected_recovery_and_actual_failure`: Whenever the margin is nonnegative and initial stock meets the floor, some admissible state recovers in the projected model yet fails under the floor constraint.
+
+Rank 3 `extension` module (standard Mathlib axioms only, no `sorry`).
 Parameterizes much of the archived rational market dynamics
 (`archive/v1-final:experiments/market-generativity/formal/{MarketGenerativity,
 RegimeBoundary,RegimeAttraction,RegimeTransition,PartialRegimeTransition,

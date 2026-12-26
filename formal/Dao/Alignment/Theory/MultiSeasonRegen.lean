@@ -6,9 +6,11 @@ import Dao.Core.Dissipation.Deadlines
 set_option genInjectivity false
 
 /-!
-# Multi-Season Regeneration (`Q6` *「山川生息之时」* & Two-Bay Fishery) (`Dao.Alignment.Theory.MultiSeasonRegen`)
+# Multi-season regeneration and the two-bay fishery boundary
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` ONLY, zero Mathlib) formalization of the
+**Main theorem.** `fisheryWithdrawalMinIff`: Exact minimum message count needed to survive all admissible withdrawal patterns in the multi-season fishery model.
+
+Built on (`Init` + `Dao.Core.*` only, zero Mathlib) formalization of the
 multi-season regeneration boundary from *《大同未来》* (`L25`, `L36`) and `AGENTS.md`
 (`#generation`, *「两个海湾都在季末捕空。一个在下季前补足鱼群，另一个一直空着，本季的记录可以完全相同」*),
 closing the missing multi-season bridge identified under `Q6` in `docs/ORIGINAL-QUESTIONS-AUDIT.zh.md`.
@@ -58,7 +60,7 @@ closing the missing multi-season bridge identified under `Q6` in `docs/ORIGINAL-
   Season-1 catch/end-stock records, exact threshold sustainability vs. finite collapse under
   piecewise-linear carrying-capacity + brood-threshold recruitment.
 * **Not proved here:** stochastic environmental shocks, age- and stage-structured population matrices
-  (see `DE-20` in `history/archaeology/ledgers/dead-ends-and-retractions.zh.md`), or empirical
+  (see aggregation limits in `history/archaeology/ledgers/dead-ends-and-retractions.zh.md`), or empirical
   calibration of `broodMin` / `regenGain` on real fisheries.
 -/
 

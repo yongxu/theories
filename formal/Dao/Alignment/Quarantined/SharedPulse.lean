@@ -21,6 +21,8 @@ set_option autoImplicit false
 /-!
 # Producing a pair of different responses without naming a carrier
 
+**Main theorem.** `copyBudgetIff`: A copy works for all pulse allocations allowed by a budget if and only if every permitted count has odd parity.
+
 During the first encounter two identical carriers draw from a shared
 supply. Each pulse reaches just one carrier. A carrier can react to its
 own pulses only. Neither sees the order of draws, the number available,

@@ -6,6 +6,8 @@ set_option autoImplicit false
 /-!
 # What survives an encounter in which the other party may decline?
 
+**Main theorem.** `coordinateIff`: After a valid dialogue transcript, a single move guarantees agreement on a pair of keys if and only if every consistent assignment forces it.
+
 A key may name a person, circumstance AND time. The unknown table fixes a
 Boolean position for each such key, not one lifelong position per person.
 A question tests a pair. The admissible responses (including silence) can

@@ -7,17 +7,19 @@ import Dao.Alignment.Governance.GovState
 set_option genInjectivity false
 
 /-!
-# Sovereign Governance V5 Action-Scoped Contract (`Dao.Alignment.Governance.GovV5Contract`)
+# Action-scoped governance contract for obligations and brakes
+
+**Main theorem.** `v5FullMigrateFiveItemContract`: Every authorized migration commit in the V5 contract preserves all five required action-scoped migration invariants.
 
 **Proved inside this model:**
 V5 action-scoped execution norms, scoped brakes, obligations, contestation items,
 `V5FullState`/`V5FullAction`, `v5FullMigrateFiveItemContract`, and `amendObligationAppendOnly`.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Discrete contract transition model; relies only on `GovState` shared enums/helpers (decoupled from
 V1–V4 `GovInvariants`).
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`).
+**Contract:** `Init`-only.
 -/
 
 namespace Dao.Alignment.Governance.GovV5Contract

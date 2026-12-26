@@ -8,16 +8,18 @@ import Dao.Alignment.Governance.GovInvariants
 set_option genInjectivity false
 
 /-!
-# Sovereign Governance Dependency Registry & Anti-Replay (`Dao.Alignment.Governance.GovRegistry`)
+# Governance dependency registry and anti-replay checks
+
+**Main theorem.** `attemptFreshnessAndReplayImmunity`: Previously used attempt identifiers cannot be replayed along any reachable governance transition.
 
 **Proved inside this model:**
 Positive transitive dependency registry (`②-a`) and structural attempt-ID freshness / anti-replay
 receipt binding (`②-b`).
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Models structural receipt tokens; assumes faithful transport of `attemptId` and `stageEpoch`.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`).
+**Contract:** `Init`-only.
 -/
 
 namespace Dao.Alignment.Governance.GovRegistry
@@ -34,9 +36,9 @@ private theorem boolAndFalseLeft : ∀ a : Bool, (a && false) = false
   | true => rfl
 private theorem boolFalseAndRight (a : Bool) : (false && a) = false := rfl
 
-/-! ## 5. Positive Transitive Dependency Registry & Structural Anti-Replay (`②-a` & `②-b`) (`#[]`)
+/-! ## 5. Positive Transitive Dependency Registry & Structural Anti-Replay (`②-a` & `②-b`)
 
-*(Honest external-boundary discipline per `DE-30`: `registerDep.registerAuth` and
+*(External-boundary note: `registerDep.registerAuth` and
 `ReceiptToken.attestedOk` model external host/attestation authorization inputs rather than
 forged internal cryptographic axioms inside Lean.)* -/
 

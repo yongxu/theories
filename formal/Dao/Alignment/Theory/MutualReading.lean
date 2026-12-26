@@ -8,6 +8,8 @@ set_option autoImplicit false
 /-!
 # How far can mutual uncertainty propagate?
 
+**Main theorem.** `allLevelsIff`: A fact holds at every finite depth of mutual uncertainty if and only if it lies in the greatest fixed point of the group box operator.
+
 The question is when a group shares common sight of a fact.
 Here P.step s i t means that participant i cannot rule out t at s.
 These are comparisons of possible situations, not actions or elapsed time.

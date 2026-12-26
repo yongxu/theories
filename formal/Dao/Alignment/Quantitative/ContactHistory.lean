@@ -18,6 +18,8 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Can identical workers acquire different responses to the same failure?
 
+**Main theorem.** `learns`: After the opening sequence of contacts and outcomes, every finite continuation maintains perfect service for the fixed wiring.
+
 Only physical contact supplies an input to a cell. The later broadcast carries
 one Boolean outcome, with no tray, job, turn number, or address. A contact
 leaves a decaying level even on success. Switching dissipates part of it.

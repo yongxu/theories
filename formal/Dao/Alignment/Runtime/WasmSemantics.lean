@@ -6,17 +6,19 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# WASM 1.0 Linear Memory & Operational Semantics (`Dao.Alignment.Runtime.WasmSemantics`)
+# WebAssembly 1.0 linear memory and operational semantics
+
+**Main theorem.** `execIfElseTrue`: When the top stack condition is nonzero modulo `2^32`, the WASM operational semantics executes the `then` branch.
 
 **Proved inside this model:**
 Byte-addressed linear memory, fuel-indexed big-step operational semantics for the integer-only
 WASM 1.0 subset, and compositionality lemmas.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Abstract fuel-indexed semantics over `List Nat` bytes; host runtime conformance (e.g. Wasmtime)
 is tested externally rather than proved here.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`); zero dependency on `VerdictKernel`.
+**Contract:** `Init`-only; zero dependency on `VerdictKernel`.
 -/
 
 namespace Dao.Alignment.Runtime.WasmSemantics

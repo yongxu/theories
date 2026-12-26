@@ -16,6 +16,8 @@ set_option autoImplicit false
 /-!
 # Private states needed to learn and then relearn a tray convention
 
+**Main theorem.** `capacity`: Any rule that learns one wiring on 010 and can still restore service after reversal must use distinct responses to the same contact and miss.
+
 Four cells run the same program from the same initial state. Each sees
 only whether it was used and the common score. Private state can change
 every round. Only a used cell on a miss can change its visible output.

@@ -6,15 +6,17 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Genesis Seam Joint Witnesses: Post-Scaling Affordability/Detection & Two-Payment Solvency (`Dao.Alignment.Theory.GenesisSeamBridge`)
+# Joint witnesses for post-scaling detection and two-payment solvency
+
+**Main theorem.** `coupledDropViableIff`: Exact condition characterizing viability of the coupled drop process across calm operation and the shock tick.
 
 Pairs statements from `Dao.Alignment.Theory.CompressionSpillover` and
 `Dao.Alignment.Theory.OpenBoundaryDiscovery` on live `Dao.Core.Kernel.*`.
-Strictly `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.*` ONLY; zero Mathlib,
-zero `Lean`, zero `propext`, zero `Classical.choice`, zero `Quot.sound`, zero `funext`,
-zero `.injEq`, zero `sorry`, zero `native_decide`, zero `Becoming.*` imports).
+Built on (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.*` only; zero Mathlib,
+zero `Lean`, zero `funext`,
+zero `.injEq`, no `sorry`, zero `native_decide`, zero `Becoming.*` imports).
 
-## Honest Scope & `DE-30` Distinction (Narrowed After Opus + Astra Audit)
+## Honest Scope & Model Distinction (Narrowed After Opus + Astra Audit)
 This module does **NOT** build a closed dynamical bridge where contestation triggers restoration,
 nor does it formalize learning a post-shift decoder. Rather, it packages **independent joint
 witnesses and sharp conditional arithmetic bounds**:

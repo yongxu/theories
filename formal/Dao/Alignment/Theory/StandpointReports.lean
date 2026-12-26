@@ -6,6 +6,8 @@ set_option autoImplicit false
 /-!
 # Can the missing participant be included again?
 
+**Main theorem.** `regroupIff`: Exact condition for regrouping participants into two reports so that every existing answer is preserved and a new participant can be included.
+
 Each participant's answers must travel together. A blank imposes no
 constraint. Reports fill blanks arbitrarily, without attributing the filler
 to the person. The first result is a colouring

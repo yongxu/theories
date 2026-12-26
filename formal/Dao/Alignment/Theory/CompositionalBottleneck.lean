@@ -8,15 +8,17 @@ set_option backward.match.sparseCases false
 
 /-!
 # When does a factorized channel generalize?
+
+**Main theorem.** `misalignedFactorSplitFails`: A factorized encoding that mixes the two coordinates can stay exact on a restricted training slice while failing to generalize zero-shot.
 (`Dao.Alignment.Theory.CompositionalBottleneck`)
 
 Modernized harvest of `archive/v1-final:experiments/integrated-correction/general-framework/
 generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean`
 onto live `Dao.Core.Kernel.{Observation,FiniteLog}` and `Dao.Core.Structure.OrderAndCycles`.
-Strictly `#[]` zero-axiom (`Init` + `Dao.Core.*` ONLY; zero Mathlib,
-zero direct `Lean` imports, zero `propext`, zero `Classical.choice`, zero `Quot.sound`,
+Built on (`Init` + `Dao.Core.*` only; zero Mathlib,
+zero direct `Lean` imports,
 zero `funext`, zero `.injEq`,
-zero `sorry`, zero `native_decide`, zero `Becoming.*` imports).
+no `sorry`, zero `native_decide`, zero `Becoming.*` imports).
 
 ## Contents
 1. **A lookup table with a chosen fallback (`|V| = |A × B|`) fails on a held-out pair:**
@@ -35,7 +37,7 @@ zero `sorry`, zero `native_decide`, zero `Becoming.*` imports).
    `finiteCoverUndecidedOutsidePremise` (directly instantiating `FiniteLog.PrefixSplit`
    and `FiniteLog.splitPassesBad`).
 
-## Honest Scope & `DE-30` Distinction
+## Honest Scope & Model Distinction
 - **Proved here:** Constructive finite-domain theorems and explicit witnesses over discrete
   `ReferentialChannel`, `FactorizedChannel`, `SpanningCover`, and `HeterogeneousAgents`.
 - **Not proved here:** The factorized form of the channel is a premise; nothing shows that a narrow
@@ -51,7 +53,7 @@ open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Structure.OrderAndCycles (pigeonholeFin)
 
-/-! ## 0. Constructive Zero-Axiom `Nat` Helpers -/
+/-! ## 0. Constructive `Nat` Helpers -/
 
 def natBeq : Nat → Nat → Bool
   | 0, 0 => true

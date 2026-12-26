@@ -17,6 +17,8 @@ set_option autoImplicit false
 /-!
 # Reading the copy only at a prescribed time
 
+**Main theorem.** `laterIff`: At deadline `k + 4`, a single copy query succeeds over the allowed pairs if and only if those pairs admit a two-colouring.
+
 Use the same carriers and reader as in LocalOverwrite. The wire stays
 fixed throughout a run and is unknown to the copy. The deadline is known
 in advance. No intermediate representation has to answer a query.

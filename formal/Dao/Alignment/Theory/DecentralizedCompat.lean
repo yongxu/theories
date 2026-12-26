@@ -7,7 +7,7 @@ import Dao.Alignment.Theory.CompatCore
 set_option genInjectivity false
 
 /-!
-# Dynamic Decentralized Persistent Compatibility (`Dao.Alignment.Theory.DecentralizedCompat`)
+# Dynamic decentralized persistent compatibility
 
 **Proved inside this model:**
 Multi-agent tracked histories, local-history measurable policies, dynamic decentralized
@@ -21,10 +21,10 @@ with the required joint actions allowed, then central control from the public hi
 `centralizedAndStaticRectSeparateFromDynamicDecent`: in one finite plant with no required actions,
 central control works from a two-state starting cell, but no choice of local policies does.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Finite/discrete tracked-history model without probabilistic mixing or continuous dynamics.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`).
+**Contract:** `Init`-only.
 -/
 
 namespace Dao.Alignment.Theory.DecentralizedCompat

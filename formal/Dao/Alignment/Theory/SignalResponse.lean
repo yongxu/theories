@@ -6,6 +6,8 @@ set_option autoImplicit false
 /-!
 # When can a signal change what a receiver eventually does?
 
+**Main theorem.** `sameIffEveryReceiver`: Two sender states are observationally equivalent if and only if no deterministic receiver script can ever trigger different interventions from them.
+
 A sender emits from private state and updates on a reply. A deterministic receiver
 sees the emission and its own state. We observe only whether it ever initiates an
 intervention. The receiver family matters: it includes the ability to send any

@@ -8,6 +8,8 @@ set_option backward.match.sparseCases false
 /-!
 # What must the next vote counter know?
 
+**Main theorem.** `handoffIff`: A message summarizes a roll exactly for future vote completion if and only if equal messages determine equal recorded vote maps.
+
 One fixed vote to revoke an active brake. The roster names seats. One seat
 has one vote, even if listed twice. A caller supplies authenticated ballots,
 a fresh session id and the same governance snapshot throughout collection.

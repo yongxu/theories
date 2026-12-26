@@ -8,6 +8,8 @@ set_option autoImplicit false
 /-!
 # How many silent incidents still need attention?
 
+**Main theorem.** `canDecideIff`: Exact condition for deciding whether total silent incidents cross the threshold within the given check budget.
+
 Fix the record so far. For N initially reporting faults, r routine closures,
 m independently checked and h of those still faulty, the known contribution
 is N − r + h. The list u names the remaining r − m closures, once each.

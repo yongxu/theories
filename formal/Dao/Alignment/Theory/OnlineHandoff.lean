@@ -4,6 +4,10 @@ set_option genInjectivity false
 set_option autoImplicit false
 
 /-!
+# Online handoff with sequential requests and report-based restart
+
+**Main theorem.** `recoveryIffReadsPending`: Under followability, a recovery plan from a report exists if and only if the report distinguishes whether a revision is pending.
+
 Each request arrives when the previous response has finished. The controller starts
 ready, observes a shift and can count completed actions. It never reads the reserve,
 the private key, or the next request. Revision itself still uses the model's public

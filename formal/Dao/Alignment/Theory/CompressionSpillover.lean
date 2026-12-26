@@ -13,15 +13,17 @@ set_option backward.match.sparseCases false
 /-!
 # Compression spillover: four regimes, two failures and one comparison of given policies
 
+**Main theorem.** `compressionSpilloverSynthesisWitness`: Packages the concrete witness connecting the spillover regimes, policy comparisons, and non-entailment boundaries in this module.
+
 (`Dao.Alignment.Theory.CompressionSpillover`)
 
 Modernized harvest of the historical Grade-A/B `compression-spillover` suite onto live
 `Dao.Core.Kernel.{Arithmetic,Unfolding,Observation,Fixpoint,Boundaries,FiniteLog}` and
 `Dao.Core.Structure.OrderAndCycles`.
-Strictly `#[]` zero-axiom (`Init` + `Dao.Core.*` ONLY; zero Mathlib,
-zero direct `Lean` imports, zero `propext`, zero `Classical.choice`, zero `Quot.sound`,
+Built on (`Init` + `Dao.Core.*` only; zero Mathlib,
+zero direct `Lean` imports,
 zero `funext`, zero `.injEq`,
-zero `sorry`, zero `native_decide`, zero `Becoming.*` imports).
+no `sorry`, zero `native_decide`, zero `Becoming.*` imports).
 
 ## Contents
 1. **Part I · Finite-Prefix & Bounded-Capacity Obstructions (`验 ⊭`)**:
@@ -51,7 +53,7 @@ zero `sorry`, zero `native_decide`, zero `Becoming.*` imports).
    - `reGatingBreaksStandpointInvariance` & `roleSurfaceReGatingBreaksStandpointInvariance`
    - `compressionSpilloverSynthesisWitness` (collects results above; proves no link between them)
 
-## Honest Scope & `DE-30` Distinction
+## Honest Scope & Model Distinction
 - **Proved here:** Constructive finite-domain theorems and concrete 6-role ecosystem witnesses
   showing how a reading that merges a needed member with a one-way bearer forces a viable policy to
   include both. That these two are merged is a premise (`hMerge`, or the given `ObsClass3`

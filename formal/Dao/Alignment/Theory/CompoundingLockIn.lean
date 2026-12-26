@@ -7,14 +7,16 @@ import Dao.Core.Dissipation.Deadlines
 set_option genInjectivity false
 
 /-!
-# Compounding Lock-In Formation (`Q4`) & Bearer-Return Separation (`Q5`) (`Dao.Alignment.Theory.CompoundingLockIn`)
+# Compounding lock-in formation and bearer-return separation
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` ONLY, zero Mathlib) formalization of two causal
+**Main theorem.** `lateDelayLocksBeforeDetection`: Starting from an unlocked state with a small reversible lead, sufficiently late detection allows compounding reinvestment to lock the lead in.
+
+Built on (`Init` + `Dao.Core.*` only, zero Mathlib) formalization of two causal
 mechanisms from *《大同未来》* (`L25`, `L32`, `L36`) identified as missing in
 `docs/ORIGINAL-QUESTIONS-AUDIT.zh.md`:
 
-## Part I — `Q4`: Compounding Lock-In Formation (Explicitly Contrasting `Observation.lockedStays` / `DE-05`)
-* **`Observation.lockedStays` (`DE-05` boundary):** proves *persistence* — assuming the system is
+## Part I — `Q4`: Compounding Lock-In Formation (Explicitly Contrasting `Observation.lockedStays`)
+* **`Observation.lockedStays` (persistence boundary):** proves *persistence* — assuming the system is
   **already locked** at `t`, it remains locked for all `t + k`.
 * **What is proved here:** *formation* from an explicitly **unlocked** initial state (`¬ Locked p s₀`)
   holding only a small reversible initial edge (`Wins s₀`, *「一时之先」*), under general `Nat`
@@ -83,7 +85,7 @@ open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Boundaries
 open Dao.Core.Dissipation.Deadlines
 
-/-! ## 0. Zero-Axiom `Nat` Ceiling & Division Helpers -/
+/-! ## 0. `Nat` Ceiling & Division Helpers -/
 
 /-- For `0 < d`, `t * d ≤ m ↔ t ≤ m / d` (`#[]` axioms). -/
 theorem mulLeIffLeDiv {d : Nat} (hd : 0 < d) (t m : Nat) :

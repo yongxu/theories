@@ -6,6 +6,8 @@ set_option autoImplicit false
 /-!
 # How two initially constant tables acquire a use for a tray
 
+**Main theorem.** `perfectIffOpening`: From a blank pair of constant tables, perfect service on the initial wiring is achieved exactly on openings of the form `true :: a :: rest` with `b = !a`.
+
 Local rule from `empirical/synthetic/signal-formation/formation.py`. The sender
 sees the job and the receiver sees the tray. Each can already distinguish two
 inputs, remember two actions and flip a used entry on failure. They share the

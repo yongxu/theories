@@ -8,6 +8,8 @@ set_option genInjectivity false
 /-!
 # Costly Generativity: Scarcity, Zero-Error Information Dominance, and Costly Regime-Shift Survival
 
+**Main theorem.** `universalSustainabilityIff`: A policy can keep both regimes perpetually alive under ongoing upkeep if and only if yield covers base cost plus upkeep.
+
 This module examines three structural extensions of costless option preservation
 (`Dao.Alignment.Theory.KeepingOptions`) under finite budgets, general side-information
 channels, and ongoing maintenance costs under unforeseen regime shifts, while strictly
@@ -35,7 +37,7 @@ preserving the dual non-entailment boundaries (`Dao.Core.Kernel.Boundaries`: `�
    - Lifts `KeepingOptions.Snapshots` (the chordal path-power graphs $P_{n+1}^k$) to arbitrary
      finite-state side-information channels `(Obs, side)` on Witsenhausen's (1976) confusability
      graph.
-   - Proves the constructive `#[]` zero-axiom 4-way deterministic worst-case factorization
+   - Proves the constructive constructive 4-way deterministic worst-case factorization
      equivalence (`zeroErrorDominanceEquiv`):
      `ConfRefines ↔ Simulable ↔ DecisionDominates ↔ PayoffDominates`. This is the deterministic,
      zero-error, worst-case analogue of Blackwell's theorem (not Blackwell 1953 Bayesian/Markov
@@ -78,8 +80,8 @@ preserving the dual non-entailment boundaries (`Dao.Core.Kernel.Boundaries`: `�
      (`pluralismIsOughtBoundary`, `sustainableWorldConcreteWitness`,
      `overCostlyWorldConcreteWitness`).
 
-All definitions and theorems are `Init`-only (plus zero-axiom `Dao` imports) with strictly
-`#[]` axioms.
+All definitions and theorems are `Init`-only (plus constructive `Dao` imports) with strictly
+pure definitions.
 -/
 
 namespace Dao.Alignment.Theory.CostlyGenerativity
@@ -91,7 +93,7 @@ open Dao.Core.Structure.OrderAndCycles (pigeonholeFin)
 
 universe u v w r s
 
-/-! ### Constructive Zero-Axiom List & Arithmetic Helpers -/
+/-! ### Constructive List & Arithmetic Helpers -/
 
 private theorem addSubAssocZero {a b c : Nat} (h : b ≤ c) : a + c - b = a + (c - b) := by
   apply addRightCancel b

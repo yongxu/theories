@@ -8,6 +8,8 @@ set_option autoImplicit false
 /-!
 # Descendants under common shocks
 
+**Main theorem.** `finiteIff`: Over the finite exposure graph, a founding set persists under all shock sequences if and only if the mutual-survival pair condition holds.
+
 A version is a type of exposure, not a count of identical copies.
 In a single round all versions meet the same shock. Each surviving parent
 contributes *all* the children specified by its local rule. This assumes

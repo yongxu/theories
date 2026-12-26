@@ -16,6 +16,8 @@ set_option autoImplicit false
 /-!
 # Which side of a pair can forget?
 
+**Main theorem.** `split`: If two local maps on an injectively encoded two-cell board keep exactly the distinctions remaining after erasing one bit, one map is one-to-one.
+
 Allow an arbitrary injective recoding of the four bits into two cells.
 If two local maps jointly preserve exactly the distinctions left after
 erasing one bit, exactly one local map must be one-to-one. There is no

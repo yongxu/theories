@@ -12,9 +12,11 @@ import Dao.Core.Kernel.Boundaries
 set_option genInjectivity false
 
 /-!
-# Shared definitions and small models for co-alignment (`Dao.Alignment.Theory.CoAlignment`)
+# Shared definitions and small models for co-alignment
 
-Zero-axiom core co-alignment theory (`Init` + `Dao.Core.*` only, zero `Mathlib`, zero
+**Main theorem.** `constitutionalBrakePreservation`: An airgap cut separating AI policy writes from the key anchor preserves the constitutional brake safety invariant.
+
+Core co-alignment theory (`Init` + `Dao.Core.*` only, zero `Mathlib`, zero
 `Dao.Analysis`, zero `Dao.Learning`, zero `deriving Repr`, zero `Classical.propDecidable`).
 
 Definitions and separate small models used by `AuditGuard`, `ReflectiveAgency`, `CoGovernance`
