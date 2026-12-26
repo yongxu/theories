@@ -24,6 +24,7 @@ import Dao.Core.Structure.RunningDown
 import Dao.Core.Structure.SelfKeeping
 import Dao.Core.Structure.StandardSoundness
 import Dao.Core.Communication.CrossModelResourceControl
+import Dao.Core.Communication.CausalGraphOrigin
 import Dao.Core.Communication.Completion
 import Dao.Core.Communication.Differences
 import Dao.Core.Communication.ProjectionAudit
