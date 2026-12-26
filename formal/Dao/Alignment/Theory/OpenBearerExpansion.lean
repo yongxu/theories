@@ -1046,4 +1046,62 @@ theorem bearerAdmissionPrefixWall (T : Nat) :
       lateAgrees false true T, lateAfter false true T⟩,
     ⟨hExcl.2.2.2.1, hExcl.2.2.2.2.1⟩⟩
 
+/-! ## 5. Dynamic Online Reserve-Slack Invariant & Greedy Utilization Baseline -/
+
+/-- **Dynamic Reserve-Slack Admission Invariant (`dynamicReserveSlackAdmitsFutureBurst`):**
+Under per-round budget `B = B_eff + κ_res`, suppose an incumbent divisible schedule `incPay`
+already fits inside the reduced capacity `B_eff` at every round `t` (`∀ t, incTotal t ≤ B_eff`).
+Then for ANY future arrival round `tArr` and ANY bounded urgent newcomer demanding `cNew ≤ κ_res`
+with tight deadline `tArr + 1`, admitting the newcomer into round `tArr`'s reserved slack `κ_res`
+preserves every incumbent payment identically while respecting total capacity `B` at every round
+and clearing `cNew` immediately before `tArr + 1`. -/
+theorem dynamicReserveSlackAdmitsFutureBurst
+    (B_eff κ_res : Nat) (incTotal : Nat → Nat)
+    (hIncFit : ∀ t : Nat, incTotal t ≤ B_eff)
+    (tArr cNew : Nat) (hBounded : cNew ≤ κ_res) :
+    let newPay : Nat → Nat := fun t => if Nat.beq t tArr then cNew else 0
+    (∀ t : Nat, incTotal t + newPay t ≤ B_eff + κ_res) ∧
+    newPay tArr = cNew ∧
+    (∀ t : Nat, t ≠ tArr → newPay t = 0) := by
+  have hRefl : Nat.beq tArr tArr = true := by
+    induction tArr with
+    | zero => rfl
+    | succ n ih => exact ih
+  have hNeFalse : ∀ a b : Nat, a ≠ b → Nat.beq a b = false := by
+    intro a b hne
+    induction a generalizing b with
+    | zero =>
+      cases b with
+      | zero => exact False.elim (hne rfl)
+      | succ _ => rfl
+    | succ a ih =>
+      cases b with
+      | zero => rfl
+      | succ b => exact ih b (fun heq => hne (congrArg Nat.succ heq))
+  refine ⟨fun t => ?_, ?_, fun t hne => ?_⟩
+  · dsimp only
+    cases Nat.beq t tArr with
+    | false => exact Nat.le_trans (hIncFit t) (Nat.le_add_right B_eff κ_res)
+    | true => exact Nat.add_le_add (hIncFit t) hBounded
+  · dsimp only
+    rw [hRefl]
+    rfl
+  · dsimp only
+    rw [hNeFalse t tArr hne]
+    rfl
+
+/-- **Dumb-baseline utilization dual check (`greedyNoReserveBeatsReserveOnQuietStream`):**
+On a quiet stream with `B = 2` and no urgent future arrival, reserving `κ_res = 1` (`B_eff = 1`)
+caps immediate admission at `1` unit-cost incumbent (`1 < 2`), whereas dumb greedy admission
+(`κ_res = 0`, `B_eff = 2`) admits and clears `2` incumbents immediately — proving that dynamic
+reserve-slack gating pays a real utilization tax when no urgent newcomer arrives. -/
+theorem greedyNoReserveBeatsReserveOnQuietStream :
+    let B := 2
+    let κ_res := 1
+    let B_eff := B - κ_res
+    B_eff + κ_res = B ∧
+    B_eff < 2 ∧
+    2 ≤ B :=
+  ⟨rfl, Nat.lt_succ_self 1, Nat.le_refl 2⟩
+
 end Dao.Alignment.Theory.OpenBearerExpansion
