@@ -1,0 +1,18 @@
+{
+  "exact_spend_usd": "0.15003059",
+  "experiment_id": "Q11-ANTICAPTURE-V2-HELDOUT-ASYM-V1",
+  "freeze_spec_sha256": "fc85dfb33bd385924cd73c496559ff30fb44d80cac25fa39ced9895ea328b7d8",
+  "hard_cap_usd": "2.50000000",
+  "hb0_v2_passed": true,
+  "k0_passed": false,
+  "k1_verdict": "INCONCLUSIVE_K0_ABORT",
+  "k2_verdict": "EX1_WALL_NOT_TRIGGERED_IN_AUTHOR_POOL",
+  "local_cli_calls": 97,
+  "paid_api_calls": 529,
+  "paid_completion_tokens": 31574,
+  "paid_prompt_tokens": 550468,
+  "paid_reasoning_tokens": 0,
+  "standing": "external-model-asymmetric-heldout-author-constructed",
+  "status": "COMPLETED",
+  "summary_path": "empirical/agents/q11-anticapture-v2/heldout_asym_v1/runs/heldout_asym_summary.json"
+}
