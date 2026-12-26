@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 341,
+  "total_leaf_modules": 344,
   "modules": [
     "Dao.Alignment.Bridges.GenesisMechanismBridge",
     "Dao.Alignment.Bridges.Mechanistic",
@@ -20,6 +20,7 @@
     "Dao.Alignment.Quantitative.ContactHistory",
     "Dao.Alignment.Quantitative.ContextualProgress",
     "Dao.Alignment.Quantitative.MarketRegimeDynamics",
+    "Dao.Alignment.Quantitative.NonConcentratedAuditors",
     "Dao.Alignment.Quantitative.ProjectedReport",
     "Dao.Alignment.Quantitative.ReflectiveAgency",
     "Dao.Alignment.Quarantined.ChangeEvidence",
@@ -167,6 +168,7 @@
     "Dao.Analysis.Geometry.RenouNetwork",
     "Dao.Analysis.Geometry.ReturnDimension",
     "Dao.Analysis.Geometry.SignalDimension",
+    "Dao.Analysis.Geometry.SubspaceNonConcentration",
     "Dao.Analysis.Logic.AczelUniverse",
     "Dao.Analysis.Logic.XingConsistency",
     "Dao.Analysis.Logic.XingConsistency.CheckerBound",
@@ -337,6 +339,7 @@
     "Dao.Learning.Neural.EoSHypocoerciveTube",
     "Dao.Learning.Neural.GenesisChain",
     "Dao.Learning.Neural.GenesisChainGeneralizations",
+    "Dao.Learning.Neural.NonConcentratedSpectralDiscovery",
     "Dao.Learning.Neural.NonlinearSpectralDiscovery",
     "Dao.Learning.Neural.ResidualAndNorm",
     "Dao.Learning.Neural.ResidualReadout",
@@ -2060,7 +2063,8 @@
         "Dao.Analysis.Dynamics.ReciprocalResponse",
         "Dao.Analysis.Geometry.ReturnDimension",
         "Dao.Analysis.Geometry.SignalDimension",
-        "Dao.Analysis.Dynamics.EligibilitySNR"
+        "Dao.Analysis.Dynamics.EligibilitySNR",
+        "Dao.Analysis.Geometry.SubspaceNonConcentration"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.ProbeControl.completedEq",
@@ -2086,7 +2090,8 @@
         "Dao.Analysis.Dynamics.EligibilitySNR.decayingTraceBound",
         "Dao.Analysis.Dynamics.EligibilitySNR.geometricTraceAttained",
         "Dao.Analysis.Dynamics.EligibilitySNR.forgettingCurvature",
-        "Dao.Analysis.Dynamics.EligibilitySNR.zeroJointExcessIff"
+        "Dao.Analysis.Dynamics.EligibilitySNR.zeroJointExcessIff",
+        "Dao.Analysis.Geometry.SubspaceNonConcentration.nonConcentratedImpliesFrameLowerBound"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -4772,7 +4777,8 @@
         "Dao.Learning.Neural.SymmetrySplitting",
         "Dao.Learning.Neural.SymmetrySplittingDynamics",
         "Dao.Learning.Neural.NonlinearSpectralDiscovery",
-        "Dao.Learning.Neural.GenesisChain"
+        "Dao.Learning.Neural.GenesisChain",
+        "Dao.Learning.Neural.NonConcentratedSpectralDiscovery"
       ],
       "lean_anchors": [
         "Dao.Learning.Neural.SymmetrySplitting.blockForm",
@@ -4785,7 +4791,8 @@
         "Dao.Learning.Neural.SymmetrySplittingDynamics.commonNoiseTrajKeepsDiagonal",
         "Dao.Learning.Neural.NonlinearSpectralDiscovery.matVecAddVec",
         "Dao.Learning.Neural.GenesisChain.unitActivityConstOfOnDiagonal",
-        "Dao.Learning.Neural.GenesisChain.unitActivityClusterSeparated"
+        "Dao.Learning.Neural.GenesisChain.unitActivityClusterSeparated",
+        "Dao.Learning.Neural.NonConcentratedSpectralDiscovery.nonConcentratedBilinearEnergyLowerBound"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -5082,7 +5089,8 @@
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel",
         "Dao.Alignment.Theory.LayeredAntiCapture",
-        "Dao.Alignment.Theory.DynamicAntiCapture"
+        "Dao.Alignment.Theory.DynamicAntiCapture",
+        "Dao.Alignment.Quantitative.NonConcentratedAuditors"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.VortexAndRepair.matchedFeedbackCutVortexIff",
@@ -5103,7 +5111,8 @@
         "Dao.Alignment.Theory.DynamicAntiCapture.jointMultiRoundProtection",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent.verifiedOrSegregatedPortBreaksDosMissDilemma",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy.independentDiscerningUnboughtProxyDetects",
-        "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.triageBeatsSpotCheckCounts"
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.triageBeatsSpotCheckCounts",
+        "Dao.Alignment.Quantitative.NonConcentratedAuditors.nonConcentratedRosterSeparatesUnknownRisk"
       ],
       "pillar": "P2",
       "wall": "W1",

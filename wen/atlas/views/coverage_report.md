@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **341/341**
+- Leaf Lean modules covered: **344/344**
 - Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **241** (mapped: **220**, `unmapped_yet`: **21**)
-- Lean anchors verified: **2617/2617**
+- Lean anchors verified: **2620/2620**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **398** (isolated dynamics: **7**)
@@ -75,6 +75,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Quantitative.ContactHistory` **narrowed** | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Quantitative.ContextualProgress` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quantitative.MarketRegimeDynamics` | Alignment | `mathlib` | `D-ALN-005` | 3 |
+| `Dao.Alignment.Quantitative.NonConcentratedAuditors` | Alignment | `zero` | `D-ALN-053` | 5 |
 | `Dao.Alignment.Quantitative.ProjectedReport` | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Quantitative.ReflectiveAgency` | Alignment | `mathlib` | `D-ALN-034` | 6 |
 | `Dao.Alignment.Quarantined.ChangeEvidence` **quarantined** **retracted** | Alignment | `mathlib` | `D-ALN-005` | 3 |
@@ -222,6 +223,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Geometry.RenouNetwork` | Analysis | `mathlib` | `D-ANAL-038` | 3 |
 | `Dao.Analysis.Geometry.ReturnDimension` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Geometry.SignalDimension` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
+| `Dao.Analysis.Geometry.SubspaceNonConcentration` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Logic.AczelUniverse` | Analysis | `mathlib` | `D-ANAL-039` | 0 |
 | `Dao.Analysis.Logic.XingConsistency` | Analysis | `mathlib` | `D-ANAL-040` | 0 |
 | `Dao.Analysis.Logic.XingConsistency.CheckerBound` | Analysis | `mathlib` | `D-ANAL-040` | 0 |
@@ -392,6 +394,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Learning.Neural.EoSHypocoerciveTube` | Learning | `mathlib` | `D-LRN-005`, `D-LRN-015`, `D-LRN-016`, `D-LRN-017` | 15 |
 | `Dao.Learning.Neural.GenesisChain` | Learning | `mathlib` | `D-LRN-023` | 3 |
 | `Dao.Learning.Neural.GenesisChainGeneralizations` | Learning | `mathlib` | `D-LRN-025` | 0 |
+| `Dao.Learning.Neural.NonConcentratedSpectralDiscovery` | Learning | `mathlib` | `D-LRN-023` | 3 |
 | `Dao.Learning.Neural.NonlinearSpectralDiscovery` | Learning | `mathlib` | `D-LRN-023` | 3 |
 | `Dao.Learning.Neural.ResidualAndNorm` | Learning | `mathlib` | `D-LRN-009` | 4 |
 | `Dao.Learning.Neural.ResidualReadout` | Learning | `mathlib` | `D-LRN-009` | 4 |
