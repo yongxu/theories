@@ -42,7 +42,7 @@ never break or that an emerged split will persist under a later decay jump
 (`Dao.Core.Kernel.FiniteLog`), and symmetry-breaking dynamics alone entails no
 normative evaluation admitting a rival stance (`Dao.Core.Kernel.Boundaries.ParamIndep`).
 
-Honest scope:
+Honest scope (narrowed):
 - Proved here: iterated equivariant and common-noise diagonal trapping; exact
   discrete and continuous linearized transverse trajectories in any real inner
   product space with `m ≥ 2` identical units; exact phase dichotomy at `γ_c` and
@@ -50,6 +50,11 @@ Honest scope:
   committee witness (breaking, collapse, diagonal trap, and non-vacuous numerical
   instantiation); observation widening via `Dao.Core.Kernel.Observation`; and the
   finite-log and parameter-independence walls.
+- **Qualitative vs. quantitative separation note:** in `nlBreakingFiniteSeparation` and
+  `nlSplittingBreaksClosedInputIntrinsic`, the premise `hpriv : w₀ 0 ≠ w₀ 1` already
+  separates `NonzeroInput` qualitatively at `t = 0` (via `unitSpread w₀`, since
+  `(w₀ 0 - w₀ 1)^2 > 0`); the substantive role of `nlTraj` is quantitative amplitude
+  amplification to `|w_t 0 - w_t 1| ≥ ε` in explicit finite steps.
 - Not proved here: stochastic differential equation exit times under private
   finite-sample noise, deep multi-layer non-convex architectures beyond the
   block-Hessian model and the two-unit nonlinear committee witness, or any
@@ -1389,8 +1394,12 @@ theorem unitSpreadZeroOnDiagonal {w : Fin 2 → ℝ} (hDiag : OnDiagonal w) (x :
     unitSpread w x = 0 := by
   simp [unitSpread, hDiag 0 1]
 
-/-- **Input-intrinsic observation separation from exact nonlinear symmetry breaking:**
-after `T_nl = nlEscapeSteps γ η ε |nlHalfDiff w₀|` exact nonlinear gradient steps:
+/-- **Input-intrinsic observation separation from exact nonlinear symmetry breaking (narrowed):**
+the premise `hpriv : w₀ 0 ≠ w₀ 1` already separates `NonzeroInput` qualitatively at `t = 0`
+(under `unitSpread w₀`, because `(w₀ 0 - w₀ 1)^2 > 0`). What `nlTraj` adds after
+`T_nl = nlEscapeSteps γ η ε |nlHalfDiff w₀|` exact nonlinear gradient steps is **quantitative
+amplitude amplification** to `|w_t 0 - w_t 1| ≥ ε` (hence `ε^2 / 4 ≤ committeeOut w_t 1` and
+`ε^2 ≤ unitSpread w_t 1`):
 1. `committeeOut` breaks the symmetric saddle `(0, 0)` blindness for `NonzeroInput`
    (`FiberSplit` at `(0,0)` → `Observation.Closed` and `¬ FiberSplit` at `w_t`, plus
    `Observation.wideningRefinesSeparates`);

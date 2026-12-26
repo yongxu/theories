@@ -9,7 +9,7 @@ import sys
 from typing import Sequence
 
 from mirror.contracts import loads_strict_json
-from mirror.legacy.mirror_core import ProviderConfigError
+from mirror.cards import ProviderConfigError
 from mirror.mcp_server import serve_mcp
 from ._audit_cmds import (
     _BOUNDARY_GATE_RESULTS,
@@ -37,8 +37,6 @@ from ._parser import build_parser
 from ._prose_cmds import (
     _cmd_chat,
     _cmd_demo,
-    _cmd_grow_candidates,
-    _cmd_reflect,
     _cmd_report,
     _cmd_serve,
     _cmd_verify_golden,
@@ -57,8 +55,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.command == "demo":
             return _cmd_demo(args)
-        if args.command == "reflect":
-            return _cmd_reflect(args)
         if args.command == "check-action":
             return _cmd_check_action(args)
         if args.command == "mcp":
@@ -69,8 +65,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_serve(args)
         if args.command == "report":
             return _cmd_report(args)
-        if args.command == "grow-candidates":
-            return _cmd_grow_candidates(args)
         if args.command == "verify-golden":
             return _cmd_verify_golden(args)
         if args.command == "cite":

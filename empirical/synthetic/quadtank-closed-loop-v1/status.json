@@ -12,11 +12,11 @@
   "external_private_files": [],
   "freeze_spec_path": "empirical/synthetic/quadtank-closed-loop-v1/FREEZE-SPEC.json",
   "freeze_spec_sha256": "53ca516134f6e8e068f116e2736d40eb639facb2f18e4cdacfbb4ce059893089",
-  "manifest_sha256": "35d6613dc38dcf3a7155ebedd56c3e520d3f8fcb6767690d2dea22a120de0213",
+  "manifest_sha256": "a0e12eca4e94a6ef58fd8ce525f339ca37a9809928663554ac34b7732d2d75a0",
   "overall_verdict": "KILLED",
   "quarantined": false,
   "results_path": "empirical/synthetic/quadtank-closed-loop-v1/RESULTS.md",
-  "results_sha256": "f742c5b92138921f4a32c4e3eb23d9ee495f0d112d8ea9478737c44c1e486129",
+  "results_sha256": "b132c3c7011fd034542fe1166a71e5b714705b9f536991518b98df714e8c8d20",
   "schema": "empirical-verdict-manifest/v1",
   "standing": "author-built"
 }

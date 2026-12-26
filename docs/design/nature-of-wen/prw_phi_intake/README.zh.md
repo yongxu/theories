@@ -2,7 +2,7 @@
 
 > **状态：** `PENDING_REAL_HUMAN_TIMING`（预生成未计时骨架已就绪；`../prw_phi_ledger.jsonl` 严格保持 **0 字节 / 0 行**，绝不代填或伪造人工耗时）。  
 > **守界（`验 ⊭` / `独 ⊭`）：** `NEVER_CERTIFIED_BY_FINITE_LOGS` · `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`  
-> **规程依据：** [`40-phi-min-absorption-and-adjudication.zh.md`](../40-phi-min-absorption-and-adjudication.zh.md) §五 · [`42-native-m2-usable-and-prw-phi.zh.md`](../42-native-m2-usable-and-prw-phi.zh.md) · [`mirror/prw_phi.py`](../../../../mirror/calculators/prw_phi.py) · [`mirror/lean_obligations.py`](../../../../mirror/verifiers/lean_obligations.py)
+> **规程依据：** [`40-phi-min-absorption-and-adjudication.zh.md`](../../../../history/design-archive/nature-of-wen/40-phi-min-absorption-and-adjudication.zh.md) §五 · [`42-native-m2-usable-and-prw-phi.zh.md`](../../../../history/design-archive/nature-of-wen/42-native-m2-usable-and-prw-phi.zh.md) · [`mirror/prw_phi.py`](../../../../mirror/calculators/prw_phi.py) · [`mirror/lean_obligations.py`](../../../../mirror/verifiers/lean_obligations.py)
 
 ---
 

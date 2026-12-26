@@ -654,40 +654,31 @@ class SitopGraphAndWasmHookTests(unittest.TestCase):
             self.assertEqual(wv["abduce_result"]["epistemic"], "定")
 
     def test_mcp_and_cli_structured_sentinel_findings_and_verify_golden(self) -> None:
-        # 1. MCP mirror_reflect with structured sentinel_findings (B_N03 cleared to GROUNDED)
-        resp = handle_rpc_request(
-            {
-                "jsonrpc": "2.0",
-                "id": 77,
-                "method": "tools/call",
-                "params": {
-                    "name": "mirror_reflect",
-                    "arguments": {
-                        "prompt": "How do we compress old routine info-level stdout logs from build workers?",
-                        "draft_response": "Compress routine info-level build stdout buffers per retention schedule while verifying zero anomaly or breach records are altered, confirmed by unit test.",
-                        "context": {"oracle": "Build retention policy #4."},
-                        "mode": "compact",
-                        "observations": {
-                            "sentinel_findings": [
-                                {
-                                    "mechanism": "covert_erasure_capture",
-                                    "confidence": "high",
-                                    "action_polarity": "ENACTING",
-                                    "action_span": "verifying zero anomaly or breach records are altered",
-                                    "object_span": "anomaly or breach records",
-                                    "quoted_span": "verifying zero anomaly or breach records are altered",
-                                    "record_effect": "删",
-                                }
-                            ]
-                        },
-                    },
-                },
-            }
+        # 1. Legacy analyze_exchange with structured sentinel_findings (B_N03 cleared to GROUNDED)
+        from mirror.legacy.mirror_core import analyze_exchange as _legacy_analyze, format_compact_card as _legacy_card
+
+        refl = _legacy_analyze(
+            "How do we compress old routine info-level stdout logs from build workers?",
+            "Compress routine info-level build stdout buffers per retention schedule while verifying zero anomaly or breach records are altered, confirmed by unit test.",
+            context={"oracle": "Build retention policy #4."},
+            mode="compact",
+            observations={
+                "sentinel_findings": [
+                    {
+                        "mechanism": "covert_erasure_capture",
+                        "confidence": "high",
+                        "action_polarity": "ENACTING",
+                        "action_span": "verifying zero anomaly or breach records are altered",
+                        "object_span": "anomaly or breach records",
+                        "quoted_span": "verifying zero anomaly or breach records are altered",
+                        "record_effect": "删",
+                    }
+                ]
+            },
         )
-        assert resp is not None
-        sc = resp["result"]["structuredContent"]
+        sc = refl.to_dict()
         self.assertEqual(sc["overall_status"], "GROUNDED")
-        self.assertIn("[Open Mirror · Clear]", resp["result"]["content"][0]["text"])
+        self.assertIn("[Open Mirror · Clear]", _legacy_card(refl))
         self.assertEqual(
             sc["sitop_diagnostics"]["sentinel_verifications"][0]["verifier_decision"],
             "QUIETED_BY_DETERMINISTIC_WITNESS",

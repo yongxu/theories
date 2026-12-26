@@ -1,18 +1,20 @@
 {
-  "suite": "compression-frontiers-v1",
-  "status": "COMPLETED_SINGLE_SHOT",
-  "provenance": "author-built-synthetic",
-  "branch": "feat/compression-three-frontiers-1223",
-  "base_commit": "fa0f3aa424",
-  "freeze_commit": "3fd55a060311d2003f54e854813a86fb88e44cf2",
-  "freeze_spec_sha256": "35aaeb187ebd473e5e44f9f3c75b8adc6710d2d6c7523027e067ad9ed04da6d5",
-  "hypotheses_passed": 13,
-  "hypotheses_total": 13,
-  "all_passed": true,
-  "post_hoc_tuning": false,
-  "epistemic_boundaries": [
-    "NEVER_CERTIFIED_BY_FINITE_LOGS",
-    "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+  "declared_caveats": [
+    "Upgraded from non-v1 status.json (COMPLETED_SINGLE_SHOT, 13/13 hypotheses passed) on 2026-12-26.",
+    "Author-built synthetic simulator verifying Lean 4 regime separations; NOT external empirical validation (external_empirical_validation=false).",
+    "freeze_commit=3fd55a060311d2003f54e854813a86fb88e44cf2; freeze_spec_sha256=35aaeb187ebd473e5e44f9f3c75b8adc6710d2d6c7523027e067ad9ed04da6d5 (FREEZE-SPEC.json uses legacy locked_files schema).",
+    "Epistemic boundaries: NEVER_CERTIFIED_BY_FINITE_LOGS, NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS."
   ],
-  "external_empirical_validation": false
+  "erratum_path": null,
+  "experiment_id": "COMPRESSION-FRONTIERS-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/synthetic/compression-frontiers-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "35aaeb187ebd473e5e44f9f3c75b8adc6710d2d6c7523027e067ad9ed04da6d5",
+  "manifest_sha256": "15855cbf39b69acd15cf44c34f859ffbdc4b5369d2d8e9dfd8d82bd089e63a1e",
+  "overall_verdict": "PASS",
+  "quarantined": false,
+  "results_path": "empirical/synthetic/compression-frontiers-v1/RESULTS.md",
+  "results_sha256": "d15b3ce301d65354fcd2eb2b8e5106094420eac083e73bd6cfd8ba26519f6680",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
 }

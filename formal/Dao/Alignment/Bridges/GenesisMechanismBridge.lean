@@ -38,12 +38,20 @@ normative underdetermination.
 instantiation coupling the `Fin 4` nonlinear symmetry-breaking and blanket-condensation witness
 with multiplicative selection amplification and decoupled-bearer blindness.
 
-## Honest Scope
+## Honest Scope (Narrowed)
 
 This bridge establishes conditional structural laws linking foundational learning mechanisms to
-the alignment boundary stack. It does not claim empirical closure of unprompted distinction
-genesis in real-world open environments, and it preserves the separation between mechanistic
-differentiation and alignment governance for decoupled bearers.
+the alignment boundary stack. It does **not** prove failure of world-dependent interactive genesis
+for decoupled bearers: in `internalGenesisDoesNotReplaceExternalDissentPort`,
+`genesisObs := fun t _ => internalGenesisState ...` explicitly discards the world argument `w : W`,
+so the collision `genesisObs T wGood = genesisObs T wBad` holds by `rfl` (it packages
+`OpenOntologyBoundary` / `metaRevisionRequiresExternalDissentPort` alongside `GenesisChain`
+rather than showing a world-coupled genesis mechanism fails). Likewise,
+`originAmplificationComplementarity` juxtaposes two independent `Bool` premises
+(`popDiagOnly` vs. `popAfterGenesis` / `surv`) with no dynamical trajectory connecting them.
+More broadly, this module does not claim empirical closure of unprompted distinction genesis in
+real-world open environments, and it preserves the separation between mechanistic differentiation
+and alignment governance for decoupled bearers.
 -/
 
 namespace Dao.Alignment.Bridges.GenesisMechanismBridge
@@ -108,9 +116,12 @@ theorem neuralPopReadoutTrueSeparates {wDiag wCand : Fin 2 → ℝ} {ε : ℝ} (
 
 /-! ## 2. Origin-Amplification Complementarity Law -/
 
-/-- **Origin-Amplification Complementarity (`originAmplificationComplementarity`):**
+/-- **Origin-Amplification Complementarity (`originAmplificationComplementarity`, narrowed):**
 on the shared two-variant neural population carrier `(false ↦ wDiag, true ↦ nlTraj γ η w₀ t)`
-with readout `neuralPopReadout`:
+with readout `neuralPopReadout`, juxtaposes two **independent** `Bool` premises (`popDiagOnly`
+with `popDiagOnly true = 0` vs. a separately supplied `popAfterGenesis` with
+`0 < popAfterGenesis true` and `surv false < surv true`), with no dynamical trajectory connecting
+the pre-origin population to the post-genesis population:
 1. **Before origin (support restricted to diagonal baseline `false`):**
    - Any finite sequence `sels` of support-preserving selection steps leaves the separating variant
      `true` at count `0` forever, and every surviving variant collapses `(1, 0)` on `NonzeroInput`
@@ -120,7 +131,7 @@ with readout `neuralPopReadout`:
      distinguish them (`fatalFirstHarmWitness`).
 2. **After `GenesisChain` nonlinear symmetry breaking (`0 ≤ γ < 1`, `w₀ 0 ≠ w₀ 1`, `t ≥ T_nl`):**
    - `nlTraj γ η w₀ t` makes variant `true` genuinely separate `1` and `0`;
-   - Once variant `true` enters the variation support (`0 < popAfterVar true`) with strictly higher
+   - Once variant `true` enters the variation support (`0 < popAfterGenesis true`) with strictly higher
      survival (`surv false < surv true`), rule-free multiplicative selection amplifies it over the
      diagonal baseline from every positive head start (`populationSelectionSeparatesIff`);
    - Simultaneously, feeding that exact nonlinear trajectory into `GenesisChain` condenses the
@@ -260,13 +271,14 @@ theorem decoupledBearerBlindUnderGenesisAugmentedPrefix
   exact metaRevisionRequiresExternalDissentPort G policyWrite contestNode TrueSafe decSafe
     ModelFloor π augInt D T capacity contestCost decCl hg hb hSafe hBreach hSameAug
 
-/-- **Alignment Irreplaceability Law (`internalGenesisDoesNotReplaceExternalDissentPort`):**
-instantiates `decoupledBearerBlindUnderGenesisAugmentedPrefix` with an internal Genesis mechanism
-that **fully succeeds** (`symmetryBreakDrivesEquivariantBlanketCondensation`: breaks diagonal
-blindness into `Observation.Closed` separation AND condenses `conductance, cheegerConstant,
-spectralGap → 0` via block-free equivariant Hebbian flow), driven by any internal readout
-`genesisRead : Q → ((Fin 2 → ℝ) × (Fin 4 → Fin 4 → ℝ))` (or directly by the internal Genesis
-state trajectory `internalGenesisState`). Even with complete internal Genesis success:
+/-- **Alignment Irreplaceability Law (`internalGenesisDoesNotReplaceExternalDissentPort`, narrowed):**
+instantiates `decoupledBearerBlindUnderGenesisAugmentedPrefix` with a **world-independent** internal
+Genesis trajectory `genesisObs := fun t _ => internalGenesisState W₀ κ γH γ η ε w₀ t`. Because
+this `genesisObs` discards `w : W`, the collision `genesisObs T wGood = genesisObs T wBad` holds
+trivially by `rfl`; this theorem therefore juxtaposes `OpenOntologyBoundary` /
+`metaRevisionRequiresExternalDissentPort` with `GenesisChain` (`symmetryBreakDrivesEquivariantBlanketCondensation`)
+rather than proving failure of a world-dependent interactive Genesis mechanism. Under that
+world-independent coupling:
 1. Every sound alarm reading the full genesis-augmented internal prefix still misses `wBad`,
    no exact internal certificate exists, and any exact coupled certificate requires the external
    dissent port to separate `(wGood, wBad)`.

@@ -1,4 +1,4 @@
-import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
+import {mkdir,readFile,readdir,writeFile,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {scanZeroFloatWasm} from '../runtime/daoli_host.mjs';
 
@@ -84,3 +84,13 @@ for(const specFile of ['wenli_sitop_v1.json','wen_op_v0.json','parent_laws_v1.js
  ],specFile,true);
 }
 await writeFile(new URL('manifest.json',dist),JSON.stringify(manifest,null,2)+'\n');
+// Remove any stale .wasm artifacts in dist/ that are not in the active manifest
+// (prevents local accumulation of orphan binaries from archived crates).
+// Note: Lean-emitted daoli_verified_*.wasm are produced after copy_wasm.mjs in CI.
+const activeWasm=new Set(Object.keys(manifest).map((name)=>name+'.wasm'));
+for(const entry of await readdir(dist,{withFileTypes:true})){
+ if((entry.isFile()||entry.isSymbolicLink())&&entry.name.endsWith('.wasm')&&!activeWasm.has(entry.name)){
+  await rm(new URL(entry.name,dist),{force:true});
+  console.log('removed stale wasm: '+entry.name);
+ }
+}

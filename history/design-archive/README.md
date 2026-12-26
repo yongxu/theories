@@ -14,7 +14,7 @@ Live code, `formal/`, `wen/`, `mirror/`, and `empirical/` must never depend on t
 | `wenli-ultimate-form/` | 1 | `docs/design/wenli-ultimate-form/` | Early Wenli ultimate-form working note |
 | `radical-operator-compendium/` | 2 | `docs/design/radical-operator-compendium/` | 214 Kangxi radical operator dictionary (active spec: `wen/spec/kangxi_214_operators.json`) |
 | `operator-fiber-full-picture/` | 6 | `docs/design/operator-fiber-full-picture/` | Superseded `2026-12-09/10` operator-fiber full picture & harmony notes |
-| `formal-spine-review/` | 22 (+README) | `docs/design/formal-spine-review/{round1..4/lean,tools}/*.lean` | Non-build Lean 4 spine-review drafts & extraction scripts (review prose stays in `docs/design/formal-spine-review/`) |
-| `nature-of-wen/` | 28 | `docs/design/nature-of-wen/exp_{b,b2,c,theory}/` | Historical unpinned `.py` / `.wenv5` design prototypes & self-checks (live `prw_phi_intake/` & narrative stay in `docs/design/nature-of-wen/`) |
+| `formal-spine-review/` | 45 (+README) | `docs/design/formal-spine-review/{round1,2,4,reports/01–07,rank13,tools,*.lean}` | Non-build Lean 4 spine-review drafts, round 1/2/4 transcripts, reports 01–07, and extraction tools (externally referenced synthesis & audits stay in `docs/design/formal-spine-review/`) |
+| `nature-of-wen/` | 74 | `docs/design/nature-of-wen/{exp_{b,b2,c,theory}/, 46 obsolete blueprints & reviews}` | Historical prototypes, early v2/v3/v4 blueprints, and Astra/Opus/Carbon/Neon review transcripts (externally referenced docs & live `prw_phi_intake/` stay in `docs/design/nature-of-wen/`) |
 
 *(All 8 pure-tombstone redirect directories under `docs/design/` were removed on `2026-12-26`; active specs remain in `docs/design/` and dated thematic inquiry notes live in `docs/notes/`.)*

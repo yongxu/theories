@@ -1,6 +1,6 @@
 # 切片 2 实证报告：开放古汉语 24 则原典的零模板带洞准入测试（`ONE-WEN` 规则 8 停机判决）
 
-> **所属研究线：** [总综合 §5 切片 2](./SYNTHESIS.zh.md#L121) · 依据 [《一个〈文〉》规则 8](../wen-unification/ONE-WEN.zh.md#L113) 与 [06 §4.2](./06-neural-and-wen-bridge.zh.md#L96) 预设停机线执行。  
+> **所属研究线：** [总综合 §5 切片 2](../../../history/design-archive/nature-of-wen/SYNTHESIS.zh.md#L121) · 依据 [《一个〈文〉》规则 8](../wen-unification/ONE-WEN.zh.md#L113) 与 [06 §4.2](../../../history/design-archive/nature-of-wen/06-neural-and-wen-bridge.zh.md#L96) 预设停机线执行。  
 > **红线声明（[`DE-23`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L130)、[`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141)、[`DE-28`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L142)、[`DE-31`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L145)）：**  
 > 1. 严禁古汉语本质主义（`DE-23`）：文言不是更高级的形式逻辑语言，高商压缩与零标点/零显式参数使其离开外部先验即发生歧义与盲区；  
 > 2. 严禁自证空壳（`DE-27`/`DE-28`/`DE-31`）：本测试不使用任何人工模板兜底、不注入逐条手写先验 `Prior₀` 或对照槽 `Alt(w_t)`，全程以只读真输入实测仓库现役 WASM 引擎与静态词表，如实汇报全部卡死与异常现象。
@@ -11,7 +11,7 @@
 
 **最终判决：`STOP`（停止向开放自然古汉语推广方案 D，退回受控窄入口与方案 C 实证基线）。** `[实证锚点]`
 
-对照 [总综合 §5 切片 2](./SYNTHESIS.zh.md#L123) 事前登记的停机/证伪线：
+对照 [总综合 §5 切片 2](../../../history/design-archive/nature-of-wen/SYNTHESIS.zh.md#L123) 事前登记的停机/证伪线：
 > 「若离开逐条手写路由后，绝大多数普通无标点文言句卡死在 `缺`/`未` 无法推进，或在 `B3`/`B4` 上因盲区继续给出假 `定`，即停止向开放自然古汉语推广方案 D，老实退回受控窄入口。」
 
 在全部 **24 则真实先秦至宋代传世古汉语原典**（[04](./04-classical-text-anatomy.zh.md) `A1`–`A4`、`B1`–`B4` 共 8 则 + 归档 `archive/v1-final` `CGG4 F5` 语料 `CC01`–`CC16` 共 16 则）上：
@@ -137,4 +137,4 @@ git show archive/v1-final:experiments/cgg-empirical-falsification/bf1_nl_results
 
 1. **执行切片 2 停机决定：** 立即停止将 `ONE-WEN` 方案 D 推广至开放自然古汉语。保留方案 D 仅作为**受控窄入口**（要求作者或桥接器显式声明 `境`/`器`/`者` 边界、显式断句 `Cover`、显式学派先验 `Prior₀` 与对比槽 `Alt(w_t)`）的长期研究候选。
 2. **修补 `daoli-cgg-op18` 的 `prose_normative_s3` 静默丢词缺陷：** 当 `S2` 自由文本匹配到 `欲`/`生`/`敢` 等关键字时，仍必须把未解析子句完整保留在 `unmapped_tokens` 与 `dropped_terms` 中，并撤除 `CC10` 类误触发的 `NoErasure.AnaphoraBind` 伪核销见证。
-3. **交回主线：** 与 [切片 1（`SerialStream.lean` 0 公理有限反例）](./SYNTHESIS.zh.md#L118) 一并表明——**四元组隔离与 `缺`/`未` 诚实停机不是工程尚未写完的临时缺陷，而是开放 1D 自然符号流不可绕过的认识论边界**；工程精力应集中在方案 C 基线护栏（如切片 3 盲锁检验）与受控 `ONE-WEN` 第 0–2 步止血迁移上。
+3. **交回主线：** 与 [切片 1（`SerialStream.lean` 0 公理有限反例）](../../../history/design-archive/nature-of-wen/SYNTHESIS.zh.md#L118) 一并表明——**四元组隔离与 `缺`/`未` 诚实停机不是工程尚未写完的临时缺陷，而是开放 1D 自然符号流不可绕过的认识论边界**；工程精力应集中在方案 C 基线护栏（如切片 3 盲锁检验）与受控 `ONE-WEN` 第 0–2 步止血迁移上。

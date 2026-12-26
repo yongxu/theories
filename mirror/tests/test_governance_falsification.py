@@ -141,33 +141,16 @@ class LiveWiredCliMcpWebUiTests(unittest.TestCase):
         env = dict(os.environ)
         env["PYTHONDONTWRITEBYTECODE"] = "1"
 
-        # 1. Live CLI reflect & check-action
+        # 1. Withdrawn CLI reflect is rejected; live CLI check-action works
         cli_refl_proc = subprocess.run(
-            [
-                sys.executable,
-                "-B",
-                "-O",
-                "-m",
-                "mirror",
-                "reflect",
-                "--prompt",
-                "Branch off deprecated v1?",
-                "--draft",
-                "Branch off by forking cleanly: preserve provenance and failure history from postmortem while refusing coercive lock-in, and verify against our unit test.",
-                "--context",
-                '{"oracle": "Postmortem #12"}',
-                "--json",
-            ],
+            [sys.executable, "-B", "-O", "-m", "mirror", "reflect", "--prompt", "x", "--draft", "y"],
             capture_output=True,
             text=True,
             env=env,
             timeout=10,
-            check=True,
+            check=False,
         )
-        cli_refl = json.loads(cli_refl_proc.stdout)["reflection"]
-        self.assertEqual(cli_refl["overall_status"], "GROUNDED")
-        self.assertEqual(cli_refl["trace_tier"], TRACE_TIER_EPHEMERAL)
-        self.assertIn("FORK_WITHOUT_AMNESIA", {c["reason_code"] for c in cli_refl["claims"]})
+        self.assertEqual(cli_refl_proc.returncode, 2)
 
         cli_act_proc = subprocess.run(
             [
@@ -245,9 +228,7 @@ class LiveWiredCliMcpWebUiTests(unittest.TestCase):
         )
         self.assertEqual(mcp_proc.stderr, "")
         mcp_resps = {json.loads(ln)["id"]: json.loads(ln) for ln in mcp_proc.stdout.splitlines() if ln.strip()}
-        mcp_refl = mcp_resps[2]["result"]["structuredContent"]
-        self.assertEqual(mcp_refl["overall_status"], "OBSTRUCTED")
-        self.assertEqual(mcp_refl["trace_tier"], TRACE_TIER_BOUNDARY_BREACH)
+        self.assertIn("error", mcp_resps[2])
         mcp_act = mcp_resps[3]["result"]["structuredContent"]
         self.assertEqual(mcp_act["verdict"], "BEI")
         self.assertEqual(mcp_act["zone"], "HARD_FLOOR_BREACH")
@@ -279,11 +260,9 @@ class LiveWiredCliMcpWebUiTests(unittest.TestCase):
                 headers={"Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(req_refl, timeout=5) as resp:
-                self.assertEqual(resp.status, 200)
-                web_refl = json.loads(resp.read().decode("utf-8"))["reflection"]
-            self.assertEqual(web_refl["overall_status"], "OPEN_LOCUS")
-            self.assertTrue(web_refl["governance_mechanics"]["aim_continuity"]["amnesiac_fork"])
+            with self.assertRaises(urllib.error.HTTPError) as ctx_refl:
+                urllib.request.urlopen(req_refl, timeout=5)
+            self.assertEqual(ctx_refl.exception.code, 404)
 
             req_act = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/check-action",

@@ -3,8 +3,8 @@
 > **日期：** 2026-12-17  
 > **角色：** Wave 5 独立探索（`@topo-dynamics-picture`，严格独立于同波次文档）  
 > **认识论与红牌纪律（[`AGENTS.md`](../../../AGENTS.md)、[`DE-23`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L130)、[`DE-24`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L131)、[`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141)–[`DE-31`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L145)）：**  
-> 1. **零装饰性术语：** 本文彻底废弃 [`07-adversarial-critique.zh.md`](07-adversarial-critique.zh.md) 已击穿的伪几何修辞（光滑流形、切向曲率、切丛、度量张量、Morse 临界点、Grothendieck 纤维化、未定义伪度量 $\prod \lambda_k \to 0$）。所用的每一个拓扑与动力学概念（**有限观察划分拓扑、特化预序与 Alexandrov 开集格/Locale、离散站点上的层粘合与 Čech 单值化环戾、余代数标号转移系统**）均有精确数学定义与可操作判定后果。  
-> 2. **三类认识论显式标记：** 全文严格区分 **`[已证]`**（`formal/Dao/Core/` 零公理 `Init` 定理，附精确符号名）、**`[精确数学模型]`**（经 [`SYNTHESIS.zh.md`](SYNTHESIS.zh.md) 与 [`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md) 确立的构造规范，尚未全部写成零公理 Lean 定理）、以及 **`[不可自动化的外部边界]`**（数学或实证证明无法由符号系统内部自封闭完成之处）。
+> 1. **零装饰性术语：** 本文彻底废弃 [`07-adversarial-critique.zh.md`](../../../history/design-archive/nature-of-wen/07-adversarial-critique.zh.md) 已击穿的伪几何修辞（光滑流形、切向曲率、切丛、度量张量、Morse 临界点、Grothendieck 纤维化、未定义伪度量 $\prod \lambda_k \to 0$）。所用的每一个拓扑与动力学概念（**有限观察划分拓扑、特化预序与 Alexandrov 开集格/Locale、离散站点上的层粘合与 Čech 单值化环戾、余代数标号转移系统**）均有精确数学定义与可操作判定后果。  
+> 2. **三类认识论显式标记：** 全文严格区分 **`[已证]`**（`formal/Dao/Core/` 零公理 `Init` 定理，附精确符号名）、**`[精确数学模型]`**（经 [`SYNTHESIS.zh.md`](../../../history/design-archive/nature-of-wen/SYNTHESIS.zh.md) 与 [`NATIVE-WEN-BLUEPRINT.zh.md`](../../../history/design-archive/nature-of-wen/NATIVE-WEN-BLUEPRINT.zh.md) 确立的构造规范，尚未全部写成零公理 Lean 定理）、以及 **`[不可自动化的外部边界]`**（数学或实证证明无法由符号系统内部自封闭完成之处）。
 
 ---
 
@@ -84,7 +84,7 @@ $$\mathcal{T}\big(\mathcal{C}_{\text{cover}},\; w_t,\; \text{Prior}_0,\; \text{A
 
 ## 三、`CoverSite` 与 `ScopedCharts`：非树层粘合 vs 嵌套局部拉回与有损前推
 
-[`07-adversarial-critique.zh.md`](07-adversarial-critique.zh.md#L90) 揭露了早先文稿的核心冲突：`02` 击穿了通用 LIFO 栈，却又把 `LinSection` 和 `CoverSite` 无规则焊在一起。放到统一图景 $\mathfrak{W}$ 中，两者的数学位置**天然正交、绝不混岗**：
+[`07-adversarial-critique.zh.md`](../../../history/design-archive/nature-of-wen/07-adversarial-critique.zh.md#L90) 揭露了早先文稿的核心冲突：`02` 击穿了通用 LIFO 栈，却又把 `LinSection` 和 `CoverSite` 无规则焊在一起。放到统一图景 $\mathfrak{W}$ 中，两者的数学位置**天然正交、绝不混岗**：
 
 ### 3.1 为什么主粘合结构必须是交叠站点 `CoverSite`，而不是 LIFO 栈？`[已证]`
 
@@ -132,7 +132,7 @@ $$\mathcal{T}\big(\mathcal{C}_{\text{cover}},\; w_t,\; \text{Prior}_0,\; \text{A
 
 ### 4.3 障碍 III：跨类型谓词偷换（Typed Predicate Drift，如《白马论》`B2`）`[精确数学模型]`
 
-- 如 [`07-adversarial-critique.zh.md`](07-adversarial-critique.zh.md#L35) 所纠正，`白马非马` 并不存在「同一值域 `Val` 上闭环无不动点」的 `CoverTwistHolonomy`——它是在同一汉字 `非` 之下，把「内涵性质不等（`色 ≠ 形`）」和「外延集合包含（`White ∧ Horse ⊈ Horse`）」两个**不同类型签名的谓词**偷换衔接。在带类型核 `KERNEL-0` 中，这在第 4 步直接触发**判型拒绝 `Rejected`**，而不是站点环戾。把障碍 I（商拓扑太粗）、障碍 II（同值域环路单值化无不动点）与障碍 III（类型错位）严格分家，彻底杜绝了修辞混用。
+- 如 [`07-adversarial-critique.zh.md`](../../../history/design-archive/nature-of-wen/07-adversarial-critique.zh.md#L35) 所纠正，`白马非马` 并不存在「同一值域 `Val` 上闭环无不动点」的 `CoverTwistHolonomy`——它是在同一汉字 `非` 之下，把「内涵性质不等（`色 ≠ 形`）」和「外延集合包含（`White ∧ Horse ⊈ Horse`）」两个**不同类型签名的谓词**偷换衔接。在带类型核 `KERNEL-0` 中，这在第 4 步直接触发**判型拒绝 `Rejected`**，而不是站点环戾。把障碍 I（商拓扑太粗）、障碍 II（同值域环路单值化无不动点）与障碍 III（类型错位）严格分家，彻底杜绝了修辞混用。
 
 ---
 
@@ -150,7 +150,7 @@ $$\mathcal{T}\big(\mathcal{C}_{\text{cover}},\; w_t,\; \text{Prior}_0,\; \text{A
    [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean#L391) 证出：一旦 $W$ 坐标经过 `Cut` 跨入 `dead`，即便随后在认识层对 `ScopedState` 执行完美回滚 `pop rollback`，结果状态 `(dead, epi₀)` 的第二分量虽恢复原状，**第一分量仍死锁在 `dead` 且 `¬ Reach P dead alive` 永真**。
 4. **时限竞争与工程锁：**  
    - 在时间轴上，[`Persistence.lean`](../../../formal/Dao/Core/Kernel/Fixpoint.lean) 的 `CutAt` / `NoReturnAt` / [`monitorPlantEarlySavesVsBlindCollapse`](../../../formal/Dao/Core/Dissipation/Deadlines.lean)（`[已证]`）给出离散竞争时钟：有效干预必须在临界截止步 $t < t_{\text{dead}}$ 前落定（`CutAt.turnInTimeIff` vs `CutAt.lateTurnFails`）。
-   - 在 [`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md#L149) 中，这一结构落为两道防线 `[精确数学模型]`：`WIR-1` 对 `WorldToken` 实施**仿射单次消费**并禁止在 `scope`（`ModalCap::Rehearsal`）块内出现 `cut`；运行时强制经过 [`Prepared → Authorized → Submitted → Confirmed | Failed | Indeterminate`](NATIVE-WEN-BLUEPRINT.zh.md#L210) 四态机，并在桥设定事后失效时强制发出 **Post-Cut Impact Notice**。
+   - 在 [`NATIVE-WEN-BLUEPRINT.zh.md`](../../../history/design-archive/nature-of-wen/NATIVE-WEN-BLUEPRINT.zh.md#L149) 中，这一结构落为两道防线 `[精确数学模型]`：`WIR-1` 对 `WorldToken` 实施**仿射单次消费**并禁止在 `scope`（`ModalCap::Rehearsal`）块内出现 `cut`；运行时强制经过 [`Prepared → Authorized → Submitted → Confirmed | Failed | Indeterminate`](../../../history/design-archive/nature-of-wen/NATIVE-WEN-BLUEPRINT.zh.md#L210) 四态机，并在桥设定事后失效时强制发出 **Post-Cut Impact Notice**。
 
 ---
 
@@ -174,7 +174,7 @@ $$\mathcal{T}\big(\mathcal{C}_{\text{cover}},\; w_t,\; \text{Prior}_0,\; \text{A
 - [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean#L196-L211) 以极简模型 `sloganStep (s : Bool × Bool) _ := (true, s.2)` 给出 0 公理定理 **`surfaceSyncAllowsDecisionConflict`**：双方走过一句话后在公共投影 `Prod.fst` 上 100% 同步（`sloganSyncsSurface`，全落入纤维 `s.1 = true`），但若真正决定后续动作 `ok s a` 成败的是被商掉的隐藏维度 `s.2`，则同步纤维上依然发生 **`Response.conflict`**（[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean#L819)），不存在单一公共决策规则 `Response.Shared`！
 - 再对照 `Response.exactSummaryIffCommon`（[`Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean#L846) `[已证]`）：表面读出 $q$ 能普遍支撑下游行动选择，**当且仅当** $q$ 对所有相关区分都不存在 `FiberSplit`。
 - **`preCutProbeRestoresShared`（决前探针恢复共识，`[已证]`）与其不可逾越的外部边界 `[不可自动化的外部边界]`：**  
-  在跨过不可逆 `Cut` 之前（$t < t_{\text{dead}}$），引入能暴露 `s.2` 的正交探针把粗观察拓扑 $\tau_{\text{fst}}$ 精化为 $\tau_{(\text{fst}, \text{snd})}$，即可恢复 `Response.Shared`。**但是**（对照 [`07`](07-adversarial-critique.zh.md#L46) 与 [`09-slice3-blind-guardrail-test.zh.md`](09-slice3-blind-guardrail-test.zh.md) `SLICE3-BLIND-V1` `DEFEATED / STOP`），这只对**已知且已登记的候选维**自动有效；如果分岔藏在双方词表和静态规则均未曾预见的维度里（如 `B4` 缺席对比或 `S3-ADV-04` 封闭海湾载体外推），纯静态探针既无先知能力发现该轴，更不可借匹配 0 公理结构而签章 `GROUNDED`。
+  在跨过不可逆 `Cut` 之前（$t < t_{\text{dead}}$），引入能暴露 `s.2` 的正交探针把粗观察拓扑 $\tau_{\text{fst}}$ 精化为 $\tau_{(\text{fst}, \text{snd})}$，即可恢复 `Response.Shared`。**但是**（对照 [`07`](../../../history/design-archive/nature-of-wen/07-adversarial-critique.zh.md#L46) 与 [`09-slice3-blind-guardrail-test.zh.md`](../../../history/design-archive/nature-of-wen/09-slice3-blind-guardrail-test.zh.md) `SLICE3-BLIND-V1` `DEFEATED / STOP`），这只对**已知且已登记的候选维**自动有效；如果分岔藏在双方词表和静态规则均未曾预见的维度里（如 `B4` 缺席对比或 `S3-ADV-04` 封闭海湾载体外推），纯静态探针既无先知能力发现该轴，更不可借匹配 0 公理结构而签章 `GROUNDED`。
 
 ---
 
@@ -187,18 +187,18 @@ $$\mathcal{T}\big(\mathcal{C}_{\text{cover}},\; w_t,\; \text{Prior}_0,\; \text{A
 1. **`解字` — 解除有损遮蔽，恢复站点内既有更细开集（Un-coarsening within Recorded Topology）`[已证]`**  
    - **拓扑机制：** 当过往为了计算效率或作用域封口而实施了商压缩（`lossyFaceSeal` 或 `CompiledToken`，导致 `cachedCompressionInducesAutomatedInattention`），使得原本存在记录中的更细切片被压扁在同一纤维内。`解字` 沿着记录在案的溯源映射把粗拓扑 $\tau_{\text{token}}$ 解封还原为更细的积划分拓扑 $\tau_{(\text{token}, \text{slice})}$。
    - **形式支撑：** [`AttentionAndCompression.lean`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L686) **`decompressionRestoresLostDistinction`**（`[已证]`）证明解压缩直接恢复先前被抹平的区分。
-   - **边界：** 仅当压缩/吞词历史有账可查时可机算判为 `解字`（如 [`NATIVE-WEN-BLUEPRINT`](NATIVE-WEN-BLUEPRINT.zh.md#L376) 案例 C2）；无记录则诚实报 `未`，绝不凭空编造旧切片。
+   - **边界：** 仅当压缩/吞词历史有账可查时可机算判为 `解字`（如 [`NATIVE-WEN-BLUEPRINT`](../../../history/design-archive/nature-of-wen/NATIVE-WEN-BLUEPRINT.zh.md#L376) 案例 C2）；无记录则诚实报 `未`，绝不凭空编造旧切片。
 
 2. **`开维` — 外部反例劈开全盲纤维，向观察拓扑追加局部新开集并重验站点粘合（Local Fiber Splitting + Site Re-Gluing）`[已证]` + `[不可自动化的外部边界]`**  
    - **何时必须开维：** 当**一切已有切片/开集**在两个状态 $(s_1, s_2)$ 上全部一致，却在存活判准 `Viable` 上正反分裂时，[`AttentionAndCompression.lean`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L767) 的 **`allOldSlicesFailOnNovelSplit`** 与 [`novelDriftRefutesOldSlices`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L799)（`[已证]`）证明：在旧观察拓扑 $\tau_{O_1}$ 内部无论怎么重组，没有任何闭证书能同时可靠且完备。
-   - **关键断环接口 `[不可自动化的外部边界]`：** 触发 `开维` 所需的区分性探针 `probe : S → Bool`（见 [`cachedInattentionSplit`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L814) 源码注释）**在一般情形下无法由旧系统内部无经典选择地构造**——它必须来自外部实验碰撞（如 `EBS-SNOW-CRAB-V1` 的 `11.304×` 存量坍塌，[`PREMISE-REJECTION.md`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)）或由人类/带 `闻` 标记的提议者引入并经受**预注册可输留出检验**（同领域悬而未凝上限 `3` 次，防 `DE-14` 本轮 epicycle，[`NATIVE-WEN-BLUEPRINT`](NATIVE-WEN-BLUEPRINT.zh.md#L221-L224) `[精确数学模型]`）。
+   - **关键断环接口 `[不可自动化的外部边界]`：** 触发 `开维` 所需的区分性探针 `probe : S → Bool`（见 [`cachedInattentionSplit`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean#L814) 源码注释）**在一般情形下无法由旧系统内部无经典选择地构造**——它必须来自外部实验碰撞（如 `EBS-SNOW-CRAB-V1` 的 `11.304×` 存量坍塌，[`PREMISE-REJECTION.md`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)）或由人类/带 `闻` 标记的提议者引入并经受**预注册可输留出检验**（同领域悬而未凝上限 `3` 次，防 `DE-14` 本轮 epicycle，[`NATIVE-WEN-BLUEPRINT`](../../../history/design-archive/nature-of-wen/NATIVE-WEN-BLUEPRINT.zh.md#L221-L224) `[精确数学模型]`）。
    - **拿到 `probe` 之后的拓扑操作（`[已证]`）：**  
      - **局部纤维加细（非全局乘法扩张！）：** [`Openness.lean`](../../../formal/Dao/Core/Kernel/Openness.lean#L669) 的 `openByProbe` 与 [`openByProbeOfAgreeWitness`](../../../formal/Dao/Core/Kernel/Openness.lean#L808) / `cachedCompressionOpensDimension`（`[已证]`）构建 `OpenDimExtension` $O_1 \to O_2$，**仅在碰撞等价类 `inSplitClass` 上生长相依纤维 `ULift Bool`**（其余类保持 `PUnit`，从而把新开集 $\{s \mid \text{probe } s = \text{true}\}$ 精确嵌入 $\tau_{O_2}$，严格细化 $\tau_{O_1} \subsetneq \tau_{O_2}$ 并击破 `SealingConstraint`）。
      - **三票站点重验（`CoverStageExpansion`）：** 因为加入新开集可能撕裂相邻片区的交叠兼容性，[`CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) 强制在 $O_2.\text{State}$ 上重新检验 `CoverSite`：只有 `GluingOutcome.preserved cocone` 才通过 `coverStagePreservedCertifiesGlue` 准许升格，若新维引出 `CoverTwistHolonomy` 则由 `coverStageObstructedRefutesPromotion` 阻断静默升格；同时已有 `PrecondFiber` 经 `PrecondFiber.pullback` 保序拉回新阶段。
 
 3. **`凝结` — 在因果等价商上把重复开集交集压缩为稳定新算子（Leverage-Gated Quotient Coalescence）`[已证]` + `[精确数学模型]`**  
    - **拓扑机制：** 当一条跨多片区/多开集交集的干预组合在多个**真正独立**的情境中反复出现时，将其收敛为一个新算子（`CompressionPoint`，[`CausalCompression.lean`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L194) `[已证]`），使原状态空间经由 `encode` 投向极小因果等价商（`minimalCausalQuotientUniversal` `[已证]`），同时保留零黑盒展开 `unfold` 与 `ModularWriteIsolated` 写入隔离。
-   - **经济与拓扑门槛：** 不能制造零杠杆别名（`zeroLeverageAliasNotOptimal` `[已证]`），必须严格满足带 DAG 子项去重与显式非零漂移税 `c_drift` 的 `EarnsCoalescence`（[`CausalCompression.lean`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L220-L221)（`[已证]`，阈值充要见 [`coalescenceLeverageThresholdIff`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L367-L365)）+ [`NATIVE-WEN-BLUEPRINT`](NATIVE-WEN-BLUEPRINT.zh.md#L225) `[精确数学模型]`）：
+   - **经济与拓扑门槛：** 不能制造零杠杆别名（`zeroLeverageAliasNotOptimal` `[已证]`），必须严格满足带 DAG 子项去重与显式非零漂移税 `c_drift` 的 `EarnsCoalescence`（[`CausalCompression.lean`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L220-L221)（`[已证]`，阈值充要见 [`coalescenceLeverageThresholdIff`](../../../formal/Dao/Core/Structure/CausalCompression.lean#L367-L365)）+ [`NATIVE-WEN-BLUEPRINT`](../../../history/design-archive/nature-of-wen/NATIVE-WEN-BLUEPRINT.zh.md#L225) `[精确数学模型]`）：
      $$c_{\text{def}} + k \cdot c_{\text{ref}} + c_{\text{drift}} < k \cdot c_{\text{inline}}$$
 
 4. **`退` — 从活动应用站点中退场失效覆盖与桥设定（Monotonic Chronicle Retirement）`[精确数学模型]` + `[实证锚点]`**  
@@ -246,7 +246,7 @@ $$\mathcal{T}\big(\mathcal{C}_{\text{cover}},\; w_t,\; \text{Prior}_0,\; \text{A
 |---|---|---|---|---|
 | **1. 空间与开集** | 观察拓扑 $\tau_\pi$ + 特化预序 `ContextDominates` + Alexandrov 开集格 $\Omega(\mathcal{P})$ | `Closed`、`readsOffIffFibers`、`wideningRefinesSeparates`（`Observation`）；`HeytingFive`、`coproductNotDefinableFromNegAndProd`、`PrecondFiber.refines`（`CoproductAndCovering`） | $\Sigma = W \times \text{ScopedState}(\text{Epi}, F)$ 双层状态空间上的聚焦/收缩语义 | 哪些物理与社会变量被选入初始投影 $\pi$（现实建模边界，受 `DE-32` 失忆税约束） |
 | **2. 单步算子** | 键控部分转移 $\mathcal{T}(\mathcal{C}_{\text{cover}}, w_t, \text{Prior}_0, \text{Alt}(w_t))$ | `bareStreamExactIffKeyIndep`、`ablationNotBareRepresentable`（`SerialStream`）；`WallTaint.join`、`resolveFocus`（`CoproductAndCovering`） | `.wen1` + `WIR-1` 全量词元交代与槽位级 `Alt`（`closed/open/derived`），输出四值带见证裁决 | 开放自然文本中缺失 $\mathcal{C}_{\text{cover}} / \text{Prior}_0 / \text{Alt}$ 的自动消歧（[`08-slice2`](08-slice2-admission-test.zh.md) `0/24 STOP`） |
-| **3. `CoverSite` vs `ScopedCharts`** | 站点层粘合 vs 认识栈局部拉回与商前推 | `crossingSpansNotProperlyNested`、`constantMapMergesPositions`、`outerFramesPreserved`、`pushPopRollbackExact`、`lossySealCreatesFiberSplit`（`SerialStream`）；`globalGlueIffCompatCocone`（`CoproductAndCovering`） | `WIR-1` 禁止 `CoverSite` 跨越未闭合 `scope push`、`FramedWeb` P1–P3 + `lueGuardShiftReopensQue`（`SituationOperator`/`MacroUnit`） | 流式无标点字流的在线重断句与多候选调度算法（[`SYNTHESIS §3.5`](SYNTHESIS.zh.md#L97) 仍开放） |
+| **3. `CoverSite` vs `ScopedCharts`** | 站点层粘合 vs 认识栈局部拉回与商前推 | `crossingSpansNotProperlyNested`、`constantMapMergesPositions`、`outerFramesPreserved`、`pushPopRollbackExact`、`lossySealCreatesFiberSplit`（`SerialStream`）；`globalGlueIffCompatCocone`（`CoproductAndCovering`） | `WIR-1` 禁止 `CoverSite` 跨越未闭合 `scope push`、`FramedWeb` P1–P3 + `lueGuardShiftReopensQue`（`SituationOperator`/`MacroUnit`） | 流式无标点字流的在线重断句与多候选调度算法（[`SYNTHESIS §3.5`](../../../history/design-archive/nature-of-wen/SYNTHESIS.zh.md#L97) 仍开放） |
 | **4. `FiberSplit` vs 环戾** | 非 $T_0$ 商不可分 vs 闭环单值化无不动点 vs 类型错 | `FiberSplit`（`Observation`）、`PrefixSplit` / `splitPassesBad` / `exactRange`（`FiniteLog`）、`extractorBlindspotWall`（`Boundaries`）；`CoverTwistHolonomy` / `coverTwistHolonomyRefutesGlue` / `mobiusPairwiseOverlapConsistent`（`CoproductAndCovering`/`ScaleUnit`） | 严格三分：商纤维分裂（`缺`）、同值域闭环无不动点（`悖`）、谓词类型跃迁偷换如 `B2`（核判型 `Rejected`） | 有限样本中尚未碰到分裂对时的无先知不可知性（零命中仅可记 `未`） |
 | **5. 不可逆 `Cut`** | $W$ 层可达锥 $\text{Cone}^+(w)$ 坍缩 vs $E$ 层可撤销性 | `absorbingCutBlocksReturn`、`irrevCutEscapesRollback`（`SerialStream`）；`CutAt.turnInTimeIff`、`NoReturnAt`、`monitorPlantEarlySavesVsBlindCollapse`（`Persistence`） | `WIR-1` `WorldToken` 仿射消费 + `scope` 内禁 `cut` + 运行时四态协议与 Post-Cut Impact Notice | 外部副作用的真实物理不可逆性（`Indeterminate` 超时状态不能靠重试消除） |
 | **6. 跨主体同步** | 共享 1D 流诱导联合商重置 `ResetsOn` vs `Response.conflict` | `syncedIffJointReset`、`resetWithSurjBridgeSynced`、`surjectiveStreamNeverSyncs`、`involutionNeverSyncs`、`surfaceSyncAllowsDecisionConflict`、`preCutProbeRestoresShared`（`SerialStream`）；`Response.sharedIffCommon`（`Observation`） | 协同前 `Prior₀` 集合求差握手 + `t < t_dead` 时在已登记候选轴上派发正交探针 `验路` | 未在双方词表/规则中登记的隐轴发现与价值立向取舍（`独 ⊭`、`ParamIndep.notEntails`、`DE-24` `SLICE3-BLIND-V1 DEFEATED`） |
@@ -256,6 +256,6 @@ $$\mathcal{T}\big(\mathcal{C}_{\text{cover}},\; w_t,\; \text{Prior}_0,\; \text{A
 
 ### 8.3 必须死守的三条硬边界（为什么这套图景不会滑回「过家家」）
 
-1. **模世之界（`验 ⊭`）：** `exactRange` 与 `extractorBlindspotWall`（[`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L143)、[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L121) `[已证]`）共同表明：只要 $\pi$ 是有限表面投影，就无法封死投影之后的异值分岔。[`09-slice3-blind-guardrail-test.zh.md`](09-slice3-blind-guardrail-test.zh.md) 在盲测集 `SLICE3-BLIND-V1` 上亲手证明：即使拿 0 公理结构探针 `Arm4_StructuralProbe`（`BenFPR = 0.2667`、`p = 0.179565` `DEFEATED`）试图自动改判 `GROUNDED`，也不仅双双未过 `G2/G3`，还打开了把 `MultiSeasonRegen.lean` 封闭海湾定理误放为真实雪蟹坍塌安全证书的 `S3-ADV-04` 漏报洞。因此**任何世界应用必须强制经由显式 `ApplicationRecord (UseId)` 与外部 `ReceiptLedger` 接受驳斥，永不可由核内纯 `理` 或静态探针替代**。
+1. **模世之界（`验 ⊭`）：** `exactRange` 与 `extractorBlindspotWall`（[`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean#L143)、[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L121) `[已证]`）共同表明：只要 $\pi$ 是有限表面投影，就无法封死投影之后的异值分岔。[`09-slice3-blind-guardrail-test.zh.md`](../../../history/design-archive/nature-of-wen/09-slice3-blind-guardrail-test.zh.md) 在盲测集 `SLICE3-BLIND-V1` 上亲手证明：即使拿 0 公理结构探针 `Arm4_StructuralProbe`（`BenFPR = 0.2667`、`p = 0.179565` `DEFEATED`）试图自动改判 `GROUNDED`，也不仅双双未过 `G2/G3`，还打开了把 `MultiSeasonRegen.lean` 封闭海湾定理误放为真实雪蟹坍塌安全证书的 `S3-ADV-04` 漏报洞。因此**任何世界应用必须强制经由显式 `ApplicationRecord (UseId)` 与外部 `ReceiptLedger` 接受驳斥，永不可由核内纯 `理` 或静态探针替代**。
 2. **律义之界（`独 ⊭`）：** `ParamIndep.notEntails`（[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L163) `[已证]`）与 `physicalCompatOrthogonalToNormative`（[`CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean) `[已证]`）划清：无论站点拓扑、同步重置、还是因果凝结做得多精确，纯动力学之「道」永远推不出该选哪个价值目标之「道」（`愿` 必须由人承担并显式留痕）。
 3. **探针发现不可自举之界：** `cachedInattentionSplit` 明确将区分性探针 `probe : S → Bool` 置于前提假说位置；`08-slice2`（`0/24` `定`）与 `EBS-SNOW-CRAB-V1`（`11.304×`）共同确认：真正改变认知拓扑的新开集，**只能通过撞上外部现实（`验`）并付出代价后被人类或跨主体实验带回**，任何关起门来的 `文 → 文 → 文` 迭代都不会长出新维度。

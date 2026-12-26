@@ -18,7 +18,7 @@ from typing import Any, Mapping
 
 from mirror.guards.action_boundary_gate import evaluate_structured_action, reject_prose_certification
 from mirror.verifiers.claim_check import CitationBundle, evaluate_claim, generate_citation
-from mirror.legacy.mirror_core import VALID_PROVENANCE_CHANNELS
+from mirror.cards import VALID_PROVENANCE_CHANNELS
 from mirror.guards.reversible_undo_verifier import (
     DEFAULT_ACTION_TIMEOUT_MS,
     DEFAULT_BEHAVIORAL_TIMEOUT_MS,
@@ -69,6 +69,7 @@ ACTION_FIELDS: Fields = {
                        "if that check cannot run (the folder is not a git repository, say) the action is blocked."),
     "forbid_unseeded_anchor_cycles": {"type": "boolean", "description": "Block unseeded cycles that touch a protected anchor; only together with `vortex_spec`."},
     "undo_verification_receipt": _object("Receipt of an executed undo (mirror_verify_undo)."),
+    "ledger_confirmation_receipt": _object("Optional receipt (open-mirror-ledger-confirmation-receipt/v1) bound to target_path and base_sha256; never bypasses user_confirmed."),
 }
 PROSE_FIELDS: Fields = {
     "claim": _text("Prose to refuse: this gate never certifies a claim. Not together with action_type."),

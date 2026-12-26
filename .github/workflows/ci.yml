@@ -298,7 +298,7 @@ jobs:
         run: node --no-maglev wen/tests/test_unified_workbench.mjs
 
   wen-general-bridges-and-parity:
-    name: General Wen Bridges (81) & Lean<->Rust Xing Parity (36)
+    name: Wen general bridges & Lean<->Rust Xing Parity
     needs: changes
     if: ${{ needs.changes.outputs.wen_bridges == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
@@ -375,7 +375,7 @@ jobs:
           )
           lake build "${TARGETS[@]}"
           LAKE_ARTIFACT_CACHE=true lake --offline --no-build build "${TARGETS[@]}"
-      - name: Verify 81 General .gwen <-> Dao bridges against fresh Cargo export
+      - name: Verify General .gwen <-> Dao bridges against fresh Cargo export
         run: python3 -B -O wen/bridges/general/verify_general_bridges.py --check --require-fresh --formal-dir formal --jobs 2
       - name: Verify 36-case Lean <-> Rust XingUnifiedMeta shared-vector parity
         run: python3 -B -O wen/scripts/check_xing_lean_rust_parity.py
@@ -451,6 +451,7 @@ jobs:
       - name: Emit & verify Lean-compiled verdict, gov_exec, dcert_parser, and xing WASM with --require-built-wasm
         run: |
           python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out wen/web/dist/daoli_verified_verdict.wasm
+          python3 -B -O wen/scripts/verify_verified_verdict_wasm.py
           python3 -B -O wen/scripts/emit_verified_gov_exec_wasm.py --out wen/web/dist/daoli_verified_gov_exec.wasm
           python3 -B -O wen/scripts/verify_verified_gov_exec_wasm.py
           python3 -B -O wen/scripts/emit_verified_dcert_parser_wasm.py --out wen/web/dist/daoli_verified_dcert_parser.wasm

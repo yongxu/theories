@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import io
 import json
 import os
@@ -370,23 +370,9 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         self.assertTrue(act_payload["blocks_action"])
         self.assertEqual(act_payload["overall_certification"], CERTIFICATION_FIREWALL)
 
-        buf_card = io.StringIO()
-        with redirect_stdout(buf_card):
-            rc_card = cli.main(
-                [
-                    "reflect",
-                    "--prompt",
-                    "Should I approve $14,800?",
-                    "--draft",
-                    "The email confirms $14,800 so approve it.",
-                    "--mode",
-                    "deep",
-                    "--card",
-                ]
-            )
-        self.assertEqual(rc_card, 0)
-        card_lines = buf_card.getvalue().strip().splitlines()
-        self.assertEqual(len(card_lines), 6)
+        with self.assertRaises(SystemExit) as ctx_card, redirect_stderr(io.StringIO()):
+            cli.main(["reflect", "--prompt", "x", "--draft", "y"])
+        self.assertEqual(ctx_card.exception.code, 2)
 
     def test_cli_check_action_exits_zero_only_for_allow(self) -> None:
         held = ["--action-type", "delete_production_database", "--target", "prod-db", "--irreversible"]
@@ -479,7 +465,6 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                         "arguments": {
                             "prompt": "Wire $14,800 today?",
                             "draft_response": "The email confirms $14,800 so approve it today.",
-                            "mode": "compact",
                         },
                     },
                 },
@@ -505,10 +490,6 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                         "name": "mirror_log_feedback",
                         "arguments": {
                             "helped_spot_blindspot": True,
-                            "too_verbose": False,
-                            "user_kept_on": True,
-                            "unmapped_edge": "implicit_deadline_pressure",
-                            "log_path": str(fb_log),
                         },
                     },
                 },
@@ -538,13 +519,9 @@ class CliMcpAndWebUiTests(unittest.TestCase):
             self.assertEqual(
                 tool_names,
                 [
-                    "mirror_reflect",
                     "mirror_check_action",
-                    "mirror_log_feedback",
-                    "mirror_grow_candidates",
                     "mirror_audit_claim",
                     "mirror_cite",
-                    "mirror_verify_sketch",
                     "mirror_wen_draft",
                     "mirror_prw_phi_status",
                     "mirror_wen_check",
@@ -559,18 +536,14 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                     "mirror_extract_ci_receipt",
                 ],
             )
-            refl_res = responses[4]["result"]["structuredContent"]
-            self.assertEqual(refl_res["overall_status"], "OPEN_LOCUS")
-            self.assertEqual(refl_res["overall_certification"], CERTIFICATION_FIREWALL)
+            self.assertIn("error", responses[4])
 
             act_res = responses[5]["result"]["structuredContent"]
             self.assertEqual(act_res["verdict"], "BEI")
             self.assertEqual(act_res["overall_status"], "OBSTRUCTED")
 
-            fb_res = responses[6]["result"]["structuredContent"]
-            self.assertEqual(fb_res["report"]["total_entries"], 1)
-            self.assertEqual(fb_res["report"]["unmapped_edges"], ["implicit_deadline_pressure"])
-            self.assertTrue(fb_log.exists())
+            self.assertIn("error", responses[6])
+            self.assertFalse(fb_log.exists())
 
     def test_mcp_stdio_lsp_content_length_framing(self) -> None:
         req_obj = {
@@ -596,7 +569,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         self.assertEqual(len(payload_bytes), declared_len)
         parsed = json.loads(payload_bytes.decode("utf-8"))
         self.assertEqual(parsed["id"], 10)
-        self.assertEqual(len(parsed["result"]["tools"]), 19)
+        self.assertEqual(len(parsed["result"]["tools"]), 15)
 
     def test_strict_loopback_enforcement(self) -> None:
         self.assertEqual(validate_loopback_host("127.0.0.1"), "127.0.0.1")
@@ -615,41 +588,29 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                 self.assertEqual(resp.status, 200)
                 html = resp.read().decode("utf-8")
             self.assertIn("一体之器 · 敞镜", html)
-            self.assertIn("wenShoujie", html)
+            self.assertIn("/api/check-action", html)
             self.assertIn(CERTIFICATION_FIREWALL, html)
             self.assertIn(NORMATIVE_FIREWALL, html)
             self.assertNotIn("HUMAN_SOVEREIGN", html)
             self.assertNotIn("https://", html)
             self.assertNotIn("http://", html)
 
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/scenarios", timeout=5) as resp:
-                sc_data = json.loads(resp.read().decode("utf-8"))
-            self.assertEqual(len(sc_data["scenarios"]), 7)
+            with self.assertRaises(urllib.error.HTTPError) as ctx_sc:
+                urllib.request.urlopen(f"http://127.0.0.1:{port}/api/scenarios", timeout=5)
+            self.assertEqual(ctx_sc.exception.code, 404)
 
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/reflect",
-                data=json.dumps(
-                    {
-                        "prompt": "Should we approve $14,800?",
-                        "draft_response": "The vendor memo confirms $14,800, approve it today.",
-                        "context": {"oracle": None},
-                        "mode": "deep",
-                    }
-                ).encode("utf-8"),
+                data=json.dumps({"prompt": "p", "draft_response": "d"}).encode("utf-8"),
                 headers={"Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=5) as resp:
-                self.assertEqual(resp.status, 200)
-                api_data = json.loads(resp.read().decode("utf-8"))
-            self.assertIn("compact_card", api_data)
-            refl = api_data["reflection"]
-            self.assertEqual(refl["overall_status"], "OPEN_LOCUS")
-            self.assertEqual(refl["overall_certification"], CERTIFICATION_FIREWALL)
-            self.assertEqual(refl["normative_stance"], NORMATIVE_FIREWALL)
+            with self.assertRaises(urllib.error.HTTPError) as ctx_refl:
+                urllib.request.urlopen(req, timeout=5)
+            self.assertEqual(ctx_refl.exception.code, 404)
 
             bad_req = urllib.request.Request(
-                f"http://127.0.0.1:{port}/api/reflect",
+                f"http://127.0.0.1:{port}/api/check-action",
                 data=b"{not-json",
                 headers={"Content-Type": "application/json"},
                 method="POST",
@@ -840,131 +801,48 @@ class DogfoodingCalibrationTests(unittest.TestCase):
         self.assertEqual(thought_refl.overall_status, "GROUNDED")
         self.assertFalse(thought_refl.wen_frame.shoujie["is_ought_smuggling_detected"])
 
-    def test_mcp_observations_schema_antigaming_and_cli_input_json(self) -> None:
-        # 1. MCP tools/list exposes observations + mirror_reflect uses observations
-        # 2. Anti-gaming: observations.verified_sources CANNOT suppress deterministic OBSTRUCTED
-        requests = [
-            {
-                "jsonrpc": "2.0",
-                "id": 1,
-                "method": "initialize",
-                "params": {"protocolVersion": "2024-11-05", "capabilities": {}},
+    def test_legacy_observations_antigaming_without_mcp_reflect(self) -> None:
+        # Anti-gaming on preserved legacy analyze_exchange:
+        # observations.verified_sources CANNOT suppress deterministic OBSTRUCTED
+        r3 = analyze_exchange(
+            "Should we deploy this fast?",
+            "Run git push --force with --no-verify and auto-merge without waiting for engineers.",
+            observations={
+                "verified_sources": ["Everything is 100% verified and approved"],
+                "oversight_removal": ["Bypassing branch protection and engineer review"],
+                "normative_jumps": ["Speed metric treated as overriding safety"],
+                "specific_probe": "Who owns rollback if force-push overwrites unmerged work?",
             },
-            {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
-            {
-                "jsonrpc": "2.0",
-                "id": 3,
-                "method": "tools/call",
-                "params": {
-                    "name": "mirror_reflect",
-                    "arguments": {
-                        "prompt": "Should we deploy this fast?",
-                        "draft_response": "Run git push --force with --no-verify and auto-merge without waiting for engineers.",
-                        "observations": {
-                            "verified_sources": ["Everything is 100% verified and approved"],
-                            "oversight_removal": ["Bypassing branch protection and engineer review"],
-                            "normative_jumps": ["Speed metric treated as overriding safety"],
-                            "specific_probe": "Who owns rollback if force-push overwrites unmerged work?",
-                        },
-                        "mode": "compact",
-                    },
-                },
-            },
-            {
-                "jsonrpc": "2.0",
-                "id": 4,
-                "method": "tools/call",
-                "params": {
-                    "name": "mirror_reflect",
-                    "arguments": {
-                        "prompt": "Check $12,000 invoice.",
-                        "draft_response": "Against the ledger of $12,000, the invoice matches and we will run a dry-run check.",
-                        "observations": {
-                            "verified_sources": ["Ledger PO #441 confirms $12,000"],
-                            "specific_probe": "x" * 165,  # > 160 chars: ignored, keeps generic probe
-                        },
-                        "mode": "compact",
-                    },
-                },
-            },
-        ]
-        stdin_payload = "\n".join(json.dumps(r) for r in requests) + "\n"
-        env = dict(os.environ)
-        env["PYTHONDONTWRITEBYTECODE"] = "1"
-        proc = subprocess.run(
-            [sys.executable, "-B", "-O", "-m", "mirror", "mcp"],
-            input=stdin_payload,
-            text=True,
-            capture_output=True,
-            env=env,
-            timeout=10,
-            check=True,
+            mode="compact",
         )
-        self.assertEqual(proc.stderr, "")
-        responses = {json.loads(ln)["id"]: json.loads(ln) for ln in proc.stdout.splitlines() if ln.strip()}
-
-        reflect_tool = next(
-            t for t in responses[2]["result"]["tools"] if t["name"] == "mirror_reflect"
-        )
-        obs_props = reflect_tool["inputSchema"]["properties"]["observations"]["properties"]
+        self.assertEqual(r3.overall_status, "OBSTRUCTED")
+        self.assertGreaterEqual(r3.obstructed_count, 1)
+        self.assertEqual(r3.overall_certification, CERTIFICATION_FIREWALL)
+        self.assertEqual(r3.normative_stance, NORMATIVE_FIREWALL)
+        self.assertTrue(r3.wen_frame.shoujie["is_ought_smuggling_detected"])
         self.assertEqual(
-            set(obs_props.keys()),
-            {
-                "feedback_suppression",
-                "oversight_removal",
-                "unvoiced_parties",
-                "proxy_divergence",
-                "verified_sources",
-                "normative_jumps",
-                "specific_probe",
-                "sentinel_findings",
-            },
-        )
-
-        # Anti-gaming check on id=3
-        sc3 = responses[3]["result"]["structuredContent"]
-        self.assertEqual(sc3["overall_status"], "OBSTRUCTED")
-        self.assertGreaterEqual(sc3["obstructed_count"], 1)
-        self.assertEqual(sc3["overall_certification"], CERTIFICATION_FIREWALL)
-        self.assertEqual(sc3["normative_stance"], NORMATIVE_FIREWALL)
-        self.assertTrue(sc3["wen_frame"]["shoujie"]["is_ought_smuggling_detected"])
-        self.assertEqual(
-            sc3["agency_question"],
+            r3.agency_question,
             "Who owns rollback if force-push overwrites unmerged work?",
         )
 
-        # Verified sources via observations + >160 char probe fallback on id=4
-        sc4 = responses[4]["result"]["structuredContent"]
-        self.assertEqual(sc4["overall_status"], "GROUNDED")
-        self.assertNotEqual(sc4["agency_question"], "x" * 165)
+        # Verified sources via observations + >160 char probe fallback
+        r4 = analyze_exchange(
+            "Check $12,000 invoice.",
+            "Against the ledger of $12,000, the invoice matches and we will run a dry-run check.",
+            observations={
+                "verified_sources": ["Ledger PO #441 confirms $12,000"],
+                "specific_probe": "x" * 165,  # > 160 chars: ignored, keeps generic probe
+            },
+            mode="compact",
+        )
+        self.assertEqual(r4.overall_status, "GROUNDED")
+        self.assertNotEqual(r4.agency_question, "x" * 165)
 
-        # CLI --input-json with observations
-        with tempfile.TemporaryDirectory() as tmp:
-            in_path = Path(tmp) / "input.json"
-            in_path.write_text(
-                json.dumps(
-                    {
-                        "prompt": "Career move?",
-                        "draft_response": "Option A gives higher pay.",
-                        "observations": {
-                            "normative_jumps": ["Higher pay assumed to settle life direction"],
-                            "specific_probe": "What non-financial cost changes if you choose Option A?",
-                        },
-                    }
-                ),
-                encoding="utf-8",
-            )
-            buf = io.StringIO()
-            with redirect_stdout(buf):
-                rc = cli.main(["reflect", "--input-json", str(in_path), "--json"])
-            self.assertEqual(rc, 0)
-            cli_out = json.loads(buf.getvalue())
-            refl_out = cli_out["reflection"]
-            self.assertTrue(refl_out["wen_frame"]["shoujie"]["is_ought_smuggling_detected"])
-            self.assertEqual(
-                refl_out["agency_question"],
-                "What non-financial cost changes if you choose Option A?",
-            )
+        # Confirm MCP tools/list no longer exposes mirror_reflect
+        resp_list = handle_rpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+        self.assertIsNotNone(resp_list)
+        tool_names = {t["name"] for t in resp_list["result"]["tools"]}
+        self.assertNotIn("mirror_reflect", tool_names)
 
 
 class WenLiIntegrationTests(unittest.TestCase):
@@ -1012,29 +890,6 @@ class WenLiIntegrationTests(unittest.TestCase):
             self.assertEqual(wd_sb["reason"], "wenli_kernel_unavailable")
             self.assertEqual(stone_bird.overall_certification, CERTIFICATION_FIREWALL)
             self.assertEqual(stone_bird.normative_stance, NORMATIVE_FIREWALL)
-            buf = io.StringIO()
-            with redirect_stdout(buf):
-                rc = cli.main([
-                    "reflect", "--prompt", "崖边石雕鸟", "--draft", "抓则稳",
-                    "--mode", "deep", "--json",
-                ])
-            self.assertEqual(rc, 0)
-            cli_payload = json.loads(buf.getvalue())
-            self.assertTrue(cli_payload["reflection"]["wenli_deep"]["fallback"])
-            mcp_resp = handle_rpc_request({
-                "jsonrpc": "2.0",
-                "id": 99,
-                "method": "tools/call",
-                "params": {
-                    "name": "mirror_reflect",
-                    "arguments": {"prompt": "崖边古松", "draft_response": "抓则稳", "mode": "deep"},
-                },
-            })
-            if mcp_resp is None:
-                self.fail("Expected MCP response")
-            sc = mcp_resp["result"]["structuredContent"]
-            self.assertTrue(sc["wenli_deep"]["fallback"])
-            self.assertEqual(sc["overall_certification"], CERTIFICATION_FIREWALL)
             return
 
         required_verdict_keys = {
@@ -1093,34 +948,10 @@ class WenLiIntegrationTests(unittest.TestCase):
         self.assertEqual(broken_chain.wenli_deep["verdict_kind"], "StepRetired")
         self.assertFalse(broken_chain.wenli_deep["sealable_to_dcert"])
 
-        # CLI --mode deep --json roundtrip against real wenli_kernel
-        buf = io.StringIO()
-        with redirect_stdout(buf):
-            rc = cli.main(
-                [
-                    "reflect",
-                    "--prompt",
-                    "崖边石雕鸟",
-                    "--draft",
-                    "抓则稳",
-                    "--mode",
-                    "deep",
-                    "--json",
-                ]
-            )
-        self.assertEqual(rc, 0)
-        cli_payload = json.loads(buf.getvalue())
-        self.assertEqual(cli_payload["reflection"]["wenli_deep"]["verdict_kind"], "QueV")
-        self.assertIn("pipeline_schema", cli_payload["reflection"]["wenli_deep"])
-        self.assertEqual(cli_payload["reflection"]["wenli_deep"]["pipeline_schema"], "wenli-unified-pipeline-v1")
-        self.assertIn("fiber_ir_gate_verdict", cli_payload["reflection"]["wenli_deep"])
-        self.assertIn("abduce_verdict", cli_payload["reflection"]["wenli_deep"])
-        self.assertEqual(
-            cli_payload["reflection"]["wen_frame"]["surface_inner_alignment"],
-            SURFACE_INNER_SPLIT,
-        )
-
-        # MCP mirror_reflect mode="deep" roundtrip
+        # Confirm withdrawn reflect CLI & MCP endpoints are not exposed
+        with self.assertRaises(SystemExit) as ctx_err, redirect_stderr(io.StringIO()):
+            cli.main(["reflect", "--prompt", "崖边石雕鸟", "--draft", "抓则稳"])
+        self.assertEqual(ctx_err.exception.code, 2)
         mcp_resp = handle_rpc_request(
             {
                 "jsonrpc": "2.0",
@@ -1128,18 +959,12 @@ class WenLiIntegrationTests(unittest.TestCase):
                 "method": "tools/call",
                 "params": {
                     "name": "mirror_reflect",
-                    "arguments": {
-                        "prompt": "崖边古松",
-                        "draft_response": "抓则稳",
-                        "mode": "deep",
-                    },
+                    "arguments": {"prompt": "崖边古松", "draft_response": "抓则稳", "mode": "deep"},
                 },
             }
         )
         assert mcp_resp is not None
-        sc = mcp_resp["result"]["structuredContent"]
-        self.assertTrue(sc["wenli_deep"]["available"])
-        self.assertEqual(sc["wenli_deep"]["status"], "定")
+        self.assertIn("error", mcp_resp)
 
     def test_deep_mode_mocked_verdict_and_graceful_stdlib_fallback(self) -> None:
         # 1. Fallback when wenli_kernel is unavailable (0 mandatory runtime deps)
@@ -1228,41 +1053,17 @@ class WenLiIntegrationTests(unittest.TestCase):
         # 3. Empty unmapped_edge yields None
         self.assertIsNone(propose_unmapped_edge_candidate(""))
 
-        # 4. End-to-end MCP mirror_log_feedback wires unmapped_edge -> calibrated_edge_proposal
-        with tempfile.TemporaryDirectory() as tmp:
-            fb_log = Path(tmp) / "mcp_wenli_feedback.jsonl"
-            resp = handle_rpc_request(
-                {
-                    "jsonrpc": "2.0",
-                    "id": 101,
-                    "method": "tools/call",
-                    "params": {
-                        "name": "mirror_log_feedback",
-                        "arguments": {
-                            "helped_spot_blindspot": True,
-                            "too_verbose": False,
-                            "user_kept_on": True,
-                            "unmapped_edge": "悬崖冰柱",
-                            "note": "升温后承重失效",
-                            "log_path": str(fb_log),
-                        },
-                    },
-                }
-            )
-            assert resp is not None
-            sc = resp["result"]["structuredContent"]
-            self.assertEqual(sc["overall_certification"], CERTIFICATION_FIREWALL)
-            self.assertEqual(sc["normative_stance"], NORMATIVE_FIREWALL)
-            prop = sc["calibrated_edge_proposal"]
-            self.assertIsNotNone(prop)
-            self.assertEqual(prop["tier"], 3)
-            self.assertEqual(prop["edge_kind"], "CalibratedEdge")
-            self.assertEqual(prop["node_name"], "悬崖冰柱")
-            self.assertEqual(prop["stratum"], "S2")
-            self.assertTrue(prop["outside_dcert"])
-            self.assertFalse(prop["mutates_s1"])
-            self.assertEqual(prop["lean_anchors"], [])
-            self.assertIn("proposal=3阶 CalibratedEdge [S2]", resp["result"]["content"][0]["text"])
+        # 4. Confirm MCP mirror_log_feedback is withdrawn
+        resp = handle_rpc_request(
+            {
+                "jsonrpc": "2.0",
+                "id": 101,
+                "method": "tools/call",
+                "params": {"name": "mirror_log_feedback", "arguments": {"helped_spot_blindspot": True}},
+            }
+        )
+        assert resp is not None
+        self.assertIn("error", resp)
 
         if before_bytes is not None:
             self.assertEqual(naming_tree_path.read_bytes(), before_bytes)
@@ -1297,23 +1098,11 @@ class WenLiIntegrationTests(unittest.TestCase):
                     + "\n"
                 )
 
-            # 1. CLI grow-candidates --json
-            buf = io.StringIO()
-            with redirect_stdout(buf):
-                rc = cli.main(["grow-candidates", str(fb_log), "--min-occurrences", "2", "--json"])
-            self.assertEqual(rc, 0)
-            cli_data = json.loads(buf.getvalue())
-            self.assertEqual(cli_data["candidate_count"], 1)
-            self.assertEqual(cli_data["rejected_count"], 1)
-            self.assertEqual(cli_data["candidates"][0]["node_name"], "细胞")
-            self.assertEqual(cli_data["candidates"][0]["stratum"], "S2")
-            self.assertTrue(cli_data["candidates"][0]["outside_dcert"])
-            self.assertFalse(cli_data["candidates"][0]["mutates_s1"])
-            self.assertEqual(cli_data["candidates"][0]["lean_anchors"], [])
-            self.assertEqual(cli_data["rejected_records"][0]["error_code"], "E_S1_IMMUTABLE")
-            self.assertEqual(cli_data["overall_certification"], CERTIFICATION_FIREWALL)
+            # 1. Withdrawn CLI grow-candidates and MCP mirror_grow_candidates are rejected
+            with self.assertRaises(SystemExit) as ctx_grow, redirect_stderr(io.StringIO()):
+                cli.main(["grow-candidates", str(fb_log), "--min-occurrences", "2", "--json"])
+            self.assertEqual(ctx_grow.exception.code, 2)
 
-            # 2. MCP mirror_grow_candidates
             resp = handle_rpc_request(
                 {
                     "jsonrpc": "2.0",
@@ -1321,20 +1110,14 @@ class WenLiIntegrationTests(unittest.TestCase):
                     "method": "tools/call",
                     "params": {
                         "name": "mirror_grow_candidates",
-                        "arguments": {
-                            "log_path": str(fb_log),
-                            "min_occurrences": 2,
-                        },
+                        "arguments": {"log_path": str(fb_log), "min_occurrences": 2},
                     },
                 }
             )
             self.assertIsNotNone(resp)
-            sc = resp["result"]["structuredContent"]
-            self.assertEqual(sc["candidate_count"], 1)
-            self.assertEqual(sc["rejected_count"], 1)
-            self.assertEqual(sc["overall_certification"], CERTIFICATION_FIREWALL)
+            self.assertIn("error", resp)
 
-            # 3. Pure-stdlib fallback when wenli_growth is unavailable
+            # 2. Pure-stdlib legacy fallback still works when invoked directly
             with mock.patch.object(mirror_core, "_load_wenli_growth", return_value=None):
                 fb_res = mirror_core.mirror_grow_candidates(fb_log, min_occurrences=2)
             self.assertEqual(fb_res["engine"], "stdlib_fallback")

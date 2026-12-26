@@ -11,14 +11,14 @@
 > 本稿由 Fable 综合。第 1–7 节是发现；第 8 节是第一轮共同思考的结论；**第 9 节是第二轮对第 8 节的攻、建、查，凡与第 8 节冲突处以第 9 节为准**；第 10 节是"子即核"的精确陈述、中心表述拟稿与全仓改动清单；第 11 节是"在一扇窗上求优"的草稿回合。**阶段 1 已开始落库**：第一笔是 `dbc4101949`（`chaoticFiberSplitRefutesCert` 改为对其孪生的应用并摘掉重复的标签）。
 >
 > **证据的地位。** 没有跑构建或测试；`lake build`、`lake test` 与公理扫描当天已另行通过（[`docs/REVIEW-2026-12-11.md`](../../REVIEW-2026-12-11.md)），所以"能不能编译、有没有 sorry"不是这里的问题。下文每条事实标一种地位：
-> - 〔机械〕：对已编译环境的计数，可用 [`tools/`](tools/) 重跑；它只说明谁引用了谁，不判断陈述强弱；
+> - 〔机械〕：对已编译环境的计数，可用 [`tools/`](../../../history/design-archive/formal-spine-review/tools/) 重跑；它只说明谁引用了谁，不判断陈述强弱；
 > - 〔读码·已复核〕：读者读到，综合时又对着源码核过；
 > - 〔读码〕：读者读了陈述和证明并给了位置，综合时没有逐条复核；
 > - 〔手推·已复核〕／〔手推〕：从定义手工推出的反例，前者综合时重推过；
 > - 〔论证〕：提出的重构或新定理，还不是 Lean 证明；
 > - 〔开放〕：还不知道。
 >
-> 九份原始报告原样留在 [`reports/`](reports/)，每条发现的 `路径:行号` 以它们为准。
+> 九份原始报告原样留在 [`reports/`](../../../history/design-archive/formal-spine-review/reports/)，每条发现的 `路径:行号` 以它们为准。
 
 ---
 
@@ -54,7 +54,7 @@
 
 被最多模块使用的声明就是实际的内核：`Observation.Closed`（27 个模块）、`Unfolding.Process`（17）、`Persistence.ViabilityKernel`（17）、`Observation.FiberSplit`（16）、`Persistence.Gfp`（16）、`Boundaries.ParamIndep`（13）。
 
-重跑方法：在 `formal/` 下 `lake +leanprover/lean4:v4.30.0-rc2 env lean ../history/design-archive/formal-spine-review/tools/depgraph.lean`（只读已编译的 olean，约半分钟，不触发构建），再在输出目录运行 `tools/analyze.py`。当天的完整输出在 [`tools/analysis-2026-12-11.txt`](tools/analysis-2026-12-11.txt)。
+重跑方法：在 `formal/` 下 `lake +leanprover/lean4:v4.30.0-rc2 env lean ../history/design-archive/formal-spine-review/tools/depgraph.lean`（只读已编译的 olean，约半分钟，不触发构建），再在输出目录运行 `tools/analyze.py`。当天的完整输出在 [`tools/analysis-2026-12-11.txt`](../../../history/design-archive/formal-spine-review/tools/analysis-2026-12-11.txt)。
 
 ---
 
@@ -213,7 +213,7 @@ Codex 自述 Rank 0–2 是选择性阅读；Opus 读者对若干长证明只读
 
 ## 8. 第一轮共同思考（两个 Fable 与 Codex）：结论与裁决
 
-三位各想一个问题，互相看不到对方：一位 Fable 想"为证 → 懂 → 说的长程，主干现在该怎么立"（[`round1/02-fable-architecture.md`](round1/02-fable-architecture.md)），一位 Fable 想"四柱背后真正成立的定理是什么"（[`round1/03-fable-pillars.md`](round1/03-fable-pillars.md)），Codex 接着上一轮挑另一侧的错、把接缝定理写成 Lean、并排出与移植线的先后（[`round1/01-codex-astra-ultra.md`](round1/01-codex-astra-ultra.md)）。这一轮允许对单个草稿文件做 Lean 检查。
+三位各想一个问题，互相看不到对方：一位 Fable 想"为证 → 懂 → 说的长程，主干现在该怎么立"（[`round1/02-fable-architecture.md`](../../../history/design-archive/formal-spine-review/round1/02-fable-architecture.md)），一位 Fable 想"四柱背后真正成立的定理是什么"（[`round1/03-fable-pillars.md`](../../../history/design-archive/formal-spine-review/round1/03-fable-pillars.md)），Codex 接着上一轮挑另一侧的错、把接缝定理写成 Lean、并排出与移植线的先后（[`round1/01-codex-astra-ultra.md`](../../../history/design-archive/formal-spine-review/round1/01-codex-astra-ultra.md)）。这一轮允许对单个草稿文件做 Lean 检查。
 
 **本节的证据地位。** 〔草稿已核〕指：陈述与证明在 [`round1/lean/`](../../../history/design-archive/formal-spine-review/round1/lean/) 的草稿文件里，对着 `main` 已编译的 `Dao.Core` 检查通过，综合时重跑过；它们**不在 `Dao` 库里**，没有过架构门，也没有进公理扫描。除注明者外，草稿里的定理 `#print axioms` 为空。
 
@@ -404,7 +404,7 @@ One-Wen 稿（[`../wen-unification/ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh
 
 ## 9. 第二轮：一攻、一建、一查
 
-第二轮让一位 Fable 用本稿第 3 节给现有库定的同一把筛子去筛第 8 节（[`round2/02-fable-attack.md`](round2/02-fable-attack.md)），让 Codex 像查库那样去试着打破两位 Fable 的结果并把 M13 证出来（[`round2/01-codex-astra-ultra.md`](round2/01-codex-astra-ultra.md)），另有一位 Fable 在真实的 `CoupledZiWeb` 上兑现欠着的修复定理（[`round2/03-fable-build.md`](round2/03-fable-build.md)，见 9.8）。草稿 Lean 在 [`round2/lean/`](../../../history/design-archive/formal-spine-review/round2/lean/)，综合时全部重跑通过。
+第二轮让一位 Fable 用本稿第 3 节给现有库定的同一把筛子去筛第 8 节（[`round2/02-fable-attack.md`](../../../history/design-archive/formal-spine-review/round2/02-fable-attack.md)），让 Codex 像查库那样去试着打破两位 Fable 的结果并把 M13 证出来（[`round2/01-codex-astra-ultra.md`](../../../history/design-archive/formal-spine-review/round2/01-codex-astra-ultra.md)），另有一位 Fable 在真实的 `CoupledZiWeb` 上兑现欠着的修复定理（[`round2/03-fable-build.md`](../../../history/design-archive/formal-spine-review/round2/03-fable-build.md)，见 9.8）。草稿 Lean 在 [`round2/lean/`](../../../history/design-archive/formal-spine-review/round2/lean/)，综合时全部重跑通过。
 
 **一句话：第 8 节的方向保留，强度要降，中心要改口。** 中心不是"发现了一个算子"，而是：库里本来就有的那个算子，用在两种关系上时**不交换**，不交换的两个缺口各有精确判据；这是"转移系统上的知识与时间"的标准理论，本库把它零公理地形式化了，并用它修好了自己。
 
@@ -526,7 +526,7 @@ theorem knowsAlwaysIsJointIff :
 
 ### 9.8 建方的结果：修复后的宏观子定理
 
-建方 Fable 在写完 9.1–9.7 之后返回（[`round2/03-fable-build.md`](round2/03-fable-build.md)；三个候选文件在 [`round2/lean/`](../../../history/design-archive/formal-spine-review/round2/lean/) 的 `build-Kernel.lean`、`build-Seams.lean`、`build-MacroUnit.lean`）。后两个文件导入尚不存在的 `Dao.Core.Kernel`，所以检查方式是把三个文件拼成一个只导入 Core 的草稿文件；综合时按此重跑：通过，290 个新声明（115 条定理）全部零公理，与 `Dao.Core.*` 现有的短名无一冲突，第一轮用过 `omega`/`decide` 的证明都已改写。
+建方 Fable 在写完 9.1–9.7 之后返回（[`round2/03-fable-build.md`](../../../history/design-archive/formal-spine-review/round2/03-fable-build.md)；三个候选文件在 [`round2/lean/`](../../../history/design-archive/formal-spine-review/round2/lean/) 的 `build-Kernel.lean`、`build-Seams.lean`、`build-MacroUnit.lean`）。后两个文件导入尚不存在的 `Dao.Core.Kernel`，所以检查方式是把三个文件拼成一个只导入 Core 的草稿文件；综合时按此重跑：通过，290 个新声明（115 条定理）全部零公理，与 `Dao.Core.*` 现有的短名无一冲突，第一轮用过 `omega`/`decide` 的证明都已改写。
 
 **修复后的定理**〔草稿已核〕。`CoupledZiWeb` 没有任何字段把图册与动作系起来，所以要让图册约束动力学，必须多给一个数据：`frame : JointS → Act → Claim → AtlasVal`，即一次动作写下的截面。变体过程只在两处不同于 `toMacroZi`：`step` 里的 `GlobalSection W.atlas` 换成"`frame s a` 处处被图册许可"，`guard` 里的换成"存在一步"。
 
@@ -667,7 +667,7 @@ def Triple.AsWhole (T) : Prop := FiberLift T.proc T.window
 
 ### 10.3 全仓清单：凡陈述四柱论题、到时要一起改的地方
 
-完整清单在 [`pillar-thesis-inventory.md`](pillar-thesis-inventory.md)（约 120 个文件、约 1,010 条标注，分 THESIS／STATUS／ORGANISER／MACHINE／NAME 五类，逐条给出 `路径:行` 与原文；其中论文、设计稿与《文》三部分的计数是近似值）。这里给处置与先后。**不含 `AGENTS.md`**（它的第 23 行仍陈述旧论题，由主管线拟）。
+完整清单在 [`pillar-thesis-inventory.md`](../../../history/design-archive/formal-spine-review/pillar-thesis-inventory.md)（约 120 个文件、约 1,010 条标注，分 THESIS／STATUS／ORGANISER／MACHINE／NAME 五类，逐条给出 `路径:行` 与原文；其中论文、设计稿与《文》三部分的计数是近似值）。这里给处置与先后。**不含 `AGENTS.md`**（它的第 23 行仍陈述旧论题，由主管线拟）。
 
 | 组 | 在哪里 | 现在的说法 | 拟改为 | 何时 |
 |---|---|---|---|---|
@@ -703,7 +703,7 @@ def Triple.AsWhole (T) : Prop := FiberLift T.proc T.window
 
 ## 11. "在一扇窗上求优，会把状态推进看不见的区域"：能说到哪里
 
-总纲开篇说：系统只在自身偏好的闭环里自锁时，会在看不见处掏空支撑自己的底座。第二轮的攻方认为本项目自己的定理更可能在这里（9.9）。主管线据此要一个草稿回合，一建一攻，只出草稿不落库。建方是一位 Fable（[`round4/02-fable-build.md`](round4/02-fable-build.md)），攻方是 Codex，先于建方打这句话的各种写法（[`round4/01-codex-adversary.md`](round4/01-codex-adversary.md)），再打建方的陈述并做了它自己说该委托的那个证明（[`round4/03-codex-attack-and-fishery.md`](round4/03-codex-attack-and-fishery.md)）。草稿 Lean 在 [`round4/lean/`](../../../history/design-archive/formal-spine-review/round4/lean/)，综合时经串行锁逐个重跑：`build-Blind.lean` 通过（48 条零公理），`codex-WindowBudget.lean` 通过（10 条），`codex-LandedCatch.lean` 通过（22 条）；都只导入 Core，都不在库里。
+总纲开篇说：系统只在自身偏好的闭环里自锁时，会在看不见处掏空支撑自己的底座。第二轮的攻方认为本项目自己的定理更可能在这里（9.9）。主管线据此要一个草稿回合，一建一攻，只出草稿不落库。建方是一位 Fable（[`round4/02-fable-build.md`](../../../history/design-archive/formal-spine-review/round4/02-fable-build.md)），攻方是 Codex，先于建方打这句话的各种写法（[`round4/01-codex-adversary.md`](../../../history/design-archive/formal-spine-review/round4/01-codex-adversary.md)），再打建方的陈述并做了它自己说该委托的那个证明（[`round4/03-codex-attack-and-fishery.md`](../../../history/design-archive/formal-spine-review/round4/03-codex-attack-and-fishery.md)）。草稿 Lean 在 [`round4/lean/`](../../../history/design-archive/formal-spine-review/round4/lean/)，综合时经串行锁逐个重跑：`build-Blind.lean` 通过（48 条零公理），`codex-WindowBudget.lean` 通过（10 条），`codex-LandedCatch.lean` 通过（22 条）；都只导入 Core，都不在库里。
 
 **一句话：这句话作为一般定律是假的；作为机制，它拆成三件各自成立的事，其中一件有精确的期限。** 不能说的那一句是："在一扇窗上求优，必然把系统赶进盲区，然后赶出它自己的存续核。"
 

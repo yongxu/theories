@@ -1,10 +1,20 @@
 {
-  "suite": "signal-origin-census-v1",
-  "status": "COMPLETED_SINGLE_SHOT",
-  "provenance": "author-built-synthetic",
-  "hypotheses_passed": 7,
-  "hypotheses_total": 7,
-  "post_hoc_tuning": false,
-  "forecasts_partly_informed": ["F1", "F4", "F5", "F7"],
-  "external_empirical_validation": false
+  "declared_caveats": [
+    "Upgraded from non-v1 status.json (COMPLETED_SINGLE_SHOT, 7/7 passed; F1, F4, F5, F7 partly informed before freeze) on 2026-12-26.",
+    "Author-built small-system census; NOT external empirical validation (external_empirical_validation=false).",
+    "Legacy plaintext freeze manifest FREEZE.sha256 (sha256=c9583b1a9ec79aab182f64cccd771dab72243f64fccbd107f33d15639adfb324).",
+    "RESULTS.zh.md records 3 corrections where protocol claims were stated too broadly (under alternate old rules, free_one drops from 22.4% to 8.8% or 10.5%)."
+  ],
+  "erratum_path": null,
+  "experiment_id": "SIGNAL-ORIGIN-CENSUS-V1",
+  "external_private_files": [],
+  "freeze_spec_path": null,
+  "freeze_spec_sha256": null,
+  "manifest_sha256": "9ad3bc41a815ac009ebc33ec13ae225c8edb1100bfc760c04a0d421eb6f5dac6",
+  "overall_verdict": "PARTIAL",
+  "quarantined": false,
+  "results_path": "empirical/synthetic/signal-origin-census-v1/RESULTS.zh.md",
+  "results_sha256": "698ed9e64c0e0a77d2f662d5b6a5c096d5f0e2ede63aa2aeb9e4a1f71cc49994",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
 }

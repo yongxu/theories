@@ -23,5 +23,5 @@ Archived intact per Ren's explicit A1 approval (`2026-12-26`), retiring all **16
 | `spec/` | `wen/spec/` | Retired Wen 4.0 goal spec gate (`verify_wen4_spec.py`) |
 | `runtime/` | `wen/runtime/` | Retired 7-WASM legacy host test (`test_daoli_host.mjs`; dead pre-cutover `test_wasm_client.py` removed) |
 | `web/dist/` | `wen/web/dist/` | Frozen v1 micro-kernel binary `daoli_kernel_wasm.wasm` (`178,251 B`, SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`, preserved intact for provenance) |
-| `docs/` | `wen/` | Obsolete root milestone notes (`STEP4.md`, `STEP5.md`, `STEP6A.md`, `STEP6B.md`, `WEN3-INTERACTIVE.md`) |
+| `docs/` | `wen/` | Obsolete root milestone notes (`STEP4.md`, `STEP5.md`, `STEP6A.md`, `STEP6B.md`, `WEN3-INTERACTIVE.md`, `WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md`) |
 | `github/workflows/` | `.github/workflows/` | Retired legacy CI workflow (`legacy.yml`) |

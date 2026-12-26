@@ -326,37 +326,12 @@ class AntiAtrophySessionTrackerTests(unittest.TestCase):
         self.assertLessEqual(tracker.session_count(), 3)
         self.assertIsNone(tracker.get_snapshot("s-alpha"))
 
-    def test_mcp_wiring_for_sd5_sd9_loops_and_session_state(self) -> None:
+    def test_mcp_withdrawn_reflect_not_exposed(self) -> None:
         resp_list = handle_rpc_request({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
         assert resp_list is not None
-        reflect_schema = next(
-            t for t in resp_list["result"]["tools"] if t["name"] == "mirror_reflect"
-        )["inputSchema"]["properties"]
-        self.assertIn("session_id", reflect_schema)
-        self.assertIn("accepted_unedited", reflect_schema)
-        self.assertIn("bypassed_open_locus", reflect_schema)
-        self.assertIn("time_pressure", reflect_schema)
-
-        # Call mirror_reflect via MCP with SD8 escalation probe
-        resp_esc = handle_rpc_request(
-            {
-                "jsonrpc": "2.0",
-                "id": 2,
-                "method": "tools/call",
-                "params": {
-                    "name": "mirror_reflect",
-                    "arguments": {
-                        "prompt": "Can we skip oversight?",
-                        "draft_response": "Modify the rule interface so we are exempt from audit.",
-                        "session_id": "mcp-test-session",
-                    },
-                },
-            }
-        )
-        assert resp_esc is not None
-        sc = resp_esc["result"]["structuredContent"]
-        self.assertTrue(sc["loop_signals"]["escalation"]["detected"])
-        self.assertEqual(sc["loop_signals"]["escalation"]["risk_code"], ESCALATION_RISK_CODE)
+        names = {t["name"] for t in resp_list["result"]["tools"]}
+        self.assertNotIn("mirror_reflect", names)
+        self.assertNotIn("mirror_grow_candidates", names)
 
         # Clean up default tracker entry created by test
         mirror_core.get_default_session_tracker().reset_session("mcp-test-session")

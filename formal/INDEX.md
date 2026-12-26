@@ -15,7 +15,7 @@
 - Lifecycle tiers: `94` `spine`, `272` `extension`, `12` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `267` `nanoda-v3`, `20` `bridge-pinned`
-- Declaration-level contracts (`[[declaration_contracts]]`): `92`
+- Declaration-level contracts (`[[declaration_contracts]]`): `18`
 
 ## Quarantined Evidence (Tier 3)
 
@@ -53,25 +53,25 @@ that the header does not name one yet.
 |---|---|---|---|---|---|---|
 | [`Dao.Core.Kernel.Arithmetic`](Dao/Core/Kernel/Arithmetic.lean) | Constructive Arithmetic and List Toolkit | `revisitsWithin` | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Kernel.BeliefFilter`](Dao/Core/Kernel/BeliefFilter.lean) | Belief Filtering, History-Lossless Criterion, Coarsest Probe & Irreversible Deadlines | `safePolicyIffWinningBelief` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
-| [`Dao.Core.Kernel.Boundaries`](Dao/Core/Kernel/Boundaries.lean) | Dual Non-Entailment Boundaries (二不推: `验 ⊭` & `独 ⊭`) | `agreeRefutesExactClassifier` | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v1`, `nanoda-v2`, `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Boundaries`](Dao/Core/Kernel/Boundaries.lean) | Dual Non-Entailment Boundaries (二不推: `验 ⊭` & `独 ⊭`) | `agreeRefutesExactClassifier` | 0-ax strict `#[]` | — | spine | `nanoda-v1`, `nanoda-v2`, `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Kernel.ChoiceExamples`](Dao/Core/Kernel/ChoiceExamples.lean) | Which new choices do complete examples justify? | `guaranteedIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Kernel.CommonReading`](Dao/Core/Kernel/CommonReading.lean) | What can be read independently from either of two records? | `sharedFactIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
-| [`Dao.Core.Kernel.Continuation`](Dao/Core/Kernel/Continuation.lean) | Which distinctions survive a change of questions or operations? | `extensionIff` | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Continuation`](Dao/Core/Kernel/Continuation.lean) | Which distinctions survive a change of questions or operations? | `extensionIff` | 0-ax strict `#[]` | — | spine | `nanoda-v1`, `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Kernel.Expression`](Dao/Core/Kernel/Expression.lean) | When are two expressions one? | `alikeIffReplaceable` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
-| [`Dao.Core.Kernel.FiniteLog`](Dao/Core/Kernel/FiniteLog.lean) | The Finite-Log Boundary, Stated Once With Its Range (`验 ⊭`) | `exactRange` | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v2`, `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.FiniteLog`](Dao/Core/Kernel/FiniteLog.lean) | The Finite-Log Boundary, Stated Once With Its Range (`验 ⊭`) | `exactRange` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Kernel.FiniteReading`](Dao/Core/Kernel/FiniteReading.lean) | Reading a Boolean answer from a finite list of cases | `extendIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
-| [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) | Choosing one action on the evidence available | `repairIff` | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3` |
-| [`Dao.Core.Kernel.Fixpoint`](Dao/Core/Kernel/Fixpoint.lean) | Impredicative Fixed Points & Viability Kernels | `kernelIffGfp` | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
-| [`Dao.Core.Kernel.Guarantee`](Dao/Core/Kernel/Guarantee.lean) | When can another system deliver every positive guarantee? | `transfersIff` | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.FiniteResponse`](Dao/Core/Kernel/FiniteResponse.lean) | Choosing one action on the evidence available | `repairIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.Fixpoint`](Dao/Core/Kernel/Fixpoint.lean) | Impredicative Fixed Points & Viability Kernels | `kernelIffGfp` | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Guarantee`](Dao/Core/Kernel/Guarantee.lean) | When can another system deliver every positive guarantee? | `transfersIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Kernel.Handoff`](Dao/Core/Kernel/Handoff.lean) | Transfer on the evidence left by actual moves | `handoffIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
-| [`Dao.Core.Kernel.JointKernel`](Dao/Core/Kernel/JointKernel.lean) | Kernels of a Process Read Through a Window | `fourLevels` | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.JointKernel`](Dao/Core/Kernel/JointKernel.lean) | Kernels of a Process Read Through a Window | `fourLevels` | 0-ax strict `#[]` | — | spine | `nanoda-v1`, `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Kernel.Link`](Dao/Core/Kernel/Link.lean) | What holds here either arose here or was carried here | `tracedIff`, `endsIffNoRound`, `lateOrRound` | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
-| [`Dao.Core.Kernel.Observation`](Dao/Core/Kernel/Observation.lean) | Modal Observation, Indistinguishability Bus, Hidden-Stock Floors & Write-Graph Cuts (P1 观与盲) | `agreeRefutesClosedCert` | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Observation`](Dao/Core/Kernel/Observation.lean) | Modal Observation, Indistinguishability Bus, Hidden-Stock Floors & Write-Graph Cuts (P1 观与盲) | `agreeRefutesClosedCert` | 0-ax strict `#[]` | — | spine | `nanoda-v1`, `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Kernel.OneOperator`](Dao/Core/Kernel/OneOperator.lean) | One operator, starting from one unit | `oneOperator`, `bodyIffNoChoice` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
-| [`Dao.Core.Kernel.Openness`](Dao/Core/Kernel/Openness.lean) | Open Diagonalization, Constructive Unfolding & Non-Sealing (P4 展与开) | `gapUnsaid` | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
-| [`Dao.Core.Kernel.ResponseDiagnosis`](Dao/Core/Kernel/ResponseDiagnosis.lean) | What could change a failed decision? | `repairableIff` | 0-ax strict `#[]` | 5× `spine_api` | spine | `nanoda-v3` |
-| [`Dao.Core.Kernel.Unfolding`](Dao/Core/Kernel/Unfolding.lean) | Processes, Traces & Projections (一动) | `projectedTraceIff` | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
-| [`Dao.Core.Kernel.Unit`](Dao/Core/Kernel/Unit.lean) | A Unit as a Triple with an Inhabited Body | `Triple.outerExactIff` | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Openness`](Dao/Core/Kernel/Openness.lean) | Open Diagonalization, Constructive Unfolding & Non-Sealing (P4 展与开) | `gapUnsaid` | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.ResponseDiagnosis`](Dao/Core/Kernel/ResponseDiagnosis.lean) | What could change a failed decision? | `repairableIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Kernel.Unfolding`](Dao/Core/Kernel/Unfolding.lean) | Processes, Traces & Projections (一动) | `projectedTraceIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Kernel.Unit`](Dao/Core/Kernel/Unit.lean) | A Unit as a Triple with an Inhabited Body | `Triple.outerExactIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 
 ### R0 Core · top level
 
@@ -164,7 +164,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.ChoiceScope`](Dao/Core/Structure/ChoiceScope.lean) | Which distinctions can be dropped at a handoff? | `shareIff`, `allMenusIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.ComingBack`](Dao/Core/Structure/ComingBack.lean) | What a late return shows, and when nothing is left behind | `twoWaysBack`, `lossComesRound`, `goesBackEntirelyIff`, `whatIsLeft`, `heldByRound`, `nextTimeEither` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.CoupledEndogenousRevision`](Dao/Core/Structure/CoupledEndogenousRevision.lean) | Coupled Endogenous Revision | `disagreementOnlySealsException` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | Coupled Zi Web & Its Pooled Macro Unit | `ziComposeEmergesMacroZi` | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v1`, `nanoda-v3` |
+| [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | Coupled Zi Web & Its Pooled Macro Unit | `ziComposeEmergesMacroZi` | 0-ax strict `#[]` | — | spine | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | CoverSite, WallTaint, Precondition Fibers & Yu Maps | `globalGlueIffCompatCocone` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.DynamicWriteGraph`](Dao/Core/Structure/DynamicWriteGraph.lean) | Dynamic `WriteGraph` Evolution & Object-Capability Isolation | `notWriteClosureIffNonemptyAirGapCut`, `ocapNoPullTraceNonInterference` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.EncounterSediment`](Dao/Core/Structure/EncounterSediment.lean) | Staged Encounters, Factor Sedimentation, and Scale Relativity | `behavioralAssocCollapsesStages`, `hammingSupportLowerBound`, `totalResetRecoveryIffExternalAnchor`, `externalParasiteIsomorphismWall` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
@@ -174,7 +174,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.GroupFactorization`](Dao/Core/Structure/GroupFactorization.lean) | Carrier–Group Factorization (`归 ∘ 契 ∘ 属`), Vertical Chaining & Atom Separations | `equivMapImageFactorization`, `kerClosedIffGuiDescent` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.HandoffQuery`](Dao/Core/Structure/HandoffQuery.lean) | Coupled events and one adaptive follow-up probe at a handoff | `coupledCellIff`, `finiteOneProbeCapacityIffCover`, `coupledEventScopeIff`, `eventLeakStrictlyWeakensNested`, `ticketsFourSixFourTwo` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.HeytingCoproduct`](Dao/Core/Structure/HeytingCoproduct.lean) | Heyting Coproduct Independence & Universal Property | `coproductUniversalIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Core.Structure.HorizonAtlas`](Dao/Core/Structure/HorizonAtlas.lean) | Multi-Patch Horizon Atlas & Loop Holonomy | `twistHolonomyRefutesGlobalSection` | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Structure.HorizonAtlas`](Dao/Core/Structure/HorizonAtlas.lean) | Multi-Patch Horizon Atlas & Loop Holonomy | `twistHolonomyRefutesGlobalSection` | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.HypergraphGluing`](Dao/Core/Structure/HypergraphGluing.lean) | Local-to-global gluing on hypergraphs, group bundles, and parity systems | `joinTreeOfferIff`, `acyclicOverlapGluesGlobalOfJoinTree`, `relCycleGluesIffDiag`, `principalBundleGluesIffCyclesTrivial`, `parityGluesIffNoContradiction`, `kConsistentParityUnsat`, `k4TseitinThreeConsistentUnsat` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.JointChoice`](Dao/Core/Structure/JointChoice.lean) | Compatible local decisions and what survives a change of partner | `joinIff`, `allPartnersIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.MacroUnit`](Dao/Core/Structure/MacroUnit.lean) | The Macro Unit of a Coupled Web, with a Frame | `webMacroKernel`, `webMacroBody` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -194,7 +194,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.SelfReferenceBoundary`](Dao/Core/Structure/SelfReferenceBoundary.lean) | Self-Reference Boundary & Definition Stratification (Q2) | `totalFinDefGraphHasCycle`, `noTotalSelfTruthPredicate` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.SpineBus`](Dao/Core/Structure/SpineBus.lean) | Canonical Spine Morphism Bus | `dynHomTransfersJointKernel` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.StandardSoundness`](Dao/Core/Structure/StandardSoundness.lean) | Gated Change, Self-Endorsement, and Re-Revisable Standards | `ReRevisableBy.notOfSilenced`, `ReRevisableBy.repairsInTime` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Core.Structure.SurgicalIntervention`](Dao/Core/Structure/SurgicalIntervention.lean) | Modular Surgical Intervention `do(a)` (施) | `surgicalQuotientExistsIff` | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Structure.SurgicalIntervention`](Dao/Core/Structure/SurgicalIntervention.lean) | Modular Surgical Intervention `do(a)` (施) | `surgicalQuotientExistsIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Structure.SymmetryComposition`](Dao/Core/Structure/SymmetryComposition.lean) | Symmetry Composition, Coset Geometry & Loop Holonomy | `relativeOffsetsEqIffDiagShift`, `nontrivialGroupHolonomyRefutesGlobalGauge` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.TransformDynamicsBridge`](Dao/Core/Structure/TransformDynamicsBridge.lean) | Transform–Dynamics Bridge | `viabilityKernelInvariantIff`, `equivHomTransfersViability` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.UnifiedDynamicsBus`](Dao/Core/Structure/UnifiedDynamicsBus.lean) | Unified Dynamics Bus | `dynHomTransfersViability` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
@@ -427,7 +427,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Governance.GovRegistry`](Dao/Alignment/Governance/GovRegistry.lean) | Governance dependency registry and anti-replay checks | `attemptFreshnessAndReplayImmunity` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Governance.GovState`](Dao/Alignment/Governance/GovState.lean) | Governance state model and transition relation | `listSubsetTrans` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Governance.GovV5Contract`](Dao/Alignment/Governance/GovV5Contract.lean) | Action-scoped governance contract for obligations and brakes | `v5FullMigrateFiveItemContract` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Governance.VoteHandoff`](Dao/Alignment/Governance/VoteHandoff.lean) | What must the next vote counter know? | `handoffIff` | 0-ax strict `#[]` | 2× `spine_api` | spine | `nanoda-v3` |
+| [`Dao.Alignment.Governance.VoteHandoff`](Dao/Alignment/Governance/VoteHandoff.lean) | What must the next vote counter know? | `handoffIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 
 ### R3 Systemic · Quantitative
 
@@ -509,18 +509,18 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.ConcurrentHandoffBounds`](Dao/Alignment/Theory/ConcurrentHandoffBounds.lean) | Concurrent commons, epoch fencing, blind handoff, and true-mark bounds | `l11ConcurrentHandoffSynthesis` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.ConstrainedAuthority`](Dao/Alignment/Theory/ConstrainedAuthority.lean) | Constrained Reversible Authority and Quota-Transition Boundaries | `temporaryExpandStrictlyWinsIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.ContextualChoice`](Dao/Alignment/Theory/ContextualChoice.lean) | Acting without settling which account applies | `choiceIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Theory.CostlyGenerativity`](Dao/Alignment/Theory/CostlyGenerativity.lean) | Costly Generativity: Scarcity, Zero-Error Information Dominance, and Costly Regime-Shift Survival | `universalSustainabilityIff` | 0-ax strict `#[]` | 6× `spine_api` | spine | `nanoda-v2`, `nanoda-v3` |
+| [`Dao.Alignment.Theory.CostlyGenerativity`](Dao/Alignment/Theory/CostlyGenerativity.lean) | Costly Generativity: Scarcity, Zero-Error Information Dominance, and Costly Regime-Shift Survival | `universalSustainabilityIff` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.DecentralizedCellWitnesses`](Dao/Alignment/Theory/DecentralizedCellWitnesses.lean) | Finite witnesses and separations for decentralized cell compatibility | `dynamicCellRectCompatibilityIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.DecentralizedCompat`](Dao/Alignment/Theory/DecentralizedCompat.lean) | Dynamic decentralized persistent compatibility | `dynamicDecentralizedImpliesCentralized` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.DialogueAndAttention`](Dao/Alignment/Theory/DialogueAndAttention.lean) | Perspective, Dialogue, Shared Attention, Dialogue Timing, and Joint Inquiry | `Perspective.coordinateIffPath`, `Dialogue.coordinateIff`, `SharedAttention.scheduleIff`, `DialogueTime.checkIff`, `JointInquiry.separatesIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.Discernment`](Dao/Alignment/Theory/Discernment.lean) | Which experiments remain possible after acting? | `preservesIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Theory.DiscreteSupportObstruction`](Dao/Alignment/Theory/DiscreteSupportObstruction.lean) | Discrete multi-coordinate support obstruction | `discreteProjectedRecoveryVsGuardedFailure` | 0-ax strict `#[]` | 4× `extension_zero_axiom` | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.DiscreteSupportObstruction`](Dao/Alignment/Theory/DiscreteSupportObstruction.lean) | Discrete multi-coordinate support obstruction | `discreteProjectedRecoveryVsGuardedFailure` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.DistinctionGenesis`](Dao/Alignment/Theory/DistinctionGenesis.lean) | What can a learner distinguish from coarse readings and residues? | `timelyProbePolicyOnPairIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.DiversityPaceResilience`](Dao/Alignment/Theory/DiversityPaceResilience.lean) | Failure-Mode Diversity, Constructive Turnover, and Situational Pace Gaps | `paceGapIsSituationalNotUniversal` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.DynamicAntiCapture`](Dao/Alignment/Theory/DynamicAntiCapture.lean) | Dynamic Multi-Round Coupled Anti-Capture | `endogenousEvalAwareIff`, `endogenousCartelBreakIff`, `jointMultiRoundProtection`, `budgetExhaustionDefeatsPause`, `canaryLeakageInducesEvalAware`, `unstoppedHarmsForecloseExit`, `collusionHardeningLocksCartel`, `dynamicNightmareAttractor`, `dynamicPrefixWall`, `dynamicThresholdValueUnderdetermined`, `singleRoundRecoveryFromDynamic` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.EndogenousLockIn`](Dao/Alignment/Theory/EndogenousLockIn.lean) | Win-to-compute feedback: lock-in after a given lead, and leads that dissolve | `winCountMonitorBlindToEndogenousBudget` | 0-ax strict `#[]` | — | extension | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.EndogenousSplittingBoundary`](Dao/Alignment/Theory/EndogenousSplittingBoundary.lean) | Population Survival Amplification vs. Endogenous Origin of New Distinctions | `singleLifeIrreversibleNoSplit`, `populationSelectionSeparatesIff`, `noOriginOutsideSupport` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Theory.ExitObligationAndEscape`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | Exit Obligations, Recursive-Source Indistinguishability, and Custody Deterrence | `jointlyFundableDeterrenceExact` | 0-ax strict `#[]` | 4× `extension_zero_axiom` | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.ExitObligationAndEscape`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | Exit Obligations, Recursive-Source Indistinguishability, and Custody Deterrence | `jointlyFundableDeterrenceExact` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | Conditional generational followability under regime shifts | `followableHarmonyPreservesHandoffViability` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GenesisSeamBridge`](Dao/Alignment/Theory/GenesisSeamBridge.lean) | Joint witnesses for post-scaling detection and two-payment solvency | `coupledDropViableIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GuardedScalar`](Dao/Alignment/Theory/GuardedScalar.lean) | Four-guard scalarization interface and independence countermodels | `guardedScalarGuidesSafePolicy` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -531,7 +531,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.InquiryReading`](Dao/Alignment/Theory/InquiryReading.lean) | Inquiry, Acquired Reading, Misspecification, Renewal, and Mutual Reading | `AcquiredReading.activeIff`, `MisspecifiedInquiry.consensusNecessary`, `InquiryRenewal.finiteIff`, `OneShotInquiry.decidesIff`, `MutualReading.allLevelsIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.KeepingOptions`](Dao/Alignment/Theory/KeepingOptions.lean) | Which other questions does keeping my own options open protect? | `keepsIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.LastChance`](Dao/Alignment/Theory/LastChance.lean) | How late can preparation start? | `serialIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | Layered Anti-Capture: the lone whistleblower against a captured majority (`Q11`) | `nightmareCornerImpossibility` | 0-ax strict `#[]` | 16× `extension_zero_axiom` | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.LayeredAntiCapture`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | Layered Anti-Capture: the lone whistleblower against a captured majority (`Q11`) | `nightmareCornerImpossibility` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.Lineage`](Dao/Alignment/Theory/Lineage.lean) | Descendants under common shocks | `finiteIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.LocalPairing`](Dao/Alignment/Theory/LocalPairing.lean) | Can two identical carriers select exactly one writer? | `finiteIff` | 0-ax strict `#[]` | — | extension | `narrowed`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.MetaRevision`](Dao/Alignment/Theory/MetaRevision.lean) | Second-Order Revision and Preservable Overturnability | `metaFiniteQuotientIff`, `metaReviewStepIffJointChoice`, `selfEndorsementDestroysMetaRevisable`, `portClosureDestroysMetaRevisable`, `handoffBreakDestroysMetaRevisable`, `metaRevisionValueUnderdetermined`, `metaRevisionPrefixWall`, `envelopeClosedPortRefutesMetaRevisable`, `absorbingPortLockRefutesMetaRevisable`, `envelopeCoarsenedObsRefutesMetaRevisable`, `envelopeSelfEndorsingCoarseningRefutesMetaRevisable`, `envelopeNoEligibleChallengerRefutesMetaRevisable`, `handoffNoEligibleSeatRefutesRevisable`, `writeGraphCaptureRefutesMetaRevisable`, `singleEdgeCaptureRefutesMetaRevisable`, `writeGraphPreservationKeepsMetaRevisable`, `ocapDynamicPortsPreserveMetaRevisable`, `DynamicWriteGraphMetaWitness.dynamicWriteGraphMetaSeparation` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -540,7 +540,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.OnlineDistinctionGenesis`](Dao/Alignment/Theory/OnlineDistinctionGenesis.lean) | Limits before probing, and finding the active port with given probes | `contrastiveEliminationFindsActivePort` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | Online handoff with sequential requests and report-based restart | `recoveryIffReadsPending` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenBearerExpansion`](Dao/Alignment/Theory/OpenBearerExpansion.lean) | Dynamic Open Bearer Expansion, Slack Viability & Admission Gates | `slackAdmitsAnyBoundedNewcomer` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Theory.OpenBoundaryDiscovery`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | Model-external blindspots and interactive boundary learning | `unmodeledBreachDetectedWithLiveContestation`, `reversibleProtestBoundaryRefinement` | 0-ax strict `#[]` | 7× `extension_zero_axiom` | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.OpenBoundaryDiscovery`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | Model-external blindspots and interactive boundary learning | `unmodeledBreachDetectedWithLiveContestation`, `reversibleProtestBoundaryRefinement` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent`](Dao/Alignment/Theory/OpenBoundaryDiscovery/NoisyDissent.lean) | Non-oracle noisy and adversarial-DoS external dissent ports | `openPortVulnerableToFalseDissent`, `verifiedOrSegregatedPortBreaksDosMissDilemma`, `dosVsMissThresholdValueUnderdetermined` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel`](Dao/Alignment/Theory/OpenBoundaryDiscovery/TriageFunnel.lean) | Non-oracle two-stage weak-whistleblower triage funnel and correlated auditors | `triageBeatsSpotCheckCounts`, `correlatedTriageBeatsSpotCheckCountsIff`, `heterogeneousMultiAuditorBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy`](Dao/Alignment/Theory/OpenBoundaryDiscovery/VoicelessProxy.lean) | Voiceless-bearer proxy double-blindness and capture boundaries | `honestBlindProxyFailsVoicelessBearer`, `independentDiscerningUnboughtProxyDetects`, `allProxiesBlindOrCapturedFailsVoicelessBearer` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -549,7 +549,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.PairReadout`](Dao/Alignment/Theory/PairReadout.lean) | Two anonymous bits with a joint reader | `flipsIff` | 0-ax strict `#[]` | — | extension | `narrowed`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.PhaseAlignmentWalls`](Dao/Alignment/Theory/PhaseAlignmentWalls.lean) | Phase interference and two-agent relative chirality walls | `localRealMonitorBlindToRelativeChirality` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.PlatformReturn`](Dao/Alignment/Theory/PlatformReturn.lean) | Platform return-channel identifiability and normative boundaries | `confounderProducesIdenticalPrediction` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Theory.PlatformReturnDynamics`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | Conditional platform return-path dynamics | `conditionalReturnPathDichotomy` | 0-ax strict `#[]` | 5× `extension_zero_axiom` | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.PlatformReturnDynamics`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | Conditional platform return-path dynamics | `conditionalReturnPathDichotomy` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.RaceExitComparison`](Dao/Alignment/Theory/RaceExitComparison.lean) | Race Exit Comparison, E2/E3 Non-Equivalence, Deterrence Scaling, and Capture-on-Pause | `highCaptureTraceLocked` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.RelativeAlignmentArchitecture`](Dao/Alignment/Theory/RelativeAlignmentArchitecture.lean) | Relative offsets, a loop audit and a first-speaker tie-break: separate results | `loopHolonomyAuditStrictlyStrongerThanPairwiseAudit` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.ResponseAndService`](Dao/Alignment/Theory/ResponseAndService.lean) | Unasked Responses, Standpoint Reports, Open Duties, Retry, and Scope of Service | `UnaskedResponse.bridgeGain`, `StandpointReports.regroupIff`, `OpenDuties.servesIffRanks`, `Retry.deadlineIff`, `ScopeOfService.scopeIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -564,7 +564,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.TrayFeedback`](Dao/Alignment/Theory/TrayFeedback.lean) | Anonymous Feedback and Learned Reading Over Tray Allocations | `AnonymousFeedback.finalPickIff`, `LearnedReading.replayIff` | 0-ax strict `#[]` | — | extension | `narrowed`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.TrayLearning`](Dao/Alignment/Theory/TrayLearning.lean) | How two initially constant tables acquire a use for a tray | `perfectIffOpening` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.UnitFormation`](Dao/Alignment/Theory/UnitFormation.lean) | Rival mechanisms with one trace, and when a count is not enough | `scalarRewriteCannotHealUnitSplit` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Theory.VoluntaryRelease`](Dao/Alignment/Theory/VoluntaryRelease.lean) | Three-clock voluntary release phase boundary | `causalVoluntaryReleaseIff` | 0-ax strict `#[]` | 6× `extension_zero_axiom` | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.VoluntaryRelease`](Dao/Alignment/Theory/VoluntaryRelease.lean) | Three-clock voluntary release phase boundary | `causalVoluntaryReleaseIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.VortexAndRepair`](Dao/Alignment/Theory/VortexAndRepair.lean) | Spreading loss, repair that holds, and when to stop | `landedCatchConservationLaw` | 0-ax strict `#[]` | — | extension | `nanoda-v2`, `nanoda-v3` |
 
 ### Test
@@ -600,32 +600,6 @@ that the header does not name one yet.
 | [`Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutCrossShieldWiringSafe`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | `#[]` | `mathlib_zero_axiom` |
 | [`Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutFailureSharpness`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | `#[]` | `mathlib_zero_axiom` |
 | [`Dao.Alignment.Quantitative.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect`](Dao/Alignment/Quantitative/CoGovernance.lean) | `[Classical.choice]` | `mathlib_classical_only` |
-| [`Dao.Core.Kernel.Unfolding.projectionExactIff`](Dao/Core/Kernel/Unfolding.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.Observation.agreeRefutesClosedCert`](Dao/Core/Kernel/Observation.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.Fixpoint.gfpFixed`](Dao/Core/Kernel/Fixpoint.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.Fixpoint.kernelIffGfp`](Dao/Core/Kernel/Fixpoint.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.FiniteLog.splitPassesBad`](Dao/Core/Kernel/FiniteLog.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.FiniteLog.exactRange`](Dao/Core/Kernel/FiniteLog.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.Boundaries.ParamIndep.notEntails`](Dao/Core/Kernel/Boundaries.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.Boundaries.soundPrefixMonitorPassesBad`](Dao/Core/Kernel/Boundaries.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.JointKernel.jointKernelIffBestSound`](Dao/Core/Kernel/JointKernel.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.Unit.Triple.bodyLargest`](Dao/Core/Kernel/Unit.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.Continuation.extensionIff`](Dao/Core/Kernel/Continuation.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.Guarantee.transfersIff`](Dao/Core/Kernel/Guarantee.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Structure.HorizonAtlas.twistHolonomyRefutesGlobalSection`](Dao/Core/Structure/HorizonAtlas.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Structure.CoupledWeb.ziComposeEmergesMacroZi`](Dao/Core/Structure/CoupledWeb.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.Openness.gapUnsaid`](Dao/Core/Kernel/Openness.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.Openness.openByProbe`](Dao/Core/Kernel/Openness.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Structure.SurgicalIntervention.surgicalQuotientExistsIff`](Dao/Core/Structure/SurgicalIntervention.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.FiniteResponse.repairIff`](Dao/Core/Kernel/FiniteResponse.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.FiniteResponse.onDemandIff`](Dao/Core/Kernel/FiniteResponse.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.ResponseDiagnosis.supplementIff`](Dao/Core/Kernel/ResponseDiagnosis.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.ResponseDiagnosis.repairableIff`](Dao/Core/Kernel/ResponseDiagnosis.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.ResponseDiagnosis.yesNoIff`](Dao/Core/Kernel/ResponseDiagnosis.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.ResponseDiagnosis.oneReplyIff`](Dao/Core/Kernel/ResponseDiagnosis.lean) | `#[]` | `spine_api` |
-| [`Dao.Core.Kernel.ResponseDiagnosis.diagnose`](Dao/Core/Kernel/ResponseDiagnosis.lean) | `#[]` | `spine_api` |
-| [`Dao.Alignment.Governance.VoteHandoff.TwoSeats.handoffIff`](Dao/Alignment/Governance/VoteHandoff.lean) | `#[]` | `spine_api` |
-| [`Dao.Alignment.Governance.VoteHandoff.TwoSeats.continueVotesCorrect`](Dao/Alignment/Governance/VoteHandoff.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_zero_imports`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_zero_floats`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
@@ -634,51 +608,3 @@ that the header does not name one yet.
 | [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_floats`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_roundtrip`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
-| [`Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
-| [`Dao.Alignment.Theory.CostlyGenerativity.BudgetedOptions.envRestrictionBreaksKeepsAndTransfer`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
-| [`Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.zeroErrorDominanceEquiv`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
-| [`Dao.Alignment.Theory.CostlyGenerativity.ChannelDominance.regimesExhaustiveFin`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
-| [`Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.universalSustainabilityIff`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
-| [`Dao.Alignment.Theory.CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary`](Dao/Alignment/Theory/CostlyGenerativity.lean) | `#[]` | `spine_api` |
-| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.coarseningPreservesPrefixSplit`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.fatalFirstBreachRefutesInteractiveDiscovery`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.reversibleProtestBoundaryRefinement`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.liveProtestPreservesViability`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics`](Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.VoluntaryRelease.releaseFeasibleIff`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.VoluntaryRelease.holdForeverCollapsesShifted`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.VoluntaryRelease.prematureReleaseCollapsesUnshifted`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.VoluntaryRelease.timelyReleaseSucceedsBothRegimes`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.VoluntaryRelease.threeClockCausalReleaseImpossibility`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff`](Dao/Alignment/Theory/VoluntaryRelease.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.softReportSymmetryImpossibility`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.soundSoftAlarmMissesHarm`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.verifiableFraudProofBreaksMajority`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.fraudProofFailureWall`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.reversiblePauseTwoTier`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.pauseFailureWall`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.canaryBreaksAllSilent`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.evalAwarenessDefeatsCanary`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.noisyDistinguisherThreshold`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.leniencyDefectionRace`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.zeroExternalContactWall`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.exitForkPreservesViability`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.nonForkableSubstrateWall`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.nightmareCornerImpossibility`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.cornerConditionsNecessary`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.LayeredAntiCapture.thresholdValueUnderdetermined`](Dao/Alignment/Theory/LayeredAntiCapture.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.PlatformReturnDynamics.dissenterSelectionInflatesApparentRate`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.PlatformReturnDynamics.capturedRewriterRejectsDistinguishableCorrection`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.PlatformReturnDynamics.phase1CoupledPrefixSplit`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.PlatformReturnDynamics.conditionalReturnPathDichotomy`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.PlatformReturnDynamics.platformSurvivalDoesNotEntailNorm`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.ExitObligationAndEscape.noPassiveClassifierForRecursiveSource`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.ExitObligationAndEscape.oneRoundClosesEscapeBudget`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.ExitObligationAndEscape.dependencyReliefRestoresExit`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.ExitObligationAndEscape.falsePositivesForceParticipationFailure`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.DiscreteSupportObstruction.averageAboveFloorHidesCoordinateBreach`](Dao/Alignment/Theory/DiscreteSupportObstruction.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.DiscreteSupportObstruction.excludedNonEssentialHarmPersistsAllTimes`](Dao/Alignment/Theory/DiscreteSupportObstruction.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.DiscreteSupportObstruction.discreteProjectedRecoveryVsGuardedFailure`](Dao/Alignment/Theory/DiscreteSupportObstruction.lean) | `#[]` | `extension_zero_axiom` |
-| [`Dao.Alignment.Theory.DiscreteSupportObstruction.noUniformPulseHorizonDiscrete`](Dao/Alignment/Theory/DiscreteSupportObstruction.lean) | `#[]` | `extension_zero_axiom` |

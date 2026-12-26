@@ -48,11 +48,15 @@ cubature, and the 8-point 3D Rademacher separation and degree-3 wall.
 
 - **Inputs (explicit degrees of freedom):** private symmetry-breaking perturbation `w₀ 0 ≠ w₀ 1`
   together with sub-threshold nonlinear curvature (`0 ≤ γ < 1`), or 4th-order isotropic sampling
-  above the Chebyshev sample floor `N ≥ N_crit` with bounded drift `v * k ≤ gapMargin / 2`.
-- **Readout coupling transparency:** `pairIdx : Fin 4 → Fin 2` is a fixed two-unit-to-four-vertex
-  activity readout map, not a target block passed to the Hebbian rule; `equivariantHebbianStep`
-  and `equivariantHebbianFlow` take no block parameter, commute with every permutation in
-  `Equiv.Perm (Fin 4)`, and lock every diagonal trajectory at its initial expander lower bound.
+  above the Chebyshev sample floor `N ≥ N_crit` with bounded drift `v * k ≤ gapMargin / 2`. Note that
+  `hpriv : w₀ 0 ≠ w₀ 1` already separates `NonzeroInput` qualitatively at `t = 0` (`unitSpread w₀`);
+  the substantive contribution of `nlTraj` is quantitative amplitude amplification to `≥ ε`.
+- **Readout coupling transparency (narrowed):** `pairIdx : Fin 4 → Fin 2` is a fixed
+  two-unit-to-four-vertex activity readout map that hardcodes the 2-block partition
+  `fin4UpperBlock = {0, 1}` (mapping `{0, 1} ↦ 0`, `{2, 3} ↦ 1`) into the readout feeding the
+  Hebbian rule. While `equivariantHebbianStep` and `equivariantHebbianFlow` themselves take no
+  block parameter, commute with every permutation in `Equiv.Perm (Fin 4)`, and lock every diagonal
+  trajectory at its initial expander lower bound, the partition structure itself enters via `pairIdx`.
 - **Costs and limits:** losing any single prerequisite hits the corresponding ceiling in
   `tripleNoFreeGenesisWalls`. Finite prefixes never certify eternal persistence, dynamics alone
   never entails normative choices, and these formal models do not close empirical genesis on
@@ -82,8 +86,9 @@ open Dao.Learning.Neural.CompressionAndGrokking
 /-! ## 1. Direct Activity Readout Coupling from Nonlinear 2-Unit Dynamics to `Fin 4` Hebbian Flow -/
 
 /-- Fixed two-unit-to-four-vertex readout index mapping `{0, 1} ↦ 0` and `{2, 3} ↦ 1`.
-This map couples the two symmetric neural units to a four-vertex graph without passing any
-preset block `B` into `equivariantHebbianStep` or `equivariantHebbianFlow`. -/
+This hardcodes the 2-block partition `fin4UpperBlock = {0, 1}` into the activity readout coupling
+the two symmetric neural units to the four-vertex graph, even though `equivariantHebbianStep` and
+`equivariantHebbianFlow` themselves accept no explicit block parameter `B`. -/
 def pairIdx (v : Fin 4) : Fin 2 :=
   if v.val < 2 then 0 else 1
 

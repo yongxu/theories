@@ -2,14 +2,14 @@
 
 > **日期：** 2026-12-17  
 > **状态：** **Scheme B+ 工程收敛已落地（聚焦单测实跑通过；`M_AUDIT` 维持 `PENDING_REAL_HUMAN_TIMING`，`PhiExport.lean` 内核增强余项诚实留账）**  
-> **上游依据：** [`exp_b2/RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_b2/RESULTS.zh.md)、`34-option-a-plus-astra-audit.zh.md`（未入库底稿）、[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)、[`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)、[`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/Governance/GovState.lean)  
+> **上游依据：** [`exp_b2/RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_b2/RESULTS.zh.md)、`34-option-a-plus-astra-audit.zh.md`（未入库底稿）、[`27-v01b-stop2-cost-spec.zh.md`](../../../history/design-archive/nature-of-wen/27-v01b-stop2-cost-spec.zh.md)、[`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)、[`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/Governance/GovState.lean)  
 > **落地工件：** [`mirror/lean_obligations.py`](../../../mirror/verifiers/lean_obligations.py)、[`mirror/tests/test_lean_obligations.py`](../../../mirror/tests/test_lean_obligations.py)
 
 ---
 
 ## 一、`STOP-2` 诚实裁决与收敛原问
 
-在 [`exp_b2/RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_b2/RESULTS.zh.md) 与独立红队重审 `34-option-a-plus-astra-audit.zh.md`（未入库底稿）中，`v0.1b` 实验 B2 按冻结红线（[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)）得出了明确而不可回避的实测结论：
+在 [`exp_b2/RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_b2/RESULTS.zh.md) 与独立红队重审 `34-option-a-plus-astra-audit.zh.md`（未入库底稿）中，`v0.1b` 实验 B2 按冻结红线（[`27-v01b-stop2-cost-spec.zh.md`](../../../history/design-archive/nature-of-wen/27-v01b-stop2-cost-spec.zh.md)）得出了明确而不可回避的实测结论：
 
 1. **`STOP-2 S2-B` 确定性触发（`TRIGGERED`）：**
    - 计入 [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)（`427 M_LOC` / `194 rule_units`）后，[`d_phi.py`](../../../history/design-archive/nature-of-wen/exp_b2/d_phi.py)（`745 M_LOC` / `305 rule_units`）与 [`d_ledger.py`](../../../history/design-archive/nature-of-wen/exp_b2/d_ledger.py)（`185 M_LOC` / `92 rule_units`）相比：

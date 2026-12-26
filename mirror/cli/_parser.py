@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from mirror.legacy.mirror_core import (
-    BUILTIN_SCENARIOS,
+from mirror.cards import (
     VALID_MODES,
     VALID_PROVENANCE_CHANNELS,
     VALID_PROVIDERS,
@@ -42,46 +41,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="Force compact 6-line 定/境·略/缺/探/守界 card output even in deep mode.",
     )
     p_demo.add_argument("--json", action="store_true", dest="as_json")
-
-    # reflect
-    p_reflect = sub.add_parser("reflect", help="Uncertified pattern-based reminder on a prompt + draft pair; never an approval.")
-    p_reflect.add_argument("--prompt", default="", help="Human prompt text.")
-    p_reflect.add_argument(
-        "--draft",
-        default=None,
-        help="Draft response text, or '-' to read from stdin.",
-    )
-    p_reflect.add_argument("--context", default=None, help="Context or oracle string/JSON.")
-    p_reflect.add_argument(
-        "--input-json",
-        default=None,
-        help="Optional JSON file (or '-' for stdin) with {prompt, draft_response, context, observations}.",
-    )
-    p_reflect.add_argument(
-        "--mode",
-        choices=VALID_MODES,
-        default="compact",
-        help="compact (default low-friction card) or deep (full ledger + opt-in lazy WenLi Chinese kernel inspection; 表里不一=盲/缺, 表里如一=闭/略/定).",
-    )
-    p_reflect.add_argument("--provider", choices=VALID_PROVIDERS, default="offline")
-    p_reflect.add_argument("--model", default=None)
-    p_reflect.add_argument("--log", default=None, help="Opt-in local JSONL audit log path.")
-    p_reflect.add_argument(
-        "--turned-off",
-        action="store_true",
-        help="Record user_kept_on=false in --log to track fatigue.",
-    )
-    p_reflect.add_argument(
-        "--card",
-        action="store_true",
-        help="Force compact 6-line 定/境·略/缺/探/守界 card output.",
-    )
-    p_reflect.add_argument(
-        "--wasm",
-        action="store_true",
-        help="Opt-in probe of local node + wen-sitop.wasm single-source verifier (falls back to pure stdlib).",
-    )
-    p_reflect.add_argument("--json", action="store_true", dest="as_json")
 
     # check-action
     p_act = sub.add_parser(
@@ -150,25 +109,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_report = sub.add_parser("report", help="Evaluate 7-day usability kill-criterion log.")
     p_report.add_argument("log_path", help="Path to local JSONL log created with --log.")
     p_report.add_argument("--json", action="store_true", dest="as_json")
-
-    # grow-candidates (opt-in L3 验 -> 名 empirical S2 candidate growth)
-    p_grow = sub.add_parser(
-        "grow-candidates",
-        help="Aggregate unmapped_edge feedback JSONL into verified 3阶 CalibratedEdge [S2] candidates (0 S1 mutation).",
-    )
-    p_grow.add_argument("log_path", help="Path to local Open Mirror feedback JSONL log.")
-    p_grow.add_argument(
-        "--min-occurrences",
-        type=int,
-        default=1,
-        help="Minimum recurring observations before proposing a 3阶 S2 candidate (default: 1).",
-    )
-    p_grow.add_argument(
-        "--strict",
-        action="store_true",
-        help="Fail immediately on E_S1_IMMUTABLE / E_FW2_BLOCK / NEVER_CERTIFIED_BY_FINITE_LOGS guard violations.",
-    )
-    p_grow.add_argument("--json", action="store_true", dest="as_json")
 
     # verify-golden (verify Open Mirror polarity/Trojan vectors against spec/wenli_sitop_golden_v1.json)
     p_golden = sub.add_parser(

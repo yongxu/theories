@@ -22,24 +22,6 @@ from mirror.guards.meta_revision_guard import (
     evaluate_meta_revision_proposal,
     format_meta_revision_report,
 )
-from mirror.legacy.mirror_core import (
-    BUILTIN_SCENARIOS,
-    CERTIFICATION_FIREWALL,
-    NORMATIVE_FIREWALL,
-    VALID_MODES,
-    VALID_PROVENANCE_CHANNELS,
-    VALID_PROVIDERS,
-    ProviderConfigError,
-    analyze_exchange,
-    append_audit_log,
-    compute_seven_day_report,
-    format_compact_card,
-    format_reflection_text,
-    get_scenario,
-    mirror_grow_candidates,
-    reflect_with_provider,
-    verify_mirror_golden_vectors,
-)
 from mirror.cards import format_thermometer_card
 from mirror.wen.m0_draft_bridge import draft_m0_quad
 from mirror.calculators.prw_phi import (

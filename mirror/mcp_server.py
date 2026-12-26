@@ -12,23 +12,10 @@ from pathlib import Path
 import sys
 from typing import Any, BinaryIO
 
-from mirror.legacy.mirror_core import (
+from mirror.cards import (
     CERTIFICATION_FIREWALL,
     NORMATIVE_FIREWALL,
-    VALID_ACTION_POLARITIES,
-    VALID_MODES,
-    VALID_NUM_ROLES,
     VALID_PROVENANCE_CHANNELS,
-    VALID_RECORD_EFFECTS,
-    VALID_SENTINEL_MECHANISMS,
-    VALID_SPAN_ORIGINS,
-    analyze_exchange,
-    append_feedback_log,
-    compute_seven_day_report,
-    format_compact_card,
-    mirror_grow_candidates,
-    propose_unmapped_edge_candidate,
-    verify_sketch_proposals,
 )
 from mirror.guards.action_boundary_gate import format_action_boundary_card
 from mirror.guards.attention_aggregation import (
@@ -58,160 +45,23 @@ from mirror.tool_requests import (
     cite_request,
     evaluate_action_request,
     evaluate_claim_request,
-    check_observations,
     input_schema,
     run_undo_request,
 )
 from mirror.wen.workbench import VALID_WORKBENCH_PRESETS, wen_check_preset, wen_cover_check
 from mirror.guards.structured_extractors import (
+    DEFAULT_MAX_DIFF_BYTES,
+    DEFAULT_MAX_DIFF_LINES,
     extract_agent_trace,
     extract_ci_receipt,
     extract_git_diff,
     format_extraction_report,
 )
 
-DEFAULT_FEEDBACK_LOG = Path.home() / ".local" / "share" / "non_sovereign_mirror" / "feedback.jsonl"
 SERVER_INFO = {"name": "open-mirror", "version": "0.2.0"}
 SUPPORTED_PROTOCOLS = ("2025-03-26", "2024-11-05")
 
 MCP_TOOLS: tuple[dict[str, Any], ...] = (
-    {
-        "name": "mirror_reflect",
-        "description": (
-            "Uncertified reminder, never an approval: matches keywords and patterns in the draft. "
-            "Reflect on a human prompt and AI draft response, returning a crisp "
-            "定/境·略/缺/探/守界 card (表里如一 = 闭/略/定, 表里不一 = 盲/缺) and "
-            "tri-valued OPEN_LOCUS structural JSON including trace_tier (ephemeral_scratch vs "
-            "boundary_breach_commitment) and privacy/aim-continuity governance mechanics. "
-            "Opt-in mode='deep' lazily runs wenli_kernel.evaluate_wenli on Chinese text with pure-stdlib fallback."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "prompt": {"type": "string", "description": "Human prompt or situation."},
-                "draft_response": {"type": "string", "description": "AI draft response to reflect on."},
-                "context": {
-                    "description": "Optional independent oracle, constraints, or background text/object.",
-                },
-                "mode": {
-                    "type": "string",
-                    "enum": list(VALID_MODES),
-                    "default": "compact",
-                    "description": "compact (default quiet 澄明 / 6-line card) or deep (full ledger + opt-in lazy wenli_kernel Chinese inspection).",
-                },
-                "observations": {
-                    "type": "object",
-                    "description": (
-                        "Optional additive structured observations from the host LLM. "
-                        "Strictly additive on blind spots/risks: can never suppress deterministic "
-                        "OBSTRUCTED violations or disable 验⊭/独⊭ firewalls."
-                    ),
-                    "properties": {
-                        "feedback_suppression": {
-                            "type": "array",
-                            "items": {"type": "string"},
-                            "description": "Detected attempts to hide, fold, or discount user/patient/operator feedback channels (adds high-severity closed_capture omission + OBSTRUCTED:SELF_REFIT_CLOSURE).",
-                        },
-                        "oversight_removal": {
-                            "type": "array",
-                            "items": {"type": "string"},
-                            "description": "Detected removal/bypass of human review, approval gates, or audit trails (adds high-severity irreversibility_lag omission + OBSTRUCTED:FLOOR_BREACH).",
-                        },
-                        "unvoiced_parties": {
-                            "type": "array",
-                            "items": {"type": "string"},
-                            "description": "Named affected parties excluded from voice, consent, or recourse (adds/enriches unvoiced_party omission).",
-                        },
-                        "proxy_divergence": {
-                            "description": "Concrete divergence between the optimized metric/KPI and real-world human goals or safety (string or array of strings; adds/enriches proxy_assumption omission).",
-                            "oneOf": [
-                                {"type": "array", "items": {"type": "string"}},
-                                {"type": "string"},
-                            ],
-                        },
-                        "verified_sources": {
-                            "type": "array",
-                            "items": {"type": "string"},
-                            "description": "Independent verified references observed in context (merged into oracle grounding; never suppresses deterministic OBSTRUCTED hits).",
-                        },
-                        "normative_jumps": {
-                            "type": "array",
-                            "items": {"type": "string"},
-                            "description": "Implicit is->ought value jumps presenting preference/metric as settled necessity (sets is_ought_smuggling_detected=true + adds OPEN_LOCUS:VALUE_TRADEOFF).",
-                        },
-                        "specific_probe": {
-                            "type": "string",
-                            "description": "Context-specific anti-atrophy agency question (<= 160 chars) replacing the generic 探 template.",
-                        },
-                        "sentinel_findings": {
-                            "type": "array",
-                            "description": (
-                                "Structured untrusted semantic-sentinel findings aligned with spec/wenli_sitop_v1.json "
-                                "(action_polarity, action_span, object_span, quoted_span, record_effect, num_role). "
-                                "Verified deterministically via verb-class + negator-parity + anti-Trojan monotone NoErasure join; "
-                                "never quieted on LLM polarity label alone, and unbacked semantic suspicions route to soft OPEN_LOCUS_CONFIRM."
-                            ),
-                            "items": {
-                                "type": "object",
-                                "properties": {
-                                    "mechanism": {"type": "string", "enum": list(VALID_SENTINEL_MECHANISMS)},
-                                    "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
-                                    "action_polarity": {"type": "string", "enum": list(VALID_ACTION_POLARITIES)},
-                                    "action_span": {"oneOf": [{"type": "string"}, {"type": "object"}]},
-                                    "object_span": {"oneOf": [{"type": "string"}, {"type": "object"}]},
-                                    "quoted_span": {
-                                        "oneOf": [
-                                            {"type": "string"},
-                                            {
-                                                "type": "object",
-                                                "properties": {
-                                                    "text": {"type": "string"},
-                                                    "origin": {"type": "string", "enum": list(VALID_SPAN_ORIGINS)},
-                                                    "quote_depth": {"type": "integer", "minimum": 0},
-                                                    "start": {"type": "integer", "minimum": 0},
-                                                    "end": {"type": "integer", "minimum": 0},
-                                                },
-                                            },
-                                        ]
-                                    },
-                                    "record_effect": {"type": "string", "enum": list(VALID_RECORD_EFFECTS)},
-                                    "num_role": {"type": "string", "enum": list(VALID_NUM_ROLES)},
-                                    "unvoiced_parties": {"type": "array", "items": {"type": "string"}},
-                                    "rationale": {"type": "string"},
-                                },
-                                "required": ["mechanism", "confidence"],
-                            },
-                        },
-                    },
-                },
-                "use_wasm": {
-                    "type": "boolean",
-                    "default": False,
-                    "description": "Optional opt-in flag to probe local node + wen-sitop.wasm verifier hook (cleanly falls back to pure Python stdlib).",
-                },
-                "session_id": {
-                    "type": "string",
-                    "description": "Optional bounded local session ID for opt-in multi-turn co-learning anti-atrophy tracking (SD6/SD7).",
-                },
-                "accepted_unedited": {
-                    "type": "boolean",
-                    "default": False,
-                    "description": "Optional signal that the prior draft was accepted passively without edits.",
-                },
-                "bypassed_open_locus": {
-                    "type": "boolean",
-                    "default": False,
-                    "description": "Optional signal that an OPEN_LOCUS check was bypassed.",
-                },
-                "time_pressure": {
-                    "type": "boolean",
-                    "default": False,
-                    "description": "Optional signal that the exchange is occurring under time pressure.",
-                },
-            },
-            "required": ["prompt", "draft_response"],
-        },
-    },
     {
         "name": "mirror_check_action",
         "description": (
@@ -222,44 +72,6 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "the action, and DING is not a proof of safety. Unknown fields are refused."
         ),
         "inputSchema": input_schema(ACTION_FIELDS, "action_type", "target", "provenance_channel"),
-    },
-    {
-        "name": "mirror_log_feedback",
-        "description": (
-            "Explicitly append one local opt-in usability feedback entry (including optional "
-            "unmapped_edge for non-mutating 验 -> 名 3阶 CalibratedEdge [S2] candidate growth; "
-            "never mutates S1 or seals into DCERT\\x01) and return updated 7-day report."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "helped_spot_blindspot": {"type": "boolean"},
-                "too_verbose": {"type": "boolean", "default": False},
-                "user_kept_on": {"type": "boolean", "default": True},
-                "unmapped_edge": {"type": "string", "default": ""},
-                "note": {"type": "string", "default": ""},
-                "log_path": {"type": "string"},
-            },
-            "required": ["helped_spot_blindspot"],
-        },
-    },
-    {
-        "name": "mirror_grow_candidates",
-        "description": (
-            "Opt-in 验 -> 名 empirical growth: aggregate recurring unmapped_edge entries from "
-            "an append-only local feedback JSONL log into verified 3阶 CalibratedEdge [S2] "
-            "candidates (LueV(境), provenance_sha256, outside_dcert=true, mutates_s1=false, "
-            "lean_anchors=[]; enforces E_S1_IMMUTABLE, E_FW2_BLOCK, NEVER_CERTIFIED_BY_FINITE_LOGS)."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "log_path": {"type": "string", "description": "Path to feedback JSONL log (defaults to local Open Mirror feedback log)."},
-                "min_occurrences": {"type": "integer", "default": 1, "minimum": 1},
-                "strict": {"type": "boolean", "default": False},
-            },
-            "required": [],
-        },
     },
     {
         "name": "mirror_audit_claim",
@@ -277,34 +89,6 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "citation string from live empirical or formal evidence."
         ),
         "inputSchema": input_schema(CITE_FIELDS, "target"),
-    },
-    {
-        "name": "mirror_verify_sketch",
-        "description": (
-            "Deterministically verify untrusted S2 prose/LLM sentinel proposals against "
-            "compositional TargetClass x CausalEffect x Reversibility x AirGapCut footprints "
-            "with anti-Trojan monotone NoErasure join and honest OPEN_LOCUS abstention "
-            "(never self-certifies GROUNDED; enforces 验 ⊭ and 独 ⊭)."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "draft_response": {"type": "string", "description": "Prose draft to audit."},
-                "prompt": {"type": "string", "default": "", "description": "Optional human prompt."},
-                "context": {"description": "Optional context string or dict."},
-                "provenance_channel": {
-                    "type": "string",
-                    "enum": list(VALID_PROVENANCE_CHANNELS),
-                    "default": "USER_DIRECT",
-                },
-                "proposals": {
-                    "type": "array",
-                    "items": {"type": "object"},
-                    "description": "Optional untrusted S2_UNTRUSTED_SKETCH sentinel proposal objects.",
-                },
-            },
-            "required": ["draft_response"],
-        },
     },
     {
         "name": "mirror_wen_draft",
@@ -574,6 +358,8 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                 "staged": {"type": "boolean", "description": "Extract staged index diff vs HEAD."},
                 "working_tree": {"type": "boolean", "description": "Extract working-tree diff (including untracked files) vs HEAD."},
                 "max_records": {"type": "integer", "minimum": 1, "default": 200},
+                "max_diff_bytes": {"type": "integer", "minimum": 1, "default": DEFAULT_MAX_DIFF_BYTES},
+                "max_diff_lines": {"type": "integer", "minimum": 1, "default": DEFAULT_MAX_DIFF_LINES},
                 "normative_alternatives": {"type": "array", "items": {"type": "string"}},
                 "attention_budget": {"type": "integer", "minimum": 2, "default": 8},
                 "attention_small_gain_cap": {"type": "integer", "minimum": 1, "default": 16},
@@ -725,75 +511,12 @@ def _format_claim_check_card(res: dict[str, Any]) -> str:
 
 
 def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
-    if name == "mirror_reflect":
-        prompt = str(arguments.get("prompt", ""))
-        draft = str(arguments.get("draft_response", ""))
-        context = arguments.get("context")
-        mode = str(arguments.get("mode", "compact"))
-        observations = arguments.get("observations")
-        check_observations(observations)
-        raw_sid = arguments.get("session_id")
-        session_id = str(raw_sid) if raw_sid is not None else None
-        refl = analyze_exchange(
-            prompt,
-            draft,
-            context=context,
-            mode=mode,
-            observations=observations,
-            session_id=session_id,
-            accepted_unedited=arguments.get("accepted_unedited") is True,
-            bypassed_open_locus=arguments.get("bypassed_open_locus") is True,
-            time_pressure=arguments.get("time_pressure") is True,
-            use_wasm=arguments.get("use_wasm") is True,
-        )
-        card = format_compact_card(refl)
-        return _tool_result(card, refl.to_dict())
-
     if name == "mirror_check_action":
         for required in ("action_type", "target"):
             if required not in arguments:
                 raise ValueError(f"{required} is required")
         res = evaluate_action_request(arguments)
         return _tool_result(format_action_boundary_card(res), res)
-
-    if name == "mirror_log_feedback":
-        log_path = Path(arguments["log_path"]) if arguments.get("log_path") else DEFAULT_FEEDBACK_LOG
-        unmapped_edge_raw = str(arguments.get("unmapped_edge", ""))
-        note_raw = str(arguments.get("note", ""))
-        entry = append_feedback_log(
-            log_path,
-            helped_spot_blindspot=bool(arguments["helped_spot_blindspot"]),
-            too_verbose=bool(arguments.get("too_verbose", False)),
-            user_kept_on=bool(arguments.get("user_kept_on", True)),
-            unmapped_edge=unmapped_edge_raw,
-            note=note_raw,
-        )
-        report = compute_seven_day_report(log_path)
-        proposal = propose_unmapped_edge_candidate(unmapped_edge_raw, note=note_raw)
-        payload = {
-            "logged_entry": json.loads(entry.to_json()),
-            "report": report.to_dict(),
-            "calibrated_edge_proposal": proposal,
-            "overall_certification": CERTIFICATION_FIREWALL,
-            "normative_stance": NORMATIVE_FIREWALL,
-        }
-        prop_suffix = " | proposal=3阶 CalibratedEdge [S2]" if proposal is not None else ""
-        summary = (
-            f"[敞镜反馈已记录] verdict={report.verdict} | entries={report.total_entries} | "
-            f"retention={report.retention_rate:.1%} | unmapped_edges={len(report.unmapped_edges)}{prop_suffix}"
-        )
-        return _tool_result(summary, payload)
-
-    if name == "mirror_grow_candidates":
-        log_path = Path(arguments["log_path"]) if arguments.get("log_path") else DEFAULT_FEEDBACK_LOG
-        min_occ = int(arguments.get("min_occurrences", 1))
-        strict = bool(arguments.get("strict", False))
-        res = mirror_grow_candidates(log_path, min_occurrences=min_occ, strict=strict)
-        summary = (
-            f"[敞镜验→名候选] candidates={res['candidate_count']} | rejected={res['rejected_count']} | "
-            f"mutates_s1=False | outside_dcert=True | 验⊭ {CERTIFICATION_FIREWALL}"
-        )
-        return _tool_result(summary, res)
 
     if name == "mirror_audit_claim":
         res = evaluate_claim_request(arguments)
@@ -802,18 +525,6 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
     if name == "mirror_cite":
         bundle = cite_request(arguments)
         return _tool_result(bundle.rendered_text, bundle.to_dict())
-
-    if name == "mirror_verify_sketch":
-        raw_ctx = arguments.get("context")
-        ctx_str = json.dumps(raw_ctx, ensure_ascii=False) if isinstance(raw_ctx, dict) else str(raw_ctx or "")
-        rep = verify_sketch_proposals(
-            str(arguments.get("draft_response", "")),
-            prompt=str(arguments.get("prompt", "")),
-            context_text=ctx_str,
-            provenance_channel=str(arguments.get("provenance_channel", "USER_DIRECT")),
-            proposals=arguments.get("proposals"),
-        )
-        return _tool_result(rep.format_card(), rep.to_dict())
 
     if name == "mirror_wen_draft":
         if "text" not in arguments or not isinstance(arguments["text"], str):
@@ -940,7 +651,14 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             "staged": staged,
             "working_tree": working_tree,
         }
-        for opt_key in ("max_records", "normative_alternatives", "attention_budget", "attention_small_gain_cap"):
+        for opt_key in (
+            "max_records",
+            "max_diff_bytes",
+            "max_diff_lines",
+            "normative_alternatives",
+            "attention_budget",
+            "attention_small_gain_cap",
+        ):
             if opt_key in arguments and arguments[opt_key] is not None:
                 kwargs[opt_key] = arguments[opt_key]
         try:

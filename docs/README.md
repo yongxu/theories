@@ -115,64 +115,13 @@
 
 ### (A2) 专题活导读 · Thematic Living Essays
 
-#### 对齐、改判与求真接续 · Alignment, Revision & Renewing Inquiry
+全部 `39` 篇定日专题探究笔记的唯一权威索引见 [**`docs/notes/README.md`**](notes/README.md)（按主题分为五类，引用前请先核对 [`LOOP.md`](LOOP.md) 与 [`formal/INDEX.md`](../formal/INDEX.md)）：
 
-| 文档 | 语言 | 单一职责 |
-| :--- | :---: | :--- |
-| [**愿何以生，又何以自更？**](notes/CONCERN-AND-REVISION.zh.md) | 中文 | 从独 ⊭ 追到[一个人的改判何时能生效](notes/CONCERN-AND-REVISION.zh.md#ballot)，再试[把修订交给下一人复查](notes/CONCERN-AND-REVISION.zh.md#review)，到[真正要用时重新查证](notes/CONCERN-AND-REVISION.zh.md#at-use)，再看[两份示范都做不到时还能接出什么](notes/CONCERN-AND-REVISION.zh.md#choice-examples)，以及[只听成否还要问什么](notes/CONCERN-AND-REVISION.zh.md#binary-feedback) |
-| [**这一回查清了，下一回还靠什么求真？**](notes/RENEWING-INQUIRY.zh.md) | 中文 | 从校准和共同失实，到[下一人最少得接到什么](notes/RENEWING-INQUIRY.zh.md#renew)，再回到 Q10 的勘误 |
-| [**在什么意义上，越过认知边界就无法求真？**](notes/INQUIRY-BOUNDARY.zh.md) | 中文 | 两句话都留下了，暂缓时最新的是哪一句？从一次性原件追到[有限记录完全相同，可学性却相反](notes/INQUIRY-BOUNDARY.zh.md#model) |
-| [**还来得及改，为什么已经查不清了？**](notes/REVISION-WINDOW.zh.md) | 中文 | 从取件重放和两稿邮费，追到[同一次选择里的辨认、时限和下一人的改向权](notes/REVISION-WINDOW.zh.md#together) |
-| [**还能查什么，谁来得及查？**](notes/KEEPING-INQUIRY-OPEN.zh.md) | 中文 | 解释已经一致，怎样找出它们共同漏掉的经过？从解除暂缓到[交给后来人哪两份](notes/KEEPING-INQUIRY-OPEN.zh.md#originals) |
-| [**谁是「我们」，共同的未来有多长？**](notes/SHARED-HORIZONS.zh.md) | 中文 | 从关系中的我到共同改向。看得远、等得起、到时还有谁能改？ |
-| [**当我们说「受到了损害」，这个「我们」是谁？**](notes/SITUATED-SELF.zh.md) | 中文 | 两港都守约，同一个人却能一直等。无我、无常、相依怎样改变一次判断？ |
-| [**生生之界，也有平常的位置**](notes/BEING-AND-POSSIBILITY.zh.md) | 中文 | 从多一格补给反而排不了班，到交界上的选择、长期收支与普通存在。何时总余量相同，却少了一个能接手的人？ |
-
-#### 理性、信号、交接与数学主线 · Signals, Handoff & Mathematical Direction
-
-| 文档 | 语言 | 单一职责 |
-| :--- | :---: | :--- |
-| [**理性怎样在彼此之间生出来？**](notes/REASON-AND-SIGNALS.zh.md) | 中文 | 从两次路过如何改变以后谁还肯走，到[市民回复](../empirical/human/kampala-reports/README.zh.md)、[取件重放](../empirical/agents/signal-reception/README.zh.md)与[反馈干预](../formal/Dao/Alignment/Theory/SignalAuditAndEnds.lean)。为何有来有回仍会一起走偏？ |
-| [**我们办到了，后来的人还等得到吗？**](notes/FIVE-QUESTIONS.zh.md) | 中文 | 接着[理性五问](notes/REASON-AND-SIGNALS.zh.md#five)，从一封回信能改变什么，到未收到成败消息时如何给每个来者相同的期限。[看见第二个人，究竟改了什么？](notes/FIVE-QUESTIONS.zh.md#scope)含 Lean 证明和两位 AI 的试读 |
-| [**不必知道永远，今天能辨到哪一步？**](notes/UNCERTAINTY-AND-CONCERN.zh.md) | 中文 | 自保能解释多少？从同一张航表到预先为回信付费，追问对方的遭遇怎样进入我的判断。 |
-| [**雷落下以前，只剩一种，还能有后来吗？**](notes/UNFORESEEN.zh.md) | 中文 | 同样的四种版本，面对不同的损失，哪一批能接续？[分叉的代价](notes/UNFORESEEN.zh.md#price)与[撤件重建](notes/UNFORESEEN.zh.md#routes) |
-| [**接手时，哪一句值得问？**](notes/ONE-REPLY.zh.md) | 中文 | 从四条赛程看哪些消息可以省，哪一句的代价会让下一代失守 |
-| [**今天的选择，给后来者留下什么？**](notes/MATHEMATICAL-DIRECTION.zh.md) | 中文 | 七条线合看一个数学问题。何时能共用一种做法，何时需要更多消息，何时只有分工才行？ |
-
-#### 学习、自我与生成基础 · Learning, Self & Generative Foundations
-
-| 文档 | 语言 | 单一职责 |
-| :--- | :---: | :--- |
-| [**变化何以保留生成的可能**](notes/REDISCOVERING-CONCEPTS.zh.md) | 中文 | 重新发现基本概念。由[一位记忆](notes/REDISCOVERING-CONCEPTS.zh.md#memory)追到[两次相同的失败](notes/REDISCOVERING-CONCEPTS.zh.md#feedback)，再回到[面粉甲虫](notes/WHEN-A-DIFFERENCE-MATTERS.zh.md)与实际交接。 |
-| [**消息没有透露答案，为什么能改变结局？**](notes/INFORMATION-AND-TIME.zh.md) | 中文 | 从 KL 散度与多元，到[预告的价值](notes/INFORMATION-AND-TIME.zh.md#timing)、[相位](notes/INFORMATION-AND-TIME.zh.md#waves)、[熵增](notes/INFORMATION-AND-TIME.zh.md#arrow)和 27 处引文的交接 |
-| [**我教会你以后，你还教得了别人吗？**](notes/LEARNING-TO-TEACH.zh.md) | 中文 | 同样四份示范，学会同一种办法，为什么只有一边传得下去？把代价算到新人回头纠正前人，再换掉交接的读法。 |
-| [**我在学习，那个「我」又怎样改变？**](notes/SELF-IN-LEARNING.zh.md) | 中文 | 连今天的全部答复都相同，遇到同样的纠正，明天仍可能走向不同。追问我对自己的理解怎样参与下一次学习。 |
-| [**连我也在变，凭什么说我变得更好了？**](notes/WHEN-I-CHANGE.zh.md) | 中文 | 从相反的习惯重学，找出还缺根据的判断。再问两代人都认可的改进会漏掉谁的损失。 |
-| [**在什么情形下，我凭什么说自己学得更好了？**](notes/LEARNING-IN-CONTEXT.zh.md) | 中文 | 多种解释始终分不清，能否找到都行得通的行动？用两套渔季训练记录分开「进步多少」和「今天交给谁」。 |
-
-#### 心智、体验、他心与良知 · Mind, Experience & Intersubjectivity
-
-| 文档 | 语言 | 单一职责 |
-| :--- | :---: | :--- |
-| [**听见一句「停一下」，我们知道了什么？**](notes/EXPERIENCE-AND-EVIDENCE.zh.md) | 中文 | 从一次求停到两份相同的「7 降到 3」，哪些比较经得起更换刻度？无法比较两人的体验时，如何安排两座岛的末班船？ |
-| [**心智、善恶与情绪吸引子，我们已经走到哪里？**](notes/MIND-ATTRACTORS-HISTORY.zh.md) | 中文 | 从「触、受、感、现、报」到关切怎样学来。找回九族吸引子与认知、神经网络的旧图，复核人体数据五项败绩的范围。 |
-| [**当世界和预想不同，什么在痛，什么在学？**](notes/COGNITION-AND-PAIN.zh.md) | 中文 | 回到四月的辨认与预测误差猜想。复算运动学习、贝叶斯推断与时序反例，追问一次选择怎样决定下次谁还在评判。 |
-| [**两个人都在改变，怎样知道自己懂了对方？**](notes/MIND-IN-RELATION.zh.md) | 中文 | 从同事的纠正到彼此改变判断。核对他心、共情、嫉妒与元吸引子的原证，区分共同改口和理解对方。 |
-| [**当对方可以不回答，我们还能及时照顾到谁？**](notes/MIND-COMPLETENESS.zh.md) | 中文 | 一份四格排程分开早问、迟问和不问。把拒答者算回去，核对多轮互知、五人报告与非线性反应的充要条件。 |
-| [**当我一直在想同一个问题，究竟是什么延续了下来？**](notes/MIND-GENESIS.zh.md) | 中文 | 从持续注意和心流追到情绪、自我理解与共同纠错。用一个会把方向看反的比较，分清谁留下来、从什么时候开始计时。 |
-| [**别人只点了一下，我怎么自己就看出了道理？**](notes/RECOGNIZING-REASONS.zh.md) | 中文 | 从阳明论良知和儿童的反驳，问什么时候照顾了自己，别人也仍有机会发现我错了。 |
-
-#### 语言、道理表达与《文》 · Language, Reason-in-Use & *Wen*
-
-| 文档 | 语言 | 单一职责 |
-| :--- | :---: | :--- |
-| [**让道理自己表达道理**](notes/REASON-IN-USE.zh.md) | 中文 | [补一行，换一个条件](notes/REASON-IN-USE.zh.md#try)。同一份文件交给网页、Mirror 和 Lean 重放，追到下一次选择 |
-| [**汉字与文言的组合地图**](notes/CHINESE-COMPOSITION.zh.md) | 中文 | 从《采薇》的两个「莫」读到两次问答，再[回看《文》的拓扑变换](notes/WEN-COMPOSITION.zh.md)。含可重放的反例 |
-| [**什么可以合成一个，什么时候必须分开？**](notes/COMPRESSION-AND-CHARACTERS.zh.md) | 中文 | 压缩这条线以前做过什么，数学答得了哪些，汉字的分与合又说明什么。含撤回的测试与还没读到的材料 |
-| [**《文》怎样从已有的理生出新字？**](notes/WEN-GENERATION.zh.md) | 中文 | 同一对次数如何因接法而成加、乘、幂。拿掉所有自定名，重放[原生证明](../wen/examples/iteration.wenz)。再问什么样的名本身能作算子 |
-| [**让《文》自己选一问**](notes/WEN-INDUCTION.zh.md) | 中文 | [藏一条约定试试](../wen/examples/induction/README.zh.md)。从匿名答复学出哪些位置共用，拿排练的字去写转接线。第八问怎样推翻七问后的唯一解释？ |
-| [**从少数字生出整门《文》**](notes/WEN-FROM-FEW.zh.md) | 中文 | 怎样从「取」推得「同」？[藏一堆票试六问](notes/WEN-FROM-FEW.zh.md#try)，再看合字如何带着条件回到下一次推演 |
-| [**《文》的数学本性**](notes/WEN-MATHEMATICAL-NATURE.zh.md) | 中文 | 写下、证明、运行与接着用时，哪些区别必须保留？原问与三个检验，论文暂缓 |
+- **对齐、改判与求真接续 (11)** · 含 `CONCERN-AND-REVISION`、`RENEWING-INQUIRY`、`INQUIRY-BOUNDARY`、`COOPERATION-AND-RENEWAL`、`STATE-CHANGE-SITUATED-PROJECTION` 等（见 [`notes/README.md`](notes/README.md) §1）
+- **理性、信号、交接与基础物理 (9)** · 含 `REDISCOVERING-CONCEPTS`、`WHEN-A-DIFFERENCE-MATTERS`、`INFORMATION-AND-TIME`、`QUANTUM-AND-RECONTACT`、`REASON-AND-SIGNALS` 等（见 [`notes/README.md`](notes/README.md) §2）
+- **学习、自我与变化 (4)** · `LEARNING-TO-TEACH`、`SELF-IN-LEARNING`、`WHEN-I-CHANGE`、`LEARNING-IN-CONTEXT`（见 [`notes/README.md`](notes/README.md) §3）
+- **心智、体验、他心与良知 (7)** · 含 `MIND-ATTRACTORS-HISTORY`、`COGNITION-AND-PAIN`、`MIND-IN-RELATION`、`MIND-COMPLETENESS`、`MIND-GENESIS`、`RECOGNIZING-REASONS` 等（见 [`notes/README.md`](notes/README.md) §4）
+- **语言、道理表达与《文》 (8)** · 含 `REASON-IN-USE`、`CHINESE-COMPOSITION`、`WEN-COMPOSITION`、`WEN-GENERATION`、`WEN-INDUCTION`、`WEN-FROM-FEW` 等（见 [`notes/README.md`](notes/README.md) §5）
 
 ### (B) 定日历史里程碑（路径冻结，正文存史） · Dated Historical Milestones
 
@@ -219,9 +168,9 @@
   [`papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md`](papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md) · [`EN`](papers/what-is-intelligence-and-why-neural-networks-work/paper-en.md) · [`README`](papers/what-is-intelligence-and-why-neural-networks-work/README.md)
 - **智能的三重开放前沿（The Three Open Horizons of Intelligence — `中文` / `EN`):**
   [`papers/three-open-horizons-of-intelligence/paper-zh.md`](papers/three-open-horizons-of-intelligence/paper-zh.md) · [`EN`](papers/three-open-horizons-of-intelligence/paper-en.md) · [`README`](papers/three-open-horizons-of-intelligence/README.md)
-- **动态层论认识论与开放多智能体非亲缘防癌协议（Dynamic Sheaf Epistemology and Non-Kin Anti-Cancer Protocol — Preprint v4.0）:**
-  [`paper_full.md`](papers/dynamic-sheaf-anticancer-dynamics/paper_full.md) · [`README.md`](papers/dynamic-sheaf-anticancer-dynamics/README.md) · [`架构与审校档案`](design/unified-dynamics-foundation/README.md) · [`17 组实验沙盒`](../empirical/synthetic/unified-dynamics-lab/README.md)
-  *证据定位：合成动力学、PyTorch 神经探针、公开 `GSE147405` 癌细胞 EMT 转录组与有界实时 LLM 沙盒（不含 `.lean` 形式化；独立于 `formal/Dao` 零公理主干与开源权重 GPU 门禁）。*
+- **动态层论认识论与开放多智能体非亲缘防癌协议（Preprint v4.0 — *已隔离归档*）:**
+  [`paper_full.md`](../history/explorations/dynamic-sheaf-anticancer-dynamics/paper_full.md) · [`README.md`](../history/explorations/dynamic-sheaf-anticancer-dynamics/README.md) · [`架构与审校档案`](design/unified-dynamics-foundation/README.md) · [`17 组实验沙盒`](../empirical/synthetic/unified-dynamics-lab/README.md)
+  *隔离警告（2026-12-27）：零 `.lean` 形式化、不在 `formal/Dao` 主干；摘要宣称解决 "endogenous normativity" 与 `THEWAY.md` `独 ⊭` 及 `LOOP.md` `L11` 开放状态冲突，已迁至 `history/explorations/` 留档，严禁作主干已证结论引用。*
 
 ---
 

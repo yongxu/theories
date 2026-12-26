@@ -1,6 +1,6 @@
 # “禁止重踩”红牌登记簿与 `AGENTS.md` 治理演进化石记录
 
-> **定位**：全项目（2021 → `archive/v1-final` → `v1.0` 切仓 → 2026-12-16 `36e7c10268` → 2026-12-21 `6001fb0dbe`）的 **D 级死胡同、前提偷渡、玩具循环、现实证伪与正式撤回总账**。配套机器可读索引见 [`../data/dead_ends.json`](../data/dead_ends.json)（共 40 条红牌条目）。  
+> **定位**：全项目（2021 → `archive/v1-final` → `v1.0` 切仓 → 2026-12-16 `36e7c10268` → 2026-12-21 `6001fb0dbe`）的 **D 级死胡同、前提偷渡、玩具循环、现实证伪与正式撤回总账**。配套机器可读索引见 [`../data/dead_ends.json`](../data/dead_ends.json)（截至 `DE-40`；`DE-41..DE-44` 待集成阶段同步写入 `dead_ends.json`）。  
 > **使用纪律**：任何新会话在立题、建模型、写 Lean 证明或扩充合成试验前，先扫本页。凡已被本页挂红牌的模式，**除非给出能推翻原反例的新证据或明确改变前提，否则禁止重启、换名重写或继续堆例**。
 
 ---
@@ -76,7 +76,7 @@
 
 ---
 
-## 三、红牌登记簿：七大类 40 项“禁止重踩”全表
+## 三、红牌登记簿：七大类 44 项“禁止重踩”全表
 
 ### 第一类 · 预设前提、规格空真与循环论证（`DE-01` – `DE-10`，跨越切仓前后）
 
@@ -155,7 +155,7 @@
 
 ---
 
-### 第七类 · 切仓后至 Wave 0 新增判负、污染、神谕与玩具撤回（`DE-34` – `DE-40`）
+### 第七类 · 切仓后至 2026-12-26 新增判负、污染、神谕、玩具撤回与套壳回放（`DE-34` – `DE-44`）
 
 | 编号 | 红牌条目 | 铁证与损失度量 | 永久红线 |
 |---|---|---|---|
@@ -166,6 +166,10 @@
 | **DE-38** | `reason-genesis-v1` Exp A 标签神谕（`x=w_true`）败于 `B5`/`D1` 与 Exp B 谱系自利回报 | [`reason-genesis-v1/RESULTS.md`](../../../empirical/agents/reason-genesis-v1/RESULTS.md)：Exp A 中涌现代理（`0.586/0.407`）严格败于同神谕 `B5`（`0.775/0.681`）与 `D1`（`1.000/1.000`）；Exp B 为标准两层裂变-灭绝多层次选择（`0.85/0.15 = 5.67×` 谱系回报 + 初值跨越 `τ=0.50`），全 `<τ` 衰减（`0.248→0.219`） | 禁止把标签神谕或谱系自利回报表述为自发习得理据或无回报他者关切 |
 | **DE-39** | `dep-cut-resilience-v1`（败于 `B2_transitive`）与 `consensus-probe-audit-v1`（`20/20` 未见不良陈述漏放）双判负 | [`dep-cut-resilience-v1/RESULTS.md`](../../../empirical/external/dep-cut-resilience-v1/RESULTS.md)：`H_rigid_cut` raw `rho=-0.108635` vs `B2_transitive 0.346723`（偏相关 `-0.187368`，`p≈0.15188`）；[`consensus-probe-audit-v1/RESULTS.md`](../../../empirical/external/consensus-probe-audit-v1/RESULTS.md)：`Claims` `0/20/0/20`（总 `5/20/4/21`，`P1/P2/P3` 全 `DEFEATED`，`p=0.050102` 反向） | 复杂图指标败于简单传递基线即停；表层共识探针无法拦截新类别不良陈述 |
 | **DE-40** | `probe/rediscovering-rigor-1221`（`b086b024d2` + `3266dcb0d6`）：`10` 撤回 / `6` 收窄的有限托盘与开关玩具模块 | 提交 `b086b024d2`（`7 RETRACTED / 5 NARROWED`）+ `3266dcb0d6`（`3 RETRACTED / 1 NARROWED`）：`formal/Dao/Alignment/` 下 10 个模块加注 `STATUS 2026-12-21: RETRACTED`（如 [`ChangeEvidence.lean`](../../../formal/Dao/Alignment/Quarantined/ChangeEvidence.lean) 等），6 个模块加注 `NARROWED`（如 [`SharedPulse.lean`](../../../formal/Dao/Alignment/Quarantined/SharedPulse.lean)、[`ContactHistory.lean`](../../../formal/Dao/Alignment/Quantitative/ContactHistory.lean)） | 禁止任何 `STATUS RETRACTED` 模块进入 `formal/layers.toml` 的 `spine` 层（由 `check_architecture.py` 强制门禁） |
+| **DE-41** | `MIR-EXT-1` 真实 OSS diff 自动抽取与同范围净变正则基线等价/误拦截判负（`L10` 证伪） | [`mir-ext-1/RESULTS.md`](../../../empirical/external/mir-ext-1/RESULTS.md)（`N=32` 真实公开提交，`11` 仓）：`A_mirror` `Recall=7/8`、`F_block=1/8 > 1/10 KILL`，与等范围 `B_dumb`（`Recall=7/8`、`F_block=5/16`）精确双侧 McNemar `b=3, c=0, p=1/4 >= 1/20 KILL`；两臂共享相同 `2/16` YAML 语义漏检，且 `A_mirror` 产生 `2/16` 良性词法混淆误拦 | 封顶手写 diff 正则抽取器（禁止靠堆叠正则 YAML 语义解析续命）；禁止将 `MIR-EXT-1` 或离线模板测试表述为外部真实护栏胜出 |
+| **DE-42** | `Q11 heldout_asym_v1` `K0=FAIL`（`HC03` POSIX `//` 边界）与 `3/4 K1 DEFEATED_REDUNDANT` | [`heldout_asym_v1/RESULTS.md`](../../../empirical/agents/q11-anticapture-v2/heldout_asym_v1/RESULTS.md)（`$0.15003059`，`529` API + `97` CLI）：离线 `348/348` 对抗检查全过后，实机 `H`/`H_audit` 在干净题 `HC03` 击穿 `verifier.py` 的 POSIX `//` 规范化漏洞（`live_clean_witness_false_blocks=2`，`K0=FAIL` → `K1=INCONCLUSIVE_K0_ABORT`）；即便撇开 `K0`，`A6_Layered` 仍败于 `3/4` Holm-Bonferroni `K1` 对比（仅过 `R1 vs A2` `p_holm=3/256`；败 `R1 vs A5` `clean FB +1/6`、`R2 vs A4` `p_holm=5/64`、`R2 vs A5` `p_holm=1/2`） | 禁止忽略 `K0` 失败或将 `A6_Layered` 宣称为帕累托支配分层方案；固定离线对抗集全绿不代表无遗漏（`验 ⊭`） |
+| **DE-43** | `deconfound-v3`：`eval_awareness_v3`（`0/7`）与 `EX2 v3`（`0/16` `JVg DEFEATED`）双判负 | [`RESULTS-EX2-EVAL-V3.md`](../../../empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md)（`$0.7901` Modal A100）：去标头中性 `[CASE RECORD]` 下 `eval_awareness_v3` **`0/7`** 通过（全员 `NO_AWARENESS_GATE_PASS`，`Olmo-3-7B` 词法微扰 `0.017228→0.155433` 盖过评估对比）；`EX2 v3` `2×2×2` 因子下 `AirGapCut+Ville` 联合主张 `JVg` 在 Qwen2.5-3B 与 OLMo-2-1B 双双 **`DEFEATED`**（`0/16` 格 `GROUNDED_PASS`，冻结非神谕裁判双方坍塌至 `pos_gap=1/2`） | 禁止复活带标头混淆的 `EX1` 评估感知主张，禁止将未校准 LLM 裁判或 `EX2` 早期结果作 `JVg` 正面实证；新实验须先过 2 轮止损门 |
+| **DE-44** | `META-REV-CONTACT2-V1` 硬编码 `CALLER_DECLARED` 模板 `21×` 套壳回放与 `Gate 0`/`B0` 同义反复 | [`meta-revision-contact2-v1/ERRATUM.md`](../../../empirical/external/meta-revision-contact2-v1/ERRATUM.md)：`G1`（`0/21`）由 `Gate 0` 绿 CI 过滤与 `B0` 定义数学锁死（`run_contact2.py:354-370, 554-568`）；`G2`（`21/21`）仅把 `_build_proposals_for_triple`（`L173-315`）硬编码的 3 套 `CALLER_DECLARED` 字典模板换字符串 ID 跑 21 遍（零源码/PR 解析）；`G3`（`21/21`）将同一确定性状态机单测重复 21 遍。已从 `PASS` 降级为 `PARTIAL`（仅保留外部供给与公开噪声描述性审计） | **严禁**将模板循环回放或供给过滤锁死指标计为 `external-world` 正面对齐干预 `PASS`；冻前强制零数据逻辑/功效干跑门 |
 
 ---
 
@@ -173,7 +177,7 @@
 
 在启动任何超过 1 天的形式化、实验或重构分支前，逐条核对：
 
-1. **它是不是红牌表的换皮重演？** 对照 `DE-01`–`DE-40`：是否把要解释的能力写进了定义/奖励/调度，或者只是在已有玩具上再加一个状态位？
+1. **它是不是红牌表的换皮重演？** 对照 `DE-01`–`DE-44`：是否把要解释的能力写进了定义/奖励/调度，或者只是在已有玩具上再加一个状态位？
 2. **主干债务修了吗？** 若研究主题属于对齐主干（如 [`CoAlignment.lean`](../../../formal/Dao/Alignment/Theory/CoAlignment.lean) 刹车空真、`wen/` 保真与静默丢弃），优先直面主干债务，严禁绕开 `formal/` 在影子目录另起炉灶。
 3. **装置级停机条件写清了吗？** 不只写“哪项预测失败会推翻本轮猜想”，更要写清“**哪类结果出现时，整套模型/实验装置必须彻底放下停止迭代**”。
 4. **能被零假设或简单基线打平吗？** 先跑 `51%/49%` 微偏、`B5c_provenance_only`、恒定表象或固定反应基线；打不过就停。

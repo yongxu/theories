@@ -1,3 +1,5 @@
+> **QUARANTINED / 隔离警告（2026-12-27）：** 本目录已从 `docs/papers/` 隔离迁至 `history/explorations/dynamic-sheaf-anticancer-dynamics/`。零 Lean 形式化、不在 `formal/Dao` 主干；[`paper_full.md`](paper_full.md) 摘要宣称解决 *"endogenous normativity"* 与 [`THEWAY.md`](../../../THEWAY.md) `独 ⊭` 及 [`docs/LOOP.md`](../../../docs/LOOP.md) `L11` 开放状态冲突，严禁作为主干已证结论引用。
+
 # 动态层论稳流、Type II 伪装与开放多智能体非亲缘防癌协议（Preprint v4.0）
 
 **Homeorhetic Sheaf Dynamics: Boundary Breakdown, Type II Spoofing, and Non-Kin Anti-Cancer Governance for Multi-Agent Systems**
@@ -28,7 +30,7 @@
 
 ## 关联档案与可复现实验室 · Companion Dossier & Lab
 
-- **理论架构、四大黑箱攻关与科学审校档案：** [`docs/design/unified-dynamics-foundation/`](../../design/unified-dynamics-foundation/README.md)（含 `01`–`08` 技术档案、`bb1`–`bb4` 黑箱专著与 `7` 份阶段总报告）
+- **理论架构、四大黑箱攻关与科学审校档案：** [`docs/design/unified-dynamics-foundation/`](../../../docs/design/unified-dynamics-foundation/README.md)（含 `01`–`08` 技术档案、`bb1`–`bb4` 黑箱专著与 `7` 份阶段总报告）
 - **可复现计算实验实验室（Exp 1–17）：** [`empirical/synthetic/unified-dynamics-lab/`](../../../empirical/synthetic/unified-dynamics-lab/README.md)（含 `src/`、`sandbox/`、`v3_frontiers/`、`v4_frontiers/` 与 `11` 套单元测试）
 
 ---
@@ -37,7 +39,7 @@
 
 ```bash
 # 从仓库根目录运行静态 LaTeX/BibTeX 完整校验（期望：0 errors, 0 warnings）
-python3 -B docs/papers/dynamic-sheaf-anticancer-dynamics/lint_latex.py
+python3 -B history/explorations/dynamic-sheaf-anticancer-dynamics/lint_latex.py
 ```
 
-若本机未安装 `pdflatex`，可将 `docs/papers/dynamic-sheaf-anticancer-dynamics/` 整个目录（含 `*.tex`、`*.bib` 与 `figures/`）打包上传 Overleaf 编译 PDF。
+若本机未安装 `pdflatex`，可将 `history/explorations/dynamic-sheaf-anticancer-dynamics/` 整个目录（含 `*.tex`、`*.bib` 与 `figures/`）打包上传 Overleaf 编译 PDF。
