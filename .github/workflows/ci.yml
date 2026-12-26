@@ -306,8 +306,6 @@ jobs:
       EXACT_LEAN: "1"
       PYTHONDONTWRITEBYTECODE: "1"
       LEAN_NUM_THREADS: "2"
-      LAKE_CACHE_DIR: ${{ runner.temp }}/lake-cache
-      WEN_BRIDGES_CACHE_DIR: ${{ runner.temp }}/wen-bridges-cache
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -347,6 +345,8 @@ jobs:
             cargo-bridges-v1-${{ runner.os }}-
       - name: Install elan (toolchain from formal/lean-toolchain)
         run: |
+          echo "LAKE_CACHE_DIR=$RUNNER_TEMP/lake-cache" >> "$GITHUB_ENV"
+          echo "WEN_BRIDGES_CACHE_DIR=$RUNNER_TEMP/wen-bridges-cache" >> "$GITHUB_ENV"
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
@@ -395,7 +395,6 @@ jobs:
       EXACT_LEAN: "1"
       PYTHONDONTWRITEBYTECODE: "1"
       LEAN_NUM_THREADS: "2"
-      LAKE_CACHE_DIR: ${{ runner.temp }}/lake-cache
     steps:
       - uses: actions/checkout@v4
         with:
@@ -430,6 +429,7 @@ jobs:
             cargo-wasm-v1-${{ runner.os }}-
       - name: Install elan (toolchain from formal/lean-toolchain)
         run: |
+          echo "LAKE_CACHE_DIR=$RUNNER_TEMP/lake-cache" >> "$GITHUB_ENV"
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
@@ -456,8 +456,6 @@ jobs:
     if: ${{ needs.changes.outputs.formal_core_or_all == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
-    env:
-      LAKE_CACHE_DIR: ${{ runner.temp }}/lake-cache
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -477,6 +475,7 @@ jobs:
             lake-isolated-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/core-isolated/lakefile.toml') }}-
       - name: Install elan (the toolchain comes from formal/lean-toolchain)
         run: |
+          echo "LAKE_CACHE_DIR=$RUNNER_TEMP/lake-cache" >> "$GITHUB_ENV"
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
@@ -507,7 +506,6 @@ jobs:
     timeout-minutes: 180
     env:
       LEAN_NUM_THREADS: "2"
-      LAKE_CACHE_DIR: ${{ runner.temp }}/lake-cache
     steps:
       - uses: actions/checkout@v4
       - name: Cache elan toolchain
@@ -525,6 +523,7 @@ jobs:
             lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-
       - name: Install elan (toolchain from formal/lean-toolchain)
         run: |
+          echo "LAKE_CACHE_DIR=$RUNNER_TEMP/lake-cache" >> "$GITHUB_ENV"
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
