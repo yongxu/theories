@@ -1,7 +1,9 @@
 # Which job runs each test file. Read by .github/ci/registry.py; `check` fails on a test file or a
 # Rust crate with tests that is not here.
 #
-# lane = "push": every push and pull request. "release": only the manual release run of ci.yml.
+# lane = "push": every push and pull request (path-filtered via the unconditional `changes` job
+# when a job has an approved `if:`, with `workflow_dispatch` fallback so release runs execute all
+# push jobs). "release": only the manual release run of ci.yml.
 # "manual": only a hand-started run of legacy.yml with `uncalled_suites`. A manual run of ci.yml also
 # runs every push job, so a push test need not be listed again for the release.
 # A group with `job` is run by `registry.py run --job`. A group with `by` is run by that file, which
@@ -41,6 +43,7 @@ in_job = "formal-arch"
 files = [
   "formal/scripts/test_check_headers.py",
   "formal/scripts/verify_sitop_wire_parity.py",
+  "wen/tests/test_cutover_verify_guards.py",
 ]
 
 [[group]]
@@ -248,7 +251,6 @@ by = ".github/workflows/ci.yml"
 in_job = "wen-native-general"
 files = [
   "wen/tests/test_unified_workbench.mjs",
-  "wen/tests/test_cutover_verify_guards.py",
 ]
 
 [[group]]
@@ -258,6 +260,14 @@ by = ".github/workflows/ci.yml"
 in_job = "wen-general-bridges-and-parity"
 files = [
   "wen/bridges/general/verify_general_bridges.py",
+]
+
+[[group]]
+id = "verified-wasm-in-workflow"
+lane = "push"
+by = ".github/workflows/ci.yml"
+in_job = "formal-verified-wasm"
+files = [
   "wen/scripts/verify_verified_gov_exec_wasm.py",
 ]
 

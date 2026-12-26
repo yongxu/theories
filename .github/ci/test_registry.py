@@ -187,6 +187,78 @@ class RegistryTest(unittest.TestCase):
         self.write("wen/test_quick.py", PASSING.replace("    def", skip) + "    @unittest.skip('x')\n    def test_y(self): pass\n")
         self.assertIn("2 skipped, tests.toml allows 1", self.run_job())
 
+    def test_path_filtered_push_jobs_are_strictly_validated(self) -> None:
+        filtered_ci = """\
+name: x
+on:
+  push:
+jobs:
+  changes:
+    outputs:
+      wen_pages: ${{ steps.filter.outputs.wen_pages }}
+    steps:
+      - id: filter
+        run: echo "wen_pages=true" >> "$GITHUB_OUTPUT"
+  pages:
+    name: Pages
+    needs: changes
+    if: ${{ needs.changes.outputs.wen_pages == 'true' || github.event_name == 'workflow_dispatch' }}
+    steps:
+      - run: python3 -B -O .github/ci/registry.py run --job pages
+      - run: cargo test -p alpha
+  extra-lean:
+    needs: changes
+    if: ${{ needs.changes.outputs.wen_pages == 'true' || github.event_name == 'workflow_dispatch' }}
+    steps:
+      - run: lake build
+  release:
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - run: node wen/all.mjs
+"""
+        self.write(".github/workflows/ci.yml", filtered_ci)
+        self.assertEqual(self.errors(), "")
+
+        # Multiline YAML needs list also accepted
+        self.write(".github/workflows/ci.yml", filtered_ci.replace("    needs: changes", "    needs:\n      - changes"))
+        self.assertEqual(self.errors(), "")
+
+        # Inline YAML needs list also accepted
+        self.write(".github/workflows/ci.yml", filtered_ci.replace("    needs: changes", "    needs: [changes]"))
+        self.assertEqual(self.errors(), "")
+
+        # Planted faults that MUST all fail:
+        faults = [
+            # Missing needs: changes
+            ("    needs: changes\n", "", "without `needs: changes`"),
+            # Undeclared output flag
+            ("outputs.wen_pages == 'true'", "outputs.missing_flag == 'true'", "does not declare output `missing_flag`"),
+            # Missing workflow_dispatch fallback
+            (" || github.event_name == 'workflow_dispatch'", "", "unapproved job-level `if:"),
+            # Inverted boolean ('false' instead of 'true')
+            ("outputs.wen_pages == 'true'", "outputs.wen_pages == 'false'", "unapproved job-level `if:"),
+            # Hardcoded 'false' in changes outputs
+            ("${{ steps.filter.outputs.wen_pages }}", "'false'", "must reference a step output"),
+            # changes job itself gated with if:
+            ("  changes:\n    outputs:", "  changes:\n    if: false\n    outputs:", "must not have a job-level `if:`"),
+            # workflow_dispatch-only masquerading as push
+            (
+                "if: ${{ needs.changes.outputs.wen_pages == 'true' || github.event_name == 'workflow_dispatch' }}",
+                "if: github.event_name == 'workflow_dispatch'",
+                "does not run on every push",
+            ),
+            # Unregistered-group job (extra-lean) with a typo in its path filter
+            (
+                "  extra-lean:\n    needs: changes\n    if: ${{ needs.changes.outputs.wen_pages == 'true'",
+                "  extra-lean:\n    needs: changes\n    if: ${{ needs.changes.outputs.typo_flag == 'true'",
+                "does not declare output `typo_flag`",
+            ),
+        ]
+        for old, new, expected in faults:
+            with self.subTest(expected=expected, old=old):
+                self.write(".github/workflows/ci.yml", filtered_ci.replace(old, new, 1))
+                self.assertIn(expected, self.errors())
+
     def test_counts_are_read_from_each_tool(self) -> None:
         self.assertEqual(registry.tally("node-test", "# tests 9\n# skipped 2\n# todo 0\n"), (9, 2))
         self.assertEqual(registry.tally("node-test", "ℹ tests 9\nℹ skipped 2\nℹ todo 1\n"), (9, 3))

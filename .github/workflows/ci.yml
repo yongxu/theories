@@ -24,54 +24,212 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  formal-arch:
-    name: Formal Architecture & THEWAY Firewall
+  # Fast unconditional path classifier (<15s). Fails open (all outputs true) on workflow_dispatch,
+  # force-push, initial push, missing base commit, git diff errors, or global CI/toolchain/manifest edits.
+  changes:
+    name: Detect changed paths
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    outputs:
+      formal_core_or_all: ${{ steps.filter.outputs.formal_core_or_all }}
+      formal_wasm: ${{ steps.filter.outputs.formal_wasm }}
+      wen_bridges: ${{ steps.filter.outputs.wen_bridges }}
+      wen_rust: ${{ steps.filter.outputs.wen_rust }}
+      wen_pages: ${{ steps.filter.outputs.wen_pages }}
+      mirror: ${{ steps.filter.outputs.mirror }}
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2  # check_headers.py compares its list with the previous commit
+          fetch-depth: 2
+      - id: filter
+        name: Classify changed paths into conservative CI buckets
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_FORCED: ${{ github.event.forced }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          emit_all_true() {
+            echo "Running all CI buckets ($1)"
+            for k in formal_core_or_all formal_wasm wen_bridges wen_rust wen_pages mirror; do
+              echo "$k=true" | tee -a "$GITHUB_OUTPUT"
+            done
+            exit 0
+          }
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            emit_all_true "workflow_dispatch"
+          fi
+
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            if git rev-parse --verify "HEAD^1^{commit}" >/dev/null 2>&1 \
+               && git rev-parse --verify "HEAD^2^{commit}" >/dev/null 2>&1; then
+              CHANGED="$(git -c core.quotepath=false diff --name-only --no-renames HEAD^1 HEAD)" \
+                || emit_all_true "pr diff failed"
+            else
+              emit_all_true "pr merge parents unavailable"
+            fi
+          elif [ "$EVENT_NAME" = "push" ]; then
+            if [ "$EVENT_FORCED" = "true" ] || [ -z "$BEFORE_SHA" ] \
+               || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ] \
+               || [ "$BEFORE_SHA" = "$AFTER_SHA" ]; then
+              emit_all_true "force-push, initial push, or empty base"
+            fi
+            if ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+              git fetch --no-tags --filter=blob:none --depth=1 origin "$BEFORE_SHA" 2>/dev/null || true
+            fi
+            if ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+              emit_all_true "before commit unavailable after fetch"
+            fi
+            CHANGED="$(git -c core.quotepath=false diff --name-only --no-renames "$BEFORE_SHA" "$AFTER_SHA")" \
+              || emit_all_true "push diff failed"
+          else
+            emit_all_true "unhandled event: $EVENT_NAME"
+          fi
+
+          formal_core_or_all=false
+          formal_wasm=false
+          wen_bridges=false
+          wen_rust=false
+          wen_pages=false
+          mirror=false
+
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+
+            # Global CI/toolchain/manifest edits always trigger every bucket.
+            case "$f" in
+              .github/*|formal/lean-toolchain|formal/lakefile.toml|formal/lake-manifest.json|\
+              formal/core-isolated/lakefile.toml|formal/core-isolated/lake-manifest.json|\
+              wen/Cargo.toml|wen/Cargo.lock|wen/.cargo/*)
+                emit_all_true "global infra/toolchain/manifest changed: $f"
+                ;;
+            esac
+
+            # 1. formal_core_or_all: formal-core-isolated & formal-axioms
+            case "$f" in
+              formal/Dao/*|formal/core-isolated/*|formal/scripts/*|formal/layers.toml)
+                formal_core_or_all=true
+                ;;
+            esac
+
+            # 2. formal_wasm: formal-verified-wasm
+            # Transitive Lean closure of VerdictWasmModule + GovExecWasmModule (40 modules) spans
+            # Dao/Alignment/{Runtime,Governance,Theory} + Dao/Core, plus daoli-wen-m0 (and its Cargo
+            # dep closure), daoli-verdict-wasm, mirror/sovereign_governance.py, WASM scripts/manifests,
+            # wen/runtime/daoli_host.mjs, and wen/scripts/cutover_verify.py.
+            case "$f" in
+              formal/Dao/Alignment/Runtime/*|formal/Dao/Alignment/Governance/*|\
+              formal/Dao/Alignment/Theory/*|formal/Dao/Core/*|formal/Dao/Core.lean|\
+              formal/scripts/*|\
+              wen/scripts/*verified*wasm*|wen/scripts/verify_governance_parity.py|\
+              wen/scripts/cutover_verify.py|\
+              wen/spec/verified_verdict_wasm_manifest.json|\
+              wen/spec/verified_gov_exec_wasm_manifest.json|\
+              wen/runtime/daoli_host.mjs|\
+              wen/crates/daoli-verdict-wasm/*|wen/crates/daoli-wen-*/*|\
+              wen/crates/daoli-kernel-v2/*|wen/crates/daoli-kernel/*|\
+              wen/crates/daoli-core/*|wen/crates/daoli-smt/*|\
+              mirror/sovereign_governance.py)
+                formal_wasm=true
+                ;;
+            esac
+
+            # 3. wen_bridges: wen-general-bridges-and-parity (excludes *Wasm*.lean modules)
+            # Transitive Lean closure of bridges + Xing parity (169 modules) spans Dao/Core,
+            # Dao/Alignment/Spine, Governance, Theory, and non-WASM Runtime modules
+            # (AuditGuard, BitArithmetic, VerdictAdapters, VerdictKernel), plus wen bridges/proofs/
+            # crates/web/tests/examples/spec, Xing parity script, and mirror/{inquiry,reading,thermometer}.py.
+            case "$f" in
+              formal/Dao/Alignment/Runtime/*Wasm*.lean)
+                ;;
+              formal/Dao/Core/*|formal/Dao/Core.lean|formal/Dao/Alignment/Spine.lean|\
+              formal/Dao/Alignment/Governance/*|formal/Dao/Alignment/Theory/*|\
+              formal/Dao/Alignment/Runtime/*|formal/scripts/*|\
+              wen/bridges/*|wen/proofs/*|wen/crates/daoli-wen-*/*|\
+              wen/crates/daoli-kernel-v2/*|wen/crates/daoli-kernel/*|\
+              wen/crates/daoli-core/*|wen/crates/daoli-smt/*|wen/crates/daoli-spec/*|\
+              wen/web/*|wen/tests/*|wen/examples/*|wen/spec/*|\
+              wen/scripts/check_xing_lean_rust_parity.py|\
+              mirror/inquiry.py|mirror/reading.py|mirror/thermometer.py)
+                wen_bridges=true
+                ;;
+            esac
+
+            # 4. wen_rust: wen-native-general
+            case "$f" in
+              wen/crates/*|wen/cgg/*|wen/web/*|wen/tests/*|wen/scripts/*|\
+              wen/atlas/*|wen/spec/*|wen/examples/*|wen/bridges/*)
+                wen_rust=true
+                ;;
+            esac
+
+            # 5. wen_pages: wen-pages-and-records
+            case "$f" in
+              wen/*|history/*|docs/*|mirror/*|formal/*)
+                wen_pages=true
+                ;;
+            esac
+
+            # 6. mirror: mirror-and-docs
+            case "$f" in
+              mirror/*|empirical/*|docs/*|formal/Dao/*|formal/layers.toml|\
+              history/archaeology/data/dead_ends.json|\
+              wen/crates/*|wen/cgg/*|wen/web/*|wen/bridge/*|wen/tests/*|\
+              wen/spec/*|wen/scripts/sitop_cli.mjs|wen/atlas/glyphs/*|\
+              wen/examples/general/canon/*)
+                mirror=true
+                ;;
+            esac
+          done <<< "$CHANGED"
+
+          echo "formal_core_or_all=$formal_core_or_all" | tee -a "$GITHUB_OUTPUT"
+          echo "formal_wasm=$formal_wasm" | tee -a "$GITHUB_OUTPUT"
+          echo "wen_bridges=$wen_bridges" | tee -a "$GITHUB_OUTPUT"
+          echo "wen_rust=$wen_rust" | tee -a "$GITHUB_OUTPUT"
+          echo "wen_pages=$wen_pages" | tee -a "$GITHUB_OUTPUT"
+          echo "mirror=$mirror" | tee -a "$GITHUB_OUTPUT"
+
+  # Always runs on every push/PR/dispatch: architecture, registry, static guards, freeze & secret checks.
+  formal-arch:
+    name: Formal Architecture, Registry & Static Guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXACT_LEAN: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # cutover_verify.py checks frozen-floor commit range, freeze order & git_show_sha256 pins
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Check formal/ layer purity and THEWAY.md firewall
-        env:
-          EXACT_LEAN: "0"
-          PYTHONDONTWRITEBYTECODE: "1"
-        run: |
-          python3 -B -O formal/scripts/check_architecture.py
-          python3 -B -O formal/scripts/test_check_headers.py
       - name: Check that every test file has a job, and test the scripts of formal/
-        env:
-          PYTHONDONTWRITEBYTECODE: "1"
         run: |
           python3 -B -O .github/ci/registry.py check
           python3 -B -O .github/ci/registry.py run --job formal-arch
-      - name: Check formal/INDEX.md & front-door auto-count SSOT sync
-        env:
-          EXACT_LEAN: "0"
-          PYTHONDONTWRITEBYTECODE: "1"
-        run: python3 -B -O formal/scripts/sync_formal_docs.py --check
-      - name: Check Lean Wire <-> SitOp JSON spec parity (26/26 vectors, EXACT_LEAN=0)
-        env:
-          EXACT_LEAN: "0"
-          PYTHONDONTWRITEBYTECODE: "1"
-        run: python3 -B -O formal/scripts/verify_sitop_wire_parity.py
-      - name: Check nanoda_bin v3 receipt integrity against current tree
-        env:
-          EXACT_LEAN: "0"
-          PYTHONDONTWRITEBYTECODE: "1"
-        run: python3 -B -O empirical/mirror/nanoda-receipts-v3/generate_receipts.py --check
+      - name: Run header, wire parity & cutover guardrail unit tests
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -B -O formal/scripts/test_check_headers.py
+          python3 -B -O formal/scripts/verify_sitop_wire_parity.py
+          python3 -B -O -m unittest wen/tests/test_cutover_verify_guards.py -v
+      - name: Run full standalone static verification & guardrail gate (includes check_architecture, SSOT sync & nanoda receipts)
+        if: ${{ !cancelled() }}
+        run: python3 -B -O wen/scripts/cutover_verify.py --static-only
 
   wen-pages-and-records:
     name: Wen pages, records & specs (Node and Python, nothing to build)
+    needs: changes
+    if: ${{ needs.changes.outputs.wen_pages == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 0  # verify_m6_zero_western_gate checks salvage ancestry; history/test_query checks archive commit
       - uses: actions/setup-node@v4
         with:
           node-version: "23.11.0"
@@ -82,7 +240,9 @@ jobs:
         run: python3 -B -O .github/ci/registry.py run --job wen-pages-and-records
 
   wen-native-general:
-    name: Native General Wen Stack (Cargo, Native WASM, Workbench & Guards)
+    name: Native General Wen Stack (Cargo, Native WASM & Workbench)
+    needs: changes
+    if: ${{ needs.changes.outputs.wen_rust == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -90,8 +250,6 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  # freeze_spec_live_code_guard verifies historical git_show_sha256 pins
       - uses: actions/setup-node@v4
         with:
           node-version: "23.11.0"
@@ -101,6 +259,15 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
+      - name: Cache Cargo build outputs
+        uses: actions/cache@v4
+        with:
+          path: |
+            wen/target
+            wen/crates/daoli-kernel-v2-wasm/target
+          key: cargo-native-v1-${{ runner.os }}-${{ hashFiles('wen/Cargo.toml', 'wen/Cargo.lock', 'wen/.cargo/**', 'wen/crates/**/Cargo.toml', 'wen/crates/**/Cargo.lock', 'wen/crates/**/*.rs', 'wen/cgg/**/Cargo.toml', 'wen/cgg/**/*.rs', 'wen/spec/**') }}
+          restore-keys: |
+            cargo-native-v1-${{ runner.os }}-
       - name: Test live native General Wen & Lock A Rust crates
         run: |
           cargo test --manifest-path wen/Cargo.toml \
@@ -116,23 +283,21 @@ jobs:
             -p daoli-wen-native-wasm
       - name: Verify Unified Living Workbench native WASM contract (Ops 0..4)
         run: node --no-maglev wen/tests/test_unified_workbench.mjs
-      - name: Run permanent cutover_verify guardrail unit tests
-        run: python3 -B -O -m unittest wen/tests/test_cutover_verify_guards.py -v
-      - name: Run standalone static verification & guardrail gate
-        run: python3 -B -O wen/scripts/cutover_verify.py --static-only
 
   wen-general-bridges-and-parity:
     name: General Wen Bridges (81) & Lean<->Rust Xing Parity (36)
+    needs: changes
+    if: ${{ needs.changes.outputs.wen_bridges == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
       EXACT_LEAN: "1"
       PYTHONDONTWRITEBYTECODE: "1"
       LEAN_NUM_THREADS: "2"
+      LAKE_CACHE_DIR: ${{ runner.temp }}/lake-cache
+      WEN_BRIDGES_CACHE_DIR: ${{ runner.temp }}/wen-bridges-cache
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "23.11.0"
@@ -140,14 +305,43 @@ jobs:
         with:
           python-version: "3.11"
       - uses: dtolnay/rust-toolchain@stable
+      - name: Cache elan toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain') }}
+      - name: Cache Lake Dao artifacts
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/lake-cache
+          key: lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-bridges-${{ hashFiles('formal/Dao/**/*.lean') }}
+          restore-keys: |
+            lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-bridges-
+            lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-axioms-
+            lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-
+      - name: Cache General Wen bridge verifications
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/wen-bridges-cache
+          key: wen-bridges-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'wen/bridges/**', 'wen/examples/general/**', 'wen/crates/daoli-wen-*/**', 'formal/Dao/Core/**', 'formal/Dao/Alignment/**') }}
+          restore-keys: |
+            wen-bridges-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain') }}-
+      - name: Cache Cargo build outputs
+        uses: actions/cache@v4
+        with:
+          path: wen/target
+          key: cargo-bridges-v1-${{ runner.os }}-${{ hashFiles('wen/Cargo.toml', 'wen/Cargo.lock', 'wen/.cargo/**', 'wen/crates/**/Cargo.toml', 'wen/crates/**/*.rs') }}
+          restore-keys: |
+            cargo-bridges-v1-${{ runner.os }}-
       - name: Install elan (toolchain from formal/lean-toolchain)
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build Dao modules needed by General Wen bridges, Xing parity & Verified Verdict WASM
+      - name: Build Dao modules needed by General Wen bridges & Xing parity (no Mathlib, no WASM modules)
         working-directory: formal
         run: |
-          lake exe cache get || true
           lake build DaoCore \
             Dao.Alignment.Spine \
             Dao.Alignment.Governance.VoteHandoff \
@@ -162,19 +356,11 @@ jobs:
             Dao.Alignment.Theory.MultiSeasonRegen \
             Dao.Alignment.Theory.OpenOntologyBoundary \
             Dao.Alignment.Theory.TimelyObservation \
-            Dao.Alignment.Theory.VortexAndRepair \
-            Dao.Alignment.Runtime.VerdictWasmModule \
-            Dao.Alignment.Runtime.GovExecWasmModule
+            Dao.Alignment.Theory.VortexAndRepair
       - name: Verify 81 General .gwen <-> Dao bridges against fresh Cargo export
-        run: python3 -B -O wen/bridges/general/verify_general_bridges.py --check --require-fresh --formal-dir formal
+        run: python3 -B -O wen/bridges/general/verify_general_bridges.py --check --require-fresh --formal-dir formal --jobs 2
       - name: Verify 36-case Lean <-> Rust XingUnifiedMeta shared-vector parity
         run: python3 -B -O wen/scripts/check_xing_lean_rust_parity.py
-      - name: Emit & verify Lean-compiled daoli_verified_verdict.wasm and daoli_verified_gov_exec.wasm with --require-built-wasm
-        run: |
-          python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out wen/web/dist/daoli_verified_verdict.wasm
-          python3 -B -O wen/scripts/emit_verified_gov_exec_wasm.py --out wen/web/dist/daoli_verified_gov_exec.wasm
-          python3 -B -O wen/scripts/verify_verified_gov_exec_wasm.py
-          python3 -B -O wen/scripts/cutover_verify.py --static-only --require-built-wasm
       - name: Build wen_m0, then run the page and record tests that ask it or Lean
         if: ${{ !cancelled() }}
         env:
@@ -183,18 +369,97 @@ jobs:
           cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0 --bin wen_m0
           python3 -B -O .github/ci/registry.py run --job wen-general-bridges-and-parity
 
+  formal-verified-wasm:
+    name: Lean-Compiled Verified WASM (Verdict & GovExec 4-way Parity)
+    needs: changes
+    if: ${{ needs.changes.outputs.formal_wasm == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXACT_LEAN: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      LEAN_NUM_THREADS: "2"
+      LAKE_CACHE_DIR: ${{ runner.temp }}/lake-cache
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # cutover_verify.py --static-only --require-built-wasm inspects git history
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "23.11.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cache elan toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain') }}
+      - name: Cache Lake Dao artifacts
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/lake-cache
+          key: lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-wasm-${{ hashFiles('formal/Dao/**/*.lean') }}
+          restore-keys: |
+            lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-wasm-
+            lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-axioms-
+            lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-
+      - name: Cache Cargo build outputs
+        uses: actions/cache@v4
+        with:
+          path: wen/target
+          key: cargo-wasm-v1-${{ runner.os }}-${{ hashFiles('wen/Cargo.toml', 'wen/Cargo.lock', 'wen/.cargo/**', 'wen/crates/**/Cargo.toml', 'wen/crates/**/*.rs') }}
+          restore-keys: |
+            cargo-wasm-v1-${{ runner.os }}-
+      - name: Install elan (toolchain from formal/lean-toolchain)
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Verified WASM Dao modules (no Mathlib)
+        working-directory: formal
+        run: |
+          lake build Dao.Alignment.Runtime.VerdictWasmModule \
+            Dao.Alignment.Runtime.GovExecWasmModule
+      - name: Emit & verify Lean-compiled daoli_verified_verdict.wasm and daoli_verified_gov_exec.wasm with --require-built-wasm
+        run: |
+          python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out wen/web/dist/daoli_verified_verdict.wasm
+          python3 -B -O wen/scripts/emit_verified_gov_exec_wasm.py --out wen/web/dist/daoli_verified_gov_exec.wasm
+          python3 -B -O wen/scripts/verify_verified_gov_exec_wasm.py
+          python3 -B -O wen/scripts/cutover_verify.py --static-only --require-built-wasm
+
   formal-core-isolated:
     name: Lean core & zero-axiom domains (no Mathlib)
+    needs: changes
+    if: ${{ needs.changes.outputs.formal_core_or_all == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    env:
+      LAKE_CACHE_DIR: ${{ runner.temp }}/lake-cache
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Cache elan toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain') }}
+      - name: Cache Lake isolated Dao artifacts
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/lake-cache
+          key: lake-isolated-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/core-isolated/lakefile.toml') }}-${{ hashFiles('formal/Dao/**/*.lean') }}
+          restore-keys: |
+            lake-isolated-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/core-isolated/lakefile.toml') }}-
       - name: Install elan (the toolchain comes from formal/lean-toolchain)
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build and test the isolated package
         working-directory: formal/core-isolated
@@ -215,15 +480,33 @@ jobs:
   # It no longer runs on the shared Mac, so this job is where such a leak is caught before a release.
   formal-axioms:
     name: Whole-tree axiom, contract & pillar audit (Dao.Test.Axioms)
+    needs: changes
+    if: ${{ needs.changes.outputs.formal_core_or_all == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
       LEAN_NUM_THREADS: "2"
+      LAKE_CACHE_DIR: ${{ runner.temp }}/lake-cache
     steps:
       - uses: actions/checkout@v4
+      - name: Cache elan toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain') }}
+      - name: Cache Lake Dao artifacts
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/lake-cache
+          key: lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-axioms-${{ hashFiles('formal/Dao/**/*.lean') }}
+          restore-keys: |
+            lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-axioms-
+            lake-dao-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/lake-manifest.json') }}-
       - name: Install elan (toolchain from formal/lean-toolchain)
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the compiled Mathlib (without it the job would build Mathlib and time out)
         working-directory: formal
@@ -235,6 +518,8 @@ jobs:
 
   mirror-and-docs:
     name: Open Mirror (Stdlib + Legacy WASM Parity) & Docs Integrity
+    needs: changes
+    if: ${{ needs.changes.outputs.mirror == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -243,7 +528,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # test_machine_check_log & freeze_spec_live_code_guard verify git history
+          fetch-depth: 0  # test_frozen_replay_contract, test_alignment_boundary_receipts & test_second_checker verify git history
       - uses: actions/setup-node@v4
         with:
           node-version: "23.11.0"
@@ -253,6 +538,13 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
+      - name: Cache Cargo build outputs
+        uses: actions/cache@v4
+        with:
+          path: wen/target
+          key: cargo-mirror-v1-${{ runner.os }}-${{ hashFiles('wen/Cargo.toml', 'wen/Cargo.lock', 'wen/.cargo/**', 'wen/crates/**/Cargo.toml', 'wen/crates/**/*.rs', 'wen/cgg/**/Cargo.toml', 'wen/cgg/**/*.rs', 'wen/spec/**') }}
+          restore-keys: |
+            cargo-mirror-v1-${{ runner.os }}-
       - name: Test daoli-wen-m0 and build wen_m0 binary for live workbench tests
         run: |
           cargo test --manifest-path wen/Cargo.toml -p daoli-wen-m0
@@ -329,9 +621,16 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
+      - name: Cache elan toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain') }}
       - name: Install elan (toolchain from formal/lean-toolchain)
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Download built wen/web/dist bundle (9 WASM crates + wen-stage2/wen-sitop)
         uses: actions/download-artifact@v4

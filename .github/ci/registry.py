@@ -33,6 +33,13 @@ ARCHIVE = re.compile(r"(?:wen/)?history/[^/]+/")
 RUST_TEST = re.compile(r"^\s*#\[test\]", re.M)
 LANES = ("push", "release", "manual")
 KINDS = ("node-test", "node", "unittest", "discover", "python", "cargo")
+PUSH_PATH_IF = re.compile(
+    r"^(?:\$\{\{\s*)?"
+    r"(?:needs\.changes\.outputs\.([a-z][a-z0-9_]*)\s*==\s*'true'\s*\|\|\s*github\.event_name\s*==\s*'workflow_dispatch'"
+    r"|github\.event_name\s*==\s*'workflow_dispatch'\s*\|\|\s*needs\.changes\.outputs\.([a-z][a-z0-9_]*)\s*==\s*'true')"
+    r"(?:\s*\}\})?$"
+)
+STEP_OUTPUT_EXPR = re.compile(r"^\$\{\{\s*steps\.[a-zA-Z0-9_-]+\.outputs\.[a-zA-Z0-9_-]+\s*\}\}$")
 
 
 def tracked(root: Path) -> list[str]:
@@ -101,6 +108,83 @@ def cargo_tests(text: str) -> str:
     return "\n".join(line for line in joined.splitlines() if "cargo test" in line)
 
 
+def job_needs(body: str) -> set[str]:
+    """Job names declared under job-level `needs:` (scalar, inline list, or block list)."""
+    found: set[str] = set()
+    in_block = False
+    for line in body.splitlines():
+        if m := re.match(r"^    needs:\s*(.*)$", line):
+            rest = m.group(1).strip()
+            if not rest:
+                in_block = True
+            elif rest.startswith("[") and rest.endswith("]"):
+                found.update(x.strip() for x in rest[1:-1].split(",") if x.strip())
+                in_block = False
+            else:
+                found.add(rest)
+                in_block = False
+        elif in_block:
+            if m := re.match(r"^      -\s*([\w-]+)\s*$", line):
+                found.add(m.group(1))
+            elif line.strip():
+                in_block = False
+    return found
+
+
+def changes_outputs(body: str) -> dict[str, str]:
+    """Outputs declared under job-level `outputs:` of the `changes` job."""
+    found: dict[str, str] = {}
+    in_outputs = False
+    for line in body.splitlines():
+        if re.match(r"^    outputs:\s*$", line):
+            in_outputs = True
+        elif in_outputs:
+            if m := re.match(r"^      ([a-z][a-z0-9_]*):\s*(.+?)\s*$", line):
+                found[m.group(1)] = m.group(2)
+            elif re.match(r"^    \S", line):
+                in_outputs = False
+    return found
+
+
+def push_job_if_error(all_jobs: dict[str, str], job_name: str, body: str, workflow: str) -> str | None:
+    """Validate any job-level `if:` on a `push` job.
+
+    A push job may omit `if:` (runs unconditionally on every push), or gate strictly on a declared
+    output of the unconditional `changes` job with a `workflow_dispatch` fallback:
+        needs: changes
+        if: ${{ needs.changes.outputs.<flag> == 'true' || github.event_name == 'workflow_dispatch' }}
+    """
+    ifs = [m.group(1).strip() for m in re.finditer(r"^    if:\s*(.+?)\s*$", body, re.M)]
+    if not ifs:
+        return None
+    if len(ifs) > 1:
+        return f"job {job_name} of {workflow} has multiple job-level `if:` clauses"
+    expr = ifs[0]
+    m = PUSH_PATH_IF.match(expr)
+    if not m:
+        return (
+            f"job {job_name} of {workflow} does not run on every push "
+            f"(unapproved job-level `if: {expr}`)"
+        )
+    flag = m.group(1) or m.group(2)
+    if "changes" not in job_needs(body):
+        return f"job {job_name} of {workflow} gates on `needs.changes.outputs.{flag}` without `needs: changes`"
+    changes_body = all_jobs.get("changes")
+    if changes_body is None:
+        return f"{workflow} has no `changes` job for {job_name}'s path filter `{flag}`"
+    if re.search(r"^    if:", changes_body, re.M):
+        return f"job `changes` of {workflow} must not have a job-level `if:`"
+    outs = changes_outputs(changes_body)
+    if flag not in outs:
+        return f"job `changes` of {workflow} does not declare output `{flag}` (referenced by {job_name})"
+    if not STEP_OUTPUT_EXPR.match(outs[flag]):
+        return (
+            f"job `changes` of {workflow} output `{flag}` must reference a step output "
+            f"(`${{{{ steps.<id>.outputs.<name> }}}}`, got `{outs[flag]}`)"
+        )
+    return None
+
+
 def group_errors(root: Path, group: dict, files: set[str]) -> list[str]:
     gid = group.get("id", "?")
     lane = group.get("lane")
@@ -111,13 +195,17 @@ def group_errors(root: Path, group: dict, files: set[str]) -> list[str]:
     if job := group.get("job"):
         if group.get("kind") not in KINDS:
             errors.append(f"{gid}: kind must be one of {', '.join(KINDS)}")
-        body = jobs(live_text(root, workflow)).get(job)
+        all_jobs = jobs(live_text(root, workflow))
+        body = all_jobs.get(job)
         if body is None:
             errors.append(f"{gid}: {workflow} has no job {job}")
         elif not re.search(re.escape(RUNNER) + r" run --job " + re.escape(job) + r"(?![\w-])", body):
             errors.append(f"{gid}: job {job} of {workflow} does not call `{RUNNER} run --job {job}`")
-        elif lane == "push" and re.search(r"^    if:", body, re.M):
-            errors.append(f"{gid}: job {job} has a job-level `if:`, so not every push runs it")
+        elif lane == "push":
+            if workflow != CI:
+                errors.append(f"{gid}: job {job} of {workflow} does not run on every push")
+            elif err := push_job_if_error(all_jobs, job, body, workflow):
+                errors.append(f"{gid}: {err}")
         return errors
     runner = group.get("by", "")
     text = live_text(root, runner)
@@ -125,12 +213,16 @@ def group_errors(root: Path, group: dict, files: set[str]) -> list[str]:
         return [f"{gid}: needs a job, or `by` naming an existing runner"]
     if runner.startswith(".github/workflows/"):
         name = group.get("in_job", "")
-        body = jobs(text).get(name)
+        all_jobs = jobs(text)
+        body = all_jobs.get(name)
         if body is None:
             return [f"{gid}: `in_job` must name a job of {runner}"]
         text = body
-        if lane == "push" and (runner != CI or re.search(r"^    if:", body, re.M)):
-            errors.append(f"{gid}: job {name} of {runner} does not run on every push")
+        if lane == "push":
+            if runner != CI:
+                errors.append(f"{gid}: job {name} of {runner} does not run on every push")
+            elif err := push_job_if_error(all_jobs, name, body, runner):
+                errors.append(f"{gid}: {err}")
     else:
         called = group.get("called_as", runner)
         homes = [f for f in files if f.startswith(".github/workflows/")]
@@ -196,6 +288,12 @@ def check(root: Path) -> list[str]:
         errors += [f"{REGISTRY} calls {x} both run and unrun" for x in sorted(set(on) & set(off))]
         known = present if what == "test file" else crates
         errors += [f"{REGISTRY} names a {what} that is not there: {x}" for x in sorted((set(on) | set(off)) - known)]
+    # Validate any path-filtered job in ci.yml that has no tests.toml group (e.g. formal-axioms).
+    ci_jobs = jobs(live_text(root, CI))
+    for jname, jbody in ci_jobs.items():
+        if "needs.changes.outputs." in jbody:
+            if err := push_job_if_error(ci_jobs, jname, jbody, CI):
+                errors.append(f"{CI}:{jname}: {err}")
     return errors
 
 
