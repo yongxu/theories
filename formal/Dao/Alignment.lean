@@ -98,6 +98,7 @@ import Dao.Alignment.Runtime.GovExecWasmCore
 import Dao.Alignment.Runtime.GovExecWasmModule
 import Dao.Alignment.Runtime.GovExecRefinement
 import Dao.Alignment.Runtime.VerdictAdapters
+import Dao.Alignment.Runtime.DcertWasmParser
 
 -- Alignment Empirical Evidence Bridges (`0`-axiom `Init`-only, Tier 2 Extension)
 import Dao.Alignment.Evidence.TR2SplitBridge

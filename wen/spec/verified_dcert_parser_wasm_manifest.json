@@ -1,0 +1,82 @@
+{
+  "schema": "daoli-verified-dcert-parser-wasm-manifest/v1",
+  "module_name": "daoli_verified_dcert_parser",
+  "lean_module": "Dao.Alignment.Runtime.DcertWasmParser",
+  "lean_export": "dcertParserWasmBytes",
+  "dist_relpath": "wen/web/dist/daoli_verified_dcert_parser.wasm",
+  "bytes": 3110,
+  "sha256": "b81d237ec9867a0bb8589ecea52c7b16fcfe2e0c860e0797137e109ff90e5d2e",
+  "memory_pages": 1,
+  "memory_bytes": 65536,
+  "zero_imports": true,
+  "zero_floats": true,
+  "webassembly_validate": true,
+  "exports": [
+    {
+      "name": "memory",
+      "kind": "memory"
+    },
+    {
+      "name": "parse_dcert_bin",
+      "kind": "function"
+    },
+    {
+      "name": "skip_constraints",
+      "kind": "function"
+    },
+    {
+      "name": "skip_decl",
+      "kind": "function"
+    },
+    {
+      "name": "skip_level",
+      "kind": "function"
+    },
+    {
+      "name": "skip_str",
+      "kind": "function"
+    },
+    {
+      "name": "skip_taint",
+      "kind": "function"
+    },
+    {
+      "name": "skip_taint_set",
+      "kind": "function"
+    },
+    {
+      "name": "skip_term",
+      "kind": "function"
+    }
+  ],
+  "abi": {
+    "version": "1",
+    "magic_hex": "444345525401",
+    "dcert_version": 1,
+    "page_bytes": 65536,
+    "max_dcert_bytes": 32768,
+    "min_dcert_bytes": 50,
+    "out_buf_min": 32768,
+    "out_buf_max": 65496,
+    "summary_bytes": 40,
+    "summary_words_u32": 10,
+    "max_arity": 256,
+    "taint_set_and_constraints_bounded_by_payload": 1,
+    "max_term_tags": 7,
+    "max_decl_tags": 5,
+    "sha256_checked_by_host": 1
+  },
+  "theorem_anchors": [
+    "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasmModule",
+    "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasmBytes",
+    "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasmModuleWf",
+    "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_imports",
+    "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_floats",
+    "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_roundtrip",
+    "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec",
+    "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_bounds_overflow_fails_closed",
+    "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_truncated_fails_closed",
+    "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_bad_magic_fails_closed",
+    "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_reject_fails_closed"
+  ]
+}

@@ -244,6 +244,7 @@ require_explicit_spine = true
 "Dao.Alignment.Runtime.VerdictKernel" = "spine"
 "Dao.Alignment.Runtime.VerdictWasmModule" = "spine"
 "Dao.Alignment.Runtime.GovExecWasmModule" = "spine"
+"Dao.Alignment.Runtime.DcertWasmParser" = "spine"
 "Dao.Alignment.Runtime.ExtractorRefinement" = "extension"
 "Dao.Alignment.Evidence" = "extension"
 "Dao.Alignment.Quantitative" = "extension"
@@ -460,6 +461,26 @@ kind = "spine_api"
 
 [[declaration_contracts]]
 name = "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_refines_govStepExec"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_imports"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_floats"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_roundtrip"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec"
 max_axioms = []
 kind = "spine_api"
 
