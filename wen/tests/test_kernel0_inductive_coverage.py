@@ -31,7 +31,7 @@ def _error_codes(report: dict) -> set[str]:
 
 
 class TestRealCorpusCoverage(unittest.TestCase):
-    """Verify exact live counts across all 5 .wenz files and all 21 .gwen files."""
+    """Verify exact live counts across all 5 .wenz files and all 26 .gwen files."""
 
     report: dict
 
@@ -42,13 +42,13 @@ class TestRealCorpusCoverage(unittest.TestCase):
     def test_overall_ok_and_zero_fix(self) -> None:
         self.assertTrue(self.report["ok"])
         comb = self.report["combined_summary"]
-        self.assertEqual(comb["total_inductive_families"], 134)
-        self.assertEqual(comb["ind_desc_conforming"]["count"], 134)
+        self.assertEqual(comb["total_inductive_families"], 192)
+        self.assertEqual(comb["ind_desc_conforming"]["count"], 192)
         self.assertEqual(comb["ind_desc_conforming"]["pct"], "100.00%")
         self.assertEqual(comb["ind_desc_non_conforming_count"], 0)
         self.assertEqual(comb["fix_items_count"], 0)
-        self.assertEqual(comb["large_elim"]["large_elim_true"], 127)
-        self.assertEqual(comb["large_elim"]["large_elim_false"], 7)
+        self.assertEqual(comb["large_elim"]["large_elim_true"], 169)
+        self.assertEqual(comb["large_elim"]["large_elim_false"], 23)
         self.assertEqual(comb["large_elim"]["large_elim_undetermined"], 0)
 
     def test_wenz_exact_counts_and_before_after_coverage(self) -> None:
@@ -152,40 +152,60 @@ class TestRealCorpusCoverage(unittest.TestCase):
 
     def test_gwen_exact_counts_and_before_after_coverage(self) -> None:
         g = self.report["gwen"]
-        self.assertEqual(g["files_count"], 21)
-        self.assertEqual(g["files_with_inductives"], 16)
-        self.assertEqual(g["inductives_count"], 68)
-        self.assertEqual(g["defs_count"], 609)
-        self.assertEqual(g["laws_count"], 416)
-        self.assertEqual(g["examples_count"], 3)
+        self.assertEqual(g["files_count"], 26)
+        self.assertEqual(g["files_with_inductives"], 21)
+        self.assertEqual(g["inductives_count"], 126)
+        self.assertEqual(g["defs_count"], 841)
+        self.assertEqual(g["laws_count"], 578)
+        self.assertEqual(g["examples_count"], 7)
         self.assertEqual(g["fix_items_count"], 0)
 
         gi = g["inductives_summary"]
-        self.assertEqual(gi["total_families"], 68)
-        self.assertEqual(gi["ind_desc_conforming"]["count"], 68)
+        self.assertEqual(gi["total_families"], 126)
+        self.assertEqual(gi["ind_desc_conforming"]["count"], 126)
         self.assertEqual(gi["ind_desc_non_conforming_count"], 0)
         self.assertEqual(gi["shape_breakdown"]["with_higher_order_rec_fields"], 1)
         self.assertEqual(gi["shape_breakdown"]["max_rec_field_binders"], 1)
-        self.assertEqual(gi["large_elim"]["large_elim_true"], 65)
-        self.assertEqual(gi["large_elim"]["large_elim_false"], 3)
+        self.assertEqual(gi["large_elim"]["large_elim_true"], 107)
+        self.assertEqual(gi["large_elim"]["large_elim_false"], 19)
         self.assertEqual(gi["large_elim"]["large_elim_undetermined"], 0)
         self.assertEqual(
             {x["en_name"] for x in gi["large_elim"]["non_large_elim_families"]},
-            {"canon_c_dialogue_trace", "sb_Nonempty", "sb_WriteReach"},
+            {
+                "CtxLookup",
+                "XHasType",
+                "XStep",
+                "canon_c_dialogue_trace",
+                "es_Mem",
+                "es_Trace",
+                "hm_Mem",
+                "hm_Way",
+                "oa7_Trace",
+                "oa7_TraceEquiv",
+                "oa8_Mem",
+                "oa8_Nodup",
+                "oa9_MonistTrace",
+                "oa9_Nonempty",
+                "sb_Nonempty",
+                "sb_WriteReach",
+                "sp_Mem",
+                "sp_Trace",
+                "sp_Way",
+            },
         )
 
         gb = g["coverage_comparison"]["before_xing_unified_meta"]
-        self.assertEqual(gb["plain_inductive_families_local"]["count"], 45)
-        self.assertEqual(gb["plain_inductive_families_transitive"]["count"], 45)
+        self.assertEqual(gb["plain_inductive_families_local"]["count"], 60)
+        self.assertEqual(gb["plain_inductive_families_transitive"]["count"], 60)
         self.assertEqual(gb["laws_covered_transitive"]["count"], 7)
-        self.assertEqual(gb["laws_covered_transitive"]["total"], 416)
-        self.assertEqual(gb["laws_covered_transitive"]["pct"], "1.68%")
+        self.assertEqual(gb["laws_covered_transitive"]["total"], 578)
+        self.assertEqual(gb["laws_covered_transitive"]["pct"], "1.21%")
 
         ga = g["coverage_comparison"]["after_xing_desc"]
-        self.assertEqual(ga["inductive_families_covered"]["count"], 68)
-        self.assertEqual(ga["laws_covered"]["count"], 416)
+        self.assertEqual(ga["inductive_families_covered"]["count"], 126)
+        self.assertEqual(ga["laws_covered"]["count"], 578)
         self.assertEqual(ga["laws_covered"]["pct"], "100.00%")
-        self.assertEqual(ga["all_decls_covered"]["count"], 1096)
+        self.assertEqual(ga["all_decls_covered"]["count"], 1552)
 
     def test_gwen_flagship_families(self) -> None:
         by_en = {f["en_name"]: f for f in self.report["gwen"]["families"]}
@@ -572,6 +592,33 @@ class TestIndDescNegativeMutations(unittest.TestCase):
         self.assertTrue(rep_prop["conforms_ind_desc"], msg=str(rep_prop["errors"]))
         self.assertFalse(rep_prop["large_elim"])
 
+    def test_binder_mixfix_in_inductive_field_checks_positivity(self) -> None:
+        src_ok = """
+        句曰 「存证 〔定 x : T〕 使 〔P〕」 := ∃ (〔x〕 : 〔T〕), 〔P〕。
+        立型 好混|GoodMix 归 好混归|GoodMix.rec (S : Type 0) (P : S → 理境) : Type 0
+          | 构 好混立|GoodMix.mk (h : 存证 (y : S) 使 (P y)) : 好混 S P。
+        """
+        rep_ok = aud.audit_gwen_inductive_source(src_ok)[0]
+        self.assertTrue(rep_ok["conforms_ind_desc"], msg=str(rep_ok["errors"]))
+
+        src_nested = """
+        句曰 「存证 〔定 x : T〕 使 〔P〕」 := ∃ (〔x〕 : 〔T〕), 〔P〕。
+        立型 坏混|BadMix 归 坏混归|BadMix.rec (S : Type 0) : Type 0
+          | 构 坏混立|BadMix.mk (h : 存证 (y : S) 使 (坏混 S → 空)) : 坏混 S。
+        """
+        rep_nested = aud.audit_gwen_inductive_source(src_nested)[0]
+        self.assertFalse(rep_nested["conforms_ind_desc"])
+        self.assertIn("bad_self_head", _error_codes(rep_nested))
+
+        src_neg = """
+        句曰 「凡境 〔定 x : T〕 必 〔P〕」 := ∀ (〔x〕 : 〔T〕), 〔P〕。
+        立型 坏全|BadForall 归 坏全归|BadForall.rec (S : Type 0) : Type 0
+          | 构 坏全立|BadForall.mk (h : 凡境 (y : S) 必 (坏全 S → 空)) : 坏全 S。
+        """
+        rep_neg = aud.audit_gwen_inductive_source(src_neg)[0]
+        self.assertFalse(rep_neg["conforms_ind_desc"])
+        self.assertIn("non_positive_rec_field", _error_codes(rep_neg))
+
     # --- 7. Cross-file Fix and non-conforming dependency exclusion (Astra P2 #4) ---
 
     def test_cross_file_fix_and_nonconforming_dependency_exclusion(self) -> None:
@@ -661,7 +708,7 @@ class TestCliAndCodeHygiene(unittest.TestCase):
         self.assertEqual(data["schema_version"], aud.SCHEMA_VERSION)
         self.assertTrue(data["ok"])
         self.assertEqual(data["wenz"]["inductives_summary"]["total_families"], 66)
-        self.assertEqual(data["gwen"]["inductives_summary"]["total_families"], 68)
+        self.assertEqual(data["gwen"]["inductives_summary"]["total_families"], 126)
 
         proc_tbl = subprocess.run(
             [sys.executable, "-B", "-O", str(script)],
@@ -673,7 +720,7 @@ class TestCliAndCodeHygiene(unittest.TestCase):
         self.assertEqual(proc_tbl.returncode, 0, msg=proc_tbl.stderr)
         self.assertFalse(_has_forbidden_host_path(proc_tbl.stdout))
         self.assertIn("66/66 (100.00%)", proc_tbl.stdout)
-        self.assertIn("68/68 (100.00%)", proc_tbl.stdout)
+        self.assertIn("126/126 (100.00%)", proc_tbl.stdout)
 
     def test_zero_bare_asserts_and_zero_floats_in_script_and_tests(self) -> None:
         paths = [

@@ -1247,6 +1247,9 @@ class GwenNotationEnv:
     infix_head: dict[str, str | None] = field(default_factory=dict)
     postfix_head: dict[str, str | None] = field(default_factory=dict)
     mixfix_lit_refs: dict[str, set[str]] = field(default_factory=dict)
+    # Leading literal -> (separator_literal, kind, has_typed_slot, default_ty_ast)
+    # where kind in {"forall", "exists", "not_exists", "lambda"}.
+    binder_mixfix: dict[str, tuple[str, str, bool, Any]] = field(default_factory=dict)
     extra_symbols: set[str] = field(default_factory=set)
 
     def register_op(self, fixity: str, sym: str, rhs_refs: set[str], rhs_head: str | None) -> None:
@@ -1582,6 +1585,33 @@ class _GwenStmtParser:
         tk = self.peek()
         if tk is None:
             raise AuditParseError("unexpected EOF in .gwen expression")
+        # User-defined binder-slot `句曰` mixfix templates (e.g. `存证 (y : S) 使 P`)
+        if tk.kind == "IDENT" and tk.value in self.notations.binder_mixfix:
+            sep_lit, kind, has_typed_slot, default_ty = self.notations.binder_mixfix[tk.value]
+            self.i += 1
+            if has_typed_slot:
+                bs = self.parse_param_list()
+                if not bs:
+                    raise AuditParseError(
+                        f"expected binder group after mixfix {tk.value!r} at offset {tk.start}"
+                    )
+            else:
+                bs = self.parse_param_list()
+                if not bs:
+                    nm = self.expect_ident()
+                    bs = [(nm, default_ty)]
+            if not self.eat_ident(sep_lit):
+                raise AuditParseError(
+                    f"expected mixfix separator {sep_lit!r} after {tk.value!r} binders"
+                )
+            body = self.parse_expr(stop_kinds, stop_idents)
+            if kind == "forall":
+                return ("Bind", "全", bs, body)
+            if kind == "exists":
+                return ("Exists", bs, body)
+            if kind == "not_exists":
+                return ("PrefixOp", "¬", ("Exists", bs, body))
+            return ("Bind", "函", bs, body)
         # Quantifiers: ∀ / 凡 / forall
         if tk.kind == "FORALL" or (tk.kind == "IDENT" and tk.value in ("凡", "forall")):
             self.i += 1
@@ -1876,6 +1906,41 @@ def _apply_notation_stmt(toks: list[GenToken], notations: GwenNotationEnv) -> No
     notations.register_op(fixity, sym, rhs_refs, rhs_head)
 
 
+def _classify_binder_mixfix_rhs(
+    rhs: list[GenToken],
+) -> tuple[str, Any] | None:
+    """Classify standard binder-slot `句曰` RHS shapes (`∀`, `∃`, `¬ (∃ ...)`, `λ`)."""
+    if not rhs:
+        return None
+    i = 0
+    negated = False
+    if (rhs[i].kind == "SYM" and rhs[i].value == "¬") or (
+        rhs[i].kind == "IDENT" and rhs[i].value in ("非", "Not")
+    ):
+        negated = True
+        i += 1
+        while i < len(rhs) and rhs[i].kind == "LPAREN":
+            i += 1
+    if i >= len(rhs):
+        return None
+    head = rhs[i]
+    kind: str | None = None
+    if head.kind == "FORALL" or (head.kind == "IDENT" and head.value in ("凡", "forall")):
+        kind = "forall" if not negated else None
+    elif head.kind == "EXISTS" or (head.kind == "IDENT" and head.value in ("存在", "exists")):
+        kind = "not_exists" if negated else "exists"
+    elif head.kind == "LAMBDA" or (head.kind == "IDENT" and head.value in ("函", "fun")):
+        kind = "lambda" if not negated else None
+    if kind is None:
+        return None
+    default_ty: Any = ("Omitted",)
+    for j in range(i + 1, len(rhs) - 1):
+        if rhs[j].kind == "COLON" and rhs[j + 1].kind == "IDENT":
+            default_ty = ("Ident", str(rhs[j + 1].value))
+            break
+    return kind, default_ty
+
+
 def _apply_mixfix_stmt(toks: list[GenToken], notations: GwenNotationEnv) -> None:
     """Register a ``句曰`` / ``mixfix`` declaration into ``notations``."""
     assign_idx = next((idx for idx, t in enumerate(toks) if t.kind == "ASSIGN"), None)
@@ -1888,6 +1953,26 @@ def _apply_mixfix_stmt(toks: list[GenToken], notations: GwenNotationEnv) -> None
         pat_toks = lex_gwen(pat_tok.value, notations.extra_symbols)
         lits = [str(t.value) for t in pat_toks if t.kind in ("IDENT", "SYM")]
         notations.register_mixfix(lits, rhs_refs)
+        # Binder-slot mixfix shape: `<lead_ident> 〔定 x (: T)?〕 <sep_ident> 〔P〕`
+        if (
+            len(pat_toks) == 4
+            and pat_toks[0].kind == "IDENT"
+            and pat_toks[1].kind == "SLOT"
+            and pat_toks[2].kind == "IDENT"
+            and pat_toks[3].kind == "SLOT"
+        ):
+            slot_val = str(pat_toks[1].value).strip()
+            if slot_val.startswith("定 ") or slot_val.startswith("bind "):
+                classified = _classify_binder_mixfix_rhs(rhs)
+                if classified is not None:
+                    kind, default_ty = classified
+                    has_typed = ":" in slot_val or "：" in slot_val
+                    notations.binder_mixfix[str(pat_toks[0].value)] = (
+                        str(pat_toks[2].value),
+                        kind,
+                        has_typed,
+                        default_ty,
+                    )
 
 
 def _load_std_notations(notations: GwenNotationEnv) -> None:
