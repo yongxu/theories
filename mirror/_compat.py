@@ -30,6 +30,7 @@ COMPAT_MODULE_ALIASES: dict[str, str] = {
     "coordination_guard": "mirror.guards.coordination_guard",
     "git_decision_audit": "mirror.guards.git_decision_audit",
     "real_trace_audit": "mirror.guards.real_trace_audit",
+    "structured_extractors": "mirror.guards.structured_extractors",
     # Verifiers
     "claim_check": "mirror.verifiers.claim_check",
     "evidence_packet": "mirror.verifiers.evidence_packet",
@@ -66,7 +67,6 @@ COMPAT_MODULE_ALIASES: dict[str, str] = {
     "situation_proposer": "mirror.thermometer.situation_proposer",
     # Wen bridges & workbench
     "wen4_bridge": "mirror.wen.wen4_bridge",
-    "m0_draft_bridge": "mirror.wen.m0_draft_bridge",
     "m2_refresher": "mirror.wen.m2_refresher",
     "m3_proposer": "mirror.wen.m3_proposer",
     "wen_workbench": "mirror.wen.workbench",

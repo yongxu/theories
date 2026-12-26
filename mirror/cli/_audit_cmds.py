@@ -56,7 +56,7 @@ from mirror.guards import reversible_undo_verifier
 from mirror.thermometer import builtin_demo_spec, evaluate_thermometer_spec
 from mirror.tool_requests import check_field_names, check_observations, cite_request, evaluate_action_request, evaluate_claim_request, merge_requests
 from mirror.web_ui import serve_forever, validate_loopback_host
-from mirror.structured_extractors import (
+from mirror.guards.structured_extractors import (
     extract_agent_trace,
     extract_ci_receipt,
     extract_git_diff,

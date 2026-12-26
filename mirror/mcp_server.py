@@ -63,7 +63,7 @@ from mirror.tool_requests import (
     run_undo_request,
 )
 from mirror.wen.workbench import VALID_WORKBENCH_PRESETS, wen_check_preset, wen_cover_check
-from mirror.structured_extractors import (
+from mirror.guards.structured_extractors import (
     extract_agent_trace,
     extract_ci_receipt,
     extract_git_diff,

@@ -13,4 +13,5 @@ __all__ = [
     "projection_audit",
     "real_trace_audit",
     "reversible_undo_verifier",
+    "structured_extractors",
 ]
