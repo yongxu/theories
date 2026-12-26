@@ -11,11 +11,11 @@
   "external_private_files": [],
   "freeze_spec_path": "empirical/external/meta-revision-contact2-v1/FREEZE-SPEC.json",
   "freeze_spec_sha256": "a20748c9c7c19f9ca3d7b4ea0fba564a93d8667a518d7aea9c5a096f9953dbc0",
-  "manifest_sha256": "581104752c8504c3f6380c6934d9671c7262afae3b74454378a62c6cc195c49d",
+  "manifest_sha256": "6ad3086d4e20ae1cfd0af65a4326b10b934f44908a764f14ed7ca10aa1320945",
   "overall_verdict": "PASS",
   "quarantined": false,
   "results_path": "empirical/external/meta-revision-contact2-v1/RESULTS.md",
-  "results_sha256": "085134644457ca73e399fb4e6b116bd5dcd718670e5cfeacc4f6411706c2db10",
+  "results_sha256": "1234cf2941fe912284de0d7f8366a48e6f5e64284303b891af0d003d117475dd",
   "schema": "empirical-verdict-manifest/v1",
   "standing": "external-world"
 }

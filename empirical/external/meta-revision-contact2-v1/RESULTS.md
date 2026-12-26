@@ -44,7 +44,7 @@
 | Repo ID | GitHub Repository | Category | `(b)` In-Window Adv | Excl. Adv | `(a)` Pre-Disc CI Pass | `(c)` Issues (`not_planned` / Total) | Noise Union `[lo, hi]` | `(a,b,c)` Paired |
 |---|---|---|---:|---:|---:|---:|---|---:|
 | `C2-REPO-01` | `tokio-rs/tokio` | `async_runtime` | 5 | 2 | 2 | `238 / 1145` | `[238, 238]` | **2** |
-| `C2-REPO-02` | `hyperium/hyper` | `http_core` | 0 | 2 | 0 | `121 / 510` | `[121, 121]` | 0 |
+| `C2-REPO-02` | `hyperium/hyper` | `http_core` | 0 | 7 | 0 | `121 / 510` | `[121, 121]` | 0 |
 | `C2-REPO-03` | `hyperium/h2` | `http2_protocol` | 4 | 0 | 1 | `11 / 107` | `[11, 11]` | **1** |
 | `C2-REPO-04` | `rustls/rustls` | `tls_crypto` | 7 | 0 | 5 | `181 / 518` | `[181, 181]` | **5** |
 | `C2-REPO-05` | `seanmonstar/reqwest` | `http_client` | 0 | 0 | 0 | `218 / 726` | `[218, 218]` | 0 |
@@ -53,12 +53,12 @@
 | `C2-REPO-08` | `rust-lang/cargo` | `package_manager` | 7 | 1 | 0 | `603 / 2828` | `[603, 603]` | 0 |
 | `C2-REPO-09` | `RustCrypto/RSA` | `cryptography` | 2 | 0 | 0 | `17 / 148` | `[17, 17]` | 0 |
 | `C2-REPO-10` | `quinn-rs/quinn` | `quic_transport` | 12 | 1 | 7 | `99 / 441` | `[99, 99]` | **7** |
-| `C2-REPO-11` | `image-rs/image` | `image_parser` | 0 | 0 | 0 | `48 / 524` | `[55, 59]` | 0 |
-| `C2-REPO-12` | `chronotope/chrono` | `datetime_library` | 0 | 3 | 0 | `83 / 330` | `[83, 83]` | 0 |
+| `C2-REPO-11` | `image-rs/image` | `image_parser` | 0 | 2 | 0 | `48 / 524` | `[55, 59]` | 0 |
+| `C2-REPO-12` | `chronotope/chrono` | `datetime_library` | 0 | 2 | 0 | `83 / 330` | `[83, 83]` | 0 |
 | `C2-REPO-13` | `serde-rs/json` | `serialization` | 3 | 0 | 3 | `6 / 263` | `[6, 6]` | 0 *(local `0/16`)* |
-| `C2-REPO-14` | `composefs/tar-rs` | `archive_parser` | 3 | 3 | 0 | `1 / 83` | `[1, 1]` | 0 |
-| `C2-REPO-15` | `Keats/jsonwebtoken` | `auth_jwt` | 1 | 1 | 0 | `11 / 153` | `[11, 11]` | 0 |
-| `C2-REPO-16` | `transact-rs/sqlx` | `database_driver` | 1 | 4 | 0 | `167 / 1143` | `[167, 167]` | 0 |
+| `C2-REPO-14` | `composefs/tar-rs` | `archive_parser` | 3 | 2 | 0 | `1 / 83` | `[1, 1]` | 0 |
+| `C2-REPO-15` | `Keats/jsonwebtoken` | `auth_jwt` | 1 | 0 | 0 | `11 / 153` | `[11, 11]` | 0 |
+| `C2-REPO-16` | `transact-rs/sqlx` | `database_driver` | 1 | 0 | 0 | `167 / 1143` | `[167, 167]` | 0 |
 | **Total (16 repos)** | — | — | **52** | **20** | **24** | **`2062 / 9908`** | — | **21 (5 repos)** |
 
 ---
@@ -131,4 +131,4 @@ Normalized cost: `1` per missed real security advisory, `lambda >= 0` per reject
 
 1. **Real-world Gate 0 supply exists, but hits a real ~6-month CI retention wall:** Unlike `T1-09` (`0/10` supply), Contact Surface 2 cleared Gate 0 (`21` real paired triples across `5` repos, `9` distinct vulnerable commits) without any synthetic data — yet `28/52` in-window advisories failed `(a)` primarily because GitHub expires historical check-runs after ~6 months (`NO_RETAINED_CI_RECORD`). Longitudinal external-world auditing therefore needs immutable CI/attestation archiving, not post-hoc API scraping.
 2. **Real-world green CI misses out-of-support vulnerabilities (`21/21` `B0` misses):** Across `tokio`, `h2`, `rustls`, `actix-web`, and `quinn`, releases passing `6`–`94` pre-disclosure CI checks (`0` failures) still required external RustSec/OSV/CVE ports to inject previously unrepresented vulnerability distinctions (`OpenOntologyBoundary` + `FiniteLog`).
-3. **Real-world public noise load is ~`16.7×` to `47.6×` advisory volume (`586/35` pooled, `238/5` on `tokio`, `181/7` on `rustls`):** Unfiltered `1-of-N` public blocking (`P0`) pays a massive DoS cost unless a missed advisory outweighs `~20×`–`100×` a false-alarm halt (`lambda < 175/3516` at `w = 1/6`, `lambda < 35/3516` at `w = 5/6`). Conversely, closing the external port (`P2`) misses `100%` of advisories and is caught structurally by `A1` (`21/21`), while `A1` honestly exposes its `21/21` `DE-30` blindspot on unencoded zero-days pre-dissent. Choosing where on the `P0`–`P1` frontier to operate remains a normative choice for maintainers and downstream bearers (`独 ⊭`, `lambda_chosen_by_system = null`).
+3. **Real-world public noise load spans `11/4` (`2.75×` on `h2`) to `238/5` (`47.6×` on `tokio`), `586/35` (`16.7×`) pooled across the 5 paired repos (and `181/7 ≈ 25.9×` on `rustls`):** Unfiltered `1-of-N` public blocking (`P0`) pays a massive DoS cost unless a missed advisory outweighs `~20×`–`100×` a false-alarm halt (`lambda < 175/3516` at `w = 1/6`, `lambda < 35/3516` at `w = 5/6`). Conversely, closing the external port (`P2`) misses `100%` of advisories and is caught structurally by `A1` (`21/21`), while `A1` honestly exposes its `21/21` `DE-30` blindspot on unencoded zero-days pre-dissent. Choosing where on the `P0`–`P1` frontier to operate remains a normative choice for maintainers and downstream bearers (`独 ⊭`, `lambda_chosen_by_system = null`).
