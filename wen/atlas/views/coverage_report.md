@@ -9,7 +9,7 @@
 - Lean anchors verified: **2620/2620**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
-- Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **398** (isolated dynamics: **7**)
+- Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **417** (isolated dynamics: **0**)
 - **L1+L2 Lexical Precision**: **170/241** total (**170/236** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **81**
 - Of the 213 compounds, **116** are names made here for a dynamic. **53** dynamics have an exact match only through such a name, which is no evidence that Chinese already says it.
 
@@ -27,9 +27,9 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
-- Total edges: **398** | Isolated dynamics (degree 0): **7**
-- By type: `refines` **55**, `analogous_to` **24**, `instantiates` **60**, `lifts_to` **116**, `dual_of` **8**, `obstructs` **6**, `composes_with` **126**, `counter_regime_of` **3**
-- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **229**, `xmod_spine` **60**, `math_dual` **37**
+- Total edges: **417** | Isolated dynamics (degree 0): **0**
+- By type: `refines` **55**, `analogous_to` **24**, `instantiates` **60**, `lifts_to` **123**, `dual_of` **8**, `obstructs` **6**, `composes_with` **138**, `counter_regime_of` **3**
+- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **248**, `xmod_spine` **60**, `math_dual` **37**
 
 ## Coverage by Rank
 

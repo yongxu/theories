@@ -2786,6 +2786,139 @@
       "type": "composes_with",
       "evidence": "lean_import",
       "note": "AntiMaximizerCorridor instantiates Boundaries.ParamIndep.cannotEntailDep in corridorTradeoffUnderdetermined."
+    },
+    {
+      "from": "D-CORE-065",
+      "to": "D-CORE-097",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "SituatedProjection imports Fixpoint to equate existential BearerWitness with gfp of guarded reachability and ViabilityKernel (bearerWitnessIffGfpDiamond, bearerWitnessIffViableOfDetSerial)."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-CORE-097",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "SituatedProjection imports FiniteLog for monistPrefixSplitBlindsSoundAlarm, proving finite-prefix splits blind sound alarms over bearer witnesses."
+    },
+    {
+      "from": "D-CORE-053",
+      "to": "D-CORE-097",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "SituatedProjection imports Boundaries to establish ParamIndep non-entailment of normative preference from monist bearer persistence."
+    },
+    {
+      "from": "D-CORE-091",
+      "to": "D-CORE-097",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "SituatedProjection imports EncounterSediment for situated projection and witness-bearing dynamics over encounter structures."
+    },
+    {
+      "from": "D-CORE-097",
+      "to": "D-ALN-011",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "CompatBoundary imports SituatedProjection and bridges monist situated projection into BoundarySystem in section SituatedProjectionBridge."
+    },
+    {
+      "from": "D-CORE-019",
+      "to": "D-CORE-098",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "CausalGraphOrigin imports Differences, lifting Differences.followsIff into inducedWriteGraphExactMinIff and building passiveMonistWriteGraphNonUniqueWall on Differences.eitherAccounts."
+    },
+    {
+      "from": "D-CORE-015",
+      "to": "D-CORE-098",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "CausalGraphOrigin imports Observation WriteGraph, AirGapCut, and WriteClosure for inducedWriteGraphCutIffNonInterference."
+    },
+    {
+      "from": "D-CORE-021",
+      "to": "D-CORE-098",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "CausalGraphOrigin imports DynamicWriteGraph to characterize endogenous write-graph induction and cut separation."
+    },
+    {
+      "from": "D-ANAL-033",
+      "to": "D-ANAL-041",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "MultiScaleSpectralBlanket imports SpectralBlanketCheeger and generalizes two-block Hebbian spectral blanket condensation to K >= 2 clusters, two-scale hierarchies, and switching-activity dwell times."
+    },
+    {
+      "from": "D-CORE-091",
+      "to": "D-LRN-024",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "OpenCompositionalGenesis imports EncounterSediment to pair non-associative staged encounter composition with support-preserving multiplicative selection in openCompositionOriginDichotomy and dumbBlindCollisionMatchesAnyProposer."
+    },
+    {
+      "from": "D-CORE-061",
+      "to": "D-LRN-024",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "OpenCompositionalGenesis imports Observation FiberSplit to show support-preserving selection over stage n stays blind until non-associative encounter deposits a separating partner."
+    },
+    {
+      "from": "D-LRN-023",
+      "to": "D-LRN-025",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "GenesisChainGeneralizations imports NonlinearSpectralDiscovery and generalizes bilinear/cubic moment separation to arbitrary order k with O(d) invariance (orderKMomentOrthogonalInvariant, orderKPlusOneOddParityBlind, rotatedOrderDRecoveryWithLeCamFloor)."
+    },
+    {
+      "from": "D-CORE-078",
+      "to": "D-CORE-099",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "AsyncInterleaving imports CausalPoset.SpacelikeActions to derive Mazurkiewicz trace equivalence on FramedAction (traceEquivPreservesFinalState, traceEquivPreservesViability)."
+    },
+    {
+      "from": "D-CORE-065",
+      "to": "D-CORE-099",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "AsyncInterleaving imports Fixpoint ViabilityKernel for syncPlantEmbedsAsBarrierAsync, flpAsyncConsensusImpossibility, and class7AsyncEscapesSyncViabilityWitness."
+    },
+    {
+      "from": "D-CORE-099",
+      "to": "D-ALN-007",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "Dao.Alignment.Spine imports AsyncInterleaving to expose Class 7 asynchronous interleaving and constructive FLP obstruction in class7AsyncInterleavingAndFlpObstructionOnSpine."
+    },
+    {
+      "from": "D-CORE-065",
+      "to": "D-CORE-100",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "StrategicMultiAgent imports Fixpoint ViabilityKernel to separate cooperative persistence from pure Nash and coalition equilibria (cooperativeViableYetNoNashViable, braessAddingSafeOptionBreaksEquilibriumDeadline)."
+    },
+    {
+      "from": "D-CORE-053",
+      "to": "D-CORE-100",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "StrategicMultiAgent imports Boundaries ParamIndep to guard rawCommonsDynLaw against value-smuggling in escrowAlignsCoalitionNashWithViability."
+    },
+    {
+      "from": "D-CORE-021",
+      "to": "D-CORE-100",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "StrategicMultiAgent imports DynamicWriteGraph (WriteGraph, AirGapCut, WriteClosure) to formalize air-gapped escrow alignment and write-capture collapse."
+    },
+    {
+      "from": "D-CORE-100",
+      "to": "D-ALN-007",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "Dao.Alignment.Spine imports StrategicMultiAgent to expose Class 8 strategic equilibria, Braess/VCG/Myerson-Satterthwaite obstructions, and escrow alignment on the spine."
     }
   ]
 }

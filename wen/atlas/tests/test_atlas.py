@@ -178,13 +178,13 @@ class AtlasRepoTest(unittest.TestCase):
         self.assertLessEqual(reexports, self.LIVE_MODULES)
         self.assertEqual(st["covered_leaf_modules"], len(self.LIVE_MODULES - reexports))
         self.assertEqual(st["live_leaf_modules"], len(self.LIVE_MODULES - reexports))
-        self.assertEqual(st["dynamics"], 235)
+        self.assertEqual(st["dynamics"], 241)
         self.assertEqual(st["dynamics_by_rank"]["CrossRank"], 12)
         self.assertEqual(st["anchors_verified"], st["anchors_checked"])
         self.assertGreaterEqual(st["anchors_checked"], 1269)
-        self.assertEqual(st["dynamic_relations"], 398)
+        self.assertEqual(st["dynamic_relations"], 417)
         self.assertEqual(st["isolated_dynamics"], 0)
-        self.assertEqual(st["non_wasm_dynamics"], 230)
+        self.assertEqual(st["non_wasm_dynamics"], 236)
         self.assertGreaterEqual(st["combined_exact_dynamics"], st["exact_primitive_dynamics"])
         self.assertTrue((ATLAS_ROOT / "laws.json").is_file(), "laws.json must exist in repo")
         self.assertTrue((ATLAS_ROOT / "lowering_contracts.json").is_file(), "lowering_contracts.json must exist in repo")
@@ -206,7 +206,7 @@ class AtlasRepoTest(unittest.TestCase):
                 "L2_combinator": 53,
                 "L3_law": 51,
                 "L4_contract": 6,
-                "unrepresented": 8,
+                "unrepresented": 14,
             },
         )
         # Every L2 entry rests on a name made for it, not on a word Chinese already had.
@@ -290,14 +290,19 @@ class AtlasRepoTest(unittest.TestCase):
         links = {(r["from"], r["to"]) for r in embedded["dynamic_relations"] if r["evidence"] == "lean_import"}
         self.assertLessEqual({("D-ALN-001", "D-ALN-024"), ("D-CORE-091", "D-ALN-024")}, links)
         for did, module, anchors in (
+            ("D-CORE-011", "Dao.Core.Communication.Segments",
+             ("liveIffHandoffInterior", "upperLiveIffReturns", "Countermodel.neverReturns")),
             ("D-CORE-011", "Dao.Core.Communication.Completion",
-             ("liveIffHandoffInterior", "upperLiveIffReturns", "Countermodel.neverReturns", "PoolCycle.upperLiveAtHigh")),
+             ("PoolCycle.upperLiveAtHigh",)),
             ("D-CORE-014", "Dao.Core.Kernel.FiniteResponse",
-             ("ask", "solve", "repairIff", "onDemandIff", "sharp", "sharedIff",
-              "Obstruction.Irreducible", "Obstruction.shrink", "Pointwise", "repairableIff", "diagnose")),
+             ("ask", "solve", "repairIff", "onDemandIff", "sharp", "sharedIff")),
+            ("D-CORE-014", "Dao.Core.Kernel.ResponseDiagnosis",
+             ("Obstruction.Irreducible", "Obstruction.shrink", "Pointwise", "repairableIff", "diagnose")),
             ("D-CORE-031", "Dao.Core.Communication.RepairEvidence", ("alwaysWrite", "Selective", "askSecondIff")),
+            ("D-CORE-056", "Dao.Core.Structure.Carrier",
+             ("QuoteSeam.wellStratified", "CarrierBijection")),
             ("D-CORE-056", "Dao.Core.WenSemantics.SituationOperator",
-             ("QuoteSeam.wellStratified", "CarrierBijection", "refinesLabelSwapEquiv", "refinesImpliesNonEmpty")),
+             ("refinesLabelSwapEquiv", "refinesImpliesNonEmpty")),
             ("D-CORE-062", "Dao.Core.Kernel.FiniteReading", ("solve", "extendIff", "extraIff")),
             ("D-ALN-001", "Dao.Alignment.Theory.TimelyObservation",
              ("timelyObservationPointwiseFiniteIff", "timelyObservationSplitsIff")),
