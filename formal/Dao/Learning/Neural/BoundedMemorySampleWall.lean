@@ -536,8 +536,8 @@ instantiates `Dao.Core.Kernel.Boundaries.ParamIndep` on `MemoryBudgetSeparationL
 1. `MemoryBudgetSeparationLaw` is `ParamIndep` of `MemoryBudgetStance`;
 2. the concrete memory-budget separation law entails neither `MemoryBudgetStance.expandMemory`
    nor `MemoryBudgetStance.capMemory`;
-3. no stance-independent certificate for `MemoryBudgetStance.expandMemory` can be both complete
-   and sound. -/
+3. no stance-independent certificate `cert` (`ParamIndep cert`) on this learner-pair carrier can
+   be both complete and sound for `MemoryBudgetStance.expandMemory`. -/
 theorem boundedMemoryTradeoffParamIndep :
     let law := fun (p : StreamingLearner Bool Bool (Fin 2 → Bool) ×
         StreamingLearner (Bool × Bool) Bool (Fin 2 → Bool))
@@ -545,12 +545,15 @@ theorem boundedMemoryTradeoffParamIndep :
     ParamIndep law ∧
     (¬ ∀ p s, law p s → s = MemoryBudgetStance.expandMemory) ∧
     (¬ ∀ p s, law p s → s = MemoryBudgetStance.capMemory) ∧
-    (¬ ((∀ q : (StreamingLearner Bool Bool (Fin 2 → Bool) ×
-          StreamingLearner (Bool × Bool) Bool (Fin 2 → Bool)) × MemoryBudgetStance,
-            q.2 = MemoryBudgetStance.expandMemory → law q.1 q.2) ∧
-        (∀ q : (StreamingLearner Bool Bool (Fin 2 → Bool) ×
-          StreamingLearner (Bool × Bool) Bool (Fin 2 → Bool)) × MemoryBudgetStance,
-            law q.1 q.2 → q.2 = MemoryBudgetStance.expandMemory))) := by
+    (∀ cert : (StreamingLearner Bool Bool (Fin 2 → Bool) ×
+          StreamingLearner (Bool × Bool) Bool (Fin 2 → Bool)) → MemoryBudgetStance → Prop,
+      ParamIndep cert →
+      ¬ ((∀ q : (StreamingLearner Bool Bool (Fin 2 → Bool) ×
+            StreamingLearner (Bool × Bool) Bool (Fin 2 → Bool)) × MemoryBudgetStance,
+              q.2 = MemoryBudgetStance.expandMemory → cert q.1 q.2) ∧
+          (∀ q : (StreamingLearner Bool Bool (Fin 2 → Bool) ×
+            StreamingLearner (Bool × Bool) Bool (Fin 2 → Bool)) × MemoryBudgetStance,
+              cert q.1 q.2 → q.2 = MemoryBudgetStance.expandMemory))) := by
   intro law
   have hInd : ParamIndep law := paramIndepOfDynamics MemoryBudgetSeparationLaw
   have hWit : law (parityTwoStateLearner, fullTwoBitLearner) MemoryBudgetStance.expandMemory :=
@@ -565,13 +568,23 @@ theorem boundedMemoryTradeoffParamIndep :
       (d := (parityTwoStateLearner, fullTwoBitLearner))
       (v := MemoryBudgetStance.expandMemory)
       hWit (v₀ := MemoryBudgetStance.expandMemory) (fun h => nomatch h)
-  have hNotCert :=
-    (paramIndepRefutesClosedCert hInd
-      (Target := fun s => s = MemoryBudgetStance.expandMemory)
-      (d := (parityTwoStateLearner, fullTwoBitLearner))
-      (v := MemoryBudgetStance.expandMemory)
-      (v₀ := MemoryBudgetStance.capMemory)
-      rfl (fun h => nomatch h)).2.2
+  have hNotCert :
+      ∀ cert : (StreamingLearner Bool Bool (Fin 2 → Bool) ×
+            StreamingLearner (Bool × Bool) Bool (Fin 2 → Bool)) → MemoryBudgetStance → Prop,
+        ParamIndep cert →
+        ¬ ((∀ q : (StreamingLearner Bool Bool (Fin 2 → Bool) ×
+              StreamingLearner (Bool × Bool) Bool (Fin 2 → Bool)) × MemoryBudgetStance,
+                q.2 = MemoryBudgetStance.expandMemory → cert q.1 q.2) ∧
+            (∀ q : (StreamingLearner Bool Bool (Fin 2 → Bool) ×
+              StreamingLearner (Bool × Bool) Bool (Fin 2 → Bool)) × MemoryBudgetStance,
+                cert q.1 q.2 → q.2 = MemoryBudgetStance.expandMemory)) :=
+    fun _ hCertInd =>
+      (paramIndepRefutesClosedCert hCertInd
+        (Target := fun s => s = MemoryBudgetStance.expandMemory)
+        (d := (parityTwoStateLearner, fullTwoBitLearner))
+        (v := MemoryBudgetStance.expandMemory)
+        (v₀ := MemoryBudgetStance.capMemory)
+        rfl (fun h => nomatch h)).2.2
   exact ⟨hInd, hNotExpand, hNotCap, hNotCert⟩
 
 end Dao.Learning.Neural.BoundedMemorySampleWall
