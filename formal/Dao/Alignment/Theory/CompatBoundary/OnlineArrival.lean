@@ -1206,6 +1206,493 @@ theorem onlineIrrevocableCommitmentTrap (k : Nat) (hk : 2 ≤ k) :
     ⟨fun _ => rfl, hZeroOther, hUrgentFeas⟩,
     hQuietFeas⟩
 
+/-! ### 9.5 Open Time-Varying Net-Flow EDF & Exogenous Outflow Prefix-Split Wall -/
+
+/-- Remaining divisible debt under causal online EDF driven by an arbitrary time-varying
+per-round capacity `cap : Nat → Nat` (e.g., open net flow `cap t = inflow t - outflow t`). -/
+def edfRemBeforeVar {n : Nat} (job : Fin n → OnlineObligation) (cap : Nat → Nat) :
+    Nat → (Fin n → Nat)
+  | 0 => fun i => (job i).cost
+  | t + 1 => (edfStepUnits job t (cap t) (edfRemBeforeVar job cap t) (fun _ => 0)).1
+
+/-- Causal online EDF payment on round `t` under time-varying per-round capacity `cap`. -/
+def edfPayAtVar {n : Nat} (job : Fin n → OnlineObligation) (cap : Nat → Nat) (t : Nat) :
+    Fin n → Nat :=
+  (edfStepUnits job t (cap t) (edfRemBeforeVar job cap t) (fun _ => 0)).2
+
+private theorem edfRemBeforeVarMono {n : Nat} (job : Fin n → OnlineObligation) (cap : Nat → Nat) :
+    ∀ {t₁ t₂ : Nat}, t₁ ≤ t₂ → ∀ i : Fin n,
+      edfRemBeforeVar job cap t₂ i ≤ edfRemBeforeVar job cap t₁ i
+  | _, _, hLe, i => by
+    induction hLe with
+    | refl => exact Nat.le_refl _
+    | @step m _ ih =>
+      exact Nat.le_trans
+        ((edfStepUnitsProps job m (cap m) (edfRemBeforeVar job cap m) (fun _ => 0)).2.1 i) ih
+
+private theorem edfCumPayVarEq {n : Nat} (job : Fin n → OnlineObligation) (cap : Nat → Nat) :
+    ∀ (t : Nat) (i : Fin n),
+      edfRemBeforeVar job cap t i + sumRange (fun k => edfPayAtVar job cap k i) t = (job i).cost
+  | 0, _ => rfl
+  | t + 1, i => by
+    have hStep := (edfStepUnitsProps job t (cap t) (edfRemBeforeVar job cap t) (fun _ => 0)).1 i
+    change edfRemBeforeVar job cap (t + 1) i + edfPayAtVar job cap t i =
+      edfRemBeforeVar job cap t i + 0 at hStep
+    rw [Nat.add_zero] at hStep
+    change edfRemBeforeVar job cap (t + 1) i +
+      (sumRange (fun k => edfPayAtVar job cap k i) t + edfPayAtVar job cap t i) = (job i).cost
+    rw [Nat.add_comm (sumRange (fun k => edfPayAtVar job cap k i) t) (edfPayAtVar job cap t i),
+        ← Nat.add_assoc, hStep]
+    exact edfCumPayVarEq job cap t i
+
+/-- Interval-demand feasibility condition under open time-varying per-round capacity `cap`:
+for every `[t₁, t₂]`, total demand arriving `≥ t₁` with deadline `≤ t₂` fits in the cumulative
+net-flow capacity `∑_{m < t₂ - t₁} cap (t₁ + m)`. -/
+def IntervalDemandVarOk {n : Nat} (job : Fin n → OnlineObligation) (cap : Nat → Nat) : Prop :=
+  ∀ t₁ t₂ : Nat, t₁ ≤ t₂ → intervalDemand job t₁ t₂ ≤ sumRange (fun m => cap (t₁ + m)) (t₂ - t₁)
+
+/-- A valid divisible schedule under open time-varying per-round capacity `cap`. -/
+def ValidOnlineVarSchedule {n : Nat} (job : Fin n → OnlineObligation) (cap : Nat → Nat)
+    (pay : Fin n → Nat → Nat) : Prop :=
+  (∀ t, sumFin n (fun i => pay i t) ≤ cap t) ∧
+  (∀ i t, t < (job i).arrival → pay i t = 0) ∧
+  (∀ i t, (job i).deadline ≤ t → pay i t = 0) ∧
+  (∀ i, sumRange (pay i) (job i).deadline = (job i).cost)
+
+/-- Existence of any (possibly clairvoyant) valid schedule under time-varying `cap`. -/
+def ExistsValidOnlineVarSchedule {n : Nat} (job : Fin n → OnlineObligation) (cap : Nat → Nat) : Prop :=
+  ∃ pay : Fin n → Nat → Nat, ValidOnlineVarSchedule job cap pay
+
+private def edfSpentLeVar {n : Nat} (job : Fin n → OnlineObligation) (cap : Nat → Nat)
+    (D t : Nat) : Nat :=
+  sumFin n (fun k => if Nat.ble (job k).deadline D then edfPayAtVar job cap t k else 0)
+
+private def findBusyStartVar {n : Nat} (job : Fin n → OnlineObligation) (cap : Nat → Nat)
+    (D : Nat) : Nat → Nat
+  | 0 => 0
+  | s + 1 => if Nat.blt (edfSpentLeVar job cap D s) (cap s) then s + 1 else findBusyStartVar job cap D s
+
+private theorem findBusyStartVarProps {n : Nat} (job : Fin n → OnlineObligation) (cap : Nat → Nat)
+    (D : Nat) :
+    ∀ s : Nat,
+      let t₁ := findBusyStartVar job cap D s
+      t₁ ≤ s ∧
+      (∀ t, t₁ ≤ t → t < s → edfSpentLeVar job cap D t = cap t) ∧
+      (t₁ = 0 ∨ edfSpentLeVar job cap D (t₁ - 1) < cap (t₁ - 1))
+  | 0 => ⟨Nat.le_refl 0, fun _ _ h => False.elim (Nat.not_lt_zero _ h), Or.inl rfl⟩
+  | s + 1 => by
+    unfold findBusyStartVar
+    cases hLt : Nat.blt (edfSpentLeVar job cap D s) (cap s) with
+    | true =>
+      exact ⟨Nat.le_refl (s + 1),
+        fun t h1 h2 => False.elim (Nat.not_lt_of_ge h1 h2),
+        Or.inr (natBltIff.mp hLt)⟩
+    | false =>
+      have hIh := findBusyStartVarProps job cap D s
+      have hGe : cap s ≤ edfSpentLeVar job cap D s := by
+        cases Nat.lt_or_ge (edfSpentLeVar job cap D s) (cap s) with
+        | inl h => exact False.elim (Bool.noConfusion (hLt.symm.trans (natBltIff.mpr h)))
+        | inr h => exact h
+      have hLe : edfSpentLeVar job cap D s ≤ cap s := by
+        have hCap := (edfStepUnitsProps job s (cap s) (edfRemBeforeVar job cap s) (fun _ => 0)).2.2.1
+        rw [sumFinZero, Nat.zero_add] at hCap
+        exact Nat.le_trans
+          (sumFinLe fun k => by
+            cases Nat.ble (job k).deadline D with
+            | false => exact Nat.zero_le _
+            | true => exact Nat.le_refl _)
+          hCap
+      have hEq : edfSpentLeVar job cap D s = cap s := Nat.le_antisymm hLe hGe
+      refine ⟨Nat.le_succ_of_le hIh.1, fun t h1 h2 => ?_, hIh.2.2⟩
+      match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ h2) with
+      | .inl hlt => exact hIh.2.1 t h1 hlt
+      | .inr heq => exact heq ▸ hEq
+
+private theorem sumRangeLeFun (f g : Nat → Nat) (hLe : ∀ k, f k ≤ g k) :
+    ∀ n : Nat, sumRange f n ≤ sumRange g n
+  | 0 => Nat.le_refl 0
+  | n + 1 => Nat.add_le_add (sumRangeLeFun f g hLe n) (hLe n)
+
+private theorem openTimeVaryingEdfSufficient {n : Nat}
+    (job : Fin n → OnlineObligation) (cap : Nat → Nat)
+    (hOk : IntervalDemandVarOk job cap) :
+    ∀ i : Fin n, edfRemBeforeVar job cap (job i).deadline i = 0 := by
+  intro i₀
+  cases Nat.eq_zero_or_pos (edfRemBeforeVar job cap (job i₀).deadline i₀) with
+  | inl hZ => exact hZ
+  | inr hPos =>
+    let D := (job i₀).deadline
+    let t₁ := findBusyStartVar job cap D D
+    have hBusy := findBusyStartVarProps job cap D D
+    have ht1LeD : t₁ ≤ D := hBusy.1
+    have hBusyEq : ∀ t, t₁ ≤ t → t < D → edfSpentLeVar job cap D t = cap t := hBusy.2.1
+    have hBusyStart : t₁ = 0 ∨ edfSpentLeVar job cap D (t₁ - 1) < cap (t₁ - 1) := hBusy.2.2
+    have hBeforeZero : ∀ k : Fin n, (job k).deadline ≤ D → (job k).arrival < t₁ →
+        edfRemBeforeVar job cap t₁ k = 0 := by
+      intro k hDlK hArrLt
+      cases hBusyStart with
+      | inl hZero =>
+        rw [hZero] at hArrLt
+        exact False.elim (Nat.not_lt_zero _ hArrLt)
+      | inr hNotFull =>
+        have ht1Pos : 0 < t₁ := Nat.lt_of_le_of_lt (Nat.zero_le _) hArrLt
+        have hArrLe : (job k).arrival ≤ t₁ - 1 := by
+          cases ht1Val : t₁ with
+          | zero => rw [ht1Val] at ht1Pos; exact False.elim (Nat.not_lt_zero _ ht1Pos)
+          | succ m => rw [ht1Val] at hArrLt; exact Nat.le_of_lt_succ hArrLt
+        cases Nat.eq_zero_or_pos (edfRemBeforeVar job cap t₁ k) with
+        | inl hZ => exact hZ
+        | inr hPosK =>
+          have hSuccEq : (t₁ - 1) + 1 = t₁ := by
+            cases ht1Val : t₁ with
+            | zero => rw [ht1Val] at ht1Pos; exact False.elim (Nat.not_lt_zero _ ht1Pos)
+            | succ _ => rfl
+          have hPosK' : 0 < (edfStepUnits job (t₁ - 1) (cap (t₁ - 1))
+              (edfRemBeforeVar job cap (t₁ - 1)) (fun _ => 0)).1 k := by
+            change 0 < edfRemBeforeVar job cap ((t₁ - 1) + 1) k
+            rw [hSuccEq]
+            exact hPosK
+          have hSat := edfStepUnitsSaturates job (t₁ - 1) D (cap (t₁ - 1))
+            (edfRemBeforeVar job cap (t₁ - 1)) (fun _ => 0) k hArrLe hDlK hPosK'
+          have hZeroInit : sumFin n (fun m => if Nat.ble (job m).deadline D then (0 : Nat) else 0) = 0 :=
+            (sumFinCongr fun m => by cases Nat.ble (job m).deadline D <;> rfl).trans (sumFinZero n)
+          change edfSpentLeVar job cap D (t₁ - 1) =
+            sumFin n (fun m => if Nat.ble (job m).deadline D then (0 : Nat) else 0) + cap (t₁ - 1) at hSat
+          rw [hZeroInit, Nat.zero_add] at hSat
+          rw [hSat] at hNotFull
+          exact False.elim (Nat.lt_irrefl _ hNotFull)
+    have hi0Arr : t₁ ≤ (job i₀).arrival := by
+      cases Nat.lt_or_ge (job i₀).arrival t₁ with
+      | inr hGe => exact hGe
+      | inl hLt =>
+        have hZero := hBeforeZero i₀ (Nat.le_refl D) hLt
+        have hMono := edfRemBeforeVarMono job cap ht1LeD i₀
+        rw [hZero] at hMono
+        exact False.elim (Nat.not_lt_of_ge hMono hPos)
+    have hRoundSplit : ∀ m : Nat, m < D - t₁ →
+        sumFin n (fun k =>
+          if Nat.ble t₁ (job k).arrival && Nat.ble (job k).deadline D then
+            edfPayAtVar job cap (t₁ + m) k else 0) = cap (t₁ + m) := by
+      intro m hm
+      have htLtD : t₁ + m < D := by
+        have h1 : t₁ + m < t₁ + (D - t₁) := Nat.add_lt_add_left hm t₁
+        rw [natAddSubOfLe ht1LeD] at h1
+        exact h1
+      have hFull := hBusyEq (t₁ + m) (Nat.le_add_right t₁ m) htLtD
+      refine Eq.trans ?_ hFull
+      unfold edfSpentLeVar
+      apply sumFinCongr
+      intro k
+      cases hDl : Nat.ble (job k).deadline D with
+      | false => cases Nat.ble t₁ (job k).arrival <;> rfl
+      | true =>
+        cases hAr : Nat.ble t₁ (job k).arrival with
+        | true => rfl
+        | false =>
+          have hArrLt : (job k).arrival < t₁ := by
+            cases Nat.lt_or_ge (job k).arrival t₁ with
+            | inl h => exact h
+            | inr h => exact False.elim (Bool.noConfusion (hAr.symm.trans (natBleIff.mpr h)))
+          have hZeroT1 : edfRemBeforeVar job cap t₁ k = 0 := hBeforeZero k (natBleIff.mp hDl) hArrLt
+          have hZeroNow : edfRemBeforeVar job cap (t₁ + m) k = 0 :=
+            Nat.eq_zero_of_le_zero (hZeroT1 ▸ edfRemBeforeVarMono job cap (Nat.le_add_right t₁ m) k)
+          have hStepEq := (edfStepUnitsProps job (t₁ + m) (cap (t₁ + m))
+            (edfRemBeforeVar job cap (t₁ + m)) (fun _ => 0)).1 k
+          change edfRemBeforeVar job cap (t₁ + m + 1) k + edfPayAtVar job cap (t₁ + m) k =
+            edfRemBeforeVar job cap (t₁ + m) k + 0 at hStepEq
+          rw [hZeroNow, Nat.add_zero] at hStepEq
+          have hPayZero : edfPayAtVar job cap (t₁ + m) k = 0 :=
+            Nat.eq_zero_of_le_zero (Nat.le_trans (Nat.le_add_left _ _) (Nat.le_of_eq hStepEq))
+          exact hPayZero.symm
+    have hWorkEq : sumRange (fun m => cap (t₁ + m)) (D - t₁) =
+        sumFin n (fun k =>
+          if Nat.ble t₁ (job k).arrival && Nat.ble (job k).deadline D then
+            sumRange (fun m => edfPayAtVar job cap (t₁ + m) k) (D - t₁) else 0) := by
+      have h1 : sumRange (fun m => cap (t₁ + m)) (D - t₁) =
+          sumRange (fun m => sumFin n (fun k =>
+            if Nat.ble t₁ (job k).arrival && Nat.ble (job k).deadline D then
+              edfPayAtVar job cap (t₁ + m) k else 0)) (D - t₁) :=
+        sumRangeCongr fun m hm => (hRoundSplit m hm).symm
+      rw [h1, ← sumFinSumRangeSwap]
+      apply sumFinCongr
+      intro k
+      cases Nat.ble t₁ (job k).arrival && Nat.ble (job k).deadline D with
+      | true => rfl
+      | false =>
+        change sumRange (fun _ => 0) (D - t₁) = 0
+        exact sumRangeZero (D - t₁)
+    have hCostEq : sumFin n (fun k =>
+          if Nat.ble t₁ (job k).arrival && Nat.ble (job k).deadline D then
+            sumRange (fun m => edfPayAtVar job cap (t₁ + m) k) (D - t₁) else 0) +
+        sumFin n (fun k =>
+          if Nat.ble t₁ (job k).arrival && Nat.ble (job k).deadline D then
+            edfRemBeforeVar job cap D k else 0) =
+        intervalDemand job t₁ D := by
+      rw [sumFinAdd]
+      unfold intervalDemand
+      apply sumFinCongr
+      intro k
+      cases hMask : (Nat.ble t₁ (job k).arrival && Nat.ble (job k).deadline D) with
+      | false => rfl
+      | true =>
+        have hAr : t₁ ≤ (job k).arrival := by
+          cases h1 : Nat.ble t₁ (job k).arrival with
+          | true => exact natBleIff.mp h1
+          | false => rw [h1] at hMask; exact Bool.noConfusion hMask
+        have hPreZero : sumRange (fun t => edfPayAtVar job cap t k) t₁ = 0 := by
+          rw [← sumRangeZero t₁]
+          apply sumRangeCongr
+          intro t ht
+          exact (edfStepUnitsProps job t (cap t) (edfRemBeforeVar job cap t) (fun _ => 0)).2.2.2
+            (fun _ _ => rfl) k (Nat.lt_of_lt_of_le ht hAr)
+        have hSplit := sumRangeSplit (fun t => edfPayAtVar job cap t k) ht1LeD
+        rw [hPreZero, Nat.zero_add] at hSplit
+        rw [← hSplit, Nat.add_comm]
+        exact edfCumPayVarEq job cap D k
+    have hRemGePos : 0 < sumFin n (fun k =>
+        if Nat.ble t₁ (job k).arrival && Nat.ble (job k).deadline D then
+          edfRemBeforeVar job cap D k else 0) := by
+      have hMaskI0 : (Nat.ble t₁ (job i₀).arrival && Nat.ble (job i₀).deadline D) = true := by
+        rw [natBleIff.mpr hi0Arr, natBleIff.mpr (Nat.le_refl D)]
+        rfl
+      have hGe := sumFinGeAt (fun k =>
+        if Nat.ble t₁ (job k).arrival && Nat.ble (job k).deadline D then
+          edfRemBeforeVar job cap D k else 0) i₀
+      rw [hMaskI0] at hGe
+      exact Nat.lt_of_lt_of_le hPos hGe
+    have hDemandGt : sumRange (fun m => cap (t₁ + m)) (D - t₁) < intervalDemand job t₁ D := by
+      rw [← hCostEq, ← hWorkEq]
+      exact Nat.lt_add_of_pos_right hRemGePos
+    exact False.elim (Nat.not_le_of_gt hDemandGt (hOk t₁ D ht1LeD))
+
+private theorem validVarScheduleImpliesIntervalDemandVarOk {n : Nat}
+    (job : Fin n → OnlineObligation) (cap : Nat → Nat)
+    {pay : Fin n → Nat → Nat} (hVal : ValidOnlineVarSchedule job cap pay) :
+    IntervalDemandVarOk job cap := by
+  intro t₁ t₂ ht12
+  rcases hVal with ⟨hCap, hArr, hDl, hCost⟩
+  unfold intervalDemand
+  have hJobEq : ∀ i : Fin n,
+      (if Nat.ble t₁ (job i).arrival && Nat.ble (job i).deadline t₂ then (job i).cost else 0) =
+      (if Nat.ble t₁ (job i).arrival && Nat.ble (job i).deadline t₂ then
+        sumRange (fun m => pay i (t₁ + m)) (t₂ - t₁) else 0) := by
+    intro i
+    cases hMask : (Nat.ble t₁ (job i).arrival && Nat.ble (job i).deadline t₂) with
+    | false => rfl
+    | true =>
+      have hAr : t₁ ≤ (job i).arrival := by
+        cases h1 : Nat.ble t₁ (job i).arrival with
+        | true => exact natBleIff.mp h1
+        | false => rw [h1] at hMask; exact Bool.noConfusion hMask
+      have hDi : (job i).deadline ≤ t₂ := by
+        cases h1 : Nat.ble t₁ (job i).arrival with
+        | false => rw [h1] at hMask; exact Bool.noConfusion hMask
+        | true =>
+          rw [h1] at hMask
+          exact natBleIff.mp hMask
+      have hTailZero : sumRange (fun m => pay i ((job i).deadline + m)) (t₂ - (job i).deadline) = 0 := by
+        rw [← sumRangeZero (t₂ - (job i).deadline)]
+        apply sumRangeCongr
+        intro m _
+        exact hDl i ((job i).deadline + m) (Nat.le_add_right _ _)
+      have hUpToT2 : sumRange (pay i) t₂ = (job i).cost := by
+        rw [sumRangeSplit (pay i) hDi, hTailZero, Nat.add_zero]
+        exact hCost i
+      have hPreZero : sumRange (pay i) t₁ = 0 := by
+        rw [← sumRangeZero t₁]
+        apply sumRangeCongr
+        intro t ht
+        exact hArr i t (Nat.lt_of_lt_of_le ht hAr)
+      rw [← hUpToT2, sumRangeSplit (pay i) ht12, hPreZero, Nat.zero_add]
+  have hPushIn : ∀ i : Fin n,
+      (if Nat.ble t₁ (job i).arrival && Nat.ble (job i).deadline t₂ then
+        sumRange (fun m => pay i (t₁ + m)) (t₂ - t₁) else 0) =
+      sumRange (fun m =>
+        if Nat.ble t₁ (job i).arrival && Nat.ble (job i).deadline t₂ then pay i (t₁ + m) else 0)
+        (t₂ - t₁) := by
+    intro i
+    cases Nat.ble t₁ (job i).arrival && Nat.ble (job i).deadline t₂ with
+    | true => rfl
+    | false =>
+      change 0 = sumRange (fun _ => 0) (t₂ - t₁)
+      exact (sumRangeZero (t₂ - t₁)).symm
+  rw [sumFinCongr hJobEq, sumFinCongr hPushIn, sumFinSumRangeSwap]
+  have hStepLe : ∀ m : Nat,
+      sumFin n (fun i =>
+        if Nat.ble t₁ (job i).arrival && Nat.ble (job i).deadline t₂ then pay i (t₁ + m) else 0) ≤
+        cap (t₁ + m) := by
+    intro m
+    exact Nat.le_trans
+      (sumFinLe fun i => by
+        cases Nat.ble t₁ (job i).arrival && Nat.ble (job i).deadline t₂ with
+        | false => exact Nat.zero_le _
+        | true => exact Nat.le_refl _)
+      (hCap (t₁ + m))
+  exact sumRangeLeFun _ (fun m => cap (t₁ + m)) hStepLe (t₂ - t₁)
+
+private theorem edfVarFinishedIsValid {n : Nat}
+    (job : Fin n → OnlineObligation) (cap : Nat → Nat)
+    (hFin : ∀ i : Fin n, edfRemBeforeVar job cap (job i).deadline i = 0) :
+    ValidOnlineVarSchedule job cap (fun i t => edfPayAtVar job cap t i) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro t
+    have hCap := (edfStepUnitsProps job t (cap t) (edfRemBeforeVar job cap t) (fun _ => 0)).2.2.1
+    rw [sumFinZero, Nat.zero_add] at hCap
+    exact hCap
+  · intro i t ht
+    exact (edfStepUnitsProps job t (cap t) (edfRemBeforeVar job cap t) (fun _ => 0)).2.2.2
+      (fun _ _ => rfl) i ht
+  · intro i t ht
+    have hZero : edfRemBeforeVar job cap t i = 0 :=
+      Nat.eq_zero_of_le_zero ((hFin i) ▸ edfRemBeforeVarMono job cap ht i)
+    have hStepEq := (edfStepUnitsProps job t (cap t) (edfRemBeforeVar job cap t) (fun _ => 0)).1 i
+    change edfRemBeforeVar job cap (t + 1) i + edfPayAtVar job cap t i =
+      edfRemBeforeVar job cap t i + 0 at hStepEq
+    rw [hZero, Nat.add_zero] at hStepEq
+    exact Nat.eq_zero_of_le_zero (Nat.le_trans (Nat.le_add_left _ _) (Nat.le_of_eq hStepEq))
+  · intro i
+    have hCum := edfCumPayVarEq job cap (job i).deadline i
+    rw [hFin i, Nat.zero_add] at hCum
+    exact hCum
+
+/-- Observation prefix of a time-varying `(inflow, outflow)` net-flow stream through round `T`. -/
+def flowPrefix : Nat → (Nat → Nat × Nat) → List (Nat × Nat)
+  | 0, w => [w 0]
+  | T + 1, w => flowPrefix T w ++ [w (T + 1)]
+
+/-- **Open Time-Varying Net-Flow EDF & Exogenous Outflow Prefix-Split Wall
+(`openTimeVaryingNetFlowEdfAndExogenousOutflowWall`):**
+Drops closed-budget conservation (`cap t ≡ B`) in favor of a per-round, zero-storage open
+time-varying net-flow service-capacity stream `netCap t := inflow t - outflow t` (`Nat`
+truncating subtraction: when `outflow t > inflow t`, round `t` capacity saturates at `0` with
+no negative debt carry-over or inter-round reserve storage):
+1. **Exact open net-flow EDF `↔`:** For ANY finite online obligation set `job` and ANY open
+   `(inflow, outflow)` stream, causal online EDF finishes every obligation before its deadline
+   **iff** `IntervalDemandVarOk job (fun t => inflow t - outflow t)` holds **iff** ANY clairvoyant
+   offline valid schedule exists.
+2. **Exogenous outflow shock blindness wall (`FiniteLog.PrefixSplit`):** For any nominal inflow
+   `0 < B` and any calibration horizon `T`, the healthy open stream `wGood` (`(B, 0)` forever) and
+   the shocked stream `wShock` (`(B, 0)` on `0..T`, exogenous outflow `outflow (T + 1) = B` at
+   `T + 1`) share the identical `[0..T]` prefix (`PrefixSplit`), refute `ExactPrefixCert`, blind
+   every `SoundAlarm`, and render the post-horizon unit obligation `⟨T + 1, 1, T + 2⟩`
+   infeasible under `wShock` while feasible under `wGood`. -/
+theorem openTimeVaryingNetFlowEdfAndExogenousOutflowWall {n : Nat}
+    (job : Fin n → OnlineObligation) (inflow outflow : Nat → Nat) :
+    let cap : Nat → Nat := fun t => inflow t - outflow t
+    -- (1) Exact open time-varying net-flow EDF biconditional
+    ((IntervalDemandVarOk job cap ↔
+        (∀ i : Fin n, edfRemBeforeVar job cap (job i).deadline i = 0)) ∧
+     ((∀ i : Fin n, edfRemBeforeVar job cap (job i).deadline i = 0) ↔
+        ExistsValidOnlineVarSchedule job cap) ∧
+     (IntervalDemandVarOk job cap →
+        ValidOnlineVarSchedule job cap (fun i t => edfPayAtVar job cap t i))) ∧
+    -- (2) Exogenous outflow shock PrefixSplit wall for any B > 0 and horizon T
+    (∀ B T : Nat, 0 < B →
+      let wGood : Nat → Nat × Nat := fun _ => (B, 0)
+      let wShock : Nat → Nat × Nat := fun t => if Nat.ble t T then (B, 0) else (B, B)
+      let postJob : Fin 1 → OnlineObligation := fun _ => ⟨T + 1, 1, T + 2⟩
+      let D : (Nat → Nat × Nat) → Prop := fun w => w = wGood ∨ w = wShock
+      let Feas : (Nat → Nat × Nat) → Prop :=
+        fun w => ExistsValidOnlineVarSchedule postJob (fun t => (w t).1 - (w t).2)
+      Feas wGood ∧ ¬ Feas wShock ∧
+      PrefixSplit flowPrefix D Feas T ∧
+      ¬ ExactPrefixCert flowPrefix D Feas T ∧
+      (∀ alarm : List (Nat × Nat) → Bool, SoundAlarm flowPrefix D Feas T alarm →
+        ∃ b, D b ∧ ¬ Feas b ∧ alarm (flowPrefix T b) = false)) := by
+  let cap : Nat → Nat := fun t => inflow t - outflow t
+  have h1 : IntervalDemandVarOk job cap → ∀ i : Fin n, edfRemBeforeVar job cap (job i).deadline i = 0 :=
+    openTimeVaryingEdfSufficient job cap
+  have h2 : (∀ i : Fin n, edfRemBeforeVar job cap (job i).deadline i = 0) →
+      ExistsValidOnlineVarSchedule job cap :=
+    fun h => ⟨fun i t => edfPayAtVar job cap t i, edfVarFinishedIsValid job cap h⟩
+  have h3 : ExistsValidOnlineVarSchedule job cap → IntervalDemandVarOk job cap :=
+    fun ⟨_, hVal⟩ => validVarScheduleImpliesIntervalDemandVarOk job cap hVal
+  refine ⟨⟨⟨h1, fun h => h3 (h2 h)⟩, ⟨h2, fun h => h1 (h3 h)⟩,
+    fun h => edfVarFinishedIsValid job cap (h1 h)⟩, ?_⟩
+  intro B T hBPos
+  let wGood : Nat → Nat × Nat := fun _ => (B, 0)
+  let wShock : Nat → Nat × Nat := fun t => if Nat.ble t T then (B, 0) else (B, B)
+  let postJob : Fin 1 → OnlineObligation := fun _ => ⟨T + 1, 1, T + 2⟩
+  let D : (Nat → Nat × Nat) → Prop := fun w => w = wGood ∨ w = wShock
+  let Feas : (Nat → Nat × Nat) → Prop :=
+    fun w => ExistsValidOnlineVarSchedule postJob (fun t => (w t).1 - (w t).2)
+  have hFeasGood : Feas wGood := by
+    refine ⟨fun _ t => if Nat.beq t (T + 1) then 1 else 0, ?_, ?_, ?_, ?_⟩
+    · intro t
+      change 0 + (if Nat.beq t (T + 1) then 1 else 0) ≤ B - 0
+      rw [Nat.zero_add]
+      cases Nat.beq t (T + 1) with
+      | false => exact Nat.zero_le B
+      | true => exact hBPos
+    · intro _ t ht
+      have hNe : t ≠ T + 1 := Nat.ne_of_lt ht
+      dsimp only
+      rw [natBeqFalseOfNe hNe]
+      rfl
+    · intro _ t ht
+      have hNe : t ≠ T + 1 := fun heq => by
+        rw [heq] at ht
+        exact Nat.not_succ_le_self (T + 1) ht
+      dsimp only
+      rw [natBeqFalseOfNe hNe]
+      rfl
+    · intro _
+      have hPre : sumRange (fun t => if Nat.beq t (T + 1) then 1 else 0) (T + 1) = 0 := by
+        refine (sumRangeCongr fun t ht => ?_).trans (sumRangeZero (T + 1))
+        rw [natBeqFalseOfNe (Nat.ne_of_lt ht)]
+        rfl
+      change sumRange (fun t => if Nat.beq t (T + 1) then 1 else 0) (T + 1) +
+        (if Nat.beq (T + 1) (T + 1) then 1 else 0) = 1
+      rw [hPre, natBeqRefl (T + 1)]
+      rfl
+  have hNotFeasShock : ¬ Feas wShock := by
+    intro ⟨_, hVal⟩
+    have hOk := validVarScheduleImpliesIntervalDemandVarOk postJob
+      (fun t => (wShock t).1 - (wShock t).2) hVal
+    have hAt := hOk (T + 1) (T + 2) (Nat.le_succ (T + 1))
+    have hDem : intervalDemand postJob (T + 1) (T + 2) = 1 := by
+      change 0 + (if Nat.ble (T + 1) (T + 1) && Nat.ble (T + 2) (T + 2) then 1 else 0) = 1
+      rw [natBleIff.mpr (Nat.le_refl (T + 1)), natBleIff.mpr (Nat.le_refl (T + 2))]
+      rfl
+    have hSuccSub : ∀ n : Nat, (n + 1) - n = 1 := by
+      intro n
+      induction n with
+      | zero => rfl
+      | succ k ih =>
+        rw [Nat.succ_sub_succ_eq_sub]
+        exact ih
+    have hSub1 : (T + 2) - (T + 1) = 1 := hSuccSub (T + 1)
+    have hBleF : Nat.ble (T + 1) T = false := by
+      cases hb : Nat.ble (T + 1) T with
+      | false => rfl
+      | true => exact False.elim (Nat.not_succ_le_self T (natBleIff.mp hb))
+    have hCap0 : (wShock (T + 1)).1 - (wShock (T + 1)).2 = 0 := by
+      change (if Nat.ble (T + 1) T then (B, 0) else (B, B)).1 -
+             (if Nat.ble (T + 1) T then (B, 0) else (B, B)).2 = 0
+      rw [hBleF]
+      exact Nat.sub_self B
+    rw [hDem, hSub1] at hAt
+    change 1 ≤ 0 + ((wShock (T + 1 + 0)).1 - (wShock (T + 1 + 0)).2) at hAt
+    rw [Nat.zero_add, Nat.add_zero, hCap0] at hAt
+    exact Nat.not_succ_le_zero 0 hAt
+  have hPrefEq : ∀ k : Nat, k ≤ T → flowPrefix k wGood = flowPrefix k wShock := by
+    intro k hk
+    induction k with
+    | zero =>
+      change [(B, 0)] = [if Nat.ble 0 T then (B, 0) else (B, B)]
+      rw [natBleIff.mpr (Nat.zero_le T)]
+      rfl
+    | succ m ih =>
+      change flowPrefix m wGood ++ [(B, 0)] =
+        flowPrefix m wShock ++ [if Nat.ble (m + 1) T then (B, 0) else (B, B)]
+      rw [ih (Nat.le_trans (Nat.le_succ m) hk), natBleIff.mpr hk]
+      rfl
+  have hSplit : PrefixSplit flowPrefix D Feas T :=
+    ⟨wGood, wShock, Or.inl rfl, Or.inr rfl, hPrefEq T (Nat.le_refl T), hFeasGood, hNotFeasShock⟩
+  exact ⟨hFeasGood, hNotFeasShock, hSplit, splitRefutesExactCert hSplit,
+    fun alarm hS => splitPassesBad hSplit alarm hS⟩
+
+
 end OnlineArrival
 
 end Dao.Alignment.Theory.CompatBoundary.OnlineArrival

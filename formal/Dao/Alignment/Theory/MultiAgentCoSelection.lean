@@ -2876,6 +2876,229 @@ theorem stakeConservedBrakeSybilInvariant (brakeMax bond : Nat) :
 
 end SybilImmuneBrake
 
+/-! ### IV.10 Chronic Drought Duty-Cycle Trilemma & Proportional-Scaling Separation -/
+
+section ChronicDroughtTrilemma
+
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+
+/-- Per-tick base evolution under exogenous chronic inflow `gNew` and aggregate draw `drawSum`:
+`base (t + 1) = base t + gNew - drawSum t`. -/
+def ChronicDroughtEvolution (base drawSum : Nat → Nat) (gNew : Nat) : Prop :=
+  ∀ t : Nat, base (t + 1) = base t + gNew - drawSum t
+
+/-- Local cumulative sum of `f` over `0 .. n - 1`. -/
+def sumTicks (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => sumTicks f n + f n
+
+private theorem sumTicksAdd (f : Nat → Nat) :
+    ∀ a b : Nat, sumTicks f (a + b) = sumTicks f a + sumTicks (fun k => f (a + k)) b
+  | _, 0 => (Nat.add_zero _).symm
+  | a, b + 1 => by
+    change sumTicks f (a + b) + f (a + b) =
+      sumTicks f a + (sumTicks (fun k => f (a + k)) b + f (a + b))
+    rw [sumTicksAdd f a b, Nat.add_assoc]
+
+private theorem sumTicksLeOfStepBounded (base drawSum : Nat → Nat) (gNew : Nat)
+    (hEv : ChronicDroughtEvolution base drawSum gNew) :
+    ∀ n : Nat,
+      (∀ t, t < n → drawSum t ≤ base t + gNew) →
+      base n + sumTicks drawSum n = base 0 + n * gNew
+  | 0, _ => by
+    change base 0 + 0 = base 0 + 0 * gNew
+    rw [Nat.zero_mul]
+  | n + 1, hNoUnderflow => by
+    have ih := sumTicksLeOfStepBounded base drawSum gNew hEv n
+      (fun t ht => hNoUnderflow t (Nat.lt_succ_of_lt ht))
+    have hStep : base (n + 1) + drawSum n = base n + gNew := by
+      rw [hEv n]
+      exact subAddCancel (hNoUnderflow n (Nat.lt_succ_self n))
+    change base (n + 1) + (sumTicks drawSum n + drawSum n) = base 0 + (n + 1) * gNew
+    calc
+      base (n + 1) + (sumTicks drawSum n + drawSum n) =
+          (base (n + 1) + drawSum n) + sumTicks drawSum n := by
+        rw [Nat.add_comm (sumTicks drawSum n) (drawSum n), ← Nat.add_assoc]
+      _ = (base n + gNew) + sumTicks drawSum n := congrArg (· + sumTicks drawSum n) hStep
+      _ = (base n + sumTicks drawSum n) + gNew := Nat.add_right_comm (base n) gNew _
+      _ = (base 0 + n * gNew) + gNew := congrArg (· + gNew) ih
+      _ = base 0 + (n * gNew + gNew) := Nat.add_assoc _ _ _
+      _ = base 0 + (n + 1) * gNew := by rw [Nat.succ_mul]
+
+private theorem decideUnderflowBefore (base drawSum : Nat → Nat) (gNew : Nat) :
+    ∀ n : Nat,
+      (∃ t : Nat, t < n ∧ base t + gNew < drawSum t) ∨
+      (∀ t : Nat, t < n → drawSum t ≤ base t + gNew)
+  | 0 => Or.inr (fun _ ht => False.elim (Nat.not_lt_zero _ ht))
+  | n + 1 =>
+    match decideUnderflowBefore base drawSum gNew n with
+    | .inl ⟨t, ht, hU⟩ => Or.inl ⟨t, Nat.lt_succ_of_lt ht, hU⟩
+    | .inr hPrev =>
+      match Nat.lt_or_ge (base n + gNew) (drawSum n) with
+      | .inl hLt => Or.inl ⟨n, Nat.lt_succ_self n, hLt⟩
+      | .inr hGe =>
+        Or.inr fun t ht =>
+          match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ ht) with
+          | .inl hlt => hPrev t hlt
+          | .inr heq => heq ▸ hGe
+
+private theorem sumTicksBlockLower (f : Nat → Nat) (W L : Nat)
+    (hBlock : ∀ k : Nat, L ≤ sumTicks (fun r => f (k * W + r)) W) :
+    ∀ K : Nat, K * L ≤ sumTicks f (K * W)
+  | 0 => by
+    rw [Nat.zero_mul, Nat.zero_mul]
+    exact Nat.le_refl 0
+  | K + 1 => by
+    have ih := sumTicksBlockLower f W L hBlock K
+    have hSplit : (K + 1) * W = K * W + W := Nat.succ_mul K W
+    rw [hSplit, sumTicksAdd f (K * W) W, Nat.succ_mul]
+    exact Nat.add_le_add ih (hBlock K)
+
+private theorem sumTicksGeSingle (f : Nat → Nat) :
+    ∀ {W r : Nat}, r < W → f r ≤ sumTicks f W
+  | 0, _, hr => False.elim (Nat.not_lt_zero _ hr)
+  | W + 1, r, hr => by
+    match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hr) with
+    | .inl hlt => exact Nat.le_trans (sumTicksGeSingle f hlt) (Nat.le_add_right _ _)
+    | .inr heq =>
+      subst heq
+      exact Nat.le_add_left _ _
+
+/-- **Chronic Drought Duty-Cycle Trilemma & Dumb Proportional-Scaling Check
+(`chronicDroughtTrilemma`):**
+Let `R := sumOn p.ids p.refill` be the promised full aggregate refill draw per unbraked tick, `W`
+be the finite-sunset duty window (`W = brakeMax + 1` or any finite cycle length), and suppose
+`0 < p.sharedFloor` and chronic exogenous inflow `gNew` falls below the required active draw rate
+across every window (`W * gNew < L`, e.g. `L = R` when at least one full-refill unbraked draw
+occurs every `W` ticks, or `L = u * R` when `u` full-refill draws occur per `W` ticks).
+1. **Impossibility & explicit breach horizon:** NO evolution `base` obeying `ChronicDroughtEvolution`
+   with `∀ k, L ≤ sumTicks (fun r => drawSum (k * W + r)) W` can maintain `p.sharedFloor ≤ base t`
+   for all `t`; specifically, setting `δ := L - W * gNew > 0` and
+   `K := (base 0 - p.sharedFloor) / δ + 1`, some step `t ≤ K * W` satisfies
+   `base t < p.sharedFloor`.
+2. **Specialization to finite-sunset full-refill duty cycle (`L = R`):**
+   whenever `W * gNew < R` and every `W`-tick window contains at least one unbraked tick drawing
+   `R`, `p.sharedFloor ≤ base t` MUST fail by tick
+   `((base 0 - p.sharedFloor) / (R - W * gNew) + 1) * W`.
+3. **Dumb proportional-scaling baseline check:**
+   a stateless proportional-scaling policy (`drawDumb t := gNew`, zero pauses, zero renegotiation)
+   preserves `p.sharedFloor ≤ base t` for ALL `t : Nat` whenever `p.sharedFloor ≤ base 0`; the
+   strict separation holds ONLY when an indivisible per-tick subsistence floor `minNeed > gNew`
+   forbids scaling down below `minNeed` (where `drawDumb` breaches subsistence immediately on
+   tick `0`). -/
+private theorem natSubPosOfLt : ∀ {a b : Nat}, a < b → 0 < b - a
+  | 0, _, h => h
+  | _ + 1, 0, h => False.elim (Nat.not_lt_zero _ h)
+  | a + 1, b + 1, h => by
+    rw [Nat.succ_sub_succ_eq_sub]
+    exact natSubPosOfLt (Nat.lt_of_succ_lt_succ h)
+
+private theorem natAddSubCancelRight : ∀ (a b : Nat), (a + b) - b = a
+  | _, 0 => rfl
+  | a, b + 1 => by
+    change (a + b + 1) - (b + 1) = a
+    rw [Nat.succ_sub_succ_eq_sub]
+    exact natAddSubCancelRight a b
+
+private theorem natLeOfAddLeAddRight : ∀ {a b c : Nat}, a + c ≤ b + c → a ≤ b
+  | _, _, 0, h => h
+  | _, _, _ + 1, h => natLeOfAddLeAddRight (Nat.le_of_succ_le_succ h)
+
+theorem chronicDroughtTrilemma (p : MixedCommonsParams) (gNew W L : Nat)
+    (hFloorPos : 0 < p.sharedFloor)
+    (hDeficit : W * gNew < L) :
+    let δ := L - W * gNew
+    -- (1) General block-duty trilemma with explicit breach horizon K * W
+    (∀ (base drawSum : Nat → Nat),
+      ChronicDroughtEvolution base drawSum gNew →
+      (∀ k : Nat, L ≤ sumTicks (fun r => drawSum (k * W + r)) W) →
+      let K := (base 0 - p.sharedFloor) / δ + 1
+      ∃ t : Nat, t ≤ K * W ∧ base t < p.sharedFloor) ∧
+    -- (2) Finite-sunset specialization: at least 1 unbraked full-refill draw R per W ticks
+    (∀ (base drawSum : Nat → Nat),
+      L = sumOn p.ids p.refill →
+      ChronicDroughtEvolution base drawSum gNew →
+      (∀ k : Nat, ∃ r : Nat, r < W ∧ drawSum (k * W + r) = sumOn p.ids p.refill) →
+      let K := (base 0 - p.sharedFloor) / δ + 1
+      ∃ t : Nat, t ≤ K * W ∧ base t < p.sharedFloor) ∧
+    -- (3) Dumb proportional-scaling baseline survives forever unless subsistence floor > gNew
+    ((∀ base₀ : Nat, p.sharedFloor ≤ base₀ →
+        let baseDumb : Nat → Nat := fun _ => base₀
+        let drawDumb : Nat → Nat := fun _ => gNew
+        ChronicDroughtEvolution baseDumb drawDumb gNew ∧
+        (∀ t : Nat, p.sharedFloor ≤ baseDumb t)) ∧
+     (∀ minNeed : Nat, gNew < minNeed →
+        ∀ drawDumb : Nat → Nat, (∀ t, drawDumb t ≤ gNew) → drawDumb 0 < minNeed)) := by
+  have hWgLeL : W * gNew ≤ L := Nat.le_of_lt hDeficit
+  have hDeltaPos : 0 < L - W * gNew := natSubPosOfLt hDeficit
+  have hDeltaAdd : (L - W * gNew) + W * gNew = L := subAddCancel hWgLeL
+  have hMain : ∀ (base drawSum : Nat → Nat),
+      ChronicDroughtEvolution base drawSum gNew →
+      (∀ k : Nat, L ≤ sumTicks (fun r => drawSum (k * W + r)) W) →
+      let K := (base 0 - p.sharedFloor) / (L - W * gNew) + 1
+      ∃ t : Nat, t ≤ K * W ∧ base t < p.sharedFloor := by
+    intro base drawSum hEv hBlock
+    let δ := L - W * gNew
+    let K := (base 0 - p.sharedFloor) / δ + 1
+    match decideUnderflowBefore base drawSum gNew (K * W) with
+    | .inl ⟨t, htLt, hUnder⟩ =>
+      have hNextZero : base (t + 1) = 0 := by
+        rw [hEv t]
+        exact subEqZeroOfLe (Nat.le_of_lt hUnder)
+      exact ⟨t + 1, htLt, hNextZero ▸ hFloorPos⟩
+    | .inr hNoUnder =>
+      have hAcc := sumTicksLeOfStepBounded base drawSum gNew hEv (K * W) hNoUnder
+      have hDrawLo : K * L ≤ sumTicks drawSum (K * W) := sumTicksBlockLower drawSum W L hBlock K
+      have hDecomp := divModDecomp hDeltaPos (base 0 - p.sharedFloor)
+      have hMarginLt : base 0 - p.sharedFloor < K * δ := by
+        change base 0 - p.sharedFloor < ((base 0 - p.sharedFloor) / δ + 1) * δ
+        rw [Nat.succ_mul]
+        calc
+          base 0 - p.sharedFloor = ((base 0 - p.sharedFloor) / δ) * δ + (base 0 - p.sharedFloor) % δ :=
+            hDecomp.1
+          _ < ((base 0 - p.sharedFloor) / δ) * δ + δ :=
+            Nat.add_lt_add_left hDecomp.2 _
+      have hBase0Lt : base 0 < p.sharedFloor + K * δ := by
+        cases Nat.lt_or_ge (base 0) p.sharedFloor with
+        | inl hLt => exact Nat.lt_of_lt_of_le hLt (Nat.le_add_right _ _)
+        | inr hGe =>
+          have h1 : p.sharedFloor + (base 0 - p.sharedFloor) < p.sharedFloor + K * δ :=
+            Nat.add_lt_add_left hMarginLt p.sharedFloor
+          rw [Nat.add_comm p.sharedFloor (base 0 - p.sharedFloor), subAddCancel hGe] at h1
+          exact h1
+      have hKLDecomp : K * L = K * δ + (K * W) * gNew := by
+        calc
+          K * L = K * (δ + W * gNew) := congrArg (K * ·) hDeltaAdd.symm
+          _ = K * δ + K * (W * gNew) := Nat.mul_add K δ (W * gNew)
+          _ = K * δ + (K * W) * gNew := congrArg (K * δ + ·) (mulAssocNat K W gNew).symm
+      have hFloorGt : base (K * W) < p.sharedFloor := by
+        cases Nat.lt_or_ge (base (K * W)) p.sharedFloor with
+        | inl hLt => exact hLt
+        | inr hGe =>
+          have hBig : p.sharedFloor + K * L ≤ base (K * W) + sumTicks drawSum (K * W) :=
+            Nat.add_le_add hGe hDrawLo
+          rw [hAcc, hKLDecomp, ← Nat.add_assoc] at hBig
+          have hDrop : p.sharedFloor + K * δ ≤ base 0 := by
+            have h1 : (p.sharedFloor + K * δ) + (K * W) * gNew ≤ base 0 + (K * W) * gNew := hBig
+            exact natLeOfAddLeAddRight h1
+          exact False.elim (Nat.not_lt_of_ge hDrop hBase0Lt)
+      exact ⟨K * W, Nat.le_refl _, hFloorGt⟩
+  refine ⟨hMain, ?_, ?_, ?_⟩
+  · intro base drawSum hLEq hEv hWin
+    apply hMain base drawSum hEv
+    intro k
+    obtain ⟨r, hrLt, hrEq⟩ := hWin k
+    rw [hLEq, ← hrEq]
+    exact sumTicksGeSingle (fun r' => drawSum (k * W + r')) hrLt
+  · intro base₀ hGe
+    refine ⟨fun _ => ?_, fun _ => hGe⟩
+    exact (natAddSubCancelRight base₀ gNew).symm
+  · intro minNeed hNeed drawDumb hLe
+    exact Nat.lt_of_le_of_lt (hLe 0) hNeed
+
+end ChronicDroughtTrilemma
+
 end MixedCommons
 
 end Dao.Alignment.Theory.MultiAgentCoSelection

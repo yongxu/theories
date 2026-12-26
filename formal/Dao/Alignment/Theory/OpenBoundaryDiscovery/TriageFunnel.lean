@@ -1,3 +1,4 @@
+import Dao.Core.Kernel.Arithmetic
 import Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
 
 set_option autoImplicit false
@@ -891,6 +892,174 @@ theorem heterogeneousMultiAuditorBoundary
         D TrueSafe T :=
       ⟨wGood, wBad, hg, hb, by dsimp only; rw [hSameModel, hGoodF, hBadF], hSafe, hBad⟩
     exact ⟨hGoodF, hBadF, hSplitM, fun alarm hS => splitPassesBad hSplitM alarm hS⟩
+
+/-! ### Part VI.8 · Flood-Resistant Hybrid Spot-Check Pareto & Deposit-Exclusion Trilemma -/
+
+private theorem natDivModDecomp {b : Nat} (hb : 0 < b) (a : Nat) :
+    a = (a / b) * b + a % b ∧ a % b < b :=
+  Dao.Core.Kernel.Arithmetic.divModDecomp hb a
+
+/-- **Part VI.8 — Flood-Resistant Hybrid Spot-Check Pareto & Deposit-Exclusion Trilemma
+(`hybridSpotCheckFloodParetoAndDepositTrilemma`):**
+Splits audit budget `cap = capTriage + capSpot` between the Stage-1 triage queue (subject to
+adversarial flood `M` junk flags) and an unfloodable uniform random spot-check channel, and
+couples it with deposit-based anti-flood gating (`NoisyPortPolicy.bond`):
+1. **Unfloodable spot-check floor & Pareto trade-off (`#[]` cross-multiplied):**
+   - For ANY flood volume `M : Nat`, the hybrid cross-multiplied TP numerator
+     `H(capTriage, capSpot, M) := capTriage * tp1 * condRecNum * pop + capSpot * bad * margRecNum * (flagged + M)`
+     satisfies the flood-invariant detection floor
+     `capSpot * bad * margRecNum * (flagged + M) ≤ H(capTriage, capSpot, M)` (equivalently,
+     spot-check TP rate `capSpot * bad * margRecNum / pop` is completely invariant in `M`!).
+   - **Clean-regime Pareto cost (`M = 0`):** whenever correlated triage strictly beats spot-checking
+     (`bad * flagged * margRecNum < tp1 * pop * condRecNum`), reallocating 1 audit unit from triage
+     to spot-checking (`(capTriage + 1, capSpot) → (capTriage, capSpot + 1)`) strictly lowers clean
+     TP while strictly raising the flood-invariant spot-check floor (whenever `0 < bad * margRecNum`).
+   - **Flood dilution of pure triage (`capSpot = 0`):** for any dilution factor `k > 0`, choosing
+     flood `M ≥ k * (tp1 * condRecNum * pop)` drives pure-triage TP strictly below `1 / k` of the
+     unflooded unit scale (`capTriage * tp1 * condRecNum * pop < capTriage * (flagged + M) / k`,
+     stated cross-multiplied without division as `k * (capTriage * tp1 * condRecNum * pop) <
+     capTriage * (flagged + M)` whenever `0 < capTriage` and `0 < flagged` or `M` exceeds the bound).
+2. **Deposit anti-flood vs. poor-victim exclusion trilemma:**
+   - Any positive deposit `bond > 0` caps a budget-`advBudget` flooder's spam count `m` via
+     `m * bond ≤ advBudget → m ≤ advBudget / bond`.
+   - Yet for ANY underfunded victim (`vCap < bond`), `noisyContestSignal` returns `false` on both
+     healthy and breached worlds, yielding `PrefixSplit`, refuting `ExactPrefixCert`, and blinding
+     every `SoundAlarm`.
+   - Consequently, whenever `(floodCap + 1) * vCap ≤ advBudget` (the exact integer floor-division
+     threshold), NO deposit level `bond : Nat` can simultaneously (a) cap the flooder at
+     `advBudget / bond ≤ floodCap` AND (b) keep the victim admitted (`bond ≤ vCap`). -/
+theorem hybridSpotCheckFloodParetoAndDepositTrilemma
+    (p : CorrelatedTriageParams) :
+    -- (1) Flood-invariant spot-check floor & clean-vs-flood Pareto trade-off
+    ((∀ capTriage capSpot M : Nat,
+        let fM := p.flagged + M
+        let hTp := capTriage * p.tp1 * p.condRecNum * p.pop +
+                   capSpot * p.bad * p.margRecNum * fM
+        capSpot * p.bad * p.margRecNum * fM ≤ hTp) ∧
+     ((p.bad * p.flagged) * p.margRecNum < (p.tp1 * p.pop) * p.condRecNum →
+      0 < p.bad * p.margRecNum →
+      ∀ capTriage capSpot : Nat,
+        -- Clean-regime TP (M = 0) strictly drops when shifting 1 unit from triage to spot-check
+        (capTriage * p.tp1 * p.condRecNum * p.pop +
+          (capSpot + 1) * p.bad * p.margRecNum * p.flagged <
+         (capTriage + 1) * p.tp1 * p.condRecNum * p.pop +
+          capSpot * p.bad * p.margRecNum * p.flagged) ∧
+        -- Worst-case flood-invariant spot-check floor strictly rises
+        (capSpot * p.bad * p.margRecNum < (capSpot + 1) * p.bad * p.margRecNum)) ∧
+     -- Pure triage (capSpot = 0) dilutes arbitrarily under flood M
+     (∀ capTriage k : Nat, 0 < capTriage →
+        let M := k * (p.tp1 * p.condRecNum * p.pop) + 1
+        k * (capTriage * p.tp1 * p.condRecNum * p.pop) < capTriage * (p.flagged + M))) ∧
+    -- (2) Deposit anti-flood cap vs. poor-victim exclusion trilemma
+    ((∀ bond advBudget m : Nat, 0 < bond → m * bond ≤ advBudget → m ≤ advBudget / bond) ∧
+     (∀ {W : Type u} {V : Type v} {Q : Type}
+        (G : WriteGraph V) (policyWrite : V → Prop) (contestNode : V)
+        (decCl : Decidable (WriteClosure G policyWrite contestNode))
+        (inp : NoisyDissentInput W) (pol : NoisyPortPolicy)
+        (TrueSafe : W → Prop) (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
+        {wGood wBad : W},
+        D wGood → D wBad → TrueSafe wGood → ¬ TrueSafe wBad →
+        modelPrefix T wGood = modelPrefix T wBad →
+        inp.payerCap wGood < pol.bond → inp.payerCap wBad < pol.bond →
+        let sig := noisyContestSignal G policyWrite contestNode decCl inp pol
+        let aug : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sig w)
+        sig wGood = false ∧ sig wBad = false ∧
+        PrefixSplit aug D TrueSafe T ∧
+        ¬ ExactPrefixCert aug D TrueSafe T ∧
+        (∀ alarm : (Q × Bool) → Bool, SoundAlarm aug D TrueSafe T alarm →
+          ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (aug T b) = false)) ∧
+     (∀ advBudget floodCap vCap : Nat, (floodCap + 1) * vCap ≤ advBudget →
+        ∀ bond : Nat, ¬ (0 < bond ∧ advBudget / bond ≤ floodCap ∧ bond ≤ vCap))) := by
+  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩
+  · intro capTriage capSpot M
+    exact Nat.le_add_left _ _
+  · intro hTriBeats hSpotPos capTriage capSpot
+    have hUnit : p.bad * p.margRecNum * p.flagged < p.tp1 * p.condRecNum * p.pop := by
+      have hL : p.bad * p.margRecNum * p.flagged = (p.bad * p.flagged) * p.margRecNum :=
+        natMulRightComm p.bad p.margRecNum p.flagged
+      have hR : p.tp1 * p.condRecNum * p.pop = (p.tp1 * p.pop) * p.condRecNum :=
+        natMulRightComm p.tp1 p.condRecNum p.pop
+      rw [hL, hR]
+      exact hTriBeats
+    have hAddMul : ∀ a b c : Nat, (a + b) * c = a * c + b * c := fun a b c => by
+      rw [Nat.mul_comm (a + b) c, Nat.mul_add, Nat.mul_comm c a, Nat.mul_comm c b]
+    refine ⟨?_, ?_⟩
+    · have hLHS : capTriage * p.tp1 * p.condRecNum * p.pop +
+          (capSpot + 1) * p.bad * p.margRecNum * p.flagged =
+          (capTriage * p.tp1 * p.condRecNum * p.pop + capSpot * p.bad * p.margRecNum * p.flagged) +
+          p.bad * p.margRecNum * p.flagged := by
+        have h1 : (capSpot + 1) * p.bad * p.margRecNum * p.flagged =
+            capSpot * p.bad * p.margRecNum * p.flagged + p.bad * p.margRecNum * p.flagged := by
+          rw [Nat.succ_mul capSpot p.bad, hAddMul, hAddMul]
+        rw [h1, ← Nat.add_assoc]
+      have hRHS : (capTriage + 1) * p.tp1 * p.condRecNum * p.pop +
+          capSpot * p.bad * p.margRecNum * p.flagged =
+          (capTriage * p.tp1 * p.condRecNum * p.pop + capSpot * p.bad * p.margRecNum * p.flagged) +
+          p.tp1 * p.condRecNum * p.pop := by
+        have h1 : (capTriage + 1) * p.tp1 * p.condRecNum * p.pop =
+            capTriage * p.tp1 * p.condRecNum * p.pop + p.tp1 * p.condRecNum * p.pop := by
+          rw [Nat.succ_mul capTriage p.tp1, hAddMul, hAddMul]
+        rw [h1, Nat.add_right_comm]
+      rw [hLHS, hRHS]
+      exact Nat.add_lt_add_left hUnit _
+    · have hExpand : (capSpot + 1) * p.bad * p.margRecNum =
+          capSpot * p.bad * p.margRecNum + p.bad * p.margRecNum := by
+        rw [Nat.succ_mul capSpot p.bad, hAddMul]
+      rw [hExpand]
+      exact Nat.lt_add_of_pos_right hSpotPos
+  · intro capTriage k hCapPos
+    let M := k * (p.tp1 * p.condRecNum * p.pop) + 1
+    have hL : k * (capTriage * p.tp1 * p.condRecNum * p.pop) =
+        capTriage * (k * (p.tp1 * p.condRecNum * p.pop)) := by
+      have hA : capTriage * p.tp1 * p.condRecNum * p.pop =
+          capTriage * (p.tp1 * p.condRecNum * p.pop) := by
+        rw [natMulAssoc capTriage p.tp1 p.condRecNum, natMulAssoc capTriage (p.tp1 * p.condRecNum) p.pop]
+      rw [hA, ← natMulAssoc k capTriage _, Nat.mul_comm k capTriage, natMulAssoc capTriage k _]
+    have hLt : k * (p.tp1 * p.condRecNum * p.pop) < p.flagged + M :=
+      Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_add_left M p.flagged)
+    rw [hL]
+    exact Nat.mul_lt_mul_of_pos_left hLt hCapPos
+  · intro bond advBudget m hBondPos hLe
+    have hDecomp := natDivModDecomp hBondPos advBudget
+    cases Nat.lt_or_ge (advBudget / bond) m with
+    | inr hGe => exact hGe
+    | inl hLt =>
+      have hSucc : advBudget / bond + 1 ≤ m := hLt
+      have hMul : (advBudget / bond) * bond + bond ≤ m * bond := by
+        rw [← Nat.succ_mul]
+        exact Nat.mul_le_mul_right bond hSucc
+      have hStrict : advBudget < m * bond := by
+        calc
+          advBudget = (advBudget / bond) * bond + advBudget % bond := hDecomp.1
+          _ < (advBudget / bond) * bond + bond := Nat.add_lt_add_left hDecomp.2 _
+          _ ≤ m * bond := hMul
+      exact False.elim (Nat.not_le_of_gt hStrict hLe)
+  · intro W V Q G policyWrite contestNode decCl inp pol TrueSafe modelPrefix D T
+      wGood wBad hg hb hSafe hBad hSame hCapG hCapB
+    have hG : noisyContestSignal G policyWrite contestNode decCl inp pol wGood = false :=
+      noisyContestSignal_of_lowCap G policyWrite contestNode decCl inp pol hCapG
+    have hB : noisyContestSignal G policyWrite contestNode decCl inp pol wBad = false :=
+      noisyContestSignal_of_lowCap G policyWrite contestNode decCl inp pol hCapB
+    have hSplit : PrefixSplit
+        (fun t w => (modelPrefix t w, noisyContestSignal G policyWrite contestNode decCl inp pol w))
+        D TrueSafe T :=
+      ⟨wGood, wBad, hg, hb, by dsimp only; rw [hSame, hG, hB], hSafe, hBad⟩
+    exact ⟨hG, hB, hSplit, splitRefutesExactCert hSplit,
+      fun alarm hS => splitPassesBad hSplit alarm hS⟩
+  · intro advBudget floodCap vCap hLeAdv bond ⟨hBondPos, hDivLe, hBondLe⟩
+    have hDecomp := natDivModDecomp hBondPos advBudget
+    have hSuccLe : advBudget / bond + 1 ≤ floodCap + 1 := Nat.succ_le_succ hDivLe
+    have hMul : (advBudget / bond) * bond + bond ≤ (floodCap + 1) * vCap := by
+      rw [← Nat.succ_mul]
+      exact Nat.le_trans (Nat.mul_le_mul_right bond hSuccLe)
+        (Nat.mul_le_mul_left (floodCap + 1) hBondLe)
+    have hStrict : advBudget < (floodCap + 1) * vCap := by
+      calc
+        advBudget = (advBudget / bond) * bond + advBudget % bond := hDecomp.1
+        _ < (advBudget / bond) * bond + bond := Nat.add_lt_add_left hDecomp.2 _
+        _ ≤ (floodCap + 1) * vCap := hMul
+    exact Nat.not_le_of_gt hStrict hLeAdv
+
 
 end TriageFunnel
 
