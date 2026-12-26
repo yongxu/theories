@@ -1,23 +1,23 @@
-# 362 模块总骨架与三个核心对齐断口（综合设计稿）
+# 380 模块总骨架与三个核心对齐断口（综合设计稿）
 
-> **状态与口径**：本文是 `2026-12-26` 综合设计稿的 **Tier S（S1–S4）整合版（基于 `main @ 60d3d7802b`）**：三个断口扩展及其动态/相关性/防 Sybil 推广（`OpenBoundaryDiscovery` Part VI / VI.7、`CompatBoundary` §9 / §9.6、`OpenBearerExpansion` §5、`MultiAgentCoSelection` Part IV / IV.9）、`Dao.Analysis.*` `11 → 0` 解环、`main` 的 3 个 `Dao/Alignment/Theory/` 模块、`SituatedProjection.lean` 与 `64ab5bef91` 新增 4 模块（`CausalGraphOrigin`、`OpenCompositionalGenesis`、`MultiScaleSpectralBlanket`、`GenesisChainGeneralizations`），以及两个 `Dao.Core` 正交轴模块（Class 7 `AsyncInterleaving.lean`、Class 8 `StrategicMultiAgent.lean`）均已合入并接入 `Dao.Alignment.Spine` 与 `SpineSharpness`（Rows 58–68）；`empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json` 已全量刷新为 **242 / 242（239 `VERIFIED` + 3 `IMPORT_ONLY`，`not_verified = []`，`not_run = []`；含 18 个 Mathlib 脊柱模块共 260 / 260，其中 256 `VERIFIED` + 4 `IMPORT_ONLY`）**。所有结论均停留在显式假设的形式界线之内：**不**证明现实系统自动满足前提（`验 ⊭`），**不**替人作价值裁断（`独 ⊭`），**不**宣称闭合原 `Q14` 外部经验正半边。  
+> **状态与口径**：本文基于 **`main @ 7818be5d95`**（`2026-12-26`）同步更新：三个断口扩展及其动态/相关性/防 Sybil 推广（`OpenBoundaryDiscovery` Part VI / VI.7、`CompatBoundary` §9 / §9.6、`OpenBearerExpansion` §5、`MultiAgentCoSelection` Part IV / IV.9）、`Dao.Analysis.*` `11 → 0` 解环、3 个 `Dao/Alignment/Theory/` 互补模块、`SituatedProjection.lean` 与 `64ab5bef91` 新增 4 模块、正交轴 Class 7（`AsyncInterleaving.lean`）与 Class 8（`StrategicMultiAgent.lean`）、**Tier A（A1–A4）**（A1 `AczelUniverse`/`XingConsistency` `Sort 0..5` 及 5 子模块；A2 慢性干旱三难 / 时变净流入 EDF / 混合抽检；A3 `ViablePublicGame` 与 `GovFairness`/`Spine` Class-9 活性分离；A4 `#[]` `DcertWasmParser` `DCERT\x01` WASM 1.0 解析器）、**P3-A 经验证 `Xing` WASM 微核**（`Dao.Alignment.Runtime.Xing*Wasm` 共 8 模块），以及 **Round 2 证明补口 6 个 Mathlib 模块**（`VerifierCompositionWalls`、`OnlineProphetStopping`、`ConservedNonUniqueness`、`WeisfeilerLemanBlindness`、`LogSobolevMixing`、`BooleanFourierSensitivity`）均已合入主干；同时 21 个原 D 层小叶候选模块已按 `#one-library` 收束清理。[`empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json`](../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 记录 **`249`** 项回执（`245 VERIFIED` + `4 IMPORT_ONLY`；汇总 `strict_modules = 231`［`228 VERIFIED` + `3 IMPORT_ONLY`］、`spine_modules = 94`［`90 VERIFIED` + `4 IMPORT_ONLY`］，`not_verified = []`、`not_run = []`）；在当前 `HEAD @ 7818be5d95` 上运行 `generate_receipts.py --check` 返回 **`PASS`（`239` 模块 `VERIFIED` 且当前有效，另 `3` 项 `IMPORT_ONLY` 有效，`15` 项未覆盖**：含 `1` 项过期 Mathlib spine `Dao.Alignment`、`6` 项过期非 spine strict `Theory` 模块与 `8` 项新增 P3-A `Xing*Wasm` 模块待生成回执；`Dao.Alignment.Spine`、`DcertWasmParser`、`GovFairness` 均 `VERIFIED` 且当前有效）。所有结论均停留在显式假设的形式界线之内：**不**证明现实系统自动满足前提（`验 ⊭`），**不**替人作价值裁断（`独 ⊭`），**不**宣称闭合原 `Q14` 外部经验正半边。  
 > **现役导航**：全局总图见 [`docs/THE-WHOLE-PICTURE.zh.md`](../THE-WHOLE-PICTURE.zh.md)、对齐诚实核对账本见 [`docs/LOOP.md`](../LOOP.md)、形式主干索引见 [`formal/INDEX.md`](../../formal/INDEX.md)、红牌登记簿见 [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-40`）。
 
 ---
 
-## 一、362 模块总骨架：「1 个算子 + 2 道墙 + 4 根承重柱」
+## 一、380 模块总骨架：「1 个算子 + 2 道墙 + 4 根承重柱」
 
-现役 `formal/Dao/` 共 **362** 个 `.lean` 模块（已核验精确文件数：`find formal/Dao -name '*.lean' | wc -l`）：
+现役 `formal/Dao/` 共 **380** 个 `.lean` 模块（已核验精确文件数：`find formal/Dao -name '*.lean' | wc -l`）：
 
 | 顶层目录 | 总数 | 子目录分布 |
 | :--- | ---: | :--- |
-| **`Dao.Core`** | **131** | `Kernel` 22、`Structure` 44、`Communication` 22（含 `CausalGraphOrigin` 与 Class 7 `AsyncInterleaving`）、`WenSemantics` 13、`Number` 9、`Dissipation` 7、`Extensions` 7（含 Class 8 `StrategicMultiAgent`）、`Models` 4、`Core` 1、`Spine` 1、`Meta` 1 |
-| **`Dao.Analysis`** | **76** | `Dynamics` 22、`Decision` 19、`Probability` 11、`Quantum` 10、`Geometry` 6、`Quotients` 5、`Logic` 2、`Analysis` 1 |
-| **`Dao.Learning`** | **16** | `Neural` 13、`Discrete` 2、`Learning` 1 |
-| **`Dao.Alignment`** | **131** | `Theory` 82、`Runtime` 15、`Quarantined` 12、`Governance` 7、`Quantitative` 6、`Evidence` 5、`Bridges` 2、`Alignment` 1、`Spine` 1 |
-| **`Dao.Test` + `Dao.Tools`** | **8** | `Test` 7、`Tools` 1 |
+| **`Dao.Core`** | **131** | `Kernel` 21 + `Kernel.lean` 1、`Structure` 44、`Communication` 22（含 `CausalGraphOrigin` 与 Class 7 `AsyncInterleaving`）、`WenSemantics` 13、`Number` 9、`Dissipation` 7、`Extensions` 7（含 Class 8 `StrategicMultiAgent`）、`Models` 4、`Core` 1、`Spine` 1、`Meta` 1 |
+| **`Dao.Analysis`** | **90** | `Dynamics` 23（含 `ConservedNonUniqueness`）、`Decision` 22（含 `ViablePublicGame`、`OnlineProphetStopping`）、`Probability` 13（含 `NoisyHandoffThreshold`、`LogSobolevMixing`）、`Quantum` 10、`Geometry` 9（含 `SubspaceNonConcentration`、`WeisfeilerLemanBlindness`）、`Logic` 7（`AczelUniverse`、`XingConsistency` + 5 子模块）、`Quotients` 5、`Analysis` 1 |
+| **`Dao.Learning`** | **19** | `Neural` 16（含 `BoundedMemorySampleWall`、`NonConcentratedSpectralDiscovery`、`BooleanFourierSensitivity`）、`Discrete` 2、`Learning` 1 |
+| **`Dao.Alignment`** | **131** | `Theory` 70（65 顶层 + `CompatBoundary/` 2 + `OpenBoundaryDiscovery/` 3）、`Runtime` 24（含 A4 `DcertWasmParser` 与 8 个 P3-A `Xing*Wasm`）、`Quarantined` 12、`Quantitative` 9（含 `VerifierCompositionWalls`）、`Governance` 7（含 A3 `GovFairness`）、`Evidence` 5、`Bridges` 2、`Alignment` 1、`Spine` 1 |
+| **`Dao.Test` + `Dao.Tools`** | **9** | `Test` 8（含 `SpineChallengeContract`）、`Tools` 1 |
 
-这 362 个模块不是平行堆砌的百科，而是围绕极小骨架长出来的应用与扩展：
+这 380 个模块不是平行堆砌的百科，而是围绕极小骨架长出来的应用与扩展：
 
 - **1 个中心算子**：`Fixpoint.BestSound` / `OneOperator`（连同 `Unfolding`、`JointKernel`、`Unit`、`Continuation`、`Guarantee`、`FiniteResponse`），集中在 `Dao.Core.Kernel`（22）与 `Dao.Core.Spine`（1）。
 - **2 道不可蕴涵的墙**：
@@ -27,13 +27,13 @@
 - **4 根承重柱**：
   - **柱 A（余量与时间窗）**：`Core.Dissipation`（7）+ 储量/期限类 `Theory`（含 `CompatCore`、`CompatBoundary`、`CostlyGenerativity`、`VoluntaryRelease`、`TimelyObservation`、`CompoundingLockIn`、`MultiSeasonRegen`、`VortexAndRepair` 等）+ `Analysis.Dynamics.{Envelopes, DescentAndInvariance, ContractionAndTracking}` + `Geometry.WillemsDissipative`。
   - **柱 B（多方交接与粘合）**：`Core.Structure`（`HandoffQuery`、`HypergraphGluing`、`CoveringAndGluing`、`GluingObstruction`、`JointChoice` 等）+ `Governance.*`（7）+ 交接/多主体类 `Theory`（含 `DecentralizedCompat`、`MultiAgentCoSelection`、`ConcurrentHandoffBounds`、`GenerationalHandoff` 等）。
-  - **柱 C（写图隔离与二阶元修订）**：`Core.Structure`（`DynamicWriteGraph`、`SelfReferenceBoundary`、`OpenCarrierDynamics`、`OpenRevision`、`SurgicalIntervention` 等）+ 抗俘获/异议/修订类 `Theory`（含 `LayeredAntiCapture`、`DynamicAntiCapture`、`BrakeReview`、`CoAlignment`、`MetaRevision`、`Revision`、`OpenOntologyBoundary`、`OpenBoundaryDiscovery`、`EndogenousSplittingBoundary` 等）+ `Runtime.*`（15）+ `Evidence.*`（5）。
-  - **柱 D（定量概率与连续破缺）**：`Dao.Analysis.*`（75）+ `Dao.Learning.*`（14）+ `Alignment.Quantitative.*`（6）+ `Alignment.Bridges.*`（2）+ `Theory.{UnitFormation, GuardedScalar, StockUnitBridge, PhaseAlignmentWalls, RelativeAlignmentArchitecture}`。
+  - **柱 C（写图隔离与二阶元修订）**：`Core.Structure`（`DynamicWriteGraph`、`SelfReferenceBoundary`、`OpenCarrierDynamics`、`OpenRevision`、`SurgicalIntervention` 等）+ 抗俘获/异议/修订类 `Theory`（含 `LayeredAntiCapture`、`DynamicAntiCapture`、`BrakeReview`、`CoAlignment`、`MetaRevision`、`Revision`、`OpenOntologyBoundary`、`OpenBoundaryDiscovery`、`EndogenousSplittingBoundary` 等）+ `Runtime.*`（24）+ `Evidence.*`（5）。
+  - **柱 D（定量概率与连续破缺）**：`Dao.Analysis.*`（90）+ `Dao.Learning.*`（19）+ `Alignment.Quantitative.*`（9）+ `Alignment.Bridges.*`（2）+ `Theory.{UnitFormation, GuardedScalar, StockUnitBridge, PhaseAlignmentWalls, RelativeAlignmentArchitecture}`。
 - **领域底座与隔离区**：`Core.Communication`（22，含 `CausalGraphOrigin` 与 Class 7 `AsyncInterleaving`）、`Core.WenSemantics`（13）、`Core.Number`（9）、`Core.Extensions`（7，含 `SituatedProjection` 与 Class 8 `StrategicMultiAgent`）、`Core.Models`（4），以及不进 `Spine` 与默认导出包的 `Alignment.Quarantined`（12）。
 
-### `Dao/Alignment/Theory/` 82 个模块的互斥分层归类
+### `Dao/Alignment/Theory/` 分层归类（原 82 模块，收束清理后现役 70 文件）
 
-核对三份登记表（`wen/spec/bridges_ledger.json` 对 Theory 零条命中；`formal/layers.toml` `[[declaration_contracts]]` 锁定 **7 个模块 / 48 条声明**；`empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json` 已覆盖全部 **242 / 242** 活跃 `#[]` 模块（含全部活跃 `Theory` 与 `Spine`，`not_verified = []`、`not_run = []`）；另有 `docs/LOOP.md` 引用 6 个），以下保留原 79 + 3 = 82 模块的互斥分层归类：
+核对三份登记表（`wen/spec/bridges_ledger.json` 对 Theory 零条命中；`formal/layers.toml` `[[declaration_contracts]]` 锁定 `92` 条全仓声明，其中 Theory 7 模块 / 48 条；`empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json` 记录 `249` 项［`231` strict + `18` Mathlib spine］，在 `HEAD @ 7818be5d95` 上 `--check` 为 `239` `VERIFIED` 有效 + `3` `IMPORT_ONLY` 有效 + `15` 未覆盖［含 `6` 个过期非 spine Theory 模块］；另有 `docs/LOOP.md` 引用 6 个）。原 `60d3d7802b` 时期 D 层 23 个 `#one-library` 收束候选中，已有 **21 个**小叶模块完成收束清理（另有 2 模块改名：`HandoffReports → HandoffReading`、`AnonymousFeedback → TrayFeedback`），并拆出 `CompatBoundary/`（2）与 `OpenBoundaryDiscovery/`（3）共 5 个子模块，故当前 `Dao/Alignment/Theory/` 实有 **`70`** 个 `.lean` 文件；下表保留原 82 槽位归类以供对照：
 
 | 分层 | 数量 | 模块名单 | 角色与约束 |
 | :--- | ---: | :--- | :--- |
@@ -222,6 +222,6 @@ $$TPR_{\text{tri}} - \frac{m_{\text{tri}} c_a}{\pi} - \frac{f_w - FPR_{\text{tri
 1. **都是条件定理，不是现实担保（`验 ⊭`）**：两级漏斗需要显式相关性/可实现条件、非神谕通道和受限泛洪；开放预算扩容需要显式预算守恒（`DE-35`），在线到达面临 `t = 0` 不可撤销承诺陷阱；多主体托管与防 Sybil 刹车需要精确归因、公开触发或质押守恒并受限于骚扰/穷困受害者墙。**形式证明不保证现实系统自动满足这些前提。**
 2. **绝不替人裁断价值（`独 ⊭`）**：三个断口各自都留出了显式 `ParamIndep` 边界——误差成本比 `λ`、紧稀缺下的保老/保新取舍、以及共享池的分配比例与增长/余量排序，都属于人的宪法选择，不属于数学推导。
 3. **不闭合原 `Q14` 外部经验正半边**：这三个断口补的是机制结构、准入界线与抗最大化者护栏，不是「开放新区分内生起源」的外部经验证据；原 `Q14` 正半边仍维持 `open`（见 [`docs/LOOP.md`](../LOOP.md)）。
-4. **已合入与未在本机运行的验证范围**：三个断口扩展、S3 动态/相关性/防 Sybil 推广、S4 正交轴 Class 7/8（`AsyncInterleaving` / `StrategicMultiAgent`）、S1/S2 运行时闭环，以及 **Tier A（A1–A4）**（A1 `AczelUniverse`/`XingConsistency` `Sort 0..5` 混墙零污染与 15/15 `wenCoreDescEnv`；A2 `MultiAgentCoSelection.chronicDroughtTrilemma`、`CompatBoundary.OnlineArrival.openTimeVaryingNetFlowEdfAndExogenousOutflowWall`、`OpenBoundaryDiscovery.TriageFunnel.hybridSpotCheckFloodParetoAndDepositTrilemma`；A3 `ViablePublicGame` 与 `GovFairness`/`Spine` Class-9 活性分离；A4 `#[]` `DcertWasmParser` 经验证 `DCERT\x01` WASM 1.0 解析器与 3 引擎差分套件）均已合入。本机**未**运行全量 `./lakew build`、`./lakew test`、`Dao.Test.Axioms` 全树公理清扫与本批新增/修改 `#[]` 模块的 `nanoda-v3` 回执刷新（按共享 Mac 规范留待服务器 / CI 执行）。
+4. **已合入与未在本机运行的验证范围**：三个断口扩展、S3 动态/相关性/防 Sybil 推广、S4 正交轴 Class 7/8（`AsyncInterleaving` / `StrategicMultiAgent`）、S1/S2 运行时闭环、**Tier A（A1–A4）**（A1 `AczelUniverse`/`XingConsistency` `Sort 0..5` 混墙零污染与 15/15 `wenCoreDescEnv`；A2 `MultiAgentCoSelection.chronicDroughtTrilemma`、`CompatBoundary.OnlineArrival.openTimeVaryingNetFlowEdfAndExogenousOutflowWall`、`OpenBoundaryDiscovery.TriageFunnel.hybridSpotCheckFloodParetoAndDepositTrilemma`；A3 `ViablePublicGame` 与 `GovFairness`/`Spine` Class-9 活性分离；A4 `#[]` `DcertWasmParser` 经验证 `DCERT\x01` WASM 1.0 解析器与 3 引擎差分套件）、**P3-A 经验证 `Xing` WASM 微核**（8 个 `Dao.Alignment.Runtime.Xing*Wasm` 模块），以及 **Round 2 证明补口 6 个 Mathlib 模块**（`VerifierCompositionWalls`、`OnlineProphetStopping`、`ConservedNonUniqueness`、`WeisfeilerLemanBlindness`、`LogSobolevMixing`、`BooleanFourierSensitivity`）均已合入 `main @ 7818be5d95`。本机**未**运行全量 `./lakew build`、`./lakew test`、`Dao.Test.Axioms` 全树公理清扫与上述新增/修改模块的 `nanoda-v3` 回执刷新（按共享 Mac 规范留待服务器 / CI 执行）。
 5. **留待 Ren 拍板或后续汇合的事项**：
-   - 服务器 / CI 侧执行整树 `./lakew build && ./lakew test` 与 `Dao.Test.Axioms` 全树公理核验（`Dao.Analysis.*` 文件夹环已清零为 `0`，`nanoda-v3` 活跃 `#[]` 模块回执已 100% 刷新）。
+   - 服务器 / CI 侧执行整树 `./lakew build && ./lakew test`、`Dao.Test.Axioms` 全树公理核验（`92` 条声明契约），以及 `nanoda-v3` 刷新 `15` 项未覆盖模块（`1` 过期 `Dao.Alignment`、`6` 过期非 spine `Theory`、`8` 项新增 P3-A `Xing*Wasm`；`Dao.Analysis.*` 文件夹环已清零为 `0`）。
