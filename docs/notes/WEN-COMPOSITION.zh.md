@@ -149,19 +149,19 @@ u ≈ u′，v ≈ v′   ⇒   合(u,v) ≈ 合(u′,v′)
 
 | 原问 | 可查到的机制 | 还需谁提供什么 |
 |---|---|---|
-| 换了词库，原句还只有一读吗？ | [原生文言读者](../../wen/crates/daoli-wen-skin-legacy/src/readings.rs#L1)在预算内按受控语法搜索切分与推导，拒绝歧义和超限。[回归例](../../wen/crates/daoli-wen-skin-legacy/tests/classical_gates.rs#L785)中，原来「幂大于己」是一个名字，加入「幂大」后还可读作把幂大施于己，最长匹配照样选得出，完整检查却拒绝 | 词典、语法、局部名字都已给定。增词会破坏旧句的唯一读法，需重验受影响的旧句 |
-| 换人后，「其」「之」还能指对吗？ | [文4目标层用例](../../wen/crates/daoli-wen4-goal/tests/wen4_goal_corpus.rs#L606)里「绝其粮道」的候选仅赵军时可定，两军同权时报歧义。[形式模型](../../formal/Dao/Core/WenSemantics/FocusCombinators.lean#L124)按给定提示、深度和权重选取 | 谁提出候选、把求和冉有认作同一人、知道公西华在引述？这些前提没有由挑选最高者的证明给出 |
+| 换了词库，原句还只有一读吗？ | [原生文言读者](../../history/wen-legacy-archive-20261226/crates/daoli-wen-skin-legacy/src/readings.rs#L1)在预算内按受控语法搜索切分与推导，拒绝歧义和超限。[回归例](../../history/wen-legacy-archive-20261226/crates/daoli-wen-skin-legacy/tests/classical_gates.rs#L785)中，原来「幂大于己」是一个名字，加入「幂大」后还可读作把幂大施于己，最长匹配照样选得出，完整检查却拒绝 | 词典、语法、局部名字都已给定。增词会破坏旧句的唯一读法，需重验受影响的旧句 |
+| 换人后，「其」「之」还能指对吗？ | [文4目标层用例](../../history/wen-legacy-archive-20261226/crates/daoli-wen4-goal/tests/wen4_goal_corpus.rs#L606)里「绝其粮道」的候选仅赵军时可定，两军同权时报歧义。[形式模型](../../formal/Dao/Core/WenSemantics/FocusCombinators.lean#L124)按给定提示、深度和权重选取 | 谁提出候选、把求和冉有认作同一人、知道公西华在引述？这些前提没有由挑选最高者的证明给出 |
 | 「者、所、以、于、使」可以统一成缩小范围吗？ | [组合子定义](../../formal/Dao/Core/WenSemantics/FocusCombinators.lean#L829)分别用带证明的子类型、关系的像、中介条件、锚点不变和干预表示几种读法 | 「治人者、治於人者」仍须先给不同谓词。加条件只保证不扩大，恒真条件不缩小。干预的效果和隔离也各有前提 |
 | 「而」连接的动作可以换序吗？ | [`situationNarrowComp`](../../formal/Dao/Core/WenSemantics/SituationOperator.lean#L536)在同一状态、同一假设下把准入条件取交。只看准入时交换两项仍同答 | 完整记录里 `mu` 取左项，引用跨度也有优先次序。更不能用同一时刻取交代替击鼓、消耗和下一次行动 |
 | 同一结论，谁直接用了哪一条前提？ | [原生「闭蕴破证」的一面多证](../../wen/crates/daoli-wen-dong/tests/two_roots_one_face.rs#L68)中，两份证明共用一个陈述面。各分支的总前提集相同，甲直接引用两项前提各三处，乙经共享步骤各一处。调换证明根与用法会被拒绝 | 若只问结论可以共享。若问直接用法，要留证明根和相应证据。这是已经能「整用又能回查」的正例 |
-| 从水流类推人性，能带过去什么？ | [《告子上》](https://ctext.org/mengzi/gaozi-i/zh)的辩论把东西与上下分开。[文4「喻」目标的一条路径](../../wen/crates/daoli-wen4-goal/src/compiler.rs#L1904)只比较像或投影与自身 | 相等的自反性不能建立跨领域的对应。要把水的方向性带到善恶，还须另证两边为何共享这层关系 |
+| 从水流类推人性，能带过去什么？ | [《告子上》](https://ctext.org/mengzi/gaozi-i/zh)的辩论把东西与上下分开。[文4「喻」目标的一条路径](../../history/wen-legacy-archive-20261226/crates/daoli-wen4-goal/src/compiler.rs#L1904)只比较像或投影与自身 | 相等的自反性不能建立跨领域的对应。要把水的方向性带到善恶，还须另证两边为何共享这层关系 |
 | 可以试改、撤回、再交出吗？ | [作用域与落刀](../../wen/crates/daoli-wen-m0/src/stream.rs#L215)把恢复假设和改变 `alive` 分开。[演化提案](../../wen/crates/daoli-wen-m0/src/evolve.rs#L24)带入新源码、前提、重获的键与代价，再受检查 | 提案从哪里来仍是单独的问题。[复用节省](../../wen/crates/daoli-wen-m0/src/genesis.rs#L46)不证明同义，撤回一次推演不能撤回已执行的行动 |
 
 ### 「我所欲」给出一项更细的检查
 
 设甲只欲鱼，乙只欲熊掌。这是为检验作用域而造的例子，刻意区别于《孟子》说两者皆欲的原句。如果把「所」直接作用到关系 V(x,y) 上，[模型的 `suoPatientImage`](../../formal/Dao/Core/WenSemantics/FocusCombinators.lean#L831)给出「存在某个 x 欲 y」，鱼和熊掌都在里面。要回答甲的「我所欲」，应当先把关系限制在 x = 甲，再取像，或直接取 V(甲,y)。一旦只剩不分人的物品集合，便无法从中复原各人的愿望。原句碰巧两样都要，恰好遮住了这个区别。
 
-[文4的组合式](../../wen/crates/daoli-wen4-goal/src/combinator.rs#L683)确能保存「主君所见」里的施事。再往下查，[单绑定且无引语的特定目标分支](../../wen/crates/daoli-wen4-goal/src/compiler.rs#L1943)从句中匹配已注册的「P者」或「所P」片段，单用该片段重建。对普通一元谓词，[辅助函数](../../wen/crates/daoli-wen4-goal/src/combinator.rs#L1110)和[对应展开分支](../../wen/history/wen4-archive/crates/daoli-wen4-elab/src/elab.rs#L2640)可得到「对任意 x，由 P(x) 可得存在 y 使 P(y)」。[现成例子](../../wen/history/wen4-archive/crates/daoli-wen4-elab/tests/corpus_tests.rs#L1182)分别检查「同蕴者」和「所见」的存在见证。它们不足以证明人换了以后，欲求对象会跟着换。这是源码检查和纸面反例，本轮没有把「我所欲」送入该分支，也未发现原生解析器把它错译的实测证据。
+[文4的组合式](../../history/wen-legacy-archive-20261226/crates/daoli-wen4-goal/src/combinator.rs#L683)确能保存「主君所见」里的施事。再往下查，[单绑定且无引语的特定目标分支](../../history/wen-legacy-archive-20261226/crates/daoli-wen4-goal/src/compiler.rs#L1943)从句中匹配已注册的「P者」或「所P」片段，单用该片段重建。对普通一元谓词，[辅助函数](../../history/wen-legacy-archive-20261226/crates/daoli-wen4-goal/src/combinator.rs#L1110)和[对应展开分支](../../wen/history/wen4-archive/crates/daoli-wen4-elab/src/elab.rs#L2640)可得到「对任意 x，由 P(x) 可得存在 y 使 P(y)」。[现成例子](../../wen/history/wen4-archive/crates/daoli-wen4-elab/tests/corpus_tests.rs#L1182)分别检查「同蕴者」和「所见」的存在见证。它们不足以证明人换了以后，欲求对象会跟着换。这是源码检查和纸面反例，本轮没有把「我所欲」送入该分支，也未发现原生解析器把它错译的实测证据。
 
 [文4处置表](../design/nature-of-wen/30-wen4-vs-v5-disposition.zh.md)与[归档说明](../../wen/history/wen4-archive/README.md)区分保留的目标层、兼容用展开器、已归档执行器和原生路径。旧执行遗漏账不能算到今天的原生引擎头上，原生证明也不能反向担保旧文4每句保真。
 

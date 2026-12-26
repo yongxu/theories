@@ -46,7 +46,7 @@
 
 ### 2.3 两项实证检验规则
 
-1. **检验 1（现役引擎 `sitop_cli.mjs`）：** 对每条原文执行 `node --no-maglev wen/scripts/sitop_cli.mjs abduce <text> --json`（已核实 [`wen/scripts/sitop_cli.mjs`](../../../wen/scripts/sitop_cli.mjs#L455-L470) 参数：自由文本流经 `daoli_cgg_wasm.wasm` Op 18 `prose_s2`），记录 `unit_id`、`epistemic`、`fiber_kind`、`ops`、`carriers`/`debts` 数、`unmapped_tokens`、`dropped_terms` 与是否给出 `定`。
+1. **检验 1（现役引擎 `sitop_cli.mjs`）：** 对每条原文执行 `node --no-maglev wen/scripts/sitop_cli.mjs abduce <text> --json`（已核实 [`wen/scripts/sitop_cli.mjs`](../../../history/wen-legacy-archive-20261226/scripts/sitop_cli.mjs#L455-L470) 参数：自由文本流经 `daoli_cgg_wasm.wasm` Op 18 `prose_s2`），记录 `unit_id`、`epistemic`、`fiber_kind`、`ops`、`carriers`/`debts` 数、`unmapped_tokens`、`dropped_terms` 与是否给出 `定`。
 2. **检验 2（严格零模板 `ONE-WEN` 规则 8 准入审计）：** 使用确定性左至右最长匹配分词（`split_wen_op_word` 风格，无回溯、无模板、无外加 `Prior₀` 或 `Alt(w_t)`），依次判定：
    - **(a) 无歧义类型映射（`未`）：** 存在未入表非结构词元，或整句无法解析为任何 `wen_op_v0` EBNF 类型化子句（`0` 条 EBNF 子句）；
    - **(b) 无标点多覆盖（`缺`）：** 标点数 `punct_count == 0` 且长度 `>= 4` 字（容许多个断句切分）；

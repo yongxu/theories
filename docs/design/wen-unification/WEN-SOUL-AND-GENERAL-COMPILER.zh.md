@@ -2,7 +2,7 @@
 
 > **状态：正典定案（2026-12-21）。** 基线为 `main` 提交 `4d25579484`，改前完整现场已保护至只读抢救锚点 `refs/salvage/wen-pre-generalize-1221`。
 >
-> **来历与证据地位。** 本文据 Codex 会话 `01a29717` 全部 **21 轮用户输入**（2026-12-21T05:34Z–15:20Z 两段 rollout 记录）逐轮审计，并对照 `5ddf770f..4d255794` 提交史、[`wen/crates/daoli-wen-skin/src/classical/`](../../../wen/crates/daoli-wen-skin/src/classical/mod.rs)、`daoli-wen-kernel`、`daoli-wen-ti` 与 [`wen/web/`](../../../wen/web/README.md) 实码逐项核对而成。本文与 [`ONE-WEN.zh.md`](ONE-WEN.zh.md)（架构总纲：“境 Γ ⊢ 路 p : 结论 C”与八项底座不变量）、[`CLASSICAL.md`](../../../wen/crates/daoli-wen-skin-legacy/CLASSICAL.md) / [`CLASSICAL-NOTATION.md`](../../../wen/crates/daoli-wen-skin-legacy/CLASSICAL-NOTATION.md)（第一、二层文言签名皮）相衔接，并正式冻结 [`ART.zh.md`](../../../wen/history/wen-skin-art-archive/ART.zh.md) 所记单域原型。
+> **来历与证据地位。** 本文据 Codex 会话 `01a29717` 全部 **21 轮用户输入**（2026-12-21T05:34Z–15:20Z 两段 rollout 记录）逐轮审计，并对照 `5ddf770f..4d255794` 提交史、[`wen/crates/daoli-wen-skin/src/classical/`](../../../wen/crates/daoli-wen-skin/src/classical/mod.rs)、`daoli-wen-kernel`、`daoli-wen-ti` 与 [`wen/web/`](../../../wen/web/README.md) 实码逐项核对而成。本文与 [`ONE-WEN.zh.md`](ONE-WEN.zh.md)（架构总纲：“境 Γ ⊢ 路 p : 结论 C”与八项底座不变量）、[`CLASSICAL.md`](../../../history/wen-legacy-archive-20261226/crates/daoli-wen-skin-legacy/CLASSICAL.md) / [`CLASSICAL-NOTATION.md`](../../../history/wen-legacy-archive-20261226/crates/daoli-wen-skin-legacy/CLASSICAL-NOTATION.md)（第一、二层文言签名皮）相衔接，并正式冻结 [`ART.zh.md`](../../../wen/history/wen-skin-art-archive/ART.zh.md) 所记单域原型。
 
 ---
 
@@ -46,7 +46,7 @@
 - **“以文言为骨，以数学为理，中英数符号平等混用。”**（Turn 17）
   - 数学符号与文言之字本质上都是符号；
   - 通用正式表层以文言句法为骨架，同时将**文言、现代汉语、英文标识符、希腊字母与数学符号（`→`、`↦`、`∘`、`∀`、`∃`、`λ`、`=`、`+`、`×`、圆括号等）**平等纳入同一套词法与文法，使懂文言、现代中文、英文或数学的人皆可无障碍读写，而不被人为禁字符隔离。
-  - *(注：第一/二层纯汉字无括号签名皮 [`CLASSICAL.md`](../../../wen/crates/daoli-wen-skin-legacy/CLASSICAL.md) 仍作为严格受控视图完整保留，与通用多文字作者层并行共存、同归单一核心 AST 与 `FaceId`/`RootId`。)*
+  - *(注：第一/二层纯汉字无括号签名皮 [`CLASSICAL.md`](../../../history/wen-legacy-archive-20261226/crates/daoli-wen-skin-legacy/CLASSICAL.md) 仍作为严格受控视图完整保留，与通用多文字作者层并行共存、同归单一核心 AST 与 `FaceId`/`RootId`。)*
 
 ### 2.4 无需修改编译器的四层自扩展体系（Turns 17–21）
 

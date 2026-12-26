@@ -156,11 +156,11 @@ python3 -B wen/bridges/replay_reading.py --build --input-json wen/web/reading-do
 
 有一个可以回到原处重放的失败。在基线 `3e8dcc4049` 的 [比较工作台](../../wen/web/living_workbench.mjs) 中，原文与骨架一起送出。[比较函数](../../wen/web/living_worker_ops.mjs)使用骨架。用 [`drain_pond_vs_rl_proxy` 预设](../../wen/web/living_content.mjs)，令原生比较器不可用，清空左边骨架、右边不动，仍返回预设的 `OPERATOR_ISOMORPHIC` 和正见证。此时总体信任标记为 `S2_UNTRUSTED_SKETCH`。这是直接调用工作线程函数的结果，没有验证浏览器是否允许所有操作，不能推成数学核接受了假证明。
 
-现在[比较回归](../../wen/tests/test_living_reconsider.mjs)把这一次清空、只改原文、迟到回包和更换证明来源分开重放。[原生用例](../../wen/tests/test_web_ide_living_v1.mjs)还试了只删句号和缺一项赋值。空的算子对应表可能通过结构检查。求值器也可能把缺变量当成假。前者不能支持结构相同，后者不能充当分叉反例。页面对这两种输入都撤下相应结论。
+现在[比较回归](../../wen/tests/test_living_reconsider.mjs)把这一次清空、只改原文、迟到回包和更换证明来源分开重放。[原生用例](../../history/wen-legacy-archive-20261226/tests/test_web_ide_living_v1.mjs)还试了只删句号和缺一项赋值。空的算子对应表可能通过结构检查。求值器也可能把缺变量当成假。前者不能支持结构相同，后者不能充当分叉反例。页面对这两种输入都撤下相应结论。
 
 草稿、读者对照过的文字、实际送检的图各有来历。预设只提供起稿材料，比较用本次两张图。结构核验只及载体、角色、算子、极性与边的对应。两边能否各自成立要另查，也不能由此断言两句同义。
 
-另一处在[《文》工作台](../../wen/web/wen4_workbench.mjs)。用复合求导原稿，改问句、改前面的定义或换证明正文，定理名都能原封不动。显示历史肯定须认出完整对照稿和台账里的原句。改名也不能把「尚未形式化」升级成已核验。[归图复核](../../wen/crates/daoli-wen4-goal/src/lib.rs)另有一个反例。两座桥先后声明，目标写「依另桥，必得平滑下降」。改动另桥所验的桩，结论里的「平滑下降」仍会指向第一座。现按「依」明指的名字找桥，再核对证书中的宿主和见证。单独比对底层目标仍然不足。即便元数据匹配，这条历史模板也没有证明原句。
+另一处在[《文》工作台](../../wen/web/wen4_workbench.mjs)。用复合求导原稿，改问句、改前面的定义或换证明正文，定理名都能原封不动。显示历史肯定须认出完整对照稿和台账里的原句。改名也不能把「尚未形式化」升级成已核验。[归图复核](../../history/wen-legacy-archive-20261226/crates/daoli-wen4-goal/src/lib.rs)另有一个反例。两座桥先后声明，目标写「依另桥，必得平滑下降」。改动另桥所验的桩，结论里的「平滑下降」仍会指向第一座。现按「依」明指的名字找桥，再核对证书中的宿主和见证。单独比对底层目标仍然不足。即便元数据匹配，这条历史模板也没有证明原句。
 
 这一问也适用于[源码凭据](../../mirror/verifiers/second_checker/__init__.py)。[同一份 Lean 源码](../../formal/Dao/Core/Kernel/Observation.lean)里，`Observation.Shared` 说的是挪动一个单元后仍合格，`Observation.Response.Shared` 问的是能否凭读数选出共同行动。只认末尾的 `Shared` 就会错取前一条。现在限定名须完整匹配，短名有歧义就停。若命题里有 `let`，还要越过局部赋值读到最后一句。[回归用例](../../mirror/tests/test_second_checker.py)把「更快」改成「更慢」，摘要随之改变。这一步核对源码片段，命题的类型和推导由 Lean 检查。
 

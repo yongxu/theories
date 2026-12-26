@@ -79,7 +79,7 @@ These are not ours, but the repository records that their makers released them u
 
 ## Inside compiled files
 
-[`daoli_kernel_wasm.wasm`](../wen/web/dist/daoli_kernel_wasm.wasm) contains compiled parts of the Rust standard library. The PDF figures in [`unified-dynamics-lab`](../empirical/synthetic/unified-dynamics-lab/) embed parts of the DejaVu and STIX fonts. No terms for either are recorded here. Mathlib and the other Lean libraries are downloaded when you build; no copy is kept in the repository.
+[`daoli_kernel_wasm.wasm`](../history/wen-legacy-archive-20261226/web/dist/daoli_kernel_wasm.wasm) contains compiled parts of the Rust standard library. The PDF figures in [`unified-dynamics-lab`](../empirical/synthetic/unified-dynamics-lab/) embed parts of the DejaVu and STIX fonts. No terms for either are recorded here. Mathlib and the other Lean libraries are downloaded when you build; no copy is kept in the repository.
 
 ## People's own words
 

@@ -244,7 +244,7 @@
 
 **数。** 展开器用到的 978 个名字里，959 个文言皮说不出。〔测量线提交 `ed366a3196` 的说明；数字由 `PORT` 的 `tests/ledger.rs` 打印，未进台账 JSON〕占位名图例按作用域共 990 行：`W4Adt_*`（含构造子、递归子）308，`w4_proj_*` 228，`W4Rec_*` 213，`w4_thm_*` 18，`w4_open_op_*` 14，`w4_dep_fn_*` 12，`W4Stage*` 12，`w4_pred_*` 7，其余是前置库的 ASCII 名（`DNat`、`DLe`、`dsrat_add`…）。〔台账：占位名图例；脚本〕
 
-**为什么说不出。** 文言皮只收「非空、全是汉字、不是关键字」的名字（`Lexicon::sayable`，[`classical/lexer.rs`](../../../wen/crates/daoli-wen-skin-legacy/src/lexer.rs) 281–283）；登记表另拒非原子、已被占用的名字（`PORT src/measure.rs` `Namer::name`，515–550）。展开器给核常量起的名字全是 ASCII 编号（上面那些前缀）。〔读码〕
+**为什么说不出。** 文言皮只收「非空、全是汉字、不是关键字」的名字（`Lexicon::sayable`，[`classical/lexer.rs`](../../../history/wen-legacy-archive-20261226/crates/daoli-wen-skin-legacy/src/lexer.rs) 281–283）；登记表另拒非原子、已被占用的名字（`PORT src/measure.rs` `Namer::name`，515–550）。展开器给核常量起的名字全是 ASCII 编号（上面那些前缀）。〔读码〕
 
 **汉字名其实在展开器手里。** 记录、字段、类型、构造子、定义都以源里的汉字名为键：`records`（`RecordInfo.fields` 是「字段名、字段类型名、投影号」）、`adts`（`AdtInfo.ctors` 带名字）、`defs`、`dep_fns`（`E4 elab.rs` 303–316 的 `RecordInfo`、`AdtInfo`，及 `Elaborator` 的字段）。但 `ElabReport` 不交出这张对应表；测量线的 `zh_map` 只拿得到前置库的 17 个表层名、定理名、传闻和立向（`PORT src/measure.rs` `add_report`，755–770）。〔读码〕
 
@@ -264,7 +264,7 @@
 
 ### 6.1 `闭蕴破证`
 
-- **写下的。** `.wen4` 语料里**没有**这条。它是原生条目（[`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz) 122 行），文言皮的句子见 [`CLASSICAL.md`](../../../wen/crates/daoli-wen-skin-legacy/CLASSICAL.md) §13.1。`.wen4` 里最近的是 [`文理四律.wen4`](../../../wen/history/wen4-archive/wen4-li/文理四律.wen4) 52 行：「凡窗属里域至表域之映、命属里域至然否之映，若表里如一以窗与命，则非有裂蕴见证以窗与命。」〔读码〕
+- **写下的。** `.wen4` 语料里**没有**这条。它是原生条目（[`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz) 122 行），文言皮的句子见 [`CLASSICAL.md`](../../../history/wen-legacy-archive-20261226/crates/daoli-wen-skin-legacy/CLASSICAL.md) §13.1。`.wen4` 里最近的是 [`文理四律.wen4`](../../../wen/history/wen4-archive/wen4-li/文理四律.wen4) 52 行：「凡窗属里域至表域之映、命属里域至然否之映，若表里如一以窗与命，则非有裂蕴见证以窗与命。」〔读码〕
 - **核今天查的。** 原生条目：写下的那一句，两个检查器都查过，与 Dao 的 `agreeRefutesClosedCert` 有机器核验的桥（ROUTE 日志 12:31）。`.wen4` 那句：`∀ (甲 乙 : 型₀) (丙 : 甲 → 乙) (丁 : 甲 → 然否) (戊 己 : 理境), ((戊 → ¬己) ∧ 戊) → ¬己`，骨架。〔台账：陈述表〕
 - **差距。** 原生一侧没有差距；`.wen4` 一侧是恒真式，`表里如一`、`裂蕴见证` 都没进核。
 - **要改什么。** 不是改这条，而是让 `文理四律.wen4` 对着主干库展开：`表里如一` 解析到原生的 `闭`，`裂蕴见证` 解析到原生的 `裂蕴`，读法认 `X以甲与乙` 为应用。这要库（已有）加读法（要改），也就是 ROUTE 阶段 4「展开器改为对着主干库展开」的第一例。
