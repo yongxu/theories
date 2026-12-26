@@ -19,7 +19,13 @@ Reasons and the later design: formal/Dao/Alignment/Governance/PROPOSAL-MISSING-S
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from pathlib import Path
+import sys
 from typing import Any
+
+from . import gov_exec_wasm_runtime as _gov_wasm
+
+VALID_EXEC_BACKENDS = frozenset({"auto", "wasm", "python"})
 
 VALID_AVAILABILITY_KINDS = frozenset({
     "free", "lockedBy", "probeLocked", "uncertain", "consumedBy",
@@ -742,12 +748,89 @@ def gov_step(s: GovRuntimeState, a: GovAction) -> GovStepResult:
     return _reject(s, f"unknown_action_kind:{k}")
 
 
-class SovereignGovernanceGuard:
-    """Stateful deterministic operational guard matching `SovereignGovernance.lean`."""
+def gov_step_authoritative(
+    s: GovRuntimeState,
+    a: GovAction,
+    *,
+    backend: str = "auto",
+    wasm_path: str | Path | None = None,
+    shadow_parity: bool = True,
+) -> tuple[GovStepResult, dict[str, Any]]:
+    """Execute one governance step, using `daoli_verified_gov_exec.wasm` authoritatively.
 
-    def __init__(self, initial_state: GovRuntimeState) -> None:
+    Modes:
+    - `"auto"`: use `daoli_verified_gov_exec.wasm` authoritatively whenever the manifest-verified
+      `.wasm` exists on disk (or `wasm_path` / `DAOLI_VERIFIED_GOV_EXEC_WASM` is set); fall back
+      to pure-Python `gov_step` only when no `.wasm` artifact is present and no override was
+      requested, honestly reporting `verified_wasm_used = False`.
+    - `"wasm"`: require `daoli_verified_gov_exec.wasm`; fail closed if missing or mismatched.
+    - `"python"`: execute pure-Python reference `gov_step` directly.
+    """
+    if backend not in VALID_EXEC_BACKENDS:
+        return _reject(s, f"invalid_backend:{backend}"), {
+            "engine": "invalid_backend_fail_closed",
+            "verified_wasm_used": False,
+            "lean_compiled_wasm_checked": False,
+            "rust_formal_refinement_proved": False,
+            "wasm_code": 0,
+            "shadow_parity_checked": False,
+            "shadow_parity_ok": False,
+            "manifest_sha256": "",
+            "error": f"invalid_backend:{backend}",
+        }
+    if backend == "python":
+        return gov_step(s, a), {
+            "engine": "python_reference",
+            "verified_wasm_used": False,
+            "lean_compiled_wasm_checked": False,
+            "rust_formal_refinement_proved": False,
+            "wasm_code": None,
+            "shadow_parity_checked": False,
+            "shadow_parity_ok": None,
+            "manifest_sha256": "",
+            "error": None,
+        }
+    res, telemetry = _gov_wasm.verified_wasm_gov_step(
+        s,
+        a,
+        sg_mod=sys.modules[__name__],
+        wasm_path=wasm_path,
+        shadow_parity=shadow_parity,
+    )
+    if res is not None:
+        return res, telemetry
+    if backend == "wasm":
+        err = f"daoli_verified_gov_exec_wasm_missing ({_gov_wasm.BUILD_HINT})"
+        tel = dict(telemetry)
+        tel["engine"] = "verified_wasm_fail_closed"
+        tel["wasm_code"] = 0
+        tel["error"] = err
+        return _reject(s, err), tel
+    return gov_step(s, a), telemetry
+
+
+class SovereignGovernanceGuard:
+    """Stateful deterministic operational guard matching `SovereignGovernance.lean`.
+
+    Defaults to `backend="auto"`, using Lean-compiled `daoli_verified_gov_exec.wasm`
+    authoritatively when built on disk (with shadow parity against pure-Python `gov_step`),
+    and falling back honestly to pure Python when the gitignored `.wasm` is absent locally.
+    """
+
+    def __init__(
+        self,
+        initial_state: GovRuntimeState,
+        *,
+        backend: str = "auto",
+        wasm_path: str | Path | None = None,
+        shadow_parity: bool = True,
+    ) -> None:
         self._state = initial_state
         self._history: list[GovStepResult] = []
+        self._backend = backend
+        self._wasm_path = wasm_path
+        self._shadow_parity = shadow_parity
+        self._last_telemetry: dict[str, Any] | None = None
 
     @property
     def state(self) -> GovRuntimeState:
@@ -757,11 +840,39 @@ class SovereignGovernanceGuard:
     def history(self) -> tuple[GovStepResult, ...]:
         return tuple(self._history)
 
+    @property
+    def backend(self) -> str:
+        return self._backend
+
+    @property
+    def last_telemetry(self) -> dict[str, Any] | None:
+        return None if self._last_telemetry is None else dict(self._last_telemetry)
+
     def v5_fence_enabled(self) -> bool:
+        if self._backend not in VALID_EXEC_BACKENDS:
+            return False
+        if self._backend == "python":
+            return v5_fence_enabled(self._state)
+        enabled, telemetry = _gov_wasm.verified_wasm_v5_fence_enabled(
+            self._state,
+            wasm_path=self._wasm_path,
+        )
+        self._last_telemetry = telemetry
+        if enabled is not None:
+            return enabled
+        if self._backend == "wasm":
+            return False
         return v5_fence_enabled(self._state)
 
     def step(self, action: GovAction) -> GovStepResult:
-        res = gov_step(self._state, action)
+        res, telemetry = gov_step_authoritative(
+            self._state,
+            action,
+            backend=self._backend,
+            wasm_path=self._wasm_path,
+            shadow_parity=self._shadow_parity,
+        )
+        self._last_telemetry = telemetry
         if res.accepted:
             self._state = res.state
         self._history.append(res)
