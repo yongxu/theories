@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `374`
-- Axiom tiers: `239` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `106` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `94` `spine`, `259` `extension`, `12` `quarantined`, `9` `tooling`
+- Total `.lean` files under `formal/Dao/`: `380`
+- Axiom tiers: `239` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `112` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `94` `spine`, `265` `extension`, `12` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `239` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `92`
@@ -241,6 +241,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Decision.InformationGap`](Dao/Analysis/Decision/InformationGap.lean) | Which future choices survive a finite message channel? | `gapZeroIffTickets` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.LearningCost`](Dao/Analysis/Decision/LearningCost.lean) | What does it cost to learn a rule one can already spell? | `misreadingIsBounded` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.ListenerLoss`](Dao/Analysis/Decision/ListenerLoss.lean) | What does a listener get wrong, and which part can the listener see? | `threeParts` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Decision.OnlineProphetStopping`](Dao/Analysis/Decision/OnlineProphetStopping.lean) | Static-Threshold Prophet Inequality, Almighty-Adversary Ceiling & One-Sample Calibration | `prophetHalfThresholdBound` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.PrivateRisk`](Dao/Analysis/Decision/PrivateRisk.lean) | How much costly action can a rare private return explain? | `feeBound` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.ProbeControl`](Dao/Analysis/Decision/ProbeControl.lean) | Noisy readings and actual completion on the integer line | `optimum` | Mathlib 3-ax | — | extension | `nanoda-v1` |
 | [`Dao.Analysis.Decision.RationalSupermartingale`](Dao/Analysis/Decision/RationalSupermartingale.lean) | Exact Rational Markov Supermartingales and Ville Bounds | `ratSupermartingaleVilleBound` | Mathlib 3-ax | — | extension | — |
@@ -256,6 +257,7 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
+| [`Dao.Analysis.Dynamics.ConservedNonUniqueness`](Dao/Analysis/Dynamics/ConservedNonUniqueness.lean) | Conservative Non-Uniqueness and Boundary-Patch Recovery | `conservedBoundaryNonUniquenessPrefixSplit` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.ContractionAndTracking`](Dao/Analysis/Dynamics/ContractionAndTracking.lean) | Dobrushin Contraction, Discrete Grönwall & Tracking Balls | `dobrushinContraction` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Dynamics.DescentAndInvariance`](Dao/Analysis/Dynamics/DescentAndInvariance.lean) | Smooth Descent, Overshoot Escape & Spherical Norm Invariance | `smoothStepDescent` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Dynamics.EligibilitySNR`](Dao/Analysis/Dynamics/EligibilitySNR.lean) | What a local eligibility state can recover from delayed scalar feedback | `snrLe` | Mathlib 3-ax | — | extension | — |
@@ -291,6 +293,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Geometry.ReturnDimension`](Dao/Analysis/Geometry/ReturnDimension.lean) | When a return experiment selects three directions | `dimension` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.SignalDimension`](Dao/Analysis/Geometry/SignalDimension.lean) | How many events can be distinguished by sending and receiving? | `capacity` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.SubspaceNonConcentration`](Dao/Analysis/Geometry/SubspaceNonConcentration.lean) | Finite-Dimensional Subspace Non-Concentration, Deletion Resilience & Iterative Residual Coverage | `nonConcentratedImpliesFrameLowerBound` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.WeisfeilerLemanBlindness`](Dao/Analysis/Geometry/WeisfeilerLemanBlindness.lean) | Weisfeiler-Leman Color Refinement Blindness and Higher-Order Tuple Escape | `wlRegularGraphUniform`, `c6VsTwoTrianglesWlPrefixSplit`, `triangleLiftBreaksWlSplit` | Mathlib 3-ax | — | extension | — |
 
 ### R1 Analysis · Logic
 
@@ -312,6 +315,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Probability.CorrelatedPreparation`](Dao/Analysis/Probability/CorrelatedPreparation.lean) | The sharp independence cost of one two-copy PBR table | `sharp` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.CountEvidence`](Dao/Analysis/Probability/CountEvidence.lean) | Counting hypotheses after one observation | `freeEnergyGapEqKl` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.Divergences`](Dao/Analysis/Probability/Divergences.lean) | Finite Probability, Divergences, Donsker–Varadhan Duality & Observational Obstructions | `klDivNonneg` | Mathlib 3-ax | — | spine | `nanoda-v3` |
+| [`Dao.Analysis.Probability.LogSobolevMixing`](Dao/Analysis/Probability/LogSobolevMixing.lean) | Discrete Modified Logarithmic Sobolev Contraction, Mixing Times, and Disconnected Chains | `mlsiIteratedKlDecay`, `mlsiPinskerTvDecay`, `mlsiMixingTimeBound`, `doeblinMinorizationImpliesEntropyContraction`, `twoStateSymmEntropyContraction`, `disconnectedChainNoMixingWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.NoisyHandoffThreshold`](Dao/Analysis/Probability/NoisyHandoffThreshold.lean) | Noisy Handoff Thresholds: Serial Chain Contraction, Broadcast Tree Reconstruction, and Deletion Blindness | `bscTvContractionExact`, `serialChainTvDecay`, `kestenStigumSnrRecursion`, `kestenStigumSharpWitness`, `deletionChannelPrefixSplit` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.PreparationOverlap`](Dao/Analysis/Probability/PreparationOverlap.lean) | What does an exclusion measurement force on the preparation? | `nCopyBound` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Probability.QuantitativeOntologyBoundary`](Dao/Analysis/Probability/QuantitativeOntologyBoundary.lean) | Quantitative Ontology Boundaries: Total-Variation Blindness, Mutation-Selection Thresholds, and Menu-Free Anomaly Detection | `quantitativeInternalBlindnessBound`, `externalPortTvGainNecessary`, `boundedMutationFiniteHorizonBound`, `positiveMutationOvertakeThreshold`, `bottomRightAnomalyVsConceptDichotomy` | Mathlib 3-ax | — | extension | — |
@@ -364,6 +368,7 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Learning.Neural.AttentionAndICL`](Dao/Learning/Neural/AttentionAndICL.lean) | Attention Mixing, Bigram Wall and In-Context Learning | `positionBlindAttentionBigramWall`, `linearAttentionEqOneStepGd` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.BooleanFourierSensitivity`](Dao/Learning/Neural/BooleanFourierSensitivity.lean) | Boolean Fourier Analysis, Coordinate Influence, and Low-Degree Sensitivity Walls | `walshOrthonormal`, `booleanFourierInversion`, `booleanParsevalIdentity`, `coordInfluenceEqSpectralSum`, `totalInfluenceEqSpectralDegree`, `lowDegreeInfluenceCeiling`, `dictatorVsParityInfluenceWitness`, `fourierSensitivityParamIndep` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.BoundedMemorySampleWall`](Dao/Learning/Neural/BoundedMemorySampleWall.lean) | Bounded-Memory Sample and Hypothesis Tradeoff Walls | `boundedMemoryCollisionPrefixSplit`, `boundedMemoryBayesErrorFloor`, `boundedMemoryKBitErrorFloor`, `boundedMemoryVsFullMemoryWitness`, `boundedMemoryTradeoffParamIndep` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.CompressionAndGrokking`](Dao/Learning/Neural/CompressionAndGrokking.lean) | Weight Decay, Parity Walls and Metastability | `decayStripsUnusedKeepsMargin`, `kXorZeroLinearGradientWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.CompressionBridge`](Dao/Learning/Neural/CompressionBridge.lean) | Parametric ε-Bridge, Readout Bisimulation and Surgical Resolution | `weightDecayReadoutConvergesToGivenQuotient`, `readoutBisimZeroIff` | Mathlib 3-ax | — | extension | — |
@@ -432,6 +437,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | When can one extra number recover a projected score? | `exactIff` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.ReflectiveAgency`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | Finite graph isolation, diagonal gaps, and bounded decision models | `threeCutValuationInvariance` | Mathlib 3-ax | 4× `mathlib_zero_axiom` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.SafeguardAuditWalls`](Dao/Alignment/Quantitative/SafeguardAuditWalls.lean) | Cryptographic Safeguard Audit Walls: Extraction, Censoring, Post-Hoc Lag & Disclosure (`验 ⊭` & `独 ⊭`) | `adaptiveProbeEvasionPrefixSplit` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Alignment.Quantitative.VerifierCompositionWalls`](Dao/Alignment/Quantitative/VerifierCompositionWalls.lean) | Verifier Composition Walls: Tolerance Drift, Translation Gaps & Unanchored Commitments (`验 ⊭` & `独 ⊭`) | `approxToleranceHidesTargetedSteer` | Mathlib 3-ax | — | extension | — |
 
 ### R3 Systemic · Quarantined
 

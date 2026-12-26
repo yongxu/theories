@@ -6,6 +6,7 @@ import Dao.Analysis.Geometry.SignalDimension
 import Dao.Analysis.Geometry.ReturnDimension
 import Dao.Analysis.Geometry.RenouNetwork
 import Dao.Analysis.Geometry.CoboundaryLocalTesting
+import Dao.Analysis.Geometry.WeisfeilerLemanBlindness
 import Dao.Analysis.Quantum.QuantumRelativeEntropy
 import Dao.Analysis.Quantum.QuantumEntropyBalance
 import Dao.Analysis.Quantum.ContactEcho
@@ -28,6 +29,7 @@ import Dao.Analysis.Probability.PreparationOverlap
 import Dao.Analysis.Probability.CorrelatedPreparation
 import Dao.Analysis.Probability.QuantitativeOntologyBoundary
 import Dao.Analysis.Probability.NoisyHandoffThreshold
+import Dao.Analysis.Probability.LogSobolevMixing
 import Dao.Analysis.Dynamics.Envelopes
 import Dao.Analysis.Dynamics.WillemsDissipative
 import Dao.Analysis.Dynamics.DescentAndInvariance
@@ -50,6 +52,7 @@ import Dao.Analysis.Dynamics.SymplecticPoisson
 import Dao.Analysis.Dynamics.FieldNoether
 import Dao.Analysis.Dynamics.SpectralBlanketCheeger
 import Dao.Analysis.Dynamics.MultiScaleSpectralBlanket
+import Dao.Analysis.Dynamics.ConservedNonUniqueness
 import Dao.Analysis.Quotients.QuantitativeLift
 import Dao.Analysis.Quotients.DeterministicQuotientBridge
 import Dao.Analysis.Quotients.AdaptiveQuotientRollout
@@ -76,6 +79,7 @@ import Dao.Analysis.Decision.ReadBudget
 import Dao.Analysis.Decision.SignalStructureVariational
 import Dao.Analysis.Decision.UnifiedCommunicationCost
 import Dao.Analysis.Decision.AdversarialViabilityGames
+import Dao.Analysis.Decision.OnlineProphetStopping
 import Dao.Analysis.Logic.AczelUniverse
 import Dao.Analysis.Logic.XingConsistency
 
