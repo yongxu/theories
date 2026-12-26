@@ -11,12 +11,5 @@ crate-type = ["rlib"]
 [dependencies]
 daoli-wen-skin = { path = "../daoli-wen-skin" }
 
-[dev-dependencies]
-# Test- and example-only: untrusted SMT oracle backend (`daoli-smt`) and exact
-# rational conversions (`daoli-core`). The library itself depends solely on
-# `daoli-wen-skin` (`#![no_std]` + `alloc`, zero floats, zero unsafe).
-daoli-smt = { path = "../daoli-smt" }
-daoli-core = { path = "../daoli-core" }
-
 [lints]
 workspace = true

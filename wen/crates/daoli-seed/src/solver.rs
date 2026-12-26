@@ -7,7 +7,7 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
-use daoli_core::json::Value as V;
+use crate::json::Value as V;
 
 use crate::bigrat::BigRat;
 use crate::canon::{CustomDefInfo, StratumTag};

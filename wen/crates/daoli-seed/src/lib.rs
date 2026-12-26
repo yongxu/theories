@@ -16,6 +16,7 @@ pub mod dag;
 pub mod diff_ring;
 pub mod endogenous_genesis;
 pub mod interval_f7;
+pub mod json;
 pub mod lex;
 pub mod live_engine;
 pub mod ops;
@@ -33,7 +34,7 @@ use alloc::collections::BTreeMap;
 use alloc::format;
 use alloc::string::ToString;
 use alloc::vec::Vec;
-use daoli_core::json::{self, Value as V};
+use crate::json::Value as V;
 
 use crate::analogy::{parse_analogy_from_wen, parse_single_group_wen, run_analogy, GroupSpec};
 use crate::canon::{

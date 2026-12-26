@@ -1,17 +1,8 @@
 # 闭蕴破证: look, read, verify, ask, answer
 
-## 1. The law, in the classical skin (printed from its checked nodes)
+## 1. The law, in the native skin (printed from its checked nodes)
 
-立律曰闭蕴破证。
-设阶甲。
-凡乙属甲阶之型，丙属自乙至乙至理境之映，丁属自乙至理境之映，戊、己属乙，
-若丙于戊与己且丁于戊且非于丁于己，
-凡庚属自乙至理境之映，
-若甲阶之闭于乙与丙与庚，
-令辛为若凡壬属乙，若庚于壬则丁于壬；则非于庚于戊；
-令壬为若凡癸属乙，若丁于癸则庚于癸；则庚于己；
-令癸为凡丑属乙，若丁于丑则庚于丑；
-则合于辛与合于壬与非于合于癸与凡丑属乙，若庚于丑则丁于丑。
+(出 律 藏 闭蕴破证|agree_refutes_closed_cert [u] (理) ([U : (型 u)] [Agree : (箭 U U 理境)] [PropU : (箭 U 理境)] [u1 : U] [u2 : U] [hAgree : (Agree u1 u2)] [hYes : (PropU u1)] [hNo : (非 (PropU u2))] [cert : (箭 U 理境)] [hClosed : ((@ 闭 u) U Agree cert)]) : (合 (箭 (全 ([x0 : U]) (箭 (cert x0) (PropU x0))) (非 (cert u1))) (合 (箭 (全 ([x1 : U]) (箭 (PropU x1) (cert x1))) (cert u2)) (非 (合 (全 ([x2 : U]) (箭 (PropU x2) (cert x2))) (全 ([x3 : U]) (箭 (cert x3) (PropU x3))))))))
 
 item C2-HORIZON#3 of unit C2-HORIZON [face d39bf3b15d7d], wall 理 (empty), 10 entries: U Agree PropU u1 u2 hAgree hYes hNo cert hClosed
 
@@ -91,17 +82,10 @@ limitation: the observation U : 型 零 fixes the universe, so what is recovered
     (出 律 藏 闭证之律|closed_cert_conditional (理) ([U : (型 零)] [Agree : (箭 U U 理境)] [PropU : (箭 U 理境)] [u1 : U] [u2 : U] [hAgree : (Agree u1 u2)] [hYes : (PropU u1)] [hNo : (非 (PropU u2))] [cert : (箭 U 理境)] [hClosed : ((@ 闭 零) U Agree cert)]) : (合 (箭 (全 ([x0 : U]) (箭 (cert x0) (PropU x0))) (非 (cert u1))) (合 (箭 (全 ([x1 : U]) (箭 (PropU x1) (cert x1))) (cert u2)) (非 (合 (全 ([x2 : U]) (箭 (PropU x2) (cert x2))) (全 ([x3 : U]) (箭 (cert x3) (PropU x3))))))) :=
       ((@ 闭蕴破证 零) U Agree PropU u1 u2 hAgree hYes hNo cert hClosed))
 
-in the classical skin:
+in the English native skin:
 
-立律曰闭证之律。
-凡甲属零阶之型，乙属自甲至甲至理境之映，丙属自甲至理境之映，丁、戊属甲，
-若乙于丁与戊且丙于丁且非于丙于戊，
-凡己属自甲至理境之映，
-若零阶之闭于甲与乙与己，
-令庚为若凡辛属甲，若己于辛则丙于辛；则非于己于丁；
-令辛为若凡壬属甲，若丙于壬则己于壬；则己于戊；
-令壬为凡癸属甲，若丙于癸则己于癸；
-则合于庚与合于辛与非于合于壬与凡癸属甲，若己于癸则丙于癸。
+(out lv hidden closed_cert_conditional|闭证之律 (li) ([U : (Type 0)] [Agree : (-> U U Prop)] [PropU : (-> U Prop)] [u1 : U] [u2 : U] [hAgree : (Agree u1 u2)] [hYes : (PropU u1)] [hNo : (Not (PropU u2))] [cert : (-> U Prop)] [hClosed : ((@ Closed 0) U Agree cert)]) : (And (-> (forall ([x0 : U]) (-> (cert x0) (PropU x0))) (Not (cert u1))) (And (-> (forall ([x1 : U]) (-> (PropU x1) (cert x1))) (cert u2)) (Not (And (forall ([x2 : U]) (-> (PropU x2) (cert x2))) (forall ([x3 : U]) (-> (cert x3) (PropU x3))))))) :=
+  ((@ agree_refutes_closed_cert 0) U Agree PropU u1 u2 hAgree hYes hNo cert hClosed))
 
 ## 6. Beside it, Lean
 
@@ -120,16 +104,7 @@ the Lean statement (the bridge's DaoStatement), and the Wen sentence of §1 side
         DaoEntry.hClosed U Agree PropU u1 u2 cert →
         DaoEntry.conclusion U Agree PropU u1 u2 cert
 
-    立律曰闭蕴破证。
-    设阶甲。
-    凡乙属甲阶之型，丙属自乙至乙至理境之映，丁属自乙至理境之映，戊、己属乙，
-    若丙于戊与己且丁于戊且非于丁于己，
-    凡庚属自乙至理境之映，
-    若甲阶之闭于乙与丙与庚，
-    令辛为若凡壬属乙，若庚于壬则丁于壬；则非于庚于戊；
-    令壬为若凡癸属乙，若丁于癸则庚于癸；则庚于己；
-    令癸为凡丑属乙，若丁于丑则庚于丑；
-    则合于辛与合于壬与非于合于癸与凡丑属乙，若庚于丑则丁于丑。
+    (出 律 藏 闭蕴破证|agree_refutes_closed_cert [u] (理) ([U : (型 u)] [Agree : (箭 U U 理境)] [PropU : (箭 U 理境)] [u1 : U] [u2 : U] [hAgree : (Agree u1 u2)] [hYes : (PropU u1)] [hNo : (非 (PropU u2))] [cert : (箭 U 理境)] [hClosed : ((@ 闭 u) U Agree cert)]) : (合 (箭 (全 ([x0 : U]) (箭 (cert x0) (PropU x0))) (非 (cert u1))) (合 (箭 (全 ([x1 : U]) (箭 (PropU x1) (cert x1))) (cert u2)) (非 (合 (全 ([x2 : U]) (箭 (PropU x2) (cert x2))) (全 ([x3 : U]) (箭 (cert x3) (PropU x3))))))))
 
 the ledger's usage cross-check, per conjunct, beside §2:
   conjunct 1     Lean hAgree hNo hClosed           Wen (A) hAgree hNo hClosed

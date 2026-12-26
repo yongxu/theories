@@ -14,7 +14,7 @@
 
 use std::collections::BTreeSet;
 
-use daoli_core::json::{self, Value as V};
+use daoli_seed::json::{self, Value as V};
 use daoli_seed::bigrat::BigRat;
 use daoli_seed::canon::{EpistemicVerdict, QueSubkind};
 use daoli_seed::causal_poset::{

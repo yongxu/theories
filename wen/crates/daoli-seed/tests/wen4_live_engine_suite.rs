@@ -10,7 +10,7 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use daoli_core::json::{self, Value as V};
+use daoli_seed::json::{self, Value as V};
 use daoli_seed::bigrat::BigRat;
 use daoli_seed::canon::{EpistemicVerdict, InfoPolarity, QueSubkind, StateRootSlot, WallTaint};
 use daoli_seed::coprod_cover::{

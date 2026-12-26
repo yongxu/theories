@@ -1,6 +1,6 @@
 //! Integration test suite for `daoli-seed` (ZERO story words, pure abstract symbols).
 
-use daoli_core::json::{self, Value as V};
+use daoli_seed::json::{self, Value as V};
 use daoli_seed::invoke_op;
 
 fn call(op: u32, body: &str) -> V {

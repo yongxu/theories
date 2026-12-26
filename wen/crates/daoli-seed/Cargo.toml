@@ -9,7 +9,6 @@ description = "Zero-cheat, no_std, zero-float SSOT Seed Engine for Classical Wen
 crate-type = ["rlib"]
 
 [dependencies]
-daoli-core = { path = "../daoli-core", default-features = false }
 
 [lints]
 workspace = true

@@ -1546,12 +1546,9 @@ class Phase4ArchitectureTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             atlas, formal = self._make_two_dyn_fixture(root)
-            skin_dir = atlas.parent / "crates" / "daoli-wen-skin-legacy"
-            lexer_path = skin_dir / "src" / "lexer.rs"
-            notation_path = skin_dir / "notation" / "trunk.tsv"
-            # Confirm daoli-wen-skin source files do not exist in temp dir
-            self.assertFalse(lexer_path.exists())
-            self.assertFalse(notation_path.exists())
+            snapshot_path = atlas / "classical_keywords_snapshot.json"
+            # Confirm classical_keywords_snapshot.json does not exist in temp dir
+            self.assertFalse(snapshot_path.exists())
             kw_empty = atlas_tool.load_classical_keywords(atlas)
             self.assertIsNone(kw_empty["schema_version"])
             self.assertEqual(kw_empty["keywords"], [])
@@ -1568,24 +1565,23 @@ class Phase4ArchitectureTest(unittest.TestCase):
             self.assertEqual(embedded["classical_keywords"]["keywords"], [])
             self.assertEqual(len(embedded["classical_presets"]), 4)
 
-            # Write synthetic lexer.rs (with comment trap + HTML/script chars) and trunk.tsv
-            # to confirm static read-only parsing ignores comments and safely escapes output.
-            lexer_path.parent.mkdir(parents=True, exist_ok=True)
-            lexer_path.write_text(
-                'pub const CLASSICAL_KEYWORDS: &[(Ck, &str)] = &[\n'
-                '    // (Ck::Ignored, "注释伪词"),\n'
-                '    (Ck::Forall, "凡"),\n'
-                '    (Ck::And, "且"),\n'
-                '    (Ck::Law, "<script>alert(1)</script>"),\n'
-                '];\n',
-                encoding="utf-8",
-            )
-            notation_path.parent.mkdir(parents=True, exist_ok=True)
-            notation_path.write_text(
-                "# comment header\n"
-                "合\t且\t且\t2\t0,1\t-\n"
-                "同\t关系\t同\t3\t1,2\t0=型1\n"
-                "XSS\t关系\t<img src=x>\t2\t0,1\t-\n",
+            # Write synthetic snapshot with HTML/script chars and duplicate keyword merging
+            # to confirm static read-only parsing safely escapes output.
+            snapshot_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": "daoli-wen-skin-static-v1",
+                        "bindings": [
+                            {"keyword": "凡", "role": "ck_forall", "category": "keyword", "source": "daoli_wen_skin_lexer", "sense_id": "daoli_wen_skin_lexer:Ck::Forall", "styles": ["lexer"]},
+                            {"keyword": "且", "role": "ck_and", "category": "keyword", "source": "daoli_wen_skin_lexer", "sense_id": "daoli_wen_skin_lexer:Ck::And", "styles": ["lexer"]},
+                            {"keyword": "且", "role": "notation:合", "category": "notation_且", "source": "daoli_wen_skin_notation", "sense_id": "daoli_wen_skin_notation:合:且", "styles": ["notation"]},
+                            {"keyword": "<script>alert(1)</script>", "role": "ck_law", "category": "keyword", "source": "daoli_wen_skin_lexer", "sense_id": "daoli_wen_skin_lexer:Ck::Law", "styles": ["lexer"]},
+                            {"keyword": "同", "role": "notation:同", "category": "notation_关系", "source": "daoli_wen_skin_notation", "sense_id": "daoli_wen_skin_notation:同:关系", "styles": ["notation"]},
+                            {"keyword": "<img src=x>", "role": "notation:XSS", "category": "notation_关系", "source": "daoli_wen_skin_notation", "sense_id": "daoli_wen_skin_notation:XSS:关系", "styles": ["notation"]},
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
                 encoding="utf-8",
             )
             res2 = atlas_tool.validate_atlas(atlas, formal)
@@ -1603,7 +1599,6 @@ class Phase4ArchitectureTest(unittest.TestCase):
                 kw2["keywords"],
                 sorted(["<img src=x>", "<script>alert(1)</script>", "且", "凡", "同"]),
             )
-            self.assertNotIn("注释伪词", kw2["keywords"])
             self.assertEqual(kw2["wenz_ir_mapping"]["凡"], "ck_forall")
             self.assertEqual(kw2["wenz_ir_mapping"]["同"], "notation:同")
             self.assertEqual(kw2["wenz_ir_mapping"]["<script>alert(1)</script>"], "ck_law")
@@ -1636,9 +1631,8 @@ class Phase4ArchitectureTest(unittest.TestCase):
             "浅近说理体 (sanwen)",
             "经说双层体 (jingshuo)",
             "不在浏览器中运行 Lean 或 WASM",
-            "CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin-legacy --test classical_gates",
-            "wen/crates/daoli-wen-skin-legacy/src/lexer.rs",
-            "wen/crates/daoli-wen-skin-legacy/notation/trunk.tsv",
+            "CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin",
+            "wen/atlas/classical_keywords_snapshot.json",
         ):
             self.assertIn(marker, html_out)
         for retired in (

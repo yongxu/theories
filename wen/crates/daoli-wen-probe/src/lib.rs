@@ -2,7 +2,7 @@
 //! counterexample synthesizer, and untrusted-oracle pure-`理` certifier.
 //!
 //! Strictly one-way dependency on `daoli-wen-skin`: the compiler core never
-//! depends on `daoli-wen-probe`, `daoli-smt`, or `daoli-core`.
+//! depends on `daoli-wen-probe`.
 //!
 //! - [`grammar_runtime`]: `FocusStack` (`临`/`其`), `SitOpRoleFrame`,
 //!   `GradableDriftTracker` (`度`/`阈`/`移`/`顺`) over exact `i128` rationals
@@ -13,7 +13,8 @@
 //!   zero-axiom Lean 4 witnesses.
 //! - [`oracle`]: Untrusted search + tiny checked certificate pipeline
 //!   ([`CounterexampleOracle`], [`certify_oracle_candidate`],
-//!   [`FiniteExhaustiveOracle`], [`JsonCandidateOracle`]).
+//!   [`ExactLinearRationalOracle`], [`FiniteExhaustiveOracle`],
+//!   [`JsonCandidateOracle`]).
 //!
 //! Strict crate invariants: `#![no_std]` + `alloc`, `#![forbid(unsafe_code)]`,
 //! zero floating-point arithmetic.
@@ -43,5 +44,6 @@ pub use grammar_runtime::{
 };
 pub use oracle::{
     certify_oracle_candidate, run_oracle_and_certify, CertifiedVerdict, CounterexampleOracle,
-    FiniteExhaustiveOracle, JsonCandidateOracle, OracleCandidate, OracleOutcome, OracleQuery,
+    ExactLinearRationalOracle, FiniteExhaustiveOracle, JsonCandidateOracle, OracleCandidate,
+    OracleOutcome, OracleQuery,
 };

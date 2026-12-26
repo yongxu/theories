@@ -1,11 +1,11 @@
 //! Tests for the untrusted oracle + tiny pure-`理` certifier pipeline.
 //!
 //! Covers:
-//! (a) Real `daoli-smt` `QF_LRA` counterexamples (`ThresholdDriftInvalidation`,
-//!     `LinearMarginExhaustion`, `MonotoneScaleContradiction`) certified
-//!     `BeiCertified` with real encoded coordinates/digits in `.gwen`
-//!     (`wall_bits == 0`, `dual_edition_verified == true`, zero `立据`, zero
-//!     dummy `true ≠ false`).
+//! (a) Exact linear-rational (`ExactLinearRationalOracle`) counterexamples
+//!     (`ThresholdDriftInvalidation`, `LinearMarginExhaustion`,
+//!     `MonotoneScaleContradiction`) certified `BeiCertified` with real encoded
+//!     coordinates/digits in `.gwen` (`wall_bits == 0`,
+//!     `dual_edition_verified == true`, zero `立据`, zero dummy `true ≠ false`).
 //! (b) Adversarial `LyingOracle` returning bogus candidates that do NOT violate
 //!     each query MUST be rejected as `CandidateRejected`.
 //! (c) `BudgetExceeded` and `Exhausted` MUST return `WeiUnresolved` (`未`).
@@ -15,28 +15,12 @@
 //! (f) Source hygiene: zero float types / `unsafe` tokens in `src/oracle/*.rs` and
 //!     `[dependencies]` in `Cargo.toml` untouched.
 
-use std::collections::BTreeMap;
-
-use daoli_core::rat::Rat;
-use daoli_smt::budget::SolverBudget;
-use daoli_smt::cdcl::{solve_smt, SmtOutcome};
-use daoli_smt::expr::{SmtExpr, Sort};
 use daoli_wen_probe::{
     certify_oracle_candidate, run_oracle_and_certify, CertifiedVerdict, CounterexampleOracle,
-    ExactRat, FiniteExhaustiveOracle, GradableVerdict, JsonCandidateOracle,
-    NonCommutingGeneratorsWitness, OracleCandidate, OracleOutcome, OracleQuery,
-    PrefixSplitMonitorFailureWitness, ThresholdBand,
+    ExactLinearRationalOracle, ExactRat, FiniteExhaustiveOracle, GradableVerdict,
+    JsonCandidateOracle, NonCommutingGeneratorsWitness, OracleCandidate, OracleOutcome,
+    OracleQuery, PrefixSplitMonitorFailureWitness, ThresholdBand,
 };
-
-fn exact_to_smt(r: ExactRat) -> Rat {
-    Rat::from_strings_normalized(&r.num().to_string(), &r.den().to_string()).unwrap()
-}
-
-fn smt_to_exact(r: &Rat) -> ExactRat {
-    let n: i128 = r.num_string().parse().unwrap();
-    let d: i128 = r.den_string().parse().unwrap();
-    ExactRat::new(n, d).unwrap()
-}
 
 fn assert_bei_pure_li_non_vacuous(verdict: &CertifiedVerdict, must_contain: &[&str]) -> String {
     match verdict {
@@ -80,7 +64,7 @@ fn assert_bei_pure_li_non_vacuous(verdict: &CertifiedVerdict, must_contain: &[&s
 }
 
 // ============================================================================
-// (a) Real `daoli-smt` QF_LRA counterexamples certified pure-`理`
+// (a) Exact linear-rational (`ExactLinearRationalOracle`) counterexamples
 // ============================================================================
 
 #[test]
@@ -90,30 +74,22 @@ fn smt_threshold_drift_fractional_gap_certified_pure_li() {
     let to_band = ThresholdBand::new(ExactRat::new(41, 7).unwrap(), ExactRat::new(53, 7).unwrap());
     let query = OracleQuery::ThresholdDriftInvalidation { from_band, to_band };
 
-    let mut sorts = BTreeMap::new();
-    sorts.insert(String::from("x"), Sort::Real);
-    let x = SmtExpr::Var(String::from("x"));
-    let formula = SmtExpr::And(vec![
-        SmtExpr::Gt(Box::new(x.clone()), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(17, 3).unwrap())))),
-        SmtExpr::Lt(Box::new(x), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(41, 7).unwrap())))),
-    ]);
-    let mut budget = SolverBudget::default();
-    let SmtOutcome::Sat(model) = solve_smt(&formula, &sorts, &mut budget).unwrap() else {
-        panic!("expected SAT from daoli-smt");
+    let mut oracle = ExactLinearRationalOracle::new();
+    let OracleOutcome::Candidate(cand) = oracle.search(&query) else {
+        panic!("expected Candidate from ExactLinearRationalOracle");
     };
-    let state = smt_to_exact(model.rats.get("x").unwrap());
-    assert!(state.den() > 1, "witness in (17/3, 41/7) must be non-integer fractional rational, got {state}");
+    let OracleCandidate::ThresholdDriftInvalidation { state, .. } = &cand else {
+        panic!("expected ThresholdDriftInvalidation candidate");
+    };
+    assert!(
+        state.den() > 1,
+        "witness in (17/3, 41/7) must be non-integer fractional rational, got {state}"
+    );
+    let state_compact = state.to_compact_string();
 
-    let cand = OracleCandidate::ThresholdDriftInvalidation {
-        state,
-        from_step: 0,
-        to_step: 1,
-        from_verdict: GradableVerdict::Ding,
-        to_verdict: GradableVerdict::Bei,
-    };
     let verdict = certify_oracle_candidate(&query, &cand);
     let gwen = assert_bei_pure_li_non_vacuous(&verdict, &["数位", "判度", "度判", "位接"]);
-    assert!(gwen.contains(&state.to_compact_string()));
+    assert!(gwen.contains(&state_compact));
     assert!(gwen.contains("17/3"));
     assert!(gwen.contains("41/7"));
 }
@@ -129,42 +105,8 @@ fn smt_linear_margin_exhaustion_large_steps_certified_pure_li() {
         max_steps,
     };
 
-    let mut sorts = BTreeMap::new();
-    sorts.insert(String::from("initial"), Sort::Real);
-    sorts.insert(String::from("drain"), Sort::Real);
-    sorts.insert(String::from("final_r"), Sort::Real);
-    let init = SmtExpr::Var(String::from("initial"));
-    let drain = SmtExpr::Var(String::from("drain"));
-    let final_r = SmtExpr::Var(String::from("final_r"));
-    let survive_cost = exact_to_smt(cost).mul(&Rat::integer(9_999));
-    let exact_drain = exact_to_smt(cost).mul(&Rat::integer(10_000));
-    let f_lit = SmtExpr::RatLit(exact_to_smt(floor));
-
-    let formula = SmtExpr::And(vec![
-        SmtExpr::Gt(
-            Box::new(init.clone()),
-            Box::new(SmtExpr::Add(vec![f_lit.clone(), SmtExpr::RatLit(survive_cost)])),
-        ),
-        SmtExpr::Eq(Box::new(drain.clone()), Box::new(SmtExpr::RatLit(exact_drain))),
-        SmtExpr::Eq(
-            Box::new(final_r.clone()),
-            Box::new(SmtExpr::Sub(Box::new(init), Box::new(drain))),
-        ),
-        SmtExpr::Lt(Box::new(final_r), Box::new(f_lit)),
-    ]);
-
-    let mut budget = SolverBudget::default();
-    let SmtOutcome::Sat(model) = solve_smt(&formula, &sorts, &mut budget).unwrap() else {
-        panic!("expected SAT from daoli-smt");
-    };
-    let initial_reserve = smt_to_exact(model.rats.get("initial").unwrap());
-    let cand = OracleCandidate::LinearMarginExhaustion {
-        initial_reserve,
-        cost_per_step: cost,
-        steps: 10_000,
-        claimed_final_reserve: None,
-    };
-    let verdict = certify_oracle_candidate(&query, &cand);
+    let mut oracle = ExactLinearRationalOracle::new();
+    let verdict = run_oracle_and_certify(&mut oracle, &query);
     let gwen = assert_bei_pure_li_non_vacuous(&verdict, &["数位", "判度", "位加", "度判", "位接"]);
     assert!(gwen.contains("steps = 10000"));
     assert!(gwen.contains("17/3"));
@@ -178,33 +120,19 @@ fn smt_monotone_scale_contradiction_certified_pure_li() {
         max_state: Some(ExactRat::new(41, 7).unwrap()),
     };
 
-    let mut sorts = BTreeMap::new();
-    sorts.insert(String::from("x"), Sort::Real);
-    sorts.insert(String::from("y"), Sort::Real);
-    let x = SmtExpr::Var(String::from("x"));
-    let y = SmtExpr::Var(String::from("y"));
-    let formula = SmtExpr::And(vec![
-        SmtExpr::Ge(Box::new(x.clone()), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(17, 3).unwrap())))),
-        SmtExpr::Le(Box::new(x), Box::new(y.clone())),
-        SmtExpr::Le(Box::new(y), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(41, 7).unwrap())))),
-    ]);
-    let mut budget = SolverBudget::default();
-    let SmtOutcome::Sat(model) = solve_smt(&formula, &sorts, &mut budget).unwrap() else {
-        panic!("expected SAT from daoli-smt");
+    let mut oracle = ExactLinearRationalOracle::new();
+    let OracleOutcome::Candidate(cand) = oracle.search(&query) else {
+        panic!("expected Candidate from ExactLinearRationalOracle");
     };
-    let x_val = smt_to_exact(model.rats.get("x").unwrap());
-    let y_val = smt_to_exact(model.rats.get("y").unwrap());
-    let cand = OracleCandidate::MonotoneScaleContradiction {
-        step_index: 3,
-        x: x_val,
-        x_verdict: GradableVerdict::Ding,
-        y: y_val,
-        y_verdict: GradableVerdict::Que,
+    let OracleCandidate::MonotoneScaleContradiction { x, y, .. } = &cand else {
+        panic!("expected MonotoneScaleContradiction candidate");
     };
+    let x_str = x.to_compact_string();
+    let y_str = y.to_compact_string();
     let verdict = certify_oracle_candidate(&query, &cand);
     let gwen = assert_bei_pure_li_non_vacuous(&verdict, &["数位", "判秩", "度判", "位接"]);
-    assert!(gwen.contains(&x_val.to_compact_string()));
-    assert!(gwen.contains(&y_val.to_compact_string()));
+    assert!(gwen.contains(&x_str));
+    assert!(gwen.contains(&y_str));
 }
 
 // ============================================================================
@@ -535,19 +463,19 @@ fn oracle_source_hygiene_and_cargo_deps_untouched() {
         .split("[dependencies]")
         .nth(1)
         .expect("Cargo.toml must have [dependencies]")
-        .split("[dev-dependencies]")
+        .split("[lints]")
         .next()
-        .expect("Cargo.toml must have [dev-dependencies]");
+        .expect("Cargo.toml must have [lints]");
     assert!(
         deps_section.contains("daoli-wen-skin"),
         "[dependencies] must depend on daoli-wen-skin"
     );
     assert!(
-        !deps_section.contains("daoli-smt"),
-        "[dependencies] must NOT pull in daoli-smt"
+        !cargo_toml.contains("daoli-smt"),
+        "Cargo.toml must NOT pull in legacy daoli-smt"
     );
     assert!(
-        !deps_section.contains("daoli-core"),
-        "[dependencies] must NOT pull in daoli-core"
+        !cargo_toml.contains("daoli-core"),
+        "Cargo.toml must NOT pull in legacy daoli-core"
     );
 }
