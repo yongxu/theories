@@ -59,7 +59,21 @@ SCOPE = "proof objects only; prose versus Lean statement is not reviewed here"
 DEFAULT_OUTPUT = Path(__file__).resolve().parent / "strict_module_receipts.json"
 RERUN = "python3 -B -O empirical/mirror/nanoda-receipts-v3/generate_receipts.py"
 # Checked too when their build is present, with the three standard axioms permitted. Never required.
-OPTIONAL_MATHLIB_MODULES: tuple[str, ...] = ("Dao.Analysis.Quotients.MorphismTower",)
+OPTIONAL_MATHLIB_MODULES: tuple[str, ...] = (
+    "Dao.Analysis.Quotients.MorphismTower",
+    "Dao.Alignment.Quantitative.NonConcentratedAuditors",
+    "Dao.Alignment.Quantitative.SafeguardAuditWalls",
+    "Dao.Alignment.Quantitative.VerifierCompositionWalls",
+    "Dao.Alignment.Quantitative.LinkedCommitmentWalls",
+    "Dao.Analysis.Probability.NoisyHandoffThreshold",
+    "Dao.Learning.Neural.BoundedMemorySampleWall",
+    "Dao.Analysis.Decision.AdversarialViabilityGames",
+    "Dao.Analysis.Decision.OnlineProphetStopping",
+    "Dao.Analysis.Geometry.RelaxationIntegralityGap",
+    "Dao.Analysis.Geometry.MetricEmbeddingDistortion",
+    "Dao.Analysis.Quantum.AmplitudeDampingCapacity",
+    "Dao.Learning.Neural.DepthCircuitSeparation",
+)
 # Spine modules whose receipt may be out of date for now: module -> date and reason. The expected set
 # is the spine list in formal/layers.toml, never the receipts or the tags made from them, so letting
 # a receipt lapse takes a line here that a reviewer can see. Remove the line after the recheck.
