@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `354`
-- Axiom tiers: `237` strict `#[]`, `0` legacy `.injEq` exempt, `96` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `93` `spine`, `241` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `355`
+- Axiom tiers: `237` strict `#[]`, `0` legacy `.injEq` exempt, `97` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `93` `spine`, `242` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `99` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -238,6 +238,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Decision.ListenerLoss`](Dao/Analysis/Decision/ListenerLoss.lean) | What does a listener get wrong, and which part can the listener see? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.PrivateRisk`](Dao/Analysis/Decision/PrivateRisk.lean) | How much costly action can a rare private return explain? | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.ProbeControl`](Dao/Analysis/Decision/ProbeControl.lean) | Noisy readings and actual completion on the integer line | — | Mathlib 3-ax | — | extension | `nanoda-v1` |
+| [`Dao.Analysis.Decision.RationalSupermartingale`](Dao/Analysis/Decision/RationalSupermartingale.lean) | Exact Rational Markov Supermartingales and Ville Bounds | `ratSupermartingaleVilleBound` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.ReadBudget`](Dao/Analysis/Decision/ReadBudget.lean) | Spending a finite stock on erasure readings | — | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Decision.SequentialDetection`](Dao/Analysis/Decision/SequentialDetection.lean) | Anytime-Valid Ville, Exponential Barriers & Sequential Detection | — | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Decision.SignalStructureVariational`](Dao/Analysis/Decision/SignalStructureVariational.lean) | Variational Laws for Signal Structure, Decoder Ledgers, and Channel Splitting | — | Mathlib 3-ax | — | extension | — |
