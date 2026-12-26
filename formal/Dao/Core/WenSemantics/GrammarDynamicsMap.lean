@@ -69,6 +69,7 @@ open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Kernel.Openness
+open Dao.Core.Structure.Carrier
 open Dao.Core.Structure.SurgicalIntervention
 open Dao.Core.Structure.UnifiedDynamicsBus
 open Dao.Core.Structure.OpenCarrierDynamics
