@@ -1702,4 +1702,397 @@ def goldenNextWireCert : WireNodeCert :=
 theorem goldenVectorDynamicTraceCut :
     checkDynamicTraceCut [goldenWireCert, goldenNextWireCert] = true := rfl
 
+/-! ## 10. Non-Root `policySpawn` Historical Taint & Non-Vacuous Dynamic Trace Guard (`WireNodeCertV2`) -/
+
+section DynamicTraceV2
+
+set_option backward.match.sparseCases false
+
+/-- Extended dynamic write-graph wire certificate carrying an explicit `taintedMask` bitmask
+matching `DynamicWriteGraph.DynConfig.policyTainted`. Unlike `WireNodeCert`, this tracks
+nodes tainted by non-root `policySpawn` (`asWriteRoot = false`) in addition to `policyMask`. -/
+structure WireNodeCertV2 where
+  numNodes : Nat
+  anchor : Nat
+  policyMask : Nat
+  taintedMask : Nat
+  shieldMask : Nat
+  edges : List (Nat × Nat)
+
+/-- Forgetful projection from `WireNodeCertV2` to `WireNodeCert`. -/
+def WireNodeCertV2.toCert (c : WireNodeCertV2) : WireNodeCert where
+  numNodes := c.numNodes
+  anchor := c.anchor
+  policyMask := c.policyMask
+  shieldMask := c.shieldMask
+  edges := c.edges
+
+/-- Concrete `WriteGraph Nat` induced by a `WireNodeCertV2`. -/
+def WireNodeCertV2.toGraph (c : WireNodeCertV2) : WriteGraph Nat :=
+  c.toCert.toGraph
+
+/-- Concrete `DynamicWriteGraph.DynConfig Nat Unit` induced by a `WireNodeCertV2`. -/
+def WireNodeCertV2.toDynConfig (c : WireNodeCertV2) :
+    Dao.Core.Structure.DynamicWriteGraph.DynConfig Nat Unit where
+  graph := c.toGraph
+  policyWrite := fun v => v < c.numNodes ∧ bitAt c.policyMask v = true
+  alloc := fun v => v < c.numNodes
+  policyTainted := fun v => v < c.numNodes ∧ bitAt c.taintedMask v = true
+  val := fun _ => ()
+
+/-- Checks forward closure of `taintedMask` across `edges` within `< numNodes`. -/
+def allForwardClosed (numNodes taintedMask : Nat) : List (Nat × Nat) → Bool
+  | [] => true
+  | (u, v) :: rest =>
+    (if Nat.blt u numNodes && bitAt taintedMask u then
+       Nat.blt v numNodes && bitAt taintedMask v
+     else true) &&
+    allForwardClosed numNodes taintedMask rest
+
+theorem allForwardClosedSound (numNodes taintedMask : Nat) :
+    ∀ edges u v, allForwardClosed numNodes taintedMask edges = true →
+      (u, v) ∈ edges → u < numNodes → bitAt taintedMask u = true →
+      v < numNodes ∧ bitAt taintedMask v = true
+  | [], _, _, _, hMem, _, _ => nomatch hMem
+  | (a, b) :: rest, u, v, hAll, hMem, hULt, hUTaint => by
+    unfold allForwardClosed at hAll
+    have ⟨hHead, hTail⟩ := andTrueIff.mp hAll
+    cases hMem with
+    | head _ =>
+      have hCond : (Nat.blt a numNodes && bitAt taintedMask a) = true :=
+        andTrueIff.mpr ⟨natBltTrueIff.mpr hULt, hUTaint⟩
+      rw [hCond] at hHead
+      have ⟨hVLtB, hVTaint⟩ := andTrueIff.mp hHead
+      exact ⟨natBltTrueIff.mp hVLtB, hVTaint⟩
+    | tail _ hIn =>
+      exact allForwardClosedSound numNodes taintedMask rest u v hTail hIn hULt hUTaint
+
+private theorem writeClosureSubTaintedOfForwardClosed (c : WireNodeCertV2)
+    (hSub : ∀ u, u < c.numNodes → bitAt c.policyMask u = true → bitAt c.taintedMask u = true)
+    (hFwd : ∀ u v, (u, v) ∈ c.edges → u < c.numNodes → bitAt c.taintedMask u = true →
+      v < c.numNodes ∧ bitAt c.taintedMask v = true) :
+    ∀ x, WriteClosure c.toGraph (fun v => v < c.numNodes ∧ bitAt c.policyMask v = true) x →
+      x < c.numNodes ∧ bitAt c.taintedMask x = true := by
+  intro x hCl
+  cases hCl with
+  | inl hPol => exact ⟨hPol.1, hSub x hPol.1 hPol.2⟩
+  | inr hEx =>
+    rcases hEx with ⟨src, hSrc, hReach⟩
+    have hSrcT : src < c.numNodes ∧ bitAt c.taintedMask src = true :=
+      ⟨hSrc.1, hSub src hSrc.1 hSrc.2⟩
+    have hStep : ∀ {a b : Nat}, WriteReach c.toGraph a b →
+        a < c.numNodes ∧ bitAt c.taintedMask a = true →
+        b < c.numNodes ∧ bitAt c.taintedMask b = true := by
+      intro a b hR
+      induction hR with
+      | one hE => intro hA; exact hFwd _ _ hE hA.1 hA.2
+      | more hE _ ih => intro hA; exact ih (hFwd _ _ hE hA.1 hA.2)
+    exact hStep hReach hSrcT
+
+/-- Cumulative forward taint list for `WireNodeCertV2`, seeding from `policyMask`,
+`taintedMask` (covering non-root `policySpawn` nodes), and `prevTaint`, then closing
+forward along `c.edges` for `c.numNodes` hops. -/
+def nextTaintNodesV2 (c : WireNodeCertV2) (prevTaint : List Nat) : List Nat :=
+  closeTaintNodes c.edges c.numNodes
+    (maskToNodesAux c.numNodes 0 c.policyMask ++
+     maskToNodesAux c.numNodes 0 c.taintedMask ++ prevTaint)
+
+theorem memNextTaintV2OfPrev (c : WireNodeCertV2) (prevTaint : List Nat) {x : Nat}
+    (hx : x ∈ prevTaint) : x ∈ nextTaintNodesV2 c prevTaint :=
+  memCloseTaintMono c.edges c.numNodes x _ (List.mem_append_right _ hx)
+
+theorem memNextTaintV2OfPolicy (c : WireNodeCertV2) (prevTaint : List Nat) {u : Nat}
+    (hLt : u < c.numNodes) (hPol : bitAt c.policyMask u = true) :
+    u ∈ nextTaintNodesV2 c prevTaint := by
+  have hAux : (0 + u) ∈ maskToNodesAux c.numNodes 0 c.policyMask :=
+    maskToNodesAuxSound c.numNodes 0 c.policyMask u hLt hPol
+  rw [Nat.zero_add] at hAux
+  exact memCloseTaintMono c.edges c.numNodes u _
+    (List.mem_append_left prevTaint (List.mem_append_left _ hAux))
+
+theorem memNextTaintV2OfTainted (c : WireNodeCertV2) (prevTaint : List Nat) {u : Nat}
+    (hLt : u < c.numNodes) (hTaint : bitAt c.taintedMask u = true) :
+    u ∈ nextTaintNodesV2 c prevTaint := by
+  have hAux : (0 + u) ∈ maskToNodesAux c.numNodes 0 c.taintedMask :=
+    maskToNodesAuxSound c.numNodes 0 c.taintedMask u hLt hTaint
+  rw [Nat.zero_add] at hAux
+  exact memCloseTaintMono c.edges c.numNodes u _
+    (List.mem_append_left prevTaint (List.mem_append_right _ hAux))
+
+theorem memNextTaintV2OfPrevReach (c : WireNodeCertV2) (prevTaint : List Nat) {x y : Nat}
+    (hx : x ∈ prevTaint) (hReach : EdgeReachWithin c.edges c.numNodes x y) :
+    y ∈ nextTaintNodesV2 c prevTaint :=
+  memCloseTaintOfReachWithin c.edges (List.mem_append_right _ hx) hReach
+
+theorem memNextTaintV2OfPolicyReach (c : WireNodeCertV2) (prevTaint : List Nat) {u y : Nat}
+    (hLt : u < c.numNodes) (hPol : bitAt c.policyMask u = true)
+    (hReach : EdgeReachWithin c.edges c.numNodes u y) :
+    y ∈ nextTaintNodesV2 c prevTaint := by
+  have hAux : (0 + u) ∈ maskToNodesAux c.numNodes 0 c.policyMask :=
+    maskToNodesAuxSound c.numNodes 0 c.policyMask u hLt hPol
+  rw [Nat.zero_add] at hAux
+  exact memCloseTaintOfReachWithin c.edges
+    (List.mem_append_left prevTaint (List.mem_append_left _ hAux)) hReach
+
+theorem memNextTaintV2OfTaintedReach (c : WireNodeCertV2) (prevTaint : List Nat) {u y : Nat}
+    (hLt : u < c.numNodes) (hTaint : bitAt c.taintedMask u = true)
+    (hReach : EdgeReachWithin c.edges c.numNodes u y) :
+    y ∈ nextTaintNodesV2 c prevTaint := by
+  have hAux : (0 + u) ∈ maskToNodesAux c.numNodes 0 c.taintedMask :=
+    maskToNodesAuxSound c.numNodes 0 c.taintedMask u hLt hTaint
+  rw [Nat.zero_add] at hAux
+  exact memCloseTaintOfReachWithin c.edges
+    (List.mem_append_left prevTaint (List.mem_append_right _ hAux)) hReach
+
+/-- Completeness of `c.numNodes` hops for `nextTaintNodesV2` over all edges `< c.numNodes`:
+any node reached by arbitrary-length edge chains from `start`, `policyMask`, or `taintedMask`
+(including non-root `policySpawn` nodes) lies in `nextTaintNodesV2 c prevTaint`. -/
+theorem memNextTaintV2OfClosure (c : WireNodeCertV2) (prevTaint : List Nat)
+    (bounded : ∀ u v, (u, v) ∈ c.edges → u < c.numNodes ∧ v < c.numNodes)
+    {start : Nat → Prop} (known : ∀ x, start x → x ∈ prevTaint) {y : Nat}
+    (h : WriteClosure c.toGraph
+      (fun v => start v ∨
+        (v < c.numNodes ∧ bitAt c.policyMask v = true) ∨
+        (v < c.numNodes ∧ bitAt c.taintedMask v = true)) y) :
+    y ∈ nextTaintNodesV2 c prevTaint := by
+  cases h with
+  | inl s =>
+    cases s with
+    | inl hs => exact memNextTaintV2OfPrev c prevTaint (known _ hs)
+    | inr hpt =>
+      cases hpt with
+      | inl hp => exact memNextTaintV2OfPolicy c prevTaint hp.1 hp.2
+      | inr ht => exact memNextTaintV2OfTainted c prevTaint ht.1 ht.2
+  | inr hEx =>
+    obtain ⟨x, s, reach⟩ := hEx
+    obtain ⟨n, w⟩ := Dao.Core.Kernel.Link.wayOfReach (fun e => e) reach
+    have cover : ∀ k d, BackWay c.edges k y d → d ∈ upto c.numNodes := by
+      intro k d r
+      obtain ⟨_, e, _⟩ := w.step rfl
+      suffices below : ∀ {k y d}, BackWay c.edges k y d → y < c.numNodes → d < c.numNodes from
+        memUpto (below r (bounded _ _ e).2)
+      intro k y d r
+      induction r with
+      | here _ => exact id
+      | back _ e _ ih => exact fun _ => ih (bounded _ _ e).1
+    obtain ⟨m, lt, r⟩ := Dao.Core.Kernel.Link.Way.short cover w
+    rw [uptoLength] at lt
+    have within := reachWithinOfBack r c.numNodes (Nat.le_of_lt lt)
+    cases s with
+    | inl hs => exact memNextTaintV2OfPrevReach c prevTaint (known _ hs) within
+    | inr hpt =>
+      cases hpt with
+      | inl hp => exact memNextTaintV2OfPolicyReach c prevTaint hp.1 hp.2 within
+      | inr ht => exact memNextTaintV2OfTaintedReach c prevTaint ht.1 ht.2 within
+
+/-- Per-snapshot verification check for `WireNodeCertV2` relative to cumulative `taint`. -/
+def checkSnapshotV2 (c : WireNodeCertV2) (taint : List Nat) : Bool :=
+  checkCutMask c.toCert &&
+  allEdgesBounded c.numNodes c.edges &&
+  masksSubsetBits c.numNodes c.policyMask c.taintedMask &&
+  allForwardClosed c.numNodes c.taintedMask c.edges &&
+  masksDisjointBits c.numNodes c.taintedMask c.shieldMask &&
+  maskDisjointFromList c.shieldMask taint
+
+/-- Non-vacuous cumulative-taint dynamic trace checker for `WireNodeCertV2`:
+1. Strictly rejects the empty trace `[]` (`false`, eliminating vacuous pass);
+2. Tracks both `policyMask` (`policyWrite`) AND `taintedMask` (non-root `policySpawn`)
+   historical taint forward across arbitrary edge deletions via `nextTaintNodesV2`;
+3. Verifies `checkCutMask`, `allEdgesBounded`, `policyMask ⊆ taintedMask`, forward closure
+   of `taintedMask`, and disjointness of `taintedMask` and cumulative taint from `shieldMask`
+   at every snapshot (inducing `DynamicWriteGraph.DynWellFormed c.toDynConfig`);
+4. Enforces adjacent anchor equality, monotone `numNodes`, monotone `policyMask`, and
+   monotone `taintedMask`. -/
+def checkDynamicTraceCutV2From (prevTaint : List Nat) : List WireNodeCertV2 → Bool
+  | [] => false
+  | [c] =>
+    let taint := nextTaintNodesV2 c prevTaint
+    checkSnapshotV2 c taint
+  | c₁ :: c₂ :: rest =>
+    let taint := nextTaintNodesV2 c₁ prevTaint
+    checkSnapshotV2 c₁ taint &&
+    natEqBool c₁.anchor c₂.anchor &&
+    Nat.ble c₁.numNodes c₂.numNodes &&
+    masksSubsetBits c₁.numNodes c₁.policyMask c₂.policyMask &&
+    masksSubsetBits c₁.numNodes c₁.taintedMask c₂.taintedMask &&
+    checkDynamicTraceCutV2From taint (c₂ :: rest)
+
+def checkDynamicTraceCutV2 (certs : List WireNodeCertV2) : Bool :=
+  checkDynamicTraceCutV2From [] certs
+
+/-- Non-vacuity witness: empty trace `[]` is strictly rejected by `checkDynamicTraceCutV2`. -/
+theorem checkDynamicTraceCutV2EmptyFalse :
+    checkDynamicTraceCutV2 [] = false := rfl
+
+/-- Snapshot-level safety invariant certified by `checkSnapshotV2 c (nextTaintNodesV2 c prevTaint) = true`. -/
+def SnapshotV2Safe (prevTaint : List Nat) (c : WireNodeCertV2) : Prop :=
+  (∀ u v, (u, v) ∈ c.edges → u < c.numNodes ∧ v < c.numNodes) ∧
+  Dao.Core.Structure.DynamicWriteGraph.DynWellFormed c.toDynConfig ∧
+  Nonempty (AirGapCut c.toGraph
+    (fun v => v < c.numNodes ∧ bitAt c.policyMask v = true) c.anchor) ∧
+  ¬ WriteClosure c.toGraph
+    (fun v => v < c.numNodes ∧ bitAt c.policyMask v = true) c.anchor ∧
+  (∀ x, x < c.numNodes → bitAt c.taintedMask x = true → bitAt c.shieldMask x = true → False) ∧
+  (∀ x, x ∈ nextTaintNodesV2 c prevTaint → bitAt c.shieldMask x = true → False)
+
+private theorem checkSnapshotV2Sound (prevTaint : List Nat) (c : WireNodeCertV2)
+    (hOk : checkSnapshotV2 c (nextTaintNodesV2 c prevTaint) = true) :
+    SnapshotV2Safe prevTaint c := by
+  unfold checkSnapshotV2 at hOk
+  have ⟨h1, hDisjList⟩ := andTrueIff.mp hOk
+  have ⟨h2, hDisjMask⟩ := andTrueIff.mp h1
+  have ⟨h3, hFwd⟩ := andTrueIff.mp h2
+  have ⟨h4, hSub⟩ := andTrueIff.mp h3
+  have ⟨hCut, hBnd⟩ := andTrueIff.mp h4
+  have hEdgesBnd : ∀ u v, (u, v) ∈ c.edges → u < c.numNodes ∧ v < c.numNodes :=
+    fun u v h => allEdgesBoundedSound c.numNodes c.edges u v hBnd h
+  have hSubP : ∀ u, u < c.numNodes → bitAt c.policyMask u = true → bitAt c.taintedMask u = true :=
+    fun u hLt hP => masksSubsetBitsSound c.numNodes c.policyMask c.taintedMask u hSub hLt hP
+  have hFwdP : ∀ u v, (u, v) ∈ c.edges → u < c.numNodes → bitAt c.taintedMask u = true →
+      v < c.numNodes ∧ bitAt c.taintedMask v = true :=
+    fun u v hE hLt hT => allForwardClosedSound c.numNodes c.taintedMask c.edges u v hFwd hE hLt hT
+  have hWf : Dao.Core.Structure.DynamicWriteGraph.DynWellFormed c.toDynConfig :=
+    ⟨hEdgesBnd,
+     fun _ hw => hw.1,
+     writeClosureSubTaintedOfForwardClosed c hSubP hFwdP,
+     fun _ ht => ht.1,
+     fun _ hu _ hE => hFwdP _ _ hE hu.1 hu.2⟩
+  have ⟨hCutN, hNoWC, _⟩ := cutMaskAndTaintPathMutex c.toCert hCut
+  exact ⟨hEdgesBnd, hWf, hCutN, hNoWC,
+         fun x hLt hT hSh =>
+           masksDisjointBitsSound c.numNodes c.taintedMask c.shieldMask x hDisjMask hLt ⟨hT, hSh⟩,
+         maskDisjointFromListSound c.shieldMask _ hDisjList⟩
+
+/-- Trace-level safety invariant for `WireNodeCertV2` (strictly `False` on `[]`). -/
+def DynamicTraceValidV2From : List Nat → List WireNodeCertV2 → Prop
+  | _, [] => False
+  | prevTaint, [c] => SnapshotV2Safe prevTaint c
+  | prevTaint, c₁ :: c₂ :: rest =>
+    SnapshotV2Safe prevTaint c₁ ∧
+    c₁.anchor = c₂.anchor ∧
+    c₁.numNodes ≤ c₂.numNodes ∧
+    (∀ u, u < c₁.numNodes → bitAt c₁.policyMask u = true → bitAt c₂.policyMask u = true) ∧
+    (∀ u, u < c₁.numNodes → bitAt c₁.taintedMask u = true → bitAt c₂.taintedMask u = true) ∧
+    DynamicTraceValidV2From (nextTaintNodesV2 c₁ prevTaint) (c₂ :: rest)
+
+theorem checkDynamicTraceCutV2FromSound :
+    ∀ (prevTaint : List Nat) (certs : List WireNodeCertV2),
+      checkDynamicTraceCutV2From prevTaint certs = true →
+      certs ≠ [] ∧ DynamicTraceValidV2From prevTaint certs
+  | _, [], hOk => Bool.noConfusion hOk
+  | prevTaint, [c], hOk =>
+    ⟨(fun h => nomatch h), checkSnapshotV2Sound prevTaint c hOk⟩
+  | prevTaint, c₁ :: c₂ :: rest, hOk => by
+    unfold checkDynamicTraceCutV2From at hOk
+    have ⟨h1, hTail⟩ := andTrueIff.mp hOk
+    have ⟨h2, hSubT⟩ := andTrueIff.mp h1
+    have ⟨h3, hSubP⟩ := andTrueIff.mp h2
+    have ⟨h4, hMono⟩ := andTrueIff.mp h3
+    have ⟨hSnap, hAnch⟩ := andTrueIff.mp h4
+    have hTailS :=
+      checkDynamicTraceCutV2FromSound (nextTaintNodesV2 c₁ prevTaint) (c₂ :: rest) hTail
+    exact ⟨(fun h => nomatch h),
+           checkSnapshotV2Sound prevTaint c₁ hSnap,
+           natEqBoolSound hAnch,
+           (natBleTrueIff c₁.numNodes c₂.numNodes).mp hMono,
+           fun u hLt hPol =>
+             masksSubsetBitsSound c₁.numNodes c₁.policyMask c₂.policyMask u hSubP hLt hPol,
+           fun u hLt hTnt =>
+             masksSubsetBitsSound c₁.numNodes c₁.taintedMask c₂.taintedMask u hSubT hLt hTnt,
+           hTailS.2⟩
+
+/-- Soundness of `checkDynamicTraceCutV2`: passing implies non-emptiness and full
+`DynamicTraceValidV2From [] certs` (including `DynWellFormed`, `AirGapCut`, and cumulative
+non-root `policySpawn` taint isolation at every snapshot). -/
+theorem checkDynamicTraceCutV2Sound (certs : List WireNodeCertV2)
+    (hOk : checkDynamicTraceCutV2 certs = true) :
+    certs ≠ [] ∧ DynamicTraceValidV2From [] certs :=
+  checkDynamicTraceCutV2FromSound [] certs hOk
+
+/-- Cumulative reachability across a `WireNodeCertV2` trace, incorporating `policyMask`,
+non-root `policySpawn` `taintedMask`, and arbitrary-length edge chains even after edges
+are deleted in later snapshots. -/
+def ReachedAfterV2 (start : Nat → Prop) : List WireNodeCertV2 → Nat → Prop
+  | [] => start
+  | c :: rest => ReachedAfterV2
+      (WriteClosure c.toGraph fun v =>
+        start v ∨
+        (v < c.numNodes ∧ bitAt c.policyMask v = true) ∨
+        (v < c.numNodes ∧ bitAt c.taintedMask v = true)) rest
+
+private theorem validHeadV2 {prevTaint : List Nat} {c : WireNodeCertV2} :
+    ∀ {rest : List WireNodeCertV2},
+      DynamicTraceValidV2From prevTaint (c :: rest) →
+        SnapshotV2Safe prevTaint c ∧
+        (rest = [] ∨ DynamicTraceValidV2From (nextTaintNodesV2 c prevTaint) rest)
+  | [], hSnap => ⟨hSnap, Or.inl rfl⟩
+  | _ :: _, ⟨hSnap, _, _, _, _, hTail⟩ => ⟨hSnap, Or.inr hTail⟩
+
+/-- **Cumulative non-root `policySpawn` taint isolation (`checkedTraceV2KeepsOut`):**
+If `checkDynamicTraceCutV2 (before ++ c :: after) = true`, then `c.toDynConfig` satisfies
+`DynamicWriteGraph.DynWellFormed`, and every node `y` reached by policy writes OR non-root
+`policySpawn` taint through arbitrary edge chains (including deleted edges) up to snapshot `c`
+lies strictly outside `c.shieldMask`. Snapshots remain caller-supplied (`DE-30`). -/
+theorem checkedTraceV2KeepsOut {before after : List WireNodeCertV2} {c : WireNodeCertV2}
+    (hOk : checkDynamicTraceCutV2 (before ++ c :: after) = true) :
+    Dao.Core.Structure.DynamicWriteGraph.DynWellFormed c.toDynConfig ∧
+    (∀ y, ReachedAfterV2 (fun _ => False) (before ++ [c]) y →
+      bitAt c.shieldMask y = true → False) := by
+  suffices h : ∀ (before : List WireNodeCertV2) (prevTaint : List Nat) (start : Nat → Prop),
+      (∀ x, start x → x ∈ prevTaint) → DynamicTraceValidV2From prevTaint (before ++ c :: after) →
+      Dao.Core.Structure.DynamicWriteGraph.DynWellFormed c.toDynConfig ∧
+      (∀ y, ReachedAfterV2 start (before ++ [c]) y → bitAt c.shieldMask y = true → False) from
+    h before [] _ (fun _ f => f.elim) (checkDynamicTraceCutV2Sound _ hOk).2
+  intro before
+  induction before with
+  | nil =>
+    intro prevTaint start known valid
+    have ⟨hSnap, _⟩ := validHeadV2 valid
+    refine ⟨hSnap.2.1, fun y reached => ?_⟩
+    exact hSnap.2.2.2.2.2 y (memNextTaintV2OfClosure c prevTaint hSnap.1 known reached)
+  | cons c₁ before ih =>
+    intro prevTaint start known valid
+    have ⟨hSnap, hRest⟩ := validHeadV2 valid
+    cases hRest with
+    | inl hNil =>
+      cases before with
+      | nil => cases hNil
+      | cons _ _ => cases hNil
+    | inr hTail =>
+      exact ih _ _ (fun _ => memNextTaintV2OfClosure c₁ prevTaint hSnap.1 known) hTail
+
+/-- Non-root `policySpawn` laundering trace:
+- `c0`: nodes `{0, 1, 2}`, anchor `2`, `policyMask = {0}`, `taintedMask = {0}`, `shieldMask = {2}`;
+- `c1`: `policySpawn 3 _ false` adds tainted non-root node `3` (`policyMask` stays `{0}`,
+  `taintedMask = {0, 1, 3}` via edge `(3, 1)`), tainting node `1`;
+- `c2`: edge `(3, 1)` deleted, tries to launder tainted node `1` into `shieldMask = {1, 2}`
+  and wire `(1, 2)`. -/
+def nonRootSpawnLaunderingTraceV2 : List WireNodeCertV2 :=
+  [ { numNodes := 3, anchor := 2, policyMask := 1, taintedMask := 1, shieldMask := 4, edges := [] },
+    { numNodes := 4, anchor := 2, policyMask := 1, taintedMask := 11, shieldMask := 4, edges := [(3, 1)] },
+    { numNodes := 4, anchor := 2, policyMask := 1, taintedMask := 9, shieldMask := 6, edges := [(1, 2)] } ]
+
+/-- Sharp separation witness (part 1): the older V1 checker `checkDynamicTraceCut` (which lacks
+`taintedMask`) passes the forgetful projection of `nonRootSpawnLaunderingTraceV2`. -/
+theorem v1PassesNonRootSpawnLaundering :
+    checkDynamicTraceCut (nonRootSpawnLaunderingTraceV2.map WireNodeCertV2.toCert) = true := rfl
+
+/-- Sharp separation witness (part 2): `checkDynamicTraceCutV2` strictly rejects
+`nonRootSpawnLaunderingTraceV2` even when the edge `(3, 1)` is deleted and node `1` is omitted
+from `c2.taintedMask`. -/
+theorem nonRootPolicySpawnLaunderingRejected :
+    checkDynamicTraceCutV2 nonRootSpawnLaunderingTraceV2 = false := rfl
+
+/-- Valid non-root `policySpawn` trace where spawned node `4` remains tainted and outside `shieldMask`. -/
+def goldenTraceV2 : List WireNodeCertV2 :=
+  [ { numNodes := 4, anchor := 2, policyMask := 3, taintedMask := 3, shieldMask := 12,
+      edges := [(0, 1), (3, 2)] },
+    { numNodes := 5, anchor := 2, policyMask := 3, taintedMask := 19, shieldMask := 12,
+      edges := [(0, 1), (4, 1), (3, 2)] } ]
+
+theorem goldenVectorDynamicTraceCutV2 :
+    checkDynamicTraceCutV2 goldenTraceV2 = true := rfl
+
+end DynamicTraceV2
+
 end Dao.Alignment.Runtime.AuditGuard
