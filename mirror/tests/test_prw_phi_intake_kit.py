@@ -203,7 +203,7 @@ class PRWPhiIntakeKitTests(unittest.TestCase):
             path, line = original["verdict_anchor"].rsplit(":", 1)
             # The registry names the theorem. Reading that mention proves nothing.
             target = runner.REVIEW_TARGETS["PRW-04"][1]
-            registry = Path(REPO_ROOT, "mirror", "prw_phi.py")
+            registry = Path(REPO_ROOT, "mirror", "calculators", "prw_phi.py")
             lines = registry.read_text(encoding="utf-8").splitlines()
             mention = next(i for i, s in enumerate(lines, 1) if target in s)
             wrong_file = {

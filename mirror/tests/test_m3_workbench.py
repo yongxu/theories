@@ -45,8 +45,8 @@ from mirror.wen_workbench import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-M3_PROPOSER_PATH = Path(REPO_ROOT, "mirror", "m3_proposer.py")
-WORKBENCH_PATH = Path(REPO_ROOT, "mirror", "wen_workbench.py")
+M3_PROPOSER_PATH = Path(REPO_ROOT, "mirror", "wen", "m3_proposer.py")
+WORKBENCH_PATH = Path(REPO_ROOT, "mirror", "wen", "workbench.py")
 CLI_PATH = Path(REPO_ROOT, "mirror", "cli.py")
 MCP_PATH = Path(REPO_ROOT, "mirror", "mcp_server.py")
 WEB_UI_PATH = Path(REPO_ROOT, "mirror", "web_ui.py")

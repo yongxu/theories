@@ -25,19 +25,31 @@ BANNED_SYMBOLS: frozenset[str] = frozenset(
 # The six SHA-256 frozen modules remain untouched as immutable evidence.
 FROZEN_FILES: frozenset[str] = frozenset(
     {
-        "mirror_core.py",
-        "action_gate.py",
-        "second_checker.py",
-        "empirical_receipt_verifier.py",
-        "boundary_gate.py",
-        "empirical_status.py",
+        "legacy/mirror_core.py",
+        "legacy/action_gate.py",
+        "verifiers/second_checker.py",
+        "verifiers/second_checker/_tools.py",
+        "verifiers/second_checker/_runner.py",
+        "verifiers/second_checker/_statement_review.py",
+        "verifiers/second_checker/__init__.py",
+        "verifiers/empirical_receipt_verifier.py",
+        "legacy/boundary_gate.py",
+        "verifiers/empirical_status.py",
     }
 )
 
 # Explicit function-scoped legacy allowlist: only the deprecated `boundary-check`
-# replay handler in `cli.py` is permitted to call frozen `boundary_gate` entrypoints.
+# replay handler in `cli` is permitted to call frozen `boundary_gate` entrypoints.
 LEGACY_FUNCTION_ALLOWLIST: dict[str, dict[str, frozenset[str]]] = {
     "cli.py": {
+        "_cmd_boundary_check": frozenset(
+            {
+                "evaluate_boundary_claim",
+                "evaluate_boundary_action",
+            }
+        ),
+    },
+    "cli/_audit_cmds.py": {
         "_cmd_boundary_check": frozenset(
             {
                 "evaluate_boundary_claim",
@@ -51,7 +63,8 @@ LEGACY_FUNCTION_ALLOWLIST: dict[str, dict[str, frozenset[str]]] = {
 def _collect_violations(path: Path) -> list[str]:
     source = path.read_text(encoding="utf-8")
     tree = ast.parse(source, filename=str(path))
-    func_allow = LEGACY_FUNCTION_ALLOWLIST.get(path.name, {})
+    rel = path.relative_to(MIRROR_DIR).as_posix()
+    func_allow = LEGACY_FUNCTION_ALLOWLIST.get(rel, {})
     violations: list[str] = []
 
     class _Visitor(ast.NodeVisitor):
@@ -117,8 +130,11 @@ class TestLiveImportsBan(unittest.TestCase):
     def test_no_live_module_imports_or_calls_defeated_decision_functions(self) -> None:
         all_violations: list[str] = []
         scanned = 0
-        for py_path in sorted(MIRROR_DIR.glob("*.py")):
-            if py_path.name in FROZEN_FILES:
+        for py_path in sorted(MIRROR_DIR.rglob("*.py")):
+            if "tests" in py_path.relative_to(MIRROR_DIR).parts:
+                continue
+            rel = py_path.relative_to(MIRROR_DIR).as_posix()
+            if rel in FROZEN_FILES:
                 continue
             scanned += 1
             all_violations.extend(_collect_violations(py_path))
@@ -145,8 +161,8 @@ class TestLiveImportsBan(unittest.TestCase):
             "mcp_server.py",
             "web_ui.py",
             "contracts.py",
-            "claim_check.py",
-            "action_boundary_gate.py",
+            "verifiers/claim_check.py",
+            "guards/action_boundary_gate.py",
         ):
             p = MIRROR_DIR / fname
             tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))

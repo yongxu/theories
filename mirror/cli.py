@@ -9,19 +9,19 @@ from pathlib import Path
 import sys
 from typing import Any, Sequence
 
-from .action_boundary_gate import format_action_boundary_card
-from .attention_aggregation import (
+from mirror.guards.action_boundary_gate import format_action_boundary_card
+from mirror.guards.attention_aggregation import (
     evaluate_attention_payload,
     format_attention_report,
 )
-from .contracts import loads_strict_json
-from .mcp_server import _format_claim_check_card, serve_mcp
-from .meta_revision_guard import (
+from mirror.contracts import loads_strict_json
+from mirror.mcp_server import _format_claim_check_card, serve_mcp
+from mirror.guards.meta_revision_guard import (
     META_REVISION_GUARD_SCHEMA,
     evaluate_meta_revision_proposal,
     format_meta_revision_report,
 )
-from .mirror_core import (
+from mirror.legacy.mirror_core import (
     BUILTIN_SCENARIOS,
     CERTIFICATION_FIREWALL,
     NORMATIVE_FIREWALL,
@@ -39,9 +39,9 @@ from .mirror_core import (
     reflect_with_provider,
     verify_mirror_golden_vectors,
 )
-from .cards import format_thermometer_card
-from .m0_draft_bridge import draft_m0_quad
-from .prw_phi import (
+from mirror.cards import format_thermometer_card
+from mirror.wen.m0_draft_bridge import draft_m0_quad
+from mirror.calculators.prw_phi import (
     DEFAULT_PRW_PHI_LEDGER,
     adjudicate_prw_phi_ledger,
     append_prw_phi_entry,
@@ -50,12 +50,12 @@ from .prw_phi import (
     run_prw_phi_intake,
     run_prw_phi_intake_from_dict,
 )
-from . import reading, response
-from . import reversible_undo_verifier
-from .thermometer import builtin_demo_spec, evaluate_thermometer_spec
-from .tool_requests import check_field_names, check_observations, cite_request, evaluate_action_request, evaluate_claim_request, merge_requests
-from .web_ui import serve_forever, validate_loopback_host
-from .structured_extractors import (
+from mirror.calculators import reading, response
+from mirror.guards import reversible_undo_verifier
+from mirror.thermometer import builtin_demo_spec, evaluate_thermometer_spec
+from mirror.tool_requests import check_field_names, check_observations, cite_request, evaluate_action_request, evaluate_claim_request, merge_requests
+from mirror.web_ui import serve_forever, validate_loopback_host
+from mirror.structured_extractors import (
     extract_agent_trace,
     extract_ci_receipt,
     extract_git_diff,
@@ -1499,7 +1499,7 @@ def _cmd_wen(args: argparse.Namespace) -> int:
 
 
 def _cmd_wen_workbench(args: argparse.Namespace) -> int:
-    wb = importlib.import_module("mirror.wen_workbench")
+    wb = importlib.import_module("mirror.wen.workbench")
     repo_root = Path(__file__).resolve().parent.parent
 
     if args.wen_command == "check":
@@ -1773,7 +1773,7 @@ def _cmd_wen_workbench(args: argparse.Namespace) -> int:
                 max_rounds=args.max_rounds,
             )
         else:
-            m3p = importlib.import_module("mirror.m3_proposer")
+            m3p = importlib.import_module("mirror.wen.m3_proposer")
             raw_cands = (
                 sys.stdin.read()
                 if args.candidates_file == "-"
@@ -1847,7 +1847,7 @@ def _cmd_wen_workbench(args: argparse.Namespace) -> int:
 
 def _cmd_wen_refresh(args: argparse.Namespace) -> int:
     try:
-        m2_refresher = importlib.import_module("mirror.m2_refresher")
+        m2_refresher = importlib.import_module("mirror.wen.m2_refresher")
     except ImportError as exc:
         err_payload = {
             "schema": "wen-refresh-error/v1",
@@ -1983,7 +1983,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "meta-revision-check":
             return _cmd_meta_revision_check(args)
         if args.command == "shadow-audit":
-            real_trace_audit = importlib.import_module("mirror.real_trace_audit")
+            real_trace_audit = importlib.import_module("mirror.guards.real_trace_audit")
             sub_argv: list[str] = ["--repo-root", args.repo_root]
             if args.git_limit is not None:
                 sub_argv.extend(["--git-limit", str(args.git_limit)])
@@ -1999,7 +1999,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 sub_argv.append("--json")
             return int(real_trace_audit.main(sub_argv))
         if args.command == "collab-lighthouse":
-            collab_lighthouse = importlib.import_module("mirror.collab_lighthouse")
+            collab_lighthouse = importlib.import_module("mirror.guards.collab_lighthouse")
             sub_argv = []
             if args.repo_root is not None:
                 sub_argv.extend(["--repo", args.repo_root])
@@ -2025,7 +2025,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             return int(collab_lighthouse.main(sub_argv))
         if args.command == "situation-loop":
-            sl = importlib.import_module("mirror.situation_loop")
+            sl = importlib.import_module("mirror.thermometer.situation_loop")
             if args.input_json is not None:
                 raw_text = (
                     sys.stdin.read()
@@ -2052,7 +2052,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(sl.format_situation_loop_card(report))
             return 0 if "scenarios" in report else int(report.get("exit_code", 2))
         if args.command == "situation-propose":
-            sp = importlib.import_module("mirror.situation_proposer")
+            sp = importlib.import_module("mirror.thermometer.situation_proposer")
             suite = sp.run_step2_calibration_suite(
                 case=args.case,
                 repo_root=args.repo_root,
@@ -2077,7 +2077,7 @@ def _cmd_boundary_check(args: argparse.Namespace) -> int:
         "use 'audit-claim', 'action-boundary', 'check-action', or 'cite' instead.",
         file=sys.stderr,
     )
-    bg = importlib.import_module("mirror.boundary_gate")
+    bg = importlib.import_module("mirror.legacy.boundary_gate")
     extra: dict[str, Any] = {}
     if args.input_json is not None:
         raw_text = (

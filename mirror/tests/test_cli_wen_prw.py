@@ -228,8 +228,8 @@ class CliWenTests(unittest.TestCase):
 
     def test_cli_wen_refresh_lazy_import_fail_closed_and_dispatch(self) -> None:
         # 1. Fail-closed when mirror.m2_refresher is unavailable
-        saved = sys.modules.get("mirror.m2_refresher")
-        sys.modules["mirror.m2_refresher"] = None  # type: ignore[assignment]
+        saved = sys.modules.get("mirror.wen.m2_refresher")
+        sys.modules["mirror.wen.m2_refresher"] = None  # type: ignore[assignment]
         out_buf = io.StringIO()
         err_buf = io.StringIO()
         try:
@@ -239,9 +239,9 @@ class CliWenTests(unittest.TestCase):
                 )
         finally:
             if saved is None:
-                sys.modules.pop("mirror.m2_refresher", None)
+                sys.modules.pop("mirror.wen.m2_refresher", None)
             else:
-                sys.modules["mirror.m2_refresher"] = saved
+                sys.modules["mirror.wen.m2_refresher"] = saved
         self.assertEqual(rc_missing, 2)
         err_json = json.loads(out_buf.getvalue())
         self.assertEqual(err_json["error"], "m2_refresher_unavailable")
@@ -279,8 +279,8 @@ class CliWenTests(unittest.TestCase):
                 "digest_hex": "e" * 64,
             },
         )
-        saved_after = sys.modules.get("mirror.m2_refresher")
-        sys.modules["mirror.m2_refresher"] = fake_mod  # type: ignore[assignment]
+        saved_after = sys.modules.get("mirror.wen.m2_refresher")
+        sys.modules["mirror.wen.m2_refresher"] = fake_mod  # type: ignore[assignment]
         try:
             with tempfile.TemporaryDirectory() as tmpdir:
                 out_file = Path(tmpdir, "receipt.json")
@@ -337,9 +337,9 @@ class CliWenTests(unittest.TestCase):
                 self.assertIn("Invalid --claim-mode", bad_err.getvalue())
         finally:
             if saved_after is None:
-                sys.modules.pop("mirror.m2_refresher", None)
+                sys.modules.pop("mirror.wen.m2_refresher", None)
             else:
-                sys.modules["mirror.m2_refresher"] = saved_after
+                sys.modules["mirror.wen.m2_refresher"] = saved_after
 
 
 class McpWenPrwToolsTests(unittest.TestCase):

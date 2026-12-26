@@ -31,7 +31,7 @@ def _sha256_bytes(data: bytes) -> str:
 class TestEmpiricalStatus(unittest.TestCase):
     def test_ast_zero_bare_asserts_zero_floats(self) -> None:
         targets = (
-            REPO_ROOT / "mirror" / "empirical_status.py",
+            REPO_ROOT / "mirror" / "verifiers" / "empirical_status.py",
             Path(__file__),
         )
         for path in targets:

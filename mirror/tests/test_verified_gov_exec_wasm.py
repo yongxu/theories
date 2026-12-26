@@ -76,7 +76,7 @@ class VerifiedGovExecWasmRuntimeTests(unittest.TestCase):
     def test_ast_hygiene_zero_asserts_zero_floats_zero_semis_and_width(self) -> None:
         float_id = "fl" + "oat"
         targets = (
-            REPO_ROOT / "mirror" / "gov_exec_wasm_runtime.py",
+            REPO_ROOT / "mirror" / "verifiers" / "gov_exec_wasm_runtime.py",
             REPO_ROOT / "mirror" / "sovereign_governance.py",
             Path(__file__).resolve(),
         )

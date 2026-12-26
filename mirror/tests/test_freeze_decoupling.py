@@ -114,14 +114,14 @@ def _bundle_digest(bundle: dict) -> str:
 class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
     def test_zero_floats_and_zero_bare_asserts_in_touched_modules(self) -> None:
         paths = (
-            REPO_ROOT / "mirror" / "freeze_locks.py",
-            REPO_ROOT / "mirror" / "machine_check_log.py",
-            REPO_ROOT / "mirror" / "empirical_status.py",
-            REPO_ROOT / "mirror" / "empirical_receipt_verifier.py",
-            REPO_ROOT / "mirror" / "receipt_adapters.py",
-            REPO_ROOT / "mirror" / "evidence_packet.py",
-            REPO_ROOT / "mirror" / "claim_check.py",
-            REPO_ROOT / "mirror" / "action_boundary_gate.py",
+            REPO_ROOT / "mirror" / "verifiers" / "freeze_locks.py",
+            REPO_ROOT / "mirror" / "verifiers" / "machine_check_log.py",
+            REPO_ROOT / "mirror" / "verifiers" / "empirical_status.py",
+            REPO_ROOT / "mirror" / "verifiers" / "empirical_receipt_verifier.py",
+            REPO_ROOT / "mirror" / "verifiers" / "receipt_adapters.py",
+            REPO_ROOT / "mirror" / "verifiers" / "evidence_packet.py",
+            REPO_ROOT / "mirror" / "verifiers" / "claim_check.py",
+            REPO_ROOT / "mirror" / "guards" / "action_boundary_gate.py",
             Path(__file__).resolve(),
         )
         for p in paths:

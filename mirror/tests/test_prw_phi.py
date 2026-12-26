@@ -41,7 +41,7 @@ from mirror.prw_phi import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PRW_PHI_PATH = Path(REPO_ROOT, "mirror", "prw_phi.py")
+PRW_PHI_PATH = Path(REPO_ROOT, "mirror", "calculators", "prw_phi.py")
 TEST_PATH = Path(__file__).resolve()
 SAMPLE_SHA = "a" * 64
 

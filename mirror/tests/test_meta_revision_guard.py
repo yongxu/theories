@@ -21,7 +21,7 @@ from mirror import meta_revision_guard as mrg
 from mirror import sovereign_governance as sg
 from mirror.contracts import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
 
-MODULE_PATH = Path(__file__).resolve().parents[1] / "meta_revision_guard.py"
+MODULE_PATH = Path(__file__).resolve().parents[1] / "guards" / "meta_revision_guard.py"
 
 
 def _base_gov_state(
@@ -809,7 +809,7 @@ class ValidationAndHygieneTests(unittest.TestCase):
             t for t in mcp_server.MCP_TOOLS if t["name"] == "mirror_meta_revision_check"
         )
         self.assertIs(meta_tool["inputSchema"].get("additionalProperties"), False)
-        mcp_src = (MODULE_PATH.parent / "mcp_server.py").read_text(encoding="utf-8")
+        mcp_src = (Path(__file__).resolve().parents[1] / "mcp_server.py").read_text(encoding="utf-8")
         mcp_tree = ast.parse(mcp_src)
         found_explicit_false = False
         for node in ast.walk(mcp_tree):
@@ -844,7 +844,7 @@ class ValidationAndHygieneTests(unittest.TestCase):
             return 0
 
         fake_mod = type("FakeRTA", (), {"main": staticmethod(_fake_rta_main)})()
-        with patch.dict("sys.modules", {"mirror.real_trace_audit": fake_mod}):
+        with patch.dict("sys.modules", {"mirror.guards.real_trace_audit": fake_mod}):
             rc_sa = cli.main([
                 "shadow-audit",
                 "--repo-root",

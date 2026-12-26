@@ -14,7 +14,7 @@ import json
 import re
 from typing import Any, Iterable, Mapping, Sequence
 
-from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
+from mirror.cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
 
 __all__ = [
     "CERTIFICATION_FIREWALL",

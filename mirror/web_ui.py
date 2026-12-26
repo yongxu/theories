@@ -12,10 +12,10 @@ from pathlib import Path
 from typing import Any
 import urllib.parse
 
-from .action_boundary_gate import format_action_boundary_card
-from .contracts import loads_strict_json
-from .m0_draft_bridge import draft_m0_quad
-from .mirror_core import (
+from mirror.guards.action_boundary_gate import format_action_boundary_card
+from mirror.contracts import loads_strict_json
+from mirror.wen.m0_draft_bridge import draft_m0_quad
+from mirror.legacy.mirror_core import (
     BUILTIN_SCENARIOS,
     CERTIFICATION_FIREWALL,
     NORMATIVE_FIREWALL,
@@ -27,9 +27,9 @@ from .mirror_core import (
     format_compact_card,
     reflect_with_provider,
 )
-from .prw_phi import DEFAULT_PRW_PHI_LEDGER, adjudicate_prw_phi_ledger
-from .tool_requests import check_field_names, check_observations, cite_request, evaluate_action_request, evaluate_claim_request
-from .wen_workbench import (
+from mirror.calculators.prw_phi import DEFAULT_PRW_PHI_LEDGER, adjudicate_prw_phi_ledger
+from mirror.tool_requests import check_field_names, check_observations, cite_request, evaluate_action_request, evaluate_claim_request
+from mirror.wen.workbench import (
     VALID_WORKBENCH_PRESETS,
     wen_check_preset,
     wen_cover_check,

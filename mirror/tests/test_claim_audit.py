@@ -628,7 +628,7 @@ class ScenariosAndCliMcpTests(unittest.TestCase):
         pkg_dir = Path(__file__).resolve().parents[1]
         checked_files = [
             pkg_dir / "__init__.py",
-            pkg_dir / "mirror_core.py",
+            pkg_dir / "legacy" / "mirror_core.py",
             pkg_dir / "cli.py",
             pkg_dir / "mcp_server.py",
             pkg_dir / "web_ui.py",

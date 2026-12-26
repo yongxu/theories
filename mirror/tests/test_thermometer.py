@@ -35,8 +35,8 @@ from mirror import cards, cli, receipt_adapters, thermometer  # noqa: E402
 class TestOperationalThermometer(unittest.TestCase):
     def test_ast_zero_bare_asserts_zero_float_literals(self) -> None:
         targets = (
-            REPO_ROOT / "mirror" / "receipt_adapters.py",
-            REPO_ROOT / "mirror" / "thermometer.py",
+            REPO_ROOT / "mirror" / "verifiers" / "receipt_adapters.py",
+            REPO_ROOT / "mirror" / "thermometer" / "operational.py",
             Path(__file__),
         )
         for path in targets:

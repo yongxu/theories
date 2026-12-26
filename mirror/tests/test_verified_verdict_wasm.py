@@ -54,7 +54,7 @@ class VerifiedVerdictWasmTests(unittest.TestCase):
         targets = (
             REPO_ROOT / "wen" / "scripts" / "emit_verified_verdict_wasm.py",
             REPO_ROOT / "wen" / "scripts" / "verify_verified_verdict_wasm.py",
-            REPO_ROOT / "mirror" / "wen4_bridge.py",
+            REPO_ROOT / "mirror" / "wen" / "wen4_bridge.py",
             REPO_ROOT / "mirror" / "verify_seed.py",
             Path(__file__).resolve(),
         )

@@ -32,26 +32,29 @@ from mirror import (  # noqa: E402
 )
 
 SPLIT_MODULE_PATHS: tuple[Path, ...] = (
-    REPO_ROOT / "mirror" / "_shengsheng_common.py",
-    REPO_ROOT / "mirror" / "_shengsheng_compat.py",
-    REPO_ROOT / "mirror" / "_shengsheng_vortex.py",
-    REPO_ROOT / "mirror" / "_shengsheng_stopping.py",
-    REPO_ROOT / "mirror" / "shengsheng_thermometer.py",
-    REPO_ROOT / "mirror" / "_detector_scenarios.py",
-    REPO_ROOT / "mirror" / "_detector_clauses.py",
-    REPO_ROOT / "mirror" / "_detector_wenli.py",
-    REPO_ROOT / "mirror" / "detectors.py",
+    REPO_ROOT / "mirror" / "thermometer" / "_shengsheng_common.py",
+    REPO_ROOT / "mirror" / "thermometer" / "_shengsheng_compat.py",
+    REPO_ROOT / "mirror" / "thermometer" / "_shengsheng_vortex.py",
+    REPO_ROOT / "mirror" / "thermometer" / "_shengsheng_stopping.py",
+    REPO_ROOT / "mirror" / "thermometer" / "shengsheng.py",
+    REPO_ROOT / "mirror" / "legacy" / "_detector_scenarios.py",
+    REPO_ROOT / "mirror" / "legacy" / "_detector_clauses.py",
+    REPO_ROOT / "mirror" / "legacy" / "_detector_wenli.py",
+    REPO_ROOT / "mirror" / "legacy" / "detectors.py",
 )
 
 SUBMODULE_NAMES: tuple[str, ...] = (
+    "mirror.thermometer._shengsheng_common",
+    "mirror.thermometer._shengsheng_compat",
+    "mirror.thermometer._shengsheng_vortex",
+    "mirror.thermometer._shengsheng_stopping",
+    "mirror.thermometer.shengsheng",
+    "mirror.legacy._detector_scenarios",
+    "mirror.legacy._detector_clauses",
+    "mirror.legacy._detector_wenli",
+    "mirror.legacy.detectors",
     "mirror._shengsheng_common",
-    "mirror._shengsheng_compat",
-    "mirror._shengsheng_vortex",
-    "mirror._shengsheng_stopping",
     "mirror.shengsheng_thermometer",
-    "mirror._detector_scenarios",
-    "mirror._detector_clauses",
-    "mirror._detector_wenli",
     "mirror.detectors",
 )
 
@@ -239,7 +242,7 @@ class ModularExportsAndHygieneTests(unittest.TestCase):
                     100,
                     msg=f"{path.name}:{idx} exceeds 100 chars ({len(line)})",
                 )
-            if path.name == "shengsheng_thermometer.py":
+            if path.name in ("shengsheng.py", "shengsheng_thermometer.py"):
                 self.assertLessEqual(len(lines), 600, msg=f"{path.name} > 600 lines")
             elif path.name == "detectors.py":
                 self.assertLessEqual(len(lines), 650, msg=f"{path.name} > 650 lines")
@@ -274,7 +277,7 @@ class ModularExportsAndHygieneTests(unittest.TestCase):
                         if node.level > 0:
                             continue
                         top = (node.module or "").split(".")[0]
-                        if top == "daoli":
+                        if top in ("daoli", "mirror"):
                             continue
                         self.assertIn(top, stdlib_names, msg=f"non-stdlib from-import {top}")
 

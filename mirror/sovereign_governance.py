@@ -23,7 +23,7 @@ from pathlib import Path
 import sys
 from typing import Any
 
-from . import gov_exec_wasm_runtime as _gov_wasm
+from mirror.verifiers import gov_exec_wasm_runtime as _gov_wasm
 
 VALID_EXEC_BACKENDS = frozenset({"auto", "wasm", "python"})
 

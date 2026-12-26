@@ -31,7 +31,7 @@ from mirror.coordination_guard import (
 
 class TestCoordinationGuardFixes(unittest.TestCase):
     def test_ast_zero_floats_and_zero_bare_asserts(self) -> None:
-        for path in (ROOT / "mirror" / "coordination_guard.py", Path(__file__).resolve()):
+        for path in (ROOT / "mirror" / "guards" / "coordination_guard.py", Path(__file__).resolve()):
             tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
             bare_asserts = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)]
             float_literals = [
