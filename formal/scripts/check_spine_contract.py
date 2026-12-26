@@ -71,7 +71,7 @@ TARGET_EXPR_RE = re.compile(r"^@Dao\.Alignment\.Spine\.([A-Za-z_][A-Za-z0-9_']*)
 # BEGIN PINNED_MANIFEST (regenerate via `python3 -B formal/scripts/check_spine_contract.py --print-manifest`)
 PINNED_MANIFEST: dict[str, Any] = {
     "contract_rel": CONTRACT_REL,
-    "file_sha256": "07c16d57033ea691e1367331011576c0b0c38d2c9a650c7a0b9ffbadc8fc0361",
+    "file_sha256": "6875adcb78a7f31e31b6f0d6b5571288dbb66626f21ea1d822e56544208cf63b",
     "declarations": {
         "challenge_prefixSplitRefutesTimelyCorrection": {
             "target": "Dao.Alignment.Spine.prefixSplitRefutesTimelyCorrection",
@@ -156,6 +156,10 @@ PINNED_MANIFEST: dict[str, Any] = {
         "challenge_livenessSeparationAndFairRestorationOnSpine": {
             "target": "Dao.Alignment.Spine.livenessSeparationAndFairRestorationOnSpine",
             "signature_sha256": "375d2a8b9c8306e1a9ea056c41b7a44d8ad1d6d7914d07407fbe4f594c67137d",
+        },
+        "challenge_v5Class9LivenessAndSafetyOnSpine": {
+            "target": "Dao.Alignment.Spine.v5Class9LivenessAndSafetyOnSpine",
+            "signature_sha256": "4dfdc6347112724a75020032faea8d5012fe0bac1e8fe545c9c27ef6163dc3e8",
         },
     },
 }

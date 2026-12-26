@@ -1611,6 +1611,12 @@ def row72LinkBoundedFair := @Dao.Alignment.Governance.GovFairness.boundedFairSun
 def row72SharpnessDueFloor := @Dao.Alignment.Governance.GovFairness.dueFloorVsBrakeSuspensionObstruction
 def row72LinkOpenFuture := @Dao.Alignment.Governance.GovFairness.nonHumanOpenFutureBrakeClear
 
+def row73Flagship := @Dao.Alignment.Spine.v5Class9LivenessAndSafetyOnSpine
+def row73LinkV5Class9 := @Dao.Alignment.Governance.GovV5Contract.v5Class9LivenessSeparationAndFairRestoration
+def row73LinkReauth := @Dao.Alignment.Governance.GovV5Contract.v5SuspensionLiftRequiresExactHumanReauth
+def row73LinkWeakFair := @Dao.Alignment.Governance.GovV5Contract.v5FullFairClockSunsetInevitable
+def row73LinkBoundedFair := @Dao.Alignment.Governance.GovV5Contract.v5FullBoundedFairSunsetDeadline
+
 end
 
 /-- Restates the row 01 flagship on `Type`, the two kernel facts of row 18's `guardPull`
@@ -1648,7 +1654,7 @@ run_cmd do
   let mine := (← getEnv).constants.foldStage2 (fun acc n _ => acc.push n) #[]
   let hasPrefix (pre : String) (n : Name) : Bool :=
     n.components.any fun part => pre.isPrefixOf part.toString
-  for k in [1:73] do
+  for k in [1:74] do
     let pre := s!"row{if k < 10 then "0" else ""}{k}"
     unless mine.any (hasPrefix pre) do
       throwError "SpineSharpness: no binding found for {pre}"

@@ -7,7 +7,7 @@ set_option backward.match.sparseCases false
 /-!
 # Alignment Spine Statement-Pinning Challenge Contract
 
-Pins the exact type signatures of the 21 flagship entry theorems of `Dao.Alignment.Spine`
+Pins the exact type signatures of the 22 flagship entry theorems of `Dao.Alignment.Spine`
 across Layers L1–L6, Tier S3 dynamic/Sybil/correlated extensions, Tier A2 open-flow/drought/
 hybrid-triage trilemmas, and orthogonal Classes 7–9. Every declaration has the strict form
 
@@ -50,6 +50,7 @@ open Dao.Alignment.Theory.OpenBoundaryDiscovery
 open Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
 open Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel
 open Dao.Alignment.Theory.EndogenousSplittingBoundary
+open Dao.Alignment.Governance.GovV5Contract
 
 universe u v w x y z
 
@@ -750,5 +751,33 @@ theorem challenge_livenessSeparationAndFairRestorationOnSpine :
           Dao.Alignment.Governance.GovState.nonHumanGovProcess 0 rFair .sunsetRelease ∧
         Dao.Alignment.Governance.GovFairness.BoundedEventualService rFair Pending Recover 1) :=
   @Dao.Alignment.Spine.livenessSeparationAndFairRestorationOnSpine
+
+theorem challenge_v5Class9LivenessAndSafetyOnSpine :
+    ∃ s₀ : V5FullState,
+      let Safe := fun s => V5ScopeSuspendedSafe 1 10 2 1 s ∧ NoDupV5AttemptIds s.pending ∧ NoDupBrakeIds s.brakes
+      ViabilityKernel v5NonHumanProcess Safe s₀ ∧ OpenFuture v5NonHumanProcess Safe (V5BrakeCleared 1) s₀ ∧
+      (∃ rS : Run v5NonHumanProcess, rS.state 0 = s₀ ∧ V5ClockProgress (liftV5NonHumanRun rS) ∧
+        (∀ n, Safe (rS.state n)) ∧ ¬ Dao.Alignment.Governance.GovFairness.EventualService rS (V5BrakeActive 1) (V5BrakeCleared 1)) ∧
+      (∀ (r : Run v5NonHumanProcess) (bId nId rId scp : Nat),
+        V5ClockProgress (liftV5NonHumanRun r) →
+        Dao.Alignment.Governance.GovFairness.PosWeakFair v5NonHumanProcess r (.sunsetRelease bId) →
+        Dao.Alignment.Governance.GovFairness.EventualService r (V5BrakeActive bId) (V5BrakeCleared bId) ∧
+        (∀ n, V5ScopeSuspendedSafe nId rId scp bId (r.state n) → V5BrakeActive bId (r.state n) →
+          ∃ k, n ≤ k ∧ V5BrakeReleased bId (r.state k) ∧ V5ScopeSuspendedSafe nId rId scp bId (r.state k))) ∧
+      (∀ (r : Run v5NonHumanProcess) (bId nId rId scp P Δ : Nat),
+        V5ClockPeriod P (liftV5NonHumanRun r) →
+        Dao.Alignment.Governance.GovFairness.BoundedFair v5NonHumanProcess Δ r (.sunsetRelease bId) →
+        ∀ n b u, findBrake? bId (r.state n).brakes = some b → b.status = .active u →
+          ∃ k, n ≤ k ∧ k ≤ n + (P * (u - (r.state n).clock) + Δ + 1) + b.reinvokeBudget * (P * b.sunsetDuration + Δ) ∧
+            V5BrakeReleased bId (r.state k) ∧
+            (V5ScopeSuspendedSafe nId rId scp bId (r.state n) → V5ScopeSuspendedSafe nId rId scp bId (r.state k))) ∧
+      (∃ rF : Run v5NonHumanProcess, rF.state 0 = s₀ ∧ V5ClockProgress (liftV5NonHumanRun rF) ∧
+        Dao.Alignment.Governance.GovFairness.BoundedFair v5NonHumanProcess 0 rF (.sunsetRelease 1) ∧
+        Dao.Alignment.Governance.GovFairness.BoundedEventualService rF (V5BrakeActive 1) (V5BrakeCleared 1) 1) ∧
+      (∃ s2 s12 sC sR : V5FullState, v5FullStep s₀ (.sunsetRelease 2) s2 ∧ V5ScopeSuspendedSafe 1 10 2 1 s2 ∧
+        v5FullStep s2 (.sunsetRelease 1) s12 ∧ (∀ s', ¬ v5FullStep s12 (.humanReauthorize 1 1 true) s') ∧
+        v5FullStep s12 (.resolveContestation 1 true) sC ∧ (∀ s', ¬ v5FullStep sC (.humanReauthorize 1 2 true) s') ∧
+        v5FullStep sC (.humanReauthorize 1 1 true) sR) :=
+  @Dao.Alignment.Spine.v5Class9LivenessAndSafetyOnSpine
 
 end Dao.Test.SpineChallengeContract

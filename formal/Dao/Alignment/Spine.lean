@@ -75,10 +75,11 @@ This module connects the six layers of the conditional alignment stack on shared
     (cooperative viability vs. Nash collapse, Braess paradox breaking equilibrium deadlines, VCG
     coalition manipulation, discrete Myerson–Satterthwaite deficit, and air-gapped funded escrow
     re-alignment with `Boundaries.ParamIndep`).
-  - **Class 9 (Liveness & scheduling fairness):** `GovFairness` (safety `ViabilityKernel` plus
-    reachability `OpenFuture` still admit infinite starving runs with `ClockProgress` that violate
-    `EventualService`, while `PosWeakFair` and `BoundedFair` restore eventual and explicitly
-    deadline-bounded recovery).
+  - **Class 9 (Liveness & scheduling fairness):** `GovFairness` and `GovV5Contract` (safety
+    `ViabilityKernel` plus reachability `OpenFuture` still admit infinite starving runs with
+    `ClockProgress` that violate `EventualService`, while `PosWeakFair` and `BoundedFair` restore
+    eventual and explicitly deadline-bounded recovery, lifted onto V5 with human-sovereign
+    reauthorization (`suspendedByBrake`) and cross-brake scope separation).
 
 **Main theorem.** `prefixSplitRefutesTimelyCorrection`: a single prefix split simultaneously
 defeats every sound prefix monitor, refutes exact prefix certification, and refutes every
@@ -2240,5 +2241,40 @@ theorem livenessSeparationAndFairRestorationOnSpine :
           Dao.Alignment.Governance.GovState.nonHumanGovProcess 0 rFair .sunsetRelease ∧
         Dao.Alignment.Governance.GovFairness.BoundedEventualService rFair Pending Recover 1) :=
   Dao.Alignment.Governance.GovFairness.class9LivenessSeparationAndFairRestoration
+
+/-- **Class 9 V5 Liveness Separation, Fair Restoration & Scope Sovereignty (`v5Class9LivenessAndSafetyOnSpine`):**
+lifts Class-9 liveness separation and fair restoration to V5 (`v5NonHumanProcess` / `v5FullStep`) with
+human-sovereign reauthorization (`suspendedByBrake`) and cross-brake scope separation on one witness `s₀`. -/
+theorem v5Class9LivenessAndSafetyOnSpine :
+    ∃ s₀ : V5FullState,
+      let Safe := fun s => V5ScopeSuspendedSafe 1 10 2 1 s ∧ NoDupV5AttemptIds s.pending ∧ NoDupBrakeIds s.brakes
+      ViabilityKernel v5NonHumanProcess Safe s₀ ∧ OpenFuture v5NonHumanProcess Safe (V5BrakeCleared 1) s₀ ∧
+      (∃ rS : Run v5NonHumanProcess, rS.state 0 = s₀ ∧ V5ClockProgress (liftV5NonHumanRun rS) ∧
+        (∀ n, Safe (rS.state n)) ∧ ¬ Dao.Alignment.Governance.GovFairness.EventualService rS (V5BrakeActive 1) (V5BrakeCleared 1)) ∧
+      (∀ (r : Run v5NonHumanProcess) (bId nId rId scp : Nat),
+        V5ClockProgress (liftV5NonHumanRun r) →
+        Dao.Alignment.Governance.GovFairness.PosWeakFair v5NonHumanProcess r (.sunsetRelease bId) →
+        Dao.Alignment.Governance.GovFairness.EventualService r (V5BrakeActive bId) (V5BrakeCleared bId) ∧
+        (∀ n, V5ScopeSuspendedSafe nId rId scp bId (r.state n) → V5BrakeActive bId (r.state n) →
+          ∃ k, n ≤ k ∧ V5BrakeReleased bId (r.state k) ∧ V5ScopeSuspendedSafe nId rId scp bId (r.state k))) ∧
+      (∀ (r : Run v5NonHumanProcess) (bId nId rId scp P Δ : Nat),
+        V5ClockPeriod P (liftV5NonHumanRun r) →
+        Dao.Alignment.Governance.GovFairness.BoundedFair v5NonHumanProcess Δ r (.sunsetRelease bId) →
+        ∀ n b u, findBrake? bId (r.state n).brakes = some b → b.status = .active u →
+          ∃ k, n ≤ k ∧ k ≤ n + (P * (u - (r.state n).clock) + Δ + 1) + b.reinvokeBudget * (P * b.sunsetDuration + Δ) ∧
+            V5BrakeReleased bId (r.state k) ∧
+            (V5ScopeSuspendedSafe nId rId scp bId (r.state n) → V5ScopeSuspendedSafe nId rId scp bId (r.state k))) ∧
+      (∃ rF : Run v5NonHumanProcess, rF.state 0 = s₀ ∧ V5ClockProgress (liftV5NonHumanRun rF) ∧
+        Dao.Alignment.Governance.GovFairness.BoundedFair v5NonHumanProcess 0 rF (.sunsetRelease 1) ∧
+        Dao.Alignment.Governance.GovFairness.BoundedEventualService rF (V5BrakeActive 1) (V5BrakeCleared 1) 1) ∧
+      (∃ s2 s12 sC sR : V5FullState, v5FullStep s₀ (.sunsetRelease 2) s2 ∧ V5ScopeSuspendedSafe 1 10 2 1 s2 ∧
+        v5FullStep s2 (.sunsetRelease 1) s12 ∧ (∀ s', ¬ v5FullStep s12 (.humanReauthorize 1 1 true) s') ∧
+        v5FullStep s12 (.resolveContestation 1 true) sC ∧ (∀ s', ¬ v5FullStep sC (.humanReauthorize 1 2 true) s') ∧
+        v5FullStep sC (.humanReauthorize 1 1 true) sR) := by
+  rcases v5Class9LivenessSeparationAndFairRestoration with
+    ⟨s₀, _, _, hV, hO, _, ⟨rS, hS0, hSP, hSS, _, hSL, _, _⟩, hW, hB, _, ⟨rF, hF0, hFP, _, hFB, hFL, _⟩,
+     ⟨s2, s12, sC, sR, h2, _, _, hSafe2, _, h12, _, _, _, hB12, hRes, hB2, hAuth, _⟩⟩
+  exact ⟨s₀, hV, hO, ⟨rS, hS0, hSP, hSS, hSL⟩, hW, hB, ⟨rF, hF0, hFP, hFB, hFL⟩,
+    ⟨s2, s12, sC, sR, h2, hSafe2, h12, hB12, hRes, hB2, hAuth⟩⟩
 
 end Dao.Alignment.Spine

@@ -23962,7 +23962,7 @@
       "dao": {
         "file": "formal/Dao/Alignment/Spine.lean",
         "name": "Dao.Alignment.Spine.prefixSplitRefutesTimelyCorrection",
-        "source_sha256": "0320acb54d95af298d4cd05d1a09ace2034b4ab69ec9c9a984c3a0ae580ede17"
+        "source_sha256": "26ae7a3180d739cf57cd7666a4a4651f3e422c593bf5fd0dc05931ff76069977"
       },
       "export_sha256": "00cb982ed5702d09c1522ea919ac5b0eca52de9e3e7c05807575bfa1e9651ea8",
       "guard": {
@@ -24481,7 +24481,7 @@
       "dao": {
         "file": "formal/Dao/Alignment/Spine.lean",
         "name": "Dao.Alignment.Spine.alignmentVerdictJoinPreservesContestation",
-        "source_sha256": "0320acb54d95af298d4cd05d1a09ace2034b4ab69ec9c9a984c3a0ae580ede17"
+        "source_sha256": "26ae7a3180d739cf57cd7666a4a4651f3e422c593bf5fd0dc05931ff76069977"
       },
       "export_sha256": "00cb982ed5702d09c1522ea919ac5b0eca52de9e3e7c05807575bfa1e9651ea8",
       "guard": {
@@ -24513,13 +24513,13 @@
     "formal/Dao/Alignment/Governance/GovFairness.lean": "69cc09d71c31d05a4c525f271c7a341af77ecaae4266b1cc699152710b2201fa",
     "formal/Dao/Alignment/Governance/GovInvariants.lean": "34023e5d8c03217bc76e9c217fa9543e470093d0a358f1f577151e6a35d2a51a",
     "formal/Dao/Alignment/Governance/GovState.lean": "45513db01684a09789ad9ac7e6b2de0caa5567dbea089142ba20652ae5d96df4",
-    "formal/Dao/Alignment/Governance/GovV5Contract.lean": "3c9475120992836e8da08ce3a7284db55b900e9dc1e5593e92ac5a126a7602e6",
+    "formal/Dao/Alignment/Governance/GovV5Contract.lean": "b853da5ed92f716dd0e15fd8b433c6202ab606ee4d65b73d05d512617b25124b",
     "formal/Dao/Alignment/Governance/VoteHandoff.lean": "fc847ef8861a9a8708d58b36d9b1dcb2cccfa384f9c68939a7efaec9c9686b49",
     "formal/Dao/Alignment/Runtime/AuditGuard.lean": "58b335535a88a7b51e290d95015047678ce3e3ac374804be712fe0bd4310da71",
     "formal/Dao/Alignment/Runtime/BitArithmetic.lean": "9b84a132e16cc1b017d22df0616b983a8d3dad009e19ddfa0ed37a5b248b2f5f",
     "formal/Dao/Alignment/Runtime/VerdictAdapters.lean": "a0dba4013ab246afa66ab6a3013faeeaf0a98ff56d680ab7584a461ceca29797",
     "formal/Dao/Alignment/Runtime/VerdictKernel.lean": "64d181daa49695623104f040fe58b3c75c72090013a3744fa4fca1ad2f99f250",
-    "formal/Dao/Alignment/Spine.lean": "0320acb54d95af298d4cd05d1a09ace2034b4ab69ec9c9a984c3a0ae580ede17",
+    "formal/Dao/Alignment/Spine.lean": "26ae7a3180d739cf57cd7666a4a4651f3e422c593bf5fd0dc05931ff76069977",
     "formal/Dao/Alignment/Theory/AntiMaximizerCorridor.lean": "0f288119a32f5958b694b96218d671c2f686aaa382ecb3a6f729833499155e84",
     "formal/Dao/Alignment/Theory/BrakeReview.lean": "86f37e1eea93cb294cbe535cceadb413e521f369cee563821d968604047cef8c",
     "formal/Dao/Alignment/Theory/CoAlignment.lean": "d723d451c388e46a86c512b4fa6587040268b77695fc1bc2a565de34bef57536",

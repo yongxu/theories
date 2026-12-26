@@ -3111,6 +3111,10 @@ def check_verified_dcert_parser_wasm(
                 scope_errors.append(
                     f"unexpected dcert parser abi.dcert_version: {abi.get('dcert_version')!r} (expected 1 for legacy DCERT\\x01)"
                 )
+            if abi.get("sha256_checked_by_host") != 1:
+                scope_errors.append(
+                    f"unexpected dcert parser abi.sha256_checked_by_host: {abi.get('sha256_checked_by_host')!r} (expected 1)"
+                )
             if scope_errors:
                 errs = list(res.get("errors") or [])
                 errs.extend(scope_errors)
