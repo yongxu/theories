@@ -176,12 +176,14 @@
 <a id="begin-with-one-relational-unfolding"></a>
 ## 从哪里接手
 
-修缺陷、改文字，直接按下表进入。另外几种情形先查旧账：
+修缺陷、改文字直接按下表进入。立题、建模型、写新证明或做新实验前，过这 **3 步硬门槛**：
 
-- **立题、建模型、写新证明或做试验之前：** 先扫一遍[红牌登记簿](history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（<!-- auto:de_range -->DE-01..DE-40<!-- /auto:de_range -->），再用 `python3 -B -O history/query.py --red-cards <关键词>` 细查，它还会列出登记簿里没有编号的撤回条目。只搜关键词，会漏掉换了名字的旧做法。
-- **要写或引用对齐论断：** 先看[对齐诚实核对账本](docs/LOOP.md)里对应的一行。
-- <a id="look-first"></a>**写新证明、新模块、新工具，或说一件事「还没有」之前：** 拿要证的那句话去查，用英文：`python3 -B -O history/query.py "<那句话>"`。它读现役库和旧库的 Lean 正文，以及旧结果的文字说明，找最接近的。换成数学词再查一次，两种说法找到的常常不同。找到了就从那里接着做，并在文件开头写明出处。没找到，不等于没有。它不读脚本和《文》，找旧工具或旧《文》，用 `rg` 按用途搜 `formal/scripts`、`wen`、`mirror`、`empirical` 和 `docs`。
-- **查旧证明、论文和分支：** 用 `python3 -B -O history/query.py <关键词>`，可加 `--pieces --grade A`、`--branches` 或 `--salvage --unique-only`。`history/` 默认不进检索，全文搜索用 `rg --no-ignore "<pattern>" history/`。现役代码不得导入或依赖 `history/`。
+1. **看全局：** 读 [`docs/THE-WHOLE-PICTURE.zh.md`](docs/THE-WHOLE-PICTURE.zh.md)（对齐当下的真实进展与败绩）。
+2. **查账本：** 查 [`docs/LOOP.md`](docs/LOOP.md) 对应行（区分已证、已推翻与 `open`）。
+3. **扫红牌：** 跑 `python3 -B -O history/query.py --red-cards <关键词>`（对照[红牌登记簿](history/archaeology/ledgers/dead-ends-and-retractions.zh.md) <!-- auto:de_range -->DE-01..DE-40<!-- /auto:de_range -->，防换名重启）。
+
+- <a id="look-first"></a>**查重与查历史：** 写新证明、新模块或宣称「还没有」前，用 `python3 -B -O history/query.py "<英文陈述>"`（查脚本/《文》另用 `rg`）；`history/` 默认不进检索，全文用 `rg --no-ignore "<pattern>" history/`。现役代码不得导入或依赖 `history/`。
+- **新实证 2 轮硬止损与低 ROI 扩张冻结：** 新实证最多试 **2 轮**——连续两轮未取得能改变判断的新证据即收口留档、不再堆脚手架；低 ROI 的平行包装、变体模块与纯仪式扩张一律冻结。
 
 | 要做的事 | 入口 |
 |---|---|
