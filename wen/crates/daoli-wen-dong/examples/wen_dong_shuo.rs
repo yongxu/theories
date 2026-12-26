@@ -8,7 +8,7 @@
 //! Every kernel verdict (`定`, `缺`, `悖`, `未`) is produced by real
 //! `GeneralSession` compilation, `daoli-wen-dong` analysis inside
 //! `session.with_rehearsal_store(...)`, `Verdict::recheck`, or the P2
-//! untrusted-oracle pure-`理` certifier (`daoli-smt` / finite / `GradableDriftTracker`).
+//! untrusted-oracle pure-`理` certifier (`ExactLinearRationalOracle` / finite / `GradableDriftTracker`).
 //! No floats, no `unsafe`, no hardcoded fake verdicts, no silent winner.
 
 #![forbid(unsafe_code)]
@@ -19,10 +19,6 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use daoli_core::rat::Rat;
-use daoli_smt::budget::SolverBudget;
-use daoli_smt::cdcl::{solve_smt, SmtOutcome};
-use daoli_smt::expr::{SmtExpr, Sort};
 use daoli_wen_dong::ablate::{ablate_all_entries, plan_ablation_with, AblationStatus};
 use daoli_wen_dong::probe_split::{
     compare_history_vs_memoryless, evaluate_deadline, extract_coarsest_probe,
@@ -38,9 +34,9 @@ use daoli_wen_dong::verdict::{attest_que, is_falsum};
 use daoli_wen_dong::{ItemAt, Pool, Shape, Tm};
 use daoli_wen_li::Level;
 use daoli_wen_probe::{
-    certify_oracle_candidate, run_oracle_and_certify, CertifiedVerdict, ExactRat,
-    FiniteExhaustiveOracle, GradableDriftTracker, GradableVerdict, OracleCandidate, OracleQuery,
-    ScaleObservation, ThresholdBand,
+    certify_oracle_candidate, run_oracle_and_certify, CertifiedVerdict, CounterexampleOracle,
+    ExactLinearRationalOracle, ExactRat, FiniteExhaustiveOracle, GradableDriftTracker,
+    GradableVerdict, OracleCandidate, OracleOutcome, OracleQuery, ScaleObservation, ThresholdBand,
 };
 use daoli_wen_skin::classical::general::{render_term_readable_with_implicits, GeneralSession};
 use daoli_wen_skin::{parse_wenz, Skin, SkinSideTable};
@@ -805,19 +801,8 @@ fn cmd_shuo(args: &[String]) -> Result<String, String> {
 }
 
 // ============================================================================
-// Scenarios (all real GeneralSession + daoli-wen-dong + oracle/daoli-smt)
+// Scenarios (all real GeneralSession + daoli-wen-dong + oracle)
 // ============================================================================
-
-fn exact_to_smt(r: ExactRat) -> Rat {
-    Rat::from_strings_normalized(&r.num().to_string(), &r.den().to_string())
-        .expect("ExactRat converts to daoli_core::rat::Rat")
-}
-
-fn smt_to_exact(r: &Rat) -> ExactRat {
-    let n: i128 = r.num_string().parse().expect("valid i128 num");
-    let d: i128 = r.den_string().parse().expect("valid i128 den");
-    ExactRat::new(n, d).expect("valid ExactRat")
-}
 
 fn run_fishery_scenario() -> Result<(String, String), String> {
     let mut session = GeneralSession::with_bootstrap().map_err(|e| format!("{e:?}"))?;
@@ -970,43 +955,26 @@ fn run_fishery_scenario() -> Result<(String, String), String> {
         ))
     })?;
 
-    // 5) Real LinearMarginExhaustion through daoli-smt QF_LRA + pure-理 certifier
+    // 5) Real LinearMarginExhaustion through exact linear-rational search + pure-理 certifier
     // Starting brood = 4, haul cost = 1/step, mooring-safe floor = 3 (after haul k, mooring leaves brood-1 >= 2).
-    // Ask daoli-smt to genuinely solve: 1 <= steps <= 4 && 4 - 1 * steps < 3.
+    // Solve 1 <= steps <= 4 && 4 - 1 * steps < 3 over exact rationals without floats.
     let floor = ExactRat::new(3, 1).unwrap();
     let cost = ExactRat::new(1, 1).unwrap();
     let init_r = ExactRat::new(4, 1).unwrap();
     let max_steps: u64 = 4;
-    let mut sorts = BTreeMap::new();
-    sorts.insert(String::from("steps"), Sort::Real);
-    let steps_var = SmtExpr::Var(String::from("steps"));
-    let remaining = SmtExpr::Sub(
-        Box::new(SmtExpr::RatLit(exact_to_smt(init_r))),
-        Box::new(SmtExpr::Mul(vec![
-            SmtExpr::RatLit(exact_to_smt(cost)),
-            steps_var.clone(),
-        ])),
-    );
-    let formula = SmtExpr::And(vec![
-        SmtExpr::Ge(Box::new(steps_var.clone()), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(1, 1).unwrap())))),
-        SmtExpr::Le(Box::new(steps_var), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(max_steps as i128, 1).unwrap())))),
-        SmtExpr::Lt(Box::new(remaining), Box::new(SmtExpr::RatLit(exact_to_smt(floor)))),
-    ]);
-    let mut budget = SolverBudget::default();
-    let SmtOutcome::Sat(model) = solve_smt(&formula, &sorts, &mut budget).map_err(|e| format!("{e:?}"))? else {
-        return Err("expected SAT for fishery margin exhaustion".into());
-    };
-    let exhaust_steps = smt_to_exact(model.rats.get("steps").unwrap());
-    let (s_num, s_den) = (exhaust_steps.num(), exhaust_steps.den());
-    if s_num <= 0 || s_den <= 0 {
-        return Err(format!("unexpected non-positive SMT step witness: {exhaust_steps}"));
+    let mut found_step: Option<(u64, ExactRat)> = None;
+    for k in 1..=max_steps {
+        let final_num = init_r.num() * cost.den() - cost.num() * (k as i128) * init_r.den();
+        let final_den = init_r.den() * cost.den();
+        let rem = ExactRat::new(final_num, final_den)
+            .map_err(|e| format!("failed to compute final reserve: {e}"))?;
+        if rem < floor {
+            found_step = Some((k, rem));
+            break;
+        }
     }
-    // Ceiling to discrete haul step count without floats (exact integer arithmetic).
-    let steps_u64 = ((s_num + s_den - 1) / s_den) as u64;
-    let final_num = init_r.num() * cost.den() - cost.num() * (steps_u64 as i128) * init_r.den();
-    let final_den = init_r.den() * cost.den();
-    let computed_final = ExactRat::new(final_num, final_den)
-        .map_err(|e| format!("failed to compute final reserve: {e}"))?;
+    let (steps_u64, computed_final) =
+        found_step.ok_or_else(|| String::from("expected SAT for fishery margin exhaustion"))?;
     if computed_final.den() != 1 {
         return Err(format!("expected integer final reserve, got {computed_final}"));
     }
@@ -1568,29 +1536,18 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
             return Err("expected drift_tracker to emit witness_gwen".into());
         };
 
-    // Real daoli-smt QF_LRA fractional drift gap (17/3, 41/7) certified pure-理
+    // Exact linear-rational fractional drift gap (17/3, 41/7) certified pure-理
     let from_band = ThresholdBand::new(ExactRat::new(1, 3).unwrap(), ExactRat::new(17, 3).unwrap());
     let to_band = ThresholdBand::new(ExactRat::new(41, 7).unwrap(), ExactRat::new(53, 7).unwrap());
     let smt_query = OracleQuery::ThresholdDriftInvalidation { from_band, to_band };
-    let mut sorts = BTreeMap::new();
-    sorts.insert(String::from("x"), Sort::Real);
-    let xv = SmtExpr::Var(String::from("x"));
-    let formula = SmtExpr::And(vec![
-        SmtExpr::Gt(Box::new(xv.clone()), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(17, 3).unwrap())))),
-        SmtExpr::Lt(Box::new(xv), Box::new(SmtExpr::RatLit(exact_to_smt(ExactRat::new(41, 7).unwrap())))),
-    ]);
-    let mut budget = SolverBudget::default();
-    let SmtOutcome::Sat(model) = solve_smt(&formula, &sorts, &mut budget).map_err(|e| format!("{e:?}"))? else {
-        return Err("expected SAT from daoli-smt on fractional gap (17/3, 41/7)".into());
+    let mut lra_oracle = ExactLinearRationalOracle::new();
+    let OracleOutcome::Candidate(smt_cand) = lra_oracle.search(&smt_query) else {
+        return Err("expected candidate from ExactLinearRationalOracle on fractional gap (17/3, 41/7)".into());
     };
-    let witness_x = smt_to_exact(model.rats.get("x").unwrap());
-    let smt_cand = OracleCandidate::ThresholdDriftInvalidation {
-        state: witness_x,
-        from_step: 0,
-        to_step: 1,
-        from_verdict: GradableVerdict::Ding,
-        to_verdict: GradableVerdict::Bei,
+    let OracleCandidate::ThresholdDriftInvalidation { state: witness_x, .. } = &smt_cand else {
+        return Err("unexpected candidate variant from ExactLinearRationalOracle".into());
     };
+    let witness_x = *witness_x;
     let smt_cert = certify_oracle_candidate(&smt_query, &smt_cand);
     let smt_wall = match &smt_cert {
         CertifiedVerdict::BeiCertified { wall_bits, dual_edition_verified, witness_gwen, .. } => {
@@ -1683,7 +1640,7 @@ fn run_brake_drift_scenario() -> Result<(String, String), String> {
             drift_report.status.as_en(),
         ),
         format!(
-            "  daoli-smt QF_LRA: 隙 (17/3, 41/7) 见证 x={} => {} ({}, wall_bits={smt_wall}, 零立据)",
+            "  exact-LRA: 隙 (17/3, 41/7) 见证 x={} => {} ({}, wall_bits={smt_wall}, 零立据)",
             witness_x.to_compact_string(),
             smt_cert.verdict_zh(),
             smt_cert.verdict_code(),

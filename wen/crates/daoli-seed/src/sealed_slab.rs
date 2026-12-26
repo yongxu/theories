@@ -13,7 +13,7 @@ use alloc::format;
 use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
-use daoli_core::json::Value as V;
+use crate::json::Value as V;
 
 use crate::bigrat::BigRat;
 use crate::canon::{EpistemicVerdict, InfoPolarity, QueSubkind, StateRootSlot, WallTaint};

@@ -1,6 +1,6 @@
 //! Break or remove an input, and the answer must be `未` or an error, never `定`.
 
-use daoli_core::json::{self, Value as V};
+use daoli_seed::json::{self, Value as V};
 use daoli_seed::live_engine::SeedEngine;
 
 fn call(op: u32, req: &V) -> V {

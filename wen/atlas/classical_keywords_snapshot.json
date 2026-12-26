@@ -1,0 +1,939 @@
+{
+  "bindings": [
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_关系",
+      "keyword": "不逾",
+      "role": "notation:不逾",
+      "sense_id": "daoli_wen_skin_notation:不逾:关系",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "与",
+      "role": "ck_with",
+      "sense_id": "daoli_wen_skin_lexer:Ck::With",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "且",
+      "role": "ck_and",
+      "sense_id": "daoli_wen_skin_lexer:Ck::And",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer",
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "为",
+      "role": "ck_as",
+      "sense_id": "daoli_wen_skin_lexer:Ck::As",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "之",
+      "role": "ck_poss",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Poss",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_算子",
+      "keyword": "乘",
+      "role": "notation:数乘",
+      "sense_id": "daoli_wen_skin_notation:数乘:算子",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_之式",
+      "keyword": "二幂",
+      "role": "notation:二幂",
+      "sense_id": "daoli_wen_skin_notation:二幂:之式",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "于",
+      "role": "ck_at",
+      "sense_id": "daoli_wen_skin_lexer:Ck::At",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_之式",
+      "keyword": "五值合",
+      "role": "notation:五值合",
+      "sense_id": "daoli_wen_skin_notation:五值合:之式",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "令",
+      "role": "ck_abbr",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Abbr",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "以",
+      "role": "ck_by",
+      "sense_id": "daoli_wen_skin_lexer:Ck::By",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "使",
+      "role": "ck_such",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Such",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "入",
+      "role": "ck_param",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Param",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "其归曰",
+      "role": "ck_rec",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Rec",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "其构曰",
+      "role": "ck_ctor",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Ctor",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "凡",
+      "role": "ck_forall",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Forall",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "函",
+      "role": "ck_fun",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Fun",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_之式",
+      "keyword": "列表",
+      "role": "notation:列表",
+      "sense_id": "daoli_wen_skin_notation:列表:之式",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "则",
+      "role": "ck_then",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Then",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "升",
+      "role": "ck_succ",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Succ",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_角色",
+      "keyword": "单调",
+      "role": "notation:单调算子",
+      "sense_id": "daoli_wen_skin_notation:单调算子:角色",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_角色",
+      "keyword": "参无关",
+      "role": "notation:参无关",
+      "sense_id": "daoli_wen_skin_notation:参无关:角色",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_关系",
+      "keyword": "同",
+      "role": "notation:同",
+      "sense_id": "daoli_wen_skin_notation:同:关系",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_之式",
+      "keyword": "和",
+      "role": "notation:数加",
+      "sense_id": "daoli_wen_skin_notation:数加:之式",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "型",
+      "role": "ck_type",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Type",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "大",
+      "role": "ck_max",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Max",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_角色",
+      "keyword": "大极",
+      "role": "notation:大极",
+      "sense_id": "daoli_wen_skin_notation:大极:角色",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_角色",
+      "keyword": "子储",
+      "role": "notation:子储",
+      "sense_id": "daoli_wen_skin_notation:子储:角色",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_角色",
+      "keyword": "子境",
+      "role": "notation:子境",
+      "sense_id": "daoli_wen_skin_notation:子境:角色",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_角色",
+      "keyword": "子守",
+      "role": "notation:子守",
+      "sense_id": "daoli_wen_skin_notation:子守:角色",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_角色",
+      "keyword": "展隙算",
+      "role": "notation:展隙算",
+      "sense_id": "daoli_wen_skin_notation:展隙算:角色",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "属",
+      "role": "ck_of",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Of",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "或",
+      "role": "ck_or",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Or",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer",
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "映",
+      "role": "ck_map",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Map",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "曰",
+      "role": "ck_say",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Say",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_有",
+      "keyword": "有",
+      "role": "notation:有",
+      "sense_id": "daoli_wen_skin_notation:有:有",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "极大",
+      "role": "ck_imax",
+      "sense_id": "daoli_wen_skin_lexer:Ck::IMax",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_之式",
+      "keyword": "次",
+      "role": "notation:积次",
+      "sense_id": "daoli_wen_skin_notation:积次:之式",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_角色",
+      "keyword": "焦蕴",
+      "role": "notation:焦蕴",
+      "sense_id": "daoli_wen_skin_notation:焦蕴:角色",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "理境",
+      "role": "ck_prop",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Prop",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "界",
+      "role": "ck_sort",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Sort",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_算子",
+      "keyword": "益",
+      "role": "notation:数加",
+      "sense_id": "daoli_wen_skin_notation:数加:算子",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_之式",
+      "keyword": "积",
+      "role": "notation:积",
+      "sense_id": "daoli_wen_skin_notation:积:之式",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "立型曰",
+      "role": "ck_ind",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Ind",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "立定曰",
+      "role": "ck_def",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Def",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "立律曰",
+      "role": "ck_law",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Law",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_之式",
+      "keyword": "继",
+      "role": "notation:数继",
+      "sense_id": "daoli_wen_skin_notation:数继:之式",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "置",
+      "role": "ck_let",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Let",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "自",
+      "role": "ck_from",
+      "sense_id": "daoli_wen_skin_lexer:Ck::From",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "至",
+      "role": "ck_to",
+      "sense_id": "daoli_wen_skin_lexer:Ck::To",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "若",
+      "role": "ck_if",
+      "sense_id": "daoli_wen_skin_lexer:Ck::If",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "设阶",
+      "role": "ck_univs",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Univs",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_之式",
+      "keyword": "量",
+      "role": "notation:量",
+      "sense_id": "daoli_wen_skin_notation:量:之式",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_角色",
+      "keyword": "闭",
+      "role": "notation:闭",
+      "sense_id": "daoli_wen_skin_notation:闭:角色",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "阶",
+      "role": "ck_rank",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Rank",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "keyword",
+      "keyword": "零",
+      "role": "ck_zero",
+      "sense_id": "daoli_wen_skin_lexer:Ck::Zero",
+      "source": "daoli_wen_skin_lexer",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "lexer"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_非",
+      "keyword": "非",
+      "role": "notation:非",
+      "sense_id": "daoli_wen_skin_notation:非:非",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    },
+    {
+      "allowed_in_s1_proof": true,
+      "category": "notation_之式",
+      "keyword": "首",
+      "role": "notation:积首",
+      "sense_id": "daoli_wen_skin_notation:积首:之式",
+      "source": "daoli_wen_skin_notation",
+      "status": "active_skin",
+      "stratum": "S1",
+      "styles": [
+        "notation"
+      ],
+      "wall": "理"
+    }
+  ],
+  "keywords": [
+    "不逾",
+    "与",
+    "且",
+    "为",
+    "之",
+    "乘",
+    "二幂",
+    "于",
+    "五值合",
+    "令",
+    "以",
+    "使",
+    "入",
+    "其归曰",
+    "其构曰",
+    "凡",
+    "函",
+    "列表",
+    "则",
+    "升",
+    "单调",
+    "参无关",
+    "同",
+    "和",
+    "型",
+    "大",
+    "大极",
+    "子储",
+    "子境",
+    "子守",
+    "展隙算",
+    "属",
+    "或",
+    "映",
+    "曰",
+    "有",
+    "极大",
+    "次",
+    "焦蕴",
+    "理境",
+    "界",
+    "益",
+    "积",
+    "立型曰",
+    "立定曰",
+    "立律曰",
+    "继",
+    "置",
+    "自",
+    "至",
+    "若",
+    "设阶",
+    "量",
+    "闭",
+    "阶",
+    "零",
+    "非",
+    "首"
+  ],
+  "schema_version": "daoli-wen-skin-static-v1",
+  "wenz_ir_mapping": {
+    "不逾": "notation:不逾",
+    "与": "ck_with",
+    "且": "ck_and",
+    "为": "ck_as",
+    "之": "ck_poss",
+    "乘": "notation:数乘",
+    "二幂": "notation:二幂",
+    "于": "ck_at",
+    "五值合": "notation:五值合",
+    "令": "ck_abbr",
+    "以": "ck_by",
+    "使": "ck_such",
+    "入": "ck_param",
+    "其归曰": "ck_rec",
+    "其构曰": "ck_ctor",
+    "凡": "ck_forall",
+    "函": "ck_fun",
+    "列表": "notation:列表",
+    "则": "ck_then",
+    "升": "ck_succ",
+    "单调": "notation:单调算子",
+    "参无关": "notation:参无关",
+    "同": "notation:同",
+    "和": "notation:数加",
+    "型": "ck_type",
+    "大": "ck_max",
+    "大极": "notation:大极",
+    "子储": "notation:子储",
+    "子境": "notation:子境",
+    "子守": "notation:子守",
+    "展隙算": "notation:展隙算",
+    "属": "ck_of",
+    "或": "ck_or",
+    "映": "ck_map",
+    "曰": "ck_say",
+    "有": "notation:有",
+    "极大": "ck_imax",
+    "次": "notation:积次",
+    "焦蕴": "notation:焦蕴",
+    "理境": "ck_prop",
+    "界": "ck_sort",
+    "益": "notation:数加",
+    "积": "notation:积",
+    "立型曰": "ck_ind",
+    "立定曰": "ck_def",
+    "立律曰": "ck_law",
+    "继": "notation:数继",
+    "置": "ck_let",
+    "自": "ck_from",
+    "至": "ck_to",
+    "若": "ck_if",
+    "设阶": "ck_univs",
+    "量": "notation:量",
+    "闭": "notation:闭",
+    "阶": "ck_rank",
+    "零": "ck_zero",
+    "非": "notation:非",
+    "首": "notation:积首"
+  }
+}

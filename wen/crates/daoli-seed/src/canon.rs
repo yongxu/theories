@@ -6,7 +6,7 @@
 use alloc::collections::BTreeMap;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
-use daoli_core::json::Value as V;
+use crate::json::Value as V;
 
 pub const CANON_VERSION: &str = "05-wen4-first-principles";
 pub const LEGACY_CANON_COMPAT: &str = "04c-first-principles";

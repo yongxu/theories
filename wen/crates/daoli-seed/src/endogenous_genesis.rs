@@ -12,7 +12,7 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
-use daoli_core::json::Value as V;
+use crate::json::Value as V;
 
 use crate::canon::WallTaint;
 use crate::coprod_cover::{

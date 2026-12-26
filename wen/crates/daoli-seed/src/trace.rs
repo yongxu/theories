@@ -3,7 +3,7 @@
 
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
-use daoli_core::json::Value as V;
+use crate::json::Value as V;
 
 use crate::canon::lookup_canon;
 use crate::lex::{tokenize, PunctKind, TokenKind};

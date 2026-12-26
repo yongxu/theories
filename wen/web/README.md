@@ -38,13 +38,11 @@ node --no-maglev wen/web/serve_local.mjs
 # Custom port: PORT=8790 node --no-maglev wen/web/serve_local.mjs
 ```
 
-To also refresh the legacy/compatibility WASM bundles tracked in `wen/web/dist/` (keeping the frozen micro-kernel `daoli_kernel_wasm.wasm` untouched):
+To assemble the active WASM bundles into `wen/web/dist/`:
 
 ```bash
 cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
-  -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
-  -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm -p daoli-verdict-wasm \
-  -p daoli-wen-native-wasm
+  -p daoli-seed-wasm -p daoli-verdict-wasm -p daoli-wen-native-wasm
 node --no-maglev wen/web/copy_wasm.mjs
 ```
 
@@ -57,7 +55,7 @@ These pages remain served verbatim for provenance, demos, and compatibility test
 ### Legacy Workbenches (3)
 
 - **[`index.html`](index.html)** — Legacy 3-Screen Living Workbench (`一 · 问境与同异之镜`, `二 · 自证之经`, `三 · 立言 · 实证 · 敞镜`) plus the 9-tab Specialist Audit Workbench toggle (backed by the frozen v1 dual-referee kernel `daoli_kernel_wasm.wasm` and legacy v1/Wen 3.0 WASM modules).
-- **[`seed_workbench.html`](seed_workbench.html)** — Zero-story `04c` Seed Workbench powered by `daoli_seed_wasm.wasm` (`0` imports, `0` floats, `0` `innerHTML`), paired with [`../bridge/seed_bridge.py`](../bridge/seed_bridge.py), exact-`Fraction` replayer [`../referee-py/wen_witness_replay.py`](../referee-py/wen_witness_replay.py), and standalone zero-axiom proof [`../proofs/SeedMachineSoundness.lean`](../proofs/SeedMachineSoundness.lean).
+- **[`seed_workbench.html`](seed_workbench.html)** — Zero-story `04c` Seed Workbench powered by `daoli_seed_wasm.wasm` (`0` imports, `0` floats, `0` `innerHTML`), paired with [`../bridge/seed_bridge.py`](../bridge/seed_bridge.py), exact-`Fraction` replayer [`../bridge/wen_witness_replay.py`](../bridge/wen_witness_replay.py), and standalone zero-axiom proof [`../proofs/SeedMachineSoundness.lean`](../proofs/SeedMachineSoundness.lean).
 - **[`wen4_workbench.html`](wen4_workbench.html)** — Legacy offline Wen 4.0 four-pane workbench (`daoli_seed_wasm.wasm` / `daoli_kernel_v2_wasm.wasm` preview, read-only 91-glyph Kangxi radical lens `/spec/kangxi_214_operators.json`, and C08/C09 countdown preview below).
 
 <a id="countdown-preview"></a>
@@ -108,26 +106,12 @@ Run focused checks from the repository root (`EXACT_LEAN=0` keeps Lean out of th
 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-m0 -p daoli-wen-native-wasm -p daoli-verdict-wasm
 node --no-maglev wen/tests/run_wen4_all.mjs --only cargo-test-daoli-wen-m0-and-verdict
 
-# Legacy browser/worker E2E suites (index.html 3-screen + 9 specialist audit tabs)
-node --no-maglev wen/tests/test_web_ide_living_v1.mjs
-node --no-maglev wen/tests/test_web_ide_v1.mjs
-node --no-maglev wen/tests/test_web_ide_v2.mjs
-node --no-maglev wen/tests/test_web_ide_wen3.mjs
-node --no-maglev wen/tests/test_web_ide_wenli_abduce.mjs
-
-# Legacy Seed Engine & Workbench suites
+# Active Seed Engine & Workbench suites
 cargo test --manifest-path wen/Cargo.toml -p daoli-seed
 node --no-maglev wen/tests/test_seed_engine_7gates.mjs --require-wasm
 node --no-maglev wen/tests/test_gate7_holdout.mjs
 node --no-maglev wen/tests/test_seed_workbench.mjs
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/bridge/test_seed_bridge_and_replayer.py
-
-# Archived Wen 3.0 ABI & Situation Mirror CLI
-EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/history/wen3-archive/wen-sitop/verify_wen_sitop.py
-node --no-maglev wen/tests/test_wen_sitop_wasm.mjs
-node --no-maglev wen/scripts/sitop_cli.mjs demo --engine wen-sitop
-node --no-maglev wen/scripts/sitop_cli.mjs tamper-check --engine wen-sitop
-node --no-maglev wen/tests/test_sitop_cli.mjs
 ```
 
 A kernel check verifies the lowered formal term only; it never certifies the open world (`验 ⊭`), and dynamics never entail a normative choice (`独 ⊭`).

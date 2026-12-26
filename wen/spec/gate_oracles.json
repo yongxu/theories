@@ -1,64 +1,13 @@
 {
   "schema": "wen-gate-oracles/v1",
-  "meaning": "Checks that are NOT among the named gates of wen/tests/run_wen4_all.mjs, each with what it guards and who owns it. A retirement must not drop one of these silently: wen/scripts/retirement_inventory.py --check fails if a file listed here no longer exists, or if an id here is one of the named gates. 'owner' is the line that decides when the check runs and answers for it; 协调线 (the coordination line of KERNEL-0-PLAN) holds every check until a lane is named for it. 'runs_in' says where the check runs today.",
+  "meaning": "Checks that are NOT among the named gates of wen/tests/run_wen4_all.mjs, each with what it guards and who owns it. A retirement must not drop one of these silently: wen/scripts/retirement_inventory.py --check fails if a file listed here no longer exists, or if an id here is one of the named gates. Legacy Wen3/v1 proof oracles were archived under history/wen-legacy-archive-20261226/ per Ren's A1 approval.",
   "oracles": [
-    {
-      "id": "phase4b-proof-oracles",
-      "command": "python3 -B wen/scripts/verify_phase4b_proofs.py",
-      "guards": "The three Phase 4B theorems (taint preserved across erasure and lowering, tri-surface round trip, finite-witness replay and kernel soundness) compile, match independent type oracles and have an empty transitive axiom report; the compact certificate sources agree with the rich proofs (TaintCorrespondence, SurfaceCorrespondence); without --standalone-only, the kernel exports dumped by test_phase4b_proofs.mjs match the export_* oracles. The files below are every file the command opens, the computed names (ORACLES / f\"{stem}.lean\", f\"export_{stem}.lean\") spelled out. cert_sources/Finite.lean and FiniteRows.lean are read by finite_cert.py and finite_rows.py, not by this command.",
-      "owner": "协调线 (provisional: no lane owns the standalone proof oracles yet)",
-      "runs_in": "wen/tests/run_all.mjs step 11 (the legacy runner)",
-      "files": [
-        "wen/scripts/verify_phase4b_proofs.py",
-        "wen/scripts/phase4b_surface_lex.py",
-        "wen/proofs/TaintPreservation.lean",
-        "wen/proofs/TriSurfaceRoundtrip.lean",
-        "wen/proofs/FiniteWitnessSoundness.lean",
-        "wen/scripts/oracles/TaintCorrespondence.lean",
-        "wen/scripts/oracles/TaintPreservation.lean",
-        "wen/scripts/oracles/TriSurfaceRoundtrip.lean",
-        "wen/scripts/oracles/FiniteWitnessSoundness.lean",
-        "wen/scripts/oracles/SurfaceCorrespondence.lean",
-        "wen/scripts/oracles/export_TaintPreservation.lean",
-        "wen/scripts/oracles/export_TriSurfaceRoundtrip.lean",
-        "wen/scripts/oracles/export_FiniteWitnessSoundness.lean",
-        "wen/scripts/cert_sources/Taint.lean",
-        "wen/scripts/cert_sources/Surface.lean",
-        "wen/scripts/cert_sources/SurfaceScope.lean",
-        "wen/scripts/cert_sources/SurfaceTheorem.lean",
-        "wen/scripts/cert_sources/SurfaceCorrespondence.lean",
-        "wen/tests/test_phase4b_proofs.mjs"
-      ]
-    },
-    {
-      "id": "kernel-soundness-oracle",
-      "command": "python3 -B wen/scripts/verify_kernel_soundness.py",
-      "guards": "wen/proofs/KernelSoundness.lean imports only Init, compiles with warnings as errors, and its theorems depend on no axiom.",
-      "owner": "协调线 (provisional: no lane owns the standalone proof oracles yet)",
-      "runs_in": "wen/tests/run_all.mjs (the legacy runner)",
-      "files": [
-        "wen/scripts/verify_kernel_soundness.py",
-        "wen/proofs/KernelSoundness.lean",
-        "wen/tests/test_kernel_soundness_cross.mjs"
-      ]
-    },
-    {
-      "id": "operational-simulation-oracle",
-      "command": "python3 -B wen/scripts/verify_op_sim.py",
-      "guards": "wen/proofs/OperationalSimulation.lean (the compiler simulation) imports only Init and depends on no axiom.",
-      "owner": "协调线 (provisional: no lane owns the standalone proof oracles yet)",
-      "runs_in": "wen/tests/run_all.mjs step 16 (the legacy runner)",
-      "files": [
-        "wen/scripts/verify_op_sim.py",
-        "wen/proofs/OperationalSimulation.lean"
-      ]
-    },
     {
       "id": "standalone-init-proofs",
       "command": "for p in Wen4TraceSoundness SeedMachineSoundness; do LEAN_NUM_THREADS=1 lean -DwarningAsError=true \"wen/proofs/$p.lean\" || exit 1; done",
       "guards": "The Init-only zero-axiom proofs of the Wen 4 trace (execution determinism, commit preservation, rollback, retire, quote stratum) and of the seed machine (meta1-meta5, CursorLin hygiene) still compile.",
       "owner": "协调线 (provisional: no lane owns the standalone proof oracles yet)",
-      "runs_in": "by hand, as wen/README.md step 6 says; no runner calls them",
+      "runs_in": "by hand, as wen/README.md says; no runner calls them",
       "files_by_stem": {
         "why": "written as stems: formal/scripts/check_anchor_registry.py reads wen/spec/*.json and would take the whole file names for Lean declarations",
         "dir": "wen/proofs",
@@ -70,65 +19,9 @@
       }
     },
     {
-      "id": "lean-zero-axiom-replay",
-      "command": "python3 -B wen/scripts/verify_lean4_zero_axiom.py",
-      "guards": "The frozen kernel's certificates replay in Lean 4 with an empty axiom report.",
-      "owner": "协调线 (provisional: no lane owns the standalone proof oracles yet)",
-      "runs_in": "wen/tests/run_all.mjs step 4 (the legacy runner)",
-      "files": [
-        "wen/scripts/verify_lean4_zero_axiom.py"
-      ]
-    },
-    {
-      "id": "step4-finite-refutation-oracle",
-      "command": "python3 -B wen/scripts/verify_step4_lean.py",
-      "guards": "The finite modal oracle and refutation files compile and depend on no axiom.",
-      "owner": "协调线 (provisional: no lane owns the standalone proof oracles yet)",
-      "runs_in": "wen/tests/run_all.mjs step 6 (the legacy runner)",
-      "files": [
-        "wen/scripts/verify_step4_lean.py",
-        "wen/tests/finite_modal_oracle.lean",
-        "wen/tests/finite_modal_refutation.lean"
-      ]
-    },
-    {
-      "id": "elab-lean-oracle",
-      "command": "python3 -B wen/scripts/verify_elab_lean.py",
-      "guards": "Every inside-wall theorem the tri-surface elaborator exports compiles, matches an independent type oracle and has an empty transitive axiom report.",
-      "owner": "协调线 (provisional: no lane owns the standalone proof oracles yet)",
-      "runs_in": "wen/tests/run_all.mjs step 13 (the legacy runner)",
-      "files": [
-        "wen/scripts/verify_elab_lean.py"
-      ]
-    },
-    {
-      "id": "smt-lean-oracle",
-      "command": "python3 -B wen/scripts/verify_smt_lean.py",
-      "guards": "The SMT witnesses and the Farkas seam certificate replay in Lean with an empty axiom report.",
-      "owner": "协调线 (provisional: no lane owns the standalone proof oracles yet)",
-      "runs_in": "wen/tests/run_all.mjs step 15 (the legacy runner)",
-      "files": [
-        "wen/scripts/verify_smt_lean.py"
-      ]
-    },
-    {
-      "id": "python-bridge-suite",
-      "command": "python3 -B -O -m unittest discover -s wen/bridge -p 'test_*.py'",
-      "guards": "The Python WASM bridge, front door and online monitor, faithful scratchpad and analysis bridge (the named gate seed-bridge-and-replayer runs only test_seed_bridge_and_replayer.py).",
-      "owner": "协调线",
-      "runs_in": "wen/tests/run_all.mjs step 20 (the legacy runner)",
-      "files": [
-        "wen/bridge/test_wasm_backend.py",
-        "wen/bridge/test_frontdoor_and_monitor.py",
-        "wen/bridge/test_unified_compiler_bridge.py",
-        "wen/bridge/test_faithful_scratchpad.py",
-        "wen/bridge/test_analysis_wen4_bridge.py"
-      ]
-    },
-    {
       "id": "cutover-static",
       "command": "python3 -B -O wen/scripts/cutover_verify.py --static-only",
-      "guards": "Root layout, .gitignore privacy rules, the frozen kernel's SHA-256, formal architecture, SitOp wire parity, the Lean anchor registry, the bridges ledger, relative Markdown links, banned codenames and secrets. Required before every merge into main (AGENTS.md rule 6).",
+      "guards": "Root layout, .gitignore privacy rules, formal architecture, SitOp wire parity, the Lean anchor registry, the bridges ledger, relative Markdown links, banned codenames and secrets. Required before every merge into main (AGENTS.md rule 6).",
       "owner": "协调线",
       "runs_in": "by hand before every merge; the full form (--with-cargo, --with-lean) at the end of a big phase",
       "files": [

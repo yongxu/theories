@@ -81,11 +81,6 @@ const steps = [
     args: ["-B", "-O", "wen/tests/verify_m6_zero_western_gate.py"],
   },
   {
-    name: "wen4-spec-gate",
-    cmd: py,
-    args: ["-B", "-O", "wen/spec/verify_wen4_spec.py"],
-  },
-  {
     name: "wen4-corpus-gate",
     cmd: py,
     args: ["-B", "-O", "wen/tests/wen4_corpus/verify_wen4_corpus.py"],
@@ -104,8 +99,6 @@ const steps = [
       "wen/Cargo.toml",
       "-p",
       "daoli-kernel-v2",
-      "-p",
-      "daoli-wen4-goal",
       "-p",
       "daoli-seed",
     ],
@@ -225,20 +218,7 @@ const steps = [
     args: ["-B", "-O", "wen/bridge/test_seed_bridge_and_replayer.py"],
   },
   {
-    name: "referee-py-suite",
-    cmd: py,
-    args: ["-B", "-O", "-m", "unittest", "discover", "-s", "wen/referee-py", "-p", "test_referee_py.py"],
-    beforeRun: () => {
-      const targetWasm = path.join(wenDir, "target", "wasm32-unknown-unknown", "release", "daoli_kernel_wasm.wasm");
-      const distWasm = path.join(wenDir, "web", "dist", "daoli_kernel_wasm.wasm");
-      if (!existsSync(targetWasm) && existsSync(distWasm)) {
-        mkdirSync(path.dirname(targetWasm), { recursive: true });
-        copyFileSync(distWasm, targetWasm);
-      }
-    },
-  },
-  {
-    // Native Wen layers: 体 (store), 理 (law), 皮 (skin), 证 (referee, with the native corpus e2e),
+    // Native Wen layers: 体 (store), 理 (law), 皮 (skin), 探 (probe), 证 (referee, with the native corpus e2e),
     // 懂 (understand / recognise / speak over checked terms).
     name: "cargo-test-wen-native-crates",
     cmd: "cargo",
@@ -252,8 +232,6 @@ const steps = [
       "daoli-wen-li",
       "-p",
       "daoli-wen-skin",
-      "-p",
-      "daoli-wen-skin-legacy",
       "-p",
       "daoli-wen-probe",
       "-p",

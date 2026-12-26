@@ -185,7 +185,6 @@ job = "wen-pages-and-records"
 kind = "python"
 files = [
   "wen/tests/verify_m6_zero_western_gate.py",
-  "wen/spec/verify_wen4_spec.py",
   "wen/tests/wen4_corpus/verify_wen4_corpus.py",
   "wen/tests/wen4_algebra_yu_corpus/verify_wen4_algebra_yu_corpus.py",
 ]
@@ -209,7 +208,6 @@ crates = [
   "daoli-wen-ti",
   "daoli-wen-li",
   "daoli-wen-skin",
-  "daoli-wen-skin-legacy",
   "daoli-wen-probe",
   "daoli-wen-dong",
   "daoli-wen-referee",
@@ -234,7 +232,6 @@ kind = "cargo"
 crates = [
   "daoli-kernel-v2",
   "daoli-seed",
-  "daoli-wen4-goal",
 ]
 
 [[group]]
@@ -399,16 +396,6 @@ files = [
 ]
 
 [[group]]
-id = "release-referee-py"
-lane = "release"
-by = "wen/tests/run_wen4_all.mjs"
-match = "\"wen/referee-py\", \"-p\", \"test_referee_py.py\""
-reason = "Replays the whole kernel corpus in Python."
-files = [
-  "wen/referee-py/test_referee_py.py",
-]
-
-[[group]]
 id = "release-seed-parity"
 lane = "release"
 by = "mirror/verify_seed.py"
@@ -440,126 +427,7 @@ files = [
   "mirror/verify_seed.py",
 ]
 
-[[group]]
-id = "legacy-wen3"
-lane = "release"
-by = ".github/workflows/legacy.yml"
-in_job = "wen-wasm-and-cli"
-reason = "Wen3 and early Wen4 compatibility. Nothing live depends on these pages, so they run by hand and in the release run."
-crates = [
-  "daoli-kernel",
-  "daoli-smt",
-  "daoli-elab",
-  "daoli-cgg",
-]
-files = [
-  "wen/tests/test_wen_sitop_wasm.mjs",
-  "wen/tests/test_sitop_cli.mjs",
-  "wen/tests/test_web_ide_living_v1.mjs",
-  "wen/tests/test_web_ide_v1.mjs",
-  "wen/tests/test_web_ide_v2.mjs",
-  "wen/tests/test_web_ide_wen3.mjs",
-  "wen/tests/test_web_ide_wenli_abduce.mjs",
-]
-
-[[group]]
-id = "legacy-self-hosting"
-lane = "release"
-by = ".github/actions/build-wen-dist/action.yml"
-called_as = "self-hosting: \"true\""
-reason = "The three-stage bootstrap of the Wen3 compiler. A push builds the bundle without it."
-files = [
-  "wen/tests/test_kernel_wasm.mjs",
-  "wen/tests/test_bootstrap_phase4b.mjs",
-]
-
-# ---- manual ----
-
-[[group]]
-id = "legacy-uncalled-pages"
-lane = "manual"
-workflow = ".github/workflows/legacy.yml"
-job = "uncalled-suites"
-kind = "node"
-reason = "Wen3-era suites that until 2026-12-24 no job called (the first eleven only by the old run_all.mjs). None has a recorded CI result, so they are kept out of the release run until someone reads one. One run on a Mac on 2026-12-24, with a stage-0 bundle: 12 of 22 passed, and wen9_budget_and_guitu passed with the self-hosted kernel. daoli_host, wen4a_ide, wen4b_exec_classical and wen7_module_graph_goal stopped for want of the self-hosted files; fb4_live_trace, wen3_repl, wen6_m1_unify_front and wen6_w2_compress name paths that left the tree; kernel_soundness_cross fails, because a definition it expects to pass is refused (E-FW2-TAINT-DROP)."
-files = [
-  "wen/tests/test_elab_wasm.mjs",
-  "wen/tests/test_fb4_live_trace.mjs",
-  "wen/tests/test_kernel_soundness_cross.mjs",
-  "wen/tests/test_smt_situationality.mjs",
-  "wen/tests/test_stage0_wasm.mjs",
-  "wen/tests/test_wen3_repl.mjs",
-  "wen/tests/test_wen6_m1_unify_front.mjs",
-  "wen/tests/test_wen6_w2_compress.mjs",
-  "wen/tests/test_wen7_module_graph_goal.mjs",
-  "wen/tests/test_wen8_ideal_omission.mjs",
-  "wen/tests/test_wen9_budget_and_guitu.mjs",
-  "wen/tests/test_core7_and_op9.mjs",
-  "wen/tests/test_wen2_unified.mjs",
-  "wen/tests/test_wen3_classical.mjs",
-  "wen/tests/test_wen4a_ide.mjs",
-  "wen/tests/test_wen4b_exec_classical.mjs",
-  "wen/tests/test_wen_route_a.mjs",
-  "wen/tests/test_wenli_abduce_wasm.mjs",
-  "wen/tests/test_phase4b_proofs.mjs",
-  "wen/tests/test_referee_py.mjs",
-  "wen/cgg/test_cgg_wasm.mjs",
-  "wen/runtime/test_daoli_host.mjs",
-]
-
-[[group]]
-id = "legacy-uncalled-proofs"
-lane = "manual"
-workflow = ".github/workflows/legacy.yml"
-job = "uncalled-suites"
-kind = "python"
-reason = "Standalone Lean proof oracles of the Wen3 compiler, recorded in wen/spec/gate_oracles.json. Called only by the old run_all.mjs, with no recorded CI result."
-files = [
-  "wen/scripts/verify_phase4b_proofs.py",
-  "wen/scripts/verify_kernel_soundness.py",
-  "wen/scripts/verify_op_sim.py",
-  "wen/scripts/verify_lean4_zero_axiom.py",
-  "wen/scripts/verify_step4_lean.py",
-  "wen/scripts/verify_elab_lean.py",
-  "wen/scripts/verify_smt_lean.py",
-]
-
-[[group]]
-id = "legacy-uncalled-crates"
-lane = "manual"
-workflow = ".github/workflows/legacy.yml"
-job = "uncalled-suites"
-kind = "cargo"
-args = ["--no-fail-fast", "--", "--skip", "prc1_all_67_and_manifest", "--skip", "prc2_all_132", "--skip", "prc3_all_15", "--skip", "dependent_function_domains_and_omitted_binders"]
-reason = "Crates of the Wen3 compiler that no job tested. The skipped tests read files that left the tree: the prc1-compiler corpus, and two JSON files now only in the tag archive/v1-final (daoli/zh_grammar_golden_v1.json, daoli/projection_audit_golden_v1.json)."
-crates = [
-  "daoli-core",
-  "daoli-core-wasm",
-  "daoli-elab-wasm",
-  "daoli-goal",
-  "daoli-kernel-wasm",
-  "daoli-smt-wasm",
-  "daoli-spec",
-  "daoli-stage0",
-]
-
 # ---- run by nothing ----
-
-[[unrun]]
-reason = "Imports the `daoli` package, which left the tree at the v1.0 cutover, so it cannot start. Retire it or port it."
-files = [
-  "wen/runtime/test_wasm_client.py",
-]
-
-[[unrun]]
-reason = "Tests of the Wen3 Python bridge. Some cases read the prc1/prc2 corpora of a sibling repository that is not here. Only the old run_all.mjs calls them."
-files = [
-  "wen/bridge/test_analysis_wen4_bridge.py",
-  "wen/bridge/test_faithful_scratchpad.py",
-  "wen/bridge/test_frontdoor_and_monitor.py",
-  "wen/bridge/test_unified_compiler_bridge.py",
-  "wen/bridge/test_wasm_backend.py",
-]
 
 [[unrun]]
 reason = "Checks of one paper or design study, run by its author when the text changes."

@@ -12,7 +12,7 @@ use alloc::collections::BTreeMap;
 use alloc::format;
 use alloc::string::{String, ToString};
 
-use daoli_core::json::Value as V;
+use crate::json::Value as V;
 
 use crate::bigrat::BigRat;
 

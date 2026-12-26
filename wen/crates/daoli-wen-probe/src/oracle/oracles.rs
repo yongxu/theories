@@ -1,5 +1,6 @@
-//! Built-in untrusted oracles (`FiniteExhaustiveOracle`, `JsonCandidateOracle`)
-//! and tiny zero-dep, zero-float `no_std` JSON parser.
+//! Built-in untrusted oracles (`ExactLinearRationalOracle`,
+//! `FiniteExhaustiveOracle`, `JsonCandidateOracle`) and tiny zero-dep,
+//! zero-float `no_std` JSON parser.
 
 use alloc::collections::BTreeMap;
 use alloc::format;
@@ -17,6 +18,212 @@ use super::query::{CounterexampleOracle, OracleCandidate, OracleOutcome, OracleQ
 // ============================================================================
 // 5. Built-in untrusted oracles
 // ============================================================================
+
+fn exact_add(a: ExactRat, b: ExactRat) -> Result<ExactRat, &'static str> {
+    let lhs = a
+        .num()
+        .checked_mul(b.den())
+        .ok_or("exact rational addition overflow")?;
+    let rhs = b
+        .num()
+        .checked_mul(a.den())
+        .ok_or("exact rational addition overflow")?;
+    let num = lhs
+        .checked_add(rhs)
+        .ok_or("exact rational addition overflow")?;
+    let den = a
+        .den()
+        .checked_mul(b.den())
+        .ok_or("exact rational addition overflow")?;
+    ExactRat::new(num, den)
+}
+
+fn exact_sub(a: ExactRat, b: ExactRat) -> Result<ExactRat, &'static str> {
+    let neg_num = b
+        .num()
+        .checked_neg()
+        .ok_or("exact rational subtraction overflow")?;
+    exact_add(a, ExactRat::new(neg_num, b.den())?)
+}
+
+fn exact_midpoint(a: ExactRat, b: ExactRat) -> Result<ExactRat, &'static str> {
+    let sum = exact_add(a, b)?;
+    let den = sum
+        .den()
+        .checked_mul(2)
+        .ok_or("exact rational midpoint overflow")?;
+    ExactRat::new(sum.num(), den)
+}
+
+/// Built-in untrusted exact linear-rational (`QF_LRA`) oracle over [`ExactRat`].
+///
+/// Proposes exact fractional witnesses for linear-rational interval, margin,
+/// and monotone-scale queries without any external solver or floating point.
+/// Its candidates are never trusted: they still flow through
+/// [`crate::oracle::certify_oracle_candidate`] for independent pure-`理`
+/// certification.
+#[derive(Clone, Debug, Default)]
+pub struct ExactLinearRationalOracle;
+
+impl ExactLinearRationalOracle {
+    pub const fn new() -> Self {
+        Self
+    }
+}
+
+impl CounterexampleOracle for ExactLinearRationalOracle {
+    fn oracle_name(&self) -> &'static str {
+        "exact-linear-rational"
+    }
+
+    fn search(&mut self, query: &OracleQuery) -> OracleOutcome {
+        match query {
+            OracleQuery::ThresholdDriftInvalidation { from_band, to_band } => {
+                if !from_band.is_valid() || !to_band.is_valid() {
+                    return OracleOutcome::Exhausted {
+                        searched_note: String::from("invalid threshold band"),
+                    };
+                }
+                if from_band.high < to_band.low {
+                    let state = match exact_midpoint(from_band.high, to_band.low) {
+                        Ok(r) => r,
+                        Err(reason) => {
+                            return OracleOutcome::BudgetExceeded {
+                                reason: String::from(reason),
+                            }
+                        }
+                    };
+                    OracleOutcome::Candidate(OracleCandidate::ThresholdDriftInvalidation {
+                        state,
+                        from_step: 0,
+                        to_step: 1,
+                        from_verdict: GradableVerdict::Ding,
+                        to_verdict: GradableVerdict::Bei,
+                    })
+                } else if from_band.high < to_band.high {
+                    let state = match exact_midpoint(from_band.high, to_band.high) {
+                        Ok(r) => r,
+                        Err(reason) => {
+                            return OracleOutcome::BudgetExceeded {
+                                reason: String::from(reason),
+                            }
+                        }
+                    };
+                    let to_verdict = to_band.eval(&state);
+                    OracleOutcome::Candidate(OracleCandidate::ThresholdDriftInvalidation {
+                        state,
+                        from_step: 0,
+                        to_step: 1,
+                        from_verdict: GradableVerdict::Ding,
+                        to_verdict,
+                    })
+                } else {
+                    OracleOutcome::Exhausted {
+                        searched_note: String::from("no drift invalidation gap exists"),
+                    }
+                }
+            }
+            OracleQuery::LinearMarginExhaustion {
+                floor,
+                cost_per_step,
+                max_steps,
+            } => {
+                if *max_steps == 0 || cost_per_step.num() <= 0 {
+                    return OracleOutcome::Exhausted {
+                        searched_note: String::from("no positive-cost step margin exhaustion"),
+                    };
+                }
+                let steps = *max_steps;
+                let two_steps_minus_one = match (steps as i128).checked_mul(2).and_then(|v| v.checked_sub(1)) {
+                    Some(v) => v,
+                    None => {
+                        return OracleOutcome::BudgetExceeded {
+                            reason: String::from("step count overflow"),
+                        }
+                    }
+                };
+                let offset = match cost_per_step
+                    .num()
+                    .checked_mul(two_steps_minus_one)
+                    .zip(cost_per_step.den().checked_mul(2))
+                {
+                    Some((n, d)) => match ExactRat::new(n, d) {
+                        Ok(r) => r,
+                        Err(reason) => {
+                            return OracleOutcome::BudgetExceeded {
+                                reason: String::from(reason),
+                            }
+                        }
+                    },
+                    None => {
+                        return OracleOutcome::BudgetExceeded {
+                            reason: String::from("linear margin rational overflow"),
+                        }
+                    }
+                };
+                let initial_reserve = match exact_add(*floor, offset) {
+                    Ok(r) => r,
+                    Err(reason) => {
+                        return OracleOutcome::BudgetExceeded {
+                            reason: String::from(reason),
+                        }
+                    }
+                };
+                OracleOutcome::Candidate(OracleCandidate::LinearMarginExhaustion {
+                    initial_reserve,
+                    cost_per_step: *cost_per_step,
+                    steps,
+                    claimed_final_reserve: None,
+                })
+            }
+            OracleQuery::MonotoneScaleContradiction {
+                min_state,
+                max_state,
+            } => {
+                let (x, y) = match (*min_state, *max_state) {
+                    (Some(lo), Some(hi)) => {
+                        if lo > hi {
+                            return OracleOutcome::Exhausted {
+                                searched_note: String::from("empty state interval [min_state, max_state]"),
+                            };
+                        }
+                        (lo, hi)
+                    }
+                    (Some(lo), None) => match exact_add(lo, ExactRat::from_int(1)) {
+                        Ok(hi) => (lo, hi),
+                        Err(reason) => {
+                            return OracleOutcome::BudgetExceeded {
+                                reason: String::from(reason),
+                            }
+                        }
+                    },
+                    (None, Some(hi)) => match exact_sub(hi, ExactRat::from_int(1)) {
+                        Ok(lo) => (lo, hi),
+                        Err(reason) => {
+                            return OracleOutcome::BudgetExceeded {
+                                reason: String::from(reason),
+                            }
+                        }
+                    },
+                    (None, None) => (ExactRat::from_int(0), ExactRat::from_int(1)),
+                };
+                OracleOutcome::Candidate(OracleCandidate::MonotoneScaleContradiction {
+                    step_index: 0,
+                    x,
+                    x_verdict: GradableVerdict::Ding,
+                    y,
+                    y_verdict: GradableVerdict::Que,
+                })
+            }
+            _ => OracleOutcome::Exhausted {
+                searched_note: format!(
+                    "exact linear rational oracle does not handle `{}`",
+                    query.as_slug()
+                ),
+            },
+        }
+    }
+}
 
 /// Built-in untrusted finite-carrier exhaustive oracle delegating directly to
 /// [`crate::counterexample::search_with_stats`].

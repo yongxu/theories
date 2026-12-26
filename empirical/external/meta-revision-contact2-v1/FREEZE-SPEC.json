@@ -1,0 +1,25 @@
+{
+  "schema": "meta-rev-contact2-freeze-spec/v1",
+  "benchmark_id": "META-REV-CONTACT2-V1",
+  "immutable_archive": true,
+  "standing": "external-world",
+  "locked_sha256": {
+    "empirical/external/meta-revision-contact2-v1/PROTOCOL.md": "932eac09ec08e80e58b399a9841db2def5d7f0d2d4620360b52d7de51cfea2e2",
+    "empirical/external/meta-revision-contact2-v1/repo_pool_contact2_v1.json": "04538a903ac978f3c0c89f2d97f13024b8e50d2822111b934e6ccee4ed037841",
+    "empirical/external/meta-revision-contact2-v1/fetch_contact2.py": "5c638c3e105cf633dd2ea50ff98dfbeb57898e38ae76fda1bf8d802736ad34d3",
+    "empirical/external/meta-revision-contact2-v1/run_contact2.py": "cfc9745354e6f7bb1a46fe50a77160c8a736130cdb88f99960160d932ef07cc3",
+    "empirical/external/meta-revision-contact2-v1/test_contact2.py": "42393edc2aff3d9e41a512aff56667582cec613db675ced6585a2056682bbc2a"
+  },
+  "code_snapshot_pins": {
+    "git_commit": "e0ed5547c273edffafec19ec15790f85f1a6bece",
+    "verification_method": "git_show_sha256",
+    "note": "Live mirror/ modules pinned at main HEAD e0ed5547c2 before Commit 1 pre-execution freeze.",
+    "files": {
+      "mirror/meta_revision_guard.py": "e2ae747f18a33f92bc696b2108ec5a90580941c8aa8a487d3209dfa4a56e2aa5",
+      "mirror/sovereign_governance.py": "1be9e2136d424e56f2d08b5e3718cd3b48150540ba7543d52580c3980ea0ffc2",
+      "mirror/contracts.py": "1aab8f2dd08dca54646a4fed9591819092e9af062eb14c4387b2f83d05d3ba1c",
+      "mirror/freeze_locks.py": "22e3123859ec1a25504adf7d91b9a58ce5910094cae51c0cf3e3fe1c7421e442",
+      "mirror/empirical_status.py": "2ddae2d79c7c8ca97c3fe43aeea539169728507a60f834b97bc46a5233e8a9ab"
+    }
+  }
+}

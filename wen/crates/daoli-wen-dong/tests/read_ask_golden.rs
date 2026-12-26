@@ -33,7 +33,7 @@ fn the_transcript_is_the_golden_file() {
     }
     // The parts the plan names, in order.
     let order = [
-        "## 1. The law, in the classical skin",
+        "## 1. The law, in the native skin",
         "conjunct 1     cites hAgree hNo hClosed",
         "verdict 未",
         "(出 律 藏 余律|residual (验) ([hYes : (PropU u1)])",
@@ -86,25 +86,25 @@ fn the_selected_proof_is_the_one_read() {
     assert_eq!(from(&a), from(&b));
 }
 
-/// The classical sentence of §1 read back gives the law's face; changing one
+/// The native signature of §1 read back gives the law's face; changing one
 /// binder gives another face or does not read at all.
 #[test]
 fn a_changed_binder_changes_the_face_or_fails() {
     let (store, table) = transcript::load_corpus().unwrap();
     let (face, _) = table.item_by_name(transcript::LAW).unwrap();
-    let text = daoli_wen_skin_legacy::signature_to_classical(store.view(), &table, transcript::LAW).unwrap().text;
+    let text = transcript::native_signature(store.view(), &table, transcript::LAW).unwrap();
     let golden = std::fs::read_to_string(golden_path()).unwrap();
     assert!(golden.contains(text.trim_end()), "the golden file prints this very text");
     assert_eq!(transcript::read_back_face(&table, &text), Ok(face), "the printed sentence reads back to the law's face");
     for (from, to) in [
         // the type of a binder
-        ("凡乙属甲阶之型，", "凡乙属升甲阶之型，"),
+        ("[U : (型 u)]", "[U : (型 (升 u))]"),
         // two binders exchanged at their declaration
-        ("戊、己属乙，", "己、戊属乙，"),
-        // a binder declared under another name (its uses now name nothing, or another binder)
-        ("凡庚属自乙至理境之映，", "凡子属自乙至理境之映，"),
+        ("[u1 : U] [u2 : U]", "[u2 : U] [u1 : U]"),
+        // a binder declared under another name (its uses now name nothing)
+        ("[cert : (箭 U 理境)]", "[probe : (箭 U 理境)]"),
         // a binder's type: a relation for a predicate
-        ("丁属自乙至理境之映，", "丁属自乙至乙至理境之映，"),
+        ("[PropU : (箭 U 理境)]", "[PropU : (箭 U U 理境)]"),
     ] {
         assert!(text.contains(from), "{from}");
         let changed = text.replacen(from, to, 1);

@@ -2,7 +2,7 @@
 //!
 //! Architecture: **Untrusted Search + Tiny Checked Certificate**.
 //!
-//! Any external search engine (e.g., `daoli-smt` `QF_LRA` + `CDCL(T)` + `EUF`,
+//! Any external search engine (e.g., exact linear-rational search,
 //! bounded exhaustive search, or an AI/human-proposed JSON payload) implements
 //! [`CounterexampleOracle`]. Crucially, [`OracleOutcome`] has **no `Proved`
 //! variant**: an oracle can only propose an untrusted [`OracleCandidate`],
@@ -29,7 +29,7 @@ pub mod oracles;
 pub mod query;
 
 pub use certify::{certify_oracle_candidate, run_oracle_and_certify};
-pub use oracles::{FiniteExhaustiveOracle, JsonCandidateOracle};
+pub use oracles::{ExactLinearRationalOracle, FiniteExhaustiveOracle, JsonCandidateOracle};
 pub use query::{
     CertifiedVerdict, CounterexampleOracle, OracleCandidate, OracleOutcome, OracleQuery,
 };

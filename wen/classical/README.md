@@ -1,7 +1,7 @@
 # `wen/classical/` — Retired Python Discourse Prototype (`RETIRED` 2026-12-20)
 
 > **Status: `RETIRED` (2026-12-20).** The frozen Python `wen/classical/discourse/` stack (`15` files: `11` `.py` runtime modules totaling `3,891` LOC, `3` `.md` reports/sheets, `1` `.json` key) and its `5` discourse-only test files (`wen/classical/tests/test_*.py`, `1,772` LOC) have been cleanly retired. Full historical snapshot is preserved at salvage ref `refs/salvage/wen-classical-discourse-2026-12-20` (inspect with `git show refs/salvage/wen-classical-discourse-2026-12-20:wen/classical/discourse/<file>`).
-> **Active replacement:** All live classical-skin work lives in Rust [`wen/crates/daoli-wen-skin/`](../crates/daoli-wen-skin/) (`classical::general`); the frozen bracketless signature skin lives in [`wen/crates/daoli-wen-skin-legacy/`](../crates/daoli-wen-skin-legacy/) (keyword table: `src/lexer.rs` `CLASSICAL_KEYWORDS`; notation table: `notation/trunk.tsv`). Verify with:
+> **Active replacement:** All live classical-skin work lives in Rust [`wen/crates/daoli-wen-skin/`](../crates/daoli-wen-skin/) (`classical::general`); the frozen bracketless signature skin lives in [`wen/crates/daoli-wen-skin-legacy/`](../../history/wen-legacy-archive-20261226/crates/daoli-wen-skin-legacy/) (keyword table: `src/lexer.rs` `CLASSICAL_KEYWORDS`; notation table: `notation/trunk.tsv`). Verify with:
 > `CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin-legacy --test classical_gates`
 > **M2 sheet note:** The retired 10-item M2 sheet carried label `ABBREVIATION_LOOKUP_CHECK_NOT_REAL_ALIGNMENT_TRIAL` — abbreviation-lookup & syntax check only, NOT a real alignment judgment blind trial.
 

@@ -1,4 +1,4 @@
-"""Tests for `wen/bridge/seed_bridge.py` and `wen/referee-py/wen_witness_replay.py`.
+"""Tests for `wen/bridge/seed_bridge.py` and `wen/bridge/wen_witness_replay.py`.
 
 Pure Python 3.11+ stdlib (`-B -O`-safe: ZERO bare ``assert``, ZERO ``float``
 literals, ZERO local home paths, ZERO banned story keywords, ZERO artificial
@@ -26,7 +26,7 @@ _SELF_PATH: Path = Path(__file__).resolve()
 _WEN_ROOT: Path = _SELF_PATH.parents[1]
 _REPO_ROOT: Path = _SELF_PATH.parents[2]
 _BRIDGE_PATH: Path = _WEN_ROOT / "bridge" / "seed_bridge.py"
-_REPLAYER_PATH: Path = _WEN_ROOT / "referee-py" / "wen_witness_replay.py"
+_REPLAYER_PATH: Path = _WEN_ROOT / "bridge" / "wen_witness_replay.py"
 _ALGEBRA_YU_VERIFIER_PATH: Path = _WEN_ROOT / "tests" / "wen4_algebra_yu_corpus" / "verify_wen4_algebra_yu_corpus.py"
 _HOME_PREFIX: str = "/" + "Users" + "/"
 _BANNED_WORDS: tuple[str, ...] = (

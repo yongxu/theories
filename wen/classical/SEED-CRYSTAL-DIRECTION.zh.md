@@ -71,7 +71,7 @@
   - `1000` `EX`（2 元，`有`；缺阶即注 `Omit(MissingLevel)`）· `1001` `LVL(k)`（1 元，`零阶`/`一阶`…）· `1010` `CONJ`（2 元，`且`）· `1011` `NOT`（1 元，`非`）
   - `1100` `EQ`（2 元，`同`）· `1101` `STEP`（2 元，`续`，注 `S2 ⊔`）· `1110` `WALL(w:2b)`（1 元，`理`/`验`/`愿`/`未`）· `1111` `OMIT(r:ℕ)`（0 元，显式诚实缺口 `阙阶`/`阙证`/`阙指`）
 - **零旁路精化链**：`一维字符/比特流 → Layer-2 可换双射 Codec → 规范算子流 ω → 确定性精化器 (∅, [], (S1, ∅)) → Xing::encode_canonical / Lean / 有限模型 / WASM`。判据键 `(encode_canonical(Term), E.wall, E.gaps)` 与表面字母表完全无关。
-- **历史硬反例直通**：[`CLASSICAL-NOTATION.md`](../crates/daoli-wen-skin-legacy/CLASSICAL-NOTATION.md#L24) 的 `有甲属试域使真`（句法唯一、两库分别需 `一阶之有` / `二阶之有`）在缺少显式 `LVL k` 时自动写入 `Omit(MissingLevel)`，在 `emit_S1/S2` 处 fail-closed 拒猜。
+- **历史硬反例直通**：[`CLASSICAL-NOTATION.md`](../../history/wen-legacy-archive-20261226/crates/daoli-wen-skin-legacy/CLASSICAL-NOTATION.md#L24) 的 `有甲属试域使真`（句法唯一、两库分别需 `一阶之有` / `二阶之有`）在缺少显式 `LVL k` 时自动写入 `Omit(MissingLevel)`，在 `emit_S1/S2` 处 fail-closed 拒猜。
 - **M0 四句「演算 / 二进制 / 无括号文言」精确对照**（字表：`0 境` / `1 策` / `2 全` / `3 见` / `4 害` / `5 辨` / `6 异` / `7 缓` / `8 今` / `9 行`，`ℕ` 为一元码 `1ⁿ0`）：
   1. `各境皆有策可全`（`E=(S1,∅)`，**43 bits**）：`ALL (SYM 0) (LVL 1 (EX (SYM 1) (APP (APP (SYM 2) (REF 1)) (REF 0))))` ｜ `011 0010 100110 1000 00110 010 010 001110 00010 0000` ｜ `各境一阶有策施施全次近`
   2. `有一策可全诸境`（`E=(S1,∅)`，**43 bits**）：`LVL 1 (EX (SYM 1) (ALL (SYM 0) (APP (APP (SYM 2) (REF 0)) (REF 1))))` ｜ `100110 1000 00110 011 0010 010 010 001110 0000 00010` ｜ `一阶有策各境施施全近次`

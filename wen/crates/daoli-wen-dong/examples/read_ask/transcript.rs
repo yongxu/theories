@@ -18,12 +18,11 @@ use daoli_wen_dong::situation::{abstract_posits, ask, law_order, law_statement, 
 use daoli_wen_dong::usage::usage_in;
 use daoli_wen_dong::{EntryKind, ItemAt, Pool, Split, Verdict, WenStore, Witness};
 use daoli_wen_li::{WenLiLaw, Xing};
-use daoli_wen_skin_legacy::{signature_to_classical, unit_signatures_to_classical};
 use daoli_wen_skin::{
     admit_source, admit_unit, candidate_to_wenz, elaborate_unit, parse_term, parse_wenz,
-    DualName, ItemNames, Skin, SkinSideTable, UnitAst, UnitNames,
+    unit_to_wenz, DualName, ItemNames, Skin, SkinSideTable, UnitAst, UnitNames,
 };
-use daoli_wen_ti::{CandidateZi, Delta, FaceId, Fuel, RootId, Store, Wall};
+use daoli_wen_ti::{CandidateZi, FaceId, Fuel, RootId, Store, Wall};
 
 /// Which proof of 闭蕴破证 is read.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -183,10 +182,18 @@ fn print_derived(table: &SkinSideTable, w: &Witness, zh_name: &str, en_name: &st
     }
 }
 
-/// The classical sentence of a derived item whose statement names no posit:
-/// committed inside a rehearsal, its names registered in a copy of the table.
-fn classical_of(store: &mut WenStore, table: &SkinSideTable, w: &Witness, zh_name: &str) -> String {
-    let mut t2 = table.clone();
+/// The checked signature of one law printed in the native `.wenz` skin (without body).
+pub fn native_signature(store: daoli_wen_ti::StoreView<'_, Xing>, table: &SkinSideTable, name: &str) -> Result<String, String> {
+    let (face, _) = table.item_by_name(name).ok_or_else(|| format!("no item {name}"))?;
+    let unit_text = unit_to_wenz(store, table, face, Skin::Zh).map_err(e("print unit"))?;
+    let block = item_block(&unit_text, &format!("(出 律 藏 {name}|"))
+        .ok_or_else(|| format!("no block for {name}"))?;
+    let head = block.split(" :=").next().unwrap_or(&block).trim_end();
+    Ok(format!("{head})"))
+}
+
+/// The English native skin rendering of a derived item whose statement names no posit.
+fn english_of(table: &SkinSideTable, w: &Witness, zh_name: &str, en_name: &str, params: &[String]) -> String {
     let names = UnitNames {
         id: String::from("READ-ASK-PURE"),
         zh_label: String::from("问答之律"),
@@ -195,26 +202,16 @@ fn classical_of(store: &mut WenStore, table: &SkinSideTable, w: &Witness, zh_nam
         face: w.unit.face_hash(),
         root: w.unit.root(),
         items: vec![ItemNames {
-            name: DualName { zh: zh_name.to_string(), en: String::from("read_ask_pure") },
+            name: DualName { zh: zh_name.to_string(), en: en_name.to_string() },
             rec: None,
             ctors: Vec::new(),
             univs: Vec::new(),
-            params: Vec::new(),
+            params: params.to_vec(),
         }],
     };
-    if let Err(x) = t2.register(names) {
-        return format!("(not printed: {x:?})");
-    }
-    let mut lin = store.lin();
-    if let Err(x) = lin.commit(Delta::Ning(w.unit.clone()), &mut fuel()) {
-        return format!("(not printed: {x:?})");
-    }
-    match unit_signatures_to_classical(lin.view(), &t2, w.unit.face_hash()) {
-        Ok(mut v) => match v.remove(0) {
-            Ok(s) => s.text.trim_end().to_string(),
-            Err(x) => format!("(not printed: {x})"),
-        },
-        Err(x) => format!("(not printed: {x})"),
+    match candidate_to_wenz(table, &w.unit, &names, Skin::En) {
+        Ok(t) => item_block(&t, "(out ").unwrap_or(t),
+        Err(x) => format!("(not printed: {x:?})"),
     }
 }
 
@@ -253,10 +250,10 @@ pub fn render(choice: Choice) -> Result<String, String> {
     // ---------------------------------------------------------------- 1.
     writeln!(o, "# {LAW}: look, read, verify, ask, answer").unwrap();
     writeln!(o).unwrap();
-    writeln!(o, "## 1. The law, in the classical skin (printed from its checked nodes)").unwrap();
+    writeln!(o, "## 1. The law, in the native skin (printed from its checked nodes)").unwrap();
     writeln!(o).unwrap();
-    let sig = signature_to_classical(store.view(), &table, LAW).map_err(e("classical"))?;
-    writeln!(o, "{}", sig.text.trim_end()).unwrap();
+    let sig_text = native_signature(store.view(), &table, LAW)?;
+    writeln!(o, "{}", sig_text.trim_end()).unwrap();
     let meta = store.view().item_meta(at.face, at.item).ok_or("meta")?;
     writeln!(o).unwrap();
     writeln!(
@@ -455,9 +452,9 @@ pub fn render(choice: Choice) -> Result<String, String> {
         writeln!(o, "    {l}").unwrap();
     }
     writeln!(o).unwrap();
-    writeln!(o, "in the classical skin:").unwrap();
+    writeln!(o, "in the English native skin:").unwrap();
     writeln!(o).unwrap();
-    writeln!(o, "{}", classical_of(&mut store, &corpus_table, &pure, "闭证之律")).unwrap();
+    writeln!(o, "{}", english_of(&corpus_table, &pure, "闭证之律", "closed_cert_conditional", &pn)).unwrap();
 
     // ---------------------------------------------------------------- 6.
     writeln!(o).unwrap();
@@ -497,7 +494,7 @@ pub fn render(choice: Choice) -> Result<String, String> {
         writeln!(o, "    {l}").unwrap();
     }
     writeln!(o).unwrap();
-    for l in sig.text.trim_end().lines() {
+    for l in sig_text.trim_end().lines() {
         writeln!(o, "    {l}").unwrap();
     }
     writeln!(o).unwrap();
@@ -682,17 +679,24 @@ pub mod json {
     }
 }
 
-/// The face 闭蕴破证's classical text reads back to, over the units before
-/// C2-HORIZON (the text grafted in place of the bracketed signature, the
+/// The face 闭蕴破证's native signature reads back to, over the units before
+/// C2-HORIZON (the signature grafted in place of the law's signature, the
 /// unit elaborated); `Err` when the text does not read or does not elaborate.
-/// The words are those of `lexicon_table` (the full corpus, as §1 printed them).
-pub fn read_back_face(lexicon_table: &SkinSideTable, text: &str) -> Result<FaceId, String> {
-    use daoli_wen_skin_legacy::{parse_signature, Lexicon};
+pub fn read_back_face(_lexicon_table: &SkinSideTable, text: &str) -> Result<FaceId, String> {
     let (store, table, mut unit) = before_horizon()?;
-    let lexicon = Lexicon::from_table(lexicon_table);
-    let item = parse_signature(text, &lexicon).map_err(|x| x.to_string())?;
+    let trimmed = text.trim();
+    let bodyless = trimmed.strip_suffix(')').ok_or("signature must end with ')'")?;
+    let wrapped = format!("(子 READ-BACK|\"回读\"|\"ReadBack\"\n  {bodyless} := 空)\n)");
+    let parsed_units = parse_wenz(&wrapped, Skin::Zh).map_err(e("parse signature"))?;
+    let parsed_decl = parsed_units
+        .into_iter()
+        .next()
+        .and_then(|u| u.decls.into_iter().next())
+        .ok_or("no declaration parsed")?;
     let d = unit.decls.iter_mut().find(|d| d.name.zh == LAW).ok_or("no 闭蕴破证")?;
-    *d = item.graft(d).map_err(|x| x.to_string())?;
+    d.univs = parsed_decl.univs;
+    d.params = parsed_decl.params;
+    d.ty = parsed_decl.ty;
     let el = elaborate_unit(store.view(), &table, &unit).map_err(e("elaborate"))?;
     Ok(el.candidate.face_hash())
 }
