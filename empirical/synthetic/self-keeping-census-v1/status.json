@@ -1,19 +1,20 @@
 {
-  "suite": "self-keeping-census-v1",
-  "status": "COMPLETED_SINGLE_SHOT",
-  "provenance": "author-built-synthetic",
-  "hypotheses_passed": 4,
-  "hypotheses_total": 8,
-  "code_checks_among_passed": [
-    "P1",
-    "P2"
+  "declared_caveats": [
+    "Upgraded from non-v1 status.json (COMPLETED_SINGLE_SHOT, 4/8 passed; P1, P2 code checks passed; P3, P4, P6, P8 failed) on 2026-12-26.",
+    "Author-built finite census (903 worlds, 14 self-keeping); NOT external empirical validation (external_empirical_validation=false).",
+    "Legacy plaintext freeze manifest FREEZE.sha256 (sha256=1fcc89e8b31cb48788356c0e70b53c7965727339daf33290b2a21474cee7a7c3).",
+    "2026-12-24 correction in RESULTS.zh.md: detached-cluster recount changes P4 interpretation from 6/14 to 8/14 (frozen protocol verdict remains failed)."
   ],
-  "failed": [
-    "P3",
-    "P4",
-    "P6",
-    "P8"
-  ],
-  "post_hoc_tuning": false,
-  "external_empirical_validation": false
+  "erratum_path": null,
+  "experiment_id": "SELF-KEEPING-CENSUS-V1",
+  "external_private_files": [],
+  "freeze_spec_path": null,
+  "freeze_spec_sha256": null,
+  "manifest_sha256": "ab9356a48f6fa996b2cca0c3389179777e60dc1f6141dc03d6138dd0259251e8",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/synthetic/self-keeping-census-v1/RESULTS.zh.md",
+  "results_sha256": "134b264c6b6db4ee37c7dbf284dd72b89398983241d4d214c1bb54bda5d95688",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
 }

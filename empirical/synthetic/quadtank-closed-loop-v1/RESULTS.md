@@ -14,7 +14,7 @@
 - `mirror.freeze_locks.verify_freeze_spec`: `ok=True`, `total_verified=6`, `mismatched=0`, `missing_required=0`, `malformed=0`, `unsupported_layout=[]`
 - `mirror.freeze_locks.audit_freeze_specs_no_live_code`: `[]` (`repo_live_code_violations_count=0`)
 - Zero float JSON literals in `FREEZE-SPEC.json`.
-- Note: `status.json` records exact verdict `KILL` matching `stats.py:classify_verdict`.
+- Note: `status.json` records `overall_verdict = "KILLED"` (matching `stats.py:classify_verdict` output `"KILL"`).
 
 ## 2. Full 12-Arm Blind Heldout Table (`N = 120`, 90 Non-Stationary + 30 Stationary)
 

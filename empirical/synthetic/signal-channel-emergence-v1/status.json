@@ -1,18 +1,20 @@
 {
-  "suite": "signal-channel-emergence-v1",
-  "status": "COMPLETED_SINGLE_SHOT",
-  "provenance": "author-built-synthetic",
-  "branch": "feat/signal-channel-emergence-1223",
-  "base_commit": "cbbbcacc104bd9ecdd21c7671ba3237e6eb3c601",
-  "freeze_commit": "7b2ea59e54d6b210a53fae686801c994b2159995",
-  "freeze_spec_sha256": "1a9483642c573602a6732edc0dce416cb41814be733b4183d70eb1364edde95d",
-  "hypotheses_passed": 12,
-  "hypotheses_total": 13,
-  "all_passed": false,
-  "post_hoc_tuning": false,
-  "epistemic_boundaries": [
-    "NEVER_CERTIFIED_BY_FINITE_LOGS",
-    "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+  "declared_caveats": [
+    "Upgraded from non-v1 status.json (COMPLETED_SINGLE_SHOT, 12/13 runner, 12/13 protocol, 11/13 union) on 2026-12-26.",
+    "See ERRATUM.md: 8/13 outcomes were fixed before the freeze; only 5/13 used fresh randomness. Author-built simulation; NOT external empirical validation (external_empirical_validation=false).",
+    "freeze_commit=7b2ea59e54d6b210a53fae686801c994b2159995; freeze_spec_sha256=1a9483642c573602a6732edc0dce416cb41814be733b4183d70eb1364edde95d (FREEZE-SPEC.json uses legacy locked_files schema).",
+    "Epistemic boundaries: NEVER_CERTIFIED_BY_FINITE_LOGS, NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS."
   ],
-  "external_empirical_validation": false
+  "erratum_path": "empirical/synthetic/signal-channel-emergence-v1/ERRATUM.md",
+  "experiment_id": "SIGNAL-CHANNEL-EMERGENCE-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/synthetic/signal-channel-emergence-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "1a9483642c573602a6732edc0dce416cb41814be733b4183d70eb1364edde95d",
+  "manifest_sha256": "a0f0d57d8ffb0e3ed7781ea64703e33437fa422e522ea1a27f93d033d0bbd043",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/synthetic/signal-channel-emergence-v1/RESULTS.md",
+  "results_sha256": "e440e166046d1a1a1944ba052cfb3482fdc007fad63015257567cfe7572f8f9c",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
 }
