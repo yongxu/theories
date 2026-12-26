@@ -87,6 +87,22 @@ class SeedTests(unittest.TestCase):
         self.assertEqual(list(self.target.iterdir()), [])
         self.assertEqual(list(self.target.parent.iterdir()), [self.target])
 
+    @unittest.skipUnless(sys.platform == "darwin", "APFS")
+    def test_lakefile_cache_option_diff_still_seeds_when_require_matches(self):
+        base = 'name = "dao"\n[[require]]\nname = "demo"\nrev = "abc"\n'
+        (self.src / "lakefile.toml").write_text(base)
+        (self.dst / "lakefile.toml").write_text(
+            'name = "dao"\nenableArtifactCache = true\nrestoreAllArtifacts = true\n'
+            '[[require]]\nname = "demo"\nrev = "abc"\n'
+        )
+        self.assertTrue(seeder.seed(self.src, self.dst))
+
+    def test_lakefile_require_mismatch_still_rejected(self):
+        (self.src / "lakefile.toml").write_text('[[require]]\nname = "demo"\nrev = "abc"\n')
+        (self.dst / "lakefile.toml").write_text('[[require]]\nname = "demo"\nrev = "def"\n')
+        with self.assertRaisesRegex(ValueError, "different"):
+            seeder.seed(self.src, self.dst)
+
 
 if __name__ == "__main__":
     unittest.main()
