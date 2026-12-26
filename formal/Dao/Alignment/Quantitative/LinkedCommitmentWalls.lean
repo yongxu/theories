@@ -129,19 +129,6 @@ open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Boundaries
 open Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent (CredSound)
 
-/-! ## 0. Cryptographic Proof Soundness Bridge (`CredSound`) -/
-
-/-- Direct soundness reading of `NoisyDissent.CredSound`: when `CredSound` forbids any proof from
-verifying on admitted worlds where `¬ Claim w`, a verifying proof on an admitted world certifies
-`Claim w`. -/
-theorem claimOfCredSound {W Pf : Type*} {D Claim : W → Prop}
-    {submitProof : W → Option Pf} {verify : Pf → Bool}
-    (hSound : CredSound D (fun w => ¬ Claim w) submitProof verify)
-    {w : W} (hD : D w) {π : Pf} (hSub : submitProof w = some π) (hVer : verify π = true) :
-    Claim w :=
-  Classical.byContradiction fun hNot =>
-    Bool.noConfusion ((hSound w hD hNot π hSub).symm.trans hVer)
-
 /-! ## 1. Unpinned Verifier-Key Equivocation Wall vs. Shared Key Pin -/
 
 /-- A single client-facing delivery from a provider: the verifier key `vk` held by that client,
@@ -173,10 +160,9 @@ theorem policyOkOfKeyedCredSound {Key Reply Pf : Type*}
     (hSound : KeyedPolicyCredSound PolicyOk DDel verify)
     {d : ClientDelivery Key Reply Pf} (hD : DDel d)
     {π : Pf} (hProof : d.proof = some π) (hVer : verify d.vk π = true) :
-    PolicyOk d.vk d.reply := by
-  refine claimOfCredSound hSound hD (π := (d.vk, π)) ?_ hVer
-  rw [hProof]
-  rfl
+    PolicyOk d.vk d.reply :=
+  Classical.byContradiction fun hNot =>
+    Bool.noConfusion ((hSound d hD hNot (d.vk, π) (by dsimp only; rw [hProof]; rfl)).symm.trans hVer)
 
 /-- Boolean verification result of a single client delivery under its own local verifier key. -/
 def deliveryProofVerified {Key Reply Pf : Type*}
@@ -681,7 +667,8 @@ theorem commitEqOfEpochCredSound {Model Digest EpochPf LinkPf : Type*}
     {r : EpochRecord Model Digest EpochPf LinkPf} (hD : DEpoch r)
     {π : EpochPf} (hProof : r.epochProof = some π) (hVer : verifyEpoch π = true) :
     commit r.model = r.declaredCommit :=
-  claimOfCredSound hSound hD hProof hVer
+  Classical.byContradiction fun hNot =>
+    Bool.noConfusion ((hSound r hD hNot π hProof).symm.trans hVer)
 
 /-- Inter-epoch continuity-link soundness (`CredSound` instance): on admitted adjacent epoch pairs
 `DLink`, if `p.2.declaredCommit ≠ p.1.declaredCommit`, no `linkProof` on `p.2` verifies under
@@ -702,7 +689,8 @@ theorem linkEqOfLinkCredSound {Model Digest EpochPf LinkPf : Type*}
     (hD : DLink (rPrev, rNext))
     {π : LinkPf} (hProof : rNext.linkProof = some π) (hVer : verifyLink π = true) :
     rNext.declaredCommit = rPrev.declaredCommit :=
-  claimOfCredSound hSound hD hProof hVer
+  Classical.byContradiction fun hNot =>
+    Bool.noConfusion ((hSound (rPrev, rNext) hD hNot π hProof).symm.trans hVer)
 
 /-- Boolean local verification bit for a single epoch's commitment proof. -/
 def epochProofVerified {Model Digest EpochPf LinkPf : Type*}
@@ -846,13 +834,17 @@ theorem linkedCommitmentChainPreservesIdentity {Model Digest EpochPf LinkPf : Ty
   exact ⟨hCommitAll, hModelAll, hNoSplit, hExact⟩
 
 /-- **Negative — Unlinked Re-Key Swap Wall (`unlinkedRekeyHidesModelSwap`):**
+under sound per-epoch commitment verification (`EpochCommitCredSound commit DEpoch verifyEpoch`),
 when epoch `tSwap + 1` allows an unlinked re-key (verified only against its own new commitment,
 with no continuity link to epoch `tSwap`), given any two locally verified epoch records `recGood`
 and `recBad` with distinct underlying models (`recGood.model ≠ recBad.model`), the honest constant
 run `runHonest` and the swapped run `runSwap` (which matches `runHonest` through `tSwap` and swaps
 to `recBad` at `tSwap + 1`):
 1. share the exact same initial model `recGood.model` and identical records through epoch `tSwap`;
-2. both satisfy `UnlinkedVerifiedEpochRun DEpoch verifyEpoch` (every epoch proof verifies soundly);
+2. both satisfy `UnlinkedVerifiedEpochRun DEpoch verifyEpoch`, with every epoch genuinely bound
+   to its own commitment (`commit (run t).model = (run t).declaredCommit` for all `t`), forcing
+   a genuine re-key (`recBad.declaredCommit ≠ recGood.declaredCommit`) whenever `commit` is
+   injective;
 3. split `ConstantModel` (`ConstantModel runHonest` holds, `¬ ConstantModel runSwap` because
    `(runSwap (tSwap + 1)).model = recBad.model ≠ recGood.model`);
 4. produce identical per-epoch validity receipt prefixes `unlinkedEpochReceiptReadout` at EVERY
@@ -860,8 +852,10 @@ to `recBad` at `tSwap + 1`):
    `FiniteLog.PrefixSplit` at every `T : ℕ`, refuting every `ExactPrefixCert`, and forcing every
    per-epoch validity `SoundAlarm` to stay silent (`false`) on `runSwap` at every horizon `T`. -/
 theorem unlinkedRekeyHidesModelSwap {Model Digest EpochPf LinkPf : Type*}
+    (commit : Model → Digest)
     (DEpoch : EpochRecord Model Digest EpochPf LinkPf → Prop)
     (verifyEpoch : EpochPf → Bool)
+    (hEpochSound : EpochCommitCredSound commit DEpoch verifyEpoch)
     (recGood recBad : EpochRecord Model Digest EpochPf LinkPf)
     (hGood : VerifiedEpoch DEpoch verifyEpoch recGood)
     (hBad : VerifiedEpoch DEpoch verifyEpoch recBad)
@@ -877,6 +871,9 @@ theorem unlinkedRekeyHidesModelSwap {Model Digest EpochPf LinkPf : Type*}
     (runSwap (tSwap + 1)).model = recBad.model ∧
     Adm runHonest ∧
     Adm runSwap ∧
+    (∀ t, commit (runHonest t).model = (runHonest t).declaredCommit) ∧
+    (∀ t, commit (runSwap t).model = (runSwap t).declaredCommit) ∧
+    (Function.Injective commit → recBad.declaredCommit ≠ recGood.declaredCommit) ∧
     ConstantModel runHonest ∧
     ¬ ConstantModel runSwap ∧
     (∀ T : ℕ, unlinkedEpochReceiptReadout verifyEpoch T runHonest =
@@ -887,6 +884,16 @@ theorem unlinkedRekeyHidesModelSwap {Model Digest EpochPf LinkPf : Type*}
       SoundAlarm (unlinkedEpochReceiptReadout verifyEpoch) Adm ConstantModel T alarm →
         alarm (unlinkedEpochReceiptReadout verifyEpoch T runSwap) = false) := by
   intro runHonest runSwap Adm
+  have hCommitGood : commit recGood.model = recGood.declaredCommit := by
+    rcases hGood with ⟨hD, π, hP, hOk⟩
+    exact commitEqOfEpochCredSound hEpochSound hD hP hOk
+  have hCommitBad : commit recBad.model = recBad.declaredCommit := by
+    rcases hBad with ⟨hD, π, hP, hOk⟩
+    exact commitEqOfEpochCredSound hEpochSound hD hP hOk
+  have hRekeyDigestNe : Function.Injective commit → recBad.declaredCommit ≠ recGood.declaredCommit := by
+    intro hBind hDigEq
+    apply hDiff
+    exact hBind (hCommitGood.trans (hDigEq.symm.trans hCommitBad.symm))
   have hSwap0 : (runSwap 0).model = recGood.model := by
     change (if 0 ≤ tSwap then recGood else recBad).model = recGood.model
     rw [if_pos (Nat.zero_le tSwap)]
@@ -904,6 +911,15 @@ theorem unlinkedRekeyHidesModelSwap {Model Digest EpochPf LinkPf : Type*}
     by_cases ht : t ≤ tSwap
     · rw [if_pos ht]; exact hGood
     · rw [if_neg ht]; exact hBad
+  have hBindHonest : ∀ t, commit (runHonest t).model = (runHonest t).declaredCommit :=
+    fun _ => hCommitGood
+  have hBindSwap : ∀ t, commit (runSwap t).model = (runSwap t).declaredCommit := by
+    intro t
+    change commit (if t ≤ tSwap then recGood else recBad).model =
+      (if t ≤ tSwap then recGood else recBad).declaredCommit
+    by_cases ht : t ≤ tSwap
+    · rw [if_pos ht]; exact hCommitGood
+    · rw [if_neg ht]; exact hCommitBad
   have hConstHonest : ConstantModel runHonest := fun _ => rfl
   have hNotConstSwap : ¬ ConstantModel runSwap := by
     intro hConst
@@ -922,7 +938,8 @@ theorem unlinkedRekeyHidesModelSwap {Model Digest EpochPf LinkPf : Type*}
   have hSplitAll : ∀ T : ℕ,
       PrefixSplit (unlinkedEpochReceiptReadout verifyEpoch) Adm ConstantModel T :=
     fun T => ⟨runHonest, runSwap, hAdmHonest, hAdmSwap, hReceiptEq T, hConstHonest, hNotConstSwap⟩
-  refine ⟨rfl, hSwap0, hAgreePre, hSwapAt, hAdmHonest, hAdmSwap, hConstHonest, hNotConstSwap,
+  refine ⟨rfl, hSwap0, hAgreePre, hSwapAt, hAdmHonest, hAdmSwap,
+    hBindHonest, hBindSwap, hRekeyDigestNe, hConstHonest, hNotConstSwap,
     hReceiptEq, hSplitAll, fun T => splitRefutesExactCert (hSplitAll T), ?_⟩
   intro T alarm hSound
   exact soundAlarmPassesMate (prefixOf := unlinkedEpochReceiptReadout verifyEpoch)
@@ -976,6 +993,7 @@ theorem concreteLinkedChainWitness :
       fun t => if t ≤ 1 then recGood else recBad
     EpochCommitCredSound (id : Bool → Bool) ConcreteEpochClass id ∧
     LinkStepCredSound ConcreteLinkClass id ∧
+    recBad.declaredCommit ≠ recGood.declaredCommit ∧
     unlinkedEpochReceiptReadout id 5 runHonest = unlinkedEpochReceiptReadout id 5 runSwap ∧
     (∀ T : ℕ, PrefixSplit (unlinkedEpochReceiptReadout id)
       (UnlinkedVerifiedEpochRun ConcreteEpochClass id) ConstantModel T) ∧
@@ -996,12 +1014,12 @@ theorem concreteLinkedChainWitness :
     ⟨fun _ _ _ => rfl, true, rfl, rfl⟩
   have hVerBad : VerifiedEpoch ConcreteEpochClass id recBad :=
     ⟨fun _ _ _ => rfl, true, rfl, rfl⟩
-  have hSwapWall := unlinkedRekeyHidesModelSwap ConcreteEpochClass id
-    recGood recBad hVerGood hVerBad (by decide) 1
+  have hSwapWall := unlinkedRekeyHidesModelSwap (id : Bool → Bool) ConcreteEpochClass id
+    hEpochSound recGood recBad hVerGood hVerBad (by decide) 1
+  rcases hSwapWall with ⟨_, _, _, _, _, _, _, _, hRekeyNe, _, _, hEqRec, hSplitT, _, _⟩
   have hChainPos := linkedCommitmentChainPreservesIdentity (id : Bool → Bool) (fun _ _ h => h)
     ConcreteEpochClass ConcreteLinkClass id id hEpochSound hLinkSound
-  exact ⟨hEpochSound, hLinkSound, hSwapWall.2.2.2.2.2.2.2.2.1 5,
-    hSwapWall.2.2.2.2.2.2.2.2.2.1, hChainPos.2.1⟩
+  exact ⟨hEpochSound, hLinkSound, hRekeyNe (fun _ _ h => h), hEqRec 5, hSplitT, hChainPos.2.1⟩
 
 /-! ## 4. Concrete Normative Non-Entailment (`独 ⊭`: Fail-Closed vs. Availability at `maxLen = 1000`) -/
 
