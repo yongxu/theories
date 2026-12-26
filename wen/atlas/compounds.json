@@ -837,7 +837,7 @@
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Alignment.Theory.MisspecifiedInquiry.consensusNecessary"
+        "Dao.Alignment.Theory.InquiryReading.MisspecifiedInquiry.consensusNecessary"
       ]
     },
     {
@@ -2980,7 +2980,7 @@
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Alignment.Theory.StandpointReports.preservedIffProper"
+        "Dao.Alignment.Theory.ResponseAndService.StandpointReports.preservedIffProper"
       ]
     },
     {
