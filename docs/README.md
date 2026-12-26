@@ -90,7 +90,7 @@
 - **目前的回答。** 一套与彼此冲突的取向都相容的动力学，推不出该选哪一种。认出一种模式、珍视它、把它传下去，是三件事，后两件还没有正面的回答。
 - **另一种解释。** 听多了就喜欢，熟悉也许已经解释了偏好；或认得出就足以传下去。
 - **什么会让我们改口。** 一个模型让主体从自己的经历里长出珍视，而没有人预先写入这份价值，并且对得上听者的判断；或单凭熟悉就能预测同样的判断。
-- **从这里读。** [我们自己的取舍](../THEWAY.md) · [律义之界](../formal/Dao/Core/Kernel/Boundaries.lean) · [心智、善恶与情绪吸引子](design/MIND-ATTRACTORS-HISTORY.zh.md) · [和声与音乐笔记](design/operator-fiber-full-picture/03-harmony-music-and-living-practice.md)（未核验的工作稿）。**历史。** [认知与审美](../history/pieces/cognition-and-aesthetics/PIECE.md)（工作笔记，其中有已撤回的说法）
+- **从这里读。** [我们自己的取舍](../THEWAY.md) · [律义之界](../formal/Dao/Core/Kernel/Boundaries.lean) · [心智、善恶与情绪吸引子](design/MIND-ATTRACTORS-HISTORY.zh.md) · [和声与音乐笔记](../history/design-archive/operator-fiber-full-picture/03-harmony-music-and-living-practice.md)（未核验的工作稿）。**历史。** [认知与审美](../history/pieces/cognition-and-aesthetics/PIECE.md)（工作笔记，其中有已撤回的说法）
 
 ---
 

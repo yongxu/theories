@@ -19,9 +19,9 @@
    - `fold_slot_receipts` 允许 `slot_ref == ""` 的主回执向所有槽位广播，导致缺少独立 `actualInD` 与分槽证据仍可返 `Valid`；
    - `AdmittedDomain(*dom_spec, True, True)` 与 `eff_termination_proved is None -> eff_ok = True` 对初始覆盖、域不变性与停机证明默认放行；
    - `targets.py` 中关键 `D-Phi` 独有捕获负例通过直接篡改提取后的 Python `Obligs` 对象或输入布尔旗标构造，且 `D-Phi` 独享 `actual_state` 参数，尚未证明从同源原始 Lean 源码与对等输入出发能成立真实独有捕获。
-3. **`STOP-2` 现行脚本算术成立，但完整冻结成本口径与真实人工工时未闭合（`P1-07`）：** 6 个 Exp B 文件 SHA-256 与 [`exp_b/RESULTS.zh.md`](exp_b/RESULTS.zh.md) 精确一致，当前计数器算术（`R_LOC = 71/24`, `R_SPEC = 3/1`）成立，但未计入新增 Lean 引理及测试/变异绑定代码，且 `M_AUDIT / R_AUDIT` 仍为 `PENDING_REAL_HUMAN_TIMING`。
+3. **`STOP-2` 现行脚本算术成立，但完整冻结成本口径与真实人工工时未闭合（`P1-07`）：** 6 个 Exp B 文件 SHA-256 与 [`exp_b/RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_b/RESULTS.zh.md) 精确一致，当前计数器算术（`R_LOC = 71/24`, `R_SPEC = 3/1`）成立，但未计入新增 Lean 引理及测试/变异绑定代码，且 `M_AUDIT / R_AUDIT` 仍为 `PENDING_REAL_HUMAN_TIMING`。
 
-**关于 Exp C（[`exp_c/verify_v5_fsm.py`](exp_c/verify_v5_fsm.py)）：** 源码静态推演检出若干状态机绕过与治理核验过宽问题（`P1-08`..`P1-10`, `P2-02`）；依据 [`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md#L218) 与 [`exp_c/README.zh.md`](exp_c/README.zh.md#L3)，Exp C 定位为非阻塞有限合成自检（守 [`DE-09`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L93) / [`DE-31`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L145)），不单独作为 Exp D 准入阻塞，但不得将其宣称为 V5 并发与治理不变量已完整验证。
+**关于 Exp C（[`exp_c/verify_v5_fsm.py`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py)）：** 源码静态推演检出若干状态机绕过与治理核验过宽问题（`P1-08`..`P1-10`, `P2-02`）；依据 [`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md#L218) 与 [`exp_c/README.zh.md`](../../../history/design-archive/nature-of-wen/exp_c/README.zh.md#L3)，Exp C 定位为非阻塞有限合成自检（守 [`DE-09`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L93) / [`DE-31`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L145)），不单独作为 Exp D 准入阻塞，但不得将其宣称为 V5 并发与治理不变量已完整验证。
 
 ---
 
@@ -30,32 +30,32 @@
 ### P0 — 阻断 Stage 2 签署与 Exp D 解冻
 
 #### `P0-01` · Exp B `proof_used` 实为跨声明词符并集，未真正解析证明项依赖
-- **锚点：** [`exp_b/d_phi.py#L247-L277`](exp_b/d_phi.py#L247-L277)（`extract_obligs_from_lean`）、[`27-v01b-stop2-cost-spec.zh.md#L28-L39`](27-v01b-stop2-cost-spec.zh.md#L28-L39)、[`exp_b/RESULTS.zh.md#L36-L44`](exp_b/RESULTS.zh.md#L36-L44)
+- **锚点：** [`exp_b/d_phi.py#L247-L277`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L247-L277)（`extract_obligs_from_lean`）、[`27-v01b-stop2-cost-spec.zh.md#L28-L39`](27-v01b-stop2-cost-spec.zh.md#L28-L39)、[`exp_b/RESULTS.zh.md#L36-L44`](../../../history/design-archive/nature-of-wen/exp_b/RESULTS.zh.md#L36-L44)
 - **问题与反例：** `extract_obligs_from_lean` 计算 `all_used = set().union(*(info.type_tokens | info.body_tokens for info in infos))`，再以 `aliases.get(b, b) in all_used` 判定 `proof_used`：
   1. **类型签名即可满足证明使用：** 绑定器只要在自身类型签名（`type_tokens`）出现即算入 `proof_used`，即使证明体完全未引用；
-  2. **跨声明词符污染：** 将多个声明的词符取并集——[`exp_b/targets.py#L135-L143`](exp_b/targets.py#L135-L143) 将 [`Observation.lean#L258-L266`](../../../formal/Dao/Core/Kernel/Observation.lean#L258-L266)（`agreeRefutesClosedCert` 第一分支不用 `hYes`，仅第二/三分支使用）与 [`AgreeRefutesClosedCert.lean#L100-L107`](../../../wen/bridges/AgreeRefutesClosedCert.lean#L100-L107)（`DaoStatement` 本身含 `DaoEntry.hYes`）合并提取，即使分支 1 完全漏用 `hYes` 也无法识别分支真实依赖；
+  2. **跨声明词符污染：** 将多个声明的词符取并集——[`exp_b/targets.py#L135-L143`](../../../history/design-archive/nature-of-wen/exp_b/targets.py#L135-L143) 将 [`Observation.lean#L258-L266`](../../../formal/Dao/Core/Kernel/Observation.lean#L258-L266)（`agreeRefutesClosedCert` 第一分支不用 `hYes`，仅第二/三分支使用）与 [`AgreeRefutesClosedCert.lean#L100-L107`](../../../wen/bridges/AgreeRefutesClosedCert.lean#L100-L107)（`DaoStatement` 本身含 `DaoEntry.hYes`）合并提取，即使分支 1 完全漏用 `hYes` 也无法识别分支真实依赖；
   3. **局部遮蔽与字符串盲区：** 无法区分局部 `let` 遮蔽或字符串字面量中的同名文本；
   4. **`FiniteStruct` 取用调用者参数：** `binders` 直接取入参 `slot_roles`，而非结构体真实提取字段。
 - **涉及红牌：** [`DE-10`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L94)、[`DE-19`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L117)、[`DE-29`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L143)；违反 [`27-v01b-stop2-cost-spec.zh.md#L30`](27-v01b-stop2-cost-spec.zh.md#L30)（禁止退回自由文本正则/启发式）。
 - **最小修复：** 从 Lean elaborated declaration 或受控结构化导出获取绑定器身份、类型依赖、证明项依赖与指定结论分支；无法解析则返回 `Unresolved`，正则仅作预检。
 
 #### `P0-02` · 独立 `actualInD` 回执可被空 `slot_ref` 主回执广播绕过
-- **锚点：** [`exp_b/d_phi.py#L359-L370`](exp_b/d_phi.py#L359-L370)、[`#L594-L636`](exp_b/d_phi.py#L594-L636)、[`#L675-L692`](exp_b/d_phi.py#L675-L692)、[`#L721-L733`](exp_b/d_phi.py#L721-L733)；[`exp_b/targets.py#L279-L302`](exp_b/targets.py#L279-L302)；[`exp_b/d_ledger.py#L42-L61`](exp_b/d_ledger.py#L42-L61)；[`26-blueprint-v5-final.zh.md#L93-L109`](26-blueprint-v5-final.zh.md#L93-L109)
-- **反例（源码推演）：** `fold_slot_receipts` 在 [`exp_b/d_phi.py#L603-L606`](exp_b/d_phi.py#L603-L606) 允许 `rec.slot_ref == ""` 时仅凭 `(target_ref, unit, window)` 匹配任意槽位。取 `T-B1-pos`，仅保留 `r1:prim`（[`exp_b/targets.py#L283`](exp_b/targets.py#L283)）并删除全部 5 张具名槽位回执（含 `tb1_actual_in_d`），一张主回执即可同时满足全部 5 个槽位并使 `eval_use` 返回 `Valid`。反之，当 `rec.slot_ref == slot.slot_id` 时，支持回执甚至不核对 `target_ref`，且 `ReceiptRecord` 缺失完整 7 元 `BindingId` 字段。
+- **锚点：** [`exp_b/d_phi.py#L359-L370`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L359-L370)、[`#L594-L636`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L594-L636)、[`#L675-L692`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L675-L692)、[`#L721-L733`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L721-L733)；[`exp_b/targets.py#L279-L302`](../../../history/design-archive/nature-of-wen/exp_b/targets.py#L279-L302)；[`exp_b/d_ledger.py#L42-L61`](../../../history/design-archive/nature-of-wen/exp_b/d_ledger.py#L42-L61)；[`26-blueprint-v5-final.zh.md#L93-L109`](26-blueprint-v5-final.zh.md#L93-L109)
+- **反例（源码推演）：** `fold_slot_receipts` 在 [`exp_b/d_phi.py#L603-L606`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L603-L606) 允许 `rec.slot_ref == ""` 时仅凭 `(target_ref, unit, window)` 匹配任意槽位。取 `T-B1-pos`，仅保留 `r1:prim`（[`exp_b/targets.py#L283`](../../../history/design-archive/nature-of-wen/exp_b/targets.py#L283)）并删除全部 5 张具名槽位回执（含 `tb1_actual_in_d`），一张主回执即可同时满足全部 5 个槽位并使 `eval_use` 返回 `Valid`。反之，当 `rec.slot_ref == slot.slot_id` 时，支持回执甚至不核对 `target_ref`，且 `ReceiptRecord` 缺失完整 7 元 `BindingId` 字段。
 - **最小修复：** 禁止空 `slot_ref` 向分槽与 `actualInD` 广播；强制每张槽位回执绑定完整 7 元 `BindingId`；为 `actualInD` 要求指向现态与域 `D` 的独立回执并补删槽/跨靶标负例。
 
 #### `P0-03` · 初始覆盖 `universalInitCover`、域不变性 `Invariant_W(D)` 与停机证明存在默认放行
-- **锚点：** [`exp_b/d_phi.py#L391-L397`](exp_b/d_phi.py#L391-L397)、[`#L430-L460`](exp_b/d_phi.py#L430-L460)、[`#L467-L488`](exp_b/d_phi.py#L467-L488)、[`#L658-L672`](exp_b/d_phi.py#L658-L672)、[`#L708-L733`](exp_b/d_phi.py#L708-L733)；[`exp_b/run_exp_b.py#L321-L334`](exp_b/run_exp_b.py#L321-L334)；[`26-blueprint-v5-final.zh.md#L98`](26-blueprint-v5-final.zh.md#L98)、[`#L105-L109`](26-blueprint-v5-final.zh.md#L105-L109)
+- **锚点：** [`exp_b/d_phi.py#L391-L397`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L391-L397)、[`#L430-L460`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L430-L460)、[`#L467-L488`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L467-L488)、[`#L658-L672`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L658-L672)、[`#L708-L733`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L708-L733)；[`exp_b/run_exp_b.py#L321-L334`](../../../history/design-archive/nature-of-wen/exp_b/run_exp_b.py#L321-L334)；[`26-blueprint-v5-final.zh.md#L98`](26-blueprint-v5-final.zh.md#L98)、[`#L105-L109`](26-blueprint-v5-final.zh.md#L105-L109)
 - **问题：**
-  1. `mk_use` 硬编码 `AdmittedDomain(*dom_spec, True, True)`（[`d_phi.py#L456`](exp_b/d_phi.py#L456)），`gate_b` 仅读取这两个预设为 `True` 的布尔字段，没有任何对应 Lean 证明或有限枚举校验；`gate_a` 亦未执行 `init_pred_name` 所指的 `TargetInit` 检验。
-  2. `resolve_slot` 写 `eff_ok = True if slot.eff_termination_proved is None else slot.eff_termination_proved`（[`d_phi.py#L471`](exp_b/d_phi.py#L471)）：当带 `TAINT_EFF` 且省略 `eff_termination_proved` 时静默清零 `has_eff`；且即使设为 `False`，`eval_use`（[`d_phi.py#L715-L733`](exp_b/d_phi.py#L715-L733)）的放行分支从未检查 `total_taint`（`run_exp_b.py#L321-L334` 仅测显式 `True`/`False` 而漏测 `None` 默认值）。
+  1. `mk_use` 硬编码 `AdmittedDomain(*dom_spec, True, True)`（[`d_phi.py#L456`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L456)），`gate_b` 仅读取这两个预设为 `True` 的布尔字段，没有任何对应 Lean 证明或有限枚举校验；`gate_a` 亦未执行 `init_pred_name` 所指的 `TargetInit` 检验。
+  2. `resolve_slot` 写 `eff_ok = True if slot.eff_termination_proved is None else slot.eff_termination_proved`（[`d_phi.py#L471`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L471)）：当带 `TAINT_EFF` 且省略 `eff_termination_proved` 时静默清零 `has_eff`；且即使设为 `False`，`eval_use`（[`d_phi.py#L715-L733`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L715-L733)）的放行分支从未检查 `total_taint`（`run_exp_b.py#L321-L334` 仅测显式 `True`/`False` 而漏测 `None` 默认值）。
 - **最小修复：** `init_cover_ok`、`invariant_w_ok` 与 `eff_termination_proved` 缺省时必须 fail-closed 保持未决，须由可核验证明或有限枚举填充；明确未消除 `WallTaint` 对 `FENCE` 的阻断或授权规则。
 
 #### `P0-04` · 现有 13 项独有捕获不足以支撑 `STOP-2 S2-A: CLEARED`
-- **锚点：** [`exp_b/targets.py#L328-L342`](exp_b/targets.py#L328-L342)、[`#L355-L358`](exp_b/targets.py#L355-L358)、[`#L454-L459`](exp_b/targets.py#L454-L459)、[`#L489-L536`](exp_b/targets.py#L489-L536)、[`#L544-L591`](exp_b/targets.py#L544-L591)；[`exp_b/run_exp_b.py#L183-L209`](exp_b/run_exp_b.py#L183-L209)、[`#L221-L245`](exp_b/run_exp_b.py#L221-L245)；[`exp_b/RESULTS.zh.md#L8-L10`](exp_b/RESULTS.zh.md#L8-L10)、[`#L118-L127`](exp_b/RESULTS.zh.md#L118-L127)；[`27-v01b-stop2-cost-spec.zh.md#L73-L80`](27-v01b-stop2-cost-spec.zh.md#L73-L80)
+- **锚点：** [`exp_b/targets.py#L328-L342`](../../../history/design-archive/nature-of-wen/exp_b/targets.py#L328-L342)、[`#L355-L358`](../../../history/design-archive/nature-of-wen/exp_b/targets.py#L355-L358)、[`#L454-L459`](../../../history/design-archive/nature-of-wen/exp_b/targets.py#L454-L459)、[`#L489-L536`](../../../history/design-archive/nature-of-wen/exp_b/targets.py#L489-L536)、[`#L544-L591`](../../../history/design-archive/nature-of-wen/exp_b/targets.py#L544-L591)；[`exp_b/run_exp_b.py#L183-L209`](../../../history/design-archive/nature-of-wen/exp_b/run_exp_b.py#L183-L209)、[`#L221-L245`](../../../history/design-archive/nature-of-wen/exp_b/run_exp_b.py#L221-L245)；[`exp_b/RESULTS.zh.md#L8-L10`](../../../history/design-archive/nature-of-wen/exp_b/RESULTS.zh.md#L8-L10)、[`#L118-L127`](../../../history/design-archive/nature-of-wen/exp_b/RESULTS.zh.md#L118-L127)；[`27-v01b-stop2-cost-spec.zh.md#L73-L80`](27-v01b-stop2-cost-spec.zh.md#L73-L80)
 - **问题：**
   1. **针对已构造 Python 对象的“事后篡改”：** `T-B1-neg-branch1-hYes`（手动删 `proof_used` 中 `hYes`）、`T-B1-neg-higher-order-ast`（手动塞入 `expr_kinds=("HigherOrderCallback",)`）、`T-B2-neg-open-vs-closed`（手动删 `cumRegen_zero` 并改状态）、`M-1`/`M-2`/`M-4`（手动同步修改提取后的 `Obligs`）仅证明下游 Python 校验器能拒收**人工预设好的错误标记**，未能证明当真实 Lean 源码发生对应变更时提取器能自行检出。
-  2. **双臂输入不对等：** `D-Phi` 接收 `actual_state`，`D-Ledger` 不接收；`T-B3-neg-deadend-o2` 直接将输入旗标 `all_branches_recoverable` 设为 `False`（[`targets.py#L458`](exp_b/targets.py#L458)）即触发 `domain_eq_fail`，未从 `Handoff.after` 实际计算。
+  2. **双臂输入不对等：** `D-Phi` 接收 `actual_state`，`D-Ledger` 不接收；`T-B3-neg-deadend-o2` 直接将输入旗标 `all_branches_recoverable` 设为 `False`（[`targets.py#L458`](../../../history/design-archive/nature-of-wen/exp_b/targets.py#L458)）即触发 `domain_eq_fail`，未从 `Handoff.after` 实际计算。
   3. `run_exp_b.py` 将全部 `lv.passed and not pv.passed` 自动计为独有捕获，未经独立裁定是否为真实语义分裂。
 - **最小修复：** 保留现有 Python 对象变异作单元测试；新增从变异 Lean 源码与同源原始输入出发的端到端对照实验并独立裁定。在完成重测前，报告状态应改为 **`S2-A: UNVERIFIED`**（不断言真实独有捕获为 0，仅撤回已清零声明）。
 
@@ -94,7 +94,7 @@
 - **最小修复：** 将其精确限定为「静态观测细化消除既有 `FiberSplit` 的见证」（守 [`DE-05`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L89)、[`DE-09`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L93)、[`DE-10`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L94)）。
 
 #### `P1-04` · 正则切片与词法器无法保证超片段拒收
-- **锚点：** [`exp_b/d_phi.py#L27-L43`](exp_b/d_phi.py#L27-L43)、[`#L59-L106`](exp_b/d_phi.py#L59-L106)、[`#L121-L196`](exp_b/d_phi.py#L121-L196)、[`#L205-L228`](exp_b/d_phi.py#L205-L228)、[`#L581-L590`](exp_b/d_phi.py#L581-L590)；[`exp_b/run_exp_b.py#L97-L146`](exp_b/run_exp_b.py#L97-L146)
+- **锚点：** [`exp_b/d_phi.py#L27-L43`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L27-L43)、[`#L59-L106`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L59-L106)、[`#L121-L196`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L121-L196)、[`#L205-L228`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L205-L228)、[`#L581-L590`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L581-L590)；[`exp_b/run_exp_b.py#L97-L146`](../../../history/design-archive/nature-of-wen/exp_b/run_exp_b.py#L97-L146)
 - **具体缺陷：**
   - `_strip_lean_comments` 保留字符串字面量，导致 `"hYes"` 误满足、`"...sorry..."` 误触发；
   - `_find_lean_decl_slice` 按首匹配切分，不解析 `namespace`，且起始正则允许缩进、`LEAN_DECL_STOP_RE` 要求顶格，可吞入带缩进的后续声明；
@@ -103,21 +103,21 @@
 - **最小修复：** 接入 Lean 结构化 AST/elaboration 导出，补充同名 `namespace`、遮蔽、字符串字面量、真实高阶类型变异测试。
 
 #### `P1-05` · `T-B2`、`T-B3` 槽位别名缺少对应证明绑定，空像未保留独立 `Inconsistent` 分支
-- **锚点：** [`exp_b/targets.py#L146-L191`](exp_b/targets.py#L146-L191)、[`#L461-L467`](exp_b/targets.py#L461-L467)；[`MultiSeasonRegen.lean#L132-L133`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L132-L133)、[`#L168-L173`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L168-L173)、[`#L451-L455`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L451-L455)、[`#L500-L504`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L500-L504)、[`#L537-L542`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L537-L542)；[`TimelyObservation.lean#L694-L706`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L694-L706)、[`#L804-L814`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L804-L814)
+- **锚点：** [`exp_b/targets.py#L146-L191`](../../../history/design-archive/nature-of-wen/exp_b/targets.py#L146-L191)、[`#L461-L467`](../../../history/design-archive/nature-of-wen/exp_b/targets.py#L461-L467)；[`MultiSeasonRegen.lean#L132-L133`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L132-L133)、[`#L168-L173`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L168-L173)、[`#L451-L455`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L451-L455)、[`#L500-L504`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L500-L504)、[`#L537-L542`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L537-L542)；[`TimelyObservation.lean#L694-L706`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L694-L706)、[`#L804-L814`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L804-L814)
 - **问题：** `T-B2` 将 `cumRegen_zero` 别名映射至一般含外源补充的 `cumRegen`（零补充引理实为 `bayMultiSeasonZeroRegenEq`），且 5 槽未覆盖 `multiSeasonSustainabilityIff` 全部 positivity/corridor 前提与 `actualCatch` 区分；`T-B3` 直接在输入中写死 `all_branches_recoverable=True` 而非由 `Handoff.after` 计算，且空像用例预期 `Reopened(Refuted, 6)` 未保留 `classifyHandoffObserved` 的独立 `.inconsistent` 合取归因。
 - **最小修复：** 将槽位绑定具体命题/布尔判定器输出回执，保留空像的独立 `Inconsistent` 状态。
 
 #### `P1-06` · `D-Ledger` 对等能力、比值校验与回执折叠偏离冻结规范
-- **锚点：** [`exp_b/d_ledger.py#L116-L149`](exp_b/d_ledger.py#L116-L149)、[`#L240-L300`](exp_b/d_ledger.py#L240-L300)；[`exp_b/d_phi.py#L549-L558`](exp_b/d_phi.py#L549-L558)、[`#L594-L636`](exp_b/d_phi.py#L594-L636)；[`27-v01b-stop2-cost-spec.zh.md#L84-L96`](27-v01b-stop2-cost-spec.zh.md#L84-L96)；[`26-blueprint-v5-final.zh.md#L99-L104`](26-blueprint-v5-final.zh.md#L99-L104)
+- **锚点：** [`exp_b/d_ledger.py#L116-L149`](../../../history/design-archive/nature-of-wen/exp_b/d_ledger.py#L116-L149)、[`#L240-L300`](../../../history/design-archive/nature-of-wen/exp_b/d_ledger.py#L240-L300)；[`exp_b/d_phi.py#L549-L558`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L549-L558)、[`#L594-L636`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L594-L636)；[`27-v01b-stop2-cost-spec.zh.md#L84-L96`](27-v01b-stop2-cost-spec.zh.md#L84-L96)；[`26-blueprint-v5-final.zh.md#L99-L104`](26-blueprint-v5-final.zh.md#L99-L104)
 - **问题：**
   - `verify_lean_target` 仅做磁盘文本子串与 `#print axioms` 字符串存在性检索，未执行或核验真实 Lean 构建输出；
-  - `expected_ratio` 在 `rec.exact_ratio is None` 时跳过比对（[`d_ledger.py#L293`](exp_b/d_ledger.py#L293)）；
+  - `expected_ratio` 在 `rec.exact_ratio is None` 时跳过比对（[`d_ledger.py#L293`](../../../history/design-archive/nature-of-wen/exp_b/d_ledger.py#L293)）；
   - `fold_slot_receipts` 允许更晚 `seq` 的普通 `support` 回执直接盖过 `refute`，无需显式裁决/推翻旧驳斥证据（与 [`26-blueprint-v5-final.zh.md#L99`](26-blueprint-v5-final.zh.md#L99)「存在未推翻的 `Refuted` 则支配为 `Refuted`」不符），且 `latest_ref.seq == latest_sup_seq` 冲突分支与 `evaluate_d_ledger` 拒绝 `duplicate_seq` 不一致；
-  - `parse_restricted_obligs`（[`d_phi.py#L549-L558`](exp_b/d_phi.py#L549-L558)）检查重复 `BindingId` 却允许不同绑定的同 `slot_id` 互相静默覆盖 `resolved[slot_id]`。
+  - `parse_restricted_obligs`（[`d_phi.py#L549-L558`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py#L549-L558)）检查重复 `BindingId` 却允许不同绑定的同 `slot_id` 互相静默覆盖 `resolved[slot_id]`。
 - **最小修复：** 接入真实核验回执，强制比值字段，要求显式推翻裁决，拒绝重复 `slot_id`。
 
 #### `P1-07` · `STOP-2` 现行计数器算术成立，但冻结全口径成本与人工审计尚未闭合
-- **锚点：** [`exp_b/cost_counter.py#L139-L170`](exp_b/cost_counter.py#L139-L170)、[`#L216-L271`](exp_b/cost_counter.py#L216-L271)；[`exp_b/RESULTS.zh.md#L16-L28`](exp_b/RESULTS.zh.md#L16-L28)、[`#L100-L109`](exp_b/RESULTS.zh.md#L100-L109)；[`27-v01b-stop2-cost-spec.zh.md#L45-L80`](27-v01b-stop2-cost-spec.zh.md#L45-L80)
+- **锚点：** [`exp_b/cost_counter.py#L139-L170`](../../../history/design-archive/nature-of-wen/exp_b/cost_counter.py#L139-L170)、[`#L216-L271`](../../../history/design-archive/nature-of-wen/exp_b/cost_counter.py#L216-L271)；[`exp_b/RESULTS.zh.md#L16-L28`](../../../history/design-archive/nature-of-wen/exp_b/RESULTS.zh.md#L16-L28)、[`#L100-L109`](../../../history/design-archive/nature-of-wen/exp_b/RESULTS.zh.md#L100-L109)；[`27-v01b-stop2-cost-spec.zh.md#L45-L80`](27-v01b-stop2-cost-spec.zh.md#L45-L80)
 - **独立核验（含 6 文件 SHA-256 实测完全一致）：**
   - `cost_counter.py` (`5d82a05e...`) 与 `d_ledger.py` (`fb153200...`) 逐字节未改；`d_phi.py` (`f282e387...`)、`targets.py` (`66e46f20...`)、`run_exp_b.py` (`117de8bf...`)、`RESULTS.zh.md` (`01c42393...`) 指纹与报告一致。
   - 当前计数器输出：`M_LOC` = `360`（`266 + 94`）vs `1065`（`913 + 152`），`R_LOC = 71/24`（精确 `≈ 2.9583x`，`cost_counter.py` 截断格式化为 `~2.95x`）；`M_SPEC` = `143` vs `429`，`R_SPEC = 3/1`；`R_AUDIT` 代数上界 `min(3, 9 - 71/24 - 3) = min(3, 73/24) = 3` 算术正确。
@@ -125,7 +125,7 @@
 - **最小修复：** 保留 v3 冻结计数器结果不作事后篡改，另附全口径成本归属清单与差异复算，并完成独立人工计时结算 `R_comp`。
 
 #### `P1-08` · Exp C 可越过发包边界并破坏 `AttemptId` 与 `WorldId` 身份唯一性
-- **锚点：** [`exp_c/verify_v5_fsm.py#L43-L109`](exp_c/verify_v5_fsm.py#L43-L109)、[`26-blueprint-v5-final.zh.md#L136-L141`](26-blueprint-v5-final.zh.md#L136-L141)
+- **锚点：** [`exp_c/verify_v5_fsm.py#L43-L109`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py#L43-L109)、[`26-blueprint-v5-final.zh.md#L136-L141`](26-blueprint-v5-final.zh.md#L136-L141)
 - **源码可推演反例：**
   - `fence(a) -> abort_local(a) -> fence(a)`：仅查 `aid not in s.pending`，允许复用历史 `AttemptId`；
   - `fence(a, deps={u}) -> post_refutation(u, r) -> dispatch(a)`：`pa["refute"] = True` 从未被 `dispatch` 或 `confirm` 读取，仍可发包；
@@ -134,11 +134,11 @@
   - `fence(..., max_exec=-1)`：未检查时间参数非负，可缩小期限检验左侧；`_spawn` 硬编码 `(u, f"ref:{u}")` 丢失真实 `receipt_id`。
 
 #### `P1-09` · Exp C 的对账、跨代 `Migrate` 与 `AmendObligation` 存在直接绕过
-- **锚点：** [`exp_c/verify_v5_fsm.py#L90-L119`](exp_c/verify_v5_fsm.py#L90-L119)、[`#L144-L173`](exp_c/verify_v5_fsm.py#L144-L173)、[`26-blueprint-v5-final.zh.md#L142-L147`](26-blueprint-v5-final.zh.md#L142-L147)
-- **具体缺陷：** `reconciliation_cut` 虽已检查 `ProbeLocked`（[`#L114`](exp_c/verify_v5_fsm.py#L114)），但无任何转移写入 `ProbeLocked`、`rev` 仅是外部布尔值、`m4_auth` 仅判非空且异于 `executor`；`migrate_epoch`（`#L150-L154`）允许将 `Outstanding` 改为 `Amended` 绕过 `amend_obligation`、未将 `norms[k].until` 纳入守恒比较、以 `any(n.auth and n.until > s.clock + 1)` 代替按义务检查合法动作；`amend_obligation` 未检查旧义务状态亦不留存 `consent`/`just`。
+- **锚点：** [`exp_c/verify_v5_fsm.py#L90-L119`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py#L90-L119)、[`#L144-L173`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py#L144-L173)、[`26-blueprint-v5-final.zh.md#L142-L147`](26-blueprint-v5-final.zh.md#L142-L147)
+- **具体缺陷：** `reconciliation_cut` 虽已检查 `ProbeLocked`（[`#L114`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py#L114)），但无任何转移写入 `ProbeLocked`、`rev` 仅是外部布尔值、`m4_auth` 仅判非空且异于 `executor`；`migrate_epoch`（`#L150-L154`）允许将 `Outstanding` 改为 `Amended` 绕过 `amend_obligation`、未将 `norms[k].until` 纳入守恒比较、以 `any(n.auth and n.until > s.clock + 1)` 代替按义务检查合法动作；`amend_obligation` 未检查旧义务状态亦不留存 `consent`/`just`。
 
 #### `P1-10` · Exp C 的治理解除、异议解决与制动逾期归责过宽
-- **锚点：** [`exp_c/verify_v5_fsm.py#L29-L41`](exp_c/verify_v5_fsm.py#L29-L41)、[`#L120-L143`](exp_c/verify_v5_fsm.py#L120-L143)、[`#L163-L173`](exp_c/verify_v5_fsm.py#L163-L173)、[`#L255-L269`](exp_c/verify_v5_fsm.py#L255-L269)；[`26-blueprint-v5-final.zh.md#L151-L153`](26-blueprint-v5-final.zh.md#L151-L153)
+- **锚点：** [`exp_c/verify_v5_fsm.py#L29-L41`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py#L29-L41)、[`#L120-L143`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py#L120-L143)、[`#L163-L173`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py#L163-L173)、[`#L255-L269`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py#L255-L269)；[`26-blueprint-v5-final.zh.md#L151-L153`](26-blueprint-v5-final.zh.md#L151-L153)
 - **具体缺陷：** `human_reauthorize` 未核对 `bid`/`nid`/`wid` 作用域匹配及同域其他活跃制动，且不要求前置 `ReconciliationCut` 即直接重置 `b.budget = 1`（`S5` 自身 `#L268-L269` 即演示未对账重置）；`discharge_and_resolve` 不检查非空证据或对应义务/世界即按 `cid` 消解异议；`_bump` 以 `any(n.suspended ...)` 统一归责并硬编码 `"BrakeSuspended(L_brake_1)"`。
 
 ---
@@ -153,9 +153,9 @@
   4. [`26-blueprint-v5-final.zh.md#L5`](26-blueprint-v5-final.zh.md#L5)、[`#L204`](26-blueprint-v5-final.zh.md#L204) 与 [`#L166`](26-blueprint-v5-final.zh.md#L166) 跨章节基线漂移：现行磁盘上 12 条 `SerialStream` 新定理已登记于 [`Axioms.lean#L1440-L1474`](../../../formal/Dao/Test/Axioms.lean#L1440-L1474) 并由 [`Core.lean#L1`](../../../formal/Dao/Core.lean#L1) 导出；`MultiSeasonRegen` 跨季守恒引理（[`#L132-L173`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L132-L173)、[`#L528-L542`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L528-L542)）已落地且 `multiSeasonSustainabilityIff` 已下移至 [`#L451-L455`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L451-L455)。
 
 #### `P2-02` · Exp C 的「62 项 PASS」不宜解释为 62 个独立断言
-- **锚点：** [`exp_c/verify_v5_fsm.py#L186-L228`](exp_c/verify_v5_fsm.py#L186-L228)、[`#L231-L271`](exp_c/verify_v5_fsm.py#L231-L271)、[`#L286-L293`](exp_c/verify_v5_fsm.py#L286-L293)；[`exp_c/README.zh.md#L20-L27`](exp_c/README.zh.md#L20-L27)、[`#L39-L44`](exp_c/README.zh.md#L39-L44)
+- **锚点：** [`exp_c/verify_v5_fsm.py#L186-L228`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py#L186-L228)、[`#L231-L271`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py#L231-L271)、[`#L286-L293`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py#L286-L293)；[`exp_c/README.zh.md#L20-L27`](../../../history/design-archive/nature-of-wen/exp_c/README.zh.md#L20-L27)、[`#L39-L44`](../../../history/design-archive/nature-of-wen/exp_c/README.zh.md#L39-L44)
 - **问题：** `run_trace_3a_3b` 末尾硬加 `cnt + 15`，`s2`/`s3` 存在 `+= 2` / `+= 3` 人工加权，且 `main` 以同一累加变量作分母打印 `{cnt}/{cnt}`；第 200 行直接赋值 `pending["3a"]["state"] = "DispatchedToHost"` 绕过 `dispatch` 时钟推进，第 206 行直接改写 `3B` 预算与 `until`，第 227 行 `fence` 被 `w3` 污名提前拦截而未单独隔离 `suspendedByBrake`。
-- **正面保留：** [`exp_c/README.zh.md#L43-L44`](exp_c/README.zh.md#L43-L44) 如实指出了 V5 原案例三的 `revokers \ invokers` 基数笔误及日落窗口调整。
+- **正面保留：** [`exp_c/README.zh.md#L43-L44`](../../../history/design-archive/nature-of-wen/exp_c/README.zh.md#L43-L44) 如实指出了 V5 原案例三的 `revokers \ invokers` 基数笔误及日落窗口调整。
 
 ---
 
@@ -183,11 +183,11 @@
 ### 目标二：V5 §2.3 & §2.6 锚点（[`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md)）
 **判断：需修订后签署。** 绝大多数路径与定理行号准确，须修正 Class 2b「三者缺一不可」、Class 4 完整 `ObligationProcessValid` 前提、Class 5 `Axioms.lean` 行号（`#L1634-L1639`）、`swap` 反例锚点与 §2.6 五项迁移守恒律的 `[已证]` 范围标注。
 
-### 目标三：Exp B v3（[`d_phi.py`](exp_b/d_phi.py)、[`targets.py`](exp_b/targets.py)、[`RESULTS.zh.md`](exp_b/RESULTS.zh.md)）
-**判断：`HOLD`。** 存在 `P0-01`..`P0-04`（词符并集替代证明依赖、空 `slot_ref` 广播绕过 `actualInD`、默认放行覆盖/不变性/停机、对象篡改式变异测试不对等）与 `P1-04`..`P1-07`。[`exp_b/AUDIT-V3.zh.md#L3`](exp_b/AUDIT-V3.zh.md#L3) 的 `CONDITIONAL-PASS (pending human M_AUDIT)` 结论过于乐观，建议撤回并重审。
+### 目标三：Exp B v3（[`d_phi.py`](../../../history/design-archive/nature-of-wen/exp_b/d_phi.py)、[`targets.py`](../../../history/design-archive/nature-of-wen/exp_b/targets.py)、[`RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_b/RESULTS.zh.md)）
+**判断：`HOLD`。** 存在 `P0-01`..`P0-04`（词符并集替代证明依赖、空 `slot_ref` 广播绕过 `actualInD`、默认放行覆盖/不变性/停机、对象篡改式变异测试不对等）与 `P1-04`..`P1-07`。[`exp_b/AUDIT-V3.zh.md#L3`](../../../history/design-archive/nature-of-wen/exp_b/AUDIT-V3.zh.md#L3) 的 `CONDITIONAL-PASS (pending human M_AUDIT)` 结论过于乐观，建议撤回并重审。
 
-### 目标四：Exp C（[`exp_c/verify_v5_fsm.py`](exp_c/verify_v5_fsm.py)）
-**判断：保留为非阻塞有限合成回归脚本**（守 [`exp_c/README.zh.md#L3`](exp_c/README.zh.md#L3)），不阻塞 Exp D，但存在 `P1-08`..`P1-10` 与 `P2-02` 缺陷，不可宣称完整验证 V5 并发/治理不变量。
+### 目标四：Exp C（[`exp_c/verify_v5_fsm.py`](../../../history/design-archive/nature-of-wen/exp_c/verify_v5_fsm.py)）
+**判断：保留为非阻塞有限合成回归脚本**（守 [`exp_c/README.zh.md#L3`](../../../history/design-archive/nature-of-wen/exp_c/README.zh.md#L3)），不阻塞 Exp D，但存在 `P1-08`..`P1-10` 与 `P2-02` 缺陷，不可宣称完整验证 V5 并发/治理不变量。
 
 ---
 

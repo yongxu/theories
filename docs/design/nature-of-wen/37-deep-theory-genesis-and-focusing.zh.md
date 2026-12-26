@@ -11,7 +11,7 @@
 1. **Block I · 演化回来（现实撞墙 $\to$ 无神谕算子生成）：** 既然系统里最初并不存在神谕函数 `probe : S → Bool`，一次现实碰撞（表面一致但后续分岔）究竟怎样仅靠既有的动作转移 `step : S → A → S` 与旧观测 `obs : S → O`，一步步逼出能够分离隐状态的**新区分算子**并沉淀为可复用宏（同时避免把单步冗余别名收成词表垃圾）？什么时候必须停止内推并承认「需要外部传感器」？
 2. **Block II · 高维聚焦与共识（1D 串行流 $\to$ 多主体高维对齐与接地壁垒）：** 一个极窄的一维离散字符流，如何在高维异构多主体之间把私有混乱态（含无关私密维度）压向跨主体的公共任务共识？它的串行长度信息论下界是什么？为什么「只讲文与文一致（`文 → 文`）」存在不可破的置换对称墙，又靠什么破壁？
 
-在 [`05-reflexive-evolution.zh.md`](05-reflexive-evolution.zh.md) 与 [`03-contractive-synchronization.zh.md`](03-contractive-synchronization.zh.md) 中，这两块分别停在「假定存在外部探针 `probe : S → Bool`」与「已证单轴截断与假共识不对称、尚未接通多维容量下界与置换破壁」。本次在 [`OperatorGenesis.lean`](../../../formal/Dao/Core/Communication/OperatorGenesis.lean) 中用 **`0` 公理（`#[]`）、纯 `Init`** 将两条链条闭合，并在 [`exp_theory/`](exp_theory/RESULTS.zh.md) 上完成可证伪验证。
+在 [`05-reflexive-evolution.zh.md`](05-reflexive-evolution.zh.md) 与 [`03-contractive-synchronization.zh.md`](03-contractive-synchronization.zh.md) 中，这两块分别停在「假定存在外部探针 `probe : S → Bool`」与「已证单轴截断与假共识不对称、尚未接通多维容量下界与置换破壁」。本次在 [`OperatorGenesis.lean`](../../../formal/Dao/Core/Communication/OperatorGenesis.lean) 中用 **`0` 公理（`#[]`）、纯 `Init`** 将两条链条闭合，并在 [`exp_theory/`](../../../history/design-archive/nature-of-wen/exp_theory/RESULTS.zh.md) 上完成可证伪验证。
 
 ---
 
@@ -34,7 +34,7 @@
 
 ## 三、`exp_theory` 可证伪实测与负向对照汇总
 
-严格遵循反「过家家」防线（纯 stdlib、`Fraction` 精确算术、零 `float` 字面量、零裸 `assert`、AST 强制禁止 `run_m_genesis` 访问 `env.states` / `env.unsafe_states`、E2 独立随机初态），完整输出与原始表见 [`exp_theory/RESULTS.zh.md`](exp_theory/RESULTS.zh.md)。
+严格遵循反「过家家」防线（纯 stdlib、`Fraction` 精确算术、零 `float` 字面量、零裸 `assert`、AST 强制禁止 `run_m_genesis` 访问 `env.states` / `env.unsafe_states`、E2 独立随机初态），完整输出与原始表见 [`exp_theory/RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_theory/RESULTS.zh.md)。
 
 ### 1. 实验 E1：无神谕算子生成对照（5 环境 × 4 模型）
 
@@ -55,7 +55,7 @@
 | `R4_RandomBiasControl`（无结构随机聚焦） | `5/180 (2.7%)` | `5/180 (2.7%)` | 排除纯随机碰撞伪改善可能 |
 | `R5_GroundedActiveFocus`（$T = T^*$ + `1` 位外部校准破除二元对合） | `180/180 (100.0%)` | `180/180 (100.0%)` | 精确定点跨过相变门槛，完成异构高维 100% 对齐 |
 
-单元测试 [`test_exp_theory.py`](exp_theory/test_exp_theory.py)：`6/6` 通过（`0.088s`），覆盖 AST 卫生审计与反偷看断言。
+单元测试 [`test_exp_theory.py`](../../../history/design-archive/nature-of-wen/exp_theory/test_exp_theory.py)：`6/6` 通过（`0.088s`），覆盖 AST 卫生审计与反偷看断言。
 
 ---
 
@@ -92,7 +92,7 @@
   - **已收口修复的 `P1`（`5/5 FIXED`）：**
     1. `P1-1`（`DE-30` 禁用「100%/全部」无分母包装）$\to$ 已在本文与 [`README.zh.md`](README.zh.md) 全文收束为「阶段闭合 §五 三问」并与 §四 三项边界对齐。
     2. `P1-2`（`externalJointClashBreaksPermutationSymmetry` 1 点 vs 2 点精准口径）$\to$ 已修正 Lean 文档注释及本文 §二/§四。
-    3. `P1-3`（[`RESULTS.zh.md`](exp_theory/RESULTS.zh.md) `B3` 步数汇总 `186/186` 误记）$\to$ 已手算校对并修正为精确值 `126/126`。
-    4. `P1-4`（`EnvE` 跨事件 `prior_incidents` 迁移口径不对称）$\to$ 已在 [`RESULTS.zh.md`](exp_theory/RESULTS.zh.md) 与本文 §三 显式标注「跨事件宏迁移对比口径」。
-    5. `P1-5`（E2 `R1`/`R5` 对合 $S_2$ 与一般 $S_B$ 区别）$\to$ 已在 [`RESULTS.zh.md`](exp_theory/RESULTS.zh.md) 与本文 §三 显式标注实例化群域为二元按位取反对合 $S_2$。
+    3. `P1-3`（[`RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_theory/RESULTS.zh.md) `B3` 步数汇总 `186/186` 误记）$\to$ 已手算校对并修正为精确值 `126/126`。
+    4. `P1-4`（`EnvE` 跨事件 `prior_incidents` 迁移口径不对称）$\to$ 已在 [`RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_theory/RESULTS.zh.md) 与本文 §三 显式标注「跨事件宏迁移对比口径」。
+    5. `P1-5`（E2 `R1`/`R5` 对合 $S_2$ 与一般 $S_B$ 区别）$\to$ 已在 [`RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_theory/RESULTS.zh.md) 与本文 §三 显式标注实例化群域为二元按位取反对合 $S_2$。
   - **已处理的 `P2`：** 修正 [`OperatorGenesis.lean`](../../../formal/Dao/Core/Communication/OperatorGenesis.lean) `10-state` 注释与删除死引理 `liftObsOther`、更新 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) 模块计数注释（`45`）与标签、精确收紧本文全部 `#L...` 锚点及 `hTest` 触发条件表述。
