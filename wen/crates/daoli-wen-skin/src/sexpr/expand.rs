@@ -26,6 +26,7 @@ use super::ast::{
     render_sexpr, ExpansionArena, ExpansionId, ExpansionTrace, OpCallRecord, OpDef, OpDefSummary,
     OpSlot, OpSlotKind, Sexpr, SexprError, Span, SpannedSexpr,
 };
+use super::wen_skin::{check_template_ambiguity, compile_wen_template, WenTemplate};
 
 /// Upper bound on total expanded AST nodes per compile (protects WASM 64 MiB arena).
 pub const MAX_EXPAND_NODES: usize = 16_384;
@@ -41,6 +42,8 @@ const OPERATORS_HASH_TAG: &[u8] = b"WEN_SEXPR_OPERATORS_V1";
 pub struct OpEnv {
     pub ops: BTreeMap<String, OpDef>,
     pub order: Vec<String>,
+    /// Compiled bijective `:文式` templates indexed by operator name (Rule A1 checked).
+    pub wen_templates: BTreeMap<String, WenTemplate>,
     pub arena: ExpansionArena,
     pub preserved_calls: Vec<OpCallRecord>,
     pub expanded_nodes: usize,
@@ -344,6 +347,15 @@ impl OpEnv {
         // Reject patterns like `(设 ([_ : _ slot]) x)` or `((函 ([_ : _]) x) slot)`.
         check_beta_zeta_drop(&body, op_name, &slot_vars)?;
 
+        // Validate `:文式` template bijectivity & Rule A1 non-ambiguity at registration.
+        let compiled_wen = if let Some(ref tpl_str) = wen_template {
+            let compiled = compile_wen_template(op_name, &slots, tpl_str, sx.span)?;
+            check_template_ambiguity(&compiled, &self.wen_templates)?;
+            Some(compiled)
+        } else {
+            None
+        };
+
         // Determine whether this operator produces Stratum C audit directives.
         let is_audit = body_is_audit(&body, &self.ops);
 
@@ -363,6 +375,9 @@ impl OpEnv {
         };
         self.order.push(String::from(op_name));
         self.ops.insert(String::from(op_name), def);
+        if let Some(cw) = compiled_wen {
+            self.wen_templates.insert(String::from(op_name), cw);
+        }
         Ok(true)
     }
 

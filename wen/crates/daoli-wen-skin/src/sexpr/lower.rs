@@ -57,14 +57,9 @@ pub fn compile_sexpr(src: &str) -> Result<SexprCompileResult, SexprError> {
     compile_sexpr_with_options(src, &SexprOptions::default())
 }
 
-/// Compile an S-expression script through the shared `GeneralSession` elaborator.
-pub fn compile_sexpr_with_options(
-    src: &str,
-    opts: &SexprOptions,
-) -> Result<SexprCompileResult, SexprError> {
+/// Load the embedded stdlib into a fresh [`OpEnv`] when `opts.load_stdlib` is set.
+pub(crate) fn init_op_env(opts: &SexprOptions) -> Result<OpEnv, SexprError> {
     let mut env = OpEnv::new();
-
-    // 1. Load pure S-expr standard library through the EXACT same `(算 ...)` expander.
     if opts.load_stdlib {
         let std_forms = read_sexprs(STDLIB_SEXPR)?;
         prescan_op_names(&std_forms, &mut env.known_future_ops);
@@ -79,6 +74,16 @@ pub fn compile_sexpr_with_options(
             }
         }
     }
+    Ok(env)
+}
+
+/// Compile an S-expression script through the shared `GeneralSession` elaborator.
+pub fn compile_sexpr_with_options(
+    src: &str,
+    opts: &SexprOptions,
+) -> Result<SexprCompileResult, SexprError> {
+    // 1. Load pure S-expr standard library through the EXACT same `(算 ...)` expander.
+    let mut env = init_op_env(opts)?;
 
     // 2. Read user source and pre-scan `(算 ...)` names to detect forward refs as `E-OP-CYCLE`.
     let user_forms = read_sexprs(src)?;
@@ -165,7 +170,7 @@ pub fn compile_sexpr_with_options(
     })
 }
 
-fn prescan_op_names(forms: &[SpannedSexpr], out: &mut BTreeSet<String>) {
+pub(crate) fn prescan_op_names(forms: &[SpannedSexpr], out: &mut BTreeSet<String>) {
     for f in forms {
         if let Sexpr::List(xs) = &f.node {
             if xs.first().and_then(|h| h.as_atom()) == Some("算") {

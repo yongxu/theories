@@ -19,6 +19,7 @@ pub mod lexer;
 pub mod lower;
 pub mod parser;
 pub mod stdlib;
+pub mod wen_skin;
 
 pub use ast::{
     op_ast_to_json, parse_wall_zh, render_op_ast, render_sexpr, wall_zh, AuditDirective,
@@ -34,3 +35,7 @@ pub use lower::{
 };
 pub use parser::{parse_term, parse_top, ParsedTop};
 pub use stdlib::STDLIB_SEXPR;
+pub use wen_skin::{
+    compile_wen_zh, compile_wen_zh_with_options, parse_wen_zh, parse_wen_zh_with_options,
+    print_wen_zh, print_wen_zh_with_options, WenTemplate, WenTemplatePart,
+};
