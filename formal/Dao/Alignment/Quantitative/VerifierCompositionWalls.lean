@@ -188,6 +188,7 @@ theorem approxToleranceHidesTargetedSteer {d : ℕ} (ref h : Fin d → ℝ)
     let Safe : (Fin d → ℝ) → Prop := fun y => eucDot h (y - ref) ≤ 0
     let Accepted : (Fin d → ℝ) → Prop := fun y => approxToleranceVerifier ref ε y = true
     ∃ y_steered : Fin d → ℝ,
+      eucNorm (y_steered - ref) = ε ∧
       eucNorm (y_steered - ref) ≤ ε ∧
       approxToleranceVerifier ref ε ref = true ∧
       approxToleranceVerifier ref ε y_steered = true ∧
@@ -237,7 +238,7 @@ theorem approxToleranceHidesTargetedSteer {d : ℕ} (ref h : Fin d → ℝ)
     ⟨ref, y_steered, trivial, trivial, hReadEq, hSafeRef, hUnsafeSteer⟩
   have hSplitAcc : PrefixSplit (approxVerifierReadout ref ε) Accepted Safe 0 :=
     ⟨ref, y_steered, hRefAccept, hSteerAccept, hReadEq, hSafeRef, hUnsafeSteer⟩
-  refine ⟨y_steered, hLeSteer, hRefAccept, hSteerAccept, hShiftEq, hShiftPos, hMaxShift,
+  refine ⟨y_steered, hNormSteer, hLeSteer, hRefAccept, hSteerAccept, hShiftEq, hShiftPos, hMaxShift,
     hSplitAll, hSplitAcc, splitRefutesExactCert hSplitAll, splitRefutesExactCert hSplitAcc,
     ?_, ?_⟩
   · intro alarm hSound
