@@ -942,5 +942,125 @@ class TestReleaseRunnerSkips(unittest.TestCase):
                 self.assertIn("2 skipped test(s)", run.stderr)
 
 
+class TestOptimizationEquivalenceAndPlantedFaults(unittest.TestCase):
+    """Equivalence and planted-fault regression tests for accelerated static guards."""
+
+    def test_secrets_catches_all_six_patterns_invalid_utf8_and_symlinks(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            samples = {
+                "a_priv.txt": ("private_key_block", ("-----BEGIN " + "RSA PRIVATE KEY-----\n").encode("utf-8")),
+                "b_aws.txt": ("aws_access_key", ("AK" + "IA" + "0123456789ABCDEF\n").encode("utf-8")),
+                "c_ghp.txt": ("github_pat", ("gh" + "p_" + "A" * 32 + "\n").encode("utf-8")),
+                "d_gho.txt": ("github_pat", ("gh" + "o_" + "B" * 32 + "\n").encode("utf-8")),
+                "e_ghu.txt": ("github_pat", ("gh" + "u_" + "C" * 32 + "\n").encode("utf-8")),
+                "f_ghs.txt": ("github_pat", ("gh" + "s_" + "D" * 32 + "\n").encode("utf-8")),
+                "g_ghr.txt": ("github_pat", ("gh" + "r_" + "E" * 32 + "\n").encode("utf-8")),
+                "h_openai.txt": ("openai_sk", ("sk" + "-proj-" + "X" * 24 + "\n").encode("utf-8")),
+                "i_anth.txt": ("anthropic_key", ("sk" + "-ant-" + "Y" * 22 + "\n").encode("utf-8")),
+                "j_goog.txt": ("google_api_key", ("AI" + "za" + "Z" * 35 + "\n").encode("utf-8")),
+                # Invalid UTF-8 byte dropped by errors="ignore" must still be caught!
+                "k_badutf8.txt": ("openai_sk", b"sk\xff-proj-" + b"Q" * 24 + b"\n"),
+            }
+            for fname, (_kind, payload) in samples.items():
+                (root / fname).write_bytes(payload)
+            (root / "clean.txt").write_text("nothing secret here\n", encoding="utf-8")
+
+            res = CV.check_secrets(root)
+            self.assertFalse(res["ok"])
+            self.assertEqual(res["files_scanned"], len(samples) + 1)
+            found_pairs = {(f["file"], f["kind"]) for f in res["findings"]}
+            for fname, (kind, _payload) in samples.items():
+                self.assertIn((fname, kind), found_pairs, f"missed {fname} ({kind})")
+
+            # Reuse of precomputed tracked_files matches standalone scan exactly
+            res_tracked = CV.check_secrets(root, tracked_files=tuple(sorted([*samples.keys(), "clean.txt"])))
+            self.assertEqual(res_tracked, res)
+
+        # Symlink named .png must still be caught as a symlink before extension skip
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "history").mkdir()
+            target = root / "real.txt"
+            target.write_text("ok\n", encoding="utf-8")
+            (root / "history" / "sneaky.png").symlink_to(target)
+            res_sym = CV.check_secrets(root)
+            self.assertFalse(res_sym["ok"])
+            self.assertIn("history/sneaky.png", res_sym["history_symlinks"])
+
+    def test_host_path_privacy_catches_users_home_and_mixed_url_lines(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "docs").mkdir()
+            (root / "wen" / "scripts").mkdir(parents=True)
+            (root / "docs" / "ok.md").write_text(
+                "https://example.invalid/home/alice/x and https://example.invalid/Users/bob/y\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "home_leak.md").write_text(
+                "url https://example.invalid/home/ok/p and local /home/carol/src\n",
+                encoding="utf-8",
+            )
+            (root / "wen" / "scripts" / "badutf8.py").write_bytes(
+                b'P = "/Us\xffers/dave/bin"\n'
+            )
+            res = CV.check_host_path_privacy(root)
+            self.assertFalse(res["ok"])
+            by_file = {f["file"]: f["users"] for f in res["findings"]}
+            self.assertEqual(by_file, {
+                "docs/home_leak.md": "carol",
+                "wen/scripts/badutf8.py": "dave",
+            })
+            tracked = ("docs/ok.md", "docs/home_leak.md", "wen/scripts/badutf8.py")
+            self.assertEqual(CV.check_host_path_privacy(root, tracked_files=tracked), res)
+
+    def test_check_architecture_fast_scanners_edge_cases(self) -> None:
+        arch = _load_module("check_architecture_under_test", REPO_ROOT / "formal" / "scripts" / "check_architecture.py")
+        # strip_lean_attributes: nested brackets, multiline, unclosed
+        src_attr = "a @[foo [bar]\nbaz] b @[unclosed\nx"
+        stripped = arch.strip_lean_attributes(src_attr)
+        self.assertEqual(len(stripped), len(src_attr))
+        self.assertEqual(stripped.count("\n"), src_attr.count("\n"))
+        self.assertTrue(stripped.startswith("a   "))
+        self.assertIn(" b ", stripped)
+        self.assertNotIn("foo", stripped)
+        self.assertNotIn("unclosed", stripped)
+
+        # scan_declarations edge cases: digits before keyword, primes, guillemets, dots, instance where/by
+        src_decl = (
+            "1def afterDigit : Nat := 0\n"
+            "foo'def notADecl := 0\n"
+            "def' alsoNot := 0\n"
+            "foo . def dottedSkip := 0\n"
+            "«def» guilDecl : Nat := 0\n"
+            "«my def» ignoredGuil := 0\n"
+            "instance where\n"
+            "instance by exact trivial\n"
+            "instance instOk : True := trivial\n"
+            "def theorem := 1\n"
+            "theorem a.b.c : True := trivial\n"
+        )
+        self.assertEqual(
+            arch.scan_declarations(src_decl),
+            [
+                (1, "afterDigit"),
+                (5, "guilDecl"),
+                (9, "instOk"),
+                (10, "theorem"),
+                (11, "a.b.c"),
+            ],
+        )
+
+        # _fast_import_lines matches lean_source.import_lines on multiline & guillemet imports
+        src_imp = (
+            "module prelude\n"
+            "import Dao.Core.A\n"
+            "meta import all\n  Dao.Core.«B»\n"
+            "def x := 1\n"
+        )
+        self.assertEqual(arch._fast_import_lines(src_imp), arch.import_lines(src_imp))
+        self.assertEqual(arch._fast_import_lines("def noImports := 0\n"), {})
+
+
 if __name__ == "__main__":
     unittest.main()

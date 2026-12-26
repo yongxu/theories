@@ -25,16 +25,18 @@ from __future__ import annotations
 
 import argparse
 import ast
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tomllib
-from typing import Any
+from typing import Any, Callable
 
 FROZEN_KERNEL_BYTES: int = 178251
 FROZEN_KERNEL_SHA256: str = (
@@ -155,6 +157,22 @@ SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("openai_sk", re.compile(r"\bsk-(?:proj-|live-)?[A-Za-z0-9]{24,}\b")),
     ("anthropic_key", re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b")),
     ("google_api_key", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
+)
+
+# Exact necessary ASCII literal substrings for each secret regex in SECRET_PATTERNS.
+# Every match of a pattern MUST contain at least one of its literals, so skipping regex
+# evaluation when none of the literals appear in the decoded text is 100% lossless.
+_SECRET_PATTERN_SPECS: tuple[tuple[str, re.Pattern[str], tuple[str, ...]], ...] = (
+    ("private_key_block", SECRET_PATTERNS[0][1], ("PRIVATE KEY-----",)),
+    ("aws_access_key", SECRET_PATTERNS[1][1], ("AKIA",)),
+    ("github_pat", SECRET_PATTERNS[2][1], ("ghp_", "gho_", "ghu_", "ghs_", "ghr_")),
+    ("openai_sk", SECRET_PATTERNS[3][1], ("sk-",)),
+    ("anthropic_key", SECRET_PATTERNS[4][1], ("sk-ant-",)),
+    ("google_api_key", SECRET_PATTERNS[5][1], ("AIza",)),
+)
+
+_SECRET_SKIP_EXTS: frozenset[str] = frozenset(
+    {".wasm", ".png", ".jpg", ".jpeg", ".gif", ".pdf", ".olean", ".ilean"}
 )
 
 MD_LINK_RE: re.Pattern[str] = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
@@ -408,6 +426,143 @@ def _tail(stdout: str, stderr: str, limit: int = 1200) -> str:
 def _git(root: Path, *args: str, timeout_s: int = 120) -> tuple[int, str, str]:
     return _exec_cmd(["git", "-c", "core.fsmonitor=false", "-c", "core.quotepath=false", *args],
                      cwd=root, timeout_s=timeout_s)
+
+
+def _list_tracked_files(root: Path) -> tuple[str, ...] | None:
+    """Run `git ls-files -z` once for reuse across read-only file-scanning gates."""
+    if not (root / ".git").exists():
+        return None
+    try:
+        cp = subprocess.run(
+            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "ls-files", "-z"],
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+    except OSError:
+        return None
+    if cp.returncode != 0:
+        return None
+    return tuple(s.decode("utf-8", errors="ignore") for s in cp.stdout.split(b"\0") if s)
+
+
+class _GitBatchReader:
+    """Reusable `git cat-file --batch-check` / `--batch` reader for fast commit & blob lookups."""
+
+    def __init__(self, root: Path) -> None:
+        self._root = str(root)
+        self._check_proc: subprocess.Popen[bytes] | None = None
+        self._batch_proc: subprocess.Popen[bytes] | None = None
+
+    def __enter__(self) -> "_GitBatchReader":
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        for proc in (self._check_proc, self._batch_proc):
+            if proc is None:
+                continue
+            try:
+                if proc.stdin is not None:
+                    proc.stdin.close()
+            except OSError:
+                pass
+            try:
+                if proc.stdout is not None:
+                    proc.stdout.close()
+            except OSError:
+                pass
+            try:
+                if proc.poll() is None:
+                    proc.wait(timeout=5)
+            except Exception:
+                proc.kill()
+                proc.wait()
+        self._check_proc = None
+        self._batch_proc = None
+
+    def _ensure_check(self) -> subprocess.Popen[bytes]:
+        if self._check_proc is None:
+            self._check_proc = subprocess.Popen(
+                ["git", "-c", "core.fsmonitor=false", "-C", self._root, "cat-file", "--batch-check"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+            )
+        return self._check_proc
+
+    def _ensure_batch(self) -> subprocess.Popen[bytes]:
+        if self._batch_proc is None:
+            self._batch_proc = subprocess.Popen(
+                ["git", "-c", "core.fsmonitor=false", "-C", self._root, "cat-file", "--batch"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+            )
+        return self._batch_proc
+
+    def resolve_oid(self, spec: str) -> tuple[str, str] | None:
+        """Return `(oid_hex, obj_type)` for `spec`, or `None` if missing/invalid."""
+        if "\n" in spec or "\r" in spec:
+            return None
+        proc = self._ensure_check()
+        if proc.stdin is None or proc.stdout is None:
+            return None
+        proc.stdin.write(spec.encode("utf-8") + b"\n")
+        proc.stdin.flush()
+        line = proc.stdout.readline()
+        if not line:
+            return None
+        stripped = line.strip()
+        if stripped.endswith(b" missing") or stripped.endswith(b" ambiguous"):
+            return None
+        parts = stripped.split()
+        if len(parts) < 3:
+            return None
+        return parts[0].decode("ascii", errors="ignore"), parts[1].decode("ascii", errors="ignore")
+
+    def commit_exists(self, sha: str) -> bool:
+        info = self.resolve_oid(f"{sha}^{{commit}}")
+        return info is not None and info[1] == "commit"
+
+    def blob_sha256(self, commit: str, rel_path: str) -> str | None:
+        if "\n" in commit or "\r" in commit or "\n" in rel_path or "\r" in rel_path:
+            return None
+        proc = self._ensure_batch()
+        if proc.stdin is None or proc.stdout is None:
+            return None
+        spec = f"{commit}:{rel_path}"
+        proc.stdin.write(spec.encode("utf-8") + b"\n")
+        proc.stdin.flush()
+        header = proc.stdout.readline()
+        if not header:
+            return None
+        stripped = header.strip()
+        if stripped.endswith(b" missing") or stripped.endswith(b" ambiguous"):
+            return None
+        parts = stripped.split()
+        if len(parts) < 3:
+            return None
+        obj_type = parts[1]
+        try:
+            size = int(parts[2])
+        except ValueError:
+            return None
+        remaining = size
+        chunks: list[bytes] = []
+        while remaining > 0:
+            chunk = proc.stdout.read(remaining)
+            if not chunk:
+                return None
+            chunks.append(chunk)
+            remaining -= len(chunk)
+        # Consume trailing newline emitted by `git cat-file --batch`.
+        proc.stdout.read(1)
+        if obj_type != b"blob":
+            return None
+        digest = hashlib.sha256()
+        for chunk in chunks:
+            digest.update(chunk)
+        return digest.hexdigest()
 
 
 def run_cmd(
@@ -689,25 +844,35 @@ def validate_xing_parity_payload(
     }
 
 
-def check_root_entries(root: Path) -> dict[str, Any]:
+def check_root_entries(
+    root: Path,
+    *,
+    tracked_files: tuple[str, ...] | None = None,
+) -> dict[str, Any]:
     actual_fs = {p.name for p in root.iterdir()}
     allowed = REQUIRED_ROOT_ENTRIES | OPTIONAL_ROOT_ENTRIES
 
     tracked_top: set[str] = set()
-    cp = subprocess.run(
-        ["git", "-c", "core.fsmonitor=false", "-C", str(root), "ls-files", "-z"],
-        capture_output=True,
-        timeout=30,
-        check=False,
-    )
-    if cp.returncode == 0:
-        for raw in cp.stdout.split(b"\0"):
-            if not raw:
-                continue
-            rel = raw.decode("utf-8", errors="ignore")
+    if tracked_files is not None:
+        for rel in tracked_files:
             top = rel.split("/", 1)[0]
             if top:
                 tracked_top.add(top)
+    else:
+        cp = subprocess.run(
+            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "ls-files", "-z"],
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+        if cp.returncode == 0:
+            for raw in cp.stdout.split(b"\0"):
+                if not raw:
+                    continue
+                rel = raw.decode("utf-8", errors="ignore")
+                top = rel.split("/", 1)[0]
+                if top:
+                    tracked_top.add(top)
 
     # Check all git-tracked top-level entries plus all non-dotfile filesystem entries.
     # Untracked local developer dotfiles/dotdirs (e.g. .claude, .DS_Store) are surfaced as info.
@@ -833,10 +998,13 @@ def check_relative_links(root: Path) -> dict[str, Any]:
     broken: list[dict[str, str]] = []
     advisory_archive_links: list[dict[str, str]] = []
     links_checked = 0
+    resolve_cache: dict[tuple[Path, str], tuple[Path, bool, bool]] = {}
 
     def scan_file(md: Path, *, allow_retired_escape: bool) -> None:
         nonlocal links_checked
         text = md.read_text(encoding="utf-8", errors="replace")
+        md_parent = md.parent
+        md_rel: str | None = None
         in_fence = False
         for lineno, line in enumerate(text.splitlines(), 1):
             stripped = line.strip()
@@ -858,15 +1026,24 @@ def check_relative_links(root: Path) -> dict[str, Any]:
                 if not path_part:
                     continue
                 links_checked += 1
-                resolved = (md.parent / path_part).resolve()
-                escapes_repo = False
-                try:
-                    resolved.relative_to(root)
-                except ValueError:
-                    escapes_repo = True
-                if escapes_repo or not resolved.exists():
+                cache_key = (md_parent, path_part)
+                cached = resolve_cache.get(cache_key)
+                if cached is None:
+                    resolved = (md_parent / path_part).resolve()
+                    escapes_repo = False
+                    try:
+                        resolved.relative_to(root)
+                    except ValueError:
+                        escapes_repo = True
+                    exists = (not escapes_repo) and resolved.exists()
+                    cached = (resolved, escapes_repo, exists)
+                    resolve_cache[cache_key] = cached
+                resolved, escapes_repo, exists = cached
+                if escapes_repo or not exists:
+                    if md_rel is None:
+                        md_rel = md.relative_to(root).as_posix()
                     item = {
-                        "file": md.relative_to(root).as_posix(),
+                        "file": md_rel,
                         "line": str(lineno),
                         "target": raw_target,
                     }
@@ -917,78 +1094,104 @@ def check_banned_codenames(root: Path) -> dict[str, Any]:
     }
 
 
-def check_secrets(root: Path) -> dict[str, Any]:
+def check_secrets(
+    root: Path,
+    *,
+    tracked_files: tuple[str, ...] | None = None,
+) -> dict[str, Any]:
     root = root.resolve()
+    root_str = str(root)
     rel_set: set[str] = set()
-    cp = subprocess.run(
-        ["git", "-c", "core.fsmonitor=false", "-C", str(root), "ls-files", "-z"],
-        capture_output=True,
-        timeout=30,
-        check=False,
-    )
-    if cp.returncode == 0:
-        for s in cp.stdout.split(b"\0"):
-            if s:
-                rel_set.add(s.decode("utf-8", errors="ignore"))
+    if tracked_files is not None:
+        rel_set.update(tracked_files)
     else:
-        for dirpath, dirnames, filenames in os.walk(root):
-            dirnames[:] = sorted(d for d in dirnames if d not in WALK_SKIP_DIRS)
-            for fn in filenames:
-                rel_set.add((Path(dirpath) / fn).relative_to(root).as_posix())
+        cp = subprocess.run(
+            ["git", "-c", "core.fsmonitor=false", "-C", root_str, "ls-files", "-z"],
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+        if cp.returncode == 0:
+            for s in cp.stdout.split(b"\0"):
+                if s:
+                    rel_set.add(s.decode("utf-8", errors="ignore"))
+        else:
+            for dirpath, dirnames, filenames in os.walk(root_str):
+                dirnames[:] = sorted(d for d in dirnames if d not in WALK_SKIP_DIRS)
+                rel_dir = os.path.relpath(dirpath, root_str)
+                prefix = "" if rel_dir == "." else rel_dir.replace(os.sep, "/") + "/"
+                for fn in filenames:
+                    rel_set.add(prefix + fn)
 
     # Always include all files under history/ and docs/LOOP.md even before git add.
     # Reject ALL file and directory symlinks under history/ (never silently skip).
     symlinks: list[str] = []
-    hist_dir = root / "history"
-    if hist_dir.is_symlink():
+    symlinks_set: set[str] = set()
+    hist_path = os.path.join(root_str, "history")
+    if os.path.islink(hist_path):
         symlinks.append("history")
-    elif hist_dir.is_dir():
-        for dirpath, dirnames, filenames in os.walk(hist_dir, followlinks=False):
+        symlinks_set.add("history")
+    elif os.path.isdir(hist_path):
+        for dirpath, dirnames, filenames in os.walk(hist_path, followlinks=False):
+            rel_dir = os.path.relpath(dirpath, root_str).replace(os.sep, "/")
             kept_dirs: list[str] = []
             for d in sorted(dirnames):
-                dp = Path(dirpath) / d
-                if dp.is_symlink():
-                    symlinks.append(dp.relative_to(root).as_posix() + "/")
+                dp = os.path.join(dirpath, d)
+                if os.path.islink(dp):
+                    sym_rel = f"{rel_dir}/{d}/"
+                    symlinks.append(sym_rel)
+                    symlinks_set.add(sym_rel)
                     continue
                 if d not in WALK_SKIP_DIRS:
                     kept_dirs.append(d)
             dirnames[:] = kept_dirs
+            prefix = rel_dir + "/"
             for fn in sorted(filenames):
-                p = Path(dirpath) / fn
-                rel = p.relative_to(root).as_posix()
-                if p.is_symlink():
+                fp = os.path.join(dirpath, fn)
+                rel = prefix + fn
+                if os.path.islink(fp):
                     symlinks.append(rel)
+                    symlinks_set.add(rel)
                     continue
                 rel_set.add(rel)
-    if (root / "docs" / "LOOP.md").is_file() and not (root / "docs" / "LOOP.md").is_symlink():
+    loop_path = os.path.join(root_str, "docs", "LOOP.md")
+    if os.path.isfile(loop_path) and not os.path.islink(loop_path):
         rel_set.add("docs/LOOP.md")
 
     hits: list[dict[str, str]] = []
     scanned = 0
     for rel in sorted(rel_set):
-        p = root / rel
-        if p.is_symlink():
-            if rel not in symlinks:
+        full = os.path.join(root_str, rel)
+        try:
+            st = os.lstat(full)
+        except OSError:
+            continue
+        mode = st.st_mode
+        if stat.S_ISLNK(mode):
+            if rel not in symlinks_set:
                 symlinks.append(rel)
+                symlinks_set.add(rel)
             continue
-        if not p.is_file():
+        if not stat.S_ISREG(mode):
             continue
-        if p.suffix.lower() in (".wasm", ".png", ".jpg", ".jpeg", ".gif", ".pdf", ".olean", ".ilean"):
+        if os.path.splitext(rel)[1].lower() in _SECRET_SKIP_EXTS:
             continue
-        if p.name == "cutover_verify.py":
+        if os.path.basename(rel) == "cutover_verify.py":
             continue
         try:
-            raw = p.read_bytes()
+            with open(full, "rb") as fh:
+                raw = fh.read()
         except OSError:
             continue
         if b"\x00" in raw[:4096]:
             continue
         scanned += 1
         txt = raw.decode("utf-8", errors="ignore")
-        for kind, pat in SECRET_PATTERNS:
-            for m in pat.finditer(txt):
-                digest = hashlib.sha256(m.group(0).encode("utf-8")).hexdigest()[:16]
-                hits.append({"file": rel, "kind": kind, "sha256_prefix": digest})
+        for kind, pat, needles in _SECRET_PATTERN_SPECS:
+            if any(needle in txt for needle in needles):
+                for m in pat.finditer(txt):
+                    digest = hashlib.sha256(m.group(0).encode("utf-8")).hexdigest()[:16]
+                    hits.append({"file": rel, "kind": kind, "sha256_prefix": digest})
     return {
         "ok": (len(hits) == 0) and (len(symlinks) == 0),
         "files_scanned": scanned,
@@ -2940,106 +3143,92 @@ def check_freeze_spec_live_code_guard(root: Path) -> dict[str, Any]:
     commit_exists_cache: dict[str, bool] = {}
     git_blob_sha_cache: dict[tuple[str, str], str | None] = {}
 
-    def verify_commit(sha: str) -> bool:
-        if sha not in commit_exists_cache:
-            cp = subprocess.run(
-                ["git", "-c", "core.fsmonitor=false", "-C", str(root), "rev-parse", "--verify", f"{sha}^{{commit}}"],
-                capture_output=True,
-                timeout=15,
-                check=False,
-            )
-            commit_exists_cache[sha] = cp.returncode == 0
-        return commit_exists_cache[sha]
-
-    def git_show_sha256(commit: str, rel_path: str) -> str | None:
-        key = (commit, rel_path)
-        if key not in git_blob_sha_cache:
-            cp = subprocess.run(
-                ["git", "-c", "core.fsmonitor=false", "-C", str(root), "show", f"{commit}:{rel_path}"],
-                capture_output=True,
-                timeout=30,
-                check=False,
-            )
-            if cp.returncode != 0:
-                git_blob_sha_cache[key] = None
-            else:
-                git_blob_sha_cache[key] = hashlib.sha256(cp.stdout).hexdigest()
-        return git_blob_sha_cache[key]
-
     working_tree_violations: list[dict[str, str]] = []
     snapshot_errors: list[str] = []
     parse_errors: list[str] = []
     snapshot_pins_verified = 0
 
-    for sp in specs:
-        rel_spec = sp.relative_to(root).as_posix()
-        try:
-            data = json.loads(sp.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as exc:
-            parse_errors.append(f"{rel_spec}: invalid JSON ({exc})")
-            continue
-        if not isinstance(data, dict):
-            parse_errors.append(f"{rel_spec}: root must be a JSON object")
-            continue
+    with _GitBatchReader(root) as git_batch:
+        def verify_commit(sha: str) -> bool:
+            if sha not in commit_exists_cache:
+                commit_exists_cache[sha] = git_batch.commit_exists(sha)
+            return commit_exists_cache[sha]
 
-        for hit in _find_working_tree_live_pins(data):
-            working_tree_violations.append(
-                {
-                    "spec": rel_spec,
-                    "field": hit["field"],
-                    "path": hit["path"],
-                }
-            )
+        def git_show_sha256(commit: str, rel_path: str) -> str | None:
+            key = (commit, rel_path)
+            if key not in git_blob_sha_cache:
+                git_blob_sha_cache[key] = git_batch.blob_sha256(commit, rel_path)
+            return git_blob_sha_cache[key]
 
-        pins_raw = data.get("code_snapshot_pins")
-        if pins_raw is not None:
-            pin_blocks = pins_raw if isinstance(pins_raw, list) else [pins_raw]
-            if not pin_blocks:
-                snapshot_errors.append(f"{rel_spec}: code_snapshot_pins must not be empty")
-            for b_idx, block in enumerate(pin_blocks):
-                label = f"{rel_spec}:code_snapshot_pins[{b_idx}]"
-                if not isinstance(block, dict):
-                    snapshot_errors.append(f"{label} must be a JSON object")
-                    continue
-                commit = block.get("git_commit")
-                method = block.get("verification_method")
-                files_map = block.get("files")
-                if not isinstance(commit, str) or not _GIT_SHA_RE.fullmatch(commit):
-                    snapshot_errors.append(f"{label} invalid git_commit: {commit!r}")
-                    continue
-                if method != "git_show_sha256":
-                    snapshot_errors.append(
-                        f"{label} verification_method must be 'git_show_sha256', got {method!r}"
-                    )
-                    continue
-                if not isinstance(files_map, dict) or not files_map:
-                    snapshot_errors.append(f"{label} 'files' must be a non-empty object")
-                    continue
-                if not has_git:
-                    snapshot_errors.append(
-                        f"{label} cannot verify git_show_sha256 without .git"
-                    )
-                    continue
-                if not verify_commit(commit):
-                    snapshot_errors.append(f"{label} git_commit {commit} not found in git history")
-                    continue
-                for frel, expected_sha in sorted(files_map.items()):
-                    if not isinstance(frel, str) or not frel.strip():
-                        snapshot_errors.append(f"{label} invalid file key {frel!r}")
+        for sp in specs:
+            rel_spec = sp.relative_to(root).as_posix()
+            try:
+                data = json.loads(sp.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                parse_errors.append(f"{rel_spec}: invalid JSON ({exc})")
+                continue
+            if not isinstance(data, dict):
+                parse_errors.append(f"{rel_spec}: root must be a JSON object")
+                continue
+
+            for hit in _find_working_tree_live_pins(data):
+                working_tree_violations.append(
+                    {
+                        "spec": rel_spec,
+                        "field": hit["field"],
+                        "path": hit["path"],
+                    }
+                )
+
+            pins_raw = data.get("code_snapshot_pins")
+            if pins_raw is not None:
+                pin_blocks = pins_raw if isinstance(pins_raw, list) else [pins_raw]
+                if not pin_blocks:
+                    snapshot_errors.append(f"{rel_spec}: code_snapshot_pins must not be empty")
+                for b_idx, block in enumerate(pin_blocks):
+                    label = f"{rel_spec}:code_snapshot_pins[{b_idx}]"
+                    if not isinstance(block, dict):
+                        snapshot_errors.append(f"{label} must be a JSON object")
                         continue
-                    if not isinstance(expected_sha, str) or not _HEX64_RE.fullmatch(expected_sha):
-                        snapshot_errors.append(f"{label} invalid sha256 for {frel}: {expected_sha!r}")
+                    commit = block.get("git_commit")
+                    method = block.get("verification_method")
+                    files_map = block.get("files")
+                    if not isinstance(commit, str) or not _GIT_SHA_RE.fullmatch(commit):
+                        snapshot_errors.append(f"{label} invalid git_commit: {commit!r}")
                         continue
-                    actual = git_show_sha256(commit, frel)
-                    if actual is None:
-                        snapshot_errors.append(f"{label} git show {commit}:{frel} failed")
-                    elif actual != expected_sha.lower():
+                    if method != "git_show_sha256":
                         snapshot_errors.append(
-                            f"{label} SHA-256 mismatch for {commit}:{frel} "
-                            f"(actual={actual}, expected={expected_sha.lower()})"
+                            f"{label} verification_method must be 'git_show_sha256', got {method!r}"
                         )
-                    else:
-                        snapshot_pins_verified += 1
+                        continue
+                    if not isinstance(files_map, dict) or not files_map:
+                        snapshot_errors.append(f"{label} 'files' must be a non-empty object")
+                        continue
+                    if not has_git:
+                        snapshot_errors.append(
+                            f"{label} cannot verify git_show_sha256 without .git"
+                        )
+                        continue
+                    if not verify_commit(commit):
+                        snapshot_errors.append(f"{label} git_commit {commit} not found in git history")
+                        continue
+                    for frel, expected_sha in sorted(files_map.items()):
+                        if not isinstance(frel, str) or not frel.strip():
+                            snapshot_errors.append(f"{label} invalid file key {frel!r}")
+                            continue
+                        if not isinstance(expected_sha, str) or not _HEX64_RE.fullmatch(expected_sha):
+                            snapshot_errors.append(f"{label} invalid sha256 for {frel}: {expected_sha!r}")
+                            continue
+                        actual = git_show_sha256(commit, frel)
+                        if actual is None:
+                            snapshot_errors.append(f"{label} git show {commit}:{frel} failed")
+                        elif actual != expected_sha.lower():
+                            snapshot_errors.append(
+                                f"{label} SHA-256 mismatch for {commit}:{frel} "
+                                f"(actual={actual}, expected={expected_sha.lower()})"
+                            )
+                        else:
+                            snapshot_pins_verified += 1
 
     ok = (
         len(working_tree_violations) == 0
@@ -3094,14 +3283,25 @@ def check_frozen_spec_files(root: Path) -> dict[str, Any]:
         return {"ok": False, "errors": [f"cannot read {FREEZE_BASELINE_REL}: {exc}"]}
     specs = _freeze_specs(root)
     errors += [f"{rel}: this freeze was removed" for rel in sorted(set(baseline) - set(specs))]
-    for rel in specs:
-        known = baseline.get(rel, {})
+
+    def _verify_one(rel: str) -> tuple[Any, Exception | None]:
         try:
-            report = verify_freeze_spec(root / rel, root)
+            return verify_freeze_spec(root / rel, root), None
         except (OSError, ValueError) as exc:
+            return None, exc
+
+    if len(specs) > 1:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            reports = list(pool.map(_verify_one, specs))
+    else:
+        reports = [_verify_one(rel) for rel in specs]
+
+    for rel, (report, exc) in zip(specs, reports):
+        known = baseline.get(rel, {})
+        if exc is not None:
             errors.append(f"{rel}: unreadable ({exc})")
             continue
-        if rel in baseline and hashlib.sha256((root / rel).read_bytes()).hexdigest() != known.get("sha256"):
+        if rel in baseline and report.spec_sha256 != known.get("sha256"):
             errors.append(f"{rel}: the freeze itself changed. Restore it, or declare the re-freeze by "
                           f"recording its new SHA-256 in {FREEZE_BASELINE_REL}")
         verified += report.total_verified
@@ -3126,7 +3326,13 @@ def _is_result_path(rel: str) -> bool:
             or re.search(r"(?:^|[_-])(?:results?|reports?|receipts?)(?=[._-]|$)", name, re.I) is not None)
 
 
-def _new_study_errors(root: Path, rel: str) -> list[str]:
+def _new_study_errors(
+    root: Path,
+    rel: str,
+    *,
+    git_batch: _GitBatchReader | None = None,
+    ancestor_cache: dict[str, bool] | None = None,
+) -> list[str]:
     study = rel.rsplit("/", 1)[0]
     try:
         spec = json.loads((root / rel).read_text(encoding="utf-8"))
@@ -3136,13 +3342,21 @@ def _new_study_errors(root: Path, rel: str) -> list[str]:
         return [f"{rel}: must be a JSON object"]
     errors: list[str] = []
 
+    def is_ancestor(commit: str) -> bool:
+        if ancestor_cache is not None and commit in ancestor_cache:
+            return ancestor_cache[commit]
+        ok = _git(root, "merge-base", "--is-ancestor", commit, "HEAD")[0] == 0
+        if ancestor_cache is not None:
+            ancestor_cache[commit] = ok
+        return ok
+
     # 1. The live code under test, as a commit. check_freeze_spec_live_code_guard checks the hashes.
     pins = spec.get("code_snapshot_pins")
     reason = spec.get("no_live_code_reason")
     if pins:
         for block in pins if isinstance(pins, list) else [pins]:
             commit = block.get("git_commit") if isinstance(block, dict) else None
-            if not isinstance(commit, str) or _git(root, "merge-base", "--is-ancestor", commit, "HEAD")[0] != 0:
+            if not isinstance(commit, str) or not is_ancestor(commit):
                 errors.append(f"{rel}: code_snapshot_pins commit {commit!r} is not in the history of HEAD")
     elif isinstance(reason, str) and reason.strip():
         users = sorted(
@@ -3157,15 +3371,27 @@ def _new_study_errors(root: Path, rel: str) -> list[str]:
         )
 
     # 2. The freeze as it stands now must be in Git before the commit that first adds each result.
-    rc, frozen_blob, _ = _git(root, "rev-parse", "--verify", f"HEAD:{rel}")
+    blob_cache: dict[str, str] = {}
+
+    def resolve_blob(spec_ref: str) -> str:
+        if spec_ref not in blob_cache:
+            if git_batch is not None:
+                info = git_batch.resolve_oid(spec_ref)
+                blob_cache[spec_ref] = info[0] if info is not None else ""
+            else:
+                blob_cache[spec_ref] = _git(root, "rev-parse", "--verify", spec_ref)[1].strip()
+        return blob_cache[spec_ref]
+
+    frozen_blob = resolve_blob(f"HEAD:{rel}")
     on_disk = [
         p.relative_to(root / study).as_posix() for p in (root / study).rglob("*") if p.is_file()
     ]
     results = sorted(f"{study}/{r}" for r in on_disk if _is_result_path(r))
-    if rc != 0:
+    if not frozen_blob:
         return [*errors, f"{rel}: results exist but the freeze is not committed"] if results else errors
-    frozen_blob = frozen_blob.strip()
-    if _git(root, "hash-object", "--", rel)[1].strip() != frozen_blob:
+    raw_spec = (root / rel).read_bytes()
+    disk_blob = hashlib.sha1(b"blob %d\0" % len(raw_spec) + raw_spec, usedforsecurity=False).hexdigest()
+    if disk_blob != frozen_blob:
         errors.append(f"{rel}: the freeze was edited after it was committed")
     rc, log, err = _git(root, "log", "--full-history", "--no-renames", "--diff-filter=A", "-c", "--name-only",
                         "--format=%x01%H %P", "HEAD", "--", study)
@@ -3180,7 +3406,7 @@ def _new_study_errors(root: Path, rel: str) -> list[str]:
                 continue
             added.add(path)
             # A merge is listed only for a file that none of its parents has.
-            before = {_git(root, "rev-parse", "--verify", f"{parent}:{rel}")[1].strip() for parent in parents}
+            before = {resolve_blob(f"{parent}:{rel}") for parent in parents}
             if frozen_blob not in before:
                 errors.append(f"{rel}: {path} was added in {commit[:12]}, before this freeze was committed "
                               "or in the same commit, or the freeze changed later")
@@ -3212,8 +3438,15 @@ def check_new_study_freeze_order(root: Path) -> dict[str, Any]:
         if rc != 0 or shallow.strip() != "false":
             errors.append("the order of freeze and results needs the full Git history (fetch-depth: 0)")
         else:
-            for rel in new:
-                errors += _new_study_errors(root, rel)
+            ancestor_cache: dict[str, bool] = {}
+            with _GitBatchReader(root) as git_batch:
+                for rel in new:
+                    errors += _new_study_errors(
+                        root,
+                        rel,
+                        git_batch=git_batch,
+                        ancestor_cache=ancestor_cache,
+                    )
     return {"ok": not errors, "new_specs": new, "exempt_specs": len(exempt), "errors_count": len(errors), "errors": errors[:40]}
 
 
@@ -3554,15 +3787,27 @@ GRANDFATHERED_HOST_PATH_FILES: frozenset[str] = frozenset(
 )
 
 
-def check_host_path_privacy(root: Path) -> dict[str, Any]:
+def check_host_path_privacy(
+    root: Path,
+    *,
+    tracked_files: tuple[str, ...] | None = None,
+) -> dict[str, Any]:
     """Guard 6 (Disease 3): scan active tracked text/code/json files under wen/, mirror/, formal/,
     docs/, empirical/ for /Users/<user>/ or /home/<user>/ leaks (skipping history/ and binaries)."""
     root = root.resolve()
+    root_str = str(root)
     rel_list: list[str] = []
     used_git = False
-    if (root / ".git").exists():
+    if tracked_files is not None:
+        used_git = True
+        scan_prefixes = tuple(d + "/" for d in HOST_PATH_SCAN_DIRS)
+        rel_list = [
+            rel for rel in tracked_files
+            if rel.startswith(scan_prefixes) or rel in HOST_PATH_SCAN_DIRS
+        ]
+    elif (root / ".git").exists():
         cp = subprocess.run(
-            ["git", "-c", "core.fsmonitor=false", "-C", str(root), "ls-files", "-z", *HOST_PATH_SCAN_DIRS],
+            ["git", "-c", "core.fsmonitor=false", "-C", root_str, "ls-files", "-z", *HOST_PATH_SCAN_DIRS],
             capture_output=True,
             timeout=30,
             check=False,
@@ -3572,13 +3817,15 @@ def check_host_path_privacy(root: Path) -> dict[str, Any]:
             rel_list = [s.decode("utf-8", errors="ignore") for s in cp.stdout.split(b"\0") if s]
     if not used_git:
         for top in HOST_PATH_SCAN_DIRS:
-            base = root / top
-            if not base.is_dir():
+            base = os.path.join(root_str, top)
+            if not os.path.isdir(base):
                 continue
             for dirpath, dirnames, filenames in os.walk(base):
                 dirnames[:] = sorted(d for d in dirnames if d not in WALK_SKIP_DIRS)
+                rel_dir = os.path.relpath(dirpath, root_str).replace(os.sep, "/")
+                prefix = rel_dir + "/"
                 for fn in sorted(filenames):
-                    rel_list.append((Path(dirpath) / fn).relative_to(root).as_posix())
+                    rel_list.append(prefix + fn)
 
     binary_exts = frozenset(
         {".wasm", ".png", ".jpg", ".jpeg", ".gif", ".pdf", ".olean", ".ilean", ".gz", ".zip", ".tar"}
@@ -3591,22 +3838,29 @@ def check_host_path_privacy(root: Path) -> dict[str, Any]:
     for rel in sorted(set(rel_list)):
         if rel in _HOST_PATH_SKIP_FILES or rel.startswith("history/"):
             continue
-        p = root / rel
-        if not p.is_file() or p.is_symlink():
+        if os.path.splitext(rel)[1].lower() in binary_exts:
             continue
-        if p.suffix.lower() in binary_exts:
+        full = os.path.join(root_str, rel)
+        try:
+            st = os.lstat(full)
+        except OSError:
+            continue
+        if not stat.S_ISREG(st.st_mode):
+            continue
+        if st.st_size > max_bytes:
             continue
         try:
-            st = p.stat()
-            if st.st_size > max_bytes:
-                continue
-            raw = p.read_bytes()
+            with open(full, "rb") as fh:
+                raw = fh.read()
         except OSError:
             continue
         if b"\x00" in raw[:4096]:
             continue
         scanned += 1
-        text = _URL_STRIP_RE.sub("", raw.decode("utf-8", errors="ignore"))
+        decoded = raw.decode("utf-8", errors="ignore")
+        if "/Users/" not in decoded and "/home/" not in decoded:
+            continue
+        text = _URL_STRIP_RE.sub("", decoded)
         users = sorted(set(_HOST_PATH_RE.findall(text)))
         if rel == "mirror/tests/test_verify_seed.py":
             users = [u for u in users if u != "example"]
@@ -3827,70 +4081,98 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     root = args.root.resolve()
 
-    gates: dict[str, Any] = {}
-    gates["root_entries"] = check_root_entries(root)
-    gates["gitignore_privacy_rules"] = check_gitignore(root)
-    gates["frozen_kernel_sha256"] = check_frozen_kernel(root, rebuilt_kernel_ok=bool(args.rebuilt_kernel_ok))
-    gates["relative_links"] = check_relative_links(root)
-    gates["zero_banned_codenames"] = check_banned_codenames(root)
-    gates["secrets"] = check_secrets(root)
-    gates["host_path_privacy_guard"] = check_host_path_privacy(root)
-    gates["freeze_spec_live_code_guard"] = check_freeze_spec_live_code_guard(root)
-    gates["frozen_spec_files"] = check_frozen_spec_files(root)
-    gates["new_study_freeze_order"] = check_new_study_freeze_order(root)
-    gates["tests_ledger_integrity"] = check_tests_ledger_integrity(root)
-    gates["lean_location_firewall"] = check_lean_location_firewall(root)
-    gates["front_door_isolation"] = check_front_door_isolation(root)
-    gates["loop_ledger"] = check_loop_ledger(root)
-    gates["history_integrity"] = check_history_integrity(root)
+    tracked_files = _list_tracked_files(root)
+    if str(_SCRIPT_ROOT) not in sys.path:
+        sys.path.insert(0, str(_SCRIPT_ROOT))
 
-    # Formal architecture, SSOT doc sync & Lean Wire <-> SitOp JSON parity checks (pure Python, zero Lean procs)
-    arch_script = root / "formal" / "scripts" / "check_architecture.py"
-    if arch_script.is_file():
-        ok, rc, tail = run_cmd([sys.executable, "-B", "-O", str(arch_script)], cwd=root)
-        gates["formal_check_architecture"] = {"ok": ok, "rc": rc, "tail": tail}
-    else:
-        gates["formal_check_architecture"] = {"ok": False, "error": f"missing {arch_script}"}
+    def _run_formal_check_architecture() -> dict[str, Any]:
+        arch_script = root / "formal" / "scripts" / "check_architecture.py"
+        if arch_script.is_file():
+            ok, rc, tail = run_cmd([sys.executable, "-B", "-O", str(arch_script)], cwd=root)
+            return {"ok": ok, "rc": rc, "tail": tail}
+        return {"ok": False, "error": f"missing {arch_script}"}
 
-    gates["doc_ssot_sync"] = check_doc_ssot_sync(root)
+    def _run_formal_sitop_wire_parity() -> dict[str, Any]:
+        parity_script = root / "formal" / "scripts" / "verify_sitop_wire_parity.py"
+        if parity_script.is_file():
+            ok, rc, tail = run_cmd([sys.executable, "-B", "-O", str(parity_script)], cwd=root)
+            passed_marker = "sitop-wire-parity: PASS" in tail
+            return {
+                "ok": ok and passed_marker,
+                "rc": rc,
+                "pass_marker": passed_marker,
+                "tail": tail,
+            }
+        return {"ok": False, "error": f"missing {parity_script}"}
 
-    parity_script = root / "formal" / "scripts" / "verify_sitop_wire_parity.py"
-    if parity_script.is_file():
-        ok, rc, tail = run_cmd([sys.executable, "-B", "-O", str(parity_script)], cwd=root)
-        passed_marker = "sitop-wire-parity: PASS" in tail
-        gates["formal_sitop_wire_parity"] = {
-            "ok": ok and passed_marker,
-            "rc": rc,
-            "pass_marker": passed_marker,
-            "tail": tail,
-        }
-    else:
-        gates["formal_sitop_wire_parity"] = {"ok": False, "error": f"missing {parity_script}"}
+    def _run_anchor_registry() -> dict[str, Any]:
+        anchor_script = root / "formal" / "scripts" / "check_anchor_registry.py"
+        if anchor_script.is_file():
+            ok, rc, tail = run_cmd([sys.executable, "-B", "-O", str(anchor_script), "--root", str(root)], cwd=root)
+            passed_marker = "anchor-registry: PASS" in tail
+            return {"ok": ok and passed_marker, "rc": rc, "pass_marker": passed_marker, "tail": tail}
+        return {"ok": False, "error": f"missing {anchor_script}"}
 
-    # Gate 9: every Lean name cited by wen/ and docs/papers resolves (pure Python, zero Lean procs)
-    anchor_script = root / "formal" / "scripts" / "check_anchor_registry.py"
-    if anchor_script.is_file():
-        ok, rc, tail = run_cmd([sys.executable, "-B", "-O", str(anchor_script), "--root", str(root)], cwd=root)
-        passed_marker = "anchor-registry: PASS" in tail
-        gates["anchor_registry"] = {"ok": ok and passed_marker, "rc": rc, "pass_marker": passed_marker, "tail": tail}
-    else:
-        gates["anchor_registry"] = {"ok": False, "error": f"missing {anchor_script}"}
+    # All 25 static gates are strictly read-only and independent. Schedule slowest tasks first
+    # across a bounded ThreadPoolExecutor while preserving exact deterministic output key order.
+    static_gate_tasks: list[tuple[str, Callable[[], dict[str, Any]]]] = [
+        ("root_entries", lambda: check_root_entries(root, tracked_files=tracked_files)),
+        ("gitignore_privacy_rules", lambda: check_gitignore(root)),
+        ("frozen_kernel_sha256", lambda: check_frozen_kernel(root, rebuilt_kernel_ok=bool(args.rebuilt_kernel_ok))),
+        ("relative_links", lambda: check_relative_links(root)),
+        ("zero_banned_codenames", lambda: check_banned_codenames(root)),
+        ("secrets", lambda: check_secrets(root, tracked_files=tracked_files)),
+        ("host_path_privacy_guard", lambda: check_host_path_privacy(root, tracked_files=tracked_files)),
+        ("freeze_spec_live_code_guard", lambda: check_freeze_spec_live_code_guard(root)),
+        ("frozen_spec_files", lambda: check_frozen_spec_files(root)),
+        ("new_study_freeze_order", lambda: check_new_study_freeze_order(root)),
+        ("tests_ledger_integrity", lambda: check_tests_ledger_integrity(root)),
+        ("lean_location_firewall", lambda: check_lean_location_firewall(root)),
+        ("front_door_isolation", lambda: check_front_door_isolation(root)),
+        ("loop_ledger", lambda: check_loop_ledger(root)),
+        ("history_integrity", lambda: check_history_integrity(root)),
+        ("formal_check_architecture", _run_formal_check_architecture),
+        ("doc_ssot_sync", lambda: check_doc_ssot_sync(root)),
+        ("formal_sitop_wire_parity", _run_formal_sitop_wire_parity),
+        ("anchor_registry", _run_anchor_registry),
+        ("wen_bridges_ledger", lambda: check_bridges_ledger(root)),
+        ("wen_general_bridges_ledger", lambda: check_general_bridges_ledger(root)),
+        ("verified_verdict_wasm", lambda: check_verified_verdict_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
+        ("verified_gov_exec_wasm", lambda: check_verified_gov_exec_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
+        ("nanoda_receipts", lambda: check_nanoda_receipts(root)),
+        ("collab_lighthouse_hard_floors", lambda: check_collab_lighthouse_hard_floors(root, diff_range=args.diff_range)),
+    ]
 
-    # Wen <-> Dao bridges: classic & general ledgers against committed exports and Dao sources
-    gates["wen_bridges_ledger"] = check_bridges_ledger(root)
-    gates["wen_general_bridges_ledger"] = check_general_bridges_ledger(root)
-    gates["verified_verdict_wasm"] = check_verified_verdict_wasm(
-        root, require_built_wasm=bool(args.require_built_wasm)
+    priority_names = (
+        "nanoda_receipts",
+        "formal_check_architecture",
+        "doc_ssot_sync",
+        "collab_lighthouse_hard_floors",
+        "secrets",
+        "anchor_registry",
+        "frozen_spec_files",
+        "new_study_freeze_order",
+        "history_integrity",
+        "host_path_privacy_guard",
+        "relative_links",
+        "freeze_spec_live_code_guard",
     )
-    gates["verified_gov_exec_wasm"] = check_verified_gov_exec_wasm(
-        root, require_built_wasm=bool(args.require_built_wasm)
-    )
+    task_map = dict(static_gate_tasks)
+    submit_order = [n for n in priority_names if n in task_map] + [
+        n for n, _ in static_gate_tasks if n not in priority_names
+    ]
+    max_workers = min(8, max(2, os.cpu_count() or 4))
+    static_results: dict[str, dict[str, Any]] = {}
+    prefetched_warnings: list[str] | None = None
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        atlas_future = pool.submit(atlas_warnings, root) if args.static_only else None
+        gate_futures = {name: pool.submit(task_map[name]) for name in submit_order}
+        for name, fut in gate_futures.items():
+            static_results[name] = fut.result()
+        if atlas_future is not None:
+            prefetched_warnings = atlas_future.result()
 
-    # Independent checker (nanoda) receipts: non-vacuous check (fails on 0 current or stale INDEX.md nanoda-v3)
-    gates["nanoda_receipts"] = check_nanoda_receipts(root)
-
-    # Read-only collab_lighthouse hard-floor check (never fails on SLIPPERY_LIGHTHOUSE drift warnings)
-    gates["collab_lighthouse_hard_floors"] = check_collab_lighthouse_hard_floors(root, diff_range=args.diff_range)
+    gates: dict[str, Any] = {name: static_results[name] for name, _ in static_gate_tasks}
 
     if not args.static_only:
         node_bin = find_node()
@@ -4137,7 +4419,7 @@ def main(argv: list[str] | None = None) -> int:
                 gates["xing_lean_rust_parity"] = parity_res
 
     failed = [name for name, res in gates.items() if not res.get("ok")]
-    warnings = atlas_warnings(root)
+    warnings = prefetched_warnings if prefetched_warnings is not None else atlas_warnings(root)
     vw_warn = gates.get("verified_verdict_wasm", {}).get("warning")
     if vw_warn:
         warnings.append(f"verified_verdict_wasm: {vw_warn}")
