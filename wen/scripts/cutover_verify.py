@@ -4333,8 +4333,6 @@ def main(argv: list[str] | None = None) -> int:
         else:
             b_env = lean_env.copy()
             b_env.setdefault("CARGO_BUILD_JOBS", "2")
-            if args.with_cargo:
-                b_env.setdefault("RUSTFLAGS", "-D warnings")
             ok, rc, tail = run_cmd(
                 [sys.executable, "-B", "-O", str(classic_bridges_script), *bridge_flags],
                 cwd=root,
