@@ -1,5 +1,6 @@
 import Dao.Analysis.Geometry.BaseNorm
 import Dao.Analysis.Geometry.EuclideanProjection
+import Dao.Analysis.Geometry.SubspaceNonConcentration
 import Dao.Analysis.Geometry.QuantumExactSlice
 import Dao.Analysis.Geometry.SignalDimension
 import Dao.Analysis.Geometry.ReturnDimension

@@ -2,7 +2,7 @@
 
 **注意与压缩的本质：多维切面交截出焦、算子折叠杠杆与自动化失明边界**
 
-Revised 2026-12-21 · [Ren and AI collaborators](../../COMMONS.md) · [How change can preserve future possibilities](../../design/REDISCOVERING-CONCEPTS.zh.md#first)
+Revised 2026-12-21 · [Ren and AI collaborators](../../COMMONS.md) · [How change can preserve future possibilities](../../notes/REDISCOVERING-CONCEPTS.zh.md#first)
 
 > [中文主稿](paper-zh.md) · **English Companion** · [Overview README](README.md) · [Machine Citations `citations.json`](citations.json) · [Citation Verifier `verify_citations.py`](verify_citations.py)  
 > **Epistemic Floor ([`AGENTS.md`](../../../AGENTS.md) Rules 1 & 2, [`THEWAY.md`](../../../THEWAY.md)):** Every claim is strictly tagged as **`[Model-Proved · Rank-0 0-ax]`** (Lean 4 `Init`-only Rank-0 core, `set_option genInjectivity false`, `Dao.Core.Extensions.AttentionAndCompression`), **`[Model-Proved · Rank-2 0-ax]`** ([`Dao.Learning.RelationalGenesis`](../../../formal/Dao/Learning/Discrete/RelationalGenesis.lean), zero-axiom discrete neural organ layer), **`[Model-Proved · Rank-2 Mathlib]`** ([`Dao.Learning.AttentionAndICL`](../../../formal/Dao/Learning/Neural/AttentionAndICL.lean) & [`CompressionAndGrokking`](../../../formal/Dao/Learning/Neural/CompressionAndGrokking.lean), standard 3-axiom continuous analysis), **`[Empirical]`** (pre-registered `CCD1` corpus audit and open-weight LLM evaluations), **`[Structural Synthesis]`**, **`[Open]`**, or **`[Stance]`** (`THEWAY.md`, zero Lean anchors). Both permanent firewalls hold strictly: **`验 ⊭`** (`NEVER_CERTIFIED_BY_FINITE_LOGS`) and **`独 ⊭`** (descriptive attention/compression geometry never entails normative priorities).

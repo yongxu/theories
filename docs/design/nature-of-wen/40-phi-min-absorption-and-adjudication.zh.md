@@ -26,7 +26,7 @@
 
 ## 三、`exp_b2` 诚实吸收压力测试（零换壳搬家）
 
-对照基线 [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md)，完成 Phase 1 拆解（冻结基线 `exp_b/{cost_counter.py, d_ledger.py}` SHA-256 逐字节未改）：
+对照基线 [`exp_b2/RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_b2/RESULTS.zh.md)，完成 Phase 1 拆解（冻结基线 `exp_b/{cost_counter.py, d_ledger.py}` SHA-256 逐字节未改）：
 
 | 维度 | 吸收前 | 吸收后 | 说明 |
 |---|---:|---:|---|

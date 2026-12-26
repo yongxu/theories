@@ -564,10 +564,6 @@ files = [
 [[unrun]]
 reason = "Checks of one paper or design study, run by its author when the text changes."
 files = [
-  "docs/design/nature-of-wen/exp_b2/test_common_and_ledger.py",
-  "docs/design/nature-of-wen/exp_b2/test_exp_b2.py",
-  "docs/design/nature-of-wen/exp_c/verify_v5_fsm.py",
-  "docs/design/nature-of-wen/exp_theory/test_exp_theory.py",
   "docs/papers/how-four-pillars-emerged-from-change/verify_citations.py",
   "docs/papers/impermanence-becoming-and-living-intelligence/verify_citations.py",
   "docs/papers/intersubjective-field-and-open-fixed-point/verify_citations.py",

@@ -56,7 +56,7 @@
 | 算法与文件 | 核心语义与防误判机制 |
 |---|---|
 | 1. 前缀/商空间分裂检测（[split_detector.py](../../empirical/external/t16-platform-return-v1/scripts/t16_engine/split_detector.py)） | 严格拆分 `EXACT_RAW_PREFIX`（`ε = 0`，实例化 `FiniteLog.PrefixSplit`）与 `A5_QUOTIENT_EMPIRICAL`（`T ∈ {6m, 12m}` 经验邻近近似 + 留一稳健门禁 `≥ 3` 对）；返回全量跨类对供最小恢复列 Hitting-Set 搜索 |
-| 2. 样本筛选反演与单调符号对抗界（[selection_inversion.py](../../empirical/external/t16-platform-return-v1/scripts/t16_engine/selection_inversion.py)） | 区分真实坎帕拉删留差与极端上界（对齐 [MIND-GENESIS.zh.md](MIND-GENESIS.zh.md)），精确反演退出健康率上限 `r_exit*` 并按 `[0,1]` 分类；鉴于 Wilcoxon 符号秩非单调，缺失对抗最坏界**仅**使用严格单调精确双侧二项符号检验 |
+| 2. 样本筛选反演与单调符号对抗界（[selection_inversion.py](../../empirical/external/t16-platform-return-v1/scripts/t16_engine/selection_inversion.py)） | 区分真实坎帕拉删留差与极端上界（对齐 [MIND-GENESIS.zh.md](../notes/MIND-GENESIS.zh.md)），精确反演退出健康率上限 `r_exit*` 并按 `[0,1]` 分类；鉴于 Wilcoxon 符号秩非单调，缺失对抗最坏界**仅**使用严格单调精确双侧二项符号检验 |
 | 3. 回顾性多对手裁决（[return_adjudicator.py](../../empirical/external/t16-platform-return-v1/scripts/t16_engine/return_adjudicator.py)） | 只读 `(-∞, t0]` 事前特征对比 `R1`/`R2`/`R3` 与 `B0_always_hold` 基线；精确 McNemar + 动态重排 Holm-Bonferroni、`K4` 最不利赋值唯一归口与精确 Fragility Index $f^*$；`T2` 蒙特卡洛种子派生自 Stage 1 冻结哈希 |
 | 4. 制度可逆性区间求解器（[reversibility_solver.py](../../empirical/external/t16-platform-return-v1/scripts/t16_engine/reversibility_solver.py)） | 采用归档真实 `shareStep` 与派生 `gMax`；外向有理区间 4 轮精度加倍（`32→64→128→256`，跨界报 `WEI_INTERVAL_AMBIGUOUS`）；严格三分 `cover_zero_sufficient`（仅充分校验）、`path_backward_necessary [K_lo, K_hi]`（三值 `OK/FAIL/AMBIGUOUS`）与 `obstruction_low_seed_lower`；拆清 `ceil(intervention_delay_days / step_days)` 与 `b1c_notice_days`；输出严格三栏隔离 `独 ⊭` |
 

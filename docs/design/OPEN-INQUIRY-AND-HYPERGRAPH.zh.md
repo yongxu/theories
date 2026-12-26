@@ -8,8 +8,8 @@
 
 ## 一、收窄边界（保留底座，冻结玩具续写）
 
-- [`CONCERN-AND-REVISION.zh.md`](CONCERN-AND-REVISION.zh.md#L5-L7)：顶部补冻结说明，关闭后续续写，将 `empirical/agents/concern-contrast/` 归档为历史说明材料，并明示人工自然交接样本仍为 `0`。
-- [`UNFORESEEN.zh.md`](UNFORESEEN.zh.md#L59)：在 §2 补充封闭有限图与零容量单调假设说明（[`Lineage.lean`](../../formal/Dao/Alignment/Theory/Lineage.lean#L312) `residualIff` / `withstandsIff`），将 §4 [`mirror/local_return.py`](../../mirror/local_return.py)（255 态一维自动机）与 §5 [`wen/bridges/replay_routes.py`](../../wen/bridges/replay_routes.py)（依赖未撤 `VerdictKernel` 与 3 张硬编码图的构建冒烟检查）明确降级为说明性检查，不再作为演化再生实证。
+- [`CONCERN-AND-REVISION.zh.md`](../notes/CONCERN-AND-REVISION.zh.md#L5-L7)：顶部补冻结说明，关闭后续续写，将 `empirical/agents/concern-contrast/` 归档为历史说明材料，并明示人工自然交接样本仍为 `0`。
+- [`UNFORESEEN.zh.md`](../notes/UNFORESEEN.zh.md#L59)：在 §2 补充封闭有限图与零容量单调假设说明（[`Lineage.lean`](../../formal/Dao/Alignment/Theory/Lineage.lean#L312) `residualIff` / `withstandsIff`），将 §4 [`mirror/local_return.py`](../../mirror/local_return.py)（255 态一维自动机）与 §5 [`wen/bridges/replay_routes.py`](../../wen/bridges/replay_routes.py)（依赖未撤 `VerdictKernel` 与 3 张硬编码图的构建冒烟检查）明确降级为说明性检查，不再作为演化再生实证。
 - [`mirror/README.md`](../../mirror/README.md#L225)：明确 `lineage`、`inquiry`、`renewal`、`replies`、`choice_examples` 为封闭有限表计算器，Python↔Lean 形式等价尚未证明。
 
 ---

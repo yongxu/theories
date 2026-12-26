@@ -134,7 +134,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror report
 
 ---
 
-[Edit the cases](../docs/design/REASON-IN-USE.zh.md#try) in the local workbench and replace the sample path with the exported file. The `reading` command rebuilds both readers from the inputs. A conflicting pair is decisive within that table. A working table lookup still leaves the external evidence at `UNMAPPED_YET`. Replay uses the original signals, even if they can no longer be obtained.
+[Edit the cases](../docs/notes/REASON-IN-USE.zh.md#try) in the local workbench and replace the sample path with the exported file. The `reading` command rebuilds both readers from the inputs. A conflicting pair is decisive within that table. A working table lookup still leaves the external evidence at `UNMAPPED_YET`. Replay uses the original signals, even if they can no longer be obtained.
 
 The [rehearsal example](../wen/web/response-rehearsal.json) uses `dao-response-v1`. Both tables supply an ordered menu of `actions` with an ID and label. Each row replaces `answer` with `ok`, keyed by every action ID. Use `true` for feasible, `false` for ruled out and `null` for unknown. Only the input travels with the file.
 
@@ -146,7 +146,7 @@ With `response --choices`, keep the same question, observer, scope, cases and ac
 
 - `lost` and `gained` each report whether a difference exists. A witness includes a complete policy and one rejected case or two cases that now look alike. `same` includes two empty sets. `mixed` keeps losses and gains separate.
 - Each blank action entry can vary independently across both tables. If this affects a direction, its `exists` is null. Missing visible readings or mismatched cases leave the comparison open.
-- On a definite loss, `restore` tries to preserve **all guaranteed old choices** by adding fully recorded columns to the current readings. `--json` includes every inclusion-minimal set when this works. Availability, cost, permission and external meaning need independent checks. [Replay 27 historical citations and try a shorter handoff](../docs/design/CONCERN-AND-REVISION.zh.md#keep-choices).
+- On a definite loss, `restore` tries to preserve **all guaranteed old choices** by adding fully recorded columns to the current readings. `--json` includes every inclusion-minimal set when this works. Availability, cost, permission and external meaning need independent checks. [Replay 27 historical citations and try a shorter handoff](../docs/notes/CONCERN-AND-REVISION.zh.md#keep-choices).
 
 The operational thermometer uses its own input format. A missing or null entry in `ok_actions_by_state` leaves that state’s list unknown. An explicit empty list rules out all options for that state. A probe can change which states matter, so the check runs again on the reported successors.
 
@@ -180,12 +180,12 @@ PY
 
 `--examples` uses a complete source table to plan the fewest complete demonstrations that test preservation against any recipient with independent groups, row permissions and identical choices for identical readings. Each objection rules out a row action or requires two rows to agree. The `common` result gives the shared choices through a new covering set. The receiver must report faithfully under fixed conditions. Shared budgets can break this inference.
 
-An optional action ID such as `copy` requests a recombination. If it fails, the first accepted example, when available, supplies a fallback. This separate revision can only keep or revert each proposed action. Add `--json` for individual objections and rules compiled using the current readings. See [the proof, limits and replay](../docs/design/CONCERN-AND-REVISION.zh.md#choice-examples).
+An optional action ID such as `copy` requests a recombination. If it fails, the first accepted example, when available, supplies a fallback. This separate revision can only keep or revert each proposed action. Add `--json` for individual objections and rules compiled using the current readings. See [the proof, limits and replay](../docs/notes/CONCERN-AND-REVISION.zh.md#choice-examples).
 
 <a id="replies"></a>
 ## 对方只说能或不能，下一次问什么？
 
-`mirror replies` 不接收对方的读数表。它取一份完整原表 `before`、一份原表可行的退路 `base`、一串按实际提问顺序留下的答复 `replies`。先确认退路，再问整份提议。下面复算[同一批引文](../docs/design/CONCERN-AND-REVISION.zh.md#binary-feedback)。只给全重读获准、两份旧示范都被拒的记录。看敞镜接下来选哪一问。
+`mirror replies` 不接收对方的读数表。它取一份完整原表 `before`、一份原表可行的退路 `base`、一串按实际提问顺序留下的答复 `replies`。先确认退路，再问整份提议。下面复算[同一批引文](../docs/notes/CONCERN-AND-REVISION.zh.md#binary-feedback)。只给全重读获准、两份旧示范都被拒的记录。看敞镜接下来选哪一问。
 
 ```sh
 record=$(mktemp)
@@ -240,7 +240,7 @@ python3 -B -m mirror inquiry --input-json "$record" --json
 - `initial` 给出候选和**起初**的真假。每个状态须列同一组操作，每个操作至少一个「可见答复、操作后状态」对。拒答、超时、失去权限等后果须明写。同答的分支会合并，同一后继仍可带着相反的初始判断。
 - `possible` 时，`depth` 是最少能保证的最坏问数。`nodes` 从 0 开始，按 `ask` 和 `follow` 查到 `answer`。`first` 逐个列首问的最坏总问数，不能保证的为 `null`。
 - `blocked` 时，`trap` 给每一问列一条仍可能分不清的答复及后继编号。`pairwise` 另查预先缩到任一对相反候选时，是否每对都有办法。`evidence` 分别列能确证「是」或「否」的一条最短记录，空对象表示两种答案都无从确证。能遇到一条记录，和能保证得到它，分开看。
-- [实现](inquiry.py)默认最多展开 4096 个信息状态。主问题超限报 `unknown`，仅逐对复核超限则 `pairwise` 为 `null`。详见[判据与适用范围](../docs/design/INQUIRY-BOUNDARY.zh.md#finite)和[独立小表对照](tests/test_inquiry.py)。模型是否漏掉现场的问法或后果，要另查。
+- [实现](inquiry.py)默认最多展开 4096 个信息状态。主问题超限报 `unknown`，仅逐对复核超限则 `pairwise` 为 `null`。详见[判据与适用范围](../docs/notes/INQUIRY-BOUNDARY.zh.md#finite)和[独立小表对照](tests/test_inquiry.py)。模型是否漏掉现场的问法或后果，要另查。
 
 <a id="renewal"></a>
 ## 答完这一题，下一题还能查吗？
@@ -267,7 +267,7 @@ python3 -B -m mirror renewal --input-json "$record" --json
 - `dao-renewal-v1` 沿用[单题格式](#inquiry)的 `question`、`initial`、`states`，另加 `handoff`。每个状态都要列出正确提交后的所有「可见消息、下一状态、新题真假」三元组，例如 `{"spent":[["新件","spent",false],["新件","spent",true]]}` 表示仪器已坏，新件的真假依然都可能。同一消息下合并可能性。问中保留旧题真假，提交后才换新题。接手者须能接续旧信息状态，单给上一题答案未必够。
 - `once` 是只求答对本题的最少最坏问数，办不到为 `null`。`renewable` 表示可以持续作答，`depth` 为保持此保证的首轮最少最坏问数。`limited` 的 `rounds` 是最多保证多少轮，`depth` 为 `null`。`first` 逐一报告先问各项后能保多少轮。轮数为 `null` 表示不限轮次。展开超过 4096 个信息状态返回 `unknown`。
 - 复核策略从 `nodes[0]` 开始。按 `ask` 发问，沿 `probes[问法][收到的答复]` 找下一编号。按 `answer` 提交后，沿 `handoff[收到的消息]` 换题。轮数保证相同的问答步上 `level` 严格下降。若后继可保更多轮，会按更高保证重算，不能把有限节点的 `level` 当成整条路径的问数上限。保零轮时没有保证做法。
-- `possible` 供核对同一公开记录背后仍有哪些「状态、真假」组合，实际行动者看不到哪一项为真。此处假设表已包含所有影响未来的条件，所有列出的后果均按最坏情况处理。详见[数学判据、反例和原件](../docs/design/RENEWING-INQUIRY.zh.md)及[逐节点检验](tests/test_renewal.py)。
+- `possible` 供核对同一公开记录背后仍有哪些「状态、真假」组合，实际行动者看不到哪一项为真。此处假设表已包含所有影响未来的条件，所有列出的后果均按最坏情况处理。详见[数学判据、反例和原件](../docs/notes/RENEWING-INQUIRY.zh.md)及[逐节点检验](tests/test_renewal.py)。
 
 <a id="lineage"></a>
 ## 来不及预警，哪些起点能接续？
@@ -292,7 +292,7 @@ python3 -B -m mirror.local_return
 
 - 最多 16 型、32 个冲击标签。`initial` 先经过 `prepare` 拍。每轮按 `shocks` 在所有地点同时去掉列明的各型，再走 `gap` 拍，下一轮任一标签均可出现。拍数取 0 至 100 的整数。`gap` 也可为与冲击同键的对象，给每个标签不同的拍数，同一损失可以列成不同标签。例如 `{"甲":2,"乙":3,"丙":2,"丁":3}`。允许消失的一型在本轮被别型重生。若要模拟永久损失，从起点、菜单和各行中一同撤去。
 - `failure` 给当前起点最短的致空经过。`[]` 指准备结束时已空。`kind=exact` 时 `null` 表示没有这种经过。`cost` 是另选起点的最低初始总成本，各型单价为正整数，不计维持代价。`founders` 给出一组最优起点，两项均为 `null` 表示全选也不够。
-- `requirements` 每行给出一条冲击串及能在该串后留有后代的起点。所选各型须与每行相交。逆推超过 4096 个集合，返回 `unknown`，未发现致空经过不构成保证。[原理与限度](../docs/design/UNFORESEEN.zh.md#founders) · [正向对照](tests/test_lineage.py)。`mirror.local_return` 另算[邻位须共同作用的例子](../docs/design/UNFORESEEN.zh.md#site)，不借用单个祖先判据。
+- `requirements` 每行给出一条冲击串及能在该串后留有后代的起点。所选各型须与每行相交。逆推超过 4096 个集合，返回 `unknown`，未发现致空经过不构成保证。[原理与限度](../docs/notes/UNFORESEEN.zh.md#founders) · [正向对照](tests/test_lineage.py)。`mirror.local_return` 另算[邻位须共同作用的例子](../docs/notes/UNFORESEEN.zh.md#site)，不借用单个祖先判据。
 - **封闭有限表边界（`lineage` 及 `inquiry` / `renewal` / `replies` / `choice_examples` 共用）：** 以上命令均为封闭有限表上的确定性诊断计算器（如 `lineage` 限 ≤16 型、≤32 个冲击标签；`inquiry`、`renewal`、`lineage` 均设 4096 状态搜索上限），**不能**刻画菜单外的新变体/新问法生成，也**不**计入有限承载力下的容量竞争。各 Python 计算器仅由有限小表单元测试对照，**尚未证明**与对应 Lean 定理形式等价。
 
 ## 一份证据值不值得留到下一次？

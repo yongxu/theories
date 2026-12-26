@@ -803,8 +803,8 @@ class ValidationAndHygieneTests(unittest.TestCase):
         self.assertIsNotNone(bad_resp)
         self.assertTrue("error" in bad_resp or bad_resp.get("result", {}).get("isError"))
 
-        # Confirm MCP tool count remains 16 and inputSchema explicitly forbids extra properties.
-        self.assertEqual(len(mcp_server.MCP_TOOLS), 16)
+        # Confirm MCP tool count matches registered tools (19) and inputSchema explicitly forbids extra properties.
+        self.assertEqual(len(mcp_server.MCP_TOOLS), 19)
         meta_tool = next(
             t for t in mcp_server.MCP_TOOLS if t["name"] == "mirror_meta_revision_check"
         )

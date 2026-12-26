@@ -35,7 +35,7 @@ Consequently, the tens of thousands of disyllabic compounds in modern Chinese co
 
 ## 2. The Four-Scale Cross-Layer Architecture of the Chinese Symbolic System (`Scale 0 → Scale 3`)
 
-On the current `main` branch, the path from strokes and radicals to machine-verifiable statements now closes into a four-scale ladder (see [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) and [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](../../design/chinese-compound-dynamics/COMPOUND-DYNAMICS-SYSTEM.zh.md)):
+On the current `main` branch, the path from strokes and radicals to machine-verifiable statements now closes into a four-scale ladder (see [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) and [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](../../design/COMPOUND-DYNAMICS-SYSTEM.zh.md)):
 
 ```mermaid
 flowchart TB
@@ -220,6 +220,6 @@ Instead of taking the path of elaborate inflectional morphology, Chinese forged 
 ## Appendix · Master Index of Machine-Checked Anchors and Reproducible Entry Points
 
 - **Zero-Axiom Lean 4 Formal Core:** [`formal/Dao/Core/Extensions/CompoundDynamics.lean`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) · [`formal/Dao/Core.lean`](../../../formal/Dao/Core.lean) · [`formal/Dao/Test/Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)
-- **Four-Scale Specs and Architecture Docs:** [`wen/spec/kangxi_214_operators.json`](../../../wen/spec/kangxi_214_operators.json) · [`wen/spec/slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) · [`wen/spec/compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) · [`wen/spec/wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) · [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](../../design/chinese-compound-dynamics/COMPOUND-DYNAMICS-SYSTEM.zh.md)
+- **Four-Scale Specs and Architecture Docs:** [`wen/spec/kangxi_214_operators.json`](../../../wen/spec/kangxi_214_operators.json) · [`wen/spec/slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) · [`wen/spec/compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) · [`wen/spec/wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) · [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](../../design/COMPOUND-DYNAMICS-SYSTEM.zh.md)
 - **Pre-Registered Empirical Corpus Audit (`CCD1`):** [`PROTOCOL.md`](../../../empirical/linguistic/chinese-compound-dynamics/PROTOCOL.md) · [`corpus_compounds_v1.json`](../../../empirical/linguistic/chinese-compound-dynamics/corpus_compounds_v1.json) · [`run_audit.py`](../../../empirical/linguistic/chinese-compound-dynamics/run_audit.py) · [`results.json`](../../../empirical/linguistic/chinese-compound-dynamics/results.json) · [`RESULTS.md`](../../../empirical/linguistic/chinese-compound-dynamics/RESULTS.md)
 - **Machine-Checked Citation Manifest & Verifier:** [`citations.json`](citations.json) · [`verify_citations.py`](verify_citations.py)

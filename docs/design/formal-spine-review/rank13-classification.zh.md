@@ -5,7 +5,7 @@
 > **为什么做。** 审阅稿 [`SPINE-REVIEW.zh.md`](SPINE-REVIEW.zh.md) 9.9 留下一问：Rank 1–3（`Dao.Analysis`、`Dao.Learning`、`Dao.Alignment`）算不算主干。按层整体回答有两种错法：整层算主干，会逼出名义的桥；整层退为应用库，会扔掉已有的真桥。所以改为逐条判断一条定理有没有**由证明**接到 Rank 0（`Dao.Core`）上。这份清单就是逐条判断的结果。是否、以及怎样据此定主干，由 Ren 决定。
 >
 > **怎么来的。**
-> 1. 〔机械〕从已编译的环境抽出每个 `Dao.*` 常量在陈述和证明里引用的常量（[`tools/depgraph_with_private.lean`](tools/depgraph_with_private.lean)，比审阅时的工具多收了私有声明），再由 [`tools/classify_rank13.py`](tools/classify_rank13.py) 算出每条定理的证明是否触到 Core、触到哪些 Core 定理（`Core.Arithmetic` 与 `Core.Meta` 的辅助引理不算，只触到两条边界定理的另记）、`@[refines]` 的目标是否在依赖闭包里。全部 747 条 Rank 1–3 定理（不含私有）的机械数据在 [`rank13/mechanical.json`](rank13/mechanical.json)。
+> 1. 〔机械〕从已编译的环境抽出每个 `Dao.*` 常量在陈述和证明里引用的常量（[`tools/depgraph_with_private.lean`](../../../history/design-archive/formal-spine-review/tools/depgraph_with_private.lean)，比审阅时的工具多收了私有声明），再由 [`tools/classify_rank13.py`](tools/classify_rank13.py) 算出每条定理的证明是否触到 Core、触到哪些 Core 定理（`Core.Arithmetic` 与 `Core.Meta` 的辅助引理不算，只触到两条边界定理的另记）、`@[refines]` 的目标是否在依赖闭包里。全部 747 条 Rank 1–3 定理（不含私有）的机械数据在 [`rank13/mechanical.json`](rank13/mechanical.json)。
 > 2. 〔读码〕要读的 186 条：所有"公开"的（带柱或 refines 标签，或被《文》锚点登记表、论文 `citations.json`、`formal/README` 点名，共 144 条），加上证明直接用到 Core 定理而未公开的 42 条。三位只读读者各读一层，逐条读陈述与证明，按下面的判据归类（读者说明书：[`rank13/reader-brief.md`](rank13/reader-brief.md)）。机械上完全不触 Core 的公开定理只读陈述与 docstring。
 > 3. 〔跨模型复核〕读者判为辨认、提升、差一步的 40 条，由 Codex Astra（high，只读）独立重读（说明书：[`rank13/check-brief.md`](rank13/check-brief.md)）。同意 22 条，改判 18 条。
 > 4. 分歧由本稿裁决，每条的读者判词、Astra 判词、最终类别与理由都在 [`rank13/classification.json`](rank13/classification.json)。

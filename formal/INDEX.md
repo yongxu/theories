@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `362`
-- Axiom tiers: `242` strict `#[]`, `0` legacy `.injEq` exempt, `99` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `93` `spine`, `249` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `365`
+- Axiom tiers: `242` strict `#[]`, `0` legacy `.injEq` exempt, `102` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `93` `spine`, `252` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `256` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -287,6 +287,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Geometry.RenouNetwork`](Dao/Analysis/Geometry/RenouNetwork.lean) | Independent-Source Bell Network Separation (Renou et al., 2021) | `renouComplexStrictlyBeatsEveryRealNetwork` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.ReturnDimension`](Dao/Analysis/Geometry/ReturnDimension.lean) | When a return experiment selects three directions | `dimension` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.SignalDimension`](Dao/Analysis/Geometry/SignalDimension.lean) | How many events can be distinguished by sending and receiving? | `capacity` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.SubspaceNonConcentration`](Dao/Analysis/Geometry/SubspaceNonConcentration.lean) | Finite-Dimensional Subspace Non-Concentration, Deletion Resilience & Iterative Residual Coverage | `nonConcentratedImpliesFrameLowerBound` | Mathlib 3-ax | — | extension | — |
 
 ### R1 Analysis · Logic
 
@@ -360,6 +361,7 @@ that the header does not name one yet.
 | [`Dao.Learning.Neural.EoSHypocoerciveTube`](Dao/Learning/Neural/EoSHypocoerciveTube.lean) | Multi-Eigenvalue EoS Hypocoercive Tube and Escape Wall | `multiEosDiscreteHypocoerciveContraction`, `multiEosCrossModeHardeningEscapeWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.GenesisChain`](Dao/Learning/Neural/GenesisChain.lean) | Unified Genesis Mechanism Chain: Symmetry Breaking, Spectral Discovery, and Cheeger Blanket Condensation | `symmetryBreakDrivesEquivariantBlanketCondensation`, `spectralDiscoveryToTrackingChain`, `tripleNoFreeGenesisWalls`, `genesisChainConcreteWitness` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.GenesisChainGeneralizations`](Dao/Learning/Neural/GenesisChainGeneralizations.lean) | Generalized Multilinear Moment Ladder: Arbitrary Order `k` and `O(d)` Rotation Invariance | `orderKMomentOrthogonalInvariant`, `orderKPlusOneOddParityBlind`, `orderKMomentRecoversRotatedMultilinear`, `orderTwoMomentNonZeroOnConstantRepeated`, `rotatedOrderDRecoveryWithLeCamFloor` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.NonConcentratedSpectralDiscovery`](Dao/Learning/Neural/NonConcentratedSpectralDiscovery.lean) | Anisotropic Non-Concentrated Spectral Discovery (`Q14-Mechanism`: Beyond Covariance Isotropy) | `nonConcentratedBilinearEnergyLowerBound` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.NonlinearSpectralDiscovery`](Dao/Learning/Neural/NonlinearSpectralDiscovery.lean) | Rotation-Invariant Nonlinear Spectral Discovery and Finite-Sample Ladder Walls | `secondOrderSteinRotateLaw`, `secondOrderSteinBilinearOfIsotropic4`, `steinRank2OpOrthogonalInvariant`, `finiteSampleChebyshevNCrit`, `degreeDHypercubeLeCamSampleFloor`, `driftVelocityCadenceOutrunsGapMargin` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.ResidualAndNorm`](Dao/Learning/Neural/ResidualAndNorm.lean) | Residual Streams, RMSNorm, AdamW and Edge of Stability | `preRmsNormSphereInvariance`, `edgeOfStabilityInstabilityWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.ResidualReadout`](Dao/Learning/Neural/ResidualReadout.lean) | When can a preserved difference become visible? | `preservesDifferenceIffResidual`, `sameAllIffPeriod` | Mathlib 3-ax | — | extension | — |
@@ -416,6 +418,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Quantitative.ContactHistory`](Dao/Alignment/Quantitative/ContactHistory.lean) | Can identical workers acquire different responses to the same failure? | `learns` | Mathlib 3-ax | — | extension | `narrowed` |
 | [`Dao.Alignment.Quantitative.ContextualProgress`](Dao/Alignment/Quantitative/ContextualProgress.lean) | Can an inquiry guarantee progress without identifying the situation? | `progressIff` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.MarketRegimeDynamics`](Dao/Alignment/Quantitative/MarketRegimeDynamics.lean) | Parameterized market regime dynamics | `projected_recovery_and_actual_failure` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Alignment.Quantitative.NonConcentratedAuditors`](Dao/Alignment/Quantitative/NonConcentratedAuditors.lean) | Non-Concentrated Multi-Auditor Coverage, Capture Resilience & Two-Stage Residual Walls | `nonConcentratedRosterSeparatesUnknownRisk` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | When can one extra number recover a projected score? | `exactIff` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.ReflectiveAgency`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | Finite graph isolation, diagonal gaps, and bounded decision models | `threeCutValuationInvariance` | Mathlib 3-ax | 4× `mathlib_zero_axiom` | spine | `nanoda-v3` |
 

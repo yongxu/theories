@@ -42,7 +42,7 @@
 
 [`Closed R P`](../formal/Dao/Core/Kernel/Observation.lean) 要求从 `R x y` 与 `P x` 推出 `P y`。若 `R` 是「读数相同」，两边可以互换。回到原池，问从这里出发是否无论怎样走池中始终有水：`lull` 与 `ebb` 读数相同，前者始终有水，后者可以干涸。这一对构成 `FiberSplit`，足以排除任何只凭当下读数、既可靠又完整的判断。一般的有向关系只给单向约束。
 
-- **补消息。** [`FiniteReading.solve`](../formal/Dao/Core/Kernel/FiniteReading.lean) 在所列行上为真假问题给出一对同读异答的行，或一套逐行答对、对未见读数不作答的程序。`extraIff` 说明额外消息恰须分开哪些对。试着[补上作者漏掉的一行](design/REASON-IN-USE.zh.md#try)。
+- **补消息。** [`FiniteReading.solve`](../formal/Dao/Core/Kernel/FiniteReading.lean) 在所列行上为真假问题给出一对同读异答的行，或一套逐行答对、对未见读数不作答的程序。`extraIff` 说明额外消息恰须分开哪些对。试着[补上作者漏掉的一行](notes/REASON-IN-USE.zh.md#try)。
 - **继续推演。** 给定确定的更新 `next` 和为每个读数选好代表的截面，存在直接更新读数的商函数，当且仅当同读数遇同一动作后仍同读（[`realizedQuotientExistsIff`](../formal/Dao/Core/Kernel/Observation.lean)）。若两种更新都不读另一分量，`unreadCourse` 另需相同初始份额、规则与读取时序，才推出两者始终相同。
 - **追问成功的代价。** [`leastOfRoom`](../formal/Dao/Core/Kernel/Observation.lean) 假设被计入的各项全不降且至少一项上升就算更优。若任一其余项还能取得更低的可行值就有上述改进（`Room`），那么没有更优可行替代的结果，在每个其余项上都已低到不能再低。`lockedStays` 另需规则预序、`Raises`、`ReadsShare`、偏好向上封闭及锁定已经发生，才能推出锁定保持。
 - **验 ⊭（有限日志）。** 固定容许轨迹类与时刻。若此刻前缀相同，此后一条安全、一条不安全，从不误报的警报就会漏过坏轨迹。在安全性对双重否定稳定时，[`exactRange`](../formal/Dao/Core/Kernel/FiniteLog.lean) 给出精确前缀证书存在的充要条件——即没有这样的分裂（`splitPassesBad`）。此处证书是 `Q → Prop`，可执行警报还需另行构造。
@@ -51,7 +51,7 @@
 
 <a id="information"></a>
 
-**读数相同还能差多少？** [有限情形的信息缺口](../formal/Dao/Analysis/Decision/InformationGap.lean)把同答接到概率上：固定先验，给定来源后独立产生消息与待问结果。同一消息下所有正概率来源给出相同结果分布，当且仅当消息保住了关于结果的全部互信息，也当且仅当任意两项按结果计酬的选择都不损失最优收益。逐一拿有限后续的答案来问，且消息确定、来源满支撑时，回到 `ExactSummary`；删去满支撑，零概率来源在精确同答里仍可能要紧。[未来证据](../formal/Dao/Analysis/Decision/FutureEvidence.lean)进一步把选择放在下一次取样之前：固定两种解释、完整记录和交接方法，后来者少收到的平均对数证据可拆成选实验的损失与交接的损失，只看末端分布分不出两者（见 [`sameDelivery` 与保存反例](design/INFORMATION-AND-TIME.zh.md#integration)）。
+**读数相同还能差多少？** [有限情形的信息缺口](../formal/Dao/Analysis/Decision/InformationGap.lean)把同答接到概率上：固定先验，给定来源后独立产生消息与待问结果。同一消息下所有正概率来源给出相同结果分布，当且仅当消息保住了关于结果的全部互信息，也当且仅当任意两项按结果计酬的选择都不损失最优收益。逐一拿有限后续的答案来问，且消息确定、来源满支撑时，回到 `ExactSummary`；删去满支撑，零概率来源在精确同答里仍可能要紧。[未来证据](../formal/Dao/Analysis/Decision/FutureEvidence.lean)进一步把选择放在下一次取样之前：固定两种解释、完整记录和交接方法，后来者少收到的平均对数证据可拆成选实验的损失与交接的损失，只看末端分布分不出两者（见 [`sameDelivery` 与保存反例](notes/INFORMATION-AND-TIME.zh.md#integration)）。
 
 **同一组检验，换到文字这一边。** 上面问两个处境何时不必分开，[`alikeIffReplaceable`](../formal/Dao/Core/Kernel/Expression.lean#L70) 问两段文何时不必分开。不论读者处在什么处境、后面接什么都同答，恰好等于在任何一篇里都能互换。顺着定义往下追若总能追到根，都从头往下一个字一个字读、守同样的定义、对根的看法又一致的读者，对一切篇章都一致（[`sharedVocabulary`](../formal/Dao/Core/Structure/Vocabulary.lean#L136)）。加上概率，只要听者没有把会发生的事当成绝不可能，他的平均意外就恰好分成世界未定、话里漏掉、听者读错三项（[`threeParts`](../formal/Dao/Analysis/Decision/ListenerLoss.lean#L83)）。这几件事合起来怎样说明理解、压缩、语言和智能，见[《什么是智能》第 2 节](papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md#one-account)。
 
@@ -192,7 +192,7 @@
 
 **能到达，谁能选到？** [`Can`](../formal/Dao/Core/Kernel/Guarantee.lean) 要求先选定一个可用动作，且它的每个可能结果都合格；`transfersIff` 刻画正性语言中全部最大不动点保证可迁移的条件。在[反例](../formal/Dao/Core/Communication/CrossModelResourceControl.lean)中，成功与陷阱成了同一动作的两个结果——逐路径找见证不能替代事先选定动作。选择受限于所知时，见[接力](../formal/Dao/Core/Kernel/Handoff.lean)与[共同读出](../formal/Dao/Core/Kernel/CommonReading.lean)。
 
-**读数够不够选一个动作？** 三扇门，每次封一扇：任意两种情形都有一扇共同开着的门，三种合在一起却没有。给每个候选动作挑一条否决记录，合成一组反例。在有限表、可判定条件与可判等信号下，凭信号能选出可行动作，当且仅当每组反例里至少有两行信号不同；追加消息时，只剩原先同读的反例需要拆开。见 [`FiniteResponse`](../formal/Dao/Core/Kernel/FiniteResponse.lean) 的 `repairIff`、`sharp` 与[哪一次才要追问](design/REASON-IN-USE.zh.md#finite-actions)。
+**读数够不够选一个动作？** 三扇门，每次封一扇：任意两种情形都有一扇共同开着的门，三种合在一起却没有。给每个候选动作挑一条否决记录，合成一组反例。在有限表、可判定条件与可判等信号下，凭信号能选出可行动作，当且仅当每组反例里至少有两行信号不同；追加消息时，只剩原先同读的反例需要拆开。见 [`FiniteResponse`](../formal/Dao/Core/Kernel/FiniteResponse.lean) 的 `repairIff`、`sharp` 与[哪一次才要追问](notes/REASON-IN-USE.zh.md#finite-actions)。
 
 **什么时候还来得及？** [小湖](../formal/Dao/Core/Models/LandedCatch.lean)第二网后还剩一对亲鱼，收船却要再损失一尾；要留下那一对，最晚第一网后就得收船。[`Deadlines`](../formal/Dao/Core/Dissipation/Deadlines.lean) 用 `CutAt.turnInTimeIff`、`CutAt.lateTurnFails`、`NoReturnAt.recoverableIff` 刻画单调耗用下的最晚回头时刻，并在 `monitorVerdictNeverTrue` 与 `monitorPlantEarlySavesVsBlindCollapse` 中连接前缀监控与早停控制；另见 [`BeliefFilter.deadlineIrreversibleWitness`](../formal/Dao/Core/Kernel/BeliefFilter.lean)；看见和行动各要几步才到时，见第 4 章的 [`mustBeInTime`](#looking-back)。
 
@@ -227,7 +227,7 @@
 - **树形充分性：** [`acyclicOverlapGlues`](../formal/Dao/Core/Structure/GluingObstruction.lean)（Freuder 1982）在有根树序 `FiniteTreeOrder` 下，只要根域非空、每条父→子边可串行扩展，便构造出落在各顶点域内、且沿每条父→子边相容的赋值（`TreeGlobalSection`，零选择公理）。树外的约束不在检查之列，因此这还不是 `GlobalSection`。`acyclicOverlapGluesGlobal` 另加前提 `SupportedOnTree` 才得到 `GlobalSection`：在各顶点域上，自身相容、沿树边的相容关系对称，且不同又不相邻的顶点之间没有约束。`droppingRootNonemptyBreaksGluing`、`droppingParentLtBreaksTreeConclusion` 与 `droppingSerialExtBreaksGluing` 各破坏树定理的一项前提，结论随即失败；`xorFin3DropsOnlyOff` 只删去 `SupportedOnTree` 的树外一条。`treeSectionWithoutGlobalSection` 保留全部前提，树上的结论也仍成立，说明的是多一条闭合边就可能排除 `GlobalSection`。
 - **环路与和乐不动点：** `cycleGluesIffHolonomyFixpoint` 证明确定性有限环存在全局解，当且仅当绕环复合变换存在一个**全部中间迭代都留在顶点域内**的不动点（删去域内保持即失败，见 `holonomyFixpointWithoutDomainStayInsufficient`）。
 - **三方 XOR 与 Möbius 扭转：** `threePartyXorCycleObstruction` 展示三名 `Bool` 代理两两不等的环：任意 2/3 子集都有解，三方合在一起无解；经奇偶规范映射恰好落回 [`mobiusTricycleLocallyValidNoGlobal`](../formal/Dao/Core/Structure/HorizonAtlas.lean)。
-- **不对称可见性（`§10`）：** `asymmetricVisibilityIntersectionWitness` 形式化 [数学方向 §10](design/MATHEMATICAL-DIRECTION.zh.md) 的 4 情境双代理表：共同可见时 2 条消息可成；向代理 2 隐藏后，2 条消息失败、3 条消息在 `a2 ∈ {0, 1}` 下皆可；若先按情境取交再分组，则会产生假阳性。
+- **不对称可见性（`§10`）：** `asymmetricVisibilityIntersectionWitness` 形式化 [数学方向 §10](notes/MATHEMATICAL-DIRECTION.zh.md) 的 4 情境双代理表：共同可见时 2 条消息可成；向代理 2 隐藏后，2 条消息失败、3 条消息在 `a2 ∈ {0, 1}` 下皆可；若先按情境取交再分组，则会产生假阳性。
 - **1-bit 修复判据：** 复用 [`FiniteResponse`](../formal/Dao/Core/Kernel/FiniteResponse.lean)，`oneBitRepairsTableIff` 与 `binaryBitRestoresIff` 精确刻画何时额外共享 1 比特，便能使有限应答表有一条正确且无阻塞的应答规则。这几条说的是有限应答表，不是 `OverlapSystem` 或 `GlobalSection`：上面的 XOR 三角没有联合解，所以任何共享比特都修不好它（`noBitRepairsXor`）。`k3NoSingleBitRepair` 证明，对「每个状态只接受自己那个动作」的三状态表，1 比特不够；这里的 $K_3$ 是该表的冲突图，不是 XOR 三角。
 
 **开放接口契约、水平组合与运行中单次替换：[`OpenInterfaceContracts`](../formal/Dao/Core/Structure/OpenInterfaceContracts.lean)。** 与 `RecursiveUnit` 的多层尺度闭合相对，本模块给分离私有/边界端口的开放部件（`OpenComponent`）配以假定—保证契约（`InterfaceContract`），支持水平拼接（`OpenComponent.compose`、`composeContract`）及在单调耦合边界基质（`Rises`）上的闭环验证：在环境取用有界、观察测得跌破预警线、警报通道在沉默上限内可靠触发、适配后预算守住底线 `x_crit` 且预警与初始余量成立时，[`closeContractKernel`](../formal/Dao/Core/Structure/OpenInterfaceContracts.lean)（及水平组合版 `composeCloseInterchange`）推出永久 `ViabilityKernel`。异构部件按 `ContractRefines` 替换保持闭环安全（`replaceContractViable`、`replaceLeftViable`）；两阶段在线重写过程 `ReconfigProcess` 允许至多一次合规则的运行中单向替换并原样保留基质状态，全程守住当下阶段的 `closedGuard` 与 `ViabilityKernel`（`rewriteStepViable`）。四项边界须明示：① `ViabilityKernel` 是无进展要求的全称安全，`closedAdm` 要求容忍度 `tol` 对所有观测—警报对成立，收窄 `tol` 甚至死锁都可空满足安全；② `replaceContractViable` 只证充分、未称必要，且 `ContractRefines` 不要求保持 `tol`；③ `rewriteStepViable` 仅允许至多一次替换，且**不证明**满足 `cA'.K s' ∧ cA'.eta s' ≤ cA.eta st₁.2` 的目标态 `s'` 存在；④ 对比见证 `widenInterfaceHealsBlindness` 中，窄 `Unit` 接口的规则被迫每步各取 `≥ 1`（6 步从 `6` 跌至 `0`），而扩宽至 `< 8` 预警（起点 `6 < 8` 即触发）的部件同时被允许把取用降到 `0`（全程普遍容忍，无死锁空真）——因两侧取用权限不同，该定理**并不单独孤立**观测扩宽的因果效应。
@@ -386,12 +386,12 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 **形式证明之外仍须独立给出：** 水位表还能显示「稳定」，取水人却可能已经换了。谁有权取多少水、哪种损失算失败、谁能喊停，由[我们愿意承担的方向](../THEWAY.md)与当事人的实际处境决定；现实中哪些轨迹真的可能发生，回到[实测、反例与撤回记录](../empirical/TESTS.zh.md)查。
 
 - **模块定性与已知未统一项（详见[只读主干审计快照](design/formal-spine-review/SPINE-AUDIT-2026-12-22.zh.md)与[孤岛及服务器发布门禁收口档案](design/formal-spine-review/ISLANDS-AND-RELEASE-CLOSURE.zh.md)）：**
-  - **已分类登记的独立 Rank-1 领域分析模块**：在 <!-- auto:analysis_total -->75<!-- /auto:analysis_total --> 个 `Dao.Analysis.*` 叶/子模块中，<!-- auto:analysis_connected -->57<!-- /auto:analysis_connected --> 个传递连通至 `Dao.Core.*`，其余 **<!-- auto:analysis_standalone -->18<!-- /auto:analysis_standalone --> 个独立分析模块**（`Decision` 3 个：`DelayedQuestion`、`ReadBudget`、`TimelyReply`；`Dynamics` 11 个：`EligibilitySNR`、`FeedbackWeight`、`FieldNoether`、`LieAlgebraDynamics`、`NoetherConservation`、`PhaseResponse`、`RecentInput`、`ReciprocalResponse`、`SymmetryFlowBridge`、`SymplecticPoisson`、`WalkFeedback`；`Geometry` 3 个：`RenouNetwork`、`ReturnDimension`、`SignalDimension`；`Logic` 1 个：`AczelUniverse`）均已归类为 `extension`（零 `spine` 挂靠），并由 `formal/layers.toml` `[policy].standalone_analysis_modules` 与 `check_architecture.py` 双向强锁。其中 `Geometry` 3 个已被核心连通桥模块下游导入，`Logic.AczelUniverse` 已被核心连通的 `XingConsistency` 下游导入（用于在 `PureLiEnvWf 3` + `PureLiSigWf 3`〔以及直接核验器定理的额外 `SmallEnvSig1`〕前提下证明 `XingDesc*` 特定界定的纯 `WallMask.li`〔不含 `fix`〕受限 `Sort 0..3` 片段的相对一致性）；其余 14 个为连续物理、实数定量或 Bellman/延迟决策扩展，刻意不强行硬接回秩 0 核心（防假连接与借声望）。
+  - **已分类登记的独立 Rank-1 领域分析模块**：在 <!-- auto:analysis_total -->76<!-- /auto:analysis_total --> 个 `Dao.Analysis.*` 叶/子模块中，<!-- auto:analysis_connected -->58<!-- /auto:analysis_connected --> 个传递连通至 `Dao.Core.*`，其余 **<!-- auto:analysis_standalone -->18<!-- /auto:analysis_standalone --> 个独立分析模块**（`Decision` 3 个：`DelayedQuestion`、`ReadBudget`、`TimelyReply`；`Dynamics` 11 个：`EligibilitySNR`、`FeedbackWeight`、`FieldNoether`、`LieAlgebraDynamics`、`NoetherConservation`、`PhaseResponse`、`RecentInput`、`ReciprocalResponse`、`SymmetryFlowBridge`、`SymplecticPoisson`、`WalkFeedback`；`Geometry` 3 个：`RenouNetwork`、`ReturnDimension`、`SignalDimension`；`Logic` 1 个：`AczelUniverse`）均已归类为 `extension`（零 `spine` 挂靠），并由 `formal/layers.toml` `[policy].standalone_analysis_modules` 与 `check_architecture.py` 双向强锁。其中 `Geometry` 3 个已被核心连通桥模块下游导入，`Logic.AczelUniverse` 已被核心连通的 `XingConsistency` 下游导入（用于在 `PureLiEnvWf 3` + `PureLiSigWf 3`〔以及直接核验器定理的额外 `SmallEnvSig1`〕前提下证明 `XingDesc*` 特定界定的纯 `WallMask.li`〔不含 `fix`〕受限 `Sort 0..3` 片段的相对一致性）；其余 14 个为连续物理、实数定量或 Bellman/延迟决策扩展，刻意不强行硬接回秩 0 核心（防假连接与借声望）。
   - **已落实的 `layers.toml` 收紧与保留的长期重构项**：主干审计曾建议降级的 9 个叶模块已全部落为 `extension`。6 类平行原语家族（`Reach`/传递闭包、转移系统打包、商的存在性、写隔离/非干扰、裁决/结果类型、迭代算子）中，`SpineBus` 已收敛第 1、2、4 类的核心部分，**裁决类型统一格**与**迭代算子统一**仍未合并，按真实研究需要推进。
 - **其余层级各自带有独立前提：**
   - **分析层：** [信念综合](../formal/Dao/Analysis/Decision/BeliefSynthesis.lean)的 `finiteExecSynthesis` 另需有限载体、可判定性与穷尽动作表；[`anytimeVilleInequality`](../formal/Dao/Analysis/Decision/SequentialDetection.lean) 只给有限期限内的界；[散度](../formal/Dao/Analysis/Probability/Divergences.lean)里 `klDivDpi` 需 `AbsCont p q`，`donskerVaradhanBound` 另需 `AbsCont q π` 与 `β > 0`。
   - **学习层：** 从[离散关系模型丢失什么](../formal/Dao/Learning/Discrete/RelationalGenesis.lean)到[神经表征限制](../formal/Dao/Learning/Neural/CompressionAndGrokking.lean)都依赖具体更新规则；[`EoSHypocoerciveTube`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) 研究替代映射，跨层调用可从 [`Mechanistic`](../formal/Dao/Alignment/Bridges/Mechanistic.lean) 追起。
-  - **交班尺度上的四个交汇点：** [同读数保差](../formal/Dao/Learning/Neural/ResidualReadout.lean)、[WriteTrace](../formal/Dao/Analysis/Probability/WriteTrace.lean)、[DelayedQuestion](../formal/Dao/Analysis/Decision/DelayedQuestion.lean) 与 [LearnedReading](../formal/Dao/Alignment/Theory/LearnedReading.lean) 在[概念重发现笔记](design/REDISCOVERING-CONCEPTS.zh.md#findings)里相遇；代际交接见[生成与可跟随性](design/q14-q15-genesis-and-followability.zh.md#handoff-order)。
+  - **交班尺度上的四个交汇点：** [同读数保差](../formal/Dao/Learning/Neural/ResidualReadout.lean)、[WriteTrace](../formal/Dao/Analysis/Probability/WriteTrace.lean)、[DelayedQuestion](../formal/Dao/Analysis/Decision/DelayedQuestion.lean) 与 [LearnedReading](../formal/Dao/Alignment/Theory/LearnedReading.lean) 在[概念重发现笔记](notes/REDISCOVERING-CONCEPTS.zh.md#findings)里相遇；代际交接见[生成与可跟随性](design/q14-q15-genesis-and-followability.zh.md#handoff-order)。
 
 ### 归档边界与历史区分速记（只读指向）
 
@@ -406,7 +406,7 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
   - [`VCRademacher`](../history/pieces/learning-and-ml/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean) → `Becoming.FreeMass`：归档假设下的**单向**打散桥（非 `↔` 双向等价，逆向需另证）。
 - **`Q14` 保持开放：** 无预设菜单、电路或探针下的自主区分生成仍无正面解答；上述只读锚点仅标定已知边界，不替代正面解答。
 
-回到池边：如果你看见这张图里漏掉的一步，把它补上——哪条定理还适用，哪个旧判断已经失效，谁还来得及改？也可以换到[两块门牌，补一条别人能重放的记录](design/REASON-IN-USE.zh.md#try)。
+回到池边：如果你看见这张图里漏掉的一步，把它补上——哪条定理还适用，哪个旧判断已经失效，谁还来得及改？也可以换到[两块门牌，补一条别人能重放的记录](notes/REASON-IN-USE.zh.md#try)。
 
 ---
 

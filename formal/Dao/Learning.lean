@@ -11,13 +11,14 @@ import Dao.Learning.Neural.EoSHypocoerciveTube
 import Dao.Learning.Neural.SymmetrySplitting
 import Dao.Learning.Neural.SymmetrySplittingDynamics
 import Dao.Learning.Neural.NonlinearSpectralDiscovery
+import Dao.Learning.Neural.NonConcentratedSpectralDiscovery
 import Dao.Learning.Neural.GenesisChain
 import Dao.Learning.Neural.GenesisChainGeneralizations
 
 /-!
 # Learning Dynamics & Representational Obstructions Barrel (`Dao.Learning`, Rank 2)
 
-Re-exports all 15 `Dao.Learning` modules across 2 axiom-pure sub-namespaces:
+Re-exports all 16 `Dao.Learning` modules across 2 axiom-pure sub-namespaces:
 `Discrete` (`0`-axiom `Init`-only `#[]`) and `Neural` (Mathlib standard axioms, `0 sorryAx`).
 No module in `Dao.Learning` imports `Dao.Alignment`.
 -/
