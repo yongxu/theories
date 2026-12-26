@@ -24,6 +24,11 @@ helpers, and corresponding execution refinement lemmas.
 
 namespace Dao.Alignment.Runtime.VerdictWasmCuts
 
+-- Monomorphic list `++` eliminates quadratic/cubic `HAppend` + dot-notation postponement
+-- while elaborating to the exact same `HAppend.hAppend` term for `List`.
+local infixl:65 (priority := high) " ++ " =>
+  @HAppend.hAppend (List _) (List _) (List _) (@instHAppendOfAppend (List _) List.instAppend)
+
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Observation
 open Dao.Core.Structure.DynamicWriteGraph
@@ -2741,49 +2746,37 @@ theorem execEvalCutBodyOk (mod : WModule) (fuel nn pm anc ep op : Nat)
   have hWrite : execInstrs mod (f1 + 1) { stack := [], locals := ls22, mem := mCert } wasmEvalCutWriteOut =
       .normal { stack := [.i64 1], locals := ls22, mem := m7 } := by
     unfold wasmEvalCutWriteOut
-    change execInstrs mod (f1 + 1) { stack := [], locals := ls22, mem := mCert }
-        (([.localGet 5] ++ ([.localGet 20] ++ ([.i64Const 1] ++ ([.i64Eq] ++
-          ([.localGet 18] ++ ([.i64Const 1] ++ ([.i64Eq] ++ ([.i32And] ++
-          ([.ifElse (.val .i64) [.i64Const 1] [.i64Const 0]] ++ [.i64Store 0]))))))))) ++
-         ([.localGet 5] ++ ([.localGet 14] ++ [.i64Store 8])) ++
-         ([.localGet 5] ++ ([.localGet 15] ++ [.i64Store 16])) ++
-         ([.localGet 5] ++ ([.localGet 18] ++ [.i64Store 24])) ++
-         ([.localGet 5] ++ ([.localGet 21] ++ [.i64Store 32])) ++
-         ([.localGet 5] ++ ([.localGet 22] ++ [.i64Store 40])) ++
-         ([.localGet 5] ++ ([.localGet 0] ++ [.i64Store 48])) ++
-         [.i64Const 1]) = _
-    rw [execInstrsAppend, execInstrsAppend, execInstrsAppend, execInstrsAppend, execInstrsAppend, execInstrsAppend, execInstrsAppend]
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 20 _ h20_22]; dsimp only
-    rw [execInstrsAppend, execI64Const mod (f1 + 1) 1 _ (ltU64 1 rfl)]; dsimp only
-    rw [execInstrsAppend, execI64Eq mod (f1 + 1) cutOk 1 _ ls22 mCert hCutOkLt (ltU64 1 rfl)]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 18 _ h18_22]; dsimp only
-    rw [execInstrsAppend, execI64Const mod (f1 + 1) 1 _ (ltU64 1 rfl)]; dsimp only
-    rw [execInstrsAppend, execI64Eq mod (f1 + 1) (boolToNat allSafe) 1 _ ls22 mCert (boolToNatLtU64 _) (ltU64 1 rfl)]; dsimp only
     have hEqAll : natEq (boolToNat allSafe) 1 = allSafe := by cases allSafe <;> rfl
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 5] _ _ (execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 20] _ _ (execLocalGet mod (f1 + 1) 20 _ h20_22)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i64Const 1] _ _ (execI64Const mod (f1 + 1) 1 _ (ltU64 1 rfl))) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i64Eq] _ _ (execI64Eq mod (f1 + 1) cutOk 1 _ ls22 mCert hCutOkLt (ltU64 1 rfl))) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 18] _ _ (execLocalGet mod (f1 + 1) 18 _ h18_22)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i64Const 1] _ _ (execI64Const mod (f1 + 1) 1 _ (ltU64 1 rfl))) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i64Eq] _ _ (execI64Eq mod (f1 + 1) (boolToNat allSafe) 1 _ ls22 mCert (boolToNatLtU64 _) (ltU64 1 rfl))) ?_; dsimp only
     rw [hEqAll]
-    rw [execInstrsAppend, execI32AndBool mod (f1 + 1) (natEq cutOk 1) allSafe _ ls22 mCert]; dsimp only
-    rw [execInstrsAppend, execBoolToI64 mod (f1 + 1) cutIntact 1 0 _ ls22 mCert (ltU64 1 rfl) u64ModPos]; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i32And] _ _ (execI32AndBool mod (f1 + 1) (natEq cutOk 1) allSafe _ ls22 mCert)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.ifElse (.val .i64) [.i64Const 1] [.i64Const 0]] _ _ (execBoolToI64 mod (f1 + 1) cutIntact 1 0 _ ls22 mCert (ltU64 1 rfl) u64ModPos)) ?_; dsimp only
     rw [show cond cutIntact 1 0 = boolToNat cutIntact from rfl]
-    rw [execI64Store mod (f1 + 1) 0 op (boolToNat cutIntact) [] ls22 mCert m1 hOp32 (boolToNatLtU64 _) hSt1]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 14 _ h14_22]; dsimp only
-    rw [execI64Store mod (f1 + 1) 8 op wc [] ls22 m1 m2 hOp32 hWcLt hSt2]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 15 _ h15_22]; dsimp only
-    rw [execI64Store mod (f1 + 1) 16 op sh [] ls22 m2 m3 hOp32 hShLt hSt3]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 18 _ h18_22]; dsimp only
-    rw [execI64Store mod (f1 + 1) 24 op (boolToNat allSafe) [] ls22 m3 m4 hOp32 (boolToNatLtU64 _) hSt4]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 21 _ h21_22]; dsimp only
-    rw [execI64Store mod (f1 + 1) 32 op (boolToNat bWireCut) [] ls22 m4 m5 hOp32 (boolToNatLtU64 _) hSt5]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 22 _ h22_22]; dsimp only
-    rw [execI64Store mod (f1 + 1) 40 op (boolToNat bWireTaint) [] ls22 m5 m6 hOp32 (boolToNatLtU64 _) hSt6]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2]; dsimp only
-    rw [execInstrsAppend, execLocalGet mod (f1 + 1) 0 _ hOk22.2.1]; dsimp only
-    rw [execI64Store mod (f1 + 1) 48 op nn [] ls22 m6 m7 hOp32 hNn64 hSt7]; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i64Store 0] _ _ (execI64Store mod (f1 + 1) 0 op (boolToNat cutIntact) [] ls22 mCert m1 hOp32 (boolToNatLtU64 _) hSt1)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 5] _ _ (execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 14] _ _ (execLocalGet mod (f1 + 1) 14 _ h14_22)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i64Store 8] _ _ (execI64Store mod (f1 + 1) 8 op wc [] ls22 m1 m2 hOp32 hWcLt hSt2)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 5] _ _ (execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 15] _ _ (execLocalGet mod (f1 + 1) 15 _ h15_22)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i64Store 16] _ _ (execI64Store mod (f1 + 1) 16 op sh [] ls22 m2 m3 hOp32 hShLt hSt3)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 5] _ _ (execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 18] _ _ (execLocalGet mod (f1 + 1) 18 _ h18_22)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i64Store 24] _ _ (execI64Store mod (f1 + 1) 24 op (boolToNat allSafe) [] ls22 m3 m4 hOp32 (boolToNatLtU64 _) hSt4)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 5] _ _ (execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 21] _ _ (execLocalGet mod (f1 + 1) 21 _ h21_22)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i64Store 32] _ _ (execI64Store mod (f1 + 1) 32 op (boolToNat bWireCut) [] ls22 m4 m5 hOp32 (boolToNatLtU64 _) hSt5)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 5] _ _ (execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 22] _ _ (execLocalGet mod (f1 + 1) 22 _ h22_22)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i64Store 40] _ _ (execI64Store mod (f1 + 1) 40 op (boolToNat bWireTaint) [] ls22 m5 m6 hOp32 (boolToNatLtU64 _) hSt6)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 5] _ _ (execLocalGet mod (f1 + 1) 5 _ hOk22.2.2.2.2.2.2)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.localGet 0] _ _ (execLocalGet mod (f1 + 1) 0 _ hOk22.2.1)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod (f1 + 1) _ [.i64Store 48] _ _ (execI64Store mod (f1 + 1) 48 op nn [] ls22 m6 m7 hOp32 hNn64 hSt7)) ?_; dsimp only
     exact execI64Const mod (f1 + 1) 1 { stack := [], locals := ls22, mem := m7 } (ltU64 1 rfl)
   let ev : CutEval :=
     { cutIntact := cutIntact
@@ -3013,7 +3006,7 @@ theorem listGetOptGeLengthNone {α : Type} : ∀ (xs : List α) (i : Nat),
     xs.length ≤ i → listGetOpt xs i = none
   | [], 0, _ => rfl
   | [], _ + 1, _ => rfl
-  | _ :: xs, 0, h => absurd h (Nat.not_le_of_gt (Nat.zero_lt_succ _))
+  | _ :: _, 0, h => absurd h (Nat.not_le_of_gt (Nat.zero_lt_succ _))
   | _ :: xs, k + 1, h => listGetOptGeLengthNone xs k (Nat.le_of_succ_le_succ h)
 
 theorem listGetOptAppendSingleCases {α : Type} (xs : List α) (y : α) :

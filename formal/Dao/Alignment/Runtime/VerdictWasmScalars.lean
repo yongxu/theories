@@ -33,6 +33,11 @@ The memory functions `check_wire_cert`, `eval_cut_bitmask` and `add_unique_edge`
 
 namespace Dao.Alignment.Runtime.VerdictWasmScalars
 
+-- Monomorphic list `++` eliminates quadratic/cubic `HAppend` + dot-notation postponement
+-- while elaborating to the exact same `HAppend.hAppend` term for `List`.
+local infixl:65 (priority := high) " ++ " =>
+  @HAppend.hAppend (List _) (List _) (List _) (@instHAppendOfAppend (List _) List.instAppend)
+
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Observation
 open Dao.Core.Structure.DynamicWriteGraph
@@ -2328,17 +2333,18 @@ theorem execI64Load (mod : WModule) (fuel off base v : Nat)
   have hEq : loadU64LE mem (i32Mask base + off) = some v := by
     rw [i32MaskId hBase]
     exact hLoad
+  have hAux : ∀ rnf, execInstrAux mod rnf (.i64Load off)
+      { stack := .i32 base :: rest, locals := locals, mem := mem } =
+      .normal { stack := .i64 v :: rest, locals := locals, mem := mem } := fun _ => by
+    unfold execInstrAux
+    dsimp only [WState.stack, WState.locals, WState.mem]
+    change (match loadU64LE mem (i32Mask base + off) with
+      | some v => WStepResult.normal { stack := .i64 v :: rest, locals := locals, mem := mem }
+      | none => .trap) = _
+    rw [hEq]
   cases fuel with
-  | zero =>
-    change (match loadU64LE mem (i32Mask base + off) with
-      | some v => WStepResult.normal { stack := .i64 v :: rest, locals := locals, mem := mem }
-      | none => .trap) = _
-    rw [hEq]
-  | succ f =>
-    change (match loadU64LE mem (i32Mask base + off) with
-      | some v => WStepResult.normal { stack := .i64 v :: rest, locals := locals, mem := mem }
-      | none => .trap) = _
-    rw [hEq]
+  | zero => exact hAux _
+  | succ _ => exact hAux _
 
 theorem execI64Store (mod : WModule) (fuel off base val : Nat)
     (rest locals : List WVal) (mem mem' : WMem)
@@ -2350,17 +2356,18 @@ theorem execI64Store (mod : WModule) (fuel off base val : Nat)
   have hEq : storeU64LE mem (i32Mask base + off) (i64Mask val) = some mem' := by
     rw [i32MaskId hBase, i64MaskId hVal]
     exact hStore
+  have hAux : ∀ rnf, execInstrAux mod rnf (.i64Store off)
+      { stack := .i64 val :: .i32 base :: rest, locals := locals, mem := mem } =
+      .normal { stack := rest, locals := locals, mem := mem' } := fun _ => by
+    unfold execInstrAux
+    dsimp only [WState.stack, WState.locals, WState.mem]
+    change (match storeU64LE mem (i32Mask base + off) (i64Mask val) with
+      | some m' => WStepResult.normal { stack := rest, locals := locals, mem := m' }
+      | none => .trap) = _
+    rw [hEq]
   cases fuel with
-  | zero =>
-    change (match storeU64LE mem (i32Mask base + off) (i64Mask val) with
-      | some m' => WStepResult.normal { stack := rest, locals := locals, mem := m' }
-      | none => .trap) = _
-    rw [hEq]
-  | succ f =>
-    change (match storeU64LE mem (i32Mask base + off) (i64Mask val) with
-      | some m' => WStepResult.normal { stack := rest, locals := locals, mem := m' }
-      | none => .trap) = _
-    rw [hEq]
+  | zero => exact hAux _
+  | succ _ => exact hAux _
 
 theorem execDrop (mod : WModule) (fuel : Nat) (v : WVal)
     (rest locals : List WVal) (mem : WMem) :

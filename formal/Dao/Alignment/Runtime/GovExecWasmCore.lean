@@ -38,6 +38,11 @@ zero `deriving`, zero `omega`/`simp`, no `sorry`.
 
 namespace Dao.Alignment.Runtime.GovExecWasmCore
 
+-- Monomorphic list `++` eliminates quadratic/cubic `HAppend` + dot-notation postponement
+-- while elaborating to the exact same `HAppend.hAppend` term for `List`.
+local infixl:65 (priority := high) " ++ " =>
+  @HAppend.hAppend (List _) (List _) (List _) (@instHAppendOfAppend (List _) List.instAppend)
+
 open Dao.Core.Kernel.Arithmetic
 open Dao.Alignment.Governance.GovState
 open Dao.Alignment.Governance.GovInvariants
@@ -1914,9 +1919,9 @@ theorem execCopyWordsOk (mod : WModule) (fuel src dst count : Nat) (mem : WMem)
         exact h1
       have hSrcWMem : src + i * 8 + 8 ≤ memByteSize m := Nat.le_trans hSrcWEnd hMemGe
       have hDstWMem : dst + i * 8 + 8 ≤ memByteSize m := Nat.le_trans hDstWEnd hMemGe
-      let v := loadBytesLE m (src + i * 8) 8
-      have hLoadM : loadU64LE m (src + i * 8) = some v := by
-        unfold loadU64LE; rw [(natBleTrueIff _ _).mpr hSrcWMem]; rfl
+      obtain ⟨v, hLoadM⟩ : ∃ v, loadU64LE m (src + i * 8) = some v :=
+        ⟨loadBytesLE m (src + i * 8) 8, by
+          unfold loadU64LE; rw [(natBleTrueIff _ _).mpr hSrcWMem]; rfl⟩
       have hVlt : v < u64Mod := loadU64LELt hLoadM
       let m' := storeBytesLE m (dst + i * 8) v 8
       have hStore : storeU64LE m (dst + i * 8) v = some m' := storeU64LEBounds hDstWMem
@@ -1947,24 +1952,18 @@ theorem execCopyWordsOk (mod : WModule) (fuel src dst count : Nat) (mem : WMem)
       have hSrcA32 : src + i * 8 < u32Mod := ltU32OfLeGovPage (Nat.le_trans (Nat.le_add_right _ 8) hSrcWEnd)
       have hDstA32 : dst + i * 8 < u32Mod := ltU32OfLeGovPage (Nat.le_trans (Nat.le_add_right _ 8) hDstWEnd)
       refine ⟨[.i32 src, .i32 dst, .i32 count, .i32 i], m', ?_, rfl, rfl, [.i32 src, .i32 dst, .i32 count, .i32 (i + 1)], rfl, ?_⟩
-      · rw [show ([ .localGet 1, .localGet 3, .i32Const 8, .i32Mul, .i32Add,
-            .localGet 0, .localGet 3, .i32Const 8, .i32Mul, .i32Add, .i64Load 0,
-            .i64Store 0 ] : List WInstr) =
-          [.localGet 1] ++ ([.localGet 3] ++ ([.i32Const 8] ++ ([.i32Mul] ++ ([.i32Add] ++
-          ([.localGet 0] ++ ([.localGet 3] ++ ([.i32Const 8] ++ ([.i32Mul] ++ ([.i32Add] ++
-          ([.i64Load 0] ++ [.i64Store 0])))))))))) from rfl]
-        rw [execInstrsAppend, execLocalGet mod f 1 _ rfl]; dsimp only
-        rw [execInstrsAppend, execLocalGet mod f 3 _ rfl]; dsimp only
-        rw [execInstrsAppend, execI32Const mod f 8 _ h8_32]; dsimp only
-        rw [execInstrsAppend, execI32Mul mod f i 8 _ _ _ hi32 h8_32 hMul32]; dsimp only
-        rw [execInstrsAppend, execI32Add mod f dst (i * 8) _ _ _ hDst32 hMul32 hDstA32]; dsimp only
-        rw [execInstrsAppend, execLocalGet mod f 0 _ rfl]; dsimp only
-        rw [execInstrsAppend, execLocalGet mod f 3 _ rfl]; dsimp only
-        rw [execInstrsAppend, execI32Const mod f 8 _ h8_32]; dsimp only
-        rw [execInstrsAppend, execI32Mul mod f i 8 _ _ _ hi32 h8_32 hMul32]; dsimp only
-        rw [execInstrsAppend, execI32Add mod f src (i * 8) _ _ _ hSrc32 hMul32 hSrcA32]; dsimp only
-        rw [execInstrsAppend, execI64Load mod f 0 (src + i * 8) v _ _ _ hSrcA32 (by rw [Nat.add_zero]; exact hLoadM)]; dsimp only
-        rw [execI64Store mod f 0 (dst + i * 8) v _ _ _ _ hDstA32 hVlt (by rw [Nat.add_zero]; exact hStore)]
+      · refine Eq.trans (execInstrSeq mod f _ [.localGet 1] _ _ (execLocalGet mod f 1 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod f _ [.localGet 3] _ _ (execLocalGet mod f 3 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod f _ [.i32Const 8] _ _ (execI32Const mod f 8 _ h8_32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod f _ [.i32Mul] _ _ (execI32Mul mod f i 8 _ _ _ hi32 h8_32 hMul32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod f _ [.i32Add] _ _ (execI32Add mod f dst (i * 8) _ _ _ hDst32 hMul32 hDstA32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod f _ [.localGet 0] _ _ (execLocalGet mod f 0 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod f _ [.localGet 3] _ _ (execLocalGet mod f 3 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod f _ [.i32Const 8] _ _ (execI32Const mod f 8 _ h8_32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod f _ [.i32Mul] _ _ (execI32Mul mod f i 8 _ _ _ hi32 h8_32 hMul32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod f _ [.i32Add] _ _ (execI32Add mod f src (i * 8) _ _ _ hSrc32 hMul32 hSrcA32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod f _ [.i64Load 0] _ _ (execI64Load mod f 0 (src + i * 8) v _ _ _ hSrcA32 (by rw [Nat.add_zero]; exact hLoadM))) ?_; dsimp only
+        exact execI64Store mod f 0 (dst + i * 8) v _ _ _ _ hDstA32 hVlt (by rw [Nat.add_zero]; exact hStore)
       · refine ⟨rfl, hi, ?_, ?_, ?_, ?_⟩
         · rw [storeBytesLEPages m (dst + i * 8) v 8]; exact hPg
         · intro addr hLt

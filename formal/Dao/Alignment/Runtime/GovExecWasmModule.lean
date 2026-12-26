@@ -34,6 +34,11 @@ zero `omega`/`simp`, no `sorry`.
 
 namespace Dao.Alignment.Runtime.GovExecWasmModule
 
+-- Monomorphic list `++` eliminates quadratic/cubic `HAppend` + dot-notation postponement
+-- while elaborating to the exact same `HAppend.hAppend` term for `List`.
+local infixl:65 (priority := high) " ++ " =>
+  @HAppend.hAppend (List _) (List _) (List _) (@instHAppendOfAppend (List _) List.instAppend)
+
 open Dao.Core.Kernel.Arithmetic
 open Dao.Alignment.Governance.GovState
 open Dao.Alignment.Governance.GovInvariants
@@ -1215,15 +1220,17 @@ private theorem execI64StoreAt (mod : WModule) (fuel off addr v : Nat) (rest loc
     unfold storeU64LE; rw [hBle]; rfl
   refine ⟨storeBytesLE mem (addr + off) (i64Mask v) 8, ?_, rfl, hStore⟩
   rw [execInstrsSingleton]
+  have hAux : ∀ rnf, execInstrAux mod rnf (.i64Store off)
+      { stack := .i64 v :: .i32 addr :: rest, locals := locals, mem := mem } =
+      .normal { stack := rest, locals := locals, mem := storeBytesLE mem (addr + off) (i64Mask v) 8 } := fun _ => by
+    unfold execInstrAux
+    dsimp only [WState.stack, WState.locals, WState.mem]
+    change (match storeU64LE mem (i32Mask addr + off) (i64Mask v) with
+      | some m' => WStepResult.normal { stack := rest, locals := locals, mem := m' } | none => WStepResult.trap) = _
+    rw [i32MaskId hAddr, hStore]
   cases fuel with
-  | zero =>
-    change (match storeU64LE mem (i32Mask addr + off) (i64Mask v) with
-      | some m' => WStepResult.normal { stack := rest, locals := locals, mem := m' } | none => WStepResult.trap) = _
-    rw [i32MaskId hAddr, hStore]
-  | succ _ =>
-    change (match storeU64LE mem (i32Mask addr + off) (i64Mask v) with
-      | some m' => WStepResult.normal { stack := rest, locals := locals, mem := m' } | none => WStepResult.trap) = _
-    rw [i32MaskId hAddr, hStore]
+  | zero => exact hAux _
+  | succ _ => exact hAux _
 
 private theorem storeU64LEPreservesOutside {m m' : WMem} {a0 v : Nat}
     (hStore : storeU64LE m a0 v = some m') :
@@ -1288,7 +1295,7 @@ private theorem execWasmCaseTake (mod : WModule) (fuel tag : Nat) (body : List W
 private theorem memHasGovStateCopy (m mOut : WMem) (sPtr oPtr : Nat) (s : GovRuntimeState)
     (hS : memHasGovState m sPtr s)
     (hOEnd : oPtr + govStateSize ≤ govMemPageBytes)
-    (hPages : mOut.pages = m.pages)
+    (_hPages : mOut.pages = m.pages)
     (hCopied : ∀ k, k < govStateWords → loadU64LE mOut (oPtr + k * 8) = loadU64LE m (sPtr + k * 8)) :
     memHasGovState mOut oPtr s := by
   have hCopyOff : ∀ off v, off + 8 ≤ govStateSize → off % 8 = 0 →
@@ -1965,7 +1972,7 @@ private theorem execCheckLoop1 (mod : WModule) (fuel sPtr offArr offLen len entr
     (hSP32 : sPtr < u32Mod) (hOA32 : offArr < u32Mod) (hES32 : entrySz < u32Mod)
     (hBaseEnd : sPtr + offArr + len * entrySz ≤ govMemPageBytes)
     (hLenLoad : loadU64LE mem (sPtr + offLen) = some len)
-    (hLen32 : len < u32Mod) (hB64 : bound < u64Mod) (hOffLe : offField + 8 ≤ entrySz)
+    (hLen32 : len < u32Mod) (hB64 : bound < u64Mod) (_hOffLe : offField + 8 ≤ entrySz)
     (hLs0 : listGetOpt ls 0 = some (.i32 sPtr)) (hLsLen : ls.length = 6)
     (hFuel : len + 1 ≤ fuel)
     (hAll : ∀ i, i < len → ∃ v, loadU64LE mem (sPtr + offArr + i * entrySz + offField) = some v ∧ v ≤ bound) :
@@ -7583,7 +7590,7 @@ private theorem memHasGovStateSetConsumed {m m' : WMem} {oPtr : Nat} {s : GovRun
     hNewR,
     memHasPendingListPreserves (hPostArr offPending _ (natBleTrueIff _ _ |>.mp rfl) (Nat.le_trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ b11) _) (natBleTrueIff _ _ |>.mp rfl))) (Nat.le_refl _) (Nat.le_refl _) a11⟩
 
-private theorem execReplaceActiveDepsFromActOk (fuel sPtr aPtr oPtr : Nat)
+private theorem execReplaceActiveDepsFromActOk (fuel _sPtr aPtr oPtr : Nat)
     (s : GovRuntimeState) (deps : List Nat) (ls : List WVal) (mem : WMem)
     (hPages : 1 ≤ mem.pages)
     (hS : memHasGovState mem oPtr s)
@@ -8447,7 +8454,7 @@ private theorem execAct11Ok (fuel sPtr aPtr oPtr : Nat) (s : GovRuntimeState)
     (hA : memHasGovAction mem aPtr (.reconciliationCut uid auth))
     (hOEnd : oPtr + govStateSize ≤ govMemPageBytes)
     (hDisjSO : sPtr + govStateSize ≤ oPtr ∨ oPtr + govStateSize ≤ sPtr)
-    (hDisjAO : aPtr + govActionSize ≤ oPtr ∨ oPtr + govStateSize ≤ aPtr)
+    (_hDisjAO : aPtr + govActionSize ≤ oPtr ∨ oPtr + govStateSize ≤ aPtr)
     (hFuel : govStepExecFuelBound ≤ fuel)
     (hNoOv : govActionNoOverflow s (.reconciliationCut uid auth)) :
     match govStepExec s (.reconciliationCut uid auth) with
