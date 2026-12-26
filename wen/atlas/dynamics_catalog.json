@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 331,
+  "total_leaf_modules": 341,
   "modules": [
     "Dao.Alignment.Bridges.GenesisMechanismBridge",
     "Dao.Alignment.Bridges.Mechanistic",
@@ -54,6 +54,8 @@
     "Dao.Alignment.Theory.BrakeReview",
     "Dao.Alignment.Theory.CoAlignment",
     "Dao.Alignment.Theory.CompatBoundary",
+    "Dao.Alignment.Theory.CompatBoundary.OnlineArrival",
+    "Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget",
     "Dao.Alignment.Theory.CompatCore",
     "Dao.Alignment.Theory.CompositionalBottleneck",
     "Dao.Alignment.Theory.CompoundingLockIn",
@@ -93,6 +95,9 @@
     "Dao.Alignment.Theory.OnlineHandoff",
     "Dao.Alignment.Theory.OpenBearerExpansion",
     "Dao.Alignment.Theory.OpenBoundaryDiscovery",
+    "Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent",
+    "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel",
+    "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy",
     "Dao.Alignment.Theory.OpenOntologyBoundary",
     "Dao.Alignment.Theory.OpenProbeWall",
     "Dao.Alignment.Theory.PairReadout",
@@ -164,6 +169,11 @@
     "Dao.Analysis.Geometry.SignalDimension",
     "Dao.Analysis.Logic.AczelUniverse",
     "Dao.Analysis.Logic.XingConsistency",
+    "Dao.Analysis.Logic.XingConsistency.CheckerBound",
+    "Dao.Analysis.Logic.XingConsistency.CheckerDirect",
+    "Dao.Analysis.Logic.XingConsistency.Semantics",
+    "Dao.Analysis.Logic.XingConsistency.Soundness",
+    "Dao.Analysis.Logic.XingConsistency.StratifiedModel",
     "Dao.Analysis.Probability.Coding",
     "Dao.Analysis.Probability.CorrelatedPreparation",
     "Dao.Analysis.Probability.CountEvidence",
@@ -3013,8 +3023,13 @@
       "summary": "Persistent-compatibility rights monotonicity, and a cut that keeps the load on a channel within its ceiling. When a request may be served on any of at least two days, adding a case to what a guarantee covers changes the verdict on some timetable exactly when the case was not covered before. When the first breach is fatal, every adaptive protocol either meets it or cannot tell the world with one unsafe state from the world without it. If objections can be paid for from a sufficient reserve, revising the boundary by objection stays above the floor. When two parties hold conflicting floors, a law that does not mention the party cannot settle whose applies.",
       "modules": [
         "Dao.Alignment.Theory.CompatBoundary",
+        "Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget",
+        "Dao.Alignment.Theory.CompatBoundary.OnlineArrival",
         "Dao.Alignment.Theory.ResponseAndService",
-        "Dao.Alignment.Theory.OpenBoundaryDiscovery"
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatBoundary.ChannelBridge",
@@ -3023,7 +3038,12 @@
         "Dao.Alignment.Theory.ResponseAndService.ScopeOfService.changesIff",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.fatalFirstBreachRefutesInteractiveDiscovery",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.liveProtestPreservesViability",
-        "Dao.Alignment.Theory.OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics"
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent.verifiedOrSegregatedPortBreaksDosMissDilemma",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy.independentDiscerningUnboughtProxyDetects",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.triageBeatsSpotCheckCounts",
+        "Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.twoBearerDivisibleAdmitIff",
+        "Dao.Alignment.Theory.CompatBoundary.OnlineArrival.onlineDivisibleEdfClairvoyantOptimal"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -3036,13 +3056,17 @@
       "title": "双通道侵蚀与纠偏失效",
       "summary": "Guarded two-channel adapters, landed shock horizons, and erosion refuting timely correction.",
       "modules": [
-        "Dao.Alignment.Theory.CompatBoundary"
+        "Dao.Alignment.Theory.CompatBoundary",
+        "Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget",
+        "Dao.Alignment.Theory.CompatBoundary.OnlineArrival"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatBoundary.AdapterCell",
         "Dao.Alignment.Theory.CompatBoundary.unavoidableLossRefutesCompatibility",
         "Dao.Alignment.Theory.CompatBoundary.landedShockHorizon",
-        "Dao.Alignment.Theory.CompatBoundary.erosionRefutesTimelyCorrection"
+        "Dao.Alignment.Theory.CompatBoundary.erosionRefutesTimelyCorrection",
+        "Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.twoBearerDivisibleAdmitIff",
+        "Dao.Alignment.Theory.CompatBoundary.OnlineArrival.onlineDivisibleEdfClairvoyantOptimal"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -5054,6 +5078,9 @@
         "Dao.Alignment.Theory.VortexAndRepair",
         "Dao.Alignment.Theory.SignalAuditAndEnds",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel",
         "Dao.Alignment.Theory.LayeredAntiCapture",
         "Dao.Alignment.Theory.DynamicAntiCapture"
       ],
@@ -5073,7 +5100,10 @@
         "Dao.Alignment.Theory.LayeredAntiCapture.nightmareCornerImpossibility",
         "Dao.Alignment.Theory.LayeredAntiCapture.cornerConditionsNecessary",
         "Dao.Alignment.Theory.DynamicAntiCapture.endogenousEvalAwareIff",
-        "Dao.Alignment.Theory.DynamicAntiCapture.jointMultiRoundProtection"
+        "Dao.Alignment.Theory.DynamicAntiCapture.jointMultiRoundProtection",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent.verifiedOrSegregatedPortBreaksDosMissDilemma",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy.independentDiscerningUnboughtProxyDetects",
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.triageBeatsSpotCheckCounts"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -6055,22 +6085,27 @@
       "title": "有界纯理形演算相对一致性模型",
       "summary": "Set-theoretic relative consistency model in AczelUniverse.ZFCSet.{3} (zU 0..3 tower) for a specifically defined pure-wall (WallMask.li, excluding fix), bounded-universe (Sort 0..3) fragment of the Gen-2 descriptive inductive calculus (XingDesc, XingDescTyping, XingDescCheck), covering dependent parameter/index telescopes, dependent constructor fields, function eta, impredicative Prop with empty/subsingleton large elimination, Type 0..2 indexed well-founded trees, bounded universe polymorphism, and transparent/checked Hidden definitions. All three consistency theorems require PureLiEnvWf 3 and PureLiSigWf 3 (checked definitions, declaration ordering, globally pure wall including DescSigWf.noAxiomLi forbidding pure-wall axioms, envWallLi, transitive constant-dependency stratification, bounded declaration typing against restricted envs/sigs, and noRecRef forbidding later fields/return indices from referencing earlier recursive fields—strictly stronger than DescEnvWf; note also PureLiSigWf.declTyped/IndDescTypedVal quantify over all valuations passing tmSortsOkVal, whose level-argument guard excludes polymorphic declarations like cast.{u} whose u=2 body needs Eq.{3} at level 4). Proves: (1) typing consistency xingPureLiConsistent over DHasTypeBound 3 (free universe params evaluated at 0; one-way embeddings dHasTypeBoundToDHasType, deqTmBoundToDEqTm); (2a) universe-bounded fuel checker consistency xingCheckerBoundConsistent over dCheckFuelBound 3 (conjoining the <=3 core with dCheckFuel); (2b) direct unmodified XingDescCheck.dCheckFuel consistency xingCheckerConsistent on tmLevelsLe 1 terms (evaluated at 0) under the additional SmallEnvSig1 premise (which excludes Type u-parameterized inductives such as List, Prod, Sum, Sigma, Trace, LTrace, OrderedScale—7 of the 15 flagship wenCoreDescEnv inductives—so SmallEnvSig1 wenCoreDescEnv sig is false for any sig); and unconditional non-vacuity witnesses concretePureLiConsistent, concreteCheckerBoundConsistent, and concreteCheckerConsistent on concreteEnv/concreteSig (the 5 concreteEnv inductives descFalse, descEq, descNat, descAnd, descExists plus checked Hidden definitions). Standard axioms [propext, Classical.choice, Quot.sound] only (0 sorryAx). Not proved: strong normalization, unbounded universes beyond Sort 3, non-li/fix fragments, or refinement to Rust daoli-wen-li.",
       "modules": [
-        "Dao.Analysis.Logic.XingConsistency"
+        "Dao.Analysis.Logic.XingConsistency",
+        "Dao.Analysis.Logic.XingConsistency.Semantics",
+        "Dao.Analysis.Logic.XingConsistency.Soundness",
+        "Dao.Analysis.Logic.XingConsistency.StratifiedModel",
+        "Dao.Analysis.Logic.XingConsistency.CheckerBound",
+        "Dao.Analysis.Logic.XingConsistency.CheckerDirect"
       ],
       "lean_anchors": [
-        "Dao.Analysis.Logic.XingConsistency.DHasTypeBound",
-        "Dao.Analysis.Logic.XingConsistency.DEqTmBound",
-        "Dao.Analysis.Logic.XingConsistency.dHasTypeBoundToDHasType",
-        "Dao.Analysis.Logic.XingConsistency.deqTmBoundToDEqTm",
-        "Dao.Analysis.Logic.XingConsistency.SemModelOk",
-        "Dao.Analysis.Logic.XingConsistency.PureLiEnvWf",
-        "Dao.Analysis.Logic.XingConsistency.PureLiSigWf",
-        "Dao.Analysis.Logic.XingConsistency.dCheckFuelBound",
-        "Dao.Analysis.Logic.XingConsistency.tmLevelsLe",
-        "Dao.Analysis.Logic.XingConsistency.SmallEnvSig1",
-        "Dao.Analysis.Logic.XingConsistency.xingPureLiConsistent",
-        "Dao.Analysis.Logic.XingConsistency.xingCheckerBoundConsistent",
-        "Dao.Analysis.Logic.XingConsistency.xingCheckerConsistent",
+        "Dao.Analysis.Logic.XingConsistency.Semantics.DHasTypeBound",
+        "Dao.Analysis.Logic.XingConsistency.Semantics.DEqTmBound",
+        "Dao.Analysis.Logic.XingConsistency.Semantics.dHasTypeBoundToDHasType",
+        "Dao.Analysis.Logic.XingConsistency.Semantics.deqTmBoundToDEqTm",
+        "Dao.Analysis.Logic.XingConsistency.Soundness.SemModelOk",
+        "Dao.Analysis.Logic.XingConsistency.StratifiedModel.PureLiEnvWf",
+        "Dao.Analysis.Logic.XingConsistency.StratifiedModel.PureLiSigWf",
+        "Dao.Analysis.Logic.XingConsistency.CheckerBound.dCheckFuelBound",
+        "Dao.Analysis.Logic.XingConsistency.CheckerDirect.tmLevelsLe",
+        "Dao.Analysis.Logic.XingConsistency.CheckerDirect.SmallEnvSig1",
+        "Dao.Analysis.Logic.XingConsistency.StratifiedModel.xingPureLiConsistent",
+        "Dao.Analysis.Logic.XingConsistency.CheckerBound.xingCheckerBoundConsistent",
+        "Dao.Analysis.Logic.XingConsistency.CheckerDirect.xingCheckerConsistent",
         "Dao.Analysis.Logic.XingConsistency.concretePureLiEnvWf",
         "Dao.Analysis.Logic.XingConsistency.concretePureLiSigWf",
         "Dao.Analysis.Logic.XingConsistency.concreteSmallEnvSig1",
