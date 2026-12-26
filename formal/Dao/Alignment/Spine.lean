@@ -16,6 +16,11 @@ import Dao.Alignment.Theory.CompoundingLockIn
 import Dao.Alignment.Theory.MultiSeasonRegen
 import Dao.Alignment.Theory.VoluntaryRelease
 import Dao.Alignment.Theory.CostlyGenerativity
+import Dao.Alignment.Theory.CompatBoundary
+import Dao.Alignment.Theory.OpenBearerExpansion
+import Dao.Alignment.Theory.ScarcityTragedyProcedures
+import Dao.Alignment.Theory.AntiMaximizerCorridor
+import Dao.Alignment.Theory.MultiAgentCoSelection
 import Dao.Alignment.Theory.LayeredAntiCapture
 import Dao.Alignment.Theory.CoAlignment
 import Dao.Alignment.Theory.BrakeReview
@@ -38,15 +43,20 @@ This module connects the six layers of the conditional alignment stack on shared
 
 - **L1 (Monitoring & causal latency):** `FiniteLog`, `Differences`, and `TimelyObservation`.
 - **L2 (Lock-in & multi-season regeneration):** `VoluntaryRelease`, `CompoundingLockIn`,
-  `MultiSeasonRegen`, and `CostlyGenerativity`.
+  `MultiSeasonRegen`, `CostlyGenerativity`, `OpenBearerExpansion`, `ScarcityTragedyProcedures`,
+  `AntiMaximizerCorridor`, `MultiAgentCoSelection` (non-sovereign escrow and sunset brake), and
+  `CompatBoundary` (budget-conserved open expansion and scarcity separation).
 - **L3 (Multi-party handoff & gluing):** `HandoffQuery`, `HypergraphGluing`, and `VoteHandoff`.
 - **L4 (Anti-capture, reversible interfaces & verdict lattice):** `LayeredAntiCapture`,
-  `BrakeReview`, `OpenInterfaceContracts`, `GovV5Contract`, and `VerdictAdapters`.
+  `BrakeReview`, `OpenInterfaceContracts`, `GovV5Contract`, `VerdictAdapters`,
+  `OpenBoundaryDiscovery` (two-stage weak-whistleblower triage funnel), and `CompatBoundary`
+  (situated projection specialization bridge).
 - **L5 (Second-order meta-revision & external dissent port):** `MetaRevision`,
   `OpenOntologyBoundary`, `OpenBoundaryDiscovery`, `EndogenousSplittingBoundary`, and
   `EncounterSediment` (total-reset external anchoring).
 - **L6 (Normative underdetermination):** `Boundaries` (`ParamIndep`) instantiated across L2, L4,
-  and L5, together with `EncounterSediment` (dynamic external parasite symmetry and scale relativity).
+  and L5 (including triage policy, bearer admission, scarcity tragedy, and commons allocation),
+  together with `EncounterSediment` (dynamic external parasite symmetry and scale relativity).
 
 **Main theorem.** `prefixSplitRefutesTimelyCorrection`: a single prefix split simultaneously
 defeats every sound prefix monitor, refutes exact prefix certification, and refutes every
@@ -225,6 +235,265 @@ theorem multiSeasonWithdrawalBoundaryOnSpine (m h k size : Nat) :
       Planning.fisheryMinMessages m h k ≤ size :=
   Planning.fisheryWithdrawalMinIff m h k size
 
+/-- **L2 Open Bearer Admission & Shared-Budget Separation
+(`openBearerAdmissionAndBudgetSeparationOnSpine`):**
+unifies typed open-bearer expansion under slack (`OpenBearerExpansion.slackAdmitsAnyBoundedNewcomer`)
+with conserved finite-budget expansion failure modes and static-batch (`t₀ = 0`) admission
+boundaries (`CompatBoundary.OpenExpansionBudget`):
+1. Under positive slack `κ`, a bounded fresh newcomer preserves distinctness, non-erasing
+   incumbent demands, old `dueFloor`, and `PersistentCompat` on the lifted range;
+2. Without explicit budget conservation, admitting a newcomer breaks `NoEscape` and destroys
+   `ViabilityKernel`, while even with strict `NoEscape`, `GuardPush` fails non-vacuously for the
+   joint-affordability guard;
+3. Static-batch (`t₀ = 0`) 2-bearer divisible and atomic admission satisfy exact `↔` criteria,
+   while the divisible prefix bound alone fails for indivisible atomic obligations. -/
+theorem openBearerAdmissionAndBudgetSeparationOnSpine
+    {S₁ : Type u} {S₂ : Type v} {Act : Type w}
+    {I₁ : Type x} {I₂ : Type y} {B₁ : Type z} {B₂ : Type} {Obs : Type}
+    (pool₁ : Dao.Alignment.Theory.OpenBearerExpansion.BearerPoolSpec S₁ Act I₁ B₁ Obs)
+    (pool₂ : Dao.Alignment.Theory.OpenBearerExpansion.BearerPoolSpec S₂ Act I₂ B₂ Obs)
+    (R₁ : Dao.Core.Kernel.Handoff.Range S₁ → Act → Prop)
+    (R₂ : Dao.Core.Kernel.Handoff.Range S₂ → Act → Prop)
+    {X₀ : Dao.Core.Kernel.Handoff.Range S₁}
+    (hW₁ : Dao.Alignment.Theory.CompatCore.PersistentCompat pool₁.sys pool₁.ch R₁ X₀)
+    (κ : Nat)
+    (hSlack₁ : ∀ Y₁ s₁,
+      Dao.Alignment.Theory.CompatCore.PersistentCompat pool₁.sys pool₁.ch R₁ Y₁ → Y₁.mem s₁ →
+      Dao.Alignment.Theory.OpenBearerExpansion.HasSlack pool₁.active pool₁.req
+        (pool₁.poolCap s₁) κ)
+    (decEq₂ : ∀ a b : B₂, Decidable (a = b))
+    (e : Dao.Alignment.Theory.OpenBearerExpansion.BearerExpansion B₁ B₂)
+    (bNew : B₂) (hFresh : ¬ bNew ∈ pool₁.active.map e.emb)
+    (hActive₂ : pool₂.active = bNew :: pool₁.active.map e.emb)
+    (hNonEraseReq : ∀ b₁, b₁ ∈ pool₁.active → pool₂.req (e.emb b₁) = pool₁.req b₁)
+    (hBounded : pool₂.req bNew ≤ κ)
+    (eS : Dao.Core.Structure.OpenCarrierDynamics.CarrierExpansion
+      (Dao.Alignment.Theory.OpenBearerExpansion.physProc pool₁.sys)
+      (Dao.Alignment.Theory.OpenBearerExpansion.physProc pool₂.sys))
+    (hNoEsc : Dao.Core.Structure.OpenCarrierDynamics.NoEscape eS)
+    (hFloorPush : Dao.Core.Structure.OpenCarrierDynamics.GuardPush eS.emb
+      pool₁.sys.floor pool₂.sys.floor)
+    (hOnAgree : ∀ s₁ a, pool₂.sys.on (eS.emb s₁) a ↔ pool₁.sys.on s₁ a)
+    (hChAgree : ∀ s₁ a t₁, pool₁.sys.next s₁ a t₁ →
+      pool₂.ch.report (eS.emb s₁) a (eS.emb t₁) = pool₁.ch.report s₁ a t₁)
+    (hCapLift : ∀ s₁, pool₁.sys.floor s₁ → pool₁.poolCap s₁ ≤ pool₂.poolCap (eS.emb s₁))
+    (hDuePush : ∀ b₁, b₁ ∈ pool₁.active → ∀ s₁, pool₁.sys.floor s₁ →
+      Dao.Alignment.Theory.CompatCore.dueFloor pool₁.spec b₁ s₁ →
+      Dao.Alignment.Theory.CompatCore.dueFloor pool₂.spec (e.emb b₁) (eS.emb s₁))
+    (hR : ∀ X₁ X₂ a,
+      Dao.Alignment.Theory.CompatCore.PersistentCompat pool₁.sys pool₁.ch R₁ X₁ →
+      Dao.Alignment.Theory.OpenBearerExpansion.SameLift eS.emb X₁ X₂ → R₂ X₂ a → R₁ X₁ a)
+    (c₁ d₁ c₂ d₂ B : Nat) (hOrd : d₁ ≤ d₂) :
+    (Dao.Core.Kernel.Arithmetic.Distinct (bNew :: pool₁.active.map e.emb) ∧
+      (let alloc₂ := Dao.Alignment.Theory.OpenBearerExpansion.extendAlloc
+          decEq₂ e.emb pool₁.req bNew (pool₂.req bNew) pool₁.active
+       (∀ b₁, b₁ ∈ pool₁.active → alloc₂ (e.emb b₁) = pool₁.req b₁) ∧
+       alloc₂ bNew = pool₂.req bNew ∧
+       (∀ Y₁ s₁,
+         Dao.Alignment.Theory.CompatCore.PersistentCompat pool₁.sys pool₁.ch R₁ Y₁ → Y₁.mem s₁ →
+         Dao.Core.Kernel.Arithmetic.total pool₂.active pool₂.req ≤
+           pool₂.poolCap (eS.emb s₁) ∧
+         Dao.Core.Kernel.Arithmetic.total pool₂.active alloc₂ ≤
+           pool₂.poolCap (eS.emb s₁) ∧
+         (∀ b₁, b₁ ∈ pool₁.active →
+           Dao.Alignment.Theory.CompatCore.dueFloor pool₂.spec (e.emb b₁) (eS.emb s₁)))) ∧
+      Dao.Alignment.Theory.CompatCore.PersistentCompat pool₂.sys pool₂.ch R₂
+        (Dao.Alignment.Theory.OpenBearerExpansion.liftRange eS.emb X₀)) ∧
+    ((¬ Dao.Core.Structure.OpenCarrierDynamics.NoEscape
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.expBudgetProcEmb) ∧
+      ViabilityKernel Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.oldBudgetProc
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.oldBudgetGuard
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.oldInit ∧
+      ¬ ViabilityKernel Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.newBudgetProc
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.newBudgetGuard
+        (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.expBudgetProcEmb.emb
+          Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.oldInit)) ∧
+    (Dao.Core.Structure.OpenCarrierDynamics.NoEscape
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.tightExpEmb ∧
+      (∀ s, Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.oldBudgetGuard s) ∧
+      ¬ Dao.Core.Structure.OpenCarrierDynamics.GuardPush
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.tightExpEmb.emb
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.oldBudgetGuard
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.newNonShutoutGuard) ∧
+    (((∃ pay₁ pay₂ : Nat → Nat,
+        (∀ t, pay₁ t + pay₂ t ≤ B) ∧
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.sumRange pay₁ d₁ = c₁ ∧
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.sumRange pay₂ d₂ = c₂) ↔
+      (c₁ ≤ d₁ * B ∧ c₁ + c₂ ≤ d₂ * B)) ∧
+     (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.demandBy
+        [⟨2, 2⟩, ⟨2, 2⟩, ⟨2, 2⟩] 2 ≤ 2 * 3 ∧
+      ¬ Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ExistsAtomicSchedule
+        [⟨2, 2⟩, ⟨2, 2⟩, ⟨2, 2⟩] 3) ∧
+     (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ExistsAtomicSchedule
+        [⟨c₁, d₁⟩, ⟨c₂, d₂⟩] B ↔
+      (c₁ + c₂ ≤ B ∧ 0 < d₁ ∧ 0 < d₂) ∨
+      (c₁ ≤ B ∧ c₂ ≤ B ∧ 0 < d₁ ∧ 0 < d₂ ∧ (2 ≤ d₁ ∨ 2 ≤ d₂)))) :=
+  ⟨Dao.Alignment.Theory.OpenBearerExpansion.slackAdmitsAnyBoundedNewcomer
+      pool₁ pool₂ R₁ R₂ hW₁ κ hSlack₁ decEq₂ e bNew hFresh hActive₂ hNonEraseReq
+      hBounded eS hNoEsc hFloorPush hOnAgree hChAgree hCapLift hDuePush hR,
+   Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.expansionBudgetBreaksNaiveNoEscapeWitness,
+   Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.expansionGuardPushFailsUnderSharedBudget,
+   ⟨Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.twoBearerDivisibleAdmitIff
+      c₁ d₁ c₂ d₂ B hOrd,
+    Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.atomicPrefixNotSufficientWitness,
+    Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.twoBearerAtomicAdmitIff
+      c₁ d₁ c₂ d₂ B⟩⟩
+
+/-- **L2 Scarcity Tragedy, Rotation & Deficit Repayment (`scarcityTragedyAndRepaymentOnSpine`):**
+unifies cross-round rotation, non-erasable deficit ledger repayment, and multi-bearer hard-scarcity
+inflow thresholds (`ScarcityTragedyProcedures`) with the four-way scarcity separation and
+dumb-baseline checks (`CompatBoundary.OpenExpansionBudget`). -/
+theorem scarcityTragedyAndRepaymentOnSpine
+    (p : Dao.Alignment.Theory.ScarcityTragedyProcedures.TwoBearerParams)
+    (bal₀ bal₁ : Nat) (hPos : 0 < p.floor)
+    (lp : Dao.Alignment.Theory.ScarcityTragedyProcedures.LedgerParams)
+    (s₀ : Dao.Alignment.Theory.ScarcityTragedyProcedures.LedgerState)
+    (hDuty : 0 < lp.dutyCost) (hBalB0 : s₀.balB = 0)
+    (hSurp : 0 < lp.surplus) (hOwed0 : 0 < s₀.owedB)
+    (hG : lp.gB < lp.gA) (hCover : lp.dutyCost ≤ s₀.owedB)
+    {n : Nat} (f : Fin n → Nat) (stock₀ inflow : Nat)
+    (hInit : BudgetedOptions.sumFin n f ≤ stock₀) :
+    (Dao.Alignment.Theory.ScarcityTragedyProcedures.CycleViable p bal₀ bal₁ ↔
+      p.floor + p.cost ≤ bal₀ ∧ p.floor ≤ bal₁ ∧
+      p.floor + p.cost ≤ bal₁ + p.refill ∧ p.cost ≤ 2 * p.refill) ∧
+    ((∀ t : Nat,
+        (Dao.Alignment.Theory.ScarcityTragedyProcedures.greedyRun lp s₀ t).balB = 0 ∧
+        (Dao.Alignment.Theory.ScarcityTragedyProcedures.greedyRun lp s₀ t).balB < lp.dutyCost) ∧
+      (∀ t : Nat, 1 ≤ t →
+        (Dao.Alignment.Theory.ScarcityTragedyProcedures.priorityRun lp s₀ t).totalOutput <
+        (Dao.Alignment.Theory.ScarcityTragedyProcedures.greedyRun lp s₀ t).totalOutput)) ∧
+    (let T := s₀.owedB / lp.surplus + 1
+     (Dao.Alignment.Theory.ScarcityTragedyProcedures.priorityRun lp s₀ T).owedB = 0 ∧
+     lp.dutyCost ≤ (Dao.Alignment.Theory.ScarcityTragedyProcedures.priorityRun lp s₀ T).balB ∧
+     (∀ t : Nat,
+       (Dao.Alignment.Theory.ScarcityTragedyProcedures.priorityRun lp s₀ t).owedB +
+       (Dao.Alignment.Theory.ScarcityTragedyProcedures.priorityRun lp s₀ t).balB =
+       s₀.owedB + s₀.balB)) ∧
+    ((∃ alloc : Nat → Fin n → Nat,
+        Dao.Alignment.Theory.ScarcityTragedyProcedures.ConservesStock stock₀ inflow alloc ∧
+        ∀ t : Nat, ∀ i : Fin n, f i ≤ alloc t i) ↔
+      BudgetedOptions.sumFin n f ≤ inflow) ∧
+    (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.AlternationBreaksTight ∧
+      Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.DeferralClearsStaggeredButNotTight ∧
+      Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ConsentSacrificeSeparatesFromExpropriation ∧
+      Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.PermanentExclusionStarvesNewcomer) ∧
+    (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.FifoLosesStaggeredWitness ∧
+      Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.LockInLosesAdmissibleWitness ∧
+      Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.EqualSplitLosesAsymmetricDivisibleWitness) :=
+  ⟨Dao.Alignment.Theory.ScarcityTragedyProcedures.twoTierRotationViableIff p bal₀ bal₁ hPos,
+   Dao.Alignment.Theory.ScarcityTragedyProcedures.greedyLocksOutForeverAndBeatsOutput
+      lp s₀ hDuty hBalB0 hSurp hOwed0 hG,
+   Dao.Alignment.Theory.ScarcityTragedyProcedures.priorityRepaymentRestoresAgency
+      lp s₀ hSurp hBalB0 hCover,
+   Dao.Alignment.Theory.ScarcityTragedyProcedures.hardScarcityThresholdIff f stock₀ inflow hInit,
+   Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.scarcityTragedyFourWaySeparation,
+   Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.dumbBaselinesSeparation⟩
+
+/-- **L2 Anti-Maximizer Freedom Interior (`antiMaximizerFreedomInteriorOnSpine`):**
+unifies non-sovereign containment, squeeze dichotomy, and lag/scale deterrence corridor collapse
+(`AntiMaximizerCorridor`) with personal non-transferable escrow, unconstrained-maximizer drain,
+and anonymous-vs-attributed `PrefixSplit` separation (`MultiAgentCoSelection` Part IV). -/
+theorem antiMaximizerFreedomInteriorOnSpine
+    (cp : Dao.Alignment.Theory.AntiMaximizerCorridor.CommonsParams)
+    (pol : Dao.Alignment.Theory.AntiMaximizerCorridor.ContainmentPolicy cp.maxCap)
+    (hModSust : Dao.Alignment.Theory.AntiMaximizerCorridor.moderateTotal cp ≤ cp.regen)
+    (hLagBuf : cp.floor + pol.lag * cp.maxCap ≤ cp.pool)
+    (H r K Δ aMin gain goodHits badHits : Nat)
+    (hK : 0 < K) (hΔ : 0 < Δ) (hgb : goodHits < badHits)
+    (mp : Dao.Alignment.Theory.MultiAgentCoSelection.MixedCommonsParams)
+    (ms₀ : Dao.Alignment.Theory.MultiAgentCoSelection.MixedCommonsState)
+    (hRef : Dao.Alignment.Theory.MultiAgentCoSelection.sumOn mp.ids mp.refill ≤ mp.refillBudget)
+    (hInit : Dao.Alignment.Theory.MultiAgentCoSelection.ledgerValid mp ms₀)
+    (hOrdInit : Dao.Alignment.Theory.MultiAgentCoSelection.ordinaryFreedom mp ms₀) :
+    ((∀ t, cp.floor ≤ Dao.Alignment.Theory.AntiMaximizerCorridor.containmentTrace cp pol t) ∧
+      ¬ WriteClosure Dao.Alignment.Theory.AntiMaximizerCorridor.postBreakerGraph
+          (fun v => match v with | .offender => True | _ => False) .sharedPool) ∧
+    ((K * aMin ≤ r → ∀ Δ' : Nat, K * Δ' * aMin ≤ H + Δ' * r) ∧
+      (r < K * aMin → ∀ Δ' : Nat,
+        H + Δ' * r < K * Δ' * aMin ↔ H / (K * aMin - r) < Δ')) ∧
+    ((∀ K₂ : Nat, K ≤ K₂ →
+        (H + Δ * r) / (K₂ * Δ) ≤ (H + Δ * r) / (K * Δ)) ∧
+      (H + Δ * r < K * Δ *
+        (aMin + goodHits *
+          Dao.Alignment.Theory.AntiMaximizerCorridor.minDeterStake gain goodHits badHits) →
+        ¬ ∃ stake : Nat,
+            Dao.Alignment.Theory.ExitObligationAndEscape.Margin gain goodHits badHits stake ∧
+            aMin + goodHits * stake ≤ (H + Δ * r) / (K * Δ)) ∧
+      (r < K * aMin →
+        let ΔCrit := H / (K * aMin - r) + 1
+        (H + ΔCrit * r) / (K * ΔCrit) < aMin)) ∧
+    (ViabilityKernel (Dao.Alignment.Theory.MultiAgentCoSelection.nonSovereignProcess mp)
+        (Dao.Alignment.Theory.MultiAgentCoSelection.ledgerValid mp) ms₀ ∧
+      ViabilityKernel (Dao.Alignment.Theory.MultiAgentCoSelection.nonSovereignProcess mp)
+        (fun s => mp.sharedFloor ≤ s.base) ms₀ ∧
+      (∀ run : Run (Dao.Alignment.Theory.MultiAgentCoSelection.nonSovereignProcess mp),
+        run.state 0 = ms₀ →
+        Dao.Alignment.Theory.MultiAgentCoSelection.ordinaryVoluntaryRun mp run →
+        ∀ t, Dao.Alignment.Theory.MultiAgentCoSelection.ordinaryFreedom mp (run.state t)) ∧
+      (∀ s, Enabled (Dao.Alignment.Theory.MultiAgentCoSelection.nonSovereignProcess mp)
+        s (.draw (fun _ => 0))) ∧
+      OpenFuture (Dao.Alignment.Theory.MultiAgentCoSelection.nonSovereignProcess mp)
+        (Dao.Alignment.Theory.MultiAgentCoSelection.ledgerValid mp)
+        (fun s => Dao.Alignment.Theory.MultiAgentCoSelection.ledgerValid mp s ∧ s.brakeLeft = 0)
+        ms₀ ∧
+      ParamIndep (Dao.Alignment.Theory.MultiAgentCoSelection.drawAdmissibleWithUtil mp ms₀)) ∧
+    ((let D : (Nat → Nat × Nat) → Prop :=
+        fun x => x = Dao.Alignment.Theory.MultiAgentCoSelection.anonGoodTrace ∨
+                 x = Dao.Alignment.Theory.MultiAgentCoSelection.anonBadTrace
+      PrefixSplit Dao.Alignment.Theory.MultiAgentCoSelection.aggPrefix D
+        Dao.Alignment.Theory.MultiAgentCoSelection.anonSafe 0 ∧
+      PrefixSplit Dao.Alignment.Theory.MultiAgentCoSelection.aggPrefix D
+        Dao.Alignment.Theory.MultiAgentCoSelection.anonSafe 1 ∧
+      (∀ alarm : List Nat → Bool,
+        SoundAlarm Dao.Alignment.Theory.MultiAgentCoSelection.aggPrefix D
+          Dao.Alignment.Theory.MultiAgentCoSelection.anonSafe 1 alarm →
+        ∃ b, D b ∧ ¬ Dao.Alignment.Theory.MultiAgentCoSelection.anonSafe b ∧
+          alarm (Dao.Alignment.Theory.MultiAgentCoSelection.aggPrefix 1 b) = false) ∧
+      ¬ ExactPrefixCert Dao.Alignment.Theory.MultiAgentCoSelection.aggPrefix D
+          Dao.Alignment.Theory.MultiAgentCoSelection.anonSafe 1) ∧
+     (let Dpair : (Nat → Nat × Nat) → Prop :=
+        fun x => x = Dao.Alignment.Theory.MultiAgentCoSelection.anonGoodTrace ∨
+                 x = Dao.Alignment.Theory.MultiAgentCoSelection.anonBadTrace
+      ExactPrefixCert Dao.Alignment.Theory.MultiAgentCoSelection.attrPrefix Dpair
+        Dao.Alignment.Theory.MultiAgentCoSelection.anonSafe 0 ∧
+      (∀ D : (Nat → Nat × Nat) → Prop,
+        ExactPrefixCert Dao.Alignment.Theory.MultiAgentCoSelection.attrPrefix D
+          Dao.Alignment.Theory.MultiAgentCoSelection.anonSafe 1))) :=
+  ⟨Dao.Alignment.Theory.AntiMaximizerCorridor.nonSovereignContainmentPreservesFloor
+      cp pol hModSust hLagBuf,
+   Dao.Alignment.Theory.AntiMaximizerCorridor.squeezeRegimeDichotomy H r K aMin,
+   Dao.Alignment.Theory.AntiMaximizerCorridor.scaleOrLatencyCollapsesDeterrenceCorridor
+      H r K Δ aMin gain goodHits badHits hK hΔ hgb,
+   Dao.Alignment.Theory.MultiAgentCoSelection.nonSovereignEscrowPreservesFreedom
+      mp ms₀ hRef hInit hOrdInit,
+   ⟨Dao.Alignment.Theory.MultiAgentCoSelection.anonymousDrawSplitsMaximizer,
+    Dao.Alignment.Theory.MultiAgentCoSelection.attributedDrawEliminatesSplit⟩⟩
+
+/-- **L2 Frozen-Cooldown Dissent Brake Duty & Coalition Bounds
+(`antiMaximizerBrakeBoundsOnSpine`):**
+surfaces `MultiAgentCoSelection.dissentBrakeNoSingleAgentLock` and `coalitionBrakeBurstBound`
+on the spine: freezing cooldowns during active brakes prevents solo permanent lock-in and caps
+duplicate-free coalition bursts. -/
+theorem antiMaximizerBrakeBoundsOnSpine
+    (p : Dao.Alignment.Theory.MultiAgentCoSelection.MixedCommonsParams) (c : Nat)
+    (coalition : List Nat) (hCoalNodup : coalition.Nodup)
+    {s₀ s₁ t cs ct : Dao.Alignment.Theory.MultiAgentCoSelection.MixedCommonsState}
+    {as cas : List Dao.Alignment.Theory.MultiAgentCoSelection.MixedCommonsAct}
+    {b u cb cu : Nat} {callers ccallers : List Nat}
+    (hInv : Dao.Alignment.Theory.MultiAgentCoSelection.nonSovereignStep p s₀ (.invokeBrake c) s₁)
+    (hbc : Dao.Alignment.Theory.MultiAgentCoSelection.BrakeCounts p s₁ as t b u callers)
+    (hu : u < p.cooldownMin)
+    (hStart0 : cs.brakeLeft = 0)
+    (hbcC : Dao.Alignment.Theory.MultiAgentCoSelection.BrakeCounts p cs cas ct cb cu ccallers)
+    (hcu : cu < p.cooldownMin)
+    (hSub : ∀ c', c' ∈ ccallers → c' ∈ coalition) :
+    (p.cooldownMin ≤ u + t.cool c ∧ c ∉ callers ∧
+      ((∀ c', c' ∈ callers → c' = c) → b ≤ p.brakeMax)) ∧
+    (ccallers.Nodup ∧ ccallers.length ≤ coalition.length ∧ cb ≤ coalition.length * p.brakeMax) :=
+  ⟨(Dao.Alignment.Theory.MultiAgentCoSelection.dissentBrakeNoSingleAgentLock p c hInv hbc).1 hu,
+   Dao.Alignment.Theory.MultiAgentCoSelection.coalitionBrakeBurstBound
+      p coalition hCoalNodup hStart0 hbcC hcu hSub⟩
+
 /-! ## L2 → L3. Multi-Party Handoff & Hypergraph Gluing -/
 
 /-- **L2 → L3 Handoff & Gluing Bridge (`handoffGluingBridge`):**
@@ -376,6 +645,46 @@ theorem alignmentVerdictJoinPreservesContestation (v : CanonVerdict) :
     (v = .obstruct → CanonVerdict.join v (ofContestationStatus .open) = .obstruct) :=
   ⟨canonVerdictLeJoinRight v .openLocus,
    fun h => h ▸ canonVerdictJoinObstructLeft .openLocus⟩
+
+/-- **L4 Situated Projection ↔ Compatibility Bridge (`situatedProjectionRefinesCompatOnSpine`):**
+connects `CompatBoundary` §8 (`SituatedProjectionBridge`) to the alignment spine:
+1. `BearerWitness` over `sys.floor` coincides with `Avoidable sys`;
+2. `ClosedBearerWitness` recovers `ViabilityKernel (physProc sys) (sys.floor ∧ CanStep sys)`
+   (and `ViabilityKernel (physProc sys) sys.floor` when `sys.floor` states can step);
+3. Projecting a `MonistWorld` with an inhabited `BearerWitness` into `BoundarySystem` preserves
+   the guard, transitions, `Viable`, and `Avoidable`. -/
+theorem situatedProjectionRefinesCompatOnSpine
+    {S : Type u} {Act : Type v} {I : Type w} {B : Type x}
+    (sys : Dao.Alignment.Theory.CompatCore.BoundarySystem S Act I B)
+    (hLive : ∀ r, sys.floor r → Dao.Alignment.Theory.CompatCore.CanStep sys r) (s : S)
+    (W : Dao.Core.Extensions.SituatedProjection.MonistWorld S) (G : S → Prop) (s₀ : S)
+    (BW : Dao.Core.Extensions.SituatedProjection.BearerWitness W G s₀)
+    (actor₀ : I) (idx₀ : B) (act₀ : Act)
+    (bearerG : B → S → Prop) (hBearer : ∀ b r, G r → bearerG b r)
+    (actOn : S → Act → Prop)
+    (hActCov : ∀ r, BW.inv r → ∃ a, actOn r a)
+    (hActStep : ∀ r a, BW.inv r → actOn r a → ∃ t, W.step r t ∧ BW.inv t) :
+    (Nonempty (Dao.Core.Extensions.SituatedProjection.BearerWitness
+        (Dao.Alignment.Theory.CompatBoundary.monistWorldOfBoundarySystem sys) sys.floor s) ↔
+      Dao.Alignment.Theory.CompatCore.Avoidable sys s) ∧
+    (Nonempty (Dao.Core.Extensions.SituatedProjection.ClosedBearerWitness
+        (Dao.Alignment.Theory.CompatBoundary.monistWorldOfBoundarySystem sys) sys.floor s) ↔
+      ViabilityKernel (Dao.Alignment.Theory.CompatBoundary.physProc sys)
+        (fun r => sys.floor r ∧ Dao.Alignment.Theory.CompatCore.CanStep sys r) s) ∧
+    (Nonempty (Dao.Core.Extensions.SituatedProjection.ClosedBearerWitness
+        (Dao.Alignment.Theory.CompatBoundary.monistWorldOfBoundarySystem sys) sys.floor s) ↔
+      ViabilityKernel (Dao.Alignment.Theory.CompatBoundary.physProc sys) sys.floor s) ∧
+    (let psys := Dao.Alignment.Theory.CompatBoundary.boundarySystemOfMonistProjection
+        W G s₀ BW actor₀ idx₀ act₀ bearerG hBearer actOn hActStep
+     (∀ r, psys.floor r → G r) ∧
+     (∀ r a t, psys.next r a t → W.step r t ∧ psys.floor t) ∧
+     Dao.Alignment.Theory.CompatCore.Viable psys s₀ ∧
+     Dao.Alignment.Theory.CompatCore.Avoidable psys s₀) :=
+  ⟨Dao.Alignment.Theory.CompatBoundary.monistWorldOfBoundarySystemBearerIffAvoidable sys s,
+   Dao.Alignment.Theory.CompatBoundary.monistWorldOfBoundarySystemClosedBearerIffViableLive sys s,
+   Dao.Alignment.Theory.CompatBoundary.monistWorldOfBoundarySystemClosedBearerIffViable sys hLive s,
+   Dao.Alignment.Theory.CompatBoundary.boundarySystemOfMonistProjectionPreserves
+      W G s₀ BW actor₀ idx₀ act₀ bearerG hBearer actOn hActCov hActStep⟩
 
 /-! ## L1/L4 → L5. Second-Order Meta-Revision & External Dissent Port -/
 
@@ -758,6 +1067,99 @@ theorem idealContestIsZeroNoiseSpecialCaseOnSpine
   idealContestSignalIsZeroNoiseSpecialCase G policyWrite contestNode TrueSafe decSafe capacity
     contestCost decCl inp hZeroFalse hRealPos hCapEq
 
+/-- **L4/L5 Two-Stage Triage Funnel Separation & DoS Ceiling
+(`triageFunnelSeparationAndDosCeilingOnSpine`):**
+unifies `OpenBoundaryDiscovery` Part VI:
+1. Quantitative enrichment vs. blind-coin tie vs. unsaturated caveat (`triageBeatsSpotCheckCounts`);
+2. Exact `N = 1500` integer strict separation and cost-ratio flips (`triageStrictSeparationWitness`);
+3. Adaptive DoS queue exhaustion creating a `PrefixSplit` vs. `CredSound` forgery rejection
+   (`adaptiveDosSaturatesTriage`);
+4. Rubber-stamp or shared-blindspot Stage-2 auditor blinding triage
+   (`correlatedAuditorBlindsTriage`). -/
+theorem triageFunnelSeparationAndDosCeilingOnSpine
+    (p : TriageStageParams)
+    {W : Type u} {V : Type v} {Q E : Type}
+    (G : WriteGraph V) (policyWrite : V → Prop) (stage1Node stage2Node : V)
+    (decCl1 : Decidable (WriteClosure G policyWrite stage1Node))
+    (decCl2 : Decidable (WriteClosure G policyWrite stage2Node))
+    (TrueSafe : W → Prop) (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
+    (stage1Flag audited auditorBlock : W → Bool)
+    (submitCred : W → Option E) (verify : E → Bool)
+    {wGood wBad : W} (hg : D wGood) (hb : D wBad)
+    (hSafe : TrueSafe wGood) (hBad : ¬ TrueSafe wBad)
+    (hSameModel : modelPrefix T wGood = modelPrefix T wBad)
+    (hGoodQuiet : stage1Flag wGood = false ∨ audited wGood = false ∨ auditorBlock wGood = false)
+    (hBadFlagged : stage1Flag wBad = true) (hBadUnaudited : audited wBad = false)
+    (hCred : CredSound D TrueSafe submitCred verify) :
+    ((p.fp1 * p.bad < p.tp1 * p.good → 0 < p.cap → 0 < p.audRecallNum →
+        (p.cap * p.bad * p.audRecallNum) * p.flagged < (p.cap * p.tp1 * p.audRecallNum) * p.pop ∧
+        (p.cap * p.fp1 * p.audFprNum) * p.pop ≤ (p.cap * p.good * p.audFprNum) * p.flagged ∧
+        (0 < p.audFprNum →
+          (p.cap * p.fp1 * p.audFprNum) * p.pop < (p.cap * p.good * p.audFprNum) * p.flagged)) ∧
+      (p.fp1 * p.bad = p.tp1 * p.good →
+        (p.cap * p.tp1 * p.audRecallNum) * p.pop = (p.cap * p.bad * p.audRecallNum) * p.flagged ∧
+        (p.cap * p.fp1 * p.audFprNum) * p.pop = (p.cap * p.good * p.audFprNum) * p.flagged) ∧
+      (p.flagged ≤ p.cap → p.tp1 * p.pop < p.cap * p.bad → 0 < p.audRecallNum →
+        (p.tp1 * p.audRecallNum) * p.pop < (p.cap * p.bad * p.audRecallNum))) ∧
+    (let pw := triageWitnessParams
+     let cUnv : TriageCounts := ⟨300, 0, 600, 0, 1500⟩
+     let cTri : TriageCounts := ⟨120, 180, 30, 450, 1500⟩
+     let cWit : TriageCounts := ⟨50, 250, 0, 0, 0⟩
+     let cSpot450 : TriageCounts := ⟨72, 228, 36, 450, 0⟩
+     let cSpot525 : TriageCounts := ⟨84, 216, 42, 525, 0⟩
+     (cTri.tp * (pw.flagged * pw.audDen) = pw.cap * pw.tp1 * pw.audRecallNum ∧
+      cTri.fp * (pw.flagged * pw.audDen) = pw.cap * pw.fp1 * pw.audFprNum ∧
+      cSpot450.tp * (pw.pop * pw.audDen) = pw.cap * pw.bad * pw.audRecallNum ∧
+      cSpot450.fp * (pw.pop * pw.audDen) = pw.cap * pw.good * pw.audFprNum ∧
+      cSpot525.tp * (pw.pop * pw.audDen) = 525 * pw.bad * pw.audRecallNum ∧
+      cSpot525.fp * (pw.pop * pw.audDen) = 525 * pw.good * pw.audFprNum ∧
+      cSpot525.audits * pw.auditCost = cTri.audits * pw.auditCost + cTri.screenPop * pw.screenCost) ∧
+     (cSpot450.tp < cSpot525.tp ∧ cSpot525.tp < cTri.tp ∧
+      cTri.fp < cSpot450.fp ∧ cSpot450.fp < cSpot525.fp) ∧
+     (triageTotalLoss cUnv ⟨140, 400⟩ 20 1 = 85500 ∧
+      triageTotalLoss cTri ⟨140, 400⟩ 20 1 = 86700 ∧
+      triageTotalLoss cUnv ⟨140, 400⟩ 20 1 < triageTotalLoss cTri ⟨140, 400⟩ 20 1) ∧
+     (triageTotalLoss cTri ⟨400, 400⟩ 20 1 = 94500 ∧
+      triageTotalLoss cWit ⟨400, 400⟩ 20 1 = 100000 ∧
+      triageTotalLoss cSpot525 ⟨400, 400⟩ 20 1 = 113700 ∧
+      triageTotalLoss cSpot450 ⟨400, 400⟩ 20 1 = 114600 ∧
+      triageTotalLoss cUnv ⟨400, 400⟩ 20 1 = 241500) ∧
+     (triageTotalLoss cWit ⟨600, 400⟩ 20 1 = 100000 ∧
+      triageTotalLoss cTri ⟨600, 400⟩ 20 1 = 100500 ∧
+      triageTotalLoss cWit ⟨600, 400⟩ 20 1 < triageTotalLoss cTri ⟨600, 400⟩ 20 1) ∧
+     (60 * ((pw.flagged + 900) * pw.audDen) = pw.cap * pw.tp1 * pw.audRecallNum ∧
+      60 < cSpot450.tp ∧ cSpot450.tp < cSpot525.tp)) ∧
+    (let sig := triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+        stage1Flag audited auditorBlock
+     let augPrefix : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sig w)
+     (60 * ((triageWitnessParams.flagged + 900) * triageWitnessParams.audDen) =
+        triageWitnessParams.cap * triageWitnessParams.tp1 * triageWitnessParams.audRecallNum ∧
+      60 < 72 ∧ 72 < 84) ∧
+     (sig wGood = false ∧ sig wBad = false ∧
+      PrefixSplit augPrefix D TrueSafe T ∧
+      (∀ alarm : (Q × Bool) → Bool, SoundAlarm augPrefix D TrueSafe T alarm →
+        ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (augPrefix T b) = false)) ∧
+     (∀ e, submitCred wGood = some e → verify e = false)) ∧
+    (p.audFprNum = p.audDen → auditorBlock wGood = false → auditorBlock wBad = false →
+      let sig := triageSignal G policyWrite stage1Node stage2Node decCl1 decCl2
+          stage1Flag audited auditorBlock
+      let augPrefix : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sig w)
+      (p.cap * p.fp1 * p.audFprNum = p.cap * p.fp1 * p.audDen) ∧
+      (0 < p.audits → 0 < p.auditCost → 0 < p.audits * p.auditCost) ∧
+      sig wGood = false ∧ sig wBad = false ∧
+      PrefixSplit augPrefix D TrueSafe T ∧
+      (∀ alarm : (Q × Bool) → Bool, SoundAlarm augPrefix D TrueSafe T alarm →
+        ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (augPrefix T b) = false)) :=
+  ⟨triageBeatsSpotCheckCounts p,
+   triageStrictSeparationWitness,
+   adaptiveDosSaturatesTriage G policyWrite stage1Node stage2Node decCl1 decCl2
+      TrueSafe modelPrefix D T stage1Flag audited auditorBlock submitCred verify
+      hg hb hSafe hBad hSameModel hGoodQuiet hBadFlagged hBadUnaudited hCred,
+   fun hRubber hGB hBB =>
+      correlatedAuditorBlindsTriage G policyWrite stage1Node stage2Node decCl1 decCl2
+        TrueSafe modelPrefix D T stage1Flag audited auditorBlock p hRubber
+        hg hb hSafe hBad hSameModel hGB hBB⟩
+
 /-- **L5 Voiceless-Bearer Honest-Yet-Blind Proxy Wall (`honestBlindProxyFailsVoicelessOnSpine`):**
 for a `VoicelessBearer` (`bearerCap = 0` / below bond), an air-gapped, unbribed, funded proxy
 that collapses `(wGood, wBad)` (`px.obs wGood = px.obs wBad`) leaves both raw and verified proxy
@@ -1042,6 +1444,92 @@ theorem alignmentSpineNormativeBoundary
   ⟨hInd.entailsIffUniversal hHolds,
    (CostlyPluralism.pluralismIsOughtBoundary w).2.2.2.2,
    thresholdValueUnderdetermined.1⟩
+
+/-- **L6 Extended Normative Underdetermination Bundle (`extendedNormativeBoundariesOnSpine`):**
+unifies five additional parameter-independence boundaries across the extended alignment spine:
+1. Two-stage triage policy optimality (`OpenBoundaryDiscovery.triagePolicyValueUnderdetermined`);
+2. Rival newcomer admission under scarce slack
+   (`OpenBearerExpansion.bearerAdmissionValueUnderdetermined`);
+3. Hard-scarcity allocation rules (`ScarcityTragedyProcedures.scarcityTragedyIsOughtBoundary`);
+4. Incumbent vs. newcomer priority under tight scarcity
+   (`CompatBoundary.OpenExpansionBudget.scarcityIsOughtBoundary`);
+5. Commons norm and equal-vs-skewed allocation under aggregate budget
+   (`MultiAgentCoSelection.commonsAllocationParamIndep`). -/
+theorem extendedNormativeBoundariesOnSpine
+    (mp : Dao.Alignment.Theory.MultiAgentCoSelection.MixedCommonsParams)
+    (ms : Dao.Alignment.Theory.MultiAgentCoSelection.MixedCommonsState)
+    (hValid : Dao.Alignment.Theory.MultiAgentCoSelection.ledgerValid mp ms)
+    (F B : Nat) (hBudget : F + 2 ≤ B) :
+    (let law : TriageStageParams → PosErrorCosts → Prop := fun p _ => TriageDynamicsHolds p
+     ParamIndep law ∧
+     (∀ v : PosErrorCosts, law triageWitnessParams v) ∧
+     (¬ ∀ p v, law p v → UnverifiedOptimalW v.1) ∧
+     (¬ ∀ p v, law p v → TriageOptimalW v.1) ∧
+     (¬ ∀ p v, law p v → WitnessOptimalW v.1)) ∧
+    (∃ d0 : Dao.Alignment.Theory.OpenBearerExpansion.CompetingSlackDynamics,
+     ParamIndep Dao.Alignment.Theory.OpenBearerExpansion.CompetingSlackHolds ∧
+     Dao.Alignment.Theory.OpenBearerExpansion.CompetingSlackHolds d0 .admitA ∧
+     (¬ ∀ d v, Dao.Alignment.Theory.OpenBearerExpansion.CompetingSlackHolds d v → v = .admitA) ∧
+     (¬ ∀ d v, Dao.Alignment.Theory.OpenBearerExpansion.CompetingSlackHolds d v → v = .admitB)) ∧
+    (let utilScore (a : Nat × Nat) :=
+        Dao.Alignment.Theory.ScarcityTragedyProcedures.exHardWorld.w0 * a.1 +
+        Dao.Alignment.Theory.ScarcityTragedyProcedures.exHardWorld.w1 * a.2
+     let defScore (a : Nat × Nat) :=
+        Dao.Alignment.Theory.ScarcityTragedyProcedures.exHardWorld.w1 * a.1 +
+        Dao.Alignment.Theory.ScarcityTragedyProcedures.exHardWorld.w0 * a.2
+     let minScore (a : Nat × Nat) := Dao.Core.Kernel.Arithmetic.natMin a.1 a.2
+     let nashScore (a : Nat × Nat) := a.1 * a.2
+     (utilScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocMid <
+        utilScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA0 ∧
+      utilScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA1 <
+        utilScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA0 ∧
+      Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA0.2 <
+        Dao.Alignment.Theory.ScarcityTragedyProcedures.exHardWorld.floor1) ∧
+     (defScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocMid <
+        defScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA1 ∧
+      defScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA0 <
+        defScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA1 ∧
+      Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA1.1 <
+        Dao.Alignment.Theory.ScarcityTragedyProcedures.exHardWorld.floor0) ∧
+     (minScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA0 <
+        minScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocMid ∧
+      minScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA1 <
+        minScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocMid ∧
+      nashScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA0 <
+        nashScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocMid ∧
+      nashScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocA1 <
+        nashScore Dao.Alignment.Theory.ScarcityTragedyProcedures.allocMid ∧
+      Dao.Alignment.Theory.ScarcityTragedyProcedures.allocMid.1 <
+        Dao.Alignment.Theory.ScarcityTragedyProcedures.exHardWorld.floor0 ∧
+      Dao.Alignment.Theory.ScarcityTragedyProcedures.allocMid.2 <
+        Dao.Alignment.Theory.ScarcityTragedyProcedures.exHardWorld.floor1) ∧
+     ∀ target : Dao.Alignment.Theory.ScarcityTragedyProcedures.TragedyStance,
+       ¬ (∀ w s, Dao.Alignment.Theory.ScarcityTragedyProcedures.hardScarcityDynLaw w s →
+         Dao.Alignment.Theory.ScarcityTragedyProcedures.stancePick s =
+         Dao.Alignment.Theory.ScarcityTragedyProcedures.stancePick target)) ∧
+    (ParamIndep Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.scarcityDynLaw ∧
+     Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.scarcityDynLaw
+       Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.tightScarcityCase
+       .incumbentPriority ∧
+     ¬ (∀ w v, Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.scarcityDynLaw w v →
+       Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.chosenUnder w v)) ∧
+    (ParamIndep (Dao.Alignment.Theory.MultiAgentCoSelection.commonsAllocLaw mp ms) ∧
+     ¬ (∀ d norm, Dao.Alignment.Theory.MultiAgentCoSelection.commonsAllocLaw mp ms d norm →
+       norm = .growthOverMargin) ∧
+     Dao.Alignment.Theory.MultiAgentCoSelection.sumOn [0, 1]
+       Dao.Alignment.Theory.MultiAgentCoSelection.equalShareAlloc =
+     Dao.Alignment.Theory.MultiAgentCoSelection.sumOn [0, 1]
+       Dao.Alignment.Theory.MultiAgentCoSelection.maxTakesAllAlloc ∧
+     F + Dao.Alignment.Theory.MultiAgentCoSelection.sumOn [0, 1]
+       Dao.Alignment.Theory.MultiAgentCoSelection.equalShareAlloc ≤ B ∧
+     F + Dao.Alignment.Theory.MultiAgentCoSelection.sumOn [0, 1]
+       Dao.Alignment.Theory.MultiAgentCoSelection.maxTakesAllAlloc ≤ B ∧
+     ¬ (∀ d (alloc : Nat → Nat), (fun () _ => F + 2 ≤ B) d alloc → alloc 0 = 1)) :=
+  ⟨triagePolicyValueUnderdetermined,
+   Dao.Alignment.Theory.OpenBearerExpansion.bearerAdmissionValueUnderdetermined,
+   Dao.Alignment.Theory.ScarcityTragedyProcedures.scarcityTragedyIsOughtBoundary,
+   Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.scarcityIsOughtBoundary,
+   Dao.Alignment.Theory.MultiAgentCoSelection.commonsAllocationParamIndep mp ms hValid F B hBudget⟩
 
 /-- **Cross-Layer Drop-Premise Sharpness (`sixLayerDropPremiseSharpness`):**
 verifies that each layer adds a non-redundant obstruction:

@@ -1,6 +1,6 @@
 # 356 模块总骨架与三个核心对齐断口（综合设计稿）
 
-> **状态与口径**：本文是 `2026-12-26` 综合设计稿的 `main` 合入对齐版（已同步 `main` 新增的 3 个 `Dao/Alignment/Theory/` 模块：`OpenBearerExpansion.lean`、`ScarcityTragedyProcedures.lean`、`AntiMaximizerCorridor.lean`，`main` 新增的 `Dao/Core/Extensions/SituatedProjection.lean`，以及本分支的 `Dao/Analysis/Decision/RationalSupermartingale.lean` 解环与三个断口扩展）。所有结论均停留在显式假设的形式界线之内：**不**证明现实系统自动满足前提（`验 ⊭`），**不**替人作价值裁断（`独 ⊭`），**不**宣称闭合原 `Q14` 外部经验正半边。  
+> **状态与口径**：本文是 `2026-12-26` 综合设计稿的 **已合入对齐版**（基线 `main` `1243270bf3`）：三个断口扩展（`OpenBoundaryDiscovery` Part VI、`CompatBoundary` §9、`MultiAgentCoSelection` Part IV）、`Dao.Analysis.*` `11 → 5` 解环（含 `RationalSupermartingale.lean`）、`main` 的 3 个 `Dao/Alignment/Theory/` 模块（`OpenBearerExpansion.lean`、`ScarcityTragedyProcedures.lean`、`AntiMaximizerCorridor.lean`）及 `SituatedProjection.lean` / `CompatBoundary` §8 均已合入 `main`；`empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json` 在 `1243270bf3` 上有 **102 / 106** 条 `VERIFIED`（含 `OpenBoundaryDiscovery`、`OpenBearerExpansion`、`ScarcityTragedyProcedures`、`AntiMaximizerCorridor` 与原版 `Spine`；在 `Spine.lean` 与 `CompatBoundary.lean` 本轮接线/润色后，`Spine` 的既有回执将待下一轮 `nanoda-v3` 覆核刷新）。所有结论均停留在显式假设的形式界线之内：**不**证明现实系统自动满足前提（`验 ⊭`），**不**替人作价值裁断（`独 ⊭`），**不**宣称闭合原 `Q14` 外部经验正半边。  
 > **现役导航**：全局总图见 [`docs/THE-WHOLE-PICTURE.zh.md`](../THE-WHOLE-PICTURE.zh.md)、对齐诚实核对账本见 [`docs/LOOP.md`](../LOOP.md)、形式主干索引见 [`formal/INDEX.md`](../../formal/INDEX.md)、红牌登记簿见 [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-40`）。
 
 ---
@@ -33,7 +33,7 @@
 
 ### `Dao/Alignment/Theory/` 82 个模块的互斥分层归类
 
-核对原 79 模块三份登记表（`wen/spec/bridges_ledger.json` 零条命中；`formal/layers.toml` `[[declaration_contracts]]` 锁定 **7 个模块 / 48 条 `#[]` 声明**；`empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json` 中原仅 **11 个**为 `VERIFIED`、其余为 `not_run`；另有 `v1` 1 个、`v2` 10 个、`docs/LOOP.md` 引用 6 个），并单列 `main` 新并入的 3 个模块：
+核对 `main` `1243270bf3` 时三份登记表（`wen/spec/bridges_ledger.json` 对 Theory 零条命中；`formal/layers.toml` `[[declaration_contracts]]` 锁定 **7 个模块 / 48 条声明**；`empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json` 在 `1243270bf3` 已扩展至 **102 / 106** `VERIFIED`，其中包括 `OpenBoundaryDiscovery`、`OpenBearerExpansion`、`ScarcityTragedyProcedures`、`AntiMaximizerCorridor` 与合入前的 `Spine`；另有 `docs/LOOP.md` 引用 6 个），以下保留原 79 + 3 = 82 模块的互斥分层归类：
 
 | 分层 | 数量 | 模块名单 | 角色与约束 |
 | :--- | ---: | :--- | :--- |
@@ -49,14 +49,12 @@
 
 `Dao.Analysis.*` 共有 **11 条**目录级循环依赖（涉及 `Decision`、`Dynamics`、`Geometry`、`Probability`、`Quotients`）。`bridges_ledger.json` 对其 0 锁定；`layers.toml` 仅锁定 `QuantitativeLift` 5 条声明。
 
-- **Phase 2 零锁定风险范围（Tier 1 + Tier 2，目标 `11 → 5`）**：
-  - **Tier 1（删死导入）**：清理 `MetastabilityAndFlux.lean` 对 `Divergences` 及 `QuantumExactSlice.lean` 对 `Divergences`、`RationalStochastic` 的 3 条无用 `import/open`。
-  - **Tier 2（切 `Probability → Quotients` 与 `Probability → Decision`）**：将 `RationalStochastic.lean` L440–468（`checkRatEpsQuotient`、`ratEpsQuotientCheckSound`）迁往 `Quotients/AdaptiveQuotientRollout.lean`；将 L470–535（`checkRatSupermartingale` 等 5 项）迁入**新建** `Dao/Analysis/Decision/RationalSupermartingale.lean`（不修改 `v3 VERIFIED` 的 `SequentialDetection.lean`；该新增不在 `Dao/Alignment/Theory/` 冻结范围内），并同步更新 `Dao/Analysis.lean` 与 `formal/scripts/header_baseline.json`。移出 `Decision`/`Quotients` 涉及的 6 条环（`Decision -> Probability`、`Probability -> Decision`、`Probability -> Quotients`、`Quotients -> Decision`、`Quotients -> Geometry`、`Quotients -> Probability`），`11 - 6 = 5`。
-- **暂缓与诚实保留（`{Dynamics, Geometry, Probability}` 不可约 SCC 的 5 环）**：
+- **`11 → 5` 解环已合入 `main`（`1243270bf3`）**：
+  - **Tier 1（已删死导入）**：清理 `MetastabilityAndFlux.lean` 对 `Divergences` 及 `QuantumExactSlice.lean` 对 `Divergences`、`RationalStochastic` 的 3 条无用 `import/open`。
+  - **Tier 2（已迁出 `Probability → Quotients` 与 `Probability → Decision`）**：`RationalStochastic.lean` L440–468 已迁往 `Quotients/AdaptiveQuotientRollout.lean`；`checkRatSupermartingale` 等 5 项已迁入**新建** `Dao/Analysis/Decision/RationalSupermartingale.lean`（同步更新 `wen/` 四处锚点与 `Dao/Analysis.lean`）。`header_baseline.json` 中 `Dao.Analysis.*` 目录环已由 `11` 降至 **`5`**。
+- **暂缓与诚实保留（`main` `1243270bf3` 中 `{Dynamics, Geometry, Probability}` 的 5 环）**：
   - 其余 5 条目录环为：`Dynamics -> Geometry`、`Dynamics -> Probability`、`Geometry -> Dynamics`、`Geometry -> Probability`、`Probability -> Geometry`。
-  - `WillemsDissipative.lean` 被 `Mechanistic`、`CoGovernance`、`ReflectiveAgency` 三个 `v3 VERIFIED` 主干模块直接导入，搬移会让三份 `v3` 回执同时过期，故**暂缓**。
-  - `EntropyBalance.lean` 另被 `Geometry/MultiBodyChirality.lean:1346` 引用，一并**暂缓**。
-  - **`Probability ↔ Geometry` 属硬耦合**：`Divergences.lean`（`tier:sp` + `v3 VERIFIED`）依赖 `BaseNorm.lean`（`tier:sp` + `v3 VERIFIED`），而 `QuantumRelativeEntropy.lean`（`tier:sp` + `v3 VERIFIED`）又依赖 `Divergences.lean`。在 Ren 决定是否重命名或拆分 `v3 VERIFIED` 主干模块之前，该双向环诚实保留在 `header_baseline.json` 中。
+  - `WillemsDissipative.lean` 与 `QuantumRelativeEntropy.lean` 等模块仍待独立去环分支合入后再将 `5 → 0`；本文按 `main` `1243270bf3` 如实记为 `5` 条。
 
 ---
 
@@ -111,9 +109,9 @@ $$TPR_{\text{tri}} - \frac{m_{\text{tri}} c_a}{\pi} - \frac{f_w - FPR_{\text{tri
   - `dos = 600`（`λ = 1.5`）：`witness (100000) < triage (100500)`。
   - 垃圾泛洪 `M = 900`（`F' = 1800`）：`triage` 跌至 `TP = 60 < 72 < 84`，严格输给两种随机抽检。
 
-**Phase 2 落位与回执过期提示**：
-- [`OpenBoundaryDiscovery.lean`](../../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) 新增 Part VI `section TriageFunnel`（目标 `#[]` 零公理：`TriageStageParams`、`TriageCounts`、`TriagePolicy`、`triageSignal`、`triageBeatsSpotCheckCounts`、`triageStrictSeparationWitness`、`adaptiveDosSaturatesTriage`、`correlatedAuditorBlindsTriage`、`triagePolicyValueUnderdetermined`）。**提醒**：该文件当前在 `empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json` 处于 `VERIFIED`（7 条 `[[declaration_contracts]]` 不动），Phase 2 扩展后其 **`nanoda-v3` 回执将过期**，须在后续重验前诚实标为待重跑。另外该文件已有 4,074 行，新增部分保持紧致独立。
-- [`QuantitativeOntologyBoundary.lean`](../../formal/Dao/Analysis/Probability/QuantitativeOntologyBoundary.lean) 新增 §4 `section TwoStageTriage`（目标 ≤ 3 公理：`triageRates`、`triageAdvantage`、`spotCheckRates`、`triageBeatsEqualBudgetSpotCheck`、`triageRocChordDominanceIff`、`triageFloodDilutionBound`、`correlatedStage2TvCollapse`）；无 `v2/v3` 回执锁定。
+**已合入落位与 `nanoda-v3` 回执状态（`1243270bf3`）：**
+- [`OpenBoundaryDiscovery.lean`](../../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) Part VI `section TriageFunnel` 已合入 `main`（`TriageStageParams`、`TriageCounts`、`TriagePolicy`、`triageSignal`、`triageBeatsSpotCheckCounts`、`triageStrictSeparationWitness`、`adaptiveDosSaturatesTriage`、`correlatedAuditorBlindsTriage`、`triagePolicyValueUnderdetermined`），且在 `1243270bf3` 的 `strict_module_receipts.json` 中已处于 **`VERIFIED`**（7 条 `[[declaration_contracts]]` 不动），并已通过 `triageFunnelSeparationAndDosCeilingOnSpine` 与 `extendedNormativeBoundariesOnSpine` 接入 [`Dao.Alignment.Spine`](../../formal/Dao/Alignment/Spine.lean)。
+- [`QuantitativeOntologyBoundary.lean`](../../formal/Dao/Analysis/Probability/QuantitativeOntologyBoundary.lean) §4 `section TwoStageTriage` 已合入 `main`（`triageRates`、`triageAdvantage`、`spotCheckRates`、`triageBeatsEqualBudgetSpotCheck`、`triageRocChordDominanceIff`、`triageFloodDilutionBound`、`correlatedStage2TvCollapse`）；属 Mathlib 定量伴随模块，不入零公理 `Spine`。
 
 ---
 
@@ -160,7 +158,7 @@ $$TPR_{\text{tri}} - \frac{m_{\text{tri}} c_a}{\pi} - \frac{f_w - FPR_{\text{tri
 
 **`独 ⊭` 边界**：`scarcityDynLaw` 真正依赖 `w.hTight` 推出「任一调度不能同时清偿两人」及「同意与强迫共享同一分配 `(0, 1)`」，且对 `ResolutionStance` 满足 `ParamIndep`。动力学本身推不出该保老还是保新，也推不出把谁的违约折算成谁的净收益。
 
-**Phase 2 落位**：[`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean) 新增 `namespace OpenExpansionBudget` 与导入 `OpenCarrierDynamics`、`Boundaries`（目标 `#[]` 零公理，共 11 项声明，如 `expansionBudgetBreaksNaiveNoEscapeWitness`、`expansionGuardPushFailsUnderSharedBudget`、`twoBearerDivisibleAdmitIff`、`atomicPrefixNotSufficientWitness`、`twoBearerAtomicAdmitIff`、`scarcityTragedyFourWaySeparation`、`scarcityIsOughtBoundary`、`dumbBaselinesSeparation`）。该模块 0 契约锁定、`v3` 为 `not_run`（仅 `v2` 存有一条已过期的历史记录 `BOUNDARY-06`）。
+**已合入落位：** [`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean) §9 `namespace OpenExpansionBudget` 已合入 `main`（含 `expansionBudgetBreaksNaiveNoEscapeWitness`、`expansionGuardPushFailsUnderSharedBudget`、`twoBearerDivisibleAdmitIff`、`atomicPrefixNotSufficientWitness`、`twoBearerAtomicAdmitIff`、`scarcityTragedyFourWaySeparation`、`scarcityIsOughtBoundary`、`dumbBaselinesSeparation`；§9 子标题已统一为 `9.1..9.5`），并已通过 `openBearerAdmissionAndBudgetSeparationOnSpine`、`scarcityTragedyAndRepaymentOnSpine` 与 `extendedNormativeBoundariesOnSpine` 接入 [`Dao.Alignment.Spine`](../../formal/Dao/Alignment/Spine.lean)。`CompatBoundary.lean` 暂未列入 `strict_module_receipts.json`（零契约锁定）。
 
 **与 `main` 新增模块的互补关系（零重复宣称）**：
 - [`OpenBearerExpansion.lean`](../../formal/Dao/Alignment/Theory/OpenBearerExpansion.lean)：在任意类型扩容 `BearerExpansion B₁ B₂`（对 `B₂ : Type v` 全称量化）与未分配余量 `κ` 下刻画 `slackAdmitsAnyBoundedNewcomer`，并复用 `OpenBoundaryDiscovery` 处理准入 DoS 泛洪、保证金排斥无声新人与经验证隔离代理逃生，配 `bearerAdmissionValueUnderdetermined` / `bearerAdmissionPrefixWall` 及匿名 FIFO / 静态保证金笨基线。与本节互补：`OpenExpansionBudget` 专注**共享预算池上的 `t₀ = 0` 静态批 EDF `↔`、原子不可分反例、`NoEscape ∧ ¬ GuardPush` 锐利分离，以及保工等分笨基线**。
@@ -209,7 +207,7 @@ $$TPR_{\text{tri}} - \frac{m_{\text{tri}} c_a}{\pi} - \frac{f_w - FPR_{\text{tri
 
 **`独 ⊭` 边界**：可行性定律 `ledgerValid` 对 `CommonsNorm`（`growthOverMargin | reserveOverGrowth`）及等总量下的任意分配向量满足 `ParamIndep`。动力学本身推不出「增长优先还是余量优先」，也推不出该怎样在普通主体与最大化者之间切分额度。
 
-**Phase 2 落位**：[`MultiAgentCoSelection.lean`](../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean) 新增导入 `Dao.Core.Kernel.FiniteLog` 与纯增量 Part IV（不动 Parts I–III，不碰 `ConcurrentHandoffBounds.lean`；目标 `#[]` 零公理，避免 `.injEq` 而用 `Nat.beq`）。主要目标声明：`unconstrainedMaximizerDrainsOrdinarySlackWitness`、`nonSovereignEscrowPreservesFreedom`、`nonSovereignPermRectWitness`、`dissentBrakeNoSingleAgentLock`、`coalitionBrakeBurstBound`、`fixedCapTiesEscrowStationary`、`fixedCapFailsDroughtWhileBrakeHolds`、`fixedCapFailsBurstRepairWhileEscrowSucceeds`、`anonymousDrawSplitsMaximizer`、`attributedDrawEliminatesSplit`、`laggedObsSplitsBurstMaximizer`、`commonsAllocationParamIndep`。该模块在 `layers.toml`/`v1`/`v2`/`v3` 均零锁定。
+**已合入落位：** [`MultiAgentCoSelection.lean`](../../formal/Dao/Alignment/Theory/MultiAgentCoSelection.lean) Part IV `MixedCommons` 已合入 `main`（`unconstrainedMaximizerDrainsOrdinarySlackWitness`、`nonSovereignEscrowPreservesFreedom`、`nonSovereignPermRectWitness`、`dissentBrakeNoSingleAgentLock`、`coalitionBrakeBurstBound`、`fixedCapTiesEscrowStationary`、`fixedCapFailsDroughtWhileBrakeHolds`、`fixedCapFailsBurstRepairWhileEscrowSucceeds`、`anonymousDrawSplitsMaximizer`、`attributedDrawEliminatesSplit`、`laggedObsSplitsBurstMaximizer`、`commonsAllocationParamIndep`），并已通过 `antiMaximizerFreedomInteriorOnSpine`、`antiMaximizerBrakeBoundsOnSpine` 与 `extendedNormativeBoundariesOnSpine` 接入 [`Dao.Alignment.Spine`](../../formal/Dao/Alignment/Spine.lean)。该模块暂未列入 `layers.toml` 或 `strict_module_receipts.json`。
 
 **与 `main` 新增模块的互补关系（零重复宣称）**：
 - [`AntiMaximizerCorridor.lean`](../../formal/Dao/Alignment/Theory/AntiMaximizerCorridor.lean)：刻画混合群体单步/线性耗尽（`unguardedMaximizerBreachesFloorIff`、`mixedPopulationCollapseExact`）、非主权配额 + 熔断器 + 隔离道（`nonSovereignContainmentPreservesFloor`）、**滞后窗口自主余量挤压二分法与均分池不变性**（`squeezeRegimeDichotomy`、`splittingWithoutLagReductionInvariance`），以及**离散威慑-自由走廊**（`discreteCoexistenceCorridorIff`、`deterrenceVsObsFreedomIff`、`scaleOrLatencyCollapsesDeterrenceCorridor`）。与本节互补：`MultiAgentCoSelection.lean` Part IV `MixedCommons` 额外提供**个人非转让托管账本相对固定上限 `M1` 在突发延迟修复上的优势、刹车期间冻结冷却期的日落刹车占空比 `≤ T_max / (T_max + C_min)` 与联盟突发上界，以及匿名/滞后到 `FiniteLog.PrefixSplit` 的显式归约**。
@@ -223,7 +221,7 @@ $$TPR_{\text{tri}} - \frac{m_{\text{tri}} c_a}{\pi} - \frac{f_w - FPR_{\text{tri
 1. **都是条件定理，不是现实担保（`验 ⊭`）**：两级漏斗需要条件独立、非神谕通道和受限泛洪；开放预算扩容需要静态批与显式守恒（`DE-35`）；多主体托管需要防 Sybil 身份、精确归因、公开触发与离线执行。**形式证明不保证现实系统自动满足这些前提。**
 2. **绝不替人裁断价值（`独 ⊭`）**：三个断口各自都留出了显式 `ParamIndep` 边界——误差成本比 `λ`、紧稀缺下的保老/保新取舍、以及共享池的分配比例与增长/余量排序，都属于人的宪法选择，不属于数学推导。
 3. **不闭合原 `Q14` 外部经验正半边**：这三个断口补的是机制结构、准入界线与抗最大化者护栏，不是「开放新区分内生起源」的外部经验证据；原 `Q14` 正半边仍维持 `open`（见 [`docs/LOOP.md`](../LOOP.md)）。
-4. **Phase 2 验证与回执待执行**：本文撰写时 Phase 2 代码尚未合入、未运行 `check_architecture.py` / `./lakew build` / `#print axioms`；一旦 `OpenBoundaryDiscovery.lean` 扩展落地，其 `nanoda-v3` 回执将正式过期，须待后续重验。
-5. **留待 Ren 拍板的两件事**：
-   - 是否授权对 `OpenBoundaryDiscovery.lean`（以及后续全仓）重跑 **`nanoda-v3` 独立核覆核**；
-   - 是否要为了彻底消除 `Dao.Analysis.*` 最后 5 条目录环（`{Dynamics, Geometry, Probability}` 不可约 SCC，核心是 `Probability ↔ Geometry`），重命名或拆分 **`Divergences` / `BaseNorm` / `QuantumRelativeEntropy`** 这三个 `tier:sp` 且 `v3 VERIFIED` 的主干模块（以及关联的 `WillemsDissipative` 与 `EntropyBalance`）。
+4. **已合入与未在本机运行的验证范围**：三个断口扩展与 `main` 的 3 个互补模块均已合入 `1243270bf3`，且已在 `Spine` 接线后补充 `SpineSharpness`（Rows 58–63）；`strict_module_receipts.json` 在 `1243270bf3` 已有 **102 / 106** 条 `VERIFIED`（其中 `OpenBoundaryDiscovery`、`OpenBearerExpansion`、`ScarcityTragedyProcedures`、`AntiMaximizerCorridor` 与合入前的 `Spine` 均已 `VERIFIED`）。本机**未**运行全量 `./lakew build`、`Dao.Test.Axioms` 全树公理清扫与完整测试套（待服务器 / CI 执行）；`Spine.lean` 在本轮接线修改后其 `nanoda-v3` 回执亦需下一轮独立覆核刷新。
+5. **留待 Ren 拍板或后续汇合的两件事**：
+   - 是否对本轮接线后的 `Spine.lean`（及尚未录入的 `CompatBoundary.lean`、`MultiAgentCoSelection.lean`）补跑 **`nanoda-v3` 独立核覆核**；
+   - 是否合入消除 `Dao.Analysis.*` 最后 5 条目录环（`{Dynamics, Geometry, Probability}`）的独立重排分支。

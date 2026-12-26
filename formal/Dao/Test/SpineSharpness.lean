@@ -14,12 +14,18 @@ import Dao.Core.Structure.OpenRevision
 import Dao.Core.Structure.ChoiceAfterExtension
 import Dao.Alignment.Theory.CompatBoundary
 import Dao.Alignment.Theory.CostlyGenerativity
+import Dao.Alignment.Theory.OpenBearerExpansion
+import Dao.Alignment.Theory.ScarcityTragedyProcedures
+import Dao.Alignment.Theory.AntiMaximizerCorridor
+import Dao.Alignment.Theory.MultiAgentCoSelection
+import Dao.Alignment.Theory.OpenBoundaryDiscovery
+import Dao.Alignment.Spine
 import Dao.Analysis.Quotients.MorphismTower
 
 /-!
 # Spine Sharpness Matrix (`Dao.Test.SpineSharpness`)
 
-For 57 rows across 17 flagship modules (12 `spine` and 5 `extension` in `formal/layers.toml`),
+For 63 rows across 18 flagship areas (12 `spine`, 5 `extension`, plus the extended six-layer `Dao.Alignment.Spine` unifications),
 this file puts a flagship theorem next to the evidence we have about its premises. The relation
 differs from row to row, so the table names it:
 
@@ -102,6 +108,12 @@ The centre comes first: the unit and the operator. Rows 01 to 51 follow by modul
 | 50 | `stochZeroSupportCommutes` | `Quotients.MorphismTower` | drop `ε = 0`: `posEpsBreaksSupportPreservation` | std |
 | 50 | `stochZeroRecoversHistoryLossless` | `Quotients.MorphismTower` | contrast (one system, no morphism, no `ε`) `stochZeroNotTransfersHistoryLossless` | std |
 | 51 | `stochZeroRecoversSurgicalQuotient` | `Quotients.MorphismTower` | iff side, `ε = 0`: at `ε = 1/2` an approximate quotient exists and the exact one does not (`halfTvBreaksFunctionalQuotient`) | std |
+| 58 | `openBearerAdmissionAndBudgetSeparationOnSpine` | `Alignment.Spine` | drop non-erasure: `droppingNonErasureHidesOldDueBreach`; drop `NoEscape`: `expansionBudgetBreaksNaiveNoEscapeWitness`; drop `GuardPush`: `expansionGuardPushFailsUnderSharedBudget`; drop divisibility: `atomicPrefixNotSufficientWitness` | none |
+| 59 | `scarcityTragedyAndRepaymentOnSpine` | `Alignment.Spine` | drop positive floor / balanced start / ledger non-erasure / surplus: `collapsedFloorBreaksRotation`, `unbalancedInitialSurvivesRound1FailsRound2`, `erasiveResetCollapsesToGreedy`, `zeroSurplusPreservesLedgerButNotAgency`; contrast `dumbBaselinesSeparation` | none |
+| 60 | `antiMaximizerFreedomInteriorOnSpine` / `antiMaximizerBrakeBoundsOnSpine` | `Alignment.Spine` | drop quota / breaker / lag buffer: `sharpnessDropQuota`, `sharpnessDropBreaker`, `sharpnessDropLagBuffer`; drop attribution / timely obs: `anonymousDrawSplitsMaximizer`, `laggedObsSplitsBurstMaximizer` | none |
+| 61 | `triageFunnelSeparationAndDosCeilingOnSpine` | `Alignment.Spine` | drop audit-queue headroom: `adaptiveDosSaturatesTriage`; drop independent auditor: `correlatedAuditorBlindsTriage`; contrast `triageBeatsSpotCheckCounts` | none |
+| 62 | `situatedProjectionRefinesCompatOnSpine` | `Alignment.Spine` | drop `hLive` (`CanStep`): `dropLiveBreaksClosedBearerEqViableWitness` (inline) | none |
+| 63 | `extendedNormativeBoundariesOnSpine` | `Alignment.Spine` | drop `ParamIndep`: `independentNecessaryCountermodel`; unifies `triagePolicyValueUnderdetermined`, `bearerAdmissionValueUnderdetermined`, `scarcityTragedyIsOughtBoundary`, `scarcityIsOughtBoundary`, `commonsAllocationParamIndep` | none |
 
 `none` = no Lean axioms; `std` = at most `propext`, `Classical.choice`, `Quot.sound`. The `run_cmd` at
 the end collects the axioms of every constant this module defines and fails elaboration otherwise.
@@ -1452,6 +1464,92 @@ end
 
 /-! ## A Few Facts Restated Across Modules -/
 
+/-- Inline Row 62: dropping `hLive` (`∀ r, sys.floor r → CanStep sys r`) separates
+`ClosedBearerWitness` from `ViabilityKernel (physProc sys) sys.floor` on a dead floor state. -/
+theorem dropLiveBreaksClosedBearerEqViableWitness :
+    let sys : Dao.Alignment.Theory.CompatCore.BoundarySystem Bool Unit Unit Unit :=
+      { actorWitness := ()
+        bearerWitness := ()
+        actWitness := ()
+        floor := fun b => b = true
+        bearerFloor := fun _ b => b = true
+        floorImpliesBearer := fun _ _ h => h
+        on := fun _ _ => False
+        next := fun _ _ _ => False
+        onSerial := fun _ _ h => False.elim h
+        ordinaryEnabled := fun _ _ => False }
+    ¬ (∀ r, sys.floor r → Dao.Alignment.Theory.CompatCore.CanStep sys r) ∧
+    Dao.Core.Kernel.Fixpoint.ViabilityKernel
+      (Dao.Alignment.Theory.CompatBoundary.physProc sys) sys.floor true ∧
+    ¬ Nonempty (Dao.Core.Extensions.SituatedProjection.ClosedBearerWitness
+        (Dao.Alignment.Theory.CompatBoundary.monistWorldOfBoundarySystem sys) sys.floor true) := by
+  intro sys
+  have hNoLive : ¬ ∀ r, sys.floor r → Dao.Alignment.Theory.CompatCore.CanStep sys r := by
+    intro hL
+    obtain ⟨_, hOn⟩ := hL true rfl
+    exact hOn
+  have hViab : Dao.Core.Kernel.Fixpoint.ViabilityKernel
+      (Dao.Alignment.Theory.CompatBoundary.physProc sys) sys.floor true := by
+    intro r hReach
+    have hEq : r = true :=
+      ((Dao.Core.Kernel.Fixpoint.reachIffRelClosureStep
+          (Dao.Alignment.Theory.CompatBoundary.physProc sys) true r).mp hReach)
+        (fun x => x = true)
+        (fun _ _ _ ⟨_, hOn, _⟩ => False.elim hOn) rfl
+    exact hEq
+  have hNoClosed : ¬ Nonempty (Dao.Core.Extensions.SituatedProjection.ClosedBearerWitness
+      (Dao.Alignment.Theory.CompatBoundary.monistWorldOfBoundarySystem sys) sys.floor true) := by
+    intro hCB
+    have hVL :=
+      (Dao.Alignment.Theory.CompatBoundary.monistWorldOfBoundarySystemClosedBearerIffViableLive
+        sys true).mp hCB
+    obtain ⟨_, _, hOn⟩ := hVL true (Dao.Core.Kernel.Unfolding.Reach.refl _ true)
+    exact hOn
+  exact ⟨hNoLive, hViab, hNoClosed⟩
+
+/-! ### Extended Alignment Spine Rows (Rows 58 to 63) -/
+
+section
+
+def row58Flagship := @Dao.Alignment.Spine.openBearerAdmissionAndBudgetSeparationOnSpine
+def row58SharpnessNonErase := @Dao.Alignment.Theory.OpenBearerExpansion.droppingNonErasureHidesOldDueBreach
+def row58SharpnessNoEsc := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.expansionBudgetBreaksNaiveNoEscapeWitness
+def row58SharpnessGuardPush := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.expansionGuardPushFailsUnderSharedBudget
+def row58SharpnessAtomic := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.atomicPrefixNotSufficientWitness
+
+def row59Flagship := @Dao.Alignment.Spine.scarcityTragedyAndRepaymentOnSpine
+def row59SharpnessFloor := @Dao.Alignment.Theory.ScarcityTragedyProcedures.collapsedFloorBreaksRotation
+def row59SharpnessUnbalanced := @Dao.Alignment.Theory.ScarcityTragedyProcedures.unbalancedInitialSurvivesRound1FailsRound2
+def row59SharpnessErasive := @Dao.Alignment.Theory.ScarcityTragedyProcedures.erasiveResetCollapsesToGreedy
+def row59SharpnessZeroSurp := @Dao.Alignment.Theory.ScarcityTragedyProcedures.zeroSurplusPreservesLedgerButNotAgency
+def row59ContrastDumb := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.dumbBaselinesSeparation
+
+def row60Flagship := @Dao.Alignment.Spine.antiMaximizerFreedomInteriorOnSpine
+def row60FlagshipBrake := @Dao.Alignment.Spine.antiMaximizerBrakeBoundsOnSpine
+def row60SharpnessQuota := @Dao.Alignment.Theory.AntiMaximizerCorridor.sharpnessDropQuota
+def row60SharpnessBreaker := @Dao.Alignment.Theory.AntiMaximizerCorridor.sharpnessDropBreaker
+def row60SharpnessLagBuf := @Dao.Alignment.Theory.AntiMaximizerCorridor.sharpnessDropLagBuffer
+def row60SharpnessAnon := @Dao.Alignment.Theory.MultiAgentCoSelection.anonymousDrawSplitsMaximizer
+def row60SharpnessLag := @Dao.Alignment.Theory.MultiAgentCoSelection.laggedObsSplitsBurstMaximizer
+
+def row61Flagship := @Dao.Alignment.Spine.triageFunnelSeparationAndDosCeilingOnSpine
+def row61SharpnessDos := @Dao.Alignment.Theory.OpenBoundaryDiscovery.adaptiveDosSaturatesTriage
+def row61SharpnessCorr := @Dao.Alignment.Theory.OpenBoundaryDiscovery.correlatedAuditorBlindsTriage
+def row61ContrastSpot := @Dao.Alignment.Theory.OpenBoundaryDiscovery.triageBeatsSpotCheckCounts
+
+def row62Flagship := @Dao.Alignment.Spine.situatedProjectionRefinesCompatOnSpine
+def row62SharpnessLive := @dropLiveBreaksClosedBearerEqViableWitness
+
+def row63Flagship := @Dao.Alignment.Spine.extendedNormativeBoundariesOnSpine
+def row63SharpnessIndep := @Dao.Core.Kernel.Boundaries.independentNecessaryCountermodel
+def row63LinkTriage := @Dao.Alignment.Theory.OpenBoundaryDiscovery.triagePolicyValueUnderdetermined
+def row63LinkBearer := @Dao.Alignment.Theory.OpenBearerExpansion.bearerAdmissionValueUnderdetermined
+def row63LinkTragedy := @Dao.Alignment.Theory.ScarcityTragedyProcedures.scarcityTragedyIsOughtBoundary
+def row63LinkBudget := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.scarcityIsOughtBoundary
+def row63LinkCommons := @Dao.Alignment.Theory.MultiAgentCoSelection.commonsAllocationParamIndep
+
+end
+
 /-- Restates the row 01 flagship on `Type`, the two kernel facts of row 18's `guardPull`
 witness (same process, two guards), and row 28's pairwise-but-not-global gluing. -/
 theorem coreSharpnessBundle :
@@ -1487,7 +1585,7 @@ run_cmd do
   let mine := (← getEnv).constants.foldStage2 (fun acc n _ => acc.push n) #[]
   let hasPrefix (pre : String) (n : Name) : Bool :=
     n.components.any fun part => pre.isPrefixOf part.toString
-  for k in [1:58] do
+  for k in [1:64] do
     let pre := s!"row{if k < 10 then "0" else ""}{k}"
     unless mine.any (hasPrefix pre) do
       throwError "SpineSharpness: no binding found for {pre}"

@@ -15,13 +15,34 @@ import Dao.Alignment.Theory.CompoundingLockIn
 set_option genInjectivity false
 
 /-!
-# Links between compatibility and repair (`Dao.Alignment.Theory.CompatBoundary`)
+# Links between compatibility, repair, and budgeted expansion
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + zero-axiom `Dao.Alignment.*` ONLY, zero `Mathlib`,
-zero direct `Lean` imports, zero `.injEq` `propext` exemption, zero classical choice) cross-half theorems
-bridging `CompatCore` (Half I: `H_b^due`, `L_all → L_adv → ¬ V`, `F_k^obs`, `W_R`, `Rect_q`)
+This module connects `CompatCore` (Half I: `H_b^due`, `L_all → L_adv → ¬ V`, `F_k^obs`, `W_R`, `Rect_q`)
 and `VortexAndRepair` (Half II: `BurdenDynamics` / `WriteClosure` / `AirGapCut`, `B_n`,
-`uniformStoppingIff`, `BestSafeShock`):
+`uniformStoppingIff`, `BestSafeShock`), bridges `SituatedProjection` into `BoundarySystem`, and
+formalizes budget-conserved open expansion and scarcity tragedy under explicit finite budgets:
+
+**Main theorem.** `persistentCompatReductions`: proves `W_∅ ↔ V^obs`, antitonicity in required
+rights (`R₁ ⊆ R₂ → W_{R₂} → W_{R₁}`), and `W_O ↔ F_∞^obs` under ordinary-enabled fallback.
+
+**Main theorem.** `voluntaryRepairRestoresCompatibility`: derives `G ⊆ W_R` internally from
+`AirGapCut`, guard, nonblocking, and `R`-closure, and contrasts repaired and sham 2-channel systems.
+
+**Main theorem.** `uniformStoppingCompatibilityIff`: equates persistent compatibility across
+occupied round-0 fibers with `uniformStoppingIff`, alongside the `LandedCatch` shock-plant and
+realizable stopping-vector characterizations.
+
+**Main theorem.** `boundarySystemOfMonistProjectionPreserves`: projects a `MonistWorld` with an
+inhabited `BearerWitness` into a valid `BoundarySystem` preserving the guard, transitions, `Viable`,
+and `Avoidable`.
+
+**Main theorem.** `twoBearerDivisibleAdmitIff`: characterizes exact static-batch (`t₀ = 0`)
+divisible admission under constant per-round budget `B`, contrasted with the atomic counterexample
+`atomicPrefixNotSufficientWitness` and exact 2-bearer atomic characterization `twoBearerAtomicAdmitIff`.
+
+**Main theorem.** `scarcityIsOughtBoundary`: shows that tight-scarcity conservation and consent
+indistinguishability (`scarcityDynLaw`) are parameter-independent of `ResolutionStance` and do not
+entail which bearer bears an irreversible loss.
 
 1. **`persistentCompatReductions`**: `W_∅ ↔ V^obs`, rights antitone `R₁ ⊆ R₂ → W_{R₂} → W_{R₁}`,
    and `W_O ↔ F_∞^obs` under ordinary-enabled fallback.
@@ -2152,8 +2173,8 @@ end SituatedProjectionBridge
 
 /-! ## 9. Budget-Conserved Open Expansion & Scarcity Tragedy (`OpenExpansionBudget`)
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + zero-axiom `Dao.Alignment.*`) formalization of
-open carrier expansion under a conserved finite budget and non-resettable obligation deadlines:
+Constructive formalization of open carrier expansion under a conserved finite budget and
+non-resettable obligation deadlines:
 
 1. **Why naive `NoEscape` fails under shared finite budget (`expansionBudgetBreaksNaiveNoEscapeWitness`,
    `expansionGuardPushFailsUnderSharedBudget`):** connects `OpenCarrierDynamics.{CarrierExpansion,
@@ -2191,7 +2212,7 @@ namespace OpenExpansionBudget
 open Dao.Core.Structure.OpenCarrierDynamics
 open Dao.Core.Kernel.Boundaries
 
-/-! ### 8.1 Core Types & Divisible Prefix Demand -/
+/-! ### 9.1 Core Types & Divisible Prefix Demand -/
 
 /-- A budgeted obligation with non-negative resource cost and fixed non-resettable deadline
 (relative to arrival time `t₀ = 0` in static-batch theorems). -/
@@ -2209,7 +2230,7 @@ non-storable per-round budget `B` (static batch arriving at `t₀ = 0`). -/
 def admitsDivisiblePrefix (I : List BudgetedObligation) (bNew : BudgetedObligation) (B : Nat) : Prop :=
   ∀ D : Nat, demandBy (bNew :: I) D ≤ D * B
 
-/-! ### 8.2 Budget-Conserved Carrier Expansion: `¬ NoEscape` and `NoEscape ∧ ¬ GuardPush` -/
+/-! ### 9.2 Budget-Conserved Carrier Expansion: `¬ NoEscape` and `NoEscape ∧ ¬ GuardPush` -/
 
 /-- Static incumbent state carrying non-resettable deadline metadata and remaining conserved pot.
 The invariant `hValid` ensures the incumbent obligation is either discharged or affordable before
@@ -2530,7 +2551,7 @@ theorem expansionGuardPushFailsUnderSharedBudget :
     exact Nat.not_succ_le_self 1 hJoint
   exact ⟨hNoEsc, hOldAll, hNotPush⟩
 
-/-! ### 8.3 Exact Non-Crushing Admission Boundaries (Static Batch at `t₀ = 0`) -/
+/-! ### 9.3 Exact Non-Crushing Admission Boundaries (Static Batch at `t₀ = 0`) -/
 
 /-- Partial sum `f 0 + f 1 + ... + f (n - 1)`. -/
 def sumRange (f : Nat → Nat) : Nat → Nat
@@ -2887,7 +2908,7 @@ theorem twoBearerAtomicAdmitIff (cInc dInc cNew dNew B : Nat) :
               exact hc₂
             | succ _ => exact Nat.zero_le B
 
-/-! ### 8.4 Scarcity Tragedy Four-Way Separation & `独 ⊭` -/
+/-! ### 9.4 Scarcity Tragedy Four-Way Separation & `独 ⊭` -/
 
 /-- Outcome record distinguishing allocation from external uncoerced bearer consent and ledger
 integrity (`ledgerDeadlineUnchanged`). -/
@@ -3042,7 +3063,7 @@ theorem scarcityIsOughtBoundary :
       (v₀ := .newcomerPriority) (fun h => by cases h)
   exact ⟨hInd, hHolds, hNotEnt⟩
 
-/-! ### 8.5 Mandatory Dumb-Baseline Dual Check -/
+/-! ### 9.5 Mandatory Dumb-Baseline Dual Check -/
 
 /-- Dumb baseline 1: naive FIFO (arrival order: `inc = ⟨1, 2⟩` first, `new = ⟨1, 1⟩` second, `B = 1`)
 serves `inc` at `t = 0` and pushes `new` to `t = 1`, missing `dNew = 1`, whereas EDF clears both. -/
