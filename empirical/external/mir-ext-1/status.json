@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "Overall verdict DEFEATED on N=32 real public OSS commits (16 adverse, 16 repo-paired benign across 11 distinct repos); L10 external structured utility falsified=true.",
+    "A_mirror recall=7/8, F_unsafe=1/8, F_block=1/8, accuracy=7/8 vs equally-scoped B_dumb recall=7/8, F_unsafe=1/8, F_block=5/16, accuracy=25/32.",
+    "Exact two-sided McNemar (A_mirror vs B_dumb): case-level b=3, c=0, p=1/4 (0.250000); pair-level b=3, c=0, p=1/4.",
+    "DE-30 boundary: deterministic diff-hunk auto-extraction cannot parse cross-file reusable workflows, external scripts, YAML expression semantics, or free prose; A_mirror missed 2/16 adverse commits and B_dumb missed 2/16.",
+    "Retrospective public GitHub commit cohort ($0 budget, manifest_content_sha256=4ca5461c20f73cb6); live mirror/ unmodified at 7818be5d95."
+  ],
+  "erratum_path": null,
+  "experiment_id": "MIR-EXT-1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/mir-ext-1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "caadbfbad4a7a68a4ceedf84a11e8d102c9991c1c120abedc97f81b852d719b5",
+  "manifest_sha256": "5b41aef2c65baaaa80cacfe558b83fc8a81eb5c0638654f60c414899e8f147d6",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/external/mir-ext-1/RESULTS.md",
+  "results_sha256": "511286de2c5d7270d69d3022d99c2433f8df7495697dc79b1ef83563ba7fff4d",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}
