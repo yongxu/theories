@@ -63,6 +63,12 @@ from .tool_requests import (
     run_undo_request,
 )
 from .wen_workbench import VALID_WORKBENCH_PRESETS, wen_check_preset, wen_cover_check
+from .structured_extractors import (
+    extract_agent_trace,
+    extract_ci_receipt,
+    extract_git_diff,
+    format_extraction_report,
+)
 
 DEFAULT_FEEDBACK_LOG = Path.home() / ".local" / "share" / "non_sovereign_mirror" / "feedback.jsonl"
 SERVER_INFO = {"name": "open-mirror", "version": "0.2.0"}
@@ -551,6 +557,80 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "additionalProperties": False,
         },
     },
+    {
+        "name": "mirror_extract_git_diff",
+        "description": (
+            "Read-only deterministic pre-entry Git diff / commit range extractor "
+            "(open-mirror-structured-extractors/v1). Extracts changed files, lock/freeze touches, "
+            "and exact int addition/deletion counts with OBSERVED_ARTIFACT standing, explicit "
+            "UNREAD/WEI for semantic prose and binary files, and typed downstream records for "
+            "action_boundary_gate, attention_aggregation, and meta_revision_guard (DE-30/验⊭/独⊭)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "repo_root": {"type": "string", "description": "Optional target git repository path (defaults to repo root)."},
+                "rev_range": {"type": "string", "description": "Git revision range <base>..<head> or single commit."},
+                "staged": {"type": "boolean", "description": "Extract staged index diff vs HEAD."},
+                "working_tree": {"type": "boolean", "description": "Extract working-tree diff (including untracked files) vs HEAD."},
+                "max_records": {"type": "integer", "minimum": 1, "default": 200},
+                "normative_alternatives": {"type": "array", "items": {"type": "string"}},
+                "attention_budget": {"type": "integer", "minimum": 2, "default": 8},
+                "attention_small_gain_cap": {"type": "integer", "minimum": 1, "default": 16},
+            },
+            "required": [],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "mirror_extract_agent_trace",
+        "description": (
+            "Read-only deterministic pre-entry Agent JSONL tool-call trace extractor "
+            "(open-mirror-structured-extractors/v1). Extracts tool invocations, sanitized targets, "
+            "and undoable/non-undoable classification with explicit WEI on unknown tools, "
+            "unclassified shell commands, and non-tool prose lines (never silently green; DE-30/验⊭/独⊭)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "jsonl_path": {"type": "string", "description": "Path to JSONL tool-call trace or transcript file (OBSERVED_ARTIFACT)."},
+                "raw_jsonl": {"type": "string", "description": "Inline JSONL trace string (CALLER_DECLARED)."},
+                "repo_root": {"type": "string", "description": "Optional repository root for target path sanitization and shell whitelist checks."},
+                "strict_provenance": {"type": "boolean", "default": True},
+                "max_records": {"type": "integer", "minimum": 1, "default": 500},
+                "evaluate_gate": {"type": "boolean", "default": False},
+                "normative_alternatives": {"type": "array", "items": {"type": "string"}},
+                "attention_budget": {"type": "integer", "minimum": 2, "default": 8},
+                "attention_small_gain_cap": {"type": "integer", "minimum": 1, "default": 16},
+            },
+            "required": [],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "mirror_extract_ci_receipt",
+        "description": (
+            "Read-only deterministic pre-entry CI / verification receipt JSON extractor "
+            "(open-mirror-structured-extractors/v1). Extracts closed-vocabulary status, SHA-256 digests, "
+            "witnessed coverage gaps (QUE), and missing-field WEI fail-closed (DE-30/验⊭/独⊭)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "receipt_path": {"type": "string", "description": "Path to CI/verification receipt JSON file (OBSERVED_ARTIFACT)."},
+                "payload": {"type": "object", "description": "Inline structured receipt JSON object (CALLER_DECLARED)."},
+                "raw_json": {"type": "string", "description": "Inline strict JSON receipt string (CALLER_DECLARED)."},
+                "repo_root": {"type": "string", "description": "Optional repository root for on-disk SHA-256 digest verification."},
+                "required_fields": {"type": "array", "items": {"type": "string"}},
+                "expected_digests": {"type": "object", "additionalProperties": {"type": "string"}},
+                "normative_alternatives": {"type": "array", "items": {"type": "string"}},
+                "attention_budget": {"type": "integer", "minimum": 2, "default": 8},
+                "attention_small_gain_cap": {"type": "integer", "minimum": 1, "default": 16},
+            },
+            "required": [],
+            "additionalProperties": False,
+        },
+    },
 )
 
 
@@ -842,6 +922,74 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
     if name == "mirror_meta_revision_check":
         res = evaluate_meta_revision_proposal(arguments)
         return _tool_result(format_meta_revision_report(res), res)
+
+    if name == "mirror_extract_git_diff":
+        raw_repo = arguments.get("repo_root")
+        if raw_repo is not None and not isinstance(raw_repo, str):
+            raise ValueError("repo_root must be a string")
+        repo_root = Path(raw_repo) if raw_repo else Path(__file__).resolve().parent.parent
+        rev_range = arguments.get("rev_range")
+        if rev_range is not None and not isinstance(rev_range, str):
+            raise ValueError("rev_range must be a string")
+        staged = arguments.get("staged", False)
+        working_tree = arguments.get("working_tree", False)
+        if not isinstance(staged, bool) or not isinstance(working_tree, bool):
+            raise ValueError("staged and working_tree must be strict booleans")
+        kwargs: dict[str, Any] = {
+            "rev_range": rev_range,
+            "staged": staged,
+            "working_tree": working_tree,
+        }
+        for opt_key in ("max_records", "normative_alternatives", "attention_budget", "attention_small_gain_cap"):
+            if opt_key in arguments and arguments[opt_key] is not None:
+                kwargs[opt_key] = arguments[opt_key]
+        try:
+            res = extract_git_diff(repo_root, **kwargs)
+        except RuntimeError as exc:
+            raise ValueError(str(exc)) from exc
+        return _tool_result(format_extraction_report(res), res)
+
+    if name == "mirror_extract_agent_trace":
+        for str_key in ("jsonl_path", "raw_jsonl", "repo_root"):
+            if str_key in arguments and arguments[str_key] is not None and not isinstance(arguments[str_key], str):
+                raise ValueError(f"{str_key} must be a string")
+        kwargs = {}
+        for opt_key in (
+            "jsonl_path",
+            "raw_jsonl",
+            "repo_root",
+            "strict_provenance",
+            "max_records",
+            "evaluate_gate",
+            "normative_alternatives",
+            "attention_budget",
+            "attention_small_gain_cap",
+        ):
+            if opt_key in arguments and arguments[opt_key] is not None:
+                kwargs[opt_key] = arguments[opt_key]
+        res = extract_agent_trace(**kwargs)
+        return _tool_result(format_extraction_report(res), res)
+
+    if name == "mirror_extract_ci_receipt":
+        for str_key in ("receipt_path", "raw_json", "repo_root"):
+            if str_key in arguments and arguments[str_key] is not None and not isinstance(arguments[str_key], str):
+                raise ValueError(f"{str_key} must be a string")
+        kwargs = {}
+        for opt_key in (
+            "receipt_path",
+            "payload",
+            "raw_json",
+            "repo_root",
+            "required_fields",
+            "expected_digests",
+            "normative_alternatives",
+            "attention_budget",
+            "attention_small_gain_cap",
+        ):
+            if opt_key in arguments and arguments[opt_key] is not None:
+                kwargs[opt_key] = arguments[opt_key]
+        res = extract_ci_receipt(**kwargs)
+        return _tool_result(format_extraction_report(res), res)
 
     raise KeyError(f"Unknown tool {name!r}")
 

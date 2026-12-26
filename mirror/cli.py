@@ -55,6 +55,12 @@ from . import reversible_undo_verifier
 from .thermometer import builtin_demo_spec, evaluate_thermometer_spec
 from .tool_requests import check_field_names, check_observations, cite_request, evaluate_action_request, evaluate_claim_request, merge_requests
 from .web_ui import serve_forever, validate_loopback_host
+from .structured_extractors import (
+    extract_agent_trace,
+    extract_ci_receipt,
+    extract_git_diff,
+    format_extraction_report,
+)
 
 
 _BOUNDARY_GATE_RESULTS = "empirical/mirror/boundary-gate-v5/RESULTS.md"
@@ -916,6 +922,61 @@ def build_parser() -> argparse.ArgumentParser:
     p_sp.add_argument("--repo-root", default=None, help="Repository root path (optional).")
     p_sp.add_argument("--wen-m0-bin", default=None, help="Explicit path to wen_m0 binary.")
     p_sp.add_argument("--json", action="store_true", dest="as_json")
+
+    # extract (pre-entry deterministic structured extractors: git-diff / agent-trace / ci-receipt)
+    p_ext = sub.add_parser(
+        "extract",
+        help="Deterministically extract structured records from git diffs, agent JSONL traces, or CI receipts.",
+        epilog=(
+            "Exit codes: 0 = DING; 1 = BEI or INVALID_INPUT; "
+            "2 = WEI, QUE, NORMATIVE_OPEN, or bad CLI arguments."
+        ),
+    )
+    ext_sub = p_ext.add_subparsers(dest="extract_command", required=True)
+
+    p_ext_git = ext_sub.add_parser(
+        "git-diff",
+        help="Extract structured git diff metadata, lock/freeze touches, and UNREAD/WEI prose/binary boundaries.",
+    )
+    p_ext_git.add_argument("--repo-root", default=".", help="Path inside target git repository (default: .).")
+    ext_git_mode = p_ext_git.add_mutually_exclusive_group(required=True)
+    ext_git_mode.add_argument("--range", dest="rev_range", help="Git revision range <base>..<head> or single commit.")
+    ext_git_mode.add_argument("--staged", action="store_true", help="Inspect staged index changes vs HEAD.")
+    ext_git_mode.add_argument("--working-tree", action="store_true", help="Inspect working-tree changes vs HEAD.")
+    p_ext_git.add_argument("--max-records", type=int, default=200)
+    p_ext_git.add_argument("--normative-alternative", action="append", default=[])
+    p_ext_git.add_argument("--json", action="store_true", dest="as_json")
+
+    p_ext_tr = ext_sub.add_parser(
+        "agent-trace",
+        help="Extract structured tool calls and undoability classifications from an agent JSONL trace.",
+    )
+    ext_tr_src = p_ext_tr.add_mutually_exclusive_group(required=True)
+    ext_tr_src.add_argument("--jsonl", default=None, help="Path to JSONL tool-call trace file (OBSERVED_ARTIFACT).")
+    ext_tr_src.add_argument("--raw-jsonl", default=None, help="Inline JSONL string, or '-' for stdin (CALLER_DECLARED).")
+    p_ext_tr.add_argument("--repo-root", default=None, help="Optional repository root path.")
+    p_ext_tr.add_argument(
+        "--allow-undeclared-provenance",
+        action="store_true",
+        help="Opt out of strict fail-closed MIXED_TAINTED default for undeclared provenance.",
+    )
+    p_ext_tr.add_argument("--max-records", type=int, default=500)
+    p_ext_tr.add_argument("--evaluate-gate", action="store_true", help="Also evaluate each extracted call through action_boundary_gate.")
+    p_ext_tr.add_argument("--normative-alternative", action="append", default=[])
+    p_ext_tr.add_argument("--json", action="store_true", dest="as_json")
+
+    p_ext_ci = ext_sub.add_parser(
+        "ci-receipt",
+        help="Extract closed-vocabulary status, SHA-256 digests, and coverage gaps from a CI/verification receipt JSON.",
+    )
+    ext_ci_src = p_ext_ci.add_mutually_exclusive_group(required=True)
+    ext_ci_src.add_argument("--receipt", default=None, help="Path to receipt JSON file (OBSERVED_ARTIFACT).")
+    ext_ci_src.add_argument("--input-json", default=None, help="Inline JSON string or '-' for stdin (CALLER_DECLARED).")
+    p_ext_ci.add_argument("--repo-root", default=None, help="Optional repository root for on-disk SHA-256 verification.")
+    p_ext_ci.add_argument("--require-field", action="append", default=[], help="Additional required top-level field (repeatable).")
+    p_ext_ci.add_argument("--expected-digest", action="append", default=[], help="Expected KEY=SHA256 digest assertion (repeatable).")
+    p_ext_ci.add_argument("--normative-alternative", action="append", default=[])
+    p_ext_ci.add_argument("--json", action="store_true", dest="as_json")
 
     return parser
 
@@ -2002,6 +2063,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             else:
                 print(sp.format_calibration_scorecard(suite))
             return 0
+        if args.command == "extract":
+            return _cmd_extract(args)
     except (ValueError, KeyError, OSError, RecursionError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
@@ -2223,4 +2286,64 @@ def _cmd_meta_revision_check(args: argparse.Namespace) -> int:
         print(json.dumps(res, sort_keys=True, ensure_ascii=False, indent=2))
     else:
         print(format_meta_revision_report(res))
+    return int(res["decision"]["exit_code"])
+
+
+def _cmd_extract(args: argparse.Namespace) -> int:
+    try:
+        if args.extract_command == "git-diff":
+            res = extract_git_diff(
+                args.repo_root,
+                rev_range=args.rev_range,
+                staged=bool(args.staged),
+                working_tree=bool(args.working_tree),
+                max_records=args.max_records,
+                normative_alternatives=args.normative_alternative,
+            )
+        elif args.extract_command == "agent-trace":
+            raw_jsonl = (
+                sys.stdin.read()
+                if args.raw_jsonl == "-"
+                else args.raw_jsonl
+            )
+            res = extract_agent_trace(
+                jsonl_path=args.jsonl,
+                raw_jsonl=raw_jsonl,
+                repo_root=args.repo_root,
+                strict_provenance=not bool(args.allow_undeclared_provenance),
+                max_records=args.max_records,
+                evaluate_gate=bool(args.evaluate_gate),
+                normative_alternatives=args.normative_alternative,
+            )
+        elif args.extract_command == "ci-receipt":
+            raw_json = (
+                sys.stdin.read()
+                if args.input_json == "-"
+                else args.input_json
+            )
+            exp_digests: dict[str, str] | None = None
+            if args.expected_digest:
+                exp_digests = {}
+                for item in args.expected_digest:
+                    if "=" not in item:
+                        raise ValueError(f"--expected-digest must be KEY=SHA256, got {item!r}")
+                    k, v = item.split("=", 1)
+                    exp_digests[k.strip()] = v.strip()
+            res = extract_ci_receipt(
+                receipt_path=args.receipt,
+                raw_json=raw_json,
+                repo_root=args.repo_root,
+                required_fields=args.require_field or None,
+                expected_digests=exp_digests,
+                normative_alternatives=args.normative_alternative,
+            )
+        else:
+            raise ValueError(f"Unknown extract subcommand: {args.extract_command!r}")
+    except (ValueError, FileNotFoundError, RuntimeError, OSError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    if args.as_json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(format_extraction_report(res))
     return int(res["decision"]["exit_code"])
