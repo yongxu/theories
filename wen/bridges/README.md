@@ -78,7 +78,7 @@ see "Grades of correspondence"). Every record says which.
      by the verifier, and Lean runs with `-DwarningAsError=true`, so a `sorry` fails anywhere).
 7. **Entry correspondence as data** (`spec` in each bridge file): which Wen entry is which Dao entry,
    by position and name (checked as above). Under it the guard records a **premise-usage reading**:
-   the reading of `docs/design/formal-spine-review/tools/extract_laws.lean` (unused premises; per
+   the reading of `history/design-archive/formal-spine-review/tools/extract_laws.lean` (unused premises; per
    conclusion leaf, which premises its proof uses), reimplemented in `Common.lean` with the side's
    `And`, intro and projections as parameters (a Lean `Iff` built by `Iff.intro` is split into the
    leaves `→` and `←`, as the extractor does), on the exported Wen proof and on the Dao proof. This

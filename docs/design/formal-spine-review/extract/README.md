@@ -8,10 +8,10 @@
 >
 > ```sh
 > SPINE_EXTRACT_OUT="$PWD/../docs/design/formal-spine-review/extract/stable-laws.json" \
->   lake +leanprover/lean4:v4.30.0-rc2 env lean ../docs/design/formal-spine-review/tools/extract_laws.lean
+>   lake +leanprover/lean4:v4.30.0-rc2 env lean ../history/design-archive/formal-spine-review/tools/extract_laws.lean
 > ```
 >
-> 抽取时 `formal/` 的内容与 `802c0538b7` 相同。清单写在 [`../tools/extract_laws.lean`](../tools/extract_laws.lean) 的 `stableLaws` 里。
+> 抽取时 `formal/` 的内容与 `802c0538b7` 相同。清单写在 [`history/design-archive/formal-spine-review/tools/extract_laws.lean`](../../../../history/design-archive/formal-spine-review/tools/extract_laws.lean) 的 `stableLaws` 里。
 
 ## 字段的确切含义
 

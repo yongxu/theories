@@ -204,32 +204,38 @@ ALLOWED_LIVE_LEAN_PREFIXES: tuple[str, ...] = (
 )
 
 # Exact set-subtraction grandfather list for pre-existing non-spine .lean files
-# (136 pre-existing non-DR outliers + 3 synthetic fixtures extracted before archiving direction-review).
+# (117 pre-existing non-DR outliers; 22 formal-spine-review drafts archived under
+# history/design-archive/formal-spine-review/ and tracked in ARCHIVED_DESIGN_LEAN_PATHS).
 # Never replace this with a count ceiling; any new .lean outside formal/Dao/ or wen/{bridges,proofs}/ fails.
+ARCHIVED_DESIGN_LEAN_PATHS: frozenset[str] = frozenset(
+    {
+        "history/design-archive/formal-spine-review/round1/lean/arch-MetaB.lean",
+        "history/design-archive/formal-spine-review/round1/lean/arch-MotherA.lean",
+        "history/design-archive/formal-spine-review/round1/lean/arch-UnitC.lean",
+        "history/design-archive/formal-spine-review/round1/lean/codex-Spine.lean",
+        "history/design-archive/formal-spine-review/round1/lean/pillars-Glue.lean",
+        "history/design-archive/formal-spine-review/round1/lean/pillars-Joint.lean",
+        "history/design-archive/formal-spine-review/round1/lean/pillars-Open.lean",
+        "history/design-archive/formal-spine-review/round1/lean/pillars-Pipeline.lean",
+        "history/design-archive/formal-spine-review/round2/lean/attack-Attack1.lean",
+        "history/design-archive/formal-spine-review/round2/lean/attack-Attack2.lean",
+        "history/design-archive/formal-spine-review/round2/lean/attack-Attack3.lean",
+        "history/design-archive/formal-spine-review/round2/lean/build-Kernel.lean",
+        "history/design-archive/formal-spine-review/round2/lean/build-MacroUnit.lean",
+        "history/design-archive/formal-spine-review/round2/lean/build-Seams.lean",
+        "history/design-archive/formal-spine-review/round2/lean/codex-M13.lean",
+        "history/design-archive/formal-spine-review/round3/lean/zi-Zi.lean",
+        "history/design-archive/formal-spine-review/round4/lean/build-Blind.lean",
+        "history/design-archive/formal-spine-review/round4/lean/codex-LandedCatch.lean",
+        "history/design-archive/formal-spine-review/round4/lean/codex-WindowBudget.lean",
+        "history/design-archive/formal-spine-review/tools/depgraph.lean",
+        "history/design-archive/formal-spine-review/tools/depgraph_with_private.lean",
+        "history/design-archive/formal-spine-review/tools/extract_laws.lean",
+    }
+)
+
 GRANDFATHERED_LEAN_PATHS: frozenset[str] = frozenset(
     {
-        "docs/design/formal-spine-review/round1/lean/arch-MetaB.lean",
-        "docs/design/formal-spine-review/round1/lean/arch-MotherA.lean",
-        "docs/design/formal-spine-review/round1/lean/arch-UnitC.lean",
-        "docs/design/formal-spine-review/round1/lean/codex-Spine.lean",
-        "docs/design/formal-spine-review/round1/lean/pillars-Glue.lean",
-        "docs/design/formal-spine-review/round1/lean/pillars-Joint.lean",
-        "docs/design/formal-spine-review/round1/lean/pillars-Open.lean",
-        "docs/design/formal-spine-review/round1/lean/pillars-Pipeline.lean",
-        "docs/design/formal-spine-review/round2/lean/attack-Attack1.lean",
-        "docs/design/formal-spine-review/round2/lean/attack-Attack2.lean",
-        "docs/design/formal-spine-review/round2/lean/attack-Attack3.lean",
-        "docs/design/formal-spine-review/round2/lean/build-Kernel.lean",
-        "docs/design/formal-spine-review/round2/lean/build-MacroUnit.lean",
-        "docs/design/formal-spine-review/round2/lean/build-Seams.lean",
-        "docs/design/formal-spine-review/round2/lean/codex-M13.lean",
-        "docs/design/formal-spine-review/round3/lean/zi-Zi.lean",
-        "docs/design/formal-spine-review/round4/lean/build-Blind.lean",
-        "docs/design/formal-spine-review/round4/lean/codex-LandedCatch.lean",
-        "docs/design/formal-spine-review/round4/lean/codex-WindowBudget.lean",
-        "docs/design/formal-spine-review/tools/depgraph.lean",
-        "docs/design/formal-spine-review/tools/depgraph_with_private.lean",
-        "docs/design/formal-spine-review/tools/extract_laws.lean",
         "empirical/synthetic/inquiry-inheritance/before-reserving/LastChance.lean",
         "empirical/synthetic/inquiry-inheritance/before-reserving/asking/Reopening.lean",
         "empirical/synthetic/inquiry-inheritance/before-reserving/fixtures/Feedback.lean",
@@ -1252,6 +1258,7 @@ def check_lean_location_firewall(root: Path) -> dict[str, Any]:
     frozen_additions: list[str] = []
     lean_total = 0
     grandfathered_present = 0
+    design_archive_present = 0
     manifest_present = 0
     branch_manifest_present = 0
     frozen_lean_present = 0
@@ -1272,6 +1279,9 @@ def check_lean_location_firewall(root: Path) -> dict[str, Any]:
             if rel in GRANDFATHERED_LEAN_PATHS:
                 grandfathered_present += 1
                 continue
+            if rel in ARCHIVED_DESIGN_LEAN_PATHS:
+                design_archive_present += 1
+                continue
             if rel in manifest_lean_paths:
                 manifest_present += 1
                 continue
@@ -1289,6 +1299,7 @@ def check_lean_location_firewall(root: Path) -> dict[str, Any]:
         "lean_files_scanned": lean_total,
         "grandfathered_present": grandfathered_present,
         "grandfathered_allowlist_size": len(GRANDFATHERED_LEAN_PATHS),
+        "design_archive_lean": design_archive_present,
         "history_pieces_manifest_lean": manifest_present,
         "history_branches_manifest_lean": branch_manifest_present,
         "frozen_explorations_lean": frozen_lean_present,

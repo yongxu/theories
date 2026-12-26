@@ -557,7 +557,7 @@ def reduceProj (projs : List (Lean.Name × Lean.Name × Lean.Name)) (e : Expr) :
   | .proj ``And i s => if s.isAppOfArity ``And.intro 4 then s.getArg! (2 + i) else e
   | _ => e
 
-/-- Copied in spirit from `docs/design/formal-spine-review/tools/extract_laws.lean` (`norm`):
+/-- Copied in spirit from `history/design-archive/formal-spine-review/tools/extract_laws.lean` (`norm`):
 inline `let`, drop metadata, inline the declaration's own auxiliary constants (`self.match_1` …),
 beta-reduce, and reduce the side's `And` projections of an explicit intro. -/
 def norm (self : Lean.Name) (projs : List (Lean.Name × Lean.Name × Lean.Name)) (e : Expr) :
