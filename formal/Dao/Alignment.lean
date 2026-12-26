@@ -11,6 +11,8 @@ import Dao.Alignment.Theory.MultiSeasonRegen
 import Dao.Alignment.Theory.CompatCore
 import Dao.Alignment.Theory.VortexAndRepair
 import Dao.Alignment.Theory.CompatBoundary
+import Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget
+import Dao.Alignment.Theory.CompatBoundary.OnlineArrival
 import Dao.Alignment.Theory.DecentralizedCompat
 import Dao.Alignment.Theory.DecentralizedCellWitnesses
 import Dao.Alignment.Theory.MultiAgentCoSelection
@@ -48,6 +50,9 @@ import Dao.Alignment.Theory.ConcurrentHandoffBounds
 import Dao.Alignment.Theory.OpenProbeWall
 import Dao.Alignment.Theory.LayeredAntiCapture
 import Dao.Alignment.Theory.OpenBoundaryDiscovery
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel
 import Dao.Alignment.Theory.VoluntaryRelease
 import Dao.Alignment.Theory.CompressionSpillover
 import Dao.Alignment.Theory.CompositionalBottleneck
