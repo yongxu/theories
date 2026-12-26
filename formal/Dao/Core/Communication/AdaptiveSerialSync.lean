@@ -5,9 +5,11 @@ import Dao.Core.Dissipation.TimeEnvelope
 import Dao.Core.Communication.NondetSerialSync
 
 /-!
-# Adaptive Multi-Turn Interactive Dialogue Sync (`Dao.Core.Communication.AdaptiveSerialSync`)
+# Adaptive Multi-Turn Interactive Dialogue Sync
 
-Strict `0`-axiom `Init`-only (`#[]`, zero `.injEq` `propext` exemption) Rank-0 lift of
+**Main theorem.** `adaptiveSyncIffRecursiveReset`: two peers synchronize over a dialogue tree iff there is a shared target to which each peer's belief set recursively resets along every reachable report without dead branches.
+
+Lift of
 `Dao.Core.Communication.NondetSerialSync` from fixed-word broadcast (`List W`) to adaptive multi-turn
 interactive dialogue synchronization (`DialogueTree W O`) over noisy peer channels:
 

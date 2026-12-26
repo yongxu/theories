@@ -10,13 +10,15 @@ set_option backward.match.sparseCases false
 /-!
 # Fixed menus, merged readings, and conditions on a claimed new distinction
 
+**Main theorem.** `noExactSelfAwarenessAlarm`: No alarm that reads only a coarsened observation can accurately detect a novelty predicate that splits two merged states.
+
 (`Dao.Alignment.Theory.OpenOntologyBoundary`)
 
-## Honest Scope (`DE-30`)
+## Honest Scope
 
-This strictly `#[]`-axiom (`Init` + `Dao.Core.{Kernel.{Observation,FiniteLog,Boundaries},
-Structure.OpenCarrierDynamics}` ONLY; zero Mathlib, zero `Lean`, zero `propext`, zero
-`Classical.choice`, zero `Quot.sound`, zero `funext`, zero `.injEq`, zero `sorry`,
+This strictly constructive (`Init` + `Dao.Core.{Kernel.{Observation,FiniteLog,Boundaries},
+Structure.OpenCarrierDynamics}` ONLY; zero Mathlib, zero `Lean`, zero
+classical choice, zero `funext`, zero `.injEq`, no `sorry`,
 zero `native_decide`) module closes the **negative-boundary and admissibility-specification**
 slice for Route 3 item `T1-09`, with explicit boundary links to:
 - `T1-05` (dynamic doing boundary under carrier expansion: `noEscapeReflectsExpandedStep`,

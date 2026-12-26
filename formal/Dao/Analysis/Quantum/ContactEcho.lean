@@ -1,4 +1,4 @@
-import Dao.Analysis.Geometry.QuantumRelativeEntropy
+import Dao.Analysis.Quantum.QuantumRelativeEntropy
 import Dao.Analysis.Dynamics.EntropyBalance
 import Mathlib.LinearAlgebra.Matrix.Permutation
 
@@ -15,13 +15,17 @@ The argument covers these two phases and needs no entanglement.
 
 Both the local states and mutual information refer to the first contact,
 **before** deciding whether to retain the joint state or provide a fresh bath.
+
+**Main theorem.** `echoSplit`: retaining the original joint state after the first contact lets a
+second contact recover the phase (`recovered`), whereas replacing the bath by an independent copy
+with the same marginal erases it (`erased`).
 -/
 
 noncomputable section
-namespace Dao.Analysis.Geometry.ContactEcho
+namespace Dao.Analysis.Quantum.ContactEcho
 
 open Dao.Analysis.Probability.Divergences Dao.Analysis.Probability.Coding
-open Dao.Analysis.Geometry.QuantumRelativeEntropy Dao.Core.Kernel.Observation
+open Dao.Analysis.Quantum.QuantumRelativeEntropy Dao.Core.Kernel.Observation
 open Dao.Analysis.Dynamics.EntropyBalance
 open scoped Matrix
 
@@ -161,4 +165,4 @@ theorem echoSplit :
   · simp [plusProbabilityEq]
   · simp [plusProbabilityEq]
 
-end Dao.Analysis.Geometry.ContactEcho
+end Dao.Analysis.Quantum.ContactEcho

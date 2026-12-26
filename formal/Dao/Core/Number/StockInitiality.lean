@@ -8,12 +8,15 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Direct Setoid Initiality & Canonical Normalization for `Stock TreeTag` (`Dao.Core.Number.StockInitiality`)
+# Direct Setoid Initiality and Canonical Normalization for Heterogeneous Stocks
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+**Main theorem.** `normalizeEqIffBehEq`: two raw `Stock TreeTag` trees have identical canonical normal forms if and only if they are behaviorally equivalent under `stockSys`.
 
-This module supplies a strictly `#[]`-axiom (`Init`-only, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`, zero `sizeOf`) Lean 4 formalization establishing direct
+**Main theorem.** `rawStockRemoveHasNoStrictReconstruction`: no `ComputableDecomp` on raw `Stock TreeTag` can realize `stockRemove` as its `predOpt` on non-empty trees because distinct tag insertions all remove back to `.empty`.
+
+## Honest Scope, Assumptions & Boundaries
+
+This module supplies a constructive (`Init`-only, without `funext` or `sizeOf`) Lean 4 formalization establishing direct
 behavioral-setoid initiality and canonical strict reconstruction on the heterogeneous binary-tree
 carrier `Dao.Core.Number.NumberGenesis.Stock TreeTag` without presupposing any external
 `InitialUnfolding`.

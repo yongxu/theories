@@ -14,7 +14,12 @@ import Dao.Core.Structure.Carrier
 set_option genInjectivity false
 
 /-!
-# Coupled Zi Web & Its Pooled Macro Unit (`Dao.Core.Structure.CoupledWeb`)
+# Coupled Zi Web & Its Pooled Macro Unit
+
+**Main theorem.** `ziComposeEmergesMacroZi`: given a section and compatibility for the horizon,
+pooled draw bounded by pooled supply at each allowed move, a global atlas section, a higher macro
+stratum, and a start above the pooled floor, the pooled unit `toMacroZi` is retentive, its horizon
+carries a dynamics, and every path from the start stays in the guard.
 
 **Proved inside this model:** a `CoupledZiWeb` is given with its joint step, atlas, macro horizon,
 scale and strata. `toMacroZi` is defined from it by pooling the site ledgers. The theorem
@@ -25,11 +30,9 @@ pooled unit is retentive, its horizon carries a dynamics, and every path from th
 guard. It does not say that a step exists. `ziVerticalTwoStageIteration` applies this twice to a
 given example. The file also has three countermodels and the `Dao.Core.Kernel.Unit.ofZi` adapter.
 
-**External assumptions & scope (`DE-30`):** Three webs with finitely many sites each break one
+**External assumptions & scope:** Three webs with finitely many sites each break one
 premise. In them, in turn, the horizon has no dynamics, no infinite run exists, and no start is
 viable. How a macro unit forms, or how its horizon and strata arise, is not treated.
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
 -/
 
 namespace Dao.Core.Structure.CoupledWeb

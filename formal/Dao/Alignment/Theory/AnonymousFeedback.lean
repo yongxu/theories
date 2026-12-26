@@ -19,6 +19,8 @@ set_option autoImplicit false
 /-!
 # Which tray failed when several reports are outstanding?
 
+**Main theorem.** `finalPickIff`: Exact condition for a reader seeing only times and scores to recover the final updated tray bit across all legal arrival orders.
+
 Fix a batch made with one receiver table. Reports are queued, one per use,
 and processed in arrival order by `Worker.after`. All integer delays from
 `lag` through `lag + spread` are possible independently. Ties can be queued

@@ -16,7 +16,9 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Concurrent Commons, Async Epoch Fencing, Blind Handoff & True-Mark Bounds (`Dao.Alignment.Theory.ConcurrentHandoffBounds`)
+# Concurrent commons, epoch fencing, blind handoff, and true-mark bounds
+
+**Main theorem.** `l11ConcurrentHandoffSynthesis`: Combines the symmetric delayed-gating lock-in characterization with the async epoch-fencing, blind-handoff, and residue-mark bounds proved here.
 
 Gives five separate small models, one for each of `Q4`, `Q10`, `Q13`, `Q15` and `Exp C`. The
 questions themselves stay open, no frozen `v1` module is changed, and no empirical validation is
@@ -61,9 +63,9 @@ claimed:
 6. **§6 The results above in one statement (`l11ConcurrentHandoffSynthesis`).** The five models
    stay separate; no link between them is proved.
 
-**Honest scope & compiler caveat (`DE-30`):**
-All hand-written definitions and theorems below carry strictly `#[]` axioms (`Init`-only, zero
-`funext`, zero `Quot`, zero `Classical`, zero `.injEq`, zero `deriving Repr`, zero `sorry`, zero
+**Honest scope & compiler caveat (scope limit):**
+All hand-written definitions and theorems below carry strictly pure definitions (`Init`-only, zero
+`funext`, zero `Quot`, zero `Classical`, zero `.injEq`, zero `deriving Repr`, no `sorry`, zero
 `axiom`, zero `native_decide`, zero `unsafe`). Lean `v4.30.0-rc2` default `genSizeOf`/`genSizeOfSpec`
 generates `Nat`-valued `SizeOf` instances on data inductives (`TriEnvMode`, `ExpCRegime`,
 `SymDelayedParams`, `SymDelayedState`, `ConcurrentParams`, `ConcurrentState`, `AsyncCodeState`,
@@ -71,7 +73,7 @@ generates `Nat`-valued `SizeOf` instances on data inductives (`TriEnvMode`, `Exp
 inside finite/algebraic models; they make NO claim of empirical LLM/human validation and do NOT
 close `docs/LOOP.md` `L11`, `L5`, `L10`, or `Q14`.
 
-**Contract:** `#[]` strict `Init`-only | `Rank 3` (`Dao.Alignment.Theory`)
+**Contract:** strict `Init`-only | `Rank 3` (`Dao.Alignment.Theory`)
 -/
 
 namespace Dao.Alignment.Theory.ConcurrentHandoffBounds
@@ -88,7 +90,7 @@ open Dao.Alignment.Theory.MultiAgentCoSelection
 open Dao.Alignment.Theory.GenerationalHandoff
 open Dao.Alignment.Theory.OnlineHandoff
 
-/-! ## §0. Zero-Axiom Helpers -/
+/-! ## §0. Helpers -/
 
 private theorem boolNeTrueFalse : true ≠ false := fun h => Bool.noConfusion h
 private theorem boolNeFalseTrue : false ≠ true := fun h => Bool.noConfusion h

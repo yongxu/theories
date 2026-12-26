@@ -3,10 +3,13 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Zero-Axiom Unified `Xing` Dependent + Inductive + Local-`let` Metatheory (`Dao.Core.WenSemantics.XingUnifiedMeta`)
+# Unified Xing Dependent, Inductive and Local-let Metatheory
 
-Strict Rank-0 `Init`-only (`#[]`, zero `sorry`, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `.injEq` exemptions) unification of `XingDependentMeta`
+**Main theorem.** `uConvChurchRosser`: under closed signatures and well-formed inductive environments, convertible `UTm` terms have a common reduct up to level equivalence.
+
+**Main theorem.** `uXingSubjectReduction`: under well-formed signatures, definitions, inductive environments, and contexts, one-step `β + ζ + ι + δ_local + δ_const` reduction preserves typing.
+
+Constructive (`Init`-only, without `sorry` or `.injEq`) unification of `XingDependentMeta`
 (`Pi`/`imax`/`Fix`/`WallMask`/universe polymorphism) and `XingInductiveMeta`
 (`StrictPos`/`Ind`/`Ctor`/`Rec`/ι/`largeElim` gating) with **local `let`-transparent contexts**
 matching `wen/crates/daoli-wen-li/src/check.rs` (`Ctx::bind` and `Ctx::define`):

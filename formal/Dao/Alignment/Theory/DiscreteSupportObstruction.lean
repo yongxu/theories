@@ -6,17 +6,19 @@ import Dao.Core.Kernel.Boundaries
 set_option genInjectivity false
 
 /-!
-# Discrete Multi-Coordinate Support Obstruction (`Dao.Alignment.Theory.DiscreteSupportObstruction`)
+# Discrete multi-coordinate support obstruction
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` ONLY, `set_option genInjectivity false`,
-zero `funext`, zero `propext`, zero `Classical`, zero `Quot.sound`, zero `sorry`) distillation
+**Main theorem.** `discreteProjectedRecoveryVsGuardedFailure`: Under the stated discrete growth conditions, a state that recovers in the projected orbit can fail once the coordinate floor is enforced.
+
+Built on (`Init` + `Dao.Core.*` only, `set_option genInjectivity false`,
+zero `funext`, zero `Classical`, no `sorry`) distillation
 and upgrade of the discrete countermodel core of `MarketGenerativity.lean` and
 `FiniteSupportObstruction.lean`:
 
 ## Part I — Non-Substitutable Multi-Coordinate Support Vectors (`n ≥ 2`)
 * `averageAboveFloorHidesCoordinateBreach`: for every `n ≥ 2` and `L > 0`, a support vector
   can keep aggregate stock strictly above `n * L` while breaching a specific coordinate `< L`
-  (anti-scalar aggregation, `DE-20`).
+  (anti-scalar aggregation).
 
 ## Part II — All-Time Excluded Non-Essential Harm + Evaluative Non-Entailment (`独 ⊭`)
 * Upgrades archived single-step `MarketGenerativity.lean:L504-516` to full all-time
@@ -34,7 +36,7 @@ and upgrade of the discrete countermodel core of `MarketGenerativity.lean` and
   corrective activation is blocked even though post-levy capacity covers the fee.
 
 ## Part IV — Cross-Scale Discrete Finite-Support Obstruction (Repaired Quantifiers & Anti-Stagnation)
-* **Explicit scope (`DE-30`):** time-varying corrective controls `ctrl : Nat → Ctrl` are
+* **Explicit scope (scope limit):** time-varying corrective controls `ctrl : Nat → Ctrl` are
   restricted to internal adjustments with **no exogenous stock injection** and **no direct
   `x = 0` entry**.
 * `discreteProjectedRecoveryVsGuardedFailure`: for every finite initial stock `C₀ ≥ L`,
@@ -63,7 +65,7 @@ open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Kernel.Boundaries
 
-/-! ## 0. Zero-Axiom `Nat` Power & Multiplication Helpers -/
+/-! ## 0. `Nat` Power & Multiplication Helpers -/
 
 private theorem natPowPos {x : Nat} (hx : 0 < x) : ∀ n : Nat, 0 < x ^ n
   | 0 => Nat.succ_pos 0
@@ -252,7 +254,7 @@ theorem liquidityTimingWallBlocksActivation {budget fee levy : Nat}
     canActivate budget fee = false ∧ canActivate (budget + levy) fee = true :=
   ⟨(natBleFalseIff fee budget).mpr hShort, (natBleTrueIff fee (budget + levy)).mpr hPost⟩
 
-/-! ## Part IV — Cross-Scale Discrete Finite-Support Obstruction (`#[]`) -/
+/-! ## Part IV — Cross-Scale Discrete Finite-Support Obstruction -/
 
 /-- Discrete coupled market state: renewal activity count `u` (at scale `S`) and essential stock. -/
 structure CoupledState where

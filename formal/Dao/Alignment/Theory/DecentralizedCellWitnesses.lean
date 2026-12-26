@@ -7,17 +7,19 @@ import Dao.Alignment.Theory.DecentralizedCompat
 set_option genInjectivity false
 
 /-!
-# Decentralized Cell Witnesses & Separations (`Dao.Alignment.Theory.DecentralizedCellWitnesses`)
+# Finite witnesses and separations for decentralized cell compatibility
+
+**Main theorem.** `dynamicCellRectCompatibilityIff`: Exact cell-level decomposition characterizing dynamic rectangular persistent compatibility across tracked histories.
 
 **Proved inside this model:**
 Positive multi-valued witnesses, 4-way strict separations, non-universal cell rights, exact
 cell-level decomposition, and constructive pointwise-nonempty selectors for `W_R^rect`.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Constructive finite witness models demonstrating strict separations; non-vacuity does not assert
 empirical prevalence.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`).
+**Contract:** `Init`-only.
 -/
 
 namespace Dao.Alignment.Theory.DecentralizedCellWitnesses
@@ -31,7 +33,7 @@ universe u v w y z
 
 open Dao.Alignment.Theory.DecentralizedCompat
 
-/-! ## 6. Positive Multi-Valued Witness & 4-Way Strict Separations (`#[]`) -/
+/-! ## 6. Positive Multi-Valued Witness & 4-Way Strict Separations -/
 
 inductive CoordState where
   | ok | bad
@@ -775,7 +777,7 @@ theorem staticRectStep0SeparatesFromDynamicRect :
   · exact centralizedAndStaticRectSeparateFromDynamicDecent.2.2
       (dynamicRectImpliesDynamicDecentralized sepPlant (fun _ _ => False) hRect)
 
-/-! ## 7. Non-Universal Cell Rights & Exact Cell-Level Decomposition (`#[]`) -/
+/-! ## 7. Non-Universal Cell Rights & Exact Cell-Level Decomposition -/
 
 section NonUnivCellRect
 
@@ -1284,7 +1286,7 @@ theorem nonUnivCellRightsSeparateFromStateLift :
   exact ⟨⟨hExistState, hExistNotCell, hExistNotUniv⟩,
     ⟨hSingCell, hUnivCell, hSingNotState, hSingNotUniv⟩⟩
 
-/-! ## 8. Pointwise-Nonempty Dynamic Rectangular Closure & Constructive Selectors (`#[]`) -/
+/-! ## 8. Pointwise-Nonempty Dynamic Rectangular Closure & Constructive Selectors -/
 
 section PointwiseNonemptyRect
 

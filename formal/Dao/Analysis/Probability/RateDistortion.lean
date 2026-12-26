@@ -3,6 +3,8 @@ import Dao.Analysis.Probability.Coding
 /-!
 # What does compression cost when the reference law is fixed?
 
+**Main theorem.** `rateSplit`: the expected relative entropy rate against an arbitrary reference `r` equals mutual information plus the marginal divergence `klDiv (pushKernel W μ) r`.
+
 The marginal law of the output minimizes the expected relative entropy. A different
 reference charges exactly one extra marginal KL. For a fixed reference the optimal
 distortion penalty is attained by a Gibbs encoder. Changing the distortion table

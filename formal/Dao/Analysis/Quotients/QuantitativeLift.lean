@@ -21,19 +21,20 @@ import Mathlib.Tactic
 /-!
 # Two Quantitative Lifts, Approximate Quotients & Drift Bounds
 
+**Main theorem.** `liftOneConservativeEmbedding`: the discrete scale embedding preserves `IsScaleDPI` along every map `f : S → T` while reflecting equality faithfully.
+
 (`Dao.Analysis.Quotients.QuantitativeLift`)
 
 Proved inside this model:
-- `0`-axiom Lift 1 (`boolScale`, `discreteDist`, `pullDist`, `liftOneConservativeEmbedding`,
-  `liftOnePullbackNatural`) — locked to `max_axioms = []` in `layers.toml` `[[declaration_contracts]]`.
+- Lift 1 (`boolScale`, `discreteDist`, `pullDist`, `liftOneConservativeEmbedding`,
+  `liftOnePullbackNatural`) — contracted in `layers.toml` `[[declaration_contracts]]`.
 - Finite Markov kernel Lift 2, absorbed `QuotientLaw` (`fiberTvLe`, `diracQuotRelFunctional`),
   `ε`-approximate quotients, `ε = 0` collapse, and the drift
   `η* = e^μ - 1` at which the deflated one-step expected log-growth changes sign:
   `driftExceedsSignalFlipsLogGrowthSign`. Detection power is not shown to vanish.
 
-External assumptions & scope (DE-30):
+Scope:
 - Absorbs the former micro-shard `QuotientLaw.lean`.
-- `boolScale`/`discreteDist`/`pullDist`/`liftOne*` remain strictly `0`-axiom `#[]`.
 
 Contract:
 - Domain-free Rank-1 substrate (`Dao.Analysis.Quotients`).

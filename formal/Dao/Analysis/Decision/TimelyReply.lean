@@ -6,6 +6,8 @@ import Mathlib.Tactic.Ring
 /-!
 # A chance to correct the decision before commitment
 
+**Main theorem.** `scarce`, `frequent`, and `overlap`: characterize the exact minimax error-rate threshold achievable by a binary randomized policy using a timely positive reply with rates bounded by `a` and `b`.
+
 For one binary decision a check can arrive before the deadline. When
 the extra action helps, a positive reply arrives with probability at
 least a. When the action is unnecessary it arrives with probability at

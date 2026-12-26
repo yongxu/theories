@@ -1,4 +1,4 @@
-import Dao.Analysis.Geometry.QuantumRelativeEntropy
+import Dao.Analysis.Quantum.QuantumRelativeEntropy
 import Dao.Analysis.Geometry.ReturnDimension
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Topology.Instances.RealVectorSpace
@@ -20,11 +20,14 @@ composition of carriers remain open.
 
 Adapted from Ren and AI collaborators, December 2026, propagation/carriers
 (CountingLaw, AdditiveEffects, BrightCut, TwoAmplitudes and AllEffects).
+
+**Main theorem.** `bornOfReturn`: after choosing a common coordinate frame, every admissible
+additive count on the ball corresponds to a unique effect.
 -/
 
-namespace Dao.Analysis.Geometry.CarrierReadout
+namespace Dao.Analysis.Quantum.CarrierReadout
 
-open BaseNorm QuantumRelativeEntropy
+open Dao.Analysis.Geometry.BaseNorm Dao.Analysis.Quantum.QuantumRelativeEntropy
 open scoped RealInnerProductSpace ComplexOrder Matrix
 
 noncomputable section
@@ -351,7 +354,7 @@ end MatrixForm
 /-- A count on a lone carrier gives at most twice the reset acceptance.
 The contrast in the dimension test therefore requires a distinction lost
 by this local description. This does not identify its physical origin. -/
-theorem excludesLocalCount {P : Type*} (T : ReturnDimension.Test V P)
+theorem excludesLocalCount {P : Type*} (T : Dao.Analysis.Geometry.ReturnDimension.Test V P)
     {ε : ℝ} (hε : 0 ≤ ε) (gap : 8 * (T.accept T.reset + ε) < 3 * T.accept T.keep)
     (c : Counts f) {v : V} (hv : ‖v‖ ≤ 1)
     (keep : T.accept T.keep = f (1, v)) (reset : T.accept T.reset = f (1, 0)) : False := by
@@ -366,11 +369,11 @@ theorem excludesLocalCount {P : Type*} (T : ReturnDimension.Test V P)
 counts. The port and the batch labels use the same direction space.
 A passed return test does not supply a mixing law for actual trials. -/
 theorem bornOfReturn [FiniteDimensional ℝ V] {P : Type*}
-    (T : ReturnDimension.Test V P) {ε : ℝ} (control : T.Steering) (stable : T.Stable ε)
+    (T : Dao.Analysis.Geometry.ReturnDimension.Test V P) {ε : ℝ} (control : T.Steering) (stable : T.Stable ε)
     (gap : 8 * (T.accept T.reset + ε) < 3 * T.accept T.keep) :
     ∃ e : Axes V, ∀ f, Counts f → ∃! A, Born e f A := by
   letI := FiniteDimensional.complete ℝ V
   exact ⟨T.coordinates control stable gap, fun _ c => c.born _⟩
 
 end
-end Dao.Analysis.Geometry.CarrierReadout
+end Dao.Analysis.Quantum.CarrierReadout

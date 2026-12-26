@@ -7,11 +7,12 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
 
 /-!
-# Probabilistic Adaptive Multi-Turn Dialogue Sync (`Dao.Analysis.Quotients.ProbAdaptiveSync`)
+# Probabilistic Adaptive Multi-Turn Dialogue Sync
+
+**Main theorem.** `epsQuotientDialogueTvBound`: under an `ε`-approximate stochastic peer channel, any adaptive `DialogueTree` of depth at most `d` incurs output TV deviation at most `d * ε`.
 
 Rank-1 quantitative lift of `Dao.Core.Communication.AdaptiveSerialSync` into finite Markov distributions and
-kernels (`0 sorryAx`, standard Mathlib axioms `[propext, Classical.choice, Quot.sound]` only,
-domain-free):
+kernels (domain-free):
 
 1. **Stochastic Peer Channels (`StochPeerChannel`, `StochPeerChannel.ofFactored`, `marginalStep`,
    `reportKernel`, `reportMargin`):**
@@ -49,7 +50,7 @@ domain-free):
    Bridges the decidable rational simplex checker `checkRatEpsStochChannel` into
    `IsEpsApproxStochChannel`, `epsQuotientDialogueTvBound`, and open-loop rollout bounds.
 
-Boundary note (`DE-30`): all state, quotient, action, and report carriers `(S, Q, W, O)` are
+Boundary note: all state, quotient, action, and report carriers `(S, Q, W, O)` are
 assumed to be finite discrete types (`[Fintype]`), and all quantitative bounds assume the modeled
 `jointStep` kernels (or certified `ε`-quotient gaps) faithfully capture the physical channel;
 unmodeled side-channels, infinite/continuous state spaces, and empirical premise calibration remain

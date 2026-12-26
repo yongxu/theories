@@ -5,6 +5,8 @@ import Dao.Analysis.Geometry.EuclideanProjection
 /-!
 # When can one extra number recover a projected score?
 
+**Main theorem.** `exactIff`: Exact criterion for a projected input plus one unlabelled register to determine whether a threshold exceeds a linear score.
+
 The reader sees a fixed projection of the input and one register after a
 finite, unreported sequence of writes and copies. A direct writer can put
 any number at its own site. A copy can follow exactly one graph edge.

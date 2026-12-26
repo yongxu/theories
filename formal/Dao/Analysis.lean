@@ -1,20 +1,19 @@
 import Dao.Analysis.Geometry.BaseNorm
-import Dao.Analysis.Geometry.WillemsDissipative
 import Dao.Analysis.Geometry.EuclideanProjection
 import Dao.Analysis.Geometry.QuantumExactSlice
-import Dao.Analysis.Geometry.QuantumRelativeEntropy
-import Dao.Analysis.Geometry.QuantumEntropyBalance
-import Dao.Analysis.Geometry.ContactEcho
 import Dao.Analysis.Geometry.SignalDimension
 import Dao.Analysis.Geometry.ReturnDimension
-import Dao.Analysis.Geometry.CarrierReadout
-import Dao.Analysis.Geometry.PathDuality
-import Dao.Analysis.Geometry.ContactControl
-import Dao.Analysis.Geometry.RecordedOutcome
-import Dao.Analysis.Geometry.RealComplexTomography
 import Dao.Analysis.Geometry.RenouNetwork
-import Dao.Analysis.Geometry.QuadraticToRebitBridge
-import Dao.Analysis.Geometry.MultiBodyChirality
+import Dao.Analysis.Quantum.QuantumRelativeEntropy
+import Dao.Analysis.Quantum.QuantumEntropyBalance
+import Dao.Analysis.Quantum.ContactEcho
+import Dao.Analysis.Quantum.CarrierReadout
+import Dao.Analysis.Quantum.PathDuality
+import Dao.Analysis.Quantum.ContactControl
+import Dao.Analysis.Quantum.RecordedOutcome
+import Dao.Analysis.Quantum.RealComplexTomography
+import Dao.Analysis.Quantum.QuadraticToRebitBridge
+import Dao.Analysis.Quantum.MultiBodyChirality
 import Dao.Analysis.Probability.Divergences
 import Dao.Analysis.Probability.Coding
 import Dao.Analysis.Probability.Recovery
@@ -27,6 +26,7 @@ import Dao.Analysis.Probability.PreparationOverlap
 import Dao.Analysis.Probability.CorrelatedPreparation
 import Dao.Analysis.Probability.QuantitativeOntologyBoundary
 import Dao.Analysis.Dynamics.Envelopes
+import Dao.Analysis.Dynamics.WillemsDissipative
 import Dao.Analysis.Dynamics.DescentAndInvariance
 import Dao.Analysis.Dynamics.ContractionAndTracking
 import Dao.Analysis.Dynamics.SwitchedContractionViability
@@ -76,7 +76,7 @@ import Dao.Analysis.Logic.XingConsistency
 /-!
 # Domain-Free Mathlib Substrate Barrel (`Dao.Analysis`, Rank 1)
 
-Re-exports all `Dao.Analysis` modules across 6 sub-namespaces: `Geometry`, `Probability`,
+Re-exports all `Dao.Analysis` modules across 7 sub-namespaces: `Geometry`, `Quantum`, `Probability`,
 `Dynamics`, `Quotients`, `Decision`, and `Logic`. Standard axioms `[propext, Classical.choice, Quot.sound]`
 only (`0 sorryAx`), except `Quotients.QuantitativeLift` Lift-1 declarations pinned to `#[]`.
 -/

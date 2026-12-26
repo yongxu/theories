@@ -19,6 +19,8 @@ set_option autoImplicit false
 /-!
 # Copying the actual four-state receiver
 
+**Main theorem.** `copiesIff`: Two identical carriers with one four-state memory each copy the phased receiver if and only if the allowed pairs admit a two-colouring.
+
 No vote structure or address assignment is assumed here. Two physical
 carriers share the same program. Each reads a fixed local history, the
 clock, its own four-state memory and the current tray and outcome.

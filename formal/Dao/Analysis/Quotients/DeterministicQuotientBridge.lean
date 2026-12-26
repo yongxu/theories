@@ -2,7 +2,9 @@ import Dao.Analysis.Probability.Divergences
 import Dao.Analysis.Quotients.QuantitativeLift
 
 /-!
-# Deterministic Multi-Step & Surgical Quotient Bridges (`Dao.Analysis.Quotients.DeterministicQuotientBridge`)
+# Deterministic Multi-Step & Surgical Quotient Bridges
+
+**Main theorem.** `rolloutTvBound`: if every single-step pushforward agrees with `L` within TV `ε`, then `T`-step iterated kernels stay within `T * ε`.
 
 Proved inside this model:
 - Merged `QuotientRollout`: `rolloutTvBound` and `rolloutQuotRelFunctional` (`2Tε < 1` forces
@@ -11,9 +13,8 @@ Proved inside this model:
   `modularSurgicalQuotientOfTvLtHalf`, `identityQuotientFailsSpecifiedMacroLaw`, and
   `halfTvAllowsSplitSurgicalFiber`.
 
-External assumptions & scope (DE-30):
+Scope:
 - Merges the former micro-shards `QuotientRollout.lean` and `SurgicalQuotient.lean`.
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
 - Domain-free Rank-1 substrate (`Dao.Analysis.Quotients`).

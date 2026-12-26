@@ -16,7 +16,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 
 /-!
-# Smooth Descent, Overshoot Escape & Spherical Norm Invariance (`Dao.Analysis.Dynamics.DescentAndInvariance`)
+# Smooth Descent, Overshoot Escape & Spherical Norm Invariance
 
 Proved inside this model:
 **Main theorem.** `smoothStepDescent`: let `f` have gradient `g`, with `g` `L`-Lipschitz. The step
@@ -32,9 +32,8 @@ mean zero and second moment at most `σ²`, the mean change is at most that plus
 - Merged `OvershootEscape`: `overshootNormBallEscape` and `overshootInstabilityNotViable` via
   `Dynamics.Envelopes.geometricUniformIncrement` and `Core.Dissipation.StorageEscape`.
 
-External assumptions & scope (DE-30):
+Scope:
 - Split from the former `Dynamics.lean` (§§1–2) and merged with `OvershootEscape.lean`.
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
 - Domain-free Rank-1 substrate (`Dao.Analysis.Dynamics`).

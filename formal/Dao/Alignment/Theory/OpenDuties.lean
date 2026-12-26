@@ -7,6 +7,8 @@ set_option autoImplicit false
 /-!
 # An open task can outlive its name
 
+**Main theorem.** `servesIffRanks`: Over a finite state-and-task product, a policy discharges every continuing duty if and only if there is a strictly decreasing rank function along transfers.
+
 States include the current environment and standards. Local names can
 split, merge or disappear. The question concerns every actual continuation
 of work left unfinished, not whether today's organization survives.

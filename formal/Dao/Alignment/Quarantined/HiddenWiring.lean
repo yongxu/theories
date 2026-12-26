@@ -17,6 +17,8 @@ set_option autoImplicit false
 /-!
 # When does the identity of the received tray matter?
 
+**Main theorem.** `noBlind010`: Without seeing the wiring, no one-edit-at-a-time editor achieves correct service on both jobs for both wirings after 010.
+
 Keep the two lookup tables of `TrayLearning`, dropping the rest requirement.
 The wiring is fixed throughout an episode. A worker can use the actual tray
 for lookup. At correction time the central editor sees the job, both tables,

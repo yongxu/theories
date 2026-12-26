@@ -12,10 +12,12 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
 
 /-!
-# Composable Morphism Tower: `DynHom → ApproxDynHom(ε) → StochDynHom(ε)` (`Dao.Analysis.Quotients.MorphismTower`)
+# Composable Morphism Tower: `DynHom → ApproxDynHom(ε) → StochDynHom(ε)`
 
-Unifies Rank-0 exact relational dynamics (`Dao.Core.*`, strict `#[]`) and Rank-1 quantitative
-stochastic quotients (`Dao.Analysis.*`, standard Mathlib axioms only) through a single composable
+**Main theorem.** `approxGuardMarginBound`: across any `T`-step history-dependent macro rollout through a `StochDynHom` with step error `ε`, pulled-back micro guard probability stays at least `δ - T * ε`.
+
+Unifies Rank-0 exact relational dynamics (`Dao.Core.*`) and Rank-1 quantitative
+stochastic quotients (`Dao.Analysis.*`) through a single composable
 morphism tower with exact `ε = 0` recovery and sharp finite counterexamples.
 
 ## Proved Inside This Model
@@ -95,14 +97,13 @@ All theorems are standard finite-state formalizations:
 - Support propagation of hidden Markov / belief filters (`supportPushKernelMatchesBeliefNext`,
   `stochZeroRecoversHistoryLossless`).
 
-## Scope & Honesty (`DE-30`)
+## Scope & Honesty
 
 This module proves mathematical inequalities and structural equivalences solely for finite Markov
 kernels (`[Fintype]`) and discrete transition systems inside Lean 4. It does **not** prove:
 - that any continuous, infinite-state, or empirical system satisfies `StochDynHom` or any given
   per-step TV bound `ε` (`验 ⊭`);
 - which guard predicate `guard`, observation map `obs`, or slack budget `η` should be chosen (`独 ⊭`).
-- Standard Mathlib axioms only (`[propext, Classical.choice, Quot.sound]`, `0 sorryAx`).
 -/
 
 namespace Dao.Analysis.Quotients.MorphismTower

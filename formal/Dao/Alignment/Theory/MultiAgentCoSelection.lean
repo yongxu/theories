@@ -14,14 +14,16 @@ import Dao.Alignment.Theory.DecentralizedCellWitnesses
 set_option genInjectivity false
 
 /-!
-# Multi-Agent Co-Selection, Symmetry Breaking & Conditional Persistence (`Dao.Alignment.Theory.MultiAgentCoSelection`)
+# Multi-agent co-selection, symmetry breaking, and conditional persistence
 
-Strict `#[]` zero-axiom (`set_option genInjectivity false`, zero `Mathlib`, zero `.injEq` `propext`,
-zero `Classical`, zero `sorry`) formalization of models for parts of `Q10`, `Q13`, and `Q15`:
+**Main theorem.** `fixedCapFailsDroughtWhileBrakeHolds`: Under the drought condition, the fixed-cap rule violates the shared floor while the brake rule preserves it.
+
+Constructive (`set_option genInjectivity false`, zero `Mathlib`,
+zero `Classical`, no `sorry`) formalization of models for parts of `Q10`, `Q13`, and `Q15`:
 
 1. **Part I (`Q10`) — Two-Body Faithful Amplification vs Bounded Ecological Co-Alignment:**
    - Models coupled `(principal, agent, sharedEnv)` dynamics with `localUtility` and `sharedFloor`:
-   - `faithfulLocalAmplificationBreachesSharedFloor`: constructive `#[]` witness where zero-regret
+   - `faithfulLocalAmplificationBreachesSharedFloor`: constructive witness where zero-regret
      local utility alignment strictly accelerates `sharedFloor` exhaustion (`¬ ViabilityKernel`)
      relative to unassisted principal draw;
    - `boundedFaithfulnessPreservesJointFloor`: the gated process allows a drawing step
@@ -36,11 +38,11 @@ zero `Classical`, zero `sorry`) formalization of models for parts of `Q10`, `Q13
      (`AgentSym ∧ SymbolSym`) traps symmetric disagreement inside `ViabilityKernel` forever
      (never reaches consensus). It is a case of `Dao.Core.Communication.SharedSigns.fixedStays`;
      `evenSplitStays` there is the same for any parties and any renaming that moves every sign;
-   - `firstSpeakerSettlesCode`: initial-speaker tie-break (`#[]`, both starting
+   - `firstSpeakerSettlesCode`: initial-speaker tie-break (both starting
      phases): step 1 copies `s₀.speaker`'s symbol to the other agent and locks `pair` forever
      (later turns only toggle `speaker`; preserves `SymbolSym`, not iterative negotiation).
 
-3. **Part III (`Q15`) — Conditional Persistence of Harmony (`和`) vs Uniformity (`同`) (Honest `DE-30` Two-Sided Separation):**
+3. **Part III (`Q15`) — Conditional Persistence of Harmony (`和`) vs Uniformity (`同`) (Honest scope limits Two-Sided Separation):**
    - Models multi-agent ensembles under `StationaryEnv` vs `ShiftingEnv`:
    - `stationaryUniformityStrictlyDominates`: under stationary regime, with
      `offPeakYield < peakYield`, the uniform peak-aligned ensemble (`同`) has a strictly higher
@@ -963,10 +965,10 @@ theorem nonStationaryHarmonySurvivesWhileUniformityCollapses
 
 Models a mixed multi-agent shared base with additive non-transferable per-agent escrow `rem`,
 a sunset dissent brake (`brakeMax`), and per-agent re-invocation cooldown (`cooldownMin`) that
-**freezes while `0 < s.brakeLeft`** (patching `DE-06` / `BrakeReview.repeated` for fixed `p.ids`
+**freezes while `0 < s.brakeLeft`** (addressing `BrakeReview.repeated` for fixed `p.ids`
 with `p.ids.Nodup`).
 
-**Origin → Transformation → Cost ledger (`DE-30`):**
+**Origin → Transformation → Cost ledger (scope limit):**
 - *Origin (supplied, not derived)*: `(sharedFloor, base₀, refillBudget)`, external allocation
   `(rem₀, refill)` (`独 ⊭`), fixed finite identity set `p.ids` (`p.ids.Nodup`), attribution channel,
   external dissent port, and constitutional bounds `(brakeMax, cooldownMin)`.
@@ -978,19 +980,19 @@ with `p.ids.Nodup`).
   trigger (or `coalition.length * brakeMax` per `cooldownMin` unbraked `.draw` ticks for a coalition);
   unresolved constitutional allocation choice (`commonsAllocationParamIndep`, `独 ⊭`).
 
-**Dumb-baseline honesty (`DE-10` / `DE-16`):**
+**Dumb-baseline honesty (simpler-baseline comparison):**
 In a stationary zero-shock exact-attribution non-bursty regime, a dumb fixed uniform cap `M1`
 (`dᵢ ≤ q`, no banking, no brake) ties `M3` (`fixedCapTiesEscrowStationary`). Separation holds only
 for bursty deferred repair (`fixedCapFailsBurstRepairWhileEscrowSucceeds`, from escrow banking) or
 bounded shared drought `D ≤ brakeMax` with an observable non-oracle base-stock trigger
 (`fixedCapFailsDroughtWhileBrakeHolds`, from the sunset brake).
 
-All declarations are strictly `#[]` zero-axiom (`Init`-only `Nat`/`List`/`Bool`, zero `funext`,
-zero `.injEq`, zero `Classical`, zero `sorry`). -/
+All declarations are strictly constructive (`Init`-only `Nat`/`List`/`Bool`, zero `funext`,
+zero `.injEq`, zero `Classical`, no `sorry`). -/
 
 section MixedCommons
 
-/-! ### IV.1 Local `#[]` Helpers -/
+/-! ### IV.1 Local Helpers -/
 
 private theorem natBeqRefl (n : Nat) : Nat.beq n n = true := by
   induction n with

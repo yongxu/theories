@@ -10,12 +10,17 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Symmetry Composition, Coset Geometry & Loop Holonomy (`Dao.Core.Structure.SymmetryComposition`)
+# Symmetry Composition, Coset Geometry & Loop Holonomy
+
+**Main theorem.** `relativeOffsetsEqIffDiagShift`: two length-`(n + 1)` group vectors have the same
+relative offsets if and only if one is a diagonal left shift of the other.
+**Main theorem.** `nontrivialGroupHolonomyRefutesGlobalGauge`: a walk loop whose composite holonomy
+differs from the identity rules out any `GlobalGauge`.
 
 Collects general results on multi-site symmetry blindness, relative-offset cosets
 `G^N / Δ(G) ≅ G^{N-1}`, loop holonomy over `HorizonAtlas`, and two repairs of local blindness.
 Blindness
-and holonomy do not use the coset theorems (no other module does). `#[]`, `Init`-only, domain-free.
+and holonomy do not use the coset theorems (no other module does). `Init`-only, domain-free.
 
 1. **Group Laws & `ℤ₂` (`boolXorGroup`):**
    Reuses `GroupFactorization.boolXorGroup` (`mul := boolXor`, `one := false`, `inv := id`) and
@@ -24,7 +29,7 @@ and holonomy do not use the coset theorems (no other module does). `#[]`, `Init`
    (`g ≠ grp.one → Moves Eq (fun x => grp.mul g x)`).
 2. **Fixed-Length Vectors (`SymVec`) & Tuple Adapters:**
    Inductive length-indexed vector `SymVec (A : Type u) : Nat → Type u` with `map`, `zipWith`,
-   `head`, `tail`, `replicate`, `#[]` structural equality lemmas without `funext`, and 2-site
+   `head`, `tail`, `replicate`, structural equality lemmas without `funext`, and 2-site
    (`X × X`) / 3-site (`X × X × X`) convenience adapters.
 3. **Local Blindness, and Relative-Offset Cosets Proved Separately (`G^{n+1} / Δ(G) ≅ G^n`):**
    `LocalObsInv`, `singleSystemLocalBlindToG`, `relativeOffsets`,
@@ -47,16 +52,13 @@ and holonomy do not use the coset theorems (no other module does). `#[]`, `Init`
    (c) Exit B (Shared Reference Coupling) breaks product-local invariance and restores exact
    separation via `Observation.wideningRefinesSeparates`.
 
-**Scope & compiler caveat (`DE-30`):**
+**Scope & compiler caveat:**
 All theorems hold for arbitrary explicit `GroupStruct` and `CarrierGroupSys` data inside this
 formal model; this module makes no empirical claim about physical or deployed systems.
 Because Lean 4.30 generates default `Nat`-valued `SizeOf` instances (`genSizeOf`/`genSizeOfSpec`)
 for data inductives (`SymVec`, `GroupHolonomyNet`, `NetWalk`), those compiler-synthesized
-definitions are outside the `Init`-free arithmetic reading even though every hand-written
-definition and theorem below carries strictly `#[]` axioms with zero `funext`, `Quot`,
-`Classical`, or `.injEq` usage.
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+definitions lie outside the hand-written `Init`-only fragment (the hand-written definitions and
+theorems use no `funext`, `Quot`, `Classical`, or `.injEq`).
 -/
 
 namespace Dao.Core.Structure.SymmetryComposition

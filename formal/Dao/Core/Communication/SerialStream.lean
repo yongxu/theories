@@ -6,9 +6,11 @@ import Dao.Core.Dissipation.Deadlines
 set_option genInjectivity false
 
 /-!
-# Context-Keyed Serial Streams, Contractive Sync, and Non-Tree Crossing (`Dao.Core.Communication.SerialStream`)
+# Context-Keyed Serial Streams, Contractive Sync, and Non-Tree Crossing
 
-Minimal `0`-axiom `Init`-only formalization of structural separations for serial
+**Main theorem.** `syncedIffJointReset`: two deterministic streams synchronize on a word iff there is a shared target quotient to which both streams reset.
+
+Formalization of structural separations for serial
 operator-stream dynamics and cross-model / staged correspondence:
 1. A context-keyed step matches a key-free step on all words exactly when it ignores its key.
 2. Contractive synchronization (`Synced`) is equivalent to a joint non-injective task-quotient

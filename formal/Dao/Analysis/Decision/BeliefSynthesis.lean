@@ -9,7 +9,7 @@ import Mathlib.Order.FixedPoints
 import Mathlib.Tactic
 
 /-!
-# Partial-Observation Belief Synthesis (`Dao.Analysis.Decision.BeliefSynthesis`)
+# Partial-Observation Belief Synthesis
 
 Proved inside this model:
 **Main theorem.** `winningBeliefIffSafePolicy`: the transition system, the observation map and the
@@ -24,9 +24,8 @@ compatible run inside the guard and never stuck.
   when that reading alone is enough to choose safely (`CanKeep`). `rememberingCanHelp` is a case where
   remembering succeeds and the present reading is not enough.
 
-External assumptions & scope (DE-30):
+Scope:
 - Split from the former `Synthesis.lean` (§5).
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
 - Domain-free Rank-1 substrate (`Dao.Analysis.Decision`).

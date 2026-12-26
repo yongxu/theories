@@ -8,13 +8,14 @@ import Dao.Core.Structure.ZiOperator
 set_option genInjectivity false
 
 /-!
-# Multi-Patch Horizon Atlas & Loop Holonomy (`Dao.Core.Structure.HorizonAtlas`)
+# Multi-Patch Horizon Atlas & Loop Holonomy
+
+**Main theorem.** `twistHolonomyRefutesGlobalSection`: an atlas carrying a `TwistHolonomy` loop
+with no fixed point admits no `GlobalSection`.
 
 **Proved inside this model:** `HorizonAtlas`, `AtlasLocal`, `LocalSection`, `GlobalSection`, `TransportStep`, `HolonomyChain`, `TwistHolonomy`, and Möbius 3-cycle obstruction `twistHolonomyRefutesGlobalSection`.
 
-**External assumptions & scope (`DE-30`):** Pure topological/combinatorial gluing obstruction without `Classical.choice`; constructive chart selection lives in `CoverSite` (`CoveringAndGluing`).
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+**External assumptions & scope:** Pure topological/combinatorial gluing obstruction; constructive chart selection lives in `CoverSite` (`CoveringAndGluing`).
 -/
 
 namespace Dao.Core.Structure.HorizonAtlas

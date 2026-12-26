@@ -10,6 +10,8 @@ set_option autoImplicit false
 /-!
 # When can further inquiry fail at every deadline?
 
+**Main theorem.** `finiteIff`: Over a finite state list with finite outcomes, an inquirer is trapped if and only if no uniform finite deadline suffices.
+
 Use the questioner's information states, including permissions, remaining
 resources and any history needed for the next choice. G must say when the
 available evidence settles the question. Every admissible reply, including

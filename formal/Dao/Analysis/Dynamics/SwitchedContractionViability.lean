@@ -6,7 +6,9 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic
 
 /-!
-# Switched Contraction, Equivariant Feedback & Sylvester Conditioning (`Dao.Analysis.Dynamics.SwitchedContractionViability`)
+# Switched Contraction, Equivariant Feedback & Sylvester Conditioning
+
+**Main theorem.** `switchedContractionViabilityCert`: per-mode contraction with jump factor `μ ≥ 1` and dwell time `D` satisfying the ball-return inequality certifies viability of the switched process.
 
 Rank-1 Mathlib `extension` module (one-way import into Rank-0 `Dao.Core.*` +
 `Dao.Analysis.Dynamics.ContractionAndTracking`), proving three structural theorems:
@@ -42,9 +44,8 @@ Rank-1 Mathlib `extension` module (one-way import into Rank-0 `Dao.Core.*` +
      and one example without dwell time: if the state doubles at every
      switch, it leaves every bound (`fastSwitchingRefutesViability`).
 
-## Scope & Honesty (`DE-30`)
+## Scope & Honesty
 
-- Standard Mathlib axioms only (`0 sorryAx`).
 - The numerical reference values `0.0028` (QuadTank) and `0.15` (Henson–Seborg CSTR `dt = 0.15`)
   in `cstrVsQuadTankConditioningRatio` are external experimental parameters recorded as hypotheses/
   constants, not derived from physical PDEs inside Lean (`验 ⊭`).

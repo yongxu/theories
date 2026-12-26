@@ -6,6 +6,8 @@ set_option genInjectivity false
 /-!
 # How does a sign become shared, and what is lost when it does?
 
+**Main theorem.** `shareableIffInUse`: talk over a finite group can make a sign everyone's for a meaning iff someone already uses that sign for it.
+
 Each party has a sign for each meaning, and the meanings are the same for all. In one hearing, a
 hearer may take over the speaker's sign for a meaning it already knows. That is all talk does here.
 Where talk is said to reach everyone, the parties are given in one finite list.
@@ -31,7 +33,7 @@ or when the order of hearing is left open, whichever order comes (`talkIsEvenHan
 `eitherOrderSettles`).
 Nothing here says that such a process prefers one kind of sign to another.
 
-From the archived `Becoming.SharedCodes` (tag `archive/v1-final`), restated on `Reach` and
+From the archived Becoming.SharedCodes (tag `archive/v1-final`), restated on `Reach` and
 `Invariant`. `separableIff`, `talkCarriesTexts`, `readableIff`, `thirdSignSettles`,
 `talkIsEvenHanded` and the symmetry of `majority` were not proved there.
 -/

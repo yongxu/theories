@@ -3,6 +3,8 @@ import Dao.Analysis.Probability.Coding
 /-!
 # What does an exclusion measurement force on the preparation?
 
+**Main theorem.** `nCopyBound`: any `n`-copy exclusion measurement within preparation TV `δ` and output TV `ε` forces `overlap (μ false) (μ true) ^ n ≤ card B * (δ + ε)`.
+
 Finite version of the PBR argument in the archived `PBRTheorem`, `MeasurePBR` and
 `RelaxedPBR` (CFP6–8). A single response kernel reads the joint state, without access
 to the preparation label. For every outcome at least one preparation forbids it.

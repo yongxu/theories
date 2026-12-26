@@ -6,9 +6,11 @@ import Dao.Core.Communication.SerialStream
 import Dao.Core.Communication.CrossModelTransfer
 
 /-!
-# Nondeterministic, Noisy, and Deadline-Bounded 1D Serial Sync (`Dao.Core.Communication.NondetSerialSync`)
+# Nondeterministic, Noisy, and Deadline-Bounded 1D Serial Sync
 
-Strict `0`-axiom `Init`-only (`#[]`, zero `.injEq` `propext` exemption) Rank-0 lift of
+**Main theorem.** `relSyncedOnIffJointBeliefReset`: two nondeterministic peers synchronize over a word iff there is a shared target to which both belief sets reset without dead branches.
+
+Lift of
 1D serial synchronization (`Dao.Core.Communication.SerialStream`) to nondeterministic, locally noisy,
 deadline-bounded domains and pre-decision probe exposure:
 

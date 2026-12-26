@@ -6,6 +6,8 @@ set_option autoImplicit false
 /-!
 # Before the first shock, and between two shocks
 
+**Main theorem.** `recoveryIff`: Under the isolating-shock hypothesis, persistence after preparation reduces to the stated reachability condition between shocks.
+
 A local edge means the descendant is actually produced. A parent that can
 stay present needs a self edge. All of a parent's edges are realized at
 once, with no common capacity constraint. The shocks do not announce

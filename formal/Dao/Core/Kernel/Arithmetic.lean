@@ -1,16 +1,13 @@
 /-!
-# Constructive `0`-Axiom `Init`-Only Arithmetic & List Toolkit (`Dao.Core.Kernel.Arithmetic`)
+# Constructive Arithmetic and List Toolkit
 
-Distilled from:
-- `Becoming.Prelude` (`fd3b1e5c66`)
-- `Becoming.CoreHelpers` (`fd3b1e5c66`)
-- `WorldModelLanguage.MetaPolarity` (`032f51f42b`)
+Distilled from earlier prelude, core-helper, and polarity-helper modules.
+
+**Main theorem.** `revisitsWithin`: any function mapping `0..l.length` into a list `l` revisits some value at two indices `i < j ≤ l.length`.
 
 Provides constructive `Nat` cancellation, subtraction, division, `min`/`max`, `Int` distance and
 triangle inequality helpers, universe-polymorphic `List`/`total`/`steps`/`Distinct` combinators,
-pigeonhole (`revisitsWithin`), stretch balances, and powers
-(`natPow`) with strictly `#[]` axioms (`0` `propext`,
-`0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`).
+pigeonhole (`revisitsWithin`), stretch balances, and powers (`natPow`), built over `Init` only.
 -/
 
 namespace Dao.Core.Kernel.Arithmetic

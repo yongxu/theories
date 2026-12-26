@@ -3,6 +3,8 @@ import Dao.Analysis.Probability.Recovery
 /-!
 # What did an update leave for a later observer?
 
+**Main theorem.** `lossSplit`: KL divergence lost upon delivering `v` decomposes exactly into what revealing trace `t` restores and the residual loss unrecovered by the pair `(v, t)`.
+
 For a finite source, let v be the delivered state and t a trace. The evidence
 lost on delivery splits exactly into what reading that trace would restore and
 what even the pair cannot recover. Relative entropy is in nats. Domination is

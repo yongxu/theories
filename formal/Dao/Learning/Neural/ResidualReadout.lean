@@ -5,6 +5,10 @@ import Mathlib.Logic.Function.Basic
 /-!
 # When can a preserved difference become visible?
 
+**Main theorem.** `preservesDifferenceIffResidual`: a map `R` preserves differences within every fiber of readout `C` if and only if it has residual form `R x = x + F (C x)` for some `F : O → S`.
+
+**Main theorem.** `sameAllIffPeriod`: under full additive translations, two states are behaviorally indistinguishable under readout `C` if and only if their difference `x - y` is a period of `C`.
+
 A residual write is a right translation on each fibre of the current readout.
 Its representation says nothing about the implementation of the update.
 We use exact addition. Rounding or clipping requires a separate argument.

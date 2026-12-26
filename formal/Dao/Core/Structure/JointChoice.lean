@@ -11,6 +11,12 @@ answer per coordinate, including across different possible worlds. A task
 checks those answers and records an effect. Only the declared coordinates
 can matter. Effects can be one-off costs, or bills in chronological order.
 This concerns one common plan, not arbitrary recombinations of permissions.
+
+**Main theorem.** `joinIff`: projecting a joined task to `K` factors through the offers of the two
+parts exposed on `K` together with their `Shared` coordinates.
+**Main theorem.** `allPartnersIff`: replacing `T` by `U` preserves affordability with every partner
+whose overlap lies inside `K` if and only if no `K`-exposed assignment becomes more expensive or
+impossible.
 -/
 namespace Dao.Core.Structure.JointChoice
 

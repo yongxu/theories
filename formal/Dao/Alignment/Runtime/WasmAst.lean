@@ -5,17 +5,19 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# WASM 1.0 Integer-Only AST (`Dao.Alignment.Runtime.WasmAst`)
+# Integer-only WebAssembly 1.0 abstract syntax
+
+**Main definition.** `WModule`: Representation of a zero-import, integer-only WebAssembly 1.0 module with types, functions, exports, and initial memory pages.
 
 **Proved inside this model:**
 Defines the zero-import, zero-float WebAssembly 1.0 integer-only AST (`WValType`, `WBlockType`,
 `WFuncType`, `WInstr`, `WFunc`, `WExportDesc`, `WExport`, `WModule`).
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Covers the integer-only subset of WASM 1.0 needed by the verified verdict compiler (no floats,
 no imports, no mutable globals or indirect calls).
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`); zero dependency on `VerdictKernel`.
+**Contract:** `Init`-only; zero dependency on `VerdictKernel`.
 -/
 
 namespace Dao.Alignment.Runtime.WasmAst

@@ -7,6 +7,8 @@ import Dao.Core.Communication.LocalRegeneration
 /-!
 # What needs to travel between two readers?
 
+**Main theorem.** `protocol`: a decoder from one reader's record and the other's message achieves selective repair iff the message separates every pair sharing a record with opposite recovery outcomes.
+
 One local update on the integer line produces the following contrasts.
 
 * Even every future passive central reading fails to distinguish two reachable states.

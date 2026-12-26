@@ -6,7 +6,13 @@ import Dao.Core.Structure.CoupledWeb
 set_option genInjectivity false
 
 /-!
-# The Macro Unit of a Coupled Web, with a Frame (`Dao.Core.Structure.MacroUnit`)
+# The Macro Unit of a Coupled Web, with a Frame
+
+**Main theorem.** `webMacroKernel`: under `ExactHorizon`, `PooledBudget`, and `LocalStepsGlue`,
+the live viability kernel of a reading guard on `macroProcess W` coincides with the live viability
+kernel on `gluedProcess W` above the floor.
+**Main theorem.** `webMacroBody`: under the same three premises, `(triple W g).AsWhole` holds and
+its body is the set of states above the floor in the viability kernel of `g ∘ macroHorizon`.
 
 `CoupledWeb.CoupledZiWeb` has no field that ties its atlas to its moves: `toMacroZi` steps when a
 move is allowed and the atlas has *some* global section, a statement that mentions neither the

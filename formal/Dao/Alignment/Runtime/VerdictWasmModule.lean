@@ -14,11 +14,13 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Verified Zero-Import, Zero-Float WASM32 Verdict Compiler & Refinement (`Dao.Alignment.Runtime.VerdictWasmModule`)
+# Compiled WASM verdict module and refinement theorems
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + the imported `Dao.Alignment.Runtime.*`
+**Main theorem.** `verifiedVerdictWasm_refines_evalVerdict`: Executing the compiled WASM verdict module on valid bounded requests refines `evalVerdict`.
+
+Built on (`Init` + `Dao.Core.*` + the imported `Dao.Alignment.Runtime.*`
 ONLY; zero `Mathlib`, zero `Dao.Analysis`, zero `IO`, zero `UInt64`, zero `deriving`, zero
-`omega`/`simp`, zero `sorry`/`axiom`) verified compiler from `Dao.Alignment.Runtime.VerdictKernel` to
+`omega`/`simp`, no `sorry`) verified compiler from `Dao.Alignment.Runtime.VerdictKernel` to
 executable zero-import, zero-float WASM 1.0 bytecode (`WasmCodec.encodeModule`):
 
 1. **All 17 Scalar Kernel Functions (`dominant_target_idx` .. `bitmap_airgap_ok`)**: compiled to

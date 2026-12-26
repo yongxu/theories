@@ -8,10 +8,12 @@ set_option genInjectivity false
 
 /-!
 # Exit Obligations, Recursive-Source Indistinguishability, and Custody Deterrence
+
+**Main theorem.** `jointlyFundableDeterrenceExact`: When exit reserves and audit costs are already covered, a deterring stake is fundable if and only if the remaining available wealth suffices.
 (`Dao.Alignment.Theory.ExitObligationAndEscape`)
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` ONLY, `set_option genInjectivity false`,
-zero `funext`, zero `propext`, zero `Classical`, zero `Quot.sound`, zero `sorry`) restatement,
+Built on (`Init` + `Dao.Core.*` only, `set_option genInjectivity false`,
+zero `funext`, zero `Classical`, no `sorry`) restatement,
 mostly with parameters in place of fixed constants, of the three discrete kernels recovered from `archive/v1-final:experiments/market-generativity/meta-attractor/`:
 
 ## Part I — Parameterized Recursive-Source Indistinguishability & Escape-Budget Walls
@@ -52,14 +54,14 @@ and **stays open**: this part only writes out what follows if the obligation exc
 Restates the parameterized section of `CorrectionCommitment.lean`:
 * `Margin`, `largerStakePreservesMargin`, `implementableStakeIffAvailable`,
   `noDiscriminationNoDeterrence`, `jointlyFundableDeterrenceExact`.
-* `internalTransfersDoNotDeter` (pure `#[]` `Int` algebra via `Dao.Core.Kernel.Arithmetic`)
+* `internalTransfersDoNotDeter` (pure `Int` algebra via `Dao.Core.Kernel.Arithmetic`)
   and `lostCustodyRestoresHarmfulIncentive`: collusive custody cancels internal confiscations
   and destroys deterrence.
 * `falsePositivesBreakParticipation` and `falsePositivesForceParticipationFailure`: if
   `compliantPayoff * (badHits - goodHits) ≤ goodHits * gain` and `0 < goodHits < badHits`, every
   deterring stake leaves both compliance and non-compliance worse than abstaining.
 
-## Scope boundary (`DE-30`)
+## Scope boundary (scope limit)
 * **Proved here:** conditional discrete theorems over explicit parameterized states and laws.
 * **Not proved here:** empirical parameter calibration, stochastic equilibria, or causal
   identification of real-world platform return paths from observational data alone. The evidence
@@ -74,7 +76,7 @@ open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Boundaries
 
-/-! ## 0. Zero-Axiom `Nat` & `Int` Helpers -/
+/-! ## 0. `Nat` & `Int` Helpers -/
 
 private theorem natMinMonoRight {c a b : Nat} (hab : a ≤ b) : natMin c a ≤ natMin c b :=
   leNatMin (natMinLeLeft c a) (Nat.le_trans (natMinLeRight c a) hab)

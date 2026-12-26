@@ -9,12 +9,15 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Quarter-Turn Systems & Gaussian Integers (`Dao.Core.Number.ComplexGenesis`)
+# Quarter-Turn Systems and Gaussian Integers
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+**Main theorem.** `quadStockBehEqIffCoordEqOfReach`: on states reachable in the coordinate-free four-pocket carrier `quadStockSys`, behavioral equivalence holds exactly when net displacements in `ℤ[i]` coincide.
 
-This module gives a strictly `#[]`-axiom (`Init`-only, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`, zero `.injEq`, zero `sorry`, zero `omega`, zero Mathlib) Lean 4
+**Main theorem.** `phaseFourRegimeQuotients`: on `PhaseWalk`, compares the behavioral quotients of four operation regimes (step-only collapse, 2-cycle flip staying 1D without half-inversion, full 4-cycle `ℤ[i]`, and tag/order-query breakage).
+
+## Honest Scope, Assumptions & Boundaries
+
+This module gives a constructive (`Init`-only, without Mathlib, `Quot`, `funext`, `.injEq`, `sorry`, or `omega`) Lean 4
 formalization of quarter-turn systems. The laws of §1 take as given a turn whose fourth power is the
 identity, a unit step that two turns reverse, and questions that see only the origin. On the
 carriers of §2, two states (axis-reduced ones, for `QuadStock`) are behaviorally equal exactly when
@@ -100,7 +103,7 @@ honestly that (a) imported modules (`Observation`, `Fixpoint`, `NumberGenesis` �
 defaults (`true`), so compiler-generated `SizeOf` declarations exist for data inductives, and
 `collectAxioms` does not exclude those.
 
-**Assumed / Not Proved (`DE-30`):**
+**Assumed / Not Proved:**
 - The inductive carriers `Stock TreeTag` / `QuadStock TreeTag` / `PhaseWalk TreeTag`, explicit
   `origin`, `step`, `turn` signature, and tag-blind emptiness observation policy are formal
   mathematical inputs; they do not derive physical space, chirality, or quarter-turn symmetry from
@@ -130,7 +133,7 @@ open Dao.Core.WenSemantics.DifferentialRing
 
 universe u v w
 
-/-! ## §0. Generic Zero-Axiom Helpers -/
+/-! ## §0. Generic Constructive Helpers -/
 
 private theorem falseNeTrue : false ≠ true :=
   fun h => Eq.subst (motive := fun b => Bool.casesOn b False True) h.symm trivial

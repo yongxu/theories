@@ -3,7 +3,9 @@ import Dao.Core.Kernel.Unit
 set_option genInjectivity false
 
 /-!
-# A Unit Whose Guard Can Be Lost (`Dao.Core.Models.LosableUnit`)
+# A Unit Whose Guard Can Be Lost
+
+**Main theorem.** `poolLevels`: in the four-level hierarchy of `JointKernel.fourLevels`, the body, `ViabilityKernel (KnowsAlways)`, and `KnowsAlways` coincide at `{high, low}`, while `ViabilityKernel` strictly includes `lull` (which shares a reading with doomed `ebb`).
 
 The two literal units already in the library leave out what makes a `Unit.ZiCore` worth having.
 On `Dao.Core.Models.LandedCatch` the body holds neither starting point; on `Dao.Core.Models.LivingUnit` the guard
@@ -54,9 +56,8 @@ argument, not a theorem.
 
 What it does not show. The draining states are not reachable from the seed (no step leads from
 cycling to draining), so the body is never left; the unit is a mechanism sample on a finite carrier
-and says nothing about any `CoupledZiWeb`. Everything here is proved with strictly `#[]` axioms
-over the standard theory of knowledge and time on a transition system; no new mathematics is
-claimed.
+and says nothing about any `CoupledZiWeb`. Everything here is built over the standard theory of
+knowledge and time on a transition system; no new mathematics is claimed.
 -/
 
 namespace Dao.Core.Models.LosableUnit

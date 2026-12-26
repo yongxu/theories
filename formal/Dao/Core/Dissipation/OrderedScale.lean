@@ -7,13 +7,13 @@ import Dao.Core.Kernel.Fixpoint
 set_option genInjectivity false
 
 /-!
-# Ordered Scales & Discrete Dissipative Open Systems (`Dao.Core.Dissipation.OrderedScale`)
+# Ordered Scales & Discrete Dissipative Open Systems
+
+**Main theorem.** `neutralPairGfpViability`: over a right-cancellative ordered scale, a discrete dissipative system whose allowed inputs never exceed its outputs keeps any guard containing a storage sublevel `R` viable (`Gfp` and all traces).
 
 **Proved inside this model:** Preordered additive scales (`OrderedScale`, `natOrderedScale`, `RightCancellative`, `Interchange`), `DiscreteDissipative`, `neutralPairGfpViability`, `Network`, `cyclicPairDissipativeInvariant`, and transplanted non-cancellative witness `boolOrScale` / `boolOrScaleNotRightCancellative`.
 
-**External assumptions & scope (`DE-30`):** Discrete monoid-ordered quantities only; continuous dissipation lives in `Dao.Analysis.Geometry`.
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+**External assumptions & scope:** Discrete monoid-ordered quantities only; continuous dissipation lives in `Dao.Analysis.Geometry`.
 -/
 
 namespace Dao.Core.Dissipation.OrderedScale

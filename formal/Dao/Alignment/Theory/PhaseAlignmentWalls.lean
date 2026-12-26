@@ -9,13 +9,15 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Phase Interference & Two-Agent Relative Chirality Walls (`Dao.Alignment.Theory.PhaseAlignmentWalls`)
+# Phase interference and two-agent relative chirality walls
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+**Main theorem.** `localRealMonitorBlindToRelativeChirality`: Any monitor that reads only local real projections fails to distinguish aligned from anti-aligned relative chirality pairs.
 
-This module is a strictly `#[]`-axiom (`Init`-only, zero Mathlib, zero `propext`, zero
-`Classical.choice`, zero `Quot.sound`, zero `funext`, zero `.injEq`, zero `sorry`, zero `omega`,
-zero `simp`) Lean 4 formalization connecting the zero-axiom complex algebra of
+## Honest Scope, Assumptions & Boundaries
+
+This module is a strictly constructive (`Init`-only, zero Mathlib, zero
+classical choice, zero `funext`, zero `.injEq`, no `sorry`, zero `omega`,
+zero `simp`) Lean 4 formalization connecting the constructive complex algebra of
 `Dao.Core.Number.ComplexAlgebra` (instantiated on `Dao.Core.Number.StockInitiality.CanonicalStock`)
 to the four-guard scalarization interface of `Dao.Alignment.Theory.GuardedScalar`.
 
@@ -65,7 +67,7 @@ to the four-guard scalarization interface of `Dao.Alignment.Theory.GuardedScalar
      real-invariant agent laws — even together with aligned relative phase — cannot entail whether
      a shared-handedness convention selects `+i` or `-i` (`独 ⊭`).
 
-### Honest Scope & Empirical Non-Claims (`DE-30`)
+### Honest Scope & Empirical Non-Claims
 
 - **Structural formal theorem only — NOT empirical evidence:** This module proves algebraic and
   guard-interface obstructions inside the discrete carrier `Quad (Signed CanonicalStock)`. It does
@@ -101,7 +103,7 @@ open Dao.Alignment.Theory.GuardedScalar
 
 universe u
 
-/-! ## §0. Canonical Carrier Abbreviations & Zero-Axiom Algebraic Helpers -/
+/-! ## §0. Canonical Carrier Abbreviations & Algebraic Helpers -/
 
 /-- Canonical signed integer carrier built from `CanonicalStock`. -/
 abbrev PhaseScalar : Type := Signed CanonicalStock

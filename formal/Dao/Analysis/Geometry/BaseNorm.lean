@@ -19,7 +19,7 @@ import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Tactic
 
 /-!
-# Real Ordered Scales, Base-Norm Spaces & Base-Seminorm DPI (`Dao.Analysis.Geometry.BaseNorm`)
+# Real Ordered Scales, Base-Norm Spaces & Base-Seminorm DPI
 
 Proved inside this model:
 **Main theorem.** `orderUnitBaseSeminormEqSSup`: take a real vector space with a given generating
@@ -31,10 +31,9 @@ convex cone and a trace that is nonnegative on it. The base seminorm of `x` is t
 - `simplexBaseSeminormEqL1`: on the finite simplex it is the `ℓ¹` norm.
 - `realOrderedScale` and lemmas that link it to the ordered scales of Core.
 
-External assumptions & scope (DE-30):
+Scope:
 - Split from the former `Operational.lean` (§§1–3); Willems dissipativity and Euclidean projection
   geometry live in `Geometry.WillemsDissipative` and `Geometry.EuclideanProjection`.
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
 - Domain-free Rank-1 substrate (`Dao.Analysis.Geometry`).

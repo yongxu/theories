@@ -9,13 +9,17 @@ import Dao.Core.Structure.SurgicalIntervention
 set_option genInjectivity false
 
 /-!
-# Carrier–Group Factorization (`归 ∘ 契 ∘ 属`), Vertical Chaining & Atom Separations (`Dao.Core.Structure.GroupFactorization`)
+# Carrier–Group Factorization (`归 ∘ 契 ∘ 属`), Vertical Chaining & Atom Separations
 
-Distilled from `WenLi.GroupFactorization`, reusing
+**Main theorem.** `equivMapImageFactorization`: every equivariant map factors as `Shu ∘ Qi ∘ Gui`
+through its kernel coimage and image, with `Gui` realizing `KerRel`, `Qi` a setoid bijection onto
+`Img f`, and `Shu` an injective inclusion.
+**Main theorem.** `kerClosedIffGuiDescent`: a source predicate descends along `f.onState` if and
+only if it is constant on `KerRel f` equivalence classes.
+
+Distilled from the earlier WenLi.GroupFactorization module, reusing
 `Dao.Core.Kernel.{Observation, Fixpoint, Boundaries}`, `Dao.Core.Dissipation.OrderedScale` and
-`Dao.Core.Structure.{Carrier, SurgicalIntervention}`
-directly (`0` axioms, `Init`-only; no `Quot`, no
-`funext`, no `Classical.choice`).
+`Dao.Core.Structure.{Carrier, SurgicalIntervention}` directly (`Init`-only; no `Quot` or `funext`).
 
 Terminology follows the zero-legacy canon (`04c`): `域` for carrier space $X$, `群` for symmetry
 group $G$ (`群作于域`), `蕴` for preimages $p^{-1}(b)$ (`同蕴 / 闭蕴 / 裂蕴`), `不逾` inside `量`

@@ -3,6 +3,8 @@ import Dao.Analysis.Decision.InformationGap
 /-!
 # What does a listener get wrong, and which part can the listener see?
 
+**Main theorem.** `threeParts`: a listener's expected log loss decomposes exactly into irreducible source uncertainty (`undecided`), channel loss (`gap`), and belief mismatch (`misread`).
+
 A source `x` is drawn from `μ`. What follows is drawn from `P x`. A message is drawn from `K x`. A
 listener who gets message `y` expects what follows to be drawn from `q y`. The loss is the average
 surprise at what does follow, in nats.

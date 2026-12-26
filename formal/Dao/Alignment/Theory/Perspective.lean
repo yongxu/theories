@@ -7,6 +7,8 @@ set_option autoImplicit false
 /-!
 # Predicting agreement, bringing it about, and recovering a position
 
+**Main theorem.** `coordinateIffPath`: Given a consistent log, a single move guarantees agreement between two positions if and only if they are connected by a path in the log graph.
+
 One encounter starts from two Boolean positions. We can ask whether they
 agree. Both parties may respond, even simultaneously. A reply in the earlier
 log compares two positions *before* this encounter. It is not a measurement

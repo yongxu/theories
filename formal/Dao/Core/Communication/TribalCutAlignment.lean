@@ -9,7 +9,9 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# When Two Partitions Translate Into Each Other (`Dao.Core.Communication.TribalCutAlignment`)
+# When Two Partitions Translate Into Each Other
+
+**Main theorem.** `operationalEquivCoarsestAlignedCut`: any realization of operational equivalence is outcome-sound, factors uniquely through every section-backed outcome-sound partition, and yields a unique mutual bijection between any two section-backed realizations.
 
 `Dao.Core.Communication.SharedSigns` assumes a pre-aligned shared meaning type `M` common to all
 parties. This module assumes one shared world and one shared outcome function instead. The
@@ -19,7 +21,7 @@ setting: two tribes `A, B` inhabit a shared world `W` with
 pre-aligned meaning type, no naming oracle) and interact solely through a joint operational outcome
 function `outcome : W → ActA → ActB → Out`.
 
-Main results (strictly `#[]` zero-axiom `Init` + `Dao.Core.*` only, zero `.injEq`, zero `funext`):
+Main results:
 1. `operationalEquivCoarsestAlignedCut`:
    Which partitions decode the outcome, and when two of them translate into each other:
    - `CanDecodeOutcome outcome q ↔ ∀ w₁ w₂, q w₁ = q w₂ → OpEquiv outcome w₁ w₂` (section-backed);

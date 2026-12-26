@@ -7,6 +7,8 @@ set_option autoImplicit false
 /-!
 # How often must an explanation of successive choices change?
 
+**Main theorem.** `exactChanges`: When pointwise feasibility holds and interval feasibility is decidable, the minimum number of evaluation changes equals the maximum size of an incompatible interval packing.
+
 Time runs from 0 through n. The admissible evaluations form a type V fixed
 before interpreting the record. At each time, `fits t v` says that v would
 explain that choice given the alternatives and information available then.

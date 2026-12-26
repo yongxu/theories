@@ -16,14 +16,16 @@ set_option autoImplicit false
 set_option backward.match.sparseCases false
 
 /-!
-# Conditional Generational Followability (`被 follow`) vs Rigid Dogma & Opaque Success (`Dao.Alignment.Theory.GenerationalHandoff`, Q15)
+# Conditional generational followability under regime shifts
 
-Strict `#[]` zero-axiom (`set_option genInjectivity false`, zero `Mathlib`, zero `propext`,
-zero `Classical`, zero `Quot.sound`, zero `sorry`, zero `.injEq` exemption) formalization of
+**Main theorem.** `followableHarmonyPreservesHandoffViability`: Under the followability conditions, generational handoffs preserve viability across admissible regime shifts.
+
+Constructive (`set_option genInjectivity false`, zero `Mathlib`,
+zero `Classical`, no `sorry`, zero `.injEq` exemption) formalization of
 conditional generational followability (`Q15`,
 `docs/design/operator-fiber-full-picture/03-harmony-music-and-living-practice.md`,
 `Dao.Core.Kernel.Handoff`) across generational handoffs `G₀ → G₁ → ... → G_k` and regime shifts,
-together with honest `DE-30` counter-regimes where `FollowableHarmony` loses and the
+together with counter-regimes where `FollowableHarmony` loses and the
 `独 ⊭` normative boundary.
 
 ## Architecture & Anti-过家家 Discipline
@@ -34,7 +36,7 @@ reads the premise fiber **after** the shift. The old artifact alone need not rev
 mode. Whether the system can afford to revise and replenish is a separate question.
 
 1. **Part I — Public Handoff Artifact, Followability (`F1–F5`) & Comma-Sharing Arithmetic:**
-   - Exact `#[]` arithmetic `F5` Comma-Sharing theorems (`minimaxDiscrepancyLowerBound`,
+   - Exact arithmetic `F5` Comma-Sharing theorems (`minimaxDiscrepancyLowerBound`,
      `wolfFifthConcentrationBreachesCap`, `balancedCommaPreservesCap`).
    - Models `RigidDogma` (fixed prescription, zero revision port, zero slack tax),
      `OpaqueSuccess` (`G₀` uses private state `privKey`, exports compressed surface output only),
@@ -54,7 +56,7 @@ mode. Whether the system can afford to revise and replenish is a separate questi
      and a recovery path from every reachable state.
    - `harmonyTraceForShifts`: each prescribed finite sequence of budgeted shifts occurs in
      order on a legal trace ending ready for another handoff.
-3. **Part III — Honest Counter-Regimes Where `FollowableHarmony` Loses (`DE-30`):**
+3. **Part III — Honest Counter-Regimes Where `FollowableHarmony` Loses (scope limit):**
    - `followableTaxLosesStationaryRace`: in a stationary regime without shift/handoff,
      `RigidDogma` and `OpaqueSuccess` strictly dominate `FollowableHarmony` by cumulative
      `tax * t`.
@@ -1092,7 +1094,7 @@ theorem followableHarmonyPreservesHandoffViability (p : WorldParams) (hH : Follo
   obtain ⟨w, t, hTr, _, hGen, hRec⟩ := harmonyTraceForShifts p hH hRec₀ shifts hBounds
   exact ⟨w, t, hTr, hGen, hRec⟩
 
-/-! ## Part III: Honest Counter-Regimes Where `FollowableHarmony` Loses (`DE-30`) -/
+/-! ## Part III: Honest Counter-Regimes Where `FollowableHarmony` Loses (scope limit) -/
 
 /-! ### 1. Stationary Race Loss by Cumulative Tax (`tax * t`) -/
 

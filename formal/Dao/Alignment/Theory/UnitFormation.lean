@@ -19,6 +19,8 @@ set_option genInjectivity false
 /-!
 # Rival mechanisms with one trace, and when a count is not enough
 
+**Main theorem.** `scalarRewriteCannotHealUnitSplit`: No rewrite and readout acting on the scalar count alone can repair the split once the hidden distinction matters.
+
 (`Dao.Alignment.Theory.UnitFormation`)
 
 **Proved inside this model:**
@@ -27,10 +29,10 @@ set_option genInjectivity false
 probe followed by a chosen recovery protocol, and cases where recovery fails. The added state is
 imposed from outside; no step of the process reaches it. **Zero `NumberGenesis` import.**
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Discrete finite-state process model; does not derive physical costs or empirical transition laws.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`).
+**Contract:** `Init`-only.
 -/
 
 namespace Dao.Alignment.Theory.UnitFormation

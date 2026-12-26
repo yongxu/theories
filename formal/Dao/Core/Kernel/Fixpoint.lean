@@ -5,13 +5,13 @@ import Dao.Core.Kernel.Observation
 set_option genInjectivity false
 
 /-!
-# Impredicative Fixed Points & Viability Kernels (`Dao.Core.Kernel.Fixpoint`)
+# Impredicative Fixed Points & Viability Kernels
+
+**Main theorem.** `kernelIffGfp`: `ViabilityKernel` coincides with the greatest fixed point `Gfp` of `guardBoxOp`.
 
 **Proved inside this model:** Knaster-Tarski greatest/least fixed points (`Gfp`, `Lfp`), guarded box operator, `BestSound`, `ViabilityKernel`, `lfpBoxNonrecurrent`, and transplanted witnesses `gfpRejectsStepOutState` and `natLtLfpNonrecurrentWitness`.
 
-**External assumptions & scope (`DE-30`):** Carrier-polymorphic predicates over `Process`; no metric/real structure or normative claims.
-
-**Contract:** `#[]` strict `prelude` + `Init.Data.List.Basic` | `Tier 1 Spine`
+**External assumptions & scope:** Carrier-polymorphic predicates over `Process`; no metric/real structure or normative claims. Built over `prelude` + `Init.Data.List.Basic`.
 -/
 
 namespace Dao.Core.Kernel.Fixpoint

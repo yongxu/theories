@@ -11,14 +11,16 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Model-External Blindspots & Interactive Boundary Learning Under Survivable Cost & Verifiable Restoration (`Dao.Alignment.Theory.OpenBoundaryDiscovery`)
+# Model-external blindspots and interactive boundary learning
 
-## Honest Scope & `DE-30` Distinction
+**Main theorem.** `triageBeatsSpotCheckCounts`: Under the two-stage triage parameters, informative triage strictly improves true-positive detection over unguided spot-checking.
 
-This strictly `#[]`-axiom (`Init` + `Dao.Core.{Kernel.{Observation,Fixpoint,Boundaries,FiniteLog},
+## Honest Scope & Model Distinction
+
+This strictly constructive (`Init` + `Dao.Core.{Kernel.{Observation,Fixpoint,Boundaries,FiniteLog},
 Models.LandedCatch,Structure.OpenCarrierDynamics}` + `Dao.Alignment.Theory.LayeredAntiCapture`
-ONLY; zero Mathlib, zero `Lean`, zero `propext`,
-zero `Classical.choice`, zero `Quot.sound`, zero `funext`, zero `.injEq`, zero `sorry`,
+ONLY; zero Mathlib, zero `Lean`,
+zero `funext`, zero `.injEq`, no `sorry`,
 zero `native_decide`) module proves:
 
 ### Part I · Model-External Blindspots & Contestation-Channel Atrophy (`验 ⊭`)
@@ -75,7 +77,7 @@ zero `native_decide`) module proves:
    - `underfundedBearerTakesHarmWitness` proves that an underfunded bearer still suffers
      `breachDamage` and `unheardHarms = 1` without excluding the breach.
    - `reversibleProtestBoundaryRefinement`, `unobjectedSafeInteriorPreserved`, and
-     `conflictingBearersNotEntailedByDynamics` remain strictly `#[]`.
+     `conflictingBearersNotEntailedByDynamics` remain strictly .
 
 ### Part III · Breaking Assumptions A3, A1, and A2 (Stage 1)
 1. **A3 — Checking a supplied restoration promise without `TrueFloor`:**
@@ -171,7 +173,7 @@ open Dao.Core.Kernel.FiniteLog
 
 universe u v w
 
-/-! ## 0. Zero-Axiom Boolean & Arithmetic Helpers -/
+/-! ## 0. Boolean & Arithmetic Helpers -/
 
 private theorem boolFalseNeTrue : false ≠ true := fun h => Bool.noConfusion h
 private theorem boolTrueNeFalse : true ≠ false := fun h => Bool.noConfusion h
@@ -1489,7 +1491,7 @@ theorem reversibleProtestBoundaryRefinement {S : Type u}
        hRes.2 s hs hFin⟩,
     fun ⟨hb, hf⟩ => hSafeKeep s hb hf⟩
 
-/-! ### Part II.3 · Honest `DE-30` & `独 ⊭` Boundaries -/
+/-! ### Part II.3 · Honest scope limits & `独 ⊭` Boundaries -/
 
 private def decEqBool : ∀ a b : Bool, Decidable (a = b)
   | false, false => isTrue rfl
@@ -4079,7 +4081,7 @@ matched equal-audit and equal-total-budget random spot-checking, single-stage un
 and witness-gated (`CredSound`) flags.
 
 All Stage-1 and Stage-2 definitions are strictly **non-oracle** (zero `TrueSafe`/`decSafe`).
-All arithmetic uses pure `Nat` cross-multiplication with zero axioms (`#[]`). -/
+All arithmetic uses pure `Nat` cross-multiplication with . -/
 
 section TriageFunnel
 

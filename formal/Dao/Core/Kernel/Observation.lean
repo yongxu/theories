@@ -5,20 +5,18 @@ import Dao.Core.Kernel.Unfolding
 set_option genInjectivity false
 
 /-!
-# Modal Observation, Indistinguishability Bus, Hidden-Stock Floors & Write-Graph Cuts (`Dao.Core.Kernel.Observation`, P1 观与盲)
+# Modal Observation, Indistinguishability Bus, Hidden-Stock Floors & Write-Graph Cuts (P1 观与盲)
 
-Distilled from:
-- `Becoming.Kernel.Modal` (`b35115c38f`)
-- `Becoming.Optimum.Base` (`76b0c76149`)
-- `Becoming.ClosedCapture` (`fb3fdb6313`)
-- `AlignmentFrontiers.WriteGraphAndCausalCommit` (`62c2670281`)
+Distilled from earlier modal-kernel, optimum-base, closed-capture, and write-graph modules.
+
+**Main theorem.** `agreeRefutesClosedCert`: whenever two points agree under `Agree` and split a property, no `Agree`-closed certificate is both sound and complete for that property.
 
 Unifies relational modal box/closure (`Box`, `Closed`), the indistinguishability bus (`FiberSplit`,
 `agreeRefutesClosedCert`, `wideningRefinesSeparates`), exact summaries (`ExactSummary`,
 `exactSummaryIffFibers`), un-coupled hidden-stock floors (`Exceeds`, `Rising`, `Room`, `Frontier`,
 `optimaLackOfBound`, `optimumEndsBeyond`), closed-capture self-sealing locks (`Unread`, `paced`,
 `Locked`, `lockedStays`), and backward provenance write-graph cuts (`WriteGraph`, `AirGapCut`,
-`airgapCutPreservesExternalPassthrough`) with strictly `#[]` axioms (`prelude` + `Init.Data.List.Basic` only).
+`airgapCutPreservesExternalPassthrough`), built over `prelude` + `Init.Data.List.Basic` only.
 -/
 
 namespace Dao.Core.Kernel.Observation

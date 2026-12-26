@@ -16,12 +16,14 @@ set_option backward.match.sparseCases false
 /-!
 # Relative offsets, a loop audit and a first-speaker tie-break: separate results
 
+**Main theorem.** `loopHolonomyAuditStrictlyStrongerThanPairwiseAudit`: Global gauge consistency is equivalent to the loop holonomy audit, whereas pairwise compatibility can hold even when loop holonomy fails.
+
 (`Dao.Alignment.Theory.RelativeAlignmentArchitecture`)
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+## Honest Scope, Assumptions & Boundaries
 
-This module is a strictly `#[]`-axiom (`Init`-only, zero Mathlib, zero `propext`, zero
-`Classical.choice`, zero `Quot.sound`, zero `funext`, zero `.injEq`, zero `sorry`, zero `omega`,
+This module is a strictly constructive (`Init`-only, zero Mathlib, zero
+classical choice, zero `funext`, zero `.injEq`, no `sorry`, zero `omega`,
 zero `simp`) Lean 4 formalization restating three alignment-side results in the vocabulary of
 `Dao.Core.Structure.SymmetryComposition` (3b by its holonomy theorem, 4a by its blindness theorem,
 4b by the `boolXorGroup` action only), plus three principles and `threeWayAlignmentFork`.
@@ -34,7 +36,7 @@ zero `simp`) Lean 4 formalization restating three alignment-side results in the 
      `LocalPairing.Splits pair pick` matches the global-gauge condition (so
      `(∃ pick, LocalPairing.Splits pair pick) ↔ GlobalGauge (localPairingNet pair)`), lifts any
      odd closed walk `LocalPairing.Walk pair a a true` into an existential nontrivial `NetWalk`
-     loop (eliminating `Prop → Prop` zero-axiom!), and invokes
+     loop (eliminating `Prop → Prop` constructively!), and invokes
      `SymmetryComposition.nontrivialGroupHolonomyRefutesGlobalGauge` to refute `∃ pick, Splits pair pick`.
      Includes the concrete 3-vertex triangle corollary matching `LocalPairing.triangle`.
    - Track 4a (`phaseWallsInstantiatesMotherLaw`): constructs `phaseConjSys : CarrierGroupSys Bool PhaseVal`
@@ -94,9 +96,9 @@ zero `simp`) Lean 4 formalization restating three alignment-side results in the 
      on phases, no global gauge on a twisted 3-cycle, no entailed convention; no sovereign is
      modelled), and Horn 3 (relative interface, loop audit and initial-speaker tie-break).
 
-### Honest Scope & Empirical Non-Claims (`DE-30`)
+### Honest Scope & Empirical Non-Claims
 
-- **Formal structural theorems only — NOT empirical LLM verification:** All results here are `#[]`
+- **Formal structural theorems only — NOT empirical LLM verification:** All results here are
   structural theorems proved inside finite/algebraic models (`GroupStruct G`, `Bool`, `PhaseVal`,
   `CodePair`, `TriAgentNet`, and the discrete processes in `MultiAgentCoSelection`). They do
   **not** claim empirical verification on real LLMs, humans, or deployed organizations, and they do
@@ -134,7 +136,7 @@ open Dao.Alignment.Theory.MultiAgentCoSelection
 
 universe u v w
 
-/-! ## §0. Small Zero-Axiom Boolean & Group Helpers -/
+/-! ## §0. Small Boolean & Group Helpers -/
 
 private theorem falseNeTrue : false ≠ true :=
   fun h => Eq.subst (motive := fun b => Bool.casesOn b False True) h.symm trivial

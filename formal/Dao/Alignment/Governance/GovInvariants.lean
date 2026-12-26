@@ -7,17 +7,19 @@ import Dao.Alignment.Governance.GovState
 set_option genInjectivity false
 
 /-!
-# Sovereign Governance Universal Invariants (`Dao.Alignment.Governance.GovInvariants`)
+# Universal invariants and sovereignty boundaries for governance
+
+**Main theorem.** `humanSovereigntyBoundary`: From any brake-suspended state, the non-human governance sub-process cannot leave the suspended region.
 
 **Proved inside this model:**
 `DepDependsOn`, universal reachability invariants, clock-pumping immunity, ledger monotonicity,
 and sovereignty boundary theorems over `GovState`.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Holds along reachable transitions of `govProcess`; external host obedience to action guards is
 assumed.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`).
+**Contract:** `Init`-only.
 -/
 
 namespace Dao.Alignment.Governance.GovInvariants
@@ -27,7 +29,7 @@ open Dao.Core.Kernel.Fixpoint
 open Dao.Alignment.Theory.CompatCore
 open Dao.Alignment.Governance.GovState
 
-/-! ## 3. Universal Invariant & Sovereignty Theorems (`#[]`) -/
+/-! ## 3. Universal Invariant & Sovereignty Theorems -/
 
 /-- **1. `clockPumpingImmunity`:**
 Three-way transition partition:

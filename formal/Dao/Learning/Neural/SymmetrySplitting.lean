@@ -8,6 +8,10 @@ import Mathlib.Tactic
 /-!
 # When identical units under one shared signal split into different roles
 
+**Main theorem.** `transverseBreakIff`: for `m ≥ 2` units, the permutation-symmetric block quadratic form takes a negative value on some zero-sum role-splitting direction if and only if `A - B` takes a negative value.
+
+**Main theorem.** `gaussNewtonCancels`: for any linear functional `ℓ` and zero-sum perturbation across `m` units, the summed first-order variation `∑ i, ℓ (v i)` vanishes identically.
+
 `m ≥ 2` units with parameters in a real vector space `V` are trained on a loss
 that does not change when the units are permuted. Nothing here assigns a role
 to a unit. The question is when they stay copies of one another and when a small

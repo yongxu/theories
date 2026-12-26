@@ -16,9 +16,13 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic
 
 /-!
-# Attention Mixing, Bigram Wall & In-Context Learning (`Dao.Learning.Neural.AttentionAndICL`)
+# Attention Mixing, Bigram Wall and In-Context Learning
 
-Rank 2 Mathlib-backed distillation of attention dynamics and in-context learning over
+**Main theorem.** `positionBlindAttentionBigramWall`: any position-blind softmax readout maps permutation-equivalent contexts `![a, b, c, b]` and `![c, b, a, b]` (`a ≠ c`) to identical outputs, creating a `FiberSplit` on bigram continuation.
+
+**Main theorem.** `linearAttentionEqOneStepGd`: unnormalized linear attention readout equals the inner product of the query with one gradient-descent step on squared loss from zero initialization.
+
+Mathlib-backed distillation of attention dynamics and in-context learning over
 `Dao.Core.Kernel.{Observation,Boundaries}` and `Dao.Analysis.{Geometry,Probability,Dynamics}`:
 
 1. **`fixedKernelPowerTvMixing`** (older name `softmaxDobrushinRankCollapse`):

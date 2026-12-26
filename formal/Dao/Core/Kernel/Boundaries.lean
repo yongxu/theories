@@ -2,12 +2,11 @@ prelude
 import Dao.Core.Kernel.Observation
 
 /-!
-# Dual Non-Entailment Boundaries (`Dao.Core.Kernel.Boundaries`, 二不推: `验 ⊭` & `独 ⊭`)
+# Dual Non-Entailment Boundaries (二不推: `验 ⊭` & `独 ⊭`)
 
-Distilled from:
-- `Becoming.FinitePrefixFirewall` (`2cb2631a8e`)
-- `Becoming.Kernel.Modal` (`b35115c38f`)
-- `Becoming.EvaluativeIndependence` (`54f50c0549`)
+Distilled from earlier finite-prefix firewall, modal kernel, and evaluative-independence modules.
+
+**Main theorem.** `agreeRefutesExactClassifier`: whenever `Agree` merges `u₁` and `u₂` that disagree on `TailProp`, no `Agree`-closed classifier is both sound and complete for `TailProp`.
 
 Unifies both foundational non-entailment boundaries directly as fiber specializations of
 `Dao.Core.Kernel.Observation.Closed` and `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`:
@@ -24,7 +23,7 @@ Unifies both foundational non-entailment boundaries directly as fiber specializa
    and the three necessity countermodels (`independentNecessaryCountermodel`,
    `counterparameterNecessaryCountermodel`, `witnessNecessaryCountermodel`).
 
-All definitions and theorems use `prelude` + `Init.Data.List.Basic` only with strictly `#[]` axioms.
+All definitions and theorems use `prelude` + `Init.Data.List.Basic` only.
 -/
 
 namespace Dao.Core.Kernel.Boundaries

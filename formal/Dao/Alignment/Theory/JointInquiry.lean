@@ -8,6 +8,8 @@ set_option autoImplicit false
 /-!
 # When can people jointly answer despite a possible common mistake?
 
+**Main theorem.** `separatesIff`: Given a complete list of channels, the masked readings determine the target if and only if no admissible failure scenario allows two different target values to agree.
+
 A record has one entry per channel. A failure scenario names *all* channels
 that may be wrong together. These channels may report anything, including
 the truth. Other entries must equal the given reading in the actual world.

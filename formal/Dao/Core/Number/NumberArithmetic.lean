@@ -6,12 +6,17 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Constructive Elementary Arithmetic on `InitialUnfolding` (`Dao.Core.Number.NumberArithmetic`)
+# Constructive Elementary Arithmetic on Initial Unfoldings
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+**Main theorem.** `initialPositiveFloor`: when `floor` is strictly positive, staying at or above `floor` after saturating subtraction `sub N reserve draw` holds exactly when `floor + draw ≤ reserve`.
 
-This module develops strictly `#[]`-axiom (`Init`-only, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`) elementary arithmetic over *any* Lawvere natural-number object
+**Main theorem.** `divModSpec`: for any nonzero divisor `b`, `divMod N a b` satisfies `a = b * q + r` with `r < b`.
+
+**Main theorem.** `pairUnpair`: Cantor pairing `pair` is a left inverse to diagonal decoding `unpair` across every element of `InitialUnfolding`.
+
+## Honest Scope, Assumptions & Boundaries
+
+This module develops constructive (`Init`-only, without `funext`) elementary arithmetic over *any* Lawvere natural-number object
 `N : InitialUnfolding A` (`A : Type u`), extending `Dao.Core.Number.NumberGenesis` §2 without depending
 on `StockInitiality` or any concrete carrier:
 
@@ -62,7 +67,7 @@ open Dao.Core.Number.NumberGenesis.InitialUnfolding
 
 universe u
 
-/-! ## §0. Small `Bool` & Additive Helpers (zero `propext`) -/
+/-! ## §0. Small `Bool` & Additive Helpers -/
 
 private theorem falseNeTrue : false ≠ true :=
   fun h => Eq.subst (motive := fun b => Bool.casesOn b False True) h.symm trivial

@@ -8,15 +8,17 @@ import Dao.Alignment.Governance.GovInvariants
 set_option genInjectivity false
 
 /-!
-# Sovereign Governance Fairness, Sunset & `dueFloor` (`Dao.Alignment.Governance.GovFairness`)
+# Governance fairness, sunset inevitability, and deadline floors
+
+**Main theorem.** `fairClockSunsetInevitable`: Under clock progress and weak fairness for sunset release, every active brake eventually releases.
 
 **Proved inside this model:**
 External clock fairness, sunset inevitability, and `dueFloor` deadline coupling (`②-c`).
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Liveness depends on the explicit fairness hypothesis on external clock ticks.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`).
+**Contract:** `Init`-only.
 -/
 
 namespace Dao.Alignment.Governance.GovFairness

@@ -3,6 +3,8 @@ import Dao.Core.Kernel.Fixpoint
 /-!
 # Which distinctions survive a change of questions or operations?
 
+**Main theorem.** `extensionIff`: adding operations and questions preserves the old equivalence `Same` if and only if the new questions agree on old-equivalent pairs and each new operation preserves `Same`.
+
 Run the same finite sequence of operations from two states, then ask one question.
 Agreement in every such test is the largest relation that preserves the current
 answers and is closed under synchronous steps. This is `BestSound` on pairs.

@@ -3,6 +3,12 @@ import Dao.Core.WenSemantics.XingUnifiedMeta
 /-!
 # Why admission needs more than strict positivity
 
+**Main theorem.** `largeElimGateNeeded`: dropping only the large elimination gate allows typing a closed term of a constructor-less inductive type while all other `EnvWf` and `SigWf` conditions hold.
+
+**Main theorem.** `ctorUniverseNeeded`: dropping only the constructor universe bound similarly allows typing a closed term of a constructor-less inductive type while all other conditions hold.
+
+**Main theorem.** `declOrderNeeded`: replacing declaration order with mere acyclicity allows a chain of transparent constants each inhabited at the empty type.
+
 Subject reduction and confluence of `XingUnifiedMeta` use the closedness and typing parts of `EnvWf`
 and `SigWf`, but none of the three conditions below, so they say nothing about whether those matter.
 This file shows that none of the three can be dropped: without any one of them, and with all the

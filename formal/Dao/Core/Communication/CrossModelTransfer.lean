@@ -6,10 +6,11 @@ import Dao.Core.Structure.ProcessTransfer
 set_option genInjectivity false
 
 /-!
-# Cross-Model Claim Transfer, Lossy Face Seals & Non-Vacuous Resets (`Dao.Core.Communication.CrossModelTransfer`)
+# Cross-Model Claim Transfer, Lossy Face Seals & Non-Vacuous Resets
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` ONLY, zero `.injEq` `propext` exemption,
-zero `Mathlib`, zero `sorry`) formalization of the cross-model obligations from the V5 spec:
+**Main theorem.** `twoWayTransferPreservesOpenFuture`: combining backward simulation (`W → M`), forward transport (`M → W`), and pullbacks for safety and recovery transfers `OpenFuture` from model to world.
+
+Formalization of the cross-model obligations from the V5 spec:
 
 1. **Class 1 (`□ Safe`) via Non-Alternating Backward Simulation (`W → M`):**
    `backwardSimTransfersBoxSafe`, `dGuidedBackwardSimTransfersBoxSafe`, and the sharp

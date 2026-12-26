@@ -1,4 +1,4 @@
-import Dao.Analysis.Geometry.QuantumRelativeEntropy
+import Dao.Analysis.Quantum.QuantumRelativeEntropy
 import Dao.Analysis.Dynamics.EntropyBalance
 
 /-!
@@ -13,12 +13,16 @@ We compute diagonal weights in a product eigenbasis of the *reference*.
 The actual density operator need not be diagonal in that basis. Positivity
 converts vanishing weights into kernel inclusions, so the only support test
 needed in the balance is on the bath.
+
+**Main theorem.** `entropyBalance`: under a joint unitary with the final bath state supported
+inside the initial bath support, entropy production accounts for system entropy change, bath
+relative entropy, and the initial-versus-final mutual-information balance.
 -/
 
 noncomputable section
-namespace Dao.Analysis.Geometry.QuantumEntropyBalance
+namespace Dao.Analysis.Quantum.QuantumEntropyBalance
 
-open Dao.Analysis.Geometry.QuantumRelativeEntropy
+open Dao.Analysis.Quantum.QuantumRelativeEntropy
 open scoped Matrix Kronecker ComplexOrder
 
 variable {n s e : Type*} [Fintype n] [DecidableEq n]
@@ -551,4 +555,4 @@ theorem bellCounterexample :
   · linarith only [h]
   · linarith only [h, Real.log_pos (show (1 : ℝ) < 2 by norm_num)]
 
-end Dao.Analysis.Geometry.QuantumEntropyBalance
+end Dao.Analysis.Quantum.QuantumEntropyBalance

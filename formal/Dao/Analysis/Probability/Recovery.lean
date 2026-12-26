@@ -5,6 +5,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 /-!
 # Finite Bayesian recovery and the loss of relative entropy
 
+**Main theorem.** `klLossEqPosterior`: under `AbsCont p q`, KL divergence lost through a finite Markov kernel equals the average posterior KL divergence under `bayesRecover`.
+
 The reverse kernel uses the reference law alone. Under `AbsCont p q`, the loss of
 KL under a channel is exactly the average discrepancy between the two posteriors.
 It bounds the error of recovering the law `p`. This says nothing about recovering

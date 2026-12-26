@@ -13,15 +13,15 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Two-Speed Compression Dynamics: Cache, Unpack & Local Provenance Repair (`Dao.Core.Communication.TwoSpeedCompression`)
+# Two-Speed Compression Dynamics: Cache, Unpack & Local Provenance Repair
+
+**Main theorem.** `auditPeriodSandwichIff`: a proactive audit period `p ≥ 1` is both viable over deadline margin `M` and cheaper than pure slow evaluation over each `p`-step window iff `p ≤ M` and `cUnpack < p * (cSlow - cFast)`.
 
 Formalizes the tradeoffs between four operating regimes for compressed symbols (`用字 ↔ 解字 ↔ 开维`):
 - irreversibly bleached fast cache (`cFast`, `provenance = none`, no unpack path);
 - pure slow compositional backbone (`cSlow > cFast`, evaluates grounded roots every step);
 - reactive two-speed caching (unpacks at `cUnpack` only on fast-output mismatch);
 - proactive audit two-speed caching (unpacks at `cUnpack` every `p` steps using retained provenance).
-
-All proofs are `Init` + `Dao.Core.*` only, with strictly `#[]` axioms.
 
 **Proved inside this module:**
 1. `irreversibleBleachingFailsAfterShift` (+ `compiledTokenBleachedFailsAfterShift` & `bleachedShiftCountermodel`):
@@ -44,7 +44,7 @@ All proofs are `Init` + `Dao.Core.*` only, with strictly `#[]` axioms.
    and any unpacking, are not modelled. Separately, a filter that
    skips at least one listed handle touches fewer handles than a full repair.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Discrete step costs, worst-case masked-drain rates, and exact slow-backbone audits are modeled
 abstractly; whether an empirical system realizes a given cost tuple, drain margin, or provenance
 DAG remains an empirical question outside the Lean kernel (`验 ⊭`).

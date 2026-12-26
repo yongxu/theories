@@ -12,7 +12,9 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Verified Zero-Import, Zero-Float WASM32 Governance ABI & Helpers (`Dao.Alignment.Runtime.GovExecWasmCore`)
+# WASM linear-memory ABI and helper functions for governance
+
+**Main theorem.** `execConfirmEligibleOk`: Running the compiled WASM `confirm_eligible` helper over a valid encoded state and arguments agrees with the pure governance specification.
 
 **Proved inside this model:**
 1. Fixed 8-byte-aligned linear-memory ABI (`govStateSize = 8192`, `govActionSize = 256`,
@@ -23,15 +25,15 @@ set_option genInjectivity false
    `hasDepId`, `depValid`, `allValidDeps`, `natListEq`, `containsNat`, `hasAttemptId`,
    `hasConsumedReceipt`, `hasMatchingLocalQueue`, `hasMatchingDispatch`, `hasMatchingConfirm`,
    `hasMatchingIndeterminate`, `isCleanState`, `v5FenceEnabled`, `dispatchAuthorized`,
-   `hasAuthorizedLocalQueue`, `registerEligible`, `confirmEligible`) with universal `#[]`
+   `hasAuthorizedLocalQueue`, `registerEligible`, `confirmEligible`) with universal
    refinement proofs against `Dao.Alignment.Governance.{GovState,GovExec}`.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Bounded linear-memory ABI with explicit capacity checks (fail-closed return code `0`);
 host WASM engine (Node/V8), OS, CPU, and separate Rust/Python runtimes lie outside Lean's TCB.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`); zero `Mathlib`, zero `IO`, zero `UInt64`,
-zero `deriving`, zero `omega`/`simp`, zero `sorry`/`axiom`.
+**Contract:** `Init`-only; zero `Mathlib`, zero `IO`, zero `UInt64`,
+zero `deriving`, zero `omega`/`simp`, no `sorry`.
 -/
 
 namespace Dao.Alignment.Runtime.GovExecWasmCore
@@ -189,7 +191,7 @@ def actionTag : GovAction → Nat
   | .amendObligation _ _ _ _ => 19
   | .clockTick => 20
 
-/-! ## 2. Small Arithmetic & Boolean Helpers (`#[]`) -/
+/-! ## 2. Small Arithmetic & Boolean Helpers -/
 
 theorem ltU32OfLeGovPage {n : Nat} (h : n ≤ govMemPageBytes) : n < u32Mod :=
   ltU32OfLePage h
@@ -1818,7 +1820,7 @@ def govHelpersCallReady (mod : WModule) : Prop :=
   listGetOpt mod.funcs fnIdxRegisterEligible = some fnRegisterEligible ∧
   listGetOpt mod.funcs fnIdxConfirmEligible = some fnConfirmEligible
 
-/-! ## 7. Exact `#[]` Refinement Proof for `fnCopyWords` -/
+/-! ## 7. Exact Refinement Proof for `fnCopyWords` -/
 
 private theorem loadBytesLECongrGov (m1 m2 : WMem) (k addr : Nat)
     (hSame : ∀ j, j < k → m1.bytes (addr + j) = m2.bytes (addr + j)) :
@@ -2004,7 +2006,7 @@ theorem execCopyWordsOk (mod : WModule) (fuel src dst count : Nat) (mem : WMem)
   · intro a hLo _
     exact hLoadCongr a (fun j _ => hPost (a + j) (Nat.le_trans hLo (Nat.le_add_right a j)))
 
-/-! ## 8. Exact `#[]` Refinement Theorems for All 20 Read-Only Helper Functions -/
+/-! ## 8. Exact Refinement Theorems for All 20 Read-Only Helper Functions -/
 
 theorem natEqComm (a b : Nat) : natEq a b = natEq b a := by
   cases h : natEq a b with
@@ -2528,7 +2530,7 @@ theorem depFuelStep (r : Nat) : depFuelBound r + r + 15 ≤ depFuelBound (r + 1)
 
 private theorem maxDepsFuelLt : depFuelBound maxDeps ≤ 936 := natBleTrueIff _ _ |>.mp rfl
 
-/-! ### Exact `#[]` Proofs of All 20 Helper Functions -/
+/-! ### Exact Proofs of All 20 Helper Functions -/
 
 theorem execPairHasFirstOk (mod : WModule) (fuel base u : Nat) (xs : List (Nat × Nat)) (mem : WMem)
     (hEnd : base + xs.length * pairEntrySize ≤ govMemPageBytes)

@@ -9,10 +9,11 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Alignment Verdict Adapters (`Dao.Alignment.Runtime.VerdictAdapters`)
+# Alignment verdict adapters onto the canonical severity lattice
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + zero-axiom `Dao.Alignment.*` only; zero `.injEq`,
-zero `propext`, zero `Classical.choice`, zero `Quot.sound`) adapters mapping Alignment verdict
+**Main theorem.** `alignmentHardBreachesMapToObstruct`: Hard breach verdicts from the runtime guard, probe checker, and verdict code adapters all map to `.obstruct` in the canonical lattice.
+
+Built on (`Init` + `Dao.Core.*` + `Dao.Alignment.*` only; zero `.injEq`) adapters mapping Alignment verdict
 carriers onto the canonical Core severity lattice `Dao.Core.Structure.SpineBus.CanonVerdict`
 (`allow ≤ openLocus ≤ obstruct`):
 
@@ -30,7 +31,7 @@ carriers onto the canonical Core severity lattice `Dao.Core.Structure.SpineBus.C
   `ofStepVerdict ∘ verdictCodeToStepVerdict`, preserves `combineVerdictCode ↦ CanonVerdict.join`,
   and maps every code `≥ 2` (hard breach / obstruction) to `.obstruct`.
 
-All theorems are constructive `#[]` kernel proofs verifying that no adapter downgrades any hard
+All theorems are constructive kernel proofs verifying that no adapter downgrades any hard
 breach or obstructed verdict and that severity-join composition never lowers severity.
 -/
 

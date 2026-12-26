@@ -3,6 +3,8 @@ import Dao.Analysis.Decision.ActionValue
 /-!
 # How much costly action can a rare private return explain?
 
+**Main theorem.** `feeBound`: under prior event-probability cap `ε` and action cost `c ≤ M`, the actor's expected private information gain is bounded by both `(M - c) * ε` and `(M - c) * c / M`.
+
 The actor assigns messages the prior law `μ` and assigns the exceptional event
 conditional probability `p s` at message `s`. Only the prior probability of the
 event is capped. Its dependence on the message is unrestricted.

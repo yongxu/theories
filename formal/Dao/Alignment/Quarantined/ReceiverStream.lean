@@ -15,6 +15,8 @@ set_option autoImplicit false
 /-!
 # Which local histories can a receiver actually encounter?
 
+**Main theorem.** `faithfulIff`: An observation map reproduces the one-bit receiver table on every report stream if and only if it matches folding `change` from `(false, false)`.
+
 Both workers run the same one-bit rule. A miss sets the used cell to 1.
 The bench can select the job and wiring afresh on each round. A receiver
 sees only the tray delivered and the common result. Under these conditions

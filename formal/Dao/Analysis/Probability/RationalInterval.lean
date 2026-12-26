@@ -11,8 +11,9 @@ import Mathlib.Tactic
 /-!
 # Rational Outward-Rounded Interval Slice & Transcendental Bracketing
 
-Rank-1 Mathlib domain-free substrate (`0 sorryAx`, standard axioms `[propext, Classical.choice,
-Quot.sound]` only) formalizing the exact-rational `F7` interval arithmetic and transcendental
+**Main theorem.** `ratKlIntervalSound`: for rational finite distributions satisfying `AbsCont`, the computable outward-rounded interval `ratKlInterval n p q` encloses the real KL divergence `klDiv`.
+
+Domain-free substrate formalizing the exact-rational `F7` interval arithmetic and transcendental
 bracketing slice and its soundness homomorphism into `ℝ`,
 `Dao.Analysis.Probability.Divergences.klDiv`, and
 `Dao.Analysis.Quotients.QuantitativeLift` (`Real.exp μ - 1`):

@@ -7,6 +7,8 @@ set_option genInjectivity false
 /-!
 # How much of the previous report must survive replacement?
 
+**Main theorem.** `recoversIff`: Under followability, a saved message computed from two public reports supports recovery if and only if the gap is one and the message separates pending shifts.
+
 Keep a message computed from the earlier public report and the whole
 current public report. The fixed gap counts completed actions. The recipient
 sees no action log. The same plan must work for every

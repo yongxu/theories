@@ -5,12 +5,14 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Open-Probe Abstention Wall & Version-Space Separation (`Dao.Alignment.Theory.OpenProbeWall`)
+# Open-probe abstention wall and version-space separation
 
-## Honest Scope & Empirical Motivation (`DE-30`)
+**Main theorem.** `openObservationAbstentionWall`: No deterministic abstention policy reading only the shared four-observation prefix can skip probing in the control world while probing in the ambiguous world.
 
-This strictly `#[]`-axiom (`Init`-only, zero Mathlib, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`, zero `.injEq`, zero `sorry`, zero `simp`, zero `omega`) module
+## Honest Scope & Empirical Motivation
+
+This constructive (`Init`-only, zero Mathlib,
+zero `funext`, zero `.injEq`, no `sorry`, zero `simp`, zero `omega`) module
 proves two facts about a hand-written 5-port example, motivated by `Q14-GENESIS-V2`
 (`L11-EXTERNAL-LLM-V1` Pack A & Path A blinded cohort):
 

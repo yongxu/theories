@@ -4,6 +4,8 @@ import Dao.Analysis.Decision.UpperSets
 /-!
 # Can an inquiry guarantee progress without identifying the situation?
 
+**Main theorem.** `progressIff`: Exact necessary and sufficient condition for an inquiry to guarantee a common improving action across surviving hypotheses.
+
 Each row supplies its own ordered outcomes and laws before and after an act.
 The same act must serve every surviving row. We compare expectations within
 each row, so neither the outcomes nor the score scales have to match across rows.

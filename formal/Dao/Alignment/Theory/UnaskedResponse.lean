@@ -6,6 +6,8 @@ set_option autoImplicit false
 /-!
 # Can one reply settle comparisons nobody asked?
 
+**Main theorem.** `bridgeGain`: Adding a reply between disconnected components settles a previously unanswered pair if and only if the pair's endpoints lie in those two components.
+
 The record contains only pairs of keys and “changed?” bits, newest first.
 Keys have decidable equality. A possible explanation assigns a stable Boolean
 reading to each key. The receiver is given neither those readings nor paths

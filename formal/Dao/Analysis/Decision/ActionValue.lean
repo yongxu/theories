@@ -3,6 +3,8 @@ import Dao.Analysis.Probability.Divergences
 /-!
 # Which observations may share a message?
 
+**Main theorem.** `valueThroughEqIff`: passing payoffs through a stochastic kernel preserves optimal binary action value exactly when no message pools observations with opposite strict preferences.
+
 At each observation, two available actions have total weighted payoffs `u` and `v`.
 For example, a history may contribute its probability to both, one or neither
 according to which actions can still succeed. No normalization is required.

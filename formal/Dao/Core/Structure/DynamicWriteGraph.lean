@@ -5,11 +5,14 @@ import Dao.Core.Kernel.Fixpoint
 set_option genInjectivity false
 
 /-!
-# Dynamic `WriteGraph` Evolution & Object-Capability Isolation (`Dao.Core.Structure.DynamicWriteGraph`)
+# Dynamic `WriteGraph` Evolution & Object-Capability Isolation
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.Kernel.{Unfolding,Observation,Fixpoint}` ONLY,
-zero `.injEq`
-`propext` exemption, zero `Mathlib`, zero `Classical`, zero `funext`, zero `sorry`) formalization of
+**Main theorem.** `notWriteClosureIffNonemptyAirGapCut`: node `a` lies outside `WriteClosure G W`
+if and only if there exists a backward-closed `AirGapCut G W a`.
+**Main theorem.** `ocapNoPullTraceNonInterference`: arbitrary interleaved internal AI edits and
+synchronized enabled external steps preserve `DynWellFormed` and `ExternalAgree`.
+
+Constructive (`Init` + `Dao.Core.Kernel.{Unfolding,Observation,Fixpoint}` only) formalization of
 dynamic write-graph evolution under self-modification:
 
 1. **Cut Lattice, Cross-Shield Union, & Exact Single-Edge Injection IFF:**
@@ -26,8 +29,8 @@ dynamic write-graph evolution under self-modification:
 2. **Non-Tautological Object-Capability + No-Confused-Deputy-Pull Process (`ocapNoPullProcess`):**
    - `ocapNoPullStep` makes ZERO mention of any shield set `S` or target `anchor`, enforcing a
      persistent capability classification inside `DynWellFormed` (`policyTainted ⊇ WriteClosure`,
-     forward-closed under `graph.edge`, whose external/OS/WASM enforcement remains external per
-     `DE-30`): AI ops (`policyPut`, `policyAddEdge`, `policyDelEdge`) target only
+     forward-closed under `graph.edge`, whose external/OS/WASM enforcement remains external):
+     AI ops (`policyPut`, `policyAddEdge`, `policyDelEdge`) target only
      `WriteClosure`, `policySpawn` strictly marks newly spawned AI nodes as `policyTainted`,
      and external ops (`externalPut`, `externalAddEdge`, `externalDelEdge`) refuse `policyTainted`.
    - Derives `ocapNoPullPreservesExternalExclusion` and `ocapNoPullPreservesAirGapCutKernel` as genuine
@@ -40,7 +43,7 @@ dynamic write-graph evolution under self-modification:
      `policyAddEdge`, `policyDelEdge`, `policySpawn`, tainted `copyEdge`) preserve `ExternalAgree`
      across synchronized enabled external steps (`MatchedExtRun`, explicitly conditioned on step
      synchronization rather than unrestricted availability).
-4. **Sharp Constructive Failure Counterexamples (`#[]`) with Explicit Relaxations:**
+4. **Sharp Constructive Failure Counterexamples with Explicit Relaxations:**
    - `ambientAuthorityPushBreachesAnchor`: relaxing `policyAddEdge`'s destination `WriteClosure` guard
      with exact monotone forward taint propagation (`relaxedPushAddEdgeStep`, preserving `DynWellFormed cfg₁`)
      breaks the cut and lets `ocapNoPullStep (.policyPut .anchor 1)` write;

@@ -6,7 +6,7 @@ import Dao.Core.Kernel.Handoff
 set_option genInjectivity false
 
 /-!
-# Timely Observation Criterion `K(z)` (`Dao.Alignment.Theory.TimelyObservation`)
+# Timely observation criterion and common acceptable actions
 
 A finite report can only justify an action that works for every admissible
 state behind it. The probe itself must be safe, and waiting for it uses time

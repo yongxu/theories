@@ -18,6 +18,8 @@ set_option autoImplicit false
 /-!
 # How many failures before two workers can handle both jobs?
 
+**Main theorem.** `atLeastThree`: Any symmetric rule without input names requires at least three failures before achieving correct service on both jobs.
+
 Use the ordinary delivery and fixed tools of `TrayLearning`. Neither
 worker has a rest period here. Both can still identify the entry used
 this round when the score arrives. They get no input name to store.

@@ -5,11 +5,15 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Gauge Confounding, Controllable Chart Uniqueness & Compositional Atlas (`Dao.Core.Structure.GaugeAndCompositionalAtlas`)
+# Gauge Confounding, Controllable Chart Uniqueness & Compositional Atlas
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` only; zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `sorryAx`, zero `.injEq`, zero `Dao.Alignment.*` or `Quarantined/` imports)
-Rank-0 `extension` module proving three structural results:
+**Main theorem.** `gaugePlantConfoundingObsTraceEq`: conjugate world dynamics produce identical
+`n`-step coupled observation traces, so no local alarm can separate them.
+**Main theorem.** `uniqueChartIffTrivialStabilizer`: bijective charts conjugating `(A, B)` to
+`(A_obs, B_obs)` are unique if and only if the bijective stabilizer of `(A, B)` is trivial.
+
+Constructive (`Init` + `Dao.Core.*` only, without `Dao.Alignment.*` or `Quarantined/` imports)
+extension module proving three structural results:
 
 1. **Wall W1 — Gauge Plant Confounding (`gaugePlantConfoundingObsTraceEq`):**
    - On `CoupledEndogenousSystem`, if a gauge-transformed world `(worldStep', obs')` is conjugate
@@ -41,7 +45,7 @@ Rank-0 `extension` module proving three structural results:
    - Includes a concrete `Bool × Bool` witness (`compositionalAtlasBoolWitness`) and general
      axis-encounter coverage (`axisEncountersCoverProduct`).
 
-## Scope & Honesty (`DE-30`)
+## Scope & Honesty
 
 - All theorems are constructive structural results on abstract transitions, bijections, and finite
   lists. They do not assert that any empirical plant satisfies a given conjugacy, trivial

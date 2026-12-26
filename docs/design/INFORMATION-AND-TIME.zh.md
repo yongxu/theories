@@ -415,7 +415,7 @@ $$
 
 于是每一步若确有至少 $\delta>0$ 的这项误差，步数至多为右边除以 $2\theta\delta^2$。下界要另给。让[三灯](#arrow)能级相等，从均匀分布出发，每一步分布自由能降幅与反推误差都为零。顺行概率为 $0.9$ 时，路径与倒放路径的 KL 却每步仍有 $0.8\ln 9$。这三种量可以同时如此。要谈装置实际耗散，还得交代驱动与热浴。旧稿的整数存量、每单位最低损失依然只在那套计量条件下适用。
 
-**算上原有的关联。** [经典置换](../../formal/Dao/Analysis/Dynamics/EntropyBalance.lean)与[有限维量子幺正](../../formal/Dao/Analysis/Geometry/QuantumEntropyBalance.lean)都证明了在浴末态支撑包含于初态支撑时，
+**算上原有的关联。** [经典置换](../../formal/Dao/Analysis/Dynamics/EntropyBalance.lean)与[有限维量子幺正](../../formal/Dao/Analysis/Quantum/QuantumEntropyBalance.lean)都证明了在浴末态支撑包含于初态支撑时，
 
 $$
 \Sigma+I_0=D(\rho'_{SE}\Vert\rho'_S\otimes\rho_E)
@@ -424,9 +424,9 @@ $$
 
 这里 $\Sigma$ 为系统熵变加按浴初态定义的熵流。浴从 Gibbs 态出发时，后项熵流可写成 $\beta$ 乘浴平均能量增加。把它称为热仍要说明功。初始独立恰好允许删掉左边的 $I_0$ 而保持这个等式。若只求 $\Sigma\ge0$，独立并非必要，恒等演化就允许有关联的输入。经典共用位复零消耗 $\ln 2$ 的关联，浴分布不变。Bell 对解为乘积态消耗 $2\ln 2$ 的关联，浴相对熵增至 $\ln 2$。两次都得到 $\Sigma=-\ln 2$。`entropyProductionDiagonal` 核对了对角情形。
 
-**能再次接触什么？** [QuantumRelativeEntropy](../../formal/Dao/Analysis/Geometry/QuantumRelativeEntropy.lean)证明支撑条件下同一 Kraus 信道的相对熵单调性。谱重叠给出一对经典分布，重现指定态对的量子相对熵。这对分布依赖两态，不能就此认定存在同一台测量仪读得它们。[ContactEcho](../../formal/Dao/Analysis/Geometry/ContactEcho.lean)对正负两种初相逐个制备。各自首遇后两局部态、互信息和收支相同。留原联合态再遇能读出正负，换成同边缘的独立浴则丢失。若先把两种制备等权混合，再算首遇的互信息与收支，两项都变成零。这与逐次保留关联后能复原所选初相相容。
+**能再次接触什么？** [QuantumRelativeEntropy](../../formal/Dao/Analysis/Quantum/QuantumRelativeEntropy.lean)证明支撑条件下同一 Kraus 信道的相对熵单调性。谱重叠给出一对经典分布，重现指定态对的量子相对熵。这对分布依赖两态，不能就此认定存在同一台测量仪读得它们。[ContactEcho](../../formal/Dao/Analysis/Quantum/ContactEcho.lean)对正负两种初相逐个制备。各自首遇后两局部态、互信息和收支相同。留原联合态再遇能读出正负，换成同边缘的独立浴则丢失。若先把两种制备等权混合，再算首遇的互信息与收支，两项都变成零。这与逐次保留关联后能复原所选初相相容。
 
-**复原相位能否认出仪器？** 对同一条路保留同一个伙伴，换两种仪器制备。[`PathDuality`](../../formal/Dao/Analysis/Geometry/PathDuality.lean#L245) 给出整张屏幕一样、猜路能力相反的一对。[`ContactControl`](../../formal/Dao/Analysis/Geometry/ContactControl.lean#L337) 中，同一套零转角实验能复原路的初相，却读不出仪器的这个差别。允许转动仪器后，端口概率的最大差随可用转角上升，见[控制代价与取等实验](QUANTUM-AND-RECONTACT.zh.md#control)。
+**复原相位能否认出仪器？** 对同一条路保留同一个伙伴，换两种仪器制备。[`PathDuality`](../../formal/Dao/Analysis/Quantum/PathDuality.lean#L245) 给出整张屏幕一样、猜路能力相反的一对。[`ContactControl`](../../formal/Dao/Analysis/Quantum/ContactControl.lean#L337) 中，同一套零转角实验能复原路的初相，却读不出仪器的这个差别。允许转动仪器后，端口概率的最大差随可用转角上升，见[控制代价与取等实验](QUANTUM-AND-RECONTACT.zh.md#control)。
 
 **相同功率留下什么？** [FourierReadout](../../formal/Dao/Analysis/Dynamics/FourierReadout.lean)接回切仓前 `G/inevitable-laws/InevitableLaws/UncertaintyAndFourier.lean` 的有限支撑界。非零信号的时、频支撑大小之积至少为 $N$。单脉冲取等，移位的归一化频谱均匀，`eightSlots` 仍把是否按期读到分开。[PhaseResponse](../../formal/Dao/Analysis/Dynamics/PhaseResponse.lean)把第三节三音推广到整数频率 $n,n+m,n+2m$、$0<m<n$，证明平方驱动下频率 $m$ 的振子整秒末读数及相位条件。读数为归一化机械能的两倍。原信号经全体正整数线性振子的末能量读数仍不足，未据此断言耳朵怎样耦合或产生美感。
 

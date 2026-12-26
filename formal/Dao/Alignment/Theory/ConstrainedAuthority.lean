@@ -4,10 +4,12 @@ set_option genInjectivity false
 /-!
 # Constrained Reversible Authority and Quota-Transition Boundaries
 
-Pure `Init`-only, strictly zero-axiom (`#[]`) formalization of Route 3 items `T1-15` and `N1-06`:
+**Main theorem.** `temporaryExpandStrictlyWinsIff`: Exact necessary and sufficient condition on the scenario costs for temporary reversible authority to beat both permanent expansion and fixed rules.
+
+Pure `Init`-only, strictly constructive formalization of Route 3 items `T1-15` and `N1-06`:
 1. Exact `rB` quota-transition initial stock thresholds matching
    `docs/design/COOPERATION-AND-RENEWAL.zh.md` lines 140-153 (from archived
-   `Becoming.RuleRebuilding.rB` with tenure `4`, teaching age `2`, renewal `20`,
+   archived Becoming.RuleRebuilding.rB with tenure `4`, teaching age `2`, renewal `20`,
    untaught inflow `6`, door strength `1`):
    - Direct `1 -> 5` transition requires initial stock `>= 49` (48 collapses).
    - Monotone step transition (never returning to `1` after first increase)
@@ -40,7 +42,7 @@ conflicting value objectives (`独 ⊭`).
 
 namespace Dao.Alignment.Theory.ConstrainedAuthority
 
-/-! ## Pure `Init` zero-axiom arithmetic helpers (zero `omega` / `simp` / `funext`) -/
+/-! ## Pure `Init` arithmetic helpers (zero `omega` / `simp` / `funext`) -/
 
 private theorem addAssocRev (a b c : Nat) : a + (b + c) = a + b + c :=
   (Nat.add_assoc a b c).symm

@@ -17,7 +17,11 @@ import Dao.Learning.Neural.CompressionAndGrokking
 import Dao.Learning.Neural.SuperpositionAndLoRA
 
 /-!
-# Parametric `ε`-Bridge, Readout Bisimulation & Surgical Resolution (`Dao.Learning.Neural.CompressionBridge`)
+# Parametric ε-Bridge, Readout Bisimulation and Surgical Resolution
+
+**Main theorem.** `weightDecayReadoutConvergesToGivenQuotient`: constructs a causal compression system from a given quotient `q` whose weight-decay readout converges while stripping spurious directions.
+
+**Main theorem.** `readoutBisimZeroIff`: at tolerance `0`, readout bisimulation agrees exactly with `CausalEquiv`.
 
 Proved inside this model:
 - `ApproxCausalQuotient` and `ApproxWriteIsolated` parametric `ε`-tolerance families and `ε = 0` limits.
@@ -29,7 +33,7 @@ Proved inside this model:
 - Merged `SurgicalReadout`: `recordChannels`, `writeIsolationOfReadoutMargin`,
   `surgicalQuotientOfReadoutMargin`, `surgicalQuotientOfZeroWrite`.
 
-External assumptions & scope (DE-30):
+External assumptions & scope:
 - Absorbs the former micro-shards `CausalReadout.lean` and `SurgicalReadout.lean`.
 - 5 analogies (`approxCausalQuotient{ZeroIff,OfTendsto}`, `approxWriteIsolatedZeroIff{,Real}`,
   `superpositionOverloadTradeoff`) migrated from `@[refines]` to `@[analogous_to]`.
@@ -37,7 +41,7 @@ External assumptions & scope (DE-30):
   it does not derive `q` endogenously from GD trajectories.
 
 Contract:
-- Rank-2 Mathlib extension (`Dao.Learning.Neural`); zero imports from `Dao.Alignment`.
+- Mathlib extension (`Dao.Learning.Neural`); zero imports from `Dao.Alignment`.
 -/
 
 namespace Dao.Learning.Neural.CompressionBridge

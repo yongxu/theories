@@ -10,13 +10,17 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Deterministic Wen Focus Combinator Algebra (`Dao.Core.WenSemantics.FocusCombinators`)
+# Deterministic Wen Focus Combinator Algebra
+
+**Main theorem.** `suoAdjointPatientImageIff`: a predicate holds on the `所` patient image of a relation `V` if and only if it holds for every patient related to some agent by `V`.
+
+**Main theorem.** `zheCompressFiberUniversal`: `ZheCarrier` collects exactly the elements satisfying predicate `P` and satisfies the universal property for maps defined on that fiber.
 
 **Proved inside this model:** `FocusOrigin`, `FocusEntry`, `FocusResolution`, `ZheCarrier`, and deterministic combinator algebra over `I × 临` (`FocusStack`, `所`, `者`, `使/令`, `以/于`).
 
-**External assumptions & scope (`DE-30`):** Pure deterministic `Wen` focus semantics; external parsing and UX policy remain outside `Dao.Core`.
+**External assumptions & scope:** Pure deterministic `Wen` focus semantics; external parsing and UX policy remain outside `Dao.Core`.
 
-**Contract:** `#[]` strict `Init`-only | `Tier 2 Extension`
+**Contract:** `Init`-only extension.
 -/
 
 namespace Dao.Core.WenSemantics.FocusCombinators

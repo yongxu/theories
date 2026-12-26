@@ -7,6 +7,8 @@ set_option genInjectivity false
 /-!
 # What changed when a later arrival began to count?
 
+**Main theorem.** `scopeIff`: Over windows of at least two days, two service scopes accept the same dispatch tables if and only if they agree on every start-port pair.
+
 One dispatch per day to one of two ports. A request stays at that port.
 The test is per possible request, with no competition for capacity. In
 Retry this is the special case of the same two labels on every day.

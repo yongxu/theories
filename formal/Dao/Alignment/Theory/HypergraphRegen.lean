@@ -6,6 +6,8 @@ set_option autoImplicit false
 /-!
 # Conjunctive Hypergraph Regeneration, Shared-Cut Collapse, and Capacity Crowding
 
+**Main theorem.** `crowdingRefutesMonotonicity`: Under capacity crowding, widening the permitted version mask can drive a previously persistent lineage extinct.
+
 Generalizes `Dao.Alignment.Theory.Lineage` along three axes:
 
 1. **Conjunctive rebuild hypergraphs (`Hypergraph`, `closure`)**: rebuilding an artifact
@@ -13,7 +15,7 @@ Generalizes `Dao.Alignment.Theory.Lineage` along three axes:
    together. Multi-step rebuild reachability is the least fixed point (`Lfp`) of
    `S ∪ rebuildStep H ·`, while indefinite persistence under correlated adversary fault
    masks `bad : F → V → Bool` is the greatest fixed point (`Gfp`) of surviving each fault
-   and regenerating. This nests `Lfp` inside `Gfp` with zero axioms (`#[]`) and requires
+   and regenerating. This nests `Lfp` inside `Gfp` with and requires
    no finiteness assumption on `V` or `F`.
 2. **Subsumption & Shared-Cut Collapse**: unary `Lineage.SingleHit` is a special
    case (singleton hyperedges + single-node fault masks). When several routes share an

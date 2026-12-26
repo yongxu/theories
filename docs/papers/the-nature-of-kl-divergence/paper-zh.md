@@ -226,7 +226,7 @@ $$
 
 这是 [EntropyBalance 的 `freeEnergyGap`](../../../formal/Dao/Analysis/Dynamics/EntropyBalance.lean)。能量单位来自热能尺度，能量项之所以恰好出现，靠的是选定的 Gibbs 参照态。若同一随机演化保持 $\pi$，数据处理才在这里给出这项自由能不增的论证。
 
-连「擦去一位」也要问起初谁已经有一份副本。取两个本来相同的公平位 $(S,B)$，做可逆变换 $(S,B)\mapsto(S\mathbin{\mathrm{xor}}B,B)$。第一位复零，第二位分布未动，消耗的是初始关联 $\ln 2$。见同一模块的 `sharedBitCounterexample`。若初始独立、热浴从 Gibbs 态出发、联合演化为置换，`thermalLandauer` 给出的界为 $\Delta\langle E_B\rangle\ge\theta[H(S_{\rm 初})-H(S_{\rm 末})]$。对应的[有限维量子证明](../../../formal/Dao/Analysis/Geometry/QuantumEntropyBalance.lean)可与 [Reeb 与 Wolf，定理 3](https://arxiv.org/pdf/1306.4352#page=9)对读。要把能量增加解释为吸热，还要说明边界与做功。分装机报告中少掉的 $0.09811$ nat，单凭上表无法换算成焦耳。
+连「擦去一位」也要问起初谁已经有一份副本。取两个本来相同的公平位 $(S,B)$，做可逆变换 $(S,B)\mapsto(S\mathbin{\mathrm{xor}}B,B)$。第一位复零，第二位分布未动，消耗的是初始关联 $\ln 2$。见同一模块的 `sharedBitCounterexample`。若初始独立、热浴从 Gibbs 态出发、联合演化为置换，`thermalLandauer` 给出的界为 $\Delta\langle E_B\rangle\ge\theta[H(S_{\rm 初})-H(S_{\rm 末})]$。对应的[有限维量子证明](../../../formal/Dao/Analysis/Quantum/QuantumEntropyBalance.lean)可与 [Reeb 与 Wolf，定理 3](https://arxiv.org/pdf/1306.4352#page=9)对读。要把能量增加解释为吸热，还要说明边界与做功。分装机报告中少掉的 $0.09811$ nat，单凭上表无法换算成焦耳。
 
 ### 回到尚未发生的一班
 

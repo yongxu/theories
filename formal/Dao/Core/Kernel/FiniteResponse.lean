@@ -3,6 +3,8 @@ import Dao.Core.Kernel.Observation
 /-!
 # Choosing one action on the evidence available
 
+**Main theorem.** `repairIff`: a new signal allows a common valid action on every observed reading of the table if and only if it separates at least two rows in every obstruction.
+
 Several actions may work in each state. Pairwise agreement does not guarantee
 a common choice. On one reading, `ask` returns an action with its guarantee,
 a short list of rows ruling out every menu entry, or a proof the reading was

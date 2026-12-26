@@ -6,9 +6,11 @@ import Dao.Core.Dissipation.Deadlines
 set_option genInjectivity false
 
 /-!
-# Three-Clock Voluntary Release (`松开`) Phase Boundary (`Dao.Alignment.Theory.VoluntaryRelease`)
+# Three-clock voluntary release phase boundary
 
-**Proved inside this model:** Exact `#[]` zero-axiom characterization of when a causal policy
+**Main theorem.** `causalVoluntaryReleaseIff`: Exact necessary and sufficient condition for a causal policy with delayed detection to avoid both lock-in and premature abandonment.
+
+**Proved inside this model:** Exact constructive characterization of when a causal policy
 observing a delayed binary signal (`detectLag`) can simultaneously avoid holding-on lock-in (`同`)
 in `.shifted` (where the shifted regime holds from `t = 0`) and avoid premature abandonment (`乱`)
 in `.unshifted`:
@@ -35,7 +37,7 @@ in `.unshifted`:
    `(∃ π : CausalPolicy, SafeRun p .unshifted π ∧ SafeRun p .shifted π) ↔
       p.detectLag * p.holdDrain + p.shiftCost ≤ p.initReserve - p.floor`.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 - Deterministic discrete-time two-regime model where `.shifted` holds from `t = 0` (no mid-run
   unknown shift time), with linear per-step drains (`holdDrain`, `prematureDrain`), one-time
   transition cost (`shiftCost`), and fixed detection lag (`detectLag`). "Three-clock" is shorthand
@@ -53,7 +55,7 @@ in `.unshifted`:
   thin `Unfolding.Process` / `Unfolding.Run` adapters (the main theorems quantify over `runState`
   and `SafeRun` directly).
 
-**Contract:** `#[]` strict `Init`-only | `Tier 2 Extension`
+**Contract:** `Init`-only
 -/
 
 namespace Dao.Alignment.Theory.VoluntaryRelease

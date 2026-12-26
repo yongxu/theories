@@ -7,6 +7,8 @@ set_option autoImplicit false
 /-!
 # Can one answer without losing the next opportunity to learn?
 
+**Main theorem.** `finiteIff`: Over the finite state list, renewability across rounds holds if and only if the bounded operator survives for `states.length` steps.
+
 Use the inquirer's information states, with all assumptions, history and
 resources needed for future choices. Asking can change them. A submission
 must be correct on the whole current information state. Its outcomes include

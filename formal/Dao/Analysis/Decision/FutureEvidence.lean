@@ -4,6 +4,8 @@ import Dao.Analysis.Probability.Recovery
 /-!
 # A decision changes which experiment a later observer receives
 
+**Main theorem.** `lossSplit`: expected log-evidence loss splits into the actor's suboptimal choice loss and the recipient's posterior compression loss under the chosen record.
+
 The two hypotheses agree on the entire prefix (context, message). The actor sees
 only the message and chooses one of two experiments. Its conditional law may
 depend on the context. A later observer gets the full transcript, or a common

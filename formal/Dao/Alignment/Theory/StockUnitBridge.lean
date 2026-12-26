@@ -21,16 +21,18 @@ set_option genInjectivity false
 /-!
 # Counting branching stocks and projecting them to item states
 
+**Main theorem.** `stockBehEq_iff_stockCount_eq`: Two branching stocks are behaviorally equivalent under the stock system if and only if they have the same stock count.
+
 (`Dao.Alignment.Theory.StockUnitBridge`)
 
 **Proved inside this model:**
 Projection from heterogeneous branching-tree `NumberGenesis.Stock`
 states to `UnitFormation.ItemState`.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Structural projection homomorphism only; does not assert dynamical isomorphism across cohorts.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 2 Extension`).
+**Contract:** `Init`-only.
 -/
 
 namespace Dao.Alignment.Theory.StockUnitBridge

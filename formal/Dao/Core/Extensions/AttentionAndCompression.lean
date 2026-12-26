@@ -9,9 +9,11 @@ set_option genInjectivity false
 /-!
 # Attention as Reading Slices, Compression as a Cached Token
 
+**Main theorem.** `focusEmergesAtIntersection`: a list of slices whose joint fiber is trivial separates every pair of states, refuting certificates closed under any single slice that splits a target predicate while admitting an exact certificate on the joint fiber.
+
 (`Dao.Core.Extensions.AttentionAndCompression`)
 
-Pure, domain-agnostic `0`-axiom (`Init`-only) facts about one model, in 7 groups: attention
+Pure, domain-agnostic facts about one model, in 7 groups: attention
 is a list of slices, focus is the set of states they leave together, compression is a cached token:
 
 1. **Attention & Focus as Orthogonal Slice Intersection:**
@@ -23,7 +25,7 @@ is a list of slices, focus is the set of states they leave together, compression
    - `focusEmergesAtIntersection` (`@[pillar P1 construction, analogous_to Dao.Core.Kernel.Observation.wideningRefinesSeparates]`):
      a sharp focal point `t = s` emerges at the intersection of slices whose joint kernel is
      trivial, strictly refining any single slice `i ∈ dims` that splits a target predicate.
-   - `triSliceFocalEmergenceWitness`: finite `0`-axiom witness on `Bool × Bool × Bool` proving
+   - `triSliceFocalEmergenceWitness`: finite witness on `Bool × Bool × Bool` proving
      every 1-axis slice merges distinct states, every 2-axis subset still leaves ambiguity, and
      all 3 orthogonal axes pin down `t = s`.
 2. **Non-Dual Cut-Relativity of Partial Focus:**
@@ -55,7 +57,7 @@ is a list of slices, focus is the set of states they leave together, compression
    - `decompressionRestoresLostDistinction` (`@[pillar P1 construction, refines Dao.Core.Kernel.Observation.wideningRefinesSeparates]`):
      when `Viable` factors via `(C.token u, FDrift.slice d u)` for drifted `d ∈ C.dims`,
      decompression explicitly constructs an exact `Closed` certificate, and `tokenDriftDecompressionWitness`
-     exhibits an end-to-end `0`-axiom witness where bare `C.token` fails and unpacking `(C.token, FDrift.slice d)` succeeds.
+     exhibits an end-to-end witness where bare `C.token` fails and unpacking `(C.token, FDrift.slice d)` succeeds.
    - `allOldSlicesFailOnNovelSplit` & `novelSplitOpenedByProbe` (`@[pillar P4 construction, refines Dao.Core.Kernel.Openness.openByProbe]`):
      when a split occurs inside `focusFiber F dims s₁ s₂`, unpacking **any** subset `sub ⊆ dims`
      still refutes all `focusFiber F sub`-closed certificates, while `openByProbe`
@@ -68,8 +70,6 @@ is a list of slices, focus is the set of states they leave together, compression
      the capacity wall leaves both `rangeFrom 0 B` and `rangeFrom 1 B` admissible, so capacity
      constraints alone never entail keeping dimension `0` (generic `验 ⊭` / `独 ⊭` live in
      `Dao.Core.Kernel.Boundaries`).
-
-All definitions and theorems are `Init`-only with strictly `#[]` axioms across 100% of constants.
 -/
 
 namespace Dao.Core.Extensions.AttentionAndCompression

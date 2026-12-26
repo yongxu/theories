@@ -11,12 +11,14 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Extractor refinement and what extraction can miss (`Dao.Alignment.Runtime.ExtractorRefinement`)
+# Extractor refinement and what extraction can miss
 
-Zero-axiom constructive refinement layer (`Init` + `Dao.Core.*` +
+**Main theorem.** `conservativeRequestRefinement`: Refining a verdict request conservatively cannot lower the computed severity verdict or airgap breach code.
+
+Constructive refinement layer (`Init` + `Dao.Core.*` +
 `Dao.Alignment.Runtime.{AuditGuard,BitArithmetic,VerdictKernel}` ONLY;
 strictly ZERO `Mathlib`, ZERO `Dao.Analysis`, ZERO `IO`, ZERO `UInt64`, ZERO `deriving`,
-ZERO `omega`/`simp`, ZERO `sorry`/`axiom`).
+ZERO `omega`/`simp`, constructive`/`axiom`).
 
 Establishes:
 1. **Severity Lattices (`verdictLe`, `airgapLe`)**: total linear order `0 ≤ 1 ≤ 2` on verdict and

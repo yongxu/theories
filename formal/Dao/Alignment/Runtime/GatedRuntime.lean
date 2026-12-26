@@ -6,6 +6,8 @@ set_option genInjectivity false
 /-!
 # 后继审计放行的过程
 
+**Main theorem.** `fullBranchGatedKernel`: Starting from an audit-safe state, the full-branch gated process stays inside the audit-safe viability kernel.
+
 候选过程给出可提议的步。门控过程逐个检查候选后继的审计记录，只执行放行的步。
 若每个放行态都有至少一个获准的候选后继，则每个可达状态都守住审计条件且还能走一步。
 -/

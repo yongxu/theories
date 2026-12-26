@@ -12,12 +12,15 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Algebraic Foundation & Fundamental Obstructions of Complex Structure (`Dao.Core.Number.ComplexAlgebra`)
+# Algebraic Foundation and Fundamental Obstructions of Complex Structure
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+**Main theorem.** `complexUniqueDomainAmongThreeSigns`: among the three quadratic extensions `α ∈ {0, +1, -1}` over an ordered commutative ring, only `α = -1` (the complex case) yields an integral domain.
 
-This module provides a strictly `#[]`-axiom (`Init`-only, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`, zero `.injEq`, zero `sorry`, zero `omega`, zero Mathlib) Lean 4
+**Main theorem.** `noOrderedRingOnComplex`: no `OrderedRingData` structure can have `quadCommRing rc (-1)` as its underlying commutative ring.
+
+## Honest Scope, Assumptions & Boundaries
+
+This module gives a constructive (`Init`-only, without Mathlib, `Quot`, `funext`, `.injEq`, `sorry`, or `omega`) Lean 4
 formalization of the algebraic construction of signed integers, quadratic extensions, Gaussian
 rationals, and the three fundamental obstructions/costs of complex structure ("从理生复数"):
 
@@ -40,7 +43,7 @@ rationals, and the three fundamental obstructions/costs of complex structure ("�
     `funext`), with corollaries `complexUniversalProperty` (`α = -1`), `splitUniversalProperty`
     (`α = +1`), and `dualUniversalProperty` (`α = 0`).
 
-- **§3 (Constructive Zero-Axiom Gaussian Rational Field `GaussFrac A`).**
+- **§3 (Constructive Gaussian Rational Field `GaussFrac A`).**
   Represents `num / (denPred + 1)` with `num : Quad (Signed A)` and `denPred : A` (zero `Quot`),
   proves cross-multiplication `fracEq` is an `Equivalence`, defines `fracAdd`, `fracNeg`,
   `fracMul`, and total `fracInv` (explicitly falling back to `fracZero` when `normSq = 0`),
@@ -70,7 +73,7 @@ contain `Nat`/`List`/`Int` in their own unrelated sections, and (b) `genSizeOf`/
 remain at Lean defaults (`true`), so compiler-generated `SizeOf` declarations exist for data
 inductives, and `collectAxioms` does not exclude those.
 
-**Assumed / Not Proved (`DE-30`):**
+**Assumed / Not Proved:**
 - No continuum completion (`ℚ → ℝ` or `ℝ → ℂ`) and no Fundamental Theorem of Algebra / algebraic
   closure are formalized here.
 - Magnitude vs. phase interference is purely algebraic (over `Quad (Signed A)`); no physical
@@ -92,7 +95,7 @@ open Dao.Core.Kernel.Boundaries
 
 universe u v w
 
-/-! ## §0. Generic Zero-Axiom Helpers & `CommRingData` / `OrderedRingData` Infrastructure -/
+/-! ## §0. Generic Constructive Helpers & `CommRingData` / `OrderedRingData` Infrastructure -/
 
 private theorem congr2 {α : Type u} {β : Type v} {γ : Type w}
     (f : α → β → γ) {a₁ a₂ : α} {b₁ b₂ : β} (ha : a₁ = a₂) (hb : b₁ = b₂) :
@@ -1891,7 +1894,7 @@ theorem dualUniversalProperty {R : Type u} {S : Type v}
         ∀ z : Quad R, g.toFun z = lift.toFun z) :=
   quadUniversalProperty rc rc.zero sc f u (hu.trans f.mapZero.symm)
 
-/-! ## §3. Constructive Zero-Axiom Gaussian Rational Field `GaussFrac A` (`ℚ(i)`) -/
+/-! ## §3. Constructive Gaussian Rational Field `GaussFrac A` (`ℚ(i)`) -/
 
 /-- Formal Gaussian rational `num / (denPred + 1)` over any `InitialUnfolding A` (zero `Quot`). -/
 structure GaussFrac (A : Type u) : Type u where

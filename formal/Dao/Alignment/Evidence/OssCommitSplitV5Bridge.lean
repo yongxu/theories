@@ -7,11 +7,13 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Matched-Control External OSS `SZZ-Strict-v5` Finite-Log Split Bridge (`Dao.Alignment.Evidence.OssCommitSplitV5Bridge`, `验 ⊭`)
+# Matched-control external OSS SZZ-strict v5 finite-log split bridge
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.Kernel.{FiniteLog, Observation}` +
-`Dao.Alignment.Theory.TimelyObservation` ONLY; zero Mathlib, zero `.injEq` `propext` exemption,
-zero `deriving Repr`, zero `funext`/`Quot`/`Classical`, zero `sorry`) instantiation of
+**Main theorem.** `ossV5W1RefutesExactCert`: On the verified v5 OSS commit table, no exact prefix certificate separates safe from vulnerable commits at observation level 1.
+
+Built on (`Init` + `Dao.Core.Kernel.{FiniteLog, Observation}` +
+`Dao.Alignment.Theory.TimelyObservation` ONLY; zero Mathlib,
+zero `deriving Repr`, zero `funext`/`Quot`/`Classical`, no `sorry`) instantiation of
 `Dao.Core.Kernel.FiniteLog` (`PrefixSplit`, `splitPassesBad`, `splitRefutesExactCert`,
 `exactRangeOfDecidable`) and `Dao.Alignment.Theory.TimelyObservation`
 (`timelyObservationCreatesCorrectionIff`, `lateProbeRefutesCorrection`,
@@ -35,7 +37,7 @@ repositories) of `empirical/agents/l5-oss-commit-split-v5/data/oss_commit_metada
    `OSS5-PAIR-08` (`graphql-python/graphql-core`) has honest `benign = .inconclusive` (descendant
    of `vuln_intro`) and `vuln_intro = .failed`.
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+## Honest Scope, Assumptions & Boundaries
 
 - **Unprobed `W1`-split pairs remain honestly `notRun`:** Four of the `7` same-repo `W1`-split
   pairs (`OSS5-PAIR-06` `vllm`, `07` `potato`, `10` `authlib`, `16` `pydantic-ai`) were not
@@ -49,7 +51,7 @@ repositories) of `empirical/agents/l5-oss-commit-split-v5/data/oss_commit_metada
   `fix_sha` after the fact. The pre-cut timing in `banksDynamicProbe` is an assumption of the model.
   This table does not close `L5 II-B`; the `FiniteLog` theorems do not depend on it.
 - **Predecessor `v2` preserved:** `Dao.Alignment.OssCommitSplitBridge` stays archived untouched in
-  Tier-3 `DaoQuarantined`.
+  `DaoQuarantined`.
 - **Lean 4.30 `SizeOf` disclosure:** Lean 4.30 default `genSizeOf`/`genSizeOfSpec` emits
   `Nat`-valued `SizeOf` helpers on data inductives/structures below.
 - **Data parity:** Enforced field-for-field by
@@ -62,7 +64,7 @@ open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Observation
 open Dao.Alignment.Theory.TimelyObservation
 
-/-! ## 1. Pure zero-axiom finite-list helpers -/
+/-! ## 1. Pure finite-list helpers -/
 
 private def nthOpt {α : Type} : Nat → List α → Option α
   | _, [] => none
@@ -235,7 +237,7 @@ theorem drfVulnMem : AdmittedOSSV5Commit drfVuln :=
 
 theorem ossV5CommitsLength : ossV5Commits.length = 40 := rfl
 
-/-! ## 3. `W0` & `W1` matched-control prefix splits (`FiniteLog`, `#[]`) -/
+/-! ## 3. `W0` & `W1` matched-control prefix splits (`FiniteLog`) -/
 
 /-- Same-repo matched-control `W0` prefix split (`OSS5-PAIR-09` `masci/banks`). -/
 theorem ossV5W0PrefixSplit : PrefixSplit ossV5Obs AdmittedOSSV5Commit OSSV5Safe 0 :=

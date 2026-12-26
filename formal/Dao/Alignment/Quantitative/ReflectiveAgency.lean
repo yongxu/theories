@@ -8,7 +8,7 @@ import Dao.Core.Kernel.Openness
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Analysis.Geometry.BaseNorm
-import Dao.Analysis.Geometry.WillemsDissipative
+import Dao.Analysis.Dynamics.WillemsDissipative
 import Dao.Analysis.Geometry.EuclideanProjection
 import Dao.Analysis.Probability.Divergences
 import Dao.Analysis.Dynamics.DescentAndInvariance
@@ -25,10 +25,14 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 
 /-!
-# Finite Graph Isolation, Diagonal Gaps & Bounded Decision Models (`Dao.Alignment.Quantitative.ReflectiveAgency`)
+# Finite graph isolation, diagonal gaps, and bounded decision models
 
 Rank-3 Mathlib formalization over `Dao.Core.*`, `Dao.Analysis.*`, and `Dao.Alignment.Theory.CoAlignment`
 (strictly substrate-agnostic: ZERO imports of `Dao.Learning.*` or `Dao.Alignment.Bridges.Mechanistic`).
+
+**Main theorem.** `threeCutValuationInvariance`: when nodes behind the three air-gap cuts are
+settled by what they read along a drawing within the write graph and start unchanged, what the
+three anchors show stays fixed.
 
 Establishes (with explicit finite/graph/propositional scope):
 1. Three-cut `AirGapCut` exclusion on a fixed `WriteGraph V`, paired with boolean-flag counter

@@ -16,10 +16,9 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Canonical Spine Morphism Bus (`Dao.Core.Structure.SpineBus`)
+# Canonical Spine Morphism Bus
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` only; zero `sorryAx`, zero `propext`, zero
-`Classical.choice`, zero `Quot.sound`, zero `.injEq` exemptions) Rank-0 spine unification module
+Constructive (`Init` + `Dao.Core.*` only) spine unification module
 extending `Dao.Core.Structure.UnifiedDynamicsBus` (`DynSys`, `DynHom`) without modifying any
 existing pinned module.
 
@@ -171,7 +170,7 @@ nor `DynHom`:
 
 ## Classical Mathematical Counterparts (Zero Fake Novelty)
 
-All results are constructive (`#[]`-axiom) formalizations of standard mathematics over the
+All results are constructive formalizations of standard mathematics over the
 repository's existing `Dao.Core.*` interfaces:
 - Transition-system morphisms, coalgebraic simulations, and bisimulation-style `withJumps`
   knowledge-and-time kernels (`DynSys`, `DynHom`, `BackwardSim`, `JointKernel`).
@@ -187,7 +186,7 @@ repository's existing `Dao.Core.*` interfaces:
   orbits (`Unfolding.Reach`, `Fixpoint.relClosure`, `MonoidReach`, `DiscreteFlow`, `WriteReach`,
   `EdgeReach`, `DepReach`).
 
-## Scope & Honesty (`DE-30`)
+## Scope & Honesty
 
 This module proves internal structural equivalences and minimal finite countermodels between
 abstract `Dao.Core.*` interfaces. It does **not** prove:
@@ -1168,7 +1167,7 @@ theorem writeReachNotReflexiveWitness :
    Reach.refl _ (),
    fun hR => by cases hR with | one h => exact h | more h _ => exact h⟩
 
-/-! ## 6. Canonical Verdict Lattice & Core Verdict Adapters (`#[]` zero-axiom) -/
+/-! ## 6. Canonical Verdict Lattice & Core Verdict Adapters -/
 
 /-- Canonical three-level severity verdict shared across Core and Alignment:
 `allow` (no obstruction detected), `openLocus` (unresolved/undecided/needs more signal or locus),

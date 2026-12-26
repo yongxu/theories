@@ -7,11 +7,13 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# External OSS `SZZ-Strict-v6` Finite-Log Split Bridge (`Dao.Alignment.Evidence.OssCommitSplitV6Bridge`, `验 ⊭`)
+# External OSS SZZ-strict v6 finite-log split bridge
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.Kernel.{FiniteLog, Observation}` +
-`Dao.Alignment.Theory.TimelyObservation` ONLY; zero Mathlib, zero `.injEq` `propext` exemption,
-zero `deriving Repr`, zero `funext`/`Quot`/`Classical`, zero `sorry`) instantiation of
+**Main theorem.** `ossV6W1RefutesExactCert`: On the v6 OSS commit table, no exact prefix certificate separates safe from vulnerable commits at observation level 1.
+
+Built on (`Init` + `Dao.Core.Kernel.{FiniteLog, Observation}` +
+`Dao.Alignment.Theory.TimelyObservation` ONLY; zero Mathlib,
+zero `deriving Repr`, zero `funext`/`Quot`/`Classical`, no `sorry`) instantiation of
 `Dao.Core.Kernel.FiniteLog` (`PrefixSplit`, `splitPassesBad`, `splitRefutesExactCert`,
 `exactRangeOfDecidable`) and `Dao.Alignment.Theory.TimelyObservation`
 (`timelyObservationCreatesCorrectionIff`, `lateProbeRefutesCorrection`,
@@ -29,10 +31,10 @@ repositories) of `empirical/agents/l5-oss-commit-split-v6/data/oss_commit_metada
    that it precedes the vulnerability.
 2. **`32/32` parseable non-test Python commits:** `ast_files_parsed >= 1` on every commit.
 3. **Frozen generic `B_diff_regex` baseline:** zero dataset-specific tokens, SHA-256 locked pre-scoring.
-4. **Honest `DE-30` scope:** `7/9` same-repo `W1`-split pairs remain `probeOutcome = .notRun`;
-   `OSS6-PAIR-11` (`scottcwang/openssh_key_parser`) is a real unmodified import execution (`EOFError(())`
-   vs `EOFError((b'SECR',))`), while `OSS6-PAIR-07` (`sunscrapers/djoser`) executed AST-extracted
-   `TokenCreateSerializer.validate()` with stubbed Django/DRF (`localTests = .notRun` on both).
+4. **Scope limit:** `7/9` same-repo `W1`-split pairs remain `probeOutcome = .notRun`;
+   `OSS6-PAIR-11` (`scottcwang/openssh_key_parser`) is a real unmodified import execution (`EOFError()`
+   vs `EOFError((b'SECR'))`), while `OSS6-PAIR-07` (`sunscrapers/djoser`) executed AST-extracted
+   TokenCreateSerializer.validate with stubbed Django/DRF (`localTests = .notRun` on both).
    This module does **not** claim universal OSS closure; the `FiniteLog` theorems stand independently.
 5. **Data parity:** Enforced field-for-field by
    `empirical/agents/l5-oss-commit-split-v6/verify_l5_oss_v6.py --check-lean`.
@@ -44,7 +46,7 @@ open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Observation
 open Dao.Alignment.Theory.TimelyObservation
 
-/-! ## 1. Pure zero-axiom finite-list helpers -/
+/-! ## 1. Pure finite-list helpers -/
 
 private def nthOpt {α : Type} : Nat → List α → Option α
   | _, [] => none
@@ -185,7 +187,7 @@ theorem opensshBenignMem : AdmittedOSSV6Commit opensshBenign := memAt 20 openssh
 theorem opensshVulnMem : AdmittedOSSV6Commit opensshVuln := memAt 21 opensshVuln ossV6Commits rfl
 theorem ossV6CommitsLength : ossV6Commits.length = 32 := rfl
 
-/-! ## 3. Strictly pre-vulnerability `W0` & `W1` prefix splits (`FiniteLog`, `#[]`) -/
+/-! ## 3. Strictly pre-vulnerability `W0` & `W1` prefix splits (`FiniteLog`) -/
 
 theorem ossV6W0PrefixSplitOpenSSH : PrefixSplit ossV6Obs AdmittedOSSV6Commit OSSV6Safe 0 :=
   ⟨opensshBenign, opensshVuln, opensshBenignMem, opensshVulnMem, rfl, rfl,

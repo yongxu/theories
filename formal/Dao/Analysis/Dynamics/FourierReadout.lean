@@ -4,6 +4,8 @@ import Mathlib.Analysis.Fourier.ZMod
 /-!
 # Cyclic Fourier support and reading a pulse in time
 
+**Main theorem.** `supportProduct`: any nonzero signal on `ZMod N` satisfies the finite uncertainty bound `N ≤ (slots f).card * (slots (ZMod.dft f)).card`.
+
 The support bound adapts the finite Fourier section of `InevitableLaws.UncertaintyAndFourier`
 at `archive/v1-final`. We work on `ZMod N` throughout, with mathlib's counting measure.
 A cyclic shift preserves power, but the observer has a fixed clock and a fixed deadline.

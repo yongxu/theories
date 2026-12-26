@@ -3,6 +3,8 @@ import Dao.Core.Kernel.Handoff
 /-!
 # What can be read independently from either of two records?
 
+**Main theorem.** `sharedFactIff`: a predicate can be read independently from each of two records if and only if it is invariant under chains of single-side ambiguity (`Linked`).
+
 S indexes possible encounters. Their two records need not use the same
 alphabet. Pooling the records asks a different question. Here each side
 must be able to recover the result from its own record alone.

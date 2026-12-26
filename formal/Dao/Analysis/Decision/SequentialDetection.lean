@@ -9,16 +9,17 @@ import Mathlib.Data.Finset.Basic
 import Mathlib.Tactic
 
 /-!
-# Anytime-Valid Ville, Exponential Barriers & Sequential Detection (`Dao.Analysis.Decision.SequentialDetection`)
+# Anytime-Valid Ville, Exponential Barriers & Sequential Detection
+
+**Main theorem.** `anytimeVilleInequality`: a nonnegative supermartingale started at most at `1` crosses threshold `1 / α` within horizon `T` with probability at most `α`.
 
 Proved inside this model:
 - Anytime-valid Ville supermartingale inequality and Donsker–Varadhan exponential barrier crossing.
 - Wald–Chernoff sequential detection lower bounds, slot-mixture bounds (`expSlotMixtureWald`), and
   zero-KL blindness.
 
-External assumptions & scope (DE-30):
+Scope:
 - Split from the former `Synthesis.lean` (§§1–3).
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
 - Domain-free Rank-1 substrate (`Dao.Analysis.Decision`).

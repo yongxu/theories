@@ -1,18 +1,21 @@
 import Dao.Core.Structure.SymmetryComposition
-import Dao.Analysis.Geometry.RealComplexTomography
+import Dao.Analysis.Quantum.RealComplexTomography
 import Dao.Analysis.Geometry.RenouNetwork
-import Dao.Analysis.Geometry.QuadraticToRebitBridge
-import Dao.Analysis.Geometry.ContactEcho
+import Dao.Analysis.Quantum.QuadraticToRebitBridge
+import Dao.Analysis.Quantum.ContactEcho
 
 /-!
-# Real Chirality of Several Rebits, Odd-Cycle Frustration & Shared Ancillas
-
-(`Dao.Analysis.Geometry.MultiBodyChirality`)
+# Real chirality of several rebits, odd-cycle frustration, and shared ancillas
 
 Proof-term-linked Rank-1 extension connecting `Dao.Core.Structure.SymmetryComposition`,
-`Dao.Core.Structure.HorizonAtlas`, `Dao.Analysis.Geometry.RealComplexTomography`,
-`Dao.Analysis.Geometry.QuadraticToRebitBridge`, `Dao.Analysis.Geometry.RenouNetwork`, and
-`Dao.Analysis.Geometry.ContactEcho`.
+`Dao.Core.Structure.HorizonAtlas`, `Dao.Analysis.Quantum.RealComplexTomography`,
+`Dao.Analysis.Quantum.QuadraticToRebitBridge`, `Dao.Analysis.Geometry.RenouNetwork`, and
+`Dao.Analysis.Quantum.ContactEcho`.
+
+**Main theorem.** `threeRebitFrustratedTripleForcesZero`: for three rebits, every odd-parity
+relative-chirality sign triple forces any invariant real matrix to be zero, while every even-parity
+triple admits mutually orthogonal trace-1 PSD product-blind states
+(`threeRebitConsistentTriplesAdmitStates`).
 
 ## Main Results
 
@@ -71,7 +74,7 @@ Proof-term-linked Rank-1 extension connecting `Dao.Core.Structure.SymmetryCompos
      async flip `(true, false)`, and re-exports `accounting` (marginals only), `recovered`, `erased`, `echoSplit`;
      note `symmetrizedBoolDist` is identically `fun _ => 1 / 2` (vacuous readout equality).
 
-## Honest Scope, Assumptions & Boundaries (`DE-30`)
+## Honest Scope, Assumptions & Boundaries
 
 - **Finite-dimensional matrix models only:** All matrix constructions live on finite index types
   over `ℝ` and `ℂ`; no infinite-dimensional Hilbert spaces, C*-algebras, or field theories are
@@ -82,11 +85,9 @@ Proof-term-linked Rank-1 extension connecting `Dao.Core.Structure.SymmetryCompos
   not ruled out here.
 - **Domain-free Rank-1 substrate:** Mathematical results only; no empirical or normative claims
   are made beyond the formal statements proved inside Lean.
-- **Axioms:** Standard Mathlib axioms `[propext, Classical.choice, Quot.sound]` only; zero
-  `sorry`, zero custom `axiom`.
 -/
 
-namespace Dao.Analysis.Geometry.MultiBodyChirality
+namespace Dao.Analysis.Quantum.MultiBodyChirality
 
 open scoped Matrix Kronecker BigOperators
 open Dao.Core.Structure.GroupFactorization
@@ -94,11 +95,11 @@ open Dao.Core.Structure.HorizonAtlas
 open Dao.Core.Structure.SymmetryComposition
 open Dao.Analysis.Probability.Divergences
 open Dao.Analysis.Probability.Coding
-open Dao.Analysis.Geometry.QuantumRelativeEntropy
-open Dao.Analysis.Geometry.RealComplexTomography
+open Dao.Analysis.Quantum.QuantumRelativeEntropy
+open Dao.Analysis.Quantum.RealComplexTomography
 open Dao.Analysis.Geometry.RenouNetwork
-open Dao.Analysis.Geometry.QuadraticToRebitBridge
-open Dao.Analysis.Geometry.ContactEcho
+open Dao.Analysis.Quantum.QuadraticToRebitBridge
+open Dao.Analysis.Quantum.ContactEcho
 
 noncomputable section
 
@@ -1355,4 +1356,4 @@ theorem contactEchoFlipFacts :
 
 end
 
-end Dao.Analysis.Geometry.MultiBodyChirality
+end Dao.Analysis.Quantum.MultiBodyChirality

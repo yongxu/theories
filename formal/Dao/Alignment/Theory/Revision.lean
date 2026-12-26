@@ -7,6 +7,8 @@ set_option genInjectivity false
 /-!
 # A correction that can itself be corrected
 
+**Main theorem.** `finiteIff`: Over a finite list of states, revisability holds if and only if the review operator survives for `states.length` rounds.
+
 At a review boundary, the demand is revealed before the response. State
 includes the current rule, outstanding objections, and whatever resources
 and permissions affect later reviews. Use information states: two hidden

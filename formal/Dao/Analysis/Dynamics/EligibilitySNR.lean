@@ -6,6 +6,8 @@ import Mathlib.Tactic
 /-!
 # What a local eligibility state can recover from delayed scalar feedback
 
+**Main theorem.** `snrLe`: for any delay profile `p`, filter `h`, and positive noise factor `D`, the update signal-to-noise ratio is bounded above by `(∑ i, p i ^ 2) / D`, attained by the matched filter.
+
 A site perturbs its own parameter at every tick. The perturbations are
 independent across ticks. A scalar outcome arrives later and is broadcast to
 every site. Its dependence on the perturbation made `k` ticks earlier has

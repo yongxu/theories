@@ -4,9 +4,13 @@ import Dao.Core.Kernel.Observation
 set_option genInjectivity false
 
 /-!
-# Modular Surgical Intervention `do(a)` (`Dao.Core.Structure.SurgicalIntervention`, 施)
+# Modular Surgical Intervention `do(a)` (施)
 
-Distilled from `ScaleRenormalization.SurgicalIntervention`, reusing `Dao.Core.Kernel.Observation`
+**Main theorem.** `surgicalQuotientExistsIff`: given a section map for `q`, `q` admits a
+`ModularSurgicalQuotient` if and only if it satisfies both `SurgicalFiberClosure` and
+`ModularWriteIsolated`.
+
+Distilled from the earlier ScaleRenormalization.SurgicalIntervention module, reusing `Dao.Core.Kernel.Observation`
 (`Closed`, `FiberSplit`, `quotRel`, `quotRelFunctionalIff`, `realizedQuotientExistsIff`) directly
 with zero duplicate definitions.
 
@@ -15,11 +19,11 @@ Formalizes:
    Per-channel readouts `channel : (i : Idx) → S → Val i`, mechanism family `mech : Idx → Mech`,
    state transition `stepOf`, and modular override `override sys i m'` with explicit non-downstream
    channel write-isolation (`¬ CausalScope i j`).
-2. **Three-Tier Quotient Ladder & Horizontal Read–Write Isomorphism:**
-   - Tier 1 (`PassiveClosed`): `quotRelFunctionalIff` on `passiveStep`.
-   - Tier 2 (`GlobalActionQuotient`): `realizedQuotientExistsIff` on global actions without
+2. **Three-Level Quotient Ladder & Horizontal Read–Write Isomorphism:**
+   - Level 1 (`PassiveClosed`): `quotRelFunctionalIff` on `passiveStep`.
+   - Level 2 (`GlobalActionQuotient`): `realizedQuotientExistsIff` on global actions without
      per-channel write-isolation.
-   - Tier 3 (`ModularSurgicalQuotient`, `surgicalQuotientExistsIff`,
+   - Level 3 (`ModularSurgicalQuotient`, `surgicalQuotientExistsIff`,
      `horizontalRwIsomorphismIff`): section-backed biconditional for intervened macro operators
      `reducedDo` + cross-carrier horizontal read–write isomorphism between world quotient `Q_w` and
      counterpart quotient `Q_m`.
@@ -33,7 +37,7 @@ Formalizes:
    - `extraneousRoots`, `solCompIffSolOrExtraneous`, `noExtraneousRootsIffInjective`, and
      `mulZeroCollapsesAllFibers`.
 
-All definitions and theorems are `Init`-only with strictly `#[]` axioms.
+All definitions and theorems are `Init`-only.
 Not proved (Rule 2): whether any real system realizes a given modular channel decomposition or
 obeys `ModularWriteIsolated`.
 -/

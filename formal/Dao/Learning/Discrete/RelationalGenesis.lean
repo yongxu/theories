@@ -10,12 +10,16 @@ import Dao.Core.Meta
 import Dao.Core.Structure.OrderAndCycles
 
 /-!
-# Discrete Residual, Attention and Slot Models (`Dao.Learning.Discrete.RelationalGenesis`)
+# Discrete Residual, Attention and Slot Models
+
+**Main theorem.** `pureChainDrainsVsResidualBusPreserves`: contrasts a contracting pure chain (which drains to zero) against a residual bus (which preserves signal across depth).
+
+**Main theorem.** `boundedSlotsForceCollision`: when strictly more items than slots (`C < M`) are confined to a `C`-slot closed sublevel, collision is forced.
 
 All update rules, projections, keys and slot limits are given. Nothing here is learned or formed.
 
 Proved inside this model:
-- `0`-axiom (`Init` + `Dao.Core.*` only, zero Mathlib, `set_option genInjectivity false` -> strict `#[]`)
+- Constructive (`Init` + `Dao.Core.*` only, no Mathlib, `set_option genInjectivity false`)
   discrete architecture theorems across `P1–P4`:
   - `pureChainDrainsVsResidualBusPreserves` & `unboundedResidualExplosionWall` (plus pre-norm residual viability)
   - `fixedTopologyFiberSplitVsDynamicGluing` & `singleHeadCrossedObstructionVsMultihead`
@@ -25,7 +29,7 @@ Proved inside this model:
   - `coopStatePrefixSwitchEscape` (`验 ⊭`) & `sharedSubstrateCouplingIsOughtBoundary` (`独 ⊭`)
 - Includes `intLipResidualShiftFloor` (transplanted from `Dao.Core.Kernel.Arithmetic` §5 in Wave 2A).
 
-External assumptions & scope (DE-30):
+External assumptions & scope:
 - The former 12-way spliced conjunction `relationalGenesisMasterTheorem` has been retired in favor
   of the 10 atomic theorems above:
   - Conjuncts 1–10 remain live as 8 atomic theorems under their retired statements
@@ -41,7 +45,7 @@ External assumptions & scope (DE-30):
   `history/pieces/formal-retired/2026-12/relationalGenesisMasterTheorem.lean`.
 
 Contract:
-- `Dao.Learning.Discrete` is strictly `0`-axiom `#[]` (removed from `legacy_inj_eq_exempt`).
+- `Dao.Learning.Discrete` is `Init` + `Dao.Core.*` only (removed from `legacy_inj_eq_exempt`).
 -/
 
 set_option genInjectivity false

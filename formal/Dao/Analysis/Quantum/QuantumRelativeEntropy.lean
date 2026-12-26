@@ -18,11 +18,14 @@ a direct reduction of nonnegativity and the zero case to classical KL. The chann
 inequality requires a separate argument. For each `t > 0` we maximize a quadratic
 objective over matrices. Pulling the output optimizer back by the adjoint
 and using Kadison–Schwarz bounds the output maximum by the input maximum. After
-subtracting `Tr(ρ)/(1+t)`, which is unchanged by the channel, these maxima are the
+after subtracting `Tr(ρ)/(1+t)`, which is unchanged by the channel, these maxima are the
 derivatives of functions that start at zero and tend to the two entropies.
+
+**Main theorem.** `umegakiRelEntDpiKraus`: for positive semidefinite matrices with
+`ker σ ⊆ ker ρ`, a trace-preserving Kraus channel cannot increase the Umegaki relative entropy.
 -/
 
-namespace Dao.Analysis.Geometry.QuantumRelativeEntropy
+namespace Dao.Analysis.Quantum.QuantumRelativeEntropy
 
 open scoped Matrix BigOperators ComplexOrder
 open Filter Topology
@@ -1212,4 +1215,4 @@ theorem unsupportedDpiCounterexample :
 
 end ClassicalChannel
 
-end Dao.Analysis.Geometry.QuantumRelativeEntropy
+end Dao.Analysis.Quantum.QuantumRelativeEntropy

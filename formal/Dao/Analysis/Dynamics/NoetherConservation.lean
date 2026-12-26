@@ -15,7 +15,9 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Smooth Noether Conservation Theorem (`Dao.Analysis.Dynamics.NoetherConservation`)
+# Smooth Noether Conservation Theorem
+
+**Main theorem.** `noetherFirstTheorem`: for a Lagrangian on any real normed space `Q`, the Euler–Lagrange equations plus infinitesimal invariance imply zero derivative and constancy of `noetherCharge` for all `t : ℝ`.
 
 Proved inside this model:
 1. **General Normed-Space Lagrangian Formulation & Noether's Theorem**:
@@ -59,7 +61,7 @@ Proved inside this model:
      (`p 1 ≠ p 0`).
 
 External assumptions & scope:
-- Rank-1 Mathlib module (`Dao.Analysis.Dynamics`), standard Mathlib axioms only (`0 sorryAx`).
+- Rank-1 Mathlib module (`Dao.Analysis.Dynamics`).
 - Does not claim that any empirical physical system satisfies a given Lagrangian or symmetry.
 -/
 

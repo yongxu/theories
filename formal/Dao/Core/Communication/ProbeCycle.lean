@@ -3,6 +3,8 @@ import Dao.Core.Communication.LocalRegeneration
 /-!
 # What does a probe leave behind?
 
+**Main theorem.** `successIff`: the final write completes the period-two orbit without spreading iff it matches the hidden phase bit `b`.
+
 Two pairs at spacing seven start in opposite phases. Lighting −5 just once creates
 a repeatable reading at −3 on odd ticks. The two possible final writes are made at
 one such tick. The right choice completes a period-two orbit on the whole integer

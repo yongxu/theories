@@ -17,8 +17,9 @@ set_option genInjectivity false
 
 (`Dao.Core.Communication.SignalDecoderDuality`)
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` only, zero `propext`, zero `Classical.choice`,
-zero `Quot.sound`, zero `funext`, zero `sorry`) formalization of the facts below. Despite the module
+**Main theorem.** `oneBitSufficientIffTwoCover`: a one-bit signal suffices for a shared response on a domain iff the domain is covered by two regions that each admit a single safe action.
+
+Formalization of the facts below. Despite the module
 name, no duality between signals and decoders is stated:
 
 1. **What one bit needs behind it, and two of the four who-knows-the-regime cases:**
@@ -74,7 +75,7 @@ open Dao.Core.Structure.SurgicalIntervention
 
 universe u v w z
 
-/-! ## 0. Zero-Axiom List, Product, Exponent & Iteration Helpers -/
+/-! ## 0. List, Product, Exponent & Iteration Helpers -/
 
 private def listProd {α : Type u} {β : Type v} : List α → List β → List (α × β)
   | [], _ => []

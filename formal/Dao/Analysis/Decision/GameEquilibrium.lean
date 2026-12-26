@@ -6,15 +6,16 @@ import Mathlib.Order.FixedPoints
 import Mathlib.Tactic
 
 /-!
-# Abreu–Pearce–Stacchetti Self-Generation Fixed-Point Equivalence (`Dao.Analysis.Decision.GameEquilibrium`)
+# Abreu–Pearce–Stacchetti Self-Generation Fixed-Point Equivalence
+
+**Main theorem.** `memSelfGenIffPpe`: a payoff vector lies in the self-generating set `SelfGenSet G k` iff it is the initial value of a one-period coalition perfect public equilibrium.
 
 Proved inside this model:
 - Finite repeated games with imperfect public monitoring (`PublicSystem`), `BoxVec`, and the
   Knaster–Tarski self-generation equivalence `memSelfGenIffPpe` (refining `gfpFixed`).
 
-External assumptions & scope (DE-30):
+Scope:
 - Split from the former `Synthesis.lean` (§4).
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
 - Domain-free Rank-1 substrate (`Dao.Analysis.Decision`).

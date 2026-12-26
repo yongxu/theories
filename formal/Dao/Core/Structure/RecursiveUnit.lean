@@ -17,10 +17,14 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Cross-Scale Recursive Closure (`Dao.Core.Structure.RecursiveUnit`)
+# Cross-Scale Recursive Closure
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` only; zero `sorryAx`, zero `propext`, zero
-`Classical.choice`, zero `Quot.sound`, zero `.injEq` exemptions) Rank-0 module. It puts a ledger on
+**Main theorem.** `macroScaleUnitKernelIff`: under `ExactHorizon`, `PooledBudget`,
+`LocalStepsGlue`, and `MacroLedgerCoherence`, the live viability kernel of the composed macro
+`ScaleUnit` at `C.horizon s` coincides with `AboveFloor C s` together with the viability kernel of
+`g ∘ C.horizon` on `gluedProcess C`.
+
+Constructive (`Init` + `Dao.Core.*` only) module. It puts a ledger on
 the horizon readings, which `Dao.Core.Structure.MacroUnit` leaves out, so that the composite is
 again a `ScaleUnit`. Progress is still a premise here, as it is there:
 
@@ -80,7 +84,7 @@ again a `ScaleUnit`. Progress is still a premise here, as it is there:
 
 ## Classical Mathematical Counterparts (Zero Fake Novelty)
 
-All results are constructive (`#[]`-axiom) formalizations of standard mathematics over existing
+All results are constructive formalizations of standard mathematics over existing
 `Dao.Core.*` interfaces:
 - Endofunctorial / operadic composition of transition systems with resource ledgers
   (`ScaleUnit`, `FramedCoupling`, `composeScaleUnits`).
@@ -93,7 +97,7 @@ All results are constructive (`#[]`-axiom) formalizations of standard mathematic
 - Sheaf-style local-to-global gluing and holonomy obstructions (`HorizonAtlas`,
   `SiteDrivenGlue`, `LocalStepsGlue`, `mobiusAtlas`).
 
-## Scope & Honesty (`DE-30`)
+## Scope & Honesty
 
 This module proves internal mathematical equivalences and finite countermodels over abstract
 `Dao.Core.*` interfaces. It does **not** prove:

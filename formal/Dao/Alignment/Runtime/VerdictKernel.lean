@@ -9,11 +9,13 @@ import Dao.Alignment.Runtime.BitArithmetic
 set_option genInjectivity false
 
 /-!
-# Full `daoli-verdict-wasm` Specification, Fixed-Point Soundness & 4-Cut Coherence (`Dao.Alignment.Runtime.VerdictKernel`)
+# Specification and fixed-point soundness of the verdict kernel
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` + `Dao.Alignment.Runtime.AuditGuard` +
-`Dao.Alignment.Runtime.BitArithmetic` ONLY; zero `.injEq` `propext` exemptions, zero
-`deriving`, zero `Mathlib`, zero `UInt64`, zero `omega`/`simp`, zero `Classical.choice`)
+**Main theorem.** `evalVerdict_grounded_implies_all_four_airgap_cuts`: Whenever `evalVerdict` returns grounded for a request, all four airgap cut checks hold for that request.
+
+Built on (`Init` + `Dao.Core.*` + `Dao.Alignment.Runtime.AuditGuard` +
+`Dao.Alignment.Runtime.BitArithmetic` ONLY; s, zero
+`deriving`, zero `Mathlib`, zero `UInt64`, zero `omega`/`simp`)
 formalization of the entire `wen/crates/daoli-verdict-wasm/` kernel:
 
 1. **Pure `Nat` 64-Bit Bitwise Algebra**, imported from `Runtime.BitArithmetic`: `bitSetAt`,
@@ -46,7 +48,7 @@ formalization of the entire `wen/crates/daoli-verdict-wasm/` kernel:
    `evalVerdict_hardCombined_broken_forces_obstructed` and live WASM differential verification
    in `wen/scripts/verify_verdict_kernel_parity.py`.
 
-*(Honest scope per `DE-30`: this closes the formal specification and fixed-point soundness gap
+*(Honest scope per scope limits: this closes the formal specification and fixed-point soundness gap
 in Lean 4; machine-checked refinement from compiled `rustc`/LLVM WASM32 machine code remains open
 with `formal_runtime_to_lean_refinement_proved = False`.)*
 -/

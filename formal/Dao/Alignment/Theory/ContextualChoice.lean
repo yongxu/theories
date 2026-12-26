@@ -7,6 +7,8 @@ set_option autoImplicit false
 /-!
 # Acting without settling which account applies
 
+**Main theorem.** `choiceIff`: A questioning process can reach a row-ready state from a live hypothesis list if and only if the recursive separation criterion holds.
+
 A row describes a possible situation, including any standard we undertake
 to respect there. A question may have several possible replies in a row.
 An empty list means the experiment is unavailable there. Silence, if

@@ -5,6 +5,8 @@ Structural proofs need a change of labels or a comparison of levels.
 They can use these types without pulling in the syntax, evaluator, or wire
 format of a situation operator. The original namespace keeps both clients
 on the same definitions.
+
+**Main definition.** `CarrierBijection`: explicit two-sided bijection between two state carriers with identity, composition, and inverse.
 -/
 
 set_option genInjectivity false

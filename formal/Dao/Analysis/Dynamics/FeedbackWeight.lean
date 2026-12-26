@@ -5,6 +5,8 @@ import Mathlib.Tactic.Linarith
 /-!
 # Cumulative weight of outside feedback
 
+**Main theorem.** `tracksIff`: the coupled pair tracks every convergent report sequence from every initial state iff the cumulative outside report weights `∑ i < n, c i` diverge to infinity.
+
 The first estimate listens to the second and to a report. The second listens only
 to the first. With fixed mutual weights and a prescribed sequence of report weights,
 `tracksIff` characterizes tracking for **all** initial estimates and **all** reports

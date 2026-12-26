@@ -12,6 +12,16 @@ import Dao.Alignment.Runtime.VerdictWasmScalars
 set_option autoImplicit false
 set_option genInjectivity false
 
+/-!
+# Compiled wire-certificate and cut solver for the verdict kernel
+
+**Main theorem.** `execAddUniqueEdgeBodyOk`: Executing the compiled WASM `add_unique_edge` body preserves the edge-list memory invariant and matches the specification.
+
+Second of three modules compiling the verdict kernel to WebAssembly.
+Defines the wire-certificate check, cut-bitmask fixed-point loop, edge-table
+helpers, and corresponding execution refinement lemmas.
+-/
+
 namespace Dao.Alignment.Runtime.VerdictWasmCuts
 
 open Dao.Core.Kernel.Arithmetic

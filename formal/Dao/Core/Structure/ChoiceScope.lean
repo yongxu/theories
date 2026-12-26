@@ -11,6 +11,12 @@ of admitted cases may change, but the success of each remaining action
 in each remaining case is held fixed. The common action may be chosen
 after those changes. A separate result considers changing a tie priority
 after the report, with a single response function across all cells.
+
+**Main theorem.** `shareIff`: a finite menu allows one shared action for every pointwise feasible
+subrange if and only if every pair of menu actions has an upper bound in the menu under
+`ContextDominates`.
+**Main theorem.** `allMenusIff`: every finite menu allows sharing if and only if some safe total
+preorder exists on actions.
 -/
 namespace Dao.Core.Structure.ChoiceScope
 

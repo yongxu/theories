@@ -5,6 +5,8 @@ import Mathlib.Tactic.NoncommRing
 /-!
 # Independent-Source Bell Network Separation (Renou et al., 2021)
 
+**Main theorem.** `renouComplexStrictlyBeatsEveryRealNetwork`: every finite-dimensional real independent-source network model scores strictly below the complex witness `renouComplexWitness`.
+
 Finite-dimensional Lean formalization of the independent-source quantum network
 experiment of Renou et al. (*Nature* 600, 625–629, 2021), distilled from the
 archived `CausalSpaceProjection/RenouNetwork.lean` into Rank 1
@@ -33,7 +35,7 @@ archived `CausalSpaceProjection/RenouNetwork.lean` into Rank 1
    `renouScore m < renouScore renouComplexWitness` for every finite-dimensional
    `RealNetworkModel`.
 
-## Scope and Honest Boundaries (`DE-30` / Physics Caveat)
+## Scope and Honest Boundaries
 
 - **Finite-dimensionality**: All source, Bob, Alice, and Charlie spaces are
   arbitrary finite index types (`[Fintype]`, `[DecidableEq]`). Infinite-dimensional

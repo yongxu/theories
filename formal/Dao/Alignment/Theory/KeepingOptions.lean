@@ -6,6 +6,8 @@ set_option genInjectivity false
 /-!
 # Which other questions does keeping my own options open protect?
 
+**Main theorem.** `keepsIff`: With finite witnesses and optional resources, a retained set keeps all future options open if and only if dropping any single omitted resource can cause a loss.
+
 A task is feasible with a given set of optional resources. A single task can
 already require one policy to work under several hidden conditions. A cut is
 chosen before other, independently varying resources become unavailable.

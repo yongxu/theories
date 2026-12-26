@@ -5,10 +5,11 @@ import Dao.Core.Dissipation.MarginTransfer
 set_option genInjectivity false
 
 /-!
-# Cross-Model Resource/Time Dominance & Pre-Outcome Control-Policy Transport (`Dao.Core.Communication.CrossModelResourceControl`)
+# Cross-Model Resource/Time Dominance & Pre-Outcome Control-Policy Transport
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Core.*` ONLY, zero `.injEq` `propext`, zero `Classical`,
-zero `sorry`) formalization closing the two cross-model obligations from the V5 blueprint
+**Main theorem.** `crossModelTimeEnvelopeTransfersBoxSafe`: under a timed-envelope backward simulation whose world step durations do not exceed the model's, a deadline-bounded `ViabilityKernel` transfers from the model to the world.
+
+Formalization closing the two cross-model obligations from the V5 blueprint
 (`docs/design/nature-of-wen/26-blueprint-v5-final.zh.md` §2.3):
 
 ## Part I — Class 1 (`□ Safe`) Cross-System Resource & Time Dominance

@@ -5,6 +5,8 @@ set_option genInjectivity false
 /-!
 # When can another system deliver every positive guarantee?
 
+**Main theorem.** `transfersIff`: an alternating simulation `Transfers` exists from `s` to `t` if and only if every greatest-fixed-point positive recursive test satisfied at `s` also holds at `t`.
+
 A request is public, its implementation is local. A move must be possible
 and must cover all its outcomes. The order of quantifiers matters: the
 respondent chooses one move before learning which outcome occurs.

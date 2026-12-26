@@ -11,16 +11,17 @@ import Mathlib.Tactic
 import Mathlib.Topology.Algebra.Order.Field
 
 /-!
-# Dobrushin Contraction, Discrete Grönwall & Tracking Balls (`Dao.Analysis.Dynamics.ContractionAndTracking`)
+# Dobrushin Contraction, Discrete Grönwall & Tracking Balls
+
+**Main theorem.** `dobrushinContraction`: a Markov kernel with pairwise row TV distance at most `ρ` contracts total variation distance by `ρ` in one step and by `ρ ^ n` after `n` iterations.
 
 Proved inside this model:
 - Exact Dobrushin coefficient `dobrushinCoeff` and Markov kernel TV contraction.
 - Discrete Grönwall inequality, `twoTimescaleDecouplingBound`, and contractive tracking ball
   `ViabilityKernel` preservation.
 
-External assumptions & scope (DE-30):
+Scope:
 - Split from the former `Dynamics.lean` (§§3–5).
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
 - Domain-free Rank-1 substrate (`Dao.Analysis.Dynamics`).

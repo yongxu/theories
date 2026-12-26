@@ -15,10 +15,12 @@ set_option genInjectivity false
 
 
 /-!
-# Verified Runtime Guard Refinement & `DCERT\x01` Binary Bridge (`Dao.Alignment.Runtime.AuditGuard`)
+# Verified runtime guard refinement and binary certificate bridge
 
-Zero-axiom constructive refinement layer (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.CoAlignment`
-only; strictly ZERO `Mathlib`, ZERO `Dao.Analysis`, ZERO `ℝ`, ZERO `Classical.choice`, ZERO
+**Main theorem.** `checkDynamicTraceCutSound`: If the executable dynamic wire-certificate trace checker accepts a list of certificates, the trace satisfies the relational dynamic cut invariant from empty taint.
+
+Constructive refinement layer (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.CoAlignment`
+only; strictly ZERO `Mathlib`, ZERO `Dao.Analysis`, ZERO `ℝ`, ZERO
 `deriving Repr`, ZERO `omega`/`simp`).
 
 Establishes:
@@ -1243,7 +1245,7 @@ def goldenCertifiedStep : CertifiedAuditStep :=
 theorem goldenVectorCertifiedStep :
     certifiedStepAllow goldenCertifiedStep = true := rfl
 
-/-! ## 9. Per-Step & Cumulative-Taint Dynamic `WireNodeCert` Transition Guards (`#[]` zero-axiom) -/
+/-! ## 9. Per-Step & Cumulative-Taint Dynamic `WireNodeCert` Transition Guards (constructive) -/
 
 private def natEqBool (a b : Nat) : Bool :=
   Nat.ble a b && Nat.ble b a

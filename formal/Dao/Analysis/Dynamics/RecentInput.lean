@@ -6,6 +6,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Recovering the latest of two inputs from decaying sums
 
+**Main theorem.** `decodableIff`: the latest of two decaying unit-incremented coordinates is recoverable under gain `g` and error `ε` iff `2 * ε < g` and `2 * ε ≤ g * (1 - 2 * r) / (1 - r)`.
+
 At each step exactly one coordinate receives a unit increment after both
 have decayed. A single observation scales the two sums by a common gain
 and can perturb each by up to ε. The observer may know the length and use

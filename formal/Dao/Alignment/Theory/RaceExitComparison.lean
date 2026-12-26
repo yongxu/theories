@@ -4,7 +4,9 @@ set_option genInjectivity false
 /-!
 # Race Exit Comparison, E2/E3 Non-Equivalence, Deterrence Scaling, and Capture-on-Pause
 
-Pure `Init`-only formalization (zero `Mathlib` imports, zero axioms `#[]`, zero `sorry`)
+**Main theorem.** `highCaptureTraceLocked`: Once a trajectory enters the high-capture quadrant, every post-pause trace remains locked inside it.
+
+Pure `Init`-only formalization (zero `Mathlib` imports, no `sorry`)
 addressing Route 3 item N1-05:
 
 1. **Four-way same-condition comparison** (`race`, `decouple`, `pauseE2`, `slowdownE3`)
@@ -398,7 +400,7 @@ theorem e2NotEquivalentToE3 :
 def deterrenceHolds (qNum qDen gainG penaltyL : Nat) : Prop :=
   qDen * gainG ≤ qNum * (gainG + penaltyL)
 
-/-! ## Private Zero-Axiom `Nat` Helpers -/
+/-! ## Private `Nat` Helpers -/
 
 private theorem zeroAxAddMul (a b c : Nat) : (a + b) * c = a * c + b * c := by
   rw [Nat.mul_comm (a + b) c, Nat.mul_add, Nat.mul_comm c a, Nat.mul_comm c b]

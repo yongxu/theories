@@ -1266,12 +1266,12 @@
       ],
       "compound_forms": [],
       "lean_anchors": [
-        "Dao.Analysis.Geometry.RealComplexTomography.singleSystemRealReproducesComplex",
-        "Dao.Analysis.Geometry.RealComplexTomography.complexUniqueLocalTomographyDim",
-        "Dao.Analysis.Geometry.RealComplexTomography.realBlindStatesProductBlind",
-        "Dao.Analysis.Geometry.RealComplexTomography.realBlindStatesPovmAndBaseDistOne",
+        "Dao.Analysis.Quantum.RealComplexTomography.singleSystemRealReproducesComplex",
+        "Dao.Analysis.Quantum.RealComplexTomography.complexUniqueLocalTomographyDim",
+        "Dao.Analysis.Quantum.RealComplexTomography.realBlindStatesProductBlind",
+        "Dao.Analysis.Quantum.RealComplexTomography.realBlindStatesPovmAndBaseDistOne",
         "Dao.Analysis.Geometry.RenouNetwork.renouComplexStrictlyBeatsEveryRealNetwork",
-        "Dao.Analysis.Geometry.QuadraticToRebitBridge.tensorOfTwoComplexStructuresIsSplitInvolution"
+        "Dao.Analysis.Quantum.QuadraticToRebitBridge.tensorOfTwoComplexStructuresIsSplitInvolution"
       ],
       "note": "D-ANAL-038 Analysis real versus complex composition."
     },

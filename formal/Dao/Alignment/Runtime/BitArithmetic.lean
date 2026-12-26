@@ -4,7 +4,9 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Shared Pure-`Nat` Bitwise & Modular Arithmetic (`Dao.Alignment.Runtime.BitArithmetic`)
+# Shared pure bitwise and modular arithmetic on natural numbers
+
+**Main theorem.** `bitAnd64NeZeroIff`: The 64-bit bitwise AND of two natural numbers is nonzero if and only if they share a set bit below position 64.
 
 **Proved inside this model:**
 Collects the pure `Nat` bit extraction/disjointness helpers from `AuditGuard`, the 64-bit bitwise
@@ -12,11 +14,11 @@ primitives from `VerdictKernel` §1, and the u32/u64 modular & bitwise algebra f
 This root module breaks the former `WasmCore ← VerdictKernel` import inversion so `WasmAst`,
 `WasmSemantics`, and `WasmCodec` have zero dependency on `VerdictKernel`.
 
-**External assumptions & scope (`DE-30`):**
+**External assumptions & scope:**
 Pure constructive `Nat` arithmetic; no machine-word overflow assumptions outside explicit `% 2^32`
 and `% 2^64` bounds.
 
-**Contract:** `#[]` strict `Init`-only (`Tier 1 Spine`).
+**Contract:** `Init`-only.
 -/
 
 namespace Dao.Alignment.Runtime.BitArithmetic
@@ -55,7 +57,7 @@ theorem masksDisjointBitsSound :
 
 /-! ## 2. 64-Bit Bitwise Primitives (formerly `VerdictKernel` §1) -/
 
-/-! ## 1. Pure `Nat` 64-Bit Bitwise Primitives (`#[]` Zero-Axiom) -/
+/-! ## 1. Pure `Nat` 64-Bit Bitwise Primitives (Constructive) -/
 
 /-- `natEqBool a b` decides `a = b` purely via `Nat.ble`. -/
 def natEq (a b : Nat) : Bool :=
@@ -334,7 +336,7 @@ theorem masksDisjointBitsIff (k a b : Nat) :
 
 /-! ## 3. u32 / u64 Modular & Bitwise Algebra (formerly `WasmCore` §1) -/
 
-/-! ## 1. Pure `Nat` u32 / u64 Modular & Bitwise Algebra (`#[]` Zero-Axiom) -/
+/-! ## 1. Pure `Nat` u32 / u64 Modular & Bitwise Algebra (Constructive) -/
 
 def u32Mod : Nat := 4294967296
 def u64Mod : Nat := 18446744073709551616

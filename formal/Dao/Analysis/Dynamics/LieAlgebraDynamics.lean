@@ -11,7 +11,9 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Lie Algebra Commutants, Matrix Exponential Flows & `so(3)` (`Dao.Analysis.Dynamics.LieAlgebraDynamics`)
+# Lie Algebra Commutants, Matrix Exponential Flows & `so(3)`
+
+**Main theorem.** `infinitesimalMetricConserved`: whenever `Hᵀ * M + M * H = 0`, the quadratic form defined by `M` is conserved along the matrix exponential flow `matExpFlow H t *ᵥ x₀` for all `t : ℝ`.
 
 Proved inside this model:
 1. **Lie Algebra Commutants & Invariant Submodules**:
@@ -51,8 +53,7 @@ Proved inside this model:
      `matExpFlow jx (π/2) * matExpFlow jy (π/2) ≠ matExpFlow jy (π/2) * matExpFlow jx (π/2)`.
 
 External assumptions & scope:
-- Rank-1 Mathlib module (`Dao.Analysis.Dynamics`), standard Mathlib axioms only (`propext`,
-  `Classical.choice`, `Quot.sound`; zero `sorryAx`).
+- Rank-1 Mathlib module (`Dao.Analysis.Dynamics`).
 - Does not claim that any empirical physical or software system realizes a given Lie algebra flow.
 -/
 

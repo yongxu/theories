@@ -13,18 +13,14 @@ import Dao.Core.WenSemantics.SituationOperator
 set_option genInjectivity false
 
 /-!
-# Constructive `0`-Axiom Sharpness Counter-Witnesses (`Dao.Core.Models.Witnesses`)
+# Constructive Sharpness Counter-Witnesses
 
-Distilled from:
-- `Becoming.Optimum.Base` (`76b0c76149`)
-- `Becoming.ClosedCapture` (`fb3fdb6313`)
-- `Becoming.SeamLoop` (`fd3b1e5c66`)
-- `Becoming.PinwheelTwoThree` (`44324d61e0`)
-- `Becoming.Kernel.DissipativeOpen` (`fd3b1e5c66`)
-- `Becoming.Witnesses` (`fd3b1e5c66`)
+Distilled from earlier optimum, closed-capture, seam-loop, pinwheel, dissipative-open, and witness modules.
 
-Provides five constructive `0`-axiom (`#[]`) sharpness counter-witnesses instantiated directly
-from core theorems of `Dao.Core.Kernel`, `Dao.Core.Dissipation` and `Dao.Core.Structure`:
+**Main theorem.** `twoLakeFishery`: optimizing the `store`-only proxy drains the unmonitored `source` to `0` while no `store`-closed certificate separates the safe and depleted allocations.
+
+Provides five constructive sharpness counter-witnesses instantiated directly from core theorems of
+`Dao.Core.Kernel`, `Dao.Core.Dissipation` and `Dao.Core.Structure`:
 1. `twoLakeFishery`: `store`-proxy optimization drains `source` to `0` (`optimumEndsBeyond`)
    while `FiberSplit` refutes any `store`-only closed certificate (`agreeRefutesClosedCert`).
 2. `ungatedRebound`: from share `3` with the rule on, `Observation.Locked` holds for every reading
@@ -39,7 +35,7 @@ from core theorems of `Dao.Core.Kernel`, `Dao.Core.Dissipation` and `Dao.Core.St
    `serialSchedulePreservesFloor`) proving concurrent draws breach `floor` while staggered serial
    draws preserve `floor`.
 
-All definitions and theorems are `Init`-only with strictly `#[]` axioms.
+All definitions and theorems are built over `Init` only.
 -/
 
 namespace Dao.Core.Models.Witnesses

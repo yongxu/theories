@@ -5,6 +5,8 @@ set_option genInjectivity false
 /-!
 # How late can preparation start?
 
+**Main theorem.** `serialIff`: Completing two serial stages within `n` ticks is equivalent to preparing the first stage to reach the `Q`-solvable region within `n` ticks.
+
 Each state must describe the actor's information, including the available
 permissions and resources. One tick buys one enabled action. All its possible
 outcomes count, including late replies. The next choice may depend on the

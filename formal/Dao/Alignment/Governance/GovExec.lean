@@ -6,21 +6,23 @@ set_option genInjectivity false
 set_option backward.match.sparseCases false
 
 /-!
-# Executable Deterministic Stepper & Batch Runner (`Dao.Alignment.Governance.GovExec`)
+# Executable deterministic stepper for the governance state machine
 
-Strict `#[]` zero-axiom (`Init` + `Dao.Alignment.Governance.GovState` ONLY, zero `.injEq` `propext`
-exemption, zero `deriving Repr`, zero `Mathlib`, zero `Classical`, zero `sorry`) executable
+**Main theorem.** `govStepExecIff`: The executable stepper returns `some s'` if and only if the relational governance transition relates `s`, `a`, and `s'`.
+
+Built on (`Init` + `Dao.Alignment.Governance.GovState` only, zero `.injEq`
+exemption, zero `deriving Repr`, zero `Mathlib`, zero `Classical`, no `sorry`) executable
 companion to `Dao.Alignment.Governance.GovState`:
 
 1. **`govStepExec`**: deterministic `GovRuntimeState → GovAction → Option GovRuntimeState`
    covering all 21 constructors of `GovAction`.
-2. **Constructive `#[]` Equivalence**:
+2. **Constructive Equivalence**:
    - `govStepExecSound : govStepExec s a = some s' → govStep s a s'`
    - `govStepExecComplete : govStep s a s' → govStepExec s a = some s'`
    - `govStepExecIff : govStepExec s a = some s' ↔ govStep s a s'`
 
 *(Differential JSON/IO batch driver lives in `wen/scripts/verify_governance_parity.py` so this
-formal module remains 100% pure `#[]` zero-axiom without `IO` or `String` constants. Per `DE-30`,
+formal module remains 100% pure constructive without `IO` or `String` constants. Note:
 finite differential traces validate sampled scenarios against the formal stepper; machine-checked
 compiler refinement from Rust/Python runtimes remains external.)*
 -/
@@ -30,7 +32,7 @@ namespace Dao.Alignment.Governance.GovExec
 open Dao.Alignment.Governance.GovState
 open Dao.Alignment.Governance.GovInvariants
 
-/-! ## 1. Pure Boolean Matching Helpers & Constructive Lemmas (`#[]`) -/
+/-! ## 1. Pure Boolean Matching Helpers & Constructive Lemmas -/
 
 def hasMatchingLocalQueue (attemptId stageEpoch : Nat) : List PendingAttempt → Bool
   | [] => false
@@ -215,7 +217,7 @@ private theorem hasAuthorizedLocalQueueComplete {s : GovRuntimeState} {attemptId
       | tail _ hIn =>
         exact hasAuthorizedLocalQueueComplete ⟨p, hIn, hp1, hp2, hp3, hp4⟩
 
-/-! ## 2. Executable Stepper `govStepExec` & Equivalence Proofs (`#[]`) -/
+/-! ## 2. Executable Stepper `govStepExec` & Equivalence Proofs -/
 
 /-- Executable deterministic transition function covering all 21 `GovAction` constructors. -/
 def govStepExec (s : GovRuntimeState) (a : GovAction) : Option GovRuntimeState :=

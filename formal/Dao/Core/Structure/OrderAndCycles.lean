@@ -9,13 +9,16 @@ import Dao.Core.Dissipation.Deadlines
 set_option genInjectivity false
 
 /-!
-# Anti-Ranking Preorders, Pigeonhole & Cycle Closure (`Dao.Core.Structure.OrderAndCycles`)
+# Anti-Ranking Preorders, Pigeonhole & Cycle Closure
+
+**Main theorem.** `totalRefutesCrossedRelations`: whenever two contexts cross on two states `a` and
+`b`, no total relation preserves liveness uniformly across all contexts.
+**Main theorem.** `totalSafeIffNested`: a safe total preorder exists if and only if contextual
+liveness profiles are nested under `ContextDominates`.
 
 **Proved inside this model:** Universal anti-ranking (`Preorder`, `TotalPreorder`, `totalRefutesCrossedRelations`, `totalSafeIffNested`), `BoundedRankChain.stabilizes`, finite pigeonhole (`natPigeonholeBounded`), `EdgeReach` cycle closure, and coprime `(2, 3)` phase collision.
 
-**External assumptions & scope (`DE-30`):** Pure discrete order/combinatorial results over finite or bounded-rank carriers.
-
-**Contract:** `#[]` strict `Init`-only | `Tier 1 Spine`
+**External assumptions & scope:** Pure discrete order/combinatorial results over finite or bounded-rank carriers.
 -/
 
 namespace Dao.Core.Structure.OrderAndCycles

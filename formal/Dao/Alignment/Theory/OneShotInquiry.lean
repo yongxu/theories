@@ -6,6 +6,8 @@ set_option autoImplicit false
 /-!
 # Can every proper subfamily be easy while the whole family is impossible?
 
+**Main theorem.** `decidesIff`: Because querying consumes the original, an adaptive policy decides whether it was `none` on a subfamily if and only if at least one candidate is excluded.
+
 The target is one bit about the original, whether it was `none`. Question
 `i` answers yes only on `some j` with `j ≠ i`. Asking replaces the original
 by that answer. Later questions return a blank, but the policy and judge

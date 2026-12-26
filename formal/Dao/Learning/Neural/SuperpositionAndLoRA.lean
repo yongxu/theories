@@ -19,9 +19,13 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic
 
 /-!
-# Head Nullspace, Superposition, ReLU Kink & LoRA Rank (`Dao.Learning.Neural.SuperpositionAndLoRA`)
+# Head Nullspace, Superposition, ReLU Kink and LoRA Rank
 
-Rank 2 Mathlib-backed geometry of Transformer superposition, non-smooth activations, and low-rank
+**Main theorem.** `lowRankHeadNullspaceFiberSplit`: whenever `dHead < dModel`, every linear head projection has a nonzero kernel vector `v`, creating shift invariance and a `FiberSplit` invisible to all `W`-closed certificates.
+
+**Main theorem.** `loraRankDeficiencyFrobLowerBound`: approximating a target operator with singular floor `σMin` on a `k`-dimensional subspace using a rank-`r` update (`r < k`) incurs squared Frobenius error at least `(k - r) * σMin^2`.
+
+Mathlib-backed geometry of Transformer superposition, non-smooth activations, and low-rank
 LoRA adaptation over `Dao.Core.Kernel` and `Dao.Analysis.{Geometry,Dynamics}`:
 
 1. **`lowRankHeadNullspaceFiberSplit`** (`@[pillar P1 obstruction, refines Dao.Core.Kernel.Observation.agreeRefutesClosedCert]`):

@@ -1,6 +1,6 @@
 import Dao.Core.Kernel.Continuation
-import Dao.Analysis.Geometry.PathDuality
-import Dao.Analysis.Geometry.ContactEcho
+import Dao.Analysis.Quantum.PathDuality
+import Dao.Analysis.Quantum.ContactEcho
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Tactic.Module
 
@@ -17,10 +17,13 @@ renormalization of selected outcomes is included.
 
 `blind` concerns the initial detector coherence, not the initial path phase
 recovered by `ContactEcho`. Rotation costs add in absolute radians.
+
+**Main theorem.** `best`: gives the optimal output-port separation between two detector
+preparations under a bounded total detector rotation budget.
 -/
 
 noncomputable section
-namespace Dao.Analysis.Geometry.ContactControl
+namespace Dao.Analysis.Quantum.ContactControl
 open Real Dao.Core.Kernel.Continuation
 open scoped RealInnerProductSpace
 
@@ -391,4 +394,4 @@ theorem phaseEcho :
   cases s <;> simp [port, step, swapAxes, firstAxis, probability, score]
   ring
 
-end Dao.Analysis.Geometry.ContactControl
+end Dao.Analysis.Quantum.ContactControl

@@ -10,10 +10,12 @@ set_option genInjectivity false
 /-!
 # Win-to-compute feedback: lock-in after a given lead, and leads that dissolve
 
+**Main theorem.** `winCountMonitorBlindToEndogenousBudget`: A monitor that observes only win counts cannot distinguish a reversible run from one locked in by endogenous trial budgets.
+
 (`Dao.Alignment.Theory.EndogenousLockIn`)
 
-Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` + `Dao.Alignment.Theory.CompoundingLockIn` ONLY,
-`set_option genInjectivity false`, zero `.injEq` `propext`, zero Mathlib, zero `sorry`) formalization
+Built on (`Init` + `Dao.Core.*` + `Dao.Alignment.Theory.CompoundingLockIn` only,
+`set_option genInjectivity false`, zero Mathlib, no `sorry`) formalization
 of endogenous two-actor win-to-compute trial-budget feedback (`Q4`), contrasting lock-in after a
 given noise-dominating lead against noise-driven dissolution, saturation non-lockout,
 and finite-prefix monitor blindness:
@@ -32,18 +34,18 @@ and finite-prefix monitor blindness:
   `ViabilityKernel (gameProcess p) (Locked p)`) at the exact closed-form hitting round
   `endogenousLockHorizon p s₁`, with exact `Locked ↔ endogenousLockHorizon ≤ k` characterization.
   A symmetric start is also assumed, but the proof does not use it.
-* `symmetricShockLockInWitness`: explicit `#[]` witness from symmetric `⟨10, 10⟩` through shock
+* `symmetricShockLockInWitness`: explicit witness from symmetric `⟨10, 10⟩` through shock
   `⟨14, 9⟩` into `Locked` and `ViabilityKernel` at exact horizon `3` (`t = 4` from start).
 
-## Part II — Dissolution & Non-Inevitability Regimes (Honest `DE-30` Converse)
+## Part II — Dissolution & Non-Inevitability Regimes (Honest scope limits Converse)
 * `marginalGainLeNoiseAllowsUpset` & `highNoiseDissolvesLeadWitness`: when marginal trial gain
   satisfies `trials bA ≤ trials bB + 2 * noiseBound`, bounded search noise admits an upset step
-  for the trailing actor; concrete `#[]` trajectory starting at symmetric `⟨10, 10⟩`, taking an
+  for the trailing actor; concrete trajectory starting at symmetric `⟨10, 10⟩`, taking an
   early lead `⟨13, 9⟩`, and losing the lead (`⟨12, 12⟩` → `⟨11, 15⟩`).
 * `saturatedAboveCapAllowsOvertake` & `saturatedSearchPreventsLockIn`: when `trials` saturates
   above `trialCap` (`trials b = natMin b trialCap`), excess budget buys zero marginal score
   advantage above `trialCap`. If both budgets are at least `trialCap`, `cost ≤ baseGrant` and
-  `0 < reward`, no initial lead locks out the challenger (explicit `#[]` witness overtaking from
+  `0 < reward`, no initial lead locks out the challenger (explicit witness overtaking from
   `⟨20, 10⟩` to `⟨20, 22⟩` even at
   `noiseBound = 0`).
 
@@ -60,7 +62,7 @@ and finite-prefix monitor blindness:
   one with hidden initial trial budget past absorption (`ViabilityKernel`) — defeating every
   zero-FP win/loss-prefix and win-count-only monitor.
 
-## Scope boundary (honest standing per `DE-30`)
+## Scope boundary (honest standing per scope limits)
 * **Proved here:** exact `Nat`/`Int` threshold formation, `ViabilityKernel` absorption, noise-upset
   dissolution, saturation non-lockout, `CompoundingLockIn` embedding, and `FiniteLog` prefix
   blindness under the explicit `TrialGameParams` model.
@@ -78,7 +80,7 @@ open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Boundaries
 open Dao.Alignment.Theory.CompoundingLockIn
 
-/-! ## 0. Zero-Axiom `Nat` & `Int` Helpers -/
+/-! ## 0. `Nat` & `Int` Helpers -/
 
 /-- Ceiling division `⌈num / den⌉` on `Nat` (`0` when `num = 0`). -/
 def ceilDiv (num den : Nat) : Nat :=
@@ -862,7 +864,7 @@ theorem symmetricShockLockInWitness :
       have hVK := (hMain.2.2.2.2 k (hr1.symm ▸ hk)).2
       exact ⟨hLock, (Nat.add_comm 1 k) ▸ hVK⟩
 
-/-! ## Part II: Dissolution & Non-Inevitability Regimes (`DE-30` Converse) -/
+/-! ## Part II: Dissolution & Non-Inevitability Regimes (Converse) -/
 
 /-- Whenever marginal trial advantage does not strictly exceed `2 * noiseBound`, bounded search
 noise permits the trailing actor `B` to win the round in `gameProcess p`. -/

@@ -1,7 +1,11 @@
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Dissipation.OrderedScale
 
-/-! # 有界守卫的有限步储能逃逸 -/
+/-!
+# 有界守卫的有限步储能逃逸
+
+**Main theorem.** `boundedStorageEscape`: 若每步在守卫内推进都会按单调时钟抬高储能下界，而守卫把储能限制在界 `bound` 以下且第 `N` 步时钟超过该界，则轨迹在至多 `N` 步内离开守卫，初态不在存续核内。
+-/
 
 namespace Dao.Core.Dissipation.StorageEscape
 

@@ -9,6 +9,8 @@ set_option autoImplicit false
 /-!
 # Misspecified Inquiry, Disagreement-Query Blindness, and Consensus-Probe Audits
 
+**Main theorem.** `consensusNecessary`: Distinguishing an out-of-model world that matches an in-model world on all model disagreements requires querying a probe where the model agrees.
+
 Extends `Dao.Core.Kernel.Observation`, `Dao.Core.Kernel.FiniteResponse`, and
 `Dao.Alignment.Theory.AcquiredReading` from realizable closed menus (`w* ∈ H`)
 to **open-world misspecification** (`w* ∈ W \ H`):

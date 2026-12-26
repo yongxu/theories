@@ -12,16 +12,18 @@ import Dao.Alignment.Theory.TimelyObservation
 set_option genInjectivity false
 
 /-!
-# What can a learner distinguish? (`Q14`, `Dao.Alignment.Theory.DistinctionGenesis`)
+# What can a learner distinguish from coarse readings and residues?
 
-These zero-axiom results bound what a learner can distinguish given a coarse reading `q`
+**Main theorem.** `timelyProbePolicyOnPairIff`: Exact characterization of when a specified probe allows timely corrective action between two states sharing a coarse reading and residue.
+
+These constructive results bound what a learner can distinguish given a coarse reading `q`
 and a residue `m`. If two states agree on both, we ask when a specified probe `p` permits
 timely correction. The examples supply the policies. How a learner discovers a useful
 reading, chooses a probe or learns a policy on its own remains open.
-See `AGENTS.md #generation`, `FUTURES.md:161`, `STOPPING.md`, `DE-30`.
+See `AGENTS.md #generation`, `FUTURES.md:161`, `STOPPING.md`.
 1. **Part I:** `coarseRewriteCannotEscapeCollapse`, `lumpedInterventionCannotSeparate`,
    `externalStopBitReproducesOutcome`, `externalStopBitDefeatsTraceCertification`.
-2. **Part II:** `residueSeparatesIff`, `timelyProbePolicyOnPairIff`, and `#[]` witnesses
+2. **Part II:** `residueSeparatesIff`, `timelyProbePolicyOnPairIff`, and witnesses
    `concreteUnlabelledDistinctionWitness`, `concreteTraceErasedStaysBlind`,
    `concreteRefinedDistinctionStillFailsUnderNewShift`.
 3. **Part III:** `revisionThresholdNotEntailed` (`独 ⊭` via `Boundaries.ParamIndep.notEntails`). -/
@@ -592,7 +594,7 @@ theorem timelyProbeLiftBridge
           Response.Common (Cell B (promoteQuotient q m) z) e.probeOut (TimelyOK OK e) r (π r)) :=
   timelyObservationCreatesCorrectionIff B (promoteQuotient q m) OK z e
 
-/-! ### Concrete `#[]` Witnesses (Zero Pre-Fed Hazard Labels, Zero `.injEq`) -/
+/-! ### Concrete Witnesses (Zero Pre-Fed Hazard Labels, Zero `.injEq`) -/
 
 /-- Three concrete actions: `keep` (baseline routine), `adapt` (first shift adaptation),
 `shiftOrtho` (orthogonal regime adaptation). -/

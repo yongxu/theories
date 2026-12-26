@@ -9,17 +9,21 @@ import Dao.Core.Kernel.Boundaries
 set_option genInjectivity false
 
 /-!
-# Situation-Operator Unified Bridge (`Dao.Core.WenSemantics.SituationOperator`, 一动 ≡ 情境收窄算子 × `DIR6` `Op 18`)
+# Situation-Operator Unified Bridge (一动 ≡ 情境收窄算子 × DIR6 Op 18)
+
+**Main theorem.** `situationNarrowComp`: the narrowed composition `op₁.narrow op₂` admits state `σ` under horizon `H` if and only if both `op₁` and `op₂` admit `σ` under `H`.
+
+**Main theorem.** `compareVerdictEquivFiberSplit`: `epistemicClamp` reports `.fiberSplitHomonym` precisely when the comparison evidence contains a fiber-splitting pair.
 
 Distilled from:
 - `DIR6` `Op 18` (`spec/wenli_sitop_v1.json`, `spec/parent_laws_v1.json`)
-- `WenLi.Laws` + `WenLi.Naming` (`label_swap_preserves_truth`, `LueV`, `StrictQuote`)
+- WenLi.Laws + WenLi.Naming (`label_swap_preserves_truth`, `LueV`, `StrictQuote`)
 - `daoli-elab::fiber_ir::LueGuard` (`shift_reopens_que`)
 
 Formalizes:
 1. **Stratification, Polarity, Carrier Roles, Origin, Badges & Subcodes:**
    `CarrierSort`, `CausalRole`, `Stratum`, `ActionPolarity`, `QuoteSeam`, `SketchOrigin`,
-   `TrustBadge`, `OpenSubcode` (no `Repr`, zero `propext` in `DecidableEq`).
+   `TrustBadge`, `OpenSubcode` (no `Repr`).
 2. **Structured `B0PredExpr` AST & `LueGuard` / `LueGuardSpec`:**
    Zero-string-predicate `B0PredExpr` AST with total evaluator `B0PredExpr.eval`, semantic
    `LueGuard`, computable `LueGuardSpec`, `lueGuardShiftReopensQue`, and `shiftPreservesS1`.
@@ -37,7 +41,7 @@ Formalizes:
 6. **Isolated Wire Serialization (`namespace Wire`):**
    Exact `wenli_sitop_v1.json` / `parent_laws_v1.json` wire strings.
 
-All definitions and theorems are `Init`-only with strictly `#[]` axioms.
+All definitions and theorems are `Init`-only.
 -/
 
 namespace Dao.Core.WenSemantics.SituationOperator

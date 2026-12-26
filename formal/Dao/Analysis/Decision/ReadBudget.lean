@@ -5,6 +5,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Spending a finite stock on erasure readings
 
+**Main theorem.** `readAllOptimal`: under the replenished erasure-reading Bellman recursion, spending a read whenever stock and opportunities remain achieves the optimal horizon survival value.
+
 At each round a correct guess has probability one half. Each paid read
 independently reveals the answer with probability `p`, otherwise it reports
 an erasure. An error ends the run. The stock is replenished by `r` after a
