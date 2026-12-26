@@ -668,7 +668,7 @@ const GUITU_ANCHORS = new Map([
   [['对数夹逼'], 'Dao.Analysis.Probability.RationalInterval', 'ratLogPtSound'],
   [['全变差界', '概率全变差桥'], 'Dao.Analysis.Probability.Divergences', 'tvDistPushKernelDobrushin'],
   [['操作范空间桥'], 'Dao.Analysis.Geometry.BaseNorm', 'BaseNormSpace.baseDistTriangle'],
-  [['有理超鞅维尔界定理'], 'Dao.Analysis.Probability.RationalStochastic', 'ratSupermartingaleVilleBound'],
+  [['有理超鞅维尔界定理'], 'Dao.Analysis.Decision.RationalSupermartingale', 'ratSupermartingaleVilleBound'],
 ].flatMap(([stubs, module, theorem]) => stubs.map((stub) => [
   stub, { host_module: module, host_theorem: `${module}.${theorem}` },
 ])));

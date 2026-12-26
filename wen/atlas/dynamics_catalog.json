@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 337,
+  "total_leaf_modules": 338,
   "modules": [
     "Dao.Alignment.Bridges.GenesisMechanismBridge",
     "Dao.Alignment.Bridges.Mechanistic",
@@ -141,6 +141,7 @@
     "Dao.Analysis.Decision.ListenerLoss",
     "Dao.Analysis.Decision.PrivateRisk",
     "Dao.Analysis.Decision.ProbeControl",
+    "Dao.Analysis.Decision.RationalSupermartingale",
     "Dao.Analysis.Decision.ReadBudget",
     "Dao.Analysis.Decision.SequentialDetection",
     "Dao.Analysis.Decision.SignalStructureVariational",
@@ -4261,14 +4262,18 @@
       "title": "Ville鞅界与随时有效性",
       "summary": "Nonnegative supermartingales, live and anytime Ville inequalities, sharpness witness, and stopped-wealth steps.",
       "modules": [
-        "Dao.Analysis.Decision.SequentialDetection"
+        "Dao.Analysis.Decision.SequentialDetection",
+        "Dao.Analysis.Decision.RationalSupermartingale"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.SequentialDetection.IsNonnegSupermartingale",
         "Dao.Analysis.Decision.SequentialDetection.villeInequalityLive",
         "Dao.Analysis.Decision.SequentialDetection.anytimeVilleInequality",
         "Dao.Analysis.Decision.SequentialDetection.anytimeVilleSharpnessWitness",
-        "Dao.Analysis.Decision.SequentialDetection.stoppedWealthSupermartingaleStep"
+        "Dao.Analysis.Decision.SequentialDetection.stoppedWealthSupermartingaleStep",
+        "Dao.Analysis.Decision.RationalSupermartingale.checkRatSupermartingale",
+        "Dao.Analysis.Decision.RationalSupermartingale.ratSupermartingaleCheckSound",
+        "Dao.Analysis.Decision.RationalSupermartingale.ratSupermartingaleVilleBound"
       ],
       "pillar": "P2",
       "wall": "none",

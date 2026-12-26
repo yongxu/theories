@@ -692,6 +692,19 @@
       "resolution": "module"
     },
     {
+      "anchor": "Dao.Analysis.Decision.RationalSupermartingale.ratSupermartingaleVilleBound",
+      "axiom_status": "sweep_covered_static",
+      "axioms_registered": true,
+      "consumers": [
+        "wen/crates/daoli-wen4-goal/src/compiler.rs:3436"
+      ],
+      "kind": "theorem",
+      "lean_file": "formal/Dao/Analysis/Decision/RationalSupermartingale.lean",
+      "lean_line": 81,
+      "lean_name": "Dao.Analysis.Decision.RationalSupermartingale.ratSupermartingaleVilleBound",
+      "resolution": "exact"
+    },
+    {
       "anchor": "Dao.Analysis.Decision.ReadBudget",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
@@ -1558,19 +1571,6 @@
       "lean_file": "formal/Dao/Analysis/Probability/RationalStochastic.lean",
       "lean_line": 317,
       "lean_name": "Dao.Analysis.Probability.RationalStochastic.ratProdDist",
-      "resolution": "exact"
-    },
-    {
-      "anchor": "Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound",
-      "axiom_status": "sweep_covered_static",
-      "axioms_registered": true,
-      "consumers": [
-        "wen/crates/daoli-wen4-goal/src/compiler.rs:3436"
-      ],
-      "kind": "theorem",
-      "lean_file": "formal/Dao/Analysis/Probability/RationalStochastic.lean",
-      "lean_line": 522,
-      "lean_name": "Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound",
       "resolution": "exact"
     },
     {

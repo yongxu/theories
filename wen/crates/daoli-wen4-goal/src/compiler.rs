@@ -3432,8 +3432,8 @@ fn resolve_guitu_anchor(
             "mathlib_classical_standard",
         ),
         "有理超鞅维尔界定理" => (
-            "Dao.Analysis.Probability.RationalStochastic",
-            "Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound",
+            "Dao.Analysis.Decision.RationalSupermartingale",
+            "Dao.Analysis.Decision.RationalSupermartingale.ratSupermartingaleVilleBound",
             "mathlib_classical_standard",
         ),
         _ => {
@@ -3460,7 +3460,7 @@ fn guitu_anchor_matches_the_exact_stub() {
         ),
         (
             "有理超鞅维尔界定理",
-            "Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound",
+            "Dao.Analysis.Decision.RationalSupermartingale.ratSupermartingaleVilleBound",
         ),
     ] {
         assert_eq!(resolve_guitu_anchor(stub).unwrap().1, expected);

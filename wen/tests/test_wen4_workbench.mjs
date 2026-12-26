@@ -499,7 +499,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
   const ville = evaluateDeterministicWen4(mixed).source_analysis;
   assert.ok(ville.theorem_names.length > 0);
   assert.equal(ville.guitu_declarations[0].host_theorem,
-    'Dao.Analysis.Probability.RationalStochastic.ratSupermartingaleVilleBound');
+    'Dao.Analysis.Decision.RationalSupermartingale.ratSupermartingaleVilleBound');
   assert.equal(ville.uses_host_analysis, false);
   assert.equal(ville.host_analysis_block, null);
   assert.deepEqual(editBridge(original).sa.guitu_bridges, c18Res.source_analysis.guitu_bridges);
