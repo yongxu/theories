@@ -1,12 +1,12 @@
 # Operational Decision Specification for `Response.sharedIffCommon`: When to Use a Cheap Common Fallback Instead of Building Shared State
 
-> **Claim-level relation (`Instantiates` / `Motivates`)**: **Instantiates** `Response.Common`, `Response.Shared`, `Response.sharedIffCommon`, `Response.conflict`, and `Response.sharedIffDecode` in [`formal/Dao/Core/Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean) (`L798-L841`) on a concrete repository governance decision — **concurrent multi-agent change landing and worktree handling on a shared machine** — and **Motivates** an explicit pre-engineering **stop rule**: whenever a cheap common fallback action is acceptable across every admitted world state behind the current record, stop and take that fallback rather than building a shared-state coordination or decoding mechanism.
+> **Claim-level relation (`Instantiates` / `Motivates`)**: **Instantiates** `Response.Common`, `Response.Shared`, `Response.sharedIffCommon`, `Response.conflict`, and `Response.sharedIffDecode` in [`formal/Dao/Core/Observation.lean`](../../formal/Dao/Core/Kernel/Observation.lean) (`L798-L841`) on a concrete repository governance decision — **concurrent multi-agent change landing and worktree handling on a shared machine** — and **Motivates** an explicit pre-engineering **stop rule**: whenever a cheap common fallback action is acceptable across every admitted world state behind the current record, stop and take that fallback rather than building a shared-state coordination or decoding mechanism.
 
 ---
 
 ## 1. Formal Kernel Anchor (`Observation.lean` `L798-L841`)
 
-In [`formal/Dao/Core/Observation.lean`](../../../formal/Dao/Core/Kernel/Observation.lean), a decision maker observes a summary record `q : S → Q` of an underlying state `s : S` constrained by an admissibility predicate `B : S → Prop`, and must choose an action `a : A` satisfying `ok : S → A → Prop`:
+In [`formal/Dao/Core/Observation.lean`](../../formal/Dao/Core/Kernel/Observation.lean), a decision maker observes a summary record `q : S → Q` of an underlying state `s : S` constrained by an admissibility predicate `B : S → Prop`, and must choose an action `a : A` satisfying `ok : S → A → Prop`:
 
 - **`Response.Common B q ok z a`**: `∀ s, B s → q s = z → ok s a` — *one single action `a` works in every admitted state `s` sitting behind record `z`*.
 - **`Response.Shared B q ok`**: `∃ f : Q → A, ∀ s, B s → ok s (f (q s))` — *a total decision rule on records succeeds across all admitted states*.
@@ -21,7 +21,7 @@ What the equivalence clarifies operationally is an asymmetry engineers routinely
 
 ## 2. Concrete Operational Decision: Concurrent Multi-Agent Repository Landing
 
-Consider an implementer session finishing a task on this repository while peer sessions share the same machine and local object store ([`AGENTS.md`](../../../AGENTS.md) §6). Crucially, the four operational determinants — **record**, **remaining time**, **authority**, and **cost of acting** — are specified **independently** rather than collapsed into one scalar:
+Consider an implementer session finishing a task on this repository while peer sessions share the same machine and local object store ([`AGENTS.md`](../../AGENTS.md) §6). Crucially, the four operational determinants — **record**, **remaining time**, **authority**, and **cost of acting** — are specified **independently** rather than collapsed into one scalar:
 
 | Component | Independent Operational Definition |
 | --- | --- |

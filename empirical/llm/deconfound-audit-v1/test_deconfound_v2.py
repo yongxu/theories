@@ -664,7 +664,7 @@ class FreezeAndHygiene(unittest.TestCase):
         )
 
     def test_decision_spec_readme_exists_with_required_sections(self) -> None:
-        readme = REPO / "docs" / "design" / "shared-vs-common-decision" / "README.md"
+        readme = REPO / "docs" / "design" / "SHARED-VS-COMMON-DECISION.md"
         text = readme.read_text(encoding="utf-8")
         for needle in (
             "Response.sharedIffCommon",

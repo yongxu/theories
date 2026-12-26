@@ -1,13 +1,13 @@
 # 汉语复合词动力学与跨尺度「子」凝结系统（四尺度阶梯 · `n=2` 最小移境闭包 · 五项反打体检）
 
-> **定位与档案锚点：** 本设计总纲与机器单一事实源 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) 严格对齐，并在零公理 Lean 4 模块 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean)（`Init`-only、`#[]` 公理）中完成五项核心定理簇的机器核验。全文上承 [`RADICAL-OPERATOR-SYSTEM.zh.md`](../../../history/design-archive/radical-operator-compendium/RADICAL-OPERATOR-SYSTEM.zh.md)（尺度 0：偏旁⊗右文）与 [`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json)（尺度 1：单字多槽），下接 [`wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) 与 [`wenli_sitop_v1.json`](../../../wen/spec/wenli_sitop_v1.json)（尺度 3：《文 4》境算子与微核），并与 [`ONTOLOGY-100.zh.md`](../../ONTOLOGY-100.zh.md) 及 [`mirror/README.md`](../../../mirror/README.md) 保持认识论同频。
+> **定位与档案锚点：** 本设计总纲与机器单一事实源 [`compound_dynamics_v1.json`](../../wen/spec/compound_dynamics_v1.json) 严格对齐，并在零公理 Lean 4 模块 [`Dao.Core.CompoundDynamics`](../../formal/Dao/Core/Extensions/CompoundDynamics.lean)（`Init`-only、`#[]` 公理）中完成五项核心定理簇的机器核验。全文上承 [`RADICAL-OPERATOR-SYSTEM.zh.md`](../../history/design-archive/radical-operator-compendium/RADICAL-OPERATOR-SYSTEM.zh.md)（尺度 0：偏旁⊗右文）与 [`slot_fiber_atlas.json`](../../wen/spec/slot_fiber_atlas.json)（尺度 1：单字多槽），下接 [`wen4_canon_05.json`](../../wen/spec/wen4_canon_05.json) 与 [`wenli_sitop_v1.json`](../../wen/spec/wenli_sitop_v1.json)（尺度 3：《文 4》境算子与微核），并与 [`ONTOLOGY-100.zh.md`](../ONTOLOGY-100.zh.md) 及 [`mirror/README.md`](../../mirror/README.md) 保持认识论同频。
 >
-> **三条硬认识论铁壁（遵循 [`AGENTS.md`](../../../AGENTS.md) 规则 1、2 与 [`THEWAY.md`](../../../THEWAY.md)）：**
-> 1. **只读透视铁壁（`readonly_ui_lens_only = true` · `never_enters_kernel_or_solver = true`）：** 本体系与 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) 仅供前端离线工作台悬停结构透视、教学对照与 [`mirror/`](../../../mirror/README.md) 只读启发提醒使用，**严禁进入 `daoli-wen4-goal`、`daoli-wen4-elab`、`daoli-seed`、`daoli-kernel`、`wen4-kernel` 或 `wen_witness_replay.py` 的词法解析与证明裁决**。
+> **三条硬认识论铁壁（遵循 [`AGENTS.md`](../../AGENTS.md) 规则 1、2 与 [`THEWAY.md`](../../THEWAY.md)）：**
+> 1. **只读透视铁壁（`readonly_ui_lens_only = true` · `never_enters_kernel_or_solver = true`）：** 本体系与 [`compound_dynamics_v1.json`](../../wen/spec/compound_dynamics_v1.json) 仅供前端离线工作台悬停结构透视、教学对照与 [`mirror/`](../../mirror/README.md) 只读启发提醒使用，**严禁进入 `daoli-wen4-goal`、`daoli-wen4-elab`、`daoli-seed`、`daoli-kernel`、`wen4-kernel` 或 `wen_witness_replay.py` 的词法解析与证明裁决**。
 > 2. **诚实非组合残留铁壁（`opaque_non_compositional`）：** 绝不搞民科拆字附会。音译词（`沙发`）、单语素联绵词（`蝴蝶`）与历史彻底漂白固化词（`东西`、`牺牲`）明确划入非组合残留桶，直认不可线性拆解。
 > 3. **双不推硬界（`验 ⊭` 与 `独 ⊭`）：** **模世之界 `验 ⊭`（`NEVER_CERTIFIED_BY_FINITE_LOGS`）**——有限词例归纳永远签发不出全语言永恒覆盖证书；**律义之界 `独 ⊭`（`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`）**——双极动力学与复调结构推不出任何“应当如何选择”的规范命令。
 >
-> **陈述地位标注：** `[模内已证]`（Lean 4 `0`-axiom 机检） · `[论证]`（结构同构与语言动力学推演） · `[开放]`（自然语言历时演化的统计边界） · `【立】`（[`THEWAY.md`](../../../THEWAY.md) 规范立场）。
+> **陈述地位标注：** `[模内已证]`（Lean 4 `0`-axiom 机检） · `[论证]`（结构同构与语言动力学推演） · `[开放]`（自然语言历时演化的统计边界） · `【立】`（[`THEWAY.md`](../../THEWAY.md) 规范立场）。
 
 ---
 
@@ -17,7 +17,7 @@
 
 从“算子几何”与四律（`境 · 衡 · 迭 · 格`）的视角看，这绝非偶然的语音凑数，而是**跨尺度「子」（`ScaleUnit`）在移境压力下保持“移境不裂”的最小数学闭包**：
 
-- **单字 = 敞算子 / 多纤维槽（`Open Fiber / Operator`）：** 单个汉字往往自带多条语义原像纤维，必须依赖临近语境或句法槽位（[`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) 的 19 个句法槽）才能收束落点；一旦离开特定句法框（即发生**移境 / context shift**），单字在同音碰撞与一词多纤维下立刻暴露读出歧义。
+- **单字 = 敞算子 / 多纤维槽（`Open Fiber / Operator`）：** 单个汉字往往自带多条语义原像纤维，必须依赖临近语境或句法槽位（[`slot_fiber_atlas.json`](../../wen/spec/slot_fiber_atlas.json) 的 19 个句法槽）才能收束落点；一旦离开特定句法框（即发生**移境 / context shift**），单字在同音碰撞与一词多纤维下立刻暴露读出歧义。
 - **双字 = 可移植之「子」（`n = 2` Minimal Context-Portable `Zi`）：** 当两枚具有各自独立纤维剖面的单字按一定向性耦合在一起时，它们的公共核交集 $\ker(p_1) \cap \ker(p_2)$ 急剧收窄至对角线 $\Delta$，从而在无需外部长句语境搀扶的情况下，凝结成一个**自带抗移境定域边界的最小复合“子”**——既有 `P1` 商窗分辨力，又以最小音节成本 `n = 2` 守住 `P2` 通信/工作记忆余裕。
 
 ---
@@ -44,10 +44,10 @@ flowchart LR
 
 | 尺度层级 | 结构名称 | 机器单一事实源（SSOT） | 核心载体单元 | 关键动力学机制 | 认识论硬限 |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| **Scale 0** | **亚字构形**（`部首 ⊗ 右文`） | [`kangxi_214_operators.json`](../../../wen/spec/kangxi_214_operators.json) | 75 Tier A 核心域算子 × 28 同源音根 | 义符选定物理/心智承载域，右文携跨领域结构象 | 14 组隶变混并（如肉月/月亮、左阜/右邑、玉/王）与假借约定 |
-| **Scale 1** | **单字多槽**（`敞算子纤维`） | [`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) | 28 枚高频多义字 × 19 句法槽 | 一字多纤维，靠句法位置（如 `CondHead` / `RelPred` / `BearerSlot`）消歧 | 脱离句法槽即发生 `monadicShiftCollision`（移境碰撞） |
-| **Scale 2** | **双字成子**（`最小可移植单元`） | [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) | 有序对 `(A, B)`（含非交换向性与护伴结构） | 两正交通道核交集 `ker(p₁) ∩ ker(p₂) = Δ` 达成 `移境不裂` | 存在 `opaque_non_compositional` 残留；封箱成黑箱会引发 `blackBoxSealBlindsInternalDrift` |
-| **Scale 3** | **成语与《文 4》**（`境算子图谱`） | [`wenli_sitop_v1.json`](../../../wen/spec/wenli_sitop_v1.json) · [`wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) | `FullGlyphDelta`、`16 L0` 纯原子 + 五壁 `格` | 无西方括号五律、`WallTaint` 与 `daoli-kernel-v2` 零公理验签 | 仅受控《文 4》可入 `S1`；自由汉语复合词绝不冒充 `L0` 公理 |
+| **Scale 0** | **亚字构形**（`部首 ⊗ 右文`） | [`kangxi_214_operators.json`](../../wen/spec/kangxi_214_operators.json) | 75 Tier A 核心域算子 × 28 同源音根 | 义符选定物理/心智承载域，右文携跨领域结构象 | 14 组隶变混并（如肉月/月亮、左阜/右邑、玉/王）与假借约定 |
+| **Scale 1** | **单字多槽**（`敞算子纤维`） | [`slot_fiber_atlas.json`](../../wen/spec/slot_fiber_atlas.json) | 28 枚高频多义字 × 19 句法槽 | 一字多纤维，靠句法位置（如 `CondHead` / `RelPred` / `BearerSlot`）消歧 | 脱离句法槽即发生 `monadicShiftCollision`（移境碰撞） |
+| **Scale 2** | **双字成子**（`最小可移植单元`） | [`compound_dynamics_v1.json`](../../wen/spec/compound_dynamics_v1.json) | 有序对 `(A, B)`（含非交换向性与护伴结构） | 两正交通道核交集 `ker(p₁) ∩ ker(p₂) = Δ` 达成 `移境不裂` | 存在 `opaque_non_compositional` 残留；封箱成黑箱会引发 `blackBoxSealBlindsInternalDrift` |
+| **Scale 3** | **成语与《文 4》**（`境算子图谱`） | [`wenli_sitop_v1.json`](../../wen/spec/wenli_sitop_v1.json) · [`wen4_canon_05.json`](../../wen/spec/wen4_canon_05.json) | `FullGlyphDelta`、`16 L0` 纯原子 + 五壁 `格` | 无西方括号五律、`WallTaint` 与 `daoli-kernel-v2` 零公理验签 | 仅受控《文 4》可入 `S1`；自由汉语复合词绝不冒充 `L0` 公理 |
 
 ---
 
@@ -55,7 +55,7 @@ flowchart LR
 
 ### 2.1 `n = 1` 的宿命：`monadicShiftCollision` 与敞纤维困境
 
-在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 中，我们用一个无领域假设的 `ShiftReadout` 模型刻画了单通道称名的内在困境 `[模内已证]`：
+在 [`Dao.Core.CompoundDynamics`](../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 中，我们用一个无领域假设的 `ShiftReadout` 模型刻画了单通道称名的内在困境 `[模内已证]`：
 
 - 若存在一种单通道编码 `encode : S → Code`，只要它把两个在外部目标读数 `target` 上不同的状态 $s_1, s_2$ 压进同一个码字（`R.encode s₁ = R.encode s₂` 且 `R.target s₁ ≠ R.target s₂`），则**不存在任何脱离语境的解码器 `decode : Code → Val` 能正确还原状态**，且任何封闭于 `encode` 等价类的证书都会被当场证伪（`monadicShiftCollision`）。
 - 放回汉语单字：**「道」「理」「机」「生」「工」** 本身都是极其多产的纤维束。单独抛出一枚单音节“道”，在“说/路/法/道理/轨道/道士”之间根本无法脱境自持。若要强行用单音节区别万物，就只能无限扩张音位库存或被迫依赖外部长句语境搀扶——前者撞破 `P2` 发音与记忆分辨极限，后者在**移境**（跨句、独立名词化、标题/术语抽取）时即刻崩裂。
@@ -70,7 +70,7 @@ flowchart LR
 
 ### 2.3 汉语双字成「子」的 7 种构词动力学机制 + 1 项诚实残留桶
 
-依据 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json)，双音节词并非铁板一块，而是由 **7 种可组合动力学机制** 与 **1 项非组合诚实残留桶** 构成：
+依据 [`compound_dynamics_v1.json`](../../wen/spec/compound_dynamics_v1.json)，双音节词并非铁板一块，而是由 **7 种可组合动力学机制** 与 **1 项非组合诚实残留桶** 构成：
 
 | # | 机制标识（`id`） | 数学本质与结构式 | Lean 形式锚点（`Dao.Core.CompoundDynamics.*`） | 代表词例 | 主要失真风险 |
 | :-: | :--- | :--- | :--- | :--- | :--- |
@@ -96,7 +96,7 @@ flowchart LR
 
 ## 第三编 · 反打我方动力学五项体检总账（Reverse Stress-Test Ledger）
 
-这趟研究最锋利的收获，不是“用玄学去包装汉语”，而是**拿汉语复合词的真实构造规律反过来当探针，逼出了我方原有形式动力学模型里的五处盲区与缺口**。五项体检现已全部落入 [`formal/Dao/Core/CompoundDynamics.lean`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean)，`0` 公理机检通过：
+这趟研究最锋利的收获，不是“用玄学去包装汉语”，而是**拿汉语复合词的真实构造规律反过来当探针，逼出了我方原有形式动力学模型里的五处盲区与缺口**。五项体检现已全部落入 [`formal/Dao/Core/CompoundDynamics.lean`](../../formal/Dao/Core/Extensions/CompoundDynamics.lean)，`0` 公理机检通过：
 
 ```mermaid
 flowchart TB
@@ -126,24 +126,24 @@ flowchart TB
 
 ### 4.1 为什么 `L0` 必须坚持单字正典，而 `L1` 自然长出双字「子」？
 
-结合 [`ONTOLOGY-100.zh.md`](../../ONTOLOGY-100.zh.md) §1.3 的单字正典原则与本次五项体检的结果，我们可以给出一份毫不牵强的结构化自省 `[论证]`：
+结合 [`ONTOLOGY-100.zh.md`](../ONTOLOGY-100.zh.md) §1.3 的单字正典原则与本次五项体检的结果，我们可以给出一份毫不牵强的结构化自省 `[论证]`：
 
 1. **`L0`（16 纯原子）为什么绝不采用双字封装？**
-   - 根据 **`blackBoxSealBlindsInternalDrift`**：凡把两个内部坐标密封成单一黑箱商，都会让闭合证书看不见内部漂移。`L0` 作为宇宙最小生成基底（`域·映·境·合·分·覆 · 同·非·凡·有 · 动·施·极·量 · 述·愿` 共 16 纯本元），必须保证**每一枚原子都处于最大裸露、零内部隐藏态的状态**，且依靠《文 4》显式句法槽（[`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json)）消除移境碰撞，绝不把可分解构造提前黑箱化。
+   - 根据 **`blackBoxSealBlindsInternalDrift`**：凡把两个内部坐标密封成单一黑箱商，都会让闭合证书看不见内部漂移。`L0` 作为宇宙最小生成基底（`域·映·境·合·分·覆 · 同·非·凡·有 · 动·施·极·量 · 述·愿` 共 16 纯本元），必须保证**每一枚原子都处于最大裸露、零内部隐藏态的状态**，且依靠《文 4》显式句法槽（[`slot_fiber_atlas.json`](../../wen/spec/slot_fiber_atlas.json)）消除移境碰撞，绝不把可分解构造提前黑箱化。
 2. **`L1` 概念族（`同蕴 / 闭蕴 / 裂蕴 / 探蕴 / 微子 / 大子 / 环贯 / 环戾 / 齐同 / 生生`）为什么自发涌现为双字「子」？**
    - 到了 `L1` 涌现与跨语境讨论层，术语不再一直待在受控句法槽里，而是要跨段落、跨文件、甚至进入日常人机对话中迁移（移境）。
    - 根据 **`binaryKernelIntersectionSeparates`** 与 **`headedCompositionSeparatesSwap`**：
      - **`同蕴` / `闭蕴` / `微子` / `大子` / `齐同`**：属 `narrowing_modifier_head`（`baseSlice`），分别以等价、闭合、尺度或病理性“齐”切分核心纤维 `蕴`、`子`、`同`，离开原句依然不会混淆；
      - **`裂蕴` / `探蕴` / `环贯` / `环戾`**：把过程事件或图册结果有向凝结为便携单元（`process_carrier_condensation`），使其可作为独立“名子”在推理叙述中稳定移植；
-     - **`生生`**：通过叠字自迭代提示共轭不竭的复生进程（`polar_viable_cycle`），同时以 `独 ⊭` 守住其作为 [`THEWAY.md`](../../../THEWAY.md) 公开规范立场而非动力学定理的边界；
-     - 同样，在 [`wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) 的 Wave 2 量子算子中，**`扰测`、`溯复`、`序守`、`对易`、`换位`** 以及 Wave 1 的 **`互饲`**，也正是利用双字 `n = 2` 把单字无法独立承载的物理不可交换性（如“非对易测量必带扰动回写”`扰测`）直接刻进了术语壳体里！
+     - **`生生`**：通过叠字自迭代提示共轭不竭的复生进程（`polar_viable_cycle`），同时以 `独 ⊭` 守住其作为 [`THEWAY.md`](../../THEWAY.md) 公开规范立场而非动力学定理的边界；
+     - 同样，在 [`wen4_canon_05.json`](../../wen/spec/wen4_canon_05.json) 的 Wave 2 量子算子中，**`扰测`、`溯复`、`序守`、`对易`、`换位`** 以及 Wave 1 的 **`互饲`**，也正是利用双字 `n = 2` 把单字无法独立承载的物理不可交换性（如“非对易测量必带扰动回写”`扰测`）直接刻进了术语壳体里！
    - 与此同时，正因为它们是 **`L1` 双字复合词**，前端与形式化文档必须时刻保留透明展开索引（直指其拆解后的 `L0` 构造锚点），防止读者把 `同蕴`、`齐同` 当成不可拆解的神秘单块黑箱（**反 `blackBoxSealBlindsInternalDrift`**）。
 
 ### 4.2 `mirror/`（日常敞镜）如何安全受益于只读复合词线索？`[拟议 / 论证]`
 
-> **实现现状声明：** [`mirror/`](../../../mirror/README.md) 当前代码尚未在运行时加载 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json)；以下四项为基于本文机制的**拟议无侵入只读增强路线** `[拟议 / 论证]`。
+> **实现现状声明：** [`mirror/`](../../mirror/README.md) 当前代码尚未在运行时加载 [`compound_dynamics_v1.json`](../../wen/spec/compound_dynamics_v1.json)；以下四项为基于本文机制的**拟议无侵入只读增强路线** `[拟议 / 论证]`。
 
-在 [`mirror/`](../../../mirror/README.md) 未来处理日常自然语言输入（`reflect`、`audit-claim`、`check-action`）时，完全在不触碰内核（不进入 `daoli-wen4-*` / `daoli-seed` / `daoli-kernel` / `wen4-kernel`）的前提下，引入 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) 的**只读结构提示**有望带来四类认知护栏增益 `[拟议 / 论证]`：
+在 [`mirror/`](../../mirror/README.md) 未来处理日常自然语言输入（`reflect`、`audit-claim`、`check-action`）时，完全在不触碰内核（不进入 `daoli-wen4-*` / `daoli-seed` / `daoli-kernel` / `wen4-kernel`）的前提下，引入 [`compound_dynamics_v1.json`](../../wen/spec/compound_dynamics_v1.json) 的**只读结构提示**有望带来四类认知护栏增益 `[拟议 / 论证]`：
 
 1. **拆封黑箱固化词（对抗 `blackBoxSealBlindsInternalDrift`）：** 当长文本里频繁用高度封装的复合抽象名词掩盖内部失真（如用“齐同/统一”“安全保证”打包掩盖“未验前提”），敞镜可提示用户做一次 `探蕴` 展开，问清“哪一槽被封住了？”。
 2. **捕捉 `AB ≠ BA` 概念偷换（对抗 `symmetricProductBlindToOrder`）：** 当论证暗中把“人工”滑成“工人”、把“生产”偷换成“产生”、或把“学科建制”等同于“科学求真”时，利用结构非对称轴提示序敏漂移风险。
@@ -154,6 +154,6 @@ flowchart TB
 
 ## 附录 · 机器单一事实源与机检索引
 
-- **机器单一事实源：** [`wen/spec/compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json)（`schema_version: "wen-compound-dynamics-v1"`，零浮点、零宿主机路径、`readonly_ui_lens_only: true`、`never_enters_kernel_or_solver: true`）
-- **Lean 4 零公理形式核：** [`formal/Dao/Core/CompoundDynamics.lean`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean)（`Init`-only、`#[]` 公理，覆盖 `RST-01` 至 `RST-05` 全部 10+ 条核心定理与有限见证）
+- **机器单一事实源：** [`wen/spec/compound_dynamics_v1.json`](../../wen/spec/compound_dynamics_v1.json)（`schema_version: "wen-compound-dynamics-v1"`，零浮点、零宿主机路径、`readonly_ui_lens_only: true`、`never_enters_kernel_or_solver: true`）
+- **Lean 4 零公理形式核：** [`formal/Dao/Core/CompoundDynamics.lean`](../../formal/Dao/Core/Extensions/CompoundDynamics.lean)（`Init`-only、`#[]` 公理，覆盖 `RST-01` 至 `RST-05` 全部 10+ 条核心定理与有限见证）
 - **规范校验入口：** `python3 -B -O wen/spec/verify_wen4_spec.py`（核验全 `wen/spec/` 目录零宿主机路径泄露与全部 JSON 语法及核心契约完整）

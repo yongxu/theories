@@ -35,7 +35,7 @@
 
 ## 2. 汉语符号系统的四尺度跨层架构（`Scale 0 → Scale 3`）
 
-在当前仓库主干（`main`）上，从笔画偏旁到机器可验证语句已经完整合龙为一条四尺度阶梯（详见 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) 与 [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](../../design/chinese-compound-dynamics/COMPOUND-DYNAMICS-SYSTEM.zh.md)）：
+在当前仓库主干（`main`）上，从笔画偏旁到机器可验证语句已经完整合龙为一条四尺度阶梯（详见 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) 与 [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](../../design/COMPOUND-DYNAMICS-SYSTEM.zh.md)）：
 
 ```mermaid
 flowchart TB
@@ -220,6 +220,6 @@ flowchart TB
 ## 附录 · 机检锚点与可复算入口总表
 
 - **零公理 Lean 4 形式核：** [`formal/Dao/Core/Extensions/CompoundDynamics.lean`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) · [`formal/Dao/Core.lean`](../../../formal/Dao/Core.lean) · [`formal/Dao/Test/Axioms.lean`](../../../formal/Dao/Test/Axioms.lean)
-- **四尺度规范与架构档案：** [`wen/spec/kangxi_214_operators.json`](../../../wen/spec/kangxi_214_operators.json) · [`wen/spec/slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) · [`wen/spec/compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) · [`wen/spec/wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) · [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](../../design/chinese-compound-dynamics/COMPOUND-DYNAMICS-SYSTEM.zh.md)
+- **四尺度规范与架构档案：** [`wen/spec/kangxi_214_operators.json`](../../../wen/spec/kangxi_214_operators.json) · [`wen/spec/slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) · [`wen/spec/compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) · [`wen/spec/wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) · [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](../../design/COMPOUND-DYNAMICS-SYSTEM.zh.md)
 - **预注册实证语料审计（`CCD1`）：** [`PROTOCOL.md`](../../../empirical/linguistic/chinese-compound-dynamics/PROTOCOL.md) · [`corpus_compounds_v1.json`](../../../empirical/linguistic/chinese-compound-dynamics/corpus_compounds_v1.json) · [`run_audit.py`](../../../empirical/linguistic/chinese-compound-dynamics/run_audit.py) · [`results.json`](../../../empirical/linguistic/chinese-compound-dynamics/results.json) · [`RESULTS.md`](../../../empirical/linguistic/chinese-compound-dynamics/RESULTS.md)
 - **机检声明清单与脚本：** [`citations.json`](citations.json) · [`verify_citations.py`](verify_citations.py)
