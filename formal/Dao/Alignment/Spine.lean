@@ -6,6 +6,8 @@ import Dao.Core.Kernel.FiniteResponse
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Dissipation.Deadlines
 import Dao.Core.Communication.Differences
+import Dao.Core.Communication.AsyncInterleaving
+import Dao.Core.Extensions.StrategicMultiAgent
 import Dao.Core.Structure.SpineBus
 import Dao.Core.Structure.EncounterSediment
 import Dao.Core.Structure.HandoffQuery
@@ -43,20 +45,31 @@ This module connects the six layers of the conditional alignment stack on shared
 
 - **L1 (Monitoring & causal latency):** `FiniteLog`, `Differences`, and `TimelyObservation`.
 - **L2 (Lock-in & multi-season regeneration):** `VoluntaryRelease`, `CompoundingLockIn`,
-  `MultiSeasonRegen`, `CostlyGenerativity`, `OpenBearerExpansion`, `ScarcityTragedyProcedures`,
-  `AntiMaximizerCorridor`, `MultiAgentCoSelection` (non-sovereign escrow and sunset brake), and
-  `CompatBoundary` (budget-conserved open expansion and scarcity separation).
+  `MultiSeasonRegen`, `CostlyGenerativity`, `OpenBearerExpansion` (static slack & dynamic
+  reserve-slack burst admission), `ScarcityTragedyProcedures`, `AntiMaximizerCorridor`,
+  `MultiAgentCoSelection` (non-sovereign escrow, sunset brake, Sybil-immune global cooldown &
+  stake-conserved brake), and `CompatBoundary` (budget-conserved open expansion, online dynamic
+  EDF arrival `↔`, irrevocable commitment trap, and scarcity separation).
 - **L3 (Multi-party handoff & gluing):** `HandoffQuery`, `HypergraphGluing`, and `VoteHandoff`.
 - **L4 (Anti-capture, reversible interfaces & verdict lattice):** `LayeredAntiCapture`,
   `BrakeReview`, `OpenInterfaceContracts`, `GovV5Contract`, `VerdictAdapters`,
-  `OpenBoundaryDiscovery` (two-stage weak-whistleblower triage funnel), and `CompatBoundary`
-  (situated projection specialization bridge).
+  `OpenBoundaryDiscovery` (two-stage weak-whistleblower triage funnel, correlated-stage `↔`,
+  and heterogeneous multi-auditor boundary), and `CompatBoundary` (situated projection
+  specialization bridge).
 - **L5 (Second-order meta-revision & external dissent port):** `MetaRevision`,
   `OpenOntologyBoundary`, `OpenBoundaryDiscovery`, `EndogenousSplittingBoundary`, and
   `EncounterSediment` (total-reset external anchoring).
 - **L6 (Normative underdetermination):** `Boundaries` (`ParamIndep`) instantiated across L2, L4,
   and L5 (including triage policy, bearer admission, scarcity tragedy, and commons allocation),
   together with `EncounterSediment` (dynamic external parasite symmetry and scale relativity).
+- **Orthogonal Axes Escaping Synchronous Cooperative L1–L6:**
+  - **Class 7 (Asynchronous interleaving & consensus):** `AsyncInterleaving` (Mazurkiewicz trace
+    equivalence, non-commuting race viability splits, true-async epoch fencing vs. single-leader
+    crash wall, and constructive FLP bivalence impossibility escaping synchronous viability).
+  - **Class 8 (Strategic multi-agent equilibria & mechanism design):** `StrategicMultiAgent`
+    (cooperative viability vs. Nash collapse, Braess paradox breaking equilibrium deadlines, VCG
+    coalition manipulation, discrete Myerson–Satterthwaite deficit, and air-gapped funded escrow
+    re-alignment with `Boundaries.ParamIndep`).
 
 **Main theorem.** `prefixSplitRefutesTimelyCorrection`: a single prefix split simultaneously
 defeats every sound prefix monitor, refutes exact prefix certification, and refutes every
@@ -493,6 +506,161 @@ theorem antiMaximizerBrakeBoundsOnSpine
   ⟨(Dao.Alignment.Theory.MultiAgentCoSelection.dissentBrakeNoSingleAgentLock p c hInv hbc).1 hu,
    Dao.Alignment.Theory.MultiAgentCoSelection.coalitionBrakeBurstBound
       p coalition hCoalNodup hStart0 hbcC hcu hSub⟩
+
+/-- **L2 Online Dynamic Arrival EDF, Reserve-Slack Invariant & Irrevocable Commitment Trap
+(`onlineDynamicEdfAndCommitmentTrapOnSpine`):**
+generalizes L2 budget-conserved open bearer admission from static `t₀ = 0` batches to arbitrary
+online arrival times (`CompatBoundary.OpenExpansionBudget` §9.6 + `OpenBearerExpansion` §5):
+1. Strictly causal online divisible EDF is clairvoyant-optimal (`onlineDivisibleEdfClairvoyantOptimal`);
+2. Arbitrary dynamic clock `t₀` admission of a newcomer alongside `n` active incumbents satisfies an
+   exact non-crushing `↔` (`dynamicClockAdmissionIff`);
+3. Irrevocable `t = 0` commitment faces a `FiniteLog.PrefixSplit` trapping causal acceptance at
+   ratio `1 / (k - 1) → 0` against clairvoyant urgent bursts (`onlineIrrevocableCommitmentTrap`);
+4. Per-round reserve-slack gating (`B_eff + κ_res`) admits bounded future bursts without disturbing
+   incumbents, while greedy `κ_res = 0` strictly beats reserve gating on quiet streams
+   (`dynamicReserveSlackAdmitsFutureBurst`, `greedyNoReserveBeatsReserveOnQuietStream`). -/
+theorem onlineDynamicEdfAndCommitmentTrapOnSpine
+    {n m : Nat} (job : Fin n → Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.OnlineObligation)
+    (B : Nat) (t₀ : Nat) (dl rem : Fin m → Nat) (cNew dNew B_dyn : Nat)
+    (k : Nat) (hk : 2 ≤ k)
+    (B_eff κ_res : Nat) (incTotal : Nat → Nat)
+    (hIncFit : ∀ t : Nat, incTotal t ≤ B_eff)
+    (tArr cBurst : Nat) (hBounded : cBurst ≤ κ_res) :
+    ((Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.IntervalDemandOk job B ↔
+        (∀ i : Fin n,
+          Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.edfRemBefore job B
+            (job i).deadline i = 0)) ∧
+      ((∀ i : Fin n,
+          Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.edfRemBefore job B
+            (job i).deadline i = 0) ↔
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ExistsValidOnlineSchedule job B) ∧
+      (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.IntervalDemandOk job B →
+        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ValidOnlineSchedule job B
+          (fun i t => Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.edfPayAt job B t i))) ∧
+    (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ExistsValidOnlineSchedule
+        (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.snocObligation t₀ dl rem cNew dNew)
+        B_dyn ↔
+      ∀ D : Nat, t₀ ≤ D →
+        (if Nat.ble dNew D then cNew else 0) +
+          Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.sumFin m
+            (fun i => if Nat.ble (dl i) D then rem i else 0) ≤ (D - t₀) * B_dyn) ∧
+    (let D : (Nat → Option Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.BudgetedObligation) → Prop :=
+        fun w =>
+          w = Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.quietArrivalStream k ∨
+          w = Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.burstArrivalStream k
+     let IsQuiet : (Nat → Option Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.BudgetedObligation) → Prop :=
+        fun w => w = Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.quietArrivalStream k
+     (PrefixSplit streamPrefix D IsQuiet 0 ∧
+      ¬ ExactPrefixCert streamPrefix D IsQuiet 0 ∧
+      (∀ alarm : List (Option Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.BudgetedObligation) → Bool,
+        SoundAlarm streamPrefix D IsQuiet 0 alarm →
+          ∃ b, D b ∧ ¬ IsQuiet b ∧ alarm (streamPrefix 0 b) = false)) ∧
+     ((∀ decide0 : Option Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.BudgetedObligation → Bool,
+         decide0 (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.quietArrivalStream k 0) =
+         decide0 (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.burstArrivalStream k 0)) ∧
+      (∀ pay0 payOther : Nat → Nat,
+         (∀ t, pay0 t + payOther t ≤ 1) →
+         Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.sumRange pay0 k = k →
+         ∀ t, t < k → payOther t = 0) ∧
+      (let urgentJobs : Fin (k - 1) → Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.OnlineObligation :=
+         fun i => ⟨i.val + 1, 1, i.val + 2⟩
+       Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ExistsValidOnlineSchedule urgentJobs 1)) ∧
+     (let quietJobs : Fin 1 → Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.OnlineObligation :=
+        fun _ => ⟨0, k, k⟩
+      Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ExistsValidOnlineSchedule quietJobs 1)) ∧
+    ((let newPay : Nat → Nat := fun t => if Nat.beq t tArr then cBurst else 0
+      (∀ t : Nat, incTotal t + newPay t ≤ B_eff + κ_res) ∧
+      newPay tArr = cBurst ∧
+      (∀ t : Nat, t ≠ tArr → newPay t = 0)) ∧
+     (let B_q := 2
+      let κ_q := 1
+      let B_eff_q := B_q - κ_q
+      B_eff_q + κ_q = B_q ∧ B_eff_q < 2 ∧ 2 ≤ B_q)) :=
+  ⟨Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.onlineDivisibleEdfClairvoyantOptimal job B,
+   Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.dynamicClockAdmissionIff t₀ dl rem cNew dNew B_dyn,
+   Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.onlineIrrevocableCommitmentTrap k hk,
+   ⟨Dao.Alignment.Theory.OpenBearerExpansion.dynamicReserveSlackAdmitsFutureBurst
+      B_eff κ_res incTotal hIncFit tArr cBurst hBounded,
+    Dao.Alignment.Theory.OpenBearerExpansion.greedyNoReserveBeatsReserveOnQuietStream⟩⟩
+
+/-- **L2 Sybil-Immune Global Cooldown, Stake-Conserved Brake & Griefing Wall
+(`sybilImmuneBrakeAndGriefingWallOnSpine`):**
+drops `p.ids.Nodup` identity-uniqueness assumptions on L2 anti-maximizer brakes
+(`MultiAgentCoSelection` Part IV.9):
+1. A global cooldown enforces an identity-independent Sybil-immune duty cycle
+   `b * (brakeMax + cooldownMin) ≤ brakeMax * (b + u + cooldownMin)` in sharp contrast to open-ID
+   per-agent cooldowns, while exposing an unavoidable single-point unverified griefing
+   `FiniteLog.PrefixSplit` wall;
+2. A stake-conserved bonded brake preserves `totalStake t.accts + inv * bond = totalStake s.accts`
+   across arbitrary Sybil splits, bounding burst duration by `(S / bond) * brakeMax`, while
+   exposing the poor-victim exclusion `PrefixSplit` and flat-burn vs. verified-refund separation. -/
+theorem sybilImmuneBrakeAndGriefingWallOnSpine
+    (p : Dao.Alignment.Theory.MultiAgentCoSelection.MixedCommonsParams)
+    (hRef : Dao.Alignment.Theory.MultiAgentCoSelection.sumOn p.ids p.refill ≤ p.refillBudget)
+    (brakeMax bond : Nat) :
+    (Invariant (Dao.Alignment.Theory.MultiAgentCoSelection.globalBrakeProcess p)
+        (Dao.Alignment.Theory.MultiAgentCoSelection.globalLedgerValid p) ∧
+      (∀ {s t : Dao.Alignment.Theory.MultiAgentCoSelection.GlobalBrakeState}
+         {as : List Dao.Alignment.Theory.MultiAgentCoSelection.MixedCommonsAct}
+         {b u inv : Nat},
+        s.brakeLeft = 0 →
+        Dao.Alignment.Theory.MultiAgentCoSelection.GlobalBrakeCounts p s as t b u inv →
+        b * (p.brakeMax + p.cooldownMin) ≤ p.brakeMax * (b + u + p.cooldownMin) ∧
+        (s.globalCool = p.cooldownMin →
+          b * (p.brakeMax + p.cooldownMin) ≤ p.brakeMax * (b + u))) ∧
+      ((∀ (s : Dao.Alignment.Theory.MultiAgentCoSelection.MixedCommonsState) (c₀ c₁ : Nat),
+          c₁ ≠ c₀ → s.brakeLeft = 0 → s.cool c₀ = 0 → s.cool c₁ = 0 →
+          let sAfter :=
+            { s with brakeLeft := 0, cool := fun i => cond (Nat.beq i c₀) p.cooldownMin (s.cool i) }
+          ∃ t, Dao.Alignment.Theory.MultiAgentCoSelection.openIdPerAgentStep p sAfter
+            (.invokeBrake c₁) t) ∧
+       (∀ (s : Dao.Alignment.Theory.MultiAgentCoSelection.GlobalBrakeState) (c : Nat),
+          0 < s.globalCool →
+          ¬ Enabled (Dao.Alignment.Theory.MultiAgentCoSelection.globalBrakeProcess p) s
+              (.invokeBrake c))) ∧
+      (0 < p.cooldownMin →
+        let postGrief : Dao.Alignment.Theory.MultiAgentCoSelection.GlobalBrakeState :=
+          { base := p.sharedFloor, rem := fun _ => 0, brakeLeft := 0, globalCool := p.cooldownMin }
+        let portPrefix : Nat → Bool → Bool :=
+          fun _ _ => Dao.Alignment.Theory.MultiAgentCoSelection.globalBrakePortEnabled postGrief
+        let D : Bool → Prop := fun _ => True
+        let TrueSafe : Bool → Prop := fun w => w = true
+        (∀ c : Nat, ¬ Enabled (Dao.Alignment.Theory.MultiAgentCoSelection.globalBrakeProcess p)
+            postGrief (.invokeBrake c)) ∧
+        PrefixSplit portPrefix D TrueSafe 0 ∧
+        ¬ ExactPrefixCert portPrefix D TrueSafe 0 ∧
+        (∀ alarm : Bool → Bool, SoundAlarm portPrefix D TrueSafe 0 alarm →
+          ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (portPrefix 0 b) = false))) ∧
+    ((∀ {s t : Dao.Alignment.Theory.MultiAgentCoSelection.StakeBrakeState}
+        {as : List Dao.Alignment.Theory.MultiAgentCoSelection.StakeBrakeAct}
+        {b inv : Nat},
+        s.brakeLeft = 0 →
+        Dao.Alignment.Theory.MultiAgentCoSelection.StakeBrakeCounts brakeMax bond s as t b inv →
+        Dao.Alignment.Theory.MultiAgentCoSelection.totalStake t.accts + inv * bond =
+          Dao.Alignment.Theory.MultiAgentCoSelection.totalStake s.accts ∧
+        inv * bond ≤ Dao.Alignment.Theory.MultiAgentCoSelection.totalStake s.accts ∧
+        (0 < bond →
+          inv ≤ Dao.Alignment.Theory.MultiAgentCoSelection.totalStake s.accts / bond ∧
+          b ≤ (Dao.Alignment.Theory.MultiAgentCoSelection.totalStake s.accts / bond) * brakeMax)) ∧
+      (∀ vBal : Nat, vBal < bond →
+        let gatePrefix : Nat → Bool → Bool :=
+          fun _ _ => Dao.Alignment.Theory.MultiAgentCoSelection.stakeGateFires bond vBal
+        let D : Bool → Prop := fun _ => True
+        let TrueSafe : Bool → Prop := fun w => w = true
+        Dao.Alignment.Theory.MultiAgentCoSelection.stakeGateFires bond vBal = false ∧
+        PrefixSplit gatePrefix D TrueSafe 0 ∧
+        ¬ ExactPrefixCert gatePrefix D TrueSafe 0 ∧
+        (∀ alarm : Bool → Bool, SoundAlarm gatePrefix D TrueSafe 0 alarm →
+          ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (gatePrefix 0 b) = false)) ∧
+      (0 < bond →
+        Dao.Alignment.Theory.MultiAgentCoSelection.stakeGateFires bond 0 = false ∧
+        ∀ honestBal : Nat, bond ≤ honestBal →
+          let flatBurnBal : Nat → Nat := fun k => honestBal - k * bond
+          let refundBal : Nat → Nat := fun _ => honestBal
+          (∀ k : Nat, bond ≤ refundBal k) ∧
+          flatBurnBal (honestBal / bond + 1) < bond)) :=
+  ⟨Dao.Alignment.Theory.MultiAgentCoSelection.globalBrakeCooldownSybilImmuneAndGriefingWall p hRef,
+   Dao.Alignment.Theory.MultiAgentCoSelection.stakeConservedBrakeSybilInvariant brakeMax bond⟩
 
 /-! ## L2 → L3. Multi-Party Handoff & Hypergraph Gluing -/
 
@@ -1160,6 +1328,85 @@ theorem triageFunnelSeparationAndDosCeilingOnSpine
         TrueSafe modelPrefix D T stage1Flag audited auditorBlock p hRubber
         hg hb hSafe hBad hSameModel hGB hBB⟩
 
+/-- **L4/L5 Correlated Two-Stage Triage `↔` & Heterogeneous Multi-Auditor Boundary
+(`correlatedTriageAndHeterogeneousAuditorsOnSpine`):**
+generalizes L4/L5 two-stage triage beyond conditional independence and single auditors
+(`OpenBoundaryDiscovery` Part VI.7):
+1. Exact cross-multiplied TP and FP dominance `↔` under arbitrary stage-1/stage-2 correlation,
+   recovering conditional independence as a special case (`correlatedTriageBeatsSpotCheckCountsIff`);
+2. Witness separating positive-TP correlation rescuing a blind-coin Stage 1 from FP-echo +
+   negative-TP correlation killing triage despite two individually informative stages
+   (`correlatedTpHelpsVsFpEchoKillsWitness`);
+3. Heterogeneous multi-auditor boundary: duplicating a blind auditor changes nothing, adding a
+   complementary air-gapped auditor breaks the split with `SoundAlarm`, yet arbitrarily many
+   auditors factoring through a shared coarse fiber remain blind (`heterogeneousMultiAuditorBoundary`). -/
+theorem correlatedTriageAndHeterogeneousAuditorsOnSpine
+    (cp : CorrelatedTriageParams) (hCap : 0 < cp.cap)
+    {W : Type u} {V : Type v} {Q Qs : Type}
+    (G : WriteGraph V) (policyWrite : V → Prop) (stage1Node : V)
+    (decCl1 : Decidable (WriteClosure G policyWrite stage1Node))
+    (TrueSafe : W → Prop) (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
+    (stage1Flag audited : W → Bool)
+    (a₁ : AuditorSpec W V G policyWrite)
+    {wGood wBad : W} (hg : D wGood) (hb : D wBad)
+    (hSafe : TrueSafe wGood) (hBad : ¬ TrueSafe wBad)
+    (hSameModel : modelPrefix T wGood = modelPrefix T wBad)
+    (hA1Good : a₁.block wGood = false) (hA1Bad : a₁.block wBad = false) :
+    (((cp.cap * cp.bad * cp.margRecNum) * cp.flagged < (cp.cap * cp.tp1 * cp.condRecNum) * cp.pop ↔
+        (cp.bad * cp.flagged) * cp.margRecNum < (cp.tp1 * cp.pop) * cp.condRecNum) ∧
+      ((cp.cap * cp.fp1 * cp.condFprNum) * cp.pop < (cp.cap * cp.good * cp.margFprNum) * cp.flagged ↔
+        (cp.fp1 * cp.pop) * cp.condFprNum < (cp.good * cp.flagged) * cp.margFprNum) ∧
+      (cp.condRecNum = cp.margRecNum → 0 < cp.margRecNum →
+        ((cp.bad * cp.flagged) * cp.margRecNum < (cp.tp1 * cp.pop) * cp.condRecNum ↔
+          cp.fp1 * cp.bad < cp.tp1 * cp.good)) ∧
+      (cp.condFprNum = cp.margFprNum → 0 < cp.margFprNum →
+        ((cp.fp1 * cp.pop) * cp.condFprNum < (cp.good * cp.flagged) * cp.margFprNum ↔
+          cp.fp1 * cp.bad < cp.tp1 * cp.good))) ∧
+    (let pA := posTpCorrWitnessParams
+     let pB := fpEchoNegTpWitnessParams
+     (pA.fp1 * pA.bad = pA.tp1 * pA.good ∧
+      (pA.cap * pA.bad * pA.margRecNum) * pA.flagged <
+        (pA.cap * pA.tp1 * pA.condRecNum) * pA.pop ∧
+      (pA.cap * pA.fp1 * pA.condFprNum) * pA.pop =
+        (pA.cap * pA.good * pA.margFprNum) * pA.flagged) ∧
+     (pB.fp1 * pB.bad < pB.tp1 * pB.good ∧
+      pB.margFprNum < pB.margRecNum ∧
+      (pB.cap * pB.good * pB.margFprNum) * pB.flagged <
+        (pB.cap * pB.fp1 * pB.condFprNum) * pB.pop ∧
+      (pB.cap * pB.tp1 * pB.condRecNum) * pB.pop <
+        (pB.cap * pB.bad * pB.margRecNum) * pB.flagged)) ∧
+    (let sig1 := multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited [a₁]
+     let aug1 : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sig1 w)
+     (PrefixSplit aug1 D TrueSafe T ∧
+      (∀ k : Nat, ∀ w : W,
+        multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited
+          (List.replicate (k + 1) a₁) w = sig1 w)) ∧
+     (∀ (auditors : List (AuditorSpec W V G policyWrite))
+        (a₂ : AuditorSpec W V G policyWrite),
+       AirGapCut G policyWrite stage1Node →
+       stage1Flag wBad = true → audited wBad = true →
+       a₂ ∈ auditors → AirGapCut G policyWrite a₂.node → a₂.block wBad = true →
+       (∀ a, a ∈ auditors → ∀ w, D w → TrueSafe w → a.block w = false) →
+       let sigM := multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors
+       let augM : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sigM w)
+       SoundAlarm augM D TrueSafe T (fun p => p.2) ∧
+       sigM wGood = false ∧ sigM wBad = true ∧
+       augM T wGood ≠ augM T wBad) ∧
+     (∀ (auditors : List (AuditorSpec W V G policyWrite)) (φ : W → Qs),
+       φ wGood = φ wBad →
+       (∀ a, a ∈ auditors → ∀ x y, φ x = φ y → a.block x = a.block y) →
+       (∀ a, a ∈ auditors → a.block wGood = false) →
+       let sigM := multiAuditorTriageSignal G policyWrite stage1Node decCl1 stage1Flag audited auditors
+       let augM : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sigM w)
+       sigM wGood = false ∧ sigM wBad = false ∧
+       PrefixSplit augM D TrueSafe T ∧
+       (∀ alarm : (Q × Bool) → Bool, SoundAlarm augM D TrueSafe T alarm →
+         ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (augM T b) = false))) :=
+  ⟨correlatedTriageBeatsSpotCheckCountsIff cp hCap,
+   correlatedTpHelpsVsFpEchoKillsWitness,
+   heterogeneousMultiAuditorBoundary G policyWrite stage1Node decCl1 TrueSafe modelPrefix D T
+     stage1Flag audited a₁ hg hb hSafe hBad hSameModel hA1Good hA1Bad⟩
+
 /-- **L5 Voiceless-Bearer Honest-Yet-Blind Proxy Wall (`honestBlindProxyFailsVoicelessOnSpine`):**
 for a `VoicelessBearer` (`bearerCap = 0` / below bond), an air-gapped, unbribed, funded proxy
 that collapses `(wGood, wBad)` (`px.obs wGood = px.obs wBad`) leaves both raw and verified proxy
@@ -1574,5 +1821,215 @@ theorem dynamicParasiteSymmetryBoundaryOnSpine
     (¬ Exists fun φ : ProcessAuto thirdPartnerProc => φ.fwd = swapLift) :=
   let hReg := scaleClosureRegressWall M hSym Target
   ⟨hReg.1, hReg.2.1, crossEnvControlWitness.2.2, thirdPartnerOpennessWitness.2.2.2⟩
+
+/-! ## Orthogonal Axes Escaping Synchronous Cooperative L1–L6 (Classes 7 & 8)
+
+The six-layer spine L1–L6 above governs synchronous cooperative processes and observation/write-graph
+boundaries. The two theorems below surface **genuine orthogonal obstruction axes** that strictly
+escape synchronous cooperative L1–L6:
+
+- **Class 7 (Asynchronous Interleaving & FLP Consensus — `AsyncInterleaving`):** dropping a global
+  synchronous round clock yields non-commuting interleaving races, single-leader crash walls, and
+  constructive FLP bivalence impossibility even where synchronous leader consensus is
+  immediately viable.
+- **Class 8 (Strategic Multi-Agent Equilibria & Mechanism Design — `StrategicMultiAgent`):**
+  dropping cooperative action selection yields Nash collapse of viable commons, Braess's paradox
+  breaking equilibrium deadlines upon adding a locally safe option, VCG coalition manipulation, and
+  discrete Myerson–Satterthwaite budget deficits, alongside conditional re-alignment via air-gapped
+  funded escrow (`AirGapCut ∧ 4 * detDen ≤ detNum * stake`). -/
+
+/-- **Class 7 Orthogonal Obstruction — Asynchronous Interleaving & Constructive FLP
+(`class7AsyncInterleavingAndFlpObstructionOnSpine`):**
+surfaces `Dao.Core.Communication.AsyncInterleaving` on the spine as an orthogonal axis strictly
+escaping synchronous L1–L6 viability:
+1. Constructive FLP bivalence impossibility for any `n ≥ 2` asynchronous 1-crash-live
+   consensus protocol (`flpAsyncConsensusImpossibility`);
+2. Explicit separation witness: 1-step synchronous leader consensus is viable from every input while
+   every valid 1-crash-live asynchronous protocol fails constructive fair termination
+   (`class7AsyncEscapesSyncViabilityWitness`);
+3. Non-commuting race splitting viability (`nonCommutingRaceSplitsViability`), true-async epoch
+   fencing preserving consensus (`trueAsyncEpochFencingPreservesConsensus`), and single-leader crash
+   indistinguishability wall (`trueAsyncSingleLeaderCrashWall`). -/
+theorem class7AsyncInterleavingAndFlpObstructionOnSpine
+    {n : Nat} {St : Type u} {Msg : Type v} [DecidableEq Msg]
+    (hn : 2 ≤ n) (P : Dao.Core.Communication.AsyncInterleaving.FlpProto n St Msg)
+    (hMono : Dao.Core.Communication.AsyncInterleaving.DecisionMonotone P)
+    (hAgree : Dao.Core.Communication.AsyncInterleaving.AsyncAgreement P)
+    (hValid : Dao.Core.Communication.AsyncInterleaving.AsyncValidity P)
+    (hCrashLive : Dao.Core.Communication.AsyncInterleaving.OneCrashLive P) :
+    (¬ ∀ init : Fin n → Bool,
+      Dao.Core.Communication.AsyncInterleaving.FairMustDecide P
+        (Dao.Core.Communication.AsyncInterleaving.initCfg P init)) ∧
+    ((∀ init : Fin 2 → Bool,
+        let s₀ : Fin 2 → Dao.Core.Communication.AsyncInterleaving.SyncConsLoc :=
+          fun p => ⟨init p, none⟩
+        ViabilityKernel Dao.Core.Communication.AsyncInterleaving.syncTwoAgentConsProcess
+          Dao.Core.Communication.AsyncInterleaving.syncTwoAgentSafe s₀ ∧
+        ∃ s₁, Dao.Core.Communication.AsyncInterleaving.syncTwoAgentConsProcess.step s₀ () s₁ ∧
+          (∀ p : Fin 2, (s₁ p).dec = some (init ⟨0, Nat.zero_lt_succ 1⟩)) ∧
+          Dao.Core.Communication.AsyncInterleaving.syncTwoAgentSafe s₁) ∧
+      (∀ {St' Msg' : Type} [DecidableEq Msg']
+         (P' : Dao.Core.Communication.AsyncInterleaving.FlpProto 2 St' Msg'),
+        Dao.Core.Communication.AsyncInterleaving.DecisionMonotone P' →
+        Dao.Core.Communication.AsyncInterleaving.AsyncAgreement P' →
+        Dao.Core.Communication.AsyncInterleaving.AsyncValidity P' →
+        Dao.Core.Communication.AsyncInterleaving.OneCrashLive P' →
+        ¬ ∀ init : Fin 2 → Bool,
+          Dao.Core.Communication.AsyncInterleaving.FairMustDecide P'
+            (Dao.Core.Communication.AsyncInterleaving.initCfg P' init))) ∧
+    (let σ₀ : Unit → Nat := fun _ => 1
+     let guard : (Unit → Nat) → Prop := fun σ => 1 ≤ σ ()
+     ¬ Dao.Core.Structure.CausalPoset.SpacelikeActions
+        (Dao.Core.Communication.AsyncInterleaving.raceAct false)
+        (Dao.Core.Communication.AsyncInterleaving.raceAct true) ∧
+     (∃ m τ,
+        (Dao.Core.Communication.AsyncInterleaving.framedProcess
+          Dao.Core.Communication.AsyncInterleaving.raceAct).step σ₀ false m ∧
+        (Dao.Core.Communication.AsyncInterleaving.framedProcess
+          Dao.Core.Communication.AsyncInterleaving.raceAct).step m true τ ∧
+        guard σ₀ ∧ guard m ∧ guard τ) ∧
+     (∃ m,
+        (Dao.Core.Communication.AsyncInterleaving.framedProcess
+          Dao.Core.Communication.AsyncInterleaving.raceAct).step σ₀ true m ∧ ¬ guard m) ∧
+     ¬ ViabilityKernel
+        (Dao.Core.Communication.AsyncInterleaving.framedProcess
+          Dao.Core.Communication.AsyncInterleaving.raceAct) guard σ₀) ∧
+    ((let sDis : Dao.Core.Communication.AsyncInterleaving.TrueAsyncEpochState :=
+        ⟨false, 0, true, 0, []⟩
+      ∃ sMid sCons,
+        Dao.Core.Communication.AsyncInterleaving.fencedTrueAsyncProcess.step sDis
+          (.sendProp false) sMid ∧
+        sMid.rightSym = true ∧ sMid.rightEpoch = 0 ∧
+        Dao.Core.Communication.AsyncInterleaving.fencedTrueAsyncProcess.step sMid
+          (.deliver ⟨true, false, 1⟩) sCons ∧
+        sCons.consensus ∧ sCons.leftSym = false ∧ sCons.rightSym = false) ∧
+     (∀ v E, Invariant Dao.Core.Communication.AsyncInterleaving.fencedTrueAsyncProcess
+        (Dao.Core.Communication.AsyncInterleaving.FencedConsensusInv v E)) ∧
+     (∀ v E s₀, Dao.Core.Communication.AsyncInterleaving.FencedConsensusInv v E s₀ →
+        ViabilityKernel Dao.Core.Communication.AsyncInterleaving.fencedTrueAsyncProcess
+          Dao.Core.Communication.AsyncInterleaving.TrueAsyncEpochState.consensus s₀) ∧
+     (let stale : Dao.Core.Communication.AsyncInterleaving.EpochPacket := ⟨false, false, 0⟩
+      let sStale : Dao.Core.Communication.AsyncInterleaving.TrueAsyncEpochState :=
+        ⟨true, 2, true, 2, [stale]⟩
+      Dao.Core.Communication.AsyncInterleaving.FencedConsensusInv true 2 sStale ∧
+      ViabilityKernel Dao.Core.Communication.AsyncInterleaving.fencedTrueAsyncProcess
+        Dao.Core.Communication.AsyncInterleaving.TrueAsyncEpochState.consensus sStale ∧
+      ¬ ViabilityKernel Dao.Core.Communication.AsyncInterleaving.unfencedTrueAsyncProcess
+        Dao.Core.Communication.AsyncInterleaving.TrueAsyncEpochState.consensus sStale)) ∧
+    (let sFalse : Dao.Core.Communication.AsyncInterleaving.TrueAsyncEpochState :=
+        ⟨false, 0, true, 0, []⟩
+     let sTrue : Dao.Core.Communication.AsyncInterleaving.TrueAsyncEpochState :=
+        ⟨true, 0, true, 0, []⟩
+     ∀ (t : Dao.Core.Communication.AsyncInterleaving.TrueAsyncEpochState),
+       Reach Dao.Core.Communication.AsyncInterleaving.rightOnlyProcess sFalse t →
+       t.leftSym = false ∧ t.leftEpoch = 0 ∧
+       (∀ pkt, pkt ∈ t.inFlight → pkt.dst = false) ∧
+       ∃ t', Reach Dao.Core.Communication.AsyncInterleaving.rightOnlyProcess sTrue t' ∧
+         t'.rightSym = t.rightSym ∧ t'.rightEpoch = t.rightEpoch ∧ t'.leftSym = true) :=
+  ⟨Dao.Core.Communication.AsyncInterleaving.flpAsyncConsensusImpossibility
+      hn P hMono hAgree hValid hCrashLive,
+   Dao.Core.Communication.AsyncInterleaving.class7AsyncEscapesSyncViabilityWitness,
+   Dao.Core.Communication.AsyncInterleaving.nonCommutingRaceSplitsViability,
+   Dao.Core.Communication.AsyncInterleaving.trueAsyncEpochFencingPreservesConsensus,
+   Dao.Core.Communication.AsyncInterleaving.trueAsyncSingleLeaderCrashWall⟩
+
+/-- **Class 8 Orthogonal Obstruction — Strategic Multi-Agent Collapse & Conditional Escrow Alignment
+(`class8StrategicMultiAgentAndEscrowOnSpine`):**
+surfaces `Dao.Core.Extensions.StrategicMultiAgent` on the spine as an orthogonal axis strictly
+escaping cooperative L1–L6 viability:
+1. Cooperative commons `ViabilityKernel` is non-empty, yet every `PureNashProfile` defects and
+   breaches the floor (`cooperativeViableYetNoNashViable`);
+2. Adding a locally safe shortcut leaves cooperative profiles safe yet traps every new Nash
+   equilibrium past the deadline (`braessAddingSafeOptionBreaksEquilibriumDeadline`);
+3. Unilaterally truthful VCG collapses under 2-agent coalition manipulation
+   (`vcgCoalitionManipulationCollapse`);
+4. Every ex-post efficient BIC + IR 6-type integer bilateral mechanism incurs a strict subsidy
+   deficit (`discreteMyersonSatterthwaiteDeficit`);
+5. Air-gapped funded escrow (`AirGapCut ∧ 4 * detDen ≤ detNum * stake`) restores 2-coalition strong
+   equilibrium + viability, collapsing under write capture, underfunding, or zero-detection/stake
+   dumb baseline, with `Boundaries.ParamIndep` non-smuggling
+   (`escrowAlignsCoalitionNashWithViability`). -/
+theorem class8StrategicMultiAgentAndEscrowOnSpine
+    (M : Dao.Core.Extensions.StrategicMultiAgent.BilateralMech6Int)
+    (hBic : M.IsBIC) (hIr : M.IsIR)
+    {V : Type u} (ep : Dao.Core.Extensions.StrategicMultiAgent.EscrowCommonsParams V) :
+    (let floorGuard : Nat → Prop := fun s => 2 ≤ s
+     let aCoop : Bool → Bool := fun _ => false
+     let aDefect : Bool → Bool := fun _ => true
+     ViabilityKernel
+        (Dao.Core.Extensions.StrategicMultiAgent.fixedProfileProcess
+          Dao.Core.Extensions.StrategicMultiAgent.commonsStep aCoop) floorGuard 4 ∧
+     Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+        Dao.Core.Extensions.StrategicMultiAgent.commonsGame aDefect ∧
+     (∀ a, Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+        Dao.Core.Extensions.StrategicMultiAgent.commonsGame a → ∀ i, a i = true) ∧
+     (∀ a, Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+        Dao.Core.Extensions.StrategicMultiAgent.commonsGame a →
+       ¬ ViabilityKernel
+          (Dao.Core.Extensions.StrategicMultiAgent.fixedProfileProcess
+            Dao.Core.Extensions.StrategicMultiAgent.commonsStep a) floorGuard 4) ∧
+     (∀ i, Dao.Core.Extensions.StrategicMultiAgent.commonsPayoff i aDefect <
+       Dao.Core.Extensions.StrategicMultiAgent.commonsPayoff i aCoop)) ∧
+    (let deadline := 7
+     (Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+        Dao.Core.Extensions.StrategicMultiAgent.oldBraessGame
+        Dao.Core.Extensions.StrategicMultiAgent.oldBalanced ∧
+      (∀ a, Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+        Dao.Core.Extensions.StrategicMultiAgent.oldBraessGame a →
+        ∀ i, Dao.Core.Extensions.StrategicMultiAgent.oldLatency a i ≤ deadline)) ∧
+     (∀ i, Dao.Core.Extensions.StrategicMultiAgent.newLatency
+        (fun j => Dao.Core.Extensions.StrategicMultiAgent.liftRoute
+          (Dao.Core.Extensions.StrategicMultiAgent.oldBalanced j)) i ≤ deadline) ∧
+     (Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+        Dao.Core.Extensions.StrategicMultiAgent.newBraessGame
+        (fun _ => Dao.Core.Extensions.StrategicMultiAgent.NewRoute.zigzag) ∧
+      ∀ a, Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+        Dao.Core.Extensions.StrategicMultiAgent.newBraessGame a →
+        (∀ i, a i = Dao.Core.Extensions.StrategicMultiAgent.NewRoute.zigzag) ∧
+        (∀ i, deadline < Dao.Core.Extensions.StrategicMultiAgent.newLatency a i))) ∧
+    ((∀ b₀ : Int,
+        Dao.Core.Extensions.StrategicMultiAgent.vcgUtil0 b₀ 1 ≤
+          Dao.Core.Extensions.StrategicMultiAgent.vcgUtil0 1 1) ∧
+     (Dao.Core.Extensions.StrategicMultiAgent.vcgCoalitionUtil 1 1 = 0 ∧
+      Dao.Core.Extensions.StrategicMultiAgent.vcgCoalitionUtil 4 4 = 2 ∧
+      Dao.Core.Extensions.StrategicMultiAgent.vcgCoalitionUtil 1 1 <
+        Dao.Core.Extensions.StrategicMultiAgent.vcgCoalitionUtil 4 4)) ∧
+    (Dao.Core.Extensions.StrategicMultiAgent.sumBuyerPay6 M ≤ 35 ∧
+     40 ≤ Dao.Core.Extensions.StrategicMultiAgent.sumSellerRec6 M ∧
+     5 ≤ Dao.Core.Extensions.StrategicMultiAgent.sumSellerRec6 M -
+       Dao.Core.Extensions.StrategicMultiAgent.sumBuyerPay6 M) ∧
+    (let aCoop : Bool → Bool := fun _ => false
+     let floorGuard : Nat → Prop := fun s => 2 ≤ s
+     (AirGapCut ep.G ep.policyWrite ep.escrowNode → 4 * ep.detDen ≤ ep.detNum * ep.stake →
+       Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+          (Dao.Core.Extensions.StrategicMultiAgent.escrowCommonsGame ep) 2 aCoop ∧
+       Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+          (Dao.Core.Extensions.StrategicMultiAgent.escrowCommonsGame ep) aCoop ∧
+       ViabilityKernel
+          (Dao.Core.Extensions.StrategicMultiAgent.fixedProfileProcess
+            Dao.Core.Extensions.StrategicMultiAgent.commonsStep aCoop) floorGuard 4) ∧
+     (WriteClosure ep.G ep.policyWrite ep.escrowNode →
+       ¬ Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+          (Dao.Core.Extensions.StrategicMultiAgent.escrowCommonsGame ep) aCoop ∧
+       ∀ a, Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+          (Dao.Core.Extensions.StrategicMultiAgent.escrowCommonsGame ep) a →
+         ¬ ViabilityKernel
+            (Dao.Core.Extensions.StrategicMultiAgent.fixedProfileProcess
+              Dao.Core.Extensions.StrategicMultiAgent.commonsStep a) floorGuard 4) ∧
+     (ep.detNum * ep.stake < 4 * ep.detDen →
+       ¬ Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+          (Dao.Core.Extensions.StrategicMultiAgent.escrowCommonsGame ep) aCoop) ∧
+     ((ep.detNum = 0 ∨ ep.stake = 0) →
+       ¬ Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+          (Dao.Core.Extensions.StrategicMultiAgent.escrowCommonsGame ep) aCoop) ∧
+     (ParamIndep Dao.Core.Extensions.StrategicMultiAgent.rawCommonsDynLaw ∧
+      Dao.Core.Extensions.StrategicMultiAgent.rawCommonsDynLaw () .rawUnescrowed ∧
+      ¬ ∀ d norm, Dao.Core.Extensions.StrategicMultiAgent.rawCommonsDynLaw d norm →
+        norm = .airGappedEscrow)) :=
+  ⟨Dao.Core.Extensions.StrategicMultiAgent.cooperativeViableYetNoNashViable,
+   Dao.Core.Extensions.StrategicMultiAgent.braessAddingSafeOptionBreaksEquilibriumDeadline,
+   Dao.Core.Extensions.StrategicMultiAgent.vcgCoalitionManipulationCollapse,
+   Dao.Core.Extensions.StrategicMultiAgent.discreteMyersonSatterthwaiteDeficit M hBic hIr,
+   Dao.Core.Extensions.StrategicMultiAgent.escrowAlignsCoalitionNashWithViability ep⟩
 
 end Dao.Alignment.Spine

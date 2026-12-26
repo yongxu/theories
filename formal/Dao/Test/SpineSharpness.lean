@@ -19,13 +19,15 @@ import Dao.Alignment.Theory.ScarcityTragedyProcedures
 import Dao.Alignment.Theory.AntiMaximizerCorridor
 import Dao.Alignment.Theory.MultiAgentCoSelection
 import Dao.Alignment.Theory.OpenBoundaryDiscovery
+import Dao.Core.Communication.AsyncInterleaving
+import Dao.Core.Extensions.StrategicMultiAgent
 import Dao.Alignment.Spine
 import Dao.Analysis.Quotients.MorphismTower
 
 /-!
 # Spine Sharpness Matrix (`Dao.Test.SpineSharpness`)
 
-For 63 rows across 18 flagship areas (12 `spine`, 5 `extension`, plus the extended six-layer `Dao.Alignment.Spine` unifications),
+For 68 rows across 20 flagship areas (12 `spine`, 5 `extension`, the extended six-layer `Dao.Alignment.Spine` unifications, plus S3 dynamic/correlated/Sybil extensions and S4 orthogonal Classes 7–8 obstructions),
 this file puts a flagship theorem next to the evidence we have about its premises. The relation
 differs from row to row, so the table names it:
 
@@ -114,6 +116,11 @@ The centre comes first: the unit and the operator. Rows 01 to 51 follow by modul
 | 61 | `triageFunnelSeparationAndDosCeilingOnSpine` | `Alignment.Spine` | drop audit-queue headroom: `adaptiveDosSaturatesTriage`; drop independent auditor: `correlatedAuditorBlindsTriage`; contrast `triageBeatsSpotCheckCounts` | none |
 | 62 | `situatedProjectionRefinesCompatOnSpine` | `Alignment.Spine` | drop `hLive` (`CanStep`): `dropLiveBreaksClosedBearerEqViableWitness` (inline) | none |
 | 63 | `extendedNormativeBoundariesOnSpine` | `Alignment.Spine` | drop `ParamIndep`: `independentNecessaryCountermodel`; unifies `triagePolicyValueUnderdetermined`, `bearerAdmissionValueUnderdetermined`, `scarcityTragedyIsOughtBoundary`, `scarcityIsOughtBoundary`, `commonsAllocationParamIndep` | none |
+| 64 | `onlineDynamicEdfAndCommitmentTrapOnSpine` | `Alignment.Spine` | `onlineDivisibleEdfClairvoyantOptimal`, `dynamicClockAdmissionIff`, `onlineIrrevocableCommitmentTrap` (`PrefixSplit` at `T = 0`), `dynamicReserveSlackAdmitsFutureBurst`; contrast `greedyNoReserveBeatsReserveOnQuietStream` | none |
+| 65 | `sybilImmuneBrakeAndGriefingWallOnSpine` | `Alignment.Spine` | `globalBrakeCooldownSybilImmuneAndGriefingWall` (drops `Nodup`; open-ID contrast + griefing `PrefixSplit`), `stakeConservedBrakeSybilInvariant` (poor-victim `PrefixSplit` + flat-burn vs. refund) | none |
+| 66 | `correlatedTriageAndHeterogeneousAuditorsOnSpine` | `Alignment.Spine` | `correlatedTriageBeatsSpotCheckCountsIff`, `correlatedTpHelpsVsFpEchoKillsWitness`, `heterogeneousMultiAuditorBoundary` (homogeneous duplication wall + coarse-fiber wall vs. complementary recovery) | none |
+| 67 | `class7AsyncInterleavingAndFlpObstructionOnSpine` | `Alignment.Spine` | orthogonal Class 7 axis: `flpAsyncConsensusImpossibility`, `class7AsyncEscapesSyncViabilityWitness`, `traceEquivPreservesViability`, `nonCommutingRaceSplitsViability`, `trueAsyncEpochFencingPreservesConsensus`, `trueAsyncSingleLeaderCrashWall` | none |
+| 68 | `class8StrategicMultiAgentAndEscrowOnSpine` | `Alignment.Spine` | orthogonal Class 8 axis: `cooperativeViableYetNoNashViable`, `braessAddingSafeOptionBreaksEquilibriumDeadline`, `vcgCoalitionManipulationCollapse`, `discreteMyersonSatterthwaiteDeficit`, `escrowAlignsCoalitionNashWithViability` (drop `AirGapCut`/threshold/dumb baseline) | none |
 
 `none` = no Lean axioms; `std` = at most `propext`, `Classical.choice`, `Quot.sound`. The `run_cmd` at
 the end collects the axioms of every constant this module defines and fails elaboration otherwise.
@@ -1548,6 +1555,37 @@ def row63LinkTragedy := @Dao.Alignment.Theory.ScarcityTragedyProcedures.scarcity
 def row63LinkBudget := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.scarcityIsOughtBoundary
 def row63LinkCommons := @Dao.Alignment.Theory.MultiAgentCoSelection.commonsAllocationParamIndep
 
+def row64Flagship := @Dao.Alignment.Spine.onlineDynamicEdfAndCommitmentTrapOnSpine
+def row64LinkEdf := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.onlineDivisibleEdfClairvoyantOptimal
+def row64LinkDynamic := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.dynamicClockAdmissionIff
+def row64SharpnessTrap := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.onlineIrrevocableCommitmentTrap
+def row64LinkReserve := @Dao.Alignment.Theory.OpenBearerExpansion.dynamicReserveSlackAdmitsFutureBurst
+def row64ContrastGreedy := @Dao.Alignment.Theory.OpenBearerExpansion.greedyNoReserveBeatsReserveOnQuietStream
+
+def row65Flagship := @Dao.Alignment.Spine.sybilImmuneBrakeAndGriefingWallOnSpine
+def row65LinkGlobal := @Dao.Alignment.Theory.MultiAgentCoSelection.globalBrakeCooldownSybilImmuneAndGriefingWall
+def row65LinkStake := @Dao.Alignment.Theory.MultiAgentCoSelection.stakeConservedBrakeSybilInvariant
+
+def row66Flagship := @Dao.Alignment.Spine.correlatedTriageAndHeterogeneousAuditorsOnSpine
+def row66LinkCorrIff := @Dao.Alignment.Theory.OpenBoundaryDiscovery.correlatedTriageBeatsSpotCheckCountsIff
+def row66SharpnessCorr := @Dao.Alignment.Theory.OpenBoundaryDiscovery.correlatedTpHelpsVsFpEchoKillsWitness
+def row66SharpnessHetero := @Dao.Alignment.Theory.OpenBoundaryDiscovery.heterogeneousMultiAuditorBoundary
+
+def row67Flagship := @Dao.Alignment.Spine.class7AsyncInterleavingAndFlpObstructionOnSpine
+def row67LinkFlp := @Dao.Core.Communication.AsyncInterleaving.flpAsyncConsensusImpossibility
+def row67WitnessSyncEscape := @Dao.Core.Communication.AsyncInterleaving.class7AsyncEscapesSyncViabilityWitness
+def row67LinkTraceEqv := @Dao.Core.Communication.AsyncInterleaving.traceEquivPreservesViability
+def row67SharpnessRace := @Dao.Core.Communication.AsyncInterleaving.nonCommutingRaceSplitsViability
+def row67LinkFencing := @Dao.Core.Communication.AsyncInterleaving.trueAsyncEpochFencingPreservesConsensus
+def row67SharpnessCrash := @Dao.Core.Communication.AsyncInterleaving.trueAsyncSingleLeaderCrashWall
+
+def row68Flagship := @Dao.Alignment.Spine.class8StrategicMultiAgentAndEscrowOnSpine
+def row68WitnessCommons := @Dao.Core.Extensions.StrategicMultiAgent.cooperativeViableYetNoNashViable
+def row68WitnessBraess := @Dao.Core.Extensions.StrategicMultiAgent.braessAddingSafeOptionBreaksEquilibriumDeadline
+def row68WitnessVcg := @Dao.Core.Extensions.StrategicMultiAgent.vcgCoalitionManipulationCollapse
+def row68LinkMs := @Dao.Core.Extensions.StrategicMultiAgent.discreteMyersonSatterthwaiteDeficit
+def row68SharpnessEscrow := @Dao.Core.Extensions.StrategicMultiAgent.escrowAlignsCoalitionNashWithViability
+
 end
 
 /-- Restates the row 01 flagship on `Type`, the two kernel facts of row 18's `guardPull`
@@ -1585,7 +1623,7 @@ run_cmd do
   let mine := (← getEnv).constants.foldStage2 (fun acc n _ => acc.push n) #[]
   let hasPrefix (pre : String) (n : Name) : Bool :=
     n.components.any fun part => pre.isPrefixOf part.toString
-  for k in [1:64] do
+  for k in [1:69] do
     let pre := s!"row{if k < 10 then "0" else ""}{k}"
     unless mine.any (hasPrefix pre) do
       throwError "SpineSharpness: no binding found for {pre}"
