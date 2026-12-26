@@ -165,7 +165,7 @@ $$\mathfrak{W} = \Big(\,\underbrace{(W, \text{Act}, R_{\text{world}}, D)}_{\text
 ### 5.1 第一步怎么迈出去（`v0.1` 现实止血 + `Φ` 原型，零核重写）
 
 遵循「不重演第 7 个绿地《文》烂尾」与 [`AGENTS.md#verification`](../../../AGENTS.md#verification)：
-1. **立即修补 `P0-4`（当前工作区真实漏洞）：** 升级 [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py) 与 [`mirror/thermometer.py`](../../../mirror/thermometer.py) 的 `has_verified_receipt`，强制核验命题归属、`Supports` vs `Refutes` 极性、数据口径/年份单位与未过期。
+1. **立即修补 `P0-4`（当前工作区真实漏洞）：** 升级 [`mirror/receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py) 与 [`mirror/thermometer.py`](../../../mirror/thermometer/operational.py) 的 `has_verified_receipt`，强制核验命题归属、`Supports` vs `Refutes` 极性、数据口径/年份单位与未过期。
 2. **在不自研新核的情况下，围绕现有 Lean 定理建立最小 `事/验 + Φ` 原型：** 直接对接 [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean)、[`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean) 与 [`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean)，验证 `Φ` 对 `Δ_formal` 结构字段展开与五项保持义务在真实对象上的运作。
 3. **仅在 `v0.1` 验证 `Φ` 确有增量后，再按接口需求启动 `M0`（`KERNEL-0⁻` 2 条目双核 + `1:1` Lean 导出）→ `M1`（`事/验` 引擎 + 执行保持）→ `M2–M3`（27 桥切换与有账退场）。**
 

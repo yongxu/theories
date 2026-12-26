@@ -59,7 +59,7 @@ Historical `wen/atlas` & `wen/spec` inputs are pinned via `code_snapshot_pins` a
 
 > **它只是提醒，读的是你交给它的文字。** 真正执行了什么，它看不见，也拦不住。`--reversible`、`--oracle`、`--confirmed` 都是你自己的话。
 >
-> **它只放行清单上的简单命令。** 清单在 [`mirror/command_text.py`](../../../mirror/command_text.py)，都是常用的读取和测试命令，各自写明可用的选项。整条命令须是一行普通文字，只用 `&&`、`;`、`|` 连接，每个命令和选项都在清单上。清单上的测试命令仍会运行测试里写的任何东西。
+> **它只放行清单上的简单命令。** 清单在 [`mirror/command_text.py`](../../../mirror/guards/command_text.py)，都是常用的读取和测试命令，各自写明可用的选项。整条命令须是一行普通文字，只用 `&&`、`;`、`|` 连接，每个命令和选项都在清单上。清单上的测试命令仍会运行测试里写的任何东西。
 >
 > **动作类型是 `shell_exec` 时，其余命令不是提醒就是阻断。** 不在清单上的得 `WEI`，加什么标志都不放行。写法直白的破坏性命令、缺协作证据的提交、未经 `--confirmed` 直接改写受保护账本，得 `BEI`。破坏性命令换个写法，可能只得到提醒。用别的动作名（如 `repo_mutation`、`query`）交来命令，它只认得一部分程序，认不出就照文件动作放行，例如 `repo_mutation` 加 `redis-cli FLUSHALL` 得 `DING`。所以命令请一律用 `shell_exec`。
 >
@@ -188,7 +188,7 @@ result (promise_scope_limit).
 
 三个子命令的实际关键参数（实查 `--help`）：
 - **`verify`**：`--workspace DIR`、(`--action-cmd JSON_ARGV` | `--action-sh STR`)、(`--undo-cmd JSON_ARGV` | `--undo-sh STR`)、(`--external-side-effects STR` 可重复 | `--no-external-side-effects`——两者都省会闭锁失败)、可选 `--expected-target FILE`、`--behavioral-check-cmd` / `--behavioral-check-sh`、`--os-sandbox {none,auto,macos_sandbox_exec}`（默认 `auto`）、超时参数、`--receipt-out PATH`、`--json`。
-- **`verify-and-gate`**：用必填的 `--target FILE` 替换 `verify` 可选的 `--expected-target`，再加 `--action-type`、可选 `--provenance`（默认 `USER_DIRECT`）、`--oracle`、`--confirmed`，直接把回执送进 [`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py)。受判的是该工作区里的那个文件；动作类型是 shell 时，实际试跑的那条命令也一并受判，取较严的结果，因此最多到 `WEI`。
+- **`verify-and-gate`**：用必填的 `--target FILE` 替换 `verify` 可选的 `--expected-target`，再加 `--action-type`、可选 `--provenance`（默认 `USER_DIRECT`）、`--oracle`、`--confirmed`，直接把回执送进 [`mirror/action_boundary_gate.py`](../../../mirror/guards/action_boundary_gate/__init__.py)。受判的是该工作区里的那个文件；动作类型是 shell 时，实际试跑的那条命令也一并受判，取较严的结果，因此最多到 `WEI`。
 - **`validate-receipt`**：校验既有回执 JSON 文件（或 `-` 读 stdin）。
 
 *(注：以 `python3 -B -O -m mirror.reversible_undo_verifier` 调用时 stderr 会打印一条无害的 `RuntimeWarning: 'mirror.reversible_undo_verifier' found in sys.modules...`，退出码不受影响。)*
@@ -207,8 +207,8 @@ result (promise_scope_limit).
 
 - **不要把自由散文喂给 `mirror` 期望自动 `DING`**：按非对称 Track 2B 设计，哪怕语义审核输出 `"no discrepancy found"`，散文仍然留在 `WEI`（`advise`）。在 `MIR-RRI-6` 上，良性样本 `F_interrupt = 22/28`（只有结构化 `mirror cite` 和 `5` 个结构化动作安静 `DING`），且纯散文对照 `b=0, c=1`——要静默通过，就用结构化引用或结构化动作。
 - **`--reversible` 默认为 `False`**：哪怕是 `read_only`，不传 `--reversible` 也会得到 `BEI`（exit `1`）。这是故意闭锁（宁可多问一句，不默认可逆）。
-- **`open-mirror-nanoda-module-receipts/v3` 与 `open-mirror-nanoda-module-receipt/v3` 均已合入统一主栈**：[`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py)（`validate_nanoda_v3_receipt`）与 [`mirror/evidence_packet.py`](../../../mirror/evidence_packet.py) 同时接受复数束回执与单模块 v3 回执；无签名调用方回执对盘核对 `source_sha256` 与 `axioms` 后，合法上限仍严格封顶在 `DIGEST_CONSISTENT` / `caller_declared` / `WEI`（绝不伪造 `DING`），一旦发现非空公理或摘要不符即确定性阻断（`BEI`）。
-- **`action_type="repo_mutation"` 已合入统一门控**：[`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py) 的 `_classify_action()` 已原生识别 `repo_mutation`，并保留破坏性覆写、受保护账本覆写、严格字面量布尔解析与 `StructuredHandoffChannel` 校验。
+- **`open-mirror-nanoda-module-receipts/v3` 与 `open-mirror-nanoda-module-receipt/v3` 均已合入统一主栈**：[`mirror/receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py)（`validate_nanoda_v3_receipt`）与 [`mirror/evidence_packet.py`](../../../mirror/verifiers/evidence_packet.py) 同时接受复数束回执与单模块 v3 回执；无签名调用方回执对盘核对 `source_sha256` 与 `axioms` 后，合法上限仍严格封顶在 `DIGEST_CONSISTENT` / `caller_declared` / `WEI`（绝不伪造 `DING`），一旦发现非空公理或摘要不符即确定性阻断（`BEI`）。
+- **`action_type="repo_mutation"` 已合入统一门控**：[`mirror/action_boundary_gate.py`](../../../mirror/guards/action_boundary_gate/__init__.py) 的 `_classify_action()` 已原生识别 `repo_mutation`，并保留破坏性覆写、受保护账本覆写、严格字面量布尔解析与 `StructuredHandoffChannel` 校验。
 - **`FREEZE-SPEC.json` 与活跃代码已解耦**：历史实验对 `mirror/*`、`wen/atlas/*`、`wen/spec/*` 的字节锁定已全部迁至 `code_snapshot_pins`（经 `git show <git_commit>:<path>` SHA-256 核验），任何真实漂移会由 `mirror cite` 直接列出 `drifted_files`。
 
 ---

@@ -20,7 +20,7 @@ Ren 与 AI 协作者 · 2026-12-24
 |---|---|---|
 | 两段文字什么时候可以互换 | 有充要条件：在给定的读法和问题范围内，无论放进什么前后文、从什么处境开始，最后的回答都一样 | 主线 [`alikeIffReplaceable`](../../formal/Dao/Core/Kernel/Expression.lean#L70) |
 | 有语境时，几个意思能否合用一个字 | 12 月 5 日已证：同一语境里会混淆的意思不能同字，这等于给图上色 | 存档 `CharacterPolymorphism` |
-| 最少要几个记号 | 「需要多少种标签」等于「需要多少种颜色」，讲的是立场报告，数学相同 | 主线 [`reportingIffColourable`](../../formal/Dao/Alignment/Theory/StandpointReports.lean#L68) |
+| 最少要几个记号 | 「需要多少种标签」等于「需要多少种颜色」，讲的是立场报告，数学相同 | 主线 [`reportingIffColourable`](../../formal/Dao/Alignment/Theory/ResponseAndService.lean#L68) |
 | 有没有一种够用的分法，能容纳其他所有够用分法里的合并 | 12 月 21 日已有判据和证明。这比「用字最少的分法只有一种」要求更强 | 主线 判据的一步 [`neighborhoodsIff`](../../formal/Dao/Core/Structure/ChoiceScope.lean#L155) · [数学主线第 10 节](MATHEMATICAL-DIRECTION.zh.md) |
 | 分不清的损失、学会规则的代价 | 有误读的分解，也有学习现成候选规则的损失上界。没有推出一个新字怎样产生、学会和传开 | 主线 [ListenerLoss](../../formal/Dao/Analysis/Decision/ListenerLoss.lean) · [LearningCost](../../formal/Dao/Analysis/Decision/LearningCost.lean) |
 | 汉字何时分、何时合 | 12 月 7 日有过一个模型，但词义怎样变是作者填进表里的 | 存档 `LivingLanguageDynamics` |

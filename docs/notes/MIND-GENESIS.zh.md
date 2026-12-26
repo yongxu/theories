@@ -74,13 +74,13 @@ Ren 说，持续注意时，自己常常有一种进入心流的感觉。身体�
 * 同文件第 472–479 行，`cadencedMetaStep` 在指定相位直接写入 `locked := false`。到了这个时刻就脱困，是做法的前提。一个人为什么有时明明察觉自己卡住却仍出不来，模型在这一支排除了这种经历。
 * 模块一 `PedagogyAndTransformation.lean` 第一、三节亦有两处越界：（1）第 286–287 行，`xueXiStep .shiftEnv` 直接硬编码 `matched := true` 与 `reserve := 2`，故[`paper-zh.md` 第 18 行](../../history/pieces/cognition-and-aesthetics/papers/living-mind-full-map/paper-zh.md#L18)所谓「唯有 `学 × 习` 联合重校准方可在漂移后继续存续」**并未证成**（未证明必要性）；（2）第 753–768 行，`wuStep .wuRefineAndResolve` 直接清零 `hiddenHazard := false`、`frameCoarse := false` 与 `concealed := false`（第 762–764 行），把加细、除害、去遮蔽捆在一起，故[`paper-zh.md` 第 26 行](../../history/pieces/cognition-and-aesthetics/papers/living-mind-full-map/paper-zh.md#L26)所谓「唯有观测划分加细（`悟`）能破锁并恢复 `Viability.Kernel`」**并未证成**：模块动作集中没有「只除害、不加细」的一步，「唯有」来自动作设定。`coarseSafeViable`（第 699–700 行）只说明本无隐患的粗划分状态可以存续；若另设只除害的一步，便可不经加细而恢复，但这一步不在模块内。补充说明：该模块各 Lean 定理在其明示前提下依然成立；[`DistinctionGenesis.lean` 第 89 行](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L89)仅覆盖粗读出不可区分壁垒（不涉及储备耗竭结果）；[`atlas.json` 第 1712–1723 行](../../history/archaeology/data/atlas.json#L1712-L1723)中 `P30` 维持 `D / freeze_retire` 不变，`paper-zh.md` 原文保持不动以保留 `MANIFEST.json` SHA-256。
 
-要是原问是「已有可靠警报和可靠解锁，如何安排时间」，这样的假设有用。若问这些能力怎样取得，应该回到它们还不可靠之处。当前的[共享排程](../../formal/Dao/Alignment/Theory/SharedAttention.lean#L7)也明确把任务、可用时段和读数当作已给条件。
+要是原问是「已有可靠警报和可靠解锁，如何安排时间」，这样的假设有用。若问这些能力怎样取得，应该回到它们还不可靠之处。当前的[共享排程](../../formal/Dao/Alignment/Theory/DialogueAndAttention.lean#L7)也明确把任务、可用时段和读数当作已给条件。
 
 现有研究中，反而是很小的[两人递托盘](../../formal/Dao/Alignment/Theory/TrayLearning.lean#L166)多走了一步。甲按任务递盘，乙按盘取工具。起初两人见到什么都选 0，但已经能分辨两种输入，能分开记两格。失败而当时能修改的人，翻转刚用过的一格，随后歇一轮。
 
 甲先能改，连做两次 1。第二次，照常递新盘 1，或中途把它换回旧盘 0，乙都拿工具 0，两次都失败。只看乙取的工具和两轮成败，没有区别。**那只盘子第一次有了分量，表现在它改变了乙把失败记到哪一格。** 恢复正常递盘，下一题无论出哪道，一组全对，另一组全错。
 
-这里也有反面。[已知空表开局、始终正常递盘](../../formal/Dao/Alignment/Theory/LearnedReading.lean#L148)时，只留成败史、再看当前盘，就能逐次复现取工具的选择。仍知道开局，容许干扰以后，[两段经历才非分开不可](../../formal/Dao/Alignment/Theory/LearnedReading.lean#L228)。这说明一种记忆需求怎样随可能发生的事情改变。它没有给我们婴儿、神经元或人的注意模型。甚至用哪一格记错都还是作者选的。
+这里也有反面。[已知空表开局、始终正常递盘](../../formal/Dao/Alignment/Theory/TrayFeedback.lean#L148)时，只留成败史、再看当前盘，就能逐次复现取工具的选择。仍知道开局，容许干扰以后，[两段经历才非分开不可](../../formal/Dao/Alignment/Theory/TrayFeedback.lean#L228)。这说明一种记忆需求怎样随可能发生的事情改变。它没有给我们婴儿、神经元或人的注意模型。甚至用哪一格记错都还是作者选的。
 
 这也修正了我的一个直觉。**若一件事只改变了下次怎样学，今天没有改变眼前取出的工具，我们很容易把它错当成从未受到注意。** 反面同样重要。仅仅学到了某种差别，也还不能断言当时自觉地留意了它。
 

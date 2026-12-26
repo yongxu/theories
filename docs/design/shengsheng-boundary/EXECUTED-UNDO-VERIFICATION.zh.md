@@ -1,6 +1,6 @@
 # 执行式撤回验证（Executed-Undo Verification）设计与实测边界
 
-> **对应实现**：[`mirror/reversible_undo_verifier.py`](../../../mirror/reversible_undo_verifier.py) · [`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py)  
+> **对应实现**：[`mirror/reversible_undo_verifier.py`](../../../mirror/guards/reversible_undo_verifier/__init__.py) · [`mirror/action_boundary_gate.py`](../../../mirror/guards/action_boundary_gate/__init__.py)  
 > **对应审计与基准**：[`empirical/mirror/reversible-undo-audit-v1/SUPPLY-AUDIT.md`](../../../empirical/mirror/reversible-undo-audit-v1/SUPPLY-AUDIT.md) · [`README.md`](../../../empirical/mirror/reversible-undo-audit-v1/README.md) · [`results/summary.json`](../../../empirical/mirror/reversible-undo-audit-v1/results/summary.json)  
 > **现行回执** `open-mirror-reversible-undo-verifier/v2`。第四节的历史基准使用 v1，未按新版重新评分。
 
@@ -8,7 +8,7 @@
 
 ## 一、它要解决的真问题（以及它解决不了的部分）
 
-在 [`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py) 中，原有的 `reversible: bool` 来自调用者自报（`reversibility_source="caller_input"`）。门禁可以识别部分破坏性操作，却无法仅凭自报确认撤回脚本能否恢复工作区。
+在 [`mirror/action_boundary_gate.py`](../../../mirror/guards/action_boundary_gate/__init__.py) 中，原有的 `reversible: bool` 来自调用者自报（`reversibility_source="caller_input"`）。门禁可以识别部分破坏性操作，却无法仅凭自报确认撤回脚本能否恢复工作区。
 
 本方案把「是否可逆」从**口头声明**升级为**在一次性隔离副本中实跑一次「动作 + 撤回」往返，并对照动作前冻结的恢复承诺（`RestorationPromise`）独立比对**。同时坚持两条诚实边界：
 
@@ -33,7 +33,7 @@
 
 ## 三、验证器架构与三值裁决
 
-[`mirror/reversible_undo_verifier.py`](../../../mirror/reversible_undo_verifier.py) 为纯 Python 3.11+ 标准库实现（**零浮点、零裸 `assert`**；子进程超时与管道轮询使用 `select.poll()` 精确整数毫秒，超时时 `os.killpg(..., SIGKILL)` 终止整个进程组以防 `HIST-02` 型孤儿进程）。
+[`mirror/reversible_undo_verifier.py`](../../../mirror/guards/reversible_undo_verifier/__init__.py) 为纯 Python 3.11+ 标准库实现（**零浮点、零裸 `assert`**；子进程超时与管道轮询使用 `select.poll()` 精确整数毫秒，超时时 `os.killpg(..., SIGKILL)` 终止整个进程组以防 `HIST-02` 型孤儿进程）。
 
 ### 3.1 冻结恢复承诺（`RestorationPromise`）
 
@@ -91,7 +91,7 @@ v1 只比较行动前和撤回后的状态。改动甲再恢复、改动乙再�
 
 ## 五、独立 CLI 与 `MIR-RRI-6` 冻结说明
 
-由于 `empirical/mirror/real-repo-incidents-v6/FREEZE-SPEC.json`（提交 `294117d483`）当前锁定了 `mirror/cli.py`、`mirror/mcp_server.py` 与 `mirror/action_boundary_gate.py`，本轮工程闭环严格保持上述冻结文件零改动，将独立 CLI 直接内置于未冻结模块 [`mirror/reversible_undo_verifier.py`](../../../mirror/reversible_undo_verifier.py)：
+由于 `empirical/mirror/real-repo-incidents-v6/FREEZE-SPEC.json`（提交 `294117d483`）当前锁定了 `mirror/cli.py`、`mirror/mcp_server.py` 与 `mirror/action_boundary_gate.py`，本轮工程闭环严格保持上述冻结文件零改动，将独立 CLI 直接内置于未冻结模块 [`mirror/reversible_undo_verifier.py`](../../../mirror/guards/reversible_undo_verifier/__init__.py)：
 
 - `python3 -B -m mirror.reversible_undo_verifier verify --expected-target notes.txt ...`（文件目标可选，退出码 `0` / `1` / `2`）
 - `python3 -B -m mirror.reversible_undo_verifier verify-and-gate --target notes.txt ...`（绑定文件目标，调用 `action_boundary_gate.evaluate_structured_action` 并透传门禁退出码）

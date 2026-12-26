@@ -837,7 +837,7 @@
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Alignment.Theory.MisspecifiedInquiry.consensusNecessary"
+        "Dao.Alignment.Theory.InquiryReading.MisspecifiedInquiry.consensusNecessary"
       ]
     },
     {
@@ -2980,7 +2980,7 @@
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Alignment.Theory.StandpointReports.preservedIffProper"
+        "Dao.Alignment.Theory.ResponseAndService.StandpointReports.preservedIffProper"
       ]
     },
     {
@@ -3474,7 +3474,7 @@
       "lean_anchors": [
         "Dao.Core.Structure.SelfReferenceBoundary.rankedImpliesWellFounded",
         "Dao.Core.Structure.SelfReferenceBoundary.wenNativeStratumAcyclic",
-        "Dao.Core.WenSemantics.SituationOperator.quoteSeamWellStratifiedBlocksUpward"
+        "Dao.Core.Structure.Carrier.quoteSeamWellStratifiedBlocksUpward"
       ],
       "note": "对应第四壁自指分层与引用缝：rankedImpliesWellFounded 证明具秩定义图（RankedDef）必良基无环；wenNativeStratumAcyclic 实例验证《文》原生层级无环；quoteSeamWellStratifiedBlocksUpward 证明若 maxQuoteDepth ≤ quoteDepth 则 ¬ wellStratified，阻断引用层向上篡升。"
     },

@@ -13,6 +13,7 @@ set_option backward.match.sparseCases false
 namespace Dao.Test.ResponseClient
 
 open Dao.Core.Kernel.FiniteResponse
+open Dao.Core.Kernel.ResponseDiagnosis
 open Dao.Core.Kernel.Observation.Response (Common)
 
 section Contracts
@@ -78,7 +79,7 @@ theorem diagnosisContract [DecidableEq E] (msg : S → M) :
   | rule _ good => exact good
   | noAction s m no => exact ⟨m, no, noRepair m no msg⟩
   | needsSignal z b _ same minimal each =>
-    exact ⟨same, minimal.1, minimal.2, b.mustDistinguish same, (repairableIff _ _ _ _).mp each⟩
+    exact ⟨same, minimal.1, minimal.2, Obstruction.mustDistinguish b same, (repairableIff _ _ _ _).mp each⟩
 
 -- Recover the total-encoder formulation in docs/design/ONE-REPLY.zh.md.
 -- An exhaustive alphabet and a filler remove both Option and membership.

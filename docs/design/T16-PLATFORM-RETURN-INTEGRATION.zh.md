@@ -51,7 +51,7 @@
 
 ## 3. 四个零浮点精确有理算法
 
-离线计算引擎置于 `empirical/external/t16-platform-return-v1/scripts/t16_engine/`，仅用 Python 3.11+ 标准库（`fractions.Fraction` 等），兼容 `python3 -B -O` 与 `PATH=""`，禁用浮点字面量与隐式转换，并与 [freeze_locks.py](../../mirror/freeze_locks.py) 及 [empirical_status.py](../../mirror/empirical_status.py) 对齐。
+离线计算引擎置于 `empirical/external/t16-platform-return-v1/scripts/t16_engine/`，仅用 Python 3.11+ 标准库（`fractions.Fraction` 等），兼容 `python3 -B -O` 与 `PATH=""`，禁用浮点字面量与隐式转换，并与 [freeze_locks.py](../../mirror/verifiers/freeze_locks.py) 及 [empirical_status.py](../../mirror/verifiers/empirical_status.py) 对齐。
 
 | 算法与文件 | 核心语义与防误判机制 |
 |---|---|

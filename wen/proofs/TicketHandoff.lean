@@ -19,6 +19,7 @@ set_option backward.match.sparseCases false
 namespace TicketHandoff
 
 open Dao.Core.Kernel.FiniteResponse
+open Dao.Core.Kernel.ResponseDiagnosis
 
 universe u v w
 variable {T : Type u} {S : Type v} {E : Type w} [DecidableEq T]

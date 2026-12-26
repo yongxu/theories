@@ -16,7 +16,7 @@ set_option genInjectivity false
 下降量，则底层活核本身足以给出这样一条路。经窗取身另用已有的单元定理。
 -/
 
-namespace Dao.Core.Communication.Completion
+namespace Dao.Core.Communication.Segments
 
 open Dao.Core.Kernel.Unfolding Dao.Core.Kernel.Fixpoint Dao.Core.Kernel.JointKernel Dao.Core.Kernel.Unit
 
@@ -305,4 +305,4 @@ theorem emptyCompletion :
 
 end Countermodel
 
-end Dao.Core.Communication.Completion
+end Dao.Core.Communication.Segments

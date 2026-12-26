@@ -42,7 +42,7 @@ every vertex domain.
 6. `oneBitRepairsTableIff` (plus `binaryBitRestoresIff` and `k3NoSingleBitRepair`): exact
    characterization of when adding one shared 1-bit signal (`Bool`) gives a finite response table
    `(states, menu, ok)` a correct non-blocking response rule, reusing `FiniteResponse.repairIff`,
-   `FiniteResponse.supplementIff`, `FiniteResponse.yesNoIff`, and `FiniteReading.extraIff`.
+   `ResponseDiagnosis.supplementIff`, `ResponseDiagnosis.yesNoIff`, and `FiniteReading.extraIff`.
    These are not statements about `OverlapSystem` or `GlobalSection`; the XOR triangle of
    item 4 is not repaired by any bit (`noBitRepairsXor`).
 7. Countermodels. For `acyclicOverlapGlues`: `droppingSerialExtBreaksGluing`,
@@ -73,6 +73,7 @@ namespace Dao.Core.Structure.GluingObstruction
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Openness
 open Dao.Core.Kernel.FiniteResponse
+open Dao.Core.Kernel.ResponseDiagnosis
 open Dao.Core.Kernel.FiniteReading
 open Dao.Core.Structure.ZiOperator
 open Dao.Core.Structure.HorizonAtlas
@@ -712,7 +713,7 @@ theorem oneBitRepairsTableIff {S : Type u} {A : Type v} {E : Type w}
     [DecidableEq E] [∀ s a, Decidable (ok s a)] :
     (∃ f : E × Bool → Option A,
       ∀ z, CorrectAt states menu ok (fun s => (see s, bit s)) z (f z)) ↔
-      ∀ b : Obstruction states menu ok, b.Irreducible → ¬ b.Split see →
+      ∀ b : Obstruction states menu ok, Obstruction.Irreducible b → ¬ b.Split see →
         (∃ s, s ∈ b.rows ∧ bit s = false) ∧ (∃ t, t ∈ b.rows ∧ bit t = true) := by
   constructor
   · intro hRep b hIrr hHid
@@ -742,7 +743,7 @@ theorem restoringBitMustBeNonconstant {S : Type u} {A : Type v} {E : Type w}
   | rule f hCorr =>
     exact False.elim (hBlocked ((repairIff states menu ok see).mp ⟨f, hCorr⟩))
   | blocked z b _ hSame =>
-    let ⟨c, hSub, hIrr⟩ := b.shrink
+    let ⟨c, hSub, hIrr⟩ := Obstruction.shrink b
     have hHid : ¬ c.Split see :=
       c.notSplit (z := z) (fun s ms => hSame s (hSub s ms))
     obtain ⟨⟨s, ms, hs⟩, ⟨t, mt, ht⟩⟩ :=

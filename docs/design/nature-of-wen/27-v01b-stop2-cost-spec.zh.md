@@ -11,7 +11,7 @@
 
 1. **原问：** 加入极薄 `Φ` 层（`UseDecl` + `EvalUse` + 四重前置门）后，在实验 B 的 3 个真实靶标上，其**可量化工程与审计成本**相对「普通 Lean + 轻量强类型回执账本（`D-Ledger`）」究竟放大了几倍？当成本超过 `3×` 却未捕获 `D-Ledger` 漏掉的真实分裂/结构缺陷时，我们必须有毫不含糊的停机触发器（`STOP-2`）。
 2. **禁止事后改口径（`DE-14` / `25` P1-10）：** `STOP-2` 的分子、分母、行计数规则、工时记录与退化豁免均在 `v0.1b` 写第一行原型代码之前于本文冻结；实验 B 启动后不得因某一项超标而事后切换度量单位或剔除人工审查工时。
-3. **共享基座前置：** 本文假设 `v0.1a`（[`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md) §4.2 第 1 项 `A1–A6`）已作为共同前置完成；`v0.1a` 已修复的 [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py) 与 [`mirror/thermometer.py`](../../../mirror/thermometer.py) 基础漏洞**不重复计入** `D-Ledger` 或 `D-Phi` 的边际增量成本。
+3. **共享基座前置：** 本文假设 `v0.1a`（[`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md) §4.2 第 1 项 `A1–A6`）已作为共同前置完成；`v0.1a` 已修复的 [`mirror/receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py) 与 [`mirror/thermometer.py`](../../../mirror/thermometer/operational.py) 基础漏洞**不重复计入** `D-Ledger` 或 `D-Phi` 的边际增量成本。
 
 ---
 
@@ -23,7 +23,7 @@
 |---|---|---|
 | **`T-B1`** | **`AgreeRefutesClosedCert`（10 绑定器跨核桥）**<br>[`AgreeRefutesClosedCert.lean`](../../../wen/bridges/AgreeRefutesClosedCert.lean)（`WenStatement` `#L61-L73`、`DaoStatement` `#L100-L112`、`daoFromWen`/`wenFromDao` `#L147-L165`）、[`01_c1_four_laws.wenz#L144-L175`](../../../wen/wen-native/01_c1_four_laws.wenz#L144-L175)（首分支不用 `hYes` 见 `#L158-L159`）、[`Observation.lean#L258-L266`](../../../formal/Dao/Core/Kernel/Observation.lean#L258-L266) | 10 个全称绑定器中 `hYes` 在首分支未进入依赖锥；跨桥变量重命名/弱化、或错把 `agreeRefutesClosedCert` 用于未闭合/错域谓词时的槽位失配与 `WallTaint` 传播 |
 | **`T-B2`** | **`BayTraj` vs `FisheryParams`（多季渔业与雪蟹口径边界）**<br>[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean)（`BayTraj` `#L105-L116`、`FisheryParams` `#L230-L237`、`multiSeasonSustainabilityIff` `#L380-L384`、`toBayTraj` `#L429-L447`）及本章 §5.1 新增跨季求和引理 | `FisheryParams`（封闭内生 brood 阈值）与 `BayTraj`（开放外源 `regen`） trajectory class 混淆、`floor = 0` 空真、`season_harvest` 日历年/渔季窗口错位及 `actualInD` 缺失导致的域逃逸 |
-| **`T-B3`** | **有限 `Handoff.Channel`（主动扰动探针与测后恢复）**<br>[`Handoff.lean#L20-L57`](../../../formal/Dao/Core/Kernel/Handoff.lean#L20-L57)（`Range`/`Channel`/`Common`/`after`/`Covers`）、[`TimelyObservation.lean#L89-L111`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L89-L111)（`ProbeSpec`/`TimelyOK`）及本章 §5.2 新增有限 `Handoff.after` 引理，对接 [`thermometer.py#L381-L505`](../../../mirror/thermometer.py#L381-L505) | 把探后状态改变（如存量 `5 → 4`）的探针误当只读 `s' = s`、探前某报告分支进入无恢复动作绝境（[`25` P0-03](25-v4-review-astra.zh.md#L174-L185)）、以及 `B'_o = ∅` 错判为纯物理模型证伪而非 `Inconsistent (悖)` |
+| **`T-B3`** | **有限 `Handoff.Channel`（主动扰动探针与测后恢复）**<br>[`Handoff.lean#L20-L57`](../../../formal/Dao/Core/Kernel/Handoff.lean#L20-L57)（`Range`/`Channel`/`Common`/`after`/`Covers`）、[`TimelyObservation.lean#L89-L111`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L89-L111)（`ProbeSpec`/`TimelyOK`）及本章 §5.2 新增有限 `Handoff.after` 引理，对接 [`thermometer.py#L381-L505`](../../../mirror/thermometer/operational.py#L381-L505) | 把探后状态改变（如存量 `5 → 4`）的探针误当只读 `s' = s`、探前某报告分支进入无恢复动作绝境（[`25` P0-03](25-v4-review-astra.zh.md#L174-L185)）、以及 `B'_o = ∅` 错判为纯物理模型证伪而非 `Inconsistent (悖)` |
 
 ### 2.1 受限 `Obligs` 语法与拒收规则（闭合 [`25` P1-10](25-v4-review-astra.zh.md#L341)）
 
@@ -120,7 +120,7 @@
      $$\mathrm{Common}(X, d, a_{\text{probe}}) \;\land\; \mathrm{probeSafe}(X, a_{\text{probe}}) \;\land\; \Big(\forall o,\; (\exists t,\; \mathrm{after}\,ch\,X\,d\,a_{\text{probe}}\,o\,t) \implies \exists b \in \mathrm{menu},\; \forall t,\; \mathrm{after}\,ch\,X\,d\,a_{\text{probe}}\,o\,t \implies \mathrm{TimelyOK}_{\mathrm{post}}\,\dots\,t\,b\Big)$$
      **当且仅当**有限可执行检查函数返回 `true`（并返回具体分叉后动作选择器 $\pi : O \to B$）；
    - 同时保留对「空像报告 `after ... o = ∅`」的显式判别：当实测报告 $o_{\text{obs}}$ 满足有限域内 `∀ s ∈ states, ¬ ∃ t, step s a_probe t ∧ report ... = o_obs` 时，判别器返回 **`INCONSISTENT`**（对应 `Inconsistent (悖)`），**不得**返回可行或单方面归因于物理模型唯一证伪。
-   - **代码接榫（[`mirror/thermometer.py#L381-L505`](../../../mirror/thermometer.py#L381-L505)）：** 用该引理支持的显式测后状态参数（映射 `(st, r_val) -> list[post_state]`）替换 `v0.1a` 对主动扰动探针的暂行 `OPEN` 退让，并闭合 [`25` P1-08](25-v4-review-astra.zh.md#L336-L337) 列出的三处漏洞（预算/时限校验、`str(r_val)` 键碰撞、局部缺失合并误判 `TIMELY_PROBE_FEASIBLE`）。
+   - **代码接榫（[`mirror/thermometer.py#L381-L505`](../../../mirror/thermometer/operational.py#L381-L505)）：** 用该引理支持的显式测后状态参数（映射 `(st, r_val) -> list[post_state]`）替换 `v0.1a` 对主动扰动探针的暂行 `OPEN` 退让，并闭合 [`25` P1-08](25-v4-review-astra.zh.md#L336-L337) 列出的三处漏洞（预算/时限校验、`str(r_val)` 键碰撞、局部缺失合并误判 `TIMELY_PROBE_FEASIBLE`）。
 2. **机器与逻辑证伪标准（触发任一条即判该引理 `FALSIFIED / BLOCKED`）：**
    - **公理污染或不可执行：** 引入非 `Init` 公理，或定理仅给出非构造存在性而无匹配的布尔可判定算法 + 完备/健全双向证明；
    - **探前存量泄露（`24` P1-1 反例）：** 构造 `stock_pre = 5`、`probe` 消耗后 `stock_post = 4`、`b` 要求 `stock ≥ 5`，若检查器仍放行 `b`，立即判失败；

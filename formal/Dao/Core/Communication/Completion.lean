@@ -8,13 +8,12 @@ set_option genInjectivity false
 
 **Main theorem.** `PoolCycle.upperBodyIffPoolBody`: 原窗下整周期单元的身拉回后与原池的身选出同一批状态。
 
-本入口保留原有的通用分段定理和水池例。只需通用定理可导入
-`Dao.Core.Communication.Segments`，沿用同一命名空间。
+本入口保留水池例。通用分段定理在 `Dao.Core.Communication.Segments`。
 -/
 
 namespace Dao.Core.Communication.Completion
 
-open Dao.Core.Kernel.Unfolding Dao.Core.Kernel.Fixpoint Dao.Core.Kernel.JointKernel Dao.Core.Kernel.Unit
+open Dao.Core.Kernel.Unfolding Dao.Core.Kernel.Fixpoint Dao.Core.Kernel.JointKernel Dao.Core.Kernel.Unit Dao.Core.Communication.Segments
 
 /-! ## 水池的一周期
 

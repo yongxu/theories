@@ -46,6 +46,7 @@ All definitions and theorems are `Init`-only.
 
 namespace Dao.Core.WenSemantics.SituationOperator
 
+open Dao.Core.Structure.Carrier
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Observation

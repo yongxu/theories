@@ -1317,10 +1317,10 @@ theorem ofFiniteResponseReply_blocked_eq {S : Type u} {A : Type v} {E : Type w}
     (same : ∀ s, s ∈ b.rows → see s = z) :
     ofFiniteResponseReply (.blocked b present same) = .obstruct := rfl
 
-/-- Adapter from `Kernel.ResponseDiagnosis` (`FiniteResponse.Diagnosis`) onto `CanonVerdict`. -/
+/-- Adapter from `Kernel.ResponseDiagnosis` (`ResponseDiagnosis.Diagnosis`) onto `CanonVerdict`. -/
 def ofResponseDiagnosis {S : Type u} {A : Type v} {E : Type w}
     {states : List S} {menu : List A} {ok : S → A → Prop} {see : S → E} :
-    Dao.Core.Kernel.FiniteResponse.Diagnosis states menu ok see → CanonVerdict
+    Dao.Core.Kernel.ResponseDiagnosis.Diagnosis states menu ok see → CanonVerdict
   | .rule .. => .allow
   | .needsSignal .. => .openLocus
   | .noAction .. => .obstruct

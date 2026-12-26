@@ -17,7 +17,9 @@ None of this assumes a sensor, a budget or authority to collect the message.
 set_option genInjectivity false
 set_option backward.match.sparseCases false
 
-namespace Dao.Core.Kernel.FiniteResponse
+namespace Dao.Core.Kernel.ResponseDiagnosis
+
+open Dao.Core.Kernel.FiniteResponse
 
 universe u v w x y
 variable {S : Type u} {A : Type v} {E : Type w} {M : Type x}
@@ -31,7 +33,7 @@ def Obstruction.Irreducible (c : Obstruction states menu ok) : Prop :=
 /-- Delete dispensable rows in order. The result is inclusion-minimal.
 Different orders can give different sizes. -/
 def Obstruction.shrink (b : Obstruction states menu ok) [∀ s a, Decidable (ok s a)] :
-    {c : Obstruction states menu ok // (∀ s, s ∈ c.rows → s ∈ b.rows) ∧ c.Irreducible} := by
+    {c : Obstruction states menu ok // (∀ s, s ∈ c.rows → s ∈ b.rows) ∧ Obstruction.Irreducible c} := by
   let ⟨rows, h⟩ := go b.rows (fun _ => True) (by
     intro a ma _ good
     obtain ⟨s, ms, bad⟩ := b.rejects a ma
@@ -79,11 +81,11 @@ where
 /-- It suffices to separate the inclusion-minimal conflicts. -/
 theorem splitsIffIrreducible [∀ s a, Decidable (ok s a)] :
     SplitsAll states menu ok see ↔
-      ∀ b : Obstruction states menu ok, b.Irreducible → b.Split see := by
+      ∀ b : Obstruction states menu ok, Obstruction.Irreducible b → b.Split see := by
   constructor
   · exact fun split b _ => split b
   · intro split b
-    obtain ⟨small, sub, minimal⟩ := b.shrink
+    obtain ⟨small, sub, minimal⟩ := Obstruction.shrink b
     obtain ⟨s, ms, t, mt, apart⟩ := split small minimal
     exact ⟨s, sub s ms, t, sub t mt, apart⟩
 
@@ -108,7 +110,7 @@ To respect a sender's information use `msg := send ∘ source`, where
 `source` is what the sender actually observes. The message type is arbitrary. -/
 theorem supplementIff [DecidableEq E] [∀ s a, Decidable (ok s a)] {msg : S → M} :
     SplitsAll states menu ok (fun s => (see s, msg s)) ↔
-      ∀ b : Obstruction states menu ok, b.Irreducible → ¬ b.Split see → b.Split msg := by
+      ∀ b : Obstruction states menu ok, Obstruction.Irreducible b → ¬ b.Split see → b.Split msg := by
   refine splitsIffIrreducible.trans ?_
   constructor
   · intro split b minimal hidden
@@ -129,8 +131,8 @@ program, but cannot change whether *some* rule works. No equality tests. -/
 theorem redundantIff {msg : S → M}
     (known : ∀ s ∈ states, ∀ t ∈ states, see s = see t → msg s = msg t) :
     SplitsAll states menu ok (fun s => (see s, msg s)) ↔ SplitsAll states menu ok see :=
-  ⟨fun h => h.refine (fun s hs t ht e => Prod.ext e (known s hs t ht e)),
-   fun h => h.refine (fun _ _ _ _ e => congrArg Prod.fst e)⟩
+  ⟨fun h => SplitsAll.refine h (fun s hs t ht e => Prod.ext e (known s hs t ht e)),
+   fun h => SplitsAll.refine h (fun _ _ _ _ e => congrArg Prod.fst e)⟩
 
 /-- A yes/no question is a special case of response. Its only conflicts
 are witnessed by pairs. This equivalence requires no equality on readings. -/
@@ -283,8 +285,8 @@ theorem repairableIff (states : List S) (menu : List A) (ok : S → A → Prop) 
   constructor
   · intro each
     exact ⟨recommendation menu ok, fun s m => (recommendation_spec (each s m)).1,
-      each.recommends.refine (fun _ _ _ _ e => congrArg Prod.snd e)⟩
-  · exact fun ⟨_, _, split⟩ => split.pointwise
+      SplitsAll.refine each.recommends (fun _ _ _ _ e => congrArg Prod.snd e)⟩
+  · exact fun ⟨_, _, split⟩ => SplitsAll.pointwise split
 
 /-- The three possibilities for a fixed table and menu. A failed menu
 may also hide information problems. Repair it before diagnosing those. -/
@@ -292,7 +294,7 @@ inductive Diagnosis (states : List S) (menu : List A) (ok : S → A → Prop) (s
   | rule (f : E → Option A) (correct : ∀ z, CorrectAt states menu ok see z (f z))
   | noAction (s : S) (listed : s ∈ states) (rejects : ∀ a ∈ menu, ¬ ok s a)
   | needsSignal (z : E) (b : Obstruction states menu ok) (present : Occupied states see z)
-      (same : ∀ s ∈ b.rows, see s = z) (minimal : b.Irreducible) (each : Pointwise states menu ok)
+      (same : ∀ s ∈ b.rows, see s = z) (minimal : Obstruction.Irreducible b) (each : Pointwise states menu ok)
 
 /-- Retain the fast path of `solve`. On failure, check *all* rows before
 blaming the reading. Only the returned conflict is minimized. -/
@@ -304,11 +306,11 @@ def diagnose (states : List S) (menu : List A) (ok : S → A → Prop) (see : S 
     match findOrRefute (fun s => ∀ a ∈ menu, ¬ ok s a) states with
     | .inl hit => .noAction hit.val hit.property.1 hit.property.2
     | .inr no =>
-      let small := b.shrink
+      let small := Obstruction.shrink b
       .needsSignal z small.val present (fun s m => same s (small.property.1 s m))
         small.property.2 (by
           intro s m
           if h : ∃ a ∈ menu, ok s a then exact h
           else exact (no.down s m (fun a ma ha => h ⟨a, ma, ha⟩)).elim)
 
-end Dao.Core.Kernel.FiniteResponse
+end Dao.Core.Kernel.ResponseDiagnosis

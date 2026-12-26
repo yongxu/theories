@@ -57,7 +57,7 @@ open Dao.Core.Structure.CausalCompression
 open Dao.Core.Structure.Vocabulary
 open Dao.Core.Kernel.Expression (said)
 open Dao.Core.Structure.SurgicalIntervention
-open Dao.Core.WenSemantics.SituationOperator
+open Dao.Core.Structure.Carrier
 
 universe u v w
 

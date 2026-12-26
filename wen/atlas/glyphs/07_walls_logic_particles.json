@@ -744,7 +744,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "分层元引用（STRATIFIED_QUOTE, Wall 4）：严格向下引用边界，阻断向上自指污染。",
-          "source_hint": "Dao.Core.WenSemantics.SituationOperator.quoteSeamWellStratifiedBlocksUpward; wen_op_v0.json STRATIFIED_QUOTE"
+          "source_hint": "Dao.Core.Structure.Carrier.quoteSeamWellStratifiedBlocksUpward; wen_op_v0.json STRATIFIED_QUOTE"
         }
       ]
     },
