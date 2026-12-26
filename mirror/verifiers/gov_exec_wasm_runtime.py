@@ -19,6 +19,9 @@ import shutil
 import subprocess
 import threading
 from typing import Any
+from mirror._shared import (
+    is_strict_int as _is_strict_int,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_WASM_REL = Path("wen") / "web" / "dist" / "daoli_verified_gov_exec.wasm"
@@ -457,8 +460,6 @@ rl.on('line', (line) => {
 """
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
 def _is_u64(val: Any) -> bool:

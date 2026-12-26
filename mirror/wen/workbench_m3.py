@@ -49,6 +49,11 @@ from mirror.wen.m3_proposer import (
     run_bounded_evolution_loop,
     run_propose_and_evolve,
 )
+from mirror._shared import (
+    is_strict_int as _is_strict_int,
+    loads_strict_no_float as _loads_strict_no_float,
+    resolve_repo_root as _resolve_repo_root,
+)
 
 WORKBENCH_COVER_SCHEMA = "wen-workbench-cover/v1"
 WORKBENCH_GENESIS_SCHEMA = "wen-workbench-genesis/v1"
@@ -82,14 +87,8 @@ _ALLOWED_GOV_KEYS = frozenset(
 )
 
 
-def _resolve_repo_root(repo_root: str | Path | None) -> Path:
-    if repo_root is None:
-        return Path(__file__).resolve().parents[2]
-    return Path(repo_root).resolve()
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
 def _validate_nonneg_int(val: Any, context: str) -> int:
@@ -136,17 +135,6 @@ def _ensure_no_floats(obj: Any, context: str = "payload") -> None:
             _ensure_no_floats(item, f"{context}[{idx}]")
 
 
-def _loads_strict_no_float(raw_json: str) -> dict[str, Any]:
-    if not isinstance(raw_json, str):
-        raise ValueError("JSON input must be a string")
-    parsed = json.loads(
-        raw_json,
-        parse_float=_reject_float_token,
-        parse_constant=_reject_constant_token,
-    )
-    if not isinstance(parsed, dict):
-        raise ValueError("JSON root must be an object")
-    return parsed
 
 
 def _parse_int_tuple(raw: Any, context: str) -> tuple[int, ...]:

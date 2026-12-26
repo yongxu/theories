@@ -37,6 +37,12 @@ from mirror.wen.m2_refresher import (
     build_collision_proposal_skeleton,
     run_wen_m0_cli,
 )
+from mirror._shared import (
+    is_strict_int as _is_strict_int,
+    loads_strict_no_float as _loads_strict_no_float,
+    reject_constant_token as _reject_constant_token,
+    reject_float_token as _reject_float_token,
+)
 
 M3_PROPOSAL_RESULT_SCHEMA = "m3-narrowed-proposal/v1"
 M3_PROPOSE_EVOLVE_SCHEMA = "m3-propose-evolve/v1"
@@ -116,8 +122,6 @@ class CandidateProposer(Protocol):
         """Return candidate spec (or sequence/None) for `round_index` (1-based)."""
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
 def _validate_u64(val: Any, context: str) -> int:
@@ -128,12 +132,8 @@ def _validate_u64(val: Any, context: str) -> int:
     return val
 
 
-def _reject_float_token(raw: str) -> NoReturn:
-    raise ValueError(f"Floating-point JSON literal forbidden: {raw!r}")
 
 
-def _reject_constant_token(raw: str) -> NoReturn:
-    raise ValueError(f"Non-finite JSON constant forbidden: {raw!r}")
 
 
 def _ensure_no_floats(obj: Any, context: str = "payload") -> None:
@@ -148,15 +148,6 @@ def _ensure_no_floats(obj: Any, context: str = "payload") -> None:
             _ensure_no_floats(item, f"{context}[{idx}]")
 
 
-def _loads_strict_no_float(raw_json: str) -> dict[str, Any]:
-    parsed = json.loads(
-        raw_json,
-        parse_float=_reject_float_token,
-        parse_constant=_reject_constant_token,
-    )
-    if not isinstance(parsed, dict):
-        raise ValueError("JSON root must be an object")
-    return parsed
 
 
 def _loads_strict_any_no_float(raw_json: str) -> Any:

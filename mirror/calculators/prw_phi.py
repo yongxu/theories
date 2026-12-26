@@ -27,6 +27,14 @@ from mirror.verifiers.lean_obligations import (
     evaluate_delta_phi_min,
 )
 from mirror.verifiers.second_checker import extract_lean_declaration_statement_sha256, sha256_file
+from mirror._shared import (
+    is_nonempty_str as _is_nonempty_str,
+    is_strict_bool as _is_strict_bool,
+    is_strict_int as _is_strict_int,
+    loads_strict_no_float,
+    reject_constant_token as _reject_constant_token,
+    reject_float_token as _reject_float_token,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PRW_PHI_LEDGER = Path(
@@ -107,14 +115,8 @@ _REQUIRED_ENTRY_KEYS = frozenset(
 _ALLOWED_ENTRY_KEYS = _REQUIRED_ENTRY_KEYS | frozenset({"note"})
 
 
-def _reject_float_token(raw: str) -> NoReturn:
-    """Reject any JSON floating-point literal during strict parsing."""
-    raise ValueError(f"Floating-point JSON literal forbidden: {raw!r}")
 
 
-def _reject_constant_token(raw: str) -> NoReturn:
-    """Reject non-finite JSON constants (NaN, Infinity, -Infinity)."""
-    raise ValueError(f"Non-finite JSON constant forbidden: {raw!r}")
 
 
 def _assert_no_float_obj(obj: Any, path: str = "$") -> None:
@@ -130,31 +132,12 @@ def _assert_no_float_obj(obj: Any, path: str = "$") -> None:
             _assert_no_float_obj(item, f"{path}[{idx}]")
 
 
-def loads_strict_no_float(raw_json: str) -> dict[str, Any]:
-    """Parse a JSON object strictly without allowing float or NaN/Infinity tokens."""
-    if not isinstance(raw_json, str):
-        raise ValueError("JSON input must be a string")
-    parsed = json.loads(
-        raw_json,
-        parse_float=_reject_float_token,
-        parse_constant=_reject_constant_token,
-    )
-    if not isinstance(parsed, dict):
-        raise ValueError("JSON root must be an object")
-    _assert_no_float_obj(parsed)
-    return parsed
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
-def _is_strict_bool(val: Any) -> bool:
-    return isinstance(val, bool)
 
 
-def _is_nonempty_str(val: Any) -> bool:
-    return isinstance(val, str) and len(val.strip()) > 0
 
 
 def _is_hex_sha256(val: Any) -> bool:

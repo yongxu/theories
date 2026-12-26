@@ -20,6 +20,10 @@ import re
 from typing import Any, Sequence
 
 from mirror.verifiers.freeze_locks import verify_freeze_spec as _verify_freeze_spec_authoritative
+from mirror._shared import (
+    is_sha256_hex as _is_sha256_hex,
+    sha256_file,
+)
 
 STATUS_MANIFEST_SCHEMA = "empirical-verdict-manifest/v1"
 
@@ -102,20 +106,8 @@ def _reject_float_constant(raw: str) -> Any:
     )
 
 
-def _is_sha256_hex(val: Any) -> bool:
-    return isinstance(val, str) and bool(_SHA256_HEX_RE.fullmatch(val))
 
 
-def sha256_file(path: Path) -> str:
-    """Compute lowercase SHA-256 hex digest of a file using fixed-size reads."""
-    digest = hashlib.sha256()
-    with path.open("rb") as fh:
-        while True:
-            chunk = fh.read(65536)
-            if not chunk:
-                break
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def compute_manifest_sha256(manifest: dict[str, Any]) -> str:

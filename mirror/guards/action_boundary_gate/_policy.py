@@ -79,6 +79,11 @@ from mirror.guards.reversible_undo_verifier import (
     validate_undo_verification_receipt,
 )
 from mirror.thermometer.shengsheng import compute_persistent_compatibility
+from mirror._shared import (
+    is_nonempty_str as _is_nonempty_str,
+    is_nonneg_int as _is_nonneg_int,
+    is_strict_int as _is_strict_int,
+)
 
 ACTION_BOUNDARY_GATE_SCHEMA = "open-mirror-action-boundary-gate/v1"
 
@@ -456,16 +461,10 @@ PROSE_REFUSAL_SCOPE_NOTE = (
 )
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
-def _is_nonneg_int(val: Any) -> bool:
-    return _is_strict_int(val) and val >= 0
 
 
-def _is_nonempty_str(val: Any) -> bool:
-    return isinstance(val, str) and val.strip() != ""
 
 
 def _is_plain_sequence(val: Any) -> bool:

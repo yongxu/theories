@@ -51,7 +51,12 @@ def is_nonempty_str(val: Any) -> bool:
 
 def is_sha256_hex(val: Any) -> bool:
     """Return True iff `val` is a 64-character lowercase hex SHA-256 digest."""
-    return isinstance(val, str) and bool(_SHA256_HEX_RE.match(val))
+    return isinstance(val, str) and bool(_SHA256_HEX_RE.fullmatch(val))
+
+
+def is_sha256_hex_ci(val: Any) -> bool:
+    """Return True iff `val` is a 64-character hex SHA-256 digest (case-insensitive)."""
+    return isinstance(val, str) and bool(_SHA256_HEX_RE.fullmatch(val.lower()))
 
 
 def require_nonneg_int(val: Any, label: str) -> int:
@@ -153,6 +158,7 @@ __all__ = [
     "is_nonneg_int",
     "is_pos_int",
     "is_sha256_hex",
+    "is_sha256_hex_ci",
     "is_strict_bool",
     "is_strict_int",
     "loads_strict_no_float",

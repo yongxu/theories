@@ -40,6 +40,11 @@ from mirror.cards import (
     WenMirrorFrame,
     _short_phrase,
 )
+from mirror._shared import (
+    is_sha256_hex as _is_sha256_hex,
+    is_strict_int as _is_strict_int,
+    sha256_file,
+)
 
 SECOND_CHECKER_RECEIPT_SCHEMA = "open-mirror-second-checker-receipt/v1"
 STATEMENT_REVIEW_RECEIPT_SCHEMA = "open-mirror-statement-review-receipt/v1"
@@ -325,12 +330,8 @@ class SecondCheckerVerification:
         return data
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
-def _is_sha256_hex(val: Any) -> bool:
-    return isinstance(val, str) and bool(_SHA256_HEX_RE.fullmatch(val))
 
 
 def validate_wall_bits(wall_bits: int) -> int:
@@ -350,16 +351,6 @@ def wall_names_from_bits(wall_bits: int) -> list[str]:
     return [name for bit, name in _WALL_BIT_NAMES if bits & bit]
 
 
-def sha256_file(path: Path) -> str:
-    """Compute lowercase SHA-256 hex digest of a file in fixed chunks."""
-    digest = hashlib.sha256()
-    with path.open("rb") as fh:
-        while True:
-            chunk = fh.read(65536)
-            if not chunk:
-                break
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def is_non_independent_checker(name: str | None) -> bool:

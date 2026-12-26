@@ -24,6 +24,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Any, Sequence
+from mirror._shared import (
+    is_strict_int as _is_strict_int,
+)
 
 FORBIDDEN_ORACLE_KEYS: frozenset[str] = frozenset(
     ("schedule", "future_modes", "true_mode", "priv_mode", "regime_name")
@@ -43,8 +46,6 @@ class ConservationDecision:
     additional_harm: int = 0
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
 def _find_nested_forbidden_keys(obj: Any) -> set[str]:

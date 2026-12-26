@@ -18,6 +18,10 @@ from pathlib import Path
 import re
 import subprocess
 from typing import Any, Callable, Collection, Mapping
+from mirror._shared import (
+    sha256_bytes as _sha256_bytes,
+    sha256_file,
+)
 
 FREEZE_LOCKS_SCHEMA = "open-mirror-freeze-locks/v1"
 
@@ -82,20 +86,8 @@ def _is_hex64(val: Any) -> bool:
     return isinstance(val, str) and bool(_SHA256_HEX_RE.fullmatch(val.strip()))
 
 
-def _sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
 
 
-def sha256_file(path: Path) -> str:
-    """Compute lowercase SHA-256 hex digest of a file using fixed-size reads."""
-    digest = hashlib.sha256()
-    with path.open("rb") as fh:
-        while True:
-            chunk = fh.read(_READ_CHUNK_BYTES)
-            if not chunk:
-                break
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 @dataclass(frozen=True)

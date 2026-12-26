@@ -42,6 +42,9 @@ from mirror.thermometer.situation_loop import (
     DONG_AUDIT_REQUEST_SCHEMA,
     run_situation_loop,
 )
+from mirror._shared import (
+    resolve_repo_root as _resolve_repo_root,
+)
 
 PROPONENT_PROPOSAL_SCHEMA = "situation-proponent-proposal/v1"
 ADVERSARY_CHALLENGE_SCHEMA = "situation-adversary-challenge/v1"
@@ -131,10 +134,6 @@ class AdversaryProposer(Protocol):
         """Return an untrusted `situation-adversary-challenge/v1` mapping or None."""
 
 
-def _resolve_repo_root(repo_root: str | Path | None) -> Path:
-    if repo_root is None:
-        return Path(__file__).resolve().parents[2]
-    return Path(repo_root).resolve()
 
 
 def _canon_path(repo_root: Path) -> str:

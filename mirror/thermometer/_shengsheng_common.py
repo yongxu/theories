@@ -24,6 +24,12 @@ from ..verifiers.second_checker import (
     STATEMENT_FIDELITY_REVIEWED_MATCH,
     is_independent_lean_checker,
 )
+from mirror._shared import (
+    is_strict_int as _is_strict_int,
+    require_nonneg_int as _require_nonneg_int,
+    require_strict_bool as _require_strict_bool,
+    sha256_file as _sha256_file,
+)
 
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -39,35 +45,16 @@ EXPECTED_MIR_RRI_2_FROZEN_FILES = frozenset(
 )
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
-def _require_nonneg_int(val: Any, label: str) -> int:
-    if not _is_strict_int(val) or val < 0:
-        raise ValueError(f"{label} must be a non-negative int (no bool/float/str)")
-    return val
 
 
 def _opt_nonneg_int(val: Any, label: str) -> int | None:
     return _require_nonneg_int(val, label) if val is not None else None
 
 
-def _require_strict_bool(val: Any, label: str) -> bool:
-    if not isinstance(val, bool):
-        raise ValueError(f"{label} must be a strict bool")
-    return val
 
 
-def _sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        while True:
-            chunk = fh.read(65536)
-            if not chunk:
-                break
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def _cell_to_tagged_json(cell_id: Any) -> Any:

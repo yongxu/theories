@@ -42,6 +42,9 @@ from mirror.verifiers.second_checker import (
     verify_statement_review_receipt,
     wall_names_from_bits,
 )
+from mirror._shared import (
+    sha256_file as _sha256_file,
+)
 
 TRUST_LEVELS: tuple[str, ...] = (
     "INDEPENDENT_DUAL_KERNEL",
@@ -175,15 +178,6 @@ def optional_binding(
     return None, []
 
 
-def _sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        while True:
-            chunk = fh.read(65536)
-            if not chunk:
-                break
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def adapt_reported_evidence(raw: dict[str, Any], *, default_claim_id: str = "reported") -> CheckedReceipt:

@@ -45,6 +45,9 @@ from mirror.sovereign_governance import (
     is_clean_state,
     v5_fence_enabled,
 )
+from mirror._shared import (
+    is_strict_int as _is_strict_int,
+)
 
 META_REVISION_GUARD_SCHEMA = "open-mirror-meta-revision-guard/v1"
 
@@ -194,8 +197,6 @@ _ALLOWED_BUDGET_KEYS: frozenset[str] = frozenset({
 })
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
 def _req_str(val: Any, name: str) -> str:

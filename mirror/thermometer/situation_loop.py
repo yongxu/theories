@@ -52,6 +52,9 @@ from mirror.guards.projection_audit import (
     audit_dual_projection,
     from_wen_dong_json,
 )
+from mirror._shared import (
+    resolve_repo_root as _resolve_repo_root,
+)
 
 SITUATION_LOOP_SCHEMA = "open-mirror-situation-loop/v1"
 DONG_AUDIT_REQUEST_SCHEMA = "wen-dong-audit-request/v1"
@@ -118,10 +121,6 @@ _ALLOWED_ACTION_KEYS = frozenset(
 )
 
 
-def _resolve_repo_root(repo_root: str | Path | None) -> Path:
-    if repo_root is None:
-        return Path(__file__).resolve().parents[2]
-    return Path(repo_root).resolve()
 
 
 def _check_no_floats(value: Any, path: str) -> None:

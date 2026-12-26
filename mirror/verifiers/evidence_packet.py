@@ -36,6 +36,9 @@ from mirror.verifiers.second_checker import (
     is_non_independent_checker,
     verify_second_checker_receipt,
 )
+from mirror._shared import (
+    is_strict_int as _is_strict_int,
+)
 
 EVIDENCE_PACKET_SCHEMA = "open-mirror-evidence-packet/v1"
 # Conflict code for a formal anchor or repo root that cannot be resolved (e.g. a symlink loop):
@@ -345,8 +348,6 @@ def _climb_to_experiment_dir(start: Path, repo_root: Path) -> Path:
     return (start if start.is_dir() else start.parent).resolve()
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
 def _extract_gate_metrics_from_report(report_rel: str, data: Mapping[str, Any]) -> list[GateMetric]:

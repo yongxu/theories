@@ -23,6 +23,9 @@ from mirror.contracts import (
     canonical_sha256,
     reduce_findings,
 )
+from mirror._shared import (
+    is_strict_int as _is_strict_int,
+)
 
 ATTENTION_AGGREGATION_SCHEMA = "open-mirror-attention-aggregation/v1"
 CANONICAL_INVARIANTS: tuple[str, ...] = (
@@ -64,8 +67,6 @@ LEAN_ANCHORS: tuple[str, ...] = (
 )
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
 def _req_str(val: Any, name: str) -> str:

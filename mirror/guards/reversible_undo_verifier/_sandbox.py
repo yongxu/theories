@@ -60,6 +60,14 @@ import sys
 import tempfile
 import time
 from typing import Any, Iterable
+from mirror._shared import (
+    is_nonempty_str as _is_nonempty_str,
+    is_nonneg_int as _is_nonneg_int,
+    is_pos_int as _is_pos_int,
+    is_strict_int as _is_strict_int,
+    sha256_bytes as _sha256_bytes,
+    sha256_file as _sha256_file,
+)
 
 UNDO_VERIFIER_SCHEMA = "open-mirror-reversible-undo-verifier/v2"
 
@@ -124,20 +132,12 @@ DEFAULT_BEHAVIORAL_TIMEOUT_MS = 5000
 POLL_SLICE_MS = 25
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
-def _is_pos_int(val: Any) -> bool:
-    return _is_strict_int(val) and val > 0
 
 
-def _is_nonneg_int(val: Any) -> bool:
-    return _is_strict_int(val) and val >= 0
 
 
-def _is_nonempty_str(val: Any) -> bool:
-    return isinstance(val, str) and val.strip() != ""
 
 
 def _is_plain_str_sequence(val: Any) -> bool:
@@ -158,19 +158,8 @@ def _contains_float(val: Any) -> bool:
     return False
 
 
-def _sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
 
 
-def _sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as fh:
-        while True:
-            chunk = fh.read(65536)
-            if not chunk:
-                break
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _truncate_text(data: bytes, limit: int = MAX_OUTPUT_CHARS) -> str:

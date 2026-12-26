@@ -52,6 +52,9 @@ from mirror.legacy.semantic_review import (
     run_local_cli_reviewer,
     validate_semantic_receipt,
 )
+from mirror._shared import (
+    sha256_file as _sha256_file,
+)
 
 CITATION_SCHEMA = "open-mirror-citation/v1"
 _PROSE_SHA256_RE = re.compile(r"\b[0-9a-fA-F]{64}\b")
@@ -76,15 +79,6 @@ def _normalize_ws(text: str) -> str:
     return " ".join(text.split())
 
 
-def _sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as fh:
-        while True:
-            chunk = fh.read(_READ_CHUNK_BYTES)
-            if not chunk:
-                break
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _is_safe_rel_path(raw: str) -> bool:

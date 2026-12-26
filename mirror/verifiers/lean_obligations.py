@@ -54,6 +54,9 @@ from mirror.sovereign_governance import (
     register_eligible,
     v5_fence_enabled,
 )
+from mirror._shared import (
+    sha256_file,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FORMAL_DIR = REPO_ROOT / "formal"
@@ -108,9 +111,6 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def sha256_file(path: Path) -> str:
-    """Return lowercase SHA-256 hex digest of file bytes."""
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def sha256_json(obj: Any) -> str:

@@ -30,6 +30,16 @@ from mirror.verifiers.receipt_adapters import (
     adapt_tr2_l5_replay,
 )
 from mirror.verifiers.second_checker import verify_second_checker_receipt
+from mirror._shared import (
+    is_sha256_hex_ci as _is_sha256_hex,
+    is_strict_int as _is_strict_int,
+    loads_strict_no_float as _loads_strict_no_float,
+    reject_constant_token as _reject_constant_token,
+    reject_float_token as _reject_float_token,
+    resolve_repo_root as _resolve_repo_root,
+    sha256_bytes as _sha256_bytes,
+    sha256_file as _sha256_file,
+)
 
 M0_RECEIPT_SCHEMA: str = "m0-receipt/v1"
 M0_DOMAIN_BUNDLE_SCHEMA: str = "m0-domain-bundle/v1"
@@ -56,18 +66,10 @@ class WenM0UnavailableError(FileNotFoundError):
     """Raised when the compiled `wen_m0` binary cannot be located."""
 
 
-def _resolve_repo_root(repo_root: str | Path | None) -> Path:
-    if repo_root is None:
-        return Path(__file__).resolve().parents[2]
-    return Path(repo_root).resolve()
 
 
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
 
 
-def _is_sha256_hex(val: Any) -> bool:
-    return isinstance(val, str) and bool(_SHA256_HEX_RE.fullmatch(val.lower()))
 
 
 def _validate_i64(val: Any, context: str) -> int:
@@ -103,38 +105,14 @@ def _validate_unsigned_rational(raw: str, context: str) -> str:
     return raw
 
 
-def _reject_float_token(raw: str) -> NoReturn:
-    raise ValueError(f"Floating-point JSON literal forbidden: {raw!r}")
 
 
-def _reject_constant_token(raw: str) -> NoReturn:
-    raise ValueError(f"Non-finite JSON constant forbidden: {raw!r}")
 
 
-def _loads_strict_no_float(raw_json: str) -> dict[str, Any]:
-    parsed = json.loads(
-        raw_json,
-        parse_float=_reject_float_token,
-        parse_constant=_reject_constant_token,
-    )
-    if not isinstance(parsed, dict):
-        raise ValueError("JSON root must be an object")
-    return parsed
 
 
-def _sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
 
 
-def _sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        while True:
-            chunk = fh.read(65536)
-            if not chunk:
-                break
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def _distinct_digest_pair(

@@ -28,6 +28,9 @@ import json
 from pathlib import Path
 import re
 from typing import Any, Sequence
+from mirror._shared import (
+    sha256_file as _sha256_file,
+)
 
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _STATUS_RETRACTED_RE = re.compile(r"STATUS\s+\d{4}-\d{2}-\d{2}:\s*(?:RETRACTED|QUARANTINED)\b", re.IGNORECASE)
@@ -61,15 +64,6 @@ class EmpiricalReplayVerdict:
     detail: str
 
 
-def _sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        while True:
-            chunk = f.read(65536)
-            if not chunk:
-                break
-            h.update(chunk)
-    return h.hexdigest()
 
 
 def _extract_hash_map(data: dict[str, Any]) -> dict[str, str]:

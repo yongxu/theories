@@ -33,20 +33,16 @@ from mirror.verifiers.second_checker import (
     STATEMENT_FIDELITY_UNREVIEWED,
     is_independent_lean_checker,
 )
+from mirror._shared import (
+    require_nonneg_int as _require_nonneg_int,
+    require_strict_bool as _require_strict_bool,
+)
 
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
-def _require_nonneg_int(val: Any, label: str) -> int:
-    if isinstance(val, bool) or not isinstance(val, int) or val < 0:
-        raise ValueError(f"{label} must be a non-negative int (no bool/float/str truncation)")
-    return val
 
 
-def _require_strict_bool(val: Any, label: str) -> bool:
-    if not isinstance(val, bool):
-        raise ValueError(f"{label} must be a strict bool (no str/int/float)")
-    return val
 
 
 def _tagged_outcome_key(val: Any) -> tuple[Any, ...]:

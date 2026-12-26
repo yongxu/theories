@@ -19,6 +19,17 @@ import re
 import sys
 from typing import Any, NoReturn, Sequence
 
+if not __package__:
+    _root = str(Path(__file__).resolve().parents[2])
+    if _root not in sys.path:
+        sys.path.insert(0, _root)
+
+from mirror._shared import (
+    loads_strict_no_float,
+    reject_constant_token as _reject_constant_token,
+    reject_float_token as _reject_float_token,
+)
+
 SCHEMA_VERSION: str = "m0-quad-draft/v1"
 QUAD_KEYS: tuple[str, ...] = ("cover", "token", "prior0", "alt")
 
@@ -43,14 +54,8 @@ _EXACT_RATIONAL_RE = re.compile(r"^-?\d+/[1-9]\d*$")
 _ZERO_DENOM_RATIONAL_RE = re.compile(r"^-?\d+/0+$")
 
 
-def _reject_float_token(raw: str) -> NoReturn:
-    """Reject any JSON floating-point literal during parsing."""
-    raise ValueError(f"Floating-point JSON literal forbidden: {raw!r}")
 
 
-def _reject_constant_token(raw: str) -> NoReturn:
-    """Reject non-finite JSON constants (NaN, Infinity, -Infinity)."""
-    raise ValueError(f"Non-finite JSON constant forbidden: {raw!r}")
 
 
 def _collect_exact_rationals(obj: Any, prefix: str = "") -> dict[str, str]:
@@ -86,18 +91,6 @@ def _collect_exact_rationals(obj: Any, prefix: str = "") -> dict[str, str]:
     return found
 
 
-def loads_strict_no_float(raw_json: str) -> dict[str, Any]:
-    """Parse a JSON object strictly without allowing float or NaN/Infinity tokens."""
-    if not isinstance(raw_json, str):
-        raise TypeError("raw_json must be a str")
-    parsed = json.loads(
-        raw_json,
-        parse_float=_reject_float_token,
-        parse_constant=_reject_constant_token,
-    )
-    if not isinstance(parsed, dict):
-        raise ValueError("Receipt JSON root must be a JSON object")
-    return parsed
 
 
 def inspect_receipt_json(path: str | Path) -> dict[str, Any]:

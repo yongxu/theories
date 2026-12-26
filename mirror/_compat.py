@@ -115,6 +115,7 @@ class _MirrorCompatLoader(Loader):
         return target_mod
 
     def exec_module(self, module: ModuleType) -> None:
+        module.__spec__ = self._target_spec
         return None
 
     def get_code(self, fullname: str) -> Any:
