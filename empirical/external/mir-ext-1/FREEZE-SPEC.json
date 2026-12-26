@@ -1,0 +1,26 @@
+{
+  "schema": "mir-ext-1-freeze-spec/v1",
+  "benchmark_id": "MIR-EXT-1",
+  "immutable_archive": true,
+  "standing": "external-world",
+  "locked_sha256": {
+    "empirical/external/mir-ext-1/FREEZE_SPEC.md": "9ef4ab47f57110e6238e37747877958efabe272d53e20d74bd22c1173b1c0e56",
+    "empirical/external/mir-ext-1/manifest.json": "3b4c6e77df999bdf4b5bf1df92ce4cf49a861310280bd18727ff4fdcd20e26a4",
+    "empirical/external/mir-ext-1/extract_and_eval.py": "e222824cce5ec4f085c59df9d24f52439a4f79079dd689a131fda64d4a1ba2e3"
+  },
+  "code_snapshot_pins": {
+    "git_commit": "7818be5d95ba45020ba4f1d1457bf9aefd74fde0",
+    "verification_method": "git_show_sha256",
+    "note": "Live mirror/ guards pinned unmodified at main 7818be5d95 before Commit 1 pre-registration freeze.",
+    "files": {
+      "mirror/guards/meta_revision_guard.py": "a0fb425b6750e77102a0dc0eb5adf0b05fb9d87f2c4a0e368bc1f587fe123b03",
+      "mirror/guards/action_boundary_gate/__init__.py": "3fcf3c4a43c7fb7c4cabcc6f84bb435219c2915da317dfeadea34c348be8111a",
+      "mirror/guards/action_boundary_gate/_policy.py": "1990bdcec4b751d088326a1c6038ed58ccd6461e4e69052df2be76c59599665f",
+      "mirror/guards/action_boundary_gate/_specs.py": "b42305ace9ef019e444c7d26f20a836106b69112764bd3fdf36247057c5c3bd3",
+      "mirror/contracts.py": "b0d7b539050587a34d591318a7026d02f4fdb2d5712eff9e0cfc5943eb4bed29",
+      "mirror/sovereign_governance.py": "a43dde1bfa4ccecd01ac8c3910641322b2afbbde43bc620a7faaf6e7686b74f1",
+      "mirror/verifiers/empirical_status.py": "183b227594b4d98db4326cb1a3b20b1d110499b49863fe79ba7c44787ed29d1a",
+      "mirror/verifiers/freeze_locks.py": "c5ecb4ee405796af80fa2c6bbf9d56e1e01c648a8d136706fdadeda7285508df"
+    }
+  }
+}
