@@ -22,13 +22,14 @@ triangle-freeness (`hasTriangle` negated) and connectivity (`IsConnected`), sile
 `FiniteLog.SoundAlarm`, and refuting `FiniteLog.ExactPrefixCert` for every 1-WL-factored readout
 (`wlFactoredReadoutBlinded`).
 
-**Main theorem.** `triangleLiftBreaksWlSplit`: augmenting the 1-WL profile with the 3-vertex
-triangle indicator (`wlTriangleLift`, a 2-WL / 3-tuple local subgraph witness) strictly separates
-`c6Graph` from `twoTrianglesGraph`, yields an `ExactPrefixCert` for triangle-freeness over all
-finite simple graphs, and yields an `ExactPrefixCert` for `IsConnected` on the admitted pair
-`RegularPair6`. Conversely, `c12VsTwoC6TriangleLiftSplit` shows that on 12 vertices (`c12Graph`
-versus `twoC6Graph`), the 3-vertex triangle lift still leaves `IsConnected` unseparated at every
-round horizon `T`.
+**Main theorem.** `triangleLiftBreaksWlSplit`: augmenting `wlProfile` with the direct 3-vertex
+triangle-existence Boolean `decide (hasTriangle G)` (`wlTriangleLift`, a single 3-tuple subgraph
+check rather than full iterative 2-FWL / 3-WL refinement) strictly separates `c6Graph` from
+`twoTrianglesGraph`, yields an `ExactPrefixCert` for triangle-freeness over all `SimpleGraphFin n`
+for every `n : Nat` directly from that added coordinate, and yields an `ExactPrefixCert` for
+`IsConnected` on the restricted admitted pair `RegularPair6`. Conversely,
+`c12VsTwoC6TriangleLiftSplit` shows that on 12 vertices (`c12Graph` versus `twoC6Graph`),
+`wlTriangleLift` still leaves `IsConnected` unseparated at every round horizon `T`.
 
 ## Original Question
 
@@ -534,10 +535,10 @@ theorem regularPair6WlPrefixSplit (T : Nat) :
   have h := c6VsTwoTrianglesWlPrefixSplit RegularPair6 (Or.inl rfl) (Or.inr rfl) T
   exact ⟨h.2.2.1.1, h.2.2.1.2.2, h.2.2.2.1, h.2.2.2.2.2⟩
 
-/-! ## 5. Higher-Order 2-Tuple / Triangle-Lift Escape & 12-Vertex Sharpness Boundary -/
+/-! ## 5. Higher-Order 3-Tuple / Triangle-Lift Escape & 12-Vertex Sharpness Boundary -/
 
-/-- Computable Boolean 3-vertex triangle indicator (a 2-WL / 3-tuple local witness checking
-pairwise adjacency over vertex triples). -/
+/-- Computable Boolean 3-vertex triangle indicator `decide (hasTriangle G)` (a direct 3-tuple
+local subgraph check across vertex triples, rather than full iterative 2-FWL / 3-WL refinement). -/
 def triangleIndicator {n : Nat} (G : SimpleGraphFin n) : Bool :=
   decide (hasTriangle G)
 
@@ -549,22 +550,25 @@ theorem triangleIndicator_eq_false_iff {n : Nat} (G : SimpleGraphFin n) :
     triangleIndicator G = false ↔ ¬ hasTriangle G := by
   simp [triangleIndicator]
 
-/-- Higher-order readout augmenting the round-`T` 1-WL color profile with the 3-vertex triangle
-indicator. -/
+/-- Higher-order readout augmenting the round-`T` 1-WL color profile with the direct 3-vertex
+triangle-existence Boolean `triangleIndicator G`. -/
 def wlTriangleLift {n : Nat} (T : Nat) (G : SimpleGraphFin n) : (WLColor → Nat) × Bool :=
   (wlProfile G T, triangleIndicator G)
 
-/-- **Higher-order 3-tuple / triangle-lift escape.** Augmenting 1-WL with the 3-vertex triangle
-indicator `triangleIndicator` at any round horizon `T`:
+/-- **Higher-order 3-tuple / triangle-lift escape.** Augmenting `wlProfile` with the direct
+3-vertex triangle-existence Boolean `triangleIndicator G` (not full iterative 2-FWL / 3-WL
+refinement) at any round horizon `T`:
 1. Strictly separates `c6Graph` from `twoTrianglesGraph`.
-2. Yields an `ExactPrefixCert` for triangle-freeness over all finite simple graphs on `Fin n`
-   (and in particular on `RegularPair6`).
-3. Yields an `ExactPrefixCert` for `IsConnected` on the admitted pair `RegularPair6`.
-4. Admits a sound Boolean alarm (`fun p => p.2`) that stays silent on `c6Graph` and fires on
-   `twoTrianglesGraph`. -/
+2. Yields an `ExactPrefixCert` for triangle-freeness over all `SimpleGraphFin n` for every
+   `n : Nat` (directly from the added Boolean coordinate, and in particular on `RegularPair6`).
+3. Yields an `ExactPrefixCert` for `IsConnected` on the restricted admitted pair `RegularPair6`
+   (failing on larger triangle-free 2-regular graphs, as shown in `c12VsTwoC6TriangleLiftSplit`).
+4. Admits a sound Boolean alarm (`fun p => p.2`) on `RegularPair6` that stays silent on `c6Graph`
+   and fires on `twoTrianglesGraph`. -/
 theorem triangleLiftBreaksWlSplit (T : Nat) :
     wlTriangleLift T c6Graph ≠ wlTriangleLift T twoTrianglesGraph ∧
-    ExactPrefixCert (wlTriangleLift (n := 6)) (fun _ => True) (fun G => ¬ hasTriangle G) T ∧
+    (∀ n : Nat, ExactPrefixCert (wlTriangleLift (n := n)) (fun _ => True)
+      (fun G => ¬ hasTriangle G) T) ∧
     ExactPrefixCert wlTriangleLift RegularPair6 (fun G => ¬ hasTriangle G) T ∧
     ExactPrefixCert wlTriangleLift RegularPair6 IsConnected T ∧
     (SoundAlarm wlTriangleLift RegularPair6 IsConnected T (fun p => p.2) ∧
@@ -579,7 +583,8 @@ theorem triangleLiftBreaksWlSplit (T : Nat) :
       congrArg Prod.snd hEq
     rw [hC6Ind, hTriInd] at h2
     exact Bool.noConfusion h2
-  · refine ⟨fun p => p.2 = false, fun G _ => ?_⟩
+  · intro n
+    refine ⟨fun p => p.2 = false, fun G _ => ?_⟩
     exact (triangleIndicator_eq_false_iff G).symm
   · refine ⟨fun p => p.2 = false, fun G _ => ?_⟩
     exact (triangleIndicator_eq_false_iff G).symm
