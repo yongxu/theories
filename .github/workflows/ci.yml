@@ -348,6 +348,7 @@ jobs:
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
+          "$HOME/.elan/bin/elan" default "$(tr -d '[:space:]' < formal/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build Dao modules needed by General Wen bridges & Xing parity (no Mathlib, no WASM modules)
         working-directory: formal
@@ -431,6 +432,7 @@ jobs:
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
+          "$HOME/.elan/bin/elan" default "$(tr -d '[:space:]' < formal/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build Verified WASM Dao modules (no Mathlib)
         working-directory: formal
@@ -477,6 +479,7 @@ jobs:
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
+          "$HOME/.elan/bin/elan" default "$(tr -d '[:space:]' < formal/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build and test the isolated package
         working-directory: formal/core-isolated
@@ -525,6 +528,7 @@ jobs:
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
+          "$HOME/.elan/bin/elan" default "$(tr -d '[:space:]' < formal/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the compiled Mathlib (without it the job would build Mathlib and time out)
         working-directory: formal
@@ -646,6 +650,7 @@ jobs:
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
+          "$HOME/.elan/bin/elan" default "$(tr -d '[:space:]' < formal/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build active wen/web/dist bundle (Seed, verdict, native WASM)
         uses: ./.github/actions/build-wen-dist
