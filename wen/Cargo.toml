@@ -1,38 +1,23 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/daoli-spec",
-    "crates/daoli-kernel",
-    "crates/daoli-kernel-v2",
-    "crates/daoli-kernel-wasm",
-    "crates/daoli-core",
-    "crates/daoli-core-wasm",
-    "crates/daoli-stage0",
-    "crates/daoli-stage0-wasm",
-    "crates/daoli-smt",
-    "crates/daoli-smt-wasm",
-    "crates/daoli-elab",
-    "crates/daoli-elab-wasm",
-    "crates/daoli-goal",
-    "crates/daoli-wen4-goal",
-    "crates/daoli-wen-core",
     "crates/daoli-wen-ti",
     "crates/daoli-wen-li",
     "crates/daoli-wen-skin",
-    "crates/daoli-wen-skin-legacy",
-    "crates/daoli-wen-probe",
-    "crates/daoli-wen-referee",
     "crates/daoli-wen-dong",
     "crates/daoli-wen-m0",
     "crates/daoli-wen-native-wasm",
+    "crates/daoli-wen-referee",
+    "crates/daoli-wen-probe",
+    "crates/daoli-kernel-v2",
+    "crates/daoli-wen-core",
+    "crates/daoli-verdict-wasm",
     "crates/daoli-seed",
     "crates/daoli-seed-wasm",
-    "crates/daoli-verdict-wasm",
-    "cgg/daoli-cgg",
-    "cgg/daoli-cgg-wasm",
 ]
-# What a plain `cargo build` or `cargo test` covers: the crates the current tools run on. The rest
-# serve earlier generations; crates/README.md says who still uses each. `--workspace` covers all.
+# Every workspace member is part of the live native (Tier 1) or active support (Tier 2) stack.
+# Tier-3 legacy compatibility crates (16 packages) were archived into history/wen-legacy-archive-20261226/.
+# `daoli-kernel-v2-wasm` keeps its own standalone workspace manifest under crates/daoli-kernel-v2-wasm/.
 default-members = [
     "crates/daoli-wen-ti",
     "crates/daoli-wen-li",
@@ -41,6 +26,7 @@ default-members = [
     "crates/daoli-wen-m0",
     "crates/daoli-wen-native-wasm",
     "crates/daoli-wen-referee",
+    "crates/daoli-wen-probe",
     "crates/daoli-kernel-v2",
     "crates/daoli-wen-core",
     "crates/daoli-verdict-wasm",

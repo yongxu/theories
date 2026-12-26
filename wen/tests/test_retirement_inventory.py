@@ -322,27 +322,17 @@ class OracleRegistry(unittest.TestCase):
         self.assertEqual(errors, [])
         ids = {o["id"] for o in oracles}
         self.assertNotIn("daoli-wen-port-ledger", ids)
-        self.assertIn("phase4b-proof-oracles", ids)
+        self.assertIn("standalone-init-proofs", ids)
+        self.assertIn("cutover-static", ids)
 
-    def test_phase4b_lists_every_oracle_and_cert_source_it_opens(self) -> None:
-        oracles, _ = ri.load_oracles(ri.WorkTree(ri.ROOT))
-        listed = set(ri.oracle_files(next(o for o in oracles if o["id"] == "phase4b-proof-oracles")))
-        for sub in ("wen/scripts/oracles", "wen/scripts/cert_sources"):
-            for p in sorted((ri.ROOT / sub).glob("*.lean")):
-                rel = p.relative_to(ri.ROOT).as_posix()
-                if rel in ("wen/scripts/cert_sources/Finite.lean", "wen/scripts/cert_sources/FiniteRows.lean"):
-                    continue  # not opened by the phase 4B command (see the registry entry)
-                self.assertIn(rel, listed)
-        self.assertIn("wen/tests/test_phase4b_proofs.mjs", listed)
-
-    def test_check_names_a_deleted_export_oracle(self) -> None:
+    def test_check_names_a_deleted_oracle_file(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             ri.build_fixture(root)
             registry = (ri.ROOT / ri.ORACLE_REGISTRY).read_text(encoding="utf-8")
             write(root, ri.ORACLE_REGISTRY, registry)
             oracles, _ = ri.load_oracles(ri.WorkTree(ri.ROOT))
-            gone = "wen/scripts/oracles/export_TriSurfaceRoundtrip.lean"
+            gone = "wen/proofs/SeedMachineSoundness.lean"
             for o in oracles:
                 for f in ri.oracle_files(o):
                     if f != gone:

@@ -13,9 +13,8 @@ const WEN_DIR = path.resolve(THIS_DIR, '..');
 const REPO_ROOT = path.resolve(WEN_DIR, '..');
 
 const SEED_WASM_PATH = path.join(WEN_DIR, 'web/dist/daoli_seed_wasm.wasm');
-const KERNEL_WASM_PATH = path.join(WEN_DIR, 'web/dist/daoli_kernel_wasm.wasm');
 const SEED_BRIDGE_PATH = path.join(WEN_DIR, 'bridge/seed_bridge.py');
-const WITNESS_REPLAY_PATH = path.join(WEN_DIR, 'referee-py/wen_witness_replay.py');
+const WITNESS_REPLAY_PATH = path.join(WEN_DIR, 'bridge/wen_witness_replay.py');
 
 // Encoded with \u escapes / join so this file itself never contains literal banned words or home prefixes.
 const BANNED_STORY_WORDS = [
@@ -259,7 +258,6 @@ function auditStaticHygieneAndLoc() {
 
 async function auditWasmBinaries() {
   assert.ok(existsSync(SEED_WASM_PATH), `Missing ${SEED_WASM_PATH}`);
-  assert.ok(existsSync(KERNEL_WASM_PATH), `Missing ${KERNEL_WASM_PATH}`);
 
   const seedBytes = new Uint8Array(readFileSync(SEED_WASM_PATH));
   scanZeroFloatWasm(seedBytes, 'daoli_seed_wasm');
@@ -267,9 +265,7 @@ async function auditWasmBinaries() {
   const seedImports = WebAssembly.Module.imports(seedMod).length;
   assert.equal(seedImports, 0, `daoli_seed_wasm.wasm imports must be 0, got ${seedImports}`);
 
-  const kernelSize = statSync(KERNEL_WASM_PATH).size;
-  assert.equal(kernelSize, 178251, `daoli_kernel_wasm.wasm size must be 178251, got ${kernelSize}`);
-  console.log(`AUDIT_WASM daoli_seed_wasm.wasm=${seedBytes.length}B (0 floats, 0 imports) daoli_kernel_wasm.wasm=${kernelSize}B`);
+  console.log(`AUDIT_WASM daoli_seed_wasm.wasm=${seedBytes.length}B (0 floats, 0 imports)`);
   return instantiateBufferModule(seedBytes, { label: 'daoli_seed_wasm', strictExports: false });
 }
 

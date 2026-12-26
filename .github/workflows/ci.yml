@@ -130,8 +130,7 @@ jobs:
               wen/runtime/daoli_host.mjs|\
               wen/wen-native/*|wen/wen-core/*|wen/library/*|\
               wen/crates/daoli-verdict-wasm/*|wen/crates/daoli-wen-*/*|\
-              wen/crates/daoli-kernel-v2/*|wen/crates/daoli-kernel/*|\
-              wen/crates/daoli-core/*|wen/crates/daoli-smt/*|\
+              wen/crates/daoli-kernel-v2/*|\
               mirror/sovereign_governance.py)
                 formal_wasm=true
                 ;;
@@ -151,8 +150,7 @@ jobs:
               formal/Dao/Alignment/Runtime/*|formal/scripts/*|\
               wen/bridges/*|wen/proofs/*|wen/wen-native/*|wen/wen-core/*|wen/library/*|\
               wen/crates/daoli-wen-*/*|\
-              wen/crates/daoli-kernel-v2/*|wen/crates/daoli-kernel/*|\
-              wen/crates/daoli-core/*|wen/crates/daoli-smt/*|wen/crates/daoli-spec/*|\
+              wen/crates/daoli-kernel-v2/*|\
               wen/web/*|wen/tests/*|wen/examples/*|wen/spec/*|\
               wen/scripts/check_xing_lean_rust_parity.py|\
               mirror/*)
@@ -162,7 +160,7 @@ jobs:
 
             # 4. wen_rust: wen-native-general
             case "$f" in
-              wen/crates/*|wen/cgg/*|wen/web/*|wen/tests/*|wen/scripts/*|\
+              wen/crates/*|wen/web/*|wen/tests/*|wen/scripts/*|\
               wen/atlas/*|wen/spec/*|wen/examples/*|wen/bridges/*|\
               wen/runtime/*|wen/wen-native/*|wen/wen-core/*|wen/library/*|\
               wen/history/wen4-archive/*)
@@ -187,9 +185,9 @@ jobs:
             case "$f" in
               mirror/*|empirical/*|docs/*|formal/Dao/*|formal/layers.toml|\
               history/archaeology/data/dead_ends.json|\
-              wen/crates/*|wen/cgg/*|wen/web/*|wen/bridge/*|wen/tests/*|\
-              wen/spec/*|wen/scripts/sitop_cli.mjs|wen/atlas/glyphs/*|\
-              wen/referee-py/*|wen/runtime/*|wen/wen-native/*|wen/wen-core/*|\
+              wen/crates/*|wen/web/*|wen/bridge/*|wen/tests/*|\
+              wen/spec/*|wen/atlas/glyphs/*|\
+              wen/runtime/*|wen/wen-native/*|wen/wen-core/*|\
               wen/library/*|wen/examples/*|wen/history/wen3-archive/*)
                 mirror=true
                 ;;
@@ -277,17 +275,17 @@ jobs:
           path: |
             wen/target
             wen/crates/daoli-kernel-v2-wasm/target
-          key: cargo-native-v1-${{ runner.os }}-${{ hashFiles('wen/Cargo.toml', 'wen/Cargo.lock', 'wen/.cargo/**', 'wen/crates/**/Cargo.toml', 'wen/crates/**/Cargo.lock', 'wen/crates/**/*.rs', 'wen/cgg/**/Cargo.toml', 'wen/cgg/**/*.rs', 'wen/spec/**') }}
+          key: cargo-native-v1-${{ runner.os }}-${{ hashFiles('wen/Cargo.toml', 'wen/Cargo.lock', 'wen/.cargo/**', 'wen/crates/**/Cargo.toml', 'wen/crates/**/Cargo.lock', 'wen/crates/**/*.rs', 'wen/spec/**') }}
           restore-keys: |
             cargo-native-v1-${{ runner.os }}-
       - name: Test live native General Wen & Lock A Rust crates
         run: |
           cargo test --manifest-path wen/Cargo.toml \
-            -p daoli-wen-ti -p daoli-wen-li -p daoli-wen-skin -p daoli-wen-skin-legacy \
+            -p daoli-wen-ti -p daoli-wen-li -p daoli-wen-skin \
             -p daoli-wen-probe \
             -p daoli-wen-dong -p daoli-wen-referee \
             -p daoli-wen-native-wasm -p daoli-verdict-wasm
-      - name: Test the second kernel, its WASM face, Seed & the Wen4 goal layer
+      - name: Test the second kernel, its WASM face, and Seed
         run: python3 -B -O .github/ci/registry.py run --job wen-native-general
       - name: Build daoli-wen-native-wasm (wasm32-unknown-unknown)
         run: |
@@ -549,7 +547,7 @@ jobs:
           LAKE_ARTIFACT_CACHE=true lake --offline --no-build build "${ZERO_MATHLIB_TARGETS[@]}"
 
   mirror-and-docs:
-    name: Open Mirror (Stdlib + Legacy WASM Parity) & Docs Integrity
+    name: Open Mirror (Stdlib + Active WASM Locks) & Docs Integrity
     needs: changes
     if: ${{ needs.changes.outputs.mirror == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
@@ -574,14 +572,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: wen/target
-          key: cargo-mirror-v1-${{ runner.os }}-${{ hashFiles('wen/Cargo.toml', 'wen/Cargo.lock', 'wen/.cargo/**', 'wen/crates/**/Cargo.toml', 'wen/crates/**/*.rs', 'wen/cgg/**/Cargo.toml', 'wen/cgg/**/*.rs', 'wen/spec/**') }}
+          key: cargo-mirror-v1-${{ runner.os }}-${{ hashFiles('wen/Cargo.toml', 'wen/Cargo.lock', 'wen/.cargo/**', 'wen/crates/**/Cargo.toml', 'wen/crates/**/*.rs', 'wen/spec/**') }}
           restore-keys: |
             cargo-mirror-v1-${{ runner.os }}-
       - name: Test daoli-wen-m0 and build wen_m0 binary for live workbench tests
         run: |
           cargo test --manifest-path wen/Cargo.toml -p daoli-wen-m0
           cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0 --bin wen_m0
-      - name: Build wen/web/dist (Seed, verdict and sitop WASM)
+      - name: Build wen/web/dist (Seed, verdict, and native WASM)
         uses: ./.github/actions/build-wen-dist
       - name: Run the Open Mirror suite, and the Seed engine, pages & bridge against the built WASM
         run: python3 -B -O .github/ci/registry.py run --job mirror-and-docs
@@ -595,26 +593,19 @@ jobs:
           # an edit to a runner is still red.
           python3 -B -O empirical/mirror/situation-mirror-adversarial/test_sm1.py
           python3 -B -O empirical/mirror/open-mirror-phase2-live-adversarial/test_mirror_p2.py
-      - name: Verify Open Mirror 7/7 golden + live wen-sitop.wasm parity
+      - name: Verify Open Mirror 7/7 golden vectors (pure Python stdlib)
         if: ${{ !cancelled() }}
         run: |
-          python3 -B -O -m mirror verify-golden --wasm --json | python3 -B -O -c '
+          python3 -B -O -m mirror verify-golden --json | python3 -B -O -c '
           import json, sys
           d = json.load(sys.stdin)
-          wv = d.get("wasm_verifier") if isinstance(d.get("wasm_verifier"), dict) else {}
           ok = (
               d.get("available") is True
               and d.get("failed") == 0
               and isinstance(d.get("passed"), int) and d["passed"] >= 7
-              and wv.get("available") is True
-              and wv.get("zero_floats") is True
-              and isinstance(d.get("wasm_parity_checked"), int) and d["wasm_parity_checked"] >= 7
-              and d.get("wasm_parity_passed") == d.get("wasm_parity_checked")
           )
           p, c = d.get("passed"), d.get("checked")
-          wa = wv.get("available")
-          wp, wc = d.get("wasm_parity_passed"), d.get("wasm_parity_checked")
-          print(f"mirror verify-golden --wasm: passed={p}/{c} wasm_available={wa} wasm_parity={wp}/{wc}")
+          print(f"mirror verify-golden: passed={p}/{c}")
           if not ok:
               raise SystemExit(1)
           '
@@ -624,16 +615,8 @@ jobs:
           PYBIN="$(command -v python3)"
           PATH="" "$PYBIN" -B -O -m mirror demo --mode compact
 
-  # Wen3 and early Wen4 pages. No live job reads what this builds, so a push does not wait for it.
-  # It can also be started alone from the Actions tab (legacy.yml).
-  legacy:
-    name: Legacy Wen3/Wen4 compatibility (release only)
-    if: github.event_name == 'workflow_dispatch'
-    uses: ./.github/workflows/legacy.yml
-
   full-release-verify:
     name: Full Server Release Suite (workflow_dispatch only)
-    needs: legacy
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -664,18 +647,13 @@ jobs:
             curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh | sh -s -- -y --default-toolchain none
           fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Download built wen/web/dist bundle (9 WASM crates + wen-stage2/wen-sitop)
-        uses: actions/download-artifact@v4
-        with:
-          name: wen-web-dist
-          path: wen/web/dist
+      - name: Build active wen/web/dist bundle (Seed, verdict, native WASM)
+        uses: ./.github/actions/build-wen-dist
       - name: Verify required WASM bundle & build wen_m0 binary
         run: |
           test -s wen/web/dist/daoli_seed_wasm.wasm
           test -s wen/web/dist/daoli_verdict_wasm.wasm
           test -s wen/web/dist/daoli_wen_native_wasm.wasm
-          test -s wen/web/dist/wen-stage2.wasm
-          test -s wen/web/dist/wen-sitop.wasm
           cargo build --manifest-path wen/Cargo.toml -p daoli-wen-m0 --bin wen_m0
       - name: Full Lean build and test suite
         working-directory: formal

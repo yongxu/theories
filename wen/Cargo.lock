@@ -3,126 +3,18 @@
 version = 4
 
 [[package]]
-name = "daoli-cgg"
-version = "0.1.0"
-dependencies = [
- "daoli-core",
- "daoli-kernel",
- "daoli-smt",
- "daoli-spec",
-]
-
-[[package]]
-name = "daoli-cgg-wasm"
-version = "0.1.0"
-dependencies = [
- "daoli-cgg",
-]
-
-[[package]]
-name = "daoli-core"
-version = "0.1.0"
-dependencies = [
- "daoli-kernel",
-]
-
-[[package]]
-name = "daoli-core-wasm"
-version = "0.1.0"
-dependencies = [
- "daoli-core",
-]
-
-[[package]]
-name = "daoli-elab"
-version = "0.1.0"
-dependencies = [
- "daoli-core",
- "daoli-goal",
- "daoli-kernel",
- "daoli-smt",
- "daoli-spec",
-]
-
-[[package]]
-name = "daoli-elab-wasm"
-version = "0.1.0"
-dependencies = [
- "daoli-core",
- "daoli-elab",
- "daoli-kernel",
-]
-
-[[package]]
-name = "daoli-goal"
-version = "0.1.0"
-dependencies = [
- "daoli-kernel",
-]
-
-[[package]]
-name = "daoli-kernel"
-version = "0.1.0"
-
-[[package]]
 name = "daoli-kernel-v2"
 version = "2.0.0"
 
 [[package]]
-name = "daoli-kernel-wasm"
-version = "0.1.0"
-dependencies = [
- "daoli-kernel",
-]
-
-[[package]]
 name = "daoli-seed"
 version = "0.1.0"
-dependencies = [
- "daoli-core",
-]
 
 [[package]]
 name = "daoli-seed-wasm"
 version = "0.1.0"
 dependencies = [
  "daoli-seed",
-]
-
-[[package]]
-name = "daoli-smt"
-version = "0.1.0"
-dependencies = [
- "daoli-core",
- "daoli-kernel",
-]
-
-[[package]]
-name = "daoli-smt-wasm"
-version = "0.1.0"
-dependencies = [
- "daoli-core",
- "daoli-smt",
-]
-
-[[package]]
-name = "daoli-spec"
-version = "0.1.0"
-
-[[package]]
-name = "daoli-stage0"
-version = "0.1.0"
-dependencies = [
- "daoli-core",
- "daoli-kernel",
-]
-
-[[package]]
-name = "daoli-stage0-wasm"
-version = "0.1.0"
-dependencies = [
- "daoli-core",
- "daoli-stage0",
 ]
 
 [[package]]
@@ -140,12 +32,9 @@ dependencies = [
 name = "daoli-wen-dong"
 version = "0.1.0"
 dependencies = [
- "daoli-core",
- "daoli-smt",
  "daoli-wen-li",
  "daoli-wen-probe",
  "daoli-wen-skin",
- "daoli-wen-skin-legacy",
  "daoli-wen-ti",
 ]
 
@@ -181,8 +70,6 @@ dependencies = [
 name = "daoli-wen-probe"
 version = "0.1.0"
 dependencies = [
- "daoli-core",
- "daoli-smt",
  "daoli-wen-skin",
 ]
 
@@ -206,21 +93,5 @@ dependencies = [
 ]
 
 [[package]]
-name = "daoli-wen-skin-legacy"
-version = "0.1.0"
-dependencies = [
- "daoli-wen-li",
- "daoli-wen-skin",
- "daoli-wen-ti",
-]
-
-[[package]]
 name = "daoli-wen-ti"
 version = "0.1.0"
-
-[[package]]
-name = "daoli-wen4-goal"
-version = "0.1.0"
-dependencies = [
- "daoli-kernel-v2",
-]

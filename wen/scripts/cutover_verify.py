@@ -333,26 +333,26 @@ GRANDFATHERED_LEAN_PATHS: frozenset[str] = frozenset(
         "wen/history/wen3-archive/wen-equivalence/WenMetaExport/LevelAlgebraExport.lean",
         "wen/history/wen3-archive/wen-equivalence/WenMetaExport/TaintNonInterferenceExport.lean",
         "wen/history/wen3-archive/wen-equivalence/WenMetaExport/WenKernelSpecExport.lean",
-        "wen/scripts/cert_sources/Finite.lean",
-        "wen/scripts/cert_sources/FiniteRows.lean",
-        "wen/scripts/cert_sources/Surface.lean",
-        "wen/scripts/cert_sources/SurfaceCorrespondence.lean",
-        "wen/scripts/cert_sources/SurfaceScope.lean",
-        "wen/scripts/cert_sources/SurfaceTheorem.lean",
-        "wen/scripts/cert_sources/Taint.lean",
-        "wen/scripts/oracles/FiniteWitnessSoundness.lean",
-        "wen/scripts/oracles/SurfaceCorrespondence.lean",
-        "wen/scripts/oracles/TaintCorrespondence.lean",
-        "wen/scripts/oracles/TaintPreservation.lean",
-        "wen/scripts/oracles/TriSurfaceRoundtrip.lean",
-        "wen/scripts/oracles/export_FiniteWitnessSoundness.lean",
-        "wen/scripts/oracles/export_TaintPreservation.lean",
-        "wen/scripts/oracles/export_TriSurfaceRoundtrip.lean",
-        "wen/scripts/phase4b_audit_rows.lean",
-        "wen/scripts/phase4b_translate.lean",
-        "wen/tests/delegated_umegaki.lean",
-        "wen/tests/finite_modal_oracle.lean",
-        "wen/tests/finite_modal_refutation.lean",
+        "history/wen-legacy-archive-20261226/scripts/cert_sources/Finite.lean",
+        "history/wen-legacy-archive-20261226/scripts/cert_sources/FiniteRows.lean",
+        "history/wen-legacy-archive-20261226/scripts/cert_sources/Surface.lean",
+        "history/wen-legacy-archive-20261226/scripts/cert_sources/SurfaceCorrespondence.lean",
+        "history/wen-legacy-archive-20261226/scripts/cert_sources/SurfaceScope.lean",
+        "history/wen-legacy-archive-20261226/scripts/cert_sources/SurfaceTheorem.lean",
+        "history/wen-legacy-archive-20261226/scripts/cert_sources/Taint.lean",
+        "history/wen-legacy-archive-20261226/scripts/oracles/FiniteWitnessSoundness.lean",
+        "history/wen-legacy-archive-20261226/scripts/oracles/SurfaceCorrespondence.lean",
+        "history/wen-legacy-archive-20261226/scripts/oracles/TaintCorrespondence.lean",
+        "history/wen-legacy-archive-20261226/scripts/oracles/TaintPreservation.lean",
+        "history/wen-legacy-archive-20261226/scripts/oracles/TriSurfaceRoundtrip.lean",
+        "history/wen-legacy-archive-20261226/scripts/oracles/export_FiniteWitnessSoundness.lean",
+        "history/wen-legacy-archive-20261226/scripts/oracles/export_TaintPreservation.lean",
+        "history/wen-legacy-archive-20261226/scripts/oracles/export_TriSurfaceRoundtrip.lean",
+        "history/wen-legacy-archive-20261226/scripts/phase4b_audit_rows.lean",
+        "history/wen-legacy-archive-20261226/scripts/phase4b_translate.lean",
+        "history/wen-legacy-archive-20261226/tests/delegated_umegaki.lean",
+        "history/wen-legacy-archive-20261226/tests/finite_modal_oracle.lean",
+        "history/wen-legacy-archive-20261226/tests/finite_modal_refutation.lean",
     }
 )
 
@@ -903,9 +903,9 @@ def check_gitignore(root: Path) -> dict[str, Any]:
 
 
 def check_frozen_kernel(root: Path, *, rebuilt_kernel_ok: bool = False) -> dict[str, Any]:
-    kp = root / "wen" / "web" / "dist" / "daoli_kernel_wasm.wasm"
+    kp = root / "history" / "wen-legacy-archive-20261226" / "web" / "dist" / "daoli_kernel_wasm.wasm"
     if not kp.is_file():
-        return {"ok": False, "error": f"missing {kp}"}
+        return {"ok": False, "error": f"missing archived v1 kernel {kp}"}
     raw = kp.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     wasm_magic = raw.startswith(b"\x00asm")
@@ -915,7 +915,7 @@ def check_frozen_kernel(root: Path, *, rebuilt_kernel_ok: bool = False) -> dict[
         ok = wasm_magic and (len(raw) == FROZEN_KERNEL_BYTES) and (digest == FROZEN_KERNEL_SHA256)
     return {
         "ok": ok,
-        "mode": "rebuilt_ci_wasm" if rebuilt_kernel_ok else "frozen_sha256_exact",
+        "mode": "rebuilt_ci_wasm" if rebuilt_kernel_ok else "archived_v1_kernel_sha256_exact",
         "wasm_magic": wasm_magic,
         "bytes": len(raw),
         "expected_bytes": FROZEN_KERNEL_BYTES,
@@ -4060,7 +4060,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--with-cargo",
         action="store_true",
-        help="Additionally run `cargo test` in wen/Cargo.toml (-p daoli-cgg). When combined with --with-lean, also enforce fresh Cargo exports for both bridge suites and run the 36-case Lean<->Rust Xing parity check.",
+        help="Additionally run `cargo test` over the active wen/Cargo.toml workspace. When combined with --with-lean, also enforce fresh Cargo exports for both bridge suites and run the 36-case Lean<->Rust Xing parity check.",
     )
     parser.add_argument(
         "--rebuilt-kernel-ok",
@@ -4174,63 +4174,7 @@ def main(argv: list[str] | None = None) -> int:
     gates: dict[str, Any] = {name: static_results[name] for name, _ in static_gate_tasks}
 
     if not args.static_only:
-        node_bin = find_node()
-        if not node_bin:
-            gates["node_runtime"] = {"ok": False, "error": "node executable not found"}
-        else:
-            # 1. stage2 == stage3 & wen-sitop.wasm (0 imports, 0 floats)
-            ok, rc, tail = run_cmd(
-                [sys.executable, "-B", "-O", str(root / "wen" / "history" / "wen3-archive" / "wen-sitop" / "verify_wen_sitop.py")],
-                cwd=root,
-            )
-            gates["wen_sitop_bootstrap_and_abi"] = {"ok": ok, "rc": rc, "tail": tail}
-
-            ok, rc, tail = run_cmd(
-                [node_bin, "--no-maglev", str(root / "wen" / "tests" / "test_wen_sitop_wasm.mjs")],
-                cwd=root,
-            )
-            gates["wen_sitop_wasm_suite"] = {"ok": ok, "rc": rc, "tail": tail}
-
-            # 2. Unified CLI (26 golden + 6 tamper, JSON payload strictly parsed + test_sitop_cli)
-            rc, data, perr, tail = run_cmd_json(
-                [node_bin, "--no-maglev", str(root / "wen" / "scripts" / "sitop_cli.mjs"), "demo", "--engine", "wen-sitop", "--json"],
-                cwd=root,
-            )
-            demo_res = validate_demo_payload(rc, data, perr, rebuilt_kernel_ok=bool(args.rebuilt_kernel_ok))
-            if not demo_res["ok"]:
-                demo_res["tail"] = tail
-            gates["wen_sitop_cli_demo"] = demo_res
-
-            rc, data, perr, tail = run_cmd_json(
-                [node_bin, "--no-maglev", str(root / "wen" / "scripts" / "sitop_cli.mjs"), "tamper-check", "--engine", "wen-sitop", "--json"],
-                cwd=root,
-            )
-            tamper_res = validate_tamper_payload(rc, data, perr, rebuilt_kernel_ok=bool(args.rebuilt_kernel_ok))
-            if not tamper_res["ok"]:
-                tamper_res["tail"] = tail
-            gates["wen_sitop_cli_tamper"] = tamper_res
-
-            ok, rc, tail = run_cmd(
-                [node_bin, "--no-maglev", str(root / "wen" / "tests" / "test_sitop_cli.mjs")],
-                cwd=root,
-            )
-            gates["wen_sitop_cli_suite"] = {"ok": ok, "rc": rc, "tail": tail}
-
-            # 3. 5/5 Web IDE E2E suites
-            for suite in (
-                "test_web_ide_living_v1.mjs",
-                "test_web_ide_v1.mjs",
-                "test_web_ide_v2.mjs",
-                "test_web_ide_wen3.mjs",
-                "test_web_ide_wenli_abduce.mjs",
-            ):
-                ok, rc, tail = run_cmd(
-                    [node_bin, "--no-maglev", str(root / "wen" / "tests" / suite)],
-                    cwd=root,
-                )
-                gates[f"wen_web_{suite}"] = {"ok": ok, "rc": rc, "tail": tail}
-
-        # 4. Open Mirror unit tests + 7/7 live wen-sitop.wasm parity (no silent fallback!) + PATH="" stdlib fallback
+        # Open Mirror unit tests + 7/7 pure-stdlib golden check + PATH="" stdlib fallback
         ok, rc, tail = run_cmd(
             [sys.executable, "-B", "-O", "-m", "unittest", "discover", "-s", "mirror/tests", "-p", "test_*.py", "-v"],
             cwd=root,
@@ -4238,20 +4182,39 @@ def main(argv: list[str] | None = None) -> int:
         )
         gates["mirror_unittest_suite"] = {"ok": ok, "rc": rc, "tail": tail}
 
-        mirror_wasm_env = os.environ.copy()
-        if node_bin:
-            node_dir = os.path.dirname(node_bin)
-            old_path = mirror_wasm_env.get("PATH", "")
-            mirror_wasm_env["PATH"] = f"{node_dir}{os.pathsep}{old_path}" if old_path else node_dir
         rc, data, perr, tail = run_cmd_json(
-            [sys.executable, "-B", "-O", "-m", "mirror", "verify-golden", "--wasm", "--json"],
+            [sys.executable, "-B", "-O", "-m", "mirror", "verify-golden", "--json"],
             cwd=root,
-            env=mirror_wasm_env,
         )
-        mirror_res = validate_mirror_golden_payload(rc, data, perr)
-        if not mirror_res["ok"]:
-            mirror_res["tail"] = tail
-        gates["mirror_verify_golden_wasm"] = mirror_res
+        golden_errors: list[str] = []
+        if rc != 0:
+            golden_errors.append(f"nonzero_rc:{rc}")
+        if perr:
+            golden_errors.append(perr)
+        if not isinstance(data, dict):
+            golden_errors.append("payload_not_object")
+            mirror_res: dict[str, Any] = {"ok": False, "rc": rc, "errors": golden_errors, "tail": tail}
+        else:
+            passed_g = data.get("passed")
+            checked_g = data.get("checked")
+            failed_g = data.get("failed")
+            if data.get("available") is not True:
+                golden_errors.append("golden_available_not_true")
+            if failed_g != 0:
+                golden_errors.append(f"expected_failed_0_got:{failed_g}")
+            if not isinstance(passed_g, int) or isinstance(passed_g, bool) or passed_g < 7:
+                golden_errors.append(f"expected_passed_ge_7_got:{passed_g}")
+            mirror_res = {
+                "ok": len(golden_errors) == 0,
+                "rc": rc,
+                "passed": passed_g,
+                "checked": checked_g,
+                "failed": failed_g,
+                "errors": golden_errors,
+            }
+            if not mirror_res["ok"]:
+                mirror_res["tail"] = tail
+        gates["mirror_verify_golden"] = mirror_res
 
         empty_path_env = {
             "PATH": "",
@@ -4269,7 +4232,7 @@ def main(argv: list[str] | None = None) -> int:
     cargo_bin = find_cargo() if args.with_cargo else None
     if args.with_cargo:
         if not cargo_bin:
-            gates["cargo_test_daoli_cgg_default"] = {
+            gates["cargo_test_wen_active_workspace"] = {
                 "ok": False,
                 "rc": -1,
                 "tail": "cargo executable not found in PATH or ~/.cargo/bin",
@@ -4278,12 +4241,12 @@ def main(argv: list[str] | None = None) -> int:
             cargo_env = os.environ.copy()
             _prepend_path(cargo_env, os.path.dirname(cargo_bin))
             ok, rc, tail = run_cmd(
-                [cargo_bin, "test", "--manifest-path", str(root / "wen" / "Cargo.toml"), "-p", "daoli-cgg"],
+                [cargo_bin, "test", "--manifest-path", str(root / "wen" / "Cargo.toml")],
                 cwd=root,
                 env=cargo_env,
                 timeout_s=600,
             )
-            gates["cargo_test_daoli_cgg_default"] = {"ok": ok, "rc": rc, "tail": tail}
+            gates["cargo_test_wen_active_workspace"] = {"ok": ok, "rc": rc, "tail": tail}
 
     if args.with_lean:
         lake_bin = find_lake()

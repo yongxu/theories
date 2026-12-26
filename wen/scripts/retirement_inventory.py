@@ -87,16 +87,14 @@ MAX_TEXT_BYTES = 8 * 1024 * 1024
 FAMILY_DIRS: tuple[tuple[str, str], ...] = (
     ("corpus", "wen/tests/wen4_corpus"),
     ("corpus", "wen/tests/wen4_algebra_yu_corpus"),
-    ("library", "wen/lib"),
+    ("library", "wen/library"),
     ("library", "wen/wen-core"),
     ("library", "wen/wen-native"),
     ("bridges", "wen/bridges"),
     ("python-bridge", "wen/bridge"),
-    ("replayer", "wen/referee-py"),
     ("runtime", "wen/runtime"),
     ("examples", "wen/examples"),
     ("web", "wen/web"),
-    ("cgg-tests", "wen/cgg/tests"),
 )
 # Directories whose top-level files are each an artefact.
 FILE_DIRS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
@@ -104,8 +102,6 @@ FILE_DIRS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("spec", "wen/spec/dist", (".json",)),
     ("proof", "wen/proofs", (".lean",)),
     ("script", "wen/scripts", (".py", ".mjs", ".lean")),
-    ("proof-oracle", "wen/scripts/oracles", (".lean",)),
-    ("proof-source", "wen/scripts/cert_sources", (".lean",)),
     ("test", "wen/tests", (".py", ".mjs", ".lean", ".json")),
     ("web-file", "wen/web", (".mjs", ".html", ".css", ".json")),
     ("wasm-bundle", "wen/web/dist", (".wasm",)),

@@ -13,16 +13,11 @@ const WEN_DIR = path.resolve(THIS_DIR, '..');
 const REPO_ROOT = path.resolve(WEN_DIR, '..');
 const BENCHMARK_PATH = path.join(THIS_DIR, 'golden_28_benchmark.json');
 const SEED_BRIDGE_PATH = path.join(WEN_DIR, 'bridge/seed_bridge.py');
-const WITNESS_REPLAY_PATH = path.join(WEN_DIR, 'referee-py/wen_witness_replay.py');
+const WITNESS_REPLAY_PATH = path.join(WEN_DIR, 'bridge/wen_witness_replay.py');
 
 const SEED_WASM_CANDIDATES = [
   path.join(WEN_DIR, 'web/dist/daoli_seed_wasm.wasm'),
   path.join(WEN_DIR, 'target/wasm32-unknown-unknown/release/daoli_seed_wasm.wasm'),
-];
-
-const KERNEL_WASM_CANDIDATES = [
-  path.join(WEN_DIR, 'web/dist/daoli_kernel_wasm.wasm'),
-  path.join(WEN_DIR, 'target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm'),
 ];
 
 // Encoded with \u escapes so the gate scanner never flags its own source file.
@@ -193,20 +188,6 @@ async function runGate5WasmInvariants(wasmPath, wasmBytes, invoke) {
   scanZeroFloatWasm(wasmBytes, 'daoli_seed_wasm');
   const mod = await WebAssembly.compile(wasmBytes);
   assert.equal(WebAssembly.Module.imports(mod).length, 0, 'Gate 5 imports must be 0');
-
-  const kernelPath = KERNEL_WASM_CANDIDATES.find((p) => existsSync(p));
-  if (kernelPath) {
-    const kBytes = readFileSync(kernelPath);
-    assert.equal(kBytes.length, 178251, 'Gate 5 daoli_kernel_wasm.wasm byte length frozen at 178251');
-    const manifestPath = path.join(WEN_DIR, 'web/dist/manifest.json');
-    if (existsSync(manifestPath)) {
-      const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-      const actualSha = createHash('sha256').update(kBytes).digest('hex');
-      if (manifest.daoli_kernel_wasm?.sha256) {
-        assert.equal(actualSha, manifest.daoli_kernel_wasm.sha256, 'Gate 5 daoli_kernel_wasm SHA256 untouched');
-      }
-    }
-  }
 
   const probeInputs = [
     [1, { source: '止戈为武。' }],

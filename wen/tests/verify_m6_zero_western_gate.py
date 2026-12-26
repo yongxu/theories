@@ -61,7 +61,7 @@ RETIRED_WEN4_C4_DIRS = (
     "wen4-seed-spec",
 )
 
-ACTIVE_WEN4_EXPECTED_COUNT = 41
+ACTIVE_WEN4_EXPECTED_COUNT = 40
 
 ALLOWED_ROOT_ENTRIES = frozenset({
     ".git",
@@ -306,10 +306,10 @@ def main() -> int:
         repo_root, WEN4_C4_SALVAGE_REF, WEN4_C4_PINNED_SALVAGE_COMMIT
     )
 
-    # 6. Verify backward-compatible anchors remain intact
-    kernel_v1 = wen_dir / "web" / "dist" / "daoli_kernel_wasm.wasm"
+    # 6. Verify active workbench anchors remain intact (frozen v1 daoli_kernel_wasm archived in 2026-12-26)
+    unified_wb = wen_dir / "web" / "workbench.html"
     living_wb = wen_dir / "web" / "living_workbench.mjs"
-    require(kernel_v1.is_file() and kernel_v1.stat().st_size > 0, "Missing wen/web/dist/daoli_kernel_wasm.wasm")
+    require(unified_wb.is_file() and unified_wb.stat().st_size > 0, "Missing wen/web/workbench.html")
     require(living_wb.is_file() and living_wb.stat().st_size > 0, "Missing wen/web/living_workbench.mjs")
 
     # 7. Run formal/scripts/check_architecture.py
