@@ -311,7 +311,27 @@ class VerifiedGovExecWasmRuntimeTests(unittest.TestCase):
             self.assertEqual(res_u64.state, s_u64)
             self.assertEqual(tel_u64["wasm_code"], 0)
 
-            # 6. Shadow parity mismatch must fail closed
+            # 6. Pre-WASM encode error must report verified_wasm_used=False (fail-closed)
+            r_no_rcpt = guard.step(
+                sg.GovAction("confirmAttempt", attempt_id=10, deps=(7,), receipt=None)
+            )
+            self.assertFalse(r_no_rcpt.accepted)
+            tel_no_rcpt = guard.last_telemetry
+            self.assertIsNotNone(tel_no_rcpt)
+            if tel_no_rcpt is not None:
+                self.assertFalse(tel_no_rcpt["verified_wasm_used"])
+                self.assertFalse(tel_no_rcpt["lean_compiled_wasm_checked"])
+
+            # 7. Python-backend v5_fence_enabled updates last_telemetry honestly
+            py_guard = sg.SovereignGovernanceGuard(_clean_state(), backend="python")
+            self.assertTrue(py_guard.v5_fence_enabled())
+            py_v5_tel = py_guard.last_telemetry
+            self.assertIsNotNone(py_v5_tel)
+            if py_v5_tel is not None:
+                self.assertEqual(py_v5_tel["engine"], "python_reference")
+                self.assertFalse(py_v5_tel["verified_wasm_used"])
+
+            # 8. Shadow parity mismatch must fail closed
             s_clean = _clean_state()
             with mock.patch.object(
                 sg,

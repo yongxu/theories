@@ -852,6 +852,15 @@ class SovereignGovernanceGuard:
         if self._backend not in VALID_EXEC_BACKENDS:
             return False
         if self._backend == "python":
+            self._last_telemetry = {
+                "engine": "python_reference",
+                "verified_wasm_used": False,
+                "lean_compiled_wasm_checked": False,
+                "rust_formal_refinement_proved": False,
+                "fail_closed": False,
+                "error": None,
+                "manifest_sha256": "",
+            }
             return v5_fence_enabled(self._state)
         enabled, telemetry = _gov_wasm.verified_wasm_v5_fence_enabled(
             self._state,

@@ -1112,9 +1112,9 @@ def verified_wasm_gov_step(
     enc_s, s_err = encode_gov_state_for_wasm(state)
     if enc_s is None:
         return sg_mod._reject(state, s_err or "verified_wasm_invalid_state"), {
-            "engine": "daoli_verified_gov_exec.wasm",
-            "verified_wasm_used": True,
-            "lean_compiled_wasm_checked": True,
+            "engine": "verified_wasm_fail_closed",
+            "verified_wasm_used": False,
+            "lean_compiled_wasm_checked": False,
             "rust_formal_refinement_proved": False,
             "wasm_code": 0,
             "shadow_parity_checked": shadow_parity,
@@ -1128,9 +1128,9 @@ def verified_wasm_gov_step(
         reason = a_err or "verified_wasm_invalid_action"
         if reason == "missing_receipt_token" and py_ref is not None:
             return py_ref, {
-                "engine": "daoli_verified_gov_exec.wasm",
-                "verified_wasm_used": True,
-                "lean_compiled_wasm_checked": True,
+                "engine": "verified_wasm_precheck_fail_closed",
+                "verified_wasm_used": False,
+                "lean_compiled_wasm_checked": False,
                 "rust_formal_refinement_proved": False,
                 "wasm_code": 2,
                 "shadow_parity_checked": True,
@@ -1139,9 +1139,9 @@ def verified_wasm_gov_step(
                 "error": None,
             }
         return sg_mod._reject(state, reason), {
-            "engine": "daoli_verified_gov_exec.wasm",
-            "verified_wasm_used": True,
-            "lean_compiled_wasm_checked": True,
+            "engine": "verified_wasm_fail_closed",
+            "verified_wasm_used": False,
+            "lean_compiled_wasm_checked": False,
             "rust_formal_refinement_proved": False,
             "wasm_code": 0,
             "shadow_parity_checked": shadow_parity,
