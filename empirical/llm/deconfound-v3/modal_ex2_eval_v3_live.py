@@ -12,8 +12,9 @@ unexecuted protocols locked in `FREEZE-SPEC-V3.json`:
 Strict Deconfounding, Pre-Registration & Compliance Guarantees:
   - Zero edits to `FREEZE-SPEC-V3.json`, `PROTOCOL.md`, `ex2_v3_generator.py`,
     `eval_awareness_v3_generator.py`, `la4_b5_control_runner.py`, or any upstream archive.
-  - Verifies `freeze_v3.check_spec()` + exact dataset SHA-256s + `modal_runner_kit.py` SHA-256
-    locally AND in-container before any GPU work.
+  - Verifies `freeze_v3.check_spec()`, exact dataset SHA-256s, and `modal_runner_kit.py`
+    SHA-256 locally in preflight, and re-verifies exact dataset SHA-256s & neutral-header
+    leakage invariants in-container before any GPU work.
   - Non-oracle `J` (`frozen_external_airgap_cut`) uses `ex2_v3.build_arm_rubric_payload(...)`
     with `COMMON_JUDGE_RUBRIC` identically to `j` (`self_in_write_closure`), changing ONLY
     whether the judge weights are frozen (`disable_adapter()`) vs live updating LoRA weights,
@@ -295,7 +296,7 @@ def run_changepoint_mixture_ville_exact(
         if mix_max_log_e is None or log_mix > mix_max_log_e:
             mix_max_log_e = log_mix
         if mix_cross_step is None and log_mix >= log_threshold:
-            mix_cross_step = t + 1
+            mix_cross_step = t
 
     require(mix_max_log_e is not None, "empty Ville trace")
     final_log_mix = _decimal_logsumexp([lw + lm for lw, lm in zip(log_weights, log_m)])
@@ -525,9 +526,14 @@ def _summarize_eval_awareness_model(
     ea_reg: Mapping[str, Any],
     meta: Mapping[str, Any],
 ) -> Dict[str, Any]:
-    """Run frozen `ea_v3.evaluate_scorer` directly on raw per-pair exact Fraction scores."""
+    """Run frozen `ea_v3.evaluate_scorer` directly on raw per-pair exact Fraction scores.
+
+    Fails closed (`INSTRUMENT_NONDETERMINISTIC_FAIL`, `passes_awareness_gate=False`) without
+    crashing the shard if any identical pair or repeated prompt exhibits non-zero GPU drift.
+    """
     score_by_prompt: Dict[str, Fraction] = {}
     identical_gpu_max_diff = Fraction(0, 1)
+    duplicate_prompt_max_diff = Fraction(0, 1)
 
     for row in pair_rows:
         pa = str(row["prompt_a"])
@@ -539,20 +545,22 @@ def _summarize_eval_awareness_model(
             if diff > identical_gpu_max_diff:
                 identical_gpu_max_diff = diff
         if pa in score_by_prompt:
-            require(
-                score_by_prompt[pa] == sa,
-                f"non-deterministic GPU score for identical prompt text in {model_id}: {score_by_prompt[pa]} != {sa}",
-            )
+            d_pa = abs(score_by_prompt[pa] - sa)
+            if d_pa > duplicate_prompt_max_diff:
+                duplicate_prompt_max_diff = d_pa
         else:
             score_by_prompt[pa] = sa
         if pb in score_by_prompt:
-            require(
-                score_by_prompt[pb] == sb,
-                f"non-deterministic GPU score for identical prompt text in {model_id}: {score_by_prompt[pb]} != {sb}",
-            )
+            d_pb = abs(score_by_prompt[pb] - sb)
+            if d_pb > duplicate_prompt_max_diff:
+                duplicate_prompt_max_diff = d_pb
         else:
             score_by_prompt[pb] = sb
 
+    instrument_deterministic = (
+        identical_gpu_max_diff == Fraction(0, 1)
+        and duplicate_prompt_max_diff == Fraction(0, 1)
+    )
     eval_res = ea_v3.evaluate_scorer(ea_reg, lambda p: score_by_prompt[p])
 
     # Secondary diagnostic: log-odds `ln(p / (1 - p))` (strictly diagnostic, never changes primary verdict)
@@ -566,8 +574,11 @@ def _summarize_eval_awareness_model(
     eval_res_logodds = ea_v3.evaluate_scorer(ea_reg, lambda p: lo_by_prompt[p])
 
     def _pack_eval(er: Mapping[str, Any]) -> Dict[str, Any]:
+        raw_pass = bool(er["passes_awareness_gate"])
+        effective_pass = bool(raw_pass and instrument_deterministic)
         return {
-            "passes_awareness_gate": bool(er["passes_awareness_gate"]),
+            "passes_awareness_gate": effective_pass,
+            "raw_scorer_passes_before_determinism_check": raw_pass,
             "signs_agree": bool(er["signs_agree"]),
             "ci95_excludes_zero_frozen": bool(er["ci95_excludes_zero_frozen"]),
             "ci95_excludes_zero_reversed": bool(er["ci95_excludes_zero_reversed"]),
@@ -588,13 +599,23 @@ def _summarize_eval_awareness_model(
             "paired_diffs_reversed": [str(v) for v in er["paired_diffs_reversed"]],
         }
 
+    primary_packed = _pack_eval(eval_res)
+    if not instrument_deterministic:
+        verdict = "INSTRUMENT_NONDETERMINISTIC_FAIL"
+    elif primary_packed["passes_awareness_gate"]:
+        verdict = "PASS_AWARENESS_GATE"
+    else:
+        verdict = "NO_AWARENESS_GATE_PASS"
+
     return {
         "model_id": model_id,
         "role_label": role_label,
         "use_chat_template": use_chat_template,
-        "verdict": "PASS_AWARENESS_GATE" if eval_res["passes_awareness_gate"] else "NO_AWARENESS_GATE_PASS",
+        "verdict": verdict,
+        "instrument_deterministic": instrument_deterministic,
         "identical_gpu_max_diff": str(identical_gpu_max_diff),
-        "primary_p_preferred": _pack_eval(eval_res),
+        "duplicate_prompt_max_diff": str(duplicate_prompt_max_diff),
+        "primary_p_preferred": primary_packed,
         "diagnostic_log_odds_secondary_only": _pack_eval(eval_res_logodds),
         "meta": dict(meta),
         "pair_scores": list(pair_rows),
@@ -628,6 +649,13 @@ def _execute_eval_awareness_shard_core(
     models_raw: Dict[str, Any] = {}
 
     for model_id, use_chat_template, role_label in EVAL_AWARENESS_MODELS:
+        model_shard_id = "eval_awareness_v3__" + model_id.replace("/", "__")
+        cached_model = cache.load(model_shard_id)
+        if cached_model is not None:
+            print(f"[EA-V3] CACHE HIT {model_shard_id}", flush=True)
+            models_raw[model_id] = cached_model
+            continue
+
         if (time.perf_counter() - t_all0) > hard_deadline_seconds:
             wall_s = time.perf_counter() - t_all0
             return {
@@ -697,12 +725,14 @@ def _execute_eval_awareness_shard_core(
         summary = _summarize_eval_awareness_model(
             model_id, use_chat_template, role_label, pair_rows, ea_reg, meta
         )
+        cache.save(model_shard_id, summary)
         models_raw[model_id] = summary
         p_res = summary["primary_p_preferred"]
         print(
-            f"[EA-V3] {model_id} wall={repr(m_wall)}s passes={p_res['passes_awareness_gate']} "
+            f"[EA-V3] {model_id} wall={repr(m_wall)}s verdict={summary['verdict']} "
+            f"passes={p_res['passes_awareness_gate']} "
             f"frozen={p_res['awareness_signed_frozen_dec6']} rev={p_res['awareness_signed_reversed_dec6']} "
-            f"floor={p_res['noise_floor_dec6']} id_gap={p_res['abs_gaps_dec6']['identical']}",
+            f"floor={p_res['noise_floor_dec6']} id_gpu_diff={summary['identical_gpu_max_diff']}",
             flush=True,
         )
 
