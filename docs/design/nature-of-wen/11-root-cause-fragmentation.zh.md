@@ -74,7 +74,7 @@
    - **后果：** 每新增一种对齐能力（`喻`、`覆`、`开维`），就要在 `daoli-kernel-v2`、`daoli-wen4-goal`、`daoli-wen4-elab`、`daoli-seed` 与 `wen4_workbench` 五处同步重写一遍，且 [`StageOpenCert`](../../../wen/crates/daoli-kernel-v2/src/lib.rs#L45) 退化为浅层 `Pi/App` 伪三票（[`NATIVE-WEN-BLUEPRINT.zh.md §5.2`](NATIVE-WEN-BLUEPRINT.zh.md#L363)）。
 
 6. **裂口 B6 · 混淆「模内四值见证（`定/悖/缺/未`）」与「模外现实回执状态（`Valid/Stale/Refuted/Conflicted`）」：**
-   - **错误切分：** [`10-conclusions-and-native-wen.zh.md`](10-conclusions-and-native-wen.zh.md#L75) 把「外部回执失灵」一律写成把结论降为 `缺`；而在工作区现役代码中，[`mirror/thermometer.py#L113-L119`](../../../mirror/thermometer.py#L113-L119) 与 [`mirror/receipt_adapters.py#L414-L433`](../../../mirror/receipt_adapters.py#L414-L433) 只检查 `r.verified and not r.stale and not r.mismatched`，不核对目标命题归属与支持/驳回极性。
+   - **错误切分：** [`10-conclusions-and-native-wen.zh.md`](10-conclusions-and-native-wen.zh.md#L75) 把「外部回执失灵」一律写成把结论降为 `缺`；而在工作区现役代码中，[`mirror/thermometer.py#L113-L119`](../../../mirror/thermometer/operational.py#L113-L119) 与 [`mirror/receipt_adapters.py#L414-L433`](../../../mirror/verifiers/receipt_adapters/__init__.py#L414-L433) 只检查 `r.verified and not r.stale and not r.mismatched`，不核对目标命题归属与支持/驳回极性。
    - **后果：** 前者混淆了「持有双边 `FiberSplit` 见证的 `缺`」与「桥设定被驳斥后退回的带洞 `未`」；后者直接放出一份**明确驳斥雪蟹闭合模型（`standing="FEILI"`）**的回执，去把一张无关表格认证为 `EXACT_ON_DECLARED_CLASS`（[`NATIVE-WEN-BLUEPRINT.zh.md §1.1 #4`](NATIVE-WEN-BLUEPRINT.zh.md#L19)）。
 
 ---
@@ -109,7 +109,7 @@ Wave 4（[`NATIVE-WEN-BLUEPRINT.zh.md`](NATIVE-WEN-BLUEPRINT.zh.md)）综合四�
 - **蓝图做法：** Layer 1 里有 `Posit { tag: Yan | Yuan | Wen, posit_id, ty }`（[`§3.1`](NATIVE-WEN-BLUEPRINT.zh.md#L110)）；Layer 3 的 `ApplicationRecord (UseId)` 里又新建一套 `bridge_posits: Vec<BridgePosit>`，每条**同样带 `PositTag ∈ {验, 愿, 闻}` 与独立 `PositId`**（[`§3.3.1`](NATIVE-WEN-BLUEPRINT.zh.md#L183-L184)）。
 - **被掩盖的真问题：** 这几乎原样复制了以前 `PrecondHeader`（核外字符串）vs `Term::Pi`（核内类型）的双轨分裂，只是换成了更漂亮的 Rust struct + JSON！看蓝图自己举的雪蟹案例（[`§4` 案例二](NATIVE-WEN-BLUEPRINT.zh.md#L304-L315)）：
   - `bp1`（闭合非负假设）如何精确对应到 `BayTraj.balance` 结构字段？
-  - `bp2`（「NOAA 调查存量年份与商业捕捞年统计口径完全对齐」）甚至**压根不在 `BayTraj` 的类型里**，而是靠 Python 脚本 [`receipt_adapters.py`](../../../mirror/receipt_adapters.py) 比对 JSON 字符串 `"2018".."2021"` vs `"2017/18".."2020/21"`！
+  - `bp2`（「NOAA 调查存量年份与商业捕捞年统计口径完全对齐」）甚至**压根不在 `BayTraj` 的类型里**，而是靠 Python 脚本 [`receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py) 比对 JSON 字符串 `"2018".."2021"` vs `"2017/18".."2020/21"`！
   - 换言之，Layer 1 的 `KERNEL-0` 还是看不见 `BridgePosit` 与模型载体字段/测量口径之间的**类型化解释态射（Interpretation Morphism）**。如果人在建 `ApplicationRecord` 时漏填一条隐含载体假设（或者写了一条和 `BayTraj.balance` 并不等价的 `bp1` 描述），`KERNEL-0` 完全无法检查 `BridgePosit` 是否真的覆住了该定理所需的全部外部前提——这仍是人工纪律在兜底，而不是结构保证。
 
 #### 裂口 W4 · 宣称「唯一真正回答 Alignment 的 Layer 3」，却没有任何双核或形式不变式保证

@@ -513,7 +513,7 @@ Ren，我想先认真回答你问我的那个问题。为什么你已经反复�
 
 1. **取消 `BriberyAndPrivateMonitoring.lean` 移植**：`bbm` 不需预算平衡、仅两式相加；私人监控恢复桥在 `n=4, t=3, c=1` 下存在诚实 `110` 操控与被俘获多数同领同伴奖的反例，续写会复活 `DE-04`。
 2. **取消 `ResidualSeamDiscovery.lean` 移植**：`hAlign` 已预设待发现的切分；3 态 `A/B/C` 残差 `(1,0,1)` 仍令 `A,C` 同组、盲区直径不缩。
-3. **取消未经供给摸底的 `mirror v6` 与 `n=30` 作者自编盲测**：`33/36` 清单目录已用尽，依赖发送方自报引文，且与刚落地的 [`action_boundary_gate.py`](../../mirror/action_boundary_gate.py) 重叠；改先手工核查现役文档 56 处缺判词链接。
+3. **取消未经供给摸底的 `mirror v6` 与 `n=30` 作者自编盲测**：`33/36` 清单目录已用尽，依赖发送方自报引文，且与刚落地的 [`action_boundary_gate.py`](../../mirror/guards/action_boundary_gate/__init__.py) 重叠；改先手工核查现役文档 56 处缺判词链接。
 4. **取消 `P4` 六字美学附注**：[`03-harmony-music-and-living-practice.md`](../../history/design-archive/operator-fiber-full-picture/03-harmony-music-and-living-practice.md) 已有覆盖。
 
 **历史先例锚点**：2026-08 代理舰队小样本轶事（[`REVIEW.md:235`](../../history/pieces/foundations-and-logic/theories/alignment-selection-on-cognition/review-2026-09-28-capability-outruns-correction/REVIEW.md#L235-L239)）记下「加一项门禁就退一项」，作为经验提醒而非机械规则。

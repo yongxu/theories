@@ -3,7 +3,7 @@
 > **V5 状态指针：** 本文经六轨独立复审（[`23a`](23a-v4-formal-math-audit.zh.md)–[`23d`](23d-v4-minimalist-pruning.zh.md)、[`24`](24-v4-review-claude-opus.zh.md)、[`25`](25-v4-review-astra.zh.md)）检出若干待收口 P0/P1 后，已最终收敛、剪枝并冻结于 **[`26-blueprint-v5-final.zh.md`](26-blueprint-v5-final.zh.md)**（V5 为最终纸面规范，含 `v0.1a` 可执行工作单与实验 D 统计功效门槛）。
 > **日期：** 2026-12-17  
 > **地位：** **Cycle-B 双轨独立终审（[`20-v3-redteam-audit.zh.md`](20-v3-redteam-audit.zh.md) 与 [`21-v3-review-astra.zh.md`](21-v3-review-astra.zh.md) Codex Astra High）全部落定后的收敛终定版（下称 V4）。** 自本文件起，停止在未运行 `v0.1` 代码的前提下继续叠加纯纸面概念或扩张元范畴；后续变更一律由 `v0.1` 实证与机器检验驱动。  
-> **工作区基线声明：** `HEAD = 980210efc5a2c1e5b4e70a393bd85db56e00ddbb`；文中凡涉及工作区（Working Tree）与 `HEAD` 差异之处（如 [`verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py) 键名、[`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py) 与 [`mirror/thermometer.py`](../../../mirror/thermometer.py) 现役行为），均显式标注快照来源，不混用两个快照。  
+> **工作区基线声明：** `HEAD = 980210efc5a2c1e5b4e70a393bd85db56e00ddbb`；文中凡涉及工作区（Working Tree）与 `HEAD` 差异之处（如 [`verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py) 键名、[`mirror/receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py) 与 [`mirror/thermometer.py`](../../../mirror/thermometer/operational.py) 现役行为），均显式标注快照来源，不混用两个快照。  
 > **认识论分层标注：** 本文严格区分五类依据，绝不混标：  
 > - **`[已证 · Init 零公理]`**：[`formal/Dao/`](../../../formal/Dao/) 内仅依赖 Lean `Init`、经 [`Axioms.lean`](../../../formal/Dao/Test/Axioms.lean) 核验零附加公理（`#[]`）的源码定理；  
 > - **`[已证 · Mathlib 标准公理]`**：经源码与 `Axioms.lean` 核实依赖 `[propext, Classical.choice, Quot.sound]` 的 Lean 定理（如 `RationalStochasticSlice`、`QuantumExactSlice`）；  
@@ -317,7 +317,7 @@ RuntimeState {
 
 ### 案例二（V4 终定版）：`EBS-SNOW-CRAB-V1` 模型分离、精确算术与现役 `mirror/` 实态诚实标注
 
-> **锚点：** [`MultiSeasonRegen.lean#L99-L116, L229-L447`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L99-L116)、[`verify_balance_rejection.py#L30-L87`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L30-L87)、[`balance_rejection_report.json#L1-L24`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L1-L24)、[`mirror/receipt_adapters.py#L397-L434`](../../../mirror/receipt_adapters.py#L397-L434)、[`mirror/thermometer.py#L113-L124`](../../../mirror/thermometer.py#L113-L124)。
+> **锚点：** [`MultiSeasonRegen.lean#L99-L116, L229-L447`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L99-L116)、[`verify_balance_rejection.py#L30-L87`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L30-L87)、[`balance_rejection_report.json#L1-L24`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L1-L24)、[`mirror/receipt_adapters.py#L397-L434`](../../../mirror/verifiers/receipt_adapters/__init__.py#L397-L434)、[`mirror/thermometer.py#L113-L124`](../../../mirror/thermometer/operational.py#L113-L124)。
 
 1. **模型分离与崩盘反例（`Φ_ref` 拦截跳步）：**
    - **模型 A (`BayTraj`, `L105-L110`)：** 允许外源 `regen`，存在单季同记录异命运分裂（`replenishedBay` vs `barrenBay`）；`toBayTraj`（`L429-L447`）是单向投影且需 `initStock ≤ regenCap`。
@@ -330,7 +330,7 @@ RuntimeState {
    - 累计捕捞：$18.84 + 27.26 + 33.61 + 44.14 = 123.85\text{M lbs} = 2477/20$；调查总降幅：$1400\text{M lbs}$（[`DATA-INVENTORY.md#L10`](../../../empirical/ecological/ebs-snow-crab-v1/DATA-INVENTORY.md#L10) 注其为近似值）；未建模净损失：$1400 - 123.85 = 1276.15\text{M lbs} = 25523/20$；总降幅比 $28000/2477 \approx \mathbf{11.3040\times}$；未建模净损失比 $25523/2477 \approx \mathbf{10.3040\times}$（非捕捞占比 $25523/28000 \approx 0.9115$）。
    - `bp2` 存在制品键名不匹配（`HEAD` 与磁盘 JSON 用 `"2017/18".."2020/21"`，工作区脚本用 `"2018".."2021"`）且调查窗与渔季口径未完全对齐，故 V4 输出：① 在明确假设「渔获可映射至该调查降幅窗」下，**条件性驳斥该封闭假设为 `悖`**；② **`UseState` 冻结并仅拦截该未对齐封闭配额应用**（不过宽冻结所有未来经修正的平衡模型）；③ **`M1` 内 `MultiSeasonRegen` 维持 `定`**。
 4. **对现役 `mirror/` 状态的诚实核实声明（闭合 `20` P0-F + `21` §3 案例二(4)）：**
-   - **`[实证/读码]` 警告：** 在当前仓库工作区中，**`P0-4` 尚未修补闭合！** [`mirror/receipt_adapters.py#L418`](../../../mirror/receipt_adapters.py#L418) 仅对 `adapt_snow_crab_report` 赋值 `standing="FEILI"` 而不校消费命题或键名一致性，且 [`mirror/thermometer.py#L113-L124`](../../../mirror/thermometer.py#L113-L124) 仅检查「存在任意一条通过的信任回执」即可令无关单行表获得局部 `EXACT_ON_DECLARED_CLASS / LI`（虽被全局防火墙拦截，仍属局部误判）。**修复该代码缺陷是下文 `v0.1` 实验 A 的第一号动作。**
+   - **`[实证/读码]` 警告：** 在当前仓库工作区中，**`P0-4` 尚未修补闭合！** [`mirror/receipt_adapters.py#L418`](../../../mirror/verifiers/receipt_adapters/__init__.py#L418) 仅对 `adapt_snow_crab_report` 赋值 `standing="FEILI"` 而不校消费命题或键名一致性，且 [`mirror/thermometer.py#L113-L124`](../../../mirror/thermometer/operational.py#L113-L124) 仅检查「存在任意一条通过的信任回执」即可令无关单行表获得局部 `EXACT_ON_DECLARED_CLASS / LI`（虽被全局防火墙拦截，仍属局部误判）。**修复该代码缺陷是下文 `v0.1` 实验 A 的第一号动作。**
 
 ### 案例三（V4 彻底重构版）：异步并发 + 正交 `WorldNode` + 严格整数时钟 + 语义守恒 `Migrate` + 无条件 `NormBrake` & `ReconciliationCut`
 
@@ -387,19 +387,19 @@ RuntimeState {
 
 ## 六、最干净、无包袱的当下起手方案（`v0.1` 四步实证与硬停机线）
 
-**当下铁律：立即停止继续扩写架构文档或启动 Rust 新内核 `KERNEL-0⁻`；以最小改动直接让代码跑出输赢。** 综合 [`20 §4.3–4.4`](20-v3-redteam-audit.zh.md#L167-L183) 与 [`21 §6.2`](21-v3-review-astra.zh.md#L275-L282)，`v0.1` 收敛为四项有界可运行实验（前两项可并行，均不改动 [`mirror_core.py`](../../../mirror/mirror_core.py) 与 [`action_gate.py`](../../../mirror/action_gate.py) 的 `MIR-RRI-2` SHA-256 锁文件）：
+**当下铁律：立即停止继续扩写架构文档或启动 Rust 新内核 `KERNEL-0⁻`；以最小改动直接让代码跑出输赢。** 综合 [`20 §4.3–4.4`](20-v3-redteam-audit.zh.md#L167-L183) 与 [`21 §6.2`](21-v3-review-astra.zh.md#L275-L282)，`v0.1` 收敛为四项有界可运行实验（前两项可并行，均不改动 [`mirror_core.py`](../../../mirror/legacy/mirror_core.py) 与 [`action_gate.py`](../../../mirror/legacy/action_gate.py) 的 `MIR-RRI-2` SHA-256 锁文件）：
 
 ### 6.1 `v0.1` 精确执行序列（实验 A → B/C → D）
 
 1. **阶段 `v0.1a` · 实验 A（现役止血与单元判别 — 立即可做，零新状态机）：**
-   仅修改 [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py)、[`mirror/thermometer.py`](../../../mirror/thermometer.py) 及其聚焦回归测试，闭合 7 项源码实证缺陷：
+   仅修改 [`mirror/receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py)、[`mirror/thermometer.py`](../../../mirror/thermometer/operational.py) 及其聚焦回归测试，闭合 7 项源码实证缺陷：
    - ① 雪蟹 `FEILI` 驳斥回执不得认证任何无关单行表；
    - ② 对命题 `P` 的驳斥（`FEILI`）绝不充当支持 `P`（`LI`）的 `has_verified_receipt`；
    - ③ 渔季 `"2017/18".."2020/21"` 与日历年 `"2018".."2021"` 键名不对齐不得静默放行；
    - ④ 无源数据支撑的比值一致性不得获外部核验；
    - ⑤ 按真实 Schema（嵌套 `export.sha256` + 逐桥 `id / source / status`，见 [`bridges_ledger.json#L318-L321, L8345-L8348`](../../../wen/spec/bridges_ledger.json#L318-L321)）修复 `adapt_bridge_ledger`；
-   - ⑥ 封死 [`thermometer.py#L315-L318`](../../../mirror/thermometer.py#L315-L318) 缺失动作代价默认补 `0` 与 [`#L360`](../../../mirror/thermometer.py#L360) `"false"` 真值强转漏洞；
-   - ⑦ 修复 `select_common_fallback`（[`#L381-L445`](../../../mirror/thermometer.py#L381-L445)），在 **`Handoff.after` 测后状态集**上评价可行性与选择共通动作。
+   - ⑥ 封死 [`thermometer.py#L315-L318`](../../../mirror/thermometer/operational.py#L315-L318) 缺失动作代价默认补 `0` 与 [`#L360`](../../../mirror/thermometer/operational.py#L360) `"false"` 真值强转漏洞；
+   - ⑦ 修复 `select_common_fallback`（[`#L381-L445`](../../../mirror/thermometer/operational.py#L381-L445)），在 **`Handoff.after` 测后状态集**上评价可行性与选择共通动作。
 2. **阶段 `v0.1b` · 实验 B 与 C（极薄 `Φ` 原型 + 有界状态交错浏览器）：**
    - **实验 B（极薄 `Φ` 原型）：** 仅取 3 个真实靶标（`AgreeRefutesClosedCert`、`BayTraj` vs `FisheryParams` 与一个有限主动 `Handoff.Channel`），跑通 `proofUsedFields / carrierRequiredFields / targetClaimFields` 拆分、受限片段 `Obligs` 提取、全称初始覆盖检查、以及 `SlotId / BindingId / ReceiptId` 碰撞拦截，**并补齐 `MultiSeasonRegen` 跨季无截断求和辅助引理**。
    - **实验 C（有界交错浏览器）：** 用极小确定性状态枚举器，穷举并验证全部高危交互边界——提交前后撤回、超时与远端迟到完成竞争、并发 CAS 失败零变更、`ReconciliationCut` 延迟完成竞争、同 `deadline` 偷换语义迁移、带余预算无条件到期、单人可用而法定人数不可达、带守卫死枝、模型恢复而世界无路——一次性以可执行反例固化 V4 动力学语义。

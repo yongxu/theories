@@ -303,7 +303,7 @@ RuntimeState {
 
 ### 案例二（修正版）：`EBS-SNOW-CRAB-V1` 显式区分 `BayTraj` 与 `FisheryParams` + `Φ` 无循环分责核验
 
-> **锚点：** [`MultiSeasonRegen.lean#L99-L116, L229-L447`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L99-L116)、[`verify_balance_rejection.py#L30-L87`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L30-L87)、[`balance_rejection_report.json#L1-L24`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L1-L24)、[`mirror/receipt_adapters.py#L397-L434`](../../../mirror/receipt_adapters.py#L397-L434)。
+> **锚点：** [`MultiSeasonRegen.lean#L99-L116, L229-L447`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L99-L116)、[`verify_balance_rejection.py#L30-L87`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L30-L87)、[`balance_rejection_report.json#L1-L24`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L1-L24)、[`mirror/receipt_adapters.py#L397-L434`](../../../mirror/verifiers/receipt_adapters/__init__.py#L397-L434)。
 
 1. **陷阱起点与错模型跳步拦截（`Φ_ref` 在 `M1` 现场打回）：**
    - 原陷阱断言：「既然 2018–2021 捕捞满足 `harvest ≤ regenGain`，且 `MultiSeasonRegen` 零公理通过，故东白令海雪蟹可长期持续。」
@@ -326,7 +326,7 @@ RuntimeState {
      - **比值二（未建模净损失 / 累计捕捞）：** $1276.15 / 123.85 = 25523 / 2477 \approx \mathbf{10.3040\times}$（两者差整整 `1×` 累计捕捞，由 `bp3` 明确指定以 `10.3040×` 度量未建模残差，以 `11.3040×` 检验 $S_{\text{drop}} > H_{\text{cum}}$）。
    - **口径未对齐时的严谨条件判断：** `verify_balance_rejection.py` 键为 `"2018".."2021"`，而 `balance_rejection_report.json` 键为 `"2017/18".."2020/21"`。`S1 ReceiptAdapter` 将 `bp2` 判为 **`Stale / 未`**。依 [`15 §4.2`](15-deep-review-astra.zh.md#L475-L483)，V3 **不发出无条件 `bp1 = 悖`**，而是同时产出两件精确输出：
      1. **条件性驳斥（`ConditionalRefutation`）：** 在「将 `2017/18–2020/21` 季度渔获映射至 `2018–2021` 调查窗」的指定映射下，`bp1` 被 `1400 > 123.85`（`11.3040×` / 未建模 `10.3040×`）驳斥为 **`悖`**；
-     2. **全局安全冻结：** 因 `bp2 = 未` 且条件性 `bp1 = 悖`，`UseState` 落为 `Suspended(PendingEpochAlignment & ConditionalRefutation)`，**`S1 FENCE` 永久拦截任何基于 `BayTraj.balance` 的配额 `Cut`**；同时 [`receipt_adapters.py#L406-L434`](../../../mirror/receipt_adapters.py#L406-L434) 校验 `standing == "FEILI"` 与命题匹配，彻底封死无关单行表冒领 `GROUNDED`（`P0-4`）。
+     2. **全局安全冻结：** 因 `bp2 = 未` 且条件性 `bp1 = 悖`，`UseState` 落为 `Suspended(PendingEpochAlignment & ConditionalRefutation)`，**`S1 FENCE` 永久拦截任何基于 `BayTraj.balance` 的配额 `Cut`**；同时 [`receipt_adapters.py#L406-L434`](../../../mirror/verifiers/receipt_adapters/__init__.py#L406-L434) 校验 `standing == "FEILI"` 与命题匹配，彻底封死无关单行表冒领 `GROUNDED`（`P0-4`）。
 4. **纯理隔离与演化收口：** `M1` 内 `MultiSeasonRegen` 与 `multiSeasonSustainabilityIff` 保持 `定`；若有 2019 历史配额 `Cut` 依赖旧假设，生成 `Post-Cut Impact Notice` 标示物理存量已受不可逆扰动；人机选择 `退` 掉东白令海封闭应用，或仅在外部提出新维度（如底温自然死亡率 `mort`）并冻结独立季节留出检验后方可提议 `开维`。
 
 ---
@@ -372,7 +372,7 @@ RuntimeState {
 采纳 [`18 §6`](18-v2-review-astra.zh.md#L908-L916) 与 [`16 §5.1`](16-unified-picture-and-blueprint-v2.zh.md#L164-L169)，绝不先写数千行新核再发现解决不了真实问题：
 
 1. **`v0.1` 现实止血与最小原型（零新核重写）：**
-   - **第一步：** 立即修补 [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py) 与 [`mirror/thermometer.py`](../../../mirror/thermometer.py) 的 `P0-4` 跨命题/极性/口径漏洞（遵守 `MIR-RRI-2` SHA-256 锁，不改 `mirror_core.py` / `action_gate.py`）；
+   - **第一步：** 立即修补 [`mirror/receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py) 与 [`mirror/thermometer.py`](../../../mirror/thermometer/operational.py) 的 `P0-4` 跨命题/极性/口径漏洞（遵守 `MIR-RRI-2` SHA-256 锁，不改 `mirror_core.py` / `action_gate.py`）；
    - **第二步：** 直接复用仓库现有零公理 Lean 主干（`Guarantee.lean`、`Handoff.lean`、`TimelyObservation.lean`、`ShengshengSkeleton.lean`、`ProbeCycle.lean`、`MultiSeasonRegen.lean`、`BrakeReview.lean`、`Refinement.lean`），在旁边建立极薄的 **`Φ = (Φ_ref, Φ_check, Φ_ground)` 检查原型 + `M2/M3` 通道 + `NormRecord` 状态机**；
    - **第三步（双基线盲锁对照）：** 在未见留出集上，把 `v0.1` 原型与两条基线正面对比——① `Arm2_ProvenanceOnly`（`MIR-RRI-2` 现役守门基线）与 ② 「普通 Lean + 轻量回执/只增账本」。
 2. **仅当 `v0.1` 交出明确可复现增量后，按三阶段 Strangler-Fig 推进：**

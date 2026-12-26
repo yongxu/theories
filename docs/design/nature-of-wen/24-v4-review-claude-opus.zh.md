@@ -63,7 +63,7 @@
 ## 二、P1 级发现（11 项）
 
 **P1-1. 实验 A 第 ⑦ 项不是 bug 修复，而是改变模型，会破坏代码与 Lean 的现有对应。**
-[`TimelyObservation.ProbeSpec`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L89-L97) 只有 `probeSafe / probeOut / probeDelay / probeCost / …`，**没有探后状态**；`TimelyOK`（L101-L104）在**探前状态 `s`** 上评估 `OK s a`。[`thermometer.py#L413-L440`](../../../mirror/thermometer.py#L413-L440) 用 `ok_actions_by_state.get(st)` 在探前态上求交，正是对这条 Lean 判据的**忠实实现**（L266 的 docstring 自称实现 `TimelyObservation K(z)`）。"`stock = 5` 采样后变成 `4`"属于 `TimelyObservation` 的建模缺口（它把探针当作只耗时、耗费的无扰动操作），不是代码偏离了 Lean。要改用 `Handoff.after`，需要新的输入模式（`state → post-state` 映射）**和**新的有限判据定理（目前 `Handoff` 只有命题定义，没有可判定的检查器定理）。
+[`TimelyObservation.ProbeSpec`](../../../formal/Dao/Alignment/Theory/TimelyObservation.lean#L89-L97) 只有 `probeSafe / probeOut / probeDelay / probeCost / …`，**没有探后状态**；`TimelyOK`（L101-L104）在**探前状态 `s`** 上评估 `OK s a`。[`thermometer.py#L413-L440`](../../../mirror/thermometer/operational.py#L413-L440) 用 `ok_actions_by_state.get(st)` 在探前态上求交，正是对这条 Lean 判据的**忠实实现**（L266 的 docstring 自称实现 `TimelyObservation K(z)`）。"`stock = 5` 采样后变成 `4`"属于 `TimelyObservation` 的建模缺口（它把探针当作只耗时、耗费的无扰动操作），不是代码偏离了 Lean。要改用 `Handoff.after`，需要新的输入模式（`state → post-state` 映射）**和**新的有限判据定理（目前 `Handoff` 只有命题定义，没有可判定的检查器定理）。
 → **建议：** `v0.1a` 只加一道 fail-closed 守卫：声明会扰动状态的探针一律返回 `OPEN`。真正的测后选择移到 `v0.1b`，与实验 B 一起补齐定理。
 
 **P1-2. 工作区实态使实验 A 和案例二无法直接按 V4 开工（DE-33）。**
@@ -137,7 +137,7 @@
 | `multiSeasonSustainabilityIff` 的前提与结论；反例 `6, 10, 5, 2, 2, 5` 的逐季存量 | ✓ L380-L384；由 `stepStock`（L240-L244）手算得 `6 → 4 → 2 → 0 → 0` |
 | 雪蟹算术：`123.85 = 2477/20`，`28000/2477 ≈ 11.3040`，`25523/2477 ≈ 10.3040`，`0.9115` | ✓ 逐项复算无误 |
 | 10 个绑定器；第一分支不用 `hYes` | ✓（出处见 P2-1） |
-| `has_verified_receipt` 不看 target 和极性，`FEILI` 回执也计入 | ✓ [`thermometer.py#L113-L118`](../../../mirror/thermometer.py#L113-L118)、[`receipt_adapters.py#L418`](../../../mirror/receipt_adapters.py#L418) |
+| `has_verified_receipt` 不看 target 和极性，`FEILI` 回执也计入 | ✓ [`thermometer.py#L113-L118`](../../../mirror/thermometer/operational.py#L113-L118)、[`receipt_adapters.py#L418`](../../../mirror/verifiers/receipt_adapters/__init__.py#L418) |
 | 缺省动作代价补 `0`；`bool("false")` 为真 | ✓ `thermometer.py#L317`、`#L360` |
 | `adapt_bridge_ledger` 读顶层 `export_sha256`，而实际模式是嵌套的 `export.sha256` | ✓ `receipt_adapters.py#L226` 对照 `bridges_ledger.json#L8345-L8348` |
 | MIR-RRI-2 v3：`22/3/9/16`，`p = 0.122078`；G1/G2/G3 门限 | ✓ `RESULTS.md#L11`、`PROTOCOL.md#L52-L54` |

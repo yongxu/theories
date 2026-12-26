@@ -21,7 +21,7 @@
 
 **三条横贯全系统的结构纪律（不是第 7 个元范畴，而是跨越 `C1`–`C6` 的不变量）：**
 1. **三分内容寻址身份：** `FaceId`（锚定 `C1` 公开陈述） / `RootId`（锚定 `C1` 具体证明与所选 `C4` 锥） / `UseId`（锚定 `C5` 应用记录及其 `C4` 桥设定与 `C6` 有效窗快照）。
-2. **`S2 / S1` 信任边界：** 自由文本解析、[`mirror/`](../../../mirror/mirror_core.py) 敞镜提议、`WIR-1` 展开器属**非信任 `S2`**；双核 `daoli-wen-kernel + check2` 与核验后的 `ReceiptAdapter` 属**受信 `S1`**，绝不倒置。
+2. **`S2 / S1` 信任边界：** 自由文本解析、[`mirror/`](../../../mirror/legacy/mirror_core.py) 敞镜提议、`WIR-1` 展开器属**非信任 `S2`**；双核 `daoli-wen-kernel + check2` 与核验后的 `ReceiptAdapter` 属**受信 `S1`**，绝不倒置。
 3. **只增纪年与留败：** 跨 `C1/C4/C5/C6` 的每次退场（`退` / `Delta::Tui`）、碰撞与已落刀影响均只增不擦（守 [`DE-18`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L116)、[`DE-32`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L153)）。
 
 **五种操作模态（不是五个独立世界，而是上述 6 元底座上的操作）：**
@@ -61,7 +61,7 @@
   2. `FaceId / RootId / UseId` 三分身份（解决 Astra `P0-1`：`daoli-wen-ti`[`store.rs#L324`](../../../wen/crates/daoli-wen-ti/src/store.rs#L324) 硬拒 `DuplicateFace` 与 `daoli-wen-dong`[`verdict.rs#L224`](../../../wen/crates/daoli-wen-dong/src/verdict.rs#L224) 粘贴 `twin_gates` 的撕裂）；
   3. `ApplicationRecord (UseId)` + `BridgePosit` + `ReceiptLedger`（解决雪蟹 `P0-3` 0 公理载体漏洞，以及 `10` 把回执失败一律标 `缺` 的四值混淆）；
   4. `Cut` 四态协议（`Prepared → Authorized → Submitted → Confirmed|Failed|Indeterminate`）+ Post-Cut Impact Notice；
-  5. `mirror/` 字节锁边界（`MIR-RRI-2` SHA-256 锁住 `mirror_core.py` & `action_gate.py`）+ `P0-4` 跨命题误放漏洞修复（[`thermometer.py#L113-L119`](../../../mirror/thermometer.py#L113-L119)、[`receipt_adapters.py#L414-L426`](../../../mirror/receipt_adapters.py#L414-L426)）。
+  5. `mirror/` 字节锁边界（`MIR-RRI-2` SHA-256 锁住 `mirror_core.py` & `action_gate.py`）+ `P0-4` 跨命题误放漏洞修复（[`thermometer.py#L113-L119`](../../../mirror/thermometer/operational.py#L113-L119)、[`receipt_adapters.py#L414-L426`](../../../mirror/verifiers/receipt_adapters/__init__.py#L414-L426)）。
 - **审计结论：** Wave 4 工程架构极强，但在概念本体层仍留有**两处未彻底收口的术语裂口**：一是 `Posit`（核内）与 `BridgePosit`（应用记录）在名义上仍像两类不同实体；二是 Layer 2 中的 `CoverSite` 与 `ScopedCharts`（及 `(Cover, w, Prior₀, Alt)`）未在元范畴层明确收归同一 `ChartAtlas` 谱系。这两处正是下文第二节、第三节要彻底打通的关键。
 
 ---
@@ -95,7 +95,7 @@
 | **`C2 境域` ≠ `C5 世行` (`可逆推演 ≠ 不可逆落刀`)** | [`SerialStream.pushPopRollbackExact`](../../../formal/Dao/Core/Communication/SerialStream.lean#L347) vs [`irrevCutEscapesRollback`](../../../formal/Dao/Core/Communication/SerialStream.lean#L391)（`absorbingCutBlocksReturn`） | 在 `scope` 反事实推演中执行现实动作，或以为认识论回滚能恢复已枯竭的真实鱼群/雪蟹存量 |
 | **`C2 境域` ≠ `C3 观窗` (`语境 ≠ 观察窗`)** | [`Observation.closedIffNotFiberSplit`](../../../formal/Dao/Core/Kernel/Observation.lean#L119)、[`wideningRefinesSeparates`](../../../formal/Dao/Core/Kernel/Observation.lean#L289)、[`Boundaries.extractorBlindspotWall`](../../../formal/Dao/Core/Kernel/Boundaries.lean#L120) | 把「观察窗口太粗导致的不可分辨分裂（`缺`）」误判为「还没补充某个前提（`未`）」，且丢失 `Alt` 缺席对比信号（`B4`） |
 | **`C3 观窗` ≠ `C5 世行` (`观察商 ≠ 世界变更`)** | [`SerialStream.surfaceSyncAllowsDecisionConflict`](../../../formal/Dao/Core/Communication/SerialStream.lean#L202)、`samplingDeadlineInstance` | 混淆「此刻还能看见什么」与「在截止期限前是否已经执行不可逆提交」 |
-| **`C4 设定` ≠ `C6 外证` (`Posit ≠ Receipt`)** | [`mirror/thermometer.py#L113-L119`](../../../mirror/thermometer.py#L113-L119) & [`receipt_adapters.py#L414-L426`](../../../mirror/receipt_adapters.py#L414-L426)（Astra `P0-4` 实证） | 把「脚本可重跑且 `verified=true`（但极性为 `Refutes` 驳回雪蟹）」当成「前提为真」，跨命题误签 `EXACT_ON_DECLARED_CLASS`；或把桥被驳斥误标成定理 `缺` |
+| **`C4 设定` ≠ `C6 外证` (`Posit ≠ Receipt`)** | [`mirror/thermometer.py#L113-L119`](../../../mirror/thermometer/operational.py#L113-L119) & [`receipt_adapters.py#L414-L426`](../../../mirror/verifiers/receipt_adapters/__init__.py#L414-L426)（Astra `P0-4` 实证） | 把「脚本可重跑且 `verified=true`（但极性为 `Refutes` 驳回雪蟹）」当成「前提为真」，跨命题误签 `EXACT_ON_DECLARED_CLASS`；或把桥被驳斥误标成定理 `缺` |
 | **`C1 理式` ≠ `C2 境域` (`核内演算 ≠ 表层图册`)** | [`KERNEL-0 §2.1`](../wen-unification/KERNEL-0.zh.md#L53)、[`NATIVE-WEN-BLUEPRINT` `M1-STOP-2`](NATIVE-WEN-BLUEPRINT.zh.md#L413) | 若把 `CoverSite` / `ScopedCharts` / `Prior₀` 塞进受信核，将重演 [`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/lib.rs) `9,084` 行膨胀与非均匀归纳漏洞（[`DE-29`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L143)） |
 
 ### 2.3 三条横贯纪律：三分身份、信任分界与只增纪年
@@ -193,7 +193,7 @@
 
 ### 4.4 锚点 (d)：`EBS-SNOW-CRAB`（`BayTraj.balance` 0 公理纯定理 vs `11.304×` 现实崩盘）
 
-- **仓内锚点（`[Dao 已证]` + `[实证锚点]` + `[读码·已核]`）：** [`MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110)（`BayTraj.balance`）、[`PREMISE-REJECTION.md`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)、[`verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py)、[`receipt_adapters.py#L397-L434`](../../../mirror/receipt_adapters.py#L397-L434)、[`thermometer.py#L113-L129`](../../../mirror/thermometer.py#L113-L129)。
+- **仓内锚点（`[Dao 已证]` + `[实证锚点]` + `[读码·已核]`）：** [`MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110)（`BayTraj.balance`）、[`PREMISE-REJECTION.md`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)、[`verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py)、[`receipt_adapters.py#L397-L434`](../../../mirror/verifiers/receipt_adapters/__init__.py#L397-L434)、[`thermometer.py#L113-L129`](../../../mirror/thermometer/operational.py#L113-L129)。
 - **为什么旧方案漏放、六元体系如何一次性击穿：**
   1. **`C1 理式` 纹丝不动：** `MultiSeasonRegen` 把非负闭合补充 `regen : Nat → Nat` 写进了结构体 `BayTraj` 的字段类型，因此是 **0 公理纯 `理`**（`posit_cone = ∅`）。现实生态崩溃**没有推翻**这条条件定理，它在 `C1` 中依然是 `定`（[`PREMISE-REJECTION.md#L16`](../../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md#L16)）。
   2. **`C5 世行` + `C4 设定` 强制显影载体偷渡洞（封死 `S3-ADV-04`）：** 任何声称「`MultiSeasonRegen` 适用于 `EBS 2018–2021`」的世界论断，在 `C5` 中必须建立 `ApplicationRecord (UseId)`，把隐含在 `Nat` 载体里的边界全部显式登记为统一的 **`C4 · 设定`**：

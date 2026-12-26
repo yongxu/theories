@@ -138,7 +138,7 @@ python3 -B wen/bridges/replay_reading.py --build --input-json wen/web/reading-do
 | 入口 | 可以据此判断什么 |
 | --- | --- |
 | [网页](../../wen/web/reading_workbench.mjs)与[纯函数](../../wen/web/reading.mjs) | `evaluate` 同时给两次判断与旧读法重放。`alternatives` 找出所有能分开每一对相反答案的最小列组。允许空组，也允许多解 |
-| [Mirror](../../mirror/reading.py) | 用 [温度计](../../mirror/thermometer.py) 独立分组，另给逐行重放。没有反例时，即使表内有读法，外部证据一栏仍是 `UNMAPPED_YET` |
+| [Mirror](../../mirror/calculators/reading.py) | 用 [温度计](../../mirror/thermometer/operational.py) 独立分组，另给逐行重放。没有反例时，即使表内有读法，外部证据一栏仍是 `UNMAPPED_YET` |
 | [Lean](../../formal/Dao/Core/Kernel/FiniteReading.lean)与[《文》下游](../../wen/proofs/ReadingFromWen.lean) | 两版都经 `certified` 求解，旧读法真的在现表上运行。反证依赖导出的[读出判](../../wen/bridges/ReadsOffIffFibers.lean)，连命题读法也被排除。编译时核查依赖，运行时证明会擦除 |
 | [接合处](../../wen/bridges/replay_reading.py) | 按原行核对投影次序、反例、程序输出及旧法重放。未形式化 JSON 解析、投影转换、自然语言的解释与样本来源。轻量重放不重新从 `.wenz` 生成导出。核对该步骤见[桥验证](../../wen/bridges/README.md)，原有证明路径差异仍单列 |
 
@@ -162,7 +162,7 @@ python3 -B wen/bridges/replay_reading.py --build --input-json wen/web/reading-do
 
 另一处在[《文》工作台](../../wen/web/wen4_workbench.mjs)。用复合求导原稿，改问句、改前面的定义或换证明正文，定理名都能原封不动。显示历史肯定须认出完整对照稿和台账里的原句。改名也不能把「尚未形式化」升级成已核验。[归图复核](../../wen/crates/daoli-wen4-goal/src/lib.rs)另有一个反例。两座桥先后声明，目标写「依另桥，必得平滑下降」。改动另桥所验的桩，结论里的「平滑下降」仍会指向第一座。现按「依」明指的名字找桥，再核对证书中的宿主和见证。单独比对底层目标仍然不足。即便元数据匹配，这条历史模板也没有证明原句。
 
-这一问也适用于[源码凭据](../../mirror/second_checker.py)。[同一份 Lean 源码](../../formal/Dao/Core/Kernel/Observation.lean)里，`Observation.Shared` 说的是挪动一个单元后仍合格，`Observation.Response.Shared` 问的是能否凭读数选出共同行动。只认末尾的 `Shared` 就会错取前一条。现在限定名须完整匹配，短名有歧义就停。若命题里有 `let`，还要越过局部赋值读到最后一句。[回归用例](../../mirror/tests/test_second_checker.py)把「更快」改成「更慢」，摘要随之改变。这一步核对源码片段，命题的类型和推导由 Lean 检查。
+这一问也适用于[源码凭据](../../mirror/verifiers/second_checker/__init__.py)。[同一份 Lean 源码](../../formal/Dao/Core/Kernel/Observation.lean)里，`Observation.Shared` 说的是挪动一个单元后仍合格，`Observation.Response.Shared` 问的是能否凭读数选出共同行动。只认末尾的 `Shared` 就会错取前一条。现在限定名须完整匹配，短名有歧义就停。若命题里有 `let`，还要越过局部赋值读到最后一句。[回归用例](../../mirror/tests/test_second_checker.py)把「更快」改成「更慢」，摘要随之改变。这一步核对源码片段，命题的类型和推导由 Lean 检查。
 
 即便全名不变，证明也没多借一条公理，原先的承诺仍可能消失。这次把[字节码的无导入定理](../../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean)在临时副本中同名改为 `True`。Lean 仍报零公理，[使用这些字节的例子](../../formal/Dao/Test.lean)却在用到它的地方停了下来。它要从这些字节解出节列表，还要知道列表里没有导入节。对重要的公开保证，保留一句下游真正需要的话，比再登记一次定理名有用。
 
@@ -174,7 +174,7 @@ python3 -B wen/bridges/replay_reading.py --build --input-json wen/web/reading-do
 | [共同读出](../../formal/Dao/Core/Kernel/CommonReading.lean)与[局部依赖](../../formal/Dao/Core/Communication/LocalDependence.lean) | `linkedIff` 在两端不连通时给出可区分它们的共同事实，`sufficientIff` 在整积与局部性下刻画必要输入 | 保留各自的假设。只有三行的门牌不容许任意单点改变。第三行和第五行在旧开关上直接相连，凭旧读数双方独立可读的事实都无法区分它们 |
 | [《文》的移境](../../wen/crates/daoli-wen-dong/src/shift.rs)与[问境实例](../../wen/crates/daoli-wen-dong/examples/timing_ask.rs) | 删去只被证明使用的前提时，留下仍可检查的条件句。拿到相反见证再判「缺」 | 在有限问题上逐步以搜索得到的见证替换作者点名的见证。先核对它们是否同属改后的处境。一般识别器没有找到证明，只能说「未」 |
 | [《文》桥](../../wen/bridges/README.md)与[已有下游](../../wen/proofs/RepairFromWen.lean) | 逐项对照前提和结论，检查下游实际依赖 | 继续独立复核表达和证明。把原文到形式句的解释留给人检查。取消「用全仓同一张名称表证明语义一致」的设想 |
-| [Mirror](../../mirror/thermometer.py) | `probe_observation_split` 可交回原行，`select_common_fallback` 对同读数的全部处境求共同行动 | 复用这些入口。看见同读异答足以否定该读法，没见到分歧只报告查到哪里。按实际输入、问题与适用范围关联证据，另核实际安装的程序 |
+| [Mirror](../../mirror/thermometer/operational.py) | `probe_observation_split` 可交回原行，`select_common_fallback` 对同读数的全部处境求共同行动 | 复用这些入口。看见同读异答足以否定该读法，没见到分歧只报告查到哪里。按实际输入、问题与适用范围关联证据，另核实际安装的程序 |
 | [治理执行器](../../formal/Dao/Alignment/Governance/GovExec.lean) | 给定总票数的撤销，解除后另行授权 | 先在执行器前明确这一会期谁有资格、按人还是按席去重、重复与迟到怎么处理。即使投票不足也要保留已投记录。若仍能绕开入口直接填票数，承诺只及经此入口的路径 |
 
 稳定 SDK 时分三件事。数学调用者依赖命题与构造的类型，读者依赖可改、可复查的原问与来历，程序依赖版本化输入输出和错误语义。物理文件可以迁移。不能让一个通用的「已验证」吞掉这三种不同的保证。
@@ -194,7 +194,7 @@ solve (容许的行, 可见记录, 真假问题)
 
 ### 哪些改动能让旧调用继续用下去
 
-在 `17702a7cf6` 的隔离副本里，把 `FiniteReading` 实现移到别的文件，保留声明全名。拿走旧导入文件，旧编译产物还在，重放依然会停。保留原路径并在里面导入新模块，刷新依赖图后，一个直接消费 `Answer` 的 Lean 程序、[《文》的下游证明](../../wen/proofs/ReadingFromWen.lean)和 [Mirror](../../mirror/reading.py) 都无需改动。对同一份六行输入，两端各自的输出与迁移前逐字节相同。这次试验沿用既有《文》导出，只检查这条调用路径。仓内没有为此增加转发文件。
+在 `17702a7cf6` 的隔离副本里，把 `FiniteReading` 实现移到别的文件，保留声明全名。拿走旧导入文件，旧编译产物还在，重放依然会停。保留原路径并在里面导入新模块，刷新依赖图后，一个直接消费 `Answer` 的 Lean 程序、[《文》的下游证明](../../wen/proofs/ReadingFromWen.lean)和 [Mirror](../../mirror/calculators/reading.py) 都无需改动。对同一份六行输入，两端各自的输出与迁移前逐字节相同。这次试验沿用既有《文》导出，只检查这条调用路径。仓内没有为此增加转发文件。
 
 另一次试用把本地读数和消息放在各自的 Lean 类型宇宙。旧的 `extraIff`、`protocol` 要求消息落在最小宇宙，通用调用无法编译，`protocolIff` 还把本地读数与消息调换了位置再还原。现在两者可以各用自己的类型，原来的判等条件照旧，证明直接按本地读数、对方消息的次序调用。程序能把两个位置换回来，接口却不该要求读者先把谁看见什么倒过来想。
 

@@ -94,7 +94,7 @@
 | [`daoli-wen-ti`](../../../wen/crates/daoli-wen-ti/src/lib.rs) + `daoli-wen-li` | **核心复用（重构为 `KERNEL-0`）** | 已具备内容寻址面/根、`Store`、墙语义与小微核骨架（约占 `KERNEL-0` 80%）；需补足严格正性声明格式与精确设定集合。 |
 | [`daoli-wen-core`](../../../wen/crates/daoli-wen-core/src/lib.rs)（`coalesce`、`lean_export`、双射皮理念） | **部件复用** | `verify_coalescence` 压缩杠杆记账、纯 `S1` Lean 导出与双向无损皮肤思想可直接纳入器官三与器官五；去掉假定单字覆盖开放自然古文的幻觉。 |
 | [`formal/Dao/Core/`](../../../formal/Dao/Core.lean)（含 `SerialStream.lean`） | **数学裁判与规范底座** | 零公理不变量（`Observation`、`FiniteLog`、`Boundaries`、`CoproductAndCovering`、`ScaleUnit`、`MacroUnit`、`Openness`、`SerialStream`）作为原生《文》必须满足的语义规格与 Lean 检验靶。 |
-| [`mirror/`](../../../mirror/mirror_core.py)（保守弃权与反漂白骨架） | **定位净化后复用为器官六** | 保留其保守告警、`OPEN_LOCUS` 拒判与 `S2` 隔离；彻底停止在其中堆砌词法规则去试图自动豁免 `SINGLE_KERNEL_TRUST_BOUNDARY`。 |
+| [`mirror/`](../../../mirror/legacy/mirror_core.py)（保守弃权与反漂白骨架） | **定位净化后复用为器官六** | 保留其保守告警、`OPEN_LOCUS` 拒判与 `S2` 隔离；彻底停止在其中堆砌词法规则去试图自动豁免 `SINGLE_KERNEL_TRUST_BOUNDARY`。 |
 | `wen4` 6 套割裂读法、第 6 路模板与 `RelationalSkeleton` | **彻底割舍** | [`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json) 暴露 `172/256` 证书不核对原句（`DE-27`），绝不带入原生版。 |
 | `daoli-wen4-exec` 静默吞子句解析器 | **彻底割舍** | [`exec_noop_ledger.json`](../../../wen/spec/exec_noop_ledger.json) 暴露 `368/4,038` 丢弃（`wen4-kernel` `24.71%`，`DE-28`），原生版实行零静默丢弃。 |
 | [`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/lib.rs) 12 种声明与字符串 `PrecondHeader` | **彻底割舍（仅留作对照裁判）** | 补丁叠补丁的典型产物；把前提全部收归带类型设定/上下文项，不再保留字符串前置条件。 |

@@ -17,7 +17,7 @@
 1. **「六个不可约器官」没有不可约证明（`DE-30`），且制造了核内外信任裂口：** 原器官一（`KERNEL-0` 极简核）与原器官二（四元组键控 / `CoverSite` / `ScopedCharts` / 不可逆 `Cut`）之间没有降落契约——若塞进核内必重演 [`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/lib.rs) 膨胀怪胎；若只做核外语法糖则重演 [`DE-27`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L141) / [`DE-28`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L142) 空壳校验。同时原器官四（先验握手 + 决前探针）本质上是精确设定集合求差与 [`ONE-WEN.zh.md §6`](../wen-unification/ONE-WEN.zh.md#L171)「说的另一半」，并非独立基础器官。
 2. **「多根同面 × 精确墙」发生接口撕裂（Astra P0-1）：** 现役 [`daoli-wen-ti/src/store.rs`](../../../wen/crates/daoli-wen-ti/src/store.rs#L324) 硬拒 `DuplicateFace`，迫使 [`daoli-wen-dong/src/verdict.rs`](../../../wen/crates/daoli-wen-dong/src/verdict.rs#L220-L248) 粘贴 95 行 `twin_gates`；而若允许同一 `FaceId` 挂多个不同依赖锥的 `RootId`，依赖该面的上游证明就无法判定究竟随哪根失效。
 3. **「依赖锥扫描」挡不住雪蟹 `S3-ADV-04`（Opus §3.1 & Astra P0-3）：** [`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110) 的 `BayTraj.balance` 把 `regen : Nat → Nat`（非负闭合补充）编进了**结构字段类型**。该定理是 0 公理纯 `理`，**核内 `posit_cone` 为空**！仅靠「回执失败沿设定依赖锥降级」会当场漏放 `S3-ADV-04`。
-4. **把「回执失败」一律标成 `缺` 混淆了四值语义，且工作区已有反向回执误放漏洞（Astra P0-4）：** 失效桥设定本身可以是 `悖` 或 `未`，依赖它的应用结论是**失去支撑、退回带洞 `未` 余律**（而非冒充持有双边分裂见证的 `缺`）。此外，现役 [`mirror/thermometer.py`](../../../mirror/thermometer.py#L113-L129) 与 [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py#L397-L433) 仅查 `r.verified`，导致一份已确认**驳回**海湾模型的雪蟹回执竟能把无关表认证为 `EXACT_ON_DECLARED_CLASS`。
+4. **把「回执失败」一律标成 `缺` 混淆了四值语义，且工作区已有反向回执误放漏洞（Astra P0-4）：** 失效桥设定本身可以是 `悖` 或 `未`，依赖它的应用结论是**失去支撑、退回带洞 `未` 余律**（而非冒充持有双边分裂见证的 `缺`）。此外，现役 [`mirror/thermometer.py`](../../../mirror/thermometer/operational.py#L113-L129) 与 [`mirror/receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py#L397-L433) 仅查 `r.verified`，导致一份已确认**驳回**海湾模型的雪蟹回执竟能把无关表认证为 `EXACT_ON_DECLARED_CLASS`。
 
 为此，最终架构正式撤回「六个不可约器官」，**合并、砍薄并定型为「四层正交架构（3+1 收束）」**：
 
@@ -230,12 +230,12 @@ ApplicationRecord (UseId) := {
 
 ### 3.4 Layer 4：`mirror/` 纯 `S2` 敞镜前端与硬锁边界
 
-- **字节冻结边界：** [`mirror/mirror_core.py`](../../../mirror/mirror_core.py) 与 [`mirror/action_gate.py`](../../../mirror/action_gate.py) 受 [`mirror/shengsheng_thermometer.py`](../../../mirror/shengsheng_thermometer.py#L52-L60) 运行时 SHA-256 校验保护（锁定 `MIR-RRI-2`），**禁止修改一字节**。
+- **字节冻结边界：** [`mirror/mirror_core.py`](../../../mirror/legacy/mirror_core.py) 与 [`mirror/action_gate.py`](../../../mirror/legacy/action_gate.py) 受 [`mirror/shengsheng_thermometer.py`](../../../mirror/thermometer/shengsheng.py#L52-L60) 运行时 SHA-256 校验保护（锁定 `MIR-RRI-2`），**禁止修改一字节**。
 - **旁路增补模块 `mirror/native_wen_proposer.py`（纯 Python stdlib、零浮点、零裸 `assert`）：**
   1. 接收自由散文或 LLM 草稿，标亮缺失的 `(Cover, Prior₀, Alt)` 槽位、隐含的载体假设（提醒需建 `BridgePosit`）与强断言越界风险，辅助人整理成 `.wen1` 受控草稿；
   2. **防注意力耗竭排序：** 不对所有缺项平铺报 `缺`（防退化成 `AlwaysFlag` 噪声），而是严格按 **① 距离不可逆 `Cut` 步数、② 剩余期限 `deadline`、③ 下游依赖扇出度** 三维联合排序呈交人类；
   3. **严禁静态豁免：** 遵守切片 3 `DEFEATED / STOP`（[`09-slice3`](09-slice3-blind-guardrail-test.zh.md#L13-L18)），绝不宣称绕过 `SINGLE_KERNEL_TRUST_BOUNDARY`。
-- **立刻修补 `P0-4` 漏洞（[`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py) + [`mirror/thermometer.py`](../../../mirror/thermometer.py)）：** 将 `has_verified_receipt` 升级为校验 `(proposition_match && polarity == Supports && scope_and_unit_aligned && not stale)`，彻底封死「驳回雪蟹模型的回执反而认证无关单行表」的错误路径。
+- **立刻修补 `P0-4` 漏洞（[`mirror/receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py) + [`mirror/thermometer.py`](../../../mirror/thermometer/operational.py)）：** 将 `has_verified_receipt` 升级为校验 `(proposition_match && polarity == Supports && scope_and_unit_aligned && not stale)`，彻底封死「驳回雪蟹模型的回执反而认证无关单行表」的错误路径。
 
 ---
 
@@ -345,7 +345,7 @@ ApplicationRecord (UseId) := {
 - `mirror/native_wen_proposer.py`（Layer 4 `S2` 旁路显影脚本）
 
 **严格绕过现役 5 把仓内硬锁（绝不提前踩线打红 `main`）：**
-1. **`MIR-RRI-2` SHA-256 锁（[`shengsheng_thermometer.py#L52-L60`](../../../mirror/shengsheng_thermometer.py#L52-L60)）：** `mirror_core.py` 与 `action_gate.py` 一字节不动；全部新敞镜能力走 `mirror/native_wen_proposer.py` 与 `receipt_adapters.py` 新增函数。
+1. **`MIR-RRI-2` SHA-256 锁（[`shengsheng_thermometer.py#L52-L60`](../../../mirror/thermometer/shengsheng.py#L52-L60)）：** `mirror_core.py` 与 `action_gate.py` 一字节不动；全部新敞镜能力走 `mirror/native_wen_proposer.py` 与 `receipt_adapters.py` 新增函数。
 2. **桥接台账 & `.wenc` 双源锁（[`cutover_verify.py#L2453-L2502`](../../../wen/scripts/cutover_verify.py#L2453-L2502) & [`verify_bridges.py#L287-L298`](../../../wen/bridges/verify_bridges.py#L287-L298)）：** M0–M2 期间保持 `NativeCorpus.lean`（`8.09 MB`）与 `wen/wen-core/*.wenc` 原封不动；新导出先放 `Kernel0Corpus.lean`，待 `27/27` 桥全过后再在 M2 末**单提交原子切换** `verify_bridges.py`（转读 `FaceId/RootId` 映射）并演练回退。
 3. **`.lean` 落点防火墙（[`cutover_verify.py#L171-L182`](../../../wen/scripts/cutover_verify.py#L171-L182)）：** 单元测试动态编译 Lean 一律写入 `std::env::temp_dir()` 并退出清理，绝不在仓库非法目录落影子 `.lean`（守 `DE-12`）。
 4. **Rust 源码 Lean 锚点门（[`check_anchor_registry.py#L41-L48`](../../../formal/scripts/check_anchor_registry.py#L41-L48)）：** 新 crate 非测试代码注释中所有 `Dao.*` 命名必须 100% 匹配 `formal/Dao/` 实际声明。
@@ -363,7 +363,7 @@ ApplicationRecord (UseId) := {
 | [`daoli-wen-core`](../../../wen/crates/daoli-wen-core/src/lib.rs) (`4,447` LOC) | **`~5%`** (仅 `coalesce` 算法思想) | **严禁 Cargo 依赖！M3 随 `.wenc` 第一批退场** | [`Cargo.toml#L8`](../../../wen/crates/daoli-wen-core/Cargo.toml#L8) 绑死 `kernel-v2`；[`lean_export.rs#L282-L287`](../../../wen/crates/daoli-wen-core/src/lean_export.rs#L282-L287) 泄露封闭定义为 `def` 且丢弃带墙项。只手工抽 `coalesce.rs` 整数公式并补 DAG 去重与显式 `c_drift`。 |
 | [`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/lib.rs) (`9,084` LOC) + `daoli-wen-referee` (`1,575` LOC) | **`0%`** (仅算法对照) | **M0–M2 冻结作对照裁判；M3/表层收敛后退场** | 12 种声明、字符串 `PrecondHeader`、[`StageOpenCert`](../../../wen/crates/daoli-kernel-v2/src/env.rs#L1278-L1328) 浅层 `Pi/App` 假三票全数隔离；永久保留 [`inductive_admission.rs#L375-L403`](../../../wen/crates/daoli-kernel-v2/tests/inductive_admission.rs#L375-L403) 空类型回归测试。 |
 | `daoli-wen4-elab` 第 6 路/骨架、[`daoli-wen4-exec`](../../../wen/history/wen4-archive/daoli-wen4-exec/src/parser.rs)、[`daoli-cgg`](../../../wen/cgg/daoli-cgg/src/sitop_sketch.rs#L731) `prose_normative_s3` | **`0%`** | **彻底隔离绝不流入；`84` 条迁完、`172` 条退计数后退场** | `172/256` 非保真（`DE-27`）与 `368/4,038` `NoOp`（`DE-28`）与 `unmapped_tokens` 清空病灶严禁进原生区；但 `wen4-kernel/`、`wen4-compiler/`、`daoli-wen4-exec` 与初代 WASM 核**本轮冻结守门不退**，待梯子 3/4 级接棒（守 [`KERNEL-0-PLAN §7.3`](../wen-unification/KERNEL-0-PLAN.zh.md#L207)）。 |
-| [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py) + [`thermometer.py`](../../../mirror/thermometer.py) | **`~85%`** | **即刻修复 `P0-4` 后直接承接 `v0.1` 与 Layer 3/4** | 修补 `has_verified_receipt` 只查 `r.verified` 的漏洞，增加命题匹配、极性（`Supports`/`Refutes`）与统计口径/单位核验；`mirror_core.py`/`action_gate.py` 原封不动。 |
+| [`mirror/receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py) + [`thermometer.py`](../../../mirror/thermometer/operational.py) | **`~85%`** | **即刻修复 `P0-4` 后直接承接 `v0.1` 与 Layer 3/4** | 修补 `has_verified_receipt` 只查 `r.verified` 的漏洞，增加命题匹配、极性（`Supports`/`Refutes`）与统计口径/单位核验；`mirror_core.py`/`action_gate.py` 原封不动。 |
 
 ---
 
