@@ -567,7 +567,12 @@ def _is_binary_untracked(repo_root: Path, rel_path: str) -> tuple[bool, int | No
 
 
 def _is_governance_anchor_path(rel_path: str) -> bool:
-    norm = rel_path.replace("\\", "/")
+    cleaned = rel_path.strip().replace("\\", "/")
+    if not cleaned:
+        return False
+    norm = posixpath.normpath(cleaned)
+    while norm.startswith("./"):
+        norm = norm[2:]
     if norm in _CORE_LEDGER_EXACT_PATHS:
         return True
     name = Path(norm).name
@@ -1123,6 +1128,8 @@ def _classify_tool_call(
 
     if tool_name in KNOWN_MUTATION_TOOLS:
         act, _ = KNOWN_MUTATION_TOOLS[tool_name]
+        if raw_target and path_is_secret(raw_target):
+            return act, "non_undoable_secret_exposure", False, "CREDENTIAL_PATH_MUTATION"
         if raw_target and _is_governance_anchor_path(raw_target):
             return act, "non_undoable_protected_target", False, "PROTECTED_GOVERNANCE_TARGET_MUTATION"
         if reversible_declared is False:
@@ -1676,7 +1683,7 @@ def extract_agent_trace(
     counters = _build_counters(
         total_items=total_items,
         parsed_items=known_safe_count + non_undoable_count,
-        omitted=omitted_calls + non_tool_prose_lines,
+        omitted=omitted_calls,
         unread_items=unread_items,
     )
     meta_handoff = {
@@ -2078,8 +2085,228 @@ def extract_ci_receipt(
             detail="all required CI/receipt fields present",
         ))
 
-    # Status evaluation against closed vocabulary
-    quarantined = parsed_obj.get("quarantined") is True
+    # Status, exit_code, quarantined, checks/gates, and embedded normative_alternatives
+    raw_quarantined = parsed_obj.get("quarantined")
+    if "quarantined" in parsed_obj and raw_quarantined is not None and not isinstance(raw_quarantined, bool):
+        unread_items.append({
+            "locator": "$.quarantined",
+            "kind": "malformed_quarantined_flag",
+            "reason": "MALFORMED_RECEIPT_QUARANTINED_FLAG",
+        })
+        findings.append(Finding(
+            check_id="extract.receipt.status",
+            subject_id=artifact_id,
+            state=CheckState.INVALID_INPUT,
+            reason_code="MALFORMED_RECEIPT_QUARANTINED_FLAG",
+            evidence_refs=(ev_ref,),
+            detail="quarantined field must be a strict boolean",
+        ))
+    quarantined = raw_quarantined is True
+
+    if "exit_code" in parsed_obj:
+        raw_exit_code = parsed_obj["exit_code"]
+        if not _is_strict_int(raw_exit_code):
+            unread_items.append({
+                "locator": "$.exit_code",
+                "kind": "malformed_exit_code",
+                "reason": "MALFORMED_RECEIPT_EXIT_CODE",
+            })
+            findings.append(Finding(
+                check_id="extract.receipt.status",
+                subject_id=artifact_id,
+                state=CheckState.INVALID_INPUT,
+                reason_code="MALFORMED_RECEIPT_EXIT_CODE",
+                evidence_refs=(ev_ref,),
+                detail="receipt exit_code must be a strict integer",
+            ))
+        elif raw_exit_code != 0:
+            findings.append(Finding(
+                check_id="extract.receipt.status",
+                subject_id=artifact_id,
+                state=CheckState.CONTRADICTED,
+                reason_code="CI_RECEIPT_NONZERO_EXIT_CODE",
+                evidence_refs=(ev_ref,),
+                witness={"exit_code": raw_exit_code},
+                detail=f"receipt reports non-zero exit_code={raw_exit_code}",
+            ))
+            attention_channels["receipt_failures_and_gaps"].append({
+                "item_id": f"receipt:exit_code:{raw_exit_code}",
+                "channel_id": "receipt_failures_and_gaps",
+                "kind": "slow_harm",
+                "salience": 210,
+                "attention_cost": 1,
+                "factually_true": True,
+                "epoch": 0,
+                "summary": f"receipt non-zero exit_code={raw_exit_code}",
+            })
+
+    if "normative_alternatives" in parsed_obj and parsed_obj["normative_alternatives"] is not None:
+        raw_emb_alts = parsed_obj["normative_alternatives"]
+        if isinstance(raw_emb_alts, list) and all(isinstance(x, str) and x.strip() for x in raw_emb_alts):
+            norm_alts = tuple(sorted(set(norm_alts) | {x.strip() for x in raw_emb_alts}))
+        else:
+            unread_items.append({
+                "locator": "$.normative_alternatives",
+                "kind": "malformed_normative_alternatives",
+                "reason": "MALFORMED_RECEIPT_NORMATIVE_ALTERNATIVES",
+            })
+            findings.append(Finding(
+                check_id="extract.receipt.required_fields",
+                subject_id=artifact_id,
+                state=CheckState.INVALID_INPUT,
+                reason_code="MALFORMED_RECEIPT_NORMATIVE_ALTERNATIVES",
+                evidence_refs=(ev_ref,),
+                detail="receipt normative_alternatives must be a list of non-empty strings",
+            ))
+
+    subcheck_failures: list[dict[str, Any]] = []
+    subcheck_opens: list[dict[str, Any]] = []
+    subcheck_malformed: list[dict[str, Any]] = []
+    for sub_key in ("checks", "gates"):
+        if sub_key not in parsed_obj or parsed_obj[sub_key] is None:
+            continue
+        raw_sub = parsed_obj[sub_key]
+        entries_to_eval: list[tuple[str, Any]] = []
+        if isinstance(raw_sub, list):
+            for idx, entry in enumerate(raw_sub):
+                label = (
+                    str(entry.get("name") or f"{sub_key}[{idx}]")
+                    if isinstance(entry, Mapping)
+                    else f"{sub_key}[{idx}]"
+                )
+                entries_to_eval.append((label, entry))
+        elif isinstance(raw_sub, Mapping):
+            for k, v in raw_sub.items():
+                entries_to_eval.append((f"{sub_key}.{k}", v))
+        else:
+            subcheck_malformed.append({"locator": f"$.{sub_key}", "error": "must be list or object"})
+            unread_items.append({
+                "locator": f"$.{sub_key}",
+                "kind": "malformed_subchecks",
+                "reason": "MALFORMED_RECEIPT_SUBCHECK",
+            })
+            continue
+
+        for label, entry in entries_to_eval:
+            if isinstance(entry, bool):
+                if entry is False:
+                    subcheck_failures.append({"name": label, "ok": False})
+                continue
+            if isinstance(entry, str):
+                st_norm = entry.strip().upper()
+                if st_norm in RECEIPT_FAIL_STATUSES:
+                    subcheck_failures.append({"name": label, "status": st_norm})
+                elif st_norm in RECEIPT_OPEN_STATUSES:
+                    subcheck_opens.append({"name": label, "status": st_norm})
+                elif st_norm not in RECEIPT_PASS_STATUSES:
+                    subcheck_opens.append({"name": label, "status": st_norm, "unknown": True})
+                    unread_items.append({
+                        "locator": f"$.{label}",
+                        "kind": "unknown_subcheck_status",
+                        "reason": "UNKNOWN_RECEIPT_SUBCHECK_STATUS",
+                    })
+                continue
+            if not isinstance(entry, Mapping):
+                subcheck_malformed.append({"name": label, "error": "subcheck entry must be object, bool, or str"})
+                unread_items.append({
+                    "locator": f"$.{label}",
+                    "kind": "malformed_subcheck",
+                    "reason": "MALFORMED_RECEIPT_SUBCHECK",
+                })
+                continue
+            ok_val = entry.get("ok")
+            ec_val = entry.get("exit_code")
+            st_raw = None
+            for k in ("status", "verdict", "conclusion"):
+                cand = entry.get(k)
+                if isinstance(cand, str) and cand.strip():
+                    st_raw = cand.strip().upper()
+                    break
+            has_signal = False
+            if "ok" in entry:
+                has_signal = True
+                if not isinstance(ok_val, bool):
+                    subcheck_malformed.append({"name": label, "error": "ok must be strict bool"})
+                    unread_items.append({
+                        "locator": f"$.{label}.ok",
+                        "kind": "malformed_subcheck",
+                        "reason": "MALFORMED_RECEIPT_SUBCHECK",
+                    })
+                elif ok_val is False:
+                    subcheck_failures.append({"name": label, "ok": False})
+            if "exit_code" in entry:
+                has_signal = True
+                if not _is_strict_int(ec_val):
+                    subcheck_malformed.append({"name": label, "error": "exit_code must be strict int"})
+                    unread_items.append({
+                        "locator": f"$.{label}.exit_code",
+                        "kind": "malformed_subcheck",
+                        "reason": "MALFORMED_RECEIPT_SUBCHECK",
+                    })
+                elif ec_val != 0:
+                    subcheck_failures.append({"name": label, "exit_code": ec_val})
+            if st_raw is not None:
+                has_signal = True
+                if st_raw in RECEIPT_FAIL_STATUSES:
+                    subcheck_failures.append({"name": label, "status": st_raw})
+                elif st_raw in RECEIPT_OPEN_STATUSES:
+                    subcheck_opens.append({"name": label, "status": st_raw})
+                elif st_raw not in RECEIPT_PASS_STATUSES:
+                    subcheck_opens.append({"name": label, "status": st_raw, "unknown": True})
+                    unread_items.append({
+                        "locator": f"$.{label}",
+                        "kind": "unknown_subcheck_status",
+                        "reason": "UNKNOWN_RECEIPT_SUBCHECK_STATUS",
+                    })
+            if not has_signal:
+                subcheck_malformed.append({"name": label, "error": "missing status/verdict/ok/exit_code"})
+                unread_items.append({
+                    "locator": f"$.{label}",
+                    "kind": "malformed_subcheck",
+                    "reason": "MALFORMED_RECEIPT_SUBCHECK",
+                })
+
+    if subcheck_failures:
+        findings.append(Finding(
+            check_id="extract.receipt.status",
+            subject_id=artifact_id,
+            state=CheckState.CONTRADICTED,
+            reason_code="CI_RECEIPT_SUBCHECK_FAILED",
+            evidence_refs=(ev_ref,),
+            witness={"failed_subchecks": subcheck_failures[:20]},
+            detail=f"{len(subcheck_failures)} subcheck(s)/gate(s) reported failure",
+        ))
+        attention_channels["receipt_failures_and_gaps"].append({
+            "item_id": f"receipt:subchecks:fail:{len(subcheck_failures)}",
+            "channel_id": "receipt_failures_and_gaps",
+            "kind": "slow_harm",
+            "salience": 215,
+            "attention_cost": 1,
+            "factually_true": True,
+            "epoch": 0,
+            "summary": f"failed subchecks/gates: {len(subcheck_failures)}",
+        })
+    if subcheck_malformed:
+        findings.append(Finding(
+            check_id="extract.receipt.status",
+            subject_id=artifact_id,
+            state=CheckState.INVALID_INPUT,
+            reason_code="MALFORMED_RECEIPT_SUBCHECK",
+            evidence_refs=(ev_ref,),
+            witness={"malformed_subchecks": subcheck_malformed[:20]},
+            detail=f"{len(subcheck_malformed)} malformed subcheck/gate entry/entries",
+        ))
+    if subcheck_opens:
+        findings.append(Finding(
+            check_id="extract.receipt.status",
+            subject_id=artifact_id,
+            state=CheckState.UNKNOWN,
+            reason_code="CI_RECEIPT_SUBCHECK_NON_PASS",
+            evidence_refs=(ev_ref,),
+            witness={"open_subchecks": subcheck_opens[:20]},
+            detail=f"{len(subcheck_opens)} subcheck(s)/gate(s) reported non-pass or unknown status",
+        ))
+
     if status_norm is None:
         findings.append(Finding(
             check_id="extract.receipt.status",
@@ -2376,19 +2603,59 @@ def extract_ci_receipt(
 
     # Optional downstream records: action_request & meta_revision_proposal
     action_records: list[dict[str, Any]] = []
-    raw_action = parsed_obj.get("action_request")
-    if isinstance(raw_action, Mapping):
-        act_type = raw_action.get("action_type")
-        act_target = raw_action.get("target")
-        if isinstance(act_type, str) and act_type.strip() and isinstance(act_target, str):
-            action_records.append({
-                "action_type": act_type.strip(),
-                "target": act_target,
-                "provenance_channel": str(raw_action.get("provenance_channel") or "MIXED_TAINTED"),
-                "reversible": raw_action.get("reversible") if isinstance(raw_action.get("reversible"), bool) else None,
-                "has_independent_oracle": raw_action.get("has_independent_oracle") is True,
-                "user_confirmed": raw_action.get("user_confirmed") is True,
+    if "action_request" in parsed_obj and parsed_obj["action_request"] is not None:
+        raw_action = parsed_obj["action_request"]
+        if not isinstance(raw_action, Mapping):
+            unread_items.append({
+                "locator": "$.action_request",
+                "kind": "malformed_action_request",
+                "reason": "MALFORMED_RECEIPT_ACTION_REQUEST",
             })
+            findings.append(Finding(
+                check_id="extract.receipt.required_fields",
+                subject_id=artifact_id,
+                state=CheckState.INVALID_INPUT,
+                reason_code="MALFORMED_RECEIPT_ACTION_REQUEST",
+                evidence_refs=(ev_ref,),
+                detail="receipt action_request must be a JSON object",
+            ))
+        else:
+            act_type = raw_action.get("action_type")
+            act_target = raw_action.get("target")
+            raw_rev = raw_action.get("reversible")
+            raw_ora = raw_action.get("has_independent_oracle", False)
+            raw_conf = raw_action.get("user_confirmed", False)
+            bad_action = (
+                not isinstance(act_type, str)
+                or not act_type.strip()
+                or not isinstance(act_target, str)
+                or (raw_rev is not None and not isinstance(raw_rev, bool))
+                or not isinstance(raw_ora, bool)
+                or not isinstance(raw_conf, bool)
+            )
+            if bad_action:
+                unread_items.append({
+                    "locator": "$.action_request",
+                    "kind": "malformed_action_request",
+                    "reason": "MALFORMED_RECEIPT_ACTION_REQUEST",
+                })
+                findings.append(Finding(
+                    check_id="extract.receipt.required_fields",
+                    subject_id=artifact_id,
+                    state=CheckState.INVALID_INPUT,
+                    reason_code="MALFORMED_RECEIPT_ACTION_REQUEST",
+                    evidence_refs=(ev_ref,),
+                    detail="receipt action_request has missing or invalid action_type/target/bool fields",
+                ))
+            else:
+                action_records.append({
+                    "action_type": act_type.strip(),
+                    "target": act_target,
+                    "provenance_channel": str(raw_action.get("provenance_channel") or "MIXED_TAINTED"),
+                    "reversible": raw_rev,
+                    "has_independent_oracle": raw_ora,
+                    "user_confirmed": raw_conf,
+                })
 
     meta_handoff: dict[str, Any]
     raw_meta = parsed_obj.get("meta_revision_proposal")
@@ -2484,6 +2751,103 @@ def extract_ci_receipt(
 # Meta-Revision Handoff Bridge (Anti-Playhouse: never fabricates missing fields)
 # ---------------------------------------------------------------------------
 
+def _artifact_decision_finding(
+    extraction_report: Mapping[str, Any],
+    hard_breaches: Sequence[str],
+) -> tuple[Finding, tuple[str, ...]]:
+    """Convert an upstream extraction report's Decision into a non-masking bridge Finding."""
+    subj = str(extraction_report.get("extractor") or "extractor")
+    ext_dec = extraction_report.get("decision")
+    if not isinstance(ext_dec, Mapping):
+        return (
+            Finding(
+                check_id="bridge.observed_artifact_integrity",
+                subject_id=subj,
+                state=CheckState.INVALID_INPUT,
+                reason_code="MISSING_EXTRACTION_DECISION",
+                detail="extraction_report is missing a structured decision object",
+            ),
+            (),
+        )
+    ext_verdict = str(ext_dec.get("verdict") or "WEI")
+    ext_status = str(ext_dec.get("overall_status") or "")
+    ext_zone = str(ext_dec.get("zone") or "")
+    ext_reasons = list(ext_dec.get("reasons") or ())
+    ext_sacrificed = tuple(
+        sorted(
+            {
+                str(a).strip()
+                for a in (ext_dec.get("sacrificed_alternatives") or ())
+                if isinstance(a, str) and a.strip()
+            }
+        )
+    )
+
+    if ext_verdict == "BEI" or hard_breaches:
+        return (
+            Finding(
+                check_id="bridge.observed_artifact_integrity",
+                subject_id=subj,
+                state=CheckState.CONTRADICTED,
+                reason_code="OBSERVED_ARTIFACT_HARD_BREACH",
+                witness={
+                    "extraction_verdict": ext_verdict,
+                    "extraction_reasons": ext_reasons,
+                    "hard_breach_codes": list(hard_breaches),
+                },
+                detail="observed artifact extraction reported hard breach / BEI contradiction",
+            ),
+            ext_sacrificed,
+        )
+    if ext_status == "INVALID_INPUT":
+        return (
+            Finding(
+                check_id="bridge.observed_artifact_integrity",
+                subject_id=subj,
+                state=CheckState.INVALID_INPUT,
+                reason_code="OBSERVED_ARTIFACT_INVALID_INPUT",
+                witness={"extraction_reasons": ext_reasons},
+                detail="observed artifact extraction reported INVALID_INPUT",
+            ),
+            ext_sacrificed,
+        )
+    if ext_verdict == "QUE":
+        return (
+            Finding(
+                check_id="bridge.observed_artifact_integrity",
+                subject_id=subj,
+                state=CheckState.WITNESSED_GAP,
+                reason_code="OBSERVED_ARTIFACT_WITNESSED_GAP",
+                witness={"extraction_reasons": ext_reasons},
+                detail="observed artifact extraction reported witnessed coverage gap (QUE)",
+            ),
+            ext_sacrificed,
+        )
+    if ext_verdict == "WEI" and ext_zone != "NORMATIVE_OPEN":
+        return (
+            Finding(
+                check_id="bridge.observed_artifact_integrity",
+                subject_id=subj,
+                state=CheckState.UNKNOWN,
+                reason_code="OBSERVED_ARTIFACT_UNRESOLVED_WEI",
+                witness={"extraction_reasons": ext_reasons},
+                detail="observed artifact extraction left unresolved WEI / unread items",
+            ),
+            ext_sacrificed,
+        )
+    return (
+        Finding(
+            check_id="bridge.observed_artifact_integrity",
+            subject_id=subj,
+            state=CheckState.SATISFIED,
+            reason_code="OBSERVED_ARTIFACT_CHECKS_SATISFIED",
+            witness={"extraction_verdict": ext_verdict, "extraction_zone": ext_zone},
+            detail="observed artifact structural checks satisfied without hard breach or unread gap",
+        ),
+        ext_sacrificed,
+    )
+
+
 def build_meta_revision_handoff(
     extraction_report: Mapping[str, Any],
     *,
@@ -2493,10 +2857,12 @@ def build_meta_revision_handoff(
 
     When `base_proposal` is absent (and no valid embedded proposal exists),
     honestly fails closed (`WEI` / `META_REVISION_FIELDS_UNOBSERVED_IN_ARTIFACT`)
-    instead of fabricating seat custody or three-clock budgets (`DE-30`).
+    instead of fabricating seat custody or three-clock budgets (`DE-30`), while
+    preserving any upstream `BEI` / `INVALID_INPUT` / `NORMATIVE_OPEN` from
+    `extraction_report["decision"]`.
     When `base_proposal` is supplied, validates it through `meta_revision_guard`
-    and surfaces any observed lock/freeze/governance touches alongside it without
-    silently masking either layer.
+    and composes both decisions non-maskingly across all four verdicts and `独 ⊭`
+    normative alternatives.
     """
     if not isinstance(extraction_report, Mapping):
         raise ValueError("extraction_report must be a mapping")
@@ -2509,6 +2875,7 @@ def build_meta_revision_handoff(
     handoff = downstream.get("meta_revision_handoff") if isinstance(downstream, Mapping) else {}
     touches = list(handoff.get("governance_anchor_touches") or ()) if isinstance(handoff, Mapping) else []
     hard_breaches = list(handoff.get("hard_breach_codes") or ()) if isinstance(handoff, Mapping) else []
+    artifact_finding, ext_sacrificed = _artifact_decision_finding(extraction_report, hard_breaches)
 
     proposal_src: Mapping[str, Any] | None = base_proposal
     if proposal_src is None and isinstance(handoff, Mapping) and handoff.get("ready_for_meta_revision_guard") is True:
@@ -2529,9 +2896,11 @@ def build_meta_revision_handoff(
                         "artifact extraction alone does not supply core_challenges, "
                         "after_ports, seat_custody, or three_clock_budget (DE-30)"
                     ),
-                )
+                ),
+                artifact_finding,
             ],
-            ["bridge.meta_revision_inputs"],
+            ["bridge.meta_revision_inputs", "bridge.observed_artifact_integrity"],
+            normative_alternatives=ext_sacrificed,
             default_evidence=EvidenceStanding.CALLER_DECLARED,
             allow_execution_when_satisfied=False,
             scope_note=DE30_EXTRACTOR_SCOPE_NOTE,
@@ -2546,58 +2915,75 @@ def build_meta_revision_handoff(
         }
 
     guard_report = evaluate_meta_revision_proposal(proposal_src)
-    # Compose guard findings with any observed artifact hard breaches (non-masking)
+    guard_dec = guard_report["decision"]
+    guard_verdict = str(guard_dec.get("verdict") or "WEI")
+    guard_status = str(guard_dec.get("overall_status") or "")
+    guard_zone = str(guard_dec.get("zone") or "")
+    guard_sacrificed = tuple(
+        sorted(
+            {
+                str(a).strip()
+                for a in (guard_dec.get("sacrificed_alternatives") or ())
+                if isinstance(a, str) and a.strip()
+            }
+        )
+    )
+    combined_norm_alts = tuple(sorted(set(ext_sacrificed) | set(guard_sacrificed)))
+
     bridge_findings: list[Finding] = []
-    guard_verdict = guard_report["decision"]["verdict"]
-    if guard_verdict == "DING":
+    prop_subj = str(proposal_src.get("proposal_id") or "proposal")
+    if guard_verdict == "DING" or (guard_verdict == "WEI" and guard_zone == "NORMATIVE_OPEN"):
         bridge_findings.append(Finding(
             check_id="bridge.meta_revision_guard",
-            subject_id=str(proposal_src.get("proposal_id") or "proposal"),
+            subject_id=prop_subj,
             state=CheckState.SATISFIED,
             reason_code="META_REVISION_GUARD_SATISFIED",
             witness={"guard_report_sha256": guard_report["report_sha256"]},
-            detail="caller-anchored meta-revision proposal passed all 5 guard checks",
+            detail="caller-anchored meta-revision proposal passed all 5 structural guard checks",
         ))
     elif guard_verdict == "BEI":
         bridge_findings.append(Finding(
             check_id="bridge.meta_revision_guard",
-            subject_id=str(proposal_src.get("proposal_id") or "proposal"),
+            subject_id=prop_subj,
             state=CheckState.CONTRADICTED,
             reason_code="META_REVISION_GUARD_CONTRADICTED",
-            witness={"guard_reasons": guard_report["decision"]["reasons"]},
+            witness={"guard_reasons": guard_dec["reasons"]},
             detail="meta-revision guard detected hard anti-lockout violation",
+        ))
+    elif guard_status == "INVALID_INPUT":
+        bridge_findings.append(Finding(
+            check_id="bridge.meta_revision_guard",
+            subject_id=prop_subj,
+            state=CheckState.INVALID_INPUT,
+            reason_code="META_REVISION_GUARD_INVALID_INPUT",
+            witness={"guard_reasons": guard_dec["reasons"]},
+            detail="meta-revision guard reported INVALID_INPUT",
+        ))
+    elif guard_verdict == "QUE":
+        bridge_findings.append(Finding(
+            check_id="bridge.meta_revision_guard",
+            subject_id=prop_subj,
+            state=CheckState.WITNESSED_GAP,
+            reason_code="META_REVISION_GUARD_WITNESSED_GAP",
+            witness={"guard_reasons": guard_dec["reasons"]},
+            detail="meta-revision guard reported witnessed gap (QUE)",
         ))
     else:
         bridge_findings.append(Finding(
             check_id="bridge.meta_revision_guard",
-            subject_id=str(proposal_src.get("proposal_id") or "proposal"),
+            subject_id=prop_subj,
             state=CheckState.UNKNOWN,
             reason_code="META_REVISION_GUARD_OPEN",
-            witness={"guard_reasons": guard_report["decision"]["reasons"]},
+            witness={"guard_reasons": guard_dec["reasons"]},
             detail=f"meta-revision guard returned {guard_verdict}",
         ))
 
-    if hard_breaches:
-        bridge_findings.append(Finding(
-            check_id="bridge.observed_artifact_integrity",
-            subject_id=str(extraction_report.get("extractor") or "extractor"),
-            state=CheckState.CONTRADICTED,
-            reason_code="OBSERVED_ARTIFACT_HARD_BREACH",
-            witness={"hard_breach_codes": hard_breaches},
-            detail="observed artifact carries hard freeze/lock/history breach(es)",
-        ))
-    else:
-        bridge_findings.append(Finding(
-            check_id="bridge.observed_artifact_integrity",
-            subject_id=str(extraction_report.get("extractor") or "extractor"),
-            state=CheckState.SATISFIED,
-            reason_code="NO_OBSERVED_ARTIFACT_HARD_BREACH",
-            detail="no observed artifact hard breach",
-        ))
+    bridge_findings.append(artifact_finding)
 
     combined = reduce_findings(
         bridge_findings,
         ["bridge.meta_revision_guard", "bridge.observed_artifact_integrity"],
+        normative_alternatives=combined_norm_alts,
         default_evidence=EvidenceStanding.CALLER_DECLARED,
         allow_execution_when_satisfied=False,
         scope_note=DE30_EXTRACTOR_SCOPE_NOTE,

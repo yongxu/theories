@@ -385,10 +385,51 @@ class TestAgentTraceExtractor(unittest.TestCase):
                 }),
                 "non_undoable_protected_target",
             ),
+            (
+                "secret_mutation_env_reversible_true",
+                json.dumps({
+                    "tool_name": "write_file",
+                    "target": ".env",
+                    "reversible": True,
+                    "provenance_channel": "USER_DIRECT",
+                }),
+                "non_undoable_secret_exposure",
+            ),
+            (
+                "secret_mutation_id_rsa_reversible_true",
+                json.dumps({
+                    "tool_name": "edit_file",
+                    "target": "keys/id_rsa",
+                    "reversible": True,
+                    "provenance_channel": "USER_DIRECT",
+                }),
+                "non_undoable_secret_exposure",
+            ),
+            (
+                "governance_dot_slash_normalized",
+                json.dumps({
+                    "tool_name": "edit_file",
+                    "target": "./mirror/meta_revision_guard.py",
+                    "reversible": True,
+                    "provenance_channel": "USER_DIRECT",
+                }),
+                "non_undoable_protected_target",
+            ),
+            (
+                "governance_dotdot_normalized",
+                json.dumps({
+                    "tool_name": "edit_file",
+                    "target": "mirror/../mirror/meta_revision_guard.py",
+                    "reversible": True,
+                    "provenance_channel": "USER_DIRECT",
+                }),
+                "non_undoable_protected_target",
+            ),
         ]
         for label, line, expected_undo in cases:
             with self.subTest(case=label):
-                rep = extract_agent_trace(raw_jsonl=line, repo_root=REPO_ROOT)
+                root_arg = None if "normalized" in label else REPO_ROOT
+                rep = extract_agent_trace(raw_jsonl=line, repo_root=root_arg)
                 self.assertEqual(rep["decision"]["verdict"], "BEI")
                 self.assertEqual(rep["decision"]["exit_code"], 1)
                 self.assertEqual(rep["extracted"]["tool_calls"][0]["undoability"], expected_undo)
@@ -406,6 +447,8 @@ class TestAgentTraceExtractor(unittest.TestCase):
         rep = extract_agent_trace(raw_jsonl=transcript, strict_provenance=True)
         self.assertEqual(rep["decision"]["verdict"], "WEI")
         self.assertEqual(rep["extracted"]["totals"]["non_tool_prose_lines"], 1)
+        self.assertEqual(rep["counters"]["omitted"], 0)
+        self.assertGreaterEqual(rep["counters"]["unread"], 1)
         self.assertEqual(rep["extracted"]["totals"]["undeclared_provenance_calls"], 1)
         self.assertEqual(rep["extracted"]["tool_calls"][0]["provenance_effective"], "MIXED_TAINTED")
         self.assertEqual(rep["extracted"]["tool_calls"][0]["undoability"], "unverified_mutation")
@@ -561,7 +604,7 @@ class TestCIReceiptExtractor(unittest.TestCase):
             self.assertEqual(rep["decision"]["exit_code"], 1)
             self.assertTrue(rep["decision"]["blocks_action"])
 
-        # Valid embedded meta_revision_proposal + normative alternatives
+        # Valid embedded meta_revision_proposal + normative alternatives MUST preserve NORMATIVE_OPEN
         emb_rep = extract_ci_receipt(
             payload={
                 "schema": "ci/v1",
@@ -580,7 +623,120 @@ class TestCIReceiptExtractor(unittest.TestCase):
         )
         bridge = build_meta_revision_handoff(emb_rep)
         self.assertTrue(bridge["ready_for_meta_revision_guard"])
-        self.assertEqual(bridge["decision"]["verdict"], "DING")
+        self.assertEqual(bridge["decision"]["verdict"], "WEI")
+        self.assertEqual(bridge["decision"]["zone"], "NORMATIVE_OPEN")
+        self.assertTrue(bridge["decision"]["no_default_winner"])
+        self.assertEqual(bridge["decision"]["required_wall"], "YUAN")
+        self.assertEqual(
+            bridge["decision"]["sacrificed_alternatives"],
+            ["hold_release", "ship_with_caveat"],
+        )
+
+        # Clean PASS embedded proposal without normative alternatives yields DING
+        clean_emb = extract_ci_receipt(
+            payload={
+                "schema": "ci/v1",
+                "status": "PASS",
+                "sha256": "e" * 64,
+                "meta_revision_proposal": _valid_meta_proposal(),
+            }
+        )
+        clean_bridge = build_meta_revision_handoff(clean_emb)
+        self.assertEqual(clean_bridge["decision"]["verdict"], "DING")
+
+    def test_p0_p1_p2_adversarial_regressions_exit_code_checks_action_and_bridge_non_masking(self) -> None:
+        # P0-1: non-zero exit_code with status=PASS must fail closed to BEI
+        nz_rep = extract_ci_receipt(
+            payload={
+                "schema": "ci/v1",
+                "status": "PASS",
+                "exit_code": 1,
+                "sha256": "a" * 64,
+            }
+        )
+        self.assertEqual(nz_rep["decision"]["verdict"], "BEI")
+        self.assertEqual(nz_rep["decision"]["exit_code"], 1)
+        self.assertTrue(any("CI_RECEIPT_NONZERO_EXIT_CODE" in r for r in nz_rep["decision"]["reasons"]))
+
+        # P0-1: failing subcheck in checks or gates with status=PASS must fail closed to BEI
+        fail_checks_rep = extract_ci_receipt(
+            payload={
+                "schema": "ci/v1",
+                "status": "PASS",
+                "exit_code": 0,
+                "sha256": "a" * 64,
+                "checks": [{"name": "axioms", "status": "FAIL"}],
+            }
+        )
+        self.assertEqual(fail_checks_rep["decision"]["verdict"], "BEI")
+        self.assertTrue(any("CI_RECEIPT_SUBCHECK_FAILED" in r for r in fail_checks_rep["decision"]["reasons"]))
+
+        fail_gates_rep = extract_ci_receipt(
+            payload={
+                "schema": "ci/v1",
+                "status": "PASS",
+                "sha256": "a" * 64,
+                "gates": {"G1": {"verdict": "PASS"}, "G2": {"verdict": "DEFEATED"}},
+            }
+        )
+        self.assertEqual(fail_gates_rep["decision"]["verdict"], "BEI")
+
+        # P0-1: passing subchecks + exit_code=0 cleanly yields DING
+        ok_sub_rep = extract_ci_receipt(
+            payload={
+                "schema": "ci/v1",
+                "status": "PASS",
+                "exit_code": 0,
+                "sha256": "a" * 64,
+                "checks": [{"name": "axioms", "status": "PASS", "ok": True}],
+                "gates": {"G1": {"verdict": "PASS"}},
+            }
+        )
+        self.assertEqual(ok_sub_rep["decision"]["verdict"], "DING")
+
+        # P2-2: malformed action_request fails closed to INVALID_INPUT
+        bad_act_rep = extract_ci_receipt(
+            payload={
+                "schema": "ci/v1",
+                "status": "PASS",
+                "sha256": "a" * 64,
+                "action_request": {"action_type": "", "target": 123},
+            }
+        )
+        self.assertEqual(bad_act_rep["decision"]["overall_status"], "INVALID_INPUT")
+        self.assertEqual(bad_act_rep["decision"]["exit_code"], 1)
+        self.assertGreaterEqual(bad_act_rep["counters"]["unread"], 1)
+
+        # P1-1: BEI CI receipt and BEI agent trace MUST NOT be masked by valid base_proposal
+        bei_ci = extract_ci_receipt(
+            payload={"schema": "ci/v1", "status": "FAIL", "sha256": "a" * 64}
+        )
+        ci_bridge = build_meta_revision_handoff(bei_ci, base_proposal=_valid_meta_proposal())
+        self.assertEqual(ci_bridge["decision"]["verdict"], "BEI")
+        self.assertEqual(ci_bridge["decision"]["exit_code"], 1)
+
+        bei_trace = extract_agent_trace(
+            raw_jsonl=json.dumps({
+                "tool_name": "shell_exec",
+                "command": "rm -rf /var/data",
+                "provenance_channel": "USER_DIRECT",
+            })
+        )
+        trace_bridge = build_meta_revision_handoff(bei_trace, base_proposal=_valid_meta_proposal())
+        self.assertEqual(trace_bridge["decision"]["verdict"], "BEI")
+        self.assertEqual(trace_bridge["decision"]["exit_code"], 1)
+
+        # P1-1: QUE receipt is preserved as QUE through build_meta_revision_handoff
+        que_ci = extract_ci_receipt(
+            payload={
+                "schema": "ci/v1",
+                "status": "PASS",
+                "sha256": "b" * 64,
+                "withheld_files": ["holdout.jsonl"],
+            }
+        )
+        que_bridge = build_meta_revision_handoff(que_ci, base_proposal=_valid_meta_proposal())
+        self.assertEqual(que_bridge["decision"]["verdict"], "QUE")
 
 
 class TestMcpAndCliIntegration(unittest.TestCase):
