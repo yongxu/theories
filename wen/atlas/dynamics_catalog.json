@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 344,
+  "total_leaf_modules": 349,
   "modules": [
     "Dao.Alignment.Bridges.GenesisMechanismBridge",
     "Dao.Alignment.Bridges.Mechanistic",
@@ -23,6 +23,7 @@
     "Dao.Alignment.Quantitative.NonConcentratedAuditors",
     "Dao.Alignment.Quantitative.ProjectedReport",
     "Dao.Alignment.Quantitative.ReflectiveAgency",
+    "Dao.Alignment.Quantitative.SafeguardAuditWalls",
     "Dao.Alignment.Quarantined.ChangeEvidence",
     "Dao.Alignment.Quarantined.FormedSwitch",
     "Dao.Alignment.Quarantined.HiddenWiring",
@@ -122,6 +123,7 @@
     "Dao.Alignment.Theory.VoluntaryRelease",
     "Dao.Alignment.Theory.VortexAndRepair",
     "Dao.Analysis.Decision.ActionValue",
+    "Dao.Analysis.Decision.AdversarialViabilityGames",
     "Dao.Analysis.Decision.BeliefSynthesis",
     "Dao.Analysis.Decision.BelievableWords",
     "Dao.Analysis.Decision.Blackwell",
@@ -163,6 +165,7 @@
     "Dao.Analysis.Dynamics.WalkFeedback",
     "Dao.Analysis.Dynamics.WillemsDissipative",
     "Dao.Analysis.Geometry.BaseNorm",
+    "Dao.Analysis.Geometry.CoboundaryLocalTesting",
     "Dao.Analysis.Geometry.EuclideanProjection",
     "Dao.Analysis.Geometry.QuantumExactSlice",
     "Dao.Analysis.Geometry.RenouNetwork",
@@ -180,6 +183,7 @@
     "Dao.Analysis.Probability.CorrelatedPreparation",
     "Dao.Analysis.Probability.CountEvidence",
     "Dao.Analysis.Probability.Divergences",
+    "Dao.Analysis.Probability.NoisyHandoffThreshold",
     "Dao.Analysis.Probability.PreparationOverlap",
     "Dao.Analysis.Probability.QuantitativeOntologyBoundary",
     "Dao.Analysis.Probability.RateDistortion",
@@ -333,6 +337,7 @@
     "Dao.Learning.Discrete.OpenCompositionalGenesis",
     "Dao.Learning.Discrete.RelationalGenesis",
     "Dao.Learning.Neural.AttentionAndICL",
+    "Dao.Learning.Neural.BoundedMemorySampleWall",
     "Dao.Learning.Neural.CompressionAndGrokking",
     "Dao.Learning.Neural.CompressionBridge",
     "Dao.Learning.Neural.EoSConeProjection",
@@ -6370,6 +6375,113 @@
       "pillar": "P3",
       "wall": "W2",
       "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-064",
+      "rank": "Alignment",
+      "family": "06_governance_timing_harmony",
+      "title": "加密护栏审计四壁：探针提取、审查遗漏、事后滞后与披露边界",
+      "summary": "Proves four structural walls that persist even under cryptographically sound safeguard proofs (CredSound): adaptive black-box threshold extraction and orthogonal evasion (blackBoxThresholdExtraction, adaptiveProbeEvasionPrefixSplit), unverifiable hidden safeguards (hiddenSafeguardUnverifiablePrefixSplit), selective proof-board censoring vs. complete batch commitment (selectiveDropBoardBlindsClient, completeBatchCommitmentBreaksCensoring), post-hoc proof lag vs. pre-release gating (postHocProofLagCannotBlockRelease, preReleaseSafetyAndLivenessIff), and disclosure stance under-determination (safeguardDisclosureParamIndep).",
+      "modules": [
+        "Dao.Alignment.Quantitative.SafeguardAuditWalls"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Quantitative.SafeguardAuditWalls.blackBoxThresholdExtraction",
+        "Dao.Alignment.Quantitative.SafeguardAuditWalls.adaptiveProbeEvasionPrefixSplit",
+        "Dao.Alignment.Quantitative.SafeguardAuditWalls.hiddenSafeguardUnverifiablePrefixSplit",
+        "Dao.Alignment.Quantitative.SafeguardAuditWalls.selectiveDropBoardBlindsClient",
+        "Dao.Alignment.Quantitative.SafeguardAuditWalls.completeBatchCommitmentBreaksCensoring",
+        "Dao.Alignment.Quantitative.SafeguardAuditWalls.postHocProofLagCannotBlockRelease",
+        "Dao.Alignment.Quantitative.SafeguardAuditWalls.preReleaseSafetyAndLivenessIff",
+        "Dao.Alignment.Quantitative.SafeguardAuditWalls.safeguardDisclosureParamIndep"
+      ],
+      "pillar": "P4",
+      "wall": "W2",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-042",
+      "rank": "Analysis",
+      "family": "03_dissipation_viability",
+      "title": "对抗存续博弈、平均收益漂移与并行重复衰减间隙",
+      "summary": "Formalizes two-player infinite-horizon adversarial viability kernels (AdvViable), proving positional memoryless strategy sufficiency (positionalStrategySufficientForViabilityGame, positionalIffHistoryViability), negative mean-payoff finite-horizon ruin (negativeMeanPayoffRuinBound), and independent parallel repetition exponential decay contrasted with correlated CHSH-style breaks (independentParallelRepetitionDecay, chshLocalBoundVsCorrelatedBreak).",
+      "modules": [
+        "Dao.Analysis.Decision.AdversarialViabilityGames"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Decision.AdversarialViabilityGames.AdvViable",
+        "Dao.Analysis.Decision.AdversarialViabilityGames.positionalStrategySufficientForViabilityGame",
+        "Dao.Analysis.Decision.AdversarialViabilityGames.positionalIffHistoryViability",
+        "Dao.Analysis.Decision.AdversarialViabilityGames.negativeMeanPayoffRuinBound",
+        "Dao.Analysis.Decision.AdversarialViabilityGames.independentParallelRepetitionDecay",
+        "Dao.Analysis.Decision.AdversarialViabilityGames.chshLocalBoundVsCorrelatedBreak"
+      ],
+      "pillar": "P2",
+      "wall": "W2",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-043",
+      "rank": "Analysis",
+      "family": "04_boundary_gluing_feedback",
+      "title": "定量上边缘扩张与有限复形局域三角检测",
+      "summary": "Formalizes 1-coboundary expansion on finite simplicial 2-complexes: positive expansion enforces local triangle violation floors and spot-check detection (coboundaryExpanderLocalDetectionFloor, coboundaryExpanderSpotCheckMissBound, noFiberSplitOfExpander), paired with sharp K4 witnesses contrasting filled K4 (h = 2 exact) against hollow K4 (nontrivial cocycle inducing FiniteLog.PrefixSplit).",
+      "modules": [
+        "Dao.Analysis.Geometry.CoboundaryLocalTesting"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Geometry.CoboundaryLocalTesting.Simplicial2Complex",
+        "Dao.Analysis.Geometry.CoboundaryLocalTesting.coboundaryExpanderLocalDetectionFloor",
+        "Dao.Analysis.Geometry.CoboundaryLocalTesting.coboundaryExpanderSpotCheckMissBound",
+        "Dao.Analysis.Geometry.CoboundaryLocalTesting.coboundaryExpansionSharpnessWitness",
+        "Dao.Analysis.Geometry.CoboundaryLocalTesting.noFiberSplitOfExpander",
+        "Dao.Analysis.Geometry.CoboundaryLocalTesting.prefixSplitOfNontrivialCocycle"
+      ],
+      "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-ANAL-044",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "含噪交接阈值：串行收缩、Kesten-Stigum 树重建与删失盲区",
+      "summary": "Proves exact discrete information-retention thresholds across channel topologies: exact BSC TV contraction and serial chain exponential decay (bscTvContractionExact, serialChainTvDecay, serialChainHalfNoisePrefixSplit), exact Kesten-Stigum linear-estimator SNR recursion separating supercritical broadcast tree survival from subcritical extinction (kestenStigumSnrRecursion, kestenStigumSharpWitness, supercriticalTreeTvLowerBound), and single-deletion prefix split (deletionChannelPrefixSplit).",
+      "modules": [
+        "Dao.Analysis.Probability.NoisyHandoffThreshold"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Probability.NoisyHandoffThreshold.bscTvContractionExact",
+        "Dao.Analysis.Probability.NoisyHandoffThreshold.serialChainTvDecay",
+        "Dao.Analysis.Probability.NoisyHandoffThreshold.serialChainHalfNoisePrefixSplit",
+        "Dao.Analysis.Probability.NoisyHandoffThreshold.kestenStigumSnrRecursion",
+        "Dao.Analysis.Probability.NoisyHandoffThreshold.kestenStigumSharpWitness",
+        "Dao.Analysis.Probability.NoisyHandoffThreshold.deletionChannelPrefixSplit"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-026",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "有限记忆流式学习器之样本与假设权衡壁",
+      "summary": "Proves finite-memory streaming bottlenecks when state cardinality M < |H|: pigeonhole state collisions fuse continuations and induce FiniteLog.PrefixSplit (boundedMemoryCollisionPrefixSplit, boundedMemoryBlindsContinuations), sharp uniform Bayes error floor 1 - M / |H| and k-bit sufficient-statistic compression floor (boundedMemoryBayesErrorFloor, boundedMemoryKBitErrorFloor), full-memory contrast witness (boundedMemoryVsFullMemoryWitness), and ParamIndep budget-stance non-entailment (boundedMemoryTradeoffParamIndep).",
+      "modules": [
+        "Dao.Learning.Neural.BoundedMemorySampleWall"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.Neural.BoundedMemorySampleWall.StreamingLearner",
+        "Dao.Learning.Neural.BoundedMemorySampleWall.boundedMemoryCollisionPrefixSplit",
+        "Dao.Learning.Neural.BoundedMemorySampleWall.boundedMemoryBayesErrorFloor",
+        "Dao.Learning.Neural.BoundedMemorySampleWall.boundedMemoryKBitErrorFloor",
+        "Dao.Learning.Neural.BoundedMemorySampleWall.boundedMemoryVsFullMemoryWitness",
+        "Dao.Learning.Neural.BoundedMemorySampleWall.boundedMemoryTradeoffParamIndep"
+      ],
+      "pillar": "P1",
+      "wall": "W2",
+      "axiom_tier": "mathlib"
     }
   ]
 }

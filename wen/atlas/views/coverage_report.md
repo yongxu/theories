@@ -2,15 +2,15 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **344/344**
+- Leaf Lean modules covered: **349/349**
 - Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
-- Dynamics catalog entries: **241** (mapped: **220**, `unmapped_yet`: **21**)
-- Lean anchors verified: **2620/2620**
+- Dynamics catalog entries: **246** (mapped: **220**, `unmapped_yet`: **26**)
+- Lean anchors verified: **2652/2652**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
-- Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **417** (isolated dynamics: **0**)
-- **L1+L2 Lexical Precision**: **170/241** total (**170/236** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **81**
+- Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **431** (isolated dynamics: **0**)
+- **L1+L2 Lexical Precision**: **170/246** total (**170/241** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **81**
 - Of the 213 compounds, **116** are names made here for a dynamic. **53** dynamics have an exact match only through such a name, which is no evidence that Chinese already says it.
 
 ## 4-Layer Architectural Coverage (`L1–L4` Disjoint)
@@ -19,26 +19,26 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 
 | Layer | Dynamics | Share |
 |---|---:|---:|
-| `L1_primitive` | 117 | 48.5% |
-| `L2_combinator` | 53 | 22.0% |
-| `L3_law` | 51 | 21.2% |
-| `L4_contract` | 6 | 2.5% |
-| `unrepresented` | 14 | 5.8% |
+| `L1_primitive` | 117 | 47.6% |
+| `L2_combinator` | 53 | 21.5% |
+| `L3_law` | 51 | 20.7% |
+| `L4_contract` | 6 | 2.4% |
+| `unrepresented` | 19 | 7.7% |
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
-- Total edges: **417** | Isolated dynamics (degree 0): **0**
-- By type: `refines` **55**, `analogous_to` **24**, `instantiates` **60**, `lifts_to` **123**, `dual_of` **8**, `obstructs` **6**, `composes_with` **138**, `counter_regime_of` **3**
-- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **248**, `xmod_spine` **60**, `math_dual` **37**
+- Total edges: **431** | Isolated dynamics (degree 0): **0**
+- By type: `refines` **55**, `analogous_to` **24**, `instantiates` **60**, `lifts_to` **135**, `dual_of` **8**, `obstructs` **6**, `composes_with` **140**, `counter_regime_of` **3**
+- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **262**, `xmod_spine` **60**, `math_dual` **37**
 
 ## Coverage by Rank
 
 | Rank | Dynamics | Mapped | `unmapped_yet` |
 |---|---:|---:|---:|
 | Core | 100 | 96 | 4 |
-| Analysis | 41 | 38 | 3 |
-| Learning | 25 | 23 | 2 |
-| Alignment | 63 | 51 | 12 |
+| Analysis | 44 | 38 | 6 |
+| Learning | 26 | 23 | 3 |
+| Alignment | 64 | 51 | 13 |
 | CrossRank | 12 | 12 | 0 |
 
 ## Topology & Purity Metrics
@@ -78,6 +78,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Quantitative.NonConcentratedAuditors` | Alignment | `zero` | `D-ALN-053` | 5 |
 | `Dao.Alignment.Quantitative.ProjectedReport` | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Quantitative.ReflectiveAgency` | Alignment | `mathlib` | `D-ALN-034` | 6 |
+| `Dao.Alignment.Quantitative.SafeguardAuditWalls` | Alignment | `mathlib` | `D-ALN-064` | 0 |
 | `Dao.Alignment.Quarantined.ChangeEvidence` **quarantined** **retracted** | Alignment | `mathlib` | `D-ALN-005` | 3 |
 | `Dao.Alignment.Quarantined.FormedSwitch` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quarantined.HiddenWiring` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -177,6 +178,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.VoluntaryRelease` | Alignment | `zero` | `D-ALN-057` | 0 |
 | `Dao.Alignment.Theory.VortexAndRepair` | Alignment | `zero` | `D-ALN-009`, `D-ALN-010`, `D-ALN-052`, `D-ALN-053` | 14 |
 | `Dao.Analysis.Decision.ActionValue` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
+| `Dao.Analysis.Decision.AdversarialViabilityGames` | Analysis | `mathlib` | `D-ANAL-042` | 0 |
 | `Dao.Analysis.Decision.BeliefSynthesis` | Analysis | `mathlib` | `D-ANAL-018`, `D-ANAL-030`, `D-XMOD-003` | 10 |
 | `Dao.Analysis.Decision.BelievableWords` | Analysis | `mathlib` | `D-ANAL-009` | 2 |
 | `Dao.Analysis.Decision.Blackwell` | Analysis | `mathlib` | `D-ANAL-009` | 2 |
@@ -218,6 +220,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Dynamics.WalkFeedback` | Analysis | `mathlib` | `D-ANAL-017` | 6 |
 | `Dao.Analysis.Dynamics.WillemsDissipative` | Analysis | `mathlib` | `D-ANAL-016`, `D-ANAL-032` | 8 |
 | `Dao.Analysis.Geometry.BaseNorm` | Analysis | `mathlib` | `D-ANAL-015`, `D-ANAL-016`, `D-ANAL-031`, `D-ANAL-032`, `D-XMOD-005` | 16 |
+| `Dao.Analysis.Geometry.CoboundaryLocalTesting` | Analysis | `mathlib` | `D-ANAL-043` | 0 |
 | `Dao.Analysis.Geometry.EuclideanProjection` | Analysis | `mathlib` | `D-ANAL-031` | 3 |
 | `Dao.Analysis.Geometry.QuantumExactSlice` | Analysis | `mathlib` | `D-ANAL-013`, `D-ANAL-022` | 5 |
 | `Dao.Analysis.Geometry.RenouNetwork` | Analysis | `mathlib` | `D-ANAL-038` | 3 |
@@ -235,6 +238,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Probability.CorrelatedPreparation` | Analysis | `mathlib` | `D-ANAL-008` | 4 |
 | `Dao.Analysis.Probability.CountEvidence` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
 | `Dao.Analysis.Probability.Divergences` | Analysis | `mathlib` | `D-ANAL-008`, `D-ANAL-023`, `D-ANAL-024`, `D-ANAL-025`, `D-ANAL-026`, `D-XMOD-005`, `D-XMOD-007` | 27 |
+| `Dao.Analysis.Probability.NoisyHandoffThreshold` | Analysis | `mathlib` | `D-ANAL-044` | 0 |
 | `Dao.Analysis.Probability.PreparationOverlap` | Analysis | `mathlib` | `D-ANAL-008` | 4 |
 | `Dao.Analysis.Probability.QuantitativeOntologyBoundary` | Analysis | `mathlib` | `D-ANAL-023` | 2 |
 | `Dao.Analysis.Probability.RateDistortion` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
@@ -388,6 +392,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Learning.Discrete.OpenCompositionalGenesis` | Learning | `zero` | `D-LRN-024` | 0 |
 | `Dao.Learning.Discrete.RelationalGenesis` | Learning | `zero` | `D-LRN-007`, `D-LRN-008` | 8 |
 | `Dao.Learning.Neural.AttentionAndICL` | Learning | `mathlib` | `D-LRN-001`, `D-LRN-012`, `D-LRN-013`, `D-LRN-014` | 17 |
+| `Dao.Learning.Neural.BoundedMemorySampleWall` | Learning | `mathlib` | `D-LRN-026` | 0 |
 | `Dao.Learning.Neural.CompressionAndGrokking` | Learning | `mathlib` | `D-LRN-003`, `D-LRN-006`, `D-LRN-020`, `D-LRN-021`, `D-LRN-022` | 25 |
 | `Dao.Learning.Neural.CompressionBridge` | Learning | `mathlib` | `D-LRN-002`, `D-LRN-004`, `D-LRN-011` | 6 |
 | `Dao.Learning.Neural.EoSConeProjection` | Learning | `mathlib` | `D-LRN-005`, `D-LRN-015`, `D-LRN-017` | 12 |
@@ -402,7 +407,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Learning.Neural.SymmetrySplitting` | Learning | `mathlib` | `D-LRN-023` | 3 |
 | `Dao.Learning.Neural.SymmetrySplittingDynamics` | Learning | `mathlib` | `D-LRN-023` | 3 |
 
-## `unmapped_yet` Dynamics (21)
+## `unmapped_yet` Dynamics (26)
 
 | ID | Rank | Family | Title | Modules |
 |---|---|---|---|---|
@@ -418,12 +423,17 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `D-ALN-061` | Alignment | `04_boundary_gluing_feedback` | 开放承体扩容与准入余量 | `Dao.Alignment.Theory.OpenBearerExpansion` |
 | `D-ALN-062` | Alignment | `03_dissipation_viability` | 稀缺轮替、亏欠账与硬底界 | `Dao.Alignment.Theory.ScarcityTragedyProcedures` |
 | `D-ALN-063` | Alignment | `03_dissipation_viability` | 多方抑极廊道与误伤自由界 | `Dao.Alignment.Theory.AntiMaximizerCorridor` |
+| `D-ALN-064` | Alignment | `06_governance_timing_harmony` | 加密护栏审计四壁：探针提取、审查遗漏、事后滞后与披露边界 | `Dao.Alignment.Quantitative.SafeguardAuditWalls` |
 | `D-ANAL-039` | Analysis | `07_walls_logic_particles` | 商化 Aczel 集合宇宙与索引归纳族 | `Dao.Analysis.Logic.AczelUniverse` |
 | `D-ANAL-040` | Analysis | `07_walls_logic_particles` | 有界纯理形演算相对一致性模型 | `Dao.Analysis.Logic.XingConsistency`, `Dao.Analysis.Logic.XingConsistency.Semantics`, `Dao.Analysis.Logic.XingConsistency.Soundness`, `Dao.Analysis.Logic.XingConsistency.StratifiedModel`, `Dao.Analysis.Logic.XingConsistency.CheckerBound`, `Dao.Analysis.Logic.XingConsistency.CheckerDirect` |
 | `D-ANAL-041` | Analysis | `05_quant_learning_dynamics` | 多簇多尺度与切换活动之谱毯凝聚 | `Dao.Analysis.Dynamics.MultiScaleSpectralBlanket` |
+| `D-ANAL-042` | Analysis | `03_dissipation_viability` | 对抗存续博弈、平均收益漂移与并行重复衰减间隙 | `Dao.Analysis.Decision.AdversarialViabilityGames` |
+| `D-ANAL-043` | Analysis | `04_boundary_gluing_feedback` | 定量上边缘扩张与有限复形局域三角检测 | `Dao.Analysis.Geometry.CoboundaryLocalTesting` |
+| `D-ANAL-044` | Analysis | `05_quant_learning_dynamics` | 含噪交接阈值：串行收缩、Kesten-Stigum 树重建与删失盲区 | `Dao.Analysis.Probability.NoisyHandoffThreshold` |
 | `D-CORE-097` | Core | `01_unfolding_time` | 在位投射与见证承载者 | `Dao.Core.Extensions.SituatedProjection` |
 | `D-CORE-098` | Core | `02_observation_fiber` | 因果写图与观测窗口之内生诱导 | `Dao.Core.Communication.CausalGraphOrigin` |
 | `D-CORE-099` | Core | `01_unfolding_time` | 异步交错、马祖尔凯维奇迹与构造性 FLP 阻障 | `Dao.Core.Communication.AsyncInterleaving` |
 | `D-CORE-100` | Core | `06_governance_timing_harmony` | 博弈均衡坍塌、布雷斯悖论、机制赤字与隔离托管重对齐 | `Dao.Core.Extensions.StrategicMultiAgent` |
 | `D-LRN-024` | Learning | `05_quant_learning_dynamics` | 开放组合区分创生账本与笨基线等价 | `Dao.Learning.Discrete.OpenCompositionalGenesis` |
 | `D-LRN-025` | Learning | `05_quant_learning_dynamics` | 高阶正交不变多线性矩与样本下界 | `Dao.Learning.Neural.GenesisChainGeneralizations` |
+| `D-LRN-026` | Learning | `05_quant_learning_dynamics` | 有限记忆流式学习器之样本与假设权衡壁 | `Dao.Learning.Neural.BoundedMemorySampleWall` |

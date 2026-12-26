@@ -2919,6 +2919,104 @@
       "type": "lifts_to",
       "evidence": "lean_import",
       "note": "Dao.Alignment.Spine imports StrategicMultiAgent to expose Class 8 strategic equilibria, Braess/VCG/Myerson-Satterthwaite obstructions, and escrow alignment on the spine."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-ALN-064",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "SafeguardAuditWalls imports FiniteLog for adaptiveProbeEvasionPrefixSplit, hiddenSafeguardUnverifiablePrefixSplit, and selectiveDropBoardBlindsClient."
+    },
+    {
+      "from": "D-CORE-053",
+      "to": "D-ALN-064",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "SafeguardAuditWalls imports Boundaries for safeguardDisclosureParamIndep under-determination of disclosure stance."
+    },
+    {
+      "from": "D-ANAL-031",
+      "to": "D-ALN-064",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "SafeguardAuditWalls imports EuclideanProjection to construct orthogonal evasion vectors via rankOneOrthComp in blackBoxEvasionVector."
+    },
+    {
+      "from": "D-ALN-053",
+      "to": "D-ALN-064",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "SafeguardAuditWalls imports OpenBoundaryDiscovery.NoisyDissent CredSound to show cryptographic proof soundness still admits adaptive extraction, censoring, and post-hoc lag walls."
+    },
+    {
+      "from": "D-CORE-065",
+      "to": "D-ANAL-042",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "AdversarialViabilityGames imports Fixpoint to define the greatest-fixpoint adversarial viability kernel AdvViable and prove positionalStrategySufficientForViabilityGame."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-ANAL-042",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "AdversarialViabilityGames imports FiniteLog to pair adversarial viability drift and correlated testing breaks with finite-prefix limits."
+    },
+    {
+      "from": "D-CORE-053",
+      "to": "D-ANAL-042",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "AdversarialViabilityGames imports Boundaries for RiskStance normative under-determination over game dynamics."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-ANAL-043",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "CoboundaryLocalTesting imports FiniteLog to prove prefixSplitOfNontrivialCocycle and exactLocalCheckCertOfExpander on K4 complexes."
+    },
+    {
+      "from": "D-CORE-061",
+      "to": "D-ANAL-043",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "CoboundaryLocalTesting imports Observation to prove noFiberSplitOfExpander for positive 1-coboundary expanders."
+    },
+    {
+      "from": "D-ANAL-023",
+      "to": "D-ANAL-044",
+      "type": "composes_with",
+      "evidence": "lean_import",
+      "note": "NoisyHandoffThreshold imports Probability.Divergences for exact BSC TV contraction (bscTvContractionExact, serialChainTvDecay) and Kesten-Stigum tree SNR recursion."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-ANAL-044",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "NoisyHandoffThreshold imports FiniteLog for serialChainHalfNoisePrefixSplit and deletionChannelPrefixSplit."
+    },
+    {
+      "from": "D-CORE-016",
+      "to": "D-LRN-026",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "BoundedMemorySampleWall imports FiniteLog for boundedMemoryCollisionPrefixSplit and boundedMemoryBlindsContinuations."
+    },
+    {
+      "from": "D-CORE-061",
+      "to": "D-LRN-026",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "BoundedMemorySampleWall imports Observation to separate bounded-memory state bottlenecks from full-memory discriminability."
+    },
+    {
+      "from": "D-CORE-053",
+      "to": "D-LRN-026",
+      "type": "lifts_to",
+      "evidence": "lean_import",
+      "note": "BoundedMemorySampleWall imports Boundaries to prove boundedMemoryTradeoffParamIndep over MemoryBudgetStance."
     }
   ]
 }
