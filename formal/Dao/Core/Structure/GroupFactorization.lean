@@ -67,7 +67,7 @@ open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Dissipation.OrderedScale
 open Dao.Core.Kernel.Boundaries
-open Dao.Core.WenSemantics.SituationOperator
+open Dao.Core.Structure.Carrier
 open Dao.Core.Structure.SurgicalIntervention
 
 universe u v w z u' v'

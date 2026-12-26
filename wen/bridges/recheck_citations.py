@@ -22,8 +22,8 @@ BEFORE, AFTER = "44091d2067", "b208cd78fa"
 OUTPUT = ROOT / "wen/web/use-citations.json"
 # The fourth field is a bounded lookup hint. It may never supply an excerpt.
 CITATIONS = {
-    "quote": ("Dao.Core.WenSemantics.SituationOperator.QuoteSeam.wellStratified",
-              "formal/Dao/Core/WenSemantics/SituationOperator.lean", 129,
+    "quote": ("Dao.Core.Structure.Carrier.QuoteSeam.wellStratified",
+              "formal/Dao/Core/Structure/Carrier.lean", 57,
               "formal/Dao/Core/Structure/Carrier.lean"),
     "transfer": ("Dao.Core.Communication.CrossModelTransfer.groundingIffUniversalTransfer",
                  "formal/Dao/Core/Communication/CrossModelTransfer.lean", 209, None),

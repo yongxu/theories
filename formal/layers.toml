@@ -409,27 +409,27 @@ max_axioms = []
 kind = "spine_api"
 
 [[declaration_contracts]]
-name = "Dao.Core.Kernel.FiniteResponse.supplementIff"
+name = "Dao.Core.Kernel.ResponseDiagnosis.supplementIff"
 max_axioms = []
 kind = "spine_api"
 
 [[declaration_contracts]]
-name = "Dao.Core.Kernel.FiniteResponse.repairableIff"
+name = "Dao.Core.Kernel.ResponseDiagnosis.repairableIff"
 max_axioms = []
 kind = "spine_api"
 
 [[declaration_contracts]]
-name = "Dao.Core.Kernel.FiniteResponse.yesNoIff"
+name = "Dao.Core.Kernel.ResponseDiagnosis.yesNoIff"
 max_axioms = []
 kind = "spine_api"
 
 [[declaration_contracts]]
-name = "Dao.Core.Kernel.FiniteResponse.oneReplyIff"
+name = "Dao.Core.Kernel.ResponseDiagnosis.oneReplyIff"
 max_axioms = []
 kind = "spine_api"
 
 [[declaration_contracts]]
-name = "Dao.Core.Kernel.FiniteResponse.diagnose"
+name = "Dao.Core.Kernel.ResponseDiagnosis.diagnose"
 max_axioms = []
 kind = "spine_api"
 

@@ -35,6 +35,7 @@ open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Dissipation.OrderedScale
 open Dao.Core.Kernel.Openness
+open Dao.Core.Structure.Carrier
 open Dao.Core.WenSemantics.SituationOperator
 open Dao.Core.Structure.ZiOperator
 
@@ -42,7 +43,7 @@ universe u v w x y z q
 
 /-! ## 5. `临` (`LinSection`) & `名` (`StructMingCondensation`) as Records of Given Data (M1–M5) -/
 
-/-- Epistemic four-mode ledger over `SituationOperator.Stratum` (`理 [s1] · 验 [s2] · 愿 [s3] · 闻 [uStratum]`). -/
+/-- Epistemic four-mode ledger over `Carrier.Stratum` (`理 [s1] · 验 [s2] · 愿 [s3] · 闻 [uStratum]`). -/
 structure ModeLedger where
   stratum : Stratum
   yuanTags : List Nat
@@ -512,7 +513,7 @@ theorem ambiguityOverflowAbsorbingAndSound :
 
 /-- **`理` (`S1`) Structural `名` Condensation (`StructMingCondensation`):**
 A given `DynamicXiang` with quotient `Q`, a given bijection `Q ≃ Code` (`契`, reusing
-`SituationOperator.CarrierBijection`), given steps on `Code` that agree with the quotient steps, and
+`Carrier.CarrierBijection`), given steps on `Code` that agree with the quotient steps, and
 two numbers with `depRank < rank`. The codes rename `Q`; they compress nothing further. -/
 structure StructMingCondensation (S : Type u) (Q : Type v) (Code : Type y) (Act : Type w) where
   stratum : Nat

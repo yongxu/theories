@@ -49,7 +49,7 @@ duplication:
    cost of 2-level nested compression is below each of three flat costs (uncompressed `L0`,
    `L1`-only, `L2`-only).
 5. **Constructive Alpha Representation Invariance (`alphaRepresentationInvariance`):**
-   Using `SituationOperator.CarrierBijection` directly (zero Mathlib `Equiv`), simultaneous label
+   Using `Carrier.CarrierBijection` directly (zero Mathlib `Equiv`), simultaneous label
    bijections (`σS`, `σQ`, `σI`, `σO`) preserve causal fidelity, passive & surgical closure,
    `ModularWriteIsolated`, `CausalEquiv`, metabolic/MDL costs, and Pareto frontiers identically.
 6. **Four Counterexamples (Razors) & a List of Limits (`noUltimateStaticCodebook`):**
@@ -79,7 +79,7 @@ open Dao.Core.Kernel.Fixpoint
 open Dao.Core.Structure.OrderAndCycles
 open Dao.Core.Kernel.Openness
 open Dao.Core.Kernel.Boundaries
-open Dao.Core.WenSemantics.SituationOperator
+open Dao.Core.Structure.Carrier
 open Dao.Core.Structure.SurgicalIntervention
 
 universe u v w z q x u' v' w' q' x'

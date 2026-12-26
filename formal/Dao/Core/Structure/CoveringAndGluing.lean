@@ -30,7 +30,7 @@ open Dao.Core.Kernel.Openness
 open Dao.Core.Structure.SurgicalIntervention
 open Dao.Core.Structure.ZiOperator
 open Dao.Core.Structure.HorizonAtlas
-open Dao.Core.WenSemantics.SituationOperator
+open Dao.Core.Structure.Carrier
 
 universe u v w z u₁ v₁
 
@@ -180,7 +180,7 @@ def WallTaint.le (a b : WallTaint) : Prop :=
   (a.hasU = true → b.hasU = true) ∧
   (a.hasEff = true → b.hasEff = true)
 
-/-- Canonical projection onto `Dao.Core.WenSemantics.SituationOperator.Stratum`. -/
+/-- Canonical projection onto `Dao.Core.Structure.Carrier.Stratum`. -/
 def WallTaint.toStratum (t : WallTaint) : Stratum :=
   match t.hasU with
   | true => .uStratum

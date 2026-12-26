@@ -29,7 +29,7 @@ Checking a sample does not establish the criterion.
 namespace Dao.Alignment.Theory.HandoffReports
 
 open Dao.Core.Kernel.Arithmetic Dao.Core.Kernel.Unfolding
-open Dao.Core.Kernel.FiniteResponse
+open Dao.Core.Kernel.FiniteResponse Dao.Core.Kernel.ResponseDiagnosis
 open Dao.Alignment.Theory.GenerationalHandoff Dao.Alignment.Theory.OnlineHandoff
 open Dao.Alignment.Theory.MultiAgentCoSelection (EnvMode)
 

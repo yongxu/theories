@@ -55,6 +55,7 @@ namespace Dao.Core.Structure.HandoffQuery
 
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.FiniteResponse
+open Dao.Core.Kernel.ResponseDiagnosis
 open Dao.Core.Structure.ChoiceScope
 open Dao.Core.Structure.OrderAndCycles
 
@@ -282,7 +283,7 @@ theorem coupledSupplementIff {E : Type _} [DecidableEq E] [DecidableEq M] [Decid
     (∀ m e, SplitsAll (survivingCell states menu H msg m e) (menu e) (H.ok e)
         (fun s => (see e s, H.reply e (pick m e) s))) ↔
       ∀ m e, ∀ b : Obstruction (survivingCell states menu H msg m e) (menu e) (H.ok e),
-        b.Irreducible → ¬ b.Split (see e) → b.Split (H.reply e (pick m e)) := by
+        Obstruction.Irreducible b → ¬ b.Split (see e) → b.Split (H.reply e (pick m e)) := by
   constructor
   · intro h m e
     exact (supplementIff (states := survivingCell states menu H msg m e)

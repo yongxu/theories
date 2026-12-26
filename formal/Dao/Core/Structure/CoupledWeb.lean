@@ -45,7 +45,7 @@ open Dao.Core.Kernel.Openness
 open Dao.Core.Dissipation.OrderedScale
 open Dao.Core.Structure.ZiOperator
 open Dao.Core.Structure.HorizonAtlas
-open Dao.Core.WenSemantics.SituationOperator
+open Dao.Core.Structure.Carrier
 
 universe u v w x y z q
 
