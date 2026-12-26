@@ -1,3 +1,5 @@
+> **QUARANTINED / 隔离警告（非主干沙盒预印本，2026-12-27）：** 本文已从 `docs/papers/` 移至 `history/explorations/dynamic-sheaf-anticancer-dynamics/` 作历史探索留档（100% 保留原文）。**(1) 零 Lean 形式化、不在主干：** `0` 个 `.lean` 文件，不在 [`formal/Dao/`](../../../formal/README.md) 零公理主干或开源权重 GPU 门禁内；**(2) 与主干核心结论冲突：** 下方摘要宣称解决 *"endogenous normativity"*，与 [`THEWAY.md`](../../../THEWAY.md) 的规范独立性底线（`独 ⊭`）及 [`docs/LOOP.md`](../../../docs/LOOP.md) `L11`（`Q14` 正半边仍为 `open`）直接冲突。**严禁将本文作为 `formal/Dao` 或对齐主干的已证结论引用。**
+
 # Homeorhetic Sheaf Dynamics: Boundary Breakdown, Type II Spoofing, and Non-Kin Anti-Cancer Governance for Multi-Agent Systems
 
 **Unified Dynamics Lab Collaborative Research Consortium — December 2026 (Preprint v4.0)**  

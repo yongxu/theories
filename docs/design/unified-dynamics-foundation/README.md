@@ -2,7 +2,7 @@
 
 > **研究定位与证据边界**  
 > 本档案沉淀了从「状态 $\to$ 状态变换 $\to$ 随上下文演化的观测投影 $\to$ 有损压缩识别 $\to$ 多耦合动力学体系之间如何防止『癌变』」这一整套思想与数学/计算探索，演化至 **Foundation v4.0 / Preprint v4.0** 并在科学审校后定稿。  
-> 注：**配套论文（Preprint v4.0）**位于 [`docs/papers/dynamic-sheaf-anticancer-dynamics/`](../../papers/dynamic-sheaf-anticancer-dynamics/README.md)，**17 组可复现计算实验（含 `v4_frontiers/` 四路开放世界前沿）与 11 套单元测试**位于 [`empirical/synthetic/unified-dynamics-lab/`](../../../empirical/synthetic/unified-dynamics-lab/README.md)。属独立合成/公共转录组/沙盒研究线，不替代 `formal/Dao/` 零公理证明。
+> 注：**配套论文（Preprint v4.0）**位于 [`history/explorations/dynamic-sheaf-anticancer-dynamics/`](../../../history/explorations/dynamic-sheaf-anticancer-dynamics/README.md)，**17 组可复现计算实验（含 `v4_frontiers/` 四路开放世界前沿）与 11 套单元测试**位于 [`empirical/synthetic/unified-dynamics-lab/`](../../../empirical/synthetic/unified-dynamics-lab/README.md)。属独立合成/公共转录组/沙盒研究线，不替代 `formal/Dao/` 零公理证明。
 
 ---
 

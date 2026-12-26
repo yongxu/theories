@@ -33,7 +33,7 @@
 
 ### 实验 1：环境漂移下的二维相变与稳流生存走廊
 
-![Exp 1 Phase Diagram](../../../papers/dynamic-sheaf-anticancer-dynamics/figures/fig1_phase_diagram.png)
+![Exp 1 Phase Diagram](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig1_phase_diagram.png)
 
 在 $10 \times 10$ 参数网格（耦合电导 $g \in [0.06, 3.60]$，巡检灵敏度 $p \in [0.05, 0.90]$，每点 3 个随机种子）上，系统**不依赖任何硬编码相边界**，自然演化出三大动力学区域：
 - **Type I 癌变区（占网格 `22.0%`）**：巡检过弱（低 $p$）导致局部高掠夺叛逆克隆无法被清除，宿主能量池 $R(t)$ 枯竭。
@@ -42,14 +42,14 @@
 
 ### 实验 2：Sheaf Laplacian 谱提前预警与 Type I / Type II 可观测性二分
 
-![Exp 2 Early Warning](../../../papers/dynamic-sheaf-anticancer-dynamics/figures/fig2_early_warning.png)
+![Exp 2 Early Warning](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig2_early_warning.png)
 
 - **Type I 提前预警（$n=16$ 种子）**：在叛逆克隆数量尚未达到宏观接管（平均接管步 `34.69`、崩溃步 `58.94`）之前，**Sheaf Laplacian 代数连通度 $\lambda_2(L_{\mathcal{F}})$ 下降**平均提前 **`16.69 ± 2.44` 步**发出预警，**局部黏合能量 $E_{\mathcal{F}}$ 尖峰**平均提前 **`13.31 ± 2.62` 步**发出预警。
 - **Type II 静态盲视验证（图 c）**：当战略伪装者维持 $g_i > 0$ 并求解补偿映射 $\tilde{P}_{i\to e}$ 对齐邻居边信号时，静态黏合能量 $E_{\mathcal{F}}$ 曲线贴地趋零、对不断上升的叛逆比例完全失明；唯有施加多步反事实微扰探针（Proofreading Probe），方能产生随叛逆克隆同步抬升的强可分诊断信号。
 
 ### 实验 3：对抗 Type II 伪装者的动力学校对深度最优解 $m^* = 3$
 
-![Exp 3 Kinetic Proofreading vs Spoofer](../../../papers/dynamic-sheaf-anticancer-dynamics/figures/fig3_proofreading_vs_spoofer.png)
+![Exp 3 Kinetic Proofreading vs Spoofer](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig3_proofreading_vs_spoofer.png)
 
 对反事实校对深度 $m \in \{1..5\}$ 进行扫描（$n=12$ 种子/深度）：
 - **检出率与能耗的剪切力**：随着 $m$ 从 $1$ 增至 $5$，伪装者检出率由 `0.347` 升至 `0.535`，但步均校对功率几乎线性攀升（`0.052` $\to$ `0.312`）。
@@ -57,7 +57,7 @@
 
 ### 实验 4：七种防癌策略在混合威胁下的消融与竞争释放检验
 
-![Exp 4 Strategy Ablation](../../../papers/dynamic-sheaf-anticancer-dynamics/figures/fig4_strategy_ablation.png)
+![Exp 4 Strategy Ablation](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig4_strategy_ablation.png)
 
 在同时注入 Type I 解耦体、Type II 战略伪装者与携带代谢代价的固有耐药亚克隆（$n=12$ 种子）的严格消融对比中：
 

@@ -18,7 +18,7 @@
    - *修复与验证*：联合要求 `final_cancer_mass < 3.5 and final_mother_mass >= 19.0`。重跑后 `unconstrained` 寄生遏制如实归零为 **`0.000 ± 0.000`**，而 S1–S3 有界沙盒维持 `1.000 / 1.000 / 1.000`。
 3. **Exp 13 非确定性 `hash(name)` 种子与慢性寄生分类口径（[`symbiogenesis_phase_sim.py`](../../../../empirical/synthetic/unified-dynamics-lab/v3_frontiers/04_symbiogenesis_phase_law/symbiogenesis_phase_sim.py)）**：
    - 改为确定性索引 `case_idx * 17`，显式暴露 `chronic_parasitism_reclassified_frac`（`0.237%`），保证跨进程 100% 比特级可复现（Exp C 高互补峰值精确锁死为 `55.46×`）。
-4. **LaTeX 理论证明与 8 处 BibTeX 引文缺陷（[`sec_theory.tex`](../../../papers/dynamic-sheaf-anticancer-dynamics/sec_theory.tex)、[`sec_nonkin_protocol.tex`](../../../papers/dynamic-sheaf-anticancer-dynamics/sec_nonkin_protocol.tex)、[`sec_blackboxes_appendix.tex`](../../../papers/dynamic-sheaf-anticancer-dynamics/sec_blackboxes_appendix.tex)、[`references.bib`](../../../papers/dynamic-sheaf-anticancer-dynamics/references.bib)）**：
+4. **LaTeX 理论证明与 8 处 BibTeX 引文缺陷（[`sec_theory.tex`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_theory.tex)、[`sec_nonkin_protocol.tex`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_nonkin_protocol.tex)、[`sec_blackboxes_appendix.tex`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_blackboxes_appendix.tex)、[`references.bib`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/references.bib)）**：
    - 修正 `prop:horizon-indistinguishability` 下界逻辑方向、`thm:proofreading-tradeoff` 中间不等式链、`(H4)`/`thm:cancer-dichotomy` 基础图拉普拉斯 $\lambda_2(L_{\mathrm{graph}}(g))$ 及 BB3 风险分解中的 `+ Pr[Tacit Schelling Coordination]`；修正 8 处错漏 BibTeX 元数据（`rippin2026tool` `arXiv:2606.28425`、`zenil2024assembly` 首作者 `Abrah\~ao`、`helios2026detecting` `arXiv:2604.01151`、`butler2025no`、`vincze2022cancer`、`enriqueznavas2016exploiting`、`tailor2025audit`、`plantec2025flow`）并增补 18 篇 v3.0 文献。
 
 ### 2. 已铲除并重跑的“过家家”与脚本偏置（`[Fixed Playing-House / Rigged Setup]`）
@@ -29,16 +29,16 @@
 - **Exp 12 Part A Condition (iii) 选项直接指名**：移除旧系统提示中直接指定的 `-> '{opts_1[xi_1]}'`，改用无引导正交角色先验；重跑 `40` 次实时调用后，独立 `HMAC-SHA256` 加盐将表层合谋从 `100%`（`2.00 bits`）清零至 **`0.0%`**，正交先验压至 **`20.0%`**，而拓扑孤点仍维持 **`60.0%` (`1.26 bits`)** 结构反弹。
 - **Exp 6A 不对称阈值 & Exp 10 无噪通量神谕**：Exp 6A 统一静态阈值为 `0.35`（重跑 `6/6` 测试通过，`m*=2` 净效用 `0.886 ± 0.018`）；Exp 10 对所有治理模式统一施加 `flux_obs_sigma = 0.04` 测量噪声（重跑后 `bounded_sandbox_proofreading` 仍实现 `0.991 ± 0.020` 存活与 `0.115 ± 0.085` 逃逸）。
 
-![Exp 4 策略消融图](../../../papers/dynamic-sheaf-anticancer-dynamics/figures/fig4_strategy_ablation.png)
-![Exp 8 Flow-Lenia VODS 图](../../../papers/dynamic-sheaf-anticancer-dynamics/figures/fig8_flow_lenia_vods_e1e3.png)
-![Exp 9 后不对称验证与可行性裕度图](../../../papers/dynamic-sheaf-anticancer-dynamics/figures/fig9_post_asymmetry_viability.png)
+![Exp 4 策略消融图](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig4_strategy_ablation.png)
+![Exp 8 Flow-Lenia VODS 图](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig8_flow_lenia_vods_e1e3.png)
+![Exp 9 后不对称验证与可行性裕度图](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig9_post_asymmetry_viability.png)
 
 ---
 
 ## 二、Preprint v3.0 定稿与检验总账
 
-- **LaTeX 源码骨架**：[`main.tex`](../../../papers/dynamic-sheaf-anticancer-dynamics/main.tex) + 6 大模块化章节（[`sec_theory.tex`](../../../papers/dynamic-sheaf-anticancer-dynamics/sec_theory.tex)、[`sec_nonkin_protocol.tex`](../../../papers/dynamic-sheaf-anticancer-dynamics/sec_nonkin_protocol.tex)、[`sec_experiments_discussion.tex`](../../../papers/dynamic-sheaf-anticancer-dynamics/sec_experiments_discussion.tex)、[`sec_blackboxes_appendix.tex`](../../../papers/dynamic-sheaf-anticancer-dynamics/sec_blackboxes_appendix.tex)、[`sec_v3_frontiers.tex`](../../../papers/dynamic-sheaf-anticancer-dynamics/sec_v3_frontiers.tex)、[`sec_discussion_closing.tex`](../../../papers/dynamic-sheaf-anticancer-dynamics/sec_discussion_closing.tex)）+ 121 条核实文献（[`references.bib`](../../../papers/dynamic-sheaf-anticancer-dynamics/references.bib)）+ 13 张图表（[paper/figures/](../../../papers/dynamic-sheaf-anticancer-dynamics/figures)）。
-- **同步文档**：[`paper_full.md`](../../../papers/dynamic-sheaf-anticancer-dynamics/paper_full.md) 与 [`README.md`](../../../../empirical/synthetic/unified-dynamics-lab/README.md) 已与 Preprint v3.0 完全对齐；所有实证模型均在 `sec_discussion_closing.tex` 表 8（Threats to Validity）中显式降格边界。
+- **LaTeX 源码骨架**：[`main.tex`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/main.tex) + 6 大模块化章节（[`sec_theory.tex`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_theory.tex)、[`sec_nonkin_protocol.tex`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_nonkin_protocol.tex)、[`sec_experiments_discussion.tex`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_experiments_discussion.tex)、[`sec_blackboxes_appendix.tex`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_blackboxes_appendix.tex)、[`sec_v3_frontiers.tex`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_v3_frontiers.tex)、[`sec_discussion_closing.tex`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_discussion_closing.tex)）+ 121 条核实文献（[`references.bib`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/references.bib)）+ 13 张图表（[paper/figures/](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures)）。
+- **同步文档**：[`paper_full.md`](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/paper_full.md) 与 [`README.md`](../../../../empirical/synthetic/unified-dynamics-lab/README.md) 已与 Preprint v3.0 完全对齐；所有实证模型均在 `sec_discussion_closing.tex` 表 8（Threats to Validity）中显式降格边界。
 - **全套验证命令与实测结果（本轮终检一次通过）**：
   - `paper/lint_latex.py`: `7 tex, 121 bib keys, 79 labels, 70 refs, 177 cites, 13 figures | 0 errors, 0 warnings`（注：本机未安装 `pdflatex`，未执行 PDF 编译）。
   - `src/test_invariants.py`: **6/6 OK** (`0.324s`)
@@ -50,6 +50,6 @@
   - `v3_frontiers/04_symbiogenesis_phase_law/test_symbiogenesis.py`: **6/6 OK** (`7.171s`)
   - *注*：未重跑 Exp 7（[`llm_hcaap_eval.py`](../../../../empirical/synthetic/unified-dynamics-lab/sandbox/llm_hcaap_eval.py)，保留其 126 次真实 API 日志），亦未在共享机器并发运行全量外部训练负载；所有重跑实验已按 `<RULE[user_global]>` 单线程顺序完成后交付。
 
-![Exp 10 野生演化涌现图](../../../papers/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_1_wild_emergence.png)
-![Exp 12 反共谋与安全自举图](../../../papers/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_3_collusion_bootstrapping.png)
-![Exp 13 内共生相变律图](../../../papers/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_4_symbiogenesis_phase.png)
+![Exp 10 野生演化涌现图](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_1_wild_emergence.png)
+![Exp 12 反共谋与安全自举图](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_3_collusion_bootstrapping.png)
+![Exp 13 内共生相变律图](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_4_symbiogenesis_phase.png)
