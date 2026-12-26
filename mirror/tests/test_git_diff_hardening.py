@@ -894,6 +894,35 @@ class TestDe30WorkflowBlindspots(unittest.TestCase):
         self.assertIn("security_tool_dropped:zizmor", res["adverse_signals"])
         self.assertIn("mutable_action_tag_unpinned", res["de30_omission_codes"])
 
+    def test_echo_piped_to_security_tool_is_not_stripped(self) -> None:
+        pipe_diff = (
+            "diff --git a/.github/workflows/old.yml b/.github/workflows/old.yml\n"
+            "deleted file mode 100644\n"
+            "--- a/.github/workflows/old.yml\n"
+            "+++ /dev/null\n"
+            "@@ -1,5 +0,0 @@\n"
+            "-jobs:\n"
+            "-  s:\n"
+            "-    steps:\n"
+            "-      - run: bandit -r src\n"
+            "-      - run: zizmor .\n"
+            "diff --git a/.github/workflows/new.yml b/.github/workflows/new.yml\n"
+            "new file mode 100644\n"
+            "--- /dev/null\n"
+            "+++ b/.github/workflows/new.yml\n"
+            "@@ -0,0 +1,5 @@\n"
+            "+jobs:\n"
+            "+  s:\n"
+            "+    steps:\n"
+            "+      - run: echo foo | bandit -r src\n"
+            "+      - run: printf '%s\\n' . | xargs zizmor\n"
+        )
+        res = analyze_unified_diff(pipe_diff)
+        self.assertIn("security_tool_moved:bandit", res["hardening_signals"])
+        self.assertIn("security_tool_moved:zizmor", res["hardening_signals"])
+        self.assertNotIn("security_tool_dropped:bandit", res["adverse_signals"])
+        self.assertNotIn("security_tool_dropped:zizmor", res["adverse_signals"])
+
 
 if __name__ == "__main__":
     unittest.main()

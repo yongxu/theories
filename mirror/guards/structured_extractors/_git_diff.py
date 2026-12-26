@@ -228,7 +228,7 @@ def _parse_yaml_kv(code_line: str) -> tuple[int, int, bool, str, str] | None:
     return line_indent, key_indent, is_list, key.lower(), (val or "").strip()
 
 
-_SHELL_CMD_SPLIT_RE = re.compile(r"(?:&&|\|\||;)")
+_SHELL_CMD_SPLIT_RE = re.compile(r"(?:&&|\|\||;|\|)")
 _INERT_ECHO_CMD_RE = re.compile(r"^\s*(?:echo|printf)\b")
 
 
