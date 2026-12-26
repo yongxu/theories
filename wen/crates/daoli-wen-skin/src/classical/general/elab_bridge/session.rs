@@ -1072,19 +1072,30 @@ impl GeneralSession {
         } else {
             l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &ty, None, pos)?
         };
-        // When the declaration signature is written (not omitted), generalize
-        // unsolved signature `LevelMeta`s BEFORE lowering the body so `zonked_ctx`
-        // inside `换` / `析` / `拆` sees concrete `Level::Param` types instead of
-        // placeholder `Sort(0)`!
+        // Generalize unsolved parameter `LevelMeta`s BEFORE lowering the body so
+        // `zonked_ctx` inside `换` / `析` / `拆` sees concrete `Level::Param` types
+        // instead of placeholder `Sort(0)`. Leave `ty_u`-only level metas flexible
+        // until after body elaboration so `展` and proof unification can equate
+        // them (and unsolved term metas still fail closed as `E-GEN-UNSOLVED-META`
+        // at the declaration boundary).
         if !ty.is_omitted() {
             l.propagate_meta_sorts(&mut mctx, &sc);
-            let mut sig_roots: Vec<(&UTm, usize)> = param_us
+            let param_roots: Vec<(&UTm, usize)> = param_us
                 .iter()
                 .enumerate()
+                .filter(|(i, u)| {
+                    let mut tmetas = BTreeSet::new();
+                    let mut lmetas = BTreeSet::new();
+                    if let Ok(z) = mctx.zonk_utm_at(u, *i) {
+                        z.collect_metas(&mut tmetas, &mut lmetas);
+                    } else {
+                        u.collect_metas(&mut tmetas, &mut lmetas);
+                    }
+                    tmetas.is_empty()
+                })
                 .map(|(i, u)| (u, i))
                 .collect();
-            sig_roots.push((&ty_u, body_ctx_len));
-            mctx.generalize_level_metas(&sig_roots, &mut univs);
+            mctx.generalize_level_metas(&param_roots, &mut univs);
         }
         let val_u = match value {
             Some(v) => {
