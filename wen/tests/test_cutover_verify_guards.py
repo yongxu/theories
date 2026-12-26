@@ -1074,5 +1074,158 @@ class TestOptimizationEquivalenceAndPlantedFaults(unittest.TestCase):
         self.assertIn("Dao.Core.Sample.t2", idx.decls)
 
 
+class TestLoopLedger10ColGuards(unittest.TestCase):
+    """Focused tests for 10-column LOOP.md Outcome column, erratum propagation,
+    and ## Answers cross-table consistency."""
+
+    def _build_loop_doc(
+        self,
+        *,
+        l10_outcome: str = "`mixed` (templates supported; run defeated)",
+        l10_overall: str = "`open` (four sub-claims)",
+        l10_anchors: str = "[report](../empirical/demo/RESULTS.md) (defeated)",
+        l10_answers_cell: str = "**Mixed**: **supported** on templates, **defeated** externally",
+        omit_l10_from_answers: bool = False,
+        l10_answer_order_swap: bool = False,
+        use_9_cols: bool = False,
+    ) -> str:
+        answer_rows = []
+        for i in range(1, 11):
+            if i == 10 and omit_l10_from_answers:
+                continue
+            ans = l10_answers_cell if i == 10 else ("**Proved**" if i != 7 else "**Defeated**")
+            answer_rows.append(f"| [L{i}](LOOP-NOTES.md#l{i}) | Q{i}? | {ans} | Done | Note {i} |")
+        if l10_answer_order_swap and len(answer_rows) >= 2:
+            answer_rows[-2], answer_rows[-1] = answer_rows[-1], answer_rows[-2]
+
+        if use_9_cols:
+            header = (
+                "| Row | Alignment Question / Claim | Evidential | Formal | Empirical | Runnable | Fidelity | Overall | Anchors |\n"
+                "|---|---|---|---|---|---|---|---|---|\n"
+            )
+            active_rows = [
+                f"| **L{i}** | Claim {i} | `evidential` | `pass` | `n/a` | `n/a` | `pass` | `closed` | [a](../README.md) |"
+                for i in range(1, 11)
+            ]
+        else:
+            header = (
+                "| Row | Alignment Question / Claim | Evidential | Formal | Empirical | Runnable | Fidelity | Outcome | Overall | Anchors |\n"
+                "|---|---|---|---|---|---|---|---|---|---|\n"
+            )
+            active_rows = []
+            for i in range(1, 11):
+                if i == 10:
+                    active_rows.append(
+                        f"| **L10** | Claim 10 | `evidential` | `pass` | `contested` | `pass` | `pass` | {l10_outcome} | {l10_overall} | {l10_anchors} |"
+                    )
+                elif i == 7:
+                    active_rows.append(
+                        "| **L7** | Claim 7 | `evidential` | `n/a` | `pass` | `n/a` | `pass` | `defeated` | `closed` (defeated) | [a](../README.md) |"
+                    )
+                else:
+                    active_rows.append(
+                        f"| **L{i}** | Claim {i} | `evidential` | `pass` | `n/a` | `n/a` | `pass` | `proved` | `closed` (proved) | [a](../README.md) |"
+                    )
+
+        return (
+            "# Alignment ledger\n\n"
+            "## Answers\n\n"
+            "| Row | Question | Answer | Work | What to keep in mind |\n"
+            "|---|---|---|---|---|\n"
+            + "\n".join(answer_rows)
+            + "\n\n## Active Alignment Loop (10 rows)\n\n"
+            + header
+            + "\n".join(active_rows)
+            + "\n"
+        )
+
+    def _setup_repo(self, td: str, loop_text: str) -> Path:
+        root = Path(td)
+        (root / "docs").mkdir(parents=True, exist_ok=True)
+        (root / "empirical" / "demo").mkdir(parents=True, exist_ok=True)
+        (root / "README.md").write_text("[loop](docs/LOOP.md)\n", encoding="utf-8")
+        (root / "docs" / "README.md").write_text("[loop](LOOP.md)\n", encoding="utf-8")
+        (root / "docs" / "LOOP-NOTES.md").write_text("# Notes\n", encoding="utf-8")
+        (root / "docs" / "LOOP.md").write_text(loop_text, encoding="utf-8")
+        (root / "empirical" / "demo" / "RESULTS.md").write_text(
+            "# Demo\n\nOverall verdict: DEFEATED\n", encoding="utf-8"
+        )
+        return root
+
+    def test_valid_10_column_loop_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = self._setup_repo(td, self._build_loop_doc())
+            res = CV.check_loop_ledger(root)
+            self.assertTrue(res["ok"], res)
+            self.assertEqual(res["rows_parsed"], 10)
+            self.assertEqual(res["answers_rows_parsed"], 10)
+
+    def test_open_or_partial_overall_cannot_mask_unqualified_defeated_report(self) -> None:
+        for overall in ("`open` (still looking)", "`partial` (stopped)"):
+            with self.subTest(overall=overall):
+                with tempfile.TemporaryDirectory() as td:
+                    doc = self._build_loop_doc(
+                        l10_outcome="`mixed` (still under review)",
+                        l10_overall=overall,
+                        l10_anchors="[demo](../empirical/demo/RESULTS.md)",
+                        l10_answers_cell="**Undecided**",
+                    )
+                    root = self._setup_repo(td, doc)
+                    res = CV.check_loop_ledger(root)
+                    self.assertFalse(res["ok"], res)
+                    self.assertTrue(res["propagation_errors"], res)
+                    self.assertTrue(
+                        any("Outcome/Anchors" in e for e in res["propagation_errors"]),
+                        res["propagation_errors"],
+                    )
+
+    def test_answers_missing_row_swapped_order_and_defeated_contradiction_fail(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = self._setup_repo(td, self._build_loop_doc(omit_l10_from_answers=True))
+            res = CV.check_loop_ledger(root)
+            self.assertFalse(res["ok"], res)
+            self.assertTrue(any("missing row(s)" in e for e in res["answers_errors"]), res["answers_errors"])
+
+        with tempfile.TemporaryDirectory() as td:
+            root = self._setup_repo(td, self._build_loop_doc(l10_answer_order_swap=True))
+            res = CV.check_loop_ledger(root)
+            self.assertFalse(res["ok"], res)
+            self.assertTrue(any("row order" in e for e in res["answers_errors"]), res["answers_errors"])
+
+        with tempfile.TemporaryDirectory() as td:
+            doc = self._build_loop_doc(
+                l10_outcome="`defeated`",
+                l10_overall="`open`",
+                l10_anchors="[demo](../empirical/demo/RESULTS.md) (defeated)",
+                l10_answers_cell="**Supported** on benchmarks",
+            )
+            root = self._setup_repo(td, doc)
+            res = CV.check_loop_ledger(root)
+            self.assertFalse(res["ok"], res)
+            self.assertTrue(any("does not mention defeated" in e for e in res["answers_errors"]), res["answers_errors"])
+            self.assertTrue(any("claims proved/supported" in e for e in res["answers_errors"]), res["answers_errors"])
+
+    def test_defeated_outcome_vs_overall_and_invalid_outcome_and_9_col_fail(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            doc = self._build_loop_doc(l10_outcome="`defeated`", l10_overall="`open` (supported)")
+            root = self._setup_repo(td, doc)
+            res = CV.check_loop_ledger(root)
+            self.assertFalse(res["ok"], res)
+            self.assertTrue(any("Outcome is defeated" in e for e in res["errors"]), res["errors"])
+
+        with tempfile.TemporaryDirectory() as td:
+            doc = self._build_loop_doc(l10_outcome="`bogus`")
+            root = self._setup_repo(td, doc)
+            res = CV.check_loop_ledger(root)
+            self.assertFalse(res["ok"], res)
+            self.assertTrue(any("invalid Outcome token" in e for e in res["errors"]), res["errors"])
+
+        with tempfile.TemporaryDirectory() as td:
+            root = self._setup_repo(td, self._build_loop_doc(use_9_cols=True))
+            res = CV.check_loop_ledger(root)
+            self.assertFalse(res["ok"], res)
+            self.assertTrue(any("expected 10" in e for e in res["errors"]), res["errors"])
+
+
 if __name__ == "__main__":
     unittest.main()

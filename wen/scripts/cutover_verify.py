@@ -6,7 +6,7 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 
 Default mode runs with ``EXACT_LEAN=0`` (no ``lake``/``lean`` subprocesses).
 Pass ``--with-lean`` to additionally run ``lake build`` inside ``formal/`` plus
-full Wen→Dao bridge verification (30 classic bridges + 59 general ``.gwen`` bridges).
+full Wen→Dao bridge verification (30 classic bridges + 88 general ``.gwen`` bridges).
 Pass ``--with-lean --with-cargo`` to additionally enforce fresh Cargo exports for
 both bridge suites and run the 36-case Lean↔Rust Xing parity check
 (``wen/scripts/check_xing_lean_rust_parity.py``).
@@ -65,7 +65,7 @@ EXPECTED_HISTORY_PIECE_DESCRIPTORS: frozenset[str] = frozenset(
 )
 MIN_LOOP_ROWS: int = 10
 MAX_LOOP_ROWS: int = 15
-EXPECTED_LOOP_COLUMNS: int = 9
+EXPECTED_LOOP_COLUMNS: int = 10
 EXPECTED_ATLAS_MIN_ITEMS: int = 238
 EXPECTED_SALVAGE_MIN_REFS: int = 1349
 
@@ -1406,15 +1406,17 @@ def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, s
     Enforces:
       - Parses ALL pipe-containing rows inside `## Active Alignment Loop` (including rows without
         a leading/trailing `|`, so pipe-less rendered rows cannot bypass validation).
-      - Exact 9 distinct expected headers in exact positional order (`Row`,
+      - Exact 10 distinct expected headers in exact positional order (`Row`,
         `Alignment Question / Claim`, `Evidential`, `Formal`, `Empirical`, `Runnable`,
-        `Fidelity`, `Overall`, `Anchors & ...`).
-      - Exact unique row set L1..L10 (no missing, extra, duplicate, or malformed rows).
+        `Fidelity`, `Outcome`, `Overall`, `Anchors`).
+      - Exact unique sequential row set L1..LN (10 <= N <= 15).
       - Outer-only Markdown normalization (rejects internal underscores like `p_ass`).
       - Valid `Evidential` (`evidential` / `non-evidential`).
-      - Valid 4 leg tokens (`pass` / `contested` / `open` / `n/a` before any parenthetical note).
+      - Valid 4 audit leg tokens (`pass` / `contested` / `open` / `n/a` before any parenthetical note).
+      - Valid `Outcome` token (`proved` / `supported` / `defeated` / `mixed` / `undecided` / `archived`).
       - Valid `Overall` (`closed` / `partial` / `open` before any parenthetical note).
       - No `closed` row has any `contested` or `open` verification leg.
+      - No `defeated` `Outcome` row has `Overall` claiming `proved` or `supported`.
     """
     errors: list[str] = []
     violations: list[dict[str, str]] = []
@@ -1432,11 +1434,13 @@ def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, s
         4: "empirical",
         5: "runnable",
         6: "fidelity",
-        7: "overall",
+        7: "outcome",
+        8: "overall",
     }
     leg_names = (("Formal", "formal"), ("Empirical", "empirical"), ("Runnable", "runnable"), ("Fidelity", "fidelity"))
     valid_evidential = frozenset({"evidential", "non-evidential"})
     leg_token_re = re.compile(r"^(pass|contested|open|n/a)(?:\s*\([^()]+\))?$")
+    outcome_token_re = re.compile(r"^(proved|supported|defeated|mixed|undecided|archived)(?:\s*\([^()]+\))?$")
     overall_token_re = re.compile(r"^(closed|partial|open)(?:\s*\([^()]+\))?$")
     in_fence = False
 
@@ -1488,8 +1492,8 @@ def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, s
                 for idx, exp in expected_exact_headers.items()
                 if norm_headers[idx] != exp
             ]
-            if not norm_headers[8].startswith("anchors"):
-                hdr_mismatch.append(f"col[8]={norm_headers[8]!r} does not start with 'anchors'")
+            if not norm_headers[9].startswith("anchors"):
+                hdr_mismatch.append(f"col[9]={norm_headers[9]!r} does not start with 'anchors'")
             if hdr_mismatch:
                 errors.append(f"docs/LOOP.md line {lineno}: invalid table headers ({'; '.join(hdr_mismatch)})")
                 continue
@@ -1500,7 +1504,8 @@ def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, s
                 "empirical": 4,
                 "runnable": 5,
                 "fidelity": 6,
-                "overall": 7,
+                "outcome": 7,
+                "overall": 8,
             }
             continue
 
@@ -1542,6 +1547,18 @@ def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, s
                 "(expected 'evidential' or 'non-evidential')"
             )
 
+        outcome_raw = cells[col_map["outcome"]]
+        outcome_norm = _norm_md_cell(outcome_raw)
+        m_outcome = outcome_token_re.match(outcome_norm)
+        outcome_primary = ""
+        if m_outcome is None:
+            errors.append(
+                f"docs/LOOP.md line {lineno} ({row_id}): invalid Outcome token {outcome_raw!r} "
+                "(expected proved/supported/defeated/mixed/undecided/archived)"
+            )
+        else:
+            outcome_primary = m_outcome.group(1)
+
         overall_raw = cells[col_map["overall"]]
         overall_norm = _norm_md_cell(overall_raw)
         m_overall = overall_token_re.match(overall_norm)
@@ -1553,6 +1570,21 @@ def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, s
             is_closed = False
         else:
             is_closed = m_overall.group(1) == "closed"
+
+        if outcome_primary == "defeated" and re.search(r"\b(?:proved|supported)\b", overall_norm):
+            violations.append(
+                {
+                    "row": row_id,
+                    "line": str(lineno),
+                    "overall": overall_raw,
+                    "leg": "Outcome",
+                    "leg_value": outcome_raw,
+                }
+            )
+            errors.append(
+                f"docs/LOOP.md line {lineno} ({row_id}): Outcome is defeated ({outcome_raw}) "
+                f"while Overall claims {overall_raw}"
+            )
 
         for display_leg, key_leg in leg_names:
             leg_raw = cells[col_map[key_leg]]
@@ -1583,7 +1615,10 @@ def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, s
     if not found_active_section:
         errors.append("docs/LOOP.md missing '## Active Alignment Loop' section")
     elif col_map is None:
-        errors.append("docs/LOOP.md missing 9-column verification table header in '## Active Alignment Loop'")
+        errors.append(
+            f"docs/LOOP.md missing {EXPECTED_LOOP_COLUMNS}-column verification table header "
+            "in '## Active Alignment Loop'"
+        )
     else:
         if not seen_separator:
             errors.append("docs/LOOP.md missing Markdown separator row in '## Active Alignment Loop' table")
@@ -1663,6 +1698,8 @@ def check_loop_ledger(root: Path) -> dict[str, Any]:
     errors.extend(table_errors)
     propagation_errors = _check_loop_erratum_propagation(root, loop_text)
     errors.extend(propagation_errors)
+    answers_rows_parsed, answers_errors = _check_loop_answers_consistency(loop_text)
+    errors.extend(answers_errors)
 
     return {
         "ok": len(errors) == 0,
@@ -1671,15 +1708,17 @@ def check_loop_ledger(root: Path) -> dict[str, Any]:
         "links_checked": links_checked,
         "broken": broken[:20],
         "rows_parsed": rows_parsed,
+        "answers_rows_parsed": answers_rows_parsed,
         "consistency_violations_count": len(violations),
         "consistency_violations": violations[:20],
         "propagation_errors": propagation_errors[:20],
+        "answers_errors": answers_errors[:20],
         "errors": errors,
     }
 
 
 LOOP_QUALIFICATION_RE: re.Pattern[str] = re.compile(
-    r"\b(?:quarantined|defeated|contested|partial|open|erratum|falsified)\b",
+    r"\b(?:quarantined|defeated|erratum|falsified|narrowed|retracted)\b",
     re.IGNORECASE,
 )
 LOOP_DEFEATED_REPORT_RE: re.Pattern[str] = re.compile(
@@ -1687,6 +1726,134 @@ LOOP_DEFEATED_REPORT_RE: re.Pattern[str] = re.compile(
     re.IGNORECASE,
 )
 LOOP_MD_LINK_RE: re.Pattern[str] = re.compile(r"\[[^\]]*\]\(([^)#?]+)(?:[?#][^)]*)?\)")
+LOOP_ANSWERS_DEFEATED_ACK_RE: re.Pattern[str] = re.compile(
+    r"\b(?:defeated|withdrawn|retracted)\b|\bnot\s+supported\b",
+    re.IGNORECASE,
+)
+
+
+def _check_loop_answers_consistency(loop_text: str) -> tuple[int, list[str]]:
+    """Verify the human-readable `## Answers` table in docs/LOOP.md stays aligned
+    with `## Active Alignment Loop` (identical ordered row set L1..LN and consistent
+    acknowledgement of defeated outcomes)."""
+    errors: list[str] = []
+    active_order: list[str] = []
+    active_outcomes: dict[str, str] = {}
+    answers_order: list[str] = []
+    answers_cells: dict[str, tuple[int, str]] = {}
+
+    found_answers = False
+    in_answers = False
+    in_active = False
+    in_fence = False
+    answers_seen_header = False
+    active_seen_header = False
+
+    for lineno, raw_line in enumerate(loop_text.splitlines(), 1):
+        stripped = raw_line.strip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if stripped.startswith("## "):
+            in_active = bool(re.match(r"^##\s+Active Alignment Loop\b", stripped))
+            if re.match(r"^##\s+Answers\b", stripped):
+                found_answers = True
+                in_answers = True
+                answers_seen_header = False
+            else:
+                in_answers = False
+            active_seen_header = False
+            continue
+        if "|" not in stripped:
+            continue
+        body = stripped
+        if body.startswith("|"):
+            body = body[1:]
+        if body.endswith("|"):
+            body = body[:-1]
+        cells = [c.strip() for c in body.split("|")]
+        if all(re.fullmatch(r":?-{3,}:?", c.replace(" ", "")) for c in cells):
+            continue
+
+        if in_answers:
+            if not answers_seen_header:
+                answers_seen_header = True
+                continue
+            if len(cells) < 3:
+                errors.append(f"docs/LOOP.md line {lineno}: '## Answers' row has {len(cells)} columns, expected >= 3")
+                continue
+            row_label = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cells[0])
+            row_norm = _norm_md_cell(row_label)
+            m_row = re.match(r"^(l\d+)(?:\s*\([^()]+\))?$", row_norm)
+            if not m_row:
+                errors.append(f"docs/LOOP.md line {lineno}: invalid '## Answers' row id {cells[0]!r}")
+                continue
+            row_id = m_row.group(1).upper()
+            if row_id in answers_cells:
+                errors.append(
+                    f"docs/LOOP.md line {lineno}: duplicate '## Answers' row {row_id} "
+                    f"(first seen at line {answers_cells[row_id][0]})"
+                )
+                continue
+            answers_order.append(row_id)
+            answers_cells[row_id] = (lineno, cells[2])
+        elif in_active:
+            if len(cells) != EXPECTED_LOOP_COLUMNS:
+                continue
+            if not active_seen_header:
+                active_seen_header = True
+                continue
+            row_norm = _norm_md_cell(cells[0])
+            m_row = re.match(r"^(l\d+)(?:\s*\([^()]+\))?$", row_norm)
+            if not m_row:
+                continue
+            row_id = m_row.group(1).upper()
+            if row_id not in active_outcomes:
+                active_order.append(row_id)
+                active_outcomes[row_id] = _norm_md_cell(cells[7])
+
+    if not found_answers:
+        errors.append("docs/LOOP.md missing '## Answers' section")
+        return 0, errors
+
+    if not answers_order:
+        errors.append("docs/LOOP.md '## Answers' table has no rows")
+        return 0, errors
+
+    missing_in_answers = [r for r in active_order if r not in answers_cells]
+    extra_in_answers = [r for r in answers_order if r not in active_outcomes]
+    if missing_in_answers:
+        errors.append(f"docs/LOOP.md '## Answers' missing row(s) present in Active Alignment Loop: {missing_in_answers}")
+    if extra_in_answers:
+        errors.append(f"docs/LOOP.md '## Answers' has extra row(s) absent from Active Alignment Loop: {extra_in_answers}")
+    if not missing_in_answers and not extra_in_answers and answers_order != active_order:
+        errors.append(
+            f"docs/LOOP.md '## Answers' row order {answers_order} does not match Active Alignment Loop {active_order}"
+        )
+
+    for row_id in active_order:
+        if row_id not in answers_cells:
+            continue
+        ans_line, ans_raw = answers_cells[row_id]
+        ans_norm = _norm_md_cell(re.sub(r"\]\([^)]+\)", "]", ans_raw))
+        outcome_norm = active_outcomes[row_id]
+        m_primary = re.match(r"^(proved|supported|defeated|mixed|undecided|archived)\b", outcome_norm)
+        outcome_primary = m_primary.group(1) if m_primary else ""
+        if outcome_primary == "defeated" or re.search(r"\bdefeated\b", outcome_norm):
+            if not LOOP_ANSWERS_DEFEATED_ACK_RE.search(ans_norm):
+                errors.append(
+                    f"docs/LOOP.md line {ans_line} ({row_id}): Active Alignment Loop Outcome is {outcome_norm!r} "
+                    f"but '## Answers' Answer cell ({ans_raw!r}) does not mention defeated/withdrawn/retracted/not supported"
+                )
+        if outcome_primary == "defeated" and re.search(r"(?<!not\s)\b(?:proved|supported)\b", ans_norm):
+            errors.append(
+                f"docs/LOOP.md line {ans_line} ({row_id}): Active Alignment Loop Outcome is defeated ({outcome_norm!r}) "
+                f"but '## Answers' Answer cell ({ans_raw!r}) claims proved/supported"
+            )
+
+    return len(answers_order), errors
 
 
 def _load_quarantined_lean_paths(root: Path) -> set[str]:
@@ -1764,11 +1931,12 @@ def _check_loop_erratum_propagation(root: Path, loop_text: str) -> list[str]:
                     triggers.append(f"defeated:{rel}")
 
         if triggers:
-            visible = re.sub(r"\]\([^)]+\)", "]", raw_line)
+            visible = re.sub(r"\]\([^)]+\)", "]", f"{cells[7]} {cells[9]}")
             if not LOOP_QUALIFICATION_RE.search(visible):
                 errors.append(
                     f"docs/LOOP.md line {lineno} ({row_id}): links to {triggers} "
-                    "without an explicit qualification (quarantined/DEFEATED/contested/partial/open/erratum/falsified)"
+                    "without an explicit qualification in Outcome/Anchors "
+                    "(quarantined/defeated/erratum/falsified/narrowed/retracted)"
                 )
     return errors
 
@@ -2790,8 +2958,8 @@ def check_bridges_ledger(root: Path) -> dict[str, Any]:
 
 def check_general_bridges_ledger(root: Path) -> dict[str, Any]:
     """Static verification of wen/bridges/general/general_bridges_ledger.json (no cargo, no lean):
-    all 59+ bridges (59+ distinct Dao theorems) across 18+ files, export sha256, all 48+ Dao source
-    sha256s, every bridge .lean and referenced .gwen file on disk, and zero dirty axioms."""
+    all bridges (minimum floor 59; 88 currently in ledger) across 18+ files, export sha256,
+    all 48+ Dao source sha256s, every bridge .lean and referenced .gwen file on disk, and zero dirty axioms."""
     ledger_rel = "wen/bridges/general/general_bridges_ledger.json"
     rerun = "rerun python3 -B -O wen/bridges/general/verify_general_bridges.py --check --require-fresh"
     lp = root / ledger_rel
@@ -4106,7 +4274,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--with-lean",
         action="store_true",
-        help="Additionally run `lake build` inside formal/ plus full Wen->Dao bridge verification (30 classic + 59 general .gwen bridges; uses --no-regen unless --with-cargo is also set).",
+        help="Additionally run `lake build` inside formal/ plus full Wen->Dao bridge verification (30 classic + 88 general .gwen bridges; uses --no-regen unless --with-cargo is also set).",
     )
     parser.add_argument(
         "--with-cargo",
@@ -4383,7 +4551,7 @@ def main(argv: list[str] | None = None) -> int:
                 ok, rc, tail, kind="classic", min_bridges=30
             )
 
-        # Full general .gwen->Dao bridges verification (59 bridges across 18 files)
+        # Full general .gwen->Dao bridges verification (88 currently in ledger; floor >= 59)
         general_bridges_script = root / "wen" / "bridges" / "general" / "verify_general_bridges.py"
         if not formal_ok:
             gates["wen_general_bridges_verify"] = {
