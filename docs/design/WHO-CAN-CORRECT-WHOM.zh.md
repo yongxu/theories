@@ -84,7 +84,7 @@
 | 经过 | 谁改变了谁的什么选择 | 哪一步还看不出来 |
 |---|---|---|
 | 11 月 20 日，调整研究目标 | 旧 `archive/v1-final:GOALS.md` 第 84 行记载，AI 起草了几部分文字，Ren 看了其中的英文目标并同意落地。记录特地注明其余部分没有读。 | 可以引用这次同意的范围。若把其余判断都以 Ren 的名义传下去，接手人便难以知道哪些还可质疑。 |
-| 12 月 11 日，合并几份数学证明 | [初稿](formal-spine-review/SPINE-REVIEW.zh.md#L181)想用一条办法统一五处。另一位 [AI 读者](formal-spine-review/rank13-classification.zh.md#L95)指出，误差一直不超过十，推不出误差会逐步缩小。一个[具体例子](formal-spine-review/rank13/classification.json#L167)甚至允许步长为零。后来改用随时间变化的上界，[有三项改证，另有一项明确保留原证明](formal-spine-review/rank13-classification.zh.md#L163)。[今天的证明](../../formal/Dao/Analysis/Geometry/WillemsDissipative.lean#L135)仍在用。 | 有人能替同伴发现推理错误。整体方向由谁选、Ren 是否省了时间，不能由代码读出。 |
+| 12 月 11 日，合并几份数学证明 | [初稿](formal-spine-review/SPINE-REVIEW.zh.md#L181)想用一条办法统一五处。另一位 [AI 读者](formal-spine-review/rank13-classification.zh.md#L95)指出，误差一直不超过十，推不出误差会逐步缩小。一个[具体例子](formal-spine-review/rank13/classification.json#L167)甚至允许步长为零。后来改用随时间变化的上界，[有三项改证，另有一项明确保留原证明](formal-spine-review/rank13-classification.zh.md#L163)。[今天的证明](../../formal/Dao/Analysis/Dynamics/WillemsDissipative.lean#L135)仍在用。 | 有人能替同伴发现推理错误。整体方向由谁选、Ren 是否省了时间，不能由代码读出。 |
 | 12 月 15–16 日，反复改进一组预测 | [当事 AI 自述](../../history/explorations/direction-review-20261216/participation/README.zh.md#question)，成败都会引来下一轮，Ren 追问才停。原来说的两处「伤害」依据是预测误差。换到同一批模拟选择题，用这个程序反而比默认办法多猜中 149 道。后来把何时停写进了[工作约定](../../AGENTS.md#when-to-continue)。 | 可以确认这次外来纠偏。后来的工作约定能否让接手者在无人提醒时改向，仍需另看。 |
 | 12 月 21 日，六份合约 | [只看原稿和工作约定的读者](ALIGNMENT-REFLECTION-2026-12-21.zh.md#choice)没有照搬四路比较，找到只停一轮的路。复查又发现，零名额不能证明有人自愿等待，换掉所有承载者也能有[同一本公账](COOPERATION-AND-RENEWAL.zh.md#next)。四路比较的优先建议已撤回。 | 原稿已经容得下读者自行改题，不能把它算成后来那篇反思的效果。 |
 | 这一次，交接评分 | 我先提出汇总改法，也发现漏两条能翻转。复核者找到漏一条的反例。我重放后把它作为暂不采用的依据。 | 复核是明确委托的。不能把这次协作算成无人提醒时我主动发现所有问题。 |

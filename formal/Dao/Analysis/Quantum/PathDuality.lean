@@ -1,5 +1,5 @@
 import Dao.Core.Kernel.Observation
-import Dao.Analysis.Geometry.CarrierReadout
+import Dao.Analysis.Quantum.CarrierReadout
 
 /-!
 # Two paths, one marker
@@ -13,12 +13,15 @@ This recovers the operational part of CFP3 (`WaveParticleComplementarity`).
 Factoring both the initial state and the effect into Gram products lets us work
 directly with a mixed marker. The measurement acts on the marker alone.
 The XZ disk is an instance of the three-direction cone in `CarrierReadout`.
+
+**Main theorem.** `duality`: bounds the distinguishability of the two paths by any binary effect
+on the marker against the interference visibility measured by phase scanning.
 -/
 
 noncomputable section
-namespace Dao.Analysis.Geometry.PathDuality
+namespace Dao.Analysis.Quantum.PathDuality
 
-open Dao.Analysis.Geometry.QuantumRelativeEntropy
+open Dao.Analysis.Quantum.QuantumRelativeEntropy
 open scoped Matrix MatrixOrder ComplexOrder ComplexConjugate InnerProductSpace
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -255,4 +258,4 @@ theorem recordSplit :
     have h := (bestBias 0 0 (by norm_num)).2 ⟨M, hM, hN, h1.symm⟩
     norm_num at h
 
-end Dao.Analysis.Geometry.PathDuality
+end Dao.Analysis.Quantum.PathDuality

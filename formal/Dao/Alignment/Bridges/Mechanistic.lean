@@ -5,7 +5,7 @@ import Dao.Core.Dissipation.Deadlines
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Kernel.FiniteLog
 import Dao.Analysis.Geometry.BaseNorm
-import Dao.Analysis.Geometry.WillemsDissipative
+import Dao.Analysis.Dynamics.WillemsDissipative
 import Dao.Analysis.Geometry.EuclideanProjection
 import Dao.Analysis.Probability.Divergences
 import Dao.Analysis.Dynamics.DescentAndInvariance
@@ -33,6 +33,11 @@ import Mathlib.Tactic
 # Projected reports and a catalogue of mechanistic examples
 
 Section 8 connects geometry, finite writes and the reader of a single channel.
+
+**Main theorem.** `entangledSurgeryContinuousPareto`: for unit vectors `u`, `v` with overlap `c`,
+every orthogonal projection `P` satisfies `|c| ≤ ‖P u‖ + ‖v - P v‖`, and removing `u` subtracts
+exactly `c^2` from the squared norm of `v`.
+
 Items 1–6 below group separate models. Within these items the theorems are separate; only
 Section 8 connects a projection with a cut.
 1. **Removing one direction.** `entangledSurgeryContinuousPareto`: for unit vectors `u`, `v` with
@@ -71,7 +76,7 @@ open Dao.Core.Dissipation.Deadlines
 
 open Dao.Core.Kernel.Boundaries
 open Dao.Analysis.Geometry.BaseNorm
-open Dao.Analysis.Geometry.WillemsDissipative
+open Dao.Analysis.Dynamics.WillemsDissipative
 open Dao.Analysis.Geometry.EuclideanProjection
 open Dao.Analysis.Probability.Divergences
 open Dao.Analysis.Dynamics.DescentAndInvariance

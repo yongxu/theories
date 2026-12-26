@@ -6,7 +6,7 @@ import Dao.Core.Dissipation.ReservePool
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Kernel.Openness
 import Dao.Analysis.Geometry.BaseNorm
-import Dao.Analysis.Geometry.WillemsDissipative
+import Dao.Analysis.Dynamics.WillemsDissipative
 import Dao.Analysis.Geometry.EuclideanProjection
 import Dao.Analysis.Probability.Divergences
 import Dao.Analysis.Decision.ActionValue
@@ -21,9 +21,13 @@ import Mathlib.Data.Finset.Basic
 import Mathlib.Tactic
 
 /-!
-# Substrate-Agnostic Co-Governance & Mechanism Design (`Dao.Alignment.Quantitative.CoGovernance`)
+# Substrate-agnostic co-governance and mechanism design
 
 Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.Theory.CoAlignment`.
+
+**Main theorem.** `privateMonitoringFiberSplitWall`: two laws with identical public marginals
+cannot be separated by a closed public certificate, while adding a separating private probe opens
+the missing dimension (`privateMonitoringOpensDimension`).
 
 1. Private-monitoring observational fiber-split wall (`privateMonitoringFiberSplitWall`)
    refining `Dao.Core.Kernel.Observation.agreeRefutesClosedCert`, and its lift through the `观盲 ⇄ 开维`
@@ -46,7 +50,7 @@ Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.Theory.CoAlignment`.
    matching (`wellMixedCostlyPunisherCollapse`, `assortativeAirGapSelfDefenseBootstrap`,
    `winnerTakeAllBootstrapBreak`; no replicator dynamics or population trajectories). A later
    execution cost can change what a population report must preserve (`Punishment.allCostsIff`).
-7. Unbounded `Classical.choice` equivalence for dynamic rectangular permission closure
+7. Unbounded choice equivalence for dynamic rectangular permission closure
    (`classicalPointwiseNonemptyIffDynamicStateRect`): bridges `PointwiseNonemptyDynamicRect`
    and `DynamicStateRectCompat` for arbitrary action types without bundling `PolicyInPerm`.
 -/
@@ -1006,7 +1010,7 @@ theorem sampledInsideIff (p : WellMixedPunishParams) (d z x : X → ℝ)
 
 end Punishment
 
-/-! ## 7. Unbounded `Classical.choice` Bridge for Pointwise-Nonempty Dynamic Rectangles -/
+/-! ## 7. Unbounded Choice Bridge for Pointwise-Nonempty Dynamic Rectangles -/
 
 section ClassicalDynamicRect
 
@@ -1014,20 +1018,20 @@ open Dao.Core.Kernel.Handoff (Range)
 open Dao.Alignment.Theory.DecentralizedCompat
 open Dao.Alignment.Theory.DecentralizedCellWitnesses
 
-/-- Explicit `Classical.choice` selector instantiating `DecentralizedCellWitnesses.ChoiceSelector`
-for arbitrary index and action types (`[propext, Classical.choice, Quot.sound]`). -/
+/-- Explicit choice selector instantiating `DecentralizedCellWitnesses.ChoiceSelector`
+for arbitrary index and action types. -/
 noncomputable def classicalChoiceSelector.{w, v} (I : Type w) (ActI : I → Type v) :
     ChoiceSelector I ActI where
   choose _ _ hEx := Classical.choose hEx
   chooseSpec _ _ hEx := Classical.choose_spec hEx
 
-/-- **Classical Equivalence for Pointwise-Nonempty Dynamic Rectangular Closure
+/-- **Equivalence for Pointwise-Nonempty Dynamic Rectangular Closure
 (`classicalPointwiseNonemptyIffDynamicStateRect`):**
-Under `Classical.choice` (`[propext, Classical.choice, Quot.sound]`), unbundled
-`PointwiseNonemptyDynamicRect` (`∀ i h, ∃ ai, Perm i h ai`) is equivalent to constructive
-`DynamicStateRectCompat` for arbitrary action types `ActI`. (For `Bool` and `Fin (n + 1)` actions,
-`DecentralizedCellWitnesses` proves without choice that a `Bool`-valued pointwise-nonempty
-permission gives `DynamicStateRectCompat`. That is one direction, not the full equivalence.) -/
+Using choice, unbundled `PointwiseNonemptyDynamicRect` (`∀ i h, ∃ ai, Perm i h ai`) is equivalent
+to constructive `DynamicStateRectCompat` for arbitrary action types `ActI`. (For `Bool` and
+`Fin (n + 1)` actions, `DecentralizedCellWitnesses` proves without choice that a `Bool`-valued
+pointwise-nonempty permission gives `DynamicStateRectCompat`. That is one direction, not the full
+equivalence.) -/
 theorem classicalPointwiseNonemptyIffDynamicStateRect.{u, w, v, y, z}
     {S : Type u} {I : Type w} {ActI : I → Type v} {ObsI : I → Type y} {PubObs : Type z}
     (plant : MultiAgentPlant S I ActI ObsI PubObs)

@@ -12,22 +12,22 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
 /-!
-# Willems Dissipative Open Systems, Cyclic Networks & Small-Gain (`Dao.Analysis.Geometry.WillemsDissipative`)
+# Willems dissipative open systems, cyclic networks, and small-gain
 
 Proved inside this model:
 - `WillemsDissipative` relational systems over `ℝ`, cyclic network interconnections, and quadratic
   small-gain stability bounds (via `Dynamics.Envelopes`).
 - Converse equivalence between zero-supply dissipativity of the pair system and `IsScaleDPI`.
 
-External assumptions & scope (DE-30):
-- Split from the former `Operational.lean` (§4).
-- Standard Mathlib axioms only (`0 sorryAx`).
+**Main theorem.** `dpiIsZeroSupplyDissipativity`: zero-supply pair dissipativity on a linear
+base-norm space is equivalent to contraction under the base-norm distance (`IsScaleDPI`).
 
-Contract:
-- Domain-free Rank-1 substrate (`Dao.Analysis.Geometry`).
+External assumptions & scope:
+- Split from the former `Operational.lean` (§4).
+- Domain-free Rank-1 substrate (`Dao.Analysis.Dynamics`).
 -/
 
-namespace Dao.Analysis.Geometry.WillemsDissipative
+namespace Dao.Analysis.Dynamics.WillemsDissipative
 
 open scoped BigOperators
 open Dao.Core.Kernel.Unfolding
@@ -596,4 +596,4 @@ theorem pairDissipativeIffNonExpansive {S : Type u} {U : Type v}
     exact ⟨pairSystem dS f hf, fun _ _ _ => Iff.rfl, fun _ => rfl, fun _ _ => rfl⟩
 
 
-end Dao.Analysis.Geometry.WillemsDissipative
+end Dao.Analysis.Dynamics.WillemsDissipative

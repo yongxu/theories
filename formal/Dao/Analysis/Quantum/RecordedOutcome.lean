@@ -1,4 +1,4 @@
-import Dao.Analysis.Geometry.QuantumRelativeEntropy
+import Dao.Analysis.Quantum.QuantumRelativeEntropy
 
 /-!
 # Forgetting an outcome and conditioning on it
@@ -10,12 +10,16 @@ give different records. The conditional state requires a positive weight.
 This recovers the Lüders result of CFP2, ProjectionTaxonomy, stage 4. We
 bound every binary test on the output. A surviving record attains the bound.
 A reset can preserve all the outcome probabilities while erasing that record.
+
+**Main theorem.** `ludersGap`: for any binary effect on the output of a Kraus instrument, the
+difference between the unread output and the state conditioned on label `k` is at most
+`1 - (law Φ ρ).w k`, and is attained when the record stays distinguishable.
 -/
 
 noncomputable section
-namespace Dao.Analysis.Geometry.RecordedOutcome
+namespace Dao.Analysis.Quantum.RecordedOutcome
 
-open Dao.Analysis.Geometry.QuantumRelativeEntropy
+open Dao.Analysis.Quantum.QuantumRelativeEntropy
 open Dao.Analysis.Probability.Divergences
 open scoped Matrix MatrixOrder ComplexOrder
 
@@ -204,4 +208,4 @@ theorem resetCounterexample (i : Bool) :
     smul_eq_mul, ← Matrix.single_add]
   norm_num [diagonalState, fairBool]
 
-end Dao.Analysis.Geometry.RecordedOutcome
+end Dao.Analysis.Quantum.RecordedOutcome

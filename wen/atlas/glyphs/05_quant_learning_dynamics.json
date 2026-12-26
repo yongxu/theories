@@ -735,7 +735,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "势能、存储势函数与损失景观（WillemsDissipative storage / loss landscape）。",
-          "source_hint": "Dao.Analysis.Geometry.WillemsDissipative.WillemsDissipative；Dao.Learning.Neural.EoSHypocoerciveTube"
+          "source_hint": "Dao.Analysis.Dynamics.WillemsDissipative.WillemsDissipative；Dao.Learning.Neural.EoSHypocoerciveTube"
         }
       ]
     },
@@ -1356,7 +1356,7 @@
           "stratum": "S1",
           "status": "mapped",
           "gloss": "威勒姆斯耗散性（WillemsDissipative）、交换子耗散与纯链耗损。",
-          "source_hint": "Dao.Analysis.Geometry.WillemsDissipative.WillemsDissipative；Dao.Analysis.CommutantDrain"
+          "source_hint": "Dao.Analysis.Dynamics.WillemsDissipative.WillemsDissipative；Dao.Analysis.CommutantDrain"
         },
         {
           "id": "散@sǎn@H1",

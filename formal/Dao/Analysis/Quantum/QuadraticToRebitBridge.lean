@@ -1,5 +1,5 @@
 import Dao.Core.Number.ComplexAlgebra
-import Dao.Analysis.Geometry.RealComplexTomography
+import Dao.Analysis.Quantum.RealComplexTomography
 import Dao.Analysis.Geometry.RenouNetwork
 
 /-!
@@ -19,7 +19,7 @@ matrices spanned by `1` and `J ⊗ₖ J` are then a copy of the extension with p
 
 **Main theorem.** `splitZeroDivisorsMapToRealBlindPOVM`: two of these zero divisors, `(1/2, 1/2)`
 and `(1/2, -1/2)`, become the two projections of the joint measurement in
-`Dao.Analysis.Geometry.RealComplexTomography`. The two states it tells apart are the `+1` and `-1`
+`Dao.Analysis.Quantum.RealComplexTomography`. The two states it tells apart are the `+1` and `-1`
 sectors of `J ⊗ₖ J` (`blindStatesAreRelativeChiralitySectors`).
 
 **Also here.** If both sides share one complex `i`, the product is just `-1`
@@ -32,13 +32,13 @@ result.
 **Does not show.** Where `J` comes from, or anything about nature. The facts are standard algebra.
 -/
 
-namespace Dao.Analysis.Geometry.QuadraticToRebitBridge
+namespace Dao.Analysis.Quantum.QuadraticToRebitBridge
 
 open scoped Matrix Kronecker
 open Dao.Core.WenSemantics.DifferentialRing
 open Dao.Core.Number.ComplexAlgebra
 open Dao.Analysis.Geometry.BaseNorm
-open Dao.Analysis.Geometry.RealComplexTomography
+open Dao.Analysis.Quantum.RealComplexTomography
 open Dao.Analysis.Geometry.RenouNetwork
 
 noncomputable section
@@ -618,7 +618,7 @@ theorem quadraticAndNetworkFactsTogether :
           g.toFun (quadAxis realCommRingData) = realRotGenElem →
           ∀ z : Quad ℝ, g.toFun z = lift.toFun z)) ∧
      (∀ (n : Type) [Fintype n] [DecidableEq n]
-        (ρ : Dao.Analysis.Geometry.QuantumRelativeEntropy.DensityState n)
+        (ρ : Dao.Analysis.Quantum.QuantumRelativeEntropy.DensityState n)
         (U E : Matrix n n ℂ),
         (realifyMat E * (realifyMat U * ((1 / 2 : ℝ) • realifyMat ρ.mat) * (realifyMat U)ᵀ)).trace =
           (E * (U * ρ.mat * Uᴴ)).trace.re)) ∧
@@ -673,4 +673,4 @@ theorem quadraticAndNetworkFactsTogether :
 
 end
 
-end Dao.Analysis.Geometry.QuadraticToRebitBridge
+end Dao.Analysis.Quantum.QuadraticToRebitBridge

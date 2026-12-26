@@ -1,5 +1,5 @@
 import Dao.Analysis.Geometry.BaseNorm
-import Dao.Analysis.Geometry.QuantumRelativeEntropy
+import Dao.Analysis.Quantum.QuantumRelativeEntropy
 import Mathlib.Algebra.Quaternion
 import Mathlib.Data.Sym.Card
 
@@ -34,11 +34,11 @@ combine real systems in another way are not covered.
 experiment. The results are standard mathematics.
 -/
 
-namespace Dao.Analysis.Geometry.RealComplexTomography
+namespace Dao.Analysis.Quantum.RealComplexTomography
 
 open scoped Matrix Kronecker BigOperators ComplexOrder MatrixOrder Quaternion
 open Dao.Analysis.Geometry.BaseNorm
-open Dao.Analysis.Geometry.QuantumRelativeEntropy
+open Dao.Analysis.Quantum.QuantumRelativeEntropy
 
 noncomputable section
 
@@ -1064,4 +1064,4 @@ theorem realBlindStatesPovmAndBaseDistOne :
 
 end
 
-end Dao.Analysis.Geometry.RealComplexTomography
+end Dao.Analysis.Quantum.RealComplexTomography
