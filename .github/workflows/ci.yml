@@ -545,10 +545,10 @@ jobs:
         working-directory: formal
         run: lake exe cache get
       # Of formal/Dao, only Dao.Tools.PhiExport is left to full-release-verify.
-      - name: Build Dao.Test.Axioms and the spine sharpness tests
+      - name: Build Dao.Test.Axioms, SpineChallengeContract, and SpineSharpness
         working-directory: formal
         run: |
-          lake build Dao.Test.Axioms Dao.Test.SpineSharpness
+          lake build Dao.Test.Axioms Dao.Test.SpineChallengeContract Dao.Test.SpineSharpness
           # Publish only built zero-Mathlib Dao targets so Mathlib artifacts (~5 GB, already served
           # by `lake exe cache get`) are never copied into GitHub Actions' 10 GB cache quota.
           ZERO_MATHLIB_TARGETS=(DaoCore Dao.Alignment.Spine)

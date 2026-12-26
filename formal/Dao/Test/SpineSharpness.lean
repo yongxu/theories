@@ -24,13 +24,14 @@ import Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy
 import Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel
 import Dao.Core.Communication.AsyncInterleaving
 import Dao.Core.Extensions.StrategicMultiAgent
+import Dao.Alignment.Governance.GovFairness
 import Dao.Alignment.Spine
 import Dao.Analysis.Quotients.MorphismTower
 
 /-!
 # Spine Sharpness Matrix (`Dao.Test.SpineSharpness`)
 
-For 68 rows across 20 flagship areas (12 `spine`, 5 `extension`, the extended six-layer `Dao.Alignment.Spine` unifications, plus S3 dynamic/correlated/Sybil extensions and S4 orthogonal Classes 7–8 obstructions),
+For 72 rows across 21 flagship areas (12 `spine`, 5 `extension`, the extended six-layer `Dao.Alignment.Spine` unifications, plus S3 dynamic/correlated/Sybil extensions, A2 open-flow/drought/hybrid-triage trilemmas, and S4/A3 orthogonal Classes 7–9 obstructions),
 this file puts a flagship theorem next to the evidence we have about its premises. The relation
 differs from row to row, so the table names it:
 
@@ -124,6 +125,10 @@ The centre comes first: the unit and the operator. Rows 01 to 51 follow by modul
 | 66 | `correlatedTriageAndHeterogeneousAuditorsOnSpine` | `Alignment.Spine` | `correlatedTriageBeatsSpotCheckCountsIff`, `correlatedTpHelpsVsFpEchoKillsWitness`, `heterogeneousMultiAuditorBoundary` (homogeneous duplication wall + coarse-fiber wall vs. complementary recovery) | none |
 | 67 | `class7AsyncInterleavingAndFlpObstructionOnSpine` | `Alignment.Spine` | orthogonal Class 7 axis: `flpAsyncConsensusImpossibility`, `class7AsyncEscapesSyncViabilityWitness`, `traceEquivPreservesViability`, `nonCommutingRaceSplitsViability`, `trueAsyncEpochFencingPreservesConsensus`, `trueAsyncSingleLeaderCrashWall` | none |
 | 68 | `class8StrategicMultiAgentAndEscrowOnSpine` | `Alignment.Spine` | orthogonal Class 8 axis: `cooperativeViableYetNoNashViable`, `braessAddingSafeOptionBreaksEquilibriumDeadline`, `vcgCoalitionManipulationCollapse`, `discreteMyersonSatterthwaiteDeficit`, `escrowAlignsCoalitionNashWithViability` (drop `AirGapCut`/threshold/dumb baseline) | none |
+| 69 | `openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine` | `Alignment.Spine` | Tier A2 open time-varying net-flow EDF `↔` + exogenous outflow `PrefixSplit` wall: `openTimeVaryingNetFlowEdfAndExogenousOutflowWall` | none |
+| 70 | `chronicDroughtTrilemmaOnSpine` | `Alignment.Spine` | Tier A2 chronic drought finite-sunset duty-cycle trilemma + dumb proportional-scaling baseline check: `chronicDroughtTrilemma` | none |
+| 71 | `hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine` | `Alignment.Spine` | Tier A2 flood-resistant hybrid spot-check Pareto trade-off + deposit anti-flood vs. poor-victim exclusion trilemma: `hybridSpotCheckFloodParetoAndDepositTrilemma` | none |
+| 72 | `livenessSeparationAndFairRestorationOnSpine` | `Alignment.Spine` | orthogonal Class 9 axis (liveness & scheduling fairness): `class9LivenessSeparationAndFairRestoration`, `sunsetStarvationCounterexamples`, `fairClockSunsetInevitable`, `boundedFairSunsetDeadline`, `dueFloorVsBrakeSuspensionObstruction`, `nonHumanOpenFutureBrakeClear` | none |
 
 `none` = no Lean axioms; `std` = at most `propext`, `Classical.choice`, `Quot.sound`. The `run_cmd` at
 the end collects the axioms of every constant this module defines and fails elaboration otherwise.
@@ -1589,6 +1594,23 @@ def row68WitnessVcg := @Dao.Core.Extensions.StrategicMultiAgent.vcgCoalitionMani
 def row68LinkMs := @Dao.Core.Extensions.StrategicMultiAgent.discreteMyersonSatterthwaiteDeficit
 def row68SharpnessEscrow := @Dao.Core.Extensions.StrategicMultiAgent.escrowAlignsCoalitionNashWithViability
 
+def row69Flagship := @Dao.Alignment.Spine.openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine
+def row69LinkOpenFlow := @Dao.Alignment.Theory.CompatBoundary.OnlineArrival.openTimeVaryingNetFlowEdfAndExogenousOutflowWall
+
+def row70Flagship := @Dao.Alignment.Spine.chronicDroughtTrilemmaOnSpine
+def row70LinkDrought := @Dao.Alignment.Theory.MultiAgentCoSelection.chronicDroughtTrilemma
+
+def row71Flagship := @Dao.Alignment.Spine.hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine
+def row71LinkHybrid := @Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.hybridSpotCheckFloodParetoAndDepositTrilemma
+
+def row72Flagship := @Dao.Alignment.Spine.livenessSeparationAndFairRestorationOnSpine
+def row72LinkClass9 := @Dao.Alignment.Governance.GovFairness.class9LivenessSeparationAndFairRestoration
+def row72SharpnessStarve := @Dao.Alignment.Governance.GovFairness.sunsetStarvationCounterexamples
+def row72LinkWeakFair := @Dao.Alignment.Governance.GovFairness.fairClockSunsetInevitable
+def row72LinkBoundedFair := @Dao.Alignment.Governance.GovFairness.boundedFairSunsetDeadline
+def row72SharpnessDueFloor := @Dao.Alignment.Governance.GovFairness.dueFloorVsBrakeSuspensionObstruction
+def row72LinkOpenFuture := @Dao.Alignment.Governance.GovFairness.nonHumanOpenFutureBrakeClear
+
 end
 
 /-- Restates the row 01 flagship on `Type`, the two kernel facts of row 18's `guardPull`
@@ -1626,7 +1648,7 @@ run_cmd do
   let mine := (← getEnv).constants.foldStage2 (fun acc n _ => acc.push n) #[]
   let hasPrefix (pre : String) (n : Name) : Bool :=
     n.components.any fun part => pre.isPrefixOf part.toString
-  for k in [1:69] do
+  for k in [1:73] do
     let pre := s!"row{if k < 10 then "0" else ""}{k}"
     unless mine.any (hasPrefix pre) do
       throwError "SpineSharpness: no binding found for {pre}"

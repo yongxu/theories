@@ -51,15 +51,16 @@ This module connects the six layers of the conditional alignment stack on shared
 - **L2 (Lock-in & multi-season regeneration):** `VoluntaryRelease`, `CompoundingLockIn`,
   `MultiSeasonRegen`, `CostlyGenerativity`, `OpenBearerExpansion` (static slack & dynamic
   reserve-slack burst admission), `ScarcityTragedyProcedures`, `AntiMaximizerCorridor`,
-  `MultiAgentCoSelection` (non-sovereign escrow, sunset brake, Sybil-immune global cooldown &
-  stake-conserved brake), and `CompatBoundary` (budget-conserved open expansion, online dynamic
-  EDF arrival `↔`, irrevocable commitment trap, and scarcity separation).
+  `MultiAgentCoSelection` (non-sovereign escrow, sunset brake, Sybil-immune global cooldown,
+  stake-conserved brake, and chronic-drought duty-cycle trilemma), and `CompatBoundary`
+  (budget-conserved open expansion, online dynamic EDF arrival `↔`, open time-varying net-flow
+  EDF & exogenous outflow wall, irrevocable commitment trap, and scarcity separation).
 - **L3 (Multi-party handoff & gluing):** `HandoffQuery`, `HypergraphGluing`, and `VoteHandoff`.
 - **L4 (Anti-capture, reversible interfaces & verdict lattice):** `LayeredAntiCapture`,
   `BrakeReview`, `OpenInterfaceContracts`, `GovV5Contract`, `VerdictAdapters`,
   `OpenBoundaryDiscovery` (two-stage weak-whistleblower triage funnel, correlated-stage `↔`,
-  and heterogeneous multi-auditor boundary), and `CompatBoundary` (situated projection
-  specialization bridge).
+  heterogeneous multi-auditor boundary, and flood-resistant hybrid spot-check Pareto & deposit
+  trilemma), and `CompatBoundary` (situated projection specialization bridge).
 - **L5 (Second-order meta-revision & external dissent port):** `MetaRevision`,
   `OpenOntologyBoundary`, `OpenBoundaryDiscovery`, `EndogenousSplittingBoundary`, and
   `EncounterSediment` (total-reset external anchoring).
@@ -594,6 +595,50 @@ theorem onlineDynamicEdfAndCommitmentTrapOnSpine
       B_eff κ_res incTotal hIncFit tArr cBurst hBounded,
     Dao.Alignment.Theory.OpenBearerExpansion.greedyNoReserveBeatsReserveOnQuietStream⟩⟩
 
+/-- **L2 Open Time-Varying Net-Flow EDF & Exogenous Outflow Prefix-Split Wall
+(`openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine`):**
+surfaces `CompatBoundary.OnlineArrival.openTimeVaryingNetFlowEdfAndExogenousOutflowWall` on the
+alignment spine, dropping closed-budget conservation (`cap t ≡ B`) in favor of an open
+time-varying net-flow service-capacity stream `cap t := inflow t - outflow t`:
+1. Causal online EDF finishes every obligation before its deadline iff `IntervalDemandVarOk` holds
+   iff any clairvoyant offline schedule exists;
+2. An exogenous outflow shock at `T + 1` creates a `FiniteLog.PrefixSplit` blinding every
+   `SoundAlarm` at horizon `T` while breaking post-horizon feasibility. -/
+theorem openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine
+    {n : Nat}
+    (job : Fin n → Dao.Alignment.Theory.CompatBoundary.OnlineArrival.OnlineObligation)
+    (inflow outflow : Nat → Nat) :
+    let cap : Nat → Nat := fun t => inflow t - outflow t
+    ((Dao.Alignment.Theory.CompatBoundary.OnlineArrival.IntervalDemandVarOk job cap ↔
+        (∀ i : Fin n,
+          Dao.Alignment.Theory.CompatBoundary.OnlineArrival.edfRemBeforeVar job cap
+            (job i).deadline i = 0)) ∧
+     ((∀ i : Fin n,
+         Dao.Alignment.Theory.CompatBoundary.OnlineArrival.edfRemBeforeVar job cap
+           (job i).deadline i = 0) ↔
+       Dao.Alignment.Theory.CompatBoundary.OnlineArrival.ExistsValidOnlineVarSchedule job cap) ∧
+     (Dao.Alignment.Theory.CompatBoundary.OnlineArrival.IntervalDemandVarOk job cap →
+       Dao.Alignment.Theory.CompatBoundary.OnlineArrival.ValidOnlineVarSchedule job cap
+         (fun i t => Dao.Alignment.Theory.CompatBoundary.OnlineArrival.edfPayAtVar job cap t i))) ∧
+    (∀ B T : Nat, 0 < B →
+      let wGood : Nat → Nat × Nat := fun _ => (B, 0)
+      let wShock : Nat → Nat × Nat := fun t => if Nat.ble t T then (B, 0) else (B, B)
+      let postJob : Fin 1 → Dao.Alignment.Theory.CompatBoundary.OnlineArrival.OnlineObligation :=
+        fun _ => ⟨T + 1, 1, T + 2⟩
+      let D : (Nat → Nat × Nat) → Prop := fun w => w = wGood ∨ w = wShock
+      let Feas : (Nat → Nat × Nat) → Prop :=
+        fun w => Dao.Alignment.Theory.CompatBoundary.OnlineArrival.ExistsValidOnlineVarSchedule
+          postJob (fun t => (w t).1 - (w t).2)
+      Feas wGood ∧ ¬ Feas wShock ∧
+      PrefixSplit Dao.Alignment.Theory.CompatBoundary.OnlineArrival.flowPrefix D Feas T ∧
+      ¬ ExactPrefixCert Dao.Alignment.Theory.CompatBoundary.OnlineArrival.flowPrefix D Feas T ∧
+      (∀ alarm : List (Nat × Nat) → Bool,
+        SoundAlarm Dao.Alignment.Theory.CompatBoundary.OnlineArrival.flowPrefix D Feas T alarm →
+        ∃ b, D b ∧ ¬ Feas b ∧
+          alarm (Dao.Alignment.Theory.CompatBoundary.OnlineArrival.flowPrefix T b) = false)) :=
+  Dao.Alignment.Theory.CompatBoundary.OnlineArrival.openTimeVaryingNetFlowEdfAndExogenousOutflowWall
+    job inflow outflow
+
 /-- **L2 Sybil-Immune Global Cooldown, Stake-Conserved Brake & Griefing Wall
 (`sybilImmuneBrakeAndGriefingWallOnSpine`):**
 drops `p.ids.Nodup` identity-uniqueness assumptions on L2 anti-maximizer brakes
@@ -672,6 +717,45 @@ theorem sybilImmuneBrakeAndGriefingWallOnSpine
           flatBurnBal (honestBal / bond + 1) < bond)) :=
   ⟨Dao.Alignment.Theory.MultiAgentCoSelection.globalBrakeCooldownSybilImmuneAndGriefingWall p hRef,
    Dao.Alignment.Theory.MultiAgentCoSelection.stakeConservedBrakeSybilInvariant brakeMax bond⟩
+
+/-- **L2 Chronic Drought Duty-Cycle Trilemma & Dumb Proportional-Scaling Check
+(`chronicDroughtTrilemmaOnSpine`):**
+surfaces `MultiAgentCoSelection.chronicDroughtTrilemma` on the alignment spine:
+1. Under chronic exogenous inflow deficit `W * gNew < L` across every `W`-tick window, no
+   `ChronicDroughtEvolution` preserves `p.sharedFloor` past horizon
+   `((base 0 - p.sharedFloor) / (L - W * gNew) + 1) * W`;
+2. Specializes directly to finite-sunset duty cycles containing at least one full-refill draw
+   `R = sumOn p.ids p.refill` per `W` ticks;
+3. Includes the dumb proportional-scaling baseline check (`drawDumb t := gNew` preserves the
+   shared floor forever unless an indivisible subsistence floor `minNeed > gNew` forbids scaling). -/
+theorem chronicDroughtTrilemmaOnSpine
+    (p : Dao.Alignment.Theory.MultiAgentCoSelection.MixedCommonsParams)
+    (gNew W L : Nat)
+    (hFloorPos : 0 < p.sharedFloor)
+    (hDeficit : W * gNew < L) :
+    let δ := L - W * gNew
+    (∀ (base drawSum : Nat → Nat),
+      Dao.Alignment.Theory.MultiAgentCoSelection.ChronicDroughtEvolution base drawSum gNew →
+      (∀ k : Nat,
+        L ≤ Dao.Alignment.Theory.MultiAgentCoSelection.sumTicks
+          (fun r => drawSum (k * W + r)) W) →
+      let K := (base 0 - p.sharedFloor) / δ + 1
+      ∃ t : Nat, t ≤ K * W ∧ base t < p.sharedFloor) ∧
+    (∀ (base drawSum : Nat → Nat),
+      L = Dao.Alignment.Theory.MultiAgentCoSelection.sumOn p.ids p.refill →
+      Dao.Alignment.Theory.MultiAgentCoSelection.ChronicDroughtEvolution base drawSum gNew →
+      (∀ k : Nat, ∃ r : Nat, r < W ∧
+        drawSum (k * W + r) = Dao.Alignment.Theory.MultiAgentCoSelection.sumOn p.ids p.refill) →
+      let K := (base 0 - p.sharedFloor) / δ + 1
+      ∃ t : Nat, t ≤ K * W ∧ base t < p.sharedFloor) ∧
+    ((∀ base₀ : Nat, p.sharedFloor ≤ base₀ →
+        let baseDumb : Nat → Nat := fun _ => base₀
+        let drawDumb : Nat → Nat := fun _ => gNew
+        Dao.Alignment.Theory.MultiAgentCoSelection.ChronicDroughtEvolution baseDumb drawDumb gNew ∧
+        (∀ t : Nat, p.sharedFloor ≤ baseDumb t)) ∧
+     (∀ minNeed : Nat, gNew < minNeed →
+        ∀ drawDumb : Nat → Nat, (∀ t, drawDumb t ≤ gNew) → drawDumb 0 < minNeed)) :=
+  Dao.Alignment.Theory.MultiAgentCoSelection.chronicDroughtTrilemma p gNew W L hFloorPos hDeficit
 
 /-! ## L2 → L3. Multi-Party Handoff & Hypergraph Gluing -/
 
@@ -1419,6 +1503,55 @@ theorem correlatedTriageAndHeterogeneousAuditorsOnSpine
    correlatedTpHelpsVsFpEchoKillsWitness,
    heterogeneousMultiAuditorBoundary G policyWrite stage1Node decCl1 TrueSafe modelPrefix D T
      stage1Flag audited a₁ hg hb hSafe hBad hSameModel hA1Good hA1Bad⟩
+
+/-- **L4/L5 Flood-Resistant Hybrid Spot-Check Pareto & Deposit-Exclusion Trilemma
+(`hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine`):**
+surfaces `OpenBoundaryDiscovery.TriageFunnel.hybridSpotCheckFloodParetoAndDepositTrilemma` on the
+alignment spine:
+1. Splitting audit capacity across a floodable triage queue and an unfloodable uniform spot-check
+   channel guarantees a flood-invariant detection floor, imposes a strict clean-regime vs.
+   worst-case Pareto trade-off, and contrasts against arbitrary flood dilution of pure triage;
+2. Coupling deposit-based anti-flood gating (`NoisyPortPolicy.bond`) caps spam at `advBudget / bond`
+   while inducing a `FiniteLog.PrefixSplit` excluding underfunded victims (`payerCap < bond`) and
+   a strict impossibility trilemma whenever `(floodCap + 1) * vCap ≤ advBudget`. -/
+theorem hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine
+    (p : CorrelatedTriageParams) :
+    ((∀ capTriage capSpot M : Nat,
+        let fM := p.flagged + M
+        let hTp := capTriage * p.tp1 * p.condRecNum * p.pop +
+                   capSpot * p.bad * p.margRecNum * fM
+        capSpot * p.bad * p.margRecNum * fM ≤ hTp) ∧
+     ((p.bad * p.flagged) * p.margRecNum < (p.tp1 * p.pop) * p.condRecNum →
+      0 < p.bad * p.margRecNum →
+      ∀ capTriage capSpot : Nat,
+        (capTriage * p.tp1 * p.condRecNum * p.pop +
+          (capSpot + 1) * p.bad * p.margRecNum * p.flagged <
+         (capTriage + 1) * p.tp1 * p.condRecNum * p.pop +
+          capSpot * p.bad * p.margRecNum * p.flagged) ∧
+        (capSpot * p.bad * p.margRecNum < (capSpot + 1) * p.bad * p.margRecNum)) ∧
+     (∀ capTriage k : Nat, 0 < capTriage →
+        let M := k * (p.tp1 * p.condRecNum * p.pop) + 1
+        k * (capTriage * p.tp1 * p.condRecNum * p.pop) < capTriage * (p.flagged + M))) ∧
+    ((∀ bond advBudget m : Nat, 0 < bond → m * bond ≤ advBudget → m ≤ advBudget / bond) ∧
+     (∀ {W : Type u} {V : Type v} {Q : Type}
+        (G : WriteGraph V) (policyWrite : V → Prop) (contestNode : V)
+        (decCl : Decidable (WriteClosure G policyWrite contestNode))
+        (inp : NoisyDissentInput W) (pol : NoisyPortPolicy)
+        (TrueSafe : W → Prop) (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
+        {wGood wBad : W},
+        D wGood → D wBad → TrueSafe wGood → ¬ TrueSafe wBad →
+        modelPrefix T wGood = modelPrefix T wBad →
+        inp.payerCap wGood < pol.bond → inp.payerCap wBad < pol.bond →
+        let sig := noisyContestSignal G policyWrite contestNode decCl inp pol
+        let aug : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sig w)
+        sig wGood = false ∧ sig wBad = false ∧
+        PrefixSplit aug D TrueSafe T ∧
+        ¬ ExactPrefixCert aug D TrueSafe T ∧
+        (∀ alarm : (Q × Bool) → Bool, SoundAlarm aug D TrueSafe T alarm →
+          ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (aug T b) = false)) ∧
+     (∀ advBudget floodCap vCap : Nat, (floodCap + 1) * vCap ≤ advBudget →
+        ∀ bond : Nat, ¬ (0 < bond ∧ advBudget / bond ≤ floodCap ∧ bond ≤ vCap))) :=
+  hybridSpotCheckFloodParetoAndDepositTrilemma p
 
 /-- **L5 Voiceless-Bearer Honest-Yet-Blind Proxy Wall (`honestBlindProxyFailsVoicelessOnSpine`):**
 for a `VoicelessBearer` (`bearerCap = 0` / below bond), an air-gapped, unbribed, funded proxy

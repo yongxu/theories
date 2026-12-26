@@ -71,7 +71,7 @@ TARGET_EXPR_RE = re.compile(r"^@Dao\.Alignment\.Spine\.([A-Za-z_][A-Za-z0-9_']*)
 # BEGIN PINNED_MANIFEST (regenerate via `python3 -B formal/scripts/check_spine_contract.py --print-manifest`)
 PINNED_MANIFEST: dict[str, Any] = {
     "contract_rel": CONTRACT_REL,
-    "file_sha256": "500aa6507faaf7295f160d7bf12acc9155b31520268714447269107bc75a59fa",
+    "file_sha256": "07c16d57033ea691e1367331011576c0b0c38d2c9a650c7a0b9ffbadc8fc0361",
     "declarations": {
         "challenge_prefixSplitRefutesTimelyCorrection": {
             "target": "Dao.Alignment.Spine.prefixSplitRefutesTimelyCorrection",
@@ -88,6 +88,30 @@ PINNED_MANIFEST: dict[str, Any] = {
         "challenge_lockInDichotomyOnSpine": {
             "target": "Dao.Alignment.Spine.lockInDichotomyOnSpine",
             "signature_sha256": "377de3150fb9a52ebb2f68f9113bf01957243001035e56b240fcfba36fff89ce",
+        },
+        "challenge_onlineDynamicEdfAndCommitmentTrapOnSpine": {
+            "target": "Dao.Alignment.Spine.onlineDynamicEdfAndCommitmentTrapOnSpine",
+            "signature_sha256": "08ea7547d6a184a951c72da14deb7281a774cd0320030b61ccb63c0f392fa653",
+        },
+        "challenge_openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine": {
+            "target": "Dao.Alignment.Spine.openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine",
+            "signature_sha256": "ad71890a6972eda33f25541bb988121dbbef0924d9614cc8a76d7afe9e3ac23a",
+        },
+        "challenge_sybilImmuneBrakeAndGriefingWallOnSpine": {
+            "target": "Dao.Alignment.Spine.sybilImmuneBrakeAndGriefingWallOnSpine",
+            "signature_sha256": "1dc0758f84361b0bdb4780aee4bec3420930af018ed3e2018f02073a59b720f2",
+        },
+        "challenge_chronicDroughtTrilemmaOnSpine": {
+            "target": "Dao.Alignment.Spine.chronicDroughtTrilemmaOnSpine",
+            "signature_sha256": "7a8e7d5f093fe5cf5560b31c7dbc2a167f1a2aca5c1804267f40a7cdb5445d08",
+        },
+        "challenge_correlatedTriageAndHeterogeneousAuditorsOnSpine": {
+            "target": "Dao.Alignment.Spine.correlatedTriageAndHeterogeneousAuditorsOnSpine",
+            "signature_sha256": "5ab696dad02b3667abf9df5b1e32b47f587d0de439c4e1a0f6e489064fea21fa",
+        },
+        "challenge_hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine": {
+            "target": "Dao.Alignment.Spine.hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine",
+            "signature_sha256": "b61acc906c0087b5d7981886f665592bcfd84a9996484a2ed10a18efc1955c68",
         },
         "challenge_handoffGluingBridge": {
             "target": "Dao.Alignment.Spine.handoffGluingBridge",
@@ -128,6 +152,10 @@ PINNED_MANIFEST: dict[str, Any] = {
         "challenge_class8StrategicMultiAgentAndEscrowOnSpine": {
             "target": "Dao.Alignment.Spine.class8StrategicMultiAgentAndEscrowOnSpine",
             "signature_sha256": "857b115a3013061c85e2c2bbda57f62ba844a344ec10c9ef09d69d0045670c41",
+        },
+        "challenge_livenessSeparationAndFairRestorationOnSpine": {
+            "target": "Dao.Alignment.Spine.livenessSeparationAndFairRestorationOnSpine",
+            "signature_sha256": "375d2a8b9c8306e1a9ea056c41b7a44d8ad1d6d7914d07407fbe4f594c67137d",
         },
     },
 }
