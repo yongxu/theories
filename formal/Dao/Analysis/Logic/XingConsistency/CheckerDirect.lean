@@ -3,7 +3,7 @@ import Dao.Analysis.Logic.XingConsistency.CheckerBound
 /-!
 # Direct Unmodified Fuel Checker Consistency under Small-Level Environments
 
-**Main theorem.** `xingCheckerConsistent`: Unmodified `XingDescCheck.dCheckFuel` rejects every bounded-level closed term (`tmLevelsLe 1 t = true`) at `descFalse` for all fuel budgets under `PureLiEnvWf 3`, `PureLiSigWf 3`, and `SmallEnvSig1`.
+**Main theorem.** `xingCheckerConsistent`: Unmodified `XingDescCheck.dCheckFuel` rejects every bounded-level closed term (`tmLevelsLe 1 t = true`) at `descFalse` for all fuel budgets under `PureLiEnvWf 5`, `PureLiSigWf 5`, and `SmallEnvSig1`.
 
 Establishes Theorem 2b (`xingCheckerConsistent`) directly on unmodified `XingDescCheck.dCheckFuel` with explicit `SmallEnvSig1` level bounds.
 -/
@@ -39,7 +39,7 @@ open Dao.Analysis.Logic.XingConsistency.Soundness
 open Dao.Analysis.Logic.XingConsistency.StratifiedModel
 open Dao.Analysis.Logic.XingConsistency.CheckerBound
 
-/-! ### 7.2 Direct Unmodified `XingDescCheck.dCheckFuel` Consistency (`SmallEnvSig1`, Theorem 2b) -/
+/-! ### 7.2 Direct Unmodified `XingDescCheck.dCheckFuel` Consistency (`SmallEnvSig`, Theorem 2b) -/
 
 /-- Every explicit `.sort` level and level-list argument occurring syntactically in `t` evaluates
     to `≤ k` at valuation `0`. -/
@@ -56,56 +56,70 @@ def tmLevelsLe (k : Nat) : DTm → Bool
   | .ctor _ _ ls => levelsLeZeroBool k ls
   | .recTm _ ls => levelsLeZeroBool k ls
 
-/-- Bounded-type predicate: a type whose outer `.sort` codomain is `≤ 2` and whose domains and
-    embedded terms stay `≤ 1` (so its sort stays `≤ 3`). -/
-def tyLvlsLe2 : DTm → Bool
-  | .sort l => natBle (evalLevelZero l) 2
-  | .pi A B => tmLevelsLe 1 A && tyLvlsLe2 B
-  | t => tmLevelsLe 1 t
+/-- Bounded-type predicate at term-level cap `k`: allows `.sort` up to `k + 2` (covering
+    `Type u`-parameterized inductive arities), `.ind` level arguments up to `k + 1` (covering
+    `OrderedScale`'s `Eq.{u+1}` fields), arbitrary nested `.pi` domains/codomains satisfying
+    `tyLvlsOk k`, and `.app f a` with `tyLvlsOk k f` and `tmLevelsLe k a`. -/
+def tyLvlsOk (k : Nat) : DTm → Bool
+  | .sort l => natBle (evalLevelZero l) (k + 2)
+  | .ind _ ls => levelsLeZeroBool (k + 1) ls
+  | .pi A B => tyLvlsOk k A && tyLvlsOk k B
+  | .app f a => tyLvlsOk k f && tmLevelsLe k a
+  | t => tmLevelsLe k t
 
-/-- Context-level invariant for unmodified `XingDescCheck.dCheckFuel`. -/
-def CtxLvlsOk : List DCtxEntry → Prop
+/-- Context-level invariant at cap `k` for unmodified `XingDescCheck.dCheckFuel`. -/
+def CtxLvlsOkK (k : Nat) : List DCtxEntry → Prop
   | [] => True
-  | .bind A :: Γ => tyLvlsLe2 A = true ∧ CtxLvlsOk Γ
-  | .defn ty v :: Γ => tyLvlsLe2 ty = true ∧ tmLevelsLe 1 v = true ∧ CtxLvlsOk Γ
+  | .bind A :: Γ => tyLvlsOk k A = true ∧ CtxLvlsOkK k Γ
+  | .defn ty v :: Γ => tyLvlsOk k ty = true ∧ tmLevelsLe k v = true ∧ CtxLvlsOkK k Γ
 
-/-- Level-1 boundedness of an inductive environment and global signature: every level-`≤ 1`
-    instantiation (evaluating free universe params at `0`) stays within `Sort 0..3` and produces
-    `tyLvlsLe2` types and `tmLevelsLe 1` unfolded bodies / constructor index terms.
-    Used as an *additional* premise alongside `PureLiEnvWf 3` and `PureLiSigWf 3` in
-    `xingCheckerConsistent` (it does not replace `DescSigWf.noAxiomLi`). Note that requiring
-    `tyLvlsLe2 (indArity d lvls) = true` at level `1` excludes `Type u`-parameterized inductives
-    (`List`, `Prod`, `Sum`, `Sigma`, `Trace`, `LTrace`, `OrderedScale` — 7 of the 15 flagship
-    `wenCoreDescEnv` inductives), so `SmallEnvSig1 wenCoreDescEnv sig` is false for any `sig`. -/
-structure SmallEnvSig1 (env : DescIndEnv) (sig : DSig) : Prop where
+/-- Level-`k` boundedness of an inductive environment and global signature into `Sort 0..bound`:
+    every inductive instantiation at levels `≤ k + 1` and every constructor, recursor, and constant
+    instantiation at levels `≤ k` (evaluating free universe params at `0`) stays within
+    `Sort 0..bound` and produces `tyLvlsOk k` types and `tmLevelsLe k` bodies/index terms.
+    At `k = 2, bound = 5` (`SmallEnvSig2`), all 15 flagship `wenCoreDescEnv` inductives (including
+    `List`, `Prod`, `Sum`, `Sigma`, `Trace`, `LTrace`, and `OrderedScale`) satisfy `SmallEnvSig`. -/
+structure SmallEnvSig (k bound : Nat) (env : DescIndEnv) (sig : DSig) : Prop where
   indInst : ∀ tag d lvls, env tag = some d → lvls.length = d.univParams →
-    levelsLeZeroBool 1 lvls = true →
-    IndInstLevelsOk (fun _ => 0) 3 d lvls ∧
-    tyLvlsLe2 (indArity d lvls) = true ∧
-    (∀ c, c ∈ d.ctors → tyLvlsLe2 (ctorType tag d c lvls) = true ∧
-      (∀ t, t ∈ instUnivList (levelAt lvls) c.retIndices → tmLevelsLe 1 t = true) ∧
+    levelsLeZeroBool (k + 1) lvls = true →
+    IndInstLevelsOk (fun _ => 0) bound d lvls ∧
+    tyLvlsOk k (indArity d lvls) = true
+  ctorInst : ∀ tag d lvls, env tag = some d → lvls.length = d.univParams →
+    levelsLeZeroBool k lvls = true →
+    IndInstLevelsOk (fun _ => 0) bound d lvls ∧
+    (∀ c, c ∈ d.ctors → tyLvlsOk k (ctorType tag d c lvls) = true ∧
+      (∀ t, t ∈ instUnivList (levelAt lvls) c.retIndices → tmLevelsLe k t = true) ∧
       (∀ bs ri, (.recField bs ri) ∈ c.fields →
-        (∀ b, b ∈ instUnivList (levelAt lvls) (bs.map Prod.fst) → tmLevelsLe 1 b = true) ∧
-        (∀ r, r ∈ instUnivList (levelAt lvls) ri → tmLevelsLe 1 r = true)))
+        (∀ b, b ∈ instUnivList (levelAt lvls) (bs.map Prod.fst) → tmLevelsLe k b = true) ∧
+        (∀ r, r ∈ instUnivList (levelAt lvls) ri → tmLevelsLe k r = true)))
   recInst : ∀ tag d recLvls, env tag = some d → recLvls.length = recLevelArity d →
-    levelsLeZeroBool 1 recLvls = true →
-    RecInstLevelsOk (fun _ => 0) 3 d recLvls ∧
-    tyLvlsLe2 (recType tag d recLvls) = true
-  constInst : ∀ id ls, ls.length = sig.arity id → levelsLeZeroBool 1 ls = true →
-    ConstInstLevelsOk (fun _ => 0) 3 sig id ls ∧
-    (∀ ty, sig.tyOf id = some ty → tyLvlsLe2 (instUnivTm (levelAt ls) ty) = true) ∧
-    (∀ body, sig.defOf id = some body → tmLevelsLe 1 (instUnivTm (levelAt ls) body) = true)
+    levelsLeZeroBool k recLvls = true →
+    RecInstLevelsOk (fun _ => 0) bound d recLvls ∧
+    tyLvlsOk k (recType tag d recLvls) = true
+  constInst : ∀ id ls, ls.length = sig.arity id → levelsLeZeroBool k ls = true →
+    ConstInstLevelsOk (fun _ => 0) bound env sig id ls ∧
+    (∀ ty, sig.tyOf id = some ty → tyLvlsOk k (instUnivTm (levelAt ls) ty) = true) ∧
+    (∀ body, sig.defOf id = some body → tmLevelsLe k (instUnivTm (levelAt ls) body) = true)
 
-private theorem tmLevelsLe1ToTy2 : ∀ {t : DTm}, tmLevelsLe 1 t = true → tyLvlsLe2 t = true
+/-- Level-1 bounded environment/signature into `Sort 0..5` (anchored compatibility alias). -/
+abbrev SmallEnvSig1 (env : DescIndEnv) (sig : DSig) : Prop := SmallEnvSig 1 5 env sig
+
+/-- Level-2 bounded environment/signature into `Sort 0..5` (covers all 15/15 `wenCoreDescEnv`
+    inductives and `tmLevelsLe 2` user terms). -/
+abbrev SmallEnvSig2 (env : DescIndEnv) (sig : DSig) : Prop := SmallEnvSig 2 5 env sig
+
+private theorem tmLevelsLeToTyOk {k : Nat} : ∀ {t : DTm}, tmLevelsLe k t = true → tyLvlsOk k t = true
   | .sort _, h => natBleOfLe (Nat.le_trans (natBleTrue h) (by omega))
+  | .ind _ _, h => levelsLeZeroBoolMono (by omega) h
   | .pi _ _, h =>
       let ⟨h1, h2⟩ := boolAndTrue h
-      boolAndIntro h1 (tmLevelsLe1ToTy2 h2)
+      boolAndIntro (tmLevelsLeToTyOk h1) (tmLevelsLeToTyOk h2)
+  | .app _ _, h =>
+      let ⟨h1, h2⟩ := boolAndTrue h
+      boolAndIntro (tmLevelsLeToTyOk h1) h2
   | .var _, h => h
   | .const _ _, h => h
-  | .ind _ _, h => h
   | .lam _ _, h => h
-  | .app _ _, h => h
   | .letBind _ _ _, h => h
   | .fix _ _, h => h
   | .ctor _ _ _, h => h
@@ -136,17 +150,19 @@ private theorem tmLevelsLeShift {k : Nat} :
   | .ctor _ _ _, _, _, h => h
   | .recTm _ _, _, _, h => h
 
-private theorem tyLvlsLe2Shift :
-    ∀ {t : DTm} (d c : Nat), tyLvlsLe2 t = true → tyLvlsLe2 (shift d c t) = true
+private theorem tyLvlsOkShift {k : Nat} :
+    ∀ {t : DTm} (d c : Nat), tyLvlsOk k t = true → tyLvlsOk k (shift d c t) = true
   | .sort _, _, _, h => h
+  | .ind _ _, _, _, h => h
   | .pi _ _, d, c, h =>
       let ⟨h1, h2⟩ := boolAndTrue h
-      boolAndIntro (tmLevelsLeShift d c h1) (tyLvlsLe2Shift d (c + 1) h2)
+      boolAndIntro (tyLvlsOkShift d c h1) (tyLvlsOkShift d (c + 1) h2)
+  | .app _ _, d, c, h =>
+      let ⟨h1, h2⟩ := boolAndTrue h
+      boolAndIntro (tyLvlsOkShift d c h1) (tmLevelsLeShift d c h2)
   | .var _, _, _, _ => by unfold shift; split <;> rfl
   | .const _ _, _, _, h => h
-  | .ind _ _, _, _, h => h
   | .lam _ _, d, c, h => tmLevelsLeShift d c h
-  | .app _ _, d, c, h => tmLevelsLeShift d c h
   | .letBind _ _ _, d, c, h => tmLevelsLeShift d c h
   | .fix _ _, d, c, h => tmLevelsLeShift d c h
   | .ctor _ _ _, _, _, h => h
@@ -184,20 +200,22 @@ private theorem tmLevelsLeSubst {k : Nat} :
   | .ctor _ _ _, _, _, _, h => h
   | .recTm _ _, _, _, _, h => h
 
-private theorem tyLvlsLe2Subst :
-    ∀ {t s : DTm} (j : Nat), tmLevelsLe 1 s = true → tyLvlsLe2 t = true →
-      tyLvlsLe2 (substAt j s t) = true
+private theorem tyLvlsOkSubst {k : Nat} :
+    ∀ {t s : DTm} (j : Nat), tmLevelsLe k s = true → tyLvlsOk k t = true →
+      tyLvlsOk k (substAt j s t) = true
   | .sort _, _, _, _, h => h
+  | .ind _ _, _, _, _, h => h
   | .pi _ _, _, j, hs, h =>
       let ⟨h1, h2⟩ := boolAndTrue h
-      boolAndIntro (tmLevelsLeSubst j hs h1) (tyLvlsLe2Subst (j + 1) (tmLevelsLeShift 1 0 hs) h2)
-  | .var _, _, j, hs, h => tmLevelsLe1ToTy2 (tmLevelsLeSubst j hs h)
+      boolAndIntro (tyLvlsOkSubst j hs h1) (tyLvlsOkSubst (j + 1) (tmLevelsLeShift 1 0 hs) h2)
+  | .app _ _, _, j, hs, h =>
+      let ⟨h1, h2⟩ := boolAndTrue h
+      boolAndIntro (tyLvlsOkSubst j hs h1) (tmLevelsLeSubst j hs h2)
+  | .var _, _, j, hs, h => tmLevelsLeToTyOk (tmLevelsLeSubst j hs h)
   | .const _ _, _, _, _, h => h
-  | .ind _ _, _, _, _, h => h
-  | .lam _ _, _, j, hs, h => tmLevelsLe1ToTy2 (tmLevelsLeSubst j hs h)
-  | .app _ _, _, j, hs, h => tmLevelsLe1ToTy2 (tmLevelsLeSubst j hs h)
-  | .letBind _ _ _, _, j, hs, h => tmLevelsLe1ToTy2 (tmLevelsLeSubst j hs h)
-  | .fix _ _, _, j, hs, h => tmLevelsLe1ToTy2 (tmLevelsLeSubst j hs h)
+  | .lam _ _, _, j, hs, h => tmLevelsLeToTyOk (tmLevelsLeSubst j hs h)
+  | .letBind _ _ _, _, j, hs, h => tmLevelsLeToTyOk (tmLevelsLeSubst j hs h)
+  | .fix _ _, _, j, hs, h => tmLevelsLeToTyOk (tmLevelsLeSubst j hs h)
   | .ctor _ _ _, _, _, _, h => h
   | .recTm _ _, _, _, _, h => h
 
@@ -228,6 +246,24 @@ private theorem tmLevelsLeAppList {k : Nat} :
       exact (tmLevelsLeAppList (hd := .app hd a) (args := rest)).mpr
         ⟨boolAndIntro hhd (hall a List.mem_cons_self), fun x hx => hall x (List.mem_cons_of_mem _ hx)⟩
 
+private theorem tyLvlsOkAppList {k : Nat} :
+    ∀ {hd : DTm} {args : List DTm},
+      tyLvlsOk k (appList hd args) = true ↔
+      tyLvlsOk k hd = true ∧ ∀ a, a ∈ args → tmLevelsLe k a = true
+  | _, [] => ⟨fun h => ⟨h, fun _ hm => nomatch hm⟩, fun h => h.1⟩
+  | hd, a :: rest => by
+    constructor
+    · intro h
+      have ⟨h1, hrest⟩ := (tyLvlsOkAppList (hd := .app hd a) (args := rest)).mp h
+      have ⟨hhd, ha⟩ := boolAndTrue h1
+      refine ⟨hhd, fun x hx => ?_⟩
+      cases hx with
+      | head => exact ha
+      | tail _ hxr => exact hrest x hxr
+    · intro ⟨hhd, hall⟩
+      exact (tyLvlsOkAppList (hd := .app hd a) (args := rest)).mpr
+        ⟨boolAndIntro hhd (hall a List.mem_cons_self), fun x hx => hall x (List.mem_cons_of_mem _ hx)⟩
+
 private theorem tmLevelsLeMkLams {k : Nat} :
     ∀ {ts : List DTm} {b : DTm},
       (∀ t, t ∈ ts → tmLevelsLe k t = true) → tmLevelsLe k b = true →
@@ -245,26 +281,26 @@ private theorem tmLevelsLeParamVars {k : Nat} :
       | head => rfl
       | tail _ hmr => exact tmLevelsLeParamVars n offset _ hmr
 
-private theorem ctxLvlsOkLookupTy :
-    ∀ {Γ : List DCtxEntry} {k : Nat} {T : DTm},
-      CtxLvlsOk Γ → lookupTy Γ k = some T → tyLvlsLe2 T = true
+private theorem ctxLvlsOkLookupTy {k : Nat} :
+    ∀ {Γ : List DCtxEntry} {n : Nat} {T : DTm},
+      CtxLvlsOkK k Γ → lookupTy Γ n = some T → tyLvlsOk k T = true
   | [], _, _, _, h => nomatch h
-  | .bind A :: _, 0, _, hΓ, h => by cases Option.some.inj h; exact tyLvlsLe2Shift 1 0 hΓ.1
-  | .defn ty _ :: _, 0, _, hΓ, h => by cases Option.some.inj h; exact tyLvlsLe2Shift 1 0 hΓ.1
+  | .bind A :: _, 0, _, hΓ, h => by cases Option.some.inj h; exact tyLvlsOkShift 1 0 hΓ.1
+  | .defn ty _ :: _, 0, _, hΓ, h => by cases Option.some.inj h; exact tyLvlsOkShift 1 0 hΓ.1
   | .bind _ :: Γ, n + 1, _, hΓ, h => by
       unfold lookupTy at h
       cases h0 : lookupTy Γ n with
       | none => rw [h0] at h; cases h
-      | some T₀ => rw [h0] at h; cases Option.some.inj h; exact tyLvlsLe2Shift 1 0 (ctxLvlsOkLookupTy hΓ.2 h0)
+      | some T₀ => rw [h0] at h; cases Option.some.inj h; exact tyLvlsOkShift 1 0 (ctxLvlsOkLookupTy hΓ.2 h0)
   | .defn _ _ :: Γ, n + 1, _, hΓ, h => by
       unfold lookupTy at h
       cases h0 : lookupTy Γ n with
       | none => rw [h0] at h; cases h
-      | some T₀ => rw [h0] at h; cases Option.some.inj h; exact tyLvlsLe2Shift 1 0 (ctxLvlsOkLookupTy hΓ.2.2 h0)
+      | some T₀ => rw [h0] at h; cases Option.some.inj h; exact tyLvlsOkShift 1 0 (ctxLvlsOkLookupTy hΓ.2.2 h0)
 
-private theorem ctxLvlsOkLookupVal :
-    ∀ {Γ : List DCtxEntry} {k : Nat} {v : DTm},
-      CtxLvlsOk Γ → lookupVal Γ k = some v → tmLevelsLe 1 v = true
+private theorem ctxLvlsOkLookupVal {k : Nat} :
+    ∀ {Γ : List DCtxEntry} {n : Nat} {v : DTm},
+      CtxLvlsOkK k Γ → lookupVal Γ n = some v → tmLevelsLe k v = true
   | [], _, _, _, h => nomatch h
   | .bind _ :: _, 0, _, _, h => nomatch h
   | .defn _ v :: _, 0, _, hΓ, h => by cases Option.some.inj h; exact tmLevelsLeShift 1 0 hΓ.2.1
@@ -279,9 +315,9 @@ private theorem ctxLvlsOkLookupVal :
       | none => rw [h0] at h; cases h
       | some v₀ => rw [h0] at h; cases Option.some.inj h; exact tmLevelsLeShift 1 0 (ctxLvlsOkLookupVal hΓ.2.2 h0)
 
-private theorem levelsLeZeroRecInd {d : IndDesc} {recLvls : List XingLevel}
-    (h : levelsLeZeroBool 1 recLvls = true) :
-    levelsLeZeroBool 1 (recIndLvls d recLvls) = true := by
+private theorem levelsLeZeroRecInd {k : Nat} {d : IndDesc} {recLvls : List XingLevel}
+    (h : levelsLeZeroBool k recLvls = true) :
+    levelsLeZeroBool k (recIndLvls d recLvls) = true := by
   unfold recIndLvls
   cases d.largeElim with
   | false => exact h
@@ -314,15 +350,15 @@ private theorem listDropDTmLevelsLe {k : Nat} :
   | _ + 1, [], _, _, hm => nomatch hm
   | n + 1, _ :: xs, hx, y, hm => listDropDTmLevelsLe n xs (fun z hz => hx z (List.mem_cons_of_mem _ hz)) y hm
 
-private theorem buildIhsLevelsLe {lvls : List XingLevel} {recPrefixTm : DTm} {params fields : List DTm}
-    (hRec : tmLevelsLe 1 recPrefixTm = true)
-    (hParams : ∀ p, p ∈ params → tmLevelsLe 1 p = true)
-    (hFields : ∀ f, f ∈ fields → tmLevelsLe 1 f = true) :
+private theorem buildIhsLevelsLe {k : Nat} {lvls : List XingLevel} {recPrefixTm : DTm} {params fields : List DTm}
+    (hRec : tmLevelsLe k recPrefixTm = true)
+    (hParams : ∀ p, p ∈ params → tmLevelsLe k p = true)
+    (hFields : ∀ f, f ∈ fields → tmLevelsLe k f = true) :
     ∀ (j : Nat) (fs : List DescField),
       (∀ bs ri, (.recField bs ri) ∈ fs →
-        (∀ b, b ∈ instUnivList (levelAt lvls) (bs.map Prod.fst) → tmLevelsLe 1 b = true) ∧
-        (∀ r, r ∈ instUnivList (levelAt lvls) ri → tmLevelsLe 1 r = true)) →
-      ∀ t, t ∈ buildIhs lvls recPrefixTm params fields j fs → tmLevelsLe 1 t = true
+        (∀ b, b ∈ instUnivList (levelAt lvls) (bs.map Prod.fst) → tmLevelsLe k b = true) ∧
+        (∀ r, r ∈ instUnivList (levelAt lvls) ri → tmLevelsLe k r = true)) →
+      ∀ t, t ∈ buildIhs lvls recPrefixTm params fields j fs → tmLevelsLe k t = true
   | _, [], _, _, hm => nomatch hm
   | j, .plain _ _ :: rest, hfs, t, hm =>
       buildIhsLevelsLe hRec hParams hFields (j + 1) rest
@@ -332,14 +368,14 @@ private theorem buildIhsLevelsLe {lvls : List XingLevel} {recPrefixTm : DTm} {pa
       cases hm with
       | head =>
         have ⟨hBs, hRi⟩ := hfs bs ri List.mem_cons_self
-        have hPref : ∀ a, a ∈ params ++ listTake j fields → tmLevelsLe 1 a = true := by
+        have hPref : ∀ a, a ∈ params ++ listTake j fields → tmLevelsLe k a = true := by
           intro a ha
           cases List.mem_append.mp ha with
           | inl hp => exact hParams a hp
           | inr hf => exact listTakeLevelsLe j fields hFields a hf
         have hSubTel : ∀ (c : Nat) (ts : List DTm),
-            (∀ x, x ∈ ts → tmLevelsLe 1 x = true) →
-            ∀ x, x ∈ substArgsTel c (params ++ listTake j fields) ts → tmLevelsLe 1 x = true := by
+            (∀ x, x ∈ ts → tmLevelsLe k x = true) →
+            ∀ x, x ∈ substArgsTel c (params ++ listTake j fields) ts → tmLevelsLe k x = true := by
           intro c ts; induction ts generalizing c with
           | nil => intro _ _ h; cases h
           | cons y ys ihy =>
@@ -348,7 +384,7 @@ private theorem buildIhsLevelsLe {lvls : List XingLevel} {recPrefixTm : DTm} {pa
             | tail _ hxr => exact ihy (c + 1) (fun z hz => hys z (List.mem_cons_of_mem _ hz)) x hxr
         unfold mkIhValue
         refine tmLevelsLeMkLams (hSubTel 0 _ hBs) ?_
-        refine (tmLevelsLeAppList (k := 1)).mpr ⟨tmLevelsLeShift _ 0 hRec, fun a ha => ?_⟩
+        refine (tmLevelsLeAppList (k := k)).mpr ⟨tmLevelsLeShift _ 0 hRec, fun a ha => ?_⟩
         cases List.mem_append.mp ha with
         | inl hr =>
           obtain ⟨r, hrMem, hrEq⟩ := List.mem_map.mp hr
@@ -357,7 +393,7 @@ private theorem buildIhsLevelsLe {lvls : List XingLevel} {recPrefixTm : DTm} {pa
         | inr htail =>
           cases htail with
           | head =>
-            exact (tmLevelsLeAppList (k := 1)).mpr
+            exact (tmLevelsLeAppList (k := k)).mpr
               ⟨tmLevelsLeShift _ 0 (getTmOrSort0LevelsLe fields j hFields),
                fun x hx => tmLevelsLeParamVars _ 0 x hx⟩
           | tail _ hm' => cases hm'
@@ -366,34 +402,34 @@ private theorem buildIhsLevelsLe {lvls : List XingLevel} {recPrefixTm : DTm} {pa
           (fun bs' ri' hmem => hfs bs' ri' (List.mem_cons_of_mem _ hmem)) t hmr
 
 /-- Semantic soundness invariant directly on unmodified `XingDescCheck.dInferFuel`/`dSortOfFuel`/
-    `dCheckFuel`/`dWhnfFuel`/`dConvFuel` for level-`≤ 1` terms over a `SmallEnvSig1` model. -/
-private structure SemCheckDirectAt (T : SemTables) (env : DescIndEnv) (sig : DSig) (fuel : Nat) : Prop where
-  inferSound : ∀ Γ t ty, DCtxWf env sig WallMask.li Γ → CtxLvlsOk Γ → tyLvlsLe2 t = true →
+    `dCheckFuel`/`dWhnfFuel`/`dConvFuel` for level-`≤ k` terms over a `SmallEnvSig k 5` model. -/
+private structure SemCheckDirectAt (k : Nat) (T : SemTables) (env : DescIndEnv) (sig : DSig) (fuel : Nat) : Prop where
+  inferSound : ∀ Γ t ty, DCtxWf env sig WallMask.li Γ → CtxLvlsOkK k Γ → tyLvlsOk k t = true →
     dInferFuel env sig WallMask.li Γ fuel t = some ty →
-    ((∃ l, ty = .sort l ∧ evalLevel (fun _ => 0) l ≤ 3) ∨ tyLvlsLe2 ty = true) ∧
-    (tmLevelsLe 1 t = true → tyLvlsLe2 ty = true) ∧
+    ((∃ l, ty = .sort l ∧ evalLevel (fun _ => 0) l ≤ k + 3) ∨ tyLvlsOk k ty = true) ∧
+    (tmLevelsLe k t = true → tyLvlsOk k ty = true) ∧
     ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → SemTyped env T (fun _ => 0) ρ t (semTm T (fun _ => 0) ρ ty)
-  sortSound : ∀ Γ t l, DCtxWf env sig WallMask.li Γ → CtxLvlsOk Γ → tyLvlsLe2 t = true →
+  sortSound : ∀ Γ t l, DCtxWf env sig WallMask.li Γ → CtxLvlsOkK k Γ → tyLvlsOk k t = true →
     dSortOfFuel env sig WallMask.li Γ fuel t = some l →
-    evalLevel (fun _ => 0) l ≤ 3 ∧
-    (tmLevelsLe 1 t = true → evalLevel (fun _ => 0) l ≤ 2) ∧
+    evalLevel (fun _ => 0) l ≤ k + 3 ∧
+    (tmLevelsLe k t = true → evalLevel (fun _ => 0) l ≤ k + 2) ∧
     ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ t ∈ zU (evalLevel (fun _ => 0) l)
-  checkSound : ∀ Γ t ty, DCtxWf env sig WallMask.li Γ → CtxLvlsOk Γ →
-    tmLevelsLe 1 t = true → tyLvlsLe2 ty = true →
+  checkSound : ∀ Γ t ty, DCtxWf env sig WallMask.li Γ → CtxLvlsOkK k Γ →
+    tmLevelsLe k t = true → tyLvlsOk k ty = true →
     dCheckFuel env sig WallMask.li Γ fuel t ty = true →
     ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → SemTyped env T (fun _ => 0) ρ t (semTm T (fun _ => 0) ρ ty)
-  whnfSound : ∀ Γ t ty t', DCtxWf env sig WallMask.li Γ → CtxLvlsOk Γ →
-    tyLvlsLe2 t = true →
-    ((∃ l, ty = .sort l ∧ evalLevel (fun _ => 0) l ≤ 3) ∨ tyLvlsLe2 ty = true) →
+  whnfSound : ∀ Γ t ty t', DCtxWf env sig WallMask.li Γ → CtxLvlsOkK k Γ →
+    tyLvlsOk k t = true →
+    ((∃ l, ty = .sort l ∧ evalLevel (fun _ => 0) l ≤ k + 3) ∨ tyLvlsOk k ty = true) →
     DHasType env sig WallMask.li Γ t ty →
     (∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ t ∈ semTm T (fun _ => 0) ρ ty) →
     dWhnfFuel env sig WallMask.li Γ fuel t ty = some t' →
-    tyLvlsLe2 t' = true ∧
-    (tmLevelsLe 1 t = true → tmLevelsLe 1 t' = true) ∧
+    tyLvlsOk k t' = true ∧
+    (tmLevelsLe k t = true → tmLevelsLe k t' = true) ∧
     ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ t = semTm T (fun _ => 0) ρ t'
-  convSound : ∀ Γ a b ty, DCtxWf env sig WallMask.li Γ → CtxLvlsOk Γ →
-    ((∃ l, ty = .sort l ∧ evalLevel (fun _ => 0) l ≤ 3 ∧ tyLvlsLe2 a = true ∧ tyLvlsLe2 b = true) ∨
-     (tyLvlsLe2 ty = true ∧ tmLevelsLe 1 a = true ∧ tmLevelsLe 1 b = true)) →
+  convSound : ∀ Γ a b ty, DCtxWf env sig WallMask.li Γ → CtxLvlsOkK k Γ →
+    ((∃ l, ty = .sort l ∧ evalLevel (fun _ => 0) l ≤ k + 3 ∧ tyLvlsOk k a = true ∧ tyLvlsOk k b = true) ∨
+     (tyLvlsOk k ty = true ∧ tmLevelsLe k a = true ∧ tmLevelsLe k b = true)) →
     DHasType env sig WallMask.li Γ a ty →
     DHasType env sig WallMask.li Γ b ty →
     (∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ a ∈ semTm T (fun _ => 0) ρ ty) →
@@ -401,8 +437,8 @@ private structure SemCheckDirectAt (T : SemTables) (env : DescIndEnv) (sig : DSi
     dConvFuel env sig WallMask.li Γ fuel a b ty = true →
     ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ a = semTm T (fun _ => 0) ρ b
 
-private theorem semCheckDirectAtZero {T : SemTables} {env : DescIndEnv} {sig : DSig} :
-    SemCheckDirectAt T env sig 0 where
+private theorem semCheckDirectAtZero {k : Nat} {T : SemTables} {env : DescIndEnv} {sig : DSig} :
+    SemCheckDirectAt k T env sig 0 where
   inferSound := fun _ _ _ _ _ _ h => nomatch h
   sortSound := fun _ _ _ _ _ _ h => nomatch h
   checkSound := fun _ _ _ _ _ _ _ h => Bool.noConfusion h
@@ -410,14 +446,14 @@ private theorem semCheckDirectAtZero {T : SemTables} {env : DescIndEnv} {sig : D
     cases Option.some.inj h; exact ⟨ht, fun h1 => h1, fun _ _ => rfl⟩
   convSound := fun _ _ _ _ _ _ _ _ _ _ _ h => Bool.noConfusion h
 
-private theorem dConvTypeDirectSound {T : SemTables} {env : DescIndEnv} {sig : DSig}
+private theorem dConvTypeDirectSound {k : Nat} {T : SemTables} {env : DescIndEnv} {sig : DSig}
     (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
     (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig)
-    {fuel : Nat} (ih : SemCheckDirectAt T env sig fuel)
-    {Γ : List DCtxEntry} (hΓ : DCtxWf env sig WallMask.li Γ) (hCtx : CtxLvlsOk Γ)
+    {fuel : Nat} (ih : SemCheckDirectAt k T env sig fuel)
+    {Γ : List DCtxEntry} (hΓ : DCtxWf env sig WallMask.li Γ) (hCtx : CtxLvlsOkK k Γ)
     {A B : DTm}
-    (hA : (∃ l, A = .sort l ∧ evalLevel (fun _ => 0) l ≤ 3) ∨ tyLvlsLe2 A = true)
-    (hB : (∃ l, B = .sort l ∧ evalLevel (fun _ => 0) l ≤ 3) ∨ tyLvlsLe2 B = true)
+    (hA : (∃ l, A = .sort l ∧ evalLevel (fun _ => 0) l ≤ k + 3) ∨ tyLvlsOk k A = true)
+    (hB : (∃ l, B = .sort l ∧ evalLevel (fun _ => 0) l ≤ k + 3) ∨ tyLvlsOk k B = true)
     (h : dConvType (dSortOfFuel env sig WallMask.li Γ fuel) (dConvFuel env sig WallMask.li Γ fuel) A B = true) :
     ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ A = semTm T (fun _ => 0) ρ B := by
   unfold dConvType at h
@@ -448,10 +484,10 @@ private theorem dConvTypeDirectSound {T : SemTables} {env : DescIndEnv} {sig : D
             rw [hl] at hf; dsimp only at hf
             have hLvl := levelEqDecSound hl (fun _ => 0)
             have hSortLe : ∀ {X : DTm} {lX : XingLevel},
-                ((∃ l, X = .sort l ∧ evalLevel (fun _ => 0) l ≤ 3) ∨ tyLvlsLe2 X = true) →
+                ((∃ l, X = .sort l ∧ evalLevel (fun _ => 0) l ≤ k + 3) ∨ tyLvlsOk k X = true) →
                 dSortOfFuel env sig WallMask.li Γ fuel X = some lX →
-                (evalLevel (fun _ => 0) lX ≤ 3 → tyLvlsLe2 X = true) ∧
-                (tyLvlsLe2 X = true → evalLevel (fun _ => 0) lX ≤ 3) := by
+                (evalLevel (fun _ => 0) lX ≤ k + 3 → tyLvlsOk k X = true) ∧
+                (tyLvlsOk k X = true → evalLevel (fun _ => 0) lX ≤ k + 3) := by
               intro X lX hX hsX
               cases hX with
               | inr h2 => exact ⟨fun _ => h2, fun _ => (ih.sortSound Γ X lX hΓ hCtx h2 hsX).1⟩
@@ -462,22 +498,22 @@ private theorem dConvTypeDirectSound {T : SemTables} {env : DescIndEnv} {sig : D
                 | succ _ =>
                   cases Option.some.inj hsX
                   refine ⟨fun hle => natBleOfLe (by
-                    have h0 : evalLevel (fun _ => 0) (.succ l0) ≤ 3 := hle
+                    have h0 : evalLevel (fun _ => 0) (.succ l0) ≤ k + 3 := hle
                     rw [evalLevelZeroEq]; exact Nat.le_of_succ_le_succ h0), fun h2 => ?_⟩
-                  have h0 : evalLevel (fun _ => 0) l0 ≤ 2 := (evalLevelZeroEq l0) ▸ natBleTrue h2
+                  have h0 : evalLevel (fun _ => 0) l0 ≤ k + 2 := (evalLevelZeroEq l0) ▸ natBleTrue h2
                   exact Nat.succ_le_succ h0
             have hAtA := hSortLe hA hsA
             have hAtB := hSortLe hB hsB
-            have hBothLe3 : evalLevel (fun _ => 0) lB ≤ 3 ∧ tyLvlsLe2 A = true ∧ tyLvlsLe2 B = true := by
+            have hBothLe : evalLevel (fun _ => 0) lB ≤ k + 3 ∧ tyLvlsOk k A = true ∧ tyLvlsOk k B = true := by
               cases hA with
               | inr hA2 =>
-                have hlA3 : evalLevel (fun _ => 0) lA ≤ 3 := hAtA.2 hA2
-                have hlB3 : evalLevel (fun _ => 0) lB ≤ 3 := hLvl ▸ hlA3
+                have hlA3 : evalLevel (fun _ => 0) lA ≤ k + 3 := hAtA.2 hA2
+                have hlB3 : evalLevel (fun _ => 0) lB ≤ k + 3 := hLvl ▸ hlA3
                 exact ⟨hlB3, hA2, hAtB.1 hlB3⟩
               | inl hAS =>
                 cases hB with
                 | inr hB2 =>
-                  have hlB3 : evalLevel (fun _ => 0) lB ≤ 3 := hAtB.2 hB2
+                  have hlB3 : evalLevel (fun _ => 0) lB ≤ k + 3 := hAtB.2 hB2
                   exact ⟨hlB3, hAtA.1 (hLvl.symm ▸ hlB3), hB2⟩
                 | inl hBS =>
                   obtain ⟨l1, hEqA, _⟩ := hAS
@@ -488,13 +524,13 @@ private theorem dConvTypeDirectSound {T : SemTables} {env : DescIndEnv} {sig : D
                 (.symm (.sortLvl (levelEqSymm (levelEqDecSound hl))))
             have hBTy : DHasType env sig WallMask.li Γ B (.sort lB) :=
               dSortOfFuelSound he heT hs hsD hΓ hsB
-            exact ih.convSound Γ A B (.sort lB) hΓ hCtx (.inl ⟨lB, rfl, hBothLe3.1, hBothLe3.2.1, hBothLe3.2.2⟩)
+            exact ih.convSound Γ A B (.sort lB) hΓ hCtx (.inl ⟨lB, rfl, hBothLe.1, hBothLe.2.1, hBothLe.2.2⟩)
               hATy hBTy
               (fun ρ hsat => by
                 change semTm T (fun _ => 0) ρ A ∈ zU (evalLevel (fun _ => 0) lB)
                 rw [← hLvl]
-                exact (ih.sortSound Γ A lA hΓ hCtx hBothLe3.2.1 hsA).2.2 ρ hsat)
-              (fun ρ hsat => (ih.sortSound Γ B lB hΓ hCtx hBothLe3.2.2 hsB).2.2 ρ hsat) hf
+                exact (ih.sortSound Γ A lA hΓ hCtx hBothLe.2.1 hsA).2.2 ρ hsat)
+              (fun ρ hsat => (ih.sortSound Γ B lB hΓ hCtx hBothLe.2.2 hsB).2.2 ρ hsat) hf
     cases A with
     | sort l₁ =>
       cases B with
@@ -520,15 +556,15 @@ private theorem dWhnfToPiNotSort {env : DescIndEnv} {sig : DSig} {w : WallMask}
     unfold dWhnfFuel at h
     cases h
 
-private theorem dWhnfToPiDirectSound {T : SemTables} {env : DescIndEnv} {sig : DSig}
+private theorem dWhnfToPiDirectSound {k : Nat} {T : SemTables} {env : DescIndEnv} {sig : DSig}
     (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
     (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig)
-    {fuel : Nat} (ih : SemCheckDirectAt T env sig fuel)
-    {Γ : List DCtxEntry} (hΓ : DCtxWf env sig WallMask.li Γ) (hCtx : CtxLvlsOk Γ)
-    {U dom cod : DTm} (hU : tyLvlsLe2 U = true)
+    {fuel : Nat} (ih : SemCheckDirectAt k T env sig fuel)
+    {Γ : List DCtxEntry} (hΓ : DCtxWf env sig WallMask.li Γ) (hCtx : CtxLvlsOkK k Γ)
+    {U dom cod : DTm} (hU : tyLvlsOk k U = true)
     (hUTy : ∃ l, DHasType env sig WallMask.li Γ U (.sort l))
     (h : dWhnfToPi (dSortOfFuel env sig WallMask.li Γ fuel) (dWhnfFuel env sig WallMask.li Γ fuel) U = some (dom, cod)) :
-    tmLevelsLe 1 dom = true ∧ tyLvlsLe2 cod = true ∧
+    tyLvlsOk k dom = true ∧ tyLvlsOk k cod = true ∧
     (∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ →
       semTm T (fun _ => 0) ρ U = zPi (semTm T (fun _ => 0) ρ dom) (fun a => semTm T (fun _ => 0) (a :: ρ) cod)) ∧
     DTypeChain env sig WallMask.li Γ U (.pi dom cod) ∧
@@ -541,7 +577,7 @@ private theorem dWhnfToPiDirectSound {T : SemTables} {env : DescIndEnv} {sig : D
          match dWhnfFuel env sig WallMask.li Γ fuel U (.sort lT) with
          | some (.pi d c) => some (d, c)
          | _ => none) = some (dom, cod) →
-      tmLevelsLe 1 dom = true ∧ tyLvlsLe2 cod = true ∧
+      tyLvlsOk k dom = true ∧ tyLvlsOk k cod = true ∧
       (∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ →
         semTm T (fun _ => 0) ρ U = zPi (semTm T (fun _ => 0) ρ dom) (fun a => semTm T (fun _ => 0) (a :: ρ) cod)) ∧
       DTypeChain env sig WallMask.li Γ U (.pi dom cod) ∧
@@ -562,19 +598,19 @@ private theorem dWhnfToPiDirectSound {T : SemTables} {env : DescIndEnv} {sig : D
           have ⟨hlT3, _, hUSem⟩ := ih.sortSound Γ U lT hΓ hCtx hU hsU
           have hUD := dSortOfFuelSound he heT hs hsD hΓ hsU
           have ⟨hPi2, _, hEqSem⟩ := ih.whnfSound Γ U (.sort lT) (.pi dom cod) hΓ hCtx hU (.inl ⟨lT, rfl, hlT3⟩) hUD hUSem hw
-          have ⟨hDom1, hCod2⟩ := boolAndTrue hPi2
+          have ⟨hDom2, hCod2⟩ := boolAndTrue hPi2
           have ⟨hEqD, hPiD⟩ := dWhnfFuelSound he heT hs hsD hΓ hUD hw
           have ⟨l₁, l₂, hDomD, hCodD, _⟩ := dPiInv hPiD
-          exact ⟨hDom1, hCod2, hEqSem, .step (.refl U) hPiD hEqD, l₁, l₂, hDomD, hCodD⟩
+          exact ⟨hDom2, hCod2, hEqSem, .step (.refl U) hPiD hEqD, l₁, l₂, hDomD, hCodD⟩
         | var _ | sort _ | const _ _ | ind _ _ | lam _ _ | app _ _
         | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => cases hnp
   cases U with
   | pi d c =>
     cases Option.some.inj h
-    have ⟨hDom1, hCod2⟩ := boolAndTrue hU
+    have ⟨hDom2, hCod2⟩ := boolAndTrue hU
     obtain ⟨_, hUD⟩ := hUTy
     have ⟨l₁, l₂, hDomD, hCodD, _⟩ := dPiInv hUD
-    exact ⟨hDom1, hCod2, fun _ _ => rfl, .refl _, l₁, l₂, hDomD, hCodD⟩
+    exact ⟨hDom2, hCod2, fun _ _ => rfl, .refl _, l₁, l₂, hDomD, hCodD⟩
   | var _ | sort _ | const _ _ | ind _ _ | lam _ _ | app _ _
   | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => exact hNonPi h
 
@@ -631,16 +667,16 @@ private theorem dConvTypeSoundLocal {env : DescIndEnv} {sig : DSig} {w : WallMas
     | var _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
     | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => exact hFallback h
 
-private theorem dCheckConvSpineDirectSound {T : SemTables} {env : DescIndEnv} {sig : DSig}
+private theorem dCheckConvSpineDirectSound {k : Nat} {T : SemTables} {env : DescIndEnv} {sig : DSig}
     (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
     (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig)
-    {fuel : Nat} (ih : SemCheckDirectAt T env sig fuel)
-    {Γ : List DCtxEntry} (hΓ : DCtxWf env sig WallMask.li Γ) (hCtx : CtxLvlsOk Γ) :
+    {fuel : Nat} (ih : SemCheckDirectAt k T env sig fuel)
+    {Γ : List DCtxEntry} (hΓ : DCtxWf env sig WallMask.li Γ) (hCtx : CtxLvlsOkK k Γ) :
     ∀ {f₁ f₂ fTy : DTm} {sp₁ sp₂ : List DTm} {U : DTm},
-      tyLvlsLe2 fTy = true →
-      (∀ a, a ∈ sp₁ → tmLevelsLe 1 a = true) →
-      (∀ a, a ∈ sp₂ → tmLevelsLe 1 a = true) →
-      ((∃ l, U = .sort l ∧ evalLevel (fun _ => 0) l ≤ 3) ∨ tyLvlsLe2 U = true) →
+      tyLvlsOk k fTy = true →
+      (∀ a, a ∈ sp₁ → tmLevelsLe k a = true) →
+      (∀ a, a ∈ sp₂ → tmLevelsLe k a = true) →
+      ((∃ l, U = .sort l ∧ evalLevel (fun _ => 0) l ≤ k + 3) ∨ tyLvlsOk k U = true) →
       (∃ l, DHasType env sig WallMask.li Γ fTy (.sort l)) →
       (∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ →
         semTm T (fun _ => 0) ρ f₁ = semTm T (fun _ => 0) ρ f₂ ∧
@@ -679,9 +715,8 @@ private theorem dCheckConvSpineDirectSound {T : SemTables} {env : DescIndEnv} {s
             rw [hchk] at h; dsimp only at h
             have ⟨h12, hEqB⟩ := boolAndTrue hchk
             have ⟨hC1, hC2⟩ := boolAndTrue h12
-            have ⟨hDom1, hCod2, hPiSem, _, l₁, l₂, hDomD, hCodD⟩ :=
+            have ⟨hDom2, hCod2, hPiSem, _, l₁, l₂, hDomD, hCodD⟩ :=
               dWhnfToPiDirectSound he heT hs hsD ih hΓ hCtx hfTy2 hfTyD hpi
-            have hDom2 := tmLevelsLe1ToTy2 hDom1
             have ha1L := hsp1 a₁ List.mem_cons_self
             have ha2L := hsp2 a₂ List.mem_cons_self
             have ha1D := dCheckFuelSound he heT hs hsD hΓ ⟨l₁, hDomD⟩ hC1
@@ -689,7 +724,7 @@ private theorem dCheckConvSpineDirectSound {T : SemTables} {env : DescIndEnv} {s
             have ha1Sem := fun ρ hs' => semTypedMem (ih.checkSound Γ a₁ dom hΓ hCtx ha1L hDom2 hC1 ρ hs')
             have ha2Sem := fun ρ hs' => semTypedMem (ih.checkSound Γ a₂ dom hΓ hCtx ha2L hDom2 hC2 ρ hs')
             have hEqASem := ih.convSound Γ a₁ a₂ dom hΓ hCtx (.inr ⟨hDom2, ha1L, ha2L⟩) ha1D ha2D ha1Sem ha2Sem hEqB
-            have hNextTy2 : tyLvlsLe2 (substTop a₁ cod) = true := tyLvlsLe2Subst 0 ha1L hCod2
+            have hNextTy2 : tyLvlsOk k (substTop a₁ cod) = true := tyLvlsOkSubst 0 ha1L hCod2
             have hNextTyD : DHasType env sig WallMask.li Γ (substTop a₁ cod) (.sort l₂) :=
               dSubstTopPreservesTyping he hs hCodD ha1D
             refine ihSp (sp₂ := rest₂) hNextTy2 (fun x hx => hsp1 x (List.mem_cons_of_mem _ hx))
@@ -703,11 +738,12 @@ private theorem dCheckConvSpineDirectSound {T : SemTables} {env : DescIndEnv} {s
             rw [semTmSubstTop]
             exact zApp_mem hfPi (ha1Sem ρ hsat)
 
-private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : DSig}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
-    (hSmall : SmallEnvSig1 env sig) (hM : SemModelOk T env sig)
-    {fuel : Nat} (ih : SemCheckDirectAt T env sig fuel) :
-    SemCheckDirectAt T env sig (fuel + 1) := by
+private theorem semCheckDirectAtStep {k : Nat} (hk : k + 3 ≤ 5) {T : SemTables}
+    {env : DescIndEnv} {sig : DSig}
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
+    (hSmall : SmallEnvSig k 5 env sig) (hM : SemModelOk T env sig)
+    {fuel : Nat} (ih : SemCheckDirectAt k T env sig fuel) :
+    SemCheckDirectAt k T env sig (fuel + 1) := by
   have he := hEnv.envWf
   have heT := hEnv.envTypesWf
   have hs := hSig.sigWf
@@ -716,16 +752,16 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
   -- 1. dInferFuel
   · intro Γ t ty hΓ hCtx ht2 h
     cases t with
-    | var k =>
+    | var k' =>
       have hTy2 := ctxLvlsOkLookupTy hCtx h
       exact ⟨.inr hTy2, fun _ => hTy2, fun ρ hsat => semCtxSatLookupTy hsat h⟩
     | sort l =>
       cases Option.some.inj h
-      have hl2 : evalLevel (fun _ => 0) l ≤ 2 := (evalLevelZeroEq l) ▸ natBleTrue ht2
-      have hsl3 : evalLevel (fun _ => 0) (.succ l) ≤ 3 := Nat.succ_le_succ hl2
-      refine ⟨.inl ⟨.succ l, rfl, hsl3⟩, fun h1 => ?_, fun _ _ => zUmemSuccOfSuccLe3 hsl3⟩
-      have hl1 : evalLevel (fun _ => 0) l ≤ 1 := (evalLevelZeroEq l) ▸ natBleTrue h1
-      exact natBleOfLe (by rw [evalLevelZeroEq]; exact Nat.succ_le_succ hl1)
+      have hl2 : evalLevel (fun _ => 0) l ≤ k + 2 := (evalLevelZeroEq l) ▸ natBleTrue ht2
+      have hsl3 : evalLevel (fun _ => 0) (.succ l) ≤ k + 3 := Nat.succ_le_succ hl2
+      refine ⟨.inl ⟨.succ l, rfl, hsl3⟩, fun h1 => ?_, fun _ _ => zUmemSuccOfSuccLe5 (Nat.le_trans hsl3 hk)⟩
+      have hl1 : evalLevel (fun _ => 0) l ≤ k := (evalLevelZeroEq l) ▸ natBleTrue h1
+      exact natBleOfLe (by rw [evalLevelZeroEq]; exact Nat.le_trans (Nat.succ_le_succ hl1) (by omega))
     | const id ls =>
       unfold dInferFuel at h
       cases hty : sig.tyOf id with
@@ -739,7 +775,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
           have ⟨hlen, hwl⟩ := boolAndTrue hc
           have ⟨hok, hTy2, _⟩ := hSmall.constInst id ls (natEqBoolTrue hlen) ht2
           refine ⟨.inr (hTy2 cty hty), fun _ => hTy2 cty hty, fun ρ _ => ?_⟩
-          rw [semTmClosed0 T (fun _ => 0) _ ρ (instUnivClosed (levelAt ls) 0 cty (hM.constClosedTy id cty hty))]
+          rw [semTmClosed0 T (fun _ => 0) _ ρ (instUnivClosed (levelAt ls) 0 cty (hM.constClosedTy id cty hty (wallLeLiEq hwl)))]
           exact hM.constMem (fun _ => 0) id ls cty hty (natEqBoolTrue hlen) (wallLeLiEq hwl) hok
     | ind tag lvls =>
       unfold dInferFuel at h
@@ -751,7 +787,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
         | false => rw [hlen] at h; cases h
         | true =>
           rw [hlen] at h; cases Option.some.inj h
-          have ⟨hok, hAr2, _⟩ := hSmall.indInst tag d lvls hd (natEqBoolTrue hlen) ht2
+          have ⟨hok, hAr2⟩ := hSmall.indInst tag d lvls hd (natEqBoolTrue hlen) ht2
           refine ⟨.inr hAr2, fun _ => hAr2, fun ρ _ => ?_⟩
           rw [semTmClosed0 T (fun _ => 0) _ ρ (indArityClosed (hM.indWf tag d hd) lvls)]
           exact hM.indMem (fun _ => 0) tag lvls d hd (natEqBoolTrue hlen) hok
@@ -765,19 +801,19 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
         | none => rw [hsB] at h; cases h
         | some l₂ =>
           rw [hsB] at h; cases Option.some.inj h
-          have ⟨hA1, hB2⟩ := boolAndTrue ht2
+          have ⟨hA2, hB2⟩ := boolAndTrue ht2
           have hAD := dSortOfFuelSound he heT hs hsD hΓ hsA
-          have ⟨hl1_3, hl1_2, hASem⟩ := ih.sortSound Γ A l₁ hΓ hCtx (tmLevelsLe1ToTy2 hA1) hsA
-          have ⟨hl2_3, hl2_2, hBSem⟩ := ih.sortSound (.bind A :: Γ) B l₂ (.bind hΓ hAD) ⟨tmLevelsLe1ToTy2 hA1, hCtx⟩ hB2 hsB
-          have himax3 : evalLevel (fun _ => 0) (.imax l₁ l₂) ≤ 3 := by
+          have ⟨hl1_3, hl1_2, hASem⟩ := ih.sortSound Γ A l₁ hΓ hCtx hA2 hsA
+          have ⟨hl2_3, hl2_2, hBSem⟩ := ih.sortSound (.bind A :: Γ) B l₂ (.bind hΓ hAD) ⟨hA2, hCtx⟩ hB2 hsB
+          have himax3 : evalLevel (fun _ => 0) (.imax l₁ l₂) ≤ k + 3 := by
             dsimp only [evalLevel]
             rw [imaxNatBridge]; unfold AczelUniverse.imaxNat
             split
-            · exact Nat.zero_le 3
+            · exact Nat.zero_le (k + 3)
             · exact Nat.max_le.mpr ⟨hl1_3, hl2_3⟩
           refine ⟨.inl ⟨.imax l₁ l₂, rfl, himax3⟩, fun hpi1 => ?_, fun ρ hsat =>
             zPiMemZUMeta (hASem ρ hsat) (fun a ha => hBSem (a :: ρ) ⟨ha, hsat⟩)⟩
-          have ⟨_, hB1⟩ := boolAndTrue hpi1
+          have ⟨hA1, hB1⟩ := boolAndTrue hpi1
           have hl1' := hl1_2 hA1
           have hl2' := hl2_2 hB1
           refine natBleOfLe (by
@@ -785,7 +821,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
             dsimp only [evalLevel]
             rw [imaxNatBridge]; unfold AczelUniverse.imaxNat
             split
-            · exact Nat.zero_le 2
+            · exact Nat.zero_le (k + 2)
             · exact Nat.max_le.mpr ⟨hl1', hl2'⟩)
     | lam A body =>
       unfold dInferFuel at h
@@ -800,8 +836,8 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
           have ⟨hA1, hBody1⟩ := boolAndTrue ht2
           have hAD := dSortOfFuelSound he heT hs hsD hΓ hsA
           have ⟨_, hB2Of1, hBodySem⟩ := ih.inferSound (.bind A :: Γ) body B (.bind hΓ hAD)
-            ⟨tmLevelsLe1ToTy2 hA1, hCtx⟩ (tmLevelsLe1ToTy2 hBody1) hb
-          have hPi2 : tyLvlsLe2 (.pi A B) = true := boolAndIntro hA1 (hB2Of1 hBody1)
+            ⟨tmLevelsLeToTyOk hA1, hCtx⟩ (tmLevelsLeToTyOk hBody1) hb
+          have hPi2 : tyLvlsOk k (.pi A B) = true := boolAndIntro (tmLevelsLeToTyOk hA1) (hB2Of1 hBody1)
           exact ⟨.inr hPi2, fun _ => hPi2, fun ρ hsat =>
             zLam_mem_zPi (fun a ha => semTypedMem (hBodySem (a :: ρ) ⟨ha, hsat⟩))⟩
     | app fn arg =>
@@ -821,14 +857,17 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
             | false => rw [harg] at h; cases h
             | true =>
               rw [harg] at h; cases Option.some.inj h
-              have ⟨hfn1, harg1⟩ := boolAndTrue ht2
-              have ⟨_, hFty2Of1, hFnSem⟩ := ih.inferSound Γ fn fty hΓ hCtx (tmLevelsLe1ToTy2 hfn1) hfn
-              have hFty2 := hFty2Of1 hfn1
+              have ⟨hfnTy, harg1⟩ := boolAndTrue ht2
+              have ⟨hFtyOk, _, hFnSem⟩ := ih.inferSound Γ fn fty hΓ hCtx hfnTy hfn
+              have hFty2 : tyLvlsOk k fty = true := by
+                cases hFtyOk with
+                | inr h2 => exact h2
+                | inl hS => obtain ⟨l0, hEq, _⟩ := hS; subst hEq; exact (dWhnfToPiNotSort hpi).elim
               have hFnD := dInferFuelSound he heT hs hsD hΓ hfn
-              have ⟨hA1, hB2, hPiEq, _, _, _, _, _⟩ :=
+              have ⟨hA2, hB2, hPiEq, _, _, _, _, _⟩ :=
                 dWhnfToPiDirectSound he heT hs hsD ih hΓ hCtx hFty2 (dHasTypeValidType he heT hs hsD hΓ hFnD) hpi
-              have hArgSem := ih.checkSound Γ arg A hΓ hCtx harg1 (tmLevelsLe1ToTy2 hA1) harg
-              have hSub2 : tyLvlsLe2 (substTop arg B) = true := tyLvlsLe2Subst 0 harg1 hB2
+              have hArgSem := ih.checkSound Γ arg A hΓ hCtx harg1 hA2 harg
+              have hSub2 : tyLvlsOk k (substTop arg B) = true := tyLvlsOkSubst 0 harg1 hB2
               refine ⟨.inr hSub2, fun _ => hSub2, fun ρ hsat => ?_⟩
               have hFnPi : SemTyped env T (fun _ => 0) ρ fn
                   (zPi (semTm T (fun _ => 0) ρ A) (fun a => semTm T (fun _ => 0) (a :: ρ) B)) :=
@@ -857,10 +896,10 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
             have hValD := dCheckFuelSound he heT hs hsD hΓ ⟨lT, hTyD⟩ hv
             have hΓ' : DCtxWf env sig WallMask.li (.defn lTy val :: Γ) :=
               .defn hΓ hTyD hValD (dHasTypeWallBound hValD)
-            have hValSem := ih.checkSound Γ val lTy hΓ hCtx hVal1 (tmLevelsLe1ToTy2 hTy1) hv
+            have hValSem := ih.checkSound Γ val lTy hΓ hCtx hVal1 (tmLevelsLeToTyOk hTy1) hv
             have ⟨_, hB2Of1, hBodySem⟩ := ih.inferSound (.defn lTy val :: Γ) body B hΓ'
-              ⟨tmLevelsLe1ToTy2 hTy1, hVal1, hCtx⟩ (tmLevelsLe1ToTy2 hBody1) hb
-            have hSub2 : tyLvlsLe2 (substTop val B) = true := tyLvlsLe2Subst 0 hVal1 (hB2Of1 hBody1)
+              ⟨tmLevelsLeToTyOk hTy1, hVal1, hCtx⟩ (tmLevelsLeToTyOk hBody1) hb
+            have hSub2 : tyLvlsOk k (substTop val B) = true := tyLvlsOkSubst 0 hVal1 (hB2Of1 hBody1)
             refine ⟨.inr hSub2, fun _ => hSub2, fun ρ hsat => ?_⟩
             have hBodyMem := semTypedMem (hBodySem (semTm T (fun _ => 0) ρ val :: ρ)
               ⟨semTypedMem (hValSem ρ hsat), rfl, hsat⟩)
@@ -881,7 +920,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
           | false => rw [hlen] at h; cases h
           | true =>
             rw [hlen] at h; cases Option.some.inj h
-            have ⟨hok, _, hCtors⟩ := hSmall.indInst tag d lvls hd (natEqBoolTrue hlen) ht2
+            have ⟨hok, hCtors⟩ := hSmall.ctorInst tag d lvls hd (natEqBoolTrue hlen) ht2
             have hCTy2 := (hCtors c (getCtorDescMem hgc)).1
             refine ⟨.inr hCTy2, fun _ => hCTy2, fun ρ _ => ?_⟩
             refine ⟨?_, fun d' c' hd' hc' _ => by
@@ -906,7 +945,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
           exact hM.recMem (fun _ => 0) tag recLvls d hd (natEqBoolTrue hlen) hok
   -- 2. dSortOfFuel
   · intro Γ t l hΓ hCtx ht2 h
-    have hNonSort : ∀ {u : DTm}, tyLvlsLe2 u = true →
+    have hNonSort : ∀ {u : DTm}, tyLvlsOk k u = true →
         (match dInferFuel env sig WallMask.li Γ fuel u with
          | none => none
          | some ty =>
@@ -919,8 +958,8 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                match dWhnfFuel env sig WallMask.li Γ fuel ty (.sort lTy) with
                | some (.sort l₀) => some l₀
                | _ => none) = some l →
-        evalLevel (fun _ => 0) l ≤ 3 ∧
-        (tmLevelsLe 1 u = true → evalLevel (fun _ => 0) l ≤ 2) ∧
+        evalLevel (fun _ => 0) l ≤ k + 3 ∧
+        (tmLevelsLe k u = true → evalLevel (fun _ => 0) l ≤ k + 2) ∧
         ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ u ∈ zU (evalLevel (fun _ => 0) l) := by
       intro u hu2 hu
       cases hinf : dInferFuel env sig WallMask.li Γ fuel u with
@@ -936,11 +975,11 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                match dWhnfFuel env sig WallMask.li Γ fuel ty (.sort lTy) with
                | some (.sort l₀) => some l₀
                | _ => none) = some l →
-            evalLevel (fun _ => 0) l ≤ 3 ∧
-            (tmLevelsLe 1 u = true → evalLevel (fun _ => 0) l ≤ 2) ∧
+            evalLevel (fun _ => 0) l ≤ k + 3 ∧
+            (tmLevelsLe k u = true → evalLevel (fun _ => 0) l ≤ k + 2) ∧
             ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ u ∈ zU (evalLevel (fun _ => 0) l) := by
           intro hNotSort ho
-          have hTy2 : tyLvlsLe2 ty = true := by
+          have hTy2 : tyLvlsOk k ty = true := by
             cases hTyOk with
             | inl hS => obtain ⟨l0, hEq, _⟩ := hS; exact (hNotSort l0 hEq).elim
             | inr h2 => exact h2
@@ -959,7 +998,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                 have hTyD := dSortOfFuelSound he heT hs hsD hΓ hsT
                 have ⟨hS2, _, hEqSem⟩ := ih.whnfSound Γ ty (.sort lTy) (.sort l) hΓ hCtx hTy2
                   (.inl ⟨lTy, rfl, hlTy3⟩) hTyD hTySem hw
-                have hl0_2 : evalLevel (fun _ => 0) l ≤ 2 := (evalLevelZeroEq l) ▸ natBleTrue hS2
+                have hl0_2 : evalLevel (fun _ => 0) l ≤ k + 2 := (evalLevelZeroEq l) ▸ natBleTrue hS2
                 exact ⟨Nat.le_trans hl0_2 (by omega), fun _ => hl0_2,
                        fun ρ hsat => by
                          have hMem := semTypedMem (hUSem ρ hsat)
@@ -970,7 +1009,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
         cases ty with
         | sort l₀ =>
           cases Option.some.inj hu
-          have hl0_3 : evalLevel (fun _ => 0) l ≤ 3 := by
+          have hl0_3 : evalLevel (fun _ => 0) l ≤ k + 3 := by
             cases hTyOk with
             | inl hS => obtain ⟨l', hEq, hle⟩ := hS; cases dSortLvlInj hEq; exact hle
             | inr h2 => exact Nat.le_trans ((evalLevelZeroEq l) ▸ natBleTrue h2) (by omega)
@@ -982,15 +1021,15 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
     cases t with
     | sort l₀ =>
       cases Option.some.inj h
-      have hl2 : evalLevel (fun _ => 0) l₀ ≤ 2 := (evalLevelZeroEq l₀) ▸ natBleTrue ht2
-      have hsl3 : evalLevel (fun _ => 0) (.succ l₀) ≤ 3 := Nat.succ_le_succ hl2
-      exact ⟨hsl3, fun h1 => Nat.succ_le_succ ((evalLevelZeroEq l₀) ▸ natBleTrue h1),
-             fun _ _ => zUmemSuccOfSuccLe3 hsl3⟩
+      have hl2 : evalLevel (fun _ => 0) l₀ ≤ k + 2 := (evalLevelZeroEq l₀) ▸ natBleTrue ht2
+      have hsl3 : evalLevel (fun _ => 0) (.succ l₀) ≤ k + 3 := Nat.succ_le_succ hl2
+      exact ⟨hsl3, fun h1 => Nat.le_trans (Nat.succ_le_succ ((evalLevelZeroEq l₀) ▸ natBleTrue h1)) (by omega),
+             fun _ _ => zUmemSuccOfSuccLe5 (Nat.le_trans hsl3 hk)⟩
     | var _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
     | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => exact hNonSort ht2 h
   -- 3. dCheckFuel
   · intro Γ t ty hΓ hCtx ht1 hty2 h ρ hsat
-    have hInferCheck : ∀ {u : DTm}, tmLevelsLe 1 u = true →
+    have hInferCheck : ∀ {u : DTm}, tmLevelsLe k u = true →
         (match dInferFuel env sig WallMask.li Γ fuel u with
          | none => false
          | some A =>
@@ -1002,7 +1041,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
       | none => rw [hinf] at hu; exact Bool.noConfusion hu
       | some A =>
         rw [hinf] at hu; dsimp only at hu
-        have ⟨_, hA2Of1, hUSem⟩ := ih.inferSound Γ u A hΓ hCtx (tmLevelsLe1ToTy2 hu1) hinf
+        have ⟨_, hA2Of1, hUSem⟩ := ih.inferSound Γ u A hΓ hCtx (tmLevelsLeToTyOk hu1) hinf
         have hEq := dConvTypeDirectSound he heT hs hsD ih hΓ hCtx (.inr (hA2Of1 hu1)) (.inr hty2) hu ρ hsat
         exact hEq ▸ hUSem ρ hsat
     cases t with
@@ -1020,18 +1059,18 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
           | mk dom cod =>
             rw [hpi] at h; dsimp only at h
             have ⟨hA1, hBody1⟩ := boolAndTrue ht1
-            have hA2 := tmLevelsLe1ToTy2 hA1
+            have hA2 := tmLevelsLeToTyOk hA1
             have hAD := dSortOfFuelSound he heT hs hsD hΓ hsA
             have ⟨hlA3, _, hASem⟩ := ih.sortSound Γ A lA hΓ hCtx hA2 hsA
             -- Extract `ty` semantic Pi equality directly from `dWhnfToPi` (without needing `hUTy`)
-            have hPiAndCod : tyLvlsLe2 dom = true ∧ tyLvlsLe2 cod = true ∧
+            have hPiAndCod : tyLvlsOk k dom = true ∧ tyLvlsOk k cod = true ∧
                 (∀ ρ', SemCtxSat T (fun _ => 0) Γ ρ' →
                   semTm T (fun _ => 0) ρ' ty = zPi (semTm T (fun _ => 0) ρ' dom) (fun a => semTm T (fun _ => 0) (a :: ρ') cod)) := by
               cases ty with
               | pi d c =>
                 cases Option.some.inj hpi
-                have ⟨hd1, hc2⟩ := boolAndTrue hty2
-                exact ⟨tmLevelsLe1ToTy2 hd1, hc2, fun _ _ => rfl⟩
+                have ⟨hd2, hc2⟩ := boolAndTrue hty2
+                exact ⟨hd2, hc2, fun _ _ => rfl⟩
               | var _ | sort _ | const _ _ | ind _ _ | lam _ _ | app _ _
               | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ =>
                 unfold dWhnfToPi at hpi; dsimp only at hpi
@@ -1050,8 +1089,8 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                       have hTyD := dSortOfFuelSound he heT hs hsD hΓ hsT
                       have ⟨hPi2, _, hEqSem⟩ := ih.whnfSound Γ _ (.sort lT) (.pi dom cod) hΓ hCtx hty2
                         (.inl ⟨lT, rfl, hlT3⟩) hTyD hTySem hw
-                      have ⟨hd1, hc2⟩ := boolAndTrue hPi2
-                      exact ⟨tmLevelsLe1ToTy2 hd1, hc2, hEqSem⟩
+                      have ⟨hd2, hc2⟩ := boolAndTrue hPi2
+                      exact ⟨hd2, hc2, hEqSem⟩
                     | var _ | sort _ | const _ _ | ind _ _ | lam _ _ | app _ _
                     | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => cases hpi
             have ⟨hDom2, hCod2, hPiEq⟩ := hPiAndCod
@@ -1104,9 +1143,9 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
           have hValD := dCheckFuelSound he heT hs hsD hΓ ⟨lT, hTyD⟩ hv
           have hΓ' : DCtxWf env sig WallMask.li (.defn lTy val :: Γ) :=
             .defn hΓ hTyD hValD (dHasTypeWallBound hValD)
-          have hValMem := semTypedMem (ih.checkSound Γ val lTy hΓ hCtx hVal1 (tmLevelsLe1ToTy2 hTy1) hv ρ hsat)
+          have hValMem := semTypedMem (ih.checkSound Γ val lTy hΓ hCtx hVal1 (tmLevelsLeToTyOk hTy1) hv ρ hsat)
           have hBodyMem := semTypedMem (ih.checkSound (.defn lTy val :: Γ) body (shift 1 0 ty) hΓ'
-            ⟨tmLevelsLe1ToTy2 hTy1, hVal1, hCtx⟩ hBody1 (tyLvlsLe2Shift 1 0 hty2) h
+            ⟨tmLevelsLeToTyOk hTy1, hVal1, hCtx⟩ hBody1 (tyLvlsOkShift 1 0 hty2) h
             (semTm T (fun _ => 0) ρ val :: ρ) ⟨hValMem, rfl, hsat⟩)
           rw [semTmShift1] at hBodyMem; exact hBodyMem
     | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | app _ _
@@ -1114,19 +1153,19 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
   -- 4. dWhnfFuel
   · intro Γ t ty t' hΓ hCtx ht2 htyOk htD htSem h
     cases t with
-    | var k =>
+    | var k' =>
       unfold dWhnfFuel at h
-      cases hlu : lookupVal Γ k with
+      cases hlu : lookupVal Γ k' with
       | none => rw [hlu] at h; cases Option.some.inj h; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
       | some v =>
         rw [hlu] at h
-        have hv1 : tmLevelsLe 1 v = true := ctxLvlsOkLookupVal hCtx hlu
+        have hv1 : tmLevelsLe k v = true := ctxLvlsOkLookupVal hCtx hlu
         have hvD : DHasType env sig WallMask.li Γ v ty :=
-          (dWhnfFuelSound he heT hs hsD hΓ htD (show dWhnfFuel env sig WallMask.li Γ 1 (.var k) ty = some v by
+          (dWhnfFuelSound he heT hs hsD hΓ htD (show dWhnfFuel env sig WallMask.li Γ 1 (.var k') ty = some v by
             unfold dWhnfFuel; rw [hlu]; rfl)).2
-        have hvEq : ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ (.var k) = semTm T (fun _ => 0) ρ v :=
+        have hvEq : ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ (.var k') = semTm T (fun _ => 0) ρ v :=
           fun ρ hs' => semCtxSatLookupVal hs' hlu
-        have ⟨ht'2, ht'1, hEqV⟩ := ih.whnfSound Γ v ty t' hΓ hCtx (tmLevelsLe1ToTy2 hv1) htyOk hvD
+        have ⟨ht'2, ht'1, hEqV⟩ := ih.whnfSound Γ v ty t' hΓ hCtx (tmLevelsLeToTyOk hv1) htyOk hvD
           (fun ρ hs' => hvEq ρ hs' ▸ htSem ρ hs') h
         exact ⟨ht'2, fun _ => ht'1 hv1, fun ρ hs' => (hvEq ρ hs').trans (hEqV ρ hs')⟩
     | const id ls =>
@@ -1143,36 +1182,35 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
           | true => rw [hh] at hunf; cases hunf
           | false => rw [hh] at hunf; exact hunf
         have ⟨hok, _, hBody1Of⟩ := hSmall.constInst id ls hlen ht2
-        have hBody1 : tmLevelsLe 1 (instUnivTm (levelAt ls) body) = true := hBody1Of body hdef
+        have hBody1 : tmLevelsLe k (instUnivTm (levelAt ls) body) = true := hBody1Of body hdef
         have hBodyD : DHasType env sig WallMask.li Γ (instUnivTm (levelAt ls) body) ty :=
           (dWhnfFuelSound he heT hs hsD hΓ htD
             (show dWhnfFuel env sig WallMask.li Γ 1 (.const id ls) ty = some (instUnivTm (levelAt ls) body) by
               unfold dWhnfFuel; rw [hunf]; rfl)).2
-        have hcl := instUnivClosed (levelAt ls) 0 body (hM.constClosedDef id body hdef)
+        have hcl := instUnivClosed (levelAt ls) 0 body (hM.constClosedDef id body hdef hwall)
         have hConstEq : ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ →
             semTm T (fun _ => 0) ρ (.const id ls) = semTm T (fun _ => 0) ρ (instUnivTm (levelAt ls) body) :=
           fun ρ _ => (hM.constDefEq (fun _ => 0) id ls cty body hty hdef hlen hwall hok).trans
             (semTmClosed0 T (fun _ => 0) _ ρ hcl).symm
         have ⟨ht'2, ht'1, hEqB⟩ := ih.whnfSound Γ (instUnivTm (levelAt ls) body) ty t' hΓ hCtx
-          (tmLevelsLe1ToTy2 hBody1) htyOk hBodyD (fun ρ hs' => hConstEq ρ hs' ▸ htSem ρ hs') h
+          (tmLevelsLeToTyOk hBody1) htyOk hBodyD (fun ρ hs' => hConstEq ρ hs' ▸ htSem ρ hs') h
         exact ⟨ht'2, fun _ => ht'1 hBody1, fun ρ hs' => (hConstEq ρ hs').trans (hEqB ρ hs')⟩
     | letBind lTy val body =>
       unfold dWhnfFuel at h
       have ⟨h12, hBody1⟩ := boolAndTrue ht2
       have ⟨_, hVal1⟩ := boolAndTrue h12
-      have hSub1 : tmLevelsLe 1 (substTop val body) = true := tmLevelsLeSubst 0 hVal1 hBody1
+      have hSub1 : tmLevelsLe k (substTop val body) = true := tmLevelsLeSubst 0 hVal1 hBody1
       have hSubD : DHasType env sig WallMask.li Γ (substTop val body) ty :=
         (dWhnfFuelSound he heT hs hsD hΓ htD (show dWhnfFuel env sig WallMask.li Γ 1 (.letBind lTy val body) ty = some (substTop val body) from rfl)).2
       have hZeta : ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ →
           semTm T (fun _ => 0) ρ (.letBind lTy val body) = semTm T (fun _ => 0) ρ (substTop val body) :=
         fun ρ _ => (semTmSubstTop T (fun _ => 0) ρ val body).symm
       have ⟨ht'2, ht'1, hEqS⟩ := ih.whnfSound Γ (substTop val body) ty t' hΓ hCtx
-        (tmLevelsLe1ToTy2 hSub1) htyOk hSubD (fun ρ hs' => hZeta ρ hs' ▸ htSem ρ hs') h
+        (tmLevelsLeToTyOk hSub1) htyOk hSubD (fun ρ hs' => hZeta ρ hs' ▸ htSem ρ hs') h
       exact ⟨ht'2, fun _ => ht'1 hSub1, fun ρ hs' => (hZeta ρ hs').trans (hEqS ρ hs')⟩
     | app fn arg =>
       unfold dWhnfFuel at h
-      have hApp1 : tmLevelsLe 1 (.app fn arg) = true := ht2
-      have ⟨hfn1, harg1⟩ := boolAndTrue hApp1
+      have ⟨hfnTy, harg1⟩ := boolAndTrue ht2
       have hNonLam :
           (let tryIota : Option DTm :=
             match unappDTm (.app fn arg) with
@@ -1254,7 +1292,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                         (dConvFuel env sig WallMask.li Γ fuel) (substTop arg B) ty with
                   | true => dWhnfFuel env sig WallMask.li Γ fuel (.app fn' arg) ty
                   | false => tryIota) = some t' →
-          tyLvlsLe2 t' = true ∧ (tmLevelsLe 1 (.app fn arg) = true → tmLevelsLe 1 t' = true) ∧
+          tyLvlsOk k t' = true ∧ (tmLevelsLe k (.app fn arg) = true → tmLevelsLe k t' = true) ∧
           ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ (.app fn arg) = semTm T (fun _ => 0) ρ t' := by
         intro hnl
         dsimp only at hnl
@@ -1320,7 +1358,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                                    | false => some (.app fn arg)
                        | _ => some (.app fn arg)
              | _ => some (.app fn arg)) = some t' →
-            tyLvlsLe2 t' = true ∧ (tmLevelsLe 1 (.app fn arg) = true → tmLevelsLe 1 t' = true) ∧
+            tyLvlsOk k t' = true ∧ (tmLevelsLe k (.app fn arg) = true → tmLevelsLe k t' = true) ∧
             ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ (.app fn arg) = semTm T (fun _ => 0) ρ t' := by
           intro hio
           cases hu : unappDTm (.app fn arg) with
@@ -1328,38 +1366,39 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
             rw [hu] at hio
             have hAppUnapp : appList hd spine = .app fn arg := by
               have h1 := appListUnappDTm (.app fn arg); rw [hu] at h1; exact h1
-            have ⟨hHd1, hSp1⟩ := (tmLevelsLeAppList (k := 1)).mp (hAppUnapp ▸ hApp1)
+            have ⟨hHdTy, hSp1⟩ := (tyLvlsOkAppList (k := k)).mp (hAppUnapp ▸ ht2)
             cases hd with
             | recTm tag recLvls =>
               dsimp only at hio
+              have hHd1 : levelsLeZeroBool k recLvls = true := hHdTy
               cases hdE : env tag with
-              | none => rw [hdE] at hio; cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+              | none => rw [hdE] at hio; cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
               | some d =>
                 rw [hdE] at hio; dsimp only at hio
                 cases hlenS : natEqBool recLvls.length (recLevelArity d) &&
                     natEqBool spine.length (d.params.length + 1 + d.ctors.length + d.indices.length + 1) with
-                | false => rw [hlenS] at hio; cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+                | false => rw [hlenS] at hio; cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
                 | true =>
                   rw [hlenS] at hio; dsimp only at hio
                   have ⟨hRecLenB, hSpLenB⟩ := boolAndTrue hlenS
                   have hRecLen := natEqBoolTrue hRecLenB
                   have hSpLen := natEqBoolTrue hSpLenB
                   have ⟨hRecOk, hRecTy2⟩ := hSmall.recInst tag d recLvls hdE hRecLen hHd1
-                  have hIndLvls1 : levelsLeZeroBool 1 (recIndLvls d recLvls) = true := levelsLeZeroRecInd hHd1
-                  have ⟨_, _, hCtorsSmall⟩ := hSmall.indInst tag d (recIndLvls d recLvls) hdE (recIndLvlsLen d recLvls hRecLen) hIndLvls1
+                  have hIndLvls1 : levelsLeZeroBool k (recIndLvls d recLvls) = true := levelsLeZeroRecInd hHd1
+                  have ⟨_, hCtorsSmall⟩ := hSmall.ctorInst tag d (recIndLvls d recLvls) hdE (recIndLvlsLen d recLvls hRecLen) hIndLvls1
                   let major := getTmOrSort0 spine (d.params.length + 1 + d.ctors.length + d.indices.length)
-                  have hMaj1 : tmLevelsLe 1 major = true := getTmOrSort0LevelsLe spine _ hSp1
+                  have hMaj1 : tmLevelsLe k major = true := getTmOrSort0LevelsLe spine _ hSp1
                   cases hMajInf : dInferFuel env sig WallMask.li Γ fuel major with
-                  | none => rw [hMajInf] at hio; cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+                  | none => rw [hMajInf] at hio; cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
                   | some majTy =>
                     rw [hMajInf] at hio; dsimp only at hio
-                    have ⟨_, hMajTy2Of1, hMajSem⟩ := ih.inferSound Γ major majTy hΓ hCtx (tmLevelsLe1ToTy2 hMaj1) hMajInf
+                    have ⟨_, hMajTy2Of1, hMajSem⟩ := ih.inferSound Γ major majTy hΓ hCtx (tmLevelsLeToTyOk hMaj1) hMajInf
                     have hMajD := dInferFuelSound he heT hs hsD hΓ hMajInf
                     cases hMajW : dWhnfFuel env sig WallMask.li Γ fuel major majTy with
-                    | none => rw [hMajW] at hio; cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+                    | none => rw [hMajW] at hio; cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
                     | some majW =>
                       rw [hMajW] at hio; dsimp only at hio
-                      have ⟨_, hMajW1Of, _⟩ := ih.whnfSound Γ major majTy majW hΓ hCtx (tmLevelsLe1ToTy2 hMaj1)
+                      have ⟨_, hMajW1Of, _⟩ := ih.whnfSound Γ major majTy majW hΓ hCtx (tmLevelsLeToTyOk hMaj1)
                         (.inr (hMajTy2Of1 hMaj1)) hMajD (fun ρ hs' => semTypedMem (hMajSem ρ hs')) hMajW
                       have hMajW1 := hMajW1Of hMaj1
                       cases hMajU : unappDTm majW with
@@ -1367,20 +1406,20 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                         rw [hMajU] at hio
                         have hMajUnapp : appList chd cargs = majW := by
                           have h1 := appListUnappDTm majW; rw [hMajU] at h1; exact h1
-                        have ⟨_, hCargs1⟩ := (tmLevelsLeAppList (k := 1)).mp (hMajUnapp ▸ hMajW1)
+                        have ⟨_, hCargs1⟩ := (tmLevelsLeAppList (k := k)).mp (hMajUnapp ▸ hMajW1)
                         cases chd with
                         | ctor tag' ci _ =>
                           dsimp only at hio
                           cases htagEq : natEqBool tag tag' with
-                          | false => rw [htagEq] at hio; cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+                          | false => rw [htagEq] at hio; cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
                           | true =>
                             rw [htagEq] at hio; dsimp only at hio
                             cases hgc : getCtorDesc d.ctors ci with
-                            | none => rw [hgc] at hio; cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+                            | none => rw [hgc] at hio; cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
                             | some c =>
                               rw [hgc] at hio; dsimp only at hio
                               cases hcLenB : natEqBool cargs.length (d.params.length + c.fields.length) with
-                              | false => rw [hcLenB] at hio; cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+                              | false => rw [hcLenB] at hio; cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
                               | true =>
                                 rw [hcLenB] at hio; dsimp only at hio
                                 have hcLen := natEqBoolTrue hcLenB
@@ -1395,23 +1434,23 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                                 let lhsCan := appList (.recTm tag recLvls) canSpine
                                 let retTy := appList motive (canIdxs ++ [canCtor])
                                 let rhs := iotaRhs tag ci d c recLvls params motive minors fields
-                                have hParams1 : ∀ p, p ∈ params → tmLevelsLe 1 p = true := listTakeLevelsLe _ spine hSp1
-                                have hMotive1 : tmLevelsLe 1 motive = true := getTmOrSort0LevelsLe spine _ hSp1
-                                have hMinors1 : ∀ m, m ∈ minors → tmLevelsLe 1 m = true :=
+                                have hParams1 : ∀ p, p ∈ params → tmLevelsLe k p = true := listTakeLevelsLe _ spine hSp1
+                                have hMotive1 : tmLevelsLe k motive = true := getTmOrSort0LevelsLe spine _ hSp1
+                                have hMinors1 : ∀ m, m ∈ minors → tmLevelsLe k m = true :=
                                   listTakeLevelsLe _ _ (listDropDTmLevelsLe _ spine hSp1)
-                                have hFields1 : ∀ f, f ∈ fields → tmLevelsLe 1 f = true := listDropDTmLevelsLe _ cargs hCargs1
+                                have hFields1 : ∀ f, f ∈ fields → tmLevelsLe k f = true := listDropDTmLevelsLe _ cargs hCargs1
                                 have ⟨_, hRetSmall, hRecSmall⟩ := hCtorsSmall c (getCtorDescMem hgc)
-                                have hCanIdxs1 : ∀ x, x ∈ canIdxs → tmLevelsLe 1 x = true := by
+                                have hCanIdxs1 : ∀ x, x ∈ canIdxs → tmLevelsLe k x = true := by
                                   intro x hx
                                   obtain ⟨r, hrMem, hrEq⟩ := List.mem_map.mp hx
                                   subst hrEq
                                   exact tmLevelsLeSubstArgs (params ++ fields) 0
                                     (fun a ha => match List.mem_append.mp ha with | .inl hp => hParams1 a hp | .inr hf => hFields1 a hf)
                                     (hRetSmall r hrMem)
-                                have hCanCtor1 : tmLevelsLe 1 canCtor = true :=
-                                  (tmLevelsLeAppList (k := 1)).mpr ⟨hIndLvls1, fun a ha =>
+                                have hCanCtor1 : tmLevelsLe k canCtor = true :=
+                                  (tmLevelsLeAppList (k := k)).mpr ⟨hIndLvls1, fun a ha =>
                                     match List.mem_append.mp ha with | .inl hp => hParams1 a hp | .inr hf => hFields1 a hf⟩
-                                have hCanSpine1 : ∀ x, x ∈ canSpine → tmLevelsLe 1 x = true := by
+                                have hCanSpine1 : ∀ x, x ∈ canSpine → tmLevelsLe k x = true := by
                                   intro x hx
                                   simp only [canSpine, List.mem_append, List.mem_singleton] at hx
                                   rcases hx with (((hp | rfl) | hm) | hi) | rfl
@@ -1420,35 +1459,35 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                                   · exact hMinors1 x hm
                                   · exact hCanIdxs1 x hi
                                   · exact hCanCtor1
-                                have hLhsCan1 : tmLevelsLe 1 lhsCan = true :=
-                                  (tmLevelsLeAppList (k := 1)).mpr ⟨hHd1, hCanSpine1⟩
-                                have hRetTy1 : tmLevelsLe 1 retTy = true :=
-                                  (tmLevelsLeAppList (k := 1)).mpr ⟨hMotive1, fun x hx =>
+                                have hLhsCan1 : tmLevelsLe k lhsCan = true :=
+                                  (tmLevelsLeAppList (k := k)).mpr ⟨hHd1, hCanSpine1⟩
+                                have hRetTy1 : tmLevelsLe k retTy = true :=
+                                  (tmLevelsLeAppList (k := k)).mpr ⟨hMotive1, fun x hx =>
                                     match List.mem_append.mp hx with
                                     | .inl hi => hCanIdxs1 x hi
                                     | .inr hc => by rw [List.mem_singleton] at hc; subst hc; exact hCanCtor1⟩
-                                have hRecPref1 : tmLevelsLe 1 (appList (.recTm tag recLvls) (params ++ [motive] ++ minors)) = true :=
-                                  (tmLevelsLeAppList (k := 1)).mpr ⟨hHd1, fun x hx => by
+                                have hRecPref1 : tmLevelsLe k (appList (.recTm tag recLvls) (params ++ [motive] ++ minors)) = true :=
+                                  (tmLevelsLeAppList (k := k)).mpr ⟨hHd1, fun x hx => by
                                     simp only [List.mem_append, List.mem_singleton] at hx
                                     rcases hx with (hp | rfl) | hm
                                     · exact hParams1 x hp
                                     · exact hMotive1
                                     · exact hMinors1 x hm⟩
-                                have hRhs1 : tmLevelsLe 1 rhs = true :=
-                                  (tmLevelsLeAppList (k := 1)).mpr
+                                have hRhs1 : tmLevelsLe k rhs = true :=
+                                  (tmLevelsLeAppList (k := k)).mpr
                                     ⟨getTmOrSort0LevelsLe minors ci hMinors1, fun x hx =>
                                       match List.mem_append.mp hx with
                                       | .inl hf => hFields1 x hf
                                       | .inr hih => buildIhsLevelsLe hRecPref1 hParams1 hFields1 0 c.fields hRecSmall x hih⟩
                                 cases hsRet : dSortOfFuel env sig WallMask.li Γ fuel retTy with
-                                | none => rw [hsRet] at hio; cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+                                | none => rw [hsRet] at hio; cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
                                 | some lRet =>
                                   rw [hsRet] at hio; dsimp only at hio
                                   cases hChks : dCheckFuel env sig WallMask.li Γ fuel lhsCan retTy &&
                                       dCheckFuel env sig WallMask.li Γ fuel rhs retTy &&
                                       dConvType (dSortOfFuel env sig WallMask.li Γ fuel)
                                         (dConvFuel env sig WallMask.li Γ fuel) retTy ty with
-                                  | false => rw [hChks] at hio; cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+                                  | false => rw [hChks] at hio; cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
                                   | true =>
                                     rw [hChks] at hio; dsimp only at hio
                                     have ⟨hC12, hConvRet⟩ := boolAndTrue hChks
@@ -1460,7 +1499,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                                           (dConvFuel env sig WallMask.li Γ fuel)
                                           (.recTm tag recLvls) (.recTm tag recLvls)
                                           (recType tag d recLvls) spine canSpine ty with
-                                    | false => rw [hMatch] at hio; cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+                                    | false => rw [hMatch] at hio; cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
                                     | true =>
                                       rw [hMatch] at hio; dsimp only at hio
                                       have hpLen : params.length = d.params.length := by
@@ -1516,7 +1555,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                                             hMatch ρ hs'
                                           rw [hAppUnapp] at hSpEq
                                           exact hSpEq
-                                      have hRetTy2 := tmLevelsLe1ToTy2 hRetTy1
+                                      have hRetTy2 := tmLevelsLeToTyOk hRetTy1
                                       have hIotaEq : ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ →
                                           semTm T (fun _ => 0) ρ lhsCan = semTm T (fun _ => 0) ρ rhs := fun ρ hs' =>
                                         semIotaEq hM tag ci d c recLvls params motive minors fields hdE hgc
@@ -1535,13 +1574,13 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                                           (fun a b U ha' hb' => dConvFuelSound he heT hs hsD hΓ ha' hb') hConvRet
                                         exact dTypeChainApply hRhsRetD hConvD
                                       have ⟨ht'2, ht'1, hEqR⟩ := ih.whnfSound Γ rhs ty t' hΓ hCtx
-                                        (tmLevelsLe1ToTy2 hRhs1) htyOk hRhsD hRhsSem hio
+                                        (tmLevelsLeToTyOk hRhs1) htyOk hRhsD hRhsSem hio
                                       exact ⟨ht'2, fun _ => ht'1 hRhs1, fun ρ hs' =>
                                         (hLhsEq ρ hs').trans ((hIotaEq ρ hs').trans (hEqR ρ hs'))⟩
                         | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
-                        | letBind _ _ _ | fix _ _ | recTm _ _ => cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+                        | letBind _ _ _ | fix _ _ | recTm _ _ => cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
             | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
-            | letBind _ _ _ | fix _ _ | ctor _ _ _ => cases Option.some.inj hio; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+            | letBind _ _ _ | fix _ _ | ctor _ _ _ => cases Option.some.inj hio; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
         cases hfn : dInferFuel env sig WallMask.li Γ fuel fn with
         | none => rw [hfn] at hnl; exact hTryIota hnl
         | some fty =>
@@ -1568,13 +1607,17 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                   | true =>
                     rw [hAC] at hnl; dsimp only at hnl
                     have ⟨hChkArg, hConvSub⟩ := boolAndTrue hAC
-                    have ⟨_, hFty2Of1, hFnSem⟩ := ih.inferSound Γ fn fty hΓ hCtx (tmLevelsLe1ToTy2 hfn1) hfn
+                    have ⟨hFtyOk, _, hFnSem⟩ := ih.inferSound Γ fn fty hΓ hCtx hfnTy hfn
+                    have hFty2 : tyLvlsOk k fty = true := by
+                      cases hFtyOk with
+                      | inr h2 => exact h2
+                      | inl hS => obtain ⟨l0, hEq, _⟩ := hS; subst hEq; exact (dWhnfToPiNotSort hpi).elim
                     have hFnD := dInferFuelSound he heT hs hsD hΓ hfn
-                    have ⟨_, hFn'1Of, hFnEq⟩ := ih.whnfSound Γ fn fty fn' hΓ hCtx (tmLevelsLe1ToTy2 hfn1)
-                      (.inr (hFty2Of1 hfn1)) hFnD (fun ρ hs' => semTypedMem (hFnSem ρ hs')) hwFn
-                    have hApp'1 : tmLevelsLe 1 (.app fn' arg) = true := boolAndIntro (hFn'1Of hfn1) harg1
+                    have ⟨hFn'Ty, hFn'1Of, hFnEq⟩ := ih.whnfSound Γ fn fty fn' hΓ hCtx hfnTy
+                      (.inr hFty2) hFnD (fun ρ hs' => semTypedMem (hFnSem ρ hs')) hwFn
+                    have hApp'Ty : tyLvlsOk k (.app fn' arg) = true := boolAndIntro hFn'Ty harg1
                     have ⟨_, _, _, hChF, l₁, _, hDomD, _⟩ :=
-                      dWhnfToPiDirectSound he heT hs hsD ih hΓ hCtx (hFty2Of1 hfn1) (dHasTypeValidType he heT hs hsD hΓ hFnD) hpi
+                      dWhnfToPiDirectSound he heT hs hsD ih hΓ hCtx hFty2 (dHasTypeValidType he heT hs hsD hΓ hFnD) hpi
                     have hFn'D := (dWhnfFuelSound he heT hs hsD hΓ hFnD hwFn).2
                     have hArgD := dCheckFuelSound he heT hs hsD hΓ ⟨l₁, hDomD⟩ hChkArg
                     have hConvSubD := dConvTypeSoundLocal
@@ -1586,30 +1629,31 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                         semTm T (fun _ => 0) ρ (.app fn arg) = semTm T (fun _ => 0) ρ (.app fn' arg) :=
                       fun ρ hs' => by change zApp _ _ = zApp _ _; rw [hFnEq ρ hs']
                     have ⟨ht'2, ht'1, hEqRest⟩ := ih.whnfSound Γ (.app fn' arg) ty t' hΓ hCtx
-                      (tmLevelsLe1ToTy2 hApp'1) htyOk hApp'D (fun ρ hs' => hAppEq ρ hs' ▸ htSem ρ hs') hnl
-                    exact ⟨ht'2, fun _ => ht'1 hApp'1, fun ρ hs' => (hAppEq ρ hs').trans (hEqRest ρ hs')⟩
+                      hApp'Ty htyOk hApp'D (fun ρ hs' => hAppEq ρ hs' ▸ htSem ρ hs') hnl
+                    exact ⟨ht'2, fun hApp1 => ht'1 (boolAndIntro (hFn'1Of (boolAndTrue hApp1).1) harg1),
+                      fun ρ hs' => (hAppEq ρ hs').trans (hEqRest ρ hs')⟩
       cases fn with
       | lam A body =>
         dsimp only at h
-        have ⟨hA1, hBody1⟩ := boolAndTrue hfn1
+        have ⟨hA1, hBody1⟩ := boolAndTrue hfnTy
         cases hsA : dSortOfFuel env sig WallMask.li Γ fuel A with
-        | none => rw [hsA] at h; cases Option.some.inj h; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+        | none => rw [hsA] at h; cases Option.some.inj h; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
         | some lA =>
           rw [hsA] at h; dsimp only at h
           cases hb : dInferFuel env sig WallMask.li (.bind A :: Γ) fuel body with
-          | none => rw [hb] at h; cases Option.some.inj h; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+          | none => rw [hb] at h; cases Option.some.inj h; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
           | some B =>
             rw [hb] at h; dsimp only at h
             cases harg : dCheckFuel env sig WallMask.li Γ fuel arg A with
-            | false => rw [harg] at h; cases Option.some.inj h; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+            | false => rw [harg] at h; cases Option.some.inj h; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
             | true =>
               rw [harg] at h; dsimp only at h
               cases hct : dConvType (dSortOfFuel env sig WallMask.li Γ fuel)
                   (dConvFuel env sig WallMask.li Γ fuel) (substTop arg B) ty with
-              | false => rw [hct] at h; cases Option.some.inj h; exact ⟨ht2, fun _ => hApp1, fun _ _ => rfl⟩
+              | false => rw [hct] at h; cases Option.some.inj h; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
               | true =>
                 rw [hct] at h; dsimp only at h
-                have hSub1 : tmLevelsLe 1 (substTop arg body) = true := tmLevelsLeSubst 0 harg1 hBody1
+                have hSub1 : tmLevelsLe k (substTop arg body) = true := tmLevelsLeSubst 0 harg1 hBody1
                 have hAD := dSortOfFuelSound he heT hs hsD hΓ hsA
                 have hBodyD := dInferFuelSound he heT hs hsD (.bind hΓ hAD) hb
                 have hArgD := dCheckFuelSound he heT hs hsD hΓ ⟨lA, hAD⟩ harg
@@ -1620,10 +1664,10 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                   dTypeChainApply (dSubstTopPreservesTyping he hs hBodyD hArgD) hConvD
                 have hBeta : ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ →
                     semTm T (fun _ => 0) ρ (.app (.lam A body) arg) = semTm T (fun _ => 0) ρ (substTop arg body) :=
-                  fun ρ hs' => (zBeta (semTypedMem (ih.checkSound Γ arg A hΓ hCtx harg1 (tmLevelsLe1ToTy2 hA1) harg ρ hs'))).trans
+                  fun ρ hs' => (zBeta (semTypedMem (ih.checkSound Γ arg A hΓ hCtx harg1 (tmLevelsLeToTyOk hA1) harg ρ hs'))).trans
                     (semTmSubstTop T (fun _ => 0) ρ arg body).symm
                 have ⟨ht'2, ht'1, hEqS⟩ := ih.whnfSound Γ (substTop arg body) ty t' hΓ hCtx
-                  (tmLevelsLe1ToTy2 hSub1) htyOk hSubD (fun ρ hs' => hBeta ρ hs' ▸ htSem ρ hs') h
+                  (tmLevelsLeToTyOk hSub1) htyOk hSubD (fun ρ hs' => hBeta ρ hs' ▸ htSem ρ hs') h
                 exact ⟨ht'2, fun _ => ht'1 hSub1, fun ρ hs' => (hBeta ρ hs').trans (hEqS ρ hs')⟩
       | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | app _ _
       | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => exact hNonLam h
@@ -1631,15 +1675,15 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
       unfold dWhnfFuel at h; cases Option.some.inj h; exact ⟨ht2, fun h1 => h1, fun _ _ => rfl⟩
   -- 5. dConvFuel
   · intro Γ a b U hΓ hCtx hLvls haD hbD haSem hbSem h ρ hsat
-    have ha2 : tyLvlsLe2 a = true := by
+    have ha2 : tyLvlsOk k a = true := by
       cases hLvls with
       | inl h1 => obtain ⟨_, _, _, ha2', _⟩ := h1; exact ha2'
-      | inr h2 => exact tmLevelsLe1ToTy2 h2.2.1
-    have hb2 : tyLvlsLe2 b = true := by
+      | inr h2 => exact tmLevelsLeToTyOk h2.2.1
+    have hb2 : tyLvlsOk k b = true := by
       cases hLvls with
       | inl h1 => obtain ⟨_, _, _, _, hb2'⟩ := h1; exact hb2'
-      | inr h2 => exact tmLevelsLe1ToTy2 h2.2.2
-    have htyOk : (∃ l, U = .sort l ∧ evalLevel (fun _ => 0) l ≤ 3) ∨ tyLvlsLe2 U = true := by
+      | inr h2 => exact tmLevelsLeToTyOk h2.2.2
+    have htyOk : (∃ l, U = .sort l ∧ evalLevel (fun _ => 0) l ≤ k + 3) ∨ tyLvlsOk k U = true := by
       cases hLvls with
       | inl h1 => obtain ⟨l0, hEqU, hl0, _, _⟩ := h1; exact .inl ⟨l0, hEqU, hl0⟩
       | inr h2 => exact .inr h2.1
@@ -1679,40 +1723,8 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                       rw [hc] at hlazy; dsimp only at hlazy
                       have ⟨h12, hll⟩ := boolAndTrue hc
                       have ⟨hlen, hwl⟩ := boolAndTrue h12
-                      have ha1 : tmLevelsLe 1 a = true := by
-                        rw [← haE] at ha2 ⊢
-                        cases spa with
-                        | nil => exact ha2
-                        | cons _ _ =>
-                          cases hApp : appList (.const id₁ ls₁) (_ :: _) with
-                          | app _ _ => rw [hApp] at ha2; exact ha2
-                          | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | lam _ _
-                          | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ =>
-                            exfalso
-                            have aux : ∀ h x xs, ∃ f g, appList h (x :: xs) = .app f g := by
-                              intro h x xs; induction xs generalizing h x with
-                              | nil => exact ⟨h, x, rfl⟩
-                              | cons y ys ihy => exact ihy (.app h x) y
-                            obtain ⟨f, g, hfg⟩ := aux (.const id₁ ls₁) _ _
-                            rw [hfg] at hApp; cases hApp
-                      have hb1 : tmLevelsLe 1 b = true := by
-                        rw [← hbE] at hb2 ⊢
-                        cases spb with
-                        | nil => exact hb2
-                        | cons _ _ =>
-                          cases hApp : appList (.const id₁ ls₂) (_ :: _) with
-                          | app _ _ => rw [hApp] at hb2; exact hb2
-                          | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | lam _ _
-                          | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ =>
-                            exfalso
-                            have aux : ∀ h x xs, ∃ f g, appList h (x :: xs) = .app f g := by
-                              intro h x xs; induction xs generalizing h x with
-                              | nil => exact ⟨h, x, rfl⟩
-                              | cons y ys ihy => exact ihy (.app h x) y
-                            obtain ⟨f, g, hfg⟩ := aux (.const id₁ ls₂) _ _
-                            rw [hfg] at hApp; cases hApp
-                      have ⟨hls1, hspa1⟩ := (tmLevelsLeAppList (k := 1)).mp (haE ▸ ha1)
-                      have ⟨_, hspb1⟩ := (tmLevelsLeAppList (k := 1)).mp (hbE ▸ hb1)
+                      have ⟨hls1, hspa1⟩ := (tyLvlsOkAppList (k := k)).mp (haE ▸ ha2)
+                      have ⟨_, hspb1⟩ := (tyLvlsOkAppList (k := k)).mp (hbE ▸ hb2)
                       have ⟨hok, hCTy2, _⟩ := hSmall.constInst id₁ ls₁ (natEqBoolTrue hlen) hls1
                       have hC1D : DHasType env sig WallMask.li Γ (.const id₁ ls₁) (instUnivTm (levelAt ls₁) cty) :=
                         .const id₁ ls₁ cty hty (natEqBoolTrue hlen) (wallLeBoolSound hwl)
@@ -1720,7 +1732,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                         (f₁ := .const id₁ ls₁) (f₂ := .const id₁ ls₂)
                         (hCTy2 cty hty) hspa1 hspb1 htyOk (dHasTypeValidType he heT hs hsD hΓ hC1D)
                         (fun ρ' _ => ⟨congrArg (T.constVal id₁) (listMapLevelListEq (levelListEqDecSound hll)), by
-                          rw [semTmClosed0 T (fun _ => 0) _ ρ' (instUnivClosed (levelAt ls₁) 0 cty (hM.constClosedTy id₁ cty hty))]
+                          rw [semTmClosed0 T (fun _ => 0) _ ρ' (instUnivClosed (levelAt ls₁) 0 cty (hM.constClosedTy id₁ cty hty (wallLeLiEq hwl)))]
                           exact hM.constMem (fun _ => 0) id₁ ls₁ cty hty (natEqBoolTrue hlen) (wallLeLiEq hwl) hok⟩)
                         hlazy ρ hsat
                       rw [← haE, ← hbE]; exact hSp
@@ -1751,14 +1763,14 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                   cases dc with
                   | mk dom cod =>
                     rw [hpi] at h; dsimp only at h
-                    have ⟨hty2, ha1, hb1⟩ : tyLvlsLe2 U = true ∧ tmLevelsLe 1 a = true ∧ tmLevelsLe 1 b = true := by
+                    have ⟨hty2, ha1, hb1⟩ : tyLvlsOk k U = true ∧ tmLevelsLe k a = true ∧ tmLevelsLe k b = true := by
                       cases hLvls with
                       | inr h2 => exact h2
                       | inl h1 =>
                         obtain ⟨l0, hEqTy, _⟩ := h1
                         subst hEqTy
                         exact (dWhnfToPiNotSort hpi).elim
-                    have ⟨hDom1, hCod2, hPiEq, hChT, _, _, hDomD, _⟩ :=
+                    have ⟨hDom2, hCod2, hPiEq, hChT, _, _, hDomD, _⟩ :=
                       dWhnfToPiDirectSound he heT hs hsD ih hΓ hCtx hty2 (dHasTypeValidType he heT hs hsD hΓ haD) hpi
                     have haW1 := haW1Of ha1
                     have hbW1 := hbW1Of hb1
@@ -1790,7 +1802,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                         exact zApp_mem (hPiEq xs hs'.2 ▸ hEqB xs hs'.2 ▸ hbSem xs hs'.2) hs'.1
                     have hBodyEq := ih.convSound (.bind dom :: Γ)
                       (.app (shift 1 0 aW) (.var 0)) (.app (shift 1 0 bW) (.var 0)) cod
-                      (.bind hΓ hDomD) ⟨tmLevelsLe1ToTy2 hDom1, hCtx⟩
+                      (.bind hΓ hDomD) ⟨hDom2, hCtx⟩
                       (.inr ⟨hCod2, boolAndIntro (tmLevelsLeShift 1 0 haW1) rfl, boolAndIntro (tmLevelsLeShift 1 0 hbW1) rfl⟩)
                       haWAppD hbWAppD haWAppSem hbWAppSem h
                     have haWPi : semTm T (fun _ => 0) ρ aW ∈
@@ -1806,26 +1818,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                     change zApp (semTm T (fun _ => 0) (x :: ρ) (shift 1 0 aW)) x =
                            zApp (semTm T (fun _ => 0) (x :: ρ) (shift 1 0 bW)) x at h1
                     rw [semTmShift1, semTmShift1] at h1; exact h1
-              · have hNotSortPi : ∀ (u : DTm) (h0 : DTm) (sp : List DTm),
-                    appList h0 sp = u → tyLvlsLe2 u = true →
-                    (∀ l, h0 ≠ .sort l) → (∀ A B, h0 ≠ .pi A B) → tmLevelsLe 1 u = true := by
-                  intro u h0 sp heq hu2 hns hnp
-                  rw [← heq] at hu2 ⊢
-                  cases sp with
-                  | nil =>
-                    cases h0 with
-                    | sort l => exact (hns l rfl).elim
-                    | pi A B => exact (hnp A B rfl).elim
-                    | var _ | const _ _ | ind _ _ | lam _ _ | app _ _
-                    | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => exact hu2
-                  | cons x xs =>
-                    have aux : ∀ hd y ys, ∃ f g, appList hd (y :: ys) = .app f g := by
-                      intro hd y ys; induction ys generalizing hd y with
-                      | nil => exact ⟨hd, y, rfl⟩
-                      | cons z zs ihz => exact ihz (.app hd y) z
-                    obtain ⟨f, g, hfg⟩ := aux h0 x xs
-                    rw [hfg] at hu2 ⊢; exact hu2
-                have hNeutral :
+              · have hNeutral :
                     (match unappDTm aW, unappDTm bW with
                      | (.var k₁, sp₁), (.var k₂, sp₂) =>
                        match natEqBool k₁ k₂ with
@@ -1914,22 +1907,22 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                       rw [hua, hub] at hneu
                       have haE := appListUnappDTm aW; rw [hua] at haE
                       have hbE := appListUnappDTm bW; rw [hub] at hbE
+                      have ⟨ha0Ok, hspa1⟩ := (tyLvlsOkAppList (k := k)).mp (haE ▸ haW2)
+                      have ⟨_, hspb1⟩ := (tyLvlsOkAppList (k := k)).mp (hbE ▸ hbW2)
                       cases ha0 with
                       | var k₁ =>
                         cases hb0 with
                         | var k₂ =>
                           dsimp only at hneu
-                          cases hk : natEqBool k₁ k₂ with
-                          | false => rw [hk] at hneu; exact Bool.noConfusion hneu
+                          cases hk1 : natEqBool k₁ k₂ with
+                          | false => rw [hk1] at hneu; exact Bool.noConfusion hneu
                           | true =>
-                            rw [hk] at hneu; dsimp only at hneu
-                            have hkEq := natEqBoolTrue hk; subst hkEq
+                            rw [hk1] at hneu; dsimp only at hneu
+                            have hkEq := natEqBoolTrue hk1; subst hkEq
                             cases hlu : lookupTy Γ k₁ with
                             | none => rw [hlu] at hneu; exact Bool.noConfusion hneu
                             | some hTy =>
                               rw [hlu] at hneu; dsimp only at hneu
-                              have ⟨_, hspa1⟩ := (tmLevelsLeAppList (k := 1)).mp (haE ▸ hNotSortPi aW (.var k₁) spa haE haW2 (fun _ h => nomatch h) (fun _ _ h => nomatch h))
-                              have ⟨_, hspb1⟩ := (tmLevelsLeAppList (k := 1)).mp (hbE ▸ hNotSortPi bW (.var k₁) spb hbE hbW2 (fun _ h => nomatch h) (fun _ _ h => nomatch h))
                               have hVD : DHasType env sig WallMask.li Γ (.var k₁) hTy := .var hlu
                               have hSp := dCheckConvSpineDirectSound he heT hs hsD ih hΓ hCtx
                                 (f₁ := .var k₁) (f₂ := .var k₁)
@@ -1958,16 +1951,14 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                                 rw [hc] at hneu; dsimp only at hneu
                                 have ⟨h12, hll⟩ := boolAndTrue hc
                                 have ⟨hlen, hwl⟩ := boolAndTrue h12
-                                have ⟨hls1, hspa1⟩ := (tmLevelsLeAppList (k := 1)).mp (haE ▸ hNotSortPi aW (.const id₁ ls₁) spa haE haW2 (fun _ h => nomatch h) (fun _ _ h => nomatch h))
-                                have ⟨_, hspb1⟩ := (tmLevelsLeAppList (k := 1)).mp (hbE ▸ hNotSortPi bW (.const id₁ ls₂) spb hbE hbW2 (fun _ h => nomatch h) (fun _ _ h => nomatch h))
-                                have ⟨hok, hCTy2, _⟩ := hSmall.constInst id₁ ls₁ (natEqBoolTrue hlen) hls1
+                                have ⟨hok, hCTy2, _⟩ := hSmall.constInst id₁ ls₁ (natEqBoolTrue hlen) ha0Ok
                                 have hC1D : DHasType env sig WallMask.li Γ (.const id₁ ls₁) (instUnivTm (levelAt ls₁) cty) :=
                                   .const id₁ ls₁ cty hty (natEqBoolTrue hlen) (wallLeBoolSound hwl)
                                 have hSp := dCheckConvSpineDirectSound he heT hs hsD ih hΓ hCtx
                                   (f₁ := .const id₁ ls₁) (f₂ := .const id₁ ls₂)
                                   (hCTy2 cty hty) hspa1 hspb1 htyOk (dHasTypeValidType he heT hs hsD hΓ hC1D)
                                   (fun ρ' _ => ⟨congrArg (T.constVal id₁) (listMapLevelListEq (levelListEqDecSound hll)), by
-                                    rw [semTmClosed0 T (fun _ => 0) _ ρ' (instUnivClosed (levelAt ls₁) 0 cty (hM.constClosedTy id₁ cty hty))]
+                                    rw [semTmClosed0 T (fun _ => 0) _ ρ' (instUnivClosed (levelAt ls₁) 0 cty (hM.constClosedTy id₁ cty hty (wallLeLiEq hwl)))]
                                     exact hM.constMem (fun _ => 0) id₁ ls₁ cty hty (natEqBoolTrue hlen) (wallLeLiEq hwl) hok⟩)
                                   hneu ρ hsat
                                 rw [← haE, ← hbE]; exact hSp
@@ -1991,9 +1982,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                               | true =>
                                 rw [hc] at hneu; dsimp only at hneu
                                 have ⟨hlen, hll⟩ := boolAndTrue hc
-                                have ⟨hls1, hspa1⟩ := (tmLevelsLeAppList (k := 1)).mp (haE ▸ hNotSortPi aW (.ind t₁ ls₁) spa haE haW2 (fun _ h => nomatch h) (fun _ _ h => nomatch h))
-                                have ⟨_, hspb1⟩ := (tmLevelsLeAppList (k := 1)).mp (hbE ▸ hNotSortPi bW (.ind t₁ ls₂) spb hbE hbW2 (fun _ h => nomatch h) (fun _ _ h => nomatch h))
-                                have ⟨hok, hAr2, _⟩ := hSmall.indInst t₁ d ls₁ hd (natEqBoolTrue hlen) hls1
+                                have ⟨hok, hAr2⟩ := hSmall.indInst t₁ d ls₁ hd (natEqBoolTrue hlen) ha0Ok
                                 have hI1D : DHasType env sig WallMask.li Γ (.ind t₁ ls₁) (indArity d ls₁) :=
                                   .ind t₁ ls₁ d hd (natEqBoolTrue hlen)
                                 have hSp := dCheckConvSpineDirectSound he heT hs hsD ih hΓ hCtx
@@ -2030,9 +2019,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                                 | true =>
                                   rw [hc] at hneu; dsimp only at hneu
                                   have ⟨hlen, hll⟩ := boolAndTrue hc
-                                  have ⟨hls1, hspa1⟩ := (tmLevelsLeAppList (k := 1)).mp (haE ▸ hNotSortPi aW (.ctor t₁ c₁ ls₁) spa haE haW2 (fun _ h => nomatch h) (fun _ _ h => nomatch h))
-                                  have ⟨_, hspb1⟩ := (tmLevelsLeAppList (k := 1)).mp (hbE ▸ hNotSortPi bW (.ctor t₁ c₁ ls₂) spb hbE hbW2 (fun _ h => nomatch h) (fun _ _ h => nomatch h))
-                                  have ⟨hok, _, hCtors⟩ := hSmall.indInst t₁ d ls₁ hd (natEqBoolTrue hlen) hls1
+                                  have ⟨hok, hCtors⟩ := hSmall.ctorInst t₁ d ls₁ hd (natEqBoolTrue hlen) ha0Ok
                                   have hK1D : DHasType env sig WallMask.li Γ (.ctor t₁ c₁ ls₁) (ctorType t₁ d c ls₁) :=
                                     .ctor t₁ c₁ ls₁ d c hd hgc (natEqBoolTrue hlen)
                                   have hSp := dCheckConvSpineDirectSound he heT hs hsD ih hΓ hCtx
@@ -2063,9 +2050,7 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                               | true =>
                                 rw [hc] at hneu; dsimp only at hneu
                                 have ⟨hlen, hll⟩ := boolAndTrue hc
-                                have ⟨hls1, hspa1⟩ := (tmLevelsLeAppList (k := 1)).mp (haE ▸ hNotSortPi aW (.recTm t₁ ls₁) spa haE haW2 (fun _ h => nomatch h) (fun _ _ h => nomatch h))
-                                have ⟨_, hspb1⟩ := (tmLevelsLeAppList (k := 1)).mp (hbE ▸ hNotSortPi bW (.recTm t₁ ls₂) spb hbE hbW2 (fun _ h => nomatch h) (fun _ _ h => nomatch h))
-                                have ⟨hok, hRTy2⟩ := hSmall.recInst t₁ d ls₁ hd (natEqBoolTrue hlen) hls1
+                                have ⟨hok, hRTy2⟩ := hSmall.recInst t₁ d ls₁ hd (natEqBoolTrue hlen) ha0Ok
                                 have hR1D : DHasType env sig WallMask.li Γ (.recTm t₁ ls₁) (recType t₁ d ls₁) :=
                                   .recTm t₁ ls₁ d hd (natEqBoolTrue hlen)
                                 have hSp := dCheckConvSpineDirectSound he heT hs hsD ih hΓ hCtx
@@ -2093,10 +2078,8 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                   cases bW with
                   | pi A₂ B₂ =>
                     dsimp only at h
-                    have ⟨hA1_1, hB1_2⟩ := boolAndTrue haW2
-                    have ⟨hA2_1, hB2_2⟩ := boolAndTrue hbW2
-                    have hA1_2 := tmLevelsLe1ToTy2 hA1_1
-                    have hA2_2 := tmLevelsLe1ToTy2 hA2_1
+                    have ⟨hA1_2, hB1_2⟩ := boolAndTrue haW2
+                    have ⟨hA2_2, hB2_2⟩ := boolAndTrue hbW2
                     cases hs1 : dSortOfFuel env sig WallMask.li Γ fuel A₁ with
                     | none => rw [hs1] at h; exact Bool.noConfusion h
                     | some l₁ =>
@@ -2152,44 +2135,1684 @@ private theorem semCheckDirectAtStep {T : SemTables} {env : DescIndEnv} {sig : D
                 | var _ | const _ _ | ind _ _ | lam _ _ | app _ _
                 | letBind _ _ _ | ctor _ _ _ | recTm _ _ => exact hNeutral h
 
-private theorem semCheckDirectAtAll {T : SemTables} {env : DescIndEnv} {sig : DSig}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
-    (hSmall : SmallEnvSig1 env sig) (hM : SemModelOk T env sig) :
-    ∀ fuel, SemCheckDirectAt T env sig fuel
+private theorem semCheckDirectAtAll {k : Nat} (hk : k + 3 ≤ 5) {T : SemTables}
+    {env : DescIndEnv} {sig : DSig}
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
+    (hSmall : SmallEnvSig k 5 env sig) (hM : SemModelOk T env sig) :
+    ∀ fuel, SemCheckDirectAt k T env sig fuel
   | 0 => semCheckDirectAtZero
-  | fuel + 1 => semCheckDirectAtStep hEnv hSig hSmall hM (semCheckDirectAtAll hEnv hSig hSmall hM fuel)
+  | fuel + 1 => semCheckDirectAtStep hk hEnv hSig hSmall hM (semCheckDirectAtAll hk hEnv hSig hSmall hM fuel)
 
-/-- Direct semantic soundness of unmodified `XingDescCheck.dCheckFuel` over `SmallEnvSig1`
-    pure-`WallMask.li` environments for level-`≤ 1` terms. -/
-theorem dCheckFuelDirectSemSound {env : DescIndEnv} {sig : DSig}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
-    (hSmall : SmallEnvSig1 env sig)
+/-- Direct semantic soundness of unmodified `XingDescCheck.dCheckFuel` over `SmallEnvSig k 5`
+    (`k + 3 ≤ 5`) pure-`WallMask.li` environments for level-`≤ k` terms. -/
+theorem dCheckFuelDirectSemSoundAt {k : Nat} (hk : k + 3 ≤ 5) {env : DescIndEnv} {sig : DSig}
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
+    (hSmall : SmallEnvSig k 5 env sig)
     {fuel : Nat} {t ty : DTm}
-    (ht : tmLevelsLe 1 t = true) (hty : tyLvlsLe2 ty = true)
+    (ht : tmLevelsLe k t = true) (hty : tyLvlsOk k ty = true)
     (h : dCheckFuel env sig WallMask.li [] fuel t ty = true) :
     SemTyped env (fullTables env sig hSig) (fun _ => 0) [] t
       (semTm (fullTables env sig hSig) (fun _ => 0) [] ty) :=
-  (semCheckDirectAtAll hEnv hSig hSmall (fullTablesModelOk hEnv hSig) fuel).checkSound
+  (semCheckDirectAtAll hk hEnv hSig hSmall (fullTablesModelOk hEnv hSig) fuel).checkSound
     [] t ty .nil trivial ht hty h [] trivial
 
-/-- **Theorem 2b (`xingCheckerConsistent`)**: Direct consistency of unmodified
-    `XingDescCheck.dCheckFuel` under `PureLiEnvWf 3`, `PureLiSigWf 3`, and the additional
-    `SmallEnvSig1` premise: for all `fuel` and all terms `t` with `tmLevelsLe 1 t = true`
-    (evaluating explicit level arguments at `0`),
-    `dCheckFuel env sig WallMask.li [] fuel t (.ind emptyTag []) = false`. -/
-theorem xingCheckerConsistent {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
-    (hSmall : SmallEnvSig1 env sig)
+/-- Parameterized direct consistency of unmodified `XingDescCheck.dCheckFuel` at level cap `k`
+    (`k + 3 ≤ 5`) under `PureLiEnvWf 5`, `PureLiSigWf 5`, and `SmallEnvSig k 5`. -/
+theorem xingCheckerConsistentAt {k : Nat} (hk : k + 3 ≤ 5) {env : DescIndEnv} {sig : DSig}
+    {emptyTag : Nat}
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
+    (hSmall : SmallEnvSig k 5 env sig)
     (hFalse : env emptyTag = some descFalse) :
-    ∀ fuel t, tmLevelsLe 1 t = true →
+    ∀ fuel t, tmLevelsLe k t = true →
       dCheckFuel env sig WallMask.li [] fuel t (.ind emptyTag []) = false := by
   intro fuel t ht
   cases h : dCheckFuel env sig WallMask.li [] fuel t (.ind emptyTag []) with
   | false => rfl
   | true =>
     exfalso
-    have hMem := semTypedMem (dCheckFuelDirectSemSound hEnv hSig hSmall ht rfl h)
+    have hMem := semTypedMem (dCheckFuelDirectSemSoundAt hk hEnv hSig hSmall ht rfl h)
     rw [semTmDescFalseEmpty hEnv hSig hFalse] at hMem
     exact zNotMemEmpty _ hMem
+
+/-- Direct semantic soundness of unmodified `XingDescCheck.dCheckFuel` over `SmallEnvSig1`
+    pure-`WallMask.li` environments for level-`≤ 1` terms. -/
+theorem dCheckFuelDirectSemSound {env : DescIndEnv} {sig : DSig}
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
+    (hSmall : SmallEnvSig1 env sig)
+    {fuel : Nat} {t ty : DTm}
+    (ht : tmLevelsLe 1 t = true) (hty : tyLvlsOk 1 ty = true)
+    (h : dCheckFuel env sig WallMask.li [] fuel t ty = true) :
+    SemTyped env (fullTables env sig hSig) (fun _ => 0) [] t
+      (semTm (fullTables env sig hSig) (fun _ => 0) [] ty) :=
+  dCheckFuelDirectSemSoundAt (k := 1) (by omega) hEnv hSig hSmall ht hty h
+
+/-- **Theorem 2b (`xingCheckerConsistent`)**: Direct consistency of unmodified
+    `XingDescCheck.dCheckFuel` under `PureLiEnvWf 5`, `PureLiSigWf 5`, and `SmallEnvSig1`:
+    for all `fuel` and all terms `t` with `tmLevelsLe 1 t = true` (evaluating explicit level
+    arguments at `0`), `dCheckFuel env sig WallMask.li [] fuel t (.ind emptyTag []) = false`. -/
+theorem xingCheckerConsistent {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
+    (hSmall : SmallEnvSig1 env sig)
+    (hFalse : env emptyTag = some descFalse) :
+    ∀ fuel t, tmLevelsLe 1 t = true →
+      dCheckFuel env sig WallMask.li [] fuel t (.ind emptyTag []) = false :=
+  xingCheckerConsistentAt (k := 1) (by omega) hEnv hSig hSmall hFalse
+
+/-- **Theorem 2b' (`xingCheckerConsistent2`)**: Direct consistency of unmodified
+    `XingDescCheck.dCheckFuel` at level cap `k = 2` (`SmallEnvSig2`, covering all 15/15 flagship
+    `wenCoreDescEnv` inductives and `tmLevelsLe 2` terms). -/
+theorem xingCheckerConsistent2 {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
+    (hSmall : SmallEnvSig2 env sig)
+    (hFalse : env emptyTag = some descFalse) :
+    ∀ fuel t, tmLevelsLe 2 t = true →
+      dCheckFuel env sig WallMask.li [] fuel t (.ind emptyTag []) = false :=
+  xingCheckerConsistentAt (k := 2) (by omega) hEnv hSig hSmall hFalse
+
+/-! ### 7.3 Mixed-Signature Zero-Pollution for Unmodified `XingDescCheck.dCheckFuel` -/
+
+/-- Every `.const id _` occurring in `t` is declared in `sig` at `WallMask.li`. -/
+def TmLiConsts (sig : DSig) : DTm → Prop
+  | .var _ | .sort _ | .ind _ _ | .ctor _ _ _ | .recTm _ _ => True
+  | .const id _ => wallLeBool (sig.wallOf id) WallMask.li = true ∧ ∃ ty, sig.tyOf id = some ty
+  | .pi A B | .lam A B | .app A B | .fix A B => TmLiConsts sig A ∧ TmLiConsts sig B
+  | .letBind A v b => TmLiConsts sig A ∧ TmLiConsts sig v ∧ TmLiConsts sig b
+
+/-- Context-level closure of `TmLiConsts`. -/
+def CtxLiConsts (sig : DSig) : List DCtxEntry → Prop
+  | [] => True
+  | .bind A :: Γ => TmLiConsts sig A ∧ CtxLiConsts sig Γ
+  | .defn ty v :: Γ => TmLiConsts sig ty ∧ TmLiConsts sig v ∧ CtxLiConsts sig Γ
+
+private theorem tmLiConstsShift {sig : DSig} :
+    ∀ (d c : Nat) {t : DTm}, TmLiConsts sig t → TmLiConsts sig (shift d c t)
+  | d, c, .var k, _ => by unfold shift; split <;> trivial
+  | _, _, .sort _, _ => trivial
+  | _, _, .const _ _, h => h
+  | _, _, .ind _ _, _ => trivial
+  | _, _, .ctor _ _ _, _ => trivial
+  | _, _, .recTm _ _, _ => trivial
+  | d, c, .pi _ _, ⟨h1, h2⟩ => ⟨tmLiConstsShift d c h1, tmLiConstsShift d (c + 1) h2⟩
+  | d, c, .lam _ _, ⟨h1, h2⟩ => ⟨tmLiConstsShift d c h1, tmLiConstsShift d (c + 1) h2⟩
+  | d, c, .app _ _, ⟨h1, h2⟩ => ⟨tmLiConstsShift d c h1, tmLiConstsShift d c h2⟩
+  | d, c, .letBind _ _ _, ⟨h1, h2, h3⟩ =>
+    ⟨tmLiConstsShift d c h1, tmLiConstsShift d c h2, tmLiConstsShift d (c + 1) h3⟩
+  | d, c, .fix _ _, ⟨h1, h2⟩ => ⟨tmLiConstsShift d c h1, tmLiConstsShift d (c + 1) h2⟩
+
+private theorem tmLiConstsSubstAt {sig : DSig} :
+    ∀ (k : Nat) {s t : DTm}, TmLiConsts sig s → TmLiConsts sig t → TmLiConsts sig (substAt k s t)
+  | k, s, .var j, hs, _ => by
+    unfold substAt
+    cases natCmp j k <;> simp [TmLiConsts, hs]
+  | _, _, .sort _, _, _ => trivial
+  | _, _, .const _ _, _, ht => ht
+  | _, _, .ind _ _, _, _ => trivial
+  | _, _, .ctor _ _ _, _, _ => trivial
+  | _, _, .recTm _ _, _, _ => trivial
+  | k, s, .pi _ _, hs, ⟨h1, h2⟩ =>
+    ⟨tmLiConstsSubstAt k hs h1, tmLiConstsSubstAt (k + 1) (tmLiConstsShift 1 0 hs) h2⟩
+  | k, s, .lam _ _, hs, ⟨h1, h2⟩ =>
+    ⟨tmLiConstsSubstAt k hs h1, tmLiConstsSubstAt (k + 1) (tmLiConstsShift 1 0 hs) h2⟩
+  | k, s, .app _ _, hs, ⟨h1, h2⟩ =>
+    ⟨tmLiConstsSubstAt k hs h1, tmLiConstsSubstAt k hs h2⟩
+  | k, s, .letBind _ _ _, hs, ⟨h1, h2, h3⟩ =>
+    ⟨tmLiConstsSubstAt k hs h1, tmLiConstsSubstAt k hs h2,
+     tmLiConstsSubstAt (k + 1) (tmLiConstsShift 1 0 hs) h3⟩
+  | k, s, .fix _ _, hs, ⟨h1, h2⟩ =>
+    ⟨tmLiConstsSubstAt k hs h1, tmLiConstsSubstAt (k + 1) (tmLiConstsShift 1 0 hs) h2⟩
+
+private theorem tmLiConstsSubstTop {sig : DSig} {s t : DTm}
+    (hs : TmLiConsts sig s) (ht : TmLiConsts sig t) : TmLiConsts sig (substTop s t) :=
+  tmLiConstsSubstAt 0 hs ht
+
+private theorem tmLiConstsInstUniv {sig : DSig} (sub : Nat → XingLevel) :
+    ∀ {t : DTm}, TmLiConsts sig t → TmLiConsts sig (instUnivTm sub t)
+  | .var _, _ => trivial
+  | .sort _, _ => trivial
+  | .const _ _, h => h
+  | .ind _ _, _ => trivial
+  | .ctor _ _ _, _ => trivial
+  | .recTm _ _, _ => trivial
+  | .pi _ _, ⟨h1, h2⟩ => ⟨tmLiConstsInstUniv sub h1, tmLiConstsInstUniv sub h2⟩
+  | .lam _ _, ⟨h1, h2⟩ => ⟨tmLiConstsInstUniv sub h1, tmLiConstsInstUniv sub h2⟩
+  | .app _ _, ⟨h1, h2⟩ => ⟨tmLiConstsInstUniv sub h1, tmLiConstsInstUniv sub h2⟩
+  | .letBind _ _ _, ⟨h1, h2, h3⟩ =>
+    ⟨tmLiConstsInstUniv sub h1, tmLiConstsInstUniv sub h2, tmLiConstsInstUniv sub h3⟩
+  | .fix _ _, ⟨h1, h2⟩ => ⟨tmLiConstsInstUniv sub h1, tmLiConstsInstUniv sub h2⟩
+
+private theorem tmLiConstsAppList {sig : DSig} :
+    ∀ {f : DTm} {xs : List DTm},
+      TmLiConsts sig (appList f xs) ↔ TmLiConsts sig f ∧ ∀ x, x ∈ xs → TmLiConsts sig x
+  | f, [] => ⟨fun h => ⟨h, fun _ hx => nomatch hx⟩, fun ⟨h, _⟩ => h⟩
+  | f, x :: xs => by
+    unfold appList
+    constructor
+    · intro h
+      have ⟨⟨hf, hx⟩, hxs⟩ := (tmLiConstsAppList (f := .app f x) (xs := xs)).mp h
+      refine ⟨hf, fun y hy => ?_⟩
+      cases hy with
+      | head => exact hx
+      | tail _ hy => exact hxs y hy
+    · intro ⟨hf, hall⟩
+      exact (tmLiConstsAppList (f := .app f x) (xs := xs)).mpr
+        ⟨⟨hf, hall x (.head _)⟩, fun y hy => hall y (.tail _ hy)⟩
+
+private theorem tmLiConstsMkPis {sig : DSig} :
+    ∀ {xs : List DTm} {body : DTm},
+      TmLiConsts sig (mkPis xs body) ↔ (∀ x, x ∈ xs → TmLiConsts sig x) ∧ TmLiConsts sig body
+  | [], _ => Iff.intro (fun h => ⟨(fun _ hx => nomatch hx), h⟩) (fun h => h.2)
+  | x :: xs, body => by
+    unfold mkPis
+    constructor
+    · intro ⟨hx, hrest⟩
+      have ⟨hxs, hb⟩ := (tmLiConstsMkPis (xs := xs) (body := body)).mp hrest
+      refine ⟨fun y hy => ?_, hb⟩
+      cases hy with
+      | head => exact hx
+      | tail _ hy => exact hxs y hy
+    · intro ⟨hall, hb⟩
+      exact ⟨hall x (.head _),
+        (tmLiConstsMkPis (xs := xs) (body := body)).mpr ⟨fun y hy => hall y (.tail _ hy), hb⟩⟩
+
+private theorem tmLiConstsLookupTy {sig : DSig} :
+    ∀ {Γ : List DCtxEntry} {k : Nat} {ty : DTm},
+      CtxLiConsts sig Γ → lookupTy Γ k = some ty → TmLiConsts sig ty
+  | [], _, _, _, h => by cases h
+  | .bind A :: _, 0, ty, ⟨hA, _⟩, h => by
+    cases Option.some.inj h; exact tmLiConstsShift 1 0 hA
+  | .bind _ :: Γ, k + 1, ty, ⟨_, hΓ⟩, h => by
+    unfold lookupTy at h
+    cases hl : lookupTy Γ k with
+    | none => rw [hl] at h; cases h
+    | some A =>
+      rw [hl] at h; cases Option.some.inj h
+      exact tmLiConstsShift 1 0 (tmLiConstsLookupTy hΓ hl)
+  | .defn A _ :: _, 0, ty, ⟨hA, _, _⟩, h => by
+    cases Option.some.inj h; exact tmLiConstsShift 1 0 hA
+  | .defn _ _ :: Γ, k + 1, ty, ⟨_, _, hΓ⟩, h => by
+    unfold lookupTy at h
+    cases hl : lookupTy Γ k with
+    | none => rw [hl] at h; cases h
+    | some A =>
+      rw [hl] at h; cases Option.some.inj h
+      exact tmLiConstsShift 1 0 (tmLiConstsLookupTy hΓ hl)
+
+private theorem tmLiConstsLookupVal {sig : DSig} :
+    ∀ {Γ : List DCtxEntry} {k : Nat} {v : DTm},
+      CtxLiConsts sig Γ → lookupVal Γ k = some v → TmLiConsts sig v
+  | [], _, _, _, h => by cases h
+  | .bind _ :: _, 0, _, _, h => by cases h
+  | .bind _ :: Γ, k + 1, v, ⟨_, hΓ⟩, h => by
+    unfold lookupVal at h
+    cases hl : lookupVal Γ k with
+    | none => rw [hl] at h; cases h
+    | some v0 =>
+      rw [hl] at h; cases Option.some.inj h
+      exact tmLiConstsShift 1 0 (tmLiConstsLookupVal hΓ hl)
+  | .defn _ v0 :: _, 0, v, ⟨_, hv, _⟩, h => by
+    cases Option.some.inj h; exact tmLiConstsShift 1 0 hv
+  | .defn _ _ :: Γ, k + 1, v, ⟨_, _, hΓ⟩, h => by
+    unfold lookupVal at h
+    cases hl : lookupVal Γ k with
+    | none => rw [hl] at h; cases h
+    | some v0 =>
+      rw [hl] at h; cases Option.some.inj h
+      exact tmLiConstsShift 1 0 (tmLiConstsLookupVal hΓ hl)
+
+private theorem tmLiConstsListTake {sig : DSig} :
+    ∀ (n : Nat) {xs : List DTm}, (∀ x, x ∈ xs → TmLiConsts sig x) →
+      ∀ y, y ∈ listTake n xs → TmLiConsts sig y
+  | 0, _, _, _, hy => nomatch hy
+  | _ + 1, [], _, _, hy => nomatch hy
+  | n + 1, x :: xs, hall, y, hy => by
+    cases hy with
+    | head => exact hall x (.head _)
+    | tail _ hy => exact tmLiConstsListTake n (fun z hz => hall z (.tail _ hz)) y hy
+
+private theorem tmLiConstsListDrop {sig : DSig} :
+    ∀ (n : Nat) {xs : List DTm}, (∀ x, x ∈ xs → TmLiConsts sig x) →
+      ∀ y, y ∈ listDropDTm n xs → TmLiConsts sig y
+  | 0, _, hall, y, hy => hall y hy
+  | _ + 1, [], _, _, hy => nomatch hy
+  | n + 1, _ :: _, hall, y, hy => tmLiConstsListDrop n (fun z hz => hall z (.tail _ hz)) y hy
+
+private theorem tmLiConstsGetTmOrSort0 {sig : DSig} :
+    ∀ (xs : List DTm) (k : Nat), (∀ x, x ∈ xs → TmLiConsts sig x) →
+      TmLiConsts sig (getTmOrSort0 xs k)
+  | [], _, _ => trivial
+  | x :: _, 0, hall => hall x (.head _)
+  | _ :: xs, k + 1, hall => tmLiConstsGetTmOrSort0 xs k (fun z hz => hall z (.tail _ hz))
+
+private theorem tmLiConstsSubstArgs {sig : DSig} :
+    ∀ {d : Nat} {args : List DTm} {t : DTm},
+      (∀ a, a ∈ args → TmLiConsts sig a) → TmLiConsts sig t →
+      TmLiConsts sig (substArgs d args t)
+  | _, [], _, _, ht => ht
+  | d, a :: rest, _, ha, ht =>
+    tmLiConstsSubstArgs (d := d) (args := rest) (fun z hz => ha z (.tail _ hz))
+      (tmLiConstsSubstAt (d + rest.length) (tmLiConstsShift (d + rest.length) 0 (ha a (.head _))) ht)
+
+private theorem tmLiConstsShiftList {sig : DSig} (d c : Nat) :
+    ∀ {xs : List DTm}, (∀ x, x ∈ xs → TmLiConsts sig x) →
+      ∀ y, y ∈ shiftList d c xs → TmLiConsts sig y
+  | [], _, _, hy => nomatch hy
+  | x :: xs, hall, y, hy => by
+    cases hy with
+    | head => exact tmLiConstsShift d c (hall x (.head _))
+    | tail _ hy => exact tmLiConstsShiftList d c (fun z hz => hall z (.tail _ hz)) y hy
+
+private theorem tmLiConstsMkLams {sig : DSig} :
+    ∀ {bs : List DTm} {body : DTm},
+      (∀ b, b ∈ bs → TmLiConsts sig b) → TmLiConsts sig body →
+      TmLiConsts sig (mkLams bs body)
+  | [], _, _, hb => hb
+  | b :: _, _, hbs, hb =>
+    ⟨hbs b (.head _), tmLiConstsMkLams (fun z hz => hbs z (.tail _ hz)) hb⟩
+
+private theorem tmLiConstsParamVars {sig : DSig} :
+    ∀ (n k : Nat) (x : DTm), x ∈ paramVars n k → TmLiConsts sig x
+  | 0, _, _, hx => nomatch hx
+  | n + 1, k, x, hx => by
+    cases hx with
+    | head => trivial
+    | tail _ hx => exact tmLiConstsParamVars n k x hx
+
+private theorem tmLiConstsInstRetIndices {sig : DSig}
+    {indLvls : List XingLevel} {c : CtorDesc} {params fields : List DTm}
+    (hRet : ∀ t, t ∈ instUnivList (levelAt indLvls) c.retIndices → TmLiConsts sig t)
+    (hp : ∀ x, x ∈ params → TmLiConsts sig x)
+    (hf : ∀ x, x ∈ fields → TmLiConsts sig x) :
+    ∀ y, y ∈ instRetIndices indLvls c params fields → TmLiConsts sig y := by
+  have aux : ∀ {xs : List DTm}, (∀ x, x ∈ xs → TmLiConsts sig x) →
+      ∀ y, y ∈ xs.map (substArgs 0 (params ++ fields)) → TmLiConsts sig y := by
+    intro xs hxs y hy
+    induction xs with
+    | nil => cases hy
+    | cons x xs ih =>
+      cases hy with
+      | head =>
+        exact tmLiConstsSubstArgs (fun z hz => by
+          cases List.mem_append.mp hz with
+          | inl h1 => exact hp z h1
+          | inr h2 => exact hf z h2) (hxs x (.head _))
+      | tail _ hy => exact ih (fun z hz => hxs z (.tail _ hz)) hy
+  exact aux hRet
+
+private theorem tmLiConstsIotaRhs {sig : DSig}
+    {tag ci : Nat} {d : IndDesc} {c : CtorDesc} {recLvls : List XingLevel}
+    {params : List DTm} {motive : DTm} {minors fields : List DTm}
+    (hFields : ∀ bs ri, (.recField bs ri) ∈ c.fields →
+      (∀ b, b ∈ instUnivList (levelAt (recIndLvls d recLvls)) (bs.map Prod.fst) → TmLiConsts sig b) ∧
+      (∀ r, r ∈ instUnivList (levelAt (recIndLvls d recLvls)) ri → TmLiConsts sig r))
+    (hp : ∀ x, x ∈ params → TmLiConsts sig x)
+    (hm : TmLiConsts sig motive)
+    (hmin : ∀ x, x ∈ minors → TmLiConsts sig x)
+    (hf : ∀ x, x ∈ fields → TmLiConsts sig x) :
+    TmLiConsts sig (iotaRhs tag ci d c recLvls params motive minors fields) := by
+  unfold iotaRhs
+  apply (tmLiConstsAppList).mpr
+  refine ⟨tmLiConstsGetTmOrSort0 minors ci hmin, ?_⟩
+  let recPrefix := appList (.recTm tag recLvls) (params ++ [motive] ++ minors)
+  have hRecPrefLi : TmLiConsts sig recPrefix := by
+    apply (tmLiConstsAppList).mpr
+    refine ⟨trivial, fun y hy => ?_⟩
+    cases List.mem_append.mp hy with
+    | inl h1 =>
+      cases List.mem_append.mp h1 with
+      | inl h2 => exact hp y h2
+      | inr h2 => cases h2 with | head => exact hm | tail _ h => cases h
+    | inr h1 => exact hmin y h1
+  have hIhs : ∀ (j : Nat) (fs : List DescField),
+      (∀ f, f ∈ fs → f ∈ c.fields) →
+      ∀ x, x ∈ buildIhs (recIndLvls d recLvls) recPrefix params fields j fs → TmLiConsts sig x := by
+    intro j fs
+    induction fs generalizing j with
+    | nil => intro _ _ hx; cases hx
+    | cons f fs ih =>
+      intro hsub x hx
+      have hfIn : f ∈ c.fields := hsub f (.head _)
+      have hRest := ih (j + 1) (fun g hg => hsub g (.tail _ hg))
+      cases f with
+      | plain _ _ => exact hRest x hx
+      | recField bs ri =>
+        cases hx with
+        | tail _ hx => exact hRest x hx
+        | head =>
+          have ⟨hBs, hRi⟩ := hFields bs ri hfIn
+          unfold mkIhValue
+          apply tmLiConstsMkLams
+          · intro b hb
+            have hSh : ∀ (n : Nat) (xs : List DTm),
+                (∀ z, z ∈ xs → TmLiConsts sig z) →
+                ∀ y, y ∈ substArgsTel n (params ++ listTake j fields) xs → TmLiConsts sig y := by
+              intro n xs
+              induction xs generalizing n with
+              | nil => intro _ _ hy; cases hy
+              | cons z zs ihz =>
+                intro hzs y hy
+                cases hy with
+                | head =>
+                  exact tmLiConstsSubstArgs (fun w hw => by
+                    cases List.mem_append.mp hw with
+                    | inl h1 => exact hp w h1
+                    | inr h2 => exact tmLiConstsListTake j hf w h2) (hzs z (.head _))
+                | tail _ hy => exact ihz (n + 1) (fun w hw => hzs w (.tail _ hw)) y hy
+            exact hSh 0 _ hBs b hb
+          · apply (tmLiConstsAppList).mpr
+            refine ⟨tmLiConstsShift _ 0 hRecPrefLi, fun y hy => ?_⟩
+            cases List.mem_append.mp hy with
+            | inl hri' =>
+              have hMap : ∀ {xs : List DTm}, (∀ z, z ∈ xs → TmLiConsts sig z) →
+                  ∀ w, w ∈ xs.map (substArgs bs.length (params ++ listTake j fields)) → TmLiConsts sig w := by
+                intro xs hxs w hw
+                induction xs with
+                | nil => cases hw
+                | cons z zs ihz =>
+                  cases hw with
+                  | head =>
+                    exact tmLiConstsSubstArgs (fun u hu => by
+                      cases List.mem_append.mp hu with
+                      | inl h1 => exact hp u h1
+                      | inr h2 => exact tmLiConstsListTake j hf u h2) (hxs z (.head _))
+                  | tail _ hw => exact ihz (fun u hu => hxs u (.tail _ hu)) hw
+              exact hMap hRi y hri'
+            | inr hfapp =>
+              cases hfapp with
+              | tail _ h => cases h
+              | head =>
+                apply (tmLiConstsAppList).mpr
+                exact ⟨tmLiConstsShift _ 0 (tmLiConstsGetTmOrSort0 fields j hf),
+                  fun z hz => tmLiConstsParamVars _ 0 z hz⟩
+  intro x hx
+  cases List.mem_append.mp hx with
+  | inl h1 => exact hf x h1
+  | inr h2 => exact hIhs 0 c.fields (fun _ h => h) x h2
+
+private theorem dHasTypeSigFilterLiConsts {env : DescIndEnv} {sig : DSig} {Γ : List DCtxEntry}
+    {t T : DTm} : DHasType env (sigFilterLi sig) WallMask.li Γ t T → TmLiConsts sig t
+  | .var _ | .sort _ | .ind _ _ _ _ _ | .ctor _ _ _ _ _ _ _ _ | .recTm _ _ _ _ _ => trivial
+  | .const id _ ty hty _ _ => by
+    unfold sigFilterLi at hty; dsimp only at hty
+    cases hw : wallLeBool (sig.wallOf id) WallMask.li with
+    | true => rw [hw] at hty; exact ⟨hw, ty, hty⟩
+    | false => rw [hw] at hty; cases hty
+  | .pi hA hB => ⟨dHasTypeSigFilterLiConsts hA, dHasTypeSigFilterLiConsts hB⟩
+  | .lam hA hb => ⟨dHasTypeSigFilterLiConsts hA, dHasTypeSigFilterLiConsts hb⟩
+  | .app hf ha => ⟨dHasTypeSigFilterLiConsts hf, dHasTypeSigFilterLiConsts ha⟩
+  | .letBind hty hv hb =>
+    ⟨dHasTypeSigFilterLiConsts hty, dHasTypeSigFilterLiConsts hv, dHasTypeSigFilterLiConsts hb⟩
+  | .fix hyun _ _ => Bool.noConfusion hyun
+  | .conv ht _ _ => dHasTypeSigFilterLiConsts ht
+
+private theorem ctorTypeLiConstsExtract {sig : DSig} {tag : Nat} {d : IndDesc} {c : CtorDesc}
+    {lvls : List XingLevel} (hCt : TmLiConsts sig (ctorType tag d c lvls)) :
+    (∀ t, t ∈ instUnivList (levelAt lvls) c.retIndices → TmLiConsts sig t) ∧
+    (∀ bs ri, (.recField bs ri) ∈ c.fields →
+      (∀ b, b ∈ instUnivList (levelAt lvls) (bs.map Prod.fst) → TmLiConsts sig b) ∧
+      (∀ r, r ∈ instUnivList (levelAt lvls) ri → TmLiConsts sig r)) := by
+  unfold ctorType at hCt
+  have h1 := (tmLiConstsMkPis (sig := sig)).mp hCt
+  have h2 := (tmLiConstsMkPis (sig := sig)).mp h1.2
+  have hFields := h2.1
+  have h3 := (tmLiConstsAppList (sig := sig)).mp h2.2
+  refine ⟨fun t ht => h3.2 t (List.mem_append.mpr (.inr ht)), fun bs ri hmem => ?_⟩
+  have hInFields : ∀ (j : Nat) (fs : List DescField),
+      (.recField bs ri) ∈ fs →
+      (∀ y, y ∈ ctorFieldTypes tag lvls d.params.length j fs → TmLiConsts sig y) →
+      (∀ b, b ∈ instUnivList (levelAt lvls) (bs.map Prod.fst) → TmLiConsts sig b) ∧
+      (∀ r, r ∈ instUnivList (levelAt lvls) ri → TmLiConsts sig r) := by
+    intro j fs
+    induction fs generalizing j with
+    | nil => intro h; cases h
+    | cons f fs ih =>
+      intro hf hall
+      cases hf with
+      | head =>
+        have hFT : TmLiConsts sig (ctorFieldType tag lvls d.params.length j (.recField bs ri)) :=
+          hall _ (.head _)
+        unfold ctorFieldType at hFT
+        have hBsApp := (tmLiConstsMkPis (sig := sig)).mp hFT
+        have hAppArgs := (tmLiConstsAppList (sig := sig)).mp hBsApp.2
+        exact ⟨hBsApp.1, fun r hr => hAppArgs.2 r (List.mem_append.mpr (.inr hr))⟩
+      | tail _ hf => exact ih (j + 1) hf (fun y hy => hall y (.tail _ hy))
+  exact hInFields 0 c.fields hmem hFields
+
+/-- 5-way exact agreement between `dInferFuel`/`dSortOfFuel`/`dCheckFuel`/`dWhnfFuel`/`dConvFuel`
+    over an arbitrary mixed-wall signature `sig` and its pure-`WallMask.li` projection
+    `sigFilterLi sig` at `WallMask.li`. -/
+private structure CheckerSigFilterLiAt (env : DescIndEnv) (sig : DSig) (fuel : Nat) : Prop where
+  inferEq : ∀ Γ t, CtxLiConsts sig Γ →
+    dInferFuel env sig WallMask.li Γ fuel t =
+      dInferFuel env (sigFilterLi sig) WallMask.li Γ fuel t ∧
+    (∀ ty, dInferFuel env sig WallMask.li Γ fuel t = some ty →
+      TmLiConsts sig t ∧ TmLiConsts sig ty)
+  sortEq : ∀ Γ t, CtxLiConsts sig Γ →
+    dSortOfFuel env sig WallMask.li Γ fuel t =
+      dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel t ∧
+    (∀ l, dSortOfFuel env sig WallMask.li Γ fuel t = some l → TmLiConsts sig t)
+  checkEq : ∀ Γ t T, CtxLiConsts sig Γ → TmLiConsts sig T →
+    dCheckFuel env sig WallMask.li Γ fuel t T =
+      dCheckFuel env (sigFilterLi sig) WallMask.li Γ fuel t T ∧
+    (dCheckFuel env sig WallMask.li Γ fuel t T = true → TmLiConsts sig t)
+  whnfEq : ∀ Γ t T, CtxLiConsts sig Γ → TmLiConsts sig t → TmLiConsts sig T →
+    dWhnfFuel env sig WallMask.li Γ fuel t T =
+      dWhnfFuel env (sigFilterLi sig) WallMask.li Γ fuel t T ∧
+    (∀ t', dWhnfFuel env sig WallMask.li Γ fuel t T = some t' → TmLiConsts sig t')
+  convEq : ∀ Γ a b T, CtxLiConsts sig Γ →
+    TmLiConsts sig a → TmLiConsts sig b → TmLiConsts sig T →
+    dConvFuel env sig WallMask.li Γ fuel a b T =
+      dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel a b T
+
+private theorem dConvTypeSigFilterLi {env : DescIndEnv} {sig : DSig} {fuel : Nat}
+    (ih : CheckerSigFilterLiAt env sig fuel) {Γ : List DCtxEntry} {A B : DTm}
+    (hΓ : CtxLiConsts sig Γ) (hA : TmLiConsts sig A) (hB : TmLiConsts sig B) :
+    dConvType (dSortOfFuel env sig WallMask.li Γ fuel)
+      (dConvFuel env sig WallMask.li Γ fuel) A B =
+    dConvType (dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+      (dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel) A B := by
+  unfold dConvType
+  cases dTmEqBool A B with
+  | true => rfl
+  | false =>
+    dsimp only
+    have hCore :
+        (match dSortOfFuel env sig WallMask.li Γ fuel A, dSortOfFuel env sig WallMask.li Γ fuel B with
+         | some lA, some lB =>
+           match levelEqDec lA lB with
+           | true => dConvFuel env sig WallMask.li Γ fuel A B (.sort lB)
+           | false => false
+         | _, _ => false) =
+        (match dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel A,
+               dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel B with
+         | some lA, some lB =>
+           match levelEqDec lA lB with
+           | true => dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel A B (.sort lB)
+           | false => false
+         | _, _ => false) := by
+      rw [(ih.sortEq Γ A hΓ).1, (ih.sortEq Γ B hΓ).1]
+      cases dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel A with
+      | none => rfl
+      | some lA =>
+        cases dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel B with
+        | none => rfl
+        | some lB =>
+          dsimp only
+          cases levelEqDec lA lB with
+          | true => exact ih.convEq Γ A B (.sort lB) hΓ hA hB trivial
+          | false => rfl
+    cases A with
+    | sort _ => cases B <;> first | rfl | exact hCore
+    | var _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+    | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => exact hCore
+
+private theorem dWhnfToPiSigFilterLi {env : DescIndEnv} {sig : DSig} {fuel : Nat}
+    (ih : CheckerSigFilterLiAt env sig fuel) {Γ : List DCtxEntry} {T : DTm}
+    (hΓ : CtxLiConsts sig Γ) (hT : TmLiConsts sig T) :
+    dWhnfToPi (dSortOfFuel env sig WallMask.li Γ fuel)
+      (dWhnfFuel env sig WallMask.li Γ fuel) T =
+    dWhnfToPi (dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+      (dWhnfFuel env (sigFilterLi sig) WallMask.li Γ fuel) T ∧
+    (∀ dom cod, dWhnfToPi (dSortOfFuel env sig WallMask.li Γ fuel)
+      (dWhnfFuel env sig WallMask.li Γ fuel) T = some (dom, cod) →
+      TmLiConsts sig dom ∧ TmLiConsts sig cod) := by
+  have hNonPi :
+      (match dSortOfFuel env sig WallMask.li Γ fuel T with
+       | none => none
+       | some lT =>
+         match dWhnfFuel env sig WallMask.li Γ fuel T (.sort lT) with
+         | some (.pi dom cod) => some (dom, cod)
+         | _ => none) =
+      (match dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel T with
+       | none => none
+       | some lT =>
+         match dWhnfFuel env (sigFilterLi sig) WallMask.li Γ fuel T (.sort lT) with
+         | some (.pi dom cod) => some (dom, cod)
+         | _ => none) ∧
+      (∀ dom cod,
+        (match dSortOfFuel env sig WallMask.li Γ fuel T with
+         | none => none
+         | some lT =>
+           match dWhnfFuel env sig WallMask.li Γ fuel T (.sort lT) with
+           | some (.pi dom cod) => some (dom, cod)
+           | _ => none) = some (dom, cod) →
+        TmLiConsts sig dom ∧ TmLiConsts sig cod) := by
+    have hSEq := (ih.sortEq Γ T hΓ).1
+    refine ⟨?_, ?_⟩
+    · rw [hSEq]
+      cases dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel T with
+      | none => rfl
+      | some lT => dsimp only; rw [(ih.whnfEq Γ T (.sort lT) hΓ hT trivial).1]
+    · intro dom cod h
+      cases hs : dSortOfFuel env sig WallMask.li Γ fuel T with
+      | none => rw [hs] at h; cases h
+      | some lT =>
+        rw [hs] at h; dsimp only at h
+        cases hw : dWhnfFuel env sig WallMask.li Γ fuel T (.sort lT) with
+        | none => rw [hw] at h; cases h
+        | some tW =>
+          rw [hw] at h
+          cases tW with
+          | pi d c =>
+            cases Option.some.inj h
+            exact (ih.whnfEq Γ T (.sort lT) hΓ hT trivial).2 _ hw
+          | var _ | sort _ | const _ _ | ind _ _ | lam _ _ | app _ _
+          | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => cases h
+  cases T with
+  | pi dom cod =>
+    unfold dWhnfToPi
+    refine ⟨rfl, fun d c h => ?_⟩
+    cases Option.some.inj h; exact hT
+  | var _ | sort _ | const _ _ | ind _ _ | lam _ _ | app _ _
+  | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ =>
+    exact hNonPi
+
+private theorem dCheckConvSpineSigFilterLi {env : DescIndEnv} {sig : DSig} {fuel : Nat}
+    (ih : CheckerSigFilterLiAt env sig fuel) {Γ : List DCtxEntry} :
+    ∀ {f₁ f₂ fTy : DTm} {sp₁ sp₂ : List DTm} {T : DTm},
+      CtxLiConsts sig Γ → TmLiConsts sig fTy →
+      (∀ x, x ∈ sp₁ → TmLiConsts sig x) → (∀ x, x ∈ sp₂ → TmLiConsts sig x) →
+      TmLiConsts sig T →
+      dCheckConvSpine (dSortOfFuel env sig WallMask.li Γ fuel)
+        (dWhnfFuel env sig WallMask.li Γ fuel)
+        (dCheckFuel env sig WallMask.li Γ fuel)
+        (dConvFuel env sig WallMask.li Γ fuel) f₁ f₂ fTy sp₁ sp₂ T =
+      dCheckConvSpine (dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+        (dWhnfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+        (dCheckFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+        (dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel) f₁ f₂ fTy sp₁ sp₂ T
+  | _, _, _, [], [], _, hΓ, hfTy, _, _, hT =>
+    dConvTypeSigFilterLi ih hΓ hfTy hT
+  | f₁, f₂, fTy, a₁ :: r₁, a₂ :: r₂, T, hΓ, hfTy, hsp1, hsp2, hT => by
+    unfold dCheckConvSpine
+    have ⟨hPiEq, hPiOk⟩ := dWhnfToPiSigFilterLi ih hΓ hfTy
+    rw [hPiEq]
+    cases hp : dWhnfToPi (dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+        (dWhnfFuel env (sigFilterLi sig) WallMask.li Γ fuel) fTy with
+    | none => rfl
+    | some dc =>
+      cases dc with
+      | mk dom cod =>
+        dsimp only
+        have ⟨hDom, hCod⟩ := hPiOk dom cod (hPiEq.trans hp)
+        have ha1 := hsp1 a₁ (.head _)
+        have ha2 := hsp2 a₂ (.head _)
+        rw [(ih.checkEq Γ a₁ dom hΓ hDom).1, (ih.checkEq Γ a₂ dom hΓ hDom).1,
+            ih.convEq Γ a₁ a₂ dom hΓ ha1 ha2 hDom]
+        cases dCheckFuel env (sigFilterLi sig) WallMask.li Γ fuel a₁ dom &&
+            dCheckFuel env (sigFilterLi sig) WallMask.li Γ fuel a₂ dom &&
+            dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel a₁ a₂ dom with
+        | false => rfl
+        | true =>
+          dsimp only
+          exact dCheckConvSpineSigFilterLi ih hΓ (tmLiConstsSubstTop ha1 hCod)
+            (fun x hx => hsp1 x (.tail _ hx)) (fun x hx => hsp2 x (.tail _ hx)) hT
+  | _, _, _, [], _ :: _, _, _, _, _, _, _ => rfl
+  | _, _, _, _ :: _, [], _, _, _, _, _, _ => rfl
+
+private theorem checkerSigFilterLiZero {env : DescIndEnv} {sig : DSig} :
+    CheckerSigFilterLiAt env sig 0 where
+  inferEq := fun _ _ _ => ⟨rfl, fun _ h => by cases h⟩
+  sortEq := fun _ _ _ => ⟨rfl, fun _ h => by cases h⟩
+  checkEq := fun _ _ _ _ _ => ⟨rfl, fun h => Bool.noConfusion h⟩
+  whnfEq := fun _ _ _ _ ht _ => ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+  convEq := fun _ _ _ _ _ _ _ _ => rfl
+
+private theorem checkerSigFilterLiStep {env : DescIndEnv} {sig : DSig} {fuel : Nat}
+    (hEnvT : DescEnvTypesWf env (sigFilterLi sig))
+    (hSigD : DescSigDefsWf env (sigFilterLi sig))
+    (ih : CheckerSigFilterLiAt env sig fuel) :
+    CheckerSigFilterLiAt env sig (fuel + 1) := by
+  have hTyLi : ∀ id ty, (sigFilterLi sig).tyOf id = some ty → TmLiConsts sig ty :=
+    fun id ty hty => let ⟨_, hT⟩ := hSigD.tyTyped id ty hty; dHasTypeSigFilterLiConsts hT
+  have hDefLi : ∀ id ty body, (sigFilterLi sig).tyOf id = some ty →
+      (sigFilterLi sig).defOf id = some body → TmLiConsts sig body :=
+    fun id ty body hty hdef => dHasTypeSigFilterLiConsts (hSigD.defTyped id ty body hty hdef)
+  have hIndLi : ∀ tag d lvls, env tag = some d → lvls.length = d.univParams →
+      TmLiConsts sig (indArity d lvls) :=
+    fun tag d lvls hd hl => let ⟨_, hT⟩ := hEnvT.arityTyped tag d lvls hd hl; dHasTypeSigFilterLiConsts hT
+  have hCtorLi : ∀ tag ci d c lvls, env tag = some d → getCtorDesc d.ctors ci = some c →
+      lvls.length = d.univParams → TmLiConsts sig (ctorType tag d c lvls) :=
+    fun tag ci d c lvls hd hgc hl =>
+      let ⟨_, hT⟩ := hEnvT.ctorTyped tag ci d c lvls hd hgc hl; dHasTypeSigFilterLiConsts hT
+  have hRecLi : ∀ tag d recLvls, env tag = some d → recLvls.length = recLevelArity d →
+      TmLiConsts sig (recType tag d recLvls) :=
+    fun tag d recLvls hd hl =>
+      let ⟨_, hT⟩ := hEnvT.recTyped tag d recLvls hd hl; dHasTypeSigFilterLiConsts hT
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  -- 1. inferEq
+  · intro Γ t hΓ
+    cases t with
+    | var k =>
+      refine ⟨rfl, fun ty h => ⟨trivial, tmLiConstsLookupTy hΓ h⟩⟩
+    | sort l =>
+      refine ⟨rfl, fun ty h => by cases Option.some.inj h; exact ⟨trivial, trivial⟩⟩
+    | const id ls =>
+      unfold dInferFuel
+      cases hw : wallLeBool (sig.wallOf id) WallMask.li with
+      | true =>
+        have hTyEq : (sigFilterLi sig).tyOf id = sig.tyOf id := by
+          unfold sigFilterLi; dsimp only; rw [hw]; rfl
+        have hWLi : wallLeBool ((sigFilterLi sig).wallOf id) WallMask.li = true := rfl
+        rw [hTyEq, hWLi]
+        have hEq :
+            (match sig.tyOf id with
+             | none => none
+             | some ty =>
+               match natEqBool ls.length (sig.arity id) && true with
+               | true => some (instUnivTm (levelAt ls) ty)
+               | false => none) =
+            (match sig.tyOf id with
+             | none => none
+             | some ty =>
+               match natEqBool ls.length ((sigFilterLi sig).arity id) && true with
+               | true => some (instUnivTm (levelAt ls) ty)
+               | false => none) := rfl
+        refine ⟨hEq, fun ty h => ?_⟩
+        cases hty : sig.tyOf id with
+        | none => rw [hty] at h; cases h
+        | some cty =>
+          rw [hty] at h; dsimp only at h
+          cases hlen : natEqBool ls.length (sig.arity id) && true with
+          | false => rw [hlen] at h; cases h
+          | true =>
+            rw [hlen] at h; cases Option.some.inj h
+            exact ⟨⟨hw, cty, hty⟩, tmLiConstsInstUniv _ (hTyLi id cty (hTyEq.trans hty))⟩
+      | false =>
+        have hTyN : (sigFilterLi sig).tyOf id = none := by
+          unfold sigFilterLi; dsimp only; rw [hw]; rfl
+        rw [hTyN]
+        have hLHS :
+            (match sig.tyOf id with
+             | none => none
+             | some ty =>
+               match natEqBool ls.length (sig.arity id) && false with
+               | true => some (instUnivTm (levelAt ls) ty)
+               | false => none) = none := by
+          cases sig.tyOf id with
+          | none => rfl
+          | some _ => dsimp only; rw [Bool.and_false]
+        exact ⟨hLHS, fun _ h => by cases hLHS.symm.trans h⟩
+    | ind tag lvls =>
+      refine ⟨rfl, fun ty h => ?_⟩
+      unfold dInferFuel at h
+      cases hd : env tag with
+      | none => rw [hd] at h; cases h
+      | some d =>
+        rw [hd] at h; dsimp only at h
+        cases hl : natEqBool lvls.length d.univParams with
+        | false => rw [hl] at h; cases h
+        | true =>
+          rw [hl] at h; cases Option.some.inj h
+          exact ⟨trivial, hIndLi tag d lvls hd (natEqBoolTrue hl)⟩
+    | ctor tag ci lvls =>
+      refine ⟨rfl, fun ty h => ?_⟩
+      unfold dInferFuel at h
+      cases hd : env tag with
+      | none => rw [hd] at h; cases h
+      | some d =>
+        rw [hd] at h; dsimp only at h
+        cases hgc : getCtorDesc d.ctors ci with
+        | none => rw [hgc] at h; cases h
+        | some c =>
+          rw [hgc] at h; dsimp only at h
+          cases hl : natEqBool lvls.length d.univParams with
+          | false => rw [hl] at h; cases h
+          | true =>
+            rw [hl] at h; cases Option.some.inj h
+            exact ⟨trivial, hCtorLi tag ci d c lvls hd hgc (natEqBoolTrue hl)⟩
+    | recTm tag recLvls =>
+      refine ⟨rfl, fun ty h => ?_⟩
+      unfold dInferFuel at h
+      cases hd : env tag with
+      | none => rw [hd] at h; cases h
+      | some d =>
+        rw [hd] at h; dsimp only at h
+        cases hl : natEqBool recLvls.length (recLevelArity d) with
+        | false => rw [hl] at h; cases h
+        | true =>
+          rw [hl] at h; cases Option.some.inj h
+          exact ⟨trivial, hRecLi tag d recLvls hd (natEqBoolTrue hl)⟩
+    | pi A B =>
+      unfold dInferFuel
+      have ⟨hAEq, hALi⟩ := ih.sortEq Γ A hΓ
+      cases hsA : dSortOfFuel env sig WallMask.li Γ fuel A with
+      | none =>
+        rw [← hAEq, hsA]; exact ⟨rfl, fun _ h => by cases h⟩
+      | some l₁ =>
+        have hA := hALi l₁ hsA
+        have ⟨hBEq, hBLi⟩ := ih.sortEq (.bind A :: Γ) B ⟨hA, hΓ⟩
+        rw [← hAEq, hsA]; dsimp only; rw [← hBEq]
+        refine ⟨rfl, fun ty h => ?_⟩
+        cases hsB : dSortOfFuel env sig WallMask.li (.bind A :: Γ) fuel B with
+        | none => rw [hsB] at h; cases h
+        | some l₂ =>
+          rw [hsB] at h; cases Option.some.inj h
+          exact ⟨⟨hA, hBLi l₂ hsB⟩, trivial⟩
+    | lam A body =>
+      unfold dInferFuel
+      have ⟨hAEq, hALi⟩ := ih.sortEq Γ A hΓ
+      cases hsA : dSortOfFuel env sig WallMask.li Γ fuel A with
+      | none => rw [← hAEq, hsA]; exact ⟨rfl, fun _ h => by cases h⟩
+      | some l₁ =>
+        have hA := hALi l₁ hsA
+        have ⟨hbEq, hbLi⟩ := ih.inferEq (.bind A :: Γ) body ⟨hA, hΓ⟩
+        rw [← hAEq, hsA]; dsimp only; rw [← hbEq]
+        refine ⟨rfl, fun ty h => ?_⟩
+        cases hb : dInferFuel env sig WallMask.li (.bind A :: Γ) fuel body with
+        | none => rw [hb] at h; cases h
+        | some B =>
+          rw [hb] at h; cases Option.some.inj h
+          have ⟨hb1, hB1⟩ := hbLi B hb
+          exact ⟨⟨hA, hb1⟩, ⟨hA, hB1⟩⟩
+    | app fn arg =>
+      unfold dInferFuel
+      have ⟨hfEq, hfLi⟩ := ih.inferEq Γ fn hΓ
+      cases hfn : dInferFuel env sig WallMask.li Γ fuel fn with
+      | none => rw [← hfEq, hfn]; exact ⟨rfl, fun _ h => by cases h⟩
+      | some fty =>
+        have ⟨hFn, hFty⟩ := hfLi fty hfn
+        have ⟨hPiEq, hPiLi⟩ := dWhnfToPiSigFilterLi ih hΓ hFty
+        rw [← hfEq, hfn]; dsimp only; rw [← hPiEq]
+        cases hpi : dWhnfToPi (dSortOfFuel env sig WallMask.li Γ fuel)
+            (dWhnfFuel env sig WallMask.li Γ fuel) fty with
+        | none => exact ⟨rfl, fun _ h => by cases h⟩
+        | some dc =>
+          cases dc with
+          | mk A B =>
+            dsimp only
+            have ⟨hA, hB⟩ := hPiLi A B hpi
+            have ⟨haEq, haLi⟩ := ih.checkEq Γ arg A hΓ hA
+            rw [← haEq]
+            refine ⟨rfl, fun ty h => ?_⟩
+            cases ha : dCheckFuel env sig WallMask.li Γ fuel arg A with
+            | false => rw [ha] at h; cases h
+            | true =>
+              rw [ha] at h; cases Option.some.inj h
+              have hArg := haLi ha
+              exact ⟨⟨hFn, hArg⟩, tmLiConstsSubstTop hArg hB⟩
+    | letBind ty val body =>
+      unfold dInferFuel
+      have ⟨htEq, htLi⟩ := ih.sortEq Γ ty hΓ
+      cases hst : dSortOfFuel env sig WallMask.li Γ fuel ty with
+      | none => rw [← htEq, hst]; exact ⟨rfl, fun _ h => by cases h⟩
+      | some l =>
+        have hTy := htLi l hst
+        have ⟨hvEq, hvLi⟩ := ih.checkEq Γ val ty hΓ hTy
+        rw [← htEq, hst]; dsimp only; rw [← hvEq]
+        cases hv : dCheckFuel env sig WallMask.li Γ fuel val ty with
+        | false => exact ⟨rfl, fun _ h => by cases h⟩
+        | true =>
+          dsimp only
+          have hVal := hvLi hv
+          have ⟨hbEq, hbLi⟩ := ih.inferEq (.defn ty val :: Γ) body ⟨hTy, hVal, hΓ⟩
+          rw [← hbEq]
+          refine ⟨rfl, fun B' h => ?_⟩
+          cases hb : dInferFuel env sig WallMask.li (.defn ty val :: Γ) fuel body with
+          | none => rw [hb] at h; cases h
+          | some B =>
+            rw [hb] at h; cases Option.some.inj h
+            have ⟨hBody, hB⟩ := hbLi B hb
+            exact ⟨⟨hTy, hVal, hBody⟩, tmLiConstsSubstTop hVal hB⟩
+    | fix _ _ => exact ⟨rfl, fun _ h => by cases h⟩
+  -- 2. sortEq
+  · intro Γ t hΓ
+    have hNonSort : ∀ t', (∀ l, t' ≠ .sort l) →
+        dSortOfFuel env sig WallMask.li Γ (fuel + 1) t' =
+          dSortOfFuel env (sigFilterLi sig) WallMask.li Γ (fuel + 1) t' ∧
+        (∀ l, dSortOfFuel env sig WallMask.li Γ (fuel + 1) t' = some l → TmLiConsts sig t') := by
+      intro t' hns
+      have hUnf : ∀ sg, dSortOfFuel env sg WallMask.li Γ (fuel + 1) t' =
+          match dInferFuel env sg WallMask.li Γ fuel t' with
+          | none => none
+          | some ty =>
+            match ty with
+            | .sort l => some l
+            | _ =>
+              match dSortOfFuel env sg WallMask.li Γ fuel ty with
+              | none => none
+              | some lTy =>
+                match dWhnfFuel env sg WallMask.li Γ fuel ty (.sort lTy) with
+                | some (.sort l) => some l
+                | _ => none := by
+        intro sg; cases t' with | sort l => exact absurd rfl (hns l) | _ => rfl
+      rw [hUnf sig, hUnf (sigFilterLi sig)]
+      have ⟨hiEq, hiLi⟩ := ih.inferEq Γ t' hΓ
+      cases hi : dInferFuel env sig WallMask.li Γ fuel t' with
+      | none => rw [← hiEq, hi]; exact ⟨rfl, fun _ h => by cases h⟩
+      | some ty =>
+        have ⟨htLi, htyLi⟩ := hiLi ty hi
+        rw [← hiEq, hi]; dsimp only
+        cases ty with
+        | sort _ => exact ⟨rfl, fun _ _ => htLi⟩
+        | var _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+        | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ =>
+          rw [(ih.sortEq Γ _ hΓ).1]
+          cases hs : dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel _ with
+          | none => exact ⟨rfl, fun _ h => by cases h⟩
+          | some lTy =>
+            dsimp only
+            rw [(ih.whnfEq Γ _ (.sort lTy) hΓ htyLi trivial).1]
+            exact ⟨rfl, fun _ _ => htLi⟩
+    cases t with
+    | sort _ => exact ⟨rfl, fun _ _ => trivial⟩
+    | _ => exact hNonSort _ (fun _ h => by cases h)
+  -- 3. checkEq
+  · intro Γ t T hΓ hT
+    cases t with
+    | lam A body =>
+      unfold dCheckFuel
+      have ⟨hAEq, hALi⟩ := ih.sortEq Γ A hΓ
+      cases hsA : dSortOfFuel env sig WallMask.li Γ fuel A with
+      | none => rw [← hAEq, hsA]; exact ⟨rfl, fun h => Bool.noConfusion h⟩
+      | some lA =>
+        have hA := hALi lA hsA
+        have ⟨hPiEq, hPiLi⟩ := dWhnfToPiSigFilterLi ih hΓ hT
+        rw [← hAEq, hsA]; dsimp only; rw [← hPiEq]
+        cases hpi : dWhnfToPi (dSortOfFuel env sig WallMask.li Γ fuel)
+            (dWhnfFuel env sig WallMask.li Γ fuel) T with
+        | none => exact ⟨rfl, fun h => Bool.noConfusion h⟩
+        | some dc =>
+          cases dc with
+          | mk dom cod =>
+            dsimp only
+            have ⟨hDom, hCod⟩ := hPiLi dom cod hpi
+            have ⟨hbEq, hbLi⟩ := ih.checkEq (.bind A :: Γ) body cod ⟨hA, hΓ⟩ hCod
+            cases dTmEqBool A dom with
+            | true => exact ⟨hbEq, fun h => ⟨hA, hbLi h⟩⟩
+            | false =>
+              dsimp only
+              rw [(ih.sortEq Γ dom hΓ).1]
+              cases dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel dom with
+              | none => exact ⟨rfl, fun h => Bool.noConfusion h⟩
+              | some lD =>
+                dsimp only
+                cases levelEqDec lA lD with
+                | false => exact ⟨rfl, fun h => Bool.noConfusion h⟩
+                | true =>
+                  dsimp only
+                  rw [ih.convEq Γ A dom (.sort lA) hΓ hA hDom trivial]
+                  cases dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel A dom (.sort lA) with
+                  | false => exact ⟨rfl, fun h => Bool.noConfusion h⟩
+                  | true => exact ⟨hbEq, fun h => ⟨hA, hbLi h⟩⟩
+    | letBind ty val body =>
+      unfold dCheckFuel
+      have ⟨htEq, htLi⟩ := ih.sortEq Γ ty hΓ
+      cases hst : dSortOfFuel env sig WallMask.li Γ fuel ty with
+      | none => rw [← htEq, hst]; exact ⟨rfl, fun h => Bool.noConfusion h⟩
+      | some l =>
+        have hTy := htLi l hst
+        have ⟨hvEq, hvLi⟩ := ih.checkEq Γ val ty hΓ hTy
+        rw [← htEq, hst]; dsimp only; rw [← hvEq]
+        cases hv : dCheckFuel env sig WallMask.li Γ fuel val ty with
+        | false => exact ⟨rfl, fun h => Bool.noConfusion h⟩
+        | true =>
+          dsimp only
+          have hVal := hvLi hv
+          have ⟨hbEq, hbLi⟩ := ih.checkEq (.defn ty val :: Γ) body (shift 1 0 T)
+            ⟨hTy, hVal, hΓ⟩ (tmLiConstsShift 1 0 hT)
+          exact ⟨hbEq, fun h => ⟨hTy, hVal, hbLi h⟩⟩
+    | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | app _ _
+    | fix _ _ | ctor _ _ _ | recTm _ _ =>
+      have hOther : ∀ t', (∀ A b, t' ≠ .lam A b) → (∀ ty v b, t' ≠ .letBind ty v b) →
+          dCheckFuel env sig WallMask.li Γ (fuel + 1) t' T =
+            dCheckFuel env (sigFilterLi sig) WallMask.li Γ (fuel + 1) t' T ∧
+          (dCheckFuel env sig WallMask.li Γ (fuel + 1) t' T = true → TmLiConsts sig t') := by
+        intro t' hnl hnlet
+        have hUnf : ∀ sg, dCheckFuel env sg WallMask.li Γ (fuel + 1) t' T =
+            match dInferFuel env sg WallMask.li Γ fuel t' with
+            | none => false
+            | some A =>
+              dConvType (dSortOfFuel env sg WallMask.li Γ fuel)
+                (dConvFuel env sg WallMask.li Γ fuel) A T := by
+          intro sg
+          cases t' with
+          | lam A b => exact absurd rfl (hnl A b)
+          | letBind ty v b => exact absurd rfl (hnlet ty v b)
+          | _ => rfl
+        rw [hUnf sig, hUnf (sigFilterLi sig)]
+        have ⟨hiEq, hiLi⟩ := ih.inferEq Γ t' hΓ
+        cases hi : dInferFuel env sig WallMask.li Γ fuel t' with
+        | none => rw [← hiEq, hi]; exact ⟨rfl, fun h => Bool.noConfusion h⟩
+        | some A =>
+          have ⟨htLi, hALi⟩ := hiLi A hi
+          rw [← hiEq, hi]; dsimp only
+          exact ⟨dConvTypeSigFilterLi ih hΓ hALi hT, fun _ => htLi⟩
+      exact hOther _ (fun _ _ h => by cases h) (fun _ _ _ h => by cases h)
+  -- 4. whnfEq
+  · intro Γ t T hΓ ht hT
+    cases t with
+    | var k =>
+      unfold dWhnfFuel
+      cases hlv : lookupVal Γ k with
+      | none => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact trivial⟩
+      | some v => exact ih.whnfEq Γ v T hΓ (tmLiConstsLookupVal hΓ hlv) hT
+    | const id ls =>
+      unfold dWhnfFuel
+      have ⟨hw, cty, hcty⟩ := ht
+      have hUnfEq : (sigFilterLi sig).unfoldOf id = sig.unfoldOf id := by
+        unfold DSig.unfoldOf sigFilterLi; dsimp only; rw [hw]; rfl
+      rw [hUnfEq]
+      cases hu : sig.unfoldOf id with
+      | none => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+      | some body =>
+        unfold DSig.unfoldOf at hu
+        cases hhid : sig.isHidden id with
+        | true => rw [hhid] at hu; cases hu
+        | false =>
+          rw [hhid] at hu
+          have hTyF : (sigFilterLi sig).tyOf id = some cty := by
+            unfold sigFilterLi; dsimp only; rw [hw]; exact hcty
+          have hDefF : (sigFilterLi sig).defOf id = some body := by
+            unfold sigFilterLi; dsimp only; rw [hw]; exact hu
+          exact ih.whnfEq Γ (instUnivTm (levelAt ls) body) T hΓ
+            (tmLiConstsInstUniv _ (hDefLi id cty body hTyF hDefF)) hT
+    | letBind _ val body =>
+      unfold dWhnfFuel
+      exact ih.whnfEq Γ (substTop val body) T hΓ (tmLiConstsSubstTop ht.2.1 ht.2.2) hT
+    | app fn arg =>
+      have ⟨hFnLi, hArgLi⟩ := ht
+      unfold dWhnfFuel
+      let tryIotaOf : DSig → Option DTm := fun sg =>
+        match unappDTm (DTm.app fn arg) with
+        | (.recTm tag recLvls, spine) =>
+          match env tag with
+          | none => some (DTm.app fn arg)
+          | some d =>
+            let P := d.params.length; let C := d.ctors.length; let M := d.indices.length
+            match natEqBool recLvls.length (recLevelArity d) &&
+                natEqBool spine.length (P + 1 + C + M + 1) with
+            | false => some (DTm.app fn arg)
+            | true =>
+              let params := listTake P spine; let motive := getTmOrSort0 spine P
+              let minors := listTake C (listDropDTm (P + 1) spine)
+              let major := getTmOrSort0 spine (P + 1 + C + M)
+              match dInferFuel env sg WallMask.li Γ fuel major with
+              | none => some (DTm.app fn arg)
+              | some majTy =>
+                match dWhnfFuel env sg WallMask.li Γ fuel major majTy with
+                | none => some (DTm.app fn arg)
+                | some majW =>
+                  match unappDTm majW with
+                  | (.ctor tag' ci _, cargs) =>
+                    match natEqBool tag tag' with
+                    | false => some (DTm.app fn arg)
+                    | true =>
+                      match getCtorDesc d.ctors ci with
+                      | none => some (DTm.app fn arg)
+                      | some c =>
+                        match natEqBool cargs.length (P + c.fields.length) with
+                        | false => some (DTm.app fn arg)
+                        | true =>
+                          let fields := listDropDTm P cargs
+                          let indLvls := recIndLvls d recLvls
+                          let canIdxs := instRetIndices indLvls c params fields
+                          let canCtor := appList (.ctor tag ci indLvls) (params ++ fields)
+                          let canSpine := params ++ [motive] ++ minors ++ canIdxs ++ [canCtor]
+                          let lhsCan := appList (.recTm tag recLvls) canSpine
+                          let retTy := appList motive (canIdxs ++ [canCtor])
+                          let rhs := iotaRhs tag ci d c recLvls params motive minors fields
+                          match dSortOfFuel env sg WallMask.li Γ fuel retTy with
+                          | none => some (DTm.app fn arg)
+                          | some _ =>
+                            match dCheckFuel env sg WallMask.li Γ fuel lhsCan retTy &&
+                                dCheckFuel env sg WallMask.li Γ fuel rhs retTy &&
+                                dConvType (dSortOfFuel env sg WallMask.li Γ fuel)
+                                  (dConvFuel env sg WallMask.li Γ fuel) retTy T with
+                            | false => some (DTm.app fn arg)
+                            | true =>
+                              match dTmEqBool (DTm.app fn arg) lhsCan ||
+                                  dCheckConvSpine (dSortOfFuel env sg WallMask.li Γ fuel)
+                                    (dWhnfFuel env sg WallMask.li Γ fuel)
+                                    (dCheckFuel env sg WallMask.li Γ fuel)
+                                    (dConvFuel env sg WallMask.li Γ fuel)
+                                    (.recTm tag recLvls) (.recTm tag recLvls)
+                                    (recType tag d recLvls) spine canSpine T with
+                              | true => dWhnfFuel env sg WallMask.li Γ fuel rhs T
+                              | false => some (DTm.app fn arg)
+                  | _ => some (DTm.app fn arg)
+        | _ => some (DTm.app fn arg)
+      let nonLamOf : DSig → Option DTm := fun sg =>
+        match dInferFuel env sg WallMask.li Γ fuel fn with
+        | none => tryIotaOf sg
+        | some fty =>
+          match dWhnfFuel env sg WallMask.li Γ fuel fn fty with
+          | none => tryIotaOf sg
+          | some fn' =>
+            match dTmEqBool fn fn' with
+            | true => tryIotaOf sg
+            | false =>
+              match dWhnfToPi (dSortOfFuel env sg WallMask.li Γ fuel)
+                  (dWhnfFuel env sg WallMask.li Γ fuel) fty with
+              | none => tryIotaOf sg
+              | some (A, B) =>
+                match dCheckFuel env sg WallMask.li Γ fuel arg A &&
+                    dConvType (dSortOfFuel env sg WallMask.li Γ fuel)
+                      (dConvFuel env sg WallMask.li Γ fuel) (substTop arg B) T with
+                | true => dWhnfFuel env sg WallMask.li Γ fuel (.app fn' arg) T
+                | false => tryIotaOf sg
+      have hNonLam : nonLamOf sig = nonLamOf (sigFilterLi sig) ∧
+          (∀ t', nonLamOf sig = some t' → TmLiConsts sig t') := by
+        have hIota : tryIotaOf sig = tryIotaOf (sigFilterLi sig) ∧
+            (∀ t', tryIotaOf sig = some t' → TmLiConsts sig t') := by
+          dsimp only [tryIotaOf]
+          cases hu : unappDTm (DTm.app fn arg) with
+          | mk hd spine =>
+            have hAppEq := appListUnappDTm (DTm.app fn arg); rw [hu] at hAppEq
+            have ⟨_, hSpLi⟩ := (tmLiConstsAppList (sig := sig)).mp (hAppEq ▸ ht)
+            cases hd with
+            | recTm tag recLvls =>
+              dsimp only
+              cases hdE : env tag with
+              | none => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+              | some d =>
+                dsimp only
+                cases hlenS : natEqBool recLvls.length (recLevelArity d) &&
+                    natEqBool spine.length (d.params.length + 1 + d.ctors.length + d.indices.length + 1) with
+                | false => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+                | true =>
+                  dsimp only
+                  have hRecLen := natEqBoolTrue (boolAndTrue hlenS).1
+                  let params := listTake d.params.length spine
+                  let motive := getTmOrSort0 spine d.params.length
+                  let minors := listTake d.ctors.length (listDropDTm (d.params.length + 1) spine)
+                  let major := getTmOrSort0 spine (d.params.length + 1 + d.ctors.length + d.indices.length)
+                  have hMajLi : TmLiConsts sig major := tmLiConstsGetTmOrSort0 spine _ hSpLi
+                  have ⟨hMIeq, hMIli⟩ := ih.inferEq Γ major hΓ
+                  cases hmi : dInferFuel env sig WallMask.li Γ fuel major with
+                  | none => rw [← hMIeq, hmi]; exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+                  | some majTy =>
+                    have ⟨_, hMajTyLi⟩ := hMIli majTy hmi
+                    have ⟨hMWeq, hMWli⟩ := ih.whnfEq Γ major majTy hΓ hMajLi hMajTyLi
+                    rw [← hMIeq, hmi]; dsimp only; rw [← hMWeq]
+                    cases hmw : dWhnfFuel env sig WallMask.li Γ fuel major majTy with
+                    | none => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+                    | some majW =>
+                      dsimp only
+                      have hMajWLi := hMWli majW hmw
+                      cases hmu : unappDTm majW with
+                      | mk chd cargs =>
+                        have hMEq := appListUnappDTm majW; rw [hmu] at hMEq
+                        have ⟨_, hCargsLi⟩ := (tmLiConstsAppList (sig := sig)).mp (hMEq ▸ hMajWLi)
+                        cases chd with
+                        | ctor tag' ci _ =>
+                          dsimp only
+                          cases htag : natEqBool tag tag' with
+                          | false => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+                          | true =>
+                            dsimp only
+                            cases hgc : getCtorDesc d.ctors ci with
+                            | none => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+                            | some c =>
+                              dsimp only
+                              cases hcl : natEqBool cargs.length (d.params.length + c.fields.length) with
+                              | false => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+                              | true =>
+                                dsimp only
+                                have hIndLen : (recIndLvls d recLvls).length = d.univParams := by
+                                  unfold recIndLvls
+                                  unfold recLevelArity at hRecLen
+                                  cases hle : d.largeElim with
+                                  | false => rw [hle] at hRecLen; exact hRecLen
+                                  | true =>
+                                    rw [hle] at hRecLen
+                                    cases recLvls with
+                                    | nil => cases hRecLen
+                                    | cons _ rs => exact Nat.succ.inj hRecLen
+                                have ⟨hRetLi, hFieldsLi⟩ := ctorTypeLiConstsExtract
+                                  (hCtorLi tag ci d c (recIndLvls d recLvls) hdE hgc hIndLen)
+                                have hpLi : ∀ x, x ∈ params → TmLiConsts sig x :=
+                                  tmLiConstsListTake d.params.length hSpLi
+                                have hmLi : TmLiConsts sig motive :=
+                                  tmLiConstsGetTmOrSort0 spine d.params.length hSpLi
+                                have hminLi : ∀ x, x ∈ minors → TmLiConsts sig x :=
+                                  tmLiConstsListTake d.ctors.length (tmLiConstsListDrop (d.params.length + 1) hSpLi)
+                                have hfLi : ∀ x, x ∈ listDropDTm d.params.length cargs → TmLiConsts sig x :=
+                                  tmLiConstsListDrop d.params.length hCargsLi
+                                let fields := listDropDTm d.params.length cargs
+                                let indLvls := recIndLvls d recLvls
+                                let canIdxs := instRetIndices indLvls c params fields
+                                let canCtor := appList (.ctor tag ci indLvls) (params ++ fields)
+                                let canSpine := params ++ [motive] ++ minors ++ canIdxs ++ [canCtor]
+                                let lhsCan := appList (.recTm tag recLvls) canSpine
+                                let retTy := appList motive (canIdxs ++ [canCtor])
+                                let rhs := iotaRhs tag ci d c recLvls params motive minors fields
+                                have hCanIdxsLi : ∀ x, x ∈ canIdxs → TmLiConsts sig x :=
+                                  tmLiConstsInstRetIndices hRetLi hpLi hfLi
+                                have hCanCtorLi : TmLiConsts sig canCtor :=
+                                  (tmLiConstsAppList (sig := sig)).mpr ⟨trivial, fun x hx => by
+                                    cases List.mem_append.mp hx with
+                                    | inl h1 => exact hpLi x h1
+                                    | inr h2 => exact hfLi x h2⟩
+                                have hCanSpLi : ∀ x, x ∈ canSpine → TmLiConsts sig x := fun x hx => by
+                                  cases List.mem_append.mp hx with
+                                  | inl h1 =>
+                                    cases List.mem_append.mp h1 with
+                                    | inl h2 =>
+                                      cases List.mem_append.mp h2 with
+                                      | inl h3 =>
+                                        cases List.mem_append.mp h3 with
+                                        | inl h4 => exact hpLi x h4
+                                        | inr h4 => cases h4 with | head => exact hmLi | tail _ h => cases h
+                                      | inr h3 => exact hminLi x h3
+                                    | inr h2 => exact hCanIdxsLi x h2
+                                  | inr h1 => cases h1 with | head => exact hCanCtorLi | tail _ h => cases h
+                                have hRetTyLi : TmLiConsts sig retTy :=
+                                  (tmLiConstsAppList (sig := sig)).mpr ⟨hmLi, fun x hx => by
+                                    cases List.mem_append.mp hx with
+                                    | inl h1 => exact hCanIdxsLi x h1
+                                    | inr h2 => cases h2 with | head => exact hCanCtorLi | tail _ h => cases h⟩
+                                have hRhsLi : TmLiConsts sig rhs :=
+                                  tmLiConstsIotaRhs hFieldsLi hpLi hmLi hminLi hfLi
+                                rw [(ih.sortEq Γ retTy hΓ).1]
+                                cases dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel retTy with
+                                | none => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+                                | some _ =>
+                                  dsimp only
+                                  rw [(ih.checkEq Γ lhsCan retTy hΓ hRetTyLi).1,
+                                      (ih.checkEq Γ rhs retTy hΓ hRetTyLi).1,
+                                      dConvTypeSigFilterLi ih hΓ hRetTyLi hT]
+                                  cases dCheckFuel env (sigFilterLi sig) WallMask.li Γ fuel lhsCan retTy &&
+                                      dCheckFuel env (sigFilterLi sig) WallMask.li Γ fuel rhs retTy &&
+                                      dConvType (dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+                                        (dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel) retTy T with
+                                  | false => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+                                  | true =>
+                                    dsimp only
+                                    rw [dCheckConvSpineSigFilterLi ih hΓ (hRecLi tag d recLvls hdE hRecLen) hSpLi hCanSpLi hT]
+                                    cases dTmEqBool (DTm.app fn arg) lhsCan ||
+                                        dCheckConvSpine (dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+                                          (dWhnfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+                                          (dCheckFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+                                          (dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+                                          (.recTm tag recLvls) (.recTm tag recLvls)
+                                          (recType tag d recLvls) spine canSpine T with
+                                    | false => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+                                    | true => exact ih.whnfEq Γ rhs T hΓ hRhsLi hT
+                        | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+                        | letBind _ _ _ | fix _ _ | recTm _ _ =>
+                          exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+            | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+            | letBind _ _ _ | fix _ _ | ctor _ _ _ =>
+              exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+        dsimp only [nonLamOf]
+        have ⟨hFnInfEq, hFnInfLi⟩ := ih.inferEq Γ fn hΓ
+        cases hfn : dInferFuel env sig WallMask.li Γ fuel fn with
+        | none => rw [← hFnInfEq, hfn]; exact hIota
+        | some fty =>
+          have ⟨_, hFtyLi⟩ := hFnInfLi fty hfn
+          have ⟨hFnWEq, hFnWLi⟩ := ih.whnfEq Γ fn fty hΓ hFnLi hFtyLi
+          rw [← hFnInfEq, hfn]; dsimp only; rw [← hFnWEq]
+          cases hwFn : dWhnfFuel env sig WallMask.li Γ fuel fn fty with
+          | none => exact hIota
+          | some fn' =>
+            dsimp only
+            have hFn'Li := hFnWLi fn' hwFn
+            cases dTmEqBool fn fn' with
+            | true => exact hIota
+            | false =>
+              dsimp only
+              have ⟨hPiEq, hPiLi⟩ := dWhnfToPiSigFilterLi ih hΓ hFtyLi
+              rw [← hPiEq]
+              cases hpi : dWhnfToPi (dSortOfFuel env sig WallMask.li Γ fuel)
+                  (dWhnfFuel env sig WallMask.li Γ fuel) fty with
+              | none => exact hIota
+              | some dc =>
+                cases dc with
+                | mk A B =>
+                  dsimp only
+                  have ⟨hA, hB⟩ := hPiLi A B hpi
+                  rw [(ih.checkEq Γ arg A hΓ hA).1,
+                      dConvTypeSigFilterLi ih hΓ (tmLiConstsSubstTop hArgLi hB) hT]
+                  cases dCheckFuel env (sigFilterLi sig) WallMask.li Γ fuel arg A &&
+                      dConvType (dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+                        (dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel) (substTop arg B) T with
+                  | false => exact hIota
+                  | true => exact ih.whnfEq Γ (.app fn' arg) T hΓ ⟨hFn'Li, hArgLi⟩ hT
+      cases fn with
+      | lam A body =>
+        dsimp only
+        rw [(ih.sortEq Γ A hΓ).1]
+        cases dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel A with
+        | none => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+        | some _ =>
+          dsimp only
+          have ⟨hbEq, hbLi⟩ := ih.inferEq (.bind A :: Γ) body ⟨hFnLi.1, hΓ⟩
+          cases hb : dInferFuel env sig WallMask.li (.bind A :: Γ) fuel body with
+          | none => rw [← hbEq, hb]; exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+          | some B =>
+            have ⟨_, hBLi⟩ := hbLi B hb
+            rw [← hbEq, hb]; dsimp only; rw [(ih.checkEq Γ arg A hΓ hFnLi.1).1]
+            cases dCheckFuel env (sigFilterLi sig) WallMask.li Γ fuel arg A with
+            | false => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+            | true =>
+              dsimp only
+              rw [dConvTypeSigFilterLi ih hΓ (tmLiConstsSubstTop hArgLi hBLi) hT]
+              cases dConvType (dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+                  (dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel) (substTop arg B) T with
+              | false => exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+              | true => exact ih.whnfEq Γ (substTop arg body) T hΓ (tmLiConstsSubstTop hArgLi hFnLi.2) hT
+      | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | app _ _
+      | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => exact hNonLam
+    | sort _ | pi _ _ | lam _ _ | ind _ _ | fix _ _ | ctor _ _ _ | recTm _ _ =>
+      unfold dWhnfFuel
+      exact ⟨rfl, fun _ h => by cases Option.some.inj h; exact ht⟩
+  -- 5. convEq
+  · intro Γ a b T hΓ ha hb hT
+    unfold dConvFuel
+    cases dTmEqBool a b with
+    | true => rfl
+    | false =>
+      dsimp only
+      have hConstBranch : ∀ {id₁ id₂ : Nat} {ls₁ ls₂ : List XingLevel} {sp₁ sp₂ : List DTm},
+          (∀ x, x ∈ sp₁ → TmLiConsts sig x) → (∀ x, x ∈ sp₂ → TmLiConsts sig x) →
+          (match natEqBool id₁ id₂ with
+           | false => false
+           | true =>
+             match sig.tyOf id₁ with
+             | none => false
+             | some ty =>
+               match natEqBool ls₁.length (sig.arity id₁) &&
+                   wallLeBool (sig.wallOf id₁) WallMask.li && levelListEqDec ls₁ ls₂ with
+               | false => false
+               | true =>
+                 dCheckConvSpine (dSortOfFuel env sig WallMask.li Γ fuel)
+                   (dWhnfFuel env sig WallMask.li Γ fuel)
+                   (dCheckFuel env sig WallMask.li Γ fuel)
+                   (dConvFuel env sig WallMask.li Γ fuel)
+                   (.const id₁ ls₁) (.const id₁ ls₂) (instUnivTm (levelAt ls₁) ty) sp₁ sp₂ T) =
+          (match natEqBool id₁ id₂ with
+           | false => false
+           | true =>
+             match (sigFilterLi sig).tyOf id₁ with
+             | none => false
+             | some ty =>
+               match natEqBool ls₁.length ((sigFilterLi sig).arity id₁) &&
+                   wallLeBool ((sigFilterLi sig).wallOf id₁) WallMask.li && levelListEqDec ls₁ ls₂ with
+               | false => false
+               | true =>
+                 dCheckConvSpine (dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+                   (dWhnfFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+                   (dCheckFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+                   (dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel)
+                   (.const id₁ ls₁) (.const id₁ ls₂) (instUnivTm (levelAt ls₁) ty) sp₁ sp₂ T) := by
+        intro id₁ id₂ ls₁ ls₂ sp₁ sp₂ hsp1 hsp2
+        cases natEqBool id₁ id₂ with
+        | false => rfl
+        | true =>
+          dsimp only
+          cases hw : wallLeBool (sig.wallOf id₁) WallMask.li with
+          | true =>
+            have hTyEq : (sigFilterLi sig).tyOf id₁ = sig.tyOf id₁ := by
+              unfold sigFilterLi; dsimp only; rw [hw]; rfl
+            rw [hTyEq]
+            cases hty : sig.tyOf id₁ with
+            | none => rfl
+            | some cty =>
+              dsimp only
+              have hWLi : wallLeBool ((sigFilterLi sig).wallOf id₁) WallMask.li = true := rfl
+              change (match natEqBool ls₁.length (sig.arity id₁) && true && levelListEqDec ls₁ ls₂ with
+                | false => false
+                | true => _) =
+                (match natEqBool ls₁.length (sig.arity id₁) && true && levelListEqDec ls₁ ls₂ with
+                | false => false
+                | true => _)
+              cases natEqBool ls₁.length (sig.arity id₁) && true && levelListEqDec ls₁ ls₂ with
+              | false => rfl
+              | true =>
+                exact dCheckConvSpineSigFilterLi ih hΓ
+                  (tmLiConstsInstUniv _ (hTyLi id₁ cty (hTyEq.trans hty))) hsp1 hsp2 hT
+          | false =>
+            have hTyN : (sigFilterLi sig).tyOf id₁ = none := by
+              unfold sigFilterLi; dsimp only; rw [hw]; rfl
+            rw [hTyN]
+            cases sig.tyOf id₁ with
+            | none => rfl
+            | some _ => dsimp only; rw [Bool.and_false, Bool.false_and]
+      let lazyOf : DSig → Bool := fun sg =>
+        match unappDTm a, unappDTm b with
+        | (.const id₁ ls₁, sp₁), (.const id₂ ls₂, sp₂) =>
+          match natEqBool id₁ id₂ with
+          | false => false
+          | true =>
+            match sg.tyOf id₁ with
+            | none => false
+            | some ty =>
+              match natEqBool ls₁.length (sg.arity id₁) &&
+                  wallLeBool (sg.wallOf id₁) WallMask.li && levelListEqDec ls₁ ls₂ with
+              | false => false
+              | true =>
+                dCheckConvSpine (dSortOfFuel env sg WallMask.li Γ fuel)
+                  (dWhnfFuel env sg WallMask.li Γ fuel)
+                  (dCheckFuel env sg WallMask.li Γ fuel)
+                  (dConvFuel env sg WallMask.li Γ fuel)
+                  (.const id₁ ls₁) (.const id₁ ls₂) (instUnivTm (levelAt ls₁) ty) sp₁ sp₂ T
+        | _, _ => false
+      have hLazyEq : lazyOf sig = lazyOf (sigFilterLi sig) := by
+        dsimp only [lazyOf]
+        cases hua : unappDTm a with
+        | mk ha0 spa =>
+          cases hub : unappDTm b with
+          | mk hb0 spb =>
+            have haE := appListUnappDTm a; rw [hua] at haE
+            have hbE := appListUnappDTm b; rw [hub] at hbE
+            have ⟨_, hspa⟩ := (tmLiConstsAppList (sig := sig)).mp (haE ▸ ha)
+            have ⟨_, hspb⟩ := (tmLiConstsAppList (sig := sig)).mp (hbE ▸ hb)
+            cases ha0 with
+            | const id₁ ls₁ =>
+              cases hb0 with
+              | const id₂ ls₂ => exact hConstBranch hspa hspb
+              | var _ | sort _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+              | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => rfl
+            | var _ | sort _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+            | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => rfl
+      change (match lazyOf sig with | true => true | false => _) =
+             (match lazyOf (sigFilterLi sig) with | true => true | false => _)
+      rw [hLazyEq]
+      cases lazyOf (sigFilterLi sig) with
+      | true => rfl
+      | false =>
+        dsimp only
+        have ⟨hWaEq, hWaLi⟩ := ih.whnfEq Γ a T hΓ ha hT
+        have ⟨hWbEq, hWbLi⟩ := ih.whnfEq Γ b T hΓ hb hT
+        rw [← hWaEq, ← hWbEq]
+        cases hwa : dWhnfFuel env sig WallMask.li Γ fuel a T with
+        | none => rfl
+        | some aW =>
+          cases hwb : dWhnfFuel env sig WallMask.li Γ fuel b T with
+          | none => rfl
+          | some bW =>
+            dsimp only
+            have haW := hWaLi aW hwa
+            have hbW := hWbLi bW hwb
+            cases dTmEqBool aW bW with
+            | true => rfl
+            | false =>
+              dsimp only
+              split
+              · have ⟨hPiEq, hPiLi⟩ := dWhnfToPiSigFilterLi ih hΓ hT
+                rw [← hPiEq]
+                cases hpi : dWhnfToPi (dSortOfFuel env sig WallMask.li Γ fuel)
+                    (dWhnfFuel env sig WallMask.li Γ fuel) T with
+                | none => rfl
+                | some dc =>
+                  cases dc with
+                  | mk dom cod =>
+                    have ⟨hDom, hCod⟩ := hPiLi dom cod hpi
+                    exact ih.convEq (.bind dom :: Γ)
+                      (.app (shift 1 0 aW) (.var 0)) (.app (shift 1 0 bW) (.var 0)) cod
+                      ⟨hDom, hΓ⟩ ⟨tmLiConstsShift 1 0 haW, trivial⟩ ⟨tmLiConstsShift 1 0 hbW, trivial⟩ hCod
+              · let neuOf : DSig → Bool := fun sg =>
+                  match unappDTm aW, unappDTm bW with
+                  | (.var k₁, sp₁), (.var k₂, sp₂) =>
+                    match natEqBool k₁ k₂ with
+                    | false => false
+                    | true =>
+                      match lookupTy Γ k₁ with
+                      | none => false
+                      | some hTy =>
+                        dCheckConvSpine (dSortOfFuel env sg WallMask.li Γ fuel)
+                          (dWhnfFuel env sg WallMask.li Γ fuel)
+                          (dCheckFuel env sg WallMask.li Γ fuel)
+                          (dConvFuel env sg WallMask.li Γ fuel) (.var k₁) (.var k₁) hTy sp₁ sp₂ T
+                  | (.const id₁ ls₁, sp₁), (.const id₂ ls₂, sp₂) =>
+                    match natEqBool id₁ id₂ with
+                    | false => false
+                    | true =>
+                      match sg.tyOf id₁ with
+                      | none => false
+                      | some ty =>
+                        match natEqBool ls₁.length (sg.arity id₁) &&
+                            wallLeBool (sg.wallOf id₁) WallMask.li && levelListEqDec ls₁ ls₂ with
+                        | false => false
+                        | true =>
+                          dCheckConvSpine (dSortOfFuel env sg WallMask.li Γ fuel)
+                            (dWhnfFuel env sg WallMask.li Γ fuel)
+                            (dCheckFuel env sg WallMask.li Γ fuel)
+                            (dConvFuel env sg WallMask.li Γ fuel)
+                            (.const id₁ ls₁) (.const id₁ ls₂) (instUnivTm (levelAt ls₁) ty) sp₁ sp₂ T
+                  | (.ind t₁ ls₁, sp₁), (.ind t₂ ls₂, sp₂) =>
+                    match natEqBool t₁ t₂ with
+                    | false => false
+                    | true =>
+                      match env t₁ with
+                      | none => false
+                      | some d =>
+                        match natEqBool ls₁.length d.univParams && levelListEqDec ls₁ ls₂ with
+                        | false => false
+                        | true =>
+                          dCheckConvSpine (dSortOfFuel env sg WallMask.li Γ fuel)
+                            (dWhnfFuel env sg WallMask.li Γ fuel)
+                            (dCheckFuel env sg WallMask.li Γ fuel)
+                            (dConvFuel env sg WallMask.li Γ fuel)
+                            (.ind t₁ ls₁) (.ind t₁ ls₂) (indArity d ls₁) sp₁ sp₂ T
+                  | (.ctor t₁ c₁ ls₁, sp₁), (.ctor t₂ c₂ ls₂, sp₂) =>
+                    match natEqBool t₁ t₂ && natEqBool c₁ c₂ with
+                    | false => false
+                    | true =>
+                      match env t₁ with
+                      | none => false
+                      | some d =>
+                        match getCtorDesc d.ctors c₁ with
+                        | none => false
+                        | some c =>
+                          match natEqBool ls₁.length d.univParams && levelListEqDec ls₁ ls₂ with
+                          | false => false
+                          | true =>
+                            dCheckConvSpine (dSortOfFuel env sg WallMask.li Γ fuel)
+                              (dWhnfFuel env sg WallMask.li Γ fuel)
+                              (dCheckFuel env sg WallMask.li Γ fuel)
+                              (dConvFuel env sg WallMask.li Γ fuel)
+                              (.ctor t₁ c₁ ls₁) (.ctor t₁ c₁ ls₂) (ctorType t₁ d c ls₁) sp₁ sp₂ T
+                  | (.recTm t₁ ls₁, sp₁), (.recTm t₂ ls₂, sp₂) =>
+                    match natEqBool t₁ t₂ with
+                    | false => false
+                    | true =>
+                      match env t₁ with
+                      | none => false
+                      | some d =>
+                        match natEqBool ls₁.length (recLevelArity d) && levelListEqDec ls₁ ls₂ with
+                        | false => false
+                        | true =>
+                          dCheckConvSpine (dSortOfFuel env sg WallMask.li Γ fuel)
+                            (dWhnfFuel env sg WallMask.li Γ fuel)
+                            (dCheckFuel env sg WallMask.li Γ fuel)
+                            (dConvFuel env sg WallMask.li Γ fuel)
+                            (.recTm t₁ ls₁) (.recTm t₁ ls₂) (recType t₁ d ls₁) sp₁ sp₂ T
+                  | _, _ => false
+                have hNeuEq : neuOf sig = neuOf (sigFilterLi sig) := by
+                  dsimp only [neuOf]
+                  cases hua : unappDTm aW with
+                  | mk ha0 spa =>
+                    cases hub : unappDTm bW with
+                    | mk hb0 spb =>
+                      have haE := appListUnappDTm aW; rw [hua] at haE
+                      have hbE := appListUnappDTm bW; rw [hub] at hbE
+                      have ⟨_, hspa⟩ := (tmLiConstsAppList (sig := sig)).mp (haE ▸ haW)
+                      have ⟨_, hspb⟩ := (tmLiConstsAppList (sig := sig)).mp (hbE ▸ hbW)
+                      cases ha0 with
+                      | var k₁ =>
+                        cases hb0 with
+                        | var k₂ =>
+                          dsimp only
+                          cases natEqBool k₁ k₂ with
+                          | false => rfl
+                          | true =>
+                            dsimp only
+                            cases hlu : lookupTy Γ k₁ with
+                            | none => rfl
+                            | some hTy =>
+                              exact dCheckConvSpineSigFilterLi ih hΓ (tmLiConstsLookupTy hΓ hlu) hspa hspb hT
+                        | sort _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+                        | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => rfl
+                      | const id₁ ls₁ =>
+                        cases hb0 with
+                        | const id₂ ls₂ => exact hConstBranch hspa hspb
+                        | var _ | sort _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+                        | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => rfl
+                      | ind t₁ ls₁ =>
+                        cases hb0 with
+                        | ind t₂ ls₂ =>
+                          dsimp only
+                          cases natEqBool t₁ t₂ with
+                          | false => rfl
+                          | true =>
+                            dsimp only
+                            cases hd : env t₁ with
+                            | none => rfl
+                            | some d =>
+                              dsimp only
+                              cases hc : natEqBool ls₁.length d.univParams && levelListEqDec ls₁ ls₂ with
+                              | false => rfl
+                              | true =>
+                                exact dCheckConvSpineSigFilterLi ih hΓ
+                                  (hIndLi t₁ d ls₁ hd (natEqBoolTrue (boolAndTrue hc).1)) hspa hspb hT
+                        | var _ | sort _ | const _ _ | pi _ _ | lam _ _ | app _ _
+                        | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => rfl
+                      | ctor t₁ c₁ ls₁ =>
+                        cases hb0 with
+                        | ctor t₂ c₂ ls₂ =>
+                          dsimp only
+                          cases natEqBool t₁ t₂ && natEqBool c₁ c₂ with
+                          | false => rfl
+                          | true =>
+                            dsimp only
+                            cases hd : env t₁ with
+                            | none => rfl
+                            | some d =>
+                              dsimp only
+                              cases hgc : getCtorDesc d.ctors c₁ with
+                              | none => rfl
+                              | some c =>
+                                dsimp only
+                                cases hc : natEqBool ls₁.length d.univParams && levelListEqDec ls₁ ls₂ with
+                                | false => rfl
+                                | true =>
+                                  exact dCheckConvSpineSigFilterLi ih hΓ
+                                    (hCtorLi t₁ c₁ d c ls₁ hd hgc (natEqBoolTrue (boolAndTrue hc).1)) hspa hspb hT
+                        | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+                        | letBind _ _ _ | fix _ _ | recTm _ _ => rfl
+                      | recTm t₁ ls₁ =>
+                        cases hb0 with
+                        | recTm t₂ ls₂ =>
+                          dsimp only
+                          cases natEqBool t₁ t₂ with
+                          | false => rfl
+                          | true =>
+                            dsimp only
+                            cases hd : env t₁ with
+                            | none => rfl
+                            | some d =>
+                              dsimp only
+                              cases hc : natEqBool ls₁.length (recLevelArity d) && levelListEqDec ls₁ ls₂ with
+                              | false => rfl
+                              | true =>
+                                exact dCheckConvSpineSigFilterLi ih hΓ
+                                  (hRecLi t₁ d ls₁ hd (natEqBoolTrue (boolAndTrue hc).1)) hspa hspb hT
+                        | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+                        | letBind _ _ _ | fix _ _ | ctor _ _ _ => rfl
+                      | sort _ | pi _ _ | lam _ _ | app _ _ | letBind _ _ _ | fix _ _ => rfl
+                cases aW with
+                | sort l₁ =>
+                  cases bW with
+                  | sort l₂ =>
+                    dsimp only
+                    rw [dConvTypeSigFilterLi ih hΓ (A := .sort (.succ l₁)) trivial hT]
+                  | var _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+                  | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => exact hNeuEq
+                | pi A₁ B₁ =>
+                  cases bW with
+                  | pi A₂ B₂ =>
+                    dsimp only
+                    rw [(ih.sortEq Γ A₁ hΓ).1, (ih.sortEq Γ A₂ hΓ).1]
+                    cases dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel A₁ with
+                    | none => rfl
+                    | some l₁ =>
+                      cases dSortOfFuel env (sigFilterLi sig) WallMask.li Γ fuel A₂ with
+                      | none => rfl
+                      | some l₁' =>
+                        dsimp only
+                        rw [ih.convEq Γ A₁ A₂ (.sort l₁) hΓ haW.1 hbW.1 trivial]
+                        cases levelEqDec l₁ l₁' &&
+                            dConvFuel env (sigFilterLi sig) WallMask.li Γ fuel A₁ A₂ (.sort l₁) with
+                        | false => rfl
+                        | true =>
+                          dsimp only
+                          rw [(ih.sortEq (.bind A₁ :: Γ) B₁ ⟨haW.1, hΓ⟩).1,
+                              (ih.sortEq (.bind A₁ :: Γ) B₂ ⟨haW.1, hΓ⟩).1]
+                          cases dSortOfFuel env (sigFilterLi sig) WallMask.li (.bind A₁ :: Γ) fuel B₁ with
+                          | none => rfl
+                          | some l₂ =>
+                            cases dSortOfFuel env (sigFilterLi sig) WallMask.li (.bind A₁ :: Γ) fuel B₂ with
+                            | none => rfl
+                            | some l₂' =>
+                              dsimp only
+                              rw [ih.convEq (.bind A₁ :: Γ) B₁ B₂ (.sort l₂) ⟨haW.1, hΓ⟩ haW.2 hbW.2 trivial,
+                                  dConvTypeSigFilterLi ih hΓ (A := .sort (.imax l₁ l₂)) trivial hT]
+                  | var _ | sort _ | const _ _ | ind _ _ | lam _ _ | app _ _
+                  | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => exact hNeuEq
+                | fix _ _ =>
+                  cases bW with
+                  | fix _ _ => rfl
+                  | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
+                  | letBind _ _ _ | ctor _ _ _ | recTm _ _ => exact hNeuEq
+                | var _ | const _ _ | ind _ _ | lam _ _ | app _ _
+                | letBind _ _ _ | ctor _ _ _ | recTm _ _ => exact hNeuEq
+
+private theorem checkerSigFilterLiAll {env : DescIndEnv} {sig : DSig}
+    (hEnvT : DescEnvTypesWf env (sigFilterLi sig))
+    (hSigD : DescSigDefsWf env (sigFilterLi sig)) :
+    ∀ fuel, CheckerSigFilterLiAt env sig fuel
+  | 0 => checkerSigFilterLiZero
+  | fuel + 1 => checkerSigFilterLiStep hEnvT hSigD (checkerSigFilterLiAll hEnvT hSigD fuel)
+
+/-- Unmodified `XingDescCheck.dCheckFuel` at `WallMask.li` over any mixed-wall signature `sig`
+    returns the exact same Boolean as over its pure-`li` projection `sigFilterLi sig` whenever the
+    goal type `T` mentions only `WallMask.li`-declared constants. -/
+theorem dCheckFuelSigFilterLi {env : DescIndEnv} {sig : DSig}
+    (hEnvT : DescEnvTypesWf env (sigFilterLi sig))
+    (hSigD : DescSigDefsWf env (sigFilterLi sig))
+    (fuel : Nat) (t T : DTm) (hT : TmLiConsts sig T) :
+    dCheckFuel env sig WallMask.li [] fuel t T =
+      dCheckFuel env (sigFilterLi sig) WallMask.li [] fuel t T :=
+  (checkerSigFilterLiAll hEnvT hSigD fuel).checkEq [] t T trivial hT |>.1
+
+/-- Parameterized mixed-signature zero-pollution consistency for unmodified `XingDescCheck.dCheckFuel`:
+    arbitrary `xing`/`ming`/`yun` axioms (including `False` axioms) or `fix`-definitions in `sig`
+    cannot make `dCheckFuel` accept any `tmLevelsLe k` term at `descFalse` under `WallMask.li`. -/
+theorem xingCheckerMixedConsistentAt {k : Nat} (hk : k + 3 ≤ 5) {env : DescIndEnv} {sig : DSig}
+    {emptyTag : Nat}
+    (hEnv : PureLiEnvWf 5 env (sigFilterLi sig))
+    (hSig : PureLiSigWf 5 env (sigFilterLi sig))
+    (hSmall : SmallEnvSig k 5 env (sigFilterLi sig))
+    (hFalse : env emptyTag = some descFalse) :
+    ∀ fuel t, tmLevelsLe k t = true →
+      dCheckFuel env sig WallMask.li [] fuel t (.ind emptyTag []) = false := by
+  intro fuel t ht
+  rw [dCheckFuelSigFilterLi hEnv.envTypesWf hSig.sigDefsWf fuel t (.ind emptyTag []) trivial]
+  exact xingCheckerConsistentAt hk hEnv hSig hSmall hFalse fuel t ht
+
+/-- **Mixed-Signature Zero-Pollution Theorem 2b (`xingCheckerMixedConsistent`)**:
+    Unmodified `XingDescCheck.dCheckFuel` rejects every level-`≤ 1` closed term at `descFalse`
+    under `WallMask.li` even over mixed-wall signatures containing non-`li` axioms or `fix`-bodies. -/
+theorem xingCheckerMixedConsistent {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
+    (hEnv : PureLiEnvWf 5 env (sigFilterLi sig))
+    (hSig : PureLiSigWf 5 env (sigFilterLi sig))
+    (hSmall : SmallEnvSig1 env (sigFilterLi sig))
+    (hFalse : env emptyTag = some descFalse) :
+    ∀ fuel t, tmLevelsLe 1 t = true →
+      dCheckFuel env sig WallMask.li [] fuel t (.ind emptyTag []) = false :=
+  xingCheckerMixedConsistentAt (k := 1) (by omega) hEnv hSig hSmall hFalse
+
+/-- **Mixed-Signature Zero-Pollution Theorem 2b' (`xingCheckerMixedConsistent2`)**:
+    Level-`≤ 2` (`SmallEnvSig2`, covering all 15/15 `wenCoreDescEnv` inductives) mixed-signature
+    zero-pollution consistency for unmodified `XingDescCheck.dCheckFuel`. -/
+theorem xingCheckerMixedConsistent2 {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
+    (hEnv : PureLiEnvWf 5 env (sigFilterLi sig))
+    (hSig : PureLiSigWf 5 env (sigFilterLi sig))
+    (hSmall : SmallEnvSig2 env (sigFilterLi sig))
+    (hFalse : env emptyTag = some descFalse) :
+    ∀ fuel t, tmLevelsLe 2 t = true →
+      dCheckFuel env sig WallMask.li [] fuel t (.ind emptyTag []) = false :=
+  xingCheckerMixedConsistentAt (k := 2) (by omega) hEnv hSig hSmall hFalse
 
 end Dao.Analysis.Logic.XingConsistency.CheckerDirect

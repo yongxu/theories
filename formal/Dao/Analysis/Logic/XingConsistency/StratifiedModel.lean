@@ -3,9 +3,9 @@ import Dao.Analysis.Logic.XingConsistency.Soundness
 /-!
 # Stratified Pure-Wall Semantic Model and Typing Consistency
 
-**Main theorem.** `xingPureLiConsistent`: No closed term inhabits `descFalse` in the bounded pure-wall typing judgment `DHasTypeBound 3` over any `PureLiEnvWf 3` and `PureLiSigWf 3`.
+**Main theorem.** `xingPureLiConsistent`: No closed term inhabits `descFalse` in the bounded pure-wall typing judgment `DHasTypeBound 5` over any `PureLiEnvWf 5` and `PureLiSigWf 5`.
 
-Constructs the nested stratified semantic tables (`constTables`, `indTables`, `fullTables`), proves stage-by-stage `SemModelOk`, and derives relative consistency of `DHasTypeBound 3`.
+Constructs the nested stratified semantic tables (`constTables`, `indTables`, `fullTables`), proves stage-by-stage `SemModelOk`, and derives relative consistency of `DHasTypeBound 5`.
 -/
 
 set_option autoImplicit false
@@ -337,7 +337,7 @@ def IndDescTypedVal (bound : Nat) (env₀ : DescIndEnv) (sig₀ : DSig) (d : Ind
     return indices from referencing an earlier `recField`), transitive constant-dependency
     stratification (`indConstDeps`), `envWallLi` (retained as part of the fragment specification),
     and bounded declaration typing (`indTypedVal`) against restricted environments/signatures
-    (`envBelow`, `sigAtTag`) at every valuation passing `tmSortsOkVal`. -/
+    (`envBelow`, `sigAtTag`) at every valuation passing `IndDescLevelsOk`. -/
 structure PureLiEnvWf (bound : Nat) (env : DescIndEnv) (sig : DSig) : Prop where
   envWf : DescEnvWf env
   envTypesWf : DescEnvTypesWf env sig
@@ -353,8 +353,9 @@ structure PureLiEnvWf (bound : Nat) (env : DescIndEnv) (sig : DSig) : Prop where
     `isHidden = true` definitions). Enforces `DescSigWf` (including `noAxiomLi`, which forbids
     pure-wall axioms), `DescSigDefsWf`, globally pure `wallLi`, declaration-rank ordering, and
     bounded body typing (`declTyped`) against smaller ranks at every valuation passing
-    `tmSortsOkVal` (whose guard for `.ind`/`.ctor`/`.recTm`/`.const` checks only level arguments,
-    excluding e.g. polymorphic `cast.{u}` whose `u = 2` body requires `Eq.{3}` at parameter level 4). -/
+    `TmInstOk` (checking all nested inductive, recursor, and constant instantiations so that
+    polymorphic constants such as `cast.{u}` are accepted for all `u` whose instantiated body
+    stays within `Sort 0..bound`). -/
 structure PureLiSigWf (bound : Nat) (env : DescIndEnv) (sig : DSig) : Prop where
   sigWf : DescSigWf env sig
   sigDefsWf : DescSigDefsWf env sig
@@ -366,7 +367,8 @@ structure PureLiSigWf (bound : Nat) (env : DescIndEnv) (sig : DSig) : Prop where
       ConstDepsInTag sig tag id →
       sig.tyOf id = some ty → sig.defOf id = some body →
       ∀ val, (∀ p, p < sig.arity id → val p ≤ bound) →
-        tmSortsOkVal val bound ty → tmSortsOkVal val bound body →
+        TmInstOk (envBelow tag env) (sigBelowTagRank sig tag rank (rank id)) val bound ty →
+        TmInstOk (envBelow tag env) (sigBelowTagRank sig tag rank (rank id)) val bound body →
         DHasTypeVal val bound (envBelow tag env) (sigBelowTagRank sig tag rank (rank id))
           WallMask.li [] body ty)
 
@@ -387,7 +389,8 @@ private theorem sigConstTypedOf {bound : Nat} {env : DescIndEnv} {sig : DSig}
       ConstDepsInTag sig tag id →
       sig.tyOf id = some ty → sig.defOf id = some body →
       ∀ val, (∀ p, p < sig.arity id → val p ≤ bound) →
-        tmSortsOkVal val bound ty → tmSortsOkVal val bound body →
+        TmInstOk (envBelow tag env) (sigBelowTagRank sig tag (sigRankOf hSig) (sigRankOf hSig id)) val bound ty →
+        TmInstOk (envBelow tag env) (sigBelowTagRank sig tag (sigRankOf hSig) (sigRankOf hSig id)) val bound body →
         DHasTypeVal val bound (envBelow tag env) (sigBelowTagRank sig tag (sigRankOf hSig) (sigRankOf hSig id))
           WallMask.li [] body ty :=
   (Classical.choose_spec hSig.declTyped).2
@@ -440,7 +443,7 @@ private theorem telAgreeSem {T₁ T₂ : SemTables} {tagBound univBound : Nat} {
     ∀ {depth : Nat} {ts : List (DTm × XingLevel)},
       telWfBool tagBound univBound depth ts = true →
       (∀ cid, telMentionsConst cid ts = true → P cid) →
-      ∀ (f : List ZFCSet.{3} → List ZFCSet.{3}),
+      ∀ (f : List ZFCSet.{5} → List ZFCSet.{5}),
         (ts.map Prod.fst).map (fun ty acc => semTm T₁ val (f acc) ty) =
         (ts.map Prod.fst).map (fun ty acc => semTm T₂ val (f acc) ty)
   | _, [], _, _, _ => rfl
@@ -461,7 +464,7 @@ private theorem tmListAgreeSem {T₁ T₂ : SemTables} {tagBound : Nat} {P : Nat
       T₁.indFam t = T₂.indFam t ∧ T₁.indVal t = T₂.indVal t ∧
       T₁.ctorVal t = T₂.ctorVal t ∧ T₁.recVal t = T₂.recVal t)
     (hConst : ∀ cid, P cid → T₁.constVal cid = T₂.constVal cid)
-    (val : Nat → Nat) (ρ : List ZFCSet.{3}) :
+    (val : Nat → Nat) (ρ : List ZFCSet.{5}) :
     ∀ {ts : List DTm}, tmListIndsLt tagBound ts = true →
       (∀ cid, tmListMentionsConst cid ts = true → P cid) →
       ts.map (semTm T₁ val ρ) = ts.map (semTm T₂ val ρ)
@@ -479,7 +482,7 @@ private theorem descFieldsAgreeShapes {T₁ T₂ : SemTables} {tagBound univBoun
       T₁.indFam t = T₂.indFam t ∧ T₁.indVal t = T₂.indVal t ∧
       T₁.ctorVal t = T₂.ctorVal t ∧ T₁.recVal t = T₂.recVal t)
     (hConst : ∀ cid, P cid → T₁.constVal cid = T₂.constVal cid)
-    (val₀ : Nat → Nat) (pvals : List ZFCSet.{3}) :
+    (val₀ : Nat → Nat) (pvals : List ZFCSet.{5}) :
     ∀ {depth : Nat} (pre fs : List DescField),
       descFieldsWfBool tagBound univBound numIndices depth fs = true →
       (∀ cid, descFieldsMentionsConst cid fs = true → P cid) →
@@ -511,9 +514,9 @@ private theorem descFieldsAgreeShapes {T₁ T₂ : SemTables} {tagBound univBoun
       · have aux : ∀ (d : Nat) (bs : List (DTm × XingLevel)),
             telWfBool tagBound univBound d bs = true →
             (∀ cid, telMentionsConst cid bs = true → P cid) →
-            (bs.map Prod.fst).map (fun bTy (plainVals bvals : List ZFCSet.{3}) =>
+            (bs.map Prod.fst).map (fun bTy (plainVals bvals : List ZFCSet.{5}) =>
               semTm T₁ val₀ (bvals.reverse ++ (padPlainVals pre plainVals).reverse ++ pvals.reverse) bTy) =
-            (bs.map Prod.fst).map (fun bTy (plainVals bvals : List ZFCSet.{3}) =>
+            (bs.map Prod.fst).map (fun bTy (plainVals bvals : List ZFCSet.{5}) =>
               semTm T₂ val₀ (bvals.reverse ++ (padPlainVals pre plainVals).reverse ++ pvals.reverse) bTy) := by
           intro d bs; induction bs generalizing d with
           | nil => intro _ _; rfl
@@ -604,8 +607,8 @@ private theorem indDescAgreeAll {T₁ T₂ : SemTables} {tag : Nat} {d : IndDesc
   exact ⟨hP, hI, hC, hS⟩
 
 /-- Every element of `zTypeIndFamilyAt` is a tagged tuple, hence never `zStar`. -/
-private theorem zStarNotMemTypeIndFamilyAt (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
-    (hS : IndShapeSmall (zU l) S) (idx : ZFCSet.{3}) :
+private theorem zStarNotMemTypeIndFamilyAt (l : Nat) (hl : 1 ≤ l ∧ l ≤ 5) (S : IndShape)
+    (hS : IndShapeSmall (zU l) S) (idx : ZFCSet.{5}) :
     zStar ∉ zTypeIndFamilyAt l hl S hS idx := by
   match l, hl, hS with
   | 1, _, hS =>
@@ -620,25 +623,34 @@ private theorem zStarNotMemTypeIndFamilyAt (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) 
     intro hMem
     obtain ⟨w, hw⟩ := zMemTypeIndFamily.mp hMem
     cases w with | mk c _ _ => exact zTag_ne_zStar c.val _ hw.symm
+  | 4, _, hS =>
+    intro hMem
+    obtain ⟨w, hw⟩ := zMemTypeIndFamily.mp hMem
+    cases w with | mk c _ _ => exact zTag_ne_zStar c.val _ hw.symm
+  | 5, _, hS =>
+    intro hMem
+    obtain ⟨w, hw⟩ := zMemTypeIndFamily.mp hMem
+    cases w with | mk c _ _ => exact zTag_ne_zStar c.val _ hw.symm
   | 0, hl, _ => exact (Nat.not_succ_le_zero 0 hl.1).elim
-  | k + 4, hl, _ =>
+  | k + 6, hl, _ =>
       exact (Nat.not_succ_le_zero k
-        (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hl.2)))).elim
+        (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ
+          (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hl.2)))))).elim
 
 /-- Private inversion lemma for single-constructor all-`Prop`-field inductives: whenever
     `PropIndPred S idx` holds, every `recField` binder telescope along `zStar` plain values is
     non-empty and uninhabited. -/
 private theorem propSubsingletonRecEmpty (S : IndShape) (c : CtorShape)
     (hOne : S.ctors = [c]) (hPlainProp : CtorPlainProp c)
-    {idx : ZFCSet.{3}} (hPred : PropIndPred S idx) :
-    ∀ (k : Nat) (bs : List (List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}))
-      (tgt : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}),
+    {idx : ZFCSet.{5}} (hPred : PropIndPred S idx) :
+    ∀ (k : Nat) (bs : List (List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}))
+      (tgt : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}),
       uGetOpt c.fields k = some (FieldShape.recField bs tgt) →
       bs ≠ [] ∧ ¬ ∃ bvals, ValidTel
         (bs.map (fun B xs => B (List.replicate (countPlainFields (uTake k c.fields)) zStar) xs)) bvals := by
-  let Q : ZFCSet.{3} → Prop := fun _ =>
-    ∀ (k : Nat) (bs : List (List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}))
-      (tgt : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}),
+  let Q : ZFCSet.{5} → Prop := fun _ =>
+    ∀ (k : Nat) (bs : List (List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}))
+      (tgt : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}),
       uGetOpt c.fields k = some (FieldShape.recField bs tgt) →
       bs ≠ [] ∧ ¬ ∃ bvals, ValidTel
         (bs.map (fun B xs => B (List.replicate (countPlainFields (uTake k c.fields)) zStar) xs)) bvals
@@ -647,12 +659,12 @@ private theorem propSubsingletonRecEmpty (S : IndShape) (c : CtorShape)
   intro c' hc' pvals hsat
   rw [hOne, List.mem_singleton] at hc'
   subst c'
-  have hStep : ∀ (pre fs : List FieldShape) (pvOut : List ZFCSet.{3}),
+  have hStep : ∀ (pre fs : List FieldShape) (pvOut : List ZFCSet.{5}),
       pre ++ fs = c.fields →
       FieldsPlainProp fs (List.replicate (countPlainFields pre) zStar) →
       PropFieldsSat Q fs (List.replicate (countPlainFields pre) zStar) pvOut →
-      ∀ (j : Nat) (bs : List (List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}))
-        (tgt : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}),
+      ∀ (j : Nat) (bs : List (List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}))
+        (tgt : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}),
         uGetOpt fs j = some (FieldShape.recField bs tgt) →
         bs ≠ [] ∧ ¬ ∃ bvals, ValidTel
           (bs.map (fun B xs => B (List.replicate (countPlainFields (uTake (pre.length + j) c.fields)) zStar) xs)) bvals := by
@@ -721,8 +733,8 @@ private theorem propSubsingletonRecEmpty (S : IndShape) (c : CtorShape)
 
 /-- Helper: relate `zBuildRecIhs` (used by `zTypeIndRecAt_iota`) to `semBuildIhs` (used by `semSoundEq.iota`). -/
 private theorem zBuildRecIhsEqSemBuildIhs (T : SemTables) (lvlVals : List Nat)
-    (c : CtorDesc) (pvals fieldVals : List ZFCSet.{3})
-    (recPrefix : ZFCSet.{3}) (recFn : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
+    (c : CtorDesc) (pvals fieldVals : List ZFCSet.{5})
+    (recPrefix : ZFCSet.{5}) (recFn : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
     (hLen : fieldVals.length = c.fields.length)
     (hNoRec : ctorFieldsNoRecRef [] c.fields = true)
     (hRecApply : ∀ (j : Nat) (bs : List (DTm × XingLevel)) (ri : List DTm),
@@ -835,7 +847,7 @@ private theorem zBuildRecIhsEqSemBuildIhs (T : SemTables) (lvlVals : List Nat)
 
 private theorem semCtxSatRetIndices {env₀ : DescIndEnv} {sig₀ : DSig} {T : SemTables}
     (hM : SemModelOk T env₀ sig₀) {val : Nat → Nat} {tag : Nat} {d : IndDesc} {extra : Nat}
-    {Γ : List DCtxEntry} {ρ extraVals pvals : List ZFCSet.{3}}
+    {Γ : List DCtxEntry} {ρ extraVals pvals : List ZFCSet.{5}}
     (hρ : ρ = extraVals ++ pvals.reverse)
     (hExtra : extraVals.length = extra)
     (hpLen : pvals.length = d.params.length)
@@ -844,8 +856,8 @@ private theorem semCtxSatRetIndices {env₀ : DescIndEnv} {sig₀ : DSig} {T : S
       preIdx ++ restIdx = d.indices →
       prevR.length = preIdx.length →
       telWfBool tag d.univParams d.params.length d.indices = true →
-      RetIndicesTypedVal val 3 env₀ sig₀ d.params.length extra Γ restIdx restR prevR →
-      ValidTelAux ((restIdx.map Prod.fst).map (fun ty (acc : List ZFCSet.{3}) =>
+      RetIndicesTypedVal val 5 env₀ sig₀ d.params.length extra Γ restIdx restR prevR →
+      ValidTelAux ((restIdx.map Prod.fst).map (fun ty (acc : List ZFCSet.{5}) =>
         semTm T val (acc.reverse ++ pvals.reverse) ty)) (prevR.map (semTm T val ρ)) (restR.map (semTm T val ρ)) := by
   intro preIdx restIdx
   induction restIdx generalizing preIdx with
@@ -882,11 +894,11 @@ private theorem semCtxSatRetIndices {env₀ : DescIndEnv} {sig₀ : DSig} {T : S
 
 private theorem telSmallOfTyped {env₀ : DescIndEnv} {sig₀ : DSig} {T : SemTables}
     (hM : SemModelOk T env₀ sig₀) {val : Nat → Nat} {resL : Nat} :
-    ∀ (ts : List (DTm × XingLevel)) (Γ : List DCtxEntry) (acc base : List ZFCSet.{3}),
+    ∀ (ts : List (DTm × XingLevel)) (Γ : List DCtxEntry) (acc base : List ZFCSet.{5}),
       SemCtxSat T val Γ (acc.reverse ++ base) →
-      TelTypedVal val 3 env₀ sig₀ Γ ts →
+      TelTypedVal val 5 env₀ sig₀ Γ ts →
       (∀ entry, entry ∈ ts → evalLevel val entry.2 ≤ resL) →
-      TelSmallAux (zU resL) ((ts.map Prod.fst).map (fun ty (a : List ZFCSet.{3}) => semTm T val (a.reverse ++ base) ty)) acc
+      TelSmallAux (zU resL) ((ts.map Prod.fst).map (fun ty (a : List ZFCSet.{5}) => semTm T val (a.reverse ++ base) ty)) acc
   | [], _, _, _, _, _, _ => trivial
   | (ty, l) :: rest, Γ, acc, base, hsat, ⟨hty, hrest⟩, hle => by
     have hMem : semTm T val (acc.reverse ++ base) ty ∈ zU resL :=
@@ -900,12 +912,12 @@ private theorem telSmallOfTyped {env₀ : DescIndEnv} {sig₀ : DSig} {T : SemTa
 
 private theorem fieldsSmallOfTyped {env₀ : DescIndEnv} {sig₀ : DSig} {T : SemTables}
     (hM : SemModelOk T env₀ sig₀) {val : Nat → Nat} {d : IndDesc}
-    {pvals : List ZFCSet.{3}}
+    {pvals : List ZFCSet.{5}}
     (hresPos : 1 ≤ evalLevel val d.resultLvl) :
-    ∀ (pre fs : List DescField) (plainVals : List ZFCSet.{3}),
+    ∀ (pre fs : List DescField) (plainVals : List ZFCSet.{5}),
       plainVals.length = countPlainDescFields pre →
       SemCtxSat T val (plainFieldsCtx pre (telCtx d.params [])) ((padPlainVals pre plainVals).reverse ++ pvals.reverse) →
-      CtorFieldsTypedVal val 3 env₀ sig₀ d.params.length d.indices pre.length (plainFieldsCtx pre (telCtx d.params [])) fs →
+      CtorFieldsTypedVal val 5 env₀ sig₀ d.params.length d.indices pre.length (plainFieldsCtx pre (telCtx d.params [])) fs →
       (∀ f, f ∈ fs → levelLeq (descFieldLvl d.resultLvl f) d.resultLvl) →
       FieldsSmall (zU (evalLevel val d.resultLvl)) (descFieldsToShapes T val pvals pre fs) plainVals := by
   intro pre fs
@@ -938,7 +950,7 @@ private theorem fieldsSmallOfTyped {env₀ : DescIndEnv} {sig₀ : DSig} {T : Se
           | nil => rfl
           | cons x xs ihx => cases x <;> simp [countPlainDescFields, ihx]
         rw [aux]; simp [hpvLen]
-      have htyped1 : CtorFieldsTypedVal val 3 env₀ sig₀ d.params.length d.indices
+      have htyped1 : CtorFieldsTypedVal val 5 env₀ sig₀ d.params.length d.indices
           (pre ++ [DescField.plain ty lvl]).length (plainFieldsCtx (pre ++ [DescField.plain ty lvl]) (telCtx d.params [])) rest := by
         have hCtx : plainFieldsCtx (pre ++ [.plain ty lvl]) (telCtx d.params []) =
             .bind ty :: plainFieldsCtx pre (telCtx d.params []) := by
@@ -958,7 +970,7 @@ private theorem fieldsSmallOfTyped {env₀ : DescIndEnv} {sig₀ : DSig} {T : Se
         have ⟨_, hAll⟩ := evalLevelFoldrImaxPos val d.resultLvl hresPos (binders.map Prod.snd)
         exact Nat.le_trans (hAll entry.2 (List.mem_map_of_mem hentry)) hFLe
       have hTelSmall : TelSmall (zU (evalLevel val d.resultLvl))
-          ((binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{3}) =>
+          ((binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{5}) =>
             semTm T val (acc.reverse ++ ((padPlainVals pre plainVals).reverse ++ pvals.reverse)) bTy)) :=
         telSmallOfTyped hM binders (plainFieldsCtx pre (telCtx d.params [])) []
           ((padPlainVals pre plainVals).reverse ++ pvals.reverse) hsat htyped.1 hBindLe
@@ -981,7 +993,7 @@ private theorem fieldsSmallOfTyped {env₀ : DescIndEnv} {sig₀ : DSig} {T : Se
           | nil => rfl
           | cons x xs ihx => cases x <;> simp [countPlainDescFields, ihx]
         rw [aux]; exact hpvLen
-      have htyped1 : CtorFieldsTypedVal val 3 env₀ sig₀ d.params.length d.indices
+      have htyped1 : CtorFieldsTypedVal val 5 env₀ sig₀ d.params.length d.indices
           (pre ++ [DescField.recField binders retIndices]).length
           (plainFieldsCtx (pre ++ [DescField.recField binders retIndices]) (telCtx d.params [])) rest := by
         simpa [hCtx] using htyped.2.2
@@ -990,11 +1002,11 @@ private theorem fieldsSmallOfTyped {env₀ : DescIndEnv} {sig₀ : DSig} {T : Se
 
 private theorem fieldsPlainPropOfTyped {env₀ : DescIndEnv} {sig₀ : DSig} {T : SemTables}
     (hM : SemModelOk T env₀ sig₀) {val : Nat → Nat} {d : IndDesc}
-    {pvals : List ZFCSet.{3}} :
-    ∀ (pre fs : List DescField) (plainVals : List ZFCSet.{3}),
+    {pvals : List ZFCSet.{5}} :
+    ∀ (pre fs : List DescField) (plainVals : List ZFCSet.{5}),
       plainVals.length = countPlainDescFields pre →
       SemCtxSat T val (plainFieldsCtx pre (telCtx d.params [])) ((padPlainVals pre plainVals).reverse ++ pvals.reverse) →
-      CtorFieldsTypedVal val 3 env₀ sig₀ d.params.length d.indices pre.length (plainFieldsCtx pre (telCtx d.params [])) fs →
+      CtorFieldsTypedVal val 5 env₀ sig₀ d.params.length d.indices pre.length (plainFieldsCtx pre (telCtx d.params [])) fs →
       (∀ f, f ∈ fs → levelIsAlwaysZero (descFieldLvl d.resultLvl f)) →
       FieldsPlainProp (descFieldsToShapes T val pvals pre fs) plainVals := by
   intro pre fs
@@ -1054,29 +1066,29 @@ private theorem fieldsPlainPropOfTyped {env₀ : DescIndEnv} {sig₀ : DSig} {T 
 
 /-- Intermediate table for `indStep`: defines `indFam`, `indVal`, and `ctorVal` at `tag` for `d`. -/
 noncomputable def indStepMid (prevT : SemTables) (tag : Nat) (d : IndDesc) : SemTables :=
-  let famTag : List Nat → List ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3} :=
+  let famTag : List Nat → List ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5} :=
     fun lvlVals pvals idxTuple =>
       let val₀ : Nat → Nat := fun p => lvlVals.getD p 0
       let resL := evalLevel val₀ d.resultLvl
       let S := indDescToShape prevT lvlVals pvals d
       if resL = 0 then
         zPropIndFamily S idxTuple
-      else if h : 1 ≤ resL ∧ resL ≤ 3 then
+      else if h : 1 ≤ resL ∧ resL ≤ 5 then
         if hS : IndShapeSmall (zU resL) S then
           zTypeIndFamilyAt resL h S hS idxTuple
         else zEmpty
       else zEmpty
-  let indValTag : List Nat → ZFCSet.{3} :=
+  let indValTag : List Nat → ZFCSet.{5} :=
     fun lvlVals =>
       zLamTel (semParamTel prevT lvlVals d) (fun pvals =>
         zLamTel (semIdxTel prevT lvlVals d pvals) (fun idxs =>
           famTag lvlVals pvals (zTuple idxs)))
-  let ctorValTag : Nat → List Nat → ZFCSet.{3} :=
+  let ctorValTag : Nat → List Nat → ZFCSet.{5} :=
     fun ci lvlVals =>
       let val₀ : Nat → Nat := fun p => lvlVals.getD p 0
       let resL := evalLevel val₀ d.resultLvl
       if resL = 0 then zStar
-      else if h : 1 ≤ resL ∧ resL ≤ 3 then
+      else if h : 1 ≤ resL ∧ resL ≤ 5 then
         zLamTel (semParamTel prevT lvlVals d) (fun pvals =>
           let S := indDescToShape prevT lvlVals pvals d
           if hS : IndShapeSmall (zU resL) S then
@@ -1093,7 +1105,7 @@ noncomputable def indStepMid (prevT : SemTables) (tag : Nat) (d : IndDesc) : Sem
 
 /-- Semantic recursor value for inductive `d` at `tag` built over `prevT` and `midT`. -/
 noncomputable def indStepRecVal (prevT midT : SemTables) (tag : Nat) (d : IndDesc) :
-    List Nat → ZFCSet.{3} :=
+    List Nat → ZFCSet.{5} :=
   fun recLvlVals =>
     let indLvlVals := recIndLvlVals d recLvlVals
     let motiveLvlVal := recMotiveLvlVal d recLvlVals
@@ -1118,7 +1130,7 @@ noncomputable def indStepRecVal (prevT midT : SemTables) (tag : Nat) (d : IndDes
                     zPropSubsingletonRec (ctorDescToShape prevT indLvlVals pvals c)
                       (minorVals.getD 0 zEmpty) (zTuple idxs) maj)))))
         | _ => zEmpty
-    else if h : 1 ≤ resL ∧ resL ≤ 3 then
+    else if h : 1 ≤ resL ∧ resL ≤ 5 then
       zLamTel (semParamTel prevT indLvlVals d) (fun pvals =>
         zLam (semMotiveDom midT indLvlVals motiveLvlVal tag d pvals) (fun motiveVal =>
           zLamTel (semMinorTels midT indLvlVals tag d pvals motiveVal 0 d.ctors) (fun minorVals =>
@@ -1167,17 +1179,17 @@ noncomputable def indTables (env : DescIndEnv) (sig : DSig) (rank : Nat → Nat)
   | t + 1 => indStep env (allConstsAt sig rank (indTables env sig rank t) t) t
 
 /-- Canonical tag bound strictly above all inductive dependencies of constant `cid`. -/
-noncomputable def constTagOf {env : DescIndEnv} {sig : DSig} (hSig : PureLiSigWf 3 env sig)
+noncomputable def constTagOf {env : DescIndEnv} {sig : DSig} (hSig : PureLiSigWf 5 env sig)
     (cid : Nat) : Nat :=
   Classical.choose (existsConstDepsInTag (sigRankOf hSig) (sigRankLtOf hSig) cid)
 
-private theorem constTagOfSpec {env : DescIndEnv} {sig : DSig} (hSig : PureLiSigWf 3 env sig)
+private theorem constTagOfSpec {env : DescIndEnv} {sig : DSig} (hSig : PureLiSigWf 5 env sig)
     (cid : Nat) : ConstDepsInTag sig (constTagOf hSig cid) cid :=
   Classical.choose_spec (existsConstDepsInTag (sigRankOf hSig) (sigRankLtOf hSig) cid)
 
 /-- Global semantic interpretation table for a well-formed pure-`WallMask.li` environment and
-    signature over `ZFCSet.{3}`. -/
-noncomputable def fullTables (env : DescIndEnv) (sig : DSig) (hSig : PureLiSigWf 3 env sig) :
+    signature over `ZFCSet.{5}`. -/
+noncomputable def fullTables (env : DescIndEnv) (sig : DSig) (hSig : PureLiSigWf 5 env sig) :
     SemTables where
   indFam := fun tag => (indTables env sig (sigRankOf hSig) (tag + 1)).indFam tag
   indVal := fun tag => (indTables env sig (sigRankOf hSig) (tag + 1)).indVal tag
@@ -1372,7 +1384,7 @@ private theorem constTablesPreservesPrevTagConsts {env : DescIndEnv} {sig : DSig
   · exact constTablesPreservesGe sig rank (indTables env sig rank (t + 1)) (t + 1) r cid (Nat.le_of_not_lt hlt)
 
 private theorem fullTablesAgreeStage {env : DescIndEnv} {sig : DSig}
-    (hSig : PureLiSigWf 3 env sig) (t : Nat) :
+    (hSig : PureLiSigWf 5 env sig) (t : Nat) :
     (∀ tag, tag < t →
       (allConstsAt sig (sigRankOf hSig) (indTables env sig (sigRankOf hSig) t) t).indFam tag = (fullTables env sig hSig).indFam tag ∧
       (allConstsAt sig (sigRankOf hSig) (indTables env sig (sigRankOf hSig) t) t).indVal tag = (fullTables env sig hSig).indVal tag ∧
@@ -1405,20 +1417,6 @@ private theorem indDescLevelsOkCongrVal {v₁ v₂ : Nat → Nat} (h : ∀ p, v�
   exact ⟨evalLevelCongrVal h d.resultLvl ▸ hok.1, htel d.params hok.2.1,
          htel d.indices hok.2.2.1, fun c hc f hf => hfld f (hok.2.2.2 c hc f hf)⟩
 
-private theorem tmSortsOkValCongrVal {v₁ v₂ : Nat → Nat} (h : ∀ p, v₁ p = v₂ p)
-    {bound : Nat} : ∀ {t : DTm}, tmSortsOkVal v₁ bound t → tmSortsOkVal v₂ bound t
-  | .var _, _ => trivial
-  | .sort l, h1 => by dsimp only [tmSortsOkVal] at h1 ⊢; rw [← evalLevelCongrVal h (.succ l)]; exact h1
-  | .const _ _, h1 => fun l hl => evalLevelCongrVal h l ▸ h1 l hl
-  | .ind _ _, h1 => fun l hl => evalLevelCongrVal h l ▸ h1 l hl
-  | .pi _ _, ⟨h1, h2⟩ => ⟨tmSortsOkValCongrVal h h1, tmSortsOkValCongrVal h h2⟩
-  | .lam _ _, ⟨h1, h2⟩ => ⟨tmSortsOkValCongrVal h h1, tmSortsOkValCongrVal h h2⟩
-  | .app _ _, ⟨h1, h2⟩ => ⟨tmSortsOkValCongrVal h h1, tmSortsOkValCongrVal h h2⟩
-  | .letBind _ _ _, ⟨h1, h2, h3⟩ => ⟨tmSortsOkValCongrVal h h1, tmSortsOkValCongrVal h h2, tmSortsOkValCongrVal h h3⟩
-  | .fix _ _, ⟨h1, h2⟩ => ⟨tmSortsOkValCongrVal h h1, tmSortsOkValCongrVal h h2⟩
-  | .ctor _ _ _, h1 => fun l hl => evalLevelCongrVal h l ▸ h1 l hl
-  | .recTm _ _, h1 => fun l hl => evalLevelCongrVal h l ▸ h1 l hl
-
 private theorem levelsLeValGetD {val : Nat → Nat} {bound : Nat} :
     ∀ (ls : List XingLevel), levelsLeVal val bound ls →
       ∀ p, p < ls.length → (ls.map (evalLevel val)).getD p 0 ≤ bound
@@ -1450,8 +1448,8 @@ private theorem ctorFieldsTypedGetRec {val : Nat → Nat} {bound : Nat}
     simpa [listTake, List.append_assoc] using hstep
 
 private theorem propFieldsSatPlainSat {T : SemTables} {val₀ : Nat → Nat} {d : IndDesc}
-    {pvals : List ZFCSet.{3}} {Q : ZFCSet.{3} → Prop} :
-    ∀ (pre fs : List DescField) (pv pvOut : List ZFCSet.{3}),
+    {pvals : List ZFCSet.{5}} {Q : ZFCSet.{5} → Prop} :
+    ∀ (pre fs : List DescField) (pv pvOut : List ZFCSet.{5}),
       pv.length = countPlainDescFields pre →
       SemCtxSat T val₀ (plainFieldsCtx pre (telCtx d.params [])) ((padPlainVals pre pv).reverse ++ pvals.reverse) →
       PropFieldsSat Q (descFieldsToShapes T val₀ pvals pre fs) pv pvOut →
@@ -1491,11 +1489,11 @@ private theorem propFieldsSatPlainSat {T : SemTables} {val₀ : Nat → Nat} {d 
     simpa [List.append_assoc] using hstep
 
 private theorem propIndPredValidIdx {T : SemTables} {lvlVals : List Nat} {d : IndDesc}
-    {pvals : List ZFCSet.{3}} (hpvals : ValidTel (semParamTel T lvlVals d) pvals)
+    {pvals : List ZFCSet.{5}} (hpvals : ValidTel (semParamTel T lvlVals d) pvals)
     (hRetValid : IndRetIndicesSemValid T lvlVals d)
-    {idx : ZFCSet.{3}} (hPred : PropIndPred (indDescToShape T lvlVals pvals d) idx) :
+    {idx : ZFCSet.{5}} (hPred : PropIndPred (indDescToShape T lvlVals pvals d) idx) :
     ∃ idxs, ValidTel (semIdxTel T lvlVals d pvals) idxs ∧ idx = zTuple idxs := by
-  let Q : ZFCSet.{3} → Prop := fun i => ∃ idxs, ValidTel (semIdxTel T lvlVals d pvals) idxs ∧ i = zTuple idxs
+  let Q : ZFCSet.{5} → Prop := fun i => ∃ idxs, ValidTel (semIdxTel T lvlVals d pvals) idxs ∧ i = zTuple idxs
   refine hPred Q ?_
   intro cShape hcShape pvOut hsat
   unfold indDescToShape at hcShape
@@ -1506,14 +1504,14 @@ private theorem propIndPredValidIdx {T : SemTables} {lvlVals : List Nat} {d : In
   simp only [List.nil_append] at hLen hCtxSat
   exact ⟨_, (hRetValid pvals hpvals c hcMem).2 pvOut hLen hCtxSat, rfl⟩
 
-private theorem zMinorTypeCongrCtor (fam : ZFCSet.{3} → ZFCSet.{3})
-    (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
-    (c : CtorShape) {ctor₁ ctor₂ : List ZFCSet.{3} → ZFCSet.{3}}
+private theorem zMinorTypeCongrCtor (fam : ZFCSet.{5} → ZFCSet.{5})
+    (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
+    (c : CtorShape) {ctor₁ ctor₂ : List ZFCSet.{5} → ZFCSet.{5}}
     (hCtor : ∀ args, CtorArgsValid fam c args → ctor₁ args = ctor₂ args) :
     zMinorType fam motive ctor₁ c = zMinorType fam motive ctor₂ c := by
   unfold zMinorType
-  have aux : ∀ (fs : List FieldShape) (pv allA : List ZFCSet.{3})
-      (r₁ r₂ : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}),
+  have aux : ∀ (fs : List FieldShape) (pv allA : List ZFCSet.{5})
+      (r₁ r₂ : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}),
       (∀ args, CtorFieldsValid fam fs pv args →
         r₁ (pv ++ extractPlainVals fs args) (allA ++ args) =
         r₂ (pv ++ extractPlainVals fs args) (allA ++ args)) →
@@ -1536,7 +1534,7 @@ private theorem zMinorTypeCongrCtor (fam : ZFCSet.{3} → ZFCSet.{3})
         exact ih pv (allA ++ [fn]) r₁ r₂ (fun args hargs => by
           have h1 := hr (fn :: args) ⟨hfn, hargs⟩
           simpa [extractPlainVals, List.append_assoc] using h1)
-  have auxIhs : ∀ (fs : List FieldShape) (pv args : List ZFCSet.{3}) (cod₁ cod₂ : ZFCSet.{3}),
+  have auxIhs : ∀ (fs : List FieldShape) (pv args : List ZFCSet.{5}) (cod₁ cod₂ : ZFCSet.{5}),
       cod₁ = cod₂ → zIhsPi motive fs pv args cod₁ = zIhsPi motive fs pv args cod₂ := by
     intro _ _ _ _ _ h; rw [h]
   refine aux c.fields [] [] _ _ (fun args hargs => ?_)
@@ -1545,8 +1543,8 @@ private theorem zMinorTypeCongrCtor (fam : ZFCSet.{3} → ZFCSet.{3})
   rw [hCtor args hargs]
 
 private theorem validTelSemMinorTelsGet (T : SemTables) (indLvlVals : List Nat) (tag : Nat)
-    (d : IndDesc) (pvals : List ZFCSet.{3}) (motiveVal : ZFCSet.{3}) :
-    ∀ (baseIdx : Nat) (cs : List CtorDesc) (minorVals : List ZFCSet.{3}),
+    (d : IndDesc) (pvals : List ZFCSet.{5}) (motiveVal : ZFCSet.{5}) :
+    ∀ (baseIdx : Nat) (cs : List CtorDesc) (minorVals : List ZFCSet.{5}),
       ValidTel (semMinorTels T indLvlVals tag d pvals motiveVal baseIdx cs) minorVals →
       ∀ (k : Nat) (c : CtorDesc), getCtorDesc cs k = some c →
         minorVals.getD k zEmpty ∈ semMinorDom T indLvlVals tag (baseIdx + k) d c pvals motiveVal := by
@@ -1564,7 +1562,7 @@ private theorem validTelSemMinorTelsGet (T : SemTables) (indLvlVals : List Nat) 
         simpa [Nat.add_zero] using hval.1
       | succ k' =>
         have hstep := ih (baseIdx + 1) ms (by
-          have aux : ∀ (ts : List (List ZFCSet.{3} → ZFCSet.{3})) (acc₁ acc₂ xs : List ZFCSet.{3}),
+          have aux : ∀ (ts : List (List ZFCSet.{5} → ZFCSet.{5})) (acc₁ acc₂ xs : List ZFCSet.{5}),
               (∀ f, f ∈ ts → ∀ a b, f a = f b) → ValidTelAux ts acc₁ xs → ValidTelAux ts acc₂ xs := by
             intro ts; induction ts with
             | nil => intro _ _ xs _ h; cases xs with | nil => exact trivial | cons _ _ => exact h.elim
@@ -1693,7 +1691,7 @@ private theorem semBuildIhsAgree {T₁ T₂ : SemTables} {tag univBound numIndic
       T₁.indFam t = T₂.indFam t ∧ T₁.indVal t = T₂.indVal t ∧
       T₁.ctorVal t = T₂.ctorVal t ∧ T₁.recVal t = T₂.recVal t)
     (hConst : ∀ cid, P cid → T₁.constVal cid = T₂.constVal cid)
-    (val₀ : Nat → Nat) (recPrefix : ZFCSet.{3}) (pvals allArgs : List ZFCSet.{3}) :
+    (val₀ : Nat → Nat) (recPrefix : ZFCSet.{5}) (pvals allArgs : List ZFCSet.{5}) :
     ∀ {depth : Nat} (j : Nat) (fs : List DescField),
       descFieldsWfBool tag univBound numIndices depth fs = true →
       (∀ cid, descFieldsMentionsConst cid fs = true → P cid) →
@@ -1713,15 +1711,15 @@ private theorem semBuildIhsAgree {T₁ T₂ : SemTables} {tag univBound numIndic
     unfold semBuildIhs
     refine congr2 List.cons ?_ (semBuildIhsAgree hInd hConst val₀ recPrefix pvals allArgs (j + 1) rest hrest
       (fun cid hc => hC cid (by change (descFieldMentionsConst cid (.recField binders retIndices) || descFieldsMentionsConst cid rest) = true; rw [hc, Bool.or_true])))
-    have hBs : (binders.map Prod.fst).map (fun ty (acc : List ZFCSet.{3}) =>
+    have hBs : (binders.map Prod.fst).map (fun ty (acc : List ZFCSet.{5}) =>
           semTm T₁ val₀ (acc.reverse ++ ((uTake j allArgs).reverse ++ pvals.reverse)) ty) =
-        (binders.map Prod.fst).map (fun ty (acc : List ZFCSet.{3}) =>
+        (binders.map Prod.fst).map (fun ty (acc : List ZFCSet.{5}) =>
           semTm T₂ val₀ (acc.reverse ++ ((uTake j allArgs).reverse ++ pvals.reverse)) ty) :=
       telAgreeSem hInd hConst val₀ hBindWf
         (fun cid hc => hC cid (by
           change ((telMentionsConst cid binders || tmListMentionsConst cid retIndices) || descFieldsMentionsConst cid rest) = true
           rw [hc]; rfl)) (fun acc => acc.reverse ++ ((uTake j allArgs).reverse ++ pvals.reverse))
-    have hRet : ∀ bvals : List ZFCSet.{3},
+    have hRet : ∀ bvals : List ZFCSet.{5},
         retIndices.map (semTm T₁ val₀ (bvals.reverse ++ ((uTake j allArgs).reverse ++ pvals.reverse))) =
         retIndices.map (semTm T₂ val₀ (bvals.reverse ++ ((uTake j allArgs).reverse ++ pvals.reverse))) := fun bvals =>
       tmListAgreeSem hInd hConst val₀ _ hRetInd
@@ -1742,7 +1740,7 @@ private theorem semMinorTelsAgree {T₁ T₂ : SemTables} {tag : Nat} {d : IndDe
     (hTagCtor : T₁.ctorVal tag = T₂.ctorVal tag)
     (hConst : ∀ cid, P cid → T₁.constVal cid = T₂.constVal cid)
     (hMent : ∀ cid, indDescMentionsConst cid d = true → P cid)
-    (indLvlVals : List Nat) (pvals : List ZFCSet.{3}) (motiveVal : ZFCSet.{3}) :
+    (indLvlVals : List Nat) (pvals : List ZFCSet.{5}) (motiveVal : ZFCSet.{5}) :
     ∀ (ci : Nat) (cs : List CtorDesc), (∀ c, c ∈ cs → c ∈ d.ctors) →
       semMinorTels T₁ indLvlVals tag d pvals motiveVal ci cs =
       semMinorTels T₂ indLvlVals tag d pvals motiveVal ci cs := by
@@ -1769,25 +1767,25 @@ private theorem semModelOkIndTransport {T₁ T₂ : SemTables} {env₁ : DescInd
       T₁.ctorVal t = T₂.ctorVal t ∧ T₁.recVal t = T₂.recVal t)
     (hConst : ∀ cid, P cid → T₁.constVal cid = T₂.constVal cid)
     (hMent : ∀ cid, indDescMentionsConst cid d = true → P cid) :
-    (∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+    (∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
       IndRetIndicesSemValid T₂ (lvls.map (evalLevel val)) d) ∧
-    (∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+    (∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
       ∀ pvals, ValidTel (semParamTel T₂ (lvls.map (evalLevel val)) d) pvals →
       ∀ idxs, ValidTel (semIdxTel T₂ (lvls.map (evalLevel val)) d pvals) idxs →
         zAppTel (T₂.indVal tag (lvls.map (evalLevel val))) (pvals ++ idxs) =
         T₂.indFam tag (lvls.map (evalLevel val)) pvals (zTuple idxs)) ∧
-    (∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+    (∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
       T₂.indVal tag (lvls.map (evalLevel val)) ∈ semTm T₂ val [] (indArity d lvls)) ∧
     (∀ val ci lvls c, getCtorDesc d.ctors ci = some c →
-      lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+      lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
       T₂.ctorVal tag ci (lvls.map (evalLevel val)) ∈ semTm T₂ val [] (ctorType tag d c lvls)) ∧
-    (∀ val recLvls, recLvls.length = recLevelArity d → RecInstLevelsOk val 3 d recLvls →
+    (∀ val recLvls, recLvls.length = recLevelArity d → RecInstLevelsOk val 5 d recLvls →
       T₂.recVal tag (recLvls.map (evalLevel val)) ∈ semTm T₂ val [] (recType tag d recLvls)) ∧
-    (∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+    (∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
       1 ≤ evalLevel (fun p => (lvls.map (evalLevel val)).getD p 0) d.resultLvl →
       ∀ pvals idx, zStar ∉ T₂.indFam tag (lvls.map (evalLevel val)) pvals idx) ∧
     (∀ val ci recLvls c, getCtorDesc d.ctors ci = some c →
-      recLvls.length = recLevelArity d → RecInstLevelsOk val 3 d recLvls →
+      recLvls.length = recLevelArity d → RecInstLevelsOk val 5 d recLvls →
       1 ≤ evalLevel (fun p => ((recIndLvls d recLvls).map (evalLevel val)).getD p 0) d.resultLvl →
       let indLvlVals := (recIndLvls d recLvls).map (evalLevel val)
       let recLvlVals := recLvls.map (evalLevel val)
@@ -1805,7 +1803,7 @@ private theorem semModelOkIndTransport {T₁ T₂ : SemTables} {env₁ : DescInd
           zAppTel (minorVals.getD ci zEmpty)
             (fieldVals ++ semBuildIhs T₂ val₀ recPrefix pvals fieldVals 0 c.fields)) ∧
     (∀ val ci recLvls c, getCtorDesc d.ctors ci = some c →
-      recLvls.length = recLevelArity d → RecInstLevelsOk val 3 d recLvls →
+      recLvls.length = recLevelArity d → RecInstLevelsOk val 5 d recLvls →
       evalLevel (fun p => ((recIndLvls d recLvls).map (evalLevel val)).getD p 0) d.resultLvl = 0 →
       1 ≤ evalLevel val (recMotiveLvl d recLvls) →
       let indLvlVals := (recIndLvls d recLvls).map (evalLevel val)
@@ -1856,7 +1854,7 @@ private theorem semModelOkIndTransport {T₁ T₂ : SemTables} {env₁ : DescInd
         | head => exact ⟨hc0, fun cid hc => hcm cid (by change (ctorDescMentionsConst cid c₀ || ctorsDescMentionsConst cid rest) = true; rw [hc]; rfl)⟩
         | tail _ hmr => exact ihc hrest (fun cid hc => hcm cid (by change (ctorDescMentionsConst cid c₀ || ctorsDescMentionsConst cid rest) = true; rw [hc, Bool.or_true])) c hmr
     exact aux d.ctors hwf.ctorsWf (fun cid hc => hMent cid (by unfold indDescMentionsConst; rw [hc, Bool.or_true]))
-  have hRetV : ∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+  have hRetV : ∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
       IndRetIndicesSemValid T₂ (lvls.map (evalLevel val)) d := by
     intro val lvls hlen hok
     have h1 := hM₁.indRetValid val tag lvls d hd₁ hlen hok
@@ -1921,7 +1919,7 @@ private theorem semModelOkIndTransport {T₁ T₂ : SemTables} {env₁ : DescInd
         ((padPlainVals c.fields plainAll).reverse ++ pvals.reverse) hRetInd hRetMent
       rw [← hI pvals, ← hRetEq]
       exact hRes
-  have hValApp : ∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+  have hValApp : ∀ val lvls, lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
       ∀ pvals, ValidTel (semParamTel T₂ (lvls.map (evalLevel val)) d) pvals →
       ∀ idxs, ValidTel (semIdxTel T₂ (lvls.map (evalLevel val)) d pvals) idxs →
         zAppTel (T₂.indVal tag (lvls.map (evalLevel val))) (pvals ++ idxs) =
@@ -2074,7 +2072,7 @@ private theorem semModelOkIndTransport {T₁ T₂ : SemTables} {env₁ : DescInd
 /-! ### Stage-by-Stage `SemModelOk` Proof (`indStepModelOk`, `constTablesModelOk`, `stageModelOk`, `fullTablesModelOk`) -/
 
 private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
-    (hEnv : PureLiEnvWf 3 env sig)
+    (hEnv : PureLiEnvWf 5 env sig)
     (t : Nat) {T₀ : SemTables}
     (hM₀ : SemModelOk T₀ (envBelow t env) (sigAtTag sig t)) :
     SemModelOk (indStep env T₀ t) (envBelow (t + 1) env) (sigAtTag sig t) := by
@@ -2099,7 +2097,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
       dsimp only [T₁, indStep, midT]; rw [hdt]
     have hwf : IndDescWf t d := hEnv.envWf t d hdt
     have hNoRec : indNoRecRef d = true := hEnv.noRecRef t d hdt
-    have hTyped : IndDescTypedVal 3 (envBelow t env) (sigAtTag sig t) d := hEnv.indTypedVal t d hdt
+    have hTyped : IndDescTypedVal 5 (envBelow t env) (sigAtTag sig t) d := hEnv.indTypedVal t d hdt
     have hIndLt : ∀ tag, tag < t →
         T₀.indFam tag = T₁.indFam tag ∧ T₀.indVal tag = T₁.indVal tag ∧
         T₀.ctorVal tag = T₁.ctorVal tag ∧ T₀.recVal tag = T₁.recVal tag := by
@@ -2140,7 +2138,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
           let resL := evalLevel val₀ d.resultLvl
           let S := indDescToShape T₀ lvlVals pvals d
           if resL = 0 then zPropIndFamily S idxTuple
-          else if h : 1 ≤ resL ∧ resL ≤ 3 then
+          else if h : 1 ≤ resL ∧ resL ≤ 5 then
             if hS : IndShapeSmall (zU resL) S then zTypeIndFamilyAt resL h S hS idxTuple else zEmpty
           else zEmpty := fun _ _ _ => by
       rw [hT1Eq]; simp [midT, indStepMid]
@@ -2155,7 +2153,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
           let val₀ : Nat → Nat := fun p => lvlVals.getD p 0
           let resL := evalLevel val₀ d.resultLvl
           if resL = 0 then zStar
-          else if h : 1 ≤ resL ∧ resL ≤ 3 then
+          else if h : 1 ≤ resL ∧ resL ≤ 5 then
             zLamTel (semParamTel T₀ lvlVals d) (fun pvals =>
               let S := indDescToShape T₀ lvlVals pvals d
               if hS : IndShapeSmall (zU resL) S then
@@ -2174,7 +2172,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
         intro j x h; cases j with
         | zero => rfl
         | succ j' => exact congrArg Nat.succ (ihx j' x h)
-    have hGetCtorMap : ∀ {β : Type 4} (f : CtorDesc → β) (xs : List CtorDesc) (k : Nat) (x : CtorDesc),
+    have hGetCtorMap : ∀ {β : Type 6} (f : CtorDesc → β) (xs : List CtorDesc) (k : Nat) (x : CtorDesc),
         getCtorDesc xs k = some x → ∀ (hk : k < (xs.map f).length), (xs.map f)[k] = f x := by
       intro β f xs; induction xs with
       | nil => intro _ _ h; cases h
@@ -2189,14 +2187,14 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
         intro k hk; cases k with
         | zero => exact ⟨x₀, rfl⟩
         | succ k' => exact ihx k' (Nat.lt_of_succ_lt_succ hk)
-    have hShapeSmall : ∀ val lvls, IndInstLevelsOk val 3 d lvls →
+    have hShapeSmall : ∀ val lvls, IndInstLevelsOk val 5 d lvls →
         let lvlVals := lvls.map (evalLevel val)
         let val₀ : Nat → Nat := fun p => lvlVals.getD p 0
         1 ≤ evalLevel val₀ d.resultLvl →
         ∀ pvals, ValidTel (semParamTel T₀ lvlVals d) pvals →
           IndShapeSmall (zU (evalLevel val₀ d.resultLvl)) (indDescToShape T₀ lvlVals pvals d) := by
       intro val lvls hok lvlVals val₀ hresPos pvals hpvals
-      have hDescOk : IndDescLevelsOk val₀ 3 d :=
+      have hDescOk : IndDescLevelsOk val₀ 5 d :=
         indDescLevelsOkCongrVal (levelAtGetD val lvls) (indInstLevelsOkToDesc hok)
       intro cShape hcShape
       unfold indDescToShape at hcShape
@@ -2209,12 +2207,12 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
       exact fieldsSmallOfTyped hM₀ hresPos [] c.fields [] rfl
         (by simpa [plainFieldsCtx, padPlainVals] using semCtxSatParamTel hpvals)
         ((hTyped val₀ hDescOk).2.2 c hcMem).1 hLeq
-    have hRetV0 : ∀ val lvls, IndInstLevelsOk val 3 d lvls →
+    have hRetV0 : ∀ val lvls, IndInstLevelsOk val 5 d lvls →
         IndRetIndicesSemValid T₀ (lvls.map (evalLevel val)) d := by
       intro val lvls hok
       let lvlVals := lvls.map (evalLevel val)
       let val₀ : Nat → Nat := fun p => lvlVals.getD p 0
-      have hDescOk : IndDescLevelsOk val₀ 3 d :=
+      have hDescOk : IndDescLevelsOk val₀ 5 d :=
         indDescLevelsOkCongrVal (levelAtGetD val lvls) (indInstLevelsOkToDesc hok)
       intro pvals hpvals c hcMem
       have hpLen : pvals.length = d.params.length := by
@@ -2249,7 +2247,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
           rfl hExtraLen hpLen hsat [] d.indices [] c.retIndices rfl rfl hwf.indicesWf
           ((hTyped val₀ hDescOk).2.2 c hcMem).2
         exact hres
-    have hRetV_t : ∀ val lvls, IndInstLevelsOk val 3 d lvls →
+    have hRetV_t : ∀ val lvls, IndInstLevelsOk val 5 d lvls →
         IndRetIndicesSemValid T₁ (lvls.map (evalLevel val)) d := by
       intro val lvls hok
       have h0 := hRetV0 val lvls hok
@@ -2342,7 +2340,15 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
             unfold sigAtTag at hty; dsimp only at hty; rw [if_pos hDeps] at hty; exact hty
           have hIndTy : tmIndsLt t ty = true := by
             cases hDeps with | mk _ h1 _ _ _ => exact h1 ty hty0
-          have hMem0 := hM₀.constMem val id ls ty hty hlen hwall hok
+          have hok0 : ConstInstLevelsOk val 5 (envBelow t env) (sigAtTag sig t) id ls :=
+            constInstLevelsOkAntimono
+              (fun tag' d' hd' => by
+                unfold envBelow at hd' ⊢
+                by_cases hlt : tag' < t
+                · rw [if_pos hlt] at hd'; rw [if_pos (Nat.lt_succ_of_lt hlt)]; exact hd'
+                · rw [if_neg hlt] at hd'; cases hd')
+              (fun _ _ h => h) (fun _ _ h => h) hok
+          have hMem0 := hM₀.constMem val id ls ty hty hlen hwall hok0
           rw [← hConstEq id]
           rw [semTmInstUniv] at hMem0 ⊢
           rw [← semTmAgree (fun p => evalLevel val (levelAt ls p)) []
@@ -2358,7 +2364,15 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
             unfold sigAtTag at hdef; dsimp only at hdef; rw [if_pos hDeps] at hdef; exact hdef
           have hIndBody : tmIndsLt t body = true := by
             cases hDeps with | mk _ _ _ h2 _ => exact h2 body hdef0
-          have hEq0 := hM₀.constDefEq val id ls ty body hty hdef hlen hwall hok
+          have hok0 : ConstInstLevelsOk val 5 (envBelow t env) (sigAtTag sig t) id ls :=
+            constInstLevelsOkAntimono
+              (fun tag' d' hd' => by
+                unfold envBelow at hd' ⊢
+                by_cases hlt : tag' < t
+                · rw [if_pos hlt] at hd'; rw [if_pos (Nat.lt_succ_of_lt hlt)]; exact hd'
+                · rw [if_neg hlt] at hd'; cases hd')
+              (fun _ _ h => h) (fun _ _ h => h) hok
+          have hEq0 := hM₀.constDefEq val id ls ty body hty hdef hlen hwall hok0
           rw [← hConstEq id]
           rw [semTmInstUniv] at hEq0 ⊢
           rw [← semTmAgree (fun p => evalLevel val (levelAt ls p)) []
@@ -2410,7 +2424,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
               let lvlVals := lvls.map (evalLevel val)
               let val₀ : Nat → Nat := fun p => lvlVals.getD p 0
               have ⟨hP, hI, _, _⟩ := hAgreeD lvlVals
-              have hDescOk : IndDescLevelsOk val₀ 3 d :=
+              have hDescOk : IndDescLevelsOk val₀ 5 d :=
                 indDescLevelsOkCongrVal (levelAtGetD val lvls) (indInstLevelsOkToDesc hok)
               rw [semTmIndArityEq, hT1IndVal, ← hP]
               refine zLamTel_mem_zPiTel _ (fun pvals hpvals => ?_)
@@ -2422,7 +2436,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
               · rw [if_pos hz, hz]; exact zPropIndFamily_mem_zPropU _ _
               · rw [if_neg hz]
                 have hpos : 1 ≤ evalLevel val₀ d.resultLvl := Nat.pos_of_ne_zero hz
-                have hbnd : 1 ≤ evalLevel val₀ d.resultLvl ∧ evalLevel val₀ d.resultLvl ≤ 3 :=
+                have hbnd : 1 ≤ evalLevel val₀ d.resultLvl ∧ evalLevel val₀ d.resultLvl ≤ 5 :=
                   ⟨hpos, hDescOk.1⟩
                 rw [dif_pos hbnd, dif_pos (hShapeSmall val lvls hok hpos pvals hpvals)]
                 exact zTypeInd_mem_zU _ hbnd _ _ _
@@ -2443,7 +2457,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
               have ⟨hP, _, hCtorS, _⟩ := hAgreeD lvlVals
               have hcMem := getCtorDescMem hc
               have hcNoRec := List.all_eq_true.mp hNoRec c hcMem
-              have hDescOk : IndDescLevelsOk val₀ 3 d :=
+              have hDescOk : IndDescLevelsOk val₀ 5 d :=
                 indDescLevelsOkCongrVal (levelAtGetD val lvls) (indInstLevelsOkToDesc hok)
               rw [semCtorTypeEq T₁ val t d c lvls hcMem hcNoRec (hRetV_t val lvls hok) (hValApp_t val lvls)]
               rw [hT1CtorVal, ← hP]
@@ -2470,7 +2484,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
                 exact zStar_mem_of_zPropU_inhabited hPiProp hLamMem
               · rw [if_neg hz]
                 have hpos : 1 ≤ evalLevel val₀ d.resultLvl := Nat.pos_of_ne_zero hz
-                have hbnd : 1 ≤ evalLevel val₀ d.resultLvl ∧ evalLevel val₀ d.resultLvl ≤ 3 := ⟨hpos, hDescOk.1⟩
+                have hbnd : 1 ≤ evalLevel val₀ d.resultLvl ∧ evalLevel val₀ d.resultLvl ≤ 5 := ⟨hpos, hDescOk.1⟩
                 rw [dif_pos hbnd]
                 refine zLamTel_mem_zPiTel _ (fun pvals hpvals => ?_)
                 have hS := hShapeSmall val lvls hok hpos pvals hpvals
@@ -2502,7 +2516,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
               let val₀ : Nat → Nat := fun p => indLvlVals.getD p 0
               have hIndLen := recIndLvlsLen d recLvls hlen
               have ⟨hP, hI, hCtorS, _⟩ := hAgreeD indLvlVals
-              have hDescOk : IndDescLevelsOk val₀ 3 d :=
+              have hDescOk : IndDescLevelsOk val₀ 5 d :=
                 indDescLevelsOkCongrVal (levelAtGetD val indLvls) (indInstLevelsOkToDesc hok.1)
               rw [semRecTypeEq T₁ val t d recLvls hwf hNoRec (hRetV_t val indLvls hok.1) (hValApp_t val indLvls)]
               rw [hT1RecVal]
@@ -2639,7 +2653,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
                       (zTuple idxs) maj (hFamEq ▸ hmaj)
               · rw [if_neg hz]
                 have hpos : 1 ≤ evalLevel val₀ d.resultLvl := Nat.pos_of_ne_zero hz
-                have hbnd : 1 ≤ evalLevel val₀ d.resultLvl ∧ evalLevel val₀ d.resultLvl ≤ 3 := ⟨hpos, hDescOk.1⟩
+                have hbnd : 1 ≤ evalLevel val₀ d.resultLvl ∧ evalLevel val₀ d.resultLvl ≤ 5 := ⟨hpos, hDescOk.1⟩
                 rw [dif_pos hbnd]
                 refine zLamTel_mem_zPiTel _ (fun pvals hpvals => ?_)
                 rw [hMidMot]
@@ -2698,10 +2712,10 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
               have hne0 : evalLevel (fun p => (lvls.map (evalLevel val)).getD p 0) d.resultLvl ≠ 0 :=
                 Nat.ne_of_gt hpos
               rw [if_neg hne0]
-              have hDescOk : IndDescLevelsOk (fun p => (lvls.map (evalLevel val)).getD p 0) 3 d :=
+              have hDescOk : IndDescLevelsOk (fun p => (lvls.map (evalLevel val)).getD p 0) 5 d :=
                 indDescLevelsOkCongrVal (levelAtGetD val lvls) (indInstLevelsOkToDesc hok)
               have hbnd : 1 ≤ evalLevel (fun p => (lvls.map (evalLevel val)).getD p 0) d.resultLvl ∧
-                  evalLevel (fun p => (lvls.map (evalLevel val)).getD p 0) d.resultLvl ≤ 3 := ⟨hpos, hDescOk.1⟩
+                  evalLevel (fun p => (lvls.map (evalLevel val)).getD p 0) d.resultLvl ≤ 5 := ⟨hpos, hDescOk.1⟩
               rw [dif_pos hbnd]
               by_cases hS : IndShapeSmall (zU (evalLevel (fun p => (lvls.map (evalLevel val)).getD p 0) d.resultLvl))
                   (indDescToShape T₀ (lvls.map (evalLevel val)) pvals d)
@@ -2729,10 +2743,10 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
               let val₀ : Nat → Nat := fun p => indLvlVals.getD p 0
               have ⟨hP, hI, hCtorS, _⟩ := hAgreeD indLvlVals
               have hpvals0 : ValidTel (semParamTel T₀ indLvlVals d) pvals := hP.symm ▸ hpvals
-              have hDescOk : IndDescLevelsOk val₀ 3 d :=
+              have hDescOk : IndDescLevelsOk val₀ 5 d :=
                 indDescLevelsOkCongrVal (levelAtGetD val indLvls) (indInstLevelsOkToDesc hok.1)
               have hne0 : evalLevel val₀ d.resultLvl ≠ 0 := Nat.ne_of_gt hpos
-              have hbnd : 1 ≤ evalLevel val₀ d.resultLvl ∧ evalLevel val₀ d.resultLvl ≤ 3 := ⟨hpos, hDescOk.1⟩
+              have hbnd : 1 ≤ evalLevel val₀ d.resultLvl ∧ evalLevel val₀ d.resultLvl ≤ 5 := ⟨hpos, hDescOk.1⟩
               let S := indDescToShape T₀ indLvlVals pvals d
               have hS := hShapeSmall val indLvls hok.1 hpos pvals hpvals0
               have hcMem := getCtorDescMem hc
@@ -2746,7 +2760,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
                   (S.ctors[(⟨ci, hciLt⟩ : Fin _)]) fieldVals := by
                 rw [hGet, ← hFamEq, hCtorS pvals c hcMem]; exact hfields
               have hfieldsLen : fieldVals.length = c.fields.length := by
-                have aux : ∀ (fam : ZFCSet.{3} → ZFCSet.{3}) (fs : List FieldShape) (pv args : List ZFCSet.{3}),
+                have aux : ∀ (fam : ZFCSet.{5} → ZFCSet.{5}) (fs : List FieldShape) (pv args : List ZFCSet.{5}),
                     CtorFieldsValid fam fs pv args → args.length = fs.length := by
                   intro fam fs; induction fs with
                   | nil => intro _ args h; cases args with | nil => rfl | cons _ _ => exact h.elim
@@ -2773,7 +2787,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
                 rw [hI pvals]
                 exact (hRetV_t val indLvls hok.1 pvals hpvals c hcMem).2
                   (extractPlainDescVals c.fields fieldVals) (extractPlainDescValsLen c.fields fieldVals hfieldsLen) hSatFull
-              have hRecPrefReduce : ∀ (idxs : List ZFCSet.{3}) (maj : ZFCSet.{3}),
+              have hRecPrefReduce : ∀ (idxs : List ZFCSet.{5}) (maj : ZFCSet.{5}),
                   ValidTel (semIdxTel T₀ indLvlVals d pvals) idxs →
                   maj ∈ zTypeIndFamilyAt (evalLevel val₀ d.resultLvl) hbnd S hS (zTuple idxs) →
                   zAppTel (zAppTel (T₁.recVal t recLvlVals) (pvals ++ [motiveVal] ++ minorVals)) (idxs ++ [maj]) =
@@ -2882,7 +2896,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
               let val₀ : Nat → Nat := fun p => indLvlVals.getD p 0
               have ⟨hP, hI, hCtorS, _⟩ := hAgreeD indLvlVals
               have hpvals0 : ValidTel (semParamTel T₀ indLvlVals d) pvals := hP.symm ▸ hpvals
-              have hDescOk : IndDescLevelsOk val₀ 3 d :=
+              have hDescOk : IndDescLevelsOk val₀ 5 d :=
                 indDescLevelsOkCongrVal (levelAtGetD val indLvls) (indInstLevelsOkToDesc hok.1)
               cases hLargeElimSplit val recLvls hres0 hmotPos with
               | inl hEmptyCtors => rw [hEmptyCtors] at hc; cases hc
@@ -2959,9 +2973,9 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
                     (fun acc => acc.reverse ++ (padPlainVals (listTake j c.fields)
                       (List.replicate (countPlainDescFields (listTake j c.fields)) zStar)).reverse ++ pvals.reverse)
                   have hGoalEq : List.map (fun B xs => B (List.replicate (countPlainDescFields (listTake j c.fields)) zStar) xs)
-                      ((bs.map Prod.fst).map (fun bTy (plainVals bvals : List ZFCSet.{3}) =>
+                      ((bs.map Prod.fst).map (fun bTy (plainVals bvals : List ZFCSet.{5}) =>
                         semTm T₀ val₀ (bvals.reverse ++ (padPlainVals (listTake j c.fields) plainVals).reverse ++ pvals.reverse) bTy)) =
-                      (bs.map Prod.fst).map (fun ty (acc : List ZFCSet.{3}) =>
+                      (bs.map Prod.fst).map (fun ty (acc : List ZFCSet.{5}) =>
                         semTm T₀ val₀ (acc.reverse ++ (padPlainVals (listTake j c.fields)
                           (List.replicate (countPlainDescFields (listTake j c.fields)) zStar)).reverse ++ pvals.reverse) ty) := by
                     simp only [List.map_map]; rfl
@@ -2994,7 +3008,7 @@ private theorem indStepModelOk {env : DescIndEnv} {sig : DSig}
 /-- Inner rank induction: `constTables sig (sigRankOf hSig) (indTables env sig (sigRankOf hSig) t) t r`
     is a sound semantic model for `(envBelow t env, sigBelowTagRank sig t (sigRankOf hSig) r)`. -/
 private theorem constTablesModelOk {env : DescIndEnv} {sig : DSig}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
     (t : Nat)
     (hBase : SemModelOk (indTables env sig (sigRankOf hSig) t) (envBelow t env) (sigBelowTagRank sig t (sigRankOf hSig) 0)) :
     ∀ r, SemModelOk (constTables sig (sigRankOf hSig) (indTables env sig (sigRankOf hSig) t) t r)
@@ -3045,7 +3059,7 @@ private theorem constTablesModelOk {env : DescIndEnv} {sig : DSig}
     have hConstStep : ∀ val id ls ty,
         (sigBelowTagRank sig t (sigRankOf hSig) (r + 1)).tyOf id = some ty →
         ls.length = sig.arity id → sig.wallOf id = WallMask.li →
-        ConstInstLevelsOk val 3 (sigBelowTagRank sig t (sigRankOf hSig) (r + 1)) id ls →
+        ConstInstLevelsOk val 5 (envBelow t env) (sigBelowTagRank sig t (sigRankOf hSig) (r + 1)) id ls →
         T_s.constVal id (ls.map (evalLevel val)) ∈ semTm T_s val [] (instUnivTm (levelAt ls) ty) ∧
         (∀ body, (sigBelowTagRank sig t (sigRankOf hSig) (r + 1)).defOf id = some body →
           T_s.constVal id (ls.map (evalLevel val)) = semTm T_s val [] (instUnivTm (levelAt ls) body)) := by
@@ -3057,19 +3071,29 @@ private theorem constTablesModelOk {env : DescIndEnv} {sig : DSig}
         · rw [if_neg hc] at hty; cases hty
       have hty0 : sig.tyOf id = some ty := by
         unfold sigBelowTagRank at hty; dsimp only at hty; rw [if_pos hCond] at hty; exact hty
+      have hSubR : (∀ i ty', (sigBelowTagRank sig t (sigRankOf hSig) r).tyOf i = some ty' →
+            (sigBelowTagRank sig t (sigRankOf hSig) (r + 1)).tyOf i = some ty') ∧
+          (∀ i b', (sigBelowTagRank sig t (sigRankOf hSig) r).defOf i = some b' →
+            (sigBelowTagRank sig t (sigRankOf hSig) (r + 1)).defOf i = some b') := by
+        refine ⟨fun i ty' h => ?_, fun i b' h => ?_⟩
+        · unfold sigBelowTagRank at h ⊢; dsimp only at h ⊢
+          by_cases hc : ConstDepsInTag sig t i ∧ (sigRankOf hSig) i < r
+          · rw [if_pos hc] at h; rw [if_pos ⟨hc.1, Nat.lt_succ_of_lt hc.2⟩]; exact h
+          · rw [if_neg hc] at h; cases h
+        · unfold sigBelowTagRank at h ⊢; dsimp only at h ⊢
+          by_cases hc : ConstDepsInTag sig t i ∧ (sigRankOf hSig) i < r
+          · rw [if_pos hc] at h; rw [if_pos ⟨hc.1, Nat.lt_succ_of_lt hc.2⟩]; exact h
+          · rw [if_neg hc] at h; cases h
       have hOkSig : ∀ body, sig.defOf id = some body →
-          tmSortsOkVal (fun p => evalLevel val (levelAt ls p)) 3 body := fun body hdef0 =>
+          TmInstOk (envBelow t env) (sigBelowTagRank sig t (sigRankOf hSig) (r + 1))
+            (fun p => evalLevel val (levelAt ls p)) 5 body := fun body hdef0 =>
         hok.2.2 body (by unfold sigBelowTagRank; dsimp only; rw [if_pos hCond]; exact hdef0)
       cases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hCond.2) with
       | inr hltR =>
         have htyR : (sigBelowTagRank sig t (sigRankOf hSig) r).tyOf id = some ty := by
           unfold sigBelowTagRank; dsimp only; rw [if_pos ⟨hCond.1, hltR⟩]; exact hty0
-        have hokR : ConstInstLevelsOk val 3 (sigBelowTagRank sig t (sigRankOf hSig) r) id ls := by
-          refine ⟨hok.1, fun ty' hty' => ?_, fun b' hb' => ?_⟩
-          · unfold sigBelowTagRank at hty'; dsimp only at hty'; rw [if_pos ⟨hCond.1, hltR⟩] at hty'
-            exact hok.2.1 ty' (by unfold sigBelowTagRank; dsimp only; rw [if_pos hCond]; exact hty')
-          · unfold sigBelowTagRank at hb'; dsimp only at hb'; rw [if_pos ⟨hCond.1, hltR⟩] at hb'
-            exact hok.2.2 b' (by unfold sigBelowTagRank; dsimp only; rw [if_pos hCond]; exact hb')
+        have hokR : ConstInstLevelsOk val 5 (envBelow t env) (sigBelowTagRank sig t (sigRankOf hSig) r) id ls :=
+          constInstLevelsOkAntimono (fun _ _ h => h) hSubR.1 hSubR.2 hok
         have hEqVal : T_s.constVal id = T_r.constVal id := (hConstNeR id (Nat.ne_of_lt hltR)).symm
         have hTyInd : tmIndsLt t ty = true := by
           cases hCond.1 with | mk _ h1 _ _ _ => exact h1 ty hty0
@@ -3124,8 +3148,8 @@ private theorem constTablesModelOk {env : DescIndEnv} {sig : DSig}
               Nat.ne_of_lt (hEqR ▸ (sigRankLtOf hSig) id ty (.inl hty0) c hc)))
         have hTypedBody := sigConstTypedOf hSig t id ty body hCond.1 hty0 hdef0 val₀
           (fun p hp => levelsLeValGetD ls hok.1 p (hlen.symm ▸ hp))
-          (tmSortsOkValCongrVal hsub (hok.2.1 ty hty))
-          (tmSortsOkValCongrVal hsub (hOkSig body hdef0))
+          (hEqR.symm ▸ tmInstOkAntimono (fun _ _ h => h) hSubR.1 hSubR.2 (tmInstOkCongrVal (hok.2.1 ty hty) hsub))
+          (hEqR.symm ▸ tmInstOkAntimono (fun _ _ h => h) hSubR.1 hSubR.2 (tmInstOkCongrVal (hOkSig body hdef0) hsub))
         rw [hEqR] at hTypedBody
         have hMemR : semTm T_r val₀ [] body ∈ semTm T_r val₀ [] ty :=
           semTypedMem (semSoundTy ih hTypedBody [] trivial)
@@ -3135,12 +3159,12 @@ private theorem constTablesModelOk {env : DescIndEnv} {sig : DSig}
         rw [hdef0] at hdef0'; cases Option.some.inj hdef0'
         exact hValAt.trans hBodyAgree
     refine
-      { constClosedTy := fun id ty hty => by
+      { constClosedTy := fun id ty hty _ => by
           unfold sigBelowTagRank at hty; dsimp only at hty
           by_cases hc : ConstDepsInTag sig t id ∧ (sigRankOf hSig) id < r + 1
           · rw [if_pos hc] at hty; exact hSig.sigWf.closedTy id ty hty
           · rw [if_neg hc] at hty; cases hty
-        constClosedDef := fun id body hdef => by
+        constClosedDef := fun id body hdef _ => by
           unfold sigBelowTagRank at hdef; dsimp only at hdef
           by_cases hc : ConstDepsInTag sig t id ∧ (sigRankOf hSig) id < r + 1
           · rw [if_pos hc] at hdef; exact hSig.sigWf.closedDef id body hdef
@@ -3176,7 +3200,7 @@ private theorem constTablesModelOk {env : DescIndEnv} {sig : DSig}
 
 /-- Lift `constTablesModelOk` across all ranks `r` to `allConstsAt`. -/
 private theorem allConstsAtModelOk {env : DescIndEnv} {sig : DSig}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
     (t : Nat)
     (hBase : SemModelOk (indTables env sig (sigRankOf hSig) t) (envBelow t env) (sigBelowTagRank sig t (sigRankOf hSig) 0)) :
     SemModelOk (allConstsAt sig (sigRankOf hSig) (indTables env sig (sigRankOf hSig) t) t) (envBelow t env) (sigAtTag sig t) := by
@@ -3216,12 +3240,12 @@ private theorem allConstsAtModelOk {env : DescIndEnv} {sig : DSig}
     have hd0 : env tag = some d := by unfold envBelow at hd; rw [if_pos hlt] at hd; exact hd
     exact ⟨fun _ _ => ⟨rfl, rfl, rfl, rfl⟩, hBaseConstTag tag hlt, hEnv.indConstDeps tag d hd0⟩
   refine
-    { constClosedTy := fun id ty hty => by
+    { constClosedTy := fun id ty hty _ => by
         unfold sigAtTag at hty; dsimp only at hty
         by_cases hc : ConstDepsInTag sig t id
         · rw [if_pos hc] at hty; exact hSig.sigWf.closedTy id ty hty
         · rw [if_neg hc] at hty; cases hty
-      constClosedDef := fun id body hdef => by
+      constClosedDef := fun id body hdef _ => by
         unfold sigAtTag at hdef; dsimp only at hdef
         by_cases hc : ConstDepsInTag sig t id
         · rw [if_pos hc] at hdef; exact hSig.sigWf.closedDef id body hdef
@@ -3237,12 +3261,18 @@ private theorem allConstsAtModelOk {env : DescIndEnv} {sig : DSig}
         let r := (sigRankOf hSig) id + 1
         have htyR : (sigBelowTagRank sig t (sigRankOf hSig) r).tyOf id = some ty := by
           unfold sigBelowTagRank; dsimp only; rw [if_pos ⟨hDeps, Nat.lt_succ_self _⟩]; exact hty0
-        have hokR : ConstInstLevelsOk val 3 (sigBelowTagRank sig t (sigRankOf hSig) r) id ls := by
-          refine ⟨hok.1, fun ty' hty' => ?_, fun b' hb' => ?_⟩
-          · unfold sigBelowTagRank at hty'; dsimp only at hty'; rw [if_pos ⟨hDeps, Nat.lt_succ_self _⟩] at hty'
-            exact hok.2.1 ty' (by unfold sigAtTag; dsimp only; rw [if_pos hDeps]; exact hty')
-          · unfold sigBelowTagRank at hb'; dsimp only at hb'; rw [if_pos ⟨hDeps, Nat.lt_succ_self _⟩] at hb'
-            exact hok.2.2 b' (by unfold sigAtTag; dsimp only; rw [if_pos hDeps]; exact hb')
+        have hokR : ConstInstLevelsOk val 5 (envBelow t env) (sigBelowTagRank sig t (sigRankOf hSig) r) id ls :=
+          constInstLevelsOkAntimono (fun _ _ h => h)
+            (fun i ty' h => by
+              unfold sigBelowTagRank at h; dsimp only at h
+              by_cases hc : ConstDepsInTag sig t i ∧ (sigRankOf hSig) i < r
+              · rw [if_pos hc] at h; unfold sigAtTag; dsimp only; rw [if_pos hc.1]; exact h
+              · rw [if_neg hc] at h; cases h)
+            (fun i b' h => by
+              unfold sigBelowTagRank at h; dsimp only at h
+              by_cases hc : ConstDepsInTag sig t i ∧ (sigRankOf hSig) i < r
+              · rw [if_pos hc] at h; unfold sigAtTag; dsimp only; rw [if_pos hc.1]; exact h
+              · rw [if_neg hc] at h; cases h) hok
         have hMemR := (hRankOk r).constMem val id ls ty htyR hlen hwall hokR
         have hTyInd : tmIndsLt t ty = true := by cases hDeps with | mk _ h1 _ _ _ => exact h1 ty hty0
         have hTyAgree : semTm (constTables sig (sigRankOf hSig) baseT t r) val [] (instUnivTm (levelAt ls) ty) =
@@ -3268,12 +3298,18 @@ private theorem allConstsAtModelOk {env : DescIndEnv} {sig : DSig}
           unfold sigBelowTagRank; dsimp only; rw [if_pos ⟨hDeps, Nat.lt_succ_self _⟩]; exact hty0
         have hdefR : (sigBelowTagRank sig t (sigRankOf hSig) r).defOf id = some body := by
           unfold sigBelowTagRank; dsimp only; rw [if_pos ⟨hDeps, Nat.lt_succ_self _⟩]; exact hdef0
-        have hokR : ConstInstLevelsOk val 3 (sigBelowTagRank sig t (sigRankOf hSig) r) id ls := by
-          refine ⟨hok.1, fun ty' hty' => ?_, fun b' hb' => ?_⟩
-          · unfold sigBelowTagRank at hty'; dsimp only at hty'; rw [if_pos ⟨hDeps, Nat.lt_succ_self _⟩] at hty'
-            exact hok.2.1 ty' (by unfold sigAtTag; dsimp only; rw [if_pos hDeps]; exact hty')
-          · unfold sigBelowTagRank at hb'; dsimp only at hb'; rw [if_pos ⟨hDeps, Nat.lt_succ_self _⟩] at hb'
-            exact hok.2.2 b' (by unfold sigAtTag; dsimp only; rw [if_pos hDeps]; exact hb')
+        have hokR : ConstInstLevelsOk val 5 (envBelow t env) (sigBelowTagRank sig t (sigRankOf hSig) r) id ls :=
+          constInstLevelsOkAntimono (fun _ _ h => h)
+            (fun i ty' h => by
+              unfold sigBelowTagRank at h; dsimp only at h
+              by_cases hc : ConstDepsInTag sig t i ∧ (sigRankOf hSig) i < r
+              · rw [if_pos hc] at h; unfold sigAtTag; dsimp only; rw [if_pos hc.1]; exact h
+              · rw [if_neg hc] at h; cases h)
+            (fun i b' h => by
+              unfold sigBelowTagRank at h; dsimp only at h
+              by_cases hc : ConstDepsInTag sig t i ∧ (sigRankOf hSig) i < r
+              · rw [if_pos hc] at h; unfold sigAtTag; dsimp only; rw [if_pos hc.1]; exact h
+              · rw [if_neg hc] at h; cases h) hok
         have hEqR := (hRankOk r).constDefEq val id ls ty body htyR hdefR hlen hwall hokR
         have hBodyInd : tmIndsLt t body = true := by cases hDeps with | mk _ _ _ h2 _ => exact h2 body hdef0
         have hBodyAgree : semTm (constTables sig (sigRankOf hSig) baseT t r) val [] (instUnivTm (levelAt ls) body) =
@@ -3313,7 +3349,7 @@ private theorem allConstsAtModelOk {env : DescIndEnv} {sig : DSig}
 
 /-- Outer tag induction: every stage `t` produces a sound model for `(envBelow t env, sigAtTag sig t)`. -/
 private theorem stageModelOk {env : DescIndEnv} {sig : DSig}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig) :
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig) :
     ∀ t, SemModelOk (allConstsAt sig (sigRankOf hSig) (indTables env sig (sigRankOf hSig) t) t)
       (envBelow t env) (sigAtTag sig t) := by
   intro t
@@ -3321,8 +3357,8 @@ private theorem stageModelOk {env : DescIndEnv} {sig : DSig}
   | zero =>
     apply allConstsAtModelOk hEnv hSig 0
     refine
-      { constClosedTy := fun _ _ h => by simp [sigBelowTagRank] at h
-        constClosedDef := fun _ _ h => by simp [sigBelowTagRank] at h
+      { constClosedTy := fun _ _ h _ => by simp [sigBelowTagRank] at h
+        constClosedDef := fun _ _ h _ => by simp [sigBelowTagRank] at h
         constMem := fun _ _ _ _ h => by simp [sigBelowTagRank] at h
         constDefEq := fun _ _ _ _ _ h => by simp [sigBelowTagRank] at h
         indWf := fun _ _ h => by simp [envBelow] at h
@@ -3339,8 +3375,8 @@ private theorem stageModelOk {env : DescIndEnv} {sig : DSig}
     have hStep := indStepModelOk hEnv t ih
     apply allConstsAtModelOk hEnv hSig (t + 1)
     exact
-      { constClosedTy := fun _ _ h => by simp [sigBelowTagRank] at h
-        constClosedDef := fun _ _ h => by simp [sigBelowTagRank] at h
+      { constClosedTy := fun _ _ h _ => by simp [sigBelowTagRank] at h
+        constClosedDef := fun _ _ h _ => by simp [sigBelowTagRank] at h
         constMem := fun _ _ _ _ h => by simp [sigBelowTagRank] at h
         constDefEq := fun _ _ _ _ _ h => by simp [sigBelowTagRank] at h
         indWf := hStep.indWf
@@ -3357,7 +3393,7 @@ private theorem stageModelOk {env : DescIndEnv} {sig : DSig}
 /-- Global semantic model theorem: `fullTables env sig hSig` satisfies `SemModelOk` for the
     entire well-formed pure-`WallMask.li` environment `env` and signature `sig`. -/
 theorem fullTablesModelOk {env : DescIndEnv} {sig : DSig}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig) :
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig) :
     SemModelOk (fullTables env sig hSig) env sig := by
   have hStage := stageModelOk hEnv hSig
   have hTransInd : ∀ tag d, env tag = some d →
@@ -3377,17 +3413,30 @@ theorem fullTablesModelOk {env : DescIndEnv} {sig : DSig}
      (fullTablesAgreeStage hSig (tag + 1)).2,
      fun cid hc => constDepsInTagMono (Nat.le_succ tag) (hEnv.indConstDeps tag d hd cid hc)⟩
   refine
-    { constClosedTy := hSig.sigWf.closedTy
-      constClosedDef := hSig.sigWf.closedDef
+    { constClosedTy := fun id ty hty _ => hSig.sigWf.closedTy id ty hty
+      constClosedDef := fun id body hdef _ => hSig.sigWf.closedDef id body hdef
       constMem := fun val id ls ty hty hlen hwall hok => by
         let t := constTagOf hSig id
         have hDeps : ConstDepsInTag sig t id := constTagOfSpec hSig id
         have htyT : (sigAtTag sig t).tyOf id = some ty := by
           unfold sigAtTag; dsimp only; rw [if_pos hDeps]; exact hty
-        have hokT : ConstInstLevelsOk val 3 (sigAtTag sig t) id ls := by
-          refine ⟨hok.1, fun ty' hty' => ?_, fun b' hb' => ?_⟩
-          · unfold sigAtTag at hty'; dsimp only at hty'; rw [if_pos hDeps] at hty'; exact hok.2.1 ty' hty'
-          · unfold sigAtTag at hb'; dsimp only at hb'; rw [if_pos hDeps] at hb'; exact hok.2.2 b' hb'
+        have hokT : ConstInstLevelsOk val 5 (envBelow t env) (sigAtTag sig t) id ls :=
+          constInstLevelsOkAntimono
+            (fun tag' d' hd' => by
+              unfold envBelow at hd'
+              by_cases hc : tag' < t
+              · rw [if_pos hc] at hd'; exact hd'
+              · rw [if_neg hc] at hd'; cases hd')
+            (fun i ty' h => by
+              unfold sigAtTag at h; dsimp only at h
+              by_cases hc : ConstDepsInTag sig t i
+              · rw [if_pos hc] at h; exact h
+              · rw [if_neg hc] at h; cases h)
+            (fun i b' h => by
+              unfold sigAtTag at h; dsimp only at h
+              by_cases hc : ConstDepsInTag sig t i
+              · rw [if_pos hc] at h; exact h
+              · rw [if_neg hc] at h; cases h) hok
         have hMemT := (hStage t).constMem val id ls ty htyT hlen hwall hokT
         have hTyDeps : tmIndsLt t ty = true ∧ ∀ c, tmMentionsConst c ty = true → ConstDepsInTag sig t c := by
           cases hDeps with | mk _ h1 h2 _ _ => exact ⟨h1 ty hty, h2 ty hty⟩
@@ -3406,10 +3455,23 @@ theorem fullTablesModelOk {env : DescIndEnv} {sig : DSig}
           unfold sigAtTag; dsimp only; rw [if_pos hDeps]; exact hty
         have hdefT : (sigAtTag sig t).defOf id = some body := by
           unfold sigAtTag; dsimp only; rw [if_pos hDeps]; exact hdef
-        have hokT : ConstInstLevelsOk val 3 (sigAtTag sig t) id ls := by
-          refine ⟨hok.1, fun ty' hty' => ?_, fun b' hb' => ?_⟩
-          · unfold sigAtTag at hty'; dsimp only at hty'; rw [if_pos hDeps] at hty'; exact hok.2.1 ty' hty'
-          · unfold sigAtTag at hb'; dsimp only at hb'; rw [if_pos hDeps] at hb'; exact hok.2.2 b' hb'
+        have hokT : ConstInstLevelsOk val 5 (envBelow t env) (sigAtTag sig t) id ls :=
+          constInstLevelsOkAntimono
+            (fun tag' d' hd' => by
+              unfold envBelow at hd'
+              by_cases hc : tag' < t
+              · rw [if_pos hc] at hd'; exact hd'
+              · rw [if_neg hc] at hd'; cases hd')
+            (fun i ty' h => by
+              unfold sigAtTag at h; dsimp only at h
+              by_cases hc : ConstDepsInTag sig t i
+              · rw [if_pos hc] at h; exact h
+              · rw [if_neg hc] at h; cases h)
+            (fun i b' h => by
+              unfold sigAtTag at h; dsimp only at h
+              by_cases hc : ConstDepsInTag sig t i
+              · rw [if_pos hc] at h; exact h
+              · rw [if_neg hc] at h; cases h) hok
         have hEqT := (hStage t).constDefEq val id ls ty body htyT hdefT hlen hwall hokT
         have hBodyDeps : tmIndsLt t body = true ∧ ∀ c, tmMentionsConst c body = true → ConstDepsInTag sig t c := by
           cases hDeps with | mk _ _ _ h1 h2 => exact ⟨h1 body hdef, h2 body hdef⟩
@@ -3450,12 +3512,12 @@ theorem fullTablesModelOk {env : DescIndEnv} {sig : DSig}
 
 /-- Semantic emptiness of `descFalse` in `fullTables`: `semTm (fullTables env sig hSig) val [] (.ind emptyTag []) = zEmpty`. -/
 theorem semTmDescFalseEmpty {env : DescIndEnv} {sig : DSig}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
     {emptyTag : Nat} (hFalse : env emptyTag = some descFalse) (val : Nat → Nat) :
     semTm (fullTables env sig hSig) val [] (.ind emptyTag []) = zEmpty := by
   have hM := fullTablesModelOk hEnv hSig
   have hApp := hM.indValApply val emptyTag [] descFalse hFalse rfl
-    (by unfold IndInstLevelsOk; dsimp only; exact And.intro (fun _ h => nomatch h) (And.intro (Nat.zero_le 3) (And.intro trivial (And.intro trivial (fun _ hc => nomatch hc)))))
+    (by unfold IndInstLevelsOk; dsimp only; exact And.intro (fun _ h => nomatch h) (And.intro (Nat.zero_le 5) (And.intro trivial (And.intro trivial (fun _ hc => nomatch hc)))))
     [] trivial [] trivial
   change (fullTables env sig hSig).indVal emptyTag [] =
     (fullTables env sig hSig).indFam emptyTag [] [] (zTuple []) at hApp
@@ -3469,12 +3531,12 @@ theorem semTmDescFalseEmpty {env : DescIndEnv} {sig : DSig}
   exact zPropEmpty_eq_empty _ rfl (zTuple [])
 
 /-- **Theorem 1 (`xingPureLiConsistent`)**: Relative consistency of the pure-`WallMask.li`,
-    bounded-universe (`Sort 0..3`) fragment (`DHasTypeBound 3`, evaluating free universe parameters
-    at `0`) under `PureLiEnvWf 3` and `PureLiSigWf 3`: no closed term inhabits `descFalse`. -/
+    bounded-universe (`Sort 0..5`) fragment (`DHasTypeBound 5`, evaluating free universe parameters
+    at `0`) under `PureLiEnvWf 5` and `PureLiSigWf 5`: no closed term inhabits `descFalse`. -/
 theorem xingPureLiConsistent {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
     (hFalse : env emptyTag = some descFalse) :
-    ¬ ∃ t, DHasTypeBound 3 env sig WallMask.li [] t (.ind emptyTag []) := by
+    ¬ ∃ t, DHasTypeBound 5 env sig WallMask.li [] t (.ind emptyTag []) := by
   intro ⟨t, ht⟩
   have hM := fullTablesModelOk hEnv hSig
   have hMem : semTm (fullTables env sig hSig) (fun _ => 0) [] t ∈
@@ -3482,5 +3544,152 @@ theorem xingPureLiConsistent {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
     semTypedMem (semSoundTy hM ht [] trivial)
   rw [semTmDescFalseEmpty hEnv hSig hFalse] at hMem
   exact zNotMemEmpty _ hMem
+
+/-! ### 6.4 Mixed-Signature `WallMask.li` Zero-Pollution (Declarative) -/
+
+/-- Restrict any mixed-wall signature `sig` to its pure-`WallMask.li` declarations
+    (erasing all `xing`/`ming`/`yun` axioms and `fix`-using definitions). -/
+def sigFilterLi (sig : DSig) : DSig where
+  arity := sig.arity
+  tyOf := fun id => if wallLeBool (sig.wallOf id) WallMask.li then sig.tyOf id else none
+  defOf := fun id => if wallLeBool (sig.wallOf id) WallMask.li then sig.defOf id else none
+  isHidden := sig.isHidden
+  wallOf := fun _ => WallMask.li
+
+private theorem sigFilterLiTySub (sig : DSig) :
+    ∀ id ty, (sigFilterLi sig).tyOf id = some ty → sig.tyOf id = some ty := by
+  intro id ty h; unfold sigFilterLi at h; dsimp only at h
+  by_cases hc : wallLeBool (sig.wallOf id) WallMask.li = true
+  · rw [if_pos hc] at h; exact h
+  · rw [if_neg hc] at h; cases h
+
+private theorem sigFilterLiDefSub (sig : DSig) :
+    ∀ id body, (sigFilterLi sig).defOf id = some body → sig.defOf id = some body := by
+  intro id body h; unfold sigFilterLi at h; dsimp only at h
+  by_cases hc : wallLeBool (sig.wallOf id) WallMask.li = true
+  · rw [if_pos hc] at h; exact h
+  · rw [if_neg hc] at h; cases h
+
+private theorem wallLeBoolOfWallLeLi {w : WallMask} (hw : wallLe w WallMask.li) :
+    wallLeBool w WallMask.li = true := by
+  have hEq : w = WallMask.li := wallLeAntisymm hw (wallLeLi w)
+  subst hEq; rfl
+
+private theorem sigFilterLiUnfoldOf {sig : DSig} {id : Nat} {body : DTm}
+    (hw : wallLe (sig.wallOf id) WallMask.li) (hu : sig.unfoldOf id = some body) :
+    (sigFilterLi sig).unfoldOf id = some body := by
+  unfold DSig.unfoldOf at hu ⊢
+  unfold sigFilterLi; dsimp only
+  rw [if_pos (wallLeBoolOfWallLeLi hw)]
+  exact hu
+
+mutual
+  /-- Declarative mixed-signature zero-pollution: any `WallMask.li` derivation over an arbitrary
+      mixed-wall signature `sig` (even one containing `xing`/`ming`/`yun` axioms or `fix`-bodies)
+      replays verbatim over the pure-`li` projection `sigFilterLi sig`. -/
+  theorem dHasTypeValSigFilterLi {val : Nat → Nat} {bound : Nat} {env : DescIndEnv}
+      {sig : DSig} {Γ : List DCtxEntry} {t T : DTm} :
+      DHasTypeVal val bound env sig WallMask.li Γ t T →
+      DHasTypeVal val bound env (sigFilterLi sig) WallMask.li Γ t T
+    | .var hk => .var hk
+    | .sort l hl => .sort l hl
+    | .const id ls ty hty hlen hw hok =>
+      .const id ls ty
+        (by unfold sigFilterLi; dsimp only; rw [if_pos (wallLeBoolOfWallLeLi hw)]; exact hty)
+        hlen (wallLeRefl WallMask.li)
+        (constInstLevelsOkAntimono (fun _ _ h => h) (sigFilterLiTySub sig) (sigFilterLiDefSub sig) hok)
+    | .ind tag lvls d hd hlen hok => .ind tag lvls d hd hlen hok
+    | .pi hA hB hl1 hl2 => .pi (dHasTypeValSigFilterLi hA) (dHasTypeValSigFilterLi hB) hl1 hl2
+    | .lam hA hb => .lam (dHasTypeValSigFilterLi hA) (dHasTypeValSigFilterLi hb)
+    | .app hf ha => .app (dHasTypeValSigFilterLi hf) (dHasTypeValSigFilterLi ha)
+    | .letBind hty hv hb =>
+      .letBind (dHasTypeValSigFilterLi hty) (dHasTypeValSigFilterLi hv) (dHasTypeValSigFilterLi hb)
+    | .fix hyun _ _ => Bool.noConfusion hyun
+    | .ctor tag ci lvls d c hd hc hlen hok => .ctor tag ci lvls d c hd hc hlen hok
+    | .recTm tag recLvls d hd hlen hok => .recTm tag recLvls d hd hlen hok
+    | .conv ht hB hEq =>
+      .conv (dHasTypeValSigFilterLi ht) (dHasTypeValSigFilterLi hB) (deqTmValSigFilterLi hEq)
+
+  theorem deqTmValSigFilterLi {val : Nat → Nat} {bound : Nat} {env : DescIndEnv}
+      {sig : DSig} {Γ : List DCtxEntry} {t u T : DTm} :
+      DEqTmVal val bound env sig WallMask.li Γ t u T →
+      DEqTmVal val bound env (sigFilterLi sig) WallMask.li Γ t u T
+    | .refl ht => .refl (dHasTypeValSigFilterLi ht)
+    | .symm h => .symm (deqTmValSigFilterLi h)
+    | .trans h1 h2 => .trans (deqTmValSigFilterLi h1) (deqTmValSigFilterLi h2)
+    | .conv h hB hEq =>
+      .conv (deqTmValSigFilterLi h) (dHasTypeValSigFilterLi hB) (deqTmValSigFilterLi hEq)
+    | .beta hA hb ha =>
+      .beta (dHasTypeValSigFilterLi hA) (dHasTypeValSigFilterLi hb) (dHasTypeValSigFilterLi ha)
+    | .zeta hty hv hb =>
+      .zeta (dHasTypeValSigFilterLi hty) (dHasTypeValSigFilterLi hv) (dHasTypeValSigFilterLi hb)
+    | .deltaLocal hk hv => .deltaLocal hk hv
+    | .deltaConst id ls ty body hty hu hlen hw hok =>
+      .deltaConst id ls ty body
+        (by unfold sigFilterLi; dsimp only; rw [if_pos (wallLeBoolOfWallLeLi hw)]; exact hty)
+        (sigFilterLiUnfoldOf hw hu) hlen (wallLeRefl WallMask.li)
+        (constInstLevelsOkAntimono (fun _ _ h => h) (sigFilterLiTySub sig) (sigFilterLiDefSub sig) hok)
+    | .iota tag ci d c recLvls params motive minors fields hd hc hr hp hm hf hok hL hR =>
+      .iota tag ci d c recLvls params motive minors fields hd hc hr hp hm hf hok
+        (dHasTypeValSigFilterLi hL) (dHasTypeValSigFilterLi hR)
+    | .eta hA hf => .eta (dHasTypeValSigFilterLi hA) (dHasTypeValSigFilterLi hf)
+    | .sortLvl hl hbl => .sortLvl hl hbl
+    | .constLvl id ty hty hlen hl hw hok =>
+      .constLvl id ty
+        (by unfold sigFilterLi; dsimp only; rw [if_pos (wallLeBoolOfWallLeLi hw)]; exact hty)
+        hlen hl (wallLeRefl WallMask.li)
+        (constInstLevelsOkAntimono (fun _ _ h => h) (sigFilterLiTySub sig) (sigFilterLiDefSub sig) hok)
+    | .indLvl tag d hd hlen hl hok => .indLvl tag d hd hlen hl hok
+    | .ctorLvl tag ci d c hd hc hlen hl hok => .ctorLvl tag ci d c hd hc hlen hl hok
+    | .recLvl tag d hd hlen hl hok => .recLvl tag d hd hlen hl hok
+    | .piCong h1 h2 hl1 hl2 =>
+      .piCong (deqTmValSigFilterLi h1) (deqTmValSigFilterLi h2) hl1 hl2
+    | .lamCong hA h1 h2 =>
+      .lamCong (dHasTypeValSigFilterLi hA) (deqTmValSigFilterLi h1) (deqTmValSigFilterLi h2)
+    | .appCong h1 h2 => .appCong (deqTmValSigFilterLi h1) (deqTmValSigFilterLi h2)
+    | .letCong hty h1 h2 h3 =>
+      .letCong (dHasTypeValSigFilterLi hty) (deqTmValSigFilterLi h1)
+        (deqTmValSigFilterLi h2) (deqTmValSigFilterLi h3)
+    | .fixCong hyun _ _ _ => Bool.noConfusion hyun
+end
+
+/-- Any semantic model for `(env, sigFilterLi sig)` automatically satisfies `SemModelOk` for the
+    full mixed-wall signature `sig` (because `SemModelOk` only interprets `WallMask.li` constants). -/
+theorem semModelOkOfSigFilterLi {T : SemTables} {env : DescIndEnv} {sig : DSig}
+    (hM : SemModelOk T env (sigFilterLi sig)) : SemModelOk T env sig where
+  constClosedTy := fun id ty hty hwl =>
+    hM.constClosedTy id ty (by unfold sigFilterLi; dsimp only; rw [hwl]; exact hty) rfl
+  constClosedDef := fun id body hdef hwl =>
+    hM.constClosedDef id body (by unfold sigFilterLi; dsimp only; rw [hwl]; exact hdef) rfl
+  constMem := fun val id ls ty hty hlen hwl hok =>
+    hM.constMem val id ls ty (by unfold sigFilterLi; dsimp only; rw [hwl]; exact hty) hlen rfl
+      (constInstLevelsOkAntimono (fun _ _ h => h) (sigFilterLiTySub sig) (sigFilterLiDefSub sig) hok)
+  constDefEq := fun val id ls ty body hty hdef hlen hwl hok =>
+    hM.constDefEq val id ls ty body
+      (by unfold sigFilterLi; dsimp only; rw [hwl]; exact hty)
+      (by unfold sigFilterLi; dsimp only; rw [hwl]; exact hdef) hlen rfl
+      (constInstLevelsOkAntimono (fun _ _ h => h) (sigFilterLiTySub sig) (sigFilterLiDefSub sig) hok)
+  indWf := hM.indWf
+  indNoRec := hM.indNoRec
+  indRetValid := hM.indRetValid
+  indValApply := hM.indValApply
+  indMem := hM.indMem
+  ctorMem := hM.ctorMem
+  recMem := hM.recMem
+  indStarFree := hM.indStarFree
+  indIotaType := hM.indIotaType
+  indIotaPropLarge := hM.indIotaPropLarge
+
+/-- **Mixed-Signature Zero-Pollution Theorem 1 (`xingPureLiMixedConsistent`)**:
+    Even when a global signature `sig` contains arbitrary `xing`/`ming`/`yun` axioms (including an
+    uninhabited `False` axiom or `fix`-body declared above `WallMask.li`), no closed `WallMask.li`
+    term can inhabit `descFalse` provided the `WallMask.li` projection `sigFilterLi sig` is
+    well-formed. -/
+theorem xingPureLiMixedConsistent {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
+    (hEnv : PureLiEnvWf 5 env (sigFilterLi sig)) (hSig : PureLiSigWf 5 env (sigFilterLi sig))
+    (hFalse : env emptyTag = some descFalse) :
+    ¬ ∃ t, DHasTypeBound 5 env sig WallMask.li [] t (.ind emptyTag []) := by
+  intro ⟨t, ht⟩
+  exact xingPureLiConsistent hEnv hSig hFalse ⟨t, dHasTypeValSigFilterLi ht⟩
 
 end Dao.Analysis.Logic.XingConsistency.StratifiedModel

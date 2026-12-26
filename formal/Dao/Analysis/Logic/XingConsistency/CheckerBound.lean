@@ -3,9 +3,9 @@ import Dao.Analysis.Logic.XingConsistency.StratifiedModel
 /-!
 # Universe-Bounded Fuel Checker Consistency for Xing
 
-**Main theorem.** `xingCheckerBoundConsistent`: The universe-bounded fuel checker `dCheckFuelBound 3` rejects every closed term at `descFalse` for all fuel budgets over any `PureLiEnvWf 3` and `PureLiSigWf 3`.
+**Main theorem.** `xingCheckerBoundConsistent`: The universe-bounded fuel checker `dCheckFuelBound 5` rejects every closed term at `descFalse` for all fuel budgets over any `PureLiEnvWf 5` and `PureLiSigWf 5`.
 
-Defines computable universe-bound predicates, proves semantic soundness of `dCheckFuelBound 3`, and establishes Theorem 2a (`xingCheckerBoundConsistent`).
+Defines computable universe-bound predicates, proves semantic soundness of `dCheckFuelBound 5`, and establishes Theorem 2a (`xingCheckerBoundConsistent`).
 -/
 
 set_option autoImplicit false
@@ -74,7 +74,7 @@ private theorem levelsLeZeroBoolSound {bound : Nat} :
     | head => exact (evalLevelZeroEq l) ▸ natBleTrue h1
     | tail _ hmr => exact levelsLeZeroBoolSound h2 x hmr
 
-private theorem levelsLeZeroBoolMono {b₁ b₂ : Nat} (hle : b₁ ≤ b₂) :
+theorem levelsLeZeroBoolMono {b₁ b₂ : Nat} (hle : b₁ ≤ b₂) :
     ∀ {ls : List XingLevel}, levelsLeZeroBool b₁ ls = true → levelsLeZeroBool b₂ ls = true
   | [], _ => rfl
   | _ :: _, h =>
@@ -166,55 +166,136 @@ private theorem recInstLevelsOkBoolSound {bound : Nat} {d : IndDesc} {recLvls : 
   have ⟨h1, h2⟩ := boolAndTrue h
   exact ⟨indInstLevelsOkBoolSound h1, (evalLevelZeroEq _) ▸ natBleTrue h2⟩
 
-/-- Computable check of `tmSortsOkVal val bound t`. -/
-def tmSortsOkBool (val : Nat → Nat) (bound : Nat) : DTm → Bool
+/-- Computable check of `IndInstLevelsOk val bound d lvls`. -/
+def indInstLevelsOkBoolVal (val : Nat → Nat) (bound : Nat) (d : IndDesc) (lvls : List XingLevel) : Bool :=
+  let subVal : Nat → Nat := fun p => evalLevel val (levelAt lvls p)
+  lvls.all (fun l => natBle (evalLevel val l) bound) &&
+  natBle (evalLevel subVal d.resultLvl) bound &&
+  telLevelsLeBool subVal bound d.params &&
+  telLevelsLeBool subVal bound d.indices &&
+  ctorsLevelsLeBool subVal bound d.ctors
+
+private theorem indInstLevelsOkBoolValSound {val : Nat → Nat} {bound : Nat} {d : IndDesc}
+    {lvls : List XingLevel} (h : indInstLevelsOkBoolVal val bound d lvls = true) :
+    IndInstLevelsOk val bound d lvls := by
+  unfold indInstLevelsOkBoolVal at h
+  have ⟨h1234, h5⟩ := boolAndTrue h
+  have ⟨h123, h4⟩ := boolAndTrue h1234
+  have ⟨h12, h3⟩ := boolAndTrue h123
+  have ⟨h1, h2⟩ := boolAndTrue h12
+  exact ⟨fun l hl => natBleTrue (List.all_eq_true.mp h1 l hl), natBleTrue h2,
+         telLevelsLeBoolSound h3, telLevelsLeBoolSound h4, ctorsLevelsLeBoolSound h5⟩
+
+/-- Computable check of `RecInstLevelsOk val bound d recLvls`. -/
+def recInstLevelsOkBoolVal (val : Nat → Nat) (bound : Nat) (d : IndDesc) (recLvls : List XingLevel) : Bool :=
+  indInstLevelsOkBoolVal val bound d (recIndLvls d recLvls) &&
+  natBle (evalLevel val (recMotiveLvl d recLvls)) bound
+
+private theorem recInstLevelsOkBoolValSound {val : Nat → Nat} {bound : Nat} {d : IndDesc}
+    {recLvls : List XingLevel} (h : recInstLevelsOkBoolVal val bound d recLvls = true) :
+    RecInstLevelsOk val bound d recLvls := by
+  have ⟨h1, h2⟩ := boolAndTrue h
+  exact ⟨indInstLevelsOkBoolValSound h1, natBleTrue h2⟩
+
+/-- One step of the computable `TmInstOk` check, parameterized by a constant-instantiation checker. -/
+def tmInstOkBoolStep (constOk : (Nat → Nat) → Nat → List XingLevel → Bool)
+    (env : DescIndEnv) (val : Nat → Nat) (bound : Nat) : DTm → Bool
   | .var _ => true
   | .sort l => natBle (evalLevel val (.succ l)) bound
-  | .const _ ls => ls.all (fun l => natBle (evalLevel val l) bound)
-  | .ind _ ls => ls.all (fun l => natBle (evalLevel val l) bound)
-  | .pi d c => tmSortsOkBool val bound d && tmSortsOkBool val bound c
-  | .lam d b => tmSortsOkBool val bound d && tmSortsOkBool val bound b
-  | .app f a => tmSortsOkBool val bound f && tmSortsOkBool val bound a
-  | .letBind ty v b => tmSortsOkBool val bound ty && tmSortsOkBool val bound v && tmSortsOkBool val bound b
-  | .fix ty b => tmSortsOkBool val bound ty && tmSortsOkBool val bound b
-  | .ctor _ _ ls => ls.all (fun l => natBle (evalLevel val l) bound)
-  | .recTm _ ls => ls.all (fun l => natBle (evalLevel val l) bound)
+  | .ind tag ls =>
+    ls.all (fun l => natBle (evalLevel val l) bound) &&
+    (match env tag with | none => true | some d => indInstLevelsOkBoolVal val bound d ls)
+  | .ctor tag _ ls =>
+    ls.all (fun l => natBle (evalLevel val l) bound) &&
+    (match env tag with | none => true | some d => indInstLevelsOkBoolVal val bound d ls)
+  | .recTm tag ls =>
+    ls.all (fun l => natBle (evalLevel val l) bound) &&
+    (match env tag with | none => true | some d => recInstLevelsOkBoolVal val bound d ls)
+  | .const id ls => constOk val id ls
+  | .pi d c => tmInstOkBoolStep constOk env val bound d && tmInstOkBoolStep constOk env val bound c
+  | .lam d b => tmInstOkBoolStep constOk env val bound d && tmInstOkBoolStep constOk env val bound b
+  | .app f a => tmInstOkBoolStep constOk env val bound f && tmInstOkBoolStep constOk env val bound a
+  | .letBind ty v b =>
+    tmInstOkBoolStep constOk env val bound ty &&
+    tmInstOkBoolStep constOk env val bound v &&
+    tmInstOkBoolStep constOk env val bound b
+  | .fix ty b => tmInstOkBoolStep constOk env val bound ty && tmInstOkBoolStep constOk env val bound b
 
-private theorem tmSortsOkBoolSound {val : Nat → Nat} {bound : Nat} :
-    ∀ {t : DTm}, tmSortsOkBool val bound t = true → tmSortsOkVal val bound t
-  | .var _, _ => trivial
-  | .sort _, h => natBleTrue h
-  | .const _ _, h => fun l hl => natBleTrue (List.all_eq_true.mp h l hl)
-  | .ind _ _, h => fun l hl => natBleTrue (List.all_eq_true.mp h l hl)
-  | .pi _ _, h =>
-      let ⟨h1, h2⟩ := boolAndTrue h
-      ⟨tmSortsOkBoolSound h1, tmSortsOkBoolSound h2⟩
-  | .lam _ _, h =>
-      let ⟨h1, h2⟩ := boolAndTrue h
-      ⟨tmSortsOkBoolSound h1, tmSortsOkBoolSound h2⟩
-  | .app _ _, h =>
-      let ⟨h1, h2⟩ := boolAndTrue h
-      ⟨tmSortsOkBoolSound h1, tmSortsOkBoolSound h2⟩
-  | .letBind _ _ _, h =>
-      let ⟨h12, h3⟩ := boolAndTrue h
-      let ⟨h1, h2⟩ := boolAndTrue h12
-      ⟨tmSortsOkBoolSound h1, tmSortsOkBoolSound h2, tmSortsOkBoolSound h3⟩
-  | .fix _ _, h =>
-      let ⟨h1, h2⟩ := boolAndTrue h
-      ⟨tmSortsOkBoolSound h1, tmSortsOkBoolSound h2⟩
-  | .ctor _ _ _, h => fun l hl => natBleTrue (List.all_eq_true.mp h l hl)
-  | .recTm _ _, h => fun l hl => natBleTrue (List.all_eq_true.mp h l hl)
+private theorem tmInstOkBoolStepSound {env : DescIndEnv} {sig : DSig} {bound : Nat}
+    {constOk : (Nat → Nat) → Nat → List XingLevel → Bool}
+    (hConst : ∀ val id ls, constOk val id ls = true →
+      TmInstOk env sig val bound (.const id ls)) :
+    ∀ {val : Nat → Nat} {t : DTm},
+      tmInstOkBoolStep constOk env val bound t = true → TmInstOk env sig val bound t
+  | _, .var k, _ => .var k
+  | _, .sort l, h => .sort l (natBleTrue h)
+  | _, .ind tag ls, h => by
+    have ⟨h1, h2⟩ := boolAndTrue h
+    refine .ind tag ls (fun l hl => natBleTrue (List.all_eq_true.mp h1 l hl)) (fun d hd => ?_)
+    rw [hd] at h2; exact indInstLevelsOkBoolValSound h2
+  | _, .ctor tag ci ls, h => by
+    have ⟨h1, h2⟩ := boolAndTrue h
+    refine .ctor tag ci ls (fun l hl => natBleTrue (List.all_eq_true.mp h1 l hl)) (fun d hd => ?_)
+    rw [hd] at h2; exact indInstLevelsOkBoolValSound h2
+  | _, .recTm tag ls, h => by
+    have ⟨h1, h2⟩ := boolAndTrue h
+    refine .recTm tag ls (fun l hl => natBleTrue (List.all_eq_true.mp h1 l hl)) (fun d hd => ?_)
+    rw [hd] at h2; exact recInstLevelsOkBoolValSound h2
+  | _, .const id ls, h => hConst _ id ls h
+  | _, .pi _ _, h =>
+    let ⟨h1, h2⟩ := boolAndTrue h
+    .pi (tmInstOkBoolStepSound hConst h1) (tmInstOkBoolStepSound hConst h2)
+  | _, .lam _ _, h =>
+    let ⟨h1, h2⟩ := boolAndTrue h
+    .lam (tmInstOkBoolStepSound hConst h1) (tmInstOkBoolStepSound hConst h2)
+  | _, .app _ _, h =>
+    let ⟨h1, h2⟩ := boolAndTrue h
+    .app (tmInstOkBoolStepSound hConst h1) (tmInstOkBoolStepSound hConst h2)
+  | _, .letBind _ _ _, h =>
+    let ⟨h12, h3⟩ := boolAndTrue h
+    let ⟨h1, h2⟩ := boolAndTrue h12
+    .letBind (tmInstOkBoolStepSound hConst h1) (tmInstOkBoolStepSound hConst h2) (tmInstOkBoolStepSound hConst h3)
+  | _, .fix _ _, h =>
+    let ⟨h1, h2⟩ := boolAndTrue h
+    .fix (tmInstOkBoolStepSound hConst h1) (tmInstOkBoolStepSound hConst h2)
 
-/-- Computable check of `ConstInstLevelsOk (fun _ => 0) bound sig id ls`. -/
-def constInstLevelsOkBool (bound : Nat) (sig : DSig) (id : Nat) (ls : List XingLevel) : Bool :=
+/-- Computable fuel-bounded check of `TmInstOk env sig val bound t`. -/
+def tmInstOkBool (env : DescIndEnv) (sig : DSig) (bound : Nat) : Nat → (Nat → Nat) → DTm → Bool
+  | 0, val, t => tmInstOkBoolStep (fun _ _ _ => false) env val bound t
+  | cFuel + 1, val, t =>
+    tmInstOkBoolStep (fun v id ls =>
+      let subVal : Nat → Nat := fun p => evalLevel v (levelAt ls p)
+      ls.all (fun l => natBle (evalLevel v l) bound) &&
+      (match sig.tyOf id with | none => true | some ty => tmInstOkBool env sig bound cFuel subVal ty) &&
+      (match sig.defOf id with | none => true | some body => tmInstOkBool env sig bound cFuel subVal body))
+      env val bound t
+
+private theorem tmInstOkBoolSound {env : DescIndEnv} {sig : DSig} {bound : Nat} :
+    ∀ {cFuel : Nat} {val : Nat → Nat} {t : DTm},
+      tmInstOkBool env sig bound cFuel val t = true → TmInstOk env sig val bound t
+  | 0, _, _, h =>
+    tmInstOkBoolStepSound (fun _ _ _ hc => Bool.noConfusion hc) h
+  | cFuel + 1, _, _, h =>
+    tmInstOkBoolStepSound (fun v id ls hc => by
+      have ⟨h12, h3⟩ := boolAndTrue hc
+      have ⟨h1, h2⟩ := boolAndTrue h12
+      refine .const id ls (fun l hl => natBleTrue (List.all_eq_true.mp h1 l hl))
+        (fun ty hty => ?_) (fun body hdef => ?_)
+      · rw [hty] at h2; exact tmInstOkBoolSound h2
+      · rw [hdef] at h3; exact tmInstOkBoolSound h3) h
+
+/-- Computable check of `ConstInstLevelsOk (fun _ => 0) bound env sig id ls`. -/
+def constInstLevelsOkBool (bound : Nat) (env : DescIndEnv) (sig : DSig) (cFuel : Nat) (id : Nat)
+    (ls : List XingLevel) : Bool :=
   let subVal : Nat → Nat := fun p => evalLevelZero (levelAt ls p)
   levelsLeZeroBool bound ls &&
-  (match sig.tyOf id with | none => true | some ty => tmSortsOkBool subVal bound ty) &&
-  (match sig.defOf id with | none => true | some body => tmSortsOkBool subVal bound body)
+  (match sig.tyOf id with | none => true | some ty => tmInstOkBool env sig bound cFuel subVal ty) &&
+  (match sig.defOf id with | none => true | some body => tmInstOkBool env sig bound cFuel subVal body)
 
-private theorem constInstLevelsOkBoolSound {bound : Nat} {sig : DSig} {id : Nat}
-    {ls : List XingLevel} (h : constInstLevelsOkBool bound sig id ls = true) :
-    ConstInstLevelsOk (fun _ => 0) bound sig id ls := by
+theorem constInstLevelsOkBoolSound {bound : Nat} {env : DescIndEnv} {sig : DSig}
+    {cFuel id : Nat} {ls : List XingLevel}
+    (h : constInstLevelsOkBool bound env sig cFuel id ls = true) :
+    ConstInstLevelsOk (fun _ => 0) bound env sig id ls := by
   unfold constInstLevelsOkBool at h
   have ⟨h12, h3⟩ := boolAndTrue h
   have ⟨h1, h2⟩ := boolAndTrue h12
@@ -223,8 +304,8 @@ private theorem constInstLevelsOkBoolSound {bound : Nat} {sig : DSig} {id : Nat}
   unfold ConstInstLevelsOk; dsimp only
   rw [← hsubEq]
   refine ⟨levelsLeZeroBoolSound h1, fun ty hty => ?_, fun body hdef => ?_⟩
-  · rw [hty] at h2; exact tmSortsOkBoolSound h2
-  · rw [hdef] at h3; exact tmSortsOkBoolSound h3
+  · rw [hty] at h2; exact tmInstOkBoolSound h2
+  · rw [hdef] at h3; exact tmInstOkBoolSound h3
 
 /-- Shared semantic soundness of `dConvType` over any `SemTables` `T` at valuation `0`. -/
 private theorem dConvTypeSoundSem {T : SemTables} {Γ : List DCtxEntry}
@@ -391,7 +472,7 @@ private theorem dCheckConvSpineSoundSem {T : SemTables} {Γ : List DCtxEntry}
             rw [semTmSubstTop]
             exact zApp_mem hMemPi (ha₁ ρ hsat)
 
-/-! ### 7.1 Universe-Bounded Fuel Checker (`dCheckFuelBound 3`) and Theorem 2a -/
+/-! ### 7.1 Universe-Bounded Fuel Checker (`dCheckFuelBound 5`) and Theorem 2a -/
 
 mutual
   /-- Universe-bounded bidirectional type inference matching `XingDescCheck.dInferFuel` with
@@ -402,12 +483,12 @@ mutual
     | _ + 1, .var k => lookupTy Γ k
     | _ + 1, .sort l =>
       if natBle (evalLevelZero (.succ l)) bound then some (.sort (.succ l)) else none
-    | _ + 1, .const id ls =>
+    | fuel + 1, .const id ls =>
       match sig.tyOf id with
       | none => none
       | some ty =>
         match natEqBool ls.length (sig.arity id) && wallLeBool (sig.wallOf id) w &&
-            constInstLevelsOkBool bound sig id ls with
+            constInstLevelsOkBool bound env sig fuel id ls with
         | true => some (instUnivTm (levelAt ls) ty)
         | false => none
     | _ + 1, .ind tag lvls =>
@@ -547,7 +628,7 @@ mutual
       match sig.tyOf id, sig.unfoldOf id with
       | some _, some body =>
         if natEqBool ls.length (sig.arity id) && wallLeBool (sig.wallOf id) w &&
-            constInstLevelsOkBool bound sig id ls then
+            constInstLevelsOkBool bound env sig fuel id ls then
           dWhnfFuelBound bound env sig w Γ fuel (instUnivTm (levelAt ls) body) T
         else some (.const id ls)
       | _, _ => some (.const id ls)
@@ -672,7 +753,7 @@ mutual
               | some ty =>
                 match natEqBool ls₁.length (sig.arity id₁) &&
                     wallLeBool (sig.wallOf id₁) w &&
-                    constInstLevelsOkBool bound sig id₁ ls₁ &&
+                    constInstLevelsOkBool bound env sig fuel id₁ ls₁ &&
                     levelListEqDec ls₁ ls₂ with
                 | false => false
                 | true =>
@@ -763,7 +844,7 @@ mutual
                       | some ty =>
                         match natEqBool ls₁.length (sig.arity id₁) &&
                             wallLeBool (sig.wallOf id₁) w &&
-                            constInstLevelsOkBool bound sig id₁ ls₁ &&
+                            constInstLevelsOkBool bound env sig fuel id₁ ls₁ &&
                             levelListEqDec ls₁ ls₂ with
                         | false => false
                         | true =>
@@ -854,21 +935,21 @@ theorem dCheckFuelBoundSoundDHasType {bound : Nat} {env : DescIndEnv} {sig : DSi
   dCheckFuelSound he heT hs hsD hΓ hT (dCheckFuelBoundToDCheckFuel h)
 
 private structure SemCheckBoundAt (T : SemTables) (env : DescIndEnv) (sig : DSig) (fuel : Nat) : Prop where
-  inferSound : ∀ Γ t ty, dInferFuelBound 3 env sig WallMask.li Γ fuel t = some ty →
+  inferSound : ∀ Γ t ty, dInferFuelBound 5 env sig WallMask.li Γ fuel t = some ty →
     ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → SemTyped env T (fun _ => 0) ρ t (semTm T (fun _ => 0) ρ ty)
-  sortSound : ∀ Γ t l, dSortOfFuelBound 3 env sig WallMask.li Γ fuel t = some l →
-    evalLevel (fun _ => 0) l ≤ 3 ∧
+  sortSound : ∀ Γ t l, dSortOfFuelBound 5 env sig WallMask.li Γ fuel t = some l →
+    evalLevel (fun _ => 0) l ≤ 5 ∧
     ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ t ∈ zU (evalLevel (fun _ => 0) l)
-  checkSound : ∀ Γ t ty, dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel t ty = true →
+  checkSound : ∀ Γ t ty, dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel t ty = true →
     ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → SemTyped env T (fun _ => 0) ρ t (semTm T (fun _ => 0) ρ ty)
   whnfSound : ∀ Γ t ty t',
     (∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ t ∈ semTm T (fun _ => 0) ρ ty) →
-    dWhnfFuelBound 3 env sig WallMask.li Γ fuel t ty = some t' →
+    dWhnfFuelBound 5 env sig WallMask.li Γ fuel t ty = some t' →
     ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ t = semTm T (fun _ => 0) ρ t'
   convSound : ∀ Γ a b ty,
     (∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ a ∈ semTm T (fun _ => 0) ρ ty) →
     (∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ b ∈ semTm T (fun _ => 0) ρ ty) →
-    dConvFuelBound 3 env sig WallMask.li Γ fuel a b ty = true →
+    dConvFuelBound 5 env sig WallMask.li Γ fuel a b ty = true →
     ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ a = semTm T (fun _ => 0) ρ b
 
 private theorem semCheckBoundAtZero {T : SemTables} {env : DescIndEnv} {sig : DSig} :
@@ -907,9 +988,9 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
     | var k => exact semCtxSatLookupTy hsat h
     | sort l =>
       unfold dInferFuelBound at h
-      by_cases hb : natBle (evalLevelZero (.succ l)) 3 = true
+      by_cases hb : natBle (evalLevelZero (.succ l)) 5 = true
       · rw [if_pos hb] at h; cases Option.some.inj h
-        exact zUmemSuccOfSuccLe3 (natBleTrue hb)
+        exact zUmemSuccOfSuccLe5 (natBleTrue hb)
       · rw [if_neg hb] at h; cases h
     | const id ls =>
       unfold dInferFuelBound at h
@@ -918,13 +999,13 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
       | some cty =>
         rw [hty] at h; dsimp only at h
         cases hc : natEqBool ls.length (sig.arity id) && wallLeBool (sig.wallOf id) WallMask.li &&
-            constInstLevelsOkBool 3 sig id ls with
+            constInstLevelsOkBool 5 env sig fuel id ls with
         | false => rw [hc] at h; cases h
         | true =>
           rw [hc] at h; cases Option.some.inj h
           have ⟨h12, hok⟩ := boolAndTrue hc
           have ⟨hlen, hwl⟩ := boolAndTrue h12
-          have hcl := instUnivClosed (levelAt ls) 0 cty (hM.constClosedTy id cty hty)
+          have hcl := instUnivClosed (levelAt ls) 0 cty (hM.constClosedTy id cty hty (wallLeLiEq hwl))
           rw [semTmClosed0 T (fun _ => 0) _ ρ hcl]
           exact hM.constMem (fun _ => 0) id ls cty hty (natEqBoolTrue hlen)
             (wallLeLiEq hwl) (constInstLevelsOkBoolSound hok)
@@ -934,7 +1015,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
       | none => rw [hd] at h; cases h
       | some d =>
         rw [hd] at h; dsimp only at h
-        cases hc : natEqBool lvls.length d.univParams && indInstLevelsOkBool 3 d lvls with
+        cases hc : natEqBool lvls.length d.univParams && indInstLevelsOkBool 5 d lvls with
         | false => rw [hc] at h; cases h
         | true =>
           rw [hc] at h; cases Option.some.inj h
@@ -943,11 +1024,11 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
           exact hM.indMem (fun _ => 0) tag lvls d hd (natEqBoolTrue hlen) (indInstLevelsOkBoolSound hok)
     | pi A B =>
       unfold dInferFuelBound at h
-      cases hsA : dSortOfFuelBound 3 env sig WallMask.li Γ fuel A with
+      cases hsA : dSortOfFuelBound 5 env sig WallMask.li Γ fuel A with
       | none => rw [hsA] at h; cases h
       | some l₁ =>
         rw [hsA] at h; dsimp only at h
-        cases hsB : dSortOfFuelBound 3 env sig WallMask.li (.bind A :: Γ) fuel B with
+        cases hsB : dSortOfFuelBound 5 env sig WallMask.li (.bind A :: Γ) fuel B with
         | none => rw [hsB] at h; cases h
         | some l₂ =>
           rw [hsB] at h; cases Option.some.inj h
@@ -958,29 +1039,29 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
           exact zPiMemZUMeta hA hB
     | lam A body =>
       unfold dInferFuelBound at h
-      cases hsA : dSortOfFuelBound 3 env sig WallMask.li Γ fuel A with
+      cases hsA : dSortOfFuelBound 5 env sig WallMask.li Γ fuel A with
       | none => rw [hsA] at h; cases h
       | some _ =>
         rw [hsA] at h; dsimp only at h
-        cases hb : dInferFuelBound 3 env sig WallMask.li (.bind A :: Γ) fuel body with
+        cases hb : dInferFuelBound 5 env sig WallMask.li (.bind A :: Γ) fuel body with
         | none => rw [hb] at h; cases h
         | some B =>
           rw [hb] at h; cases Option.some.inj h
           exact zLam_mem_zPi (fun a ha => semTypedMem (ih.inferSound (.bind A :: Γ) body B hb (a :: ρ) ⟨ha, hsat⟩))
     | app fn arg =>
       unfold dInferFuelBound at h
-      cases hfn : dInferFuelBound 3 env sig WallMask.li Γ fuel fn with
+      cases hfn : dInferFuelBound 5 env sig WallMask.li Γ fuel fn with
       | none => rw [hfn] at h; cases h
       | some fty =>
         rw [hfn] at h; dsimp only at h
-        cases hpi : dWhnfToPi (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-            (dWhnfFuelBound 3 env sig WallMask.li Γ fuel) fty with
+        cases hpi : dWhnfToPi (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+            (dWhnfFuelBound 5 env sig WallMask.li Γ fuel) fty with
         | none => rw [hpi] at h; cases h
         | some dc =>
           cases dc with
           | mk A B =>
             rw [hpi] at h; dsimp only at h
-            cases harg : dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel arg A with
+            cases harg : dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel arg A with
             | false => rw [harg] at h; cases h
             | true =>
               rw [harg] at h; cases Option.some.inj h
@@ -996,15 +1077,15 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
               exact zApp_mem (semTypedMem hFnPi) (semTypedMem hArgSem)
     | letBind lTy val body =>
       unfold dInferFuelBound at h
-      cases hsT : dSortOfFuelBound 3 env sig WallMask.li Γ fuel lTy with
+      cases hsT : dSortOfFuelBound 5 env sig WallMask.li Γ fuel lTy with
       | none => rw [hsT] at h; cases h
       | some _ =>
         rw [hsT] at h; dsimp only at h
-        cases hv : dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel val lTy with
+        cases hv : dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel val lTy with
         | false => rw [hv] at h; cases h
         | true =>
           rw [hv] at h; dsimp only at h
-          cases hb : dInferFuelBound 3 env sig WallMask.li (.defn lTy val :: Γ) fuel body with
+          cases hb : dInferFuelBound 5 env sig WallMask.li (.defn lTy val :: Γ) fuel body with
           | none => rw [hb] at h; cases h
           | some B =>
             rw [hb] at h; cases Option.some.inj h
@@ -1025,7 +1106,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
         | none => rw [hgc] at h; cases h
         | some c =>
           rw [hgc] at h; dsimp only at h
-          cases hc : natEqBool lvls.length d.univParams && indInstLevelsOkBool 3 d lvls with
+          cases hc : natEqBool lvls.length d.univParams && indInstLevelsOkBool 5 d lvls with
           | false => rw [hc] at h; cases h
           | true =>
             rw [hc] at h; cases Option.some.inj h
@@ -1041,7 +1122,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
       | none => rw [hd] at h; cases h
       | some d =>
         rw [hd] at h; dsimp only at h
-        cases hc : natEqBool recLvls.length (recLevelArity d) && recInstLevelsOkBool 3 d recLvls with
+        cases hc : natEqBool recLvls.length (recLevelArity d) && recInstLevelsOkBool 5 d recLvls with
         | false => rw [hc] at h; cases h
         | true =>
           rw [hc] at h; cases Option.some.inj h
@@ -1052,47 +1133,47 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
   -- 2. dSortOfFuelBound
   · intro Γ t l h
     have hNonSort : ∀ {u : DTm},
-        (match dInferFuelBound 3 env sig WallMask.li Γ fuel u with
+        (match dInferFuelBound 5 env sig WallMask.li Γ fuel u with
          | none => none
          | some ty =>
            match ty with
-           | .sort l₀ => if natBle (evalLevelZero l₀) 3 then some l₀ else none
+           | .sort l₀ => if natBle (evalLevelZero l₀) 5 then some l₀ else none
            | _ =>
-             match dSortOfFuelBound 3 env sig WallMask.li Γ fuel ty with
+             match dSortOfFuelBound 5 env sig WallMask.li Γ fuel ty with
              | none => none
              | some lTy =>
-               match dWhnfFuelBound 3 env sig WallMask.li Γ fuel ty (.sort lTy) with
-               | some (.sort l₀) => if natBle (evalLevelZero l₀) 3 then some l₀ else none
+               match dWhnfFuelBound 5 env sig WallMask.li Γ fuel ty (.sort lTy) with
+               | some (.sort l₀) => if natBle (evalLevelZero l₀) 5 then some l₀ else none
                | _ => none) = some l →
-        evalLevel (fun _ => 0) l ≤ 3 ∧
+        evalLevel (fun _ => 0) l ≤ 5 ∧
         ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ u ∈ zU (evalLevel (fun _ => 0) l) := by
       intro u hu
-      cases hinf : dInferFuelBound 3 env sig WallMask.li Γ fuel u with
+      cases hinf : dInferFuelBound 5 env sig WallMask.li Γ fuel u with
       | none => rw [hinf] at hu; cases hu
       | some ty =>
         rw [hinf] at hu; dsimp only at hu
         have hOther :
-            (match dSortOfFuelBound 3 env sig WallMask.li Γ fuel ty with
+            (match dSortOfFuelBound 5 env sig WallMask.li Γ fuel ty with
              | none => none
              | some lTy =>
-               match dWhnfFuelBound 3 env sig WallMask.li Γ fuel ty (.sort lTy) with
-               | some (.sort l₀) => if natBle (evalLevelZero l₀) 3 then some l₀ else none
+               match dWhnfFuelBound 5 env sig WallMask.li Γ fuel ty (.sort lTy) with
+               | some (.sort l₀) => if natBle (evalLevelZero l₀) 5 then some l₀ else none
                | _ => none) = some l →
-            evalLevel (fun _ => 0) l ≤ 3 ∧
+            evalLevel (fun _ => 0) l ≤ 5 ∧
             ∀ ρ, SemCtxSat T (fun _ => 0) Γ ρ → semTm T (fun _ => 0) ρ u ∈ zU (evalLevel (fun _ => 0) l) := by
           intro ho
-          cases hsT : dSortOfFuelBound 3 env sig WallMask.li Γ fuel ty with
+          cases hsT : dSortOfFuelBound 5 env sig WallMask.li Γ fuel ty with
           | none => rw [hsT] at ho; cases ho
           | some lTy =>
             rw [hsT] at ho; dsimp only at ho
-            cases hw : dWhnfFuelBound 3 env sig WallMask.li Γ fuel ty (.sort lTy) with
+            cases hw : dWhnfFuelBound 5 env sig WallMask.li Γ fuel ty (.sort lTy) with
             | none => rw [hw] at ho; cases ho
             | some tyW =>
               rw [hw] at ho
               cases tyW with
               | sort l₀ =>
                 dsimp only at ho
-                cases hb : natBle (evalLevelZero l₀) 3 with
+                cases hb : natBle (evalLevelZero l₀) 5 with
                 | true =>
                   rw [hb] at ho; simp only [↓reduceIte] at ho; cases Option.some.inj ho
                   refine ⟨(evalLevelZeroEq l) ▸ natBleTrue hb, fun ρ hsat => ?_⟩
@@ -1105,7 +1186,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
         cases ty with
         | sort l₀ =>
           dsimp only at hu
-          cases hb : natBle (evalLevelZero l₀) 3 with
+          cases hb : natBle (evalLevelZero l₀) 5 with
           | true =>
             rw [hb] at hu; simp only [↓reduceIte] at hu; cases Option.some.inj hu
             exact ⟨(evalLevelZeroEq l) ▸ natBleTrue hb,
@@ -1116,25 +1197,25 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
     cases t with
     | sort l₀ =>
       unfold dSortOfFuelBound at h
-      cases hb : natBle (evalLevelZero (.succ l₀)) 3 with
+      cases hb : natBle (evalLevelZero (.succ l₀)) 5 with
       | true =>
         rw [hb] at h; simp only [↓reduceIte] at h; cases Option.some.inj h
-        have hle : evalLevel (fun _ => 0) (.succ l₀) ≤ 3 := (evalLevelZeroEq (.succ l₀)) ▸ natBleTrue hb
-        exact ⟨hle, fun _ _ => zUmemSuccOfSuccLe3 hle⟩
+        have hle : evalLevel (fun _ => 0) (.succ l₀) ≤ 5 := (evalLevelZeroEq (.succ l₀)) ▸ natBleTrue hb
+        exact ⟨hle, fun _ _ => zUmemSuccOfSuccLe5 hle⟩
       | false => rw [hb] at h; simp only [Bool.false_eq_true, ↓reduceIte] at h; cases h
     | var _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
     | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => exact hNonSort h
   -- 3. dCheckFuelBoundCore
   · intro Γ t ty h ρ hsat
     have hInferCheck : ∀ {u : DTm},
-        (match dInferFuelBound 3 env sig WallMask.li Γ fuel u with
+        (match dInferFuelBound 5 env sig WallMask.li Γ fuel u with
          | none => false
          | some A =>
-           dConvType (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-             (dConvFuelBound 3 env sig WallMask.li Γ fuel) A ty) = true →
+           dConvType (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+             (dConvFuelBound 5 env sig WallMask.li Γ fuel) A ty) = true →
         SemTyped env T (fun _ => 0) ρ u (semTm T (fun _ => 0) ρ ty) := by
       intro u hu
-      cases hinf : dInferFuelBound 3 env sig WallMask.li Γ fuel u with
+      cases hinf : dInferFuelBound 5 env sig WallMask.li Γ fuel u with
       | none => rw [hinf] at hu; exact Bool.noConfusion hu
       | some A =>
         rw [hinf] at hu; dsimp only at hu
@@ -1143,12 +1224,12 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
     cases t with
     | lam A body =>
       unfold dCheckFuelBoundCore at h
-      cases hsA : dSortOfFuelBound 3 env sig WallMask.li Γ fuel A with
+      cases hsA : dSortOfFuelBound 5 env sig WallMask.li Γ fuel A with
       | none => rw [hsA] at h; exact Bool.noConfusion h
       | some lA =>
         rw [hsA] at h; dsimp only at h
-        cases hpi : dWhnfToPi (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-            (dWhnfFuelBound 3 env sig WallMask.li Γ fuel) ty with
+        cases hpi : dWhnfToPi (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+            (dWhnfFuelBound 5 env sig WallMask.li Γ fuel) ty with
         | none => rw [hpi] at h; exact Bool.noConfusion h
         | some dc =>
           cases dc with
@@ -1163,7 +1244,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
               exact zLam_mem_zPi (fun a ha => semTypedMem (ih.checkSound (.bind A :: Γ) body cod h (a :: ρ) ⟨ha, hsat⟩))
             | false =>
               rw [heq] at h; dsimp only at h
-              cases hsD : dSortOfFuelBound 3 env sig WallMask.li Γ fuel dom with
+              cases hsD : dSortOfFuelBound 5 env sig WallMask.li Γ fuel dom with
               | none => rw [hsD] at h; exact Bool.noConfusion h
               | some lD =>
                 rw [hsD] at h; dsimp only at h
@@ -1171,7 +1252,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                 | false => rw [hl] at h; exact Bool.noConfusion h
                 | true =>
                   rw [hl] at h; dsimp only at h
-                  cases hcv : dConvFuelBound 3 env sig WallMask.li Γ fuel A dom (.sort lA) with
+                  cases hcv : dConvFuelBound 5 env sig WallMask.li Γ fuel A dom (.sort lA) with
                   | false => rw [hcv] at h; exact Bool.noConfusion h
                   | true =>
                     rw [hcv] at h; dsimp only at h
@@ -1183,11 +1264,11 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                     exact zLam_mem_zPi (fun a ha => semTypedMem (ih.checkSound (.bind A :: Γ) body cod h (a :: ρ) ⟨ha, hsat⟩))
     | letBind lTy val body =>
       unfold dCheckFuelBoundCore at h
-      cases hsT : dSortOfFuelBound 3 env sig WallMask.li Γ fuel lTy with
+      cases hsT : dSortOfFuelBound 5 env sig WallMask.li Γ fuel lTy with
       | none => rw [hsT] at h; exact Bool.noConfusion h
       | some _ =>
         rw [hsT] at h; dsimp only at h
-        cases hv : dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel val lTy with
+        cases hv : dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel val lTy with
         | false => rw [hv] at h; exact Bool.noConfusion h
         | true =>
           rw [hv] at h; dsimp only at h
@@ -1220,7 +1301,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
         | some body =>
           rw [hty, hunf] at h; dsimp only at h
           by_cases hc : (natEqBool ls.length (sig.arity id) && wallLeBool (sig.wallOf id) WallMask.li &&
-              constInstLevelsOkBool 3 sig id ls) = true
+              constInstLevelsOkBool 5 env sig fuel id ls) = true
           · rw [if_pos hc] at h
             have ⟨h12, hok⟩ := boolAndTrue hc
             have ⟨hlen, hwl⟩ := boolAndTrue h12
@@ -1229,7 +1310,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
               cases hh : sig.isHidden id with
               | true => rw [hh] at hunf; cases hunf
               | false => rw [hh] at hunf; exact hunf
-            have hcl := instUnivClosed (levelAt ls) 0 body (hM.constClosedDef id body hdef)
+            have hcl := instUnivClosed (levelAt ls) 0 body (hM.constClosedDef id body hdef (wallLeLiEq hwl))
             have hConstEq : ∀ ρ', SemCtxSat T (fun _ => 0) Γ ρ' →
                 semTm T (fun _ => 0) ρ' (.const id ls) = semTm T (fun _ => 0) ρ' (instUnivTm (levelAt ls) body) :=
               fun ρ' _ => (hM.constDefEq (fun _ => 0) id ls cty body hty hdef
@@ -1259,7 +1340,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                 let C := d.ctors.length
                 let M := d.indices.length
                 match natEqBool recLvls.length (recLevelArity d) &&
-                    recInstLevelsOkBool 3 d recLvls &&
+                    recInstLevelsOkBool 5 d recLvls &&
                     natEqBool spine.length (P + 1 + C + M + 1) with
                 | false => some (.app fn arg)
                 | true =>
@@ -1267,10 +1348,10 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                   let motive := getTmOrSort0 spine P
                   let minors := listTake C (listDropDTm (P + 1) spine)
                   let major := getTmOrSort0 spine (P + 1 + C + M)
-                  match dInferFuelBound 3 env sig WallMask.li Γ fuel major with
+                  match dInferFuelBound 5 env sig WallMask.li Γ fuel major with
                   | none => some (.app fn arg)
                   | some majTy =>
-                    match dWhnfFuelBound 3 env sig WallMask.li Γ fuel major majTy with
+                    match dWhnfFuelBound 5 env sig WallMask.li Γ fuel major majTy with
                     | none => some (.app fn arg)
                     | some majW =>
                       match unappDTm majW with
@@ -1292,43 +1373,43 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                               let lhsCan := appList (.recTm tag recLvls) canSpine
                               let retTy := appList motive (canIdxs ++ [canCtor])
                               let rhs := iotaRhs tag ci d c recLvls params motive minors fields
-                              match dSortOfFuelBound 3 env sig WallMask.li Γ fuel retTy with
+                              match dSortOfFuelBound 5 env sig WallMask.li Γ fuel retTy with
                               | none => some (.app fn arg)
                               | some _ =>
-                                match dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel lhsCan retTy &&
-                                    dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel rhs retTy &&
-                                    dConvType (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                                      (dConvFuelBound 3 env sig WallMask.li Γ fuel) retTy ty with
+                                match dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel lhsCan retTy &&
+                                    dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel rhs retTy &&
+                                    dConvType (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                                      (dConvFuelBound 5 env sig WallMask.li Γ fuel) retTy ty with
                                 | false => some (.app fn arg)
                                 | true =>
                                   match dTmEqBool (.app fn arg) lhsCan ||
-                                      dCheckConvSpine (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                                        (dWhnfFuelBound 3 env sig WallMask.li Γ fuel)
-                                        (dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel)
-                                        (dConvFuelBound 3 env sig WallMask.li Γ fuel)
+                                      dCheckConvSpine (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                                        (dWhnfFuelBound 5 env sig WallMask.li Γ fuel)
+                                        (dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel)
+                                        (dConvFuelBound 5 env sig WallMask.li Γ fuel)
                                         (.recTm tag recLvls) (.recTm tag recLvls)
                                         (recType tag d recLvls) spine canSpine ty with
-                                  | true => dWhnfFuelBound 3 env sig WallMask.li Γ fuel rhs ty
+                                  | true => dWhnfFuelBound 5 env sig WallMask.li Γ fuel rhs ty
                                   | false => some (.app fn arg)
                       | _ => some (.app fn arg)
             | _ => some (.app fn arg)
-          match dInferFuelBound 3 env sig WallMask.li Γ fuel fn with
+          match dInferFuelBound 5 env sig WallMask.li Γ fuel fn with
           | none => tryIota
           | some fty =>
-            match dWhnfFuelBound 3 env sig WallMask.li Γ fuel fn fty with
+            match dWhnfFuelBound 5 env sig WallMask.li Γ fuel fn fty with
             | none => tryIota
             | some fn' =>
               match dTmEqBool fn fn' with
               | true => tryIota
               | false =>
-                match dWhnfToPi (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                    (dWhnfFuelBound 3 env sig WallMask.li Γ fuel) fty with
+                match dWhnfToPi (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                    (dWhnfFuelBound 5 env sig WallMask.li Γ fuel) fty with
                 | none => tryIota
                 | some (A, B) =>
-                  match dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel arg A &&
-                      dConvType (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                        (dConvFuelBound 3 env sig WallMask.li Γ fuel) (substTop arg B) ty with
-                  | true => dWhnfFuelBound 3 env sig WallMask.li Γ fuel (.app fn' arg) ty
+                  match dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel arg A &&
+                      dConvType (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                        (dConvFuelBound 5 env sig WallMask.li Γ fuel) (substTop arg B) ty with
+                  | true => dWhnfFuelBound 5 env sig WallMask.li Γ fuel (.app fn' arg) ty
                   | false => tryIota) = some t' →
           semTm T (fun _ => 0) ρ (.app fn arg) = semTm T (fun _ => 0) ρ t' := by
         intro hnl
@@ -1343,7 +1424,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                  let C := d.ctors.length
                  let M := d.indices.length
                  match natEqBool recLvls.length (recLevelArity d) &&
-                     recInstLevelsOkBool 3 d recLvls &&
+                     recInstLevelsOkBool 5 d recLvls &&
                      natEqBool spine.length (P + 1 + C + M + 1) with
                  | false => some (.app fn arg)
                  | true =>
@@ -1351,10 +1432,10 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                    let motive := getTmOrSort0 spine P
                    let minors := listTake C (listDropDTm (P + 1) spine)
                    let major := getTmOrSort0 spine (P + 1 + C + M)
-                   match dInferFuelBound 3 env sig WallMask.li Γ fuel major with
+                   match dInferFuelBound 5 env sig WallMask.li Γ fuel major with
                    | none => some (.app fn arg)
                    | some majTy =>
-                     match dWhnfFuelBound 3 env sig WallMask.li Γ fuel major majTy with
+                     match dWhnfFuelBound 5 env sig WallMask.li Γ fuel major majTy with
                      | none => some (.app fn arg)
                      | some majW =>
                        match unappDTm majW with
@@ -1376,23 +1457,23 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                                let lhsCan := appList (.recTm tag recLvls) canSpine
                                let retTy := appList motive (canIdxs ++ [canCtor])
                                let rhs := iotaRhs tag ci d c recLvls params motive minors fields
-                               match dSortOfFuelBound 3 env sig WallMask.li Γ fuel retTy with
+                               match dSortOfFuelBound 5 env sig WallMask.li Γ fuel retTy with
                                | none => some (.app fn arg)
                                | some _ =>
-                                 match dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel lhsCan retTy &&
-                                     dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel rhs retTy &&
-                                     dConvType (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                                       (dConvFuelBound 3 env sig WallMask.li Γ fuel) retTy ty with
+                                 match dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel lhsCan retTy &&
+                                     dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel rhs retTy &&
+                                     dConvType (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                                       (dConvFuelBound 5 env sig WallMask.li Γ fuel) retTy ty with
                                  | false => some (.app fn arg)
                                  | true =>
                                    match dTmEqBool (.app fn arg) lhsCan ||
-                                       dCheckConvSpine (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                                         (dWhnfFuelBound 3 env sig WallMask.li Γ fuel)
-                                         (dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel)
-                                         (dConvFuelBound 3 env sig WallMask.li Γ fuel)
+                                       dCheckConvSpine (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                                         (dWhnfFuelBound 5 env sig WallMask.li Γ fuel)
+                                         (dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel)
+                                         (dConvFuelBound 5 env sig WallMask.li Γ fuel)
                                          (.recTm tag recLvls) (.recTm tag recLvls)
                                          (recType tag d recLvls) spine canSpine ty with
-                                   | true => dWhnfFuelBound 3 env sig WallMask.li Γ fuel rhs ty
+                                   | true => dWhnfFuelBound 5 env sig WallMask.li Γ fuel rhs ty
                                    | false => some (.app fn arg)
                        | _ => some (.app fn arg)
              | _ => some (.app fn arg)) = some t' →
@@ -1409,7 +1490,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
               | some d =>
                 rw [hdE] at hio; dsimp only at hio
                 cases hlenS : natEqBool recLvls.length (recLevelArity d) &&
-                    recInstLevelsOkBool 3 d recLvls &&
+                    recInstLevelsOkBool 5 d recLvls &&
                     natEqBool spine.length (d.params.length + 1 + d.ctors.length + d.indices.length + 1) with
                 | false => rw [hlenS] at hio; cases Option.some.inj hio; rfl
                 | true =>
@@ -1419,11 +1500,11 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                   have hRecLen := natEqBoolTrue hRecLenB
                   have hRecOk := recInstLevelsOkBoolSound hRecOkB
                   have hSpLen := natEqBoolTrue hSpLenB
-                  cases hMajInf : dInferFuelBound 3 env sig WallMask.li Γ fuel (getTmOrSort0 spine (d.params.length + 1 + d.ctors.length + d.indices.length)) with
+                  cases hMajInf : dInferFuelBound 5 env sig WallMask.li Γ fuel (getTmOrSort0 spine (d.params.length + 1 + d.ctors.length + d.indices.length)) with
                   | none => rw [hMajInf] at hio; cases Option.some.inj hio; rfl
                   | some majTy =>
                     rw [hMajInf] at hio; dsimp only at hio
-                    cases hMajW : dWhnfFuelBound 3 env sig WallMask.li Γ fuel (getTmOrSort0 spine (d.params.length + 1 + d.ctors.length + d.indices.length)) majTy with
+                    cases hMajW : dWhnfFuelBound 5 env sig WallMask.li Γ fuel (getTmOrSort0 spine (d.params.length + 1 + d.ctors.length + d.indices.length)) majTy with
                     | none => rw [hMajW] at hio; cases Option.some.inj hio; rfl
                     | some majW =>
                       rw [hMajW] at hio; dsimp only at hio
@@ -1457,24 +1538,24 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                                 let lhsCan := appList (.recTm tag recLvls) canSpine
                                 let retTy := appList motive (canIdxs ++ [canCtor])
                                 let rhs := iotaRhs tag ci d c recLvls params motive minors fields
-                                cases hsRet : dSortOfFuelBound 3 env sig WallMask.li Γ fuel retTy with
+                                cases hsRet : dSortOfFuelBound 5 env sig WallMask.li Γ fuel retTy with
                                 | none => rw [hsRet] at hio; cases Option.some.inj hio; rfl
                                 | some _ =>
                                   rw [hsRet] at hio; dsimp only at hio
-                                  cases hChks : dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel lhsCan retTy &&
-                                      dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel rhs retTy &&
-                                      dConvType (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                                        (dConvFuelBound 3 env sig WallMask.li Γ fuel) retTy ty with
+                                  cases hChks : dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel lhsCan retTy &&
+                                      dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel rhs retTy &&
+                                      dConvType (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                                        (dConvFuelBound 5 env sig WallMask.li Γ fuel) retTy ty with
                                   | false => rw [hChks] at hio; cases Option.some.inj hio; rfl
                                   | true =>
                                     rw [hChks] at hio; dsimp only at hio
                                     have ⟨hC12, hConvRet⟩ := boolAndTrue hChks
                                     have ⟨hChkLhs, hChkRhs⟩ := boolAndTrue hC12
                                     cases hMatch : dTmEqBool (.app fn arg) lhsCan ||
-                                        dCheckConvSpine (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                                          (dWhnfFuelBound 3 env sig WallMask.li Γ fuel)
-                                          (dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel)
-                                          (dConvFuelBound 3 env sig WallMask.li Γ fuel)
+                                        dCheckConvSpine (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                                          (dWhnfFuelBound 5 env sig WallMask.li Γ fuel)
+                                          (dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel)
+                                          (dConvFuelBound 5 env sig WallMask.li Γ fuel)
                                           (.recTm tag recLvls) (.recTm tag recLvls)
                                           (recType tag d recLvls) spine canSpine ty with
                                     | false => rw [hMatch] at hio; cases Option.some.inj hio; rfl
@@ -1551,11 +1632,11 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                         | letBind _ _ _ | fix _ _ | recTm _ _ => cases Option.some.inj hio; rfl
             | var _ | sort _ | const _ _ | ind _ _ | pi _ _ | lam _ _ | app _ _
             | letBind _ _ _ | fix _ _ | ctor _ _ _ => cases Option.some.inj hio; rfl
-        cases hfn : dInferFuelBound 3 env sig WallMask.li Γ fuel fn with
+        cases hfn : dInferFuelBound 5 env sig WallMask.li Γ fuel fn with
         | none => rw [hfn] at hnl; exact hTryIota hnl
         | some fty =>
           rw [hfn] at hnl; dsimp only at hnl
-          cases hwFn : dWhnfFuelBound 3 env sig WallMask.li Γ fuel fn fty with
+          cases hwFn : dWhnfFuelBound 5 env sig WallMask.li Γ fuel fn fty with
           | none => rw [hwFn] at hnl; exact hTryIota hnl
           | some fn' =>
             rw [hwFn] at hnl; dsimp only at hnl
@@ -1563,16 +1644,16 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
             | true => rw [heqFn] at hnl; exact hTryIota hnl
             | false =>
               rw [heqFn] at hnl; dsimp only at hnl
-              cases hpi : dWhnfToPi (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                  (dWhnfFuelBound 3 env sig WallMask.li Γ fuel) fty with
+              cases hpi : dWhnfToPi (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                  (dWhnfFuelBound 5 env sig WallMask.li Γ fuel) fty with
               | none => rw [hpi] at hnl; exact hTryIota hnl
               | some dc =>
                 cases dc with
                 | mk A B =>
                   rw [hpi] at hnl; dsimp only at hnl
-                  cases hAC : dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel arg A &&
-                      dConvType (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                        (dConvFuelBound 3 env sig WallMask.li Γ fuel) (substTop arg B) ty with
+                  cases hAC : dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel arg A &&
+                      dConvType (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                        (dConvFuelBound 5 env sig WallMask.li Γ fuel) (substTop arg B) ty with
                   | false => rw [hAC] at hnl; exact hTryIota hnl
                   | true =>
                     rw [hAC] at hnl; dsimp only at hnl
@@ -1586,20 +1667,20 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
       cases fn with
       | lam A body =>
         dsimp only at h
-        cases hsA : dSortOfFuelBound 3 env sig WallMask.li Γ fuel A with
+        cases hsA : dSortOfFuelBound 5 env sig WallMask.li Γ fuel A with
         | none => rw [hsA] at h; cases Option.some.inj h; rfl
         | some _ =>
           rw [hsA] at h; dsimp only at h
-          cases hb : dInferFuelBound 3 env sig WallMask.li (.bind A :: Γ) fuel body with
+          cases hb : dInferFuelBound 5 env sig WallMask.li (.bind A :: Γ) fuel body with
           | none => rw [hb] at h; cases Option.some.inj h; rfl
           | some B =>
             rw [hb] at h; dsimp only at h
-            cases harg : dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel arg A with
+            cases harg : dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel arg A with
             | false => rw [harg] at h; cases Option.some.inj h; rfl
             | true =>
               rw [harg] at h; dsimp only at h
-              cases hct : dConvType (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                  (dConvFuelBound 3 env sig WallMask.li Γ fuel) (substTop arg B) ty with
+              cases hct : dConvType (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                  (dConvFuelBound 5 env sig WallMask.li Γ fuel) (substTop arg B) ty with
               | false => rw [hct] at h; cases Option.some.inj h; rfl
               | true =>
                 rw [hct] at h; dsimp only at h
@@ -1631,14 +1712,14 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                | some cty =>
                  match natEqBool ls₁.length (sig.arity id₁) &&
                      wallLeBool (sig.wallOf id₁) WallMask.li &&
-                     constInstLevelsOkBool 3 sig id₁ ls₁ &&
+                     constInstLevelsOkBool 5 env sig fuel id₁ ls₁ &&
                      levelListEqDec ls₁ ls₂ with
                  | false => false
                  | true =>
-                   dCheckConvSpine (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                     (dWhnfFuelBound 3 env sig WallMask.li Γ fuel)
-                     (dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel)
-                     (dConvFuelBound 3 env sig WallMask.li Γ fuel)
+                   dCheckConvSpine (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                     (dWhnfFuelBound 5 env sig WallMask.li Γ fuel)
+                     (dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel)
+                     (dConvFuelBound 5 env sig WallMask.li Γ fuel)
                      (.const id₁ ls₁) (.const id₁ ls₂) (instUnivTm (levelAt ls₁) cty) sp₁ sp₂ ty
            | _, _ => false) with
       | true =>
@@ -1663,7 +1744,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                     rw [hty] at hlazy; dsimp only at hlazy
                     cases hc : natEqBool ls₁.length (sig.arity id₁) &&
                         wallLeBool (sig.wallOf id₁) WallMask.li &&
-                        constInstLevelsOkBool 3 sig id₁ ls₁ &&
+                        constInstLevelsOkBool 5 env sig fuel id₁ ls₁ &&
                         levelListEqDec ls₁ ls₂ with
                     | false => rw [hc] at hlazy; exact Bool.noConfusion hlazy
                     | true =>
@@ -1675,7 +1756,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                         (f₁ := .const id₁ ls₁) (f₂ := .const id₁ ls₂) (fTy := instUnivTm (levelAt ls₁) cty)
                         (sp₁ := spa) (sp₂ := spb) (U := ty)
                         (fun ρ' _ => ⟨congrArg (T.constVal id₁) (listMapLevelListEq (levelListEqDecSound hll)), by
-                          rw [semTmClosed0 T (fun _ => 0) _ ρ' (instUnivClosed (levelAt ls₁) 0 cty (hM.constClosedTy id₁ cty hty))]
+                          rw [semTmClosed0 T (fun _ => 0) _ ρ' (instUnivClosed (levelAt ls₁) 0 cty (hM.constClosedTy id₁ cty hty (wallLeLiEq hwl)))]
                           exact hM.constMem (fun _ => 0) id₁ ls₁ cty hty (natEqBoolTrue hlen)
                             (wallLeLiEq hwl) (constInstLevelsOkBoolSound hok)⟩) hlazy ρ hsat
                       have haE := appListUnappDTm a; rw [hua] at haE
@@ -1687,10 +1768,10 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
             | letBind _ _ _ | fix _ _ | ctor _ _ _ | recTm _ _ => exact Bool.noConfusion hlazy
       | false =>
         rw [hlazy] at h; dsimp only at h
-        cases hwa : dWhnfFuelBound 3 env sig WallMask.li Γ fuel a ty with
+        cases hwa : dWhnfFuelBound 5 env sig WallMask.li Γ fuel a ty with
         | none => rw [hwa] at h; exact Bool.noConfusion h
         | some aW =>
-          cases hwb : dWhnfFuelBound 3 env sig WallMask.li Γ fuel b ty with
+          cases hwb : dWhnfFuelBound 5 env sig WallMask.li Γ fuel b ty with
           | none => rw [hwa, hwb] at h; exact Bool.noConfusion h
           | some bW =>
             rw [hwa, hwb] at h; dsimp only at h
@@ -1706,8 +1787,8 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
               cases hlam : (match aW, bW with | .lam _ _, _ => true | _, .lam _ _ => true | _, _ => false) with
               | true =>
                 rw [hlam] at h; dsimp only at h
-                cases hpi : dWhnfToPi (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                    (dWhnfFuelBound 3 env sig WallMask.li Γ fuel) ty with
+                cases hpi : dWhnfToPi (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                    (dWhnfFuelBound 5 env sig WallMask.li Γ fuel) ty with
                 | none => rw [hpi] at h; exact Bool.noConfusion h
                 | some dc =>
                   cases dc with
@@ -1759,10 +1840,10 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                          match lookupTy Γ k₁ with
                          | none => false
                          | some hTy =>
-                           dCheckConvSpine (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                             (dWhnfFuelBound 3 env sig WallMask.li Γ fuel)
-                             (dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel)
-                             (dConvFuelBound 3 env sig WallMask.li Γ fuel)
+                           dCheckConvSpine (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                             (dWhnfFuelBound 5 env sig WallMask.li Γ fuel)
+                             (dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel)
+                             (dConvFuelBound 5 env sig WallMask.li Γ fuel)
                              (.var k₁) (.var k₁) hTy sp₁ sp₂ ty
                      | (.const id₁ ls₁, sp₁), (.const id₂ ls₂, sp₂) =>
                        match natEqBool id₁ id₂ with
@@ -1773,14 +1854,14 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                          | some cty =>
                            match natEqBool ls₁.length (sig.arity id₁) &&
                                wallLeBool (sig.wallOf id₁) WallMask.li &&
-                               constInstLevelsOkBool 3 sig id₁ ls₁ &&
+                               constInstLevelsOkBool 5 env sig fuel id₁ ls₁ &&
                                levelListEqDec ls₁ ls₂ with
                            | false => false
                            | true =>
-                             dCheckConvSpine (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                               (dWhnfFuelBound 3 env sig WallMask.li Γ fuel)
-                               (dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel)
-                               (dConvFuelBound 3 env sig WallMask.li Γ fuel)
+                             dCheckConvSpine (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                               (dWhnfFuelBound 5 env sig WallMask.li Γ fuel)
+                               (dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel)
+                               (dConvFuelBound 5 env sig WallMask.li Γ fuel)
                                (.const id₁ ls₁) (.const id₁ ls₂) (instUnivTm (levelAt ls₁) cty) sp₁ sp₂ ty
                      | (.ind t₁ ls₁, sp₁), (.ind t₂ ls₂, sp₂) =>
                        match natEqBool t₁ t₂ with
@@ -1790,14 +1871,14 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                          | none => false
                          | some d =>
                            match natEqBool ls₁.length d.univParams &&
-                               indInstLevelsOkBool 3 d ls₁ &&
+                               indInstLevelsOkBool 5 d ls₁ &&
                                levelListEqDec ls₁ ls₂ with
                            | false => false
                            | true =>
-                             dCheckConvSpine (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                               (dWhnfFuelBound 3 env sig WallMask.li Γ fuel)
-                               (dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel)
-                               (dConvFuelBound 3 env sig WallMask.li Γ fuel)
+                             dCheckConvSpine (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                               (dWhnfFuelBound 5 env sig WallMask.li Γ fuel)
+                               (dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel)
+                               (dConvFuelBound 5 env sig WallMask.li Γ fuel)
                                (.ind t₁ ls₁) (.ind t₁ ls₂) (indArity d ls₁) sp₁ sp₂ ty
                      | (.ctor t₁ c₁ ls₁, sp₁), (.ctor t₂ c₂ ls₂, sp₂) =>
                        match natEqBool t₁ t₂ && natEqBool c₁ c₂ with
@@ -1810,14 +1891,14 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                            | none => false
                            | some c =>
                              match natEqBool ls₁.length d.univParams &&
-                                 indInstLevelsOkBool 3 d ls₁ &&
+                                 indInstLevelsOkBool 5 d ls₁ &&
                                  levelListEqDec ls₁ ls₂ with
                              | false => false
                              | true =>
-                               dCheckConvSpine (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                                 (dWhnfFuelBound 3 env sig WallMask.li Γ fuel)
-                                 (dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel)
-                                 (dConvFuelBound 3 env sig WallMask.li Γ fuel)
+                               dCheckConvSpine (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                                 (dWhnfFuelBound 5 env sig WallMask.li Γ fuel)
+                                 (dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel)
+                                 (dConvFuelBound 5 env sig WallMask.li Γ fuel)
                                  (.ctor t₁ c₁ ls₁) (.ctor t₁ c₁ ls₂) (ctorType t₁ d c ls₁) sp₁ sp₂ ty
                      | (.recTm t₁ ls₁, sp₁), (.recTm t₂ ls₂, sp₂) =>
                        match natEqBool t₁ t₂ with
@@ -1827,14 +1908,14 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                          | none => false
                          | some d =>
                            match natEqBool ls₁.length (recLevelArity d) &&
-                               recInstLevelsOkBool 3 d ls₁ &&
+                               recInstLevelsOkBool 5 d ls₁ &&
                                levelListEqDec ls₁ ls₂ with
                            | false => false
                            | true =>
-                             dCheckConvSpine (dSortOfFuelBound 3 env sig WallMask.li Γ fuel)
-                               (dWhnfFuelBound 3 env sig WallMask.li Γ fuel)
-                               (dCheckFuelBoundCore 3 env sig WallMask.li Γ fuel)
-                               (dConvFuelBound 3 env sig WallMask.li Γ fuel)
+                             dCheckConvSpine (dSortOfFuelBound 5 env sig WallMask.li Γ fuel)
+                               (dWhnfFuelBound 5 env sig WallMask.li Γ fuel)
+                               (dCheckFuelBoundCore 5 env sig WallMask.li Γ fuel)
+                               (dConvFuelBound 5 env sig WallMask.li Γ fuel)
                                (.recTm t₁ ls₁) (.recTm t₁ ls₂) (recType t₁ d ls₁) sp₁ sp₂ ty
                      | _, _ => false) = true →
                     semTm T (fun _ => 0) ρ aW = semTm T (fun _ => 0) ρ bW := by
@@ -1881,7 +1962,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                               rw [hty] at hneu; dsimp only at hneu
                               cases hc : natEqBool ls₁.length (sig.arity id₁) &&
                                   wallLeBool (sig.wallOf id₁) WallMask.li &&
-                                  constInstLevelsOkBool 3 sig id₁ ls₁ &&
+                                  constInstLevelsOkBool 5 env sig fuel id₁ ls₁ &&
                                   levelListEqDec ls₁ ls₂ with
                               | false => rw [hc] at hneu; exact Bool.noConfusion hneu
                               | true =>
@@ -1893,7 +1974,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                                   (f₁ := .const id₁ ls₁) (f₂ := .const id₁ ls₂) (fTy := instUnivTm (levelAt ls₁) cty)
                                   (sp₁ := spa) (sp₂ := spb) (U := ty)
                                   (fun ρ' _ => ⟨congrArg (T.constVal id₁) (listMapLevelListEq (levelListEqDecSound hll)), by
-                                    rw [semTmClosed0 T (fun _ => 0) _ ρ' (instUnivClosed (levelAt ls₁) 0 cty (hM.constClosedTy id₁ cty hty))]
+                                    rw [semTmClosed0 T (fun _ => 0) _ ρ' (instUnivClosed (levelAt ls₁) 0 cty (hM.constClosedTy id₁ cty hty (wallLeLiEq hwl)))]
                                     exact hM.constMem (fun _ => 0) id₁ ls₁ cty hty (natEqBoolTrue hlen)
                                       (wallLeLiEq hwl) (constInstLevelsOkBoolSound hok)⟩) hneu ρ hsat
                                 rw [← haE, ← hbE]; exact hSp.1
@@ -1913,7 +1994,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                             | some d =>
                               rw [hd] at hneu; dsimp only at hneu
                               cases hc : natEqBool ls₁.length d.univParams &&
-                                  indInstLevelsOkBool 3 d ls₁ && levelListEqDec ls₁ ls₂ with
+                                  indInstLevelsOkBool 5 d ls₁ && levelListEqDec ls₁ ls₂ with
                               | false => rw [hc] at hneu; exact Bool.noConfusion hneu
                               | true =>
                                 rw [hc] at hneu; dsimp only at hneu
@@ -1949,7 +2030,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                               | some c =>
                                 rw [hgc] at hneu; dsimp only at hneu
                                 cases hc : natEqBool ls₁.length d.univParams &&
-                                    indInstLevelsOkBool 3 d ls₁ && levelListEqDec ls₁ ls₂ with
+                                    indInstLevelsOkBool 5 d ls₁ && levelListEqDec ls₁ ls₂ with
                                 | false => rw [hc] at hneu; exact Bool.noConfusion hneu
                                 | true =>
                                   rw [hc] at hneu; dsimp only at hneu
@@ -1979,7 +2060,7 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                             | some d =>
                               rw [hd] at hneu; dsimp only at hneu
                               cases hc : natEqBool ls₁.length (recLevelArity d) &&
-                                  recInstLevelsOkBool 3 d ls₁ && levelListEqDec ls₁ ls₂ with
+                                  recInstLevelsOkBool 5 d ls₁ && levelListEqDec ls₁ ls₂ with
                               | false => rw [hc] at hneu; exact Bool.noConfusion hneu
                               | true =>
                                 rw [hc] at hneu; dsimp only at hneu
@@ -2010,14 +2091,14 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                   cases bW with
                   | pi A₂ B₂ =>
                     dsimp only at h
-                    cases hs1 : dSortOfFuelBound 3 env sig WallMask.li Γ fuel A₁ with
+                    cases hs1 : dSortOfFuelBound 5 env sig WallMask.li Γ fuel A₁ with
                     | none => rw [hs1] at h; exact Bool.noConfusion h
                     | some l₁ =>
-                      cases hs2 : dSortOfFuelBound 3 env sig WallMask.li Γ fuel A₂ with
+                      cases hs2 : dSortOfFuelBound 5 env sig WallMask.li Γ fuel A₂ with
                       | none => rw [hs1, hs2] at h; exact Bool.noConfusion h
                       | some l₁' =>
                         rw [hs1, hs2] at h; dsimp only at h
-                        cases hAchk : levelEqDec l₁ l₁' && dConvFuelBound 3 env sig WallMask.li Γ fuel A₁ A₂ (.sort l₁) with
+                        cases hAchk : levelEqDec l₁ l₁' && dConvFuelBound 5 env sig WallMask.li Γ fuel A₁ A₂ (.sort l₁) with
                         | false => rw [hAchk] at h; exact Bool.noConfusion h
                         | true =>
                           rw [hAchk] at h; dsimp only at h
@@ -2026,10 +2107,10 @@ private theorem semCheckBoundAtStep {T : SemTables} {env : DescIndEnv} {sig : DS
                           have hEqDom := ih.convSound Γ A₁ A₂ (.sort l₁) (hSortI Γ A₁ l₁ hs1)
                             (fun ρ' hs' => by change semTm T (fun _ => 0) ρ' A₂ ∈ zU (evalLevel (fun _ => 0) l₁); rw [hLvlA]; exact hSortI Γ A₂ l₁' hs2 ρ' hs')
                             hcvA ρ hsat
-                          cases hsB1 : dSortOfFuelBound 3 env sig WallMask.li (.bind A₁ :: Γ) fuel B₁ with
+                          cases hsB1 : dSortOfFuelBound 5 env sig WallMask.li (.bind A₁ :: Γ) fuel B₁ with
                           | none => rw [hsB1] at h; exact Bool.noConfusion h
                           | some l₂ =>
-                            cases hsB2 : dSortOfFuelBound 3 env sig WallMask.li (.bind A₁ :: Γ) fuel B₂ with
+                            cases hsB2 : dSortOfFuelBound 5 env sig WallMask.li (.bind A₁ :: Γ) fuel B₂ with
                             | none => rw [hsB1, hsB2] at h; exact Bool.noConfusion h
                             | some l₂' =>
                               rw [hsB1, hsB2] at h; dsimp only at h
@@ -2059,28 +2140,47 @@ private theorem semCheckBoundAtAll {T : SemTables} {env : DescIndEnv} {sig : DSi
   | 0 => semCheckBoundAtZero
   | fuel + 1 => semCheckBoundAtStep hM (semCheckBoundAtAll hM fuel)
 
-/-- Direct semantic soundness of `dCheckFuelBound 3` into `fullTables`. -/
+/-- Direct semantic soundness of `dCheckFuelBound 5` into `fullTables`. -/
 theorem dCheckFuelBoundSemSound {env : DescIndEnv} {sig : DSig}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
     {fuel : Nat} {t ty : DTm}
-    (h : dCheckFuelBound 3 env sig WallMask.li [] fuel t ty = true) :
+    (h : dCheckFuelBound 5 env sig WallMask.li [] fuel t ty = true) :
     SemTyped env (fullTables env sig hSig) (fun _ => 0) [] t
       (semTm (fullTables env sig hSig) (fun _ => 0) [] ty) :=
   (semCheckBoundAtAll (fullTablesModelOk hEnv hSig) fuel).checkSound [] t ty (boolAndTrue h).1 [] trivial
 
 /-- **Theorem 2a (`xingCheckerBoundConsistent`)**: Consistency of the universe-bounded fuel checker
-    `dCheckFuelBound 3` under `PureLiEnvWf 3` and `PureLiSigWf 3`:
-    for all `fuel` and all terms `t`, `dCheckFuelBound 3 env sig WallMask.li [] fuel t (.ind emptyTag []) = false`. -/
+    `dCheckFuelBound 5` under `PureLiEnvWf 5` and `PureLiSigWf 5`:
+    for all `fuel` and all terms `t`, `dCheckFuelBound 5 env sig WallMask.li [] fuel t (.ind emptyTag []) = false`. -/
 theorem xingCheckerBoundConsistent {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
-    (hEnv : PureLiEnvWf 3 env sig) (hSig : PureLiSigWf 3 env sig)
+    (hEnv : PureLiEnvWf 5 env sig) (hSig : PureLiSigWf 5 env sig)
     (hFalse : env emptyTag = some descFalse) :
-    ∀ fuel t, dCheckFuelBound 3 env sig WallMask.li [] fuel t (.ind emptyTag []) = false := by
+    ∀ fuel t, dCheckFuelBound 5 env sig WallMask.li [] fuel t (.ind emptyTag []) = false := by
   intro fuel t
-  cases h : dCheckFuelBound 3 env sig WallMask.li [] fuel t (.ind emptyTag []) with
+  cases h : dCheckFuelBound 5 env sig WallMask.li [] fuel t (.ind emptyTag []) with
   | false => rfl
   | true =>
     exfalso
     have hMem := semTypedMem (dCheckFuelBoundSemSound hEnv hSig h)
+    rw [semTmDescFalseEmpty hEnv hSig hFalse] at hMem
+    exact zNotMemEmpty _ hMem
+
+/-- **Mixed-Signature Zero-Pollution Theorem 2a (`xingCheckerBoundMixedConsistent`)**:
+    Over any mixed-wall signature `sig` whose `WallMask.li` projection `sigFilterLi sig` is
+    well-formed, `dCheckFuelBound 5` at `WallMask.li` rejects every closed term at `descFalse`
+    for all fuel budgets. -/
+theorem xingCheckerBoundMixedConsistent {env : DescIndEnv} {sig : DSig} {emptyTag : Nat}
+    (hEnv : PureLiEnvWf 5 env (sigFilterLi sig)) (hSig : PureLiSigWf 5 env (sigFilterLi sig))
+    (hFalse : env emptyTag = some descFalse) :
+    ∀ fuel t, dCheckFuelBound 5 env sig WallMask.li [] fuel t (.ind emptyTag []) = false := by
+  intro fuel t
+  cases h : dCheckFuelBound 5 env sig WallMask.li [] fuel t (.ind emptyTag []) with
+  | false => rfl
+  | true =>
+    exfalso
+    have hM := semModelOkOfSigFilterLi (fullTablesModelOk hEnv hSig)
+    have hMem := semTypedMem ((semCheckBoundAtAll hM fuel).checkSound [] t (.ind emptyTag [])
+      (boolAndTrue h).1 [] trivial)
     rw [semTmDescFalseEmpty hEnv hSig hFalse] at hMem
     exact zNotMemEmpty _ hMem
 

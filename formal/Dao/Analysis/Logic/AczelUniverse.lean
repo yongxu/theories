@@ -8,12 +8,12 @@ set_option genInjectivity false
 
 Provides a quotiented Aczel iterative set universe `ZFCSet` with true extensionality, an
 impredicative proposition universe `zPropU` separated from Kuratowski pairs via a three-element
-proof witness `zStar`, a bounded cumulative universe tower `zU` for levels `0` through `3`,
+proof witness `zStar`, a bounded cumulative universe tower `zU` for levels `0` through `5`,
 dependent function spaces `zPi`/`zLam`/`zApp` with exact β- and η-equality, and a generic
-indexed inductive family builder covering descriptive inductive shapes at levels `0` through `3`
+indexed inductive family builder covering descriptive inductive shapes at levels `0` through `5`
 (impredicative Knaster–Tarski least fixed points with empty and subsingleton large elimination
 at level `0`, and small indexed well-founded trees with injective tagged constructors and exact
-ι-reduction at levels `1` through `3`).
+ι-reduction at levels `1` through `5`).
 
 Provenance: draws on the bisimulation set universe, classical dependent-product closure, and
 three-element proof-witness separation developed in
@@ -27,7 +27,7 @@ without a hereditary-goodness filter.
 
 **Main theorem.** `zMemExt`: two quotiented Aczel sets with identical members are equal.
 **Main theorem.** `zPi_mem_zU`: dependent products close the bounded universe tower `zU` under
-impredicative `imaxNat` for all levels `0` through `3`.
+impredicative `imaxNat` for all levels `0` through `5`.
 **Main theorem.** `zBeta`: exact β-reduction `zApp (zLam A f) a = f a` on every `a ∈ A`.
 **Main theorem.** `zEta`: exact η-expansion `zLam A (fun a => zApp f a) = f` on every `f ∈ zPi A B`.
 **Main theorem.** `zPropInd_lfp`: level-0 inductive predicates coincide with the impredicative
@@ -35,10 +35,10 @@ Knaster–Tarski least fixed point.
 **Main theorem.** `zPropSubsingleton_largeElim_iota`: single-constructor proposition inductives
 with proposition-valued fields support large elimination into arbitrary motives with exact
 ι-reduction.
-**Main theorem.** `zTypeInd_mem_zU`: indexed inductive families at levels `1` through `3` whose
+**Main theorem.** `zTypeInd_mem_zU`: indexed inductive families at levels `1` through `5` whose
 constructor fields fit in `zU l` land in `zU l`.
 **Main theorem.** `zTypeIndRec_iota`: structural recursion on indexed inductive families at
-levels `1` through `3` satisfies exact ι-reduction for arbitrary motives.
+levels `1` through `5` satisfies exact ι-reduction for arbitrary motives.
 -/
 
 namespace Dao.Analysis.Logic.AczelUniverse
@@ -910,69 +910,97 @@ theorem zCollect_mem_zTypeU {I : Type u} {f : I → ZFCSet.{u + 1}}
   rw [zMemCollect, zMemCollect]
   exact ⟨fun ⟨i, h⟩ => ⟨i, h.trans (hg i.down)⟩, fun ⟨i, h⟩ => ⟨i, h.trans (hg i.down).symm⟩⟩
 
-/-! ### Bounded Cumulative Tower `zU 0 ∈ zU 1 ∈ zU 2 ∈ zU 3` inside `ZFCSet.{3}` -/
+/-! ### Bounded Cumulative Tower `zU 0 ∈ zU 1 ∈ zU 2 ∈ zU 3 ∈ zU 4 ∈ zU 5` inside `ZFCSet.{5}` -/
 
-/-- Level-0 universe (`Prop`) in `ZFCSet.{3}`. -/
-noncomputable def zU0 : ZFCSet.{3} := zPropU.{3}
+/-- Level-0 universe (`Prop`) in `ZFCSet.{5}`. -/
+noncomputable def zU0 : ZFCSet.{5} := zPropU.{5}
 
-/-- Level-1 universe (`AczelV.{0}`-small sets) in `ZFCSet.{3}`. -/
-def zU1 : ZFCSet.{3} := zLift (zLift zTypeU.{0})
+/-- Level-1 universe (`AczelV.{0}`-small sets) in `ZFCSet.{5}`. -/
+def zU1 : ZFCSet.{5} := zLift (zLift (zLift (zLift zTypeU.{0})))
 
-/-- Level-2 universe (`AczelV.{1}`-small sets) in `ZFCSet.{3}`. -/
-def zU2 : ZFCSet.{3} := zLift zTypeU.{1}
+/-- Level-2 universe (`AczelV.{1}`-small sets) in `ZFCSet.{5}`. -/
+def zU2 : ZFCSet.{5} := zLift (zLift (zLift zTypeU.{1}))
 
-/-- Level-3 universe (`AczelV.{2}`-small sets) in `ZFCSet.{3}`. -/
-def zU3 : ZFCSet.{3} := zTypeU.{2}
+/-- Level-3 universe (`AczelV.{2}`-small sets) in `ZFCSet.{5}`. -/
+def zU3 : ZFCSet.{5} := zLift (zLift zTypeU.{2})
 
-/-- Bounded cumulative universe tower indexed by `Nat` (clamped at level `3`). -/
-noncomputable def zU : Nat → ZFCSet.{3}
+/-- Level-4 universe (`AczelV.{3}`-small sets) in `ZFCSet.{5}`. -/
+def zU4 : ZFCSet.{5} := zLift zTypeU.{3}
+
+/-- Level-5 universe (`AczelV.{4}`-small sets) in `ZFCSet.{5}`. -/
+def zU5 : ZFCSet.{5} := zTypeU.{4}
+
+/-- Bounded cumulative universe tower indexed by `Nat` (clamped at level `5`). -/
+noncomputable def zU : Nat → ZFCSet.{5}
   | 0 => zU0
   | 1 => zU1
   | 2 => zU2
-  | _ + 3 => zU3
+  | 3 => zU3
+  | 4 => zU4
+  | _ + 5 => zU5
 
-/-- Bounded cumulative universe tower indexed by `Fin 4`. -/
-noncomputable abbrev zUFin (i : Fin 4) : ZFCSet.{3} := zU i.val
+/-- Bounded cumulative universe tower indexed by `Fin 6`. -/
+noncomputable abbrev zUFin (i : Fin 6) : ZFCSet.{5} := zU i.val
 
 theorem zU_zero : zU 0 = zPropU := rfl
 
-theorem zMemU1Iff {x : ZFCSet.{3}} :
-    x ∈ zU 1 ↔ ∃ a : ZFCSet.{0}, x = zLift (zLift (zLift a)) := by
-  change x ∈ zLift (zLift zTypeU.{0}) ↔ _
+theorem zMemU1Iff {x : ZFCSet.{5}} :
+    x ∈ zU 1 ↔ ∃ a : ZFCSet.{0}, x = zLift (zLift (zLift (zLift (zLift a)))) := by
+  change x ∈ zLift (zLift (zLift (zLift zTypeU.{0}))) ↔ _
   rw [zMemLiftIff]
   constructor
-  · intro ⟨y, hy, hxy⟩
-    subst hxy
-    obtain ⟨w, hw, hyw⟩ := zMemLiftIff.mp hy
-    subst hyw
-    obtain ⟨a, hwa⟩ := zMemTypeUIff.mp hw
-    subst hwa
+  · intro ⟨y₁, hy₁, h1⟩; subst h1
+    obtain ⟨y₂, hy₂, h2⟩ := zMemLiftIff.mp hy₁; subst h2
+    obtain ⟨y₃, hy₃, h3⟩ := zMemLiftIff.mp hy₂; subst h3
+    obtain ⟨y₄, hy₄, h4⟩ := zMemLiftIff.mp hy₃; subst h4
+    obtain ⟨a, h5⟩ := zMemTypeUIff.mp hy₄; subst h5
     exact ⟨a, rfl⟩
-  · intro ⟨a, ha⟩
-    subst ha
-    exact ⟨zLift (zLift a), zLift_mem_iff.mpr (zLift_mem_zTypeU a), rfl⟩
+  · intro ⟨a, ha⟩; subst ha
+    exact ⟨_, zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_zTypeU a))), rfl⟩
 
-theorem zMemU2Iff {x : ZFCSet.{3}} :
-    x ∈ zU 2 ↔ ∃ a : ZFCSet.{1}, x = zLift (zLift a) := by
-  change x ∈ zLift zTypeU.{1} ↔ _
+theorem zMemU2Iff {x : ZFCSet.{5}} :
+    x ∈ zU 2 ↔ ∃ a : ZFCSet.{1}, x = zLift (zLift (zLift (zLift a))) := by
+  change x ∈ zLift (zLift (zLift zTypeU.{1})) ↔ _
   rw [zMemLiftIff]
   constructor
-  · intro ⟨y, hy, hxy⟩
-    subst hxy
-    obtain ⟨a, hya⟩ := zMemTypeUIff.mp hy
-    subst hya
+  · intro ⟨y₁, hy₁, h1⟩; subst h1
+    obtain ⟨y₂, hy₂, h2⟩ := zMemLiftIff.mp hy₁; subst h2
+    obtain ⟨y₃, hy₃, h3⟩ := zMemLiftIff.mp hy₂; subst h3
+    obtain ⟨a, h4⟩ := zMemTypeUIff.mp hy₃; subst h4
     exact ⟨a, rfl⟩
-  · intro ⟨a, ha⟩
-    subst ha
+  · intro ⟨a, ha⟩; subst ha
+    exact ⟨_, zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_zTypeU a)), rfl⟩
+
+theorem zMemU3Iff {x : ZFCSet.{5}} :
+    x ∈ zU 3 ↔ ∃ a : ZFCSet.{2}, x = zLift (zLift (zLift a)) := by
+  change x ∈ zLift (zLift zTypeU.{2}) ↔ _
+  rw [zMemLiftIff]
+  constructor
+  · intro ⟨y₁, hy₁, h1⟩; subst h1
+    obtain ⟨y₂, hy₂, h2⟩ := zMemLiftIff.mp hy₁; subst h2
+    obtain ⟨a, h3⟩ := zMemTypeUIff.mp hy₂; subst h3
+    exact ⟨a, rfl⟩
+  · intro ⟨a, ha⟩; subst ha
+    exact ⟨_, zLift_mem_iff.mpr (zLift_mem_zTypeU a), rfl⟩
+
+theorem zMemU4Iff {x : ZFCSet.{5}} :
+    x ∈ zU 4 ↔ ∃ a : ZFCSet.{3}, x = zLift (zLift a) := by
+  change x ∈ zLift zTypeU.{3} ↔ _
+  rw [zMemLiftIff]
+  constructor
+  · intro ⟨y, hy, hxy⟩; subst hxy
+    obtain ⟨a, hya⟩ := zMemTypeUIff.mp hy; subst hya
+    exact ⟨a, rfl⟩
+  · intro ⟨a, ha⟩; subst ha
     exact ⟨zLift a, zLift_mem_zTypeU a, rfl⟩
 
-theorem zMemU3Iff {x : ZFCSet.{3}} :
-    x ∈ zU 3 ↔ ∃ a : ZFCSet.{2}, x = zLift a :=
+theorem zMemU5Iff {x : ZFCSet.{5}} :
+    x ∈ zU 5 ↔ ∃ a : ZFCSet.{4}, x = zLift a :=
   zMemTypeUIff
 
 theorem zU0_mem_zU1 : zU 0 ∈ zU 1 := by
   refine zMemU1Iff.mpr ⟨zPropU.{0}, ?_⟩
-  rw [zLift_zPropU, zLift_zPropU, zLift_zPropU]
+  rw [zLift_zPropU, zLift_zPropU, zLift_zPropU, zLift_zPropU, zLift_zPropU]
   rfl
 
 theorem zU1_mem_zU2 : zU 1 ∈ zU 2 :=
@@ -981,33 +1009,50 @@ theorem zU1_mem_zU2 : zU 1 ∈ zU 2 :=
 theorem zU2_mem_zU3 : zU 2 ∈ zU 3 :=
   zMemU3Iff.mpr ⟨zTypeU.{1}, rfl⟩
 
-theorem zU_mem_succ {n : Nat} (hn : n ≤ 2) : zU n ∈ zU (n + 1) := by
+theorem zU3_mem_zU4 : zU 3 ∈ zU 4 :=
+  zMemU4Iff.mpr ⟨zTypeU.{2}, rfl⟩
+
+theorem zU4_mem_zU5 : zU 4 ∈ zU 5 :=
+  zMemU5Iff.mpr ⟨zTypeU.{3}, rfl⟩
+
+theorem zU_mem_succ {n : Nat} (hn : n ≤ 4) : zU n ∈ zU (n + 1) := by
   match n with
   | 0 => exact zU0_mem_zU1
   | 1 => exact zU1_mem_zU2
   | 2 => exact zU2_mem_zU3
-  | k + 3 => exact (Nat.not_succ_le_zero k (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hn))).elim
+  | 3 => exact zU3_mem_zU4
+  | 4 => exact zU4_mem_zU5
+  | k + 5 =>
+    exact (Nat.not_succ_le_zero k
+      (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ
+        (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hn))))).elim
 
-theorem zU0_sub_zU1 {x : ZFCSet.{3}} (hx : x ∈ zU 0) : x ∈ zU 1 := by
+theorem zU0_sub_zU1 {x : ZFCSet.{5}} (hx : x ∈ zU 0) : x ∈ zU 1 := by
   cases zMemPropU.mp hx with
   | inl h0 =>
     rw [h0]
-    exact zMemU1Iff.mpr ⟨zEmpty.{0}, by rw [zLift_zEmpty, zLift_zEmpty, zLift_zEmpty]⟩
+    exact zMemU1Iff.mpr ⟨zEmpty.{0}, by rw [zLift_zEmpty, zLift_zEmpty, zLift_zEmpty, zLift_zEmpty, zLift_zEmpty]⟩
   | inr h1 =>
     rw [h1]
-    exact zMemU1Iff.mpr ⟨zTrue.{0}, by rw [zLift_zTrue, zLift_zTrue, zLift_zTrue]⟩
+    exact zMemU1Iff.mpr ⟨zTrue.{0}, by rw [zLift_zTrue, zLift_zTrue, zLift_zTrue, zLift_zTrue, zLift_zTrue]⟩
 
-theorem zU1_sub_zU2 {x : ZFCSet.{3}} (hx : x ∈ zU 1) : x ∈ zU 2 := by
-  obtain ⟨a, ha⟩ := zMemU1Iff.mp hx
-  subst ha
+theorem zU1_sub_zU2 {x : ZFCSet.{5}} (hx : x ∈ zU 1) : x ∈ zU 2 := by
+  obtain ⟨a, ha⟩ := zMemU1Iff.mp hx; subst ha
   exact zMemU2Iff.mpr ⟨zLift a, rfl⟩
 
-theorem zU2_sub_zU3 {x : ZFCSet.{3}} (hx : x ∈ zU 2) : x ∈ zU 3 := by
-  obtain ⟨a, ha⟩ := zMemU2Iff.mp hx
-  subst ha
+theorem zU2_sub_zU3 {x : ZFCSet.{5}} (hx : x ∈ zU 2) : x ∈ zU 3 := by
+  obtain ⟨a, ha⟩ := zMemU2Iff.mp hx; subst ha
   exact zMemU3Iff.mpr ⟨zLift a, rfl⟩
 
-theorem zU_cumul {m n : Nat} (hmn : m ≤ n) {x : ZFCSet.{3}} (hx : x ∈ zU m) : x ∈ zU n := by
+theorem zU3_sub_zU4 {x : ZFCSet.{5}} (hx : x ∈ zU 3) : x ∈ zU 4 := by
+  obtain ⟨a, ha⟩ := zMemU3Iff.mp hx; subst ha
+  exact zMemU4Iff.mpr ⟨zLift a, rfl⟩
+
+theorem zU4_sub_zU5 {x : ZFCSet.{5}} (hx : x ∈ zU 4) : x ∈ zU 5 := by
+  obtain ⟨a, ha⟩ := zMemU4Iff.mp hx; subst ha
+  exact zMemU5Iff.mpr ⟨zLift a, rfl⟩
+
+theorem zU_cumul {m n : Nat} (hmn : m ≤ n) {x : ZFCSet.{5}} (hx : x ∈ zU m) : x ∈ zU n := by
   induction hmn with
   | refl => exact hx
   | @step k _ ih =>
@@ -1015,128 +1060,182 @@ theorem zU_cumul {m n : Nat} (hmn : m ≤ n) {x : ZFCSet.{3}} (hx : x ∈ zU m) 
     | 0 => exact zU0_sub_zU1 ih
     | 1 => exact zU1_sub_zU2 ih
     | 2 => exact zU2_sub_zU3 ih
-    | _ + 3 => exact ih
+    | 3 => exact zU3_sub_zU4 ih
+    | 4 => exact zU4_sub_zU5 ih
+    | _ + 5 => exact ih
 
-theorem zU_trans {n : Nat} (hn : 1 ≤ n) {x y : ZFCSet.{3}} (hxy : x ∈ y) (hy : y ∈ zU n) :
+theorem zU_trans {n : Nat} (hn : 1 ≤ n) {x y : ZFCSet.{5}} (hxy : x ∈ y) (hy : y ∈ zU n) :
     x ∈ zU n := by
   match n with
   | 0 => exact (Nat.not_succ_le_zero 0 hn).elim
   | 1 =>
     obtain ⟨b, hb⟩ := zMemU1Iff.mp hy; subst hb
-    obtain ⟨w, hw, hxw⟩ := zMemLiftIff.mp hxy; subst hxw
-    obtain ⟨v, hv, hwv⟩ := zMemLiftIff.mp hw; subst hwv
-    obtain ⟨a, _, hva⟩ := zMemLiftIff.mp hv; subst hva
+    obtain ⟨y₁, hy₁, h1⟩ := zMemLiftIff.mp hxy; subst h1
+    obtain ⟨y₂, hy₂, h2⟩ := zMemLiftIff.mp hy₁; subst h2
+    obtain ⟨y₃, hy₃, h3⟩ := zMemLiftIff.mp hy₂; subst h3
+    obtain ⟨y₄, hy₄, h4⟩ := zMemLiftIff.mp hy₃; subst h4
+    obtain ⟨a, _, h5⟩ := zMemLiftIff.mp hy₄; subst h5
     exact zMemU1Iff.mpr ⟨a, rfl⟩
   | 2 =>
     obtain ⟨b, hb⟩ := zMemU2Iff.mp hy; subst hb
-    obtain ⟨w, hw, hxw⟩ := zMemLiftIff.mp hxy; subst hxw
-    obtain ⟨a, _, hwa⟩ := zMemLiftIff.mp hw; subst hwa
+    obtain ⟨y₁, hy₁, h1⟩ := zMemLiftIff.mp hxy; subst h1
+    obtain ⟨y₂, hy₂, h2⟩ := zMemLiftIff.mp hy₁; subst h2
+    obtain ⟨y₃, hy₃, h3⟩ := zMemLiftIff.mp hy₂; subst h3
+    obtain ⟨a, _, h4⟩ := zMemLiftIff.mp hy₃; subst h4
     exact zMemU2Iff.mpr ⟨a, rfl⟩
-  | _ + 3 =>
+  | 3 =>
+    obtain ⟨b, hb⟩ := zMemU3Iff.mp hy; subst hb
+    obtain ⟨y₁, hy₁, h1⟩ := zMemLiftIff.mp hxy; subst h1
+    obtain ⟨y₂, hy₂, h2⟩ := zMemLiftIff.mp hy₁; subst h2
+    obtain ⟨a, _, h3⟩ := zMemLiftIff.mp hy₂; subst h3
+    exact zMemU3Iff.mpr ⟨a, rfl⟩
+  | 4 =>
+    obtain ⟨b, hb⟩ := zMemU4Iff.mp hy; subst hb
+    obtain ⟨y₁, hy₁, h1⟩ := zMemLiftIff.mp hxy; subst h1
+    obtain ⟨a, _, h2⟩ := zMemLiftIff.mp hy₁; subst h2
+    exact zMemU4Iff.mpr ⟨a, rfl⟩
+  | _ + 5 =>
     exact zTypeU_trans hxy hy
 
-theorem zEmpty_mem_zU (n : Nat) : (zEmpty : ZFCSet.{3}) ∈ zU n :=
+theorem zEmpty_mem_zU (n : Nat) : (zEmpty : ZFCSet.{5}) ∈ zU n :=
   zU_cumul (Nat.zero_le n) zEmpty_mem_zPropU
 
-theorem zTrue_mem_zU (n : Nat) : (zTrue : ZFCSet.{3}) ∈ zU n :=
+theorem zTrue_mem_zU (n : Nat) : (zTrue : ZFCSet.{5}) ∈ zU n :=
   zU_cumul (Nat.zero_le n) zTrue_mem_zPropU
 
-theorem zProp_mem_zU (n : Nat) (P : Prop) : (zProp P : ZFCSet.{3}) ∈ zU n :=
+theorem zProp_mem_zU (n : Nat) (P : Prop) : (zProp P : ZFCSet.{5}) ∈ zU n :=
   zU_cumul (Nat.zero_le n) (zProp_mem_zPropU P)
 
-theorem zStar_mem_zU {n : Nat} (hn : 1 ≤ n) : (zStar : ZFCSet.{3}) ∈ zU n :=
-  zU_cumul hn (zMemU1Iff.mpr ⟨zStar.{0}, by rw [zLift_zStar, zLift_zStar, zLift_zStar]⟩)
+theorem zStar_mem_zU {n : Nat} (hn : 1 ≤ n) : (zStar : ZFCSet.{5}) ∈ zU n :=
+  zU_cumul hn (zMemU1Iff.mpr ⟨zStar.{0}, by rw [zLift_zStar, zLift_zStar, zLift_zStar, zLift_zStar, zLift_zStar]⟩)
 
-theorem zNat_mem_zU {n : Nat} (hn : 1 ≤ n) (k : Nat) : (zNat k : ZFCSet.{3}) ∈ zU n :=
-  zU_cumul hn (zMemU1Iff.mpr ⟨zNat.{0} k, by rw [zLift_zNat, zLift_zNat, zLift_zNat]⟩)
+theorem zNat_mem_zU {n : Nat} (hn : 1 ≤ n) (k : Nat) : (zNat k : ZFCSet.{5}) ∈ zU n :=
+  zU_cumul hn (zMemU1Iff.mpr ⟨zNat.{0} k, by rw [zLift_zNat, zLift_zNat, zLift_zNat, zLift_zNat, zLift_zNat]⟩)
 
-theorem zSingleton_mem_zU {n : Nat} (hn : 1 ≤ n) {x : ZFCSet.{3}} (hx : x ∈ zU n) :
+theorem zSingleton_mem_zU {n : Nat} (hn : 1 ≤ n) {x : ZFCSet.{5}} (hx : x ∈ zU n) :
     zSingleton x ∈ zU n := by
   match n with
   | 0 => exact (Nat.not_succ_le_zero 0 hn).elim
   | 1 =>
     obtain ⟨a, ha⟩ := zMemU1Iff.mp hx; subst ha
-    exact zMemU1Iff.mpr ⟨zSingleton a, by rw [zLift_zSingleton, zLift_zSingleton, zLift_zSingleton]⟩
+    exact zMemU1Iff.mpr ⟨zSingleton a, by rw [zLift_zSingleton, zLift_zSingleton, zLift_zSingleton, zLift_zSingleton, zLift_zSingleton]⟩
   | 2 =>
     obtain ⟨a, ha⟩ := zMemU2Iff.mp hx; subst ha
-    exact zMemU2Iff.mpr ⟨zSingleton a, by rw [zLift_zSingleton, zLift_zSingleton]⟩
-  | _ + 3 =>
+    exact zMemU2Iff.mpr ⟨zSingleton a, by rw [zLift_zSingleton, zLift_zSingleton, zLift_zSingleton, zLift_zSingleton]⟩
+  | 3 =>
     obtain ⟨a, ha⟩ := zMemU3Iff.mp hx; subst ha
-    exact zMemU3Iff.mpr ⟨zSingleton a, by rw [zLift_zSingleton]⟩
+    exact zMemU3Iff.mpr ⟨zSingleton a, by rw [zLift_zSingleton, zLift_zSingleton, zLift_zSingleton]⟩
+  | 4 =>
+    obtain ⟨a, ha⟩ := zMemU4Iff.mp hx; subst ha
+    exact zMemU4Iff.mpr ⟨zSingleton a, by rw [zLift_zSingleton, zLift_zSingleton]⟩
+  | _ + 5 =>
+    obtain ⟨a, ha⟩ := zMemU5Iff.mp hx; subst ha
+    exact zMemU5Iff.mpr ⟨zSingleton a, by rw [zLift_zSingleton]⟩
 
-theorem zUpair_mem_zU {n : Nat} (hn : 1 ≤ n) {x y : ZFCSet.{3}}
+theorem zUpair_mem_zU {n : Nat} (hn : 1 ≤ n) {x y : ZFCSet.{5}}
     (hx : x ∈ zU n) (hy : y ∈ zU n) : zUpair x y ∈ zU n := by
   match n with
   | 0 => exact (Nat.not_succ_le_zero 0 hn).elim
   | 1 =>
     obtain ⟨a, ha⟩ := zMemU1Iff.mp hx; subst ha
     obtain ⟨b, hb⟩ := zMemU1Iff.mp hy; subst hb
-    exact zMemU1Iff.mpr ⟨zUpair a b, by rw [zLift_zUpair, zLift_zUpair, zLift_zUpair]⟩
+    exact zMemU1Iff.mpr ⟨zUpair a b, by rw [zLift_zUpair, zLift_zUpair, zLift_zUpair, zLift_zUpair, zLift_zUpair]⟩
   | 2 =>
     obtain ⟨a, ha⟩ := zMemU2Iff.mp hx; subst ha
     obtain ⟨b, hb⟩ := zMemU2Iff.mp hy; subst hb
-    exact zMemU2Iff.mpr ⟨zUpair a b, by rw [zLift_zUpair, zLift_zUpair]⟩
-  | _ + 3 =>
+    exact zMemU2Iff.mpr ⟨zUpair a b, by rw [zLift_zUpair, zLift_zUpair, zLift_zUpair, zLift_zUpair]⟩
+  | 3 =>
     obtain ⟨a, ha⟩ := zMemU3Iff.mp hx; subst ha
     obtain ⟨b, hb⟩ := zMemU3Iff.mp hy; subst hb
-    exact zMemU3Iff.mpr ⟨zUpair a b, by rw [zLift_zUpair]⟩
+    exact zMemU3Iff.mpr ⟨zUpair a b, by rw [zLift_zUpair, zLift_zUpair, zLift_zUpair]⟩
+  | 4 =>
+    obtain ⟨a, ha⟩ := zMemU4Iff.mp hx; subst ha
+    obtain ⟨b, hb⟩ := zMemU4Iff.mp hy; subst hb
+    exact zMemU4Iff.mpr ⟨zUpair a b, by rw [zLift_zUpair, zLift_zUpair]⟩
+  | _ + 5 =>
+    obtain ⟨a, ha⟩ := zMemU5Iff.mp hx; subst ha
+    obtain ⟨b, hb⟩ := zMemU5Iff.mp hy; subst hb
+    exact zMemU5Iff.mpr ⟨zUpair a b, by rw [zLift_zUpair]⟩
 
-theorem zPair_mem_zU {n : Nat} (hn : 1 ≤ n) {x y : ZFCSet.{3}}
+theorem zPair_mem_zU {n : Nat} (hn : 1 ≤ n) {x y : ZFCSet.{5}}
     (hx : x ∈ zU n) (hy : y ∈ zU n) : zPair x y ∈ zU n :=
   zUpair_mem_zU hn (zSingleton_mem_zU hn hx) (zUpair_mem_zU hn hx hy)
 
-theorem zUnion_mem_zU {n : Nat} (hn : 1 ≤ n) {x : ZFCSet.{3}} (hx : x ∈ zU n) :
+theorem zUnion_mem_zU {n : Nat} (hn : 1 ≤ n) {x : ZFCSet.{5}} (hx : x ∈ zU n) :
     zUnion x ∈ zU n := by
   match n with
   | 0 => exact (Nat.not_succ_le_zero 0 hn).elim
   | 1 =>
     obtain ⟨a, ha⟩ := zMemU1Iff.mp hx; subst ha
-    exact zMemU1Iff.mpr ⟨zUnion a, by rw [zLift_zUnion, zLift_zUnion, zLift_zUnion]⟩
+    exact zMemU1Iff.mpr ⟨zUnion a, by rw [zLift_zUnion, zLift_zUnion, zLift_zUnion, zLift_zUnion, zLift_zUnion]⟩
   | 2 =>
     obtain ⟨a, ha⟩ := zMemU2Iff.mp hx; subst ha
-    exact zMemU2Iff.mpr ⟨zUnion a, by rw [zLift_zUnion, zLift_zUnion]⟩
-  | _ + 3 =>
+    exact zMemU2Iff.mpr ⟨zUnion a, by rw [zLift_zUnion, zLift_zUnion, zLift_zUnion, zLift_zUnion]⟩
+  | 3 =>
     obtain ⟨a, ha⟩ := zMemU3Iff.mp hx; subst ha
-    exact zMemU3Iff.mpr ⟨zUnion a, by rw [zLift_zUnion]⟩
+    exact zMemU3Iff.mpr ⟨zUnion a, by rw [zLift_zUnion, zLift_zUnion, zLift_zUnion]⟩
+  | 4 =>
+    obtain ⟨a, ha⟩ := zMemU4Iff.mp hx; subst ha
+    exact zMemU4Iff.mpr ⟨zUnion a, by rw [zLift_zUnion, zLift_zUnion]⟩
+  | _ + 5 =>
+    obtain ⟨a, ha⟩ := zMemU5Iff.mp hx; subst ha
+    exact zMemU5Iff.mpr ⟨zUnion a, by rw [zLift_zUnion]⟩
 
-theorem zInsert_mem_zU {n : Nat} (hn : 1 ≤ n) {x y : ZFCSet.{3}}
+theorem zInsert_mem_zU {n : Nat} (hn : 1 ≤ n) {x y : ZFCSet.{5}}
     (hx : x ∈ zU n) (hy : y ∈ zU n) : zInsert x y ∈ zU n :=
   zUnion_mem_zU hn (zUpair_mem_zU hn (zSingleton_mem_zU hn hx) hy)
 
-theorem zSep_mem_zU {n : Nat} (hn : 1 ≤ n) {s : ZFCSet.{3}} (hs : s ∈ zU n)
-    (P : ZFCSet.{3} → Prop) : zSep s P ∈ zU n := by
+theorem zSep_mem_zU {n : Nat} (hn : 1 ≤ n) {s : ZFCSet.{5}} (hs : s ∈ zU n)
+    (P : ZFCSet.{5} → Prop) : zSep s P ∈ zU n := by
   match n with
   | 0 => exact (Nat.not_succ_le_zero 0 hn).elim
   | 1 =>
     obtain ⟨a, ha⟩ := zMemU1Iff.mp hs; subst ha
-    refine zMemU1Iff.mpr ⟨zSep a (fun x => P (zLift (zLift (zLift x)))), ?_⟩
+    refine zMemU1Iff.mpr ⟨zSep a (fun x => P (zLift (zLift (zLift (zLift (zLift x)))))), ?_⟩
+    have h1 := zLift_zSep a (fun x => P (zLift (zLift (zLift (zLift x)))))
+    have h2 := zLift_zSep (zLift a) (fun x => P (zLift (zLift (zLift x))))
+    have h3 := zLift_zSep (zLift (zLift a)) (fun x => P (zLift (zLift x)))
+    have h4 := zLift_zSep (zLift (zLift (zLift a))) (fun x => P (zLift x))
+    have h5 := zLift_zSep (zLift (zLift (zLift (zLift a)))) P
+    rw [h1, h2, h3, h4, h5]
+  | 2 =>
+    obtain ⟨a, ha⟩ := zMemU2Iff.mp hs; subst ha
+    refine zMemU2Iff.mpr ⟨zSep a (fun x => P (zLift (zLift (zLift (zLift x))))), ?_⟩
+    have h1 := zLift_zSep a (fun x => P (zLift (zLift (zLift x))))
+    have h2 := zLift_zSep (zLift a) (fun x => P (zLift (zLift x)))
+    have h3 := zLift_zSep (zLift (zLift a)) (fun x => P (zLift x))
+    have h4 := zLift_zSep (zLift (zLift (zLift a))) P
+    rw [h1, h2, h3, h4]
+  | 3 =>
+    obtain ⟨a, ha⟩ := zMemU3Iff.mp hs; subst ha
+    refine zMemU3Iff.mpr ⟨zSep a (fun x => P (zLift (zLift (zLift x)))), ?_⟩
     have h1 := zLift_zSep a (fun x => P (zLift (zLift x)))
     have h2 := zLift_zSep (zLift a) (fun x => P (zLift x))
     have h3 := zLift_zSep (zLift (zLift a)) P
     rw [h1, h2, h3]
-  | 2 =>
-    obtain ⟨a, ha⟩ := zMemU2Iff.mp hs; subst ha
-    refine zMemU2Iff.mpr ⟨zSep a (fun x => P (zLift (zLift x))), ?_⟩
+  | 4 =>
+    obtain ⟨a, ha⟩ := zMemU4Iff.mp hs; subst ha
+    refine zMemU4Iff.mpr ⟨zSep a (fun x => P (zLift (zLift x))), ?_⟩
     have h1 := zLift_zSep a (fun x => P (zLift x))
     have h2 := zLift_zSep (zLift a) P
     rw [h1, h2]
-  | _ + 3 =>
-    obtain ⟨a, ha⟩ := zMemU3Iff.mp hs; subst ha
-    exact zMemU3Iff.mpr ⟨zSep a (fun x => P (zLift x)), (zLift_zSep a P).symm⟩
+  | _ + 5 =>
+    obtain ⟨a, ha⟩ := zMemU5Iff.mp hs; subst ha
+    exact zMemU5Iff.mpr ⟨zSep a (fun x => P (zLift x)), (zLift_zSep a P).symm⟩
 
-theorem zTag_mem_zU {n : Nat} (hn : 1 ≤ n) (k : Nat) {x : ZFCSet.{3}} (hx : x ∈ zU n) :
+theorem zTag_mem_zU {n : Nat} (hn : 1 ≤ n) (k : Nat) {x : ZFCSet.{5}} (hx : x ∈ zU n) :
     zTag k x ∈ zU n :=
   zPair_mem_zU hn (zNat_mem_zU hn k) hx
 
-theorem zInl_mem_zU {n : Nat} (hn : 1 ≤ n) {x : ZFCSet.{3}} (hx : x ∈ zU n) :
+theorem zInl_mem_zU {n : Nat} (hn : 1 ≤ n) {x : ZFCSet.{5}} (hx : x ∈ zU n) :
     zInl x ∈ zU n :=
   zTag_mem_zU hn 0 hx
 
-theorem zInr_mem_zU {n : Nat} (hn : 1 ≤ n) {x : ZFCSet.{3}} (hx : x ∈ zU n) :
+theorem zInr_mem_zU {n : Nat} (hn : 1 ≤ n) {x : ZFCSet.{5}} (hx : x ∈ zU n) :
     zInr x ∈ zU n :=
   zTag_mem_zU hn 1 hx
 
-theorem zTuple_mem_zU {n : Nat} (hn : 1 ≤ n) {xs : List ZFCSet.{3}}
+theorem zTuple_mem_zU {n : Nat} (hn : 1 ≤ n) {xs : List ZFCSet.{5}}
     (hxs : ∀ x, x ∈ xs → x ∈ zU n) : zTuple xs ∈ zU n := by
   induction xs with
   | nil => exact zEmpty_mem_zU n
@@ -1144,12 +1243,40 @@ theorem zTuple_mem_zU {n : Nat} (hn : 1 ≤ n) {xs : List ZFCSet.{3}}
     exact zPair_mem_zU hn (hxs x List.mem_cons_self)
       (ih (fun y hy => hxs y (List.mem_cons_of_mem x hy)))
 
-theorem zCollect_mem_zU1 {I : Type 0} {f : I → ZFCSet.{3}} (hf : ∀ i, f i ∈ zU 1) :
-    zCollect (ULift.{3, 0} I) (fun i => f i.down) ∈ zU 1 := by
+theorem zCollect_mem_zU1 {I : Type 0} {f : I → ZFCSet.{5}} (hf : ∀ i, f i ∈ zU 1) :
+    zCollect (ULift.{5, 0} I) (fun i => f i.down) ∈ zU 1 := by
   let g : I → ZFCSet.{0} := fun i => Classical.choose (zMemU1Iff.mp (hf i))
-  have hg : ∀ i, f i = zLift (zLift (zLift (g i))) :=
+  have hg : ∀ i, f i = zLift (zLift (zLift (zLift (zLift (g i))))) :=
     fun i => Classical.choose_spec (zMemU1Iff.mp (hf i))
   refine zMemU1Iff.mpr ⟨zCollect I g, ?_⟩
+  rw [zLift_zCollect, zLift_zCollect, zLift_zCollect, zLift_zCollect, zLift_zCollect]
+  apply zMemExt
+  intro z
+  rw [zMemCollect, zMemCollect]
+  constructor
+  · intro ⟨⟨i⟩, h⟩; exact ⟨⟨⟨⟨⟨⟨i⟩⟩⟩⟩⟩, h.trans (hg i)⟩
+  · intro ⟨⟨⟨⟨⟨⟨i⟩⟩⟩⟩⟩, h⟩; exact ⟨⟨i⟩, h.trans (hg i).symm⟩
+
+theorem zCollect_mem_zU2 {I : Type 1} {f : I → ZFCSet.{5}} (hf : ∀ i, f i ∈ zU 2) :
+    zCollect (ULift.{5, 1} I) (fun i => f i.down) ∈ zU 2 := by
+  let g : I → ZFCSet.{1} := fun i => Classical.choose (zMemU2Iff.mp (hf i))
+  have hg : ∀ i, f i = zLift (zLift (zLift (zLift (g i)))) :=
+    fun i => Classical.choose_spec (zMemU2Iff.mp (hf i))
+  refine zMemU2Iff.mpr ⟨zCollect I g, ?_⟩
+  rw [zLift_zCollect, zLift_zCollect, zLift_zCollect, zLift_zCollect]
+  apply zMemExt
+  intro z
+  rw [zMemCollect, zMemCollect]
+  constructor
+  · intro ⟨⟨i⟩, h⟩; exact ⟨⟨⟨⟨⟨i⟩⟩⟩⟩, h.trans (hg i)⟩
+  · intro ⟨⟨⟨⟨⟨i⟩⟩⟩⟩, h⟩; exact ⟨⟨i⟩, h.trans (hg i).symm⟩
+
+theorem zCollect_mem_zU3 {I : Type 2} {f : I → ZFCSet.{5}} (hf : ∀ i, f i ∈ zU 3) :
+    zCollect (ULift.{5, 2} I) (fun i => f i.down) ∈ zU 3 := by
+  let g : I → ZFCSet.{2} := fun i => Classical.choose (zMemU3Iff.mp (hf i))
+  have hg : ∀ i, f i = zLift (zLift (zLift (g i))) :=
+    fun i => Classical.choose_spec (zMemU3Iff.mp (hf i))
+  refine zMemU3Iff.mpr ⟨zCollect I g, ?_⟩
   rw [zLift_zCollect, zLift_zCollect, zLift_zCollect]
   apply zMemExt
   intro z
@@ -1158,12 +1285,12 @@ theorem zCollect_mem_zU1 {I : Type 0} {f : I → ZFCSet.{3}} (hf : ∀ i, f i �
   · intro ⟨⟨i⟩, h⟩; exact ⟨⟨⟨⟨i⟩⟩⟩, h.trans (hg i)⟩
   · intro ⟨⟨⟨⟨i⟩⟩⟩, h⟩; exact ⟨⟨i⟩, h.trans (hg i).symm⟩
 
-theorem zCollect_mem_zU2 {I : Type 1} {f : I → ZFCSet.{3}} (hf : ∀ i, f i ∈ zU 2) :
-    zCollect (ULift.{3, 1} I) (fun i => f i.down) ∈ zU 2 := by
-  let g : I → ZFCSet.{1} := fun i => Classical.choose (zMemU2Iff.mp (hf i))
+theorem zCollect_mem_zU4 {I : Type 3} {f : I → ZFCSet.{5}} (hf : ∀ i, f i ∈ zU 4) :
+    zCollect (ULift.{5, 3} I) (fun i => f i.down) ∈ zU 4 := by
+  let g : I → ZFCSet.{3} := fun i => Classical.choose (zMemU4Iff.mp (hf i))
   have hg : ∀ i, f i = zLift (zLift (g i)) :=
-    fun i => Classical.choose_spec (zMemU2Iff.mp (hf i))
-  refine zMemU2Iff.mpr ⟨zCollect I g, ?_⟩
+    fun i => Classical.choose_spec (zMemU4Iff.mp (hf i))
+  refine zMemU4Iff.mpr ⟨zCollect I g, ?_⟩
   rw [zLift_zCollect, zLift_zCollect]
   apply zMemExt
   intro z
@@ -1172,67 +1299,105 @@ theorem zCollect_mem_zU2 {I : Type 1} {f : I → ZFCSet.{3}} (hf : ∀ i, f i �
   · intro ⟨⟨i⟩, h⟩; exact ⟨⟨⟨i⟩⟩, h.trans (hg i)⟩
   · intro ⟨⟨⟨i⟩⟩, h⟩; exact ⟨⟨i⟩, h.trans (hg i).symm⟩
 
-theorem zCollect_mem_zU3 {I : Type 2} {f : I → ZFCSet.{3}} (hf : ∀ i, f i ∈ zU 3) :
-    zCollect (ULift.{3, 2} I) (fun i => f i.down) ∈ zU 3 :=
+theorem zCollect_mem_zU5 {I : Type 4} {f : I → ZFCSet.{5}} (hf : ∀ i, f i ∈ zU 5) :
+    zCollect (ULift.{5, 4} I) (fun i => f i.down) ∈ zU 5 :=
   zCollect_mem_zTypeU hf
 
-theorem zReplace_mem_zU {n : Nat} (hn : 1 ≤ n) {s : ZFCSet.{3}} {f : ZFCSet.{3} → ZFCSet.{3}}
+theorem zReplace_mem_zU {n : Nat} (hn : 1 ≤ n) {s : ZFCSet.{5}} {f : ZFCSet.{5} → ZFCSet.{5}}
     (hs : s ∈ zU n) (hf : ∀ x, x ∈ s → f x ∈ zU n) : zReplace s f ∈ zU n := by
   match n with
   | 0 => exact (Nat.not_succ_le_zero 0 hn).elim
   | 1 =>
     obtain ⟨a, ha⟩ := zMemU1Iff.mp hs; subst ha
-    have heq : zReplace (zLift (zLift (zLift a))) f =
-        zCollect (ULift.{3, 0} a.Idx) (fun i => f (zLift (zLift (zLift (a.elem i.down))))) := by
-      apply zMemExt
-      intro y
-      rw [zMemReplace, zMemCollect]
+    have heq : zReplace (zLift (zLift (zLift (zLift (zLift a))))) f =
+        zCollect (ULift.{5, 0} a.Idx)
+          (fun i => f (zLift (zLift (zLift (zLift (zLift (a.elem i.down))))))) := by
+      apply zMemExt; intro y; rw [zMemReplace, zMemCollect]
       constructor
       · intro ⟨x, hx, hy⟩; subst hy
-        obtain ⟨x₂, hx₂, hxEq⟩ := zMemLiftIff.mp hx; subst hxEq
-        obtain ⟨x₁, hx₁, hx₂Eq⟩ := zMemLiftIff.mp hx₂; subst hx₂Eq
-        obtain ⟨x₀, hx₀, hx₁Eq⟩ := zMemLiftIff.mp hx₁; subst hx₁Eq
+        obtain ⟨x₄, hx₄, h1⟩ := zMemLiftIff.mp hx; subst h1
+        obtain ⟨x₃, hx₃, h2⟩ := zMemLiftIff.mp hx₄; subst h2
+        obtain ⟨x₂, hx₂, h3⟩ := zMemLiftIff.mp hx₃; subst h3
+        obtain ⟨x₁, hx₁, h4⟩ := zMemLiftIff.mp hx₂; subst h4
+        obtain ⟨x₀, hx₀, h5⟩ := zMemLiftIff.mp hx₁; subst h5
+        obtain ⟨i, hi⟩ := ZFCSet.memIffExistsElem.mp hx₀; subst hi
+        exact ⟨⟨i⟩, rfl⟩
+      · intro ⟨⟨i⟩, hy⟩; subst hy
+        exact ⟨_, zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr
+          (zLift_mem_iff.mpr (zLift_mem_iff.mpr (a.elemMem i))))), rfl⟩
+    rw [heq]
+    exact zCollect_mem_zU1 (fun i =>
+      hf _ (zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr
+        (zLift_mem_iff.mpr (zLift_mem_iff.mpr (a.elemMem i)))))))
+  | 2 =>
+    obtain ⟨a, ha⟩ := zMemU2Iff.mp hs; subst ha
+    have heq : zReplace (zLift (zLift (zLift (zLift a)))) f =
+        zCollect (ULift.{5, 1} a.Idx)
+          (fun i => f (zLift (zLift (zLift (zLift (a.elem i.down)))))) := by
+      apply zMemExt; intro y; rw [zMemReplace, zMemCollect]
+      constructor
+      · intro ⟨x, hx, hy⟩; subst hy
+        obtain ⟨x₃, hx₃, h1⟩ := zMemLiftIff.mp hx; subst h1
+        obtain ⟨x₂, hx₂, h2⟩ := zMemLiftIff.mp hx₃; subst h2
+        obtain ⟨x₁, hx₁, h3⟩ := zMemLiftIff.mp hx₂; subst h3
+        obtain ⟨x₀, hx₀, h4⟩ := zMemLiftIff.mp hx₁; subst h4
+        obtain ⟨i, hi⟩ := ZFCSet.memIffExistsElem.mp hx₀; subst hi
+        exact ⟨⟨i⟩, rfl⟩
+      · intro ⟨⟨i⟩, hy⟩; subst hy
+        exact ⟨_, zLift_mem_iff.mpr (zLift_mem_iff.mpr
+          (zLift_mem_iff.mpr (zLift_mem_iff.mpr (a.elemMem i)))), rfl⟩
+    rw [heq]
+    exact zCollect_mem_zU2 (fun i =>
+      hf _ (zLift_mem_iff.mpr (zLift_mem_iff.mpr
+        (zLift_mem_iff.mpr (zLift_mem_iff.mpr (a.elemMem i))))))
+  | 3 =>
+    obtain ⟨a, ha⟩ := zMemU3Iff.mp hs; subst ha
+    have heq : zReplace (zLift (zLift (zLift a))) f =
+        zCollect (ULift.{5, 2} a.Idx)
+          (fun i => f (zLift (zLift (zLift (a.elem i.down))))) := by
+      apply zMemExt; intro y; rw [zMemReplace, zMemCollect]
+      constructor
+      · intro ⟨x, hx, hy⟩; subst hy
+        obtain ⟨x₂, hx₂, h1⟩ := zMemLiftIff.mp hx; subst h1
+        obtain ⟨x₁, hx₁, h2⟩ := zMemLiftIff.mp hx₂; subst h2
+        obtain ⟨x₀, hx₀, h3⟩ := zMemLiftIff.mp hx₁; subst h3
         obtain ⟨i, hi⟩ := ZFCSet.memIffExistsElem.mp hx₀; subst hi
         exact ⟨⟨i⟩, rfl⟩
       · intro ⟨⟨i⟩, hy⟩; subst hy
         exact ⟨_, zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr (a.elemMem i))), rfl⟩
     rw [heq]
-    exact zCollect_mem_zU1 (fun i =>
+    exact zCollect_mem_zU3 (fun i =>
       hf _ (zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr (a.elemMem i)))))
-  | 2 =>
-    obtain ⟨a, ha⟩ := zMemU2Iff.mp hs; subst ha
+  | 4 =>
+    obtain ⟨a, ha⟩ := zMemU4Iff.mp hs; subst ha
     have heq : zReplace (zLift (zLift a)) f =
-        zCollect (ULift.{3, 1} a.Idx) (fun i => f (zLift (zLift (a.elem i.down)))) := by
-      apply zMemExt
-      intro y
-      rw [zMemReplace, zMemCollect]
+        zCollect (ULift.{5, 3} a.Idx) (fun i => f (zLift (zLift (a.elem i.down)))) := by
+      apply zMemExt; intro y; rw [zMemReplace, zMemCollect]
       constructor
       · intro ⟨x, hx, hy⟩; subst hy
-        obtain ⟨x₁, hx₁, hxEq⟩ := zMemLiftIff.mp hx; subst hxEq
-        obtain ⟨x₀, hx₀, hx₁Eq⟩ := zMemLiftIff.mp hx₁; subst hx₁Eq
+        obtain ⟨x₁, hx₁, h1⟩ := zMemLiftIff.mp hx; subst h1
+        obtain ⟨x₀, hx₀, h2⟩ := zMemLiftIff.mp hx₁; subst h2
         obtain ⟨i, hi⟩ := ZFCSet.memIffExistsElem.mp hx₀; subst hi
         exact ⟨⟨i⟩, rfl⟩
       · intro ⟨⟨i⟩, hy⟩; subst hy
         exact ⟨_, zLift_mem_iff.mpr (zLift_mem_iff.mpr (a.elemMem i)), rfl⟩
     rw [heq]
-    exact zCollect_mem_zU2 (fun i =>
+    exact zCollect_mem_zU4 (fun i =>
       hf _ (zLift_mem_iff.mpr (zLift_mem_iff.mpr (a.elemMem i))))
-  | _ + 3 =>
-    obtain ⟨a, ha⟩ := zMemU3Iff.mp hs; subst ha
+  | _ + 5 =>
+    obtain ⟨a, ha⟩ := zMemU5Iff.mp hs; subst ha
     have heq : zReplace (zLift a) f =
-        zCollect (ULift.{3, 2} a.Idx) (fun i => f (zLift (a.elem i.down))) := by
-      apply zMemExt
-      intro y
-      rw [zMemReplace, zMemCollect]
+        zCollect (ULift.{5, 4} a.Idx) (fun i => f (zLift (a.elem i.down))) := by
+      apply zMemExt; intro y; rw [zMemReplace, zMemCollect]
       constructor
       · intro ⟨x, hx, hy⟩; subst hy
-        obtain ⟨x₀, hx₀, hxEq⟩ := zMemLiftIff.mp hx; subst hxEq
+        obtain ⟨x₀, hx₀, h1⟩ := zMemLiftIff.mp hx; subst h1
         obtain ⟨i, hi⟩ := ZFCSet.memIffExistsElem.mp hx₀; subst hi
         exact ⟨⟨i⟩, rfl⟩
       · intro ⟨⟨i⟩, hy⟩; subst hy
         exact ⟨_, zLift_mem_iff.mpr (a.elemMem i), rfl⟩
     rw [heq]
-    exact zCollect_mem_zU3 (fun i => hf _ (zLift_mem_iff.mpr (a.elemMem i)))
+    exact zCollect_mem_zU5 (fun i => hf _ (zLift_mem_iff.mpr (a.elemMem i)))
 
 /-! ## 5. Dependent Products (`zPi`), Functions-as-Graphs (`zLam`, `zApp`), Exact β & η -/
 
@@ -1466,82 +1631,40 @@ theorem zPiGraph_mem_zTypeU {A : ZFCSet.{u + 1}} {B : ZFCSet.{u + 1} → ZFCSet.
     exact (Classical.choose_spec (zMemTypeUIff.mp (hB (zLift a) (zLift_mem_iff.mpr ha)))).symm
   exact zMemTypeUIff.mpr ⟨zPiGraph A₀ B₀, (zLift_zPiGraph hAgree).symm⟩
 
-theorem zPiGraph_mem_zU {n : Nat} (hn : 1 ≤ n) {A : ZFCSet.{3}} {B : ZFCSet.{3} → ZFCSet.{3}}
+private theorem zPiGraph_mem_zLift {U : ZFCSet.{u}}
+    (hClosed : ∀ {A : ZFCSet.{u}} {B : ZFCSet.{u} → ZFCSet.{u}},
+      A ∈ U → (∀ a, a ∈ A → B a ∈ U) → zPiGraph A B ∈ U)
+    {A : ZFCSet.{u + 1}} {B : ZFCSet.{u + 1} → ZFCSet.{u + 1}}
+    (hA : A ∈ zLift U) (hB : ∀ a, a ∈ A → B a ∈ zLift U) :
+    zPiGraph A B ∈ zLift U := by
+  obtain ⟨A₀, hA₀U, hA₀⟩ := zMemLiftIff.mp hA; subst hA₀
+  let B₀ : ZFCSet.{u} → ZFCSet.{u} := fun a =>
+    if h : a ∈ A₀ then Classical.choose (zMemLiftIff.mp (hB (zLift a) (zLift_mem_iff.mpr h)))
+    else zEmpty
+  have hB₀U : ∀ a, a ∈ A₀ → B₀ a ∈ U := fun a ha => by
+    dsimp only [B₀]; rw [dif_pos ha]
+    exact (Classical.choose_spec (zMemLiftIff.mp (hB (zLift a) (zLift_mem_iff.mpr ha)))).1
+  have hAgree : ∀ a, a ∈ A₀ → zLift (B₀ a) = B (zLift a) := fun a ha => by
+    dsimp only [B₀]; rw [dif_pos ha]
+    exact (Classical.choose_spec (zMemLiftIff.mp (hB (zLift a) (zLift_mem_iff.mpr ha)))).2.symm
+  exact zMemLiftIff.mpr ⟨zPiGraph A₀ B₀, hClosed hA₀U hB₀U, (zLift_zPiGraph hAgree).symm⟩
+
+theorem zPiGraph_mem_zU {n : Nat} (hn : 1 ≤ n) {A : ZFCSet.{5}} {B : ZFCSet.{5} → ZFCSet.{5}}
     (hA : A ∈ zU n) (hB : ∀ a, a ∈ A → B a ∈ zU n) :
     zPiGraph A B ∈ zU n := by
   match n with
   | 0 => exact (Nat.not_succ_le_zero 0 hn).elim
   | 1 =>
-    obtain ⟨A₀, hA₀⟩ := zMemU1Iff.mp hA; subst hA₀
-    let B₀ : ZFCSet.{0} → ZFCSet.{0} := fun a =>
-      if h : a ∈ A₀ then
-        Classical.choose (zMemU1Iff.mp
-          (hB _ (zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr h)))))
-      else zEmpty
-    have hAgree : ∀ a, a ∈ A₀ → zLift (zLift (zLift (B₀ a))) = B (zLift (zLift (zLift a))) := by
-      intro a ha
-      dsimp only [B₀]
-      rw [dif_pos ha]
-      exact (Classical.choose_spec (zMemU1Iff.mp
-        (hB _ (zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr ha)))))).symm
-    have h1 : zLift (zPiGraph A₀ B₀) =
-        zPiGraph (zLift A₀) (fun x =>
-          if h : ∃ a, x = zLift a then zLift (B₀ (Classical.choose h)) else zEmpty) := by
-      apply zLift_zPiGraph
-      intro a _
-      have hex : ∃ a', zLift a = zLift a' := ⟨a, rfl⟩
-      rw [dif_pos hex, (zLift_inj.mp (Classical.choose_spec hex)).symm]
-    have h2 : zLift (zLift (zPiGraph A₀ B₀)) =
-        zPiGraph (zLift (zLift A₀)) (fun x =>
-          if h : ∃ a, x = zLift (zLift a) then zLift (zLift (B₀ (Classical.choose h))) else zEmpty) := by
-      rw [h1]
-      apply zLift_zPiGraph
-      intro x hx
-      obtain ⟨a, _, hxa⟩ := zMemLiftIff.mp hx; subst hxa
-      have hex1 : ∃ a', zLift a = zLift a' := ⟨a, rfl⟩
-      have hex2 : ∃ a', zLift (zLift a) = zLift (zLift a') := ⟨a, rfl⟩
-      rw [dif_pos hex1, dif_pos hex2,
-        (zLift_inj.mp (Classical.choose_spec hex1)).symm,
-        (zLift_inj.mp (zLift_inj.mp (Classical.choose_spec hex2))).symm]
-    have h3 : zLift (zLift (zLift (zPiGraph A₀ B₀))) = zPiGraph (zLift (zLift (zLift A₀))) B := by
-      rw [h2]
-      apply zLift_zPiGraph
-      intro x hx
-      obtain ⟨y, hy, hxy⟩ := zMemLiftIff.mp hx; subst hxy
-      obtain ⟨a, ha, hya⟩ := zMemLiftIff.mp hy; subst hya
-      have hex2 : ∃ a', zLift (zLift a) = zLift (zLift a') := ⟨a, rfl⟩
-      rw [dif_pos hex2, (zLift_inj.mp (zLift_inj.mp (Classical.choose_spec hex2))).symm]
-      exact hAgree a ha
-    exact zMemU1Iff.mpr ⟨zPiGraph A₀ B₀, h3.symm⟩
+    exact zPiGraph_mem_zLift (zPiGraph_mem_zLift (zPiGraph_mem_zLift
+      (zPiGraph_mem_zLift zPiGraph_mem_zTypeU))) hA hB
   | 2 =>
-    obtain ⟨A₀, hA₀⟩ := zMemU2Iff.mp hA; subst hA₀
-    let B₀ : ZFCSet.{1} → ZFCSet.{1} := fun a =>
-      if h : a ∈ A₀ then
-        Classical.choose (zMemU2Iff.mp (hB _ (zLift_mem_iff.mpr (zLift_mem_iff.mpr h))))
-      else zEmpty
-    have hAgree : ∀ a, a ∈ A₀ → zLift (zLift (B₀ a)) = B (zLift (zLift a)) := by
-      intro a ha
-      dsimp only [B₀]
-      rw [dif_pos ha]
-      exact (Classical.choose_spec (zMemU2Iff.mp
-        (hB _ (zLift_mem_iff.mpr (zLift_mem_iff.mpr ha))))).symm
-    have h1 : zLift (zPiGraph A₀ B₀) =
-        zPiGraph (zLift A₀) (fun x =>
-          if h : ∃ a, x = zLift a then zLift (B₀ (Classical.choose h)) else zEmpty) := by
-      apply zLift_zPiGraph
-      intro a _
-      have hex : ∃ a', zLift a = zLift a' := ⟨a, rfl⟩
-      rw [dif_pos hex, (zLift_inj.mp (Classical.choose_spec hex)).symm]
-    have h2 : zLift (zLift (zPiGraph A₀ B₀)) = zPiGraph (zLift (zLift A₀)) B := by
-      rw [h1]
-      apply zLift_zPiGraph
-      intro x hx
-      obtain ⟨a, ha, hxa⟩ := zMemLiftIff.mp hx; subst hxa
-      have hex : ∃ a', zLift a = zLift a' := ⟨a, rfl⟩
-      rw [dif_pos hex, (zLift_inj.mp (Classical.choose_spec hex)).symm]
-      exact hAgree a ha
-    exact zMemU2Iff.mpr ⟨zPiGraph A₀ B₀, h2.symm⟩
-  | _ + 3 =>
+    exact zPiGraph_mem_zLift (zPiGraph_mem_zLift
+      (zPiGraph_mem_zLift zPiGraph_mem_zTypeU)) hA hB
+  | 3 =>
+    exact zPiGraph_mem_zLift (zPiGraph_mem_zLift zPiGraph_mem_zTypeU) hA hB
+  | 4 =>
+    exact zPiGraph_mem_zLift zPiGraph_mem_zTypeU hA hB
+  | _ + 5 =>
     exact zPiGraph_mem_zTypeU hA hB
 
 /-! ### Dependent Product `zPi`, Abstraction `zLam`, Application `zApp` -/
@@ -1623,9 +1746,9 @@ theorem zLam_eq_zStar_of_empty {A : ZFCSet.{u}} {f : ZFCSet.{u} → ZFCSet.{u}}
 theorem zApp_zStar (a : ZFCSet.{u}) : zApp zStar a = zStar := by
   unfold zApp; rw [if_pos rfl]
 
-/-- Closure of `zU` under dependent products (`imaxNat` rule, covering all `u, v ≤ 3`). -/
+/-- Closure of `zU` under dependent products (`imaxNat` rule, covering all `u, v ≤ 5`). -/
 theorem zPi_mem_zU {u v : Nat}
-    {A : ZFCSet.{3}} {B : ZFCSet.{3} → ZFCSet.{3}}
+    {A : ZFCSet.{5}} {B : ZFCSet.{5} → ZFCSet.{5}}
     (hA : A ∈ zU u) (hB : ∀ a, a ∈ A → B a ∈ zU v) :
     zPi A B ∈ zU (imaxNat u v) := by
   unfold zPi imaxNat
@@ -1646,7 +1769,7 @@ theorem zPi_mem_zU {u v : Nat}
     · rw [if_pos hcs]; exact zStar_mem_zU hm_pos
     · rw [if_neg hcs]; exact zU_trans hm_pos hg hPiG
 
-theorem zLam_mem_zU {n : Nat} (hn : 1 ≤ n) {A : ZFCSet.{3}} {f : ZFCSet.{3} → ZFCSet.{3}}
+theorem zLam_mem_zU {n : Nat} (hn : 1 ≤ n) {A : ZFCSet.{5}} {f : ZFCSet.{5} → ZFCSet.{5}}
     (hA : A ∈ zU n) (hf : ∀ a, a ∈ A → f a ∈ zU n) : zLam A f ∈ zU n := by
   unfold zLam
   by_cases hs : ∀ a, a ∈ A → f a = zStar
@@ -1740,62 +1863,62 @@ theorem zEta {A f : ZFCSet.{u}} {B : ZFCSet.{u} → ZFCSet.{u}} (hf : f ∈ zPi 
 /-! ## 6. Dependent Telescopes (`ValidTel`, `zPiTel`, `zLamTel`, `zAppTel`) -/
 
 /-- Structural accumulator helper for `ValidTel`. -/
-def ValidTelAux : List (List ZFCSet.{3} → ZFCSet.{3}) → List ZFCSet.{3} → List ZFCSet.{3} → Prop
+def ValidTelAux : List (List ZFCSet.{5} → ZFCSet.{5}) → List ZFCSet.{5} → List ZFCSet.{5} → Prop
   | [], _, [] => True
   | B :: Bs, acc, b :: bvals => b ∈ B acc ∧ ValidTelAux Bs (acc ++ [b]) bvals
   | _, _, _ => False
 
 /-- Validity of a binder-argument list against a dependent telescope of domains. -/
-abbrev ValidTel (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (bvals : List ZFCSet.{3}) : Prop :=
+abbrev ValidTel (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (bvals : List ZFCSet.{5}) : Prop :=
   ValidTelAux bs [] bvals
 
 /-- Structural accumulator helper for `TelSmall`. -/
-def TelSmallAux (U : ZFCSet.{3}) : List (List ZFCSet.{3} → ZFCSet.{3}) → List ZFCSet.{3} → Prop
+def TelSmallAux (U : ZFCSet.{5}) : List (List ZFCSet.{5} → ZFCSet.{5}) → List ZFCSet.{5} → Prop
   | [], _ => True
   | B :: Bs, acc => B acc ∈ U ∧ ∀ b, b ∈ B acc → TelSmallAux U Bs (acc ++ [b])
 
 /-- Smallness of every domain in a dependent telescope relative to a universe `U`. -/
-abbrev TelSmall (U : ZFCSet.{3}) (bs : List (List ZFCSet.{3} → ZFCSet.{3})) : Prop :=
+abbrev TelSmall (U : ZFCSet.{5}) (bs : List (List ZFCSet.{5} → ZFCSet.{5})) : Prop :=
   TelSmallAux U bs []
 
 /-- Structural accumulator helper for `zPiTel`. -/
 noncomputable def zPiTelAux :
-    List (List ZFCSet.{3} → ZFCSet.{3}) → List ZFCSet.{3} →
-    (List ZFCSet.{3} → ZFCSet.{3}) → ZFCSet.{3}
+    List (List ZFCSet.{5} → ZFCSet.{5}) → List ZFCSet.{5} →
+    (List ZFCSet.{5} → ZFCSet.{5}) → ZFCSet.{5}
   | [], _, cod => cod []
   | B :: Bs, acc, cod =>
       zPi (B acc) (fun b => zPiTelAux Bs (acc ++ [b]) (fun xs => cod (b :: xs)))
 
 /-- Iterated dependent product over a telescope of binder domains. -/
-noncomputable abbrev zPiTel (bs : List (List ZFCSet.{3} → ZFCSet.{3}))
-    (cod : List ZFCSet.{3} → ZFCSet.{3}) : ZFCSet.{3} :=
+noncomputable abbrev zPiTel (bs : List (List ZFCSet.{5} → ZFCSet.{5}))
+    (cod : List ZFCSet.{5} → ZFCSet.{5}) : ZFCSet.{5} :=
   zPiTelAux bs [] cod
 
 /-- Structural accumulator helper for `zLamTel`. -/
 noncomputable def zLamTelAux :
-    List (List ZFCSet.{3} → ZFCSet.{3}) → List ZFCSet.{3} →
-    (List ZFCSet.{3} → ZFCSet.{3}) → ZFCSet.{3}
+    List (List ZFCSet.{5} → ZFCSet.{5}) → List ZFCSet.{5} →
+    (List ZFCSet.{5} → ZFCSet.{5}) → ZFCSet.{5}
   | [], _, body => body []
   | B :: Bs, acc, body =>
       zLam (B acc) (fun b => zLamTelAux Bs (acc ++ [b]) (fun xs => body (b :: xs)))
 
 /-- Iterated lambda abstraction over a telescope of binder domains. -/
-noncomputable abbrev zLamTel (bs : List (List ZFCSet.{3} → ZFCSet.{3}))
-    (body : List ZFCSet.{3} → ZFCSet.{3}) : ZFCSet.{3} :=
+noncomputable abbrev zLamTel (bs : List (List ZFCSet.{5} → ZFCSet.{5}))
+    (body : List ZFCSet.{5} → ZFCSet.{5}) : ZFCSet.{5} :=
   zLamTelAux bs [] body
 
 /-- Left-associated iterated application `f a₁ … a_k`. -/
-noncomputable def zAppTel : ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}
+noncomputable def zAppTel : ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}
   | f, [] => f
   | f, a :: as => zAppTel (zApp f a) as
 
-theorem zAppTel_append (f : ZFCSet.{3}) (xs ys : List ZFCSet.{3}) :
+theorem zAppTel_append (f : ZFCSet.{5}) (xs ys : List ZFCSet.{5}) :
     zAppTel f (xs ++ ys) = zAppTel (zAppTel f xs) ys := by
   induction xs generalizing f with
   | nil => rfl
   | cons x xs ih => exact ih (zApp f x)
 
-theorem zAppTel_zStar (xs : List ZFCSet.{3}) : zAppTel zStar xs = zStar := by
+theorem zAppTel_zStar (xs : List ZFCSet.{5}) : zAppTel zStar xs = zStar := by
   induction xs with
   | nil => rfl
   | cons x xs ih =>
@@ -1803,35 +1926,35 @@ theorem zAppTel_zStar (xs : List ZFCSet.{3}) : zAppTel zStar xs = zStar := by
     rw [zApp_zStar]
     exact ih
 
-theorem zLamTelAux_congr (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-    {f g : List ZFCSet.{3} → ZFCSet.{3}}
+theorem zLamTelAux_congr (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+    {f g : List ZFCSet.{5} → ZFCSet.{5}}
     (h : ∀ xs, ValidTelAux bs acc xs → f xs = g xs) : zLamTelAux bs acc f = zLamTelAux bs acc g := by
   induction bs generalizing acc f g with
   | nil => exact h [] trivial
   | cons B Bs ih =>
     exact zLam_congr (fun b hb => ih (acc ++ [b]) (fun xs hxs => h (b :: xs) ⟨hb, hxs⟩))
 
-theorem zLamTel_congr (bs : List (List ZFCSet.{3} → ZFCSet.{3}))
-    {f g : List ZFCSet.{3} → ZFCSet.{3}}
+theorem zLamTel_congr (bs : List (List ZFCSet.{5} → ZFCSet.{5}))
+    {f g : List ZFCSet.{5} → ZFCSet.{5}}
     (h : ∀ xs, ValidTel bs xs → f xs = g xs) : zLamTel bs f = zLamTel bs g :=
   zLamTelAux_congr bs [] h
 
-theorem zPiTelAux_mem_zPropU (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-    {cod : List ZFCSet.{3} → ZFCSet.{3}}
+theorem zPiTelAux_mem_zPropU (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+    {cod : List ZFCSet.{5} → ZFCSet.{5}}
     (hcod : ∀ xs, ValidTelAux bs acc xs → cod xs ∈ zPropU) : zPiTelAux bs acc cod ∈ zPropU := by
   induction bs generalizing acc cod with
   | nil => exact hcod [] trivial
   | cons B Bs ih =>
     exact zPi_mem_zPropU (fun b hb => ih (acc ++ [b]) (fun xs hxs => hcod (b :: xs) ⟨hb, hxs⟩))
 
-theorem zPiTel_mem_zPropU (bs : List (List ZFCSet.{3} → ZFCSet.{3}))
-    {cod : List ZFCSet.{3} → ZFCSet.{3}}
+theorem zPiTel_mem_zPropU (bs : List (List ZFCSet.{5} → ZFCSet.{5}))
+    {cod : List ZFCSet.{5} → ZFCSet.{5}}
     (hcod : ∀ xs, ValidTel bs xs → cod xs ∈ zPropU) : zPiTel bs cod ∈ zPropU :=
   zPiTelAux_mem_zPropU bs [] hcod
 
 theorem zPiTelAux_mem_zU {n : Nat} (hn1 : 1 ≤ n)
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-    {cod : List ZFCSet.{3} → ZFCSet.{3}}
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+    {cod : List ZFCSet.{5} → ZFCSet.{5}}
     (hbs : TelSmallAux (zU n) bs acc) (hcod : ∀ xs, ValidTelAux bs acc xs → cod xs ∈ zU n) :
     zPiTelAux bs acc cod ∈ zU n := by
   induction bs generalizing acc cod with
@@ -1845,14 +1968,14 @@ theorem zPiTelAux_mem_zU {n : Nat} (hn1 : 1 ≤ n)
       ih (acc ++ [b]) (hbs.2 b hb) (fun xs hxs => hcod (b :: xs) ⟨hb, hxs⟩))
 
 theorem zPiTel_mem_zU {n : Nat} (hn1 : 1 ≤ n)
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) {cod : List ZFCSet.{3} → ZFCSet.{3}}
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) {cod : List ZFCSet.{5} → ZFCSet.{5}}
     (hbs : TelSmall (zU n) bs) (hcod : ∀ xs, ValidTel bs xs → cod xs ∈ zU n) :
     zPiTel bs cod ∈ zU n :=
   zPiTelAux_mem_zU hn1 bs [] hbs hcod
 
 theorem zLamTelAux_mem_zU {n : Nat} (hn : 1 ≤ n)
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-    {body : List ZFCSet.{3} → ZFCSet.{3}}
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+    {body : List ZFCSet.{5} → ZFCSet.{5}}
     (hbs : TelSmallAux (zU n) bs acc) (hbody : ∀ xs, ValidTelAux bs acc xs → body xs ∈ zU n) :
     zLamTelAux bs acc body ∈ zU n := by
   induction bs generalizing acc body with
@@ -1862,13 +1985,13 @@ theorem zLamTelAux_mem_zU {n : Nat} (hn : 1 ≤ n)
       ih (acc ++ [b]) (hbs.2 b hb) (fun xs hxs => hbody (b :: xs) ⟨hb, hxs⟩))
 
 theorem zLamTel_mem_zU {n : Nat} (hn : 1 ≤ n)
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) {body : List ZFCSet.{3} → ZFCSet.{3}}
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) {body : List ZFCSet.{5} → ZFCSet.{5}}
     (hbs : TelSmall (zU n) bs) (hbody : ∀ xs, ValidTel bs xs → body xs ∈ zU n) :
     zLamTel bs body ∈ zU n :=
   zLamTelAux_mem_zU hn bs [] hbs hbody
 
-theorem zLamTelAux_mem_zPiTelAux (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-    {cod body : List ZFCSet.{3} → ZFCSet.{3}}
+theorem zLamTelAux_mem_zPiTelAux (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+    {cod body : List ZFCSet.{5} → ZFCSet.{5}}
     (h : ∀ xs, ValidTelAux bs acc xs → body xs ∈ cod xs) :
     zLamTelAux bs acc body ∈ zPiTelAux bs acc cod := by
   induction bs generalizing acc cod body with
@@ -1876,14 +1999,14 @@ theorem zLamTelAux_mem_zPiTelAux (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (a
   | cons B Bs ih =>
     exact zLam_mem_zPi (fun b hb => ih (acc ++ [b]) (fun xs hxs => h (b :: xs) ⟨hb, hxs⟩))
 
-theorem zLamTel_mem_zPiTel (bs : List (List ZFCSet.{3} → ZFCSet.{3}))
-    {cod body : List ZFCSet.{3} → ZFCSet.{3}}
+theorem zLamTel_mem_zPiTel (bs : List (List ZFCSet.{5} → ZFCSet.{5}))
+    {cod body : List ZFCSet.{5} → ZFCSet.{5}}
     (h : ∀ xs, ValidTel bs xs → body xs ∈ cod xs) :
     zLamTel bs body ∈ zPiTel bs cod :=
   zLamTelAux_mem_zPiTelAux bs [] h
 
-theorem zAppTel_mem_aux (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-    {cod : List ZFCSet.{3} → ZFCSet.{3}} {f : ZFCSet.{3}} {xs : List ZFCSet.{3}}
+theorem zAppTel_mem_aux (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+    {cod : List ZFCSet.{5} → ZFCSet.{5}} {f : ZFCSet.{5}} {xs : List ZFCSet.{5}}
     (hf : f ∈ zPiTelAux bs acc cod) (hxs : ValidTelAux bs acc xs) :
     zAppTel f xs ∈ cod xs := by
   induction bs generalizing acc cod f xs with
@@ -1897,14 +2020,14 @@ theorem zAppTel_mem_aux (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List
     | cons b xs =>
       exact ih (acc ++ [b]) (cod := fun ys => cod (b :: ys)) (zApp_mem hf hxs.1) hxs.2
 
-theorem zAppTel_mem (bs : List (List ZFCSet.{3} → ZFCSet.{3}))
-    {cod : List ZFCSet.{3} → ZFCSet.{3}} {f : ZFCSet.{3}} {xs : List ZFCSet.{3}}
+theorem zAppTel_mem (bs : List (List ZFCSet.{5} → ZFCSet.{5}))
+    {cod : List ZFCSet.{5} → ZFCSet.{5}} {f : ZFCSet.{5}} {xs : List ZFCSet.{5}}
     (hf : f ∈ zPiTel bs cod) (hxs : ValidTel bs xs) :
     zAppTel f xs ∈ cod xs :=
   zAppTel_mem_aux bs [] hf hxs
 
-theorem zAppTel_zLamTelAux (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-    {body : List ZFCSet.{3} → ZFCSet.{3}} {xs : List ZFCSet.{3}}
+theorem zAppTel_zLamTelAux (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+    {body : List ZFCSet.{5} → ZFCSet.{5}} {xs : List ZFCSet.{5}}
     (hxs : ValidTelAux bs acc xs) :
     zAppTel (zLamTelAux bs acc body) xs = body xs := by
   induction bs generalizing acc body xs with
@@ -1920,14 +2043,14 @@ theorem zAppTel_zLamTelAux (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : L
       rw [zBeta hxs.1]
       exact ih (acc ++ [b]) hxs.2
 
-theorem zAppTel_zLamTel (bs : List (List ZFCSet.{3} → ZFCSet.{3}))
-    {body : List ZFCSet.{3} → ZFCSet.{3}} {xs : List ZFCSet.{3}}
+theorem zAppTel_zLamTel (bs : List (List ZFCSet.{5} → ZFCSet.{5}))
+    {body : List ZFCSet.{5} → ZFCSet.{5}} {xs : List ZFCSet.{5}}
     (hxs : ValidTel bs xs) :
     zAppTel (zLamTel bs body) xs = body xs :=
   zAppTel_zLamTelAux bs [] hxs
 
-theorem zEtaTelAux (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-    {cod : List ZFCSet.{3} → ZFCSet.{3}} {f : ZFCSet.{3}}
+theorem zEtaTelAux (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+    {cod : List ZFCSet.{5} → ZFCSet.{5}} {f : ZFCSet.{5}}
     (hf : f ∈ zPiTelAux bs acc cod) :
     zLamTelAux bs acc (zAppTel f) = f := by
   induction bs generalizing acc cod f with
@@ -1936,14 +2059,14 @@ theorem zEtaTelAux (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCS
     change zLam (B acc) (fun b => zLamTelAux Bs (acc ++ [b]) (zAppTel (zApp f b))) = f
     exact (zLam_congr (fun b hb => ih (acc ++ [b]) (zApp_mem hf hb))).trans (zEta hf)
 
-theorem zEtaTel (bs : List (List ZFCSet.{3} → ZFCSet.{3}))
-    {cod : List ZFCSet.{3} → ZFCSet.{3}} {f : ZFCSet.{3}}
+theorem zEtaTel (bs : List (List ZFCSet.{5} → ZFCSet.{5}))
+    {cod : List ZFCSet.{5} → ZFCSet.{5}} {f : ZFCSet.{5}}
     (hf : f ∈ zPiTel bs cod) :
     zLamTel bs (zAppTel f) = f :=
   zEtaTelAux bs [] hf
 
-theorem zPiTelAux_empty_eq_zTrue (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-    (hne : bs ≠ []) (hno : ¬ ∃ xs, ValidTelAux bs acc xs) (cod : List ZFCSet.{3} → ZFCSet.{3}) :
+theorem zPiTelAux_empty_eq_zTrue (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+    (hne : bs ≠ []) (hno : ¬ ∃ xs, ValidTelAux bs acc xs) (cod : List ZFCSet.{5} → ZFCSet.{5}) :
     zPiTelAux bs acc cod = zTrue := by
   induction bs generalizing acc cod with
   | nil => exact (hne rfl).elim
@@ -1971,13 +2094,13 @@ theorem zPiTelAux_empty_eq_zTrue (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (a
       rw [hInner b hb]
       exact zMemSingleton.mpr rfl
 
-theorem zPiTel_empty_eq_zTrue (bs : List (List ZFCSet.{3} → ZFCSet.{3}))
-    (hne : bs ≠ []) (hno : ¬ ∃ xs, ValidTel bs xs) (cod : List ZFCSet.{3} → ZFCSet.{3}) :
+theorem zPiTel_empty_eq_zTrue (bs : List (List ZFCSet.{5} → ZFCSet.{5}))
+    (hne : bs ≠ []) (hno : ¬ ∃ xs, ValidTel bs xs) (cod : List ZFCSet.{5} → ZFCSet.{5}) :
     zPiTel bs cod = zTrue :=
   zPiTelAux_empty_eq_zTrue bs [] hne hno cod
 
-theorem zLamTelAux_empty_eq_zStar (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-    (hne : bs ≠ []) (hno : ¬ ∃ xs, ValidTelAux bs acc xs) (body : List ZFCSet.{3} → ZFCSet.{3}) :
+theorem zLamTelAux_empty_eq_zStar (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+    (hne : bs ≠ []) (hno : ¬ ∃ xs, ValidTelAux bs acc xs) (body : List ZFCSet.{5} → ZFCSet.{5}) :
     zLamTelAux bs acc body = zStar := by
   induction bs generalizing acc body with
   | nil => exact (hne rfl).elim
@@ -1993,8 +2116,8 @@ theorem zLamTelAux_empty_eq_zStar (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (
       rw [if_pos (fun b hb =>
         ih (acc ++ [b]) (by intro h; cases h) (fun ⟨xs, hxs⟩ => hno ⟨b :: xs, hb, hxs⟩) _)]
 
-theorem zLamTel_empty_eq_zStar (bs : List (List ZFCSet.{3} → ZFCSet.{3}))
-    (hne : bs ≠ []) (hno : ¬ ∃ xs, ValidTel bs xs) (body : List ZFCSet.{3} → ZFCSet.{3}) :
+theorem zLamTel_empty_eq_zStar (bs : List (List ZFCSet.{5} → ZFCSet.{5}))
+    (hne : bs ≠ []) (hno : ¬ ∃ xs, ValidTel bs xs) (body : List ZFCSet.{5} → ZFCSet.{5}) :
     zLamTel bs body = zStar :=
   zLamTelAux_empty_eq_zStar bs [] hne hno body
 
@@ -2004,19 +2127,19 @@ theorem zLamTel_empty_eq_zStar (bs : List (List ZFCSet.{3} → ZFCSet.{3}))
 `pvals` lists the values of preceding `plain` fields in declaration order.
 For `recField`, `bvals` lists the values of preceding local binders of that recursive field. -/
 inductive FieldShape where
-  | plain (dom : List ZFCSet.{3} → ZFCSet.{3})
+  | plain (dom : List ZFCSet.{5} → ZFCSet.{5})
   | recField
-      (binders : List (List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}))
-      (targetIdx : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3})
+      (binders : List (List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}))
+      (targetIdx : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5})
 
 /-- Semantic shape of a single constructor: a dependent telescope of fields plus return index. -/
 structure CtorShape where
   fields : List FieldShape
-  retIdx : List ZFCSet.{3} → ZFCSet.{3}
+  retIdx : List ZFCSet.{5} → ZFCSet.{5}
 
 /-- Semantic shape of an indexed inductive family (parameters already instantiated). -/
 structure IndShape where
-  idxSet : ZFCSet.{3}
+  idxSet : ZFCSet.{5}
   ctors : List CtorShape
 
 /-- Number of recursive fields in a field list. -/
@@ -2032,15 +2155,15 @@ def countPlainFields : List FieldShape → Nat
   | .recField _ _ :: rest => countPlainFields rest
 
 /-- Extract the values of `plain` fields from a full constructor argument list. -/
-def extractPlainVals : List FieldShape → List ZFCSet.{3} → List ZFCSet.{3}
+def extractPlainVals : List FieldShape → List ZFCSet.{5} → List ZFCSet.{5}
   | [], _ => []
   | .plain _ :: rest, a :: args => a :: extractPlainVals rest args
   | .recField _ _ :: rest, _ :: args => extractPlainVals rest args
   | _, [] => []
 
 /-- Validity of a constructor argument list `args` against `fs` relative to family `fam`. -/
-def CtorFieldsValid (fam : ZFCSet.{3} → ZFCSet.{3}) :
-    List FieldShape → List ZFCSet.{3} → List ZFCSet.{3} → Prop
+def CtorFieldsValid (fam : ZFCSet.{5} → ZFCSet.{5}) :
+    List FieldShape → List ZFCSet.{5} → List ZFCSet.{5} → Prop
   | [], _, [] => True
   | .plain dom :: rest, pvals, a :: args =>
       a ∈ dom pvals ∧ CtorFieldsValid fam rest (pvals ++ [a]) args
@@ -2051,14 +2174,14 @@ def CtorFieldsValid (fam : ZFCSet.{3} → ZFCSet.{3}) :
   | _, _, _ => False
 
 /-- Validity of constructor arguments `args` for constructor `c` in family `fam`. -/
-def CtorArgsValid (fam : ZFCSet.{3} → ZFCSet.{3}) (c : CtorShape)
-    (args : List ZFCSet.{3}) : Prop :=
+def CtorArgsValid (fam : ZFCSet.{5} → ZFCSet.{5}) (c : CtorShape)
+    (args : List ZFCSet.{5}) : Prop :=
   CtorFieldsValid fam c.fields [] args
 
 /-- Curried dependent product over a constructor's field telescope. -/
-noncomputable def zFieldsPi (fam : ZFCSet.{3} → ZFCSet.{3}) :
-    List FieldShape → List ZFCSet.{3} → List ZFCSet.{3} →
-    (List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}) → ZFCSet.{3}
+noncomputable def zFieldsPi (fam : ZFCSet.{5} → ZFCSet.{5}) :
+    List FieldShape → List ZFCSet.{5} → List ZFCSet.{5} →
+    (List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}) → ZFCSet.{5}
   | [], pvals, allArgs, cod => cod pvals allArgs
   | .plain dom :: rest, pvals, allArgs, cod =>
       zPi (dom pvals) (fun a => zFieldsPi fam rest (pvals ++ [a]) (allArgs ++ [a]) cod)
@@ -2068,9 +2191,9 @@ noncomputable def zFieldsPi (fam : ZFCSet.{3} → ZFCSet.{3}) :
         (fun f => zFieldsPi fam rest pvals (allArgs ++ [f]) cod)
 
 /-- Curried lambda abstraction over a constructor's field telescope. -/
-noncomputable def zFieldsLam (fam : ZFCSet.{3} → ZFCSet.{3}) :
-    List FieldShape → List ZFCSet.{3} → List ZFCSet.{3} →
-    (List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}) → ZFCSet.{3}
+noncomputable def zFieldsLam (fam : ZFCSet.{5} → ZFCSet.{5}) :
+    List FieldShape → List ZFCSet.{5} → List ZFCSet.{5} →
+    (List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}) → ZFCSet.{5}
   | [], pvals, allArgs, body => body pvals allArgs
   | .plain dom :: rest, pvals, allArgs, body =>
       zLam (dom pvals) (fun a => zFieldsLam fam rest (pvals ++ [a]) (allArgs ++ [a]) body)
@@ -2080,12 +2203,12 @@ noncomputable def zFieldsLam (fam : ZFCSet.{3} → ZFCSet.{3}) :
         (fun f => zFieldsLam fam rest pvals (allArgs ++ [f]) body)
 
 /-- Curried constructor type `Π fields, fam (c.retIdx plainVals)`. -/
-noncomputable def zCtorType (fam : ZFCSet.{3} → ZFCSet.{3}) (c : CtorShape) : ZFCSet.{3} :=
+noncomputable def zCtorType (fam : ZFCSet.{5} → ZFCSet.{5}) (c : CtorShape) : ZFCSet.{5} :=
   zFieldsPi fam c.fields [] [] (fun pvals _ => fam (c.retIdx pvals))
 
 /-- Dependent product binding all induction hypotheses (one per `recField`, after all fields). -/
-noncomputable def zIhsPi (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3}) :
-    List FieldShape → List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3}
+noncomputable def zIhsPi (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5}) :
+    List FieldShape → List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5}
   | [], _, _, cod => cod
   | .plain _ :: rest, pvals, a :: args, cod =>
       zIhsPi motive rest (pvals ++ [a]) args cod
@@ -2096,15 +2219,15 @@ noncomputable def zIhsPi (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3}) :
   | _, _, [], cod => cod
 
 /-- Minor premise type for constructor `c` (`Π fields, Π ihs, motive (retIdx) (ctorVal args)`). -/
-noncomputable def zMinorType (fam : ZFCSet.{3} → ZFCSet.{3})
-    (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
-    (ctorVal : List ZFCSet.{3} → ZFCSet.{3}) (c : CtorShape) : ZFCSet.{3} :=
+noncomputable def zMinorType (fam : ZFCSet.{5} → ZFCSet.{5})
+    (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
+    (ctorVal : List ZFCSet.{5} → ZFCSet.{5}) (c : CtorShape) : ZFCSet.{5} :=
   zFieldsPi fam c.fields [] [] (fun pvals allArgs =>
     zIhsPi motive c.fields [] allArgs (motive (c.retIdx pvals) (ctorVal allArgs)))
 
 /-- Build the list of induction-hypothesis values for `ι`-reduction of constructor `c`. -/
-noncomputable def zBuildRecIhs (recFn : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3}) :
-    List FieldShape → List ZFCSet.{3} → List ZFCSet.{3} → List ZFCSet.{3}
+noncomputable def zBuildRecIhs (recFn : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5}) :
+    List FieldShape → List ZFCSet.{5} → List ZFCSet.{5} → List ZFCSet.{5}
   | [], _, _ => []
   | .plain _ :: rest, pvals, a :: args =>
       zBuildRecIhs recFn rest (pvals ++ [a]) args
@@ -2115,7 +2238,7 @@ noncomputable def zBuildRecIhs (recFn : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3}
   | _, _, [] => []
 
 /-- Smallness of all constructor fields relative to a universe `U` (`CtorUnivOk` at `l > 0`). -/
-def FieldsSmall (U : ZFCSet.{3}) : List FieldShape → List ZFCSet.{3} → Prop
+def FieldsSmall (U : ZFCSet.{5}) : List FieldShape → List ZFCSet.{5} → Prop
   | [], _ => True
   | .plain dom :: rest, pvals =>
       dom pvals ∈ U ∧ ∀ p, p ∈ dom pvals → FieldsSmall U rest (pvals ++ [p])
@@ -2123,15 +2246,15 @@ def FieldsSmall (U : ZFCSet.{3}) : List FieldShape → List ZFCSet.{3} → Prop
       TelSmall U (binders.map (fun B bvals => B pvals bvals)) ∧ FieldsSmall U rest pvals
 
 /-- Smallness of a constructor relative to `U`. -/
-def CtorSmall (U : ZFCSet.{3}) (c : CtorShape) : Prop :=
+def CtorSmall (U : ZFCSet.{5}) (c : CtorShape) : Prop :=
   FieldsSmall U c.fields []
 
 /-- Smallness of every constructor of an inductive shape relative to `U`. -/
-def IndShapeSmall (U : ZFCSet.{3}) (S : IndShape) : Prop :=
+def IndShapeSmall (U : ZFCSet.{5}) (S : IndShape) : Prop :=
   ∀ c, c ∈ S.ctors → CtorSmall U c
 
 /-- Subsingleton side condition: every `plain` field domain of `c` belongs to `zPropU`. -/
-def FieldsPlainProp : List FieldShape → List ZFCSet.{3} → Prop
+def FieldsPlainProp : List FieldShape → List ZFCSet.{5} → Prop
   | [], _ => True
   | .plain dom :: rest, pvals =>
       dom pvals ∈ zPropU ∧ ∀ p, p ∈ dom pvals → FieldsPlainProp rest (pvals ++ [p])
@@ -2141,9 +2264,9 @@ def FieldsPlainProp : List FieldShape → List ZFCSet.{3} → Prop
 def CtorPlainProp (c : CtorShape) : Prop :=
   FieldsPlainProp c.fields []
 
-theorem zFieldsLam_mem_zFieldsPi {fam : ZFCSet.{3} → ZFCSet.{3}}
-    (fs : List FieldShape) (pvals allArgs : List ZFCSet.{3})
-    {cod body : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}}
+theorem zFieldsLam_mem_zFieldsPi {fam : ZFCSet.{5} → ZFCSet.{5}}
+    (fs : List FieldShape) (pvals allArgs : List ZFCSet.{5})
+    {cod body : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}}
     (h : ∀ args, CtorFieldsValid fam fs pvals args →
       body (pvals ++ extractPlainVals fs args) (allArgs ++ args) ∈
         cod (pvals ++ extractPlainVals fs args) (allArgs ++ args)) :
@@ -2162,9 +2285,9 @@ theorem zFieldsLam_mem_zFieldsPi {fam : ZFCSet.{3} → ZFCSet.{3}}
       have h1 := h (fn :: args) ⟨hfn, hargs⟩
       simpa [extractPlainVals, List.append_assoc] using h1
 
-theorem zAppTel_zFieldsLam {fam : ZFCSet.{3} → ZFCSet.{3}}
-    (fs : List FieldShape) (pvals allArgs args : List ZFCSet.{3})
-    {body : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}}
+theorem zAppTel_zFieldsLam {fam : ZFCSet.{5} → ZFCSet.{5}}
+    (fs : List FieldShape) (pvals allArgs args : List ZFCSet.{5})
+    {body : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}}
     (hargs : CtorFieldsValid fam fs pvals args) :
     zAppTel (zFieldsLam fam fs pvals allArgs body) args =
       body (pvals ++ extractPlainVals fs args) (allArgs ++ args) := by
@@ -2188,9 +2311,9 @@ theorem zAppTel_zFieldsLam {fam : ZFCSet.{3} → ZFCSet.{3}}
         rw [zBeta hargs.1, ih pvals (allArgs ++ [a]) args hargs.2]
         simp [extractPlainVals, List.append_assoc]
 
-theorem zAppTel_zFieldsPi_mem {fam : ZFCSet.{3} → ZFCSet.{3}}
-    (fs : List FieldShape) (pvals allArgs args : List ZFCSet.{3})
-    {cod : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}} {fn : ZFCSet.{3}}
+theorem zAppTel_zFieldsPi_mem {fam : ZFCSet.{5} → ZFCSet.{5}}
+    (fs : List FieldShape) (pvals allArgs args : List ZFCSet.{5})
+    {cod : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}} {fn : ZFCSet.{5}}
     (hfn : fn ∈ zFieldsPi fam fs pvals allArgs cod)
     (hargs : CtorFieldsValid fam fs pvals args) :
     zAppTel fn args ∈ cod (pvals ++ extractPlainVals fs args) (allArgs ++ args) := by
@@ -2212,9 +2335,9 @@ theorem zAppTel_zFieldsPi_mem {fam : ZFCSet.{3} → ZFCSet.{3}}
         have hstep := ih pvals (allArgs ++ [a]) args (zApp_mem hfn hargs.1) hargs.2
         simpa [extractPlainVals, List.append_assoc] using hstep
 
-theorem zFieldsPi_mem_zPropU {fam : ZFCSet.{3} → ZFCSet.{3}}
-    (fs : List FieldShape) (pvals allArgs : List ZFCSet.{3})
-    {cod : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}}
+theorem zFieldsPi_mem_zPropU {fam : ZFCSet.{5} → ZFCSet.{5}}
+    (fs : List FieldShape) (pvals allArgs : List ZFCSet.{5})
+    {cod : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}}
     (hcod : ∀ args, CtorFieldsValid fam fs pvals args →
       cod (pvals ++ extractPlainVals fs args) (allArgs ++ args) ∈ zPropU) :
     zFieldsPi fam fs pvals allArgs cod ∈ zPropU := by
@@ -2233,9 +2356,9 @@ theorem zFieldsPi_mem_zPropU {fam : ZFCSet.{3} → ZFCSet.{3}}
 
 /-! ## 8. Level-0 (`zPropU`) Impredicative Inductive Families (Knaster–Tarski `lfp`) -/
 
-/-- Monotone step condition for a predicate `P : ZFCSet.{3} → Prop` on one constructor's fields. -/
-def PropFieldsSat (P : ZFCSet.{3} → Prop) :
-    List FieldShape → List ZFCSet.{3} → List ZFCSet.{3} → Prop
+/-- Monotone step condition for a predicate `P : ZFCSet.{5} → Prop` on one constructor's fields. -/
+def PropFieldsSat (P : ZFCSet.{5} → Prop) :
+    List FieldShape → List ZFCSet.{5} → List ZFCSet.{5} → Prop
   | [], pvals, pvalsOut => pvalsOut = pvals
   | .plain dom :: rest, pvals, pvalsOut =>
       ∃ a, a ∈ dom pvals ∧ PropFieldsSat P rest (pvals ++ [a]) pvalsOut
@@ -2245,14 +2368,14 @@ def PropFieldsSat (P : ZFCSet.{3} → Prop) :
       PropFieldsSat P rest pvals pvalsOut
 
 /-- Predicate `P` is closed under all constructors of `S`. -/
-def PropIndClosed (S : IndShape) (P : ZFCSet.{3} → Prop) : Prop :=
+def PropIndClosed (S : IndShape) (P : ZFCSet.{5} → Prop) : Prop :=
   ∀ c, c ∈ S.ctors → ∀ pvals, PropFieldsSat P c.fields [] pvals → P (c.retIdx pvals)
 
-/-- Impredicative Knaster–Tarski least fixed point of `S` in `ZFCSet.{3} → Prop`. -/
-def PropIndPred (S : IndShape) (idx : ZFCSet.{3}) : Prop :=
-  ∀ P : ZFCSet.{3} → Prop, PropIndClosed S P → P idx
+/-- Impredicative Knaster–Tarski least fixed point of `S` in `ZFCSet.{5} → Prop`. -/
+def PropIndPred (S : IndShape) (idx : ZFCSet.{5}) : Prop :=
+  ∀ P : ZFCSet.{5} → Prop, PropIndClosed S P → P idx
 
-theorem PropFieldsSat.mono {P Q : ZFCSet.{3} → Prop} (hPQ : ∀ x, P x → Q x) :
+theorem PropFieldsSat.mono {P Q : ZFCSet.{5} → Prop} (hPQ : ∀ x, P x → Q x) :
     ∀ {fs pvals pvalsOut}, PropFieldsSat P fs pvals pvalsOut → PropFieldsSat Q fs pvals pvalsOut
   | [], _, _, h => h
   | .plain _ :: _, _, _, ⟨a, ha, hr⟩ => ⟨a, ha, PropFieldsSat.mono hPQ hr⟩
@@ -2265,15 +2388,15 @@ theorem propIndPred_closed (S : IndShape) : PropIndClosed S (PropIndPred S) := b
   exact hP c hc pvals (PropFieldsSat.mono (fun x hx => hx P hP) hsat)
 
 /-- Knaster–Tarski least fixed point theorem: `PropIndPred S` is the least `PropIndClosed` predicate. -/
-theorem zPropInd_lfp (S : IndShape) (idx : ZFCSet.{3}) :
-    PropIndPred S idx ↔ ∀ P : ZFCSet.{3} → Prop, PropIndClosed S P → P idx :=
+theorem zPropInd_lfp (S : IndShape) (idx : ZFCSet.{5}) :
+    PropIndPred S idx ↔ ∀ P : ZFCSet.{5} → Prop, PropIndClosed S P → P idx :=
   Iff.rfl
 
 /-- Inversion (fixpoint equation) for `PropIndPred S`. -/
-theorem propIndPred_inv {S : IndShape} {idx : ZFCSet.{3}} (h : PropIndPred S idx) :
+theorem propIndPred_inv {S : IndShape} {idx : ZFCSet.{5}} (h : PropIndPred S idx) :
     ∃ c, c ∈ S.ctors ∧ ∃ pvals, PropFieldsSat (PropIndPred S) c.fields [] pvals ∧
       idx = c.retIdx pvals := by
-  let Q : ZFCSet.{3} → Prop := fun i =>
+  let Q : ZFCSet.{5} → Prop := fun i =>
     ∃ c, c ∈ S.ctors ∧ ∃ pvals, PropFieldsSat (PropIndPred S) c.fields [] pvals ∧
       i = c.retIdx pvals
   have hQsub : ∀ x, Q x → PropIndPred S x := by
@@ -2282,14 +2405,14 @@ theorem propIndPred_inv {S : IndShape} {idx : ZFCSet.{3}} (h : PropIndPred S idx
   exact h Q (fun c hc pvals hsat => ⟨c, hc, pvals, PropFieldsSat.mono hQsub hsat, rfl⟩)
 
 /-- Level-0 semantic inductive family in `zPropU`. -/
-noncomputable def zPropIndFamily (S : IndShape) (idx : ZFCSet.{3}) : ZFCSet.{3} :=
+noncomputable def zPropIndFamily (S : IndShape) (idx : ZFCSet.{5}) : ZFCSet.{5} :=
   zProp (PropIndPred S idx)
 
-theorem zPropIndFamily_mem_zPropU (S : IndShape) (idx : ZFCSet.{3}) :
+theorem zPropIndFamily_mem_zPropU (S : IndShape) (idx : ZFCSet.{5}) :
     zPropIndFamily S idx ∈ zPropU :=
   zProp_mem_zPropU _
 
-theorem zPropIndFamily_mem_zU (S : IndShape) (idx : ZFCSet.{3}) (n : Nat) :
+theorem zPropIndFamily_mem_zU (S : IndShape) (idx : ZFCSet.{5}) (n : Nat) :
     zPropIndFamily S idx ∈ zU n :=
   zProp_mem_zU n _
 
@@ -2297,12 +2420,12 @@ theorem zPropIndFamily_mem_zPropU_on_idxSet (S : IndShape) :
     ∀ idx, idx ∈ S.idxSet → zPropIndFamily S idx ∈ zPropU :=
   fun idx _ => zPropIndFamily_mem_zPropU S idx
 
-theorem zMemPropIndFamily {S : IndShape} {idx x : ZFCSet.{3}} :
+theorem zMemPropIndFamily {S : IndShape} {idx x : ZFCSet.{5}} :
     x ∈ zPropIndFamily S idx ↔ x = zStar ∧ PropIndPred S idx :=
   zMemProp
 
 private theorem ctorFieldsValid_to_propFieldsSat (S : IndShape)
-    {fs : List FieldShape} {pvals args : List ZFCSet.{3}}
+    {fs : List FieldShape} {pvals args : List ZFCSet.{5}}
     (h : CtorFieldsValid (zPropIndFamily S) fs pvals args) :
     PropFieldsSat (PropIndPred S) fs pvals (pvals ++ extractPlainVals fs args) := by
   induction fs generalizing pvals args with
@@ -2326,7 +2449,7 @@ private theorem ctorFieldsValid_to_propFieldsSat (S : IndShape)
         exact (zMemPropIndFamily.mp happ).2
 
 /-- Constructor introduction for `zPropIndFamily`. -/
-theorem zPropIndCtor_mem (S : IndShape) (c : Fin S.ctors.length) (args : List ZFCSet.{3})
+theorem zPropIndCtor_mem (S : IndShape) (c : Fin S.ctors.length) (args : List ZFCSet.{5})
     (hArgs : CtorArgsValid (zPropIndFamily S) (S.ctors[c]) args) :
     zStar ∈ zPropIndFamily S ((S.ctors[c]).retIdx (extractPlainVals (S.ctors[c]).fields args)) := by
   refine zMemPropIndFamily.mpr ⟨rfl, ?_⟩
@@ -2348,13 +2471,13 @@ theorem zPropIndCtor_curried_mem (S : IndShape) (c : Fin S.ctors.length) :
 /-! ### `Prop`-motive elimination (arbitrary `Prop` inductives: `Or`, `Exists`, `Trace`, `LTrace`) -/
 
 private theorem propFieldsSat_to_ctorArgs_and_ihs (S : IndShape)
-    (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
-    {fs : List FieldShape} {pvals pvalsOut : List ZFCSet.{3}}
+    (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
+    {fs : List FieldShape} {pvals pvalsOut : List ZFCSet.{5}}
     (hsat : PropFieldsSat (fun i => PropIndPred S i ∧ zStar ∈ motive i zStar) fs pvals pvalsOut) :
-    ∃ args : List ZFCSet.{3},
+    ∃ args : List ZFCSet.{5},
       CtorFieldsValid (zPropIndFamily S) fs pvals args ∧
       pvalsOut = pvals ++ extractPlainVals fs args ∧
-      ∀ (fn cod : ZFCSet.{3}),
+      ∀ (fn cod : ZFCSet.{5}),
         fn ∈ zIhsPi motive fs pvals args cod →
         zAppTel fn (zBuildRecIhs (fun _ _ => zStar) fs pvals args) ∈ cod := by
   induction fs generalizing pvals with
@@ -2389,11 +2512,11 @@ private theorem propFieldsSat_to_ctorArgs_and_ihs (S : IndShape)
 
 /-- `Prop`-motive elimination for any level-0 inductive family `S`. -/
 theorem zPropInd_propElim_mem (S : IndShape)
-    (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
+    (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
     (hMotive : ∀ idx p, p ∈ zPropIndFamily S idx → motive idx p ∈ zPropU)
-    (minors : Fin S.ctors.length → ZFCSet.{3})
+    (minors : Fin S.ctors.length → ZFCSet.{5})
     (hMinors : ∀ c, minors c ∈ zMinorType (zPropIndFamily S) motive (fun _ => zStar) (S.ctors[c]))
-    (idx p : ZFCSet.{3}) (hp : p ∈ zPropIndFamily S idx) :
+    (idx p : ZFCSet.{5}) (hp : p ∈ zPropIndFamily S idx) :
     zStar ∈ motive idx p := by
   obtain ⟨hpStar, hpred⟩ := zMemPropIndFamily.mp hp; subst hpStar
   suffices h : PropIndPred S idx ∧ zStar ∈ motive idx zStar from h.2
@@ -2418,16 +2541,16 @@ theorem zPropInd_propElim_mem (S : IndShape)
 
 /-- Exact `ι`-reduction for `Prop`-motive elimination on any level-0 inductive family `S`. -/
 theorem zPropInd_propElim_iota (S : IndShape)
-    (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
+    (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
     (hMotive : ∀ idx p, p ∈ zPropIndFamily S idx → motive idx p ∈ zPropU)
-    (minors : Fin S.ctors.length → ZFCSet.{3})
+    (minors : Fin S.ctors.length → ZFCSet.{5})
     (hMinors : ∀ c, minors c ∈ zMinorType (zPropIndFamily S) motive (fun _ => zStar) (S.ctors[c]))
-    (c : Fin S.ctors.length) (args : List ZFCSet.{3})
+    (c : Fin S.ctors.length) (args : List ZFCSet.{5})
     (hArgs : CtorArgsValid (zPropIndFamily S) (S.ctors[c]) args) :
     zStar = zAppTel (minors c)
       (args ++ zBuildRecIhs (fun _ _ => zStar) (S.ctors[c]).fields [] args) := by
   have hFieldsApp := zAppTel_zFieldsPi_mem (S.ctors[c]).fields [] [] args (hMinors c) hArgs
-  have hStep : ∀ (fs : List FieldShape) (pvals as : List ZFCSet.{3}) (fn cod : ZFCSet.{3}),
+  have hStep : ∀ (fs : List FieldShape) (pvals as : List ZFCSet.{5}) (fn cod : ZFCSet.{5}),
       CtorFieldsValid (zPropIndFamily S) fs pvals as →
       fn ∈ zIhsPi motive fs pvals as cod →
       zAppTel fn (zBuildRecIhs (fun _ _ => zStar) fs pvals as) ∈ cod := by
@@ -2461,7 +2584,7 @@ theorem zPropInd_propElim_iota (S : IndShape)
 /-! ### Empty `Prop` Large Elimination (`False`) -/
 
 /-- Any level-0 inductive family with `ctors = []` is literally `zEmpty` at every index. -/
-theorem zPropEmpty_eq_empty (S : IndShape) (hEmpty : S.ctors = []) (idx : ZFCSet.{3}) :
+theorem zPropEmpty_eq_empty (S : IndShape) (hEmpty : S.ctors = []) (idx : ZFCSet.{5}) :
     zPropIndFamily S idx = zEmpty := by
   apply zEqEmptyIff.mpr
   intro x hx
@@ -2472,7 +2595,7 @@ theorem zPropEmpty_eq_empty (S : IndShape) (hEmpty : S.ctors = []) (idx : ZFCSet
 
 /-- Large elimination for empty level-0 inductive families into any motive at any level. -/
 theorem zPropEmpty_elim (S : IndShape) (hEmpty : S.ctors = [])
-    (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3}) (idx p : ZFCSet.{3})
+    (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5}) (idx p : ZFCSet.{5})
     (hp : p ∈ zPropIndFamily S idx) : zEmpty ∈ motive idx p :=
   (zNotMemEmpty p (zPropEmpty_eq_empty S hEmpty idx ▸ hp)).elim
 
@@ -2487,13 +2610,13 @@ private theorem replicate_add {α : Type u} (m n : Nat) (x : α) :
 
 /-- Recursor for a single-constructor `Prop` inductive with all-`Prop` fields, targeting
 arbitrary motives at any universe level `0` through `3`. -/
-noncomputable def zPropSubsingletonRec (c : CtorShape) (minor : ZFCSet.{3})
-    (_idx _major : ZFCSet.{3}) : ZFCSet.{3} :=
+noncomputable def zPropSubsingletonRec (c : CtorShape) (minor : ZFCSet.{5})
+    (_idx _major : ZFCSet.{5}) : ZFCSet.{5} :=
   zAppTel minor (List.replicate (c.fields.length + countRecFields c.fields) zStar)
 
 /-- Every `recField` in `fs` (evaluated along `zStar` plain values) has a non-empty binder
 telescope with no valid binder tuple. -/
-private def RecTelsEmpty : List FieldShape → List ZFCSet.{3} → Prop
+private def RecTelsEmpty : List FieldShape → List ZFCSet.{5} → Prop
   | [], _ => True
   | .plain _ :: rest, pvals => RecTelsEmpty rest (pvals ++ [zStar])
   | .recField binders _ :: rest, pvals =>
@@ -2501,13 +2624,13 @@ private def RecTelsEmpty : List FieldShape → List ZFCSet.{3} → Prop
       RecTelsEmpty rest pvals
 
 /-- Every `plain` field domain in `fs` (along `zStar` plain values) is inhabited by `zStar`. -/
-private def PlainDomainsInhab : List FieldShape → List ZFCSet.{3} → Prop
+private def PlainDomainsInhab : List FieldShape → List ZFCSet.{5} → Prop
   | [], _ => True
   | .plain dom :: rest, pvals => zStar ∈ dom pvals ∧ PlainDomainsInhab rest (pvals ++ [zStar])
   | .recField _ _ :: rest, pvals => PlainDomainsInhab rest pvals
 
-private theorem propFieldsSat_plainProp_unique {P : ZFCSet.{3} → Prop}
-    {fs : List FieldShape} {pvals pvalsOut : List ZFCSet.{3}}
+private theorem propFieldsSat_plainProp_unique {P : ZFCSet.{5} → Prop}
+    {fs : List FieldShape} {pvals pvalsOut : List ZFCSet.{5}}
     (hProp : FieldsPlainProp fs pvals) (hsat : PropFieldsSat P fs pvals pvalsOut) :
     pvalsOut = pvals ++ List.replicate (countPlainFields fs) zStar ∧
     PlainDomainsInhab fs pvals := by
@@ -2527,8 +2650,8 @@ private theorem propFieldsSat_plainProp_unique {P : ZFCSet.{3} → Prop}
     | recField _ _ =>
       exact ih hProp hsat.2
 
-private theorem propFieldsSat_recTelsEmpty_of_no_self {P : ZFCSet.{3} → Prop}
-    {fs : List FieldShape} {pvals pvalsOut : List ZFCSet.{3}}
+private theorem propFieldsSat_recTelsEmpty_of_no_self {P : ZFCSet.{5} → Prop}
+    {fs : List FieldShape} {pvals pvalsOut : List ZFCSet.{5}}
     (hProp : FieldsPlainProp fs pvals)
     (hNoP : ∀ x, ¬ P x)
     (hsat : PropFieldsSat P fs pvals pvalsOut) :
@@ -2555,11 +2678,11 @@ private theorem propFieldsSat_recTelsEmpty_of_no_self {P : ZFCSet.{3} → Prop}
 and every recursive field's binder telescope is empty (otherwise well-foundedness fails). -/
 private theorem propSubsingleton_inversion (S : IndShape) (c : CtorShape)
     (hOne : S.ctors = [c]) (hPlainProp : CtorPlainProp c)
-    {idx : ZFCSet.{3}} (hpred : PropIndPred S idx) :
+    {idx : ZFCSet.{5}} (hpred : PropIndPred S idx) :
     idx = c.retIdx (List.replicate (countPlainFields c.fields) zStar) ∧
     PlainDomainsInhab c.fields [] ∧
     RecTelsEmpty c.fields [] := by
-  let Q : ZFCSet.{3} → Prop := fun i =>
+  let Q : ZFCSet.{5} → Prop := fun i =>
     i = c.retIdx (List.replicate (countPlainFields c.fields) zStar) ∧
     PlainDomainsInhab c.fields [] ∧
     RecTelsEmpty c.fields []
@@ -2576,7 +2699,7 @@ private theorem propSubsingleton_inversion (S : IndShape) (c : CtorShape)
   · exact propFieldsSat_recTelsEmpty_of_no_self hPlainProp (fun x hx => hAny ⟨x, hx⟩) hsat
 
 private theorem ctorArgsValid_replicate_zStar (S : IndShape)
-    {fs : List FieldShape} {pvals : List ZFCSet.{3}}
+    {fs : List FieldShape} {pvals : List ZFCSet.{5}}
     (hInhab : PlainDomainsInhab fs pvals) (hEmpty : RecTelsEmpty fs pvals) :
     CtorFieldsValid (zPropIndFamily S) fs pvals (List.replicate fs.length zStar) := by
   induction fs generalizing pvals with
@@ -2605,8 +2728,8 @@ private theorem extractPlainVals_replicate_zStar (fs : List FieldShape) :
       rw [List.length_cons, List.replicate_succ]
       exact ih
 
-private theorem zIhsPi_apply_replicate_zStar (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
-    {fs : List FieldShape} {pvals : List ZFCSet.{3}} {fn cod : ZFCSet.{3}}
+private theorem zIhsPi_apply_replicate_zStar (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
+    {fs : List FieldShape} {pvals : List ZFCSet.{5}} {fn cod : ZFCSet.{5}}
     (hEmpty : RecTelsEmpty fs pvals)
     (hfn : fn ∈ zIhsPi motive fs pvals (List.replicate fs.length zStar) cod) :
     zAppTel fn (List.replicate (countRecFields fs) zStar) ∈ cod := by
@@ -2630,7 +2753,7 @@ private theorem zIhsPi_apply_replicate_zStar (motive : ZFCSet.{3} → ZFCSet.{3}
       simpa [countRecFields, List.replicate_succ] using hstep
 
 private theorem ctorFieldsValid_plainProp_eq_replicate (S : IndShape)
-    {fs : List FieldShape} {pvals args : List ZFCSet.{3}}
+    {fs : List FieldShape} {pvals args : List ZFCSet.{5}}
     (hProp : FieldsPlainProp fs pvals)
     (hArgs : CtorFieldsValid (zPropIndFamily S) fs pvals args) :
     args = List.replicate fs.length zStar := by
@@ -2658,8 +2781,8 @@ private theorem ctorFieldsValid_plainProp_eq_replicate (S : IndShape)
         rw [List.length_cons, List.replicate_succ]
         exact congrArg (zStar :: ·) (ih hProp hArgs.2)
 
-private theorem zBuildRecIhs_of_recTelsEmpty (recFn : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
-    {fs : List FieldShape} {pvals : List ZFCSet.{3}}
+private theorem zBuildRecIhs_of_recTelsEmpty (recFn : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
+    {fs : List FieldShape} {pvals : List ZFCSet.{5}}
     (hEmpty : RecTelsEmpty fs pvals) :
     zBuildRecIhs recFn fs pvals (List.replicate fs.length zStar) =
       List.replicate (countRecFields fs) zStar := by
@@ -2681,10 +2804,10 @@ private theorem zBuildRecIhs_of_recTelsEmpty (recFn : ZFCSet.{3} → ZFCSet.{3} 
 `True`, and recursive subsingletons) into arbitrary motives at any universe level. -/
 theorem zPropSubsingleton_largeElim_mem (S : IndShape) (c : CtorShape)
     (hOne : S.ctors = [c]) (hPlainProp : CtorPlainProp c)
-    (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
-    (minor : ZFCSet.{3})
+    (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
+    (minor : ZFCSet.{5})
     (hMinor : minor ∈ zMinorType (zPropIndFamily S) motive (fun _ => zStar) c)
-    (idx p : ZFCSet.{3}) (hp : p ∈ zPropIndFamily S idx) :
+    (idx p : ZFCSet.{5}) (hp : p ∈ zPropIndFamily S idx) :
     zPropSubsingletonRec c minor idx p ∈ motive idx p := by
   obtain ⟨hpStar, hpred⟩ := zMemPropIndFamily.mp hp; subst hpStar
   obtain ⟨hIdx, hInhab, hEmpty⟩ := propSubsingleton_inversion S c hOne hPlainProp hpred
@@ -2699,7 +2822,7 @@ theorem zPropSubsingleton_largeElim_mem (S : IndShape) (c : CtorShape)
 /-- Exact `ι`-reduction for single-constructor all-`Prop`-field large elimination. -/
 theorem zPropSubsingleton_largeElim_iota (S : IndShape) (c : CtorShape)
     (hOne : S.ctors = [c]) (hPlainProp : CtorPlainProp c)
-    (minor : ZFCSet.{3}) (args : List ZFCSet.{3})
+    (minor : ZFCSet.{5}) (args : List ZFCSet.{5})
     (hArgs : CtorArgsValid (zPropIndFamily S) c args) :
     zPropSubsingletonRec c minor
       (c.retIdx (extractPlainVals c.fields args)) zStar =
@@ -2716,17 +2839,17 @@ theorem zPropSubsingleton_largeElim_iota (S : IndShape) (c : CtorShape)
   unfold zPropSubsingletonRec
   rw [replicate_add]
 
-/-! ## 9. Level `1..3` Indexed Inductive Families (`WTree` in `Type (l - 1)`) -/
+/-! ## 9. Level `1..5` Indexed Inductive Families (`WTree` in `Type (l - 1)`) -/
 
-/-- Smallness interface for a universe `carrier : ZFCSet.{3}` whose sets have canonical `Type u`
-element bijections (instantiated at `u = 0, 1, 2` for `zU 1, zU 2, zU 3`). -/
-structure SmallUniv (carrier : ZFCSet.{3}) : Type (max 4 (u + 1)) where
-  Elem : (D : ZFCSet.{3}) → D ∈ carrier → Type u
-  val : ∀ {D hD}, Elem D hD → ZFCSet.{3}
+/-- Smallness interface for a universe `carrier : ZFCSet.{5}` whose sets have canonical `Type u`
+element bijections (instantiated at `u = 0, 1, 2, 3, 4` for `zU 1 .. zU 5`). -/
+structure SmallUniv (carrier : ZFCSet.{5}) : Type (max 6 (u + 1)) where
+  Elem : (D : ZFCSet.{5}) → D ∈ carrier → Type u
+  val : ∀ {D hD}, Elem D hD → ZFCSet.{5}
   val_mem : ∀ {D hD} (e : Elem D hD), val e ∈ D
   val_inj : ∀ {D hD} {e₁ e₂ : Elem D hD}, val e₁ = val e₂ → e₁ = e₂
-  val_surj : ∀ {D hD} {x : ZFCSet.{3}}, x ∈ D → ∃ e : Elem D hD, val e = x
-  collect : (I : Type u) → (I → ZFCSet.{3}) → ZFCSet.{3}
+  val_surj : ∀ {D hD} {x : ZFCSet.{5}}, x ∈ D → ∃ e : Elem D hD, val e = x
+  collect : (I : Type u) → (I → ZFCSet.{5}) → ZFCSet.{5}
   mem_collect : ∀ {I f x}, x ∈ collect I f ↔ ∃ i : I, x = f i
   collect_mem : ∀ {I f}, (∀ i : I, f i ∈ carrier) → collect I f ∈ carrier
   trans : ∀ {x y}, x ∈ y → y ∈ carrier → x ∈ carrier
@@ -2738,16 +2861,16 @@ structure SmallUniv (carrier : ZFCSet.{3}) : Type (max 4 (u + 1)) where
   lam_mem : ∀ {A f}, A ∈ carrier → (∀ a, a ∈ A → f a ∈ carrier) → zLam A f ∈ carrier
 
 /-- Construct the canonical `Type u` element bijection for any `D` lifted from `ZFCSet.{u}`. -/
-private noncomputable def mkSmallElem {D : ZFCSet.{3}} (liftFn : ZFCSet.{u} → ZFCSet.{3})
+private noncomputable def mkSmallElem {D : ZFCSet.{5}} (liftFn : ZFCSet.{u} → ZFCSet.{5})
     (hD : ∃ a : ZFCSet.{u}, D = liftFn a) : Type u :=
   let a := Classical.choose hD
   Quot (fun i j : a.Idx => liftFn (a.elem i) = liftFn (a.elem j))
 
-private noncomputable def mkSmallElemVal {D : ZFCSet.{3}} (liftFn : ZFCSet.{u} → ZFCSet.{3})
-    (hD : ∃ a : ZFCSet.{u}, D = liftFn a) : mkSmallElem liftFn hD → ZFCSet.{3} :=
+private noncomputable def mkSmallElemVal {D : ZFCSet.{5}} (liftFn : ZFCSet.{u} → ZFCSet.{5})
+    (hD : ∃ a : ZFCSet.{u}, D = liftFn a) : mkSmallElem liftFn hD → ZFCSet.{5} :=
   Quot.lift (fun i => liftFn ((Classical.choose hD).elem i)) (fun _ _ h => h)
 
-private theorem mkSmallElemVal_inj {D : ZFCSet.{3}} (liftFn : ZFCSet.{u} → ZFCSet.{3})
+private theorem mkSmallElemVal_inj {D : ZFCSet.{5}} (liftFn : ZFCSet.{u} → ZFCSet.{5})
     (hD : ∃ a : ZFCSet.{u}, D = liftFn a) {e₁ e₂ : mkSmallElem liftFn hD}
     (h : mkSmallElemVal liftFn hD e₁ = mkSmallElemVal liftFn hD e₂) : e₁ = e₂ := by
   induction e₁ using Quot.ind with
@@ -2757,30 +2880,31 @@ private theorem mkSmallElemVal_inj {D : ZFCSet.{3}} (liftFn : ZFCSet.{u} → ZFC
 
 /-- `SmallUniv.{0}` instance for `zU 1`. -/
 noncomputable def smallU1 : SmallUniv.{0} (zU 1) where
-  Elem D hD := mkSmallElem (fun a => zLift (zLift (zLift a))) (zMemU1Iff.mp hD)
-  val {D hD} := mkSmallElemVal (fun a => zLift (zLift (zLift a))) (zMemU1Iff.mp hD)
+  Elem D hD := mkSmallElem (fun a => zLift (zLift (zLift (zLift (zLift a))))) (zMemU1Iff.mp hD)
+  val {D hD} := mkSmallElemVal (fun a => zLift (zLift (zLift (zLift (zLift a))))) (zMemU1Iff.mp hD)
   val_mem {D hD} e := by
     induction e using Quot.ind with
     | _ i =>
-      have h1 : zLift (zLift (zLift ((Classical.choose (zMemU1Iff.mp hD)).elem i))) ∈
-          zLift (zLift (zLift (Classical.choose (zMemU1Iff.mp hD)))) :=
-        zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr
-          (ZFCSet.elemMem (Classical.choose (zMemU1Iff.mp hD)) i)))
+      have h1 : zLift (zLift (zLift (zLift (zLift ((Classical.choose (zMemU1Iff.mp hD)).elem i))))) ∈
+          zLift (zLift (zLift (zLift (zLift (Classical.choose (zMemU1Iff.mp hD)))))) :=
+        zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr
+          (ZFCSet.elemMem (Classical.choose (zMemU1Iff.mp hD)) i)))))
       rw [← Classical.choose_spec (zMemU1Iff.mp hD)] at h1
       exact h1
   val_inj {D hD} {_ _} h := mkSmallElemVal_inj _ (zMemU1Iff.mp hD) h
   val_surj {D hD} {x} hx := by
     have hspec := Classical.choose_spec (zMemU1Iff.mp hD)
     rw [hspec] at hx
-    obtain ⟨x₂, hx₂, hxEq⟩ := zMemLiftIff.mp hx; subst hxEq
-    obtain ⟨x₁, hx₁, hx₂Eq⟩ := zMemLiftIff.mp hx₂; subst hx₂Eq
-    obtain ⟨x₀, hx₀, hx₁Eq⟩ := zMemLiftIff.mp hx₁; subst hx₁Eq
+    obtain ⟨x₄, hx₄, h1⟩ := zMemLiftIff.mp hx; subst h1
+    obtain ⟨x₃, hx₃, h2⟩ := zMemLiftIff.mp hx₄; subst h2
+    obtain ⟨x₂, hx₂, h3⟩ := zMemLiftIff.mp hx₃; subst h3
+    obtain ⟨x₁, hx₁, h4⟩ := zMemLiftIff.mp hx₂; subst h4
+    obtain ⟨x₀, hx₀, h5⟩ := zMemLiftIff.mp hx₁; subst h5
     obtain ⟨i, hi⟩ := ZFCSet.memIffExistsElem.mp hx₀; subst hi
     exact ⟨Quot.mk _ i, rfl⟩
-  collect I f := zCollect (ULift.{3, 0} I) (fun i => f i.down)
+  collect I f := zCollect (ULift.{5, 0} I) (fun i => f i.down)
   mem_collect := by
-    intro I f x
-    rw [zMemCollect]
+    intro I f x; rw [zMemCollect]
     exact ⟨fun ⟨⟨i⟩, h⟩ => ⟨i, h⟩, fun ⟨i, h⟩ => ⟨⟨i⟩, h⟩⟩
   collect_mem hf := zCollect_mem_zU1 hf
   trans hxy hy := zU_trans (Nat.le_refl 1) hxy hy
@@ -2793,29 +2917,30 @@ noncomputable def smallU1 : SmallUniv.{0} (zU 1) where
 
 /-- `SmallUniv.{1}` instance for `zU 2`. -/
 noncomputable def smallU2 : SmallUniv.{1} (zU 2) where
-  Elem D hD := mkSmallElem (fun a => zLift (zLift a)) (zMemU2Iff.mp hD)
-  val {D hD} := mkSmallElemVal (fun a => zLift (zLift a)) (zMemU2Iff.mp hD)
+  Elem D hD := mkSmallElem (fun a => zLift (zLift (zLift (zLift a)))) (zMemU2Iff.mp hD)
+  val {D hD} := mkSmallElemVal (fun a => zLift (zLift (zLift (zLift a)))) (zMemU2Iff.mp hD)
   val_mem {D hD} e := by
     induction e using Quot.ind with
     | _ i =>
-      have h1 : zLift (zLift ((Classical.choose (zMemU2Iff.mp hD)).elem i)) ∈
-          zLift (zLift (Classical.choose (zMemU2Iff.mp hD))) :=
-        zLift_mem_iff.mpr (zLift_mem_iff.mpr
-          (ZFCSet.elemMem (Classical.choose (zMemU2Iff.mp hD)) i))
+      have h1 : zLift (zLift (zLift (zLift ((Classical.choose (zMemU2Iff.mp hD)).elem i)))) ∈
+          zLift (zLift (zLift (zLift (Classical.choose (zMemU2Iff.mp hD))))) :=
+        zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr
+          (ZFCSet.elemMem (Classical.choose (zMemU2Iff.mp hD)) i))))
       rw [← Classical.choose_spec (zMemU2Iff.mp hD)] at h1
       exact h1
   val_inj {D hD} {_ _} h := mkSmallElemVal_inj _ (zMemU2Iff.mp hD) h
   val_surj {D hD} {x} hx := by
     have hspec := Classical.choose_spec (zMemU2Iff.mp hD)
     rw [hspec] at hx
-    obtain ⟨x₁, hx₁, hxEq⟩ := zMemLiftIff.mp hx; subst hxEq
-    obtain ⟨x₀, hx₀, hx₁Eq⟩ := zMemLiftIff.mp hx₁; subst hx₁Eq
+    obtain ⟨x₃, hx₃, h1⟩ := zMemLiftIff.mp hx; subst h1
+    obtain ⟨x₂, hx₂, h2⟩ := zMemLiftIff.mp hx₃; subst h2
+    obtain ⟨x₁, hx₁, h3⟩ := zMemLiftIff.mp hx₂; subst h3
+    obtain ⟨x₀, hx₀, h4⟩ := zMemLiftIff.mp hx₁; subst h4
     obtain ⟨i, hi⟩ := ZFCSet.memIffExistsElem.mp hx₀; subst hi
     exact ⟨Quot.mk _ i, rfl⟩
-  collect I f := zCollect (ULift.{3, 1} I) (fun i => f i.down)
+  collect I f := zCollect (ULift.{5, 1} I) (fun i => f i.down)
   mem_collect := by
-    intro I f x
-    rw [zMemCollect]
+    intro I f x; rw [zMemCollect]
     exact ⟨fun ⟨⟨i⟩, h⟩ => ⟨i, h⟩, fun ⟨i, h⟩ => ⟨⟨i⟩, h⟩⟩
   collect_mem hf := zCollect_mem_zU2 hf
   trans hxy hy := zU_trans (by decide) hxy hy
@@ -2828,27 +2953,29 @@ noncomputable def smallU2 : SmallUniv.{1} (zU 2) where
 
 /-- `SmallUniv.{2}` instance for `zU 3`. -/
 noncomputable def smallU3 : SmallUniv.{2} (zU 3) where
-  Elem D hD := mkSmallElem zLift (zMemU3Iff.mp hD)
-  val {D hD} := mkSmallElemVal zLift (zMemU3Iff.mp hD)
+  Elem D hD := mkSmallElem (fun a => zLift (zLift (zLift a))) (zMemU3Iff.mp hD)
+  val {D hD} := mkSmallElemVal (fun a => zLift (zLift (zLift a))) (zMemU3Iff.mp hD)
   val_mem {D hD} e := by
     induction e using Quot.ind with
     | _ i =>
-      have h1 : zLift ((Classical.choose (zMemU3Iff.mp hD)).elem i) ∈
-          zLift (Classical.choose (zMemU3Iff.mp hD)) :=
-        zLift_mem_iff.mpr (ZFCSet.elemMem (Classical.choose (zMemU3Iff.mp hD)) i)
+      have h1 : zLift (zLift (zLift ((Classical.choose (zMemU3Iff.mp hD)).elem i))) ∈
+          zLift (zLift (zLift (Classical.choose (zMemU3Iff.mp hD)))) :=
+        zLift_mem_iff.mpr (zLift_mem_iff.mpr (zLift_mem_iff.mpr
+          (ZFCSet.elemMem (Classical.choose (zMemU3Iff.mp hD)) i)))
       rw [← Classical.choose_spec (zMemU3Iff.mp hD)] at h1
       exact h1
   val_inj {D hD} {_ _} h := mkSmallElemVal_inj _ (zMemU3Iff.mp hD) h
   val_surj {D hD} {x} hx := by
     have hspec := Classical.choose_spec (zMemU3Iff.mp hD)
     rw [hspec] at hx
-    obtain ⟨x₀, hx₀, hxEq⟩ := zMemLiftIff.mp hx; subst hxEq
+    obtain ⟨x₂, hx₂, h1⟩ := zMemLiftIff.mp hx; subst h1
+    obtain ⟨x₁, hx₁, h2⟩ := zMemLiftIff.mp hx₂; subst h2
+    obtain ⟨x₀, hx₀, h3⟩ := zMemLiftIff.mp hx₁; subst h3
     obtain ⟨i, hi⟩ := ZFCSet.memIffExistsElem.mp hx₀; subst hi
     exact ⟨Quot.mk _ i, rfl⟩
-  collect I f := zCollect (ULift.{3, 2} I) (fun i => f i.down)
+  collect I f := zCollect (ULift.{5, 2} I) (fun i => f i.down)
   mem_collect := by
-    intro I f x
-    rw [zMemCollect]
+    intro I f x; rw [zMemCollect]
     exact ⟨fun ⟨⟨i⟩, h⟩ => ⟨i, h⟩, fun ⟨i, h⟩ => ⟨⟨i⟩, h⟩⟩
   collect_mem hf := zCollect_mem_zU3 hf
   trans hxy hy := zU_trans (by decide) hxy hy
@@ -2859,24 +2986,90 @@ noncomputable def smallU3 : SmallUniv.{2} (zU 3) where
   tuple_mem hxs := zTuple_mem_zU (by decide) hxs
   lam_mem hA hf := zLam_mem_zU (by decide) hA hf
 
+/-- `SmallUniv.{3}` instance for `zU 4`. -/
+noncomputable def smallU4 : SmallUniv.{3} (zU 4) where
+  Elem D hD := mkSmallElem (fun a => zLift (zLift a)) (zMemU4Iff.mp hD)
+  val {D hD} := mkSmallElemVal (fun a => zLift (zLift a)) (zMemU4Iff.mp hD)
+  val_mem {D hD} e := by
+    induction e using Quot.ind with
+    | _ i =>
+      have h1 : zLift (zLift ((Classical.choose (zMemU4Iff.mp hD)).elem i)) ∈
+          zLift (zLift (Classical.choose (zMemU4Iff.mp hD))) :=
+        zLift_mem_iff.mpr (zLift_mem_iff.mpr
+          (ZFCSet.elemMem (Classical.choose (zMemU4Iff.mp hD)) i))
+      rw [← Classical.choose_spec (zMemU4Iff.mp hD)] at h1
+      exact h1
+  val_inj {D hD} {_ _} h := mkSmallElemVal_inj _ (zMemU4Iff.mp hD) h
+  val_surj {D hD} {x} hx := by
+    have hspec := Classical.choose_spec (zMemU4Iff.mp hD)
+    rw [hspec] at hx
+    obtain ⟨x₁, hx₁, h1⟩ := zMemLiftIff.mp hx; subst h1
+    obtain ⟨x₀, hx₀, h2⟩ := zMemLiftIff.mp hx₁; subst h2
+    obtain ⟨i, hi⟩ := ZFCSet.memIffExistsElem.mp hx₀; subst hi
+    exact ⟨Quot.mk _ i, rfl⟩
+  collect I f := zCollect (ULift.{5, 3} I) (fun i => f i.down)
+  mem_collect := by
+    intro I f x; rw [zMemCollect]
+    exact ⟨fun ⟨⟨i⟩, h⟩ => ⟨i, h⟩, fun ⟨i, h⟩ => ⟨⟨i⟩, h⟩⟩
+  collect_mem hf := zCollect_mem_zU4 hf
+  trans hxy hy := zU_trans (by decide) hxy hy
+  empty_mem := zEmpty_mem_zU 4
+  star_mem := zStar_mem_zU (by decide)
+  pair_mem hx hy := zPair_mem_zU (by decide) hx hy
+  tag_mem k {_} hx := zTag_mem_zU (by decide) k hx
+  tuple_mem hxs := zTuple_mem_zU (by decide) hxs
+  lam_mem hA hf := zLam_mem_zU (by decide) hA hf
+
+/-- `SmallUniv.{4}` instance for `zU 5`. -/
+noncomputable def smallU5 : SmallUniv.{4} (zU 5) where
+  Elem D hD := mkSmallElem zLift (zMemU5Iff.mp hD)
+  val {D hD} := mkSmallElemVal zLift (zMemU5Iff.mp hD)
+  val_mem {D hD} e := by
+    induction e using Quot.ind with
+    | _ i =>
+      have h1 : zLift ((Classical.choose (zMemU5Iff.mp hD)).elem i) ∈
+          zLift (Classical.choose (zMemU5Iff.mp hD)) :=
+        zLift_mem_iff.mpr (ZFCSet.elemMem (Classical.choose (zMemU5Iff.mp hD)) i)
+      rw [← Classical.choose_spec (zMemU5Iff.mp hD)] at h1
+      exact h1
+  val_inj {D hD} {_ _} h := mkSmallElemVal_inj _ (zMemU5Iff.mp hD) h
+  val_surj {D hD} {x} hx := by
+    have hspec := Classical.choose_spec (zMemU5Iff.mp hD)
+    rw [hspec] at hx
+    obtain ⟨x₀, hx₀, h1⟩ := zMemLiftIff.mp hx; subst h1
+    obtain ⟨i, hi⟩ := ZFCSet.memIffExistsElem.mp hx₀; subst hi
+    exact ⟨Quot.mk _ i, rfl⟩
+  collect I f := zCollect (ULift.{5, 4} I) (fun i => f i.down)
+  mem_collect := by
+    intro I f x; rw [zMemCollect]
+    exact ⟨fun ⟨⟨i⟩, h⟩ => ⟨i, h⟩, fun ⟨i, h⟩ => ⟨⟨i⟩, h⟩⟩
+  collect_mem hf := zCollect_mem_zU5 hf
+  trans hxy hy := zU_trans (by decide) hxy hy
+  empty_mem := zEmpty_mem_zU 5
+  star_mem := zStar_mem_zU (by decide)
+  pair_mem hx hy := zPair_mem_zU (by decide) hx hy
+  tag_mem k {_} hx := zTag_mem_zU (by decide) k hx
+  tuple_mem hxs := zTuple_mem_zU (by decide) hxs
+  lam_mem hA hf := zLam_mem_zU (by decide) hA hf
+
 /-- Inverse of `U.val`: maps any `x ∈ D` into `U.Elem D hD`. -/
-noncomputable def SmallUniv.ofMem {C : ZFCSet.{3}} (U : SmallUniv.{u} C) {D : ZFCSet.{3}}
-    (hD : D ∈ C) (x : ZFCSet.{3}) (hx : x ∈ D) : U.Elem D hD :=
+noncomputable def SmallUniv.ofMem {C : ZFCSet.{5}} (U : SmallUniv.{u} C) {D : ZFCSet.{5}}
+    (hD : D ∈ C) (x : ZFCSet.{5}) (hx : x ∈ D) : U.Elem D hD :=
   Classical.choose (U.val_surj hx)
 
-theorem SmallUniv.valOfMem {C : ZFCSet.{3}} (U : SmallUniv.{u} C) {D : ZFCSet.{3}}
-    (hD : D ∈ C) (x : ZFCSet.{3}) (hx : x ∈ D) : U.val (U.ofMem hD x hx) = x :=
+theorem SmallUniv.valOfMem {C : ZFCSet.{5}} (U : SmallUniv.{u} C) {D : ZFCSet.{5}}
+    (hD : D ∈ C) (x : ZFCSet.{5}) (hx : x ∈ D) : U.val (U.ofMem hD x hx) = x :=
   Classical.choose_spec (U.val_surj hx)
 
-theorem SmallUniv.ofMem_val {C : ZFCSet.{3}} (U : SmallUniv.{u} C) {D : ZFCSet.{3}}
+theorem SmallUniv.ofMem_val {C : ZFCSet.{5}} (U : SmallUniv.{u} C) {D : ZFCSet.{5}}
     (hD : D ∈ C) (e : U.Elem D hD) : U.ofMem hD (U.val e) (U.val_mem e) = e :=
   U.val_inj (U.valOfMem hD (U.val e) (U.val_mem e))
 
 /-! ### Small Dependent Telescopes (`PlainVals`, `BinderVals`, `ChildSlot`) and `WTree` -/
 
 /-- Small `Type u` telescope of `plain` field values for a constructor's field list. -/
-def PlainVals {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) →
+def PlainVals {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) →
     FieldsSmall C fs pvals → Type u
   | [], _, _ => PUnit.{u + 1}
   | .plain dom :: rest, pvals, h =>
@@ -2886,16 +3079,16 @@ def PlainVals {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
       PlainVals U rest pvals h.2
 
 /-- Collect all `plain` field values from a `PlainVals` tuple (appended onto `pvals`). -/
-def PlainVals.allVals {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) → {h : FieldsSmall C fs pvals} →
-    PlainVals U fs pvals h → List ZFCSet.{3}
+def PlainVals.allVals {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) → {h : FieldsSmall C fs pvals} →
+    PlainVals U fs pvals h → List ZFCSet.{5}
   | [], pvals, _, _ => pvals
   | .plain _ :: rest, pvals, _, ⟨e, pv⟩ => PlainVals.allVals U rest (pvals ++ [U.val e]) pv
   | .recField _ _ :: rest, pvals, _, pv => PlainVals.allVals U rest pvals pv
 
 /-- Structural accumulator helper for `BinderVals`. -/
-def BinderValsAux {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) → (acc : List ZFCSet.{3}) →
+def BinderValsAux {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) → (acc : List ZFCSet.{5}) →
     TelSmallAux C bs acc → Type u
   | [], _, _ => PUnit.{u + 1}
   | B :: Bs, acc, h =>
@@ -2903,27 +3096,27 @@ def BinderValsAux {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
         BinderValsAux U Bs (acc ++ [U.val e]) (h.2 (U.val e) (U.val_mem e)))
 
 /-- Small `Type u` telescope of binder values for one recursive field. -/
-abbrev BinderVals {C : ZFCSet.{3}} (U : SmallUniv.{u} C)
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (h : TelSmall C bs) : Type u :=
+abbrev BinderVals {C : ZFCSet.{5}} (U : SmallUniv.{u} C)
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (h : TelSmall C bs) : Type u :=
   BinderValsAux U bs [] h
 
 /-- List of binder values of a `BinderValsAux` tuple. -/
-def BinderValsAux.vals {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) → (acc : List ZFCSet.{3}) →
+def BinderValsAux.vals {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) → (acc : List ZFCSet.{5}) →
     {h : TelSmallAux C bs acc} →
-    BinderValsAux U bs acc h → List ZFCSet.{3}
+    BinderValsAux U bs acc h → List ZFCSet.{5}
   | [], _, _, _ => []
   | _ :: Bs, acc, _, ⟨e, rest⟩ => U.val e :: BinderValsAux.vals U Bs (acc ++ [U.val e]) rest
 
-theorem BinderValsAux.valid {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) → (acc : List ZFCSet.{3}) →
+theorem BinderValsAux.valid {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) → (acc : List ZFCSet.{5}) →
     {h : TelSmallAux C bs acc} →
     (b : BinderValsAux U bs acc h) → ValidTelAux bs acc (BinderValsAux.vals U bs acc b)
   | [], _, _, _ => trivial
   | _ :: Bs, acc, _, ⟨e, rest⟩ => ⟨U.val_mem e, BinderValsAux.valid U Bs (acc ++ [U.val e]) rest⟩
 
-theorem BinderValsAux.valsInj {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) → (acc : List ZFCSet.{3}) →
+theorem BinderValsAux.valsInj {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) → (acc : List ZFCSet.{5}) →
     {h : TelSmallAux C bs acc} →
     {b₁ b₂ : BinderValsAux U bs acc h} →
     BinderValsAux.vals U bs acc b₁ = BinderValsAux.vals U bs acc b₂ → b₁ = b₂
@@ -2937,10 +3130,10 @@ theorem BinderValsAux.valsInj {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
     exact congrArg (PSigma.mk e₁) (BinderValsAux.valsInj U Bs (acc ++ [U.val e₁]) hTail)
 
 /-- Lift a `ValidTelAux` argument list into `BinderValsAux`. -/
-noncomputable def BinderValsAux.ofValid {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) → (acc : List ZFCSet.{3}) →
+noncomputable def BinderValsAux.ofValid {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) → (acc : List ZFCSet.{5}) →
     (h : TelSmallAux C bs acc) →
-    (bvals : List ZFCSet.{3}) → ValidTelAux bs acc bvals → BinderValsAux U bs acc h
+    (bvals : List ZFCSet.{5}) → ValidTelAux bs acc bvals → BinderValsAux U bs acc h
   | [], _, _, [], _ => PUnit.unit
   | [], _, _, _ :: _, hv => hv.elim
   | _ :: _, _, _, [], hv => hv.elim
@@ -2950,10 +3143,10 @@ noncomputable def BinderValsAux.ofValid {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
       ⟨e, BinderValsAux.ofValid U Bs (acc ++ [U.val e])
             (h.2 (U.val e) (U.val_mem e)) bvals (he.symm ▸ hv.2)⟩
 
-theorem BinderValsAux.valsOfValid {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) → (acc : List ZFCSet.{3}) →
+theorem BinderValsAux.valsOfValid {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) → (acc : List ZFCSet.{5}) →
     (h : TelSmallAux C bs acc) →
-    (bvals : List ZFCSet.{3}) → (hv : ValidTelAux bs acc bvals) →
+    (bvals : List ZFCSet.{5}) → (hv : ValidTelAux bs acc bvals) →
     BinderValsAux.vals U bs acc (BinderValsAux.ofValid U bs acc h bvals hv) = bvals
   | [], _, _, [], _ => rfl
   | [], _, _, _ :: _, hv => hv.elim
@@ -2962,16 +3155,16 @@ theorem BinderValsAux.valsOfValid {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
       (congrArg (· :: _) (U.valOfMem h.1 b hv.1)).trans
         (congrArg (b :: ·) (BinderValsAux.valsOfValid U Bs _ _ bvals _))
 
-theorem BinderValsAux.ofValid_vals {C : ZFCSet.{3}} (U : SmallUniv.{u} C)
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
+theorem BinderValsAux.ofValid_vals {C : ZFCSet.{5}} (U : SmallUniv.{u} C)
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
     {h : TelSmallAux C bs acc} (b : BinderValsAux U bs acc h) :
     BinderValsAux.ofValid U bs acc h (BinderValsAux.vals U bs acc b)
       (BinderValsAux.valid U bs acc b) = b :=
   BinderValsAux.valsInj U bs acc (BinderValsAux.valsOfValid U bs acc h _ _)
 
 /-- Small `Type u` index of all recursive child slots of a constructor given its `PlainVals`. -/
-def ChildSlot {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) →
+def ChildSlot {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) →
     (h : FieldsSmall C fs pvals) → PlainVals U fs pvals h → Type u
   | [], _, _, _ => PEmpty.{u + 1}
   | .plain _ :: rest, pvals, h, ⟨e, pv⟩ =>
@@ -2981,10 +3174,10 @@ def ChildSlot {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
           (ChildSlot U rest pvals h.2 pv)
 
 /-- Target index of a recursive child slot. -/
-def childTarget {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) →
+def childTarget {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) →
     (h : FieldsSmall C fs pvals) → (pv : PlainVals U fs pvals h) →
-    ChildSlot U fs pvals h pv → ZFCSet.{3}
+    ChildSlot U fs pvals h pv → ZFCSet.{5}
   | [], _, _, _, s => nomatch s
   | .plain _ :: rest, pvals, h, ⟨e, pv⟩, s =>
       childTarget U rest (pvals ++ [U.val e]) (h.2 (U.val e) (U.val_mem e)) pv s
@@ -2994,19 +3187,19 @@ def childTarget {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
       childTarget U rest pvals h.2 pv s
 
 /-- Small indexed well-founded tree in `Type u` realizing any `IndShape` whose fields fit in `C`. -/
-inductive WTree {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape) (hS : IndShapeSmall C S) :
-    ZFCSet.{3} → Type u where
+inductive WTree {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape) (hS : IndShapeSmall C S) :
+    ZFCSet.{5} → Type u where
   | mk (c : Fin S.ctors.length)
        (pv : PlainVals U (S.ctors[c]).fields [] (hS _ (List.getElem_mem c.isLt)))
        (ch : (s : ChildSlot U (S.ctors[c]).fields [] (hS _ (List.getElem_mem c.isLt)) pv) →
              WTree U S hS (childTarget U (S.ctors[c]).fields [] (hS _ (List.getElem_mem c.isLt)) pv s))
        : WTree U S hS ((S.ctors[c]).retIdx (PlainVals.allVals U (S.ctors[c]).fields [] pv))
 
-/-- Assemble the list of constructor field values in `ZFCSet.{3}` from `PlainVals` and child values. -/
-noncomputable def buildFieldArgs {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) →
+/-- Assemble the list of constructor field values in `ZFCSet.{5}` from `PlainVals` and child values. -/
+noncomputable def buildFieldArgs {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) →
     (h : FieldsSmall C fs pvals) → (pv : PlainVals U fs pvals h) →
-    (ChildSlot U fs pvals h pv → ZFCSet.{3}) → List ZFCSet.{3}
+    (ChildSlot U fs pvals h pv → ZFCSet.{5}) → List ZFCSet.{5}
   | [], _, _, _, _ => []
   | .plain _ :: rest, pvals, h, ⟨e, pv⟩, chVal =>
       U.val e :: buildFieldArgs U rest (pvals ++ [U.val e]) (h.2 (U.val e) (U.val_mem e)) pv chVal
@@ -3018,11 +3211,11 @@ noncomputable def buildFieldArgs {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
         else zEmpty)
       fn :: buildFieldArgs U rest pvals h.2 pv (fun s => chVal (.inr s))
 
-/-- Assemble the list of induction-hypothesis values in `ZFCSet.{3}` from `PlainVals` and IH values. -/
-noncomputable def buildIhArgs {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) →
+/-- Assemble the list of induction-hypothesis values in `ZFCSet.{5}` from `PlainVals` and IH values. -/
+noncomputable def buildIhArgs {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) →
     (h : FieldsSmall C fs pvals) → (pv : PlainVals U fs pvals h) →
-    (ChildSlot U fs pvals h pv → ZFCSet.{3}) → List ZFCSet.{3}
+    (ChildSlot U fs pvals h pv → ZFCSet.{5}) → List ZFCSet.{5}
   | [], _, _, _, _ => []
   | .plain _ :: rest, pvals, h, ⟨e, pv⟩, ihVal =>
       buildIhArgs U rest (pvals ++ [U.val e]) (h.2 (U.val e) (U.val_mem e)) pv ihVal
@@ -3034,18 +3227,18 @@ noncomputable def buildIhArgs {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
         else zEmpty)
       fn :: buildIhArgs U rest pvals h.2 pv (fun s => ihVal (.inr s))
 
-/-- Tagged tuple encoding `WTree U S hS idx → ZFCSet.{3}`. -/
-noncomputable def WTree.encode {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : IndShape}
+/-- Tagged tuple encoding `WTree U S hS idx → ZFCSet.{5}`. -/
+noncomputable def WTree.encode {C : ZFCSet.{5}} {U : SmallUniv.{u} C} {S : IndShape}
     {hS : IndShapeSmall C S} :
-    ∀ {idx : ZFCSet.{3}}, WTree U S hS idx → ZFCSet.{3}
+    ∀ {idx : ZFCSet.{5}}, WTree U S hS idx → ZFCSet.{5}
   | _, .mk c pv ch =>
       zTag c.val (zTuple (buildFieldArgs U (S.ctors[c]).fields []
         (hS _ (List.getElem_mem c.isLt)) pv (fun s => (ch s).encode)))
 
-/-- Structural recursor evaluator on `WTree` for arbitrary `ZFCSet.{3}` minor premises. -/
-noncomputable def WTree.evalRec {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : IndShape}
-    {hS : IndShapeSmall C S} (minors : Fin S.ctors.length → ZFCSet.{3}) :
-    ∀ {idx : ZFCSet.{3}}, WTree U S hS idx → ZFCSet.{3}
+/-- Structural recursor evaluator on `WTree` for arbitrary `ZFCSet.{5}` minor premises. -/
+noncomputable def WTree.evalRec {C : ZFCSet.{5}} {U : SmallUniv.{u} C} {S : IndShape}
+    {hS : IndShapeSmall C S} (minors : Fin S.ctors.length → ZFCSet.{5}) :
+    ∀ {idx : ZFCSet.{5}}, WTree U S hS idx → ZFCSet.{5}
   | _, .mk c pv ch =>
       let fArgs := buildFieldArgs U (S.ctors[c]).fields []
         (hS _ (List.getElem_mem c.isLt)) pv (fun s => (ch s).encode)
@@ -3053,20 +3246,20 @@ noncomputable def WTree.evalRec {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : IndS
         (hS _ (List.getElem_mem c.isLt)) pv (fun s => (ch s).evalRec minors)
       zAppTel (minors c) (fArgs ++ ihArgs)
 
-private theorem wtreeCastEncode {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : IndShape}
-    {hS : IndShapeSmall C S} {i j : ZFCSet.{3}} (h : i = j) (w : WTree U S hS i) :
+private theorem wtreeCastEncode {C : ZFCSet.{5}} {U : SmallUniv.{u} C} {S : IndShape}
+    {hS : IndShapeSmall C S} {i j : ZFCSet.{5}} (h : i = j) (w : WTree U S hS i) :
     (h ▸ w).encode = w.encode := by
   cases h; rfl
 
-private theorem wtreeCastEvalRec {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : IndShape}
-    {hS : IndShapeSmall C S} (minors : Fin S.ctors.length → ZFCSet.{3})
-    {i j : ZFCSet.{3}} (h : i = j) (w : WTree U S hS i) :
+private theorem wtreeCastEvalRec {C : ZFCSet.{5}} {U : SmallUniv.{u} C} {S : IndShape}
+    {hS : IndShapeSmall C S} (minors : Fin S.ctors.length → ZFCSet.{5})
+    {i j : ZFCSet.{5}} (h : i = j) (w : WTree U S hS i) :
     (h ▸ w).evalRec minors = w.evalRec minors := by
   cases h; rfl
 
-private theorem zLamTelAux_mem_smallUniv {C : ZFCSet.{3}} (U : SmallUniv.{u} C)
-    (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-    {body : List ZFCSet.{3} → ZFCSet.{3}}
+private theorem zLamTelAux_mem_smallUniv {C : ZFCSet.{5}} (U : SmallUniv.{u} C)
+    (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+    {body : List ZFCSet.{5} → ZFCSet.{5}}
     (hbs : TelSmallAux C bs acc) (hbody : ∀ xs, ValidTelAux bs acc xs → body xs ∈ C) :
     zLamTelAux bs acc body ∈ C := by
   induction bs generalizing acc body with
@@ -3075,10 +3268,10 @@ private theorem zLamTelAux_mem_smallUniv {C : ZFCSet.{3}} (U : SmallUniv.{u} C)
     exact U.lam_mem hbs.1 (fun b hb =>
       ih (acc ++ [b]) (hbs.2 b hb) (fun xs hxs => hbody (b :: xs) ⟨hb, hxs⟩))
 
-private theorem buildFieldArgs_mem_carrier {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) →
+private theorem buildFieldArgs_mem_carrier {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) →
     (h : FieldsSmall C fs pvals) → (pv : PlainVals U fs pvals h) →
-    (chVal : ChildSlot U fs pvals h pv → ZFCSet.{3}) →
+    (chVal : ChildSlot U fs pvals h pv → ZFCSet.{5}) →
     (hch : ∀ s, chVal s ∈ C) →
     ∀ x, x ∈ buildFieldArgs U fs pvals h pv chVal → x ∈ C
   | [], _, _, _, _, _, _, hx => by cases hx
@@ -3097,20 +3290,20 @@ private theorem buildFieldArgs_mem_carrier {C : ZFCSet.{3}} (U : SmallUniv.{u} C
         (fun s => hch (.inr s)) x htail
 
 /-- Every encoded `WTree` element belongs to `C`. -/
-theorem WTree.encode_mem {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : IndShape}
+theorem WTree.encode_mem {C : ZFCSet.{5}} {U : SmallUniv.{u} C} {S : IndShape}
     {hS : IndShapeSmall C S} :
-    ∀ {idx : ZFCSet.{3}} (w : WTree U S hS idx), w.encode ∈ C
+    ∀ {idx : ZFCSet.{5}} (w : WTree U S hS idx), w.encode ∈ C
   | _, .mk c pv ch =>
       U.tag_mem c.val (U.tuple_mem (buildFieldArgs_mem_carrier U (S.ctors[c]).fields []
         (hS _ (List.getElem_mem c.isLt)) pv (fun s => (ch s).encode)
         (fun s => WTree.encode_mem (ch s))))
 
-private theorem buildFieldArgs_inj {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) →
+private theorem buildFieldArgs_inj {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) →
     (h : FieldsSmall C fs pvals) →
     (pv₁ pv₂ : PlainVals U fs pvals h) →
-    (ch₁ : ChildSlot U fs pvals h pv₁ → ZFCSet.{3}) →
-    (ch₂ : ChildSlot U fs pvals h pv₂ → ZFCSet.{3}) →
+    (ch₁ : ChildSlot U fs pvals h pv₁ → ZFCSet.{5}) →
+    (ch₂ : ChildSlot U fs pvals h pv₂ → ZFCSet.{5}) →
     buildFieldArgs U fs pvals h pv₁ ch₁ = buildFieldArgs U fs pvals h pv₂ ch₂ →
     ∃ hpv : pv₁ = pv₂, ∀ s, ch₁ s = ch₂ (hpv ▸ s)
   | [], _, _, PUnit.unit, PUnit.unit, _, _, _ => ⟨rfl, fun s => nomatch s⟩
@@ -3156,9 +3349,9 @@ private theorem buildFieldArgs_inj {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
 
 /-- Injectivity of `WTree.encode` across all indices (same encoded value implies same index and
 identical tree). -/
-theorem WTree.encode_inj_het {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : IndShape}
+theorem WTree.encode_inj_het {C : ZFCSet.{5}} {U : SmallUniv.{u} C} {S : IndShape}
     {hS : IndShapeSmall C S} :
-    ∀ {idx₁ idx₂ : ZFCSet.{3}} {w₁ : WTree U S hS idx₁} {w₂ : WTree U S hS idx₂},
+    ∀ {idx₁ idx₂ : ZFCSet.{5}} {w₁ : WTree U S hS idx₁} {w₂ : WTree U S hS idx₂},
       w₁.encode = w₂.encode → ∃ hIdx : idx₁ = idx₂, hIdx ▸ w₁ = w₂
   | _, _, .mk c₁ pv₁ ch₁, .mk c₂ pv₂ ch₂, heq => by
     have hTag := zTag_inj.mp heq
@@ -3177,33 +3370,33 @@ theorem WTree.encode_inj_het {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : IndShap
     exact ⟨rfl, rfl⟩
 
 /-- Injectivity of `WTree.encode` at a fixed index. -/
-theorem WTree.encode_inj {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : IndShape}
-    {hS : IndShapeSmall C S} {idx : ZFCSet.{3}} {w₁ w₂ : WTree U S hS idx}
+theorem WTree.encode_inj {C : ZFCSet.{5}} {U : SmallUniv.{u} C} {S : IndShape}
+    {hS : IndShapeSmall C S} {idx : ZFCSet.{5}} {w₁ w₂ : WTree U S hS idx}
     (h : w₁.encode = w₂.encode) : w₁ = w₂ := by
   obtain ⟨_, hw⟩ := WTree.encode_inj_het h
   exact hw
 
-/-! ### Level `1..3` Semantic Family, Constructors, and Recursor -/
+/-! ### Level `1..5` Semantic Family, Constructors, and Recursor -/
 
 /-- Semantic indexed inductive family built from `WTree U S hS idx`. -/
-noncomputable def zTypeIndFamily {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
-    (hS : IndShapeSmall C S) (idx : ZFCSet.{3}) : ZFCSet.{3} :=
+noncomputable def zTypeIndFamily {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
+    (hS : IndShapeSmall C S) (idx : ZFCSet.{5}) : ZFCSet.{5} :=
   U.collect (WTree U S hS idx) (fun w => w.encode)
 
-theorem zMemTypeIndFamily {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : IndShape}
-    {hS : IndShapeSmall C S} {idx x : ZFCSet.{3}} :
+theorem zMemTypeIndFamily {C : ZFCSet.{5}} {U : SmallUniv.{u} C} {S : IndShape}
+    {hS : IndShapeSmall C S} {idx x : ZFCSet.{5}} :
     x ∈ zTypeIndFamily U S hS idx ↔ ∃ w : WTree U S hS idx, x = w.encode :=
   U.mem_collect
 
-theorem zTypeIndFamily_mem_carrier {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
-    (hS : IndShapeSmall C S) (idx : ZFCSet.{3}) :
+theorem zTypeIndFamily_mem_carrier {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
+    (hS : IndShapeSmall C S) (idx : ZFCSet.{5}) :
     zTypeIndFamily U S hS idx ∈ C :=
   U.collect_mem (fun w => WTree.encode_mem w)
 
-private theorem buildFieldArgs_extractPlain {C : ZFCSet.{3}} (U : SmallUniv.{u} C) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) →
+private theorem buildFieldArgs_extractPlain {C : ZFCSet.{5}} (U : SmallUniv.{u} C) :
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) →
     (h : FieldsSmall C fs pvals) → (pv : PlainVals U fs pvals h) →
-    (chVal : ChildSlot U fs pvals h pv → ZFCSet.{3}) →
+    (chVal : ChildSlot U fs pvals h pv → ZFCSet.{5}) →
     pvals ++ extractPlainVals fs (buildFieldArgs U fs pvals h pv chVal) =
       PlainVals.allVals U fs pvals pv
   | [], _, _, PUnit.unit, _ => by simp [extractPlainVals, PlainVals.allVals]
@@ -3213,9 +3406,9 @@ private theorem buildFieldArgs_extractPlain {C : ZFCSet.{3}} (U : SmallUniv.{u} 
   | .recField _ _ :: rest, pvals, h, pv, chVal =>
     buildFieldArgs_extractPlain U rest pvals h.2 pv (fun s => chVal (.inr s))
 
-private theorem buildFieldArgs_valid {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
+private theorem buildFieldArgs_valid {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
     (hS : IndShapeSmall C S) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) →
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) →
     (h : FieldsSmall C fs pvals) → (pv : PlainVals U fs pvals h) →
     (ch : (s : ChildSlot U fs pvals h pv) → WTree U S hS (childTarget U fs pvals h pv s)) →
     CtorFieldsValid (zTypeIndFamily U S hS) fs pvals
@@ -3235,10 +3428,10 @@ private theorem buildFieldArgs_valid {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S :
       ⟨hTarget ▸ ch (.inl (BinderValsAux.ofValid U bs [] h.1 bvals hb)),
        (wtreeCastEncode hTarget _).symm⟩
 
-/-- Reconstruct `PlainVals` and `ch` from any valid `ZFCSet.{3}` constructor argument list. -/
-private theorem reconstruct_from_args {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
+/-- Reconstruct `PlainVals` and `ch` from any valid `ZFCSet.{5}` constructor argument list. -/
+private theorem reconstruct_from_args {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
     (hS : IndShapeSmall C S) :
-    (fs : List FieldShape) → (pvals args : List ZFCSet.{3}) →
+    (fs : List FieldShape) → (pvals args : List ZFCSet.{5}) →
     (h : FieldsSmall C fs pvals) →
     CtorFieldsValid (zTypeIndFamily U S hS) fs pvals args →
     ∃ (pv : PlainVals U fs pvals h)
@@ -3297,8 +3490,8 @@ private theorem reconstruct_from_args {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S 
     exact (congrArg (· :: _) hHead).trans (congrArg (f :: ·) hbuildRest)
 
 /-- Constructor introduction for `zTypeIndFamily` (tagged tuple membership). -/
-theorem zTypeIndCtor_mem {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
-    (hS : IndShapeSmall C S) (c : Fin S.ctors.length) (args : List ZFCSet.{3})
+theorem zTypeIndCtor_mem {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
+    (hS : IndShapeSmall C S) (c : Fin S.ctors.length) (args : List ZFCSet.{5})
     (hArgs : CtorArgsValid (zTypeIndFamily U S hS) (S.ctors[c]) args) :
     zTag c.val (zTuple args) ∈
       zTypeIndFamily U S hS ((S.ctors[c]).retIdx (extractPlainVals (S.ctors[c]).fields args)) := by
@@ -3313,40 +3506,40 @@ theorem zTypeIndCtor_mem {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
   rw [hbuild]
 
 /-- Curried semantic constructor value for `zTypeIndFamily`. -/
-noncomputable def zTypeIndCtor {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
-    (hS : IndShapeSmall C S) (c : Fin S.ctors.length) : ZFCSet.{3} :=
+noncomputable def zTypeIndCtor {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
+    (hS : IndShapeSmall C S) (c : Fin S.ctors.length) : ZFCSet.{5} :=
   zFieldsLam (zTypeIndFamily U S hS) (S.ctors[c]).fields [] [] (fun _ allArgs =>
     zTag c.val (zTuple allArgs))
 
-theorem zTypeIndCtor_curried_mem {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
+theorem zTypeIndCtor_curried_mem {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
     (hS : IndShapeSmall C S) (c : Fin S.ctors.length) :
     zTypeIndCtor U S hS c ∈ zCtorType (zTypeIndFamily U S hS) (S.ctors[c]) := by
   apply zFieldsLam_mem_zFieldsPi
   intro args hargs
   simpa using zTypeIndCtor_mem U S hS c args hargs
 
-theorem zTypeIndCtor_apply {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
-    (hS : IndShapeSmall C S) (c : Fin S.ctors.length) (args : List ZFCSet.{3})
+theorem zTypeIndCtor_apply {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
+    (hS : IndShapeSmall C S) (c : Fin S.ctors.length) (args : List ZFCSet.{5})
     (hArgs : CtorArgsValid (zTypeIndFamily U S hS) (S.ctors[c]) args) :
     zAppTel (zTypeIndCtor U S hS c) args = zTag c.val (zTuple args) := by
   simpa [zTypeIndCtor] using zAppTel_zFieldsLam (S.ctors[c]).fields [] [] args hArgs
 
-theorem zTypeIndCtor_inj {c₁ c₂ : Nat} {args₁ args₂ : List ZFCSet.{3}} :
+theorem zTypeIndCtor_inj {c₁ c₂ : Nat} {args₁ args₂ : List ZFCSet.{5}} :
     zTag c₁ (zTuple args₁) = zTag c₂ (zTuple args₂) ↔ c₁ = c₂ ∧ args₁ = args₂ :=
   zTag_inj.trans (and_congr_right (fun _ => zTuple_inj))
 
 /-- Structural recursor on `zTypeIndFamily` into arbitrary motives at any universe level. -/
-noncomputable def zTypeIndRec {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
-    (hS : IndShapeSmall C S) (minors : Fin S.ctors.length → ZFCSet.{3})
-    (idx x : ZFCSet.{3}) : ZFCSet.{3} :=
+noncomputable def zTypeIndRec {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
+    (hS : IndShapeSmall C S) (minors : Fin S.ctors.length → ZFCSet.{5})
+    (idx x : ZFCSet.{5}) : ZFCSet.{5} :=
   if h : ∃ w : WTree U S hS idx, w.encode = x then
     (Classical.choose h).evalRec minors
   else
     zEmpty
 
-private theorem zTypeIndRec_encode {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
-    (hS : IndShapeSmall C S) (minors : Fin S.ctors.length → ZFCSet.{3})
-    {idx : ZFCSet.{3}} (w : WTree U S hS idx) :
+private theorem zTypeIndRec_encode {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
+    (hS : IndShapeSmall C S) (minors : Fin S.ctors.length → ZFCSet.{5})
+    {idx : ZFCSet.{5}} (w : WTree U S hS idx) :
     zTypeIndRec U S hS minors idx w.encode = w.evalRec minors := by
   unfold zTypeIndRec
   have hex : ∃ w' : WTree U S hS idx, w'.encode = w.encode := ⟨w, rfl⟩
@@ -3354,13 +3547,13 @@ private theorem zTypeIndRec_encode {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : I
   have heq : Classical.choose hex = w := WTree.encode_inj (Classical.choose_spec hex)
   rw [heq]
 
-private theorem zIhsPi_apply_buildIhArgs {C : ZFCSet.{3}} (U : SmallUniv.{u} C)
-    (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3}) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) →
+private theorem zIhsPi_apply_buildIhArgs {C : ZFCSet.{5}} (U : SmallUniv.{u} C)
+    (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5}) :
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) →
     (h : FieldsSmall C fs pvals) → (pv : PlainVals U fs pvals h) →
-    (chEnc chRec : ChildSlot U fs pvals h pv → ZFCSet.{3}) →
+    (chEnc chRec : ChildSlot U fs pvals h pv → ZFCSet.{5}) →
     (hRecTyped : ∀ s, chRec s ∈ motive (childTarget U fs pvals h pv s) (chEnc s)) →
-    ∀ {fn cod : ZFCSet.{3}},
+    ∀ {fn cod : ZFCSet.{5}},
       fn ∈ zIhsPi motive fs pvals (buildFieldArgs U fs pvals h pv chEnc) cod →
       zAppTel fn (buildIhArgs U fs pvals h pv chRec) ∈ cod
   | [], _, _, _, _, _, _, _, _, hfn => hfn
@@ -3386,13 +3579,13 @@ private theorem zIhsPi_apply_buildIhArgs {C : ZFCSet.{3}} (U : SmallUniv.{u} C)
       (fun s => chEnc (.inr s)) (fun s => chRec (.inr s))
       (fun s => hRecTyped (.inr s)) (zApp_mem hfn hIhMem)
 
-private theorem WTree.evalRec_mem {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : IndShape}
+private theorem WTree.evalRec_mem {C : ZFCSet.{5}} {U : SmallUniv.{u} C} {S : IndShape}
     {hS : IndShapeSmall C S}
-    (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
-    (minors : Fin S.ctors.length → ZFCSet.{3})
+    (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
+    (minors : Fin S.ctors.length → ZFCSet.{5})
     (hMinors : ∀ c, minors c ∈
       zMinorType (zTypeIndFamily U S hS) motive (fun args => zTag c.val (zTuple args)) (S.ctors[c])) :
-    ∀ {idx : ZFCSet.{3}} (w : WTree U S hS idx), w.evalRec minors ∈ motive idx w.encode
+    ∀ {idx : ZFCSet.{5}} (w : WTree U S hS idx), w.evalRec minors ∈ motive idx w.encode
   | _, .mk c pv ch => by
     have hArgsValid := buildFieldArgs_valid U S hS (S.ctors[c]).fields []
       (hS _ (List.getElem_mem c.isLt)) pv ch
@@ -3411,21 +3604,21 @@ private theorem WTree.evalRec_mem {C : ZFCSet.{3}} {U : SmallUniv.{u} C} {S : In
     rw [hPlain] at hIhsApp
     exact hIhsApp
 
-/-- Typing of `zTypeIndRec` for arbitrary motives at any universe level `0` through `3`. -/
-theorem zTypeIndRec_mem {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
-    (hS : IndShapeSmall C S) (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
-    (minors : Fin S.ctors.length → ZFCSet.{3})
+/-- Typing of `zTypeIndRec` for arbitrary motives at any universe level `0` through `5`. -/
+theorem zTypeIndRec_mem {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
+    (hS : IndShapeSmall C S) (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
+    (minors : Fin S.ctors.length → ZFCSet.{5})
     (hMinors : ∀ c, minors c ∈
       zMinorType (zTypeIndFamily U S hS) motive (fun args => zTag c.val (zTuple args)) (S.ctors[c]))
-    (idx x : ZFCSet.{3}) (hx : x ∈ zTypeIndFamily U S hS idx) :
+    (idx x : ZFCSet.{5}) (hx : x ∈ zTypeIndFamily U S hS idx) :
     zTypeIndRec U S hS minors idx x ∈ motive idx x := by
   obtain ⟨w, hw⟩ := zMemTypeIndFamily.mp hx; subst hw
   rw [zTypeIndRec_encode]
   exact WTree.evalRec_mem motive minors hMinors w
 
-private theorem buildIhArgs_eq_zBuildRecIhs {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
-    (hS : IndShapeSmall C S) (minors : Fin S.ctors.length → ZFCSet.{3}) :
-    (fs : List FieldShape) → (pvals : List ZFCSet.{3}) →
+private theorem buildIhArgs_eq_zBuildRecIhs {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
+    (hS : IndShapeSmall C S) (minors : Fin S.ctors.length → ZFCSet.{5}) :
+    (fs : List FieldShape) → (pvals : List ZFCSet.{5}) →
     (h : FieldsSmall C fs pvals) → (pv : PlainVals U fs pvals h) →
     (ch : (s : ChildSlot U fs pvals h pv) → WTree U S hS (childTarget U fs pvals h pv s)) →
     buildIhArgs U fs pvals h pv (fun s => (ch s).evalRec minors) =
@@ -3462,9 +3655,9 @@ private theorem buildIhArgs_eq_zBuildRecIhs {C : ZFCSet.{3}} (U : SmallUniv.{u} 
       (congrArg (_ :: ·) (buildIhArgs_eq_zBuildRecIhs U S hS minors rest pvals h.2 pv (fun s => ch (.inr s))))
 
 /-- Exact `ι`-reduction for `zTypeIndRec` (arbitrary `S`, arbitrary `minors`, arbitrary motive level). -/
-theorem zTypeIndRec_iota {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
-    (hS : IndShapeSmall C S) (minors : Fin S.ctors.length → ZFCSet.{3})
-    (c : Fin S.ctors.length) (args : List ZFCSet.{3})
+theorem zTypeIndRec_iota {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
+    (hS : IndShapeSmall C S) (minors : Fin S.ctors.length → ZFCSet.{5})
+    (c : Fin S.ctors.length) (args : List ZFCSet.{5})
     (hArgs : CtorArgsValid (zTypeIndFamily U S hS) (S.ctors[c]) args) :
     zTypeIndRec U S hS minors
       ((S.ctors[c]).retIdx (extractPlainVals (S.ctors[c]).fields args))
@@ -3492,35 +3685,41 @@ theorem zTypeIndRec_iota {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
      buildIhArgs U _ [] _ pv (fun s => (ch s).evalRec minors)) = _
   rw [buildIhArgs_eq_zBuildRecIhs U S hS minors _ [] _ pv ch, hbuild]
 
-/-! ### Level-Indexed Wrappers (`l ∈ {1, 2, 3}`) for `zU l` -/
+/-! ### Level-Indexed Wrappers (`l ∈ {1, 2, 3, 4, 5}`) for `zU l` -/
 
-/-- Level-dispatched `Type`-universe inductive family for `l ∈ {1, 2, 3}`. -/
-noncomputable def zTypeIndFamilyAt (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
-    (hS : IndShapeSmall (zU l) S) (idx : ZFCSet.{3}) : ZFCSet.{3} :=
+private theorem absurdLeFive {k : Nat} (h : k + 6 ≤ 5) : False :=
+  Nat.not_succ_le_zero k
+    (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ
+      (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ h)))))
+
+/-- Level-dispatched `Type`-universe inductive family for `l ∈ {1, 2, 3, 4, 5}`. -/
+noncomputable def zTypeIndFamilyAt (l : Nat) (hl : 1 ≤ l ∧ l ≤ 5) (S : IndShape)
+    (hS : IndShapeSmall (zU l) S) (idx : ZFCSet.{5}) : ZFCSet.{5} :=
   match l, hl, hS with
   | 1, _, hS => zTypeIndFamily smallU1 S hS idx
   | 2, _, hS => zTypeIndFamily smallU2 S hS idx
   | 3, _, hS => zTypeIndFamily smallU3 S hS idx
+  | 4, _, hS => zTypeIndFamily smallU4 S hS idx
+  | 5, _, hS => zTypeIndFamily smallU5 S hS idx
   | 0, hl, _ => (Nat.not_succ_le_zero 0 hl.1).elim
-  | k + 4, hl, _ => (Nat.not_succ_le_zero k
-      (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hl.2)))).elim
+  | _ + 6, hl, _ => (absurdLeFive hl.2).elim
 
-/-- Every level `l ∈ {1, 2, 3}` indexed inductive family lands in `zU l`. -/
-theorem zTypeInd_mem_zU (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
-    (hS : IndShapeSmall (zU l) S) (idx : ZFCSet.{3}) :
+/-- Every level `l ∈ {1, 2, 3, 4, 5}` indexed inductive family lands in `zU l`. -/
+theorem zTypeInd_mem_zU (l : Nat) (hl : 1 ≤ l ∧ l ≤ 5) (S : IndShape)
+    (hS : IndShapeSmall (zU l) S) (idx : ZFCSet.{5}) :
     zTypeIndFamilyAt l hl S hS idx ∈ zU l := by
   match l, hl, hS with
   | 1, _, hS => exact zTypeIndFamily_mem_carrier smallU1 S hS idx
   | 2, _, hS => exact zTypeIndFamily_mem_carrier smallU2 S hS idx
   | 3, _, hS => exact zTypeIndFamily_mem_carrier smallU3 S hS idx
+  | 4, _, hS => exact zTypeIndFamily_mem_carrier smallU4 S hS idx
+  | 5, _, hS => exact zTypeIndFamily_mem_carrier smallU5 S hS idx
   | 0, hl, _ => exact (Nat.not_succ_le_zero 0 hl.1).elim
-  | k + 4, hl, _ =>
-    exact (Nat.not_succ_le_zero k
-      (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hl.2)))).elim
+  | _ + 6, hl, _ => exact (absurdLeFive hl.2).elim
 
-/-- Level-dispatched constructor introduction for `l ∈ {1, 2, 3}`. -/
-theorem zTypeIndCtorAt_mem (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
-    (hS : IndShapeSmall (zU l) S) (c : Fin S.ctors.length) (args : List ZFCSet.{3})
+/-- Level-dispatched constructor introduction for `l ∈ {1, 2, 3, 4, 5}`. -/
+theorem zTypeIndCtorAt_mem (l : Nat) (hl : 1 ≤ l ∧ l ≤ 5) (S : IndShape)
+    (hS : IndShapeSmall (zU l) S) (c : Fin S.ctors.length) (args : List ZFCSet.{5})
     (hArgs : CtorArgsValid (zTypeIndFamilyAt l hl S hS) (S.ctors[c]) args) :
     zTag c.val (zTuple args) ∈
       zTypeIndFamilyAt l hl S hS
@@ -3529,33 +3728,33 @@ theorem zTypeIndCtorAt_mem (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
   | 1, _, hS, hArgs => exact zTypeIndCtor_mem smallU1 S hS c args hArgs
   | 2, _, hS, hArgs => exact zTypeIndCtor_mem smallU2 S hS c args hArgs
   | 3, _, hS, hArgs => exact zTypeIndCtor_mem smallU3 S hS c args hArgs
+  | 4, _, hS, hArgs => exact zTypeIndCtor_mem smallU4 S hS c args hArgs
+  | 5, _, hS, hArgs => exact zTypeIndCtor_mem smallU5 S hS c args hArgs
   | 0, hl, _, _ => exact (Nat.not_succ_le_zero 0 hl.1).elim
-  | k + 4, hl, _, _ =>
-    exact (Nat.not_succ_le_zero k
-      (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hl.2)))).elim
+  | _ + 6, hl, _, _ => exact (absurdLeFive hl.2).elim
 
-/-- Level-dispatched curried constructor value for `l ∈ {1, 2, 3}`. -/
-noncomputable def zTypeIndCtorAt (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
-    (hS : IndShapeSmall (zU l) S) (c : Fin S.ctors.length) : ZFCSet.{3} :=
+/-- Level-dispatched curried constructor value for `l ∈ {1, 2, 3, 4, 5}`. -/
+noncomputable def zTypeIndCtorAt (l : Nat) (hl : 1 ≤ l ∧ l ≤ 5) (S : IndShape)
+    (hS : IndShapeSmall (zU l) S) (c : Fin S.ctors.length) : ZFCSet.{5} :=
   zFieldsLam (zTypeIndFamilyAt l hl S hS) (S.ctors[c]).fields [] [] (fun _ allArgs =>
     zTag c.val (zTuple allArgs))
 
-theorem zTypeIndCtorAt_curried_mem (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
+theorem zTypeIndCtorAt_curried_mem (l : Nat) (hl : 1 ≤ l ∧ l ≤ 5) (S : IndShape)
     (hS : IndShapeSmall (zU l) S) (c : Fin S.ctors.length) :
     zTypeIndCtorAt l hl S hS c ∈ zCtorType (zTypeIndFamilyAt l hl S hS) (S.ctors[c]) := by
   apply zFieldsLam_mem_zFieldsPi
   intro args hargs
   simpa using zTypeIndCtorAt_mem l hl S hS c args hargs
 
-theorem zTypeIndCtorAt_apply (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
-    (hS : IndShapeSmall (zU l) S) (c : Fin S.ctors.length) (args : List ZFCSet.{3})
+theorem zTypeIndCtorAt_apply (l : Nat) (hl : 1 ≤ l ∧ l ≤ 5) (S : IndShape)
+    (hS : IndShapeSmall (zU l) S) (c : Fin S.ctors.length) (args : List ZFCSet.{5})
     (hArgs : CtorArgsValid (zTypeIndFamilyAt l hl S hS) (S.ctors[c]) args) :
     zAppTel (zTypeIndCtorAt l hl S hS c) args = zTag c.val (zTuple args) := by
   simpa [zTypeIndCtorAt] using zAppTel_zFieldsLam (S.ctors[c]).fields [] [] args hArgs
 
 /-- Any `Type`-level inductive family with `ctors = []` is literally `zEmpty` at every index. -/
-theorem zTypeEmpty_eq_empty {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape)
-    (hS : IndShapeSmall C S) (hEmpty : S.ctors = []) (idx : ZFCSet.{3}) :
+theorem zTypeEmpty_eq_empty {C : ZFCSet.{5}} (U : SmallUniv.{u} C) (S : IndShape)
+    (hS : IndShapeSmall C S) (hEmpty : S.ctors = []) (idx : ZFCSet.{5}) :
     zTypeIndFamily U S hS idx = zEmpty := by
   apply zEqEmptyIff.mpr
   intro x hx
@@ -3567,52 +3766,53 @@ theorem zTypeEmpty_eq_empty {C : ZFCSet.{3}} (U : SmallUniv.{u} C) (S : IndShape
     rw [hEmpty] at hlt
     exact Nat.not_lt_zero n hlt
 
-/-- Level-dispatched empty-family characterization for `l ∈ {1, 2, 3}`. -/
-theorem zTypeEmptyAt_eq_empty (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
-    (hS : IndShapeSmall (zU l) S) (hEmpty : S.ctors = []) (idx : ZFCSet.{3}) :
+/-- Level-dispatched empty-family characterization for `l ∈ {1, 2, 3, 4, 5}`. -/
+theorem zTypeEmptyAt_eq_empty (l : Nat) (hl : 1 ≤ l ∧ l ≤ 5) (S : IndShape)
+    (hS : IndShapeSmall (zU l) S) (hEmpty : S.ctors = []) (idx : ZFCSet.{5}) :
     zTypeIndFamilyAt l hl S hS idx = zEmpty := by
   match l, hl, hS with
   | 1, _, hS => exact zTypeEmpty_eq_empty smallU1 S hS hEmpty idx
   | 2, _, hS => exact zTypeEmpty_eq_empty smallU2 S hS hEmpty idx
   | 3, _, hS => exact zTypeEmpty_eq_empty smallU3 S hS hEmpty idx
+  | 4, _, hS => exact zTypeEmpty_eq_empty smallU4 S hS hEmpty idx
+  | 5, _, hS => exact zTypeEmpty_eq_empty smallU5 S hS hEmpty idx
   | 0, hl, _ => exact (Nat.not_succ_le_zero 0 hl.1).elim
-  | k + 4, hl, _ =>
-    exact (Nat.not_succ_le_zero k
-      (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hl.2)))).elim
+  | _ + 6, hl, _ => exact (absurdLeFive hl.2).elim
 
-/-- Level-dispatched structural recursor for `l ∈ {1, 2, 3}`. -/
-noncomputable def zTypeIndRecAt (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
-    (hS : IndShapeSmall (zU l) S) (minors : Fin S.ctors.length → ZFCSet.{3})
-    (idx x : ZFCSet.{3}) : ZFCSet.{3} :=
+/-- Level-dispatched structural recursor for `l ∈ {1, 2, 3, 4, 5}`. -/
+noncomputable def zTypeIndRecAt (l : Nat) (hl : 1 ≤ l ∧ l ≤ 5) (S : IndShape)
+    (hS : IndShapeSmall (zU l) S) (minors : Fin S.ctors.length → ZFCSet.{5})
+    (idx x : ZFCSet.{5}) : ZFCSet.{5} :=
   match l, hl, hS with
   | 1, _, hS => zTypeIndRec smallU1 S hS minors idx x
   | 2, _, hS => zTypeIndRec smallU2 S hS minors idx x
   | 3, _, hS => zTypeIndRec smallU3 S hS minors idx x
+  | 4, _, hS => zTypeIndRec smallU4 S hS minors idx x
+  | 5, _, hS => zTypeIndRec smallU5 S hS minors idx x
   | 0, hl, _ => (Nat.not_succ_le_zero 0 hl.1).elim
-  | k + 4, hl, _ => (Nat.not_succ_le_zero k
-      (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hl.2)))).elim
+  | _ + 6, hl, _ => (absurdLeFive hl.2).elim
 
-/-- Typing of `zTypeIndRecAt` at any level `l ∈ {1, 2, 3}` and any motive level. -/
-theorem zTypeIndRecAt_mem (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
-    (hS : IndShapeSmall (zU l) S) (motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3})
-    (minors : Fin S.ctors.length → ZFCSet.{3})
+/-- Typing of `zTypeIndRecAt` at any level `l ∈ {1, 2, 3, 4, 5}` and any motive level. -/
+theorem zTypeIndRecAt_mem (l : Nat) (hl : 1 ≤ l ∧ l ≤ 5) (S : IndShape)
+    (hS : IndShapeSmall (zU l) S) (motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5})
+    (minors : Fin S.ctors.length → ZFCSet.{5})
     (hMinors : ∀ c, minors c ∈
       zMinorType (zTypeIndFamilyAt l hl S hS) motive (fun args => zTag c.val (zTuple args)) (S.ctors[c]))
-    (idx x : ZFCSet.{3}) (hx : x ∈ zTypeIndFamilyAt l hl S hS idx) :
+    (idx x : ZFCSet.{5}) (hx : x ∈ zTypeIndFamilyAt l hl S hS idx) :
     zTypeIndRecAt l hl S hS minors idx x ∈ motive idx x := by
   match l, hl, hS, hMinors, hx with
   | 1, _, hS, hMinors, hx => exact zTypeIndRec_mem smallU1 S hS motive minors hMinors idx x hx
   | 2, _, hS, hMinors, hx => exact zTypeIndRec_mem smallU2 S hS motive minors hMinors idx x hx
   | 3, _, hS, hMinors, hx => exact zTypeIndRec_mem smallU3 S hS motive minors hMinors idx x hx
+  | 4, _, hS, hMinors, hx => exact zTypeIndRec_mem smallU4 S hS motive minors hMinors idx x hx
+  | 5, _, hS, hMinors, hx => exact zTypeIndRec_mem smallU5 S hS motive minors hMinors idx x hx
   | 0, hl, _, _, _ => exact (Nat.not_succ_le_zero 0 hl.1).elim
-  | k + 4, hl, _, _, _ =>
-    exact (Nat.not_succ_le_zero k
-      (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hl.2)))).elim
+  | _ + 6, hl, _, _, _ => exact (absurdLeFive hl.2).elim
 
-/-- Exact `ι`-reduction for `zTypeIndRecAt` at any level `l ∈ {1, 2, 3}` and any motive level. -/
-theorem zTypeIndRecAt_iota (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
-    (hS : IndShapeSmall (zU l) S) (minors : Fin S.ctors.length → ZFCSet.{3})
-    (c : Fin S.ctors.length) (args : List ZFCSet.{3})
+/-- Exact `ι`-reduction for `zTypeIndRecAt` at any level `l ∈ {1, 2, 3, 4, 5}` and any motive level. -/
+theorem zTypeIndRecAt_iota (l : Nat) (hl : 1 ≤ l ∧ l ≤ 5) (S : IndShape)
+    (hS : IndShapeSmall (zU l) S) (minors : Fin S.ctors.length → ZFCSet.{5})
+    (c : Fin S.ctors.length) (args : List ZFCSet.{5})
     (hArgs : CtorArgsValid (zTypeIndFamilyAt l hl S hS) (S.ctors[c]) args) :
     zTypeIndRecAt l hl S hS minors
       ((S.ctors[c]).retIdx (extractPlainVals (S.ctors[c]).fields args))
@@ -3623,9 +3823,9 @@ theorem zTypeIndRecAt_iota (l : Nat) (hl : 1 ≤ l ∧ l ≤ 3) (S : IndShape)
   | 1, _, hS, hArgs => exact zTypeIndRec_iota smallU1 S hS minors c args hArgs
   | 2, _, hS, hArgs => exact zTypeIndRec_iota smallU2 S hS minors c args hArgs
   | 3, _, hS, hArgs => exact zTypeIndRec_iota smallU3 S hS minors c args hArgs
+  | 4, _, hS, hArgs => exact zTypeIndRec_iota smallU4 S hS minors c args hArgs
+  | 5, _, hS, hArgs => exact zTypeIndRec_iota smallU5 S hS minors c args hArgs
   | 0, hl, _, _ => exact (Nat.not_succ_le_zero 0 hl.1).elim
-  | k + 4, hl, _, _ =>
-    exact (Nat.not_succ_le_zero k
-      (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hl.2)))).elim
+  | _ + 6, hl, _, _ => exact (absurdLeFive hl.2).elim
 
 end Dao.Analysis.Logic.AczelUniverse

@@ -22,11 +22,11 @@ from pathlib import Path
 if __package__:
     from .check_anchor_registry import LeanIndex
     from .check_headers import main_names, title
-    from .lean_source import reexports, scrub_lean_comments_and_strings
+    from .lean_source import import_lines, reexports, scrub_lean_comments_and_strings
 else:
     from check_anchor_registry import LeanIndex
     from check_headers import main_names, title
-    from lean_source import reexports, scrub_lean_comments_and_strings
+    from lean_source import import_lines, reexports, scrub_lean_comments_and_strings
 
 INDEX_REL = "formal/INDEX.md"
 LAYERS_REL = "formal/layers.toml"
@@ -93,6 +93,36 @@ def _walk_dao_lean_files(dao_dir: Path) -> list[Path]:
     return sorted(lean_files)
 
 
+def _transitive_mathlib_modules(raw_by_mod: dict[str, str]) -> set[str]:
+    """Return the subset of `Dao.*` modules that transitively import `Mathlib`."""
+    direct_imports: dict[str, list[str]] = {}
+    for mod_name, raw in raw_by_mod.items():
+        imps_by_line = import_lines(scrub_lean_comments_and_strings(raw))
+        direct_imports[mod_name] = [imp for imps in imps_by_line.values() for imp in imps]
+
+    memo: dict[str, bool] = {}
+
+    def uses_mathlib(mod_name: str, visiting: set[str]) -> bool:
+        if mod_name in memo:
+            return memo[mod_name]
+        if mod_name in visiting:
+            return False
+        visiting.add(mod_name)
+        found = False
+        for imp in direct_imports.get(mod_name, ()):
+            if imp == "Mathlib" or imp.startswith("Mathlib."):
+                found = True
+                break
+            if imp in direct_imports and uses_mathlib(imp, visiting):
+                found = True
+                break
+        visiting.remove(mod_name)
+        memo[mod_name] = found
+        return found
+
+    return {m for m in direct_imports if uses_mathlib(m, set())}
+
+
 def _compute_formal_stats(repo_root: Path) -> dict[str, int]:
     """Compute authoritative formal counts directly from `formal/layers.toml` + `formal/Dao/**/*.lean`."""
     formal_dir = repo_root / "formal"
@@ -142,6 +172,7 @@ def _compute_formal_stats(repo_root: Path) -> dict[str, int]:
 
     n_strict = 0
     n_legacy = 0
+    n_init_three = 0
     n_mathlib = 0
     n_quar = 0
     n_spine = 0
@@ -149,6 +180,13 @@ def _compute_formal_stats(repo_root: Path) -> dict[str, int]:
     n_tooling = 0
     n_retracted = 0
     n_narrowed = 0
+
+    raw_by_mod: dict[str, str] = {}
+    for path in lean_files:
+        rel_formal = path.relative_to(formal_dir)
+        mod_name = ".".join(rel_formal.with_suffix("").parts)
+        raw_by_mod[mod_name] = path.read_text(encoding="utf-8", errors="replace")
+    mathlib_mods = _transitive_mathlib_modules(raw_by_mod)
 
     for path in lean_files:
         rel_formal = path.relative_to(formal_dir)
@@ -174,23 +212,17 @@ def _compute_formal_stats(repo_root: Path) -> dict[str, int]:
                         n_legacy += 1
                     else:
                         n_strict += 1
-                else:
+                elif mod_name in mathlib_mods:
                     n_mathlib += 1
+                else:
+                    n_init_three += 1
                 tier = prefix_tiers.get(_match_prefix(mod_name, tier_keys) or "", "extension")
                 if tier == "spine":
                     n_spine += 1
                 elif tier == "extension":
                     n_ext += 1
 
-        # Read only the first 30 lines to scan STATUS header quickly.
-        with path.open("r", encoding="utf-8", errors="replace") as fh:
-            head_lines = []
-            for _ in range(30):
-                ln = fh.readline()
-                if not ln:
-                    break
-                head_lines.append(ln)
-        status_tag = scan_status_header("".join(head_lines))
+        status_tag = scan_status_header(raw_by_mod[mod_name])
         if status_tag == "retracted":
             n_retracted += 1
         elif status_tag == "narrowed":
@@ -200,6 +232,7 @@ def _compute_formal_stats(repo_root: Path) -> dict[str, int]:
     stats.update({
         "strict_zero_ax": n_strict,
         "legacy_inj_eq_ax": n_legacy,
+        "init_three_ax": n_init_three,
         "mathlib_three_ax": n_mathlib,
         "quarantined_count": n_quar,
         "spine_count": n_spine,
@@ -452,6 +485,7 @@ def generate_index(repo_root: Path) -> str:
     # a declared contract (keeps --check well under 1s while staying exact even across moves).
     contract_leaf_names = {c["name"].rsplit(".", 1)[-1] for c in contracts}
     raw_by_path: dict[Path, str] = {}
+    raw_by_mod: dict[str, str] = {}
     barrels: set[str] = set()
     index = LeanIndex()
     for path in lean_files:
@@ -459,6 +493,7 @@ def generate_index(repo_root: Path) -> str:
         raw_by_path[path] = raw
         rel_formal = path.relative_to(formal_dir)
         mod_name = ".".join(rel_formal.with_suffix("").parts)
+        raw_by_mod[mod_name] = raw
         parts = mod_name.split(".")
         if len(parts) == 2:
             barrels.add(mod_name)
@@ -467,6 +502,7 @@ def generate_index(repo_root: Path) -> str:
                 barrels.add(mod_name)
         if contract_leaf_names and any(leaf in raw for leaf in contract_leaf_names):
             index.parse_file(repo_root, path)
+    mathlib_mods = _transitive_mathlib_modules(raw_by_mod)
 
     contracts_by_file: dict[str, list[dict[str, object]]] = defaultdict(list)
     for contract in contracts:
@@ -516,7 +552,7 @@ def generate_index(repo_root: Path) -> str:
                 tier_key = _match_prefix(mod_name, tier_keys) or ""
                 life_tier = prefix_tiers.get(tier_key, "extension")
             else:
-                ax_tier = "Mathlib 3-ax"
+                ax_tier = "Mathlib 3-ax" if mod_name in mathlib_mods else "Init 3-ax"
                 tier_key = _match_prefix(mod_name, tier_keys) or ""
                 life_tier = prefix_tiers.get(tier_key, "extension")
         else:
@@ -568,6 +604,7 @@ def generate_index(repo_root: Path) -> str:
     total_files = len(records)
     n_strict = sum(1 for r in records if r["ax_tier"] == "0-ax strict `#[]`")
     n_legacy = sum(1 for r in records if r["ax_tier"] == "0-ax legacy `.injEq`")
+    n_init_three = sum(1 for r in records if r["ax_tier"] == "Init 3-ax")
     n_mathlib = sum(1 for r in records if r["ax_tier"] == "Mathlib 3-ax")
     n_quar = sum(1 for r in records if r["quarantined"])
     n_spine = sum(1 for r in records if r["life_tier"] == "spine")
@@ -594,7 +631,7 @@ def generate_index(repo_root: Path) -> str:
         "## Summary",
         "",
         f"- Total `.lean` files under `formal/Dao/`: `{total_files}`",
-        f"- Axiom tiers: `{n_strict}` strict `#[]`, `{n_legacy}` legacy `.injEq` exempt, `{n_mathlib}` Mathlib 3-ax, `{n_quar}` quarantined strict `#[]`",
+        f"- Axiom tiers: `{n_strict}` strict `#[]`, `{n_legacy}` legacy `.injEq` exempt, `{n_init_three}` Init 3-ax, `{n_mathlib}` Mathlib 3-ax, `{n_quar}` quarantined strict `#[]`",
         f"- Lifecycle tiers: `{n_spine}` `spine`, `{n_ext}` `extension`, `{n_quar}` `quarantined`, `{n_tooling}` `tooling`",
         f"- Status headers (`STATUS YYYY-MM-DD`): `{n_retracted}` `retracted`, `{n_narrowed}` `narrowed`",
         f"- External pins: {nanoda_counts}, `{n_bridge}` `bridge-pinned`",

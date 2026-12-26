@@ -3,7 +3,7 @@ import Dao.Analysis.Logic.XingConsistency.Semantics
 /-!
 # Inductive Telescope Translation and Simultaneous Semantic Soundness
 
-**Main theorem.** `semSoundTy`: Simultaneous soundness of bounded pure-wall typing `DHasTypeVal` with respect to any `SemModelOk` semantic model in `ZFCSet.{3}`.
+**Main theorem.** `semSoundTy`: Simultaneous soundness of bounded pure-wall typing `DHasTypeVal` with respect to any `SemModelOk` semantic model in `ZFCSet.{5}`.
 
 **Main theorem.** `semSoundEq`: Simultaneous soundness of bounded pure-wall conversion `DEqTmVal` with respect to any `SemModelOk` semantic model.
 
@@ -40,21 +40,21 @@ open Dao.Analysis.Logic.XingConsistency.Semantics
 
 /-! ## 4. Translating `IndDesc` to `AczelUniverse.IndShape` & Telescope Exact Equality -/
 
-/-- Parameter telescope domains in `ZFCSet.{3}` for inductive `d` at evaluated levels `lvlVals`. -/
+/-- Parameter telescope domains in `ZFCSet.{5}` for inductive `d` at evaluated levels `lvlVals`. -/
 noncomputable def semParamTel (T : SemTables) (lvlVals : List Nat) (d : IndDesc) :
-    List (List ZFCSet.{3} → ZFCSet.{3}) :=
+    List (List ZFCSet.{5} → ZFCSet.{5}) :=
   let val₀ : Nat → Nat := fun p => lvlVals.getD p 0
   (d.params.map Prod.fst).map (fun ty acc => semTm T val₀ acc.reverse ty)
 
-/-- Index telescope domains in `ZFCSet.{3}` for inductive `d` given parameter values `pvals`. -/
+/-- Index telescope domains in `ZFCSet.{5}` for inductive `d` given parameter values `pvals`. -/
 noncomputable def semIdxTel (T : SemTables) (lvlVals : List Nat) (d : IndDesc)
-    (pvals : List ZFCSet.{3}) : List (List ZFCSet.{3} → ZFCSet.{3}) :=
+    (pvals : List ZFCSet.{5}) : List (List ZFCSet.{5} → ZFCSet.{5}) :=
   let val₀ : Nat → Nat := fun p => lvlVals.getD p 0
   (d.indices.map Prod.fst).map (fun ty acc => semTm T val₀ (acc.reverse ++ pvals.reverse) ty)
 
 /-- Translate a `DescField` (preceded by `pre`) into an `AczelUniverse.FieldShape`. -/
 noncomputable def descFieldToShape (T : SemTables) (val₀ : Nat → Nat)
-    (pvals : List ZFCSet.{3}) (pre : List DescField) : DescField → FieldShape
+    (pvals : List ZFCSet.{5}) (pre : List DescField) : DescField → FieldShape
   | .plain ty _ =>
       .plain (fun plainVals => semTm T val₀ ((padPlainVals pre plainVals).reverse ++ pvals.reverse) ty)
   | .recField binders retIndices =>
@@ -67,14 +67,14 @@ noncomputable def descFieldToShape (T : SemTables) (val₀ : Nat → Nat)
 
 /-- Translate a list of `DescField`s (tracking preceding fields `pre`) into `List FieldShape`. -/
 noncomputable def descFieldsToShapes (T : SemTables) (val₀ : Nat → Nat)
-    (pvals : List ZFCSet.{3}) : List DescField → List DescField → List FieldShape
+    (pvals : List ZFCSet.{5}) : List DescField → List DescField → List FieldShape
   | _, [] => []
   | pre, f :: rest =>
       descFieldToShape T val₀ pvals pre f :: descFieldsToShapes T val₀ pvals (pre ++ [f]) rest
 
 /-- Translate a `CtorDesc` into an `AczelUniverse.CtorShape`. -/
 noncomputable def ctorDescToShape (T : SemTables) (lvlVals : List Nat)
-    (pvals : List ZFCSet.{3}) (c : CtorDesc) : CtorShape :=
+    (pvals : List ZFCSet.{5}) (c : CtorDesc) : CtorShape :=
   let val₀ : Nat → Nat := fun p => lvlVals.getD p 0
   { fields := descFieldsToShapes T val₀ pvals [] c.fields
     retIdx := fun plainVals =>
@@ -83,21 +83,21 @@ noncomputable def ctorDescToShape (T : SemTables) (lvlVals : List Nat)
 /-- Translate an `IndDesc` (at evaluated levels `lvlVals` and parameter values `pvals`) into an
     `AczelUniverse.IndShape`. -/
 noncomputable def indDescToShape (T : SemTables) (lvlVals : List Nat)
-    (pvals : List ZFCSet.{3}) (d : IndDesc) : IndShape where
+    (pvals : List ZFCSet.{5}) (d : IndDesc) : IndShape where
   idxSet := zEmpty
   ctors := d.ctors.map (ctorDescToShape T lvlVals pvals)
 
 /-- Semantic motive application helper unpacking an `M`-tuple of indices. -/
-noncomputable def semMotiveFn (numIndices : Nat) (motiveVal idxTuple maj : ZFCSet.{3}) : ZFCSet.{3} :=
+noncomputable def semMotiveFn (numIndices : Nat) (motiveVal idxTuple maj : ZFCSet.{5}) : ZFCSet.{5} :=
   zAppTel motiveVal (zTupleUnpack numIndices idxTuple ++ [maj])
 
-theorem descFieldsToShapesLen (T : SemTables) (val₀ : Nat → Nat) (pvals : List ZFCSet.{3}) :
+theorem descFieldsToShapesLen (T : SemTables) (val₀ : Nat → Nat) (pvals : List ZFCSet.{5}) :
     ∀ (pre fs : List DescField), (descFieldsToShapes T val₀ pvals pre fs).length = fs.length
   | _, [] => rfl
   | pre, f :: fs => congrArg Nat.succ (descFieldsToShapesLen T val₀ pvals (pre ++ [f]) fs)
 
-theorem extractPlainValsDescEq (T : SemTables) (val₀ : Nat → Nat) (pvals : List ZFCSet.{3}) :
-    ∀ (pre fs : List DescField) (args : List ZFCSet.{3}),
+theorem extractPlainValsDescEq (T : SemTables) (val₀ : Nat → Nat) (pvals : List ZFCSet.{5}) :
+    ∀ (pre fs : List DescField) (args : List ZFCSet.{5}),
       extractPlainVals (descFieldsToShapes T val₀ pvals pre fs) args =
       extractPlainDescVals fs args
   | _, [], _ => rfl
@@ -108,7 +108,7 @@ theorem extractPlainValsDescEq (T : SemTables) (val₀ : Nat → Nat) (pvals : L
   | pre, .recField bs ri :: rest, _ :: args =>
       extractPlainValsDescEq T val₀ pvals (pre ++ [.recField bs ri]) rest args
 
-theorem countRecFieldsDescEq (T : SemTables) (val₀ : Nat → Nat) (pvals : List ZFCSet.{3}) :
+theorem countRecFieldsDescEq (T : SemTables) (val₀ : Nat → Nat) (pvals : List ZFCSet.{5}) :
     ∀ (pre fs : List DescField),
       AczelUniverse.countRecFields (descFieldsToShapes T val₀ pvals pre fs) =
       Dao.Core.WenSemantics.XingDesc.countRecFields fs
@@ -119,14 +119,14 @@ theorem countRecFieldsDescEq (T : SemTables) (val₀ : Nat → Nat) (pvals : Lis
       congrArg Nat.succ (countRecFieldsDescEq T val₀ pvals (pre ++ [.recField bs ri]) rest)
 
 /-- Semantic context satisfaction: every entry in `Γ` is satisfied by the corresponding value in `ρ`. -/
-def SemCtxSat (T : SemTables) (val : Nat → Nat) : List DCtxEntry → List ZFCSet.{3} → Prop
+def SemCtxSat (T : SemTables) (val : Nat → Nat) : List DCtxEntry → List ZFCSet.{5} → Prop
   | [], [] => True
   | .bind A :: Γ, x :: ρ => x ∈ semTm T val ρ A ∧ SemCtxSat T val Γ ρ
   | .defn A v :: Γ, x :: ρ => x ∈ semTm T val ρ A ∧ x = semTm T val ρ v ∧ SemCtxSat T val Γ ρ
   | _, _ => False
 
 theorem semCtxSatLookupTy {T : SemTables} {val : Nat → Nat} :
-    ∀ {Γ : List DCtxEntry} {ρ : List ZFCSet.{3}} {k : Nat} {A : DTm},
+    ∀ {Γ : List DCtxEntry} {ρ : List ZFCSet.{5}} {k : Nat} {A : DTm},
       SemCtxSat T val Γ ρ → lookupTy Γ k = some A →
       ρ.getD k zEmpty ∈ semTm T val ρ A
   | [], _, _, _, _, h => nomatch h
@@ -160,7 +160,7 @@ theorem semCtxSatLookupTy {T : SemTables} {val : Nat → Nat} :
   | .defn _ _ :: _, [], _, _, hsat, _ => hsat.elim
 
 theorem semCtxSatLookupVal {T : SemTables} {val : Nat → Nat} :
-    ∀ {Γ : List DCtxEntry} {ρ : List ZFCSet.{3}} {k : Nat} {v : DTm},
+    ∀ {Γ : List DCtxEntry} {ρ : List ZFCSet.{5}} {k : Nat} {v : DTm},
       SemCtxSat T val Γ ρ → lookupVal Γ k = some v →
       ρ.getD k zEmpty = semTm T val ρ v
   | [], _, _, _, _, h => nomatch h
@@ -218,9 +218,9 @@ theorem plainFieldsCtxAppendRec :
   | .recField _ _ :: rest, bs, ri, Γ => plainFieldsCtxAppendRec rest bs ri (.bind (.sort .zero) :: Γ)
 
 theorem semCtxSatTelCtx {T : SemTables} {val : Nat → Nat} :
-    ∀ (ts : List (DTm × XingLevel)) (Γ : List DCtxEntry) (acc xs base : List ZFCSet.{3}),
+    ∀ (ts : List (DTm × XingLevel)) (Γ : List DCtxEntry) (acc xs base : List ZFCSet.{5}),
       SemCtxSat T val Γ (acc.reverse ++ base) →
-      ValidTelAux ((ts.map Prod.fst).map (fun ty (a : List ZFCSet.{3}) => semTm T val (a.reverse ++ base) ty)) acc xs →
+      ValidTelAux ((ts.map Prod.fst).map (fun ty (a : List ZFCSet.{5}) => semTm T val (a.reverse ++ base) ty)) acc xs →
       SemCtxSat T val (telCtx ts Γ) (xs.reverse ++ acc.reverse ++ base)
   | [], _, _, [], _, hsat, _ => hsat
   | [], _, _, _ :: _, _, _, hval => hval.elim
@@ -233,15 +233,15 @@ theorem semCtxSatTelCtx {T : SemTables} {val : Nat → Nat} :
     simpa [telCtx, List.reverse_cons, List.reverse_append, List.append_assoc] using hstep
 
 theorem semCtxSatParamTel {T : SemTables} {lvlVals : List Nat} {d : IndDesc}
-    {pvals : List ZFCSet.{3}} (hpvals : ValidTel (semParamTel T lvlVals d) pvals) :
+    {pvals : List ZFCSet.{5}} (hpvals : ValidTel (semParamTel T lvlVals d) pvals) :
     SemCtxSat T (fun p => lvlVals.getD p 0) (telCtx d.params []) pvals.reverse := by
   have hEq : semParamTel T lvlVals d =
-      (d.params.map Prod.fst).map (fun ty (a : List ZFCSet.{3}) =>
+      (d.params.map Prod.fst).map (fun ty (a : List ZFCSet.{5}) =>
         semTm T (fun p => lvlVals.getD p 0) (a.reverse ++ []) ty) := by
     unfold semParamTel
     have aux : ∀ ts : List DTm,
-        ts.map (fun ty (a : List ZFCSet.{3}) => semTm T (fun p => lvlVals.getD p 0) a.reverse ty) =
-        ts.map (fun ty (a : List ZFCSet.{3}) => semTm T (fun p => lvlVals.getD p 0) (a.reverse ++ []) ty) := by
+        ts.map (fun ty (a : List ZFCSet.{5}) => semTm T (fun p => lvlVals.getD p 0) a.reverse ty) =
+        ts.map (fun ty (a : List ZFCSet.{5}) => semTm T (fun p => lvlVals.getD p 0) (a.reverse ++ []) ty) := by
       intro ts; induction ts with
       | nil => rfl
       | cons t ts iht => exact congr2 List.cons (by funext a; simp only [List.append_nil]) iht
@@ -250,8 +250,8 @@ theorem semCtxSatParamTel {T : SemTables} {lvlVals : List Nat} {d : IndDesc}
   simpa using h
 
 theorem semCtxSatPlainFieldsOfCtorValid {T : SemTables} {val₀ : Nat → Nat} {d : IndDesc}
-    {fam : ZFCSet.{3} → ZFCSet.{3}} {pvals : List ZFCSet.{3}} :
-    ∀ (pre fs : List DescField) (pv args : List ZFCSet.{3}),
+    {fam : ZFCSet.{5} → ZFCSet.{5}} {pvals : List ZFCSet.{5}} :
+    ∀ (pre fs : List DescField) (pv args : List ZFCSet.{5}),
       pv.length = countPlainDescFields pre →
       SemCtxSat T val₀ (plainFieldsCtx pre (telCtx d.params [])) ((padPlainVals pre pv).reverse ++ pvals.reverse) →
       CtorFieldsValid fam (descFieldsToShapes T val₀ pvals pre fs) pv args →
@@ -291,8 +291,8 @@ theorem semCtxSatPlainFieldsOfCtorValid {T : SemTables} {val₀ : Nat → Nat} {
     simpa [extractPlainDescVals, List.append_assoc] using hstep
 
 theorem ctorFieldsValidGetRec {T : SemTables} {val₀ : Nat → Nat} {d : IndDesc}
-    {fam : ZFCSet.{3} → ZFCSet.{3}} {pvals : List ZFCSet.{3}} :
-    ∀ (pre fs : List DescField) (pv args : List ZFCSet.{3}) (j : Nat)
+    {fam : ZFCSet.{5} → ZFCSet.{5}} {pvals : List ZFCSet.{5}} :
+    ∀ (pre fs : List DescField) (pv args : List ZFCSet.{5}) (j : Nat)
       (bs : List (DTm × XingLevel)) (ri : List DTm),
       pv.length = countPlainDescFields pre →
       SemCtxSat T val₀ (plainFieldsCtx pre (telCtx d.params [])) ((padPlainVals pre pv).reverse ++ pvals.reverse) →
@@ -301,7 +301,7 @@ theorem ctorFieldsValidGetRec {T : SemTables} {val₀ : Nat → Nat} {d : IndDes
       SemCtxSat T val₀ (plainFieldsCtx (pre ++ listTake j fs) (telCtx d.params []))
         ((padPlainVals (pre ++ listTake j fs) (pv ++ extractPlainDescVals (listTake j fs) (uTake j args))).reverse ++ pvals.reverse) ∧
       args.getD j zEmpty ∈
-        zPiTel ((bs.map Prod.fst).map (fun bTy (acc : List ZFCSet.{3}) =>
+        zPiTel ((bs.map Prod.fst).map (fun bTy (acc : List ZFCSet.{5}) =>
           semTm T val₀ (acc.reverse ++ (padPlainVals (pre ++ listTake j fs)
             (pv ++ extractPlainDescVals (listTake j fs) (uTake j args))).reverse ++ pvals.reverse) bTy))
           (fun bvals => fam (zTuple (ri.map (semTm T val₀
@@ -400,21 +400,21 @@ theorem recIndLvlsLen (d : IndDesc) (recLvls : List XingLevel)
 
 /-- Semantic motive domain `Π indices, fam (zTuple indices) → zU motiveLvlVal`. -/
 noncomputable def semMotiveDom (T : SemTables) (indLvlVals : List Nat) (motiveLvlVal : Nat)
-    (tag : Nat) (d : IndDesc) (pvals : List ZFCSet.{3}) : ZFCSet.{3} :=
+    (tag : Nat) (d : IndDesc) (pvals : List ZFCSet.{5}) : ZFCSet.{5} :=
   zPiTel (semIdxTel T indLvlVals d pvals) (fun idxs =>
     zPi (T.indFam tag indLvlVals pvals (zTuple idxs)) (fun _ => zU motiveLvlVal))
 
 /-- Semantic minor premise domain for constructor `ci` (`c`). -/
 noncomputable def semMinorDom (T : SemTables) (indLvlVals : List Nat) (tag ci : Nat)
-    (d : IndDesc) (c : CtorDesc) (pvals : List ZFCSet.{3}) (motiveVal : ZFCSet.{3}) : ZFCSet.{3} :=
+    (d : IndDesc) (c : CtorDesc) (pvals : List ZFCSet.{5}) (motiveVal : ZFCSet.{5}) : ZFCSet.{5} :=
   zMinorType (T.indFam tag indLvlVals pvals) (semMotiveFn d.indices.length motiveVal)
     (fun allArgs => zAppTel (T.ctorVal tag ci indLvlVals) (pvals ++ allArgs))
     (ctorDescToShape T indLvlVals pvals c)
 
 /-- Telescope of all minor premise domains for `cs` starting at constructor index `ci`. -/
 noncomputable def semMinorTels (T : SemTables) (indLvlVals : List Nat) (tag : Nat)
-    (d : IndDesc) (pvals : List ZFCSet.{3}) (motiveVal : ZFCSet.{3}) :
-    Nat → List CtorDesc → List (List ZFCSet.{3} → ZFCSet.{3})
+    (d : IndDesc) (pvals : List ZFCSet.{5}) (motiveVal : ZFCSet.{5}) :
+    Nat → List CtorDesc → List (List ZFCSet.{5} → ZFCSet.{5})
   | _, [] => []
   | ci, c :: cs =>
       (fun _ => semMinorDom T indLvlVals tag ci d c pvals motiveVal) ::
@@ -422,7 +422,7 @@ noncomputable def semMinorTels (T : SemTables) (indLvlVals : List Nat) (tag : Na
 
 /-- Semantic recursor type matching `recType tag d recLvls`. -/
 noncomputable def semRecDom (T : SemTables) (recLvlVals : List Nat) (tag : Nat) (d : IndDesc) :
-    ZFCSet.{3} :=
+    ZFCSet.{5} :=
   let indLvlVals := recIndLvlVals d recLvlVals
   let motiveLvlVal := recMotiveLvlVal d recLvlVals
   zPiTel (semParamTel T indLvlVals d) (fun pvals =>
@@ -433,13 +433,13 @@ noncomputable def semRecDom (T : SemTables) (recLvlVals : List Nat) (tag : Nat) 
             semMotiveFn d.indices.length motiveVal (zTuple idxs) maj)))))
 
 /-- Semantic list of induction-hypothesis values matching `buildIhs`. -/
-noncomputable def semBuildIhs (T : SemTables) (val₀ : Nat → Nat) (recPrefix : ZFCSet.{3})
-    (pvals allArgs : List ZFCSet.{3}) : Nat → List DescField → List ZFCSet.{3}
+noncomputable def semBuildIhs (T : SemTables) (val₀ : Nat → Nat) (recPrefix : ZFCSet.{5})
+    (pvals allArgs : List ZFCSet.{5}) : Nat → List DescField → List ZFCSet.{5}
   | _, [] => []
   | j, .plain _ _ :: fs => semBuildIhs T val₀ recPrefix pvals allArgs (j + 1) fs
   | j, .recField binders retIndices :: fs =>
       let preVals := (uTake j allArgs).reverse ++ pvals.reverse
-      let bs := (binders.map Prod.fst).map (fun ty (acc : List ZFCSet.{3}) => semTm T val₀ (acc.reverse ++ preVals) ty)
+      let bs := (binders.map Prod.fst).map (fun ty (acc : List ZFCSet.{5}) => semTm T val₀ (acc.reverse ++ preVals) ty)
       let fnVal := allArgs.getD j zEmpty
       let ihVal := zLamTel bs (fun bvals =>
         let rIdxs := retIndices.map (semTm T val₀ (bvals.reverse ++ preVals))
@@ -465,11 +465,11 @@ theorem semTmIndArityEq (T : SemTables) (val : Nat → Nat) (d : IndDesc)
   rw [mkPisAppend, semTmMkPis]
   have hsub : ∀ p, evalLevel val (levelAt lvls p) = val₀ p := levelAtGetD val lvls
   have hpMap : (instUnivList (levelAt lvls) (d.params.map Prod.fst)).map
-      (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ []) ty) = semParamTel T lvlVals d := by
+      (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ []) ty) = semParamTel T lvlVals d := by
     unfold semParamTel
     have aux : ∀ ts : List DTm,
-        (instUnivList (levelAt lvls) ts).map (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ []) ty) =
-        ts.map (fun ty (acc : List ZFCSet.{3}) => semTm T val₀ acc.reverse ty) := by
+        (instUnivList (levelAt lvls) ts).map (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ []) ty) =
+        ts.map (fun ty (acc : List ZFCSet.{5}) => semTm T val₀ acc.reverse ty) := by
       intro ts; induction ts with
       | nil => rfl
       | cons t ts ih =>
@@ -484,12 +484,12 @@ theorem semTmIndArityEq (T : SemTables) (val : Nat → Nat) (d : IndDesc)
   intro pvals _
   rw [List.append_nil, semTmMkPis]
   have hiMap : (instUnivList (levelAt lvls) (d.indices.map Prod.fst)).map
-      (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ pvals.reverse) ty) =
+      (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ pvals.reverse) ty) =
       semIdxTel T lvlVals d pvals := by
     unfold semIdxTel
     have aux : ∀ ts : List DTm,
-        (instUnivList (levelAt lvls) ts).map (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ pvals.reverse) ty) =
-        ts.map (fun ty (acc : List ZFCSet.{3}) => semTm T val₀ (acc.reverse ++ pvals.reverse) ty) := by
+        (instUnivList (levelAt lvls) ts).map (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ pvals.reverse) ty) =
+        ts.map (fun ty (acc : List ZFCSet.{5}) => semTm T val₀ (acc.reverse ++ pvals.reverse) ty) := by
       intro ts; induction ts with
       | nil => rfl
       | cons t ts ih =>
@@ -507,7 +507,7 @@ theorem semTmIndArityEq (T : SemTables) (val : Nat → Nat) (d : IndDesc)
   exact congrArg zU (evalLevelCongrVal hsub d.resultLvl)
 
 theorem extractPlainDescValsAppend :
-    ∀ (fs₁ fs₂ : List DescField) (xs₁ xs₂ : List ZFCSet.{3}),
+    ∀ (fs₁ fs₂ : List DescField) (xs₁ xs₂ : List ZFCSet.{5}),
       xs₁.length = fs₁.length →
       extractPlainDescVals (fs₁ ++ fs₂) (xs₁ ++ xs₂) =
         extractPlainDescVals fs₁ xs₁ ++ extractPlainDescVals fs₂ xs₂
@@ -520,11 +520,11 @@ theorem extractPlainDescValsAppend :
       extractPlainDescValsAppend r1 fs₂ xs₁ xs₂ (Nat.succ.inj h)
 
 private theorem semTmShiftTelMap (T : SemTables) (val : Nat → Nat)
-    (δ : List ZFCSet.{3}) :
-    ∀ (ts : List DTm) (ρ₁ ρ₂ : List ZFCSet.{3}) (acc : List ZFCSet.{3}),
+    (δ : List ZFCSet.{5}) :
+    ∀ (ts : List DTm) (ρ₁ ρ₂ : List ZFCSet.{5}) (acc : List ZFCSet.{5}),
       acc.length = ρ₁.length →
       ∀ (i : Nat) (t : DTm), listGetOpt (shiftTel δ.length ρ₁.length ts) i = some t →
-      ∀ (pre : List ZFCSet.{3}), pre.length = i →
+      ∀ (pre : List ZFCSet.{5}), pre.length = i →
         semTm T val (pre.reverse ++ ρ₁ ++ δ ++ ρ₂) t =
         semTm T val (pre.reverse ++ ρ₁ ++ ρ₂) (ts.getD i (.sort .zero))
   | [], _, _, _, _, _, _, h, _, _ => nomatch h
@@ -630,7 +630,7 @@ private theorem isClosedAtListMem {bound : Nat} :
 
 private theorem semMotiveTypeEq (T : SemTables) (val : Nat → Nat)
     (tag : Nat) (d : IndDesc) (lvls : List XingLevel) (motiveLvl : XingLevel)
-    (pvals : List ZFCSet.{3}) (hpLen : pvals.length = d.params.length)
+    (pvals : List ZFCSet.{5}) (hpLen : pvals.length = d.params.length)
     (hIndApply : ∀ idxs, ValidTel (semIdxTel T (lvls.map (evalLevel val)) d pvals) idxs →
       zAppTel (T.indVal tag (lvls.map (evalLevel val))) (pvals ++ idxs) =
       T.indFam tag (lvls.map (evalLevel val)) pvals (zTuple idxs)) :
@@ -642,12 +642,12 @@ private theorem semMotiveTypeEq (T : SemTables) (val : Nat → Nat)
   unfold motiveType semMotiveDom
   rw [semTmMkPis]
   have hiMap : (instUnivList (levelAt lvls) (d.indices.map Prod.fst)).map
-      (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ pvals.reverse) ty) =
+      (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ pvals.reverse) ty) =
       semIdxTel T lvlVals d pvals := by
     unfold semIdxTel
     have aux : ∀ ts : List DTm,
-        (instUnivList (levelAt lvls) ts).map (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ pvals.reverse) ty) =
-        ts.map (fun ty (acc : List ZFCSet.{3}) => semTm T val₀ (acc.reverse ++ pvals.reverse) ty) := by
+        (instUnivList (levelAt lvls) ts).map (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ pvals.reverse) ty) =
+        ts.map (fun ty (acc : List ZFCSet.{5}) => semTm T val₀ (acc.reverse ++ pvals.reverse) ty) := by
       intro ts; induction ts with
       | nil => rfl
       | cons t ts ih =>
@@ -684,12 +684,12 @@ private theorem semMotiveTypeEq (T : SemTables) (val : Nat → Nat)
 
 private theorem semCtorFieldsEq (T : SemTables) (val : Nat → Nat)
     (tag : Nat) (d : IndDesc) (lvls : List XingLevel)
-    (pvals : List ZFCSet.{3}) (hpLen : pvals.length = d.params.length)
+    (pvals : List ZFCSet.{5}) (hpLen : pvals.length = d.params.length)
     (hIndApply : ∀ idxs, ValidTel (semIdxTel T (lvls.map (evalLevel val)) d pvals) idxs →
       zAppTel (T.indVal tag (lvls.map (evalLevel val))) (pvals ++ idxs) =
       T.indFam tag (lvls.map (evalLevel val)) pvals (zTuple idxs))
-    (ret : DTm) (retSem : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}) :
-    ∀ (pre fs : List DescField) (allArgs : List ZFCSet.{3}),
+    (ret : DTm) (retSem : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}) :
+    ∀ (pre fs : List DescField) (allArgs : List ZFCSet.{5}),
       allArgs.length = pre.length →
       SemCtxSat T (fun p => (lvls.map (evalLevel val)).getD p 0)
         (plainFieldsCtx pre (telCtx d.params []))
@@ -697,7 +697,7 @@ private theorem semCtorFieldsEq (T : SemTables) (val : Nat → Nat)
       ctorFieldsNoRecRef pre fs = true →
       (∀ (j : Nat) (bs : List (DTm × XingLevel)) (ri : List DTm),
         listGetOpt fs j = some (.recField bs ri) →
-        ∀ (plainPrefix bvals : List ZFCSet.{3}),
+        ∀ (plainPrefix bvals : List ZFCSet.{5}),
           plainPrefix.length = countPlainDescFields (pre ++ listTake j fs) →
           SemCtxSat T (fun p => (lvls.map (evalLevel val)).getD p 0)
             (plainFieldsCtx (pre ++ listTake j fs) (telCtx d.params []))
@@ -781,7 +781,7 @@ private theorem semCtorFieldsEq (T : SemTables) (val : Nat → Nat)
       have ⟨hBindNoRef, hRetNoRef⟩ := boolAndTrue h12
       have hDom : semTm T val (allArgs.reverse ++ pvals.reverse)
           (ctorFieldType tag lvls d.params.length pre.length (DescField.recField binders retIndices)) =
-          zPiTel ((binders.map Prod.fst).map (fun bTy (bvals : List ZFCSet.{3}) =>
+          zPiTel ((binders.map Prod.fst).map (fun bTy (bvals : List ZFCSet.{5}) =>
             semTm T val₀ (bvals.reverse ++ (padPlainVals pre (extractPlainDescVals pre allArgs)).reverse ++ pvals.reverse) bTy))
             (fun bvals => T.indFam tag lvlVals pvals
               (zTuple (retIndices.map (semTm T val₀
@@ -789,13 +789,13 @@ private theorem semCtorFieldsEq (T : SemTables) (val : Nat → Nat)
         unfold ctorFieldType
         rw [semTmMkPis]
         have hbMap : (instUnivList (levelAt lvls) (binders.map Prod.fst)).map
-            (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ (allArgs.reverse ++ pvals.reverse)) ty) =
-            (binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{3}) =>
+            (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ (allArgs.reverse ++ pvals.reverse)) ty) =
+            (binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{5}) =>
               semTm T val₀ (acc.reverse ++ allArgs.reverse ++ pvals.reverse) bTy) := by
           have aux : ∀ ts : List DTm,
               (instUnivList (levelAt lvls) ts).map
-                (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ (allArgs.reverse ++ pvals.reverse)) ty) =
-              ts.map (fun bTy (acc : List ZFCSet.{3}) => semTm T val₀ (acc.reverse ++ allArgs.reverse ++ pvals.reverse) bTy) := by
+                (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ (allArgs.reverse ++ pvals.reverse)) ty) =
+              ts.map (fun bTy (acc : List ZFCSet.{5}) => semTm T val₀ (acc.reverse ++ allArgs.reverse ++ pvals.reverse) bTy) := by
             intro ts; induction ts with
             | nil => rfl
             | cons t ts ihts =>
@@ -853,7 +853,7 @@ private theorem semCtorFieldsEq (T : SemTables) (val : Nat → Nat)
                 exact (semTmNoRecRef T val₀ pre allArgs bvals pvals.reverse t hallLen hnr).symm
             exact aux retIndices (tmListNoRecFieldRefGet pre binders.length retIndices hRetNoRef)
           rw [hpVars, hiMap]
-          have hbvalsPad : ValidTel ((binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{3}) =>
+          have hbvalsPad : ValidTel ((binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{5}) =>
               semTm T val₀ (acc.reverse ++ (padPlainVals pre (extractPlainDescVals pre allArgs)).reverse ++ pvals.reverse) bTy)) bvals := by
             refine validTelAuxTransport _ _ [] bvals (by simp) ?_ hbvals
             intro i B₁ B₂ hB₁ hB₂ bPre hbPreLen _
@@ -920,7 +920,7 @@ def IndRetIndicesSemValid (T : SemTables) (lvlVals : List Nat) (d : IndDesc) : P
     ∀ c, c ∈ d.ctors →
       (∀ (j : Nat) (bs : List (DTm × XingLevel)) (ri : List DTm),
         listGetOpt c.fields j = some (.recField bs ri) →
-        ∀ (plainPrefix bvals : List ZFCSet.{3}),
+        ∀ (plainPrefix bvals : List ZFCSet.{5}),
           plainPrefix.length = countPlainDescFields (listTake j c.fields) →
           SemCtxSat T val₀ (plainFieldsCtx (listTake j c.fields) (telCtx d.params []))
             ((padPlainVals (listTake j c.fields) plainPrefix).reverse ++ pvals.reverse) →
@@ -954,11 +954,11 @@ theorem semCtorTypeEq (T : SemTables) (val : Nat → Nat)
   unfold ctorType
   rw [semTmMkPis]
   have hpMap : (instUnivList (levelAt lvls) (d.params.map Prod.fst)).map
-      (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ []) ty) = semParamTel T lvlVals d := by
+      (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ []) ty) = semParamTel T lvlVals d := by
     unfold semParamTel
     have aux : ∀ ts : List DTm,
-        (instUnivList (levelAt lvls) ts).map (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ []) ty) =
-        ts.map (fun ty (acc : List ZFCSet.{3}) => semTm T val₀ acc.reverse ty) := by
+        (instUnivList (levelAt lvls) ts).map (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ []) ty) =
+        ts.map (fun ty (acc : List ZFCSet.{5}) => semTm T val₀ acc.reverse ty) := by
       intro ts; induction ts with
       | nil => rfl
       | cons t ts ih =>
@@ -1013,12 +1013,12 @@ theorem semCtorTypeEq (T : SemTables) (val : Nat → Nat)
 
 private theorem semMinorIhsEq (T : SemTables) (val : Nat → Nat)
     (d : IndDesc) (c : CtorDesc) (lvls : List XingLevel)
-    (pvals allArgs : List ZFCSet.{3}) (motiveVal : ZFCSet.{3})
+    (pvals allArgs : List ZFCSet.{5}) (motiveVal : ZFCSet.{5})
     (hAllLen : allArgs.length = c.fields.length)
     (hRetLen : ∀ (j : Nat) (bs : List (DTm × XingLevel)) (ri : List DTm),
       listGetOpt c.fields j = some (.recField bs ri) → ri.length = d.indices.length)
-    (ret : DTm) (retVal : ZFCSet.{3}) :
-    ∀ (pre fs : List DescField) (ihAcc : List ZFCSet.{3}),
+    (ret : DTm) (retVal : ZFCSet.{5}) :
+    ∀ (pre fs : List DescField) (ihAcc : List ZFCSet.{5}),
       pre ++ fs = c.fields →
       ctorFieldsNoRecRef pre fs = true →
       (∀ ihRest, ihRest.length = Dao.Core.WenSemantics.XingDesc.countRecFields fs →
@@ -1087,7 +1087,7 @@ private theorem semMinorIhsEq (T : SemTables) (val : Nat → Nat)
       let rIdxs := shiftList (r + (F - j)) binders.length (shiftList 1 (j + binders.length) (instUnivList (levelAt lvls) retIndices))
       let ihTy := mkIhTerm (.var (r + F)) (.var (r + (F - 1 - j))) bTys rIdxs
       have hDom : semTm T val (ihAcc.reverse ++ allArgs.reverse ++ motiveVal :: pvals.reverse) ihTy =
-          zPiTel ((binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{3}) =>
+          zPiTel ((binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{5}) =>
             semTm T val₀ (acc.reverse ++ (padPlainVals pre (extractPlainDescVals pre (uTake j allArgs))).reverse ++ pvals.reverse) bTy))
             (fun bvals => semMotiveFn d.indices.length motiveVal
               (zTuple (retIndices.map (semTm T val₀
@@ -1277,11 +1277,11 @@ private theorem semMinorTypeEq (T : SemTables) (val : Nat → Nat)
     (hwf : IndDescWf tag d) (hcGet : getCtorDesc d.ctors ci = some c)
     (hNoRec : ctorNoRecRef c = true)
     (hRetValid : IndRetIndicesSemValid T (lvls.map (evalLevel val)) d)
-    (pvals : List ZFCSet.{3}) (hpvals : ValidTel (semParamTel T (lvls.map (evalLevel val)) d) pvals)
+    (pvals : List ZFCSet.{5}) (hpvals : ValidTel (semParamTel T (lvls.map (evalLevel val)) d) pvals)
     (hIndApply : ∀ idxs, ValidTel (semIdxTel T (lvls.map (evalLevel val)) d pvals) idxs →
       zAppTel (T.indVal tag (lvls.map (evalLevel val))) (pvals ++ idxs) =
       T.indFam tag (lvls.map (evalLevel val)) pvals (zTuple idxs))
-    (motiveVal : ZFCSet.{3}) :
+    (motiveVal : ZFCSet.{5}) :
     semTm T val (motiveVal :: pvals.reverse) (minorType tag ci d c lvls) =
     semMinorDom T (lvls.map (evalLevel val)) tag ci d c pvals motiveVal := by
   let lvlVals := lvls.map (evalLevel val)
@@ -1306,7 +1306,7 @@ private theorem semMinorTypeEq (T : SemTables) (val : Nat → Nat)
     exact natEqBoolTrue (boolAndTrue hf123).2
   unfold minorType semMinorDom zMinorType
   -- Shift-strip outer `minorFieldTypes` via an induction mirroring `semCtorFieldsEq`
-  have hFieldsEq : ∀ (pre fs : List DescField) (allArgs : List ZFCSet.{3}),
+  have hFieldsEq : ∀ (pre fs : List DescField) (allArgs : List ZFCSet.{5}),
       allArgs.length = pre.length →
       SemCtxSat T val₀ (plainFieldsCtx pre (telCtx d.params []))
         ((padPlainVals pre (extractPlainDescVals pre allArgs)).reverse ++ pvals.reverse) →
@@ -1457,7 +1457,7 @@ private theorem semMinorTypeEq (T : SemTables) (val : Nat → Nat)
         have ⟨hBindNoRef, hRetNoRef⟩ := boolAndTrue h12
         have hDom : semTm T val (allArgs.reverse ++ motiveVal :: pvals.reverse)
             (shift 1 pre.length (ctorFieldType tag lvls d.params.length pre.length (DescField.recField binders retIndices))) =
-            zPiTel ((binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{3}) =>
+            zPiTel ((binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{5}) =>
               semTm T val₀ (acc.reverse ++ (padPlainVals pre (extractPlainDescVals pre allArgs)).reverse ++ pvals.reverse) bTy))
               (fun bvals => T.indFam tag lvlVals pvals
                 (zTuple (retIndices.map (semTm T val₀
@@ -1466,13 +1466,13 @@ private theorem semMinorTypeEq (T : SemTables) (val : Nat → Nat)
           unfold ctorFieldType
           rw [semTmMkPis]
           have hbMap : (instUnivList (levelAt lvls) (binders.map Prod.fst)).map
-              (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ (allArgs.reverse ++ pvals.reverse)) ty) =
-              (binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{3}) =>
+              (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ (allArgs.reverse ++ pvals.reverse)) ty) =
+              (binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{5}) =>
                 semTm T val₀ (acc.reverse ++ allArgs.reverse ++ pvals.reverse) bTy) := by
             have aux : ∀ ts : List DTm,
                 (instUnivList (levelAt lvls) ts).map
-                  (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ (allArgs.reverse ++ pvals.reverse)) ty) =
-                ts.map (fun bTy (acc : List ZFCSet.{3}) => semTm T val₀ (acc.reverse ++ allArgs.reverse ++ pvals.reverse) bTy) := by
+                  (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ (allArgs.reverse ++ pvals.reverse)) ty) =
+                ts.map (fun bTy (acc : List ZFCSet.{5}) => semTm T val₀ (acc.reverse ++ allArgs.reverse ++ pvals.reverse) bTy) := by
               intro ts; induction ts with
               | nil => rfl
               | cons t ts ihts =>
@@ -1528,7 +1528,7 @@ private theorem semMinorTypeEq (T : SemTables) (val : Nat → Nat)
               rw [← hEq]; exact listGetOptAppendLen pre (.recField binders retIndices :: rest)
             have htakePre : listTake pre.length c.fields = pre := by
               rw [← hEq]; exact listTakeAppendLeft pre _
-            have hbvalsPad : ValidTel ((binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{3}) =>
+            have hbvalsPad : ValidTel ((binders.map Prod.fst).map (fun bTy (acc : List ZFCSet.{5}) =>
                 semTm T val₀ (acc.reverse ++ (padPlainVals pre (extractPlainDescVals pre allArgs)).reverse ++ pvals.reverse) bTy)) bvals := by
               refine validTelAuxTransport _ _ [] bvals (by simp) ?_ hbvals
               intro i B₁ B₂ hB₁ hB₂ bPre hbPreLen _
@@ -1595,11 +1595,11 @@ theorem semRecTypeEq (T : SemTables) (val : Nat → Nat)
   rw [recIndLvlValsMap val d recLvls, recMotiveLvlValMap val d recLvls]
   rw [semTmMkPis]
   have hpMap : (instUnivList (levelAt lvls) (d.params.map Prod.fst)).map
-      (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ []) ty) = semParamTel T indLvlVals d := by
+      (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ []) ty) = semParamTel T indLvlVals d := by
     unfold semParamTel
     have aux : ∀ ts : List DTm,
-        (instUnivList (levelAt lvls) ts).map (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ []) ty) =
-        ts.map (fun ty (acc : List ZFCSet.{3}) => semTm T val₀ acc.reverse ty) := by
+        (instUnivList (levelAt lvls) ts).map (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ []) ty) =
+        ts.map (fun ty (acc : List ZFCSet.{5}) => semTm T val₀ acc.reverse ty) := by
       intro ts; induction ts with
       | nil => rfl
       | cons t ts ih =>
@@ -1707,8 +1707,8 @@ theorem semRecTypeEq (T : SemTables) (val : Nat → Nat)
         | cons _ _ ihs => exact congrArg Nat.succ (ihs (c + 1))
       rw [auxL, instUnivListLen, List.length_map]
     let idxShTys := (shiftTel (1 + d.ctors.length) 0 (instUnivList (levelAt lvls) (d.indices.map Prod.fst))).map
-      (fun ty (acc : List ZFCSet.{3}) => semTm T val (acc.reverse ++ (minorVals.reverse ++ motiveVal :: pvals.reverse)) ty)
-    have hIdxDomEq : ∀ (i : Nat) (B₁ B₂ : List ZFCSet.{3} → ZFCSet.{3}),
+      (fun ty (acc : List ZFCSet.{5}) => semTm T val (acc.reverse ++ (minorVals.reverse ++ motiveVal :: pvals.reverse)) ty)
+    have hIdxDomEq : ∀ (i : Nat) (B₁ B₂ : List ZFCSet.{5} → ZFCSet.{5}),
         uGetOpt idxShTys i = some B₁ →
         uGetOpt (semIdxTel T indLvlVals d pvals) i = some B₂ →
         ∀ idxPre, idxPre.length = i → ValidTelAux (uTake i idxShTys) [] idxPre →
@@ -1808,10 +1808,10 @@ theorem semRecTypeEq (T : SemTables) (val : Nat → Nat)
       rfl
 
 theorem zLamTelAuxCongr :
-    ∀ (bs₁ bs₂ : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-      {f₁ f₂ : List ZFCSet.{3} → ZFCSet.{3}},
+    ∀ (bs₁ bs₂ : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+      {f₁ f₂ : List ZFCSet.{5} → ZFCSet.{5}},
       bs₁.length = bs₂.length →
-      (∀ (i : Nat) (B₁ B₂ : List ZFCSet.{3} → ZFCSet.{3}),
+      (∀ (i : Nat) (B₁ B₂ : List ZFCSet.{5} → ZFCSet.{5}),
         uGetOpt bs₁ i = some B₁ → uGetOpt bs₂ i = some B₂ →
         ∀ pre, pre.length = i → ValidTelAux (uTake i bs₁) acc pre →
           B₁ (acc ++ pre) = B₂ (acc ++ pre)) →
@@ -1834,7 +1834,7 @@ theorem zLamTelAuxCongr :
     have hi := hBs (i + 1) D₁ D₂ hD₁ hD₂ (b :: pre) (congrArg Nat.succ hpreLen) ⟨hb, hpreVal⟩
     simpa [List.append_assoc] using hi
 
-private theorem semBuildIhsEq (T : SemTables) (val : Nat → Nat) (ρ : List ZFCSet.{3})
+private theorem semBuildIhsEq (T : SemTables) (val : Nat → Nat) (ρ : List ZFCSet.{5})
     (tag : Nat) (d : IndDesc) (lvls : List XingLevel)
     (recPrefixTm : DTm) (params fields : List DTm)
     (hpLen : params.length = d.params.length) :
@@ -1993,7 +1993,7 @@ private theorem semBuildIhsEq (T : SemTables) (val : Nat → Nat) (ρ : List ZFC
         change zAppTel (semTm T val ρ recPrefixTm) (_ ++ [semTm T val _ _]) = _
         rw [hFieldV]
 
-private theorem semInstRetIndicesEq (T : SemTables) (val : Nat → Nat) (ρ : List ZFCSet.{3})
+private theorem semInstRetIndicesEq (T : SemTables) (val : Nat → Nat) (ρ : List ZFCSet.{5})
     (d : IndDesc) (c : CtorDesc) (lvls : List XingLevel)
     (params fields : List DTm)
     (hpLen : params.length = d.params.length) (hfLen : fields.length = c.fields.length)
@@ -2035,48 +2035,48 @@ private theorem semInstRetIndicesEq (T : SemTables) (val : Nat → Nat) (ρ : Li
 
 /-! ## 5. Semantic Model Specification (`SemModelOk`) and Simultaneous Soundness (`semSoundTy`, `semSoundEq`) -/
 
-/-- Semantic soundness specification for a `SemTables` `T` interpreting `(env, sig)` in `ZFCSet.{3}`
-    over the bounded pure-wall fragment `Sort 0..3`. -/
+/-- Semantic soundness specification for a `SemTables` `T` interpreting `(env, sig)` in `ZFCSet.{5}`
+    over the bounded pure-wall fragment `Sort 0..5`. -/
 structure SemModelOk (T : SemTables) (env : DescIndEnv) (sig : DSig) : Prop where
-  constClosedTy : ∀ id ty, sig.tyOf id = some ty → isClosedAt 0 ty = true
-  constClosedDef : ∀ id body, sig.defOf id = some body → isClosedAt 0 body = true
+  constClosedTy : ∀ id ty, sig.tyOf id = some ty → sig.wallOf id = WallMask.li → isClosedAt 0 ty = true
+  constClosedDef : ∀ id body, sig.defOf id = some body → sig.wallOf id = WallMask.li → isClosedAt 0 body = true
   constMem : ∀ val id ls ty,
     sig.tyOf id = some ty → ls.length = sig.arity id → sig.wallOf id = WallMask.li →
-    ConstInstLevelsOk val 3 sig id ls →
+    ConstInstLevelsOk val 5 env sig id ls →
     T.constVal id (ls.map (evalLevel val)) ∈ semTm T val [] (instUnivTm (levelAt ls) ty)
   constDefEq : ∀ val id ls ty body,
     sig.tyOf id = some ty → sig.defOf id = some body →
     ls.length = sig.arity id → sig.wallOf id = WallMask.li →
-    ConstInstLevelsOk val 3 sig id ls →
+    ConstInstLevelsOk val 5 env sig id ls →
     T.constVal id (ls.map (evalLevel val)) = semTm T val [] (instUnivTm (levelAt ls) body)
   indWf : DescEnvWf env
   indNoRec : ∀ tag d, env tag = some d → indNoRecRef d = true
   indRetValid : ∀ val tag lvls d,
-    env tag = some d → lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+    env tag = some d → lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
     IndRetIndicesSemValid T (lvls.map (evalLevel val)) d
   indValApply : ∀ val tag lvls d,
-    env tag = some d → lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+    env tag = some d → lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
     ∀ pvals, ValidTel (semParamTel T (lvls.map (evalLevel val)) d) pvals →
     ∀ idxs, ValidTel (semIdxTel T (lvls.map (evalLevel val)) d pvals) idxs →
       zAppTel (T.indVal tag (lvls.map (evalLevel val))) (pvals ++ idxs) =
       T.indFam tag (lvls.map (evalLevel val)) pvals (zTuple idxs)
   indMem : ∀ val tag lvls d,
-    env tag = some d → lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+    env tag = some d → lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
     T.indVal tag (lvls.map (evalLevel val)) ∈ semTm T val [] (indArity d lvls)
   ctorMem : ∀ val tag ci lvls d c,
     env tag = some d → getCtorDesc d.ctors ci = some c →
-    lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+    lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
     T.ctorVal tag ci (lvls.map (evalLevel val)) ∈ semTm T val [] (ctorType tag d c lvls)
   recMem : ∀ val tag recLvls d,
-    env tag = some d → recLvls.length = recLevelArity d → RecInstLevelsOk val 3 d recLvls →
+    env tag = some d → recLvls.length = recLevelArity d → RecInstLevelsOk val 5 d recLvls →
     T.recVal tag (recLvls.map (evalLevel val)) ∈ semTm T val [] (recType tag d recLvls)
   indStarFree : ∀ val tag lvls d,
-    env tag = some d → lvls.length = d.univParams → IndInstLevelsOk val 3 d lvls →
+    env tag = some d → lvls.length = d.univParams → IndInstLevelsOk val 5 d lvls →
     1 ≤ evalLevel (fun p => (lvls.map (evalLevel val)).getD p 0) d.resultLvl →
     ∀ pvals idxTuple, zStar ∉ T.indFam tag (lvls.map (evalLevel val)) pvals idxTuple
   indIotaType : ∀ val tag ci recLvls d c,
     env tag = some d → getCtorDesc d.ctors ci = some c →
-    recLvls.length = recLevelArity d → RecInstLevelsOk val 3 d recLvls →
+    recLvls.length = recLevelArity d → RecInstLevelsOk val 5 d recLvls →
     1 ≤ evalLevel (fun p => ((recIndLvls d recLvls).map (evalLevel val)).getD p 0) d.resultLvl →
     let indLvlVals := (recIndLvls d recLvls).map (evalLevel val)
     let recLvlVals := recLvls.map (evalLevel val)
@@ -2095,7 +2095,7 @@ structure SemModelOk (T : SemTables) (env : DescIndEnv) (sig : DSig) : Prop wher
           (fieldVals ++ semBuildIhs T val₀ recPrefix pvals fieldVals 0 c.fields)
   indIotaPropLarge : ∀ val tag ci recLvls d c,
     env tag = some d → getCtorDesc d.ctors ci = some c →
-    recLvls.length = recLevelArity d → RecInstLevelsOk val 3 d recLvls →
+    recLvls.length = recLevelArity d → RecInstLevelsOk val 5 d recLvls →
     evalLevel (fun p => ((recIndLvls d recLvls).map (evalLevel val)).getD p 0) d.resultLvl = 0 →
     1 ≤ evalLevel val (recMotiveLvl d recLvls) →
     let indLvlVals := (recIndLvls d recLvls).map (evalLevel val)
@@ -2125,8 +2125,8 @@ structure SemModelOk (T : SemTables) (env : DescIndEnv) (sig : DSig) : Prop wher
 
 /-- Strengthened semantic typing invariant tracking application spines and `ctor`/`recTm` head
     types so `DEqTmVal.iota` unpacks typed arguments without postulating `DTypeInj`. -/
-def SemTyped (env : DescIndEnv) (T : SemTables) (val : Nat → Nat) (ρ : List ZFCSet.{3}) :
-    DTm → ZFCSet.{3} → Prop
+def SemTyped (env : DescIndEnv) (T : SemTables) (val : Nat → Nat) (ρ : List ZFCSet.{5}) :
+    DTm → ZFCSet.{5} → Prop
   | .app fn arg, tyVal =>
     semTm T val ρ (.app fn arg) ∈ tyVal ∧
     ∃ A B, SemTyped env T val ρ fn (zPi A B) ∧
@@ -2143,13 +2143,13 @@ def SemTyped (env : DescIndEnv) (T : SemTables) (val : Nat → Nat) (ρ : List Z
   | tm, tyVal => semTm T val ρ tm ∈ tyVal
 
 theorem semTypedMem {env : DescIndEnv} {T : SemTables} {val : Nat → Nat}
-    {ρ : List ZFCSet.{3}} {tm : DTm} {tyVal : ZFCSet.{3}}
+    {ρ : List ZFCSet.{5}} {tm : DTm} {tyVal : ZFCSet.{5}}
     (h : SemTyped env T val ρ tm tyVal) : semTm T val ρ tm ∈ tyVal := by
   cases tm <;> first | exact h | exact h.1
 
 private theorem semTypedAppListHead {env : DescIndEnv} {T : SemTables} {val : Nat → Nat}
-    {ρ : List ZFCSet.{3}} :
-    ∀ (args : List DTm) (hd : DTm) (tyVal : ZFCSet.{3}),
+    {ρ : List ZFCSet.{5}} :
+    ∀ (args : List DTm) (hd : DTm) (tyVal : ZFCSet.{5}),
       SemTyped env T val ρ (appList hd args) tyVal →
       tyVal ∉ zPropU →
       ∃ tyH, SemTyped env T val ρ hd tyH ∧ tyH ∉ zPropU
@@ -2160,7 +2160,7 @@ private theorem semTypedAppListHead {env : DescIndEnv} {T : SemTables} {val : Na
     exact ⟨zPi A B, hHd, zPiNotPropUOfFiber (semTypedMem hHd) (semTypedMem hArg) (hBeq ▸ hNP1)⟩
 
 private theorem unpackOnePiStep {env : DescIndEnv} {T : SemTables} {val : Nat → Nat}
-    {ρ : List ZFCSet.{3}} {fn arg : DTm} {tyVal D : ZFCSet.{3}} {E : ZFCSet.{3} → ZFCSet.{3}}
+    {ρ : List ZFCSet.{5}} {fn arg : DTm} {tyVal D : ZFCSet.{5}} {E : ZFCSet.{5} → ZFCSet.{5}}
     (hApp : SemTyped env T val ρ (.app fn arg) tyVal)
     (hNP : tyVal ∉ zPropU)
     (hHead : ∀ tyH, SemTyped env T val ρ fn tyH → tyH ∉ zPropU → tyH = zPi D E) :
@@ -2176,9 +2176,9 @@ private theorem unpackOnePiStep {env : DescIndEnv} {T : SemTables} {val : Nat �
   exact ⟨hArg, hBeq.symm.trans hFibEq⟩
 
 private theorem unpackPiTelAux {env : DescIndEnv} {T : SemTables} {val : Nat → Nat}
-    {ρ : List ZFCSet.{3}} :
-    ∀ (bs : List (List ZFCSet.{3} → ZFCSet.{3})) (acc : List ZFCSet.{3})
-      (cod : List ZFCSet.{3} → ZFCSet.{3}) (hd : DTm) (args : List DTm) (tyVal : ZFCSet.{3}),
+    {ρ : List ZFCSet.{5}} :
+    ∀ (bs : List (List ZFCSet.{5} → ZFCSet.{5})) (acc : List ZFCSet.{5})
+      (cod : List ZFCSet.{5} → ZFCSet.{5}) (hd : DTm) (args : List DTm) (tyVal : ZFCSet.{5}),
       args.length = bs.length →
       SemTyped env T val ρ (appList hd args) tyVal →
       tyVal ∉ zPropU →
@@ -2200,10 +2200,10 @@ private theorem unpackPiTelAux {env : DescIndEnv} {T : SemTables} {val : Nat →
     exact ⟨⟨semTypedMem hArg, hRestVal⟩, hCodEq⟩
 
 private theorem unpackFieldsPi {env : DescIndEnv} {T : SemTables} {val : Nat → Nat}
-    {ρ : List ZFCSet.{3}} {fam : ZFCSet.{3} → ZFCSet.{3}} :
-    ∀ (fs : List FieldShape) (pv allA : List ZFCSet.{3})
-      (cod : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3})
-      (hd : DTm) (args : List DTm) (tyVal : ZFCSet.{3}),
+    {ρ : List ZFCSet.{5}} {fam : ZFCSet.{5} → ZFCSet.{5}} :
+    ∀ (fs : List FieldShape) (pv allA : List ZFCSet.{5})
+      (cod : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5})
+      (hd : DTm) (args : List DTm) (tyVal : ZFCSet.{5}),
       args.length = fs.length →
       SemTyped env T val ρ (appList hd args) tyVal →
       tyVal ∉ zPropU →
@@ -2237,7 +2237,7 @@ private theorem unpackFieldsPi {env : DescIndEnv} {T : SemTables} {val : Nat →
     `SemTyped (.app fnTm arg) ty` with `ty ∉ zPropU`, then either `semTm fnTm = zStar`
     (so `zApp fn x = zStar`) or `semTm arg = zStar ∧ zStar ∈ D`. -/
 private theorem zAppOnePropDomEq {env : DescIndEnv} {T : SemTables} {val : Nat → Nat}
-    {ρ : List ZFCSet.{3}} {fnTm arg : DTm} {D ty : ZFCSet.{3}} {E : ZFCSet.{3} → ZFCSet.{3}}
+    {ρ : List ZFCSet.{5}} {fnTm arg : DTm} {D ty : ZFCSet.{5}} {E : ZFCSet.{5} → ZFCSet.{5}}
     (hFnMem : semTm T val ρ fnTm ∈ zPi D E)
     (hDProp : D ∈ zPropU)
     (hApp : SemTyped env T val ρ (.app fnTm arg) ty)
@@ -2270,17 +2270,17 @@ theorem listReplicateAdd {α : Type u} (m n : Nat) (x : α) :
 /-- Collapse `zAppTel` over `zFieldsPi` + `zIhsPi` to `replicate (F + R) zStar` when every
     plain field domain is in `zPropU` and every recursive field binder telescope is empty. -/
 private theorem zAppTelMinorSubsingletonEq {env : DescIndEnv} {T : SemTables} {val : Nat → Nat}
-    {ρ : List ZFCSet.{3}} {fam : ZFCSet.{3} → ZFCSet.{3}}
-    {motive : ZFCSet.{3} → ZFCSet.{3} → ZFCSet.{3}}
+    {ρ : List ZFCSet.{5}} {fam : ZFCSet.{5} → ZFCSet.{5}}
+    {motive : ZFCSet.{5} → ZFCSet.{5} → ZFCSet.{5}}
     (hFamProp : ∀ idx, fam idx ∈ zPropU)
     (fs : List FieldShape)
     (hPlainProp : FieldsPlainProp fs [])
-    (hRecEmpty : ∀ (k : Nat) (bs : List (List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}))
-      (tgt : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}),
+    (hRecEmpty : ∀ (k : Nat) (bs : List (List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}))
+      (tgt : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}),
       uGetOpt fs k = some (FieldShape.recField bs tgt) →
       bs ≠ [] ∧ ¬ ∃ bvals, ValidTel (bs.map (fun B xs => B (List.replicate (countPlainFields (uTake k fs)) zStar) xs)) bvals)
-    (cod : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3})
-    (fnTm : DTm) (fieldArgs ihArgs : List DTm) (tyVal : ZFCSet.{3})
+    (cod : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5})
+    (fnTm : DTm) (fieldArgs ihArgs : List DTm) (tyVal : ZFCSet.{5})
     (hfLen : fieldArgs.length = fs.length)
     (hiLen : ihArgs.length = AczelUniverse.countRecFields fs)
     (hFnMem : semTm T val ρ fnTm ∈ zFieldsPi fam fs [] [] (fun pv all =>
@@ -2290,9 +2290,9 @@ private theorem zAppTelMinorSubsingletonEq {env : DescIndEnv} {T : SemTables} {v
     zAppTel (semTm T val ρ fnTm) ((fieldArgs ++ ihArgs).map (semTm T val ρ)) =
     zAppTel (semTm T val ρ fnTm) (List.replicate (fs.length + AczelUniverse.countRecFields fs) zStar) := by
   -- Step 1: collapse `fieldArgs` along `zFieldsPi`
-  have hFields : ∀ (gs : List FieldShape) (pv allA : List ZFCSet.{3})
-      (codF : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3})
-      (hd : DTm) (fAs tailAs : List DTm) (tv : ZFCSet.{3}),
+  have hFields : ∀ (gs : List FieldShape) (pv allA : List ZFCSet.{5})
+      (codF : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5})
+      (hd : DTm) (fAs tailAs : List DTm) (tv : ZFCSet.{5}),
       fAs.length = gs.length →
       FieldsPlainProp gs pv →
       semTm T val ρ hd ∈ zFieldsPi fam gs pv allA codF →
@@ -2387,7 +2387,7 @@ private theorem zAppTelMinorSubsingletonEq {env : DescIndEnv} {T : SemTables} {v
               rw [countPlainFields, List.length_cons, List.replicate_succ]
               simpa [List.append_assoc] using hm
   -- Step 2: collapse `ihArgs` along `zIhsPi`
-  have hIhs : ∀ (pre gs : List FieldShape) (hd : DTm) (iAs : List DTm) (codI tv : ZFCSet.{3}),
+  have hIhs : ∀ (pre gs : List FieldShape) (hd : DTm) (iAs : List DTm) (codI tv : ZFCSet.{5}),
       pre ++ gs = fs →
       iAs.length = AczelUniverse.countRecFields gs →
       semTm T val ρ hd ∈ zIhsPi motive gs (List.replicate (countPlainFields pre) zStar)
@@ -2488,7 +2488,7 @@ private theorem zAppTelMinorSubsingletonEq {env : DescIndEnv} {T : SemTables} {v
     rw [hI, hF1, listReplicateAdd, zAppTel_append]
 
 private theorem descFieldsToShapesGetOpt (T : SemTables) (val₀ : Nat → Nat)
-    (pvals : List ZFCSet.{3}) :
+    (pvals : List ZFCSet.{5}) :
     ∀ (pre fs : List DescField) (k : Nat) (s : FieldShape),
       uGetOpt (descFieldsToShapes T val₀ pvals pre fs) k = some s →
       ∃ f, listGetOpt fs k = some f ∧
@@ -2502,7 +2502,7 @@ private theorem descFieldsToShapesGetOpt (T : SemTables) (val₀ : Nat → Nat)
     exact ⟨f', hf', by simpa [listTake, List.append_assoc] using hs⟩
 
 private theorem countPlainFieldsTakeDesc (T : SemTables) (val₀ : Nat → Nat)
-    (pvals : List ZFCSet.{3}) :
+    (pvals : List ZFCSet.{5}) :
     ∀ (pre fs : List DescField) (k : Nat),
       countPlainFields (uTake k (descFieldsToShapes T val₀ pvals pre fs)) =
       countPlainDescFields (listTake k fs)
@@ -2525,7 +2525,7 @@ private theorem buildIhsLen (lvls : List XingLevel) (recPrefix : DTm) (params fi
 
 /-- Standalone semantic `ι`-reduction soundness shared by `DEqTmVal.iota` and direct checker soundness. -/
 theorem semIotaEq {env : DescIndEnv} {sig : DSig} {T : SemTables}
-    (hM : SemModelOk T env sig) {val : Nat → Nat} {ρ : List ZFCSet.{3}}
+    (hM : SemModelOk T env sig) {val : Nat → Nat} {ρ : List ZFCSet.{5}}
     (tag ci : Nat) (d : IndDesc) (c : CtorDesc) (recLvls : List XingLevel)
     (params : List DTm) (motive : DTm) (minors fields : List DTm)
     (hd : env tag = some d) (hc : getCtorDesc d.ctors ci = some c)
@@ -2533,7 +2533,7 @@ theorem semIotaEq {env : DescIndEnv} {sig : DSig} {T : SemTables}
     (hpLen : params.length = d.params.length)
     (hmLen : minors.length = d.ctors.length)
     (hfLen : fields.length = c.fields.length)
-    (hRecOk : RecInstLevelsOk val 3 d recLvls)
+    (hRecOk : RecInstLevelsOk val 5 d recLvls)
     (ihL : SemTyped env T val ρ
       (appList (.recTm tag recLvls)
         (params ++ [motive] ++ minors ++
@@ -2784,8 +2784,8 @@ theorem semIotaEq {env : DescIndEnv} {sig : DSig} {T : SemTables}
         rw [hMinorCi, hCi0]
         rw [hOneCtor] at hMinorsValid
         exact validTelSingletonHead hMinorsValid
-      have hRecEmptyShape : ∀ (k : Nat) (bs : List (List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}))
-          (tgt : List ZFCSet.{3} → List ZFCSet.{3} → ZFCSet.{3}),
+      have hRecEmptyShape : ∀ (k : Nat) (bs : List (List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}))
+          (tgt : List ZFCSet.{5} → List ZFCSet.{5} → ZFCSet.{5}),
           uGetOpt (ctorDescToShape T indLvlVals pvals c).fields k = some (FieldShape.recField bs tgt) →
           bs ≠ [] ∧ ¬ ∃ bvals, ValidTel (bs.map (fun B xs =>
             B (List.replicate (countPlainFields (uTake k (ctorDescToShape T indLvlVals pvals c).fields)) zStar) xs)) bvals := by
@@ -2819,15 +2819,15 @@ theorem semIotaEq {env : DescIndEnv} {sig : DSig} {T : SemTables}
 mutual
   theorem semSoundTy {env : DescIndEnv} {sig : DSig} {T : SemTables}
       (hM : SemModelOk T env sig) {val : Nat → Nat} {Γ : List DCtxEntry} {t ty : DTm} :
-      DHasTypeVal val 3 env sig WallMask.li Γ t ty →
+      DHasTypeVal val 5 env sig WallMask.li Γ t ty →
       ∀ ρ, SemCtxSat T val Γ ρ → SemTyped env T val ρ t (semTm T val ρ ty)
     | .var hk, ρ, hsat => semCtxSatLookupTy hsat hk
-    | .sort l hle, _, _ => zUmemSuccOfSuccLe3 hle
+    | .sort l hle, _, _ => zUmemSuccOfSuccLe5 hle
     | .const id ls ty hty hlen hw hok, ρ, _ => by
       have hwl : sig.wallOf id = WallMask.li := wallLeAntisymm hw (wallLeLi _)
       have hmem := hM.constMem val id ls ty hty hlen hwl hok
       have hcl : isClosedAt 0 (instUnivTm (levelAt ls) ty) = true :=
-        instUnivClosed (levelAt ls) 0 ty (hM.constClosedTy id ty hty)
+        instUnivClosed (levelAt ls) 0 ty (hM.constClosedTy id ty hty hwl)
       have hEq := semTmClosed0 T val (instUnivTm (levelAt ls) ty) ρ hcl
       simpa [semTm] using hEq.symm ▸ hmem
     | .ind tag lvls d hd hlen hok, ρ, _ => by
@@ -2880,7 +2880,7 @@ mutual
 
   theorem semSoundEq {env : DescIndEnv} {sig : DSig} {T : SemTables}
       (hM : SemModelOk T env sig) {val : Nat → Nat} {Γ : List DCtxEntry} {t u ty : DTm} :
-      DEqTmVal val 3 env sig WallMask.li Γ t u ty →
+      DEqTmVal val 5 env sig WallMask.li Γ t u ty →
       ∀ ρ, SemCtxSat T val Γ ρ →
         semTm T val ρ t = semTm T val ρ u ∧ semTm T val ρ t ∈ semTm T val ρ ty
     | .refl ht, ρ, hsat => ⟨rfl, semTypedMem (semSoundTy hM ht ρ hsat)⟩
@@ -2920,9 +2920,9 @@ mutual
         | false => rw [hh] at hu; exact hu
       have hEq := hM.constDefEq val id ls ty body hty hdef hlen hwl hok
       have hclB : isClosedAt 0 (instUnivTm (levelAt ls) body) = true :=
-        instUnivClosed (levelAt ls) 0 body (hM.constClosedDef id body hdef)
+        instUnivClosed (levelAt ls) 0 body (hM.constClosedDef id body hdef hwl)
       have hclT : isClosedAt 0 (instUnivTm (levelAt ls) ty) = true :=
-        instUnivClosed (levelAt ls) 0 ty (hM.constClosedTy id ty hty)
+        instUnivClosed (levelAt ls) 0 ty (hM.constClosedTy id ty hty hwl)
       have hclEqB := semTmClosed0 T val (instUnivTm (levelAt ls) body) ρ hclB
       have hclEqT := semTmClosed0 T val (instUnivTm (levelAt ls) ty) ρ hclT
       have hmem := hM.constMem val id ls ty hty hlen hwl hok
@@ -2938,11 +2938,11 @@ mutual
         change zLam (semTm T val ρ A) (fun a => zApp (semTm T val (a :: ρ) (shift 1 0 f)) a) = semTm T val ρ f
         exact (zLam_congr (fun a _ => by rw [semTmShift1])).trans (zEta ihf)
       exact ⟨hEq, hEq.symm ▸ ihf⟩
-    | .sortLvl hl hle, _, _ => ⟨congrArg zU (hl val), zUmemSuccOfSuccLe3 hle⟩
+    | .sortLvl hl hle, _, _ => ⟨congrArg zU (hl val), zUmemSuccOfSuccLe5 hle⟩
     | @DEqTmVal.constLvl _ _ _ _ _ _ id ls₁ ls₂ ty hty hlen hl hw hok, ρ, _ => by
       have hwl : sig.wallOf id = WallMask.li := wallLeAntisymm hw (wallLeLi _)
       have hmem := hM.constMem val id ls₁ ty hty hlen hwl hok
-      have hcl := instUnivClosed (levelAt ls₁) 0 ty (hM.constClosedTy id ty hty)
+      have hcl := instUnivClosed (levelAt ls₁) 0 ty (hM.constClosedTy id ty hty hwl)
       have hEq := semTmClosed0 T val (instUnivTm (levelAt ls₁) ty) ρ hcl
       exact ⟨congrArg (T.constVal id) (evalLevelListEq hl val), by simpa [semTm] using hEq.symm ▸ hmem⟩
     | @DEqTmVal.indLvl _ _ _ _ _ _ tag lvls₁ lvls₂ d hd hlen hl hok, ρ, _ => by
