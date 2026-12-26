@@ -4,7 +4,7 @@
   "solution_module": "Dao.Alignment.Spine",
   "allowed_axioms": [],
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "contract_sha256": "500aa6507faaf7295f160d7bf12acc9155b31520268714447269107bc75a59fa",
+  "contract_sha256": "6875adcb78a7f31e31b6f0d6b5571288dbb66626f21ea1d822e56544208cf63b",
   "theorems": [
     {
       "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_prefixSplitRefutesTimelyCorrection",
@@ -25,6 +25,36 @@
       "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_lockInDichotomyOnSpine",
       "target_decl": "Dao.Alignment.Spine.lockInDichotomyOnSpine",
       "signature_sha256": "377de3150fb9a52ebb2f68f9113bf01957243001035e56b240fcfba36fff89ce"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_onlineDynamicEdfAndCommitmentTrapOnSpine",
+      "target_decl": "Dao.Alignment.Spine.onlineDynamicEdfAndCommitmentTrapOnSpine",
+      "signature_sha256": "08ea7547d6a184a951c72da14deb7281a774cd0320030b61ccb63c0f392fa653"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine",
+      "target_decl": "Dao.Alignment.Spine.openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine",
+      "signature_sha256": "ad71890a6972eda33f25541bb988121dbbef0924d9614cc8a76d7afe9e3ac23a"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_sybilImmuneBrakeAndGriefingWallOnSpine",
+      "target_decl": "Dao.Alignment.Spine.sybilImmuneBrakeAndGriefingWallOnSpine",
+      "signature_sha256": "1dc0758f84361b0bdb4780aee4bec3420930af018ed3e2018f02073a59b720f2"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_chronicDroughtTrilemmaOnSpine",
+      "target_decl": "Dao.Alignment.Spine.chronicDroughtTrilemmaOnSpine",
+      "signature_sha256": "7a8e7d5f093fe5cf5560b31c7dbc2a167f1a2aca5c1804267f40a7cdb5445d08"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_correlatedTriageAndHeterogeneousAuditorsOnSpine",
+      "target_decl": "Dao.Alignment.Spine.correlatedTriageAndHeterogeneousAuditorsOnSpine",
+      "signature_sha256": "5ab696dad02b3667abf9df5b1e32b47f587d0de439c4e1a0f6e489064fea21fa"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine",
+      "target_decl": "Dao.Alignment.Spine.hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine",
+      "signature_sha256": "b61acc906c0087b5d7981886f665592bcfd84a9996484a2ed10a18efc1955c68"
     },
     {
       "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_handoffGluingBridge",
@@ -75,6 +105,16 @@
       "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_class8StrategicMultiAgentAndEscrowOnSpine",
       "target_decl": "Dao.Alignment.Spine.class8StrategicMultiAgentAndEscrowOnSpine",
       "signature_sha256": "857b115a3013061c85e2c2bbda57f62ba844a344ec10c9ef09d69d0045670c41"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_livenessSeparationAndFairRestorationOnSpine",
+      "target_decl": "Dao.Alignment.Spine.livenessSeparationAndFairRestorationOnSpine",
+      "signature_sha256": "375d2a8b9c8306e1a9ea056c41b7a44d8ad1d6d7914d07407fbe4f594c67137d"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_v5Class9LivenessAndSafetyOnSpine",
+      "target_decl": "Dao.Alignment.Spine.v5Class9LivenessAndSafetyOnSpine",
+      "signature_sha256": "4dfdc6347112724a75020032faea8d5012fe0bac1e8fe545c9c27ef6163dc3e8"
     }
   ]
 }

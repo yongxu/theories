@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit Palomar/Comparator readiness for the 14 flagship `Dao.Alignment.Spine` theorems.
+"""Audit Palomar/Comparator readiness for all pinned flagship `Dao.Alignment.Spine` theorems.
 
 Standalone Python 3.11+ standard-library checker (safe under `python3 -B -O`, zero bare `assert`).
 Builds directly on `formal/scripts/check_spine_contract.py` (zero duplication) and cross-checks:
@@ -12,10 +12,11 @@ Builds directly on `formal/scripts/check_spine_contract.py` (zero duplication) a
        - `allowed_axioms == []` (strict `#[]` zero-axiom policy)
        - `lean_toolchain` == `formal/lean-toolchain`
        - `contract_sha256` == SHA-256 of `formal/Dao/Test/SpineChallengeContract.lean`
-       - `theorems`: exact ordered list of all 14 `{challenge_decl, target_decl, signature_sha256}`
+       - `theorems`: exact ordered list of all pinned `{challenge_decl, target_decl, signature_sha256}`
          entries matching `SpineChallengeContract.lean` and `check_spine_contract.PINNED_MANIFEST`.
-  3. `formal/layers.toml` lists `Dao.Alignment.Spine` in `policy.zero_axiom_prefixes` and NOT in
-     `policy.exclude_zero_axiom` (nor `policy.quarantined_modules`).
+  3. `formal/layers.toml` lists `Dao.Alignment.Spine` in `policy.zero_axiom_prefixes` (and tier
+     `"spine"` when `policy.prefix_tiers` is present), and NOT in `policy.exclude_zero_axiom`
+     or `policy.quarantined_modules`.
 
 Modes:
   --check (default): verify all checks, print a deterministic PASS/FAIL summary, exit 0 or 1.
@@ -123,6 +124,15 @@ def check_layers_policy(repo_root: Path) -> list[str]:
                 f"{LAYERS_REL}:1: '{SOLUTION_MODULE}' must NOT appear in policy.quarantined_modules"
             )
 
+    prefix_tiers = policy.get("prefix_tiers")
+    if prefix_tiers is not None:
+        if not isinstance(prefix_tiers, dict):
+            errors.append(f"{LAYERS_REL}:1: policy.prefix_tiers must be a table")
+        elif prefix_tiers.get(SOLUTION_MODULE) != "spine":
+            errors.append(
+                f"{LAYERS_REL}:1: '{SOLUTION_MODULE}' must have tier 'spine' in policy.prefix_tiers"
+            )
+
     return errors
 
 
@@ -190,6 +200,10 @@ def compute_expected_manifest(
     if f"namespace {CHALLENGE_MODULE}" not in scrubbed_lines:
         errors.append(
             f"{csc.CONTRACT_REL}:1: expected 'namespace {CHALLENGE_MODULE}' declaration"
+        )
+    if f"end {CHALLENGE_MODULE}" not in scrubbed_lines:
+        errors.append(
+            f"{csc.CONTRACT_REL}:1: expected 'end {CHALLENGE_MODULE}' declaration"
         )
 
     expected: dict[str, Any] = {
@@ -358,6 +372,15 @@ def validate_manifest_data(
     return errors
 
 
+def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        obj[key] = value
+    return obj
+
+
 def audit_repo(
     repo_root: Path,
     *,
@@ -374,8 +397,11 @@ def audit_repo(
         return errors, expected
 
     try:
-        loaded = json.loads(target_manifest.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        loaded = json.loads(
+            target_manifest.read_text(encoding="utf-8"),
+            object_pairs_hook=_reject_duplicate_json_keys,
+        )
+    except (OSError, UnicodeDecodeError, ValueError) as exc:
         errors.append(f"{manifest_rel}:1: invalid JSON manifest: {exc}")
         return errors, expected
 
@@ -403,7 +429,8 @@ def write_manifest(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    doc_first = __doc__.splitlines()[0] if __doc__ else ""
+    parser = argparse.ArgumentParser(description=doc_first)
     parser.add_argument(
         "--root",
         type=Path,

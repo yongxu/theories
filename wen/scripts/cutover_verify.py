@@ -4171,7 +4171,18 @@ def main(argv: list[str] | None = None) -> int:
             return {"ok": ok and passed_marker, "rc": rc, "pass_marker": passed_marker, "tail": tail}
         return {"ok": False, "error": f"missing {spine_script}"}
 
-    # All 27 static gates are strictly read-only and independent. Schedule slowest tasks first
+    def _run_comparator_readiness() -> dict[str, Any]:
+        comp_script = root / "formal" / "scripts" / "audit_comparator_readiness.py"
+        if comp_script.is_file():
+            ok, rc, tail = run_cmd(
+                [sys.executable, "-B", "-O", str(comp_script), "--root", str(root), "--check"],
+                cwd=root,
+            )
+            passed_marker = "PASS: formal/Dao/Test/spine_comparator_manifest.json" in tail
+            return {"ok": ok and passed_marker, "rc": rc, "pass_marker": passed_marker, "tail": tail}
+        return {"ok": False, "error": f"missing {comp_script}"}
+
+    # All 28 static gates are strictly read-only and independent. Schedule slowest tasks first
     # across a bounded ThreadPoolExecutor while preserving exact deterministic output key order.
     static_gate_tasks: list[tuple[str, Callable[[], dict[str, Any]]]] = [
         ("root_entries", lambda: check_root_entries(root, tracked_files=tracked_files)),
@@ -4194,6 +4205,7 @@ def main(argv: list[str] | None = None) -> int:
         ("formal_sitop_wire_parity", _run_formal_sitop_wire_parity),
         ("anchor_registry", _run_anchor_registry),
         ("spine_challenge_contract", _run_spine_challenge_contract),
+        ("comparator_readiness", _run_comparator_readiness),
         ("wen_bridges_ledger", lambda: check_bridges_ledger(root)),
         ("wen_general_bridges_ledger", lambda: check_general_bridges_ledger(root)),
         ("verified_verdict_wasm", lambda: check_verified_verdict_wasm(root, require_built_wasm=bool(args.require_built_wasm))),

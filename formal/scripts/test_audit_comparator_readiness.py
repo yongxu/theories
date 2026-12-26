@@ -2,6 +2,7 @@
 """Unit tests for `formal/scripts/audit_comparator_readiness.py`."""
 from __future__ import annotations
 
+import ast
 from contextlib import redirect_stderr, redirect_stdout
 import io
 import json
@@ -50,13 +51,14 @@ class TestAuditComparatorReadiness(unittest.TestCase):
         errors, expected = acr.audit_repo(REPO_ROOT)
         self.assertEqual(errors, [], f"expected zero errors on real repo, got: {errors}")
         self.assertIsNotNone(expected)
-        self.assertEqual(len(expected["theorems"]), 14)
+        self.assertEqual(len(expected["theorems"]), 22)
+        self.assertEqual(len(expected["theorems"]), len(csc.PINNED_MANIFEST["declarations"]))
 
         rc, stdout, stderr = _run_main(["--root", str(REPO_ROOT), "--check"])
         self.assertEqual(rc, 0, f"expected exit 0, stderr={stderr!r}")
         self.assertEqual(stderr, "")
         self.assertIn("PASS:", stdout)
-        self.assertIn("theorems=14", stdout)
+        self.assertIn("theorems=22", stdout)
         self.assertIn("allowed_axioms=[]", stdout)
 
         # Default mode without --check/--write must also check and pass.
@@ -76,12 +78,16 @@ class TestAuditComparatorReadiness(unittest.TestCase):
             (REPO_ROOT / acr.TOOLCHAIN_REL).read_text(encoding="utf-8").strip(),
         )
         self.assertEqual(manifest["contract_sha256"], csc.PINNED_MANIFEST["file_sha256"])
-        self.assertEqual(len(manifest["theorems"]), 14)
+        self.assertEqual(len(manifest["theorems"]), 22)
         self.assertEqual(
-            [t["challenge_decl"] for t in manifest["theorems"]],
+            manifest["theorems"],
             [
-                f"Dao.Test.SpineChallengeContract.{name}"
-                for name in csc.PINNED_MANIFEST["declarations"]
+                {
+                    "challenge_decl": f"Dao.Test.SpineChallengeContract.{name}",
+                    "target_decl": info["target"],
+                    "signature_sha256": info["signature_sha256"],
+                }
+                for name, info in csc.PINNED_MANIFEST["declarations"].items()
             ],
         )
 
@@ -244,6 +250,36 @@ class TestAuditComparatorReadiness(unittest.TestCase):
                 self.assertEqual(rc, 1)
                 self.assertIn("must NOT appear in policy.exclude_zero_axiom", stderr)
 
+        with self.subTest("listed_in_quarantined_modules"):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                _copy_minimal_repo(root)
+                lpath = root / acr.LAYERS_REL
+                text = lpath.read_text(encoding="utf-8").replace(
+                    "quarantined_modules = [\n",
+                    'quarantined_modules = [\n  "Dao.Alignment.Spine",\n',
+                )
+                lpath.write_text(text, encoding="utf-8")
+
+                rc, _, stderr = _run_main(["--root", str(root), "--check"])
+                self.assertEqual(rc, 1)
+                self.assertIn("must NOT appear in policy.quarantined_modules", stderr)
+
+        with self.subTest("demoted_from_spine_prefix_tier"):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                _copy_minimal_repo(root)
+                lpath = root / acr.LAYERS_REL
+                text = lpath.read_text(encoding="utf-8").replace(
+                    '"Dao.Alignment.Spine" = "spine"',
+                    '"Dao.Alignment.Spine" = "extension"',
+                )
+                lpath.write_text(text, encoding="utf-8")
+
+                rc, _, stderr = _run_main(["--root", str(root), "--check"])
+                self.assertEqual(rc, 1)
+                self.assertIn("must have tier 'spine' in policy.prefix_tiers", stderr)
+
     def test_contract_tampering_caught_and_blocks_write(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -320,6 +356,80 @@ class TestAuditComparatorReadiness(unittest.TestCase):
                 rc, _, stderr = _run_main(["--root", str(root), "--check"])
                 self.assertEqual(rc, 1)
                 self.assertIn("invalid JSON manifest", stderr)
+
+        with self.subTest("duplicate_json_keys"):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                _copy_minimal_repo(root)
+                mpath = root / acr.MANIFEST_REL
+                raw = mpath.read_text(encoding="utf-8").replace(
+                    '"allowed_axioms": [],',
+                    '"allowed_axioms": ["Classical.choice"],\n  "allowed_axioms": [],',
+                    1,
+                )
+                mpath.write_text(raw, encoding="utf-8")
+
+                rc, _, stderr = _run_main(["--root", str(root), "--check"])
+                self.assertEqual(rc, 1)
+                self.assertIn("duplicate JSON key 'allowed_axioms'", stderr)
+
+    def test_duplicate_theorem_entries_fail(self) -> None:
+        with self.subTest("duplicate_challenge_decl"):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                _copy_minimal_repo(root)
+                mpath = root / acr.MANIFEST_REL
+                data = json.loads(mpath.read_text(encoding="utf-8"))
+                data["theorems"][1] = dict(data["theorems"][0])
+                mpath.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+                rc, _, stderr = _run_main(["--root", str(root), "--check"])
+                self.assertEqual(rc, 1)
+                self.assertIn("duplicate challenge_decl", stderr)
+
+        with self.subTest("duplicate_target_decl"):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                _copy_minimal_repo(root)
+                mpath = root / acr.MANIFEST_REL
+                data = json.loads(mpath.read_text(encoding="utf-8"))
+                data["theorems"][1]["target_decl"] = data["theorems"][0]["target_decl"]
+                mpath.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+                rc, _, stderr = _run_main(["--root", str(root), "--check"])
+                self.assertEqual(rc, 1)
+                self.assertIn("duplicate target_decl", stderr)
+
+    def test_stale_partial_14_theorem_manifest_drift_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _copy_minimal_repo(root)
+            mpath = root / acr.MANIFEST_REL
+            data = json.loads(mpath.read_text(encoding="utf-8"))
+            dropped = data["theorems"][14:]
+            self.assertEqual(len(dropped), 8)
+            data["contract_sha256"] = "5" * 64
+            data["theorems"] = data["theorems"][:14]
+            mpath.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+            rc, stdout, stderr = _run_main(["--root", str(root), "--check"])
+            self.assertEqual(rc, 1)
+            self.assertEqual(stdout, "")
+            self.assertIn("contract_sha256 drift", stderr)
+            self.assertIn("theorem count mismatch (got 14, expected 22)", stderr)
+            for entry in dropped:
+                self.assertIn(f"missing theorem entry '{entry['challenge_decl']}'", stderr)
+
+    def test_zero_bare_asserts_in_comparator_scripts(self) -> None:
+        for rel in (
+            "formal/scripts/audit_comparator_readiness.py",
+            "formal/scripts/check_spine_contract.py",
+            "formal/scripts/test_audit_comparator_readiness.py",
+        ):
+            src = (REPO_ROOT / rel).read_text(encoding="utf-8")
+            tree = ast.parse(src, filename=rel)
+            asserts = sum(1 for node in ast.walk(tree) if isinstance(node, ast.Assert))
+            self.assertEqual(asserts, 0, f"{rel} has bare assert(s)")
 
 
 if __name__ == "__main__":
