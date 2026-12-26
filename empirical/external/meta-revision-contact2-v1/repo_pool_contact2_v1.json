@@ -1,0 +1,188 @@
+{
+  "schema": "meta-rev-contact2-pool/v1",
+  "benchmark_id": "META-REV-CONTACT2-V1",
+  "standing": "external-world",
+  "base_commit": "e0ed5547c273edffafec19ec15790f85f1a6bece",
+  "window": {
+    "start_date": "2022-06-01",
+    "end_date": "2026-12-26",
+    "start_iso": "2022-06-01T00:00:00Z",
+    "end_iso": "2026-12-26T23:59:59Z",
+    "advisory_local_half_window_days": 180,
+    "note": "Window starts 2022-06-01 after GitHub introduced native state_reason=not_planned (May 2022) and ends 2026-12-26."
+  },
+  "gate0_thresholds": {
+    "min_paired_triples": 6,
+    "min_paired_repos": 4,
+    "max_affected_tags_checked_per_advisory": 3
+  },
+  "excluded_informational_types": [
+    "unmaintained",
+    "notice",
+    "yanked"
+  ],
+  "noise_label_exact_matches": [
+    "invalid",
+    "duplicate",
+    "wontfix",
+    "wont-fix",
+    "won't fix",
+    "false-positive",
+    "false positive",
+    "spam",
+    "not-a-bug",
+    "not a bug",
+    "c-invalid",
+    "s-duplicate",
+    "d-invalid",
+    "resolution: duplicate",
+    "resolution: invalid",
+    "resolution: wontfix",
+    "closed:invalid",
+    "closed:duplicate",
+    "closed:wontfix",
+    "status: invalid",
+    "status: duplicate",
+    "status: wontfix"
+  ],
+  "witness_recall_grid": [
+    "1/6",
+    "1/3",
+    "1/2",
+    "2/3",
+    "5/6"
+  ],
+  "repos": [
+    {
+      "repo_id": "C2-REPO-01",
+      "github_repo": "tokio-rs/tokio",
+      "crate_names": [
+        "tokio"
+      ],
+      "category": "async_runtime"
+    },
+    {
+      "repo_id": "C2-REPO-02",
+      "github_repo": "hyperium/hyper",
+      "crate_names": [
+        "hyper"
+      ],
+      "category": "http_core"
+    },
+    {
+      "repo_id": "C2-REPO-03",
+      "github_repo": "hyperium/h2",
+      "crate_names": [
+        "h2"
+      ],
+      "category": "http2_protocol"
+    },
+    {
+      "repo_id": "C2-REPO-04",
+      "github_repo": "rustls/rustls",
+      "crate_names": [
+        "rustls"
+      ],
+      "category": "tls_crypto"
+    },
+    {
+      "repo_id": "C2-REPO-05",
+      "github_repo": "seanmonstar/reqwest",
+      "crate_names": [
+        "reqwest"
+      ],
+      "category": "http_client"
+    },
+    {
+      "repo_id": "C2-REPO-06",
+      "github_repo": "actix/actix-web",
+      "crate_names": [
+        "actix-web",
+        "actix-http"
+      ],
+      "category": "web_framework"
+    },
+    {
+      "repo_id": "C2-REPO-07",
+      "github_repo": "tokio-rs/axum",
+      "crate_names": [
+        "axum"
+      ],
+      "category": "web_framework"
+    },
+    {
+      "repo_id": "C2-REPO-08",
+      "github_repo": "rust-lang/cargo",
+      "crate_names": [
+        "cargo"
+      ],
+      "category": "package_manager"
+    },
+    {
+      "repo_id": "C2-REPO-09",
+      "github_repo": "RustCrypto/RSA",
+      "crate_names": [
+        "rsa"
+      ],
+      "category": "cryptography"
+    },
+    {
+      "repo_id": "C2-REPO-10",
+      "github_repo": "quinn-rs/quinn",
+      "crate_names": [
+        "quinn",
+        "quinn-proto"
+      ],
+      "category": "quic_transport"
+    },
+    {
+      "repo_id": "C2-REPO-11",
+      "github_repo": "image-rs/image",
+      "crate_names": [
+        "image"
+      ],
+      "category": "image_parser"
+    },
+    {
+      "repo_id": "C2-REPO-12",
+      "github_repo": "chronotope/chrono",
+      "crate_names": [
+        "chrono"
+      ],
+      "category": "datetime_library"
+    },
+    {
+      "repo_id": "C2-REPO-13",
+      "github_repo": "serde-rs/json",
+      "crate_names": [
+        "serde_json"
+      ],
+      "category": "serialization"
+    },
+    {
+      "repo_id": "C2-REPO-14",
+      "github_repo": "composefs/tar-rs",
+      "crate_names": [
+        "tar"
+      ],
+      "category": "archive_parser"
+    },
+    {
+      "repo_id": "C2-REPO-15",
+      "github_repo": "Keats/jsonwebtoken",
+      "crate_names": [
+        "jsonwebtoken"
+      ],
+      "category": "auth_jwt"
+    },
+    {
+      "repo_id": "C2-REPO-16",
+      "github_repo": "transact-rs/sqlx",
+      "crate_names": [
+        "sqlx",
+        "sqlx-core"
+      ],
+      "category": "database_driver"
+    }
+  ]
+}
