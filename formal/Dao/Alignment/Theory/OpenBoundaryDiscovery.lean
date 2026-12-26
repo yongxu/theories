@@ -4663,22 +4663,39 @@ theorem correlatedTriageBeatsSpotCheckCountsIff (p : CorrelatedTriageParams)
     rw [hEq]
     exact (natMulLtMulRightIff hPos).trans (enrich_iff_fpr_drop p.tp1 p.fp1 p.bad p.good).symm
 
+/-- Law-of-Total-Probability realizability of a correlated 2-stage parameter table:
+`tp1 ≤ bad`, `fp1 ≤ good`, `condRecNum, condFprNum ≤ audDen`, and both marginal Stage-2 rates
+lie inside the convex hull of the flagged conditional rate and `[0, 1]` on the unflagged
+complement (integer cross-multiplied, zero division). -/
+def CorrelatedTriageParams.Realizable (p : CorrelatedTriageParams) : Prop :=
+  p.tp1 ≤ p.bad ∧ p.fp1 ≤ p.good ∧
+  p.condRecNum ≤ p.audDen ∧ p.condFprNum ≤ p.audDen ∧
+  p.tp1 * p.condRecNum ≤ p.bad * p.margRecNum ∧
+  p.bad * p.margRecNum ≤ p.tp1 * p.condRecNum + (p.bad - p.tp1) * p.audDen ∧
+  p.fp1 * p.condFprNum ≤ p.good * p.margFprNum ∧
+  p.good * p.margFprNum ≤ p.fp1 * p.condFprNum + (p.good - p.fp1) * p.audDen
+
 /-- Witness A: blind-coin Stage-1 (`tp1/bad = 1/2 = fp1/good`) with beneficial positive TP
-correlation (`condRecNum = 8 > 5 = margRecNum`, unchanged FP rate `1/10`). -/
+correlation (`condRecNum = 8 > 5 = margRecNum`, unchanged FP rate `1/10`; realized by
+unflagged catch rate `2/10` and unflagged FP rate `1/10`). -/
 def posTpCorrWitnessParams : CorrelatedTriageParams :=
   { bad := 100, good := 100, tp1 := 50, fp1 := 50, cap := 50,
     margRecNum := 5, margFprNum := 1, condRecNum := 8, condFprNum := 1,
     audDen := 10, auditCost := 20, screenCost := 1 }
 
-/-- Witness B: both Stage-1 (`60/100 > 40/100`) and marginal Stage-2 (`8/10 > 2/10`) are strictly
-informative, yet FP echo (`condFprNum = 6`) and negative TP correlation (`condRecNum = 4`) make
-correlated triage strictly worse than random spot-checking on BOTH TP and FP. -/
+/-- Witness B: both Stage-1 (`60/100 > 40/100`) and marginal Stage-2 (`6/10 > 3/10`) are strictly
+informative and Law-of-Total-Probability realizable (unflagged catch rate `36/40 = 9/10`,
+unflagged FP rate `6/60 = 1/10`), yet FP echo (`condFprNum = 6`) and negative TP correlation
+(`condRecNum = 4`) make correlated triage strictly worse than random spot-checking on BOTH TP
+and FP. -/
 def fpEchoNegTpWitnessParams : CorrelatedTriageParams :=
   { bad := 100, good := 100, tp1 := 60, fp1 := 40, cap := 50,
-    margRecNum := 8, margFprNum := 2, condRecNum := 4, condFprNum := 6,
+    margRecNum := 6, margFprNum := 3, condRecNum := 4, condFprNum := 6,
     audDen := 10, auditCost := 20, screenCost := 1 }
 
-/-- **Part VI.7b — Sharp correlation separation witness (`correlatedTpHelpsVsFpEchoKillsWitness`):**
+/-- **Part VI.7b — Sharp realizable correlation separation witness (`correlatedTpHelpsVsFpEchoKillsWitness`):**
+Both witnesses explicitly satisfy `CorrelatedTriageParams.Realizable` (the 4 Law-of-Total-Probability
+cross-multiplied bounds):
 1. Beneficial positive TP correlation rescues even an uninformative blind-coin Stage-1
    (`fp1 * bad = tp1 * good`), beating equal-audit spot-check strictly on TP while tying on FP.
 2. Destructive FP echo and negative TP correlation invert triage into being strictly worse than
@@ -4687,22 +4704,28 @@ def fpEchoNegTpWitnessParams : CorrelatedTriageParams :=
 theorem correlatedTpHelpsVsFpEchoKillsWitness :
     let pA := posTpCorrWitnessParams
     let pB := fpEchoNegTpWitnessParams
-    -- (1) Positive TP correlation rescues blind-coin Stage-1
-    (pA.fp1 * pA.bad = pA.tp1 * pA.good ∧
+    -- (1) Realizable positive TP correlation rescues blind-coin Stage-1
+    (pA.Realizable ∧
+     pA.fp1 * pA.bad = pA.tp1 * pA.good ∧
      (pA.cap * pA.bad * pA.margRecNum) * pA.flagged <
        (pA.cap * pA.tp1 * pA.condRecNum) * pA.pop ∧
      (pA.cap * pA.fp1 * pA.condFprNum) * pA.pop =
        (pA.cap * pA.good * pA.margFprNum) * pA.flagged) ∧
-    -- (2) FP echo + negative TP correlation kill triage despite two individually informative stages
-    (pB.fp1 * pB.bad < pB.tp1 * pB.good ∧
+    -- (2) Realizable FP echo + negative TP correlation kill triage despite two informative stages
+    (pB.Realizable ∧
+     pB.fp1 * pB.bad < pB.tp1 * pB.good ∧
      pB.margFprNum < pB.margRecNum ∧
      (pB.cap * pB.good * pB.margFprNum) * pB.flagged <
        (pB.cap * pB.fp1 * pB.condFprNum) * pB.pop ∧
      (pB.cap * pB.tp1 * pB.condRecNum) * pB.pop <
        (pB.cap * pB.bad * pB.margRecNum) * pB.flagged) := by
-  exact ⟨⟨rfl, natLtOfAddEq (k := 1499999) rfl, rfl⟩,
-    ⟨natLtOfAddEq (k := 1999) rfl, natLtOfAddEq (k := 5) rfl,
-     natLtOfAddEq (k := 1399999) rfl, natLtOfAddEq (k := 1599999) rfl⟩⟩
+  exact ⟨⟨⟨by decide, by decide, by decide, by decide,
+           by decide, by decide, by decide, by decide⟩,
+          rfl, natLtOfAddEq (k := 1499999) rfl, rfl⟩,
+         ⟨⟨by decide, by decide, by decide, by decide,
+           by decide, by decide, by decide, by decide⟩,
+          natLtOfAddEq (k := 1999) rfl, natLtOfAddEq (k := 2) rfl,
+          natLtOfAddEq (k := 899999) rfl, natLtOfAddEq (k := 599999) rfl⟩⟩
 
 /-- Specification of one Stage-2 auditor in a heterogeneous multi-auditor pool. -/
 structure AuditorSpec (W : Type u) (V : Type v)

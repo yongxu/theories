@@ -1973,6 +1973,15 @@ theorem correlatedStage2TvCollapse {Q₁ Q₂ : Type*} [Fintype Q₁] [Fintype Q
     · dsimp only [triageAdvantage, triageRates]; ring
     · dsimp only [triageRates]; ring_nf
 
+/-- Law-of-Total-Probability realizability of real-valued correlated 2-stage rates:
+`r_w, f_w, r_a1, f_a1 ∈ [0, 1]` and marginal Stage-2 rates `(r_a, f_a)` lie within the convex
+hull of the flagged conditional rate and `[0, 1]` on the unflagged complement. -/
+def CorrelatedTriageRealizable (r_w f_w r_a f_a r_a1 f_a1 : ℝ) : Prop :=
+  0 ≤ r_w ∧ r_w ≤ 1 ∧ 0 ≤ f_w ∧ f_w ≤ 1 ∧
+  0 ≤ r_a1 ∧ r_a1 ≤ 1 ∧ 0 ≤ f_a1 ∧ f_a1 ≤ 1 ∧
+  r_w * r_a1 ≤ r_a ∧ r_a ≤ r_w * r_a1 + (1 - r_w) ∧
+  f_w * f_a1 ≤ f_a ∧ f_a ≤ f_w * f_a1 + (1 - f_w)
+
 /-- Effective `(TPR_tri, FPR_tri)` of 2-stage triage under conditional Stage-2 rates
 `(r_a1, f_a1)` given Stage-1 flag (dropping conditional independence `r_a1 = r_a, f_a1 = f_a`). -/
 noncomputable def correlatedTriageRates (π r_w f_w r_a1 f_a1 ρ : ℝ) : ℝ × ℝ :=
@@ -1982,7 +1991,11 @@ noncomputable def correlatedTriageRates (π r_w f_w r_a1 f_a1 ρ : ℝ) : ℝ ×
 /-- **Correlated Stage-2 Triage vs. Spot-Check Characterization
 (`correlatedTriageBeatsSpotCheckIff`):**
 Lifts `triageBeatsEqualBudgetSpotCheck` beyond Stage-1/Stage-2 conditional independence by
-comparing conditional Stage-2 rates `(r_a1, f_a1)` against marginal spot-check rates `(r_a, f_a)`:
+comparing conditional Stage-2 rates `(r_a1, f_a1)` against marginal spot-check rates `(r_a, f_a)`.
+**Realizability scope:** the algebraic equivalences below hold for all positive real parameters;
+to correspond to a genuine joint probability table, callers must additionally supply
+`CorrelatedTriageRealizable r_w f_w r_a f_a r_a1 f_a1` (and `ρ + c_w / c_a ≤ 1` in Framing B),
+as witnessed concretely by `correlatedTriageRealizableWitnesses` below.
 1. Equal audit budget (`ρ < q_w`):
    - `TPR_tri > TPR_spot ↔ q_w * r_a < r_w * r_a1`;
    - `FPR_tri < FPR_spot ↔ f_w * f_a1 < q_w * f_a`.
@@ -2093,6 +2106,58 @@ theorem correlatedTriageBeatsSpotCheckIff
   · intro _ _ hSat
     exact ⟨fun hLe => le_of_not_gt fun hLt => not_lt_of_ge hLe ((hEqAud hSat).2.mp hLt),
       fun hLe => le_of_not_gt fun hLt => not_lt_of_ge hLe ((hEqAud hSat).1.mp hLt)⟩
+
+/-- **Realizable Joint-Table Witnesses for `correlatedTriageBeatsSpotCheckIff`
+(`correlatedTriageRealizableWitnesses`):**
+Confirms non-vacuity inside `CorrelatedTriageRealizable` and bounded Framing-B budget
+`ρ + c_w / c_a ≤ 1`:
+1. Beneficial positive TP correlation (`r_w = f_w = 1/2, r_a = 1/2, r_a1 = 4/5, f_a = f_a1 = 1/10`)
+   satisfies `CorrelatedTriageRealizable`, `ρ + c_w / c_a ≤ 1`, and beats equal-audit and
+   Framing-B equal-total-budget spot-checking despite a blind-coin Stage 1;
+2. Destructive FP echo + negative TP correlation (`r_w = 3/5, f_w = 2/5, r_a = 3/5, r_a1 = 2/5,
+   f_a = 3/10, f_a1 = 3/5`) satisfies `CorrelatedTriageRealizable` (unflagged catch `9/10`,
+   unflagged FP `1/10`) and makes triage strictly worse than random spot-checking on BOTH TP and
+   FP despite two individually informative stages (`f_w < r_w ∧ f_a < r_a`). -/
+theorem correlatedTriageRealizableWitnesses :
+    (CorrelatedTriageRealizable (1 / 2) (1 / 2) (1 / 2) (1 / 10) (4 / 5) (1 / 10) ∧
+     (1 / 4 : ℝ) + (1 / 20 : ℝ) / 1 ≤ 1 ∧
+     (spotCheckRates (1 / 2) (1 / 10) (1 / 4)).1 <
+       (correlatedTriageRates (1 / 2) (1 / 2) (1 / 2) (4 / 5) (1 / 10) (1 / 4)).1 ∧
+     (spotCheckRates (1 / 2) (1 / 10) ((1 / 4 : ℝ) + (1 / 20 : ℝ) / 1)).1 <
+       (correlatedTriageRates (1 / 2) (1 / 2) (1 / 2) (4 / 5) (1 / 10) (1 / 4)).1) ∧
+    (CorrelatedTriageRealizable (3 / 5) (2 / 5) (3 / 5) (3 / 10) (2 / 5) (3 / 5) ∧
+     (2 / 5 : ℝ) < 3 / 5 ∧ (3 / 10 : ℝ) < 3 / 5 ∧
+     (spotCheckRates (3 / 5) (3 / 10) (1 / 4)).2 <
+       (correlatedTriageRates (1 / 2) (3 / 5) (2 / 5) (2 / 5) (3 / 5) (1 / 4)).2 ∧
+     (correlatedTriageRates (1 / 2) (3 / 5) (2 / 5) (2 / 5) (3 / 5) (1 / 4)).1 <
+       (spotCheckRates (3 / 5) (3 / 10) (1 / 4)).1) := by
+  have hA := correlatedTriageBeatsSpotCheckIff
+    (π := 1 / 2) (r_w := 1 / 2) (f_w := 1 / 2) (r_a := 1 / 2) (f_a := 1 / 10)
+    (r_a1 := 4 / 5) (f_a1 := 1 / 10) (ρ := 1 / 4) (c_a := 1) (c_w := 1 / 20)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have hB := correlatedTriageBeatsSpotCheckIff
+    (π := 1 / 2) (r_w := 3 / 5) (f_w := 2 / 5) (r_a := 3 / 5) (f_a := 3 / 10)
+    (r_a1 := 2 / 5) (f_a1 := 3 / 5) (ρ := 1 / 4) (c_a := 1) (c_w := 1 / 20)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨⟨⟨by norm_num, by norm_num, by norm_num, by norm_num,
+            by norm_num, by norm_num, by norm_num, by norm_num,
+            by norm_num, by norm_num, by norm_num, by norm_num⟩,
+           by norm_num,
+           hA.2.2.2.1 rfl (by norm_num [flagRate]) (by norm_num),
+           (hA.2.2.1 (by norm_num [flagRate])).mpr (by norm_num [flagRate])⟩,
+          ⟨⟨by norm_num, by norm_num, by norm_num, by norm_num,
+            by norm_num, by norm_num, by norm_num, by norm_num,
+            by norm_num, by norm_num, by norm_num, by norm_num⟩,
+           by norm_num, by norm_num,
+           (hB.2.2.2.2.1 (by norm_num [flagRate])).2.1 (by norm_num [flagRate]),
+           ?_⟩⟩
+  dsimp only [correlatedTriageRates, spotCheckRates, auditFrac, flagRate]
+  have hMin : min (1 : ℝ) ((1 / 4 : ℝ) / (1 / 2 * (3 / 5) + (1 - 1 / 2) * (2 / 5))) = 1 / 2 := by
+    norm_num
+  rw [hMin]
+  norm_num
 
 /-- Convex mixture of two finite distributions with weight `w ∈ [0, 1]`. -/
 noncomputable def mixFinDist {X : Type*} [Fintype X] (w : ℝ) (hw0 : 0 ≤ w) (hw1 : w ≤ 1)

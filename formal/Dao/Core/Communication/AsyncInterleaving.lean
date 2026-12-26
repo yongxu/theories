@@ -1402,7 +1402,14 @@ private def chainInit (n k : Nat) : Fin n → Bool :=
 /-- **Constructive FLP Asynchronous Consensus Impossibility (`flpAsyncConsensusImpossibility`):**
 For any deterministic asynchronous protocol `P` over `n ≥ 2` processes satisfying write-once
 `DecisionMonotone`, `AsyncAgreement`, `AsyncValidity`, and `OneCrashLive`, it is impossible that
-every initial input configuration satisfies constructive fair-round termination `FairMustDecide`. -/
+every initial input configuration satisfies constructive fair-round termination `FairMustDecide`.
+
+**Regime scope (`n = 2` vs. `n ≥ 3`):** At `n = 2` with `f = 1` (`n ≤ 2f`), the four hypotheses
+`DecisionMonotone ∧ AsyncAgreement ∧ AsyncValidity ∧ OneCrashLive` are already mutually
+inconsistent by split-brain partition without invoking `FairMustDecide`. The **non-vacuous FLP
+bivalence regime** is `n ≥ 3` (`n > 2f`), where safety + validity + `OneCrashLive` are genuinely
+consistent (e.g. deterministic-ballot Paxos) and fail specifically on `FairMustDecide`. Accordingly,
+`class7AsyncEscapesSyncViabilityWitness` below instantiates `n = 3`. -/
 theorem flpAsyncConsensusImpossibility {n : Nat} {St : Type u} {Msg : Type v} [DecidableEq Msg]
     (_hn : 2 ≤ n) (P : FlpProto n St Msg)
     (hMono : DecisionMonotone P) (hAgree : AsyncAgreement P)
@@ -1468,70 +1475,413 @@ theorem flpAsyncConsensusImpossibility {n : Nat} {St : Type u} {Msg : Type v} [D
 
 end ConstructiveFLP
 
-/-! ## 5. Class 7 Separation Witness: Synchronous 1-Step Viability vs. Async FLP Wall -/
+/-! ## 5. Class 7 Separation Witness (`n = 3`, `f = 1`): Synchronous 2-Round Flood-Set vs. Async FLP -/
 
 section Class7Witness
 
-/-- Two-agent synchronous consensus state: input bit `inp` and optional decision `dec`. -/
-structure SyncConsLoc where
-  inp : Bool
+/-- Per-agent local state for 3-agent 1-crash-tolerant 2-round synchronous flood-set consensus. -/
+structure Sync3Loc where
+  seen0 : Bool
+  seen1 : Bool
   dec : Option Bool
 
-/-- Synchronous 1-step leader consensus on `Fin 2`: in one lockstep round, both agents read
-agent `0`'s input and decide `some (s.loc 0).inp`, staying in consensus agreement forever. -/
-def syncTwoAgentConsProcess : Process (Fin 2 → SyncConsLoc) Unit where
-  step s _ t :=
-    match (s ⟨0, Nat.zero_lt_succ 1⟩).dec with
-    | none => ∀ p : Fin 2, t p = ⟨(s p).inp, some (s ⟨0, Nat.zero_lt_succ 1⟩).inp⟩
-    | some _ => ∀ p : Fin 2, t p = s p
+/-- Global state of the 3-agent synchronous 1-crash-tolerant flood-set protocol (`f ≤ 1`).
+Once `crashed = some f`, process `f` remains crashed forever and no second process may crash. -/
+structure Sync3State where
+  round : Nat
+  crashed : Option (Fin 3)
+  loc : Fin 3 → Sync3Loc
 
-/-- Synchronous consensus guard: no two agents ever hold conflicting decisions, and once decided
-their decision matches agent `0`'s initial input. -/
-def syncTwoAgentSafe (s : Fin 2 → SyncConsLoc) : Prop :=
-  ∀ p q : Fin 2, ∀ b₁ b₂ : Bool,
-    (s p).dec = some b₁ → (s q).dec = some b₂ → b₁ = b₂
+/-- Synchronous round adversary action under `f ≤ 1`: if no crash has occurred yet, may crash one
+process `newCrash` *during* this round and deliver its message to an arbitrary subset `deliv` of
+receivers (including asymmetric partial omission crash). -/
+structure Sync3AdvAct where
+  newCrash : Option (Fin 3)
+  deliv : Fin 3 → Bool
+
+/-- Whether process `p` is alive under crash record `c`. -/
+def sync3Alive (c : Option (Fin 3)) (p : Fin 3) : Bool :=
+  match c with
+  | none => true
+  | some f => !Nat.beq p.val f.val
+
+/-- Monotone at-most-1 crash transition: once a process has crashed, `crashed` stays fixed. -/
+def sync3NextCrash (cur : Option (Fin 3)) (act : Sync3AdvAct) : Option (Fin 3) :=
+  match cur with
+  | some f => some f
+  | none => act.newCrash
+
+/-- Whether receiver `q` hears sender `p` in a round with prior crash state `cur` and action `act`. -/
+def sync3Hears (cur : Option (Fin 3)) (act : Sync3AdvAct) (p q : Fin 3) : Bool :=
+  match cur with
+  | some f => !Nat.beq p.val f.val
+  | none =>
+    match act.newCrash with
+    | none => true
+    | some f => match Nat.beq p.val f.val with | true => act.deliv q | false => true
+
+private def p0 : Fin 3 := ⟨0, Nat.zero_lt_succ 2⟩
+private def p1 : Fin 3 := ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
+private def p2 : Fin 3 := ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩
+
+private theorem fin3Cases {P : Fin 3 → Prop} (h0 : P p0) (h1 : P p1) (h2 : P p2) :
+    ∀ x : Fin 3, P x
+  | ⟨Nat.zero, _⟩ => h0
+  | ⟨Nat.succ Nat.zero, _⟩ => h1
+  | ⟨Nat.succ (Nat.succ Nat.zero), _⟩ => h2
+  | ⟨Nat.succ (Nat.succ (Nat.succ k)), hk⟩ =>
+    False.elim (Nat.not_lt_zero k
+      (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hk))))
+
+/-- Flood-set merge of `seen0` received by `q` in one synchronous round. -/
+def sync3Merge0 (cur : Option (Fin 3)) (act : Sync3AdvAct)
+    (loc : Fin 3 → Sync3Loc) (q : Fin 3) : Bool :=
+  (loc q).seen0 ||
+  (sync3Hears cur act p0 q && (loc p0).seen0) ||
+  (sync3Hears cur act p1 q && (loc p1).seen0) ||
+  (sync3Hears cur act p2 q && (loc p2).seen0)
+
+/-- Flood-set merge of `seen1` received by `q` in one synchronous round. -/
+def sync3Merge1 (cur : Option (Fin 3)) (act : Sync3AdvAct)
+    (loc : Fin 3 → Sync3Loc) (q : Fin 3) : Bool :=
+  (loc q).seen1 ||
+  (sync3Hears cur act p0 q && (loc p0).seen1) ||
+  (sync3Hears cur act p1 q && (loc p1).seen1) ||
+  (sync3Hears cur act p2 q && (loc p2).seen1)
+
+/-- Synchronous 2-round (`f + 1 = 2`) flood-set step function on `Fin 3`:
+- Round `0 → 1`: flood inputs (tolerating an arbitrary mid-round partial omission crash);
+- Round `1 → 2`: second flood round; every surviving agent decides `some seen1`;
+- Round `≥ 2`: decisions are locked (monotone); at most one total crash can still occur. -/
+def sync3StepFn (s : Sync3State) (act : Sync3AdvAct) : Sync3State :=
+  let c' := sync3NextCrash s.crashed act
+  match s.round with
+  | Nat.zero =>
+    { round := 1
+      crashed := c'
+      loc := fun q =>
+        match sync3Alive c' q with
+        | true => ⟨sync3Merge0 s.crashed act s.loc q, sync3Merge1 s.crashed act s.loc q, none⟩
+        | false => s.loc q }
+  | Nat.succ Nat.zero =>
+    { round := 2
+      crashed := c'
+      loc := fun q =>
+        match sync3Alive c' q with
+        | true =>
+          let s0 := sync3Merge0 s.crashed act s.loc q
+          let s1 := sync3Merge1 s.crashed act s.loc q
+          ⟨s0, s1, some s1⟩
+        | false => s.loc q }
+  | Nat.succ (Nat.succ r) =>
+    { s with round := r + 3, crashed := c' }
+
+/-- Synchronous 3-agent 1-crash-tolerant flood-set consensus process. -/
+def sync3FloodProcess : Process Sync3State Sync3AdvAct where
+  step s act t := t = sync3StepFn s act
+
+/-- Initial state of the 3-agent synchronous flood-set protocol from binary inputs `init`. -/
+def sync3Init (init : Fin 3 → Bool) : Sync3State :=
+  { round := 0, crashed := none, loc := fun p => ⟨!(init p), init p, none⟩ }
+
+/-- Agreement and non-trivial validity guard among all surviving agents in `Sync3State`. -/
+def sync3Safe (init : Fin 3 → Bool) (s : Sync3State) : Prop :=
+  (∀ p q : Fin 3, ∀ b₁ b₂ : Bool,
+    sync3Alive s.crashed p = true → sync3Alive s.crashed q = true →
+    (s.loc p).dec = some b₁ → (s.loc q).dec = some b₂ → b₁ = b₂) ∧
+  ((∀ i, init i = false) → ∀ p b,
+    sync3Alive s.crashed p = true → (s.loc p).dec = some b → b = false) ∧
+  ((∀ i, init i = true) → ∀ p b,
+    sync3Alive s.crashed p = true → (s.loc p).dec = some b → b = true)
+
+private theorem sync3AliveMono (cur : Option (Fin 3)) (act : Sync3AdvAct) (p : Fin 3)
+    (h : sync3Alive (sync3NextCrash cur act) p = true) : sync3Alive cur p = true := by
+  cases cur with
+  | none => rfl
+  | some f => exact h
+
+private theorem sync3Merge1_allEq (cur : Option (Fin 3)) (act : Sync3AdvAct)
+    (loc : Fin 3 → Sync3Loc) (v : Bool) (hAll : ∀ p, (loc p).seen1 = v) (q : Fin 3) :
+    sync3Merge1 cur act loc q = v := by
+  dsimp only [sync3Merge1]
+  rw [hAll q, hAll p0, hAll p1, hAll p2]
+  cases v with
+  | false =>
+    cases sync3Hears cur act p0 q <;> cases sync3Hears cur act p1 q <;>
+      cases sync3Hears cur act p2 q <;> rfl
+  | true =>
+    cases sync3Hears cur act p0 q <;> cases sync3Hears cur act p1 q <;>
+      cases sync3Hears cur act p2 q <;> rfl
+
+private theorem sync3Merge1_trueOfSelf (cur : Option (Fin 3)) (act : Sync3AdvAct)
+    (loc : Fin 3 → Sync3Loc) (q : Fin 3) (hq : (loc q).seen1 = true) :
+    sync3Merge1 cur act loc q = true := by
+  dsimp only [sync3Merge1]
+  rw [hq]
+  rfl
+
+private theorem sync3Merge1_falseOfAllAliveFalse (f : Fin 3) (act : Sync3AdvAct)
+    (loc : Fin 3 → Sync3Loc) (q : Fin 3)
+    (hq : sync3Alive (some f) q = true)
+    (hZero : ∀ p, sync3Alive (some f) p = true → (loc p).seen1 = false) :
+    sync3Merge1 (some f) act loc q = false := by
+  have hAux : ∀ p : Fin 3, (sync3Hears (some f) act p q && (loc p).seen1) = false := by
+    intro p
+    cases hEq : Nat.beq p.val f.val with
+    | true =>
+      dsimp only [sync3Hears]
+      rw [hEq]; rfl
+    | false =>
+      have hpAlive : sync3Alive (some f) p = true := by
+        dsimp only [sync3Alive]; rw [hEq]; rfl
+      rw [hZero p hpAlive]; exact Bool.and_false _
+  dsimp only [sync3Merge1]
+  rw [hZero q hq, hAux p0, hAux p1, hAux p2]
+  rfl
+
+private theorem sync3Merge1_someCrashEq (f : Fin 3) (act : Sync3AdvAct)
+    (loc : Fin 3 → Sync3Loc) (q₁ q₂ : Fin 3)
+    (h1 : sync3Alive (some f) q₁ = true) (h2 : sync3Alive (some f) q₂ = true) :
+    sync3Merge1 (some f) act loc q₁ = sync3Merge1 (some f) act loc q₂ := by
+  revert f q₁ q₂ h1 h2
+  refine fin3Cases ?_ ?_ ?_
+  · refine fin3Cases (by intro q₂ h1; exact Bool.noConfusion h1) ?_ ?_
+    · refine fin3Cases (by intro _ h2; exact Bool.noConfusion h2) (fun _ _ => rfl) (fun _ _ => ?_)
+      dsimp only [sync3Merge1, sync3Hears]
+      cases (loc p1).seen1 <;> cases (loc p2).seen1 <;> rfl
+    · refine fin3Cases (by intro _ h2; exact Bool.noConfusion h2) (fun _ _ => ?_) (fun _ _ => rfl)
+      dsimp only [sync3Merge1, sync3Hears]
+      cases (loc p1).seen1 <;> cases (loc p2).seen1 <;> rfl
+  · refine fin3Cases ?_ (by intro q₂ h1; exact Bool.noConfusion h1) ?_
+    · refine fin3Cases (fun _ _ => rfl) (by intro _ h2; exact Bool.noConfusion h2) (fun _ _ => ?_)
+      dsimp only [sync3Merge1, sync3Hears]
+      cases (loc p0).seen1 <;> cases (loc p2).seen1 <;> rfl
+    · refine fin3Cases (fun _ _ => ?_) (by intro _ h2; exact Bool.noConfusion h2) (fun _ _ => rfl)
+      dsimp only [sync3Merge1, sync3Hears]
+      cases (loc p0).seen1 <;> cases (loc p2).seen1 <;> rfl
+  · refine fin3Cases ?_ ?_ (by intro q₂ h1; exact Bool.noConfusion h1)
+    · refine fin3Cases (fun _ _ => rfl) (fun _ _ => ?_) (by intro _ h2; exact Bool.noConfusion h2)
+      dsimp only [sync3Merge1, sync3Hears]
+      cases (loc p0).seen1 <;> cases (loc p1).seen1 <;> rfl
+    · refine fin3Cases (fun _ _ => ?_) (fun _ _ => rfl) (by intro _ h2; exact Bool.noConfusion h2)
+      dsimp only [sync3Merge1, sync3Hears]
+      cases (loc p0).seen1 <;> cases (loc p1).seen1 <;> rfl
+
+private theorem sync3Merge1_noneCrashEq (act : Sync3AdvAct)
+    (hNoCrash : act.newCrash = none) (loc : Fin 3 → Sync3Loc) (q₁ q₂ : Fin 3) :
+    sync3Merge1 none act loc q₁ = sync3Merge1 none act loc q₂ := by
+  have hEq : ∀ q : Fin 3, sync3Merge1 none act loc q =
+      ((loc p0).seen1 || (loc p1).seen1 || (loc p2).seen1) := by
+    refine fin3Cases ?_ ?_ ?_
+    · dsimp only [sync3Merge1, sync3Hears]; rw [hNoCrash]
+      cases (loc p0).seen1 <;> cases (loc p1).seen1 <;> cases (loc p2).seen1 <;> rfl
+    · dsimp only [sync3Merge1, sync3Hears]; rw [hNoCrash]
+      cases (loc p0).seen1 <;> cases (loc p1).seen1 <;> cases (loc p2).seen1 <;> rfl
+    · dsimp only [sync3Merge1, sync3Hears]; rw [hNoCrash]
+      cases (loc p0).seen1 <;> cases (loc p1).seen1 <;> cases (loc p2).seen1 <;> rfl
+  rw [hEq q₁, hEq q₂]
+
+private def sync3Inv (init : Fin 3 → Bool) (s : Sync3State) : Prop :=
+  sync3Safe init s ∧
+  (s.round = 0 → s.crashed = none ∧ ∀ p, (s.loc p).seen1 = init p ∧ (s.loc p).dec = none) ∧
+  (s.round = 1 →
+    (∀ p, (s.loc p).dec = none) ∧
+    (s.crashed = none → ∀ p q, (s.loc p).seen1 = (s.loc q).seen1) ∧
+    ((∀ i, init i = false) → ∀ p, sync3Alive s.crashed p = true → (s.loc p).seen1 = false) ∧
+    ((∀ i, init i = true) → ∀ p, sync3Alive s.crashed p = true → (s.loc p).seen1 = true))
+
+private theorem natSuccNeZero {n : Nat} {P : Prop} (h : n + 1 = 0) : P := Nat.noConfusion h
+private theorem natZeroNeSucc {n : Nat} {P : Prop} (h : 0 = n + 1) : P := Nat.noConfusion h
+private theorem natAddTwoNeOne {n : Nat} {P : Prop} (h : n + 2 = 1) : P :=
+  Nat.noConfusion (Nat.succ.inj h)
+private theorem optionNoneNeSome {α : Type u} {x : α} {P : Prop} (h : none = some x) : P :=
+  nomatch h
+
+private theorem sync3InvPreserved (init : Fin 3 → Bool) :
+    Invariant sync3FloodProcess (sync3Inv init) := by
+  intro s act t hStep hInv
+  subst hStep
+  rcases hInv with ⟨hSafe, hR0, hR1⟩
+  cases hRnd : s.round with
+  | zero =>
+    obtain ⟨hC0, hLoc0⟩ := hR0 hRnd
+    have hNextEq : sync3StepFn s act =
+        { round := 1
+          crashed := sync3NextCrash s.crashed act
+          loc := fun q =>
+            match sync3Alive (sync3NextCrash s.crashed act) q with
+            | true => ⟨sync3Merge0 s.crashed act s.loc q, sync3Merge1 s.crashed act s.loc q, none⟩
+            | false => s.loc q } := by
+      dsimp only [sync3StepFn]; rw [hRnd]
+    rw [hNextEq]
+    have hAllDecNone : ∀ p, (match sync3Alive (sync3NextCrash s.crashed act) p with
+        | true => Sync3Loc.mk (sync3Merge0 s.crashed act s.loc p) (sync3Merge1 s.crashed act s.loc p) none
+        | false => s.loc p).dec = none := by
+      intro p
+      cases hA : sync3Alive (sync3NextCrash s.crashed act) p with
+      | true => rfl
+      | false => exact (hLoc0 p).2
+    refine ⟨⟨?_, ?_, ?_⟩, fun h => natSuccNeZero h, fun _ => ⟨hAllDecNone, ?_, ?_, ?_⟩⟩
+    · intro p q b₁ b₂ _ _ hp _
+      rw [hAllDecNone p] at hp; exact nomatch hp
+    · intro _ p b _ hp
+      rw [hAllDecNone p] at hp; exact nomatch hp
+    · intro _ p b _ hp
+      rw [hAllDecNone p] at hp; exact nomatch hp
+    · intro hNoC p q
+      dsimp only [] at hNoC
+      have hActNone : act.newCrash = none := by
+        dsimp only [sync3NextCrash] at hNoC
+        rw [hC0] at hNoC; exact hNoC
+      have hAp : sync3Alive (sync3NextCrash s.crashed act) p = true := by
+        rw [hNoC]; rfl
+      have hAq : sync3Alive (sync3NextCrash s.crashed act) q = true := by
+        rw [hNoC]; rfl
+      dsimp only []
+      rw [hAp, hAq, hC0]
+      exact sync3Merge1_noneCrashEq act hActNone s.loc p q
+    · intro hAllF p hAp
+      dsimp only [] at hAp ⊢
+      rw [hAp]
+      exact sync3Merge1_allEq s.crashed act s.loc false
+        (fun x => (hLoc0 x).1.trans (hAllF x)) p
+    · intro hAllT p hAp
+      dsimp only [] at hAp ⊢
+      rw [hAp]
+      exact sync3Merge1_trueOfSelf s.crashed act s.loc p ((hLoc0 p).1.trans (hAllT p))
+  | succ r =>
+    cases r with
+    | zero =>
+      obtain ⟨_, hEqNone, hF1, hT1⟩ := hR1 hRnd
+      have hNextEq : sync3StepFn s act =
+          { round := 2
+            crashed := sync3NextCrash s.crashed act
+            loc := fun q =>
+              match sync3Alive (sync3NextCrash s.crashed act) q with
+              | true =>
+                let s0 := sync3Merge0 s.crashed act s.loc q
+                let s1 := sync3Merge1 s.crashed act s.loc q
+                ⟨s0, s1, some s1⟩
+              | false => s.loc q } := by
+        dsimp only [sync3StepFn]; rw [hRnd]
+      rw [hNextEq]
+      refine ⟨⟨?_, ?_, ?_⟩, fun h => natSuccNeZero h, fun h => natAddTwoNeOne h⟩
+      · intro p q b₁ b₂ hAp hAq hp hq
+        dsimp only [] at hAp hAq hp hq
+        rw [hAp] at hp
+        rw [hAq] at hq
+        have hb1 : sync3Merge1 s.crashed act s.loc p = b₁ := Option.some.inj hp
+        have hb2 : sync3Merge1 s.crashed act s.loc q = b₂ := Option.some.inj hq
+        rw [← hb1, ← hb2]
+        cases hC : s.crashed with
+        | none =>
+          have hAllEq : ∀ x, (s.loc x).seen1 = (s.loc p0).seen1 :=
+            fun x => hEqNone hC x p0
+          rw [sync3Merge1_allEq none act s.loc (s.loc p0).seen1 hAllEq p,
+              sync3Merge1_allEq none act s.loc (s.loc p0).seen1 hAllEq q]
+        | some f =>
+          have hAp' : sync3Alive (some f) p = true := hC ▸ sync3AliveMono s.crashed act p hAp
+          have hAq' : sync3Alive (some f) q = true := hC ▸ sync3AliveMono s.crashed act q hAq
+          exact sync3Merge1_someCrashEq f act s.loc p q hAp' hAq'
+      · intro hAllF p b hAp hp
+        dsimp only [] at hAp hp
+        rw [hAp] at hp
+        have hb : sync3Merge1 s.crashed act s.loc p = b := Option.some.inj hp
+        rw [← hb]
+        cases hC : s.crashed with
+        | none =>
+          exact sync3Merge1_allEq none act s.loc false
+            (fun x => hF1 hAllF x (by rw [hC]; rfl)) p
+        | some f =>
+          have hAp' : sync3Alive (some f) p = true := hC ▸ sync3AliveMono s.crashed act p hAp
+          exact sync3Merge1_falseOfAllAliveFalse f act s.loc p hAp'
+            (fun x hx => hF1 hAllF x (hC.symm ▸ hx))
+      · intro hAllT p b hAp hp
+        dsimp only [] at hAp hp
+        rw [hAp] at hp
+        have hb : sync3Merge1 s.crashed act s.loc p = b := Option.some.inj hp
+        rw [← hb]
+        exact sync3Merge1_trueOfSelf s.crashed act s.loc p
+          (hT1 hAllT p (sync3AliveMono s.crashed act p hAp))
+    | succ r' =>
+      have hNextEq : sync3StepFn s act =
+          { s with round := r' + 3, crashed := sync3NextCrash s.crashed act } := by
+        dsimp only [sync3StepFn]; rw [hRnd]
+      rw [hNextEq]
+      refine ⟨⟨?_, ?_, ?_⟩, fun h => natSuccNeZero h, fun h => natAddTwoNeOne h⟩
+      · intro p q b₁ b₂ hAp hAq hp hq
+        exact hSafe.1 p q b₁ b₂ (sync3AliveMono s.crashed act p hAp)
+          (sync3AliveMono s.crashed act q hAq) hp hq
+      · intro hAllF p b hAp hp
+        exact hSafe.2.1 hAllF p b (sync3AliveMono s.crashed act p hAp) hp
+      · intro hAllT p b hAp hp
+        exact hSafe.2.2 hAllT p b (sync3AliveMono s.crashed act p hAp) hp
+
+private theorem sync3TwoAliveWitness (c : Option (Fin 3)) :
+    ∃ p : Fin 3, sync3Alive c p = true := by
+  cases c with
+  | none => exact ⟨p0, rfl⟩
+  | some f =>
+    revert f
+    refine fin3Cases ⟨p1, rfl⟩ ⟨p0, rfl⟩ ⟨p0, rfl⟩
 
 /-- **Class 7 Separation Witness (`class7AsyncEscapesSyncViabilityWitness`):**
-For `n = 2` agents deciding a binary consensus bit:
-1. **Synchronous cooperative success:** from every initial binary input `init : Fin 2 → Bool`,
-   the synchronous 1-step leader protocol preserves `ViabilityKernel syncTwoAgentConsProcess syncTwoAgentSafe`,
-   decides in exactly 1 step with agreement and non-trivial validity (`all-false → false`,
-   `all-true → true`);
-2. **Asynchronous 1-crash impossibility:** for EVERY deterministic asynchronous protocol `P` over
-   `n = 2` agents with monotone decisions, agreement, validity, and 1-crash resilience,
-   `¬ ∀ init, FairMustDecide P (initCfg P init)`. -/
+Compares synchronous vs. asynchronous binary consensus on the **exact same `n = 3` agents and
+`f = 1` crash fault budget** (`n = 3 > 2f = 2`, the non-vacuous FLP bivalence regime):
+1. **Synchronous 1-crash-tolerant 2-round flood-set success:** from every initial binary input
+   `init : Fin 3 → Bool`, `sync3FloodProcess` preserves `ViabilityKernel sync3FloodProcess (sync3Safe init) (sync3Init init)`
+   (agreement + non-trivial validity among all surviving agents under arbitrary mid-round partial
+   omission crashes), and under EVERY 2-round 1-crash adversary schedule `(a₀, a₁)` reaches a
+   round-2 state where all surviving agents unanimously decide a valid bit `b`;
+2. **Asynchronous 1-crash FLP impossibility at `n = 3`:** for EVERY deterministic asynchronous
+   protocol `P : FlpProto 3 St Msg` satisfying `DecisionMonotone`, `AsyncAgreement`,
+   `AsyncValidity`, and `OneCrashLive`, `¬ ∀ init : Fin 3 → Bool, FairMustDecide P (initCfg P init)`. -/
 theorem class7AsyncEscapesSyncViabilityWitness :
-    (∀ init : Fin 2 → Bool,
-      let s₀ : Fin 2 → SyncConsLoc := fun p => ⟨init p, none⟩
-      ViabilityKernel syncTwoAgentConsProcess syncTwoAgentSafe s₀ ∧
-      ∃ s₁, syncTwoAgentConsProcess.step s₀ () s₁ ∧
-        (∀ p : Fin 2, (s₁ p).dec = some (init ⟨0, Nat.zero_lt_succ 1⟩)) ∧
-        syncTwoAgentSafe s₁) ∧
-    (∀ {St Msg : Type} [DecidableEq Msg] (P : FlpProto 2 St Msg),
+    (∀ init : Fin 3 → Bool,
+      let s₀ := sync3Init init
+      ViabilityKernel sync3FloodProcess (sync3Safe init) s₀ ∧
+      ∀ a₀ a₁ : Sync3AdvAct,
+        let s₁ := sync3StepFn s₀ a₀
+        let s₂ := sync3StepFn s₁ a₁
+        sync3FloodProcess.step s₀ a₀ s₁ ∧
+        sync3FloodProcess.step s₁ a₁ s₂ ∧
+        sync3Safe init s₂ ∧
+        ∃ b : Bool, ∀ p : Fin 3, sync3Alive s₂.crashed p = true → (s₂.loc p).dec = some b) ∧
+    (∀ {St Msg : Type} [DecidableEq Msg] (P : FlpProto 3 St Msg),
       DecisionMonotone P → AsyncAgreement P → AsyncValidity P → OneCrashLive P →
-      ¬ ∀ init : Fin 2 → Bool, FairMustDecide P (initCfg P init)) := by
-  refine ⟨fun init => ?_, fun P hM hA hV hC => flpAsyncConsensusImpossibility (Nat.le_refl 2) P hM hA hV hC⟩
-  let s₀ : Fin 2 → SyncConsLoc := fun p => ⟨init p, none⟩
-  have hInv : Invariant syncTwoAgentConsProcess syncTwoAgentSafe := by
-    intro s _ t hStep hSafe p q b₁ b₂ hp hq
-    dsimp only [syncTwoAgentConsProcess] at hStep
-    cases hDec0 : (s ⟨0, Nat.zero_lt_succ 1⟩).dec with
-    | none =>
-      rw [hDec0] at hStep
-      have hp' := hStep p
-      have hq' := hStep q
-      rw [hp'] at hp
-      rw [hq'] at hq
-      exact Option.some.inj (hp.symm.trans hq)
-    | some _ =>
-      rw [hDec0] at hStep
-      rw [hStep p] at hp
-      rw [hStep q] at hq
-      exact hSafe p q b₁ b₂ hp hq
-  have hSafe0 : syncTwoAgentSafe s₀ := fun _ _ _ _ hp _ => nomatch hp
-  let s₁ : Fin 2 → SyncConsLoc := fun p => ⟨init p, some (init ⟨0, Nat.zero_lt_succ 1⟩)⟩
-  have hStep1 : syncTwoAgentConsProcess.step s₀ () s₁ := fun _ => rfl
-  exact ⟨fun u hR => hInv.reach hR hSafe0, s₁, hStep1, fun _ => rfl, hInv s₀ () s₁ hStep1 hSafe0⟩
+      ¬ ∀ init : Fin 3 → Bool, FairMustDecide P (initCfg P init)) := by
+  refine ⟨fun init => ?_, fun P hM hA hV hC =>
+    flpAsyncConsensusImpossibility (Nat.le_succ 2) P hM hA hV hC⟩
+  let s₀ := sync3Init init
+  have hInv0 : sync3Inv init s₀ :=
+    ⟨⟨fun _ _ _ _ _ _ hp _ => optionNoneNeSome hp,
+      fun _ _ _ _ hp => optionNoneNeSome hp,
+      fun _ _ _ _ hp => optionNoneNeSome hp⟩,
+     fun _ => ⟨rfl, fun _ => ⟨rfl, rfl⟩⟩,
+     fun h => natZeroNeSucc h⟩
+  have hViab : ViabilityKernel sync3FloodProcess (sync3Safe init) s₀ :=
+    fun u hR => ((sync3InvPreserved init).reach hR hInv0).1
+  refine ⟨hViab, fun a₀ a₁ => ?_⟩
+  let s₁ := sync3StepFn s₀ a₀
+  let s₂ := sync3StepFn s₁ a₁
+  have hStep1 : sync3FloodProcess.step s₀ a₀ s₁ := rfl
+  have hStep2 : sync3FloodProcess.step s₁ a₁ s₂ := rfl
+  have hReach2 : Reach sync3FloodProcess s₀ s₂ :=
+    Reach.trans (Reach.ofStep hStep1) (Reach.ofStep hStep2)
+  have hSafe2 : sync3Safe init s₂ := hViab s₂ hReach2
+  obtain ⟨pW, hpW⟩ := sync3TwoAliveWitness s₂.crashed
+  have hDecOfAlive : ∀ p : Fin 3, sync3Alive s₂.crashed p = true →
+      (s₂.loc p).dec = some (sync3Merge1 s₁.crashed a₁ s₁.loc p) := by
+    intro p hp
+    dsimp only [s₂, sync3StepFn] at hp ⊢
+    have hR1 : s₁.round = 1 := rfl
+    rw [hR1] at hp ⊢
+    dsimp only [] at hp ⊢
+    rw [hp]
+  refine ⟨hStep1, hStep2, hSafe2, sync3Merge1 s₁.crashed a₁ s₁.loc pW, fun p hp => ?_⟩
+  have hEq : sync3Merge1 s₁.crashed a₁ s₁.loc p = sync3Merge1 s₁.crashed a₁ s₁.loc pW :=
+    hSafe2.1 p pW _ _ hp hpW (hDecOfAlive p hp) (hDecOfAlive pW hpW)
+  exact (hDecOfAlive p hp).trans (congrArg some hEq)
 
 end Class7Witness
 

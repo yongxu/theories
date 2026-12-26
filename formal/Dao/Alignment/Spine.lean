@@ -1364,12 +1364,14 @@ theorem correlatedTriageAndHeterogeneousAuditorsOnSpine
           cp.fp1 * cp.bad < cp.tp1 * cp.good))) ∧
     (let pA := posTpCorrWitnessParams
      let pB := fpEchoNegTpWitnessParams
-     (pA.fp1 * pA.bad = pA.tp1 * pA.good ∧
+     (pA.Realizable ∧
+      pA.fp1 * pA.bad = pA.tp1 * pA.good ∧
       (pA.cap * pA.bad * pA.margRecNum) * pA.flagged <
         (pA.cap * pA.tp1 * pA.condRecNum) * pA.pop ∧
       (pA.cap * pA.fp1 * pA.condFprNum) * pA.pop =
         (pA.cap * pA.good * pA.margFprNum) * pA.flagged) ∧
-     (pB.fp1 * pB.bad < pB.tp1 * pB.good ∧
+     (pB.Realizable ∧
+      pB.fp1 * pB.bad < pB.tp1 * pB.good ∧
       pB.margFprNum < pB.margRecNum ∧
       (pB.cap * pB.good * pB.margFprNum) * pB.flagged <
         (pB.cap * pB.fp1 * pB.condFprNum) * pB.pop ∧
@@ -1843,9 +1845,11 @@ escape synchronous cooperative L1–L6:
 surfaces `Dao.Core.Communication.AsyncInterleaving` on the spine as an orthogonal axis strictly
 escaping synchronous L1–L6 viability:
 1. Constructive FLP bivalence impossibility for any `n ≥ 2` asynchronous 1-crash-live
-   consensus protocol (`flpAsyncConsensusImpossibility`);
-2. Explicit separation witness: 1-step synchronous leader consensus is viable from every input while
-   every valid 1-crash-live asynchronous protocol fails constructive fair termination
+   consensus protocol (`flpAsyncConsensusImpossibility`; `n = 2` is already impossible by
+   partition `n ≤ 2f`, whereas `n ≥ 3` is the non-vacuous FLP bivalence regime);
+2. Explicit `n = 3`, `f = 1` separation witness: 2-round synchronous 1-crash-tolerant flood-set
+   consensus is viable and unanimously decides under every 1-crash adversary schedule, while every
+   valid 1-crash-live asynchronous protocol at `n = 3` fails constructive fair termination
    (`class7AsyncEscapesSyncViabilityWitness`);
 3. Non-commuting race splitting viability (`nonCommutingRaceSplitsViability`), true-async epoch
    fencing preserving consensus (`trueAsyncEpochFencingPreservesConsensus`), and single-leader crash
@@ -1860,21 +1864,26 @@ theorem class7AsyncInterleavingAndFlpObstructionOnSpine
     (¬ ∀ init : Fin n → Bool,
       Dao.Core.Communication.AsyncInterleaving.FairMustDecide P
         (Dao.Core.Communication.AsyncInterleaving.initCfg P init)) ∧
-    ((∀ init : Fin 2 → Bool,
-        let s₀ : Fin 2 → Dao.Core.Communication.AsyncInterleaving.SyncConsLoc :=
-          fun p => ⟨init p, none⟩
-        ViabilityKernel Dao.Core.Communication.AsyncInterleaving.syncTwoAgentConsProcess
-          Dao.Core.Communication.AsyncInterleaving.syncTwoAgentSafe s₀ ∧
-        ∃ s₁, Dao.Core.Communication.AsyncInterleaving.syncTwoAgentConsProcess.step s₀ () s₁ ∧
-          (∀ p : Fin 2, (s₁ p).dec = some (init ⟨0, Nat.zero_lt_succ 1⟩)) ∧
-          Dao.Core.Communication.AsyncInterleaving.syncTwoAgentSafe s₁) ∧
+    ((∀ init : Fin 3 → Bool,
+        let s₀ := Dao.Core.Communication.AsyncInterleaving.sync3Init init
+        ViabilityKernel Dao.Core.Communication.AsyncInterleaving.sync3FloodProcess
+          (Dao.Core.Communication.AsyncInterleaving.sync3Safe init) s₀ ∧
+        ∀ a₀ a₁ : Dao.Core.Communication.AsyncInterleaving.Sync3AdvAct,
+          let s₁ := Dao.Core.Communication.AsyncInterleaving.sync3StepFn s₀ a₀
+          let s₂ := Dao.Core.Communication.AsyncInterleaving.sync3StepFn s₁ a₁
+          Dao.Core.Communication.AsyncInterleaving.sync3FloodProcess.step s₀ a₀ s₁ ∧
+          Dao.Core.Communication.AsyncInterleaving.sync3FloodProcess.step s₁ a₁ s₂ ∧
+          Dao.Core.Communication.AsyncInterleaving.sync3Safe init s₂ ∧
+          ∃ b : Bool, ∀ p : Fin 3,
+            Dao.Core.Communication.AsyncInterleaving.sync3Alive s₂.crashed p = true →
+            (s₂.loc p).dec = some b) ∧
       (∀ {St' Msg' : Type} [DecidableEq Msg']
-         (P' : Dao.Core.Communication.AsyncInterleaving.FlpProto 2 St' Msg'),
+         (P' : Dao.Core.Communication.AsyncInterleaving.FlpProto 3 St' Msg'),
         Dao.Core.Communication.AsyncInterleaving.DecisionMonotone P' →
         Dao.Core.Communication.AsyncInterleaving.AsyncAgreement P' →
         Dao.Core.Communication.AsyncInterleaving.AsyncValidity P' →
         Dao.Core.Communication.AsyncInterleaving.OneCrashLive P' →
-        ¬ ∀ init : Fin 2 → Bool,
+        ¬ ∀ init : Fin 3 → Bool,
           Dao.Core.Communication.AsyncInterleaving.FairMustDecide P'
             (Dao.Core.Communication.AsyncInterleaving.initCfg P' init))) ∧
     (let σ₀ : Unit → Nat := fun _ => 1
