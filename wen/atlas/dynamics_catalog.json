@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 342,
+  "total_leaf_modules": 346,
   "modules": [
     "Dao.Alignment.Bridges.GenesisMechanismBridge",
     "Dao.Alignment.Bridges.Mechanistic",
@@ -162,6 +162,7 @@
     "Dao.Analysis.Dynamics.FreeEnergyRecovery",
     "Dao.Analysis.Dynamics.LieAlgebraDynamics",
     "Dao.Analysis.Dynamics.MetastabilityAndFlux",
+    "Dao.Analysis.Dynamics.MultiScaleSpectralBlanket",
     "Dao.Analysis.Dynamics.NoetherConservation",
     "Dao.Analysis.Dynamics.PhaseResponse",
     "Dao.Analysis.Dynamics.RecentInput",
@@ -207,6 +208,7 @@
     "Dao.Analysis.Quotients.ProbAdaptiveSync",
     "Dao.Analysis.Quotients.QuantitativeLift",
     "Dao.Core.Communication.AdaptiveSerialSync",
+    "Dao.Core.Communication.CausalGraphOrigin",
     "Dao.Core.Communication.Completion",
     "Dao.Core.Communication.CrossModelResourceControl",
     "Dao.Core.Communication.CrossModelTransfer",
@@ -331,6 +333,7 @@
     "Dao.Core.WenSemantics.XingEnvBoundary",
     "Dao.Core.WenSemantics.XingInferSound",
     "Dao.Core.WenSemantics.XingUnifiedMeta",
+    "Dao.Learning.Discrete.OpenCompositionalGenesis",
     "Dao.Learning.Discrete.RelationalGenesis",
     "Dao.Learning.Neural.AttentionAndICL",
     "Dao.Learning.Neural.CompressionAndGrokking",
@@ -338,6 +341,7 @@
     "Dao.Learning.Neural.EoSConeProjection",
     "Dao.Learning.Neural.EoSHypocoerciveTube",
     "Dao.Learning.Neural.GenesisChain",
+    "Dao.Learning.Neural.GenesisChainGeneralizations",
     "Dao.Learning.Neural.NonlinearSpectralDiscovery",
     "Dao.Learning.Neural.ResidualAndNorm",
     "Dao.Learning.Neural.ResidualReadout",
@@ -6206,6 +6210,99 @@
       "pillar": "P3",
       "wall": "W1",
       "axiom_tier": "zero"
+    },
+    {
+      "id": "D-CORE-098",
+      "rank": "Core",
+      "family": "02_observation_fiber",
+      "title": "因果写图与观测窗口之内生诱导",
+      "summary": "Endogenous induction of causal write graphs and multi-step interior observation quotients without preset graphs or sensors. Lifting Differences.followsIff into DynamicWriteGraph.WriteGraph, counterfactual single-coordinate sensitivity uniquely induces the minimal fitting WriteGraph and policyWrite set (inducedWriteGraphExactMinIff) and bridges directly to AirGapCut duality and full-trace action non-interference (inducedWriteGraphCutIffNonInterference). Building on Differences.eitherAccounts, dropping single-coordinate intervention immediately hits passive coupled non-uniqueness with identical passive runs (passiveMonistWriteGraphNonUniqueWall). On a deterministic coupled interior-exterior system (stepInt, stepExt) over Int x Ext, exterior bisimulation InteriorEq is the coarsest interior-indistinguishable equivalence relation, preserves actual multi-step coupled interior prefixes at every horizon, and directly induces FiniteLog PrefixSplit / SoundAlarm failure (interiorBisimLargestAndPrefixBlind), while a 2-bit sharpness witness proves 1-step interior agreement alone does not imply 2-step prefix agreement (oneStepObsNotImplyTwoStepPrefix). Includes concrete 3-coordinate isolated vs bridged witness (causalGraphOriginConcreteWitness).",
+      "modules": [
+        "Dao.Core.Communication.CausalGraphOrigin"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Communication.CausalGraphOrigin.inducedWriteGraph",
+        "Dao.Core.Communication.CausalGraphOrigin.inducedPolicyWrite",
+        "Dao.Core.Communication.CausalGraphOrigin.inducedWriteGraphExactMinIff",
+        "Dao.Core.Communication.CausalGraphOrigin.inducedWriteGraphSubgraphOfAnyFitting",
+        "Dao.Core.Communication.CausalGraphOrigin.inducedWriteGraphCutIffNonInterference",
+        "Dao.Core.Communication.CausalGraphOrigin.passiveMonistWriteGraphNonUniqueWall",
+        "Dao.Core.Communication.CausalGraphOrigin.interiorPrefix",
+        "Dao.Core.Communication.CausalGraphOrigin.InteriorBisim",
+        "Dao.Core.Communication.CausalGraphOrigin.InteriorEq",
+        "Dao.Core.Communication.CausalGraphOrigin.interiorEqIsCoarsestBisim",
+        "Dao.Core.Communication.CausalGraphOrigin.interiorEqPreservesInteriorPrefix",
+        "Dao.Core.Communication.CausalGraphOrigin.interiorBisimLargestAndPrefixBlind",
+        "Dao.Core.Communication.CausalGraphOrigin.oneStepObsNotImplyTwoStepPrefix",
+        "Dao.Core.Communication.CausalGraphOrigin.causalGraphOriginConcreteWitness"
+      ],
+      "pillar": "P1",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ANAL-041",
+      "rank": "Analysis",
+      "family": "05_quant_learning_dynamics",
+      "title": "多簇多尺度与切换活动之谱毯凝聚",
+      "summary": "Generalizations of equivariant Hebbian spectral-blanket condensation beyond 2-cluster stationary activity. (1) Arbitrary K >= 2 clusters via SingleClusterSeparated (no complement tightness required): equivariant Hebbian flow drives every cluster conductance, cheegerConstant, and leading spectralGap (lambda_2) exponentially to zero (multiClusterEquivariantBlanketCondensation). (2) Two-scale hierarchical condensation: coarse and fine cluster conductances both converge to zero with strict separation of upper-bound contraction ratios rho_coarse < rho_fine < 1 (twoScaleHierarchicalBlanketCondensation). (3) Non-stationary switching dichotomy: slow dwell-time windows condense a blanket whereas periodic fast switching across all three balanced 2+2 partitions on loopless Fin 4 preserves S_4 symmetry and a uniform 1/3 Cheeger expander floor at every full cycle 3*m (dwellTimeBlanketCondensation, fastSwitchingThreePartitionExpanderWall, switchingActivityBlanketVsSmearingDichotomy).",
+      "modules": [
+        "Dao.Analysis.Dynamics.MultiScaleSpectralBlanket"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis.Dynamics.MultiScaleSpectralBlanket.equivariantHebbianFlowShift",
+        "Dao.Analysis.Dynamics.MultiScaleSpectralBlanket.multiClusterEquivariantBlanketCondensation",
+        "Dao.Analysis.Dynamics.MultiScaleSpectralBlanket.twoScaleHierarchicalBlanketCondensation",
+        "Dao.Analysis.Dynamics.MultiScaleSpectralBlanket.dwellTimeBlanketCondensation",
+        "Dao.Analysis.Dynamics.MultiScaleSpectralBlanket.fastSwitchingThreePartitionExpanderWall",
+        "Dao.Analysis.Dynamics.MultiScaleSpectralBlanket.switchingActivityBlanketVsSmearingDichotomy"
+      ],
+      "pillar": "P2",
+      "wall": "none",
+      "axiom_tier": "mathlib"
+    },
+    {
+      "id": "D-LRN-024",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "开放组合区分创生账本与笨基线等价",
+      "summary": "Constructive zero-axiom accounting linking non-associative open encounter composition (EncounterSediment) to support-preserving multiplicative selection without preset concept menus or splitting rules (mirroring EndogenousSplittingBoundary selection machinery in Rank 2). Under BehavioralAssoc, no stage n or support-preserving selection run ever separates StageSame 0 pairs; conversely, once non-associative blind pairwise collision deposits a separating partner u* = meet a b into Gen (n + 1) with exogenous surv base < surv u*, rule-free multiplicative selection amplifies u* over base from every positive count (openCompositionOriginDichotomy). In the infinite-capacity exhaustive pairwise collision regime (zero population cap or sampling budget), a blind collision operator matches any active proposer on single-pair amplification over base (dumbBlindCollisionMatchesAnyProposer); finite-budget search dilution across O(|Gen n|^2) combinations lies outside this unnormalized model. Includes concrete Mag4 witness instantiating both the associative-closure and non-associative-escape halves (openCompositionalGenesisConcreteWitness).",
+      "modules": [
+        "Dao.Learning.Discrete.OpenCompositionalGenesis"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.Discrete.OpenCompositionalGenesis.mulSelectStepSupportPreserving",
+        "Dao.Learning.Discrete.OpenCompositionalGenesis.selRunPreservesZeroOutsideSupport",
+        "Dao.Learning.Discrete.OpenCompositionalGenesis.multiplicativeAmplifiesOfPositiveSupport",
+        "Dao.Learning.Discrete.OpenCompositionalGenesis.noAmplificationWithoutSurvivalEdge",
+        "Dao.Learning.Discrete.OpenCompositionalGenesis.noOriginOutsideStageSupport",
+        "Dao.Learning.Discrete.OpenCompositionalGenesis.openCompositionOriginDichotomy",
+        "Dao.Learning.Discrete.OpenCompositionalGenesis.dumbBlindCollisionMatchesAnyProposer",
+        "Dao.Learning.Discrete.OpenCompositionalGenesis.openCompositionalGenesisConcreteWitness"
+      ],
+      "pillar": "P4",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-LRN-025",
+      "rank": "Learning",
+      "family": "05_quant_learning_dynamics",
+      "title": "高阶正交不变多线性矩与样本下界",
+      "summary": "Generalizes the bilinear/cubic moment separation in NonlinearSpectralDiscovery to arbitrary interaction order k and arbitrary O(d) orthogonal rotation Q. Proves exact O(d)-equivariance of the order-k multilinear cross-moment (orderKMomentOrthogonalInvariant), exact order-(k+1) odd-parity blindness on any sign-symmetric law (orderKPlusOneOddParityBlind), exact recovery of co-rotated order-k hypercube Rademacher multilinear interactions when queried at the rotated target tuple u vs vanishing on unaligned rotated basis tuples and mismatched orders m != k (orderKMomentRecoversRotatedMultilinear), explicit sharpness distinguishing raw multilinear cross-moments from mean-subtracted Stein/Hermite tensors on repeated directions (orderTwoMomentNonZeroOnConstantRepeated), and direct coupling of degree-d rotated recovery with the matching Omega(2^(d-1)) Le Cam sample floor on hypercubeRademacherLaw d (rotatedOrderDRecoveryWithLeCamFloor). Explicitly notes the C(d, k) basis-query cost and co-rotation requirement; strictly Q14-Mechanism foundational theory.",
+      "modules": [
+        "Dao.Learning.Neural.GenesisChainGeneralizations"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.Neural.GenesisChainGeneralizations.orderKMomentOrthogonalInvariant",
+        "Dao.Learning.Neural.GenesisChainGeneralizations.orderKPlusOneOddParityBlind",
+        "Dao.Learning.Neural.GenesisChainGeneralizations.orderKMomentRecoversRotatedMultilinear",
+        "Dao.Learning.Neural.GenesisChainGeneralizations.orderTwoMomentNonZeroOnConstantRepeated",
+        "Dao.Learning.Neural.GenesisChainGeneralizations.rotatedOrderDRecoveryWithLeCamFloor"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "mathlib"
     }
   ]
 }

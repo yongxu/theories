@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `356`
-- Axiom tiers: `238` strict `#[]`, `0` legacy `.injEq` exempt, `97` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `93` `spine`, `243` `extension`, `12` `quarantined`, `8` `tooling`
+- Total `.lean` files under `formal/Dao/`: `360`
+- Axiom tiers: `240` strict `#[]`, `0` legacy `.injEq` exempt, `99` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `93` `spine`, `247` `extension`, `12` `quarantined`, `8` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `252` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `88`
@@ -84,6 +84,7 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Core.Communication.AdaptiveSerialSync`](Dao/Core/Communication/AdaptiveSerialSync.lean) | Adaptive Multi-Turn Interactive Dialogue Sync | `adaptiveSyncIffRecursiveReset` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Communication.CausalGraphOrigin`](Dao/Core/Communication/CausalGraphOrigin.lean) | Endogenous Induction of Causal Write Graphs and Observation Windows | `inducedWriteGraphExactMinIff`, `inducedWriteGraphCutIffNonInterference`, `passiveMonistWriteGraphNonUniqueWall`, `interiorBisimLargestAndPrefixBlind`, `oneStepObsNotImplyTwoStepPrefix`, `causalGraphOriginConcreteWitness` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.Completion`](Dao/Core/Communication/Completion.lean) | 水池的一周期 | `PoolCycle.upperBodyIffPoolBody` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.CrossModelResourceControl`](Dao/Core/Communication/CrossModelResourceControl.lean) | Cross-Model Resource/Time Dominance & Pre-Outcome Control-Policy Transport | `crossModelTimeEnvelopeTransfersBoxSafe` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.CrossModelTransfer`](Dao/Core/Communication/CrossModelTransfer.lean) | Cross-Model Claim Transfer, Lossy Face Seals & Non-Vacuous Resets | `twoWayTransferPreservesOpenFuture` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
@@ -262,6 +263,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Dynamics.FreeEnergyRecovery`](Dao/Analysis/Dynamics/FreeEnergyRecovery.lean) | How much can a sequence of exchanges undo? | `floorBound` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.LieAlgebraDynamics`](Dao/Analysis/Dynamics/LieAlgebraDynamics.lean) | Lie Algebra Commutants, Matrix Exponential Flows & `so(3)` | `infinitesimalMetricConserved` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.MetastabilityAndFlux`](Dao/Analysis/Dynamics/MetastabilityAndFlux.lean) | Discrete Metastable Escape & Flux Cauchy–Schwarz Floors | `metastableEscapeLowerBound` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.MultiScaleSpectralBlanket`](Dao/Analysis/Dynamics/MultiScaleSpectralBlanket.lean) | Multi-Cluster Hierarchical and Switching-Activity Spectral Blankets | `multiClusterEquivariantBlanketCondensation`, `twoScaleHierarchicalBlanketCondensation`, `switchingActivityBlanketVsSmearingDichotomy` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.NoetherConservation`](Dao/Analysis/Dynamics/NoetherConservation.lean) | Smooth Noether Conservation Theorem | `noetherFirstTheorem` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.PhaseResponse`](Dao/Analysis/Dynamics/PhaseResponse.lean) | What a bank of linear oscillators misses about a squared signal | `sameEnergyIff` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.RecentInput`](Dao/Analysis/Dynamics/RecentInput.lean) | Recovering the latest of two inputs from decaying sums | `decodableIff` | Mathlib 3-ax | — | extension | — |
@@ -342,6 +344,7 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
+| [`Dao.Learning.Discrete.OpenCompositionalGenesis`](Dao/Learning/Discrete/OpenCompositionalGenesis.lean) | Open Compositional Distinction Genesis Accounting | `openCompositionOriginDichotomy`, `dumbBlindCollisionMatchesAnyProposer`, `openCompositionalGenesisConcreteWitness` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Learning.Discrete.RelationalGenesis`](Dao/Learning/Discrete/RelationalGenesis.lean) | Discrete Residual, Attention and Slot Models | `pureChainDrainsVsResidualBusPreserves`, `boundedSlotsForceCollision` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 
 ### R2 Domains · Neural
@@ -354,6 +357,7 @@ that the header does not name one yet.
 | [`Dao.Learning.Neural.EoSConeProjection`](Dao/Learning/Neural/EoSConeProjection.lean) | Multi-Eigenvalue EoS Cone Projection and Mode-Selection LCP | `multiEosLcpIffConeProjection`, `multiEosLcpExistsUniqueOfSpd` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.EoSHypocoerciveTube`](Dao/Learning/Neural/EoSHypocoerciveTube.lean) | Multi-Eigenvalue EoS Hypocoercive Tube and Escape Wall | `multiEosDiscreteHypocoerciveContraction`, `multiEosCrossModeHardeningEscapeWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.GenesisChain`](Dao/Learning/Neural/GenesisChain.lean) | Unified Genesis Mechanism Chain: Symmetry Breaking, Spectral Discovery, and Cheeger Blanket Condensation | `symmetryBreakDrivesEquivariantBlanketCondensation`, `spectralDiscoveryToTrackingChain`, `tripleNoFreeGenesisWalls`, `genesisChainConcreteWitness` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.GenesisChainGeneralizations`](Dao/Learning/Neural/GenesisChainGeneralizations.lean) | Generalized Multilinear Moment Ladder: Arbitrary Order `k` and `O(d)` Rotation Invariance | `orderKMomentOrthogonalInvariant`, `orderKPlusOneOddParityBlind`, `orderKMomentRecoversRotatedMultilinear`, `orderTwoMomentNonZeroOnConstantRepeated`, `rotatedOrderDRecoveryWithLeCamFloor` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.NonlinearSpectralDiscovery`](Dao/Learning/Neural/NonlinearSpectralDiscovery.lean) | Rotation-Invariant Nonlinear Spectral Discovery and Finite-Sample Ladder Walls | `secondOrderSteinRotateLaw`, `secondOrderSteinBilinearOfIsotropic4`, `steinRank2OpOrthogonalInvariant`, `finiteSampleChebyshevNCrit`, `degreeDHypercubeLeCamSampleFloor`, `driftVelocityCadenceOutrunsGapMargin` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.ResidualAndNorm`](Dao/Learning/Neural/ResidualAndNorm.lean) | Residual Streams, RMSNorm, AdamW and Edge of Stability | `preRmsNormSphereInvariance`, `edgeOfStabilityInstabilityWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.ResidualReadout`](Dao/Learning/Neural/ResidualReadout.lean) | When can a preserved difference become visible? | `preservesDifferenceIffResidual`, `sameAllIffPeriod` | Mathlib 3-ax | — | extension | — |
