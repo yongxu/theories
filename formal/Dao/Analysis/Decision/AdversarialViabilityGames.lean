@@ -45,10 +45,12 @@ Answers two structural questions in two-player infinite-horizon games and repeat
    - `independentParallelRepetitionDecay`: per-round independent evasion bound `≤ 1 - p` yields
      `k`-round product bound `≤ (1 - p) ^ k`, and `(1 - p) ^ k` falls strictly below any `δ > 0`
      past a finite horizon threshold when `0 < p ≤ 1`.
-   - `chshLocalBoundVsCorrelatedBreak`: every deterministic product strategy in the CHSH game wins
-     at most `3` of `4` input pairs (average rate `≤ 3 / 4`, convex mixtures `≤ 3 / 4`, `k`
-     independent rounds `≤ (3 / 4) ^ k`), whereas an explicit no-signaling correlated response
-     distribution achieves win rate `1` on every round (`(3 / 4) ^ k < 1` for all `k ≥ 1`).
+   - `chshLocalBoundVsCorrelatedBreak` and `chshMixedLocalRateLeThreeFourths`: every deterministic
+     product strategy in the CHSH game wins at most `3` of `4` input pairs (average rate `≤ 3 / 4`,
+     `k` independent rounds `≤ (3 / 4) ^ k`), every finite convex mixture of product strategies
+     likewise has rate `≤ 3 / 4` (`chshMixedLocalRateLeThreeFourths`), whereas an explicit
+     no-signaling correlated response distribution (`prBoxValidNoSignaling`) achieves win rate `1`
+     on every round (`(3 / 4) ^ k < 1` for all `k ≥ 1`).
    - `correlatedRoundsBreakExponentialDecay` and `correlatedKRoundsBreakExponentialDecay`:
      explicit joint distributions with per-round marginal evasion `1 / 2` yet `k`-round joint
      evasion `1 / 2 > (1 / 2) ^ k` for all `k ≥ 2`.
