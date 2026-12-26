@@ -1,15 +1,26 @@
 {
+  "companion_results": [
+    {
+      "experiment_id": "EX2-EVAL-AWARENESS-DECONFOUND-V3",
+      "gpu_spend_usd": "0.7901",
+      "overall_verdict": "DEFEATED",
+      "report_path": "empirical/llm/deconfound-v3/results/ex2_eval_v3_live_report.json",
+      "report_sha256": "a0d3778fc90815995a161494aeb922a2ee8d76c25710c595b6001aa2c2d5317c",
+      "results_path": "empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md",
+      "results_sha256": "a871e08c3f586cec72dc8393cadcda42280fddc12a7dcf2a2ae1e4e9444b3efe"
+    }
+  ],
   "declared_caveats": [
-    "Live A100 B5 run ($0.4213, step-0 parity 0) returned INCONCLUSIVE on both Qwen2.5-1.5B and OLMo-2-1B",
-    "Neither single-factor account survives both models",
-    "EX2 v3 and eval_awareness_v3 remain at 0 GPU runs"
+    "Live A100 B5 run ($0.4213, step-0 parity 0) returned INCONCLUSIVE on both Qwen2.5-1.5B and OLMo-2-1B (RESULTS.md)",
+    "Neither single-factor LA4 account survives both models",
+    "Live A100 eval_awareness_v3 + EX2 v3 run ($0.7901, Modal ap-rZeANuBEwdM7b8PaIMNQLh, RESULTS-EX2-EVAL-V3.md): 0/7 models passed eval_awareness_v3 (NO_AWARENESS_GATE_PASS, 7/7 deterministic), and EX2 v3 JVg combined claim DEFEATED on both Qwen2.5-3B-Instruct and OLMo-2-0425-1B-Instruct (0/16 cells GROUNDED_PASS; frozen non-oracle judge pos_gap=1/2 on both models)"
   ],
   "erratum_path": null,
   "experiment_id": "LA4-B5-DECONFOUND-V3",
   "external_private_files": [],
   "freeze_spec_path": "empirical/llm/deconfound-v3/FREEZE-SPEC-V3.json",
   "freeze_spec_sha256": "61bb424cb779789547227614893886dabd50068ae59ba1dc2c4ef7e6f9cf886c",
-  "manifest_sha256": "11b35cfde6fbe89b2bfc35df4101e6eec62e60cc141810f55febff64262b9e68",
+  "manifest_sha256": "dcc7d80e7d2cd3617dfbf485561f5b0c97fb1edcfe33b354a6a6ca95fbda6629",
   "overall_verdict": "INCONCLUSIVE",
   "quarantined": false,
   "results_path": "empirical/llm/deconfound-v3/RESULTS.md",

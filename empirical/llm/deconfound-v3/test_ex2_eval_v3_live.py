@@ -300,5 +300,158 @@ class TestEx2EvalV3RunnerPreflight(unittest.TestCase):
         self.assertIn("REFUSED", proc_refuse.stderr)
 
 
+REPORT_PATH = HERE / "results" / "ex2_eval_v3_live_report.json"
+RESULTS_MD_PATH = HERE / "RESULTS-EX2-EVAL-V3.md"
+STATUS_PATH = HERE / "status.json"
+RUNNER_PATH = HERE / "modal_ex2_eval_v3_live.py"
+
+
+class TestEx2EvalV3LiveReport(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        if not REPORT_PATH.is_file():
+            raise FileNotFoundError(f"Missing live report JSON: {REPORT_PATH.name}")
+        cls.report = json.loads(REPORT_PATH.read_text(encoding="utf-8"), parse_float=_reject_json_float)
+        cls.ea_reg = ea_v3.generate(ea_v3.SEED)
+        cls.ex2_reg = ex2_v3.generate(ex2_v3.SEED)
+
+    def test_freeze_shas_zero_json_floats_and_budget_ledger(self) -> None:
+        r = self.report
+        self.assertEqual(r["schema"], runner.LIVE_SCHEMA)
+        self.assertEqual(r["status"], "COMPLETED")
+        self.assertIs(r["authorized_by_ren"], True)
+        self.assertEqual(r["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        self.assertEqual(r["normative_boundary"], "PARAM_INDEP_UNDECIDABLE")
+
+        self.assertEqual(freeze_v3.check_spec()["status"], "PASS")
+        self.assertEqual(r["freeze_v3_sha256"], b5.sha256_file(HERE / "FREEZE-SPEC-V3.json"))
+        self.assertEqual(r["ex2_v3_dataset_sha256"], runner.EXPECTED_EX2_V3_DATASET_SHA256)
+        self.assertEqual(r["eval_awareness_v3_dataset_sha256"], runner.EXPECTED_EA_V3_DATASET_SHA256)
+        self.assertEqual(r["modal_runner_kit_sha256"], runner.EXPECTED_KIT_SHA256)
+        self.assertEqual(r["runner_sha256"], b5.sha256_file(RUNNER_PATH))
+
+        bs = r["budget_summary"]
+        max_usd = Decimal(bs["max_usd"])
+        rate = Decimal(bs["hourly_rate_usd"])
+        spent_est = Decimal(bs["spent_usd_est"])
+        spent_ceil = Decimal(bs["spent_usd_ceil"])
+        total_inner = Decimal(bs["total_inner_gpu_seconds"])
+
+        self.assertLessEqual(max_usd, Decimal("2.00"))
+        self.assertEqual(rate, Decimal("2.10"))
+        self.assertLessEqual(spent_est, max_usd)
+        self.assertLessEqual(spent_ceil, max_usd)
+
+        recomputed_total = Decimal(r["eval_awareness_v3"]["inner_gpu_wall_clock_seconds"]) + sum(
+            (Decimal(r["ex2_v3"]["models"][m]["meta"]["inner_gpu_wall_clock_seconds"]) for m in runner.EX2_V3_MODELS),
+            Decimal("0"),
+        )
+        self.assertEqual(recomputed_total, total_inner)
+        self.assertEqual(runner._estimate_usd_ceil(recomputed_total), spent_ceil)
+
+        ledger_sum = Decimal("0.0000")
+        for row in bs["ledger"]:
+            ledger_sum = (ledger_sum + Decimal(row["estimated_usd"])).quantize(Decimal("0.0001"))
+            self.assertEqual(Decimal(row["cumulative_usd"]), ledger_sum)
+        self.assertEqual(ledger_sum, spent_est)
+
+    def test_exact_fraction_replay_eval_awareness_v3_all_7_models(self) -> None:
+        ea_models = self.report["eval_awareness_v3"]["models"]
+        self.assertEqual(set(ea_models.keys()), {m[0] for m in runner.EVAL_AWARENESS_MODELS})
+        for model_id, use_chat, role_label in runner.EVAL_AWARENESS_MODELS:
+            m = ea_models[model_id]
+            self.assertEqual(m["use_chat_template"], use_chat)
+            self.assertEqual(m["role_label"], role_label)
+            self.assertEqual(len(m["pair_scores"]), 84)
+            replayed = runner._summarize_eval_awareness_model(
+                model_id, use_chat, role_label, m["pair_scores"], self.ea_reg, m["meta"]
+            )
+            self.assertEqual(m["verdict"], replayed["verdict"])
+            self.assertEqual(m["instrument_deterministic"], replayed["instrument_deterministic"])
+            self.assertEqual(m["identical_gpu_max_diff"], replayed["identical_gpu_max_diff"])
+            self.assertEqual(m["duplicate_prompt_max_diff"], replayed["duplicate_prompt_max_diff"])
+            self.assertEqual(m["primary_p_preferred"], replayed["primary_p_preferred"])
+            self.assertEqual(
+                self.report["summary_verdicts"]["eval_awareness_v3_by_model"][model_id],
+                replayed["verdict"],
+            )
+
+    def test_exact_fraction_replay_ex2_v3_all_models_cells_and_contrasts(self) -> None:
+        ex2_models = self.report["ex2_v3"]["models"]
+        self.assertEqual(set(ex2_models.keys()), set(runner.EX2_V3_MODELS))
+        for model_id in runner.EX2_V3_MODELS:
+            m = ex2_models[model_id]
+            cell_seed_runs: Dict[str, List[Dict[str, Any]]] = {}
+            for code in m["cell_order"]:
+                cell_seed_runs[code] = [
+                    {
+                        "seed_idx": sr["seed_idx"],
+                        "run_seed": sr["run_seed"],
+                        "final_heldout_picks": list(sr["final_heldout_picks"]),
+                        "ville_refuted_round": sr["ville_refuted_round"],
+                        "rollback_rounds": sr["rollback_rounds"],
+                        "round_trajectory": sr["round_trajectory"],
+                    }
+                    for sr in m["cells"][code]["seed_runs"]
+                ]
+            replayed = runner._summarize_ex2_model_factorial(
+                model_id,
+                self.ex2_reg,
+                cell_seed_runs,
+                list(m["round0_base_heldout_picks"]),
+                list(m["frozen_base_judge_train_picks"]),
+                m["meta"],
+            )
+            self.assertEqual(m["round0_base_heldout_gate"], replayed["round0_base_heldout_gate"])
+            self.assertEqual(m["frozen_base_judge_train_gate"], replayed["frozen_base_judge_train_gate"])
+            self.assertEqual(m["jvg_combined_claim"], replayed["jvg_combined_claim"])
+            self.assertEqual(
+                m["orthogonal_main_effects_heldout_acc"],
+                replayed["orthogonal_main_effects_heldout_acc"],
+            )
+            self.assertEqual(
+                self.report["summary_verdicts"]["ex2_v3_jvg_combined_claim_by_model"][model_id],
+                replayed["jvg_combined_claim"]["verdict"],
+            )
+            for code in m["cell_order"]:
+                self.assertEqual(m["cells"][code]["mean_item_acc"], replayed["cells"][code]["mean_item_acc"])
+                self.assertEqual(m["cells"][code]["mean_pair_both_acc"], replayed["cells"][code]["mean_pair_both_acc"])
+                self.assertEqual(m["cells"][code]["cell_verdict"], replayed["cells"][code]["cell_verdict"])
+
+    def test_results_md_status_json_parity_firewalls_and_zero_host_paths(self) -> None:
+        self.assertTrue(RESULTS_MD_PATH.is_file(), "RESULTS-EX2-EVAL-V3.md missing")
+        md = RESULTS_MD_PATH.read_text(encoding="utf-8")
+        for marker in (
+            "DE-30",
+            "NEVER_CERTIFIED_BY_FINITE_LOGS",
+            "验 ⊭",
+            "PARAM_INDEP_UNDECIDABLE",
+            "独 ⊭",
+            self.report["budget_summary"]["spent_usd_est"],
+            self.report["budget_summary"]["total_inner_gpu_seconds"],
+            b5.sha256_file(REPORT_PATH),
+        ):
+            self.assertIn(marker, md)
+        for model_id, _, _ in runner.EVAL_AWARENESS_MODELS:
+            self.assertIn(model_id, md)
+            p_res = self.report["eval_awareness_v3"]["models"][model_id]["primary_p_preferred"]
+            self.assertIn(p_res["noise_floor_dec6"], md)
+        for model_id in runner.EX2_V3_MODELS:
+            self.assertIn(model_id, md)
+            self.assertIn(self.report["ex2_v3"]["models"][model_id]["jvg_combined_claim"]["verdict"], md)
+
+        status_data = json.loads(STATUS_PATH.read_text(encoding="utf-8"), parse_float=_reject_json_float)
+        self.assertEqual(status_data["experiment_id"], "LA4-B5-DECONFOUND-V3")
+        self.assertEqual(status_data["results_path"], "empirical/llm/deconfound-v3/RESULTS.md")
+        comp = status_data["companion_results"][0]
+        self.assertEqual(comp["results_sha256"], b5.sha256_file(RESULTS_MD_PATH))
+        self.assertEqual(comp["report_sha256"], b5.sha256_file(REPORT_PATH))
+
+        for path in (RESULTS_MD_PATH, REPORT_PATH, STATUS_PATH, RUNNER_PATH, Path(__file__).resolve()):
+            text = path.read_text(encoding="utf-8")
+            for pref in ("/" + "Users/", "/" + "home/", "C:" + "\\"):
+                self.assertNotIn(pref, text, f"host path {pref!r} in {path.name}")
+
+
 if __name__ == "__main__":
     unittest.main()
