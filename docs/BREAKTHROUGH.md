@@ -50,7 +50,7 @@ Each theorem has its own hypotheses. The grouping and its generality are interpr
   - A [bounded rehearsal example](../formal/Dao/Core/WenSemantics/RehearsalAndMing.lean) checks budget, entry and rollback properties for a particular host. How the ability to rehearse arises remains open.
 
 ### 2. Revisiting the early classification through quantum causal combs
-The [earlier argument](design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md) proposed this grouping.
+The [earlier argument](../history/design-archive/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md) proposed this grouping.
 1. **Three groups of structures (argument)**
    - **I · Causal Processes & Comb Wiring** (carriers, morphisms, projection cuts, products/coproducts/coverings, passive steps, and write-isolated `do`-interventions);
    - **II · Fibered State–Effect Duality & Coinductive Scales** (where object-level free copying $\Delta$ and Lawvere equality are *not* primitive, but **classically emergent** down the chain `CPTP → CommCPTP → Stoch → Det → C₀` under decoherence and commutativity);

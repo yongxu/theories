@@ -50,7 +50,7 @@ flowchart LR
   - [有限推演的具体样本](../formal/Dao/Core/WenSemantics/RehearsalAndMing.lean)验证在给定预算内进入、推演与回滚的若干性质。推演能力的形成仍待解释。
 
 ### 2. 以量子因果梳检视早期分类
-[早期推演](design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md)提出如下分组。
+[早期推演](../history/design-archive/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md)提出如下分组。
 1. **三组结构（论证）**
    - **I · 因果过程与梳基**（`域 · 化/映 · 境 · 合/分/覆 + 动 · 施`）；
    - **II · 纤维态–效对偶与余归纳标尺**（`同 · 非 · 凡 · 有 + 迭 · 量`，其中对象级可自由复制的对角 `Δ` 与笛卡尔等同并非宇宙最底层原初物，而是沿 `CPTP → CommCPTP → Stoch → Det → C₀` 在退相干与交换限制下**经典涌现**的结构）；
