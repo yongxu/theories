@@ -4,6 +4,8 @@ import Dao.Analysis.Probability.Recovery
 /-!
 # How much can a sequence of exchanges undo?
 
+**Main theorem.** `floorBound`: along `n` stationary-preserving steps whose Bayesian-recovery TV error is at least `δ` at each step, the total nonequilibrium free-energy drop is at least `n * θ * (2 * δ ^ 2)`.
+
 The old balance examples in Becoming/Entropy and physics/EntropyProduction
 distinguish the length of a history, the stock restored, and a positive loss floor.
 Here a fixed Gibbs reference makes that question quantitative. We account for the

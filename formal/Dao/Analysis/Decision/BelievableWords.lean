@@ -1,7 +1,10 @@
 import Dao.Analysis.Decision.InformationGap
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-/-! # How many words for an amount can still be believed
+/-!
+# How many words for an amount can still be believed
+
+**Main theorem.** `believableIff`: for positive miss share `d` and nonnegative push gain `g`, `N` believable interval words exist iff `g * (N * (N - 1)) < d`.
 
 A speaker knows a point `s` in `[0,1]`. A listener hears one word and answers with a number `a`.
 The speaker bears a share `d` of the listener's squared miss, and gains `g` for each unit by which

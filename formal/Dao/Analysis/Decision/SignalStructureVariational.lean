@@ -12,6 +12,8 @@ import Mathlib.Topology.Order.IntermediateValue
 /-!
 # Variational Laws for Signal Structure, Decoder Ledgers, and Channel Splitting
 
+**Main theorem.** `splitPaysIff`: a symmetric two-component split centred at the mean strictly lowers the squared-error free energy at inverse price `β > 0` iff `1 < 2 * β * distVar μ x`.
+
 Rank-1 Mathlib analysis module (`Dao.Analysis.Decision.SignalStructureVariational`) covering six
 families of exact variational and information-theoretic results:
 
@@ -76,7 +78,6 @@ families of exact variational and information-theoretic results:
    admissible readers, while coordinated identity signaling (also record-wise `AbsCont` admissible)
    achieves `(λ + γ) * log 2 < log 2`.
 
-Standard Mathlib axioms only (`[propext, Classical.choice, Quot.sound]`), zero `sorry`.
 -/
 
 namespace Dao.Analysis.Decision.SignalStructureVariational

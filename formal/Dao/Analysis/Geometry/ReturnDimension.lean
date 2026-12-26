@@ -6,6 +6,8 @@ import Mathlib.Tactic.Module
 /-!
 # When a return experiment selects three directions
 
+**Main theorem.** `dimension`: under the explicit `Steering` control premise, stability `ε`, and contrast gap `8 * (T.accept T.reset + ε) < 3 * T.accept T.keep`, the local direction space must have dimension `D = 3`.
+
 A device acts linearly on a local direction. The receiver may have kept a reference.
 We compare the receiver's acceptance of a uniform mixture of operations that erases
 every direction with acceptance of a fresh replacement. Stability of that comparison

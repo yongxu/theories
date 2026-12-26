@@ -4,6 +4,8 @@ import Dao.Analysis.Decision.SequentialDetection
 /-!
 # What does it cost to learn a rule one can already spell?
 
+**Main theorem.** `misreadingIsBounded`: cumulative expected KL misreading of a Bayes-mixture listener against any true rule `i` with positive prior weight never exceeds `-Real.log (w.w i)`.
+
 A speaker follows one fixed rule: what comes next, given everything so far. A listener can spell a
 finite family of rules and gives each a weight before the talk starts. At each step the listener
 expects the weighted mix, hears what comes, and re-weighs the rules by Bayes.

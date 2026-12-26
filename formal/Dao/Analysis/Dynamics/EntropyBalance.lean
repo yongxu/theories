@@ -3,6 +3,8 @@ import Dao.Analysis.Probability.Coding
 /-!
 # Finite classical entropy balance for a system and a bath
 
+**Main theorem.** `correctedProductionEqKL`: for a joint permutation of system and bath under bath support inclusion, entropy production plus initial mutual information equals the KL divergence from the final joint law to the product of final system and initial bath marginals.
+
 A permutation preserves joint Shannon entropy. The change in system entropy plus
 the bath flow can still be negative when the two systems start correlated.
 The correction is exactly the initial mutual information. The reference law in

@@ -3,6 +3,8 @@ import Dao.Analysis.Probability.Recovery
 /-!
 # Counting hypotheses after one observation
 
+**Main theorem.** `freeEnergyGapEqKl`: on any positive-mass observation under support inclusion, variational free energy exceeds exact surprisal by `klDiv q (posterior P y hy)`.
+
 Adapted from `FreeEnergyReals.lean` (archive/v1-final, generative-basis/lean/free-energy).
 We take a finite joint law, then specialize to a table of natural counts, each pair
 indexed once. All logarithms are natural. The objective concerns variational inference

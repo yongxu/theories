@@ -5,6 +5,8 @@ import Mathlib.Logic.Function.Iterate
 /-!
 # Which side of a reciprocal response survives?
 
+**Main theorem.** `settles`: every trajectory of the reduced nonnegative reciprocal-response profile enters and stays at `p.basin x` after finitely many steps.
+
 The nonnegative branch of the archived `zhigePush` from
 `OverlappingBoundaries.StoppingConflictDynamics` allows a reduction to
 one variable every two synchronous steps. This reduction works even when

@@ -14,6 +14,8 @@ import Mathlib.Tactic
 /-!
 # Finite Probability, Divergences, Donsker–Varadhan Duality & Observational Obstructions
 
+**Main theorem.** `klDivNonneg`: under support inclusion `AbsCont p q`, finite Kullback–Leibler divergence `klDiv p q` is nonnegative.
+
 Rank-1 Mathlib probability substrate over finite types:
 1. Finite probability laws (`FinDist`), Markov kernels (`FinKernel`), pushforwards (`pushMap`,
    `pushKernel`), total variation distance (`tvDist`), Dobrushin contraction, and data processing

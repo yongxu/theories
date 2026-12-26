@@ -11,7 +11,9 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Field-Theoretic Noether Theorems (`Dao.Analysis.Dynamics.FieldNoether`)
+# Field-Theoretic Noether Theorems
+
+**Main theorem.** `fieldNoetherFirstTheorem`: an exact infinitesimal field symmetry along a solution to the field Euler–Lagrange equations yields a divergence-free Noether current at every spacetime point.
 
 Proved inside this model over spacetime `Spacetime d := Fin d → ℝ` and multi-component fields
 `φ : Spacetime d → Fin m → ℝ` with coordinate partial derivative
@@ -57,7 +59,7 @@ Proved inside this model over spacetime `Spacetime d := Fin d → ℝ` and multi
      both infinitesimal and finite local gauge invariance `δA_μ = ∂_μ ε`.
 
 External assumptions & scope:
-- Rank-1 Mathlib module (`Dao.Analysis.Dynamics`), standard Mathlib axioms only (`0 sorryAx`).
+- Rank-1 Mathlib module (`Dao.Analysis.Dynamics`).
 - Does not claim any empirical physical system satisfies a given Lagrangian or gauge symmetry.
 -/
 

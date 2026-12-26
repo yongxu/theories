@@ -8,7 +8,9 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Linear Representations, Invariant Decoupling & Continuous-Time Flows (`Dao.Analysis.Dynamics.SymmetryFlowBridge`)
+# Linear Representations, Invariant Decoupling & Continuous-Time Flows
+
+**Main theorem.** `equivariantProjectionDecouplesDynamics`: any idempotent linear projection `P` commuting with `T` commutes with all iterates `T^[n]`, preserves both `range P` and `ker P`, and splits trajectories into their direct sum.
 
 Proved inside this model:
 1. **Linear Group Representations & Invariant Subspace Decoupling**:
@@ -38,7 +40,7 @@ Proved inside this model:
      and `p ≠ (0, 0)`, showing that commuting symmetry alone does not entail norm conservation.
 
 External assumptions & scope:
-- Rank-1 Mathlib module (`Dao.Analysis.Dynamics`), standard Mathlib axioms only (`0 sorryAx`).
+- Rank-1 Mathlib module (`Dao.Analysis.Dynamics`).
 - Does not claim that any empirical physical or software system realizes a given `LinearRep` or `SemiFlow`.
 -/
 

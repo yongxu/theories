@@ -4,6 +4,8 @@ import Dao.Analysis.Probability.RationalStochastic
 /-!
 # The sharp independence cost of one two-copy PBR table
 
+**Main theorem.** `sharp`: for overlap parameter `w ∈ [0, 1]` and output TV slack `ε ≥ 0`, the minimum achievable preparation TV distance from independence for the two-copy PBR table is `max 0 (w^2 / 4 - ε)`.
+
 For the two preparation labels `|0⟩`, `|+⟩`, the four probabilities of the
 Pusey–Barrett–Rudolph test are Hamming distances divided by four. We derive
 this target from the rays of CFP6. We vary the underlying *finite* state space and

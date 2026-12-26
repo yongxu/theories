@@ -3,6 +3,8 @@ import Mathlib.Data.Fintype.Prod
 /-!
 # A summary today, a question tomorrow, and one chance to look again
 
+**Main theorem.** `capacityIffCover`: a summary space `M` supports answering every question with one permitted probe iff `X` is covered by `M`-indexed groups each admitting a common probe plan.
+
 Every source in `X` may face every question in `Q`. The encoder sees the source
 before the question is chosen. The reader first sees the summary and `view q`,
 selects one permitted probe, then has the summary, full question and one reply.

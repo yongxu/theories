@@ -11,7 +11,9 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Symplectic Geometry, Poisson Brackets & Hamiltonian Flows (`Dao.Analysis.Dynamics.SymplecticPoisson`)
+# Symplectic Geometry, Poisson Brackets & Hamiltonian Flows
+
+**Main theorem.** `poissonBracketJacobi`: for `C²` observables on canonical phase space, the smooth Poisson bracket satisfies the Jacobi identity at `x`.
 
 Proved inside this module:
 1. **Canonical Symplectic Form & Symplectic Group**:
@@ -58,8 +60,7 @@ Proved inside this module:
      fails `IsHamiltonianMatrix`.
 
 External assumptions & scope:
-- Rank-1 Mathlib module (`Dao.Analysis.Dynamics`), standard Mathlib axioms only (`propext`,
-  `Classical.choice`, `Quot.sound`; zero `sorryAx`).
+- Rank-1 Mathlib module (`Dao.Analysis.Dynamics`).
 - Does not assert that any empirical system realizes a given Hamiltonian or damping law.
 -/
 

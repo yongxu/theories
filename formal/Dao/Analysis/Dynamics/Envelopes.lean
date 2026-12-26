@@ -6,7 +6,9 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
 /-!
-# Real Affine Time Envelopes & Geometric Storage Increments (`Dao.Analysis.Dynamics.Envelopes`)
+# Real Affine Time Envelopes & Geometric Storage Increments
+
+**Main theorem.** `affineEnvelopeRun`: an `n`-step process obeying `e (t + 1) s' ≤ ρ * e t s + δ` with `ρ ≥ 0` stays bounded by `ρ ^ n * e 0 (state 0) + δ * ∑ k < n, ρ ^ k`.
 
 Proved inside this model:
 - `affineEnvelopeRun` and `geometricEnvelopeRun`: closed-form real upper bounds
@@ -14,10 +16,9 @@ Proved inside this model:
 - `geometricUniformIncrement`: ratio `q > 1` on `v ≥ base > 0` yields a positive uniform additive
   increment `δ = (q - 1) * base` that crosses any real bound in finitely many steps.
 
-External assumptions & scope (DE-30):
+Scope:
 - Merges the former micro-shards `AffineEnvelope.lean` and `GeometricIncrement.lean` into a single
   acyclic leaf imported by both `Geometry.WillemsDissipative` and `Dynamics.*`.
-- Standard Mathlib real axioms only (`0 sorryAx`).
 
 Contract:
 - Domain-free Rank-1 substrate (`Dao.Analysis.Dynamics`); zero upper-rank imports.

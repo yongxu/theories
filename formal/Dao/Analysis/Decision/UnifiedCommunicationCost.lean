@@ -4,7 +4,9 @@ import Dao.Analysis.Decision.BelievableWords
 import Dao.Analysis.Decision.InformationGap
 
 /-!
-# Three communication cost bounds (`Dao.Analysis.Decision.UnifiedCommunicationCost`)
+# Three communication cost bounds
+
+**Main theorem.** `compositionalExactChannelLossBound`: pairs zero-gap single-step loss decomposition with a compositional spelling prior whose cumulative expected surprise stays bounded by cumulative undecided loss plus `length * Real.log (2 * R)`.
 
 Puts results of four modules side by side in three theorems, with one example. The parts of each
 theorem are separate statements; no single law covers them, whatever the module name suggests:
@@ -31,7 +33,6 @@ theorem are separate statements; no single law covers them, whatever the module 
    in the listener's class gives `true` the same probability `ε` with `0 < ε < 1`. Then cumulative
    misreading is `n * (-Real.log ε)` and eventually exceeds any fixed bound.
 
-Standard Mathlib axioms only (`[propext, Classical.choice, Quot.sound]`), zero `sorry`.
 -/
 
 namespace Dao.Analysis.Decision.UnifiedCommunicationCost

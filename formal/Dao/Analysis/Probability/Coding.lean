@@ -4,6 +4,8 @@ import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 /-!
 # Finite entropy and coding with side information
 
+**Main theorem.** `fanoInequality`: for a finite joint distribution with `2 ≤ card X` and any deterministic decoder `dec : Y → X`, conditional entropy is bounded by binary entropy of the error probability plus `error * log (card X - 1)`.
+
 All logarithms are natural. The coding bounds concern a single deterministic encoding
 and decoding step. The side information is available to the decoder.
 -/

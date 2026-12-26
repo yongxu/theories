@@ -7,8 +7,9 @@ import Mathlib.Tactic
 /-!
 # Rational Stochastic Slice, Independent Tensor Separation & Bayesian Recovery
 
-Rank-1 Mathlib stochastic substrate (`0 sorryAx`, standard axioms `[propext, Classical.choice,
-Quot.sound]` only, domain-free) formalizing the exact-rational finite stochastic slice (`F5`) and
+**Main theorem.** `ratBayesRecoverSound`: the exact rational Bayesian reverse kernel satisfies the joint Bayes identity, fixes the prior law, and contracts total variation with the real divergence layer.
+
+Domain-free stochastic substrate formalizing the exact-rational finite stochastic slice (`F5`) and
 its soundness homomorphism into `Probability.Divergences`:
 
 1. **Strict Separation of Convex Mixing and Independent Tensor Products (`convexMixDist`,

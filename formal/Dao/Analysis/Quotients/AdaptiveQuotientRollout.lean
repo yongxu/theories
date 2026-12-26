@@ -6,10 +6,12 @@ import Mathlib.Tactic
 /-!
 # Adaptive, Time-Varying & History-Dependent Quotient Rollouts
 
+**Main theorem.** `epsQuotientAdaptiveHistoryTvBound`: under an `ε`-approximate quotient, any history-dependent deterministic macro policy keeps full `T`-step trajectory TV distance at most `T * ε`.
+
 Rank-1 extension of `Quotients.QuantitativeLift` and `Probability.RationalStochastic`
 closing Class 5 (`T * ε` finite stochastic rollout bounds) from fixed repeated actions `a` to
 time-varying open-loop sequences, deterministic/stochastic Markov feedback policies, and
-history-dependent adaptive macro policies (`0 sorryAx`, standard Mathlib axioms only):
+history-dependent adaptive macro policies:
 
 1. **Open-Loop Time-Varying Action Sequences (`rolloutActionSeq`, `epsQuotientActionSeqTvBound`):**
    Lifts `IsEpsApproxQuotient q K KBar ε` to any finite action sequence `as : List Act` with

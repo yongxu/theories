@@ -9,8 +9,9 @@ import Mathlib.Tactic
 /-!
 # Exact `ℚ(√2, i)` Quantum Slice, Measurement Back-Action & Commutant Isolation
 
-Rank-1 Mathlib exact-algebraic quantum substrate (`0 sorryAx`, standard axioms `[propext,
-Classical.choice, Quot.sound]` only, domain-free) formalizing Wave 2 (`F6`) with zero floating-point
+**Main theorem.** `bellChshExactTwoRootTwo`: the exact `ℚ(√2, i)` Bell–CHSH trace evaluates to `2√2` in both `QRoot2I` and `ℂ`, strictly exceeding `2`.
+
+Domain-free exact-algebraic quantum substrate formalizing Wave 2 (`F6`) with zero floating-point
 approximation:
 
 1. **Exact Quadratic-Complex Field `QRoot2I` (`ℚ(√2, i)`) & Exact Matrices `QMat n`:**

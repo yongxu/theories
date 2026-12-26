@@ -9,6 +9,8 @@ import Mathlib.Tactic.Ring
 /-!
 # What a bank of linear oscillators misses about a squared signal
 
+**Main theorem.** `sameEnergyIff`: driving the oscillator at frequency `m` by the square of three tones `n, n+m, n+2m` yields the same final energy iff `cos (a - 2 * b + c)` agrees.
+
 Time is measured in radians of a 1 Hz clock. Each undamped oscillator starts
 at rest at zero. The sources are prescribed and receive no back reaction.
 For unit tones at integer frequencies n, n+m, n+2m with 0 < m < n,

@@ -4,6 +4,8 @@ import Dao.Analysis.Decision.ActionValue
 /-!
 # Noisy readings and actual completion on the integer line
 
+**Main theorem.** `optimum`: the maximum exact-completion probability over all control strategies equals `(1 + tvDist (P false) (P true)) / 2`.
+
 The observation schedule is fixed in advance. The channel may have memory:
 its input is the entire vector at the sampled ticks, and its output is any
 finite report. No assumption of independent noise is needed. At tick 2k+1

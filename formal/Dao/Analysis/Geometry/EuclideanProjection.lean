@@ -13,7 +13,9 @@ import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic
 
 /-!
-# Finite-Dimensional Euclidean Projections, Welch Bound & Bessel Decay (`Dao.Analysis.Geometry.EuclideanProjection`)
+# Finite-Dimensional Euclidean Projections, Welch Bound & Bessel Decay
+
+**Main theorem.** `welchFrameLowerBound`: any `M > d` unit vectors in `Fin d → ℝ` satisfy the Welch lower bound on summed squared inner products and contain a distinct pair meeting the coherence floor.
 
 Proved inside this model:
 - Explicit Euclidean inner product `eucDot`, norm `eucNorm`, orthogonal projections, and
@@ -23,10 +25,9 @@ Proved inside this model:
 - `besselEqualInnerProductDecay`: Euclidean
   Bessel bound and `1 / √K` decay over `Fin d → ℝ`.
 
-External assumptions & scope (DE-30):
+Scope:
 - Split from the former `Operational.lean` (§5). Physical spacetime and quantum-channel readings are
   informal interpretations outside the Lean types.
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
 - Domain-free Rank-1 substrate (`Dao.Analysis.Geometry`).

@@ -5,6 +5,8 @@ import Mathlib.Order.UpperLower.Basic
 /-!
 # Comparing two laws when only an order on outcomes is fixed
 
+**Main theorem.** `expectLeIff`: every monotone real evaluation has weakly larger expectation under `ν` than under `μ` iff every upper set carries weakly larger probability mass under `ν`.
+
 We use the same evaluation on the two laws but need not agree on its scale
 or on how to compare incomparable outcomes. An upper set is an event that
 persists under improvement. Its probability loss witnesses the worst loss

@@ -6,6 +6,8 @@ import Dao.Analysis.Probability.Recovery
 /-!
 # Which future choices survive a finite message channel?
 
+**Main theorem.** `gapZeroIffTickets`: the expected target information gap vanishes iff every binary sure-vs-outcome ticket menu suffers zero loss through the message channel.
+
 Fix a prior `μ` on sources. Given `x`, sample a target from `P x` and a message
 from `K x` independently. The target information lost in replacing the source
 by the message is the mean KL from source law to message posterior, in nats.

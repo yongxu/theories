@@ -5,7 +5,7 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
 
 /-!
-# Discrete Metastable Escape & Flux Cauchy–Schwarz Floors (`Dao.Analysis.Dynamics.MetastabilityAndFlux`)
+# Discrete Metastable Escape & Flux Cauchy–Schwarz Floors
 
 Proved inside this model:
 **Main theorem.** `metastableEscapeLowerBound`: take a birth-death chain on `{0, ..., N}` with lazy
@@ -22,10 +22,9 @@ between `2 * exp (β * ΔV)` and `2 * N² * exp (β * ΔV)` for `β ≥ 0`.
 - `linearSlackWindowSeparation` (compat alias `threeRazorDissipativeSeparation`): explicit
   parameter separation between linear-slack regimes.
 
-External assumptions & scope (DE-30):
+Scope:
 - Split from the former `Dynamics.lean` (§6). Thermodynamic names are informal analogies for the
   finite-graph algebraic inequalities proved here.
-- Standard Mathlib axioms only (`0 sorryAx`).
 
 Contract:
 - Domain-free Rank-1 substrate (`Dao.Analysis.Dynamics`).

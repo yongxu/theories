@@ -6,9 +6,11 @@ import Mathlib.Analysis.LocallyConvex.WithSeminorms
 /-!
 # Finite comparison of experiments
 
+**Main theorem.** `dominatesIff`: experiment `P` dominates `Q` for every decision rule and utility iff `Q` factors as `compKernel P K` for some garbling kernel `K`.
+
 The comparison theorem through `dominatesIff` is ported from
 `archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean`
-(3bef2bb5e6, through `blackwell_equivalence_iff`). It now uses the same
+(through `blackwell_equivalence_iff`). It now uses the same
 `FinKernel` as `Dao.Analysis.Decision.ActionValue`. Outcomes may be randomized.
 The comparison is simultaneous in every state for each rule and utility.
 No prior or particular utility is fixed.

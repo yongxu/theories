@@ -9,6 +9,8 @@ import Mathlib.Tactic.Ring
 /-!
 # How many events can be distinguished by sending and receiving?
 
+**Main theorem.** `capacity`: in the flat propagation model on real inner product space `V`, `m` events admit full pairwise send/receive subset separation iff `m ≤ finrank ℝ V + 1`.
+
 Keep the same events for all tests. For each subset, one test event must be
 able to receive from exactly that subset, and another to send to exactly it.
 The tests use pairwise reachability. They impose no simultaneous routing
