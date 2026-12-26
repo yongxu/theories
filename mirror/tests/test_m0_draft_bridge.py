@@ -18,7 +18,7 @@ from mirror.m0_draft_bridge import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-BRIDGE_PATH = Path(REPO_ROOT, "mirror", "m0_draft_bridge.py")
+BRIDGE_PATH = Path(REPO_ROOT, "mirror", "wen", "m0_draft_bridge.py")
 TEST_PATH = Path(__file__).resolve()
 REAL_RECEIPT_PATH = Path(
     REPO_ROOT,

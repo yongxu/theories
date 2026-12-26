@@ -45,7 +45,7 @@ from mirror.structured_extractors import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-EXTRACTOR_PATH = REPO_ROOT / "mirror" / "structured_extractors.py"
+EXTRACTOR_DIR = REPO_ROOT / "mirror" / "guards" / "structured_extractors"
 
 
 def _git(repo: Path, *args: str) -> str:
@@ -134,34 +134,37 @@ def _valid_meta_proposal() -> dict[str, object]:
 
 class TestStaticHygiene(unittest.TestCase):
     def test_zero_bare_asserts_floats_and_history_imports(self) -> None:
-        src = EXTRACTOR_PATH.read_text(encoding="utf-8")
-        tree = ast.parse(src, filename=str(EXTRACTOR_PATH))
-        asserts = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)]
-        self.assertEqual(asserts, [], msg=f"Bare asserts forbidden: {asserts}")
+        paths = sorted(EXTRACTOR_DIR.glob("*.py"))
+        self.assertTrue(paths)
+        for path in paths:
+            src = path.read_text(encoding="utf-8")
+            tree = ast.parse(src, filename=str(path))
+            asserts = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)]
+            self.assertEqual(asserts, [], msg=f"Bare asserts forbidden in {path.name}: {asserts}")
 
-        floats = [
-            n.lineno
-            for n in ast.walk(tree)
-            if isinstance(n, ast.Constant) and isinstance(n.value, float)
-        ]
-        self.assertEqual(floats, [], msg=f"Float literals forbidden: {floats}")
+            floats = [
+                n.lineno
+                for n in ast.walk(tree)
+                if isinstance(n, ast.Constant) and isinstance(n.value, float)
+            ]
+            self.assertEqual(floats, [], msg=f"Float literals forbidden in {path.name}: {floats}")
 
-        float_calls = [
-            n.lineno
-            for n in ast.walk(tree)
-            if isinstance(n, ast.Call)
-            and isinstance(n.func, ast.Name)
-            and n.func.id == "float"
-        ]
-        self.assertEqual(float_calls, [], msg=f"float() calls forbidden: {float_calls}")
+            float_calls = [
+                n.lineno
+                for n in ast.walk(tree)
+                if isinstance(n, ast.Call)
+                and isinstance(n.func, ast.Name)
+                and n.func.id == "float"
+            ]
+            self.assertEqual(float_calls, [], msg=f"float() calls forbidden in {path.name}: {float_calls}")
 
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                for alias in node.names:
-                    self.assertFalse(alias.name.startswith("history"))
-            elif isinstance(node, ast.ImportFrom):
-                mod = node.module or ""
-                self.assertFalse(mod.startswith("history"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    for alias in node.names:
+                        self.assertFalse(alias.name.startswith("history"))
+                elif isinstance(node, ast.ImportFrom):
+                    mod = node.module or ""
+                    self.assertFalse(mod.startswith("history"))
 
     def test_evidence_standing_includes_observed_artifact(self) -> None:
         self.assertEqual(EvidenceStanding.OBSERVED_ARTIFACT.value, "observed_artifact")

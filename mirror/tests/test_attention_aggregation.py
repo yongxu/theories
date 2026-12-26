@@ -529,7 +529,7 @@ class TestAttentionAggregationInvariants(unittest.TestCase):
         self.assertIn("free_prose=False", rendered)
 
     def test_module_static_discipline_zero_floats_zero_asserts_zero_history_imports(self) -> None:
-        src_path = Path(__file__).resolve().parent.parent / "attention_aggregation.py"
+        src_path = Path(__file__).resolve().parent.parent / "guards" / "attention_aggregation.py"
         tree = ast.parse(src_path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             self.assertNotIsInstance(node, ast.Assert, "Bare assert forbidden under python3 -B -O")

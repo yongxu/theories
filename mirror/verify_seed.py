@@ -26,7 +26,7 @@ import sys
 import time
 from typing import Any, Callable, Sequence
 
-from . import second_checker
+from mirror.verifiers import second_checker
 
 SEED_VERIFY_SCHEMA = "seeing-the-way-seed-verify/v1"
 

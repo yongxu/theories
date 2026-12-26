@@ -12,7 +12,7 @@ from pathlib import Path
 import sys
 from typing import Any, BinaryIO
 
-from .mirror_core import (
+from mirror.legacy.mirror_core import (
     CERTIFICATION_FIREWALL,
     NORMATIVE_FIREWALL,
     VALID_ACTION_POLARITIES,
@@ -30,25 +30,25 @@ from .mirror_core import (
     propose_unmapped_edge_candidate,
     verify_sketch_proposals,
 )
-from .action_boundary_gate import format_action_boundary_card
-from .attention_aggregation import (
+from mirror.guards.action_boundary_gate import format_action_boundary_card
+from mirror.guards.attention_aggregation import (
     evaluate_attention_payload,
     format_attention_report,
 )
-from .contracts import loads_strict_json
-from .collab_lighthouse import CollabThresholds, evaluate_git_history, format_report as format_collab_report
-from .m0_draft_bridge import draft_m0_quad
-from .meta_revision_guard import (
+from mirror.contracts import loads_strict_json
+from mirror.guards.collab_lighthouse import CollabThresholds, evaluate_git_history, format_report as format_collab_report
+from mirror.wen.m0_draft_bridge import draft_m0_quad
+from mirror.guards.meta_revision_guard import (
     evaluate_meta_revision_proposal,
     format_meta_revision_report,
 )
-from .prw_phi import (
+from mirror.calculators.prw_phi import (
     DEFAULT_PRW_PHI_LEDGER,
     adjudicate_prw_phi_ledger,
     format_prw_phi_status_text,
 )
-from .reversible_undo_verifier import format_undo_verification_card
-from .tool_requests import (
+from mirror.guards.reversible_undo_verifier import format_undo_verification_card
+from mirror.tool_requests import (
     ACTION_FIELDS,
     ACTION_OR_PROSE_FIELDS,
     CITE_FIELDS,
@@ -62,8 +62,8 @@ from .tool_requests import (
     input_schema,
     run_undo_request,
 )
-from .wen_workbench import VALID_WORKBENCH_PRESETS, wen_check_preset, wen_cover_check
-from .structured_extractors import (
+from mirror.wen.workbench import VALID_WORKBENCH_PRESETS, wen_check_preset, wen_cover_check
+from mirror.guards.structured_extractors import (
     extract_agent_trace,
     extract_ci_receipt,
     extract_git_diff,

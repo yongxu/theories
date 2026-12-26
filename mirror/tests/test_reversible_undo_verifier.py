@@ -23,7 +23,7 @@ from mirror.reversible_undo_verifier import (
 import mirror.reversible_undo_verifier as verifier
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-VERIFIER_MODULE_PATH = REPO_ROOT / "mirror" / "reversible_undo_verifier.py"
+VERIFIER_MODULE_PATH = REPO_ROOT / "mirror" / "guards" / "reversible_undo_verifier" / "__init__.py"
 TEST_MODULE_PATH = Path(__file__).resolve()
 
 

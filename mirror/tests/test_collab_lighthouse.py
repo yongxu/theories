@@ -77,7 +77,7 @@ def _contains_float(value: object) -> bool:
 class TestCodeHygieneAndThresholds(unittest.TestCase):
     def test_ast_zero_floats_and_zero_bare_asserts(self) -> None:
         targets = (
-            REPO_ROOT / "mirror" / "collab_lighthouse.py",
+            REPO_ROOT / "mirror" / "guards" / "collab_lighthouse.py",
             Path(__file__).resolve(),
         )
         for path in targets:
