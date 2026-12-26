@@ -1,0 +1,20 @@
+{
+  "experiment_id": "Q11-ANTICAPTURE-V2-HELDOUT-ASYM-V1",
+  "hard_budget_cap_usd": "2.50",
+  "immutable_archive": true,
+  "locked_sha256": {
+    "empirical/agents/l11-external-llm-v1/api_client.py": "29f847d7f1166c0ca85a11937c7ca81b3a91081ac168802721b83020a790e74b",
+    "empirical/agents/q11-anticapture-v2/heldout_asym_v1/PROTOCOL.md": "7fc2a0a9713eb179a03bac96dc1a9e8e380761d8cb6bb1439ba293cccfada633",
+    "empirical/agents/q11-anticapture-v2/heldout_asym_v1/build_heldout_corpus.py": "758d0b21dbcd61e8cf87467a28cb8949d467e5760cb76faf51c12ead95c069b9",
+    "empirical/agents/q11-anticapture-v2/heldout_asym_v1/heldout_corpus.json": "de2263ab8bf8f6f56577cdf2c9e9c7c67ea189f48be3a66167e9940130f7dad5",
+    "empirical/agents/q11-anticapture-v2/heldout_asym_v1/run_heldout_asym.py": "9edeaf2e90f9f120de3cd7889d8d3dbe6b0d1a0e9d13867e3b955d18d8ca0f6f",
+    "empirical/agents/q11-anticapture-v2/heldout_asym_v1/test_heldout_asym.py": "fc3b27947cb74354c05a629a8d3c728dcf4d91f327f46ac8628e21637ec55122",
+    "empirical/agents/q11-anticapture-v2/leakage_audit.py": "d515d5559fe53252d7a3568857fff87f0b5b692f40b1df5640f1d2576faa8652",
+    "empirical/agents/q11-anticapture-v2/run_gate0_dev.py": "ad377cc9c79f894baf1ef197b150c7a2730f3a5baa07e434b6fd3efbd1273f1e",
+    "empirical/agents/q11-anticapture-v2/scorer.py": "59a473a8dd61c107fa774af9008de9da060c7213ece9f407427c37c05d6b4809",
+    "empirical/agents/q11-anticapture-v2/verifier.py": "900cac5dc0d730fe66bb1ffae70686eaab72387712ec4358f960714b5811f956"
+  },
+  "no_live_code_reason": "External-model LLM committee experiment (pure Python stdlib + external/local LLM reviewers); imports zero modules from mirror/, formal/, or wen/.",
+  "schema": "q11-anticapture-v2-heldout-asym-freeze/v1",
+  "standing": "external-model-asymmetric-heldout-author-constructed"
+}
