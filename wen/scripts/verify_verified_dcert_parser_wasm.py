@@ -11,7 +11,8 @@ unsorted/duplicate taint sets, arity > 256, bad role > 7, unknown tags) across 3
      including full 64 KiB linear-memory framing and zero-write verification on rejection;
   2. `#[]` zero-axiom Lean 4 specification `Dao.Alignment.Runtime.DcertWasmParser.parseDcertSpec`
      via `lean --run`;
-  3. Pure-Python 3rd referee `wen/referee-py/dcert_referee.py` (`decode_dcert`).
+  3. Standalone independent pure-Python 3 reference decoder (`struct` + CPython strict
+     UTF-8 decoder + `hashlib.sha256`, zero dependency on `history/`).
 
 Pure Python 3 standard library only. Zero floats, zero bare `assert` statements,
 zero semicolons, <= 100 columns, and zero host-path leaks in JSON outputs.
@@ -35,11 +36,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 if str(REPO_ROOT / "wen" / "scripts") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "wen" / "scripts"))
-if str(REPO_ROOT / "wen" / "referee-py") not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT / "wen" / "referee-py"))
 
 import emit_verified_dcert_parser_wasm as emitter  # noqa: E402
-import dcert_referee as referee  # noqa: E402
 
 
 HOST_MJS_PATH = REPO_ROOT / "wen" / "runtime" / "daoli_host.mjs"
@@ -597,33 +595,220 @@ def _run_lean_spec(
         return parsed
 
 
+class _PyDecodeError(Exception):
+    pass
+
+
+class _PyReader:
+    """Standalone byte-slice cursor mirroring the canonical DCERT v1 wire format."""
+
+    def __init__(self, buf: bytes) -> None:
+        self.buf = buf
+        self.pos = 0
+
+    def remaining(self) -> int:
+        return len(self.buf) - self.pos
+
+    def read_u8(self) -> int:
+        if self.pos >= len(self.buf):
+            raise _PyDecodeError("eof_u8")
+        v = self.buf[self.pos]
+        self.pos += 1
+        return v
+
+    def read_u32(self) -> int:
+        if self.pos + 4 > len(self.buf):
+            raise _PyDecodeError("eof_u32")
+        v = struct.unpack_from("<I", self.buf, self.pos)[0]
+        self.pos += 4
+        return int(v)
+
+    def read_u64(self) -> int:
+        if self.pos + 8 > len(self.buf):
+            raise _PyDecodeError("eof_u64")
+        v = struct.unpack_from("<Q", self.buf, self.pos)[0]
+        self.pos += 8
+        return int(v)
+
+    def read_bool(self) -> bool:
+        b = self.read_u8()
+        if b not in (0, 1):
+            raise _PyDecodeError("bad_bool")
+        return b == 1
+
+    def read_arity(self) -> int:
+        v = self.read_u32()
+        if v > 256:
+            raise _PyDecodeError("arity_gt_256")
+        return v
+
+    def read_str(self) -> str:
+        slen = self.read_u32()
+        if slen > self.remaining():
+            raise _PyDecodeError("eof_str")
+        chunk = self.buf[self.pos : self.pos + slen]
+        self.pos += slen
+        try:
+            return chunk.decode("utf-8", errors="strict")
+        except UnicodeDecodeError as exc:
+            raise _PyDecodeError("bad_utf8") from exc
+
+
+def _py_skip_taint_set(r: _PyReader) -> None:
+    cnt = r.read_u32()
+    if cnt * 4 > r.remaining():
+        raise _PyDecodeError("eof_taint_set")
+    prev: int | None = None
+    for _ in range(cnt):
+        x = r.read_u32()
+        if prev is not None and x <= prev:
+            raise _PyDecodeError("unsorted_taint_set")
+        prev = x
+
+
+def _py_skip_taint(r: _PyReader) -> None:
+    st = r.read_u8()
+    if st not in (1, 2, 3, 4):
+        raise _PyDecodeError("bad_stratum")
+    _py_skip_taint_set(r)
+    _py_skip_taint_set(r)
+
+
+def _py_skip_level(r: _PyReader) -> None:
+    pending = 1
+    while pending > 0:
+        pending -= 1
+        tag = r.read_u8()
+        if tag == 0:
+            continue
+        if tag == 1:
+            pending += 1
+        elif tag in (2, 3):
+            pending += 2
+        elif tag == 4:
+            r.read_u32()
+        else:
+            raise _PyDecodeError("bad_level_tag")
+
+
+def _py_skip_constraints(r: _PyReader) -> None:
+    cnt = r.read_u32()
+    if cnt > r.remaining():
+        raise _PyDecodeError("eof_constraints")
+    for _ in range(cnt):
+        r.read_u32()
+        _py_skip_level(r)
+
+
+def _py_skip_term(r: _PyReader) -> None:
+    pending = 1
+    while pending > 0:
+        pending -= 1
+        tag = r.read_u8()
+        if tag == 0:
+            _py_skip_level(r)
+        elif tag == 1:
+            r.read_u32()
+        elif tag == 2:
+            r.read_u32()
+            lvl_cnt = r.read_u32()
+            if lvl_cnt > r.remaining():
+                raise _PyDecodeError("eof_const_lvls")
+            for _ in range(lvl_cnt):
+                _py_skip_level(r)
+            eff_cnt = r.read_u32()
+            if eff_cnt > r.remaining():
+                raise _PyDecodeError("eof_const_effs")
+            for _ in range(eff_cnt):
+                _py_skip_taint(r)
+        elif tag in (3, 4):
+            role = r.read_u8()
+            if role > 7:
+                raise _PyDecodeError("bad_role")
+            _py_skip_taint(r)
+            _py_skip_taint(r)
+            pending += 2
+        elif tag == 5:
+            pending += 2
+        elif tag == 6:
+            pending += 3
+        else:
+            raise _PyDecodeError("bad_term_tag")
+
+
 def _run_python_referee(raw: bytes, in_ptr: int) -> dict[str, int] | None:
-    try:
-        bundle, _ = referee.decode_dcert(raw, referee.KernelBudget())
-    except referee.KernelError:
+    """Independent pure-Python reference decoder (including SHA-256 trailer check)."""
+    if len(raw) < 50 or len(raw) > 32768 or in_ptr + len(raw) > 32768:
         return None
-    def_c = 0
-    thm_c = 0
-    ind_c = 0
-    off_c = 0
-    rd_c = 0
-    for d in bundle.decls:
-        if isinstance(d, referee.DeclDef):
-            def_c += 1
-        elif isinstance(d, referee.DeclThm):
-            thm_c += 1
-        elif isinstance(d, referee.DeclInductive):
-            ind_c += 1
-        elif isinstance(d, referee.DeclOffer):
-            off_c += 1
-        elif isinstance(d, referee.DeclReading):
-            rd_c += 1
+    if raw[:6] != b"DCERT\x01":
+        return None
     payload_bytes = len(raw) - 32
+    payload = raw[:payload_bytes]
+    if hashlib.sha256(payload).digest() != raw[payload_bytes:]:
+        return None
+    r = _PyReader(payload[6:])
+    try:
+        version = r.read_u32()
+        if version != 1:
+            return None
+        root_id = r.read_u32()
+        decl_count = r.read_u32()
+        def_c = 0
+        thm_c = 0
+        ind_c = 0
+        off_c = 0
+        rd_c = 0
+        for _ in range(decl_count):
+            tag = r.read_u8()
+            r.read_u32()
+            r.read_str()
+            if tag == 4:
+                r.read_str()
+                r.read_bool()
+                off_c += 1
+            elif tag == 5:
+                r.read_str()
+                rd_c += 1
+            elif tag in (1, 2, 3):
+                r.read_arity()
+                r.read_arity()
+                _py_skip_taint(r)
+                if tag == 1:
+                    r.read_bool()
+                    r.read_bool()
+                    _py_skip_constraints(r)
+                    _py_skip_term(r)
+                    _py_skip_term(r)
+                    def_c += 1
+                elif tag == 2:
+                    r.read_bool()
+                    _py_skip_constraints(r)
+                    _py_skip_term(r)
+                    _py_skip_term(r)
+                    thm_c += 1
+                else:
+                    r.read_arity()
+                    r.read_u64()
+                    r.read_str()
+                    _py_skip_constraints(r)
+                    _py_skip_term(r)
+                    ctor_cnt = r.read_arity()
+                    for _ in range(ctor_cnt):
+                        r.read_u32()
+                        r.read_str()
+                        _py_skip_term(r)
+                    ind_c += 1
+            else:
+                return None
+        if r.remaining() != 0:
+            return None
+    except _PyDecodeError:
+        return None
     return {
-        "version": 1,
-        "root_id": int(bundle.root_id),
-        "decl_count": int(len(bundle.decls)),
-        "payload_bytes": int(payload_bytes),
+        "version": version,
+        "root_id": root_id,
+        "decl_count": decl_count,
+        "payload_bytes": payload_bytes,
         "trailer_offset": int(in_ptr + payload_bytes),
         "def_count": def_c,
         "thm_count": thm_c,
@@ -722,9 +907,9 @@ def run_differential_verification(
     return {
         "ok": len(mismatches) == 0,
         "engines": (
-            ["node_v8_wasm", "lean_parseDcertSpec", "python_dcert_referee"]
+            ["node_v8_wasm", "lean_parseDcertSpec", "python_independent_decoder"]
             if run_lean
-            else ["node_v8_wasm", "python_dcert_referee"]
+            else ["node_v8_wasm", "python_independent_decoder"]
         ),
         "total_differential_cases": len(cases),
         "accepted_cases": accept_count,

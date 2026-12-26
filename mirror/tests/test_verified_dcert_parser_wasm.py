@@ -134,7 +134,7 @@ class VerifiedDcertParserWasmTests(unittest.TestCase):
             self.assertEqual(report["mismatches"], [])
             self.assertEqual(
                 report["engines"],
-                ["node_v8_wasm", "lean_parseDcertSpec", "python_dcert_referee"],
+                ["node_v8_wasm", "lean_parseDcertSpec", "python_independent_decoder"],
             )
             # 23 fixtures * 2 offsets + 3 synthetic valid = 49 accepted; 25 negative rejected
             self.assertGreaterEqual(report["accepted_cases"], 49)
