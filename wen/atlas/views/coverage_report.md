@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **349/349**
+- Leaf Lean modules covered: **351/351**
 - Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **246** (mapped: **220**, `unmapped_yet`: **26**)
-- Lean anchors verified: **2652/2652**
+- Lean anchors verified: **2660/2660**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **431** (isolated dynamics: **0**)
@@ -93,6 +93,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Quarantined.SharedSwitch` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Runtime.AuditGuard` | Alignment | `zero` | `D-ALN-024`, `D-ALN-025`, `D-XMOD-010` | 18 |
 | `Dao.Alignment.Runtime.BitArithmetic` | Alignment | `zero` | `D-ALN-026`, `D-ALN-029` | 2 |
+| `Dao.Alignment.Runtime.DcertWasmParser` | Alignment | `zero` | `D-ALN-033` | 0 |
 | `Dao.Alignment.Runtime.ExtractorRefinement` | Alignment | `zero` | `D-ALN-028`, `D-XMOD-010` | 8 |
 | `Dao.Alignment.Runtime.GatedRuntime` | Alignment | `zero` | `D-ALN-019` | 2 |
 | `Dao.Alignment.Runtime.GovExecRefinement` | Alignment | `zero` | `D-ALN-023` | 3 |
@@ -197,6 +198,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Decision.TimelyReply` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
 | `Dao.Analysis.Decision.UnifiedCommunicationCost` | Analysis | `mathlib` | `D-ANAL-009` | 2 |
 | `Dao.Analysis.Decision.UpperSets` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
+| `Dao.Analysis.Decision.ViablePublicGame` | Analysis | `mathlib` | `D-ANAL-029` | 5 |
 | `Dao.Analysis.Dynamics.ContractionAndTracking` | Analysis | `mathlib` | `D-ANAL-033`, `D-ANAL-034`, `D-XMOD-004` | 12 |
 | `Dao.Analysis.Dynamics.DescentAndInvariance` | Analysis | `mathlib` | `D-ANAL-003`, `D-ANAL-017`, `D-ANAL-033`, `D-ANAL-034`, `D-XMOD-004` | 25 |
 | `Dao.Analysis.Dynamics.EligibilitySNR` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
@@ -415,7 +417,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `D-ALN-030` | Alignment | `06_governance_timing_harmony` | Wasm编码与ULEB段序 | `Dao.Alignment.Runtime.WasmCodec`, `Dao.Alignment.Runtime.WasmSemantics` |
 | `D-ALN-031` | Alignment | `06_governance_timing_harmony` | 验证裁决Wasm标量层 | `Dao.Alignment.Runtime.VerdictWasmScalars` |
 | `D-ALN-032` | Alignment | `06_governance_timing_harmony` | 验证裁决Wasm切面层 | `Dao.Alignment.Runtime.VerdictWasmCuts` |
-| `D-ALN-033` | Alignment | `06_governance_timing_harmony` | 验证裁决Wasm顶层 | `Dao.Alignment.Runtime.VerdictWasmModule` |
+| `D-ALN-033` | Alignment | `06_governance_timing_harmony` | 验证裁决Wasm顶层 | `Dao.Alignment.Runtime.VerdictWasmModule`, `Dao.Alignment.Runtime.DcertWasmParser` |
 | `D-ALN-057` | Alignment | `06_governance_timing_harmony` | 迟滞放开之三时界 | `Dao.Alignment.Theory.VoluntaryRelease`, `Dao.Alignment.Theory.ConstrainedAuthority` |
 | `D-ALN-058` | Alignment | `03_dissipation_viability` | 压缩溢出与四相三壁 | `Dao.Alignment.Theory.CompressionSpillover` |
 | `D-ALN-059` | Alignment | `02_observation_fiber` | 窄道分拆与零样本组合 | `Dao.Alignment.Theory.CompositionalBottleneck` |

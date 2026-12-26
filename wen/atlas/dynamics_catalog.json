@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 349,
+  "total_leaf_modules": 351,
   "modules": [
     "Dao.Alignment.Bridges.GenesisMechanismBridge",
     "Dao.Alignment.Bridges.Mechanistic",
@@ -38,6 +38,7 @@
     "Dao.Alignment.Quarantined.SharedSwitch",
     "Dao.Alignment.Runtime.AuditGuard",
     "Dao.Alignment.Runtime.BitArithmetic",
+    "Dao.Alignment.Runtime.DcertWasmParser",
     "Dao.Alignment.Runtime.ExtractorRefinement",
     "Dao.Alignment.Runtime.GatedRuntime",
     "Dao.Alignment.Runtime.GovExecRefinement",
@@ -142,6 +143,7 @@
     "Dao.Analysis.Decision.TimelyReply",
     "Dao.Analysis.Decision.UnifiedCommunicationCost",
     "Dao.Analysis.Decision.UpperSets",
+    "Dao.Analysis.Decision.ViablePublicGame",
     "Dao.Analysis.Dynamics.ContractionAndTracking",
     "Dao.Analysis.Dynamics.DescentAndInvariance",
     "Dao.Analysis.Dynamics.EligibilitySNR",
@@ -3542,13 +3544,18 @@
       "title": "验证裁决Wasm顶层",
       "summary": "Zero-import verified verdict Wasm module well-formedness and roundtrip proofs.",
       "modules": [
-        "Dao.Alignment.Runtime.VerdictWasmModule"
+        "Dao.Alignment.Runtime.VerdictWasmModule",
+        "Dao.Alignment.Runtime.DcertWasmParser"
       ],
       "lean_anchors": [
         "Dao.Alignment.Runtime.VerdictWasmModule.evalVerdictCallReady",
         "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmModuleWf",
         "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports",
-        "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_roundtrip"
+        "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_roundtrip",
+        "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_imports",
+        "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_floats",
+        "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_roundtrip",
+        "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -4324,14 +4331,19 @@
       "summary": "Abreu–Pearce–Stacchetti self-generation operator extracting coalition public perfect equilibria and one-shot deviation principle.",
       "modules": [
         "Dao.Analysis.Decision.SequentialDetection",
-        "Dao.Analysis.Decision.GameEquilibrium"
+        "Dao.Analysis.Decision.GameEquilibrium",
+        "Dao.Analysis.Decision.ViablePublicGame"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.GameEquilibrium.SelfGenSet",
         "Dao.Analysis.Decision.GameEquilibrium.apsOp",
         "Dao.Analysis.Decision.GameEquilibrium.apsSelfGenerationExtractsCoalitionPpe",
         "Dao.Analysis.Decision.GameEquilibrium.coalitionPpeValuesSelfGenerating",
-        "Dao.Analysis.Decision.GameEquilibrium.oneShotDeviationPrinciple"
+        "Dao.Analysis.Decision.GameEquilibrium.oneShotDeviationPrinciple",
+        "Dao.Analysis.Decision.ViablePublicGame.memViableSelfGenIffViableCoalitionPpe",
+        "Dao.Analysis.Decision.ViablePublicGame.viableSelfGenSubStateSelfGenAndCanKeep",
+        "Dao.Analysis.Decision.ViablePublicGame.statelessEquivSelfGenSet",
+        "Dao.Analysis.Decision.ViablePublicGame.viablePublicGameSharpness"
       ],
       "pillar": "P3",
       "wall": "none",
