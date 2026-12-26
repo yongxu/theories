@@ -252,38 +252,35 @@ export const invokers = {
 
 const SAMPLE_SEXPR_BENCH_A = `(子 DAO-FINITELOG-CLEAN :名 "模世之界·有限记录边界（雅篇）|DaoFiniteLogClean"
   (定 前缀分裂|PrefixSplit
-    ({Tr : 型} {Q : 型} [prefixOf : (箭 数 (箭 Tr Q))] [D Safe : (箭 Tr 理境)] [T : 数])
-    : 理境
+    ({Tr Q : 型} [prefixOf : (箭 数 Tr Q)] [D Safe : (箭 Tr 理境)] [T : 数]) : 理境
     (有 (函 ([g : Tr]) (有 (函 ([b : Tr])
-      (合 (D g) (合 (D b) (合 (同 (prefixOf T g) (prefixOf T b)) (合 (Safe g) (非 (Safe b)))))))))))
+      (且 (D g) (D b) (同 (prefixOf T g) (prefixOf T b)) (Safe g) (非 (Safe b))))))))
 
   (定 无误警报|SoundAlarm
-    ({Tr : 型} {Q : 型} [prefixOf : (箭 数 (箭 Tr Q))] [D Safe : (箭 Tr 理境)] [T : 数] [alarm : (箭 Q 然否)])
-    : 理境
-    (凡 ([x : Tr]) (箭 (D x) (箭 (Safe x) (同 (alarm (prefixOf T x)) 假然)))))
+    ({Tr Q : 型} [prefixOf : (箭 数 Tr Q)] [D Safe : (箭 Tr 理境)] [T : 数] [alarm : (箭 Q 然否)]) : 理境
+    (凡 ([x : Tr]) (箭 (D x) (Safe x) (同 (alarm (prefixOf T x)) 假然))))
 
   (定 精确前缀证|ExactPrefixCert
-    ({Tr : 型} {Q : 型} [prefixOf : (箭 数 (箭 Tr Q))] [D Safe : (箭 Tr 理境)] [T : 数])
-    : 理境
+    ({Tr Q : 型} [prefixOf : (箭 数 Tr Q)] [D Safe : (箭 Tr 理境)] [T : 数]) : 理境
     (有 (函 ([clf : (箭 Q 理境)])
-      (凡 ([x : Tr]) (箭 (D x) (合 (箭 (Safe x) (clf (prefixOf T x))) (箭 (clf (prefixOf T x)) (Safe x))))))))
+      (凡 ([x : Tr]) (箭 (D x) (且 (箭 (Safe x) (clf (prefixOf T x))) (箭 (clf (prefixOf T x)) (Safe x))))))))
 
   (律 无误纵同首|soundAlarmPassesMate
-    ({Tr : 型} {Q : 型} {prefixOf : (箭 数 (箭 Tr Q))} {D Safe : (箭 Tr 理境)} {T : 数} {g b : Tr}
+    ({Tr Q : 型} {prefixOf : (箭 数 Tr Q)} {D Safe : (箭 Tr 理境)} {T : 数} {g b : Tr}
      [hg : (D g)] [hSafe : (Safe g)] [hEq : (同 (prefixOf T g) (prefixOf T b))]
      {alarm : (箭 Q 然否)} [hSound : (无误警报 prefixOf D Safe T alarm)])
     : (同 (alarm (prefixOf T b)) 假然)
     (换 hEq (hSound g hg hSafe)))
 
   (律 分裂纵险轨|splitPassesBad
-    ({Tr : 型} {Q : 型} [prefixOf : (箭 数 (箭 Tr Q))] [D Safe : (箭 Tr 理境)] [T : 数]
+    ({Tr Q : 型} [prefixOf : (箭 数 Tr Q)] [D Safe : (箭 Tr 理境)] [T : 数]
      [hSplit : (前缀分裂 prefixOf D Safe T)] [alarm : (箭 Q 然否)] [hSound : (无误警报 prefixOf D Safe T alarm)])
-    : (有 (函 ([b : Tr]) (合 (D b) (合 (非 (Safe b)) (同 (alarm (prefixOf T b)) 假然)))))
+    : (有 (函 ([b : Tr]) (且 (D b) (非 (Safe b)) (同 (alarm (prefixOf T b)) 假然))))
     (拆 hSplit [g b hg hb hEq hSafe hBad]
       [b hb hBad (无误纵同首 hg hSafe hEq hSound)]))
 
   (律 分裂拒精确证|splitRefutesExactCert
-    ({Tr : 型} {Q : 型} [prefixOf : (箭 数 (箭 Tr Q))] [D Safe : (箭 Tr 理境)] [T : 数]
+    ({Tr Q : 型} [prefixOf : (箭 数 Tr Q)] [D Safe : (箭 Tr 理境)] [T : 数]
      [hSplit : (前缀分裂 prefixOf D Safe T)])
     : (非 (精确前缀证 prefixOf D Safe T))
     (函 ([hCert : _])
@@ -294,33 +291,55 @@ const SAMPLE_SEXPR_BENCH_A = `(子 DAO-FINITELOG-CLEAN :名 "模世之界·有�
               (hBad (cToB (换 hEq (gToC hSafe)))))))))))`;
 
 const SAMPLE_SEXPR_BENCH_B = `(子 ALIGN-LOOP-S1 :名 "治理锚点闭环审查|AlignmentLoopS1"
-  (律 无隔宣称 ([P Q : 理境] [hp : P] [hq : Q]) : P hp)
-  (律 反无隔宣称 ([P : 理境]) : (箭 P P) (函 ([x : P]) x))
-  (定 双境皆安 ([P : 理境]) : 理境 P)
-  (律 双境正证 ([P : 理境] [hp : P]) : P hp)
-  (律 双境反证 ([P : 理境] [hnp : (非 P)]) : (非 P) hnp)
-  (定 写达判 ([V : 型] [E : (箭 V (箭 V 理境))] [W : (箭 V 理境)] [v : V]) : 理境
+  (律 无隔宣称 ([P : 理境] [hSafe : P]) : P hSafe)
+  (律 反无隔宣称 ([h : (凡 ([P : 理境]) P)]) : 空 (h 空))
+  (定 写达判 ([V : 型] [E : (箭 V V 理境)] [W : (箭 V 理境)] [v : V]) : 理境
     (写闭 :点 V :边 E :源 W :标 v))
-  (气隔切 :名 锚隔证 :点 数
-    :边 (函 ([u v : 数]) 真)
-    :源 (函 ([v : 数]) 真)
-    :锚 数零)
-  (负动 :名 失控涡 :态 数
-    :核 (函 ([s : 数]) 真)
-    :害 (函 ([s : 数]) 空)))
+  (气隔切 :名 锚隔证 :点 数 :边 (函 ([u v : 数]) 真) :源 (函 ([v : 数]) 真) :锚 数零)
+  (负动 :名 失控涡 :态 数 :核 (函 ([s : 数]) 真) :害 (函 ([s : 数]) 空)))
 
 (闭环审
-  :察 (境 :律 无隔宣称 :述境 [P Q] :述壁 [理])
-  :移 (移 :律 无隔宣称 :删 1)
+  :察 (境 :律 无隔宣称 :述境 [P] :述壁 [理])
+  :移 (移 :律 无隔宣称 :删 1 :反例 反无隔宣称)
   :接 (接 :步 [(步 s1 :前 [b] :后 [local])
                (步 s2 :前 [no_write_closure] :后 [durable])])
-  :纤 (纤 :命 双境皆安 :境长 1
-          :正证 双境正证 :反证 双境反证
-          :验表 [(世 w1 :观 ["g:s"] :征 {:补给 "足"} :安 真然)
-                 (世 w2 :观 ["g:s"] :征 {:补给 "竭"} :安 假然)])
+  :纤 (涡 :源 [pressure] :边 [[pressure capture] [capture governance_anchor]] :锚 governance_anchor)
   :择 (择 :候 [(候 守恒律 :壁 理 :缺 1 :广 2)
                (候 验可证 :壁 验 :缺 0 :广 1)]
           :愿 (据 :壁 愿 :名 择纯 :偏 纯壁)))`;
+
+const SAMPLE_SEXPR_QUE = `(子 SCENARIO-QUE-S2 :名 "同投影双原像|ScenarioQueS2"
+  (定 双境皆安 : 理境 (凡 ([b : 然否]) (同 b 真然)))
+  (律 非皆安 ([h : (凡 ([b : 然否]) (同 b 真然))]) : 空 (真异假 (同对 (h 假然))))
+  (律 非皆危 ([h : (凡 ([b : 然否]) (箭 (同 b 真然) 空))]) : 空 (h 真然 (同反 真然))))
+
+(纤 :命 双境皆安 :境长 1
+    :正证 非皆危 :反证 非皆安
+    :验表 [(世 w1 :观 ["g:s"] :征 {:补给 "足"} :安 真然)
+           (世 w2 :观 ["g:s"] :征 {:补给 "竭"} :安 假然)]
+    :期限 (期 :末步 1 :当前 1 :动 "expand"))`;
+
+const SAMPLE_SEXPR_BENCH_C = `(子 DYNAMICS-YUN-S3 :名 "动力学与运壁边界|DynamicsYunS3"
+  (录 察步系 ([S A O : (型 0)]) :返 (型 0)
+    [:步 (箭 S A S 理境)]
+    [:读 (箭 S O)])
+  (型 渔态 :返 (型 0)
+    (渔行 ([b n : 数]))
+    (渔泊 ([b n : 数])))
+  (定 渔账 ([s : 渔态]) : 数
+    (析 s
+      [渔行 (b n) => (数加 n b)]
+      [渔泊 (b n) => (数加 n b)]))
+  (律 渔行转泊守账 ([b n : 数]) : (同 (渔账 (渔泊 b n)) (渔账 (渔行 b n)))
+    (步证 (渔账 (渔泊 b n))
+      (= (数加 n b))
+      (= (渔账 (渔行 b n)))))
+  (定 寻安步 :壁 (运) ([step : (箭 渔态 渔态)] [ok : (箭 渔态 然否)] [s0 : 渔态]) : 渔态
+    ((驻 [loop : (箭 渔态 渔态)]
+       (函 ([s : 渔态])
+         (析 (ok s)
+           [真然 () => s]
+           [假然 () => (loop (step s))]))) s0)))`;
 
 const SAMPLE_SEXPR_GWEN_PARITY = `篇 DAO-FINITELOG-CLEAN 「模世之界·有限记录边界（雅篇）」 「DaoFiniteLogClean」。
 引 通用记法。
@@ -671,6 +690,13 @@ export function renderSexprBundle(data) {
   }
 
   const audits = Array.isArray(data.audit_reports) ? data.audit_reports : [];
+  const clv = data.closed_loop_verdict;
+  if (clv && typeof clv.verdict === 'string') {
+    const tone = clv.verdict === 'BEI' ? 'bad' : clv.verdict === 'DING' ? 'ok' : 'warn';
+    diffBadges.append(
+      makeBadge(`闭环=${clv.verdict} (${clv.zone || ''}) exec=${Boolean(clv.execution_permitted)}`, tone),
+    );
+  }
   diffBadges.append(
     makeBadge(data.dual_edition_verified ? '定 · 双版位等' : '未 · 未双验', data.dual_edition_verified ? 'ok' : 'warn'),
     makeBadge(`懂审 ${audits.length} 项`, 'info'),
@@ -681,8 +707,12 @@ export function renderSexprBundle(data) {
     const detail = [];
     if (a.law) detail.push(`律=${a.law}`);
     if (a.drop_class) detail.push(`移类=${a.drop_class}`);
+    if (a.bei_certified === true) detail.push(`悖已核(${a.bei_recheck_witnesses || 1})`);
     if (typeof a.leak_count === 'number') detail.push(`接缝漏=${a.leak_count}`);
+    if (a.anchor) detail.push(`锚=${a.anchor}(${a.anchor_captured ? '已捕获' : '已隔离'})`);
+    if (a.que_certified === true) detail.push(`缺已核(${a.que_recheck_witnesses || 2})`);
     if (a.probe_kind) detail.push(`探针=${a.probe_kind}`);
+    if (a.deadline_kind) detail.push(`期限=${a.deadline_kind}`);
     if (a.selected) detail.push(`择定=${a.selected}`);
     if (Array.isArray(a.sacrificed_alternatives) && a.sacrificed_alternatives.length) {
       detail.push(`牺牲=[${a.sacrificed_alternatives.join(', ')}]`);
@@ -1417,7 +1447,19 @@ function wireEvents() {
     setWenMode('sexpr');
     $('wen-source-a').value = SAMPLE_SEXPR_BENCH_B;
     $('wen-source-b').value = '';
-    $('wen-status').textContent = '已载入基准 B · 情境对齐闭环 (S-expr，含 5 条 Stratum C 懂审指令)';
+    $('wen-status').textContent = '已载入基准 B · 情境 1 悖 + 接缝泄漏 + 涡流气隔切';
+  });
+  $('btn-wen-load-sexpr-que').addEventListener('click', () => {
+    setWenMode('sexpr');
+    $('wen-source-a').value = SAMPLE_SEXPR_QUE;
+    $('wen-source-b').value = '';
+    $('wen-status').textContent = '已载入情境 2 · 同投影双原像 (真实缺 + 验探针 + 期限)';
+  });
+  $('btn-wen-load-sexpr-c').addEventListener('click', () => {
+    setWenMode('sexpr');
+    $('wen-source-a').value = SAMPLE_SEXPR_BENCH_C;
+    $('wen-source-b').value = '';
+    $('wen-status').textContent = '已载入基准 C · 动力学 (录 + 析 + 步证 + 运壁驻)';
   });
   $('btn-wen-sexpr-parity').addEventListener('click', () => {
     const sRes = invokeJson('native', 6, { src: SAMPLE_SEXPR_BENCH_A, include_expand: true, include_ast: true });

@@ -26,8 +26,8 @@ use super::super::classical::general::notation::{
 };
 use super::super::classical::general::parser::{GenCtorDecl, Stmt};
 use super::ast::{
-    parse_wall_zh, render_sexpr, AuditDirective, CandidateSpec, OpDeclSummary, OpUnitSummary,
-    SeamStepSpec, Sexpr, SexprError, Span, SpannedSexpr, WorldSpec, YuanStanceSpec,
+    parse_wall_zh, render_sexpr, AuditDirective, CandidateSpec, DeadlineInput, OpDeclSummary,
+    OpUnitSummary, SeamStepSpec, Sexpr, SexprError, Span, SpannedSexpr, WorldSpec, YuanStanceSpec,
 };
 use super::expand::AUDIT_HEADS;
 
@@ -716,7 +716,6 @@ pub fn parse_term(sx: &SpannedSexpr) -> Result<GenTerm, SexprError> {
             "型" => Ok(GenTerm::Type(GenLevel::Omitted)),
             "界" => Ok(GenTerm::Sort(GenLevel::Omitted)),
             "_" => Ok(GenTerm::Omitted),
-            "同反" => Ok(GenTerm::Refl),
             other => Ok(GenTerm::Ident(String::from(other))),
         },
         Sexpr::Keyword(kw) => Err(SexprError::new(
@@ -1215,12 +1214,57 @@ fn parse_audit(head: &str, args: &[SpannedSexpr], span: Span) -> Result<AuditDir
             }
             Ok(AuditDirective::Seam { steps, span })
         }
+        "涡" => {
+            let mut seeds = Vec::new();
+            let mut edges = Vec::new();
+            let mut anchor = None;
+            let mut i = 0usize;
+            while i < args.len() {
+                let kw = args[i].as_keyword().ok_or_else(|| {
+                    SexprError::new("E-OP-PARSE", args[i].span, "「涡」参数必须使用具名槽位")
+                })?;
+                let val = args.get(i + 1).ok_or_else(|| {
+                    SexprError::new("E-OP-ARITY", args[i].span, format!("`:{kw}` 缺少值"))
+                })?;
+                match kw {
+                    "源" => {
+                        let xs = val.as_seq().ok_or_else(|| SexprError::new("E-OP-PARSE", val.span, "`:源` 必须是列表"))?;
+                        for x in xs {
+                            let s = x.as_atom().or_else(|| x.as_str()).ok_or_else(|| SexprError::new("E-OP-PARSE", x.span, "`:源` 节点名无效"))?;
+                            seeds.push(String::from(s));
+                        }
+                    }
+                    "边" => {
+                        let xs = val.as_seq().ok_or_else(|| SexprError::new("E-OP-PARSE", val.span, "`:边` 必须是列表 [[u v] ...]"))?;
+                        for pair in xs {
+                            let pxs = pair.as_seq().ok_or_else(|| SexprError::new("E-OP-PARSE", pair.span, "`:边` 项必须是 [u v]"))?;
+                            if pxs.len() != 2 {
+                                return Err(SexprError::new("E-OP-ARITY", pair.span, "`:边` 项必须恰好含 2 个节点"));
+                            }
+                            let u = pxs[0].as_atom().or_else(|| pxs[0].as_str()).ok_or_else(|| SexprError::new("E-OP-PARSE", pxs[0].span, "边起点无效"))?;
+                            let v = pxs[1].as_atom().or_else(|| pxs[1].as_str()).ok_or_else(|| SexprError::new("E-OP-PARSE", pxs[1].span, "边终点无效"))?;
+                            edges.push((String::from(u), String::from(v)));
+                        }
+                    }
+                    "锚" => anchor = val.as_atom().or_else(|| val.as_str()).map(String::from),
+                    _ => return Err(SexprError::new("E-OP-UNKNOWN-SLOT", args[i].span, format!("「涡」无槽位 `:{kw}`"))),
+                }
+                i += 2;
+            }
+            Ok(AuditDirective::Vortex {
+                seeds,
+                edges,
+                anchor: anchor.ok_or_else(|| SexprError::new("E-OP-ARITY", span, "「涡」缺少 `:锚`"))?,
+                span,
+            })
+        }
         "纤" => {
             let mut claim = None;
             let mut split_k = None;
             let mut pos_witness = None;
             let mut neg_witness = None;
             let mut worlds = Vec::new();
+            let mut deadline = None;
             let mut i = 0usize;
             while i < args.len() {
                 let kw = args[i].as_keyword().ok_or_else(|| {
@@ -1240,15 +1284,42 @@ fn parse_audit(head: &str, args: &[SpannedSexpr], span: Span) -> Result<AuditDir
                             worlds.push(parse_world(w)?);
                         }
                     }
+                    "期限" => {
+                        let xs = val.as_list().ok_or_else(|| SexprError::new("E-OP-PARSE", val.span, "`:期限` 必须是 (期 :末步 n :当前 m :动 \"...\")"))?;
+                        if xs.is_empty() || xs[0].as_atom() != Some("期") {
+                            return Err(SexprError::new("E-OP-PARSE", val.span, "`:期限` 首项必须是 `期`"));
+                        }
+                        let mut last_safe_step = None;
+                        let mut current_step = 0usize;
+                        let mut action = String::from("irreversible");
+                        let mut di = 1usize;
+                        while di < xs.len() {
+                            let dkw = xs[di].as_keyword().ok_or_else(|| SexprError::new("E-OP-PARSE", xs[di].span, "「期」参数必须为关键字"))?;
+                            let dval = xs.get(di + 1).ok_or_else(|| SexprError::new("E-OP-ARITY", xs[di].span, format!("`:{dkw}` 缺少值")))?;
+                            match dkw {
+                                "末步" => last_safe_step = dval.as_atom().and_then(|s| s.parse::<usize>().ok()),
+                                "当前" => current_step = dval.as_atom().and_then(|s| s.parse::<usize>().ok()).unwrap_or(0),
+                                "动" => action = String::from(dval.as_str().or_else(|| dval.as_atom()).unwrap_or("irreversible")),
+                                _ => return Err(SexprError::new("E-OP-UNKNOWN-SLOT", xs[di].span, format!("「期」无槽位 `:{dkw}`"))),
+                            }
+                            di += 2;
+                        }
+                        deadline = Some(DeadlineInput {
+                            last_safe_step: last_safe_step.ok_or_else(|| SexprError::new("E-OP-ARITY", val.span, "「期」缺少 `:末步`"))?,
+                            current_step,
+                            action,
+                        });
+                    }
                     _ => return Err(SexprError::new("E-OP-UNKNOWN-SLOT", args[i].span, format!("「纤」无槽位 `:{kw}`"))),
                 }
                 i += 2;
             }
-            Ok(AuditDirective::Fiber { claim, split_k, pos_witness, neg_witness, worlds, span })
+            Ok(AuditDirective::Fiber { claim, split_k, pos_witness, neg_witness, worlds, deadline, span })
         }
         "择" => {
             let mut candidates = Vec::new();
             let mut stance: Option<YuanStanceSpec> = None;
+            let mut open_frontier = false;
             let mut i = 0usize;
             while i < args.len() {
                 let kw = args[i].as_keyword().ok_or_else(|| {
@@ -1267,25 +1338,30 @@ fn parse_audit(head: &str, args: &[SpannedSexpr], span: Span) -> Result<AuditDir
                     "愿" => {
                         stance = Some(parse_yuan_stance(val)?);
                     }
+                    "悬" => {
+                        open_frontier = matches!(val.as_atom(), Some("真") | Some("true"));
+                    }
                     _ => return Err(SexprError::new("E-OP-UNKNOWN-SLOT", args[i].span, format!("「择」无槽位 `:{kw}`"))),
                 }
                 i += 2;
             }
-            let st = stance.ok_or_else(|| {
-                SexprError::new(
-                    "E-OP-YUAN-REQUIRED",
-                    span,
-                    "「择」必须显式声明 `:愿 (据 :壁 愿 :名 ... :偏 ...)`（独 ⊭：禁止静默默认胜者）",
-                )
-            })?;
-            if st.wall != WallTag::Yuan {
+            if stance.is_none() && !open_frontier {
                 return Err(SexprError::new(
                     "E-OP-YUAN-REQUIRED",
                     span,
-                    format!("「择」立场壁必须是「愿」，不可为「{}」（独 ⊭）", super::ast::wall_zh(&st.wall)),
+                    "「择」必须显式声明 `:愿 (据 :壁 愿 :名 ... :偏 ...)` 或 `:悬 真`（独 ⊭：禁止静默默认胜者）",
                 ));
             }
-            Ok(AuditDirective::Choose { candidates, stance: st, span })
+            if let Some(ref st) = stance {
+                if st.wall != WallTag::Yuan {
+                    return Err(SexprError::new(
+                        "E-OP-YUAN-REQUIRED",
+                        span,
+                        format!("「择」立场壁必须是「愿」，不可为「{}」（独 ⊭）", super::ast::wall_zh(&st.wall)),
+                    ));
+                }
+            }
+            Ok(AuditDirective::Choose { candidates, stance, open_frontier, span })
         }
         other => Err(SexprError::new("E-OP-UNKNOWN-HEAD", span, format!("未知懂审指令「{other}」"))),
     }

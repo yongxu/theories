@@ -22,9 +22,9 @@ pub mod stdlib;
 
 pub use ast::{
     op_ast_to_json, parse_wall_zh, render_op_ast, render_sexpr, wall_zh, AuditDirective,
-    CandidateSpec, ExpansionArena, ExpansionId, ExpansionTrace, OpCallRecord, OpDeclSummary,
-    OpDef, OpDefSummary, OpProgram, OpSlot, OpSlotKind, OpUnitSummary, SeamStepSpec, Sexpr,
-    SexprError, Span, SpannedSexpr, WorldSpec, YuanStanceSpec,
+    CandidateSpec, DeadlineInput, ExpansionArena, ExpansionId, ExpansionTrace, OpCallRecord,
+    OpDeclSummary, OpDef, OpDefSummary, OpProgram, OpSlot, OpSlotKind, OpUnitSummary,
+    SeamStepSpec, Sexpr, SexprError, Span, SpannedSexpr, WorldSpec, YuanStanceSpec,
 };
 pub use expand::{clean_op_summaries, OpEnv, AUDIT_HEADS, MAX_EXPAND_NODES};
 pub use lexer::{count_tokens, read_sexprs};

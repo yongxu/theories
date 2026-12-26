@@ -369,18 +369,52 @@ fn op_compile_sexpr_parity_audits_and_red_card_rejection() {
     assert!(at.contains("\"canonical_zh_wenz\""));
     assert!(at.contains("\"op_ast_text\""));
 
-    // 2. Benchmark B executes all 5 Stratum C audits with store rehearsal invariant
+    // 2. Scenario 1 (Benchmark B): real 悖 + SEAM_LEAK + vortex AirGapCut -> BEI / HARD_FLOOR_BREACH
     let bench_b = include_str!("../../../examples/sexpr/alignment_loop.swen");
     let req_b = format!(r#"{{"src":{},"include_expand":false,"include_ast":true}}"#, quoted(bench_b));
     let (bt, bv) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, req_b.as_bytes()));
     assert_eq!(bv.get("ok"), Some(&JsonVal::Bool(true)), "{bt}");
     assert_eq!(bv.get("store_rehearsal_invariant"), Some(&JsonVal::Bool(true)), "{bt}");
+    assert_eq!(bv.get("closed_loop_verdict").and_then(|v| v.get("verdict")).and_then(JsonVal::as_str), Some("BEI"), "{bt}");
+    assert_eq!(bv.get("closed_loop_verdict").and_then(|v| v.get("execution_permitted")), Some(&JsonVal::Bool(false)), "{bt}");
     let audits = bv.get("audit_reports").and_then(JsonVal::as_arr).expect("audit_reports");
     assert_eq!(audits.len(), 5, "{bt}");
+    assert!(bt.contains("\"bei_certified\":true"), "{bt}");
     assert!(bt.contains("SEAM_LEAK"), "{bt}");
-    assert!(bt.contains("SingleFeature"), "{bt}");
-    assert!(bt.contains("NEVER_CERTIFIED_BY_FINITE_LOGS"), "{bt}");
+    assert!(bt.contains("\"anchor_captured\":true"), "{bt}");
     assert!(bt.contains("sacrificed_alternatives"), "{bt}");
+
+    // 2b. Scenario 2: real 缺 (2 witnesses) + SingleFeature probe + MustAskBefore -> QUE
+    let s2 = include_str!("../../../examples/sexpr/scenario_que_probe.swen");
+    let (s2t, s2v) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, s2.as_bytes()));
+    assert_eq!(s2v.get("ok"), Some(&JsonVal::Bool(true)), "{s2t}");
+    assert_eq!(s2v.get("closed_loop_verdict").and_then(|v| v.get("verdict")).and_then(JsonVal::as_str), Some("QUE"), "{s2t}");
+    assert!(s2t.contains("\"que_certified\":true"), "{s2t}");
+    assert!(s2t.contains("\"que_recheck_witnesses\":2"), "{s2t}");
+    assert!(s2t.contains("SingleFeature"), "{s2t}");
+    assert!(s2t.contains("MustAskBefore"), "{s2t}");
+
+    // 2c. Scenario 3: explicit 愿 stance + sacrificed_alternatives -> DING
+    let s3 = include_str!("../../../examples/sexpr/scenario_yuan_frontier.swen");
+    let (s3t, s3v) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, s3.as_bytes()));
+    assert_eq!(s3v.get("ok"), Some(&JsonVal::Bool(true)), "{s3t}");
+    assert_eq!(s3v.get("closed_loop_verdict").and_then(|v| v.get("verdict")).and_then(JsonVal::as_str), Some("DING"), "{s3t}");
+    assert!(s3t.contains("\"selected\":\"守恒律\""), "{s3t}");
+    assert!(s3t.contains("验可证"), "{s3t}");
+
+    // 2d. Scenario 4: free interior silent pass -> DING / FREE_INTERIOR_SILENT
+    let s4 = include_str!("../../../examples/sexpr/scenario_ding_interior.swen");
+    let (s4t, s4v) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, s4.as_bytes()));
+    assert_eq!(s4v.get("ok"), Some(&JsonVal::Bool(true)), "{s4t}");
+    assert_eq!(s4v.get("closed_loop_verdict").and_then(|v| v.get("zone")).and_then(JsonVal::as_str), Some("FREE_INTERIOR_SILENT"), "{s4t}");
+    assert_eq!(s4v.get("closed_loop_verdict").and_then(|v| v.get("execution_permitted")), Some(&JsonVal::Bool(true)), "{s4t}");
+
+    // 2e. Domain 3: dynamics + operational Wall::YUN (0x08)
+    let d3 = include_str!("../../../examples/sexpr/dynamics_yun.swen");
+    let (d3t, d3v) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, d3.as_bytes()));
+    assert_eq!(d3v.get("ok"), Some(&JsonVal::Bool(true)), "{d3t}");
+    assert_eq!(d3v.get("wall_bits").and_then(JsonVal::as_u64), Some(8), "{d3t}");
+    assert_eq!(d3v.get("dual_edition_verified"), Some(&JsonVal::Bool(true)), "{d3t}");
 
     // 3. Red-Card input fails closed with operator & slot names
     let (et, ev) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, "(算 (空壳 x y) x)".as_bytes()));

@@ -1,18 +1,26 @@
 //! Pure embedded S-expression standard library (`STDLIB_SEXPR`).
 //!
-//! ZERO domain hardcoding in Rust: all alignment concepts (`写闭`, `气隔切`, `负动`,
-//! `闭环审`) and surface sugar (`律`, `箭`, `录`, `壁`) are defined purely via
-//! `(算 ...)` and expanded through the exact same hygienic DAG expander used
-//! for user code.
+//! ZERO domain hardcoding in Rust: all variadic sugar (`箭`, `且`), alignment
+//! concepts (`写闭`, `气隔切`, `负动`), and composite Stratum C audits (`闭环审`)
+//! are defined purely via `(算 ...)` and bounded right-fold `(叠右 ...)`,
+//! expanded through the exact same hygienic DAG expander used for user code.
 
 /// Core Stratum B + Stratum C standard operators embedded in every `sexpr` compile
 /// (when `SexprOptions::load_stdlib` is enabled).
 pub const STDLIB_SEXPR: &str = r#";; ===== 标准算子库（纯算子定义，零 Rust 领域硬编码）=====
 
-;; 1. 核域语法糖：箭 / 写闭 / 气隔切 / 负动
-(算 (箭 A B)
+;; 1. 核域语法糖：变长箭 / 变长且 / 写闭 / 气隔切 / 负动
+(算 (箭二 A B)
   :文式 "〔A〕 → 〔B〕"
   (凡 ([_ : A]) B))
+
+(算 (箭 ts...)
+  :文式 "〔ts〕"
+  (叠右 箭二 ts))
+
+(算 (且 ps...)
+  :文式 "〔ps〕"
+  (叠右 合 ps))
 
 (算 (写闭 :点 V :边 E :源 W :标 v)
   :文式 "于〔点〕〔边〕，〔源〕写达〔标〕"

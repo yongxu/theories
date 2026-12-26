@@ -37,12 +37,14 @@ fn cli_sexpr_benchmark_b_runs_all_five_audits_read_only() {
     assert!(s.contains("\"store_rehearsal_invariant\":true"), "store invariant");
     assert!(s.contains("\"kind\":\"境\""), "has 境");
     assert!(s.contains("\"kind\":\"移\""), "has 移");
+    assert!(s.contains("\"bei_certified\":true"), "certifies real 悖");
     assert!(s.contains("\"kind\":\"接\""), "has 接");
     assert!(s.contains("\"SEAM_LEAK\""), "detects seam leak");
-    assert!(s.contains("\"kind\":\"纤\""), "has 纤");
-    assert!(s.contains("\"SingleFeature\""), "detects coarsest probe");
+    assert!(s.contains("\"kind\":\"涡\""), "has 涡");
+    assert!(s.contains("\"anchor_captured\":true"), "detects captured anchor");
     assert!(s.contains("\"kind\":\"择\""), "has 择");
     assert!(s.contains("\"sacrificed_alternatives\""), "reports sacrificed alternatives");
+    assert!(s.contains("\"verdict\":\"BEI\""), "closed-loop verdict is BEI");
 }
 
 #[test]

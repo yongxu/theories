@@ -423,7 +423,22 @@ const benchBSexpr = readFileSync(path.join(wenRoot, 'examples/sexpr/alignment_lo
 const sexprB = callJson(6, { src: benchBSexpr, include_expand: false, include_ast: true });
 assert.equal(sexprB.ok, true, JSON.stringify(sexprB));
 assert.equal(sexprB.store_rehearsal_invariant, true);
+assert.equal(sexprB.closed_loop_verdict.verdict, 'BEI');
+assert.equal(sexprB.closed_loop_verdict.execution_permitted, false);
 assert.equal(sexprB.audit_reports.length, 5);
+
+const queSexpr = readFileSync(path.join(wenRoot, 'examples/sexpr/scenario_que_probe.swen'), 'utf8');
+const sexprQue = callJson(6, { src: queSexpr, include_expand: false, include_ast: false });
+assert.equal(sexprQue.ok, true, JSON.stringify(sexprQue));
+assert.equal(sexprQue.closed_loop_verdict.verdict, 'QUE');
+assert.equal(sexprQue.audit_reports[0].que_certified, true);
+assert.equal(sexprQue.audit_reports[0].que_recheck_witnesses, 2);
+
+const dynSexpr = readFileSync(path.join(wenRoot, 'examples/sexpr/dynamics_yun.swen'), 'utf8');
+const sexprDyn = callJson(6, { src: dynSexpr, include_expand: false, include_ast: false });
+assert.equal(sexprDyn.ok, true, JSON.stringify(sexprDyn));
+assert.equal(sexprDyn.wall_bits, 8);
+assert.equal(sexprDyn.dual_edition_verified, true);
 
 const sexprBad = callJson(6, { src: '(算 (空壳 x y) x)' });
 assert.equal(sexprBad.ok, false);

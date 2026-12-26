@@ -903,11 +903,11 @@ impl GeneralSession {
                 for (fi, fu) in f_us.iter().enumerate() {
                     let depth = body_ctx_len + fi;
                     let ft = mctx.zonk_tm_at(fu, depth).map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-                    let fa = l.tm_to_ast(&ft, &sc2.names[..depth], &univs, pos)?;
+                    let fa = l.tm_to_ast_with_self(&ft, &sc2.names[..depth], &univs, Some(&name.zh), pos)?;
                     fields.push(Binder { name: sc2.names[depth].clone(), ty: fa });
                 }
                 let ret_tm = mctx.zonk_tm_at(&ret_u, sc2.ctx.len()).map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-                let ret_ast = l.tm_to_ast(&ret_tm, &sc2.names, &univs, pos)?;
+                let ret_ast = l.tm_to_ast_with_self(&ret_tm, &sc2.names, &univs, Some(&name.zh), pos)?;
                 ast_ctors.push(CtorAst { name: c.name.clone(), fields, ret: ret_ast });
             }
             l.finished(pos)?;

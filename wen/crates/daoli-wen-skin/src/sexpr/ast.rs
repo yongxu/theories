@@ -320,6 +320,13 @@ pub struct CandidateSpec {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DeadlineInput {
+    pub last_safe_step: usize,
+    pub current_step: usize,
+    pub action: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct YuanStanceSpec {
     pub name: String,
     pub wall: WallTag,
@@ -351,19 +358,28 @@ pub enum AuditDirective {
         steps: Vec<SeamStepSpec>,
         span: Span,
     },
-    /// `(纤 [:命 C :境长 k :正证 P :反证 N] [:验表 [(世 ...)]])`
+    /// `(涡 :源 [...] :边 [[u v] ...] :锚 a)` — finite BFS write-closure / minimal air-gap cut.
+    Vortex {
+        seeds: Vec<String>,
+        edges: Vec<(String, String)>,
+        anchor: String,
+        span: Span,
+    },
+    /// `(纤 [:命 C :境长 k :正证 P :反证 N] [:验表 [(世 ...)]] [:期限 (期 ...)])`
     Fiber {
         claim: Option<String>,
         split_k: Option<usize>,
         pos_witness: Option<String>,
         neg_witness: Option<String>,
         worlds: Vec<WorldSpec>,
+        deadline: Option<DeadlineInput>,
         span: Span,
     },
-    /// `(择 :候 [(候 id [:壁 ...] :缺 n :广 m) ...] :愿 (据 :壁 愿 :名 n :偏 p))`
+    /// `(择 :候 [(候 id [:壁 ...] :缺 n :广 m) ...] (:愿 (据 :壁 愿 :名 n :偏 p) | :悬 真))`
     Choose {
         candidates: Vec<CandidateSpec>,
-        stance: YuanStanceSpec,
+        stance: Option<YuanStanceSpec>,
+        open_frontier: bool,
         span: Span,
     },
 }
@@ -486,17 +502,26 @@ pub fn render_op_ast(prog: &OpProgram) -> String {
                 AuditDirective::Seam { steps, .. } => {
                     lines.push(format!("  (接 :步数 {})", steps.len()));
                 }
+                AuditDirective::Vortex { anchor, edges, .. } => {
+                    lines.push(format!("  (涡 :锚 {anchor} :边数 {})", edges.len()));
+                }
                 AuditDirective::Fiber { claim, worlds, .. } => {
                     let c = claim.as_deref().unwrap_or("-");
                     lines.push(format!("  (纤 :命 {c} :验世数 {})", worlds.len()));
                 }
-                AuditDirective::Choose { candidates, stance, .. } => {
-                    lines.push(format!(
-                        "  (择 :候数 {} :愿 {} :壁 {})",
-                        candidates.len(),
-                        stance.name,
-                        wall_zh(&stance.wall)
-                    ));
+                AuditDirective::Choose { candidates, stance, open_frontier, .. } => {
+                    match stance {
+                        Some(st) => lines.push(format!(
+                            "  (择 :候数 {} :愿 {} :壁 {})",
+                            candidates.len(),
+                            st.name,
+                            wall_zh(&st.wall)
+                        )),
+                        None => lines.push(format!(
+                            "  (择 :候数 {} :悬 {open_frontier})",
+                            candidates.len()
+                        )),
+                    }
                 }
             }
         }

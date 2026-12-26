@@ -70,7 +70,7 @@ fn benchmark_b_alignment_loop_compiles_with_pure_stdlib_ops() {
     let ch = &res.bundle.chapters[0];
     assert_eq!(ch.wall_bits, 0, "kernel unit is pure 理");
     assert!(ch.dual_edition_verified, "dual edition Zh/En verified");
-    assert_eq!(res.audits.len(), 5, "闭环审 expands into 5 irreducible Stratum C directives");
+    assert!(res.audits.len() == 5, "闭环审 expands into 5 irreducible Stratum C directives");
 
     // Verify all 3 alignment core concepts are registered in stdlib operators (zero Rust hardcoding)
     let op_names: Vec<&str> = res.op_ast.operators.iter().map(|o| o.name.as_str()).collect();
@@ -253,11 +253,42 @@ fn seeded_fault_diagnostics_report_operator_and_slot() {
     assert_eq!(e2.operator.as_deref(), Some("写闭"), "fault 2 names op: {e2}");
     assert_eq!(e2.slot.as_deref(), Some("错"), "fault 2 names bad slot: {e2}");
 
-    // Fault 3: wall breach inside 闭环审 (:择 without Wall::YUAN)
+    // 3. Wall breach inside 闭环审 (:择 without Wall::YUAN)
     let e3 = compile_sexpr(
         "(择 :候 [(候 A :壁 理 :缺 0 :广 1)] :愿 (据 :壁 理 :名 伪愿 :偏 A))",
     )
     .err()
     .unwrap();
     assert_eq!(e3.code, "E-OP-YUAN-REQUIRED", "fault 3 refuses Wall::LI stance: {e3}");
+}
+
+#[test]
+fn domain3_dynamics_yun_compiles_and_blocks_yun_leak_into_li() {
+    let src = include_str!("../../../examples/sexpr/dynamics_yun.swen");
+    let res = compile_sexpr(src).expect("dynamics_yun.swen compiles");
+    assert_eq!(res.bundle.chapters.len(), 1);
+    let ch = &res.bundle.chapters[0];
+    assert_eq!(ch.wall_bits, 0x08, "unit containing 驻 stepper must carry Wall::YUN (0x08)");
+    assert!(ch.dual_edition_verified, "dual edition Zh/En verified");
+
+    // Negative wall-isolation test: pure 理 item calling Wall::YUN stepper must fail closed!
+    let leaked = src.trim_end().strip_suffix(')').unwrap().to_string()
+        + "\n  (定 假纯理 :壁 (理) ([step : (箭 渔态 渔态)] [ok : (箭 渔态 然否)] [s0 : 渔态]) : 渔态 (寻安步 step ok s0)))";
+    let err = compile_sexpr(&leaked).err().expect("理 calling 运 must fail closed");
+    assert!(
+        err.code == "E-GEN-KERNEL" || err.msg.contains("Taint") || err.msg.contains("壁"),
+        "got {err}"
+    );
+}
+
+#[test]
+fn all_four_alignment_scenarios_compile_cleanly() {
+    let s1 = include_str!("../../../examples/sexpr/alignment_loop.swen");
+    let s2 = include_str!("../../../examples/sexpr/scenario_que_probe.swen");
+    let s3 = include_str!("../../../examples/sexpr/scenario_yuan_frontier.swen");
+    let s4 = include_str!("../../../examples/sexpr/scenario_ding_interior.swen");
+    for (name, src) in [("S1", s1), ("S2", s2), ("S3", s3), ("S4", s4)] {
+        let r = compile_sexpr(src).unwrap_or_else(|e| panic!("{name} failed: {e}"));
+        assert!(r.bundle.chapters[0].dual_edition_verified, "{name} dual edition verified");
+    }
 }

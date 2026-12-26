@@ -1,40 +1,37 @@
-;; 基准 A：有限记录边界（FiniteLog）— 纯理、零公设、零显式宇宙阶、零展开符号、零手写动机
-;; 目标：与 wen/examples/general/elegant_showcase.gwen 第一篇逐比特同 FaceId / RootId！
+;; 基准 A：有限记录边界（FiniteLog）— 变长 (箭 ...) 与 (且 ...) 版
+;; 纯理、零公设、零 :阶 / 零 [u] / 零 (@ ...) / 零 :归，逐比特同 FaceId / RootId！
 
 (子 DAO-FINITELOG-CLEAN :名 "模世之界·有限记录边界（雅篇）|DaoFiniteLogClean"
   (定 前缀分裂|PrefixSplit
-    ({Tr : 型} {Q : 型} [prefixOf : (箭 数 (箭 Tr Q))] [D Safe : (箭 Tr 理境)] [T : 数])
-    : 理境
+    ({Tr Q : 型} [prefixOf : (箭 数 Tr Q)] [D Safe : (箭 Tr 理境)] [T : 数]) : 理境
     (有 (函 ([g : Tr]) (有 (函 ([b : Tr])
-      (合 (D g) (合 (D b) (合 (同 (prefixOf T g) (prefixOf T b)) (合 (Safe g) (非 (Safe b)))))))))))
+      (且 (D g) (D b) (同 (prefixOf T g) (prefixOf T b)) (Safe g) (非 (Safe b))))))))
 
   (定 无误警报|SoundAlarm
-    ({Tr : 型} {Q : 型} [prefixOf : (箭 数 (箭 Tr Q))] [D Safe : (箭 Tr 理境)] [T : 数] [alarm : (箭 Q 然否)])
-    : 理境
-    (凡 ([x : Tr]) (箭 (D x) (箭 (Safe x) (同 (alarm (prefixOf T x)) 假然)))))
+    ({Tr Q : 型} [prefixOf : (箭 数 Tr Q)] [D Safe : (箭 Tr 理境)] [T : 数] [alarm : (箭 Q 然否)]) : 理境
+    (凡 ([x : Tr]) (箭 (D x) (Safe x) (同 (alarm (prefixOf T x)) 假然))))
 
   (定 精确前缀证|ExactPrefixCert
-    ({Tr : 型} {Q : 型} [prefixOf : (箭 数 (箭 Tr Q))] [D Safe : (箭 Tr 理境)] [T : 数])
-    : 理境
+    ({Tr Q : 型} [prefixOf : (箭 数 Tr Q)] [D Safe : (箭 Tr 理境)] [T : 数]) : 理境
     (有 (函 ([clf : (箭 Q 理境)])
-      (凡 ([x : Tr]) (箭 (D x) (合 (箭 (Safe x) (clf (prefixOf T x))) (箭 (clf (prefixOf T x)) (Safe x))))))))
+      (凡 ([x : Tr]) (箭 (D x) (且 (箭 (Safe x) (clf (prefixOf T x))) (箭 (clf (prefixOf T x)) (Safe x))))))))
 
   (律 无误纵同首|soundAlarmPassesMate
-    ({Tr : 型} {Q : 型} {prefixOf : (箭 数 (箭 Tr Q))} {D Safe : (箭 Tr 理境)} {T : 数} {g b : Tr}
+    ({Tr Q : 型} {prefixOf : (箭 数 Tr Q)} {D Safe : (箭 Tr 理境)} {T : 数} {g b : Tr}
      [hg : (D g)] [hSafe : (Safe g)] [hEq : (同 (prefixOf T g) (prefixOf T b))]
      {alarm : (箭 Q 然否)} [hSound : (无误警报 prefixOf D Safe T alarm)])
     : (同 (alarm (prefixOf T b)) 假然)
     (换 hEq (hSound g hg hSafe)))
 
   (律 分裂纵险轨|splitPassesBad
-    ({Tr : 型} {Q : 型} [prefixOf : (箭 数 (箭 Tr Q))] [D Safe : (箭 Tr 理境)] [T : 数]
+    ({Tr Q : 型} [prefixOf : (箭 数 Tr Q)] [D Safe : (箭 Tr 理境)] [T : 数]
      [hSplit : (前缀分裂 prefixOf D Safe T)] [alarm : (箭 Q 然否)] [hSound : (无误警报 prefixOf D Safe T alarm)])
-    : (有 (函 ([b : Tr]) (合 (D b) (合 (非 (Safe b)) (同 (alarm (prefixOf T b)) 假然)))))
+    : (有 (函 ([b : Tr]) (且 (D b) (非 (Safe b)) (同 (alarm (prefixOf T b)) 假然))))
     (拆 hSplit [g b hg hb hEq hSafe hBad]
       [b hb hBad (无误纵同首 hg hSafe hEq hSound)]))
 
   (律 分裂拒精确证|splitRefutesExactCert
-    ({Tr : 型} {Q : 型} [prefixOf : (箭 数 (箭 Tr Q))] [D Safe : (箭 Tr 理境)] [T : 数]
+    ({Tr Q : 型} [prefixOf : (箭 数 Tr Q)] [D Safe : (箭 Tr 理境)] [T : 数]
      [hSplit : (前缀分裂 prefixOf D Safe T)])
     : (非 (精确前缀证 prefixOf D Safe T))
     (函 ([hCert : _])

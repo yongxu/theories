@@ -31,7 +31,7 @@ use super::ast::{
 pub const MAX_EXPAND_NODES: usize = 16_384;
 
 /// Stratum C audit directive heads (top-level ONLY; never allowed inside Stratum A).
-pub const AUDIT_HEADS: &[&str] = &["境", "移", "接", "纤", "择"];
+pub const AUDIT_HEADS: &[&str] = &["境", "移", "接", "纤", "择", "涡"];
 
 /// Domain-separation tag for G2 operator table hashing.
 const OPERATORS_HASH_TAG: &[u8] = b"WEN_SEXPR_OPERATORS_V1";
@@ -458,6 +458,36 @@ impl OpEnv {
                     return self.expand_node(&substituted, depth + 1, Some(exp_id), in_li_context, false);
                 }
 
+                // Bounded right-fold built-in: `(叠右 binary_op e1 e2 ... eN)` -> O(N) right-nested calls.
+                if head == "叠右" {
+                    if items.len() < 4 {
+                        return Err(SexprError::new(
+                            "E-OP-ARITY",
+                            sx.span,
+                            "「叠右」需要二元算子名与至少 2 个操作数：(叠右 合 a b ...)",
+                        )
+                        .with_arena(&self.arena));
+                    }
+                    let op_head = items[1].clone();
+                    let mut acc = items[items.len() - 1].clone();
+                    for elem in items[2..items.len() - 1].iter().rev() {
+                        self.expanded_nodes += 1;
+                        if self.expanded_nodes > MAX_EXPAND_NODES {
+                            return Err(SexprError::new(
+                                "E-OP-BUDGET",
+                                sx.span,
+                                format!("算子展开节点数超过预算 {MAX_EXPAND_NODES}"),
+                            )
+                            .with_arena(&self.arena));
+                        }
+                        acc = SpannedSexpr {
+                            span: sx.span,
+                            node: Sexpr::List(vec![op_head.clone(), elem.clone(), acc]),
+                        };
+                    }
+                    return self.expand_node(&acc, depth + 1, parent_origin, in_li_context, false);
+                }
+
                 // Detect `(据 ...)` or `(定 ... :壁 (理) ...)` to track `in_li_context`.
                 if matches!(head, "定" | "律" | "型" | "凡" | "函" | "设" | "析" | "驻") {
                     let has_non_li_wall = has_non_li_wall_clause(&items[1..]);
@@ -572,8 +602,8 @@ pub fn clean_op_summaries(env: &OpEnv) -> Vec<OpDefSummary> {
 fn is_reserved_head(name: &str) -> bool {
     matches!(
         name,
-        "子" | "型" | "定" | "据" | "凡" | "函" | "设" | "析" | "驻" | "算" | "组" | "换" | "@"
-            | "境" | "移" | "接" | "纤" | "择"
+        "子" | "型" | "定" | "据" | "凡" | "函" | "设" | "析" | "驻" | "算" | "组" | "叠右" | "换" | "@"
+            | "境" | "移" | "接" | "纤" | "择" | "涡"
     )
 }
 

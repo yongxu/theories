@@ -47,6 +47,7 @@ extern crate alloc;
 
 pub mod ablate;
 pub mod ask;
+pub mod audit_exec;
 pub mod pool;
 pub mod probe_split;
 pub mod proofs;

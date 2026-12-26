@@ -938,9 +938,20 @@ impl<'v> Lowerer<'v> {
     /// Convert a kernel `T` back into a surface `Term` (supporting both external
     /// committed items and current-chapter local items).
     pub(super) fn tm_to_ast(&mut self, t: &T, names: &[String], univs: &[String], pos: usize) -> R<Term> {
+        self.tm_to_ast_with_self(t, names, univs, None, pos)
+    }
+
+    pub(super) fn tm_to_ast_with_self(
+        &mut self,
+        t: &T,
+        names: &[String],
+        univs: &[String],
+        self_name: Option<&str>,
+        pos: usize,
+    ) -> R<Term> {
         let mut scope = names.to_vec();
         let mut steps = 0u64;
-        self.tm_to_ast_d(t, &mut scope, univs, 0, &mut steps, pos)
+        self.tm_to_ast_d(t, &mut scope, univs, self_name, 0, &mut steps, pos)
     }
 
     pub(super) fn resolve_gref_name(&self, g: GRef, ctor: Option<u16>, is_rec: bool, pos: usize) -> R<String> {
@@ -971,11 +982,13 @@ impl<'v> Lowerer<'v> {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub(super) fn tm_to_ast_d(
         &mut self,
         t: &T,
         names: &mut Vec<String>,
         univs: &[String],
+        self_name: Option<&str>,
         d: u32,
         steps: &mut u64,
         pos: usize,
@@ -1011,54 +1024,59 @@ impl<'v> Lowerer<'v> {
             Tm::Const(g, ls) => ref_ast(self.resolve_gref_name(*g, None, false, pos)?, ls)?,
             Tm::Ctor(g, c, ls) => ref_ast(self.resolve_gref_name(*g, Some(*c), false, pos)?, ls)?,
             Tm::Rec(g, ls) => ref_ast(self.resolve_gref_name(*g, None, true, pos)?, ls)?,
-            Tm::SelfInd => return Err(GeneralError::new("E-GEN-OMIT", pos, "SelfInd 不可导出")),
+            Tm::SelfInd => {
+                let Some(sn) = self_name else {
+                    return Err(GeneralError::new("E-GEN-OMIT", pos, "SelfInd 不可导出"));
+                };
+                Term::Ident(String::from(sn))
+            }
             Tm::App(..) => {
                 let (h, args) = spine(t);
-                let head = Box::new(self.tm_to_ast_d(&h, names, univs, d, steps, pos)?);
+                let head = Box::new(self.tm_to_ast_d(&h, names, univs, self_name, d, steps, pos)?);
                 let args = args
                     .iter()
-                    .map(|a| self.tm_to_ast_d(a, names, univs, d, steps, pos))
+                    .map(|a| self.tm_to_ast_d(a, names, univs, self_name, d, steps, pos))
                     .collect::<R<Vec<_>>>()?;
                 Term::App { head, args }
             }
             Tm::Pi(a, b) => {
-                let dom = self.tm_to_ast_d(a, names, univs, d, steps, pos)?;
+                let dom = self.tm_to_ast_d(a, names, univs, self_name, d, steps, pos)?;
                 let dep = has_var(b, 0, 0, steps).map_err(|m| GeneralError::new("E-GEN-OMIT", pos, m))?;
                 if dep {
                     let bn = own_var(names);
                     names.push(bn.clone());
-                    let body = self.tm_to_ast_d(b, names, univs, d, steps, pos);
+                    let body = self.tm_to_ast_d(b, names, univs, self_name, d, steps, pos);
                     names.pop();
                     Term::Forall { binders: vec![Binder { name: bn, ty: dom }], body: Box::new(body?) }
                 } else {
                     names.push(String::new());
-                    let cod = self.tm_to_ast_d(b, names, univs, d, steps, pos);
+                    let cod = self.tm_to_ast_d(b, names, univs, self_name, d, steps, pos);
                     names.pop();
                     Term::Arrow { doms: vec![dom], cod: Box::new(cod?) }
                 }
             }
             Tm::Lam(a, b) => {
-                let dom = self.tm_to_ast_d(a, names, univs, d, steps, pos)?;
+                let dom = self.tm_to_ast_d(a, names, univs, self_name, d, steps, pos)?;
                 let bn = own_var(names);
                 names.push(bn.clone());
-                let body = self.tm_to_ast_d(b, names, univs, d, steps, pos);
+                let body = self.tm_to_ast_d(b, names, univs, self_name, d, steps, pos);
                 names.pop();
                 Term::Fun { binders: vec![Binder { name: bn, ty: dom }], body: Box::new(body?) }
             }
             Tm::Let(a, v, b) => {
-                let ty = self.tm_to_ast_d(a, names, univs, d, steps, pos)?;
-                let val = self.tm_to_ast_d(v, names, univs, d, steps, pos)?;
+                let ty = self.tm_to_ast_d(a, names, univs, self_name, d, steps, pos)?;
+                let val = self.tm_to_ast_d(v, names, univs, self_name, d, steps, pos)?;
                 let bn = own_var(names);
                 names.push(bn.clone());
-                let body = self.tm_to_ast_d(b, names, univs, d, steps, pos);
+                let body = self.tm_to_ast_d(b, names, univs, self_name, d, steps, pos);
                 names.pop();
                 Term::Let { name: bn, ty: Box::new(ty), val: Box::new(val), body: Box::new(body?) }
             }
             Tm::Fix(a, b) => {
-                let ty = self.tm_to_ast_d(a, names, univs, d, steps, pos)?;
+                let ty = self.tm_to_ast_d(a, names, univs, self_name, d, steps, pos)?;
                 let bn = own_var(names);
                 names.push(bn.clone());
-                let body = self.tm_to_ast_d(b, names, univs, d, steps, pos);
+                let body = self.tm_to_ast_d(b, names, univs, self_name, d, steps, pos);
                 names.pop();
                 Term::Fix { name: bn, ty: Box::new(ty), body: Box::new(body?) }
             }
