@@ -2301,6 +2301,581 @@ theorem commonsAllocationParamIndep (p : MixedCommonsParams) (s : MixedCommonsSt
         (d := ()) (v := equalShareAlloc))
   exact ⟨hInd, hNotNorm, rfl, hBudget, hBudget, hNotAlloc⟩
 
+/-! ### IV.9 Sybil-Immune Global Cooldown, Stake-Conserved Brake & Griefing Wall -/
+
+section SybilImmuneBrake
+
+set_option autoImplicit false
+set_option backward.match.sparseCases false
+
+/-- Dynamic state replacing per-ID cooldown with an identity-free global brake cooldown
+`globalCool` (frozen while `0 < brakeLeft`). -/
+structure GlobalBrakeState where
+  base       : Nat
+  rem        : Nat → Nat
+  brakeLeft  : Nat
+  globalCool : Nat
+
+/-- Shared-base accounting invariant for `GlobalBrakeState`. -/
+def globalLedgerValid (p : MixedCommonsParams) (s : GlobalBrakeState) : Prop :=
+  p.sharedFloor + sumOn p.ids s.rem ≤ s.base
+
+/-- Local draw admissibility for `GlobalBrakeState`. -/
+def globalDrawAdmissible (p : MixedCommonsParams) (s : GlobalBrakeState) (d : Nat → Nat) : Prop :=
+  ∀ i, i ∈ p.ids → d i ≤ s.rem i ∧ (0 < s.brakeLeft → d i = 0)
+
+/-- Global-cooldown step relation accepting ANY unbounded `caller : Nat` (drops `c ∈ p.ids` and
+`p.ids.Nodup`). `globalCool` freezes while `0 < s.brakeLeft` and decrements on unbraked draws. -/
+def globalBrakeStep (p : MixedCommonsParams) (s : GlobalBrakeState) (a : MixedCommonsAct)
+    (t : GlobalBrakeState) : Prop :=
+  match a with
+  | .draw d =>
+      globalDrawAdmissible p s d ∧
+      t = {
+        base := s.base + p.refillBudget - sumOn p.ids d
+        rem := fun i => s.rem i - d i + p.refill i
+        brakeLeft := s.brakeLeft - 1
+        globalCool := cooldownDec s.brakeLeft s.globalCool
+      }
+  | .invokeBrake _ =>
+      s.brakeLeft = 0 ∧ s.globalCool = 0 ∧
+      t = {
+        base := s.base
+        rem := s.rem
+        brakeLeft := p.brakeMax
+        globalCool := p.cooldownMin
+      }
+
+/-- Process induced by `globalBrakeStep`. -/
+def globalBrakeProcess (p : MixedCommonsParams) : Process GlobalBrakeState MixedCommonsAct where
+  step := globalBrakeStep p
+
+theorem globalBrakeLedgerInvariant (p : MixedCommonsParams)
+    (hRef : sumOn p.ids p.refill ≤ p.refillBudget) :
+    Invariant (globalBrakeProcess p) (globalLedgerValid p) := by
+  intro s a t hStep hValid
+  cases a with
+  | draw d =>
+    rcases hStep with ⟨hAdm, rfl⟩
+    have hdLe : ∀ i, i ∈ p.ids → d i ≤ s.rem i := fun i hi => (hAdm i hi).1
+    have hCons := sumOnSubAdd (rem := s.rem) (d := d) (ref := p.refill) hdLe
+    have hSumLe : p.sharedFloor + sumOn p.ids (fun i => s.rem i - d i + p.refill i) + sumOn p.ids d ≤
+        s.base + p.refillBudget := by
+      calc
+        p.sharedFloor + sumOn p.ids (fun i => s.rem i - d i + p.refill i) + sumOn p.ids d =
+            p.sharedFloor + (sumOn p.ids (fun i => s.rem i - d i + p.refill i) + sumOn p.ids d) :=
+            Nat.add_assoc _ _ _
+        _ = p.sharedFloor + (sumOn p.ids s.rem + sumOn p.ids p.refill) :=
+            congrArg (p.sharedFloor + ·) hCons
+        _ = (p.sharedFloor + sumOn p.ids s.rem) + sumOn p.ids p.refill :=
+            (Nat.add_assoc _ _ _).symm
+        _ ≤ s.base + p.refillBudget := Nat.add_le_add hValid hRef
+    exact leSubOfAddLe (Nat.add_comm (p.sharedFloor + _) (sumOn p.ids d) ▸ hSumLe)
+  | invokeBrake _ =>
+    rcases hStep with ⟨_, _, rfl⟩
+    exact hValid
+
+/-- Exact trace accounting for `globalBrakeProcess` tracking braked `.draw` ticks `b`, unbraked
+`.draw` ticks `u`, and total `.invokeBrake` calls `m` across arbitrary unbounded `caller : Nat`. -/
+inductive GlobalBrakeCounts (p : MixedCommonsParams) :
+    GlobalBrakeState → List MixedCommonsAct → GlobalBrakeState → Nat → Nat → Nat → Prop where
+  | nil (s : GlobalBrakeState) : GlobalBrakeCounts p s [] s 0 0 0
+  | drawBraked {s m t d as b u inv} :
+      0 < s.brakeLeft →
+      globalBrakeStep p s (.draw d) m →
+      GlobalBrakeCounts p m as t b u inv →
+      GlobalBrakeCounts p s (.draw d :: as) t (b + 1) u inv
+  | drawUnbraked {s m t d as b u inv} :
+      s.brakeLeft = 0 →
+      globalBrakeStep p s (.draw d) m →
+      GlobalBrakeCounts p m as t b u inv →
+      GlobalBrakeCounts p s (.draw d :: as) t b (u + 1) inv
+  | invoke {s m t c as b u inv} :
+      globalBrakeStep p s (.invokeBrake c) m →
+      GlobalBrakeCounts p m as t b u inv →
+      GlobalBrakeCounts p s (.invokeBrake c :: as) t b u (inv + 1)
+
+theorem traceToGlobalBrakeCounts {p : MixedCommonsParams} {s t : GlobalBrakeState}
+    {as : List MixedCommonsAct} (hTr : Trace (globalBrakeProcess p) s as t) :
+    ∃ b u inv, GlobalBrakeCounts p s as t b u inv := by
+  induction hTr with
+  | nil s => exact ⟨0, 0, 0, .nil s⟩
+  | @cons s m t a as hStep _ ih =>
+    obtain ⟨b, u, inv, hbc⟩ := ih
+    cases a with
+    | draw d =>
+      cases hBr : s.brakeLeft with
+      | zero => exact ⟨b, u + 1, inv, .drawUnbraked hBr hStep hbc⟩
+      | succ k => exact ⟨b + 1, u, inv, .drawBraked (hBr ▸ Nat.succ_pos k) hStep hbc⟩
+    | invokeBrake c => exact ⟨b, u, inv + 1, .invoke hStep hbc⟩
+
+private theorem globalBrakedLe {p : MixedCommonsParams}
+    {s t : GlobalBrakeState} {as : List MixedCommonsAct} {b u inv : Nat}
+    (hbc : GlobalBrakeCounts p s as t b u inv) :
+    b ≤ s.brakeLeft + inv * p.brakeMax := by
+  induction hbc with
+  | nil _ => exact Nat.zero_le _
+  | @drawBraked s m t d as b u inv hBr hStep _ ih =>
+    rcases hStep with ⟨_, rfl⟩
+    have hPos : 1 ≤ s.brakeLeft := hBr
+    calc
+      b + 1 ≤ ((s.brakeLeft - 1) + inv * p.brakeMax) + 1 := Nat.add_le_add_right ih 1
+      _ = ((s.brakeLeft - 1) + 1) + inv * p.brakeMax :=
+          Nat.add_right_comm (s.brakeLeft - 1) (inv * p.brakeMax) 1
+      _ = s.brakeLeft + inv * p.brakeMax :=
+          congrArg (· + inv * p.brakeMax) (subAddCancel hPos)
+  | @drawUnbraked s m t d as b u inv hBr hStep _ ih =>
+    rcases hStep with ⟨_, rfl⟩
+    have hEq : s.brakeLeft - 1 = s.brakeLeft := by rw [hBr]
+    exact hEq ▸ ih
+  | @invoke s m t c as b u inv hStep _ ih =>
+    rcases hStep with ⟨hBr0, _, rfl⟩
+    rw [hBr0, Nat.zero_add]
+    calc
+      b ≤ p.brakeMax + inv * p.brakeMax := ih
+      _ = inv * p.brakeMax + p.brakeMax := Nat.add_comm _ _
+      _ = (inv + 1) * p.brakeMax := (Nat.succ_mul inv p.brakeMax).symm
+
+private theorem globalInvokesCooldownBound {p : MixedCommonsParams}
+    {s t : GlobalBrakeState} {as : List MixedCommonsAct} {b u inv : Nat}
+    (hbc : GlobalBrakeCounts p s as t b u inv) :
+    0 < inv → s.globalCool + (inv - 1) * p.cooldownMin ≤ u := by
+  induction hbc with
+  | nil _ => intro h; exact False.elim (Nat.not_lt_zero 0 h)
+  | @drawBraked s m t d as b u inv hBr hStep _ ih =>
+    intro hInv
+    rcases hStep with ⟨_, rfl⟩
+    have hEq : cooldownDec s.brakeLeft s.globalCool = s.globalCool := by
+      cases h : s.brakeLeft with
+      | zero => exact False.elim (Nat.lt_irrefl 0 (h ▸ hBr))
+      | succ _ => rfl
+    dsimp only at ih
+    rw [hEq] at ih
+    exact ih hInv
+  | @drawUnbraked s m t d as b u inv hBr hStep _ ih =>
+    intro hInv
+    rcases hStep with ⟨_, rfl⟩
+    have hEq : cooldownDec s.brakeLeft s.globalCool = s.globalCool - 1 := by
+      rw [hBr]; rfl
+    dsimp only at ih
+    rw [hEq] at ih
+    have hPrev := ih hInv
+    have hCoolLe : s.globalCool ≤ (s.globalCool - 1) + 1 := by
+      cases s.globalCool with
+      | zero => exact Nat.zero_le 1
+      | succ k => exact Nat.le_refl (k + 1)
+    calc
+      s.globalCool + (inv - 1) * p.cooldownMin ≤
+          ((s.globalCool - 1) + 1) + (inv - 1) * p.cooldownMin :=
+          Nat.add_le_add_right hCoolLe _
+      _ = ((s.globalCool - 1) + (inv - 1) * p.cooldownMin) + 1 :=
+          Nat.add_right_comm (s.globalCool - 1) 1 _
+      _ ≤ u + 1 := Nat.add_le_add_right hPrev 1
+  | @invoke s m t c as b u inv hStep _ ih =>
+    intro _
+    rcases hStep with ⟨_, hCool0, rfl⟩
+    rw [hCool0, Nat.zero_add]
+    change inv * p.cooldownMin ≤ u
+    cases inv with
+    | zero =>
+      rw [Nat.zero_mul]
+      exact Nat.zero_le u
+    | succ k =>
+      have hPrev := ih (Nat.succ_pos k)
+      change p.cooldownMin + k * p.cooldownMin ≤ u at hPrev
+      rw [Nat.succ_mul, Nat.add_comm]
+      exact hPrev
+
+/-- Open-identity variant of `nonSovereignStep` dropping `c ∈ p.ids ∧ p.ids.Nodup`, illustrating
+how per-ID cooldown collapses under unbounded Sybil IDs (`c_k = k`). -/
+def openIdPerAgentStep (p : MixedCommonsParams) (s : MixedCommonsState) (a : MixedCommonsAct)
+    (t : MixedCommonsState) : Prop :=
+  match a with
+  | .draw d => nonSovereignStep p s (.draw d) t
+  | .invokeBrake c =>
+      s.brakeLeft = 0 ∧ s.cool c = 0 ∧
+      t = {
+        base := s.base
+        rem := s.rem
+        brakeLeft := p.brakeMax
+        cool := fun i => cond (Nat.beq i c) p.cooldownMin (s.cool i)
+      }
+
+/-- Observable global brake-port firing output on a griefed trace at cooldown tick `t`. -/
+def globalBrakePortEnabled (s : GlobalBrakeState) : Bool :=
+  Nat.beq s.brakeLeft 0 && Nat.beq s.globalCool 0
+
+/-- **Sybil-Immune Global Brake Duty Cycle & Unverified Griefing Wall
+(`globalBrakeCooldownSybilImmuneAndGriefingWall`):**
+Dropping the fixed-ID `p.ids.Nodup` assumption via an identity-free global cooldown `globalCool`:
+1. **Safety invariant:** `globalLedgerValid p` remains an `Invariant` of `globalBrakeProcess p`.
+2. **Unbounded-Sybil duty-cycle bound:** for ANY trace with arbitrary fresh Sybil IDs
+   `caller : Nat` starting unbraked (`s.brakeLeft = 0`), braked draws `b` vs unbraked draws `u`
+   satisfy the identity-independent duty bound
+   `b * (p.brakeMax + p.cooldownMin) ≤ p.brakeMax * (b + u + p.cooldownMin)`
+   (and `b * (p.brakeMax + p.cooldownMin) ≤ p.brakeMax * (b + u)` when starting at
+   `s.globalCool = p.cooldownMin`), completely independent of `p.ids.length` or Sybil count.
+3. **Sharp Sybil contrast against per-ID cooldown:** under `openIdPerAgentStep` (per-ID cooldown
+   without `p.ids`), a single fresh Sybil `c₁ ≠ c₀` re-invokes immediately after sunset with `0`
+   unbraked draws; under `globalBrakeStep`, EVERY caller `c : Nat` is blocked (`¬ Enabled`) while
+   `0 < globalCool`.
+4. **Unavoidable single-point unverified griefing wall (`FiniteLog.PrefixSplit`):** when
+   `0 < p.cooldownMin`, one bogus unverified brake leaves the port disabled (`globalCool > 0`)
+   during cooldown; a healthy world and a real-crisis world arriving during cooldown share the
+   identical port-output prefix (`false`), instantiating `FiniteLog.PrefixSplit`, refuting
+   `ExactPrefixCert`, and blinding every `SoundAlarm` on the brake-port log. -/
+theorem globalBrakeCooldownSybilImmuneAndGriefingWall (p : MixedCommonsParams)
+    (hRef : sumOn p.ids p.refill ≤ p.refillBudget) :
+    -- (1) Ledger invariant preserved
+    Invariant (globalBrakeProcess p) (globalLedgerValid p) ∧
+    -- (2) Identity-independent Sybil-immune duty-cycle bounds
+    (∀ {s t : GlobalBrakeState} {as : List MixedCommonsAct} {b u inv : Nat},
+      s.brakeLeft = 0 →
+      GlobalBrakeCounts p s as t b u inv →
+      b * (p.brakeMax + p.cooldownMin) ≤ p.brakeMax * (b + u + p.cooldownMin) ∧
+      (s.globalCool = p.cooldownMin →
+        b * (p.brakeMax + p.cooldownMin) ≤ p.brakeMax * (b + u))) ∧
+    -- (3) Sharp contrast: fresh Sybil c₁ ≠ c₀ bypasses per-ID cooldown at 0 unbraked ticks,
+    --     whereas global cooldown blocks EVERY caller c : Nat while 0 < s.globalCool
+    ((∀ (s : MixedCommonsState) (c₀ c₁ : Nat), c₁ ≠ c₀ → s.brakeLeft = 0 →
+        s.cool c₀ = 0 → s.cool c₁ = 0 →
+        let sAfter := { s with brakeLeft := 0, cool := fun i => cond (Nat.beq i c₀) p.cooldownMin (s.cool i) }
+        ∃ t, openIdPerAgentStep p sAfter (.invokeBrake c₁) t) ∧
+     (∀ (s : GlobalBrakeState) (c : Nat), 0 < s.globalCool →
+        ¬ Enabled (globalBrakeProcess p) s (.invokeBrake c))) ∧
+    -- (4) Unavoidable single-point unverified griefing wall (FiniteLog.PrefixSplit)
+    (0 < p.cooldownMin →
+      let postGrief : GlobalBrakeState :=
+        { base := p.sharedFloor, rem := fun _ => 0, brakeLeft := 0, globalCool := p.cooldownMin }
+      let portPrefix : Nat → Bool → Bool := fun _ _ => globalBrakePortEnabled postGrief
+      let D : Bool → Prop := fun _ => True
+      let TrueSafe : Bool → Prop := fun w => w = true
+      (∀ c : Nat, ¬ Enabled (globalBrakeProcess p) postGrief (.invokeBrake c)) ∧
+      Dao.Core.Kernel.FiniteLog.PrefixSplit portPrefix D TrueSafe 0 ∧
+      ¬ Dao.Core.Kernel.FiniteLog.ExactPrefixCert portPrefix D TrueSafe 0 ∧
+      (∀ alarm : Bool → Bool,
+        Dao.Core.Kernel.FiniteLog.SoundAlarm portPrefix D TrueSafe 0 alarm →
+        ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (portPrefix 0 b) = false)) := by
+  refine ⟨globalBrakeLedgerInvariant p hRef, ?_, ⟨?_, ?_⟩, ?_⟩
+  · intro s t as b u inv hBr0 hbc
+    have hBLe : b ≤ inv * p.brakeMax := by
+      have h1 := globalBrakedLe hbc
+      rw [hBr0, Nat.zero_add] at h1
+      exact h1
+    constructor
+    · cases inv with
+      | zero =>
+        rw [Nat.zero_mul] at hBLe
+        have hb0 : b = 0 := Nat.eq_zero_of_le_zero hBLe
+        rw [hb0, Nat.zero_mul]
+        exact Nat.zero_le _
+      | succ k =>
+        have hU := globalInvokesCooldownBound hbc (Nat.succ_pos k)
+        have hKC : k * p.cooldownMin ≤ u := Nat.le_trans (Nat.le_add_left _ _) hU
+        have hInvC : (k + 1) * p.cooldownMin ≤ u + p.cooldownMin := by
+          rw [Nat.succ_mul]
+          exact Nat.add_le_add_right hKC p.cooldownMin
+        calc
+          b * (p.brakeMax + p.cooldownMin) = b * p.brakeMax + b * p.cooldownMin :=
+            Nat.mul_add _ _ _
+          _ ≤ b * p.brakeMax + ((k + 1) * p.brakeMax) * p.cooldownMin :=
+            Nat.add_le_add_left (Nat.mul_le_mul_right p.cooldownMin hBLe) _
+          _ = p.brakeMax * b + p.brakeMax * ((k + 1) * p.cooldownMin) := by
+            have h1 : b * p.brakeMax = p.brakeMax * b := Nat.mul_comm _ _
+            have h2 : ((k + 1) * p.brakeMax) * p.cooldownMin =
+                p.brakeMax * ((k + 1) * p.cooldownMin) := by
+              rw [Nat.mul_comm (k + 1) p.brakeMax, mulAssocNat]
+            rw [h1, h2]
+          _ ≤ p.brakeMax * b + p.brakeMax * (u + p.cooldownMin) :=
+            Nat.add_le_add_left (Nat.mul_le_mul_left p.brakeMax hInvC) _
+          _ = p.brakeMax * (b + (u + p.cooldownMin)) := (Nat.mul_add p.brakeMax _ _).symm
+          _ = p.brakeMax * (b + u + p.cooldownMin) := by rw [Nat.add_assoc]
+    · intro hCoolFull
+      cases inv with
+      | zero =>
+        rw [Nat.zero_mul] at hBLe
+        have hb0 : b = 0 := Nat.eq_zero_of_le_zero hBLe
+        rw [hb0, Nat.zero_mul]
+        exact Nat.zero_le _
+      | succ k =>
+        have hU := globalInvokesCooldownBound hbc (Nat.succ_pos k)
+        rw [hCoolFull] at hU
+        have hInvC : (k + 1) * p.cooldownMin ≤ u := by
+          rw [Nat.succ_mul, Nat.add_comm]
+          exact hU
+        calc
+          b * (p.brakeMax + p.cooldownMin) = b * p.brakeMax + b * p.cooldownMin :=
+            Nat.mul_add _ _ _
+          _ ≤ b * p.brakeMax + ((k + 1) * p.brakeMax) * p.cooldownMin :=
+            Nat.add_le_add_left (Nat.mul_le_mul_right p.cooldownMin hBLe) _
+          _ = p.brakeMax * b + p.brakeMax * ((k + 1) * p.cooldownMin) := by
+            have h1 : b * p.brakeMax = p.brakeMax * b := Nat.mul_comm _ _
+            have h2 : ((k + 1) * p.brakeMax) * p.cooldownMin =
+                p.brakeMax * ((k + 1) * p.cooldownMin) := by
+              rw [Nat.mul_comm (k + 1) p.brakeMax, mulAssocNat]
+            rw [h1, h2]
+          _ ≤ p.brakeMax * b + p.brakeMax * u :=
+            Nat.add_le_add_left (Nat.mul_le_mul_left p.brakeMax hInvC) _
+          _ = p.brakeMax * (b + u) := (Nat.mul_add p.brakeMax _ _).symm
+  · intro s c₀ c₁ hNe _ _ hCool1
+    refine ⟨{ s with
+      brakeLeft := p.brakeMax
+      cool := fun i => cond (Nat.beq i c₁) p.cooldownMin
+        (cond (Nat.beq i c₀) p.cooldownMin (s.cool i)) }, rfl, ?_, rfl⟩
+    change cond (Nat.beq c₁ c₀) p.cooldownMin (s.cool c₁) = 0
+    rw [natBeqFalseOfNe hNe]
+    exact hCool1
+  · intro s c hCoolPos ⟨_, _, hCool0, _⟩
+    exact Nat.lt_irrefl 0 (hCool0 ▸ hCoolPos)
+  · intro hCoolPos
+    let postGrief : GlobalBrakeState :=
+      { base := p.sharedFloor, rem := fun _ => 0, brakeLeft := 0, globalCool := p.cooldownMin }
+    let portPrefix : Nat → Bool → Bool := fun _ _ => globalBrakePortEnabled postGrief
+    let D : Bool → Prop := fun _ => True
+    let TrueSafe : Bool → Prop := fun w => w = true
+    have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit portPrefix D TrueSafe 0 :=
+      ⟨true, false, trivial, trivial, rfl, rfl, fun h => Bool.noConfusion h⟩
+    refine ⟨fun c ⟨_, _, hCool0, _⟩ => Nat.lt_irrefl 0 (hCool0 ▸ hCoolPos),
+      hSplit,
+      Dao.Core.Kernel.FiniteLog.splitRefutesExactCert hSplit,
+      fun alarm hS => Dao.Core.Kernel.FiniteLog.splitPassesBad hSplit alarm hS⟩
+
+/-- Total conserved stake across an arbitrary list of `(identity, balance)` accounts. -/
+def totalStake : List (Nat × Nat) → Nat
+  | [] => 0
+  | (_, bal) :: rest => bal + totalStake rest
+
+/-- State of a stake-conserved brake system over an unbounded Sybil identity space. -/
+structure StakeBrakeState where
+  brakeLeft : Nat
+  accts     : List (Nat × Nat)
+
+/-- Actions of the stake-conserved brake system:
+- `drawTick`: advances time by one tick (decrementing `brakeLeft`);
+- `splitSybil pre id newId a₁ a₂ post`: splits account `(id, a₁ + a₂)` into `(id, a₁)` and fresh
+  Sybil `(newId, a₂)` conserving total stake;
+- `invokeStakeBrake pre id bal post`: invokes a brake of duration `brakeMax` by burning `bond`
+  from account `(id, bal)` (`bond ≤ bal`). -/
+inductive StakeBrakeAct where
+  | drawTick
+  | splitSybil (pre : List (Nat × Nat)) (id newId a₁ a₂ : Nat) (post : List (Nat × Nat))
+  | invokeStakeBrake (pre : List (Nat × Nat)) (id bal : Nat) (post : List (Nat × Nat))
+
+/-- Step relation of the stake-conserved brake system (no fixed `p.ids` list). -/
+def stakeBrakeStep (brakeMax bond : Nat) (s : StakeBrakeState) (a : StakeBrakeAct)
+    (t : StakeBrakeState) : Prop :=
+  match a with
+  | .drawTick =>
+      t = { brakeLeft := s.brakeLeft - 1, accts := s.accts }
+  | .splitSybil pre id newId a₁ a₂ post =>
+      s.accts = pre ++ (id, a₁ + a₂) :: post ∧
+      t = { brakeLeft := s.brakeLeft, accts := pre ++ (id, a₁) :: (newId, a₂) :: post }
+  | .invokeStakeBrake pre id bal post =>
+      s.brakeLeft = 0 ∧
+      bond ≤ bal ∧
+      s.accts = pre ++ (id, bal) :: post ∧
+      t = { brakeLeft := brakeMax, accts := pre ++ (id, bal - bond) :: post }
+
+/-- Trace accounting for `stakeBrakeStep` recording braked ticks `b` and brake invocations `inv`. -/
+inductive StakeBrakeCounts (brakeMax bond : Nat) :
+    StakeBrakeState → List StakeBrakeAct → StakeBrakeState → Nat → Nat → Prop where
+  | nil (s : StakeBrakeState) : StakeBrakeCounts brakeMax bond s [] s 0 0
+  | drawBraked {s m t as b inv} :
+      0 < s.brakeLeft →
+      stakeBrakeStep brakeMax bond s .drawTick m →
+      StakeBrakeCounts brakeMax bond m as t b inv →
+      StakeBrakeCounts brakeMax bond s (.drawTick :: as) t (b + 1) inv
+  | drawUnbraked {s m t as b inv} :
+      s.brakeLeft = 0 →
+      stakeBrakeStep brakeMax bond s .drawTick m →
+      StakeBrakeCounts brakeMax bond m as t b inv →
+      StakeBrakeCounts brakeMax bond s (.drawTick :: as) t b inv
+  | split {s m t pre id newId a₁ a₂ post as b inv} :
+      stakeBrakeStep brakeMax bond s (.splitSybil pre id newId a₁ a₂ post) m →
+      StakeBrakeCounts brakeMax bond m as t b inv →
+      StakeBrakeCounts brakeMax bond s (.splitSybil pre id newId a₁ a₂ post :: as) t b inv
+  | invoke {s m t pre id bal post as b inv} :
+      stakeBrakeStep brakeMax bond s (.invokeStakeBrake pre id bal post) m →
+      StakeBrakeCounts brakeMax bond m as t b inv →
+      StakeBrakeCounts brakeMax bond s (.invokeStakeBrake pre id bal post :: as) t b (inv + 1)
+
+private theorem totalStakeAppend (xs ys : List (Nat × Nat)) :
+    totalStake (xs ++ ys) = totalStake xs + totalStake ys := by
+  induction xs with
+  | nil => exact (Nat.zero_add _).symm
+  | cons hd tl ih =>
+    cases hd with
+    | mk _ bal =>
+      change bal + totalStake (tl ++ ys) = (bal + totalStake tl) + totalStake ys
+      rw [ih, Nat.add_assoc]
+
+private theorem stakeConservationTrace {brakeMax bond : Nat}
+    {s t : StakeBrakeState} {as : List StakeBrakeAct} {b inv : Nat}
+    (hbc : StakeBrakeCounts brakeMax bond s as t b inv) :
+    totalStake t.accts + inv * bond = totalStake s.accts ∧
+    b ≤ s.brakeLeft + inv * brakeMax := by
+  induction hbc with
+  | nil s =>
+    rw [Nat.zero_mul, Nat.add_zero]
+    exact ⟨rfl, Nat.zero_le _⟩
+  | @drawBraked s m t as b inv hBr hStep _ ih =>
+    rcases hStep with rfl
+    refine ⟨ih.1, ?_⟩
+    have hPos : 1 ≤ s.brakeLeft := hBr
+    calc
+      b + 1 ≤ ((s.brakeLeft - 1) + inv * brakeMax) + 1 := Nat.add_le_add_right ih.2 1
+      _ = ((s.brakeLeft - 1) + 1) + inv * brakeMax := Nat.add_right_comm _ _ 1
+      _ = s.brakeLeft + inv * brakeMax := congrArg (· + inv * brakeMax) (subAddCancel hPos)
+  | @drawUnbraked s m t as b inv hBr hStep _ ih =>
+    rcases hStep with rfl
+    have hEq : s.brakeLeft - 1 = s.brakeLeft := by rw [hBr]
+    exact ⟨ih.1, hEq ▸ ih.2⟩
+  | @split s m t pre id newId a₁ a₂ post as b inv hStep _ ih =>
+    rcases hStep with ⟨hPre, rfl⟩
+    have hEqStake : totalStake (pre ++ (id, a₁) :: (newId, a₂) :: post) = totalStake s.accts := by
+      rw [hPre, totalStakeAppend, totalStakeAppend]
+      change totalStake pre + (a₁ + (a₂ + totalStake post)) =
+        totalStake pre + ((a₁ + a₂) + totalStake post)
+      rw [Nat.add_assoc a₁ a₂ (totalStake post)]
+    exact ⟨ih.1.trans hEqStake, ih.2⟩
+  | @invoke s m t pre id bal post as b inv hStep _ ih =>
+    rcases hStep with ⟨hBr0, hBondLe, hPre, rfl⟩
+    have hStakeDrop : totalStake (pre ++ (id, bal - bond) :: post) + bond = totalStake s.accts := by
+      rw [hPre, totalStakeAppend, totalStakeAppend]
+      change (totalStake pre + ((bal - bond) + totalStake post)) + bond =
+        totalStake pre + (bal + totalStake post)
+      calc
+        (totalStake pre + ((bal - bond) + totalStake post)) + bond =
+            totalStake pre + (((bal - bond) + totalStake post) + bond) := Nat.add_assoc _ _ _
+        _ = totalStake pre + (((bal - bond) + bond) + totalStake post) :=
+            congrArg (totalStake pre + ·) (Nat.add_right_comm (bal - bond) (totalStake post) bond)
+        _ = totalStake pre + (bal + totalStake post) :=
+            congrArg (fun x => totalStake pre + (x + totalStake post)) (subAddCancel hBondLe)
+    refine ⟨?_, ?_⟩
+    · calc
+        totalStake t.accts + (inv + 1) * bond =
+            totalStake t.accts + (inv * bond + bond) := by rw [Nat.succ_mul]
+        _ = (totalStake t.accts + inv * bond) + bond := (Nat.add_assoc _ _ _).symm
+        _ = totalStake (pre ++ (id, bal - bond) :: post) + bond := congrArg (· + bond) ih.1
+        _ = totalStake s.accts := hStakeDrop
+    · rw [hBr0, Nat.zero_add]
+      calc
+        b ≤ brakeMax + inv * brakeMax := ih.2
+        _ = inv * brakeMax + brakeMax := Nat.add_comm _ _
+        _ = (inv + 1) * brakeMax := (Nat.succ_mul inv brakeMax).symm
+
+/-- Non-oracle stake-gate firing signal for an account with balance `vBal` under floor `bond`. -/
+def stakeGateFires (bond vBal : Nat) : Bool :=
+  Nat.ble bond vBal
+
+/-- **Stake-Conserved Sybil-Invariant Brake & Poor-Victim Exclusion Wall
+(`stakeConservedBrakeSybilInvariant`):**
+Replacing fixed `p.ids` with a conserved stake ledger (`totalStake` invariant under arbitrary
+`splitSybil` account creation):
+1. **Exact stake conservation & Sybil-invariant burst bound:** for ANY trace interleaving arbitrary
+   Sybil splits and brake invocations starting unbraked (`s.brakeLeft = 0`) with initial stake
+   `S := totalStake s.accts`,
+   - `totalStake t.accts + inv * bond = S`,
+   - `inv * bond ≤ S`,
+   - if `0 < bond`, `inv ≤ S / bond` and total braked ticks satisfy `b ≤ (S / bond) * brakeMax` —
+     completely invariant under creating arbitrarily many fresh Sybil accounts.
+2. **Poor-victim exclusion wall (`FiniteLog.PrefixSplit`):** whenever `vBal < bond`, the stake
+   gate returns `false` on both healthy and breached worlds, instantiating `FiniteLog.PrefixSplit`,
+   refuting `ExactPrefixCert`, and blinding every `SoundAlarm`.
+3. **Verified-refund vs. dumb flat-burn separation:** both block unfunded Sybil spam (`0 < bond`),
+   whereas across repeated verifiable crises (`k` rounds with `bond ≤ honestBal`), flat burn drains
+   `honestBal` strictly below `bond` in `honestBal / bond + 1` crises while verified-refund keeps
+   `honestBal` intact at every round. -/
+theorem stakeConservedBrakeSybilInvariant (brakeMax bond : Nat) :
+    -- (1) Exact Sybil-invariant conservation and burst bound
+    (∀ {s t : StakeBrakeState} {as : List StakeBrakeAct} {b inv : Nat},
+      s.brakeLeft = 0 →
+      StakeBrakeCounts brakeMax bond s as t b inv →
+      totalStake t.accts + inv * bond = totalStake s.accts ∧
+      inv * bond ≤ totalStake s.accts ∧
+      (0 < bond → inv ≤ totalStake s.accts / bond ∧ b ≤ (totalStake s.accts / bond) * brakeMax)) ∧
+    -- (2) Poor-victim exclusion wall (FiniteLog.PrefixSplit)
+    (∀ vBal : Nat, vBal < bond →
+      let gatePrefix : Nat → Bool → Bool := fun _ _ => stakeGateFires bond vBal
+      let D : Bool → Prop := fun _ => True
+      let TrueSafe : Bool → Prop := fun w => w = true
+      stakeGateFires bond vBal = false ∧
+      Dao.Core.Kernel.FiniteLog.PrefixSplit gatePrefix D TrueSafe 0 ∧
+      ¬ Dao.Core.Kernel.FiniteLog.ExactPrefixCert gatePrefix D TrueSafe 0 ∧
+      (∀ alarm : Bool → Bool,
+        Dao.Core.Kernel.FiniteLog.SoundAlarm gatePrefix D TrueSafe 0 alarm →
+        ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (gatePrefix 0 b) = false)) ∧
+    -- (3) Dumb flat burn vs. verified-refund separation on funded honest triggers
+    (0 < bond →
+      stakeGateFires bond 0 = false ∧
+      ∀ honestBal : Nat, bond ≤ honestBal →
+        let flatBurnBal : Nat → Nat := fun k => honestBal - k * bond
+        let refundBal : Nat → Nat := fun _ => honestBal
+        (∀ k : Nat, bond ≤ refundBal k) ∧
+        flatBurnBal (honestBal / bond + 1) < bond) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro s t as b inv hBr0 hbc
+    have hCons := stakeConservationTrace hbc
+    have hInvLe : inv * bond ≤ totalStake s.accts :=
+      Nat.le_trans (Nat.le_add_left _ _) (Nat.le_of_eq hCons.1)
+    refine ⟨hCons.1, hInvLe, fun hBondPos => ?_⟩
+    have hDecomp := divModDecomp hBondPos (totalStake s.accts)
+    have hInvDiv : inv ≤ totalStake s.accts / bond := by
+      cases Nat.lt_or_ge (totalStake s.accts / bond) inv with
+      | inr hGe => exact hGe
+      | inl hLt =>
+        have hSucc : totalStake s.accts / bond + 1 ≤ inv := hLt
+        have hMul : (totalStake s.accts / bond) * bond + bond ≤ inv * bond := by
+          rw [← Nat.succ_mul]
+          exact Nat.mul_le_mul_right bond hSucc
+        have hStrict : totalStake s.accts < inv * bond := by
+          calc
+            totalStake s.accts = (totalStake s.accts / bond) * bond + totalStake s.accts % bond :=
+              hDecomp.1
+            _ < (totalStake s.accts / bond) * bond + bond :=
+              Nat.add_lt_add_left hDecomp.2 ((totalStake s.accts / bond) * bond)
+            _ ≤ inv * bond := hMul
+        exact False.elim (Nat.not_le_of_gt hStrict hInvLe)
+    have hBLe : b ≤ (totalStake s.accts / bond) * brakeMax := by
+      have hB := hCons.2
+      rw [hBr0, Nat.zero_add] at hB
+      exact Nat.le_trans hB (Nat.mul_le_mul_right brakeMax hInvDiv)
+    exact ⟨hInvDiv, hBLe⟩
+  · intro vBal hPoor
+    have hF : stakeGateFires bond vBal = false := by
+      unfold stakeGateFires
+      cases hb : Nat.ble bond vBal with
+      | false => rfl
+      | true => exact False.elim (Nat.not_lt_of_ge (natBleTrueIff.mp hb) hPoor)
+    let gatePrefix : Nat → Bool → Bool := fun _ _ => stakeGateFires bond vBal
+    let D : Bool → Prop := fun _ => True
+    let TrueSafe : Bool → Prop := fun w => w = true
+    have hSplit : Dao.Core.Kernel.FiniteLog.PrefixSplit gatePrefix D TrueSafe 0 :=
+      ⟨true, false, trivial, trivial, rfl, rfl, fun h => Bool.noConfusion h⟩
+    exact ⟨hF, hSplit,
+      Dao.Core.Kernel.FiniteLog.splitRefutesExactCert hSplit,
+      fun alarm hS => Dao.Core.Kernel.FiniteLog.splitPassesBad hSplit alarm hS⟩
+  · intro hBondPos
+    have hZeroF : stakeGateFires bond 0 = false := by
+      unfold stakeGateFires
+      cases hb : Nat.ble bond 0 with
+      | false => rfl
+      | true => exact False.elim (Nat.not_lt_of_ge (natBleTrueIff.mp hb) hBondPos)
+    refine ⟨hZeroF, fun honestBal hAff => ⟨fun _ => hAff, ?_⟩⟩
+    have hDecomp := divModDecomp hBondPos honestBal
+    have hLtMul : honestBal < (honestBal / bond + 1) * bond := by
+      rw [Nat.succ_mul]
+      calc
+        honestBal = (honestBal / bond) * bond + honestBal % bond := hDecomp.1
+        _ < (honestBal / bond) * bond + bond := Nat.add_lt_add_left hDecomp.2 _
+    have hZeroSub : honestBal - (honestBal / bond + 1) * bond = 0 :=
+      subEqZeroOfLe (Nat.le_of_lt hLtMul)
+    change honestBal - (honestBal / bond + 1) * bond < bond
+    rw [hZeroSub]
+    exact hBondPos
+
+end SybilImmuneBrake
+
 end MixedCommons
 
 end Dao.Alignment.Theory.MultiAgentCoSelection
