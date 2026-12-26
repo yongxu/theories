@@ -400,7 +400,7 @@ impl<'a> Writer<'a> {
 
     pub(super) fn level(&mut self, l: &GenLevel) -> R<GenLevel> {
         Ok(match l {
-            GenLevel::Concrete(_) => l.clone(),
+            GenLevel::Concrete(_) | GenLevel::Omitted => l.clone(),
             GenLevel::Succ(a) => GenLevel::Succ(Box::new(self.level(a)?)),
             GenLevel::Max(a, b) => GenLevel::Max(Box::new(self.level(a)?), Box::new(self.level(b)?)),
             GenLevel::IMax(a, b) => GenLevel::IMax(Box::new(self.level(a)?), Box::new(self.level(b)?)),

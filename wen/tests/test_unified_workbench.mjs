@@ -407,6 +407,38 @@ const serveLocal = readFileSync(path.join(wenRoot, 'web/serve_local.mjs'), 'utf8
 assert.match(serveLocal, /pathname==='\/'\?'index\.html':pathname/, 'serve_local.mjs must keep GET / serving index.html');
 assert.match(serveLocal, /Unified Workbench: http:\/\/127\.0\.0\.1:\$\{port\}\/workbench\.html/, 'serve_local.mjs must print Unified Workbench URL');
 
+// Op 6: OP_COMPILE_SEXPR (Lisp+算子 Benchmark A parity, Benchmark B 5 audits, Red-Card rejection)
+const benchASexpr = readFileSync(path.join(wenRoot, 'examples/sexpr/finite_log.swen'), 'utf8');
+const elegantGwen = readFileSync(path.join(wenRoot, 'examples/general/elegant_showcase.gwen'), 'utf8');
+const gwenCh0 = callJson(1, { source: elegantGwen }).chapters[0];
+const sexprA = callJson(6, { src: benchASexpr, include_expand: true, include_ast: true });
+assert.equal(sexprA.ok, true, JSON.stringify(sexprA));
+assert.equal(sexprA.schema, 'wen-sexpr-bundle/v1');
+assert.equal(sexprA.face_hex, gwenCh0.face_hex, 'Op 6 FaceId must match Op 1 .gwen bitwise');
+assert.equal(sexprA.root_hex, gwenCh0.root_hex, 'Op 6 RootId must match Op 1 .gwen bitwise');
+assert.equal(sexprA.dual_edition_verified, true);
+assert.equal(sexprA.wall_bits, 0);
+
+const benchBSexpr = readFileSync(path.join(wenRoot, 'examples/sexpr/alignment_loop.swen'), 'utf8');
+const sexprB = callJson(6, { src: benchBSexpr, include_expand: false, include_ast: true });
+assert.equal(sexprB.ok, true, JSON.stringify(sexprB));
+assert.equal(sexprB.store_rehearsal_invariant, true);
+assert.equal(sexprB.audit_reports.length, 5);
+
+const sexprBad = callJson(6, { src: '(算 (空壳 x y) x)' });
+assert.equal(sexprBad.ok, false);
+assert.equal(sexprBad.code, 'E-OP-UNUSED-SLOT');
+assert.equal(sexprBad.operator, '空壳');
+assert.equal(sexprBad.slot, 'y');
+
+const wbHtmlSexpr = readFileSync(path.join(wenRoot, 'web/workbench.html'), 'utf8');
+assert.match(wbHtmlSexpr, /btn-wen-mode-sexpr/, 'workbench.html must have S-expr toggle button');
+assert.match(wbHtmlSexpr, /btn-wen-sexpr-parity/, 'workbench.html must have Op 6 parity button');
+assert.doesNotMatch(wbHtmlSexpr, /\sstyle=/i, 'workbench.html must have zero inline style attributes');
+
+const wbMjsSexpr = readFileSync(path.join(wenRoot, 'web/workbench.mjs'), 'utf8');
+assert.doesNotMatch(wbMjsSexpr, /innerHTML/i, 'workbench.mjs must have zero innerHTML');
+
 console.log(
-  `PASS test_unified_workbench: wasm=${wasmBytes.length} B, 0-import, 0-float, strict 4-export ABI, Ops 0..5 + static UI checks OK`,
+  `PASS test_unified_workbench: wasm=${wasmBytes.length} B, 0-import, 0-float, strict 4-export ABI, Ops 0..6 + static UI checks OK`,
 );

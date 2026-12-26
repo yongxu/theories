@@ -24,6 +24,7 @@
 extern crate alloc;
 
 pub mod json;
+pub mod sexpr;
 pub mod situation;
 
 use alloc::format;
@@ -48,6 +49,7 @@ pub const OP_COMPARE_BUNDLES: u32 = 2;
 pub const OP_COMPARE_DEFINITIONS: u32 = 3;
 pub const OP_DONG_ASK_RECHECK: u32 = 4;
 pub const OP_SITUATION_LOOP: u32 = 5;
+pub const OP_COMPILE_SEXPR: u32 = 6;
 
 const DEFAULT_DONG_FUEL: u64 = 5_000_000;
 const MAX_DONG_FUEL: u64 = 50_000_000;
@@ -1029,6 +1031,7 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
         OP_COMPARE_DEFINITIONS => op_compare_definitions(input),
         OP_DONG_ASK_RECHECK => op_dong_ask_recheck(input),
         OP_SITUATION_LOOP => situation::op_situation_loop(input),
+        OP_COMPILE_SEXPR => sexpr::op_compile_sexpr(input),
         _ => err_json("E-ABI-UNKNOWN-OP", "unknown operation id", None),
     }
 }

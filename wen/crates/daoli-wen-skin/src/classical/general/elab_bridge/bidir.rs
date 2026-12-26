@@ -122,7 +122,8 @@ impl<'v> Lowerer<'v> {
             | GenTerm::Phrase { body: e, .. } | GenTerm::Bracketed(e) | GenTerm::Blank { said: e, .. } | GenTerm::Change { body: e, .. } => {
                 self.term_uses_bidir(sc, e)
             }
-            GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::Slot(_) => false,
+            GenTerm::Prop | GenTerm::Slot(_) => false,
+            GenTerm::Type(l) | GenTerm::Sort(l) => l.contains_omitted(),
         }
     }
 
@@ -905,6 +906,10 @@ impl<'v> Lowerer<'v> {
                     .and_then(|cl| level_to_ast(&cl, univs).ok())
                     .unwrap_or(LevelAst::Zero);
                 Ok((ast, lv))
+            }
+            GenLevel::Omitted => {
+                let m = mctx.fresh_level_meta();
+                Ok((LevelAst::Zero, ULevel::Meta(m)))
             }
         }
     }

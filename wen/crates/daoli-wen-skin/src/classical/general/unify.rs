@@ -175,6 +175,22 @@ impl ULevel {
         })
     }
 
+    pub fn collect_metas_ordered(&self, out: &mut Vec<LevelMeta>) {
+        match self {
+            ULevel::Zero | ULevel::Param(_) => {}
+            ULevel::Meta(m) => {
+                if !out.contains(m) {
+                    out.push(*m);
+                }
+            }
+            ULevel::Succ(a) => a.collect_metas_ordered(out),
+            ULevel::Max(a, b) | ULevel::IMax(a, b) => {
+                a.collect_metas_ordered(out);
+                b.collect_metas_ordered(out);
+            }
+        }
+    }
+
     pub fn collect_metas(&self, out: &mut BTreeSet<LevelMeta>) {
         match self {
             ULevel::Zero | ULevel::Param(_) => {}
@@ -392,6 +408,32 @@ impl UTm {
             }
             UTm::SelfInd => mk(Tm::SelfInd),
         })
+    }
+
+    pub fn collect_level_metas_ordered(&self, out: &mut Vec<LevelMeta>) {
+        match self {
+            UTm::Sort(l) => l.collect_metas_ordered(out),
+            UTm::Var(_) | UTm::SelfInd => {}
+            UTm::Const(_, ls) | UTm::Ctor(_, _, ls) | UTm::Rec(_, ls) => {
+                for l in ls {
+                    l.collect_metas_ordered(out);
+                }
+            }
+            UTm::Pi(a, b) | UTm::Lam(a, b) | UTm::App(a, b) | UTm::Fix(a, b) => {
+                a.collect_level_metas_ordered(out);
+                b.collect_level_metas_ordered(out);
+            }
+            UTm::Let(a, v, b) => {
+                a.collect_level_metas_ordered(out);
+                v.collect_level_metas_ordered(out);
+                b.collect_level_metas_ordered(out);
+            }
+            UTm::Meta(_, args) => {
+                for a in args {
+                    a.collect_level_metas_ordered(out);
+                }
+            }
+        }
     }
 
     pub fn collect_metas(&self, tmetas: &mut BTreeSet<TermMeta>, lmetas: &mut BTreeSet<LevelMeta>) {
@@ -863,6 +905,44 @@ impl MetaCtx {
         }
         self.term_metas[m.0 as usize].solution = Some(z);
         Ok(())
+    }
+
+    /// Generalize unsolved `LevelMeta`s appearing in the given signature roots
+    /// (in deterministic left-to-right order) to fresh `Level::Param`s.
+    /// Any unsolved `LevelMeta` appearing only outside `sig_roots` remains
+    /// unsolved so zonking fails closed (`E-GEN-UNSOLVED-META`).
+    pub fn generalize_level_metas(
+        &mut self,
+        sig_roots: &[(&UTm, usize)],
+        existing_univs: &mut Vec<String>,
+    ) {
+        let mut order: Vec<LevelMeta> = Vec::new();
+        for (root, ctx_len) in sig_roots {
+            if let Ok(z) = self.zonk_utm_at(root, *ctx_len) {
+                z.collect_level_metas_ordered(&mut order);
+            } else {
+                root.collect_level_metas_ordered(&mut order);
+            }
+        }
+        let mut next_idx = existing_univs.len();
+        for m in order {
+            if self.level_sols.get(m.0 as usize).and_then(|s| s.as_ref()).is_some() {
+                continue;
+            }
+            let mut candidate = format!("u{next_idx}");
+            let mut bump = next_idx;
+            while existing_univs.iter().any(|u| u == &candidate) {
+                bump += 1;
+                candidate = format!("u{bump}");
+            }
+            let Ok(idx16) = u16::try_from(next_idx) else {
+                break;
+            };
+            if self.assign_level_meta(m, ULevel::Param(idx16)).is_ok() {
+                existing_univs.push(candidate);
+                next_idx += 1;
+            }
+        }
     }
 
     pub fn assign_level_meta(&mut self, m: LevelMeta, sol: ULevel) -> Result<(), UnifyError> {

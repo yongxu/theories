@@ -45,18 +45,25 @@
     <!-- View 1: 文 Author & Compare -->
     <section id="view-wen" class="wb-view" role="tabpanel" aria-labelledby="tab-wen">
       <div class="wb-card">
-        <h2>一 · 文 · 通用文言编译与 G2/G7 对照 (daoli_wen_native_wasm Ops 1/2/3)</h2>
+        <h2>一 · 文 · 通用文言 / Lisp+算子编译与 G2/G7 对照 (daoli_wen_native_wasm Ops 1/2/3/6)</h2>
         <div class="wb-toolbar">
+          <div class="wb-mode-switch" role="group" aria-label="View 1 Syntax Mode">
+            <button type="button" id="btn-wen-mode-gwen" aria-pressed="true">.gwen (通用文)</button>
+            <button type="button" id="btn-wen-mode-sexpr" aria-pressed="false">Lisp+算子 (S-expr)</button>
+          </div>
           <button type="button" id="btn-wen-compile" class="wb-primary">Op 1 · 编译甲稿</button>
           <button type="button" id="btn-wen-compare">Op 2 · G2 对照甲/乙</button>
           <button type="button" id="btn-wen-cmp-defs">Op 3 · G7 定义比较</button>
           <button type="button" id="btn-wen-load-g2" class="wb-quiet">载入 G2 漂移示例</button>
           <button type="button" id="btn-wen-load-g7" class="wb-quiet">载入 G7 样例示例</button>
+          <button type="button" id="btn-wen-load-sexpr-a" class="wb-quiet">载入基准 A · FiniteLog (S-expr)</button>
+          <button type="button" id="btn-wen-load-sexpr-b" class="wb-quiet">载入基准 B · 情境闭环 (S-expr)</button>
+          <button type="button" id="btn-wen-sexpr-parity" class="wb-quiet">Op 6 ↔ Op 1 逐比特对拍</button>
           <span id="wen-status" class="wb-note" role="status" aria-live="polite">等待运行</span>
         </div>
         <div class="wb-grid-2">
           <div>
-            <label class="wb-field-label" for="wen-source-a"><span>甲稿 · Draft A</span><span>wen-general-bundle/v1</span></label>
+            <label class="wb-field-label" for="wen-source-a"><span id="wen-source-a-label">甲稿 · Draft A</span><span id="wen-source-a-schema">wen-general-bundle/v1</span></label>
             <textarea id="wen-source-a" spellcheck="false" autocapitalize="off"></textarea>
           </div>
           <div>

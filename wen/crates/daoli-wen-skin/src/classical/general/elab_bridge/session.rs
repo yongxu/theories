@@ -36,6 +36,136 @@ impl GeneralSession {
         })
     }
 
+    /// Start a new session preloaded with `00_c0_bootstrap.wenz` AND its
+    /// inferred implicit type-parameter masks (used by the S-expr operator layer
+    /// so `空消`, `同`, `积`, `有`, `依积`, `分` work without raw `(@ ...)`).
+    /// Leaves [`Self::with_bootstrap`] unchanged for legacy `.gwen` bit-identity.
+    pub fn with_bootstrap_implicits() -> R<Self> {
+        let mut s = Self::with_bootstrap()?;
+        let units = parse_wenz(BOOTSTRAP_WENZ, Skin::Zh)
+            .map_err(|e| GeneralError::new("E-GEN-BOOTSTRAP", 0, format!("基础库解析失败: {e}")))?;
+        for u in &units {
+            let masks = super::super::library::unit_type_masks(u);
+            s.implicits.extend(masks);
+        }
+        Ok(s)
+    }
+
+    /// Compile a pre-parsed stream of `(offset, source_slice, Stmt)` entries
+    /// transactionally through the exact same `GeneralSession` pipeline as
+    /// [`Self::compile`]. Used by `daoli-wen-skin::sexpr` so both `.gwen` and
+    /// S-expr share one elaborator and produce bit-identical `FaceId`/`RootId`.
+    pub fn compile_statements(
+        &mut self,
+        stmts: Vec<(usize, String, Stmt)>,
+        verbatim_src: &str,
+    ) -> R<GeneralBundle> {
+        let saved_notations = self.notations.clone();
+        let saved_prec = self.prec.clone();
+        let saved_rules = self.derived_rules.clone();
+        let saved_implicits = self.implicits.clone();
+        let saved_imports = self.imported_chapters.clone();
+        let saved_words = self.known_words.clone();
+        let saved_chapters_len = self.chapters.len();
+        let saved_verbatim_len = self.verbatim_sources.len();
+        let saved_fb = self.fillback_counter;
+        let saved_carry = self.carry.clone();
+        let saved_chapter_carries = self.chapter_carries.clone();
+        let saved_last_chapter_id = self.last_chapter_id.clone();
+        let saved_library_len = self.library_units.len();
+        let mut store_touched = false;
+
+        let res = (|| -> R<GeneralBundle> {
+            self.verbatim_sources.push(String::from(verbatim_src));
+            let mut draft: Option<ChapterDraft> = None;
+            for (offset, slice, stmt) in stmts {
+                match stmt {
+                    Stmt::Chapter { id, zh_label, en_label, stratum, is_continuation, carry_over } => {
+                        if let Some(prev) = draft.take() {
+                            store_touched = true;
+                            self.seal_chapter(prev)?;
+                        }
+                        if is_continuation && self.chapters.is_empty() {
+                            return Err(GeneralError::new(
+                                "E-GEN-CONTINUATION",
+                                offset,
+                                "「续篇」之前尚无已封存的前篇",
+                            ));
+                        }
+                        if let Some(target) = carry_over {
+                            self.restore_carry(target.as_deref(), offset)?;
+                        }
+                        draft = Some(ChapterDraft {
+                            id,
+                            zh_label,
+                            en_label,
+                            stratum,
+                            decls: Vec::new(),
+                            readings: Vec::new(),
+                            fill_backs: Vec::new(),
+                            source_chunks: vec![slice],
+                            carried: Vec::new(),
+                        });
+                    }
+                    other => {
+                        if draft.is_none() {
+                            let idx = self.chapters.len() + 1;
+                            draft = Some(ChapterDraft {
+                                id: format!("GEN-CH{idx}"),
+                                zh_label: format!("第{idx}篇"),
+                                en_label: format!("Chapter{idx}"),
+                                stratum: None,
+                                decls: Vec::new(),
+                                readings: Vec::new(),
+                                fill_backs: Vec::new(),
+                                source_chunks: Vec::new(),
+                                carried: Vec::new(),
+                            });
+                        }
+                        let d = draft.as_mut().unwrap();
+                        d.source_chunks.push(slice);
+                        self.process_statement(d, other, offset)?;
+                    }
+                }
+            }
+            if let Some(last) = draft.take() {
+                store_touched = true;
+                self.seal_chapter(last)?;
+            }
+            Ok(self.snapshot_bundle())
+        })();
+
+        if let Err(e) = res {
+            self.notations = saved_notations;
+            self.prec = saved_prec;
+            self.derived_rules = saved_rules;
+            self.implicits = saved_implicits;
+            self.imported_chapters = saved_imports;
+            self.known_words = saved_words;
+            self.fillback_counter = saved_fb;
+            self.carry = saved_carry;
+            self.chapter_carries = saved_chapter_carries;
+            self.last_chapter_id = saved_last_chapter_id;
+            self.verbatim_sources.truncate(saved_verbatim_len);
+            if store_touched
+                || self.chapters.len() > saved_chapters_len
+                || self.library_units.len() > saved_library_len
+            {
+                self.library_units.truncate(saved_library_len);
+                self.chapters.truncate(saved_chapters_len);
+                if let Err(rb_err) = self.rebuild_store_from_chapters() {
+                    return Err(GeneralError::new(
+                        "E-GEN-ROLLBACK",
+                        e.pos,
+                        format!("编译失败 ({})，且回滚核库失败 ({})", e.msg, rb_err.msg),
+                    ));
+                }
+            }
+            return Err(e);
+        }
+        res
+    }
+
     /// A session in which a public chapter is compiled: it reaches `library` as it
     /// stands and no chapter after it.
     pub(crate) fn over_library(library: Rc<Library>) -> R<Self> {
@@ -690,7 +820,7 @@ impl GeneralSession {
         body_kind: BodyKind,
         name: DualName,
         rec_name: DualName,
-        univs: Vec<String>,
+        mut univs: Vec<String>,
         walls: Vec<WallTag>,
         params: Vec<GenBinder>,
         arity: GenTerm,
@@ -699,6 +829,103 @@ impl GeneralSession {
     ) -> R<DeclAst> {
         let mut l = self.build_lowerer(prior_decls)?;
         let mut sc = LowerScope::default();
+        let use_bidir = params.iter().any(|b| {
+            b.implicit || b.ty.is_omitted() || LowerScope::has_implicit_binder(&b.ty) || l.term_uses_bidir(&sc, &b.ty)
+        }) || LowerScope::has_implicit_binder(&arity)
+            || l.term_uses_bidir(&sc, &arity)
+            || ctors.iter().any(|c| {
+                c.fields.iter().any(|f| f.implicit || f.ty.is_omitted() || l.term_uses_bidir(&sc, &f.ty))
+                    || l.term_uses_bidir(&sc, &c.ret)
+            });
+
+        if use_bidir {
+            let mut mctx = MetaCtx::new();
+            let mut param_us = Vec::with_capacity(params.len());
+            for b in &params {
+                let ty_u = if b.ty.is_omitted() {
+                    let u = mctx.fresh_level_meta();
+                    let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
+                    UTm::Meta(m, vec![])
+                } else {
+                    l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &b.ty, None, pos)?
+                };
+                sc.push_u_with_implicits(&b.name, ty_u.clone(), LowerScope::leading_implicit_mask(&b.ty));
+                param_us.push(ty_u);
+            }
+            let body_ctx_len = sc.ctx.len();
+            let arity_u = l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &arity, None, pos)?;
+            l.propagate_meta_sorts(&mut mctx, &sc);
+            let mut sig_roots: Vec<(&UTm, usize)> = param_us
+                .iter()
+                .enumerate()
+                .map(|(i, u)| (u, i))
+                .collect();
+            sig_roots.push((&arity_u, body_ctx_len));
+            mctx.generalize_level_metas(&sig_roots, &mut univs);
+
+            let mut ast_params = Vec::with_capacity(param_us.len());
+            let mut param_tms = Vec::with_capacity(param_us.len());
+            for (idx, pu) in param_us.iter().enumerate() {
+                let pt = mctx.zonk_tm_at(pu, idx).map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                let pa = l.tm_to_ast(&pt, &sc.names[..idx], &univs, pos)?;
+                ast_params.push(Binder { name: sc.names[idx].clone(), ty: pa });
+                param_tms.push(pt);
+            }
+            let arity_tm = mctx
+                .zonk_tm_at(&arity_u, body_ctx_len)
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+            let arity_ast = l.tm_to_ast(&arity_tm, &sc.names, &univs, pos)?;
+            let full_arity = wrap_pi(&param_tms, arity_tm);
+            let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
+            if imp_mask.iter().any(|&b| b) {
+                l.implicits.insert(name.zh.clone(), imp_mask.clone());
+                if name.en != name.zh {
+                    l.implicits.insert(name.en.clone(), imp_mask);
+                }
+            }
+            l.sem.locals.push(Rc::new(ItemSem {
+                univ: univs.len(),
+                sig: full_arity,
+                body: SemBody::Opaque,
+            }));
+            let mut ast_ctors = Vec::with_capacity(ctors.len());
+            for c in &ctors {
+                let mut sc2 = sc.clone();
+                let mut f_us = Vec::with_capacity(c.fields.len());
+                for f in &c.fields {
+                    let fu = l.lower_term_bidir(&mut mctx, &univs, Some(&name), &mut sc2, &f.ty, None, pos)?;
+                    sc2.push_u_with_implicits(&f.name, fu.clone(), LowerScope::leading_implicit_mask(&f.ty));
+                    f_us.push(fu);
+                }
+                let ret_u = l.lower_term_bidir(&mut mctx, &univs, Some(&name), &mut sc2, &c.ret, None, pos)?;
+                l.propagate_meta_sorts(&mut mctx, &sc2);
+                let mut fields = Vec::with_capacity(f_us.len());
+                for (fi, fu) in f_us.iter().enumerate() {
+                    let depth = body_ctx_len + fi;
+                    let ft = mctx.zonk_tm_at(fu, depth).map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    let fa = l.tm_to_ast(&ft, &sc2.names[..depth], &univs, pos)?;
+                    fields.push(Binder { name: sc2.names[depth].clone(), ty: fa });
+                }
+                let ret_tm = mctx.zonk_tm_at(&ret_u, sc2.ctx.len()).map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                let ret_ast = l.tm_to_ast(&ret_tm, &sc2.names, &univs, pos)?;
+                ast_ctors.push(CtorAst { name: c.name.clone(), fields, ret: ret_ast });
+            }
+            l.finished(pos)?;
+            return Ok(DeclAst {
+                reach,
+                role: Role::Ti,
+                body: body_kind,
+                name,
+                rec_name: Some(rec_name),
+                univs,
+                walls,
+                params: ast_params,
+                ty: arity_ast,
+                ctors: ast_ctors,
+                value: None,
+            });
+        }
+
         let mut ast_params = Vec::with_capacity(params.len());
         let mut param_tms = Vec::with_capacity(params.len());
         for b in &params {
@@ -776,7 +1003,7 @@ impl GeneralSession {
         body_kind: BodyKind,
         role: Role,
         name: DualName,
-        univs: Vec<String>,
+        mut univs: Vec<String>,
         walls: Vec<WallTag>,
         params: Vec<GenBinder>,
         ty: GenTerm,
@@ -845,6 +1072,20 @@ impl GeneralSession {
         } else {
             l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &ty, None, pos)?
         };
+        // When the declaration signature is written (not omitted), generalize
+        // unsolved signature `LevelMeta`s BEFORE lowering the body so `zonked_ctx`
+        // inside `换` / `析` / `拆` sees concrete `Level::Param` types instead of
+        // placeholder `Sort(0)`!
+        if !ty.is_omitted() {
+            l.propagate_meta_sorts(&mut mctx, &sc);
+            let mut sig_roots: Vec<(&UTm, usize)> = param_us
+                .iter()
+                .enumerate()
+                .map(|(i, u)| (u, i))
+                .collect();
+            sig_roots.push((&ty_u, body_ctx_len));
+            mctx.generalize_level_metas(&sig_roots, &mut univs);
+        }
         let val_u = match value {
             Some(v) => {
                 let vu = l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &v, Some(&ty_u), pos)?;
@@ -859,6 +1100,21 @@ impl GeneralSession {
             }
             None => None,
         };
+
+        // Propagate solved term-meta sorts back into level metas, then generalize
+        // any remaining unsolved level metas appearing in the declaration signature
+        // (deterministic left-to-right order). Body-only unconstrained level metas
+        // stay unsolved so zonking below fails closed (`E-GEN-UNSOLVED-META`).
+        l.propagate_meta_sorts(&mut mctx, &sc);
+        {
+            let mut sig_roots: Vec<(&UTm, usize)> = param_us
+                .iter()
+                .enumerate()
+                .map(|(i, u)| (u, i))
+                .collect();
+            sig_roots.push((&ty_u, body_ctx_len));
+            mctx.generalize_level_metas(&sig_roots, &mut univs);
+        }
 
         // Zonk strictly at declaration boundary — fail closed on ANY unsolved meta!
         let mut ast_params = Vec::with_capacity(param_us.len());

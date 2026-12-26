@@ -463,6 +463,11 @@ impl<'v> Lowerer<'v> {
                     .map_err(|e| GeneralError::new("E-GEN-OMIT", pos, e))?;
                 Ok((ast, lv))
             }
+            GenLevel::Omitted => Err(GeneralError::new(
+                "E-GEN-OMIT",
+                pos,
+                "省略宇宙阶仅可在双向推演路径中推断",
+            )),
         }
     }
 

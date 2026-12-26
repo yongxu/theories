@@ -391,12 +391,6 @@ impl<'v> Lowerer<'v> {
             .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
 
         let m_tm = if motive.is_omitted() {
-            let exp_u = expected.ok_or_else(|| {
-                GeneralError::new("E-GEN-MATCH", pos, "省略「归 motive」时需要期望目标类型")
-            })?;
-            let exp_tm = mctx
-                .zonk_tm_at(exp_u, sc.ctx.len())
-                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
             let mut zctx = zonked_ctx(mctx, sc);
             let sty = self
                 .sem
@@ -414,24 +408,72 @@ impl<'v> Lowerer<'v> {
                 .sem
                 .ind(*sg)
                 .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-            if sinfo.indices == 0 {
-                // Abstract scrutinee out of `exp_tm` if it occurs; otherwise constant motive.
-                let (mbody, _) = abstract_all_tm(&exp_tm, &s_tm, 0, 0, self.sem.steps())
+            if expected.is_none() {
+                if sinfo.indices > 0 || arms.is_empty() {
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, "省略「归 motive」时需要期望目标类型"));
+                }
+                // Synthesize a common non-dependent motive by inferring the first arm's type.
+                let first_arm = &arms[0];
+                let Some(LocalTarget::Ctor(cg, ci)) = self.resolve(&first_arm.ctor) else {
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「{}」不是构造子", first_arm.ctor)));
+                };
+                if cg != *sg {
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「{}」不是被析归纳类型的构造子", first_arm.ctor)));
+                }
+                let ls: Vec<Level> = match &*sh {
+                    Tm::Const(_, lv) => lv.iter().cloned().collect(),
+                    _ => Vec::new(),
+                };
+                let params_tm = sargs[..sinfo.params].to_vec();
+                let cs = &sinfo.ctors[ci as usize];
+                let vars = sc.vars(&first_arm.binders);
+                let dummy_m = mk(Tm::Lam(sty.clone(), mk(Tm::Sort(Level::Zero))));
+                let doms = self.push_match_arm_binders(
+                    sc, *sg, ci, &ls, &params_tm, &dummy_m, cs, sinfo.params, &vars, pos,
+                )?;
+                let mut inner_zctx = zonked_ctx(mctx, sc);
+                let res = self.lower_term_bidir(mctx, univs, self_ind, sc, &first_arm.body, None, pos);
+                let arm_ty_res = res.and_then(|u| {
+                    let btm = mctx.zonk_tm_at(&u, sc.ctx.len()).map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    inner_zctx = zonked_ctx(mctx, sc);
+                    let inf = self.sem.infer(&mut inner_zctx, &btm, 0).map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                    for vi in 0..doms.len() {
+                        if has_var(&inf, vi as u32, 0, self.sem.steps()).unwrap_or(true) {
+                            return Err(GeneralError::new("E-GEN-MATCH", pos, "省略「归 motive」时分支类型依赖内部绑定变量"));
+                        }
+                    }
+                    unshift(&inf, doms.len() as u32, 0, 0, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))
+                });
+                sc.pop(doms.len());
+                let res_ty = arm_ty_res?;
+                let mbody = shift(&res_ty, 1, 0, 0, self.sem.steps())
                     .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
                 mk(Tm::Lam(sty, mbody))
             } else {
-                // Indexed inductive: build non-dependent motive over indices + scrutinee.
-                let mut mbody = shift(&exp_tm, (sinfo.indices + 1) as u32, 0, 0, self.sem.steps())
-                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                mbody = mk(Tm::Lam(sty, mbody));
-                for idx_tm in sargs[sinfo.params..].iter().rev() {
-                    let ity = self
-                        .sem
-                        .infer(&mut zctx, idx_tm, 0)
+                let exp_u = expected.unwrap();
+                let exp_tm = mctx
+                    .zonk_tm_at(exp_u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                if sinfo.indices == 0 {
+                    // Abstract scrutinee out of `exp_tm` if it occurs; otherwise constant motive.
+                    let (mbody, _) = abstract_all_tm(&exp_tm, &s_tm, 0, 0, self.sem.steps())
                         .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                    mbody = mk(Tm::Lam(ity, mbody));
+                    mk(Tm::Lam(sty, mbody))
+                } else {
+                    // Indexed inductive: build non-dependent motive over indices + scrutinee.
+                    let mut mbody = shift(&exp_tm, (sinfo.indices + 1) as u32, 0, 0, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                    mbody = mk(Tm::Lam(sty, mbody));
+                    for idx_tm in sargs[sinfo.params..].iter().rev() {
+                        let ity = self
+                            .sem
+                            .infer(&mut zctx, idx_tm, 0)
+                            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                        mbody = mk(Tm::Lam(ity, mbody));
+                    }
+                    mbody
                 }
-                mbody
             }
         } else {
             let mu = self.lower_term_bidir(mctx, univs, self_ind, sc, motive, None, pos)?;
@@ -510,7 +552,32 @@ impl<'v> Lowerer<'v> {
         for fi in 0..cs.fields {
             c_app = app(c_app, mk(Tm::Var((arm_binders - 1 - fi) as u32)));
         }
-        let applied = app(shifted_m, c_app);
+        let mut applied = shifted_m;
+        if let Ok(info) = self.sem.ind(g) {
+            if info.indices > 0 {
+                if let Some(raw_cty) = info.ctor_tys.get(ci as usize) {
+                    let instantiated = inst_univ(raw_cty, ls, Some(g), 0, self.sem.steps()).ok()?;
+                    let mut cur = shift(&instantiated, arm_binders as u32, 0, 0, self.sem.steps()).ok()?;
+                    for p in params_tm {
+                        let ps = shift(p, arm_binders as u32, 0, 0, self.sem.steps()).ok()?;
+                        if let Tm::Pi(_, cod) = &*cur {
+                            cur = crate::tm::inst(cod, &ps, self.sem.steps()).ok()?;
+                        }
+                    }
+                    for fi in 0..cs.fields {
+                        let fv = mk(Tm::Var((arm_binders - 1 - fi) as u32));
+                        if let Tm::Pi(_, cod) = &*cur {
+                            cur = crate::tm::inst(cod, &fv, self.sem.steps()).ok()?;
+                        }
+                    }
+                    let (_, ret_args) = spine(&cur);
+                    for idx_tm in ret_args.iter().skip(info.params) {
+                        applied = app(applied, idx_tm.clone());
+                    }
+                }
+            }
+        }
+        applied = app(applied, c_app);
         let w = self.sem.whnf(&sc.ctx, &applied).ok()?;
         Some(UTm::from_tm(&w))
     }

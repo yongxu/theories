@@ -330,3 +330,62 @@ fn op_situation_loop_covers_bei_posited_que_seam_vortex_yuan_and_ding() {
     assert_eq!(dv.get("zone").and_then(JsonVal::as_str), Some("FREE_INTERIOR_SILENT"), "{dt}");
     assert_eq!(dv.get("execution_permitted"), Some(&JsonVal::Bool(true)), "{dt}");
 }
+
+#[test]
+fn op_compile_sexpr_parity_audits_and_red_card_rejection() {
+    use daoli_wen_native_wasm::OP_COMPILE_SEXPR;
+
+    // 1. Benchmark A S-expr matches OP_COMPILE_GENERAL on elegant_showcase.gwen bitwise!
+    let gwen_src = include_str!("../../../examples/general/elegant_showcase.gwen");
+    let (_, gv) = parse_resp(&invoke_bytes(OP_COMPILE_GENERAL, gwen_src.as_bytes()));
+    assert_eq!(gv.get("ok"), Some(&JsonVal::Bool(true)));
+    let gwen_face = gv
+        .get("chapters")
+        .and_then(JsonVal::as_arr)
+        .and_then(|arr| arr.first())
+        .and_then(|c| c.get("face_hex"))
+        .and_then(JsonVal::as_str)
+        .expect("gwen ch0 face_hex");
+    let gwen_root = gv
+        .get("chapters")
+        .and_then(JsonVal::as_arr)
+        .and_then(|arr| arr.first())
+        .and_then(|c| c.get("root_hex"))
+        .and_then(JsonVal::as_str)
+        .expect("gwen ch0 root_hex");
+
+    let bench_a = include_str!("../../../examples/sexpr/finite_log.swen");
+    let req_a = format!(
+        r#"{{"src":{},"include_expand":true,"include_ast":true}}"#,
+        quoted(bench_a),
+    );
+    let (at, av) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, req_a.as_bytes()));
+    assert_eq!(av.get("ok"), Some(&JsonVal::Bool(true)), "{at}");
+    assert_eq!(av.get("schema").and_then(JsonVal::as_str), Some("wen-sexpr-bundle/v1"));
+    assert_eq!(av.get("face_hex").and_then(JsonVal::as_str), Some(gwen_face), "FaceId matches .gwen");
+    assert_eq!(av.get("root_hex").and_then(JsonVal::as_str), Some(gwen_root), "RootId matches .gwen");
+    assert_eq!(av.get("wall_bits").and_then(JsonVal::as_u64), Some(0));
+    assert_eq!(av.get("dual_edition_verified"), Some(&JsonVal::Bool(true)));
+    assert!(at.contains("\"canonical_zh_wenz\""));
+    assert!(at.contains("\"op_ast_text\""));
+
+    // 2. Benchmark B executes all 5 Stratum C audits with store rehearsal invariant
+    let bench_b = include_str!("../../../examples/sexpr/alignment_loop.swen");
+    let req_b = format!(r#"{{"src":{},"include_expand":false,"include_ast":true}}"#, quoted(bench_b));
+    let (bt, bv) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, req_b.as_bytes()));
+    assert_eq!(bv.get("ok"), Some(&JsonVal::Bool(true)), "{bt}");
+    assert_eq!(bv.get("store_rehearsal_invariant"), Some(&JsonVal::Bool(true)), "{bt}");
+    let audits = bv.get("audit_reports").and_then(JsonVal::as_arr).expect("audit_reports");
+    assert_eq!(audits.len(), 5, "{bt}");
+    assert!(bt.contains("SEAM_LEAK"), "{bt}");
+    assert!(bt.contains("SingleFeature"), "{bt}");
+    assert!(bt.contains("NEVER_CERTIFIED_BY_FINITE_LOGS"), "{bt}");
+    assert!(bt.contains("sacrificed_alternatives"), "{bt}");
+
+    // 3. Red-Card input fails closed with operator & slot names
+    let (et, ev) = parse_resp(&invoke_bytes(OP_COMPILE_SEXPR, "(算 (空壳 x y) x)".as_bytes()));
+    assert_eq!(ev.get("ok"), Some(&JsonVal::Bool(false)), "{et}");
+    assert_eq!(ev.get("code").and_then(JsonVal::as_str), Some("E-OP-UNUSED-SLOT"), "{et}");
+    assert_eq!(ev.get("operator").and_then(JsonVal::as_str), Some("空壳"), "{et}");
+    assert_eq!(ev.get("slot").and_then(JsonVal::as_str), Some("y"), "{et}");
+}
