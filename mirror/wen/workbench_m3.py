@@ -50,6 +50,7 @@ from mirror.wen.m3_proposer import (
     run_propose_and_evolve,
 )
 from mirror._shared import (
+    FloatRejectionError as _FloatRejectionError,
     is_strict_int as _is_strict_int,
     loads_strict_no_float as _loads_strict_no_float,
     resolve_repo_root as _resolve_repo_root,
@@ -109,10 +110,6 @@ def _validate_nonempty_str(val: Any, context: str) -> str:
     if not isinstance(val, str) or not val.strip():
         raise ValueError(f"{context}: expected non-empty string")
     return val
-
-
-class _FloatRejectionError(ValueError):
-    """Raised when a float literal or non-finite JSON constant appears."""
 
 
 def _reject_float_token(raw: str) -> NoReturn:

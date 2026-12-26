@@ -87,14 +87,18 @@ def sha256_file(path: Path) -> str:
     return hasher.hexdigest()
 
 
+class FloatRejectionError(ValueError):
+    """Raised when strict JSON parsing encounters a float or non-finite constant."""
+
+
 def reject_float_token(raw: str) -> Any:
     """JSON `parse_float` hook that rejects floating-point numbers fail-closed."""
-    raise ValueError(f"floating-point JSON value not permitted: {raw!r}")
+    raise FloatRejectionError(f"floating-point JSON value not permitted: {raw!r}")
 
 
 def reject_constant_token(raw: str) -> Any:
     """JSON `parse_constant` hook that rejects NaN/Infinity tokens fail-closed."""
-    raise ValueError(f"non-finite JSON constant not permitted: {raw!r}")
+    raise FloatRejectionError(f"non-finite JSON constant not permitted: {raw!r}")
 
 
 def loads_strict_no_float(raw_json: str) -> dict[str, Any]:
@@ -149,6 +153,7 @@ def fraction_to_dict(frac: Fraction) -> dict[str, Any]:
 
 
 __all__ = [
+    "FloatRejectionError",
     "REPO_ROOT",
     "canonical_json",
     "check_no_floats",

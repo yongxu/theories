@@ -82,22 +82,22 @@ def _cmd_thermometer(args: argparse.Namespace) -> int:
 
 def _cmd_handoff(args: argparse.Namespace) -> int:
     if args.command == "replies":
-        from . import replies as module
+        from mirror.calculators import replies as module
     elif args.command == "inquiry":
-        from . import inquiry as module
+        from mirror.calculators import inquiry as module
     elif args.command == "renewal":
-        from . import renewal as module
+        from mirror.calculators import renewal as module
     elif args.command == "lineage":
-        from . import lineage as module
+        from mirror.calculators import lineage as module
     else:
         module = reading if args.command == "reading" else response
     bundle = module.load_bundle(args.input_json)
     if args.command == "response" and args.examples is not None:
-        from . import choice_examples
+        from mirror.calculators import choice_examples
         result = choice_examples.exercise(bundle, args.examples)
         report = choice_examples.format_report
     elif args.command == "response" and args.choices:
-        from . import choice
+        from mirror.calculators import choice
         result = choice.compare(bundle)
         report = choice.format_report
     else:

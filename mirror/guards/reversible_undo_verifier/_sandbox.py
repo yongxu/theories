@@ -296,7 +296,12 @@ def _search_path() -> str:
     """
     path = os.environ.get("PATH", "/usr/bin:/bin:/usr/local/bin")
     try:
-        real = os.path.dirname(_git_executable(path))
+        _git_exec = getattr(
+            sys.modules.get("mirror.guards.reversible_undo_verifier"),
+            "_git_executable",
+            _git_executable,
+        )
+        real = os.path.dirname(_git_exec(path))
     except SnapshotUnreadable:
         return path
     folders = path.split(os.pathsep)

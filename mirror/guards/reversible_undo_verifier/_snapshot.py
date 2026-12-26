@@ -63,8 +63,11 @@ def _git_query(
     Raises `SnapshotUnreadable` when git gives no answer. `may_be_empty`: exit code 1 without any
     message is git's way of saying "none", and gives None.
     """
-    wrap = [MACOS_SANDBOX_EXEC_PATH, "-p", os_sandbox_profile] if os_sandbox_profile is not None else []
-    cmd = [*wrap, _git_executable(env.get("PATH", os.defpath)), "--no-pager"]
+    _fac = sys.modules.get("mirror.guards.reversible_undo_verifier")
+    _sb_path = getattr(_fac, "MACOS_SANDBOX_EXEC_PATH", MACOS_SANDBOX_EXEC_PATH)
+    _git_exec = getattr(_fac, "_git_executable", _git_executable)
+    wrap = [_sb_path, "-p", os_sandbox_profile] if os_sandbox_profile is not None else []
+    cmd = [*wrap, _git_exec(env.get("PATH", os.defpath)), "--no-pager"]
     for setting in _GIT_OVERRIDES:
         cmd += ["-c", setting]
     git_dir = workspace.absolute() / ".git"
