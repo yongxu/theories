@@ -77,7 +77,7 @@ zero `native_decide`) module proves:
    - `underfundedBearerTakesHarmWitness` proves that an underfunded bearer still suffers
      `breachDamage` and `unheardHarms = 1` without excluding the breach.
    - `reversibleProtestBoundaryRefinement`, `unobjectedSafeInteriorPreserved`, and
-     `conflictingBearersNotEntailedByDynamics` remain strictly .
+     `conflictingBearersNotEntailedByDynamics` remain strictly constructive.
 
 ### Part III · Breaking Assumptions A3, A1, and A2 (Stage 1)
 1. **A3 — Checking a supplied restoration promise without `TrueFloor`:**
@@ -4081,7 +4081,7 @@ matched equal-audit and equal-total-budget random spot-checking, single-stage un
 and witness-gated (`CredSound`) flags.
 
 All Stage-1 and Stage-2 definitions are strictly **non-oracle** (zero `TrueSafe`/`decSafe`).
-All arithmetic uses pure `Nat` cross-multiplication with . -/
+All arithmetic uses pure `Nat` cross-multiplication. -/
 
 section TriageFunnel
 

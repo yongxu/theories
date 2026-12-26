@@ -29,8 +29,8 @@ set_option backward.match.sparseCases false
 > a formally verified arithmetic/table witness over a **quarantined** dataset rather than
 > established external-world evidence for `L5 II-B`.
 
-Built on (`Init` + `Dao.Core.Kernel.FiniteLog` only, `core-isolated`,
-`set_option genInjectivity false`) formalization of the **observed
+This module (`Init` + `Dao.Core.Kernel.FiniteLog` only, `core-isolated`,
+`set_option genInjectivity false`) formalizes the **observed
 `SZZ-strict` (`szz_deleted_or_modified`)** Python OSS commit rows verified by
 `empirical/agents/l5-oss-commit-split-v2/verify_l5_oss_v2.py`.
 

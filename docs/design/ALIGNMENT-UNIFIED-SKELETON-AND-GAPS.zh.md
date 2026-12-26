@@ -1,6 +1,6 @@
 # 356 模块总骨架与三个核心对齐断口（综合设计稿）
 
-> **状态与口径**：本文是 `2026-12-26` 综合设计稿的 **已合入对齐版**（基线 `main` `1243270bf3`）：三个断口扩展（`OpenBoundaryDiscovery` Part VI、`CompatBoundary` §9、`MultiAgentCoSelection` Part IV）、`Dao.Analysis.*` `11 → 5` 解环（含 `RationalSupermartingale.lean`）、`main` 的 3 个 `Dao/Alignment/Theory/` 模块（`OpenBearerExpansion.lean`、`ScarcityTragedyProcedures.lean`、`AntiMaximizerCorridor.lean`）及 `SituatedProjection.lean` / `CompatBoundary` §8 均已合入 `main`；`empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json` 在 `1243270bf3` 上有 **102 / 106** 条 `VERIFIED`（含 `OpenBoundaryDiscovery`、`OpenBearerExpansion`、`ScarcityTragedyProcedures`、`AntiMaximizerCorridor` 与原版 `Spine`；在 `Spine.lean` 与 `CompatBoundary.lean` 本轮接线/润色后，`Spine` 的既有回执将待下一轮 `nanoda-v3` 覆核刷新）。所有结论均停留在显式假设的形式界线之内：**不**证明现实系统自动满足前提（`验 ⊭`），**不**替人作价值裁断（`独 ⊭`），**不**宣称闭合原 `Q14` 外部经验正半边。  
+> **状态与口径**：本文是 `2026-12-26` 综合设计稿的 **已合入对齐版**（基线 `main` `1243270bf3`）：三个断口扩展（`OpenBoundaryDiscovery` Part VI、`CompatBoundary` §9、`MultiAgentCoSelection` Part IV）、`Dao.Analysis.*` `11 → 0` 解环（含 `RationalSupermartingale.lean`，以及 Wave 1 中 `WillemsDissipative` → `Dynamics/` 与 10 个量子模块 → `Dao.Analysis.Quantum/`）、`main` 的 3 个 `Dao/Alignment/Theory/` 模块（`OpenBearerExpansion.lean`、`ScarcityTragedyProcedures.lean`、`AntiMaximizerCorridor.lean`）及 `SituatedProjection.lean` / `CompatBoundary` §8 均已合入；`empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json` 在 `1243270bf3` 上有 **102 / 106** 条 `VERIFIED`（Wave 2 正在刷新全量活跃 `#[]` 模块的回执）。所有结论均停留在显式假设的形式界线之内：**不**证明现实系统自动满足前提（`验 ⊭`），**不**替人作价值裁断（`独 ⊭`），**不**宣称闭合原 `Q14` 外部经验正半边。  
 > **现役导航**：全局总图见 [`docs/THE-WHOLE-PICTURE.zh.md`](../THE-WHOLE-PICTURE.zh.md)、对齐诚实核对账本见 [`docs/LOOP.md`](../LOOP.md)、形式主干索引见 [`formal/INDEX.md`](../../formal/INDEX.md)、红牌登记簿见 [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-40`）。
 
 ---
@@ -45,16 +45,17 @@
 
 *(小注：`12 + 8 + 17 + 42 + 3 = 82` 互斥穷尽；`docs/ALIGNMENT-SPINE.zh.md` 仍引用了部分零导入模块，任何收束前须同步核对文档。)*
 
-### `Dao.Analysis.*` 11 条目录环的解环范围（`11 → 5`）
+### `Dao.Analysis.*` 11 条目录环的解环范围（`11 → 0`）
 
 `Dao.Analysis.*` 共有 **11 条**目录级循环依赖（涉及 `Decision`、`Dynamics`、`Geometry`、`Probability`、`Quotients`）。`bridges_ledger.json` 对其 0 锁定；`layers.toml` 仅锁定 `QuantitativeLift` 5 条声明。
 
 - **`11 → 5` 解环已合入 `main`（`1243270bf3`）**：
   - **Tier 1（已删死导入）**：清理 `MetastabilityAndFlux.lean` 对 `Divergences` 及 `QuantumExactSlice.lean` 对 `Divergences`、`RationalStochastic` 的 3 条无用 `import/open`。
   - **Tier 2（已迁出 `Probability → Quotients` 与 `Probability → Decision`）**：`RationalStochastic.lean` L440–468 已迁往 `Quotients/AdaptiveQuotientRollout.lean`；`checkRatSupermartingale` 等 5 项已迁入**新建** `Dao/Analysis/Decision/RationalSupermartingale.lean`（同步更新 `wen/` 四处锚点与 `Dao/Analysis.lean`）。`header_baseline.json` 中 `Dao.Analysis.*` 目录环已由 `11` 降至 **`5`**。
-- **暂缓与诚实保留（`main` `1243270bf3` 中 `{Dynamics, Geometry, Probability}` 的 5 环）**：
-  - 其余 5 条目录环为：`Dynamics -> Geometry`、`Dynamics -> Probability`、`Geometry -> Dynamics`、`Geometry -> Probability`、`Probability -> Geometry`。
-  - `WillemsDissipative.lean` 与 `QuantumRelativeEntropy.lean` 等模块仍待独立去环分支合入后再将 `5 → 0`；本文按 `main` `1243270bf3` 如实记为 `5` 条。
+- **`5 → 0` 解环已合入本分支（Wave 1 `7ea743a797`）**：
+  - 将 `WillemsDissipative.lean` 从 `Dao.Analysis.Geometry/` 迁至 `Dao.Analysis.Dynamics/`；
+  - 将 10 个量子/层析模块（`CarrierReadout`、`ContactControl`、`ContactEcho`、`MultiBodyChirality`、`PathDuality`、`QuadraticToRebitBridge`、`QuantumEntropyBalance`、`QuantumRelativeEntropy`、`RealComplexTomography`、`RecordedOutcome`）从 `Dao.Analysis.Geometry/` 迁至 `Dao.Analysis.Quantum/`；
+  - 至此 `header_baseline.json` 中 **`folder_cycles: []`（`0` 文件夹环）**，实现真正的无环目录 DAG。
 
 ---
 
@@ -222,6 +223,5 @@ $$TPR_{\text{tri}} - \frac{m_{\text{tri}} c_a}{\pi} - \frac{f_w - FPR_{\text{tri
 2. **绝不替人裁断价值（`独 ⊭`）**：三个断口各自都留出了显式 `ParamIndep` 边界——误差成本比 `λ`、紧稀缺下的保老/保新取舍、以及共享池的分配比例与增长/余量排序，都属于人的宪法选择，不属于数学推导。
 3. **不闭合原 `Q14` 外部经验正半边**：这三个断口补的是机制结构、准入界线与抗最大化者护栏，不是「开放新区分内生起源」的外部经验证据；原 `Q14` 正半边仍维持 `open`（见 [`docs/LOOP.md`](../LOOP.md)）。
 4. **已合入与未在本机运行的验证范围**：三个断口扩展与 `main` 的 3 个互补模块均已合入 `1243270bf3`，且已在 `Spine` 接线后补充 `SpineSharpness`（Rows 58–63）；`strict_module_receipts.json` 在 `1243270bf3` 已有 **102 / 106** 条 `VERIFIED`（其中 `OpenBoundaryDiscovery`、`OpenBearerExpansion`、`ScarcityTragedyProcedures`、`AntiMaximizerCorridor` 与合入前的 `Spine` 均已 `VERIFIED`）。本机**未**运行全量 `./lakew build`、`Dao.Test.Axioms` 全树公理清扫与完整测试套（待服务器 / CI 执行）；`Spine.lean` 在本轮接线修改后其 `nanoda-v3` 回执亦需下一轮独立覆核刷新。
-5. **留待 Ren 拍板或后续汇合的两件事**：
-   - 是否对本轮接线后的 `Spine.lean`（及尚未录入的 `CompatBoundary.lean`、`MultiAgentCoSelection.lean`）补跑 **`nanoda-v3` 独立核覆核**；
-   - 是否合入消除 `Dao.Analysis.*` 最后 5 条目录环（`{Dynamics, Geometry, Probability}`）的独立重排分支。
+5. **留待 Ren 拍板或后续汇合的事项**：
+   - 是否对本轮接线后的 `Spine.lean`（及尚未录入的 `CompatBoundary.lean`、`MultiAgentCoSelection.lean`）补跑 **`nanoda-v3` 独立核覆核**（注：`Dao.Analysis.*` 最后 5 条目录环已在 `7ea743a797` 清零为 `0` 文件夹环：`WillemsDissipative` → `Dynamics/`，10 个量子模块 → `Dao.Analysis.Quantum/`）。
