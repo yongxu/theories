@@ -271,6 +271,7 @@ in_job = "formal-verified-wasm"
 files = [
   "wen/scripts/verify_verified_gov_exec_wasm.py",
   "wen/scripts/verify_verified_dcert_parser_wasm.py",
+  "wen/scripts/verify_verified_xing_wasm.py",
 ]
 
 [[group]]

@@ -116,10 +116,10 @@ jobs:
 
             # 2. formal_wasm: formal-verified-wasm
             # Transitive Lean closure of VerdictWasmModule + GovExecWasmModule + DcertWasmParser
-            # spans Dao/Alignment/{Runtime,Governance,Theory} + Dao/Core, plus daoli-wen-m0 (and
-            # its Cargo + include_str! closure), daoli-verdict-wasm, mirror/sovereign_governance.py,
-            # WASM scripts/manifests, .dcert fixtures, wen/runtime/daoli_host.mjs, and
-            # wen/scripts/cutover_verify.py.
+            # + XingWasmModule spans Dao/Alignment/{Runtime,Governance,Theory} + Dao/Core, plus
+            # daoli-wen-m0 (and its Cargo + include_str! closure), daoli-verdict-wasm, daoli-wen-li,
+            # daoli-wen-referee, mirror/sovereign_governance.py, WASM scripts/manifests, .dcert
+            # fixtures, wen/runtime/daoli_host.mjs, and wen/scripts/cutover_verify.py.
             case "$f" in
               formal/Dao/Alignment/Runtime/*|formal/Dao/Alignment/Governance/*|\
               formal/Dao/Alignment/Theory/*|formal/Dao/Core/*|formal/Dao/Core.lean|\
@@ -388,7 +388,7 @@ jobs:
           python3 -B -O .github/ci/registry.py run --job wen-general-bridges-and-parity
 
   formal-verified-wasm:
-    name: Lean-Compiled Verified WASM (Verdict, GovExec & DCERT Parser Parity)
+    name: Lean-Compiled Verified WASM (Verdict, GovExec, DCERT Parser & Xing Parity)
     needs: changes
     if: ${{ needs.changes.outputs.formal_wasm == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
@@ -444,10 +444,11 @@ jobs:
             Dao.Alignment.Runtime.VerdictWasmModule
             Dao.Alignment.Runtime.GovExecWasmModule
             Dao.Alignment.Runtime.DcertWasmParser
+            Dao.Alignment.Runtime.XingWasmModule
           )
           lake build "${TARGETS[@]}"
           LAKE_ARTIFACT_CACHE=true lake --offline --no-build build "${TARGETS[@]}"
-      - name: Emit & verify Lean-compiled verdict, gov_exec, and dcert_parser WASM with --require-built-wasm
+      - name: Emit & verify Lean-compiled verdict, gov_exec, dcert_parser, and xing WASM with --require-built-wasm
         run: |
           python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out wen/web/dist/daoli_verified_verdict.wasm
           python3 -B -O wen/scripts/emit_verified_gov_exec_wasm.py --out wen/web/dist/daoli_verified_gov_exec.wasm
@@ -455,6 +456,9 @@ jobs:
           python3 -B -O wen/scripts/emit_verified_dcert_parser_wasm.py --out wen/web/dist/daoli_verified_dcert_parser.wasm
           python3 -B -O wen/scripts/emit_verified_dcert_parser_wasm.py --check --no-lean-repro
           python3 -B -O wen/scripts/verify_verified_dcert_parser_wasm.py
+          python3 -B -O wen/scripts/emit_verified_xing_wasm.py --out /tmp/daoli_verified_xing.wasm
+          python3 -B -O wen/scripts/emit_verified_xing_wasm.py --check /tmp/daoli_verified_xing.wasm
+          python3 -B -O wen/scripts/verify_verified_xing_wasm.py
           python3 -B -O wen/scripts/cutover_verify.py --static-only --require-built-wasm
 
   formal-core-isolated:
@@ -674,7 +678,7 @@ jobs:
           ./lakew build
           ./lakew build DaoTools
           ./lakew test
-      - name: Emit & verify Lean-compiled WASM binaries (Verdict 3-way + GovExec 4-way + DCERT Parser 3-way)
+      - name: Emit & verify Lean-compiled WASM binaries (Verdict 3-way + GovExec 4-way + DCERT Parser 3-way + Xing 3-way)
         run: |
           python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out wen/web/dist/daoli_verified_verdict.wasm
           python3 -B -O wen/scripts/verify_verified_verdict_wasm.py
@@ -683,6 +687,9 @@ jobs:
           python3 -B -O wen/scripts/emit_verified_dcert_parser_wasm.py --out wen/web/dist/daoli_verified_dcert_parser.wasm
           python3 -B -O wen/scripts/emit_verified_dcert_parser_wasm.py --check --no-lean-repro
           python3 -B -O wen/scripts/verify_verified_dcert_parser_wasm.py
+          python3 -B -O wen/scripts/emit_verified_xing_wasm.py --out /tmp/daoli_verified_xing.wasm
+          python3 -B -O wen/scripts/emit_verified_xing_wasm.py --check /tmp/daoli_verified_xing.wasm
+          python3 -B -O wen/scripts/verify_verified_xing_wasm.py
       - name: Run full Wen4 verification suite
         run: node --no-maglev wen/tests/run_wen4_all.mjs
       - name: Run remaining verify-seed release checks (Q2 def-graph, EX9, parity)

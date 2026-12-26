@@ -3017,6 +3017,27 @@
       "type": "lifts_to",
       "evidence": "lean_import",
       "note": "BoundedMemorySampleWall imports Boundaries to prove boundedMemoryTradeoffParamIndep over MemoryBudgetStance."
+    },
+    {
+      "from": "D-ALN-029",
+      "to": "D-ALN-065",
+      "type": "refines",
+      "evidence": "lean_import",
+      "note": "XingWasmCore and XingWasmModule import WasmAst, WasmSemantics, WasmCodec, and BitArithmetic to emit and prove verifiedXingWasmBytes."
+    },
+    {
+      "from": "D-ALN-031",
+      "to": "D-ALN-065",
+      "type": "refines",
+      "evidence": "lean_import",
+      "note": "XingWasmCore imports VerdictWasmScalars scalar lowering and loop-execution lemmas."
+    },
+    {
+      "from": "D-CORE-094",
+      "to": "D-ALN-065",
+      "type": "refines",
+      "evidence": "lean_import",
+      "note": "XingWasmCore, XingTmWasm, and XingTypeWasm import XingUnifiedMeta, XingDesc, XingDescTyping, and XingDescCheck for end-to-end DHasType soundness."
     }
   ]
 }

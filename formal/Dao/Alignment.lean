@@ -99,6 +99,14 @@ import Dao.Alignment.Runtime.GovExecWasmModule
 import Dao.Alignment.Runtime.GovExecRefinement
 import Dao.Alignment.Runtime.VerdictAdapters
 import Dao.Alignment.Runtime.DcertWasmParser
+import Dao.Alignment.Runtime.XingWasmCore
+import Dao.Alignment.Runtime.XingLevelWasm
+import Dao.Alignment.Runtime.XingLevelDecWasm
+import Dao.Alignment.Runtime.XingLevelApiWasm
+import Dao.Alignment.Runtime.XingTmWasm
+import Dao.Alignment.Runtime.XingTmGateWasm
+import Dao.Alignment.Runtime.XingTypeWasm
+import Dao.Alignment.Runtime.XingWasmModule
 
 -- Alignment Empirical Evidence Bridges (`0`-axiom `Init`-only, Tier 2 Extension)
 import Dao.Alignment.Evidence.TR2SplitBridge

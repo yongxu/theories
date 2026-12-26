@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `366`
-- Axiom tiers: `231` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `106` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `94` `spine`, `251` `extension`, `12` `quarantined`, `9` `tooling`
+- Total `.lean` files under `formal/Dao/`: `374`
+- Axiom tiers: `239` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `106` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `94` `spine`, `259` `extension`, `12` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `239` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `92`
@@ -470,6 +470,14 @@ that the header does not name one yet.
 | [`Dao.Alignment.Runtime.WasmAst`](Dao/Alignment/Runtime/WasmAst.lean) | Integer-only WebAssembly 1.0 abstract syntax | `WModule` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.WasmCodec`](Dao/Alignment/Runtime/WasmCodec.lean) | WebAssembly 1.0 binary encoder, decoder, and opcode scanner | `encodeModuleZeroFloatAndNoImports` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.WasmSemantics`](Dao/Alignment/Runtime/WasmSemantics.lean) | WebAssembly 1.0 linear memory and operational semantics | `execIfElseTrue` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Runtime.XingLevelApiWasm`](Dao/Alignment/Runtime/XingLevelApiWasm.lean) | Verified `Xing` Top-Level Universe-Level WASM API | `execLevelLeqDecBody` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Runtime.XingLevelDecWasm`](Dao/Alignment/Runtime/XingLevelDecWasm.lean) | Verified `Xing` Universe-Level Branch Evaluator in WASM | `execEvalBranchDagBody` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Runtime.XingLevelWasm`](Dao/Alignment/Runtime/XingLevelWasm.lean) | Verified Xing WASM universe-level kernel (`validate_level_dag` .. `level_is_always_zero`) | `execValidateLevelDagBodyOk` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Runtime.XingTmGateWasm`](Dao/Alignment/Runtime/XingTmGateWasm.lean) | Verified `Xing` Term Epistemic Wall, Closedness & Admission Prescan Gates in WASM | `execTmPrescanItemBody` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Runtime.XingTmWasm`](Dao/Alignment/Runtime/XingTmWasm.lean) | Verified `Xing` Term DAG Representation and Validator in WASM | `execValidateTmDagBodyOk` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Runtime.XingTypeWasm`](Dao/Alignment/Runtime/XingTypeWasm.lean) | Verified `Xing` Type-Checking Fragment (`Sort`/`Pi`/`Var`-of-`Sort` + Universe Conversion) | `xingCheckSortEqSpecSound` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Runtime.XingWasmCore`](Dao/Alignment/Runtime/XingWasmCore.lean) | Verified Xing WASM core: epistemic wall lattice and universe level algebra | `levelLeqDagSound` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Alignment.Runtime.XingWasmModule`](Dao/Alignment/Runtime/XingWasmModule.lean) | Verified `Xing` Core Checking Kernel WASM Module | `verifiedXingWasm_bytecode_endToEnd_sound` | 0-ax strict `#[]` | — | extension | — |
 
 ### R3 Systemic · Theory
 

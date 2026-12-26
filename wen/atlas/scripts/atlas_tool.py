@@ -101,7 +101,7 @@ DYNREL_TYPES = (
     "counter_regime_of",
 )
 DYNREL_EVIDENCES = ("lean_refines", "lean_analogous", "lean_import", "xmod_spine", "math_dual")
-WASM_BINARY_DYNAMICS = frozenset({"D-ALN-029", "D-ALN-030", "D-ALN-031", "D-ALN-032", "D-ALN-033"})
+WASM_BINARY_DYNAMICS = frozenset({"D-ALN-029", "D-ALN-030", "D-ALN-031", "D-ALN-032", "D-ALN-033", "D-ALN-065"})
 LAW_KINDS = ("law_formula", "wall_law", "instance_binding")
 LAW_SLOTS = ("premises", "mechanism", "conclusion")
 WALL_LAW_EXEMPT_DYNAMICS = frozenset({"D-XMOD-008", "D-XMOD-009"})

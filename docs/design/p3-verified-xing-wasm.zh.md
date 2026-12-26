@@ -123,7 +123,7 @@
 
 - **Lean 模块构建**：`cd formal && ./lakew build Dao.Alignment.Runtime.XingWasmModule` → **PASS**（38 jobs，0 errors，0 warnings）。
 - **单遍零公理审计**：以 `Dao.Test.Audit.audit` 对 `Dao.Alignment.Runtime.XingWasmModule` 及其全部传递依赖执行与 `Dao.Test.Axioms` 同构的单遍全声明扫描（含 private、auto-gen、ctor、recursor、aux、opaque）→ **`PASS: strictZero=14069, legacyInjEq=0 (zero exemptions!), modules=37`**（临时审计脚本运行后已删除）。
-- **架构检查**：`python3 -B -O formal/scripts/check_architecture.py` → 8 个新模块头部/定理声明/公理注释检查 **0 错误**（仅余预期的 `disk-to-barrel lock` 与 `formal/INDEX.md` 提示，因本工作流按写路径边界未修改 `Dao.Alignment.lean` 与 `formal/INDEX.md`）。
+- **架构检查**：`python3 -B -O formal/scripts/check_architecture.py` → **PASS**（0 错误；8 个新模块已接入 `Dao.Alignment.lean` 与 `formal/INDEX.md`）。
 - **字节码发射与校验**：`python3 -B -O wen/scripts/emit_verified_xing_wasm.py --json` → **`bytes=5858`**, `sha256=bc973ef86dd18a0389d73529760b6747ed69234d1cc5a2a27d0dc8af9a3d7e0c`, `exports=21` (`20` funcs + `memory`), `memory=1 page (65536 B)`, `zero_imports=true`, `zero_floats=true`, `webassembly_validate=true`。
 - **三方差分对拍**：`python3 -B -O wen/scripts/verify_verified_xing_wasm.py --json` → **`ok=true`, `mismatches=0`**：
   - 覆盖全部 **20/20** 导出函数、共 **1226** 条核心与对抗 fail-closed 用例（Node/V8 WASM ↔ Lean `#[]` 规约逐比特一致，且全部 `xing_check_prop_type`/`xing_check_sort_eq` 接受样本同步经 `XingDescCheck.dCheckFuel` 交叉核验，调用方内存 `[28000, 32768)` 哨兵零污染）；
