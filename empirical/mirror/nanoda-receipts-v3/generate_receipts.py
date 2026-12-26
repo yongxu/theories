@@ -73,6 +73,7 @@ OPTIONAL_MATHLIB_MODULES: tuple[str, ...] = (
     "Dao.Analysis.Geometry.MetricEmbeddingDistortion",
     "Dao.Analysis.Quantum.AmplitudeDampingCapacity",
     "Dao.Learning.Neural.DepthCircuitSeparation",
+    "Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors",
 )
 # Spine modules whose receipt may be out of date for now: module -> date and reason. The expected set
 # is the spine list in formal/layers.toml, never the receipts or the tags made from them, so letting

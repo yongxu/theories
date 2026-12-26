@@ -107,6 +107,7 @@ import Dao.Alignment.Runtime.XingTmWasm
 import Dao.Alignment.Runtime.XingTmGateWasm
 import Dao.Alignment.Runtime.XingTypeWasm
 import Dao.Alignment.Runtime.XingWasmModule
+import Dao.Alignment.Runtime.ReflectiveCertChecker
 
 -- Alignment Empirical Evidence Bridges (`0`-axiom `Init`-only, Tier 2 Extension)
 import Dao.Alignment.Evidence.TR2SplitBridge
@@ -126,6 +127,7 @@ import Dao.Alignment.Quantitative.MarketRegimeDynamics
 import Dao.Alignment.Quantitative.SafeguardAuditWalls
 import Dao.Alignment.Quantitative.VerifierCompositionWalls
 import Dao.Alignment.Quantitative.LinkedCommitmentWalls
+import Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors
 
 -- One-Way Mechanistic Bridges (`Mathlib` 3-axiom; import `Dao.Learning.*`)
 import Dao.Alignment.Bridges.Mechanistic
