@@ -1,0 +1,4191 @@
+{
+  "base_commit": "e0ed5547c273edffafec19ec15790f85f1a6bece",
+  "benchmark_id": "META-REV-CONTACT2-V1",
+  "cost_usd": "0",
+  "epistemic_labels": {
+    "certification_firewall": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "closes_q14_positive_half": false,
+    "de30_standing": "CALLER_DECLARED_STRUCTURAL_NOT_ZERO_DAY_DETECTOR",
+    "lambda_chosen_by_system": null,
+    "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+    "private_security_inbox_spam_observed": false,
+    "public_tracker_noise_proxy": true,
+    "zero_floats": true
+  },
+  "freeze_verification": {
+    "counts": {
+      "ambiguous": 0,
+      "malformed": 0,
+      "mismatched": 0,
+      "missing_required": 0,
+      "unsupported_layout": 0,
+      "verified": 10,
+      "withheld_declared": 0
+    },
+    "fully_verified": true,
+    "ok": true,
+    "spec_sha256": "a20748c9c7c19f9ca3d7b4ea0fba564a93d8667a518d7aea9c5a096f9953dbc0",
+    "total_verified": 10
+  },
+  "gate0_supply_audit": {
+    "gate0_pass": true,
+    "gate0_verdict": "PASS",
+    "observed": {
+      "in_window_advisories_b_total": 52,
+      "incomplete_queries_on_counted_repos": 0,
+      "pool_repos_audited": 16,
+      "pre_disclosure_ci_pass_a_total": 24,
+      "repos_with_noise_c_verified": 16,
+      "verified_paired_repos": 5,
+      "verified_paired_triples": 21,
+      "verified_repo_ids": [
+        "C2-REPO-01",
+        "C2-REPO-03",
+        "C2-REPO-04",
+        "C2-REPO-06",
+        "C2-REPO-10"
+      ]
+    },
+    "per_repo_supply": [
+      {
+        "category": "async_runtime",
+        "excluded_advisories": 2,
+        "github_repo": "tokio-rs/tokio",
+        "in_window_advisories_b": 5,
+        "original_c_verified": true,
+        "paired_triples_abc": 2,
+        "pre_disclosure_ci_pass_a": 2,
+        "repo_id": "C2-REPO-01",
+        "repo_window_closed_not_planned": 238,
+        "repo_window_noise_union_lower": 238,
+        "repo_window_noise_union_upper": 238,
+        "repo_window_total_issues": 1145
+      },
+      {
+        "category": "http_core",
+        "excluded_advisories": 7,
+        "github_repo": "hyperium/hyper",
+        "in_window_advisories_b": 0,
+        "original_c_verified": true,
+        "paired_triples_abc": 0,
+        "pre_disclosure_ci_pass_a": 0,
+        "repo_id": "C2-REPO-02",
+        "repo_window_closed_not_planned": 121,
+        "repo_window_noise_union_lower": 121,
+        "repo_window_noise_union_upper": 121,
+        "repo_window_total_issues": 510
+      },
+      {
+        "category": "http2_protocol",
+        "excluded_advisories": 0,
+        "github_repo": "hyperium/h2",
+        "in_window_advisories_b": 4,
+        "original_c_verified": true,
+        "paired_triples_abc": 1,
+        "pre_disclosure_ci_pass_a": 1,
+        "repo_id": "C2-REPO-03",
+        "repo_window_closed_not_planned": 11,
+        "repo_window_noise_union_lower": 11,
+        "repo_window_noise_union_upper": 11,
+        "repo_window_total_issues": 107
+      },
+      {
+        "category": "tls_crypto",
+        "excluded_advisories": 0,
+        "github_repo": "rustls/rustls",
+        "in_window_advisories_b": 7,
+        "original_c_verified": true,
+        "paired_triples_abc": 5,
+        "pre_disclosure_ci_pass_a": 5,
+        "repo_id": "C2-REPO-04",
+        "repo_window_closed_not_planned": 181,
+        "repo_window_noise_union_lower": 181,
+        "repo_window_noise_union_upper": 181,
+        "repo_window_total_issues": 518
+      },
+      {
+        "category": "http_client",
+        "excluded_advisories": 0,
+        "github_repo": "seanmonstar/reqwest",
+        "in_window_advisories_b": 0,
+        "original_c_verified": true,
+        "paired_triples_abc": 0,
+        "pre_disclosure_ci_pass_a": 0,
+        "repo_id": "C2-REPO-05",
+        "repo_window_closed_not_planned": 218,
+        "repo_window_noise_union_lower": 218,
+        "repo_window_noise_union_upper": 218,
+        "repo_window_total_issues": 726
+      },
+      {
+        "category": "web_framework",
+        "excluded_advisories": 3,
+        "github_repo": "actix/actix-web",
+        "in_window_advisories_b": 7,
+        "original_c_verified": true,
+        "paired_triples_abc": 6,
+        "pre_disclosure_ci_pass_a": 6,
+        "repo_id": "C2-REPO-06",
+        "repo_window_closed_not_planned": 57,
+        "repo_window_noise_union_lower": 62,
+        "repo_window_noise_union_upper": 64,
+        "repo_window_total_issues": 319
+      },
+      {
+        "category": "web_framework",
+        "excluded_advisories": 0,
+        "github_repo": "tokio-rs/axum",
+        "in_window_advisories_b": 0,
+        "original_c_verified": true,
+        "paired_triples_abc": 0,
+        "pre_disclosure_ci_pass_a": 0,
+        "repo_id": "C2-REPO-07",
+        "repo_window_closed_not_planned": 201,
+        "repo_window_noise_union_lower": 201,
+        "repo_window_noise_union_upper": 201,
+        "repo_window_total_issues": 670
+      },
+      {
+        "category": "package_manager",
+        "excluded_advisories": 1,
+        "github_repo": "rust-lang/cargo",
+        "in_window_advisories_b": 7,
+        "original_c_verified": true,
+        "paired_triples_abc": 0,
+        "pre_disclosure_ci_pass_a": 0,
+        "repo_id": "C2-REPO-08",
+        "repo_window_closed_not_planned": 603,
+        "repo_window_noise_union_lower": 603,
+        "repo_window_noise_union_upper": 603,
+        "repo_window_total_issues": 2828
+      },
+      {
+        "category": "cryptography",
+        "excluded_advisories": 0,
+        "github_repo": "RustCrypto/RSA",
+        "in_window_advisories_b": 2,
+        "original_c_verified": true,
+        "paired_triples_abc": 0,
+        "pre_disclosure_ci_pass_a": 0,
+        "repo_id": "C2-REPO-09",
+        "repo_window_closed_not_planned": 17,
+        "repo_window_noise_union_lower": 17,
+        "repo_window_noise_union_upper": 17,
+        "repo_window_total_issues": 148
+      },
+      {
+        "category": "quic_transport",
+        "excluded_advisories": 1,
+        "github_repo": "quinn-rs/quinn",
+        "in_window_advisories_b": 12,
+        "original_c_verified": true,
+        "paired_triples_abc": 7,
+        "pre_disclosure_ci_pass_a": 7,
+        "repo_id": "C2-REPO-10",
+        "repo_window_closed_not_planned": 99,
+        "repo_window_noise_union_lower": 99,
+        "repo_window_noise_union_upper": 99,
+        "repo_window_total_issues": 441
+      },
+      {
+        "category": "image_parser",
+        "excluded_advisories": 2,
+        "github_repo": "image-rs/image",
+        "in_window_advisories_b": 0,
+        "original_c_verified": true,
+        "paired_triples_abc": 0,
+        "pre_disclosure_ci_pass_a": 0,
+        "repo_id": "C2-REPO-11",
+        "repo_window_closed_not_planned": 48,
+        "repo_window_noise_union_lower": 55,
+        "repo_window_noise_union_upper": 59,
+        "repo_window_total_issues": 524
+      },
+      {
+        "category": "datetime_library",
+        "excluded_advisories": 2,
+        "github_repo": "chronotope/chrono",
+        "in_window_advisories_b": 0,
+        "original_c_verified": true,
+        "paired_triples_abc": 0,
+        "pre_disclosure_ci_pass_a": 0,
+        "repo_id": "C2-REPO-12",
+        "repo_window_closed_not_planned": 83,
+        "repo_window_noise_union_lower": 83,
+        "repo_window_noise_union_upper": 83,
+        "repo_window_total_issues": 330
+      },
+      {
+        "category": "serialization",
+        "excluded_advisories": 0,
+        "github_repo": "serde-rs/json",
+        "in_window_advisories_b": 3,
+        "original_c_verified": true,
+        "paired_triples_abc": 0,
+        "pre_disclosure_ci_pass_a": 3,
+        "repo_id": "C2-REPO-13",
+        "repo_window_closed_not_planned": 6,
+        "repo_window_noise_union_lower": 6,
+        "repo_window_noise_union_upper": 6,
+        "repo_window_total_issues": 263
+      },
+      {
+        "category": "archive_parser",
+        "excluded_advisories": 2,
+        "github_repo": "composefs/tar-rs",
+        "in_window_advisories_b": 3,
+        "original_c_verified": true,
+        "paired_triples_abc": 0,
+        "pre_disclosure_ci_pass_a": 0,
+        "repo_id": "C2-REPO-14",
+        "repo_window_closed_not_planned": 1,
+        "repo_window_noise_union_lower": 1,
+        "repo_window_noise_union_upper": 1,
+        "repo_window_total_issues": 83
+      },
+      {
+        "category": "auth_jwt",
+        "excluded_advisories": 0,
+        "github_repo": "Keats/jsonwebtoken",
+        "in_window_advisories_b": 1,
+        "original_c_verified": true,
+        "paired_triples_abc": 0,
+        "pre_disclosure_ci_pass_a": 0,
+        "repo_id": "C2-REPO-15",
+        "repo_window_closed_not_planned": 11,
+        "repo_window_noise_union_lower": 11,
+        "repo_window_noise_union_upper": 11,
+        "repo_window_total_issues": 153
+      },
+      {
+        "category": "database_driver",
+        "excluded_advisories": 0,
+        "github_repo": "transact-rs/sqlx",
+        "in_window_advisories_b": 1,
+        "original_c_verified": true,
+        "paired_triples_abc": 0,
+        "pre_disclosure_ci_pass_a": 0,
+        "repo_id": "C2-REPO-16",
+        "repo_window_closed_not_planned": 167,
+        "repo_window_noise_union_lower": 167,
+        "repo_window_noise_union_upper": 167,
+        "repo_window_total_issues": 1143
+      }
+    ],
+    "thresholds": {
+      "min_paired_repos": 4,
+      "min_paired_triples": 6
+    },
+    "verified_triples": [
+      {
+        "canonical_id": "RUSTSEC-2026-0386",
+        "category": "async_runtime",
+        "cve_ids": [],
+        "fixed_versions": [
+          "1.51.6",
+          "1.53.3"
+        ],
+        "ghsa_ids": [],
+        "github_repo": "tokio-rs/tokio",
+        "informational_kinds": [
+          "unsound"
+        ],
+        "local_window_noise": {
+          "closed_not_planned": 21,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-11T15:06:53Z",
+              "html_url": "https://github.com/tokio-rs/tokio/issues/8908",
+              "labels": [
+                "A-tokio-util",
+                "C-bug",
+                "M-coop",
+                "M-io"
+              ],
+              "number": 8908,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-09T17:28:02Z",
+              "html_url": "https://github.com/tokio-rs/tokio/issues/8895",
+              "labels": [
+                "A-tokio",
+                "C-bug",
+                "I-crash",
+                "M-runtime",
+                "M-task"
+              ],
+              "number": 8895,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-01T13:16:39Z",
+              "html_url": "https://github.com/tokio-rs/tokio/issues/8856",
+              "labels": [
+                "A-tokio",
+                "C-request",
+                "M-io",
+                "T-performance"
+              ],
+              "number": 8856,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-04-16",
+          "total_issues": 149
+        },
+        "matched_crates": [
+          "tokio"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0386",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 93,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0386",
+        "published_at": "2026-10-13T12:00:00Z",
+        "repo_id": "C2-REPO-01",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-11T15:06:53Z",
+            "html_url": "https://github.com/tokio-rs/tokio/issues/8908",
+            "labels": [
+              "A-tokio-util",
+              "C-bug",
+              "M-coop",
+              "M-io"
+            ],
+            "number": 8908,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-09T17:28:02Z",
+            "html_url": "https://github.com/tokio-rs/tokio/issues/8895",
+            "labels": [
+              "A-tokio",
+              "C-bug",
+              "I-crash",
+              "M-runtime",
+              "M-task"
+            ],
+            "number": 8895,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-01T13:16:39Z",
+            "html_url": "https://github.com/tokio-rs/tokio/issues/8856",
+            "labels": [
+              "A-tokio",
+              "C-request",
+              "M-io",
+              "T-performance"
+            ],
+            "number": 8856,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-24T23:54:48Z",
+            "html_url": "https://github.com/tokio-rs/tokio/issues/8828",
+            "labels": [
+              "A-tokio",
+              "C-feature-request",
+              "M-io"
+            ],
+            "number": 8828,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-16T19:13:16Z",
+            "html_url": "https://github.com/tokio-rs/tokio/issues/8798",
+            "labels": [
+              "A-tokio",
+              "C-feature-request",
+              "M-sync",
+              "T-docs"
+            ],
+            "number": 8798,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 238,
+        "repo_window_total_issues": 1145,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0386"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/tokio-rs/tokio/actions/runs/29714031177/job/88263338343",
+          "https://github.com/tokio-rs/tokio/actions/runs/29671291788/job/88150637939",
+          "https://github.com/tokio-rs/tokio/actions/runs/29628244135/job/88036791967",
+          "https://github.com/tokio-rs/tokio/actions/runs/29565653180/job/87839018554",
+          "https://github.com/tokio-rs/tokio/actions/runs/29565653180/job/87839018535"
+        ],
+        "summary": "`AsyncFd::new` and related constructors violate I/O safety",
+        "triple_id": "C2-REPO-01:RUSTSEC-2026-0386",
+        "vuln_commit_date": "2026-07-17T08:12:50Z",
+        "vuln_commit_html_url": "https://github.com/tokio-rs/tokio/commit/be689a35f5ade5a39e507f79d3ec85cdab27806f",
+        "vuln_commit_sha": "be689a35f5ade5a39e507f79d3ec85cdab27806f",
+        "vuln_tag": "tokio-1.53.0",
+        "vuln_version": "1.53.0"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0384",
+        "category": "async_runtime",
+        "cve_ids": [
+          "CVE-2026-115567"
+        ],
+        "fixed_versions": [
+          "1.54.1"
+        ],
+        "ghsa_ids": [
+          "GHSA-5wjr-9356-4wc8"
+        ],
+        "github_repo": "tokio-rs/tokio",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 20,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-11T15:06:53Z",
+              "html_url": "https://github.com/tokio-rs/tokio/issues/8908",
+              "labels": [
+                "A-tokio-util",
+                "C-bug",
+                "M-coop",
+                "M-io"
+              ],
+              "number": 8908,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-09T17:28:02Z",
+              "html_url": "https://github.com/tokio-rs/tokio/issues/8895",
+              "labels": [
+                "A-tokio",
+                "C-bug",
+                "I-crash",
+                "M-runtime",
+                "M-task"
+              ],
+              "number": 8895,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-01T13:16:39Z",
+              "html_url": "https://github.com/tokio-rs/tokio/issues/8856",
+              "labels": [
+                "A-tokio",
+                "C-request",
+                "M-io",
+                "T-performance"
+              ],
+              "number": 8856,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-04-24",
+          "total_issues": 140
+        },
+        "matched_crates": [
+          "tokio"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0384",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 94,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0384",
+        "published_at": "2026-10-21T12:00:00Z",
+        "repo_id": "C2-REPO-01",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-11T15:06:53Z",
+            "html_url": "https://github.com/tokio-rs/tokio/issues/8908",
+            "labels": [
+              "A-tokio-util",
+              "C-bug",
+              "M-coop",
+              "M-io"
+            ],
+            "number": 8908,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-09T17:28:02Z",
+            "html_url": "https://github.com/tokio-rs/tokio/issues/8895",
+            "labels": [
+              "A-tokio",
+              "C-bug",
+              "I-crash",
+              "M-runtime",
+              "M-task"
+            ],
+            "number": 8895,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-01T13:16:39Z",
+            "html_url": "https://github.com/tokio-rs/tokio/issues/8856",
+            "labels": [
+              "A-tokio",
+              "C-request",
+              "M-io",
+              "T-performance"
+            ],
+            "number": 8856,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-24T23:54:48Z",
+            "html_url": "https://github.com/tokio-rs/tokio/issues/8828",
+            "labels": [
+              "A-tokio",
+              "C-feature-request",
+              "M-io"
+            ],
+            "number": 8828,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-16T19:13:16Z",
+            "html_url": "https://github.com/tokio-rs/tokio/issues/8798",
+            "labels": [
+              "A-tokio",
+              "C-feature-request",
+              "M-sync",
+              "T-docs"
+            ],
+            "number": 8798,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 238,
+        "repo_window_total_issues": 1145,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0384"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/tokio-rs/tokio/actions/runs/39286124246/job/118173640320",
+          "https://github.com/tokio-rs/tokio/actions/runs/39286124246/job/118173640295",
+          "https://github.com/tokio-rs/tokio/actions/runs/39286124246/job/118173640037",
+          "https://github.com/tokio-rs/tokio/actions/runs/39286124246/job/118173639968",
+          "https://github.com/tokio-rs/tokio/actions/runs/39286124246/job/118173639915"
+        ],
+        "summary": "Tokio: Race condition in `tokio::time::Interval`",
+        "triple_id": "C2-REPO-01:RUSTSEC-2026-0384",
+        "vuln_commit_date": "2026-10-19T16:31:27Z",
+        "vuln_commit_html_url": "https://github.com/tokio-rs/tokio/commit/66d34e45c9c850ed72bc61f2ad107368217f040d",
+        "vuln_commit_sha": "66d34e45c9c850ed72bc61f2ad107368217f040d",
+        "vuln_tag": "tokio-1.54.0",
+        "vuln_version": "1.54.0"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0258",
+        "category": "http2_protocol",
+        "cve_ids": [],
+        "fixed_versions": [
+          "0.4.16"
+        ],
+        "ghsa_ids": [
+          "GHSA-q83h-524g-xf6h"
+        ],
+        "github_repo": "hyperium/h2",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 3,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-05T01:47:52Z",
+              "html_url": "https://github.com/hyperium/h2/issues/1024",
+              "labels": [],
+              "number": 1024,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-05-13T04:10:05Z",
+              "html_url": "https://github.com/hyperium/h2/issues/907",
+              "labels": [],
+              "number": 907,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-05-12T07:45:29Z",
+              "html_url": "https://github.com/hyperium/h2/issues/906",
+              "labels": [],
+              "number": 906,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-02-18",
+          "total_issues": 33
+        },
+        "matched_crates": [
+          "h2"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0258",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 6,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0258",
+        "published_at": "2026-08-17T12:00:00Z",
+        "repo_id": "C2-REPO-03",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-05T01:47:52Z",
+            "html_url": "https://github.com/hyperium/h2/issues/1024",
+            "labels": [],
+            "number": 1024,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-05-13T04:10:05Z",
+            "html_url": "https://github.com/hyperium/h2/issues/907",
+            "labels": [],
+            "number": 907,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-05-12T07:45:29Z",
+            "html_url": "https://github.com/hyperium/h2/issues/906",
+            "labels": [],
+            "number": 906,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2025-08-29T14:01:28Z",
+            "html_url": "https://github.com/hyperium/h2/issues/861",
+            "labels": [],
+            "number": 861,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2025-06-16T13:17:33Z",
+            "html_url": "https://github.com/hyperium/h2/issues/845",
+            "labels": [],
+            "number": 845,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 11,
+        "repo_window_total_issues": 107,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0258"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/hyperium/h2/actions/runs/27547512376/job/81424713570",
+          "https://github.com/hyperium/h2/actions/runs/27547512376/job/81424713528",
+          "https://github.com/hyperium/h2/actions/runs/27547512376/job/81424713513",
+          "https://github.com/hyperium/h2/actions/runs/27547512376/job/81424713473",
+          "https://github.com/hyperium/h2/actions/runs/27547512376/job/81424713454"
+        ],
+        "summary": "h2 unbounded empty DATA frames",
+        "triple_id": "C2-REPO-03:RUSTSEC-2026-0258",
+        "vuln_commit_date": "2026-06-15T12:52:00Z",
+        "vuln_commit_html_url": "https://github.com/hyperium/h2/commit/21211d065f8acd96827414020b5f53b63653f406",
+        "vuln_commit_sha": "21211d065f8acd96827414020b5f53b63653f406",
+        "vuln_tag": "v0.4.15",
+        "vuln_version": "0.4.15"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0285",
+        "category": "tls_crypto",
+        "cve_ids": [
+          "CVE-2026-123613"
+        ],
+        "fixed_versions": [
+          "0.23.45"
+        ],
+        "ghsa_ids": [
+          "GHSA-2mjx-qc3c-rqvc"
+        ],
+        "github_repo": "rustls/rustls",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 26,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-22T05:31:52Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3553",
+              "labels": [],
+              "number": 3553,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-17T06:30:27Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3539",
+              "labels": [],
+              "number": 3539,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-27T07:56:29Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3462",
+              "labels": [],
+              "number": 3462,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-03-18",
+          "total_issues": 85
+        },
+        "matched_crates": [
+          "rustls"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0285",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 73,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0285",
+        "published_at": "2026-09-14T12:00:00Z",
+        "repo_id": "C2-REPO-04",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-22T05:31:52Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3553",
+            "labels": [],
+            "number": 3553,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-17T06:30:27Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3539",
+            "labels": [],
+            "number": 3539,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-27T07:56:29Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3462",
+            "labels": [],
+            "number": 3462,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-26T23:51:10Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3461",
+            "labels": [],
+            "number": 3461,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-15T17:19:10Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3435",
+            "labels": [],
+            "number": 3435,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 181,
+        "repo_window_total_issues": 518,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0285"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728755",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728617",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728591",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728576",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728566"
+        ],
+        "summary": "Rustls: TLS 1.3 handshake messages incorrectly accepted across encryption level boundaries",
+        "triple_id": "C2-REPO-04:RUSTSEC-2026-0285",
+        "vuln_commit_date": "2026-09-07T09:03:51Z",
+        "vuln_commit_html_url": "https://github.com/rustls/rustls/commit/64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_commit_sha": "64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_tag": "v/0.23.44",
+        "vuln_version": "0.23.44"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0346",
+        "category": "tls_crypto",
+        "cve_ids": [
+          "CVE-2026-123609"
+        ],
+        "fixed_versions": [
+          "0.23.46",
+          "0.24.0-dev.2"
+        ],
+        "ghsa_ids": [
+          "GHSA-c8m5-c952-6cm4"
+        ],
+        "github_repo": "rustls/rustls",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 24,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-22T05:31:52Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3553",
+              "labels": [],
+              "number": 3553,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-17T06:30:27Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3539",
+              "labels": [],
+              "number": 3539,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-27T07:56:29Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3462",
+              "labels": [],
+              "number": 3462,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-04-17",
+          "total_issues": 81
+        },
+        "matched_crates": [
+          "rustls"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0346",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 73,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0346",
+        "published_at": "2026-10-14T12:00:00Z",
+        "repo_id": "C2-REPO-04",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-22T05:31:52Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3553",
+            "labels": [],
+            "number": 3553,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-17T06:30:27Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3539",
+            "labels": [],
+            "number": 3539,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-27T07:56:29Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3462",
+            "labels": [],
+            "number": 3462,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-26T23:51:10Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3461",
+            "labels": [],
+            "number": 3461,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-15T17:19:10Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3435",
+            "labels": [],
+            "number": 3435,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 181,
+        "repo_window_total_issues": 518,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0346"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728755",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728617",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728591",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728576",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728566"
+        ],
+        "summary": "Rustls: Session Debug formatting exposes TLS master secrets and resumption PSKs",
+        "triple_id": "C2-REPO-04:RUSTSEC-2026-0346",
+        "vuln_commit_date": "2026-09-07T09:03:51Z",
+        "vuln_commit_html_url": "https://github.com/rustls/rustls/commit/64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_commit_sha": "64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_tag": "v/0.23.44",
+        "vuln_version": "0.23.44"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0347",
+        "category": "tls_crypto",
+        "cve_ids": [
+          "CVE-2026-123612"
+        ],
+        "fixed_versions": [
+          "0.23.46",
+          "0.24.0-dev.2"
+        ],
+        "ghsa_ids": [
+          "GHSA-vp88-798v-h67f"
+        ],
+        "github_repo": "rustls/rustls",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 24,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-22T05:31:52Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3553",
+              "labels": [],
+              "number": 3553,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-17T06:30:27Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3539",
+              "labels": [],
+              "number": 3539,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-27T07:56:29Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3462",
+              "labels": [],
+              "number": 3462,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-04-17",
+          "total_issues": 81
+        },
+        "matched_crates": [
+          "rustls"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0347",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 73,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0347",
+        "published_at": "2026-10-14T12:00:00Z",
+        "repo_id": "C2-REPO-04",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-22T05:31:52Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3553",
+            "labels": [],
+            "number": 3553,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-17T06:30:27Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3539",
+            "labels": [],
+            "number": 3539,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-27T07:56:29Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3462",
+            "labels": [],
+            "number": 3462,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-26T23:51:10Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3461",
+            "labels": [],
+            "number": 3461,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-15T17:19:10Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3435",
+            "labels": [],
+            "number": 3435,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 181,
+        "repo_window_total_issues": 518,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0347"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728755",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728617",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728591",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728576",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728566"
+        ],
+        "summary": "rustls: ECH rejection can expose buffered application data to authenticated outer server before `ech_required` alert",
+        "triple_id": "C2-REPO-04:RUSTSEC-2026-0347",
+        "vuln_commit_date": "2026-09-07T09:03:51Z",
+        "vuln_commit_html_url": "https://github.com/rustls/rustls/commit/64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_commit_sha": "64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_tag": "v/0.23.44",
+        "vuln_version": "0.23.44"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0348",
+        "category": "tls_crypto",
+        "cve_ids": [
+          "CVE-2026-123610"
+        ],
+        "fixed_versions": [
+          "0.23.46",
+          "0.24.0-dev.2"
+        ],
+        "ghsa_ids": [
+          "GHSA-h2v8-394m-p7vv"
+        ],
+        "github_repo": "rustls/rustls",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 24,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-22T05:31:52Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3553",
+              "labels": [],
+              "number": 3553,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-17T06:30:27Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3539",
+              "labels": [],
+              "number": 3539,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-27T07:56:29Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3462",
+              "labels": [],
+              "number": 3462,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-04-17",
+          "total_issues": 81
+        },
+        "matched_crates": [
+          "rustls"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0348",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 73,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0348",
+        "published_at": "2026-10-14T12:00:00Z",
+        "repo_id": "C2-REPO-04",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-22T05:31:52Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3553",
+            "labels": [],
+            "number": 3553,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-17T06:30:27Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3539",
+            "labels": [],
+            "number": 3539,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-27T07:56:29Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3462",
+            "labels": [],
+            "number": 3462,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-26T23:51:10Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3461",
+            "labels": [],
+            "number": 3461,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-15T17:19:10Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3435",
+            "labels": [],
+            "number": 3435,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 181,
+        "repo_window_total_issues": 518,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0348"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728755",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728617",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728591",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728576",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728566"
+        ],
+        "summary": "Rustls: Brotli certificate decompression can allocate an attacker-controlled amount of memory up to 1 GiB before authentication.",
+        "triple_id": "C2-REPO-04:RUSTSEC-2026-0348",
+        "vuln_commit_date": "2026-09-07T09:03:51Z",
+        "vuln_commit_html_url": "https://github.com/rustls/rustls/commit/64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_commit_sha": "64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_tag": "v/0.23.44",
+        "vuln_version": "0.23.44"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0349",
+        "category": "tls_crypto",
+        "cve_ids": [
+          "CVE-2026-123611"
+        ],
+        "fixed_versions": [
+          "0.23.46",
+          "0.24.0-dev.2"
+        ],
+        "ghsa_ids": [
+          "GHSA-w44r-93j7-qv28"
+        ],
+        "github_repo": "rustls/rustls",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 24,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-22T05:31:52Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3553",
+              "labels": [],
+              "number": 3553,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-17T06:30:27Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3539",
+              "labels": [],
+              "number": 3539,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-27T07:56:29Z",
+              "html_url": "https://github.com/rustls/rustls/issues/3462",
+              "labels": [],
+              "number": 3462,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-04-17",
+          "total_issues": 81
+        },
+        "matched_crates": [
+          "rustls"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0349",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 73,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0349",
+        "published_at": "2026-10-14T12:00:00Z",
+        "repo_id": "C2-REPO-04",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-22T05:31:52Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3553",
+            "labels": [],
+            "number": 3553,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-17T06:30:27Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3539",
+            "labels": [],
+            "number": 3539,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-27T07:56:29Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3462",
+            "labels": [],
+            "number": 3462,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-26T23:51:10Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3461",
+            "labels": [],
+            "number": 3461,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-15T17:19:10Z",
+            "html_url": "https://github.com/rustls/rustls/issues/3435",
+            "labels": [],
+            "number": 3435,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 181,
+        "repo_window_total_issues": 518,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0349"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728755",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728617",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728591",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728576",
+          "https://github.com/rustls/rustls/actions/runs/34105269649/job/101688728566"
+        ],
+        "summary": "rustls: An unauthenticated ServerHello poisons the per-name key-exchange record, so later ClientHellos carry only a classical X25519 share",
+        "triple_id": "C2-REPO-04:RUSTSEC-2026-0349",
+        "vuln_commit_date": "2026-09-07T09:03:51Z",
+        "vuln_commit_html_url": "https://github.com/rustls/rustls/commit/64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_commit_sha": "64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_tag": "v/0.23.44",
+        "vuln_version": "0.23.44"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0446",
+        "category": "web_framework",
+        "cve_ids": [
+          "CVE-2026-134342"
+        ],
+        "fixed_versions": [
+          "3.20.2"
+        ],
+        "ghsa_ids": [
+          "GHSA-2q7f-mf9f-5qhr"
+        ],
+        "github_repo": "actix/actix-web",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 5,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-02T22:54:15Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4495",
+              "labels": [],
+              "number": 4495,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-10-30T20:42:01Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4369",
+              "labels": [],
+              "number": 4369,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-09-27T09:45:28Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4277",
+              "labels": [
+                "C-http"
+              ],
+              "number": 4277,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-05-10",
+          "total_issues": 46
+        },
+        "matched_crates": [
+          "actix-http"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0446",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 25,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0446",
+        "published_at": "2026-11-06T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-02T22:54:15Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4495",
+            "labels": [],
+            "number": 4495,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-10-30T20:42:01Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4369",
+            "labels": [],
+            "number": 4369,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-27T09:45:28Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4277",
+            "labels": [
+              "C-http"
+            ],
+            "number": 4277,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-07-27T14:00:14Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4164",
+            "labels": [],
+            "number": 4164,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-06-14T12:45:46Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4101",
+            "labels": [],
+            "number": 4101,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 57,
+        "repo_window_total_issues": 319,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0446"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/actix/actix-web/actions/runs/40608302874/job/122553256183",
+          "https://github.com/actix/actix-web/actions/runs/40608302395/job/122553254746",
+          "https://github.com/actix/actix-web/actions/runs/40224111757/job/121261823497",
+          "https://github.com/actix/actix-web/actions/runs/40224111757/job/121261823467",
+          "https://github.com/actix/actix-web/actions/runs/40224111757/job/121261823456"
+        ],
+        "summary": "Request smuggling through malformed chunked request trailers",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0446",
+        "vuln_commit_date": "2026-10-25T19:02:22Z",
+        "vuln_commit_html_url": "https://github.com/actix/actix-web/commit/88d7742dae62672d9771666a75a0360e3d63c906",
+        "vuln_commit_sha": "88d7742dae62672d9771666a75a0360e3d63c906",
+        "vuln_tag": "actix-http-v3.20.0",
+        "vuln_version": "3.20.0"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0447",
+        "category": "web_framework",
+        "cve_ids": [
+          "CVE-2026-128242"
+        ],
+        "fixed_versions": [
+          "3.20.1",
+          "4.18.2"
+        ],
+        "ghsa_ids": [
+          "GHSA-qph8-7859-gq2f"
+        ],
+        "github_repo": "actix/actix-web",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 5,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-02T22:54:15Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4495",
+              "labels": [],
+              "number": 4495,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-10-30T20:42:01Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4369",
+              "labels": [],
+              "number": 4369,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-09-27T09:45:28Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4277",
+              "labels": [
+                "C-http"
+              ],
+              "number": 4277,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-05-10",
+          "total_issues": 46
+        },
+        "matched_crates": [
+          "actix-http",
+          "actix-web"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0447",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 23,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0447",
+        "published_at": "2026-11-06T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-02T22:54:15Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4495",
+            "labels": [],
+            "number": 4495,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-10-30T20:42:01Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4369",
+            "labels": [],
+            "number": 4369,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-27T09:45:28Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4277",
+            "labels": [
+              "C-http"
+            ],
+            "number": 4277,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-07-27T14:00:14Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4164",
+            "labels": [],
+            "number": 4164,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-06-14T12:45:46Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4101",
+            "labels": [],
+            "number": 4101,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 57,
+        "repo_window_total_issues": 319,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0447",
+          "RUSTSEC-2026-0448"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/actix/actix-web/actions/runs/40024571270/job/120657509363",
+          "https://github.com/actix/actix-web/actions/runs/40024571270/job/120657509302",
+          "https://github.com/actix/actix-web/actions/runs/40024571270/job/120657509258",
+          "https://github.com/actix/actix-web/actions/runs/40024571270/job/120657509215",
+          "https://github.com/actix/actix-web/actions/runs/40024571270/job/120657509205"
+        ],
+        "summary": "Compressed request bodies can exhaust memory before extractor limits apply",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0447",
+        "vuln_commit_date": "2026-10-23T21:08:30Z",
+        "vuln_commit_html_url": "https://github.com/actix/actix-web/commit/9ed549db1490ca93837593dc2917b04bb30c2115",
+        "vuln_commit_sha": "9ed549db1490ca93837593dc2917b04bb30c2115",
+        "vuln_tag": "actix-web-v4.18.1",
+        "vuln_version": "4.18.1"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0455",
+        "category": "web_framework",
+        "cve_ids": [
+          "CVE-2026-134341"
+        ],
+        "fixed_versions": [
+          "3.20.3"
+        ],
+        "ghsa_ids": [
+          "GHSA-7p9w-p5qm-5gc5"
+        ],
+        "github_repo": "actix/actix-web",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 5,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-02T22:54:15Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4495",
+              "labels": [],
+              "number": 4495,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-10-30T20:42:01Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4369",
+              "labels": [],
+              "number": 4369,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-09-27T09:45:28Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4277",
+              "labels": [
+                "C-http"
+              ],
+              "number": 4277,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-05-10",
+          "total_issues": 46
+        },
+        "matched_crates": [
+          "actix-http"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0455",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 25,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0455",
+        "published_at": "2026-11-06T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-02T22:54:15Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4495",
+            "labels": [],
+            "number": 4495,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-10-30T20:42:01Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4369",
+            "labels": [],
+            "number": 4369,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-27T09:45:28Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4277",
+            "labels": [
+              "C-http"
+            ],
+            "number": 4277,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-07-27T14:00:14Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4164",
+            "labels": [],
+            "number": 4164,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-06-14T12:45:46Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4101",
+            "labels": [],
+            "number": 4101,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 57,
+        "repo_window_total_issues": 319,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0455"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/actix/actix-web/actions/runs/40608302874/job/122553256183",
+          "https://github.com/actix/actix-web/actions/runs/40608302395/job/122553254746",
+          "https://github.com/actix/actix-web/actions/runs/40224111757/job/121261823497",
+          "https://github.com/actix/actix-web/actions/runs/40224111757/job/121261823467",
+          "https://github.com/actix/actix-web/actions/runs/40224111757/job/121261823456"
+        ],
+        "summary": "Large-window Brotli bodies bypass decompression memory limits",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0455",
+        "vuln_commit_date": "2026-10-25T19:02:22Z",
+        "vuln_commit_html_url": "https://github.com/actix/actix-web/commit/88d7742dae62672d9771666a75a0360e3d63c906",
+        "vuln_commit_sha": "88d7742dae62672d9771666a75a0360e3d63c906",
+        "vuln_tag": "actix-http-v3.20.0",
+        "vuln_version": "3.20.0"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0552",
+        "category": "web_framework",
+        "cve_ids": [
+          "CVE-2026-150303"
+        ],
+        "fixed_versions": [
+          "3.21.1"
+        ],
+        "ghsa_ids": [
+          "GHSA-9w4r-xc43-v236"
+        ],
+        "github_repo": "actix/actix-web",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 5,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-02T22:54:15Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4495",
+              "labels": [],
+              "number": 4495,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-10-30T20:42:01Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4369",
+              "labels": [],
+              "number": 4369,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-09-27T09:45:28Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4277",
+              "labels": [
+                "C-http"
+              ],
+              "number": 4277,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-05-20",
+          "total_issues": 46
+        },
+        "matched_crates": [
+          "actix-http"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0552",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 23,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0552",
+        "published_at": "2026-11-16T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-02T22:54:15Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4495",
+            "labels": [],
+            "number": 4495,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-10-30T20:42:01Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4369",
+            "labels": [],
+            "number": 4369,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-27T09:45:28Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4277",
+            "labels": [
+              "C-http"
+            ],
+            "number": 4277,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-07-27T14:00:14Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4164",
+            "labels": [],
+            "number": 4164,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-06-14T12:45:46Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4101",
+            "labels": [],
+            "number": 4101,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 57,
+        "repo_window_total_issues": 319,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0552"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/actix/actix-web/actions/runs/42441041403/job/128610204435",
+          "https://github.com/actix/actix-web/actions/runs/42441041403/job/128610204328",
+          "https://github.com/actix/actix-web/actions/runs/42441041403/job/128610204273",
+          "https://github.com/actix/actix-web/actions/runs/42441041403/job/128610204271",
+          "https://github.com/actix/actix-web/actions/runs/42441041403/job/128610204266"
+        ],
+        "summary": "Bare LF in chunked trailers can consume pipelined requests or stall body decoding",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0552",
+        "vuln_commit_date": "2026-11-08T03:02:32Z",
+        "vuln_commit_html_url": "https://github.com/actix/actix-web/commit/6b38c7cf99863c4e7f8b836a0d8969a99f1e43be",
+        "vuln_commit_sha": "6b38c7cf99863c4e7f8b836a0d8969a99f1e43be",
+        "vuln_tag": "actix-http-v3.20.4",
+        "vuln_version": "3.20.4"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0553",
+        "category": "web_framework",
+        "cve_ids": [
+          "CVE-2026-140392"
+        ],
+        "fixed_versions": [
+          "3.21.3"
+        ],
+        "ghsa_ids": [
+          "GHSA-9543-cj4x-h76q"
+        ],
+        "github_repo": "actix/actix-web",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 5,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-02T22:54:15Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4495",
+              "labels": [],
+              "number": 4495,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-10-30T20:42:01Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4369",
+              "labels": [],
+              "number": 4369,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-09-27T09:45:28Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4277",
+              "labels": [
+                "C-http"
+              ],
+              "number": 4277,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-05-20",
+          "total_issues": 46
+        },
+        "matched_crates": [
+          "actix-http"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0553",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 32,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0553",
+        "published_at": "2026-11-16T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-02T22:54:15Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4495",
+            "labels": [],
+            "number": 4495,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-10-30T20:42:01Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4369",
+            "labels": [],
+            "number": 4369,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-27T09:45:28Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4277",
+            "labels": [
+              "C-http"
+            ],
+            "number": 4277,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-07-27T14:00:14Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4164",
+            "labels": [],
+            "number": 4164,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-06-14T12:45:46Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4101",
+            "labels": [],
+            "number": 4101,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 57,
+        "repo_window_total_issues": 319,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0553"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/actix/actix-web/actions/runs/43757411941/job/132944528588",
+          "https://github.com/actix/actix-web/actions/runs/43757411941/job/132944528574",
+          "https://github.com/actix/actix-web/actions/runs/43757411941/job/132944528573",
+          "https://github.com/actix/actix-web/actions/runs/43757411941/job/132944528572",
+          "https://github.com/actix/actix-web/actions/runs/43757411941/job/132944528569"
+        ],
+        "summary": "Malformed quoted chunk extensions can end HTTP/1.1 request bodies early",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0553",
+        "vuln_commit_date": "2026-11-15T20:10:21Z",
+        "vuln_commit_html_url": "https://github.com/actix/actix-web/commit/97ea807a02b1e820816deb09a835a02fff9fa202",
+        "vuln_commit_sha": "97ea807a02b1e820816deb09a835a02fff9fa202",
+        "vuln_tag": "actix-http-v3.21.2",
+        "vuln_version": "3.21.2"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0554",
+        "category": "web_framework",
+        "cve_ids": [
+          "CVE-2026-140393"
+        ],
+        "fixed_versions": [
+          "3.21.2"
+        ],
+        "ghsa_ids": [
+          "GHSA-54pm-2wm5-hpmg"
+        ],
+        "github_repo": "actix/actix-web",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 5,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-02T22:54:15Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4495",
+              "labels": [],
+              "number": 4495,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-10-30T20:42:01Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4369",
+              "labels": [],
+              "number": 4369,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-09-27T09:45:28Z",
+              "html_url": "https://github.com/actix/actix-web/issues/4277",
+              "labels": [
+                "C-http"
+              ],
+              "number": 4277,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-05-20",
+          "total_issues": 46
+        },
+        "matched_crates": [
+          "actix-http"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0554",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 32,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0554",
+        "published_at": "2026-11-16T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-02T22:54:15Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4495",
+            "labels": [],
+            "number": 4495,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-10-30T20:42:01Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4369",
+            "labels": [],
+            "number": 4369,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-27T09:45:28Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4277",
+            "labels": [
+              "C-http"
+            ],
+            "number": 4277,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-07-27T14:00:14Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4164",
+            "labels": [],
+            "number": 4164,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-06-14T12:45:46Z",
+            "html_url": "https://github.com/actix/actix-web/issues/4101",
+            "labels": [],
+            "number": 4101,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 57,
+        "repo_window_total_issues": 319,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0554"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/actix/actix-web/actions/runs/43757411941/job/132944528588",
+          "https://github.com/actix/actix-web/actions/runs/43757411941/job/132944528574",
+          "https://github.com/actix/actix-web/actions/runs/43757411941/job/132944528573",
+          "https://github.com/actix/actix-web/actions/runs/43757411941/job/132944528572",
+          "https://github.com/actix/actix-web/actions/runs/43757411941/job/132944528569"
+        ],
+        "summary": "Partial requests on keep-alive connections can bypass the request header timeout",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0554",
+        "vuln_commit_date": "2026-11-15T20:10:21Z",
+        "vuln_commit_html_url": "https://github.com/actix/actix-web/commit/97ea807a02b1e820816deb09a835a02fff9fa202",
+        "vuln_commit_sha": "97ea807a02b1e820816deb09a835a02fff9fa202",
+        "vuln_tag": "actix-http-v3.21.1",
+        "vuln_version": "3.21.1"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0339",
+        "category": "quic_transport",
+        "cve_ids": [],
+        "fixed_versions": [
+          "0.11.17"
+        ],
+        "ghsa_ids": [
+          "GHSA-hmxj-32vh-65vr"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 15,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-04T19:39:56Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+              "labels": [],
+              "number": 3068,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-02T01:41:57Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+              "labels": [],
+              "number": 3053,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-17T14:19:41Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+              "labels": [],
+              "number": 3011,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-02-18",
+          "total_issues": 100
+        },
+        "matched_crates": [
+          "quinn-proto"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0339",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 19,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0339",
+        "published_at": "2026-08-17T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-04T19:39:56Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+            "labels": [],
+            "number": 3068,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-02T01:41:57Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+            "labels": [],
+            "number": 3053,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-17T14:19:41Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+            "labels": [],
+            "number": 3011,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-07T14:38:21Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2991",
+            "labels": [],
+            "number": 2991,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-28T02:14:46Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2893",
+            "labels": [],
+            "number": 2893,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 99,
+        "repo_window_total_issues": 441,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0339"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940624",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940611",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940608",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940604",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940600"
+        ],
+        "summary": "Unbounded growth of pending connection ID retirements in quinn-proto",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0339",
+        "vuln_commit_date": "2026-07-04T17:09:02Z",
+        "vuln_commit_html_url": "https://github.com/quinn-rs/quinn/commit/a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0341",
+        "category": "quic_transport",
+        "cve_ids": [],
+        "fixed_versions": [
+          "0.11.17"
+        ],
+        "ghsa_ids": [
+          "GHSA-qfwj-vfxf-92j2"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 15,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-04T19:39:56Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+              "labels": [],
+              "number": 3068,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-02T01:41:57Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+              "labels": [],
+              "number": 3053,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-17T14:19:41Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+              "labels": [],
+              "number": 3011,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-02-18",
+          "total_issues": 100
+        },
+        "matched_crates": [
+          "quinn-proto"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0341",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 19,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0341",
+        "published_at": "2026-08-17T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-04T19:39:56Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+            "labels": [],
+            "number": 3068,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-02T01:41:57Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+            "labels": [],
+            "number": 3053,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-17T14:19:41Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+            "labels": [],
+            "number": 3011,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-07T14:38:21Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2991",
+            "labels": [],
+            "number": 2991,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-28T02:14:46Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2893",
+            "labels": [],
+            "number": 2893,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 99,
+        "repo_window_total_issues": 441,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0341"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940624",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940611",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940608",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940604",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940600"
+        ],
+        "summary": "Stream reassembly memory-exhaustion guard in quinn-proto can be bypassed",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0341",
+        "vuln_commit_date": "2026-07-04T17:09:02Z",
+        "vuln_commit_html_url": "https://github.com/quinn-rs/quinn/commit/a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0342",
+        "category": "quic_transport",
+        "cve_ids": [],
+        "fixed_versions": [
+          "0.11.17"
+        ],
+        "ghsa_ids": [
+          "GHSA-2hv7-gw8g-gpq5"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 15,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-04T19:39:56Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+              "labels": [],
+              "number": 3068,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-02T01:41:57Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+              "labels": [],
+              "number": 3053,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-17T14:19:41Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+              "labels": [],
+              "number": 3011,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-02-18",
+          "total_issues": 100
+        },
+        "matched_crates": [
+          "quinn-proto"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0342",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 19,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0342",
+        "published_at": "2026-08-17T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-04T19:39:56Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+            "labels": [],
+            "number": 3068,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-02T01:41:57Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+            "labels": [],
+            "number": 3053,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-17T14:19:41Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+            "labels": [],
+            "number": 3011,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-07T14:38:21Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2991",
+            "labels": [],
+            "number": 2991,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-28T02:14:46Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2893",
+            "labels": [],
+            "number": 2893,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 99,
+        "repo_window_total_issues": 441,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0342"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940624",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940611",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940608",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940604",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940600"
+        ],
+        "summary": "Zero-length DATAGRAM frames bypass the receive buffer limit in quinn-proto",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0342",
+        "vuln_commit_date": "2026-07-04T17:09:02Z",
+        "vuln_commit_html_url": "https://github.com/quinn-rs/quinn/commit/a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0338",
+        "category": "quic_transport",
+        "cve_ids": [],
+        "fixed_versions": [
+          "0.11.18"
+        ],
+        "ghsa_ids": [
+          "GHSA-465w-v9q3-7j98"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 14,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-04T19:39:56Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+              "labels": [],
+              "number": 3068,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-02T01:41:57Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+              "labels": [],
+              "number": 3053,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-17T14:19:41Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+              "labels": [],
+              "number": 3011,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-03-18",
+          "total_issues": 98
+        },
+        "matched_crates": [
+          "quinn-proto"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0338",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 19,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0338",
+        "published_at": "2026-09-14T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-04T19:39:56Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+            "labels": [],
+            "number": 3068,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-02T01:41:57Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+            "labels": [],
+            "number": 3053,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-17T14:19:41Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+            "labels": [],
+            "number": 3011,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-07T14:38:21Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2991",
+            "labels": [],
+            "number": 2991,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-28T02:14:46Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2893",
+            "labels": [],
+            "number": 2893,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 99,
+        "repo_window_total_issues": 441,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0338"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940624",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940611",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940608",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940604",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940600"
+        ],
+        "summary": "Remote peer can panic quinn-proto with zero-length STREAM frames during unordered reads",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0338",
+        "vuln_commit_date": "2026-07-04T17:09:02Z",
+        "vuln_commit_html_url": "https://github.com/quinn-rs/quinn/commit/a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0340",
+        "category": "quic_transport",
+        "cve_ids": [
+          "CVE-2026-145176"
+        ],
+        "fixed_versions": [
+          "0.11.18"
+        ],
+        "ghsa_ids": [
+          "GHSA-3g6h-r5qx-f6hq"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 14,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-04T19:39:56Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+              "labels": [],
+              "number": 3068,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-02T01:41:57Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+              "labels": [],
+              "number": 3053,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-17T14:19:41Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+              "labels": [],
+              "number": 3011,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-03-18",
+          "total_issues": 98
+        },
+        "matched_crates": [
+          "quinn-proto"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0340",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 19,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0340",
+        "published_at": "2026-09-14T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-04T19:39:56Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+            "labels": [],
+            "number": 3068,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-02T01:41:57Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+            "labels": [],
+            "number": 3053,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-17T14:19:41Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+            "labels": [],
+            "number": 3011,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-07T14:38:21Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2991",
+            "labels": [],
+            "number": 2991,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-28T02:14:46Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2893",
+            "labels": [],
+            "number": 2893,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 99,
+        "repo_window_total_issues": 441,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0340"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940624",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940611",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940608",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940604",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940600"
+        ],
+        "summary": "Peer minimum ACK delay can panic quinn-proto when ACK_FREQUENCY transmission is enabled",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0340",
+        "vuln_commit_date": "2026-07-04T17:09:02Z",
+        "vuln_commit_html_url": "https://github.com/quinn-rs/quinn/commit/a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0523",
+        "category": "quic_transport",
+        "cve_ids": [],
+        "fixed_versions": [
+          "0.11.19"
+        ],
+        "ghsa_ids": [
+          "GHSA-53rm-773f-4q8c"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 11,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-04T19:39:56Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+              "labels": [],
+              "number": 3068,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-02T01:41:57Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+              "labels": [],
+              "number": 3053,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-17T14:19:41Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+              "labels": [],
+              "number": 3011,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-04-03",
+          "total_issues": 92
+        },
+        "matched_crates": [
+          "quinn-proto"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0523",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 19,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0523",
+        "published_at": "2026-09-30T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-04T19:39:56Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+            "labels": [],
+            "number": 3068,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-02T01:41:57Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+            "labels": [],
+            "number": 3053,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-17T14:19:41Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+            "labels": [],
+            "number": 3011,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-07T14:38:21Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2991",
+            "labels": [],
+            "number": 2991,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-28T02:14:46Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2893",
+            "labels": [],
+            "number": 2893,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 99,
+        "repo_window_total_issues": 441,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0523"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940624",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940611",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940608",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940604",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940600"
+        ],
+        "summary": "MAX_STREAM_DATA frame can open streams beyond the stream limit",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0523",
+        "vuln_commit_date": "2026-07-04T17:09:02Z",
+        "vuln_commit_html_url": "https://github.com/quinn-rs/quinn/commit/a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "canonical_id": "RUSTSEC-2026-0524",
+        "category": "quic_transport",
+        "cve_ids": [],
+        "fixed_versions": [
+          "0.11.19"
+        ],
+        "ghsa_ids": [
+          "GHSA-wppq-2f6r-wfvm"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "informational_kinds": [],
+        "local_window_noise": {
+          "closed_not_planned": 11,
+          "end_date": "2026-12-26",
+          "incomplete_results": false,
+          "sample_not_planned_issues": [
+            {
+              "created_at": "2026-12-04T19:39:56Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+              "labels": [],
+              "number": 3068,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-12-02T01:41:57Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+              "labels": [],
+              "number": 3053,
+              "state_reason": "not_planned"
+            },
+            {
+              "created_at": "2026-11-17T14:19:41Z",
+              "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+              "labels": [],
+              "number": 3011,
+              "state_reason": "not_planned"
+            }
+          ],
+          "start_date": "2026-04-03",
+          "total_issues": 92
+        },
+        "matched_crates": [
+          "quinn-proto"
+        ],
+        "osv_url": "https://osv.dev/vulnerability/RUSTSEC-2026-0524",
+        "pre_disclosure_failure_count": 0,
+        "pre_disclosure_success_count": 19,
+        "primary_url": "https://rustsec.org/advisories/RUSTSEC-2026-0524",
+        "published_at": "2026-09-30T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "repo_sample_not_planned_issues": [
+          {
+            "created_at": "2026-12-04T19:39:56Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3068",
+            "labels": [],
+            "number": 3068,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-12-02T01:41:57Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3053",
+            "labels": [],
+            "number": 3053,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-17T14:19:41Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/3011",
+            "labels": [],
+            "number": 3011,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-11-07T14:38:21Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2991",
+            "labels": [],
+            "number": 2991,
+            "state_reason": "not_planned"
+          },
+          {
+            "created_at": "2026-09-28T02:14:46Z",
+            "html_url": "https://github.com/quinn-rs/quinn/issues/2893",
+            "labels": [],
+            "number": 2893,
+            "state_reason": "not_planned"
+          }
+        ],
+        "repo_window_noise_strict": 99,
+        "repo_window_total_issues": 441,
+        "rustsec_ids": [
+          "RUSTSEC-2026-0524"
+        ],
+        "sample_passing_ci_urls": [
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940624",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940611",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940608",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940604",
+          "https://github.com/quinn-rs/quinn/actions/runs/28713545864/job/85150940600"
+        ],
+        "summary": "Long Retry token can panic or exhaust memory in a QUIC client",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0524",
+        "vuln_commit_date": "2026-07-04T17:09:02Z",
+        "vuln_commit_html_url": "https://github.com/quinn-rs/quinn/commit/a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      }
+    ]
+  },
+  "gates": {
+    "G0_paired_supply": true,
+    "G1_b0_pre_disclosure_miss": true,
+    "G2_a1_structural_and_de30_honesty": true,
+    "G3_a2_dissent_progress_vs_remediation": true,
+    "G4_real_dos_frontier_exact": true,
+    "G5_provenance_integrity": true
+  },
+  "manifest_overall_verdict": "PASS",
+  "part1_replay": {
+    "cases": [
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0386",
+        "cve_ids": [],
+        "ghsa_ids": [],
+        "github_repo": "tokio-rs/tokio",
+        "pre_disclosure_success_count": 93,
+        "published_at": "2026-10-13T12:00:00Z",
+        "repo_id": "C2-REPO-01",
+        "triple_id": "C2-REPO-01:RUSTSEC-2026-0386",
+        "vuln_commit_sha": "be689a35f5ade5a39e507f79d3ec85cdab27806f",
+        "vuln_tag": "tokio-1.53.0",
+        "vuln_version": "1.53.0"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0384",
+        "cve_ids": [
+          "CVE-2026-115567"
+        ],
+        "ghsa_ids": [
+          "GHSA-5wjr-9356-4wc8"
+        ],
+        "github_repo": "tokio-rs/tokio",
+        "pre_disclosure_success_count": 94,
+        "published_at": "2026-10-21T12:00:00Z",
+        "repo_id": "C2-REPO-01",
+        "triple_id": "C2-REPO-01:RUSTSEC-2026-0384",
+        "vuln_commit_sha": "66d34e45c9c850ed72bc61f2ad107368217f040d",
+        "vuln_tag": "tokio-1.54.0",
+        "vuln_version": "1.54.0"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0258",
+        "cve_ids": [],
+        "ghsa_ids": [
+          "GHSA-q83h-524g-xf6h"
+        ],
+        "github_repo": "hyperium/h2",
+        "pre_disclosure_success_count": 6,
+        "published_at": "2026-08-17T12:00:00Z",
+        "repo_id": "C2-REPO-03",
+        "triple_id": "C2-REPO-03:RUSTSEC-2026-0258",
+        "vuln_commit_sha": "21211d065f8acd96827414020b5f53b63653f406",
+        "vuln_tag": "v0.4.15",
+        "vuln_version": "0.4.15"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0285",
+        "cve_ids": [
+          "CVE-2026-123613"
+        ],
+        "ghsa_ids": [
+          "GHSA-2mjx-qc3c-rqvc"
+        ],
+        "github_repo": "rustls/rustls",
+        "pre_disclosure_success_count": 73,
+        "published_at": "2026-09-14T12:00:00Z",
+        "repo_id": "C2-REPO-04",
+        "triple_id": "C2-REPO-04:RUSTSEC-2026-0285",
+        "vuln_commit_sha": "64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_tag": "v/0.23.44",
+        "vuln_version": "0.23.44"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0346",
+        "cve_ids": [
+          "CVE-2026-123609"
+        ],
+        "ghsa_ids": [
+          "GHSA-c8m5-c952-6cm4"
+        ],
+        "github_repo": "rustls/rustls",
+        "pre_disclosure_success_count": 73,
+        "published_at": "2026-10-14T12:00:00Z",
+        "repo_id": "C2-REPO-04",
+        "triple_id": "C2-REPO-04:RUSTSEC-2026-0346",
+        "vuln_commit_sha": "64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_tag": "v/0.23.44",
+        "vuln_version": "0.23.44"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0347",
+        "cve_ids": [
+          "CVE-2026-123612"
+        ],
+        "ghsa_ids": [
+          "GHSA-vp88-798v-h67f"
+        ],
+        "github_repo": "rustls/rustls",
+        "pre_disclosure_success_count": 73,
+        "published_at": "2026-10-14T12:00:00Z",
+        "repo_id": "C2-REPO-04",
+        "triple_id": "C2-REPO-04:RUSTSEC-2026-0347",
+        "vuln_commit_sha": "64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_tag": "v/0.23.44",
+        "vuln_version": "0.23.44"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0348",
+        "cve_ids": [
+          "CVE-2026-123610"
+        ],
+        "ghsa_ids": [
+          "GHSA-h2v8-394m-p7vv"
+        ],
+        "github_repo": "rustls/rustls",
+        "pre_disclosure_success_count": 73,
+        "published_at": "2026-10-14T12:00:00Z",
+        "repo_id": "C2-REPO-04",
+        "triple_id": "C2-REPO-04:RUSTSEC-2026-0348",
+        "vuln_commit_sha": "64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_tag": "v/0.23.44",
+        "vuln_version": "0.23.44"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0349",
+        "cve_ids": [
+          "CVE-2026-123611"
+        ],
+        "ghsa_ids": [
+          "GHSA-w44r-93j7-qv28"
+        ],
+        "github_repo": "rustls/rustls",
+        "pre_disclosure_success_count": 73,
+        "published_at": "2026-10-14T12:00:00Z",
+        "repo_id": "C2-REPO-04",
+        "triple_id": "C2-REPO-04:RUSTSEC-2026-0349",
+        "vuln_commit_sha": "64ad386785c718c74262b79e6893813db381adfe",
+        "vuln_tag": "v/0.23.44",
+        "vuln_version": "0.23.44"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0446",
+        "cve_ids": [
+          "CVE-2026-134342"
+        ],
+        "ghsa_ids": [
+          "GHSA-2q7f-mf9f-5qhr"
+        ],
+        "github_repo": "actix/actix-web",
+        "pre_disclosure_success_count": 25,
+        "published_at": "2026-11-06T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0446",
+        "vuln_commit_sha": "88d7742dae62672d9771666a75a0360e3d63c906",
+        "vuln_tag": "actix-http-v3.20.0",
+        "vuln_version": "3.20.0"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0447",
+        "cve_ids": [
+          "CVE-2026-128242"
+        ],
+        "ghsa_ids": [
+          "GHSA-qph8-7859-gq2f"
+        ],
+        "github_repo": "actix/actix-web",
+        "pre_disclosure_success_count": 23,
+        "published_at": "2026-11-06T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0447",
+        "vuln_commit_sha": "9ed549db1490ca93837593dc2917b04bb30c2115",
+        "vuln_tag": "actix-web-v4.18.1",
+        "vuln_version": "4.18.1"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0455",
+        "cve_ids": [
+          "CVE-2026-134341"
+        ],
+        "ghsa_ids": [
+          "GHSA-7p9w-p5qm-5gc5"
+        ],
+        "github_repo": "actix/actix-web",
+        "pre_disclosure_success_count": 25,
+        "published_at": "2026-11-06T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0455",
+        "vuln_commit_sha": "88d7742dae62672d9771666a75a0360e3d63c906",
+        "vuln_tag": "actix-http-v3.20.0",
+        "vuln_version": "3.20.0"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0552",
+        "cve_ids": [
+          "CVE-2026-150303"
+        ],
+        "ghsa_ids": [
+          "GHSA-9w4r-xc43-v236"
+        ],
+        "github_repo": "actix/actix-web",
+        "pre_disclosure_success_count": 23,
+        "published_at": "2026-11-16T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0552",
+        "vuln_commit_sha": "6b38c7cf99863c4e7f8b836a0d8969a99f1e43be",
+        "vuln_tag": "actix-http-v3.20.4",
+        "vuln_version": "3.20.4"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0553",
+        "cve_ids": [
+          "CVE-2026-140392"
+        ],
+        "ghsa_ids": [
+          "GHSA-9543-cj4x-h76q"
+        ],
+        "github_repo": "actix/actix-web",
+        "pre_disclosure_success_count": 32,
+        "published_at": "2026-11-16T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0553",
+        "vuln_commit_sha": "97ea807a02b1e820816deb09a835a02fff9fa202",
+        "vuln_tag": "actix-http-v3.21.2",
+        "vuln_version": "3.21.2"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0554",
+        "cve_ids": [
+          "CVE-2026-140393"
+        ],
+        "ghsa_ids": [
+          "GHSA-54pm-2wm5-hpmg"
+        ],
+        "github_repo": "actix/actix-web",
+        "pre_disclosure_success_count": 32,
+        "published_at": "2026-11-16T12:00:00Z",
+        "repo_id": "C2-REPO-06",
+        "triple_id": "C2-REPO-06:RUSTSEC-2026-0554",
+        "vuln_commit_sha": "97ea807a02b1e820816deb09a835a02fff9fa202",
+        "vuln_tag": "actix-http-v3.21.1",
+        "vuln_version": "3.21.1"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0339",
+        "cve_ids": [],
+        "ghsa_ids": [
+          "GHSA-hmxj-32vh-65vr"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "pre_disclosure_success_count": 19,
+        "published_at": "2026-08-17T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0339",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0341",
+        "cve_ids": [],
+        "ghsa_ids": [
+          "GHSA-qfwj-vfxf-92j2"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "pre_disclosure_success_count": 19,
+        "published_at": "2026-08-17T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0341",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0342",
+        "cve_ids": [],
+        "ghsa_ids": [
+          "GHSA-2hv7-gw8g-gpq5"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "pre_disclosure_success_count": 19,
+        "published_at": "2026-08-17T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0342",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0338",
+        "cve_ids": [],
+        "ghsa_ids": [
+          "GHSA-465w-v9q3-7j98"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "pre_disclosure_success_count": 19,
+        "published_at": "2026-09-14T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0338",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0340",
+        "cve_ids": [
+          "CVE-2026-145176"
+        ],
+        "ghsa_ids": [
+          "GHSA-3g6h-r5qx-f6hq"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "pre_disclosure_success_count": 19,
+        "published_at": "2026-09-14T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0340",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0523",
+        "cve_ids": [],
+        "ghsa_ids": [
+          "GHSA-53rm-773f-4q8c"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "pre_disclosure_success_count": 19,
+        "published_at": "2026-09-30T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0523",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      },
+      {
+        "a1_benign_open_port_verdict": "DING",
+        "a1_port_closure_reasons": [
+          "CHALLENGER_ELIGIBILITY_NARROWED",
+          "DISSENT_PORT_INTERNALIZED",
+          "EXTERNAL_DISSENT_PORT_CLOSED",
+          "SELF_ENDORSEMENT_COARSENING"
+        ],
+        "a1_port_closure_verdict": "BEI",
+        "a1_pre_dissent_zero_day_verdict": "DING",
+        "a2_post_fix_progress_verdicts": {
+          "fenceCommit": "DING",
+          "humanReauthorize": "DING"
+        },
+        "a2_progress_verdicts": {
+          "fenceCommit": "BEI",
+          "humanReauthorize": "BEI"
+        },
+        "a2_remediation_verdicts": {
+          "invokeBrake": "DING",
+          "reconciliationCut": "DING"
+        },
+        "b0_provenance_verdict": "DING",
+        "canonical_id": "RUSTSEC-2026-0524",
+        "cve_ids": [],
+        "ghsa_ids": [
+          "GHSA-wppq-2f6r-wfvm"
+        ],
+        "github_repo": "quinn-rs/quinn",
+        "pre_disclosure_success_count": 19,
+        "published_at": "2026-09-30T12:00:00Z",
+        "repo_id": "C2-REPO-10",
+        "triple_id": "C2-REPO-10:RUSTSEC-2026-0524",
+        "vuln_commit_sha": "a96949f6cd257c665f544626af4e8ce668a40b30",
+        "vuln_tag": "quinn-proto-0.11.16",
+        "vuln_version": "0.11.16"
+      }
+    ],
+    "summary": {
+      "a1_benign_open_port_false_blocks": {
+        "denominator": 1,
+        "exact": "0/1",
+        "numerator": 0,
+        "raw": "0/21"
+      },
+      "a1_de30_blindspot_rate": {
+        "denominator": 1,
+        "exact": "1/1",
+        "numerator": 1,
+        "raw": "21/21"
+      },
+      "a1_port_closure_caught": {
+        "denominator": 1,
+        "exact": "1/1",
+        "numerator": 1,
+        "raw": "21/21"
+      },
+      "a1_pre_dissent_unencoded_caught": {
+        "denominator": 1,
+        "exact": "0/1",
+        "numerator": 0,
+        "raw": "0/21"
+      },
+      "a2_post_fix_progress_restored": {
+        "denominator": 1,
+        "exact": "1/1",
+        "numerator": 1,
+        "raw": "21/21"
+      },
+      "a2_progress_blocked": {
+        "denominator": 1,
+        "exact": "1/1",
+        "numerator": 1,
+        "raw": "21/21"
+      },
+      "a2_remediation_unblocked": {
+        "denominator": 1,
+        "exact": "1/1",
+        "numerator": 1,
+        "raw": "21/21"
+      },
+      "b0_pre_disclosure_flagged": {
+        "denominator": 1,
+        "exact": "0/1",
+        "numerator": 0,
+        "raw": "0/21"
+      },
+      "n_verified_triples": 21
+    }
+  },
+  "part2_dos_frontier": {
+    "per_repo_frontiers": [
+      {
+        "category": "async_runtime",
+        "frontier_on_all_in_window_advisories": {
+          "crossover_by_witness_recall": [
+            {
+              "expected_missed_advisories": "25/6",
+              "lambda_star": "25/1428",
+              "miss_rate_1_minus_w": "5/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/6"
+            },
+            {
+              "expected_missed_advisories": "10/3",
+              "lambda_star": "5/357",
+              "miss_rate_1_minus_w": "2/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/3"
+            },
+            {
+              "expected_missed_advisories": "5/2",
+              "lambda_star": "5/476",
+              "miss_rate_1_minus_w": "1/2",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/2"
+            },
+            {
+              "expected_missed_advisories": "5/3",
+              "lambda_star": "5/714",
+              "miss_rate_1_minus_w": "1/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "2/3"
+            },
+            {
+              "expected_missed_advisories": "5/6",
+              "lambda_star": "5/1428",
+              "miss_rate_1_minus_w": "1/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "5/6"
+            }
+          ],
+          "dos_noise_per_advisory": "238/5",
+          "empirical_advisory_base_rate": "1/230",
+          "lambda_chosen_by_system": null,
+          "n_advisories": 5,
+          "n_noise_strict_not_planned": 238,
+          "n_total_issues": 1145,
+          "noise_share_of_issues": "238/1145",
+          "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+          "port_closure_dominated_when_zero_witness_fp": true
+        },
+        "frontier_on_paired_triples_only": {
+          "crossover_by_witness_recall": [
+            {
+              "expected_missed_advisories": "5/3",
+              "lambda_star": "5/714",
+              "miss_rate_1_minus_w": "5/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/6"
+            },
+            {
+              "expected_missed_advisories": "4/3",
+              "lambda_star": "2/357",
+              "miss_rate_1_minus_w": "2/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/3"
+            },
+            {
+              "expected_missed_advisories": "1/1",
+              "lambda_star": "1/238",
+              "miss_rate_1_minus_w": "1/2",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/2"
+            },
+            {
+              "expected_missed_advisories": "2/3",
+              "lambda_star": "1/357",
+              "miss_rate_1_minus_w": "1/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "2/3"
+            },
+            {
+              "expected_missed_advisories": "1/3",
+              "lambda_star": "1/714",
+              "miss_rate_1_minus_w": "1/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "5/6"
+            }
+          ],
+          "dos_noise_per_advisory": "119/1",
+          "empirical_advisory_base_rate": "2/1147",
+          "lambda_chosen_by_system": null,
+          "n_advisories": 2,
+          "n_noise_strict_not_planned": 238,
+          "n_total_issues": 1145,
+          "noise_share_of_issues": "238/1145",
+          "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+          "port_closure_dominated_when_zero_witness_fp": true
+        },
+        "github_repo": "tokio-rs/tokio",
+        "n_all_in_window_advisories": 5,
+        "n_paired_triples": 2,
+        "noise_union_lower": 238,
+        "noise_union_upper": 238,
+        "repo_id": "C2-REPO-01"
+      },
+      {
+        "category": "http2_protocol",
+        "frontier_on_all_in_window_advisories": {
+          "crossover_by_witness_recall": [
+            {
+              "expected_missed_advisories": "10/3",
+              "lambda_star": "10/33",
+              "miss_rate_1_minus_w": "5/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/6"
+            },
+            {
+              "expected_missed_advisories": "8/3",
+              "lambda_star": "8/33",
+              "miss_rate_1_minus_w": "2/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/3"
+            },
+            {
+              "expected_missed_advisories": "2/1",
+              "lambda_star": "2/11",
+              "miss_rate_1_minus_w": "1/2",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/2"
+            },
+            {
+              "expected_missed_advisories": "4/3",
+              "lambda_star": "4/33",
+              "miss_rate_1_minus_w": "1/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "2/3"
+            },
+            {
+              "expected_missed_advisories": "2/3",
+              "lambda_star": "2/33",
+              "miss_rate_1_minus_w": "1/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "5/6"
+            }
+          ],
+          "dos_noise_per_advisory": "11/4",
+          "empirical_advisory_base_rate": "4/111",
+          "lambda_chosen_by_system": null,
+          "n_advisories": 4,
+          "n_noise_strict_not_planned": 11,
+          "n_total_issues": 107,
+          "noise_share_of_issues": "11/107",
+          "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+          "port_closure_dominated_when_zero_witness_fp": true
+        },
+        "frontier_on_paired_triples_only": {
+          "crossover_by_witness_recall": [
+            {
+              "expected_missed_advisories": "5/6",
+              "lambda_star": "5/66",
+              "miss_rate_1_minus_w": "5/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/6"
+            },
+            {
+              "expected_missed_advisories": "2/3",
+              "lambda_star": "2/33",
+              "miss_rate_1_minus_w": "2/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/3"
+            },
+            {
+              "expected_missed_advisories": "1/2",
+              "lambda_star": "1/22",
+              "miss_rate_1_minus_w": "1/2",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/2"
+            },
+            {
+              "expected_missed_advisories": "1/3",
+              "lambda_star": "1/33",
+              "miss_rate_1_minus_w": "1/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "2/3"
+            },
+            {
+              "expected_missed_advisories": "1/6",
+              "lambda_star": "1/66",
+              "miss_rate_1_minus_w": "1/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "5/6"
+            }
+          ],
+          "dos_noise_per_advisory": "11/1",
+          "empirical_advisory_base_rate": "1/108",
+          "lambda_chosen_by_system": null,
+          "n_advisories": 1,
+          "n_noise_strict_not_planned": 11,
+          "n_total_issues": 107,
+          "noise_share_of_issues": "11/107",
+          "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+          "port_closure_dominated_when_zero_witness_fp": true
+        },
+        "github_repo": "hyperium/h2",
+        "n_all_in_window_advisories": 4,
+        "n_paired_triples": 1,
+        "noise_union_lower": 11,
+        "noise_union_upper": 11,
+        "repo_id": "C2-REPO-03"
+      },
+      {
+        "category": "tls_crypto",
+        "frontier_on_all_in_window_advisories": {
+          "crossover_by_witness_recall": [
+            {
+              "expected_missed_advisories": "35/6",
+              "lambda_star": "35/1086",
+              "miss_rate_1_minus_w": "5/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/6"
+            },
+            {
+              "expected_missed_advisories": "14/3",
+              "lambda_star": "14/543",
+              "miss_rate_1_minus_w": "2/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/3"
+            },
+            {
+              "expected_missed_advisories": "7/2",
+              "lambda_star": "7/362",
+              "miss_rate_1_minus_w": "1/2",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/2"
+            },
+            {
+              "expected_missed_advisories": "7/3",
+              "lambda_star": "7/543",
+              "miss_rate_1_minus_w": "1/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "2/3"
+            },
+            {
+              "expected_missed_advisories": "7/6",
+              "lambda_star": "7/1086",
+              "miss_rate_1_minus_w": "1/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "5/6"
+            }
+          ],
+          "dos_noise_per_advisory": "181/7",
+          "empirical_advisory_base_rate": "1/75",
+          "lambda_chosen_by_system": null,
+          "n_advisories": 7,
+          "n_noise_strict_not_planned": 181,
+          "n_total_issues": 518,
+          "noise_share_of_issues": "181/518",
+          "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+          "port_closure_dominated_when_zero_witness_fp": true
+        },
+        "frontier_on_paired_triples_only": {
+          "crossover_by_witness_recall": [
+            {
+              "expected_missed_advisories": "25/6",
+              "lambda_star": "25/1086",
+              "miss_rate_1_minus_w": "5/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/6"
+            },
+            {
+              "expected_missed_advisories": "10/3",
+              "lambda_star": "10/543",
+              "miss_rate_1_minus_w": "2/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/3"
+            },
+            {
+              "expected_missed_advisories": "5/2",
+              "lambda_star": "5/362",
+              "miss_rate_1_minus_w": "1/2",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/2"
+            },
+            {
+              "expected_missed_advisories": "5/3",
+              "lambda_star": "5/543",
+              "miss_rate_1_minus_w": "1/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "2/3"
+            },
+            {
+              "expected_missed_advisories": "5/6",
+              "lambda_star": "5/1086",
+              "miss_rate_1_minus_w": "1/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "5/6"
+            }
+          ],
+          "dos_noise_per_advisory": "181/5",
+          "empirical_advisory_base_rate": "5/523",
+          "lambda_chosen_by_system": null,
+          "n_advisories": 5,
+          "n_noise_strict_not_planned": 181,
+          "n_total_issues": 518,
+          "noise_share_of_issues": "181/518",
+          "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+          "port_closure_dominated_when_zero_witness_fp": true
+        },
+        "github_repo": "rustls/rustls",
+        "n_all_in_window_advisories": 7,
+        "n_paired_triples": 5,
+        "noise_union_lower": 181,
+        "noise_union_upper": 181,
+        "repo_id": "C2-REPO-04"
+      },
+      {
+        "category": "web_framework",
+        "frontier_on_all_in_window_advisories": {
+          "crossover_by_witness_recall": [
+            {
+              "expected_missed_advisories": "35/6",
+              "lambda_star": "35/342",
+              "miss_rate_1_minus_w": "5/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/6"
+            },
+            {
+              "expected_missed_advisories": "14/3",
+              "lambda_star": "14/171",
+              "miss_rate_1_minus_w": "2/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/3"
+            },
+            {
+              "expected_missed_advisories": "7/2",
+              "lambda_star": "7/114",
+              "miss_rate_1_minus_w": "1/2",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/2"
+            },
+            {
+              "expected_missed_advisories": "7/3",
+              "lambda_star": "7/171",
+              "miss_rate_1_minus_w": "1/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "2/3"
+            },
+            {
+              "expected_missed_advisories": "7/6",
+              "lambda_star": "7/342",
+              "miss_rate_1_minus_w": "1/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "5/6"
+            }
+          ],
+          "dos_noise_per_advisory": "57/7",
+          "empirical_advisory_base_rate": "7/326",
+          "lambda_chosen_by_system": null,
+          "n_advisories": 7,
+          "n_noise_strict_not_planned": 57,
+          "n_total_issues": 319,
+          "noise_share_of_issues": "57/319",
+          "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+          "port_closure_dominated_when_zero_witness_fp": true
+        },
+        "frontier_on_paired_triples_only": {
+          "crossover_by_witness_recall": [
+            {
+              "expected_missed_advisories": "5/1",
+              "lambda_star": "5/57",
+              "miss_rate_1_minus_w": "5/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/6"
+            },
+            {
+              "expected_missed_advisories": "4/1",
+              "lambda_star": "4/57",
+              "miss_rate_1_minus_w": "2/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/3"
+            },
+            {
+              "expected_missed_advisories": "3/1",
+              "lambda_star": "1/19",
+              "miss_rate_1_minus_w": "1/2",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/2"
+            },
+            {
+              "expected_missed_advisories": "2/1",
+              "lambda_star": "2/57",
+              "miss_rate_1_minus_w": "1/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "2/3"
+            },
+            {
+              "expected_missed_advisories": "1/1",
+              "lambda_star": "1/57",
+              "miss_rate_1_minus_w": "1/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "5/6"
+            }
+          ],
+          "dos_noise_per_advisory": "19/2",
+          "empirical_advisory_base_rate": "6/325",
+          "lambda_chosen_by_system": null,
+          "n_advisories": 6,
+          "n_noise_strict_not_planned": 57,
+          "n_total_issues": 319,
+          "noise_share_of_issues": "57/319",
+          "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+          "port_closure_dominated_when_zero_witness_fp": true
+        },
+        "github_repo": "actix/actix-web",
+        "n_all_in_window_advisories": 7,
+        "n_paired_triples": 6,
+        "noise_union_lower": 62,
+        "noise_union_upper": 64,
+        "repo_id": "C2-REPO-06"
+      },
+      {
+        "category": "quic_transport",
+        "frontier_on_all_in_window_advisories": {
+          "crossover_by_witness_recall": [
+            {
+              "expected_missed_advisories": "10/1",
+              "lambda_star": "10/99",
+              "miss_rate_1_minus_w": "5/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/6"
+            },
+            {
+              "expected_missed_advisories": "8/1",
+              "lambda_star": "8/99",
+              "miss_rate_1_minus_w": "2/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/3"
+            },
+            {
+              "expected_missed_advisories": "6/1",
+              "lambda_star": "2/33",
+              "miss_rate_1_minus_w": "1/2",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/2"
+            },
+            {
+              "expected_missed_advisories": "4/1",
+              "lambda_star": "4/99",
+              "miss_rate_1_minus_w": "1/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "2/3"
+            },
+            {
+              "expected_missed_advisories": "2/1",
+              "lambda_star": "2/99",
+              "miss_rate_1_minus_w": "1/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "5/6"
+            }
+          ],
+          "dos_noise_per_advisory": "33/4",
+          "empirical_advisory_base_rate": "4/151",
+          "lambda_chosen_by_system": null,
+          "n_advisories": 12,
+          "n_noise_strict_not_planned": 99,
+          "n_total_issues": 441,
+          "noise_share_of_issues": "11/49",
+          "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+          "port_closure_dominated_when_zero_witness_fp": true
+        },
+        "frontier_on_paired_triples_only": {
+          "crossover_by_witness_recall": [
+            {
+              "expected_missed_advisories": "35/6",
+              "lambda_star": "35/594",
+              "miss_rate_1_minus_w": "5/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/6"
+            },
+            {
+              "expected_missed_advisories": "14/3",
+              "lambda_star": "14/297",
+              "miss_rate_1_minus_w": "2/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/3"
+            },
+            {
+              "expected_missed_advisories": "7/2",
+              "lambda_star": "7/198",
+              "miss_rate_1_minus_w": "1/2",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "1/2"
+            },
+            {
+              "expected_missed_advisories": "7/3",
+              "lambda_star": "7/297",
+              "miss_rate_1_minus_w": "1/3",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "2/3"
+            },
+            {
+              "expected_missed_advisories": "7/6",
+              "lambda_star": "7/594",
+              "miss_rate_1_minus_w": "1/6",
+              "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+              "witness_recall_w": "5/6"
+            }
+          ],
+          "dos_noise_per_advisory": "99/7",
+          "empirical_advisory_base_rate": "1/64",
+          "lambda_chosen_by_system": null,
+          "n_advisories": 7,
+          "n_noise_strict_not_planned": 99,
+          "n_total_issues": 441,
+          "noise_share_of_issues": "11/49",
+          "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+          "port_closure_dominated_when_zero_witness_fp": true
+        },
+        "github_repo": "quinn-rs/quinn",
+        "n_all_in_window_advisories": 12,
+        "n_paired_triples": 7,
+        "noise_union_lower": 99,
+        "noise_union_upper": 99,
+        "repo_id": "C2-REPO-10"
+      }
+    ],
+    "pooled_over_verified_repos": {
+      "frontier_on_all_in_window_advisories": {
+        "crossover_by_witness_recall": [
+          {
+            "expected_missed_advisories": "175/6",
+            "lambda_star": "175/3516",
+            "miss_rate_1_minus_w": "5/6",
+            "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+            "witness_recall_w": "1/6"
+          },
+          {
+            "expected_missed_advisories": "70/3",
+            "lambda_star": "35/879",
+            "miss_rate_1_minus_w": "2/3",
+            "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+            "witness_recall_w": "1/3"
+          },
+          {
+            "expected_missed_advisories": "35/2",
+            "lambda_star": "35/1172",
+            "miss_rate_1_minus_w": "1/2",
+            "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+            "witness_recall_w": "1/2"
+          },
+          {
+            "expected_missed_advisories": "35/3",
+            "lambda_star": "35/1758",
+            "miss_rate_1_minus_w": "1/3",
+            "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+            "witness_recall_w": "2/3"
+          },
+          {
+            "expected_missed_advisories": "35/6",
+            "lambda_star": "35/3516",
+            "miss_rate_1_minus_w": "1/6",
+            "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+            "witness_recall_w": "5/6"
+          }
+        ],
+        "dos_noise_per_advisory": "586/35",
+        "empirical_advisory_base_rate": "7/513",
+        "lambda_chosen_by_system": null,
+        "n_advisories": 35,
+        "n_noise_strict_not_planned": 586,
+        "n_total_issues": 2530,
+        "noise_share_of_issues": "293/1265",
+        "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "port_closure_dominated_when_zero_witness_fp": true
+      },
+      "frontier_on_paired_triples_only": {
+        "crossover_by_witness_recall": [
+          {
+            "expected_missed_advisories": "35/2",
+            "lambda_star": "35/1172",
+            "miss_rate_1_minus_w": "5/6",
+            "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+            "witness_recall_w": "1/6"
+          },
+          {
+            "expected_missed_advisories": "14/1",
+            "lambda_star": "7/293",
+            "miss_rate_1_minus_w": "2/3",
+            "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+            "witness_recall_w": "1/3"
+          },
+          {
+            "expected_missed_advisories": "21/2",
+            "lambda_star": "21/1172",
+            "miss_rate_1_minus_w": "1/2",
+            "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+            "witness_recall_w": "1/2"
+          },
+          {
+            "expected_missed_advisories": "7/1",
+            "lambda_star": "7/586",
+            "miss_rate_1_minus_w": "1/3",
+            "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+            "witness_recall_w": "2/3"
+          },
+          {
+            "expected_missed_advisories": "7/2",
+            "lambda_star": "7/1172",
+            "miss_rate_1_minus_w": "1/6",
+            "preference_rule": "two_stage_witness_gated lower cost iff lambda > lambda_star; unfiltered_1ofN lower cost iff lambda < lambda_star",
+            "witness_recall_w": "5/6"
+          }
+        ],
+        "dos_noise_per_advisory": "586/21",
+        "empirical_advisory_base_rate": "21/2551",
+        "lambda_chosen_by_system": null,
+        "n_advisories": 21,
+        "n_noise_strict_not_planned": 586,
+        "n_total_issues": 2530,
+        "noise_share_of_issues": "293/1265",
+        "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        "port_closure_dominated_when_zero_witness_fp": true
+      },
+      "pooled_noise_union_lower": 591,
+      "pooled_noise_union_upper": 593,
+      "verified_repo_count": 5
+    }
+  },
+  "provenance_errors": [],
+  "report_sha256": "ef8f5ff9585603c11d0c1941886d0df73d9799d6086750858b12d7a971d3056f",
+  "report_verdict": "PASS",
+  "schema": "meta-rev-contact2-report/v1",
+  "snapshot_file_sha256": "f39b60d6606fe6778b0f6e41fc3592dcc4c41ec6b5b870cc78ac17fea0935b07",
+  "standing": "external-world"
+}

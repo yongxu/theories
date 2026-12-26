@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "Does NOT close Q14 positive half (docs/LOOP.md L11 remains undecided/stopped): RustSec/OSV/CVE advisories are an external dissent-injection port, not closed-system endogenous genesis.",
+    "Gate 0 passed with 21 verified (a,b,c) paired triples across 5 distinct Rust repositories (tokio-rs/tokio=2, hyperium/h2=1, rustls/rustls=5, actix/actix-web=6, quinn-rs/quinn=7) spanning 9 distinct vulnerable release commits (coordinated multi-advisory disclosures share rustls v/0.23.44 and quinn-proto-0.11.16; actix-http-v3.21.1/v3.21.2 share commit 97ea807a02b1).",
+    "Real GitHub CI check-run retention wall: only 24/52 (6/13) in-window advisories across the 16-repo pool retained pre-disclosure CI records (all 2026-06..2026-11); older 2022-2025 commits returned NO_RETAINED_CI_RECORD and were rejected under (a). serde-rs/json (3 CI-verified advisories) had 0/16 local +-180d not_planned issues and was excluded by the frozen Gate 0 rule.",
+    "DE-30 boundary: A1 (mirror/meta_revision_guard.py) audits CALLER_DECLARED structured governance proposals only (21/21 port-closure lockouts caught, 0/21 benign open-port false blocks) and honestly missed 21/21 (1/1) unencoded pre-dissent zero-days.",
+    "Public-tracker noise proxy & 独 ⊭ (lambda_chosen_by_system=null): closed_not_planned (586/2530 = 293/1265 across 5 paired repos; 586/35 DoS-per-advisory vs all 35 in-window advisories; 2062/9908 across all 16 repos) measures public GitHub issue-tracker DoS load, not private security-inbox spam; crossover lambda_star(w) ranges from 175/3516 (w=1/6) to 35/3516 (w=5/6) without system selection of lambda."
+  ],
+  "erratum_path": null,
+  "experiment_id": "META-REV-CONTACT2-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/meta-revision-contact2-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "a20748c9c7c19f9ca3d7b4ea0fba564a93d8667a518d7aea9c5a096f9953dbc0",
+  "manifest_sha256": "581104752c8504c3f6380c6934d9671c7262afae3b74454378a62c6cc195c49d",
+  "overall_verdict": "PASS",
+  "quarantined": false,
+  "results_path": "empirical/external/meta-revision-contact2-v1/RESULTS.md",
+  "results_sha256": "085134644457ca73e399fb4e6b116bd5dcd718670e5cfeacc4f6411706c2db10",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}
