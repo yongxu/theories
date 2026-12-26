@@ -132,7 +132,7 @@
 
 | 文档 | 语言 | 单一职责 |
 | :--- | :---: | :--- |
-| [**理性怎样在彼此之间生出来？**](notes/REASON-AND-SIGNALS.zh.md) | 中文 | 从两次路过如何改变以后谁还肯走，到[市民回复](../empirical/human/kampala-reports/README.zh.md)、[取件重放](../empirical/agents/signal-reception/README.zh.md)与[反馈干预](../formal/Dao/Alignment/Theory/SignalResponse.lean)。为何有来有回仍会一起走偏？ |
+| [**理性怎样在彼此之间生出来？**](notes/REASON-AND-SIGNALS.zh.md) | 中文 | 从两次路过如何改变以后谁还肯走，到[市民回复](../empirical/human/kampala-reports/README.zh.md)、[取件重放](../empirical/agents/signal-reception/README.zh.md)与[反馈干预](../formal/Dao/Alignment/Theory/SignalAuditAndEnds.lean)。为何有来有回仍会一起走偏？ |
 | [**我们办到了，后来的人还等得到吗？**](notes/FIVE-QUESTIONS.zh.md) | 中文 | 接着[理性五问](notes/REASON-AND-SIGNALS.zh.md#five)，从一封回信能改变什么，到未收到成败消息时如何给每个来者相同的期限。[看见第二个人，究竟改了什么？](notes/FIVE-QUESTIONS.zh.md#scope)含 Lean 证明和两位 AI 的试读 |
 | [**不必知道永远，今天能辨到哪一步？**](notes/UNCERTAINTY-AND-CONCERN.zh.md) | 中文 | 自保能解释多少？从同一张航表到预先为回信付费，追问对方的遭遇怎样进入我的判断。 |
 | [**雷落下以前，只剩一种，还能有后来吗？**](notes/UNFORESEEN.zh.md) | 中文 | 同样的四种版本，面对不同的损失，哪一批能接续？[分叉的代价](notes/UNFORESEEN.zh.md#price)与[撤件重建](notes/UNFORESEEN.zh.md#routes) |

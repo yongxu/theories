@@ -283,7 +283,7 @@ n 户每次付 n、每轮各补 1 时，D 恰好为零。对一户把前 n 次�
 
 > 判断一项改变有没有让经验重新进得来，至少追到四件事。还有人能遇见，有途径留下，接手者能据此作不同选择，那次不同的选择真能改变后果。现场记录通常只能走过其中一段。
 
-**原件**　[先定的判法](../../empirical/human/kampala-reports/PLAN.zh.md) · [记录、出处与口径](../../empirical/human/kampala-reports/README.zh.md) · [区分沉默](../../formal/Dao/Alignment/Theory/SignalResponse.lean#L128) · [理性与信号](REASON-AND-SIGNALS.zh.md#silent) · [票堆](WEN-FROM-FEW.zh.md#try) · [原句和新读数](../../wen/tests/test_trace_distinction.mjs) · [交接间隔](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L223) · [两港](SITUATED-SELF.zh.md#ports)
+**原件**　[先定的判法](../../empirical/human/kampala-reports/PLAN.zh.md) · [记录、出处与口径](../../empirical/human/kampala-reports/README.zh.md) · [区分沉默](../../formal/Dao/Alignment/Theory/SignalAuditAndEnds.lean#L128) · [理性与信号](REASON-AND-SIGNALS.zh.md#silent) · [票堆](WEN-FROM-FEW.zh.md#try) · [原句和新读数](../../wen/tests/test_trace_distinction.mjs) · [交接间隔](../../formal/Dao/Alignment/Theory/HandoffReading.lean#L223) · [两港](SITUATED-SELF.zh.md#ports)
 
 ## 11　某套办法终会耗尽，还有别的路吗？
 

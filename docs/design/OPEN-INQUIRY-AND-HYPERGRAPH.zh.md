@@ -28,7 +28,7 @@
 
 > 边界：本模块刻画**给定依赖结构与关联故障掩码**下的再生核与容量拥挤，**不解决**表外新类型如何首次诞生的开放式演化问题。
 
-### 2. [`MisspecifiedInquiry.lean`](../../formal/Dao/Alignment/Theory/MisspecifiedInquiry.lean)（扩展 `Observation`、`FiniteResponse`、`AcquiredReading`）
+### 2. [`MisspecifiedInquiry.lean`](../../formal/Dao/Alignment/Theory/InquiryReading.lean)（扩展 `Observation`、`FiniteResponse`、`AcquiredReading`）
 
 | 声明 | 行号 | 数学内容 |
 | :--- | :--- | :--- |

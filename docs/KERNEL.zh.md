@@ -284,7 +284,7 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 
 丢掉的是「读数能告诉我这样做安全」，不是守卫本身。若原有一套做法守得住旧处境，新读数下也还认得出它在那里该做哪个动作，照做仍然守得住（`oldRuleStillKeeps`），只是单看读数已经不知道自己是不是还在旧处境里。
 
-同一个问题放进一个对齐的模型：[`SuccessorReading`](../formal/Dao/Alignment/Theory/SuccessorReading.lean) 沿用 `GenerationalHandoff` 的交接模型，参数须满足 `FollowableHarmony`（其中包括：余量付得起一次修订，运作所得多于所耗），看实际历史走得到的所有状态。第一次交接之前，公开报告够人放心地选，但这里保得住的选法只有继续运作：一旦交接，报告就不够了；第一次交接之后，它在哪个状态都不够，因为它没有写明「眼下是否有一次修订该做」（`reportEnoughIff`）。一份读数处处够用，当且仅当它总能显示这一点（`enoughEverywhereIff`），所以在原报告上补这一位就够了。
+同一个问题放进一个对齐的模型：[`SuccessorReading`](../formal/Dao/Alignment/Theory/HandoffReading.lean) 沿用 `GenerationalHandoff` 的交接模型，参数须满足 `FollowableHarmony`（其中包括：余量付得起一次修订，运作所得多于所耗），看实际历史走得到的所有状态。第一次交接之前，公开报告够人放心地选，但这里保得住的选法只有继续运作：一旦交接，报告就不够了；第一次交接之后，它在哪个状态都不够，因为它没有写明「眼下是否有一次修订该做」（`reportEnoughIff`）。一份读数处处够用，当且仅当它总能显示这一点（`enoughEverywhereIff`），所以在原报告上补这一位就够了。
 
 这个模型里没有哪一步会让守卫失守（`bodyEverywhere`）。接手的人缺的，是知道眼下哪个动作做得成：有修订待做时只能修订，没有时偏偏不能修订。修订前后报告相同、又没有共同可用的动作，早先已经证过（`harmonyArtifactHidesRevision`）；一次性恢复需要的也正是这一位（`OnlineHandoff.recoveryIffReadsPending`）。这里换成每一步都只凭读数选，答案仍是它。这只说给定模型里的报告，不说现实机构的报告也缺这一位。
 
@@ -391,7 +391,7 @@ DetDynSys / DynHom  ──►  ApproxDynHom(ε)  ──►  StochDynHom(ε)
 - **其余层级各自带有独立前提：**
   - **分析层：** [信念综合](../formal/Dao/Analysis/Decision/BeliefSynthesis.lean)的 `finiteExecSynthesis` 另需有限载体、可判定性与穷尽动作表；[`anytimeVilleInequality`](../formal/Dao/Analysis/Decision/SequentialDetection.lean) 只给有限期限内的界；[散度](../formal/Dao/Analysis/Probability/Divergences.lean)里 `klDivDpi` 需 `AbsCont p q`，`donskerVaradhanBound` 另需 `AbsCont q π` 与 `β > 0`。
   - **学习层：** 从[离散关系模型丢失什么](../formal/Dao/Learning/Discrete/RelationalGenesis.lean)到[神经表征限制](../formal/Dao/Learning/Neural/CompressionAndGrokking.lean)都依赖具体更新规则；[`EoSHypocoerciveTube`](../formal/Dao/Learning/Neural/EoSHypocoerciveTube.lean) 研究替代映射，跨层调用可从 [`Mechanistic`](../formal/Dao/Alignment/Bridges/Mechanistic.lean) 追起。
-  - **交班尺度上的四个交汇点：** [同读数保差](../formal/Dao/Learning/Neural/ResidualReadout.lean)、[WriteTrace](../formal/Dao/Analysis/Probability/WriteTrace.lean)、[DelayedQuestion](../formal/Dao/Analysis/Decision/DelayedQuestion.lean) 与 [LearnedReading](../formal/Dao/Alignment/Theory/LearnedReading.lean) 在[概念重发现笔记](notes/REDISCOVERING-CONCEPTS.zh.md#findings)里相遇；代际交接见[生成与可跟随性](design/q14-q15-genesis-and-followability.zh.md#handoff-order)。
+  - **交班尺度上的四个交汇点：** [同读数保差](../formal/Dao/Learning/Neural/ResidualReadout.lean)、[WriteTrace](../formal/Dao/Analysis/Probability/WriteTrace.lean)、[DelayedQuestion](../formal/Dao/Analysis/Decision/DelayedQuestion.lean) 与 [LearnedReading](../formal/Dao/Alignment/Theory/TrayFeedback.lean) 在[概念重发现笔记](notes/REDISCOVERING-CONCEPTS.zh.md#findings)里相遇；代际交接见[生成与可跟随性](design/q14-q15-genesis-and-followability.zh.md#handoff-order)。
 
 ### 归档边界与历史区分速记（只读指向）
 

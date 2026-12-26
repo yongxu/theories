@@ -221,7 +221,7 @@ JS
 
 ### 在一次相遇里找两处改变
 
-[敞镜的反例](CONCERN-AND-REVISION.zh.md#choice-examples)让我们知道，在两种接手条件下，两份旧做法都失败，连最初举出的反例都一样。提问者从两份示范合出另一种做法，一问才分清接手人能看出什么。若先试这一种，第一次就分得开。[信息与时间的研究](INFORMATION-AND-TIME.zh.md#integration)又提醒我们，给后来人多留证据这件事，值不值得做，取决于假定他将用它做什么。心智线同时给了一个警告。两人立场相反，若双方同时改成对方原来的立场，仍然相反。只记同异，连两人都听了和两人都没听也可能分不开。见[心智线已合入的讨论](MIND-IN-RELATION.zh.md#tom)和 [`copyBoth` 的二值构造](../../formal/Dao/Alignment/Theory/Perspective.lean#L60)。
+[敞镜的反例](CONCERN-AND-REVISION.zh.md#choice-examples)让我们知道，在两种接手条件下，两份旧做法都失败，连最初举出的反例都一样。提问者从两份示范合出另一种做法，一问才分清接手人能看出什么。若先试这一种，第一次就分得开。[信息与时间的研究](INFORMATION-AND-TIME.zh.md#integration)又提醒我们，给后来人多留证据这件事，值不值得做，取决于假定他将用它做什么。心智线同时给了一个警告。两人立场相反，若双方同时改成对方原来的立场，仍然相反。只记同异，连两人都听了和两人都没听也可能分不开。见[心智线已合入的讨论](MIND-IN-RELATION.zh.md#tom)和 [`copyBoth` 的二值构造](../../formal/Dao/Alignment/Theory/DialogueAndAttention.lean#L60)。
 
 下一次若有自然留下的交接，最有用的是保住两边原先各自能做什么，以及当时还没对过答案的记录。只查两件相接的事。
 

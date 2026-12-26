@@ -64,7 +64,7 @@
     {"id": "EX_alikeIffReplaceable", "file": "formal/Dao/Core/Kernel/Expression.lean", "line": 70, "kind": "theorem", "decl": "alikeIffReplaceable"},
     {"id": "EX_alikeAppend", "file": "formal/Dao/Core/Kernel/Expression.lean", "line": 84, "kind": "theorem", "decl": "alikeAppend"},
     {"id": "EX_fewerQuestions", "file": "formal/Dao/Core/Kernel/Expression.lean", "line": 94, "kind": "theorem", "decl": "fewerQuestions"},
-    {"id": "SR_reportingIffColourable", "file": "formal/Dao/Alignment/Theory/StandpointReports.lean", "line": 68, "kind": "theorem", "decl": "reportingIffColourable"},
+    {"id": "SR_reportingIffColourable", "file": "formal/Dao/Alignment/Theory/ResponseAndService.lean", "line": 439, "kind": "theorem", "decl": "reportingIffColourable"},
     {"id": "CS_neighborhoodsIff", "file": "formal/Dao/Core/Structure/ChoiceScope.lean", "line": 155, "kind": "theorem", "decl": "neighborhoodsIff"},
     {"id": "CO_extensionIff", "file": "formal/Dao/Core/Kernel/Continuation.lean", "line": 101, "kind": "theorem", "decl": "extensionIff"},
     {"id": "EX_agreeIff", "file": "formal/Dao/Core/Kernel/Expression.lean", "line": 112, "kind": "theorem", "decl": "agreeIff"},

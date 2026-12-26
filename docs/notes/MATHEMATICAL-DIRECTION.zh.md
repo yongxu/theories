@@ -239,7 +239,7 @@ Lean 已证优先权条件    /    费用由旧合成题重读    /    观察成
 
 > 雪蟹资料连渔场模型的一个弱前提都驳回了。按项目核算，调查量的下降超过同期商业上岸量十一倍。非捕捞净变化永不为负的封闭账对不上，不能把模型阈值当现实参数。
 
-**原件**　[覆盖旧句](../../empirical/agents/concern-contrast/REWRITE.zh.md) · [新版复算](../../empirical/agents/concern-contrast/REWRITE.zh.md#again) · [足票却放不下](../../wen/tests/test_revision_issue.mjs) · [各席与余量](CONCERN-AND-REVISION.zh.md#pause) · [本代恢复](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L253) · [同成品不同欠项](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L273) · [交权与失手](../../empirical/agents/correction-choice/CHOICE.zh.md#answer) · [间隔与编码](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L223) · [一位足够的条件](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L310) · [16 个仓库](../../empirical/human/q5-bearer-return-v1/RESULTS.md#L40) · [雪蟹核算](../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)
+**原件**　[覆盖旧句](../../empirical/agents/concern-contrast/REWRITE.zh.md) · [新版复算](../../empirical/agents/concern-contrast/REWRITE.zh.md#again) · [足票却放不下](../../wen/tests/test_revision_issue.mjs) · [各席与余量](CONCERN-AND-REVISION.zh.md#pause) · [本代恢复](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L253) · [同成品不同欠项](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L273) · [交权与失手](../../empirical/agents/correction-choice/CHOICE.zh.md#answer) · [间隔与编码](../../formal/Dao/Alignment/Theory/HandoffReading.lean#L223) · [一位足够的条件](../../formal/Dao/Alignment/Theory/HandoffReading.lean#L310) · [16 个仓库](../../empirical/human/q5-bearer-return-v1/RESULTS.md#L40) · [雪蟹核算](../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)
 
 ## 10　最省的消息，能不能只有一套分法？
 

@@ -95,11 +95,11 @@ $$
 
 第一次乙只能歇。第二次乙能够改了，两边同样失败，一边改了盘 1 的用法，另一边改了盘 0 的用法。到第三次，**以往的成绩、自己的动作和眼前的盘全一样，答案却不同。** 这里两条路都是正常来件。
 
-这让一个本来很强的结果换了读法。[LearnedReading](../../formal/Dao/Alignment/Theory/LearnedReading.lean) 证明，对每个已知的空表起点，另一个程序只凭完整成败史和当前实收盘，能对所有来件顺序逐次重现乙拿哪把工具。只给钟点与当前盘在某些起点就不够。若允许任意已知初表，这种重放恰在两种堵塞至少一种能做对、或两人起初能否改动相同的时候成立。
+这让一个本来很强的结果换了读法。[LearnedReading](../../formal/Dao/Alignment/Theory/TrayFeedback.lean) 证明，对每个已知的空表起点，另一个程序只凭完整成败史和当前实收盘，能对所有来件顺序逐次重现乙拿哪把工具。只给钟点与当前盘在某些起点就不够。若允许任意已知初表，这种重放恰在两种堵塞至少一种能做对、或两人起初能否改动相同的时候成立。
 
 可是谁告诉了乙，甲一开始能不能改？不告诉，要求同一个程序接住两种空表开头，**当且仅当乙起初能改**才做得到。上表给出做不到的那一半。反过来乙起初能改时，首件成功便消掉时机差。若首件失败，第二、三件中至少成功一次，恰好说明甲起初不能改。在能判断以前，暂按甲能改来模拟也不会选错。重放者知道规则与乙的初态，这里没有比较计算代价。见 `unknownSenderIff`。
 
-现在固定甲起初能改，重放者也知道。第二件照常送盘 1 或[把盘换成 0](../../formal/Dao/Alignment/Theory/TrayLearning.lean#L169)，便能重现表中乙看到的两种经历。若成败史已给，额外留一位跟盘有关的记忆，既有必要的例子，也有通用办法。记住「盘 0 现在拿哪把工具」。凭成败史和乙的初表，能算出乙何时能改、两格现在是否相同。合起来便能答任意下一盘，哪怕此前交付任意次被换过。若第二盘可能被换，又没有留下实收盘的区别，单看这两次成败就不知道该改哪一格。见 [`mustSeparate` 与 `oneBitSuffices`](../../formal/Dao/Alignment/Theory/LearnedReading.lean#L228)。
+现在固定甲起初能改，重放者也知道。第二件照常送盘 1 或[把盘换成 0](../../formal/Dao/Alignment/Theory/TrayLearning.lean#L169)，便能重现表中乙看到的两种经历。若成败史已给，额外留一位跟盘有关的记忆，既有必要的例子，也有通用办法。记住「盘 0 现在拿哪把工具」。凭成败史和乙的初表，能算出乙何时能改、两格现在是否相同。合起来便能答任意下一盘，哪怕此前交付任意次被换过。若第二盘可能被换，又没有留下实收盘的区别，单看这两次成败就不知道该改哪一格。见 [`mustSeparate` 与 `oneBitSuffices`](../../formal/Dao/Alignment/Theory/TrayFeedback.lean#L228)。
 
 这里解释了固定的局部改法怎样使盘第一次影响后来的工具选择，尚未解释这种改法怎样生出来。两人预先能分盘、记住各格、接收成败、翻转刚用的那格。若要研究可塑性本身的形成，下一次得让至少一项原先替他们备好的能力也有机会缺席。
 
@@ -124,7 +124,7 @@ $$
 <a id="change"></a>
 ## 同一次失败，为什么只改了这一处？（2026-12-21 收窄与重建）
 
-> **旧版收窄。** 原第二轮论文（[paper-zh.md](../papers/learning-to-change/paper-zh.md) 第二至六节）及其 `Dao.Alignment.Theory` 二值文件（[SwitchCapacity](../../formal/Dao/Alignment/Theory/SwitchCapacity.lean)、[ChangeEvidence](../../formal/Dao/Alignment/Quarantined/ChangeEvidence.lean)、[AnonymousFeedback](../../formal/Dao/Alignment/Theory/AnonymousFeedback.lean)、[ContactHistory](../../formal/Dao/Alignment/Quantitative/ContactHistory.lean) 等）固定来件 `010`、两位状态、无噪声，各文件已标明收窄或撤回（不删定理）。保留下来的是原问与 Sayegh 等数据的负结果。
+> **旧版收窄。** 原第二轮论文（[paper-zh.md](../papers/learning-to-change/paper-zh.md) 第二至六节）及其 `Dao.Alignment.Theory` 二值文件（[SwitchCapacity](../../formal/Dao/Alignment/Theory/SwitchCapacity.lean)、[ChangeEvidence](../../formal/Dao/Alignment/Quarantined/ChangeEvidence.lean)、[AnonymousFeedback](../../formal/Dao/Alignment/Theory/TrayFeedback.lean)、[ContactHistory](../../formal/Dao/Alignment/Quantitative/ContactHistory.lean) 等）固定来件 `010`、两位状态、无噪声，各文件已标明收窄或撤回（不删定理）。保留下来的是原问与 Sayegh 等数据的负结果。
 
 **形式化翻译（已知框架，非新数学）。** [EligibilitySNR](../../formal/Dao/Analysis/Dynamics/EligibilitySNR.lean)（Mathlib 层，全称量化于 $K,k,p,d$，零 `sorry`）将「每格要留几种状态、为何必须遗忘、任务切换的遗忘下界」翻译为已知理论（匹配滤波 North 1943；三因素/节点扰动方差 Werfel–Xie–Seung 2005；二次遗忘–可塑权衡 Anderson–Duffin 1969 / Kirkpatrick 2017 / Farajtabar 2020）：对线性资格迹 $h$ 与延迟分布 $p$，`snrLe`/`snrMatched` 给出 $\mathrm{SNR}\le(\sum p^2)/D$；$k$ 态局部记忆受子空间投影能量所限（`stateBound`、`bessel`）；**遗忘（$\gamma<1$）仅对一态指数迹是必需的**（`decayingTraceBound`、`geometricTraceOptimum` 在 $\gamma^2=\tau/(\tau+1)$ 达 $\tau^\tau/(\tau+1)^{\tau+1}$）；旧任务极小点处的二阶遗忘下界由 `forgettingCurvature` 与 `zeroJointExcessIff` 刻画。
 
