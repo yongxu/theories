@@ -61,11 +61,7 @@ class TestEmpiricalStatus(unittest.TestCase):
             "empirical/external/t1-09-open-ontology-supply-v1/status.json": audit,
             "empirical/mirror/projection-loss-audit-v1/status.json": audit,
             "empirical/mirror/reversible-undo-audit-v1/status.json": audit,
-            "empirical/synthetic/compression-frontiers-v1/status.json": None,
             "empirical/synthetic/n1-05-race-exit-v1/status.json": audit,
-            "empirical/synthetic/self-keeping-census-v1/status.json": None,
-            "empirical/synthetic/signal-channel-emergence-v1/status.json": None,
-            "empirical/synthetic/signal-origin-census-v1/status.json": None,
             "empirical/synthetic/t1-15-constrained-authority-v1/status.json": audit,
         }
         status_files = sorted((REPO_ROOT / "empirical").rglob("status.json"))

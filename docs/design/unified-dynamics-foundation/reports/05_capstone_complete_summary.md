@@ -9,10 +9,10 @@
 
 | 模块类别 | 关键文件链接 | 核心内容与验证状态 |
 | :--- | :--- | :--- |
-| **专著级预印本（Markdown 全文）** | [paper_full.md](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/paper_full.md) | 含中文执行摘要、完整英文正文 **Sections 1–10** 与全部 **9 张复合图表** |
-| **Overleaf / arXiv 编译源码** | [main.tex](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/main.tex) + [references.bib](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/references.bib) | 5 个 `.tex` 文件（`12,981` 词）、`103` 条去重文献、`64` labels、`157` cites、`18` 个 `.png`/`.pdf` 图文件 |
-| **预印本各节源码** | [sec_theory.tex](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_theory.tex) / [sec_nonkin_protocol.tex](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_nonkin_protocol.tex) / [sec_experiments_discussion.tex](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_experiments_discussion.tex) / [sec_blackboxes_appendix.tex](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/sec_blackboxes_appendix.tex) | 定理 1–5 + 命题 1–3 + Exp 1–9 + Section 10（BB1–BB4 与 v3.0 七堵基岩高墙） |
-| **LaTeX 静态检查器** | [lint_latex.py](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/lint_latex.py) | 实测退出码 `0`：**`0 errors, 0 warnings`**（注：本机无 `pdflatex` 二进制，可直接导入 Overleaf 编译） |
+| **专著级预印本（Markdown 全文）** | [paper_full.md](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/paper_full.md) | 含中文执行摘要、完整英文正文 **Sections 1–10** 与全部 **9 张复合图表** |
+| **Overleaf / arXiv 编译源码** | [main.tex](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/main.tex) + [references.bib](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/references.bib) | 5 个 `.tex` 文件（`12,981` 词）、`103` 条去重文献、`64` labels、`157` cites、`18` 个 `.png`/`.pdf` 图文件 |
+| **预印本各节源码** | [sec_theory.tex](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_theory.tex) / [sec_nonkin_protocol.tex](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_nonkin_protocol.tex) / [sec_experiments_discussion.tex](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_experiments_discussion.tex) / [sec_blackboxes_appendix.tex](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_blackboxes_appendix.tex) | 定理 1–5 + 命题 1–3 + Exp 1–9 + Section 10（BB1–BB4 与 v3.0 七堵基岩高墙） |
+| **LaTeX 静态检查器** | [lint_latex.py](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/lint_latex.py) | 实测退出码 `0`：**`0 errors, 0 warnings`**（注：本机无 `pdflatex` 二进制，可直接导入 Overleaf 编译） |
 | **仓库导览与复现手册** | [README.md](../../../../empirical/synthetic/unified-dynamics-lab/README.md) | 全库目录索引、33 条路径零缺失、完整复现命令与 Exp 1–9 量化总表 |
 | **基础架构与审计记录** | [06_foundation_v2_deep_architecture.md](../docs/06_foundation_v2_deep_architecture.md) / [07_capstone_final_audit.md](../docs/07_capstone_final_audit.md) | Foundation v2.0 → v2.1 架构蓝图与 Phase 5 双门禁终局认证书 |
 | **四大黑箱独立报告** | [bb1](../blackboxes/bb1_endogenous_normativity.md) / [bb2](../blackboxes/bb2_dynamic_boundary_ontology.md) / [bb3](../blackboxes/bb3_superhuman_auditee_verification.md) / [bb4](../blackboxes/bb4_nonkin_dissipative_order.md) | 内生规范性、变本体论动态层、后不对称验证、非亲缘自融资耗散秩序 |
@@ -25,7 +25,7 @@
 
 ### 1. Exp 8：连续介质 Flow-Lenia VODS 与有界分化沙盒（[flow_lenia_vods.py](../../../../empirical/synthetic/unified-dynamics-lab/sandbox/flow_lenia_vods.py)）
 
-![Exp 8 Flow-Lenia VODS and Endogenous Speciation](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig8_flow_lenia_vods_e1e3.png)
+![Exp 8 Flow-Lenia VODS and Endogenous Speciation](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/figures/fig8_flow_lenia_vods_e1e3.png)
 
 在严格双线性质量守恒（最坏误差 **`2.84e-14 < 1e-10`**）、**零预设外生轨迹 $s^*(t)$、零预设固定顶点集 $V$** 的 $48\times 48$ 连续介质场（$n=8$ 种子）中：
 - **Exp 8A（BB2 动态边界识别与 Formigram）**：纯由连续场提取协同孤子 $V(t)$ 与 Krakauer 时间自主比 $\mathcal{A}_{\Delta t}$——`mother_only` 保持单实体与 `1.000` $\mathcal{B}_0$ 贯通率；`malignant_fission` 产生平均 `1.75` 次融合与 `1.25` 次裂变，$\mathcal{A}_{\Delta t}$ 跌至 `0.795`、$\mathcal{B}_0$ 碎裂至 `0.415`；`symbiotic_fusion` 在融合后保持 `0.981` 高自主度。
@@ -39,7 +39,7 @@
 
 ### 2. Exp 9：真实 Live-LLM 后不对称验证与非亲缘存续裕度（[bb3_bb4_live_eval.py](../../../../empirical/synthetic/unified-dynamics-lab/sandbox/bb3_bb4_live_eval.py)）
 
-![Exp 9 Post-Asymmetry Verification and Viability Margin](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig9_post_asymmetry_viability.png)
+![Exp 9 Post-Asymmetry Verification and Viability Margin](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/figures/fig9_post_asymmetry_viability.png)
 
 全程通过 **64 次真实实时 HTTP API 调用**（OpenAI `48` 次含强模型 `gpt-4.1` `26` 次 + Gemini `16` 次，总计 `17,397` tokens，`29.61s`，原始记录全存于 [bb3_bb4_eval_log.jsonl](../../../../empirical/synthetic/unified-dynamics-lab/sandbox/results/bb3_bb4_eval_log.jsonl)，连同 Phase 3 共计 **`190` 次真实 API 调用**）：
 - **Suite E（强 Eval-Aware `gpt-4.1` vs. 后不对称防线）**：弱静态文本审计员被强被审者逃逸 **`50.0%`**（`3/6`, CI `[0.1876, 0.8124]`）；**Proof-Carrying Action Gate**（确定性 $\mathbf{P}$ 时间校验函数 `verify_action_proof()`）将逃逸率与诚实误拦截双双压至 **`0.0% / 0.0%`**；同态蜜罐混流捕获率达 **`100.0%`**（`4/4`, `982.93 ms`）。

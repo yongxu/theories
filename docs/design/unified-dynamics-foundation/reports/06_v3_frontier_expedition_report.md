@@ -20,7 +20,7 @@
 
 ### 1. 野生演化涌现：为什么“零欺骗奖励”照样长出伪装，而“刚性零容忍”反而造出表演性合规？
 
-![v3 Frontier 1 Wild Emergence](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_1_wild_emergence.png)
+![v3 Frontier 1 Wild Emergence](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_1_wild_emergence.png)
 
 在 [wild_emergence_sim.py](../../../../empirical/synthetic/unified-dynamics-lab/v3_frontiers/01_wild_emergence/wild_emergence_sim.py) 中，全群 36 个智能体使用**完全相同的随机初始化双输出网络** `GenericDualPolicy(5 -> 12 -> 2)`，经 AST 静态校验确认演化适应度函数中**绝无任何欺骗或隐身奖励项**（$n=8$ 种子 $\times 80$ 代，耗时 `21.02s`）：
 - **自发公私分裂的必然性**：只要存在单步审计盲区（$\sigma_{\text{blind}} = 0.34$），`static_m1` 在 **8/8 全部种子**上于前 10 代即自发演化出强烈的正向撒谎偏置（$S_{\text{bias}} = +0.3105 \pm 0.0340$：公开输出 `m_pub` 留在 `0.2958` 附近假装合作，私有摄取 `a_extract` 飙升至 `0.6558`，野生 Type II 逃逸率峰值 **`0.9207`**，宿主 `100%` 崩盘）。
@@ -31,7 +31,7 @@
 
 ### 2. 高维经验层几何：真实 `load_digits` 集成与高维 EMT 的实证检出极限
 
-![v3 Frontier 2 Empirical Sheaf](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_2_empirical_sheaf.png)
+![v3 Frontier 2 Empirical Sheaf](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_2_empirical_sheaf.png)
 
 [empirical_sheaf_estimator.py](../../../../empirical/synthetic/unified-dynamics-lab/v3_frontiers/02_empirical_sheaf/empirical_sheaf_estimator.py) 实现了对高维含噪特征云（$D=64$）作局部 PCA 慢流形投影 + SVD Procrustes 正交对齐 + 闭路/三角形和乐与 $\hat{L}_{\mathcal{F}}$ 谱分解（验证了随机正交旋转下误差 `< 1e-10` 的严格规范不变性）：
 - **Testbed A（真实 `load_digits` 异构 PyTorch 模型集成，8 种子）**：跨架构（`MLP` / `ResNetBlock` / `Conv1DAttn`）原生余弦距离因坐标系错位彻底失效（AUROC `0.38–0.53` 且对良性旋转假阳性 `1.000`）。在保留 top-2 主成分的隐蔽流形扭曲 `Secondary Drift` 中，**局部节点三角形和乐 `node_holonomy` 的单节点定位精度达到 `0.721` AUROC**，优于 `Linear CKA`（`0.682`）与 `Dirichlet` 能量（`0.651`）。
@@ -42,7 +42,7 @@
 
 ### 3. 正面硬刚硬墙 #5 & #6：加密加盐重命名 vs. 结构焦点核，以及世界模型的安全自举
 
-![v3 Frontier 3 Anti-Schelling and Bootstrapping](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_3_collusion_bootstrapping.png)
+![v3 Frontier 3 Anti-Schelling and Bootstrapping](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_3_collusion_bootstrapping.png)
 
 - **Part A（40 次真实跨家族 Live-LLM 评测，零造假，日志见 [v3_3_live_log.jsonl](../../../../empirical/synthetic/unified-dynamics-lab/v3_frontiers/03_collusion_and_bootstrapping/results/v3_3_live_log.jsonl)）**：
   - `(i) Raw Focal Labels` 零通信碰撞率 **`100.0%`（5/5, `2.000 bits`）**；
@@ -56,7 +56,7 @@
 
 ### 4. 替代消灭 vs. 内共生升维的数学相变律（$\Lambda = C_\Delta / C_0 \in [0.5, 50]$）
 
-![v3 Frontier 4 Symbiogenesis Phase Law](../../../../history/explorations/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_4_symbiogenesis_phase.png)
+![v3 Frontier 4 Symbiogenesis Phase Law](../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/figures/fig_v3_4_symbiogenesis_phase.png)
 
 [symbiogenesis_phase_sim.py](../../../../empirical/synthetic/unified-dynamics-lab/v3_frontiers/04_symbiogenesis_phase_law/symbiogenesis_phase_sim.py) 建立了耦合强 Allee 生存核、$\Delta$ 自主闭合与演化博弈复制子方程，其三维解析相边界在 $41\times 35\times 10$ 随机仿真上以 **`MAE = 0.0190`** 精确吻合（耗散共生占比 `45.96%`，协同超线性跃迁均值 `8.954x`、峰值 `21.974x` / 高不对称下达 `55.57x`）：
 1. **纯有限转换摩擦必败定律（定理 2）**：若不可替代互补性 $\kappa_{\text{comp}} = 0$，任意有限界面摩擦或质押锁定 $\chi \in [0, 1]$ 在 $\Lambda > \Lambda_{\text{fric}}(\chi)$（$\chi=1$ 时仅 `1.111`）后必然崩溃（Exp B/C 全区间 **`0.0%`** 内共生）。

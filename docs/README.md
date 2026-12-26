@@ -169,7 +169,7 @@
 - **智能的三重开放前沿（The Three Open Horizons of Intelligence — `中文` / `EN`):**
   [`papers/three-open-horizons-of-intelligence/paper-zh.md`](papers/three-open-horizons-of-intelligence/paper-zh.md) · [`EN`](papers/three-open-horizons-of-intelligence/paper-en.md) · [`README`](papers/three-open-horizons-of-intelligence/README.md)
 - **动态层论认识论与开放多智能体非亲缘防癌协议（Preprint v4.0 — *已隔离归档*）:**
-  [`paper_full.md`](../history/explorations/dynamic-sheaf-anticancer-dynamics/paper_full.md) · [`README.md`](../history/explorations/dynamic-sheaf-anticancer-dynamics/README.md) · [`架构与审校档案`](design/unified-dynamics-foundation/README.md) · [`17 组实验沙盒`](../empirical/synthetic/unified-dynamics-lab/README.md)
+  [`paper_full.md`](../history/design-archive/dynamic-sheaf-anticancer-dynamics/paper_full.md) · [`README.md`](../history/design-archive/dynamic-sheaf-anticancer-dynamics/README.md) · [`架构与审校档案`](design/unified-dynamics-foundation/README.md) · [`17 组实验沙盒`](../empirical/synthetic/unified-dynamics-lab/README.md)
   *隔离警告（2026-12-27）：零 `.lean` 形式化、不在 `formal/Dao` 主干；摘要宣称解决 "endogenous normativity" 与 `THEWAY.md` `独 ⊭` 及 `LOOP.md` `L11` 开放状态冲突，已迁至 `history/explorations/` 留档，严禁作主干已证结论引用。*
 
 ---

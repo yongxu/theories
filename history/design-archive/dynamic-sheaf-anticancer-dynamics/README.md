@@ -1,4 +1,4 @@
-> **QUARANTINED / 隔离警告（2026-12-27）：** 本目录已从 `docs/papers/` 隔离迁至 `history/explorations/dynamic-sheaf-anticancer-dynamics/`。零 Lean 形式化、不在 `formal/Dao` 主干；[`paper_full.md`](paper_full.md) 摘要宣称解决 *"endogenous normativity"* 与 [`THEWAY.md`](../../../THEWAY.md) `独 ⊭` 及 [`docs/LOOP.md`](../../../docs/LOOP.md) `L11` 开放状态冲突，严禁作为主干已证结论引用。
+> **QUARANTINED / 隔离警告（2026-12-27）：** 本目录已从 `docs/papers/` 隔离迁至 `history/design-archive/dynamic-sheaf-anticancer-dynamics/`。零 Lean 形式化、不在 `formal/Dao` 主干；[`paper_full.md`](paper_full.md) 摘要宣称解决 *"endogenous normativity"* 与 [`THEWAY.md`](../../../THEWAY.md) `独 ⊭` 及 [`docs/LOOP.md`](../../../docs/LOOP.md) `L11` 开放状态冲突，严禁作为主干已证结论引用。
 
 # 动态层论稳流、Type II 伪装与开放多智能体非亲缘防癌协议（Preprint v4.0）
 
@@ -39,7 +39,7 @@
 
 ```bash
 # 从仓库根目录运行静态 LaTeX/BibTeX 完整校验（期望：0 errors, 0 warnings）
-python3 -B history/explorations/dynamic-sheaf-anticancer-dynamics/lint_latex.py
+python3 -B history/design-archive/dynamic-sheaf-anticancer-dynamics/lint_latex.py
 ```
 
-若本机未安装 `pdflatex`，可将 `history/explorations/dynamic-sheaf-anticancer-dynamics/` 整个目录（含 `*.tex`、`*.bib` 与 `figures/`）打包上传 Overleaf 编译 PDF。
+若本机未安装 `pdflatex`，可将 `history/design-archive/dynamic-sheaf-anticancer-dynamics/` 整个目录（含 `*.tex`、`*.bib` 与 `figures/`）打包上传 Overleaf 编译 PDF。

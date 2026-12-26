@@ -1,6 +1,6 @@
 # v3.0 前沿探索方向 2：高维真实表征与空间组学经验层几何实验室
 
-> **定位与理论桥梁**：本实验室面向 `Foundation v2.1` $\to$ `v3.0` 跨越中的核心瓶颈之一——如何将 [README.md](../../README.md)、[06_foundation_v2_deep_architecture.md](../../../../../docs/design/unified-dynamics-foundation/docs/06_foundation_v2_deep_architecture.md) 与 [sec_theory.tex](../../../../../docs/papers/dynamic-sheaf-anticancer-dynamics/sec_theory.tex) 中基于低维离散晶格建立的 **$\mathbf{Poly}$-耦合动态话语层（Dynamic Discourse Sheaves）** 与 **Theorem 1–3**，推广至无先验解析限制映射、维度 $D \in [32, 128]$ 的高维含噪真实神经网络表征云与空间组织基因表达图。
+> **定位与理论桥梁**：本实验室面向 `Foundation v2.1` $\to$ `v3.0` 跨越中的核心瓶颈之一——如何将 [README.md](../../README.md)、[06_foundation_v2_deep_architecture.md](../../../../../docs/design/unified-dynamics-foundation/docs/06_foundation_v2_deep_architecture.md) 与 [sec_theory.tex](../../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_theory.tex) 中基于低维离散晶格建立的 **$\mathbf{Poly}$-耦合动态话语层（Dynamic Discourse Sheaves）** 与 **Theorem 1–3**，推广至无先验解析限制映射、维度 $D \in [32, 128]$ 的高维含噪真实神经网络表征云与空间组织基因表达图。
 
 ---
 
@@ -12,7 +12,7 @@
 - **$\mathcal{M}(t)$** 负责将高维物理或表征过程沿着松弛自由度粗粒化为 $d$ 维局部慢流形（Slow Manifold）；
 - **$\nabla_{\text{gauge}}$** 负责在不存在唯一全局坐标系的前提下，通过正交平行移动 $T_{u \to v} \in O(d)$ 与 Hodge 分解维持局部黏合。
 
-在 [sec_theory.tex](../../../../../docs/papers/dynamic-sheaf-anticancer-dynamics/sec_theory.tex)（假设 **(H1)–(H2)**）中，有限连通图 $G=(V, E)$ 上每个顶点 $v \in V$ 携带柄空间 $\mathcal{F}(v) \cong \mathbb{R}^d$，每条边 $e=(u \to v)$ 配备边电导 $g_e \ge 0$ 与正交限制映射 $\mathcal{F}_{v \trianglelefteq e} \in O(d)$，诱导出平行移动映射 $T_{u \to v} := \mathcal{F}_{v \trianglelefteq e}^{-1}\mathcal{F}_{u \trianglelefteq e} \in O(d)$ 与加权上边缘算子：
+在 [sec_theory.tex](../../../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_theory.tex)（假设 **(H1)–(H2)**）中，有限连通图 $G=(V, E)$ 上每个顶点 $v \in V$ 携带柄空间 $\mathcal{F}(v) \cong \mathbb{R}^d$，每条边 $e=(u \to v)$ 配备边电导 $g_e \ge 0$ 与正交限制映射 $\mathcal{F}_{v \trianglelefteq e} \in O(d)$，诱导出平行移动映射 $T_{u \to v} := \mathcal{F}_{v \trianglelefteq e}^{-1}\mathcal{F}_{u \trianglelefteq e} \in O(d)$ 与加权上边缘算子：
 $$(\tilde{\delta}_{\mathcal{F}} y)_e := \sqrt{g_e}\big(y_v - T_{u \to v} y_u\big), \qquad L_{\mathcal{F}} := \tilde{\delta}_{\mathcal{F}}^\top \tilde{\delta}_{\mathcal{F}} \succeq 0$$
 其中标准化联络规范取 $\mathcal{F}_{v \trianglelefteq e} = I_d,\; \mathcal{F}_{u \trianglelefteq e} = T_{u \to v}$。由此直接继承三条结构性定理：
 1. **Theorem 1（规范等变黏合与上同调阻碍 `thm:gluing-obstruction`）**：$\dim H^0(G; \mathcal{F}) = \dim \bigcap_{\gamma \in \pi_1(G, r)} \ker(T_\gamma - I_d)$。当每条基本闭路和乐曲率 $\|T_\gamma - I_d\|_F = 0$ 时，$\dim \ker(L_{\mathcal{F}}) = d$（平坦丛，$\lambda_1 = \dots = \lambda_d = 0 < \lambda_{d+1}$）；当拓扑受挫使 $\bigcap_\gamma \ker(T_\gamma - I_d) = \{0\}$ 时，最小特征值抬升（$\lambda_1(L_{\mathcal{F}}) > 0$）。

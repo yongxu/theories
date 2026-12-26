@@ -8,18 +8,18 @@ A unified mathematical, game-theoretic, biological, real-world-grounded, and mul
 
 | Directory / File | Description |
 | :--- | :--- |
-| **[`docs/papers/dynamic-sheaf-anticancer-dynamics/main.tex`](../../../docs/papers/dynamic-sheaf-anticancer-dynamics/main.tex)** | Master LaTeX manuscript (Preprint v4.0, zero CJK characters). |
-| **[`docs/papers/dynamic-sheaf-anticancer-dynamics/sec_theory.tex`](../../../docs/papers/dynamic-sheaf-anticancer-dynamics/sec_theory.tex)** | Epistemic boundaries, $\mathbf{Poly}$-coupled dynamic discourse sheaves, Theorems 1–3 & Corollary 2.1. |
-| **[`docs/papers/dynamic-sheaf-anticancer-dynamics/sec_nonkin_protocol.tex`](../../../docs/papers/dynamic-sheaf-anticancer-dynamics/sec_nonkin_protocol.tex)** | Non-kin ($r=0$) exit equilibria, Theorems 4–5 (thermodynamic proofreading bounds), HCAAP L1–L6 + red-team hardening. |
-| **[`docs/papers/dynamic-sheaf-anticancer-dynamics/sec_experiments_discussion.tex`](../../../docs/papers/dynamic-sheaf-anticancer-dynamics/sec_experiments_discussion.tex)** | Foundational empirical evaluation (Experiments 1–9). |
-| **[`docs/papers/dynamic-sheaf-anticancer-dynamics/sec_blackboxes_appendix.tex`](../../../docs/papers/dynamic-sheaf-anticancer-dynamics/sec_blackboxes_appendix.tex)** | Formal extensions resolving Black Boxes 1–4 (E1–E3 & Bounded Sandboxes, VODS, Four-Pillar Post-Asymmetry, Dissipative Viability Law) and 7 irreducible bedrock walls. |
-| **[`docs/papers/dynamic-sheaf-anticancer-dynamics/sec_v3_frontiers.tex`](../../../docs/papers/dynamic-sheaf-anticancer-dynamics/sec_v3_frontiers.tex)** | v3.0 frontiers (Experiments 10–13 + Symbiogenesis Phase Law Theorem). |
-| **[`docs/papers/dynamic-sheaf-anticancer-dynamics/sec_v4_frontiers.tex`](../../../docs/papers/dynamic-sheaf-anticancer-dynamics/sec_v4_frontiers.tex)** | v4.0 open-world frontiers (Experiments 14–17: `GSE147405` $SO(d)$ EMT tomography + Git audit, dormant-subspace probing, $\alpha$-CROWN/block certification + split covers, Parallel PCA compiler). |
-| **[`docs/papers/dynamic-sheaf-anticancer-dynamics/sec_discussion_closing.tex`](../../../docs/papers/dynamic-sheaf-anticancer-dynamics/sec_discussion_closing.tex)** | Comparative oncology, four structural fault lines, Threats to Validity table (Exp 1–17), and Open Hard Problems. |
-| **[`docs/papers/dynamic-sheaf-anticancer-dynamics/references.bib`](../../../docs/papers/dynamic-sheaf-anticancer-dynamics/references.bib)** | Master deduplicated BibTeX database (`127` verified entries). |
-| **[`docs/papers/dynamic-sheaf-anticancer-dynamics/paper_full.md`](../../../docs/papers/dynamic-sheaf-anticancer-dynamics/paper_full.md)** | Complete 1-to-1 readable Markdown preprint (Chinese Executive Summary + full English Sections 1–11 + embedded `fig1`–`fig9`, `fig_v3_1`–`fig_v3_4`, `fig_v4_1`–`fig_v4_4`). |
-| **`../../../docs/papers/dynamic-sheaf-anticancer-dynamics/lint_latex.py`** | Static LaTeX/BibTeX verification tool (`8 tex, 127 bib keys, 92 labels, 84 refs, 187 cites, 17 figures`, `0 errors, 0 warnings`). |
-| **[`docs/papers/dynamic-sheaf-anticancer-dynamics/figures/`](../../../docs/papers/dynamic-sheaf-anticancer-dynamics/figures/)** | All `17` multi-panel publication figures (`fig1`–`fig9`, `fig_v3_1`–`fig_v3_4`, `fig_v4_1`–`fig_v4_4` in `.png` and `.pdf`, `34` files). |
+| **[`history/design-archive/dynamic-sheaf-anticancer-dynamics/main.tex`](../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/main.tex)** | Master LaTeX manuscript (Preprint v4.0, zero CJK characters). |
+| **[`history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_theory.tex`](../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_theory.tex)** | Epistemic boundaries, $\mathbf{Poly}$-coupled dynamic discourse sheaves, Theorems 1–3 & Corollary 2.1. |
+| **[`history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_nonkin_protocol.tex`](../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_nonkin_protocol.tex)** | Non-kin ($r=0$) exit equilibria, Theorems 4–5 (thermodynamic proofreading bounds), HCAAP L1–L6 + red-team hardening. |
+| **[`history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_experiments_discussion.tex`](../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_experiments_discussion.tex)** | Foundational empirical evaluation (Experiments 1–9). |
+| **[`history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_blackboxes_appendix.tex`](../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_blackboxes_appendix.tex)** | Formal extensions resolving Black Boxes 1–4 (E1–E3 & Bounded Sandboxes, VODS, Four-Pillar Post-Asymmetry, Dissipative Viability Law) and 7 irreducible bedrock walls. |
+| **[`history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_v3_frontiers.tex`](../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_v3_frontiers.tex)** | v3.0 frontiers (Experiments 10–13 + Symbiogenesis Phase Law Theorem). |
+| **[`history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_v4_frontiers.tex`](../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_v4_frontiers.tex)** | v4.0 open-world frontiers (Experiments 14–17: `GSE147405` $SO(d)$ EMT tomography + Git audit, dormant-subspace probing, $\alpha$-CROWN/block certification + split covers, Parallel PCA compiler). |
+| **[`history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_discussion_closing.tex`](../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/sec_discussion_closing.tex)** | Comparative oncology, four structural fault lines, Threats to Validity table (Exp 1–17), and Open Hard Problems. |
+| **[`history/design-archive/dynamic-sheaf-anticancer-dynamics/references.bib`](../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/references.bib)** | Master deduplicated BibTeX database (`127` verified entries). |
+| **[`history/design-archive/dynamic-sheaf-anticancer-dynamics/paper_full.md`](../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/paper_full.md)** | Complete 1-to-1 readable Markdown preprint (Chinese Executive Summary + full English Sections 1–11 + embedded `fig1`–`fig9`, `fig_v3_1`–`fig_v3_4`, `fig_v4_1`–`fig_v4_4`). |
+| **`../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/lint_latex.py`** | Static LaTeX/BibTeX verification tool (`8 tex, 127 bib keys, 92 labels, 84 refs, 187 cites, 17 figures`, `0 errors, 0 warnings`). |
+| **[`history/design-archive/dynamic-sheaf-anticancer-dynamics/figures/`](../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/figures/)** | All `17` multi-panel publication figures (`fig1`–`fig9`, `fig_v3_1`–`fig_v3_4`, `fig_v4_1`–`fig_v4_4` in `.png` and `.pdf`, `34` files). |
 | **[`docs/design/unified-dynamics-foundation/`](../../../docs/design/unified-dynamics-foundation/README.md)** | Architecture blueprints, red-team audits, `06_foundation_v2_deep_architecture.md`, `07_capstone_final_audit.md`, and `08_forensic_bug_and_rigor_audit.md`. |
 | **[`docs/design/unified-dynamics-foundation/blackboxes/`](../../../docs/design/unified-dynamics-foundation/README.md)** | Deep research monographs for BB1–BB4. |
 | **`src/` & `results/`** | Vectorized cellular-sheaf lattice engine (`test_invariants.py` `6/6 OK`) and Exp 1–5 outputs. |
@@ -35,7 +35,7 @@ All Python scripts run with `python3` under single-thread BLAS (`OMP_NUM_THREADS
 
 ```bash
 # 1. Static LaTeX & BibTeX verification (0 errors, 0 warnings)
-python3 ../../../docs/papers/dynamic-sheaf-anticancer-dynamics/lint_latex.py
+python3 ../../../history/design-archive/dynamic-sheaf-anticancer-dynamics/lint_latex.py
 
 # 2. All 11 unit test suites (66 unit tests total across src/, sandbox/, v3_frontiers/01-04, and v4_frontiers/01-04)
 python3 src/test_invariants.py
