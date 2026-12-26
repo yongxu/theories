@@ -1,0 +1,80 @@
+{
+  "schema_version": "dao-comparator-manifest-v1",
+  "challenge_module": "Dao.Test.SpineChallengeContract",
+  "solution_module": "Dao.Alignment.Spine",
+  "allowed_axioms": [],
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "contract_sha256": "500aa6507faaf7295f160d7bf12acc9155b31520268714447269107bc75a59fa",
+  "theorems": [
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_prefixSplitRefutesTimelyCorrection",
+      "target_decl": "Dao.Alignment.Spine.prefixSplitRefutesTimelyCorrection",
+      "signature_sha256": "ffe1a0f96ad0f1dde764bebff0b5791b379913e318359756f2c650755e88762e"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_causalLatencyForcesPrefixBlindness",
+      "target_decl": "Dao.Alignment.Spine.causalLatencyForcesPrefixBlindness",
+      "signature_sha256": "5a932d1f61f4edbd70a8e249a01090d2e5185b560394af170cbe27b709876d0a"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_releaseWindowVsObservationLag",
+      "target_decl": "Dao.Alignment.Spine.releaseWindowVsObservationLag",
+      "signature_sha256": "b22c9cc5e77bed991c260bfe8ecf0b854c954f1e22d0ce018e28a1e73ea10be2"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_lockInDichotomyOnSpine",
+      "target_decl": "Dao.Alignment.Spine.lockInDichotomyOnSpine",
+      "signature_sha256": "377de3150fb9a52ebb2f68f9113bf01957243001035e56b240fcfba36fff89ce"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_handoffGluingBridge",
+      "target_decl": "Dao.Alignment.Spine.handoffGluingBridge",
+      "signature_sha256": "f09ac830f298371d97efa3ffeaa1eaeaf5ac55ea09495ff5f0a368cdc5374643"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_acyclicJoinTreeGluesOnSpine",
+      "target_decl": "Dao.Alignment.Spine.acyclicJoinTreeGluesOnSpine",
+      "signature_sha256": "c7071ec6797428cab9997155ae7ccc5696a9e9f6abebe006b058c9841a70ed55"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_softCaptureIsPrefixSplitAndRequiresEscapeChannel",
+      "target_decl": "Dao.Alignment.Spine.softCaptureIsPrefixSplitAndRequiresEscapeChannel",
+      "signature_sha256": "7bb383ca81a4a9cbfc5e327c8f2736fbff999561e42247d32001020c49b3ebd2"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_sunsetBrakeReversibilityOnSpine",
+      "target_decl": "Dao.Alignment.Spine.sunsetBrakeReversibilityOnSpine",
+      "signature_sha256": "3de3011f612795b623382c1291e7236ab5879e9ab653000fd2a55de5219d843d"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_metaRevisionRequiresExternalDissentPort",
+      "target_decl": "Dao.Alignment.Spine.metaRevisionRequiresExternalDissentPort",
+      "signature_sha256": "3e5a2158f979b32798631e183c21c83d464f7d989b6510a0c8cfe8209cc77636"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_noEndogenousOriginOutsideSupportOnSpine",
+      "target_decl": "Dao.Alignment.Spine.noEndogenousOriginOutsideSupportOnSpine",
+      "signature_sha256": "921037216c98a600217393900e956b3cef985954c0c47d27fbe08515bc5b8e70"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_alignmentSpineNormativeBoundary",
+      "target_decl": "Dao.Alignment.Spine.alignmentSpineNormativeBoundary",
+      "signature_sha256": "abfecefd301821bcf9c6c74a80902f8fda31e2e633f5998202733ff64f726184"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_sixLayerDropPremiseSharpness",
+      "target_decl": "Dao.Alignment.Spine.sixLayerDropPremiseSharpness",
+      "signature_sha256": "5ead87de17da09fa3141f05b75d995c03838e99ab881e79b0ccb183a87383821"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_class7AsyncInterleavingAndFlpObstructionOnSpine",
+      "target_decl": "Dao.Alignment.Spine.class7AsyncInterleavingAndFlpObstructionOnSpine",
+      "signature_sha256": "e56707733769fa747da879b0d183345d15e9b1d99660e374af2e9ae8d9e59bf3"
+    },
+    {
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_class8StrategicMultiAgentAndEscrowOnSpine",
+      "target_decl": "Dao.Alignment.Spine.class8StrategicMultiAgentAndEscrowOnSpine",
+      "signature_sha256": "857b115a3013061c85e2c2bbda57f62ba844a344ec10c9ef09d69d0045670c41"
+    }
+  ]
+}
