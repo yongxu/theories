@@ -33,8 +33,19 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from check_anchor_registry import LeanIndex  # noqa: E402
-from lean_source import MODULE_RANKS, import_lines, scrub_lean_comments_and_strings  # noqa: E402
+from check_anchor_registry import (  # noqa: E402
+    CTOR_RE as _CAR_CTOR_RE,
+    DECL_RE as _CAR_DECL_RE,
+    END_RE as _CAR_END_RE,
+    FIELD_RE as _CAR_FIELD_RE,
+    IDENT as _CAR_IDENT,
+    LeanIndex,
+    NAMESPACE_RE as _CAR_NAMESPACE_RE,
+    SECTION_RE as _CAR_SECTION_RE,
+    STRUCT_CTOR_RE as _CAR_STRUCT_CTOR_RE,
+    module_name as _car_module_name,
+)
+from lean_source import MODULE_RANKS, import_lines, reexports, scrub_lean_comments_and_strings  # noqa: E402
 
 BASELINE_REL = "formal/scripts/header_baseline.json"
 SHRINK = "run `python3 -B formal/scripts/check_headers.py --shrink`"
@@ -79,6 +90,114 @@ LEAN_ROOTS = frozenset(
 )
 TYPE_KINDS = ("structure", "class", "inductive", "class inductive")
 NAMESPACE_RE = re.compile(r"^namespace\s+(\S+)", re.MULTILINE)
+_SCRUB_TOKEN_RE = re.compile(
+    r'«[^»]*»|--[^\n]*|/-'
+    r'|(?<![\w\'])r(#+)".*?"\1'
+    r'|"(?:[^"\\]|\\.)*(?:"|\Z)'
+    r"|(?<![\w'])'(?:[^'\\\n]|\\.)'",
+    re.DOTALL,
+)
+_NS_CAND_RE = re.compile(r"^namespace(?=\s|/-|--|$)", re.MULTILINE)
+_NS_FAST_RE = re.compile(r"namespace[ \t]+([^\s]+)(?=[ \t\r\n]|$)")
+_WS_RUN_RE = re.compile(r"\s+")
+_CAR_IDENT_RE = re.compile(_CAR_IDENT)
+_CAR_WHERE_RE = re.compile(r"(?:^|\s)where\s*$")
+_DECL_LEAD_WORDS = frozenset({
+    "private",
+    "protected",
+    "noncomputable",
+    "partial",
+    "unsafe",
+    "nonrec",
+    "scoped",
+    "local",
+    "public",
+    "theorem",
+    "lemma",
+    "def",
+    "abbrev",
+    "structure",
+    "class",
+    "inductive",
+    "axiom",
+    "opaque",
+    "instance",
+})
+
+
+def _index_scrubbed_file(index: LeanIndex, rel: str, mod: str, cleaned: str) -> None:
+    """Populate `LeanIndex` from already-scrubbed Lean source (exact match to `LeanIndex.parse_file`)."""
+    index.modules[mod] = rel
+    if reexports(cleaned):
+        index.barrels.add(mod)
+        return
+    lines = cleaned.splitlines()
+    stack: list[list[str]] = []
+    body: tuple[str, str] | None = None
+    seen_where, field_indent = False, -1
+
+    def ns() -> list[str]:
+        return [p for frame in stack for p in frame]
+
+    for lineno, line in enumerate(lines, 1):
+        stripped = line.lstrip()
+        if not stripped:
+            continue
+        top = len(stripped) == len(line) and stripped[0] != "|"
+        if top:
+            body = None
+        first_word = stripped.split(None, 1)[0]
+        if top:
+            if first_word == "namespace" and (m := _CAR_NAMESPACE_RE.match(line)):
+                stack.append(m.group(1).split("."))
+                index.namespaces.add(".".join(ns()))
+                continue
+            if first_word in ("section", "noncomputable", "mutual") and _CAR_SECTION_RE.match(line):
+                stack.append([])
+                continue
+            if (first_word == "end" or first_word.startswith("end")) and _CAR_END_RE.match(line):
+                if stack:
+                    stack.pop()
+                continue
+        if first_word in _DECL_LEAD_WORDS or stripped.startswith("@["):
+            if m := _CAR_DECL_RE.match(line):
+                kind = _WS_RUN_RE.sub(" ", m.group(1))
+                raw = m.group(2)
+                if kind == "instance" and not _CAR_IDENT_RE.match(raw):
+                    continue
+                full = raw[len("_root_."):] if raw.startswith("_root_.") else ".".join(ns() + [raw])
+                index.add(full, kind, rel, lineno)
+                header_tail = line[m.end():]
+                if kind in ("structure", "class"):
+                    body, seen_where, field_indent = ("fields", full), " where" in f" {header_tail} ", -1
+                    index.add(f"{full}.mk", "constructor", rel, lineno)
+                elif kind in ("inductive", "class inductive"):
+                    body = ("ctors", full)
+                    for c in _CAR_CTOR_RE.finditer(header_tail):
+                        index.add(f"{full}.{c.group(1)}", "constructor", rel, lineno)
+                continue
+        if body is None:
+            continue
+        mode, owner = body
+        if mode == "ctors":
+            if stripped[0] == "|":
+                for c in _CAR_CTOR_RE.finditer(line):
+                    index.add(f"{owner}.{c.group(1)}", "constructor", rel, lineno)
+            continue
+        if not seen_where:
+            seen_where = bool(_CAR_WHERE_RE.search(line))
+            continue
+        indent = len(line) - len(stripped)
+        if field_indent < 0:
+            field_indent = indent
+        if indent != field_indent:
+            continue
+        if m := _CAR_STRUCT_CTOR_RE.match(line):
+            index.decls.pop(f"{owner}.mk", None)
+            index.add(f"{owner}.{m.group(1)}", "constructor", rel, lineno)
+        elif m := _CAR_FIELD_RE.match(line):
+            for fname in m.group(1).split():
+                index.add(f"{owner}.{fname}", "field", rel, lineno)
 
 
 def module_comments(raw: str) -> list[tuple[int, str]]:
@@ -98,7 +217,37 @@ def module_comments(raw: str) -> list[tuple[int, str]]:
 
 @lru_cache(maxsize=None)
 def first_namespace(raw: str) -> re.Match[str] | None:
-    return NAMESPACE_RE.search(scrub_lean_comments_and_strings(raw))
+    if "namespace" not in raw:
+        return None
+    n = len(raw)
+    pos = 0
+    plain_start = 0
+    while True:
+        tok = _SCRUB_TOKEN_RE.search(raw, pos)
+        tok_start = tok.start() if tok else n
+        if plain_start < tok_start:
+            cand = _NS_CAND_RE.search(raw, plain_start, tok_start)
+            if cand is not None:
+                ns_pos = cand.start()
+                fast = _NS_FAST_RE.match(raw, ns_pos, tok_start)
+                if fast is not None and (fast.end() < tok_start or tok_start == n):
+                    return NAMESPACE_RE.match(raw, ns_pos, fast.end())
+                return NAMESPACE_RE.search(scrub_lean_comments_and_strings(raw))
+        if tok is None:
+            return None
+        pos = tok.end()
+        if tok[0].startswith("«"):
+            continue
+        if tok[0] == "/-":
+            depth = 1
+            for marker in BLOCK_RE.finditer(raw, pos):
+                depth += 1 if marker[0] == "/-" else -1
+                if not depth:
+                    pos = marker.end()
+                    break
+            else:
+                pos = n
+        plain_start = pos
 
 
 @lru_cache(maxsize=None)
@@ -174,10 +323,25 @@ def is_checkable(cited: str, dao_only: bool) -> bool:
     return dao_only and "." in cited and root[0].isupper() and not (is_variable or is_file or root in LEAN_ROOTS)
 
 
-def module_faults(module: str, rel: str, raw: str, names: Names, dao_only: bool = True) -> dict[str, str]:
+def module_faults(
+    module: str,
+    rel: str,
+    raw: str,
+    names: Names,
+    dao_only: bool = True,
+    *,
+    space: re.Match[str] | None = None,
+    space_known: bool = False,
+) -> dict[str, str]:
     """The kinds of fault in one module, each with the words at fault. `names` must hold every Dao file."""
     faults: dict[str, str] = {}
-    text, name, named = header(raw), title(raw), mains(raw)
+    comments = module_comments(raw)
+    if not space_known:
+        space = first_namespace(raw)
+    text = comments[0][1] if comments and (space is None or comments[0][0] < space.start()) else ""
+    title_match = TITLE_RE.search(text)
+    name = title_match.group(1) if title_match else None
+    named = [(m.group(1), n) for m in MAIN_RE.finditer(text) for n in TICK_NAME_RE.findall(m.group(2))]
     if name is None or "Dao." in name or name.strip("` ") == module.rsplit(".", 1)[-1]:
         faults["title"] = name or ""
     if not named:
@@ -187,13 +351,12 @@ def module_faults(module: str, rel: str, raw: str, names: Names, dao_only: bool 
             faults.setdefault("main-unknown", main)
     for kind, pattern in (("tier", TIER_RE), ("ticket", TICKET_RE), ("commit", COMMIT_RE), ("axioms", AXIOMS_RE)):
         # Section comments may not take in what the header must leave out.
-        for _, comment in module_comments(raw):
+        for _, comment in comments:
             if hit := pattern.search(comment):
                 faults.setdefault(kind, hit[0])
     for cited in TICK_NAME_RE.findall(text):
         if is_checkable(cited, dao_only) and not names.exists(cited):
             faults.setdefault("dead-name", cited)
-    space = first_namespace(raw)
     if space is None or not namespace_fits(module, space.group(1)):
         faults["namespace"] = space.group(1) if space else ""
     return faults
@@ -228,27 +391,62 @@ def folder_cycles(imports: dict[str, list[str]]) -> dict[str, str]:
     return {f"{a} -> {b}": why for a in sorted(edges) for b, why in sorted(edges[a].items()) if reaches(b, a)}
 
 
-def survey(repo_root: Path) -> tuple[dict[str, dict[str, str]], dict[str, str]]:
+def survey(
+    repo_root: Path,
+    *,
+    preloaded: dict[Path, tuple[str, str]] | None = None,
+    preloaded_imports: dict[str, dict[int, list[str]]] | None = None,
+) -> tuple[dict[str, dict[str, str]], dict[str, str]]:
     """All faults by module, and all folder edges on a cycle."""
     formal = repo_root / "formal"
     index = LeanIndex()
     raws: dict[str, str] = {}
+    scrubbed_by_mod: dict[str, str] = {}
     imports: dict[str, list[str]] = {}
+    cache = preloaded or {}
+    imp_cache = preloaded_imports or {}
     for rank in MODULE_RANKS:
         for path in sorted([formal / "Dao" / f"{rank}.lean", *(formal / "Dao" / rank).rglob("*.lean")]):
             if not path.is_file():
                 continue
-            raw = path.read_text(encoding="utf-8")
+            cached = cache.get(path)
+            if cached is not None:
+                raw, cleaned = cached
+            else:
+                raw = path.read_text(encoding="utf-8")
+                cleaned = scrub_lean_comments_and_strings(raw)
+            rel = path.relative_to(repo_root).as_posix()
             module = ".".join(path.relative_to(formal).with_suffix("").parts)
-            index.parse_file(repo_root, path)
+            _index_scrubbed_file(index, rel, module, cleaned)
             raws[module] = raw
+            scrubbed_by_mod[module] = cleaned
             # Lean allows no import after the first module comment.
-            top = raw.split("/-!", 1)[0]
-            imports[module] = [m for line in import_lines(scrub_lean_comments_and_strings(top)).values() for m in line]
+            moddoc_idx = raw.find("/-!")
+            pre_imp = imp_cache.get(module)
+            if pre_imp is not None:
+                if moddoc_idx == -1:
+                    imports[module] = [m for line in pre_imp.values() for m in line]
+                else:
+                    moddoc_line = raw.count("\n", 0, moddoc_idx) + 1
+                    if all(ln < moddoc_line for ln in pre_imp):
+                        imports[module] = [m for line in pre_imp.values() for m in line]
+                    else:
+                        top_cleaned = scrub_lean_comments_and_strings(raw[:moddoc_idx])
+                        imports[module] = [m for line in import_lines(top_cleaned).values() for m in line]
+            elif moddoc_idx != -1:
+                top_cleaned = scrub_lean_comments_and_strings(raw[:moddoc_idx])
+                imports[module] = [m for line in import_lines(top_cleaned).values() for m in line]
+            else:
+                imports[module] = [m for line in import_lines(cleaned).values() for m in line]
     # Tests, tools and the Wen proofs may be cited; their own headers are not checked.
     for folder in ("formal/Dao/Test", "formal/Dao/Tools", "wen/proofs"):
         for path in sorted((repo_root / folder).rglob("*.lean")):
-            index.parse_file(repo_root, path)
+            cached = cache.get(path)
+            if cached is not None:
+                _, cleaned = cached
+            else:
+                cleaned = scrub_lean_comments_and_strings(path.read_text(encoding="utf-8"))
+            _index_scrubbed_file(index, path.relative_to(repo_root).as_posix(), _car_module_name(repo_root, path), cleaned)
     names = Names(index)
     needs_mathlib: dict[str, bool] = {}
 
@@ -264,7 +462,16 @@ def survey(repo_root: Path) -> tuple[dict[str, dict[str, str]], dict[str, str]]:
     for module, raw in raws.items():
         if module in index.barrels:
             continue
-        if faults := module_faults(module, index.modules[module], raw, names, dao_only=not mathlib(module)):
+        space = NAMESPACE_RE.search(scrubbed_by_mod[module])
+        if faults := module_faults(
+            module,
+            index.modules[module],
+            raw,
+            names,
+            dao_only=not mathlib(module),
+            space=space,
+            space_known=True,
+        ):
             found[module] = faults
     leaves = {m: [t for t in ts if t.startswith("Dao.")] for m, ts in imports.items() if m not in index.barrels}
     return found, folder_cycles(leaves)
@@ -338,12 +545,17 @@ def additions(old: dict, new: dict) -> list[str]:
     return errors
 
 
-def check(repo_root: Path) -> list[str]:
+def check(
+    repo_root: Path,
+    *,
+    preloaded: dict[Path, tuple[str, str]] | None = None,
+    preloaded_imports: dict[str, dict[int, list[str]]] | None = None,
+) -> list[str]:
     try:
         baseline = load_baseline(repo_root)
     except (OSError, ValueError) as exc:
         return [f"{BASELINE_REL}:1: cannot read the list of old faults: {exc}"]
-    found, cycles = survey(repo_root)
+    found, cycles = survey(repo_root, preloaded=preloaded, preloaded_imports=preloaded_imports)
     listed = baseline.get("modules", {}).keys() | found.keys()
     live = {m for m in listed if (repo_root / "formal" / (m.replace(".", "/") + ".lean")).is_file()}
     grown = {error for old in earlier_lists(repo_root) for error in additions(old, baseline)}

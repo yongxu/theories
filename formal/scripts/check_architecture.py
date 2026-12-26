@@ -7,8 +7,10 @@ Exits 0 on a clean tree, 1 with `file:line: <diagnostic>` lines on any violation
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import os
 import re
+import subprocess
 import sys
 import tomllib
 from itertools import zip_longest
@@ -93,6 +95,52 @@ ANALYSIS_ALLOWED_EXACT_IDENTS = frozenset({
 })
 WORD_TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_']*")
 CAMEL_SUBTOKEN_RE = re.compile(r"[A-Z]+(?=[A-Z][a-z]|\d|$)|[A-Z]?[a-z]+|\d+")
+_UNDERSCORE_PRIME_SPLIT_RE = re.compile(r"[_']+")
+_DECL_SCAN_RE = re.compile(
+    r"«[^»\n]*»"
+    r"|def(?![A-Za-z0-9_'])"
+    r"|theorem(?![A-Za-z0-9_'])"
+    r"|lemma(?![A-Za-z0-9_'])"
+    r"|abbrev(?![A-Za-z0-9_'])"
+    r"|structure(?![A-Za-z0-9_'])"
+    r"|inductive(?![A-Za-z0-9_'])"
+    r"|class(?![A-Za-z0-9_'])"
+    r"|opaque(?![A-Za-z0-9_'])"
+    r"|axiom(?![A-Za-z0-9_'])"
+    r"|constant(?![A-Za-z0-9_'])"
+    r"|instance(?![A-Za-z0-9_'])"
+)
+
+
+def _fast_import_lines(scrubbed: str) -> dict[int, list[str]]:
+    """Exact equivalent to `import_lines(scrubbed)` that avoids scanning past the last `import`."""
+    last = scrubbed.rfind("import")
+    if last == -1:
+        return {}
+    n = len(scrubbed)
+    pos = last + 6
+    while pos < n and scrubbed[pos].isspace():
+        pos += 1
+    if scrubbed[pos:pos + 3] == "all" and (
+        pos + 3 == n or scrubbed[pos + 3].isspace() or scrubbed[pos + 3] == "«"
+    ):
+        pos += 3
+        while pos < n and scrubbed[pos].isspace():
+            pos += 1
+    # Consume one dotted module name (including guillemet segments).
+    while pos < n:
+        ch = scrubbed[pos]
+        if ch == "«":
+            end = scrubbed.find("»", pos + 1)
+            if end == -1:
+                pos = n
+                break
+            pos = end + 1
+        elif ch.isspace():
+            break
+        else:
+            pos += 1
+    return import_lines(scrubbed[:pos])
 
 
 def split_ident_subtokens(ident: str) -> list[str]:
@@ -100,7 +148,7 @@ def split_ident_subtokens(ident: str) -> list[str]:
     if ident in ANALYSIS_ALLOWED_EXACT_IDENTS:
         return []
     subtokens: list[str] = []
-    for part in re.split(r"[_']+", ident):
+    for part in _UNDERSCORE_PRIME_SPLIT_RE.split(ident):
         if not part:
             continue
         for seg in CAMEL_SUBTOKEN_RE.findall(part):
@@ -108,111 +156,144 @@ def split_ident_subtokens(ident: str) -> list[str]:
     return subtokens
 
 
+@lru_cache(maxsize=None)
+def _first_forbidden_analysis_term(ident: str) -> str | None:
+    for subtok in split_ident_subtokens(ident):
+        if subtok in ANALYSIS_FORBIDDEN_DOMAIN_TERMS:
+            return subtok
+    return None
+
+
 def strip_lean_attributes(scrubbed: str) -> str:
     """Replace `@[...]` attribute blocks (with nested brackets) by spaces, preserving newlines."""
+    start = scrubbed.find("@[")
+    if start == -1:
+        return scrubbed
     out: list[str] = []
     n = len(scrubbed)
-    i = 0
-    attr_depth = 0
-
-    while i < n:
-        ch = scrubbed[i]
-        nxt = scrubbed[i + 1] if i + 1 < n else ""
-
-        if attr_depth > 0:
+    pos = 0
+    while start != -1:
+        out.append(scrubbed[pos:start])
+        i = start + 2
+        attr_depth = 1
+        while i < n and attr_depth > 0:
+            ch = scrubbed[i]
             if ch == "[":
                 attr_depth += 1
-                out.append(" ")
             elif ch == "]":
                 attr_depth -= 1
-                out.append(" ")
-            elif ch == "\n":
-                out.append("\n")
-            else:
-                out.append(" ")
             i += 1
-            continue
-
-        if ch == "@" and nxt == "[":
-            attr_depth = 1
-            out.append("  ")
-            i += 2
-            continue
-
-        out.append(ch)
-        i += 1
-
+        block = scrubbed[start:i]
+        if "\n" in block:
+            out.append("\n".join(" " * len(part) for part in block.split("\n")))
+        else:
+            out.append(" " * len(block))
+        pos = i
+        start = scrubbed.find("@[", pos)
+    if pos < n:
+        out.append(scrubbed[pos:])
     return "".join(out)
+
+
+def _read_next_word_token(text: str, pos: int, n: int) -> tuple[str, int, int] | None:
+    """Skip whitespace from `pos`; if next token is WORD, return `(val, start, end)`."""
+    while pos < n and text[pos].isspace():
+        pos += 1
+    if pos >= n:
+        return None
+    ch = text[pos]
+    if ch == "«":
+        end = text.find("»", pos + 1)
+        if end != -1 and "\n" not in text[pos + 1:end]:
+            return text[pos + 1:end], pos, end + 1
+        return None
+    if ch.isalpha() or ch == "_":
+        j = pos + 1
+        while j < n and (text[j].isalnum() or text[j] in ("_", "'")):
+            j += 1
+        return text[pos:j], pos, j
+    return None
 
 
 def scan_declarations(scrubbed: str) -> list[tuple[int, str]]:
     """Return `(line_no, decl_name)` for declarations in comment/string-scrubbed Lean source."""
     text = strip_lean_attributes(scrubbed)
-    tokens: list[tuple[str, str, int]] = []
     n = len(text)
-    i = 0
-    line = 1
-
-    while i < n:
-        ch = text[i]
-        if ch == "\n":
-            line += 1
-            i += 1
-            continue
-        if ch.isspace():
-            i += 1
-            continue
-        if ch == ".":
-            tokens.append(("DOT", ".", line))
-            i += 1
-            continue
-        if ch == "«":
-            end = text.find("»", i + 1)
-            if end != -1 and "\n" not in text[i + 1:end]:
-                tokens.append(("WORD", text[i + 1:end], line))
-                i = end + 1
-                continue
-        if ch.isalpha() or ch == "_":
-            j = i + 1
-            while j < n and (text[j].isalnum() or text[j] in ("_", "'")):
-                j += 1
-            tokens.append(("WORD", text[i:j], line))
-            i = j
-            continue
-        tokens.append(("PUNCT", ch, line))
-        i += 1
-
     decls: list[tuple[int, str]] = []
-    idx = 0
-    m = len(tokens)
-    while idx < m:
-        kind, val, tok_line = tokens[idx]
-        prev_kind = tokens[idx - 1][0] if idx > 0 else ""
+    search_pos = 0
+    line_pos = 0
+    line_no = 1
 
-        if kind == "WORD" and prev_kind != "DOT":
-            if val in DECL_KEYWORDS:
-                if idx + 1 < m and tokens[idx + 1][0] == "WORD":
-                    parts = [tokens[idx + 1][1]]
-                    k = idx + 2
-                    while k + 1 < m and tokens[k][0] == "DOT" and tokens[k + 1][0] == "WORD":
-                        parts.append(tokens[k + 1][1])
-                        k += 2
-                    decls.append((tokens[idx + 1][2], ".".join(parts)))
-                    idx = k
+    def line_at(idx: int) -> int:
+        nonlocal line_pos, line_no
+        if idx > line_pos:
+            line_no += text.count("\n", line_pos, idx)
+            line_pos = idx
+        return line_no
+
+    while search_pos < n:
+        m = _DECL_SCAN_RE.search(text, search_pos)
+        if m is None:
+            break
+        start, end = m.start(), m.end()
+        raw = m.group(0)
+        if raw.startswith("«"):
+            val = raw[1:-1]
+            if val not in DECL_KEYWORDS and val != "instance":
+                search_pos = end
+                continue
+        else:
+            val = raw
+            # Check right boundary for non-ASCII alphanumeric continuations (ASCII checked by regex)
+            if end < n and (text[end].isalnum() or text[end] in ("_", "'")):
+                search_pos = end
+                continue
+            # Check left boundary: start begins a fresh WORD iff no preceding contiguous
+            # word-continuation run contains an alpha or '_' character.
+            if start > 0 and (text[start - 1].isalnum() or text[start - 1] in ("_", "'")):
+                k = start - 1
+                in_word = False
+                while k >= 0 and (text[k].isalnum() or text[k] in ("_", "'")):
+                    if text[k].isalpha() or text[k] == "_":
+                        in_word = True
+                        break
+                    k -= 1
+                if in_word:
+                    search_pos = end
                     continue
-            elif val == "instance":
-                if idx + 1 < m and tokens[idx + 1][0] == "WORD":
-                    nxt_val = tokens[idx + 1][1]
-                    if nxt_val not in ("where", "by"):
-                        parts = [nxt_val]
-                        k = idx + 2
-                        while k + 1 < m and tokens[k][0] == "DOT" and tokens[k + 1][0] == "WORD":
-                            parts.append(tokens[k + 1][1])
-                            k += 2
-                        decls.append((tokens[idx + 1][2], ".".join(parts)))
-                        idx = k
-                        continue
-        idx += 1
+
+        # Previous non-whitespace token must not be DOT
+        p = start - 1
+        while p >= 0 and text[p].isspace():
+            p -= 1
+        if p >= 0 and text[p] == ".":
+            search_pos = end
+            continue
+
+        nxt = _read_next_word_token(text, end, n)
+        if nxt is None:
+            search_pos = end
+            continue
+        nxt_val, nxt_start, cur = nxt
+        if val == "instance" and nxt_val in ("where", "by"):
+            search_pos = end
+            continue
+
+        parts = [nxt_val]
+        while True:
+            dot_pos = cur
+            while dot_pos < n and text[dot_pos].isspace():
+                dot_pos += 1
+            if dot_pos >= n or text[dot_pos] != ".":
+                break
+            after_dot = _read_next_word_token(text, dot_pos + 1, n)
+            if after_dot is None:
+                break
+            parts.append(after_dot[0])
+            cur = after_dot[2]
+
+        decls.append((line_at(nxt_start), ".".join(parts)))
+        search_pos = cur
 
     return decls
 
@@ -356,13 +437,22 @@ def invokes_audit(code: str) -> bool:
     return re.search(r"^run_cmd\s+Dao\.Test\.Audit\.audit\s+policy\s*$", code, re.M) is not None
 
 
-def check_policy_spec(axioms_path: Path, expected: str, errors: list[str]) -> None:
+def check_policy_spec(
+    axioms_path: Path,
+    expected: str,
+    errors: list[str],
+    *,
+    preloaded: tuple[str, str] | None = None,
+) -> None:
     path = "formal/Dao/Test/Axioms.lean"
-    if not axioms_path.is_file():
-        errors.append(f"{path}:1: missing Axioms.lean")
-        return
-
-    text = axioms_path.read_text(encoding="utf-8", errors="replace")
+    if preloaded is not None:
+        text, active = preloaded
+    else:
+        if not axioms_path.is_file():
+            errors.append(f"{path}:1: missing Axioms.lean")
+            return
+        text = axioms_path.read_text(encoding="utf-8", errors="replace")
+        active = scrub_lean_comments_and_strings(text)
     lines = text.split("\n")
     begin = [i for i, line in enumerate(lines) if re.match(r"\s*-- BEGIN POLICY_SPEC\b", line)]
     end = [i for i, line in enumerate(lines) if re.match(r"\s*-- END POLICY_SPEC\b", line)]
@@ -372,7 +462,6 @@ def check_policy_spec(axioms_path: Path, expected: str, errors: list[str]) -> No
 
     start = begin[0] + 1
     # An exact copy inside an enclosing block comment or string is still inert.
-    active = scrub_lean_comments_and_strings(text)
     if active.split("\n")[start] != expected.split("\n", 1)[0]:
         errors.append(f"{path}:{start + 1}: expected active PolicySpec definition")
         return
@@ -742,6 +831,9 @@ def check_minimal_prelude_core(
     layers: dict,
     disk_rank_mods: dict[str, str],
     errors: list[str],
+    *,
+    preloaded_scrubbed: dict[str, str] | None = None,
+    preloaded_imports: dict[str, dict[int, list[str]]] | None = None,
 ) -> None:
     """Enforce that every module in [policy].minimal_prelude_modules starts with `prelude`
     and imports only [policy].minimal_prelude_allowed_init and modules in the same set."""
@@ -775,13 +867,20 @@ def check_minimal_prelude_core(
             )
             continue
         rel_path = disk_rank_mods[mod]
-        src_path = repo_root / rel_path
-        scrubbed = scrub_lean_comments_and_strings(src_path.read_text(encoding="utf-8"))
+        scrubbed = preloaded_scrubbed.get(mod) if preloaded_scrubbed is not None else None
+        if scrubbed is None:
+            src_path = repo_root / rel_path
+            scrubbed = scrub_lean_comments_and_strings(src_path.read_text(encoding="utf-8"))
         if not PRELUDE_HEADER_RE.match(scrubbed):
             errors.append(
                 f"{rel_path}:1: minimal-prelude module '{mod}' must begin with `prelude`"
             )
-        for lineno, imps in sorted(import_lines(scrubbed).items()):
+        mod_imports = (
+            preloaded_imports.get(mod)
+            if preloaded_imports is not None and mod in preloaded_imports
+            else import_lines(scrubbed)
+        )
+        for lineno, imps in sorted(mod_imports.items()):
             for imp in imps:
                 if imp.startswith("Dao."):
                     if imp not in allowed_mods:
@@ -857,306 +956,369 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
 
     all_rank_prefixes = list(prefix_to_rank.keys())
 
-    # 1. THEWAY.md 0-anchor firewall check & Phase >= 3 formal/README.md wave-code ban
-    check_theway(repo_root, errors)
-    check_readme(formal_dir, phase, errors)
+    # Start independent read-only index + count-marker check in a separate process (no GIL contention).
+    run_headers = bool(layers.get("headers", {}).get("check", False))
+    run_index = bool(check_index and expected_policy is not None)
+    check_headers = None
+    if run_headers:
+        import check_headers as _ch  # noqa: E402
+        check_headers = _ch
 
-    dao_dir = formal_dir / "Dao"
-
-    # 2. Phase 1 zero-stub check (Rank >= 1 directories must not exist or contain .lean files)
-    if phase == 1 and dao_dir.exists():
-        for entry in ranks_cfg:
-            if int(entry["rank"]) >= 1:
-                for p in entry.get("prefixes", []):
-                    stub_path = formal_dir / Path(*p.split("."))
-                    if stub_path.exists():
-                        rel = stub_path.relative_to(repo_root)
-                        errors.append(
-                            f"{rel}:1: Phase 1 zero-stub violation: non-Core directory '{rel}' must not exist yet"
-                        )
-
-    # 3. Walk all .lean files under formal/Dao/ (skipping .lake)
-    lean_files: list[Path] = []
-    if dao_dir.exists():
-        for dirpath, dirnames, filenames in os.walk(dao_dir):
-            dirnames[:] = sorted(d for d in dirnames if d != ".lake")
-            for fname in sorted(filenames):
-                if fname.endswith(".lean"):
-                    lean_files.append(Path(dirpath) / fname)
-
-    all_adj: dict[str, list[tuple[str, str, int]]] = {}
-    disk_rank_mods: dict[str, str] = {}
-    rank_zero: set[str] = set()
-
-    for lean_file in lean_files:
-        rel_path = lean_file.relative_to(repo_root).as_posix()
-        mod_name = module_name_from_path(formal_dir, lean_file)
-        is_zero_axiom_mod = is_zero_axiom_module(mod_name)
-        is_quarantined_mod = mod_name in quarantined_modules
-
-        # Banned wave module path segments
-        for seg in mod_name.split("."):
-            if WAVE_SEGMENT_RE.search(seg):
-                errors.append(
-                    f"{rel_path}:1: banned wave module segment '{seg}' in module '{mod_name}'"
-                )
-
-        # Classify importer module
-        is_test = match_prefix(mod_name, test_prefixes) is not None
-        is_tool = match_prefix(mod_name, tools_prefixes) is not None
-        matched_rank_prefix = match_prefix(mod_name, all_rank_prefixes)
-        importer_rank: int | None = (
-            prefix_to_rank[matched_rank_prefix] if matched_rank_prefix is not None else None
+    index_proc: subprocess.Popen[str] | None = None
+    sync_script = SCRIPTS_DIR / "sync_formal_docs.py"
+    if run_index and sync_script.is_file():
+        index_proc = subprocess.Popen(
+            [sys.executable, "-B", "-O", str(sync_script), "--check", "--root", str(repo_root)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
         )
 
-        if not is_test and not is_tool and importer_rank is None:
-            errors.append(
-                f"{rel_path}:1: module '{mod_name}' is outside configured rank, test, and tools prefixes in formal/layers.toml"
-            )
-        if importer_rank is not None and not is_test and not is_tool:
-            disk_rank_mods[mod_name] = rel_path
-            if importer_rank == 0:
-                rank_zero.add(mod_name)
+    try:
+        # 1. THEWAY.md 0-anchor firewall check & Phase >= 3 formal/README.md wave-code ban
+        check_theway(repo_root, errors)
+        check_readme(formal_dir, phase, errors)
 
-        all_adj.setdefault(mod_name, [])
+        dao_dir = formal_dir / "Dao"
 
-        raw_text = lean_file.read_text(encoding="utf-8", errors="replace")
-        scrubbed = scrub_lean_comments_and_strings(raw_text)
+        # 2. Phase 1 zero-stub check (Rank >= 1 directories must not exist or contain .lean files)
+        if phase == 1 and dao_dir.exists():
+            for entry in ranks_cfg:
+                if int(entry["rank"]) >= 1:
+                    for p in entry.get("prefixes", []):
+                        stub_path = formal_dir / Path(*p.split("."))
+                        if stub_path.exists():
+                            rel = stub_path.relative_to(repo_root)
+                            errors.append(
+                                f"{rel}:1: Phase 1 zero-stub violation: non-Core directory '{rel}' must not exist yet"
+                            )
 
-        # Retracted modules must never be classified as 'spine' in formal/layers.toml.
+        # 3. Walk all .lean files under formal/Dao/ (skipping .lake)
+        lean_files: list[Path] = []
+        if dao_dir.exists():
+            for dirpath, dirnames, filenames in os.walk(dao_dir):
+                dirnames[:] = sorted(d for d in dirnames if d != ".lake")
+                for fname in sorted(filenames):
+                    if fname.endswith(".lean"):
+                        lean_files.append(Path(dirpath) / fname)
+
+        all_adj: dict[str, list[tuple[str, str, int]]] = {}
+        disk_rank_mods: dict[str, str] = {}
+        rank_zero: set[str] = set()
+        preloaded_files: dict[Path, tuple[str, str]] = {}
+        scrubbed_by_mod: dict[str, str] = {}
+        imports_by_mod: dict[str, dict[int, list[str]]] = {}
         raw_tiers = policy.get("prefix_tiers", {})
-        if isinstance(raw_tiers, dict) and importer_rank is not None and not is_test and not is_tool:
-            status_tag = scan_status_header(raw_text)
-            if status_tag == "retracted":
-                tier_key = match_prefix(mod_name, list(raw_tiers.keys()))
-                tier_val = raw_tiers.get(tier_key) if tier_key is not None else None
-                if tier_val == "spine":
+        raw_tier_keys = list(raw_tiers.keys()) if isinstance(raw_tiers, dict) else []
+
+        for lean_file in lean_files:
+            rel_path = lean_file.relative_to(repo_root).as_posix()
+            mod_name = module_name_from_path(formal_dir, lean_file)
+            is_zero_axiom_mod = is_zero_axiom_module(mod_name)
+            is_quarantined_mod = mod_name in quarantined_modules
+
+            # Banned wave module path segments
+            for seg in mod_name.split("."):
+                if WAVE_SEGMENT_RE.search(seg):
                     errors.append(
-                        f"{rel_path}:1: module '{mod_name}' has STATUS RETRACTED header and "
-                        "must not be classified as 'spine' in formal/layers.toml"
+                        f"{rel_path}:1: banned wave module segment '{seg}' in module '{mod_name}'"
                     )
 
-        # Parse and validate imports
-        imports_by_line = import_lines(scrubbed)
-        for lineno, imports in imports_by_line.items():
-            for imp in imports:
-                top = imp.split(".")[0]
+            # Classify importer module
+            is_test = match_prefix(mod_name, test_prefixes) is not None
+            is_tool = match_prefix(mod_name, tools_prefixes) is not None
+            matched_rank_prefix = match_prefix(mod_name, all_rank_prefixes)
+            importer_rank: int | None = (
+                prefix_to_rank[matched_rank_prefix] if matched_rank_prefix is not None else None
+            )
 
-                if top not in ALLOWED_TOP_PREFIXES:
-                    errors.append(
-                        f"{rel_path}:{lineno}: forbidden non-Dao import '{imp}' "
-                        "(only Init, Dao, Mathlib [in non-init_only ranks/Test/Tools], and strictly scoped Lean are allowed)"
-                    )
-                    continue
+            if not is_test and not is_tool and importer_rank is None:
+                errors.append(
+                    f"{rel_path}:1: module '{mod_name}' is outside configured rank, test, and tools prefixes in formal/layers.toml"
+                )
+            if importer_rank is not None and not is_test and not is_tool:
+                disk_rank_mods[mod_name] = rel_path
+                if importer_rank == 0:
+                    rank_zero.add(mod_name)
 
-                if top == "Mathlib":
+            all_adj.setdefault(mod_name, [])
+
+            raw_text = lean_file.read_text(encoding="utf-8", errors="replace")
+            scrubbed = scrub_lean_comments_and_strings(raw_text)
+            preloaded_files[lean_file] = (raw_text, scrubbed)
+            scrubbed_by_mod[mod_name] = scrubbed
+
+            # Retracted modules must never be classified as 'spine' in formal/layers.toml.
+            if isinstance(raw_tiers, dict) and importer_rank is not None and not is_test and not is_tool:
+                status_tag = scan_status_header(raw_text)
+                if status_tag == "retracted":
+                    tier_key = match_prefix(mod_name, raw_tier_keys)
+                    tier_val = raw_tiers.get(tier_key) if tier_key is not None else None
+                    if tier_val == "spine":
+                        errors.append(
+                            f"{rel_path}:1: module '{mod_name}' has STATUS RETRACTED header and "
+                            "must not be classified as 'spine' in formal/layers.toml"
+                        )
+
+            # Parse and validate imports
+            imports_by_line = _fast_import_lines(scrubbed)
+            imports_by_mod[mod_name] = imports_by_line
+            for lineno, imports in imports_by_line.items():
+                for imp in imports:
+                    top = imp.split(".")[0]
+
+                    if top not in ALLOWED_TOP_PREFIXES:
+                        errors.append(
+                            f"{rel_path}:{lineno}: forbidden non-Dao import '{imp}' "
+                            "(only Init, Dao, Mathlib [in non-init_only ranks/Test/Tools], and strictly scoped Lean are allowed)"
+                        )
+                        continue
+
+                    if top == "Mathlib":
+                        if is_test or is_tool:
+                            continue
+                        if importer_rank is None:
+                            continue
+                        if rank_init_only.get(importer_rank, True):
+                            errors.append(
+                                f"{rel_path}:{lineno}: forbidden Mathlib import '{imp}' in init_only rank {importer_rank} "
+                                f"module '{mod_name}' (only Init, Dao.Core.*, and strictly scoped Lean are allowed)"
+                            )
+                        elif is_zero_axiom_mod:
+                            errors.append(
+                                f"{rel_path}:{lineno}: forbidden Mathlib import '{imp}' in zero-axiom module '{mod_name}' "
+                                "(only Init, Dao.Core.*, and <= rank zero-axiom modules are allowed)"
+                            )
+                        continue
+
+                    if top == "Lean":
+                        if is_zero_axiom_mod or not (
+                            is_test or (is_tool and tools_allow_lean) or mod_name in allow_lean_in
+                        ):
+                            errors.append(
+                                f"{rel_path}:{lineno}: forbidden 'Lean' import '{imp}' in '{mod_name}' "
+                                f"(allowed only in {sorted(allow_lean_in)}, Dao.Test.*, and Dao.Tools.*)"
+                            )
+                        continue
+
+                    if top == "Init":
+                        continue
+
+                    # top == "Dao"
+                    imp_is_test = match_prefix(imp, test_prefixes) is not None
+                    imp_is_tool = match_prefix(imp, tools_prefixes) is not None
+                    imp_prefix = match_prefix(imp, all_rank_prefixes)
+                    imp_rank = prefix_to_rank[imp_prefix] if imp_prefix is not None else None
+
+                    all_adj.setdefault(mod_name, []).append((imp, rel_path, lineno))
+
                     if is_test or is_tool:
                         continue
-                    if importer_rank is None:
+
+                    if imp_is_test:
+                        errors.append(
+                            f"{rel_path}:{lineno}: non-test module '{mod_name}' cannot import test module '{imp}'"
+                        )
                         continue
-                    if rank_init_only.get(importer_rank, True):
+
+                    if imp_is_tool and tools_forbid_from_ranks:
                         errors.append(
-                            f"{rel_path}:{lineno}: forbidden Mathlib import '{imp}' in init_only rank {importer_rank} "
-                            f"module '{mod_name}' (only Init, Dao.Core.*, and strictly scoped Lean are allowed)"
+                            f"{rel_path}:{lineno}: rank module '{mod_name}' cannot import tool module '{imp}'"
                         )
-                    elif is_zero_axiom_mod:
+                        continue
+
+                    if imp in quarantined_modules and not is_quarantined_mod:
                         errors.append(
-                            f"{rel_path}:{lineno}: forbidden Mathlib import '{imp}' in zero-axiom module '{mod_name}' "
-                            "(only Init, Dao.Core.*, and <= rank zero-axiom modules are allowed)"
+                            f"{rel_path}:{lineno}: Tier 1/2 module '{mod_name}' cannot import "
+                            f"Tier 3 quarantined module '{imp}'"
                         )
-                    continue
+                        continue
 
-                if top == "Lean":
-                    if is_zero_axiom_mod or not (
-                        is_test or (is_tool and tools_allow_lean) or mod_name in allow_lean_in
-                    ):
+                    if imp_rank is None:
                         errors.append(
-                            f"{rel_path}:{lineno}: forbidden 'Lean' import '{imp}' in '{mod_name}' "
-                            f"(allowed only in {sorted(allow_lean_in)}, Dao.Test.*, and Dao.Tools.*)"
+                            f"{rel_path}:{lineno}: module '{mod_name}' imports unclassified Dao module '{imp}'"
                         )
-                    continue
+                        continue
 
-                if top == "Init":
-                    continue
-
-                # top == "Dao"
-                imp_is_test = match_prefix(imp, test_prefixes) is not None
-                imp_is_tool = match_prefix(imp, tools_prefixes) is not None
-                imp_prefix = match_prefix(imp, all_rank_prefixes)
-                imp_rank = prefix_to_rank[imp_prefix] if imp_prefix is not None else None
-
-                all_adj.setdefault(mod_name, []).append((imp, rel_path, lineno))
-
-                if is_test or is_tool:
-                    continue
-
-                if imp_is_test:
-                    errors.append(
-                        f"{rel_path}:{lineno}: non-test module '{mod_name}' cannot import test module '{imp}'"
-                    )
-                    continue
-
-                if imp_is_tool and tools_forbid_from_ranks:
-                    errors.append(
-                        f"{rel_path}:{lineno}: rank module '{mod_name}' cannot import tool module '{imp}'"
-                    )
-                    continue
-
-                if imp in quarantined_modules and not is_quarantined_mod:
-                    errors.append(
-                        f"{rel_path}:{lineno}: Tier 1/2 module '{mod_name}' cannot import "
-                        f"Tier 3 quarantined module '{imp}'"
-                    )
-                    continue
-
-                if imp_rank is None:
-                    errors.append(
-                        f"{rel_path}:{lineno}: module '{mod_name}' imports unclassified Dao module '{imp}'"
-                    )
-                    continue
-
-                if importer_rank == 0:
-                    if imp_rank != 0:
-                        errors.append(
-                            f"{rel_path}:{lineno}: Rank 0 Core module '{mod_name}' cannot import '{imp}' "
-                            f"(rank {imp_rank}); only Init, Dao.Core.*, and Lean in Dao.Core.Meta are allowed"
-                        )
-                elif importer_rank is not None:
-                    if imp_rank > importer_rank:
-                        errors.append(
-                            f"{rel_path}:{lineno}: rank violation: '{mod_name}' (rank {importer_rank}) "
-                            f"cannot import '{imp}' (rank {imp_rank})"
-                        )
-                    else:
-                        if is_zero_axiom_mod:
-                            if not (imp_rank == 0 or (is_zero_axiom_module(imp) and imp_rank <= importer_rank)):
-                                errors.append(
-                                    f"{rel_path}:{lineno}: zero-axiom module '{mod_name}' cannot import '{imp}' "
-                                    "(only Init, Dao.Core.*, and <= rank zero-axiom modules are allowed)"
-                                )
-                        if importer_rank == 2 and imp_rank == 2:
-                            rank2_cfg = rank_cfg_by_num.get(2, {})
-                            if rank2_cfg.get("forbid_cross_import_unless_bridge", False):
-                                if imp_prefix != matched_rank_prefix:
-                                    has_bridge = any(
-                                        imp.endswith("." + suf) for suf in bridge_suffixes
+                    if importer_rank == 0:
+                        if imp_rank != 0:
+                            errors.append(
+                                f"{rel_path}:{lineno}: Rank 0 Core module '{mod_name}' cannot import '{imp}' "
+                                f"(rank {imp_rank}); only Init, Dao.Core.*, and Lean in Dao.Core.Meta are allowed"
+                            )
+                    elif importer_rank is not None:
+                        if imp_rank > importer_rank:
+                            errors.append(
+                                f"{rel_path}:{lineno}: rank violation: '{mod_name}' (rank {importer_rank}) "
+                                f"cannot import '{imp}' (rank {imp_rank})"
+                            )
+                        else:
+                            if is_zero_axiom_mod:
+                                if not (imp_rank == 0 or (is_zero_axiom_module(imp) and imp_rank <= importer_rank)):
+                                    errors.append(
+                                        f"{rel_path}:{lineno}: zero-axiom module '{mod_name}' cannot import '{imp}' "
+                                        "(only Init, Dao.Core.*, and <= rank zero-axiom modules are allowed)"
                                     )
-                                    if not has_bridge:
-                                        errors.append(
-                                            f"{rel_path}:{lineno}: cross-domain Rank 2 import '{imp}' from "
-                                            f"'{mod_name}' requires one-way bridge suffix {bridge_suffixes}"
+                            if importer_rank == 2 and imp_rank == 2:
+                                rank2_cfg = rank_cfg_by_num.get(2, {})
+                                if rank2_cfg.get("forbid_cross_import_unless_bridge", False):
+                                    if imp_prefix != matched_rank_prefix:
+                                        has_bridge = any(
+                                            imp.endswith("." + suf) for suf in bridge_suffixes
                                         )
-                        if importer_rank == 3 and imp_rank == 2:
-                            is_importer_bridge = any(
-                                mod_name.endswith("." + suf) for suf in bridge_suffixes
-                            )
-                            if not (is_importer_bridge or mod_name == matched_rank_prefix):
-                                errors.append(
-                                    f"{rel_path}:{lineno}: Rank 3 module '{mod_name}' cannot import Rank 2 module '{imp}' "
-                                    f"(only barrel '{matched_rank_prefix}' or bridge suffixes {bridge_suffixes} may import Rank 2)"
-                                )
-                        if importer_rank == 3 and imp_rank == 3:
-                            is_imp_bridge = any(
-                                imp.endswith("." + suf) for suf in bridge_suffixes
-                            )
-                            if is_imp_bridge:
+                                        if not has_bridge:
+                                            errors.append(
+                                                f"{rel_path}:{lineno}: cross-domain Rank 2 import '{imp}' from "
+                                                f"'{mod_name}' requires one-way bridge suffix {bridge_suffixes}"
+                                            )
+                            if importer_rank == 3 and imp_rank == 2:
                                 is_importer_bridge = any(
                                     mod_name.endswith("." + suf) for suf in bridge_suffixes
                                 )
-                                if not (mod_name == matched_rank_prefix or is_importer_bridge):
+                                if not (is_importer_bridge or mod_name == matched_rank_prefix):
                                     errors.append(
-                                        f"{rel_path}:{lineno}: non-bridge Rank 3 module '{mod_name}' cannot import Rank 3 "
-                                        f"bridge module '{imp}' (prevents transitive Rank 2 leakage)"
+                                        f"{rel_path}:{lineno}: Rank 3 module '{mod_name}' cannot import Rank 2 module '{imp}' "
+                                        f"(only barrel '{matched_rank_prefix}' or bridge suffixes {bridge_suffixes} may import Rank 2)"
                                     )
+                            if importer_rank == 3 and imp_rank == 3:
+                                is_imp_bridge = any(
+                                    imp.endswith("." + suf) for suf in bridge_suffixes
+                                )
+                                if is_imp_bridge:
+                                    is_importer_bridge = any(
+                                        mod_name.endswith("." + suf) for suf in bridge_suffixes
+                                    )
+                                    if not (mod_name == matched_rank_prefix or is_importer_bridge):
+                                        errors.append(
+                                            f"{rel_path}:{lineno}: non-bridge Rank 3 module '{mod_name}' cannot import Rank 3 "
+                                            f"bridge module '{imp}' (prevents transitive Rank 2 leakage)"
+                                        )
 
-        # Banned session declaration prefixes
-        for decl_line, decl_name in scan_declarations(scrubbed):
-            for seg in decl_name.split("."):
-                if SESSION_PREFIX_RE.match(seg):
-                    errors.append(
-                        f"{rel_path}:{decl_line}: banned session-style declaration prefix in '{decl_name}' "
-                        "(use camelCase/PascalCase without short snake_case prefixes)"
-                    )
-                    break
+            # Banned session declaration prefixes
+            for decl_line, decl_name in scan_declarations(scrubbed):
+                for seg in decl_name.split("."):
+                    if SESSION_PREFIX_RE.match(seg):
+                        errors.append(
+                            f"{rel_path}:{decl_line}: banned session-style declaration prefix in '{decl_name}' "
+                            "(use camelCase/PascalCase without short snake_case prefixes)"
+                        )
+                        break
 
-        # Purity check across ALL Dao.* modules + Repr check on Core and zero_axiom_modules
-        is_core_file = (
-            lean_file == (dao_dir / "Core.lean")
-            or (dao_dir / "Core") in lean_file.parents
-        )
-        is_analysis_file = (
-            lean_file == (dao_dir / "Analysis.lean")
-            or (dao_dir / "Analysis") in lean_file.parents
-        )
-        label = "Core" if is_core_file else ("Analysis" if is_analysis_file else "Dao")
-        for lineno, line in enumerate(scrubbed.splitlines(), start=1):
-            for match in CORE_FORBIDDEN_RE.finditer(line):
-                errors.append(
-                    f"{rel_path}:{lineno}: forbidden {label} token '{match.group(1)}'"
-                )
-            if (is_core_file or is_zero_axiom_mod) and CORE_REPR_RE.search(line):
-                scope = "Core" if is_core_file else f"zero-axiom module '{mod_name}'"
-                errors.append(
-                    f"{rel_path}:{lineno}: forbidden 'deriving Repr' in {scope} "
-                    "(leaks propext; use BEq/DecidableEq)"
-                )
-
-        # Domain-free hygiene check for Dao.Analysis* (identifiers, types, fields, comments/docstrings)
-        if is_analysis_file:
-            raw_lines = raw_text.splitlines()
-            for lineno, raw_line in enumerate(raw_lines, start=1):
-                if lineno in imports_by_line:
-                    continue
-                for tok_match in WORD_TOKEN_RE.finditer(raw_line):
-                    ident = tok_match.group(0)
-                    for subtok in split_ident_subtokens(ident):
-                        if subtok in ANALYSIS_FORBIDDEN_DOMAIN_TERMS:
+            # Purity check across ALL Dao.* modules + Repr check on Core and zero_axiom_modules
+            is_core_file = (
+                lean_file == (dao_dir / "Core.lean")
+                or (dao_dir / "Core") in lean_file.parents
+            )
+            is_analysis_file = (
+                lean_file == (dao_dir / "Analysis.lean")
+                or (dao_dir / "Analysis") in lean_file.parents
+            )
+            label = "Core" if is_core_file else ("Analysis" if is_analysis_file else "Dao")
+            check_repr = is_core_file or is_zero_axiom_mod
+            maybe_forbidden = (
+                "sorry" in scrubbed
+                or "admit" in scrubbed
+                or "axiom" in scrubbed
+                or "native_decide" in scrubbed
+                or "unsafe" in scrubbed
+            )
+            maybe_repr = check_repr and ("Repr" in scrubbed) and ("deriving" in scrubbed)
+            if (maybe_forbidden and CORE_FORBIDDEN_RE.search(scrubbed)) or (
+                maybe_repr and CORE_REPR_RE.search(scrubbed)
+            ):
+                for lineno, line in enumerate(scrubbed.splitlines(), start=1):
+                    if maybe_forbidden:
+                        for match in CORE_FORBIDDEN_RE.finditer(line):
                             errors.append(
-                                f"{rel_path}:{lineno}: forbidden domain-noun term '{subtok}' in '{ident}' "
+                                f"{rel_path}:{lineno}: forbidden {label} token '{match.group(1)}'"
+                            )
+                    if maybe_repr and CORE_REPR_RE.search(line):
+                        scope = "Core" if is_core_file else f"zero-axiom module '{mod_name}'"
+                        errors.append(
+                            f"{rel_path}:{lineno}: forbidden 'deriving Repr' in {scope} "
+                            "(leaks propext; use BEq/DecidableEq)"
+                        )
+
+            # Domain-free hygiene check for Dao.Analysis* (identifiers, types, fields, comments/docstrings)
+            if is_analysis_file:
+                raw_lines = raw_text.splitlines()
+                for lineno, raw_line in enumerate(raw_lines, start=1):
+                    if lineno in imports_by_line:
+                        continue
+                    for tok_match in WORD_TOKEN_RE.finditer(raw_line):
+                        ident = tok_match.group(0)
+                        bad_subtok = _first_forbidden_analysis_term(ident)
+                        if bad_subtok is not None:
+                            errors.append(
+                                f"{rel_path}:{lineno}: forbidden domain-noun term '{bad_subtok}' in '{ident}' "
                                 "(Dao.Analysis must remain domain-free)"
                             )
-                            break
 
-    # 4. Acyclic Dao.* DAG check
-    cycle_info = find_module_cycle(all_adj)
-    if cycle_info is not None:
-        cycle_path, rel_path, lineno = cycle_info
-        errors.append(
-            f"{rel_path}:{lineno}: cyclic import in Dao: {' -> '.join(cycle_path)}"
-        )
-
-    # 5. 3-way config parity (layers.toml <-> core-isolated <-> Axioms.lean <-> lakefile.toml)
-    #    + disk-to-barrel lock
-    if expected_policy is not None:
-        # Parity check 1: formal/layers.toml <-> formal/Dao/Test/Axioms.lean PolicySpec
-        check_policy_spec(axioms_path, expected_policy, errors)
-        check_parity_and_barrels(formal_dir, layers, all_adj, disk_rank_mods, rank_zero, errors)
-        check_analysis_connectivity(layers, all_adj, disk_rank_mods, errors)
-        check_minimal_prelude_core(repo_root, layers, disk_rank_mods, errors)
-
-    # Module headers: a title in words, a main theorem that exists, a namespace that fits the path
-    if layers.get("headers", {}).get("check", False):
-        import check_headers  # noqa: E402
-
-        errors.extend(check_headers.check(repo_root))
-
-    # 6. Auto-generated formal/INDEX.md freshness lock
-    if check_index and expected_policy is not None:
-        import sync_formal_docs  # noqa: E402
-
-        index_path = repo_root / sync_formal_docs.INDEX_REL
-        expected_index = sync_formal_docs.generate_index(repo_root)
-        if not index_path.is_file():
+        # 4. Acyclic Dao.* DAG check
+        cycle_info = find_module_cycle(all_adj)
+        if cycle_info is not None:
+            cycle_path, rel_path, lineno = cycle_info
             errors.append(
-                f"{sync_formal_docs.INDEX_REL}:1: missing auto-generated index "
-                "(run sync_formal_docs.py --write)"
+                f"{rel_path}:{lineno}: cyclic import in Dao: {' -> '.join(cycle_path)}"
             )
-        elif index_path.read_text(encoding="utf-8") != expected_index:
-            errors.append(
-                f"{sync_formal_docs.INDEX_REL}:1: stale auto-generated index "
-                "(run sync_formal_docs.py --write)"
+
+        # 5. 3-way config parity (layers.toml <-> core-isolated <-> Axioms.lean <-> lakefile.toml)
+        #    + disk-to-barrel lock
+        if expected_policy is not None:
+            # Parity check 1: formal/layers.toml <-> formal/Dao/Test/Axioms.lean PolicySpec
+            check_policy_spec(axioms_path, expected_policy, errors, preloaded=preloaded_files.get(axioms_path))
+            check_parity_and_barrels(formal_dir, layers, all_adj, disk_rank_mods, rank_zero, errors)
+            check_analysis_connectivity(layers, all_adj, disk_rank_mods, errors)
+            check_minimal_prelude_core(
+                repo_root,
+                layers,
+                disk_rank_mods,
+                errors,
+                preloaded_scrubbed=scrubbed_by_mod,
+                preloaded_imports=imports_by_mod,
             )
-        errors.extend(sync_formal_docs.check_count_markers(repo_root))
+
+        # Module headers: a title in words, a main theorem that exists, a namespace that fits the path
+        if check_headers is not None:
+            errors.extend(
+                check_headers.check(
+                    repo_root,
+                    preloaded=preloaded_files,
+                    preloaded_imports=imports_by_mod,
+                )
+            )
+
+        # 6. Auto-generated formal/INDEX.md freshness lock
+        if index_proc is not None:
+            _out, idx_stderr = index_proc.communicate()
+            if index_proc.returncode != 0:
+                idx_lines = [ln for ln in idx_stderr.splitlines() if ln.strip()]
+                if idx_lines:
+                    errors.extend(idx_lines)
+                else:
+                    errors.append(
+                        f"formal/INDEX.md:1: sync_formal_docs.py --check failed with rc={index_proc.returncode}"
+                    )
+        elif run_index:
+            import sync_formal_docs  # noqa: E402
+
+            index_path = repo_root / sync_formal_docs.INDEX_REL
+            expected_index = sync_formal_docs.generate_index(repo_root)
+            if not index_path.is_file():
+                errors.append(
+                    f"{sync_formal_docs.INDEX_REL}:1: missing auto-generated index "
+                    "(run sync_formal_docs.py --write)"
+                )
+            elif index_path.read_text(encoding="utf-8") != expected_index:
+                errors.append(
+                    f"{sync_formal_docs.INDEX_REL}:1: stale auto-generated index "
+                    "(run sync_formal_docs.py --write)"
+                )
+            errors.extend(sync_formal_docs.check_count_markers(repo_root))
+    finally:
+        if index_proc is not None and index_proc.poll() is None:
+            index_proc.kill()
+            index_proc.wait()
 
     return errors
 
