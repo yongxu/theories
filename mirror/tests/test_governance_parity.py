@@ -277,7 +277,7 @@ class GovernanceParityAndCompatTests(unittest.TestCase):
         float_id = "fl" + "oat"
         strict_targets = (
             REPO_ROOT / "mirror" / "sovereign_governance.py",
-            REPO_ROOT / "mirror" / "lean_obligations.py",
+            REPO_ROOT / "mirror" / "verifiers" / "lean_obligations.py",
             Path(__file__).resolve(),
         )
         for path in strict_targets:

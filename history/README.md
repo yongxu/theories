@@ -8,9 +8,9 @@
 
 ## 1. Search Isolation (`.ignore`) & Explicit Lookup
 
-For the [cognition, pain and learning collection](../docs/design/COGNITION-AND-PAIN.zh.md#read), [restore the original texts locally](restore_cognition.py) in a new private directory outside the repository. [Replay the historical contrasts](replay_cognition.py) from the repository root with `python3 -B -O history/replay_cognition.py`. The live build uses neither the private files nor their index.
+For the [cognition, pain and learning collection](../docs/notes/COGNITION-AND-PAIN.zh.md#read), [restore the original texts locally](restore_cognition.py) in a new private directory outside the repository. [Replay the historical contrasts](replay_cognition.py) from the repository root with `python3 -B -O history/replay_cognition.py`. The live build uses neither the private files nor their index.
 
-[Restore the separate Lean workspace](restore_mind_lean.py) for the [mind and interaction study](../docs/design/MIND-IN-RELATION.zh.md#sources). Its local `START.zh.md` lists selected modules. [Replay the comparison](../docs/design/MIND-IN-RELATION.zh.md#bridge) without making live code depend on the archive.
+[Restore the separate Lean workspace](restore_mind_lean.py) for the [mind and interaction study](../docs/notes/MIND-IN-RELATION.zh.md#sources). Its local `START.zh.md` lists selected modules. [Replay the comparison](../docs/notes/MIND-IN-RELATION.zh.md#bridge) without making live code depend on the archive.
 
 [`history/.ignore`](.ignore) contains `*`, so routine `rg` / `fd` searches skip `history/` automatically and do not flood active Alignment/Lean/Rust context with archived proofs or working notes.
 
@@ -100,7 +100,7 @@ For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untou
 
 Kept outside `history/pieces/` and `history/explorations/` (so pinned manifests and `INVENTORY.json` stay untouched) and covered by [`history/.ignore`](.ignore):
 
-- [**Archived `(C)` Design Dossiers (`design-archive/README.md`)**](design-archive/README.md) — `7` superseded `docs/design/` subdirs (`32` files moved intact: `wen4-master-plan`, `dao-ontology-100`, `deep-comb-probe`, `wen-bootstrapping-seed-design`, `wenli-4-plus-k-study`, `wenli-ultimate-form`, `radical-operator-compendium`).
+- [**Archived `(C)` Design Dossiers (`design-archive/README.md`)**](design-archive/README.md) — `10` superseded `docs/design/` archives moved intact (`wen4-master-plan`, `dao-ontology-100`, `deep-comb-probe`, `wen-bootstrapping-seed-design`, `wenli-4-plus-k-study`, `wenli-ultimate-form`, `radical-operator-compendium`, `operator-fiber-full-picture`, `formal-spine-review` 22 non-build `.lean` drafts, and `nature-of-wen/exp_{b,b2,c,theory}` prototypes).
 - [**Retired 0-Run / 0-Byte Protocol Kits (`retired-protocols/README.md`)**](retired-protocols/README.md) — `4` retired `empirical/human/` kits (`24` files moved intact: `wen-mirror-pilot-v1`, `human-validation-workbench`, `reading-handoff`, `revision-handoff`); active-caller targets (`mir_hw1_*`, `prw_phi_*`, `q14-q15` `live_runs_ledger.jsonl`) remain in place and are explicitly listed there.
 
 ---

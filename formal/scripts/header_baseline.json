@@ -10,11 +10,7 @@
     "Dao.Alignment.Quarantined.PhasedStream": ["namespace"],
     "Dao.Alignment.Quarantined.ReceiverStream": ["namespace"],
     "Dao.Alignment.Quarantined.SharedPulse": ["namespace"],
-    "Dao.Alignment.Quarantined.SharedSwitch": ["namespace"],
-    "Dao.Alignment.Theory.RecoveryTime": ["namespace"],
-    "Dao.Core.Communication.Segments": ["namespace"],
-    "Dao.Core.Kernel.ResponseDiagnosis": ["namespace"],
-    "Dao.Core.Structure.Carrier": ["namespace"]
+    "Dao.Alignment.Quarantined.SharedSwitch": ["namespace"]
   },
   "folder_cycles": [
 

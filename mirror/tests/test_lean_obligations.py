@@ -1400,7 +1400,7 @@ class HardenedPhiExportAndDeltaPhiMinTests(unittest.TestCase):
 class AstHygieneTests(unittest.TestCase):
     def test_zero_bare_asserts_zero_floats_zero_semicolons_and_short_lines(self) -> None:
         targets = (
-            REPO_ROOT / "mirror" / "lean_obligations.py",
+            REPO_ROOT / "mirror" / "verifiers" / "lean_obligations.py",
             Path(__file__).resolve(),
         )
         for path in targets:

@@ -1,6 +1,6 @@
 # 人机协作生生边界灯塔（Git 历史回放与运行时规范门）
 
-> **实现**：[`mirror/collab_lighthouse.py`](../../../mirror/collab_lighthouse.py) · **测试**：[`mirror/tests/test_collab_lighthouse.py`](../../../mirror/tests/test_collab_lighthouse.py)
+> **实现**：[`mirror/collab_lighthouse.py`](../../../mirror/guards/collab_lighthouse.py) · **测试**：[`mirror/tests/test_collab_lighthouse.py`](../../../mirror/tests/test_collab_lighthouse.py)
 > **Schema**：`open-mirror-collab-lighthouse/v1` · **母架构**：[`README.zh.md`](README.zh.md) · [`CORE-ARCHITECTURE.zh.md`](CORE-ARCHITECTURE.zh.md)
 > **实现约束**：纯 Python 3.11+ 标准库、零浮点（仅 `int` / `Fraction`）、零裸 `assert`（兼容 `python3 -B -O`）。
 

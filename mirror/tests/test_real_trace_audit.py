@@ -497,7 +497,7 @@ class TestRealTraceAudit(unittest.TestCase):
             self.assertEqual(rc_missing_tr, 2)
 
     def test_module_static_discipline_zero_floats_zero_asserts_zero_history_imports(self) -> None:
-        src_path = Path(__file__).resolve().parent.parent / "real_trace_audit.py"
+        src_path = Path(__file__).resolve().parent.parent / "guards" / "real_trace_audit.py"
         tree = ast.parse(src_path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             self.assertNotIsInstance(node, ast.Assert, "Bare assert forbidden under python3 -B -O")

@@ -45,7 +45,7 @@ with no bracket, no ASCII, no `->`, `=>`, `:` or `@`, and no mark other than
 `。，、；`. The design it answers to is
 [`ONE-WEN.zh.md`](../../../docs/design/wen-unification/ONE-WEN.zh.md) §1, §4 and
 §9, and the "zero Western skeleton" rule of
-[`02-wen4-classical-medium…`](../../../docs/design/wen4-master-plan/02-wen4-classical-medium-and-narrative-history.md) §2.
+[`02-wen4-classical-medium…`](../../../history/design-archive/wen4-master-plan/02-wen4-classical-medium-and-narrative-history.md) §2.
 
 ## 0. What is checked
 

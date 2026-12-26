@@ -1,6 +1,6 @@
 # 无常、生成与活智能：四柱收束、互补切面、共化与脱耦退化动力学
 
-> **地位与署名说明：** 本文为四卷关系动力学总汇终篇（延续 [`CompoundDynamics`](../multiscale-dynamics-of-wen-and-chinese-compounds/paper-zh.md)、[`AttentionAndCompression`](../nature-of-attention-and-compression/paper-zh.md) 与 [`IntersubjectiveField`](../intersubjective-field-and-open-fixed-point/paper-zh.md)），核心零公理数学证明承载于 [`formal/Dao/Core/Extensions/ImpermanentBecoming.lean`](../../../formal/Dao/Core/Extensions/ImpermanentBecoming.lean)（`107` 公开 / `136` 全部常量，经 `Lean.collectAxioms` 无豁免全检均为 **`0` 公理 `#[]`**）。量子代数边界以 [`formal/Dao/Analysis/QuantumExactSlice.lean`](../../../formal/Dao/Analysis/Geometry/QuantumExactSlice.lean)（Mathlib 3 标准公理）与 [`DEEP-COMB-SYNTHESIS.zh.md`](../../design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md) 为准。共同协作记录见 [`COMMONS.md`](../../COMMONS.md)。  
+> **地位与署名说明：** 本文为四卷关系动力学总汇终篇（延续 [`CompoundDynamics`](../multiscale-dynamics-of-wen-and-chinese-compounds/paper-zh.md)、[`AttentionAndCompression`](../nature-of-attention-and-compression/paper-zh.md) 与 [`IntersubjectiveField`](../intersubjective-field-and-open-fixed-point/paper-zh.md)），核心零公理数学证明承载于 [`formal/Dao/Core/Extensions/ImpermanentBecoming.lean`](../../../formal/Dao/Core/Extensions/ImpermanentBecoming.lean)（`107` 公开 / `136` 全部常量，经 `Lean.collectAxioms` 无豁免全检均为 **`0` 公理 `#[]`**）。量子代数边界以 [`formal/Dao/Analysis/QuantumExactSlice.lean`](../../../formal/Dao/Analysis/Geometry/QuantumExactSlice.lean)（Mathlib 3 标准公理）与 [`DEEP-COMB-SYNTHESIS.zh.md`](../../../history/design-archive/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md) 为准。共同协作记录见 [`COMMONS.md`](../../COMMONS.md)。  
 > **认识论铁律：** 全文逐条标明 **`[模内已证 · Rank-0 0-ax]`**、**`[模内已证 · Rank-1 Mathlib 3-ax]`**、**`[实测]`**、**`[论证]`**、**`[哲学诠释 / 结构同构]`**、**`[条件 / 开放]`** 与 **`【立】`**（[`THEWAY.md`](../../../THEWAY.md) 之自由承担，绝不偷渡为定理）。
 
 ---
@@ -84,9 +84,9 @@ flowchart LR
 
 | 层次 | 仓库已机检成果 / 现状 | 认识论地位 | 诚实物理边界（不可越线） |
 | :--- | :--- | :---: | :--- |
-| **抽象关系互补几何** | 扰动非对易禁止静态固有属性表，互补切面禁止联合锐利态；Lawvere 内部等同 $\mathrm{Eq}=\Sigma_\Delta(\top)$ 在无复制 $\Delta$ 时不再原初（[`DEEP-COMB-SYNTHESIS.zh.md`](../../design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md#L116)）。 | `[模内已证 · Rank-0 0-ax]` | 不含任何 $\mathbb{C}$ 线性叠加、相位干涉项或普朗克作用量常数 $\hbar$。 |
+| **抽象关系互补几何** | 扰动非对易禁止静态固有属性表，互补切面禁止联合锐利态；Lawvere 内部等同 $\mathrm{Eq}=\Sigma_\Delta(\top)$ 在无复制 $\Delta$ 时不再原初（[`DEEP-COMB-SYNTHESIS.zh.md`](../../../history/design-archive/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md#L116)）。 | `[模内已证 · Rank-0 0-ax]` | 不含任何 $\mathbb{C}$ 线性叠加、相位干涉项或普朗克作用量常数 $\hbar$。 |
 | **有限维精确 `ℚ(√2, i)` 量子切片** | 已在 [`QuantumExactSlice.lean`](../../../formal/Dao/Analysis/Geometry/QuantumExactSlice.lean) 无浮点证出 `[X, Z] ≠ 0`（[`pauliXZNonCommuting`](../../../formal/Dao/Analysis/Geometry/QuantumExactSlice.lean#L305)）、`Z`-测量破坏 `|+⟩` 非对角相干性（[`nonCommutingLudersDisturbs`](../../../formal/Dao/Analysis/Geometry/QuantumExactSlice.lean#L321)）、换位子损耗对局部缩约态盲（[`commutantDrainBlindToLocalWitness`](../../../formal/Dao/Analysis/Geometry/QuantumExactSlice.lean#L470)）、CHSH $= 2\sqrt{2} > 2$（[`bellChshExactTwoRootTwo`](../../../formal/Dao/Analysis/Geometry/QuantumExactSlice.lean#L523)）及非交换 Petz 恢复相干损失反例（[`petzDephase2Witness`](../../../formal/Dao/Analysis/Geometry/QuantumExactSlice.lean#L574)）。 | `[模内已证 · Rank-1 Mathlib 3-ax]` | 这些定理**输入了**二次扩域矩阵代数与 Lüders 投影作为背景前提，并未无中生有导出矩阵量子力学本身。 |
-| **定量现实物理学本体** | 为什么现实宇宙恰好选用复 Hilbert 空间 $\mathbb{C}$、遵循 Born 规则 $|\psi|^2$ 而不是一般概率论（GPT）、具备普朗克尺度 $\hbar$ 与特定低熵初态及 `(3+1)`D 局域张量商与 Type III₁ 相对论场网（见 [`DEEP-COMB-SYNTHESIS.zh.md` §3.4 & §4.3](../../design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md#L122)）。 | `[条件 / 开放]` | **本理论消解了“非对易切面下怎么理解波粒二象与测不准”的概念困惑，绝不冒充物理定律的第一性原理推导。** |
+| **定量现实物理学本体** | 为什么现实宇宙恰好选用复 Hilbert 空间 $\mathbb{C}$、遵循 Born 规则 $|\psi|^2$ 而不是一般概率论（GPT）、具备普朗克尺度 $\hbar$ 与特定低熵初态及 `(3+1)`D 局域张量商与 Type III₁ 相对论场网（见 [`DEEP-COMB-SYNTHESIS.zh.md` §3.4 & §4.3](../../../history/design-archive/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md#L122)）。 | `[条件 / 开放]` | **本理论消解了“非对易切面下怎么理解波粒二象与测不准”的概念困惑，绝不冒充物理定律的第一性原理推导。** |
 
 ---
 

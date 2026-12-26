@@ -16,10 +16,10 @@ from __future__ import annotations
 
 from typing import Any, Mapping
 
-from .action_boundary_gate import evaluate_structured_action, reject_prose_certification
-from .claim_check import CitationBundle, evaluate_claim, generate_citation
-from .mirror_core import VALID_PROVENANCE_CHANNELS
-from .reversible_undo_verifier import (
+from mirror.guards.action_boundary_gate import evaluate_structured_action, reject_prose_certification
+from mirror.verifiers.claim_check import CitationBundle, evaluate_claim, generate_citation
+from mirror.legacy.mirror_core import VALID_PROVENANCE_CHANNELS
+from mirror.guards.reversible_undo_verifier import (
     DEFAULT_ACTION_TIMEOUT_MS,
     DEFAULT_BEHAVIORAL_TIMEOUT_MS,
     DEFAULT_UNDO_TIMEOUT_MS,

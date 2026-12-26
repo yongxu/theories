@@ -2,7 +2,7 @@
 
 **The Nature of Attention and Compression: Emergent Focus from Orthogonal Slice Intersection, Cached Operator Leverage, and the Automated Inattention Wall**
 
-2026-12-21 修订 · [Ren 与 AI 协作者](../../COMMONS.md) · [变化何以保留生成的可能](../../design/REDISCOVERING-CONCEPTS.zh.md#first)
+2026-12-21 修订 · [Ren 与 AI 协作者](../../COMMONS.md) · [变化何以保留生成的可能](../../notes/REDISCOVERING-CONCEPTS.zh.md#first)
 
 > **中文主稿** · [English Companion](paper-en.md) · [论文总览 README](README.md) · [机检引用清单 `citations.json`](citations.json) · [核查脚本 `verify_citations.py`](verify_citations.py)  
 > **认识论地板（[`AGENTS.md`](../../../AGENTS.md) 规则 1、2 & [`THEWAY.md`](../../../THEWAY.md)）：** 全文严格区分 **`[模内已证 · Rank-0 0-ax]`**（Lean 4 `Init`-only 零公理核心，`set_option genInjectivity false`，`Dao.Core.Extensions.AttentionAndCompression`）、**`[模内已证 · Rank-2 0-ax]`**（[`Dao.Learning.RelationalGenesis`](../../../formal/Dao/Learning/Discrete/RelationalGenesis.lean)，零公理离散神经器官层）、**`[模内已证 · Rank-2 Mathlib]`**（[`Dao.Learning.AttentionAndICL`](../../../formal/Dao/Learning/Neural/AttentionAndICL.lean) 与 [`CompressionAndGrokking`](../../../formal/Dao/Learning/Neural/CompressionAndGrokking.lean)，标准三公理连续分析层）、**`[实测]`**（预注册语料审计 `CCD1` 与开源权重实验记录）、**`[论证]`**（跨载体结构综合）、**`[开放]`**（真未决科学边界）与 **`【立】`**（[`THEWAY.md`](../../../THEWAY.md) 公开规范立场，硬锁零 Lean 锚点）。严守 **`验 ⊭`**（同前缀异后果时的监控界限）与 **`独 ⊭`**（注意与压缩的几何推不出“应当关注何物”）。

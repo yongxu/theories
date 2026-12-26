@@ -14,7 +14,7 @@ import json
 import re
 from typing import Any, Iterable, Mapping, Sequence
 
-from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
+from mirror.cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
 
 __all__ = [
     "CERTIFICATION_FIREWALL",
@@ -77,6 +77,7 @@ class EvidenceStanding(str, Enum):
     """Standing of the evidence backing a Finding or Decision."""
 
     VERIFIED = "verified"
+    OBSERVED_ARTIFACT = "observed_artifact"
     CALLER_DECLARED = "caller_declared"
     AI_REVIEWED = "ai_reviewed"
     NONE = "none"

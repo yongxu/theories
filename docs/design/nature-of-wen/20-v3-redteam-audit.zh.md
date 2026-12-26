@@ -3,7 +3,7 @@
 > **日期：** 2026-12-17  
 > **审计对象：** [`19-blueprint-v3.zh.md`](19-blueprint-v3.zh.md)（下称 **V3**）  
 > **审计基线：** `HEAD = 980210efc5a2c1e5b4e70a393bd85db56e00ddbb`  
-> **隔离声明：** 本报告严格遵守 Cycle-B 单向隔离纪律，未读取 `21-v3-review-astra.zh.md`，所有反例、类型核对与行号均直接核对 V3 原文、[`formal/Dao/`](../../../formal/Dao/)、[`wen/`](../../../wen/wen-native/01_c1_four_laws.wenz)、[`mirror/`](../../../mirror/receipt_adapters.py) 与 [`empirical/`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py) 源码。遵守 [`AGENTS.md`](../../../AGENTS.md) 与 [`DE-01`–`DE-33`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)。
+> **隔离声明：** 本报告严格遵守 Cycle-B 单向隔离纪律，未读取 `21-v3-review-astra.zh.md`，所有反例、类型核对与行号均直接核对 V3 原文、[`formal/Dao/`](../../../formal/Dao/)、[`wen/`](../../../wen/wen-native/01_c1_four_laws.wenz)、[`mirror/`](../../../mirror/verifiers/receipt_adapters/__init__.py) 与 [`empirical/`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py) 源码。遵守 [`AGENTS.md`](../../../AGENTS.md) 与 [`DE-01`–`DE-33`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)。
 
 ---
 
@@ -19,7 +19,7 @@
 - **但红队手算直接击穿了 V3 的 3 条走查与 3 处规范接缝：**
   1. **案例三中存在 4 处实质硬伤**（`WorldNode.taint` 枚举覆盖丢失锁与污名、`Obl₁` 逾期后未履行却照常宣称清洁恢复、`NormBrake` 由同一监督者刚拉闸又立即投票在 `w₃` 解污前放行、`seq=3` 与 `seq=6` 账本序号双标 + 违背 `clockUnitStep` 的小数时钟）；
   2. **案例一的 `lossyFaceSeal` 规则与 `SameRel` 存在类型错配与跨层逃逸漏洞**（`SameRel` 把 `P_timed` 状态类型与 `S` 混写、`Handoff.Covers` 被错引用于跨状态空间退栈、且仅测内层 `SameRel` 放过外层 `step_outer` 翻转）；
-  3. **案例二存在对现役代码的事实误述与 `BayTraj` 字段/单位鸿沟**（误称 [`receipt_adapters.py#L406-L434`](../../../mirror/receipt_adapters.py#L406-L434) 校验 `standing == "FEILI"` 与命题匹配；[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) 并无跨季求和定理）；
+  3. **案例二存在对现役代码的事实误述与 `BayTraj` 字段/单位鸿沟**（误称 [`receipt_adapters.py#L406-L434`](../../../mirror/verifiers/receipt_adapters/__init__.py#L406-L434) 校验 `standing == "FEILI"` 与命题匹配；[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) 并无跨季求和定理）；
   4. **新增「过家家 / 未定义占位符」风险：** `Φ.preconditions` 中的 `nonCircularDom`（`⊥`）无定义且不可判定、`nonVacuity` 把现实存在性混入前置门、`Budget` 塞入无定义的 `attentionRemaining`、`D1–D15` 偏重内部合成判别而未正面说明如何击败 [`docs/LOOP.md#L30`](../../LOOP.md#L30) 记录的 `MIR-RRI-2` `9/9` 良性误报墙。
 
 ---
@@ -65,7 +65,7 @@
 
 1. **[P0] 事实错误 2A · 误称现役 `receipt_adapters.py#L406-L434` 已校验 `standing == "FEILI"` 与命题匹配：**
    [`19 §4 案例二(3)`](19-blueprint-v3.zh.md#L328) 断言：「同时 `receipt_adapters.py#L406-L434` 校验 `standing == "FEILI"` 与命题匹配，彻底封死无关单行表冒领 `GROUNDED`（`P0-4`）」。
-   直接核查 [`mirror/receipt_adapters.py#L397-L435`](../../../mirror/receipt_adapters.py#L397-L435) 与 [`mirror/thermometer.py#L113-L140`](../../../mirror/thermometer.py#L113-L140)：
+   直接核查 [`mirror/receipt_adapters.py#L397-L435`](../../../mirror/verifiers/receipt_adapters/__init__.py#L397-L435) 与 [`mirror/thermometer.py#L113-L140`](../../../mirror/thermometer/operational.py#L113-L140)：
    - `adapt_snow_crab_balance` 第 418 行是**赋值** `standing="FEILI" if recomputed_ok else "WEI"`（因 `FEILI = 非理·已有反例`），**并未**校验 `standing` 或 `season_harvest_million_lbs` 的 `"2018"` vs `"2017/18"` 键名（第 424 行甚至硬编码 `"2018-2021"`），也**未**在 `thermometer.py` 中阻止 `FEILI` 回执或异命题回执被 `probe_observation_split` 当成 `has_verified_receipt = True`！
    - 这与 V3 自己在 [`19 §5.1`](19-blueprint-v3.zh.md#L374) 说「第一步立即修补 `P0-4`」自相矛盾。V4 必须诚实标注为**待修规范**而非已实现行为。
 
@@ -160,7 +160,7 @@ V3 自己提示「优先攻击案例三的 `visibleTo` / CAS `FENCE` / 非可重
 | **P0-C** | **案例三 `NormBrake` 角色/时序错乱与 `seq=3/6` 矛盾** | ① 将 `NormRecord` 拆清 `BrakeRecord`（含 `Invokers`、`Revokers`、`sunset_duration` 激活时起算）与 `ExecNorm`（受刹车触发即挂起 `SuspendedByBrake`，日落不自动恢复 AI 放行）；② 案例三改由独立 `Community_J + 第三方/重验后 Agent-B` **在 `ReconciliationCut` 验明净态之后**（或区分 `ContestVote` 与 `RevokeVote`）再合法解除刹车；③ 删去 `seq=3` 的未入账占用，外部 `r_refute` 仅带 `eventTime`，直到入账时刻才获唯一 `seq`（并明确 `FENCE` 读账本、`visibleTo` 约束各主体局部认知）。 |
 | **P0-D** | **`lossyFaceSeal` 跨层漏洞、`SameRel` 错型与误引 `Handoff.Covers`** | ① 规定同空间 `lossyFaceSeal` 必须针对**外层恢复后的 `(step_outer, ask_outer, outer_frame)`** 检查还原律与保持律；② 跨状态空间退栈改引 [`Guarantee.Simulation / Transfers`](../../../formal/Dao/Core/Kernel/Guarantee.lean#L59-L62)（`∀ s, K s (embed (face s))`），撤回对同态空间 [`Handoff.Covers`](../../../formal/Dao/Core/Kernel/Handoff.lean#L55-L57) 的误引；③ 删除错型的 `BisimOp P_timed ask x y`，统一定义到状态类型匹配的 `TimedState`（或确定性用 `Continuation.Same`、非确定性用 `Guarantee.Transfers` 双向互保）。 |
 | **P0-E** | **`Φ.preconditions` 假形式化与 `B' = ∅` 缺失** | ① 把 `nonVacuity` 拆为 `M1` 侧形式存在性与 `Φ_ground` 侧非空实证回执；② 删去未定义的 `AdmissibleJustification ⊥ targetClaim` 装饰符号，改写为**两项可判定门**：(i) `depEdges` 无环且 `targetClaim` 不在输入槽位；(ii) `PreReg < Receipt` 且验证域与已知标签/事后结果物理分离（兼容 `multiSeasonSustainabilityIff` 等充要定理）；③ `Handoff.Channel` 补回参数 `d : D`，并增补 **`B'(B, d, a, o) = ∅ ⇒ ModelRefuted (悖)`** 强制冻结转移。 |
-| **P0-F** | **案例二对现役 `receipt_adapters.py` 的事实误述** | 更正 [`19 #L328`](19-blueprint-v3.zh.md#L328)：如实写明现役 [`receipt_adapters.py#L406-L434`](../../../mirror/receipt_adapters.py#L406-L434) 仅重算比值并赋予 `standing="FEILI"`，**尚未**校验 `season_harvest_million_lbs` 键名或拦截 `thermometer.py` 的 `P0-4` 跨命题冒领——这正是 `v0.1` 第一步必须立即落地的修补。 |
+| **P0-F** | **案例二对现役 `receipt_adapters.py` 的事实误述** | 更正 [`19 #L328`](19-blueprint-v3.zh.md#L328)：如实写明现役 [`receipt_adapters.py#L406-L434`](../../../mirror/verifiers/receipt_adapters/__init__.py#L406-L434) 仅重算比值并赋予 `standing="FEILI"`，**尚未**校验 `season_harvest_million_lbs` 键名或拦截 `thermometer.py` 的 `P0-4` 跨命题冒领——这正是 `v0.1` 第一步必须立即落地的修补。 |
 
 ---
 
@@ -186,5 +186,5 @@ V3 自己提示「优先攻击案例三的 `visibleTo` / CAS `FENCE` / 非可重
 ## 五、核验记录
 
 - **隔离遵守：** 未读取 `21-v3-review-astra.zh.md`。
-- **源码与算术核验：** 本报告全部 Lean 签名与行号核自 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)、[`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean)、[`Handoff.lean`](../../../formal/Dao/Core/Kernel/Handoff.lean)、[`Guarantee.lean`](../../../formal/Dao/Core/Kernel/Guarantee.lean)、[`CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)、[`BrakeReview.lean`](../../../formal/Dao/Alignment/Theory/BrakeReview.lean)、[`ShengshengSkeleton.lean`](../../../formal/Dao/Alignment/Theory/CompatCore.lean)、[`ShengshengBoundary.lean`](../../../formal/Dao/Alignment/Theory/CompatBoundary.lean)、[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean)、[`Refinement.lean`](../../../formal/Dao/Alignment/Runtime/AuditGuard.lean)；《文》与镜像代码核自 [`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz#L144-L175)、[`receipt_adapters.py`](../../../mirror/receipt_adapters.py#L397-L435)、[`thermometer.py`](../../../mirror/thermometer.py#L71-L140)、[`verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L32-L86)、[`balance_rejection_report.json`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L1-L24) 与 [`docs/LOOP.md`](../../LOOP.md#L13-L30)。
+- **源码与算术核验：** 本报告全部 Lean 签名与行号核自 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)、[`Continuation.lean`](../../../formal/Dao/Core/Kernel/Continuation.lean)、[`Handoff.lean`](../../../formal/Dao/Core/Kernel/Handoff.lean)、[`Guarantee.lean`](../../../formal/Dao/Core/Kernel/Guarantee.lean)、[`CoproductAndCovering.lean`](../../../formal/Dao/Core/Structure/CoveringAndGluing.lean)、[`BrakeReview.lean`](../../../formal/Dao/Alignment/Theory/BrakeReview.lean)、[`ShengshengSkeleton.lean`](../../../formal/Dao/Alignment/Theory/CompatCore.lean)、[`ShengshengBoundary.lean`](../../../formal/Dao/Alignment/Theory/CompatBoundary.lean)、[`MultiSeasonRegen.lean`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean)、[`Refinement.lean`](../../../formal/Dao/Alignment/Runtime/AuditGuard.lean)；《文》与镜像代码核自 [`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz#L144-L175)、[`receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py#L397-L435)、[`thermometer.py`](../../../mirror/thermometer/operational.py#L71-L140)、[`verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L32-L86)、[`balance_rejection_report.json`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L1-L24) 与 [`docs/LOOP.md`](../../LOOP.md#L13-L30)。
 - **未修改任何其他文件，未创建 `.lean` 文件，未运行全量构建/测试或 git 写命令。**

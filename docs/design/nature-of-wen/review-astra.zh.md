@@ -248,9 +248,9 @@ verified = True
 
 工作区已经做了一部分加固。
 
-[`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py#L397-L433) 重新计算比例并核查拒斥方向。但仍然只根据同一份报告提供的总量、比例和拒斥字段进行内部一致性检查。
+[`mirror/receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py#L397-L433) 重新计算比例并核查拒斥方向。但仍然只根据同一份报告提供的总量、比例和拒斥字段进行内部一致性检查。
 
-[`mirror/thermometer.py`](../../../mirror/thermometer.py#L113-L129) 的关键判断为：
+[`mirror/thermometer.py`](../../../mirror/thermometer/operational.py#L113-L129) 的关键判断为：
 
 ```python
 has_verified_receipt = any(
@@ -269,7 +269,7 @@ has_verified_receipt = any(
 - 回执是否覆盖当前观察键、数据行与目标域。
 - 回执是否真的证明了穷尽性。
 
-[`mirror/thermometer.py`](../../../mirror/thermometer.py#L539-L554) 将调用方提供的数据行和整个回执列表交给该判断。
+[`mirror/thermometer.py`](../../../mirror/thermometer/operational.py#L539-L554) 将调用方提供的数据行和整个回执列表交给该判断。
 
 因此，按代码静态推演，以下输入足以触发错误的局部认证：
 
@@ -285,7 +285,7 @@ has_verified_receipt = any(
 
 只要雪蟹报告通过现有适配器，**一份驳回海湾模型的回执，就可能让一张无关的单行表获得 `EXACT_ON_DECLARED_CLASS`。**
 
-这里说的是 `split_probe` 局部结果。[`mirror/thermometer.py`](../../../mirror/thermometer.py#L608-L622) 仍保留总体认证防火墙，不能进一步声称整个系统已经自动签发安全证书。
+这里说的是 `split_probe` 局部结果。[`mirror/thermometer.py`](../../../mirror/thermometer/operational.py#L608-L622) 仍保留总体认证防火墙，不能进一步声称整个系统已经自动签发安全证书。
 
 现有 [`mirror/tests/test_thermometer.py`](../../../mirror/tests/test_thermometer.py#L97-L118) 检查了空回执列表不能认证。还需要检查**真实、有效、但无关或反向的回执**。
 
@@ -296,7 +296,7 @@ has_verified_receipt = any(
 - [`empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L30-L38) 使用 `2018` 至 `2021` 日历年。
 - 同目录 [`results/balance_rejection_report.json`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L17-L22) 仍使用 `2017/18` 至 `2020/21` 季度标签。
 - [`verify_balance_rejection.py`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L107-L120) 要求报告与现场计算结果完整相等，并核对冻结清单。
-- [`mirror/receipt_adapters.py`](../../../mirror/receipt_adapters.py#L397-L426) 却只核对总量和比例。
+- [`mirror/receipt_adapters.py`](../../../mirror/verifiers/receipt_adapters/__init__.py#L397-L426) 却只核对总量和比例。
 
 所以在审阅时看到的文件组合下，完整复算应当发现不一致，而适配器仍可能接受。这个判断来自源码与数据的直接对照，没有实际运行验证器。
 
@@ -1179,7 +1179,7 @@ python3 -B -O wen/scripts/cutover_verify.py --static-only
 3. **P0-2 / 自产预期目标闭环与账本：** 实核 [`daoli-wen-core/src/elab.rs#L85-L102`](../../../wen/crates/daoli-wen-core/src/elab.rs#L85-L102) 的 `ElaboratedWorkspace::bundle_and_goal_for` 确将 `root_decl.precond.clone()` 与 `root_decl.ty.clone()` 填入 `GoalFrameV2`；[`statement_fidelity_ledger.json#L126-L135`](../../../wen/spec/statement_fidelity_ledger.json#L126-L135) 确将 `器守不竭` 记为 `RetentiveSafe / template / not_yet_formalised`。
 4. **P0-4 / 现实回执错误放行路径与雪蟹口径错位：**
    - `git show main:mirror/receipt_adapters.py`（L273–L290）与 `git show main:mirror/thermometer.py`（L105–L114、L382–L388）确如所述；
-   - 当前工作区 [`mirror/receipt_adapters.py#L397-L433`](../../../mirror/receipt_adapters.py#L397-L433) 与 [`mirror/thermometer.py#L113-L129`](../../../mirror/thermometer.py#L113-L129)（及 [`L539-L554`](../../../mirror/thermometer.py#L539-L554)、[`L608-L622`](../../../mirror/thermometer.py#L608-L622)）确仅核对 `r.verified and not r.stale and not r.mismatched and r.trust_level in (...)`，未校对回执命题归属、支持/驳回方向及行覆盖；
+   - 当前工作区 [`mirror/receipt_adapters.py#L397-L433`](../../../mirror/verifiers/receipt_adapters/__init__.py#L397-L433) 与 [`mirror/thermometer.py#L113-L129`](../../../mirror/thermometer/operational.py#L113-L129)（及 [`L539-L554`](../../../mirror/thermometer/operational.py#L539-L554)、[`L608-L622`](../../../mirror/thermometer/operational.py#L608-L622)）确仅核对 `r.verified and not r.stale and not r.mismatched and r.trust_level in (...)`，未校对回执命题归属、支持/驳回方向及行覆盖；
    - 工作区 [`verify_balance_rejection.py#L32-L38`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L32-L38) 确使用 `"2018"`..`"2021"` 键，而 [`results/balance_rejection_report.json#L17-L22`](../../../empirical/ecological/ebs-snow-crab-v1/results/balance_rejection_report.json#L17-L22) 仍保留 `"2017/18"`..`"2020/21"` 键；[`verify_balance_rejection.py#L107-L120`](../../../empirical/ecological/ebs-snow-crab-v1/verify_balance_rejection.py#L107-L120) 做全表与冻结哈希相等校验，而适配器仅核对总量与比例字段。
 5. **P1-1 / P1-2 / P1-3：** 实核 [`SerialStream.lean`](../../../formal/Dao/Core/Communication/SerialStream.lean)、[`MultiSeasonRegen.lean#L105-L110`](../../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L105-L110)、[`Openness.lean#L238-L257`](../../../formal/Dao/Core/Kernel/Openness.lean#L238-L257)、[`wenli_abduce.rs#L698-L701`](../../../wen/cgg/daoli-cgg/src/wenli_abduce.rs#L698-L701)（直接触发词确含 `"生生"`）、[`sitop_sketch.rs#L711-L752`](../../../wen/cgg/daoli-cgg/src/sitop_sketch.rs#L711-L752)（第 750 行传入 `Vec::new()` 给 `unmapped_tokens`、第 751 行传入 `dropped`）、以及 [`08`](./08-slice2-admission-test.zh.md#L121) 与 [`09`](./09-slice3-blind-guardrail-test.zh.md#L151-L155) 复现命令指向会话目录 `scratch/` 脚本，均与报告一致。
 6. **复用表、基线数字与门禁路径：** 实核 [`daoli-wen-ti`](../../../wen/crates/daoli-wen-ti/src/store.rs)、[`daoli-wen-li`](../../../wen/crates/daoli-wen-li/src/nbe.rs)、[`daoli-wen-core`](../../../wen/crates/daoli-wen-core/src/lean_export.rs)、[`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/env.rs)、[`statement_fidelity_ledger.json#L2371-L2380`](../../../wen/spec/statement_fidelity_ledger.json#L2371-L2380)（`84 / 172 / 148 / 24`）、[`exec_noop_ledger.json#L5-L15`](../../../wen/spec/exec_noop_ledger.json#L5-L15)（`368 / 4038`、`482`）、[`native_corpus_e2e.rs#L33-L36`](../../../wen/crates/daoli-wen-referee/tests/native_corpus_e2e.rs#L33-L36)（`31 / 1097 / 541 / 539`）、[`cutover_verify.py#L171-L175`](../../../wen/scripts/cutover_verify.py#L171-L175)（及 [L2676–L2692](../../../wen/scripts/cutover_verify.py#L2676-L2692) 执行 `-p daoli-cgg`）及 [`verify_bridges.py#L41-L45`](../../../wen/bridges/verify_bridges.py#L41-L45)（及 [L433–L456](../../../wen/bridges/verify_bridges.py#L433-L456)）均完全属实。

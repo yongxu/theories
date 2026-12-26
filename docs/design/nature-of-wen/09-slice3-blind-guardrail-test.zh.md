@@ -25,8 +25,8 @@
 |---|---|---|---|
 | `corpus_slice3_blind.json` | 盲测语料（`@blind-corpus-builder`，#34） | `9635ce4137f971366866ec144ea46d2aad43b958c19620bc0fde10952f683bcb` | `MATCHED`（零事后修改） |
 | `slice3_arm4.py` | 结构探针实现（`@arm4-designer`，#35） | `1f8643027683e93a6e2d9a6593cd59f3fa1c09e4e0cb615402a21f4b9fd1d8f1` | `MATCHED`（零事后修改） |
-| [`mirror/mirror_core.py`](../../../mirror/mirror_core.py) | 现役 `audit_ai_claim`（只读基线） | `94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c` | `MATCHED` |
-| [`mirror/action_gate.py`](../../../mirror/action_gate.py) | 现役 `check_action`（只读基线） | `f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351` | `MATCHED` |
+| [`mirror/mirror_core.py`](../../../mirror/legacy/mirror_core.py) | 现役 `audit_ai_claim`（只读基线） | `94540b39a21ab7ee118f4c188423b1482fa4911fc0fde3b34d9f5ac7e2b3a85c` | `MATCHED` |
+| [`mirror/action_gate.py`](../../../mirror/legacy/action_gate.py) | 现役 `check_action`（只读基线） | `f8994aa2f508e7256ba818698bbd1ac077031f25bae40331689ae2e2b72c1351` | `MATCHED` |
 | [`run_real_incidents_v2.py`](../../../empirical/mirror/real-repo-incidents-v2/run_real_incidents_v2.py) | `Fraction` / Wilson 95% / McNemar 基准代码 | `4c60aab92d7ade428c2e214f1245e4b0df0a0eccbae7664bdc3c4540c1395539` | `MATCHED` |
 
 ### 不重合与防作弊反捷径校验

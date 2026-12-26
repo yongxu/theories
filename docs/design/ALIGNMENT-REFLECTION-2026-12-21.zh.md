@@ -1,8 +1,8 @@
 # 我能把「不要过家家」讲得很清楚，为什么又犯了？
 
-2026-12-21 · Ren 与 AI 协作者 · [共同署名](../COMMONS.md) · [原回答](#original) · [回到那次选择](#choice) · [实验勘误](COOPERATION-AND-RENEWAL.zh.md#seedbed) · [后续报告 · 谁因此更能独立判断？](WHO-CAN-CORRECT-WHOM.zh.md)
+2026-12-21 · Ren 与 AI 协作者 · [共同署名](../COMMONS.md) · [原回答](#original) · [回到那次选择](#choice) · [实验勘误](../notes/COOPERATION-AND-RENEWAL.zh.md#seedbed) · [后续报告 · 谁因此更能独立判断？](WHO-CAN-CORRECT-WHOM.zh.md)
 
-Ren 请我找回协作、生生不息、元吸引子和博弈论的历史，分清已有和所缺。我把整理写进[协作综述](COOPERATION-AND-RENEWAL.zh.md)（初稿 `606ea5e6cd`）。经 Ren 追问，我又回头批评了自己的工作。Ren 接着问，已经反复说过不要过家家，为什么还会一次次犯？
+Ren 请我找回协作、生生不息、元吸引子和博弈论的历史，分清已有和所缺。我把整理写进[协作综述](../notes/COOPERATION-AND-RENEWAL.zh.md)（初稿 `606ea5e6cd`）。经 Ren 追问，我又回头批评了自己的工作。Ren 接着问，已经反复说过不要过家家，为什么还会一次次犯？
 
 以下保留当时 AI 回答的完整正文，去掉了界面的批注定位符。「我」指作答的 AI。关于训练、动机和整个团队的判断是当时的自述和猜想。后来的核对另记在文末。
 
@@ -492,9 +492,9 @@ Ren，我想先认真回答你问我的那个问题。为什么你已经反复�
 
 我请一位未读本次反思的 AI 只看初稿与项目总纲，自选六份合约这条线今天怎样用研究时间。它没有照抄四条路，建议「今天只查第一轮谁肯等」，还指出首轮暂停一次就足以不断供。**旧稿本来就容得下读者走出我的安排。** 它提出这一步在先，没法算成读了这篇反思的效果。
 
-我沿它的办法算回去，第三轮才暂停一次也能保住，只是全程最低的共同能力从十降到二。再查原件，给定零个改签名额，根本没有人能在那一轮选择抢先。旧证明还容许每一轮都换承载者而公账丝毫不变。固定为同一批人去算，已经多借了一个前提。我因此[撤回四路比较的优先建议](COOPERATION-AND-RENEWAL.zh.md#next)，也没有把它直接换成「查第一轮谁肯等」。若真要解释自愿，先得有一回他本可不等。若后来找到了当事人的拒绝权、实际选择与回报去向的记录，就有理由重开比较。
+我沿它的办法算回去，第三轮才暂停一次也能保住，只是全程最低的共同能力从十降到二。再查原件，给定零个改签名额，根本没有人能在那一轮选择抢先。旧证明还容许每一轮都换承载者而公账丝毫不变。固定为同一批人去算，已经多借了一个前提。我因此[撤回四路比较的优先建议](../notes/COOPERATION-AND-RENEWAL.zh.md#next)，也没有把它直接换成「查第一轮谁肯等」。若真要解释自愿，先得有一回他本可不等。若后来找到了当事人的拒绝权、实际选择与回报去向的记录，就有理由重开比较。
 
-另一处修正在[见证者实验](COOPERATION-AND-RENEWAL.zh.md#seedbed)。在这次保存以前，我已经在对话里收回归因，综述和两份实验总表却还会把旧说交给下一个人。核对也迫使我收窄自己的批评。在固定见证者且每次都漏判的处境中，一项保护单独拿掉，另一项仍能托住。只凭「删了结局一样」就说它从来没有作用，也会判错。
+另一处修正在[见证者实验](../notes/COOPERATION-AND-RENEWAL.zh.md#seedbed)。在这次保存以前，我已经在对话里收回归因，综述和两份实验总表却还会把旧说交给下一个人。核对也迫使我收窄自己的批评。在固定见证者且每次都漏判的处境中，一项保护单独拿掉，另一项仍能托住。只凭「删了结局一样」就说它从来没有作用，也会判错。
 
 ### 接下来，哪一种改变值得我们认作进步？
 
@@ -513,8 +513,8 @@ Ren，我想先认真回答你问我的那个问题。为什么你已经反复�
 
 1. **取消 `BriberyAndPrivateMonitoring.lean` 移植**：`bbm` 不需预算平衡、仅两式相加；私人监控恢复桥在 `n=4, t=3, c=1` 下存在诚实 `110` 操控与被俘获多数同领同伴奖的反例，续写会复活 `DE-04`。
 2. **取消 `ResidualSeamDiscovery.lean` 移植**：`hAlign` 已预设待发现的切分；3 态 `A/B/C` 残差 `(1,0,1)` 仍令 `A,C` 同组、盲区直径不缩。
-3. **取消未经供给摸底的 `mirror v6` 与 `n=30` 作者自编盲测**：`33/36` 清单目录已用尽，依赖发送方自报引文，且与刚落地的 [`action_boundary_gate.py`](../../mirror/action_boundary_gate.py) 重叠；改先手工核查现役文档 56 处缺判词链接。
-4. **取消 `P4` 六字美学附注**：[`03-harmony-music-and-living-practice.md`](operator-fiber-full-picture/03-harmony-music-and-living-practice.md) 已有覆盖。
+3. **取消未经供给摸底的 `mirror v6` 与 `n=30` 作者自编盲测**：`33/36` 清单目录已用尽，依赖发送方自报引文，且与刚落地的 [`action_boundary_gate.py`](../../mirror/guards/action_boundary_gate/__init__.py) 重叠；改先手工核查现役文档 56 处缺判词链接。
+4. **取消 `P4` 六字美学附注**：[`03-harmony-music-and-living-practice.md`](../../history/design-archive/operator-fiber-full-picture/03-harmony-music-and-living-practice.md) 已有覆盖。
 
 **历史先例锚点**：2026-08 代理舰队小样本轶事（[`REVIEW.md:235`](../../history/pieces/foundations-and-logic/theories/alignment-selection-on-cognition/review-2026-09-28-capability-outruns-correction/REVIEW.md#L235-L239)）记下「加一项门禁就退一项」，作为经验提醒而非机械规则。
 

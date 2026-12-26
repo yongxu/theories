@@ -54,7 +54,7 @@
 
 被最多模块使用的声明就是实际的内核：`Observation.Closed`（27 个模块）、`Unfolding.Process`（17）、`Persistence.ViabilityKernel`（17）、`Observation.FiberSplit`（16）、`Persistence.Gfp`（16）、`Boundaries.ParamIndep`（13）。
 
-重跑方法：在 `formal/` 下 `lake +leanprover/lean4:v4.30.0-rc2 env lean ../docs/design/formal-spine-review/tools/depgraph.lean`（只读已编译的 olean，约半分钟，不触发构建），再在输出目录运行 `tools/analyze.py`。当天的完整输出在 [`tools/analysis-2026-12-11.txt`](tools/analysis-2026-12-11.txt)。
+重跑方法：在 `formal/` 下 `lake +leanprover/lean4:v4.30.0-rc2 env lean ../history/design-archive/formal-spine-review/tools/depgraph.lean`（只读已编译的 olean，约半分钟，不触发构建），再在输出目录运行 `tools/analyze.py`。当天的完整输出在 [`tools/analysis-2026-12-11.txt`](tools/analysis-2026-12-11.txt)。
 
 ---
 
@@ -215,7 +215,7 @@ Codex 自述 Rank 0–2 是选择性阅读；Opus 读者对若干长证明只读
 
 三位各想一个问题，互相看不到对方：一位 Fable 想"为证 → 懂 → 说的长程，主干现在该怎么立"（[`round1/02-fable-architecture.md`](round1/02-fable-architecture.md)），一位 Fable 想"四柱背后真正成立的定理是什么"（[`round1/03-fable-pillars.md`](round1/03-fable-pillars.md)），Codex 接着上一轮挑另一侧的错、把接缝定理写成 Lean、并排出与移植线的先后（[`round1/01-codex-astra-ultra.md`](round1/01-codex-astra-ultra.md)）。这一轮允许对单个草稿文件做 Lean 检查。
 
-**本节的证据地位。** 〔草稿已核〕指：陈述与证明在 [`round1/lean/`](round1/lean/) 的草稿文件里，对着 `main` 已编译的 `Dao.Core` 检查通过，综合时重跑过；它们**不在 `Dao` 库里**，没有过架构门，也没有进公理扫描。除注明者外，草稿里的定理 `#print axioms` 为空。
+**本节的证据地位。** 〔草稿已核〕指：陈述与证明在 [`round1/lean/`](../../../history/design-archive/formal-spine-review/round1/lean/) 的草稿文件里，对着 `main` 已编译的 `Dao.Core` 检查通过，综合时重跑过；它们**不在 `Dao` 库里**，没有过架构门，也没有进公理扫描。除注明者外，草稿里的定理 `#print axioms` 为空。
 
 ### 8.1 三处独立的汇合
 
@@ -227,7 +227,7 @@ Codex 自述 Rank 0–2 是选择性阅读；Opus 读者对若干长证明只读
 
 ### 8.2 现在有 Lean 草稿证明的
 
-**一个核（K0）。** 〔草稿已核〕[`round1/lean/arch-MotherA.lean`](round1/lean/arch-MotherA.lean)
+**一个核（K0）。** 〔草稿已核〕[`round1/lean/arch-MotherA.lean`](../../../history/design-archive/formal-spine-review/round1/lean/arch-MotherA.lean)
 
 ```lean
 def Kernel {S : Type u} (R : S → S → Prop) (G : S → Prop) : S → Prop := Gfp (guardBoxOp R G)
@@ -242,7 +242,7 @@ theorem kernelKerIffFibre (q : S → Q) (G) (s) :
 theorem reachIffRelClosure (P : Process S A) (s t : S) : Reach P s t ↔ relClosure (stepRel P) s t
 ```
 
-**透过一扇窗能签发的最好的存续证书（U1）。** 〔草稿已核〕[`round1/lean/pillars-Joint.lean`](round1/lean/pillars-Joint.lean)。把"在纤维内跳"作为一种额外的步加进过程，取它的存续核：
+**透过一扇窗能签发的最好的存续证书（U1）。** 〔草稿已核〕[`round1/lean/pillars-Joint.lean`](../../../history/design-archive/formal-spine-review/round1/lean/pillars-Joint.lean)。把"在纤维内跳"作为一种额外的步加进过程，取它的存续核：
 
 ```lean
 def JointKernel (P) (q) (G) : S → Prop := ViabilityKernel (withJumps P q) G
@@ -263,7 +263,7 @@ theorem reachLiftIffReadableKernelsClosed :
 
 也就是：**每个可读守卫的存续核都可读，当且仅当可达性沿纤维提升。** 这是"有损观察何时真的致盲"的精确答案，也是 3.1 里那个反例（两个布尔坐标）不致盲的原因。
 
-**律迁移与核的下降（K2，即 M4、M5）。** 〔草稿已核〕[`round1/lean/codex-Spine.lean`](round1/lean/codex-Spine.lean)、`arch-MotherA.lean`
+**律迁移与核的下降（K2，即 M4、M5）。** 〔草稿已核〕[`round1/lean/codex-Spine.lean`](../../../history/design-archive/formal-spine-review/round1/lean/codex-Spine.lean)、`arch-MotherA.lean`
 
 ```lean
 theorem m4 (q : X → S) (T : X → X → Prop) (R : S → S → Prop) :
@@ -301,7 +301,7 @@ theorem noSplitGivesExactPrefixCert (prefixOf : Tr → Q) (D TailProp : Tr → P
 
 **其余。** 〔草稿已核〕带定义域的分解 `readsOffOnIffFibers`（渔场的问题正是 `FiberSplit` 没有定义域参数）；`factorsThroughSectionIff`，`realizedQuotientExistsIff` 是它的一次应用；比较引理 `comparison`/`comparisonAbsorbing`；`floorInvariantByDual`（M6：底线不变就是 `neutralPairInvariant` 用在反序标尺上，供给侧"只差一个定义"）；`openUnfoldingNoBoundedRank`（M12，带"秩能探测增长"的前提）；`globalSectionIffFlatStaticXiang`（P1×P3：整体截面存在 ⇔ 某族局部截面在"忘掉图块"这扇窗的纤维上闭）；`gapUnsaidViaHolonomy`（取 `same := Eq` 时，Lawvere 间隙是和乐定理的单图块情形）；带进展的核 `liveKernelDescends`、`gluedLiveKernelIff`、`mobiusWebSafeDeadlock`（每个单元、每一对都能走，三者合起来不能）；`brokenPillarTwoSafeDeadlock`。`pillars-Open.lean` 的两条计数引理和 `arch-UnitC.lean` 的两处真值检查用了 `omega`，依赖 `propext` 与 `Quot.sound`，进 Core 前需改写。
 
-**一条每个前提都做功的充分性定理（U4）。** 〔草稿已核〕[`round1/lean/pillars-Pipeline.lean`](round1/lean/pillars-Pipeline.lean)：精确投影（P1）、底线不变（P2）、底线之上总有步（P3）三条前提，推出联合过程与宏观过程各自"底线且能走"的存续核。**对它的保留见 8.5。**
+**一条每个前提都做功的充分性定理（U4）。** 〔草稿已核〕[`round1/lean/pillars-Pipeline.lean`](../../../history/design-archive/formal-spine-review/round1/lean/pillars-Pipeline.lean)：精确投影（P1）、底线不变（P2）、底线之上总有步（P3）三条前提，推出联合过程与宏观过程各自"底线且能走"的存续核。**对它的保留见 8.5。**
 
 ### 8.3 四柱：现在能说到哪里
 
@@ -316,7 +316,7 @@ theorem noSplitGivesExactPrefixCert (prefixOf : Tr → Q) (D TailProp : Tr → P
 - **Lean 已经有这套演算。** 境是一串载体与前提（telescope），理是其上 Π 类型的项，辨认是应用（参数表就是那张映射），缺什么是 `apply` 之后剩下的目标。审阅的每类毛病都是库绕开了它的地方：该是应用处用了标签，该是复合处用了合取，一个见证用了两个载体，该是逆命题处用了文字。
 - **单元是"带最小境的定律 + 被检查的链接"，不是一个新的记录类型。** 默认仍是普通定理；境只有在被共享、被实例化、被映射时才起名，而且是显式载体上的小的 Prop 值混入，不用类型类。把境做成 Lean 对象等于造第二套逻辑；"道理从不是一句裸的话"对讲述成立，对 Lean 定理不成立。
 - **派生结果分五种：** 子律（至少构造了母律的一个前提）、见证（一个载体上的闭项）、反模型（陈述由母律生成："前提 i 不可去"）、接缝、无标签别名。
-- **`@[refines]` 换成从证明项检查的 `@[instance_of M]`：** `M` 确实被应用，且不是每个前提都原样传过。`@[pillar]` 只留在母律上，其余声明的柱由它所到达的母律推出；或如 Codex 所说，降为编辑性的检索面，与"一般定律／特化／见证／反模型／拟议的类比"并列。原型已在真实声明上跑通（[`round1/lean/arch-MetaB.lean`](round1/lean/arch-MetaB.lean)）：找出 `agreeRefutesExactClassifier`、`noCutImpliesSelfRefitClosureWall` 是纯别名，`ziCoherenceIffYunNoSplit`、`ziComposeEmergesMacroZi`、`endogenousSigmaGenesis` 的 `@[refines]` 目标根本没被应用。原型的限度：只看顶层前提，作为命令而非属性处理器运行。
+- **`@[refines]` 换成从证明项检查的 `@[instance_of M]`：** `M` 确实被应用，且不是每个前提都原样传过。`@[pillar]` 只留在母律上，其余声明的柱由它所到达的母律推出；或如 Codex 所说，降为编辑性的检索面，与"一般定律／特化／见证／反模型／拟议的类比"并列。原型已在真实声明上跑通（[`round1/lean/arch-MetaB.lean`](../../../history/design-archive/formal-spine-review/round1/lean/arch-MetaB.lean)）：找出 `agreeRefutesExactClassifier`、`noCutImpliesSelfRefitClosureWall` 是纯别名，`ziCoherenceIffYunNoSplit`、`ziComposeEmergesMacroZi`、`endogenousSigmaGenesis` 的 `@[refines]` 目标根本没被应用。原型的限度：只看顶层前提，作为命令而非属性处理器运行。
 - **合取何时是定理：** 当它是伪装的等价式，或是一个概念的展开；否则是定律的乘积，应拆开。真正的综合是**复合**：两个机制作用在同一个带类型的载体上；结论各支由前提连成一组；每个机制的关键前提各有反模型说明去掉它结论就失败。机械的一半可以自动算（前提连通分组）；门应当标记而不是拒绝，因为同一对象上的对照（双钟）也会分成两组。
 - **懂需要每条公开定律带上：** 最小的境；每个前提的地位（锋利且有反模型／仅构造性需要／为方便／未定）；每个蕴含的逆向地位；一个闭的见证；它的链接。"用到"不等于"必要"（`lateMarginBreach` 的 `hInit` 在证明里用了却不需要），所以两样都要：机械的"用到了什么"和带反模型的"缺了会怎样"。从已编译环境可以机械抽出六样：用到的前提、前提连通分组、触及的结构字段、原样传过与被构造的前提、`apply` 之后剩下的目标、生成的"前提 i 不可去"陈述。
 - **说：** Lean 给每条定律一个形状键和实例序；"最值得说"需要目的与比较准则，应明写在使用的境里，不进证明核。懂也不是把一句话唯一地反演回一个境：许多境支持同一句话，好的重建给出相关结构、可能的解释，以及能区分它们的那个前提。
@@ -396,7 +396,7 @@ One-Wen 稿（[`../wen-unification/ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh
 
 **顺序问题二："最小的境"先在 Lean 做还是先在《文》做。** 母律先在 Lean 做，境的命名和辨认映射归《文》。
 
-- 先在 Lean：从已编译的证明项可以机械抽出"用到的前提、原样传过的前提、前提连通分组、`apply` 后剩下的目标"（原型在 [`round1/lean/arch-MetaB.lean`](round1/lean/arch-MetaB.lean)），"前提不可去"的反模型也由核检查。《文》这边今天没有等价的抽取。
+- 先在 Lean：从已编译的证明项可以机械抽出"用到的前提、原样传过的前提、前提连通分组、`apply` 后剩下的目标"（原型在 [`round1/lean/arch-MetaB.lean`](../../../history/design-archive/formal-spine-review/round1/lean/arch-MetaB.lean)），"前提不可去"的反模型也由核检查。《文》这边今天没有等价的抽取。
 - 归《文》：8.4 的裁决是境不做成 Lean 里的一等对象。Lean 交出的是每条母律的最小前提串和前提地位表；把它们组织成境树、记录"当前的境如何满足所需的境"，是《文》的中间表示的事。
 - 只存在于《文》的律，就地做。
 
@@ -404,7 +404,7 @@ One-Wen 稿（[`../wen-unification/ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh
 
 ## 9. 第二轮：一攻、一建、一查
 
-第二轮让一位 Fable 用本稿第 3 节给现有库定的同一把筛子去筛第 8 节（[`round2/02-fable-attack.md`](round2/02-fable-attack.md)），让 Codex 像查库那样去试着打破两位 Fable 的结果并把 M13 证出来（[`round2/01-codex-astra-ultra.md`](round2/01-codex-astra-ultra.md)），另有一位 Fable 在真实的 `CoupledZiWeb` 上兑现欠着的修复定理（[`round2/03-fable-build.md`](round2/03-fable-build.md)，见 9.8）。草稿 Lean 在 [`round2/lean/`](round2/lean/)，综合时全部重跑通过。
+第二轮让一位 Fable 用本稿第 3 节给现有库定的同一把筛子去筛第 8 节（[`round2/02-fable-attack.md`](round2/02-fable-attack.md)），让 Codex 像查库那样去试着打破两位 Fable 的结果并把 M13 证出来（[`round2/01-codex-astra-ultra.md`](round2/01-codex-astra-ultra.md)），另有一位 Fable 在真实的 `CoupledZiWeb` 上兑现欠着的修复定理（[`round2/03-fable-build.md`](round2/03-fable-build.md)，见 9.8）。草稿 Lean 在 [`round2/lean/`](../../../history/design-archive/formal-spine-review/round2/lean/)，综合时全部重跑通过。
 
 **一句话：第 8 节的方向保留，强度要降，中心要改口。** 中心不是"发现了一个算子"，而是：库里本来就有的那个算子，用在两种关系上时**不交换**，不交换的两个缺口各有精确判据；这是"转移系统上的知识与时间"的标准理论，本库把它零公理地形式化了，并用它修好了自己。
 
@@ -429,7 +429,7 @@ One-Wen 稿（[`../wen-unification/ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh
 
 ### 9.2 真正的内容：四个核，两条交换定理
 
-对三元组（过程 `P`、窗 `q`、守卫 `G`），有四个逐层包含的集合，在一个六状态的例子上两两不同（〔草稿已核〕[`round3/lean/zi-Zi.lean`](round3/lean/zi-Zi.lean) 的 `fourLevels`、`sixSeparates`）：
+对三元组（过程 `P`、窗 `q`、守卫 `G`），有四个逐层包含的集合，在一个六状态的例子上两两不同（〔草稿已核〕[`round3/lean/zi-Zi.lean`](../../../history/design-archive/formal-spine-review/round3/lean/zi-Zi.lean) 的 `fourLevels`、`sixSeparates`）：
 
 ```
 JointKernel P q G  ⊆  ViabilityKernel P (KnowsAlways P q G)  ⊆  KnowsAlways P q G  ⊆  ViabilityKernel P G
@@ -453,7 +453,7 @@ theorem knowsAlwaysIsJointIff :
 
 **"不变"二字不能省。** 两路各给了四状态反例（`unionKernelIsNotBestCertificate`）：状态 `x, m1, m2, bad`，读数 `0,1,1,2`，步 `x→m1`、`m1→m1`、`m2→bad`，守卫"不是 bad"。读数与 `x` 相同的状态都存续，一次性的读者可以签发 `x`；联合核却拒绝它（步、跳、步到达 bad）。所以第 8.2 节把 U1 叫作"透过一扇窗能签发的最好的存续证书"是**错的**，8.3 里"恰在步核之内、并核之外时致盲"也是错的。
 
-带进展时判据要换（〔草稿已核〕[`round2/lean/codex-M13.lean`](round2/lean/codex-M13.lean) 的 `readableLiveKernelsIff`）：每个可读守卫的"且能走"的核可读，当且仅当：对同读数的 `s, t`，若从 `s` 可达的每个状态都能走，则从 `t` 可达的每个状态也能走，且其读数都能从 `s` 达到。匹配义务只从"一直能走"的代表出发；无条件的 `ReachLift` 在这里过强。
+带进展时判据要换（〔草稿已核〕[`round2/lean/codex-M13.lean`](../../../history/design-archive/formal-spine-review/round2/lean/codex-M13.lean) 的 `readableLiveKernelsIff`）：每个可读守卫的"且能走"的核可读，当且仅当：对同读数的 `s, t`，若从 `s` 可达的每个状态都能走，则从 `t` 可达的每个状态也能走，且其读数都能从 `s` 达到。匹配义务只从"一直能走"的代表出发；无条件的 `ReachLift` 在这里过强。
 
 ### 9.3 这是标准理论
 
@@ -526,7 +526,7 @@ theorem knowsAlwaysIsJointIff :
 
 ### 9.8 建方的结果：修复后的宏观子定理
 
-建方 Fable 在写完 9.1–9.7 之后返回（[`round2/03-fable-build.md`](round2/03-fable-build.md)；三个候选文件在 [`round2/lean/`](round2/lean/) 的 `build-Kernel.lean`、`build-Seams.lean`、`build-MacroUnit.lean`）。后两个文件导入尚不存在的 `Dao.Core.Kernel`，所以检查方式是把三个文件拼成一个只导入 Core 的草稿文件；综合时按此重跑：通过，290 个新声明（115 条定理）全部零公理，与 `Dao.Core.*` 现有的短名无一冲突，第一轮用过 `omega`/`decide` 的证明都已改写。
+建方 Fable 在写完 9.1–9.7 之后返回（[`round2/03-fable-build.md`](round2/03-fable-build.md)；三个候选文件在 [`round2/lean/`](../../../history/design-archive/formal-spine-review/round2/lean/) 的 `build-Kernel.lean`、`build-Seams.lean`、`build-MacroUnit.lean`）。后两个文件导入尚不存在的 `Dao.Core.Kernel`，所以检查方式是把三个文件拼成一个只导入 Core 的草稿文件；综合时按此重跑：通过，290 个新声明（115 条定理）全部零公理，与 `Dao.Core.*` 现有的短名无一冲突，第一轮用过 `omega`/`decide` 的证明都已改写。
 
 **修复后的定理**〔草稿已核〕。`CoupledZiWeb` 没有任何字段把图册与动作系起来，所以要让图册约束动力学，必须多给一个数据：`frame : JointS → Act → Claim → AtlasVal`，即一次动作写下的截面。变体过程只在两处不同于 `toMacroZi`：`step` 里的 `GlobalSection W.atlas` 换成"`frame s a` 处处被图册许可"，`guard` 里的换成"存在一步"。
 
@@ -574,7 +574,7 @@ Ren 的决定（2026-12-11，经主管线转达并在其记录里核对过原话
 
 ### 10.1 "子即核"的精确陈述与地位
 
-记号：对 `Z : Zi …`，`P := Z.toProcess`，`q := Z.horizon`，`G := Z.guard`。以下除注明者外均为〔草稿已核〕（[`round3/lean/zi-Zi.lean`](round3/lean/zi-Zi.lean)，59 个声明，零公理，综合时重跑通过）；它们不在库里。完整论证见 [`round3/01-fable-zi-kernel.md`](round3/01-fable-zi-kernel.md)。
+记号：对 `Z : Zi …`，`P := Z.toProcess`，`q := Z.horizon`，`G := Z.guard`。以下除注明者外均为〔草稿已核〕（[`round3/lean/zi-Zi.lean`](../../../history/design-archive/formal-spine-review/round3/lean/zi-Zi.lean)，59 个声明，零公理，综合时重跑通过）；它们不在库里。完整论证见 [`round3/01-fable-zi-kernel.md`](round3/01-fable-zi-kernel.md)。
 
 **更正后的一句话。** 一个子，是一个单元（过程、窗、守卫）连同它的**身**里的一个点；身是"守卫且还能走"之内、对单元自己的步和自己的窗同时封闭的最大集合，它等于**从外面看到的同一个单元的盆**经窗的拉回。这说的是"持久不裂"，而且只是它。"成象"（存在一个精确的宏观过程）和"作为整体耦合外界"是另外两个条件，核看不见它们。
 
@@ -703,7 +703,7 @@ def Triple.AsWhole (T) : Prop := FiberLift T.proc T.window
 
 ## 11. "在一扇窗上求优，会把状态推进看不见的区域"：能说到哪里
 
-总纲开篇说：系统只在自身偏好的闭环里自锁时，会在看不见处掏空支撑自己的底座。第二轮的攻方认为本项目自己的定理更可能在这里（9.9）。主管线据此要一个草稿回合，一建一攻，只出草稿不落库。建方是一位 Fable（[`round4/02-fable-build.md`](round4/02-fable-build.md)），攻方是 Codex，先于建方打这句话的各种写法（[`round4/01-codex-adversary.md`](round4/01-codex-adversary.md)），再打建方的陈述并做了它自己说该委托的那个证明（[`round4/03-codex-attack-and-fishery.md`](round4/03-codex-attack-and-fishery.md)）。草稿 Lean 在 [`round4/lean/`](round4/lean/)，综合时经串行锁逐个重跑：`build-Blind.lean` 通过（48 条零公理），`codex-WindowBudget.lean` 通过（10 条），`codex-LandedCatch.lean` 通过（22 条）；都只导入 Core，都不在库里。
+总纲开篇说：系统只在自身偏好的闭环里自锁时，会在看不见处掏空支撑自己的底座。第二轮的攻方认为本项目自己的定理更可能在这里（9.9）。主管线据此要一个草稿回合，一建一攻，只出草稿不落库。建方是一位 Fable（[`round4/02-fable-build.md`](round4/02-fable-build.md)），攻方是 Codex，先于建方打这句话的各种写法（[`round4/01-codex-adversary.md`](round4/01-codex-adversary.md)），再打建方的陈述并做了它自己说该委托的那个证明（[`round4/03-codex-attack-and-fishery.md`](round4/03-codex-attack-and-fishery.md)）。草稿 Lean 在 [`round4/lean/`](../../../history/design-archive/formal-spine-review/round4/lean/)，综合时经串行锁逐个重跑：`build-Blind.lean` 通过（48 条零公理），`codex-WindowBudget.lean` 通过（10 条），`codex-LandedCatch.lean` 通过（22 条）；都只导入 Core，都不在库里。
 
 **一句话：这句话作为一般定律是假的；作为机制，它拆成三件各自成立的事，其中一件有精确的期限。** 不能说的那一句是："在一扇窗上求优，必然把系统赶进盲区，然后赶出它自己的存续核。"
 

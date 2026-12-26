@@ -36,7 +36,7 @@ I read the consolidated dossier in full and checked the disputed passages agains
 
 ## 2. M4, M5, the macro repair, and M3
 
-**Checked in scratch.** I used one file and the prescribed Lean toolchain. All ten theorem declarations reported empty axiom lists. The proofs use no `simp`, `omega`, `funext`, `propext`, `Classical` or choice fallback. The file includes the imports, proofs, counterexample and `#print axioms` commands. I made no repository changes and ran no build or test suite. [Complete scratch file](lean/codex-Spine.lean)
+**Checked in scratch.** I used one file and the prescribed Lean toolchain. All ten theorem declarations reported empty axiom lists. The proofs use no `simp`, `omega`, `funext`, `propext`, `Classical` or choice fallback. The file includes the imports, proofs, counterexample and `#print axioms` commands. I made no repository changes and ran no build or test suite. [Complete scratch file](../../../../history/design-archive/formal-spine-review/round1/lean/codex-Spine.lean)
 
 ### M4 — exactly when all closed laws pull back
 
@@ -88,7 +88,7 @@ The processes share their action type and the fine guard is the pullback of the 
 
 ### What M5 forces `ziComposeEmergesMacroZi` to become
 
-**Enabled actions do not descend in the current `CoupledZiWeb`.** I changed the `allowed` field of `stageOneWeb` to `fun s _ => s.2 = true` and adjusted its consistency witness. The original macro theorem still applies. `(false,true)` and `(false,false)` give the same macro observation, yet action `false` is enabled only at the first. Thus no macro process can satisfy M5's labelled exactness for this web and observation. This is stronger evidence than observing that `allowed` is a free field. [Checked counterexample](lean/codex-Spine.lean) · [Original theorem still applies](lean/codex-Spine.lean)
+**Enabled actions do not descend in the current `CoupledZiWeb`.** I changed the `allowed` field of `stageOneWeb` to `fun s _ => s.2 = true` and adjusted its consistency witness. The original macro theorem still applies. `(false,true)` and `(false,false)` give the same macro observation, yet action `false` is enabled only at the first. Thus no macro process can satisfy M5's labelled exactness for this web and observation. This is stronger evidence than observing that `allowed` is a free field. [Checked counterexample](../../../../history/design-archive/formal-spine-review/round1/lean/codex-Spine.lean) · [Original theorem still applies](../../../../history/design-archive/formal-spine-review/round1/lean/codex-Spine.lean)
 
 Use the process of observed steps:
 
@@ -98,7 +98,7 @@ def observedProcess {X : Type u} {Z : Type v} {A : Type w}
   step z a z' := ∃ s t, q s = z ∧ P.step s a t ∧ q t = z'
 ```
 
-I checked that M5's local condition for this construction is **equivalent** to equality of the sets of observed successors, action by action, on each fibre. That is the appropriate general test for a nondeterministic system. For the present deterministic `jointNext`, the existing next-observation congruence supplies the successor value. Under the original global-section hypothesis, the remaining necessary condition is precisely fibrewise equivalence of `allowed`. The repaired theorem below also checked. [Exactness characterization](lean/codex-Spine.lean) · [Full macro proof](lean/codex-Spine.lean)
+I checked that M5's local condition for this construction is **equivalent** to equality of the sets of observed successors, action by action, on each fibre. That is the appropriate general test for a nondeterministic system. For the present deterministic `jointNext`, the existing next-observation congruence supplies the successor value. Under the original global-section hypothesis, the remaining necessary condition is precisely fibrewise equivalence of `allowed`. The repaired theorem below also checked. [Exactness characterization](../../../../history/design-archive/formal-spine-review/round1/lean/codex-Spine.lean) · [Full macro proof](../../../../history/design-archive/formal-spine-review/round1/lean/codex-Spine.lean)
 
 ```lean
 theorem webBasinDescends
@@ -144,7 +144,7 @@ theorem m3 {A : Type} (a b : A) (ab : a ≠ b)
 
 `false` means “no alarm”. The prefix includes times `0` through `T`. No decidable equality on `A` is needed. `good` and `extend` state exactly which explicit streams the construction uses. The claim fails on the class consisting only of the constant good stream.
 
-For domain applications I would publish the more general `m3Split` first. For every horizon it asks for two **admitted** trajectories with equal observed prefixes, one safe and one violating. It proves that every sound monitor passes an admitted violation. I checked that formulation using `soundPrefixMonitorPassesBad`. A plant application then has one genuine obligation: exhibit those two **plant trajectories**. A theorem on unrestricted Boolean streams cannot discharge it. [General checked theorem](lean/codex-Spine.lean) · [Existing Core lemma](../../../../formal/Dao/Core/Kernel/Boundaries.lean#L69)
+For domain applications I would publish the more general `m3Split` first. For every horizon it asks for two **admitted** trajectories with equal observed prefixes, one safe and one violating. It proves that every sound monitor passes an admitted violation. I checked that formulation using `soundPrefixMonitorPassesBad`. A plant application then has one genuine obligation: exhibit those two **plant trajectories**. A theorem on unrestricted Boolean streams cannot discharge it. [General checked theorem](../../../../history/design-archive/formal-spine-review/round1/lean/codex-Spine.lean) · [Existing Core lemma](../../../../formal/Dao/Core/Kernel/Boundaries.lean#L69)
 
 ## 3. Sequence the Lean restructuring and the Wen-Core port
 

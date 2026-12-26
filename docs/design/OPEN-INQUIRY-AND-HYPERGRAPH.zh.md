@@ -8,8 +8,8 @@
 
 ## 一、收窄边界（保留底座，冻结玩具续写）
 
-- [`CONCERN-AND-REVISION.zh.md`](CONCERN-AND-REVISION.zh.md#L5-L7)：顶部补冻结说明，关闭后续续写，将 `empirical/agents/concern-contrast/` 归档为历史说明材料，并明示人工自然交接样本仍为 `0`。
-- [`UNFORESEEN.zh.md`](UNFORESEEN.zh.md#L59)：在 §2 补充封闭有限图与零容量单调假设说明（[`Lineage.lean`](../../formal/Dao/Alignment/Theory/Lineage.lean#L312) `residualIff` / `withstandsIff`），将 §4 [`mirror/local_return.py`](../../mirror/local_return.py)（255 态一维自动机）与 §5 [`wen/bridges/replay_routes.py`](../../wen/bridges/replay_routes.py)（依赖未撤 `VerdictKernel` 与 3 张硬编码图的构建冒烟检查）明确降级为说明性检查，不再作为演化再生实证。
+- [`CONCERN-AND-REVISION.zh.md`](../notes/CONCERN-AND-REVISION.zh.md#L5-L7)：顶部补冻结说明，关闭后续续写，将 `empirical/agents/concern-contrast/` 归档为历史说明材料，并明示人工自然交接样本仍为 `0`。
+- [`UNFORESEEN.zh.md`](../notes/UNFORESEEN.zh.md#L59)：在 §2 补充封闭有限图与零容量单调假设说明（[`Lineage.lean`](../../formal/Dao/Alignment/Theory/Lineage.lean#L312) `residualIff` / `withstandsIff`），将 §4 [`mirror/local_return.py`](../../mirror/calculators/local_return.py)（255 态一维自动机）与 §5 [`wen/bridges/replay_routes.py`](../../wen/bridges/replay_routes.py)（依赖未撤 `VerdictKernel` 与 3 张硬编码图的构建冒烟检查）明确降级为说明性检查，不再作为演化再生实证。
 - [`mirror/README.md`](../../mirror/README.md#L225)：明确 `lineage`、`inquiry`、`renewal`、`replies`、`choice_examples` 为封闭有限表计算器，Python↔Lean 形式等价尚未证明。
 
 ---
@@ -28,7 +28,7 @@
 
 > 边界：本模块刻画**给定依赖结构与关联故障掩码**下的再生核与容量拥挤，**不解决**表外新类型如何首次诞生的开放式演化问题。
 
-### 2. [`MisspecifiedInquiry.lean`](../../formal/Dao/Alignment/Theory/MisspecifiedInquiry.lean)（扩展 `Observation`、`FiniteResponse`、`AcquiredReading`）
+### 2. [`MisspecifiedInquiry.lean`](../../formal/Dao/Alignment/Theory/InquiryReading.lean)（扩展 `Observation`、`FiniteResponse`、`AcquiredReading`）
 
 | 声明 | 行号 | 数学内容 |
 | :--- | :--- | :--- |
@@ -42,7 +42,7 @@
 
 ## 三、两项预注册 `$0` GPU 外部实证（均为追溯性公开数据的分析前哈希冻结）
 
-### A. [`dep-cut-resilience-v1`](../../empirical/external/dep-cut-resilience-v1/RESULTS.md) + [`mirror/hypergraph_cut.py`](../../mirror/hypergraph_cut.py) — **`DEFEATED`**
+### A. [`dep-cut-resilience-v1`](../../empirical/external/dep-cut-resilience-v1/RESULTS.md) + [`mirror/hypergraph_cut.py`](../../mirror/calculators/hypergraph_cut.py) — **`DEFEATED`**
 
 - **预注册锚点**：[`FREEZE-SPEC.json`](../../empirical/external/dep-cut-resilience-v1/FREEZE-SPEC.json)（`2026-12-21T15:30:10Z` 冻结，8/8 文件 SHA-256 核验通过，`RESULTS.json` 晚于冻结 `+966.3s`）。
 - **外部基质**：`crates.io` + `deps.dev` + `OSV/RustSec/GHSA`（`N = 60` 个独立 Rust crate 仓库，与 `L5` Python 仓库 100% 不交；`T = 2024-01-01` 之后 730 天内 `32` 组去重公告、`47` 次暴露事件、涉及 `21` 个根包）。

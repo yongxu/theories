@@ -6,12 +6,26 @@ Pure Python 3.11+ stdlib only. Zero floats. Zero bare assert statements.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import pathlib
 import subprocess
 import unittest
 
+import mirror  # noqa: F401
 from mirror.contracts import loads_strict_json
 from mirror.freeze_locks import audit_freeze_specs_no_live_code, verify_freeze_spec
+
+
+def _resolve_live_or_alias_path(rel_path: str) -> pathlib.Path:
+    direct = REPO_ROOT / rel_path
+    if direct.is_file():
+        return direct
+    if rel_path.startswith("mirror/") and rel_path.endswith(".py"):
+        mod_name = "mirror." + rel_path[len("mirror/") : -3].replace("/", ".")
+        spec = importlib.util.find_spec(mod_name)
+        if spec is not None and spec.origin is not None:
+            return pathlib.Path(spec.origin)
+    return direct
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 REPLAY_INDEX_PATH = REPO_ROOT / "empirical" / "mirror" / "REPLAY-INDEX.json"
@@ -99,7 +113,7 @@ class TestFrozenReplayContract(unittest.TestCase):
         self.assertIsInstance(frozen_runtime_commit, str)
         self.assertEqual(sorted(frozen_runtime.keys()), sorted(FROZEN_FILES))
         for rel_path, expected_digest in frozen_runtime.items():
-            fpath = REPO_ROOT / rel_path
+            fpath = _resolve_live_or_alias_path(rel_path)
             self.assertTrue(fpath.is_file(), f"missing frozen file: {rel_path}")
             self.assertEqual(_sha256_git_blob(frozen_runtime_commit, rel_path), expected_digest)
 
@@ -141,10 +155,10 @@ class TestFrozenReplayContract(unittest.TestCase):
                 self.assertIsInstance(entry["git_commits"], dict)
                 self.assertTrue(entry["git_commits"])
                 for rel_file in entry["locked_runtime_source_files"]:
-                    self.assertTrue((REPO_ROOT / rel_file).is_file(), rel_file)
+                    self.assertTrue(_resolve_live_or_alias_path(rel_file).is_file(), rel_file)
                 baseline_head = index["baseline_head"]
                 for dep in entry["unlocked_runtime_dependencies"]:
-                    dep_path = REPO_ROOT / dep["path"]
+                    dep_path = _resolve_live_or_alias_path(dep["path"])
                     self.assertTrue(dep_path.is_file(), dep["path"])
                     self.assertIn("baseline_sha256", dep, dep["path"])
                     self.assertNotIn("sha256", dep, dep["path"])

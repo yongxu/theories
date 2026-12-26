@@ -2,11 +2,11 @@
 
 **从一次没有改动答案的成功，到学会以后还能重学**
 
-2026-12-21 · [Ren 与 AI 协作者](../../COMMONS.md) · [重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#next) · [续篇，两处都听见了，为什么能分开改？](../how-roles-form/paper-zh.md)
+2026-12-21 · [Ren 与 AI 协作者](../../COMMONS.md) · [重新发现基本概念](../../notes/REDISCOVERING-CONCEPTS.zh.md#next) · [续篇，两处都听见了，为什么能分开改？](../how-roles-form/paper-zh.md)
 
 > **2026-12-21 收窄与重建说明。** 复核后，原稿保留三样：第一节与第八节的原问、第七节对 Sayegh 等数据的负结果，以及「静态表象相同而重学能力不同」的问题意识。第二至六节的定理在各自模型内仍成立，但它们固定来件 `010`、两只盘、每格两位、规则确定且无噪声，**不可当作可塑性、局部归功或重学能力的一般结论引用**（四态下界改期限或分工即降为三态；[ContactHistory](../../../formal/Dao/Alignment/Quantitative/ContactHistory.lean) 的参数窗为跑通 `010` 而挑，如 $r\in[0.32,0.34]$；[ChangeEvidence](../../../formal/Dao/Alignment/Quarantined/ChangeEvidence.lean) 只比较了两种手选规则，未形式化带噪声 KL）。各旧 Lean 文件开头已加收窄或撤回横幅，未删定理。
 >
-> **重建进展（见文末第九节）。** 形式化已迁出 `Dao.Alignment.Theory` 的二值孤岛，在 Mathlib 层 [EligibilitySNR](../../../formal/Dao/Analysis/Dynamics/EligibilitySNR.lean) 把原问翻译为已知框架（匹配滤波 North 1943、三因素/节点扰动方差 Werfel–Xie–Seung 2005、二次遗忘–可塑权衡 Anderson–Duffin 1969 / Kirkpatrick 2017 / Farajtabar 2020）——**不声称新数学**。配套的 `author-built` 确定性 CPU 神经网络检验 [Exp 1](../../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md) 中，主假设 `F4a` 与 `F4b` 均已诚实判负（`DEFEATED`）。总览见[重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#change)。
+> **重建进展（见文末第九节）。** 形式化已迁出 `Dao.Alignment.Theory` 的二值孤岛，在 Mathlib 层 [EligibilitySNR](../../../formal/Dao/Analysis/Dynamics/EligibilitySNR.lean) 把原问翻译为已知框架（匹配滤波 North 1943、三因素/节点扰动方差 Werfel–Xie–Seung 2005、二次遗忘–可塑权衡 Anderson–Duffin 1969 / Kirkpatrick 2017 / Farajtabar 2020）——**不声称新数学**。配套的 `author-built` 确定性 CPU 神经网络检验 [Exp 1](../../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md) 中，主假设 `F4a` 与 `F4b` 均已诚实判负（`DEFEATED`）。总览见[重新发现基本概念](../../notes/REDISCOVERING-CONCEPTS.zh.md#change)。
 
 ## 摘要
 
@@ -25,7 +25,7 @@
 
 甲有两格，分别管两种堵法。乙也有两格，分别管两只盘。表 `10` 表示第一格输出 1，第二格输出 0。四格最初都输出 0。盘从甲到乙可以直送，也可以接反。记甲送 0 时乙收到的盘为 $w$，送 1 时就收到另一只。**没有人告诉工人 $w$。** 配好的含义是，停在这时无论下一件来哪种活，两人都能做成。研究者能核对两个可能的答案，工人每次只经历实际来的那一件。
 
-[前一轮](../../design/REDISCOVERING-CONCEPTS.zh.md#feedback)的工人可以在失败时翻转刚用的一格，翻过后歇一轮。那时已经把「哪一格」交给了更新者。早些时候[接线和出口的研究](../../../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/feedback/LESSONS.md#return)还留下一个警告。两处错误会互相抵消，答复改对了，改动可能落在错误的位置。有些表现只用等待时长就能重放。[另一个旧例](../../../history/explorations/direction-review-20261216/formation-of-concern/OneReturn.lean#L52)中，当次什么都没写成的一次返回，改变了下一次返回能否留下记录。
+[前一轮](../../notes/REDISCOVERING-CONCEPTS.zh.md#feedback)的工人可以在失败时翻转刚用的一格，翻过后歇一轮。那时已经把「哪一格」交给了更新者。早些时候[接线和出口的研究](../../../history/branches/organizing-action-20261216/docs/design/direction-review/organizing-action/feedback/LESSONS.md#return)还留下一个警告。两处错误会互相抵消，答复改对了，改动可能落在错误的位置。有些表现只用等待时长就能重放。[另一个旧例](../../../history/explorations/direction-review-20261216/formation-of-concern/OneReturn.lean#L52)中，当次什么都没写成的一次返回，改变了下一次返回能否留下记录。
 
 这回每格单独工作。用它时就从它取出答案，接触也会改变该格的内部状态。操作结束，盘被收走。随后所有格同时收到成败。没有人回头查四格的总记录，也没有人指挥某一格翻转。我们仍给定两条可以分开的接触路径。若所有格从一开始就受到完全相同的作用、起点和响应规律也相同，逐步下去它们仍然相同。
 
@@ -232,7 +232,7 @@ $$
 
 回到原来改过一次要歇一轮的乙。先做完一批活，批内不改表，之后才收完这一批回报。每件只回一次，按回报到达顺序改，迟到的步数可以各自取 $[l,l+s]$ 中任一整数，同一时刻到达的可以按任意次序排队。给重放者完整来件和盘的记录、初表，连每件是否失败也能预先算出。公开队列只报到达时间和成败。
 
-在这一口径下，哪怕只求重现结算完成后**某一只指定盘**会拿什么工具，充要条件仍是**用过不同盘的两次失败，可能到达的时间窗互不相交**。若相交，让它们紧挨着在交集中同一刻到达，交换顺序。乙在这两次中恰好改一次，交换后两格输出逐格相反，后续同一组结算保持这个差异。若不相交，看到一声失败就可以确定是哪只盘。见 [AnonymousFeedback 的 `finalPickIff`](../../../formal/Dao/Alignment/Theory/AnonymousFeedback.lean)。
+在这一口径下，哪怕只求重现结算完成后**某一只指定盘**会拿什么工具，充要条件仍是**用过不同盘的两次失败，可能到达的时间窗互不相交**。若相交，让它们紧挨着在交集中同一刻到达，交换顺序。乙在这两次中恰好改一次，交换后两格输出逐格相反，后续同一组结算保持这个差异。若不相交，看到一声失败就可以确定是哪只盘。见 [AnonymousFeedback 的 `finalPickIff`](../../../formal/Dao/Alignment/Theory/TrayFeedback.lean)。
 
 用一个连同刻排队也不用的例子试试。甲表 `01`，乙表 `10`，两人都能改。这个处境从旧空表两人都能改、来件 `10` 就到得了。暂时固定甲。时刻 0 和 1 依次做任务 0 和 1，都是失败。迟到两至四步。时刻 3 和 4 各收到一声失败，两个来源次序都合法。下一件 0 同样拿到盘 0，按这两种次序乙却会拿不同的工具。
 

@@ -22,7 +22,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from mirror import m2_refresher, second_checker  # noqa: E402
 
-REFRESHER_PATH = REPO_ROOT / "mirror" / "m2_refresher.py"
+REFRESHER_PATH = REPO_ROOT / "mirror" / "wen" / "m2_refresher.py"
 TEST_PATH = Path(__file__).resolve()
 
 

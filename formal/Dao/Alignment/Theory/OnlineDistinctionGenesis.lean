@@ -7,8 +7,7 @@ import Dao.Core.Kernel.Boundaries
 import Dao.Core.Structure.GroupFactorization
 import Dao.Core.Structure.SymmetryComposition
 import Dao.Alignment.Theory.DistinctionGenesis
-import Dao.Alignment.Theory.AcquiredReading
-import Dao.Alignment.Theory.MisspecifiedInquiry
+import Dao.Alignment.Theory.InquiryReading
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -73,8 +72,8 @@ open Dao.Core.Kernel.Boundaries
 open Dao.Core.Dissipation.Deadlines
 open Dao.Core.Structure.SymmetryComposition
 open Dao.Alignment.Theory.DistinctionGenesis
-open Dao.Alignment.AcquiredReading
-open Dao.Alignment.Theory.MisspecifiedInquiry
+open Dao.Alignment.Theory.InquiryReading.AcquiredReading
+open Dao.Alignment.Theory.InquiryReading.MisspecifiedInquiry
 
 universe u v w
 

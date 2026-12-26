@@ -1,7 +1,7 @@
 # 生生不息之界：底线—自由—灯塔—迭代边界
 
 > **状态（2026-12-17）**：原话记录与初步构想；**完整平衡核心架构规格 v2.0** 定稿于 [**`CORE-ARCHITECTURE.zh.md`**](CORE-ARCHITECTURE.zh.md)，意识合一蓝图与 Phase 2 规格见 [**`UNIFICATION-ARCHITECTURE.zh.md`**](UNIFICATION-ARCHITECTURE.zh.md)，古典《文》映射见 [**`WEN-BRIDGE-MAP.zh.md`**](WEN-BRIDGE-MAP.zh.md)；零公理 Lean 形式化已落地于 [`ShengshengSkeleton.lean`](../../../formal/Dao/Alignment/Theory/CompatCore.lean)、[`ShengshengDynamics.lean`](../../../formal/Dao/Alignment/Theory/VortexAndRepair.lean)、[`ShengshengBoundary.lean`](../../../formal/Dao/Alignment/Theory/CompatBoundary.lean) 与开放边界发现定理 [`OpenBoundaryDiscovery.lean`](../../../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)（说明见 [**`OPEN-BOUNDARY-DISCOVERY.zh.md`**](OPEN-BOUNDARY-DISCOVERY.zh.md)）。
-> **运行侧解耦（2026-12-22–23）**：[`mirror/boundary_gate.py`](../../../mirror/boundary_gate.py) 对自由文本仍保持 **`DEFEATED`** 历史记录（见 [`RESULTS.md`](../../../empirical/mirror/boundary-gate-v5/RESULTS.md)）；结构化动作门控、隔离副本可执行回滚验证器与 Git 协作灯塔已统一收归单一入口 `python3 -B -O -m mirror` / [`mirror/mcp_server.py`](../../../mirror/mcp_server.py)（含 [`mirror/action_boundary_gate.py`](../../../mirror/action_boundary_gate.py)、[`mirror/reversible_undo_verifier.py`](../../../mirror/reversible_undo_verifier.py) [说明与供给盘点见 [**`EXECUTED-UNDO-VERIFICATION.zh.md`**](EXECUTED-UNDO-VERIFICATION.zh.md)] 与 [`mirror/collab_lighthouse.py`](../../../mirror/collab_lighthouse.py) [历史重放与限度见 [**`COLLAB-LIGHTHOUSE.zh.md`**](COLLAB-LIGHTHOUSE.zh.md)]；日常手册见 [**`MIRROR-OPERATOR-GUIDE.zh.md`**](MIRROR-OPERATOR-GUIDE.zh.md)）。
+> **运行侧解耦（2026-12-22–23）**：[`mirror/boundary_gate.py`](../../../mirror/legacy/boundary_gate.py) 对自由文本仍保持 **`DEFEATED`** 历史记录（见 [`RESULTS.md`](../../../empirical/mirror/boundary-gate-v5/RESULTS.md)）；结构化动作门控、隔离副本可执行回滚验证器与 Git 协作灯塔已统一收归单一入口 `python3 -B -O -m mirror` / [`mirror/mcp_server.py`](../../../mirror/mcp_server.py)（含 [`mirror/action_boundary_gate.py`](../../../mirror/guards/action_boundary_gate/__init__.py)、[`mirror/reversible_undo_verifier.py`](../../../mirror/guards/reversible_undo_verifier/__init__.py) [说明与供给盘点见 [**`EXECUTED-UNDO-VERIFICATION.zh.md`**](EXECUTED-UNDO-VERIFICATION.zh.md)] 与 [`mirror/collab_lighthouse.py`](../../../mirror/guards/collab_lighthouse.py) [历史重放与限度见 [**`COLLAB-LIGHTHOUSE.zh.md`**](COLLAB-LIGHTHOUSE.zh.md)]；日常手册见 [**`MIRROR-OPERATOR-GUIDE.zh.md`**](MIRROR-OPERATOR-GUIDE.zh.md)）。
 > **相关锚点**：[`THEWAY.md`](../../../THEWAY.md) · [`docs/LOOP.md`](../../LOOP.md) · [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../../ORIGINAL-QUESTIONS-AUDIT.zh.md) · [`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean) · [`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean) · [`ALIGNMENT-2026-12-14.zh.md`](../../../history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md)
 
 ---
@@ -17,7 +17,7 @@
 <a id="ren-20261221"></a>
 ### Ren 确认共同目标（2026-12-21）
 
-[《生生之界，也有平常的位置》](../BEING-AND-POSSIBILITY.zh.md)讨论了两户的例子。整体能一直办事，乙却可能失去独自接手的能力。两句引题出自随后讨论这份报告的对话。以下逐字保留 Ren 的两则批注和最后的确认。[共同目标的正文](../../../THEWAY.md#shengsheng)由 AI 协作者根据这次对话整理。
+[《生生之界，也有平常的位置》](../../notes/BEING-AND-POSSIBILITY.zh.md)讨论了两户的例子。整体能一直办事，乙却可能失去独自接手的能力。两句引题出自随后讨论这份报告的对话。以下逐字保留 Ren 的两则批注和最后的确认。[共同目标的正文](../../../THEWAY.md#shengsheng)由 AI 协作者根据这次对话整理。
 
 **谈到「即使世界整体的生成能力没有下降，仍然可能有某个存在逐渐丧失参与生成的能力。」时，Ren 写道**
 

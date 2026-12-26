@@ -4818,7 +4818,7 @@
       "dao": {
         "file": "formal/Dao/Core/Structure/CausalCompression.lean",
         "name": "Dao.Core.Structure.CausalCompression.minimalCausalQuotientUniversal",
-        "source_sha256": "8dd8c698c6e1bf6fa2d524357359c1533323c368379f69eb5c831356197564dc"
+        "source_sha256": "d6a06f05f452aedf4a407a2d6a415cdfd12d7c91e28f0136adb417ec8a7ad481"
       },
       "dao_entries": [
         {
@@ -9732,8 +9732,8 @@
     "formal/Dao/Core/Kernel/Unfolding.lean": "b982d7b535320e898c013b40098dfcdb1022f5f1411b427b9461f9b6afb8c4c2",
     "formal/Dao/Core/Kernel/Unit.lean": "a704c7753c87196a30418cdd137c010b23fa9d4b3ae024710670e7087bb5798a",
     "formal/Dao/Core/Meta.lean": "a0fa86cb51bd974b39057e4391189f40c99509af3532db0aee975482f9f3a9b5",
-    "formal/Dao/Core/Structure/Carrier.lean": "2f465e4336ed84de41e077565b0994fe83507d6b401e7aa0fd02672ed5ec5f52",
-    "formal/Dao/Core/Structure/CausalCompression.lean": "8dd8c698c6e1bf6fa2d524357359c1533323c368379f69eb5c831356197564dc",
+    "formal/Dao/Core/Structure/Carrier.lean": "a1893106c98eccec4bca220d1b2764e544de28ab7284f0604d3e2fbb8a405bae",
+    "formal/Dao/Core/Structure/CausalCompression.lean": "d6a06f05f452aedf4a407a2d6a415cdfd12d7c91e28f0136adb417ec8a7ad481",
     "formal/Dao/Core/Structure/HorizonAtlas.lean": "a057c24762ab38f485d8e8171fe7a54a484a8c8ee53e316d4d059023fceaf517",
     "formal/Dao/Core/Structure/OrderAndCycles.lean": "82d34195af4d704db50cc66404c93d189ebd390f3544a393d0b86caa1e99414a",
     "formal/Dao/Core/Structure/SurgicalIntervention.lean": "65e8b6b09b7ecb4432fb2968377ff6f5544e38cffe9814bfe60fb8c63a8f7e2b",

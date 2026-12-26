@@ -2,20 +2,20 @@
 
 > **日期：** 2026-12-17  
 > **状态：** **Scheme B+ 工程收敛已落地（聚焦单测实跑通过；`M_AUDIT` 维持 `PENDING_REAL_HUMAN_TIMING`，`PhiExport.lean` 内核增强余项诚实留账）**  
-> **上游依据：** [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md)、`34-option-a-plus-astra-audit.zh.md`（未入库底稿）、[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)、[`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)、[`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/Governance/GovState.lean)  
-> **落地工件：** [`mirror/lean_obligations.py`](../../../mirror/lean_obligations.py)、[`mirror/tests/test_lean_obligations.py`](../../../mirror/tests/test_lean_obligations.py)
+> **上游依据：** [`exp_b2/RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_b2/RESULTS.zh.md)、`34-option-a-plus-astra-audit.zh.md`（未入库底稿）、[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)、[`formal/Dao/Test/PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)、[`formal/Dao/Alignment/SovereignGovernance.lean`](../../../formal/Dao/Alignment/Governance/GovState.lean)  
+> **落地工件：** [`mirror/lean_obligations.py`](../../../mirror/verifiers/lean_obligations.py)、[`mirror/tests/test_lean_obligations.py`](../../../mirror/tests/test_lean_obligations.py)
 
 ---
 
 ## 一、`STOP-2` 诚实裁决与收敛原问
 
-在 [`exp_b2/RESULTS.zh.md`](exp_b2/RESULTS.zh.md) 与独立红队重审 `34-option-a-plus-astra-audit.zh.md`（未入库底稿）中，`v0.1b` 实验 B2 按冻结红线（[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)）得出了明确而不可回避的实测结论：
+在 [`exp_b2/RESULTS.zh.md`](../../../history/design-archive/nature-of-wen/exp_b2/RESULTS.zh.md) 与独立红队重审 `34-option-a-plus-astra-audit.zh.md`（未入库底稿）中，`v0.1b` 实验 B2 按冻结红线（[`27-v01b-stop2-cost-spec.zh.md`](27-v01b-stop2-cost-spec.zh.md)）得出了明确而不可回避的实测结论：
 
 1. **`STOP-2 S2-B` 确定性触发（`TRIGGERED`）：**
-   - 计入 [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)（`427 M_LOC` / `194 rule_units`）后，[`d_phi.py`](exp_b2/d_phi.py)（`745 M_LOC` / `305 rule_units`）与 [`d_ledger.py`](exp_b2/d_ledger.py)（`185 M_LOC` / `92 rule_units`）相比：
+   - 计入 [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)（`427 M_LOC` / `194 rule_units`）后，[`d_phi.py`](../../../history/design-archive/nature-of-wen/exp_b2/d_phi.py)（`745 M_LOC` / `305 rule_units`）与 [`d_ledger.py`](../../../history/design-archive/nature-of-wen/exp_b2/d_ledger.py)（`185 M_LOC` / `92 rule_units`）相比：
      - 纯引擎 `R_LOC_engine = 1172/185 (~6.33x)`（`> 3/1`）；
      - 引擎 + 靶标综合 `R_SPEC_combined = 1377/309 = 459/103 (~4.45x)`（`> 3/1`）；
-     - 即使将 [`common.py`](exp_b2/common.py)（`438 M_LOC` / `181 rule_units`）对称计入双臂，全量规格倍率仍为 `779/245 (~3.17x) > 3/1`，且主口径 `R_AUDIT` 代数上界跌为 `-34136/19055 (~-1.79x)`，任何非负人工工时均无法拉回 `<= 3x`。
+     - 即使将 [`common.py`](../../../history/design-archive/nature-of-wen/exp_b2/common.py)（`438 M_LOC` / `181 rule_units`）对称计入双臂，全量规格倍率仍为 `779/245 (~3.17x) > 3/1`，且主口径 `R_AUDIT` 代数上界跌为 `-34136/19055 (~-1.79x)`，任何非负人工工时均无法拉回 `<= 3x`。
    - 其中最沉重的结构性成本来自**逐定理手写 `UseDecl` / `KernelObligsSpec` / `OpenSlot` 礼仪税**：仅 `T-B1`、`T-B2`、`T-B3` 三个靶标就耗费 **`302 M_LOC`（`107 + 98 + 97`）与 `878 M_SPEC` 规则单元（`305 + 294 + 279`）**。
 2. **`STOP-2 S2-A` 的真实辨析与诚实撤回：**
    - Astra 审计将 `exp_b2` 中“13 项独有捕获即判 `S2-A: CLEARED`”撤回为 `UNVERIFIED`（因其中 `2` 项源于 `d_ledger.py` 未消费 `actual_state`、`4` 项仅改 `Phi` 专属 `UseDecl`、`7` 项依赖测试侧非对称传入 `KernelObligsSpec` 且真实正例夹具存在错绑）。
@@ -26,9 +26,9 @@
 
 ---
 
-## 二、Scheme B+ 三层运行期脊梁架构（[`mirror/lean_obligations.py`](../../../mirror/lean_obligations.py)）
+## 二、Scheme B+ 三层运行期脊梁架构（[`mirror/lean_obligations.py`](../../../mirror/verifiers/lean_obligations.py)）
 
-[`mirror/lean_obligations.py`](../../../mirror/lean_obligations.py) 采用纯 Python 标准库实现，**`0` 裸 `assert`、`0` 浮点字面量、精确 `Fraction` 算术、全文件行宽 `<= 100` 字符**，由三个正交层与统一评估入口组成：
+[`mirror/lean_obligations.py`](../../../mirror/verifiers/lean_obligations.py) 采用纯 Python 标准库实现，**`0` 裸 `assert`、`0` 浮点字面量、精确 `Fraction` 算术、全文件行宽 `<= 100` 字符**，由三个正交层与统一评估入口组成：
 
 ### 1. 零手写规格自动清单（Zero-Manual-Spec Auto-Manifest）
 - **核心类型与函数：** `run_phi_export`、`derive_decl_obligation`、`build_auto_manifest`、`derive_manifest_from_lean`、`AutoDeclObligation`、`AutoObligationManifest`、`AutoPolicy`、`verify_auto_obligation`。
@@ -59,13 +59,13 @@
 
 ## 三、精确工程规模与规格税对比（`cost_counter.py` 实测）
 
-所有 Python 与 Lean 指标均由 [`exp_b2/cost_counter.py`](exp_b2/cost_counter.py) 的确定性 AST/分词计数器实测得到（`0` 估算）：
+所有 Python 与 Lean 指标均由 [`exp_b2/cost_counter.py`](../../../history/design-archive/nature-of-wen/exp_b2/cost_counter.py) 的确定性 AST/分词计数器实测得到（`0` 估算）：
 
 | 配置 / 组件 | `M_LOC`（有效代码行） | 引擎 `M_SPEC`（规则单元） | 逐靶标/逐定理手动 `UseDecl` 规格税 | 说明 |
 |---|---:|---:|---:|---|
-| **`exp_b2` `D-Ledger` 基线**（[`d_ledger.py`](exp_b2/d_ledger.py)） | `185`（含 `common.py` `623`） | `92`（含 `common.py` `273`） | `217`（三靶标） | 缺域绑定、污名门与治理状态机 |
-| **`exp_b2` `D-Phi`**（[`d_phi.py`](exp_b2/d_phi.py) + [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)） | `745 + 427 = 1172`（含 `common.py` `1610`） | `305 + 194 = 499` | **`878`**（`305 + 294 + 279`） | **触发 `STOP-2 S2-B`**（`R_LOC_engine = 1172/185 ~ 6.33x`，`R_SPEC_combined = 459/103 ~ 4.45x`） |
-| **Scheme B+ 统一脊梁**（[`mirror/lean_obligations.py`](../../../mirror/lean_obligations.py)） | `1556`（含全部 3 层） | `584`（含全部 3 层） | **`0`（零手写 `UseDecl` / `OpenSlot`）** | 共享一次投入；不随定理数 $N$ 线性增长 |
+| **`exp_b2` `D-Ledger` 基线**（[`d_ledger.py`](../../../history/design-archive/nature-of-wen/exp_b2/d_ledger.py)） | `185`（含 `common.py` `623`） | `92`（含 `common.py` `273`） | `217`（三靶标） | 缺域绑定、污名门与治理状态机 |
+| **`exp_b2` `D-Phi`**（[`d_phi.py`](../../../history/design-archive/nature-of-wen/exp_b2/d_phi.py) + [`PhiExport.lean`](../../../formal/Dao/Tools/PhiExport.lean)） | `745 + 427 = 1172`（含 `common.py` `1610`） | `305 + 194 = 499` | **`878`**（`305 + 294 + 279`） | **触发 `STOP-2 S2-B`**（`R_LOC_engine = 1172/185 ~ 6.33x`，`R_SPEC_combined = 459/103 ~ 4.45x`） |
+| **Scheme B+ 统一脊梁**（[`mirror/lean_obligations.py`](../../../mirror/verifiers/lean_obligations.py)） | `1556`（含全部 3 层） | `584`（含全部 3 层） | **`0`（零手写 `UseDecl` / `OpenSlot`）** | 共享一次投入；不随定理数 $N$ 线性增长 |
 | └ 其中：基础原语 + 摘要（L1–120） | `65` | — | `0` | `is_strict_bool/int`、SHA-256 |
 | └ 其中：组件 1 自动清单（L121–588） | `409` | — | **`0`** | 替代手写 `KernelObligsSpec` |
 | └ 其中：组件 2 `D-Ledger+` 6 不变量（L589–1020） | `377` | — | `0` | 含 `DomainSpec`、`WallTaint`、`TerminationAnchor`、`HandoffTable` |

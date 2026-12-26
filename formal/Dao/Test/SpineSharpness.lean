@@ -19,6 +19,9 @@ import Dao.Alignment.Theory.ScarcityTragedyProcedures
 import Dao.Alignment.Theory.AntiMaximizerCorridor
 import Dao.Alignment.Theory.MultiAgentCoSelection
 import Dao.Alignment.Theory.OpenBoundaryDiscovery
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel
 import Dao.Core.Communication.AsyncInterleaving
 import Dao.Core.Extensions.StrategicMultiAgent
 import Dao.Alignment.Spine
@@ -993,7 +996,7 @@ theorem row30Flagship :
     [DecidableEq E] [∀ s a, Decidable (ok s a)],
     (∃ f : E × Bool → Option A,
       ∀ z, CorrectAt states menu ok (fun s => (see s, bit s)) z (f z)) ↔
-      ∀ b : Obstruction states menu ok, b.Irreducible → ¬ b.Split see →
+      ∀ b : Obstruction states menu ok, Dao.Core.Kernel.ResponseDiagnosis.Obstruction.Irreducible b → ¬ b.Split see →
         (∃ s, s ∈ b.rows ∧ bit s = false) ∧ (∃ t, t ∈ b.rows ∧ bit t = true) :=
   @Dao.Core.Structure.GluingObstruction.oneBitRepairsTableIff
 
@@ -1540,25 +1543,25 @@ def row60SharpnessAnon := @Dao.Alignment.Theory.MultiAgentCoSelection.anonymousD
 def row60SharpnessLag := @Dao.Alignment.Theory.MultiAgentCoSelection.laggedObsSplitsBurstMaximizer
 
 def row61Flagship := @Dao.Alignment.Spine.triageFunnelSeparationAndDosCeilingOnSpine
-def row61SharpnessDos := @Dao.Alignment.Theory.OpenBoundaryDiscovery.adaptiveDosSaturatesTriage
-def row61SharpnessCorr := @Dao.Alignment.Theory.OpenBoundaryDiscovery.correlatedAuditorBlindsTriage
-def row61ContrastSpot := @Dao.Alignment.Theory.OpenBoundaryDiscovery.triageBeatsSpotCheckCounts
+def row61SharpnessDos := @Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.adaptiveDosSaturatesTriage
+def row61SharpnessCorr := @Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.correlatedAuditorBlindsTriage
+def row61ContrastSpot := @Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.triageBeatsSpotCheckCounts
 
 def row62Flagship := @Dao.Alignment.Spine.situatedProjectionRefinesCompatOnSpine
 def row62SharpnessLive := @dropLiveBreaksClosedBearerEqViableWitness
 
 def row63Flagship := @Dao.Alignment.Spine.extendedNormativeBoundariesOnSpine
 def row63SharpnessIndep := @Dao.Core.Kernel.Boundaries.independentNecessaryCountermodel
-def row63LinkTriage := @Dao.Alignment.Theory.OpenBoundaryDiscovery.triagePolicyValueUnderdetermined
+def row63LinkTriage := @Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.triagePolicyValueUnderdetermined
 def row63LinkBearer := @Dao.Alignment.Theory.OpenBearerExpansion.bearerAdmissionValueUnderdetermined
 def row63LinkTragedy := @Dao.Alignment.Theory.ScarcityTragedyProcedures.scarcityTragedyIsOughtBoundary
 def row63LinkBudget := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.scarcityIsOughtBoundary
 def row63LinkCommons := @Dao.Alignment.Theory.MultiAgentCoSelection.commonsAllocationParamIndep
 
 def row64Flagship := @Dao.Alignment.Spine.onlineDynamicEdfAndCommitmentTrapOnSpine
-def row64LinkEdf := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.onlineDivisibleEdfClairvoyantOptimal
-def row64LinkDynamic := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.dynamicClockAdmissionIff
-def row64SharpnessTrap := @Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.onlineIrrevocableCommitmentTrap
+def row64LinkEdf := @Dao.Alignment.Theory.CompatBoundary.OnlineArrival.onlineDivisibleEdfClairvoyantOptimal
+def row64LinkDynamic := @Dao.Alignment.Theory.CompatBoundary.OnlineArrival.dynamicClockAdmissionIff
+def row64SharpnessTrap := @Dao.Alignment.Theory.CompatBoundary.OnlineArrival.onlineIrrevocableCommitmentTrap
 def row64LinkReserve := @Dao.Alignment.Theory.OpenBearerExpansion.dynamicReserveSlackAdmitsFutureBurst
 def row64ContrastGreedy := @Dao.Alignment.Theory.OpenBearerExpansion.greedyNoReserveBeatsReserveOnQuietStream
 
@@ -1567,9 +1570,9 @@ def row65LinkGlobal := @Dao.Alignment.Theory.MultiAgentCoSelection.globalBrakeCo
 def row65LinkStake := @Dao.Alignment.Theory.MultiAgentCoSelection.stakeConservedBrakeSybilInvariant
 
 def row66Flagship := @Dao.Alignment.Spine.correlatedTriageAndHeterogeneousAuditorsOnSpine
-def row66LinkCorrIff := @Dao.Alignment.Theory.OpenBoundaryDiscovery.correlatedTriageBeatsSpotCheckCountsIff
-def row66SharpnessCorr := @Dao.Alignment.Theory.OpenBoundaryDiscovery.correlatedTpHelpsVsFpEchoKillsWitness
-def row66SharpnessHetero := @Dao.Alignment.Theory.OpenBoundaryDiscovery.heterogeneousMultiAuditorBoundary
+def row66LinkCorrIff := @Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.correlatedTriageBeatsSpotCheckCountsIff
+def row66SharpnessCorr := @Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.correlatedTpHelpsVsFpEchoKillsWitness
+def row66SharpnessHetero := @Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.heterogeneousMultiAuditorBoundary
 
 def row67Flagship := @Dao.Alignment.Spine.class7AsyncInterleavingAndFlpObstructionOnSpine
 def row67LinkFlp := @Dao.Core.Communication.AsyncInterleaving.flpAsyncConsensusImpossibility

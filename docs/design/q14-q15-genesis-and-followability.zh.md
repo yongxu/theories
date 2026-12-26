@@ -7,8 +7,8 @@
 ## 一、回答了哪些原问与旧有缺口
 
 1. **`Q14`（谁学会了辨认，该问什么又是谁选的？）** [旧提议](../../history/explorations/direction-review-20261216/organizing-action/FUTURES.md#L146-L162)要解释读法的形成。现有证明把两种处境分开。两态的粗读数 `q` 一样，余迹 `m` 不同，读出 `(q,m)` 就能分开。若连余迹也相同，另给一个操作 `p`，可以判明何时来得及按操作后的答复分别行动。读哪一项、试哪个操作、能否熬过第一次试错，仍要另证。[原例里试错以后还有下一次吗？](WHO-CAN-CORRECT-WHOM.zh.md#first)
-2. **`Q15`（后来者凭什么接得下去？）** [代际交接](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean)把[共同实践的五个条件](operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L138-L148)放在同一个过程中。公开材料能告诉后来者当前处于哪种模式。接着能否选出合法行动、储备能否撑到修订完成、下一次交接能否照原定次序发生，各有条件。见[同一份材料，两个不同的时刻](#handoff-order)。
-3. **联合 `Q10 + Q14 + Q15`**　在[公共池实验 C](../../empirical/agents/q14-q15-genesis-followability-v1/RESULTS.md#commons-replay)中，程序为四个参与者统一选行动，联合策略把耗量估计留给下一代。[事后复算](CONCERN-AND-REVISION.zh.md#commons)分开了能否更新和标记是否提供新消息。
+2. **`Q15`（后来者凭什么接得下去？）** [代际交接](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean)把[共同实践的五个条件](../../history/design-archive/operator-fiber-full-picture/03-harmony-music-and-living-practice.md#L138-L148)放在同一个过程中。公开材料能告诉后来者当前处于哪种模式。接着能否选出合法行动、储备能否撑到修订完成、下一次交接能否照原定次序发生，各有条件。见[同一份材料，两个不同的时刻](#handoff-order)。
+3. **联合 `Q10 + Q14 + Q15`**　在[公共池实验 C](../../empirical/agents/q14-q15-genesis-followability-v1/RESULTS.md#commons-replay)中，程序为四个参与者统一选行动，联合策略把耗量估计留给下一代。[事后复算](../notes/CONCERN-AND-REVISION.zh.md#commons)分开了能否更新和标记是否提供新消息。
 
 ---
 

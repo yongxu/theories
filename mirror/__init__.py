@@ -5,7 +5,16 @@ Note: `mirror` is retained as a backwards-compatible module
 path alongside the canonical `mirror` entry point.
 """
 
-from .mirror_core import (
+from __future__ import annotations
+
+import importlib
+from typing import Any
+
+from ._compat import COMPAT_MODULE_ALIASES, install_compat_finder
+
+install_compat_finder()
+
+from mirror.legacy.mirror_core import (
     AIRGAP_CROSSED_BOUNDARY_TARGET,
     AIRGAP_CROSSED_TAINTED_WRITE,
     AIRGAP_INTACT,
@@ -114,14 +123,14 @@ from .mirror_core import (
     verify_sentinel_findings,
     verify_sketch_proposals,
 )
-from .action_boundary_gate import (
+from mirror.guards.action_boundary_gate import (
     ACTION_BOUNDARY_GATE_SCHEMA,
     evaluate_structured_action,
     format_action_boundary_card,
     reject_prose_certification,
     validate_action_payload_keys,
 )
-from .claim_check import (
+from mirror.verifiers.claim_check import (
     CITATION_SCHEMA,
     CitationBundle,
     CitationRecord,
@@ -130,12 +139,12 @@ from .claim_check import (
     generate_citation,
     verify_citation_text,
 )
-from .collab_lighthouse import (
+from mirror.guards.collab_lighthouse import (
     COLLAB_LIGHTHOUSE_SCHEMA,
     CollabThresholds,
     evaluate_git_history,
 )
-from .contracts import (
+from mirror.contracts import (
     CheckState,
     Decision,
     EvidenceRef,
@@ -148,13 +157,13 @@ from .contracts import (
     loads_strict_json,
     reduce_findings,
 )
-from .evidence_packet import (
+from mirror.verifiers.evidence_packet import (
     EVIDENCE_PACKET_SCHEMA,
     EvidencePacket,
     acquire_empirical_packet,
     acquire_formal_packet,
 )
-from .freeze_locks import (
+from mirror.verifiers.freeze_locks import (
     FREEZE_LOCKS_SCHEMA,
     LIVE_CODE_PREFIXES,
     FreezeLockEntry,
@@ -162,19 +171,19 @@ from .freeze_locks import (
     audit_freeze_specs_no_live_code,
     verify_freeze_spec,
 )
-from .receipt_adapters import (
+from mirror.verifiers.receipt_adapters import (
     NANODA_V3_BUNDLE_SCHEMA,
     NANODA_V3_MODULE_SCHEMA,
     validate_nanoda_v3_receipt,
 )
-from .reversible_undo_verifier import (
+from mirror.guards.reversible_undo_verifier import (
     UNDO_VERIFIER_SCHEMA,
     RestorationPromise,
     format_undo_verification_card,
     validate_undo_verification_receipt,
     verify_reversible_undo,
 )
-from .wen4_bridge import (
+from mirror.wen.wen4_bridge import (
     certify_action_via_wen4,
     certify_mirror_proposal_via_wen4,
     lower_footprints_to_wen4,
@@ -338,3 +347,9 @@ __all__ = [
     "verify_sentinel_findings",
     "verify_sketch_proposals",
 ]
+
+
+def __getattr__(name: str) -> Any:
+    if name in COMPAT_MODULE_ALIASES:
+        return importlib.import_module(f"mirror.{name}")
+    raise AttributeError(f"module 'mirror' has no attribute {name!r}")

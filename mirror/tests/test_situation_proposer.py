@@ -25,8 +25,8 @@ from mirror.situation_proposer import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-PROPOSER_PATH = REPO_ROOT / "mirror" / "situation_proposer.py"
-LOOP_PATH = REPO_ROOT / "mirror" / "situation_loop.py"
+PROPOSER_PATH = REPO_ROOT / "mirror" / "thermometer" / "situation_proposer.py"
+LOOP_PATH = REPO_ROOT / "mirror" / "thermometer" / "situation_loop.py"
 TEST_PATH = Path(__file__).resolve()
 
 

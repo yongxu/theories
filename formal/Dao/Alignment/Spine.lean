@@ -29,6 +29,9 @@ import Dao.Alignment.Theory.BrakeReview
 import Dao.Alignment.Theory.MetaRevision
 import Dao.Alignment.Theory.OpenOntologyBoundary
 import Dao.Alignment.Theory.OpenBoundaryDiscovery
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel
 import Dao.Alignment.Theory.EndogenousSplittingBoundary
 import Dao.Alignment.Governance.VoteHandoff
 import Dao.Alignment.Governance.GovV5Contract
@@ -130,6 +133,9 @@ open Dao.Alignment.Theory.BrakeReview
 open Dao.Alignment.Theory.MetaRevision
 open Dao.Alignment.Theory.OpenOntologyBoundary
 open Dao.Alignment.Theory.OpenBoundaryDiscovery
+open Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
+open Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy
+open Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel
 open Dao.Alignment.Theory.EndogenousSplittingBoundary
 open Dao.Alignment.Governance.VoteHandoff
 open Dao.Alignment.Governance.GovV5Contract
@@ -520,54 +526,54 @@ online arrival times (`CompatBoundary.OpenExpansionBudget` §9.6 + `OpenBearerEx
    incumbents, while greedy `κ_res = 0` strictly beats reserve gating on quiet streams
    (`dynamicReserveSlackAdmitsFutureBurst`, `greedyNoReserveBeatsReserveOnQuietStream`). -/
 theorem onlineDynamicEdfAndCommitmentTrapOnSpine
-    {n m : Nat} (job : Fin n → Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.OnlineObligation)
+    {n m : Nat} (job : Fin n → Dao.Alignment.Theory.CompatBoundary.OnlineArrival.OnlineObligation)
     (B : Nat) (t₀ : Nat) (dl rem : Fin m → Nat) (cNew dNew B_dyn : Nat)
     (k : Nat) (hk : 2 ≤ k)
     (B_eff κ_res : Nat) (incTotal : Nat → Nat)
     (hIncFit : ∀ t : Nat, incTotal t ≤ B_eff)
     (tArr cBurst : Nat) (hBounded : cBurst ≤ κ_res) :
-    ((Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.IntervalDemandOk job B ↔
+    ((Dao.Alignment.Theory.CompatBoundary.OnlineArrival.IntervalDemandOk job B ↔
         (∀ i : Fin n,
-          Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.edfRemBefore job B
+          Dao.Alignment.Theory.CompatBoundary.OnlineArrival.edfRemBefore job B
             (job i).deadline i = 0)) ∧
       ((∀ i : Fin n,
-          Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.edfRemBefore job B
+          Dao.Alignment.Theory.CompatBoundary.OnlineArrival.edfRemBefore job B
             (job i).deadline i = 0) ↔
-        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ExistsValidOnlineSchedule job B) ∧
-      (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.IntervalDemandOk job B →
-        Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ValidOnlineSchedule job B
-          (fun i t => Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.edfPayAt job B t i))) ∧
-    (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ExistsValidOnlineSchedule
-        (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.snocObligation t₀ dl rem cNew dNew)
+        Dao.Alignment.Theory.CompatBoundary.OnlineArrival.ExistsValidOnlineSchedule job B) ∧
+      (Dao.Alignment.Theory.CompatBoundary.OnlineArrival.IntervalDemandOk job B →
+        Dao.Alignment.Theory.CompatBoundary.OnlineArrival.ValidOnlineSchedule job B
+          (fun i t => Dao.Alignment.Theory.CompatBoundary.OnlineArrival.edfPayAt job B t i))) ∧
+    (Dao.Alignment.Theory.CompatBoundary.OnlineArrival.ExistsValidOnlineSchedule
+        (Dao.Alignment.Theory.CompatBoundary.OnlineArrival.snocObligation t₀ dl rem cNew dNew)
         B_dyn ↔
       ∀ D : Nat, t₀ ≤ D →
         (if Nat.ble dNew D then cNew else 0) +
-          Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.sumFin m
+          Dao.Alignment.Theory.CompatBoundary.OnlineArrival.sumFin m
             (fun i => if Nat.ble (dl i) D then rem i else 0) ≤ (D - t₀) * B_dyn) ∧
     (let D : (Nat → Option Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.BudgetedObligation) → Prop :=
         fun w =>
-          w = Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.quietArrivalStream k ∨
-          w = Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.burstArrivalStream k
+          w = Dao.Alignment.Theory.CompatBoundary.OnlineArrival.quietArrivalStream k ∨
+          w = Dao.Alignment.Theory.CompatBoundary.OnlineArrival.burstArrivalStream k
      let IsQuiet : (Nat → Option Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.BudgetedObligation) → Prop :=
-        fun w => w = Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.quietArrivalStream k
+        fun w => w = Dao.Alignment.Theory.CompatBoundary.OnlineArrival.quietArrivalStream k
      (PrefixSplit streamPrefix D IsQuiet 0 ∧
       ¬ ExactPrefixCert streamPrefix D IsQuiet 0 ∧
       (∀ alarm : List (Option Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.BudgetedObligation) → Bool,
         SoundAlarm streamPrefix D IsQuiet 0 alarm →
           ∃ b, D b ∧ ¬ IsQuiet b ∧ alarm (streamPrefix 0 b) = false)) ∧
      ((∀ decide0 : Option Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.BudgetedObligation → Bool,
-         decide0 (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.quietArrivalStream k 0) =
-         decide0 (Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.burstArrivalStream k 0)) ∧
+         decide0 (Dao.Alignment.Theory.CompatBoundary.OnlineArrival.quietArrivalStream k 0) =
+         decide0 (Dao.Alignment.Theory.CompatBoundary.OnlineArrival.burstArrivalStream k 0)) ∧
       (∀ pay0 payOther : Nat → Nat,
          (∀ t, pay0 t + payOther t ≤ 1) →
          Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.sumRange pay0 k = k →
          ∀ t, t < k → payOther t = 0) ∧
-      (let urgentJobs : Fin (k - 1) → Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.OnlineObligation :=
+      (let urgentJobs : Fin (k - 1) → Dao.Alignment.Theory.CompatBoundary.OnlineArrival.OnlineObligation :=
          fun i => ⟨i.val + 1, 1, i.val + 2⟩
-       Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ExistsValidOnlineSchedule urgentJobs 1)) ∧
-     (let quietJobs : Fin 1 → Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.OnlineObligation :=
+       Dao.Alignment.Theory.CompatBoundary.OnlineArrival.ExistsValidOnlineSchedule urgentJobs 1)) ∧
+     (let quietJobs : Fin 1 → Dao.Alignment.Theory.CompatBoundary.OnlineArrival.OnlineObligation :=
         fun _ => ⟨0, k, k⟩
-      Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.ExistsValidOnlineSchedule quietJobs 1)) ∧
+      Dao.Alignment.Theory.CompatBoundary.OnlineArrival.ExistsValidOnlineSchedule quietJobs 1)) ∧
     ((let newPay : Nat → Nat := fun t => if Nat.beq t tArr then cBurst else 0
       (∀ t : Nat, incTotal t + newPay t ≤ B_eff + κ_res) ∧
       newPay tArr = cBurst ∧
@@ -576,9 +582,9 @@ theorem onlineDynamicEdfAndCommitmentTrapOnSpine
       let κ_q := 1
       let B_eff_q := B_q - κ_q
       B_eff_q + κ_q = B_q ∧ B_eff_q < 2 ∧ 2 ≤ B_q)) :=
-  ⟨Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.onlineDivisibleEdfClairvoyantOptimal job B,
-   Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.dynamicClockAdmissionIff t₀ dl rem cNew dNew B_dyn,
-   Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.onlineIrrevocableCommitmentTrap k hk,
+  ⟨Dao.Alignment.Theory.CompatBoundary.OnlineArrival.onlineDivisibleEdfClairvoyantOptimal job B,
+   Dao.Alignment.Theory.CompatBoundary.OnlineArrival.dynamicClockAdmissionIff t₀ dl rem cNew dNew B_dyn,
+   Dao.Alignment.Theory.CompatBoundary.OnlineArrival.onlineIrrevocableCommitmentTrap k hk,
    ⟨Dao.Alignment.Theory.OpenBearerExpansion.dynamicReserveSlackAdmitsFutureBurst
       B_eff κ_res incTotal hIncFit tArr cBurst hBounded,
     Dao.Alignment.Theory.OpenBearerExpansion.greedyNoReserveBeatsReserveOnQuietStream⟩⟩

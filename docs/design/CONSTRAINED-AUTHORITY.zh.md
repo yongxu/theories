@@ -8,7 +8,7 @@
 
 - `archive/v1-final:sources/15-codex-theory-conversations/2026-10-08-generative-alignment-priority.md:L210-L214`：Ren 纠正「认识范围扩大不必导致收缩权力」——先问是否好、是否 generative，扩大、维持或收缩须依具体根据判断。
 - `archive/v1-final:sources/15-codex-theory-conversations/2026-10-10-truth-exists-opening.md:L66-L71`：拒绝把支配一概宣判为必然零和——秩序难以达成时有时需要理解者暂行协调，支配本身也可受规则约束。
-- [COOPERATION-AND-RENEWAL.zh.md](COOPERATION-AND-RENEWAL.zh.md#transition)（第 134–154 行）：`RuleRebuilding.lean` 的 `rB` 模型（任期 `4`、传授年龄 `2`、每轮补给 `20`、未受教来者 `6`、守门力 `1`）中，名额从 `1` 过渡到 `5` 的纸算临界库存与每 9 轮少进 2 人的排外代价。
+- [COOPERATION-AND-RENEWAL.zh.md](../notes/COOPERATION-AND-RENEWAL.zh.md#transition)（第 134–154 行）：`RuleRebuilding.lean` 的 `rB` 模型（任期 `4`、传授年龄 `2`、每轮补给 `20`、未受教来者 `6`、守门力 `1`）中，名额从 `1` 过渡到 `5` 的纸算临界库存与每 9 轮少进 2 人的排外代价。
 
 ## 二、形式定理（`ConstrainedAuthority.lean`）
 

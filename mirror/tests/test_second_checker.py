@@ -225,8 +225,8 @@ class LeanStatementSourceTests(unittest.TestCase):
 class SecondCheckerTests(unittest.TestCase):
     def test_ast_zero_bare_asserts_and_zero_float_literals(self) -> None:
         targets = (
-            REPO_ROOT / "mirror" / "second_checker.py",
-            REPO_ROOT / "mirror" / "receipt_adapters.py",
+            *sorted((REPO_ROOT / "mirror" / "verifiers" / "second_checker").glob("*.py")),
+            *sorted((REPO_ROOT / "mirror" / "verifiers" / "receipt_adapters").glob("*.py")),
             Path(__file__).resolve(),
         )
         for path in targets:

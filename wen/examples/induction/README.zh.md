@@ -2,7 +2,7 @@
 
 ## 本轮问题和停处
 
-[上轮](../../../docs/design/WEN-GENERATION.zh.md#language)由人指出哪里共用，系统检验展开。这次先不给共用方式。以下是写学习器之前定下的有限问题。已读过仓库样例和判定源码，属于构造、穷举和软件接入检验，不能当作盲测或真人学习成效。
+[上轮](../../../docs/notes/WEN-GENERATION.zh.md#language)由人指出哪里共用，系统检验展开。这次先不给共用方式。以下是写学习器之前定下的有限问题。已读过仓库样例和判定源码，属于构造、穷举和软件接入检验，不能当作盲测或真人学习成效。
 
 - 学习器只收位置数、允许的菜单宽度以及每次自己提出的匿名布尔菜单的一位答复。每列是一项可选的东西，某行的真值表示它适合该位置。输出表示整个安排能否办到。不给位置名、分组、每个位置的角色、真实判法或可挑的候选式。学习器负责决定哪些位置起作用、哪些位置要共用同一见证、有没有不同的可行安排。类型、能问什么、合取、析取、存在及下述保序性由我们给。
 - 只从非空、完整、有限的菜单学习。若旧菜单每一列能满足的行，在新菜单中总有一列全能满足，成功不能转为失败。若证据反驳此条件，须指出原问与回答的冲突。若余下读法能在别处给不同答案，应给出两种读法和分叉菜单，不能取最短者充作已定。
@@ -18,7 +18,7 @@
 
 ## 使用与结果
 
-[研究稿](../../../docs/design/WEN-INDUCTION.zh.md)说明先前的败例、两种替换的边界，以及为什么每一次确认所需的复核都不可省。程序只用 Python 标准库，需 Python 3.10 或更新版本。复算网页对照还需仓库所用的 Node，核验源码需已有的 `wen_m0`。在仓库根运行。
+[研究稿](../../../docs/notes/WEN-INDUCTION.zh.md)说明先前的败例、两种替换的边界，以及为什么每一次确认所需的复核都不可省。程序只用 Python 标准库，需 Python 3.10 或更新版本。复算网页对照还需仓库所用的 Node，核验源码需已有的 `wen_m0`。在仓库根运行。
 
 ```sh
 python3 -B wen/examples/induction/discover.py --ask 3
@@ -34,7 +34,7 @@ WEN_M0=wen/target/debug/wen_m0 python3 -B -m unittest discover -s wen/examples/i
 
 ## 把票堆藏起来，改问动作
 
-[从「取」推得「同」与六问的上下界](../../../docs/design/WEN-FROM-FEW.zh.md#try)。上面是给定不同的表学一条规则。这里给定一次一张的规则，只能问同一堆票能否满足不同的请求串。每问复原，串内不补。暗选至多三张，每张写 A、B、C 的非空子集。不能直接问三人各取一张能否办到，程序能否推回来？
+[从「取」推得「同」与六问的上下界](../../../docs/notes/WEN-FROM-FEW.zh.md#try)。上面是给定不同的表学一条规则。这里给定一次一张的规则，只能问同一堆票能否满足不同的请求串。每问复原，串内不补。暗选至多三张，每张写 A、B、C 的非空子集。不能直接问三人各取一张能否办到，程序能否推回来？
 
 ```sh
 python3 -B wen/examples/induction/ticket_words.py --ask
@@ -63,7 +63,7 @@ node --no-maglev wen/tests/run_wen4_all.mjs --only take-sharing
 
 [复算器](take_replay.py)只收至多三张票、一至三步请求。Python 枚举票号元组，等[原生定义](take.wenz)对整串、各组指定票号和可能余堆逐一核过才打印。用 `--native` 只看待核的原生稿。改一次取为借，即使当次仍能领到，余堆也会泄露这个区别。[原生证明的改写检验](test_take_native.py)与[复算及换名再用](test_take_replay.py)还会故意接错资格、缩短上界、把余堆换回原堆。
 
-一般结论见[原生「同票判」](take.wenz#L478)和[独立的 Lean 有限列表证明](../../proofs/TicketSharing.lean#L178)。前者须有覆盖存量的有限票号列，能逐项判断票号相异、存量及两人资格，并给出两人各自都取不到的共同次数上界。后者用列表位置区分同面票，可直接用列表长度覆盖所有可行次数。两者都允许先看完整请求再找分法。[原问与证明范围](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#take)。
+一般结论见[原生「同票判」](take.wenz#L478)和[独立的 Lean 有限列表证明](../../proofs/TicketSharing.lean#L178)。前者须有覆盖存量的有限票号列，能逐项判断票号相异、存量及两人资格，并给出两人各自都取不到的共同次数上界。后者用列表位置区分同面票，可直接用列表长度覆盖所有可行次数。两者都允许先看完整请求再找分法。[原问与证明范围](../../../docs/notes/WEN-MATHEMATICAL-NATURE.zh.md#take)。
 
 <a id="handoff"></a>
 ## 能分妥，能提前把票交出去吗？
@@ -107,7 +107,7 @@ python3 -B wen/examples/induction/handoff.py --boards X Y --revoke A2 --policy |
 
 运行 `python3 -B wen/examples/induction/inspect_reuse.py`。观察[旧学习器](learn.py)什么时候第一次推出某张表的答案。原来只留了推得哪些表，程序按原来从左往右的顺序重建一份逐列替换见证。旧答是可，就找这条见证实际合用了列的位置。旧答是不可，另试能合回去的复列。按列数再按位码排序，先排定问题，再让双方作答。候选数只计未问过的表，换序视为相同。
 
-[检查](test_inspect_reuse.py)包含两人始终同答却同时推翻旧推断、双向问题漏掉的分歧，以及在三列以内穷举仍分不开的对手。[从旧推断到新问的范围](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#challenge)。
+[检查](test_inspect_reuse.py)包含两人始终同答却同时推翻旧推断、双向问题漏掉的分歧，以及在三列以内穷举仍分不开的对手。[从旧推断到新问的范围](../../../docs/notes/WEN-MATHEMATICAL-NATURE.zh.md#challenge)。
 
 <a id="revise"></a>
 ## 从反例读回新的合用条件
@@ -138,7 +138,7 @@ node --no-maglev wen/tests/run_wen4_all.mjs --only ticket-repair
 
 第一条从实际问答生成 `分票新字`。`准` 从零起数，所选第 6、8、12、17 问应答真、假、真、真。`--take` 让甲乙丙按给出的次序取或借。输出的四列新题按 [`LARGER`](revise.py) 排列。最后再用三张专票试一次丙的第四次请求。给 `--take` 加 `--native` 时，标准输出里的 `准0` 到 `准6` 是这七张四列表。
 
-[学习时的推论与猜测](collision.py) · [原生生成器](collision_native.py) · [重问与传授检验](test_collision.py) · [改动原生定义再读](test_collision_native.py) · [小表定理](../../proofs/SmallWitness.lean) · [研究记录](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#repair) · [为什么有时教八例，有时教四例](../../../docs/design/WEN-MATHEMATICAL-NATURE.zh.md#teach)
+[学习时的推论与猜测](collision.py) · [原生生成器](collision_native.py) · [重问与传授检验](test_collision.py) · [改动原生定义再读](test_collision_native.py) · [小表定理](../../proofs/SmallWitness.lean) · [研究记录](../../../docs/notes/WEN-MATHEMATICAL-NATURE.zh.md#repair) · [为什么有时教八例，有时教四例](../../../docs/notes/WEN-MATHEMATICAL-NATURE.zh.md#teach)
 
 <a id="open"></a>
 ## 来得及查什么，怎样揭出漏掉的一种经过？
@@ -152,4 +152,4 @@ node --no-maglev wen/tests/run_wen4_all.mjs --only inquiry-opportunity
 
 先看两次投票和两柜领件的期限，再看[取件重放](replay_pause.mjs)。最后三条经过有完全相同的末包。先不给程序中间一条，它从另两条挑出要合看的两份稿子，再让三条分别给出实际读数。只有 `PARB` 推翻旧清单。
 
-[《文》的尽查判](opportunity.wenz) · [Lean 的逐步判据](../../proofs/InquiryOpportunity.lean) · [查法与期限](keep_open.py) · [怎样保留原件](retain_originals.py) · [研究结论与前提](../../../docs/design/KEEPING-INQUIRY-OPEN.zh.md)
+[《文》的尽查判](opportunity.wenz) · [Lean 的逐步判据](../../proofs/InquiryOpportunity.lean) · [查法与期限](keep_open.py) · [怎样保留原件](retain_originals.py) · [研究结论与前提](../../../docs/notes/KEEPING-INQUIRY-OPEN.zh.md)

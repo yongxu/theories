@@ -6,6 +6,8 @@ import Dao.Core.Structure.OpenCarrierDynamics
 import Dao.Alignment.Theory.CompatCore
 import Dao.Alignment.Theory.LayeredAntiCapture
 import Dao.Alignment.Theory.OpenBoundaryDiscovery
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -41,13 +43,13 @@ rights or deadline floors.
    `OpenBoundaryDiscovery` verbatim: `openAdmissionFloodCollapsesWR`,
    `rateLimitedAdmissionFloodBlindsNewcomer`, `bondGateExcludesVoicelessNewcomer`,
    `verifiedSegregatedProxyAdmissionEscape`, `sharedSlackDrainedByDos`, and the roster failure
-   wall reuse `OpenBoundaryDiscovery.allProxiesBlindOrCapturedFailsVoicelessBearer`.
+   wall reuse `VoicelessProxy.allProxiesBlindOrCapturedFailsVoicelessBearer`.
 4. **Source → transformation → cost ledger, dumb-baseline dual checks, and dual boundaries.**
    - *Source (external inputs):* fresh `B₂` and `bNew`, bounded demand `req₂ bNew ≤ κ`,
-     unforgeable credential checker (`OpenBoundaryDiscovery.CredSound`), at least one air-gapped
+     unforgeable credential checker (`NoisyDissent.CredSound`), at least one air-gapped
      unbought discerning proxy, and pre-reserved slack `κ = κ_pub + κ_ded`.
    - *Transformation (internal):* `BearerExpansion`, non-erasing `extendAlloc`,
-     credential-before-budget check (`OpenBoundaryDiscovery.segregatedDedicatedFires`), and
+     credential-before-budget check (`NoisyDissent.segregatedDedicatedFires`), and
      `CompatCore.persistentCompatibilityIff` lift across `eS`.
    - *Cost:* foregone incumbent surplus `κ` (and `κ_pub` burned under DoS), verification and proxy
      funding cost `px.cost`, `Observation.AirGapCut` isolation cost, and rejection of unverified
@@ -82,6 +84,8 @@ open Dao.Core.Structure.OpenCarrierDynamics
 open Dao.Alignment.Theory.CompatCore
 open Dao.Alignment.Theory.LayeredAntiCapture
 open Dao.Alignment.Theory.OpenBoundaryDiscovery
+open Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
+open Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy
 
 universe u v w x y z
 

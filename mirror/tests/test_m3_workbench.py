@@ -45,9 +45,9 @@ from mirror.wen_workbench import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-M3_PROPOSER_PATH = Path(REPO_ROOT, "mirror", "m3_proposer.py")
-WORKBENCH_PATH = Path(REPO_ROOT, "mirror", "wen_workbench.py")
-CLI_PATH = Path(REPO_ROOT, "mirror", "cli.py")
+M3_PROPOSER_PATH = Path(REPO_ROOT, "mirror", "wen", "m3_proposer.py")
+WORKBENCH_PATH = Path(REPO_ROOT, "mirror", "wen", "workbench.py")
+CLI_PATH = Path(REPO_ROOT, "mirror", "cli", "__init__.py")
 MCP_PATH = Path(REPO_ROOT, "mirror", "mcp_server.py")
 WEB_UI_PATH = Path(REPO_ROOT, "mirror", "web_ui.py")
 TEST_MIRROR_PATH = Path(REPO_ROOT, "mirror", "tests", "test_mirror.py")
@@ -799,7 +799,7 @@ class M3CliMcpWebTests(unittest.TestCase):
         if list_resp is None:
             self.fail("Expected tools/list response")
         tools = list_resp["result"]["tools"]
-        self.assertEqual(len(tools), 16)
+        self.assertEqual(len(tools), 19)
         self.assertIn("mirror_wen_cover_check", [t["name"] for t in tools])
 
         with mock.patch(

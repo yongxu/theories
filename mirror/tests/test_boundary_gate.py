@@ -145,7 +145,7 @@ def _landed_catch_unsplit_spec() -> dict[str, object]:
 class TestBoundaryGate(unittest.TestCase):
     def test_ast_zero_bare_asserts_zero_floats(self) -> None:
         targets = (
-            REPO_ROOT / "mirror" / "boundary_gate.py",
+            REPO_ROOT / "mirror" / "legacy" / "boundary_gate.py",
             Path(__file__),
         )
         for path in targets:

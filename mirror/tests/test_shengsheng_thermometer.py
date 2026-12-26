@@ -158,7 +158,7 @@ def _build_landed_catch_system(*, with_haul1_survey: bool) -> dict[str, object]:
 class TestShengshengThermometer(unittest.TestCase):
     def test_ast_zero_bare_asserts_zero_floats(self) -> None:
         targets = (
-            REPO_ROOT / "mirror" / "shengsheng_thermometer.py",
+            REPO_ROOT / "mirror" / "thermometer" / "shengsheng.py",
             Path(__file__),
         )
         for path in targets:
@@ -2603,8 +2603,8 @@ class TestShengshengThermometer(unittest.TestCase):
             dst_bench.parent.mkdir(parents=True, exist_ok=True)
             shutil.copytree(src_bench, dst_bench)
             (tmp_root / "mirror").mkdir(parents=True, exist_ok=True)
-            shutil.copy2(REPO_ROOT / "mirror" / "mirror_core.py", tmp_root / "mirror" / "mirror_core.py")
-            shutil.copy2(REPO_ROOT / "mirror" / "action_gate.py", tmp_root / "mirror" / "action_gate.py")
+            shutil.copy2(REPO_ROOT / "mirror" / "legacy" / "mirror_core.py", tmp_root / "mirror" / "mirror_core.py")
+            shutil.copy2(REPO_ROOT / "mirror" / "legacy" / "action_gate.py", tmp_root / "mirror" / "action_gate.py")
 
             rep_path = dst_bench / "results" / "real_incidents_v2_report.json"
             rep_data = json.loads(rep_path.read_text(encoding="utf-8"))
