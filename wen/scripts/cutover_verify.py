@@ -150,25 +150,20 @@ RETIRED_ARCHIVE_PREFIXES: tuple[str, ...] = (
     "AGENTS.md",
 )
 
-SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("private_key_block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----")),
-    ("aws_access_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
-    ("github_pat", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b")),
-    ("openai_sk", re.compile(r"\bsk-(?:proj-|live-)?[A-Za-z0-9]{24,}\b")),
-    ("anthropic_key", re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b")),
-    ("google_api_key", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
-)
-
-# Exact necessary ASCII literal substrings for each secret regex in SECRET_PATTERNS.
+# Single source of truth: (kind, compiled_regex, exact_necessary_ascii_literals).
 # Every match of a pattern MUST contain at least one of its literals, so skipping regex
 # evaluation when none of the literals appear in the decoded text is 100% lossless.
 _SECRET_PATTERN_SPECS: tuple[tuple[str, re.Pattern[str], tuple[str, ...]], ...] = (
-    ("private_key_block", SECRET_PATTERNS[0][1], ("PRIVATE KEY-----",)),
-    ("aws_access_key", SECRET_PATTERNS[1][1], ("AKIA",)),
-    ("github_pat", SECRET_PATTERNS[2][1], ("ghp_", "gho_", "ghu_", "ghs_", "ghr_")),
-    ("openai_sk", SECRET_PATTERNS[3][1], ("sk-",)),
-    ("anthropic_key", SECRET_PATTERNS[4][1], ("sk-ant-",)),
-    ("google_api_key", SECRET_PATTERNS[5][1], ("AIza",)),
+    ("private_key_block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"), ("PRIVATE KEY-----",)),
+    ("aws_access_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b"), ("AKIA",)),
+    ("github_pat", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{30,}\b"), ("ghp_", "gho_", "ghu_", "ghs_", "ghr_")),
+    ("openai_sk", re.compile(r"\bsk-(?:proj-|live-)?[A-Za-z0-9]{24,}\b"), ("sk-",)),
+    ("anthropic_key", re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b"), ("sk-ant-",)),
+    ("google_api_key", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"), ("AIza",)),
+)
+
+SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
+    (kind, pat) for kind, pat, _ in _SECRET_PATTERN_SPECS
 )
 
 _SECRET_SKIP_EXTS: frozenset[str] = frozenset(

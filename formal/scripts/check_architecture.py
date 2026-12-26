@@ -117,29 +117,21 @@ def _fast_import_lines(scrubbed: str) -> dict[int, list[str]]:
     last = scrubbed.rfind("import")
     if last == -1:
         return {}
+    if "«" in scrubbed:
+        return import_lines(scrubbed)
     n = len(scrubbed)
     pos = last + 6
     while pos < n and scrubbed[pos].isspace():
         pos += 1
     if scrubbed[pos:pos + 3] == "all" and (
-        pos + 3 == n or scrubbed[pos + 3].isspace() or scrubbed[pos + 3] == "«"
+        pos + 3 == n or scrubbed[pos + 3].isspace()
     ):
         pos += 3
         while pos < n and scrubbed[pos].isspace():
             pos += 1
-    # Consume one dotted module name (including guillemet segments).
-    while pos < n:
-        ch = scrubbed[pos]
-        if ch == "«":
-            end = scrubbed.find("»", pos + 1)
-            if end == -1:
-                pos = n
-                break
-            pos = end + 1
-        elif ch.isspace():
-            break
-        else:
-            pos += 1
+    # Consume one dotted module name (no guillemets present).
+    while pos < n and not scrubbed[pos].isspace():
+        pos += 1
     return import_lines(scrubbed[:pos])
 
 

@@ -152,7 +152,7 @@ def _index_scrubbed_file(index: LeanIndex, rel: str, mod: str, cleaned: str) -> 
                 stack.append(m.group(1).split("."))
                 index.namespaces.add(".".join(ns()))
                 continue
-            if first_word in ("section", "noncomputable", "mutual") and _CAR_SECTION_RE.match(line):
+            if (first_word.startswith(("section", "mutual")) or first_word == "noncomputable") and _CAR_SECTION_RE.match(line):
                 stack.append([])
                 continue
             if (first_word == "end" or first_word.startswith("end")) and _CAR_END_RE.match(line):

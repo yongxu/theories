@@ -1052,14 +1052,26 @@ class TestOptimizationEquivalenceAndPlantedFaults(unittest.TestCase):
         )
 
         # _fast_import_lines matches lean_source.import_lines on multiline & guillemet imports
-        src_imp = (
-            "module prelude\n"
-            "import Dao.Core.A\n"
-            "meta import all\n  Dao.Core.«B»\n"
-            "def x := 1\n"
+        for src_imp in (
+            "module prelude\nimport Dao.Core.A\nmeta import all\n  Dao.Core.«B»\ndef x := 1\n",
+            "def «an import Foo Bar» := 1\n",
+            "import Dao.Core.«import a b»\n",
+            "def noImports := 0\n",
+        ):
+            self.assertEqual(arch._fast_import_lines(src_imp), arch.import_lines(src_imp), src_imp)
+
+        # check_headers._index_scrubbed_file handles section:/mutual: identically to LeanIndex.parse_file
+        ch = _load_module("check_headers_under_test", REPO_ROOT / "formal" / "scripts" / "check_headers.py")
+        idx = ch.LeanIndex()
+        ch._index_scrubbed_file(
+            idx,
+            "formal/Dao/Core/Sample.lean",
+            "Dao.Core.Sample",
+            "namespace Dao.Core.Sample\nsection:\ntheorem t1 : True := trivial\nend\nmutual:\ndef f : Nat := 0\nend\ntheorem t2 : True := trivial\nend Dao.Core.Sample\n",
         )
-        self.assertEqual(arch._fast_import_lines(src_imp), arch.import_lines(src_imp))
-        self.assertEqual(arch._fast_import_lines("def noImports := 0\n"), {})
+        self.assertIn("Dao.Core.Sample.t1", idx.decls)
+        self.assertIn("Dao.Core.Sample.f", idx.decls)
+        self.assertIn("Dao.Core.Sample.t2", idx.decls)
 
 
 if __name__ == "__main__":
