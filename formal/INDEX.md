@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `380`
-- Axiom tiers: `239` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `112` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `94` `spine`, `265` `extension`, `12` `quarantined`, `9` `tooling`
+- Total `.lean` files under `formal/Dao/`: `385`
+- Axiom tiers: `239` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `117` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `94` `spine`, `270` `extension`, `12` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `239` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `92`
@@ -288,7 +288,9 @@ that the header does not name one yet.
 | [`Dao.Analysis.Geometry.BaseNorm`](Dao/Analysis/Geometry/BaseNorm.lean) | Real Ordered Scales, Base-Norm Spaces & Base-Seminorm DPI | `orderUnitBaseSeminormEqSSup` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Geometry.CoboundaryLocalTesting`](Dao/Analysis/Geometry/CoboundaryLocalTesting.lean) | Quantitative Coboundary Expansion and Local Triangle Testing on Finite Complexes | `coboundaryExpanderLocalDetectionFloor`, `coboundaryExpansionSharpnessWitness` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.EuclideanProjection`](Dao/Analysis/Geometry/EuclideanProjection.lean) | Finite-Dimensional Euclidean Projections, Welch Bound & Bessel Decay | `welchFrameLowerBound` | Mathlib 3-ax | — | spine | `nanoda-v3` |
+| [`Dao.Analysis.Geometry.MetricEmbeddingDistortion`](Dao/Analysis/Geometry/MetricEmbeddingDistortion.lean) | Metric Embedding Distortion Walls and Binary Hamming Sphere-Packing Capacity | `c4EuclideanDistortionLowerBound`, `clawOneDimDistortionWall`, `hammingSpherePackingBound` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.QuantumExactSlice`](Dao/Analysis/Geometry/QuantumExactSlice.lean) | Exact `ℚ(√2, i)` Quantum Slice, Measurement Back-Action & Commutant Isolation | `bellChshExactTwoRootTwo` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Geometry.RelaxationIntegralityGap`](Dao/Analysis/Geometry/RelaxationIntegralityGap.lean) | Convex Relaxation Gaps, Integrality Obstructions, and Prefix-Split Blindness | `k3MaxCutThreeTierGap`, `k3VertexCoverFractionalGap`, `lpRelaxationValuePrefixSplit`, `relaxationGapNormativeUnderdetermined` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.RenouNetwork`](Dao/Analysis/Geometry/RenouNetwork.lean) | Independent-Source Bell Network Separation (Renou et al., 2021) | `renouComplexStrictlyBeatsEveryRealNetwork` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.ReturnDimension`](Dao/Analysis/Geometry/ReturnDimension.lean) | When a return experiment selects three directions | `dimension` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Geometry.SignalDimension`](Dao/Analysis/Geometry/SignalDimension.lean) | How many events can be distinguished by sending and receiving? | `capacity` | Mathlib 3-ax | — | extension | — |
@@ -329,6 +331,7 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
+| [`Dao.Analysis.Quantum.AmplitudeDampingCapacity`](Dao/Analysis/Quantum/AmplitudeDampingCapacity.lean) | Qubit Generalized Amplitude Damping: Bloch Contraction, Equatorial Separation & Full-Damping Collapse | `gadEquatorialBeatsZBasis` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Quantum.CarrierReadout`](Dao/Analysis/Quantum/CarrierReadout.lean) | What does an additive detector count? | `bornOfReturn` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Quantum.ContactControl`](Dao/Analysis/Quantum/ContactControl.lean) | Which record can the path read back? | `best` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Quantum.ContactEcho`](Dao/Analysis/Quantum/ContactEcho.lean) | What can be recovered at the second contact? | `echoSplit` | Mathlib 3-ax | — | extension | — |
@@ -372,6 +375,7 @@ that the header does not name one yet.
 | [`Dao.Learning.Neural.BoundedMemorySampleWall`](Dao/Learning/Neural/BoundedMemorySampleWall.lean) | Bounded-Memory Sample and Hypothesis Tradeoff Walls | `boundedMemoryCollisionPrefixSplit`, `boundedMemoryBayesErrorFloor`, `boundedMemoryKBitErrorFloor`, `boundedMemoryVsFullMemoryWitness`, `boundedMemoryTradeoffParamIndep` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.CompressionAndGrokking`](Dao/Learning/Neural/CompressionAndGrokking.lean) | Weight Decay, Parity Walls and Metastability | `decayStripsUnusedKeepsMargin`, `kXorZeroLinearGradientWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.CompressionBridge`](Dao/Learning/Neural/CompressionBridge.lean) | Parametric ε-Bridge, Readout Bisimulation and Surgical Resolution | `weightDecayReadoutConvergesToGivenQuotient`, `readoutBisimZeroIff` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Learning.Neural.DepthCircuitSeparation`](Dao/Learning/Neural/DepthCircuitSeparation.lean) | Depth-2 DNF/CNF Exponential Lower Bounds vs. Linear-Size Layered Boolean Circuits for Parity | `parityBool_flipCoord`, `parityBool_true_card`, `parityDnfSizeLowerBound`, `parityCnfSizeLowerBound`, `linearCircuitComputesParity`, `shallowDnfParityPrefixSplit`, `exponentialDepth2VsLinearCircuitSeparation`, `circuitDepthTradeoffParamIndep` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.EoSConeProjection`](Dao/Learning/Neural/EoSConeProjection.lean) | Multi-Eigenvalue EoS Cone Projection and Mode-Selection LCP | `multiEosLcpIffConeProjection`, `multiEosLcpExistsUniqueOfSpd` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.EoSHypocoerciveTube`](Dao/Learning/Neural/EoSHypocoerciveTube.lean) | Multi-Eigenvalue EoS Hypocoercive Tube and Escape Wall | `multiEosDiscreteHypocoerciveContraction`, `multiEosCrossModeHardeningEscapeWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.GenesisChain`](Dao/Learning/Neural/GenesisChain.lean) | Unified Genesis Mechanism Chain: Symmetry Breaking, Spectral Discovery, and Cheeger Blanket Condensation | `symmetryBreakDrivesEquivariantBlanketCondensation`, `spectralDiscoveryToTrackingChain`, `tripleNoFreeGenesisWalls`, `genesisChainConcreteWitness` | Mathlib 3-ax | — | extension | — |
@@ -432,6 +436,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Quantitative.CoGovernance`](Dao/Alignment/Quantitative/CoGovernance.lean) | Substrate-agnostic co-governance and mechanism design | `privateMonitoringFiberSplitWall` | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.ContactHistory`](Dao/Alignment/Quantitative/ContactHistory.lean) | Can identical workers acquire different responses to the same failure? | `learns` | Mathlib 3-ax | — | extension | `narrowed` |
 | [`Dao.Alignment.Quantitative.ContextualProgress`](Dao/Alignment/Quantitative/ContextualProgress.lean) | Can an inquiry guarantee progress without identifying the situation? | `progressIff` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Alignment.Quantitative.LinkedCommitmentWalls`](Dao/Alignment/Quantitative/LinkedCommitmentWalls.lean) | Linked-Commitment & Distributed Audit Walls: Key Equivocation, Length-Cap Skip & Unlinked Re-Key (`验 ⊭` & `独 ⊭`) | `unpinnedVerifierKeyEquivocationSplit` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.MarketRegimeDynamics`](Dao/Alignment/Quantitative/MarketRegimeDynamics.lean) | Parameterized market regime dynamics | `projected_recovery_and_actual_failure` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.NonConcentratedAuditors`](Dao/Alignment/Quantitative/NonConcentratedAuditors.lean) | Non-Concentrated Multi-Auditor Coverage, Capture Resilience & Two-Stage Residual Walls | `nonConcentratedRosterSeparatesUnknownRisk` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | When can one extra number recover a projected score? | `exactIff` | Mathlib 3-ax | — | spine | `nanoda-v3` |

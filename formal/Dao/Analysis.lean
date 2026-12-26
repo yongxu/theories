@@ -7,6 +7,8 @@ import Dao.Analysis.Geometry.ReturnDimension
 import Dao.Analysis.Geometry.RenouNetwork
 import Dao.Analysis.Geometry.CoboundaryLocalTesting
 import Dao.Analysis.Geometry.WeisfeilerLemanBlindness
+import Dao.Analysis.Geometry.MetricEmbeddingDistortion
+import Dao.Analysis.Geometry.RelaxationIntegralityGap
 import Dao.Analysis.Quantum.QuantumRelativeEntropy
 import Dao.Analysis.Quantum.QuantumEntropyBalance
 import Dao.Analysis.Quantum.ContactEcho
@@ -17,6 +19,7 @@ import Dao.Analysis.Quantum.RecordedOutcome
 import Dao.Analysis.Quantum.RealComplexTomography
 import Dao.Analysis.Quantum.QuadraticToRebitBridge
 import Dao.Analysis.Quantum.MultiBodyChirality
+import Dao.Analysis.Quantum.AmplitudeDampingCapacity
 import Dao.Analysis.Probability.Divergences
 import Dao.Analysis.Probability.Coding
 import Dao.Analysis.Probability.Recovery
