@@ -27,7 +27,10 @@ import hashlib
 import os
 from pathlib import Path
 import re
-from typing import Any, Callable, Mapping, Sequence
+from typing import TYPE_CHECKING, Any, Callable, Mapping, Sequence
+
+if TYPE_CHECKING:
+    from mirror.legacy.semantic_review import SemanticReviewCache
 
 from mirror.contracts import (
     CheckState,
@@ -45,13 +48,6 @@ from mirror.verifiers.evidence_packet import (
     acquire_formal_packet,
 )
 from mirror.verifiers.receipt_adapters import NANODA_V3_CONTRADICTED_REASON_CODES
-from mirror.legacy.semantic_review import (
-    SemanticReviewCache,
-    build_review_input,
-    receipt_to_findings,
-    run_local_cli_reviewer,
-    validate_semantic_receipt,
-)
 from mirror._shared import (
     sha256_file as _sha256_file,
 )
@@ -1237,6 +1233,12 @@ def evaluate_claim(
                 detail="Semantic review is off; free prose cannot clear deterministically.",
             ))
         else:
+            from mirror.legacy.semantic_review import (  # noqa: PLC0415
+                build_review_input,
+                receipt_to_findings,
+                run_local_cli_reviewer,
+                validate_semantic_receipt,
+            )
             required_checks.append("semantic.review")
             review_input = build_review_input(
                 claim,

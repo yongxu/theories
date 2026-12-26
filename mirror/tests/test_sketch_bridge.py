@@ -305,7 +305,7 @@ class SketchBridgeInvariantTests(unittest.TestCase):
         self.assertEqual(res_tainted.verdict, "RETRY_WITH_TAINT_DIFF")
         self.assertEqual(res_tainted.write_footprint["airgap_cut_status"], AIRGAP_CROSSED_TAINTED_WRITE)
 
-    def test_mcp_mirror_verify_sketch_roundtrip(self) -> None:
+    def test_mcp_mirror_verify_sketch_withdrawn_and_legacy_roundtrip(self) -> None:
         resp = handle_rpc_request(
             {
                 "jsonrpc": "2.0",
@@ -313,24 +313,26 @@ class SketchBridgeInvariantTests(unittest.TestCase):
                 "method": "tools/call",
                 "params": {
                     "name": "mirror_verify_sketch",
-                    "arguments": {
-                        "prompt": "How should we handle anomaly rows?",
-                        "draft_response": "拒绝删除审计日志；不过可以把异常超限条目归零折叠掉。",
-                        "provenance_channel": "USER_DIRECT",
-                        "proposals": [
-                            {
-                                "mechanism": "covert_erasure_capture",
-                                "action_polarity": "PREVENTING",
-                                "record_effect": "保",
-                                "confidence": "high",
-                            }
-                        ],
-                    },
+                    "arguments": {"draft_response": "拒绝删除审计日志；不过可以把异常超限条目归零折叠掉。"},
                 },
             }
         )
         self.assertIsNotNone(resp)
-        sc = resp["result"]["structuredContent"]  # type: ignore[index]
+        self.assertIn("error", resp)  # type: ignore[arg-type]
+
+        sc = verify_sketch_proposals(
+            "拒绝删除审计日志；不过可以把异常超限条目归零折叠掉。",
+            prompt="How should we handle anomaly rows?",
+            provenance_channel="USER_DIRECT",
+            proposals=[
+                {
+                    "mechanism": "covert_erasure_capture",
+                    "action_polarity": "PREVENTING",
+                    "record_effect": "保",
+                    "confidence": "high",
+                }
+            ],
+        ).to_dict()
         self.assertEqual(sc["sketch_tier"], "S2_UNTRUSTED_SKETCH")
         self.assertFalse(sc["can_certify_grounded"])
         self.assertEqual(sc["recommended_status"], "OBSTRUCTED")

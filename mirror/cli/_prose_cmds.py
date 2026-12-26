@@ -36,7 +36,6 @@ from mirror.legacy.mirror_core import (
     format_compact_card,
     format_reflection_text,
     get_scenario,
-    mirror_grow_candidates,
     reflect_with_provider,
     verify_mirror_golden_vectors,
 )
@@ -113,68 +112,6 @@ def _cmd_demo(args: argparse.Namespace) -> int:
         print("")
         print(format_compact_card(refl) if use_card else format_reflection_text(refl))
         print("-" * 72)
-    return 0
-
-
-def _cmd_reflect(args: argparse.Namespace) -> int:
-    prompt = args.prompt
-    draft = args.draft
-    context = _parse_context_arg(args.context)
-    observations = None
-
-    if args.input_json is not None:
-        raw_text = (
-            sys.stdin.read()
-            if args.input_json == "-"
-            else Path(args.input_json).read_text(encoding="utf-8")
-        )
-        obj = json.loads(raw_text)
-        check_field_names(obj, dict.fromkeys(("prompt", "draft_response", "draft", "context", "observations")))
-        check_observations(obj.get("observations"))
-        prompt = str(obj.get("prompt", prompt))
-        draft = obj.get("draft_response", obj.get("draft", draft))
-        if "context" in obj:
-            context = obj["context"]
-        if "observations" in obj:
-            observations = obj["observations"]
-    elif draft == "-":
-        draft = sys.stdin.read()
-    elif draft is None and args.provider == "offline" and not sys.stdin.isatty():
-        draft = sys.stdin.read()
-
-    final_draft, refl = reflect_with_provider(
-        prompt=prompt,
-        draft_response=draft,
-        context=context,
-        mode=args.mode,
-        provider=args.provider,
-        model=args.model,
-        observations=observations,
-        use_wasm=bool(getattr(args, "wasm", False)),
-    )
-
-    if args.log:
-        append_audit_log(args.log, refl, user_kept_on=not args.turned_off)
-
-    if args.as_json:
-        print(
-            json.dumps(
-                {
-                    "draft_response": final_draft,
-                    "reflection": refl.to_dict(),
-                    "overall_certification": CERTIFICATION_FIREWALL,
-                    "normative_stance": NORMATIVE_FIREWALL,
-                },
-                ensure_ascii=False,
-                indent=2,
-            )
-        )
-        return 0
-
-    if args.provider != "offline":
-        print("Draft Response:\n" + final_draft + "\n")
-    use_card = args.card or args.mode == "compact"
-    print(format_compact_card(refl) if use_card else format_reflection_text(refl))
     return 0
 
 
@@ -276,34 +213,6 @@ def _cmd_report(args: argparse.Namespace) -> int:
     if rep.unmapped_edges:
         print(f"Unmapped edges    : {', '.join(rep.unmapped_edges)}")
     print(f"Firewalls         : {rep.overall_certification} | {rep.normative_stance}")
-    return 0
-
-
-def _cmd_grow_candidates(args: argparse.Namespace) -> int:
-    res = mirror_grow_candidates(
-        args.log_path,
-        min_occurrences=args.min_occurrences,
-        strict=bool(args.strict),
-    )
-    if args.as_json:
-        print(json.dumps(res, ensure_ascii=False, indent=2))
-        return 0
-
-    print("Open Mirror — Honest 验 -> 名 CalibratedEdge [S2] Candidate Growth")
-    print(
-        f"Records / Unmapped: {res['total_records_read']} total / {res['unmapped_edge_records']} unmapped_edge "
-        f"| Candidates: {res['candidate_count']} | Rejected: {res['rejected_count']} | Engine: {res.get('engine')}"
-    )
-    for cand in res["candidates"]:
-        scope = cand.get("horizon_guard", {}).get("scope", "")
-        print(
-            f"  - [3阶 S2 | count={cand.get('observation_count', 1)}] "
-            f"{cand['node_name']} -> {cand['target_struct_node']} @ {scope} "
-            f"(sha={cand['provenance_sha256'][:12]}..., outside_dcert=True, mutates_s1=False)"
-        )
-    for rej in res["rejected_records"]:
-        print(f"  - [REJECTED | {rej['error_code']}] record #{rej['record_index']}: {rej['detail']}")
-    print(f"Firewalls         : {res['overall_certification']} | {res['normative_stance']}")
     return 0
 
 

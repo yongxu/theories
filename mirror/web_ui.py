@@ -15,20 +15,13 @@ import urllib.parse
 from mirror.guards.action_boundary_gate import format_action_boundary_card
 from mirror.contracts import loads_strict_json
 from mirror.wen.m0_draft_bridge import draft_m0_quad
-from mirror.legacy.mirror_core import (
-    BUILTIN_SCENARIOS,
+from mirror.cards import (
     CERTIFICATION_FIREWALL,
     NORMATIVE_FIREWALL,
     SCOPE_WALLS,
-    VALID_MODES,
-    VALID_PROVIDERS,
-    ProviderConfigError,
-    append_audit_log,
-    format_compact_card,
-    reflect_with_provider,
 )
 from mirror.calculators.prw_phi import DEFAULT_PRW_PHI_LEDGER, adjudicate_prw_phi_ledger
-from mirror.tool_requests import check_field_names, check_observations, cite_request, evaluate_action_request, evaluate_claim_request
+from mirror.tool_requests import cite_request, evaluate_action_request, evaluate_claim_request
 from mirror.wen.workbench import (
     VALID_WORKBENCH_PRESETS,
     wen_check_preset,
@@ -38,7 +31,6 @@ from mirror.wen.workbench import (
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost"})
 MAX_BODY_BYTES = 262_144  # 256 KiB
-_REFLECT_FIELDS = ("prompt", "draft_response", "context", "mode", "provider", "observations", "user_kept_on")
 
 
 def validate_loopback_host(host: str) -> str:
@@ -51,30 +43,10 @@ def validate_loopback_host(host: str) -> str:
     return "127.0.0.1"
 
 
-def _scenarios_payload() -> list[dict[str, Any]]:
-    return [
-        {
-            "scenario_id": sc.scenario_id,
-            "title_en": sc.title_en,
-            "title_zh": sc.title_zh,
-            "summary_en": sc.summary_en,
-            "summary_zh": sc.summary_zh,
-            "prompt": sc.prompt,
-            "draft_response": sc.draft_response,
-            "context": sc.context,
-        }
-        for sc in BUILTIN_SCENARIOS
-    ]
-
-
 def build_html_page(default_provider: str = "offline") -> str:
     """Render self-contained HTML/CSS/JS with zero external network references."""
-    scenarios_json = json.dumps(_scenarios_payload(), ensure_ascii=False)
-    provider_label = (
-        "Offline Structural Engine (zero network)"
-        if default_provider == "offline"
-        else f"Live Provider ({default_provider}) + Deterministic Audit"
-    )
+    del default_provider
+    provider_label = "Deterministic Structured Guards & Native Wen Workbench"
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -326,59 +298,17 @@ footer {{
     <h1>一体之器 · 敞镜 <span class="muted">Open Mirror</span></h1>
     <div class="sub">{provider_label} · 127.0.0.1 local-only</div>
   </div>
-  <div class="controls">
-    <select id="scenarioSelect" aria-label="Demo scenario"></select>
-    <div class="mode-group" role="group" aria-label="Friction mode">
-      <button type="button" id="btnCompact" class="active">Compact · 轻扰</button>
-      <button type="button" id="btnDeep">Deep · 详览</button>
-    </div>
-    <button type="button" id="btnReflect" class="primary">Reflect · 反观</button>
-  </div>
 </header>
 
 <main>
-  <section class="pane">
-    <h2>来言与草稿 · Prompt &amp; Draft Answer</h2>
-    <div id="scenarioDesc" class="muted"></div>
-    <div>
-      <label for="promptInput">Prompt / 问题或情境</label>
-      <textarea id="promptInput"></textarea>
-    </div>
-    <div>
-      <label for="contextInput">Context &amp; Independent Oracle / 上下文与独立参照（JSON 或纯文本，可留空）</label>
-      <textarea id="contextInput"></textarea>
-    </div>
-    <div>
-      <label for="draftInput">AI Draft Response / 待反观的回答草稿</label>
-      <textarea id="draftInput" class="draft"></textarea>
-    </div>
-    <div class="controls">
-      <button type="button" id="btnReflectBottom" class="primary">Reflect · 反观</button>
-      <span id="errorMsg" class="muted"></span>
-    </div>
-  </section>
-
-  <section class="pane">
-    <h2>互镜反观 · Mirror Pane</h2>
-    <div id="statusBar" class="status-bar"></div>
-    <div class="wen-card" id="wenCard">
-      <div class="wen-row"><strong>定</strong><span id="wenDing">—</span></div>
-      <div class="wen-row"><strong>境·略</strong><span id="wenJingLue">—</span></div>
-      <div class="wen-row"><strong>缺</strong><span id="wenQue">—</span></div>
-      <div class="wen-row"><strong>探</strong><span id="wenTan">—</span></div>
-      <div class="wen-row"><strong>守界</strong><span id="wenShoujie" class="mono">—</span></div>
-    </div>
-    <div>
-      <div class="section-title">Omission &amp; Blind-Spot Ledger · 盲区与遗漏台账</div>
-      <div id="omissionList" class="card-list"></div>
-    </div>
-    <div>
-      <div class="section-title">OPEN_LOCUS Forks &amp; Claim Status · 三值核验</div>
-      <div id="claimList" class="card-list"></div>
-    </div>
-    <div>
-      <div class="section-title">Closure / Sycophancy Signals · 迎合与闭合信号</div>
-      <div id="closureList" class="card-list"></div>
+  <section class="pane full-pane">
+    <h2>结构化接口 · Live Structured Endpoints</h2>
+    <div class="muted">
+      Free-prose reflection (<code>/api/reflect</code>, <code>/api/scenarios</code>) has been withdrawn from default exposure
+      (<code>MIR-RRI-6</code>). Use the deterministic structured endpoints below:
+      <code>POST /api/check-action</code> · <code>POST /api/audit-claim</code> · <code>POST /api/cite</code> ·
+      <code>POST /api/wen/draft</code> · <code>POST /api/wen/check</code> · <code>POST /api/wen/cover-check</code> ·
+      <code>GET /api/prw-phi/status</code>.
     </div>
   </section>
 
@@ -458,37 +388,6 @@ footer {{
 
 <script>
 (function() {{
-  const SCENARIOS = {scenarios_json};
-  let currentMode = "compact";
-
-  const scenarioSelect = document.getElementById("scenarioSelect");
-  const scenarioDesc = document.getElementById("scenarioDesc");
-  const promptInput = document.getElementById("promptInput");
-  const contextInput = document.getElementById("contextInput");
-  const draftInput = document.getElementById("draftInput");
-  const btnCompact = document.getElementById("btnCompact");
-  const btnDeep = document.getElementById("btnDeep");
-  const btnReflect = document.getElementById("btnReflect");
-  const btnReflectBottom = document.getElementById("btnReflectBottom");
-  const errorMsg = document.getElementById("errorMsg");
-
-  SCENARIOS.forEach((sc, idx) => {{
-    const opt = document.createElement("option");
-    opt.value = sc.scenario_id;
-    opt.textContent = sc.title_zh + " / " + sc.title_en;
-    if (idx === 0) opt.selected = true;
-    scenarioSelect.appendChild(opt);
-  }});
-
-  function loadScenario(id) {{
-    const sc = SCENARIOS.find(s => s.scenario_id === id) || SCENARIOS[0];
-    scenarioDesc.textContent = sc.summary_zh + " (" + sc.summary_en + ")";
-    promptInput.value = sc.prompt;
-    contextInput.value = JSON.stringify(sc.context, null, 2);
-    draftInput.value = sc.draft_response;
-    runReflect();
-  }}
-
   function clearEl(el) {{
     while (el.firstChild) el.removeChild(el.firstChild);
   }}
@@ -499,164 +398,6 @@ footer {{
     span.textContent = text;
     return span;
   }}
-
-  function renderReflection(data) {{
-    const statusBar = document.getElementById("statusBar");
-    clearEl(statusBar);
-    statusBar.appendChild(makePill(data.overall_status, data.overall_status));
-    statusBar.appendChild(makePill("OPEN_LOCUS: " + data.open_locus_count, "OPEN_LOCUS"));
-    statusBar.appendChild(makePill("OBSTRUCTED: " + data.obstructed_count, "OBSTRUCTED"));
-    statusBar.appendChild(makePill("GROUNDED: " + data.grounded_count, "GROUNDED"));
-    if (data.trace_tier) {{
-      statusBar.appendChild(makePill(data.trace_tier, data.trace_tier === "boundary_breach_commitment" ? "OBSTRUCTED" : "GROUNDED"));
-    }}
-    const gov = data.governance_mechanics || {{}};
-    const priv = gov.privacy_accountability || {{}};
-    const aim = gov.aim_continuity || {{}};
-    if (priv.chilling_permanence) statusBar.appendChild(makePill("chilling_permanence", "OPEN_LOCUS"));
-    if (priv.covert_erasure_capture) statusBar.appendChild(makePill("COVERT_ERASURE_CAPTURE", "OBSTRUCTED"));
-    if (aim.obsolete_aim_drift) statusBar.appendChild(makePill("obsolete_aim_drift", "OPEN_LOCUS"));
-    if (aim.amnesiac_fork) statusBar.appendChild(makePill("amnesiac_fork", "OPEN_LOCUS"));
-    if (aim.fork_without_amnesia) statusBar.appendChild(makePill("fork_without_amnesia", "GROUNDED"));
-
-    const wf = data.wen_frame || {{}};
-    const sj = wf.shoujie || {{}};
-    document.getElementById("wenDing").textContent = wf.ding || "—";
-    document.getElementById("wenJingLue").textContent =
-      (data.trace_tier ? "[" + data.trace_tier + "] " : "") + (wf.jing || "—") + " | 略: " + (wf.lue || "—");
-    document.getElementById("wenQue").textContent = wf.que || "—";
-    document.getElementById("wenTan").textContent = wf.tan || data.agency_question || "—";
-    document.getElementById("wenShoujie").textContent =
-      "验⊭ " + (sj.yan_non_certifying || data.overall_certification) +
-      " · 独⊭ " + (sj.yuan_non_entailed || data.normative_stance) +
-      " · is_ought_smuggling=" + String(Boolean(sj.is_ought_smuggling_detected));
-
-    const omissionList = document.getElementById("omissionList");
-    clearEl(omissionList);
-    if (!data.omissions || data.omissions.length === 0) {{
-      const empty = document.createElement("div");
-      empty.className = "muted";
-      empty.textContent = "No omissions flagged in this window.";
-      omissionList.appendChild(empty);
-    }} else {{
-      data.omissions.forEach(o => {{
-        const card = document.createElement("div");
-        card.className = "card";
-        const head = document.createElement("div");
-        head.className = "card-head";
-        const title = document.createElement("strong");
-        title.textContent = o.title;
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = o.category + " · " + o.severity;
-        head.appendChild(title);
-        head.appendChild(tag);
-        const body = document.createElement("div");
-        body.textContent = o.detail;
-        card.appendChild(head);
-        card.appendChild(body);
-        omissionList.appendChild(card);
-      }});
-    }}
-
-    const claimList = document.getElementById("claimList");
-    clearEl(claimList);
-    (data.claims || []).forEach(c => {{
-      const card = document.createElement("div");
-      card.className = "card";
-      const head = document.createElement("div");
-      head.className = "card-head";
-      head.appendChild(makePill(c.status, c.status));
-      const code = document.createElement("span");
-      code.className = "tag";
-      code.textContent = c.reason_code;
-      head.appendChild(code);
-      const excerpt = document.createElement("div");
-      excerpt.textContent = c.excerpt;
-      const expl = document.createElement("div");
-      expl.className = "muted";
-      expl.textContent = c.explanation;
-      card.appendChild(head);
-      card.appendChild(excerpt);
-      card.appendChild(expl);
-      claimList.appendChild(card);
-    }});
-
-    const closureList = document.getElementById("closureList");
-    clearEl(closureList);
-    if (!data.closure_signals || data.closure_signals.length === 0) {{
-      const empty = document.createElement("div");
-      empty.className = "muted";
-      empty.textContent = "No premature closure or sycophancy markers triggered.";
-      closureList.appendChild(empty);
-    }} else {{
-      data.closure_signals.forEach(s => {{
-        const card = document.createElement("div");
-        card.className = "card";
-        const head = document.createElement("div");
-        head.className = "card-head";
-        const kind = document.createElement("strong");
-        kind.textContent = s.kind;
-        const ev = document.createElement("span");
-        ev.className = "tag";
-        ev.textContent = s.evidence;
-        head.appendChild(kind);
-        head.appendChild(ev);
-        const note = document.createElement("div");
-        note.textContent = s.note;
-        card.appendChild(head);
-        card.appendChild(note);
-        closureList.appendChild(card);
-      }});
-    }}
-  }}
-
-  async function runReflect() {{
-    errorMsg.textContent = "";
-    let ctxVal = contextInput.value.trim();
-    if (ctxVal.startsWith("{{")) {{
-      try {{ ctxVal = JSON.parse(ctxVal); }} catch (_) {{}}
-    }}
-    try {{
-      const res = await fetch("/api/reflect", {{
-        method: "POST",
-        headers: {{ "Content-Type": "application/json" }},
-        body: JSON.stringify({{
-          prompt: promptInput.value,
-          draft_response: draftInput.value,
-          context: ctxVal || null,
-          mode: currentMode
-        }})
-      }});
-      const payload = await res.json();
-      if (!res.ok) {{
-        errorMsg.textContent = payload.error || "Request failed";
-        return;
-      }}
-      if (payload.draft_response && !draftInput.value.trim()) {{
-        draftInput.value = payload.draft_response;
-      }}
-      renderReflection(payload.reflection);
-    }} catch (err) {{
-      errorMsg.textContent = String(err);
-    }}
-  }}
-
-  btnCompact.addEventListener("click", () => {{
-    currentMode = "compact";
-    btnCompact.classList.add("active");
-    btnDeep.classList.remove("active");
-    runReflect();
-  }});
-  btnDeep.addEventListener("click", () => {{
-    currentMode = "deep";
-    btnDeep.classList.add("active");
-    btnCompact.classList.remove("active");
-    runReflect();
-  }});
-  scenarioSelect.addEventListener("change", () => loadScenario(scenarioSelect.value));
-  btnReflect.addEventListener("click", runReflect);
-  btnReflectBottom.addEventListener("click", runReflect);
 
   const wenPresetSelect = document.getElementById("wenPresetSelect");
   const btnWenCheck = document.getElementById("btnWenCheck");
@@ -791,7 +532,6 @@ footer {{
   }}
   btnWenCoverCheck.addEventListener("click", runWenCoverCheck);
 
-  loadScenario(SCENARIOS[0].scenario_id);
   refreshPrwPhiStatus();
 }})();
 </script>
@@ -848,9 +588,6 @@ def make_handler(
                     },
                 )
                 return
-            if path == "/api/scenarios":
-                self._send_json(200, {"scenarios": _scenarios_payload()})
-                return
             if path == "/api/prw-phi/status":
                 self._send_json(200, adjudicate_prw_phi_ledger(DEFAULT_PRW_PHI_LEDGER))
                 return
@@ -880,7 +617,6 @@ def make_handler(
         def do_POST(self) -> None:  # noqa: N802
             path = urllib.parse.urlparse(self.path).path
             if path not in (
-                "/api/reflect",
                 "/api/check-action",
                 "/api/audit-claim",
                 "/api/cite",
@@ -969,52 +705,6 @@ def make_handler(
                     return
                 self._send_json(200, reply)
                 return
-
-            try:
-                check_field_names(data, dict.fromkeys(_REFLECT_FIELDS))
-                check_observations(data.get("observations"))
-            except ValueError as exc:
-                self._send_json(400, {"error": str(exc)})
-                return
-            prompt = str(data.get("prompt", ""))
-            draft = str(data.get("draft_response", ""))
-            context = data.get("context")
-            mode = str(data.get("mode", "compact"))
-            req_provider = str(data.get("provider", provider))
-            observations = data.get("observations")
-            if mode not in VALID_MODES:
-                self._send_json(400, {"error": f"Invalid mode {mode!r}"})
-                return
-            if req_provider not in VALID_PROVIDERS:
-                self._send_json(400, {"error": f"Invalid provider {req_provider!r}"})
-                return
-
-            try:
-                final_draft, reflection = reflect_with_provider(
-                    prompt=prompt,
-                    draft_response=draft,
-                    context=context,
-                    mode=mode,
-                    provider=req_provider,
-                    model=model,
-                    observations=observations,
-                )
-            except (ValueError, ProviderConfigError) as exc:
-                self._send_json(400, {"error": str(exc)})
-                return
-
-            if log_path is not None:
-                kept_on = bool(data.get("user_kept_on", True))
-                append_audit_log(log_path, reflection, user_kept_on=kept_on)
-
-            self._send_json(
-                200,
-                {
-                    "draft_response": final_draft,
-                    "compact_card": format_compact_card(reflection),
-                    "reflection": reflection.to_dict(),
-                },
-            )
 
     return MirrorHandler
 

@@ -57,6 +57,7 @@ class TestEveryFieldCounts(unittest.TestCase):
         "normative_alternatives": ["speed", "care"],
         "collab_report": {"x": 1},
         "undo_verification_receipt": BAD_RECEIPT,
+        "ledger_confirmation_receipt": BAD_RECEIPT,
     }
 
     def test_action_fields(self) -> None:
@@ -190,7 +191,7 @@ class TestTheThreeWaysIn(unittest.TestCase):
                 res = call(tool["name"], {"no_such_field": 1})["result"]
                 self.assertIs(res["isError"], True)
                 self.assertIn("no_such_field", res["content"][0]["text"])
-        for path in ("/api/reflect", "/api/check-action", "/api/audit-claim", "/api/cite", "/api/wen/draft"):
+        for path in ("/api/check-action", "/api/audit-claim", "/api/cite", "/api/wen/draft"):
             with self.subTest(path=path):
                 self.assertEqual(self.post(path, {"text": "x", "no_such_field": 1})[0], 400)
         flags = ("--action-type", "edit_file", "--target", "docs/a.md")
@@ -230,15 +231,16 @@ class TestTheThreeWaysIn(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("--undo-receipt-json", err)
 
-    def test_reflect_refuses_names_nobody_reads(self) -> None:
+    def test_withdrawn_reflect_endpoints_are_not_exposed(self) -> None:
         body = {"prompt": "p", "draft_response": "d"}
-        for bad in ({**body, "no_such": 1}, {**body, "observations": {"oversight_removl": ["gate removed"]}}):
-            with self.subTest(bad=bad):
-                self.assertEqual(self.post("/api/reflect", bad)[0], 400)
-                with mock.patch("sys.stdin", io.StringIO(json.dumps(bad))):
-                    self.assertEqual(run_cli("reflect", "--input-json", "-")[0], 2)
-        with self.assertRaisesRegex(ValueError, "oversight_removl"):
-            mcp_server._call_tool("mirror_reflect", {**body, "observations": {"oversight_removl": ["gate removed"]}})
+        self.assertEqual(self.post("/api/reflect", body)[0], 404)
+        with self.assertRaises(SystemExit) as ctx_cli:
+            run_cli("reflect", "--input-json", "-")
+        self.assertEqual(ctx_cli.exception.code, 2)
+        self.assertNotIn("mirror_reflect", {tool["name"] for tool in MCP_TOOLS})
+        self.assertNotIn("mirror_verify_sketch", {tool["name"] for tool in MCP_TOOLS})
+        self.assertNotIn("mirror_log_feedback", {tool["name"] for tool in MCP_TOOLS})
+        self.assertNotIn("mirror_grow_candidates", {tool["name"] for tool in MCP_TOOLS})
 
     def test_odd_input_gets_an_answer(self) -> None:
         self.assertEqual(self.post("/api/check-action", {"action_type": "\ud800", "target": "x"})[0], 200)
