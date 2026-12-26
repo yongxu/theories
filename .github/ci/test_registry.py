@@ -241,6 +241,8 @@ jobs:
             ("${{ steps.filter.outputs.wen_pages }}", "'false'", "must reference a step output"),
             # changes job itself gated with if:
             ("  changes:\n    outputs:", "  changes:\n    if: false\n    outputs:", "must not have a job-level `if:`"),
+            # changes job declaring needs: (e.g. depending on a workflow_dispatch-only job)
+            ("  changes:\n    outputs:", "  changes:\n    needs: release\n    outputs:", "must not declare `needs:`"),
             # workflow_dispatch-only masquerading as push
             (
                 "if: ${{ needs.changes.outputs.wen_pages == 'true' || github.event_name == 'workflow_dispatch' }}",

@@ -174,6 +174,8 @@ def push_job_if_error(all_jobs: dict[str, str], job_name: str, body: str, workfl
         return f"{workflow} has no `changes` job for {job_name}'s path filter `{flag}`"
     if re.search(r"^    if:", changes_body, re.M):
         return f"job `changes` of {workflow} must not have a job-level `if:`"
+    if job_needs(changes_body):
+        return f"job `changes` of {workflow} must not declare `needs:`"
     outs = changes_outputs(changes_body)
     if flag not in outs:
         return f"job `changes` of {workflow} does not declare output `{flag}` (referenced by {job_name})"

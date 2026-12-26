@@ -98,11 +98,11 @@ jobs:
           while IFS= read -r f; do
             [ -z "$f" ] && continue
 
-            # Global CI/toolchain/manifest edits always trigger every bucket.
+            # Global CI/toolchain/manifest/wrapper edits always trigger every bucket.
             case "$f" in
               .github/*|formal/lean-toolchain|formal/lakefile.toml|formal/lake-manifest.json|\
               formal/core-isolated/lakefile.toml|formal/core-isolated/lake-manifest.json|\
-              wen/Cargo.toml|wen/Cargo.lock|wen/.cargo/*)
+              formal/lakew|wen/Cargo.toml|wen/Cargo.lock|wen/.cargo/*)
                 emit_all_true "global infra/toolchain/manifest changed: $f"
                 ;;
             esac
@@ -117,8 +117,8 @@ jobs:
             # 2. formal_wasm: formal-verified-wasm
             # Transitive Lean closure of VerdictWasmModule + GovExecWasmModule (40 modules) spans
             # Dao/Alignment/{Runtime,Governance,Theory} + Dao/Core, plus daoli-wen-m0 (and its Cargo
-            # dep closure), daoli-verdict-wasm, mirror/sovereign_governance.py, WASM scripts/manifests,
-            # wen/runtime/daoli_host.mjs, and wen/scripts/cutover_verify.py.
+            # + include_str! closure), daoli-verdict-wasm, mirror/sovereign_governance.py, WASM
+            # scripts/manifests, wen/runtime/daoli_host.mjs, and wen/scripts/cutover_verify.py.
             case "$f" in
               formal/Dao/Alignment/Runtime/*|formal/Dao/Alignment/Governance/*|\
               formal/Dao/Alignment/Theory/*|formal/Dao/Core/*|formal/Dao/Core.lean|\
@@ -128,6 +128,7 @@ jobs:
               wen/spec/verified_verdict_wasm_manifest.json|\
               wen/spec/verified_gov_exec_wasm_manifest.json|\
               wen/runtime/daoli_host.mjs|\
+              wen/wen-native/*|wen/wen-core/*|wen/library/*|\
               wen/crates/daoli-verdict-wasm/*|wen/crates/daoli-wen-*/*|\
               wen/crates/daoli-kernel-v2/*|wen/crates/daoli-kernel/*|\
               wen/crates/daoli-core/*|wen/crates/daoli-smt/*|\
@@ -140,19 +141,21 @@ jobs:
             # Transitive Lean closure of bridges + Xing parity (169 modules) spans Dao/Core,
             # Dao/Alignment/Spine, Governance, Theory, and non-WASM Runtime modules
             # (AuditGuard, BitArithmetic, VerdictAdapters, VerdictKernel), plus wen bridges/proofs/
-            # crates/web/tests/examples/spec, Xing parity script, and mirror/{inquiry,reading,thermometer}.py.
+            # crates/embeds/web/tests/examples/spec, Xing parity script, and mirror/* (transitive
+            # imports of mirror.inquiry -> reading -> thermometer -> 18 mirror/*.py modules).
             case "$f" in
               formal/Dao/Alignment/Runtime/*Wasm*.lean)
                 ;;
               formal/Dao/Core/*|formal/Dao/Core.lean|formal/Dao/Alignment/Spine.lean|\
               formal/Dao/Alignment/Governance/*|formal/Dao/Alignment/Theory/*|\
               formal/Dao/Alignment/Runtime/*|formal/scripts/*|\
-              wen/bridges/*|wen/proofs/*|wen/crates/daoli-wen-*/*|\
+              wen/bridges/*|wen/proofs/*|wen/wen-native/*|wen/wen-core/*|wen/library/*|\
+              wen/crates/daoli-wen-*/*|\
               wen/crates/daoli-kernel-v2/*|wen/crates/daoli-kernel/*|\
               wen/crates/daoli-core/*|wen/crates/daoli-smt/*|wen/crates/daoli-spec/*|\
               wen/web/*|wen/tests/*|wen/examples/*|wen/spec/*|\
               wen/scripts/check_xing_lean_rust_parity.py|\
-              mirror/inquiry.py|mirror/reading.py|mirror/thermometer.py)
+              mirror/*)
                 wen_bridges=true
                 ;;
             esac
@@ -160,14 +163,22 @@ jobs:
             # 4. wen_rust: wen-native-general
             case "$f" in
               wen/crates/*|wen/cgg/*|wen/web/*|wen/tests/*|wen/scripts/*|\
-              wen/atlas/*|wen/spec/*|wen/examples/*|wen/bridges/*)
+              wen/atlas/*|wen/spec/*|wen/examples/*|wen/bridges/*|\
+              wen/runtime/*|wen/wen-native/*|wen/wen-core/*|wen/library/*|\
+              wen/history/wen4-archive/*)
                 wen_rust=true
                 ;;
             esac
 
             # 5. wen_pages: wen-pages-and-records
+            # Root-level entries (no `/`) also trigger wen_pages for verify_m6_zero_western_gate.py.
             case "$f" in
               wen/*|history/*|docs/*|mirror/*|formal/*)
+                wen_pages=true
+                ;;
+              */*)
+                ;;
+              *)
                 wen_pages=true
                 ;;
             esac
@@ -178,7 +189,8 @@ jobs:
               history/archaeology/data/dead_ends.json|\
               wen/crates/*|wen/cgg/*|wen/web/*|wen/bridge/*|wen/tests/*|\
               wen/spec/*|wen/scripts/sitop_cli.mjs|wen/atlas/glyphs/*|\
-              wen/examples/general/canon/*)
+              wen/referee-py/*|wen/runtime/*|wen/wen-native/*|wen/wen-core/*|\
+              wen/library/*|wen/examples/*|wen/history/wen3-archive/*)
                 mirror=true
                 ;;
             esac
@@ -323,7 +335,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/wen-bridges-cache
-          key: wen-bridges-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'wen/bridges/**', 'wen/examples/general/**', 'wen/crates/daoli-wen-*/**', 'formal/Dao/Core/**', 'formal/Dao/Alignment/**') }}
+          key: wen-bridges-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'wen/bridges/**', 'wen/examples/general/**', 'wen/crates/daoli-wen-*/**', 'formal/Dao/Core.lean', 'formal/Dao/Core/**', 'formal/Dao/Alignment/**') }}
           restore-keys: |
             wen-bridges-v1-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain') }}-
       - name: Cache Cargo build outputs
@@ -525,7 +537,17 @@ jobs:
         working-directory: formal
         run: |
           lake build Dao.Test.Axioms Dao.Test.SpineSharpness
-          LAKE_ARTIFACT_CACHE=true lake --offline --no-build build Dao.Test.Axioms Dao.Test.SpineSharpness
+          # Publish only built zero-Mathlib Dao targets so Mathlib artifacts (~5 GB, already served
+          # by `lake exe cache get`) are never copied into GitHub Actions' 10 GB cache quota.
+          ZERO_MATHLIB_TARGETS=(DaoCore Dao.Alignment.Spine)
+          while IFS= read -r rel; do
+            if [ -f ".lake/build/lib/lean/${rel%.lean}.olean" ]; then
+              mod="${rel%.lean}"
+              ZERO_MATHLIB_TARGETS+=("${mod//\//.}")
+            fi
+          done < <(find Dao/Core Dao/Alignment/Theory Dao/Alignment/Governance Dao/Alignment/Runtime \
+                        Dao/Alignment/Evidence Dao/Learning/Discrete -name '*.lean' | sort)
+          LAKE_ARTIFACT_CACHE=true lake --offline --no-build build "${ZERO_MATHLIB_TARGETS[@]}"
 
   mirror-and-docs:
     name: Open Mirror (Stdlib + Legacy WASM Parity) & Docs Integrity
