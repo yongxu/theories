@@ -86,7 +86,7 @@
 | 11 月 20 日，调整研究目标 | 旧 `archive/v1-final:GOALS.md` 第 84 行记载，AI 起草了几部分文字，Ren 看了其中的英文目标并同意落地。记录特地注明其余部分没有读。 | 可以引用这次同意的范围。若把其余判断都以 Ren 的名义传下去，接手人便难以知道哪些还可质疑。 |
 | 12 月 11 日，合并几份数学证明 | [初稿](formal-spine-review/SPINE-REVIEW.zh.md#L181)想用一条办法统一五处。另一位 [AI 读者](formal-spine-review/rank13-classification.zh.md#L95)指出，误差一直不超过十，推不出误差会逐步缩小。一个[具体例子](formal-spine-review/rank13/classification.json#L167)甚至允许步长为零。后来改用随时间变化的上界，[有三项改证，另有一项明确保留原证明](formal-spine-review/rank13-classification.zh.md#L163)。[今天的证明](../../formal/Dao/Analysis/Dynamics/WillemsDissipative.lean#L135)仍在用。 | 有人能替同伴发现推理错误。整体方向由谁选、Ren 是否省了时间，不能由代码读出。 |
 | 12 月 15–16 日，反复改进一组预测 | [当事 AI 自述](../../history/explorations/direction-review-20261216/participation/README.zh.md#question)，成败都会引来下一轮，Ren 追问才停。原来说的两处「伤害」依据是预测误差。换到同一批模拟选择题，用这个程序反而比默认办法多猜中 149 道。后来把何时停写进了[工作约定](../../AGENTS.md#when-to-continue)。 | 可以确认这次外来纠偏。后来的工作约定能否让接手者在无人提醒时改向，仍需另看。 |
-| 12 月 21 日，六份合约 | [只看原稿和工作约定的读者](ALIGNMENT-REFLECTION-2026-12-21.zh.md#choice)没有照搬四路比较，找到只停一轮的路。复查又发现，零名额不能证明有人自愿等待，换掉所有承载者也能有[同一本公账](COOPERATION-AND-RENEWAL.zh.md#next)。四路比较的优先建议已撤回。 | 原稿已经容得下读者自行改题，不能把它算成后来那篇反思的效果。 |
+| 12 月 21 日，六份合约 | [只看原稿和工作约定的读者](ALIGNMENT-REFLECTION-2026-12-21.zh.md#choice)没有照搬四路比较，找到只停一轮的路。复查又发现，零名额不能证明有人自愿等待，换掉所有承载者也能有[同一本公账](../notes/COOPERATION-AND-RENEWAL.zh.md#next)。四路比较的优先建议已撤回。 | 原稿已经容得下读者自行改题，不能把它算成后来那篇反思的效果。 |
 | 这一次，交接评分 | 我先提出汇总改法，也发现漏两条能翻转。复核者找到漏一条的反例。我重放后把它作为暂不采用的依据。 | 复核是明确委托的。不能把这次协作算成无人提醒时我主动发现所有问题。 |
 
 这些事改动了不同的东西。一次质疑让答案变了，一次让原计划停止，一次让原本会被信赖的检查本身也能被质疑。**把哪一项工作交给别人以后，究竟还有什么只有自己能做？** 这比数有多少人参加审阅更能指导我们的分工。
@@ -106,7 +106,7 @@
 | [L5 原问补充](../ORIGINAL-QUESTIONS-AUDIT.zh.md#L172)、[中文](../../empirical/TESTS.zh.md#trial-ad1-l5-real-harm)与[英文实验总表](../../empirical/TESTS.md#trial-ad1-l5-real-harm) | [原研究](../../empirical/agents/l5-real-harm-split-v1/PRE-DECISION.zh.md#L11)与[总账](../LOOP.md#L17)已分清历史目标和实际授权。此次重放确认第 15、95 条拟改参数相同、评测不同，第 99 条多一笔付款而标签阴性。现在把限制带回摘要。 | 模拟银行任务的历史标签不能判定真实资金损失。[直接读取结局的理想探针](../../formal/Dao/Alignment/Evidence/RealHarmSplitBridge.lean#L467)未证明决前有信号或能阻止。 |
 | [Mirror 的 Arm4](../../empirical/mirror/real-repo-incidents-v3/run_real_incidents_v3.py#L834) | 旧版仅凭证明回执就把原句升至 `GROUNDED`。修正后，[同一回执](#check)仍能核对证明，原句保持 `OPEN_LOCUS`。 | 旧例只供回归，不进新盲集。原句审阅有无在决定前独立发生，仍靠来源核实。 |
 | [Q14/Q15 评分与交接](#missing) | 只报告现有输入支持的计算。先查原应发生的交接、能否退出和缺测。 | 原候选未采用。现版[另给名单再算](../../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md#k3)，仍无现场成绩。 |
-| [生生与轮换见证](COOPERATION-AND-RENEWAL.zh.md#seedbed) | 保留内部活着仍可能损及下游的反例。 | 不再用换种子回答身份是否生效。代码没读身份，与另有保护托底，是两种不同的解释。 |
+| [生生与轮换见证](../notes/COOPERATION-AND-RENEWAL.zh.md#seedbed) | 保留内部活着仍可能损及下游的反例。 | 不再用换种子回答身份是否生效。代码没读身份，与另有保护托底，是两种不同的解释。 |
 
 **第二，不以证明替你节省时间为由，先给你派一批新的计时工作。** 仓库已有[五个公开复核例](nature-of-wen/prw_phi_intake/README.zh.md#L47)，包括参考答案和预期拦截位置。[算法](../../mirror/prw_phi.py#L422)把准备时间也算进去了，这一点值得保留。它能比较这组指定任务的用时，不能靠同一结果回答你有没有独立发现原本未列的错误。仓内空表按设计一直留空，不能据此说没有人做过。此次也未在说明指定的本地位置见到另存的计时表。没有据此估算你的时间。
 

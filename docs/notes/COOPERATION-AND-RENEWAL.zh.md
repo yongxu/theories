@@ -258,7 +258,7 @@ A5、A6 的判定根本不读轮换来的是谁。分级加成确实入账，限
 
 初稿说要接着算「同一批人」的私账。这会多借一个前提。旧 `PopulationRealization.lean` 第 28–44、76–86 行把身份定义成（代数，位置）。按其持续补件的构造，**每轮每个位置都换了承载者，投影出来的公账却与上面的递推逐轮相同**。若另把固定位置当作人的名字，也能抄出同一本账。一个位置明天有回报，今天承担代价的那位还收得到吗？两种读法连明天是不是同一位都答得不同。人的延续、受益权的接续，得另有来历。
 
-[十月原稿](../../history/pieces/foundations-and-logic/theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.zh.md#L37)已留下这个缺口。这里停在给定名额能办到什么。若要解释自愿等待，值得找的是一次当事人确实有权改签的经过，知道谁能拒绝、谁为等候付了代价、后来谁拿到了回报。只看实改份数，分不出有权而未改与根本无权改。[这次是怎样改了研究选择的](ALIGNMENT-REFLECTION-2026-12-21.zh.md#choice)。
+[十月原稿](../../history/pieces/foundations-and-logic/theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.zh.md#L37)已留下这个缺口。这里停在给定名额能办到什么。若要解释自愿等待，值得找的是一次当事人确实有权改签的经过，知道谁能拒绝、谁为等候付了代价、后来谁拿到了回报。只看实改份数，分不出有权而未改与根本无权改。[这次是怎样改了研究选择的](../design/ALIGNMENT-REFLECTION-2026-12-21.zh.md#choice)。
 
 <a id="sources"></a>
 ## 八　哪些原件从现行目录里不容易找？

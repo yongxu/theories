@@ -75,12 +75,12 @@ PY
 [两版输入](reading-xianjin.json)可用[读法工作台](../../wen/web/reading.html)打开。答语范围、问者和答案是对照全章后人工给出的。程序只核对「按指定列能否恢复给定答案」。这是同两次问答的四处记录，无法估计未见材料的准确率。
 
 ```sh
-python3 -B -m mirror reading --input-json docs/design/reading-xianjin.json
-python3 -B wen/bridges/replay_reading.py --input-json docs/design/reading-xianjin.json
+python3 -B -m mirror reading --input-json docs/notes/reading-xianjin.json
+python3 -B wen/bridges/replay_reading.py --input-json docs/notes/reading-xianjin.json
 node --no-maglev --input-type=module <<'JS'
 import {readFileSync} from "node:fs";
 import {parseBundle, evaluate, alternatives} from "./wen/web/reading.mjs";
-const t = parseBundle(readFileSync("docs/design/reading-xianjin.json", "utf8"));
+const t = parseBundle(readFileSync("docs/notes/reading-xianjin.json", "utf8"));
 console.log(evaluate(t), alternatives(t.current));
 JS
 ```
@@ -94,7 +94,7 @@ JS
 <a id="topology"></a>
 ## 三、把「拓扑变换」拆成可检验的问题
 
-[早期读法](nature-of-wen/04-classical-text-anatomy.zh.md)用邻域、收口、折返讲语境变化。[随后对虚词多用的区分](nature-of-wen/02-scope-and-multiscale.zh.md#L35)和[对几何措辞的收窄](nature-of-wen/10-conclusions-and-native-wen.zh.md#L28)已经给出纠偏。沿[观察划分模型](nature-of-wen/12-complete-topo-dynamics.zh.md)可以更精确地问下列四件事。
+[早期读法](../design/nature-of-wen/04-classical-text-anatomy.zh.md)用邻域、收口、折返讲语境变化。[随后对虚词多用的区分](../design/nature-of-wen/02-scope-and-multiscale.zh.md#L35)和[对几何措辞的收窄](../design/nature-of-wen/10-conclusions-and-native-wen.zh.md#L28)已经给出纠偏。沿[观察划分模型](../design/nature-of-wen/12-complete-topo-dynamics.zh.md)可以更精确地问下列四件事。
 
 ### 1. 在同一批可能情形中，哪些区别看得见？
 
@@ -163,14 +163,14 @@ u ≈ u′，v ≈ v′   ⇒   合(u,v) ≈ 合(u′,v′)
 
 [文4的组合式](../../wen/crates/daoli-wen4-goal/src/combinator.rs#L683)确能保存「主君所见」里的施事。再往下查，[单绑定且无引语的特定目标分支](../../wen/crates/daoli-wen4-goal/src/compiler.rs#L1943)从句中匹配已注册的「P者」或「所P」片段，单用该片段重建。对普通一元谓词，[辅助函数](../../wen/crates/daoli-wen4-goal/src/combinator.rs#L1110)和[对应展开分支](../../wen/history/wen4-archive/crates/daoli-wen4-elab/src/elab.rs#L2640)可得到「对任意 x，由 P(x) 可得存在 y 使 P(y)」。[现成例子](../../wen/history/wen4-archive/crates/daoli-wen4-elab/tests/corpus_tests.rs#L1182)分别检查「同蕴者」和「所见」的存在见证。它们不足以证明人换了以后，欲求对象会跟着换。这是源码检查和纸面反例，本轮没有把「我所欲」送入该分支，也未发现原生解析器把它错译的实测证据。
 
-[文4处置表](nature-of-wen/30-wen4-vs-v5-disposition.zh.md)与[归档说明](../../wen/history/wen4-archive/README.md)区分保留的目标层、兼容用展开器、已归档执行器和原生路径。旧执行遗漏账不能算到今天的原生引擎头上，原生证明也不能反向担保旧文4每句保真。
+[文4处置表](../design/nature-of-wen/30-wen4-vs-v5-disposition.zh.md)与[归档说明](../../wen/history/wen4-archive/README.md)区分保留的目标层、兼容用展开器、已归档执行器和原生路径。旧执行遗漏账不能算到今天的原生引擎头上，原生证明也不能反向担保旧文4每句保真。
 
 <a id="verdict"></a>
 ## 五、这改变了哪一句判断？
 
 可以保留「一段文字会改变下一步能读到什么」。要收窄「每个字都施行一种固定的拓扑变换」。一条字串怎样生效，至少要交代**这一次在哪里，和谁合成什么关系，谁会拿这个整体继续做什么**。位置调整、重新断词、改变指代、细化观察、撤回假设、真的行动，作用对象各不相同。若要称为同胚还需在指定拓扑下有连续的双向逆，合并两处不同答案的映射连单射都没有。
 
-这也给[早期「完整图景」](nature-of-wen/12-complete-topo-dynamics.zh.md)一个更窄的适用范围。[裸流定理](../../formal/Dao/Core/Communication/SerialStream.lean#L48)固定同一状态空间，要求从每一初态对所有外键和词串复现整个终态。其三位异或例单删哪一位都可能错，三位的奇偶却可合成一位。它不能证明三个字段分别存放是最小方案。[旧 24 则接入审计](nature-of-wen/08-slice2-admission-test.zh.md)在当时的入口上没有一则落定，仍按原范围保留。这里手工给了标注，不能用重放成功改写那次结果。也遵守[红牌 DE-23](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L130)，文言形态不能替读法的可靠性作证。
+这也给[早期「完整图景」](../design/nature-of-wen/12-complete-topo-dynamics.zh.md)一个更窄的适用范围。[裸流定理](../../formal/Dao/Core/Communication/SerialStream.lean#L48)固定同一状态空间，要求从每一初态对所有外键和词串复现整个终态。其三位异或例单删哪一位都可能错，三位的奇偶却可合成一位。它不能证明三个字段分别存放是最小方案。[旧 24 则接入审计](../design/nature-of-wen/08-slice2-admission-test.zh.md)在当时的入口上没有一则落定，仍按原范围保留。这里手工给了标注，不能用重放成功改写那次结果。也遵守[红牌 DE-23](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L130)，文言形态不能替读法的可靠性作证。
 
 **对现有系统的选择。** 若接手者只问末值，保持现有摘要即可。若承诺可逐处引用，优先把读者带回已经保存的局部片段或原输入，必要时再把位置和共享所指分别交出。验收用第一节的六个输入。要能分别查回两处，一样的追注要得到与保留原片段时相同的判断，重叠冲突也仍须被发现。若原文索引加普通表格已能做到这一点，就没有理由再添一层通用语法。对受控语法，则保留「新词加入后回查旧读法」和「同一陈述保留不同证明来路」这两项现成能力。
 

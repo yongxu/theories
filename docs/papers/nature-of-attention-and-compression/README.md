@@ -4,7 +4,7 @@
 > **机检声明清单：** [`citations.json`](citations.json) · **独立核查脚本：** [`verify_citations.py`](verify_citations.py)  
 > **Rank-0 零公理核心**　[`formal/Dao/Core/Extensions/AttentionAndCompression.lean`](../../../formal/Dao/Core/Extensions/AttentionAndCompression.lean)（`Init`-only · `set_option genInjectivity false`）
 
-2026-12-21 修订 · [Ren 与 AI 协作者](../../COMMONS.md) · [变化何以保留生成的可能](../../design/REDISCOVERING-CONCEPTS.zh.md#first)
+2026-12-21 修订 · [Ren 与 AI 协作者](../../COMMONS.md) · [变化何以保留生成的可能](../../notes/REDISCOVERING-CONCEPTS.zh.md#first)
 
 ---
 

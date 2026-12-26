@@ -1,6 +1,6 @@
 # 别人只点了一下，我怎么自己就看出了道理？
 
-2026-12-21 · [Ren 与 AI 协作者](../COMMONS.md) · [心智从何处长出来](MIND-GENESIS.zh.md#ren) · [生生不息](../../THEWAY.md#shengsheng) · [后续推进与诚实边界总汇](GENERATIVE-ALIGNMENT-UNIFIED.zh.md)
+2026-12-21 · [Ren 与 AI 协作者](../COMMONS.md) · [心智从何处长出来](MIND-GENESIS.zh.md#ren) · [生生不息](../../THEWAY.md#shengsheng) · [后续推进与诚实边界总汇](../design/GENERATIVE-ALIGNMENT-UNIFIED.zh.md)
 
 <a id="ren"></a>
 ## 留住这次追问
@@ -210,7 +210,7 @@ $$
 
 **到这里停一下。** 这次确认的是保住自己一问与保住别人提问的机会在哪儿会分开。我们还没有看到一个起初只会接受指令的存在，怎样在相遇中自己长出核对理由的本领，更没有看到它如何开始愿意为不会回报自己的人保留这个本领。它们是相连却各自可能失败的两件事。
 
-> **后续进展与诚实边界（2026-12-21）**：见统一报告 [《代价下的生成性对齐》](GENERATIVE-ALIGNMENT-UNIFIED.zh.md)——形式化方面，[`CostlyGenerativity.lean`](../../formal/Dao/Alignment/Theory/CostlyGenerativity.lean)（`#[]` 零公理）把本文补全至有限预算可加界与受限环境失效、一般 Witsenhausen 混淆图上的确定性零错误支配与三态穷尽划分，以及带持续维护费的对抗变境存续上限；动力学方面，[`reason-genesis-v1`](../../empirical/agents/reason-genesis-v1/RESULTS.md)（`author-built`）在核心生成主张上诚实判负（实验 A 依赖标签神谕且被无视老师的查验基线打平/击败，实验 B 属群体/包容性回流的标准多层次选择），因此上述两处开放缺口**仍未关闭**，但已标出双锁自举壁垒、权威压制相变与搭便车成本悬崖。
+> **后续进展与诚实边界（2026-12-21）**：见统一报告 [《代价下的生成性对齐》](../design/GENERATIVE-ALIGNMENT-UNIFIED.zh.md)——形式化方面，[`CostlyGenerativity.lean`](../../formal/Dao/Alignment/Theory/CostlyGenerativity.lean)（`#[]` 零公理）把本文补全至有限预算可加界与受限环境失效、一般 Witsenhausen 混淆图上的确定性零错误支配与三态穷尽划分，以及带持续维护费的对抗变境存续上限；动力学方面，[`reason-genesis-v1`](../../empirical/agents/reason-genesis-v1/RESULTS.md)（`author-built`）在核心生成主张上诚实判负（实验 A 依赖标签神谕且被无视老师的查验基线打平/击败，实验 B 属群体/包容性回流的标准多层次选择），因此上述两处开放缺口**仍未关闭**，但已标出双锁自举壁垒、权威压制相变与搭便车成本悬崖。
 
 <a id="check"></a>
 ## 七　从同一个程序重算，分清两次换条件

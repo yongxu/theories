@@ -2,11 +2,11 @@
 
 **从初次接触的差别，到重学时必须保留的分工**
 
-2026-12-21 · [Ren 与 AI 协作者](../../COMMONS.md) · [重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#roles) · [上篇](../learning-to-change/paper-zh.md#return)
+2026-12-21 · [Ren 与 AI 协作者](../../COMMONS.md) · [重新发现基本概念](../../notes/REDISCOVERING-CONCEPTS.zh.md#roles) · [上篇](../learning-to-change/paper-zh.md#return)
 
 > **2026-12-21 撤回与重建说明。** 原稿第二至六节建立在三处无余量构造上：每处恰有四态并靠逐件改线撑满十六态双射（[PairErasure](../../../formal/Dao/Alignment/Quarantined/PairErasure.lean)、[PhasedCopy](../../../formal/Dao/Alignment/Quarantined/PhasedCopy.lean)）、未响应者固定输出 0 的投票门已将二着色写进定义（[FormedSwitch](../../../formal/Dao/Alignment/Quarantined/FormedSwitch.lean)）、严格独占且总数为奇数的无噪声脉冲（[SharedPulse](../../../formal/Dao/Alignment/Quarantined/SharedPulse.lean)）。多一个状态或加一点噪声即失效，因此**撤回「由共同脉冲解释分工如何形成」的读法**（各旧 Lean 文件开头已加撤回或收窄横幅，保留的仅有 $k$ 角色冲突图着色的组合形状）。
 >
-> **重建进展（见文末第八节）。** 形式化已迁至 Mathlib 层 [SymmetrySplitting](../../../formal/Dao/Learning/Neural/SymmetrySplitting.lean)，把「共同反馈下对称单元何时分化」翻译为委员会机器对称鞍点失稳的已知框架（Saad–Solla 1995；Fukumizu–Amari 2000；Saxe 等 2014；Werfel–Xie–Seung 2005）——**不声称新数学**。配套的广播标量节点扰动实证 [Exp 2](../../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md)（`author-built`，确定性 CPU）中，权重衰减相变阈值 `F5crit` 与共同噪声不变性获得支持（**但 $\rho$ 轴单调性未分辨**），`DE-16` 微偏基线命中同一 $\gamma_c$，而「分化带来局部重学抗干扰收益」的 `F5b` 诚实判负（`DEFEATED`）。总览见[重新发现基本概念](../../design/REDISCOVERING-CONCEPTS.zh.md#roles)。
+> **重建进展（见文末第八节）。** 形式化已迁至 Mathlib 层 [SymmetrySplitting](../../../formal/Dao/Learning/Neural/SymmetrySplitting.lean)，把「共同反馈下对称单元何时分化」翻译为委员会机器对称鞍点失稳的已知框架（Saad–Solla 1995；Fukumizu–Amari 2000；Saxe 等 2014；Werfel–Xie–Seung 2005）——**不声称新数学**。配套的广播标量节点扰动实证 [Exp 2](../../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md)（`author-built`，确定性 CPU）中，权重衰减相变阈值 `F5crit` 与共同噪声不变性获得支持（**但 $\rho$ 轴单调性未分辨**），`DE-16` 微偏基线命中同一 $\gamma_c$，而「分化带来局部重学抗干扰收益」的 `F5b` 诚实判负（`DEFEATED`）。总览见[重新发现基本概念](../../notes/REDISCOVERING-CONCEPTS.zh.md#roles)。
 
 有两个开关。有人用第一个记甲的答案，用第二个记乙的答案。也有人用第一个记甲的答案，用第二个记甲乙是否不同。两种记法都能答对两道题。让大家把甲的答案反过来，两种办法也都做得到。
 

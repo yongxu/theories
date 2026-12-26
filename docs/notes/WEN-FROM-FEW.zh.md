@@ -142,7 +142,7 @@ python3 -B -m unittest discover -s wen/examples/induction -p 'test_ticket_words.
 <a id="word"></a>
 ## 五、怎样才算一个完整的字？
 
-我建议沿用[「境 Γ ⊢ 路 p 得结论 C」](wen-unification/ONE-WEN.zh.md)，把一段有根据的构造留下来。**完整，指在声明允许的用法下，后人不必再向造字者讨一项未说出的条件。** 对环境的依赖可以留空。要交代谁来填，填了以后什么跟着变，什么不能变。
+我建议沿用[「境 Γ ⊢ 路 p 得结论 C」](../design/wen-unification/ONE-WEN.zh.md)，把一段有根据的构造留下来。**完整，指在声明允许的用法下，后人不必再向造字者讨一项未说出的条件。** 对环境的依赖可以留空。要交代谁来填，填了以后什么跟着变，什么不能变。
 
 ### 写一次，读出几件事
 
@@ -193,7 +193,7 @@ python3 -B -m unittest discover -s wen/examples/induction -p 'test_ticket_words.
 | 可以直接接手的工作 | 它省掉了什么 | 下次仍须交的根据 |
 |---|---|---|
 | [文言组合地图](CHINESE-COMPOSITION.zh.md)、[两处「莫」与所欲](WEN-COMPOSITION.zh.md#topology) | 已有换位、作用域和后文会改变答案的材料 | 标明哪一个位置受哪一次绑定，重回两处各自取值，不能只回读最后写入的值 |
-| [动、成、展](wen-compression-tree/ONE-DYNAMICS.zh.md)、[迭代的原生表达](../../wen/examples/iteration.wenz) | 一个动作能作为另一个构造的参数，换一种接法得到另一种运算 | 让会改变可行条件的动作也能连续代入，同样核对拒绝与中途结果 |
+| [动、成、展](../design/wen-compression-tree/ONE-DYNAMICS.zh.md)、[迭代的原生表达](../../wen/examples/iteration.wenz) | 一个动作能作为另一个构造的参数，换一种接法得到另一种运算 | 让会改变可行条件的动作也能连续代入，同样核对拒绝与中途结果 |
 | [子与微子合成](../../wen/wen-native/02_c2_emergence_and_genesis.wenz#L27)、[境算与算容](../../wen/wen-native/04_c4_complete_tree.wenz#L436)、[单元](../../formal/Dao/Core/Kernel/Unit.lean) | 有窗、守、步、收支等材料，能表达当下准入和积上的合成 | 同境约束、独立并行、共享顺接须分开。描述合法的一步与能长久维生的子也须分开 |
 | [轨迹拼接](../../formal/Dao/Core/Kernel/Unfolding.lean#L117)、[局精判](../../wen/wen-native/01_c1_four_laws.wenz#L1035)及[桥](../../wen/bridges/LocalExactIffTraceExact.lean) | 有中间态的判据，有从逐步保持与提升推到整串的证明 | 把新合字的每个可能结果和展开逐初态对上。两边皆回成功仍可能余票不同 |
 | [后续同答](../../formal/Dao/Core/Kernel/Continuation.lean#L101)、[有限分辨](../../formal/Dao/Core/Kernel/FiniteReading.lean)、[决策诊断](../../formal/Dao/Core/Kernel/ResponseDiagnosis.lean) | 新问法会不会拆旧名、何时信息补不回选择，已有判据 | 前者的步是全函数。扣票有多种结果。若用可能余堆的集合表示，空集代表失败，只承诺整串存在式可行，另见[保证](../../formal/Dao/Core/Kernel/Guarantee.lean) |

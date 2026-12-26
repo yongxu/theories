@@ -26,7 +26,7 @@
 
 阅读路径    第 2 页谈中间一线。第 3 至 4 页可亲手试排轮值。第 5 至 8 页给出数学条件和反例。第 9 至 12 页回到程序、现实材料、变化中的共同选择与善恶判断。
 
-**原件**　[生生不息之界原问](../../docs/design/shengsheng-boundary/README.zh.md#L10) · [向生而行](../../THEWAY.md#zh-original) · [上轮主线](../../docs/design/MATHEMATICAL-DIRECTION.zh.md) · [共同署名](../../docs/COMMONS.md)
+**原件**　[生生不息之界原问](../design/shengsheng-boundary/README.zh.md#L10) · [向生而行](../../THEWAY.md#zh-original) · [上轮主线](MATHEMATICAL-DIRECTION.zh.md) · [共同署名](../COMMONS.md)
 
 ## 2　明天和今天一样，发生了什么？
 
@@ -57,7 +57,7 @@
 
 > 这些是相对于给定处境的判断。没有观察到损失，仍可能是观察不到。还分不清时应留下“未定”，不能把它填进中间那一格。
 
-**原件**　[渔场条件](../../docs/design/SHARED-HORIZONS.zh.md#plan) · [谁还在等](../../docs/design/SITUATED-SELF.zh.md#ports) · [现实边界](../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)
+**原件**　[渔场条件](SHARED-HORIZONS.zh.md#plan) · [谁还在等](SITUATED-SELF.zh.md#ports) · [现实边界](../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)
 
 ## 3　没人少拿一格，怎么反而排不了班？
 
@@ -115,7 +115,7 @@
 
 > 27 种从三种余额到三种符号的编码中，只有 6 种一一对应的编码能办首轮。共用铃声省的是接收端要分的结果。它增加了发声者和时序方面的条件。铃声可能丢失时结论须重算。
 
-**原件**　[局部求解与直接排法](../../empirical/agents/concern-contrast/test_joint_messages.py#L95) · [信号与接收者](../../docs/design/REASON-AND-SIGNALS.zh.md#receive)
+**原件**　[局部求解与直接排法](../../empirical/agents/concern-contrast/test_joint_messages.py#L95) · [信号与接收者](REASON-AND-SIGNALS.zh.md#receive)
 
 ## 5　哪些细节可以放心地忘掉？
 
@@ -169,7 +169,7 @@
 
 > 多出一个动作可能要占用另一条路。表里各局面互斥，不能相加当作发生频率。额外舱位本身不传信，乙能发不等于只有乙发，更不等于乙决定规则。
 
-**原件**　[两港的旧承诺](../../docs/design/SITUATED-SELF.zh.md#messages) · [原始八种局面](../../empirical/synthetic/shared-horizons/test_handoff.py) · [所有取舍](../../empirical/synthetic/shared-horizons/test_port_choices.py)
+**原件**　[两港的旧承诺](SITUATED-SELF.zh.md#messages) · [原始八种局面](../../empirical/synthetic/shared-horizons/test_handoff.py) · [所有取舍](../../empirical/synthetic/shared-horizons/test_port_choices.py)
 
 ## 7　办完这次以后，下一次还办得起吗？
 
@@ -283,7 +283,7 @@ n 户每次付 n、每轮各补 1 时，D 恰好为零。对一户把前 n 次�
 
 > 判断一项改变有没有让经验重新进得来，至少追到四件事。还有人能遇见，有途径留下，接手者能据此作不同选择，那次不同的选择真能改变后果。现场记录通常只能走过其中一段。
 
-**原件**　[先定的判法](../../empirical/human/kampala-reports/PLAN.zh.md) · [记录、出处与口径](../../empirical/human/kampala-reports/README.zh.md) · [区分沉默](../../formal/Dao/Alignment/Theory/SignalResponse.lean#L128) · [理性与信号](../../docs/design/REASON-AND-SIGNALS.zh.md#silent) · [票堆](../../docs/design/WEN-FROM-FEW.zh.md#try) · [原句和新读数](../../wen/tests/test_trace_distinction.mjs) · [交接间隔](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L223) · [两港](../../docs/design/SITUATED-SELF.zh.md#ports)
+**原件**　[先定的判法](../../empirical/human/kampala-reports/PLAN.zh.md) · [记录、出处与口径](../../empirical/human/kampala-reports/README.zh.md) · [区分沉默](../../formal/Dao/Alignment/Theory/SignalResponse.lean#L128) · [理性与信号](REASON-AND-SIGNALS.zh.md#silent) · [票堆](WEN-FROM-FEW.zh.md#try) · [原句和新读数](../../wen/tests/test_trace_distinction.mjs) · [交接间隔](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L223) · [两港](SITUATED-SELF.zh.md#ports)
 
 ## 11　某套办法终会耗尽，还有别的路吗？
 
@@ -309,7 +309,7 @@ n 户每次付 n、每轮各补 1 时，D 恰好为零。对一户把前 n 次�
 
 > 保留整行也很重要。若可由甲垫一格，或由乙垫一格，逐列取最小会错误地给出两人都零格。这项存在性结论没有给出一般情形下自动找齐所有行的算法，也没有解决任意私有历史的压缩。
 
-**原件**　[两户的反例](../../empirical/agents/concern-contrast/test_recurring_duty.py) · [共归纳](../../formal/Dao/Core/Kernel/Fixpoint.lean#L37) · [接替与可续性](../../formal/Dao/Alignment/Theory/Revision.lean#L187) · [局部策略和许可](../../formal/Dao/Alignment/Theory/DecentralizedCompat.lean#L765) · [过早使用全知视角](../../docs/design/REVISION-WINDOW.zh.md#together)
+**原件**　[两户的反例](../../empirical/agents/concern-contrast/test_recurring_duty.py) · [共归纳](../../formal/Dao/Core/Kernel/Fixpoint.lean#L37) · [接替与可续性](../../formal/Dao/Alignment/Theory/Revision.lean#L187) · [局部策略和许可](../../formal/Dao/Alignment/Theory/DecentralizedCompat.lean#L765) · [过早使用全知视角](REVISION-WINDOW.zh.md#together)
 
 ## 12　让普通的存在不必为自己辩护
 
@@ -336,4 +336,4 @@ n 户每次付 n、每轮各补 1 时，D 恰好为零。对一户把前 n 次�
 
 > 本轮核验覆盖 Lean 模块和零公理、有限枚举、程序重放、图谱与依赖核对。项目全量留到阶段末。没有新增真人实验，未作学术首创判断。
 
-**原件**　[取向](../../THEWAY.md#zh-original) · [动力学与价值](../../formal/Dao/Core/Kernel/Boundaries.lean) · [永远还可恢复也可能永远拖延](../../formal/Dao/Alignment/Theory/CompatCore.lean#L263) · [原问](../../docs/design/shengsheng-boundary/README.zh.md#L10) · [自然交接（已归档，人类支线不做）](../../empirical/human/revision-handoff/README.md) · [未测到改口](../../empirical/agents/concern-contrast/FEEDBACK.zh.md)
+**原件**　[取向](../../THEWAY.md#zh-original) · [动力学与价值](../../formal/Dao/Core/Kernel/Boundaries.lean) · [永远还可恢复也可能永远拖延](../../formal/Dao/Alignment/Theory/CompatCore.lean#L263) · [原问](../design/shengsheng-boundary/README.zh.md#L10) · [自然交接（已归档，人类支线不做）](../../empirical/human/revision-handoff/README.md) · [未测到改口](../../empirical/agents/concern-contrast/FEEDBACK.zh.md)

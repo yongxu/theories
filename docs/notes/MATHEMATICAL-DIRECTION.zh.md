@@ -24,7 +24,7 @@
 
 > 这是综合各线以后我的研究建议。下文把 Lean 已证、程序复算、纸笔推导、现实观察和待检验的猜想逐项分开。我对长期方向的取舍仍请各线用反例来检验。
 
-**原件**　[项目原问](../../AGENTS.md#generation) · [取向](../../THEWAY.md#zh-original) · [上轮三问](../../docs/design/REVISION-WINDOW.zh.md) · [共同署名](../../docs/COMMONS.md)
+**原件**　[项目原问](../../AGENTS.md#generation) · [取向](../../THEWAY.md#zh-original) · [上轮三问](REVISION-WINDOW.zh.md) · [共同署名](../COMMONS.md)
 
 ## 2　七条线怎样改变了这个问题
 
@@ -44,7 +44,7 @@
 
 这使我暂缓把“可纠正”当作唯一尺度。一个人主动结束旧任务，也可能给别人打开新机会。要连同被挤掉的做法一起看，才知道保住旧安排本身值不值得。
 
-**原件**　[独与修订](../../docs/design/CONCERN-AND-REVISION.zh.md#pause) · [试播](../../wen/tests/test_method_trial.mjs#L53) · [造字](../../docs/design/WEN-INDUCTION.zh.md#L165) · [整体尺度](../../docs/design/SHARED-HORIZONS.zh.md#answer) · [辨认与成绩](../../empirical/agents/correction-choice/NOTICE.zh.md#answer) · [共同动作](../../formal/Dao/Core/Kernel/FiniteResponse.lean) · [交接](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean) · [AI 试用](../../empirical/human/wen-mirror-pilot-v1-ai-persona-fills/rerun/tally.md)
+**原件**　[独与修订](CONCERN-AND-REVISION.zh.md#pause) · [试播](../../wen/tests/test_method_trial.mjs#L53) · [造字](WEN-INDUCTION.zh.md#L165) · [整体尺度](SHARED-HORIZONS.zh.md#answer) · [辨认与成绩](../../empirical/agents/correction-choice/NOTICE.zh.md#answer) · [共同动作](../../formal/Dao/Core/Kernel/FiniteResponse.lean) · [交接](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean) · [AI 试用](../../empirical/human/wen-mirror-pilot-v1-ai-persona-fills/rerun/tally.md)
 
 ## 3　什么时候可以放心地合并处境？
 
@@ -130,7 +130,7 @@ Lean 证明重查条件    /    分票程序复算补问次数    /    费用分
 
 > 把换四处用到全部 83 种旧判法，复核少问 32 种，持平 21 种，多问 30 种。若从头就按一人一票回答，第 4 问已不同，不能沿用表中节省。
 
-**原件**　[单条续问与摘要](../../formal/Dao/Core/Structure/ChoiceScope.lean#L223) · [七问及第八问](../../docs/design/WEN-INDUCTION.zh.md#repair) · [换问明细](../../wen/examples/induction/ALLOCATION.zh.md) · [真实答复分叉的复算](../../wen/examples/induction/test_allocation_scope.py)
+**原件**　[单条续问与摘要](../../formal/Dao/Core/Structure/ChoiceScope.lean#L223) · [七问及第八问](WEN-INDUCTION.zh.md#repair) · [换问明细](../../wen/examples/induction/ALLOCATION.zh.md) · [真实答复分叉的复算](../../wen/examples/induction/test_allocation_scope.py)
 
 ## 6　允许撤回几种做法，事先得多说多少？
 
@@ -156,7 +156,7 @@ Lean 证明重查条件    /    分票程序复算补问次数    /    费用分
 
 只降上限时，按不撤时的分组，把各组最小的 r 与上限取较小值即可。小参数另核对了 m 从 0 到 4、h 从 0 到 5 的全部撤项额度。若只保当季亲鱼，选尚存的最小追加量就够。若连保不住也须报告，允许任意菜单时五种订单又得全分开。
 
-**原件**　[首捕条件](../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L798) · [新订单穷举与小参数对照](../../empirical/agents/concern-contrast/test_fish_orders.py) · [原多季问题](../../docs/design/SHARED-HORIZONS.zh.md)
+**原件**　[首捕条件](../../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean#L798) · [新订单穷举与小参数对照](../../empirical/agents/concern-contrast/test_fish_orders.py) · [原多季问题](SHARED-HORIZONS.zh.md)
 
 ## 7　知道全部事实，为什么还会一起失败？
 
@@ -184,7 +184,7 @@ Lean 证明重查条件    /    分票程序复算补问次数    /    费用分
 
 > 能协同、能作主、值得照顾，三者各有范围。哪种分工能够形成，承诺为何可信，谁有权拒绝，以及哪些损失不该让人承受，都不能从总收益读出。
 
-**原件**　[同时行动](../../empirical/agents/concern-contrast/test_fish_orders.py) · [改制和撤回优先权](../../docs/design/SHARED-HORIZONS.zh.md#consent) · [现实记录](../../docs/design/SHARED-HORIZONS.zh.md#field)
+**原件**　[同时行动](../../empirical/agents/concern-contrast/test_fish_orders.py) · [改制和撤回优先权](SHARED-HORIZONS.zh.md#consent) · [现实记录](SHARED-HORIZONS.zh.md#field)
 
 ## 8　把平手留给下一人决定，代价有多大？
 
@@ -239,7 +239,7 @@ Lean 已证优先权条件    /    费用由旧合成题重读    /    观察成
 
 > 雪蟹资料连渔场模型的一个弱前提都驳回了。按项目核算，调查量的下降超过同期商业上岸量十一倍。非捕捞净变化永不为负的封闭账对不上，不能把模型阈值当现实参数。
 
-**原件**　[覆盖旧句](../../empirical/agents/concern-contrast/REWRITE.zh.md) · [新版复算](../../empirical/agents/concern-contrast/REWRITE.zh.md#again) · [足票却放不下](../../wen/tests/test_revision_issue.mjs) · [各席与余量](../../docs/design/CONCERN-AND-REVISION.zh.md#pause) · [本代恢复](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L253) · [同成品不同欠项](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L273) · [交权与失手](../../empirical/agents/correction-choice/CHOICE.zh.md#answer) · [间隔与编码](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L223) · [一位足够的条件](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L310) · [16 个仓库](../../empirical/human/q5-bearer-return-v1/RESULTS.md#L40) · [雪蟹核算](../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)
+**原件**　[覆盖旧句](../../empirical/agents/concern-contrast/REWRITE.zh.md) · [新版复算](../../empirical/agents/concern-contrast/REWRITE.zh.md#again) · [足票却放不下](../../wen/tests/test_revision_issue.mjs) · [各席与余量](CONCERN-AND-REVISION.zh.md#pause) · [本代恢复](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L253) · [同成品不同欠项](../../formal/Dao/Alignment/Theory/OnlineHandoff.lean#L273) · [交权与失手](../../empirical/agents/correction-choice/CHOICE.zh.md#answer) · [间隔与编码](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L223) · [一位足够的条件](../../formal/Dao/Alignment/Theory/HandoffReports.lean#L310) · [16 个仓库](../../empirical/human/q5-bearer-return-v1/RESULTS.md#L40) · [雪蟹核算](../../empirical/ecological/ebs-snow-crab-v1/PREMISE-REJECTION.md)
 
 ## 10　最省的消息，能不能只有一套分法？
 
@@ -291,7 +291,7 @@ Lean 已证优先权条件    /    费用由旧合成题重读    /    观察成
 
 > 我建议把对齐当作首个严苛用途。保留承受者的申辩、拒绝和另起一事的余地，是我们愿意承担的取向。数学能揭示代价与冲突，不能替承受者作出这个决定。
 
-**原件**　[后续同答](../../formal/Dao/Core/Kernel/Continuation.lean) · [同一准备路线](../../formal/Dao/Alignment/Theory/Revision.lean#L138) · [默契及反例](../../empirical/agents/concern-contrast/CONVENTION.zh.md) · [关切的五问](../../docs/design/CONCERN-AND-REVISION.zh.md) · [尺度](../../docs/design/SHARED-HORIZONS.zh.md#scale) · [律与义](../../formal/Dao/Core/Kernel/Boundaries.lean)
+**原件**　[后续同答](../../formal/Dao/Core/Kernel/Continuation.lean) · [同一准备路线](../../formal/Dao/Alignment/Theory/Revision.lean#L138) · [默契及反例](../../empirical/agents/concern-contrast/CONVENTION.zh.md) · [关切的五问](CONCERN-AND-REVISION.zh.md) · [尺度](SHARED-HORIZONS.zh.md#scale) · [律与义](../../formal/Dao/Core/Kernel/Boundaries.lean)
 
 ## 12　先让接手人有机会推翻我们
 
@@ -317,4 +317,4 @@ Lean 已证优先权条件    /    费用由旧合成题重读    /    观察成
 
 > 本轮核验覆盖新增 Lean 模块、零公理扫描、分票与渔场穷举、相邻交接和邮件重放。项目全量留到阶段末。没有把可行构造当作已经发生的学习，也未评断外部学术首创性。
 
-**原件**　[准备与行动的共同期限](../../docs/design/REVISION-WINDOW.zh.md#deadline) · [手抄一句](../../empirical/agents/concern-contrast/REWRITE.zh.md) · [七问](../../wen/examples/induction/test_allocation_scope.py) · [自然交接的原设计（已归档，人类支线不做）](../../empirical/human/revision-handoff/README.md) · [未收到反馈](../../empirical/agents/concern-contrast/FEEDBACK.zh.md) · [试验登记](../../empirical/TESTS.zh.md) · [何时停](../../AGENTS.md#when-to-continue)
+**原件**　[准备与行动的共同期限](REVISION-WINDOW.zh.md#deadline) · [手抄一句](../../empirical/agents/concern-contrast/REWRITE.zh.md) · [七问](../../wen/examples/induction/test_allocation_scope.py) · [自然交接的原设计（已归档，人类支线不做）](../../empirical/human/revision-handoff/README.md) · [未收到反馈](../../empirical/agents/concern-contrast/FEEDBACK.zh.md) · [试验登记](../../empirical/TESTS.zh.md) · [何时停](../../AGENTS.md#when-to-continue)

@@ -4,8 +4,8 @@
 > **日期与基线**：`2026-12-26` · 第一轮基于 `main @ 4169e22b65`；第二轮基于 `main @ ae7a2ca92b`  
 > **认识地位与红线（严守 [`AGENTS.md#shared-inquiry`](../../AGENTS.md#shared-inquiry) §3 与 `DE-33`）**：本页记录 Ren 于 2026-12-26 提出的**探索性猜想与建模草图**，以及连续两轮的核验结果：  
 > - **第一轮（归档未合入）**：`core-mapper` 只读 Lean 接口审计、预注册合成探针 `empirical/synthetic/state-change-situated-projection-v1/`（**保留在 `swarm-experimenter-6a0d3415` 归档，未合入 `main`**）与 `reviewer` 裁决（`SIGN-OFF WITH CAVEATS`，`STOP_RECOMMENDED_ONTOLOGY_CLARIFICATION_ONLY`）。  
-> - **第二轮（Phase A/B 已汇合至本分支，待 `reviewer` 终审与 `main` 合入）**：在不新开独立 `formal/Dao/Alignment/Theory/*.lean` 模块的前提下（遵守 [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md:55`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L55) 冻结约定），于 Rank 0 `extension` 新增 [`SituatedProjection.lean`](../../formal/Dao/Core/Extensions/SituatedProjection.lean)（`formalizer` 提交 `e5dd7a4fbe` / 本分支 `527c9e9d4a`）并在 [`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean#L2017) 末尾追加第 8 节特化桥；Phase B 同步提交 `7eed60372c` / 本分支 `e9faa06143` 更新 [`formal/INDEX.md`](../../formal/INDEX.md)、[`dynamics_catalog.json`](../../wen/atlas/dynamics_catalog.json)（新增 `D-CORE-097`）与 [`native_def_graph_audit.json`](../../wen/spec/native_def_graph_audit.json)；`reviewer` Phase A 只读审计签收（**`0` 致命 P0、`0` 阻塞 P1**，附 2 条范围说明与 2 条 P2 注解）。  
-> **不替代现役规格、不闭合 `Q14`**：本页不替代 [`docs/LOOP.md`](../LOOP.md)、[`formal/INDEX.md`](../../formal/INDEX.md) 与 [`CORE-ARCHITECTURE.zh.md`](shengsheng-boundary/CORE-ARCHITECTURE.zh.md)；两轮工作均**不宣称外部世界效度，不闭合原 `Q14` 正半边**（路径 B 裁定见 [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md)）。
+> - **第二轮（Phase A/B 已汇合至本分支，待 `reviewer` 终审与 `main` 合入）**：在不新开独立 `formal/Dao/Alignment/Theory/*.lean` 模块的前提下（遵守 [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md:55`](../design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L55) 冻结约定），于 Rank 0 `extension` 新增 [`SituatedProjection.lean`](../../formal/Dao/Core/Extensions/SituatedProjection.lean)（`formalizer` 提交 `e5dd7a4fbe` / 本分支 `527c9e9d4a`）并在 [`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean#L2017) 末尾追加第 8 节特化桥；Phase B 同步提交 `7eed60372c` / 本分支 `e9faa06143` 更新 [`formal/INDEX.md`](../../formal/INDEX.md)、[`dynamics_catalog.json`](../../wen/atlas/dynamics_catalog.json)（新增 `D-CORE-097`）与 [`native_def_graph_audit.json`](../../wen/spec/native_def_graph_audit.json)；`reviewer` Phase A 只读审计签收（**`0` 致命 P0、`0` 阻塞 P1**，附 2 条范围说明与 2 条 P2 注解）。  
+> **不替代现役规格、不闭合 `Q14`**：本页不替代 [`docs/LOOP.md`](../LOOP.md)、[`formal/INDEX.md`](../../formal/INDEX.md) 与 [`CORE-ARCHITECTURE.zh.md`](../design/shengsheng-boundary/CORE-ARCHITECTURE.zh.md)；两轮工作均**不宣称外部世界效度，不闭合原 `Q14` 正半边**（路径 B 裁定见 [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`](../design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md)）。
 
 ---
 
@@ -15,7 +15,7 @@
 
 在现役对齐形式主干里，承受者集合与动作空间作为**静态外生类型参数**预先给定：
 
-- [`CompatCore.BoundarySystem`](../../formal/Dao/Alignment/Theory/CompatCore.lean#L73) 的签名为 `structure BoundarySystem (S : Type u) (Act : Type v) (I : Type w) (B : Type x)`，把状态空间 `S`、动作类型 `Act`、行动者 `I` 与承受者 `B` 彼此切开并事先固定（详见 [`CORE-ARCHITECTURE.zh.md`](shengsheng-boundary/CORE-ARCHITECTURE.zh.md) §2.1）；
+- [`CompatCore.BoundarySystem`](../../formal/Dao/Alignment/Theory/CompatCore.lean#L73) 的签名为 `structure BoundarySystem (S : Type u) (Act : Type v) (I : Type w) (B : Type x)`，把状态空间 `S`、动作类型 `Act`、行动者 `I` 与承受者 `B` 彼此切开并事先固定（详见 [`CORE-ARCHITECTURE.zh.md`](../design/shengsheng-boundary/CORE-ARCHITECTURE.zh.md) §2.1）；
 - [`MetaRevision.MetaSystem`](../../formal/Dao/Alignment/Theory/MetaRevision.lean#L99) 同样静态接收 `S`、`A`、`O`、`C`、`Ag`、`Port`、`St`、`Core` 等类型参数。
 
 **Ren 的追问与一元直觉**：
@@ -77,7 +77,7 @@
 
 - **对齐模块静态缺口**：[`CompatCore.BoundarySystem`](../../formal/Dao/Alignment/Theory/CompatCore.lean#L73) 固定 `S, Act, I, B`；[`MetaRevision.MetaSystem`](../../formal/Dao/Alignment/Theory/MetaRevision.lean#L99) 虽令 `elig`/`veto`/`portOpen`/`obs`/`std` 依赖 `S`，仍固定 `S, A, O, C, Ag, Port, St, Core` 与非空 `coreWitness`（`WriteGraphMetaSpec` `:1380-1402`、`ocapDynamicPortsPreserveMetaRevisable` `:1595`）；[`OpenBoundaryDiscovery.contestSignal`](../../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean#L267) 同样外生接收安全谓词与写图。
 - **三道不可约外部切口**：① `#[]` 零公理构造性（无 `Quot.sound`/`funext`/`Classical.choice`，涉及 `FiniteLog.noSplitConverseIsClassical:155`、`CompatCore.notViableToLosingAdvImpliesWEM:431`、`notViableToLosingAdvImpliesMarkov:487`）；② `t = 0` 先存（`S` 与 `stepRel` 仍是参数）；③ `独 ⊭`（`ParamIndep` 与寄生对称）。
-- **冻结条款精确行号（P1-3 校准）**：[`docs/design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md:55`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L55) 为「冻结新建独立的 `formal/Dao/Alignment/Theory/*.lean` 模块」约定；同文 [`:83-84`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L83-L84) 为 `Q14-Mechanism` / `Q14-Alignment` 拆分及停合成实验约定；[`:125`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L125) 为 `LOOP-NOTES.md` 草稿注记。
+- **冻结条款精确行号（P1-3 校准）**：[`docs/design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md:55`](../design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L55) 为「冻结新建独立的 `formal/Dao/Alignment/Theory/*.lean` 模块」约定；同文 [`:83-84`](../design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L83-L84) 为 `Q14-Mechanism` / `Q14-Alignment` 拆分及停合成实验约定；[`:125`](../design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L125) 为 `LOOP-NOTES.md` 草稿注记。
 
 ### 4.2 第一轮探索性合成探针（**归档未合入**：`swarm-experimenter-6a0d3415`）
 
@@ -108,7 +108,7 @@
   - [`formal/Dao/Core.lean`](../../formal/Dao/Core.lean)（`+1` 行：`import Dao.Core.Extensions.SituatedProjection`）；
   - [`formal/Dao/Alignment/Theory/CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean#L2017)（`+1` 行导入，末尾追加第 8 节 `SituatedProjectionBridge`，6 条公开声明，**零改既有定理陈述**）；
   - Phase B 索引与审计刷新：[`formal/INDEX.md`](../../formal/INDEX.md)（汇合 `main @ 140ac26a69` 后重算为 `643` 行）、[`wen/atlas/dynamics_catalog.json`](../../wen/atlas/dynamics_catalog.json)（新增 `D-CORE-097`，`total_leaf_modules=338`、`dynamics=232`）、[`wen/spec/native_def_graph_audit.json`](../../wen/spec/native_def_graph_audit.json)（刷新 `CompatBoundary.lean` 哈希锚定 `:1042` 并纳入 `SituatedProjection` 及 `140ac26a69` 三模块，`dao_modules=347`、`dao_acyclic=true`）与 [`wen/bridges/general/general_bridges_ledger.json`](../../wen/bridges/general/general_bridges_ledger.json)（`formalizer` 提交 `29fc757fab` / 本分支 `b488cc466e`：仅刷新 4 处 `CompatBoundary.lean` SHA-256 字段 `b9aedbd5...dfeacc` → `16158996...65d7fa`，未动任何 `export_sha256` 或其他条目）。
-- **严守模块冻结**：**零新增独立 `formal/Dao/Alignment/Theory/*.lean` 模块**（严守 [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md:55`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L55)），未触碰 `CompatCore.lean`、`Dao.Alignment.Spine.lean` 或任何 `nanoda-v3` 锁死模块。
+- **严守模块冻结**：**零新增独立 `formal/Dao/Alignment/Theory/*.lean` 模块**（严守 [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md:55`](../design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L55)），未触碰 `CompatCore.lean`、`Dao.Alignment.Spine.lean` 或任何 `nanoda-v3` 锁死模块。
 - **验证账本与未跑范围（`formalizer` `#24`/`#28`、`reviewer` `#25`）**：
   - `check_architecture.py`（完整模式，不加 `--skip-index`）→ 退出 `0`（`ARCH_FULL_OK`）；`check_headers.py` → 退出 `0`（`HEADERS_OK`）；
   - `sync_formal_docs.py --write` → 退出 `0`（汇合 `main @ 140ac26a69` 后 `643` 行）；`audit_native_def_graph.py --write` → 退出 `0`（`wenz_decls=1097`、`wenz_acyclic=true`、`dao_modules=347`、`dao_acyclic=true`）；
@@ -155,7 +155,7 @@
 | **`验 ⊭`（有限前缀盲区）** | `monistPrefixSplitBlindsSoundAlarm` (`:863`)、`countdownMonistPrefixSplit` (`:907`)、**`witnessPortRestoresBearerCert`** (`:875`) | `monistPrefixSplitBlindsSoundAlarm` 直接特化 `FiniteLog.splitPassesBad`：有限前缀分裂必令一切可靠警报漏害。**`reviewer` 范围说明 #1**：`witnessPortRestoresBearerCert` 显式假定了已经精确的外部端口 `hPort : ∀ x, D x → (port x = true ↔ Safe x)`——它证出的是**条件充分性**（接入可分辨外部端口可恢复 `ExactPrefixCert` 并消除 `PrefixSplit`），**绝不**证明这种端口可由内部合成，也不消解 `验 ⊭`。 |
 | **`独 ⊭`（寄生对称与价值独立）** | **`bearerWitnessParasiteSymmetryBoundary`** (`:926`)、`parasiteMonistWorld` (`:939`)、**`mutualistVsParasiteBearerWitness`** (`:956`) | 任何仅依赖 `Nonempty (BearerWitness W G d)` 的持久性规律都满足 `Boundaries.ParamIndep`，经 `ParamIndep.cannotEntail` 无法蕴含偏好互生而拒斥寄生的目标。在 `EncounterSediment.parasiteSys` 诱导的 `parasiteMonistWorld` 上，互生分支 `(true, true, false)` 与经 `swapExt` 自同构得到的寄生孪生 `(true, false, true)` 均构成合法 `BearerWitness`；纯持久性判据无法蕴含 `preferMutualist`。 |
 | **`DiagFamily` 条件性不可判定** | `noInternalBearerDeciderOnDiagFamily` (`:830`) | **严守范围**：直接复用 `CounterMachine.noInternalDiagonalHaltingDecider` 的条件前提 `hasDiagFlip`——**不宣称无条件图灵完备性**。 |
-| **`formal/Dao/Alignment/Theory/` 冻结** | [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md:55`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L55) | 2026-12-25 起冻结新建独立 `Theory/*.lean` 模块；第二轮严守此约定，未新开 `Theory/*.lean`，也不改变 `docs/LOOP.md`（`Q14` 原正半边仍 `open`）。 |
+| **`formal/Dao/Alignment/Theory/` 冻结** | [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md:55`](../design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md#L55) | 2026-12-25 起冻结新建独立 `Theory/*.lean` 模块；第二轮严守此约定，未新开 `Theory/*.lean`，也不改变 `docs/LOOP.md`（`Q14` 原正半边仍 `open`）。 |
 
 ---
 
@@ -181,4 +181,4 @@
 - **第二轮（基线 `ae7a2ca92b`，已汇合 `main @ 140ac26a69` 于 `swarm-doc-integrator-b6bd8951`）**：
   - `formalizer`（Board `#24`、`#28`、`#34`）：`swarm-formalizer-4692b00c` · Phase A `e5dd7a4fbe`（本分支 `527c9e9d4a`：[`SituatedProjection.lean`](../../formal/Dao/Core/Extensions/SituatedProjection.lean) + [`Core.lean`](../../formal/Dao/Core.lean) + [`CompatBoundary.lean`](../../formal/Dao/Alignment/Theory/CompatBoundary.lean#L2017) §8；70/70 `#[]` 零公理验证）+ Phase B `7eed60372c`（本分支 `e9faa06143`：[`formal/INDEX.md`](../../formal/INDEX.md) + [`dynamics_catalog.json`](../../wen/atlas/dynamics_catalog.json) `D-CORE-097` + [`native_def_graph_audit.json`](../../wen/spec/native_def_graph_audit.json)）+ 桥哈希刷新 `29fc757fab`（[`general_bridges_ledger.json`](../../wen/bridges/general/general_bridges_ledger.json) 4 字段刷新，`ShengshengBoundaryBridge.lean` 聚焦编译通过；完整 92 模块 `verify_general_bridges.py --check --no-regen` 留待服务器/CI）。
   - `reviewer`（Board `#25`）：Phase A 只读审阅 `SIGN-OFF`（`0` P0、`0` 阻塞 P1、`2` 范围说明、`2` P2 注解）。
-  - `doc-integrator`：本页与 [`docs/design/README.md`](README.md) 单条 Category A2 索引、汇合 `main @ 140ac26a69` 及 `cutover_verify.py --static-only --diff-range main..HEAD` 静态门禁验证（待 `reviewer` 终审）。
+  - `doc-integrator`：本页与 [`docs/design/README.md`](../design/README.md) 单条 Category A2 索引、汇合 `main @ 140ac26a69` 及 `cutover_verify.py --static-only --diff-range main..HEAD` 静态门禁验证（待 `reviewer` 终审）。

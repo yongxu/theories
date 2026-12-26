@@ -8,9 +8,9 @@
 
 ## 1. Search Isolation (`.ignore`) & Explicit Lookup
 
-For the [cognition, pain and learning collection](../docs/design/COGNITION-AND-PAIN.zh.md#read), [restore the original texts locally](restore_cognition.py) in a new private directory outside the repository. [Replay the historical contrasts](replay_cognition.py) from the repository root with `python3 -B -O history/replay_cognition.py`. The live build uses neither the private files nor their index.
+For the [cognition, pain and learning collection](../docs/notes/COGNITION-AND-PAIN.zh.md#read), [restore the original texts locally](restore_cognition.py) in a new private directory outside the repository. [Replay the historical contrasts](replay_cognition.py) from the repository root with `python3 -B -O history/replay_cognition.py`. The live build uses neither the private files nor their index.
 
-[Restore the separate Lean workspace](restore_mind_lean.py) for the [mind and interaction study](../docs/design/MIND-IN-RELATION.zh.md#sources). Its local `START.zh.md` lists selected modules. [Replay the comparison](../docs/design/MIND-IN-RELATION.zh.md#bridge) without making live code depend on the archive.
+[Restore the separate Lean workspace](restore_mind_lean.py) for the [mind and interaction study](../docs/notes/MIND-IN-RELATION.zh.md#sources). Its local `START.zh.md` lists selected modules. [Replay the comparison](../docs/notes/MIND-IN-RELATION.zh.md#bridge) without making live code depend on the archive.
 
 [`history/.ignore`](.ignore) contains `*`, so routine `rg` / `fd` searches skip `history/` automatically and do not flood active Alignment/Lean/Rust context with archived proofs or working notes.
 
