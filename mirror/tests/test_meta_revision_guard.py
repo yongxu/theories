@@ -1243,6 +1243,16 @@ class GovMetaRevisionWrapperTests(unittest.TestCase):
                 resolved_at_clock=9,
             )
 
+        # Direct ExternalDissent construction with response_deadline < opened_at_clock rejected.
+        with self.assertRaises(ValueError):
+            mrg.ExternalDissent(
+                dissent_id="d-inverted-deadline",
+                port_id="port_ext_1",
+                challenge_id="c-bearer-harm",
+                opened_at_clock=10,
+                response_deadline=9,
+            )
+
 
 class ValidationAndHygieneTests(unittest.TestCase):
     def test_unknown_key_float_and_strict_bool_rejection(self) -> None:

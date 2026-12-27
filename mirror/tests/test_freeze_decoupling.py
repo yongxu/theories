@@ -744,6 +744,18 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
             self._claim(dup, f"{_OPEN_REV}.openRevisionNonCapture"), "DUPLICATE_MODULE_IN_BUNDLE"
         )
 
+    def test_v3_nested_mapping_proxy_float_rejected(self) -> None:
+        from types import MappingProxyType
+
+        _bundle, open_rev, _barrel = self._bound_entries()
+        sing = {
+            "schema": NANODA_V3_MODULE_SCHEMA,
+            **open_rev,
+            "extra": MappingProxyType({"score": 1 / 2}),
+        }
+        res = validate_nanoda_v3_receipt(sing, repo_root=REPO_ROOT)
+        self.assertEqual(res["reason_code"], "FLOAT_REJECTED")
+
     def test_v3_axiom_policy_rejects_nonstandard_axioms_even_when_not_strict(self) -> None:
         _bundle, open_rev, barrel = self._bound_entries()
         for entry in (open_rev, barrel):

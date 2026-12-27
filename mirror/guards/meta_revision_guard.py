@@ -1439,6 +1439,10 @@ class ExternalDissent:
         object.__setattr__(self, "challenge_id", _req_str(self.challenge_id, "challenge_id"))
         opened = _req_int(self.opened_at_clock, "opened_at_clock", 0)
         deadline = _req_int(self.response_deadline, "response_deadline", 0)
+        if deadline < opened:
+            raise ValueError(
+                f"response_deadline {deadline} must be >= opened_at_clock {opened}"
+            )
         object.__setattr__(self, "opened_at_clock", opened)
         object.__setattr__(self, "response_deadline", deadline)
         _req_bool(self.resolved, "resolved")
