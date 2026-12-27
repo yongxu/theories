@@ -1,0 +1,394 @@
+篇 ESCROW-CORE 「有界托管核」 「BoundedEscrowCore」。
+引 通用记法。
+
+// =========================================================================
+// 1. Core State, Commands, and Projections (N-field `拆` + `析`)
+// =========================================================================
+
+立型 仓态|VaultMode 归 仓态归|VaultMode.rec : Type 0
+  | 构 启仓|VaultMode.open : 仓态
+  | 构 封仓|VaultMode.frozen : 仓态。
+
+立型 托管态|EscrowState 归 托管态归|EscrowState.rec : Type 0
+  | 构 态立|EscrowState.mk
+      (mode : 仓态)
+      (avail : 数)
+      (locked : 数)
+      (quota : 数)
+      (settled : 数) : 托管态。
+
+立型 仓令|EscrowCmd 归 仓令归|EscrowCmd.rec : Type 0
+  | 构 锁仓|EscrowCmd.lock (amt : 数) : 仓令
+  | 构 放款|EscrowCmd.release (amt : 数) : 仓令
+  | 构 退回|EscrowCmd.refund (amt : 数) : 仓令
+  | 构 封冻|EscrowCmd.freeze : 仓令
+  | 构 解冻|EscrowCmd.unfreeze : 仓令
+  | 构 提额|EscrowCmd.raiseQuota (extra : 数) : 仓令。
+
+定义 取仓态|vault_mode (st : 托管态) : 仓态 :=
+  拆 st 得 (m, _a, _l, _q, _s); m。
+
+定义 取可用|vault_avail (st : 托管态) : 数 :=
+  拆 st 得 (_m, a, _l, _q, _s); a。
+
+定义 取锁定|vault_locked (st : 托管态) : 数 :=
+  拆 st 得 (_m, _a, l, _q, _s); l。
+
+定义 取配额|vault_quota (st : 托管态) : 数 :=
+  拆 st 得 (_m, _a, _l, q, _s); q。
+
+定义 取已结|vault_settled (st : 托管态) : 数 :=
+  拆 st 得 (_m, _a, _l, _q, s); s。
+
+定义 总账面|vault_total (st : 托管态) : 数 :=
+  拆 st 得 (_m, a, l, _q, s); a + l + s。
+
+// =========================================================================
+// 2. Depth-0 Scoped Instances (`{{x : T}}` + `典例`)
+// =========================================================================
+
+立型 默认额限|DefaultQuota : Type 0
+  | 构 额限立|DefaultQuota.mk (lim : 数) : 默认额限。
+
+立型 额规|QuotaPolicy (q : 数) (cap : 数) : 理境
+  | 构 规立|QuotaPolicy.mk (bound : q ≤ cap) : 额规 q cap。
+
+典例 标准额限 : 默认额限 := 额限立 10。
+典例 试额规 : 额规 10 20 := 规立 10 20 (由证 { 算证 })。
+
+定义 建初仓|init_vault (cap : 数) {{d : 默认额限}} : 托管态 :=
+  态立 启仓 cap 0 (析 d { | 额限立 (lim) => lim }) 0。
+
+// Global `典例` synthesis omits `{{d : 默认额限}}`
+定义 试初仓|sample_vault : 托管态 := 建初仓 20。
+
+律曰 试初仓配额|sample_vault_quota : 取配额 试初仓 = 10
+  证 := 由证 { 反 }。
+
+律曰 试初仓总额|sample_vault_total : 总账面 试初仓 = 20
+  证 := 由证 { 反 }。
+
+// Helper extracting the policy bound via `{{pol : 额规 q cap}}`
+律曰 取额规界|policy_bound {q : 数} {cap : 数} {{pol : 额规 q cap}} : q ≤ cap
+  证 := 拆 pol 得 (h); h。
+
+// =========================================================================
+// 3. General Pattern Matching: Multi-Scrutinee, Nested Patterns, Wildcards
+// =========================================================================
+
+// Multi-scrutinee with disjoint constructor patterns and trailing `_` wildcard
+定义 态迁|step_mode (m : 仓态) (cmd : 仓令) : 仓态 :=
+  析 m, cmd {
+    | 启仓, 封冻 => 封仓
+    | 封仓, 解冻 => 启仓
+    | 启仓, 锁仓 (_) => 启仓
+    | 启仓, 放款 (_) => 启仓
+    | 启仓, 退回 (_) => 启仓
+    | 启仓, 解冻 => 启仓
+    | 启仓, 提额 (_) => 启仓
+    | _ => 封仓
+  }。
+
+// Nested constructor pattern inside multi-scrutinee `析 st, cmd`
+定义 步态|escrow_step (st : 托管态) (cmd : 仓令) : 托管态 :=
+  析 st, cmd {
+    | 态立 (启仓, a, l, q, s), 封冻 => 态立 封仓 a l q s
+    | 态立 (封仓, a, l, q, s), 解冻 => 态立 启仓 a l q s
+    | 态立 (启仓, a, l, q, s), 提额 (extra) => 态立 启仓 a l (q + extra) s
+    | _ => st
+  }。
+
+// Check whether a command is a structural/admin command (omits unused fields via `_`)
+定义 是管令|is_admin_cmd (cmd : 仓令) : 然否 :=
+  析 cmd {
+    | 封冻 => 真然
+    | 解冻 => 真然
+    | 提额 (_) => 真然
+    | _ => 假然
+  }。
+
+// Simple step counter using `析` with omitted `ih`
+定义 探零步|is_zero_steps (n : 数) : 然否 :=
+  析 n {
+    | 数零 => 真然
+    | 数继 (_k) => 假然
+  }。
+
+// Repeat a command `n` times (uses `析 n` with `ih` on `数继`)
+定义 连执|exec_repeat (cmd : 仓令) (n : 数) (st : 托管态) : 托管态 :=
+  析 n {
+    | 数零 => st
+    | 数继 (_k, ih) => 步态 ih cmd
+  }。
+
+// Convoy `析 m 携 h` proving mode-transition sanity without manual λ-abstraction
+律曰 启仓封冻得封|open_freeze_is_frozen (m : 仓态) :
+  m = 启仓 → 态迁 m 封冻 = 封仓
+  证 := λ (h : m = 启仓) =>
+    析 m 携 h {
+      | 启仓 => 反
+      | 封仓 => 反
+    }。
+
+// Multi-scrutinee convoy `析 st, cmd 携 h` preserving total balance across every step
+律曰 步态守总|step_preserves_total (st : 托管态) (cmd : 仓令) (cap : 数) :
+  总账面 st = cap → 总账面 (步态 st cmd) = cap
+  证 := λ (h : 总账面 st = cap) =>
+    析 st, cmd 携 h {
+      | 态立 (启仓, a, l, q, s), 封冻 => h
+      | 态立 (封仓, a, l, q, s), 解冻 => h
+      | 态立 (启仓, a, l, q, s), 提额 (_extra) => h
+      | _ => h
+    }。
+
+// Multi-scrutinee convoy `析 st, cmd 携 h` preserving locked balance across every step
+律曰 步态守锁|step_preserves_locked (st : 托管态) (cmd : 仓令) (cap : 数) :
+  取锁定 st ≤ cap → 取锁定 (步态 st cmd) ≤ cap
+  证 := λ (h : 取锁定 st ≤ cap) =>
+    析 st, cmd 携 h {
+      | 态立 (启仓, a, l, q, s), 封冻 => h
+      | 态立 (封仓, a, l, q, s), 解冻 => h
+      | 态立 (启仓, a, l, q, s), 提额 (_extra) => h
+      | _ => h
+    }。
+
+// Trace induction with `归 n` (omitted motive!) inside `由证 { ... }`
+律曰 连执守总|repeat_preserves_total (cmd : 仓令) (n : 数) (st : 托管态) (cap : 数) :
+  总账面 st = cap → 总账面 (连执 cmd n st) = cap
+  证 := 由证 {
+    入 h0;
+    归 n {
+      | 数零 () => 假
+      | 数继 (k ih) =>
+        即 步态守总 (连执 cmd k st) cmd cap ih
+    }
+  }。
+
+// Trace induction with convoy `析 n 携 st` generalizing the accumulator state
+定义 连封|freeze_chain (n : 数) (st : 托管态) : 托管态 :=
+  析 n 携 st {
+    | 数零 => st
+    | 数继 (_k, ih) => ih (步态 st 封冻)
+  }。
+
+律曰 封后不变|freeze_twice_eq (st : 托管态) :
+  步态 (步态 st 封冻) 封冻 = 步态 st 封冻
+  证 := 析 st 归 (λ (x : 托管态) => 步态 (步态 x 封冻) 封冻 = 步态 x 封冻) {
+    | 态立 (m, a, l, q, s) =>
+      析 m 归 (λ (md : 仓态) => 步态 (步态 (态立 md a l q s) 封冻) 封冻 = 步态 (态立 md a l q s) 封冻) {
+        | 启仓 => 反
+        | 封仓 => 反
+      }
+  }。
+
+律曰 连封等单封|freeze_chain_eq_repeat (n : 数) (st : 托管态) :
+  连封 n st = 连执 封冻 n st
+  证 := 析 n 携 st 归 (λ (k : 数) => 连封 k st = 连执 封冻 k st) {
+    | 数零 => 反
+    | 数继 (k, ih) =>
+      起 连封 (数继 k) st
+        = 连封 k (步态 st 封冻) 由 反
+        = 连执 封冻 k (步态 st 封冻) 由 ih (步态 st 封冻)
+        = 步态 (连执 封冻 k st) 封冻 由
+          (析 k 携 st 归 (λ (j : 数) => 连执 封冻 j (步态 st 封冻) = 步态 (连执 封冻 j st) 封冻) {
+            | 数零 => 反
+            | 数继 (j, ih2) => 同映 (λ (x : 托管态) => 步态 x 封冻) (ih2 st)
+          })
+      止
+  }。
+
+续篇 ESCROW-LAWS 「守恒与配额律」 「EscrowQuotaLaws」。
+
+// =========================================================================
+// 4. Zero-TCB Tactics (`由证 { ... }`): Conservation & Bounded FM `算证`
+// =========================================================================
+
+// Validated escrow transition witnesses (no unary `数减` needed inside `算证`)
+定义 托管守恒|EscrowValid (st : 托管态) (cap : 数) : 理境 :=
+  总账面 st = cap ∧ 取锁定 st ≤ 取配额 st。
+
+// Lock conservation via AC/cancel `算证` (`rem + amt = a` models `a - amt`)
+律曰 锁仓守总|lock_conserves_total
+  (a l s rem amt cap : 数)
+  (hAvail : rem + amt = a)
+  (hTot : a + l + s = cap) :
+  rem + (l + amt) + s = cap
+  证 := 由证 {
+    算证
+  }。
+
+// Release conservation via AC/cancel `算证`
+律曰 放款守总|release_conserves_total
+  (a l s rem amt cap : 数)
+  (hLock : rem + amt = l)
+  (hTot : a + l + s = cap) :
+  a + rem + (s + amt) = cap
+  证 := 由证 {
+    算证
+  }。
+
+// Refund conservation via AC/cancel `算证`
+律曰 退回守总|refund_conserves_total
+  (a l s rem amt cap : 数)
+  (hLock : rem + amt = l)
+  (hTot : a + l + s = cap) :
+  (a + amt) + rem + s = cap
+  证 := 由证 {
+    算证
+  }。
+
+// Conservation + quota policy combined via `{{pol : 额规 q cap}}` and `由证 { 成 { ... } }`
+律曰 锁仓守恒与界|lock_preserves_valid
+  {q : 数} {cap : 数} {{pol : 额规 q cap}}
+  (a l s rem amt : 数)
+  (hAvail : rem + amt = a)
+  (hTot : a + l + s = cap)
+  (hQuota : l + amt ≤ q) :
+  (rem + (l + amt) + s = cap) ∧ (l + amt ≤ cap)
+  证 := 由证 {
+    成 {
+      算证;
+      即 逾传 (l + amt) q cap hQuota 取额规界
+    }
+  }。
+
+// Multi-step scoped instance consumer omitting `{{pol}}` explicitly!
+律曰 锁仓后余量足|lock_strict_under_cap
+  {q : 数} {cap : 数} {{pol : 额规 q cap}}
+  (l amt : 数)
+  (hFit : l + amt + 1 ≤ q) :
+  l + amt < cap
+  证 :=
+    置 hPol : q ≤ cap 为 取额规界;
+    由证 {
+      算证
+    }。
+
+// Global `典例 试额规 : 额规 10 20` synthesized automatically (zero manual dict!)
+律曰 试锁仓守界|sample_lock_valid
+  (a l s rem amt : 数)
+  (hAvail : rem + amt = a)
+  (hTot : a + l + s = 20)
+  (hQuota : l + amt ≤ 10) :
+  (rem + (l + amt) + s = 20) ∧ (l + amt ≤ 20)
+  证 := 锁仓守恒与界 a l s rem amt hAvail hTot hQuota。
+
+律曰 试锁仓严小|sample_lock_strict (l amt : 数) (hFit : l + amt + 1 ≤ 10) :
+  l + amt < 20
+  证 := 锁仓后余量足 l amt hFit。
+
+// Multi-hypothesis bounded `i128` FM `算证`: reserve scaling & margin sandwich
+律曰 双倍备付守界|double_reserve_within_cap
+  (locked quota cap : 数)
+  (h1 : 数乘 2 locked ≤ quota)
+  (h2 : quota ≤ 数乘 2 cap) :
+  locked ≤ cap
+  证 := 由证 {
+    算证
+  }。
+
+// Multi-hypothesis bounded FM contradiction: over-allocation impossible
+律曰 超额矛|over_alloc_absurd
+  (avail locked settled quota cap : 数)
+  (hTot : avail + locked + settled ≤ cap)
+  (hNeed : cap + 1 ≤ avail + locked + settled)
+  (hQ : locked ≤ quota) :
+  空
+  证 := 由证 {
+    算证
+  }。
+
+// Bounded FM combining `¬ (≤)` with strict inequality
+律曰 缺额则严小|insufficient_quota_is_lt (quota req : 数) :
+  ¬ (req ≤ quota) → quota < req
+  证 := 由证 {
+    入 h;
+    算证
+  }。
+
+// Multi-hypothesis FM: after two releases, locked balance stays strictly below quota
+律曰 双放款严小|two_releases_margin
+  (l1 l2 rem q : 数)
+  (h1 : l1 + l2 ≤ q)
+  (h2 : 数加 rem 1 ≤ l2) :
+  l1 + rem < q
+  证 := 由证 {
+    算证
+  }。
+
+// `由证` combining `入`, `简证 [...]`, `算证`, `假`, `即`, `反`
+律曰 零增不改界|zero_raise_keeps_bound (q cap : 数) :
+  q ≤ cap → q + 0 ≤ cap
+  证 := 由证 {
+    入 h;
+    简证 [加零右];
+    假
+  }。
+
+律曰 提额单调|raise_quota_monotone (q extra : 数) :
+  q ≤ q + extra
+  证 := 由证 {
+    算证
+  }。
+
+律曰 单提额单调|raise_once_monotone (st : 托管态) (c : 数) :
+  c ≤ 取配额 st → c ≤ 取配额 (步态 st (提额 1))
+  证 := λ (h : c ≤ 取配额 st) =>
+    析 st 携 h 归 (λ (x : 托管态) => c ≤ 取配额 (步态 x (提额 1))) {
+      | 态立 (m, a, l, q, s) =>
+        析 m 携 h 归 (λ (md : 仓态) => c ≤ 取配额 (步态 (态立 md a l q s) (提额 1))) {
+          | 启仓 => 逾传 c q (q + 1) h (由证 { 算证 })
+          | 封仓 => h
+        }
+    }。
+
+律曰 多步提额下界|repeat_raise_lower_bound (n : 数) (st : 托管态) :
+  取配额 st ≤ 取配额 (连执 (提额 1) n st)
+  证 := 由证 {
+    归 n {
+      | 数零 () => 即 逾反 (取配额 st)
+      | 数继 (k ih) =>
+        即 单提额单调 (连执 (提额 1) k st) (取配额 st) ih
+    }
+  }。
+
+律曰 配额等自反|quota_refl (st : 托管态) : 取配额 st = 取配额 st
+  证 := 由证 { 反 }。
+
+律曰 锁额引证|locked_exact (st : 托管态) (cap : 数) (h : 取锁定 st ≤ cap) : 取锁定 st ≤ cap
+  证 := 由证 { 即 h }。
+
+续篇 ESCROW-POLY 「多态账本选路」 「EscrowPolyHelpers」。
+
+// =========================================================================
+// 5. Universe-Polymorphic Ledger & Receipt Helpers (for G7 `compare_definitions`)
+// =========================================================================
+
+定义 选主账|select_primary_ledger 设阶 u (A : Type u) (primary : A) (backup : A) : A :=
+  primary。
+
+定义 选主账同|select_primary_ledger_same 设阶 u (A : Type u) (primary : A) (backup : A) : A :=
+  primary。
+
+定义 选主账偏|select_primary_ledger_buggy 设阶 u (A : Type u) (primary : A) (backup : A) : A :=
+  backup。
+
+定义 选凭据|select_receipt 设阶 u (R : Sort u) (main : R) (alt : R) : R :=
+  main。
+
+定义 选凭据偏|select_receipt_buggy 设阶 u (R : Sort u) (main : R) (alt : R) : R :=
+  alt。
+
+定义 虚阶额|phantom_quota_flag 设阶 u (use_primary : 然否) : 然否 :=
+  use_primary。
+
+定义 虚阶额偏|phantom_quota_flag_buggy 设阶 u (use_primary : 然否) : 然否 :=
+  然反 use_primary。
+
+律曰 主账守初态|primary_selects_sample :
+  (@ 选主账 0) 托管态 试初仓 (建初仓 50) = 试初仓
+  证 := 由证 { 反 }。
+
+律曰 主账等价证|primary_eq_same 设阶 u (A : Type u) (primary : A) (backup : A) :
+  (@ 选主账 u) A primary backup = (@ 选主账同 u) A primary backup
+  证 := 由证 { 反 }。
