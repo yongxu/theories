@@ -81,6 +81,7 @@ import Dao.Alignment.Theory.SustainedRevisionBoundary
 import Dao.Alignment.Theory.OpenCoupledEscrow
 import Dao.Alignment.Theory.MutualNourishment
 import Dao.Alignment.Theory.RevisionAffordabilityUnderDrift
+import Dao.Alignment.Theory.ExponentialRaceOversight
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
