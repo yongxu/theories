@@ -470,27 +470,31 @@ theorem challenge_sunsetBrakeReversibilityOnSpine :
 theorem challenge_metaRevisionRequiresExternalDissentPort :
     ∀ {W : Type u} {M : Type v} {V : Type w} {Q : Type}
       (G : WriteGraph V) (policyWrite : V → Prop) (contestNode : V)
-      (TrueSafe : W → Prop) (decSafe : ∀ w, Decidable (TrueSafe w))
+      (TrueSafe : W → Prop)
       (ModelFloor : M → Prop) (π : W → M)
       (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
-      (capacity : W → Nat) (contestCost : Nat)
+      (inp : NoisyDissentInput W) (pol : NoisyPortPolicy)
       (decCl : Decidable (WriteClosure G policyWrite contestNode))
       {wGood wBad : W},
       D wGood → D wBad →
       TrueSafe wGood →
       UnmodeledBreach TrueSafe ModelFloor π wBad →
       modelPrefix T wGood = modelPrefix T wBad →
-      let sig := contestSignal G policyWrite contestNode TrueSafe decSafe capacity contestCost decCl
+      (∀ w, D w → TrueSafe w →
+        noisyContestSignal G policyWrite contestNode decCl inp pol w = false) →
+      0 < inp.rawStrength wBad →
+      pol.strengthThreshold ≤ inp.rawStrength wBad →
+      let sig := noisyContestSignal G policyWrite contestNode decCl inp pol
       let augPrefix : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sig w)
       ((∀ alarm : Q → Bool, SoundAlarm modelPrefix D TrueSafe T alarm →
           ∃ u, D u ∧ ¬ TrueSafe u ∧ alarm (modelPrefix T u) = false) ∧
         ¬ ExactPrefixCert modelPrefix D TrueSafe T ∧
         (ExactPrefixCert augPrefix D TrueSafe T → sig wGood ≠ sig wBad)) ∧
-      ((WriteClosure G policyWrite contestNode ∨ capacity wBad < contestCost) →
+      ((WriteClosure G policyWrite contestNode ∨ inp.payerCap wBad < pol.bond) →
         PrefixSplit augPrefix D TrueSafe T ∧
         (∀ alarm : Q × Bool → Bool, SoundAlarm augPrefix D TrueSafe T alarm →
           ∃ u, D u ∧ ¬ TrueSafe u ∧ alarm (augPrefix T u) = false)) ∧
-      (AirGapCut G policyWrite contestNode → contestCost ≤ capacity wBad →
+      (AirGapCut G policyWrite contestNode → pol.bond ≤ inp.payerCap wBad →
         augPrefix T wGood ≠ augPrefix T wBad ∧
         SoundAlarm augPrefix D TrueSafe T (fun p => p.2) ∧
         (fun p : Q × Bool => p.2) (augPrefix T wBad) = true) :=

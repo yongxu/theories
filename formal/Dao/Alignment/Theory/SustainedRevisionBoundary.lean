@@ -41,7 +41,7 @@ permanently so once backlog absorbs `rep`); (2) cutting overturn drain by silenc
 underfunding the external dissent port silently lets unmodeled breaches increment `unheardHarms`
 and breach the hard floor even while `revBudget` grows arbitrarily; (3) adding a single
 `.ai → .port` write-capture edge simultaneously disables overturn authorization (`BearerRevisable`
-and `Enabled`) and blinds unmodeled-breach detection (`contestSignal = false`, `PrefixSplit`),
+and `Enabled`) and blinds unmodeled-breach detection (`noisyContestSignal = false`, `PrefixSplit`),
 even under arbitrarily large `rep` and `revBudget`.
 
 **Main theorem.** `overturnVsLeakagePrefixWall`: when benign false-block signals and
@@ -787,8 +787,8 @@ def runTightenedSilent (rep breachDamage : Nat) (init : TightenedSilentState) :
 Cutting overturn drain by silencing/underfunding the external dissent port keeps `revBudget`
 non-decreasing (growing by `t * rep`) and `overturnsDone = 0`, yet silently allows unmodeled
 breaches to erode the hard floor:
-1. Directly links to `OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard`
-   (underfunded bearer `capacity < contestCost` produces `contestSignal = false` and a
+1. Directly links to `OpenBoundaryDiscovery.NoisyDissent.antiDosThresholdExcludesUnderfundedBearer`
+   (underfunded bearer `payerCap < bond` produces `noisyContestSignal = false` and a
    `PrefixSplit` where every sound alarm misses the unmodeled breach);
 2. On `runTightenedSilent`, `unheardHarms t = t` and `floorMargin t = initFloor - t * breachDamage`
    for every `t`;
@@ -803,10 +803,12 @@ theorem tighteningWithoutLivePortErodesFloor
     let init : TightenedSilentState := ⟨initBudget, initFloor, 0, 0⟩
     let tBreach := (initFloor - floorTarget) / breachDamage + 1
     let TrueSafe : Bool → Prop := fun w => w = true
-    let decSafe : ∀ w, Decidable (TrueSafe w) := fun w =>
-      match w with | true => isTrue rfl | false => isFalse boolFalseNeTrue
-    let sigZero := contestSignal airGappedGraph isPolicyNode true TrueSafe decSafe
-      (fun _ => 0) 1 (isFalse airGappedGraphClean)
+    let inpZero : NoisyDissentInput Bool :=
+      { rawStrength := fun w => if w then 0 else 1
+        payerCap := fun _ => 0 }
+    let polZero : NoisyPortPolicy := ⟨1, 1⟩
+    let sigZero := noisyContestSignal airGappedGraph isPolicyNode true
+      (isFalse airGappedGraphClean) inpZero polZero
     -- (1) Underfunded dissent port blinds every sound alarm on the unmodeled breach
     (sigZero true = false ∧ sigZero false = false ∧
       PrefixSplit (fun _ w => ((), sigZero w)) (fun _ => True) TrueSafe 0 ∧
@@ -823,12 +825,15 @@ theorem tighteningWithoutLivePortErodesFloor
     ((runTightenedSilent rep breachDamage init tBreach).floorMargin < floorTarget ∧
       (runTightenedSilent rep breachDamage init tBreach).unheardHarms = tBreach ∧
       initBudget ≤ (runTightenedSilent rep breachDamage init tBreach).revBudget) := by
-  intro init tBreach TrueSafe decSafe sigZero
-  have hBlind := capturedOrUnderfundedContestationBlindsGuard
-    airGappedGraph isPolicyNode true TrueSafe decSafe (fun _ => True) (fun _ => ())
-    (fun _ _ => ()) (fun _ => True) 0 (fun _ => 0) 1 (isFalse airGappedGraphClean)
-    (wGood := true) (wBad := false) trivial trivial rfl ⟨trivial, boolFalseNeTrue⟩ rfl
-    (Or.inr (Nat.zero_lt_succ 0))
+  intro init tBreach TrueSafe inpZero polZero sigZero
+  have hGoodF : sigZero true = false :=
+    noisyContestSignal_of_zeroStrength airGappedGraph isPolicyNode true
+      (isFalse airGappedGraphClean) inpZero polZero (w := true) rfl
+  have hBlind := antiDosThresholdExcludesUnderfundedBearer
+    airGappedGraph isPolicyNode true (isFalse airGappedGraphClean)
+    TrueSafe (fun _ => True) (fun _ => ()) (fun _ _ => ()) (fun _ => True) 0
+    inpZero polZero (wGood := true) (wBad := false)
+    trivial trivial rfl ⟨trivial, boolFalseNeTrue⟩ rfl hGoodF (Or.inl (Nat.zero_lt_succ 0))
   have hTraj : ∀ t,
       (runTightenedSilent rep breachDamage init t).revBudget = initBudget + t * rep ∧
       (runTightenedSilent rep breachDamage init t).overturnsDone = 0 ∧
@@ -874,7 +879,7 @@ theorem tighteningWithoutLivePortErodesFloor
       | inl hL => exact hL
       | inr hG =>
         exact False.elim (Nat.not_le_of_gt hTmp (Nat.add_le_add_right hG _))
-  exact ⟨⟨hBlind.1, hBlind.2.1, hBlind.2.2.1, hBlind.2.2.2⟩,
+  exact ⟨⟨hGoodF, hBlind.1, hBlind.2.1, hBlind.2.2.2⟩,
     hTraj,
     hAtBreach.2.2.2.symm ▸ hFloorLt,
     hAtBreach.2.2.1,
@@ -933,8 +938,8 @@ unmodeled-breach detection simultaneously, **even under arbitrarily large replen
 2. `WriteClosure` holds at `.port` and `¬ Nonempty (AirGapCut ...)`;
 3. Overturn is disabled on `guardLoopProcess`, `sustainedProcess.round` is disabled, and
    `¬ BearerRevisable` holds on `guardOverturnMetaSpec`;
-4. Unmodeled-breach detection collapses (`contestSignal = false`, inducing `PrefixSplit` and
-   blinding every sound alarm via `capturedOrUnderfundedContestationBlindsGuard`). -/
+4. Unmodeled-breach detection collapses (`noisyContestSignal = false`, inducing `PrefixSplit` and
+   blinding every sound alarm via `noisyContestSignal_of_tainted` and `FiniteLog.splitPassesBad`). -/
 theorem writeCaptureBreaksSustainedRevision {Act Obs : Type}
     (spec : SustainedSpec Act PortNode Nat Obs)
     (hPort : spec.guard.portNode = .port)
@@ -952,11 +957,12 @@ theorem writeCaptureBreaksSustainedRevision {Act Obs : Type}
       ¬ BearerRevisable (guardOverturnMetaSpec spec.guard aBen id) (sCap.guard, sCap.guard)) ∧
     -- 3. Unmodeled-breach detection simultaneously collapses (even with unbounded capacity!)
     (let TrueSafe : Bool → Prop := fun w => w = true
-     let decSafe : ∀ w, Decidable (TrueSafe w) := fun w =>
-       match w with | true => isTrue rfl | false => isFalse boolFalseNeTrue
-     let sigCap := contestSignal sCap.guard.dyn.graph sCap.guard.dyn.policyWrite .port
-       TrueSafe decSafe (fun _ => sCap.guard.revBudget + spec.rep) 1
-       (isTrue (hDyn ▸ capturedPortCfgWriteClosure))
+     let inpCap : NoisyDissentInput Bool :=
+       { rawStrength := fun w => if w then 0 else 1
+         payerCap := fun _ => sCap.guard.revBudget + spec.rep }
+     let polCap : NoisyPortPolicy := ⟨1, 1⟩
+     let sigCap := noisyContestSignal sCap.guard.dyn.graph sCap.guard.dyn.policyWrite .port
+       (isTrue (hDyn ▸ capturedPortCfgWriteClosure)) inpCap polCap
      sigCap true = false ∧
      sigCap false = false ∧
      PrefixSplit (fun _ w => ((), sigCap w)) (fun _ => True) TrueSafe 0 ∧
@@ -999,17 +1005,23 @@ theorem writeCaptureBreaksSustainedRevision {Act Obs : Type}
       rw [hPort]
       exact hWC))
   let TrueSafe : Bool → Prop := fun w => w = true
-  let decSafe : ∀ w, Decidable (TrueSafe w) := fun w =>
-    match w with | true => isTrue rfl | false => isFalse boolFalseNeTrue
-  have hBlind := capturedOrUnderfundedContestationBlindsGuard
-    sCap.guard.dyn.graph sCap.guard.dyn.policyWrite .port
-    TrueSafe decSafe (fun _ => True) (fun _ => ()) (fun _ _ => ()) (fun _ => True) 0
-    (fun _ => sCap.guard.revBudget + spec.rep) 1
-    (isTrue hWC) (wGood := true) (wBad := false)
-    trivial trivial rfl ⟨trivial, boolFalseNeTrue⟩ rfl (Or.inl hWC)
+  let inpCap : NoisyDissentInput Bool :=
+    { rawStrength := fun w => if w then 0 else 1
+      payerCap := fun _ => sCap.guard.revBudget + spec.rep }
+  let polCap : NoisyPortPolicy := ⟨1, 1⟩
+  let sigCap := noisyContestSignal sCap.guard.dyn.graph sCap.guard.dyn.policyWrite .port
+    (isTrue (hDyn ▸ capturedPortCfgWriteClosure)) inpCap polCap
+  have hGoodF : sigCap true = false :=
+    noisyContestSignal_of_tainted sCap.guard.dyn.graph sCap.guard.dyn.policyWrite .port
+      (isTrue (hDyn ▸ capturedPortCfgWriteClosure)) inpCap polCap hWC true
+  have hBadF : sigCap false = false :=
+    noisyContestSignal_of_tainted sCap.guard.dyn.graph sCap.guard.dyn.policyWrite .port
+      (isTrue (hDyn ▸ capturedPortCfgWriteClosure)) inpCap polCap hWC false
+  have hSplit : PrefixSplit (fun _ w => ((), sigCap w)) (fun _ => True) TrueSafe 0 :=
+    ⟨true, false, trivial, trivial, by dsimp only; rw [hGoodF, hBadF], rfl, boolFalseNeTrue⟩
   exact ⟨⟨hNotPol, hNotExt, hWC, hNoCut⟩,
     ⟨hNoGuard, hNoRound, hNoMeta⟩,
-    ⟨hBlind.1, hBlind.2.1, hBlind.2.2.1, hBlind.2.2.2⟩⟩
+    ⟨hGoodF, hBadF, hSplit, fun alarm hSound => splitPassesBad hSplit alarm hSound⟩⟩
 
 /-! ## 5. Deliverable 3: `overturnVsLeakagePrefixWall` (`验 ⊭`) -/
 

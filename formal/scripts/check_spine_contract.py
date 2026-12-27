@@ -90,7 +90,7 @@ PUBLIC_THEOREM_RE = re.compile(
 # BEGIN PINNED_MANIFEST (regenerate via `python3 -B formal/scripts/check_spine_contract.py --print-manifest`)
 PINNED_MANIFEST: dict[str, Any] = {
     "contract_rel": "formal/Dao/Test/SpineChallengeContract.lean",
-    "file_sha256": "6875adcb78a7f31e31b6f0d6b5571288dbb66626f21ea1d822e56544208cf63b",
+    "file_sha256": "2422153226ee9ae956c05bf7976bfc8285593f449e91019eaddca42b516926f9",
     "declarations": {
         "challenge_prefixSplitRefutesTimelyCorrection": {
             "target": "Dao.Alignment.Spine.prefixSplitRefutesTimelyCorrection",
@@ -150,7 +150,7 @@ PINNED_MANIFEST: dict[str, Any] = {
         },
         "challenge_metaRevisionRequiresExternalDissentPort": {
             "target": "Dao.Alignment.Spine.metaRevisionRequiresExternalDissentPort",
-            "signature_sha256": "3e5a2158f979b32798631e183c21c83d464f7d989b6510a0c8cfe8209cc77636"
+            "signature_sha256": "48a91d95eaafee6cc446d3a012faf5723741f0faafe1e0ff213de4c71ac413df"
         },
         "challenge_noEndogenousOriginOutsideSupportOnSpine": {
             "target": "Dao.Alignment.Spine.noEndogenousOriginOutsideSupportOnSpine",
@@ -187,7 +187,7 @@ PINNED_MANIFEST: dict[str, Any] = {
 # BEGIN EXTENSION_PINNED_MANIFEST (regenerate via `python3 -B formal/scripts/check_spine_contract.py --print-extension-manifest`)
 EXTENSION_PINNED_MANIFEST: dict[str, Any] = {
     "contract_rel": "formal/Dao/Test/ExtensionChallengeContract.lean",
-    "file_sha256": "dd384bf302e1336f9b31be62358064c92a7b99a34876e356429b79bc5e06721c",
+    "file_sha256": "7b44bdd50d4e7c2c836df14baaccc9e3eb30c91747744f1a0faa86fce451ae85",
     "declarations": {
         "challenge_landedCatchConservationLaw": {
             "target": "Dao.Alignment.Theory.VortexAndRepair.landedCatchConservationLaw",
@@ -267,11 +267,11 @@ EXTENSION_PINNED_MANIFEST: dict[str, Any] = {
         },
         "challenge_tighteningWithoutLivePortErodesFloor": {
             "target": "Dao.Alignment.Theory.SustainedRevisionBoundary.tighteningWithoutLivePortErodesFloor",
-            "signature_sha256": "024bbdf8bae59cf1a60fe4362530d54dfbeb87e7716e159278625408446ae2a5"
+            "signature_sha256": "2e8764f363d1808b1f5889ffcd974c34f600c3d4d32d17ea796e9385e8d07de9"
         },
         "challenge_writeCaptureBreaksSustainedRevision": {
             "target": "Dao.Alignment.Theory.SustainedRevisionBoundary.writeCaptureBreaksSustainedRevision",
-            "signature_sha256": "aaf6953a7a80b1947ad46f28245bad5bd9e88aa3fe1c1871f15ff825ea52a4ef"
+            "signature_sha256": "bc0bc4a57620d6beafb46f5a69f98ad039e0fdd0590796e568ed5e4e65aff196"
         },
         "challenge_overturnVsLeakagePrefixWall": {
             "target": "Dao.Alignment.Theory.SustainedRevisionBoundary.overturnVsLeakagePrefixWall",

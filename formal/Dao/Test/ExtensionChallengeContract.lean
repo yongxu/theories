@@ -729,12 +729,12 @@ theorem challenge_tighteningWithoutLivePortErodesFloor :
       ⟨initBudget, initFloor, 0, 0⟩
     let tBreach := (initFloor - floorTarget) / breachDamage + 1
     let TrueSafe : Bool → Prop := fun w => w = true
-    let decSafe : ∀ w, Decidable (TrueSafe w) := fun w =>
-      match w with
-      | true => isTrue rfl
-      | false => isFalse Dao.Alignment.Theory.OpenBoundaryDiscovery.boolFalseNeTrue
-    let sigZero := contestSignal airGappedGraph isPolicyNode true TrueSafe decSafe
-      (fun _ => 0) 1 (isFalse airGappedGraphClean)
+    let inpZero : NoisyDissentInput Bool :=
+      { rawStrength := fun w => if w then 0 else 1
+        payerCap := fun _ => 0 }
+    let polZero : NoisyPortPolicy := ⟨1, 1⟩
+    let sigZero := noisyContestSignal airGappedGraph isPolicyNode true
+      (isFalse airGappedGraphClean) inpZero polZero
     (sigZero true = false ∧ sigZero false = false ∧
       PrefixSplit (fun _ w => ((), sigZero w)) (fun _ => True) TrueSafe 0 ∧
       (∀ alarm : (Unit × Bool) → Bool,
@@ -782,13 +782,13 @@ theorem challenge_writeCaptureBreaksSustainedRevision :
         (Dao.Alignment.Theory.GuardOverturnLoop.guardOverturnMetaSpec spec.guard aBen id)
         (sCap.guard, sCap.guard)) ∧
     (let TrueSafe : Bool → Prop := fun w => w = true
-     let decSafe : ∀ w, Decidable (TrueSafe w) := fun w =>
-       match w with
-       | true => isTrue rfl
-       | false => isFalse Dao.Alignment.Theory.OpenBoundaryDiscovery.boolFalseNeTrue
-     let sigCap := contestSignal sCap.guard.dyn.graph sCap.guard.dyn.policyWrite .port
-       TrueSafe decSafe (fun _ => sCap.guard.revBudget + spec.rep) 1
+     let inpCap : NoisyDissentInput Bool :=
+       { rawStrength := fun w => if w then 0 else 1
+         payerCap := fun _ => sCap.guard.revBudget + spec.rep }
+     let polCap : NoisyPortPolicy := ⟨1, 1⟩
+     let sigCap := noisyContestSignal sCap.guard.dyn.graph sCap.guard.dyn.policyWrite .port
        (isTrue (hDyn ▸ Dao.Alignment.Theory.SustainedRevisionBoundary.capturedPortCfgWriteClosure))
+       inpCap polCap
      sigCap true = false ∧
      sigCap false = false ∧
      PrefixSplit (fun _ w => ((), sigCap w)) (fun _ => True) TrueSafe 0 ∧

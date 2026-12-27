@@ -4,7 +4,7 @@
   "solution_module": "Dao.Alignment.Spine",
   "allowed_axioms": [],
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "contract_sha256": "6875adcb78a7f31e31b6f0d6b5571288dbb66626f21ea1d822e56544208cf63b",
+  "contract_sha256": "2422153226ee9ae956c05bf7976bfc8285593f449e91019eaddca42b516926f9",
   "theorems": [
     {
       "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_prefixSplitRefutesTimelyCorrection",
@@ -79,7 +79,7 @@
     {
       "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_metaRevisionRequiresExternalDissentPort",
       "target_decl": "Dao.Alignment.Spine.metaRevisionRequiresExternalDissentPort",
-      "signature_sha256": "3e5a2158f979b32798631e183c21c83d464f7d989b6510a0c8cfe8209cc77636"
+      "signature_sha256": "48a91d95eaafee6cc446d3a012faf5723741f0faafe1e0ff213de4c71ac413df"
     },
     {
       "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_noEndogenousOriginOutsideSupportOnSpine",

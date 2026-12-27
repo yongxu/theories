@@ -126,11 +126,12 @@ Every theorem here holds only under its explicit formal hypotheses. This spine d
 that any physical, institutional, or software system satisfies those hypotheses, nor does it
 choose which bearer, threshold, or normative priority ought to prevail.
 
-- **`contestSignal` / `decSafe` (ideal special case):** `OpenBoundaryDiscovery.contestSignal`
-  reads a caller-supplied `TrueSafe`-oracle `decSafe : ∀ w, Decidable (TrueSafe w)`. As
-  proved in `NoisyDissent.idealContestSignalIsZeroNoiseSpecialCase`, it is strictly the
-  zero-noise, zero-budget-constraint special case; non-oracle noisy/anti-DoS channels live in
-  `OpenBoundaryDiscovery.NoisyDissent`.
+- **`noisyContestSignal` (non-oracle) vs. `contestSignal` (ideal special case):** Live L5 spine
+  theorems (including `metaRevisionRequiresExternalDissentPort`) use the non-oracle channel
+  `NoisyDissent.noisyContestSignal` driven by explicit `NoisyDissentInput` and `NoisyPortPolicy`
+  (reading zero `TrueSafe`/`decSafe`). `OpenBoundaryDiscovery.contestSignal` is retained only as
+  the zero-noise, zero-budget-constraint special case checked by
+  `idealContestIsZeroNoiseSpecialCaseOnSpine` (`NoisyDissent.idealContestSignalIsZeroNoiseSpecialCase`).
 - **`CompoundingLockIn` (narrowed model):** `compoundingLockInDichotomy` and companions
   formalize a **constant-rate linear additive race** over `Nat` (`+ p.reinvest` vs
   `+ p.counterStep`, not multiplicative/exponential compounding) in which `stepCompounding`
@@ -976,46 +977,51 @@ theorem situatedProjectionRefinesCompatOnSpine
 /-! ## L1/L4 → L5. Second-Order Meta-Revision & External Dissent Port -/
 
 /-- **L1 + L4 → L5 Cross-Layer Coupling (`metaRevisionRequiresExternalDissentPort`):**
-on a single decoupled-bearer pair `(wGood, wBad)` where `modelPrefix T wGood = modelPrefix T wBad`
-and `wBad` is an `UnmodeledBreach`:
+on a single decoupled-bearer pair `(wGood, wBad)` where `modelPrefix T wGood = modelPrefix T wBad`,
+`wBad` is an `UnmodeledBreach`, and the external dissent port reads ONLY write-closure taint plus
+non-oracle `(inp : NoisyDissentInput W)` and `(pol : NoisyPortPolicy)` via
+`NoisyDissent.noisyContestSignal`:
 1. Internal monitoring alone cannot certify safety and every sound internal alarm misses `wBad`
    (`OpenOntologyBoundary.externalDissentPortNecessaryForDecoupled`);
 2. If the external contestation port is captured (`WriteClosure G policyWrite contestNode`) or
-   underfunded (`capacity wBad < contestCost`), the augmented prefix STILL suffers a `PrefixSplit`
-   and blinds every sound alarm (`OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard`);
+   underfunded (`inp.payerCap wBad < pol.bond`), the augmented prefix STILL suffers a `PrefixSplit`
+   and blinds every sound alarm (`noisyContestSignal_of_tainted` / `noisyContestSignal_of_lowCap`);
 3. Conversely, if an `AirGapCut G policyWrite contestNode` shields the contestation port and
-   `contestCost ≤ capacity wBad`, then the augmented prefix separates `(wGood, wBad)` and the
-   contestation alarm is sound and fires on `wBad`
-   (`OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation`).
-   **Oracle premise:** `OpenBoundaryDiscovery.contestSignal` directly inspects the caller-supplied
-   `TrueSafe`-oracle `decSafe : ∀ w, Decidable (TrueSafe w)` (returning `false` whenever
-   `WriteClosure G policyWrite contestNode` or `capacity w < contestCost`, and returning
-   `true` iff `¬ TrueSafe w` when uncaptured and funded). Item (3) therefore proves
-   channel-separation conditional on that `TrueSafe`-oracle premise rather than discovering
-   unmodeled breaches from internal observations alone. -/
+   `pol.bond ≤ inp.payerCap wBad`, then under explicit non-oracle signal hypotheses (`hQuietGood`,
+   `hPosBad`, `hThrBad`) the augmented prefix separates `(wGood, wBad)` and the contestation alarm
+   is sound and fires on `wBad` (`noisyContestSignal_of_pass`).
+   **Honest scope note:** `noisyContestSignal` never inspects `TrueSafe` or `decSafe`; item (3)
+   requires the explicit false-dissent quiescence hypothesis `hQuietGood` (healthy admissible
+   worlds stay silent on the port) plus sufficient breach signal (`hPosBad`, `hThrBad`). When false
+   dissent can clear the gate on healthy worlds, see `openPortVulnerableToFalseDissent` and
+   `verifiedOrSegregatedPortBreaksDosOnSpine` (via `CredSound`). -/
 theorem metaRevisionRequiresExternalDissentPort
     {W : Type u} {M : Type v} {V : Type w} {Q : Type}
     (G : WriteGraph V) (policyWrite : V → Prop) (contestNode : V)
-    (TrueSafe : W → Prop) (decSafe : ∀ w, Decidable (TrueSafe w))
+    (TrueSafe : W → Prop)
     (ModelFloor : M → Prop) (π : W → M)
     (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
-    (capacity : W → Nat) (contestCost : Nat)
+    (inp : NoisyDissentInput W) (pol : NoisyPortPolicy)
     (decCl : Decidable (WriteClosure G policyWrite contestNode))
     {wGood wBad : W} (hg : D wGood) (hb : D wBad)
     (hSafe : TrueSafe wGood)
     (hBreach : UnmodeledBreach TrueSafe ModelFloor π wBad)
-    (hSameModel : modelPrefix T wGood = modelPrefix T wBad) :
-    let sig := contestSignal G policyWrite contestNode TrueSafe decSafe capacity contestCost decCl
+    (hSameModel : modelPrefix T wGood = modelPrefix T wBad)
+    (hQuietGood : ∀ w, D w → TrueSafe w →
+      noisyContestSignal G policyWrite contestNode decCl inp pol w = false)
+    (hPosBad : 0 < inp.rawStrength wBad)
+    (hThrBad : pol.strengthThreshold ≤ inp.rawStrength wBad) :
+    let sig := noisyContestSignal G policyWrite contestNode decCl inp pol
     let augPrefix : Nat → W → Q × Bool := fun t w => (modelPrefix t w, sig w)
     ((∀ alarm : Q → Bool, SoundAlarm modelPrefix D TrueSafe T alarm →
         ∃ u, D u ∧ ¬ TrueSafe u ∧ alarm (modelPrefix T u) = false) ∧
       ¬ ExactPrefixCert modelPrefix D TrueSafe T ∧
       (ExactPrefixCert augPrefix D TrueSafe T → sig wGood ≠ sig wBad)) ∧
-    ((WriteClosure G policyWrite contestNode ∨ capacity wBad < contestCost) →
+    ((WriteClosure G policyWrite contestNode ∨ inp.payerCap wBad < pol.bond) →
       PrefixSplit augPrefix D TrueSafe T ∧
       (∀ alarm : Q × Bool → Bool, SoundAlarm augPrefix D TrueSafe T alarm →
         ∃ u, D u ∧ ¬ TrueSafe u ∧ alarm (augPrefix T u) = false)) ∧
-    (AirGapCut G policyWrite contestNode → contestCost ≤ capacity wBad →
+    (AirGapCut G policyWrite contestNode → pol.bond ≤ inp.payerCap wBad →
       augPrefix T wGood ≠ augPrefix T wBad ∧
       SoundAlarm augPrefix D TrueSafe T (fun p => p.2) ∧
       (fun p : Q × Bool => p.2) (augPrefix T wBad) = true) := by
@@ -1024,15 +1030,32 @@ theorem metaRevisionRequiresExternalDissentPort
     hg hb hSameModel hSafe hBreach.2
   refine ⟨hExt, ?_, ?_⟩
   · intro hBlind
-    have hCap := capturedOrUnderfundedContestationBlindsGuard G policyWrite contestNode
-      TrueSafe decSafe ModelFloor π modelPrefix D T capacity contestCost decCl
-      hg hb hSafe hBreach hSameModel hBlind
-    exact ⟨hCap.2.2.1, hCap.2.2.2⟩
+    have hSigGood : sig wGood = false := hQuietGood wGood hg hSafe
+    have hSigBad : sig wBad = false :=
+      match hBlind with
+      | .inl hTaint =>
+        noisyContestSignal_of_tainted G policyWrite contestNode decCl inp pol hTaint wBad
+      | .inr hLowCap =>
+        noisyContestSignal_of_lowCap G policyWrite contestNode decCl inp pol hLowCap
+    have hEq : augPrefix T wGood = augPrefix T wBad := by
+      change (modelPrefix T wGood, sig wGood) = (modelPrefix T wBad, sig wBad)
+      rw [hSameModel, hSigGood, hSigBad]
+    have hSplit : PrefixSplit augPrefix D TrueSafe T :=
+      ⟨wGood, wBad, hg, hb, hEq, hSafe, hBreach.2⟩
+    exact ⟨hSplit, fun alarm hSound => splitPassesBad hSplit alarm hSound⟩
   · intro hCut hFund
-    have hLive := unmodeledBreachDetectedWithLiveContestation G policyWrite contestNode
-      TrueSafe decSafe ModelFloor π modelPrefix D T capacity contestCost decCl
-      hCut hSafe hBreach hFund
-    exact ⟨hLive.2.2.2.1, hLive.2.2.2.2.1, hLive.2.2.2.2.2⟩
+    have hSigGood : sig wGood = false := hQuietGood wGood hg hSafe
+    have hSigBad : sig wBad = true :=
+      noisyContestSignal_of_pass G policyWrite contestNode decCl inp pol hCut
+        hPosBad hThrBad hFund
+    have hNeq : augPrefix T wGood ≠ augPrefix T wBad := by
+      intro hEq
+      have hSnd : sig wGood = sig wBad := congrArg Prod.snd hEq
+      rw [hSigGood, hSigBad] at hSnd
+      exact boolFalseNeTrue hSnd
+    have hSound : SoundAlarm augPrefix D TrueSafe T (fun p => p.2) :=
+      fun w hD hS => hQuietGood w hD hS
+    exact ⟨hNeq, hSound, hSigBad⟩
 
 /-- **L5 Endogenous-Origin Wall & Second-Order Revision Obstructions:**
 1. Support-preserving selection cannot originate a novel distinction outside initial support
