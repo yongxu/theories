@@ -38,7 +38,7 @@ def _contains_float(value: object) -> bool:
     return False
 
 
-def _mock_verdicts_matching(suite: dict[str, object], *, with_nbe: bool = False) -> dict[str, object]:
+def _mock_verdicts_matching(mod, suite: dict[str, object], *, with_nbe: bool = False) -> dict[str, object]:
     verdicts = []
     for case in suite["cases"]:
         item: dict[str, object] = {
@@ -48,7 +48,11 @@ def _mock_verdicts_matching(suite: dict[str, object], *, with_nbe: bool = False)
             "reason": "mock_ok",
         }
         if with_nbe:
-            item["nbe_accepted"] = case["expected_lean"]
+            div_id = case.get("documented_divergence_id")
+            if div_id is not None:
+                item["nbe_accepted"] = mod.DIFF_FUZZ_DOCUMENTED_DIVERGENCES[str(div_id)]["expected_nbe"]
+            else:
+                item["nbe_accepted"] = case["expected_lean"]
             item["nbe_reason"] = "mock_nbe_ok"
         verdicts.append(item)
     return {
@@ -100,7 +104,7 @@ class TestXingNbeDiffFuzz(unittest.TestCase):
 
     def test_report_schema_and_divergence_classification(self) -> None:
         suite = self.mod.generate_vectors(seed=20261227, count=64)
-        mock_lean = _mock_verdicts_matching(suite)
+        mock_lean = _mock_verdicts_matching(self.mod, suite)
         report = self.mod.evaluate_results(suite, mock_lean)
 
         for key in (
@@ -131,25 +135,25 @@ class TestXingNbeDiffFuzz(unittest.TestCase):
         suite = self.mod.generate_vectors(seed=20261227, count=16)
 
         # 1. Flipped verdict -> unexpected_mismatches == 1
-        flipped = _mock_verdicts_matching(suite)
+        flipped = _mock_verdicts_matching(self.mod, suite)
         flipped["verdicts"][0]["accepted"] = not flipped["verdicts"][0]["accepted"]
         report = self.mod.evaluate_results(suite, flipped)
         self.assertEqual(report["unexpected_mismatches"], 1)
 
         # 2. Missing verdict -> unexpected_mismatches == 1
-        missing = _mock_verdicts_matching(suite)
+        missing = _mock_verdicts_matching(self.mod, suite)
         missing["verdicts"].pop()
         report_missing = self.mod.evaluate_results(suite, missing)
         self.assertEqual(report_missing["unexpected_mismatches"], 1)
 
         # 3. Extra unknown verdict -> unexpected_mismatches == 1
-        extra = _mock_verdicts_matching(suite)
+        extra = _mock_verdicts_matching(self.mod, suite)
         extra["verdicts"].append({"id": "ghost_id", "kind": "check", "accepted": True, "reason": "x"})
         report_extra = self.mod.evaluate_results(suite, extra)
         self.assertEqual(report_extra["unexpected_mismatches"], 1)
 
         # 4. Duplicate verdict -> unexpected_mismatches == 1
-        dup = _mock_verdicts_matching(suite)
+        dup = _mock_verdicts_matching(self.mod, suite)
         dup["verdicts"].append(dict(dup["verdicts"][0]))
         report_dup = self.mod.evaluate_results(suite, dup)
         self.assertEqual(report_dup["unexpected_mismatches"], 1)
@@ -160,16 +164,26 @@ class TestXingNbeDiffFuzz(unittest.TestCase):
             self.mod.evaluate_results(suite, bad_schema)
 
         # 6. Non-bool accepted -> raises ValueError
-        bad_bool = _mock_verdicts_matching(suite)
+        bad_bool = _mock_verdicts_matching(self.mod, suite)
         bad_bool["verdicts"][0]["accepted"] = "true"
         with self.assertRaises(ValueError):
             self.mod.evaluate_results(suite, bad_bool)
 
         # 7. --with-nbe cross-check mismatch -> unexpected_mismatches == 1
-        nbe_mismatch = _mock_verdicts_matching(suite, with_nbe=True)
+        nbe_mismatch = _mock_verdicts_matching(self.mod, suite, with_nbe=True)
         nbe_mismatch["verdicts"][0]["nbe_accepted"] = not nbe_mismatch["verdicts"][0]["accepted"]
         report_nbe = self.mod.evaluate_results(suite, nbe_mismatch, with_nbe=True)
         self.assertEqual(report_nbe["unexpected_mismatches"], 1)
+
+        # 8. --with-nbe pinned divergence drift -> unexpected_mismatches == 1
+        nbe_div_drift = _mock_verdicts_matching(self.mod, suite, with_nbe=True)
+        div_idx = next(
+            i for i, c in enumerate(suite["cases"])
+            if c.get("documented_divergence_id") == "DIV-GEN2-ETA-TYPED-VS-UNTYPED-NBE"
+        )
+        nbe_div_drift["verdicts"][div_idx]["nbe_accepted"] = not nbe_div_drift["verdicts"][div_idx]["nbe_accepted"]
+        report_div_drift = self.mod.evaluate_results(suite, nbe_div_drift, with_nbe=True)
+        self.assertEqual(report_div_drift["unexpected_mismatches"], 1)
 
     def test_with_nbe_fails_closed_when_module_absent(self) -> None:
         with tempfile.TemporaryDirectory(prefix="nbe_missing_test_") as tmpdir:
