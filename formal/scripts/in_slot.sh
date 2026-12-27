@@ -38,12 +38,21 @@ is_heavy_dao_target() {
     # Folder/spine barrels, whole-tree audits, and multi-minute/multi-GB WASM builds
     Dao.Core.Kernel|Dao.Core.Spine|Dao.Alignment.Spine|\
     Dao.Test.Axioms|Dao.Test.Audit|Dao.Test.SpineSharpness|\
+    Dao.Alignment.Runtime.DcertWasmParser|\
     Dao.Alignment.Runtime.GovExecWasmModule|\
     Dao.Alignment.Runtime.GovExecWasmCore|\
     Dao.Alignment.Runtime.GovExecRefinement|\
     Dao.Alignment.Runtime.VerdictWasmModule|\
     Dao.Alignment.Runtime.VerdictWasmCuts|\
-    Dao.Alignment.Runtime.VerdictWasmScalars)
+    Dao.Alignment.Runtime.VerdictWasmScalars|\
+    Dao.Alignment.Runtime.XingLevelApiWasm|\
+    Dao.Alignment.Runtime.XingLevelDecWasm|\
+    Dao.Alignment.Runtime.XingLevelWasm|\
+    Dao.Alignment.Runtime.XingTmGateWasm|\
+    Dao.Alignment.Runtime.XingTmWasm|\
+    Dao.Alignment.Runtime.XingTypeWasm|\
+    Dao.Alignment.Runtime.XingWasmCore|\
+    Dao.Alignment.Runtime.XingWasmModule)
       return 0 ;;
     *)
       return 1 ;;
