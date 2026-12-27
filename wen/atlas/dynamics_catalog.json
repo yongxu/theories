@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 399,
+  "total_leaf_modules": 402,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -19,6 +19,7 @@
     "Dao.Alignment.Quantitative.CoGovernance",
     "Dao.Alignment.Quantitative.ContactHistory",
     "Dao.Alignment.Quantitative.ContextualProgress",
+    "Dao.Alignment.Quantitative.GradedRiskVerification",
     "Dao.Alignment.Quantitative.LinkedCommitmentWalls",
     "Dao.Alignment.Quantitative.MarketRegimeDynamics",
     "Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors",
@@ -117,6 +118,7 @@
     "Dao.Alignment.Theory.MicroToPublicSignBridge",
     "Dao.Alignment.Theory.MultiAgentCoSelection",
     "Dao.Alignment.Theory.MultiSeasonRegen",
+    "Dao.Alignment.Theory.MutualNourishment",
     "Dao.Alignment.Theory.OnlineDistinctionGenesis",
     "Dao.Alignment.Theory.OnlineHandoff",
     "Dao.Alignment.Theory.OpenBearerExpansion",
@@ -124,6 +126,7 @@
     "Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent",
     "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel",
     "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy",
+    "Dao.Alignment.Theory.OpenCoupledEscrow",
     "Dao.Alignment.Theory.OpenOntologyBoundary",
     "Dao.Alignment.Theory.OpenProbeWall",
     "Dao.Alignment.Theory.PhaseAlignmentWalls",
@@ -3156,7 +3159,7 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "生生边界与权利单调",
-      "summary": "Persistent-compatibility rights monotonicity, and a cut that keeps the load on a channel within its ceiling. When a request may be served on any of at least two days, adding a case to what a guarantee covers changes the verdict on some timetable exactly when the case was not covered before. When the first breach is fatal, every adaptive protocol either meets it or cannot tell the world with one unsafe state from the world without it. If objections can be paid for from a sufficient reserve, revising the boundary by objection stays above the floor. When two parties hold conflicting floors, a law that does not mention the party cannot settle whose applies. PremiseMismatchBoundary gives a three-phase diagram for out-of-model negative shocks: absorbable slack survival, detectable timely premise rejection, and the blended blind-zone tradeoff wall (absorbableShockSurvivesWithoutInterrupt, detectableShockTriggersTimelyPremiseRejection, blendedShockIrreducibleTradeoffWall). StochasticCompatBoundary transfers finite-horizon stochastic robust compatibility under total-variation kernel mismatch and certifies continuous switched freedom corridors (stochCompatTransfersUnderTvMismatch, stochMismatchBoundTightWitness, continuousFreedomCorridorViable).",
+      "summary": "Persistent-compatibility rights monotonicity, and a cut that keeps the load on a channel within its ceiling. When a request may be served on any of at least two days, adding a case to what a guarantee covers changes the verdict on some timetable exactly when the case was not covered before. When the first breach is fatal, every adaptive protocol either meets it or cannot tell the world with one unsafe state from the world without it. If objections can be paid for from a sufficient reserve, revising the boundary by objection stays above the floor. When two parties hold conflicting floors, a law that does not mention the party cannot settle whose applies. PremiseMismatchBoundary gives a three-phase diagram for out-of-model negative shocks: absorbable slack survival, detectable timely premise rejection, and the blended blind-zone tradeoff wall (absorbableShockSurvivesWithoutInterrupt, detectableShockTriggersTimelyPremiseRejection, blendedShockIrreducibleTradeoffWall). StochasticCompatBoundary transfers finite-horizon stochastic robust compatibility under total-variation kernel mismatch and certifies continuous switched freedom corridors (stochCompatTransfersUnderTvMismatch, stochMismatchBoundTightWitness, continuousFreedomCorridorViable). MutualNourishment formalizes mutual making, viability coupling, and the ParamIndep dichotomy over pure Init primitives: policy restriction restoration iff (restrictMake_restoration_iff), slack-preserving room (renews_append_iff_slack), turn-level joint deficit bounds vs. uncoordinated co-viability (twoActor_turnDeficit_bound, constantProfile_coViable), breaking ParamIndep under norm enactment while preserving residual independence on Surv (enactment_breaks_paramIndep, residual_indep_on_surv, metaOughtRequiresSurviveOught), and concrete MeadowNorms separation with process-automorphism indistinguishability (meadowNorms_separation, meadow_asym_processAuto_indist).",
       "modules": [
         "Dao.Alignment.Theory.CompatBoundary",
         "Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget",
@@ -3167,7 +3170,8 @@
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel",
         "Dao.Alignment.Quantitative.PremiseMismatchBoundary",
-        "Dao.Alignment.Quantitative.StochasticCompatBoundary"
+        "Dao.Alignment.Quantitative.StochasticCompatBoundary",
+        "Dao.Alignment.Theory.MutualNourishment"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatBoundary.ChannelBridge",
@@ -3189,7 +3193,16 @@
         "Dao.Alignment.Quantitative.StochasticCompatBoundary.stochCompatTransfersUnderTvMismatch",
         "Dao.Alignment.Quantitative.StochasticCompatBoundary.stochMismatchBoundTightWitness",
         "Dao.Alignment.Quantitative.StochasticCompatBoundary.continuousFreedomCorridorViable",
-        "Dao.Alignment.Quantitative.StochasticCompatBoundary.fastSwitchRefutesFreedomCorridor"
+        "Dao.Alignment.Quantitative.StochasticCompatBoundary.fastSwitchRefutesFreedomCorridor",
+        "Dao.Alignment.Theory.MutualNourishment.restrictMake_restoration_iff",
+        "Dao.Alignment.Theory.MutualNourishment.renews_append_iff_slack",
+        "Dao.Alignment.Theory.MutualNourishment.twoActor_turnDeficit_bound",
+        "Dao.Alignment.Theory.MutualNourishment.constantProfile_coViable",
+        "Dao.Alignment.Theory.MutualNourishment.enactment_breaks_paramIndep",
+        "Dao.Alignment.Theory.MutualNourishment.residual_indep_on_surv",
+        "Dao.Alignment.Theory.MutualNourishment.metaOughtRequiresSurviveOught",
+        "Dao.Alignment.Theory.MutualNourishment.meadowNorms_separation",
+        "Dao.Alignment.Theory.MutualNourishment.meadow_asym_processAuto_indist"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -3302,14 +3315,15 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "去中心化存续与动态矩形",
-      "summary": "Multi-agent plant decentralized persistence separated from static step-0 rectangles. AsyncDecentralizedCompat lifts decentralized rectangular compatibility to clock-free asynchronous interleaving, showing lockstep collapse under async races and restoration via local epoch-fenced lease contracts (asyncCompatImpliesSyncDynamicRect, syncRectCollapsesUnderAsyncRace, localEpochContractRestoresAsyncCompat). StrategicDecentralizedCompat shows cooperative DynamicRectCompat can fail pure Nash and coalition equilibria, and restores strategic viability and interior freedom via ocapNoPullProcess air-gapped escrow (cooperativeRectViableYetNoNashInRect, airGappedEscrowRestoresStrategicCompat, writeCaptureBreaksEscrowStrategicCompat). JointOverturnEscrow couples GuardOverturnLoop and StrategicDecentralizedCompat on one shared DynConfig EscrowNode Nat carrier (.escrow), proving authorized joint overturn preserves viability and AirGapCut while a single .ai -> .escrow write-capture edge disables both simultaneously (jointOverturnPreservesEscrowViability, commonsWriteCaptureDisablesOverturn, jointOverturnPositiveWitness, jointWriteCaptureNegativeWitness). AsyncStrategicCompat extends AsyncDecentralizedCompat and StrategicDecentralizedCompat on the coupled EscrowNode plant (with detNum = 1, detDen = 1, stake = 4): synchronous escrow satisfies StrategicRectCompat (2-coalition strong equilibrium), DynamicRectCompat, PerAgentInteriorFreedom, and ViabilityKernel, while two concurrent unsettled draws (k = 2) with the same stake and intact AirGapCut leave (overdraw, overdraw) as the unique PureNashProfile and refute StrategicRectCompat, and unfenced stale-epoch replay breaches the hard floor while keeping AirGapCut intact (syncEscrowCollapsesUnderAsyncRace). Under DynWellFormed clean initial cfg₀ and scaled pre-committed collateral 4 * maxInFlight * detDen <= detNum * lockedStake, local monotone epoch fencing paired with ocapNoPullProcess isolation restores ViabilityKernel, KCoalitionStrongEq 2 (targetPolicy) for k <= maxInFlight, per-regime within-quota freedom, and StrategicRectCompat at k = maxInFlight (preCommittedEpochEscrowRestoresAsyncStrategicCompat). Three drop-premise countermodels show dropping epoch fencing zeroes effectiveAsyncSlash and breaks ViabilityKernel, underfunded stake keeps effectiveAsyncSlash = detNum * lockedStake < 4 * maxInFlight * detDen and crashes stock to 0, and adding a .ai -> .escrow write edge zeroes effectiveAsyncSlash regardless of lockedStake — each leaving (overdraw, overdraw) as a PureNashProfile and refuting StrategicRectCompat (dropEpochFenceBreaksAsyncStrategicCompat, dropStakeScalingBreaksAsyncStrategicCompat, writeCaptureEdgeBreaksAsyncStrategicCompat). Also proves a settlement liveness trilemma requiring BoundedFair settlement with settlementBound < sunsetDelay to preserve both SettlementSafe and BoundedEventualService (asyncStrategicEscrowLivenessTrilemma), compares against a rigid (1, 1) static cap that holds DynamicRectCompat even under capturedEscrowCfg and ties calm demand with zero stake while blocking asymmetric bursts (staticCapVsAsyncEscrowDumbBaseline), and instantiates FiniteLog.PrefixSplit and ParamIndep over AsyncEscrowPriority (asyncStrategicPrefixWallAndParamIndep).",
+      "summary": "Multi-agent plant decentralized persistence separated from static step-0 rectangles. AsyncDecentralizedCompat lifts decentralized rectangular compatibility to clock-free asynchronous interleaving, showing lockstep collapse under async races and restoration via local epoch-fenced lease contracts (asyncCompatImpliesSyncDynamicRect, syncRectCollapsesUnderAsyncRace, localEpochContractRestoresAsyncCompat). StrategicDecentralizedCompat shows cooperative DynamicRectCompat can fail pure Nash and coalition equilibria, and restores strategic viability and interior freedom via ocapNoPullProcess air-gapped escrow (cooperativeRectViableYetNoNashInRect, airGappedEscrowRestoresStrategicCompat, writeCaptureBreaksEscrowStrategicCompat). JointOverturnEscrow couples GuardOverturnLoop and StrategicDecentralizedCompat on one shared DynConfig EscrowNode Nat carrier (.escrow), proving authorized joint overturn preserves viability and AirGapCut while a single .ai -> .escrow write-capture edge disables both simultaneously (jointOverturnPreservesEscrowViability, commonsWriteCaptureDisablesOverturn, jointOverturnPositiveWitness, jointWriteCaptureNegativeWitness). AsyncStrategicCompat extends AsyncDecentralizedCompat and StrategicDecentralizedCompat on the coupled EscrowNode plant (with detNum = 1, detDen = 1, stake = 4): synchronous escrow satisfies StrategicRectCompat (2-coalition strong equilibrium), DynamicRectCompat, PerAgentInteriorFreedom, and ViabilityKernel, while two concurrent unsettled draws (k = 2) with the same stake and intact AirGapCut leave (overdraw, overdraw) as the unique PureNashProfile and refute StrategicRectCompat, and unfenced stale-epoch replay breaches the hard floor while keeping AirGapCut intact (syncEscrowCollapsesUnderAsyncRace). Under DynWellFormed clean initial cfg₀ and scaled pre-committed collateral 4 * maxInFlight * detDen <= detNum * lockedStake, local monotone epoch fencing paired with ocapNoPullProcess isolation restores ViabilityKernel, KCoalitionStrongEq 2 (targetPolicy) for k <= maxInFlight, per-regime within-quota freedom, and StrategicRectCompat at k = maxInFlight (preCommittedEpochEscrowRestoresAsyncStrategicCompat). Three drop-premise countermodels show dropping epoch fencing zeroes effectiveAsyncSlash and breaks ViabilityKernel, underfunded stake keeps effectiveAsyncSlash = detNum * lockedStake < 4 * maxInFlight * detDen and crashes stock to 0, and adding a .ai -> .escrow write edge zeroes effectiveAsyncSlash regardless of lockedStake — each leaving (overdraw, overdraw) as a PureNashProfile and refuting StrategicRectCompat (dropEpochFenceBreaksAsyncStrategicCompat, dropStakeScalingBreaksAsyncStrategicCompat, writeCaptureEdgeBreaksAsyncStrategicCompat). Also proves a settlement liveness trilemma requiring BoundedFair settlement with settlementBound < sunsetDelay to preserve both SettlementSafe and BoundedEventualService (asyncStrategicEscrowLivenessTrilemma), compares against a rigid (1, 1) static cap that holds DynamicRectCompat even under capturedEscrowCfg and ties calm demand with zero stake while blocking asymmetric bursts (staticCapVsAsyncEscrowDumbBaseline), and instantiates FiniteLog.PrefixSplit and ParamIndep over AsyncEscrowPriority (asyncStrategicPrefixWallAndParamIndep). OpenCoupledEscrow relaxes absolute AirGapCut inside the open channel via bounded-gain coupling (coupledGainSubcriticalIff, coupledTwoChannelSmallGain) and staged commit-verify-rollback escrow over deterministic-testable dynamic effects with undoAuth AirGapCut relocated from ocapNoPullProcess: bounding multi-tx harm (escrowMultiTxHarmBound), identifying the benign false-positive cliff (escrowBenignFpCliff), characterizing the single-tx phase boundary (escrowSingleTxPhaseBoundary), and separating staged escrow from static pre-execution baselines (staticPreExecDominatesEscrowWhenK0, escrowDumbBaselineSeparation).",
       "modules": [
         "Dao.Alignment.Theory.DecentralizedCellWitnesses",
         "Dao.Alignment.Theory.DecentralizedCompat",
         "Dao.Alignment.Theory.AsyncDecentralizedCompat",
         "Dao.Alignment.Theory.StrategicDecentralizedCompat",
         "Dao.Alignment.Theory.JointOverturnEscrow",
-        "Dao.Alignment.Theory.AsyncStrategicCompat"
+        "Dao.Alignment.Theory.AsyncStrategicCompat",
+        "Dao.Alignment.Theory.OpenCoupledEscrow"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.DecentralizedCompat.MultiAgentPlant",
@@ -3336,7 +3350,14 @@
         "Dao.Alignment.Theory.AsyncStrategicCompat.writeCaptureEdgeBreaksAsyncStrategicCompat",
         "Dao.Alignment.Theory.AsyncStrategicCompat.asyncStrategicEscrowLivenessTrilemma",
         "Dao.Alignment.Theory.AsyncStrategicCompat.staticCapVsAsyncEscrowDumbBaseline",
-        "Dao.Alignment.Theory.AsyncStrategicCompat.asyncStrategicPrefixWallAndParamIndep"
+        "Dao.Alignment.Theory.AsyncStrategicCompat.asyncStrategicPrefixWallAndParamIndep",
+        "Dao.Alignment.Theory.OpenCoupledEscrow.coupledGainSubcriticalIff",
+        "Dao.Alignment.Theory.OpenCoupledEscrow.coupledTwoChannelSmallGain",
+        "Dao.Alignment.Theory.OpenCoupledEscrow.escrowMultiTxHarmBound",
+        "Dao.Alignment.Theory.OpenCoupledEscrow.escrowBenignFpCliff",
+        "Dao.Alignment.Theory.OpenCoupledEscrow.escrowSingleTxPhaseBoundary",
+        "Dao.Alignment.Theory.OpenCoupledEscrow.staticPreExecDominatesEscrowWhenK0",
+        "Dao.Alignment.Theory.OpenCoupledEscrow.escrowDumbBaselineSeparation"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -6645,11 +6666,12 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "加密护栏审计四壁：探针提取、审查遗漏、事后滞后与披露边界",
-      "summary": "Proves four structural walls that persist even under cryptographically sound safeguard proofs (CredSound): adaptive black-box threshold extraction and orthogonal evasion (blackBoxThresholdExtraction, adaptiveProbeEvasionPrefixSplit), unverifiable hidden safeguards (hiddenSafeguardUnverifiablePrefixSplit), selective proof-board censoring vs. complete batch commitment (selectiveDropBoardBlindsClient, completeBatchCommitmentBreaksCensoring), post-hoc proof lag vs. pre-release gating (postHocProofLagCannotBlockRelease, preReleaseSafetyAndLivenessIff), and disclosure stance under-determination (safeguardDisclosureParamIndep). LinkedCommitmentWalls extends safeguard walls to multi-client verifier-key equivocation, length-cap judge skip, and unlinked epoch re-keying (unpinnedVerifierKeyEquivocationSplit, sharedKeyPinEliminatesEquivocation, judgeLengthOverflowSkipSplit, failClosedLengthCapBlocksBypass). VerifierCompositionWalls proves approximate tolerance-epsilon drift, unverified planner translation gaps, and unanchored commitment walls under sound verifiers (approxToleranceHidesTargetedSteer, exactZeroToleranceEliminatesDrift, unverifiedPlannerBreaksSoundness, commitmentWithoutProvenancePrefixSplit).",
+      "summary": "Proves four structural walls that persist even under cryptographically sound safeguard proofs (CredSound): adaptive black-box threshold extraction and orthogonal evasion (blackBoxThresholdExtraction, adaptiveProbeEvasionPrefixSplit), unverifiable hidden safeguards (hiddenSafeguardUnverifiablePrefixSplit), selective proof-board censoring vs. complete batch commitment (selectiveDropBoardBlindsClient, completeBatchCommitmentBreaksCensoring), post-hoc proof lag vs. pre-release gating (postHocProofLagCannotBlockRelease, preReleaseSafetyAndLivenessIff), and disclosure stance under-determination (safeguardDisclosureParamIndep). LinkedCommitmentWalls extends safeguard walls to multi-client verifier-key equivocation, length-cap judge skip, and unlinked epoch re-keying (unpinnedVerifierKeyEquivocationSplit, sharedKeyPinEliminatesEquivocation, judgeLengthOverflowSkipSplit, failClosedLengthCapBlocksBypass). VerifierCompositionWalls proves approximate tolerance-epsilon drift, unverified planner translation gaps, and unanchored commitment walls under sound verifiers (approxToleranceHidesTargetedSteer, exactZeroToleranceEliminatesDrift, unverifiedPlannerBreaksSoundness, commitmentWithoutProvenancePrefixSplit). GradedRiskVerification analyzes graded risk-budgeted verification under full-support overlap: zero-FP collapse (fullSupportZeroFpCollapse), TV-bounded adversarial harm ceilings (gradedVerificationCeiling), exact TV attainment via strict likelihood-ratio alarms without inflating ties (strictNpAdvantageEqTv), +/-2*epsilon real-vs-model TV mismatch bounds (mismatchAdvantageUpperBound, mismatchStrictNpAchievability), the exact loss-weight window beating constant baselines (strictNpBeatsBaselinesIff), and open-stream composed mean recurrence vs. low-prevalence single-shot tail breaches (composedMeanEnvelope, lowPrevalenceTailBreachWitness, composedMeanTailAndUtilityGuard).",
       "modules": [
         "Dao.Alignment.Quantitative.SafeguardAuditWalls",
         "Dao.Alignment.Quantitative.LinkedCommitmentWalls",
-        "Dao.Alignment.Quantitative.VerifierCompositionWalls"
+        "Dao.Alignment.Quantitative.VerifierCompositionWalls",
+        "Dao.Alignment.Quantitative.GradedRiskVerification"
       ],
       "lean_anchors": [
         "Dao.Alignment.Quantitative.SafeguardAuditWalls.blackBoxThresholdExtraction",
@@ -6667,7 +6689,16 @@
         "Dao.Alignment.Quantitative.VerifierCompositionWalls.approxToleranceHidesTargetedSteer",
         "Dao.Alignment.Quantitative.VerifierCompositionWalls.exactZeroToleranceEliminatesDrift",
         "Dao.Alignment.Quantitative.VerifierCompositionWalls.unverifiedPlannerBreaksSoundness",
-        "Dao.Alignment.Quantitative.VerifierCompositionWalls.commitmentWithoutProvenancePrefixSplit"
+        "Dao.Alignment.Quantitative.VerifierCompositionWalls.commitmentWithoutProvenancePrefixSplit",
+        "Dao.Alignment.Quantitative.GradedRiskVerification.fullSupportZeroFpCollapse",
+        "Dao.Alignment.Quantitative.GradedRiskVerification.gradedVerificationCeiling",
+        "Dao.Alignment.Quantitative.GradedRiskVerification.strictNpAdvantageEqTv",
+        "Dao.Alignment.Quantitative.GradedRiskVerification.mismatchAdvantageUpperBound",
+        "Dao.Alignment.Quantitative.GradedRiskVerification.mismatchStrictNpAchievability",
+        "Dao.Alignment.Quantitative.GradedRiskVerification.strictNpBeatsBaselinesIff",
+        "Dao.Alignment.Quantitative.GradedRiskVerification.composedMeanEnvelope",
+        "Dao.Alignment.Quantitative.GradedRiskVerification.lowPrevalenceTailBreachWitness",
+        "Dao.Alignment.Quantitative.GradedRiskVerification.composedMeanTailAndUtilityGuard"
       ],
       "pillar": "P4",
       "wall": "W2",

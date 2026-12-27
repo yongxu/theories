@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **399/399**
+- Leaf Lean modules covered: **402/402**
 - Includes **14** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **247** (mapped: **220**, `unmapped_yet`: **27**)
-- Lean anchors verified: **2858/2858**
+- Lean anchors verified: **2883/2883**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **434** (isolated dynamics: **0**)
@@ -74,6 +74,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Quantitative.CoGovernance` | Alignment | `mathlib` | `D-ALN-016` | 16 |
 | `Dao.Alignment.Quantitative.ContactHistory` **narrowed** | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Quantitative.ContextualProgress` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Quantitative.GradedRiskVerification` | Alignment | `mathlib` | `D-ALN-064` | 0 |
 | `Dao.Alignment.Quantitative.LinkedCommitmentWalls` | Alignment | `mathlib` | `D-ALN-064` | 0 |
 | `Dao.Alignment.Quantitative.MarketRegimeDynamics` | Alignment | `mathlib` | `D-ALN-005` | 3 |
 | `Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors` | Alignment | `zero` | `D-ALN-053` | 5 |
@@ -172,6 +173,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.MicroToPublicSignBridge` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.MultiAgentCoSelection` | Alignment | `zero` | `D-ALN-020` | 2 |
 | `Dao.Alignment.Theory.MultiSeasonRegen` | Alignment | `zero` | `D-ALN-006` | 13 |
+| `Dao.Alignment.Theory.MutualNourishment` | Alignment | `zero` | `D-ALN-011` | 1 |
 | `Dao.Alignment.Theory.OnlineDistinctionGenesis` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.OnlineHandoff` | Alignment | `zero` | `D-ALN-018` | 5 |
 | `Dao.Alignment.Theory.OpenBearerExpansion` | Alignment | `zero` | `D-ALN-061` | 0 |
@@ -179,6 +181,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent` | Alignment | `zero` | `D-ALN-011`, `D-ALN-053` | 6 |
 | `Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel` | Alignment | `zero` | `D-ALN-011`, `D-ALN-053` | 6 |
 | `Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy` | Alignment | `zero` | `D-ALN-011`, `D-ALN-053` | 6 |
+| `Dao.Alignment.Theory.OpenCoupledEscrow` | Alignment | `zero` | `D-ALN-017` | 3 |
 | `Dao.Alignment.Theory.OpenOntologyBoundary` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.OpenProbeWall` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.PhaseAlignmentWalls` | Alignment | `zero` | `D-ALN-056` | 3 |
@@ -473,7 +476,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `D-ALN-061` | Alignment | `04_boundary_gluing_feedback` | 开放承体扩容与准入余量 | `Dao.Alignment.Theory.OpenBearerExpansion` |
 | `D-ALN-062` | Alignment | `03_dissipation_viability` | 稀缺轮替、亏欠账与硬底界 | `Dao.Alignment.Theory.ScarcityTragedyProcedures` |
 | `D-ALN-063` | Alignment | `03_dissipation_viability` | 多方抑极廊道与误伤自由界 | `Dao.Alignment.Theory.AntiMaximizerCorridor` |
-| `D-ALN-064` | Alignment | `06_governance_timing_harmony` | 加密护栏审计四壁：探针提取、审查遗漏、事后滞后与披露边界 | `Dao.Alignment.Quantitative.SafeguardAuditWalls`, `Dao.Alignment.Quantitative.LinkedCommitmentWalls`, `Dao.Alignment.Quantitative.VerifierCompositionWalls` |
+| `D-ALN-064` | Alignment | `06_governance_timing_harmony` | 加密护栏审计四壁：探针提取、审查遗漏、事后滞后与披露边界 | `Dao.Alignment.Quantitative.SafeguardAuditWalls`, `Dao.Alignment.Quantitative.LinkedCommitmentWalls`, `Dao.Alignment.Quantitative.VerifierCompositionWalls`, `Dao.Alignment.Quantitative.GradedRiskVerification` |
 | `D-ALN-065` | Alignment | `06_governance_timing_harmony` | 验证Xing核校验Wasm模块 | `Dao.Alignment.Runtime.XingWasmCore`, `Dao.Alignment.Runtime.XingLevelWasm`, `Dao.Alignment.Runtime.XingLevelDecWasm`, `Dao.Alignment.Runtime.XingLevelApiWasm`, `Dao.Alignment.Runtime.XingTmWasm`, `Dao.Alignment.Runtime.XingTmGateWasm`, `Dao.Alignment.Runtime.XingTypeWasm`, `Dao.Alignment.Runtime.XingWasmModule` |
 | `D-ANAL-039` | Analysis | `07_walls_logic_particles` | 商化 Aczel 集合宇宙与索引归纳族 | `Dao.Analysis.Logic.AczelUniverse` |
 | `D-ANAL-040` | Analysis | `07_walls_logic_particles` | 有界纯理形演算相对一致性模型 | `Dao.Analysis.Logic.XingConsistency`, `Dao.Analysis.Logic.XingConsistency.Semantics`, `Dao.Analysis.Logic.XingConsistency.Soundness`, `Dao.Analysis.Logic.XingConsistency.StratifiedModel`, `Dao.Analysis.Logic.XingConsistency.CheckerBound`, `Dao.Analysis.Logic.XingConsistency.CheckerDirect` |
