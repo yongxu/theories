@@ -88,7 +88,7 @@
 ### (a) `$0` 公开只读数据集下载（无付费 API、轻量本地计算）
 1. **Track B 校准试点 — `CAND-18`（NOAA GML / WMO CCL CO2）**：拉取 `getresults.php` / `getresultsx2007.php` 小型公有领域标度表，检验 `X2007` vs `X2019` 回顾性标度漂移审计（**非 `Q14` 证据**）。
 2. **Track B 公共符号试点 — `CAND-20`（OSV.dev 宽松子集 + NVD API 2.0）**：限定 `CC0`/`MIT`/`BSD`/`Apache-2.0`/`CC-BY 4.0` 子集（排除 `CC-BY-NC-ND 4.0`）与限速 NVD 查询，审计上游与下游转换延迟（**非 `Q14` 证据**）。
-3. **Track A 轻量前瞻试点 — `CAND-13`（酵母条形码谱系演化）**：仅下载 *eLife* 2020（`10.7554/eLife.61271`）小型 CC-BY 4.0 源数据表（不下原始扩增子 SRA），对接冻结后的 `q14-prospective-qold-benchmark-v2` 评测器。
+3. **Track A 轻量前瞻试点 — `CAND-13`（酵母条形码谱系演化）**：仅下载 *eLife* 2020（`10.7554/eLife.61271`）小型 CC-BY 4.0 源数据表（不下原始扩增子 SRA），对接冻结后的 `q14-prospective-qold-benchmark-v2` 评测器。**注意**：冻结的 v2 `evaluator.py` 存在 [`ERRATUM.md`](../../empirical/external/q14-prospective-qold-benchmark-v2/ERRATUM.md) 记录的两处已核实缺陷（`qnew := qold` 非严格精化 / 预测未绑定读出，以及 `extra_observers` 可覆盖保留观察者键名），**严禁**直接用于外部数据；须先在 Ren 授权下于新版本化测试脚手架中修复两处缺陷后方可运行。
 4. **Track B 范围核查 — `CAND-19`（Debian `.buildinfo` 极小样本）**：仅拉取固定小批 `.buildinfo` 清单（零二进制重建）以判定 `C4`。
 
 ### (b) 可选 OSF 公开预注册时间戳

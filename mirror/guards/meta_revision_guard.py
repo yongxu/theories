@@ -1484,7 +1484,7 @@ class GovMetaRevisionWrapper:
 
     Optional `独 ⊭` normative policy toggle:
     - `require_fresh_epoch_after_expiry` (default `False`): when `True`, resolving a
-      dissent with `resolved_at_clock > response_deadline` records
+      dissent with `max(resolved_at_clock, gov_state.clock) > response_deadline` records
       `expired_dissent_lock_epoch = max(existing, gov_state.stage_epoch)` and keeps
       `PROGRESS_OR_RENEWAL_ACTIONS` blocked with `EXPIRED_DISSENT_REQUIRES_FRESH_EPOCH`
       until `gov_state.stage_epoch > expired_dissent_lock_epoch`, while
