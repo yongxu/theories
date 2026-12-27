@@ -1,6 +1,7 @@
 # P3 设计说明：`Xing` 核校验内核的零公理 Lean-to-WASM 形式化编译（P3-A）
 
-> **状态**：P3-A 已完成并经本地聚焦编译、单遍零公理审计、字节码发射校验与三方差分对拍（待 `@verifier-formal` 冷启动只读审阅与合入 `main`）。  
+> **已归档（2026-12-27）：** 本设计对应的 8 个零公理 Lean 模块与发射/验证脚本、清单因零生产调用方已完整移入 [`history/verified-wasm-experimental-20261227/`](../../history/verified-wasm-experimental-20261227/README.md)（抢救引用 `refs/salvage/verified-wasm-experimental-20261227`）。本页保留为历史设计记录。
+> **原状态**：P3-A 已完成并经本地聚焦编译、单遍零公理审计、字节码发射校验与三方差分对拍。  
 > **授权依据**：Ren 于 2026-12-26 明确授权推进 P3。  
 > **基线模式**：沿用已落地的 [`VerdictWasmModule.lean`](../../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean) 与 [`GovExecWasmModule.lean`](../../formal/Dao/Alignment/Runtime/GovExecWasmModule.lean) 的纯 `Init` 零公理（`#[]`）Lean-to-WASM 编译与 `WasmSemantics` / `WasmCodec` 端到端字节码可靠性路线。
 
@@ -36,18 +37,18 @@
 
 | 模块 | 行数 | 职责与核心定理 |
 |---|---:|---|
-| [`XingWasmCore.lean`](../../formal/Dao/Alignment/Runtime/XingWasmCore.lean) | 2540 | 1 页线性内存 ABI 常量、通用指令步进引理、4-bit 墙格 7 函数（`fnIdx 0..6`）精化、`LevelNode`/`FlatNorm` 语义模型与 `levelLeqDagSound` / `levelEqDagSound` / `levelIsAlwaysZeroDagSound` |
-| [`XingLevelWasm.lean`](../../formal/Dao/Alignment/Runtime/XingLevelWasm.lean) | 2837 | 内存谓词（`memHasLevelDag`/`memHasFlatNorm` 等）、帧不变引理、`fnValidateLevelDag` (`7`)、`fnNormZero`..`fnNormLeq` (`10..14`)、`fnComputeImaxRhs` (`16` 代码)、`fnExtractSplitBits` (`17`)、`fnBuildPosMask` (`18`) |
-| [`XingLevelDecWasm.lean`](../../formal/Dao/Alignment/Runtime/XingLevelDecWasm.lean) | 1736 | `execComputeImaxRhsBody` (`16`) 与分支符号范式求值器 `fnEvalBranchDag` (`15`, `execEvalBranchDagBody`) |
-| [`XingLevelApiWasm.lean`](../../formal/Dao/Alignment/Runtime/XingLevelApiWasm.lean) | 3009 | 顶层宇宙层级 API：`fnLevelEval` (`8`)、`fnLevelCanBeZero` (`9`)、`fnLevelLeqCore` (`19`)、`fnLevelLeqDec` (`20`)、`fnLevelEqDec` (`21`)、`fnLevelIsAlwaysZeroCore` (`22`)、`fnLevelIsAlwaysZero` (`23`) |
-| [`XingTmWasm.lean`](../../formal/Dao/Alignment/Runtime/XingTmWasm.lean) | 1083 | 32 字节 `TmNode` 布局（全 11 `DTm` 构造子）、`decodeTm`、`tmMinBound` 与 `isClosedAtIffMinBound`、`tmHasFix`、`tmConstsLt`、`fnValidateTmDag` (`24`, `execValidateTmDagBodyOk`) |
-| [`XingTmGateWasm.lean`](../../formal/Dao/Alignment/Runtime/XingTmGateWasm.lean) | 2734 | 项墙与预扫门：`fnTmWallOf` (`25`)、`fnTmWallOk` (`26`)、`fnTmIsClosed` (`27`)、`fnTmPrescanItem` (`28`, `execTmPrescanItemBody`) |
-| [`XingTypeWasm.lean`](../../formal/Dao/Alignment/Runtime/XingTypeWasm.lean) | 2562 | `dHasTypeSortConv`、`sortOfDag` / `sortOfDagSound`、`fnSortOfCore` (`29`)、`fnXingCheckPropType` (`30`)、`fnXingCheckSortEq` (`31`)、`xingCheckPropSpecSound`、`xingCheckSortEqSpecSound` |
-| [`XingWasmModule.lean`](../../formal/Dao/Alignment/Runtime/XingWasmModule.lean) | 1083 | 组装 32 函数 / 21 导出模块 `verifiedXingWasmModule` / `verifiedXingWasmBytes`、编解码不变式、全部 20 导出 `execModule` 精化及端到端定理 `verifiedXingWasm_bytecode_endToEnd_sound` |
+| [`XingWasmCore.lean`](../../history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingWasmCore.lean) | 2540 | 1 页线性内存 ABI 常量、通用指令步进引理、4-bit 墙格 7 函数（`fnIdx 0..6`）精化、`LevelNode`/`FlatNorm` 语义模型与 `levelLeqDagSound` / `levelEqDagSound` / `levelIsAlwaysZeroDagSound` |
+| [`XingLevelWasm.lean`](../../history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingLevelWasm.lean) | 2837 | 内存谓词（`memHasLevelDag`/`memHasFlatNorm` 等）、帧不变引理、`fnValidateLevelDag` (`7`)、`fnNormZero`..`fnNormLeq` (`10..14`)、`fnComputeImaxRhs` (`16` 代码)、`fnExtractSplitBits` (`17`)、`fnBuildPosMask` (`18`) |
+| [`XingLevelDecWasm.lean`](../../history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingLevelDecWasm.lean) | 1736 | `execComputeImaxRhsBody` (`16`) 与分支符号范式求值器 `fnEvalBranchDag` (`15`, `execEvalBranchDagBody`) |
+| [`XingLevelApiWasm.lean`](../../history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingLevelApiWasm.lean) | 3009 | 顶层宇宙层级 API：`fnLevelEval` (`8`)、`fnLevelCanBeZero` (`9`)、`fnLevelLeqCore` (`19`)、`fnLevelLeqDec` (`20`)、`fnLevelEqDec` (`21`)、`fnLevelIsAlwaysZeroCore` (`22`)、`fnLevelIsAlwaysZero` (`23`) |
+| [`XingTmWasm.lean`](../../history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingTmWasm.lean) | 1083 | 32 字节 `TmNode` 布局（全 11 `DTm` 构造子）、`decodeTm`、`tmMinBound` 与 `isClosedAtIffMinBound`、`tmHasFix`、`tmConstsLt`、`fnValidateTmDag` (`24`, `execValidateTmDagBodyOk`) |
+| [`XingTmGateWasm.lean`](../../history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingTmGateWasm.lean) | 2734 | 项墙与预扫门：`fnTmWallOf` (`25`)、`fnTmWallOk` (`26`)、`fnTmIsClosed` (`27`)、`fnTmPrescanItem` (`28`, `execTmPrescanItemBody`) |
+| [`XingTypeWasm.lean`](../../history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingTypeWasm.lean) | 2562 | `dHasTypeSortConv`、`sortOfDag` / `sortOfDagSound`、`fnSortOfCore` (`29`)、`fnXingCheckPropType` (`30`)、`fnXingCheckSortEq` (`31`)、`xingCheckPropSpecSound`、`xingCheckSortEqSpecSound` |
+| [`XingWasmModule.lean`](../../history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingWasmModule.lean) | 1609 | 组装 32 函数 / 21 导出模块 `verifiedXingWasmModule` / `verifiedXingWasmBytes`、编解码不变式、全部 20 导出 `execModule` 精化及端到端定理 `verifiedXingWasm_bytecode_endToEnd_sound` |
 
-配套脚本（均仅使用 Python 3 标准库、兼容 `python3 -B -O`、零浮点、零裸 `assert`、零宿主机路径泄漏）：
-- 发射与校验器：[`wen/scripts/emit_verified_xing_wasm.py`](../../wen/scripts/emit_verified_xing_wasm.py)
-- 三方差分验证器：[`wen/scripts/verify_verified_xing_wasm.py`](../../wen/scripts/verify_verified_xing_wasm.py)
+配套脚本（已随模块归档，均仅使用 Python 3 标准库、兼容 `python3 -B -O`、零浮点、零裸 `assert`、零宿主机路径泄漏）：
+- 发射与校验器：[`emit_verified_xing_wasm.py`](../../history/verified-wasm-experimental-20261227/wen/scripts/emit_verified_xing_wasm.py)
+- 三方差分验证器：[`verify_verified_xing_wasm.py`](../../history/verified-wasm-experimental-20261227/wen/scripts/verify_verified_xing_wasm.py)
 
 ---
 

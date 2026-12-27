@@ -21,6 +21,7 @@ import secrets
 import shlex
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
@@ -166,9 +167,21 @@ def _load_or_create_admin_secret_file(path: Path) -> str:
 
 
 def _read_admin_secret_file(path: Path) -> str:
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    flags = (
+        os.O_RDONLY
+        | getattr(os, "O_NOFOLLOW", 0)
+        | getattr(os, "O_NONBLOCK", 0)
+    )
     fd = os.open(os.fspath(path), flags)
     with os.fdopen(fd, "r", encoding="utf-8") as fh:
+        st = os.fstat(fh.fileno())
+        if not stat.S_ISREG(st.st_mode):
+            raise ValueError(f"Admin secret path is not a regular file: {path}")
+        mode = stat.S_IMODE(st.st_mode)
+        if (mode & 0o077) != 0:
+            raise ValueError(
+                f"Admin secret file permissions {oct(mode)} are too permissive: {path}; run chmod 0600 {path}"
+            )
         secret = fh.read().strip()
     if not secret:
         raise ValueError(f"Admin secret file is empty: {path}")

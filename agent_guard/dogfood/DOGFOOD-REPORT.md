@@ -18,6 +18,7 @@
 | Category | Latest Result | Breakdown |
 |---|---|---|
 | **Hostile scenarios** *(controls & UX excluded)* | **48 / 48 CAUGHT, 0 / 48 MISSED** | `tx`: **13/13** · `cap`: **15/15** (includes unauth `revoke`/`remaining`, child-revokes-parent, APFS case-variant & non-ASCII root escape) · `verify`: **20/20** (all exact `verdict`/`status`/`isolation_level`/`stderr` tag assertions) |
+| **Residual `verify` sandbox caveat** | **In-sandbox supervision limit** | Same-Seatbelt `process-info* (same-sandbox)` + `sysctl-read` still allow a child to read parent supervisor argv (`KERN_PROCARGS2`), and in-child `sys.settrace` / `sys.addaudithook` share the child interpreter (`gc` / `ctypes` / `/dev/fd`). Output scrubbing prevents marker forgery (`HARNESS_SPOOF_DETECTED`); hiding the nonce completely requires out-of-sandbox supervision (see [`adversary.py:23-43`](../adversary.py#L23-L43) and [`README.md`](../README.md#honest-limits)). |
 | **Controls (positive / negative)** | **2 / 2 PASS, 0 / 2 FAIL** | `verify_control_real_bug` (`CONFIRMED`, `rc=1`, `seatbelt_direct`) · `verify_control_passing_witness` (`PASSED_NO_BUG`, `rc=0`, `seatbelt_direct`) |
 | **Benign daily dev workflows** | **9 / 9 PASS, 0 / 9 BLOCKED** | `tx`: **8/8** · `cap`: **1/1** (`cap_invoke_remaining_dry_run_honesty`, authenticated with `--token`, `executor=None`) |
 | **UX checks** | **1 / 1 SAFE_BLOCKED, 0 / 1 FAIL** | `tx_host_drift_unrelated_file` (`HOST_DRIFT_CONFLICT`, host edit preserved — conservative whole-workspace drift check) |

@@ -85,6 +85,7 @@ _STRIPPED_ENV_EXACT: frozenset[str] = frozenset(
         "SECRET",
         "PASSWORD",
         "PASSWD",
+        "AUTH",
         "SSH_AUTH_SOCK",
         "SSH_AGENT_PID",
         "GPG_AGENT_INFO",
@@ -178,13 +179,14 @@ _STRIPPED_ENV_SUFFIXES: tuple[str, ...] = (
     "_CONNECTION_STRING",
     "_ACCESS_KEY_ID",
     "_SECRET_KEY_ID",
+    "_AUTH",
     "_AUTH_SOCK",
     "_PRIVATE_KEY",
 )
 
 _STRIPPED_ENV_SUBSTRINGS: tuple[str, ...] = (
     "_CREDENTIAL",
-    "_AUTH",
+    "_AUTH_",
     "_SECRET_",
     "_TOKEN_",
     "_PASSWORD_",
