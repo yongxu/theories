@@ -18,6 +18,8 @@ import Dao.Core.Structure.OrderAndCycles
 
 All update rules, projections, keys and slot limits are given. Nothing here is learned or formed.
 
+**Extension status.** This module is an `extension` (demoted from `spine`). It is retained as a constructive discrete illustration and anchor host, not as part of the minimal alignment spine.
+
 Proved inside this model:
 - Constructive (`Init` + `Dao.Core.*` only, no Mathlib, `set_option genInjectivity false`)
   discrete architecture theorems across `P1–P4`:
@@ -27,7 +29,12 @@ Proved inside this model:
   - `boundedSlotsForceCollision`
   - `entangledSubstrateSurgeryDilemma` & `anchoredCouplingSurvivesVsUnanchoredStripped`
   - `coopStatePrefixSwitchEscape` (`验 ⊭`) & `sharedSubstrateCouplingIsOughtBoundary` (`独 ⊭`)
-- Includes `intLipResidualShiftFloor` (transplanted from `Dao.Core.Kernel.Arithmetic` §5 in Wave 2A).
+- Includes `intLipResidualShiftFloor` (transplanted from `Dao.Core.Kernel.Arithmetic` §5 in Wave 2A),
+  retained for downstream anchor compatibility and explicitly unbound from `@[refines]` on
+  `pureChainDrainsVsResidualBusPreserves`. Because it acts on `Int`, any strict contraction
+  (`m < k`) forces each layer function to be constant (trivial translations). For non-degenerate
+  real-valued residual bounds, see `Dao.Learning.Neural.ResidualAndNorm` and
+  `Dao.Learning.Neural.ResidualReadout`.
 
 External assumptions & scope:
 - The former 12-way spliced conjunction `relationalGenesisMasterTheorem` has been retired in favor
@@ -57,7 +64,9 @@ open Dao.Core.Kernel.Arithmetic
 /-! ## 0. Integer Lipschitz Residual Lower-Bound Floor (Moved from `Core.Arithmetic` §5)
 
 Scope note (integer rigidity): because `ResidualShaper.fn : Int → Int` acts on `Int`,
-testing adjacent points `x + 1, x` forces `f` to be constant whenever `m < k`.
+testing adjacent points `x + 1, x` forces `f` to be constant whenever `m < k` (each strictly
+contractive layer is a trivial translation). For non-degenerate real-valued residual bounds,
+see `Dao.Learning.Neural.ResidualAndNorm` and `Dao.Learning.Neural.ResidualReadout`.
 -/
 
 def listSum : List Nat → Nat
@@ -215,11 +224,15 @@ theorem residualStackProdLower (k : Nat) :
 /-- Discrete Weierstrass lower bound for an integer residual stack `ls` whose Lipschitz numerators
 sum to at most `k` (`0` axioms).
 
-Scope note (integer rigidity): because `ResidualShaper.fn : Int → Int` acts on `Int`,
-evaluating `LipBound k m f` at adjacent integers `x + 1, x` yields `k * (f (x + 1) - f x).natAbs ≤ m`.
-Hence whenever `m < k`, `f` is constant on `Int` (so each strictly contractive integer layer
-is just a translation, and `applyStack k ls` is a translation whenever `listSum (stackBounds k ls) < k`);
-when `listSum (stackBounds k ls) = k`, the lower bound `(k - k) * |x - y| = 0` is zero. -/
+Scope note (integer rigidity / non-refined compatibility theorem): because
+`ResidualShaper.fn : Int → Int` acts on `Int`, evaluating `LipBound k m f` at adjacent integers
+`x + 1, x` yields `k * (f (x + 1) - f x).natAbs ≤ m`. Hence whenever `m < k`, `f` is constant on
+`Int` (so each strictly contractive integer layer is just a trivial translation, and
+`applyStack k ls` is a translation whenever `listSum (stackBounds k ls) < k`); when
+`listSum (stackBounds k ls) = k`, the lower bound `(k - k) * |x - y| = 0` is zero. This
+declaration is retained intact for anchor compatibility and is no longer targeted by `@[refines]`
+on `pureChainDrainsVsResidualBusPreserves`; for non-degenerate real-valued residual bounds, see
+`Dao.Learning.Neural.ResidualAndNorm` and `Dao.Learning.Neural.ResidualReadout`. -/
 theorem intLipResidualShiftFloor {k : Nat} (hk : 0 < k)
     (ls : List (ResidualShaper k)) (hSum : listSum (stackBounds k ls) ≤ k) (x y : Int) :
     (k - listSum (stackBounds k ls)) * (x - y).natAbs ≤
@@ -565,9 +578,10 @@ private theorem applyStackZero (k : Nat) :
 1. Any contractive chain `f : Nat → Nat` obeying `2 * f x ≤ x` drains every initial signal
    `x₀` to `0` at depth `x₀`, falsifying `ViabilityKernel` for `fun s => 1 ≤ s`.
 2. `residualBusProc branch` keeps `{s | floor ≤ s}` `Closed`, `ViabilityKernel`, and `Gfp`.
-3. Via `intLipResidualShiftFloor`, any Lipschitz residual stack `ls` with
+3. Via `intLipResidualShiftFloor` (retained for compatibility; degenerate integer translation
+   regime, unbound from `@[refines]`), any Lipschitz residual stack `ls` with
    `listSum (stackBounds k ls) < k` preserves injectivity and non-vanishing signal floor. -/
-@[pillar P2 construction, refines intLipResidualShiftFloor]
+@[pillar P2 construction]
 theorem pureChainDrainsVsResidualBusPreserves
     (f : Nat → Nat) (hContract : ∀ x, 2 * f x ≤ x)
     (branch : Nat → Nat → Nat) (floor : Nat) :

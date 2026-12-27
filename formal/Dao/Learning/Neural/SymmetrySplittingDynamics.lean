@@ -10,12 +10,15 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic
 
 /-!
-# Role-free symmetry-breaking trajectories, phase boundaries, and observation splits
+# Quantitative saddle-escape amplification dynamics, phase boundaries, and observation splits
 
 This module extends the static second-variation analysis of
-`Dao.Learning.Neural.SymmetrySplitting` to discrete and continuous trajectories
-of `m ≥ 2` identical units trained under a permutation-invariant loss with no
-preset role menu and no preset splitting direction in the update rule.
+`Dao.Learning.Neural.SymmetrySplitting` to discrete and continuous **quantitative
+saddle-escape amplification dynamics** for `m ≥ 2` identical units trained under a
+permutation-invariant loss with no preset role menu and no preset splitting direction
+in the update rule. It does **not** prove qualitative distinction genesis from exact
+symmetry (the trajectory premise `hpriv : w₀ 0 ≠ w₀ 1` already separates `NonzeroInput`
+qualitatively at `t = 0`).
 
 **Main theorem.** `transversePhaseDichotomy`: around a symmetric saddle with
 self-adjoint transverse curvature `M` and identity weight decay `γ`, the
@@ -55,6 +58,11 @@ Honest scope (narrowed):
   separates `NonzeroInput` qualitatively at `t = 0` (via `unitSpread w₀`, since
   `(w₀ 0 - w₀ 1)^2 > 0`); the substantive role of `nlTraj` is quantitative amplitude
   amplification to `|w_t 0 - w_t 1| ≥ ε` in explicit finite steps.
+- **Empirical cross-check (`empirical/synthetic/rediscovering-rigor-v1/RESULTS.md`, Exp 2):**
+  `F5crit` passes (`4/4` conditions within `2.03%–20.57%` of pre-registered `γ_c`, `0` ordering
+  violations); deterministic `51:49` `tinybias_gd` matches the same `γ_c` boundary (`6.7%–21.8%`
+  rel. error), confirming the transverse Hessian instability governs the phase boundary regardless
+  of asymmetry source. The secondary modular-relearning payoff `F5b` is `DEFEATED` (`p = 0.952`).
 - Not proved here: stochastic differential equation exit times under private
   finite-sample noise, deep multi-layer non-convex architectures beyond the
   block-Hessian model and the two-unit nonlinear committee witness, or any

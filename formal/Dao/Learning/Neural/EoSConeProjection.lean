@@ -23,10 +23,13 @@ Proved inside this model:
   by at least `η * Δ_j / 2` while the coupling deviation is at most `Δ_j` (`§2`).
 
 External assumptions & scope:
+- **Frozen Extension Scope:** `multiEosStep` is a discrete-time **surrogate fixed-point map**
+  modeling `k ≥ 1` EoS and `m ≥ 1` slow coordinates, unbridged to full-network gradient descent
+  (any link to full-network GD relies on an unformalized ISS remainder hypothesis). This module
+  and its companion `Dao.Learning.Neural.EoSHypocoerciveTube` are frozen against further
+  surrogate-only expansion unless bridging directly to actual network GD.
 - Split from the former `MultiEigenvalueEoS.lean` (3,313 LOC, Decision 3 = A).
-- `multiEosStep` is a discrete-time **surrogate fixed-point map** modeling `k ≥ 1` EoS and `m ≥ 1`
-  slow coordinates, NOT full-network gradient descent (any link to full-network GD relies on an
-  unformalized ISS remainder hypothesis).
+- Zero `Dao.Alignment` consumers.
 
 Contract:
 - Mathlib extension (`Dao.Learning.Neural`); zero imports from `Dao.Alignment`.

@@ -31,9 +31,13 @@ Proved inside this model:
 - Prefix-escape blindness `multiEosSingleModeAndPrefixEscapeBlindness` (`验 ⊭`).
 
 External assumptions & scope:
+- **Frozen Extension Scope:** `multiEosStep` is a discrete-time **surrogate fixed-point map**,
+  unbridged to full-network gradient descent. This module and its companion
+  `Dao.Learning.Neural.EoSConeProjection` are frozen against further surrogate-only expansion
+  unless bridging directly to actual network GD.
 - Split from the former `MultiEigenvalueEoS.lean` (3,313 LOC, Decision 3 = A).
-- **Surrogate-map scope:** `multiEosStep` is a surrogate fixed-point map, not full-network GD.
-- **Unused hypothesis note:** `hQSymm : Q.transpose = Q` is retained verbatim in
+- Zero `Dao.Alignment` consumers.
+- **Unused hypothesis / compatibility debt:** `hQSymm : Q.transpose = Q` is retained verbatim in
   `multiEosDiscreteHypocoerciveContraction` and `multiEosIssStabilityTubeViability` as a
   signature-compatibility hypothesis and is not used in their proofs (documented inline).
 
