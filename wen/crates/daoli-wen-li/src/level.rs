@@ -171,12 +171,12 @@ impl Norm {
     fn is_zero(&self) -> bool {
         self.c == 0 && self.ps.is_empty()
     }
-    fn succ(mut self) -> Self {
-        self.c = self.c.saturating_add(1);
+    fn succ(mut self) -> Result<Self, LiError> {
+        self.c = self.c.checked_add(1).ok_or(LiError::LevelTooDeep)?;
         for k in self.ps.values_mut() {
-            *k = k.saturating_add(1);
+            *k = k.checked_add(1).ok_or(LiError::LevelTooDeep)?;
         }
-        self
+        Ok(self)
     }
     fn max(mut self, o: Self) -> Self {
         self.c = self.c.max(o.c);
@@ -231,7 +231,7 @@ fn eval_branch(l: &Level, pos: &BTreeMap<u16, bool>, fuel: &mut Fuel) -> Result<
             Some(true) => Norm::param(*p, 1),
             None => Norm::param(*p, 0),
         },
-        Level::Succ(a) => eval_branch(a, pos, fuel)?.succ(),
+        Level::Succ(a) => eval_branch(a, pos, fuel)?.succ()?,
         Level::Max(a, b) => eval_branch(a, pos, fuel)?.max(eval_branch(b, pos, fuel)?),
         Level::IMax(a, b) => {
             let vb = eval_branch(b, pos, fuel)?;
@@ -298,4 +298,100 @@ pub fn level_can_be_zero(l: &Level, fuel: &mut Fuel) -> Result<bool, LiError> {
     collect_params(l, &mut set);
     let pos = set.into_iter().map(|p| (p, false)).collect();
     Ok(eval_branch(l, &pos, fuel)?.is_zero())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn test_fuel() -> Fuel {
+        Fuel::new(100_000)
+    }
+
+    fn max_of_params(count: u16) -> Level {
+        let mut acc = Level::Param(0);
+        for p in 1..count {
+            acc = Level::max(acc, Level::Param(p));
+        }
+        acc
+    }
+
+    #[test]
+    fn norm_succ_increments_below_max() {
+        let one = Norm::zero().succ().expect("0 + 1 fits in u64");
+        assert_eq!(one.c, 1);
+        assert!(one.ps.is_empty());
+
+        let n = Norm::param(3, 5).succ().expect("5 + 1 fits in u64");
+        assert_eq!(n.c, 6);
+        assert_eq!(n.ps.get(&3), Some(&6));
+
+        let edge = Norm::param(0, u64::MAX - 1).succ().expect("u64::MAX fits");
+        assert_eq!(edge.c, u64::MAX);
+        assert_eq!(edge.ps.get(&0), Some(&u64::MAX));
+        assert_eq!(edge.succ(), Err(LiError::LevelTooDeep));
+    }
+
+    #[test]
+    fn norm_succ_overflow_fails_closed_on_c_and_ps() {
+        let overflow_c = Norm { c: u64::MAX, ps: BTreeMap::new() };
+        assert_eq!(overflow_c.succ(), Err(LiError::LevelTooDeep));
+
+        // Keep `c < u64::MAX` to verify `ps` entry overflow is checked independently.
+        let mut ps_only = BTreeMap::new();
+        ps_only.insert(2, u64::MAX);
+        let overflow_ps = Norm { c: 0, ps: ps_only };
+        assert_eq!(overflow_ps.succ(), Err(LiError::LevelTooDeep));
+
+        let mut ps_mixed = BTreeMap::new();
+        ps_mixed.insert(0, 1);
+        ps_mixed.insert(1, u64::MAX);
+        let overflow_mixed = Norm { c: 42, ps: ps_mixed };
+        assert_eq!(overflow_mixed.succ(), Err(LiError::LevelTooDeep));
+    }
+
+    #[test]
+    fn level_algebraic_identities() {
+        let mut fuel = test_fuel();
+        let u = Level::Param(0);
+        let v = Level::Param(1);
+
+        assert_eq!(
+            level_eq(&Level::max(u.clone(), v.clone()), &Level::max(v.clone(), u.clone()), &mut fuel),
+            Ok(true)
+        );
+        assert_eq!(level_eq(&Level::imax(u.clone(), Level::Zero), &Level::Zero, &mut fuel), Ok(true));
+        assert_eq!(level_is_always_zero(&Level::imax(u.clone(), Level::Zero), &mut fuel), Ok(true));
+
+        // `imax 0 u = u` (0 when u = 0, u when u ≥ 1); it is NOT identically 0.
+        assert_eq!(level_eq(&Level::imax(Level::Zero, u.clone()), &u, &mut fuel), Ok(true));
+        assert_eq!(level_is_always_zero(&Level::imax(Level::Zero, u.clone()), &mut fuel), Ok(false));
+        assert_eq!(level_eq(&Level::imax(Level::Zero, Level::one()), &Level::one(), &mut fuel), Ok(true));
+
+        assert_eq!(level_leq(&u, &Level::max(u.clone(), v.clone()), &mut fuel), Ok(true));
+        assert_eq!(
+            level_leq(&Level::imax(u.clone(), v.clone()), &Level::max(u.clone(), v.clone()), &mut fuel),
+            Ok(true)
+        );
+        assert_eq!(level_leq(&u, &Level::succ(u.clone()), &mut fuel), Ok(true));
+        assert_eq!(
+            level_eq(
+                &Level::imax(u.clone(), Level::succ(v.clone())),
+                &Level::max(u, Level::succ(v)),
+                &mut fuel
+            ),
+            Ok(true)
+        );
+    }
+
+    #[test]
+    fn too_many_imax_split_params_fails_closed() {
+        let mut fuel = test_fuel();
+        let rhs_33 = max_of_params(33);
+        let l = Level::imax(Level::Zero, rhs_33);
+        assert!(l.depth_within(MAX_LEVEL_DEPTH));
+        assert_eq!(level_leq(&l, &Level::Zero, &mut fuel), Err(LiError::LevelTooDeep));
+        assert_eq!(level_eq(&l, &Level::Zero, &mut fuel), Err(LiError::LevelTooDeep));
+        assert_eq!(level_is_always_zero(&l, &mut fuel), Err(LiError::LevelTooDeep));
+    }
 }
