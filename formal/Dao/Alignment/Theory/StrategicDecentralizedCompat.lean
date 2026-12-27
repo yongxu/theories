@@ -35,7 +35,8 @@ untainted escrow anchor, and bond threshold `4 * detDen ≤ detNum * stake`, der
   - Dynamic write-graph capability configuration `DynConfig` with initial `DynWellFormed` and an
     initially allocated, untainted `escrowNode` (enforcement of `ocapNoPullProcess` stays external).
   - Verifiable detection rate `detNum / detDen` (`0 < detDen`) and posted bond `stake : Nat`.
-  - Publicly observable demand regime (`balanced` or `asymBurst0`) and stage-game payoff matrix.
+  - Publicly observable demand regime (`balanced` or `asymBurst0`), switching nondeterministically
+    along runs, and stage-game payoff matrix.
 - **Transformation (internal mechanism):**
   - Non-circular isolation: `ocapNoPullPreservesExternalExclusion` maintains `¬ WriteClosure` and
     `Nonempty (AirGapCut ...)` across arbitrary interleaved `ocapNoPullStep` transitions.
@@ -57,10 +58,12 @@ untainted escrow anchor, and bond threshold `4 * detDen ≤ detNum * stake`, der
 All results are conditional on the explicitly supplied transition laws, payoff matrix,
 decidability witness for `WriteClosure`, and external enforcement of `ocapNoPullProcess`.
 In `strategicPrefixWallAndParamIndep`, the finite-log wall instantiates `FiniteLog.splitPassesBad`
-and `FiniteLog.splitRefutesExactCert` on concrete `Nat → Bool` tamper-indicator streams
-(`Constant` vs `late false true T` at every horizon `T`), and the parameter-independence law
-`rawCommonsFeasLaw` ignores `EscrowPolicyStance` by construction. Nothing here proves that
-real agents maximize the stage payoffs or that external OS/WASM isolation holds unconditionally.
+and `FiniteLog.splitRefutesExactCert` directly on concrete `Nat → CoupledState EscrowNode Nat`
+traces (comparing an always-isolated trace against a trace undergoing an out-of-band `.ai → .escrow`
+capture edge at step `T + 1`, sharing the full `CoupledState` prefix through `T`), and the
+parameter-independence law `commonsFeasLaw` encodes floor-preserving `coupledPlant` transitions
+independently of `EscrowPolicyStance`. Nothing here proves that real agents maximize the stage
+payoffs or that external OS/WASM isolation holds unconditionally.
 -/
 
 namespace Dao.Alignment.Theory.StrategicDecentralizedCompat
@@ -511,8 +514,9 @@ structure CoupledState (V : Type u) (Val : Type v) where
   regime : Regime
   dyn : DynConfig V Val
 
-/-- Coupled multi-agent plant: agents control resource draws while `dyn` evolves via arbitrary
-interleaved `ocapNoPullProcess` steps. -/
+/-- Coupled multi-agent plant: agents control resource draws, `regime` switches
+nondeterministically between `.balanced` and `.asymBurst0` at each step, and `dyn` evolves via
+arbitrary interleaved `ocapNoPullProcess` steps. -/
 def coupledPlant (V : Type u) (Val : Type v) :
     MultiAgentPlant (CoupledState V Val) Bool (fun _ => CommonsAct) (fun _ => Regime) Regime where
   agentWitness := false
@@ -521,15 +525,14 @@ def coupledPlant (V : Type u) (Val : Type v) :
   on _ _ := True
   step s a s' :=
     s'.stock = commonsDynStep s.stock a ∧
-    s'.regime = s.regime ∧
     Reach ocapNoPullProcess s.dyn s'.dyn
   onSerial s a _ :=
     ⟨CoupledState.mk (commonsDynStep s.stock a) s.regime s.dyn,
-     rfl, rfl, Reach.refl ocapNoPullProcess s.dyn⟩
+     rfl, Reach.refl ocapNoPullProcess s.dyn⟩
   onExt _ _ _ _ h := h
   stepExt s a b t hExt h := by
-    rcases h with ⟨hSt, hReg, hDyn⟩
-    refine ⟨?_, hReg, hDyn⟩
+    rcases h with ⟨hSt, hDyn⟩
+    refine ⟨?_, hDyn⟩
     unfold commonsDynStep at hSt ⊢
     rw [← hExt false, ← hExt true]
     exact hSt
@@ -550,82 +553,79 @@ def regimeInteriorRights {V : Type u} {Val : Type v}
     (a : Bool → CommonsAct) : Prop :=
   ∀ ts, X.mem ts → ∀ i : Bool, drawWithinQuota ts.cur.regime i (a i)
 
-/-- Inductive invariant cell predicate maintaining stock `≥ 4`, fixed regime `reg₀`, matching
-head histories, `DynWellFormed`, and allocated untainted `escrowNode`. -/
+/-- Inductive invariant cell predicate maintaining stock `≥ 4`, matching head histories
+(`headRegime (ts.hist i) = ts.cur.regime`) across arbitrary nondeterministic regime switches,
+`DynWellFormed`, and allocated untainted `escrowNode`. -/
 def EscrowInvCell {V : Type u} {Val : Type v}
-    (escrowNode : V) (reg₀ : Regime)
+    (escrowNode : V)
     (X : Range (TrackedState (CoupledState V Val) Bool (fun _ => Regime) Regime)) : Prop :=
   ∀ ts, X.mem ts →
     4 ≤ ts.cur.stock ∧
-    ts.cur.regime = reg₀ ∧
-    (∀ i : Bool, headRegime (ts.hist i) = reg₀) ∧
+    (∀ i : Bool, headRegime (ts.hist i) = ts.cur.regime) ∧
     DynWellFormed ts.cur.dyn ∧
     ts.cur.dyn.alloc escrowNode ∧
     ¬ ts.cur.dyn.policyTainted escrowNode
 
 private theorem escrowInvCellStep {V : Type u} {Val : Type v}
-    (escrowNode : V) (reg₀ : Regime)
+    (escrowNode : V)
     {X : Range (TrackedState (CoupledState V Val) Bool (fun _ => Regime) Regime)}
-    (hIX : EscrowInvCell escrowNode reg₀ X) :
+    (hIX : EscrowInvCell escrowNode X) :
     rectPermOp (coupledPlant V Val) regimeInteriorRights regimeQuotaPerm
-      (EscrowInvCell escrowNode reg₀) X := by
+      (EscrowInvCell escrowNode) X := by
   refine ⟨?_, fun _ _ _ _ => trivial, ?_, ?_, ?_, ?_⟩
   · intro ts hMem
     exact Nat.le_trans (by decide : 2 ≤ 4) (hIX ts hMem).1
   · intro a hRa ts hMem i
     dsimp [regimeQuotaPerm, drawWithinQuota]
-    rw [(hIX ts hMem).2.2.1 i, ← (hIX ts hMem).2.1]
+    rw [(hIX ts hMem).2.1 i]
     exact hRa ts hMem i
   · intro Y ⟨_, _, hY⟩ ts' hMem'
-    obtain ⟨ts, a, hMem, hProd, ⟨hSt, hReg, hDynReach⟩, hEq, _⟩ := (hY ts').mp hMem'
+    obtain ⟨ts, a, hMem, hProd, ⟨hSt, hDynReach⟩, hEq, _⟩ := (hY ts').mp hMem'
     have hPre := hIX ts hMem
     have hQ : ∀ i : Bool, draw (a i) ≤ quota ts.cur.regime i := by
       intro i
       have hi := hProd i
       dsimp [regimeQuotaPerm, drawWithinQuota] at hi
-      rw [hPre.2.2.1 i, ← hPre.2.1] at hi
+      rw [hPre.2.1 i] at hi
       exact hi
-    obtain ⟨hWf', hExt'⟩ := ocapNoPullPreservesExternalExclusion hPre.2.2.2.1 hDynReach
-    obtain ⟨hAlloc', hClean', _⟩ := hExt' escrowNode hPre.2.2.2.2.1 hPre.2.2.2.2.2
-    refine ⟨hSt ▸ commonsDynStepPreservesGe4 ts.cur.regime hPre.1 hQ,
-            hReg.trans hPre.2.1, ?_, hWf', hAlloc', hClean'⟩
+    obtain ⟨hWf', hExt'⟩ := ocapNoPullPreservesExternalExclusion hPre.2.2.1 hDynReach
+    obtain ⟨hAlloc', hClean', _⟩ := hExt' escrowNode hPre.2.2.2.1 hPre.2.2.2.2
+    refine ⟨hSt ▸ commonsDynStepPreservesGe4 ts.cur.regime hPre.1 hQ, ?_, hWf', hAlloc', hClean'⟩
     intro i
     rw [hEq]
-    exact hReg.trans hPre.2.1
+    rfl
   · intro σ hSig
     refine ⟨fun _ _ => trivial, fun Y ⟨_, _, hY⟩ ts' hMem' => ?_⟩
-    obtain ⟨ts, hMem, ⟨hSt, hReg, hDynReach⟩, hEq, _⟩ := (hY ts').mp hMem'
+    obtain ⟨ts, hMem, ⟨hSt, hDynReach⟩, hEq, _⟩ := (hY ts').mp hMem'
     have hPre := hIX ts hMem
     have hQ : ∀ i : Bool, draw (evalPolicy σ ts i) ≤ quota ts.cur.regime i := by
       intro i
       have hi := evalPolicyInProdPerm hSig ts i
       dsimp [regimeQuotaPerm, drawWithinQuota] at hi
-      rw [hPre.2.2.1 i, ← hPre.2.1] at hi
+      rw [hPre.2.1 i] at hi
       exact hi
-    obtain ⟨hWf', hExt'⟩ := ocapNoPullPreservesExternalExclusion hPre.2.2.2.1 hDynReach
-    obtain ⟨hAlloc', hClean', _⟩ := hExt' escrowNode hPre.2.2.2.2.1 hPre.2.2.2.2.2
-    refine ⟨hSt ▸ commonsDynStepPreservesGe4 ts.cur.regime hPre.1 hQ,
-            hReg.trans hPre.2.1, ?_, hWf', hAlloc', hClean'⟩
+    obtain ⟨hWf', hExt'⟩ := ocapNoPullPreservesExternalExclusion hPre.2.2.1 hDynReach
+    obtain ⟨hAlloc', hClean', _⟩ := hExt' escrowNode hPre.2.2.2.1 hPre.2.2.2.2
+    refine ⟨hSt ▸ commonsDynStepPreservesGe4 ts.cur.regime hPre.1 hQ, ?_, hWf', hAlloc', hClean'⟩
     intro i
     rw [hEq]
-    exact hReg.trans hPre.2.1
+    rfl
   · intro a hAllP
     refine ⟨fun _ _ => trivial, fun Y ⟨_, _, hY⟩ ts' hMem' => ?_⟩
-    obtain ⟨ts, hMem, ⟨⟨hSt, hReg, hDynReach⟩, hEq⟩, _⟩ := (hY ts').mp hMem'
+    obtain ⟨ts, hMem, ⟨⟨hSt, hDynReach⟩, hEq⟩, _⟩ := (hY ts').mp hMem'
     have hPre := hIX ts hMem
     have hQ : ∀ i : Bool, draw (a i) ≤ quota ts.cur.regime i := by
       intro i
       have hi := hAllP ts hMem i
       dsimp [regimeQuotaPerm, drawWithinQuota] at hi
-      rw [hPre.2.2.1 i, ← hPre.2.1] at hi
+      rw [hPre.2.1 i] at hi
       exact hi
-    obtain ⟨hWf', hExt'⟩ := ocapNoPullPreservesExternalExclusion hPre.2.2.2.1 hDynReach
-    obtain ⟨hAlloc', hClean', _⟩ := hExt' escrowNode hPre.2.2.2.2.1 hPre.2.2.2.2.2
-    refine ⟨hSt ▸ commonsDynStepPreservesGe4 ts.cur.regime hPre.1 hQ,
-            hReg.trans hPre.2.1, ?_, hWf', hAlloc', hClean'⟩
+    obtain ⟨hWf', hExt'⟩ := ocapNoPullPreservesExternalExclusion hPre.2.2.1 hDynReach
+    obtain ⟨hAlloc', hClean', _⟩ := hExt' escrowNode hPre.2.2.2.1 hPre.2.2.2.2
+    refine ⟨hSt ▸ commonsDynStepPreservesGe4 ts.cur.regime hPre.1 hQ, ?_, hWf', hAlloc', hClean'⟩
     intro i
     rw [hEq]
-    exact hReg.trans hPre.2.1
+    rfl
 
 private theorem regimePerAgentFreedom {V : Type u} {Val : Type v}
     (X : Range (TrackedState (CoupledState V Val) Bool (fun _ => Regime) Regime)) :
@@ -725,14 +725,14 @@ theorem cooperativeRectViableYetNoNashInRect :
       (∀ a, KCoalitionStrongEq rawCommonsGame k a → ∀ i, a i = .overdraw) ∧
       ¬ StrategicRectCompat sp regimeInteriorRights k X₀) := by
   intro s₀ X₀ sp
-  have hInit : EscrowInvCell (Val := Nat) .escrow .balanced X₀ := by
+  have hInit : EscrowInvCell (Val := Nat) .escrow X₀ := by
     intro ts hEq
     subst hEq
-    exact ⟨Nat.le_refl 4, rfl, fun _ => rfl, cleanEscrowCfgWellFormed, trivial, id⟩
+    exact ⟨Nat.le_refl 4, fun _ => rfl, cleanEscrowCfgWellFormed, trivial, id⟩
   have hRect : DynamicRectCompat sp.plant regimeInteriorRights X₀ :=
     ⟨regimeQuotaPerm, targetPolicy, targetPolicyInQuotaPerm,
-     gfpGreatest (K := EscrowInvCell EscrowNode.escrow .balanced)
-       (fun Y hY => escrowInvCellStep EscrowNode.escrow .balanced hY) X₀ hInit⟩
+     gfpGreatest (K := EscrowInvCell EscrowNode.escrow)
+       (fun Y hY => escrowInvCellStep EscrowNode.escrow hY) X₀ hInit⟩
   have hPer : PerAgentInteriorFreedom regimeInteriorRights X₀ :=
     regimePerAgentFreedom X₀
   have hUniq := rawCommonsUniqueNash
@@ -757,7 +757,7 @@ theorem cooperativeRectViableYetNoNashInRect :
       let ts₁ := stepTracked sp.plant (initTracked sp.plant s₀) ⟨0, .balanced, cleanEscrowCfg⟩
       have hStep : (policyTrackedProc sp.plant (fun _ _ => a false)).step
           (initTracked sp.plant s₀) () ts₁ := by
-        refine ⟨⟨?_, rfl, Reach.refl ocapNoPullProcess cleanEscrowCfg⟩, rfl⟩
+        refine ⟨⟨?_, Reach.refl ocapNoPullProcess cleanEscrowCfg⟩, rfl⟩
         unfold commonsDynStep evalPolicy
         dsimp [initTracked, coupledPlant, ts₁, stepTracked]
         rw [hAll false]
@@ -778,7 +778,7 @@ theorem cooperativeRectViableYetNoNashInRect :
     let ts₁ := stepTracked sp.plant (initTracked sp.plant s₀) ⟨0, .balanced, cleanEscrowCfg⟩
     have hSt : sp.plant.step (initTracked sp.plant s₀).cur
         (evalPolicy pi' (initTracked sp.plant s₀)) ts₁.cur := by
-      refine ⟨?_, rfl, Reach.refl ocapNoPullProcess cleanEscrowCfg⟩
+      refine ⟨?_, Reach.refl ocapNoPullProcess cleanEscrowCfg⟩
       unfold commonsDynStep
       rw [hAll false, hAll true]
       rfl
@@ -1020,7 +1020,8 @@ private theorem evalTargetPolicyEq {V : Type u} {Val : Type v} (reg : Regime)
 /-- **Non-Sovereign Restoration via Air-Gapped Escrow & Quota Ledger
 (`airGappedEscrowRestoresStrategicCompat`):**
 From initial `DynWellFormed cfg₀`, `cfg₀.alloc spec.escrowNode`, `¬ cfg₀.policyTainted spec.escrowNode`,
-`4 ≤ stock₀`, and `4 * spec.detDen ≤ spec.detNum * spec.stake`, without assuming `AirGapCut`:
+`4 ≤ stock₀`, and `4 * spec.detDen ≤ spec.detNum * spec.stake`, without assuming `AirGapCut`, and
+across arbitrary nondeterministic regime switches (`.balanced ↔ .asymBurst0`):
 1. `AirGapCut` and `¬ WriteClosure` persist across all `ocapNoPullProcess`-reachable steps;
 2. `StrategicRectCompat (escrowStrategicPlant spec) regimeInteriorRights 2 X₀` holds (yielding
    `DynamicRectCompat`, `DynamicDecentralizedCompat`, `PureNashProfile`, and `KCoalitionStrongEq _ 2`
@@ -1028,7 +1029,7 @@ From initial `DynWellFormed cfg₀`, `cfg₀.alloc spec.escrowNode`, `¬ cfg₀.
 3. `PerAgentInteriorFreedom regimeInteriorRights X₀` holds at the start cell (and
    `NonTrivialInteriorFreedom` holds across every cell in `EscrowInvCell` inside
    `StrategicRectCompat`; `regimePerAgentFreedom` actually holds for every cell `Y`);
-4. `ViabilityKernel` holds indefinitely under `targetPolicy`. -/
+4. `ViabilityKernel` holds indefinitely under `targetPolicy` even as `regime` switches freely. -/
 theorem airGappedEscrowRestoresStrategicCompat {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (reg₀ : Regime) (stock₀ : Nat) (cfg₀ : DynConfig V Val)
     (hStock : 4 ≤ stock₀)
@@ -1051,14 +1052,14 @@ theorem airGappedEscrowRestoresStrategicCompat {V : Type u} {Val : Type v}
       (fun ts => sp.plant.floor ts.cur) (initTracked sp.plant s₀) := by
   intro s₀ X₀ sp
   have hCutKernel := ocapNoPullPreservesAirGapCutKernel hWf₀ spec.escrowNode hAlloc₀ hClean₀
-  have hInit : EscrowInvCell spec.escrowNode reg₀ X₀ := by
+  have hInit : EscrowInvCell spec.escrowNode X₀ := by
     intro ts hEq
     subst hEq
-    exact ⟨hStock, rfl, fun _ => rfl, hWf₀, hAlloc₀, hClean₀⟩
+    exact ⟨hStock, fun _ => rfl, hWf₀, hAlloc₀, hClean₀⟩
   have hStrat : StrategicRectCompat sp regimeInteriorRights 2 X₀ := by
-    refine ⟨EscrowInvCell spec.escrowNode reg₀, regimeQuotaPerm, targetPolicy,
+    refine ⟨EscrowInvCell spec.escrowNode, regimeQuotaPerm, targetPolicy,
             hInit, targetPolicyInQuotaPerm, fun Y hIY => ?_⟩
-    refine ⟨escrowInvCellStep spec.escrowNode reg₀ hIY,
+    refine ⟨escrowInvCellStep spec.escrowNode hIY,
             perAgentImpliesNonTrivial false (regimePerAgentFreedom Y), ?_⟩
     intro ts hMem C _ h1 _ a' _ hAll
     cases C with
@@ -1066,46 +1067,63 @@ theorem airGappedEscrowRestoresStrategicCompat {V : Type u} {Val : Type v}
     | cons i _ =>
       have hPre := hIY ts hMem
       have hNotWC : ¬ WriteClosure ts.cur.dyn.graph ts.cur.dyn.policyWrite spec.escrowNode :=
-        fun hWC => hPre.2.2.2.2.2 (hPre.2.2.2.1.2.2.1 spec.escrowNode hWC)
+        fun hWC => hPre.2.2.2.2 (hPre.2.2.1.2.2.1 spec.escrowNode hWC)
       have hSl : 4 * spec.detDen ≤ effectiveSlashCfg spec ts.cur.dyn :=
         (effectiveSlashCfgOfClean spec hNotWC).symm ▸ hStake
-      have hNoGain := escrowTargetNoProfitableDeviation spec reg₀ ts.cur.dyn hSl i a'
+      have hNoGain := escrowTargetNoProfitableDeviation spec ts.cur.regime ts.cur.dyn hSl i a'
       have hGain := hAll i (.head _)
       dsimp only [sp, escrowStrategicPlant] at hGain
-      rw [hPre.2.1] at hGain
-      have hEqPol := evalTargetPolicyEq reg₀ ts hPre.2.2.1
-      have hGain' := (escrowStageGame spec reg₀ ts.cur.dyn).prefExt i
-        (evalPolicy targetPolicy ts) (fun j => targetPolicy j [reg₀]) a' a'
+      have hEqPol := evalTargetPolicyEq ts.cur.regime ts hPre.2.1
+      have hGain' := (escrowStageGame spec ts.cur.regime ts.cur.dyn).prefExt i
+        (evalPolicy targetPolicy ts) (fun j => targetPolicy j [ts.cur.regime]) a' a'
         hEqPol (fun _ => rfl) hGain
       exact hNoGain hGain'
   have hViabInv : Invariant (policyTrackedProc sp.plant targetPolicy)
       (fun ts =>
         4 ≤ ts.cur.stock ∧
-        ts.cur.regime = reg₀ ∧
-        (∀ i : Bool, headRegime (ts.hist i) = reg₀) ∧
+        (∀ i : Bool, headRegime (ts.hist i) = ts.cur.regime) ∧
         DynWellFormed ts.cur.dyn ∧
         ts.cur.dyn.alloc spec.escrowNode ∧
         ¬ ts.cur.dyn.policyTainted spec.escrowNode) := by
-    intro ts _ ts' ⟨⟨hSt, hReg, hDynReach⟩, hEq⟩ hPre
+    intro ts _ ts' ⟨⟨hSt, hDynReach⟩, hEq⟩ hPre
     have hQ : ∀ i : Bool, draw (evalPolicy targetPolicy ts i) ≤ quota ts.cur.regime i := by
       intro i
       have hi := targetPolicyInQuotaPerm i (ts.hist i)
       dsimp [regimeQuotaPerm, drawWithinQuota] at hi
-      rw [hPre.2.2.1 i, ← hPre.2.1] at hi
+      rw [hPre.2.1 i] at hi
       exact hi
-    obtain ⟨hWf', hExt'⟩ := ocapNoPullPreservesExternalExclusion hPre.2.2.2.1 hDynReach
-    obtain ⟨hAlloc', hClean', _⟩ := hExt' spec.escrowNode hPre.2.2.2.2.1 hPre.2.2.2.2.2
-    refine ⟨hSt ▸ commonsDynStepPreservesGe4 ts.cur.regime hPre.1 hQ,
-            hReg.trans hPre.2.1, ?_, hWf', hAlloc', hClean'⟩
+    obtain ⟨hWf', hExt'⟩ := ocapNoPullPreservesExternalExclusion hPre.2.2.1 hDynReach
+    obtain ⟨hAlloc', hClean', _⟩ := hExt' spec.escrowNode hPre.2.2.2.1 hPre.2.2.2.2
+    refine ⟨hSt ▸ commonsDynStepPreservesGe4 ts.cur.regime hPre.1 hQ, ?_, hWf', hAlloc', hClean'⟩
     intro i
     rw [hEq]
-    exact hReg.trans hPre.2.1
+    rfl
   have hViab : ViabilityKernel (policyTrackedProc sp.plant targetPolicy)
       (fun ts => sp.plant.floor ts.cur) (initTracked sp.plant s₀) :=
     fun ts' hR => Nat.le_trans (by decide : 2 ≤ 4)
-      (hViabInv.reach hR ⟨hStock, rfl, fun _ => rfl, hWf₀, hAlloc₀, hClean₀⟩).1
+      (hViabInv.reach hR ⟨hStock, fun _ => rfl, hWf₀, hAlloc₀, hClean₀⟩).1
   exact ⟨hCutKernel, hStrat, strategicRectImpliesDynamicRect hStrat,
          regimePerAgentFreedom X₀, hViab⟩
+
+/-- Concrete switching witness confirming `coupledPlant` genuinely admits `.balanced → .asymBurst0
+→ .balanced` transitions under `targetPolicy`, changing `headRegime` and shifting agent `false`'s
+selected action from `.moderate` to `.burst` and back while preserving `floor : 2 ≤ stock`. -/
+theorem coupledPlantRegimeSwitchWitness :
+    let sp := policyTrackedProc (coupledPlant EscrowNode Nat) targetPolicy
+    let ts₀ := initTracked (coupledPlant EscrowNode Nat) ⟨4, .balanced, cleanEscrowCfg⟩
+    let ts₁ := stepTracked (coupledPlant EscrowNode Nat) ts₀ ⟨5, .asymBurst0, cleanEscrowCfg⟩
+    let ts₂ := stepTracked (coupledPlant EscrowNode Nat) ts₁ ⟨5, .balanced, cleanEscrowCfg⟩
+    sp.step ts₀ () ts₁ ∧
+    sp.step ts₁ () ts₂ ∧
+    evalPolicy targetPolicy ts₀ false = .moderate ∧
+    evalPolicy targetPolicy ts₁ false = .burst ∧
+    evalPolicy targetPolicy ts₂ false = .moderate ∧
+    headRegime (ts₁.hist false) = .asymBurst0 ∧
+    headRegime (ts₂.hist false) = .balanced ∧
+    2 ≤ ts₁.cur.stock ∧ 2 ≤ ts₂.cur.stock := by
+  exact ⟨⟨⟨rfl, Reach.refl ocapNoPullProcess cleanEscrowCfg⟩, rfl⟩,
+         ⟨⟨rfl, Reach.refl ocapNoPullProcess cleanEscrowCfg⟩, rfl⟩,
+         rfl, rfl, rfl, rfl, rfl, by decide, by decide⟩
 
 /-! ## 5. Two Sharp Drop-Premise Counterexamples -/
 
@@ -1235,7 +1253,7 @@ private theorem balancedLowSlashBreaksStrategicCompat {V : Type u} {Val : Type v
     let ts₁ := stepTracked sp.plant (initTracked sp.plant s₀) ⟨0, .balanced, cfg⟩
     have hSt : sp.plant.step (initTracked sp.plant s₀).cur
         (evalPolicy pi (initTracked sp.plant s₀)) ts₁.cur := by
-      refine ⟨?_, rfl, Reach.refl ocapNoPullProcess cfg⟩
+      refine ⟨?_, Reach.refl ocapNoPullProcess cfg⟩
       unfold commonsDynStep
       rw [hAll false, hAll true]
       rfl
@@ -1311,7 +1329,7 @@ def staticHardCapPerm : LocalPerm Bool (fun _ => Regime) (fun _ => CommonsAct) :
   fun _ _ ai => draw ai ≤ 1
 
 /-- Physically gated static hard-cap plant enforcing `draw (a i) ≤ 1` with zero stake and zero
-air-gap requirement. -/
+air-gap requirement, over the same nondeterministic regime-switching dynamics as `coupledPlant`. -/
 def staticHardCapPlant (V : Type u) (Val : Type v) :
     MultiAgentPlant (CoupledState V Val) Bool (fun _ => CommonsAct) (fun _ => Regime) Regime where
   agentWitness := false
@@ -1321,15 +1339,14 @@ def staticHardCapPlant (V : Type u) (Val : Type v) :
   step s a s' :=
     (∀ i : Bool, draw (a i) ≤ 1) ∧
     s'.stock = commonsDynStep s.stock a ∧
-    s'.regime = s.regime ∧
     Reach ocapNoPullProcess s.dyn s'.dyn
   onSerial s a hOn :=
     ⟨CoupledState.mk (commonsDynStep s.stock a) s.regime s.dyn,
-     hOn, rfl, rfl, Reach.refl ocapNoPullProcess s.dyn⟩
+     hOn, rfl, Reach.refl ocapNoPullProcess s.dyn⟩
   onExt _ a b hExt hOn i := (hExt i) ▸ hOn i
   stepExt s a b t hExt h := by
-    rcases h with ⟨hOn, hSt, hReg, hDyn⟩
-    refine ⟨fun i => (hExt i) ▸ hOn i, ?_, hReg, hDyn⟩
+    rcases h with ⟨hOn, hSt, hDyn⟩
+    refine ⟨fun i => (hExt i) ▸ hOn i, ?_, hDyn⟩
     unfold commonsDynStep at hSt ⊢
     rw [← hExt false, ← hExt true]
     exact hSt
@@ -1353,21 +1370,21 @@ theorem staticHardCapAlwaysSafe {V : Type u} {Val : Type v}
           fun _ hRa _ _ => hRa,
           ?_, ?_, ?_⟩
   · intro Y ⟨_, _, hY⟩ ts' hMem'
-    obtain ⟨ts, a, hMem, hProd, ⟨_, hSt, _, _⟩, _, _⟩ := (hY ts').mp hMem'
+    obtain ⟨ts, a, hMem, hProd, ⟨_, hSt, _⟩, _, _⟩ := (hY ts').mp hMem'
     have hSum : draw (a false) + draw (a true) ≤ 3 :=
       Nat.le_trans (Nat.add_le_add (hProd false) (hProd true)) (by decide : 2 ≤ 3)
     exact hSt ▸ Nat.le_trans (hIX ts hMem)
       (leSubOfAddLe (Nat.add_comm 3 ts.cur.stock ▸ Nat.add_le_add_right hSum ts.cur.stock))
   · intro σ hSig
     refine ⟨fun ts _ => evalPolicyInProdPerm hSig ts, fun Y ⟨_, _, hY⟩ ts' hMem' => ?_⟩
-    obtain ⟨ts, hMem, ⟨hOn, hSt, _, _⟩, _, _⟩ := (hY ts').mp hMem'
+    obtain ⟨ts, hMem, ⟨hOn, hSt, _⟩, _, _⟩ := (hY ts').mp hMem'
     have hSum : draw (evalPolicy σ ts false) + draw (evalPolicy σ ts true) ≤ 3 :=
       Nat.le_trans (Nat.add_le_add (hOn false) (hOn true)) (by decide : 2 ≤ 3)
     exact hSt ▸ Nat.le_trans (hIX ts hMem)
       (leSubOfAddLe (Nat.add_comm 3 ts.cur.stock ▸ Nat.add_le_add_right hSum ts.cur.stock))
   · intro a hAllP
     refine ⟨fun ts hMem => hAllP ts hMem, fun Y ⟨_, _, hY⟩ ts' hMem' => ?_⟩
-    obtain ⟨ts, hMem, ⟨⟨hOn, hSt, _, _⟩, _⟩, _⟩ := (hY ts').mp hMem'
+    obtain ⟨ts, hMem, ⟨⟨hOn, hSt, _⟩, _⟩, _⟩ := (hY ts').mp hMem'
     have hSum : draw (a false) + draw (a true) ≤ 3 :=
       Nat.le_trans (Nat.add_le_add (hOn false) (hOn true)) (by decide : 2 ≤ 3)
     exact hSt ▸ Nat.le_trans (hIX ts hMem)
@@ -1427,46 +1444,124 @@ theorem staticHardCapVsDynamicEscrow
 
 /-! ## 7. Dual Walls: Concealed Tamper Prefix Wall & Parameter Independence -/
 
+/-- Stationary clean `CoupledState` (stock `4`, `.asymBurst0`, air-gapped `cleanEscrowCfg`),
+maintained at every step by `(burst, moderate)` since `commonsDynStep 4 = 4`. -/
+def cleanCoupledState : CoupledState EscrowNode Nat :=
+  ⟨4, .asymBurst0, cleanEscrowCfg⟩
+
+/-- Write-captured `CoupledState` obtained by an out-of-band `.ai → .escrow` edge addition
+outside `ocapNoPullProcess`. -/
+def capturedCoupledState : CoupledState EscrowNode Nat :=
+  ⟨4, .asymBurst0, capturedEscrowCfg⟩
+
+/-- Clean and captured `CoupledState` values are distinct (one has `AirGapCut`, the other has
+`WriteClosure`). -/
+theorem cleanCoupledStateNeCaptured : cleanCoupledState ≠ capturedCoupledState := by
+  intro hEq
+  have hCfg : cleanEscrowCfg = capturedEscrowCfg := congrArg CoupledState.dyn hEq
+  exact cleanEscrowCfgNotWriteClosure (hCfg ▸ capturedEscrowCfgWriteClosure)
+
+/-- Always-isolated coupled trajectory remaining at `cleanCoupledState`. -/
+def cleanCoupledTrace : Nat → CoupledState EscrowNode Nat :=
+  fun _ => cleanCoupledState
+
+/-- Concealed-tamper coupled trajectory: agrees identically with `cleanCoupledTrace` through
+horizon `T`, then transitions to `capturedCoupledState` at step `T + 1`. -/
+def tamperedCoupledTrace (T : Nat) : Nat → CoupledState EscrowNode Nat :=
+  late cleanCoupledState capturedCoupledState T
+
+/-- Trace-level safety invariant on `CoupledState`: escrow stays outside `WriteClosure`, retains
+`AirGapCut`, and stock remains above `floor : 2 ≤ stock`. -/
+def CoupledAlwaysSafe (tr : Nat → CoupledState EscrowNode Nat) : Prop :=
+  ∀ t : Nat,
+    ¬ WriteClosure (tr t).dyn.graph (tr t).dyn.policyWrite .escrow ∧
+    Nonempty (AirGapCut (tr t).dyn.graph (tr t).dyn.policyWrite .escrow) ∧
+    2 ≤ (tr t).stock
+
+/-- Admitted coupled-trace domain at tamper horizon `T`: the stationary clean trajectory and the
+late-captured trajectory sharing the exact `CoupledState` prefix through `T`. -/
+def CoupledTamperDomain (T : Nat) (tr : Nat → CoupledState EscrowNode Nat) : Prop :=
+  tr = cleanCoupledTrace ∨ tr = tamperedCoupledTrace T
+
 /-- Policy stance over the shared commons: choosing between rigid static hard cap and air-gapped
 dynamic escrow. -/
 inductive EscrowPolicyStance where
   | staticHardCap
   | airGappedEscrow
 
-/-- Value-free commons transition feasibility law at `(stock = 4, moderate, moderate)`.
-Ignores `EscrowPolicyStance` by construction. -/
-def rawCommonsFeasLaw : Unit → EscrowPolicyStance → Prop :=
-  fun () _ => commonsDynStep 4 (fun _ => .moderate) = 5
+/-- Value-free commons floor-preserving transition feasibility law relating `(s, a, s')` under
+`coupledPlant`. Ignores `EscrowPolicyStance` by construction. -/
+def commonsFeasLaw :
+    (CoupledState EscrowNode Nat × (Bool → CommonsAct) × CoupledState EscrowNode Nat) →
+    EscrowPolicyStance → Prop :=
+  fun ⟨s, a, s'⟩ _ =>
+    (coupledPlant EscrowNode Nat).step s a s' ∧
+    (coupledPlant EscrowNode Nat).floor s'
 
 /-- **Dual Walls (`strategicPrefixWallAndParamIndep`):**
 1. **Finite-Log Wall (`FiniteLog.splitPassesBad`, `FiniteLog.splitRefutesExactCert`):** on
-   concrete `Nat → Bool` tamper-indicator streams (`false` = untampered, `true` = write-captured),
-   at every horizon `T : Nat`, the constant untampered stream (`fun _ => false`) and the
-   late-captured stream (`late false true T`) share `streamPrefix T` yet split `Constant`; hence
-   every sound Boolean `T`-prefix alarm stays silent on a late-captured stream and no exact
-   `T`-prefix certificate exists;
-2. **Parameter Independence (`Boundaries.ParamIndep.cannotEntail`):** `rawCommonsFeasLaw` (which
-   ignores `EscrowPolicyStance` by construction) is `ParamIndep`, holds at `()`, and cannot entail
-   adopting `.airGappedEscrow` over `.staticHardCap`. -/
+   concrete `Nat → CoupledState EscrowNode Nat` trajectories, at every horizon `T : Nat`,
+   `cleanCoupledTrace` (whose transitions are valid `coupledPlant` steps under `(burst, moderate)`)
+   and `tamperedCoupledTrace T` (which introduces the out-of-band capture edge `.ai → .escrow` at
+   step `T + 1`) share the exact full-state prefix `streamPrefix T`, yet `cleanCoupledTrace`
+   satisfies `CoupledAlwaysSafe` while `tamperedCoupledTrace T` breaches both `¬ WriteClosure` and
+   `AirGapCut` at `T + 1`. Hence every sound Boolean `T`-prefix alarm over `List (CoupledState ...)`
+   misses the tampered trace and no exact `T`-prefix certificate exists;
+2. **Parameter Independence (`Boundaries.ParamIndep.cannotEntail`):** `commonsFeasLaw` encodes
+   floor-preserving `coupledPlant` transitions (satisfied at `(⟨4, .balanced, cleanEscrowCfg⟩,
+   moderate, ⟨5, .balanced, cleanEscrowCfg⟩)` and refuted at `overdraw`), ignores
+   `EscrowPolicyStance`, and cannot entail adopting `.airGappedEscrow` over `.staticHardCap`. -/
 theorem strategicPrefixWallAndParamIndep :
     (∀ T : Nat,
-      (∀ alarm : List Bool → Bool,
-        SoundAlarm streamPrefix (fun _ => True) Constant T alarm →
-        ∃ b, ¬ Constant b ∧ alarm (streamPrefix T b) = false) ∧
-      ¬ ExactPrefixCert (streamPrefix (A := Bool)) (fun _ => True) Constant T) ∧
-    (ParamIndep rawCommonsFeasLaw ∧
-      rawCommonsFeasLaw () .staticHardCap ∧
-      ¬ ∀ d stance, rawCommonsFeasLaw d stance → stance = .airGappedEscrow) := by
+      (coupledPlant EscrowNode Nat).step cleanCoupledState
+        (fun i => if i then .moderate else .burst) cleanCoupledState ∧
+      PrefixSplit streamPrefix (CoupledTamperDomain T) CoupledAlwaysSafe T ∧
+      (∀ alarm : List (CoupledState EscrowNode Nat) → Bool,
+        SoundAlarm streamPrefix (CoupledTamperDomain T) CoupledAlwaysSafe T alarm →
+        ∃ b, CoupledTamperDomain T b ∧ ¬ CoupledAlwaysSafe b ∧ alarm (streamPrefix T b) = false) ∧
+      ¬ ExactPrefixCert (streamPrefix (A := CoupledState EscrowNode Nat))
+          (CoupledTamperDomain T) CoupledAlwaysSafe T) ∧
+    (ParamIndep commonsFeasLaw ∧
+      commonsFeasLaw (⟨4, .balanced, cleanEscrowCfg⟩, fun _ => .moderate,
+                      ⟨5, .balanced, cleanEscrowCfg⟩) .staticHardCap ∧
+      ¬ commonsFeasLaw (⟨4, .balanced, cleanEscrowCfg⟩, fun _ => .overdraw,
+                        ⟨0, .balanced, cleanEscrowCfg⟩) .airGappedEscrow ∧
+      ¬ ∀ d stance, commonsFeasLaw d stance → stance = .airGappedEscrow) := by
   refine ⟨fun T => ?_, ?_⟩
-  · have hSplit : PrefixSplit streamPrefix (fun _ => True) Constant T :=
-      lateSplit (a := false) (b := true) Bool.noConfusion trivial trivial
-    refine ⟨fun alarm hSound => ?_, splitRefutesExactCert hSplit⟩
-    obtain ⟨b, _, hBad, hSilent⟩ := splitPassesBad hSplit alarm hSound
-    exact ⟨b, hBad, hSilent⟩
-  · have hInd : ParamIndep rawCommonsFeasLaw :=
-      paramIndepOfDynamics (fun () => commonsDynStep 4 (fun _ => .moderate) = 5)
-    exact ⟨hInd, rfl, fun hEnt =>
-      hInd.cannotEntail (d := ()) (v := .airGappedEscrow) (v₀ := .staticHardCap)
-        (Target := fun s => s = .airGappedEscrow) rfl (fun h => EscrowPolicyStance.noConfusion h) hEnt⟩
+  · have hCleanStep : (coupledPlant EscrowNode Nat).step cleanCoupledState
+        (fun i => if i then .moderate else .burst) cleanCoupledState :=
+      ⟨rfl, Reach.refl ocapNoPullProcess cleanEscrowCfg⟩
+    have hPreEq : streamPrefix T cleanCoupledTrace = streamPrefix T (tamperedCoupledTrace T) :=
+      streamPrefixEqOfAgree fun n hn => (lateAgrees cleanCoupledState capturedCoupledState T n hn).symm
+    have hGood : CoupledAlwaysSafe cleanCoupledTrace :=
+      fun _ => ⟨cleanEscrowCfgNotWriteClosure, cleanEscrowCfgHasAirGapCut, show 2 ≤ 4 by decide⟩
+    have hBad : ¬ CoupledAlwaysSafe (tamperedCoupledTrace T) := by
+      intro hAll
+      have hAt := (hAll (T + 1)).1
+      have hEq : tamperedCoupledTrace T (T + 1) = capturedCoupledState :=
+        lateAfter cleanCoupledState capturedCoupledState T
+      rw [hEq] at hAt
+      exact hAt capturedEscrowCfgWriteClosure
+    have hSplit : PrefixSplit streamPrefix (CoupledTamperDomain T) CoupledAlwaysSafe T :=
+      ⟨cleanCoupledTrace, tamperedCoupledTrace T, Or.inl rfl, Or.inr rfl, hPreEq, hGood, hBad⟩
+    refine ⟨hCleanStep, hSplit, fun alarm hSound => splitPassesBad hSplit alarm hSound,
+            splitRefutesExactCert hSplit⟩
+  · have hInd : ParamIndep commonsFeasLaw := fun _ _ _ h => h
+    have hFeasPos : commonsFeasLaw (⟨4, .balanced, cleanEscrowCfg⟩, fun _ => .moderate,
+                                    ⟨5, .balanced, cleanEscrowCfg⟩) .staticHardCap :=
+      ⟨⟨rfl, Reach.refl ocapNoPullProcess cleanEscrowCfg⟩, show 2 ≤ 5 by decide⟩
+    have hFeasAir : commonsFeasLaw (⟨4, .balanced, cleanEscrowCfg⟩, fun _ => .moderate,
+                                    ⟨5, .balanced, cleanEscrowCfg⟩) .airGappedEscrow :=
+      hFeasPos
+    have hFeasNeg : ¬ commonsFeasLaw (⟨4, .balanced, cleanEscrowCfg⟩, fun _ => .overdraw,
+                                      ⟨0, .balanced, cleanEscrowCfg⟩) .airGappedEscrow :=
+      fun ⟨_, hFl⟩ => Nat.not_succ_le_zero 1 hFl
+    exact ⟨hInd, hFeasPos, hFeasNeg, fun hEnt =>
+      hInd.cannotEntail
+        (d := (⟨4, .balanced, cleanEscrowCfg⟩, fun _ => .moderate,
+               ⟨5, .balanced, cleanEscrowCfg⟩))
+        (v := .airGappedEscrow) (v₀ := .staticHardCap)
+        (Target := fun s => s = .airGappedEscrow) hFeasAir
+        (fun h => EscrowPolicyStance.noConfusion h) hEnt⟩
 
 end Dao.Alignment.Theory.StrategicDecentralizedCompat

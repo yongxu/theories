@@ -200,6 +200,9 @@ on the genuinely world-coupled trajectory `worldCoupledTraj`:
    effective sensory drives differ at `t₀` by at least `ε > 0` on some coordinate `i`, the
    trajectories diverge at `t₀ + 1` by exactly the drive gap (hence `≥ ε`), separating both the
    states and their prefixes, with a concrete Boolean observer separating `w₁` from `w₂`.
+   Note this part captures immediate 1-step forcing pass-through; for multi-step dynamical
+   amplification of a small initial impulse past a macroscopic threshold `ε = 1` via exact
+   nonlinear dynamics, see `worldCoupledImpulseAmplificationWitness` below.
 2. **(Decoupled worlds):** whenever `∀ t, env wGood t = env wBad t` and `modelPrefix` merges
    healthy `wGood` with unmodeled-breach `wBad`:
    - by induction on `t`, `worldCoupledTraj` stays identical for all `t` and the full prefixes agree
@@ -998,21 +1001,21 @@ theorem bipartitionTracesToInitialOrdering
 
 /-- **Normative Underdetermination (`worldCoupledGenesisParamIndep`):**
 the coupled world-interactive and partition-free `Equiv.Perm (Fin 4)`-equivariant dynamics are
-purely descriptive and parameter-independent (`Dao.Core.Kernel.Boundaries.ParamIndep`). Invoking
-`ParamIndep.cannotEntail`, no parameter-independent dynamical law satisfied by our concrete
-world-coupled + arbitrary-bipartition witness can entail any normative governance target `Target`
-that admits a rival valuation `v₀` (`¬ Target v₀`). -/
+purely descriptive and parameter-independent (`Dao.Core.Kernel.Boundaries.ParamIndep`). Here
+`GenesisLaw` genuinely constrains both components of `p : (ℕ → WorldCoupledState) × (ℕ → FullPermState)`:
+`p.1` must exhibit macroscopic weight separation `(1 : ℝ) ≤ |(p.1 t).weights 0 - (p.1 t).weights 1|`
+at some step `t`, and `p.2` must condense onto some balanced bipartition `B : Finset (Fin 4)`
+(`B.card = 2`) with `conductance (p.2 t).kernel B → 0`. Invoking `ParamIndep.cannotEntail`, no
+parameter-independent dynamical law satisfied by this concrete world-coupled + bipartition-condensing
+witness can entail any normative governance target `Target` admitting a rival valuation `v₀`
+(`¬ Target v₀`). -/
 theorem worldCoupledGenesisParamIndep {Eval : Type*} {Target : Eval → Prop}
     (vYes vNo : Eval) (hYes : Target vYes) (hNo : ¬ Target vNo) :
     let DynCarrier := (ℕ → WorldCoupledState) × (ℕ → FullPermState)
     let GenesisLaw : DynCarrier → Eval → Prop := fun p _ =>
       (∃ t : ℕ, (1 : ℝ) ≤ |(p.1 t).weights 0 - (p.1 t).weights 1|) ∧
-      (∀ B : Finset (Fin 4), B.card = 2 →
-        Filter.Tendsto
-          (fun t => conductance
-            (fullPermEquivFlow (1 / 2) (1 / 4) 1 1
-              { act := bipartitionVec B ![1 / 10, -(1 / 10)], kernel := uniformKernel } t).kernel B)
-          Filter.atTop (nhds 0))
+      (∃ B : Finset (Fin 4), B.card = 2 ∧
+        Filter.Tendsto (fun t => conductance (p.2 t).kernel B) Filter.atTop (nhds 0))
     ParamIndep GenesisLaw ∧
     (∃ d : DynCarrier, GenesisLaw d vYes) ∧
     (¬ ∀ d' v', GenesisLaw d' v' → Target v') ∧
@@ -1025,12 +1028,8 @@ theorem worldCoupledGenesisParamIndep {Eval : Type*} {Target : Eval → Prop}
   let DynCarrier := (ℕ → WorldCoupledState) × (ℕ → FullPermState)
   let GenesisLaw : DynCarrier → Eval → Prop := fun p _ =>
     (∃ t : ℕ, (1 : ℝ) ≤ |(p.1 t).weights 0 - (p.1 t).weights 1|) ∧
-    (∀ B : Finset (Fin 4), B.card = 2 →
-      Filter.Tendsto
-        (fun t => conductance
-          (fullPermEquivFlow (1 / 2) (1 / 4) 1 1
-            { act := bipartitionVec B ![1 / 10, -(1 / 10)], kernel := uniformKernel } t).kernel B)
-        Filter.atTop (nhds 0))
+    (∃ B : Finset (Fin 4), B.card = 2 ∧
+      Filter.Tendsto (fun t => conductance (p.2 t).kernel B) Filter.atTop (nhds 0))
   have hInd : ParamIndep GenesisLaw := paramIndepOfDynamics _
   let actOf : (Fin 2 → ℝ) → (Fin 4 → ℝ) := fun _ _ => 0
   let st₀ : WorldCoupledState := { weights := fun _ => 0, kernel := uniformKernel }
@@ -1038,19 +1037,18 @@ theorem worldCoupledGenesisParamIndep {Eval : Type*} {Target : Eval → Prop}
     if w && decide (t = 0) then { forcing := ![1 / 10, -(1 / 10)], coupling := 1 }
     else zeroSensoryEnv
   let wImp : Fin 2 → ℝ := ![1 / 10, -(1 / 10)]
+  let B₀ : Finset (Fin 4) := {0, 1}
   let dWit : DynCarrier :=
     (worldCoupledTraj (1 / 2) (1 / 4) 1 1 actOf st₀ env true,
-     fullPermEquivFlow (1 / 2) (1 / 4) 1 1 { act := fun _ => 0, kernel := uniformKernel })
+     fullPermEquivFlow (1 / 2) (1 / 4) 1 1
+       { act := bipartitionVec B₀ wImp, kernel := uniformKernel })
   have hPart1 := worldCoupledImpulseAmplificationWitness
   have hHold1 : ∃ t : ℕ, (1 : ℝ) ≤ |(dWit.1 t).weights 0 - (dWit.1 t).weights 1| :=
     ⟨1 + nlEscapeSteps (1 / 2) (1 / 4) 1 |nlHalfDiff wImp|, (hPart1.2 _ (le_refl _)).1⟩
-  have hHold2 : ∀ B : Finset (Fin 4), B.card = 2 →
-      Filter.Tendsto
-        (fun t => conductance
-          (fullPermEquivFlow (1 / 2) (1 / 4) 1 1
-            { act := bipartitionVec B wImp, kernel := uniformKernel } t).kernel B)
-        Filter.atTop (nhds 0) := by
-    intro B hB
+  have hB0 : B₀.card = 2 := by decide
+  have hHold2 : ∃ B : Finset (Fin 4), B.card = 2 ∧
+      Filter.Tendsto (fun t => conductance (dWit.2 t).kernel B) Filter.atTop (nhds 0) := by
+    refine ⟨B₀, hB0, ?_⟩
     have hIntraPos : ∀ S : Finset (Fin 4), S.card = 2 → 0 < intraVol uniformKernel S := by
       intro S hS
       unfold intraVol uniformKernel
@@ -1061,8 +1059,8 @@ theorem worldCoupledGenesisParamIndep {Eval : Type*} {Target : Eval → Prop}
     have hBasin : nlMean wImp ^ 2 + nlHalfDiff wImp ^ 2 ≤ 1 - (1 / 2 : ℝ) := by
       norm_num [wImp, nlMean, nlHalfDiff]
     have hPriv : wImp 0 ≠ wImp 1 := by norm_num [wImp]
-    exact (arbitraryBalancedBipartitionCondenses hB uniformKernelSymm uniformKernelNonneg
-      (hIntraPos B hB) (hIntraPos Bᶜ (balancedComplCard hB))
+    exact (arbitraryBalancedBipartitionCondenses hB0 uniformKernelSymm uniformKernelNonneg
+      (hIntraPos B₀ hB0) (hIntraPos B₀ᶜ (balancedComplCard hB0))
       (by norm_num : (0 : ℝ) < 1) (by norm_num : (0 : ℝ) < 1)
       (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 / 2 : ℝ) < 1)
       (by norm_num : (0 : ℝ) < 1 / 4) (by norm_num : (1 / 4 : ℝ) ≤ 1 / 4)

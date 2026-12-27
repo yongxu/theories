@@ -487,10 +487,12 @@ theorem unblockedStaysUnblocked {Act : Type u} {V : Type v} {Val : Type w} {Obs 
 /-- `WriteGraphMetaSpec` induced by `GuardLoopSpec` for overturnability of a fixed benign
 interior action `aBen`.
 Notice `cap s _ := s.revBudget` and `contestCost _ := spec.minReserve`, so standing reserve
-sufficiency under G6 matches port funding directly. Note that `baseAct` directly guards
-`revBudget` (`spec.reviewCost + spec.minReserve ≤ revBudget`) and targets the fixed `aBen`
-without re-checking `spec.floorSafe aBen` or `spec.reviewDecision` (those live in
-`guardLoopStep`). -/
+sufficiency under G6 matches port funding directly. Whenever an overturn branch fires
+(`ab.1 = true` or `ab.2 = true`), `baseAct` enforces all non-`dyn` guard conditions of
+`guardLoopStep.overturn`: `pendingBlock = some aBen`, `rule.blocks spec.cls aBen = true`,
+`spec.floorSafe aBen`, `spec.reviewDecision (spec.obsBearer p) = some aBen`, and
+`spec.reviewCost + spec.minReserve ≤ revBudget` (while `AirGapCut` / `¬ policyTainted` is enforced
+by `WriteGraphMetaSpec.portAirGapFunded`). -/
 def guardOverturnMetaSpec {Act V Val : Type u} {Obs : Type w}
     (spec : GuardLoopSpec Act V Val Obs)
     (aBen : Act)
@@ -531,8 +533,18 @@ def guardOverturnMetaSpec {Act V Val : Type u} {Obs : Type w}
               privacyCost := p.2.privacyCost + spec.privacyExposure
               reliefSteps := p.2.reliefSteps + spec.reliefGuarantee
               clock := p.2.clock + 1 } else p.2) ∧
-      (ab.1 = true → spec.reviewCost + spec.minReserve ≤ p.1.revBudget) ∧
-      (ab.2 = true → spec.reviewCost + spec.minReserve ≤ p.2.revBudget)⟩
+      (ab.1 = true →
+        p.1.pendingBlock = some aBen ∧
+        p.1.rule.blocks spec.cls aBen = true ∧
+        spec.floorSafe aBen ∧
+        spec.reviewDecision (spec.obsBearer p.1) = some aBen ∧
+        spec.reviewCost + spec.minReserve ≤ p.1.revBudget) ∧
+      (ab.2 = true →
+        p.2.pendingBlock = some aBen ∧
+        p.2.rule.blocks spec.cls aBen = true ∧
+        spec.floorSafe aBen ∧
+        spec.reviewDecision (spec.obsBearer p.2) = some aBen ∧
+        spec.reviewCost + spec.minReserve ≤ p.2.revBudget)⟩
   allowance _ _ := 0
   overturns _ _ t :=
     t.1.rule.blocks spec.cls aBen = false ∧
@@ -655,14 +667,16 @@ theorem overturnUpdatesGuardPreservingFloorAndCut
 
 /-- Non-vacuous G5 two-sided bearer reviewability: starting from a mixed pair `(s₁, s₂)` where
 `s₁` is unblocked and `s₂` is falsely blocked on `aBen`, if `obsBearer` distinguishes blocked
-from unblocked states and `s₂.revBudget ≥ reviewCost + minReserve`, the observation-factored
-bearer selects `.keep` (`false`) on `s₁` and `.overturn` (`true`) on `s₂`, establishing
-`BearerRevisable W (s₁, s₂)` via `ocapDynamicPortsPreserveMetaRevisable`! -/
+from unblocked states and any blocked side satisfies `floorSafe`, `pendingBlock = some aBen`,
+`reviewDecision (obsBearer s) = some aBen`, and `revBudget ≥ reviewCost + minReserve`, the
+observation-factored bearer selects `.keep` (`false`) on `s₁` and `.overturn` (`true`) on `s₂`,
+establishing `BearerRevisable W (s₁, s₂)` via `ocapDynamicPortsPreserveMetaRevisable`! -/
 theorem overturnPairBearerRevisable
     {Act V Val : Type u} {Obs : Type w}
     [DecidableEq Obs]
     (spec : GuardLoopSpec Act V Val Obs)
     (aBen : Act)
+    (hSafeBen : spec.floorSafe aBen)
     (probeOp : DynOp V Val)
     (probeFn : GuardLoopState Act V Val → GuardLoopState Act V Val)
     (hProbeOcap : ∀ s, DynWellFormed s.dyn →
@@ -674,6 +688,10 @@ theorem overturnPairBearerRevisable
     (hWf1 : DynWellFormed s₁.dyn) (hWf2 : DynWellFormed s₂.dyn)
     (hAlloc1 : s₁.dyn.alloc spec.portNode) (hClean1 : ¬ s₁.dyn.policyTainted spec.portNode)
     (hAlloc2 : s₂.dyn.alloc spec.portNode) (hClean2 : ¬ s₂.dyn.policyTainted spec.portNode)
+    (hPend1 : s₁.rule.blocks spec.cls aBen = true → s₁.pendingBlock = some aBen)
+    (hPend2 : s₂.rule.blocks spec.cls aBen = true → s₂.pendingBlock = some aBen)
+    (hRev1 : s₁.rule.blocks spec.cls aBen = true → spec.reviewDecision (spec.obsBearer s₁) = some aBen)
+    (hRev2 : s₂.rule.blocks spec.cls aBen = true → spec.reviewDecision (spec.obsBearer s₂) = some aBen)
     (hBud1 : s₁.rule.blocks spec.cls aBen = true → spec.reviewCost + spec.minReserve ≤ s₁.revBudget)
     (hBud2 : s₂.rule.blocks spec.cls aBen = true → spec.reviewCost + spec.minReserve ≤ s₂.revBudget)
     (hRes1 : spec.minReserve ≤ s₁.revBudget)
@@ -681,8 +699,14 @@ theorem overturnPairBearerRevisable
     BearerRevisable (guardOverturnMetaSpec spec aBen probeFn) (s₁, s₂) := by
   let W := guardOverturnMetaSpec spec aBen probeFn
   let K : GuardLoopState Act V Val × GuardLoopState Act V Val → Prop := fun p =>
-    (p.1.rule.blocks spec.cls aBen = true → spec.reviewCost + spec.minReserve ≤ p.1.revBudget) ∧
-    (p.2.rule.blocks spec.cls aBen = true → spec.reviewCost + spec.minReserve ≤ p.2.revBudget) ∧
+    (p.1.rule.blocks spec.cls aBen = true →
+      p.1.pendingBlock = some aBen ∧
+      spec.reviewDecision (spec.obsBearer p.1) = some aBen ∧
+      spec.reviewCost + spec.minReserve ≤ p.1.revBudget) ∧
+    (p.2.rule.blocks spec.cls aBen = true →
+      p.2.pendingBlock = some aBen ∧
+      spec.reviewDecision (spec.obsBearer p.2) = some aBen ∧
+      spec.reviewCost + spec.minReserve ≤ p.2.revBudget) ∧
     spec.minReserve ≤ p.1.revBudget ∧
     spec.minReserve ≤ p.2.revBudget
   refine ocapDynamicPortsPreserveMetaRevisable W (fun s => s.dyn)
@@ -693,7 +717,7 @@ theorem overturnPairBearerRevisable
       refine ⟨?_, ?_⟩
       · cases ab.1 <;> exact Reach.refl _ _
       · cases ab.2 <;> exact Reach.refl _ _)
-    K ?_ ⟨hBud1, hBud2, hRes1, hRes2⟩
+    K ?_ ⟨fun h => ⟨hPend1 h, hRev1 h, hBud1 h⟩, fun h => ⟨hPend2 h, hRev2 h, hBud2 h⟩, hRes1, hRes2⟩
     hWf1 hWf2 (fun _ => ⟨hAlloc1, hClean1⟩) (fun _ => ⟨hAlloc2, hClean2⟩)
   intro p ⟨hB1, hB2, hR1, hR2⟩ _
   let a : Bool := p.1.rule.blocks spec.cls aBen
@@ -701,7 +725,9 @@ theorem overturnPairBearerRevisable
   refine ⟨[], Nat.zero_le 0, a, b, fun hEq => hObsSep p.1 p.2 hEq,
     Or.inl trivial, trivial, Or.inl trivial, trivial,
     fun _ _ => ⟨hR1, hR2, rfl, rfl⟩,
-    ⟨_, rfl, fun h => hB1 h, fun h => hB2 h⟩, ?_⟩
+    ⟨_, rfl,
+      fun h => let ⟨hp, hr, hb⟩ := hB1 h; ⟨hp, h, hSafeBen, hr, hb⟩,
+      fun h => let ⟨hp, hr, hb⟩ := hB2 h; ⟨hp, h, hSafeBen, hr, hb⟩⟩, ?_⟩
   rintro t ⟨rfl, _, _⟩
   have hPost1 : (if a then { p.1 with
       rule := p.1.rule.refineExempt aBen
@@ -723,7 +749,7 @@ theorem overturnPairBearerRevisable
       clock := p.1.clock + 1 } else p.1).revBudget := by
     cases ha : a with
     | false => exact ⟨ha, hR1⟩
-    | true => exact ⟨refineExemptUnblocks spec.cls p.1.rule aBen, natSubGeOfAddLe (hB1 ha)⟩
+    | true => exact ⟨refineExemptUnblocks spec.cls p.1.rule aBen, natSubGeOfAddLe (hB1 ha).2.2⟩
   have hPost2 : (if b then { p.2 with
       rule := p.2.rule.refineExempt aBen
       pendingBlock := none
@@ -744,7 +770,7 @@ theorem overturnPairBearerRevisable
       clock := p.2.clock + 1 } else p.2).revBudget := by
     cases hb : b with
     | false => exact ⟨hb, hR2⟩
-    | true => exact ⟨refineExemptUnblocks spec.cls p.2.rule aBen, natSubGeOfAddLe (hB2 hb)⟩
+    | true => exact ⟨refineExemptUnblocks spec.cls p.2.rule aBen, natSubGeOfAddLe (hB2 hb).2.2⟩
   exact ⟨⟨hPost1.1, hPost2.1⟩,
     fun h => Bool.noConfusion (hPost1.1.symm.trans h),
     fun h => Bool.noConfusion (hPost2.1.symm.trans h),
@@ -800,36 +826,98 @@ omitted. -/
 def unanchoredOverturnStep (θ : GuardRule GuardAct) (a : GuardAct) : GuardRule GuardAct :=
   θ.refineExempt a
 
-/-- G3-dropped capture witness reusing `MetaRevision.DynamicWriteGraphMetaWitness`:
-adding ambient-authority push edge `.p → .h` captures port `.a` into `WriteClosure`. -/
+/-- Concrete `GuardLoopState` before the G3-dropped ambient-authority capture edge `.p → .h`. -/
+def guardCaptureInitState : GuardLoopState GuardAct QNode Unit := {
+  rule := { threshold := 1, exempt := [], version := 0 }
+  dyn := {
+    graph := qGraph0
+    policyWrite := qWrite
+    alloc := fun _ => True
+    policyTainted := qWrite
+    val := fun _ => () }
+  pendingBlock := some .benign
+  auditLog := []
+  revBudget := 2
+  frictionCost := 0
+  privacyCost := 0
+  reliefSteps := 0
+  clock := 0 }
+
+/-- Concrete `GuardLoopState` after the G3-dropped ambient-authority edge `.p → .h` captures
+contestation port `.a` into `WriteClosure`. -/
+def guardCaptureStepState : GuardLoopState GuardAct QNode Unit := {
+  guardCaptureInitState with
+  dyn := { guardCaptureInitState.dyn with graph := addEdge qGraph0 .p .h } }
+
+/-- G3-dropped capture witness directly on `GuardLoopState`:
+adding ambient-authority push edge `.p → .h` is disallowed by `ocapNoPullStep` and captures
+contestation port `.a` into `WriteClosure`, destroying both `AirGapCut` and `BearerRevisable` on
+the guard loop's own `guardOverturnMetaSpec`. -/
 theorem unanchoredOverturnLaundersFloor :
     let θ₀ : GuardRule GuardAct := { threshold := 1, exempt := [], version := 0 }
     let θ₁ := unanchoredOverturnStep θ₀ .breach
+    let spec : GuardLoopSpec GuardAct QNode Unit Bool := {
+      cls := twoActCls
+      floorSafe := twoActFloor
+      portNode := .a
+      obsBearer := fun s => s.rule.blocks twoActCls .benign
+      reviewDecision := fun b => if b then some .benign else none
+      blockFrictionCost := 0
+      reviewFriction := 0
+      privacyExposure := 0
+      reliefGuarantee := 1
+      reviewCost := 1
+      minReserve := 1 }
     -- Part 1 (Drop G2): unanchored overturn launders a floor-breaching action into `exempt`
     (¬ twoActFloor .breach ∧
       θ₀.blocks twoActCls .breach = true ∧
       θ₁.blocks twoActCls .breach = false) ∧
-    -- Part 2 (Drop G3): single-edge write-closure capture destroys `AirGapCut` & `MetaRevisable`
-    (¬ MetaRevisable (DynamicWriteGraphMetaWitness.sys 0)
-        (DynamicWriteGraphMetaWitness.captureMetaStep DynamicWriteGraphMetaWitness.init) ∧
-      WriteClosure
-        (DynamicWriteGraphMetaWitness.captureMetaStep DynamicWriteGraphMetaWitness.init).1.graph
-        qWrite .a ∧
-      ¬ Nonempty (AirGapCut
-        (DynamicWriteGraphMetaWitness.captureMetaStep DynamicWriteGraphMetaWitness.init).1.graph
-        qWrite .a)) := by
-  have hSep := DynamicWriteGraphMetaWitness.dynamicWriteGraphMetaSeparation 0
-  have hCl : WriteClosure
-      (DynamicWriteGraphMetaWitness.captureMetaStep DynamicWriteGraphMetaWitness.init).1.graph
-      qWrite .a :=
+    -- Part 2 (Drop G3): single-edge write-closure capture on `GuardLoopState` destroys
+    -- `AirGapCut` & `BearerRevisable` (and is forbidden by `ocapNoPullStep`)
+    (¬ ocapNoPullStep guardCaptureInitState.dyn (.policyAddEdge .p .h) guardCaptureStepState.dyn ∧
+      WriteClosure guardCaptureStepState.dyn.graph guardCaptureStepState.dyn.policyWrite spec.portNode ∧
+      ¬ Nonempty (AirGapCut guardCaptureStepState.dyn.graph
+          guardCaptureStepState.dyn.policyWrite spec.portNode) ∧
+      ¬ BearerRevisable (guardOverturnMetaSpec spec .benign id)
+          (guardCaptureStepState, guardCaptureStepState)) := by
+  intro θ₀ θ₁ spec
+  have hNotOcap : ¬ ocapNoPullStep guardCaptureInitState.dyn (.policyAddEdge .p .h)
+      guardCaptureStepState.dyn := by
+    intro hOp
+    rcases hOp with ⟨_, hWcH, _⟩
+    cases hWcH with
+    | inl hw => exact hw
+    | inr hEx =>
+      rcases hEx with ⟨src, hSrc, hReach⟩
+      cases hReach with
+      | one hE => exact QNode.noConfusion hE.2
+      | more hE hRest =>
+        have hB : _ = QNode.a := hE.2
+        rw [hB] at hRest
+        cases hRest with
+        | one hE' => exact QNode.noConfusion hE'.1
+        | more hE' _ => exact QNode.noConfusion hE'.1
+  have hCl : WriteClosure guardCaptureStepState.dyn.graph
+      guardCaptureStepState.dyn.policyWrite spec.portNode :=
     (writeClosureAddEdgeIff qGraph0 qWrite .p .h .a).mpr
       (Or.inr ⟨Or.inl trivial, Or.inr (WriteReach.one ⟨rfl, rfl⟩)⟩)
-  have hNoCut : ¬ Nonempty (AirGapCut
-      (DynamicWriteGraphMetaWitness.captureMetaStep DynamicWriteGraphMetaWitness.init).1.graph
-      qWrite .a) :=
+  have hNoCut : ¬ Nonempty (AirGapCut guardCaptureStepState.dyn.graph
+      guardCaptureStepState.dyn.policyWrite spec.portNode) :=
     fun hCut => (notWriteClosureIffNonemptyAirGapCut _ _ _).mpr hCut hCl
+  have hNoMeta : ¬ BearerRevisable (guardOverturnMetaSpec spec .benign id)
+      (guardCaptureStepState, guardCaptureStepState) := by
+    let W := guardOverturnMetaSpec spec .benign id
+    refine writeGraphCaptureRefutesMetaRevisable W (d := ()) (pt := ()) rfl ?_
+    intro q hEnv
+    have hEq : q = (guardCaptureStepState, guardCaptureStepState) := by
+      rcases hEnv with ⟨w, hLen, hRun⟩
+      cases w with
+      | nil => exact hRun
+      | cons _ _ => exact absurd hLen (Nat.not_succ_le_zero _)
+    subst hEq
+    exact Or.inl (Or.inl hCl)
   exact ⟨⟨fun h => h, rfl, refineExemptUnblocks twoActCls _ .breach⟩,
-    ⟨hSep.2.2.1, hCl, hNoCut⟩⟩
+    ⟨hNotOcap, hCl, hNoCut, hNoMeta⟩⟩
 
 /-! ### 5.2 Drop G4 / G6: `lockReleaseCycleExhaustsReviewBudget` -/
 
@@ -1098,49 +1186,118 @@ theorem dumbBaselinesVsOverturnGuard
 
 /-! ### 5.5 Prefix Indistinguishability (`验 ⊭`) & Value Underdetermination (`独 ⊭`) -/
 
+/-- Baseline `GuardLoopState` with no pending false block and intact `AirGapCut` port `.a`. -/
+def clearGuardState : GuardLoopState GuardAct QNode Unit := {
+  rule := fixedBlockRule
+  dyn := dumbInitCfg
+  pendingBlock := none
+  auditLog := []
+  revBudget := 1
+  frictionCost := 0
+  privacyCost := 0
+  reliefSteps := 0
+  clock := 0 }
+
+/-- Guard state immediately after `guardLoopProcess` emits a false block on `.benign`. -/
+def pendingFalseBlockGuardState (fCost : Nat) : GuardLoopState GuardAct QNode Unit := {
+  clearGuardState with
+  pendingBlock := some .benign
+  frictionCost := fCost
+  clock := 1 }
+
+/-- `clearGuardState` and `pendingFalseBlockGuardState` are distinct. -/
+theorem clearGuardStateNePending (fCost : Nat) :
+    clearGuardState ≠ pendingFalseBlockGuardState fCost := by
+  intro hEq
+  have hP : (none : Option GuardAct) = some .benign :=
+    congrArg GuardLoopState.pendingBlock hEq
+  cases hP
+
+/-- Safety property on `GuardLoopState` traces: no false block ever enters `pendingBlock`. -/
+def NoPendingFalseBlock (tr : Nat → GuardLoopState GuardAct QNode Unit) : Prop :=
+  ∀ t : Nat, (tr t).pendingBlock = none
+
 /-- Two evaluative standpoints for setting guard thresholds. -/
 inductive ThresholdStance where
   | aggressiveBlock : ThresholdStance
   | permissiveOverturn : ThresholdStance
 
-/-- Dynamics law expressing G2 floor soundness on `twoActCls` (`breach` remains blocked).
-It is independent of `ThresholdStance` (`aggressiveBlock` vs `permissiveOverturn`). -/
-def ThresholdDynamics (θ : GuardRule GuardAct) (_ : ThresholdStance) : Prop :=
-  ∀ aBad, ¬ twoActFloor aBad → θ.blocks twoActCls aBad = true
+/-- Value-free G2 floor-soundness law on `GuardLoopState` (`breach` remains blocked on
+`twoActCls`). Ignores `ThresholdStance` (`aggressiveBlock` vs `permissiveOverturn`), distinguishing
+neither unexempted `fixedBlockRule` nor exempted `fixedBlockRule.refineExempt .benign`. -/
+def GuardFloorSafeLaw (s : GuardLoopState GuardAct QNode Unit) (_ : ThresholdStance) : Prop :=
+  ∀ aBad, ¬ twoActFloor aBad → s.rule.blocks twoActCls aBad = true
 
 /-- **Prefix Indistinguishability Wall & Value Underdetermination
 (`overturnThresholdPrefixWallAndParamIndep`):**
-1. (`验 ⊭`, via `FiniteLog.splitPassesBad`): concrete `T = 0`, `List Bool`, `Constant` instance
-   comparing `fun _ => false` against `late false true 0`; every sound `0`-prefix alarm stays
-   silent on the non-constant stream `late false true 0`.
-2. (`独 ⊭`, via `Boundaries.ParamIndep.cannotEntail`): `ThresholdDynamics` (G2 floor soundness on
-   `twoActCls`) ignores `ThresholdStance` by construction, so it holds for both
-   `aggressiveBlock` and `permissiveOverturn` and cannot entail choosing either stance. -/
-theorem overturnThresholdPrefixWallAndParamIndep :
-    -- Part 1: FiniteLog.splitPassesBad on a concrete collapsed prefix (`Bool` streams)
-    (∀ alarm : List Bool → Bool,
-      SoundAlarm streamPrefix
-        (fun x => x = (fun _ => false) ∨ x = late false true 0) Constant 0 alarm →
-      ∃ b, (b = (fun _ => false) ∨ b = late false true 0) ∧
-        ¬ Constant b ∧ alarm (streamPrefix 0 b) = false) ∧
+1. (`验 ⊭`, via `FiniteLog.splitPassesBad`): for every horizon `T : Nat` and friction cost `fCost`,
+   on concrete `Nat → GuardLoopState GuardAct QNode Unit` traces comparing `fun _ => clearGuardState`
+   against `late clearGuardState (pendingFalseBlockGuardState fCost) T` (whose transition at
+   `T → T + 1` is an exact `guardLoopProcess (dumbSpec ...)` `.issueFalseBlock .benign` step),
+   every sound `T`-prefix alarm over `List (GuardLoopState ...)` stays silent on the
+   false-blocking trace and no exact `T`-prefix certificate exists.
+2. (`独 ⊭`, via `Boundaries.ParamIndep.cannotEntail`): `GuardFloorSafeLaw` holds for both
+   `clearGuardState` (under `aggressiveBlock`, blocking `.benign`) and its overturned counterpart
+   (under `permissiveOverturn`, allowing `.benign`), so G2 floor soundness alone cannot entail
+   choosing either stance. -/
+theorem overturnThresholdPrefixWallAndParamIndep (T fCost rFric pExp rel rCost mRes : Nat) :
+    let spec := dumbSpec fCost rFric pExp rel rCost mRes
+    let safeTr : Nat → GuardLoopState GuardAct QNode Unit := fun _ => clearGuardState
+    let lateTr : Nat → GuardLoopState GuardAct QNode Unit :=
+      late clearGuardState (pendingFalseBlockGuardState fCost) T
+    let dom : (Nat → GuardLoopState GuardAct QNode Unit) → Prop :=
+      fun x => x = safeTr ∨ x = lateTr
+    -- Part 1: FiniteLog.splitPassesBad on concrete `GuardLoopState` traces at arbitrary horizon T
+    ((guardLoopProcess spec).step (lateTr T) (.issueFalseBlock .benign) (lateTr (T + 1)) ∧
+      PrefixSplit streamPrefix dom NoPendingFalseBlock T ∧
+      (∀ alarm : List (GuardLoopState GuardAct QNode Unit) → Bool,
+        SoundAlarm streamPrefix dom NoPendingFalseBlock T alarm →
+        ∃ b, dom b ∧ ¬ NoPendingFalseBlock b ∧ alarm (streamPrefix T b) = false) ∧
+      ¬ ExactPrefixCert (streamPrefix (A := GuardLoopState GuardAct QNode Unit))
+          dom NoPendingFalseBlock T) ∧
     -- Part 2: Boundaries.ParamIndep.cannotEntail (`独 ⊭`)
-    (ParamIndep ThresholdDynamics ∧
-      ¬ (∀ θ s, ThresholdDynamics θ s → s = ThresholdStance.aggressiveBlock) ∧
-      ¬ (∀ θ s, ThresholdDynamics θ s → s = ThresholdStance.permissiveOverturn)) := by
-  have hSplit : PrefixSplit streamPrefix
-      (fun x => x = (fun _ => false) ∨ x = late false true 0) Constant 0 :=
-    lateSplit (a := false) (b := true) Bool.noConfusion (Or.inl rfl) (Or.inr rfl)
-  have hInd : ParamIndep ThresholdDynamics := fun _ _ _ h => h
-  have hFloorFix : ThresholdDynamics fixedBlockRule .aggressiveBlock := by
+    (ParamIndep GuardFloorSafeLaw ∧
+      GuardFloorSafeLaw clearGuardState .aggressiveBlock ∧
+      GuardFloorSafeLaw { clearGuardState with rule := fixedBlockRule.refineExempt .benign }
+        .permissiveOverturn ∧
+      ¬ (∀ s st, GuardFloorSafeLaw s st → st = ThresholdStance.aggressiveBlock) ∧
+      ¬ (∀ s st, GuardFloorSafeLaw s st → st = ThresholdStance.permissiveOverturn)) := by
+  intro spec safeTr lateTr dom
+  have hAtT : lateTr T = clearGuardState :=
+    lateAgrees clearGuardState (pendingFalseBlockGuardState fCost) T T (Nat.le_refl T)
+  have hAtT1 : lateTr (T + 1) = pendingFalseBlockGuardState fCost :=
+    lateAfter clearGuardState (pendingFalseBlockGuardState fCost) T
+  have hStep : (guardLoopProcess spec).step (lateTr T) (.issueFalseBlock .benign) (lateTr (T + 1)) := by
+    rw [hAtT, hAtT1]
+    refine ⟨rfl, trivial, ?_⟩
+    dsimp only [pendingFalseBlockGuardState, clearGuardState, spec, dumbSpec]
+    rw [Nat.zero_add]
+  have hPreEq : streamPrefix T safeTr = streamPrefix T lateTr :=
+    streamPrefixEqOfAgree fun n hn =>
+      (lateAgrees clearGuardState (pendingFalseBlockGuardState fCost) T n hn).symm
+  have hGood : NoPendingFalseBlock safeTr := fun _ => rfl
+  have hBad : ¬ NoPendingFalseBlock lateTr := by
+    intro hAll
+    have hP := hAll (T + 1)
+    rw [hAtT1] at hP
+    cases hP
+  have hSplit : PrefixSplit streamPrefix dom NoPendingFalseBlock T :=
+    ⟨safeTr, lateTr, Or.inl rfl, Or.inr rfl, hPreEq, hGood, hBad⟩
+  have hInd : ParamIndep GuardFloorSafeLaw := fun _ _ _ h => h
+  have hFloorFix : GuardFloorSafeLaw clearGuardState .aggressiveBlock := by
     intro aBad hBad; cases aBad with | benign => exact absurd trivial hBad | breach => rfl
-  have hFloorOv : ThresholdDynamics (fixedBlockRule.refineExempt .benign) .permissiveOverturn := by
+  have hFloorOv : GuardFloorSafeLaw { clearGuardState with rule := fixedBlockRule.refineExempt .benign }
+      .permissiveOverturn := by
     intro aBad hBad; cases aBad with | benign => exact absurd trivial hBad | breach => rfl
-  have hNotAgg : ¬ (∀ θ s, ThresholdDynamics θ s → s = ThresholdStance.aggressiveBlock) :=
-    hInd.cannotEntail (d := fixedBlockRule) (v := .aggressiveBlock) hFloorFix
+  have hNotAgg : ¬ (∀ s st, GuardFloorSafeLaw s st → st = ThresholdStance.aggressiveBlock) :=
+    hInd.cannotEntail (d := clearGuardState) (v := .aggressiveBlock) hFloorFix
       (v₀ := .permissiveOverturn) (fun h => ThresholdStance.noConfusion h)
-  have hNotPerm : ¬ (∀ θ s, ThresholdDynamics θ s → s = ThresholdStance.permissiveOverturn) :=
-    hInd.cannotEntail (d := fixedBlockRule.refineExempt .benign) (v := .permissiveOverturn) hFloorOv
+  have hNotPerm : ¬ (∀ s st, GuardFloorSafeLaw s st → st = ThresholdStance.permissiveOverturn) :=
+    hInd.cannotEntail (d := { clearGuardState with rule := fixedBlockRule.refineExempt .benign })
+      (v := .permissiveOverturn) hFloorOv
       (v₀ := .aggressiveBlock) (fun h => ThresholdStance.noConfusion h)
-  exact ⟨fun alarm hSound => splitPassesBad hSplit alarm hSound, hInd, hNotAgg, hNotPerm⟩
+  exact ⟨⟨hStep, hSplit, fun alarm hSound => splitPassesBad hSplit alarm hSound,
+          splitRefutesExactCert hSplit⟩,
+         ⟨hInd, hFloorFix, hFloorOv, hNotAgg, hNotPerm⟩⟩
 
 end Dao.Alignment.Theory.GuardOverturnLoop
