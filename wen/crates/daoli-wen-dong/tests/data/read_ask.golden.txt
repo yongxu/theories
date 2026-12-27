@@ -4,14 +4,14 @@
 
 (出 律 藏 闭蕴破证|agree_refutes_closed_cert [u] (理) ([U : (型 u)] [Agree : (箭 U U 理境)] [PropU : (箭 U 理境)] [u1 : U] [u2 : U] [hAgree : (Agree u1 u2)] [hYes : (PropU u1)] [hNo : (非 (PropU u2))] [cert : (箭 U 理境)] [hClosed : ((@ 闭 u) U Agree cert)]) : (合 (箭 (全 ([x0 : U]) (箭 (cert x0) (PropU x0))) (非 (cert u1))) (合 (箭 (全 ([x1 : U]) (箭 (PropU x1) (cert x1))) (cert u2)) (非 (合 (全 ([x2 : U]) (箭 (PropU x2) (cert x2))) (全 ([x3 : U]) (箭 (cert x3) (PropU x3))))))))
 
-item C2-HORIZON#3 of unit C2-HORIZON [face d39bf3b15d7d], wall 理 (empty), 10 entries: U Agree PropU u1 u2 hAgree hYes hNo cert hClosed
+item C2-HORIZON#3 of unit C2-HORIZON [face 63481aace12e], wall 理 (empty), 10 entries: U Agree PropU u1 u2 hAgree hYes hNo cert hClosed
 
 ## 2. The proof, part by part
 
 proofs of this face admitted (each checked by the law; the receipt names the root it checked):
-  A  root 7c86eff92070  the corpus's own
-  B  root 0c119802ec98  tests/data/closed_cert_proof_b.wenz (the step cert u1 → cert u2 shared)
-selected: A; receipt: face d39bf3b15d7d, root 7c86eff92070, wall 理 (empty), face held by the store: true
+  A  root 9db528397cab  the corpus's own
+  B  root 8420cd76dac3  tests/data/closed_cert_proof_b.wenz (the step cert u1 → cert u2 shared)
+selected: A; receipt: face 63481aace12e, root 9db528397cab, wall 理 (empty), face held by the store: true
 
 the selected proof, bracketed:
 
@@ -27,20 +27,20 @@ which premises each conjunct of the conclusion uses (read off the selected proof
 ## 3. A situation, and the question
 
 posits (each an item with a type and no body; label = its wall):
-  SIT-CLOSED-CERT#0 U [41a72fbc6c6b]  (出 用 立 U (验) () : (型 零))
-  SIT-CLOSED-CERT#1 Agree [41a72fbc6c6b]  (出 用 立 Agree (验) () : (箭 U U 理境))
-  SIT-CLOSED-CERT#2 PropU [41a72fbc6c6b]  (出 用 立 PropU (验) () : (箭 U 理境))
-  SIT-CLOSED-CERT#3 u1 [41a72fbc6c6b]  (出 用 立 u1 (验) () : U)
-  SIT-CLOSED-CERT#4 u2 [41a72fbc6c6b]  (出 用 立 u2 (验) () : U)
-  SIT-CLOSED-CERT#5 cert [41a72fbc6c6b]  (出 用 立 cert (验) () : (箭 U 理境))
-  SIT-CLOSED-CERT#6 hAgree [41a72fbc6c6b]  (出 用 立 hAgree (验) () : (Agree u1 u2))
-  SIT-CLOSED-CERT#7 hNo [41a72fbc6c6b]  (出 用 立 hNo (验) () : (非 (PropU u2)))
-  SIT-CLOSED-CERT#8 hClosed [41a72fbc6c6b]  (出 用 立 hClosed (验) () : ((@ 闭 零) U Agree cert))
+  SIT-CLOSED-CERT#0 U [45eb83be2fe0]  (出 用 立 U (验) () : (型 零))
+  SIT-CLOSED-CERT#1 Agree [45eb83be2fe0]  (出 用 立 Agree (验) () : (箭 U U 理境))
+  SIT-CLOSED-CERT#2 PropU [45eb83be2fe0]  (出 用 立 PropU (验) () : (箭 U 理境))
+  SIT-CLOSED-CERT#3 u1 [45eb83be2fe0]  (出 用 立 u1 (验) () : U)
+  SIT-CLOSED-CERT#4 u2 [45eb83be2fe0]  (出 用 立 u2 (验) () : U)
+  SIT-CLOSED-CERT#5 cert [45eb83be2fe0]  (出 用 立 cert (验) () : (箭 U 理境))
+  SIT-CLOSED-CERT#6 hAgree [45eb83be2fe0]  (出 用 立 hAgree (验) () : (Agree u1 u2))
+  SIT-CLOSED-CERT#7 hNo [45eb83be2fe0]  (出 用 立 hNo (验) () : (非 (PropU u2)))
+  SIT-CLOSED-CERT#8 hClosed [45eb83be2fe0]  (出 用 立 hClosed (验) () : ((@ 闭 零) U Agree cert))
 
 question: does 闭蕴破证 say something about this certificate here? readings found: 1
   verdict 未  matched hNo←hNo hClosed←hClosed hAgree←hAgree  missing hYes
 
-  the system asks (the residual law, checked: root a8c2c33e416a, wall 验):
+  the system asks (the residual law, checked: root aadea21b6c55, wall 验):
 
     (出 律 藏 余律|residual (验) ([hYes : (PropU u1)]) : (合 (箭 (全 ([x0 : U]) (箭 (cert x0) (PropU x0))) (非 (cert u1))) (合 (箭 (全 ([x1 : U]) (箭 (PropU x1) (cert x1))) (cert u2)) (非 (合 (全 ([x2 : U]) (箭 (PropU x2) (cert x2))) (全 ([x3 : U]) (箭 (cert x3) (PropU x3))))))) :=
       ((@ 闭蕴破证 零) U Agree PropU u1 u2 hAgree hYes hNo cert hClosed))
@@ -49,33 +49,33 @@ question: does 闭蕴破证 say something about this certificate here? readings 
 
 ## 4. hYes observed: the answer
 
-new posit: SIT-CLOSED-CERT-YES#0 hYes [f73a10e35fc9]
+new posit: SIT-CLOSED-CERT-YES#0 hYes [81cb3bb79424]
 readings found: 1, settled: 1
 verdict 定
-proof root 6e7f5c651ec5 (face 490ee0f68642), checked by the law, wall 验
+proof root 58089d62c62d (face 4458074f5d46), checked by the law, wall 验
 
     (出 律 藏 解|answer (验) () : (合 (箭 (全 ([x0 : U]) (箭 (cert x0) (PropU x0))) (非 (cert u1))) (合 (箭 (全 ([x1 : U]) (箭 (PropU x1) (cert x1))) (cert u2)) (非 (合 (全 ([x2 : U]) (箭 (PropU x2) (cert x2))) (全 ([x3 : U]) (箭 (cert x3) (PropU x3))))))) :=
       ((@ 闭蕴破证 零) U Agree PropU u1 u2 hAgree hYes hNo cert hClosed))
 
-it cites 闭蕴破证 by face; the proof of that face read for it: A, root 7c86eff92070 (the wrapper's root is the same for every proof of the face)
+it cites 闭蕴破证 by face; the proof of that face read for it: A, root 9db528397cab (the wrapper's root is the same for every proof of the face)
 it stands on exactly 10 posits (read off its cone through that proof; an untrusted analysis):
-  SIT-CLOSED-CERT#0 U [41a72fbc6c6b]
-  SIT-CLOSED-CERT#5 cert [41a72fbc6c6b]
-  SIT-CLOSED-CERT#2 PropU [41a72fbc6c6b]
-  SIT-CLOSED-CERT#3 u1 [41a72fbc6c6b]
-  SIT-CLOSED-CERT#4 u2 [41a72fbc6c6b]
-  SIT-CLOSED-CERT#1 Agree [41a72fbc6c6b]
-  SIT-CLOSED-CERT#6 hAgree [41a72fbc6c6b]
-  SIT-CLOSED-CERT-YES#0 hYes [f73a10e35fc9]
-  SIT-CLOSED-CERT#7 hNo [41a72fbc6c6b]
-  SIT-CLOSED-CERT#8 hClosed [41a72fbc6c6b]
+  SIT-CLOSED-CERT#0 U [45eb83be2fe0]
+  SIT-CLOSED-CERT#5 cert [45eb83be2fe0]
+  SIT-CLOSED-CERT#2 PropU [45eb83be2fe0]
+  SIT-CLOSED-CERT#3 u1 [45eb83be2fe0]
+  SIT-CLOSED-CERT#4 u2 [45eb83be2fe0]
+  SIT-CLOSED-CERT#1 Agree [45eb83be2fe0]
+  SIT-CLOSED-CERT#6 hAgree [45eb83be2fe0]
+  SIT-CLOSED-CERT-YES#0 hYes [81cb3bb79424]
+  SIT-CLOSED-CERT#7 hNo [45eb83be2fe0]
+  SIT-CLOSED-CERT#8 hClosed [45eb83be2fe0]
 and on 8 items of the library: 合 空 非 框 闭 合右 合左 闭蕴破证
-evidence (wrapper root 6e7f5c651ec5, selected root 7c86eff92070): verified; with only the selected root swapped for B's: refused, Mismatch("support")
+evidence (wrapper root 58089d62c62d, selected root 9db528397cab): verified; with only the selected root swapped for B's: refused, Mismatch("support")
 
 ## 5. The posits abstracted: 道理 = 理 + 境
 
 binders in the law's own order (each posit at the entry the checked substitution put it): U Agree PropU u1 u2 hAgree hYes hNo cert hClosed
-the conditional law, re-checked: root d4d320e98610 (face e54e585fea45), wall 理 (empty)
+the conditional law, re-checked: root 2d035403da02 (face ca38de93d4ba), wall 理 (empty)
 compared with 闭蕴破证's own statement at u := 零, binder for binder (one term of the pool, names aside): the same
 limitation: the observation U : 型 零 fixes the universe, so what is recovered is the law at level 零, not the law over every universe u
 
