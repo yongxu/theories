@@ -14,7 +14,7 @@
 - Axiom tiers: `249` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `118` Mathlib 3-ax, `12` quarantined strict `#[]`
 - Lifecycle tiers: `94` `spine`, `281` `extension`, `12` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `260` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `262` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `18`
 
 ## Quarantined Evidence (Tier 3)
@@ -99,7 +99,7 @@ that the header does not name one yet.
 | [`Dao.Core.Communication.RepairEvidence`](Dao/Core/Communication/RepairEvidence.lean) | What needs to travel between two readers? | `protocol` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.Segments`](Dao/Core/Communication/Segments.lean) | 成：以一段已走完的底层迹为一步 | `liveIffHandoffInterior` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.SerialStream`](Dao/Core/Communication/SerialStream.lean) | Context-Keyed Serial Streams, Contractive Sync, and Non-Tree Crossing | `syncedIffJointReset` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
-| [`Dao.Core.Communication.SharedSigns`](Dao/Core/Communication/SharedSigns.lean) | How does a sign become shared, and what is lost when it does? | `shareableIffInUse` | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Core.Communication.SharedSigns`](Dao/Core/Communication/SharedSigns.lean) | How does a sign become shared, and what is lost when it does? | `shareableIffInUse` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.SignalDecoderDuality`](Dao/Core/Communication/SignalDecoderDuality.lean) | Signals and Decoders: Symbol Counts, Reconfiguration, Wires & Deadlines | `oneBitSufficientIffTwoCover` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.SignalOrigin`](Dao/Core/Communication/SignalOrigin.lean) | How a body's own difference can come to work as a signal | `bothIff`, `firstResponsePlace`, `searchStops` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.TotalCostPhaseMap`](Dao/Core/Communication/TotalCostPhaseMap.lean) | Total-Cost Phase Map for Multi-Speaker Communication | `twoSpeedDominatesBothInMixedRegime` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -402,7 +402,7 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Alignment.Spine`](Dao/Alignment/Spine.lean) | Six-layer alignment spine from prefix monitoring to normative boundaries | `prefixSplitRefutesTimelyCorrection`, `releaseWindowVsObservationLag`, `handoffGluingBridge`, `softCaptureIsPrefixSplitAndRequiresEscapeChannel`, `metaRevisionRequiresExternalDissentPort`, `alignmentSpineNormativeBoundary` | 0-ax strict `#[]` | — | spine | `nanoda-v3-stale` |
+| [`Dao.Alignment.Spine`](Dao/Alignment/Spine.lean) | Six-layer alignment spine from prefix monitoring to normative boundaries | `prefixSplitRefutesTimelyCorrection`, `releaseWindowVsObservationLag`, `handoffGluingBridge`, `softCaptureIsPrefixSplitAndRequiresEscapeChannel`, `metaRevisionRequiresExternalDissentPort`, `alignmentSpineNormativeBoundary` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 
 ### R3 Systemic · Bridges
 
