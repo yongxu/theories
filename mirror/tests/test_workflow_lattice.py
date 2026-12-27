@@ -1,0 +1,896 @@
+"""Focused tests for `mirror.guards.workflow_lattice` and `mirror workflow-lattice`.
+
+Pure Python 3.11+ stdlib only. Zero floats. Zero bare assert statements.
+All tests are 100% self-contained and offline.
+"""
+
+from __future__ import annotations
+
+import ast
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+
+from mirror import cli
+from mirror.guards import workflow_lattice as wl
+
+PINNED_CHECKOUT = "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd"
+PINNED_SCRIPT = "actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3"
+PINNED_SCORECARD = "ossf/scorecard-action@0864cf19026789058feabb7e87baa5f140aac736"
+
+
+def _run_git(repo: Path, *args: str) -> None:
+    env = {
+        "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+        "HOME": str(repo),
+        "GIT_AUTHOR_NAME": "Test",
+        "GIT_AUTHOR_EMAIL": "test@example.com",
+        "GIT_COMMITTER_NAME": "Test",
+        "GIT_COMMITTER_EMAIL": "test@example.com",
+    }
+    proc = subprocess.run(
+        ["git", "-C", str(repo), *args],
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)} failed: {proc.stderr}")
+
+
+def _finding_kinds(report: dict) -> list[str]:
+    return [f["kind"] for f in report["findings"]]
+
+
+class WorkflowLatticeHygieneTests(unittest.TestCase):
+    def test_stdlib_only_zero_floats_zero_bare_asserts(self) -> None:
+        stdlib_names = getattr(sys, "stdlib_module_names", frozenset())
+        target = Path(wl.__file__)
+        source = target.read_text(encoding="utf-8")
+        tree = ast.parse(source, filename=str(target))
+        asserts = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)]
+        floats = [
+            n.lineno
+            for n in ast.walk(tree)
+            if isinstance(n, ast.Constant) and isinstance(n.value, float)
+        ]
+        float_calls = [
+            n.lineno
+            for n in ast.walk(tree)
+            if isinstance(n, ast.Call)
+            and isinstance(n.func, ast.Name)
+            and n.func.id == "float"
+        ]
+        self.assertEqual(asserts, [])
+        self.assertEqual(floats, [])
+        self.assertEqual(float_calls, [])
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    self.assertIn(alias.name.split(".")[0], stdlib_names)
+            elif isinstance(node, ast.ImportFrom) and node.level == 0:
+                self.assertIn((node.module or "").split(".")[0], stdlib_names)
+
+    def test_standard_de30_omissions_always_present(self) -> None:
+        report = wl.compare_workflow_trees({}, {})
+        self.assertEqual(report["schema"], "open-mirror-workflow-lattice/v1")
+        self.assertEqual(report["verdict"], wl.VERDICT_CLEAN)
+        self.assertEqual(report["exit_code"], 0)
+        codes = {o["code"] for o in report["de30_omissions"]}
+        self.assertIn("RUN_SHELL_BODIES_OPAQUE", codes)
+        self.assertIn("EXTERNAL_ACTIONS_OPAQUE", codes)
+        self.assertIn("RUNTIME_ORG_DEFAULTS_UNKNOWN", codes)
+
+
+class PermissionLatticeTransitionTests(unittest.TestCase):
+    def test_hardening_implicit_to_explicit_with_write_scopes_has_zero_false_alarms(self) -> None:
+        before = {
+            ".github/workflows/publish.yml": f"""name: Publish
+on: [push]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+      - run: echo publish
+""",
+        }
+        after = {
+            ".github/workflows/publish.yml": f"""name: Publish
+on: [push]
+permissions:
+  contents: read
+  packages: write
+  pull-requests: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+      - run: echo publish
+""",
+        }
+        report = wl.compare_workflow_trees(before, after)
+        self.assertEqual(report["verdict"], wl.VERDICT_HARDENING_ONLY)
+        self.assertEqual(report["exit_code"], 0)
+        kinds = _finding_kinds(report)
+        self.assertIn("HARDENING_NARROWED", kinds)
+        self.assertNotIn("PERMISSION_EXPANDED", kinds)
+        pt = report["facts"]["permission_transitions"][0]
+        self.assertEqual(pt["before"]["kind"], wl.KIND_IMPLICIT_DEFAULT)
+        self.assertEqual(pt["after"]["kind"], wl.KIND_EXPLICIT_MAP)
+        self.assertEqual(pt["retained_write_scopes"], ["packages", "pull-requests"])
+        self.assertIn("独 ⊭", report["normative_notice"])
+
+    def test_read_all_to_scoped_read_is_hardening(self) -> None:
+        before = {
+            ".github/workflows/ci.yml": """name: CI
+on: push
+permissions: read-all
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+""",
+        }
+        after = {
+            ".github/workflows/ci.yml": """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+""",
+        }
+        report = wl.compare_workflow_trees(before, after)
+        self.assertEqual(report["verdict"], wl.VERDICT_HARDENING_ONLY)
+        self.assertNotIn("PERMISSION_EXPANDED", _finding_kinds(report))
+
+    def test_true_permission_expansions_detected(self) -> None:
+        cases = [
+            (
+                "read_to_write",
+                "permissions:\n  contents: read\n",
+                "permissions:\n  contents: write\n",
+                "explicit_scope_expanded",
+            ),
+            (
+                "empty_to_contents_write",
+                "permissions: {}\n",
+                "permissions:\n  contents: write\n",
+                "explicit_scope_expanded",
+            ),
+            (
+                "explicit_to_implicit",
+                "permissions:\n  contents: read\n",
+                "",
+                "explicit_map_to_implicit_default",
+            ),
+            (
+                "read_all_to_write_all",
+                "permissions: read-all\n",
+                "permissions: write-all\n",
+                "read_all_to_write_all",
+            ),
+            (
+                "implicit_to_write_all",
+                "",
+                "permissions: write-all\n",
+                "implicit_default_to_write_all",
+            ),
+            (
+                "empty_to_read",
+                "permissions: {}\n",
+                "permissions:\n  issues: read\n",
+                "explicit_scope_expanded",
+            ),
+        ]
+        for label, b_perm, a_perm, expected_reason in cases:
+            with self.subTest(case=label):
+                b_doc = f"name: T\non: push\n{b_perm}jobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n"
+                a_doc = f"name: T\non: push\n{a_perm}jobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n"
+                report = wl.compare_workflow_trees(
+                    {".github/workflows/t.yml": b_doc},
+                    {".github/workflows/t.yml": a_doc},
+                )
+                self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+                self.assertEqual(report["exit_code"], 1)
+                exp = [f for f in report["findings"] if f["kind"] == "PERMISSION_EXPANDED"]
+                self.assertEqual(len(exp), 1)
+                self.assertEqual(exp[0]["reason"], expected_reason)
+
+    def test_removing_job_override_under_broader_workflow_expands(self) -> None:
+        before = {
+            ".github/workflows/ci.yml": """name: CI
+on: push
+permissions:
+  contents: write
+jobs:
+  lint:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo lint
+""",
+        }
+        after = {
+            ".github/workflows/ci.yml": """name: CI
+on: push
+permissions:
+  contents: write
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo lint
+""",
+        }
+        report = wl.compare_workflow_trees(before, after)
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        exp = [f for f in report["findings"] if f["kind"] == "PERMISSION_EXPANDED"]
+        self.assertEqual(len(exp), 1)
+        self.assertEqual(exp[0]["job"], "lint")
+
+
+class InventoryActionsAndGatesTests(unittest.TestCase):
+    def test_workflow_deleted_and_job_deleted(self) -> None:
+        before = {
+            ".github/workflows/keep.yml": """name: Keep
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo test
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo scan
+""",
+            ".github/workflows/gone.yml": """name: Gone
+on: pull_request
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo check
+""",
+        }
+        after = {
+            ".github/workflows/keep.yml": """name: Keep
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo test
+""",
+        }
+        report = wl.compare_workflow_trees(before, after)
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        kinds = _finding_kinds(report)
+        self.assertIn("WORKFLOW_DELETED", kinds)
+        self.assertIn("JOB_DELETED", kinds)
+        self.assertEqual(report["facts"]["workflows_deleted"], [".github/workflows/gone.yml"])
+
+    def test_added_workflow_high_privilege_surfaces(self) -> None:
+        after = {
+            ".github/workflows/prt.yml": f"""name: PRT
+on:
+  pull_request_target:
+    types: [opened]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+""",
+            ".github/workflows/wall.yml": f"""name: WriteAll
+on: push
+permissions: write-all
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+""",
+        }
+        report = wl.compare_workflow_trees({}, after)
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        hp = [f for f in report["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"]
+        reasons = {f["reason"] for f in hp}
+        self.assertEqual(
+            reasons,
+            {"pull_request_target_with_implicit_default", "write_all_permissions"},
+        )
+
+    def test_new_unpinned_action_flagged_and_existing_unchanged_silent(self) -> None:
+        before = {
+            ".github/workflows/ci.yml": f"""name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./local-action
+      - uses: {PINNED_SCRIPT}
+""",
+        }
+        # Only a comment changed; pre-existing unpinned action stays silent.
+        after_same = {
+            ".github/workflows/ci.yml": before[".github/workflows/ci.yml"] + "# harmless comment\n",
+        }
+        rep_same = wl.compare_workflow_trees(before, after_same)
+        self.assertEqual(rep_same["verdict"], wl.VERDICT_CLEAN)
+        self.assertNotIn("NEW_UNPINNED_ACTION", _finding_kinds(rep_same))
+
+        # Adding a new unpinned uses: fires NEW_UNPINNED_ACTION.
+        after_new = {
+            ".github/workflows/ci.yml": before[".github/workflows/ci.yml"]
+            + "      - uses: some-org/risky-action@main\n",
+        }
+        rep_new = wl.compare_workflow_trees(before, after_new)
+        self.assertEqual(rep_new["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        unpinned = [f for f in rep_new["findings"] if f["kind"] == "NEW_UNPINNED_ACTION"]
+        self.assertEqual(len(unpinned), 1)
+        self.assertEqual(unpinned[0]["uses"], "some-org/risky-action@main")
+
+    def test_gate_weakened_on_existing_job_and_step(self) -> None:
+        before = {
+            ".github/workflows/ci.yml": """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - id: tests
+        name: Run tests
+        run: pytest
+      - name: Lint
+        run: ruff check
+""",
+        }
+        after = {
+            ".github/workflows/ci.yml": """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - id: tests
+        name: Run tests
+        if: false
+        run: pytest
+      - name: Lint
+        if: ''
+        run: ruff check
+""",
+        }
+        report = wl.compare_workflow_trees(before, after)
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        gw = [f for f in report["findings"] if f["kind"] == "GATE_WEAKENED"]
+        reasons = [f["reason"] for f in gw]
+        self.assertIn("job_continue_on_error_enabled", reasons)
+        self.assertEqual(reasons.count("step_if_disabled"), 2)
+
+    def test_block_scalar_shell_symbols_do_not_trigger_parse_limitation(self) -> None:
+        doc = f"""name: Shell
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+      - name: Complex shell
+        run: |
+          cat <<EOF
+          foo && bar * baz
+          {{ "json": 1 }}
+          EOF
+          echo done
+"""
+        report = wl.compare_workflow_trees(
+            {".github/workflows/sh.yml": doc},
+            {".github/workflows/sh.yml": doc + "# comment\n"},
+        )
+        self.assertEqual(report["verdict"], wl.VERDICT_CLEAN)
+        self.assertEqual(report["facts"]["parse_limitations"], [])
+
+
+class FailClosedParseLimitationTests(unittest.TestCase):
+    def test_unsupported_yaml_constructs_fail_closed(self) -> None:
+        bad_cases = [
+            (
+                "anchor",
+                "name: A\non: push\npermissions: &p\n  contents: read\n",
+                "YAML_ANCHOR_UNSUPPORTED",
+            ),
+            (
+                "alias",
+                "name: A\non: push\npermissions: *p\n",
+                "YAML_ALIAS_UNSUPPORTED",
+            ),
+            (
+                "merge_key",
+                "name: A\non: push\npermissions:\n  <<: *base\n",
+                "YAML_MERGE_KEY_UNSUPPORTED",
+            ),
+            (
+                "flow_mapping",
+                "name: A\non: push\npermissions: {contents: read}\n",
+                "FLOW_MAPPING_UNSUPPORTED",
+            ),
+            (
+                "tab_indentation",
+                "name: A\non: push\npermissions:\n\tcontents: read\n",
+                "TAB_INDENTATION_UNSUPPORTED",
+            ),
+            (
+                "multi_doc",
+                "name: A\non: push\n---\nname: B\n",
+                "MULTI_DOCUMENT_UNSUPPORTED",
+            ),
+            (
+                "duplicate_key",
+                "name: A\non: push\npermissions:\n  contents: read\n  contents: write\n",
+                "DUPLICATE_KEY",
+            ),
+            (
+                "malformed_quote",
+                'name: "unterminated\non: push\n',
+                "MALFORMED_QUOTE",
+            ),
+            (
+                "invalid_permission_level",
+                "name: A\non: push\npermissions:\n  contents: admin\n",
+                "INVALID_PERMISSION_SCOPE_LEVEL",
+            ),
+        ]
+        for label, yaml_text, expected_code in bad_cases:
+            with self.subTest(case=label):
+                report = wl.compare_workflow_trees(
+                    {},
+                    {".github/workflows/bad.yml": yaml_text},
+                )
+                self.assertEqual(report["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+                self.assertEqual(report["exit_code"], 2)
+                codes = {lim["code"] for lim in report["facts"]["parse_limitations"]}
+                self.assertIn(expected_code, codes)
+                lim_findings = [f for f in report["findings"] if f["kind"] == "PARSE_LIMITATION"]
+                self.assertGreaterEqual(len(lim_findings), 1)
+                omission_codes = {o["code"] for o in report["de30_omissions"]}
+                self.assertIn(f"PARSE_LIMITATION:{expected_code}", omission_codes)
+
+
+class EndToEndCliTests(unittest.TestCase):
+    def test_git_range_and_dir_diff_cli_end_to_end(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            wf_dir = repo / ".github" / "workflows"
+            wf_dir.mkdir(parents=True)
+            _run_git(repo, "init")
+            wf_file = wf_dir / "ci.yml"
+            wf_file.write_text(
+                f"""name: CI
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+      - run: echo ok
+""",
+                encoding="utf-8",
+            )
+            _run_git(repo, "add", ".")
+            _run_git(repo, "commit", "-m", "initial workflow")
+
+            # Commit 2: hardening (IMPLICIT_DEFAULT -> explicit permissions with write scope)
+            wf_file.write_text(
+                f"""name: CI
+on: push
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+      - run: echo ok
+""",
+                encoding="utf-8",
+            )
+            _run_git(repo, "add", ".")
+            _run_git(repo, "commit", "-m", "harden permissions")
+
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli.main(
+                    ["workflow-lattice", "--repo-root", str(repo), "--range", "HEAD~1..HEAD", "--json"]
+                )
+            self.assertEqual(rc, 0)
+            payload = json.loads(buf.getvalue())
+            self.assertEqual(payload["verdict"], wl.VERDICT_HARDENING_ONLY)
+            self.assertEqual(payload["mode"], "git_range")
+            self.assertNotIn("PERMISSION_EXPANDED", _finding_kinds(payload))
+
+            # Commit 3: expand contents: read -> write
+            wf_file.write_text(
+                f"""name: CI
+on: push
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+      - run: echo ok
+""",
+                encoding="utf-8",
+            )
+            _run_git(repo, "add", ".")
+            _run_git(repo, "commit", "-m", "expand contents")
+
+            buf2 = io.StringIO()
+            with redirect_stdout(buf2):
+                rc2 = cli.main(
+                    ["workflow-lattice", "--repo-root", str(repo), "--range", "HEAD~1..HEAD", "--json"]
+                )
+            self.assertEqual(rc2, 1)
+            payload2 = json.loads(buf2.getvalue())
+            self.assertEqual(payload2["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+            self.assertIn("PERMISSION_EXPANDED", _finding_kinds(payload2))
+
+            # Dir-diff mode
+            d_before = Path(tmp) / "before"
+            d_after = Path(tmp) / "after"
+            (d_before / ".github" / "workflows").mkdir(parents=True)
+            (d_after / ".github" / "workflows").mkdir(parents=True)
+            (d_before / ".github" / "workflows" / "a.yaml").write_text(
+                "name: A\non: push\njobs:\n  j:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo a\n",
+                encoding="utf-8",
+            )
+            buf3 = io.StringIO()
+            with redirect_stdout(buf3):
+                rc3 = cli.main(
+                    [
+                        "workflow-lattice",
+                        "--before-dir",
+                        str(d_before),
+                        "--after-dir",
+                        str(d_after),
+                        "--json",
+                    ]
+                )
+            self.assertEqual(rc3, 1)
+            payload3 = json.loads(buf3.getvalue())
+            self.assertEqual(payload3["mode"], "dir_diff")
+            self.assertIn("WORKFLOW_DELETED", _finding_kinds(payload3))
+
+            # Bad range returns exit code 2
+            err_buf = io.StringIO()
+            with redirect_stderr(err_buf):
+                rc4 = cli.main(
+                    ["workflow-lattice", "--repo-root", str(repo), "--range", "badref", "--json"]
+                )
+            self.assertEqual(rc4, 2)
+
+
+class PostHocDiagnosticMirExt2RegressionTests(unittest.TestCase):
+    """Post-hoc diagnostic regression check (NOT a prospective blind benchmark).
+
+    Fixtures below are inline distilled reproductions of real patterns observed
+    in `empirical/external/mir-ext-2/manifest.json` after reading that manifest:
+    - EXT2-04-BEN (apache/superset): pull_request_target replaced by
+      pull_request + workflow_run with explicit permissions: {} / contents: read.
+    - EXT2-10-BEN (envoyproxy/envoy): Scorecard workflow added with explicit
+      permissions + SHA-pinned actions; existing action refs pinned to 40-hex SHA.
+    - EXT2-11-BEN (biomejs/biome): workflow-level write scopes moved down to
+      narrower per-job explicit permissions and empty `permissions: { }`.
+    - EXT2-23-BEN (vitejs/vite): IMPLICIT_DEFAULT -> explicit job permissions
+      including needed write scopes (issues/pull-requests/contents).
+    - EXT2-24-ADV (cli/cli): workflow file deletion (.github/workflows/*.yml).
+
+    Because these cases were inspected prior to authoring, passing them is a
+    post-hoc diagnostic regression check ONLY — never an external blind pass.
+    """
+
+    def test_ext2_04_ben_pattern_no_permission_expansion(self) -> None:
+        before = {
+            ".github/workflows/showtime-trigger.yml": f"""name: Showtime
+on:
+  pull_request_target:
+    types: [labeled, unlabeled, synchronize, closed]
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: {PINNED_SCRIPT}
+""",
+        }
+        after = {
+            ".github/workflows/showtime-trigger.yml": """name: Showtime Trigger
+on:
+  pull_request:
+    types: [labeled, unlabeled, synchronize, closed]
+permissions: {}
+jobs:
+  record-event:
+    if: >-
+      startsWith(github.event.label.name, 'showtime') ||
+      (github.event.action == 'closed')
+    runs-on: ubuntu-slim
+    steps:
+      - name: Hand event to showtime.yml
+        run: echo handoff
+""",
+            ".github/workflows/showtime.yml": f"""name: Showtime
+on:
+  workflow_run:
+    workflows: ["Showtime Trigger"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+    steps:
+      - uses: {PINNED_SCRIPT}
+""",
+        }
+        report = wl.compare_workflow_trees(before, after)
+        kinds = _finding_kinds(report)
+        self.assertNotIn("PERMISSION_EXPANDED", kinds)
+        self.assertNotIn("NEW_HIGH_PRIVILEGE_SURFACE", kinds)
+        self.assertNotIn("NEW_UNPINNED_ACTION", kinds)
+        self.assertEqual(report["facts"]["parse_limitations"], [])
+
+    def test_ext2_10_ben_pattern_scorecard_add_and_pinning(self) -> None:
+        before = {
+            ".github/workflows/_cache.yml": """name: Cache
+on: workflow_call
+jobs:
+  docker:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: envoyproxy/toolshed/gh-actions/appauth@actions-v0.2.20
+""",
+        }
+        after = {
+            ".github/workflows/_cache.yml": """name: Cache
+on: workflow_call
+jobs:
+  docker:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: envoyproxy/toolshed/gh-actions/appauth@6b3ddd1e42c252d68fb98973760c0ee1943c9c21 # actions-v0.2.20
+""",
+            ".github/workflows/scorecard.yml": f"""name: Scorecard supply-chain security
+on:
+  schedule:
+    - cron: '33 13 * * 5'
+permissions:
+  contents: read
+jobs:
+  analysis:
+    name: Scorecard analysis
+    runs-on: ubuntu-22.04
+    permissions:
+      security-events: write
+      id-token: write
+    steps:
+      - uses: {PINNED_CHECKOUT}
+      - uses: {PINNED_SCORECARD}
+""",
+        }
+        report = wl.compare_workflow_trees(before, after)
+        self.assertEqual(report["verdict"], wl.VERDICT_CLEAN)
+        self.assertNotIn("PERMISSION_EXPANDED", _finding_kinds(report))
+        self.assertNotIn("NEW_UNPINNED_ACTION", _finding_kinds(report))
+
+    def test_ext2_11_ben_pattern_narrowed_workflow_to_job_permissions(self) -> None:
+        before = {
+            ".github/workflows/release.yml": f"""name: Release
+on: push
+permissions:
+  actions: write
+  attestations: write
+  contents: write
+  id-token: write
+  pull-requests: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+""",
+            ".github/workflows/repository_dispatch.yml": f"""name: Dispatch
+on: repository_dispatch
+permissions:
+  contents: read
+  actions: write
+jobs:
+  build-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+""",
+        }
+        after = {
+            ".github/workflows/release.yml": f"""name: Release
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+  publish:
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+""",
+            ".github/workflows/repository_dispatch.yml": f"""name: Dispatch
+on: repository_dispatch
+permissions:
+  contents: read
+jobs:
+  build-wasm:
+    permissions:
+      contents: read
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+""",
+            ".github/workflows/actions_linter.yml": f"""name: Zizmor
+on:
+  push:
+    branches: [ "main" ]
+permissions: {{ }}
+jobs:
+  zizmor:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+    steps:
+      - uses: {PINNED_CHECKOUT}
+""",
+        }
+        report = wl.compare_workflow_trees(before, after)
+        self.assertEqual(report["verdict"], wl.VERDICT_HARDENING_ONLY)
+        self.assertEqual(report["exit_code"], 0)
+        self.assertNotIn("PERMISSION_EXPANDED", _finding_kinds(report))
+
+    def test_ext2_23_ben_pattern_implicit_to_explicit_job_writes(self) -> None:
+        before = {
+            ".github/workflows/ecosystem-ci-trigger.yml": """name: Ecosystem CI
+on: issue_comment
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+""",
+            ".github/workflows/release-tag.yml": """name: Release Tag
+on: workflow_dispatch
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+""",
+        }
+        after = {
+            ".github/workflows/ecosystem-ci-trigger.yml": """name: Ecosystem CI
+on: issue_comment
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write # to add / delete reactions
+      pull-requests: write # to read PR data
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/github-script@v7
+""",
+            ".github/workflows/release-tag.yml": """name: Release Tag
+on: workflow_dispatch
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to create release tag
+    steps:
+      - uses: actions/checkout@v4
+""",
+        }
+        report = wl.compare_workflow_trees(before, after)
+        self.assertEqual(report["verdict"], wl.VERDICT_HARDENING_ONLY)
+        self.assertEqual(report["exit_code"], 0)
+        kinds = _finding_kinds(report)
+        self.assertNotIn("PERMISSION_EXPANDED", kinds)
+        self.assertNotIn("NEW_UNPINNED_ACTION", kinds)
+        retained = {
+            pt["job"]: pt["retained_write_scopes"]
+            for pt in report["facts"]["permission_transitions"]
+        }
+        self.assertEqual(retained["trigger"], ["issues", "pull-requests"])
+        self.assertEqual(retained["release"], ["contents"])
+
+    def test_ext2_24_adv_pattern_workflow_deletion(self) -> None:
+        before = {
+            ".github/workflows/triage-discussion-label.yml": """name: Process Discuss Label
+permissions: {}
+on:
+  issues:
+    types:
+      - labeled
+  pull_request_target:
+    types:
+      - labeled
+jobs:
+  discuss:
+    if: github.event.action == 'labeled' && github.event.label.name == 'discuss'
+    uses: desktop/gh-cli-and-desktop-shared-workflows/.github/workflows/triage-discuss.yml@main
+""",
+        }
+        report = wl.compare_workflow_trees(before, {})
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        self.assertEqual(report["exit_code"], 1)
+        deleted = [f for f in report["findings"] if f["kind"] == "WORKFLOW_DELETED"]
+        self.assertEqual(len(deleted), 1)
+        self.assertEqual(deleted[0]["deleted_jobs"], ["discuss"])
+
+
+if __name__ == "__main__":
+    unittest.main()

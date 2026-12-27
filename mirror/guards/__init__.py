@@ -14,4 +14,5 @@ __all__ = [
     "real_trace_audit",
     "reversible_undo_verifier",
     "structured_extractors",
+    "workflow_lattice",
 ]

@@ -196,6 +196,18 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         if args.command == "extract":
             return _cmd_extract(args)
+        if args.command == "workflow-lattice":
+            wl = importlib.import_module("mirror.guards.workflow_lattice")
+            sub_argv = []
+            if args.rev_range is not None:
+                sub_argv.extend(["--range", args.rev_range, "--repo-root", args.repo_root])
+            if args.before_dir is not None:
+                sub_argv.extend(["--before-dir", args.before_dir])
+            if args.after_dir is not None:
+                sub_argv.extend(["--after-dir", args.after_dir])
+            if args.as_json:
+                sub_argv.append("--json")
+            return int(wl.main(sub_argv))
     except (ValueError, KeyError, OSError, RecursionError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2

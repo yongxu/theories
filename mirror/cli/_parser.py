@@ -868,4 +868,39 @@ def build_parser() -> argparse.ArgumentParser:
     p_ext_ci.add_argument("--normative-alternative", action="append", default=[])
     p_ext_ci.add_argument("--json", action="store_true", dest="as_json")
 
+    # workflow-lattice (full-tree GitHub Actions permission-lattice & inventory diff)
+    p_wl = sub.add_parser(
+        "workflow-lattice",
+        help=(
+            "Compare full .github/workflows trees across the GitHub Actions "
+            "permission lattice and workflow/job inventory (zero diff-hunk truncation)."
+        ),
+        epilog=(
+            "Exit codes: 0 = CLEAN/HARDENING_ONLY; 1 = REVIEW_REQUIRED; "
+            "2 = PARSE_INCOMPLETE or input error."
+        ),
+    )
+    p_wl.add_argument(
+        "--range",
+        dest="rev_range",
+        default=None,
+        help="Git revision range <base>..<head> (reads full files via git ls-tree + git show).",
+    )
+    p_wl.add_argument(
+        "--repo-root",
+        default=".",
+        help="Repository root path for --range (default: .).",
+    )
+    p_wl.add_argument(
+        "--before-dir",
+        default=None,
+        help="Before workflow directory tree (used with --after-dir).",
+    )
+    p_wl.add_argument(
+        "--after-dir",
+        default=None,
+        help="After workflow directory tree (used with --before-dir).",
+    )
+    p_wl.add_argument("--json", action="store_true", dest="as_json")
+
     return parser
