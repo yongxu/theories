@@ -604,6 +604,7 @@ def generate_index(repo_root: Path) -> str:
     total_files = len(records)
     n_strict = sum(1 for r in records if r["ax_tier"] == "0-ax strict `#[]`")
     n_legacy = sum(1 for r in records if r["ax_tier"] == "0-ax legacy `.injEq`")
+    n_meta = sum(1 for r in records if r["ax_tier"] == "Meta (std 3-ax)")
     n_init_three = sum(1 for r in records if r["ax_tier"] == "Init 3-ax")
     n_mathlib = sum(1 for r in records if r["ax_tier"] == "Mathlib 3-ax")
     n_quar = sum(1 for r in records if r["quarantined"])
@@ -631,7 +632,7 @@ def generate_index(repo_root: Path) -> str:
         "## Summary",
         "",
         f"- Total `.lean` files under `formal/Dao/`: `{total_files}`",
-        f"- Axiom tiers: `{n_strict}` strict `#[]`, `{n_legacy}` legacy `.injEq` exempt, `{n_init_three}` Init 3-ax, `{n_mathlib}` Mathlib 3-ax, `{n_quar}` quarantined strict `#[]`",
+        f"- Axiom tiers: `{n_strict}` strict `#[]`, `{n_legacy}` legacy `.injEq` exempt, `{n_meta}` Meta (std 3-ax), `{n_init_three}` Init 3-ax, `{n_mathlib}` Mathlib 3-ax, `{n_quar}` quarantined strict `#[]`, `{n_tooling}` tooling (audit/CLI)",
         f"- Lifecycle tiers: `{n_spine}` `spine`, `{n_ext}` `extension`, `{n_quar}` `quarantined`, `{n_tooling}` `tooling`",
         f"- Status headers (`STATUS YYYY-MM-DD`): `{n_retracted}` `retracted`, `{n_narrowed}` `narrowed`",
         f"- External pins: {nanoda_counts}, `{n_bridge}` `bridge-pinned`",
