@@ -319,10 +319,19 @@ structure ChannelBridge (S : Type u) (Act : Type v) (I : Type w) (B : Type x) (J
   floorRespectsGuarded : ∀ s j, sys.floor s → guarded j → load s j ≤ ceiling j
 
 /-- Physical transition process on `BoundarySystem`: action `a` must satisfy `sys.on s a`
-and transition via `sys.next s a t`. -/
+and transition via `sys.next s a t`.
+
+Disambiguation: distinct from `OpenBearerExpansion.physProc`, which uses `sys.next s a t` without
+the `sys.on s a` guard (aliased below as `enabledProcess`). -/
 def physProc {S : Type u} {Act : Type v} {I : Type w} {B : Type x}
     (sys : BoundarySystem S Act I B) : Process S Act :=
   ⟨fun s a t => sys.on s a ∧ sys.next s a t⟩
+
+/-- Guarded alias for `CompatBoundary.physProc` (`sys.on s a ∧ sys.next s a t`), distinguishing it
+from `OpenBearerExpansion.rawProcess` / `OpenBearerExpansion.physProc` (`sys.next s a t`). -/
+abbrev enabledProcess {S : Type u} {Act : Type v} {I : Type w} {B : Type x}
+    (sys : BoundarySystem S Act I B) : Process S Act :=
+  physProc sys
 
 /-- Trajectory-level coupling between an executable physical trajectory `(traj, stepAct)` on
 `bridge.sys` (`∀ t, sys.on (traj t) (stepAct t) ∧ sys.next (traj t) (stepAct t) (traj (t + 1))`)

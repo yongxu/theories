@@ -163,7 +163,8 @@ Connects `Dao.Core.Number.NumberGenesis` (`Stock TreeTag`, derived `SameUnit`, `
    `ItemState` pair admits no common `nonProbeOK` action or internal rewrite escape.
 3. Probe-gated `itemChannel` satisfies `HandoffPostRecoverable` for the selected recovery protocol
    on `shiftedRange` and restores live `ViabilityKernel`, while `stBarren` (same `stockTotalCount = 2`,
-   100% distinguished by `.probe`) remains unrecoverable on every finite `ItemState` trace.
+   with `probeReadout postH ≠ probeReadout postB`; note `postM` and `postB` both read `false`)
+   remains unrecoverable on every finite `ItemState` trace.
 
 Honest scope note: lifecycle transitions execute in `ItemState` after projection (`toItemState`),
 not as a lifted transition system on `StockItemState`. Algebraic/source obstructions in

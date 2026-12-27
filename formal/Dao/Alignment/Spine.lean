@@ -202,14 +202,14 @@ theorem prefixSplitRefutesTimelyCorrection
   refine ⟨fun alarm hSound => splitPassesBad hSplit alarm hSound,
     splitRefutesExactCert hSplit, ?_⟩
   rintro ⟨π, _, hWorks⟩
-  have hG : TimelyOK OK e g (π (e.probeOut g)) := hWorks g ⟨hgD, hgCell⟩
-  have hB : TimelyOK OK e b (π (e.probeOut b)) := hWorks b ⟨hbD, hbCell⟩
-  have hOutEq : e.probeOut g = e.probeOut b :=
-    (hFactor g).trans ((congrArg read hSamePrefix).trans (hFactor b).symm)
-  have hActEq : π (e.probeOut g) = π (e.probeOut b) := congrArg π hOutEq
-  have hB' : OK b (π (e.probeOut g)) :=
-    Eq.subst (motive := OK b) hActEq.symm hB.1
-  exact hDisjoint (π (e.probeOut g)) hG.1 hB'
+  exact Response.conflict
+    (B := fun tr => D tr ∧ q tr = z)
+    (q := e.probeOut)
+    (ok := OK)
+    ⟨hgD, hgCell⟩ ⟨hbD, hbCell⟩
+    ((hFactor g).trans ((congrArg read hSamePrefix).trans (hFactor b).symm))
+    hDisjoint
+    ⟨π, fun tr hTr => (hWorks tr hTr).1⟩
 
 /-- **L1 Causal-Graph Latency Floor (`causalLatencyForcesPrefixBlindness`):**
 directly surfaces `Dao.Core.Communication.Differences.mustBeInTime` on the alignment spine:
@@ -1977,12 +1977,17 @@ theorem extendedNormativeBoundariesOnSpine
    Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.scarcityIsOughtBoundary,
    Dao.Alignment.Theory.MultiAgentCoSelection.commonsAllocationParamIndep mp ms hValid F B hBudget⟩
 
-/-- **Cross-Layer Drop-Premise Sharpness (`sixLayerDropPremiseSharpness`):**
-verifies that each layer adds a non-redundant obstruction:
-- L1 → L2: excess observation lag destroys causal release (`excessObservationLagBreaksReleaseWitness`);
-- L2 → L3: 3-of-4 local consistency still fails global gluing (`localConsistencyNotImpliesGlobalGluingWitness`);
-- L4: removing all five non-soft channels traps every sound alarm (`nightmareCornerImpossibility`);
-- L5: self-endorsing coarsening or port closure destroys `MetaRevisable` (`metaRevisionObstructionsOnSpine`). -/
+/-- **Four-Witness Conjunction Across Separate Models (`sixLayerDropPremiseSharpness`):**
+Despite its legacy name, this theorem is a 4-witness conjunction drawn from separate standalone
+models — it does **not** prove mutual independence of six layers on a shared loop (and does not
+include an L4 / `nightmareCornerImpossibility` or L6 conjunct):
+1. `excessObservationLagBreaksReleaseWitness.2`: in the `VoluntaryRelease` model,
+   `detectLag := 2` prevents any causal policy from surviving both `.unshifted` and `.shifted`;
+2. `localConsistencyNotImpliesGlobalGluingWitness.2`: in the `HypergraphGluing` Tseitin witness,
+   no assignment satisfies `ParitySatisfies 6 tseitinAll`;
+3. `metaRevisionObstructionsOnSpine.1`: in `SelfEndorseWitness`, coarsening destroys `MetaRevisable`;
+4. `metaRevisionObstructionsOnSpine.2`: in `PortClosureWitness`, closing the port destroys
+   `MetaRevisable`. -/
 theorem sixLayerDropPremiseSharpness :
     (∀ π : CausalPolicy,
       ¬ (SafeRun { initReserve := 10, floor := 2, holdDrain := 3, shiftCost := 3,

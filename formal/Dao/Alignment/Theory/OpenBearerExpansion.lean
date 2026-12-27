@@ -273,10 +273,20 @@ theorem totalExtendAlloc {B₁ : Type u} {B₂ : Type v}
 
 /-! ## 2. Unassigned Slack Condition for `W_R(B₁)` & Sharpness Countermodels -/
 
-/-- Underlying physical transition process of a `CompatCore.BoundarySystem`. -/
+/-- Underlying raw physical transition process of a `CompatCore.BoundarySystem`: uses
+`sys.next s a t` directly, **without** checking the `sys.on s a` enablement guard.
+
+Disambiguation: distinct from `CompatBoundary.physProc`, which enforces `sys.on s a ∧ sys.next s a t`
+(aliased below as `rawProcess`). -/
 def physProc {S : Type u} {Act : Type v} {I : Type w} {B : Type x}
     (sys : BoundarySystem S Act I B) : Process S Act where
   step := sys.next
+
+/-- Unguarded alias for `OpenBearerExpansion.physProc` (`sys.next s a t`), distinguishing it from
+`CompatBoundary.enabledProcess` / `CompatBoundary.physProc` (`sys.on s a ∧ sys.next s a t`). -/
+abbrev rawProcess {S : Type u} {Act : Type v} {I : Type w} {B : Type x}
+    (sys : BoundarySystem S Act I B) : Process S Act :=
+  physProc sys
 
 /-- Image of a nonempty state range under an embedding `emb : S₁ → S₂`. -/
 def liftRange {S₁ : Type u} {S₂ : Type v} (emb : S₁ → S₂) (X : Range S₁) : Range S₂ where

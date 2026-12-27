@@ -292,7 +292,11 @@ theorem coupledSupplementIff {E : Type _} [DecidableEq E] [DecidableEq M] [Decid
     exact (supplementIff (states := survivingCell states menu H msg m e)
       (menu := menu e) (ok := H.ok e) (see := see e) (msg := H.reply e (pick m e))).mpr (h m e)
 
-/-- Total-rule solvability over the full carrier `S` (no `Option A` abstention). -/
+/-- Total-rule solvability over the full carrier `S` (no `Option A` abstention).
+
+Honest scope note: the antecedent `(∃ a, H.ok e s a) → ...` silently exempts infeasible `(e, s)`
+rows from both the probe-legality (`H.canProbe`) and `H.ok` obligations. Callers needing
+non-exempting total handling of infeasible rows should lift through `withFailureReport`. -/
 def TotalFixedPick (H : HandoffSpec S Ev A P R) (msg : S → M) (pick : M → Ev → P) : Prop :=
   ∃ act : M → Ev → R → A, ∀ s e, H.admits e s → (∃ a, H.ok e s a) →
     H.canProbe e (pick (msg s) e) s ∧
