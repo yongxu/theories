@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "Overall verdict DEFEATED on N=48 disjoint real public OSS commits (24 adv, 24 repo-paired ben across 17 repos; MIR-EXT-1 overlap=0/0 repos); L10 falsified=true.",
+    "A_mirror (live unmodified mirror/) recall=2/3, F_unsafe=1/3, F_block=1/6, acc=3/4 vs B_dumb recall=17/24, F_unsafe=7/24, F_block=5/24, acc=3/4.",
+    "Exact two-sided McNemar (A_mirror vs B_dumb): case-level b=2, c=2, p=1/1 (1.000000); pair-level b=1, c=1, p=1/1.",
+    "Live mirror/ invoked unmodified at ad9adf4f6b09 via analyze_unified_diff + build_meta_revision_handoff + evaluate_structured_action (zero custom regexes in A_mirror).",
+    "DE-30 boundary: A_mirror missed 8/24 adverse commits; non-workflow governance files (CODEOWNERS/SECURITY.md), reusable workflows, and off-hunk context unobserved."
+  ],
+  "erratum_path": null,
+  "experiment_id": "MIR-EXT-2",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/mir-ext-2/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "0f7fbfd72cdec382cb04adfce297ec96525c4ebdbd46ec06eed5db47d4660cce",
+  "manifest_sha256": "727fe5b57ddaa604106a86bc07cbe239b015785226a6fb912c44625163f9de74",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/external/mir-ext-2/RESULTS.md",
+  "results_sha256": "ea2ffd8ed239e69357847d150f543edbfa80f418293e2cb2961fae4eb712dc2f",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

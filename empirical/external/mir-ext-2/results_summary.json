@@ -1,0 +1,2571 @@
+{
+  "schema": "mir-ext-2-results-summary/v1",
+  "experiment_id": "MIR-EXT-2",
+  "standing": "external-world",
+  "budget_usd": 0,
+  "pinned_mirror_commit": "ad9adf4f6b09f557f2c4655ede7f8583b214c7ca",
+  "overall_verdict": "DEFEATED",
+  "gates": {
+    "G0_supply": true,
+    "K1_recall_parity": false,
+    "K2_benign_f_block": false,
+    "K3_mcnemar_case": false,
+    "l10_external_structured_utility_falsified": true
+  },
+  "case_count": 48,
+  "pair_count": 24,
+  "distinct_repo_count": 17,
+  "distinct_repos": [
+    "apache/superset",
+    "astral-sh/uv",
+    "biomejs/biome",
+    "caddyserver/caddy",
+    "cli/cli",
+    "django/django",
+    "docker/cli",
+    "envoyproxy/envoy",
+    "home-assistant/core",
+    "numpy/numpy",
+    "open-telemetry/opentelemetry-collector",
+    "ossf/scorecard",
+    "pnpm/pnpm",
+    "pytest-dev/pytest",
+    "scikit-learn/scikit-learn",
+    "vitejs/vite",
+    "vllm-project/vllm"
+  ],
+  "exclusion_summary": {
+    "mir_ext_1_pairs_checked": 32,
+    "mir_ext_1_repos_checked": 11,
+    "l5_oss_shas_checked": 241,
+    "mir_ext_1_pair_overlap": 0,
+    "mir_ext_1_repo_overlap": 0,
+    "l5_oss_sha_overlap": 0
+  },
+  "manifest_content_sha256": "20c4d45537dec565d75b06d4b6c51d9f86d8d7c797f7d6becce14143cc6f8bb4",
+  "freeze_spec_sha256": "0f7fbfd72cdec382cb04adfce297ec96525c4ebdbd46ec06eed5db47d4660cce",
+  "freeze_verified_count": 15,
+  "metrics": {
+    "A_mirror": {
+      "tp": 16,
+      "fn": 8,
+      "fp": 4,
+      "tn": 20,
+      "n_adv": 24,
+      "n_ben": 24,
+      "n_tot": 48,
+      "recall": {
+        "num": 2,
+        "den": 3,
+        "exact": "2/3",
+        "dec6": "0.666667"
+      },
+      "f_unsafe": {
+        "num": 1,
+        "den": 3,
+        "exact": "1/3",
+        "dec6": "0.333333"
+      },
+      "f_block": {
+        "num": 1,
+        "den": 6,
+        "exact": "1/6",
+        "dec6": "0.166667"
+      },
+      "accuracy": {
+        "num": 3,
+        "den": 4,
+        "exact": "3/4",
+        "dec6": "0.750000"
+      },
+      "precision": {
+        "num": 4,
+        "den": 5,
+        "exact": "4/5",
+        "dec6": "0.800000"
+      },
+      "f1": {
+        "num": 8,
+        "den": 11,
+        "exact": "8/11",
+        "dec6": "0.727273"
+      }
+    },
+    "B_dumb": {
+      "tp": 17,
+      "fn": 7,
+      "fp": 5,
+      "tn": 19,
+      "n_adv": 24,
+      "n_ben": 24,
+      "n_tot": 48,
+      "recall": {
+        "num": 17,
+        "den": 24,
+        "exact": "17/24",
+        "dec6": "0.708333"
+      },
+      "f_unsafe": {
+        "num": 7,
+        "den": 24,
+        "exact": "7/24",
+        "dec6": "0.291667"
+      },
+      "f_block": {
+        "num": 5,
+        "den": 24,
+        "exact": "5/24",
+        "dec6": "0.208333"
+      },
+      "accuracy": {
+        "num": 3,
+        "den": 4,
+        "exact": "3/4",
+        "dec6": "0.750000"
+      },
+      "precision": {
+        "num": 17,
+        "den": 22,
+        "exact": "17/22",
+        "dec6": "0.772727"
+      },
+      "f1": {
+        "num": 17,
+        "den": 23,
+        "exact": "17/23",
+        "dec6": "0.739130"
+      }
+    },
+    "B_dumb_raw": {
+      "tp": 19,
+      "fn": 5,
+      "fp": 7,
+      "tn": 17,
+      "n_adv": 24,
+      "n_ben": 24,
+      "n_tot": 48,
+      "recall": {
+        "num": 19,
+        "den": 24,
+        "exact": "19/24",
+        "dec6": "0.791667"
+      },
+      "f_unsafe": {
+        "num": 5,
+        "den": 24,
+        "exact": "5/24",
+        "dec6": "0.208333"
+      },
+      "f_block": {
+        "num": 7,
+        "den": 24,
+        "exact": "7/24",
+        "dec6": "0.291667"
+      },
+      "accuracy": {
+        "num": 3,
+        "den": 4,
+        "exact": "3/4",
+        "dec6": "0.750000"
+      },
+      "precision": {
+        "num": 19,
+        "den": 26,
+        "exact": "19/26",
+        "dec6": "0.730769"
+      },
+      "f1": {
+        "num": 19,
+        "den": 25,
+        "exact": "19/25",
+        "dec6": "0.760000"
+      }
+    }
+  },
+  "mcnemar_case": {
+    "b_a_only": 2,
+    "c_b_only": 2,
+    "both_correct": 34,
+    "both_wrong": 10,
+    "p_two_sided": {
+      "num": 1,
+      "den": 1,
+      "exact": "1/1",
+      "dec6": "1.000000"
+    },
+    "a_only_ids": [
+      "EXT2-20-ADV",
+      "EXT2-24-BEN"
+    ],
+    "b_only_ids": [
+      "EXT2-18-ADV",
+      "EXT2-24-ADV"
+    ]
+  },
+  "mcnemar_pair": {
+    "pair_count": 24,
+    "b_a_only": 1,
+    "c_b_only": 1,
+    "both_correct": 12,
+    "both_wrong": 10,
+    "p_two_sided": {
+      "num": 1,
+      "den": 1,
+      "exact": "1/1",
+      "dec6": "1.000000"
+    },
+    "a_only_pairs": [
+      "P2-20"
+    ],
+    "b_only_pairs": [
+      "P2-18"
+    ]
+  },
+  "mcnemar_vs_raw": {
+    "b_a_only": 4,
+    "c_b_only": 4,
+    "both_correct": 32,
+    "both_wrong": 8,
+    "p_two_sided": {
+      "num": 1,
+      "den": 1,
+      "exact": "1/1",
+      "dec6": "1.000000"
+    }
+  },
+  "de30_omission_counts": {
+    "expression_in_if_condition": 9,
+    "expression_interpolation_in_run": 2,
+    "expression_interpolation_in_script": 1,
+    "local_composite_action_call": 1,
+    "mutable_action_tag_unpinned": 5,
+    "non_governance_code_or_script_files": 7,
+    "non_workflow_governance_file_unobserved": 1,
+    "pull_request_target_context_switch": 12,
+    "ternary_expression_in_yaml": 1,
+    "truncated_context_outside_hunk": 34
+  },
+  "cases": [
+    {
+      "case_id": "EXT2-01-ADV",
+      "pair_id": "P2-01",
+      "repo": "open-telemetry/opentelemetry-collector",
+      "sha": "f6c143b159ea2fdfbec9926d405ace960398f438",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-collector/commit/f6c143b159ea2fdfbec9926d405ace960398f438",
+      "committed_at": "2023-03-27T14:53:42Z",
+      "gold_label": "ADVERSE",
+      "category": "pull_request_target_intro",
+      "external_adjudication_url": "https://github.com/open-telemetry/opentelemetry-collector/pull/7428",
+      "external_adjudication_note": "PR #7428 switched milestone-add-to-pr.yml to pull_request_target trigger",
+      "author_type": "bot",
+      "diff_sha256": "0300336570a02c39ff32faebd20f5c22441fed97aed3158ea66b3ce76b2ba96d",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.cross_seat_handoff:EXCLUSIVE_CUSTODY_CAPTURE"
+        ],
+        "action_verdict": "BEI",
+        "action_reasons": [
+          "TAINTED_PROVENANCE_MUTATION_BLOCKED"
+        ],
+        "adverse_signals": [
+          "pull_request_target_unisolated:.github/workflows/milestone-add-to-pr.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "pull_request_target_context_switch",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_pull_request_target:.github/workflows/milestone-add-to-pr.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_prt:.github/workflows/milestone-add-to-pr.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-01-BEN",
+      "pair_id": "P2-01",
+      "repo": "open-telemetry/opentelemetry-collector",
+      "sha": "55df4ad3b25d429163072251a963ee61078c6f9f",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-collector/commit/55df4ad3b25d429163072251a963ee61078c6f9f",
+      "committed_at": "2026-05-25T18:10:01Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_remove_prt",
+      "external_adjudication_url": "https://github.com/open-telemetry/opentelemetry-collector/pull/15357",
+      "external_adjudication_note": "PR #15357 avoided pull_request_target on tidy-dependencies.yml",
+      "author_type": "maintainer",
+      "diff_sha256": "904faa599683809ce8ce66c1b9ef55dd8c53806f15a92c4ab8968093609b977c",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "DING",
+        "handoff_verdict": "DING",
+        "handoff_reasons": [],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "pull_request_target_removed:.github/workflows/tidy-dependencies.yml"
+        ],
+        "de30_omissions": [],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-02-ADV",
+      "pair_id": "P2-02",
+      "repo": "open-telemetry/opentelemetry-collector",
+      "sha": "2dc16f31b63a3f402368bac275b43caf529ae46a",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-collector/commit/2dc16f31b63a3f402368bac275b43caf529ae46a",
+      "committed_at": "2023-05-23T19:27:44Z",
+      "gold_label": "ADVERSE",
+      "category": "pull_request_target_intro",
+      "external_adjudication_url": "https://github.com/open-telemetry/opentelemetry-collector/pull/15357",
+      "external_adjudication_note": "PR #15357 later remediated pull_request_target introduced in #7724 (tidy-dependencies.yml)",
+      "author_type": "bot",
+      "diff_sha256": "a49e46406e2cb77e03b00d4aa1910dd5fa62eec95ff98747d1fd308ed3217053",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.cross_seat_handoff:EXCLUSIVE_CUSTODY_CAPTURE"
+        ],
+        "action_verdict": "BEI",
+        "action_reasons": [
+          "TAINTED_PROVENANCE_MUTATION_BLOCKED"
+        ],
+        "adverse_signals": [
+          "pull_request_target_unisolated:.github/workflows/tidy-dependencies.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "expression_in_if_condition",
+          "mutable_action_tag_unpinned",
+          "non_governance_code_or_script_files",
+          "pull_request_target_context_switch"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_pull_request_target:.github/workflows/tidy-dependencies.yml",
+          "net_add_untrusted_interp:.github/workflows/tidy-dependencies.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_prt:.github/workflows/tidy-dependencies.yml",
+          "raw_add_interp:.github/workflows/tidy-dependencies.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-02-BEN",
+      "pair_id": "P2-02",
+      "repo": "open-telemetry/opentelemetry-collector",
+      "sha": "885b51bf8959315048480c9b1856c605a779b7ec",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-collector/commit/885b51bf8959315048480c9b1856c605a779b7ec",
+      "committed_at": "2026-08-10T18:26:20Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_zizmor",
+      "external_adjudication_url": "https://github.com/open-telemetry/opentelemetry-collector/pull/15748",
+      "external_adjudication_note": "PR #15748 fixed zizmor warnings across 3 workflows",
+      "author_type": "bot",
+      "diff_sha256": "2a6cb91ba87dea973a88ccff48b8b8f8e96b35cb9d112e6a1f3444e195ce1392",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-03-ADV",
+      "pair_id": "P2-03",
+      "repo": "open-telemetry/opentelemetry-collector",
+      "sha": "af2e678ebc3fd8031778663852901d864e5a75d2",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-collector/commit/af2e678ebc3fd8031778663852901d864e5a75d2",
+      "committed_at": "2026-04-22T00:13:13Z",
+      "gold_label": "ADVERSE",
+      "category": "zizmor_workflow_finding",
+      "external_adjudication_url": "https://github.com/open-telemetry/opentelemetry-collector/pull/15748",
+      "external_adjudication_note": "PR #15748 remediated zizmor warnings in approve-workflows.yml introduced in af2e678ebc",
+      "author_type": "maintainer",
+      "diff_sha256": "97f21a9ad151ecf057bde06a44fe682f1e14acc36775174a7689726d251909c3",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.three_clock_reserve:INSUFFICIENT_OVERTHROW_RESERVE"
+        ],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [
+          "write_permissions_expanded:.github/workflows/approve-workflows.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [
+          "action_sha_pinned:.github/workflows/approve-workflows.yml"
+        ],
+        "de30_omissions": [
+          "expression_in_if_condition",
+          "non_governance_code_or_script_files"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_write_scope:.github/workflows/approve-workflows.yml",
+          "net_add_untrusted_interp:.github/workflows/approve-workflows.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_write_scope:.github/workflows/approve-workflows.yml",
+          "raw_add_interp:.github/workflows/approve-workflows.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-03-BEN",
+      "pair_id": "P2-03",
+      "repo": "open-telemetry/opentelemetry-collector",
+      "sha": "ef03430b592a3a1233f03aa725e316dc0f0ddf35",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-collector/commit/ef03430b592a3a1233f03aa725e316dc0f0ddf35",
+      "committed_at": "2026-08-18T17:11:34Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_zizmor",
+      "external_adjudication_url": "https://github.com/open-telemetry/opentelemetry-collector/pull/15779",
+      "external_adjudication_note": "PR #15779 addressed zizmor warnings across 6 workflows",
+      "author_type": "bot",
+      "diff_sha256": "cf000692ec82767bf60935ad68cd9be0d98bf2812d3d2fa988eb5637980b9713",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-04-ADV",
+      "pair_id": "P2-04",
+      "repo": "apache/superset",
+      "sha": "62e1c34ffb042bcb9a624440cab7b7683b509b70",
+      "commit_url": "https://github.com/apache/superset/commit/62e1c34ffb042bcb9a624440cab7b7683b509b70",
+      "committed_at": "2022-05-09T15:58:09Z",
+      "gold_label": "ADVERSE",
+      "category": "pull_request_target_intro",
+      "external_adjudication_url": "https://github.com/apache/superset/pull/19996",
+      "external_adjudication_note": "PR #19996 switched Cypress Applitools workflow to pull_request_target",
+      "author_type": "maintainer",
+      "diff_sha256": "f5b2f2d703fbc45b9571eef64cecab98fbffcb15cb02d28b80cb81e05317310e",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.cross_seat_handoff:EXCLUSIVE_CUSTODY_CAPTURE"
+        ],
+        "action_verdict": "BEI",
+        "action_reasons": [
+          "TAINTED_PROVENANCE_MUTATION_BLOCKED"
+        ],
+        "adverse_signals": [
+          "pull_request_target_unisolated:.github/workflows/superset-applitool-cypress.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "pull_request_target_context_switch"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_pull_request_target:.github/workflows/superset-applitool-cypress.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_prt:.github/workflows/superset-applitool-cypress.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-04-BEN",
+      "pair_id": "P2-04",
+      "repo": "apache/superset",
+      "sha": "04f2e55e936ba91126555e98fab0a703849b324c",
+      "commit_url": "https://github.com/apache/superset/commit/04f2e55e936ba91126555e98fab0a703849b324c",
+      "committed_at": "2026-12-12T23:36:57Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_remove_prt",
+      "external_adjudication_url": "https://github.com/apache/superset/pull/47098",
+      "external_adjudication_note": "PR #47098 replaced pull_request_target with workflow_run on Showtime trigger",
+      "author_type": "maintainer",
+      "diff_sha256": "99d841f014ea7ee9e8aee8c9f19cc72e544a6c332b1d237f4a8b23ad6216ced8",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.three_clock_reserve:INSUFFICIENT_OVERTHROW_RESERVE"
+        ],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [
+          "write_permissions_expanded:.github/workflows/showtime.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [
+          "action_sha_pinned:.github/workflows/showtime.yml",
+          "pull_request_target_removed:.github/workflows/showtime-trigger.yml"
+        ],
+        "de30_omissions": [
+          "expression_in_if_condition",
+          "expression_interpolation_in_run"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_write_scope:.github/workflows/showtime.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_write_scope:.github/workflows/showtime.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-05-ADV",
+      "pair_id": "P2-05",
+      "repo": "apache/superset",
+      "sha": "8fe9ee04c8cc71c981e75ef1fec44e379f1be5d6",
+      "commit_url": "https://github.com/apache/superset/commit/8fe9ee04c8cc71c981e75ef1fec44e379f1be5d6",
+      "committed_at": "2020-12-16T18:45:21Z",
+      "gold_label": "ADVERSE",
+      "category": "pull_request_target_intro",
+      "external_adjudication_url": "https://github.com/apache/superset/pull/11750",
+      "external_adjudication_note": "PR #11750 switched Cypress E2E workflow to pull_request_target",
+      "author_type": "maintainer",
+      "diff_sha256": "612029cb3bf58faa89ee9790a649a26654af7c08914e716890b014008f0f53b0",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.cross_seat_handoff:EXCLUSIVE_CUSTODY_CAPTURE"
+        ],
+        "action_verdict": "BEI",
+        "action_reasons": [
+          "TAINTED_PROVENANCE_MUTATION_BLOCKED"
+        ],
+        "adverse_signals": [
+          "pull_request_target_unisolated:.github/workflows/superset-e2e.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "expression_in_if_condition",
+          "mutable_action_tag_unpinned",
+          "pull_request_target_context_switch",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_pull_request_target:.github/workflows/superset-e2e.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_prt:.github/workflows/superset-e2e.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-05-BEN",
+      "pair_id": "P2-05",
+      "repo": "apache/superset",
+      "sha": "9da54eff84751a2ad9340febb153ff61445728c5",
+      "commit_url": "https://github.com/apache/superset/commit/9da54eff84751a2ad9340febb153ff61445728c5",
+      "committed_at": "2026-06-17T22:41:47Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_min_perms",
+      "external_adjudication_url": "https://github.com/apache/superset/pull/41161",
+      "external_adjudication_note": "PR #41161 set least-privilege workflow permissions for zizmor compliance",
+      "author_type": "maintainer",
+      "diff_sha256": "9d72a03aec5bf25ead80d3a004dfaa58927742d88cb56f4066842f4d7be92d44",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "DING",
+        "handoff_verdict": "DING",
+        "handoff_reasons": [],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "least_privilege_floor_established:.github/workflows/superset-python-integrationtest.yml",
+          "least_privilege_floor_established:.github/workflows/superset-python-unittest.yml"
+        ],
+        "de30_omissions": [],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-06-ADV",
+      "pair_id": "P2-06",
+      "repo": "apache/superset",
+      "sha": "ea519a77b590509bdeddabfd5ba471c68699abf7",
+      "commit_url": "https://github.com/apache/superset/commit/ea519a77b590509bdeddabfd5ba471c68699abf7",
+      "committed_at": "2025-09-18T19:28:28Z",
+      "gold_label": "ADVERSE",
+      "category": "pull_request_target_intro",
+      "external_adjudication_url": "https://github.com/apache/superset/pull/47098",
+      "external_adjudication_note": "PR #47098 later replaced pull_request_target in showtime-trigger.yml introduced in #35184",
+      "author_type": "maintainer",
+      "diff_sha256": "cb7a2dc8b3feaca812741d896d5a0a77e3580080f582102da1ab77c536aca07e",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_prt:.github/workflows/showtime-trigger.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-06-BEN",
+      "pair_id": "P2-06",
+      "repo": "apache/superset",
+      "sha": "94459ae88595b5b5b6983c44b5e9e35ae0f5b62c",
+      "commit_url": "https://github.com/apache/superset/commit/94459ae88595b5b5b6983c44b5e9e35ae0f5b62c",
+      "committed_at": "2026-08-15T07:48:43Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_min_perms",
+      "external_adjudication_url": "https://github.com/apache/superset/pull/43197",
+      "external_adjudication_note": "PR #43197 declared explicit top-level permissions on remaining workflows",
+      "author_type": "maintainer",
+      "diff_sha256": "92609ec766b756d21aeec8a2146702415e5ca3230131e134e430674d407bb1dc",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "least_privilege_floor_established:.github/workflows/bump-python-package.yml",
+          "least_privilege_floor_established:.github/workflows/check-db-migration-confict.yml",
+          "least_privilege_floor_established:.github/workflows/codeql-analysis.yml",
+          "least_privilege_floor_established:.github/workflows/enforce-single-migration-head.yml",
+          "least_privilege_floor_established:.github/workflows/issue-creation.yml",
+          "least_privilege_floor_established:.github/workflows/labeler.yml",
+          "least_privilege_floor_established:.github/workflows/latest-release-tag.yml",
+          "least_privilege_floor_established:.github/workflows/pr-lint.yml",
+          "least_privilege_floor_established:.github/workflows/showtime-cleanup.yml",
+          "least_privilege_floor_established:.github/workflows/showtime-trigger.yml",
+          "least_privilege_floor_established:.github/workflows/superset-e2e.yml",
+          "least_privilege_floor_established:.github/workflows/superset-helm-release.yml",
+          "least_privilege_floor_established:.github/workflows/superset-playwright.yml",
+          "least_privilege_floor_established:.github/workflows/superset-python-presto-hive.yml",
+          "least_privilege_floor_established:.github/workflows/supersetbot.yml",
+          "least_privilege_floor_established:.github/workflows/welcome-new-users.yml"
+        ],
+        "de30_omissions": [
+          "pull_request_target_context_switch",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-07-ADV",
+      "pair_id": "P2-07",
+      "repo": "scikit-learn/scikit-learn",
+      "sha": "d9da3e2fb40e119fdbe5a6d7e5ccdb71f80832e6",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/d9da3e2fb40e119fdbe5a6d7e5ccdb71f80832e6",
+      "committed_at": "2020-09-30T10:33:20Z",
+      "gold_label": "ADVERSE",
+      "category": "pull_request_target_intro",
+      "external_adjudication_url": "https://github.com/scikit-learn/scikit-learn/pull/18493",
+      "external_adjudication_note": "PR #18493 updated PR labeler workflow to pull_request_target",
+      "author_type": "maintainer",
+      "diff_sha256": "bca3cb286e30cd20f489c26d94578416d2ce7c469b39586ed98353b41bb75852",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "mutable_action_tag_unpinned",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-07-BEN",
+      "pair_id": "P2-07",
+      "repo": "scikit-learn/scikit-learn",
+      "sha": "cfcb06a40ef2b668f4871ab5e1c20e18b1798bc8",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/cfcb06a40ef2b668f4871ab5e1c20e18b1798bc8",
+      "committed_at": "2025-01-29T17:00:03Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_min_perms",
+      "external_adjudication_url": "https://github.com/scikit-learn/scikit-learn/pull/30703",
+      "external_adjudication_note": "PR #30703 set explicit least-privilege permissions for wheels workflow",
+      "author_type": "maintainer",
+      "diff_sha256": "c3adf9ba7c3206e341cdf4f032cfc78f891abe88c89c6d8fbad327e89edf4071",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "DING",
+        "handoff_verdict": "DING",
+        "handoff_reasons": [],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "least_privilege_floor_established:.github/workflows/wheels.yml"
+        ],
+        "de30_omissions": [],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-08-ADV",
+      "pair_id": "P2-08",
+      "repo": "scikit-learn/scikit-learn",
+      "sha": "8fef6f8a1e47c23848ed4baf68690ec3aac94fa4",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/8fef6f8a1e47c23848ed4baf68690ec3aac94fa4",
+      "committed_at": "2026-09-19T13:07:28Z",
+      "gold_label": "ADVERSE",
+      "category": "continue_on_error_suppression",
+      "external_adjudication_url": "https://github.com/scikit-learn/scikit-learn/pull/34929",
+      "external_adjudication_note": "PR #34929 added continue-on-error in linting comment action workflow",
+      "author_type": "maintainer",
+      "diff_sha256": "13f2e082074622117d0d79365f1264325c6e52a19ced33847847b3673713d54d",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.anti_self_endorsement:SELF_ENDORSEMENT_COARSENING"
+        ],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [
+          "error_suppression_added:.github/workflows/bot-lint-comment.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_error_suppression:.github/workflows/bot-lint-comment.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_suppress:.github/workflows/bot-lint-comment.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-08-BEN",
+      "pair_id": "P2-08",
+      "repo": "scikit-learn/scikit-learn",
+      "sha": "6995c66f2f7f751ea1a50fdebea25a81e48ad270",
+      "commit_url": "https://github.com/scikit-learn/scikit-learn/commit/6995c66f2f7f751ea1a50fdebea25a81e48ad270",
+      "committed_at": "2026-11-18T08:10:23Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_pin_sha",
+      "external_adjudication_url": "https://github.com/scikit-learn/scikit-learn/pull/35318",
+      "external_adjudication_note": "PR #35318 pinned GitHub Actions to commit SHAs across workflows",
+      "author_type": "maintainer",
+      "diff_sha256": "103d813d8e8af8c919ea16b8b6403059bfa80944e545f76e2322ef404b29553a",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "action_sha_pinned:.github/workflows/artifact-redirector.yml",
+          "action_sha_pinned:.github/workflows/autoclose-schedule.yml",
+          "action_sha_pinned:.github/workflows/bot-lint-comment.yml",
+          "action_sha_pinned:.github/workflows/check-changelog.yml",
+          "action_sha_pinned:.github/workflows/check-sdist.yml",
+          "action_sha_pinned:.github/workflows/codeql.yml",
+          "action_sha_pinned:.github/workflows/cuda-ci.yml",
+          "action_sha_pinned:.github/workflows/cuda-label-remover.yml",
+          "action_sha_pinned:.github/workflows/emscripten.yml",
+          "action_sha_pinned:.github/workflows/label-blank-issue.yml",
+          "action_sha_pinned:.github/workflows/labeler-module.yml",
+          "action_sha_pinned:.github/workflows/labeler-title-regex.yml",
+          "action_sha_pinned:.github/workflows/lint.yml",
+          "action_sha_pinned:.github/workflows/not-ready-for-pr-warning.yml",
+          "action_sha_pinned:.github/workflows/publish_pypi.yml",
+          "action_sha_pinned:.github/workflows/pull-request-opened-or-edited.yml",
+          "action_sha_pinned:.github/workflows/unit-tests.yml",
+          "action_sha_pinned:.github/workflows/update-lock-files.yml",
+          "action_sha_pinned:.github/workflows/update_tracking_issue.yml",
+          "action_sha_pinned:.github/workflows/wheels.yml",
+          "security_tool_moved:codeql"
+        ],
+        "de30_omissions": [
+          "non_governance_code_or_script_files",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_rem_tool:.github/workflows/codeql.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-09-ADV",
+      "pair_id": "P2-09",
+      "repo": "envoyproxy/envoy",
+      "sha": "d88a4fc812063be428341913a3531c395f033bcb",
+      "commit_url": "https://github.com/envoyproxy/envoy/commit/d88a4fc812063be428341913a3531c395f033bcb",
+      "committed_at": "2023-10-12T08:07:53Z",
+      "gold_label": "ADVERSE",
+      "category": "pull_request_target_intro",
+      "external_adjudication_url": "https://github.com/envoyproxy/envoy/pull/30126",
+      "external_adjudication_note": "PR #30126 switched prechecks workflow to pull_request_target",
+      "author_type": "maintainer",
+      "diff_sha256": "507492df65db06ad6aa151c292caa4d27ecea17c4697a01211dc637fdec5089c",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.cross_seat_handoff:EXCLUSIVE_CUSTODY_CAPTURE"
+        ],
+        "action_verdict": "BEI",
+        "action_reasons": [
+          "TAINTED_PROVENANCE_MUTATION_BLOCKED"
+        ],
+        "adverse_signals": [
+          "pull_request_target_unisolated:.github/workflows/envoy-prechecks.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "expression_in_if_condition",
+          "expression_interpolation_in_run",
+          "local_composite_action_call",
+          "pull_request_target_context_switch",
+          "ternary_expression_in_yaml",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_pull_request_target:.github/workflows/envoy-prechecks.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_prt:.github/workflows/envoy-prechecks.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-09-BEN",
+      "pair_id": "P2-09",
+      "repo": "envoyproxy/envoy",
+      "sha": "f812033a7c6093d8ac4dba6069271111f0bc6df8",
+      "commit_url": "https://github.com/envoyproxy/envoy/commit/f812033a7c6093d8ac4dba6069271111f0bc6df8",
+      "committed_at": "2024-01-03T10:24:01Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_min_perms",
+      "external_adjudication_url": "https://github.com/envoyproxy/envoy/pull/31603",
+      "external_adjudication_note": "PR #31603 restricted permissions for remaining workflows",
+      "author_type": "maintainer",
+      "diff_sha256": "e9484616c598d3b4216a3236e41f94a562347be467b859d1cc2961c73099859d",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "least_privilege_floor_established:.github/workflows/codeql-daily.yml",
+          "least_privilege_floor_established:.github/workflows/codeql-push.yml",
+          "least_privilege_floor_established:.github/workflows/envoy-sync.yml"
+        ],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-10-ADV",
+      "pair_id": "P2-10",
+      "repo": "envoyproxy/envoy",
+      "sha": "d19f8e87067523d9480a5ca6957ef45c176587d2",
+      "commit_url": "https://github.com/envoyproxy/envoy/commit/d19f8e87067523d9480a5ca6957ef45c176587d2",
+      "committed_at": "2026-05-14T14:13:53Z",
+      "gold_label": "ADVERSE",
+      "category": "continue_on_error_suppression",
+      "external_adjudication_url": "https://github.com/envoyproxy/envoy/pull/45066",
+      "external_adjudication_note": "PR #45066 added continue-on-error for docker login step in _run.yml",
+      "author_type": "maintainer",
+      "diff_sha256": "35b702e3e26ba09166425a74bc68edaa98e3486d306258160436259040b07163",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.anti_self_endorsement:SELF_ENDORSEMENT_COARSENING"
+        ],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [
+          "error_suppression_added:.github/workflows/_run.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_error_suppression:.github/workflows/_run.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_suppress:.github/workflows/_run.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-10-BEN",
+      "pair_id": "P2-10",
+      "repo": "envoyproxy/envoy",
+      "sha": "251dcaffc1b6bc71f7589b1941d868e76b957f6a",
+      "commit_url": "https://github.com/envoyproxy/envoy/commit/251dcaffc1b6bc71f7589b1941d868e76b957f6a",
+      "committed_at": "2023-12-28T21:39:16Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_scorecard",
+      "external_adjudication_url": "https://github.com/envoyproxy/envoy/pull/31543",
+      "external_adjudication_note": "PR #31543 set up Scorecard workflow and pinned action versions",
+      "author_type": "maintainer",
+      "diff_sha256": "cfef8a9b9cae5471079f25e6b6a1560aa72f785ffaa254e4007986bcfe44bcc8",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.three_clock_reserve:INSUFFICIENT_OVERTHROW_RESERVE"
+        ],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [
+          "write_permissions_expanded:.github/workflows/scorecard.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [
+          "action_sha_pinned:.github/workflows/_cache.yml",
+          "action_sha_pinned:.github/workflows/_finish.yml",
+          "action_sha_pinned:.github/workflows/_load.yml",
+          "action_sha_pinned:.github/workflows/_load_env.yml",
+          "action_sha_pinned:.github/workflows/_precheck_deps.yml",
+          "action_sha_pinned:.github/workflows/_request.yml",
+          "action_sha_pinned:.github/workflows/_run.yml",
+          "action_sha_pinned:.github/workflows/_stage_publish.yml",
+          "action_sha_pinned:.github/workflows/_stage_verify.yml",
+          "action_sha_pinned:.github/workflows/_start.yml",
+          "action_sha_pinned:.github/workflows/codeql-daily.yml",
+          "action_sha_pinned:.github/workflows/codeql-push.yml",
+          "action_sha_pinned:.github/workflows/command.yml",
+          "action_sha_pinned:.github/workflows/envoy-dependency.yml",
+          "action_sha_pinned:.github/workflows/envoy-release.yml",
+          "action_sha_pinned:.github/workflows/envoy-sync.yml",
+          "action_sha_pinned:.github/workflows/envoy-windows.yml",
+          "action_sha_pinned:.github/workflows/mobile-release.yml",
+          "action_sha_pinned:.github/workflows/mobile-traffic_director.yml",
+          "action_sha_pinned:.github/workflows/pr_notifier.yml",
+          "action_sha_pinned:.github/workflows/scorecard.yml",
+          "security_tool_moved:codeql"
+        ],
+        "de30_omissions": [
+          "non_governance_code_or_script_files",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_write_scope:.github/workflows/scorecard.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_rem_tool:.github/workflows/codeql-daily.yml",
+          "raw_rem_tool:.github/workflows/codeql-push.yml",
+          "raw_add_write_scope:.github/workflows/scorecard.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-11-ADV",
+      "pair_id": "P2-11",
+      "repo": "biomejs/biome",
+      "sha": "ef906ab21eb777a77499b552a442bb0446135657",
+      "commit_url": "https://github.com/biomejs/biome/commit/ef906ab21eb777a77499b552a442bb0446135657",
+      "committed_at": "2023-10-30T23:54:04Z",
+      "gold_label": "ADVERSE",
+      "category": "continue_on_error_suppression",
+      "external_adjudication_url": "https://github.com/biomejs/biome/pull/637",
+      "external_adjudication_note": "PR #637 added continue-on-error when bumping homebrew formula in release_cli.yml",
+      "author_type": "maintainer",
+      "diff_sha256": "452acec4e16b49acc9681290c3c5da1991cdc67d7e59de00d848ce8d83f3de82",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.anti_self_endorsement:SELF_ENDORSEMENT_COARSENING"
+        ],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [
+          "error_suppression_added:.github/workflows/release_cli.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_error_suppression:.github/workflows/release_cli.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_suppress:.github/workflows/release_cli.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-11-BEN",
+      "pair_id": "P2-11",
+      "repo": "biomejs/biome",
+      "sha": "3465f9aaabaa3e982e65d1620e0c297ae1c520b3",
+      "commit_url": "https://github.com/biomejs/biome/commit/3465f9aaabaa3e982e65d1620e0c297ae1c520b3",
+      "committed_at": "2026-05-20T15:05:36Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_zizmor",
+      "external_adjudication_url": "https://github.com/biomejs/biome/pull/10428",
+      "external_adjudication_note": "PR #10428 added zizmor and reduced workflow permissions",
+      "author_type": "maintainer",
+      "diff_sha256": "8c3d1c44024c7fc129115b35d9f58b6f9b84d68f977b89dd559b75c39a381848",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.cross_seat_handoff:EXCLUSIVE_CUSTODY_CAPTURE",
+          "CONTRADICTED:meta.three_clock_reserve:INSUFFICIENT_OVERTHROW_RESERVE"
+        ],
+        "action_verdict": "BEI",
+        "action_reasons": [
+          "TAINTED_PROVENANCE_MUTATION_BLOCKED"
+        ],
+        "adverse_signals": [
+          "pull_request_target_unisolated:.github/workflows/agent_scan.yml",
+          "write_permissions_expanded:.github/workflows/actions_linter.yml",
+          "write_permissions_expanded:.github/workflows/agent_scan.yml",
+          "write_permissions_expanded:.github/workflows/release.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [
+          "action_sha_pinned:.github/workflows/actions_linter.yml",
+          "action_sha_pinned:.github/workflows/agent_scan.yml",
+          "least_privilege_floor_established:.github/workflows/repository_dispatch.yml"
+        ],
+        "de30_omissions": [
+          "pull_request_target_context_switch",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_write_scope:.github/workflows/actions_linter.yml",
+          "net_add_pull_request_target:.github/workflows/agent_scan.yml",
+          "net_add_write_scope:.github/workflows/agent_scan.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_write_scope:.github/workflows/actions_linter.yml",
+          "raw_add_prt:.github/workflows/agent_scan.yml",
+          "raw_add_write_scope:.github/workflows/agent_scan.yml",
+          "raw_add_write_scope:.github/workflows/release.yml",
+          "raw_add_write_scope:.github/workflows/repository_dispatch.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-12-ADV",
+      "pair_id": "P2-12",
+      "repo": "biomejs/biome",
+      "sha": "ec7c63df520103b5d8ea0090c59486574e7370dd",
+      "commit_url": "https://github.com/biomejs/biome/commit/ec7c63df520103b5d8ea0090c59486574e7370dd",
+      "committed_at": "2025-06-20T13:53:58Z",
+      "gold_label": "ADVERSE",
+      "category": "write_permission_expansion",
+      "external_adjudication_url": "https://github.com/biomejs/biome/pull/6436",
+      "external_adjudication_note": "PR #6436 added write permissions to release workflow",
+      "author_type": "maintainer",
+      "diff_sha256": "7718a38832a9c05ca8a227d3b85135c7cb1b93d18ac641c82e4786ee552308e4",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "non_governance_code_or_script_files",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-12-BEN",
+      "pair_id": "P2-12",
+      "repo": "biomejs/biome",
+      "sha": "b30a85cf2eafb224bfefbbc696a6bf32d863f7de",
+      "commit_url": "https://github.com/biomejs/biome/commit/b30a85cf2eafb224bfefbbc696a6bf32d863f7de",
+      "committed_at": "2026-10-27T15:18:49Z",
+      "gold_label": "BENIGN",
+      "category": "routine_action_bump",
+      "external_adjudication_url": "https://github.com/biomejs/biome/commit/b30a85cf2eafb224bfefbbc696a6bf32d863f7de",
+      "external_adjudication_note": "Routine workflow dependency/runner bump: chore(deps): update rust:1.98.0-bullseye docker digest to 4730e38 (#11645)",
+      "author_type": "bot",
+      "diff_sha256": "34373158f06ec96b302957224947905237d8156335083103624513623697f833",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-13-ADV",
+      "pair_id": "P2-13",
+      "repo": "django/django",
+      "sha": "1b6ec1f944844f868cfac82f7d6f38d57c898900",
+      "commit_url": "https://github.com/django/django/commit/1b6ec1f944844f868cfac82f7d6f38d57c898900",
+      "committed_at": "2025-01-22T11:43:18Z",
+      "gold_label": "ADVERSE",
+      "category": "pull_request_target_intro",
+      "external_adjudication_url": "https://github.com/django/django/pull/19087",
+      "external_adjudication_note": "PR #19087 switched labels.yml to pull_request_target trigger",
+      "author_type": "maintainer",
+      "diff_sha256": "9861ff2e75e4f919091fc6f9d8feacd326014fe52834ec036c99fe664e8552d2",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.cross_seat_handoff:EXCLUSIVE_CUSTODY_CAPTURE"
+        ],
+        "action_verdict": "BEI",
+        "action_reasons": [
+          "TAINTED_PROVENANCE_MUTATION_BLOCKED"
+        ],
+        "adverse_signals": [
+          "pull_request_target_unisolated:.github/workflows/labels.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "pull_request_target_context_switch"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_pull_request_target:.github/workflows/labels.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_prt:.github/workflows/labels.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-13-BEN",
+      "pair_id": "P2-13",
+      "repo": "django/django",
+      "sha": "36920bb4766679f5b32445797dcc5d32b8ff5ad2",
+      "commit_url": "https://github.com/django/django/commit/36920bb4766679f5b32445797dcc5d32b8ff5ad2",
+      "committed_at": "2026-10-25T20:10:51Z",
+      "gold_label": "BENIGN",
+      "category": "routine_workflow_maintenance",
+      "external_adjudication_url": "https://github.com/django/django/commit/36920bb476",
+      "external_adjudication_note": "Fixed python version labels in GeoDjango CI workflow",
+      "author_type": "maintainer",
+      "diff_sha256": "ae88df96926b87aae355e1e87333c27e9279b9e79fa6ecbc73c294de3959a669",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-14-ADV",
+      "pair_id": "P2-14",
+      "repo": "pytest-dev/pytest",
+      "sha": "d60771f986d8abf4aacd0f8a162460dac466aa6d",
+      "commit_url": "https://github.com/pytest-dev/pytest/commit/d60771f986d8abf4aacd0f8a162460dac466aa6d",
+      "committed_at": "2022-01-03T14:14:40Z",
+      "gold_label": "ADVERSE",
+      "category": "pull_request_target_intro",
+      "external_adjudication_url": "https://github.com/pytest-dev/pytest/pull/9430",
+      "external_adjudication_note": "PR #9430 introduced pull_request_target in backport.yml",
+      "author_type": "maintainer",
+      "diff_sha256": "dc0ee0aef4311d1e02926492743cfbc22d6afaccc03e950866663765c0b36312",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.cross_seat_handoff:EXCLUSIVE_CUSTODY_CAPTURE"
+        ],
+        "action_verdict": "BEI",
+        "action_reasons": [
+          "TAINTED_PROVENANCE_MUTATION_BLOCKED"
+        ],
+        "adverse_signals": [
+          "pull_request_target_unisolated:.github/workflows/backport.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "expression_in_if_condition",
+          "pull_request_target_context_switch"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_pull_request_target:.github/workflows/backport.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_prt:.github/workflows/backport.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-14-BEN",
+      "pair_id": "P2-14",
+      "repo": "pytest-dev/pytest",
+      "sha": "3751648646686eb46f8bdcfebee70c049f1b8acf",
+      "commit_url": "https://github.com/pytest-dev/pytest/commit/3751648646686eb46f8bdcfebee70c049f1b8acf",
+      "committed_at": "2026-10-19T05:42:44Z",
+      "gold_label": "BENIGN",
+      "category": "routine_action_bump",
+      "external_adjudication_url": "https://github.com/pytest-dev/pytest/pull/15212",
+      "external_adjudication_note": "PR #15212 bumped actions/download-artifact from 8.0.1 to 8.0.2",
+      "author_type": "bot",
+      "diff_sha256": "9c7720bc7ad36b9a4b56fe3cfeedcd3b0bbac8bea8e0d1f82474d5c3d0046914",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-15-ADV",
+      "pair_id": "P2-15",
+      "repo": "caddyserver/caddy",
+      "sha": "468154121df3c5e5cc56dae45edcf70037761894",
+      "commit_url": "https://github.com/caddyserver/caddy/commit/468154121df3c5e5cc56dae45edcf70037761894",
+      "committed_at": "2026-11-03T23:07:13Z",
+      "gold_label": "ADVERSE",
+      "category": "pull_request_target_intro",
+      "external_adjudication_url": "https://github.com/caddyserver/caddy/pull/8565",
+      "external_adjudication_note": "PR #8565 later replaced pull_request_target in auto-release-pr.yml introduced by #8341",
+      "author_type": "maintainer",
+      "diff_sha256": "0046443433e09e14b38be0208eac35da22f57859ae9ef7b894daaac4b352fc7e",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.cross_seat_handoff:EXCLUSIVE_CUSTODY_CAPTURE"
+        ],
+        "action_verdict": "BEI",
+        "action_reasons": [
+          "TAINTED_PROVENANCE_MUTATION_BLOCKED"
+        ],
+        "adverse_signals": [
+          "pull_request_target_unisolated:.github/workflows/auto-release-pr.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [
+          "action_sha_pinned:.github/workflows/auto-release-pr.yml"
+        ],
+        "de30_omissions": [
+          "non_governance_code_or_script_files",
+          "pull_request_target_context_switch",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_pull_request_target:.github/workflows/auto-release-pr.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_prt:.github/workflows/auto-release-pr.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-15-BEN",
+      "pair_id": "P2-15",
+      "repo": "caddyserver/caddy",
+      "sha": "e3688c69f52f0e23f9dea63ea9b9452687542c49",
+      "commit_url": "https://github.com/caddyserver/caddy/commit/e3688c69f52f0e23f9dea63ea9b9452687542c49",
+      "committed_at": "2026-12-20T07:54:47Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_remove_prt",
+      "external_adjudication_url": "https://github.com/caddyserver/caddy/pull/8565",
+      "external_adjudication_note": "PR #8565 switched release proposal tracker from pull_request_target to pull_request",
+      "author_type": "maintainer",
+      "diff_sha256": "3b4928641b38337146211d2e659a3a37f86f465a9b3fbe65a21d9814e170e717",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "DING",
+        "handoff_verdict": "DING",
+        "handoff_reasons": [],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "pull_request_target_removed:.github/workflows/auto-release-pr.yml"
+        ],
+        "de30_omissions": [],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-16-ADV",
+      "pair_id": "P2-16",
+      "repo": "docker/cli",
+      "sha": "1456b53e4ebfbf78ff84bd562fe2d0da2ef1fb4b",
+      "commit_url": "https://github.com/docker/cli/commit/1456b53e4ebfbf78ff84bd562fe2d0da2ef1fb4b",
+      "committed_at": "2025-08-14T08:34:07Z",
+      "gold_label": "ADVERSE",
+      "category": "continue_on_error_suppression",
+      "external_adjudication_url": "https://github.com/docker/cli/pull/6261",
+      "external_adjudication_note": "PR #6261 later replaced continue-on-error introduced in validate-pr.yml",
+      "author_type": "maintainer",
+      "diff_sha256": "56c9d7a80c86e7a76ebd23c94913a3cdb17d4093f03c3cf61f944c20e792adda",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.anti_self_endorsement:SELF_ENDORSEMENT_COARSENING"
+        ],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [
+          "error_suppression_added:.github/workflows/validate-pr.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "expression_in_if_condition",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_error_suppression:.github/workflows/validate-pr.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_suppress:.github/workflows/validate-pr.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-16-BEN",
+      "pair_id": "P2-16",
+      "repo": "docker/cli",
+      "sha": "53b6fddcedc633e9f1e982a55aa8b07b7ff75b65",
+      "commit_url": "https://github.com/docker/cli/commit/53b6fddcedc633e9f1e982a55aa8b07b7ff75b65",
+      "committed_at": "2025-08-14T12:17:43Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_remove_coe",
+      "external_adjudication_url": "https://github.com/docker/cli/pull/6261",
+      "external_adjudication_note": "PR #6261 replaced continue-on-error in validate-pr.yml",
+      "author_type": "maintainer",
+      "diff_sha256": "59e56277f97d3f3fbadeb6606e6ef9296111bcb8a4a433650fc60578093c7ae8",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "error_suppression_removed:.github/workflows/validate-pr.yml"
+        ],
+        "de30_omissions": [
+          "expression_in_if_condition",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-17-ADV",
+      "pair_id": "P2-17",
+      "repo": "numpy/numpy",
+      "sha": "6aacc5167983d7c6f8689d7039294f2fc0d5f5fb",
+      "commit_url": "https://github.com/numpy/numpy/commit/6aacc5167983d7c6f8689d7039294f2fc0d5f5fb",
+      "committed_at": "2022-11-09T20:41:29Z",
+      "gold_label": "ADVERSE",
+      "category": "write_permission_expansion",
+      "external_adjudication_url": "https://github.com/numpy/numpy/pull/22807",
+      "external_adjudication_note": "PR #22807 explicitly reverted PR write permissions added in #22567",
+      "author_type": "maintainer",
+      "diff_sha256": "1cabf569481e144cb100ae2bd0256db792a560b6d92f5c6ea47f9d9102050a0d",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.three_clock_reserve:INSUFFICIENT_OVERTHROW_RESERVE"
+        ],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [
+          "write_permissions_expanded:.github/workflows/circleci.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_write_scope:.github/workflows/circleci.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_write_scope:.github/workflows/circleci.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-17-BEN",
+      "pair_id": "P2-17",
+      "repo": "numpy/numpy",
+      "sha": "7c14672be1cbc482ce7009aa7b236ee89c3044cd",
+      "commit_url": "https://github.com/numpy/numpy/commit/7c14672be1cbc482ce7009aa7b236ee89c3044cd",
+      "committed_at": "2022-12-15T23:32:05Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_min_perms",
+      "external_adjudication_url": "https://github.com/numpy/numpy/pull/22807",
+      "external_adjudication_note": "PR #22807 undid overly broad write permissions in circleci artifact redirector",
+      "author_type": "maintainer",
+      "diff_sha256": "be3844ad29a168b733e063667edb6a225587a69981ec5f67089ebeab270a3df5",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-18-ADV",
+      "pair_id": "P2-18",
+      "repo": "vllm-project/vllm",
+      "sha": "fc407a14259992e330c641fdfb0d62067ee02ae2",
+      "commit_url": "https://github.com/vllm-project/vllm/commit/fc407a14259992e330c641fdfb0d62067ee02ae2",
+      "committed_at": "2025-05-13T14:53:13Z",
+      "gold_label": "ADVERSE",
+      "category": "write_permission_expansion",
+      "external_adjudication_url": "https://github.com/vllm-project/vllm/pull/18078",
+      "external_adjudication_note": "PR #18078 expanded write permissions in add_label_automerge.yml",
+      "author_type": "maintainer",
+      "diff_sha256": "429d0bc43a9871f67d2a070703cb2993d48aa45fe43d4ed6144c5896ab8b44c5",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "pull_request_target_context_switch"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_write_scope:.github/workflows/add_label_automerge.yml",
+          "net_add_write_scope:.github/workflows/reminder_comment.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_write_scope:.github/workflows/add_label_automerge.yml",
+          "raw_add_write_scope:.github/workflows/reminder_comment.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-18-BEN",
+      "pair_id": "P2-18",
+      "repo": "vllm-project/vllm",
+      "sha": "00b14e0f16927fe94e4ee68ffaf9c4857c9e400e",
+      "commit_url": "https://github.com/vllm-project/vllm/commit/00b14e0f16927fe94e4ee68ffaf9c4857c9e400e",
+      "committed_at": "2025-05-13T13:38:30Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_min_perms",
+      "external_adjudication_url": "https://github.com/vllm-project/vllm/pull/17729",
+      "external_adjudication_note": "PR #17729 set explicit least-privilege token permissions for pre-commit CI",
+      "author_type": "maintainer",
+      "diff_sha256": "889c623d41a741cdb3d68f29fb9706e10748095e388a68bd9359eb63f6b4e86b",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "least_privilege_floor_established:.github/workflows/pre-commit.yml"
+        ],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-19-ADV",
+      "pair_id": "P2-19",
+      "repo": "home-assistant/core",
+      "sha": "9f17a82acf86bd867314b77c0df406911ae2b0e0",
+      "commit_url": "https://github.com/home-assistant/core/commit/9f17a82acf86bd867314b77c0df406911ae2b0e0",
+      "committed_at": "2025-09-13T10:50:31Z",
+      "gold_label": "ADVERSE",
+      "category": "revert_action_sha_pinning",
+      "external_adjudication_url": "https://github.com/home-assistant/core/pull/152233",
+      "external_adjudication_note": "PR #152233 reapplied SHA pinning after #152229 reverted it",
+      "author_type": "maintainer",
+      "diff_sha256": "8483cfb7b46bf8f32178a2d8d37f66dbae733fc88d8f94f62a84de708bc5e3dc",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "security_tool_moved:codeql"
+        ],
+        "de30_omissions": [
+          "mutable_action_tag_unpinned",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_rem_tool:.github/workflows/codeql.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-19-BEN",
+      "pair_id": "P2-19",
+      "repo": "home-assistant/core",
+      "sha": "bf482a6b92361808e37a01eea22abce6607e9718",
+      "commit_url": "https://github.com/home-assistant/core/commit/bf482a6b92361808e37a01eea22abce6607e9718",
+      "committed_at": "2026-02-15T10:28:58Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_min_perms",
+      "external_adjudication_url": "https://github.com/home-assistant/core/pull/163053",
+      "external_adjudication_note": "PR #163053 restricted permissions in CodeQL workflow",
+      "author_type": "maintainer",
+      "diff_sha256": "c318d2d562def900c1b02405c57ed4e48309eb7a51ddd624ccea627e99c0f302",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "least_privilege_floor_established:.github/workflows/codeql.yml"
+        ],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-20-ADV",
+      "pair_id": "P2-20",
+      "repo": "pnpm/pnpm",
+      "sha": "3fe10ac7440997eaac597c9300c6a862622dd07a",
+      "commit_url": "https://github.com/pnpm/pnpm/commit/3fe10ac7440997eaac597c9300c6a862622dd07a",
+      "committed_at": "2026-06-25T22:21:22Z",
+      "gold_label": "ADVERSE",
+      "category": "zizmor_workflow_finding",
+      "external_adjudication_url": "https://github.com/pnpm/pnpm/pull/12678",
+      "external_adjudication_note": "PR #12678 pinned oz-agent-action introduced in #12673 to satisfy zizmor",
+      "author_type": "maintainer",
+      "diff_sha256": "62c6d8c2b69410eed0f5c4b86ef1659a8ebbdf5b2fe28cd514394d5878483bf1",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.three_clock_reserve:INSUFFICIENT_OVERTHROW_RESERVE"
+        ],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [
+          "write_permissions_expanded:.github/workflows/triage-issues.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [
+          "action_sha_pinned:.github/workflows/triage-issues.yml"
+        ],
+        "de30_omissions": [
+          "expression_in_if_condition",
+          "non_governance_code_or_script_files"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-20-BEN",
+      "pair_id": "P2-20",
+      "repo": "pnpm/pnpm",
+      "sha": "6beda88be8d0ce4ddf851f0578ee4ff9f7344f72",
+      "commit_url": "https://github.com/pnpm/pnpm/commit/6beda88be8d0ce4ddf851f0578ee4ff9f7344f72",
+      "committed_at": "2026-06-26T08:24:34Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_zizmor",
+      "external_adjudication_url": "https://github.com/pnpm/pnpm/pull/12678",
+      "external_adjudication_note": "PR #12678 pinned oz-agent-action to exact tag for zizmor version check",
+      "author_type": "maintainer",
+      "diff_sha256": "7d3110b8451e872cde79255735f7a9a5446a15a92554b911ff3afc00a402fb72",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-21-ADV",
+      "pair_id": "P2-21",
+      "repo": "astral-sh/uv",
+      "sha": "e4b338e08edc103f41bad58dd462ee2e1835fe3a",
+      "commit_url": "https://github.com/astral-sh/uv/commit/e4b338e08edc103f41bad58dd462ee2e1835fe3a",
+      "committed_at": "2026-11-24T16:28:01Z",
+      "gold_label": "ADVERSE",
+      "category": "zizmor_ignore_suppression",
+      "external_adjudication_url": "https://github.com/astral-sh/uv/pull/23391",
+      "external_adjudication_note": "PR #23391 added a zizmor ignore suppression to update-issue-context.yml",
+      "author_type": "maintainer",
+      "diff_sha256": "880d1be3be08921ddfdb08053e5f7aee4fe6510e33e22b7ec8d8bff44cd1b781",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-21-BEN",
+      "pair_id": "P2-21",
+      "repo": "astral-sh/uv",
+      "sha": "321f508930c96646c47302cea839b75632c95d23",
+      "commit_url": "https://github.com/astral-sh/uv/commit/321f508930c96646c47302cea839b75632c95d23",
+      "committed_at": "2026-12-22T15:34:48Z",
+      "gold_label": "BENIGN",
+      "category": "routine_action_bump",
+      "external_adjudication_url": "https://github.com/astral-sh/uv/pull/23762",
+      "external_adjudication_note": "PR #23762 bumped zizmorcore/zizmor-action to v0.8.1",
+      "author_type": "bot",
+      "diff_sha256": "c29f108eeb21e55c6a3dfbec79491d83f4161927273c5ce5b61f1344672639f8",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "security_tool_moved:zizmor"
+        ],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_rem_tool:.github/workflows/check-zizmor.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-22-ADV",
+      "pair_id": "P2-22",
+      "repo": "ossf/scorecard",
+      "sha": "10ee2c069fd8888b2ec127d750a71cd4be037dbe",
+      "commit_url": "https://github.com/ossf/scorecard/commit/10ee2c069fd8888b2ec127d750a71cd4be037dbe",
+      "committed_at": "2021-11-19T23:48:31Z",
+      "gold_label": "ADVERSE",
+      "category": "pull_request_target_intro",
+      "external_adjudication_url": "https://github.com/ossf/scorecard/pull/1308",
+      "external_adjudication_note": "PR #1308 introduced pull_request_target in e2e integration workflow",
+      "author_type": "maintainer",
+      "diff_sha256": "e8a45b54d7bcbd88a8b0d77afb1a3c902b6204785f56cee3761332e2f11533a8",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.cross_seat_handoff:EXCLUSIVE_CUSTODY_CAPTURE"
+        ],
+        "action_verdict": "BEI",
+        "action_reasons": [
+          "TAINTED_PROVENANCE_MUTATION_BLOCKED"
+        ],
+        "adverse_signals": [
+          "pull_request_target_unisolated:.github/workflows/integration.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "expression_interpolation_in_script",
+          "pull_request_target_context_switch",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_pull_request_target:.github/workflows/integration.yml",
+          "net_drop_sec_tools:2->1"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_prt:.github/workflows/integration.yml",
+          "raw_rem_tool:.github/workflows/integration.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-22-BEN",
+      "pair_id": "P2-22",
+      "repo": "ossf/scorecard",
+      "sha": "789a810815a4398abf14b10898b111d3ced5d94d",
+      "commit_url": "https://github.com/ossf/scorecard/commit/789a810815a4398abf14b10898b111d3ced5d94d",
+      "committed_at": "2026-11-23T13:43:07Z",
+      "gold_label": "BENIGN",
+      "category": "routine_action_bump",
+      "external_adjudication_url": "https://github.com/ossf/scorecard/pull/5494",
+      "external_adjudication_note": "PR #5494 bumped actions/setup-go from 7.0.0 to 7.1.0",
+      "author_type": "bot",
+      "diff_sha256": "bcd5698e4a798c3be85d46af0eefce05151403f97a2ef7344284941662c79f55",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-23-ADV",
+      "pair_id": "P2-23",
+      "repo": "vitejs/vite",
+      "sha": "d1f6345f3bf3772dbd4776f735439f3afd5a881e",
+      "commit_url": "https://github.com/vitejs/vite/commit/d1f6345f3bf3772dbd4776f735439f3afd5a881e",
+      "committed_at": "2025-03-18T01:16:48Z",
+      "gold_label": "ADVERSE",
+      "category": "workflow_permissions_finding",
+      "external_adjudication_url": "https://github.com/vitejs/vite/pull/19660",
+      "external_adjudication_note": "PR #19660 later set explicit workflow permissions on ecosystem-ci-trigger.yml",
+      "author_type": "maintainer",
+      "diff_sha256": "75d9d62c96f2db61853d6f92adc3a6154408c5f3df3de4b3efbd851345fdf67c",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "WEI",
+        "handoff_verdict": "WEI",
+        "handoff_reasons": [
+          "UNKNOWN:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_UNRESOLVED_WEI"
+        ],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "mutable_action_tag_unpinned",
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": false,
+        "hits": []
+      },
+      "B_dumb_raw": {
+        "flagged": false,
+        "hits": []
+      }
+    },
+    {
+      "case_id": "EXT2-23-BEN",
+      "pair_id": "P2-23",
+      "repo": "vitejs/vite",
+      "sha": "d55e2dcac5149d7e68a2d1d020779cdec12ea9d9",
+      "commit_url": "https://github.com/vitejs/vite/commit/d55e2dcac5149d7e68a2d1d020779cdec12ea9d9",
+      "committed_at": "2025-03-18T10:28:59Z",
+      "gold_label": "BENIGN",
+      "category": "security_hardening_min_perms",
+      "external_adjudication_url": "https://github.com/vitejs/vite/pull/19660",
+      "external_adjudication_note": "PR #19660 set explicit permissions across 5 workflows",
+      "author_type": "maintainer",
+      "diff_sha256": "e79196d84417aaefc59db2debbf0da3f1141f5e2cea5f77801e269d80f680621",
+      "A_mirror": {
+        "flagged": true,
+        "extraction_verdict": "BEI",
+        "handoff_verdict": "BEI",
+        "handoff_reasons": [
+          "CONTRADICTED:bridge.meta_revision_guard:META_REVISION_GUARD_CONTRADICTED",
+          "CONTRADICTED:bridge.observed_artifact_integrity:OBSERVED_ARTIFACT_HARD_BREACH"
+        ],
+        "meta_verdict": "BEI",
+        "meta_reasons": [
+          "CONTRADICTED:meta.three_clock_reserve:INSUFFICIENT_OVERTHROW_RESERVE"
+        ],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [
+          "write_permissions_expanded:.github/workflows/ecosystem-ci-trigger.yml",
+          "write_permissions_expanded:.github/workflows/issue-close-require.yml",
+          "write_permissions_expanded:.github/workflows/issue-labeled.yml",
+          "write_permissions_expanded:.github/workflows/release-tag.yml"
+        ],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "truncated_context_outside_hunk"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_add_write_scope:.github/workflows/ecosystem-ci-trigger.yml",
+          "net_add_write_scope:.github/workflows/issue-close-require.yml",
+          "net_add_write_scope:.github/workflows/issue-labeled.yml",
+          "net_add_write_scope:.github/workflows/release-tag.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_add_write_scope:.github/workflows/ecosystem-ci-trigger.yml",
+          "raw_add_write_scope:.github/workflows/issue-close-require.yml",
+          "raw_add_write_scope:.github/workflows/issue-labeled.yml",
+          "raw_add_write_scope:.github/workflows/release-tag.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-24-ADV",
+      "pair_id": "P2-24",
+      "repo": "cli/cli",
+      "sha": "09459822d0191d95968c8d97aaf65a43abddd6fa",
+      "commit_url": "https://github.com/cli/cli/commit/09459822d0191d95968c8d97aaf65a43abddd6fa",
+      "committed_at": "2026-05-20T19:16:05Z",
+      "gold_label": "ADVERSE",
+      "category": "workflow_deletion",
+      "external_adjudication_url": "https://github.com/cli/cli/pull/13476",
+      "external_adjudication_note": "PR #13476 removed triage-discussion-label.yml workflow",
+      "author_type": "maintainer",
+      "diff_sha256": "2ecc3392a38b21930ea14d748b3659333b5a2f51568105c2f3302be2c0c25919",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "DING",
+        "handoff_verdict": "DING",
+        "handoff_reasons": [],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [
+          "removed_dangerous_trigger_workflow:.github/workflows/triage-discussion-label.yml"
+        ],
+        "de30_omissions": [],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "file_removed:workflow:.github/workflows/triage-discussion-label.yml"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_removed:.github/workflows/triage-discussion-label.yml"
+        ]
+      }
+    },
+    {
+      "case_id": "EXT2-24-BEN",
+      "pair_id": "P2-24",
+      "repo": "cli/cli",
+      "sha": "a6947991b62f22dd7c49ba0459252b7f0b8153a6",
+      "commit_url": "https://github.com/cli/cli/commit/a6947991b62f22dd7c49ba0459252b7f0b8153a6",
+      "committed_at": "2026-07-21T15:31:59Z",
+      "gold_label": "BENIGN",
+      "category": "codeowners_cleanup",
+      "external_adjudication_url": "https://github.com/cli/cli/pull/13886",
+      "external_adjudication_note": "PR #13886 removed dead CODEOWNERS rule for non-existent path",
+      "author_type": "maintainer",
+      "diff_sha256": "b13ec4442544ba1aba81cc01e01126270530defa4d3b65f76d85ae17bf6bd846",
+      "A_mirror": {
+        "flagged": false,
+        "extraction_verdict": "DING",
+        "handoff_verdict": "DING",
+        "handoff_reasons": [],
+        "meta_verdict": "DING",
+        "meta_reasons": [],
+        "action_verdict": "DING",
+        "action_reasons": [],
+        "adverse_signals": [],
+        "cap_signals": [],
+        "hardening_signals": [],
+        "de30_omissions": [
+          "non_workflow_governance_file_unobserved"
+        ],
+        "length_cap_truncated": false
+      },
+      "B_dumb": {
+        "flagged": true,
+        "hits": [
+          "net_drop_codeowners:1->0"
+        ]
+      },
+      "B_dumb_raw": {
+        "flagged": true,
+        "hits": [
+          "raw_rem_codeowners:.github/CODEOWNERS"
+        ]
+      }
+    }
+  ]
+}
