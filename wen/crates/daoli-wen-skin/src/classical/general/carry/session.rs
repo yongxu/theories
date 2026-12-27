@@ -28,7 +28,10 @@ impl GeneralSession {
             };
         }
         let new_names: Vec<&DualName> = match &stmt {
-            Stmt::Def { name, .. } | Stmt::Theorem { name, .. } | Stmt::Example { name, .. } => vec![name],
+            Stmt::Def { name, .. }
+            | Stmt::CanonInst { name, .. }
+            | Stmt::Theorem { name, .. }
+            | Stmt::Example { name, .. } => vec![name],
             Stmt::Ind { name, rec_name, ctors, .. } => {
                 [name, rec_name].into_iter().chain(ctors.iter().map(|c| &c.name)).collect()
             }
@@ -68,6 +71,15 @@ impl GeneralSession {
                 let (p, after) = self.write(prior, kind, &name, &univs, &walls, &parts, pos)?;
                 let stmt = Stmt::Def { reach, body_kind, name, univs, walls, params: p.params, ty: p.ty, value: p.value };
                 return Ok(Some((stmt, after)));
+            }
+            Stmt::CanonInst { reach, body_kind, name, univs, walls, params, ty, value } => {
+                let mut w = Writer::new(self, prior, pos);
+                w.read = false;
+                let params = w.params(&params)?;
+                let ty = w.sentence(&ty)?;
+                let value = w.sentence(&value)?;
+                w.stands_apart("典例")?;
+                Stmt::CanonInst { reach, body_kind, name, univs, walls, params, ty, value }
             }
             Stmt::Theorem { reach, body_kind, name, univs, walls, params, ty, proof } => {
                 let kind = if body_kind == BodyKind::Posited { Kind::Posited } else { Kind::Law };
@@ -169,6 +181,18 @@ impl GeneralSession {
             }
         };
         let written = write(false)?;
+        let mut check_terms: Vec<&GenTerm> = vec![&parts.ty];
+        if let Some(v) = &parts.value {
+            check_terms.push(v);
+        }
+        let carries_stated = kind == Kind::Example || !written.takes.is_empty();
+        if carries_stated && self.stmt_uses_instances(&parts.params, &check_terms) {
+            return Err(GeneralError::new(
+                CARRY,
+                pos,
+                "这一句承了所设，又使用了实例参数 `{{...}}` 或需实例合成的调用；为免把补入的所设混入实例搜索，请改用 `(@ ...)` 显式传入",
+            ));
+        }
         let settled = written.doubts.is_empty() || {
             let mut again = write(true)?.parts;
             if kind != Kind::Def {
@@ -392,8 +416,11 @@ impl GeneralSession {
                 return no(format!("先前的「{says}」正文里有名叫「{name}」的变量，再设「{name}」就分不清了；请换一个名字"));
             }
         }
-        if ty.is_omitted() || has(ty, |p| matches!(p, GenTerm::InferCtx(_) | GenTerm::RuleCall { .. })) {
-            return no(format!("「设 {name}」的型要写出来，不能是 `_`，也不能含省境或推法"));
+        if ty.is_omitted()
+            || has(ty, |p| matches!(p, GenTerm::InferCtx(_) | GenTerm::RuleCall { .. }))
+            || self.stmt_uses_instances(&[], &[ty])
+        {
+            return no(format!("「设 {name}」的型要写出来，不能是 `_`，也不能含省境、推法或实例合成"));
         }
         let write = |ask: bool| -> R<(GenTerm, Writer)> {
             let mut w = Writer::new(self, prior, pos);
@@ -814,6 +841,18 @@ impl GeneralSession {
                     format!("「承设」恢复记法「{}」失败：引用的词「{missing}」未导出", op.symbol),
                 ));
             }
+            if let Some(priv_inst) = ar.names.iter().find(|r| {
+                self.instances
+                    .entries()
+                    .iter()
+                    .any(|e| (e.name == **r || e.en_name == **r) && e.reach != Reach::Out)
+            }) {
+                return Err(GeneralError::new(
+                    CARRY,
+                    pos,
+                    format!("「承设」恢复记法「{}」失败：引用的典例「{priv_inst}」非导出（内）", op.symbol),
+                ));
+            }
             self.notations
                 .add_op(op.clone())
                 .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
@@ -830,6 +869,18 @@ impl GeneralSession {
                     CARRY,
                     pos,
                     format!("「承设」恢复句式「{}」失败：引用的词「{missing}」未导出", tmpl.raw_pattern),
+                ));
+            }
+            if let Some(priv_inst) = ar.names.iter().find(|r| {
+                self.instances
+                    .entries()
+                    .iter()
+                    .any(|e| (e.name == **r || e.en_name == **r) && e.reach != Reach::Out)
+            }) {
+                return Err(GeneralError::new(
+                    CARRY,
+                    pos,
+                    format!("「承设」恢复句式「{}」失败：引用的典例「{priv_inst}」非导出（内）", tmpl.raw_pattern),
                 ));
             }
             self.notations
@@ -868,6 +919,24 @@ impl GeneralSession {
         self.carry.inherited_fits = saved.fits;
         self.notations.mark_blanks = true;
         Ok(())
+    }
+
+    /// True if `params` or `terms` uses any `{{...}}` instance binder or invokes
+    /// a declaration requiring instance synthesis (excluding explicit `(@ ...)` calls).
+    pub(super) fn stmt_uses_instances(&self, params: &[GenBinder], terms: &[&GenTerm]) -> bool {
+        if params.iter().any(|b| b.instance) {
+            return true;
+        }
+        let has_inst = |t: &GenTerm| -> bool {
+            has(t, |p| match p {
+                GenTerm::Forall { binders, .. } | GenTerm::Fun { binders, .. } => {
+                    binders.iter().any(|b| b.instance)
+                }
+                GenTerm::Ident(w) | GenTerm::Word(w) => self.instance_masks.contains_key(w),
+                _ => false,
+            })
+        };
+        params.iter().any(|b| has_inst(&b.ty)) || terms.iter().any(|t| has_inst(t))
     }
 }
 

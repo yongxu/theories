@@ -33,6 +33,7 @@ use crate::STEP_BUDGET;
 use super::elab_bridge::{
     collect_decl_free_refs, collect_term_free_ast_refs, unit_words, GeneralError, GeneralSession, BOOTSTRAP_WENZ,
 };
+use super::instances::InstanceEntry;
 
 type R<T> = Result<T, GeneralError>;
 
@@ -80,6 +81,8 @@ pub(crate) struct LibUnit {
     /// Direct dependencies, as indices into [`Library::units`].
     deps: BTreeSet<usize>,
     pub(crate) implicits: BTreeMap<String, Vec<bool>>,
+    pub(crate) instance_masks: BTreeMap<String, Vec<bool>>,
+    pub(crate) instances: Vec<InstanceEntry>,
     pub(crate) preloaded: bool,
 }
 
@@ -108,7 +111,7 @@ impl Library {
                 .map_err(|e| GeneralError::new("E-GEN-LIBRARY", 0, format!("公共库第 {file} 份解析失败: {e}")))?;
             for ast in units {
                 let implicits = unit_type_masks(&ast);
-                lib.push(ast, implicits, file == 0)?;
+                lib.push(ast, implicits, BTreeMap::new(), Vec::new(), file == 0)?;
             }
         }
         Ok(lib)
@@ -140,7 +143,19 @@ impl Library {
                     .filter(|(k, _)| own.contains(k.as_str()))
                     .map(|(k, v)| (k.clone(), v.clone()))
                     .collect();
-                lib.push(ast, implicits, false)?;
+                let instance_masks = session
+                    .instance_masks()
+                    .iter()
+                    .filter(|(k, _)| own.contains(k.as_str()))
+                    .map(|(k, v)| (k.clone(), v.clone()))
+                    .collect();
+                let instances = session
+                    .instances()
+                    .exported_entries()
+                    .into_iter()
+                    .filter(|e| own.contains(e.name.as_str()))
+                    .collect();
+                lib.push(ast, implicits, instance_masks, instances, false)?;
             }
         }
         lib.public_loaded += 1;
@@ -151,7 +166,14 @@ impl Library {
         self.public_loaded
     }
 
-    fn push(&mut self, ast: UnitAst, implicits: BTreeMap<String, Vec<bool>>, preloaded: bool) -> R<()> {
+    fn push(
+        &mut self,
+        ast: UnitAst,
+        implicits: BTreeMap<String, Vec<bool>>,
+        instance_masks: BTreeMap<String, Vec<bool>>,
+        instances: Vec<InstanceEntry>,
+        preloaded: bool,
+    ) -> R<()> {
         let idx = self.units.len();
         let mut refs = BTreeSet::new();
         for d in &ast.decls {
@@ -173,7 +195,15 @@ impl Library {
         }
         let inductive_base = self.inductive_total;
         self.inductive_total += ast.decls.iter().filter(|d| d.rec_name.is_some()).count() as u32;
-        self.units.push(Rc::new(LibUnit { ast, inductive_base, deps, implicits, preloaded }));
+        self.units.push(Rc::new(LibUnit {
+            ast,
+            inductive_base,
+            deps,
+            implicits,
+            instance_masks,
+            instances,
+            preloaded,
+        }));
         Ok(())
     }
 

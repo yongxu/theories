@@ -33,6 +33,10 @@ use super::{bundle, compile_document, notation, precedence, unify};
 use super::bundle::{
     DerivedRuleSnapshot, GeneralBundle, ReadingClass, ReadingEntry, ReadingReport, VerifiedChapter,
 };
+use super::instances::{
+    resolve_instance_depth0, InstanceEntry, InstanceError, InstanceTable, InstantiatedGlobal,
+    ResolveOutcome,
+};
 use super::library::{library_fuel, Library, LibraryUnit, PUBLIC_CHAPTERS};
 use super::notation::{
     close_template, collect_slots, fmt_gen_term, free_idents, instantiate_template, Around, EqJustification, GenBinder, GenLevel,
@@ -177,6 +181,8 @@ pub struct GeneralSession {
     prec: PrecTable,
     derived_rules: BTreeMap<String, DerivedRule>,
     implicits: BTreeMap<String, Vec<bool>>,
+    instance_masks: BTreeMap<String, Vec<bool>>,
+    instances: InstanceTable,
     imported_chapters: Vec<String>,
     known_words: BTreeSet<String>,
     chapters: Vec<VerifiedChapter>,

@@ -11,6 +11,7 @@ use alloc::vec::Vec;
 use daoli_wen_ti::{FaceId, RootId};
 
 use super::elab_bridge::{probe_definition_equivalence, FillBackReport, GeneralError, GeneralSession};
+use super::instances::InstanceSnapshot;
 use super::library::LibraryUnit;
 use super::notation::NotationSnapshot;
 use super::precedence::PrecedenceSnapshot;
@@ -113,6 +114,7 @@ pub struct VerifiedChapter {
     pub notations_after: Vec<NotationSnapshot>,
     pub precedence_after: PrecedenceSnapshot,
     pub implicits_after: BTreeMap<String, Vec<bool>>,
+    pub instances_after: Vec<InstanceSnapshot>,
     pub imported_chapters: Vec<String>,
     /// What the chapter states (`设`), and what its statements took from it.
     pub stated: Vec<StatedThing>,
@@ -137,6 +139,7 @@ pub struct GeneralBundle {
     pub active_precedence: PrecedenceSnapshot,
     pub active_derived_rules: Vec<DerivedRuleSnapshot>,
     pub active_implicits: BTreeMap<String, Vec<bool>>,
+    pub active_instances: Vec<InstanceSnapshot>,
     pub imported_chapters: Vec<String>,
     /// Library units the chapters rest on: admit them (`replay_library`) after the
     /// bootstrap and before the chapters.
@@ -159,6 +162,7 @@ pub struct BundleComparison {
     pub precedence_diffs: Vec<String>,
     pub rule_diffs: Vec<String>,
     pub implicit_diffs: Vec<String>,
+    pub instance_diffs: Vec<String>,
     pub import_diffs: Vec<String>,
     pub source_differs: bool,
 }
@@ -232,6 +236,18 @@ pub fn compare_bundles(a: &GeneralBundle, b: &GeneralBundle) -> BundleComparison
         }
     }
 
+    let mut instance_diffs = Vec::new();
+    for inst in &a.active_instances {
+        if !b.active_instances.contains(inst) {
+            instance_diffs.push(format!("仅甲稿含典例: {} : {}", inst.name, inst.signature));
+        }
+    }
+    for inst in &b.active_instances {
+        if !a.active_instances.contains(inst) {
+            instance_diffs.push(format!("仅乙稿含典例: {} : {}", inst.name, inst.signature));
+        }
+    }
+
     let mut import_diffs = Vec::new();
     for imp in &a.imported_chapters {
         if !b.imported_chapters.contains(imp) {
@@ -255,6 +271,7 @@ pub fn compare_bundles(a: &GeneralBundle, b: &GeneralBundle) -> BundleComparison
             x.notations_after == y.notations_after
                 && x.precedence_after == y.precedence_after
                 && x.implicits_after == y.implicits_after
+                && x.instances_after == y.instances_after
                 && x.imported_chapters == y.imported_chapters
                 && x.carried_from == y.carried_from
         });
@@ -263,6 +280,7 @@ pub fn compare_bundles(a: &GeneralBundle, b: &GeneralBundle) -> BundleComparison
         && precedence_diffs.is_empty()
         && rule_diffs.is_empty()
         && implicit_diffs.is_empty()
+        && instance_diffs.is_empty()
         && import_diffs.is_empty()
         && per_chapter_conventions_equal;
 
@@ -279,6 +297,7 @@ pub fn compare_bundles(a: &GeneralBundle, b: &GeneralBundle) -> BundleComparison
         precedence_diffs,
         rule_diffs,
         implicit_diffs,
+        instance_diffs,
         import_diffs,
         source_differs: a.verbatim_source != b.verbatim_source,
     }

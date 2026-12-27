@@ -18,6 +18,7 @@ use super::bundle::{
     GeneralBundle, ReadingClass, ReadingEntry, ReadingReport, StatedThing, VerifiedChapter,
 };
 use super::elab_bridge::FillBackReport;
+use super::instances::InstanceSnapshot;
 use super::notation::NotationSnapshot;
 use super::precedence::{Assoc, PrecedenceSnapshot};
 
@@ -107,6 +108,19 @@ fn hash_implicits(h: &mut Sha256, implicits: &BTreeMap<String, Vec<bool>>) {
         for &b in mask {
             h.update(&[u8::from(b)]);
         }
+    }
+}
+
+fn hash_instances(h: &mut Sha256, instances: &[InstanceSnapshot]) {
+    let mut sorted: Vec<&InstanceSnapshot> = instances.iter().collect();
+    sorted.sort();
+    h.update(&(sorted.len() as u64).to_le_bytes());
+    for inst in sorted {
+        hash_str(h, &inst.name);
+        hash_str(h, &inst.en_name);
+        hash_str(h, &inst.class_head);
+        h.update(&[u8::from(inst.reach_out)]);
+        hash_str(h, &inst.signature);
     }
 }
 
@@ -431,6 +445,31 @@ impl JsonWriter {
         self.push_raw("}");
     }
 
+    fn push_instances(&mut self, instances: &[InstanceSnapshot]) {
+        let mut sorted: Vec<&InstanceSnapshot> = instances.iter().collect();
+        sorted.sort();
+        self.push_raw("[");
+        for (i, inst) in sorted.iter().enumerate() {
+            if i > 0 {
+                self.out.push(',');
+            }
+            let mut f = true;
+            self.push_raw("{");
+            self.push_key(&mut f, "name");
+            self.push_str(&inst.name);
+            self.push_key(&mut f, "en_name");
+            self.push_str(&inst.en_name);
+            self.push_key(&mut f, "class_head");
+            self.push_str(&inst.class_head);
+            self.push_key(&mut f, "reach_out");
+            self.push_bool(inst.reach_out);
+            self.push_key(&mut f, "signature");
+            self.push_str(&inst.signature);
+            self.push_raw("}");
+        }
+        self.push_raw("]");
+    }
+
     fn push_chapter(&mut self, ch: &VerifiedChapter) {
         let mut first = true;
         self.push_raw("{");
@@ -480,6 +519,10 @@ impl JsonWriter {
         self.push_precedence(&ch.precedence_after);
         self.push_key(&mut first, "implicits_after");
         self.push_implicits(&ch.implicits_after);
+        if !ch.instances_after.is_empty() {
+            self.push_key(&mut first, "instances_after");
+            self.push_instances(&ch.instances_after);
+        }
         self.push_key(&mut first, "imported_chapters");
         self.push_str_slice(&ch.imported_chapters);
         if let Some(from) = &ch.carried_from {
@@ -525,6 +568,10 @@ impl GeneralBundle {
             h.update(b"IMPLICITS_V1");
             hash_implicits(&mut h, &self.active_implicits);
         }
+        if !self.active_instances.is_empty() {
+            h.update(b"INSTANCES_V1");
+            hash_instances(&mut h, &self.active_instances);
+        }
         if !self.imported_chapters.is_empty() {
             h.update(b"IMPORTS_V1");
             hash_imports(&mut h, &self.imported_chapters);
@@ -537,6 +584,10 @@ impl GeneralBundle {
             if !ch.implicits_after.is_empty() {
                 h.update(b"IMPLICITS_V1");
                 hash_implicits(&mut h, &ch.implicits_after);
+            }
+            if !ch.instances_after.is_empty() {
+                h.update(b"INSTANCES_V1");
+                hash_instances(&mut h, &ch.instances_after);
             }
             if !ch.imported_chapters.is_empty() {
                 h.update(b"IMPORTS_V1");
@@ -582,6 +633,10 @@ impl GeneralBundle {
         w.push_derived_rules(&self.active_derived_rules);
         w.push_key(&mut first, "active_implicits");
         w.push_implicits(&self.active_implicits);
+        if !self.active_instances.is_empty() {
+            w.push_key(&mut first, "active_instances");
+            w.push_instances(&self.active_instances);
+        }
         w.push_key(&mut first, "imported_chapters");
         w.push_str_slice(&self.imported_chapters);
         if !self.library_units.is_empty() {
@@ -635,6 +690,8 @@ impl BundleComparison {
         w.push_str_slice(&self.rule_diffs);
         w.push_key(&mut first, "implicit_diffs");
         w.push_str_slice(&self.implicit_diffs);
+        w.push_key(&mut first, "instance_diffs");
+        w.push_str_slice(&self.instance_diffs);
         w.push_key(&mut first, "import_diffs");
         w.push_str_slice(&self.import_diffs);
         w.push_key(&mut first, "source_differs");

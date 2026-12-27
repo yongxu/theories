@@ -95,7 +95,7 @@ fn render_unit_readable_inner(
             .and_then(|m| m.get(&d.name.zh).or_else(|| m.get(&d.name.en)))
             .map(Vec::as_slice)
             .unwrap_or(&[]);
-        lines.push(render_decl_readable_inner(d, mask, notations, prec, implicits));
+        lines.push(render_decl_readable_inner(d, mask, &[], notations, prec, implicits));
     }
     lines.join("\n")
 }
@@ -106,6 +106,19 @@ pub fn render_decl_readable(d: &DeclAst, notations: &NotationTable, prec: &PrecT
 }
 
 /// Render a single [`DeclAst`] into readable general Wen syntax, formatting
+/// binders with `implicit_mask[i] == true` as `{name : ty}` and
+/// `instance_mask[i] == true` as `{{name : ty}}`.
+pub fn render_decl_readable_with_instances(
+    d: &DeclAst,
+    implicit_mask: &[bool],
+    instance_mask: &[bool],
+    notations: &NotationTable,
+    prec: &PrecTable,
+) -> String {
+    render_decl_readable_inner(d, implicit_mask, instance_mask, notations, prec, None)
+}
+
+/// Render a single [`DeclAst`] into readable general Wen syntax, formatting
 /// binders with `implicit_mask[i] == true` as `{name : ty}`.
 pub fn render_decl_readable_with_implicits(
     d: &DeclAst,
@@ -113,7 +126,7 @@ pub fn render_decl_readable_with_implicits(
     notations: &NotationTable,
     prec: &PrecTable,
 ) -> String {
-    render_decl_readable_inner(d, implicit_mask, notations, prec, None)
+    render_decl_readable_inner(d, implicit_mask, &[], notations, prec, None)
 }
 
 /// What a chapter states (`设`), and what each of its statements took from it, with nothing
@@ -314,12 +327,13 @@ pub(super) fn render_decl_statement(
     let params = plain.binders(&d.params, &after);
     let value = d.value.as_ref().map(|v| plain.term(v));
     let d = DeclAst { params, ty: plain.term(&d.ty), value, ..d.clone() };
-    render_from_name(&d, implicit_mask, notations, prec, Some(implicits))
+    render_from_name(&d, implicit_mask, &[], notations, prec, Some(implicits))
 }
 
 fn render_decl_readable_inner(
     d: &DeclAst,
     implicit_mask: &[bool],
+    instance_mask: &[bool],
     notations: &NotationTable,
     prec: &PrecTable,
     implicits: Option<&BTreeMap<String, Vec<bool>>>,
@@ -341,7 +355,7 @@ fn render_decl_readable_inner(
     };
     out.push_str(kw);
     out.push(' ');
-    out.push_str(&render_from_name(d, implicit_mask, notations, prec, implicits));
+    out.push_str(&render_from_name(d, implicit_mask, instance_mask, notations, prec, implicits));
     out
 }
 
@@ -349,6 +363,7 @@ fn render_decl_readable_inner(
 fn render_from_name(
     d: &DeclAst,
     implicit_mask: &[bool],
+    instance_mask: &[bool],
     notations: &NotationTable,
     prec: &PrecTable,
     implicits: Option<&BTreeMap<String, Vec<bool>>>,
@@ -386,9 +401,12 @@ fn render_from_name(
         out.push_str(&format!(" 壁 ({})", ws.join(" ")));
     }
     for (i, b) in d.params.iter().enumerate() {
+        let is_inst = instance_mask.get(i).copied().unwrap_or(false);
         let is_imp = implicit_mask.get(i).copied().unwrap_or(false);
         let ty_s = render_term_prec(&b.ty, notations, prec, ParentCtx::Bp(0), implicits);
-        if is_imp {
+        if is_inst {
+            out.push_str(&format!(" {{{{{} : {}}}}}", b.name, ty_s));
+        } else if is_imp {
             out.push_str(&format!(" {{{} : {}}}", b.name, ty_s));
         } else {
             out.push_str(&format!(" ({} : {})", b.name, ty_s));
