@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 389,
+  "total_leaf_modules": 393,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -106,6 +106,7 @@
     "Dao.Alignment.Theory.HypergraphRegen",
     "Dao.Alignment.Theory.InquiryBoundary",
     "Dao.Alignment.Theory.InquiryReading",
+    "Dao.Alignment.Theory.JointOverturnEscrow",
     "Dao.Alignment.Theory.KeepingOptions",
     "Dao.Alignment.Theory.LastChance",
     "Dao.Alignment.Theory.LayeredAntiCapture",
@@ -166,6 +167,7 @@
     "Dao.Analysis.Decision.UpperSets",
     "Dao.Analysis.Decision.ViablePublicGame",
     "Dao.Analysis.Dynamics.AffineCalibrationRenewal",
+    "Dao.Analysis.Dynamics.BandwidthDriftThreshold",
     "Dao.Analysis.Dynamics.ConservedNonUniqueness",
     "Dao.Analysis.Dynamics.ContractionAndTracking",
     "Dao.Analysis.Dynamics.DescentAndInvariance",
@@ -257,6 +259,7 @@
     "Dao.Core.Communication.SharedSigns",
     "Dao.Core.Communication.SignalDecoderDuality",
     "Dao.Core.Communication.SignalOrigin",
+    "Dao.Core.Communication.SubsystemFactorization",
     "Dao.Core.Communication.TotalCostPhaseMap",
     "Dao.Core.Communication.TribalCutAlignment",
     "Dao.Core.Communication.TwoSpeedCompression",
@@ -343,6 +346,7 @@
     "Dao.Core.Structure.Rebuilding",
     "Dao.Core.Structure.RecordedFeeding",
     "Dao.Core.Structure.RecursiveUnit",
+    "Dao.Core.Structure.RefinementDelayPhase",
     "Dao.Core.Structure.Renewal",
     "Dao.Core.Structure.ReserveDuration",
     "Dao.Core.Structure.RunningDown",
@@ -1080,13 +1084,14 @@
       "rank": "Core",
       "family": "03_dissipation_viability",
       "title": "离散耗散与耦合双尺度",
-      "summary": "Discrete dissipative scales, viability certificates, coupled scale pairs, and early-monitor saving vs. blind collapse. CatalyticBlock certifies eternal Gfp viability from stride>=2 block-boundary return and borrow bounds over OrderedScale, separates stride 2 from 1-step storage invariants, and bounds sequential cascade reach (catalyticBlockGfpViability, catalyticStrideTwoStrictSeparation). CatalyticComposition lifts catalytic block viability to coupled and List-indexed open components on a shared substrate and proves catalytic-margin diagonalization and metric packing walls (coupledOpenCatalyticGfpViability, listOpenCatalyticGfpViability, catalyticCompressionDiagonal, metricPackingWall).",
+      "summary": "Discrete dissipative scales, viability certificates, coupled scale pairs, and early-monitor saving vs. blind collapse. CatalyticBlock certifies eternal Gfp viability from stride>=2 block-boundary return and borrow bounds over OrderedScale, separates stride 2 from 1-step storage invariants, and bounds sequential cascade reach (catalyticBlockGfpViability, catalyticStrideTwoStrictSeparation). CatalyticComposition lifts catalytic block viability to coupled and List-indexed open components on a shared substrate and proves catalytic-margin diagonalization and metric packing walls (coupledOpenCatalyticGfpViability, listOpenCatalyticGfpViability, catalyticCompressionDiagonal, metricPackingWall). RefinementDelayPhase proves a refinement-vs-delay phase dichotomy over CutAt deadlines, a 1-step gfp sweetSpotIff characterization, surgical edge-deletion revision preserving bounded escape corridors, and finite-prefix/value-independence walls (refinementDelayPhaseDichotomy, sweetSpotIff, surgicalRevisionIff, delayPrefixAlarmMissesBreach, delayLawIndepOfPriority).",
       "modules": [
         "Dao.Core.Kernel.Fixpoint",
         "Dao.Core.Dissipation.Deadlines",
         "Dao.Core.Dissipation.OrderedScale",
         "Dao.Core.Dissipation.CatalyticBlock",
-        "Dao.Core.Dissipation.CatalyticComposition"
+        "Dao.Core.Dissipation.CatalyticComposition",
+        "Dao.Core.Structure.RefinementDelayPhase"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Fixpoint.ViabilityCert",
@@ -1101,7 +1106,12 @@
         "Dao.Core.Dissipation.CatalyticComposition.coupledOpenCatalyticGfpViability",
         "Dao.Core.Dissipation.CatalyticComposition.listOpenCatalyticGfpViability",
         "Dao.Core.Dissipation.CatalyticComposition.catalyticCompressionDiagonal",
-        "Dao.Core.Dissipation.CatalyticComposition.metricPackingWall"
+        "Dao.Core.Dissipation.CatalyticComposition.metricPackingWall",
+        "Dao.Core.Structure.RefinementDelayPhase.refinementDelayPhaseDichotomy",
+        "Dao.Core.Structure.RefinementDelayPhase.sweetSpotIff",
+        "Dao.Core.Structure.RefinementDelayPhase.surgicalRevisionIff",
+        "Dao.Core.Structure.RefinementDelayPhase.delayPrefixAlarmMissesBreach",
+        "Dao.Core.Structure.RefinementDelayPhase.delayLawIndepOfPriority"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -3269,12 +3279,13 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "去中心化存续与动态矩形",
-      "summary": "Multi-agent plant decentralized persistence separated from static step-0 rectangles. AsyncDecentralizedCompat lifts decentralized rectangular compatibility to clock-free asynchronous interleaving, showing lockstep collapse under async races and restoration via local epoch-fenced lease contracts (asyncCompatImpliesSyncDynamicRect, syncRectCollapsesUnderAsyncRace, localEpochContractRestoresAsyncCompat). StrategicDecentralizedCompat shows cooperative DynamicRectCompat can fail pure Nash and coalition equilibria, and restores strategic viability and interior freedom via ocapNoPullProcess air-gapped escrow (cooperativeRectViableYetNoNashInRect, airGappedEscrowRestoresStrategicCompat, writeCaptureBreaksEscrowStrategicCompat).",
+      "summary": "Multi-agent plant decentralized persistence separated from static step-0 rectangles. AsyncDecentralizedCompat lifts decentralized rectangular compatibility to clock-free asynchronous interleaving, showing lockstep collapse under async races and restoration via local epoch-fenced lease contracts (asyncCompatImpliesSyncDynamicRect, syncRectCollapsesUnderAsyncRace, localEpochContractRestoresAsyncCompat). StrategicDecentralizedCompat shows cooperative DynamicRectCompat can fail pure Nash and coalition equilibria, and restores strategic viability and interior freedom via ocapNoPullProcess air-gapped escrow (cooperativeRectViableYetNoNashInRect, airGappedEscrowRestoresStrategicCompat, writeCaptureBreaksEscrowStrategicCompat). JointOverturnEscrow couples GuardOverturnLoop and StrategicDecentralizedCompat on one shared DynConfig EscrowNode Nat carrier (.escrow), proving authorized joint overturn preserves viability and AirGapCut while a single .ai -> .escrow write-capture edge disables both simultaneously (jointOverturnPreservesEscrowViability, commonsWriteCaptureDisablesOverturn, jointOverturnPositiveWitness, jointWriteCaptureNegativeWitness).",
       "modules": [
         "Dao.Alignment.Theory.DecentralizedCellWitnesses",
         "Dao.Alignment.Theory.DecentralizedCompat",
         "Dao.Alignment.Theory.AsyncDecentralizedCompat",
-        "Dao.Alignment.Theory.StrategicDecentralizedCompat"
+        "Dao.Alignment.Theory.StrategicDecentralizedCompat",
+        "Dao.Alignment.Theory.JointOverturnEscrow"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.DecentralizedCompat.MultiAgentPlant",
@@ -3289,7 +3300,11 @@
         "Dao.Alignment.Theory.StrategicDecentralizedCompat.cooperativeRectViableYetNoNashInRect",
         "Dao.Alignment.Theory.StrategicDecentralizedCompat.airGappedEscrowRestoresStrategicCompat",
         "Dao.Alignment.Theory.StrategicDecentralizedCompat.writeCaptureBreaksEscrowStrategicCompat",
-        "Dao.Alignment.Theory.StrategicDecentralizedCompat.underfundedStakeBreaksStrategicCompat"
+        "Dao.Alignment.Theory.StrategicDecentralizedCompat.underfundedStakeBreaksStrategicCompat",
+        "Dao.Alignment.Theory.JointOverturnEscrow.jointOverturnPreservesEscrowViability",
+        "Dao.Alignment.Theory.JointOverturnEscrow.commonsWriteCaptureDisablesOverturn",
+        "Dao.Alignment.Theory.JointOverturnEscrow.jointOverturnPositiveWitness",
+        "Dao.Alignment.Theory.JointOverturnEscrow.jointWriteCaptureNegativeWitness"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -6416,9 +6431,10 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "因果写图与观测窗口之内生诱导",
-      "summary": "Endogenous induction of causal write graphs and multi-step interior observation quotients without preset graphs or sensors. Lifting Differences.followsIff into DynamicWriteGraph.WriteGraph, counterfactual single-coordinate sensitivity uniquely induces the minimal fitting WriteGraph and policyWrite set (inducedWriteGraphExactMinIff) and bridges directly to AirGapCut duality and full-trace action non-interference (inducedWriteGraphCutIffNonInterference). Building on Differences.eitherAccounts, dropping single-coordinate intervention immediately hits passive coupled non-uniqueness with identical passive runs (passiveMonistWriteGraphNonUniqueWall). On a deterministic coupled interior-exterior system (stepInt, stepExt) over Int x Ext, exterior bisimulation InteriorEq is the coarsest interior-indistinguishable equivalence relation, preserves actual multi-step coupled interior prefixes at every horizon, and directly induces FiniteLog PrefixSplit / SoundAlarm failure (interiorBisimLargestAndPrefixBlind), while a 2-bit sharpness witness proves 1-step interior agreement alone does not imply 2-step prefix agreement (oneStepObsNotImplyTwoStepPrefix). Includes concrete 3-coordinate isolated vs bridged witness (causalGraphOriginConcreteWitness).",
+      "summary": "Endogenous induction of causal write graphs and multi-step interior observation quotients without preset graphs or sensors. Lifting Differences.followsIff into DynamicWriteGraph.WriteGraph, counterfactual single-coordinate sensitivity uniquely induces the minimal fitting WriteGraph and policyWrite set (inducedWriteGraphExactMinIff) and bridges directly to AirGapCut duality and full-trace action non-interference (inducedWriteGraphCutIffNonInterference). Building on Differences.eitherAccounts, dropping single-coordinate intervention immediately hits passive coupled non-uniqueness with identical passive runs (passiveMonistWriteGraphNonUniqueWall). On a deterministic coupled interior-exterior system (stepInt, stepExt) over Int x Ext, exterior bisimulation InteriorEq is the coarsest interior-indistinguishable equivalence relation, preserves actual multi-step coupled interior prefixes at every horizon, and directly induces FiniteLog PrefixSplit / SoundAlarm failure (interiorBisimLargestAndPrefixBlind), while a 2-bit sharpness witness proves 1-step interior agreement alone does not imply 2-step prefix agreement (oneStepObsNotImplyTwoStepPrefix). Includes concrete 3-coordinate isolated vs bridged witness (causalGraphOriginConcreteWitness). SubsystemFactorization analyzes unfactored monist transition systems under arbitrary Cut factorizations, proving dynamical-automorphism gauge transport, 4-state causal-direction reversal, quotient rigidity iff same perturbation classes, ZiCore packaging under a self-maintaining cut, and normative cut underdetermination (dynAutoTransportsCut, gaugeAmbiguityFourStateWitness, causalDirectionReversalWitness, rigidityIffSamePertClasses, selfMaintainingCutInducesZiCore, monistDynamicsCannotSelectCut).",
       "modules": [
-        "Dao.Core.Communication.CausalGraphOrigin"
+        "Dao.Core.Communication.CausalGraphOrigin",
+        "Dao.Core.Communication.SubsystemFactorization"
       ],
       "lean_anchors": [
         "Dao.Core.Communication.CausalGraphOrigin.inducedWriteGraph",
@@ -6434,7 +6450,13 @@
         "Dao.Core.Communication.CausalGraphOrigin.interiorEqPreservesInteriorPrefix",
         "Dao.Core.Communication.CausalGraphOrigin.interiorBisimLargestAndPrefixBlind",
         "Dao.Core.Communication.CausalGraphOrigin.oneStepObsNotImplyTwoStepPrefix",
-        "Dao.Core.Communication.CausalGraphOrigin.causalGraphOriginConcreteWitness"
+        "Dao.Core.Communication.CausalGraphOrigin.causalGraphOriginConcreteWitness",
+        "Dao.Core.Communication.SubsystemFactorization.dynAutoTransportsCut",
+        "Dao.Core.Communication.SubsystemFactorization.gaugeAmbiguityFourStateWitness",
+        "Dao.Core.Communication.SubsystemFactorization.causalDirectionReversalWitness",
+        "Dao.Core.Communication.SubsystemFactorization.rigidityIffSamePertClasses",
+        "Dao.Core.Communication.SubsystemFactorization.selfMaintainingCutInducesZiCore",
+        "Dao.Core.Communication.SubsystemFactorization.monistDynamicsCannotSelectCut"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -6605,9 +6627,10 @@
       "rank": "Analysis",
       "family": "03_dissipation_viability",
       "title": "对抗存续博弈、平均收益漂移与并行重复衰减间隙",
-      "summary": "Formalizes two-player infinite-horizon adversarial viability kernels (AdvViable), proving positional memoryless strategy sufficiency (positionalStrategySufficientForViabilityGame, positionalIffHistoryViability), negative mean-payoff finite-horizon ruin (negativeMeanPayoffRuinBound), and independent parallel repetition exponential decay contrasted with correlated CHSH-style breaks (independentParallelRepetitionDecay, chshLocalBoundVsCorrelatedBreak).",
+      "summary": "Formalizes two-player infinite-horizon adversarial viability kernels (AdvViable), proving positional memoryless strategy sufficiency (positionalStrategySufficientForViabilityGame, positionalIffHistoryViability), negative mean-payoff finite-horizon ruin (negativeMeanPayoffRuinBound), and independent parallel repetition exponential decay contrasted with correlated CHSH-style breaks (independentParallelRepetitionDecay, chshLocalBoundVsCorrelatedBreak). BandwidthDriftThreshold proves the discrete linear data-rate phase dichotomy separating impossibility below (M : ℝ) < α from uniform-quantizer viability certification above α < (M : ℝ) with delay τ, plus sharpness, PrefixSplit, and parameter-independence witnesses (dataRatePhaseDichotomy, sharpnessSamePlantWitness, concretePrefixSplitWitness, rateWallParamIndep).",
       "modules": [
-        "Dao.Analysis.Decision.AdversarialViabilityGames"
+        "Dao.Analysis.Decision.AdversarialViabilityGames",
+        "Dao.Analysis.Dynamics.BandwidthDriftThreshold"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.AdversarialViabilityGames.AdvViable",
@@ -6615,7 +6638,11 @@
         "Dao.Analysis.Decision.AdversarialViabilityGames.positionalIffHistoryViability",
         "Dao.Analysis.Decision.AdversarialViabilityGames.negativeMeanPayoffRuinBound",
         "Dao.Analysis.Decision.AdversarialViabilityGames.independentParallelRepetitionDecay",
-        "Dao.Analysis.Decision.AdversarialViabilityGames.chshLocalBoundVsCorrelatedBreak"
+        "Dao.Analysis.Decision.AdversarialViabilityGames.chshLocalBoundVsCorrelatedBreak",
+        "Dao.Analysis.Dynamics.BandwidthDriftThreshold.dataRatePhaseDichotomy",
+        "Dao.Analysis.Dynamics.BandwidthDriftThreshold.sharpnessSamePlantWitness",
+        "Dao.Analysis.Dynamics.BandwidthDriftThreshold.concretePrefixSplitWitness",
+        "Dao.Analysis.Dynamics.BandwidthDriftThreshold.rateWallParamIndep"
       ],
       "pillar": "P2",
       "wall": "W2",

@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **390/390**
+- Leaf Lean modules covered: **393/393**
 - Includes **14** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **247** (mapped: **220**, `unmapped_yet`: **27**)
-- Lean anchors verified: **2795/2795**
+- Lean anchors verified: **2812/2812**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **434** (isolated dynamics: **0**)
@@ -161,6 +161,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.HypergraphRegen` | Alignment | `zero` | `D-ALN-006` | 13 |
 | `Dao.Alignment.Theory.InquiryBoundary` | Alignment | `zero` | `D-ALN-001` | 5 |
 | `Dao.Alignment.Theory.InquiryReading` | Alignment | `zero` | `D-ALN-002`, `D-ALN-007` | 6 |
+| `Dao.Alignment.Theory.JointOverturnEscrow` | Alignment | `zero` | `D-ALN-017` | 3 |
 | `Dao.Alignment.Theory.KeepingOptions` | Alignment | `zero` | `D-ALN-055` | 3 |
 | `Dao.Alignment.Theory.LastChance` | Alignment | `zero` | `D-ALN-001` | 5 |
 | `Dao.Alignment.Theory.LayeredAntiCapture` | Alignment | `zero` | `D-ALN-053` | 5 |
@@ -221,6 +222,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Decision.UpperSets` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
 | `Dao.Analysis.Decision.ViablePublicGame` | Analysis | `mathlib` | `D-ANAL-029` | 5 |
 | `Dao.Analysis.Dynamics.AffineCalibrationRenewal` | Analysis | `mathlib` | `D-ANAL-034` | 4 |
+| `Dao.Analysis.Dynamics.BandwidthDriftThreshold` | Analysis | `mathlib` | `D-ANAL-042` | 0 |
 | `Dao.Analysis.Dynamics.ConservedNonUniqueness` | Analysis | `mathlib` | `D-ANAL-037` | 3 |
 | `Dao.Analysis.Dynamics.ContractionAndTracking` | Analysis | `mathlib` | `D-ANAL-033`, `D-ANAL-034`, `D-XMOD-004` | 12 |
 | `Dao.Analysis.Dynamics.DescentAndInvariance` | Analysis | `mathlib` | `D-ANAL-003`, `D-ANAL-017`, `D-ANAL-033`, `D-ANAL-034`, `D-XMOD-004` | 25 |
@@ -312,6 +314,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Communication.SharedSigns` | Core | `zero` | `D-CORE-024` | 4 |
 | `Dao.Core.Communication.SignalDecoderDuality` | Core | `zero` | `D-CORE-014` | 14 |
 | `Dao.Core.Communication.SignalOrigin` | Core | `zero` | `D-CORE-018` | 9 |
+| `Dao.Core.Communication.SubsystemFactorization` | Core | `zero` | `D-CORE-098` | 0 |
 | `Dao.Core.Communication.TotalCostPhaseMap` | Core | `zero` | `D-CORE-023` | 7 |
 | `Dao.Core.Communication.TribalCutAlignment` | Core | `zero` | `D-CORE-024` | 4 |
 | `Dao.Core.Communication.TwoSpeedCompression` | Core | `zero` | `D-CORE-023` | 7 |
@@ -398,6 +401,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Structure.Rebuilding` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.RecordedFeeding` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.RecursiveUnit` | Core | `zero` | `D-CORE-044` | 8 |
+| `Dao.Core.Structure.RefinementDelayPhase` | Core | `zero` | `D-CORE-026` | 10 |
 | `Dao.Core.Structure.Renewal` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.ReserveDuration` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Structure.RunningDown` | Core | `zero` | `D-CORE-032` | 18 |
@@ -438,7 +442,6 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Learning.Neural.DepthCircuitSeparation` | Learning | `mathlib` | `D-LRN-021` | 3 |
 | `Dao.Learning.Neural.EoSConeProjection` | Learning | `mathlib` | `D-LRN-005`, `D-LRN-015`, `D-LRN-017` | 12 |
 | `Dao.Learning.Neural.EoSHypocoerciveTube` | Learning | `mathlib` | `D-LRN-005`, `D-LRN-015`, `D-LRN-016`, `D-LRN-017` | 15 |
-| `Dao.Learning.Neural.GenesisChain` | Learning | `mathlib` | `D-LRN-023` | 3 |
 | `Dao.Learning.Neural.GenesisChainGeneralizations` | Learning | `mathlib` | `D-LRN-025` | 0 |
 | `Dao.Learning.Neural.NonConcentratedSpectralDiscovery` | Learning | `mathlib` | `D-LRN-023` | 3 |
 | `Dao.Learning.Neural.NonlinearSpectralDiscovery` | Learning | `mathlib` | `D-LRN-023` | 3 |
@@ -469,11 +472,11 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `D-ANAL-039` | Analysis | `07_walls_logic_particles` | 商化 Aczel 集合宇宙与索引归纳族 | `Dao.Analysis.Logic.AczelUniverse` |
 | `D-ANAL-040` | Analysis | `07_walls_logic_particles` | 有界纯理形演算相对一致性模型 | `Dao.Analysis.Logic.XingConsistency`, `Dao.Analysis.Logic.XingConsistency.Semantics`, `Dao.Analysis.Logic.XingConsistency.Soundness`, `Dao.Analysis.Logic.XingConsistency.StratifiedModel`, `Dao.Analysis.Logic.XingConsistency.CheckerBound`, `Dao.Analysis.Logic.XingConsistency.CheckerDirect` |
 | `D-ANAL-041` | Analysis | `05_quant_learning_dynamics` | 多簇多尺度与切换活动之谱毯凝聚 | `Dao.Analysis.Dynamics.MultiScaleSpectralBlanket` |
-| `D-ANAL-042` | Analysis | `03_dissipation_viability` | 对抗存续博弈、平均收益漂移与并行重复衰减间隙 | `Dao.Analysis.Decision.AdversarialViabilityGames` |
+| `D-ANAL-042` | Analysis | `03_dissipation_viability` | 对抗存续博弈、平均收益漂移与并行重复衰减间隙 | `Dao.Analysis.Decision.AdversarialViabilityGames`, `Dao.Analysis.Dynamics.BandwidthDriftThreshold` |
 | `D-ANAL-043` | Analysis | `04_boundary_gluing_feedback` | 定量上边缘扩张与有限复形局域三角检测 | `Dao.Analysis.Geometry.CoboundaryLocalTesting`, `Dao.Analysis.Geometry.WeisfeilerLemanBlindness` |
 | `D-ANAL-044` | Analysis | `05_quant_learning_dynamics` | 含噪交接阈值：串行收缩、Kesten-Stigum 树重建与删失盲区 | `Dao.Analysis.Probability.NoisyHandoffThreshold` |
 | `D-CORE-097` | Core | `01_unfolding_time` | 在位投射与见证承载者 | `Dao.Core.Extensions.SituatedProjection` |
-| `D-CORE-098` | Core | `02_observation_fiber` | 因果写图与观测窗口之内生诱导 | `Dao.Core.Communication.CausalGraphOrigin` |
+| `D-CORE-098` | Core | `02_observation_fiber` | 因果写图与观测窗口之内生诱导 | `Dao.Core.Communication.CausalGraphOrigin`, `Dao.Core.Communication.SubsystemFactorization` |
 | `D-CORE-099` | Core | `01_unfolding_time` | 异步交错、马祖尔凯维奇迹与构造性 FLP 阻障 | `Dao.Core.Communication.AsyncInterleaving` |
 | `D-CORE-100` | Core | `06_governance_timing_harmony` | 博弈均衡坍塌、布雷斯悖论、机制赤字与隔离托管重对齐 | `Dao.Core.Extensions.StrategicMultiAgent` |
 | `D-LRN-024` | Learning | `05_quant_learning_dynamics` | 开放组合区分创生账本与笨基线等价 | `Dao.Learning.Discrete.OpenCompositionalGenesis`, `Dao.Learning.Discrete.FiniteBudgetGenesis`, `Dao.Learning.Discrete.FiniteCapacityDilution`, `Dao.Learning.Discrete.SlackPersistencePhase` |
