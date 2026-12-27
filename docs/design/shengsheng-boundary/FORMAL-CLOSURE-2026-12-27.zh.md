@@ -1,18 +1,18 @@
-# 生生不息之界：形式层三分圆满收口报告（2026-12-27）
+# 生生不息之界：形式核心有界收束报告（2026-12-27）
 
-> **状态与口径**：本文记录 2026-12-27 对仓库形式层（`formal/`）的收口快照。本文所说的「圆满」严格采用**三分结构**——分清**哪些已经在显式前提内形式完备**、**哪些由定理本身证明必须保持敞开**、**哪些本质上位于形式化之外**。本文**不**宣称「已经解决现实 AI 对齐」，**不**闭合 `Q14` 正半边，**不**改动 [`docs/LOOP.md`](../../LOOP.md) 中 `L11` 的 `open` 状态。
+> **状态与口径**：本文记录 2026-12-27 对仓库形式层（`formal/`）的有界收束快照。**形式核心已在显式前提内收束，但开放的「生生不息」本身并未闭合。** 本文严格采用**三分结构**——分清**哪些已经在显式前提内形式有界**、**哪些由定理本身证明必须保持敞开**、**哪些本质上位于形式化之外**。本文**不**宣称「形式化圆满」，**不**宣称「已经解决现实 AI 对齐」，**不**闭合 `Q14` 正半边，**不**改动 [`docs/LOOP.md`](../../LOOP.md) 中 `L11` 的 `open` 状态。
 >
-> **现役计数锚点**：[`formal/INDEX.md`](../../../formal/INDEX.md) · [`Spine.lean`](../../../formal/Dao/Alignment/Spine.lean) · [`SpineChallengeContract.lean`](../../../formal/Dao/Test/SpineChallengeContract.lean) · [`SpineSharpness.lean`](../../../formal/Dao/Test/SpineSharpness.lean) · [`strict_module_receipts.json`](../../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json)
+> **现役计数锚点**：[`formal/INDEX.md`](../../../formal/INDEX.md) · [`Spine.lean`](../../../formal/Dao/Alignment/Spine.lean) · [`SpineChallengeContract.lean`](../../../formal/Dao/Test/SpineChallengeContract.lean) · [`ExtensionChallengeContract.lean`](../../../formal/Dao/Test/ExtensionChallengeContract.lean) · [`SpineSharpness.lean`](../../../formal/Dao/Test/SpineSharpness.lean) · [`strict_module_receipts.json`](../../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json)
 
 ---
 
-## 1. 三分圆满总览
+## 1. 三分边界总览
 
 | 类别 | 范围 | 依据与现状 |
 |---|---|---|
-| **(一) 形式内已收口** | `formal/Dao/` `414` 个 `.lean` 模块、`Dao.Alignment.Spine` 统一脊柱（原有 `22` 条字节未改 + 新增 `41` 条一对一薄重导出 = **`63` 条签名锁定旗舰绑定**）、`SpineSharpness.lean` `89` 行尖锐性矩阵、`nanoda-v3` 第二内核回执 | 零公理 `260` 个现役严格 `#[]` + `14` 个隔离区严格 `#[]` + `7` 个 Init 3-ax + `123` 个 Mathlib 3-ax（`0` 个旧 `.injEq` 豁免）；`nanoda-receipts-v3: PASS (287 modules verified and current, 0 not covered)`（其中 `Dao.Alignment` 为纯导入桶 `IMPORT_ONLY`，`checked=0`）；`45` 条声明级契约 `[[declaration_contracts]]`（含 `main` `0f74f33f4b` 新增的 15 条 WASM 声明契约）；`20` 条 `bridge-pinned` |
-| **(二) 由定理证明必须保持敞开** | 有限历史盲区（`验 ⊭`）、规范欠定（`独 ⊭`）、可信计算基与模型/现实映射边界（`DE-30`） | 任何无误报有限前缀警报在存在 `PrefixSplit` 时必漏放（[`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)）；任何满足 `ParamIndep` 的动力学律推不出非普适规范取舍（[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)）；独立核 `nanoda-v3` 与自证 WASM 只验证证明对象与指定精化边界，不验证散文转译、宿主引擎、外部时钟、密码学与硬件 |
-| **(三) 形式化之外** | `Q14` 正半边外部载体供给、`LOOP.md` `L11`、现实世界检验与 Phase 2 确定性工程 | 外部载体审计去重后 `0/29` `SUPPLY_LIMITED`（[`Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md`](../Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md)，`q14_positive_half_closed = false`）；`LOOP.md` `L11` 维持 `open`；现实机构/真人的理解与纠偏不在形式日志覆盖内 |
+| **(一) 形式内已收束（有界前提下）** | `formal/Dao/` `414` 个 `.lean` 模块、三层脊柱解耦契约（**Tier S**：`Dao.Alignment.Spine` **`22`** 条核心绑定；**Tier E**：`ExtensionChallengeContract.lean` 直属模块 **`41`** 条零重导出膨胀锁定 = **`63`** 条签名锁定契约）、`SpineSharpness.lean` 尖锐性矩阵、`nanoda-v3` 第二内核回执 | 零公理 `260` 个现役严格 `#[]` + `14` 个隔离区严格 `#[]` + `7` 个 Init 3-ax + `123` 个 Mathlib 3-ax（`0` 个旧 `.injEq` 豁免）；`strict_module_receipts.json` 含 `291` 条记录（`287 VERIFIED` + `4 IMPORT_ONLY`），`nanoda-receipts-v3: PASS (287 modules verified and current, 0 not covered)`；`45` 条声明级契约 `[[declaration_contracts]]`（含 `main` `0f74f33f4b` 新增的 15 条 WASM 声明契约）；`20` 条 `bridge-pinned` |
+| **(二) 由定理证明必须保持敞开** | 有限历史盲区（`验 ⊭`）、规范欠定（`独 ⊭`）、理想特例边界（`contestSignal`/`decSafe` 零噪声特例、`CompoundingLockIn` 常速率线性加法竞速）、可信计算基与模型/现实映射边界（`DE-30`） | 任何无误报有限前缀警报在存在 `PrefixSplit` 时必漏放（[`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)）；任何满足 `ParamIndep` 的动力学律推不出非普适规范取舍（[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)）；独立核 `nanoda-v3` 与自证 WASM 只验证证明对象与指定精化边界，不验证散文转译、宿主引擎、外部时钟、密码学与硬件 |
+| **(三) 形式化之外（Tier P）** | `Q14` 正半边外部载体供给、`LOOP.md` `L11`、现实世界检验与 Phase 2 确定性工程 | 外部载体审计去重后 `0/29` `SUPPLY_LIMITED`（[`Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md`](../Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md)，`q14_positive_half_closed = false`）；`LOOP.md` `L11` 维持 `open`；现实机构/真人的理解与纠偏不在形式日志覆盖内 |
 
 ---
 
@@ -37,9 +37,9 @@
    - `overturnVsLeakagePrefixWallOnSpine`、`staticGuardVsSustainedRevisionDumbBaselineOnSpine`、`sustainedRevisionParamIndepOnSpine`：分别给出 `PrefixSplit`（`验 ⊭`）、静态守卫公平笨基线对照（平稳流上 `maintCost = 0` 打平、`maintCost > 0` 严格更省；仅在新良性漂移或新违约到来时失败）以及 `Boundaries.ParamIndep`（`独 ⊭`）。
    - **独立审阅精确注记（不越界声称）：** (1) `sustainedRevisionViability` 中的 `BearerRevisable` 合取项刻画的是翻案完成后的对角无操作稳定性（`w := []`, `false`, `false`），与 `GuardOverturnLoop.overturnUpdatesGuardPreservingFloorAndCut` 同口径，不是混合状态对上的主动二次翻案；(2) `overloadStep`（直接硬锁存 `exhausted := true`，不建模可排出积压队列）与 `tightenedSilentStep` 是刻画 `sustainedProcess` 前提失效后的伴随离散递推，不是 `sustainedStep` 的内部构造子。
 
-### 2.2 既有 14 个零公理旗舰模块并入 `Dao.Alignment.Spine`（共 `41` 条新增一对一薄重导出）
+### 2.2 Tier E：既有 14 个零公理旗舰模块与两支柱直属模块签名锁定（共 `41` 条，零 `Spine.lean` 重导出膨胀）
 
-所有既有 22 条主干锁定声明字节未改（`SpineChallengeContract.lean` `ZERO deletions`）；新增 41 条全部为严格一对一薄重导出（零额外前提、零哑参数、零空洞合取），全部经 `SpineChallengeContract.lean`（共 **`63`** 条绑定，`sha256=f0ec04b951b74da3...`）与 `SpineSharpness.lean`（共 **`89`** 行）锁定：
+按三层脊柱解耦约定，`Dao.Alignment.Spine` 与 [`SpineChallengeContract.lean`](../../../formal/Dao/Test/SpineChallengeContract.lean) 仅保留 **`22`** 条核心 Tier-S 绑定；下述 **`41`** 条扩展旗舰定理改由 [`ExtensionChallengeContract.lean`](../../../formal/Dao/Test/ExtensionChallengeContract.lean)（配套 [`extension_comparator_manifest.json`](../../../formal/Dao/Test/extension_comparator_manifest.json)）**直接指向各自所属的 `.lean` 模块**锁定签名（合计 `22 + 41 = 63` 条签名锁定契约，零 `Spine.lean` 重导出膨胀；下表沿用原 `e4c9b2db7e` 快照中的对应主题名供溯源）：
 
 | 组别 | 源模块 | 并入 `Dao.Alignment.Spine` 的定理（一对一薄重导出） |
 |---|---|---|
@@ -85,7 +85,9 @@
 
 ---
 
-## 5. 诚实检验记录（共享 Mac 最小聚焦原则）
+## 5. 诚实检验记录（解耦前 `e4c9b2db7e` 快照与共享 Mac 最小聚焦原则）
+
+> 注：下表记录解耦前 `e4c9b2db7e` 快照的聚焦验证结果；三层解耦（`22` Tier-S + `41` Tier-E）合入后的重编、`check_spine_contract.py`、`audit_comparator_readiness.py` 与 `Dao.Alignment.Spine` 的 `nanoda-v3` 定向刷新由集成步骤独立复验。
 
 本轮严格遵循共享 Mac 最小检验纪律，仅运行受影响模块与检查脚本：
 
