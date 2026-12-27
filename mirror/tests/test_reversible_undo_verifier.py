@@ -122,7 +122,7 @@ class TestReversibleUndoVerifier(unittest.TestCase):
         self.assertIs(res["diff_witnesses"]["has_drift"], False)
         self.assertIsInstance(res["timing_ms"], int)
         self.assertNotIsInstance(res["timing_ms"], bool)
-        self.assertIn("DE-30", res["promise_scope_limit"])
+        self.assertIn("B-TCB", res["promise_scope_limit"])
         # Original repository MUST be completely untouched.
         self.assertEqual((self.repo / "a.txt").read_text(encoding="utf-8"), "hello\n")
         val = validate_undo_verification_receipt(res)

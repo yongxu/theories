@@ -23,7 +23,7 @@ Two deterministic modes:
 
 Pure Python 3.11+ standard library only. ZERO floats (`int`/`Fraction` only).
 ZERO bare `assert` statements (`python3 -B -O` safe). ZERO `history/` imports.
-Honest `DE-30` / `验 ⊭` / `独 ⊭` standing: `REAL_WORKFLOW_SHADOW_AUDIT` only;
+Honest `B-INPUT` / `验 ⊭` / `独 ⊭` standing: `REAL_WORKFLOW_SHADOW_AUDIT` only;
 never certifies unobserved runtime execution, free-prose semantics, or human
 comprehension.
 """
@@ -54,7 +54,7 @@ from mirror.contracts import canonical_sha256
 REAL_TRACE_AUDIT_SCHEMA = "open-mirror-real-trace-audit/v1"
 REAL_WORKFLOW_SHADOW_AUDIT_STANDING = "REAL_WORKFLOW_SHADOW_AUDIT"
 SHADOW_AUDIT_SCOPE_NOTE = (
-    "DE-30 / 验 ⊭ / 独 ⊭: shadow-mode replay over recorded actions only; "
+    "B-INPUT / 验 ⊭ / 独 ⊭: shadow-mode replay over recorded actions only; "
     "does not certify unobserved runtime execution, free-prose semantics, or "
     "human comprehension."
 )

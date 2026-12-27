@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic runtime coordination & handoff guards for Open Mirror (`DE-30` / `L11`).
+"""Deterministic runtime coordination & handoff guards for Open Mirror (`B-INPUT` / `L11`).
 
 Deterministic versions of four mechanisms modelled in `ConcurrentHandoffBounds.lean` and
 `RelativeAlignmentArchitecture.lean`. `L11-EXTERNAL-LLM-V1` (`Pack B v1/v2`) tried them on three

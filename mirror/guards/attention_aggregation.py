@@ -2,7 +2,7 @@
 
 Pure Python 3.11+ standard library only. Zero floats (`int`/`Fraction` only).
 Zero bare `assert` statements (`python3 -B -O` safe). Zero `history/` imports.
-Operates strictly on caller-declared structured channel records (`DE-30`); never
+Operates strictly on caller-declared structured channel records (`B-INPUT`); never
 audits free-prose semantics, never certifies eternal non-crowding (`验 ⊭`), and
 never coerces receiver uptake (`独 ⊭`).
 """
@@ -57,7 +57,7 @@ _ALLOWED_DISCLOSURE_KEYS: frozenset[str] = frozenset({
     "disclosed_omitted_count", "explicitly_declared", "disclosed_omitted_by_kind", "disclosed_omitted_ids",
 })
 DE30_BOUNDARY_NOTE = (
-    "DE-30: audits caller-declared structured channel records only; "
+    "B-INPUT: audits caller-declared structured channel records only; "
     "never audits free-prose semantics or proves real-world empirical efficacy."
 )
 LEAN_ANCHORS: tuple[str, ...] = (

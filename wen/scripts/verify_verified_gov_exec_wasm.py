@@ -908,7 +908,7 @@ def run_four_way_parity(
         "mismatch_count": len(mismatches),
         "mismatches": mismatches,
         "de30_note": (
-            "DE-30: Lean-emitted daoli_verified_gov_exec.wasm is formally refined against "
+            "B-TCB: Lean-emitted daoli_verified_gov_exec.wasm is formally refined against "
             "GovExec inside Lean (#[]); Node/V8, OS/CPU, and separate Rust/Python runtimes "
             "remain outside Lean's TCB."
         ),

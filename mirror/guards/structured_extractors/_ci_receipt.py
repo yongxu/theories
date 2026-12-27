@@ -999,7 +999,7 @@ def extract_ci_receipt(
         meta_handoff = {
             "ready_for_meta_revision_guard": False,
             "missing_required_fields": ["meta_revision_proposal"],
-            "note": "DE-30: receipt contains no structured meta_revision_proposal block.",
+            "note": "B-INPUT (未): receipt contains no structured meta_revision_proposal block.",
         }
 
     total_items = len(parsed_obj) + len(missing_fields)

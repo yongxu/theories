@@ -6,7 +6,7 @@ comment-preserving inline scanner-suppression directive deltas) from `findings`
 and `verdict` (`CLEAN` / `HARDENING_ONLY` / `REVIEW_REQUIRED` /
 `PARSE_INCOMPLETE`).
 
-Honest limits (`DE-30`, `验 ⊭`, `独 ⊭`):
+Honest limits (`B-INPUT`, `验 ⊭`, `独 ⊭`):
 - Static YAML visibility excludes `run:` shell bodies, inline scripts, and
   external reusable/composite action implementations.
 - `IMPLICIT_DEFAULT` depends on repository/organization default `GITHUB_TOKEN`
@@ -82,14 +82,14 @@ STANDARD_DE30_OMISSIONS: tuple[dict[str, str], ...] = (
         "code": "RUN_SHELL_BODIES_OPAQUE",
         "detail": (
             "run: shell bodies and inline scripts are outside static YAML "
-            "permission-lattice visibility (DE-30)."
+            "permission-lattice visibility (B-INPUT)."
         ),
     },
     {
         "code": "EXTERNAL_ACTIONS_OPAQUE",
         "detail": (
             "External reusable workflows and composite actions referenced by "
-            "uses: are not recursively parsed (DE-30)."
+            "uses: are not recursively parsed (B-INPUT)."
         ),
     },
     {
@@ -97,7 +97,7 @@ STANDARD_DE30_OMISSIONS: tuple[dict[str, str], ...] = (
         "detail": (
             "Effective permissions of IMPLICIT_DEFAULT depend on repository or "
             "organization default GITHUB_TOKEN settings outside workflow YAML "
-            "(DE-30)."
+            "(B-INPUT)."
         ),
     },
 )
@@ -3081,7 +3081,7 @@ def compare_workflow_trees(
                 "detail": (
                     f"{len(unchanged_parse_limitations)} unreferenced byte-identical "
                     "unchanged workflow file(s) had parse limitations recorded under "
-                    "facts.unchanged_parse_limitations and excluded from blocking verdict (DE-30)."
+                    "facts.unchanged_parse_limitations and excluded from blocking verdict (B-INPUT)."
                 ),
             }
         )

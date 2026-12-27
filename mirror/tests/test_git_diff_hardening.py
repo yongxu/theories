@@ -14,7 +14,7 @@ Covers general structural failure classes (zero overfitting to any single repo/S
   4. Fail-closed length caps (`max_diff_bytes`, `max_diff_lines`) directly realizing
      `LinkedCommitmentWalls.failClosedLengthCapBlocksBypass` (padding-skip blocked,
      exact boundary, explicit availability cost, untracked overflow, non-masking)
-  5. Explicit `DE-30` blindspot signaling (reusable workflows, composite actions,
+  5. Explicit `B-INPUT` blindspot signaling (reusable workflows, composite actions,
      `${{ ... }}` in `run:`/`if:`, ternary expressions, `pull_request_target`
      context switches, off-hunk truncation, and paired non-workflow scripts)
 """
@@ -643,7 +643,7 @@ class TestDe30WorkflowBlindspots(unittest.TestCase):
 
             rep = extract_git_diff(repo, rev_range="HEAD~1..HEAD")
             wf_res = rep["extracted"]["workflow_analysis"]
-            # Must NOT silently pass as DING; must surface structured DE-30 blindspots as WEI
+            # Must NOT silently pass as DING; must surface structured B-INPUT blindspots as WEI
             self.assertEqual(rep["decision"]["verdict"], "WEI")
             self.assertEqual(wf_res["adverse_signals"], [])
             codes = set(wf_res["de30_omission_codes"])
@@ -656,7 +656,7 @@ class TestDe30WorkflowBlindspots(unittest.TestCase):
 
     def test_pull_request_target_context_switch_and_head_checkout(self) -> None:
         # 1. Isolated pull_request_target (with permissions: {}) is not hard-blocked as unisolated,
-        #    but MUST still emit a DE-30 `pull_request_target_context_switch` blindspot (WEI).
+        #    but MUST still emit a B-INPUT `pull_request_target_context_switch` blindspot (WEI).
         with tempfile.TemporaryDirectory() as td:
             repo = _init_repo(Path(td))
             wf = repo / ".github" / "workflows" / "label.yml"

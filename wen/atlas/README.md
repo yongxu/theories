@@ -9,7 +9,7 @@ The **Glyph–Sense–Dynamic Atlas** connects Classical Chinese senses to publi
 
 When these sources change, update `module_caveats` with the isolation label first and the claim label second, omitting empty entries. Validation compares each label with its source. Refresh the views with `atlas_tool.py render` and the [import graph](../spec/native_def_graph_audit.json) with `python3 -B -O wen/scripts/audit_native_def_graph.py --write` after editing Lean files.
 
-The original edge notes for `D-ALN-038` refer to DE-30. The current catalog explains why DE-36 confines the result to the old table. The explorer labels mapping notes on dynamics with quarantined modules as historical. For the exact input of the earlier shared-roots experiment, use the [commit recorded in its freeze](../../empirical/linguistic/shared-roots-code-v1/FREEZE-SPEC.json).
+The original edge notes for `D-ALN-038` refer to DE-30. The current catalog explains why DE-36 confines the result to the old table (recorded in the [legacy `DE-30` alias table](../../docs/TCB-ASSUMPTIONS.zh.md)). The explorer labels mapping notes on dynamics with quarantined modules as historical. For the exact input of the earlier shared-roots experiment, use the [commit recorded in its freeze](../../empirical/linguistic/shared-roots-code-v1/FREEZE-SPEC.json).
 
 ## Four layers
 

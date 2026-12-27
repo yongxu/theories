@@ -1,4 +1,4 @@
-"""Deterministic pre-entry structured extractors for Open Mirror (DE-30/L10)."""
+"""Deterministic pre-entry structured extractors for Open Mirror (B-INPUT/L10)."""
 
 from __future__ import annotations
 
@@ -174,7 +174,7 @@ def build_meta_revision_handoff(
 
     When `base_proposal` is absent (and no valid embedded proposal exists),
     honestly fails closed (`WEI` / `META_REVISION_FIELDS_UNOBSERVED_IN_ARTIFACT`)
-    instead of fabricating seat custody or three-clock budgets (`DE-30`), while
+    instead of fabricating seat custody or three-clock budgets (`B-INPUT`, `未`), while
     preserving any upstream `BEI` / `INVALID_INPUT` / `NORMATIVE_OPEN` from
     `extraction_report["decision"]`.
     When `base_proposal` is supplied, validates it through `meta_revision_guard`
@@ -211,7 +211,7 @@ def build_meta_revision_handoff(
                     witness={"governance_anchor_touches": touches, "hard_breach_codes": hard_breaches},
                     detail=(
                         "artifact extraction alone does not supply core_challenges, "
-                        "after_ports, seat_custody, or three_clock_budget (DE-30)"
+                        "after_ports, seat_custody, or three_clock_budget (B-INPUT, 未)"
                     ),
                 ),
                 artifact_finding,

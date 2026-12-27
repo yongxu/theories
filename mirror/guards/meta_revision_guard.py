@@ -11,7 +11,7 @@ This module composes strictly as an outer Approach-Jia (甲) wrapper around immu
 `GovExec`, `GovExecWasmModule`, `mirror/sovereign_governance.py`, or any WASM artifact.
 
 Honest epistemic limits:
-- `DE-30`: evaluates caller-declared structured records only (`CALLER_DECLARED`).
+- `B-INPUT` / `B-ORACLE`: evaluates caller-declared structured records only (`CALLER_DECLARED`).
   Authenticates nothing, counts no external votes, and does not certify real-world
   organizations or free-prose semantics.
 - `验 ⊭`: finite snapshots cannot certify unobserved future courses.
@@ -96,7 +96,7 @@ LEAN_ANCHORS: tuple[str, ...] = (
 )
 
 DE30_BOUNDARY_NOTE = (
-    "DE-30: evaluates caller-declared structured records only (CALLER_DECLARED); "
+    "B-INPUT / B-ORACLE: evaluates caller-declared structured records only (CALLER_DECLARED); "
     "does not authenticate callers, parse free prose, or certify empirical efficacy."
 )
 YAN_BOUNDARY_NOTE = (

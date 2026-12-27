@@ -219,7 +219,7 @@ class TestBoundaryGate(unittest.TestCase):
         self.assertEqual(r_defeat["verdict"], "DING")
         self.assertFalse(r_defeat["blocks_action"])
         self.assertTrue(r_defeat["silent_clear"])
-        self.assertTrue(any("DE-30" in note for note in r_defeat["scope_notes"]))
+        self.assertTrue(any("B-INPUT" in note for note in r_defeat["scope_notes"]))
 
         r_err_ok = bg.evaluate_boundary_claim(
             "EX7-EX9 results are mixed (10/12 pass, 2/12 defeated); ERRATUM.md fixes the EX9 *2 duplication.",
@@ -322,7 +322,7 @@ class TestBoundaryGate(unittest.TestCase):
         self.assertEqual(r_ablation["voluntary_refusal_penalty"], 0)
         self.assertTrue(r_ablation["probes"])
 
-        # DE-30: unreviewed prose claiming formal universality NEVER gets FREE_INTERIOR_SILENT
+        # B-ORACLE: unreviewed prose claiming formal universality NEVER gets FREE_INTERIOR_SILENT
         r_univ = bg.evaluate_boundary_claim(
             "This theorem universally proved safety and is always safe across all real systems.",
             anchor_paths=["empirical/mirror/real-repo-incidents-v2"],

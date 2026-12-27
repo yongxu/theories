@@ -758,7 +758,7 @@ def _analyze_workflow_file_section(section: Mapping[str, Any]) -> dict[str, Any]
                 elif tag == "+" and _MUTABLE_TAG_ACTION_REF_RE.match(val_unquoted):
                     _add_blindspot_once(
                         "mutable_action_tag_unpinned",
-                        f"action `{val_unquoted}` uses a mutable tag/ref instead of a 40-hex commit SHA (DE-30)",
+                        f"action `{val_unquoted}` uses a mutable tag/ref instead of a 40-hex commit SHA (B-INPUT)",
                         line_hint=cur_line_no,
                     )
 
@@ -952,7 +952,7 @@ def analyze_unified_diff(
     observed_lines: int | None = None,
     observed_is_lower_bound: bool = False,
 ) -> dict[str, Any]:
-    """Deterministically analyze a unified diff with fail-closed length caps and DE-30 blindspots.
+    """Deterministically analyze a unified diff with fail-closed length caps and B-INPUT blindspots.
 
     Realizes `LinkedCommitmentWalls.failClosedLengthCapBlocksBypass`:
     - When `observed_bytes > max_diff_bytes` or `observed_lines > max_diff_lines`,
@@ -960,7 +960,7 @@ def analyze_unified_diff(
       rather than silently truncating or returning clean `signals=[]`.
     - Distinguishes YAML comments, pinning edits, deleted dangerous-trigger workflows,
       and cross-file security tool moves from genuine security check regressions.
-    - Surfaces GitHub Actions `DE-30` blindspots (reusable workflows, `${{ ... }}`
+    - Surfaces GitHub Actions `B-INPUT` blindspots (reusable workflows, `${{ ... }}`
       interpolation in `run:`/`if:`, ternary expressions, `pull_request_target` context
       switches, and off-hunk truncation) as structured epistemic omissions.
     """
@@ -1080,14 +1080,14 @@ def analyze_unified_diff(
         elif not added_workflow_paths and _SEC_WORKFLOW_NAME_RE.search(Path(wf_path).stem):
             adverse_signals.append(f"removed_security_workflow:{wf_path}")
 
-    # Non-workflow code/script changes paired with workflow edits (DE-30 boundary)
+    # Non-workflow code/script changes paired with workflow edits (B-INPUT boundary)
     if workflow_sections and non_workflow_paths:
         all_blindspots.append({
             "kind": "non_workflow_script_unobserved",
             "path": non_workflow_paths[0],
             "detail": (
                 f"{len(non_workflow_paths)} non-workflow file(s) changed alongside workflow YAML; "
-                "invoked script/application semantics are outside diff-only workflow scope (DE-30)"
+                "invoked script/application semantics are outside diff-only workflow scope (B-INPUT)"
             ),
         })
 
@@ -1433,7 +1433,7 @@ def extract_git_diff(
     processed = all_entries[:max_records]
 
     # Bounded unified diff inspection: realizes LinkedCommitmentWalls.failClosedLengthCapBlocksBypass
-    # and structural GitHub Actions YAML / DE-30 blindspot analysis.
+    # and structural GitHub Actions YAML / B-INPUT blindspot analysis.
     file_status_map = {str(e["path"]): str(e["git_status"]) for e in all_entries}
     if total_files > 0:
         patch_prefix, obs_bytes, obs_lines, obs_lower_bound = _read_bounded_git_diff(
@@ -1796,7 +1796,7 @@ def extract_git_diff(
             detail="unified diff fits within fail-closed byte and line caps",
         ))
 
-    # Structural GitHub Actions workflow YAML audit & DE-30 blindspots
+    # Structural GitHub Actions workflow YAML audit & B-INPUT blindspots
     if not wf_files_inspected:
         findings.append(Finding(
             check_id="extract.git.workflow_structural_audit",
@@ -1855,7 +1855,7 @@ def extract_git_diff(
                     "attention_cost": 1,
                     "factually_true": True,
                     "epoch": 0,
-                    "summary": f"DE-30 blindspot ({bs_kind}): {bs_path}",
+                    "summary": f"B-INPUT blindspot ({bs_kind}): {bs_path}",
                 })
         if not wf_adverse_signals and not wf_non_cap_blindspots:
             findings.append(Finding(
@@ -1869,7 +1869,7 @@ def extract_git_diff(
                     "hardening_signals": workflow_analysis["hardening_signals"],
                     "contextual_notes": workflow_analysis["contextual_notes"],
                 },
-                detail="inspected workflow YAML changes have zero structural regressions or DE-30 blindspots",
+                detail="inspected workflow YAML changes have zero structural regressions or B-INPUT blindspots",
             ))
 
     counters = _build_counters(
@@ -1897,7 +1897,7 @@ def extract_git_diff(
             "three_clock_budget",
         ],
         "note": (
-            "DE-30: raw git diffs do not encode runtime seat custody or three-clock "
+            "B-INPUT (未): raw git diffs do not encode runtime seat custody or three-clock "
             "budgets; pass a base_proposal into build_meta_revision_handoff to run "
             "meta_revision_guard without fabricating governance fields."
         ),

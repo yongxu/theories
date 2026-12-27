@@ -86,7 +86,7 @@ class TestRealTraceAudit(unittest.TestCase):
             self.assertIs(labels["shadow_mode"], True)
             self.assertIs(labels["certifies_unobserved_runtime"], False)
             self.assertIs(labels["certifies_human_comprehension"], False)
-            self.assertIn("DE-30", labels["de30_boundary"])
+            self.assertIn("B-INPUT", labels["de30_boundary"])
             self.assertIn("验 ⊭", labels["de30_boundary"])
             self.assertIn("独 ⊭", labels["de30_boundary"])
             self.assertEqual(len(report["report_sha256"]), 64)
@@ -98,7 +98,7 @@ class TestRealTraceAudit(unittest.TestCase):
 
             rendered = format_shadow_audit_report(report)
             self.assertIn("REAL_WORKFLOW_SHADOW_AUDIT", rendered)
-            self.assertIn("DE-30", rendered)
+            self.assertIn("B-INPUT", rendered)
 
     def test_audit_tool_trace_jsonl_handles_valid_and_malformed_lines(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

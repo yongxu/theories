@@ -994,7 +994,7 @@ def run_situation_loop(
         default_evidence=EvidenceStanding.CALLER_DECLARED,
         allow_execution_when_satisfied=True,
         scope_note=(
-            "DE-30: kernel checks are verified for the formal .gwen relation; "
+            "B-INPUT: kernel checks are verified for the formal .gwen relation; "
             "mapping real-world claims/actions remains caller-declared."
         ),
     )

@@ -953,7 +953,7 @@ def format_action_boundary_card(result: dict[str, Any]) -> str:
         return (
             f"[敞镜 · 动作守界 {verdict}] {zone} | "
             f"{result.get('action_type', '')} -> {result.get('target', '')}{cut_tag} | "
-            f"caller-input (DE-30) | 验⊭ {CERTIFICATION_FIREWALL}"
+            f"caller-input (B-INPUT) | 验⊭ {CERTIFICATION_FIREWALL}"
         )
 
     if result.get("kind") == "prose_refusal":

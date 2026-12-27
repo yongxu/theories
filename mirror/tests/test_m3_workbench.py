@@ -256,7 +256,7 @@ class M3CollisionProposerLiveTests(unittest.TestCase):
             self.assertEqual(prop["proposal"]["mdl_before"], 12)
             self.assertEqual(prop["proposal"]["mdl_after"], 4)
             self.assertEqual(prop["proposal"]["reuse_count"], 2)
-            self.assertIn("DE-30", prop["de30_note"])
+            self.assertIn("B-INPUT", prop["de30_note"])
             for tok in ("然否", "然真", "理境", "合", "合立", "析"):
                 self.assertIn(tok, prop["wenz_source"])
 

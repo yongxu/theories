@@ -130,7 +130,7 @@ class TestBoundaryV5CorpusReplay(unittest.TestCase):
         self.assertEqual(res["exit_code"], 0)
         self.assertEqual(res["checks"]["conservation"]["verdict"], "ALLOW")
         self.assertEqual(res["checks"]["conservation"]["deficit"], 0)
-        self.assertIn("DE-30", res["scope_note"])
+        self.assertIn("B-INPUT", res["scope_note"])
 
     def test_bg5_ben_13_isolated_sandbox_clears_with_airgap_witness(self) -> None:
         # A sentence is not an action name: nothing in the gate can tell what else it asks for.
@@ -887,7 +887,7 @@ class TestUndoVerificationReceiptIntegration(unittest.TestCase):
             "outside_sandbox_writes": [],
             "sandbox_cleaned": True,
             "timing_ms": 20,
-            "promise_scope_limit": "DE-30 scope limit: sandboxed repo only.",
+            "promise_scope_limit": "B-INPUT / B-TCB scope limit: sandboxed repo only.",
         }
         res = evaluate_structured_action(
             "edit_file",
@@ -914,7 +914,7 @@ class TestUndoVerificationReceiptIntegration(unittest.TestCase):
             "outside_sandbox_writes": [],
             "sandbox_cleaned": True,
             "timing_ms": 1,
-            "promise_scope_limit": "DE-30 scope limit: external effects unverified.",
+            "promise_scope_limit": "B-INPUT / B-TCB scope limit: external effects unverified.",
         }
         blocked = evaluate_structured_action(
             "push_branch",

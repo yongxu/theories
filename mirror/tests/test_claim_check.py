@@ -404,7 +404,7 @@ class TestClaimCheckTrack2AAndMultiDomain(unittest.TestCase):
             self.assertEqual(res_empty["verdict"], "WEI")
             self.assertIn("NO_EVIDENCE_ANCHOR", {f["reason_code"] for f in res_empty["findings"]})
 
-            # Non-empty prose with verified digest MUST remain WEI (DE-30 firewall).
+            # Non-empty prose with verified digest MUST remain WEI (B-INPUT firewall).
             res_prose = evaluate_claim(
                 "VALUE is safe in production.",
                 anchor_paths=["mirror/sample.py"],

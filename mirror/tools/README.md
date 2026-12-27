@@ -68,7 +68,7 @@ zizmor .github/workflows/
 python3 -B -O -m mirror workflow-lattice --range BASE..HEAD --json
 ```
 
-> **Status & coverage note (`workflow_lattice.py`):** **Stopped/experimental offline tooling — 2-round empirical stop reached.** [`mirror/guards/workflow_lattice.py`](../guards/workflow_lattice.py) failed both blind external benchmarks against `B_fulltree_perm_diff` — [`MIR-WL-EXT-1`](../../empirical/external/workflow-lattice-blind-v1/RESULTS.md) (`bce0ef571a` pin, `N=42`, `17` disjoint repos: `F_block=11/21`, `PARSE_INCOMPLETE=15/42`, `13/15` from unchanged files, McNemar `b=5, c=8, p=595/1024`) and [`MIR-WL-EXT-2`](../../empirical/external/workflow-lattice-blind-v2/RESULTS.md) (`7df5d17711` pin, `N=46`, `19` disjoint repos: `PARSE_INCOMPLETE=0/46`, `unchanged_parse_limitations=9/46`, `b=9, c=2, p=67/1024`, yet `K2=3/23 > 1/10` and `K3=0.065430 >= 0.05`). Static YAML heuristic tuning is stopped; it is retained only as an optional offline fact-discloser under `独 ⊭`/`DE-30`, NOT promoted as an active PR review step. Non-YAML `run:` scripts, external reusable workflows/actions, and repo/org default settings remain `DE-30` blindspots — keep reviewing `git diff .github/workflows` directly.
+> **Status & coverage note (`workflow_lattice.py`):** **Stopped/experimental offline tooling — 2-round empirical stop reached.** [`mirror/guards/workflow_lattice.py`](../guards/workflow_lattice.py) failed both blind external benchmarks against `B_fulltree_perm_diff` — [`MIR-WL-EXT-1`](../../empirical/external/workflow-lattice-blind-v1/RESULTS.md) (`bce0ef571a` pin, `N=42`, `17` disjoint repos: `F_block=11/21`, `PARSE_INCOMPLETE=15/42`, `13/15` from unchanged files, McNemar `b=5, c=8, p=595/1024`) and [`MIR-WL-EXT-2`](../../empirical/external/workflow-lattice-blind-v2/RESULTS.md) (`7df5d17711` pin, `N=46`, `19` disjoint repos: `PARSE_INCOMPLETE=0/46`, `unchanged_parse_limitations=9/46`, `b=9, c=2, p=67/1024`, yet `K2=3/23 > 1/10` and `K3=0.065430 >= 0.05`). Static YAML heuristic tuning is stopped; it is retained only as an optional offline fact-discloser under `独 ⊭`/`B-INPUT`, NOT promoted as an active PR review step. Non-YAML `run:` scripts, external reusable workflows/actions, and repo/org default settings remain `B-INPUT` blindspots — keep reviewing `git diff .github/workflows` directly.
 
 `.github/CODEOWNERS`:
 
@@ -87,9 +87,9 @@ Use a single strong reviewer plus deterministic test witnesses instead of weak m
   - **`[SOFT ADVISORY]`** — prose/heuristic finding without a deterministic F2P reproducer; never hard-blocks a PR, never suppressed by a weak second-opinion vote.
 - **No `weak_oracle` hard blocks:** Never hard-block on crash-only/type-only checks or unverified spec-prose guesses.
 
-## 4. Honest `DE-30` Boundary & 14-Day Kill Criteria
+## 4. Honest `B-TCB` / `B-INPUT` Boundary & 14-Day Kill Criteria
 
-**`DE-30` boundary:** `destructive_tripwire.py` is a **command-level tripwire only**. It is **not** a kernel sandbox, **not** an allowlist, **not** a taint tracker, and **not** a `W_OVERLAP` solver. Obfuscated scripts, `python3 -c` indirection, `sh -c` wrappers, or arbitrary repo executables bypass regex/token checks. OS containment belongs to `/sandbox`. Per `独 ⊭`, the hook emits factual state (`cmd_class`, target, `git status --short --ignored` reminder, `refs/salvage/*` backup tip) and leaves the yes/no call to the human.
+**`B-TCB` / `B-INPUT` boundary:** `destructive_tripwire.py` is a **command-level tripwire only**. It is **not** a kernel sandbox, **not** an allowlist, **not** a taint tracker, and **not** a `W_OVERLAP` solver. Obfuscated scripts, `python3 -c` indirection, `sh -c` wrappers, or arbitrary repo executables bypass regex/token checks. OS containment belongs to `/sandbox`. Per `独 ⊭`, the hook emits factual state (`cmd_class`, target, `git status --short --ignored` reminder, `refs/salvage/*` backup tip) and leaves the yes/no call to the human.
 
 **14-day hard-kill criteria — `destructive_tripwire.py`** (stop & remove if ANY triggers):
 

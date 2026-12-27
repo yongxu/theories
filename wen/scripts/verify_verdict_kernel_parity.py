@@ -7,7 +7,7 @@ and 51-slot overflow) in BOTH:
   1. The live zero-import / zero-float `daoli_verdict_wasm.wasm` binary under Node + `daoli_host.mjs`;
   2. The `#[]` zero-axiom Lean 4 specification `Dao.Alignment.Runtime.VerdictKernel` via `lean --run`.
 
-Note on DE-30 honesty: differential parity tests finite sampled vectors against the live Rust-compiled
+Note on B-TCB honesty: differential parity tests finite sampled vectors against the live Rust-compiled
 WASM artifact and validates `VerdictKernel`'s specification semantics; it does NOT constitute a
 rustc/LLVM-to-Lean machine-checked refinement proof for `daoli_verdict_wasm.wasm`
 (`formal_runtime_to_lean_refinement_proved = False`). For machine-checked `#[]` WASM32 bytecode
