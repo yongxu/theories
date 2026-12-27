@@ -109,18 +109,18 @@ pub(crate) struct RewriteSolution {
 // Internal representation of an opened equality lemma
 // ---------------------------------------------------------------------------
 
-struct OpenedEq {
-    mctx: MetaCtx,
-    arg_metas: Vec<UTm>,
-    u_level: Level,
-    carrier_ty: UTm,
-    orig_a: UTm,
-    orig_b: UTm,
+pub(super) struct OpenedEq {
+    pub mctx: MetaCtx,
+    pub arg_metas: Vec<UTm>,
+    pub u_level: Level,
+    pub carrier_ty: UTm,
+    pub orig_a: UTm,
+    pub orig_b: UTm,
 }
 
 /// Infer the type of `eq_proof_tm`, peel its leading `∀` binders into fresh
 /// metavariables in a fresh [`MetaCtx`], and verify its head is `(@ 同 u) A a b`.
-fn open_eq_lemma(
+pub(super) fn open_eq_lemma(
     sem: &mut Sem,
     ctx: &[Entry],
     eq_gref: GRef,
@@ -187,7 +187,7 @@ fn open_eq_lemma(
 // ---------------------------------------------------------------------------
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum NavStep {
+pub(super) enum NavStep {
     AppFun,
     AppArg,
     LamDom,
@@ -202,14 +202,14 @@ enum NavStep {
 }
 
 #[derive(Clone, Debug)]
-struct SubPos {
-    path: Vec<NavStep>,
+pub(super) struct SubPos {
+    pub path: Vec<NavStep>,
     /// The subterm shifted down by binder depth so it lives in the outer `ctx`.
-    sub_outer: T,
+    pub sub_outer: T,
 }
 
 /// Every place in `root`, each paid for: a search that stopped early could miss a second reading.
-fn collect_subpositions(root: &T, steps: &mut u64) -> Result<Vec<SubPos>, RewriteError> {
+pub(super) fn collect_subpositions(root: &T, steps: &mut u64) -> Result<Vec<SubPos>, RewriteError> {
     let mut out = Vec::new();
     let mut path = Vec::new();
     collect_rec(root, 0, &mut path, &mut out, steps, 0)?;
@@ -397,7 +397,7 @@ fn abstract_all_occurrences(
 
 /// Abstract ONLY the single subterm at `path` into `Var(0)` (shifting all other
 /// free variables up by 1).
-fn abstract_at_path(
+pub(super) fn abstract_at_path(
     t: &T,
     path: &[NavStep],
     depth: u32,
@@ -485,7 +485,7 @@ fn eta_contract_pred(carrier_ty: &T, body: &T, steps: &mut u64) -> T {
 /// Expand one outermost layer of transparent (`β`, `ζ`, `ι`, and `δ` on
 /// `Shown` non-inductive items) redexes throughout `t`.
 /// Never unfolds `Hidden` or `Posited` (`Opaque`) items.
-fn unfold_one_wave(sem: &mut Sem, ctx: &[Entry], t: &T, rec_d: u32) -> Result<(T, bool), RewriteError> {
+pub(super) fn unfold_one_wave(sem: &mut Sem, ctx: &[Entry], t: &T, rec_d: u32) -> Result<(T, bool), RewriteError> {
     let rec_d = deeper(rec_d).map_err(RewriteError::rewrite)?;
     sem.tick().map_err(RewriteError::rewrite)?;
 
@@ -587,15 +587,15 @@ pub(super) fn def_eq_ground(sem: &mut Sem, ctx: &[Entry], a: &T, b: &T) -> Resul
 // ---------------------------------------------------------------------------
 
 #[derive(Clone)]
-struct RawCandidate {
-    proof_args: Vec<T>,
-    carrier_ty: T,
-    orig_a: T,
-    orig_b: T,
-    src_val: T,
-    dst_val: T,
-    pred_body: T,
-    occurrence_count: usize,
+pub(super) struct RawCandidate {
+    pub proof_args: Vec<T>,
+    pub carrier_ty: T,
+    pub orig_a: T,
+    pub orig_b: T,
+    pub src_val: T,
+    pub dst_val: T,
+    pub pred_body: T,
+    pub occurrence_count: usize,
 }
 
 fn push_unique_candidate(cands: &mut Vec<RawCandidate>, cand: RawCandidate) {
@@ -803,7 +803,7 @@ fn undecided(e: UnifyError) -> RewriteError {
     RewriteError::rewrite(e.msg)
 }
 
-fn finalize_rewrite(
+pub(super) fn finalize_rewrite(
     sem: &mut Sem,
     ctx: &[Entry],
     comb: EqCombinators,
