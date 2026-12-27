@@ -18,7 +18,7 @@
 Build the local native WASM bundle (plus optional Mirror Lock A/B bundles for View 3 `隔`):
 
 ```bash
-# Primary native workbench kernel (Ops 0..4, incl. .gwen in 文 and 懂 views)
+# Primary native workbench kernel (Ops 0..5, incl. .gwen in 文 and 懂 views; Op 6 sexpr archived 2026-12-27)
 cargo build --manifest-path wen/Cargo.toml -p daoli-wen-native-wasm \
   --release --target wasm32-unknown-unknown
 

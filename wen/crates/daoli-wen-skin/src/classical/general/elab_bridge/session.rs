@@ -53,8 +53,7 @@ impl GeneralSession {
 
     /// Compile a pre-parsed stream of `(offset, source_slice, Stmt)` entries
     /// transactionally through the exact same `GeneralSession` pipeline as
-    /// [`Self::compile`]. Used by `daoli-wen-skin::sexpr` so both `.gwen` and
-    /// S-expr share one elaborator and produce bit-identical `FaceId`/`RootId`.
+    /// [`Self::compile`].
     pub fn compile_statements(
         &mut self,
         stmts: Vec<(usize, String, Stmt)>,
