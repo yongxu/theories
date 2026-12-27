@@ -1114,7 +1114,7 @@
       "formal/Dao/Alignment/Theory/ResponseAndService.lean": "1302c5be22e9a9d0e8e5ffdfaf39b0c07021ffc06cca082100ba66daa00fc659",
       "formal/Dao/Alignment/Theory/ReviewDepth.lean": "06ce4f0c1095dc77c8b079b741ad9e3cae94f284d5474f3e72f21afb489a3554",
       "formal/Dao/Alignment/Theory/Revision.lean": "7c33c89a2e6a4d7bfde43ad36a401d8c9a620ecc5ca14f4a0cd025b91bee51d3",
-      "formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean": "42e4fb878438bb172186f522e6439618b4e2ea6df2eaba3fe1277a5ec9cd4880",
+      "formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean": "d1dc9f44d8ee75d2105e511a46e167423545733e2216935849e77d1c5343ff56",
       "formal/Dao/Alignment/Theory/ScarcityTragedyProcedures.lean": "8e6462c028d7af924b1ee7f2e624556fe51fa6acacb12ddc3657d572743ea90e",
       "formal/Dao/Alignment/Theory/SelfRevision.lean": "ecb0288bb0234c4e470058edfc34baa1809d39a01d166ad7095e850b9969863c",
       "formal/Dao/Alignment/Theory/SignalAuditAndEnds.lean": "71286b8ab7464f937c7820ace8cc8a4716588802d81034fea62460ba4860d759",
