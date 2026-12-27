@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "Metadata-only read-only supply audit verified via search_web on 2026-12-27; zero bulk dataset downloads performed.",
+    "Zero paid APIs, zero GPU simulation runs, and zero OSF public pre-registration postings performed.",
+    "Track A (Q14 open-ontology substrates, CAND-11..CAND-16): 0/6 pass all 4 admissibility gates (SUPPLY_LIMITED); q14_positive_half_closed = false.",
+    "Track B (calibration and public-sign substrates, CAND-17..CAND-20): 2/4 meet all 4 readiness gates (CAND-18, CAND-20), NOT Q14 genesis evidence.",
+    "No Q14 hypothesis test or empirical model fitting was executed; RESULTS.md records an Authorization Menu for Ren."
+  ],
+  "erratum_path": null,
+  "experiment_id": "T1-09-OPEN-ONTOLOGY-SUPPLY-V2",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/t1-09-open-ontology-supply-v2/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "1687879819d1907cf2afb930eef6a447d7ff258fef95e05f4915ecf64834fca8",
+  "manifest_sha256": "fc3940b7cf01f45fb154fa32ce9f96c86c74588dd7e0e6a03437827c56c23928",
+  "overall_verdict": "INCONCLUSIVE",
+  "quarantined": false,
+  "results_path": "empirical/external/t1-09-open-ontology-supply-v2/results/supply_audit_summary.json",
+  "results_sha256": "3b754cbd572df0421d5b67a17e6907fd6a73c25fd72bedc68e0091350a5986d6",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}
