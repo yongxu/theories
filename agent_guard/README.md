@@ -1,5 +1,7 @@
 # `agent_guard`
 
+> **Status:** Operational Phase 2 preview (local Python 3.11+ / macOS engineering utility). **Not** validated in an `external-world` alignment trial (zero external-world `PASS` yet). CLI `cap serve` runs in dry-run mode (`executor=None`).
+
 A lightweight, zero-dependency Python 3.11+ safety base for running local AI coding and ops agents.
 
 It addresses three practical failure modes:
@@ -117,6 +119,7 @@ python3 -B -O -m agent_guard verify \
 - **Token state persistence:** `CapBroker` keeps revocation and usage counters in memory for the lifetime of the server process. Restarting `cap serve` invalidates prior tokens (new random secret).
 - **Same-UID threat model:** Seatbelt and `0600` Unix sockets protect against accidental or unprivileged escape by sandboxed commands, not against a compromised host process running outside the sandbox as the same OS user with access to the broker process memory.
 - **Verification coverage:** Passing `verify` (`NO_COUNTEREXAMPLE_FOUND`) only means the configured challengers did not produce a confirmed failing witness within the timeout; it is not a completeness proof.
+- **No external-world alignment `PASS`:** Unit tests and local smoke tests verify engineering contracts only (Tier 1 checks); they are not empirical alignment evidence against real-world agent fleets or adversarial repositories.
 - **Live model dependencies:** `claude` and `codex` backends depend on those external CLIs being installed and authenticated. Use `doctor --json` to inspect availability.
 
 ## Tests

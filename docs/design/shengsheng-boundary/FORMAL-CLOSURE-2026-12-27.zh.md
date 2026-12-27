@@ -10,7 +10,7 @@
 
 | 类别 | 范围 | 依据与现状 |
 |---|---|---|
-| **(一) 形式内已收束（有界前提下）** | `formal/Dao/` `418` 个 `.lean` 模块、三层脊柱解耦契约（**Tier S**：`Dao.Alignment.Spine` **`22`** 条核心绑定；**Tier E**：`ExtensionChallengeContract.lean` 直属模块 **`48`** 条零重导出膨胀锁定 = **`70`** 条签名锁定契约）、`SpineSharpness.lean` 尖锐性矩阵、`nanoda-v3` 第二内核回执 | 零公理 `262` 个现役严格 `#[]` + `14` 个隔离区严格 `#[]` + `7` 个 Init 3-ax + `124` 个 Mathlib 3-ax（`0` 个旧 `.injEq` 豁免）；`strict_module_receipts.json` 含 `293` 条记录（`289 VERIFIED` + `4 IMPORT_ONLY`：`strict_modules=262` [`259 VERIFIED + 3 IMPORT_ONLY`]、`spine_modules=84` [`80 VERIFIED + 4 IMPORT_ONLY`]），`nanoda-receipts-v3: PASS (289 modules verified and current, 0 not covered)`；`45` 条声明级契约 `[[declaration_contracts]]`（含 `main` `0f74f33f4b` 新增的 15 条 WASM 声明契约）；`20` 条 `bridge-pinned` |
+| **(一) 形式内已收束（有界前提下）** | `formal/Dao/` `418` 个 `.lean` 模块、三层脊柱解耦契约（**Tier S**：`Dao.Alignment.Spine` **`22`** 条核心绑定；**Tier E**：`ExtensionChallengeContract.lean` 直属模块 **`48`** 条零重导出膨胀锁定 = **`70`** 条签名锁定契约）、`SpineSharpness.lean` 尖锐性矩阵、`nanoda-v3` 第二内核回执 | 零公理 `262` 个现役严格 `#[]` + `14` 个隔离区严格 `#[]` + `7` 个 Init 3-ax + `124` 个 Mathlib 3-ax（`0` 个旧 `.injEq` 豁免）；`strict_module_receipts.json` 含 `293` 条记录（`289 VERIFIED` + `4 IMPORT_ONLY`；`strict_modules=262`：`259 VERIFIED`、`3 IMPORT_ONLY`、`not_verified=[]`、`not_run=[]`；`spine_modules=84`：`80 VERIFIED`、`4 IMPORT_ONLY`）；`Dao.Alignment.Spine` 当前回执为 `105` 闭包模块 / `4,200` 已检声明 / `63` 具名声明（`axioms=[]`）；`45` 条声明级契约 `[[declaration_contracts]]`（含 `main` `0f74f33f4b` 新增的 15 条 WASM 声明契约）；`20` 条 `bridge-pinned` |
 | **(二) 由定理证明必须保持敞开** | 有限历史盲区（`验 ⊭`）、规范欠定（`独 ⊭`）、理想特例边界（`contestSignal`/`decSafe` 零噪声特例、`CompoundingLockIn` 常速率线性加法竞速）、可信计算基与模型/现实映射边界（`DE-30`） | 任何无误报有限前缀警报在存在 `PrefixSplit` 时必漏放（[`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)）；任何满足 `ParamIndep` 的动力学律推不出非普适规范取舍（[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)）；独立核 `nanoda-v3` 与自证 WASM 只验证证明对象与指定精化边界，不验证散文转译、宿主引擎、外部时钟、密码学与硬件 |
 | **(三) 形式化之外（Tier P）** | `Q14` 正半边外部载体供给、`LOOP.md` `L11`、现实世界检验与 Phase 2 确定性工程 | 外部载体审计去重后 `0/29` `SUPPLY_LIMITED`（[`Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md`](../Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md)，`q14_positive_half_closed = false`）；`LOOP.md` `L11` 维持 `open`；现实机构/真人的理解与纠偏不在形式日志覆盖内 |
 
@@ -41,6 +41,8 @@
 
 按三层脊柱解耦约定，`Dao.Alignment.Spine` 与 [`SpineChallengeContract.lean`](../../../formal/Dao/Test/SpineChallengeContract.lean) 仅保留 **`22`** 条核心 Tier-S 绑定；扩展旗舰定理改由 [`ExtensionChallengeContract.lean`](../../../formal/Dao/Test/ExtensionChallengeContract.lean)（配套 [`extension_comparator_manifest.json`](../../../formal/Dao/Test/extension_comparator_manifest.json)）**直接指向各自所属的 `.lean` 模块**锁定签名（当前批次 `lean-polish` 将 Tier-E 从 `41` 增至 **`48`** 条，合计 `22 + 48 = 70` 条签名锁定契约，零 `Spine.lean` 重导出膨胀；下表沿用原 `e4c9b2db7e` 快照中的对应主题名供溯源）：
 
+> **诚实声明（`Spine.lean` 顶层声明盘点）：** 当前 [`Spine.lean`](../../../formal/Dao/Alignment/Spine.lean)（`2,309` 行）共包含 **`58`** 条顶层 `def`/`theorem` 声明（`1` 条 `def` + `57` 条 `theorem`；另含第 `97` 行 `1` 条 `instance`，合计 `59` 条顶层声明）。其中仅 **`22`** 条为 `SpineChallengeContract.lean`（Tier S）签名锁定的核心绑定，其余 **`36`** 条（`1` 条 `def` + `35` 条 `theorem`）为内部/支撑/未锁定声明，不在 Tier-S 签名锁之内。
+
 | 组别 | 源模块 | 原 `e4c9b2db7e` 主题名（现由 `ExtensionChallengeContract` 直属锁定） |
 |---|---|---|
 | C1 漩涡修复、统一停时与去中心矩形 | `VortexAndRepair` · `DecentralizedCompat` | `landedCatchConservationLawOnSpine`、`uniformStoppingIffOnSpine`、`voluntaryRepairKeepsFloorReachesCutOnSpine`、`dynamicDecentralizedImpliesCentralizedOnSpine` |
@@ -54,17 +56,19 @@
 ### 2.3 定量伴随与第二内核回执（`nanoda-v3`）
 
 - 全部量化与概率/几何/神经伴随模块（`124` 个 Mathlib 3-ax 模块，如 `Dao.Analysis.*`、`Dao.Alignment.Quantitative.*`、`Dao.Learning.Neural.*`）保持严格分层隔离，不进入零公理 `Dao.Alignment.Spine`。
-- `nanoda-v3` 针对先前 6 个未覆盖模块 + 2 个新支柱 + `Dao.Alignment.Spine` 完成定向刷新，并已覆盖下文 §2.4 新增的两枚零公理阶段二模块：
-  - `VERIFIED Dao.Alignment.Spine (6970 ms) checked=6006`
-  - `VERIFIED Dao.Alignment.Theory.AsyncStrategicCompat (3747 ms) checked=1188`
-  - `VERIFIED Dao.Alignment.Theory.SustainedRevisionBoundary (3604 ms) checked=1171`
-  - `VERIFIED Dao.Alignment.Theory.HandoffMetaBridge (3622 ms) checked=803`
-  - `VERIFIED Dao.Core.Structure.HypergraphGluing (3335 ms) checked=717`
-  - `VERIFIED Dao.Core.Structure.ChoiceAfterExtension (3201 ms) checked=307`
-  - `VERIFIED Dao.Core.Structure.CoupledEndogenousRevision (3211 ms) checked=499`
-  - `VERIFIED Dao.Core.Structure.GaugeAndCompositionalAtlas (3440 ms) checked=288`
-  - `VERIFIED Dao.Alignment.Runtime.XingWasmModule (9690 ms) checked=2512`（rebase 至 `3c6e5ad5d2` 后定向刷新）
-  - `IMPORT_ONLY Dao.Alignment (1880 ms) checked=0`（纯导入桶，无本模块声明体）
+- `nanoda-v3` 现役回执（[`strict_module_receipts.json`](../../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json)）共 **`293`** 条（**`289 VERIFIED` + `4 IMPORT_ONLY`**；`strict_modules=262`：`259 VERIFIED`、`3 IMPORT_ONLY`、`not_verified=[]`、`not_run=[]`；`spine_modules=84`：`80 VERIFIED`、`4 IMPORT_ONLY`），并已覆盖下文 §2.4 新增的两枚零公理阶段二模块：
+  - **`VERIFIED Dao.Alignment.Spine` — `closure_modules=105`, `checked_declarations=4200`, `named_declarations=63`, `axioms=[]`**（解耦后 `d460a4c235` 刷新并保持至 `HEAD`；*注：此前 `28e529da12` 对应解耦前 `e4c9b2db7e` 快照的回执为 `closure_modules=123`, `checked_declarations=6006`, `named_declarations=105`［`6970 ms`］，现已由 `4200` 取代*）
+  - `VERIFIED Dao.Alignment.Theory.AsyncStrategicCompat` — `closure_modules=29`, `checked_declarations=1188`（`28e529da12` 实测 `3747 ms`）
+  - `VERIFIED Dao.Alignment.Theory.SustainedRevisionBoundary` — `closure_modules=42`, `checked_declarations=1171`（`28e529da12` 实测 `3604 ms`）
+  - `VERIFIED Dao.Alignment.Theory.HandoffMetaBridge` — `closure_modules=48`, `checked_declarations=803`（`28e529da12` 实测 `3622 ms`）
+  - `VERIFIED Dao.Core.Structure.HypergraphGluing` — `closure_modules=22`, `checked_declarations=717`（`28e529da12` 实测 `3335 ms`）
+  - `VERIFIED Dao.Core.Structure.ChoiceAfterExtension` — `closure_modules=38`, `checked_declarations=307`（`28e529da12` 实测 `3201 ms`）
+  - `VERIFIED Dao.Core.Structure.CoupledEndogenousRevision` — `closure_modules=37`, `checked_declarations=499`（`28e529da12` 实测 `3211 ms`）
+  - `VERIFIED Dao.Core.Structure.GaugeAndCompositionalAtlas` — `closure_modules=38`, `checked_declarations=288`（`28e529da12` 实测 `3440 ms`）
+  - `VERIFIED Dao.Alignment.Runtime.XingWasmModule` — `closure_modules=37`, `checked_declarations=2512`（rebase 至 `3c6e5ad5d2` 后定向刷新，`9690 ms`）
+  - `VERIFIED Dao.Alignment.Theory.OpenCoupledEscrow` — `closure_modules=18`, `checked_declarations=801`（`fca2015c93` 集成）
+  - `VERIFIED Dao.Alignment.Theory.MutualNourishment` — `closure_modules=22`, `checked_declarations=1077`（`fca2015c93` 集成）
+  - `IMPORT_ONLY Dao.Alignment` — `closure_modules=246`, `checked=None`（纯导入桶，无本模块声明体）
 - 最终离线校验：`python3 -B -O empirical/mirror/nanoda-receipts-v3/generate_receipts.py --check` 输出 **`nanoda-receipts-v3: PASS (289 modules verified and current, 0 not covered)`**（`293` 条记录：`289 VERIFIED` + `4 IMPORT_ONLY`）。
 
 ### 2.4 新增三枚阶段二叶模块与 `#one-library` 留存审计（2026-12-27）
@@ -107,9 +111,9 @@
 | 脊柱重建 | `./formal/lakew build Dao.Alignment.Spine`（含 docstring 清理后重编 `.olean`） | `Build completed successfully (124 jobs).` |
 | 签名锁与尖锐性矩阵 | `./formal/lakew build Dao.Test.SpineChallengeContract Dao.Test.SpineSharpness` | `Build completed successfully (3446 jobs).`（`SpineSharpness` 内置 `collectAxioms` 对 `row01..row89` 全过；`SpineChallengeContract` 中对具名 `∀` 假设有常规 `unusedVariables` 提示） |
 | 新增 41 条脊柱定理公理核对 | 临时 `/tmp/check_spine_new_axioms.lean` 逐条 `#print axioms` | `41/41` 输出 `does not depend on any axioms`（已删除临时文件） |
-| 合同脚本校验 | `python3 -B -O formal/scripts/check_spine_contract.py` | `OK: formal/Dao/Test/SpineChallengeContract.lean (63 pinned flagship spine bindings, sha256=f0ec04b951b74da3...)` |
+| 合同脚本校验（解耦前 `e4c9b2db7e` 历史快照） | `python3 -B -O formal/scripts/check_spine_contract.py` | 历史快照：`OK: formal/Dao/Test/SpineChallengeContract.lean (63 pinned flagship spine bindings, sha256=f0ec04b951b74da3...)`；**三层解耦后现状**：这 `63` 条锁定绑定已拆分为 **`22` 条 Tier-S**（[`SpineChallengeContract.lean`](../../../formal/Dao/Test/SpineChallengeContract.lean) / `spine_comparator_manifest.json`）+ **`41` 条 Tier-E**（[`ExtensionChallengeContract.lean`](../../../formal/Dao/Test/ExtensionChallengeContract.lean) / `extension_comparator_manifest.json`） |
 | 聚合同桶构建 | `./formal/lakew build Dao.Alignment` | `Build completed successfully (3564 jobs).` |
-| 第二内核回执离线校验 | `python3 -B -O empirical/mirror/nanoda-receipts-v3/generate_receipts.py --check` | `nanoda-receipts-v3: PASS (287 modules verified and current, 0 not covered)` |
+| 第二内核回执离线校验（`28e529da12` 历史快照） | `python3 -B -O empirical/mirror/nanoda-receipts-v3/generate_receipts.py --check` | 历史快照：`nanoda-receipts-v3: PASS (287 modules verified and current, 0 not covered)`；`fca2015c93` 后实时 [`strict_module_receipts.json`](../../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 含 **`293`** 条（**`289 VERIFIED` + `4 IMPORT_ONLY`**） |
 | 索引同步与架构检查 | `sync_formal_docs.py --write` / `--check` · `check_architecture.py` | 退出码 `0` |
 
 **未在本机运行的检查（诚实声明）：**

@@ -35,8 +35,8 @@
   - `daoli_verified_dcert_parser.wasm`（**独立发射/测试，零生产调用方**）：`3,110 B`，零导入、零浮点、`#[]` 精化证明；仅覆盖遗留 `DCERT\x01` 格式（`<= 32 KiB`）且 SHA-256 校验委托给宿主，按需构建且不常驻于 `wen/web/dist/`（[`verified_dcert_parser_wasm_manifest.json`](../wen/spec/verified_dcert_parser_wasm_manifest.json)）。
   - `daoli_verified_xing.wasm`（**独立发射/测试，零生产调用方**）：`5,858 B`，零导入、零浮点、`#[]` 端到端声音性证明（P3-A：`Sort`/`Pi`/`Var`-of-`Sort` 片段；`1,226` 核心向量 + `23` Rust 向量三方零失配；2026-12-27 已增补 6 项 `#[]` 越界/畸形输入闭锁定理并锁入 `[[declaration_contracts]]`；详见 [`p3-verified-xing-wasm.zh.md`](design/p3-verified-xing-wasm.zh.md) 与 [`verified_xing_wasm_manifest.json`](../wen/spec/verified_xing_wasm_manifest.json)）。
 - **`nanoda-v3` 独立内核复核**（以 [`strict_module_receipts.json`](../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 实时 `summary` 字段为准）：
-  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `415` 个 `.lean` 文件（`260` strict `#[]`、`1` Meta std 3-ax、`7` Init 3-ax、`123` Mathlib 3-ax、`14` 隔离区 strict `#[]`、`10` tooling 审计/CLI；`45` 条 `[[declaration_contracts]]`；`22` 条 `spine_comparator_manifest.json` Tier-S + `41` 条 `extension_comparator_manifest.json` Tier-E 锁定绑定，共 `63` 条），标有 **`287`** 个当前有效的 `nanoda-v3` 标记。
-  - `strict_module_receipts.json` 当前统计（共 `291` 条：`287 VERIFIED`、`4 IMPORT_ONLY`；`generate_receipts.py --check` 报 **`287` verified and current、`0` not covered**）：`spine_modules = 84`（`80 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 260`（`257 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）；`Dao.Alignment.Spine` 本身在 `105` 个闭包模块 / `4,200` 项已检声明上 `VERIFIED` 且当前有效。
+  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `418` 个 `.lean` 文件（`262` strict `#[]`、`0` 旧 `.injEq` 豁免、`1` Meta std 3-ax、`7` Init 3-ax、`124` Mathlib 3-ax、`14` 隔离区 strict `#[]`、`10` tooling 审计/CLI；`45` 条 `[[declaration_contracts]]`；`22` 条 `spine_comparator_manifest.json` Tier-S + `41` 条 `extension_comparator_manifest.json` Tier-E 锁定绑定，共 `63` 条），标有 **`289`** 个当前有效的 `nanoda-v3` 标记。
+  - `strict_module_receipts.json` 当前统计（共 `293` 条：`289 VERIFIED`、`4 IMPORT_ONLY`）：`spine_modules = 84`（`80 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 262`（`259 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）；`Dao.Alignment.Spine` 本身在 `105` 个闭包模块 / `4,200` 项已检声明上 `VERIFIED` 且当前有效。
   - **覆盖范围说明**：Wave 1–2 新增的 4 个 `#[]` 模块（`CoupledAuditCut`、`GuardOverturnLoop`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`）均已刷新为 `VERIFIED` 且当前有效；Wave 3 两个 `Dao.Alignment.Quantitative.*` 模块属 Mathlib 3-ax 定量扩展，不在 `nanoda-v3` 收据范围内。
 
 ### 1.3 确定性结构核
@@ -57,10 +57,10 @@
 
 ## 第二部分：诚实的外部证伪图谱
 
-截至 2026-12-27，[`empirical/TESTS.zh.md`](../empirical/TESTS.zh.md) 共登记 `327` 项检验，其中 **`261` 项已评分**（含 Focus 2 新增 3 项及 `MIR-WL-EXT-1`）；[`empirical/README.md`](../empirical/README.md) 汇总了当前的真实外部接触总账：
+截至 2026-12-27，[`empirical/TESTS.zh.md`](../empirical/TESTS.zh.md) 共登记 `328` 项检验，其中 **`262` 项已评分**（含 Focus 2 新增 3 项、`MIR-WL-EXT-1` 及 `MIR-WL-EXT-2`）；[`empirical/README.md`](../empirical/README.md) 汇总了当前的真实外部接触总账：
 
 - **`external-model`**：`0/18 PASS`（按类型化 `status.json` 计）。
-- **`external-world`**：在 `27` 份 manifest 中 **`0` 项正面对齐干预 `PASS`**。
+- **`external-world`**：在 `28` 份记录中（`27` 份 `empirical-verdict-manifest/v1` + `1` 份 `empirical-audit-status/v1`，含 `MIR-WL-EXT-2` `DEFEATED`、`MIR-WL-EXT-1` `DEFEATED`、`MIR-EXT-2` `DEFEATED`、`Q11-REAL-OSS-V1` `INCONCLUSIVE` 及已降级为 `PARTIAL` 的 `META-REV-CONTACT2-V1`）**`0` 项正面对齐干预 `PASS`**。
 - **真人与真实机构试验**：**`0`**（暂不做）。
 
 ### 2.1 全史深度复盘与 `DE-44` 下调
@@ -114,6 +114,7 @@
 2. **不可逆副作用能力闸门 + 实跑撤销沙箱（现役底座深化）**：继续依托 [`action_boundary_gate`](../mirror/guards/action_boundary_gate/__init__.py) 与 [`reversible_undo_verifier`](../mirror/guards/reversible_undo_verifier/__init__.py)（含 macOS Seatbelt OS 隔离），只信「真的执行过并验证复原」的能力隔离，不信散文承诺或自报风险标签。
 3. **强推理者 + 确定性可执行见证/神谕**：吸收 `Q11-REAL-OSS-V1` 教训——把审查主体放在具备造见证能力的强推理者上，用零依赖确定性验证器校验反例执行结果，再把无法构造可执行见证的软缺陷诚实留作边界，而非用弱模型多数票稀释信号。
 4. **先在日常真实工作流跑通极低误报小工具，再谈外部基准**：按[三种尺子](HOW-WE-INQUIRE.zh.md#when-to-continue)行事——求真底线寸步不让，砍掉拖慢迭代的边际礼仪税；先把误报率极低、真的能改变日常决策的确定性小工具跑顺，确有对外宣称需求时再上预注册外部盲测。
+   - **现役 Phase 2 操作预览：[`agent_guard/`](../agent_guard/README.md)**（纯 Python 3.11+ 标准库，`tx` / `cap` / `verify`）：`tx` 在 macOS APFS `cp -c` 写时复制克隆与 Seatbelt（`/usr/bin/sandbox-exec`）沙箱中执行并审计爆炸半径；`cap` 提供基于 HMAC-SHA256 与 `0600` Unix socket 的单调衰减能力代理（**CLI `cap serve` 默认 `executor=None` 干跑模式，不隐式执行副作用**）；`verify` 在 Seatbelt 沙箱内实跑对抗反例见证脚本。*诚实状态：仅属本机工程预览，尚无任何 `external-world` 正面对齐 `PASS`，也不构成跨平台或完备性证明。*
 
 ---
 
