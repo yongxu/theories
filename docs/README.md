@@ -109,6 +109,7 @@
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **形式数学核导读**：从单个观测单元 `Triple`/`ZiCore` 经同一条算子 `BestSound`、有人选择时的 `CanKeep` 和往回看的 `Link`，再经 `SpineBus`、`RecursiveUnit`、`GluingObstruction`、`MorphismTower`、`OpenRevision` 到 `验 ⊭`/`独 ⊭` 与四层主干 |
 | [**`ALIGNMENT-SPINE.zh.md`**](ALIGNMENT-SPINE.zh.md) | 中文 | **对齐六层主干导读**（与 `KERNEL.zh.md` 对偶）：`Dao.Alignment.Spine` L1–L6 共享载体耦合定理、TCB 边界、`Core` 拆环收束与 `#one-library` 模块审计留档 |
 | [**`TCB-ASSUMPTIONS.zh.md`**](TCB-ASSUMPTIONS.zh.md) | 中文 | **TCB 与信任边界账本**：逐层列出证明内核、`nanoda-v3`、已验证 WASM、Rust/宿主胶水、上游抽取与调用方快照各自信任什么、检查了什么、没检查什么 |
+| [**`RED-LINES.zh.md`**](RED-LINES.zh.md) | 中文 | **现役操作红线（`RL-01..RL-10`）**：开工前按机制触发问句快速扫描的唯一权威源，与历史事故账 `DE-01..DE-47` 解耦 |
 | [**`../formal/README.md`**](../formal/README.md) · [**`../formal/INDEX.md`**](../formal/INDEX.md) | EN | **Lean 4 主干一页入口与全自动模块总表**：五句话说清理论、阅读次序、构建命令、隔离证据与自动清单 |
 | [**`SDK.md`**](SDK.md) | EN | **怎样使用这些证明**与不用 Lean 的工具：各到了哪一步，从别的项目怎样引用，按需要找定理 |
 | [**`design/README.md`**](design/README.md) · [**`notes/README.md`**](notes/README.md) | 中文 · EN | **分层设计档案与定日笔记索引**：`docs/design/` 放现役规格与定日审阅，`docs/notes/` 放 39 篇定日专题探究笔记，已取代档案归于 `history/design-archive/` |

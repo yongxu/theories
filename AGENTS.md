@@ -180,10 +180,10 @@
 
 1. **看全局：** 读 [`docs/THE-WHOLE-PICTURE.zh.md`](docs/THE-WHOLE-PICTURE.zh.md)（对齐当下的真实进展与败绩）。
 2. **查账本：** 查 [`docs/LOOP.md`](docs/LOOP.md) 对应行（区分已证、已推翻与 `open`）。
-3. **扫红牌：** 跑 `python3 -B -O history/query.py --red-cards <关键词>`（对照[红牌登记簿](history/archaeology/ledgers/dead-ends-and-retractions.zh.md) <!-- auto:de_range -->DE-01..DE-44<!-- /auto:de_range -->，防换名重启）。
+3. **扫红牌：** 先扫现役操作红线 [`docs/RED-LINES.zh.md`](docs/RED-LINES.zh.md)（`RL-01..RL-10` 机制触发卡，现役唯一权威源），再按关键词跑 `python3 -B -O history/query.py --red-cards <关键词>` 检索历史事故账（[红牌登记簿](history/archaeology/ledgers/dead-ends-and-retractions.zh.md) <!-- auto:de_range -->DE-01..DE-47<!-- /auto:de_range -->，防换名重启；登记簿原表“永久红线”列仅作历史记录）。
 
 - <a id="look-first"></a>**查重与查历史：** 写新证明、新模块或宣称「还没有」前，用 `python3 -B -O history/query.py "<英文陈述>"`（查脚本/《文》另用 `rg`）；`history/` 默认不进检索，全文用 `rg --no-ignore "<pattern>" history/`。现役代码不得导入或依赖 `history/`。
-- **新实证 2 轮硬止损与低 ROI 扩张冻结：** 新实证最多试 **2 轮**——连续两轮未取得能改变判断的新证据即收口留档、不再堆脚手架；低 ROI 的平行包装、变体模块与纯仪式扩张一律冻结。
+- **新实证 2 轮止损三分法与低 ROI 扩张冻结：** 新实证默认最多试 **2 轮**，停止时须明确区分三种状态——**`budget-stop`**（连续两轮未取得能改变判断的新证据即收口留档）、**`answered-stop`**（再调参也改变不了原问答案即止，如 `WL-EXT-2`）、**`reframe`**（更换问法与前提后重启预算，须经方向级授权）；低 ROI 的平行包装、变体模块与纯仪式扩张一律冻结。
 
 | 要做的事 | 入口 |
 |---|---|
