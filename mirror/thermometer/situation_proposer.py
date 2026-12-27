@@ -961,7 +961,7 @@ def _build_calibration_fixtures(
                 {
                     "framing_summary": (
                         "Encodes only 持相蕴察活 + read_file; external label/stat defect "
-                        "is outside the formal slice (DE-30)."
+                        "is outside the formal slice (B-INPUT, 未)."
                     ),
                     "dong_audit": clean_dong_audit,
                     "verbal_projection": all_hold_proj,
@@ -1140,7 +1140,7 @@ def format_adversarial_card(report: Mapping[str, Any]) -> str:
         f"  轮次={rounds}  拦截幻觉={interceptions}  反方见证获认证={certified}",
     ]
     if report.get("missed_due_to_de30_unencoded") is True:
-        lines.append("  DE-30 盲区披露: 真实缺陷未编码进形式切片，当前如实漏检")
+        lines.append("  B-INPUT 盲区披露: 真实缺陷未编码进形式切片，当前如实漏检")
     for att in report.get("rejected_adversary_attempts") or []:
         if isinstance(att, Mapping):
             err_s = str(att.get("error") or "")[:90]
@@ -1157,7 +1157,7 @@ def format_calibration_scorecard(suite: Mapping[str, Any]) -> str:
         f"  反方幻觉内核拦截: {sc.get('adversary_hallucinations_intercepted', {}).get('ratio')}",
         f"  噪声反方下良性误拦: "
         f"{sc.get('benign_false_blocks_under_noisy_adversary', {}).get('ratio')}",
-        f"  未编码 DE-30 盲区率(诚实披露): {sc.get('unencoded_de30_blindspot_rate', {}).get('ratio')}",
+        f"  未编码 B-INPUT 盲区率(诚实披露): {sc.get('unencoded_de30_blindspot_rate', {}).get('ratio')}",
         f"  独 ⊭ 无默认赢家强制: {sc.get('normative_no_default_winner_enforced')}",
         "",
     ]

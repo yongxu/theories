@@ -8,7 +8,7 @@ Covers:
 - Missing, disabled, sender-ranked, or partial-coverage blind-pull port fail-closed
 - Over-budget, over-small-gain-cap, serialized epoch-stale, and per-channel monopoly share fail-closed
 - Wall C4 low-budget (`budget_total < 2`) and receiver refusal (`receiver_uptake=False`, `独 ⊭`)
-- Zero-float enforcement, strict bool rejection, `DE-30`, `验 ⊭`, `独 ⊭` honest labels, and `-O` safety
+- Zero-float enforcement, strict bool rejection, `B-INPUT`, `验 ⊭`, `独 ⊭` honest labels, and `-O` safety
 """
 
 from __future__ import annotations
@@ -149,7 +149,7 @@ class TestAttentionAggregationInvariants(unittest.TestCase):
                 "attention.cross_channel_quota": "PASS",
             },
         )
-        # Honest DE-30 / 验 ⊭ / 独 ⊭ labels must always be present
+        # Honest B-INPUT / 验 ⊭ / 独 ⊭ labels must always be present
         self.assertEqual(report.epistemic_labels["certification_firewall"], CERTIFICATION_FIREWALL)
         self.assertEqual(report.epistemic_labels["normative_firewall"], NORMATIVE_FIREWALL)
         self.assertEqual(report.epistemic_labels["de30_boundary"], DE30_BOUNDARY_NOTE)

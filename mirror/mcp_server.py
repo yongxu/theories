@@ -231,7 +231,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
         "description": (
             "Read-only deterministic multi-channel attention aggregation & omission disclosure audit "
             "(open-mirror-attention-aggregation/v1, P25/P26). Pure int/Fraction (zero floats), "
-            "caller-declared structured channel records only (DE-30; free_prose_semantic_audit=false). "
+            "caller-declared structured channel records only (B-INPUT; free_prose_semantic_audit=false). "
             "Checks slow-harm reserved slot, explicit omission disclosure, sender-blind pull port, "
             "cross-channel small-gain quota, and Wall C4 receiver refusal (验⊭/独⊭)."
         ),
@@ -275,7 +275,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
         "description": (
             "Read-only anti-lockout meta-revision proposal guard "
             "(open-mirror-meta-revision-guard/v1). Pure int/bool validation (zero floats), "
-            "caller-declared structured records only (DE-30; CALLER_DECLARED). Checks core "
+            "caller-declared structured records only (B-INPUT/B-ORACLE; CALLER_DECLARED). Checks core "
             "challenge anchor, external dissent ports, anti-self-endorsement, cross-seat "
             "handoff, and three-clock reserve (验⊭/独⊭). Unknown fields are refused."
         ),
@@ -353,7 +353,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "(open-mirror-structured-extractors/v1). Extracts changed files, lock/freeze touches, "
             "and exact int addition/deletion counts with OBSERVED_ARTIFACT standing, explicit "
             "UNREAD/WEI for semantic prose and binary files, and typed downstream records for "
-            "action_boundary_gate, attention_aggregation, and meta_revision_guard (DE-30/验⊭/独⊭)."
+            "action_boundary_gate, attention_aggregation, and meta_revision_guard (B-INPUT/验⊭/独⊭)."
         ),
         "inputSchema": {
             "type": "object",
@@ -379,7 +379,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "Read-only deterministic pre-entry Agent JSONL tool-call trace extractor "
             "(open-mirror-structured-extractors/v1). Extracts tool invocations, sanitized targets, "
             "and undoable/non-undoable classification with explicit WEI on unknown tools, "
-            "unclassified shell commands, and non-tool prose lines (never silently green; DE-30/验⊭/独⊭)."
+            "unclassified shell commands, and non-tool prose lines (never silently green; B-INPUT/验⊭/独⊭)."
         ),
         "inputSchema": {
             "type": "object",
@@ -403,7 +403,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
         "description": (
             "Read-only deterministic pre-entry CI / verification receipt JSON extractor "
             "(open-mirror-structured-extractors/v1). Extracts closed-vocabulary status, SHA-256 digests, "
-            "witnessed coverage gaps (QUE), and missing-field WEI fail-closed (DE-30/验⊭/独⊭)."
+            "witnessed coverage gaps (QUE), and missing-field WEI fail-closed (B-INPUT/B-ORACLE/验⊭/独⊭)."
         ),
         "inputSchema": {
             "type": "object",

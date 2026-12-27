@@ -57,7 +57,7 @@ _DEFAULT_REPO_ROOT = Path(__file__).resolve().parent.parent
 _INITIAL_GENERAL_BRIDGES_COUNT = _read_general_bridges_count(_DEFAULT_REPO_ROOT)
 
 SCOPE_BOUNDARY_NOTE = (
-    "DE-30 / L4 / 验 ⊭ scope boundary: machine-checked scope covers the zero-axiom "
+    "B-TCB / B-INPUT / L4 / 验 ⊭ scope boundary: machine-checked scope covers the zero-axiom "
     "Lean core (formal/core-isolated), import-rank firewall, "
     f"30 classical + {_INITIAL_GENERAL_BRIDGES_COUNT if _INITIAL_GENERAL_BRIDGES_COUNT is not None else 'general'} "
     "general cross-kernel Wen↔Dao bridges, live Dual-WASM / 3-way Lean-Rust-Python differential "

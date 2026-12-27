@@ -10,6 +10,28 @@
 
 ---
 
+## 边界标签规范（`B-TCB` / `B-INPUT` / `B-ORACLE`）
+
+现役运行时、检查器与脚本不再把不同性质的信任边界一律贴成裸 `DE-30`，而是按三个正交标签标注：
+
+| 标签 | 定义 | 使用规则 |
+|---|---|---|
+| **`B-TCB`** | 受信任执行底座：宿主运行时（Node/V8、Python 解释器）、编译器（Lean C++、`rustc`/LLVM）、操作系统、硬件、外部时钟与密码学原语 | 这是**定义边界**，不是实验发现；有限差分对拍（`parity`）不消除编译器精化依赖 |
+| **`B-INPUT`** | 输入/观测/表达相对性：调用方自报标志、截断 diff、未解析自由散文、局部切片快照、静态 YAML 不可见的 `run:`/外部 action 或未编码外部缺陷 | **仅当宣称“因缺失或未观测而无法判定某具体命题”时**，须注明 `未`（尚未测/尚未实现/未接入）或 `缺`（有见证证明该观测面不可分）；常规范围注记无需机械强填 |
+| **`B-ORACLE`** | 标签、见证器、裁判或真值源的正确性与独立性：验证器/沙箱脚本缺陷（如 `HC03`/`RC05`/`RBV12`）、裁判校准、签发者认证与独立性、AI 互审非独立性 | 防止把验证器/真值源缺陷掩盖成“输入不足”（`B-INPUT`）或洗白成不可能性边界（`验 ⊭`） |
+
+### 历史 `DE-30` 别名对照表
+
+- **`DE-30` 编号永久专指历史红牌事故**：`ONTOLOGY-100`「100% 收束 / 终极统一 / 零假设封闭完备」包装通胀（见 [`dead-ends-and-retractions.zh.md`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）。
+- **已冻结/只读历史文件中的旧 `DE-30` 注释不原地改写**（涵盖 `nanoda-v3` 收据锁定的 12 个 Lean 模块、`empirical/` 冻结语料与结果、历史 `code_snapshot_pins`），统一按以下规则映射：
+  - 宿主、Node/V8、Python、Lean/`rustc`/LLVM、OS、硬件、时钟、密码学原语 → **`B-TCB`**
+  - 调用方声明输入、截断/未读 diff hunk、自由散文、静态分析不可见脚本/配置、未建模带外字段 → **`B-INPUT`**
+  - 标签、见证器、裁判、真值源正确性与独立性，或未认证签发者/外部身份 → **`B-ORACLE`**
+  - 「100% 完成 / 终极统一 / 零假设完备」包装通胀 → **`DE-30`**（原义）
+- **特例勘误**：[`wen/atlas/README.md`](../wen/atlas/README.md#L12) 所记 `D-ALN-038` 旧边注中的 `DE-30` 属历史误标，现行图谱目录已将其归入 **`DE-36`**（结论限于旧表）。
+
+---
+
 ## 分层信任表
 
 | 层级 | 组件与锚点 | 信任 / 假定什么 | 已有的机械检查 | 仍不在该层检查之内 |
@@ -25,7 +47,7 @@
 | **(iii) Rust、WASM 引擎与宿主胶水** | Rust `daoli-verdict-wasm`（`rustc`/LLVM），尤其 [`wire_cert.rs`](../wen/crates/daoli-verdict-wasm/src/wire_cert.rs) | `rustc` / LLVM 编译至 `wasm32-unknown-unknown` 语义保真 | `cargo test`、零导入/零浮点扫描与差分测试；`wire_cert.rs` 有 `refinement_golden_wire_cert_and_negative_mutations` 等单测 | **`wire_cert.rs` 仅镜像 `AuditGuard.WireNodeCert` v1**（[`AuditGuard.lean:1013`](../formal/Dao/Alignment/Runtime/AuditGuard.lean#L1013)），**不**镜像 `WireNodeCertV2`（[`AuditGuard.lean:1714`](../formal/Dao/Alignment/Runtime/AuditGuard.lean#L1714)）或 [`CoupledAuditCut`](../formal/Dao/Alignment/Runtime/CoupledAuditCut.lean)；Rust↔Lean 精化**不在 Lean TCB 之内** |
 | **(iii)** | Node/V8 WASM 引擎（`node --no-maglev`）与操作系统/硬件 | V8 WebAssembly 解释/编译执行符合规范；OS 进程隔离与硬件无静默位翻转 | 零导入/零浮点静态扫描；多引擎差分校验脚本（`verify_verified_*_wasm.py`） | 单一宿主 V8/OS/CPU 漏洞或侧信道不在形式证明范围内 |
 | **(iii)** | Python 宿主胶水：[`_lowering.py`](../mirror/wen/wen4_bridge/_lowering.py)、[`_wasm_runner.py`](../mirror/wen/wen4_bridge/_wasm_runner.py)、[`gov_exec_wasm_runtime.py`](../mirror/verifiers/gov_exec_wasm_runtime.py)（兼容别名见 [`mirror/_compat.py:44`](../mirror/_compat.py#L44)）及宿主侧 SHA-256（Python `hashlib.sha256` / Node `crypto.createHash('sha256')`） | JSON/二进制编解码、子进程 IPC、文件系统路径解析与宿主 SHA-256 原语实现正确 | 单元/集成测试与 manifest 摘要硬校验；[`_lowering.py`](../mirror/wen/wen4_bridge/_lowering.py) 禁止 `stage1` 覆盖 `daoli_verdict_wasm.wasm` | 宿主胶水未用 Lean 形式化验证；Python 解释器本身与 `hashlib`/OpenSSL 在 TCB 之内 |
-| **(iv) 上游抽取与语义保真** | [`mirror/wen/wen4_bridge/_footprint.py`](../mirror/wen/wen4_bridge/_footprint.py)（自然语言/工具调用 → `WriteFootprint`）与散文-定理对照 | 自然语言分句、否定词/引号识别、受保护目标支配律确实覆盖现实副作用 | 未信任散文严格标记为 `S2_UNTRUSTED_SKETCH`（不可直接认证 `GROUNDED`）；受红牌 [`DE-30`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) 与防火墙约束 | **启发式抽取可漏可错**；`nanoda_bin` 与 Lean 均不审阅中文/英文文档与 Lean 陈述是否一致 |
+| **(iv) 上游抽取与语义保真** | [`mirror/wen/wen4_bridge/_footprint.py`](../mirror/wen/wen4_bridge/_footprint.py)（自然语言/工具调用 → `WriteFootprint`）与散文-定理对照 | 自然语言分句、否定词/引号识别、受保护目标支配律确实覆盖现实副作用 | 未信任散文严格标记为 `S2_UNTRUSTED_SKETCH`（不可直接认证 `GROUNDED`）；受 `B-INPUT` / `B-ORACLE` 边界与防火墙（禁夸大完备见 [`DE-30`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）约束 | **启发式抽取可漏可错**；`nanoda_bin` 与 Lean 均不审阅中文/英文文档与 Lean 陈述是否一致 |
 | **(iv)** | 有限记录与规范边界（[`FiniteLog`](../formal/Dao/Core/Kernel/FiniteLog.lean)、[`Boundaries`](../formal/Dao/Core/Kernel/Boundaries.lean)） | 把定理用于现实前须另行辨认前提 `D` 与容许轨迹类 | `FiniteLog.exactRange` 与 `Boundaries.paramIndepRefutesClosedCert` 将边界本身形式化 | 有限日志不能在无前提下认证永不出错（`验 ⊭`）；动力学本身推不出价值与权限取舍（`独 ⊭`） |
 | **(v) 调用方传入快照** | `AuditRecord`（[`AuditGuard.lean:516`](../formal/Dao/Alignment/Runtime/AuditGuard.lean#L516)）、`WireNodeCertV2`（[`AuditGuard.lean:1714`](../formal/Dao/Alignment/Runtime/AuditGuard.lean#L1714)）与 [`CoupledAuditCut`](../formal/Dao/Alignment/Runtime/CoupledAuditCut.lean) | 调用方如实上报全部边、节点、历史污点掩码与中间步 | `coupledTraceVerdictKeepsOut` 与 `statefulCoupledKernel` 在给定快照与状态转移关系 `P` 内证明隔离不变量 | **未建模的带外边（out-of-band edges）与跳过的中间步仍在检查器视野之外**（见 `unobservedOutOfBandFieldIndistinguishable` at [`CoupledAuditCut.lean:526`](../formal/Dao/Alignment/Runtime/CoupledAuditCut.lean#L526)） |
 
@@ -42,7 +64,7 @@
 
 ### 永久位于 Lean TCB 之外的边界
 1. **基础工具链与外部内核**：`Init`、Lean C++ 内核、`lean4export`、`nanoda_bin`（及其 `nat_extension` / `string_extension`）、`rustc`/LLVM、Node/V8、Python 解释器、宿主 SHA-256 与操作系统/硬件。
-2. **散文与陈述语义保真**：没有任何形式检查器能验证中文/英文页、代码注释或论文口号与 Lean 定理陈述一一对应（[`DE-30`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）。
+2. **散文与陈述语义保真**：没有任何形式检查器能验证中文/英文页、代码注释或论文口号与 Lean 定理陈述一一对应（`B-INPUT` / `B-ORACLE`；禁夸大完备见 [`DE-30`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）。
 3. **Rust ↔ Lean 精化**：[`wire_cert.rs`](../wen/crates/daoli-verdict-wasm/src/wire_cert.rs)（仅 v1）等手写 Rust 实现与 Lean 模型之间靠差分测试对齐，不存在机检精化证明。
 4. **上游抽取与快照完整性**：[`_footprint.py`](../mirror/wen/wen4_bridge/_footprint.py) 的自然语言/工具调用抽取可能漏报带外效应；调用方提交的 `AuditRecord` / `WireNodeCertV2` 若遗漏带外边或跳过中间步，检查器无法察觉（`unobservedOutOfBandFieldIndistinguishable`）。
 5. **现实前提与规范取舍**：现实世界是否满足定理的容许轨迹类 `D`（[`FiniteLog`](../formal/Dao/Core/Kernel/FiniteLog.lean)），以及谁有权决定、谁承担代价（[`Boundaries`](../formal/Dao/Core/Kernel/Boundaries.lean)），永久不能由证明本身代答。

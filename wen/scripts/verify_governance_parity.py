@@ -19,7 +19,7 @@ Not compared: the order of the dependency registry. An acyclic registry listed o
 registration order is accepted by Rust and Python and refused by Lean. `registerDep` never
 produces one.
 
-Note on DE-30 honesty: finite differential parity checks across sampled scenarios
+Note on B-TCB honesty: finite differential parity checks across sampled scenarios
 validate semantic alignment across the three implementations; they do NOT constitute
 a machine-checked compiler-level refinement proof from Rust/Python to Lean.
 """
@@ -1649,7 +1649,7 @@ def run_parity_check() -> tuple[bool, dict[str, object]]:
         "total_steps": total_steps,
         "mismatch_count": len(mismatches),
         "mismatches": mismatches,
-        "de30_note": "DE-30: finite 3-way differential parity over sampled traces; compiler/runtime refinement not formally proved.",
+        "de30_note": "B-TCB: finite 3-way differential parity over sampled traces; compiler/runtime refinement not formally proved.",
     }
     return (len(mismatches) == 0, summary)
 
@@ -1682,7 +1682,7 @@ def main(argv: list[str] | None = None) -> int:
         f"GOVERNANCE_PARITY_OK: {summary['scenario_count']} multi-step scenarios / "
         f"{summary['total_steps']} steps (all 21 GovAction constructors; "
         f"bit-exact 3-way parity Lean Governance.GovExec == Rust daoli-wen-m0 == Python mirror/sovereign_governance; "
-        f"DE-30: finite differential check != compiler refinement)"
+        f"B-TCB: finite differential check != compiler refinement)"
     )
     return 0
 

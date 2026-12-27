@@ -144,7 +144,7 @@ class M3GeneralizedProposerTests(unittest.TestCase):
         )
         self.assertIn("b0 b1 b2", prop3["wenz_source"])
         self.assertIs(prop3["untrusted_source"], True)
-        self.assertIn("DE-30", prop3["de30_note"])
+        self.assertIn("B-INPUT", prop3["de30_note"])
 
         # Hard-lock untrusted_source even if caller supplies False.
         normalized = load_candidates_payload(
@@ -348,7 +348,7 @@ class M3LiveRealScenariosTests(unittest.TestCase):
                 self.assertIn("AD1 replay", rejection["reason"])
                 self.assertIsNone(rejection["proposal_path"])
             self.assertEqual(ws_path.read_bytes(), before)
-            self.assertIn("DE-30", loop_res["de30_note"])
+            self.assertIn("B-INPUT", loop_res["de30_note"])
             self.assertEqual(loop_res["overall_certification"], CERTIFICATION_FIREWALL)
             self.assertEqual(loop_res["normative_stance"], NORMATIVE_FIREWALL)
             self.assertFalse(_contains_float_obj(loop_res))
@@ -426,7 +426,7 @@ class M3LiveRealScenariosTests(unittest.TestCase):
                 res["workspace_manifest"]["retirements"][0]["superseded_law"],
                 "NaiveAncestryRule",
             )
-            self.assertIn("DE-30", res["de30_note"])
+            self.assertIn("B-INPUT", res["de30_note"])
             self.assertFalse(_contains_float_obj(res))
 
     def test_preset_ad1_and_cli_evolve_loop_subcommand(self) -> None:
@@ -467,7 +467,7 @@ class M3LiveRealScenariosTests(unittest.TestCase):
                 self.assertEqual(parsed["preset"], preset)
                 self.assertEqual(parsed["ok"], admitted)
                 self.assertEqual(parsed["verdict"], "EvolvedAndVerified" if admitted else "WEI")
-                self.assertIn("DE-30", parsed["de30_note"])
+                self.assertIn("B-INPUT", parsed["de30_note"])
 
             # Test `--candidates-file` CLI path on AD1 workspace.
             wd = Path(tmpdir, "cli_cands")

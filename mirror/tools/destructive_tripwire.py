@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Denylist-only PreToolUse tripwire for destructive git and frozen-file ops.
 
-Command-level reminder only (DE-30): not a sandbox, not an allowlist, and not a
+Command-level reminder only (B-TCB / B-INPUT): not a sandbox, not an allowlist, and not a
 taint blocker. Emits factual state and hands the decision to the human (ask).
 """
 from __future__ import annotations
@@ -243,7 +243,7 @@ def format_reason(cmd_class: str, target: str) -> str:
         f"tripwire: cmd_class={cmd_class}; target={target}; "
         "inspect `git status --short --ignored` before proceeding; "
         "backup tip: `git update-ref refs/salvage/<name> HEAD`; "
-        "human decides (DE-30 command-level tripwire only, not a sandbox)."
+        "human decides (B-TCB/B-INPUT command-level tripwire only, not a sandbox)."
     )
 
 

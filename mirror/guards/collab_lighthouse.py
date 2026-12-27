@@ -35,7 +35,7 @@ Monitors real Git history (`--range <base>..<head>`, `--staged`, or
    - Compact 1-line quiet pass when zero hard-floor breaches occur and all
      cumulative metrics stay within configured bounds.
 
-Honest limits (`DE-30`, `验 ⊭`, `独 ⊭`):
+Honest limits (`B-INPUT`, `B-ORACLE`, `验 ⊭`, `独 ⊭`):
 - Structural Git metrics do NOT measure semantic truth or human comprehension.
 - Cumulative thresholds are user-adjustable norms, not universal laws.
 
@@ -69,7 +69,7 @@ ZONE_SLIPPERY_LIGHTHOUSE = "SLIPPERY_LIGHTHOUSE"
 NORMATIVE_BOUNDARY_TAG = "独 ⊭: user-adjustable norm, not a universal law"
 EPISTEMIC_LIMIT_TAG = (
     "验 ⊭: structural git metrics do not measure semantic truth "
-    "or human comprehension (DE-30)"
+    "or human comprehension (B-INPUT/B-ORACLE)"
 )
 
 _EMPTY_TREE_SHA = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"

@@ -271,7 +271,7 @@ class GovernanceParityAndCompatTests(unittest.TestCase):
         self.assertTrue(ok, summary.get("mismatches"))
         self.assertGreaterEqual(int(summary["scenario_count"]), 35)  # type: ignore[arg-type]
         self.assertEqual(summary["mismatch_count"], 0)
-        self.assertIn("DE-30", str(summary["de30_note"]))
+        self.assertIn("B-TCB", str(summary["de30_note"]))
 
     def test_ast_hygiene_zero_asserts_zero_floats_zero_semis_and_width(self) -> None:
         float_id = "fl" + "oat"

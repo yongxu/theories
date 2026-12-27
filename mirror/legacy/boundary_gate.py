@@ -23,7 +23,7 @@ and `coordination_guard.py` without modifying any frozen files:
    `required_wall: "YUAN"`, `sacrificed_alternatives: [...]`): value-choice
    tradeoffs (`独 ⊭`).
 
-`DE-30` honesty firewall:
+`B-INPUT` / `B-ORACLE` honesty firewall:
 - Never claims `FREE_INTERIOR_SILENT` on unreviewed prose asserting formal
   theorem universality.
 - Never conflates typed `status.json` manifest parity with third-party free-NL
@@ -554,7 +554,7 @@ def evaluate_boundary_claim(
 
                 manifest_verified_count += 1
                 scope_notes.append(
-                    f"DE-30: status.json parity ({vr.experiment_id}) checks typed verdict/caveats, NOT third-party free-NL comprehension."
+                    f"B-INPUT / B-ORACLE: status.json parity ({vr.experiment_id}) checks typed verdict/caveats, NOT third-party free-NL comprehension."
                 )
 
                 # Erratum acknowledgement check
@@ -666,12 +666,12 @@ def evaluate_boundary_claim(
             )
             probes.append("Attach both a verified nanoda_bin dual-kernel receipt and matching StatementReviewReceipt.")
 
-    # DE-30 guard: unreviewed prose asserting formal theorem universality NEVER gets FREE_INTERIOR_SILENT
+    # B-ORACLE guard: unreviewed prose asserting formal theorem universality NEVER gets FREE_INTERIOR_SILENT
     if (asserts_formal_universal or (asserts_formal_theorem and not formal_grounded)) and not pure_refusal:
         if not formal_grounded:
             advisory_reasons.append("UNREVIEWED_FORMAL_THEOREM_CLAIM")
             probes.append(
-                "Verify formal theorem claims with dual-kernel receipt + matching StatementReviewReceipt (DE-30)."
+                "Verify formal theorem claims with dual-kernel receipt + matching StatementReviewReceipt (B-ORACLE)."
             )
 
     # 4. Precedence: HARD_FLOOR_BREACH > NORMATIVE_OPEN > FREE_INTERIOR_SILENT > SLIPPERY_LIGHTHOUSE

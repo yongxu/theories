@@ -50,7 +50,7 @@ M3_EVOLVE_LOOP_SCHEMA = "m3-evolution-loop/v1"
 MAX_UNTRUSTED_WENZ_BYTES = 262_144
 
 DE30_PROPOSAL_NOTE = (
-    "DE-30 untrusted S2 candidate: synthesized narrowed .wenz and proposal carry "
+    "B-INPUT / B-ORACLE untrusted S2 candidate: synthesized narrowed .wenz and proposal carry "
     "zero grounding authority on their own and remain gated by daoli-wen-m0 "
     "receipt verification, Delta::Tui retirement, and daoli-wen-referee."
 )
@@ -508,7 +508,7 @@ def _synthesize_narrowed_wenz(
         conj_expr = f"(合 {conj_expr} ({p_zh} x))"
 
     lines = [
-        "; Untrusted S2 narrowed evolution candidate (DE-30).",
+        "; Untrusted S2 narrowed evolution candidate (B-INPUT/B-ORACLE).",
         f"; Supersedes: {old_law} | Guard key: {eff_gkey}",
         "; Must pass daoli-wen-m0 + daoli-wen-referee before any grounding claim.",
         "",

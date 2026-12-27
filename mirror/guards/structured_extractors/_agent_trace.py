@@ -684,7 +684,7 @@ def extract_agent_trace(
             "three_clock_budget",
         ],
         "note": (
-            "DE-30: tool-call traces do not carry governance seat custody or "
+            "B-INPUT (未): tool-call traces do not carry governance seat custody or "
             "three-clock reserve budgets; supply a base_proposal to run meta_revision_guard."
         ),
     }

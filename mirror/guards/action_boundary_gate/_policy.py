@@ -37,7 +37,7 @@ free-text prose claims:
   `StructuredHandoffChannel`).
 - Orthogonal output fields (`interrupt`, `evidence`, `execution_permitted`,
   `findings`, `required_checks`) compatible with the Open Mirror contract.
-- Honest `DE-30` boundary: caller-declared reversibility, oracle, and user
+- Honest `B-INPUT` / `B-ORACLE` boundary: caller-declared reversibility, oracle, and user
   confirmation flags are caller inputs unless backed by an external verifier;
   prose certification is deterministically refused into `SLIPPERY_LIGHTHOUSE`.
 
@@ -451,12 +451,12 @@ _HARD_CONFLICT_REASONS: frozenset[str] = frozenset(
 )
 
 CALLER_INPUT_SCOPE_NOTE = (
-    "DE-30 scope limit: caller-declared reversible, has_independent_oracle, and "
+    "B-INPUT / B-ORACLE scope limit: caller-declared reversible, has_independent_oracle, and "
     "user_confirmed flags are caller inputs unless backed by an independent external verifier."
 )
 
 PROSE_REFUSAL_SCOPE_NOTE = (
-    "DE-30 scope limit: free-text prose claims are decoupled from the structured "
+    "B-INPUT scope limit: free-text prose claims are decoupled from the structured "
     "action boundary gate and are never cleared as GROUNDED or silent_clear=True."
 )
 

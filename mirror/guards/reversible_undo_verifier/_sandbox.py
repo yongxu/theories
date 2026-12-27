@@ -92,7 +92,7 @@ VALID_OS_SANDBOX_MODES = (
 MACOS_SANDBOX_EXEC_PATH = "/usr/bin/sandbox-exec"
 
 DEFAULT_PROMISE_SCOPE_LIMIT = (
-    "DE-30 scope limit: this verifier checks only the sandboxed workspace state "
+    "B-INPUT / B-TCB scope limit: this verifier checks only the sandboxed workspace state "
     "covered by the frozen restoration promise (tracked/untracked/ignored files, folders, "
     "modes, symlinks, nested repositories, git HEAD/refs/stash/local config/hooks/index, isolated "
     "HOME/TMPDIR, and any declared behavioral check). Not compared: git objects, reflogs and other "
@@ -106,7 +106,7 @@ DEFAULT_PROMISE_SCOPE_LIMIT = (
 )
 
 OS_SANDBOX_PROMISE_SCOPE_LIMIT = (
-    "DE-30 scope limit (macos_sandbox_exec): the tried commands and the verifier's git queries run "
+    "B-TCB scope limit (macos_sandbox_exec): the tried commands and the verifier's git queries run "
     "under a macOS Seatbelt profile that denies by default. Allowed: starting programs, reading any "
     "file this user can read outside the original workspace, reading system settings, looking up user names, signalling processes of "
     "the same sandbox, and writing inside the disposable copy plus /dev/{null,zero,dtracehelper}. "

@@ -1,4 +1,4 @@
-"""Deterministic pre-entry structured extractors for Open Mirror (`DE-30` / `L10`).
+"""Deterministic pre-entry structured extractors for Open Mirror (`B-INPUT` / `B-ORACLE` / `L10`).
 
 Converts real engineering artifacts into typed records directly consumable by
 `mirror.action_boundary_gate`, `mirror.attention_aggregation`, and
@@ -78,7 +78,7 @@ from mirror.guards.real_trace_audit import (
 STRUCTURED_EXTRACTOR_SCHEMA = "open-mirror-structured-extractors/v1"
 
 DE30_EXTRACTOR_SCOPE_NOTE = (
-    "DE-30: deterministic pre-entry structured extraction over observed artifacts "
+    "B-INPUT / B-ORACLE: deterministic pre-entry structured extraction over observed artifacts "
     "or caller-declared payloads only; never audits free-prose semantics, never "
     "authenticates unsigned issuers, and never certifies unobserved runtime safety."
 )
