@@ -731,6 +731,112 @@ end Dao.Example
             error="extern declaration in Dao.Core.Fixture (badExtern)",
         )
 
+    def test_safe_recursive_defs_pass_audit(self) -> None:
+        core_rec = """
+def structRec : Nat → Nat
+  | 0 => 0
+  | n + 1 => structRec n + 1
+
+mutual
+  def evenStruct : Nat → Bool
+    | 0 => true
+    | n + 1 => oddStruct n
+  def oddStruct : Nat → Bool
+    | 0 => false
+    | n + 1 => evenStruct n
+end
+
+def withWhere (k : Nat) (xs : List Nat) : Nat :=
+  go xs
+where
+  go : List Nat → Nat
+    | [] => k
+    | y :: rest => y + go rest
+
+def withLetRec (xs : List Nat) : Nat :=
+  let rec go : List Nat → Nat
+    | [] => 0
+    | y :: rest => y + go rest
+  go xs
+
+private def privStruct : Nat → Nat
+  | 0 => 0
+  | n + 1 => privStruct n + 1
+
+abbrev recAbbrev : Nat → Nat
+  | 0 => 0
+  | n + 1 => recAbbrev n + 1
+"""
+        self.audit(core_rec, rank="Core")
+        # Confirm Lean 4.30+ actually emitted partial ._unsafe_rec auxiliaries so the test is non-vacuous.
+        probe = (
+            "import Dao.Core.Fixture\nimport Lean\n"
+            "run_cmd do\n"
+            "  let env ← Lean.getEnv\n"
+            "  for n in [`structRec._unsafe_rec, `evenStruct._unsafe_rec, `oddStruct._unsafe_rec, `withWhere.go._unsafe_rec] do\n"
+            "    match env.find? n with\n"
+            "    | some info => unless info.isPartial do throwError \"expected isPartial on {n}\"\n"
+            "    | none => throwError \"missing expected {n}\"\n"
+        )
+        proc = self.lean("--stdin", source=probe)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+        analysis_wf = """
+def wfRec (n : Nat) : Nat :=
+  if h : n = 0 then 0 else wfRec (n / 2)
+termination_by n
+
+mutual
+  def evenWf (n : Nat) : Bool :=
+    if h : n = 0 then true else oddWf (n - 1)
+  termination_by n
+  def oddWf (n : Nat) : Bool :=
+    if h : n = 0 then false else evenWf (n - 1)
+  termination_by n
+end
+
+def outerWf (n : Nat) : Nat :=
+  go n 0
+where
+  go (k acc : Nat) : Nat :=
+    if h : k = 0 then acc else go (k / 2) (acc + 1)
+  termination_by k
+
+inductive Expr where
+  | lit : Nat → Expr
+  | add : Expr → Expr → Expr
+  deriving BEq, Repr
+"""
+        self.audit(analysis_wf, rank="Analysis")
+
+    def test_partial_mutual_private_nested_and_spoofed_unsafe_rec_fail(self) -> None:
+        self.audit(
+            "partial def badPartial (n : Nat) : Nat := badPartial n",
+            rank="Analysis",
+            error="Partial declaration in Dao.Analysis.Fixture (badPartial._unsafe_rec)",
+        )
+        self.audit(
+            "mutual\n  partial def badA (n : Nat) : Nat := badB n\n  partial def badB (n : Nat) : Nat := badA n\nend",
+            error="Partial declaration in Dao.Core.Fixture (badA._unsafe_rec)",
+        )
+        self.audit(
+            "private partial def privBad (n : Nat) : Nat := privBad n",
+            error="Partial declaration in Dao.Core.Fixture (",
+        )
+        self.audit(
+            "partial def outerBad (n : Nat) : Nat := go n\nwhere\n  go (k : Nat) : Nat := go k",
+            error="Partial declaration in Dao.Core.Fixture (outerBad.go._unsafe_rec)",
+        )
+        # Spoofing a ._unsafe_rec name alongside a safe parent must still be rejected.
+        self.audit(
+            "def fakeParent : Nat := 0\npartial def fakeParent._unsafe_rec (n : Nat) : Nat := fakeParent._unsafe_rec n",
+            error="Partial declaration in Dao.Core.Fixture (fakeParent._unsafe_rec._unsafe_rec)",
+        )
+        self.audit(
+            "def fakeParent : Nat := 0\nunsafe def fakeParent._unsafe_rec : Nat := 0",
+            error="Unsafe declaration in Dao.Core.Fixture (fakeParent._unsafe_rec)",
+        )
+
     def test_meta_leak_checked_in_non_core_strict_and_quarantined(self) -> None:
         meta_path = self.root / "Dao/Core/Meta.lean"
         meta_path.parent.mkdir(parents=True, exist_ok=True)

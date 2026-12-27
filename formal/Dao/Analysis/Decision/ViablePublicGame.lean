@@ -602,10 +602,14 @@ theorem memViableSelfGenIffViableCoalitionPpe {n : ℕ} {S : Type} {A : Fin n �
   · intro hv₀
     let Wv := ViableSelfGenSet G k
     let Ws := StateSelfGenSet G k
-    have hWvFixed : ∀ sv, sv ∈ Wv → sv ∈ viableApsOp G k Wv := fun sv h => by
-      rwa [← viableSelfGenSetEqOp G k]
-    have hWsFixed : ∀ sv, sv ∈ Ws → sv ∈ stateApsOp G k Ws := fun sv h => by
-      rwa [← stateSelfGenSetEqOp G k]
+    have hMonoV : MonotoneOp (fun W u => u ∈ viableApsOp G k W) :=
+      fun _ _ hsub _ hu => viableApsOpMono G k (fun {_} hx => hsub _ hx) hu
+    have hMonoS : MonotoneOp (fun W u => u ∈ stateApsOp G k W) :=
+      fun _ _ hsub _ hu => stateApsOpMono G k (fun {_} hx => hsub _ hx) hu
+    have hWvFixed : ∀ sv, sv ∈ Wv → sv ∈ viableApsOp G k Wv := fun sv h =>
+      (gfpFixed hMonoV sv).mp ((viableSelfGenIffCoreGfp G k sv).mp h)
+    have hWsFixed : ∀ sv, sv ∈ Ws → sv ∈ stateApsOp G k Ws := fun sv h =>
+      (gfpFixed hMonoS sv).mp ((stateSelfGenIffCoreGfp G k sv).mp h)
     let Sv := { sv : S × BoxVec n G.bound // sv ∈ Wv }
     let Ss := { sv : S × BoxVec n G.bound // sv ∈ Ws }
     let actV : Sv → (∀ i, A i) := fun x => Classical.choose (hWvFixed x.1 x.2).2

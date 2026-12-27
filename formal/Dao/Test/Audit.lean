@@ -66,6 +66,28 @@ private def classifyModule (policy : PolicySpec) (modStr : String) : Except Stri
 private def fmtAxioms (axioms : Array Lean.Name) : String :=
   String.intercalate ", " (axioms.toList.map (·.toString))
 
+/-- Lean 4.30+ emits a `safety = .partial` codegen auxiliary `foo._unsafe_rec` for every
+recursive definition `foo`, including kernel-checked total (structural or well-founded)
+definitions. For a genuine `partial def`, the kernel parent `foo` is `.opaqueInfo`; for a
+safe recursive definition, the parent `foo` is `.defnInfo` with `safety = .safe`, identical
+`type` and `levelParams`, lives in the same module, and carries no `@[implemented_by]` or
+`@[extern]` escape. Only that benign codegen auxiliary is exempted from the `isPartial` flag
+(while remaining subject to axiom, `sorryAx`, `isUnsafe`, `implemented_by`, `extern`, and
+`Meta`-leak checks). -/
+private def isSafeRecCodegenAux (env : Lean.Environment) (n : Lean.Name)
+    (info : Lean.ConstantInfo) : Bool :=
+  match Lean.Compiler.isUnsafeRecName? n, info with
+  | some parent, .defnInfo d =>
+    if d.safety != .partial then false
+    else if env.getModuleIdxFor? n != env.getModuleIdxFor? parent then false
+    else if (Lean.Compiler.getImplementedBy? env parent).isSome || Lean.isExtern env parent then false
+    else
+      match env.find? parent with
+      | some (.defnInfo pd) =>
+        pd.safety == .safe && pd.type == d.type && pd.levelParams == d.levelParams
+      | _ => false
+  | _, _ => false
+
 /-- Audit the imported Dao modules and the declaration bounds supplied by the caller.
 The production driver and the small, deliberately failing modules use this same sweep. -/
 def audit (policy : PolicySpec) : Lean.Elab.Command.CommandElabM Unit := do
@@ -129,7 +151,7 @@ def audit (policy : PolicySpec) : Lean.Elab.Command.CommandElabM Unit := do
       if tier != .metaMod then
         if info.isUnsafe then
           bad := bad.push s!"Unsafe declaration in {modName} ({n})"
-        if info.isPartial then
+        if info.isPartial && !isSafeRecCodegenAux env n info then
           bad := bad.push s!"Partial declaration in {modName} ({n})"
         if let some target := Lean.Compiler.getImplementedBy? env n then
           bad := bad.push s!"implemented_by declaration in {modName} ({n} -> {target})"
