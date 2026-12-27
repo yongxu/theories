@@ -10,11 +10,13 @@ import Dao.Alignment.Quarantined.LastReading
 import Dao.Alignment.Quarantined.LocalOverwrite
 import Dao.Alignment.Quarantined.OssCommitSplitBridge
 import Dao.Alignment.Quarantined.PairErasure
+import Dao.Alignment.Quarantined.PairReadout
 import Dao.Alignment.Quarantined.PhasedCopy
 import Dao.Alignment.Quarantined.PhasedStream
 import Dao.Alignment.Quarantined.ReceiverStream
 import Dao.Alignment.Quarantined.SharedPulse
 import Dao.Alignment.Quarantined.SharedSwitch
+import Dao.Alignment.Quarantined.SwitchCapacity
 
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
@@ -65,11 +67,13 @@ private def policy : PolicySpec := {
     "Dao.Alignment.Quarantined.LocalOverwrite",
     "Dao.Alignment.Quarantined.OssCommitSplitBridge",
     "Dao.Alignment.Quarantined.PairErasure",
+    "Dao.Alignment.Quarantined.PairReadout",
     "Dao.Alignment.Quarantined.PhasedCopy",
     "Dao.Alignment.Quarantined.PhasedStream",
     "Dao.Alignment.Quarantined.ReceiverStream",
     "Dao.Alignment.Quarantined.SharedPulse",
-    "Dao.Alignment.Quarantined.SharedSwitch"
+    "Dao.Alignment.Quarantined.SharedSwitch",
+    "Dao.Alignment.Quarantined.SwitchCapacity"
   ]
   declarationContracts := #[
     { name := `Dao.Analysis.Quotients.QuantitativeLift.boolScale, maxAxioms := #[] },

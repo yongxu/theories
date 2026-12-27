@@ -28,7 +28,7 @@ forces two different responses to the same contact and miss at each
 output. The lower bound does not give the program the switch time.
 -/
 
-namespace Dao.Alignment.Theory.SwitchCapacity
+namespace Dao.Alignment.Quarantined.SwitchCapacity
 
 /-- Minimal table/wiring interface inlined locally so `SwitchCapacity` does not
 depend on quarantined `HiddenWiring`. -/
@@ -252,4 +252,4 @@ theorem fourWithoutAddress (w : Bool) :
       ([true,true,false,true].foldl (phased.step (!w)) (phased.trained w))) := by
   constructor <;> intro x <;> cases w <;> cases x <;> rfl
 
-end Dao.Alignment.Theory.SwitchCapacity
+end Dao.Alignment.Quarantined.SwitchCapacity

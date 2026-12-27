@@ -38,7 +38,7 @@ exclusive receipt, not one private route per cue.
 namespace Dao.Alignment.Theory.SharedPulse
 
 open LocalPairing (Splits parity)
-open SwitchCapacity (Rule phased)
+open Dao.Alignment.Quarantined.SwitchCapacity (Rule phased)
 
 variable {S : Type}
 
@@ -191,7 +191,7 @@ theorem sameWork (r : Rule S) (hx : parity xs.length = true)
   (simulation r id (formed hx) (formed hy) es).2
 
 private theorem fixedRun (r : Rule S) (w : Bool) (jobs : List Bool)
-    (s : SwitchCapacity.State S) :
+    (s : Dao.Alignment.Quarantined.SwitchCapacity.State S) :
     (jobs.map (fun x => (w,x))).foldl (originalStep r) s = jobs.foldl (r.step w) s := by
   induction jobs generalizing s with
   | nil => rfl

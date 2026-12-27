@@ -124,7 +124,7 @@ $$
 <a id="change"></a>
 ## 同一次失败，为什么只改了这一处？（2026-12-21 收窄与重建）
 
-> **旧版收窄。** 原第二轮论文（[paper-zh.md](../papers/learning-to-change/paper-zh.md) 第二至六节）及其 `Dao.Alignment.Theory` 二值文件（[SwitchCapacity](../../formal/Dao/Alignment/Theory/SwitchCapacity.lean)、[ChangeEvidence](../../formal/Dao/Alignment/Quarantined/ChangeEvidence.lean)、[AnonymousFeedback](../../formal/Dao/Alignment/Theory/TrayFeedback.lean)、[ContactHistory](../../formal/Dao/Alignment/Quantitative/ContactHistory.lean) 等）固定来件 `010`、两位状态、无噪声，各文件已标明收窄或撤回（不删定理）。保留下来的是原问与 Sayegh 等数据的负结果。
+> **旧版收窄。** 原第二轮论文（[paper-zh.md](../papers/learning-to-change/paper-zh.md) 第二至六节）及其 `Dao.Alignment.Theory` / `Dao.Alignment.Quarantined` 二值文件（[SwitchCapacity](../../formal/Dao/Alignment/Quarantined/SwitchCapacity.lean)、[ChangeEvidence](../../formal/Dao/Alignment/Quarantined/ChangeEvidence.lean)、[AnonymousFeedback](../../formal/Dao/Alignment/Theory/TrayFeedback.lean)、[ContactHistory](../../formal/Dao/Alignment/Quantitative/ContactHistory.lean) 等）固定来件 `010`、两位状态、无噪声，各文件已标明收窄或撤回（不删定理）。保留下来的是原问与 Sayegh 等数据的负结果。
 
 **形式化翻译（已知框架，非新数学）。** [EligibilitySNR](../../formal/Dao/Analysis/Dynamics/EligibilitySNR.lean)（Mathlib 层，全称量化于 $K,k,p,d$，零 `sorry`）将「每格要留几种状态、为何必须遗忘、任务切换的遗忘下界」翻译为已知理论（匹配滤波 North 1943；三因素/节点扰动方差 Werfel–Xie–Seung 2005；二次遗忘–可塑权衡 Anderson–Duffin 1969 / Kirkpatrick 2017 / Farajtabar 2020）：对线性资格迹 $h$ 与延迟分布 $p$，`snrLe`/`snrMatched` 给出 $\mathrm{SNR}\le(\sum p^2)/D$；$k$ 态局部记忆受子空间投影能量所限（`stateBound`、`bessel`）；**遗忘（$\gamma<1$）仅对一态指数迹是必需的**（`decayingTraceBound`、`geometricTraceOptimum` 在 $\gamma^2=\tau/(\tau+1)$ 达 $\tau^\tau/(\tau+1)^{\tau+1}$）；旧任务极小点处的二阶遗忘下界由 `forgettingCurvature` 与 `zeroJointExcessIff` 刻画。
 

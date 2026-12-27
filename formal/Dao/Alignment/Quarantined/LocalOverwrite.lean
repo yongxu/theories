@@ -10,7 +10,7 @@ a micro-variant chain (ReceiverStream, LocalOverwrite, LastReading), the DE-11 p
 Do not extend this chain. See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
 -/
 import Dao.Alignment.Theory.LocalPairing
-import Dao.Alignment.Theory.PairReadout
+import Dao.Alignment.Quarantined.PairReadout
 import Dao.Alignment.Quarantined.ReceiverStream
 
 set_option genInjectivity false
@@ -39,7 +39,7 @@ assume an address, a stable representation or a rule for selecting writers.
 namespace Dao.Alignment.Theory.LocalOverwrite
 
 open LocalPairing (Splits NoOdd)
-open PairReadout (Answer Joint)
+open Dao.Alignment.Quarantined.PairReadout (Answer Joint)
 open ReceiverStream (Faithful change faithfulIff)
 
 variable {H : Type} {pair : H → H → Prop}
@@ -115,7 +115,7 @@ private theorem unique (good : m.Covers a b) {i j : Bool} {p : Answer}
     have k := good p
     rw [f,g] at k
     exact k.symm.trans (good q)
-  obtain ⟨q,ha,hb⟩ := PairReadout.full inj i j
+  obtain ⟨q,ha,hb⟩ := Dao.Alignment.Quarantined.PairReadout.full inj i j
   have eq := good q
   rw [ha,hb,ok] at eq
   rw [eq]
@@ -262,31 +262,31 @@ theorem finiteIff [DecidableEq H] (edges : List (H × H))
 
 /-! ## What if the writer hears the old answer? -/
 
-def assisted (c : PairReadout.Color) (stored old : Bool) (cmd : Command) : Bool :=
+def assisted (c : Dao.Alignment.Quarantined.PairReadout.Color) (stored old : Bool) (cmd : Command) : Bool :=
   if cmd.2 || old then stored
-  else stored ^^ PairReadout.read c (PairReadout.flip cmd.1 (false,false))
+  else stored ^^ Dao.Alignment.Quarantined.PairReadout.read c (Dao.Alignment.Quarantined.PairReadout.flip cmd.1 (false,false))
 
-theorem assistedStep (c : PairReadout.Color) (p : Answer) (cmd : Command) :
-    assisted c (PairReadout.read c p) (field cmd.1 p) cmd =
-      PairReadout.read c (change p cmd) := by
+theorem assistedStep (c : Dao.Alignment.Quarantined.PairReadout.Color) (p : Answer) (cmd : Command) :
+    assisted c (Dao.Alignment.Quarantined.PairReadout.read c p) (field cmd.1 p) cmd =
+      Dao.Alignment.Quarantined.PairReadout.read c (change p cmd) := by
   obtain ⟨i,ok⟩ := cmd
   obtain ⟨x,y⟩ := p
   cases c <;> cases i <;> cases ok <;> cases x <;> cases y <;> rfl
 
-open PairReadout (Color triangle)
+open Dao.Alignment.Quarantined.PairReadout (Color triangle)
 
 /-- With an extra report of the tool just used, even a triangle works.
 The tool is the old answer at the received tray. This broadcast is
 deliberately absent from Copy.update. -/
 theorem extraReport (a b : Color) (e : triangle a b) (p : Answer) (cmd : Command) :
-    let u := fun c => assisted c (PairReadout.read c p) (field cmd.1 p) cmd
-    PairReadout.decode a b (u a) (u b) = change p cmd := by
+    let u := fun c => assisted c (Dao.Alignment.Quarantined.PairReadout.read c p) (field cmd.1 p) cmd
+    Dao.Alignment.Quarantined.PairReadout.decode a b (u a) (u b) = change p cmd := by
   dsimp only
   rw [assistedStep, assistedStep]
-  exact PairReadout.decodeRead e _
+  exact Dao.Alignment.Quarantined.PairReadout.decodeRead e _
 
 theorem triangleFails : ¬ ∃ m : Copy Color, m.AtTwo triangle := by
   rintro ⟨m,g⟩
-  exact PairReadout.triangleNotTwo ⟨m.side,g.splits⟩
+  exact Dao.Alignment.Quarantined.PairReadout.triangleNotTwo ⟨m.side,g.splits⟩
 
 end Dao.Alignment.Theory.LocalOverwrite

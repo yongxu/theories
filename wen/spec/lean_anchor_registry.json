@@ -152,19 +152,6 @@
       "resolution": "module"
     },
     {
-      "anchor": "Dao.Alignment.Bridges.GenesisMechanismBridge",
-      "axiom_status": "sweep_covered_static",
-      "axioms_registered": true,
-      "consumers": [
-        "wen/spec/native_def_graph_audit.json:920"
-      ],
-      "kind": "module",
-      "lean_file": "formal/Dao/Alignment/Bridges/GenesisMechanismBridge.lean",
-      "lean_line": 1,
-      "lean_name": "Dao.Alignment.Bridges.GenesisMechanismBridge",
-      "resolution": "module"
-    },
-    {
       "anchor": "Dao.Alignment.Quantitative.CoGovernance.Punishment.allCostsIff",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
@@ -615,7 +602,7 @@
       "resolution": "module"
     },
     {
-      "anchor": "Dao.Alignment.Theory.PairReadout",
+      "anchor": "Dao.Alignment.Quarantined.PairReadout",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -623,9 +610,9 @@
         "wen/spec/native_def_graph_audit.json:841"
       ],
       "kind": "module",
-      "lean_file": "formal/Dao/Alignment/Theory/PairReadout.lean",
+      "lean_file": "formal/Dao/Alignment/Quarantined/PairReadout.lean",
       "lean_line": 1,
-      "lean_name": "Dao.Alignment.Theory.PairReadout",
+      "lean_name": "Dao.Alignment.Quarantined.PairReadout",
       "resolution": "module"
     },
     {
@@ -643,7 +630,7 @@
       "resolution": "module"
     },
     {
-      "anchor": "Dao.Alignment.Theory.SwitchCapacity",
+      "anchor": "Dao.Alignment.Quarantined.SwitchCapacity",
       "axiom_status": "sweep_covered_static",
       "axioms_registered": true,
       "consumers": [
@@ -651,9 +638,9 @@
         "wen/spec/native_def_graph_audit.json:843"
       ],
       "kind": "module",
-      "lean_file": "formal/Dao/Alignment/Theory/SwitchCapacity.lean",
+      "lean_file": "formal/Dao/Alignment/Quarantined/SwitchCapacity.lean",
       "lean_line": 1,
-      "lean_name": "Dao.Alignment.Theory.SwitchCapacity",
+      "lean_name": "Dao.Alignment.Quarantined.SwitchCapacity",
       "resolution": "module"
     },
     {

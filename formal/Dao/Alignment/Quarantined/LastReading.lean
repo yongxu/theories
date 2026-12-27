@@ -30,7 +30,7 @@ four on, even a single query forces a two-colouring of the allowed pairs.
 namespace Dao.Alignment.Theory.LastReading
 
 open LocalOverwrite (Command Copy directCopies)
-open PairReadout (Answer Color Colorable read decode decodeRead triangle)
+open Dao.Alignment.Quarantined.PairReadout (Answer Color Colorable read decode decodeRead triangle)
 open LocalPairing (Splits)
 open ReceiverStream (reports rule step table)
 
@@ -102,7 +102,7 @@ private theorem pad (w : Bool) (k : Nat) (jobs : List Bool) :
   | succ k ih =>
     cases w <;> exact ⟨congrArg (List.cons _) ih.1, ih.2⟩
 
-private theorem reportLength (s : SwitchCapacity.State Bool) (events : List Command) :
+private theorem reportLength (s : Dao.Alignment.Quarantined.SwitchCapacity.State Bool) (events : List Command) :
     (reports s events).length = events.length := by
   induction events generalizing s with
   | nil => rfl
@@ -169,7 +169,7 @@ private theorem cover {k : Nat} (ok : m.FixedAt pair (k+2)) {a b : H}
   · exact z true [true,true] rfl
 
 private theorem joint {k : Nat} (ok : m.FixedAt pair (k+2)) {a b : H} (edge : pair a b) :
-    PairReadout.Joint (sample m k a) (sample m k b) := by
+    Dao.Alignment.Quarantined.PairReadout.Joint (sample m k a) (sample m k b) := by
   intro p q l r
   have e := cover ok edge p
   rw [l, r] at e
@@ -177,7 +177,7 @@ private theorem joint {k : Nat} (ok : m.FixedAt pair (k+2)) {a b : H} (edge : pa
 
 private theorem threeColors {k : Nat} (ok : m.FixedAt pair (k+2)) :
     Colorable pair Color :=
-  (PairReadout.losslessIff pair).mp ⟨sample m k, fun _ _ e => joint ok e⟩
+  (Dao.Alignment.Quarantined.PairReadout.losslessIff pair).mp ⟨sample m k, fun _ _ e => joint ok e⟩
 
 theorem twoIff (pair : H → H → Prop) :
     (∃ m : Copy H, m.FixedAt pair 2) ↔ Colorable pair Color :=
@@ -194,7 +194,7 @@ private theorem unique {k : Nat} (ok : m.FixedAt pair (k+2)) {a b : H}
   have inv (u : Answer) :
       (sample m k a (m.decode a b (k+2) u), sample m k b (m.decode a b (k+2) u)) = u := by
     obtain ⟨x,y⟩ := u
-    obtain ⟨r, l, t⟩ := PairReadout.full (joint ok edge) x y
+    obtain ⟨r, l, t⟩ := Dao.Alignment.Quarantined.PairReadout.full (joint ok edge) x y
     rw [← l, ← t, cover ok edge r]
   have z := inv p
   rw [e] at z
@@ -262,8 +262,8 @@ theorem triangleBoundary :
   refine ⟨(twoIff triangle).mpr colors, (threeIff triangle).mpr colors,
     LocalOverwrite.triangleFails, ?_, ?_⟩
   · rintro ⟨_,first,second⟩
-    exact PairReadout.triangleNotTwo ⟨_, Copy.fixedSplits first second⟩
+    exact Dao.Alignment.Quarantined.PairReadout.triangleNotTwo ⟨_, Copy.fixedSplits first second⟩
   · intro k late
-    exact PairReadout.triangleNotTwo ((laterIff triangle k).mp late)
+    exact Dao.Alignment.Quarantined.PairReadout.triangleNotTwo ((laterIff triangle k).mp late)
 
 end Dao.Alignment.Theory.LastReading

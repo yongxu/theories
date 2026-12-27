@@ -172,7 +172,7 @@ def slot (i : Bool) (p : Board) : Cell := if i then p.2 else p.1
 
 def direct (pick : H → Bool) : Copy H where
   init _ := (false,true)
-  update h _ u c := SwitchCapacity.phased.update u (pick h == c.1) c.2
+  update h _ u c := Dao.Alignment.Quarantined.SwitchCapacity.phased.update u (pick h == c.1) c.2
   decode a _ _ p := if pick a then view (p.2,p.1) else view p
 
 private theorem follow (pick : H → Bool) (h : H) (t : Nat) (p : Board)

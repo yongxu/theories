@@ -1,7 +1,7 @@
 [meta]
 height = 4
 phase = 3
-one_way_bridge_suffixes = ["Mechanistic", "Substrate", "GenesisMechanismBridge", "WorldCoupledGenesisBridge"]
+one_way_bridge_suffixes = ["Mechanistic", "WorldCoupledGenesisBridge"]
 
 [policy]
 # Single source of truth mechanically parity-checked by formal/scripts/check_architecture.py against:
@@ -39,7 +39,7 @@ minimal_prelude_allowed_init = [
 # excluded from default rank barrels and DaoAlignment/DaoZeroAxiomDomains globs, imported only
 # by DaoQuarantined (`Dao.Alignment.Quarantined.+`) / Dao.Test.Axioms.
 # Includes OssCommitSplitBridge, the 10 STATUS RETRACTED Theory modules, and tightly coupled
-# SharedPulse (STATUS NARROWED, built directly on PhasedCopy/FormedSwitch/ChangeEvidence).
+# NARROWED modules (SharedPulse, PairReadout, SwitchCapacity).
 quarantined_modules = [
   "Dao.Alignment.Quarantined.ChangeEvidence",
   "Dao.Alignment.Quarantined.FormedSwitch",
@@ -48,11 +48,13 @@ quarantined_modules = [
   "Dao.Alignment.Quarantined.LocalOverwrite",
   "Dao.Alignment.Quarantined.OssCommitSplitBridge",
   "Dao.Alignment.Quarantined.PairErasure",
+  "Dao.Alignment.Quarantined.PairReadout",
   "Dao.Alignment.Quarantined.PhasedCopy",
   "Dao.Alignment.Quarantined.PhasedStream",
   "Dao.Alignment.Quarantined.ReceiverStream",
   "Dao.Alignment.Quarantined.SharedPulse",
   "Dao.Alignment.Quarantined.SharedSwitch",
+  "Dao.Alignment.Quarantined.SwitchCapacity",
 ]
 # Pure-Mathlib standalone Dao.Analysis substrate modules that intentionally do not import
 # Dao.Core.* (every Dao.Analysis.* module must either transitively import Dao.Core.* or be

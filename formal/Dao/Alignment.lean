@@ -21,9 +21,7 @@ import Dao.Alignment.Theory.OnlineHandoff
 import Dao.Alignment.Theory.DistinctionGenesis
 import Dao.Alignment.Theory.Discernment
 import Dao.Alignment.Theory.TrayLearning
-import Dao.Alignment.Theory.SwitchCapacity
 import Dao.Alignment.Theory.LocalPairing
-import Dao.Alignment.Theory.PairReadout
 import Dao.Alignment.Theory.SelfRevision
 import Dao.Alignment.Theory.KeepingOptions
 import Dao.Alignment.Theory.CostlyGenerativity
@@ -139,7 +137,6 @@ import Dao.Alignment.Quantitative.PremiseMismatchBoundary
 
 -- One-Way Mechanistic Bridges (`Mathlib` 3-axiom; import `Dao.Learning.*`)
 import Dao.Alignment.Bridges.Mechanistic
-import Dao.Alignment.Bridges.GenesisMechanismBridge
 import Dao.Alignment.Bridges.WorldCoupledGenesisBridge
 
 /-!
@@ -147,5 +144,6 @@ import Dao.Alignment.Bridges.WorldCoupledGenesisBridge
 
 Barrel re-exporting all active `Dao.Alignment.{Theory,Governance,Runtime,Evidence,Quantitative,Bridges}`
 modules. Tier-3 quarantined modules (`Dao.Alignment.Quarantined.*`: `OssCommitSplitBridge`, the 10
-`RETRACTED` `Theory` modules, and tightly coupled `SharedPulse`) are isolated in `DaoQuarantined`.
+`RETRACTED` `Theory` modules, and tightly coupled `NARROWED` modules `SharedPulse`,
+`PairReadout`, and `SwitchCapacity`) are isolated in `DaoQuarantined`.
 -/

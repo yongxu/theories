@@ -11,7 +11,7 @@ Idea worth keeping: probing after a shift can separate rules that no passive rec
 it can. Its general form belongs to Dao.Analysis.Decision (FutureEvidence, Blackwell).
 See docs/design/REDISCOVERING-CONCEPTS.zh.md#change.
 -/
-import Dao.Alignment.Theory.SwitchCapacity
+import Dao.Alignment.Quarantined.SwitchCapacity
 import Dao.Alignment.Quarantined.HiddenWiring
 
 set_option genInjectivity false
@@ -36,7 +36,7 @@ on the reversed wiring.
 
 namespace Dao.Alignment.Theory.ChangeEvidence
 
-open SwitchCapacity (Rule State phased)
+open Dao.Alignment.Quarantined.SwitchCapacity (Rule State phased)
 open HiddenWiring (tool)
 
 inductive Mark where

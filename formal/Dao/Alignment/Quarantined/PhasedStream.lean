@@ -7,7 +7,7 @@ Role: only the reachability step behind PhasedCopy's zero-slack bijection on a 4
 board. It relies on adversarial rewiring at every job and makes no claim of its own.
 See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
 -/
-import Dao.Alignment.Theory.SwitchCapacity
+import Dao.Alignment.Quarantined.SwitchCapacity
 import Dao.Alignment.Quarantined.FormedSwitch
 
 set_option genInjectivity false
@@ -29,7 +29,7 @@ delivered tray and the common result.
 
 namespace Dao.Alignment.Theory.PhasedStream
 
-open SwitchCapacity (Rule State phased)
+open Dao.Alignment.Quarantined.SwitchCapacity (Rule State phased)
 open FormedSwitch (Event original originalStep reports)
 
 abbrev Cell := Bool × Bool

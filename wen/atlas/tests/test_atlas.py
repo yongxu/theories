@@ -279,7 +279,7 @@ class AtlasRepoTest(unittest.TestCase):
         caveats = embedded["stats"]["module_caveats"]
         self.assertEqual(caveats["Dao.Alignment.Quarantined.ChangeEvidence"], ["quarantined", "retracted"])
         self.assertEqual(caveats["Dao.Alignment.Quarantined.SharedPulse"], ["quarantined", "narrowed"])
-        self.assertEqual(caveats["Dao.Alignment.Theory.SwitchCapacity"], ["narrowed"])
+        self.assertEqual(caveats["Dao.Alignment.Quarantined.SwitchCapacity"], ["quarantined", "narrowed"])
         self.assertIn("quarantined", caveats["Dao.Alignment.Quarantined.OssCommitSplitBridge"])
         self.assertIn("DE-36", dynamics["D-ALN-038"]["summary"])
         self.assertIn("历史注，适用范围见上方说明", html1)

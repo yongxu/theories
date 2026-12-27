@@ -30,7 +30,7 @@ representation takes only the command, the local history and the old bit.
 This does not give a carrier a local reader for the named coordinate.
 -/
 
-namespace Dao.Alignment.Theory.PairReadout
+namespace Dao.Alignment.Quarantined.PairReadout
 
 universe u v
 
@@ -216,4 +216,4 @@ theorem triangleNotTwo : ¬ Colorable triangle Bool := by
   · exact good .x .parity (by intro h; cases h) e
   · exact good .y .parity (by intro h; cases h) e
 
-end Dao.Alignment.Theory.PairReadout
+end Dao.Alignment.Quarantined.PairReadout

@@ -9,7 +9,7 @@ The converse does not transfer to a coordinator, to carriers that change class, 
 gate where non-responders do not contribute a fixed 0.
 See docs/design/REDISCOVERING-CONCEPTS.zh.md#roles.
 -/
-import Dao.Alignment.Theory.SwitchCapacity
+import Dao.Alignment.Quarantined.SwitchCapacity
 
 set_option genInjectivity false
 set_option autoImplicit false
@@ -31,7 +31,7 @@ sets the references, casts the votes and updates all four private states.
 
 namespace Dao.Alignment.Theory.FormedSwitch
 
-open SwitchCapacity (Rule State phased)
+open Dao.Alignment.Quarantined.SwitchCapacity (Rule State phased)
 
 variable {H S : Type}
 
@@ -193,7 +193,7 @@ theorem phasedWorks (pick : H → Bool) {a b : H × H}
     Perfect phased pick a b w (run first) ∧
     Perfect phased pick a b (!w) (run (first ++ more)) := by
   intro first more run
-  obtain ⟨learned, restored⟩ := SwitchCapacity.fourWithoutAddress w
+  obtain ⟨learned, restored⟩ := Dao.Alignment.Quarantined.SwitchCapacity.fourWithoutAddress w
   constructor
   · intro x
     rw [sameReport phased ha hb (simulation phased pick ha hb first).1]

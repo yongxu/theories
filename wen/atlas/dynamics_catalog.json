@@ -1,8 +1,7 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 359,
+  "total_leaf_modules": 358,
   "modules": [
-    "Dao.Alignment.Bridges.GenesisMechanismBridge",
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
     "Dao.Alignment.Evidence.OssCommitSplitV6Bridge",
@@ -31,11 +30,13 @@
     "Dao.Alignment.Quarantined.LocalOverwrite",
     "Dao.Alignment.Quarantined.OssCommitSplitBridge",
     "Dao.Alignment.Quarantined.PairErasure",
+    "Dao.Alignment.Quarantined.PairReadout",
     "Dao.Alignment.Quarantined.PhasedCopy",
     "Dao.Alignment.Quarantined.PhasedStream",
     "Dao.Alignment.Quarantined.ReceiverStream",
     "Dao.Alignment.Quarantined.SharedPulse",
     "Dao.Alignment.Quarantined.SharedSwitch",
+    "Dao.Alignment.Quarantined.SwitchCapacity",
     "Dao.Alignment.Runtime.AuditGuard",
     "Dao.Alignment.Runtime.BitArithmetic",
     "Dao.Alignment.Runtime.DcertWasmParser",
@@ -111,7 +112,6 @@
     "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy",
     "Dao.Alignment.Theory.OpenOntologyBoundary",
     "Dao.Alignment.Theory.OpenProbeWall",
-    "Dao.Alignment.Theory.PairReadout",
     "Dao.Alignment.Theory.PhaseAlignmentWalls",
     "Dao.Alignment.Theory.PlatformReturn",
     "Dao.Alignment.Theory.PlatformReturnDynamics",
@@ -124,7 +124,6 @@
     "Dao.Alignment.Theory.SelfRevision",
     "Dao.Alignment.Theory.SignalAuditAndEnds",
     "Dao.Alignment.Theory.StockUnitBridge",
-    "Dao.Alignment.Theory.SwitchCapacity",
     "Dao.Alignment.Theory.TimelyObservation",
     "Dao.Alignment.Theory.TrayFeedback",
     "Dao.Alignment.Theory.TrayLearning",
@@ -396,7 +395,8 @@
       "quarantined",
       "retracted"
     ],
-    "Dao.Alignment.Theory.PairReadout": [
+    "Dao.Alignment.Quarantined.PairReadout": [
+      "quarantined",
       "narrowed"
     ],
     "Dao.Alignment.Quarantined.PhasedCopy": [
@@ -419,7 +419,8 @@
       "quarantined",
       "retracted"
     ],
-    "Dao.Alignment.Theory.SwitchCapacity": [
+    "Dao.Alignment.Quarantined.SwitchCapacity": [
+      "quarantined",
       "narrowed"
     ],
     "Dao.Alignment.Theory.TrayFeedback": [
@@ -2645,14 +2646,14 @@
         "Dao.Alignment.Quarantined.LocalOverwrite",
         "Dao.Alignment.Theory.LocalPairing",
         "Dao.Alignment.Quarantined.PairErasure",
-        "Dao.Alignment.Theory.PairReadout",
+        "Dao.Alignment.Quarantined.PairReadout",
         "Dao.Alignment.Quarantined.PhasedCopy",
         "Dao.Alignment.Quarantined.PhasedStream",
         "Dao.Alignment.Quarantined.ReceiverStream",
         "Dao.Alignment.Theory.SelfRevision",
         "Dao.Alignment.Quarantined.SharedPulse",
         "Dao.Alignment.Quarantined.SharedSwitch",
-        "Dao.Alignment.Theory.SwitchCapacity",
+        "Dao.Alignment.Quarantined.SwitchCapacity",
         "Dao.Alignment.Theory.TrayLearning",
         "Dao.Alignment.Theory.ResponseAndService",
         "Dao.Alignment.Theory.OnlineDistinctionGenesis",
@@ -2695,9 +2696,9 @@
         "Dao.Alignment.Theory.SharedSwitch.threeSuffice",
         "Dao.Alignment.Theory.SharedSwitch.tableOnlySuffices",
         "Dao.Alignment.Theory.SharedSwitch.differentRoles",
-        "Dao.Alignment.Theory.SwitchCapacity.capacity",
-        "Dao.Alignment.Theory.SwitchCapacity.fourStates",
-        "Dao.Alignment.Theory.SwitchCapacity.fourWithoutAddress",
+        "Dao.Alignment.Quarantined.SwitchCapacity.capacity",
+        "Dao.Alignment.Quarantined.SwitchCapacity.fourStates",
+        "Dao.Alignment.Quarantined.SwitchCapacity.fourWithoutAddress",
         "Dao.Alignment.Theory.SelfRevision.replayIff",
         "Dao.Alignment.Theory.SelfRevision.skipIff",
         "Dao.Alignment.Theory.SelfRevision.auditIff",
@@ -2728,9 +2729,9 @@
         "Dao.Alignment.Theory.SharedPulse.copyBudgetIff",
         "Dao.Alignment.Theory.SharedPulse.recover",
         "Dao.Alignment.Theory.SharedPulse.scoreSwitch",
-        "Dao.Alignment.Theory.PairReadout.flipsIff",
-        "Dao.Alignment.Theory.PairReadout.triangleFlips",
-        "Dao.Alignment.Theory.PairReadout.restoreBits",
+        "Dao.Alignment.Quarantined.PairReadout.flipsIff",
+        "Dao.Alignment.Quarantined.PairReadout.triangleFlips",
+        "Dao.Alignment.Quarantined.PairReadout.restoreBits",
         "Dao.Alignment.Theory.PairErasure.full",
         "Dao.Alignment.Theory.PairErasure.retainedIff",
         "Dao.Alignment.Theory.PairErasure.split",
@@ -3595,16 +3596,13 @@
       "title": "机制桥与单通道读出",
       "summary": "Rank-3 mechanistic bridge: context refusal/hijack, LoRA ablation backlash, and prefix non-certification.",
       "modules": [
-        "Dao.Alignment.Bridges.Mechanistic",
-        "Dao.Alignment.Bridges.GenesisMechanismBridge"
+        "Dao.Alignment.Bridges.Mechanistic"
       ],
       "lean_anchors": [
         "Dao.Alignment.Bridges.Mechanistic.entangledSubstrateDilemmaSummary",
         "Dao.Alignment.Bridges.Mechanistic.loraRankOneBilinearPerturbation",
         "Dao.Alignment.Bridges.Mechanistic.mechanisticPrefixNeverCertifies",
-        "Dao.Alignment.Bridges.Mechanistic.projectedSignSplit",
-        "Dao.Alignment.Bridges.GenesisMechanismBridge.originAmplificationComplementarity",
-        "Dao.Alignment.Bridges.GenesisMechanismBridge.internalGenesisDoesNotReplaceExternalDissentPort"
+        "Dao.Alignment.Bridges.Mechanistic.projectedSignSplit"
       ],
       "pillar": "P1",
       "wall": "W1",

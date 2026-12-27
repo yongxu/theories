@@ -25,7 +25,7 @@ every finite list of such reports occurs, even after a fixed first success.
 
 namespace Dao.Alignment.Theory.ReceiverStream
 
-open SwitchCapacity (Rule State)
+open Dao.Alignment.Quarantined.SwitchCapacity (Rule State)
 
 def rule : Rule Bool where
   initial := false
