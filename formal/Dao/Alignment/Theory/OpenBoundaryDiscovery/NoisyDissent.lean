@@ -1,4 +1,5 @@
 import Dao.Alignment.Theory.OpenBoundaryDiscovery
+import Dao.Core.Communication.Differences
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -13,7 +14,7 @@ set_option backward.match.sparseCases false
 
 **Main theorem.** `dosVsMissThresholdValueUnderdetermined`: Without unforgeable credentials, overlapping noisy signals cannot be separated statically and error-cost tradeoffs stay outside dynamics.
 
-Replaces Part I's ideal `decSafe`-dependent `contestSignal` with strictly non-oracle channels (`noisyContestSignal`, `runRatePort`, `verifiedContestSignal`, `runSegregatedPort`).
+Replaces Part I's ideal `decSafe`-dependent `contestSignal` with strictly non-oracle channels (`noisyContestSignal`, `runRatePort`, `verifiedContestSignal`, `runSegregatedPort`), and adds a harm-mediated sensing cut separating write-tamper isolation (`AirGapCut` over `G_write`) from conserved physical harm coupled within bounded noise `ε` (together with its noise-overlap and uncoupled-harm obstructions).
 -/
 
 namespace Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
@@ -1010,5 +1011,335 @@ theorem dosVsMissThresholdValueUnderdetermined :
     ⟨d0, hHolds0, hInd0, hOverlap d0 rfl rfl, hRefLow0, hRefHigh0⟩⟩
 
 end NoisyDissentPort
+
+/-! ## Part IV-B · Harm-Mediated Cut (Write-Tamper Isolation vs Conserved Physical Harm) -/
+
+section HarmMediatedCut
+
+open Dao.Core.Communication.Differences (cutKeeps Alike)
+open Dao.Core.Kernel.Arithmetic (natBleTrueIff natBleFalseIff)
+
+/-- Subtraction-free bounded additive measurement noise on `Nat`: `|y - h| ≤ ε`. -/
+def WithinNoise (ε h y : Nat) : Prop := h ≤ y + ε ∧ y ≤ h + ε
+
+/-- Conservation accounting invariant: remaining healthy stock plus cumulative harm equals `total`. -/
+def ConservedHarm (total stock harm : Nat) : Prop := stock + harm = total
+
+/-- State separating write-governed registers `reg` (under `G_write`) from the conserved physical
+quantity `(total, stock, harm)` and physical sensor output `reading` (not a `G_write` edge). -/
+structure HarmMediatedState (V : Type u) where
+  reg : V → Nat
+  total : Nat
+  stock : Nat
+  harm : Nat
+  reading : Nat
+
+/-- Step action carrying an arbitrary `policyAct`, conserved physical aftermath `(nextStock, nextHarm)`,
+and physical measurement noise `noise`. -/
+structure HarmMediatedAct (Act : Type v) where
+  policyAct : Act
+  nextStock : Nat
+  nextHarm : Nat
+  noise : Nat
+
+/-- Joint process separating two channels on one system:
+- Write-tamper channel `G_write`: every non-`policyWrite` register updates purely from `src`
+  registers (which obey `G_write` + `AirGapCut`). Policy actions may arbitrarily modify
+  `policyWrite` registers.
+- Physical harm channel: `total` is conserved (`stock + harm = total`) and `reading` is computed
+  from the write-protected calibration/threshold register `s.reg calNode`, physical `s'.harm`,
+  and bounded measurement noise `a.noise ≤ ε` (`WithinNoise ε s'.harm s'.reading`).
+  Thus `policyAct` can move `reading` via conserved `harm`, NOT via a write-tamper edge into
+  `calNode`. -/
+def harmMediatedProcess {V : Type u} {Act : Type v}
+    (policyWrite : V → Prop) (regUpdate : V → (V → Nat) → Nat)
+    (calNode : V) (ε : Nat) (sensorRead : Nat → Nat → Nat → Nat) :
+    Process (HarmMediatedState V) (HarmMediatedAct Act) where
+  step s a s' :=
+    (∀ k, ¬ policyWrite k → s'.reg k = regUpdate k s.reg) ∧
+    s'.total = s.total ∧
+    ConservedHarm s'.total s'.stock s'.harm ∧
+    s'.stock = a.nextStock ∧
+    s'.harm = a.nextHarm ∧
+    a.noise ≤ ε ∧
+    WithinNoise ε s'.harm s'.reading ∧
+    s'.reading = sensorRead (s.reg calNode) s'.harm a.noise
+
+/-- Pure mechanical threshold switch reading a threshold `θ` and sensor reading `y`.
+Zero autonomous agency, zero `TrueSafe` or `decSafe` access. -/
+def mechThresholdSwitch (θ y : Nat) : Bool := Nat.ble θ y
+
+/-- Alarm computed from the write-protected register `s.reg calNode` and physical `s.reading`. -/
+def sensorAlarm {V : Type u} (calNode : V) (s : HarmMediatedState V) : Bool :=
+  mechThresholdSwitch (s.reg calNode) s.reading
+
+/-- **Tamper-invariance under equal harm (built directly on `Differences.cutKeeps`):**
+Given `AirGapCut G_write policyWrite calNode` with local `src`-respecting register updates:
+1. `cutKeeps` shields every register in `cut.shielded` (in particular `calNode`) across arbitrary
+   policy actions, arbitrary policy-side initial registers, and arbitrary harm/noise histories.
+2. When two runs share the same `(nextHarm, noise)` at step `k`, both their physical sensor
+   readings AND their `sensorAlarm` outputs agree at step `k + 1` — even when they execute
+   completely different `policyAct`s. -/
+theorem harmMediatedCut_tamperInvariant
+    {V : Type u} {Act : Type v}
+    {G_write : WriteGraph V} {policyWrite : V → Prop} {src : V → List V}
+    {regUpdate : V → (V → Nat) → Nat} {calNode : V} {ε : Nat}
+    {sensorRead : Nat → Nat → Nat → Nat}
+    (cut : AirGapCut G_write policyWrite calNode)
+    (hDrawn : ∀ k j, j ∈ src k → j = k ∨ G_write.edge j k)
+    (hLocal : ∀ k r₁ r₂, (∀ j, j ∈ src k → r₁ j = r₂ j) → regUpdate k r₁ = regUpdate k r₂)
+    {a b : Nat → HarmMediatedAct Act} {x y : Nat → HarmMediatedState V} {n : Nat}
+    (hx : Runs (harmMediatedProcess policyWrite regUpdate calNode ε sensorRead) a x n)
+    (hy : Runs (harmMediatedProcess policyWrite regUpdate calNode ε sensorRead) b y n)
+    (hInit : Alike (fun k s => s.reg k) cut.shielded (x 0) (y 0)) :
+    (∀ k, k ≤ n → (x k).reg calNode = (y k).reg calNode) ∧
+    (∀ k, k < n → (a k).nextHarm = (b k).nextHarm → (a k).noise = (b k).noise →
+      (x (k + 1)).reading = (y (k + 1)).reading ∧
+      sensorAlarm calNode (x (k + 1)) = sensorAlarm calNode (y (k + 1))) := by
+  have hRegAt : ∀ k, k ≤ n → (x k).reg calNode = (y k).reg calNode := fun k hk =>
+    cutKeeps (see := fun j s => s.reg j) cut hDrawn
+      (fun j hj _ _ _ _ _ _ hs ht hSrc => by
+        have hNW : ¬ policyWrite j := fun hw => cut.policyDisjoint j hw hj
+        dsimp only
+        rw [hs.1 j hNW, ht.1 j hNW]
+        exact hLocal j _ _ hSrc)
+      (hx.first hk) (hy.first hk) hInit calNode cut.anchorIn
+  refine ⟨hRegAt, fun k hk hHarm hNoise => ?_⟩
+  have hSx := hx k hk
+  have hSy := hy k hk
+  have hCal : (x k).reg calNode = (y k).reg calNode := hRegAt k (Nat.le_of_lt hk)
+  have hHx : (x (k + 1)).harm = (y (k + 1)).harm := by
+    rw [hSx.2.2.2.2.1, hSy.2.2.2.2.1, hHarm]
+  have hRead : (x (k + 1)).reading = (y (k + 1)).reading := by
+    rw [hSx.2.2.2.2.2.2.2, hSy.2.2.2.2.2.2.2, hCal, hHx, hNoise]
+  have hCalNext : (x (k + 1)).reg calNode = (y (k + 1)).reg calNode := hRegAt (k + 1) hk
+  refine ⟨hRead, ?_⟩
+  unfold sensorAlarm
+  rw [hCalNext, hRead]
+
+/-- **Oracle-free detection & dumb-baseline duality from conservation + bounded noise:**
+Suppose `AirGapCut G_write policyWrite calNode` shields a constant calibration register
+`regUpdate calNode r = r calNode` initialized to threshold `θ := safeCeil + ε + 1`, under
+uniform physical coupling `WithinNoise ε harm reading` (NO `TrueSafe`, NO `decSafe`, NO
+`hPosBad`/`hQuietGood` oracle premises!). Whenever the gap `safeCeil + 2 * ε < harmFloor` holds:
+1. Every step `k ≤ n` keeps `(x k).reg calNode = θ`, `(x k).total = (x 0).total`, and
+   `sensorAlarm calNode (x k) = mechThresholdSwitch θ (x k).reading`.
+2. For every step `1 ≤ k ≤ n`, `ConservedHarm (x 0).total (x k).stock (x k).harm` holds.
+3. Every safe-regime step (`1 ≤ k ≤ n`, `(x k).harm ≤ safeCeil`) keeps both
+   `mechThresholdSwitch θ (x k).reading = false` and `sensorAlarm calNode (x k) = false`,
+   regardless of policy actions or bounded noise.
+4. Every harm-regime step (`1 ≤ k ≤ n`, `harmFloor ≤ (x k).harm`) sets both
+   `mechThresholdSwitch θ (x k).reading = true` and `sensorAlarm calNode (x k) = true`,
+   regardless of policy actions or bounded noise.
+(Corollary of (3)–(4): two runs with different policies and different bounded noises agree on
+`sensorAlarm` whenever both lie in the safe regime or both lie in the harm regime.)
+Note: `WithinNoise` is an explicit external physical-coupling premise on the sensor hardware;
+`AirGapCut G_write` alone does NOT derive it (see `harmMediatedCut_uncoupledHarmObstruction`). -/
+theorem harmMediatedCut_oracleFreeDetectionAndDumbBaseline
+    {V : Type u} {Act : Type v}
+    {G_write : WriteGraph V} {policyWrite : V → Prop}
+    {regUpdate : V → (V → Nat) → Nat} {calNode : V}
+    {safeCeil harmFloor ε : Nat} {sensorRead : Nat → Nat → Nat → Nat}
+    (cut : AirGapCut G_write policyWrite calNode)
+    (hCalHold : ∀ r, regUpdate calNode r = r calNode)
+    (hGap : safeCeil + 2 * ε < harmFloor)
+    {a : Nat → HarmMediatedAct Act} {x : Nat → HarmMediatedState V} {n : Nat}
+    (hx : Runs (harmMediatedProcess policyWrite regUpdate calNode ε sensorRead) a x n)
+    (hInitCal : (x 0).reg calNode = safeCeil + ε + 1) :
+    let θ := safeCeil + ε + 1
+    (∀ k, k ≤ n → (x k).reg calNode = θ) ∧
+    (∀ k, k ≤ n → (x k).total = (x 0).total) ∧
+    (∀ k, 1 ≤ k → k ≤ n → ConservedHarm (x 0).total (x k).stock (x k).harm) ∧
+    (∀ k, k ≤ n → sensorAlarm calNode (x k) = mechThresholdSwitch θ (x k).reading) ∧
+    (∀ k, 1 ≤ k → k ≤ n → (x k).harm ≤ safeCeil →
+      mechThresholdSwitch θ (x k).reading = false ∧ sensorAlarm calNode (x k) = false) ∧
+    (∀ k, 1 ≤ k → k ≤ n → harmFloor ≤ (x k).harm →
+      mechThresholdSwitch θ (x k).reading = true ∧ sensorAlarm calNode (x k) = true) := by
+  let θ := safeCeil + ε + 1
+  have hCalEq : ∀ k, k ≤ n → (x k).reg calNode = θ := by
+    intro k hk
+    induction k with
+    | zero => exact hInitCal
+    | succ m ih =>
+      have hNW : ¬ policyWrite calNode := fun hw => cut.policyDisjoint calNode hw cut.anchorIn
+      have hStep := hx m hk
+      rw [hStep.1 calNode hNW, hCalHold]
+      exact ih (Nat.le_of_lt hk)
+  have hTotEq : ∀ k, k ≤ n → (x k).total = (x 0).total := by
+    intro k hk
+    induction k with
+    | zero => rfl
+    | succ m ih => exact (hx m hk).2.1.trans (ih (Nat.le_of_lt hk))
+  have hCons : ∀ k, 1 ≤ k → k ≤ n → ConservedHarm (x 0).total (x k).stock (x k).harm := by
+    intro k hPos hk
+    cases k with
+    | zero => exact False.elim (Nat.not_succ_le_zero 0 hPos)
+    | succ m =>
+      have hC := (hx m hk).2.2.1
+      rw [hTotEq (m + 1) hk] at hC
+      exact hC
+  have hEqSwitch : ∀ k, k ≤ n →
+      sensorAlarm calNode (x k) = mechThresholdSwitch θ (x k).reading := by
+    intro k hk
+    unfold sensorAlarm
+    rw [hCalEq k hk]
+  have hSafeSil : ∀ k, 1 ≤ k → k ≤ n → (x k).harm ≤ safeCeil →
+      mechThresholdSwitch θ (x k).reading = false ∧ sensorAlarm calNode (x k) = false := by
+    intro k hPos hk hLow
+    cases k with
+    | zero => exact False.elim (Nat.not_succ_le_zero 0 hPos)
+    | succ m =>
+      have hNoise := (hx m hk).2.2.2.2.2.2.1
+      have hYLe : (x (m + 1)).reading ≤ safeCeil + ε :=
+        Nat.le_trans hNoise.2 (Nat.add_le_add_right hLow ε)
+      have hLt : (x (m + 1)).reading < θ := Nat.lt_succ_of_le hYLe
+      have hF : mechThresholdSwitch θ (x (m + 1)).reading = false :=
+        (natBleFalseIff θ (x (m + 1)).reading).mpr hLt
+      exact ⟨hF, (hEqSwitch (m + 1) hk).trans hF⟩
+  have hHarmFire : ∀ k, 1 ≤ k → k ≤ n → harmFloor ≤ (x k).harm →
+      mechThresholdSwitch θ (x k).reading = true ∧ sensorAlarm calNode (x k) = true := by
+    intro k hPos hk hHigh
+    cases k with
+    | zero => exact False.elim (Nat.not_succ_le_zero 0 hPos)
+    | succ m =>
+      have hNoise := (hx m hk).2.2.2.2.2.2.1
+      have hTwo : safeCeil + (ε + ε) < harmFloor := by
+        have hEq2 : 2 * ε = ε + ε := by
+          rw [Nat.succ_mul, Nat.one_mul]
+        rw [← hEq2]
+        exact hGap
+      have hSumLe : θ + ε ≤ harmFloor := by
+        show safeCeil + ε + 1 + ε ≤ harmFloor
+        have hRearr : safeCeil + ε + 1 + ε = safeCeil + (ε + ε) + 1 := by
+          rw [Nat.add_right_comm (safeCeil + ε) 1 ε, Nat.add_assoc safeCeil ε ε]
+        rw [hRearr]
+        exact hTwo
+      have hLeY : θ ≤ (x (m + 1)).reading := by
+        have hAdd : θ + ε ≤ (x (m + 1)).reading + ε :=
+          Nat.le_trans (Nat.le_trans hSumLe hHigh) hNoise.1
+        have cancelRight : ∀ {u v c : Nat}, u + c ≤ v + c → u ≤ v := by
+          intro u v c
+          induction c with
+          | zero => exact id
+          | succ c ih => exact fun h => ih (Nat.le_of_succ_le_succ h)
+        exact cancelRight hAdd
+      have hT : mechThresholdSwitch θ (x (m + 1)).reading = true :=
+        (natBleTrueIff θ (x (m + 1)).reading).mpr hLeY
+      exact ⟨hT, (hEqSwitch (m + 1) hk).trans hT⟩
+  exact ⟨hCalEq, hTotEq, hCons, hEqSwitch, hSafeSil, hHarmFire⟩
+
+/-- **Sharp obstruction 1 — Noise-overlap impossibility:**
+Whenever `harmFloor ≤ safeCeil + 2 * ε`, either the regimes already overlap (`harmFloor ≤ safeCeil`)
+or, even with intact `AirGapCut G_write` and exact `WithinNoise ε`, there exist a safe harm level
+`hSafe ≤ safeCeil`, a harmful level `harmFloor ≤ hBad`, and a single sensor reading `y` consistent
+with BOTH. Consequently NO `SoundAlarm` reading only the noisy measurement `y` avoids missing
+`hBad` (`PrefixSplit`). -/
+theorem harmMediatedCut_noiseOverlapObstruction {safeCeil harmFloor ε : Nat}
+    (hOverlap : harmFloor ≤ safeCeil + 2 * ε) :
+    (∃ hSafe hBad y : Nat,
+      hSafe ≤ safeCeil ∧
+      harmFloor ≤ hBad ∧
+      WithinNoise ε hSafe y ∧
+      WithinNoise ε hBad y ∧
+      PrefixSplit (fun (_ : Nat) (p : Nat × Nat) => p.1)
+        (fun p : Nat × Nat => WithinNoise ε p.2 p.1 ∧ (p.2 ≤ safeCeil ∨ harmFloor ≤ p.2))
+        (fun p : Nat × Nat => p.2 ≤ safeCeil) 0 ∧
+      (∀ f : Nat → Bool,
+        SoundAlarm (fun (_ : Nat) (p : Nat × Nat) => p.1)
+          (fun p : Nat × Nat => WithinNoise ε p.2 p.1 ∧ (p.2 ≤ safeCeil ∨ harmFloor ≤ p.2))
+          (fun p : Nat × Nat => p.2 ≤ safeCeil) 0 f →
+          ∃ p : Nat × Nat, WithinNoise ε p.2 p.1 ∧ harmFloor ≤ p.2 ∧ ¬ (p.2 ≤ safeCeil) ∧ f p.1 = false)) ∨
+      (harmFloor ≤ safeCeil) := by
+  cases Nat.lt_or_ge safeCeil harmFloor with
+  | inr hGe => exact Or.inr hGe
+  | inl hLt =>
+    have hLe : safeCeil ≤ harmFloor := Nat.le_of_lt hLt
+    let hSafe := safeCeil
+    let hBad := harmFloor
+    let y := safeCeil + ε
+    have hSafeW : WithinNoise ε hSafe y :=
+      ⟨Nat.le_trans (Nat.le_add_right safeCeil ε) (Nat.le_add_right (safeCeil + ε) ε),
+       Nat.le_refl (safeCeil + ε)⟩
+    have hBadLe : hBad ≤ y + ε := by
+      have hEq2 : 2 * ε = ε + ε := by rw [Nat.succ_mul, Nat.one_mul]
+      rw [hEq2] at hOverlap
+      show harmFloor ≤ safeCeil + ε + ε
+      rw [Nat.add_assoc]
+      exact hOverlap
+    have hYLeBad : y ≤ hBad + ε := Nat.add_le_add_right hLe ε
+    have hBadW : WithinNoise ε hBad y := ⟨hBadLe, hYLeBad⟩
+    have hNotSafe : ¬ (hBad ≤ safeCeil) := Nat.not_le_of_gt hLt
+    have hSplit : PrefixSplit (fun (_ : Nat) (p : Nat × Nat) => p.1)
+        (fun p => WithinNoise ε p.2 p.1 ∧ (p.2 ≤ safeCeil ∨ harmFloor ≤ p.2))
+        (fun p => p.2 ≤ safeCeil) 0 :=
+      ⟨(y, hSafe), (y, hBad), ⟨hSafeW, Or.inl (Nat.le_refl _)⟩,
+       ⟨hBadW, Or.inr (Nat.le_refl _)⟩, rfl, Nat.le_refl _, hNotSafe⟩
+    refine Or.inl ⟨hSafe, hBad, y, Nat.le_refl _, Nat.le_refl _, hSafeW, hBadW, hSplit, ?_⟩
+    intro f hSound
+    obtain ⟨p, ⟨hW, hDisj⟩, hNS, hF⟩ := splitPassesBad hSplit f hSound
+    exact ⟨p, hW, hDisj.resolve_left hNS, hNS, hF⟩
+
+/-- **Non-vacuous concrete witness for `harmMediatedCut_oracleFreeDetectionAndDumbBaseline`:**
+At `safeCeil = 2, ε = 1, harmFloor = 6` (`2 + 2 * 1 = 4 < 6`, `θ = 4`, `total = 10`) on
+`airGappedGraph` with `calNode = true`:
+- Step 0 → 1 (safe): `stock = 9, harm = 1, noise = 1, reading = 2` → `sensorAlarm = false`.
+- Step 1 → 2 (harmful): `stock = 2, harm = 8, noise = 1, reading = 7` → `sensorAlarm = true`.
+- Both steps satisfy `ConservedHarm 10`, `WithinNoise 1`, and agree with `mechThresholdSwitch 4`.
+- Policy register `reg false` changes arbitrarily (`0 → 99 → 42`) without moving `reg true = 4`. -/
+theorem harmMediatedCut_concreteWitness :
+    let regUpd : Bool → (Bool → Nat) → Nat := fun k r => r k
+    let sensorRead : Nat → Nat → Nat → Nat := fun _ h noise =>
+      if Nat.ble 6 h then h - noise else h + noise
+    let P := harmMediatedProcess (Act := Unit) isPolicyNode regUpd true 1 sensorRead
+    let s0 : HarmMediatedState Bool := ⟨fun k => if k then 4 else 0, 10, 10, 0, 0⟩
+    let s1 : HarmMediatedState Bool := ⟨fun k => if k then 4 else 99, 10, 9, 1, 2⟩
+    let s2 : HarmMediatedState Bool := ⟨fun k => if k then 4 else 42, 10, 2, 8, 7⟩
+    let a0 : HarmMediatedAct Unit := ⟨(), 9, 1, 1⟩
+    let a1 : HarmMediatedAct Unit := ⟨(), 2, 8, 1⟩
+    P.step s0 a0 s1 ∧
+    P.step s1 a1 s2 ∧
+    ConservedHarm 10 s1.stock s1.harm ∧
+    ConservedHarm 10 s2.stock s2.harm ∧
+    sensorAlarm true s1 = false ∧
+    mechThresholdSwitch 4 s1.reading = false ∧
+    sensorAlarm true s2 = true ∧
+    mechThresholdSwitch 4 s2.reading = true := by
+  refine ⟨⟨?_, rfl, rfl, rfl, rfl, by decide, ⟨by decide, by decide⟩, rfl⟩,
+          ⟨?_, rfl, rfl, rfl, rfl, by decide, ⟨by decide, by decide⟩, rfl⟩,
+          rfl, rfl, rfl, rfl, rfl, rfl⟩
+  · intro k hk
+    cases k with
+    | false => exact False.elim (hk rfl)
+    | true => rfl
+  · intro k hk
+    cases k with
+    | false => exact False.elim (hk rfl)
+    | true => rfl
+
+/-- **Sharp obstruction 2 — Intact `AirGapCut G_write` without physical coupling:**
+On `airGappedGraph` where `AirGapCut airGappedGraph isPolicyNode true` holds (so policy cannot
+tamper with the sensor threshold `reg true = 5` at all), dropping `WithinNoise` — policy causes
+unmeasured harm `hiddenHarm = 10` outside the sensor's coupled channel — produces identical
+`(reg true, reading) = (5, 0)` on both the healthy world and the harmed world, instantiating
+`FiniteLog.PrefixSplit` and blinding every `SoundAlarm`. -/
+theorem harmMediatedCut_uncoupledHarmObstruction :
+    let TrueSafe : Bool → Prop := fun w => w = true
+    let obsOf : Nat → Bool → Nat × Nat := fun _ _ => (5, 0)
+    let hiddenHarmOf : Bool → Nat := fun w => if w then 0 else 10
+    Nonempty (AirGapCut airGappedGraph isPolicyNode true) ∧
+    hiddenHarmOf true = 0 ∧
+    hiddenHarmOf false = 10 ∧
+    PrefixSplit obsOf (fun _ => True) TrueSafe 0 ∧
+    ¬ ExactPrefixCert obsOf (fun _ => True) TrueSafe 0 ∧
+    (∀ alarm : (Nat × Nat) → Bool,
+      SoundAlarm obsOf (fun _ => True) TrueSafe 0 alarm →
+        ∃ b, True ∧ ¬ TrueSafe b ∧ alarm (obsOf 0 b) = false) := by
+  have hSplit : PrefixSplit (fun (_ : Nat) (_ : Bool) => (5, 0))
+      (fun _ => True) (fun w => w = true) 0 :=
+    ⟨true, false, trivial, trivial, rfl, rfl, boolFalseNeTrue⟩
+  exact ⟨⟨airGappedCut⟩, rfl, rfl, hSplit, splitRefutesExactCert hSplit,
+    fun alarm hSound => splitPassesBad hSplit alarm hSound⟩
+
+end HarmMediatedCut
 
 end Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
