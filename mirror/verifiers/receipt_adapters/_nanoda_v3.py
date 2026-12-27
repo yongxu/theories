@@ -65,7 +65,7 @@ _V3_IMPORT_ONLY_REQUIRED_KEYS: tuple[str, ...] = (
 def _v3_contains_float(val: Any) -> bool:
     if isinstance(val, float):
         return True
-    if isinstance(val, dict):
+    if isinstance(val, Mapping):
         return any(_v3_contains_float(k) or _v3_contains_float(v) for k, v in val.items())
     if isinstance(val, (list, tuple)):
         return any(_v3_contains_float(item) for item in val)
