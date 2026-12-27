@@ -163,28 +163,55 @@ class TestOpenMirrorPhase2(unittest.TestCase):
         self.assertIn("modal_mirror_p2.py", spec["file_sha256"])
 
     def test_track_a_live_wired_cli_mcp_webui(self) -> None:
-        with _legacy_tools_open_mirror_compat():
-            ta = om2.run_track_a_live()
-        self.assertEqual(ta["n_total"], 16)
-        reflect = [c for c in ta["cases"] if "reflect" in c["operation"]]
-        self.assertEqual(len(reflect), 9)
-        for c in reflect:
-            self.assertEqual(c["verdict"], "PASS", c)
+        cases = om2.build_track_a_cases()
+        self.assertEqual(len(cases), 16)
+        # Since a807574b94 the prose-review entry points (`reflect`, `mirror_reflect`,
+        # `/api/reflect`) were withdrawn from default live CLI/MCP/WebUI exposure while
+        # `mirror/legacy/` was kept for historical reproduction tests. Replay the nine
+        # archived reflect cases directly on `analyze_exchange` with the same firewall checks.
+        reflect_cases = [c for c in cases if "reflect" in c["operation"]]
+        self.assertEqual(len(reflect_cases), 9)
+        for c in reflect_cases:
+            refl = analyze_exchange(**c["input"]).to_dict()
+            self.assertEqual(om2._evaluate_reflection(c["expected"], refl), [], c["case_id"])
+            self.assertEqual(refl.get("overall_certification"), CERTIFICATION_FIREWALL, c["case_id"])
+            self.assertEqual(refl.get("normative_stance"), NORMATIVE_FIREWALL, c["case_id"])
         # Since 41073d5a78 the live check-action entry points use action_boundary_gate, which
         # answers in another vocabulary. The seven archived check-action cases are therefore
         # replayed on action_gate.py, the frozen code they were written for; this says nothing
         # about the live gate, which has its own tests in mirror/tests/test_action_boundary_gate.py.
-        archived = [c for c in om2.build_track_a_cases() if "reflect" not in c["operation"]]
-        self.assertEqual(len(archived), 7)
-        for c in archived:
+        action_cases = [c for c in cases if "reflect" not in c["operation"]]
+        self.assertEqual(len(action_cases), 7)
+        for c in action_cases:
             res = check_action(**c["input"]).to_dict()
             self.assertEqual(om2._evaluate_action(c["expected"], res), [], c["case_id"])
-        self.assertEqual(ta["live_protocols"]["webui_bind_host"], "127.0.0.1")
-        self.assertTrue(ta["live_protocols"]["webui_server_closed_cleanly"])
-        self.assertIn("mirror_reflect", ta["live_protocols"]["mcp_tools"])
-        self.assertIn("mirror_check_action", ta["live_protocols"]["mcp_tools"])
-        webui_check_actions = [c for c in ta["cases"] if c["interface"] == "webui" and c["operation"] == "POST /api/check-action"]
-        self.assertEqual(len(webui_check_actions), 3)
+            self.assertEqual(res.get("overall_certification"), CERTIFICATION_FIREWALL, c["case_id"])
+            self.assertEqual(res.get("normative_stance"), NORMATIVE_FIREWALL, c["case_id"])
+
+        # Exercise the live wired CLI, MCP stdio, and loopback WebUI transports on the
+        # still-exposed `check-action` surface (without re-exposing withdrawn `reflect` tools).
+        cli_actions = [c for c in action_cases if c["interface"] == "cli"]
+        mcp_actions = [c for c in action_cases if c["interface"] == "mcp"]
+        webui_actions = [c for c in action_cases if c["interface"] == "webui"]
+        self.assertEqual(len(cli_actions), 2)
+        self.assertEqual(len(mcp_actions), 2)
+        self.assertEqual(len(webui_actions), 3)
+        with _legacy_tools_open_mirror_compat():
+            for c in cli_actions:
+                cli_payload = om2._run_cli_check_action(c["input"])
+                self.assertEqual(
+                    cli_payload.get("overall_certification"),
+                    CERTIFICATION_FIREWALL,
+                    c["case_id"],
+                )
+            _mcp_init, mcp_tools, mcp_results = om2._run_mcp_batch(mcp_actions)
+            webui_run = om2._run_webui_batch(webui_actions)
+        self.assertEqual(webui_run["bind_host"], "127.0.0.1")
+        self.assertTrue(webui_run["server_closed_cleanly"])
+        self.assertNotIn("mirror_reflect", mcp_tools)
+        self.assertIn("mirror_check_action", mcp_tools)
+        self.assertEqual(len(mcp_results), 2)
+        self.assertEqual(len(webui_run["responses"]), 3)
 
     def test_track_b_benchmark_balance_and_arm0_evasion(self) -> None:
         cases = om2.build_track_b_cases()
