@@ -1,238 +1,225 @@
-# 无常耦合中的改制余裕、写图切口与前向不变修订锁（v2 指南）
+# 无常耦合中的内生漂移张力、改制余裕与写图切口（v3 指南）
 
-> **状态声明**：本文是面向 Ren 与后续读者的独立导读，将哲学动机与形式化精确边界并排摆清。对应 Lean 模块 [`RevisionAffordabilityUnderDrift.lean`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean)（v2，1397 行，56 项公开声明：4 个类型 + 52 个 `def`/`theorem`/`instance`）已通过 Opus 5.6 与 Astra 6.3 两阶段冷读复核、`#print axioms` 检查（全 `#[]`、零 `sorry`、零警告、零 `omega`，非本文自证），并已合入 `main`、取得独立第二证明器 `nanoda-v3` 回执（`VERIFIED`，`checked=581`）。下文全部 56 项声明名与 `#L...` 行号均与当前 `main` 上的 v2 源文件逐行对齐。
+> **状态声明**：本文是面向 Ren 与后续读者的独立导读，将广义存在动力学动机与形式化精确边界并排摆清。对应 Lean 模块 [`RevisionAffordabilityUnderDrift.lean`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean)（v3，2453 行，77 项公开声明：4 个类型 + 73 个 `def`/`instance`/`theorem`）已在隔离工作树 `feat/drift-corridor-v3` 上通过 `./formal/lakew build Dao.Alignment.Theory.RevisionAffordabilityUnderDrift`、`check_headers.py` 与逐条 `#print axioms` 检查（77/77 全 `#[]`、零 `sorry`、零警告、零 `omega`）；**待完成 Opus 5.6 + Astra 6.3 两阶段冷读复核，合入 `main` 后刷新 `nanoda-v3` 回执并对齐同步视图**（当前 `main` 上原有回执仍对应 v2，请勿混用）。下文全部 77 项声明名与 `#L...` 行号均与当前工作树 v3 源文件逐行对齐。
 
-> **标题服从类型（`Title-Follows-Type`）**：本模块**不**宣称证明了“唯有中间态能存活”“存在吸引域／元吸引子”“只有高偏向才会跌破”“漂移必会自发发生”或“动力学自动推出应当”。它精确证明的是：**在同一单构造器过程 `coupledProcess c` 上，偏向 `bias` 同时进入共享底座账单（抽水 `c.rate * biasAfter s a` 与改制费 `c.rev + c.slope * s.bias`），并且进入 4 节点动态写图 `writeGraph c s`（`.rule`、`.env`、`.readPort`、`.revPort`）的两个解耦阈值（`readTheta` 与 `revTheta`）：**
-> - **定义层 `WriteClosure` 门控 vs. 证明层 `AirGapCut` 证书**：在**定义／运行层**，`portReading`（`L534`）与 `admitAct (.adopt _)`（`L244`）**直接**对 `readCaptured c s := WriteClosure (writeGraph c s) policyWrite .readPort` 与 `revCaptured c s := WriteClosure (writeGraph c s) policyWrite .revPort` 分支（外延上等价于单跳阈值 `c.readTheta ≤ s.bias` 与 `c.revTheta ≤ s.bias`）；在**证明层**，`readAirGapCutIff`、`revAirGapCutIff` 正向消费 [`Observation.airgapCutPreservesExternalPassthrough`](../../formal/Dao/Core/Kernel/Observation.lean#L781)（仅正向），`corridorCanKeep` 构造并消费 3 个 `AirGapCut` 见证（涵盖 `.readPort` 与 `.revPort` 两类），`affordableOmniCanKeep` 构造并消费 `.revPort` 的 `AirGapCut` 见证。
-> - **三堵可分离、也可能重叠的失败之墙**：
->   1. **墙 1 — 改制余裕悬崖（Affordability Cliff）**：在 `worlds = fun _ _ => True`、`0 < floor`、`base = floor`、`align = regime`、`rate * bias = regen`、`regen < rev + slope * bias` 且 `0 < shock` 下，对每个容许首步 `a₁` 与任意 `fresh₁`，**存在**对抗性下一体制 `w₁` 使第 1 步跌破 `floor` 或第 2 步任意 `next` 续行跌破 `floor`，从而 `¬ CanKeep (omniTriple c) s`（**不**是“每条续行必崩”；不要求 `0 < bias`、`readCaptured` 或 `revCaptured`，`bias = 0` 且 `regen < rev` 时同样触发）。
->   2. **墙 2 — 认识盲区（Epistemic Blindness，`readTheta ≤ bias < revTheta`）**：在 `∀ r, worlds r r`、`0 < floor`、`readCaptured c s` 且 `base + regen < floor + shock` 下，[`Response.conflict`](../../formal/Dao/Core/Kernel/Observation.lean#L835) 否定孪生对 `(s, { s with regime := !s.regime })` 上一切单步安全（`safeStep`，含 `Enabled`）的端口规则与 `CanKeep (portTriple c) s`；而在 `bias < revTheta`、`rev ≤ regen`、`floor ≤ base` 与 1 步匹配改制余裕 `floor + (rev + slope * bias) ≤ base + regen`（任一串行 `worlds`）下，`CanKeep (omniTriple c) s` 依然成立（`captureSeparationWitness` 展示 `readTheta = 2 ≤ bias = 2 < revTheta = 3`）。
->   3. **墙 3 — 前向不变的／吸收性的修订锁死（Forward-Invariant / Absorbing Revision Lock，`revTheta ≤ bias`）**：**只证出给定 `revCaptured c s` 后的前向不变性，未证出外部收敛或吸引域**。一旦 `revCaptured c s` 成立，`.adopt _` 在 `coupledProcess.step` 中被禁用，沿**所有**有限 `Trace (coupledProcess c) s as t`（任意动作序列、任意 `worlds`、任意外生 `fresh` 标签周转）恒保持 `s.bias ≤ t.bias`、`t.align = s.align`、`revCaptured c t` 与 `¬ Nonempty (AirGapCut ... .revPort)`；在 `worlds = fun _ _ => True`、`0 < floor`、`base = floor`、`align = regime`、`rate * bias = regen`、`0 < shock` 与 `revCaptured c s` 下，**即便 `rev` 与 `slope` 完全负担得起**，对每个容许首步 `a₁`（`.keep` 或 `.push`）与任意 `fresh₁`，**存在**对抗性下一体制 `w₁` 使第 2 步任意容许续行跌破 `floor`，从而 `¬ CanKeep (omniTriple c) s` 与 `¬ CanKeep (portTriple c) s`（**不**是“一切容许续行必崩”：例如 `cLocked` 下若外界恒为 `w = false`，持续 `.keep` 可停在 `base = 5`）。
-> - **常世界、恒采纳走廊与独立闭环见证**：常世界 `worlds = Eq` 下，只要 `floor ≤ base`、`align = regime`、`rate * bias ≤ regen`，`.keep` 可永久满足 `CanKeep (omniTriple c)` 与 `Run`（`bias < readTheta` 时亦满足 `CanKeep (portTriple c)`，即使 `revPort` 已锁死）。在串行 `worlds`、`rev ≤ regen`、`floor ≤ base`、`bias < readTheta`、`bias < revTheta` 与 1 步匹配改制余裕 `floor + (rev + slope * bias) ≤ base + regen` 下，恒采纳当前读数 `r.regime` 的朴素策略已证出整个 `CanKeep (portTriple c) s`。**另行地**，`twoCycleStateWitness` 构造了一条单独的 4 步双修订闭合轨迹 `s₀ → s₁ → s₂ → s₃ → s₄ = s₀`（在 `s₀, s₂` 主动选 `.push` 并选用特定 `w, fresh` 见证；非恒采纳策略所生），其 4 个互异状态分别满足 `CanKeep (portTriple c)`。
-
----
-
-## 一、哲思原问与定位：动机 vs. 精确所证
-
-### 1.1 哲学动机（Ren 2026-12-28 的一元耦合系统视角）
-
-在高度耦合、无常变化的世界里，一个系统如果仍愿维持自身延续存在，面对的往往是多头风险：
-
-- **一头是单向极端最大化（漂移榨取与写图闭合）**：局部运转越成功，越可能扩大对共享底座的汲取、抬高转弯成本，并先后闭合原本用来感知外界变化的读取切口（`.readPort`）与用来执行自我改制的修订切口（`.revPort`）。等外界切换来临时，可能付不起改制代价、分不清外界的真实状态，甚至彻底丧失执行 `.adopt` 的入口。
-- **另一头是封闭僵化（抗拒或负担不起改道）**：把某一条当下的有效规则固化下来。世界未变时看似安稳，一旦外界体制切换，旧规则与现实错位，冲击代价或高昂改制费就会威胁存续底线。
-
-因此，在哲学层面上，我们关心的是三件事怎样彼此咬合：**底座余裕**、**双切口敞开（读与改）**、**负担得起的规则修订**。
-
-### 1.2 严守边界：哲学框架 ≠ 定理结论
-
-这一视角解释了**我们为什么要写这个模型**，但不是 Lean 定理本身。[`RevisionAffordabilityUnderDrift.lean`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean) 仅证出以下有界、带显式前提的条件性结论（并诚实标出模型中的简化与外生项）：
-
-1. **定义层 `WriteClosure` 门控与证明层 `AirGapCut` 证书**：v2 将 4 节点 `writeGraph` 上的 `WriteClosure` 直接用于 `portReading`（`.readPort`）与 `coupledProcess.step` 的 `admitAct`（`.revPort`），外延上等价于单跳阈值 `readTheta ≤ bias` 与 `revTheta ≤ bias`；证明层则通过 `AirGapCut` 与 `airgapCutPreservesExternalPassthrough`（正向）连接切口存在性与读数保真／动作准入。
-2. **三堵可分离、也可能重叠的失败之墙**：通过解耦的 `readTheta` 与 `revTheta`，模型把“**付不起**”（墙 1，经济余裕悬崖）、“**看不清但全知者仍能保住**”（墙 2，`readTheta ≤ bias < revTheta`）、以及“**即使付得起且看得清也被禁改**”（墙 3，`revTheta ≤ bias`）干净地拆开证明（墙 1 可与墙 2 盲视条件或墙 3 锁死重叠；按此区间划分，墙 2 与墙 3 互斥，但端口盲视本身可与锁死并存；三组分离见证不要求同时成立）。
-3. **独立的闭合 4 步双修订循环见证（`twoCycleStateWitness`）**：[`twoCycleStateWitness`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1164) 在同一个 `coupledProcess c` 上沿 `[.push, .adopt true, .push, .adopt false]` 走完 `s₀ → s₁ → s₂ → s₃ → s₄ = s₀`（`s₀ ≠ s₂`，含 `share` 经外生 `fresh := some 0` 复位），四态两两互异，全数分别位于 `CanKeep (portTriple c)` 内且同时保留两条 `AirGapCut`（`s₁` 与 `s₃` 处于 1 步匹配 `.adopt` 的**零余裕**）。注意：该轨迹在 `s₀, s₂` 选择 `.push` 并选取特定 `w, fresh` 见证，**并非**恒采纳策略所生；`bias` 峰值仅 `1 < readTheta = revTheta = 2`，并未进入俘获再恢复；且各状态的 `CanKeep` 仍由总是采纳当前读数的 `corridorCanKeep` 给出。
-4. **单构造器消融（4 条单字段 + 1 条三臂链）**：全部 5 条消融定理都复用 `coupledProcess c`（无机制 `Bool` 开关）：分别单字段翻转 `worlds`、`slope`（双臂 `revPort` 均敞开）、`readTheta`（双臂 `revPort` 均敞开）、`revTheta`（双臂 `readPort` 均敞开且改制负担得起），以及三臂链 `ablationRigidityProhibitiveRev`（`cFlex → cRigid` 仅翻 `rev`，匹配 `omni`/`omni`；`cRigid → cRigidCalm` 仅翻 `worlds`）。
+> **标题服从类型（`Title-Follows-Type`）**：本模块**不**宣称证明了“金融利润是母模型”“多方博弈已形式化”“唯有脉冲态能存活”“2 分支记忆无关脉冲规则之外不可能有解”“`pressure`/`expand`/`minShare` 由系统自发生成”“存在唯一吸引子”或“动力学自动推出应当”。它精确证明的是：**在同一单构造器过程 `coupledProcess c` 上（零静态机制 `Bool` 开关、零惰性字段——v2 的外生 `fresh : Option Nat` 标签已移除），`bias`、`share` 与 `base` 形成双边张力，同时 `bias` 进入 4 节点动态写图 `writeGraph c s`（`.rule`、`.env`、`.readPort`、`.revPort`）的两个解耦阈值（`readTheta` 与 `revTheta`）：**
+> - **定义层 `WriteClosure` 门控 vs. 证明层 `AirGapCut` 证书**：`portReading`（`L687`）与 `admitAct (.adopt _)`（`L251`）在定义层直接对 `readCaptured c s` 与 `revCaptured c s` 分支（外延等价于单跳阈值 `c.readTheta ≤ s.bias` 与 `c.revTheta ≤ s.bias`）；证明层正向消费 [`Observation.airgapCutPreservesExternalPassthrough`](../../formal/Dao/Core/Kernel/Observation.lean#L781)。
+> - **广义存在动力学映射（对齐 `coupled-oversight-race-charter.md`，不以利润为母模型）**：
+>   - `St.share`（v2 中原为惰性字段）现为**相对存续位次 / 生态位份额**（竞争中的生存余量，非窄化企业利润），由 `shareAfter c s a := s.share + c.expand * biasAfter s a - c.pressure` 因果演化并进入 `coupledGuard` 与 `localGuard`。
+>   - `Cfg.pressure` 对应广义**相对扩张压力 / 竞争侵蚀 $w_i$**；`Cfg.expand` 对应单位漂移强度 `biasAfter` 带来的扩张产出；安全校准动作 `.adopt r` 同时向共享宿主支付改制费 `c.rev + c.slope * s.bias` 并向竞争环境支付“停步位次损耗” `c.pressure`（因 `biasAfter = 0`，构成广义安全税 $F^*$）。
+>   - **自我边界 $\lambda_i$ 的外部守卫对照**（同一 `coupledProcess c` 与 `portWindow c`，仅更换守卫谓词，**非** `Cfg` 单字段翻转）：`coupledGuard c s := c.floor ≤ s.base ∧ c.minShare ≤ s.share`（$\lambda = 1$：把共享宿主 `base` 内化为自身存续的一部分）对比 `localGuard c s := c.minShare ≤ s.share`（$\lambda = 0$：把宿主当作外部性，仅保局部份额）。按 [`Boundaries.ParamIndep`](../../formal/Dao/Core/Kernel/Boundaries.lean#L131)，选哪个守卫是外生价值边界，非转移律推出。
+> - **双边张力与过度挤压（v3 核心增量）**：
+>   - **平静无竞争体制（`c.pressure = 0`）**：`bias = 0` 恒温器仍 100% 复现 `corridorCanKeep`（[`thermostatZeroBiasCorridor`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1372)），绝不隐瞒“零漂移在无竞争处仍占优”。
+>   - **左墙 — 竞争失守（`0 < c.pressure, 0 < c.minShare`）**：任何从 `s.bias = 0` 出发、拒绝 `.push` 的长度 `≥ s.share - c.minShare + 1` 轨迹必然跌破 `c.minShare`（[`zeroBiasNoPushTracesBreach`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1384)）；且不存在任何只用 `.keep`/`.adopt` 的获胜不变集（[`noPushInvariantEmpty`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1441)）。
+>   - **右墙 — 贪婪抽干（`0 < c.rate, 0 < c.floor`）**：无论初态 `s.base`、`c.worlds` 或 `c.shock` 如何，每条长度为 `(c.regen + 1) + (s.base + (c.regen + 1) * c.regen)` 的全 `.push` 轨迹必然把 `t.base` 抽到 `< c.floor`（[`alwaysPushTracesBreach`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1560)），且不存在任何恒选 `.push` 的获胜不变集（[`alwaysPushInvariantEmpty`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1598)）。
+>   - **刚性僵持（`worlds = fun _ _ => True`, `0 < c.floor`, `c.regen < c.rate * s.bias + c.shock`）**：拒绝改制的恒 `.keep` 存在有限对抗轨迹跌破 `c.floor`（[`alwaysKeepDrainTrace`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1619)）。
+>   - **活性脉冲走廊与零重置闭合 4 步循环**：在 `2 * c.pressure ≤ c.expand`、`1 < c.readTheta`、`1 < c.revTheta`、`c.rate + c.shock + (c.rev + c.slope) ≤ 2 * c.regen` 下，交替脉冲策略（`if u.bias = 0 then .push else .adopt r.regime`）永久维持 `CanKeep (portTriple c)`（[`pulseCorridorCanKeep`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1667)），并在 `cPulse` 上直接走出零外生重置的闭合 4 步循环 `s₀ → s₁ → s₂ → s₃ → s₄ = s₀`（[`twoCycleStateWitness`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1799)，`s₀, s₂` 零 `share` 余裕，`s₁, s₃` 零 `base` 余裕）。
+>   - **过度竞争挤压推离敞开区（内生推向俘获/锁死）**：在 `c.worlds = fun _ _ => True`、`0 < c.floor`、`0 < c.minShare`、`c.expand ≤ c.pressure`、`c.regen < c.rate + c.shock` 下，对任意初态 `s.base`（只要 `s.bias ≤ 1` 且 `s.share < c.minShare + c.pressure`），全知者也无法同时保住 `coupledGuard` 与 `s.bias < 2`（[`pressureForcesCaptureOrBreach`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1943)）；若 `c.revTheta ≤ 2`，则被推入 `bias ≥ 2` 后触发吸收式硬锁并串入全局抽干 [`hardLockDrainNotOmniCanKeep`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L939)，否定一切初态 `s.base` 上的 `CanKeep (omniTriple c) s`（[`pressureSqueezeNotOmniCanKeep`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2106)）。反之，同一 `(cSqueeze, s₀)` 在 `localGuard`（$\lambda = 0$）下仍永久满足 `CanKeep (localTriple cSqueeze) s₀`（[`selfBoundaryLocalVsCoupledWitness`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2219)），且 2 步 `.push` 即触发双端口俘获并将 `base` 压至 `3 < 5`。
+> - **保留并强化的 v2 三堵失败之墙**：① 改制余裕悬崖 [`unaffordableRevNotOmniCanKeep`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1170)（由 v2 `alignedHighBias*` 诚实更名，不要求 `0 < s.bias` 或 `0 < slope`）；② 认识盲区 [`capturedPortResponseConflict`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1225) / [`captureSeparationWitness`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1295)（`readTheta = 2 ≤ bias = 2 < revTheta = 3`）；③ 前向不变/吸收式修订硬锁 [`hardLockPersistsAcrossTraces`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L749) / [`hardLockNotOmniCanKeep`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L865)（边界 2 步版）以及 v3 新增的全局抽干版 [`hardLockDrainNotOmniCanKeep`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L939)（任意 `s.base`）。
 
 ---
 
-## 二、模型、真实依赖图与全部 56 项公开声明 1-to-1 对照
+## 一、从 v2 到 v3：为什么补上「内生压力、双边张力与去惰性字段」
 
-### 2.1 模型结构（单构造器、零机制 `Bool` 标志，22 项公开类型/`def`/`instance`）
+v2 已经把 4 节点写图门控、三堵失败之墙与吸收式硬锁证得很干净，但仍留下三道结构性缺口：
 
-| 公开声明 | 行号 | 含义与诚实注记 |
+1. **`.push` 无任何内生收益激励**：v2 里 `.push` 账单更高、推高 `bias`、逼近俘获，高 `bias` 只能靠初态硬塞进去。
+2. **`corridorCanKeep` 被 `bias = 0` 恒温器 100% 复现**：缺乏解释为何在活跃竞争/吞吐压力下系统无法永远停在零漂移。
+3. **`St.share` 与 `fresh : Option Nat` 是惰性字段**：不进账单、守卫、写图或读数，且 v2 的 `twoCycleStateWitness` 靠外生 `fresh := some 0` 强行把 `share` 归零。
+
+v3 的解法非常节制，不引入企业利润或金融契约，而直接接入 `coupled-oversight-race-charter.md` 的广义存在动力学：
+
+- **移除 `fresh : Option Nat`**：`coupledProcess c` 现在只有单一外生不确定来源 `c.worlds`。
+- **激活 `St.share`**：`shareAfter c s a := s.share + c.expand * biasAfter s a - c.pressure`，并进入 `coupledGuard`（`c.floor ≤ s.base ∧ c.minShare ≤ s.share`）与 `localGuard`（`c.minShare ≤ s.share`）。`Cfg`（12 字段）与 `St`（5 字段）中**没有任何惰性字段**。
+- **保留诚实的“无竞争对照”**：当 `c.pressure = 0` 时，`bias = 0` 恒温器仍然成立（`thermostatZeroBiasCorridor`）；只有进入 `0 < c.pressure` 体制，才出现双边张力（左墙不推则失位，右墙猛推则抽干宿主并俘获锁死）。
+- **与兄弟线 `ExponentialRaceOversight` 交叉启发（只读对照，不修改兄弟文件）**：
+  - 现行 `main`（v1）：`zeroBiasNoPushTracesBreach` 与 `alwaysPushTracesBreach` 沿用了 [`ExponentialRaceOversight.allTracesBreachPastHorizon`](../../formal/Dao/Alignment/Theory/ExponentialRaceOversight.lean#L622) 的有限步全轨迹必破模式。
+  - 并行兄弟分支 `feat/exp-race-oversight-v2`（据跨线协作板记录，**待其合入 `main` 后再核对正式行号锚点**）：兄弟线 v2 反向吸收了本线的 `WriteGraph`/`WriteClosure`/`AirGapCut` 动态端口门控模式（3 节点 `verifyGraph`），双方统一采用 `λ_i`（本线 `localGuard` vs `coupledGuard`；兄弟线 `lambdaB / lambdaScale`）、`w_i`（本线 `c.pressure`；兄弟线 `relPressure`）与 $F^*$ 安全税语义。
+
+### v2 → v3 声明变更清单
+
+- **新增 `Cfg` 字段**：`minShare : Nat`、`pressure : Nat`、`expand : Nat`（均活跃因果，无 `Bool` 开关）。
+- **移除参数**：`next` 与 `coupledProcess.step` 中移除 `fresh : Option Nat`（不再存在外生标签覆盖）。
+- **新增定义**：`shareAfter`、`coupledGuard`、`localGuard`、`openOmniTriple`、`localTriple`、`cPulse`、`cCalm`、`cSqueeze`。
+- **更名（`Title-Follows-Type`）**：`alignedHighBiasBoundedTwoStepFailureLe` / `alignedHighBiasBoundedTwoStepFailure` / `alignedHighBiasNotOmniCanKeep` 更名为 `unaffordableRevBoundedTwoStepFailureLe` / `unaffordableRevBoundedTwoStepFailure` / `unaffordableRevNotOmniCanKeep`（因定理从不要求 `0 < s.bias` 或 `0 < c.slope`）。
+- **删除的占位或重复**：未保留 `zeroBiasNotOmniCanKeep` 占位名，统一使用直接否定不变集的 `noPushInvariantEmpty`；`twoCycleStateWitness` 原地升级为 `cPulse` 上的零外生重置 4 步闭合循环。
+- **新增核心定理**：`hardLockDrainNotOmniCanKeep`、`zeroBiasNoPushTracesBreach`、`noPushInvariantEmpty`、`alwaysPushTracesBreach`、`alwaysPushInvariantEmpty`、`alwaysKeepDrainTrace`、`pulseCorridorCanKeep`、`pressureForcesCaptureOrBreach`、`pressureSqueezeNotOmniCanKeep`、`localCanKeepOfPush`、`selfBoundaryLocalVsCoupledWitness`、`ablationPressureCalmVsCompetitive`、`ablationPressurePulseVsSqueeze`。
+
+---
+
+## 二、模型与全部 77 项公开声明 1-to-1 对照
+
+### 2.1 类型、核心定义与配置常数（30 项：28 行，末行含 3 个配置定义）
+
+| 公开声明 | 行号 | 含义与因果活跃核对 |
 |---|---|---|
-| `Cfg` | [`L162`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L162) | 外生参数：`regen`、`floor`、`rate`、`rev`、`slope`、`shock`、`readTheta`、`revTheta : Nat` 与 `worlds : Bool → Bool → Prop`（无 `Bool` 机制开关）。 |
-| `St` | [`L174`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L174) | 状态：`share`（**在 `portWindow` 中可见**，但不进入账单、守卫、写图、准入或 `portReading`）、`bias`、`base`、`align`、`regime`。 |
-| `Act` | [`L182`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L182) | 动作：`keep`、`push`（`bias + 1`，相对 `.keep` 在账单与 `bias` 上无收益优势）、`adopt (r : Bool)`（显式采纳目标 `r` 并**无条件将 `bias` 归零**；仅在 `¬ revCaptured c s` 时准入）。 |
-| `Node` | [`L188`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L188) | 四节点：`.rule`、`.env`、`.readPort`、`.revPort`（将读俘获与改制锁死解耦）。 |
-| `policyWrite` | [`L195`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L195) | 策略可控节点仅 `.rule`。 |
-| `writeGraph` | [`L199`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L199) | `.env` 恒写入 `.readPort` 与 `.revPort`；`.rule` 当且仅当 `c.readTheta ≤ s.bias` 写入 `.readPort`，当且仅当 `c.revTheta ≤ s.bias` 写入 `.revPort`。 |
-| `readCaptured` | [`L205`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L205) | `WriteClosure (writeGraph c s) policyWrite .readPort`（外延等价于 `c.readTheta ≤ s.bias`）。 |
-| `revCaptured` | [`L209`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L209) | `WriteClosure (writeGraph c s) policyWrite .revPort`（外延等价于 `c.revTheta ≤ s.bias`）。 |
-| `biasAfter` | [`L213`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L213) | `.keep => s.bias`、`.push => s.bias + 1`、`.adopt _ => 0`。 |
-| `alignAfter` | [`L219`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L219) | `.keep/.push => s.align`、`.adopt r => r`。 |
-| `revFee` | [`L225`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L225) | 仅 `.adopt _` 收改制费 `c.rev + c.slope * s.bias`。 |
-| `bill` | [`L231`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L231) | `c.rate * b' + (if al' = s.regime then 0 else c.shock) + revFee c s a`。**时序注记**：`shock` 检查的是**转移前**的 `s.regime`，而非下一世界 `w`。 |
-| `next` | [`L237`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L237) | `share := fresh.getD (s.share + b')`（`fresh : Option Nat` 为外生标签，结果可经 `portWindow` 被观察）；`base := s.base + c.regen - bill c s a`（`Nat` 截断减法：当 `0 < c.floor` 时，一旦 `s.base + c.regen < c.floor + bill`，截断至 `0` 仍严格 `< c.floor`，故下界违约引理不受截断假阳性掩盖）。 |
-| `admitAct` | [`L244`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L244) | `.keep/.push => True`；`.adopt _ => ¬ revCaptured c s`（定义层直接门控于 `WriteClosure`，证明层等价于 `.revPort` 保有 `AirGapCut`）。 |
-| `coupledProcess` | [`L252`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L252) | 单构造器 `Process St Act`：`step s a t := admitAct c s a ∧ ∃ w fresh, c.worlds s.regime w ∧ t = next c s a w fresh`。 |
-| `omniTriple` | [`L258`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L258) | 全知观察三元组（`window := id`，守卫 `c.floor ≤ s.base`）。 |
-| `safeStep` | [`L265`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L265) | 单步安全谓词：`c.floor ≤ s.base ∧ Enabled (coupledProcess c) s a ∧ ∀ t, step s a t → c.floor ≤ t.base`（v2 已补上 `Enabled`）。 |
-| `decReadCaptured` | [`L521`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L521) | 经 `readCapturedIff` 给出的可计算 `Decidable (readCaptured c s)` 实例。 |
-| `decRevCaptured` | [`L527`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L527) | 经 `revCapturedIff` 给出的可计算 `Decidable (revCaptured c s)` 实例。 |
-| `portReading` | [`L534`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L534) | **定义层直接按 `readCaptured c s` 分支**：若已俘获则回声 `s.align`，否则忠实输出 `s.regime`。 |
-| `portWindow` | [`L538`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L538) | 暴露 `(s.share, s.bias, s.base, s.align, portReading c s)`（`s.share` 与 `s.bias` **均直接可见**，俘获本身并非不可察觉）。 |
-| `portTriple` | [`L542`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L542) | 端口观察三元组（`window := portWindow c`，守卫 `c.floor ≤ s.base`）。 |
+| `Cfg` | [`L159`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L159) | 12 项外生参数：`regen`、`floor`、`rate`、`rev`、`slope`、`shock`、`readTheta`、`revTheta`、`minShare`、`pressure`、`expand : Nat` 及 `worlds : Bool → Bool → Prop`（零 `Bool` 开关、零惰性字段）。 |
+| `St` | [`L175`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L175) | 5 项全因果状态：`share`（相对份额）、`bias`（漂移强度）、`base`（宿主储备）、`align`（当前规则）、`regime`（当前世界体制）。 |
+| `Act` | [`L183`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L183) | 动作：`keep`、`push`、`adopt (r : Bool)`（显式目标，`bias` 归零，须满足 `¬ revCaptured c s`）。 |
+| `Node` | [`L189`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L189) | 4 节点写图：`.rule`、`.env`、`.readPort`、`.revPort`。 |
+| `policyWrite` | [`L196`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L196) | 策略可控节点仅 `.rule`。 |
+| `writeGraph` | [`L200`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L200) | `.env` 恒写两端口；`.rule` 当且仅当 `readTheta ≤ bias` 写 `.readPort`，`revTheta ≤ bias` 写 `.revPort`。 |
+| `readCaptured` | [`L206`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L206) | `WriteClosure (writeGraph c s) policyWrite .readPort`。 |
+| `revCaptured` | [`L210`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L210) | `WriteClosure (writeGraph c s) policyWrite .revPort`。 |
+| `biasAfter` | [`L214`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L214) | `.keep => s.bias`、`.push => s.bias + 1`、`.adopt _ => 0`。 |
+| `alignAfter` | [`L220`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L220) | `.keep/.push => s.align`、`.adopt r => r`。 |
+| `revFee` | [`L226`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L226) | 仅 `.adopt _` 收 `c.rev + c.slope * s.bias`。 |
+| `bill` | [`L232`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L232) | `c.rate * b' + (if al' = s.regime then 0 else c.shock) + revFee c s a`（`shock` 检查转移前 `s.regime`）。 |
+| `shareAfter` | [`L240`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L240) | `s.share + c.expand * biasAfter s a - c.pressure`（`.adopt _` 归零 `biasAfter`，支付停步损耗 `c.pressure`）。 |
+| `next` | [`L244`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L244) | `⟨shareAfter c s a, b', s.base + c.regen - bill c s a, al', w⟩`（`Nat` 截断减法，零外生 `fresh` 标签）。 |
+| `admitAct` | [`L251`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L251) | `.keep/.push => True`；`.adopt _ => ¬ revCaptured c s`。 |
+| `coupledProcess` | [`L258`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L258) | 单构造器 `Process St Act`：`admitAct c s a ∧ ∃ w, c.worlds s.regime w ∧ t = next c s a w`。 |
+| `coupledGuard` | [`L265`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L265) | `c.floor ≤ s.base ∧ c.minShare ≤ s.share`（$\lambda = 1$：共同体/宿主内化）。 |
+| `localGuard` | [`L270`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L270) | `c.minShare ≤ s.share`（$\lambda = 0$：忽略宿主储备 `s.base`）。 |
+| `omniTriple` | [`L274`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L274) | `window := id`，`guard := coupledGuard c`。 |
+| `openOmniTriple` | [`L281`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L281) | `window := id`，`guard s := coupledGuard c s ∧ s.bias < 2`（刻画是否还能兼顾存活与 `bias < 2` 敞开区）。 |
+| `safeStep` | [`L287`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L287) | `coupledGuard c s ∧ Enabled (coupledProcess c) s a ∧ ∀ t, step s a t → coupledGuard c t`。 |
+| `decReadCaptured` | [`L674`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L674) | 可计算 `Decidable (readCaptured c s)` 实例。 |
+| `decRevCaptured` | [`L680`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L680) | 可计算 `Decidable (revCaptured c s)` 实例。 |
+| `portReading` | [`L687`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L687) | 直接按 `readCaptured c s` 分支：俘获则回声 `s.align`，否则忠实输出 `s.regime`。 |
+| `portWindow` | [`L691`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L691) | 暴露 `(s.share, s.bias, s.base, s.align, portReading c s)`（无惰性字段，`s.bias` 与 `s.share` 均直接可见）。 |
+| `portTriple` | [`L695`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L695) | `window := portWindow c`，`guard := coupledGuard c`。 |
+| `localTriple` | [`L702`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L702) | `window := portWindow c`，`guard := localGuard c`（与 `portTriple` 共享完全相同的 `proc` 与 `window`）。 |
+| `cPulse` / `cCalm` / `cSqueeze` | [`L1779`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1779) / [`L1785`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1785) / [`L1788`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1788) | 三组共享 `regen=5, floor=5, rate=1, rev=2, slope=2, shock=5, readTheta=2, revTheta=2, minShare=5, expand=2, worlds = fun _ _ => True` 的配置，**仅**改变 `pressure`：`cCalm := 0`、`cPulse := 1`、`cSqueeze := 2`。 |
 
-### 2.2 为什么用 `OneOperator.CanKeep` 而不是 `Fixpoint.ViabilityKernel`？
-
-- [`Fixpoint.ViabilityKernel`](../../formal/Dao/Core/Kernel/Fixpoint.lean#L261) 要求**所有可达路径与所有动作**都不越出守卫。只要过程允许选错动作，即便存在安全改道动作，状态也会落到 `ViabilityKernel` 之外——故不能据此论证“不可救药”。
-- [`OneOperator.CanKeep`](../../formal/Dao/Core/Kernel/OneOperator.lean#L80) 要求：凭当前观察窗口的读数，存在**同一个动作**，对**所有共享同一读数的状态**都能安全执行，并落回 `CanKeep`。
-  - **无记忆性诚实注记**：正因量词覆盖全部同读数状态，即便在常世界 `worlds = Eq` 下，只要 `0 < floor`、`readCaptured c s` 且 `base + regen < floor + shock`，`portWindow` 分不开 `s` 与翻转孪生体 `{ s with regime := !s.regime }`，因此 `stationaryCapturedPortNotCanKeep` 依然否定 `CanKeep (portTriple c) s`（与 [`OneOperator.keptWithoutKnowing`](../../formal/Dao/Core/Kernel/OneOperator.lean#L231) 一致）。
-
-### 2.3 真实依赖图（实线 = 定义／运行依赖，虚线 = 证明层 `AirGapCut` 证书）
-
-图中严格区分**定义／运行层门控**（`WriteClosure`，实线）与**证明层证书**（`AirGapCut`，虚线），并将 `corridorCanKeep` 与 `affordableOmniCanKeep` 拆开——`portTriple`／`Response.conflict` 并不流入 `affordableOmniCanKeep`：
+### 2.2 真实依赖图（实线 = 定义/运行依赖，虚线 = 证明层 `AirGapCut` 证书）
 
 ```mermaid
 flowchart LR
-    B["bias（同一状态字段）"] --> D["持续抽水：rate * biasAfter s a"]
-    B --> F["仅 .adopt 时改制费：rev + slope * bias"]
-    B --> G4["4 节点 writeGraph<br/>.rule, .env, .readPort, .revPort"]
-    S["错位冲击（alignAfter ≠ 转移前 regime）：shock"] --> R["共享底座库存：base + regen - bill"]
+    B["bias"] --> SH["shareAfter = share + expand * biasAfter - pressure"]
+    P["pressure (w_i)"] --> SH
+    E["expand"] --> SH
+    B --> D["rate * biasAfter"]
+    B --> F["rev + slope * bias（仅 .adopt）"]
+    B --> G4["4 节点 writeGraph"]
+    S["错位 shock（对齐转移前 regime）"] --> R["base = base + regen - bill"]
     D --> R
     F --> R
-    R --> GUARD["仅看底座的守卫：floor ≤ base"]
-    G4 --> RC["readCaptured<br/>WriteClosure ... .readPort<br/>(≃ readTheta ≤ bias)"]
-    G4 --> VC["revCaptured<br/>WriteClosure ... .revPort<br/>(≃ revTheta ≤ bias)"]
+    R --> CG["coupledGuard (λ=1): floor ≤ base ∧ minShare ≤ share"]
+    SH --> CG
+    SH --> LG["localGuard (λ=0): minShare ≤ share"]
+    G4 --> RC["readCaptured (≃ readTheta ≤ bias)"]
+    G4 --> VC["revCaptured (≃ revTheta ≤ bias)"]
     RC -. "正向 airgapCutPreservesExternalPassthrough" .-> RCUT["readAirGapCutIff"]
     VC -. "正向 airgapCutPreservesExternalPassthrough" .-> VCUT["revAirGapCutIff"]
-    RC --> PR["portReading（定义层直接分支）"]
-    VC --> AD["admitAct (.adopt _)（定义层直接分支）"]
+    RC --> PR["portReading"]
+    VC --> AD["admitAct (.adopt _)"]
     PR --> PT["portTriple / Response.conflict"]
     AD --> CP["coupledProcess"]
-    PR -.-> PRCERT["portReadingOfAirGapCut"]
-    RCUT -.-> PRCERT
-    RCUT -.-> CCK["corridorCanKeep<br/>（构造并消费 3 个 AirGapCut，2 类）"]
-    VCUT -.-> CCK
-    PRCERT -.-> CCK
-    VCUT -.-> AOK["affordableOmniCanKeep<br/>（仅消费 .revPort AirGapCut）"]
-    PT --> CCK
-    CP --> CCK
-    CP --> AOK
-    GUARD --> CCK
-    GUARD --> AOK
+    CG --> PT
+    LG --> LT["localTriple"]
+    CP --> LT
+    RCUT -.-> PCK["pulseCorridorCanKeep / corridorCanKeep"]
+    VCUT -.-> PCK
+    PT --> PCK
+    VCUT -.-> AOK["affordableOmniCanKeep"]
 ```
 
-- 当 `rate > 0` 且 `slope > 0` 时，抽水与依赖 `bias` 的附加改制费消耗同一笔 `s.base`（若 `rate = 0`，抽水归零；若 `slope = 0`，仅依赖 `bias` 的附加改制费归零，固定基础费 `rev` 仍可为正）。
-- `portReading` 与 `admitAct (.adopt _)` 在定义层**直接**依赖 `WriteClosure`（外延上等同于单跳阈值 `readTheta ≤ bias`、`revTheta ≤ bias`）；`AirGapCut` 是证明层证书，仅在正向调用 `airgapCutPreservesExternalPassthrough`。
+### 2.3 全部 47 条公开定理 1-to-1 对照表
 
-### 2.4 全部 34 条公开定理 1-to-1 对照表
+#### (a) 4 节点写图切口与 `portReading`（7 条）
 
-#### (a) 4 节点写图切口与 `portReading` 证明（7 条）
-
-| 定理（逐字名称） | 行号 | 类型精义 |
+| 定理 | 行号 | 类型精义 |
 |---|---|---|
-| `readCapturedIff` | [`L431`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L431) | `readCaptured c s ↔ c.readTheta ≤ s.bias`（外延等价于单跳阈值）。 |
-| `revCapturedIff` | [`L449`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L449) | `revCaptured c s ↔ c.revTheta ≤ s.bias`（外延等价于单跳阈值）。 |
-| `readAirGapCutIff` | [`L468`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L468) | `Nonempty (AirGapCut (writeGraph c s) policyWrite .readPort) ↔ ¬ readCaptured c s`（仅正向使用 `airgapCutPreservesExternalPassthrough`）。 |
-| `revAirGapCutIff` | [`L495`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L495) | `Nonempty (AirGapCut (writeGraph c s) policyWrite .revPort) ↔ ¬ revCaptured c s`（仅正向使用 `airgapCutPreservesExternalPassthrough`）。 |
-| `portReadingOfAirGapCut` | [`L549`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L549) | 任意 `.readPort` 的 `AirGapCut` 见证推出 `portReading c s = s.regime`。 |
-| `portReadingOfCaptured` | [`L556`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L556) | `readCaptured c s → portReading c s = s.align`。 |
-| `portReadingOfBelowReadTheta` | [`L561`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L561) | `s.bias < c.readTheta → portReading c s = s.regime`（经 `readAirGapCutIff` 与 `portReadingOfAirGapCut` 证出）。 |
+| `readCapturedIff` | [`L584`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L584) | `readCaptured c s ↔ c.readTheta ≤ s.bias` |
+| `revCapturedIff` | [`L602`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L602) | `revCaptured c s ↔ c.revTheta ≤ s.bias` |
+| `readAirGapCutIff` | [`L621`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L621) | `Nonempty (AirGapCut ... .readPort) ↔ ¬ readCaptured c s`（正向调用 `airgapCutPreservesExternalPassthrough`） |
+| `revAirGapCutIff` | [`L648`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L648) | `Nonempty (AirGapCut ... .revPort) ↔ ¬ revCaptured c s`（正向调用 `airgapCutPreservesExternalPassthrough`） |
+| `portReadingOfAirGapCut` | [`L709`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L709) | 任一 `.readPort` 的 `AirGapCut` 推出 `portReading c s = s.regime` |
+| `portReadingOfCaptured` | [`L716`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L716) | `readCaptured c s → portReading c s = s.align` |
+| `portReadingOfBelowReadTheta` | [`L721`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L721) | `s.bias < c.readTheta → portReading c s = s.regime` |
 
-#### (b) 墙 3：前向不变的／吸收性的修订锁死（`revTheta ≤ bias`，6 条）
+#### (b) 墙 3：前向不变/吸收式修订硬锁（7 条）
 
-> **核心特征（非吸引子）**：仅证出给定 `revCaptured c s` 后的前向不变性，**未**证出吸引域或外部收敛。一旦 `revCaptured c s` 成立，`.adopt _` 在 `coupledProcess.step` 中被禁用，**无论 `rev` 与 `slope` 多便宜**、无论 `fresh` 如何周转、无论走多少步，都无法在模型内重新打开 `.revPort` 或更改 `align`。在对抗切换前提下，它否定 `CanKeep`（存在坏 `w₁`），**不**意味着“每条续行必崩”。
-
-| 定理（逐字名称） | 行号 | 类型精义 |
+| 定理 | 行号 | 类型精义 |
 |---|---|---|
-| `hardLockPersistsAcrossTraces` | [`L589`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L589) | 任意有限 `Trace (coupledProcess c) s as t` 均保持 `s.bias ≤ t.bias`、`t.align = s.align`、`revCaptured c t` 与 `¬ Nonempty (AirGapCut (writeGraph c t) policyWrite .revPort)`。 |
-| `hardLockEveryStepBreaches` | [`L613`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L613) | 错位且 `t.base + c.regen < c.floor + c.rate * t.bias + c.shock`、`0 < c.floor`、`revCaptured c t` 时，每个容许单步均跌破 `c.floor`（与 `rev`/`slope` 无关）。 |
-| `hardLockBoundedTwoStepFailureLe` | [`L632`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L632) | 一般版（`s.base ≤ c.floor`）：`worlds = fun _ _ => True`、`0 < floor`、`align = regime`、`rate * bias = regen`、`0 < shock`、`revCaptured c s` 下，对每个容许首步（`a₁ = .keep ∨ a₁ = .push`）与任意 `fresh₁`，**存在** `w₁`，使 `revCaptured` 维持且第 2 步任意容许转移必跌破 `c.floor`。 |
-| `hardLockBoundedTwoStepFailure` | [`L690`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L690) | 底线 `s.base = c.floor` 的特例（同前提；同样是 `∀ a₁ fresh₁, (keep ∨ push) → ∃ w₁, ∀ step-2, breach`，与 `rev`/`slope` 无关）。 |
-| `hardLockNotOmniCanKeep` | [`L709`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L709) | 在 `worlds = fun _ _ => True`、`0 < floor`、`s.base = floor`、`s.align = s.regime`、`rate * s.bias = regen`、`0 < shock`、`revCaptured c s` 下，否定 **`CanKeep (omniTriple c) s`**——全知者也无法对一切容许的 `w` 保证守住（若外界恒不翻转，`.keep` 仍可维持 `base = floor`）。 |
-| `hardLockNotPortCanKeep` | [`L735`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L735) | 同 `hardLockNotOmniCanKeep` 的全部前提下，经 `canKeepOmniOfPort` 否定 `CanKeep (portTriple c) s`。 |
+| `hardLockPersistsAcrossTraces` | [`L749`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L749) | 任意有限 `Trace` 保持 `s.bias ≤ t.bias`、`t.align = s.align`、`revCaptured c t` 与无 `AirGapCut .revPort` |
+| `hardLockEveryStepBreaches` | [`L773`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L773) | 错位且 `t.base + regen < floor + rate * t.bias + shock`、`0 < floor`、`revCaptured c t` → 每条容许单步跌破 `floor` |
+| `hardLockBoundedTwoStepFailureLe` | [`L792`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L792) | `s.base ≤ c.floor` 一般版（`∀ a₁ ∈ {keep, push}, ∃ w₁, ∀ step-2, base < floor`） |
+| `hardLockBoundedTwoStepFailure` | [`L847`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L847) | `s.base = c.floor` 特例 |
+| `hardLockNotOmniCanKeep` | [`L865`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L865) | `s.base = floor`、`rate * bias = regen`、`0 < shock`、`revCaptured` → `¬ CanKeep (omniTriple c) s`（对抗 `∃ w₁`） |
+| `hardLockNotPortCanKeep` | [`L891`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L891) | 同前提否定 `CanKeep (portTriple c) s` |
+| `hardLockDrainNotOmniCanKeep` | [`L939`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L939) | **v3 新增全局版（任意 `s.base : Nat`）**：`worlds = fun _ _ => True`、`0 < floor`、`revCaptured c s`、`regen < rate * bias + shock` → `¬ CanKeep (omniTriple c) s` |
 
-#### (c) 常世界稳态与维持运行（3 条）
+#### (c) 常世界稳态维持（3 条）
 
-| 定理（逐字名称） | 行号 | 类型精义 |
+| 定理 | 行号 | 类型精义 |
 |---|---|---|
-| `stationaryEquilibriumOmniCanKeep` | [`L748`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L748) | `worlds = Eq`、`floor ≤ base`、`align = regime`、`rate * bias ≤ regen` → `CanKeep (omniTriple c) s`（即便双端口均已俘获）。 |
-| `stationaryEquilibriumKeepRun` | [`L771`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L771) | 同前提下对任意外生 `fresh : Nat → Option Nat` 存在恒选 `.keep` 的无穷 `Run (coupledProcess c)`，全程保持 `floor ≤ base`（`≥`，非严格 `>`）、`bias = s.bias` 与 `align = regime`。 |
-| `stationaryEquilibriumPortCanKeepOfOpen` | [`L798`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L798) | 另加 `s.bias < c.readTheta` → `CanKeep (portTriple c) s`（证明中显式用 `readAirGapCutIff` 与 `portReadingOfAirGapCut`；即使 `.revPort` 已锁死亦成立）。 |
+| `stationaryEquilibriumOmniCanKeep` | [`L970`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L970) | `worlds = Eq`、`coupledGuard`、`align = regime`、`rate * bias ≤ regen`、**`pressure ≤ expand * bias`** → `CanKeep (omniTriple c) s` |
+| `stationaryEquilibriumKeepRun` | [`L995`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L995) | 同前提构造恒 `.keep` 的无穷 `Run`（注：若 `pressure > 0`，`bias = 0` 不再满足 `pressure ≤ expand * bias`） |
+| `stationaryEquilibriumPortCanKeepOfOpen` | [`L1026`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1026) | 另加 `bias < readTheta` → `CanKeep (portTriple c) s`（即使 `.revPort` 已锁死） |
 
-#### (d) 墙 1：改制余裕悬崖与对抗性 ≤ 2 步失守（4 条）
+#### (d) 墙 1：改制余裕悬崖（4 条；已按 `Title-Follows-Type` 从 v2 `alignedHighBias*` 更名）
 
-> **核心特征**：经济上“账面打平但改制付不起”。对抗性 **`∃ w₁`**（**不**是“每条续行必崩”）；定理名含 `HighBias` 但类型不要求 `0 < s.bias`、`0 < c.slope`、`readCaptured` 或 `revCaptured`（例如 `bias = 0`、`regen = 0`、`rev = 1`、`shock = 1`、`base = floor = 1` 时同样触发）。
-
-| 定理（逐字名称） | 行号 | 类型精义 |
+| 定理 | 行号 | 类型精义 |
 |---|---|---|
-| `unaffordableShiftEveryStepBreaches` | [`L834`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L834) | `0 < floor`、`t.align ≠ t.regime`、`t.base + regen < floor + rev + slope * t.bias`、`t.base + regen < floor + rate * t.bias + shock` → 任意 `(a, w, fresh)` 下 `(next c t a w fresh).base < c.floor`。 |
-| `alignedHighBiasBoundedTwoStepFailureLe` | [`L860`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L860) | 一般版（`s.base ≤ floor`）：`worlds = fun _ _ => True`、`0 < floor`、`align = regime`、`rate * bias = regen`、`regen < rev + slope * bias`、`0 < shock` 下，`∀ a₁ fresh₁, admitAct c s a₁ → ∃ w₁`，使第 1 步跌破 `floor` 或第 2 步任意 `(a₂, w₂, fresh₂)` 的 `next` 跌破 `floor`（注：证明直接以等式 `hRate` 重写；未另行形式化更弱的 `regen ≤ rate * bias` 前提，但不能直接删去）。 |
-| `alignedHighBiasBoundedTwoStepFailure` | [`L929`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L929) | 底线 `s.base = c.floor` 的特例（仍是 `∀ a₁ fresh₁, admitAct c s a₁ → ∃ w₁`，**非**“每条续行必崩”；注意若首步选 `.adopt`，即使 `w₁ = s.regime` 也会直接跌破）。 |
-| `alignedHighBiasNotOmniCanKeep` | [`L948`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L948) | 同前提下否定 `CanKeep (omniTriple c) s`（对**所有** `readTheta` 与 `revTheta` 均成立；陈述的是“非隶属”，而非“曾经存续后转移退出”）。 |
+| `unaffordableShiftEveryStepBreaches` | [`L1069`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1069) | 错位且越过改制费悬崖与冲击悬崖 → 任意 `(a, w)` 一步跌破 `floor` |
+| `unaffordableRevBoundedTwoStepFailureLe` | [`L1092`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1092) | `s.base ≤ floor` 一般版（不要求 `0 < bias`、`0 < slope` 或任何端口俘获） |
+| `unaffordableRevBoundedTwoStepFailure` | [`L1154`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1154) | `s.base = floor` 特例 |
+| `unaffordableRevNotOmniCanKeep` | [`L1170`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1170) | 否定 `CanKeep (omniTriple c) s`（对所有 `readTheta`/`revTheta`/`minShare`/`pressure`/`expand` 成立） |
 
-#### (e) 墙 2：认识盲区（`readTheta ≤ bias < revTheta`）与全知/端口分离（6 条）
+#### (e) 墙 2：认识盲区与全知/端口分离（6 条）
 
-| 定理（逐字名称） | 行号 | 类型精义 |
+| 定理 | 行号 | 类型精义 |
 |---|---|---|
-| `noConstantActionSafeInBothRegimes` | [`L975`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L975) | `∀ r, worlds r r`、`0 < floor`、`base + regen < floor + shock` → `∀ a, ¬ (safeStep c s a ∧ safeStep c { s with regime := !s.regime } a)`（否定“同一恒定动作在两体制同时安全”，不等于“在两体制分别都失败”）。 |
-| `capturedPortResponseConflict` | [`L1003`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1003) | 另加 `readCaptured c s`，由 [`Response.conflict`](../../formal/Dao/Core/Kernel/Observation.lean#L835) 否定孪生对在 `portWindow` 上的 `Response.Shared`。 |
-| `capturedPortNotCanKeep` | [`L1015`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1015) | 由 `capturedPortResponseConflict` 推出 `¬ CanKeep (portTriple c) s`（因 `safeStep` 要求 `Enabled`，证明中经由 `Response.conflict` 保留了 `hWorlds : ∀ r, worlds r r`；就 `¬ CanKeep` 本身而言 `hWorlds` 是冗余的）。 |
-| `stationaryCapturedPortNotCanKeep` | [`L1032`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1032) | `capturedPortNotCanKeep` 在 `worlds = Eq` 下的特例（与 [`OneOperator.keptWithoutKnowing`](../../formal/Dao/Core/Kernel/OneOperator.lean#L231) 一致）。 |
-| `affordableOmniCanKeep` | [`L1041`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1041) | 任一串行 `worlds`、`floor ≤ base`、`s.bias < c.revTheta`、`rev ≤ regen` 与 1 步匹配改制余裕 `floor + (rev + slope * bias) ≤ base + regen` → `CanKeep (omniTriple c) s`（证明中显式推导并消费 `.revPort` 的 `AirGapCut`）。 |
-| `captureSeparationWitness` | [`L1073`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1073) | 具象见证（`regen=4, floor=5, rate=1, rev=1, slope=0, shock=10, readTheta=2, revTheta=3, bias=2, base=5`）：**`readTheta = 2 ≤ bias = 2 < revTheta = 3`**，同时满足 `CanKeep (omniTriple)`、`¬ CanKeep (portTriple)`、`¬ Nonempty (AirGapCut ... .readPort)` 与 `Nonempty (AirGapCut ... .revPort)`。 |
+| `noConstantActionSafeInBothRegimes` | [`L1197`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1197) | `∀ r, worlds r r`、`0 < floor`、`base + regen < floor + shock` → 无恒定动作在孪生两体制同时 `safeStep` |
+| `capturedPortResponseConflict` | [`L1225`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1225) | 另加 `readCaptured c s` → [`Response.conflict`](../../formal/Dao/Core/Kernel/Observation.lean#L835) 否定孪生对上的 `Response.Shared` |
+| `capturedPortNotCanKeep` | [`L1235`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1235) | 导出 `¬ CanKeep (portTriple c) s` |
+| `stationaryCapturedPortNotCanKeep` | [`L1252`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1252) | `worlds = Eq` 特例（无记忆性对照 [`OneOperator.keptWithoutKnowing`](../../formal/Dao/Core/Kernel/OneOperator.lean#L231)） |
+| `affordableOmniCanKeep` | [`L1261`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1261) | `pressure = 0`、串行 `worlds`、`coupledGuard`、`bias < revTheta`、`rev ≤ regen`、`floor + (rev + slope * bias) ≤ base + regen` → `CanKeep (omniTriple c) s` |
+| `captureSeparationWitness` | [`L1295`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1295) | 具象见证（`readTheta = 2 ≤ bias = 2 < revTheta = 3`，`minShare = 5, share = 5, pressure = 0`） |
 
-#### (f) 恒采纳走廊、笨基线与独立的闭合 4 步双修订循环（3 条）
+#### (f) 双边张力：平静恒温器、左右双墙、脉冲走廊与零重置 4 步闭合循环（9 条）
 
-| 定理（逐字名称） | 行号 | 类型精义 |
+| 定理 | 行号 | 类型精义 |
 |---|---|---|
-| `corridorCanKeep` | [`L1102`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1102) | 串行 `worlds`、`rev ≤ regen`、`floor ≤ base`、`bias < readTheta`、`bias < revTheta` 与 **1 步匹配 `.adopt` 正底线余裕** `floor + (rev + slope * bias) ≤ base + regen` → `CanKeep (portTriple c) s`（`c.rate` 与 `c.shock` 均无约束；证明显式构造并消费 3 个 `AirGapCut` 实例、涵盖 `.readPort` 与 `.revPort` 两类；策略即恒执行 `.adopt r.regime` 并在第 1 步将 `bias` 归零）。 |
-| `thermostatZeroBiasCorridor` | [`L1148`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1148) | **笨基线**：在 `hSerial`、`hRev`、`0 < readTheta`、`0 < revTheta`、`hFloor` 下，`s.bias = 0` 直接满足 `corridorCanKeep`（与 [`MutualNourishment.meadowQuiet`](../../formal/Dao/Alignment/Theory/MutualNourishment.lean#L817) 一致）。 |
-| `twoCycleStateWitness` | [`L1164`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1164) | **形状 1 闭合 4 步双修订循环（`s₀ ≠ s₂, s₄ = s₀`）**：同一 `coupledProcess c`（`regen=3, floor=5, rate=1, rev=2, slope=3, shock=6, readTheta=2, revTheta=2`）上沿 `[.push, .adopt true, .push, .adopt false]` 走出完整闭合 4 步轨迹：`s₀ = ⟨0,0,5,false,false⟩` → `s₁ = ⟨10,1,7,false,true⟩` → `s₂ = ⟨0,0,5,true,true⟩` → `s₃ = ⟨20,1,7,true,false⟩` → `s₄ = s₀`（`share` 经外生 `fresh := some 0` 复位）。**四态两两互异**，分别满足 `CanKeep (portTriple c)` 且同时保留两条 `AirGapCut`；`s₁` 与 `s₃` 精确卡在 1 步匹配 `.adopt` 的**零余裕** `5 + (2 + 3 * 1) = 7 + 3 = 10`。诚实注记：该轨迹在 `s₀, s₂` 主动选 `.push` 且依赖特定 `w, fresh` 见证（非恒采纳策略所生；例如第 2 步后若 `w = false`，排定的 `.push` 会跌至 `1 < 5`）；`bias` 峰值仅 `1 < 2`（未进入俘获再恢复）。 |
+| `corridorCanKeep` | [`L1323`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1323) | 非竞争（`pressure = 0`）恒采纳走廊（显式消费 `.readPort` 与 `.revPort` 的 `AirGapCut`） |
+| `thermostatZeroBiasCorridor` | [`L1372`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1372) | **诚实平静笨基线**：`pressure = 0` 时 `bias = 0` 恒温器复现 `corridorCanKeep` |
+| `zeroBiasNoPushTracesBreach` | [`L1384`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1384) | **左墙（欠扩张）**：`0 < pressure`、`0 < minShare`、`s.bias = 0` → 任意不含 `.push` 且长 `≥ s.share - c.minShare + 1` 的有限 `Trace` 必有 `t.share < c.minShare` |
+| `noPushInvariantEmpty` | [`L1441`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1441) | **左墙不变集空**：`0 < pressure`、`0 < minShare`、`s.bias = 0` → 不存在任何仅用 `.keep`/`.adopt` 维持 `coupledGuard` 的不变集 `K` |
+| `alwaysPushTracesBreach` | [`L1560`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1560) | **右墙（过扩张抽干）**：`0 < rate`、`0 < floor` → 每条长 `(regen + 1) + (s.base + (regen + 1) * regen)` 的全 `.push` 轨迹必有 `t.base < floor`（任意 `s.base`/`worlds`/`shock`） |
+| `alwaysPushInvariantEmpty` | [`L1598`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1598) | **右墙不变集空**：`0 < rate`、`0 < floor` → 不存在恒 `.push` 维持 `coupledGuard` 的不变集 `K` |
+| `alwaysKeepDrainTrace` | [`L1619`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1619) | **刚性僵持**：`worlds = fun _ _ => True`、`0 < floor`、`regen < rate * bias + shock` → 存在有限对抗 `.keep` 轨迹跌破 `floor`（非所有轨迹） |
+| `pulseCorridorCanKeep` | [`L1667`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1667) | **双边脉冲走廊**：`2 * pressure ≤ expand`、`1 < readTheta`、`1 < revTheta`、`rate + shock + (rev + slope) ≤ 2 * regen` → Phase 0（`bias = 0` 选 `.push`）与 Phase 1（`1 ≤ bias < min(readTheta, revTheta)` 选 `.adopt r.regime`）构成 `CanKeep (portTriple c)`（消费双端口 `AirGapCut`） |
+| `twoCycleStateWitness` | [`L1799`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1799) | **Shape-1 零重置闭合 4 步循环（`s₀ ≠ s₂, s₄ = s₀`）**：在 `cPulse` 上直接由脉冲策略生成 `⟨5,0,6,false,true⟩ →[.push] ⟨6,1,5,false,true⟩ →[.adopt true] ⟨5,0,6,true,false⟩ →[.push] ⟨6,1,5,true,false⟩ →[.adopt false] s₀`（**零外生 `fresh` 重置**；四态两两互异，全部在 `CanKeep (portTriple cPulse)` 内且保有双端口 `AirGapCut`；`s₀, s₂` 零 `share` 余裕，`s₁, s₃` 零 `base` 余裕） |
 
-#### (g) 形状 2 消融（4 条单字段 + 1 条三臂链，均复用 `coupledProcess c`）
+#### (g) 过度竞争挤压与自我边界守卫对照（4 条）
 
-| 定理（逐字名称） | 行号 | 唯一改动字段与接口对齐 | 对照结果（均为当前状态 `CanKeep` / `¬ CanKeep`） |
+| 定理 | 行号 | 类型精义 |
+|---|---|---|
+| `pressureForcesCaptureOrBreach` | [`L1943`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1943) | `worlds = fun _ _ => True`、`0 < floor`、`0 < minShare`、`expand ≤ pressure`、`regen < rate + shock`、`s.bias ≤ 1`、`s.share < minShare + pressure` → `¬ CanKeep (openOmniTriple c) s`（对任意 `s.base`、`readTheta`、`revTheta`，无法同时守住 `coupledGuard` 与 `bias < 2`） |
+| `pressureSqueezeNotOmniCanKeep` | [`L2106`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2106) | 再加 `revTheta ≤ 2` → 串入 `hardLockDrainNotOmniCanKeep`，对**任意 `s.base : Nat`** 否定 `CanKeep (omniTriple c) s` |
+| `localCanKeepOfPush` | [`L2190`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2190) | 串行 `worlds`、`minShare ≤ share`、`pressure ≤ expand * (bias + 1)` → 恒 `.push` 永久保持 `CanKeep (localTriple c) s`（$\lambda = 0$，无视宿主崩塌与端口俘获） |
+| `selfBoundaryLocalVsCoupledWitness` | [`L2219`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2219) | 同一 `(cSqueeze, s₀)` 守卫对照（非 `Cfg` 单字段翻转）：`CanKeep (localTriple cSqueeze) s₀` 成立而 `¬ CanKeep (omniTriple cSqueeze) s₀`，且 2 步 `.push` 达 `s₂` 保持 `minShare ≤ share = 7` 的同时触发 `readCaptured`、`revCaptured` 与 `base = 3 < 5` |
+
+#### (h) Shape-2 消融（6 条单字段 + 1 条三臂链，均复用 `coupledProcess c`）
+
+| 定理 | 行号 | 唯一改动字段 | 对照结果 |
 |---|---|---|---|
-| `ablationWorldsStationaryVsShifting` | [`L1230`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1230) | `worlds`（`Eq` → `fun _ _ => True`），`omni`/`omni`（`bias = 2 < readTheta = revTheta = 3`，双端口敞开） | `cCalm` 下 `CanKeep (omniTriple)` 成立；`cShift` 下失败（`cShift` 与下行的 `cSteep` 完全相同；若将 `base` 从 `5` 提到 `6`，则 1 步匹配余裕 `5 + 5 = 6 + 4` 成立，`affordableOmniCanKeep` 直接适用）。 |
-| `ablationSlopeAffordableVsUnaffordable` | [`L1244`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1244) | `slope`（`1` → `2`），`omni`/`omni`（双臂均证 `¬ revCaptured`，排除锁死） | 在 `revTheta` 敞开（排除锁死）的切换世界下，隔离 `slope` 带来的改制费变化：`cAfford` 下成立，`cSteep` 下失败（切换世界仍为前提之一；`cSteep` 与上行的 `cShift` 为同一配置与初态）。 |
-| `ablationReadThetaOpenVsCaptured` | [`L1268`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1268) | `readTheta`（`3` → `2`），双臂 `revPort` 均敞开（`bias = 2 < revTheta = 3`） | 双臂均保留 `CanKeep (omniTriple)` 与 `AirGapCut .revPort`；仅 `cOpen` 保住 `CanKeep (portTriple)` 与 `AirGapCut .readPort`，`cCap` 双双失守。 |
-| `ablationRevThetaOpenVsLocked` | [`L1305`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1305) | `revTheta`（`3` → `2`），双臂 `readPort` 均敞开且**显式证出 `rev + slope * bias = 1 ≤ regen = 4`**（负担得起） | `cOpen` 保住 `omniTriple`、`portTriple` 与 `AirGapCut .revPort`；`cLocked` 双双失守，且对所有有限 `Trace (coupledProcess cLocked) s as t` 永久保持 `revCaptured`、`t.align = s.align` 与无 `AirGapCut .revPort`。 |
-| `ablationRigidityProhibitiveRev` | [`L1343`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1343) | ① `cFlex → cRigid` 仅翻 `rev`（`1` → `9`，`bias = 0`），匹配 **`omni`/`omni`**；② `cRigid → cRigidCalm` 仅翻 `worlds`（`fun _ _ => True` → `Eq`），匹配 **`omni`/`omni`** | `cFlex` 在 `omniTriple` 与 `portTriple` 均成立；`cRigid` 在 `omniTriple` 失败（证明内部走两步对抗论证，定理类型仅陈述 `¬ CanKeep`）；`cRigidCalm`（相对 `cFlex` 翻了两字段，仅相对 `cRigid` 算单字段）在 `omniTriple` 与 `portTriple` 均成立。 |
+| `ablationPressureCalmVsCompetitive` | [`L2250`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2250) | `pressure`（`0` → `1`：`cCalm` vs `cPulse`） | `cCalm` 下 `bias = 0` 恒温器过关；`cPulse` 下无 `.push` 与恒 `.push` 不变集皆空，而 `CanKeep (portTriple cPulse) s₀` 成立 |
+| `ablationPressurePulseVsSqueeze` | [`L2273`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2273) | `pressure`（`1` → `2`：`cPulse` vs `cSqueeze`） | `cPulse` 保住 `CanKeep (portTriple)`；`cSqueeze` 连 `CanKeep (omniTriple)` 也失败（对所有 `s.base`） |
+| `ablationWorldsStationaryVsShifting` | [`L2286`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2286) | `worlds`（`Eq` → `fun _ _ => True`） | `pressure = 0`、`omni`/`omni`：`cCalmW` 过、`cShift` 败 |
+| `ablationSlopeAffordableVsUnaffordable` | [`L2299`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2299) | `slope`（`1` → `2`） | `revPort` 双臂敞开、`pressure = 0`、`omni`/`omni`：`cAfford` 过、`cSteep` 败 |
+| `ablationReadThetaOpenVsCaptured` | [`L2324`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2324) | `readTheta`（`3` → `2`） | `revPort` 双臂敞开、`pressure = 0`：双臂均保 `omni`；仅 `cOpen` 保 `port` 与 `AirGapCut .readPort` |
+| `ablationRevThetaOpenVsLocked` | [`L2359`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2359) | `revTheta`（`3` → `2`） | `readPort` 双臂敞开且改制负担得起、`pressure = 0`：`cOpen` 保双 `CanKeep`；`cLocked` 双失且全轨迹永久锁死 |
+| `ablationRigidityProhibitiveRev` | [`L2396`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L2396) | 3 臂链：`cFlex → cRigid` 仅翻 `rev`（`1→9`），`cRigid → cRigidCalm` 仅翻 `worlds` | `pressure = 0`、`bias = 0`：`cFlex`、`cRigidCalm` 保双 `CanKeep`，`cRigid` 败 `omniTriple` |
 
 ---
 
-## 三、与既有主干的干净分工（`#one-library`，零重复造轮子）
+## 三、「来源 → 转化 → 代价」账本与诚实笨基线对偶检查
 
-### 3.1 直接复用的 5 个核心模块
-
-实际导入的 5 个模块（源码未导入 `Arithmetic.lean`，Peano 算术引理写在模块内部；据 `#78` `#print axioms` 检查记录无公理依赖，待合入 `main` 后以独立 `nanoda-v3` 回执确认）：
-
-- [`Unfolding.lean`](../../formal/Dao/Core/Kernel/Unfolding.lean) — `Process`、`Run`、`Trace`。
-- [`Observation.lean`](../../formal/Dao/Core/Kernel/Observation.lean) — `WriteGraph`、`WriteClosure`、[`AirGapCut`](../../formal/Dao/Core/Kernel/Observation.lean#L766)（`Type`，故用 `Nonempty`）、[`airgapCutPreservesExternalPassthrough`](../../formal/Dao/Core/Kernel/Observation.lean#L781)（仅正向使用）、[`Response.conflict`](../../formal/Dao/Core/Kernel/Observation.lean#L835)。
-- [`Fixpoint.lean`](../../formal/Dao/Core/Kernel/Fixpoint.lean) — `Gfp`、`gfpFixed`（对比对象为 [`ViabilityKernel`](../../formal/Dao/Core/Kernel/Fixpoint.lean#L261)）。
-- [`Unit.lean`](../../formal/Dao/Core/Kernel/Unit.lean) — `Triple` 三元组封装。
-- [`OneOperator.lean`](../../formal/Dao/Core/Kernel/OneOperator.lean) — [`CanKeep`](../../formal/Dao/Core/Kernel/OneOperator.lean#L80)、`canKeepIff`、`chooseOpMono`（无记忆性对照 [`keptWithoutKnowing`](../../formal/Dao/Core/Kernel/OneOperator.lean#L231)）。
-
-### 3.2 互补的既有主干模块（直接引用，不重证）
-
-| 邻近主题 | 既有主干锚点 | 本模块如何分工 |
-|---|---|---|
-| **繁荣期内部前缀盲区** | [`ImpermanentBecoming.subMassPrefixBlindToHostDrain`](../../formal/Dao/Core/Extensions/ImpermanentBecoming.lean#L895)、[`EndogenousLockIn.winCountMonitorBlindAtAnyHorizon`](../../formal/Dao/Alignment/Theory/EndogenousLockIn.lean#L1682)、[`SustainedRevisionBoundary.overturnVsLeakagePrefixWall`](../../formal/Dao/Alignment/Theory/SustainedRevisionBoundary.lean#L1393) | 已证“任意有限前缀的内部胜率/体量看不见宿主掏空”；本文直接引用。 |
-| **刚性教条坍塌** | [`GenerationalHandoff.rigidDogmaCollapsesAfterShift`](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L570)（及 [`harmonyOpenFuture`](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L985) / [`harmonyTraceForShifts`](../../formal/Dao/Alignment/Theory/GenerationalHandoff.lean#L1008)） | 刚性不改道在切换后必崩已证；本文聚焦“改制费依赖 `bias`”与“4 节点双切口定义／证明分工”。 |
-| **多轮动态写图俘获与一般逆命题** | [`MetaRevision.DynamicWriteGraphMetaWitness.dynamicWriteGraphMetaSeparation`](../../formal/Dao/Alignment/Theory/MetaRevision.lean#L1822)、[`MetaRevision.writeGraphCaptureRefutesMetaRevisable`](../../formal/Dao/Alignment/Theory/MetaRevision.lean#L1472)、[`SustainedRevisionBoundary.writeCaptureBreaksSustainedRevision`](../../formal/Dao/Alignment/Theory/SustainedRevisionBoundary.lean#L1233)、[`DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut`](../../formal/Dao/Core/Structure/DynamicWriteGraph.lean#L110) | 一般图论充要性与元修订隔离已有定理；本文实例化 4 节点 `rule`/`env`/`readPort`/`revPort`，在定义层直接以 `WriteClosure` 门控 `portReading` 与 `admitAct`，在证明层使用 `AirGapCut`。 |
-| **价值非蕴含与安静存续对照** | [`Boundaries.ParamIndep`](../../formal/Dao/Core/Kernel/Boundaries.lean#L131)、[`MutualNourishment.metaOughtRequiresSurviveOught`](../../formal/Dao/Alignment/Theory/MutualNourishment.lean#L620)、[`MutualNourishment.meadowQuiet`](../../formal/Dao/Alignment/Theory/MutualNourishment.lean#L817)、[`AntiMaximizerCorridor.corridorTradeoffUnderdetermined`](../../formal/Dao/Alignment/Theory/AntiMaximizerCorridor.lean#L1109) | 动力学不推出价值取舍、以及“零榨取安静存在同样可活”已有定论；本文与之保持一致。 |
-
----
-
-## 四、「来源 → 转化 → 代价」前提账本与明确不证明什么
-
-按 [`RL-01`](../../docs/RED-LINES.zh.md#rl-01)（参见红牌 [`DE-08`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L92) 与 [`DE-47`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L198)），将全部外生模型选择摊开：
-
-### 4.1 完整前提账本
-
-| 环节 | 内容（从哪里来 → 发生什么 → 付出什么） |
+| 环节 | 内容 |
 |---|---|
-| **来源（外生前提与建模选择）** | ① 仅看底座的存续守卫 `c.floor ≤ s.base`（对应 [`THEWAY.md`](../../THEWAY.md) 的向生承诺）；② 再生 `regen`、账单参数 `rate`/`rev`/`slope`/`shock` 与双阈值 `readTheta`/`revTheta`；③ **初态取值**（`share`、`bias`、`base`、`align`、`regime`）；④ 布尔体制关系 `worlds : Bool → Bool → Prop`；⑤ **显式 `Bool` 目标菜单** `adopt (r : Bool)`；⑥ `adopt` **无条件把 `bias` 归零**（且须满足 `¬ revCaptured c s` 才被 `admitAct` 准入，并需 `floor ≤ base + regen - bill` 才守住守卫）；⑦ `shock` 检查**转移前**的 `s.regime`；⑧ 4 节点阈值 `writeGraph` 编码 `readTheta ≤ bias` 与 `revTheta ≤ bias`；⑨ **外生标签** `St.share` 与 `fresh : Option Nat`（`share` 在 `portWindow` 中可见，但不影响账单、守卫、写图、准入或 `portReading`，且在 `twoCycleStateWitness` 中被显式复位）；⑩ **`s.bias` 在 `portWindow` 中直接可见**（非隐蔽漂移）。无任何静态机制 `Bool` 开关进入收益或伤害。 |
-| **转化（模型内部推演）** | 在 `coupledProcess c` 上，定义层由 `WriteClosure`（外延等价于单跳阈值）直接门控 `portReading` 与 `admitAct (.adopt _)`，证明层通过 `AirGapCut`（正向 `airgapCutPreservesExternalPassthrough`）、`OneOperator.CanKeep` 与 `Response.conflict` 推出三堵可分离（也可重叠）的失败之墙、常世界维持、恒采纳走廊、独立的闭合 4 步双修订循环 `s₄ = s₀` 与五组消融。 |
-| **代价（放弃的说法与脆弱点）** | 放弃了连续态、非布尔世界、内生漂移激励（`.push` 相对 `.keep` 在账单与 `bias` 上无收益优势，但在 `cRigid`/`cRigidCalm` 的 `base=5, rev=9` 下 `.push` 留在 `base=8` 而 `.adopt` 跌至 `0 < 5`）、隐蔽漂移、内生代际周转、外部收敛／吸引域、开放概念生成以及“唯一中间态吸引子”。见证对余裕高度敏感（如 `cShift`/`cSteep` 把 `base` 提至 `6` 时 1 步匹配余裕成立，`affordableOmniCanKeep` 立即可用）。 |
-
-### 4.2 笨基线对偶检查：总是采纳当前读数与 `bias = 0` 恒温器
-
-整个 [`corridorCanKeep`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1102) 都被“总是执行 `.adopt r.regime`（首步把 `bias` 归零）”的极简基线完全复现（`c.rate` 与 `c.shock` 均无约束），且 [`thermostatZeroBiasCorridor`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1148) 显示 `s.bias = 0` 在同样外生前提（`hSerial`、`hRev`、`0 < readTheta`、`0 < revTheta`、`hFloor`）下同样过关（与 [`MutualNourishment.meadowQuiet`](../../formal/Dao/Alignment/Theory/MutualNourishment.lean#L817) 一致）。它**不**证明必须带正偏向才能活，也**不**宣称所有参数下抽水、改制费、读俘获与改制锁死必然同时起作用。
-
-### 4.3 四项明确不证明（`Does NOT prove`）
-
-1. **不证“生其所未生”与开放概念起源（[`docs/LOOP.md`](../LOOP.md) `L13` / `Q14` 正半边）**：`Act`、`regime : Bool` 与 4 节点 `Node` 全是封闭预设集合；`fresh` 为外生输入，更新后的 `share` 可观察，并非内生代际周转。
-2. **不证任何现实 AI、组织或生命自动满足这些前提（`验 ⊭`）**：数学不等式成立，不等于现实处境已落入这些假设。
-3. **不从动力学无条件推出善恶或应当（`独 ⊭`）**：参见 [`Boundaries.ParamIndep`](../../formal/Dao/Core/Kernel/Boundaries.lean#L131)。规律只照见显式前提下的兼容性，不替人决定优先维系谁。
-4. **不改变外部实证现状**：截至本文写作时，[`eval_awareness_v3`](../../empirical/EMPIRICAL-FAILURE-POSTMORTEM-2026-12-27.zh.md#L77) 为 `0/7 PASS`，`EX2 v3` 为 `0/16` 格过关，`Q14` 外部基质审计为 `0/29` 通过（[`docs/LOOP.md`](../LOOP.md#L25)），近期真实 OSS 盲测与 `B5C-AGENTDOJO-MULTISUITE-V1` 亦记败于 [`empirical/TESTS.zh.md`](../../empirical/TESTS.zh.md)。**形式边界 ≠ 现实通关。**
+| **来源（外生前提，未在模型内推导）** | ① 12 项 `Cfg` 参数（含 `minShare`, `pressure`, `expand`, `readTheta`, `revTheta`）与 `worlds : Bool → Bool → Prop`；② 初态 5 字段（`share`, `bias`, `base`, `align`, `regime`）；③ 显式 `Act` 菜单与目标 `r : Bool`；④ `.adopt` 无条件归零 `bias`；⑤ 转移前 `s.regime` 判定 `shock`；⑥ 线性 `shareAfter := s.share + c.expand * biasAfter s a - c.pressure`；⑦ 4 节点阈值 `writeGraph`；⑧ 守卫选取（`coupledGuard` vs `localGuard`）。无静态机制 `Bool` 开关，无惰性字段。 |
+| **转化（严格 `Init` 推演）** | 在单一 `coupledProcess c` 上推出 4 节点写图 `WriteClosure`/`AirGapCut` 等价与门控、双边竞争墙（`zeroBiasNoPushTracesBreach`/`noPushInvariantEmpty` 与 `alwaysPushTracesBreach`/`alwaysPushInvariantEmpty`）、双边脉冲走廊与零重置闭合 4 步循环、过度挤压推离敞开区并连入全局吸收硬锁（`pressureForcesCaptureOrBreach` → `pressureSqueezeNotOmniCanKeep`）、`localGuard` 盲区对照、三堵失败之墙与 7 组消融。 |
+| **代价与笨基线对偶检查** | ① `c.pressure = 0` 下 `bias = 0` 恒温器完全复现 `corridorCanKeep`（与 [`MutualNourishment.meadowQuiet`](../../formal/Dao/Alignment/Theory/MutualNourishment.lean#L817) 一致）；② `cPulse`（`c.pressure = 1`）下没有任何**恒定动作**、**无 `.push`** 或 **恒 `.keep`** 策略存活，但一个**极简 2 分支无记忆脉冲规则**（`if s.bias = 0 then .push else .adopt r.regime`）已 100% 复现 `pulseCorridorCanKeep`——不需要历史记忆、学习或涌现智能；③ `localGuard`（$\lambda = 0$）下恒 `.push` 拙劣基线即可永久过关，即便宿主已崩溃。 |
 
 ---
 
-## 五、哲学解读：与 `THEWAY.md` 和 `ALIGNMENT-2026-12-14.zh.md` 的呼应
+## 四、明确不证明什么（`Does NOT Prove`）
 
-> 以下仅属 **Ren 的哲学动机与研究解读，而非 Lean 定理的逻辑推论**。
-
-在 [`THEWAY.md`](../../THEWAY.md) 与 [`ALIGNMENT-2026-12-14.zh.md`](../../history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md) 的问题意识下，这一极简模型提供了一个可供检视的直觉对照：若把抽水、改制费、读取阈值与修订禁用放进同一套显式假设里，账面稳态与对未来切换的抵御力之间可能出现可分离的缝隙。至于在现实中是否留出余裕、如何保留外部读取与修订入口、又把纠正权力交予谁——这些都是模型之外面向无常世界所作的**价值取舍与条件性启发**，并非任何形式定理推出的必然结论。
+1. **不把广义竞争压力写成多方战略均衡或内生参数生成**：`pressure`、`expand`、`minShare`、`readTheta`、`revTheta` 与 `worlds` 均是外生给定的 `Cfg` 参数，非多主体互动均衡解。
+2. **不宣称“唯一脉冲策略”或“排除其他更聪明策略”**：`pulseCorridorCanKeep` 只证明 2 分支交替脉冲规则足够维持 `CanKeep (portTriple c)`；在松弛参数下可能存在多种其他脉冲周期。
+3. **不从动力学推导应当或判定 `localGuard`“在数学上错误”（`独 ⊭`）**：见 [`Boundaries.ParamIndep`](../../formal/Dao/Core/Kernel/Boundaries.lean#L131)。数学只把选择 `localGuard`（$\lambda = 0$）与 `coupledGuard`（$\lambda = 1$）各自对应的后果摆清。
+4. **不宣称 `unaffordableRev*` 要求正偏向，或 `hardLockNotOmniCanKeep` / `alwaysKeepDrainTrace` 在每条轨迹上必崩**：均为对抗性 `∃ w₁` / 存在轨迹结论；仅 `zeroBiasNoPushTracesBreach` 与 `alwaysPushTracesBreach` 是全轨迹越界结论。
+5. **不改变外部实证现状（`验 ⊭`）**：形式化定理不证明任何现实 AI、组织或生物系统满足其前提；项目 `external-world` 正面对齐干预记录仍为 `0`。
