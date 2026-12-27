@@ -208,12 +208,18 @@
 | `Dao.Alignment.Theory.PlatformReturn` | `PlatformReturnDynamics` | 被 `PlatformReturnDynamics`、`t16-platform-return-v1`、`PLATFORM-RETURN-BRIDGE.zh.md`、`layers.toml` 引用 | 承载静态 A5 商分裂定理（`a5ConcretePrefixSplit`、`a5ExactRange`），未被 `PlatformReturnDynamics` 推出 |
 | `Dao.Alignment.Theory.AcquiredReading` / `ContextualChoice` | 相互对照 | 分别被 `MisspecifiedInquiry`/`OnlineDistinctionGenesis` 与 `ContextualProgress` 导入 | 仅共享通用局部名（`Table`/`process`），回答不同问题（自做实验习得读数 vs. 不定何说下行动） |
 | `Dao.Alignment.Theory.LocalPairing`、`Dao.Alignment.Quarantined.{PairReadout,SwitchCapacity}` | `NARROWED` 族（`DE-40`；`PairReadout`/`SwitchCapacity` 已移入 `Quarantined`） | `LocalPairing` 被 `Dao.Alignment.Quarantined.*` 与 `RelativeAlignmentArchitecture` 直接导入；`PairReadout`/`SwitchCapacity` 仅被 `Dao.Alignment.Quarantined.*` 导入，并被 `papers/how-roles-form`、`GENESIS-FOUNDATION` 引用 | 为现役隔离模块（及 `LocalPairing` 之于 `RelativeAlignmentArchitecture`）的直接构建依赖 |
-| `Dao.Alignment.Theory.AnonymousFeedback` | `NARROWED` 族（`DE-40`） | 被 `papers/learning-to-change/paper-zh.md` 与 `GENESIS-FOUNDATION` 引用 | 独立证明多报告未决下的托盘归因界，无替代模块推出其陈述 |
+| `Dao.Alignment.Theory.TrayFeedback`（原记 `AnonymousFeedback`） | `NARROWED` 族（`DE-40`） | 内含 `AnonymousFeedback` 与 `LearnedReading`，被 `papers/learning-to-change/paper-zh.md` 与 `GENESIS-FOUNDATION` 引用 | 独立证明多报告未决下的托盘归因界与学习读数边界，无替代模块推出其陈述 |
+| `Dao.Alignment.Theory.CompoundingLockIn` | `2026-12-27` 勘误留存 | 被 `Dao.Alignment.Spine`、`SpineSharpness` 与多篇设计文档引用 | 线性常速率竞速与可见性盲区基准模型；尚无上位 Lean 模块覆盖其全部陈述，2026-12-27 撤回退役建议 |
+| `Dao.Alignment.Theory.PlatformReturnDynamics` | `2026-12-27` 勘误留存 | 与 `PlatformReturn` 配套被 `t16-platform-return-v1`、`PLATFORM-RETURN-BRIDGE.zh.md`、`layers.toml` 引用 | 承载动态返回路径与条件二分定理，未被 `PlatformReturn` 覆盖；仅标记未用字段 `commitHorizon` 为后续精简项，不删除模块 |
+| `Dao.Alignment.Theory.GenesisSeamBridge` | `2026-12-27` 勘误留存 | 诚实收窄后的论文/存档桥接锚点 | 绑定既定缩减/残差接缝陈述，无上位 Lean 替代，不删除 |
+| `Dao.Alignment.Bridges.Mechanistic` | `2026-12-27` 勘误留存 | 承载 `attentionCommonsHarmWeightDecay` 与 `attentionMixtureWald`（调用 `SequentialDetection.expSlotMixtureWald`） | 虽含 3 个轻量示例引理，但同文件保留不可替代的机制桥接定理，严禁整文件删除 |
 | `Dao.Alignment.Theory.{OneShotInquiry,InquiryRenewal,RecoveryTime,OpenProbeWall,StockUnitBridge}` | 轻量叶模块 | 被 `INQUIRY-BOUNDARY`、`RENEWING-INQUIRY`、`UNFORESEEN`、`q14-open-probe-v1`、`boundary-gate-v5`、`wen/atlas` 等引用 | 各承载独立陈述与实证/设计锚点，尚无覆盖全部陈述的上位统一模块 |
 
 > **2026-12-27 复核增补（8 模块 `#one-library` 审计）：** `CompoundingLockIn`（Part II–III）、`Mechanistic`、`LocalPairing`、`TrayFeedback`、`StockUnitBridge`、`PlatformReturn*` 仍无完备上位替代，继续保留（`PlatformReturnDynamics` 中未使用的 `commitHorizon` 死字段随本轮打磨清理）。
 > `OpenProbeWall` 与 `GenesisSeamBridge` 保留为收窄后的历史/论文具体见证；其一般性理论已分别由 `OnlineDistinctionGenesis` / `MutualNourishment` / `OpenCoupledEscrow` 覆盖超越。
 > 完整留存依据与三枚新增阶段二叶模块说明见[形式核心有界收束报告（2026-12-27） §2.4](design/shengsheng-boundary/FORMAL-CLOSURE-2026-12-27.zh.md)。
+>
+> **2026-12-27 机械防误删双层锁：** 上述 11 个核验留存模块（`Dao.Alignment.Bridges.Mechanistic`、`Dao.Alignment.Theory.{CompoundingLockIn,GenesisSeamBridge,LocalPairing,OpenProbeWall,PlatformReturn,PlatformReturnDynamics,StockUnitBridge,TrayFeedback}`、`Dao.Core.Structure.{ChoiceAfterExtension,MacroUnit}`）已正式登记于 [`formal/layers.toml`](../formal/layers.toml) 的 `[policy].retained_audited_modules`，由两道机械护栏共同保护：（1）[`formal/scripts/check_architecture.py`](../formal/scripts/check_architecture.py) 强制要求每项存在、位于活跃 rank、未移入 `quarantined_modules` 且命名唯一合法；（2）[`mirror/guards/collab_lighthouse.py`](../mirror/guards/collab_lighthouse.py) 的 `RETAINED_FORMAL_MODULE_ERASED` 硬底线 diff 守卫在 `range`/`staged`/`working-tree` 三种模式下拦截删除、重命名迁走、类型替换以及同步篡改/删除 `formal/layers.toml` 或其名单条目。移除任一项须经 Ren 显式审阅并给出完整的 `#one-library` 替代证明。
 
 ---
 
