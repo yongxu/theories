@@ -78,6 +78,8 @@ import Dao.Alignment.Theory.MicroToPublicSignBridge
 import Dao.Alignment.Theory.JointOverturnEscrow
 import Dao.Alignment.Theory.AsyncStrategicCompat
 import Dao.Alignment.Theory.SustainedRevisionBoundary
+import Dao.Alignment.Theory.OpenCoupledEscrow
+import Dao.Alignment.Theory.MutualNourishment
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
@@ -137,6 +139,7 @@ import Dao.Alignment.Quantitative.LinkedCommitmentWalls
 import Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors
 import Dao.Alignment.Quantitative.StochasticCompatBoundary
 import Dao.Alignment.Quantitative.PremiseMismatchBoundary
+import Dao.Alignment.Quantitative.GradedRiskVerification
 
 -- One-Way Mechanistic Bridges (`Mathlib` 3-axiom; import `Dao.Learning.*`)
 import Dao.Alignment.Bridges.Mechanistic

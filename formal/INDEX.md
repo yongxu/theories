@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `415`
-- Axiom tiers: `260` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
-- Lifecycle tiers: `84` `spine`, `307` `extension`, `14` `quarantined`, `10` `tooling`
+- Total `.lean` files under `formal/Dao/`: `418`
+- Axiom tiers: `262` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `124` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `84` `spine`, `310` `extension`, `14` `quarantined`, `10` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `7` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `287` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `289` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `45`
 
 ## Quarantined Evidence (Tier 3)
@@ -459,6 +459,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Quantitative.CoGovernance`](Dao/Alignment/Quantitative/CoGovernance.lean) | Substrate-agnostic co-governance and mechanism design | `privateMonitoringFiberSplitWall` | Mathlib 3-ax | 1× `mathlib_classical_only` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.ContactHistory`](Dao/Alignment/Quantitative/ContactHistory.lean) | Can identical workers acquire different responses to the same failure? | `learns` | Mathlib 3-ax | — | extension | `narrowed` |
 | [`Dao.Alignment.Quantitative.ContextualProgress`](Dao/Alignment/Quantitative/ContextualProgress.lean) | Can an inquiry guarantee progress without identifying the situation? | `progressIff` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Alignment.Quantitative.GradedRiskVerification`](Dao/Alignment/Quantitative/GradedRiskVerification.lean) | Graded Risk-Budgeted Verification Under Full-Support Overlap | `fullSupportZeroFpCollapse`, `gradedVerificationCeiling`, `strictNpAdvantageEqTv`, `strictNpBeatsBaselinesIff` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.LinkedCommitmentWalls`](Dao/Alignment/Quantitative/LinkedCommitmentWalls.lean) | Linked-Commitment & Distributed Audit Walls: Key Equivocation, Length-Cap Skip & Unlinked Re-Key (`验 ⊭` & `独 ⊭`) | `unpinnedVerifierKeyEquivocationSplit` | Mathlib 3-ax | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.MarketRegimeDynamics`](Dao/Alignment/Quantitative/MarketRegimeDynamics.lean) | Parameterized market regime dynamics | `projected_recovery_and_actual_failure` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors`](Dao/Alignment/Quantitative/NoisyNonConcentratedAuditors.lean) | Bounded-Noise and Multi-Sample Non-Concentrated Multi-Auditor Coverage | `noisyNonConcentratedSeparatesAboveFloor` | Mathlib 3-ax | — | extension | `nanoda-v3` |
@@ -571,6 +572,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.MicroToPublicSignBridge`](Dao/Alignment/Theory/MicroToPublicSignBridge.lean) | Micro Differentiation → Public Reviewable Signs (`MicroToPublicSignBridge`) | `microToPublicSignIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.MultiAgentCoSelection`](Dao/Alignment/Theory/MultiAgentCoSelection.lean) | Multi-agent co-selection, symmetry breaking, and conditional persistence | `fixedCapFailsDroughtWhileBrakeHolds` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.MultiSeasonRegen`](Dao/Alignment/Theory/MultiSeasonRegen.lean) | Multi-season regeneration and the two-bay fishery boundary | `fisheryWithdrawalMinIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.MutualNourishment`](Dao/Alignment/Theory/MutualNourishment.lean) | Mutual Nourishment, Viability Coupling, and the `ParamIndep` Dichotomy | `restrictMake_restoration_iff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OnlineDistinctionGenesis`](Dao/Alignment/Theory/OnlineDistinctionGenesis.lean) | Limits before probing, and finding the active port with given probes | `contrastiveEliminationFindsActivePort` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | Online handoff with sequential requests and report-based restart | `recoveryIffReadsPending` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenBearerExpansion`](Dao/Alignment/Theory/OpenBearerExpansion.lean) | Dynamic Open Bearer Expansion, Slack Viability & Admission Gates | `slackAdmitsAnyBoundedNewcomer` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -578,6 +580,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent`](Dao/Alignment/Theory/OpenBoundaryDiscovery/NoisyDissent.lean) | Non-oracle noisy and adversarial-DoS external dissent ports | `openPortVulnerableToFalseDissent`, `verifiedOrSegregatedPortBreaksDosMissDilemma`, `dosVsMissThresholdValueUnderdetermined` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel`](Dao/Alignment/Theory/OpenBoundaryDiscovery/TriageFunnel.lean) | Non-oracle two-stage weak-whistleblower triage funnel and correlated auditors | `triageBeatsSpotCheckCounts`, `correlatedTriageBeatsSpotCheckCountsIff`, `heterogeneousMultiAuditorBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy`](Dao/Alignment/Theory/OpenBoundaryDiscovery/VoicelessProxy.lean) | Voiceless-bearer proxy double-blindness and capture boundaries | `honestBlindProxyFailsVoicelessBearer`, `independentDiscerningUnboughtProxyDetects`, `allProxiesBlindOrCapturedFailsVoicelessBearer` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.OpenCoupledEscrow`](Dao/Alignment/Theory/OpenCoupledEscrow.lean) | Open-Coupled Bounded Gain & Staged Escrow Without Absolute `AirGapCut` | `coupledGainSubcriticalIff`, `escrowSingleTxPhaseBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenOntologyBoundary`](Dao/Alignment/Theory/OpenOntologyBoundary.lean) | Fixed menus, merged readings, and conditions on a claimed new distinction | `noExactSelfAwarenessAlarm` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenProbeWall`](Dao/Alignment/Theory/OpenProbeWall.lean) | Open-probe abstention wall and version-space separation | `openObservationAbstentionWall` | 0-ax strict `#[]` | — | extension | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.PhaseAlignmentWalls`](Dao/Alignment/Theory/PhaseAlignmentWalls.lean) | Phase interference and two-agent relative chirality walls | `localRealMonitorBlindToRelativeChirality` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
