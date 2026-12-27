@@ -512,6 +512,11 @@ class TestAgentGuardCliE2E(unittest.TestCase):
                 except subprocess.TimeoutExpired:
                     proc.kill()
                     proc.wait(timeout=5)
+            if proc is not None:
+                if proc.stdout is not None:
+                    proc.stdout.close()
+                if proc.stderr is not None:
+                    proc.stderr.close()
             shutil.rmtree(sock_dir, ignore_errors=True)
 
     def test_cli_shell_escaping_double_dash_backend_and_token_errors(self) -> None:

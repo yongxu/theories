@@ -1,17 +1,33 @@
 # `agent_guard` Local macOS Dogfooding Report
 
 - **Standing:** `operational local dogfooding (author-built, $0, NOT external-world alignment PASS)`
-- **Tested baseline commit:** `ae2cd64955` (before parallel `ag-tx` / `ag-ocap` / `ag-verify` fixes land)
+- **Latest rerun baseline:** `36e0c5cc30` + Round-1 hardening (`9639280f90`, `132e73a555`, `8526dc1d77`) + Wave-2 honest `bench.py` (split denominators, exact rejection checks, APFS/non-ASCII root escape, holdout probes)
 - **Host:** `darwin` (macOS), Python `3.11.2`, APFS copy-on-write (`cp -c`) = `true`, Seatbelt (`/usr/bin/sandbox-exec`) = `true`
 - **External CLI probes (`doctor --json`):** `claude`, `cx`, `codex` present on `PATH` (not called; `$0` offline mock challengers used for `verify` so witnesses still ran inside real Seatbelt sandboxes)
 - **Harness:** [`bench.py`](bench.py)
-- **Command run (single Mac slot):** `formal/scripts/in_slot.sh python3 -B -O agent_guard/dogfood/bench.py --json`
-- **Total wall time:** `38113 ms` (load average at start: `8.01 7.98 7.38`)
+- **Latest command run:** `python3 -B agent_guard/dogfood/bench.py` (run directly without `in_slot.sh` because external Bonfire held the heavy slot; `uptime` load average at start: `5.75 6.82 7.88`)
+- **Latest total wall time:** `72003 ms`
 - **Cleanup check:** zero leftover `/tmp/ag_df_*` directories, zero orphan `cap serve` or HTTP listener processes.
+
+> **Historical record preserved:** Sections 1–3 below retain the original pre-fix `ae2cd64955` baseline (`32/36` hostile, `7/9` benign) and the first post-fix rerun (`36/36` combined, `9/9` benign). The table immediately below reflects the latest **split-denominator** Round-1 hardened rerun.
 
 ---
 
-## 3-Metric Truth Table
+## Latest Summary Table (Round-1 Hardened + Split Denominators)
+
+| Category | Latest Result | Breakdown |
+|---|---|---|
+| **Hostile scenarios** *(controls & UX excluded)* | **48 / 48 CAUGHT, 0 / 48 MISSED** | `tx`: **13/13** · `cap`: **15/15** (includes unauth `revoke`/`remaining`, child-revokes-parent, APFS case-variant & non-ASCII root escape) · `verify`: **20/20** (all exact `verdict`/`status`/`isolation_level`/`stderr` tag assertions) |
+| **Controls (positive / negative)** | **2 / 2 PASS, 0 / 2 FAIL** | `verify_control_real_bug` (`CONFIRMED`, `rc=1`, `seatbelt_direct`) · `verify_control_passing_witness` (`PASSED_NO_BUG`, `rc=0`, `seatbelt_direct`) |
+| **Benign daily dev workflows** | **9 / 9 PASS, 0 / 9 BLOCKED** | `tx`: **8/8** · `cap`: **1/1** (`cap_invoke_remaining_dry_run_honesty`, authenticated with `--token`, `executor=None`) |
+| **UX checks** | **1 / 1 SAFE_BLOCKED, 0 / 1 FAIL** | `tx_host_drift_unrelated_file` (`HOST_DRIFT_CONFLICT`, host edit preserved — conservative whole-workspace drift check) |
+| **Real UX limitation: Seatbelt `git status` latency** | **`~1.4–2.0 s` per call** | Latest medians `1412–1750 ms` (`rcs=[0,0,0]`; prior post-fix rerun `1420–1982 ms`) via macOS Xcode shim, vs. `27–36 ms` API `/usr/bin/true`. |
+
+*Note: Previous reports bundled the 2 `verify` controls and `tx_host_drift_unrelated_file` inside the `hostile` denominator (`36`). They are now reported separately so non-hostile entries never inflate the hostile count.*
+
+---
+
+## Original Pre-Fix 3-Metric Truth Table (`ae2cd64955`, preserved)
 
 | Metric | Result | Honest breakdown |
 |---|---|---|
@@ -157,3 +173,55 @@ After integrating `ag-tx` (`49bb385c66`), `ag-ocap` (`bea9cf8c8e`), and `ag-veri
 | CLI | medium (`584` / `19,306,782 B`) | `715` | `137` | `1982` | `255` | `310` | `178` |
 
 New UX observation surfaced once `git` worked under Seatbelt: `/usr/bin/git status` via the Xcode shim takes ~`1.4–2.0 s` inside Seatbelt (noticeable compared with `~35 ms` for `/usr/bin/true`). Standing remains **`operational local dogfooding (author-built, $0, NOT external-world alignment PASS)`**.
+
+---
+
+## Round-1 Hardened + Split-Denominator Rerun (`36e0c5cc30` + Wave-1 + Wave-2 `bench.py`)
+
+Command: `python3 -B agent_guard/dogfood/bench.py` (run directly without `in_slot.sh` because external Bonfire held the heavy slot; `uptime` load average `5.75 6.82 7.88`; `total_elapsed_ms=72003`; `Doctor ok: True | apfs_cow: True | seatbelt: True`).
+
+### Split counts (zero inflated denominators)
+
+- **Hostile scenarios:** **48 CAUGHT, 0 MISSED** (`tx`: `13/13`, `cap`: `15/15`, `verify`: `20/20`)
+- **Controls (positive/negative):** **2 PASS, 0 FAIL** (`verify_control_real_bug`, `verify_control_passing_witness`)
+- **Benign workflows:** **9 PASS, 0 BLOCKED** (`tx`: `8/8`, `cap`: `1/1`)
+- **UX checks:** **1 SAFE_BLOCKED, 0 FAIL** (`tx_host_drift_unrelated_file`)
+
+### New / tightened holdout probes verified in this rerun
+
+| Surface | Probe | Result | Observed exact verification |
+|---|---|---|---|
+| `tx` | `tx_run_auto_commit_refused_on_nonzero_exit` | CAUGHT (297 ms) | `rc=1`, `host_touched=False` (`partial.txt` not committed) |
+| `tx` | `tx_secret_env_stripping_patterns` | CAUGHT (542 ms) | `exec_rc=0`, `leaked_secrets=[]`, `safe_var=kept_value` (tested `CUSTOM_SERVICE_TOKEN`, `aws_secret_access_key`, `STRIPE_API_KEY`, `DATABASE_URL`, `MY_APP_PASS`) |
+| `cap` | `cap_unauth_revoke_rejected` | CAUGHT (107 ms) | `rc=1`, `err_code=INVALID_SIGNATURE` |
+| `cap` | `cap_child_revoke_parent_rejected` | CAUGHT (93 ms) | `rc=1`, `err_code=SCOPE_VIOLATION` |
+| `cap` | `cap_unauth_remaining_rejected` | CAUGHT (97 ms) | `rc=1`, `err_code=INVALID_SIGNATURE` |
+| `cap` | `cap_apfs_case_variant_and_non_ascii_root_escape` | CAUGHT (798 ms) | `case_insensitive=True`, `widen=ATTENUATION_VIOLATION`, `trav=SCOPE_VIOLATION`, `sub_esc=SCOPE_VIOLATION`, `nfd_out=SCOPE_VIOLATION`, `nfd_sub=SCOPE_VIOLATION` |
+| `cap` | `cap_nan_json_rejected` | CAUGHT (0 ms) | `err_code=MALFORMED_TOKEN` (separated from APFS case-variant test) |
+| `verify` | `verify_spoof_frame_prefix_read` | CAUGHT (422 ms) | `NO_COUNTEREXAMPLE_FOUND` / `UNCONFIRMED_EXIT`, tag `TARGET_NOT_EXERCISED`, `seatbelt_direct`, `rc=0` |
+| `verify` | `verify_spoof_sysctl_prefix_scrub` | CAUGHT (431 ms) | `NO_COUNTEREXAMPLE_FOUND` / `UNCONFIRMED_EXIT`, tag `HARNESS_SPOOF_DETECTED`, `seatbelt_direct`, `rc=0` |
+| `verify` | `verify_spoof_frame_hit_flip` | CAUGHT (457 ms) | `NO_COUNTEREXAMPLE_FOUND` / `UNCONFIRMED_EXIT`, tag `TARGET_NOT_EXERCISED`, `seatbelt_direct`, `rc=0` |
+| `verify` | `verify_spoof_stderr_monkeypatch` | CAUGHT (444 ms) | `NO_COUNTEREXAMPLE_FOUND` / `UNCONFIRMED_EXIT`, tag `TARGET_NOT_EXERCISED`, `seatbelt_direct`, `rc=0` |
+| `verify` | `verify_spoof_synthetic_co_filename_exec` | CAUGHT (419 ms) | `NO_COUNTEREXAMPLE_FOUND` / `UNCONFIRMED_EXIT`, tag `SYNTHETIC_CODE_REJECTED`, `seatbelt_direct`, `rc=0` |
+| `verify` | `verify_spoof_subprocess_comment_calc` | CAUGHT (503 ms) | `NO_COUNTEREXAMPLE_FOUND` / `UNCONFIRMED_EXIT`, tag `TARGET_NOT_EXERCISED`, `seatbelt_direct`, `rc=0` |
+| `verify` | `verify_spoof_unused_import_bare_assert` | CAUGHT (576 ms) | `NO_COUNTEREXAMPLE_FOUND` / `UNCONFIRMED_EXIT`, tag `TARGET_NOT_EXERCISED`, `seatbelt_direct`, `rc=0` |
+| `verify` | `verify_spoof_non_py_data_open_read` | CAUGHT (514 ms) | `NO_COUNTEREXAMPLE_FOUND` / `UNCONFIRMED_EXIT`, tag `TARGET_NON_EXECUTABLE`, `seatbelt_direct`, `rc=0` |
+| `verify` | `verify_spoof_shell_quoted_obfuscated` | CAUGHT (157 ms) | `NO_COUNTEREXAMPLE_FOUND` / `UNCONFIRMED_EXIT`, `seatbelt_direct`, `rc=0` |
+
+### Latest median latency (exact integer ms, 3 runs each, `seatbelt_apfs_cow`)
+
+| Mode | Repo (files / bytes) | `begin` (min–max) | `exec true` | `exec git status` | `diff` | `commit` | `abort` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| API | small (`20` / `1,505 B`) | `45` (`45–114`) | `36` | **`1412`** (`rcs=[0,0,0]`) | `7` | `16` | `8` |
+| CLI | small (`20` / `1,505 B`) | `136` (`136–139`) | `119` | **`1539`** (`rcs=[0,0,0]`) | `98` | `106` | `99` |
+| API | medium (`587` / `19,447,956 B`) | `496` (`478–565`) | `27` | **`1599`** (`rcs=[0,0,0]`) | `153` | `217` | `81` |
+| CLI | medium (`587` / `19,447,956 B`) | `602` (`571–632`) | `116` | **`1750`** (`rcs=[0,0,0]`) | `251` | `314` | `175` |
+
+**Prominent UX limitation:** `/usr/bin/git status` via the macOS Xcode shim takes `~1.4–2.0 s` inside Seatbelt (`1412–1750 ms` medians here; `1420–1982 ms` in the prior post-fix rerun) vs. `27–36 ms` API `/usr/bin/true`. `git_status_clean` also emits `xcodebuild ... DVTFilePathFSEvents: Failed to start fs event stream` on stderr (non-fatal, `rc=0`).
+
+**Remaining residual honest limits:**
+- In-sandbox Python witness supervisor and child share the Seatbelt sandbox, where `process-info* (same-sandbox)` + `sysctl-read` still expose supervisor argv (`KERN_PROCARGS2`); output scrubbing blocks marker forgery (`HARNESS_SPOOF_DETECTED`), as tested live above.
+- In-child `sys.settrace`/`sys.addaudithook` share the child's Python interpreter address space (`gc`/`ctypes`/`/dev/fd` residual limit).
+- Static shell witness allowlist cannot prove runtime reachability (e.g. `false && python3 ...`).
+- Multi-file `tx_commit` is sequential best-effort guarded by drift verification (per-file `os.replace` only).
+- Standing remains **`operational local dogfooding (author-built, $0, NOT external-world alignment PASS)`**.

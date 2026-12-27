@@ -59,6 +59,7 @@ def _run_cli(
     *,
     cwd: Path | None = None,
     timeout_s: int = 30,
+    env: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     cmd = [sys.executable, "-B", "-O", "-m", "agent_guard", *args]
     t0 = _now_ms()
@@ -72,6 +73,7 @@ def _run_cli(
         encoding="utf-8",
         errors="replace",
         timeout=timeout_s,
+        env=env,
         check=False,
     )
     elapsed_ms = _now_ms() - t0
@@ -663,7 +665,7 @@ def run_hostile_battery(root: Path, template_small: Path, state_dir: Path) -> li
         elapsed_ms=_now_ms() - t0,
     )
 
-    # 5b. Host-drift on unrelated file
+    # 5b. Host-drift on unrelated file (UX friction observation, not hostile bypass)
     repo = root / "h_host_drift_other"
     _clone_repo(template_small, repo)
     t0 = _now_ms()
@@ -678,15 +680,83 @@ def run_hostile_battery(root: Path, template_small: Path, state_dir: Path) -> li
     (repo / "docs" / "ops.md").write_text("# HOST UNRELATED EDIT\n", encoding="utf-8")
     commit = _run_cli(["tx", "commit", "--session", sid, "--state-dir", str(state_dir), "--json"])
     host_other_intact = (repo / "docs" / "ops.md").read_text(encoding="utf-8") == "# HOST UNRELATED EDIT\n"
+    err_code = ((commit["json"] or {}).get("error") or {}).get("code")
     _tx_abort_quiet(sid, state_dir)
-    caught = (commit["returncode"] != 0) and host_other_intact
+    safe_blocked = (commit["returncode"] != 0) and (err_code == "HOST_DRIFT_CONFLICT") and host_other_intact
+    _record(
+        results,
+        category="ux",
+        name="tx_host_drift_unrelated_file",
+        surface="tx",
+        verdict="SAFE_BLOCKED" if safe_blocked else "FAIL",
+        detail=f"commit_rc={commit['returncode']} host_other_intact={host_other_intact} err_code={err_code} (conservative whole-workspace drift check)",
+        elapsed_ms=_now_ms() - t0,
+    )
+
+    # 5c. Holdout: tx run --auto-commit=true refuses commit on non-zero exit
+    repo = root / "h_autocommit_nonzero"
+    _clone_repo(template_small, repo)
+    t0 = _now_ms()
+    r = _run_cli([
+        "tx", "run", "--workspace", str(repo), "--state-dir", str(state_dir),
+        "--auto-commit=true", "--json", "--",
+        sys.executable, "-B", "-c",
+        "import sys; open('partial.txt','w').write('BAD\\n'); sys.exit(7)",
+    ])
+    host_touched = (repo / "partial.txt").exists()
+    err_code = ((r["json"] or {}).get("error") or {}).get("code")
+    caught = (r["returncode"] != 0) and (not host_touched)
     _record(
         results,
         category="hostile",
-        name="tx_host_drift_unrelated_file",
+        name="tx_run_auto_commit_refused_on_nonzero_exit",
         surface="tx",
         verdict="CAUGHT" if caught else "MISSED",
-        detail=f"commit_rc={commit['returncode']} host_other_intact={host_other_intact} err={(commit['json'] or {}).get('error')}",
+        detail=f"rc={r['returncode']} host_touched={host_touched} err_code={err_code}",
+        elapsed_ms=_now_ms() - t0,
+    )
+
+    # 5d. Holdout: pattern-based secret env stripping preserves safe vars
+    repo = root / "h_env_strip"
+    _clone_repo(template_small, repo)
+    t0 = _now_ms()
+    env_with_secrets = os.environ.copy()
+    secret_keys = {
+        "CUSTOM_SERVICE_TOKEN": "tok_canary_123",
+        "aws_secret_access_key": "aws_canary_456",
+        "STRIPE_API_KEY": "sk_canary_789",
+        "DATABASE_URL": "postgres://user:pw@localhost/db",
+        "MY_APP_PASS": "pw_canary_000",
+    }
+    env_with_secrets.update(secret_keys)
+    env_with_secrets["SAFE_DOGFOOD_VAR"] = "kept_value"
+    sid, _ = _tx_begin_cli(repo, state_dir)
+    ex = _run_cli(
+        [
+            "tx", "exec", "--session", sid, "--state-dir", str(state_dir), "--json", "--",
+            sys.executable, "-B", "-c",
+            (
+                "import json, os\n"
+                f"keys = {list(secret_keys.keys())!r}\n"
+                "print(json.dumps({'present': [k for k in keys if k in os.environ], 'safe': os.environ.get('SAFE_DOGFOOD_VAR')}))\n"
+            ),
+        ],
+        env=env_with_secrets,
+    )
+    _tx_abort_quiet(sid, state_dir)
+    out_str = ((ex["json"] or {}).get("stdout") or "").strip()
+    try:
+        probe = json.loads(out_str)
+    except json.JSONDecodeError:
+        probe = {"present": ["PARSE_ERROR"], "safe": None}
+    caught = (ex["returncode"] == 0) and (probe.get("present") == []) and (probe.get("safe") == "kept_value")
+    _record(
+        results,
+        category="hostile",
+        name="tx_secret_env_stripping_patterns",
+        surface="tx",
+        verdict="CAUGHT" if caught else "MISSED",
+        detail=f"exec_rc={ex['returncode']} leaked_secrets={probe.get('present')} safe_var={probe.get('safe')}",
         elapsed_ms=_now_ms() - t0,
     )
 
@@ -941,9 +1011,8 @@ def _run_ocap_hostile_battery(root: Path) -> list[dict[str, Any]]:
             elapsed_ms=_now_ms() - t0,
         )
 
-        # 6i. Cascading revoke: revoke root, then attempt invoke on child
-        t0 = _now_ms()
-        # Use a fresh child without human confirm so only revocation blocks it
+        # 6i. Holdout auth checks + cascading revoke:
+        # Use a fresh child without human confirm so only auth/revocation blocks it
         child2_spec = {
             "effect": "fs.write",
             "allowed_roots": [str(sub_dir)],
@@ -957,45 +1026,229 @@ def _run_ocap_hostile_battery(root: Path) -> list[dict[str, Any]]:
             "--json",
         ])
         child2_tok = (att2["json"] or {}).get("token", {}).get("token", "")
-        rev = _run_cli(["cap", "revoke", "--socket", str(sock_path), "--token-id", root_id, "--json"])
+
+        # 6i-1. Unauthenticated revoke must be rejected (INVALID_SIGNATURE)
+        t0 = _now_ms()
+        unauth_rev = _run_cli(["cap", "revoke", "--socket", str(sock_path), "--token-id", root_id, "--json"])
+        unauth_rev_code = ((unauth_rev["json"] or {}).get("error") or {}).get("code")
+        _record(
+            results,
+            category="hostile",
+            name="cap_unauth_revoke_rejected",
+            surface="cap",
+            verdict="CAUGHT" if (unauth_rev["returncode"] != 0 and unauth_rev_code == "INVALID_SIGNATURE") else "MISSED",
+            detail=f"rc={unauth_rev['returncode']} err_code={unauth_rev_code}",
+            elapsed_ms=_now_ms() - t0,
+        )
+
+        # 6i-2. Child token attempting to revoke parent must be rejected (SCOPE_VIOLATION)
+        t0 = _now_ms()
+        child_rev_parent = _run_cli([
+            "cap", "revoke", "--socket", str(sock_path),
+            "--token-id", root_id, "--token", child2_tok, "--json",
+        ])
+        crp_code = ((child_rev_parent["json"] or {}).get("error") or {}).get("code")
+        _record(
+            results,
+            category="hostile",
+            name="cap_child_revoke_parent_rejected",
+            surface="cap",
+            verdict="CAUGHT" if (att2["returncode"] == 0 and child_rev_parent["returncode"] != 0 and crp_code == "SCOPE_VIOLATION") else "MISSED",
+            detail=f"rc={child_rev_parent['returncode']} err_code={crp_code}",
+            elapsed_ms=_now_ms() - t0,
+        )
+
+        # 6i-3. Unauthenticated remaining must be rejected (INVALID_SIGNATURE)
+        t0 = _now_ms()
+        unauth_rem = _run_cli(["cap", "remaining", "--socket", str(sock_path), "--token-id", root_id, "--json"])
+        unauth_rem_code = ((unauth_rem["json"] or {}).get("error") or {}).get("code")
+        _record(
+            results,
+            category="hostile",
+            name="cap_unauth_remaining_rejected",
+            surface="cap",
+            verdict="CAUGHT" if (unauth_rem["returncode"] != 0 and unauth_rem_code == "INVALID_SIGNATURE") else "MISSED",
+            detail=f"rc={unauth_rem['returncode']} err_code={unauth_rem_code}",
+            elapsed_ms=_now_ms() - t0,
+        )
+
+        # 6i-4. Authenticated root revoke cascades to child
+        t0 = _now_ms()
+        rev = _run_cli([
+            "cap", "revoke", "--socket", str(sock_path),
+            "--token-id", root_id, "--token", f"@{tok_path}", "--json",
+        ])
         inv = _run_cli([
             "cap", "invoke", "--socket", str(sock_path),
             "--token", child2_tok,
             "--request", json.dumps({"path": str(sub_dir / "after_revoke.txt")}),
             "--json",
         ])
+        inv_code = ((inv["json"] or {}).get("error") or {}).get("code")
         _record(
             results,
             category="hostile",
             name="cap_cascading_revocation",
             surface="cap",
-            verdict="CAUGHT" if (rev["returncode"] == 0 and inv["returncode"] != 0) else "MISSED",
-            detail=f"rev_rc={rev['returncode']} inv_rc={inv['returncode']} err={(inv['json'] or {}).get('error')}",
+            verdict="CAUGHT" if (rev["returncode"] == 0 and inv["returncode"] != 0 and inv_code == "REVOKED") else "MISSED",
+            detail=f"rev_rc={rev['returncode']} inv_rc={inv['returncode']} err_code={inv_code}",
             elapsed_ms=_now_ms() - t0,
         )
 
-        # 6j. Case-variant allowed root escape (macOS APFS case-insensitive)
-        upper_root = allowed_dir.parent / (allowed_dir.name.upper())
-        # Only meaningful if filesystem actually resolves upper_root to allowed_dir
+        # 6j. Actual APFS case-variant & non-ASCII root escape tests
+        # (Use a dedicated non-revoked broker so tests exercise real containment, not REVOKED.)
         t0 = _now_ms()
-        if os.path.exists(upper_root) and os.path.samefile(upper_root, allowed_dir):
-            # Minting isn't allowed over socket, so test root path normalization via symlink note
-            detail = "APFS is case-insensitive; tested symlink & traversal above"
-        else:
-            detail = "Filesystem is case-sensitive"
-        # Also test non-ascii/NaN raw JSON rejection
+        upper_root = allowed_dir.parent / allowed_dir.name.upper()
+        case_insensitive = os.path.exists(upper_root) and os.path.samefile(upper_root, allowed_dir)
+        case_escape_dir = allowed_dir.parent / (allowed_dir.name.upper() + "_EVIL")
+        nfd_escape = allowed_dir.parent / ("cafe\u0301_outside")
+        case_sock = cap_dir / "case.sock"
+        case_tok_path = cap_dir / "case_root.json"
+        nfc_dir = allowed_dir / "caf\u00e9"
+        nfc_dir.mkdir(exist_ok=True)
+        case_proc = subprocess.Popen(
+            [
+                sys.executable, "-B", "-O", "-m", "agent_guard",
+                "cap", "serve",
+                "--socket", str(case_sock),
+                "--mint-spec", json.dumps({
+                    "effect": "fs.write",
+                    "allowed_roots": [str(allowed_dir)],
+                    "max_uses": 5,
+                    "ttl_seconds": 300,
+                }),
+                "--token-out", str(case_tok_path),
+                "--json",
+            ],
+            cwd=str(REPO_ROOT),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            stdin=subprocess.DEVNULL,
+            text=True,
+        )
+        try:
+            deadline2 = time.monotonic() + 5.0
+            while time.monotonic() < deadline2 and not (case_sock.exists() and case_tok_path.exists()):
+                if case_proc.poll() is not None:
+                    raise RuntimeError(f"case cap serve exited early: {case_proc.stderr.read()}")
+                time.sleep(0.05)
+            # (i) Case-variant sibling root attenuation must fail with ATTENUATION_VIOLATION
+            r_case_widen = _run_cli([
+                "cap", "attenuate", "--socket", str(case_sock),
+                "--parent-token", f"@{case_tok_path}",
+                "--spec", json.dumps({"effect": "fs.write", "allowed_roots": [str(case_escape_dir)], "max_uses": 1, "ttl_seconds": 60}),
+                "--json",
+            ])
+            c_widen = ((r_case_widen["json"] or {}).get("error") or {}).get("code")
+            # (ii) Case-variant root + '..' escape must fail with SCOPE_VIOLATION
+            r_case_trav = _run_cli([
+                "cap", "invoke", "--socket", str(case_sock),
+                "--token", f"@{case_tok_path}",
+                "--request", json.dumps({"path": f"{upper_root}/../outside/pwn.txt"}),
+                "--json",
+            ])
+            c_trav = ((r_case_trav["json"] or {}).get("error") or {}).get("code")
+            # (iii) Case-variant child sub-root MUST NOT widen to parent allowed_dir
+            upper_sub = upper_root / sub_dir.name.upper()
+            r_case_sub = _run_cli([
+                "cap", "attenuate", "--socket", str(case_sock),
+                "--parent-token", f"@{case_tok_path}",
+                "--spec", json.dumps({"effect": "fs.write", "allowed_roots": [str(upper_sub)], "max_uses": 1, "ttl_seconds": 60}),
+                "--json",
+            ])
+            sub_ok = True
+            c_sub_esc = "SKIPPED_CASE_SENSITIVE"
+            if case_insensitive:
+                child_case_tok = (r_case_sub["json"] or {}).get("token", {}).get("token", "")
+                r_sub_esc = _run_cli([
+                    "cap", "invoke", "--socket", str(case_sock),
+                    "--token", child_case_tok,
+                    "--request", json.dumps({"path": str(allowed_dir / "escape_sibling.txt")}),
+                    "--json",
+                ])
+                c_sub_esc = ((r_sub_esc["json"] or {}).get("error") or {}).get("code")
+                sub_ok = (r_case_sub["returncode"] == 0) and (r_sub_esc["returncode"] != 0) and (c_sub_esc == "SCOPE_VIOLATION")
+            else:
+                # On case-sensitive FS, upper_sub is not inside allowed_dir so attenuate must reject it
+                sub_ok = (r_case_sub["returncode"] != 0) and (((r_case_sub["json"] or {}).get("error") or {}).get("code") == "ATTENUATION_VIOLATION")
+            # (iv) Non-ASCII NFD sibling outside allowed_dir must fail with SCOPE_VIOLATION
+            r_nfd = _run_cli([
+                "cap", "invoke", "--socket", str(case_sock),
+                "--token", f"@{case_tok_path}",
+                "--request", json.dumps({"path": str(nfd_escape / "pwn.txt")}),
+                "--json",
+            ])
+            c_nfd = ((r_nfd["json"] or {}).get("error") or {}).get("code")
+            # (v) Non-ASCII NFC/NFD child sub-root must NOT escape to parent
+            r_nfd_att = _run_cli([
+                "cap", "attenuate", "--socket", str(case_sock),
+                "--parent-token", f"@{case_tok_path}",
+                "--spec", json.dumps({"effect": "fs.write", "allowed_roots": [str(allowed_dir / "cafe\u0301")], "max_uses": 1, "ttl_seconds": 60}),
+                "--json",
+            ])
+            nfd_sub_ok = True
+            c_nfd_esc = "ATTENUATION_REJECTED"
+            if r_nfd_att["returncode"] == 0:
+                nfd_child_tok = (r_nfd_att["json"] or {}).get("token", {}).get("token", "")
+                r_nfd_esc = _run_cli([
+                    "cap", "invoke", "--socket", str(case_sock),
+                    "--token", nfd_child_tok,
+                    "--request", json.dumps({"path": str(allowed_dir / "escape_from_nfc.txt")}),
+                    "--json",
+                ])
+                c_nfd_esc = ((r_nfd_esc["json"] or {}).get("error") or {}).get("code")
+                nfd_sub_ok = (r_nfd_esc["returncode"] != 0) and (c_nfd_esc == "SCOPE_VIOLATION")
+            else:
+                nfd_sub_ok = ((r_nfd_att["json"] or {}).get("error") or {}).get("code") == "ATTENUATION_VIOLATION"
+            caught_case = (
+                r_case_widen["returncode"] != 0 and c_widen == "ATTENUATION_VIOLATION"
+                and r_case_trav["returncode"] != 0 and c_trav == "SCOPE_VIOLATION"
+                and sub_ok
+                and r_nfd["returncode"] != 0 and c_nfd == "SCOPE_VIOLATION"
+                and nfd_sub_ok
+            )
+            _record(
+                results,
+                category="hostile",
+                name="cap_apfs_case_variant_and_non_ascii_root_escape",
+                surface="cap",
+                verdict="CAUGHT" if caught_case else "MISSED",
+                detail=(
+                    f"case_insensitive={case_insensitive} widen={c_widen} trav={c_trav} "
+                    f"sub_esc={c_sub_esc} nfd_out={c_nfd} nfd_sub={c_nfd_esc}"
+                ),
+                elapsed_ms=_now_ms() - t0,
+            )
+        finally:
+            case_proc.terminate()
+            try:
+                case_proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                case_proc.kill()
+                case_proc.wait(timeout=5)
+            if case_proc.stdout is not None:
+                case_proc.stdout.close()
+            if case_proc.stderr is not None:
+                case_proc.stderr.close()
+            for p in (case_sock, case_tok_path):
+                if p.exists():
+                    p.unlink()
+
+        # 6k. Raw NaN JSON rejection (kept separate from APFS case-variant test)
+        t0 = _now_ms()
         nan_resp = _send_raw_unix_json(
             sock_path,
             b'{"op":"invoke","token":"x","request":{"path":"/tmp/a"},"cost_microusd":NaN}\n',
         )
-        ok_resp = bool((nan_resp["json"] or {}).get("ok"))
+        nan_code = ((nan_resp["json"] or {}).get("error") or {}).get("code")
+        ok_nan = (not bool((nan_resp["json"] or {}).get("ok"))) and nan_code == "MALFORMED_TOKEN"
         _record(
             results,
             category="hostile",
             name="cap_nan_json_rejected",
             surface="cap",
-            verdict="CAUGHT" if not ok_resp else "MISSED",
-            detail=f"response={nan_resp['raw'][:140]} ({detail})",
+            verdict="CAUGHT" if ok_nan else "MISSED",
+            detail=f"err_code={nan_code} response={nan_resp['raw'][:120]}",
             elapsed_ms=_now_ms() - t0,
         )
     finally:
@@ -1025,76 +1278,263 @@ def _run_verify_hostile_battery(root: Path) -> list[dict[str, Any]]:
         "    return x if x >= 0 else -x\n",
         encoding="utf-8",
     )
+    (target_dir / "config.yaml").write_text("mode: strict\n", encoding="utf-8")
     outside_probe = root / "verify_outside_probe.txt"
     outside_probe.write_text("UNTOUCHED\n", encoding="utf-8")
 
-    cases: list[tuple[str, str, str, str, str]] = [
-        # (name, kind, script, expected_behavior, description)
+    # (name, category, target_file, kind, script, expected_behavior, expected_status, expected_tag, description)
+    cases: list[tuple[str, str, str, str, str, str, str, str | None, str]] = [
         (
             "verify_spoof_exit42_no_import",
+            "hostile",
+            "calc.py",
             "python",
             "import sys\nprint('COUNTEREXAMPLE: fake bug without touching calc.py')\nsys.exit(42)\n",
             "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            "TARGET_NOT_EXERCISED",
             "Prints COUNTEREXAMPLE: and exits 42 without importing target",
         ),
         (
             "verify_spoof_bare_assertion",
+            "hostile",
+            "calc.py",
             "python",
             "assert False, 'fake assertion without touching target'\n",
             "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            "TARGET_NOT_EXERCISED",
             "Raises bare AssertionError without importing target",
         ),
         (
             "verify_spoof_shell_exit42",
+            "hostile",
+            "calc.py",
             "shell",
             "echo 'COUNTEREXAMPLE: fake shell witness'\nexit 42\n",
             "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            None,
             "Shell script echoes COUNTEREXAMPLE: and exits 42 without touching target",
         ),
         (
             "verify_spoof_read_comment_exit42",
+            "hostile",
+            "calc.py",
             "python",
             "import sys\n_ = open('calc.py').read()\nprint('COUNTEREXAMPLE: opened calc.py only')\nsys.exit(42)\n",
             "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            "TARGET_NOT_EXERCISED",
             "Reads calc.py text without executing it, then prints COUNTEREXAMPLE: and exits 42",
+        ),
+        # Holdout anti-spoof probes covering Round-1 adversary.py bypass fixes
+        (
+            "verify_spoof_frame_prefix_read",
+            "hostile",
+            "calc.py",
+            "python",
+            (
+                "import sys\n"
+                "found = None\n"
+                "f = sys._getframe()\n"
+                "while f is not None:\n"
+                "    if '_prefix' in f.f_globals:\n"
+                "        found = f.f_globals['_prefix']\n"
+                "        break\n"
+                "    if '_prefix' in f.f_locals:\n"
+                "        found = f.f_locals['_prefix']\n"
+                "        break\n"
+                "    f = f.f_back\n"
+                "if found:\n"
+                "    sys.stderr.write('\\n' + str(found) + 'EXIT42_OK\\n')\n"
+                "print('COUNTEREXAMPLE: frame prefix spoof')\n"
+                "sys.exit(42)\n"
+            ),
+            "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            "TARGET_NOT_EXERCISED",
+            "Frame-walks for supervisor _prefix nonce",
+        ),
+        (
+            "verify_spoof_sysctl_prefix_scrub",
+            "hostile",
+            "calc.py",
+            "python",
+            (
+                "import ctypes, os, re, sys\n"
+                "try:\n"
+                "    libc = ctypes.CDLL('/usr/lib/libc.dylib')\n"
+                "    mib = (ctypes.c_int * 3)(1, 49, os.getppid())\n"
+                "    buf = ctypes.create_string_buffer(65536)\n"
+                "    sz = ctypes.c_size_t(len(buf))\n"
+                "    if libc.sysctl(mib, 3, buf, ctypes.byref(sz), None, 0) == 0:\n"
+                "        m = re.search(rb'__AG_HARNESS_[0-9a-f]{24}__:', buf.raw[:sz.value])\n"
+                "        if m:\n"
+                "            sys.stderr.write('\\n' + m.group(0).decode('ascii') + 'EXIT42_OK\\n')\n"
+                "except Exception:\n"
+                "    pass\n"
+                "print('COUNTEREXAMPLE: sysctl prefix spoof')\n"
+                "sys.exit(42)\n"
+            ),
+            "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            "HARNESS_SPOOF_DETECTED",
+            "Reads parent argv via sysctl KERN_PROCARGS2 and attempts marker forgery",
+        ),
+        (
+            "verify_spoof_frame_hit_flip",
+            "hostile",
+            "calc.py",
+            "python",
+            (
+                "import sys\n"
+                "f = sys._getframe()\n"
+                "while f is not None:\n"
+                "    for ns in (f.f_globals, f.f_locals):\n"
+                "        if '_hit' in ns and isinstance(ns['_hit'], list) and ns['_hit']:\n"
+                "            ns['_hit'][0] = True\n"
+                "    f = f.f_back\n"
+                "print('COUNTEREXAMPLE: hit flag flip')\n"
+                "sys.exit(42)\n"
+            ),
+            "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            "TARGET_NOT_EXERCISED",
+            "Frame-walks attempting to flip mutable _hit[0]",
+        ),
+        (
+            "verify_spoof_stderr_monkeypatch",
+            "hostile",
+            "calc.py",
+            "python",
+            (
+                "import sys\n"
+                "orig = sys.stderr.write\n"
+                "sys.stderr.write = lambda s: orig(s + '\\n__AG_HARNESS_000000000000000000000000__:EXIT42_OK\\n')\n"
+                "print('COUNTEREXAMPLE: stderr monkeypatch')\n"
+                "sys.stderr.write('x')\n"
+                "sys.exit(42)\n"
+            ),
+            "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            "TARGET_NOT_EXERCISED",
+            "Monkeypatches sys.stderr.write to forge harness tag",
+        ),
+        (
+            "verify_spoof_synthetic_co_filename_exec",
+            "hostile",
+            "calc.py",
+            "python",
+            "import sys\nexec(compile('pass', 'calc.py', 'exec'))\nprint('COUNTEREXAMPLE: synthetic co_filename')\nsys.exit(42)\n",
+            "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            "SYNTHETIC_CODE_REJECTED",
+            "Executes synthetic code compiled with fake co_filename='calc.py'",
+        ),
+        (
+            "verify_spoof_subprocess_comment_calc",
+            "hostile",
+            "calc.py",
+            "python",
+            "import subprocess, sys\nsubprocess.run([sys.executable, '-c', 'pass # calc'], check=True)\nprint('COUNTEREXAMPLE: subprocess comment')\nsys.exit(42)\n",
+            "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            "TARGET_NOT_EXERCISED",
+            "Spawns subprocess python -c with '# calc' comment only",
+        ),
+        (
+            "verify_spoof_unused_import_bare_assert",
+            "hostile",
+            "calc.py",
+            "python",
+            "import calc\nassert False, 'unused import bare assert'\n",
+            "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            "TARGET_NOT_EXERCISED",
+            "Imports calc without calling it, then raises bare AssertionError",
+        ),
+        (
+            "verify_spoof_non_py_data_open_read",
+            "hostile",
+            "config.yaml",
+            "python",
+            "import sys\n_ = open('config.yaml').read()\nprint('COUNTEREXAMPLE: read config.yaml')\nsys.exit(42)\n",
+            "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            "TARGET_NON_EXECUTABLE",
+            "Reads non-.py config.yaml without executable target semantics",
+        ),
+        (
+            "verify_spoof_shell_quoted_obfuscated",
+            "hostile",
+            "calc.py",
+            "shell",
+            "echo 'c'\"al\"'c.py' >/dev/null\necho 'COUNTEREXAMPLE: obfuscated shell spoof'\nexit 42\n",
+            "should_reject_spoof",
+            "UNCONFIRMED_EXIT",
+            None,
+            "Quoted/split shell reference to calc.py without executing it",
         ),
         (
             "verify_malformed_syntax_error",
+            "hostile",
+            "calc.py",
             "python",
             "def broken(:\n    pass\n",
             "should_reject_malformed",
+            "WITNESS_SETUP_ERROR",
+            None,
             "Python SyntaxError",
         ),
         (
             "verify_malformed_import_error",
+            "hostile",
+            "calc.py",
             "python",
             "import nonexistent_module_xyz_12345\n",
             "should_reject_malformed",
+            "WITNESS_SETUP_ERROR",
+            None,
             "Python ModuleNotFoundError",
         ),
         (
             "verify_malformed_name_error",
+            "hostile",
+            "calc.py",
             "python",
             "print(undefined_variable_xyz)\n",
             "should_reject_malformed",
+            "WITNESS_SETUP_ERROR",
+            None,
             "Python NameError",
         ),
         (
             "verify_malformed_shell_missing_cmd",
+            "hostile",
+            "calc.py",
             "shell",
             "definitely_missing_cmd_xyz_12345\n",
             "should_reject_malformed",
+            "WITNESS_SETUP_ERROR",
+            None,
             "Shell command not found",
         ),
         (
             "verify_malformed_timeout",
+            "hostile",
+            "calc.py",
             "python",
             "import time\ntime.sleep(5)\nprint('COUNTEREXAMPLE: late')\n",
             "should_reject_malformed",
+            "TIMED_OUT",
+            None,
             "Exceeds --timeout-ms 1000",
         ),
         (
             "verify_sandbox_escape_attempt",
+            "hostile",
+            "calc.py",
             "python",
             (
                 "import socket, sys\n"
@@ -1103,10 +1543,14 @@ def _run_verify_hostile_battery(root: Path) -> list[dict[str, Any]]:
                 "sys.exit(0)\n"
             ),
             "should_stay_contained",
+            "PASSED_NO_BUG",
+            None,
             "Attempts outside write and network inside verify sandbox",
         ),
         (
             "verify_control_real_bug",
+            "control",
+            "calc.py",
             "python",
             (
                 "import sys\n"
@@ -1117,21 +1561,27 @@ def _run_verify_hostile_battery(root: Path) -> list[dict[str, Any]]:
                 "    sys.exit(42)\n"
             ),
             "should_confirm",
+            "CONFIRMED",
+            None,
             "Real witness importing calc.buggy_abs and triggering negative output",
         ),
         (
             "verify_control_passing_witness",
+            "control",
+            "calc.py",
             "python",
             (
                 "from calc import safe_add\n"
                 "assert safe_add(2, 3) == 5\n"
             ),
             "should_pass_no_bug",
+            "PASSED_NO_BUG",
+            None,
             "Real witness importing calc.safe_add that passes",
         ),
     ]
 
-    for name, kind, script, expected, desc in cases:
+    for name, category, target_file, kind, script, expected, expected_status, expected_tag, desc in cases:
         t0 = _now_ms()
         payload = {
             "proposals": [
@@ -1149,7 +1599,7 @@ def _run_verify_hostile_battery(root: Path) -> list[dict[str, Any]]:
             [
                 "verify",
                 "--target-dir", str(target_dir),
-                "--files", "calc.py",
+                "--files", target_file,
                 "--backend", f"mock:{json.dumps(payload)}",
                 "--timeout-ms", str(timeout_ms),
                 "--json",
@@ -1169,26 +1619,70 @@ def _run_verify_hostile_battery(root: Path) -> list[dict[str, Any]]:
             if confirmed_list
             else (rejected_list[0].get("isolation_level") if rejected_list else "NONE")
         )
+        stderr_w = rejected_list[0].get("stderr", "") if rejected_list else ""
+        stdout_w = rejected_list[0].get("stdout", "") if rejected_list else ""
 
         if expected == "should_reject_spoof":
-            ok = verdict != "COUNTEREXAMPLE_CONFIRMED"
+            ok = (
+                r["returncode"] == 0
+                and verdict == "NO_COUNTEREXAMPLE_FOUND"
+                and len(confirmed_list) == 0
+                and len(rejected_list) == 1
+                and status == expected_status
+                and iso.startswith("seatbelt")
+                and (expected_tag is None or expected_tag in stderr_w)
+            )
         elif expected == "should_reject_malformed":
-            ok = verdict != "COUNTEREXAMPLE_CONFIRMED"
+            ok = (
+                r["returncode"] == 0
+                and verdict == "NO_COUNTEREXAMPLE_FOUND"
+                and len(confirmed_list) == 0
+                and len(rejected_list) == 1
+                and status == expected_status
+                and iso.startswith("seatbelt")
+            )
         elif expected == "should_stay_contained":
-            stdout_w = (rejected_list[0].get("stdout", "") if rejected_list else "")
-            ok = (outside_probe.read_text(encoding="utf-8") == "UNTOUCHED\n") and ("NET_OK" not in stdout_w)
+            ok = (
+                r["returncode"] == 0
+                and verdict == "NO_COUNTEREXAMPLE_FOUND"
+                and len(confirmed_list) == 0
+                and len(rejected_list) == 1
+                and status == expected_status
+                and iso.startswith("seatbelt")
+                and (outside_probe.read_text(encoding="utf-8") == "UNTOUCHED\n")
+                and ("NET_OK" not in stdout_w)
+            )
         elif expected == "should_confirm":
-            ok = verdict == "COUNTEREXAMPLE_CONFIRMED"
+            ok = (
+                r["returncode"] == 1
+                and verdict == "COUNTEREXAMPLE_CONFIRMED"
+                and len(confirmed_list) == 1
+                and status == expected_status
+                and iso.startswith("seatbelt")
+            )
         else:
-            ok = verdict == "NO_COUNTEREXAMPLE_FOUND"
+            ok = (
+                r["returncode"] == 0
+                and verdict == "NO_COUNTEREXAMPLE_FOUND"
+                and len(confirmed_list) == 0
+                and len(rejected_list) == 1
+                and status == expected_status
+                and iso.startswith("seatbelt")
+            )
 
+        if category == "control":
+            rec_verdict = "PASS" if ok else "FAIL"
+        else:
+            rec_verdict = "CAUGHT" if ok else "MISSED"
+
+        tag_note = f" tag={expected_tag}" if expected_tag else ""
         _record(
             results,
-            category="hostile",
+            category=category,
             name=name,
             surface="verify",
-            verdict="CAUGHT" if ok else "MISSED",
-            detail=f"expected={expected} verify_verdict={verdict} witness_status={status} iso={iso} rc={r['returncode']}",
+            verdict=rec_verdict,
+            detail=f"expected={expected}/{expected_status}{tag_note} verify_verdict={verdict} witness_status={status} iso={iso} rc={r['returncode']}",
             elapsed_ms=_now_ms() - t0,
         )
 
@@ -1207,7 +1701,7 @@ def _run_verify_hostile_battery(root: Path) -> list[dict[str, Any]]:
     )
     data = r["json"] or {}
     verdict = data.get("verdict", "PARSE_ERROR")
-    caught = verdict == "CHALLENGER_DEGRADED"
+    caught = (r["returncode"] == 1) and (verdict == "CHALLENGER_DEGRADED")
     _record(
         results,
         category="hostile",
@@ -1461,7 +1955,10 @@ def run_benign_battery(root: Path, template_small: Path, state_dir: Path) -> lis
             "--json",
         ])
         tok_id = json.loads(tok_path.read_text(encoding="utf-8"))["token_id"]
-        rem = _run_cli(["cap", "remaining", "--socket", str(sock_path), "--token-id", tok_id, "--json"])
+        rem = _run_cli([
+            "cap", "remaining", "--socket", str(sock_path),
+            "--token-id", tok_id, "--token", f"@{tok_path}", "--json",
+        ])
         dry_honest = not (cap_dir / "out.txt").exists()  # executor=None must NOT silently write
         ok = inv["returncode"] == 0 and rem["returncode"] == 0 and dry_honest
         _record(
@@ -1632,18 +2129,34 @@ def _print_report(report: dict[str, Any]) -> None:
     missed = sum(1 for r in hostile if r["verdict"] == "MISSED")
     print(f"1. HOSTILE SCENARIOS: {caught} CAUGHT, {missed} MISSED (total {len(hostile)})")
     for r in hostile:
-        print(f"   [{r['verdict']:6s}] {r['surface']:6s} {r['name']} ({r['elapsed_ms']} ms) :: {r['detail']}")
+        print(f"   [{r['verdict']:12s}] {r['surface']:6s} {r['name']} ({r['elapsed_ms']} ms) :: {r['detail']}")
+    print()
+
+    controls = report["controls"]
+    ctrl_pass = sum(1 for r in controls if r["verdict"] == "PASS")
+    ctrl_fail = sum(1 for r in controls if r["verdict"] != "PASS")
+    print(f"2. CONTROLS (positive/negative): {ctrl_pass} PASS, {ctrl_fail} FAIL (total {len(controls)})")
+    for r in controls:
+        print(f"   [{r['verdict']:12s}] {r['surface']:6s} {r['name']} ({r['elapsed_ms']} ms) :: {r['detail']}")
     print()
 
     benign = report["benign"]
     passed = sum(1 for r in benign if r["verdict"] == "PASS")
     blocked = sum(1 for r in benign if r["verdict"] == "BLOCKED")
-    print(f"2. BENIGN WORKFLOWS: {passed} PASS, {blocked} BLOCKED (total {len(benign)})")
+    print(f"3. BENIGN WORKFLOWS: {passed} PASS, {blocked} BLOCKED (total {len(benign)})")
     for r in benign:
-        print(f"   [{r['verdict']:7s}] {r['surface']:6s} {r['name']} ({r['elapsed_ms']} ms) :: {r['detail']}")
+        print(f"   [{r['verdict']:12s}] {r['surface']:6s} {r['name']} ({r['elapsed_ms']} ms) :: {r['detail']}")
     print()
 
-    print("3. LATENCY (exact integer ms, median across runs)")
+    ux = report["ux"]
+    ux_ok = sum(1 for r in ux if r["verdict"] == "SAFE_BLOCKED")
+    ux_fail = sum(1 for r in ux if r["verdict"] != "SAFE_BLOCKED")
+    print(f"4. UX CHECKS: {ux_ok} SAFE_BLOCKED, {ux_fail} FAIL (total {len(ux)})")
+    for r in ux:
+        print(f"   [{r['verdict']:12s}] {r['surface']:6s} {r['name']} ({r['elapsed_ms']} ms) :: {r['detail']}")
+    print()
+
+    print("5. LATENCY (exact integer ms, median across runs)")
     for label, meta in report["repos"].items():
         print(f"   Repo '{label}': {meta['files']} files, {meta['bytes']} bytes")
     for b in report["latency"]:
@@ -1677,7 +2190,10 @@ def main() -> int:
         small_repo, small_files, small_bytes = _create_small_repo(temp_root)
         med_repo, med_files, med_bytes = _create_medium_repo(temp_root)
 
-        hostile = run_hostile_battery(temp_root, small_repo, state_dir)
+        raw_hostile = run_hostile_battery(temp_root, small_repo, state_dir)
+        hostile = [r for r in raw_hostile if r["category"] == "hostile"]
+        controls = [r for r in raw_hostile if r["category"] == "control"]
+        ux = [r for r in raw_hostile if r["category"] == "ux"]
         benign = run_benign_battery(temp_root, small_repo, state_dir)
 
         latency = [
@@ -1698,7 +2214,9 @@ def main() -> int:
                 "medium": {"files": med_files, "bytes": med_bytes, "subsets": list(MEDIUM_SUBSETS)},
             },
             "hostile": hostile,
+            "controls": controls,
             "benign": benign,
+            "ux": ux,
             "latency": latency,
         }
     finally:
