@@ -40,14 +40,14 @@ are written in.
 **Does not show.** How any such thing arose. The kinds, the making rule, the supply and the first
 accident are all given. A state says only present or absent, so thinning out, amounts and a wall
 made by the thing are outside it. `lateReturn` does not say that the new thing leads to the missing
-part, which `Dao.Core.Structure.ComingBack` takes up, nor how such a rule comes to be, and it is silent on a part that its own absence lets be made
+part, which `Dao.Core.SelfKeeping.ComingBack` takes up, nor how such a rule comes to be, and it is silent on a part that its own absence lets be made
 at once; `alarmAlone` shows that a response to loss need not repair. The unbounded line is not built
 as a `World` here; only finitely many places are. The largest part that holds itself up is a list of kinds, not an individual: two bodies of
 the same make are not told apart. The facts used are close to known ones on order-preserving
 systems, siphons and autocatalytic sets, and no novelty is claimed.
 -/
 
-namespace Dao.Core.Structure.SelfKeeping
+namespace Dao.Core.SelfKeeping.SelfKeeping
 
 universe u v
 
@@ -1040,4 +1040,4 @@ theorem noFoodNoFire (a : Nat → Bool) : ∀ z, spread a (fun _ => true) z = fa
   | 0 => by show (a 0 && false) = false; cases a 0 <;> rfl
   | z + 1 => by show ((a z || a (z + 1)) && false) = false; cases (a z || a (z + 1)) <;> rfl
 
-end Dao.Core.Structure.SelfKeeping
+end Dao.Core.SelfKeeping.SelfKeeping

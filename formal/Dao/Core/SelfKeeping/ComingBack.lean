@@ -1,5 +1,5 @@
 import Dao.Core.Kernel.Link
-import Dao.Core.Structure.SelfKeeping
+import Dao.Core.SelfKeeping.SelfKeeping
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -69,10 +69,10 @@ and the way back may also end at a part made though nothing is there. `Renewal.h
 supporters that were really there at earlier turns; here nothing is followed in time.
 -/
 
-namespace Dao.Core.Structure.ComingBack
+namespace Dao.Core.SelfKeeping.ComingBack
 
 open Dao.Core.Kernel.Link (Accounted lateOrRound)
-open Dao.Core.Structure.SelfKeeping
+open Dao.Core.SelfKeeping.SelfKeeping
 
 universe u
 
@@ -1340,4 +1340,4 @@ theorem nextTimeEither :
                 rw [ih]; rfl
     exact all none
 
-end Dao.Core.Structure.ComingBack
+end Dao.Core.SelfKeeping.ComingBack

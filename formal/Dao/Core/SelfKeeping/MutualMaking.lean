@@ -1,4 +1,4 @@
-import Dao.Core.Structure.Renewal
+import Dao.Core.SelfKeeping.Renewal
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -78,12 +78,12 @@ that some partners cannot do without each other and others can is an old distinc
 living things, and no novelty is claimed.
 -/
 
-namespace Dao.Core.Structure.MutualMaking
+namespace Dao.Core.SelfKeeping.MutualMaking
 
-open Dao.Core.Structure.GoingOn
-open Dao.Core.Structure.Upkeep hiding total
-open Dao.Core.Structure.Upkeep.World
-open Dao.Core.Structure.Renewal
+open Dao.Core.SelfKeeping.GoingOn
+open Dao.Core.SelfKeeping.Upkeep hiding total
+open Dao.Core.SelfKeeping.Upkeep.World
+open Dao.Core.SelfKeeping.Renewal
 open Dao.Core.Kernel.Arithmetic
 
 universe u v w
@@ -633,4 +633,4 @@ theorem meadowEnds {m : Item Bool Unit → Nat} (b : Bounded 1 m) (k : Bool) :
     rw [(meadowForms f).trans sup]; exact Nat.succ_pos 1)
   exact Nat.lt_irrefl 2 (meadowGains more).2
 
-end Dao.Core.Structure.MutualMaking
+end Dao.Core.SelfKeeping.MutualMaking

@@ -1,5 +1,5 @@
 import Dao.Core.Kernel.Link
-import Dao.Core.Structure.Upkeep
+import Dao.Core.SelfKeeping.Upkeep
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -70,11 +70,11 @@ what is there late always descends from a circle (`RenewalClosure`, `RenewalLink
 free, and `helpedInCircle` says so.
 -/
 
-namespace Dao.Core.Structure.Renewal
+namespace Dao.Core.SelfKeeping.Renewal
 
-open Dao.Core.Structure.GoingOn
-open Dao.Core.Structure.Upkeep hiding total
-open Dao.Core.Structure.Upkeep.World
+open Dao.Core.SelfKeeping.GoingOn
+open Dao.Core.SelfKeeping.Upkeep hiding total
+open Dao.Core.SelfKeeping.Upkeep.World
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Link
 
@@ -604,10 +604,10 @@ theorem formedWhen {m : Item Kind Stock → Nat} {does : Nat → List P} {k : Ki
       (0 < m (.part k (n + t)) ∧ (t = 0 ∨ n + t ≤ N))
   | 0, _, there => .inr ⟨there, .inl rfl⟩
   | t + 1, n, there => by
-    have there : 0 < Dao.Core.Structure.Upkeep.total (fresh M kinds) (does t) (.part k n) +
+    have there : 0 < Dao.Core.SelfKeeping.Upkeep.total (fresh M kinds) (does t) (.part k n) +
         (if n < N then (forming M kinds N).rest (does t) ((forming M kinds N).doing.state m does t)
           (.part k (n + 1)) else 0) := there
-    cases zeroOrPos (Dao.Core.Structure.Upkeep.total (fresh M kinds) (does t) (.part k n)) with
+    cases zeroOrPos (Dao.Core.SelfKeeping.Upkeep.total (fresh M kinds) (does t) (.part k n)) with
     | inr made =>
       obtain ⟨p, hp, f⟩ := someGives (fresh M kinds) (.part k n) made
       have f : 0 < (if n + 1 = M.span k then M.forms p k else 0) := f
@@ -912,4 +912,4 @@ theorem wholeWithoutThePart : KeepsOn lapsing [false, true] 2 (fun _ => True) �
   exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (totalLtOfMem hp (by decide)
     (fun q _ => by cases q <;> decide)) (r.2 ()))
 
-end Dao.Core.Structure.Renewal
+end Dao.Core.SelfKeeping.Renewal

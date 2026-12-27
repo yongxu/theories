@@ -1,4 +1,4 @@
-import Dao.Core.Structure.Renewal
+import Dao.Core.SelfKeeping.Renewal
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -35,11 +35,11 @@ Farkas for linear inequalities, by the known elimination of Fourier and Motzkin;
 1989 lists it for Petri nets. No novelty is claimed.
 -/
 
-namespace Dao.Core.Structure.RunningDown
+namespace Dao.Core.SelfKeeping.RunningDown
 
-open Dao.Core.Structure.GoingOn
-open Dao.Core.Structure.Upkeep
-open Dao.Core.Structure.Upkeep.World (cost costPos)
+open Dao.Core.SelfKeeping.GoingOn
+open Dao.Core.SelfKeeping.Upkeep
+open Dao.Core.SelfKeeping.Upkeep.World (cost costPos)
 open Dao.Core.Kernel.Arithmetic hiding total totalAppend
 
 universe u v w
@@ -358,7 +358,7 @@ theorem notBoth (W : World C P) {ps : List P} {r : P} :
 def timesDone [DecidableEq P] (r : P) (l : List P) : Nat :=
   cost (fun p => if p = r then 1 else 0) l
 
-open Dao.Core.Structure.Renewal in
+open Dao.Core.SelfKeeping.Renewal in
 /-- Among parts that age and stocks that run out, with no act that needs a supporter: either from
 some state the act can be done again and again for ever, or some weight bounds how many times it is
 done in any course, by what there is and what the parts there will still bring in. -/
@@ -399,4 +399,4 @@ theorem boundedOrForEver {Kind : Type u} {Stock : Type w} [DecidableEq P]
       | isTrue same => rw [itePos' same, same]; exact loses
       | isFalse other => rw [iteNeg' other]; exact noGain p (every p)
 
-end Dao.Core.Structure.RunningDown
+end Dao.Core.SelfKeeping.RunningDown

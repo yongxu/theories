@@ -1,4 +1,4 @@
-import Dao.Core.Structure.Upkeep
+import Dao.Core.SelfKeeping.Upkeep
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -52,10 +52,10 @@ store and a number of readers, and let the supply come and go within one history
 gives other numbers of turns.
 -/
 
-namespace Dao.Core.Structure.Rebuilding
+namespace Dao.Core.SelfKeeping.Rebuilding
 
-open Dao.Core.Structure.GoingOn
-open Dao.Core.Structure.Upkeep
+open Dao.Core.SelfKeeping.GoingOn
+open Dao.Core.SelfKeeping.Upkeep
 open Dao.Core.Kernel.Arithmetic (addSubOfLe itePos' iteNeg' subAddCancel)
 
 /-! ## 1. Four worlds -/
@@ -552,4 +552,4 @@ theorem rebuiltFromStore (lasts : 1 ≤ s) (stored : 1 ≤ m .store) :
       There ((world s .store).doing.state m does 1) :=
   rebuiltOnce ⟨rfl, lasts⟩ stored (Nat.zero_le _)
 
-end Dao.Core.Structure.Rebuilding
+end Dao.Core.SelfKeeping.Rebuilding

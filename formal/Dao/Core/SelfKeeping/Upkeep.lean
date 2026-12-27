@@ -1,5 +1,5 @@
 import Dao.Core.Kernel.Arithmetic
-import Dao.Core.Structure.GoingOn
+import Dao.Core.SelfKeeping.GoingOn
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -50,9 +50,9 @@ falls in the same step; and that a family whose members rise again and again, or
 more, must draw from beyond.
 -/
 
-namespace Dao.Core.Structure.Upkeep
+namespace Dao.Core.SelfKeeping.Upkeep
 
-open Dao.Core.Structure.GoingOn
+open Dao.Core.SelfKeeping.GoingOn
 open Dao.Core.Kernel.Arithmetic
 
 universe u v
@@ -498,4 +498,4 @@ theorem goneForGood {gone : C → Prop}
 
 end World
 
-end Dao.Core.Structure.Upkeep
+end Dao.Core.SelfKeeping.Upkeep

@@ -183,6 +183,7 @@ require_explicit_spine = true
 # RelativeAlignmentArchitecture).
 "Dao.Core.Communication.SharedSigns" = "spine"
 "Dao.Core.Spine" = "spine"
+"Dao.Core.SelfKeeping" = "extension"
 "Dao.Core.Models" = "extension"
 "Dao.Core.Number" = "extension"
 "Dao.Core.WenSemantics" = "extension"

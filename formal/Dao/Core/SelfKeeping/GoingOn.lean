@@ -38,7 +38,7 @@ well-structured systems (Finkel and Schnoebelen 2001; Schnoebelen 2010, Lemma 5.
 Coquand and Wahlstedt 2012). No novelty is claimed.
 -/
 
-namespace Dao.Core.Structure.GoingOn
+namespace Dao.Core.SelfKeeping.GoingOn
 
 universe u v w
 
@@ -541,4 +541,4 @@ theorem sameState {D D' : Doing S A} (same : D'.after = D.after) (s : S) (does :
 
 end Doing
 
-end Dao.Core.Structure.GoingOn
+end Dao.Core.SelfKeeping.GoingOn
