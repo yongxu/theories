@@ -43,11 +43,13 @@ All soundness guarantees are strictly relative to the caller-supplied `AuditReco
 snapshots cannot detect an unobserved out-of-band field (`unobservedOutOfBandFieldIndistinguishable`)
 or future snapshot rejections arriving strictly after horizon `T` (`coupledHorizonPrefixSplit`),
 and host/OS/WASM/compiler TCB enforcement remains
-outside Lean. Notice also that `DynamicTraceValidV2From` states existential
-`Nonempty (AirGapCut ...)` rather than pinning `cut.shielded := bitAt c.shieldMask`, so
-`coupledGatedPassIffLiveKernel` characterizes the exact `coupledTraceVerdict = .allow`
-kernel while `coupledGatedPassImpliesSafeLiveKernel` derives the weaker `CoupledTraceSafe`
-kernel as a sound forward corollary.
+outside Lean. Notice also that `DynamicTraceValidV2From` / `SnapshotV2Safe` expose existential
+`Nonempty (AirGapCut ...)`, whereas `coupledTraceVerdictPinnedShieldCut` constructively
+pins `cut.shielded = (fun y => bitAt c.shieldMask y = true)` directly from `checkCutMask`,
+closing the mask-pinning gap at accepted trace snapshots. `coupledGatedPassIffLiveKernel`
+characterizes the exact `coupledTraceVerdict = .allow` kernel while
+`coupledGatedPassImpliesSafeLiveKernel` derives the weaker `CoupledTraceSafe` kernel as a
+sound forward corollary.
 -/
 
 namespace Dao.Alignment.Runtime.CoupledAuditCut
@@ -202,6 +204,75 @@ theorem coupledTraceVerdictKeepsOut {audit : AuditRecord}
   have ⟨hAud, hCut⟩ := (coupledTraceVerdictAllowDecomp ⟨audit, before ++ c :: after⟩).mp hAllow
   have ⟨hWf, hKeep⟩ := checkedTraceV2KeepsOut hCut
   exact ⟨(stepVerdictAllowIff audit).mp hAud, hWf, hKeep⟩
+
+private theorem boolAndTrueIff {a b : Bool} : (a && b) = true ↔ a = true ∧ b = true := by
+  cases a <;> cases b <;> decide
+
+private theorem checkSnapshotV2CutMask {c : WireNodeCertV2} {taint : List Nat}
+    (hOk : checkSnapshotV2 c taint = true) : checkCutMask c.toCert = true := by
+  unfold checkSnapshotV2 at hOk
+  exact (boolAndTrueIff.mp (boolAndTrueIff.mp (boolAndTrueIff.mp
+    (boolAndTrueIff.mp (boolAndTrueIff.mp hOk).1).1).1).1).1
+
+private theorem checkedTraceV2CutMaskFrom :
+    ∀ (before : List WireNodeCertV2) (prevTaint : List Nat)
+      {c : WireNodeCertV2} {after : List WireNodeCertV2},
+      checkDynamicTraceCutV2From prevTaint (before ++ c :: after) = true →
+      checkCutMask c.toCert = true
+  | [], prevTaint, c, [], hOk => by
+    unfold checkDynamicTraceCutV2From at hOk
+    exact checkSnapshotV2CutMask hOk
+  | [], prevTaint, c, _ :: _, hOk => by
+    unfold checkDynamicTraceCutV2From at hOk
+    exact checkSnapshotV2CutMask
+      (boolAndTrueIff.mp (boolAndTrueIff.mp (boolAndTrueIff.mp
+        (boolAndTrueIff.mp (boolAndTrueIff.mp hOk).1).1).1).1).1
+  | c₁ :: [], prevTaint, c, after, hOk => by
+    unfold checkDynamicTraceCutV2From at hOk
+    exact checkedTraceV2CutMaskFrom [] (nextTaintNodesV2 c₁ prevTaint) (boolAndTrueIff.mp hOk).2
+  | c₁ :: c₂ :: rest, prevTaint, c, after, hOk => by
+    unfold checkDynamicTraceCutV2From at hOk
+    exact checkedTraceV2CutMaskFrom (c₂ :: rest) (nextTaintNodesV2 c₁ prevTaint)
+      (boolAndTrueIff.mp hOk).2
+
+/-- **Explicit Bitmask-Pinned Cut Theorem (`coupledTraceVerdictPinnedShieldCut`):**
+If `coupledTraceVerdict` allows `(audit, before ++ c :: after)`, then `AuditSafe audit` and
+`DynWellFormed c.toDynConfig` hold, AND there is an explicit `AirGapCut` whose `shielded`
+predicate is **definitionally** `fun y => bitAt c.shieldMask y = true`, excluding all nodes
+reached via `ReachedAfterV2` (including non-root `policySpawn` taint and deleted edges) and
+refuting `WriteClosure` to `c.anchor`. Closes the gap between existential
+`Nonempty (AirGapCut ...)` in `DynamicTraceValidV2From` and the executable `c.shieldMask` check. -/
+theorem coupledTraceVerdictPinnedShieldCut {audit : AuditRecord}
+    {before after : List WireNodeCertV2} {c : WireNodeCertV2}
+    (hAllow : coupledTraceVerdict ⟨audit, before ++ c :: after⟩ = .allow) :
+    AuditSafe audit ∧
+    DynWellFormed c.toDynConfig ∧
+    ∃ cut : AirGapCut c.toGraph
+        (fun v => v < c.numNodes ∧ bitAt c.policyMask v = true) c.anchor,
+      cut.shielded = (fun y => bitAt c.shieldMask y = true) ∧
+      (∀ y, ReachedAfterV2 (fun _ => False) (before ++ [c]) y → cut.shielded y → False) ∧
+      ¬ WriteClosure c.toGraph
+        (fun v => v < c.numNodes ∧ bitAt c.policyMask v = true) c.anchor := by
+  have ⟨hAud, hCutOk⟩ := (coupledTraceVerdictAllowDecomp ⟨audit, before ++ c :: after⟩).mp hAllow
+  have ⟨hWf, hKeep⟩ := checkedTraceV2KeepsOut hCutOk
+  have hMask : checkCutMask c.toCert = true :=
+    checkedTraceV2CutMaskFrom before [] hCutOk
+  unfold checkCutMask at hMask
+  have ⟨h1, hBack⟩ := boolAndTrueIff.mp hMask
+  have ⟨h2, hDisj⟩ := boolAndTrueIff.mp h1
+  have ⟨_, hAnchShield⟩ := boolAndTrueIff.mp h2
+  let cut : AirGapCut c.toGraph
+      (fun v => v < c.numNodes ∧ bitAt c.policyMask v = true) c.anchor := {
+    shielded := fun y => bitAt c.shieldMask y = true
+    anchorIn := hAnchShield
+    policyDisjoint := fun v ⟨hVLt, hPol⟩ hSh =>
+      Dao.Alignment.Runtime.BitArithmetic.masksDisjointBitsSound
+        c.numNodes c.policyMask c.shieldMask v hDisj hVLt ⟨hPol, hSh⟩
+    backwardClosed := fun v hSh u hEdge =>
+      (allBackwardClosedSound c.numNodes c.shieldMask c.edges u v hBack hEdge hSh).2
+  }
+  exact ⟨(stepVerdictAllowIff audit).mp hAud, hWf,
+    ⟨cut, rfl, hKeep, airgapCutPreservesExternalPassthrough cut⟩⟩
 
 /-! ## 3. All-Branch Coupled Gated Process -/
 
