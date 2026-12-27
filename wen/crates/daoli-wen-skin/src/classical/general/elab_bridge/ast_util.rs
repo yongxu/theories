@@ -351,9 +351,24 @@ impl TemplateUsage<'_, '_> {
                 }
                 result = app(result, self.project(body, d)?);
             }
+            GenTerm::Simp { lemmas, .. } => {
+                for item in lemmas {
+                    result = app(result, self.project(&item.eq, d)?);
+                    if let Some(c) = &item.ctx {
+                        result = app(result, self.project(c, d)?);
+                    }
+                }
+            }
+            GenTerm::Omega { hints } => {
+                if let Some(hs) = hints {
+                    for h in hs {
+                        result = app(result, self.project(h, d)?);
+                    }
+                }
+            }
             GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::InferType(_)
             | GenTerm::InferCtx(_) | GenTerm::InBlank { .. } | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl
-            | GenTerm::Phrase { .. } | GenTerm::Bracketed(_) | GenTerm::Blank { .. } | GenTerm::Change { .. } => {}
+            | GenTerm::Rfl | GenTerm::Phrase { .. } | GenTerm::Bracketed(_) | GenTerm::Blank { .. } | GenTerm::Change { .. } => {}
         }
         Ok(result)
     }

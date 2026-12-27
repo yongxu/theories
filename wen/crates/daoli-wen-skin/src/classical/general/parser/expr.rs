@@ -788,6 +788,66 @@ impl<'a> Parser<'a> {
                         self.i += 1;
                         Ok(GenTerm::Refl)
                     }
+                    "反" | "rfl" if !self.is_given(&word) && !self.known_words.contains(&word) => {
+                        self.i += 1;
+                        Ok(GenTerm::Rfl)
+                    }
+                    "简证" | "simp" if !self.is_given(&word) && !self.known_words.contains(&word) => {
+                        self.i += 1;
+                        let lemmas = if self.eat(&GenTok::LBracket) {
+                            let mut items = Vec::new();
+                            if !self.at(&GenTok::RBracket) {
+                                loop {
+                                    let reverse = if self.at_ident("逆") || self.at_ident("sym") {
+                                        let kw = if self.at_ident("逆") { "逆" } else { "sym" };
+                                        if kw == "逆" {
+                                            self.refuse_two_meanings("逆", "倒转等式", true)?;
+                                        }
+                                        self.i += 1;
+                                        true
+                                    } else {
+                                        false
+                                    };
+                                    let eq = self.parse_expr_until(&[GenTok::Comma, GenTok::RBracket])?;
+                                    items.push(RewriteItem { eq, reverse, ctx: None });
+                                    if !self.eat(&GenTok::Comma) {
+                                        break;
+                                    }
+                                    if self.at(&GenTok::RBracket) {
+                                        return self.err("E-GEN-SYNTAX", "「简证 [...]」列表逗号后缺少引理项");
+                                    }
+                                }
+                            }
+                            self.expect(&GenTok::RBracket, "`]`")?;
+                            items
+                        } else {
+                            Vec::new()
+                        };
+                        let unfold = self.eat_ident("展") || self.eat_ident("unfold");
+                        Ok(GenTerm::Simp { lemmas, unfold })
+                    }
+                    "算证" | "omega" if !self.is_given(&word) && !self.known_words.contains(&word) => {
+                        self.i += 1;
+                        let hints = if self.eat(&GenTok::LBracket) {
+                            let mut items = Vec::new();
+                            if !self.at(&GenTok::RBracket) {
+                                loop {
+                                    items.push(self.parse_expr_until(&[GenTok::Comma, GenTok::RBracket])?);
+                                    if !self.eat(&GenTok::Comma) {
+                                        break;
+                                    }
+                                    if self.at(&GenTok::RBracket) {
+                                        return self.err("E-GEN-SYNTAX", "「算证 [...]」列表逗号后缺少提示项");
+                                    }
+                                }
+                            }
+                            self.expect(&GenTok::RBracket, "`]`")?;
+                            Some(items)
+                        } else {
+                            None
+                        };
+                        Ok(GenTerm::Omega { hints })
+                    }
                     "成" if matches!(self.toks.get(self.i + 1).map(|t| &t.tok), Some(GenTok::LParen)) => {
                         self.i += 2;
                         if self.at(&GenTok::RParen) {

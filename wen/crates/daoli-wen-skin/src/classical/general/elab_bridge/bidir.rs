@@ -25,6 +25,9 @@ impl<'v> Lowerer<'v> {
             | GenTerm::Omitted
             | GenTerm::Construct(_)
             | GenTerm::Refl
+            | GenTerm::Rfl
+            | GenTerm::Simp { .. }
+            | GenTerm::Omega { .. }
             | GenTerm::Rewrite { .. }
             | GenTerm::RewriteChain { .. } => true,
             GenTerm::Ident(_) | GenTerm::Word(_) => {
@@ -653,6 +656,13 @@ impl<'v> Lowerer<'v> {
                     .map_err(|e| GeneralError::new("E-GEN-REFL", pos, format!("「展」两边不等: {}", e.msg)))?;
                 Ok(UTm::apps(UTm::Ctor(eq_g, 0, vec![u_lv]), &[a_ty, lhs]))
             }
+            GenTerm::Rfl => self.lower_rfl_tactic(mctx, sc, expected, pos),
+            GenTerm::Simp { lemmas, unfold } => {
+                self.lower_simp_tactic(mctx, univs, self_ind, sc, lemmas, *unfold, expected, pos)
+            }
+            GenTerm::Omega { hints } => {
+                self.lower_omega_tactic(mctx, univs, self_ind, sc, hints.as_deref(), expected, pos)
+            }
             GenTerm::Rewrite { eq, reverse, ctx, body } => {
                 let exp_u = expected.ok_or_else(|| {
                     GeneralError::new(
@@ -1279,5 +1289,186 @@ impl<'v> Lowerer<'v> {
             self.propagate_meta_sorts(mctx, sc);
         }
         Ok(head_u)
+    }
+
+    // ------------------------------------------------------------ Tactic dispatch (Wave 1 Tier 1)
+
+    fn resolve_nat_refs(&self, pos: usize) -> R<super::super::tactics::NatRefs> {
+        let eq_face = match self.resolve("同") {
+            Some(LocalTarget::Item(GRef::Ext(f, _))) if !self.local_names.contains_key("同") => f,
+            _ => {
+                return Err(GeneralError::new(
+                    "E-GEN-TACTIC-UNSUPPORTED",
+                    pos,
+                    "算证需要基础等式项「同」来自引导单元且未被遮蔽",
+                ));
+            }
+        };
+        let nat_face = match self.resolve("数") {
+            Some(LocalTarget::Item(GRef::Ext(f, _))) if !self.local_names.contains_key("数") => f,
+            _ => {
+                return Err(GeneralError::new(
+                    "E-GEN-TACTIC-UNSUPPORTED",
+                    pos,
+                    "算证需要 Peano「数」来自引导单元且未被遮蔽",
+                ));
+            }
+        };
+        let req_in = |face, name: &str| -> R<GRef> {
+            if self.local_names.contains_key(name) {
+                return Err(GeneralError::new(
+                    "E-GEN-TACTIC-UNSUPPORTED",
+                    pos,
+                    format!("算证所需基础项「{name}」被当前单元遮蔽"),
+                ));
+            }
+            match self.resolve(name) {
+                Some(LocalTarget::Item(g @ GRef::Ext(f, _))) if f == face => Ok(g),
+                _ => Err(GeneralError::new(
+                    "E-GEN-TACTIC-UNSUPPORTED",
+                    pos,
+                    format!("算证所需基础项「{name}」不在引导单元中"),
+                )),
+            }
+        };
+        let opt_in = |face, name: &str| -> Option<GRef> {
+            if self.local_names.contains_key(name) {
+                return None;
+            }
+            match self.resolve(name) {
+                Some(LocalTarget::Item(g @ GRef::Ext(f, _))) if f == face => Some(g),
+                _ => None,
+            }
+        };
+        Ok(super::super::tactics::NatRefs {
+            nat: req_in(nat_face, "数")?,
+            add: req_in(nat_face, "数加")?,
+            mul: opt_in(nat_face, "数乘"),
+            sub: opt_in(nat_face, "数减"),
+            le: req_in(nat_face, "不逾")?,
+            lt: req_in(nat_face, "严小")?,
+            false_elim_prop: req_in(eq_face, "空消命")?,
+            add_zero_right: req_in(nat_face, "加零右")?,
+            add_succ_right: req_in(nat_face, "加继右")?,
+            add_comm: req_in(nat_face, "加换")?,
+            add_assoc: req_in(nat_face, "加结")?,
+            add_right_cancel: req_in(nat_face, "加右消")?,
+            succ_inj: req_in(nat_face, "继单")?,
+            succ_ne_zero: req_in(nat_face, "继非零")?,
+            le_refl: req_in(nat_face, "逾反")?,
+            le_trans: req_in(nat_face, "逾传")?,
+            add_le_add: req_in(nat_face, "加保逾")?,
+            le_zero: req_in(nat_face, "零不逾")?,
+            not_succ_le_zero: req_in(nat_face, "继不逾零")?,
+            le_of_succ_le_succ: req_in(nat_face, "去继保逾")?,
+            le_of_add_le_add_right: req_in(nat_face, "逾右消")?,
+            le_of_eq: req_in(nat_face, "等得逾")?,
+        })
+    }
+
+    fn lower_rfl_tactic(
+        &mut self,
+        mctx: &mut MetaCtx,
+        sc: &LowerScope,
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<UTm> {
+        let exp_u = expected.ok_or_else(|| {
+            GeneralError::new("E-GEN-TACTIC-GOAL", pos, "「反」/「rfl」需要已知的目标类型")
+        })?;
+        let comb = self
+            .eq_combinators(pos)
+            .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, e.msg))?;
+        super::super::tactics::solve_rfl(&mut self.sem, mctx, &sc.ctx, comb, exp_u)
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn lower_simp_tactic(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        lemmas: &[super::super::notation::RewriteItem],
+        unfold: bool,
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<UTm> {
+        let exp_u = expected.ok_or_else(|| {
+            GeneralError::new("E-GEN-TACTIC-GOAL", pos, "「简证」/「simp」需要已知的目标类型")
+        })?;
+        let comb = self
+            .eq_combinators(pos)
+            .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, e.msg))?;
+        let mut raw = Vec::with_capacity(lemmas.len());
+        for item in lemmas {
+            let eq_u = self.lower_term_bidir(mctx, univs, self_ind, sc, &item.eq, None, pos)?;
+            let eq_tm = mctx
+                .zonk_tm_at(&eq_u, sc.ctx.len())
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+            raw.push((eq_tm, item.reverse));
+        }
+        self.propagate_meta_sorts(mctx, sc);
+        let zctx = zonked_ctx(mctx, sc);
+        let goal_tm = mctx
+            .zonk_tm_at(exp_u, sc.ctx.len())
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        let pf = super::super::tactics::solve_simp(&mut self.sem, &zctx, comb, &goal_tm, &raw, unfold)
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        Ok(UTm::from_tm(&pf))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn lower_omega_tactic(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        hints: Option<&[GenTerm]>,
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<UTm> {
+        let exp_u = expected.ok_or_else(|| {
+            GeneralError::new("E-GEN-TACTIC-GOAL", pos, "「算证」/「omega」需要已知的目标类型")
+        })?;
+        let comb = self
+            .eq_combinators(pos)
+            .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, e.msg))?;
+        let nr = self.resolve_nat_refs(pos)?;
+        let zctx = zonked_ctx(mctx, sc);
+        let mut hyps = Vec::new();
+        match hints {
+            Some(hs) => {
+                for h in hs {
+                    let hu = self.lower_term_bidir(mctx, univs, self_ind, sc, h, None, pos)?;
+                    let h_tm = mctx
+                        .zonk_tm_at(&hu, sc.ctx.len())
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    let h_ty = self
+                        .sem
+                        .infer(&mut zctx.clone(), &h_tm, 0)
+                        .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, e))?;
+                    hyps.push((h_tm, h_ty));
+                }
+            }
+            None => {
+                for i in 0..zctx.len() {
+                    let at = zctx.len() - 1 - i;
+                    let shifted = shift(&zctx[at].ty, (i + 1) as u32, 0, 0, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-TACTIC-LIMIT", pos, e))?;
+                    hyps.push((mk(Tm::Var(i as u32)), shifted));
+                }
+            }
+        }
+        self.propagate_meta_sorts(mctx, sc);
+        let zctx = zonked_ctx(mctx, sc);
+        let goal_tm = mctx
+            .zonk_tm_at(exp_u, sc.ctx.len())
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        let pf = super::super::tactics::solve_omega_nat(&mut self.sem, &zctx, comb, &nr, &goal_tm, &hyps)
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        Ok(UTm::from_tm(&pf))
     }
 }

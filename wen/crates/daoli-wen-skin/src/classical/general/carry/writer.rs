@@ -767,7 +767,30 @@ impl<'a> Writer<'a> {
         let mut flow = Flow::default();
         let outer = self.scope.len();
         let done = match t {
-            GenTerm::Prop | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl => t.clone(),
+            GenTerm::Prop | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl | GenTerm::Rfl => t.clone(),
+            GenTerm::Simp { lemmas, unfold } => {
+                let mut out_items = Vec::with_capacity(lemmas.len());
+                for item in lemmas {
+                    let eq = self.next(&item.eq, &mut flow)?;
+                    let ctx = match &item.ctx {
+                        Some(c) => Some(self.next(c, &mut flow)?),
+                        None => None,
+                    };
+                    out_items.push(super::super::notation::RewriteItem {
+                        eq,
+                        reverse: item.reverse,
+                        ctx,
+                    });
+                }
+                GenTerm::Simp { lemmas: out_items, unfold: *unfold }
+            }
+            GenTerm::Omega { hints } => {
+                let out_hints = match hints {
+                    Some(hs) => Some(self.walk_all(hs, &mut flow)?),
+                    None => None,
+                };
+                GenTerm::Omega { hints: out_hints }
+            }
             GenTerm::Type(l) => GenTerm::Type(self.level(l)?),
             GenTerm::Sort(l) => GenTerm::Sort(self.level(l)?),
             GenTerm::Slot(_) => {

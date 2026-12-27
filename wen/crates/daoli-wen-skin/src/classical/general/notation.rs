@@ -266,6 +266,19 @@ pub enum GenTerm {
     Construct(Vec<GenTerm>),
     /// `展`: definitional reflexivity.
     Refl,
+    /// `反` / `rfl`: goal-directed reflexivity tactic requiring an expected equality goal.
+    Rfl,
+    /// `简证 [h1, 逆 h2, ...] [展]` / `simp [h1, sym h2, ...] [unfold]`:
+    /// explicit user-ordered bounded rewrite normalizer + closer.
+    Simp {
+        lemmas: Vec<RewriteItem>,
+        unfold: bool,
+    },
+    /// `算证 [[h1, h2, ...]]` / `omega [[h1, h2, ...]]`:
+    /// bounded Tier-1 Peano `数` AC/cancel/inequality certificate synthesizer.
+    Omega {
+        hints: Option<Vec<GenTerm>>,
+    },
     /// `换 <eq> [于 <pred>] 得 <body>` or `逆换 <eq> [于 <pred>] 得 <body>`: predicate transport / rewrite.
     Rewrite {
         eq: Box<GenTerm>,
@@ -873,7 +886,25 @@ impl<'a> SlotAudit<'a> {
             | GenTerm::Word(_)
             | GenTerm::Hole
             | GenTerm::Omitted
-            | GenTerm::Refl => Ok(()),
+            | GenTerm::Refl
+            | GenTerm::Rfl => Ok(()),
+            GenTerm::Simp { lemmas, .. } => {
+                for item in lemmas {
+                    self.check(&item.eq)?;
+                    if let Some(c) = &item.ctx {
+                        self.check(c)?;
+                    }
+                }
+                Ok(())
+            }
+            GenTerm::Omega { hints } => {
+                if let Some(hs) = hints {
+                    for h in hs {
+                        self.check(h)?;
+                    }
+                }
+                Ok(())
+            }
             GenTerm::Type(l) | GenTerm::Sort(l) => self.check_level(l),
             GenTerm::Slot(s) => {
                 if !self.declared.contains(s) {
@@ -1085,7 +1116,22 @@ fn collect_slot_enclosing(
     out: &mut BTreeMap<String, BTreeSet<String>>,
 ) {
     match t {
-        GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Word(_) | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl => {}
+        GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Word(_) | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl | GenTerm::Rfl => {}
+        GenTerm::Simp { lemmas, .. } => {
+            for item in lemmas {
+                collect_slot_enclosing(&item.eq, binders, ty_owners, active, out);
+                if let Some(c) = &item.ctx {
+                    collect_slot_enclosing(c, binders, ty_owners, active, out);
+                }
+            }
+        }
+        GenTerm::Omega { hints } => {
+            if let Some(hs) = hints {
+                for h in hs {
+                    collect_slot_enclosing(h, binders, ty_owners, active, out);
+                }
+            }
+        }
         GenTerm::Type(l) | GenTerm::Sort(l) => collect_level_enclosing(l, binders, ty_owners, active, out),
         GenTerm::Slot(s) => {
             if !binders.contains(s) {
@@ -1239,7 +1285,22 @@ fn collect_level_enclosing(
 /// Collect all `GenTerm::Slot` names referenced in `t`.
 pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
     match t {
-        GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Word(_) | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl => {}
+        GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Word(_) | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl | GenTerm::Rfl => {}
+        GenTerm::Simp { lemmas, .. } => {
+            for item in lemmas {
+                collect_slots(&item.eq, out);
+                if let Some(c) = &item.ctx {
+                    collect_slots(c, out);
+                }
+            }
+        }
+        GenTerm::Omega { hints } => {
+            if let Some(hs) = hints {
+                for h in hs {
+                    collect_slots(h, out);
+                }
+            }
+        }
         GenTerm::Type(l) | GenTerm::Sort(l) => collect_level_slots(l, out),
         GenTerm::Slot(s) => {
             out.insert(s.clone());
@@ -1369,7 +1430,22 @@ pub(super) fn each_part(t: &GenTerm, see: &mut dyn FnMut(&GenTerm)) {
     see(t);
     match t {
         GenTerm::Prop | GenTerm::Ident(_) | GenTerm::Word(_) | GenTerm::Slot(_) | GenTerm::Hole
-        | GenTerm::Omitted | GenTerm::Refl => {}
+        | GenTerm::Omitted | GenTerm::Refl | GenTerm::Rfl => {}
+        GenTerm::Simp { lemmas, .. } => {
+            for item in lemmas {
+                each_part(&item.eq, see);
+                if let Some(c) = &item.ctx {
+                    each_part(c, see);
+                }
+            }
+        }
+        GenTerm::Omega { hints } => {
+            if let Some(hs) = hints {
+                for h in hs {
+                    each_part(h, see);
+                }
+            }
+        }
         GenTerm::Type(l) | GenTerm::Sort(l) => each_part_of_level(l, see),
         GenTerm::Inst { levels, .. } => levels.iter().for_each(|l| each_part_of_level(l, see)),
         GenTerm::Arrow { doms, cod } => {
@@ -1480,7 +1556,22 @@ pub(super) struct Around {
 pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Around) {
     match t {
         GenTerm::Hole => out.looks = true,
-        GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Omitted | GenTerm::Refl => {}
+        GenTerm::Prop | GenTerm::Slot(_) | GenTerm::Omitted | GenTerm::Refl | GenTerm::Rfl => {}
+        GenTerm::Simp { lemmas, .. } => {
+            for item in lemmas {
+                free_idents(&item.eq, bound, out);
+                if let Some(c) = &item.ctx {
+                    free_idents(c, bound, out);
+                }
+            }
+        }
+        GenTerm::Omega { hints } => {
+            if let Some(hs) = hints {
+                for h in hs {
+                    free_idents(h, bound, out);
+                }
+            }
+        }
         GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase { body: said, .. } | GenTerm::Bracketed(said) => {
             free_idents(said, bound, out);
         }
@@ -1860,9 +1951,25 @@ fn rename_rec(
     avoid: &BTreeSet<String>,
 ) -> GenTerm {
     match t {
-        GenTerm::Prop | GenTerm::Word(_) | GenTerm::Slot(_) | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl => {
+        GenTerm::Prop | GenTerm::Word(_) | GenTerm::Slot(_) | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl | GenTerm::Rfl => {
             t.clone()
         }
+        GenTerm::Simp { lemmas, unfold } => GenTerm::Simp {
+            lemmas: lemmas
+                .iter()
+                .map(|it| RewriteItem {
+                    eq: rename_rec(&it.eq, renames, blocked, avoid),
+                    reverse: it.reverse,
+                    ctx: it.ctx.as_ref().map(|c| rename_rec(c, renames, blocked, avoid)),
+                })
+                .collect(),
+            unfold: *unfold,
+        },
+        GenTerm::Omega { hints } => GenTerm::Omega {
+            hints: hints
+                .as_ref()
+                .map(|hs| hs.iter().map(|h| rename_rec(h, renames, blocked, avoid)).collect()),
+        },
         GenTerm::Type(l) => GenTerm::Type(rename_level_rec(l, renames, blocked, avoid)),
         GenTerm::Sort(l) => GenTerm::Sort(rename_level_rec(l, renames, blocked, avoid)),
         GenTerm::Ident(s) => {
@@ -2109,6 +2216,23 @@ fn subst_slots(t: &GenTerm, ctx: &SubstCtx<'_>, state: &mut SubstState) -> GenTe
         GenTerm::Hole => GenTerm::Hole,
         GenTerm::Omitted => GenTerm::Omitted,
         GenTerm::Refl => GenTerm::Refl,
+        GenTerm::Rfl => GenTerm::Rfl,
+        GenTerm::Simp { lemmas, unfold } => GenTerm::Simp {
+            lemmas: lemmas
+                .iter()
+                .map(|it| RewriteItem {
+                    eq: subst_slots(&it.eq, ctx, state),
+                    reverse: it.reverse,
+                    ctx: it.ctx.as_ref().map(|c| subst_slots(c, ctx, state)),
+                })
+                .collect(),
+            unfold: *unfold,
+        },
+        GenTerm::Omega { hints } => GenTerm::Omega {
+            hints: hints
+                .as_ref()
+                .map(|hs| hs.iter().map(|h| subst_slots(h, ctx, state)).collect()),
+        },
         GenTerm::Type(l) => GenTerm::Type(subst_slots_level(l, ctx, state)),
         GenTerm::Sort(l) => GenTerm::Sort(subst_slots_level(l, ctx, state)),
         GenTerm::Ident(s) => match state.own.iter().rev().find(|e| !e.hidden_here && !e.is_user_slot && e.said == *s) {
@@ -2471,6 +2595,22 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
             format!("成({})", ps.join(", "))
         }
         GenTerm::Refl => String::from("展"),
+        GenTerm::Rfl => String::from("反"),
+        GenTerm::Simp { lemmas, unfold } => {
+            let ps: Vec<String> = lemmas.iter().map(fmt_rewrite_item).collect();
+            if *unfold {
+                format!("简证 [{}] 展", ps.join(", "))
+            } else {
+                format!("简证 [{}]", ps.join(", "))
+            }
+        }
+        GenTerm::Omega { hints } => match hints {
+            Some(hs) => {
+                let ps: Vec<String> = hs.iter().map(fmt_gen_term).collect();
+                format!("算证 [{}]", ps.join(", "))
+            }
+            None => String::from("算证"),
+        },
         GenTerm::Rewrite { eq, reverse, ctx, body } => {
             let kw = if *reverse { "逆换" } else { "换" };
             match ctx {

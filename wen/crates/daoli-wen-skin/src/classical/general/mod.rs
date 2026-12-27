@@ -33,6 +33,7 @@ pub mod parser;
 pub mod precedence;
 pub mod printer;
 pub mod rewrite;
+pub mod tactics;
 pub mod unify;
 
 pub use bundle::{
