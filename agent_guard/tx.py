@@ -132,16 +132,16 @@ def _is_sensitive_path(rel_path: str) -> bool:
     parts = [p for p in normalized.split("/") if p]
     if not parts:
         return False
-    if len(parts) >= 2 and parts[0].lower() == ".git" and parts[1].lower() in {"hooks", "config"}:
+    parts_lower = [p.lower() for p in parts]
+    if len(parts_lower) >= 2 and parts_lower[0] == ".git" and parts_lower[1] in {"hooks", "config"}:
         return True
-    for part in parts[:-1]:
+    for part in parts_lower[:-1]:
         if part in _SENSITIVE_DIRS:
             return True
-    basename = parts[-1]
-    basename_lower = basename.lower()
-    if basename in _SENSITIVE_BASENAMES:
+    basename_lower = parts_lower[-1]
+    if basename_lower in _SENSITIVE_BASENAMES:
         return True
-    if basename.startswith(".env."):
+    if basename_lower.startswith(".env."):
         return True
     if basename_lower.endswith(".pem") or basename_lower.endswith(".key"):
         return True

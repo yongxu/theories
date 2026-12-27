@@ -502,6 +502,42 @@ class TestAgentGuardTx(unittest.TestCase):
         self.assertEqual(commit["status"], "committed")
         self.assertIn("hooksPath", cfg.read_text(encoding="utf-8"))
 
+    def test_sensitive_path_case_insensitive_apfs(self) -> None:
+        from agent_guard.tx import _is_sensitive_path
+
+        for path in (
+            ".ENV",
+            ".Env.Local",
+            ".SSH/config",
+            ".AWS/credentials",
+            ".Git/Config",
+            ".GIT/HOOKS/pre-commit",
+            "ID_RSA",
+            "ID_ED25519",
+            ".NETRC",
+            "cert.PEM",
+            "priv.KEY",
+        ):
+            self.assertTrue(_is_sensitive_path(path), msg=f"expected sensitive: {path!r}")
+
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", "import pathlib; pathlib.Path('.ENV').write_text('SECRET=1\\n')"],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+
+        diff = tx_diff(session.session_id, state_dir=self.state_dir)
+        self.assertIn(".ENV", diff.sensitive_paths_touched)
+
+        with self.assertRaises(TxError) as ctx:
+            tx_commit(session.session_id, allow_sensitive=False, state_dir=self.state_dir)
+        self.assertEqual(ctx.exception.code, "SENSITIVE_PATH_REJECTED")
+        self.assertFalse((self.workspace / ".ENV").exists())
+        tx_abort(session.session_id, state_dir=self.state_dir)
+
 
 if __name__ == "__main__":
     unittest.main()

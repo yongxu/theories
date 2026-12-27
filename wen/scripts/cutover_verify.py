@@ -91,6 +91,7 @@ OPTIONAL_ROOT_ENTRIES: frozenset[str] = frozenset(
         "AGENTS.md",
         "LICENSE",
         "Makefile",
+        "agent_guard",
     }
 )
 
