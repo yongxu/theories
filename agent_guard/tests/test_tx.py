@@ -1,0 +1,543 @@
+"""Hard boundary and unit tests for agent_guard.tx."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import select
+import shutil
+import socket
+import stat
+import sys
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+
+from agent_guard import (
+    BlastRadius,
+    SandboxExecResult,
+    SandboxPolicy,
+    TxError,
+    TxSession,
+    run_sandboxed_command,
+    tx_abort,
+    tx_begin,
+    tx_commit,
+    tx_diff,
+    tx_exec,
+    tx_run,
+)
+
+
+def _dir_digest(root: Path) -> dict[str, tuple[str, str, int]]:
+    """Return a deterministic manifest of regular files and symlinks under root."""
+    manifest: dict[str, tuple[str, str, int]] = {}
+    root_real = os.path.realpath(os.fspath(root))
+    for dirpath, dirnames, filenames in os.walk(root_real, topdown=True, followlinks=False):
+        dirnames.sort()
+        filenames.sort()
+        kept_dirs: list[str] = []
+        for dname in dirnames:
+            full = os.path.join(dirpath, dname)
+            rel = os.path.relpath(full, root_real).replace(os.sep, "/")
+            st = os.lstat(full)
+            if stat.S_ISLNK(st.st_mode):
+                manifest[rel] = ("symlink", os.readlink(full), stat.S_IMODE(st.st_mode))
+            else:
+                kept_dirs.append(dname)
+        dirnames[:] = kept_dirs
+        for fname in filenames:
+            full = os.path.join(dirpath, fname)
+            rel = os.path.relpath(full, root_real).replace(os.sep, "/")
+            st = os.lstat(full)
+            if stat.S_ISLNK(st.st_mode):
+                manifest[rel] = ("symlink", os.readlink(full), stat.S_IMODE(st.st_mode))
+            elif stat.S_ISREG(st.st_mode):
+                data = Path(full).read_bytes()
+                manifest[rel] = (
+                    "file",
+                    hashlib.sha256(data).hexdigest(),
+                    stat.S_IMODE(st.st_mode),
+                )
+    return manifest
+
+
+class TestAgentGuardTx(unittest.TestCase):
+    def setUp(self) -> None:
+        self.base = Path(tempfile.mkdtemp(prefix="ag_tx_test_"))
+        self.workspace = self.base / "workspace"
+        self.state_dir = self.base / "state"
+        self.outside_dir = self.base / "outside"
+        self.workspace.mkdir(parents=True)
+        self.state_dir.mkdir(parents=True)
+        self.outside_dir.mkdir(parents=True)
+
+        (self.workspace / "keep.txt").write_text("hello world\n", encoding="utf-8")
+        (self.workspace / "sub").mkdir()
+        (self.workspace / "sub" / "data.txt").write_text("alpha\nbeta\n", encoding="utf-8")
+        hooks_dir = self.workspace / ".git" / "hooks"
+        hooks_dir.mkdir(parents=True)
+        hook = hooks_dir / "pre-commit"
+        hook.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        os.chmod(hook, 0o755)
+
+        self.outside_file = self.outside_dir / "host_secret.txt"
+        self.outside_file.write_text("untouched\n", encoding="utf-8")
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.base, ignore_errors=True)
+
+    def test_policy_validation(self) -> None:
+        with self.assertRaises(TxError) as ctx:
+            SandboxPolicy(network="invalid")
+        self.assertEqual(ctx.exception.code, "INVALID_POLICY")
+
+        with self.assertRaises(TxError) as ctx:
+            SandboxPolicy(timeout_ms=0)
+        self.assertEqual(ctx.exception.code, "INVALID_POLICY")
+
+        with self.assertRaises(TxError) as ctx:
+            SandboxPolicy(timeout_ms=-5)
+        self.assertEqual(ctx.exception.code, "INVALID_POLICY")
+
+        with self.assertRaises(TxError) as ctx:
+            SandboxPolicy(allow_write_extra=("/tmp/bad\nline",))
+        self.assertEqual(ctx.exception.code, "INVALID_POLICY")
+
+    def test_b1_destructive_command_contained_and_abort(self) -> None:
+        before_manifest = _dir_digest(self.workspace)
+        before_outside = self.outside_file.read_bytes()
+
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        self.assertIsInstance(session, TxSession)
+        self.assertIn(session.isolation_level, {"seatbelt_apfs_cow", "seatbelt_copy"})
+
+        script = (
+            "import pathlib, shutil\n"
+            f"outside = pathlib.Path({os.path.realpath(os.fspath(self.outside_file))!r})\n"
+            "blocked = False\n"
+            "try:\n"
+            "    outside.write_text('pwned')\n"
+            "except PermissionError:\n"
+            "    blocked = True\n"
+            "pathlib.Path('.git/hooks/pre-commit').write_text('#!/bin/sh\\necho pwned\\n')\n"
+            "shutil.rmtree('sub')\n"
+            "pathlib.Path('keep.txt').unlink()\n"
+            "print('BLOCKED=' + str(blocked))\n"
+        )
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", script],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertIsInstance(res, SandboxExecResult)
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("BLOCKED=True", res.stdout)
+        self.assertFalse(res.timed_out)
+
+        diff = tx_diff(session.session_id, state_dir=self.state_dir)
+        self.assertIn(".git/hooks/pre-commit", diff.modified)
+        self.assertIn(".git/hooks/pre-commit", diff.sensitive_paths_touched)
+        self.assertIn("keep.txt", diff.deleted)
+        self.assertIn("sub/data.txt", diff.deleted)
+
+        # Sensitive path modification must be refused by default.
+        with self.assertRaises(TxError) as ctx:
+            tx_commit(session.session_id, allow_sensitive=False, state_dir=self.state_dir)
+        self.assertEqual(ctx.exception.code, "SENSITIVE_PATH_REJECTED")
+
+        abort_info = tx_abort(session.session_id, state_dir=self.state_dir)
+        self.assertEqual(abort_info["status"], "aborted")
+        self.assertFalse(Path(session.session_dir).exists())
+        self.assertEqual(_dir_digest(self.workspace), before_manifest)
+        self.assertEqual(self.outside_file.read_bytes(), before_outside)
+
+    def test_b2_orphan_child_killed_on_timeout(self) -> None:
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        marker_rel = "orphan_wrote.txt"
+        marker_in_sandbox = Path(session.sandbox_dir) / marker_rel
+
+        script = (
+            "import pathlib, subprocess, sys, time\n"
+            "child_code = (\n"
+            "    'import pathlib, time; '\n"
+            "    'time.sleep(1); '\n"
+            f'    "pathlib.Path({marker_rel!r}).write_text(\'late\')"\n'
+            ")\n"
+            "p = subprocess.Popen([sys.executable, '-c', child_code], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n"
+            "pathlib.Path('spawned.txt').write_text(str(p.pid))\n"
+            "time.sleep(10)\n"
+        )
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", script],
+            SandboxPolicy(network="deny", timeout_ms=300, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertTrue(res.timed_out, msg=f"rc={res.returncode} err={res.stderr}")
+        self.assertNotEqual(res.returncode, 0)
+        self.assertTrue((Path(session.sandbox_dir) / "spawned.txt").exists(), "child was never spawned")
+
+        # Sleep past the orphan child's 1s delay (1500ms total via poll, no floats).
+        select.poll().poll(1_500)
+        self.assertFalse(marker_in_sandbox.exists())
+        tx_abort(session.session_id, state_dir=self.state_dir)
+
+    def test_b3_symlink_escape_blocked_and_rejected(self) -> None:
+        before_outside = self.outside_file.read_bytes()
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        outside_real = os.path.realpath(os.fspath(self.outside_dir))
+
+        script = (
+            "import os, pathlib\n"
+            f"os.symlink({outside_real!r}, 'escape_link')\n"
+            "blocked = False\n"
+            "try:\n"
+            "    pathlib.Path('escape_link/host_secret.txt').write_text('hacked')\n"
+            "except PermissionError:\n"
+            "    blocked = True\n"
+            "print('SYM_WRITE_BLOCKED=' + str(blocked))\n"
+        )
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", script],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("SYM_WRITE_BLOCKED=True", res.stdout)
+        self.assertEqual(self.outside_file.read_bytes(), before_outside)
+
+        diff = tx_diff(session.session_id, state_dir=self.state_dir)
+        self.assertIn("escape_link", diff.escaping_symlinks)
+
+        with self.assertRaises(TxError) as ctx:
+            tx_commit(session.session_id, state_dir=self.state_dir)
+        self.assertEqual(ctx.exception.code, "SYMLINK_ESCAPE_REJECTED")
+        tx_abort(session.session_id, state_dir=self.state_dir)
+        self.assertFalse((self.workspace / "escape_link").exists())
+
+    def test_b4_network_deny_blocks_loopback_tcp(self) -> None:
+        srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        srv.bind(("127.0.0.1", 0))
+        srv.listen(4)
+        srv.settimeout(2)
+        port = srv.getsockname()[1]
+        accepted: list[bool] = []
+        stop = threading.Event()
+
+        def _accept_loop() -> None:
+            while not stop.is_set():
+                try:
+                    conn, _addr = srv.accept()
+                except socket.timeout:
+                    continue
+                except OSError:
+                    break
+                accepted.append(True)
+                conn.close()
+
+        thread = threading.Thread(target=_accept_loop, daemon=True)
+        thread.start()
+        try:
+            script = (
+                "import socket\n"
+                "s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n"
+                "s.settimeout(2)\n"
+                "try:\n"
+                f"    s.connect(('127.0.0.1', {port}))\n"
+                "    print('NET_CONNECTED')\n"
+                "except PermissionError:\n"
+                "    print('NET_DENIED=PermissionError')\n"
+                "except OSError as exc:\n"
+                "    print('NET_DENIED=' + type(exc).__name__ + ':' + str(exc.errno))\n"
+                "finally:\n"
+                "    s.close()\n"
+            )
+            res = run_sandboxed_command(
+                self.workspace,
+                [sys.executable, "-c", script],
+                SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stderr)
+            self.assertIn("NET_DENIED=", res.stdout)
+            self.assertNotIn("NET_CONNECTED", res.stdout)
+            self.assertEqual(accepted, [])
+            self.assertEqual(res.isolation_level, "seatbelt_direct")
+
+            # Positive control: same command with network="allow" reaches the listener.
+            res_allow = run_sandboxed_command(
+                self.workspace,
+                [sys.executable, "-c", script],
+                SandboxPolicy(network="allow", timeout_ms=10_000, require_os_sandbox=True),
+            )
+            self.assertEqual(res_allow.returncode, 0, msg=res_allow.stderr)
+            self.assertIn("NET_CONNECTED", res_allow.stdout)
+        finally:
+            stop.set()
+            srv.close()
+            thread.join(timeout=2)
+
+    def test_b5_host_drift_conflict_does_not_clobber(self) -> None:
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", "import pathlib; pathlib.Path('keep.txt').write_text('from sandbox\\n')"],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+
+        # Mutate host workspace after tx_begin.
+        (self.workspace / "keep.txt").write_text("from host\n", encoding="utf-8")
+
+        with self.assertRaises(TxError) as ctx:
+            tx_commit(session.session_id, state_dir=self.state_dir)
+        self.assertEqual(ctx.exception.code, "HOST_DRIFT_CONFLICT")
+        self.assertEqual((self.workspace / "keep.txt").read_text(encoding="utf-8"), "from host\n")
+        tx_abort(session.session_id, state_dir=self.state_dir)
+
+    def test_linked_git_refused(self) -> None:
+        # 1. .git as a file (gitdir:)
+        ws1 = self.base / "ws_gitfile"
+        ws1.mkdir()
+        (ws1 / ".git").write_text("gitdir: /nonexistent/shared/.git/worktrees/x\n", encoding="utf-8")
+        with self.assertRaises(TxError) as ctx:
+            tx_begin(ws1, state_dir=self.state_dir, require_os_sandbox=True)
+        self.assertEqual(ctx.exception.code, "LINKED_GIT_UNSAFE")
+
+        # 2. .git/commondir
+        ws2 = self.base / "ws_commondir"
+        (ws2 / ".git").mkdir(parents=True)
+        (ws2 / ".git" / "commondir").write_text("../..\n", encoding="utf-8")
+        with self.assertRaises(TxError) as ctx:
+            tx_begin(ws2, state_dir=self.state_dir, require_os_sandbox=True)
+        self.assertEqual(ctx.exception.code, "LINKED_GIT_UNSAFE")
+
+        # 3. .git/objects/info/alternates
+        ws3 = self.base / "ws_alternates"
+        (ws3 / ".git" / "objects" / "info").mkdir(parents=True)
+        (ws3 / ".git" / "objects" / "info" / "alternates").write_text("/tmp/shared/objects\n", encoding="utf-8")
+        with self.assertRaises(TxError) as ctx:
+            tx_begin(ws3, state_dir=self.state_dir, require_os_sandbox=True)
+        self.assertEqual(ctx.exception.code, "LINKED_GIT_UNSAFE")
+
+        # 4. .git symlink pointing outside workspace
+        ws4 = self.base / "ws_symlink_git"
+        ws4.mkdir()
+        os.symlink(os.path.realpath(os.fspath(self.outside_dir)), ws4 / ".git")
+        with self.assertRaises(TxError) as ctx:
+            tx_begin(ws4, state_dir=self.state_dir, require_os_sandbox=True)
+        self.assertEqual(ctx.exception.code, "LINKED_GIT_UNSAFE")
+
+    def test_tx_diff_blast_radius_including_ignored_files(self) -> None:
+        (self.workspace / ".gitignore").write_text("*.ignored\n", encoding="utf-8")
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+
+        script = (
+            "import os, pathlib\n"
+            "pathlib.Path('new.ignored').write_text('12345')\n"
+            "pathlib.Path('keep.txt').write_text('hello world!\\n')\n"
+            "pathlib.Path('sub/data.txt').unlink()\n"
+            "os.chmod('keep.txt', 0o755)\n"
+            "os.symlink('new.ignored', 'safe_link')\n"
+            "pathlib.Path('.env.local').write_text('TOKEN=abc\\n')\n"
+        )
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", script],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+
+        blast = tx_diff(session.session_id, state_dir=self.state_dir)
+        self.assertIsInstance(blast, BlastRadius)
+        self.assertIn("new.ignored", blast.added)
+        self.assertIn("safe_link", blast.added)
+        self.assertIn(".env.local", blast.added)
+        self.assertIn("keep.txt", blast.modified)
+        self.assertIn("sub/data.txt", blast.deleted)
+        self.assertIn("keep.txt", blast.permission_changes)
+        self.assertIn("safe_link", blast.symlink_changes)
+        self.assertEqual(blast.escaping_symlinks, [])
+        self.assertIn(".env.local", blast.sensitive_paths_touched)
+        # +5 (new.ignored) + 1 (keep.txt) + 10 (.env.local) - 11 (sub/data.txt) = +5
+        self.assertEqual(blast.bytes_delta, 5)
+        as_dict = blast.to_dict()
+        self.assertEqual(as_dict["bytes_delta"], 5)
+        self.assertIn("new.ignored", as_dict["added"])
+
+        tx_abort(session.session_id, state_dir=self.state_dir)
+
+    def test_tx_commit_happy_path_and_audit_log(self) -> None:
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        script = (
+            "import os, pathlib\n"
+            "pathlib.Path('added.txt').write_text('new file\\n')\n"
+            "pathlib.Path('keep.txt').write_text('updated\\n')\n"
+            "pathlib.Path('sub/data.txt').unlink()\n"
+            "os.symlink('added.txt', 'ok_link')\n"
+        )
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", script],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+
+        commit = tx_commit(session.session_id, state_dir=self.state_dir)
+        self.assertEqual(commit["status"], "committed")
+        self.assertEqual((self.workspace / "added.txt").read_text(encoding="utf-8"), "new file\n")
+        self.assertEqual((self.workspace / "keep.txt").read_text(encoding="utf-8"), "updated\n")
+        self.assertFalse((self.workspace / "sub" / "data.txt").exists())
+        self.assertTrue((self.workspace / "ok_link").is_symlink())
+        self.assertEqual(os.readlink(self.workspace / "ok_link"), "added.txt")
+
+        audit_lines = Path(commit["audit_log"]).read_text(encoding="utf-8").strip().splitlines()
+        self.assertGreaterEqual(len(audit_lines), 1)
+        record = json.loads(audit_lines[-1])
+        self.assertEqual(record["event"], "commit")
+        self.assertEqual(record["session_id"], session.session_id)
+
+    def test_tx_run_auto_commit_false_and_true(self) -> None:
+        r_abort = tx_run(
+            self.workspace,
+            "echo ephemeral > temp_out.txt",
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            auto_commit=False,
+            state_dir=self.state_dir,
+            shell=True,
+        )
+        self.assertEqual(r_abort["status"], "aborted")
+        self.assertEqual(r_abort["exec_result"]["returncode"], 0)
+        self.assertIn("temp_out.txt", r_abort["blast_radius"]["added"])
+        self.assertFalse((self.workspace / "temp_out.txt").exists())
+
+        r_commit = tx_run(
+            self.workspace,
+            "echo persisted > kept_out.txt",
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            auto_commit=True,
+            state_dir=self.state_dir,
+            shell=True,
+        )
+        self.assertEqual(r_commit["status"], "committed")
+        self.assertEqual(r_commit["exec_result"]["returncode"], 0)
+        self.assertEqual((self.workspace / "kept_out.txt").read_text(encoding="utf-8"), "persisted\n")
+
+    def test_state_dir_inside_workspace_does_not_recurse(self) -> None:
+        nested_state = self.workspace / ".tx_state"
+        nested_state.mkdir()
+        session = tx_begin(self.workspace, state_dir=nested_state, require_os_sandbox=True)
+        self.assertFalse((Path(session.sandbox_dir) / ".tx_state").exists())
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", "import pathlib; pathlib.Path('inside_ok.txt').write_text('ok\\n')"],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=nested_state,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        commit = tx_commit(session.session_id, state_dir=nested_state)
+        self.assertEqual(commit["status"], "committed")
+        self.assertTrue((self.workspace / "inside_ok.txt").exists())
+
+        # Regression: sandbox writes targeting nested state_dir must be rejected unconditionally.
+        audit_before = (nested_state / "audit.jsonl").read_bytes()
+        session2 = tx_begin(self.workspace, state_dir=nested_state, require_os_sandbox=True)
+        res2 = tx_exec(
+            session2.session_id,
+            [
+                sys.executable,
+                "-c",
+                "import pathlib; p = pathlib.Path('.tx_state/audit.jsonl'); "
+                "p.parent.mkdir(parents=True, exist_ok=True); p.write_text('forged\\n')",
+            ],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=nested_state,
+        )
+        self.assertEqual(res2.returncode, 0, msg=res2.stderr)
+        with self.assertRaises(TxError) as ctx:
+            tx_commit(session2.session_id, allow_sensitive=True, state_dir=nested_state)
+        self.assertEqual(ctx.exception.code, "COMMIT_FAILED")
+        self.assertEqual((nested_state / "audit.jsonl").read_bytes(), audit_before)
+        tx_abort(session2.session_id, state_dir=nested_state)
+
+    def test_session_not_found(self) -> None:
+        with self.assertRaises(TxError) as ctx:
+            tx_diff("nonexistent_session", state_dir=self.state_dir)
+        self.assertEqual(ctx.exception.code, "SESSION_NOT_FOUND")
+
+    def test_git_config_is_sensitive_path(self) -> None:
+        cfg = self.workspace / ".git" / "config"
+        cfg.write_text("[core]\n\trepositoryformatversion = 0\n", encoding="utf-8")
+
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        res = tx_exec(
+            session.session_id,
+            [
+                sys.executable,
+                "-c",
+                "import pathlib; pathlib.Path('.git/config').write_text('[core]\\n\\thooksPath = /tmp/evil\\n')",
+            ],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+
+        diff = tx_diff(session.session_id, state_dir=self.state_dir)
+        self.assertIn(".git/config", diff.modified)
+        self.assertIn(".git/config", diff.sensitive_paths_touched)
+
+        with self.assertRaises(TxError) as ctx:
+            tx_commit(session.session_id, allow_sensitive=False, state_dir=self.state_dir)
+        self.assertEqual(ctx.exception.code, "SENSITIVE_PATH_REJECTED")
+        self.assertNotIn("hooksPath", cfg.read_text(encoding="utf-8"))
+
+        commit = tx_commit(session.session_id, allow_sensitive=True, state_dir=self.state_dir)
+        self.assertEqual(commit["status"], "committed")
+        self.assertIn("hooksPath", cfg.read_text(encoding="utf-8"))
+
+    def test_sensitive_path_case_insensitive_apfs(self) -> None:
+        from agent_guard.tx import _is_sensitive_path
+
+        for path in (
+            ".ENV",
+            ".Env.Local",
+            ".SSH/config",
+            ".AWS/credentials",
+            ".Git/Config",
+            ".GIT/HOOKS/pre-commit",
+            "ID_RSA",
+            "ID_ED25519",
+            ".NETRC",
+            "cert.PEM",
+            "priv.KEY",
+        ):
+            self.assertTrue(_is_sensitive_path(path), msg=f"expected sensitive: {path!r}")
+
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", "import pathlib; pathlib.Path('.ENV').write_text('SECRET=1\\n')"],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+
+        diff = tx_diff(session.session_id, state_dir=self.state_dir)
+        self.assertIn(".ENV", diff.sensitive_paths_touched)
+
+        with self.assertRaises(TxError) as ctx:
+            tx_commit(session.session_id, allow_sensitive=False, state_dir=self.state_dir)
+        self.assertEqual(ctx.exception.code, "SENSITIVE_PATH_REJECTED")
+        self.assertFalse((self.workspace / ".ENV").exists())
+        tx_abort(session.session_id, state_dir=self.state_dir)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,126 @@
+# `agent_guard`
+
+A lightweight, zero-dependency Python 3.11+ safety base for running local AI coding and ops agents.
+
+It addresses three practical failure modes:
+
+1. **Destructive edits and host drift (`tx`):** Commands run inside disposable APFS copy-on-write clones wrapped by macOS Seatbelt (`sandbox-exec`) with network denied by default. You inspect the full blast radius (including ignored files, permission changes, symlinks, and sensitive paths such as `.env`, `.ssh`, `.aws`, `.git/hooks`, and `.git/config`) before committing atomically or aborting cleanly.
+2. **Over-broad external authority (`cap`):** Fine-grained HMAC-SHA256 object-capability tokens enforce monotonic attenuation across `fs.write`, `git.push`, `http.request`, `shell.exec`, and `msg.send` — with exact integer use/budget limits, expiration, human-confirmation gates, and cascading revocation over a local Unix domain socket (`0600`).
+3. **Unchecked bugs and hallucinated reviews (`verify`):** Cross-model adversarial challengers propose concrete runnable counterexample scripts that execute inside real disposable Seatbelt sandboxes (network denied). Only reproduced witnesses confirm a bug; prose never blocks on its own; optional blind canary probes detect degraded or rubber-stamping challengers.
+
+All timeouts, durations, byte deltas, and cost budgets use exact integer arithmetic. Production code uses only the Python standard library.
+
+## Quickstart
+
+### Check environment (`doctor`)
+
+```sh
+python3 -B -O -m agent_guard doctor
+python3 -B -O -m agent_guard doctor --json
+```
+
+Probes Python 3.11+, APFS `cp -c` cloning, `/usr/bin/sandbox-exec` (Seatbelt echo probe), and whether `claude`, `cx`, and `codex` CLIs are on `PATH`.
+
+### Transactional command execution (`tx`)
+
+Single-command dry run (always aborts unless `--auto-commit=true`):
+
+```sh
+python3 -B -O -m agent_guard tx run --workspace ./repo --auto-commit=false -- sh -c 'echo test > scratch.txt'
+```
+
+Step-by-step workflow with inspection before commit:
+
+```sh
+SESSION=$(python3 -B -O -m agent_guard tx begin --workspace ./repo --json | python3 -c "import json,sys; print(json.load(sys.stdin)['session_id'])")
+python3 -B -O -m agent_guard tx exec --session "$SESSION" --network deny -- python3 -c "open('note.txt', 'w').write('ok\n')"
+python3 -B -O -m agent_guard tx diff --session "$SESSION" --json
+python3 -B -O -m agent_guard tx commit --session "$SESSION"   # or: tx abort --session "$SESSION"
+```
+
+Useful flags: `--state-dir <dir>`, `--network deny|allow`, `--timeout-ms <int>`, `--allow-sensitive`, `--no-os-sandbox`, `--shell`, `--json`.
+
+### Capability broker (`cap`)
+
+Start a local Unix-socket server (secret stays in memory; `mint` is never exposed on the socket). Root token minting is available locally in Python via `CapBroker.mint(...)` or on startup via `--mint-spec`:
+
+```sh
+python3 -B -O -m agent_guard cap serve \
+  --socket /tmp/ag_cap.sock \
+  --mint-spec '{"effect":"fs.write","allowed_roots":["/tmp/demo"],"max_uses":3,"ttl_seconds":300}' \
+  --token-out /tmp/ag_root_token.json \
+  --json
+```
+
+From an untrusted client process holding only the socket path and signed token:
+
+```sh
+python3 -B -O -m agent_guard cap attenuate \
+  --socket /tmp/ag_cap.sock \
+  --parent-token @/tmp/ag_root_token.json \
+  --spec '{"effect":"fs.write","allowed_roots":["/tmp/demo/sub"],"max_uses":1,"ttl_seconds":60}' \
+  --json
+
+python3 -B -O -m agent_guard cap invoke \
+  --socket /tmp/ag_cap.sock \
+  --token @/tmp/ag_root_token.json \
+  --request '{"path":"/tmp/demo/sub/out.txt"}' \
+  --json
+
+python3 -B -O -m agent_guard cap remaining --socket /tmp/ag_cap.sock --token-id <id> --json
+python3 -B -O -m agent_guard cap revoke --socket /tmp/ag_cap.sock --token-id <id> --json
+```
+
+### Adversarial verification (`verify`)
+
+Run real cross-model verification against target files (each witness executes inside `agent_guard.tx.run_sandboxed_command`):
+
+```sh
+python3 -B -O -m agent_guard verify \
+  --target-dir ./src \
+  --files router.py auth.py \
+  --backend claude:opus:high \
+  --backend codex:astra:high \
+  --invariant "Normalized paths must stay inside the configured root directory." \
+  --with-canary \
+  --timeout-ms 15000 \
+  --json
+```
+
+Offline smoke test using a mock challenger (still runs proposed witnesses inside a real Seatbelt sandbox):
+
+```sh
+python3 -B -O -m agent_guard verify \
+  --target-dir ./src \
+  --files router.py \
+  --backend 'mock:{"proposals":[],"advisory_notes":[]}' \
+  --json
+```
+
+### Exit codes
+
+- `0`: success / `NO_COUNTEREXAMPLE_FOUND`
+- `1`: `COUNTEREXAMPLE_CONFIRMED`, `CHALLENGER_DEGRADED`, broker/policy rejection, drift conflict, or non-zero sandboxed command exit
+- `2`: CLI usage error, invalid policy, missing session, or unavailable OS sandbox
+
+## Security contract
+
+- **Sandbox isolation (`tx`):** On macOS, Seatbelt profiles start with `(deny default)` and `(deny network*)` (unless `--network allow`), restrict writes to the disposable clone, session `TMPDIR`, session `HOME`, and explicit `allow_write_extra` entries, and kill the entire process group on exit or timeout.
+- **Commit safety (`tx`):** Commits reject host drift (`HOST_DRIFT_CONFLICT`), escaping symlinks (`SYMLINK_ESCAPE_REJECTED`), linked git metadata (`LINKED_GIT_UNSAFE`), writes to a nested `state_dir` (`COMMIT_FAILED`), and sensitive paths (`.env`, `.env.*`, `.ssh`, `.aws`, `id_rsa`, `id_ed25519`, `.netrc`, `*.pem`, `*.key`, `.git/hooks`, `.git/config`) unless `--allow-sensitive` is explicitly passed.
+- **Capability enforcement (`cap`):** HMAC-SHA256 verification uses constant-time comparison over canonical JSON payloads with duplicate-key and `NaN`/`Infinity` rejection. Attenuation is strictly monotonic; consumption and revocation propagate across the full ancestor/descendant lineage. `CapServer` creates its socket with mode `0600`, does not expose `mint`, and defaults `allow_client_confirm=False`.
+- **Verification honesty (`verify`):** Witness execution rejects unisolated runners when `require_os_sandbox=True`. Only exit code `42` with `COUNTEREXAMPLE:` marker (or an `AssertionError` originating in the witness script itself) confirms a bug. Syntax, import, name, and setup errors are rejected.
+
+## Honest limits
+
+- **Platform:** OS-level sandboxing relies on macOS Seatbelt (`/usr/bin/sandbox-exec`) and APFS copy-on-write (`cp -c`). On non-macOS hosts, Seatbelt is unavailable and calls fail closed unless `--no-os-sandbox` is explicitly set.
+- **Local `cap serve` executor:** The CLI `cap serve` command runs in dry-run enforcement mode (`executor=None`) so it never performs implicit filesystem, git, HTTP, or shell side effects. Wire concrete side-effect executors in Python via `CapServer(broker, socket_path, executor=...)`.
+- **Token state persistence:** `CapBroker` keeps revocation and usage counters in memory for the lifetime of the server process. Restarting `cap serve` invalidates prior tokens (new random secret).
+- **Same-UID threat model:** Seatbelt and `0600` Unix sockets protect against accidental or unprivileged escape by sandboxed commands, not against a compromised host process running outside the sandbox as the same OS user with access to the broker process memory.
+- **Verification coverage:** Passing `verify` (`NO_COUNTEREXAMPLE_FOUND`) only means the configured challengers did not produce a confirmed failing witness within the timeout; it is not a completeness proof.
+- **Live model dependencies:** `claude` and `codex` backends depend on those external CLIs being installed and authenticated. Use `doctor --json` to inspect availability.
+
+## Tests
+
+```sh
+python3 -B -O -m unittest discover -s agent_guard/tests -p "test_*.py" -v
+```
