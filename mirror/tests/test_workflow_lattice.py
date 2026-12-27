@@ -562,9 +562,24 @@ class FailClosedParseLimitationTests(unittest.TestCase):
                 "YAML_MERGE_KEY_UNSUPPORTED",
             ),
             (
-                "flow_mapping",
-                "name: A\non: push\npermissions: {contents: read}\n",
-                "FLOW_MAPPING_UNSUPPORTED",
+                "malformed_flow_mapping_unclosed",
+                "name: A\non: push\npermissions: {contents: read\n",
+                "MALFORMED_FLOW_MAPPING",
+            ),
+            (
+                "malformed_flow_mapping_duplicate_key",
+                "name: A\non: push\npermissions: {contents: read, contents: write}\n",
+                "DUPLICATE_KEY",
+            ),
+            (
+                "malformed_flow_mapping_merge_key",
+                "name: A\non: push\npermissions: {<<: *base, contents: read}\n",
+                "YAML_MERGE_KEY_UNSUPPORTED",
+            ),
+            (
+                "malformed_flow_mapping_trailing",
+                "name: A\non: push\npermissions: {contents: read} extra\n",
+                "MALFORMED_FLOW_MAPPING",
             ),
             (
                 "tab_indentation",
@@ -1739,6 +1754,357 @@ jobs:
                 "SYMLINK_UNSUPPORTED",
                 {lim["code"] for lim in rep["facts"]["parse_limitations"]},
             )
+
+
+class TestUnchangedScopingAndStandardYaml(unittest.TestCase):
+    def test_unchanged_unreferenced_parse_limitation_does_not_block_and_is_disclosed(self) -> None:
+        broken_unchanged = "name: Legacy\non: push\npermissions: &anchor\n  contents: read\n"
+        before_ci = f"""name: CI
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        after_ci = f"""name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        report = wl.compare_workflow_trees(
+            {
+                ".github/workflows/ci.yml": before_ci,
+                ".github/workflows/legacy.yml": broken_unchanged,
+            },
+            {
+                ".github/workflows/ci.yml": after_ci,
+                ".github/workflows/legacy.yml": broken_unchanged,
+            },
+        )
+        self.assertEqual(report["verdict"], wl.VERDICT_HARDENING_ONLY)
+        self.assertEqual(report["exit_code"], 0)
+        self.assertEqual(report["facts"]["parse_limitations"], [])
+        self.assertEqual(report["summary"]["parse_limitations"], 0)
+        self.assertEqual(report["summary"]["unchanged_parse_limitations"], 1)
+        unchanged_lims = report["facts"]["unchanged_parse_limitations"]
+        self.assertEqual(len(unchanged_lims), 1)
+        self.assertEqual(unchanged_lims[0]["workflow"], ".github/workflows/legacy.yml")
+        self.assertEqual(unchanged_lims[0]["side"], "unchanged")
+        self.assertEqual(unchanged_lims[0]["code"], "YAML_ANCHOR_UNSUPPORTED")
+        omissions = {o["code"]: o for o in report["de30_omissions"]}
+        self.assertIn("UNCHANGED_PARSE_LIMITATIONS_EXCLUDED", omissions)
+        self.assertEqual(
+            omissions["UNCHANGED_PARSE_LIMITATIONS_EXCLUDED"]["workflows"],
+            [".github/workflows/legacy.yml"],
+        )
+
+    def test_changed_added_deleted_with_unsupported_yaml_still_fail_closed(self) -> None:
+        bad = "name: Bad\non: push\npermissions: &p\n  contents: read\n"
+        good = "name: Good\non: push\npermissions:\n  contents: read\n"
+
+        rep_add = wl.compare_workflow_trees({}, {".github/workflows/a.yml": bad})
+        self.assertEqual(rep_add["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+        self.assertEqual(rep_add["exit_code"], 2)
+
+        rep_del = wl.compare_workflow_trees({".github/workflows/a.yml": bad}, {})
+        self.assertEqual(rep_del["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+        self.assertEqual(rep_del["exit_code"], 2)
+
+        rep_mod_before = wl.compare_workflow_trees(
+            {".github/workflows/a.yml": bad},
+            {".github/workflows/a.yml": good},
+        )
+        self.assertEqual(rep_mod_before["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+
+        rep_mod_after = wl.compare_workflow_trees(
+            {".github/workflows/a.yml": good},
+            {".github/workflows/a.yml": bad},
+        )
+        self.assertEqual(rep_mod_after["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+
+    def test_referenced_unchanged_local_reusable_workflow_fails_closed_transitively(self) -> None:
+        broken_reusable = "name: Reusable\non: workflow_call\npermissions: &p\n  contents: read\n"
+        middle_reusable = """name: Middle
+on: workflow_call
+jobs:
+  leaf:
+    uses: .github/workflows/sub/../reusable.yml
+"""
+        caller_before = """name: Caller
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+"""
+        caller_after_direct = """name: Caller
+on: push
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: ./.github/workflows/reusable.yml
+"""
+        rep_direct = wl.compare_workflow_trees(
+            {
+                ".github/workflows/caller.yml": caller_before,
+                ".github/workflows/reusable.yml": broken_reusable,
+            },
+            {
+                ".github/workflows/caller.yml": caller_after_direct,
+                ".github/workflows/reusable.yml": broken_reusable,
+            },
+        )
+        self.assertEqual(rep_direct["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+        self.assertEqual(rep_direct["exit_code"], 2)
+        self.assertEqual(
+            [lim["workflow"] for lim in rep_direct["facts"]["parse_limitations"]],
+            [".github/workflows/reusable.yml"],
+        )
+        self.assertEqual(rep_direct["facts"]["unchanged_parse_limitations"], [])
+
+        caller_after_trans = """name: Caller
+on: push
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: ./.github/workflows/middle.yml
+"""
+        rep_trans = wl.compare_workflow_trees(
+            {
+                ".github/workflows/caller.yml": caller_before,
+                ".github/workflows/middle.yml": middle_reusable,
+                ".github/workflows/reusable.yml": broken_reusable,
+            },
+            {
+                ".github/workflows/caller.yml": caller_after_trans,
+                ".github/workflows/middle.yml": middle_reusable,
+                ".github/workflows/reusable.yml": broken_reusable,
+            },
+        )
+        self.assertEqual(rep_trans["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+        self.assertEqual(
+            [lim["workflow"] for lim in rep_trans["facts"]["parse_limitations"]],
+            [".github/workflows/reusable.yml"],
+        )
+        self.assertEqual(rep_trans["facts"]["unchanged_parse_limitations"], [])
+
+        # External or @ref-suffixed refs do not promote unrelated unchanged files.
+        caller_external = """name: Caller
+on: push
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: org/repo/.github/workflows/reusable.yml@main
+  local_with_ref:
+    uses: ./.github/workflows/reusable.yml@main
+"""
+        rep_ext = wl.compare_workflow_trees(
+            {
+                ".github/workflows/caller.yml": caller_before,
+                ".github/workflows/reusable.yml": broken_reusable,
+            },
+            {
+                ".github/workflows/caller.yml": caller_external,
+                ".github/workflows/reusable.yml": broken_reusable,
+            },
+        )
+        self.assertEqual(rep_ext["verdict"], wl.VERDICT_REVIEW_REQUIRED)  # unpinned uses
+        self.assertEqual(rep_ext["facts"]["parse_limitations"], [])
+        self.assertEqual(len(rep_ext["facts"]["unchanged_parse_limitations"]), 1)
+
+    def test_same_indent_sequence_under_mapping_key_preserves_siblings(self) -> None:
+        doc = f"""name: SameIndent
+on:
+  push:
+    branches:
+    - main
+    - release/*
+    paths:
+    - src/**
+  schedule:
+  - cron: '0 0 * * *'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os:
+        - ubuntu-latest
+        - macos-latest
+        include:
+        - os: ubuntu-latest
+          target: x86_64
+    steps:
+    - uses: {PINNED_CHECKOUT}
+    - name: Test
+      run: echo ok
+    timeout-minutes: 15
+"""
+        parsed = wl._parse_yaml_subset(doc)
+        self.assertEqual(parsed["on"]["push"]["branches"], ["main", "release/*"])
+        self.assertEqual(parsed["on"]["push"]["paths"], ["src/**"])
+        self.assertEqual(parsed["on"]["schedule"], [{"cron": "0 0 * * *"}])
+        self.assertEqual(parsed["jobs"]["build"]["timeout-minutes"], 15)
+        self.assertEqual(len(parsed["jobs"]["build"]["steps"]), 2)
+        self.assertEqual(
+            parsed["jobs"]["build"]["strategy"]["matrix"]["include"],
+            [{"os": "ubuntu-latest", "target": "x86_64"}],
+        )
+
+        # Nested same-indent sequence of sequences (`- - 1\n  - 2`) also parses cleanly.
+        seq_doc = "a:\n- - 1\n  - 2\n- -3\n"
+        self.assertEqual(wl._parse_yaml_subset(seq_doc), {"a": [[1, 2], -3]})
+
+        # Non-empty scalar value followed by same-indent `- item` MUST fail closed.
+        bad_doc = "on:\n  push:\n    branches: main\n    - dev\n"
+        with self.assertRaises(wl.WorkflowParseError) as ctx:
+            wl._parse_yaml_subset(bad_doc)
+        self.assertEqual(ctx.exception.code, "UNEXPECTED_SEQUENCE")
+
+    def test_inline_and_multiline_flow_mappings_and_sequences(self) -> None:
+        doc = f"""name: FlowSyntax
+on: {{ push: {{ branches: [
+  main,
+  'release/*',
+] }} }}
+permissions: {{ contents: read }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env: {{
+      "KEY:WITH:COLON": "a, b}}c",
+      'SINGLE''QUOTE': "ok",
+      URL: https://example.com/path,
+      EMPTY: ,
+    }}
+    strategy:
+      matrix:
+        include: [
+          {{ os: ubuntu-latest, node: 20 }},
+          {{ os: macos-latest, node: 22 }},
+        ]
+    steps:
+      - {{ name: Checkout, uses: {PINNED_CHECKOUT} }}
+      - uses: {PINNED_SCRIPT}
+        with: {{ script: "console.log('{{}}')", github-token: ${{{{ secrets.GITHUB_TOKEN }}}} }}
+"""
+        parsed = wl._parse_yaml_subset(doc)
+        self.assertEqual(parsed["permissions"], {"contents": "read"})
+        self.assertEqual(parsed["on"], {"push": {"branches": ["main", "release/*"]}})
+        self.assertEqual(
+            parsed["jobs"]["build"]["env"],
+            {
+                "KEY:WITH:COLON": "a, b}c",
+                "SINGLE'QUOTE": "ok",
+                "URL": "https://example.com/path",
+                "EMPTY": None,
+            },
+        )
+        self.assertEqual(
+            parsed["jobs"]["build"]["strategy"]["matrix"]["include"],
+            [
+                {"os": "ubuntu-latest", "node": 20},
+                {"os": "macos-latest", "node": 22},
+            ],
+        )
+        self.assertEqual(
+            parsed["jobs"]["build"]["steps"][0],
+            {"name": "Checkout", "uses": PINNED_CHECKOUT},
+        )
+
+        # Hardening via inline flow mapping works identically to block YAML.
+        before_imp = f"""name: F
+on: push
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        after_flow_read = before_imp.replace(
+            "on: push\n",
+            "on: push\npermissions: { contents: read }\n",
+        )
+        rep_harden = wl.compare_workflow_trees(
+            {".github/workflows/f.yml": before_imp},
+            {".github/workflows/f.yml": after_flow_read},
+        )
+        self.assertEqual(rep_harden["verdict"], wl.VERDICT_HARDENING_ONLY)
+
+        # Expansion via inline flow mapping is caught identically to block YAML.
+        after_flow_write = before_imp.replace(
+            "on: push\n",
+            "on: push\npermissions: { contents: write }\n",
+        )
+        rep_expand = wl.compare_workflow_trees(
+            {".github/workflows/f.yml": after_flow_read},
+            {".github/workflows/f.yml": after_flow_write},
+        )
+        self.assertEqual(rep_expand["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        self.assertIn("PERMISSION_EXPANDED", _finding_kinds(rep_expand))
+
+        # Block-indented standalone flow mapping under a key parses cleanly.
+        standalone = "permissions:\n  { contents: read, issues: read }\n"
+        self.assertEqual(
+            wl._parse_yaml_subset(standalone),
+            {"permissions": {"contents": "read", "issues": "read"}},
+        )
+
+        # Multi-line flow comment with scanner suppression is still caught.
+        after_sup_flow = f"""name: F
+on: push
+permissions: {{
+  contents: read, # zizmor: ignore[excessive-permissions]
+}}
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        rep_sup = wl.compare_workflow_trees(
+            {".github/workflows/f.yml": after_flow_read},
+            {".github/workflows/f.yml": after_sup_flow},
+        )
+        self.assertEqual(rep_sup["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        self.assertIn("SUPPRESSION_ADDED", _finding_kinds(rep_sup))
+
+        # Malformed / unsupported flow constructs remain strictly fail-closed.
+        bad_cases = [
+            ("unclosed_seq", "on: [\n  push,\n  pull_request\n", "MALFORMED_FLOW_SEQUENCE"),
+            ("mismatched_brace_bracket", "permissions: { contents: [read } ]\n", "MALFORMED_FLOW_SEQUENCE"),
+            ("missing_colon", "permissions: { contents }\n", "MALFORMED_FLOW_MAPPING"),
+            ("leading_comma", "permissions: { , contents: read }\n", "MALFORMED_FLOW_MAPPING"),
+            ("empty_seq_slot", "on: [push, , pull_request]\n", "MALFORMED_FLOW_SEQUENCE"),
+            ("trailing_seq_garbage", "on: [push] extra\n", "MALFORMED_FLOW_SEQUENCE"),
+            ("anchor_in_flow", "permissions: { contents: &c read }\n", "YAML_ANCHOR_UNSUPPORTED"),
+            ("alias_in_flow", "permissions: { contents: *c }\n", "YAML_ALIAS_UNSUPPORTED"),
+            ("tag_in_flow", "permissions: { contents: !str read }\n", "YAML_TAG_UNSUPPORTED"),
+            ("tab_in_flow", "permissions: {\tcontents: read }\n", "TAB_SEPARATOR_UNSUPPORTED"),
+            ("dup_key_flow", "permissions: { contents: read, contents: write }\n", "DUPLICATE_KEY"),
+            ("deep_flow", "a: " + ("[" * 40) + ("]" * 40) + "\n", "FLOW_DEPTH_EXCEEDED"),
+        ]
+        for label, bad_yaml, expected_code in bad_cases:
+            with self.subTest(bad_flow=label):
+                rep = wl.compare_workflow_trees({}, {".github/workflows/bad.yml": bad_yaml})
+                self.assertEqual(rep["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+                self.assertEqual(rep["exit_code"], 2)
+                codes = {lim["code"] for lim in rep["facts"]["parse_limitations"]}
+                self.assertIn(expected_code, codes)
 
 
 if __name__ == "__main__":

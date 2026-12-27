@@ -13,9 +13,13 @@ Honest limits (`DE-30`, `验 ⊭`, `独 ⊭`):
   settings that do not live inside workflow YAML.
 - Retained write scopes under `IMPLICIT_DEFAULT -> EXPLICIT_MAP` hardening are
   disclosed transparently for human judgment (`独 ⊭`), never auto-approved.
-- Unsupported YAML constructs (anchors, aliases, merge keys, non-empty flow
-  mappings, tags, multi-doc streams, tab indentation, duplicate keys, malformed
-  syntax) fail closed with `PARSE_LIMITATION` / `PARSE_INCOMPLETE`.
+- Unsupported YAML constructs (anchors, aliases, merge keys, tags, multi-doc
+  streams, tab indentation, duplicate keys, malformed syntax) fail closed with
+  `PARSE_LIMITATION` / `PARSE_INCOMPLETE` for changed/added/deleted workflows
+  and any unchanged local reusable workflows transitively referenced via `uses:`.
+  Unreferenced byte-identical unchanged workflows with parse limitations are
+  disclosed under `facts.unchanged_parse_limitations` and `de30_omissions`
+  without blocking the verdict.
 
 Pure Python 3.11+ standard library only (`PATH=""` safe), `python3 -B -O` safe:
 - Zero floating-point literals or float math (exact `int` only).
@@ -30,6 +34,7 @@ from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
+import posixpath
 import re
 import shutil
 import subprocess
@@ -114,6 +119,7 @@ _COE_DISABLED = 0
 _COE_CONDITIONAL = 1
 _COE_UNCONDITIONAL = 2
 _MAX_EXPR_DEPTH = 32
+_MAX_FLOW_DEPTH = 32
 _FALSY_IF_TOKENS = frozenset(
     {
         "false",
@@ -488,7 +494,7 @@ def _diff_suppression_directives(
     return transitions, findings
 
 
-def _unquote_scalar(raw: str, line_no: int) -> Any:
+def _unquote_scalar(raw: str, line_no: int, _flow_depth: int = 0) -> Any:
     """Parse a YAML subset scalar value with fail-closed checks."""
     text = raw.strip()
     if text == "":
@@ -551,13 +557,9 @@ def _unquote_scalar(raw: str, line_no: int) -> Any:
     if _EMPTY_FLOW_MAP_RE.match(text):
         return {}
     if text.startswith("{"):
-        raise WorkflowParseError(
-            line_no,
-            "FLOW_MAPPING_UNSUPPORTED",
-            f"Unsupported non-empty flow mapping: {text}",
-        )
+        return _parse_flow_mapping(text, line_no, _flow_depth=_flow_depth)
     if text.startswith("["):
-        return _parse_flow_sequence(text, line_no)
+        return _parse_flow_sequence(text, line_no, _flow_depth=_flow_depth)
     low = text.lower()
     if low == "true":
         return True
@@ -570,96 +572,303 @@ def _unquote_scalar(raw: str, line_no: int) -> Any:
     return text
 
 
-def _parse_flow_sequence(text: str, line_no: int) -> list[Any]:
-    if not text.endswith("]"):
+def _find_matching_flow_close(
+    text: str,
+    line_no: int,
+    open_ch: str,
+    close_ch: str,
+    err_code: str,
+) -> int:
+    stack: list[str] = []
+    in_single = False
+    in_double = False
+    idx = 0
+    length = len(text)
+    while idx < length:
+        ch = text[idx]
+        if in_single:
+            if ch == "'":
+                if idx + 1 < length and text[idx + 1] == "'":
+                    idx += 2
+                    continue
+                in_single = False
+        elif in_double:
+            if ch == "\\" and idx + 1 < length:
+                idx += 2
+                continue
+            if ch == '"':
+                in_double = False
+        else:
+            prev = text[idx - 1] if idx > 0 else " "
+            can_open_quote = idx == 0 or prev.isspace() or prev in "[:,{"
+            if ch == "'" and can_open_quote:
+                in_single = True
+            elif ch == '"' and can_open_quote:
+                in_double = True
+            elif ch in "{[":
+                stack.append(ch)
+            elif ch in "}]":
+                expected = "{" if ch == "}" else "["
+                if not stack or stack[-1] != expected:
+                    raise WorkflowParseError(
+                        line_no,
+                        err_code,
+                        f"Mismatched '{ch}' in flow collection: {text}",
+                    )
+                stack.pop()
+                if not stack:
+                    if ch != close_ch:
+                        raise WorkflowParseError(
+                            line_no,
+                            err_code,
+                            f"Expected closing '{close_ch}' for '{open_ch}': {text}",
+                        )
+                    return idx
+        idx += 1
+    if in_single or in_double:
         raise WorkflowParseError(
             line_no,
-            "MALFORMED_FLOW_SEQUENCE",
-            f"Unterminated flow sequence: {text}",
+            "MALFORMED_QUOTE",
+            f"Unterminated quote inside flow collection: {text}",
         )
-    inner = text[1:-1].strip()
+    raise WorkflowParseError(
+        line_no,
+        err_code,
+        f"Unterminated flow collection: {text}",
+    )
+
+
+def _split_flow_items(
+    inner: str,
+    line_no: int,
+    err_code: str,
+    full_text: str,
+) -> list[str]:
     if not inner:
         return []
-    items: list[Any] = []
+    items: list[str] = []
     buf: list[str] = []
     in_single = False
     in_double = False
-    depth = 0
+    stack: list[str] = []
     idx = 0
-    while idx < len(inner):
+    length = len(inner)
+    while idx < length:
         ch = inner[idx]
         if in_single:
             buf.append(ch)
             if ch == "'":
-                if idx + 1 < len(inner) and inner[idx + 1] == "'":
+                if idx + 1 < length and inner[idx + 1] == "'":
                     buf.append("'")
                     idx += 2
                     continue
                 in_single = False
         elif in_double:
             buf.append(ch)
-            if ch == "\\" and idx + 1 < len(inner):
+            if ch == "\\" and idx + 1 < length:
                 buf.append(inner[idx + 1])
                 idx += 2
                 continue
             if ch == '"':
                 in_double = False
         else:
-            if ch == "'":
+            prev = inner[idx - 1] if idx > 0 else " "
+            can_open_quote = idx == 0 or prev.isspace() or prev in "[:,{"
+            if ch == "'" and can_open_quote:
                 in_single = True
                 buf.append(ch)
-            elif ch == '"':
+            elif ch == '"' and can_open_quote:
                 in_double = True
                 buf.append(ch)
-            elif ch == "{":
-                raise WorkflowParseError(
-                    line_no,
-                    "FLOW_MAPPING_UNSUPPORTED",
-                    f"Unsupported flow mapping inside sequence: {text}",
-                )
-            elif ch == "[":
-                depth += 1
+            elif ch in "{[":
+                stack.append(ch)
                 buf.append(ch)
-            elif ch == "]":
-                depth -= 1
-                if depth < 0:
+            elif ch in "}]":
+                expected = "{" if ch == "}" else "["
+                if not stack or stack[-1] != expected:
                     raise WorkflowParseError(
                         line_no,
-                        "MALFORMED_FLOW_SEQUENCE",
-                        f"Unmatched ']' in flow sequence: {text}",
+                        err_code,
+                        f"Unmatched '{ch}' in flow collection: {full_text}",
                     )
+                stack.pop()
                 buf.append(ch)
-            elif ch == "," and depth == 0:
+            elif ch == "," and not stack:
                 part = "".join(buf).strip()
                 if part == "":
                     raise WorkflowParseError(
                         line_no,
-                        "MALFORMED_FLOW_SEQUENCE",
-                        f"Empty item in flow sequence: {text}",
+                        err_code,
+                        f"Empty item in flow collection: {full_text}",
                     )
-                items.append(_unquote_scalar(part, line_no))
+                items.append(part)
                 buf = []
                 idx += 1
                 continue
             else:
                 buf.append(ch)
         idx += 1
-    if in_single or in_double or depth != 0:
+    if in_single or in_double or stack:
         raise WorkflowParseError(
             line_no,
-            "MALFORMED_FLOW_SEQUENCE",
-            f"Unbalanced flow sequence: {text}",
+            err_code,
+            f"Unbalanced flow collection: {full_text}",
         )
     tail = "".join(buf).strip()
     if tail != "":
-        items.append(_unquote_scalar(tail, line_no))
+        items.append(tail)
     return items
 
 
-def _split_mapping_entry(content: str, line_no: int) -> tuple[str, str] | None:
-    """Split `key: value` respecting quotes; return None if not a mapping entry."""
+def _split_flow_mapping_entry(entry: str, line_no: int, full_text: str) -> tuple[str, str]:
     in_single = False
     in_double = False
+    stack: list[str] = []
+    leading_quote_closed_at = -1
+    started_with_quote = entry.startswith(("'", '"'))
+    saw_quote_end = False
+    idx = 0
+    length = len(entry)
+    while idx < length:
+        ch = entry[idx]
+        if in_single:
+            if ch == "'":
+                if idx + 1 < length and entry[idx + 1] == "'":
+                    idx += 2
+                    continue
+                in_single = False
+                if started_with_quote and not saw_quote_end:
+                    leading_quote_closed_at = idx
+                    saw_quote_end = True
+        elif in_double:
+            if ch == "\\" and idx + 1 < length:
+                idx += 2
+                continue
+            if ch == '"':
+                in_double = False
+                if started_with_quote and not saw_quote_end:
+                    leading_quote_closed_at = idx
+                    saw_quote_end = True
+        else:
+            prev = entry[idx - 1] if idx > 0 else " "
+            can_open_quote = idx == 0 or prev.isspace() or prev in "[:,{"
+            if ch == "'" and can_open_quote:
+                in_single = True
+            elif ch == '"' and can_open_quote:
+                in_double = True
+            elif ch in "{[":
+                stack.append(ch)
+            elif ch in "}]":
+                expected = "{" if ch == "}" else "["
+                if not stack or stack[-1] != expected:
+                    raise WorkflowParseError(
+                        line_no,
+                        "MALFORMED_FLOW_MAPPING",
+                        f"Unmatched '{ch}' in flow mapping entry: {full_text}",
+                    )
+                stack.pop()
+            elif ch == ":" and not stack:
+                after_quoted_key = (
+                    leading_quote_closed_at >= 0
+                    and entry[leading_quote_closed_at + 1 : idx].strip() == ""
+                )
+                if idx + 1 == length or entry[idx + 1].isspace() or after_quoted_key:
+                    raw_key = entry[:idx].strip()
+                    if not raw_key:
+                        raise WorkflowParseError(
+                            line_no,
+                            "MALFORMED_FLOW_MAPPING",
+                            f"Empty key in flow mapping entry: {full_text}",
+                        )
+                    return (raw_key, entry[idx + 1 :].strip())
+        idx += 1
+    raise WorkflowParseError(
+        line_no,
+        "MALFORMED_FLOW_MAPPING",
+        f"Expected 'key: value' in flow mapping entry: {entry}",
+    )
+
+
+def _parse_flow_mapping(text: str, line_no: int, _flow_depth: int = 0) -> dict[str, Any]:
+    if _flow_depth > _MAX_FLOW_DEPTH:
+        raise WorkflowParseError(
+            line_no,
+            "FLOW_DEPTH_EXCEEDED",
+            f"Flow collection nesting depth exceeds {_MAX_FLOW_DEPTH}.",
+        )
+    close_idx = _find_matching_flow_close(text, line_no, "{", "}", "MALFORMED_FLOW_MAPPING")
+    if close_idx != len(text) - 1:
+        raise WorkflowParseError(
+            line_no,
+            "MALFORMED_FLOW_MAPPING",
+            f"Unexpected trailing content after flow mapping: {text}",
+        )
+    inner = text[1:-1].strip()
+    if not inner:
+        return {}
+    raw_items = _split_flow_items(inner, line_no, "MALFORMED_FLOW_MAPPING", text)
+    mapping: dict[str, Any] = {}
+    for raw_entry in raw_items:
+        raw_key, raw_val = _split_flow_mapping_entry(raw_entry, line_no, text)
+        if _ANCHOR_RE.match(raw_key) or _ALIAS_RE.match(raw_key):
+            raise WorkflowParseError(
+                line_no,
+                "YAML_ANCHOR_OR_ALIAS_UNSUPPORTED",
+                f"Unsupported anchor/alias key in flow mapping: {raw_key}",
+            )
+        key_val = _unquote_scalar(raw_key, line_no, _flow_depth=_flow_depth + 1)
+        if isinstance(key_val, (dict, list)):
+            raise WorkflowParseError(
+                line_no,
+                "MALFORMED_FLOW_MAPPING",
+                f"Unsupported complex key in flow mapping: {raw_key}",
+            )
+        if key_val == "<<":
+            raise WorkflowParseError(
+                line_no,
+                "YAML_MERGE_KEY_UNSUPPORTED",
+                "Unsupported YAML merge key '<<'.",
+            )
+        key_str = str(key_val) if key_val is not None else "null"
+        if raw_key == "on":
+            key_str = "on"
+        if key_str in mapping:
+            raise WorkflowParseError(
+                line_no,
+                "DUPLICATE_KEY",
+                f"Duplicate mapping key '{key_str}' in flow mapping.",
+            )
+        val = None if raw_val == "" else _unquote_scalar(raw_val, line_no, _flow_depth=_flow_depth + 1)
+        mapping[key_str] = val
+    return mapping
+
+
+def _parse_flow_sequence(text: str, line_no: int, _flow_depth: int = 0) -> list[Any]:
+    if _flow_depth > _MAX_FLOW_DEPTH:
+        raise WorkflowParseError(
+            line_no,
+            "FLOW_DEPTH_EXCEEDED",
+            f"Flow collection nesting depth exceeds {_MAX_FLOW_DEPTH}.",
+        )
+    close_idx = _find_matching_flow_close(text, line_no, "[", "]", "MALFORMED_FLOW_SEQUENCE")
+    if close_idx != len(text) - 1:
+        raise WorkflowParseError(
+            line_no,
+            "MALFORMED_FLOW_SEQUENCE",
+            f"Unexpected trailing content after flow sequence: {text}",
+        )
+    inner = text[1:-1].strip()
+    if not inner:
+        return []
+    raw_items = _split_flow_items(inner, line_no, "MALFORMED_FLOW_SEQUENCE", text)
+    return [_unquote_scalar(part, line_no, _flow_depth=_flow_depth + 1) for part in raw_items]
+
+
+def _split_mapping_entry(content: str, line_no: int) -> tuple[str, str] | None:
+    """Split `key: value` respecting quotes and flow collections; return None if not a mapping entry."""
+    in_single = False
+    in_double = False
+    flow_stack: list[str] = []
     idx = 0
     length = len(content)
     while idx < length:
@@ -677,11 +886,23 @@ def _split_mapping_entry(content: str, line_no: int) -> tuple[str, str] | None:
             if ch == '"':
                 in_double = False
         else:
-            if ch == "'":
+            prev = content[idx - 1] if idx > 0 else " "
+            can_open_quote = idx == 0 or prev.isspace() or prev in "[:,{"
+            if ch == "'" and can_open_quote:
                 in_single = True
-            elif ch == '"':
+            elif ch == '"' and can_open_quote:
                 in_double = True
-            elif ch == ":" and (idx + 1 == length or content[idx + 1].isspace()):
+            elif ch in "{[":
+                flow_stack.append(ch)
+            elif ch in "}]":
+                expected = "{" if ch == "}" else "["
+                if flow_stack and flow_stack[-1] == expected:
+                    flow_stack.pop()
+            elif (
+                ch == ":"
+                and not flow_stack
+                and (idx + 1 == length or content[idx + 1].isspace())
+            ):
                 raw_key = content[:idx].strip()
                 if not raw_key:
                     raise WorkflowParseError(
@@ -715,6 +936,139 @@ class _Line:
     number: int
     indent: int
     content: str
+    in_block_scalar: bool = False
+
+
+def _scan_flow_delimiters(
+    text: str,
+    stack: list[str],
+    line_no: int,
+    *,
+    joining: bool,
+) -> tuple[bool, bool, bool]:
+    """Update `stack` for unquoted `{`, `}`, `[`, `]` in `text`.
+
+    Returns `(in_single, in_double, saw_flow_open)`.
+    """
+    in_single = False
+    in_double = False
+    saw_flow_open = joining or bool(stack)
+    idx = 0
+    length = len(text)
+    while idx < length:
+        ch = text[idx]
+        if in_single:
+            if ch == "'":
+                if idx + 1 < length and text[idx + 1] == "'":
+                    idx += 2
+                    continue
+                in_single = False
+        elif in_double:
+            if ch == "\\" and idx + 1 < length:
+                idx += 2
+                continue
+            if ch == '"':
+                in_double = False
+        else:
+            prev = text[idx - 1] if idx > 0 else " "
+            can_open_quote = idx == 0 or prev.isspace() or prev in "[:,{"
+            if ch == "'" and can_open_quote:
+                in_single = True
+            elif ch == '"' and can_open_quote:
+                in_double = True
+            elif ch in "{[":
+                stack.append(ch)
+                saw_flow_open = True
+            elif ch in "}]":
+                err_code = "MALFORMED_FLOW_MAPPING" if ch == "}" else "MALFORMED_FLOW_SEQUENCE"
+                expected = "{" if ch == "}" else "["
+                if not stack:
+                    if saw_flow_open:
+                        raise WorkflowParseError(
+                            line_no,
+                            err_code,
+                            f"Unmatched '{ch}' in flow collection: {text}",
+                        )
+                elif stack[-1] != expected:
+                    mismatch_code = (
+                        "MALFORMED_FLOW_MAPPING"
+                        if stack[-1] == "{"
+                        else "MALFORMED_FLOW_SEQUENCE"
+                    )
+                    raise WorkflowParseError(
+                        line_no,
+                        mismatch_code,
+                        f"Mismatched '{ch}' closing '{stack[-1]}': {text}",
+                    )
+                else:
+                    stack.pop()
+        idx += 1
+    return (in_single, in_double, saw_flow_open)
+
+
+def _join_multiline_flow_lines(lines: list[_Line]) -> list[_Line]:
+    joined: list[_Line] = []
+    idx = 0
+    total = len(lines)
+    while idx < total:
+        line = lines[idx]
+        if line.in_block_scalar:
+            joined.append(line)
+            idx += 1
+            continue
+        stack: list[str] = []
+        in_single, in_double, _ = _scan_flow_delimiters(
+            line.content, stack, line.number, joining=False
+        )
+        if not stack:
+            joined.append(line)
+            idx += 1
+            continue
+        if in_single or in_double:
+            raise WorkflowParseError(
+                line.number,
+                "MALFORMED_QUOTE",
+                f"Unterminated quote inside flow collection: {line.content}",
+            )
+        parts = [line.content]
+        idx += 1
+        while idx < total and stack:
+            nxt = lines[idx]
+            if nxt.in_block_scalar:
+                err_code = (
+                    "MALFORMED_FLOW_MAPPING"
+                    if stack[0] == "{"
+                    else "MALFORMED_FLOW_SEQUENCE"
+                )
+                raise WorkflowParseError(
+                    line.number,
+                    err_code,
+                    "Unexpected block scalar inside unclosed flow collection.",
+                )
+            in_single, in_double, _ = _scan_flow_delimiters(
+                nxt.content, stack, nxt.number, joining=True
+            )
+            if in_single or in_double:
+                raise WorkflowParseError(
+                    nxt.number,
+                    "MALFORMED_QUOTE",
+                    f"Unterminated quote inside flow collection: {nxt.content}",
+                )
+            parts.append(nxt.content)
+            idx += 1
+        if stack:
+            err_code = (
+                "MALFORMED_FLOW_MAPPING"
+                if stack[0] == "{"
+                else "MALFORMED_FLOW_SEQUENCE"
+            )
+            raise WorkflowParseError(
+                line.number,
+                err_code,
+                f"Unterminated multi-line flow collection: {line.content}",
+            )
+        joined.append(_Line(line.number, line.indent, " ".join(parts)))
+    return joined
 
 
 def _preprocess_lines(text: str) -> list[_Line]:
@@ -732,7 +1086,7 @@ def _preprocess_lines(text: str) -> list[_Line]:
         # for lines indented strictly deeper than the parent key.
         if block_parent_indent is not None:
             if raw.strip() == "":
-                result.append(_Line(line_no, block_parent_indent + 1, ""))
+                result.append(_Line(line_no, block_parent_indent + 1, "", in_block_scalar=True))
                 continue
             lead_ws = raw[: len(raw) - len(raw.lstrip(" \t"))]
             # Expand tabs conservatively when comparing block scalar depth only
@@ -740,13 +1094,22 @@ def _preprocess_lines(text: str) -> list[_Line]:
             raw_indent = len(lead_ws.replace("\t", "    "))
             if block_content_indent is not None:
                 if raw_indent >= block_content_indent:
-                    result.append(_Line(line_no, block_content_indent, raw[block_content_indent:] if len(raw) >= block_content_indent else ""))
+                    result.append(
+                        _Line(
+                            line_no,
+                            block_content_indent,
+                            raw[block_content_indent:] if len(raw) >= block_content_indent else "",
+                            in_block_scalar=True,
+                        )
+                    )
                     continue
                 block_parent_indent = None
                 block_content_indent = None
             elif raw_indent > block_parent_indent:
                 block_content_indent = raw_indent
-                result.append(_Line(line_no, block_content_indent, raw[len(lead_ws):]))
+                result.append(
+                    _Line(line_no, block_content_indent, raw[len(lead_ws):], in_block_scalar=True)
+                )
                 continue
             else:
                 block_parent_indent = None
@@ -820,7 +1183,7 @@ def _preprocess_lines(text: str) -> list[_Line]:
                     if explicit > 0:
                         block_content_indent = parent_indent + explicit
 
-    return result
+    return _join_multiline_flow_lines(result)
 
 
 def _has_unquoted_tab(content: str) -> bool:
@@ -939,7 +1302,19 @@ def _parse_mapping(lines: list[_Line], start_idx: int, base_indent: int) -> tupl
     return (mapping, idx)
 
 
-def _parse_sequence(lines: list[_Line], start_idx: int, base_indent: int) -> tuple[list[Any], int]:
+def _parse_sequence(
+    lines: list[_Line],
+    start_idx: int,
+    base_indent: int,
+    _depth: int = 0,
+) -> tuple[list[Any], int]:
+    if _depth > _MAX_FLOW_DEPTH:
+        line_no = lines[start_idx].number if start_idx < len(lines) else 0
+        raise WorkflowParseError(
+            line_no,
+            "FLOW_DEPTH_EXCEEDED",
+            f"Block sequence nesting depth exceeds {_MAX_FLOW_DEPTH}.",
+        )
     items: list[Any] = []
     idx = start_idx
     while idx < len(lines):
@@ -962,6 +1337,14 @@ def _parse_sequence(lines: list[_Line], start_idx: int, base_indent: int) -> tup
                 value, idx = _parse_node(lines, idx, lines[idx].indent)
             else:
                 value = None
+            items.append(value)
+            continue
+        if rest == "-" or rest.startswith("- "):
+            nested_lines = [_Line(line.number, item_col, rest)] + lines[idx:]
+            value, consumed = _parse_sequence(
+                nested_lines, 0, item_col, _depth=_depth + 1
+            )
+            idx += consumed - 1
             items.append(value)
             continue
         if _BLOCK_HEADER_RE.match(rest):
@@ -1803,6 +2186,31 @@ def _check_step_gate_weakening(
     return events
 
 
+def _normalize_local_workflow_ref(uses: str | None) -> str | None:
+    """Normalize a local reusable workflow `uses:` ref to `.github/workflows/...`.
+
+    Returns `None` for external actions, refs carrying `@...`, docker refs,
+    non-workflow local paths (e.g. `./.github/actions/...`), or traversal paths.
+    """
+    if not uses:
+        return None
+    ref = uses.strip()
+    if not ref or "@" in ref or ref.startswith("docker://"):
+        return None
+    if ref.startswith("./"):
+        candidate = ref[2:]
+    elif ref.startswith(".github/workflows/"):
+        candidate = ref
+    else:
+        return None
+    norm = posixpath.normpath(candidate)
+    if not norm.startswith(".github/workflows/"):
+        return None
+    if not _is_workflow_filename(norm):
+        return None
+    return norm
+
+
 def compare_workflow_trees(
     before_files: dict[str, str],
     after_files: dict[str, str],
@@ -1815,11 +2223,24 @@ def compare_workflow_trees(
     after_paths = set(after_files)
     all_paths = sorted(before_paths | after_paths)
 
+    workflows_added = sorted(after_paths - before_paths)
+    workflows_deleted = sorted(before_paths - after_paths)
+    common_paths = before_paths & after_paths
+    workflows_modified = sorted(
+        path for path in common_paths if before_files[path] != after_files[path]
+    )
+    workflows_unchanged = sorted(
+        path for path in common_paths if before_files[path] == after_files[path]
+    )
+    unchanged_set = set(workflows_unchanged)
+
     parse_limitations: list[dict[str, Any]] = []
+    unchanged_parse_limitations: list[dict[str, Any]] = []
+    unchanged_errors: dict[str, WorkflowParseError] = {}
     parsed_before: dict[str, WorkflowInfo] = {}
     parsed_after: dict[str, WorkflowInfo] = {}
 
-    for path in sorted(before_paths):
+    for path in workflows_deleted:
         try:
             parsed_before[path] = _parse_workflow(path, before_files[path])
         except WorkflowParseError as exc:
@@ -1833,7 +2254,7 @@ def compare_workflow_trees(
                 }
             )
 
-    for path in sorted(after_paths):
+    for path in workflows_added:
         try:
             parsed_after[path] = _parse_workflow(path, after_files[path])
         except WorkflowParseError as exc:
@@ -1847,10 +2268,87 @@ def compare_workflow_trees(
                 }
             )
 
-    workflows_added = sorted(after_paths - before_paths)
-    workflows_deleted = sorted(before_paths - after_paths)
-    workflows_modified: list[str] = []
-    workflows_unchanged: list[str] = []
+    for path in workflows_modified:
+        try:
+            parsed_before[path] = _parse_workflow(path, before_files[path])
+        except WorkflowParseError as exc:
+            parse_limitations.append(
+                {
+                    "side": "before",
+                    "workflow": path,
+                    "line": exc.line,
+                    "code": exc.code,
+                    "detail": exc.detail,
+                }
+            )
+        try:
+            parsed_after[path] = _parse_workflow(path, after_files[path])
+        except WorkflowParseError as exc:
+            parse_limitations.append(
+                {
+                    "side": "after",
+                    "workflow": path,
+                    "line": exc.line,
+                    "code": exc.code,
+                    "detail": exc.detail,
+                }
+            )
+
+    for path in workflows_unchanged:
+        try:
+            wf = _parse_workflow(path, after_files[path])
+        except WorkflowParseError as exc:
+            unchanged_errors[path] = exc
+        else:
+            parsed_before[path] = wf
+            parsed_after[path] = wf
+
+    # Promote any unchanged local reusable workflow transitively referenced via
+    # `uses:` by a touched workflow into strict fail-closed parse checking.
+    queue: list[WorkflowInfo] = []
+    for path in workflows_deleted:
+        wf_b = parsed_before.get(path)
+        if wf_b is not None:
+            queue.append(wf_b)
+    for path in workflows_added:
+        wf_a = parsed_after.get(path)
+        if wf_a is not None:
+            queue.append(wf_a)
+    for path in workflows_modified:
+        wf_b = parsed_before.get(path)
+        if wf_b is not None:
+            queue.append(wf_b)
+        wf_a = parsed_after.get(path)
+        if wf_a is not None:
+            queue.append(wf_a)
+
+    promoted_unchanged: set[str] = set()
+    visited_unchanged: set[str] = set()
+    while queue:
+        wf = queue.pop()
+        for _, _, _, uses in _collect_workflow_uses(wf):
+            ref_path = _normalize_local_workflow_ref(uses)
+            if ref_path is None or ref_path not in unchanged_set or ref_path in visited_unchanged:
+                continue
+            visited_unchanged.add(ref_path)
+            promoted_unchanged.add(ref_path)
+            ref_wf = parsed_after.get(ref_path)
+            if ref_wf is not None:
+                queue.append(ref_wf)
+
+    for path in sorted(unchanged_errors):
+        exc = unchanged_errors[path]
+        entry = {
+            "side": "unchanged",
+            "workflow": path,
+            "line": exc.line,
+            "code": exc.code,
+            "detail": exc.detail,
+        }
+        if path in promoted_unchanged:
+            parse_limitations.append(entry)
+        else:
+            unchanged_parse_limitations.append(entry)
 
     permission_transitions: list[dict[str, Any]] = []
     job_transitions: list[dict[str, Any]] = []
@@ -2034,11 +2532,7 @@ def compare_workflow_trees(
                     }
                 )
 
-    for path in sorted(before_paths & after_paths):
-        if before_files[path] == after_files[path]:
-            workflows_unchanged.append(path)
-            continue
-        workflows_modified.append(path)
+    for path in workflows_modified:
         sup_trans, sup_findings = _diff_suppression_directives(
             path,
             _extract_suppression_directives(before_files[path]),
@@ -2409,6 +2903,21 @@ def compare_workflow_trees(
         }
         for lim in parse_limitations
     ]
+    if unchanged_parse_limitations:
+        de30_omissions.append(
+            {
+                "code": "UNCHANGED_PARSE_LIMITATIONS_EXCLUDED",
+                "count": len(unchanged_parse_limitations),
+                "workflows": sorted(
+                    {lim["workflow"] for lim in unchanged_parse_limitations}
+                ),
+                "detail": (
+                    f"{len(unchanged_parse_limitations)} unreferenced byte-identical "
+                    "unchanged workflow file(s) had parse limitations recorded under "
+                    "facts.unchanged_parse_limitations and excluded from blocking verdict (DE-30)."
+                ),
+            }
+        )
 
     report: dict[str, Any] = {
         "schema": SCHEMA_VERSION,
@@ -2422,6 +2931,7 @@ def compare_workflow_trees(
             "adverse_findings": adverse_count,
             "hardening_transitions": hardening_count,
             "parse_limitations": limitation_count,
+            "unchanged_parse_limitations": len(unchanged_parse_limitations),
         },
         "facts": {
             "workflows_before_count": len(before_paths),
@@ -2437,6 +2947,7 @@ def compare_workflow_trees(
             "gate_weakening_events": gate_weakening_events,
             "suppression_transitions": suppression_transitions,
             "parse_limitations": parse_limitations,
+            "unchanged_parse_limitations": unchanged_parse_limitations,
         },
         "findings": findings,
         "de30_omissions": de30_omissions,
