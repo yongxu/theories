@@ -136,6 +136,21 @@ Not so far as we have been able to show. Our character groups saved almost nothi
 4. **Fresh examples matter more than more examples.** Perfect scores on known cases fell as soon as the wording was new.
 5. **Check the labels, not only the locks.** A locked file can hold a wrong label, and one of ours did.
 
+## Retired lines & 2026-12-27 failure post-mortem
+
+A full-history post-mortem of empirical defeats, methodological bugs, and standing audits is recorded in [EMPIRICAL-FAILURE-POSTMORTEM-2026-12-27.zh.md](EMPIRICAL-FAILURE-POSTMORTEM-2026-12-27.zh.md), paired with five errata (frozen originals untouched):
+
+- [`META-REV-CONTACT2-V1` erratum](external/meta-revision-contact2-v1/ERRATUM.md) — downgraded from `PASS` to `PARTIAL` (descriptive external supply/noise audit + `21×` hardcoded-template replay; NOT an external-world alignment-intervention `PASS`).
+- [`META-REV-CONTACT1-V1` erratum](mirror/meta-revision-contact1-v1/ERRATUM.md) — clarifies `GA-01..06` and `GB-01..06` use hand-encoded `CALLER_DECLARED` proposals (not diff-parsed).
+- [`Q11-ANTICAPTURE-V2-HELDOUT-ASYM-V1` erratum](agents/q11-anticapture-v2/heldout_asym_v1/ERRATUM.md) — separates `K0=FAIL` on `HC03` POSIX `//` (Class C verifier/corpus bug, not an affirmative `验 ⊭` trophy) from failing `3/4` pinned `K1` contrasts (`DEFEATED_REDUNDANT`, Class B substantive defeat).
+- [`neuro-executive-allostasis-lab` erratum](ecological/neuro-executive-allostasis-lab/ERRATUM.md) & [`societal-allostasis-lab` erratum](ecological/societal-allostasis-lab/ERRATUM.md) — explicit `DE-31` disclosures that both are `author-built synthetic` simulations despite residing under `ecological/`.
+
+**Formal 2026-12-27 retirement & pause rulings:**
+
+1. **No calibrated-judge rerun of `EX2 v3` (`L8` stays `closed`):** even the direct sentinel gradient `G = +11/128` failed the `7/10` bar on `0/5` seeds, and restore-only `V` only resets performance to the `35/64` base floor.
+2. **Classical-Chinese / wenyan linguistic-superiority tests retired (`L10`):** falsified against fair baselines across `CGG4`, `SHARED-ROOTS-CODE-V1`, `COMPOSITIONAL-DISAMBIGUATION-V1`, `WHICH-READING-V1`, and `SITUATION-WORDS-PROBE-V1`.
+3. **`Q14` positive-half external runs paused/frozen (`L11`):** no viable external substrate has yet cleared supply and prospective-`QOld` gates (`T1-09` `0/10`, `Q14-LTEE`, `T16`, `q14-prospective-qold`).
+
 <a id="folders"></a>
 ## Where things are
 
