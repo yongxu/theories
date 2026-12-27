@@ -63,18 +63,49 @@ pub enum BinderOrigin {
     FromSlot,
 }
 
+/// Calling convention / synthesis kind of a binder in a [`GenTerm`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum ArgKind {
+    /// Ordinary explicit argument `(x : T)` or `[x : T]`.
+    #[default]
+    Explicit,
+    /// Unification-inferred implicit argument `{x : T}` or `{x}`.
+    Implicit,
+    /// Depth-0 canonical instance argument `{{x : T}}` or `{{T}}`.
+    Instance,
+}
+
+/// Synthetic non-`_` binder name assigned to anonymous instance binders `{{T}}`
+/// so `LowerScope::in_sight()` keeps them visible for instance synthesis.
+pub const ANON_INSTANCE_BINDER: &str = "__inst";
+
 /// Binder in a [`GenTerm`].
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct GenBinder {
     pub name: String,
     pub ty: GenTerm,
     pub implicit: bool,
+    pub instance: bool,
     pub origin: BinderOrigin,
 }
 
 impl GenBinder {
     pub fn plain(name: String, ty: GenTerm, implicit: bool) -> Self {
-        Self { name, ty, implicit, origin: BinderOrigin::Own }
+        Self { name, ty, implicit, instance: false, origin: BinderOrigin::Own }
+    }
+
+    pub fn instance_binder(name: String, ty: GenTerm, origin: BinderOrigin) -> Self {
+        Self { name, ty, implicit: true, instance: true, origin }
+    }
+
+    pub fn arg_kind(&self) -> ArgKind {
+        if self.instance {
+            ArgKind::Instance
+        } else if self.implicit {
+            ArgKind::Implicit
+        } else {
+            ArgKind::Explicit
+        }
     }
 }
 
@@ -2055,7 +2086,7 @@ fn rename_rec(
                     local_blocked.insert(b.name.clone());
                     b.name.clone()
                 };
-                new_bs.push(GenBinder { name: new_name, ty, implicit: b.implicit, origin: b.origin });
+                new_bs.push(GenBinder { name: new_name, ty, implicit: b.implicit, instance: b.instance, origin: b.origin });
             }
             let new_body = Box::new(rename_rec(body, &local_renames, &mut local_blocked, avoid));
             if is_pi {
@@ -2363,7 +2394,7 @@ fn subst_slots(t: &GenTerm, ctx: &SubstCtx<'_>, state: &mut SubstState) -> GenTe
                         (n, orig)
                     }
                 };
-                new_binders.push(GenBinder { name: new_name, ty, implicit: b.implicit, origin: new_origin });
+                new_binders.push(GenBinder { name: new_name, ty, implicit: b.implicit, instance: b.instance, origin: new_origin });
             }
             let new_body = Box::new(subst_slots(body, ctx, state));
             state.own.truncate(outer_own);

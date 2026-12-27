@@ -211,6 +211,7 @@ impl Carry {
         let (params, parts): (&[GenBinder], Vec<&GenTerm>) = match stmt {
             Stmt::State { ty, .. } => (&[], vec![ty]),
             Stmt::Def { params, ty, value, .. } => (params, [ty].into_iter().chain(value).collect()),
+            Stmt::CanonInst { params, ty, value, .. } => (params, vec![ty, value]),
             Stmt::Theorem { params, ty, proof, .. } | Stmt::Example { params, ty, proof, .. } => (params, vec![ty, proof]),
             _ => return None,
         };

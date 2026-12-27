@@ -12,6 +12,10 @@ pub(super) struct LowerScope {
     pub(super) utys: Vec<UTm>,
     /// Optional implicit parameter mask for local higher-order variables (`f : ∀ {A}, ...`).
     pub(super) local_implicits: Vec<Option<Vec<bool>>>,
+    /// Optional instance parameter mask for local higher-order variables (`f : ∀ {{h : C}}, ...`).
+    pub(super) local_instance_masks: Vec<Option<Vec<bool>>>,
+    /// Whether each local binder was written as an instance binder (`{{x : T}}` or `{{T}}`).
+    pub(super) local_instances: Vec<bool>,
     /// Where the variables stand that belong to a form, while what was said in one
     /// of its blanks is read.
     pub(super) unseen: BTreeSet<usize>,
@@ -24,6 +28,8 @@ impl LowerScope {
         self.utys.push(UTm::from_tm(&ty));
         self.ctx.push(Entry { ty, val });
         self.local_implicits.push(None);
+        self.local_instance_masks.push(None);
+        self.local_instances.push(false);
     }
 
     /// Bind what the reader calls `name`; returns how it is written.
@@ -39,15 +45,24 @@ impl LowerScope {
     }
 
     pub(super) fn push_u(&mut self, name: &str, ty_u: UTm) {
-        self.push_u_with_implicits(name, ty_u, None);
+        self.push_u_with_masks(name, ty_u, None, None, false);
     }
 
-    pub(super) fn push_u_with_implicits(&mut self, name: &str, ty_u: UTm, mask: Option<Vec<bool>>) {
+    pub(super) fn push_u_with_masks(
+        &mut self,
+        name: &str,
+        ty_u: UTm,
+        mask: Option<Vec<bool>>,
+        inst_mask: Option<Vec<bool>>,
+        is_instance: bool,
+    ) {
         let fallback_ty = ty_u.to_tm().unwrap_or_else(|_| mk(Tm::Sort(Level::Zero)));
         self.names.push(self.var(name));
         self.utys.push(ty_u);
         self.ctx.push(Entry { ty: fallback_ty, val: None });
         self.local_implicits.push(mask);
+        self.local_instance_masks.push(inst_mask);
+        self.local_instances.push(is_instance);
     }
 
     pub(super) fn push_let(&mut self, name: &str, ty: T, val: T) -> String {
@@ -57,15 +72,17 @@ impl LowerScope {
     }
 
     pub(super) fn push_let_u(&mut self, name: &str, ty_u: UTm, val_u: UTm) {
-        self.push_let_u_with_implicits(name, ty_u, val_u, None);
+        self.push_let_u_with_masks(name, ty_u, val_u, None, None, false);
     }
 
-    pub(super) fn push_let_u_with_implicits(
+    pub(super) fn push_let_u_with_masks(
         &mut self,
         name: &str,
         ty_u: UTm,
         val_u: UTm,
         mask: Option<Vec<bool>>,
+        inst_mask: Option<Vec<bool>>,
+        is_instance: bool,
     ) {
         let fallback_ty = ty_u.to_tm().unwrap_or_else(|_| mk(Tm::Sort(Level::Zero)));
         let fallback_val = val_u.to_tm().ok();
@@ -73,6 +90,8 @@ impl LowerScope {
         self.utys.push(ty_u);
         self.ctx.push(Entry { ty: fallback_ty, val: fallback_val });
         self.local_implicits.push(mask);
+        self.local_instance_masks.push(inst_mask);
+        self.local_instances.push(is_instance);
     }
 
     pub(super) fn pop(&mut self, n: usize) {
@@ -81,12 +100,82 @@ impl LowerScope {
         self.utys.truncate(k);
         self.ctx.truncate(k);
         self.local_implicits.truncate(k);
+        self.local_instance_masks.truncate(k);
+        self.local_instances.truncate(k);
     }
 
     /// Retrieve the implicit parameter mask of local variable de Bruijn index `i`, if any.
     pub(super) fn local_implicit_mask(&self, i: u32) -> Option<Vec<bool>> {
         let idx = self.local_implicits.len().checked_sub(i as usize + 1)?;
         self.local_implicits[idx].clone()
+    }
+
+    /// Retrieve the instance parameter mask of local variable de Bruijn index `i`, if any.
+    pub(super) fn local_instance_mask(&self, i: u32) -> Option<Vec<bool>> {
+        let idx = self.local_instance_masks.len().checked_sub(i as usize + 1)?;
+        self.local_instance_masks[idx].clone()
+    }
+
+    /// Visible (`sc.in_sight()`) local `{{...}}` instance binders, shifted and zonked at `sc.ctx.len()`.
+    /// Fails closed with `E-GEN-INST-LIMIT` if shifting or zonking any visible candidate fails.
+    pub(super) fn visible_instances(&self, mctx: &MetaCtx, pos: usize) -> R<Vec<(String, u32, UTm)>> {
+        let mut out = Vec::new();
+        for i in self.in_sight() {
+            let at = self.names.len() - 1 - i as usize;
+            if !self.local_instances.get(at).copied().unwrap_or(false) {
+                continue;
+            }
+            let label = said(&self.names[at]);
+            let shifted = self.utys[at].shift(i + 1, 0, 0).map_err(|e| {
+                GeneralError::new(
+                    "E-GEN-INST-LIMIT",
+                    pos,
+                    format!("移位可见局部实例「{label}」类型失败：{}", e.msg),
+                )
+            })?;
+            let z = mctx.zonk_utm_at(&shifted, self.ctx.len()).map_err(|e| {
+                GeneralError::new(
+                    "E-GEN-INST-LIMIT",
+                    pos,
+                    format!("化简可见局部实例「{label}」类型失败：{}", e.msg),
+                )
+            })?;
+            out.push((label, i, z));
+        }
+        Ok(out)
+    }
+
+    /// Extract leading instance mask from a `GenTerm` Pi/Arrow type (e.g. `∀ {{h : C}}, ...`).
+    pub(super) fn leading_instance_mask(t: &GenTerm) -> Option<Vec<bool>> {
+        let mut mask = Vec::new();
+        let mut cur = t;
+        loop {
+            match cur {
+                GenTerm::Bracketed(inner)
+                | GenTerm::Phrase { body: inner, .. }
+                | GenTerm::Blank { said: inner, .. }
+                | GenTerm::InBlank { said: inner, .. } => cur = inner,
+                GenTerm::Forall { binders, body } => {
+                    for b in binders {
+                        mask.push(b.instance);
+                    }
+                    cur = body;
+                }
+                GenTerm::Arrow { doms, cod } => {
+                    for _ in doms {
+                        mask.push(false);
+                    }
+                    cur = cod;
+                }
+                _ => break,
+            }
+        }
+        if let Some(last_true) = mask.iter().rposition(|&b| b) {
+            mask.truncate(last_true + 1);
+            Some(mask)
+        } else {
+            None
+        }
     }
 
     /// Extract leading implicit mask from a `GenTerm` Pi/Arrow type (e.g. `∀ {A : Type 0}, A → A`).
@@ -195,6 +284,8 @@ pub(super) struct Lowerer<'v> {
     pub(super) table: &'v SkinSideTable,
     pub(super) rules: &'v BTreeMap<String, DerivedRule>,
     pub(super) implicits: BTreeMap<String, Vec<bool>>,
+    pub(super) instance_masks: BTreeMap<String, Vec<bool>>,
+    pub(super) instances: &'v InstanceTable,
     pub(super) local_names: BTreeMap<String, LocalTarget>,
     pub(super) local_items: Vec<ItemNames>,
     pub(super) local_inductives: u32,
@@ -244,12 +335,26 @@ impl<'v> Lowerer<'v> {
         rules: &'v BTreeMap<String, DerivedRule>,
         implicits: &BTreeMap<String, Vec<bool>>,
     ) -> Self {
+        static EMPTY_INSTANCES: InstanceTable = InstanceTable::new();
+        Self::with_instances(view, table, rules, implicits, &BTreeMap::new(), &EMPTY_INSTANCES)
+    }
+
+    pub(super) fn with_instances(
+        view: StoreView<'v, Xing>,
+        table: &'v SkinSideTable,
+        rules: &'v BTreeMap<String, DerivedRule>,
+        implicits: &BTreeMap<String, Vec<bool>>,
+        instance_masks: &BTreeMap<String, Vec<bool>>,
+        instances: &'v InstanceTable,
+    ) -> Self {
         Self {
             asked: Vec::new(),
             sem: Sem::new(view),
             table,
             rules,
             implicits: implicits.clone(),
+            instance_masks: instance_masks.clone(),
+            instances,
             local_names: BTreeMap::new(),
             local_items: Vec::new(),
             local_inductives: 0,

@@ -25,6 +25,7 @@
 
 pub mod bundle;
 pub mod elab_bridge;
+pub mod instances;
 pub mod json;
 pub mod lexer;
 pub mod library;
@@ -44,11 +45,13 @@ pub use bundle::{
     SplitObservationCheck, StatedThing, VerifiedChapter,
 };
 pub use elab_bridge::{DerivedRule, FillBackReport, GeneralError, GeneralSession, BOOTSTRAP_WENZ};
+pub use instances::{InstanceSnapshot, MAX_INST_CANDIDATES};
 pub use library::{library_index, replay_library, LibraryEntry, LibraryUnit, NATIVE_LIBRARY, PUBLIC_CHAPTERS};
 pub use lexer::{lex_general, GenTok, GenToken, LexError};
 pub use notation::{
-    BinderOrigin, EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm, MixfixPart,
-    MixfixTemplate, NotationError, NotationSnapshot, NotationTable, OpNotation, RewriteItem,
+    ArgKind, BinderOrigin, EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
+    MixfixPart, MixfixTemplate, NotationError, NotationSnapshot, NotationTable, OpNotation,
+    RewriteItem,
 };
 pub use parser::{parse_statement, split_statements, GenCtorDecl, ParseError, Stmt};
 pub use precedence::{
@@ -57,8 +60,8 @@ pub use precedence::{
 };
 pub use printer::{
     render_carried, render_chapter_readable, render_decl_readable, render_decl_readable_with_implicits,
-    render_term_readable, render_term_readable_with_implicits, render_unit_readable,
-    render_unit_readable_with_implicits,
+    render_decl_readable_with_instances, render_term_readable, render_term_readable_with_implicits,
+    render_unit_readable, render_unit_readable_with_implicits,
 };
 
 /// Compile a single general Wen document against the standard Wen C0 bootstrap.

@@ -23,8 +23,8 @@ use crate::MAX_PARSE_DEPTH;
 
 use super::lexer::{lex_general, GenTok, GenToken};
 use super::notation::{
-    BinderOrigin, EqJustification, EqStep, Fixity, GenArm, GenBinder, GenLevel, GenTerm,
-    MixfixPart, MixfixTemplate, NotationTable, OpNotation, RewriteItem,
+    ANON_INSTANCE_BINDER, BinderOrigin, EqJustification, EqStep, Fixity, GenArm, GenBinder,
+    GenLevel, GenTerm, MixfixPart, MixfixTemplate, NotationTable, OpNotation, RewriteItem,
 };
 use super::precedence::{enumerate_all_groupings, Assoc, GroupTree, PrecTable};
 
@@ -100,6 +100,17 @@ pub enum Stmt {
         params: Vec<GenBinder>,
         ty: GenTerm,
         value: Option<GenTerm>,
+    },
+    /// `典例` / `inst_def`: depth-0 canonical instance declaration (compiles to `Role::Yong`, default `BodyKind::Shown`).
+    CanonInst {
+        reach: Reach,
+        body_kind: BodyKind,
+        name: DualName,
+        univs: Vec<String>,
+        walls: Vec<WallTag>,
+        params: Vec<GenBinder>,
+        ty: GenTerm,
+        value: GenTerm,
     },
     /// `律曰` / `立律`: theorem / law with kernel-checked proof.
     Theorem {
@@ -359,6 +370,7 @@ fn is_reserved(s: &str) -> bool {
             | "析" | "match" | "换" | "逆换" | "展" | "成"
             | "理境" | "Prop" | "型" | "Type" | "界" | "Sort"
             | "省型" | "省境" | "推" | "apply_rule"
+            | "典例" | "inst_def"
     )
 }
 

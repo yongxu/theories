@@ -149,6 +149,204 @@ impl<'v> Lowerer<'v> {
         None
     }
 
+    pub(super) fn resolve_instance_mask(&self, name: &str, tg: LocalTarget) -> Option<Vec<bool>> {
+        if let Some(m) = self.instance_masks.get(name) {
+            return Some(m.clone());
+        }
+        if let LocalTarget::Ctor(g, _) = tg {
+            let parent_name = match g {
+                GRef::Local(i) => self.local_items.get(i as usize).map(|n| n.name.zh.as_str()),
+                GRef::Ext(f, i) => self.table.item_names(f, ItemIdx(i)).map(|n| n.name.zh.as_str()),
+            }?;
+            if let Some(m) = self.instance_masks.get(parent_name) {
+                return Some(m.clone());
+            }
+        }
+        None
+    }
+
+    /// Return `Some(name)` ONLY when the head of `t` is rigid (cannot unfold via a `Shown` def).
+    pub(super) fn rigid_head_name(&mut self, t: &UTm) -> Option<String> {
+        let (h, _) = t.spine();
+        match h {
+            UTm::Const(g, _) => {
+                let item = self.sem.item(g).ok()?;
+                if matches!(item.body, SemBody::Def(_)) {
+                    return None;
+                }
+                match g {
+                    GRef::Local(i) => self.local_items.get(i as usize).map(|n| n.name.zh.clone()),
+                    GRef::Ext(f, i) => self.table.item_names(f, ItemIdx(i)).map(|n| n.name.zh.clone()),
+                }
+            }
+            UTm::Ctor(g, c, _) => match g {
+                GRef::Local(i) => self
+                    .local_items
+                    .get(i as usize)
+                    .and_then(|n| n.ctors.get(c as usize))
+                    .map(|cn| cn.name.zh.clone()),
+                GRef::Ext(f, i) => self
+                    .table
+                    .item_names(f, ItemIdx(i))
+                    .and_then(|n| n.ctors.get(c as usize))
+                    .map(|cn| cn.name.zh.clone()),
+            },
+            _ => None,
+        }
+    }
+
+    fn fmt_goal_utm(&mut self, mctx: &MetaCtx, sc: &LowerScope, univs: &[String], t: &UTm) -> String {
+        if let Ok(tm) = mctx.zonk_tm_at(t, sc.ctx.len()) {
+            if let Ok(ast) = self.tm_to_ast(&tm, &sc.names, univs, 0) {
+                return fmt_ast_term(&ast);
+            }
+        }
+        format!("{t:?}")
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn resolve_pending_instance(
+        &mut self,
+        mctx: &MetaCtx,
+        univs: &[String],
+        sc: &LowerScope,
+        goal_z: &UTm,
+        site_label: &str,
+        callee_name: &str,
+        allow_defer: bool,
+        pos: usize,
+    ) -> R<ResolveOutcome> {
+        let local_cands_raw = sc.visible_instances(mctx, pos)?;
+        let local_cands: Vec<(String, u32, UTm, Option<String>)> = local_cands_raw
+            .into_iter()
+            .map(|(label, var_idx, ty_z)| {
+                let rh = self.rigid_head_name(&ty_z);
+                (label, var_idx, ty_z, rh)
+            })
+            .collect();
+        let goal_rigid = self.rigid_head_name(goal_z);
+        let goal_desc = self.fmt_goal_utm(mctx, sc, univs, goal_z);
+        let zctx = zonked_ctx(mctx, sc);
+
+        // Snapshot lookup info needed for global `典例` instantiation without borrowing `self` twice.
+        let mut resolved_targets: BTreeMap<String, LocalTarget> = BTreeMap::new();
+        for e in self.instances.entries() {
+            if let Some(tg) = self.resolve(&e.name) {
+                resolved_targets.insert(e.name.clone(), tg);
+            }
+        }
+
+        let tables = self.instances;
+        let local_items = &self.local_items;
+        let sem = &mut self.sem;
+        let res = resolve_instance_depth0(
+            tables,
+            &local_cands,
+            goal_rigid.as_deref(),
+            sem,
+            &zctx,
+            mctx,
+            goal_z,
+            &goal_desc,
+            site_label,
+            callee_name,
+            allow_defer,
+            |entry, probe, sem| {
+                let Some(&tg) = resolved_targets.get(&entry.name) else {
+                    return Ok(None);
+                };
+                let want_u = match tg {
+                    LocalTarget::Item(g) => sem
+                        .item(g)
+                        .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e))?
+                        .univ,
+                    LocalTarget::Ctor(g, _) => sem
+                        .ind(g)
+                        .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e))?
+                        .univ,
+                    LocalTarget::Rec(g) => sem
+                        .ind(g)
+                        .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e))?
+                        .rec_levels(),
+                };
+                let mut fresh_level_metas = Vec::with_capacity(want_u);
+                let ls: Vec<ULevel> = (0..want_u)
+                    .map(|_| {
+                        let lm = probe.fresh_level_meta();
+                        fresh_level_metas.push(lm);
+                        ULevel::Meta(lm)
+                    })
+                    .collect();
+                let (raw_sig, self_ref) = match tg {
+                    LocalTarget::Item(g) => (
+                        sem.item(g)
+                            .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e))?
+                            .sig
+                            .clone(),
+                        None,
+                    ),
+                    LocalTarget::Ctor(g, ci) => {
+                        let ind = sem
+                            .ind(g)
+                            .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e))?;
+                        let ct = ind
+                            .ctor_tys
+                            .get(ci as usize)
+                            .ok_or_else(|| InstanceError::new("E-GEN-INST-LIMIT", "构造子索引越界"))?
+                            .clone();
+                        (ct, Some(g))
+                    }
+                    LocalTarget::Rec(_) => return Ok(None),
+                };
+                let _ = local_items;
+                let mut sig = subst_univ_self_utm(&UTm::from_tm(&raw_sig), &ls, self_ref, 0, sem.steps())
+                    .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e.msg))?;
+                let mut head_u = Self::build_head_utm(tg, ls);
+                let mut fresh_term_metas = Vec::new();
+                for &is_imp in &entry.implicit_mask {
+                    if !is_imp {
+                        break;
+                    }
+                    let mut cur = probe
+                        .zonk_utm_at(&sig, zctx.len())
+                        .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e.msg))?;
+                    for _ in 0..super::unify::MAX_UNIFY_UNFOLD_STEPS {
+                        match super::unify::whnf_step_utm(sem, &zctx, &cur)
+                            .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e.msg))?
+                        {
+                            Some(next) => {
+                                cur = probe
+                                    .zonk_utm_at(&next, zctx.len())
+                                    .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e.msg))?;
+                            }
+                            None => break,
+                        }
+                    }
+                    let UTm::Pi(dom, cod) = cur else {
+                        return Err(InstanceError::new(
+                            "E-GEN-INST-LIMIT",
+                            format!("典例「{}」隐式参数与签名不符", entry.name),
+                        ));
+                    };
+                    let pm = probe.fresh_term_meta(zctx.len(), *dom);
+                    fresh_term_metas.push(pm);
+                    let mu = UTm::Meta(pm, vec![]);
+                    head_u = UTm::app(head_u, mu.clone());
+                    sig = cod
+                        .inst(&mu)
+                        .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e.msg))?;
+                }
+                Ok(Some(InstantiatedGlobal {
+                    witness_head: head_u,
+                    conclusion_ty: sig,
+                    fresh_term_metas,
+                    fresh_level_metas,
+                }))
+            },
+        );
+        res.map_err(|e| GeneralError::new(e.code, pos, e.msg))
+    }
+
     pub(super) fn target_univ_count(&mut self, tg: LocalTarget) -> R<usize> {
         match tg {
             LocalTarget::Item(g) => Ok(self
@@ -457,7 +655,13 @@ impl<'v> Lowerer<'v> {
                     } else {
                         self.lower_term_bidir(mctx, univs, self_ind, sc, &b.ty, None, pos)?
                     };
-                    sc.push_u_with_implicits(&b.name, dt.clone(), LowerScope::leading_implicit_mask(&b.ty));
+                    sc.push_u_with_masks(
+                        &b.name,
+                        dt.clone(),
+                        LowerScope::leading_implicit_mask(&b.ty),
+                        LowerScope::leading_instance_mask(&b.ty),
+                        b.instance,
+                    );
                     u_doms.push(dt);
                 }
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, None, pos);
@@ -491,7 +695,13 @@ impl<'v> Lowerer<'v> {
                         explicit_d
                     };
                     cur_exp = exp_pi.map(|(_, cod)| cod);
-                    sc.push_u_with_implicits(&b.name, dt.clone(), LowerScope::leading_implicit_mask(&b.ty));
+                    sc.push_u_with_masks(
+                        &b.name,
+                        dt.clone(),
+                        LowerScope::leading_implicit_mask(&b.ty),
+                        LowerScope::leading_instance_mask(&b.ty),
+                        b.instance,
+                    );
                     u_doms.push(dt);
                 }
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, cur_exp.as_ref(), pos);
@@ -619,7 +829,14 @@ impl<'v> Lowerer<'v> {
                         None
                     }
                 });
-                sc.push_let_u_with_implicits(name, ty_u.clone(), val_u.clone(), let_mask);
+                let let_inst_mask = LowerScope::leading_instance_mask(ty).or_else(|| {
+                    if let Some((_, Some(i))) = sc.word(val) {
+                        sc.local_instance_mask(i)
+                    } else {
+                        None
+                    }
+                });
+                sc.push_let_u_with_masks(name, ty_u.clone(), val_u.clone(), let_mask, let_inst_mask, false);
                 let exp_shifted = expected.and_then(|e| e.shift(1, 0, 0).ok());
                 let res = self.lower_term_bidir(mctx, univs, self_ind, sc, body, exp_shifted.as_ref(), pos);
                 sc.pop(1);
@@ -966,6 +1183,8 @@ impl<'v> Lowerer<'v> {
                     ctx: sc.ctx[..mlen].to_vec(),
                     utys: sc.utys[..mlen].to_vec(),
                     local_implicits: sc.local_implicits[..mlen].to_vec(),
+                    local_instance_masks: sc.local_instance_masks[..mlen].to_vec(),
+                    local_instances: sc.local_instances[..mlen].to_vec(),
                     unseen: BTreeSet::new(),
                 };
                 if let Ok(sol_ty) = self.infer_utm(mctx, &mut sub_sc, &sol, 0) {
@@ -1010,6 +1229,7 @@ impl<'v> Lowerer<'v> {
         pos: usize,
     ) -> R<UTm> {
         let mask = self.resolve_implicit_mask(name, tg).unwrap_or_default();
+        let inst_mask = self.resolve_instance_mask(name, tg).unwrap_or_default();
         let want_u = self.target_univ_count(tg)?;
         let ls = match explicit_ls {
             Some(v) if v.len() == want_u => v,
@@ -1032,9 +1252,11 @@ impl<'v> Lowerer<'v> {
         let mut arg_idx = 0usize;
         let mut param_idx = 0usize;
         let mut deferred: Vec<(UTm, UTm, super::unify::UnifyError)> = Vec::new();
+        let mut pending_insts: Vec<(super::unify::TermMeta, UTm, String)> = Vec::new();
 
         while arg_idx < args.len() || (param_idx < mask.len() && mask[param_idx]) {
             let is_imp = mask.get(param_idx).copied().unwrap_or(false);
+            let is_inst = inst_mask.get(param_idx).copied().unwrap_or(false);
             let dom_cod = match &head_ty {
                 Some(ty) => match self.whnf_utm(mctx, sc, ty, pos) {
                     Ok(UTm::Pi(d, c)) => Some((*d, *c)),
@@ -1048,8 +1270,16 @@ impl<'v> Lowerer<'v> {
                     let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
                     UTm::Meta(m, vec![])
                 });
-                let m = mctx.fresh_term_meta(sc.ctx.len(), dom_ty);
-                mctx.set_term_meta_label(m, format!("「{name}」的第 {} 个隐式参数", param_idx + 1));
+                let m = mctx.fresh_term_meta(sc.ctx.len(), dom_ty.clone());
+                let label = if is_inst {
+                    format!("「{name}」的第 {} 个实例参数", param_idx + 1)
+                } else {
+                    format!("「{name}」的第 {} 个隐式参数", param_idx + 1)
+                };
+                mctx.set_term_meta_label(m, label.clone());
+                if is_inst {
+                    pending_insts.push((m, dom_ty, label));
+                }
                 let mu = UTm::Meta(m, vec![]);
                 head_u = UTm::app(head_u, mu.clone());
                 head_ty = dom_cod.and_then(|(_, cod)| cod.inst(&mu).ok());
@@ -1088,9 +1318,10 @@ impl<'v> Lowerer<'v> {
         }
 
         // Fixed-point replay of constraints that were initially non-pattern
-        // (e.g. `?D ?g = D g`) once later arguments or the expected type pin
-        // the head/index metavariables. `unify_tm` is transactional and Rule-A1 strict.
-        while !deferred.is_empty() {
+        // (e.g. `?D ?g = D g`) and depth-0 instance metas once later arguments
+        // or the expected type pin their class goals. `unify_tm` is transactional
+        // and Rule-A1 strict; instance resolution never guesses unsolved metas.
+        while !deferred.is_empty() || !pending_insts.is_empty() {
             let mut next = Vec::new();
             let mut progressed = false;
             for (lhs, rhs, _) in deferred {
@@ -1102,11 +1333,58 @@ impl<'v> Lowerer<'v> {
                     Err(e) => next.push((lhs, rhs, e)),
                 }
             }
+            deferred = next;
+
+            if !pending_insts.is_empty() {
+                self.propagate_meta_sorts(mctx, sc);
+                let mut next_insts = Vec::new();
+                for (m, goal_ty, label) in pending_insts {
+                    let goal_z = mctx
+                        .zonk_utm_at(&goal_ty, sc.ctx.len())
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    let mut tms = BTreeSet::new();
+                    let mut lms = BTreeSet::new();
+                    goal_z.collect_metas(&mut tms, &mut lms);
+                    if tms.is_empty() && lms.is_empty() {
+                        match self.resolve_pending_instance(mctx, univs, sc, &goal_z, &label, name, true, pos)? {
+                            ResolveOutcome::Resolved(w) => {
+                                mctx.assign_term_meta(m, w)
+                                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                                self.propagate_meta_sorts(mctx, sc);
+                                progressed = true;
+                            }
+                            ResolveOutcome::Deferred => next_insts.push((m, goal_ty, label)),
+                        }
+                    } else {
+                        next_insts.push((m, goal_ty, label));
+                    }
+                }
+                pending_insts = next_insts;
+            }
+
             if !progressed {
-                deferred = next;
                 break;
             }
-            deferred = next;
+        }
+        // Final pass for any ground instance goal that was only deferred because a local
+        // candidate had unsolved metas in its type.
+        for (m, goal_ty, label) in pending_insts {
+            let goal_z = mctx
+                .zonk_utm_at(&goal_ty, sc.ctx.len())
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+            let mut tms = BTreeSet::new();
+            let mut lms = BTreeSet::new();
+            goal_z.collect_metas(&mut tms, &mut lms);
+            if tms.is_empty() && lms.is_empty() {
+                if let ResolveOutcome::Resolved(w) =
+                    self.resolve_pending_instance(mctx, univs, sc, &goal_z, &label, name, false, pos)?
+                {
+                    mctx.assign_term_meta(m, w)
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    self.propagate_meta_sorts(mctx, sc);
+                }
+            }
+            // Otherwise leave `m` unsolved so declaration-boundary zonking emits E-GEN-UNSOLVED-META.
         }
         Self::surface_hard_unify_errors(&deferred, pos)?;
         Ok(head_u)
@@ -1127,13 +1405,19 @@ impl<'v> Lowerer<'v> {
         expected: Option<&UTm>,
         pos: usize,
     ) -> R<UTm> {
+        let inst_mask = match &head_u {
+            UTm::Var(i) => sc.local_instance_mask(*i).unwrap_or_default(),
+            _ => Vec::new(),
+        };
         let mut head_ty = self.infer_utm(mctx, sc, &head_u, pos).ok();
         let mut arg_idx = 0usize;
         let mut param_idx = 0usize;
         let mut deferred: Vec<(UTm, UTm, super::unify::UnifyError)> = Vec::new();
+        let mut pending_insts: Vec<(super::unify::TermMeta, UTm, String)> = Vec::new();
 
         while arg_idx < args.len() || (param_idx < mask.len() && mask[param_idx]) {
             let is_imp = mask.get(param_idx).copied().unwrap_or(false);
+            let is_inst = inst_mask.get(param_idx).copied().unwrap_or(false);
             let dom_cod = match &head_ty {
                 Some(ty) => match self.whnf_utm(mctx, sc, ty, pos) {
                     Ok(UTm::Pi(d, c)) => Some((*d, *c)),
@@ -1147,8 +1431,16 @@ impl<'v> Lowerer<'v> {
                     let m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(u)));
                     UTm::Meta(m, vec![])
                 });
-                let m = mctx.fresh_term_meta(sc.ctx.len(), dom_ty);
-                mctx.set_term_meta_label(m, format!("局部高阶变量「{name}」的第 {} 个隐式参数", param_idx + 1));
+                let m = mctx.fresh_term_meta(sc.ctx.len(), dom_ty.clone());
+                let label = if is_inst {
+                    format!("局部高阶变量「{name}」的第 {} 个实例参数", param_idx + 1)
+                } else {
+                    format!("局部高阶变量「{name}」的第 {} 个隐式参数", param_idx + 1)
+                };
+                mctx.set_term_meta_label(m, label.clone());
+                if is_inst {
+                    pending_insts.push((m, dom_ty, label));
+                }
                 let mu = UTm::Meta(m, vec![]);
                 head_u = UTm::app(head_u, mu.clone());
                 head_ty = dom_cod.and_then(|(_, cod)| cod.inst(&mu).ok());
@@ -1186,7 +1478,7 @@ impl<'v> Lowerer<'v> {
             }
         }
 
-        while !deferred.is_empty() {
+        while !deferred.is_empty() || !pending_insts.is_empty() {
             let mut next = Vec::new();
             let mut progressed = false;
             for (lhs, rhs, _) in deferred {
@@ -1198,11 +1490,55 @@ impl<'v> Lowerer<'v> {
                     Err(e) => next.push((lhs, rhs, e)),
                 }
             }
+            deferred = next;
+
+            if !pending_insts.is_empty() {
+                self.propagate_meta_sorts(mctx, sc);
+                let mut next_insts = Vec::new();
+                for (m, goal_ty, label) in pending_insts {
+                    let goal_z = mctx
+                        .zonk_utm_at(&goal_ty, sc.ctx.len())
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    let mut tms = BTreeSet::new();
+                    let mut lms = BTreeSet::new();
+                    goal_z.collect_metas(&mut tms, &mut lms);
+                    if tms.is_empty() && lms.is_empty() {
+                        match self.resolve_pending_instance(mctx, univs, sc, &goal_z, &label, name, true, pos)? {
+                            ResolveOutcome::Resolved(w) => {
+                                mctx.assign_term_meta(m, w)
+                                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                                self.propagate_meta_sorts(mctx, sc);
+                                progressed = true;
+                            }
+                            ResolveOutcome::Deferred => next_insts.push((m, goal_ty, label)),
+                        }
+                    } else {
+                        next_insts.push((m, goal_ty, label));
+                    }
+                }
+                pending_insts = next_insts;
+            }
+
             if !progressed {
-                deferred = next;
                 break;
             }
-            deferred = next;
+        }
+        for (m, goal_ty, label) in pending_insts {
+            let goal_z = mctx
+                .zonk_utm_at(&goal_ty, sc.ctx.len())
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+            let mut tms = BTreeSet::new();
+            let mut lms = BTreeSet::new();
+            goal_z.collect_metas(&mut tms, &mut lms);
+            if tms.is_empty() && lms.is_empty() {
+                if let ResolveOutcome::Resolved(w) =
+                    self.resolve_pending_instance(mctx, univs, sc, &goal_z, &label, name, false, pos)?
+                {
+                    mctx.assign_term_meta(m, w)
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    self.propagate_meta_sorts(mctx, sc);
+                }
+            }
         }
         Self::surface_hard_unify_errors(&deferred, pos)?;
         Ok(head_u)

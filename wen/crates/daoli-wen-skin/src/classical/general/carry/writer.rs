@@ -88,7 +88,7 @@ impl<'a> Writer<'a> {
         // Nobody expects a proof to be spoken of again.
         let is_proof = self.is_sentence(&b.ty);
         self.scope.last_mut().expect("bound just now").used = is_proof || b.ty.is_omitted();
-        Ok((GenBinder { name, ty, implicit: b.implicit, origin: b.origin }, flow.holds))
+        Ok((GenBinder { name, ty, implicit: b.implicit, instance: b.instance, origin: b.origin }, flow.holds))
     }
 
     pub(super) fn bind(&mut self, name: &str, key: Option<String>, from_slot: bool) -> R<String> {

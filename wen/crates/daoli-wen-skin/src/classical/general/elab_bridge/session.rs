@@ -21,6 +21,8 @@ impl GeneralSession {
             prec: PrecTable::new(),
             derived_rules: BTreeMap::new(),
             implicits: BTreeMap::new(),
+            instance_masks: BTreeMap::new(),
+            instances: InstanceTable::new(),
             imported_chapters: Vec::new(),
             known_words,
             chapters: Vec::new(),
@@ -63,6 +65,8 @@ impl GeneralSession {
         let saved_prec = self.prec.clone();
         let saved_rules = self.derived_rules.clone();
         let saved_implicits = self.implicits.clone();
+        let saved_instance_masks = self.instance_masks.clone();
+        let saved_instances = self.instances.clone();
         let saved_imports = self.imported_chapters.clone();
         let saved_words = self.known_words.clone();
         let saved_chapters_len = self.chapters.len();
@@ -139,6 +143,8 @@ impl GeneralSession {
             self.prec = saved_prec;
             self.derived_rules = saved_rules;
             self.implicits = saved_implicits;
+            self.instance_masks = saved_instance_masks;
+            self.instances = saved_instances;
             self.imported_chapters = saved_imports;
             self.known_words = saved_words;
             self.fillback_counter = saved_fb;
@@ -184,6 +190,8 @@ impl GeneralSession {
             prec: PrecTable::new(),
             derived_rules: BTreeMap::new(),
             implicits: BTreeMap::new(),
+            instance_masks: BTreeMap::new(),
+            instances: InstanceTable::new(),
             imported_chapters: Vec::new(),
             known_words: BTreeSet::new(),
             chapters: Vec::new(),
@@ -247,6 +255,14 @@ impl GeneralSession {
         &self.implicits
     }
 
+    pub fn instance_masks(&self) -> &BTreeMap<String, Vec<bool>> {
+        &self.instance_masks
+    }
+
+    pub fn instances(&self) -> &InstanceTable {
+        &self.instances
+    }
+
     pub fn imported_chapters(&self) -> &[String] {
         &self.imported_chapters
     }
@@ -269,6 +285,8 @@ impl GeneralSession {
         let saved_prec = self.prec.clone();
         let saved_rules = self.derived_rules.clone();
         let saved_implicits = self.implicits.clone();
+        let saved_instance_masks = self.instance_masks.clone();
+        let saved_instances = self.instances.clone();
         let saved_imports = self.imported_chapters.clone();
         let saved_words = self.known_words.clone();
         let saved_chapters_len = self.chapters.len();
@@ -286,6 +304,8 @@ impl GeneralSession {
             self.prec = saved_prec;
             self.derived_rules = saved_rules;
             self.implicits = saved_implicits;
+            self.instance_masks = saved_instance_masks;
+            self.instances = saved_instances;
             self.imported_chapters = saved_imports;
             self.known_words = saved_words;
             self.fillback_counter = saved_fb;
@@ -422,6 +442,7 @@ impl GeneralSession {
             active_precedence: self.prec.snapshot(),
             active_derived_rules,
             active_implicits: self.implicits.clone(),
+            active_instances: self.instances.snapshot(),
             imported_chapters: self.imported_chapters.clone(),
             library_units: self.library_units.clone(),
         }
@@ -536,6 +557,10 @@ impl GeneralSession {
             for (k, v) in &lib.unit(i).implicits {
                 self.implicits.entry(k.clone()).or_insert_with(|| v.clone());
             }
+            for (k, v) in &lib.unit(i).instance_masks {
+                self.instance_masks.entry(k.clone()).or_insert_with(|| v.clone());
+            }
+            self.instances.extend_exported(&lib.unit(i).instances);
         }
         let label = &lib.unit(idx).ast.zh_label;
         if !self.imported_chapters.iter().any(|s| s == label) {
@@ -662,12 +687,15 @@ impl GeneralSession {
             }
             Stmt::Ind { reach, body_kind, name, rec_name, univs, walls, params, arity, ctors } => {
                 let imp_mask: Vec<bool> = params.iter().map(|b| b.implicit).collect();
-                let ctor_masks: Vec<(DualName, Vec<bool>)> = ctors
+                let inst_mask: Vec<bool> = params.iter().map(|b| b.instance).collect();
+                let ctor_masks: Vec<(DualName, Vec<bool>, Vec<bool>)> = ctors
                     .iter()
                     .map(|c| {
                         let mut m = imp_mask.clone();
                         m.extend(c.fields.iter().map(|f| f.implicit));
-                        (c.name.clone(), m)
+                        let mut im = inst_mask.clone();
+                        im.extend(c.fields.iter().map(|f| f.instance));
+                        (c.name.clone(), m, im)
                     })
                     .collect();
                 let decl = self.lower_ind(
@@ -685,14 +713,17 @@ impl GeneralSession {
                 )?;
                 self.record_decl_words(&decl);
                 self.record_implicits(&decl.name, &imp_mask);
-                for (cname, cmask) in &ctor_masks {
+                self.record_instance_masks(&decl.name, &inst_mask);
+                for (cname, cmask, cimask) in &ctor_masks {
                     self.record_implicits(cname, cmask);
+                    self.record_instance_masks(cname, cimask);
                 }
                 draft.decls.push(decl);
                 Ok(())
             }
             Stmt::Def { reach, body_kind, name, univs, walls, params, ty, value } => {
                 let imp_mask = Self::decl_implicit_mask(&params, &ty);
+                let inst_mask = Self::decl_instance_mask(&params, &ty);
                 let decl = self.lower_def(
                     &draft.decls,
                     reach,
@@ -708,14 +739,73 @@ impl GeneralSession {
                 )?;
                 self.record_decl_words(&decl);
                 self.record_implicits(&decl.name, &imp_mask);
+                self.record_instance_masks(&decl.name, &inst_mask);
                 if let Some(after) = after {
                     self.carried(draft, after, &decl, pos)?;
                 }
                 draft.decls.push(decl);
                 Ok(())
             }
+            Stmt::CanonInst { reach, body_kind, name, univs, walls, params, ty, value } => {
+                if params.iter().any(|b| b.instance)
+                    || LowerScope::leading_instance_mask(&ty).is_some()
+                {
+                    return Err(GeneralError::new(
+                        "E-GEN-INST-LIMIT",
+                        pos,
+                        "Tier B1 暂不支持实例链（典例本身不得带 `{{...}}` 实例参数）",
+                    ));
+                }
+                if params.iter().any(|b| !b.implicit) {
+                    return Err(GeneralError::new(
+                        "E-GEN-INST-LIMIT",
+                        pos,
+                        "Tier B1 典例仅支持无显式参数（可带 `{...}` 隐式参数，由目标类类型统一求解）",
+                    ));
+                }
+                let imp_mask = Self::decl_implicit_mask(&params, &ty);
+                let inst_mask = Self::decl_instance_mask(&params, &ty);
+                let sig_str = if params.is_empty() {
+                    fmt_gen_term(&ty)
+                } else {
+                    let ps: Vec<String> = params
+                        .iter()
+                        .map(|b| format!("{{{} : {}}}", b.name, fmt_gen_term(&b.ty)))
+                        .collect();
+                    format!("{} : {}", ps.join(" "), fmt_gen_term(&ty))
+                };
+                let decl = self.lower_def(
+                    &draft.decls,
+                    reach,
+                    body_kind,
+                    Role::Yong,
+                    name,
+                    univs,
+                    walls,
+                    params,
+                    ty,
+                    Some(value),
+                    pos,
+                )?;
+                let class_head = self.rigid_head_of_decl_ty(&draft.decls, &decl);
+                self.record_decl_words(&decl);
+                self.record_implicits(&decl.name, &imp_mask);
+                self.record_instance_masks(&decl.name, &inst_mask);
+                self.instances.register(InstanceEntry {
+                    name: decl.name.zh.clone(),
+                    en_name: decl.name.en.clone(),
+                    class_head,
+                    reach,
+                    has_instance_params: false,
+                    implicit_mask: imp_mask,
+                    signature: sig_str,
+                });
+                draft.decls.push(decl);
+                Ok(())
+            }
             Stmt::Theorem { reach, body_kind, name, univs, walls, params, ty, proof } => {
                 let imp_mask = Self::decl_implicit_mask(&params, &ty);
+                let inst_mask = Self::decl_instance_mask(&params, &ty);
                 let decl = self.lower_def(
                     &draft.decls,
                     reach,
@@ -731,6 +821,7 @@ impl GeneralSession {
                 )?;
                 self.record_decl_words(&decl);
                 self.record_implicits(&decl.name, &imp_mask);
+                self.record_instance_masks(&decl.name, &inst_mask);
                 if let Some(after) = after {
                     self.carried(draft, after, &decl, pos)?;
                 }
@@ -792,6 +883,14 @@ impl GeneralSession {
         mask
     }
 
+    pub(super) fn decl_instance_mask(params: &[GenBinder], ty: &GenTerm) -> Vec<bool> {
+        let mut mask: Vec<bool> = params.iter().map(|b| b.instance).collect();
+        if let Some(ty_mask) = LowerScope::leading_instance_mask(ty) {
+            mask.extend(ty_mask);
+        }
+        mask
+    }
+
     pub(super) fn record_implicits(&mut self, name: &DualName, mask: &[bool]) {
         if mask.iter().any(|&b| b) {
             self.implicits.insert(name.zh.clone(), mask.to_vec());
@@ -801,10 +900,53 @@ impl GeneralSession {
         }
     }
 
+    pub(super) fn record_instance_masks(&mut self, name: &DualName, mask: &[bool]) {
+        if mask.iter().any(|&b| b) {
+            self.instance_masks.insert(name.zh.clone(), mask.to_vec());
+            if name.en != name.zh {
+                self.instance_masks.insert(name.en.clone(), mask.to_vec());
+            }
+        }
+    }
+
+    fn rigid_head_of_decl_ty(&self, prior_decls: &[DeclAst], decl: &DeclAst) -> Option<String> {
+        let mut l = self.build_lowerer(prior_decls).ok()?;
+        let mut cur = &decl.ty;
+        let head = loop {
+            match cur {
+                Term::App { head, .. } => cur = head,
+                Term::Ident(name) | Term::Inst { name, .. } => break name,
+                _ => return None,
+            }
+        };
+        let tg = l.resolve(head)?;
+        match tg {
+            LocalTarget::Item(g) => {
+                let item = l.sem.item(g).ok()?;
+                if matches!(item.body, SemBody::Def(_)) {
+                    None
+                } else {
+                    match g {
+                        GRef::Local(i) => l.local_items.get(i as usize).map(|n| n.name.zh.clone()),
+                        GRef::Ext(f, i) => l.table.item_names(f, ItemIdx(i)).map(|n| n.name.zh.clone()),
+                    }
+                }
+            }
+            LocalTarget::Ctor(..) | LocalTarget::Rec(_) => None,
+        }
+    }
+
     // ------------------------------------------------------------ lowering with Sem
 
     pub(super) fn build_lowerer<'a>(&'a self, prior_decls: &[DeclAst]) -> R<Lowerer<'a>> {
-        let mut l = Lowerer::new(self.store.view(), &self.table, &self.derived_rules, &self.implicits);
+        let mut l = Lowerer::with_instances(
+            self.store.view(),
+            &self.table,
+            &self.derived_rules,
+            &self.implicits,
+            &self.instance_masks,
+            &self.instances,
+        );
         for d in prior_decls {
             l.load_local_decl(d)?;
         }
@@ -848,7 +990,13 @@ impl GeneralSession {
                 } else {
                     l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &b.ty, None, pos)?
                 };
-                sc.push_u_with_implicits(&b.name, ty_u.clone(), LowerScope::leading_implicit_mask(&b.ty));
+                sc.push_u_with_masks(
+                    &b.name,
+                    ty_u.clone(),
+                    LowerScope::leading_implicit_mask(&b.ty),
+                    LowerScope::leading_instance_mask(&b.ty),
+                    b.instance,
+                );
                 param_us.push(ty_u);
             }
             let body_ctx_len = sc.ctx.len();
@@ -893,7 +1041,13 @@ impl GeneralSession {
                 let mut f_us = Vec::with_capacity(c.fields.len());
                 for f in &c.fields {
                     let fu = l.lower_term_bidir(&mut mctx, &univs, Some(&name), &mut sc2, &f.ty, None, pos)?;
-                    sc2.push_u_with_implicits(&f.name, fu.clone(), LowerScope::leading_implicit_mask(&f.ty));
+                    sc2.push_u_with_masks(
+                        &f.name,
+                        fu.clone(),
+                        LowerScope::leading_implicit_mask(&f.ty),
+                        LowerScope::leading_instance_mask(&f.ty),
+                        f.instance,
+                    );
                     f_us.push(fu);
                 }
                 let ret_u = l.lower_term_bidir(&mut mctx, &univs, Some(&name), &mut sc2, &c.ret, None, pos)?;
@@ -1060,7 +1214,13 @@ impl GeneralSession {
             } else {
                 l.lower_term_bidir(&mut mctx, &univs, None, &mut sc, &b.ty, None, pos)?
             };
-            sc.push_u_with_implicits(&b.name, ty_u.clone(), LowerScope::leading_implicit_mask(&b.ty));
+            sc.push_u_with_masks(
+                &b.name,
+                ty_u.clone(),
+                LowerScope::leading_implicit_mask(&b.ty),
+                LowerScope::leading_instance_mask(&b.ty),
+                b.instance,
+            );
             param_us.push(ty_u);
         }
         let body_ctx_len = sc.ctx.len();
@@ -1229,6 +1389,7 @@ impl GeneralSession {
             notations_after: self.notations.snapshot(),
             precedence_after: self.prec.snapshot(),
             implicits_after: self.implicits.clone(),
+            instances_after: self.instances.snapshot(),
             imported_chapters: self.imported_chapters.clone(),
             stated: Vec::new(),
             carried: Vec::new(),
@@ -1338,6 +1499,7 @@ pub(super) fn push_admitted_chapter(session: &mut GeneralSession, u: UnitAst, fa
         notations_after: session.notations.snapshot(),
         precedence_after: session.prec.snapshot(),
         implicits_after: session.implicits.clone(),
+        instances_after: session.instances.snapshot(),
         imported_chapters: session.imported_chapters.clone(),
         stated: Vec::new(),
         carried: Vec::new(),

@@ -40,6 +40,9 @@ impl<'a> Parser<'a> {
         if self.eat_ident("定义") || self.eat_ident("立定") || self.eat_ident("def") {
             return self.parse_def(reach, explicit_body.unwrap_or(BodyKind::Shown));
         }
+        if self.eat_ident("典例") || self.eat_ident("inst_def") {
+            return self.parse_canon_inst(reach, explicit_body.unwrap_or(BodyKind::Shown));
+        }
         if self.eat_ident("立据") || self.eat_ident("立公") {
             return self.parse_def(reach, BodyKind::Posited);
         }
@@ -79,7 +82,7 @@ impl<'a> Parser<'a> {
         self.err(
             "E-GEN-SYNTAX",
             format!(
-                "未识别的句首 {:?}（支持：篇/续篇/引/设/立型/定义/律曰/例曰/记法/句曰/定读/推曰/问读/回填核对）",
+                "未识别的句首 {:?}（支持：篇/续篇/引/设/立型/定义/典例/律曰/例曰/记法/句曰/定读/推曰/问读/回填核对）",
                 self.peek()
             ),
         )
@@ -269,13 +272,16 @@ impl<'a> Parser<'a> {
     }
 
     /// Parse zero or more parameter groups: `(x : T)`, `(a b : T)`, `(a, b : T)`,
-    /// implicit `{x : T}`, `{a b : T}`, `{a, b : T}`, untyped `{x}`, or `[x : T]`.
+    /// implicit `{x : T}`, `{a b : T}`, `{a, b : T}`, untyped `{x}`, instance `{{x : T}}` / `{{T}}`,
+    /// or `[x : T]`.
     pub(super) fn parse_param_list(&mut self) -> R<Vec<GenBinder>> {
         let mut out = Vec::new();
         loop {
             if self.at(&GenTok::LParen) && self.looks_like_binder_group(GenTok::LParen, GenTok::RParen) {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RParen, false)?);
+            } else if self.looks_like_instance_group() {
+                out.extend(self.parse_instance_group()?);
             } else if self.at(&GenTok::LBrace)
                 && self.looks_like_binder_group(GenTok::LBrace, GenTok::RBrace)
             {
@@ -292,6 +298,101 @@ impl<'a> Parser<'a> {
             }
         }
         Ok(out)
+    }
+
+    /// True if tokens at `self.i` start with two consecutive `{` tokens (`{{...}}`).
+    pub(super) fn looks_like_instance_group(&self) -> bool {
+        self.at(&GenTok::LBrace)
+            && self.toks.get(self.i + 1).is_some_and(|t| t.tok == GenTok::LBrace)
+    }
+
+    /// True if tokens at `self.i` (just after `{{`) start with `<ident|slot>+ :`.
+    fn looks_like_named_instance_inner(&self) -> bool {
+        let mut j = self.i;
+        let mut count = 0usize;
+        while let Some(tk) = self.toks.get(j) {
+            match &tk.tok {
+                GenTok::Ident(w)
+                    if count == 0
+                        && opens_form(w)
+                        && !matches!(self.toks.get(j + 1).map(|t| &t.tok), Some(GenTok::Colon)) =>
+                {
+                    return false;
+                }
+                GenTok::Ident(_) => {
+                    count += 1;
+                    j += 1;
+                }
+                GenTok::Slot(_) if self.allow_slots => {
+                    count += 1;
+                    j += 1;
+                }
+                GenTok::Pause | GenTok::Comma if count > 0 => {
+                    j += 1;
+                }
+                GenTok::Colon if count > 0 => {
+                    return true;
+                }
+                _ => return false,
+            }
+        }
+        false
+    }
+
+    /// Parse `{{x : T}}`, `{{x y : T}}`, `{{x, y : T}}`, or anonymous `{{T}}`.
+    /// Uses two consecutive `LBrace`/`RBrace` tokens (zero lexer change).
+    pub(super) fn parse_instance_group(&mut self) -> R<Vec<GenBinder>> {
+        self.expect(&GenTok::LBrace, "`{`")?;
+        self.expect(&GenTok::LBrace, "`{`")?;
+        if self.looks_like_named_instance_inner() {
+            let mut names = Vec::new();
+            let mut seen = BTreeSet::new();
+            while matches!(self.peek(), Some(GenTok::Ident(_)))
+                || (self.allow_slots && matches!(self.peek(), Some(GenTok::Slot(_))))
+            {
+                let (name, origin) = self.bind_ident_or_slot("实例参数名")?;
+                if origin == BinderOrigin::Own && name != "_" && !seen.insert(name.clone()) {
+                    return self.err("E-GEN-SYNTAX", format!("实例绑定组内参数名「{}」重复", name));
+                }
+                names.push((name, origin));
+                if self.eat(&GenTok::Comma) || self.eat(&GenTok::Pause) {
+                    if !matches!(self.peek(), Some(GenTok::Ident(_)))
+                        && !(self.allow_slots && matches!(self.peek(), Some(GenTok::Slot(_))))
+                    {
+                        return self.err("E-GEN-SYNTAX", "实例绑定组逗号/顿号后缺少参数名");
+                    }
+                }
+            }
+            if names.is_empty() {
+                return self.err("E-GEN-SYNTAX", "实例绑定组中缺少参数名");
+            }
+            self.expect(&GenTok::Colon, "`:`")?;
+            let mut ty = self.parse_expr_until(&[GenTok::RBrace])?;
+            if ty == GenTerm::Hole {
+                ty = GenTerm::Omitted;
+            }
+            self.expect(&GenTok::RBrace, "`}`")?;
+            self.expect(&GenTok::RBrace, "`}`")?;
+            for (name, origin) in &names {
+                if *origin == BinderOrigin::Own {
+                    self.give(name);
+                }
+            }
+            Ok(names
+                .into_iter()
+                .map(|(name, origin)| GenBinder::instance_binder(name, ty.clone(), origin))
+                .collect())
+        } else {
+            let ty = self.parse_expr_until(&[GenTok::RBrace])?;
+            self.expect(&GenTok::RBrace, "`}`")?;
+            self.expect(&GenTok::RBrace, "`}`")?;
+            let ty = if ty == GenTerm::Hole { GenTerm::Omitted } else { ty };
+            Ok(vec![GenBinder::instance_binder(
+                String::from(ANON_INSTANCE_BINDER),
+                ty,
+                BinderOrigin::Own,
+            )])
+        }
     }
 
     /// True if tokens from `self.i` form `{ ident+ }` (untyped implicit binder group).
@@ -351,7 +452,7 @@ impl<'a> Parser<'a> {
         }
         Ok(names
             .into_iter()
-            .map(|(name, origin)| GenBinder { name, ty: GenTerm::Omitted, implicit: true, origin })
+            .map(|(name, origin)| GenBinder { name, ty: GenTerm::Omitted, implicit: true, instance: false, origin })
             .collect())
     }
 
@@ -386,6 +487,8 @@ impl<'a> Parser<'a> {
             if self.at(&GenTok::LParen) && self.looks_like_binder_group(GenTok::LParen, GenTok::RParen) {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RParen, false)?);
+            } else if self.looks_like_instance_group() {
+                out.extend(self.parse_instance_group()?);
             } else if self.at(&GenTok::LBrace)
                 && self.looks_like_binder_group(GenTok::LBrace, GenTok::RBrace)
             {
@@ -408,7 +511,7 @@ impl<'a> Parser<'a> {
                     if origin == BinderOrigin::Own {
                         self.give(&name);
                     }
-                    out.push(GenBinder { name, ty: GenTerm::Omitted, implicit: false, origin });
+                    out.push(GenBinder { name, ty: GenTerm::Omitted, implicit: false, instance: false, origin });
                 }
                 break;
             } else {
@@ -418,7 +521,7 @@ impl<'a> Parser<'a> {
         Ok(out)
     }
 
-    /// Parse binders for `λ`/`fun`/`函`, allowing typed groups (`(...)`, `{...}`, `[...]`)
+    /// Parse binders for `λ`/`fun`/`函`, allowing typed groups (`(...)`, `{...}`, `{{...}}`, `[...]`)
     /// and bare untyped names (`λ x => body`, `λ x y => body`, `函 x => body`).
     pub(super) fn parse_lambda_binders(&mut self) -> R<Vec<GenBinder>> {
         let mut out = Vec::new();
@@ -426,6 +529,8 @@ impl<'a> Parser<'a> {
             if self.at(&GenTok::LParen) && self.looks_like_binder_group(GenTok::LParen, GenTok::RParen) {
                 self.i += 1;
                 out.extend(self.parse_binder_group_inner(GenTok::RParen, false)?);
+            } else if self.looks_like_instance_group() {
+                out.extend(self.parse_instance_group()?);
             } else if self.at(&GenTok::LBrace)
                 && self.looks_like_binder_group(GenTok::LBrace, GenTok::RBrace)
             {
@@ -444,7 +549,7 @@ impl<'a> Parser<'a> {
                 if origin == BinderOrigin::Own {
                     self.give(&name);
                 }
-                out.push(GenBinder { name, ty: GenTerm::Omitted, implicit: false, origin });
+                out.push(GenBinder { name, ty: GenTerm::Omitted, implicit: false, instance: false, origin });
             } else {
                 break;
             }
@@ -541,7 +646,7 @@ impl<'a> Parser<'a> {
         }
         Ok(names
             .into_iter()
-            .map(|(name, origin)| GenBinder { name, ty: ty.clone(), implicit, origin })
+            .map(|(name, origin)| GenBinder { name, ty: ty.clone(), implicit, instance: false, origin })
             .collect())
     }
 
@@ -562,7 +667,16 @@ impl<'a> Parser<'a> {
         self.active_univs = univs.clone();
         let walls = self.parse_optional_walls()?;
         let params = self.parse_param_list()?;
-        if let Some(b) = params.iter().find(|b| b.ty.is_omitted()) {
+        if let Some(b) = params.iter().find(|b| {
+            b.ty.is_omitted()
+                || (b.instance && b.name == ANON_INSTANCE_BINDER && matches!(b.ty, GenTerm::Ident(_)))
+        }) {
+            if b.instance {
+                return self.err(
+                    "E-GEN-SYNTAX",
+                    "「立型」的实例参数须写出类型（暂不支持无型 `{{x}}`），请写 `{{x : T}}`",
+                );
+            }
             return self.err(
                 "E-GEN-SYNTAX",
                 format!("「立型」的参数「{}」须写出类型（暂不支持无型 `{{{}}}`），请写 `{{{} : 型}}`", b.name, b.name, b.name),
@@ -578,7 +692,16 @@ impl<'a> Parser<'a> {
             let cname = self.parse_dual_name()?;
             let given = self.shared.given.borrow().len();
             let fields = self.parse_param_list()?;
-            if let Some(f) = fields.iter().find(|f| f.ty.is_omitted()) {
+            if let Some(f) = fields.iter().find(|f| {
+                f.ty.is_omitted()
+                    || (f.instance && f.name == ANON_INSTANCE_BINDER && matches!(f.ty, GenTerm::Ident(_)))
+            }) {
+                if f.instance {
+                    return self.err(
+                        "E-GEN-SYNTAX",
+                        format!("「构 {}」的实例字段须写出类型（暂不支持无型 `{{x}}`），请写 `{{x : T}}`", cname.zh),
+                    );
+                }
                 return self.err(
                     "E-GEN-SYNTAX",
                     format!("「构 {}」的字段「{}」须写出类型（暂不支持无型 `{{{}}}`），请写 `{{{} : 型}}`", cname.zh, f.name, f.name, f.name),
@@ -606,6 +729,21 @@ impl<'a> Parser<'a> {
             None
         };
         Ok(Stmt::Def { reach, body_kind, name, univs, walls, params, ty, value })
+    }
+
+    pub(super) fn parse_canon_inst(&mut self, reach: Reach, body_kind: BodyKind) -> R<Stmt> {
+        let Stmt::Def { reach, body_kind, name, univs, walls, params, ty, value } =
+            self.parse_def(reach, body_kind)?
+        else {
+            unreachable!();
+        };
+        let Some(value) = value else {
+            return self.err("E-GEN-SYNTAX", "「典例」必须写出 `:= <实现项>`");
+        };
+        if body_kind == BodyKind::Posited {
+            return self.err("E-GEN-SYNTAX", "「典例」须给出真实构造项，不得声明为无证公设");
+        }
+        Ok(Stmt::CanonInst { reach, body_kind, name, univs, walls, params, ty, value })
     }
 
     pub(super) fn parse_theorem(&mut self, reach: Reach, body_kind: BodyKind) -> R<Stmt> {
