@@ -878,6 +878,132 @@ class TestPushRangeAndFreezeGates(unittest.TestCase):
         self.new_spec(code_snapshot_pins={"git_commit": "1" * 40})
         self.assertIn("not in the history of HEAD", self.order()[0])
 
+    def test_code_pin_addendum_snapshot_pins_enforces_hashes_commit_order_and_immutability(self) -> None:
+        self.frozen_study()
+        rel = f"{self.STUDY}/FREEZE-SPEC.json"
+        old = {"empirical/old/FREEZE-SPEC.json": {}}
+        good_sha = _sha256_bytes(b"VALUE = 1\n")
+        good_pins = {
+            "git_commit": self.first,
+            "verification_method": "git_show_sha256",
+            "files": {"mirror/mirror_core.py": good_sha},
+        }
+        self.new_spec(code_snapshot_pins=None, locked_sha256={})
+        self.baseline({
+            **old,
+            rel: {
+                "check_order": True,
+                "code_pin_addendum": {"code_snapshot_pins": good_pins},
+                "no_file_hashes": True,
+            },
+        })
+        self.commit("freeze")
+        self.write(f"{self.STUDY}/RESULTS.md", "done\n")
+        self.commit("results")
+        self.assertEqual(CV.check_frozen_spec_files(self.root)["errors"], [])
+        res = CV.check_new_study_freeze_order(self.root)
+        self.assertEqual((res["ok"], res["errors"], res["new_specs"]), (True, [], [rel]))
+
+        # Wrong SHA fails
+        bad_sha_pins = {**good_pins, "files": {"mirror/mirror_core.py": "0" * 64}}
+        self.baseline({**old, rel: {"check_order": True, "code_pin_addendum": {"code_snapshot_pins": bad_sha_pins}, "no_file_hashes": True}})
+        self.assertIn("SHA-256 mismatch", "\n".join(self.order()))
+
+        # Non-40-hex commit fails
+        short_pins = {**good_pins, "git_commit": self.first[:12]}
+        self.baseline({**old, rel: {"check_order": True, "code_pin_addendum": {"code_snapshot_pins": short_pins}, "no_file_hashes": True}})
+        self.assertIn("40-hex", "\n".join(self.order()))
+
+        # Non-ancestor 40-hex commit fails
+        non_anc_pins = {**good_pins, "git_commit": "1" * 40}
+        self.baseline({**old, rel: {"check_order": True, "code_pin_addendum": {"code_snapshot_pins": non_anc_pins}, "no_file_hashes": True}})
+        self.assertIn("not in the history of HEAD", "\n".join(self.order()))
+
+        # Bad verification_method fails
+        bad_method_pins = {**good_pins, "verification_method": "working_tree"}
+        self.baseline({**old, rel: {"check_order": True, "code_pin_addendum": {"code_snapshot_pins": bad_method_pins}, "no_file_hashes": True}})
+        self.assertIn("verification_method", "\n".join(self.order()))
+
+        # Empty files dict fails
+        empty_files_pins = {**good_pins, "files": {}}
+        self.baseline({**old, rel: {"check_order": True, "code_pin_addendum": {"code_snapshot_pins": empty_files_pins}, "no_file_hashes": True}})
+        self.assertIn("non-empty object", "\n".join(self.order()))
+
+        # Invalid 64-hex digest fails
+        bad_hex_pins = {**good_pins, "files": {"mirror/mirror_core.py": "not-a-sha"}}
+        self.baseline({**old, rel: {"check_order": True, "code_pin_addendum": {"code_snapshot_pins": bad_hex_pins}, "no_file_hashes": True}})
+        self.assertIn("invalid sha256", "\n".join(self.order()))
+
+        # Restore valid addendum, then verify freeze edit later fails both order and frozen_spec_files
+        self.baseline({**old, rel: {"check_order": True, "code_pin_addendum": {"code_snapshot_pins": good_pins}, "no_file_hashes": True}})
+        self.assertEqual(self.order(), [])
+        self.new_spec(code_snapshot_pins=None, threshold="lower")
+        self.assertIn("edited after it was committed", "\n".join(self.order()))
+        self.assertIn("the freeze itself changed", "\n".join(CV.check_frozen_spec_files(self.root)["errors"]))
+
+        # Results sharing the freeze commit still fail
+        self.git("checkout", "-q", "--", rel)
+        self.git("reset", "-q", "--soft", "HEAD~2")
+        self.commit("freeze and results together")
+        self.assertIn("in the same commit", "\n".join(self.order()))
+
+    def test_code_pin_addendum_no_live_code_reason_still_scans_imports(self) -> None:
+        self.frozen_study()
+        rel = f"{self.STUDY}/FREEZE-SPEC.json"
+        old = {"empirical/old/FREEZE-SPEC.json": {}}
+        self.new_spec(code_snapshot_pins=None, locked_sha256={})
+        self.write(f"{self.STUDY}/runner.py", "import json\n")
+        self.baseline({
+            **old,
+            rel: {
+                "check_order": True,
+                "code_pin_addendum": {"no_live_code_reason": "standalone study"},
+                "no_file_hashes": True,
+            },
+        })
+        self.commit("freeze")
+        self.write(f"{self.STUDY}/RESULTS.md", "done\n")
+        self.commit("results")
+        self.assertEqual(self.order(), [])
+
+        for bad_import in (
+            "from mirror import mirror_core\n",
+            "import formal\n",
+            "from wen.scripts import cutover_verify\n",
+        ):
+            with self.subTest(bad_import=bad_import.strip()):
+                self.write(f"{self.STUDY}/runner.py", bad_import)
+                self.assertIn("imports it", "\n".join(self.order()))
+
+    def test_code_pin_addendum_without_check_order_is_rejected_and_ignored(self) -> None:
+        self.frozen_study()
+        rel = f"{self.STUDY}/FREEZE-SPEC.json"
+        old = {"empirical/old/FREEZE-SPEC.json": {}}
+        addendum = {
+            "code_snapshot_pins": {
+                "git_commit": self.first,
+                "verification_method": "git_show_sha256",
+                "files": {"mirror/mirror_core.py": _sha256_bytes(b"VALUE = 1\n")},
+            }
+        }
+        self.new_spec(code_snapshot_pins=None, locked_sha256={})
+        self.baseline({**old, rel: {"code_pin_addendum": addendum, "no_file_hashes": True}})
+        self.commit("freeze")
+
+        # Direct _new_study_errors call ignores addendum when check_order is not True
+        direct_errs = CV._new_study_errors(
+            self.root,
+            rel,
+            baseline_entry={"code_pin_addendum": addendum},
+        )
+        self.assertIn("record the commit", "\n".join(direct_errs))
+
+        # Top-level gate rejects code_pin_addendum without check_order: True
+        res = CV.check_new_study_freeze_order(self.root)
+        self.assertFalse(res["ok"])
+        self.assertIn("requires \"check_order\": true", "\n".join(res["errors"]))
+        self.assertNotIn(rel, res["new_specs"])
+
     def test_new_study_cannot_be_judged_in_a_shallow_clone(self) -> None:
         self.frozen_study()
         self.new_spec()

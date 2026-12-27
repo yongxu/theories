@@ -3302,6 +3302,7 @@ LIVE_CODE_FREEZE_PREFIXES: tuple[str, ...] = (
 )
 
 _HEX64_RE: re.Pattern[str] = re.compile(r"^[0-9a-fA-F]{64}$")
+_HEX40_RE: re.Pattern[str] = re.compile(r"^[0-9a-fA-F]{40}$")
 _GIT_SHA_RE: re.Pattern[str] = re.compile(r"^[0-9a-fA-F]{7,40}$")
 
 
@@ -3557,6 +3558,7 @@ def _new_study_errors(
     *,
     git_batch: _GitBatchReader | None = None,
     ancestor_cache: dict[str, bool] | None = None,
+    baseline_entry: dict[str, Any] | None = None,
 ) -> list[str]:
     study = rel.rsplit("/", 1)[0]
     try:
@@ -3575,14 +3577,74 @@ def _new_study_errors(
             ancestor_cache[commit] = ok
         return ok
 
-    # 1. The live code under test, as a commit. check_freeze_spec_live_code_guard checks the hashes.
+    def git_show_sha256(commit: str, frel: str) -> str | None:
+        if git_batch is not None:
+            return git_batch.blob_sha256(commit, frel)
+        with _GitBatchReader(root) as tmp_batch:
+            return tmp_batch.blob_sha256(commit, frel)
+
+    # 1. The live code under test, as a commit. check_freeze_spec_live_code_guard checks the hashes
+    #    for specs carrying code_snapshot_pins directly; a baseline code_pin_addendum (allowed only
+    #    when check_order is True) is verified in full right here.
     pins = spec.get("code_snapshot_pins")
     reason = spec.get("no_live_code_reason")
+    using_addendum = False
+    if not pins and not (isinstance(reason, str) and reason.strip()):
+        addendum = (
+            baseline_entry.get("code_pin_addendum")
+            if isinstance(baseline_entry, dict) and baseline_entry.get("check_order") is True
+            else None
+        )
+        if isinstance(addendum, dict):
+            using_addendum = True
+            pins = addendum.get("code_snapshot_pins")
+            reason = addendum.get("no_live_code_reason")
+
     if pins:
-        for block in pins if isinstance(pins, list) else [pins]:
-            commit = block.get("git_commit") if isinstance(block, dict) else None
-            if not isinstance(commit, str) or not is_ancestor(commit):
-                errors.append(f"{rel}: code_snapshot_pins commit {commit!r} is not in the history of HEAD")
+        for b_idx, block in enumerate(pins if isinstance(pins, list) else [pins]):
+            if not using_addendum:
+                commit = block.get("git_commit") if isinstance(block, dict) else None
+                if not isinstance(commit, str) or not is_ancestor(commit):
+                    errors.append(f"{rel}: code_snapshot_pins commit {commit!r} is not in the history of HEAD")
+                continue
+            label = f"{rel}:code_pin_addendum.code_snapshot_pins[{b_idx}]"
+            if not isinstance(block, dict):
+                errors.append(f"{label} must be a JSON object")
+                continue
+            commit = block.get("git_commit")
+            commit_ok = False
+            if not isinstance(commit, str) or not _HEX40_RE.fullmatch(commit):
+                errors.append(f"{label} commit {commit!r} must be a 40-hex commit SHA")
+            elif not is_ancestor(commit):
+                errors.append(f"{label} commit {commit!r} is not in the history of HEAD")
+            else:
+                commit_ok = True
+            method = block.get("verification_method")
+            if method != "git_show_sha256":
+                errors.append(
+                    f"{label} verification_method must be 'git_show_sha256', got {method!r}"
+                )
+            files_map = block.get("files")
+            if not isinstance(files_map, dict) or not files_map:
+                errors.append(f"{label} 'files' must be a non-empty object")
+                continue
+            if not commit_ok:
+                continue
+            for frel, expected_sha in sorted(files_map.items()):
+                if not isinstance(frel, str) or not frel.strip():
+                    errors.append(f"{label} invalid file key {frel!r}")
+                    continue
+                if not isinstance(expected_sha, str) or not _HEX64_RE.fullmatch(expected_sha):
+                    errors.append(f"{label} invalid sha256 for {frel}: {expected_sha!r}")
+                    continue
+                actual = git_show_sha256(commit, frel)
+                if actual is None:
+                    errors.append(f"{label} git show {commit}:{frel} failed")
+                elif actual != expected_sha.lower():
+                    errors.append(
+                        f"{label} SHA-256 mismatch for {commit}:{frel} "
+                        f"(actual={actual}, expected={expected_sha.lower()})"
+                    )
     elif isinstance(reason, str) and reason.strip():
         users = sorted(
             p.relative_to(root).as_posix() for p in (root / study).rglob("*.py")
@@ -3657,7 +3719,11 @@ def check_new_study_freeze_order(root: Path) -> dict[str, Any]:
         return {"ok": False, "errors": [f"cannot read {FREEZE_BASELINE_REL}: {exc}"]}
     exempt = {rel for rel, entry in baseline.items() if entry.get("check_order") is not True}
     new = [rel for rel in _freeze_specs(root) if rel not in exempt]
-    errors: list[str] = []
+    errors: list[str] = [
+        f"{rel}: code_pin_addendum requires \"check_order\": true in {FREEZE_BASELINE_REL}"
+        for rel, entry in sorted(baseline.items())
+        if "code_pin_addendum" in entry and entry.get("check_order") is not True
+    ]
     if new:
         rc, shallow, _ = _git(root, "rev-parse", "--is-shallow-repository")
         if rc != 0 or shallow.strip() != "false":
@@ -3671,6 +3737,7 @@ def check_new_study_freeze_order(root: Path) -> dict[str, Any]:
                         rel,
                         git_batch=git_batch,
                         ancestor_cache=ancestor_cache,
+                        baseline_entry=baseline.get(rel),
                     )
     return {"ok": not errors, "new_specs": new, "exempt_specs": len(exempt), "errors_count": len(errors), "errors": errors[:40]}
 

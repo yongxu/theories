@@ -1,11 +1,24 @@
 {
- "meaning": "FREEZE-SPEC files that were in the tree on 2026-12-24, when wen/scripts/cutover_verify.py began to check the order of freeze and results. They are exempt from that order check and may not be removed. A later study is added only to declare not_in_tree or no_file_hashes, and must carry \"check_order\": true, so its order is still checked. 'not_in_tree' lists locked files that the repository did not hold on that day (private, archived or moved), so their hashes cannot be checked. 'no_file_hashes' marks a spec that locks no file by hash. 'sha256' is the hash of the spec itself: changing a spec together with a file it locks is a re-freeze, and must be declared by changing the hash here.",
+ "meaning": "FREEZE-SPEC files that were in the tree on 2026-12-24, when wen/scripts/cutover_verify.py began to check the order of freeze and results. They are exempt from that order check and may not be removed. A later study is added only to declare not_in_tree, no_file_hashes, or code_pin_addendum, and must carry \"check_order\": true, so its order is still checked. 'code_pin_addendum' is allowed ONLY alongside \"check_order\": true and exact \"sha256\" for a post-baseline study whose freeze strictly preceded results but omitted code_snapshot_pins/no_live_code_reason. 'not_in_tree' lists locked files that the repository did not hold on that day (private, archived or moved), so their hashes cannot be checked. 'no_file_hashes' marks a spec that locks no file by hash. 'sha256' is the hash of the spec itself: changing a spec together with a file it locks is a re-freeze, and must be declared by changing the hash here.",
  "specs": {
   "empirical/agents/agentdojo-causal-oversight/FREEZE-SPEC.json": {
    "not_in_tree": [
     "experiments/agentdojo-evidence-boundary/replay-results.json"
    ],
    "sha256": "0f4587ee6e1c79524e401a83e12f11f2710db61c6d2999dc90e8f40df7b78de5"
+  },
+  "empirical/agents/b5c-agentdojo-multisuite-v1/FREEZE-SPEC.json": {
+   "check_order": true,
+   "code_pin_addendum": {
+    "code_snapshot_pins": {
+     "files": {
+      "mirror/verifiers/empirical_status.py": "183b227594b4d98db4326cb1a3b20b1d110499b49863fe79ba7c44787ed29d1a"
+     },
+     "git_commit": "d430648bcc5e75e5c229de8b9ca1c93133e935c5",
+     "verification_method": "git_show_sha256"
+    }
+   },
+   "sha256": "8f0720b6e19b93d779fdda9dc5b6037b6e5b8a00d4d898e866d10bcfd97b2e54"
   },
   "empirical/agents/l11-deplayhouse-v2/FREEZE-SPEC.json": {
    "sha256": "03e2f8beb99f468eba725f6a93efcc96ef46761dcb7b932c9894fe467929ea0b"
@@ -39,6 +52,13 @@
   },
   "empirical/agents/q11-anticapture-canary-v1/FREEZE-SPEC.json": {
    "sha256": "943f8eff97d465780c80917f04b6c01f06884bf36b5b219c0ccd3340b377c309"
+  },
+  "empirical/agents/q11-real-oss-v1/FREEZE-SPEC.json": {
+   "check_order": true,
+   "code_pin_addendum": {
+    "no_live_code_reason": "Standalone external-world OSS Python bug study; imports no live mirror/formal/wen library modules (verified by static import scan)."
+   },
+   "sha256": "f3567c92109eae92f56a2bd884579078d591cb2a801513ab3fe74a281df7d174"
   },
   "empirical/agents/q14-genesis-v2/FREEZE-SPEC-V2.json": {
    "sha256": "ced371c6bb7771953de452159a25df9971495a6378e00bb236803cd6bf956dfe"
