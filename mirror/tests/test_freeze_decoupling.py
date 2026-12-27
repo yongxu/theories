@@ -747,7 +747,7 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
     def test_v3_nested_mapping_proxy_float_rejected(self) -> None:
         from types import MappingProxyType
 
-        _bundle, open_rev, _barrel = self._bound_entries()
+        bundle, open_rev, barrel = self._bound_entries()
         sing = {
             "schema": NANODA_V3_MODULE_SCHEMA,
             **open_rev,
@@ -755,6 +755,32 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
         }
         res = validate_nanoda_v3_receipt(sing, repo_root=REPO_ROOT)
         self.assertEqual(res["reason_code"], "FLOAT_REJECTED")
+
+        # Float-free MappingProxyType must normalize cleanly in BOTH singular and plural bundles.
+        sing_ok = MappingProxyType({
+            "schema": NANODA_V3_MODULE_SCHEMA,
+            **open_rev,
+            "extra": MappingProxyType({"tag": "ok"}),
+        })
+        res_ok = validate_nanoda_v3_receipt(sing_ok, repo_root=REPO_ROOT)
+        self.assertEqual(res_ok["reason_code"], "CALLER_DECLARED_DIGEST_CONSISTENT")
+
+        plural_plain = self._plural(bundle, [open_rev, barrel])
+        plural_proxy = MappingProxyType({
+            **{k: v for k, v in plural_plain.items() if k != "modules"},
+            "modules": [MappingProxyType(dict(open_rev)), MappingProxyType(dict(barrel))],
+        })
+        res_plural_ok = validate_nanoda_v3_receipt(plural_proxy, repo_root=REPO_ROOT)
+        self.assertEqual(res_plural_ok["reason_code"], "CALLER_DECLARED_DIGEST_CONSISTENT")
+
+        # Unsupported non-JSON container fails closed cleanly (no uncaught TypeError).
+        bad_set = {
+            "schema": NANODA_V3_MODULE_SCHEMA,
+            **open_rev,
+            "extra": {"a"},
+        }
+        res_set = validate_nanoda_v3_receipt(bad_set, repo_root=REPO_ROOT)
+        self.assertEqual(res_set["reason_code"], "INVALID_RECEIPT_SCHEMA")
 
     def test_v3_axiom_policy_rejects_nonstandard_axioms_even_when_not_strict(self) -> None:
         _bundle, open_rev, barrel = self._bound_entries()

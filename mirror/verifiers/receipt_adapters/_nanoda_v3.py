@@ -93,9 +93,37 @@ def _v3_module_to_rel_path(module_name: str) -> str | None:
     return "formal/" + "/".join(parts) + ".lean"
 
 
+def _v3_normalize_json_value(val: Any) -> Any:
+    """Recursively normalize `Mapping` / sequence values to plain JSON containers.
+
+    Raises `ValueError("FLOAT_REJECTED")` on floats and `ValueError("UNSUPPORTED_CONTAINER")`
+    on non-JSON types or non-string mapping keys.
+    """
+    if isinstance(val, float):
+        raise ValueError("FLOAT_REJECTED")
+    if val is None or isinstance(val, (bool, int, str)):
+        return val
+    if isinstance(val, Mapping):
+        out: dict[str, Any] = {}
+        for k, v in val.items():
+            if not isinstance(k, str):
+                if isinstance(k, float):
+                    raise ValueError("FLOAT_REJECTED")
+                raise ValueError("UNSUPPORTED_CONTAINER")
+            out[k] = _v3_normalize_json_value(v)
+        return out
+    if isinstance(val, (list, tuple)):
+        return [_v3_normalize_json_value(item) for item in val]
+    raise ValueError("UNSUPPORTED_CONTAINER")
+
+
 def _v3_canonical_digest(obj: Mapping[str, Any]) -> str:
-    payload = {k: v for k, v in obj.items() if k != "digest_sha256"}
-    text = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    payload = _v3_normalize_json_value(
+        {k: v for k, v in obj.items() if k != "digest_sha256"}
+    )
+    text = json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    )
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
@@ -687,6 +715,18 @@ def validate_nanoda_v3_receipt(
     if _v3_contains_float(dict(receipt)):
         return _v3_not_clean(
             base, "FLOAT_REJECTED", "Receipt contains disallowed floating-point values."
+        )
+    try:
+        receipt = _v3_normalize_json_value(receipt)
+    except ValueError as exc:
+        if str(exc) == "FLOAT_REJECTED":
+            return _v3_not_clean(
+                base, "FLOAT_REJECTED", "Receipt contains disallowed floating-point values."
+            )
+        return _v3_not_clean(
+            base,
+            "INVALID_RECEIPT_SCHEMA",
+            "Receipt contains unsupported non-JSON container or non-string mapping key.",
         )
 
     if root_error is not None:

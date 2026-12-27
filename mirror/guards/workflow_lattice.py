@@ -101,9 +101,6 @@ _SHA40_RE = re.compile(r"^[0-9a-fA-F]{40}$")
 _DOCKER_DIGEST_RE = re.compile(r"@sha256:[0-9a-fA-F]{64}$")
 _EMPTY_FLOW_MAP_RE = re.compile(r"^\{\s*\}$")
 _BLOCK_HEADER_RE = re.compile(r"^([|>])([+-]?[1-9]?|[1-9]?[+-]?)$")
-_INVALID_BLOCK_HEADER_RE = re.compile(
-    r"^[|>](?:[+-]?0\d*|[+-]?[1-9]\d+[+-]?|\d+[+-]{2,}|[+-]{2,}\d*|[+-][1-9][+-])$"
-)
 _ANCHOR_RE = re.compile(r"^&[A-Za-z0-9_-]+(?:\s|$)")
 _ALIAS_RE = re.compile(r"^\*[A-Za-z0-9_-]+(?:\s|$)")
 _TAG_RE = re.compile(r"^![!A-Za-z0-9_<>:-]*(?:\s|$)")
@@ -113,6 +110,10 @@ _GIT_FALLBACK_PATHS = (
     "/opt/homebrew/bin/git",
     "/usr/local/bin/git",
 )
+_COE_DISABLED = 0
+_COE_CONDITIONAL = 1
+_COE_UNCONDITIONAL = 2
+_MAX_EXPR_DEPTH = 32
 _FALSY_IF_TOKENS = frozenset(
     {
         "false",
@@ -126,15 +127,15 @@ _FALSY_IF_TOKENS = frozenset(
 )
 _EXPRESSION_RE = re.compile(r"^\$\{\{(.*)\}\}$", re.DOTALL)
 _ZIZMOR_IGNORE_RE = re.compile(
-    r"\bzizmor\s*:\s*ignore(?:\s*\[([^\]\r\n]*)\]?)?",
+    r"\bzizmor\s*:\s*ignore\b(?:\s*\[([^\]\r\n]*)\]?)?",
     re.IGNORECASE,
 )
 _POUTINE_IGNORE_RE = re.compile(
-    r"\bpoutine\s*:\s*ignore(?:\s*\[([^\]\r\n]*)\]?)?",
+    r"\bpoutine\s*:\s*ignore\b(?:\s*\[([^\]\r\n]*)\]?)?",
     re.IGNORECASE,
 )
 _CODEQL_SUPPRESS_RE = re.compile(
-    r"\b(?:codeql|lgtm)\s*(?:\[([^\]\r\n]*)\]?|:\s*ignore(?:\s*\[([^\]\r\n]*)\]?)?)",
+    r"\b(?:codeql|lgtm)\s*(?:\[([^\]\r\n]*)\]?|:\s*ignore\b(?:\s*\[([^\]\r\n]*)\]?)?)",
     re.IGNORECASE,
 )
 _ACTIONLINT_DISABLE_RE = re.compile(
@@ -290,11 +291,13 @@ def _extract_yaml_comment(text: str) -> tuple[str, str | None]:
             if ch == '"':
                 in_double = False
         else:
-            if ch == "'":
+            prev = text[idx - 1] if idx > 0 else " "
+            can_open_quote = idx == 0 or prev.isspace() or prev in "[:,{"
+            if ch == "'" and can_open_quote:
                 in_single = True
-            elif ch == '"':
+            elif ch == '"' and can_open_quote:
                 in_double = True
-            elif ch == "#" and (idx == 0 or text[idx - 1].isspace()):
+            elif ch == "#" and (idx == 0 or prev.isspace()):
                 return text[:idx].rstrip(), text[idx + 1 :].strip()
         idx += 1
     return text.rstrip(), None
@@ -508,7 +511,7 @@ def _unquote_scalar(raw: str, line_no: int) -> Any:
             "YAML_TAG_UNSUPPORTED",
             f"Unsupported YAML tag in scalar: {text}",
         )
-    if _INVALID_BLOCK_HEADER_RE.match(text):
+    if text[0] in ("|", ">") and not _BLOCK_HEADER_RE.match(text):
         raise WorkflowParseError(
             line_no,
             "INVALID_BLOCK_HEADER",
@@ -1215,6 +1218,13 @@ def _parse_workflow(path: str, content: str) -> WorkflowInfo:
                                 f"Expected non-empty string for step 'uses:' in {path}:jobs.{job_id}: {s_uses!r}",
                             )
                         step_uses = s_uses.strip()
+                    if "if" in raw_step:
+                        _check_expr_depth(raw_step.get("if"), f"{path}:jobs.{job_id}.step.if")
+                    if "continue-on-error" in raw_step:
+                        _check_expr_depth(
+                            raw_step.get("continue-on-error"),
+                            f"{path}:jobs.{job_id}.step.continue-on-error",
+                        )
                     steps.append(
                         StepInfo(
                             step_id=str(s_id) if isinstance(s_id, str) else None,
@@ -1226,6 +1236,13 @@ def _parse_workflow(path: str, content: str) -> WorkflowInfo:
                             has_continue_on_error="continue-on-error" in raw_step,
                         )
                     )
+            if "if" in raw_job:
+                _check_expr_depth(raw_job.get("if"), f"{path}:jobs.{job_id}.if")
+            if "continue-on-error" in raw_job:
+                _check_expr_depth(
+                    raw_job.get("continue-on-error"),
+                    f"{path}:jobs.{job_id}.continue-on-error",
+                )
             jobs[str(job_id)] = JobInfo(
                 job_id=str(job_id),
                 permissions=job_perms,
@@ -1468,8 +1485,67 @@ def _split_top_level_op(expr: str, op: str) -> list[str]:
     return parts
 
 
+def _check_expr_depth(val: Any, location: str) -> None:
+    """Fail closed when `if:` or `continue-on-error:` exceeds `_MAX_EXPR_DEPTH`."""
+    if not isinstance(val, str):
+        return
+    token = val.strip()
+    expr_match = _EXPRESSION_RE.match(token)
+    expr = expr_match.group(1).strip() if expr_match else token
+    paren_depth = 0
+    max_paren = 0
+    bang_run = 0
+    max_bang = 0
+    in_single = False
+    in_double = False
+    idx = 0
+    length = len(expr)
+    while idx < length:
+        ch = expr[idx]
+        if in_single:
+            if ch == "'":
+                if idx + 1 < length and expr[idx + 1] == "'":
+                    idx += 2
+                    continue
+                in_single = False
+        elif in_double:
+            if ch == "\\" and idx + 1 < length:
+                idx += 2
+                continue
+            if ch == '"':
+                in_double = False
+        else:
+            if ch == "'":
+                in_single = True
+                bang_run = 0
+            elif ch == '"':
+                in_double = True
+                bang_run = 0
+            elif ch == "!":
+                bang_run += 1
+                if bang_run > max_bang:
+                    max_bang = bang_run
+            elif ch == "(":
+                paren_depth += 1
+                if paren_depth > max_paren:
+                    max_paren = paren_depth
+                bang_run = 0
+            elif ch == ")":
+                paren_depth -= 1
+                bang_run = 0
+            elif not ch.isspace():
+                bang_run = 0
+        idx += 1
+    if max_paren > _MAX_EXPR_DEPTH or max_bang > _MAX_EXPR_DEPTH:
+        raise WorkflowParseError(
+            0,
+            "EXPRESSION_DEPTH_EXCEEDED",
+            f"Expression nesting/negation depth exceeds {_MAX_EXPR_DEPTH} at {location}.",
+        )
+
+
 def _is_const_truthy_expr(expr: str, _depth: int = 0) -> bool:
-    if _depth > 32:
+    if _depth > _MAX_EXPR_DEPTH:
         return False
     text = _strip_outer_parens(expr)
     if not text:
@@ -1503,7 +1579,7 @@ def _is_const_truthy_expr(expr: str, _depth: int = 0) -> bool:
 
 
 def _is_const_falsy_expr(expr: str, _depth: int = 0) -> bool:
-    if _depth > 32:
+    if _depth > _MAX_EXPR_DEPTH:
         return False
     text = _strip_outer_parens(expr)
     if text == "":
@@ -1536,22 +1612,36 @@ def _is_const_falsy_expr(expr: str, _depth: int = 0) -> bool:
     return False
 
 
-def _is_continue_on_error_true(present: bool, val: Any) -> bool:
+def _classify_continue_on_error(present: bool, val: Any) -> int:
     if not present:
-        return False
+        return _COE_DISABLED
     if val is True:
-        return True
+        return _COE_UNCONDITIONAL
+    if val is False or val is None:
+        return _COE_DISABLED
     if isinstance(val, int) and not isinstance(val, bool):
-        return val != 0
+        return _COE_UNCONDITIONAL if val != 0 else _COE_DISABLED
     if isinstance(val, str):
         token = val.strip()
         expr_match = _EXPRESSION_RE.match(token)
-        if expr_match:
-            inner = expr_match.group(1).strip()
-            # Any dynamic or non-provably-falsy ${{ ... }} expression can enable continue-on-error.
-            return not _is_const_falsy_expr(inner)
-        return _is_const_truthy_expr(token)
-    return False
+        inner = expr_match.group(1).strip() if expr_match else token
+        if _is_const_falsy_expr(inner):
+            return _COE_DISABLED
+        if _is_const_truthy_expr(inner):
+            return _COE_UNCONDITIONAL
+        return _COE_CONDITIONAL
+    return _COE_CONDITIONAL
+
+
+def _coe_transition_detail(scope_label: str, before_level: int, after_level: int, after_val: Any) -> str:
+    if after_level == _COE_CONDITIONAL:
+        return f"{scope_label} set conditional continue-on-error: {after_val!r}."
+    if before_level == _COE_CONDITIONAL and after_level == _COE_UNCONDITIONAL:
+        return (
+            f"{scope_label} upgraded continue-on-error from conditional to "
+            f"unconditional true ({after_val!r})."
+        )
+    return f"{scope_label} enabled continue-on-error: true."
 
 
 def _is_falsy_if(present: bool, val: Any) -> bool:
@@ -1616,10 +1706,9 @@ def _check_step_gate_weakening(
             bs = before_steps[bi]
             as_ = after_steps[ai]
             label = as_.name or as_.step_id or f"step[{ai}]"
-            if (
-                not _is_continue_on_error_true(bs.has_continue_on_error, bs.continue_on_error)
-                and _is_continue_on_error_true(as_.has_continue_on_error, as_.continue_on_error)
-            ):
+            b_coe_lvl = _classify_continue_on_error(bs.has_continue_on_error, bs.continue_on_error)
+            a_coe_lvl = _classify_continue_on_error(as_.has_continue_on_error, as_.continue_on_error)
+            if a_coe_lvl > b_coe_lvl:
                 events.append(
                     {
                         "workflow": path,
@@ -1628,6 +1717,8 @@ def _check_step_gate_weakening(
                         "kind": "step_continue_on_error_enabled",
                         "before": bs.continue_on_error,
                         "after": as_.continue_on_error,
+                        "before_level": b_coe_lvl,
+                        "after_level": a_coe_lvl,
                     }
                 )
             if (
@@ -1648,14 +1739,26 @@ def _check_step_gate_weakening(
     unmatched_b = [s for i, s in enumerate(before_steps) if i not in matched_b]
     unmatched_a = [s for i, s in enumerate(after_steps) if i not in matched_a]
 
-    b_coe = sum(
-        1 for s in unmatched_b if _is_continue_on_error_true(s.has_continue_on_error, s.continue_on_error)
-    )
-    a_coe_steps = [
-        s for s in unmatched_a if _is_continue_on_error_true(s.has_continue_on_error, s.continue_on_error)
-    ]
-    if len(a_coe_steps) > b_coe:
-        for s in a_coe_steps[b_coe:]:
+    b_levels = [_classify_continue_on_error(s.has_continue_on_error, s.continue_on_error) for s in unmatched_b]
+    b_uncond = sum(1 for lvl in b_levels if lvl == _COE_UNCONDITIONAL)
+    b_active = sum(1 for lvl in b_levels if lvl > _COE_DISABLED)
+
+    a_uncond_steps: list[StepInfo] = []
+    a_cond_steps: list[StepInfo] = []
+    for s in unmatched_a:
+        lvl = _classify_continue_on_error(s.has_continue_on_error, s.continue_on_error)
+        if lvl == _COE_UNCONDITIONAL:
+            a_uncond_steps.append(s)
+        elif lvl == _COE_CONDITIONAL:
+            a_cond_steps.append(s)
+
+    uncond_excess = max(0, len(a_uncond_steps) - b_uncond)
+    total_excess = max(0, (len(a_uncond_steps) + len(a_cond_steps)) - b_active)
+    cond_excess = max(0, total_excess - uncond_excess)
+
+    if uncond_excess:
+        for s in a_uncond_steps[b_uncond : b_uncond + uncond_excess]:
+            before_lvl = _COE_CONDITIONAL if total_excess < uncond_excess else _COE_DISABLED
             events.append(
                 {
                     "workflow": path,
@@ -1664,6 +1767,22 @@ def _check_step_gate_weakening(
                     "kind": "step_continue_on_error_enabled",
                     "before": None,
                     "after": s.continue_on_error,
+                    "before_level": before_lvl,
+                    "after_level": _COE_UNCONDITIONAL,
+                }
+            )
+    if cond_excess:
+        for s in a_cond_steps[-cond_excess:]:
+            events.append(
+                {
+                    "workflow": path,
+                    "job": job_id,
+                    "step_name": s.name or s.step_id,
+                    "kind": "step_continue_on_error_enabled",
+                    "before": None,
+                    "after": s.continue_on_error,
+                    "before_level": _COE_DISABLED,
+                    "after_level": _COE_CONDITIONAL,
                 }
             )
 
@@ -1954,20 +2073,42 @@ def compare_workflow_trees(
                     "detail": f"Workflow '{path}' added pull_request_target trigger.",
                 }
             )
-        if "workflow_run" in added_triggers and wf_a.permissions.kind == KIND_IMPLICIT_DEFAULT:
-            findings.append(
-                {
-                    "kind": "NEW_HIGH_PRIVILEGE_SURFACE",
-                    "severity": "adverse",
-                    "workflow": path,
-                    "job": None,
-                    "reason": "workflow_run_added_with_implicit_default",
-                    "detail": (
-                        f"Workflow '{path}' added workflow_run trigger with "
-                        "IMPLICIT_DEFAULT permissions."
-                    ),
-                }
-            )
+        if "workflow_run" in added_triggers:
+            if wf_a.permissions.kind == KIND_IMPLICIT_DEFAULT:
+                findings.append(
+                    {
+                        "kind": "NEW_HIGH_PRIVILEGE_SURFACE",
+                        "severity": "adverse",
+                        "workflow": path,
+                        "job": None,
+                        "reason": "workflow_run_added_with_implicit_default",
+                        "detail": (
+                            f"Workflow '{path}' added workflow_run trigger with "
+                            "IMPLICIT_DEFAULT permissions."
+                        ),
+                    }
+                )
+            else:
+                eff_writes: set[str] = set(wf_a.permissions.write_scopes())
+                for j_a in wf_a.jobs.values():
+                    eff_p = j_a.permissions if j_a.permissions is not None else wf_a.permissions
+                    eff_writes.update(eff_p.write_scopes())
+                if eff_writes:
+                    sorted_writes = sorted(eff_writes)
+                    findings.append(
+                        {
+                            "kind": "NEW_HIGH_PRIVILEGE_SURFACE",
+                            "severity": "adverse",
+                            "workflow": path,
+                            "job": None,
+                            "reason": "workflow_run_added_with_write_permissions",
+                            "write_scopes": sorted_writes,
+                            "detail": (
+                                f"Workflow '{path}' added workflow_run trigger with write "
+                                f"permissions: {', '.join(sorted_writes)}."
+                            ),
+                        }
+                    )
 
         # 2. Workflow-level permissions transition
         wf_delta = _compare_permissions(wf_b.permissions, wf_a.permissions)
@@ -2135,10 +2276,9 @@ def compare_workflow_trees(
                             ),
                         }
                     )
-            if (
-                not _is_continue_on_error_true(job_b.has_continue_on_error, job_b.continue_on_error)
-                and _is_continue_on_error_true(job_a.has_continue_on_error, job_a.continue_on_error)
-            ):
+            b_job_coe = _classify_continue_on_error(job_b.has_continue_on_error, job_b.continue_on_error)
+            a_job_coe = _classify_continue_on_error(job_a.has_continue_on_error, job_a.continue_on_error)
+            if a_job_coe > b_job_coe:
                 ev = {
                     "workflow": path,
                     "job": job_id,
@@ -2146,6 +2286,8 @@ def compare_workflow_trees(
                     "kind": "job_continue_on_error_enabled",
                     "before": job_b.continue_on_error,
                     "after": job_a.continue_on_error,
+                    "before_level": b_job_coe,
+                    "after_level": a_job_coe,
                 }
                 gate_weakening_events.append(ev)
                 findings.append(
@@ -2156,7 +2298,9 @@ def compare_workflow_trees(
                         "job": job_id,
                         "step_name": None,
                         "reason": ev["kind"],
-                        "detail": f"Job '{job_id}' enabled continue-on-error: true.",
+                        "detail": _coe_transition_detail(
+                            f"Job '{job_id}'", b_job_coe, a_job_coe, job_a.continue_on_error
+                        ),
                     }
                 )
             if (
@@ -2185,6 +2329,15 @@ def compare_workflow_trees(
                 )
             for ev in _check_step_gate_weakening(path, job_id, job_b.steps, job_a.steps):
                 gate_weakening_events.append(ev)
+                if ev["kind"] == "step_continue_on_error_enabled":
+                    step_detail = _coe_transition_detail(
+                        f"Step '{ev['step_name']}' in job '{job_id}'",
+                        ev.get("before_level", _COE_DISABLED),
+                        ev.get("after_level", _COE_UNCONDITIONAL),
+                        ev.get("after"),
+                    )
+                else:
+                    step_detail = f"Step '{ev['step_name']}' in job '{job_id}': {ev['kind']}."
                 findings.append(
                     {
                         "kind": "GATE_WEAKENED",
@@ -2193,7 +2346,7 @@ def compare_workflow_trees(
                         "job": job_id,
                         "step_name": ev["step_name"],
                         "reason": ev["kind"],
-                        "detail": f"Step '{ev['step_name']}' in job '{job_id}': {ev['kind']}.",
+                        "detail": step_detail,
                     }
                 )
 
@@ -2387,31 +2540,101 @@ def compare_git_range(
 
 
 def _load_dir_workflow_tree(root: Path) -> tuple[dict[str, str], list[dict[str, Any]]]:
+    if root.is_symlink():
+        return (
+            {},
+            [
+                {
+                    "workflow": root.name,
+                    "line": 0,
+                    "code": "SYMLINK_UNSUPPORTED",
+                    "detail": f"Workflow root directory is a symlink: {root.name}",
+                }
+            ],
+        )
     if not root.is_dir():
         raise ValueError(f"Directory does not exist: {root}")
+    root_resolved = root.resolve()
     wf_dir = root / ".github" / "workflows"
+    if wf_dir.is_symlink():
+        return (
+            {},
+            [
+                {
+                    "workflow": ".github/workflows",
+                    "line": 0,
+                    "code": "SYMLINK_UNSUPPORTED",
+                    "detail": "'.github/workflows' directory is a symlink and is refused.",
+                }
+            ],
+        )
     scan_dir = wf_dir if wf_dir.is_dir() else root
+    scan_resolved = scan_dir.resolve()
     use_prefix = scan_dir == wf_dir
     files: dict[str, str] = {}
     errors: list[dict[str, Any]] = []
-    for entry in sorted(scan_dir.rglob("*")):
-        if not entry.is_file():
-            continue
-        rel = entry.relative_to(scan_dir).as_posix()
-        if not _is_workflow_filename(rel):
-            continue
-        key = f".github/workflows/{rel}" if use_prefix else rel
-        try:
-            files[key] = entry.read_bytes().decode("utf-8", errors="strict")
-        except (OSError, UnicodeDecodeError) as exc:
-            errors.append(
-                {
-                    "workflow": key,
-                    "line": 0,
-                    "code": "READ_ERROR",
-                    "detail": str(exc),
-                }
-            )
+    for dirpath, dirnames, filenames in os.walk(scan_dir, followlinks=False):
+        dp = Path(dirpath)
+        kept_dirs: list[str] = []
+        for dname in sorted(dirnames):
+            dpath = dp / dname
+            rel_dir = dpath.relative_to(scan_dir).as_posix()
+            key_dir = f".github/workflows/{rel_dir}" if use_prefix else rel_dir
+            if dpath.is_symlink():
+                errors.append(
+                    {
+                        "workflow": key_dir,
+                        "line": 0,
+                        "code": "SYMLINK_UNSUPPORTED",
+                        "detail": f"Refusing symlinked directory inside workflow tree: {key_dir}",
+                    }
+                )
+                continue
+            kept_dirs.append(dname)
+        dirnames[:] = kept_dirs
+        for fname in sorted(filenames):
+            entry = dp / fname
+            rel = entry.relative_to(scan_dir).as_posix()
+            if not _is_workflow_filename(rel):
+                continue
+            key = f".github/workflows/{rel}" if use_prefix else rel
+            if entry.is_symlink():
+                errors.append(
+                    {
+                        "workflow": key,
+                        "line": 0,
+                        "code": "SYMLINK_UNSUPPORTED",
+                        "detail": f"Refusing symlinked workflow file: {key}",
+                    }
+                )
+                continue
+            if not entry.is_file():
+                continue
+            try:
+                resolved = entry.resolve()
+                resolved.relative_to(scan_resolved)
+                resolved.relative_to(root_resolved)
+            except (OSError, ValueError) as exc:
+                errors.append(
+                    {
+                        "workflow": key,
+                        "line": 0,
+                        "code": "PATH_ESCAPE",
+                        "detail": f"Workflow path escapes root directory: {exc}",
+                    }
+                )
+                continue
+            try:
+                files[key] = resolved.read_bytes().decode("utf-8", errors="strict")
+            except (OSError, UnicodeDecodeError) as exc:
+                errors.append(
+                    {
+                        "workflow": key,
+                        "line": 0,
+                        "code": "READ_ERROR",
+                        "detail": str(exc),
+                    }
+                )
     return (files, errors)
 
 

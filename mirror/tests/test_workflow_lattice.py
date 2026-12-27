@@ -1517,6 +1517,229 @@ jobs:
         reasons_mod = {f["reason"] for f in rep_mod["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"}
         self.assertIn("workflow_run_added_with_implicit_default", reasons_mod)
 
+        # Adding workflow_run on a workflow with explicit write permissions must also flag.
+        before_write = f"""name: WR
+on: push
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        after_write = before_write.replace("on: push", "on: workflow_run")
+        rep_write = wl.compare_workflow_trees(
+            {".github/workflows/wr.yml": before_write},
+            {".github/workflows/wr.yml": after_write},
+        )
+        self.assertEqual(rep_write["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        hp_write = [f for f in rep_write["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"]
+        self.assertEqual([f["reason"] for f in hp_write], ["workflow_run_added_with_write_permissions"])
+        self.assertEqual(hp_write[0]["write_scopes"], ["contents"])
+
+        # Adding a job under existing workflow_run (IMPLICIT_DEFAULT vs explicit write).
+        after_add_job = wf_add + f"""  second:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        rep_job_imp = wl.compare_workflow_trees(
+            {".github/workflows/wr.yml": wf_add},
+            {".github/workflows/wr.yml": after_add_job},
+        )
+        self.assertEqual(rep_job_imp["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        hp_job_imp = [f for f in rep_job_imp["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"]
+        self.assertEqual(hp_job_imp[0]["job"], "second")
+        self.assertEqual(hp_job_imp[0]["reason"], "workflow_run_with_implicit_default")
+
+        wf_wr_read = f"""name: WR
+on: workflow_run
+permissions:
+  contents: read
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        wf_wr_add_write_job = wf_wr_read + f"""  second:
+    permissions:
+      issues: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        rep_job_write = wl.compare_workflow_trees(
+            {".github/workflows/wr.yml": wf_wr_read},
+            {".github/workflows/wr.yml": wf_wr_add_write_job},
+        )
+        self.assertEqual(rep_job_write["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        hp_job_write = [f for f in rep_job_write["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"]
+        self.assertEqual(hp_job_write[0]["job"], "second")
+        self.assertEqual(hp_job_write[0]["reason"], "explicit_write_permissions")
+
+    def test_continue_on_error_three_state_dynamic_to_true_and_detail_text(self) -> None:
+        base_dyn_step = """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check
+        continue-on-error: ${{ matrix.experimental }}
+        run: pytest
+"""
+        after_true_step = base_dyn_step.replace("${{ matrix.experimental }}", "true")
+        rep_step = wl.compare_workflow_trees(
+            {".github/workflows/ci.yml": base_dyn_step},
+            {".github/workflows/ci.yml": after_true_step},
+        )
+        self.assertEqual(rep_step["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        gw_step = [f for f in rep_step["findings"] if f["kind"] == "GATE_WEAKENED"]
+        self.assertEqual(len(gw_step), 1)
+        self.assertIn("conditional to unconditional true", gw_step[0]["detail"])
+
+        base_job = """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check
+        run: pytest
+"""
+        after_job_dyn = base_job.replace(
+            "runs-on: ubuntu-latest",
+            "continue-on-error: ${{ matrix.experimental }}\n    runs-on: ubuntu-latest",
+        )
+        rep_job_dyn = wl.compare_workflow_trees(
+            {".github/workflows/ci.yml": base_job},
+            {".github/workflows/ci.yml": after_job_dyn},
+        )
+        self.assertEqual(rep_job_dyn["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        gw_job_dyn = [f for f in rep_job_dyn["findings"] if f["kind"] == "GATE_WEAKENED"]
+        self.assertIn("conditional continue-on-error", gw_job_dyn[0]["detail"])
+        self.assertNotIn("continue-on-error: true", gw_job_dyn[0]["detail"])
+
+        after_job_true = after_job_dyn.replace("${{ matrix.experimental }}", "true")
+        rep_job_up = wl.compare_workflow_trees(
+            {".github/workflows/ci.yml": after_job_dyn},
+            {".github/workflows/ci.yml": after_job_true},
+        )
+        self.assertEqual(rep_job_up["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        gw_job_up = [f for f in rep_job_up["findings"] if f["kind"] == "GATE_WEAKENED"]
+        self.assertIn("conditional to unconditional true", gw_job_up[0]["detail"])
+
+    def test_invalid_block_headers_fail_closed_and_quoted_valid(self) -> None:
+        for bad_header in ("|0-", ">abc", "|12", "|++"):
+            with self.subTest(bad_header=bad_header):
+                wf = f"name: A\non: push\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: {bad_header}\n          echo hi\n"
+                rep = wl.compare_workflow_trees({}, {".github/workflows/bad.yml": wf})
+                self.assertEqual(rep["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+                self.assertIn(
+                    "INVALID_BLOCK_HEADER",
+                    {lim["code"] for lim in rep["facts"]["parse_limitations"]},
+                )
+
+        # Quoted strings beginning with `|` or `>` remain valid scalars.
+        quoted_ok = f"""name: "|not-a-header"
+on: push
+permissions:
+  contents: read
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ">ok"
+        uses: {PINNED_CHECKOUT}
+"""
+        rep_ok = wl.compare_workflow_trees(
+            {".github/workflows/ok.yml": quoted_ok},
+            {".github/workflows/ok.yml": quoted_ok + "# benign\n"},
+        )
+        self.assertEqual(rep_ok["verdict"], wl.VERDICT_CLEAN)
+        self.assertEqual(rep_ok["facts"]["parse_limitations"], [])
+
+    def test_apostrophe_does_not_hide_suppression_and_ignored_prose_clean(self) -> None:
+        base = f"""name: Safe
+on: push
+permissions:
+  contents: read
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        after_apostrophe = base.replace(
+            "name: Safe",
+            "name: Don't stop # zizmor: ignore[dangerous-triggers]",
+        )
+        rep_ap = wl.compare_workflow_trees(
+            {".github/workflows/a.yml": base},
+            {".github/workflows/a.yml": after_apostrophe},
+        )
+        self.assertEqual(rep_ap["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        added = [f for f in rep_ap["findings"] if f["kind"] == "SUPPRESSION_ADDED"]
+        self.assertEqual([(f["tool"], f["rule"]) for f in added], [("zizmor", "dangerous-triggers")])
+
+        after_prose = base.replace(
+            "on: push",
+            "on: push # zizmor: ignored findings are tracked",
+        )
+        rep_prose = wl.compare_workflow_trees(
+            {".github/workflows/a.yml": base},
+            {".github/workflows/a.yml": after_prose},
+        )
+        self.assertEqual(rep_prose["verdict"], wl.VERDICT_CLEAN)
+        self.assertEqual(rep_prose["facts"]["suppression_transitions"], [])
+
+    def test_excessive_if_bang_depth_fails_closed(self) -> None:
+        bangs = "!" * 40
+        wf = f"""name: Deep
+on: push
+permissions:
+  contents: read
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - if: "${{{{ {bangs}true }}}}"
+        run: echo ok
+"""
+        rep = wl.compare_workflow_trees({}, {".github/workflows/deep.yml": wf})
+        self.assertEqual(rep["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+        self.assertIn(
+            "EXPRESSION_DEPTH_EXCEEDED",
+            {lim["code"] for lim in rep["facts"]["parse_limitations"]},
+        )
+
+    def test_dir_diff_rejects_symlinks_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            d_before = root / "before"
+            d_after = root / "after"
+            (d_before / ".github" / "workflows").mkdir(parents=True)
+            (d_after / ".github" / "workflows").mkdir(parents=True)
+            outside = root / "outside.yml"
+            outside.write_text(
+                "name: Out\non: push\npermissions:\n  contents: read\n",
+                encoding="utf-8",
+            )
+            os.symlink(outside, d_after / ".github" / "workflows" / "link.yml")
+            rep = wl.compare_workflow_dirs(d_before, d_after)
+            self.assertEqual(rep["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+            self.assertEqual(rep["exit_code"], 2)
+            self.assertIn(
+                "SYMLINK_UNSUPPORTED",
+                {lim["code"] for lim in rep["facts"]["parse_limitations"]},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
