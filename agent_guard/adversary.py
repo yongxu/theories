@@ -49,6 +49,7 @@ import ast
 import concurrent.futures
 import dataclasses
 import hashlib
+import hmac
 import json
 import os
 import re
@@ -167,6 +168,21 @@ _exit_code = int(sys.argv[3])
 _work_real = os.path.realpath(os.getcwd())
 _witness_real = os.path.realpath(_witness_path)
 _py_target_reals = set(json.loads(sys.argv[4]))
+_tok_fd = int(sys.argv[5])
+_tok_chunks = []
+try:
+    while True:
+        _c = os.read(_tok_fd, 4096)
+        if not _c:
+            break
+        _tok_chunks.append(_c)
+finally:
+    try:
+        os.close(_tok_fd)
+    except OSError:
+        pass
+_tel_nonce = b"".join(_tok_chunks).decode("ascii", "ignore")
+del _tok_chunks, _tok_fd
 
 def _canon_const(val):
     if val is None:
@@ -222,7 +238,7 @@ def _resolve_fn(fn):
     except OSError:
         return None
 
-def _make_collector():
+def _make_collector(_nonce):
     called = []
     exec_events = []
     subproc_events = []
@@ -299,6 +315,7 @@ def _make_collector():
             sent[0] = True
             data = json.dumps(
                 {
+                    "nonce": _nonce,
                     "kind": kind,
                     "code": code_val,
                     "called": called,
@@ -327,7 +344,8 @@ def _make_collector():
 
     return _trace, _audit, _record_assertion, _flush
 
-_trace_fn, _audit_fn, _record_assertion_fn, _flush_fn = _make_collector()
+_trace_fn, _audit_fn, _record_assertion_fn, _flush_fn = _make_collector(_tel_nonce)
+del _tel_nonce
 sys.addaudithook(_audit_fn)
 threading.settrace(_trace_fn)
 sys.settrace(_trace_fn)
@@ -377,7 +395,7 @@ sys.exit(_exit_val)
 # integrity and code-object provenance, scrubs child output of _prefix, and emits
 # the authoritative status tag on its own stderr.
 _PYTHON_SUPERVISOR_SOURCE = r"""
-import ast, hashlib, json, os, re, shlex, signal, subprocess, sys, threading, types
+import ast, hashlib, hmac, json, os, re, secrets, shlex, signal, subprocess, sys, threading, types
 
 _witness_path = sys.argv[1]
 _targets = json.loads(sys.argv[2])
@@ -565,22 +583,41 @@ def _split_shell_segments(text):
             i += 1
             continue
         if ch in ("\n", "\r", ";"):
-            if cur:
-                segs.append("".join(cur))
-                cur = []
+            segs.append(("".join(cur), ch))
+            cur = []
             i += 1
             continue
         if ch in ("&", "|"):
-            if cur:
-                segs.append("".join(cur))
-                cur = []
-            i += 2 if i + 1 < n and text[i + 1] == ch else 1
+            op = ch + ch if i + 1 < n and text[i + 1] == ch else ch
+            segs.append(("".join(cur), op))
+            cur = []
+            i += len(op)
             continue
         cur.append(ch)
         i += 1
     if cur:
-        segs.append("".join(cur))
+        segs.append(("".join(cur), ""))
     return segs
+
+def _is_always_false_cmd(parts):
+    if not parts:
+        return False
+    base = os.path.basename(parts[0]).lower()
+    if base == "false":
+        return True
+    if base == "exit" and len(parts) >= 2 and parts[1].isdigit() and int(parts[1]) != 0:
+        return True
+    if base == "test" and parts[1:] in (["0", "=", "1"], ["1", "=", "0"], ["0", "-eq", "1"], ["1", "-eq", "0"]):
+        return True
+    if base == "[" and parts[1:] in (["0", "=", "1", "]"], ["1", "=", "0", "]"], ["0", "-eq", "1", "]"], ["1", "-eq", "0", "]"]):
+        return True
+    return False
+
+def _is_always_true_cmd(parts):
+    if not parts:
+        return False
+    base = os.path.basename(parts[0]).lower()
+    return base in ("true", ":")
 
 def _has_unsafe_expansion(raw_seg):
     q = None
@@ -780,18 +817,33 @@ def _argv_exercises_target(argv, depth=0):
 def _shell_str_exercises_target(text, depth=0):
     if depth > 4 or not text:
         return False
-    for seg in _split_shell_segments(text):
-        s = seg.strip()
+    dead_op = ""
+    for raw_seg, op in _split_shell_segments(text):
+        s = raw_seg.strip()
         if not s or s.startswith("#"):
+            if op not in ("&&", "||"):
+                dead_op = ""
             continue
         if _has_unsafe_expansion(s):
+            dead_op = ""
             continue
         try:
             parts = shlex.split(s, comments=True)
         except ValueError:
+            dead_op = ""
+            continue
+        if dead_op:
+            if op != dead_op:
+                dead_op = ""
             continue
         if parts and _argv_exercises_target(parts, depth + 1):
             return True
+        if op == "&&" and _is_always_false_cmd(parts):
+            dead_op = "&&"
+        elif op == "||" and _is_always_true_cmd(parts):
+            dead_op = "||"
+        else:
+            dead_op = ""
     return False
 
 def _drain_stream(stream, cap):
@@ -832,7 +884,11 @@ def _drain_fd(fd, cap):
             pass
     return bytes(buf)
 
+_tel_nonce = secrets.token_hex(16)
 _event_r, _event_w = os.pipe()
+_tok_r, _tok_w = os.pipe()
+os.write(_tok_w, _tel_nonce.encode("ascii"))
+os.close(_tok_w)
 _child_env = {
     "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
     "HOME": os.environ.get("HOME", _work_real),
@@ -851,6 +907,7 @@ _child_cmd = [
     str(_event_w),
     str(_exit_code),
     json.dumps(list(_py_path_set)),
+    str(_tok_r),
 ]
 _proc = subprocess.Popen(
     _child_cmd,
@@ -859,11 +916,12 @@ _proc = subprocess.Popen(
     stdin=subprocess.DEVNULL,
     stdout=subprocess.PIPE,
     stderr=subprocess.PIPE,
-    pass_fds=(_event_w,),
+    pass_fds=(_event_w, _tok_r),
     close_fds=True,
     start_new_session=True,
 )
 os.close(_event_w)
+os.close(_tok_r)
 
 def _forward_term(_signum, _frame):
     try:
@@ -918,13 +976,22 @@ for _rel in _targets:
         break
 
 _telemetry = None
+_telemetry_spoofed = False
 if _tel_holder[0]:
     try:
-        _parsed = json.loads(_tel_holder[0].decode("utf-8", "replace"))
-        if isinstance(_parsed, dict):
+        _raw_tel = _tel_holder[0].decode("utf-8", "strict")
+        _dec = json.JSONDecoder()
+        _parsed, _end_idx = _dec.raw_decode(_raw_tel)
+        if _raw_tel[_end_idx:].strip() != "":
+            _telemetry_spoofed = True
+        elif not isinstance(_parsed, dict):
+            _telemetry_spoofed = True
+        elif not isinstance(_parsed.get("nonce"), str) or not hmac.compare_digest(_parsed["nonce"], _tel_nonce):
+            _telemetry_spoofed = True
+        else:
             _telemetry = _parsed
     except (ValueError, UnicodeDecodeError):
-        _telemetry = None
+        _telemetry_spoofed = True
 
 _synthetic_code = False
 _callable_called = False
@@ -983,7 +1050,7 @@ def _has_real_target_exercise():
         return True
     return False
 
-if _prefix_in_child_output:
+if _prefix_in_child_output or _telemetry_spoofed:
     _emit_tag("HARNESS_SPOOF_DETECTED")
     sys.exit(_exit_code if _child_rc == _exit_code else 1)
 
@@ -1786,8 +1853,8 @@ _SHELL_ENV_ASSIGN_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=.*$")
 _SHELL_EXPAND_RE = re.compile(r"\$|`")
 
 
-def _split_shell_segments(text: str) -> list[str]:
-    segs: list[str] = []
+def _split_shell_segments(text: str) -> list[tuple[str, str]]:
+    segs: list[tuple[str, str]] = []
     cur: list[str] = []
     quote: str | None = None
     i = 0
@@ -1811,22 +1878,42 @@ def _split_shell_segments(text: str) -> list[str]:
             i += 1
             continue
         if ch in ("\n", "\r", ";"):
-            if cur:
-                segs.append("".join(cur))
-                cur = []
+            segs.append(("".join(cur), ch))
+            cur = []
             i += 1
             continue
         if ch in ("&", "|"):
-            if cur:
-                segs.append("".join(cur))
-                cur = []
-            i += 2 if i + 1 < n and text[i + 1] == ch else 1
+            op = ch + ch if i + 1 < n and text[i + 1] == ch else ch
+            segs.append(("".join(cur), op))
+            cur = []
+            i += len(op)
             continue
         cur.append(ch)
         i += 1
     if cur:
-        segs.append("".join(cur))
+        segs.append(("".join(cur), ""))
     return segs
+
+
+def _is_always_false_cmd(parts: list[str]) -> bool:
+    if not parts:
+        return False
+    base = os.path.basename(parts[0]).lower()
+    if base == "false":
+        return True
+    if base == "exit" and len(parts) >= 2 and parts[1].isdigit() and int(parts[1]) != 0:
+        return True
+    if base == "test" and parts[1:] in (["0", "=", "1"], ["1", "=", "0"], ["0", "-eq", "1"], ["1", "-eq", "0"]):
+        return True
+    if base == "[" and parts[1:] in (["0", "=", "1", "]"], ["1", "=", "0", "]"], ["0", "-eq", "1", "]"], ["1", "-eq", "0", "]"]):
+        return True
+    return False
+
+
+def _is_always_true_cmd(parts: list[str]) -> bool:
+    if not parts:
+        return False
+    return os.path.basename(parts[0]).lower() in ("true", ":")
 
 
 def _shell_segment_has_unsafe_expansion(raw_seg: str) -> bool:
@@ -2132,21 +2219,36 @@ def _shell_script_references_target(
     if _depth > 4 or not script:
         return False
 
-    for seg in _split_shell_segments(script):
-        line = seg.strip()
+    dead_op = ""
+    for raw_seg, op in _split_shell_segments(script):
+        line = raw_seg.strip()
         if not line or line.startswith("#"):
+            if op not in ("&&", "||"):
+                dead_op = ""
             continue
         if _shell_segment_has_unsafe_expansion(line):
+            dead_op = ""
             continue
         try:
             parts = shlex.split(line, comments=True)
         except ValueError:
             # Unparseable quoting fails closed rather than falling back to naive split().
+            dead_op = ""
+            continue
+        if dead_op:
+            if op != dead_op:
+                dead_op = ""
             continue
         if parts and _shell_argv_exercises_target(
             parts, target_files, target_dir=target_dir, _depth=_depth + 1
         ):
             return True
+        if op == "&&" and _is_always_false_cmd(parts):
+            dead_op = "&&"
+        elif op == "||" and _is_always_true_cmd(parts):
+            dead_op = "||"
+        else:
+            dead_op = ""
     return False
 
 

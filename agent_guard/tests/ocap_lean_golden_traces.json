@@ -1,0 +1,1867 @@
+{
+  "schema": "ocap-lean-golden-traces/v1",
+  "lean_module": "Dao.Alignment.Runtime.OcapBrokerKernel",
+  "lean_source_relpath": "formal/Dao/Alignment/Runtime/OcapBrokerKernel.lean",
+  "lean_source_sha256": "98fdd4c3c8ca07935cd3a3236421e5c6e12be224c2518d927bb3749268230d6c",
+  "traces": [
+    {
+      "name": "transitive_attenuation_and_scope",
+      "mode": "atomic_ancestor",
+      "start_now_ms": 0,
+      "steps": [
+        {
+          "action": {
+            "op": "mint",
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1,
+                2
+              ],
+              "forbid_force": true,
+              "max_uses": 3,
+              "max_cost": 100,
+              "expires_at": 60000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "minted",
+            "token_id": 0,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 0,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 2,
+              "max_cost": 60,
+              "expires_at": 30000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 1,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 60,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 1,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1,
+                2
+              ],
+              "forbid_force": true,
+              "max_uses": 2,
+              "max_cost": 60,
+              "expires_at": 30000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "ATTENUATION_VIOLATION"
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 60,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 1,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 3,
+              "max_cost": 60,
+              "expires_at": 30000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "ATTENUATION_VIOLATION"
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 60,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 1,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 20,
+            "confirmed": false
+          },
+          "result": {
+            "ok": true,
+            "kind": "invoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 80,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 1,
+            "request": {
+              "effect": "msg.send",
+              "tag": 2,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": false
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "SCOPE_VIOLATION"
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 80,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 1,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 1,
+              "max_cost": 40,
+              "expires_at": 20000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 2,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 80,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 1,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 1,
+              "max_cost": 50,
+              "expires_at": 20000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "ATTENUATION_VIOLATION"
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 80,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 2,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 40,
+            "confirmed": false
+          },
+          "result": {
+            "ok": true,
+            "kind": "invoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 0,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 0,
+                "revoked": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ancestor_budget_conservation_shared",
+      "mode": "atomic_ancestor",
+      "start_now_ms": 0,
+      "steps": [
+        {
+          "action": {
+            "op": "mint",
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1,
+                2
+              ],
+              "forbid_force": true,
+              "max_uses": 3,
+              "max_cost": 50,
+              "expires_at": 60000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "minted",
+            "token_id": 0,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 50,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 0,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 2,
+              "max_cost": 40,
+              "expires_at": 60000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 1,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 50,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 0,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                2
+              ],
+              "forbid_force": true,
+              "max_uses": 2,
+              "max_cost": 40,
+              "expires_at": 60000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 2,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 50,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 1,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 25,
+            "confirmed": false
+          },
+          "result": {
+            "ok": true,
+            "kind": "invoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 25,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 15,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 2,
+            "request": {
+              "effect": "msg.send",
+              "tag": 2,
+              "is_force": false
+            },
+            "cost_microusd": 20,
+            "confirmed": false
+          },
+          "result": {
+            "ok": true,
+            "kind": "invoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 5,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 15,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 20,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 1,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": false
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "BUDGET_EXCEEDED"
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 5,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 15,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 20,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 2,
+            "request": {
+              "effect": "msg.send",
+              "tag": 2,
+              "is_force": false
+            },
+            "cost_microusd": 5,
+            "confirmed": false
+          },
+          "result": {
+            "ok": true,
+            "kind": "invoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 0,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 15,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 15,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 1,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 0,
+            "confirmed": false
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "EXHAUSTED"
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 0,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 15,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 15,
+                "revoked": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "cascading_subtree_revocation",
+      "mode": "atomic_ancestor",
+      "start_now_ms": 0,
+      "steps": [
+        {
+          "action": {
+            "op": "mint",
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1,
+                2
+              ],
+              "forbid_force": true,
+              "max_uses": 5,
+              "max_cost": 100,
+              "expires_at": 60000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "minted",
+            "token_id": 0,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 5,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 0,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 3,
+              "max_cost": 60,
+              "expires_at": 60000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 1,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 5,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 60,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 1,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 2,
+              "max_cost": 40,
+              "expires_at": 60000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 2,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 5,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 60,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 0,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                2
+              ],
+              "forbid_force": true,
+              "max_uses": 2,
+              "max_cost": 40,
+              "expires_at": 60000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 3,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 5,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 60,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              },
+              {
+                "id": 3,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "revoke",
+            "token_id": 1
+          },
+          "result": {
+            "ok": true,
+            "kind": "revoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 5,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 60,
+                "revoked": true
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": true
+              },
+              {
+                "id": 3,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 2,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": false
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "REVOKED"
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 5,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 60,
+                "revoked": true
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": true
+              },
+              {
+                "id": 3,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 1,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": false
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "REVOKED"
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 5,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 60,
+                "revoked": true
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": true
+              },
+              {
+                "id": 3,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 1,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 1,
+              "max_cost": 10,
+              "expires_at": 30000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "REVOKED"
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 5,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 60,
+                "revoked": true
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": true
+              },
+              {
+                "id": 3,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 3,
+            "request": {
+              "effect": "msg.send",
+              "tag": 2,
+              "is_force": false
+            },
+            "cost_microusd": 15,
+            "confirmed": false
+          },
+          "result": {
+            "ok": true,
+            "kind": "invoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 4,
+                "own_remaining_budget_microusd": 85,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 60,
+                "revoked": true
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 40,
+                "revoked": true
+              },
+              {
+                "id": 3,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 25,
+                "revoked": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "expiry_and_confirmation_fail_closed",
+      "mode": "atomic_ancestor",
+      "start_now_ms": 0,
+      "steps": [
+        {
+          "action": {
+            "op": "mint",
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 3,
+              "max_cost": 100,
+              "expires_at": 10000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "minted",
+            "token_id": 0,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 0,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 2,
+              "max_cost": 50,
+              "expires_at": 5000,
+              "require_confirm": true
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 1,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 50,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 1,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": false
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "CONFIRMATION_REQUIRED"
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 3,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 50,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 1,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": true
+          },
+          "result": {
+            "ok": true,
+            "kind": "invoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 90,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "tick",
+            "delta_ms": 5000
+          },
+          "result": {
+            "ok": true,
+            "kind": "tick",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 5000,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 90,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 1,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": true
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "EXPIRED"
+          },
+          "post_state": {
+            "now": 5000,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 2,
+                "own_remaining_budget_microusd": 90,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 0,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": false
+          },
+          "result": {
+            "ok": true,
+            "kind": "invoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 5000,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 80,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "tick",
+            "delta_ms": 5000
+          },
+          "result": {
+            "ok": true,
+            "kind": "tick",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 10000,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 80,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 0,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": false
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "EXPIRED"
+          },
+          "post_state": {
+            "now": 10000,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 80,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 40,
+                "revoked": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "theorem5_atomic_ancestor",
+      "mode": "atomic_ancestor",
+      "start_now_ms": 0,
+      "steps": [
+        {
+          "action": {
+            "op": "mint",
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 1,
+              "max_cost": 100,
+              "expires_at": 1000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "minted",
+            "token_id": 0,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 0,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 1,
+              "max_cost": 100,
+              "expires_at": 1000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 1,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 0,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 1,
+              "max_cost": 100,
+              "expires_at": 1000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 2,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 1,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": false
+          },
+          "result": {
+            "ok": true,
+            "kind": "invoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 90,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 90,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 2,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": false
+          },
+          "result": {
+            "ok": false,
+            "kind": "err",
+            "token_id": null,
+            "error_code": "EXHAUSTED"
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 90,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 90,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "theorem5_dumb_leaf_baseline",
+      "mode": "dumb_leaf",
+      "start_now_ms": 0,
+      "steps": [
+        {
+          "action": {
+            "op": "mint",
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 1,
+              "max_cost": 100,
+              "expires_at": 1000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "minted",
+            "token_id": 0,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 0,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 1,
+              "max_cost": 100,
+              "expires_at": 1000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 1,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "attenuate",
+            "parent_id": 0,
+            "spec": {
+              "effect": "msg.send",
+              "scope": [
+                1
+              ],
+              "forbid_force": true,
+              "max_uses": 1,
+              "max_cost": 100,
+              "expires_at": 1000,
+              "require_confirm": false
+            }
+          },
+          "result": {
+            "ok": true,
+            "kind": "attenuated",
+            "token_id": 2,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 1,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": false
+          },
+          "result": {
+            "ok": true,
+            "kind": "invoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 90,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "op": "invoke",
+            "token_id": 2,
+            "request": {
+              "effect": "msg.send",
+              "tag": 1,
+              "is_force": false
+            },
+            "cost_microusd": 10,
+            "confirmed": false
+          },
+          "result": {
+            "ok": true,
+            "kind": "invoked",
+            "token_id": null,
+            "error_code": null
+          },
+          "post_state": {
+            "now": 0,
+            "tokens": [
+              {
+                "id": 0,
+                "own_remaining_uses": 1,
+                "own_remaining_budget_microusd": 100,
+                "revoked": false
+              },
+              {
+                "id": 1,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 90,
+                "revoked": false
+              },
+              {
+                "id": 2,
+                "own_remaining_uses": 0,
+                "own_remaining_budget_microusd": 90,
+                "revoked": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

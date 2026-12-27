@@ -1250,10 +1250,12 @@ class CapBroker:
         *,
         clock_ms: Callable[[], int] | None = None,
         admin_secret: str | bytes | None = None,
+        audit_sink: Callable[[dict[str, Any]], Any] | None = None,
     ) -> None:
         self._secret = os.urandom(32)
         self._admin_secret = _normalize_admin_secret(admin_secret)
         self._clock_ms = clock_ms if clock_ms is not None else _default_clock_ms
+        self._audit_sink = audit_sink
         self._lock = threading.Lock()
         self._records: dict[str, _TokenRecord] = {}
         self._audit: list[dict[str, Any]] = []
@@ -1372,6 +1374,8 @@ class CapBroker:
 
     def _audit_locked(self, entry: dict[str, Any]) -> None:
         self._audit.append(entry)
+        if self._audit_sink is not None:
+            self._audit_sink(dict(entry))
 
     def mint(self, spec: CapabilitySpec) -> CapToken:
         if not isinstance(spec, CapabilitySpec):
@@ -2241,10 +2245,29 @@ class CapServer:
                 token = msg.get("token")
                 request = msg.get("request")
                 cost_microusd = msg.get("cost_microusd", 0)
+                admin_secret = msg.get("admin_secret")
+                admin_confirmed = False
+                if admin_secret is not None:
+                    if not _verify_admin_secret(admin_secret, self._admin_secret):
+                        with self._broker._lock:
+                            now_ms = self._broker._now_ms()
+                            self._broker._audit_locked(
+                                {
+                                    "timestamp_ms": now_ms,
+                                    "action": "invoke",
+                                    "status": "denied",
+                                    "error_code": "INVALID_SIGNATURE",
+                                    "reason": "Invalid or unconfigured admin_secret for invoke confirmation",
+                                }
+                            )
+                        raise OcapError(
+                            "INVALID_SIGNATURE",
+                            "Invalid or unconfigured admin_secret for invoke confirmation",
+                        )
+                    admin_confirmed = True
                 human_confirmed = (
-                    msg.get("human_confirmed", False)
-                    if self._allow_client_confirm
-                    else False
+                    msg.get("human_confirmed") is True
+                    and (self._allow_client_confirm or admin_confirmed)
                 )
                 out = self._broker.invoke(
                     token,
@@ -2382,17 +2405,19 @@ class CapClient:
         *,
         cost_microusd: int = 0,
         human_confirmed: bool = False,
+        admin_secret: str | None = None,
     ) -> dict[str, Any]:
         token_str = token.token if isinstance(token, CapToken) else token
-        return self._call(
-            {
-                "op": "invoke",
-                "token": token_str,
-                "request": request,
-                "cost_microusd": cost_microusd,
-                "human_confirmed": human_confirmed,
-            }
-        )
+        payload: dict[str, Any] = {
+            "op": "invoke",
+            "token": token_str,
+            "request": request,
+            "cost_microusd": cost_microusd,
+            "human_confirmed": human_confirmed,
+        }
+        if admin_secret is not None:
+            payload["admin_secret"] = admin_secret
+        return self._call(payload)
 
     def attenuate(
         self,

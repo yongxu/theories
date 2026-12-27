@@ -360,6 +360,7 @@ def _cmd_tx_begin(args: argparse.Namespace, as_json: bool) -> int:
         args.workspace,
         state_dir=args.state_dir,
         require_os_sandbox=not args.no_os_sandbox,
+        allow_linked_worktree=args.allow_worktree,
     )
     payload = {
         "ok": True,
@@ -494,6 +495,7 @@ def _cmd_tx_run(args: argparse.Namespace, cmd_parts: list[str] | None, as_json: 
         drift_mode=args.drift_mode,
         state_dir=args.state_dir,
         shell=args.shell,
+        allow_linked_worktree=args.allow_worktree,
     )
     exec_res = info["exec_result"]
     ok = (exec_res["returncode"] == 0) and (not exec_res["timed_out"])
@@ -520,6 +522,7 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
     executor: Any = None
     executor_mode = args.executor
     audit_log = args.audit_log
+    shared_ledger: Any = None
     if executor_mode == "safe-local" or audit_log is not None:
         try:
             from .executors import build_safe_executor
@@ -528,12 +531,18 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
                 "Safe executor module (agent_guard.executors) is not available in this build; "
                 "omit --executor safe-local and --audit-log, or integrate executors.py."
             ) from exc
+        _executors_mod = sys.modules.get(f"{__package__}.executors")
+        audit_ledger_cls = getattr(_executors_mod, "AuditLedger", None)
         executor_kwargs: dict[str, Any] = {
             "mode": executor_mode,
-            "audit_log": audit_log,
             "live_git_push": False,
             "use_seatbelt": True,
         }
+        if audit_log is not None and audit_ledger_cls is not None:
+            shared_ledger = audit_ledger_cls(audit_log)
+            executor_kwargs["audit_ledger"] = shared_ledger
+        else:
+            executor_kwargs["audit_log"] = audit_log
         if args.allowed_roots is not None:
             executor_kwargs["allowed_roots"] = args.allowed_roots
         if args.allowed_cwd_roots is not None:
@@ -542,7 +551,9 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
             executor_kwargs["allowed_repos"] = args.allowed_repos
         executor = build_safe_executor(**executor_kwargs)
 
-    broker = CapBroker()
+    broker = CapBroker(
+        audit_sink=shared_ledger.append if shared_ledger is not None else None
+    )
     minted: dict[str, Any] | None = None
     if args.mint_spec is not None:
         raw_spec = _load_json_or_file(args.mint_spec, "--mint-spec")
@@ -677,8 +688,21 @@ def _cmd_cap_attenuate(args: argparse.Namespace, as_json: bool) -> int:
 def _cmd_cap_invoke(args: argparse.Namespace, as_json: bool) -> int:
     token = _read_token_arg(args.token)
     request = _load_json_or_file(args.request, "--request")
+    if args.human_confirm and args.admin_secret_file is None:
+        raise ValueError("--human-confirm requires --admin-secret-file")
+    admin_secret = (
+        _read_admin_secret_file(Path(args.admin_secret_file))
+        if args.admin_secret_file is not None
+        else None
+    )
     with CapClient(args.socket) as client:
-        res = client.invoke(token, request, cost_microusd=args.cost_microusd, human_confirmed=False)
+        res = client.invoke(
+            token,
+            request,
+            cost_microusd=args.cost_microusd,
+            human_confirmed=bool(args.human_confirm),
+            admin_secret=admin_secret,
+        )
     if res.get("result") is None:
         res = dict(res)
         res["side_effect_note"] = (
@@ -804,6 +828,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_tx_begin.add_argument("--workspace", required=True, help="Host workspace directory.")
     p_tx_begin.add_argument("--state-dir", default=None, help="Directory for session state and audit logs.")
     p_tx_begin.add_argument("--no-os-sandbox", action="store_true", help="Allow unsandboxed copy if Seatbelt is unavailable.")
+    p_tx_begin.add_argument("--allow-worktree", action="store_true", help="Allow linked git worktrees by stripping the root .git pointer file inside the sandbox clone.")
     p_tx_begin.add_argument("--json", action="store_true", help="Emit JSON output.")
 
     p_tx_exec = tx_sub.add_parser("exec", help="Run a command inside an open transaction session.")
@@ -858,6 +883,7 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Host drift conflict policy: 'whole' (default, fail-closed on any drift) or 'touched' (allow strictly disjoint host edits).",
     )
     p_tx_run.add_argument("--no-os-sandbox", action="store_true", help="Allow unsandboxed execution if Seatbelt is unavailable.")
+    p_tx_run.add_argument("--allow-worktree", action="store_true", help="Allow linked git worktrees by stripping the root .git pointer file inside the sandbox clone.")
     p_tx_run.add_argument("--shell", action="store_true", help="Execute command via /bin/sh -c.")
     p_tx_run.add_argument("--json", action="store_true", help="Emit JSON output.")
 
@@ -916,6 +942,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p_cap_inv.add_argument("--token", required=True, help="Token string, JSON, or @file.")
     p_cap_inv.add_argument("--request", required=True, help="Request JSON object or @file.")
     p_cap_inv.add_argument("--cost-microusd", type=_parse_nonneg_int, default=0, help="Exact integer cost in micro-USD.")
+    p_cap_inv.add_argument("--human-confirm", action="store_true", help="Confirm a require_human_confirm token (requires --admin-secret-file).")
+    p_cap_inv.add_argument("--admin-secret-file", default=None, help="Path to broker admin secret file used to authenticate --human-confirm.")
     p_cap_inv.add_argument("--json", action="store_true", help="Emit JSON output.")
 
     p_cap_rev = cap_sub.add_parser("revoke", help="Revoke a capability token and all descendants.")

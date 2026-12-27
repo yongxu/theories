@@ -1315,5 +1315,113 @@ class TestStaticHygiene(unittest.TestCase):
         self.assertNotIn("/" + "home/", src)
 
 
+class TestPersistentAuditAndAdminConfirm(unittest.TestCase):
+    def test_shared_audit_ledger_captures_broker_lifecycle_and_denials(self) -> None:
+        from agent_guard.executors import AuditLedger, build_safe_executor, verify_audit_log
+
+        with tempfile.TemporaryDirectory(prefix="ag_ocap_audit_") as td:
+            audit_path = Path(td) / "audit.jsonl"
+            target_dir = Path(td) / "out"
+            target_dir.mkdir()
+            ledger = AuditLedger(audit_path)
+            admin_secret = "s3cr3t-admin-confirm-key"
+            broker = CapBroker(admin_secret=admin_secret, audit_sink=ledger.append)
+            executor = build_safe_executor(
+                mode="safe-local",
+                allowed_roots=[target_dir],
+                audit_ledger=ledger,
+                use_seatbelt=False,
+            )
+
+            with self.assertRaises(ValueError):
+                build_safe_executor(mode="none", audit_log=audit_path, audit_ledger=ledger)
+
+            root = broker.mint(
+                CapabilitySpec(
+                    effect="fs.write",
+                    allowed_roots=(str(target_dir),),
+                    max_uses=2,
+                    ttl_seconds=60,
+                    require_human_confirm=True,
+                )
+            )
+            sock_path = Path(td) / "cap.sock"
+            with CapServer(
+                broker,
+                sock_path,
+                executor=executor,
+                allow_client_confirm=False,
+                admin_secret=admin_secret,
+            ):
+                client = CapClient(sock_path)
+                # 1. Unauthenticated human_confirmed=True must still be rejected.
+                with self.assertRaises(OcapError) as cm:
+                    client.invoke(
+                        root,
+                        {"path": str(target_dir / "a.txt"), "content": "hi"},
+                        human_confirmed=True,
+                    )
+                self.assertEqual(cm.exception.code, "CONFIRMATION_REQUIRED")
+
+                # 2. Wrong admin_secret must fail closed with INVALID_SIGNATURE.
+                with self.assertRaises(OcapError) as cm:
+                    client.invoke(
+                        root,
+                        {"path": str(target_dir / "a.txt"), "content": "hi"},
+                        human_confirmed=True,
+                        admin_secret="wrong-secret-value",
+                    )
+                self.assertEqual(cm.exception.code, "INVALID_SIGNATURE")
+
+                # 3. Valid admin_secret + human_confirmed=True succeeds and writes file.
+                res = client.invoke(
+                    root,
+                    {"path": str(target_dir / "a.txt"), "content": "ok\n"},
+                    human_confirmed=True,
+                    admin_secret=admin_secret,
+                )
+                self.assertTrue(res["ok"])
+                self.assertEqual((target_dir / "a.txt").read_text(encoding="utf-8"), "ok\n")
+
+                # 4. Revoke via admin secret is also persisted.
+                client.revoke(root.token_id, admin_secret=admin_secret)
+
+            # Verify hash-chain integrity and presence of broker + executor events.
+            check = verify_audit_log(audit_path)
+            self.assertTrue(check["ok"], msg=str(check))
+            raw_text = audit_path.read_text(encoding="utf-8")
+            self.assertNotIn(admin_secret, raw_text)
+            self.assertNotIn("wrong-secret-value", raw_text)
+            entries = [json.loads(line)["record"] for line in raw_text.splitlines() if line.strip()]
+            actions_or_events = {(e.get("action") or e.get("event"), e.get("status")) for e in entries}
+            self.assertIn(("mint", "ok"), actions_or_events)
+            self.assertIn(("invoke", "denied"), actions_or_events)
+            self.assertIn(("execute", "ok"), actions_or_events)
+            self.assertIn(("revoke", "ok"), actions_or_events)
+
+    def test_cli_cap_invoke_human_confirm_requires_admin_secret_file(self) -> None:
+        from agent_guard import cli
+
+        with tempfile.TemporaryDirectory(prefix="ag_cli_confirm_") as td:
+            sock_path = Path(td) / "cap.sock"
+            req_path = Path(td) / "req.json"
+            req_path.write_text('{"recipient":"alice"}', encoding="utf-8")
+            rc = cli.main(
+                [
+                    "cap",
+                    "invoke",
+                    "--socket",
+                    str(sock_path),
+                    "--token",
+                    "dummy.sig",
+                    "--request",
+                    f"@{req_path}",
+                    "--human-confirm",
+                    "--json",
+                ]
+            )
+            self.assertEqual(rc, cli.EXIT_USAGE)
+
+
 if __name__ == "__main__":
     unittest.main()

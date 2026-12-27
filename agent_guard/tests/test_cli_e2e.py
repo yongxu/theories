@@ -652,17 +652,23 @@ class TestAgentGuardCliE2E(unittest.TestCase):
             self.assertEqual(inv_sens.returncode, 1, msg=inv_sens.stdout + inv_sens.stderr)
             self.assertFalse(env_file.exists())
 
-            # Hash-chained audit log exists (0600), verifies cleanly, and redacts raw tokens
+            # Hash-chained audit log exists (0600), verifies cleanly, and redacts raw tokens.
+            # Records full lifecycle: broker mint, executor ok/denied, and broker invoke ok/denied.
             audit_check = verify_audit_log(audit_path)
             self.assertTrue(audit_check["ok"], msg=audit_check)
             self.assertTrue(audit_check["mode_strict_0600"])
-            self.assertEqual(audit_check["entries"], 2)
+            self.assertEqual(audit_check["entries"], 5)
 
             raw_token = json.loads(tok_path.read_text(encoding="utf-8"))["token"]
             raw_audit = audit_path.read_text(encoding="utf-8")
             self.assertNotIn(raw_token, raw_audit)
             entries = [json.loads(line) for line in raw_audit.splitlines() if line.strip()]
-            self.assertEqual([e["record"]["status"] for e in entries], ["ok", "denied"])
+            exec_statuses = [e["record"]["status"] for e in entries if e["record"].get("event") == "execute"]
+            self.assertEqual(exec_statuses, ["ok", "denied"])
+            actions = [(e["record"].get("action") or e["record"].get("event"), e["record"].get("status")) for e in entries]
+            self.assertIn(("mint", "ok"), actions)
+            self.assertIn(("invoke", "ok"), actions)
+            self.assertIn(("invoke", "error"), actions)
 
             # Tampering breaks hash-chain verification
             audit_path.write_text(raw_audit.replace('"status":"ok"', '"status":"tampered"', 1), encoding="utf-8")

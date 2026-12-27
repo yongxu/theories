@@ -2107,6 +2107,7 @@ def build_safe_executor(
     max_capture_bytes: int = DEFAULT_MAX_CAPTURE_BYTES,
     forbid_force: bool = True,
     allow_sensitive_paths: bool = False,
+    audit_ledger: AuditLedger | None = None,
 ) -> Callable[..., dict[str, Any]]:
     """Build a fail-closed executor callable for ``CapServer(..., executor=...)``.
 
@@ -2140,7 +2141,9 @@ def build_safe_executor(
         normalized_repos = _normalize_root_list(allowed_repos, label="allowed_repos")
         pre_repos = tuple(os.fspath(resolved) for _, resolved in normalized_repos)
 
-    ledger = AuditLedger(audit_log) if audit_log is not None else None
+    if audit_log is not None and audit_ledger is not None:
+        raise ValueError("Specify at most one of audit_log or audit_ledger")
+    ledger = audit_ledger if audit_ledger is not None else (AuditLedger(audit_log) if audit_log is not None else None)
 
     def _executor(
         effect: str,

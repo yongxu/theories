@@ -968,6 +968,55 @@ class AdversaryTests(unittest.TestCase):
         )
         self.assertEqual((status, confirmed), ("SANDBOX_ERROR", False))
 
+    def test_python_witness_fifo_telemetry_spoof_rejected(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ag_adv_spoof_") as td:
+            target_dir = Path(td)
+            (target_dir / "mod.py").write_text("def ok(x):\n    return x\n", encoding="utf-8")
+            spoof_script = (
+                "import json, os, stat, sys\n"
+                "for fd in range(3, 64):\n"
+                "    try:\n"
+                "        if stat.S_ISFIFO(os.fstat(fd).st_mode):\n"
+                "            os.write(fd, json.dumps({'nonce':'forged','kind':'system_exit','code':42,'called':[['x','y','z',1]]}).encode())\n"
+                "    except OSError:\n"
+                "        pass\n"
+                "print('COUNTEREXAMPLE: spoofed')\n"
+                "sys.exit(42)\n"
+            )
+            backend = MockBackend(
+                "spoof",
+                {
+                    "proposals": [
+                        {
+                            "title": "spoof telemetry",
+                            "kind": "python",
+                            "script": spoof_script,
+                        }
+                    ]
+                },
+            )
+            report = run_adversarial_verification(
+                target_dir=target_dir,
+                target_files=["mod.py"],
+                backends=[backend],
+                sandbox_runner=_local_sandbox_runner,
+                timeout_ms=5_000,
+            )
+            self.assertNotEqual(report.verdict, "COUNTEREXAMPLE_CONFIRMED")
+            self.assertEqual(len(report.confirmed_witnesses), 0)
+
+    def test_shell_dead_branch_rejected_and_or_branch_allowed(self) -> None:
+        from agent_guard.adversary import _shell_script_references_target
+
+        dead = 'false && python3 -c "import mod; mod.ok(1)"; echo "COUNTEREXAMPLE: x"; exit 42'
+        self.assertFalse(_shell_script_references_target(dead, ("mod.py",)))
+
+        dead_or = 'true || python3 -c "import mod; mod.ok(1)"'
+        self.assertFalse(_shell_script_references_target(dead_or, ("mod.py",)))
+
+        live_after_or = 'false && echo skip || python3 -c "import mod; mod.ok(1)"'
+        self.assertTrue(_shell_script_references_target(live_after_or, ("mod.py",)))
+
 
 if __name__ == "__main__":
     unittest.main()

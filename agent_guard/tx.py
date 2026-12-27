@@ -594,8 +594,17 @@ def _runtime_read_subpaths() -> list[str]:
     return filtered
 
 
+_SANDBOX_PROBE_CACHE: dict[tuple[str, str], bool] = {}
+_REAL_GIT_BIN_DIR_CACHE: dict[str, str | None] = {}
+
+
 def _is_sandbox_exec_usable() -> bool:
+    cache_key = (sys.platform, SANDBOX_EXEC_PATH)
+    cached = _SANDBOX_PROBE_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
     if not (os.path.isfile(SANDBOX_EXEC_PATH) and os.access(SANDBOX_EXEC_PATH, os.X_OK)):
+        _SANDBOX_PROBE_CACHE[cache_key] = False
         return False
     probe_profile = "(version 1)\n(allow default)\n"
     try:
@@ -608,8 +617,38 @@ def _is_sandbox_exec_usable() -> bool:
             timeout=REAP_WAIT_SECONDS,
         )
     except (OSError, subprocess.SubprocessError):
+        _SANDBOX_PROBE_CACHE[cache_key] = False
         return False
-    return proc.returncode == 0
+    ok = proc.returncode == 0
+    _SANDBOX_PROBE_CACHE[cache_key] = ok
+    return ok
+
+
+def _resolve_real_git_bin_dir() -> str | None:
+    """Resolve real git binary directory on macOS to bypass the slow xcrun shim inside Seatbelt."""
+    if sys.platform != "darwin":
+        return None
+    if "darwin" in _REAL_GIT_BIN_DIR_CACHE:
+        return _REAL_GIT_BIN_DIR_CACHE["darwin"]
+    bin_dir: str | None = None
+    try:
+        proc = subprocess.run(
+            ["/usr/bin/xcrun", "--find", "git"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            stdin=subprocess.DEVNULL,
+            text=True,
+            check=False,
+            timeout=2,
+        )
+        if proc.returncode == 0:
+            git_path = proc.stdout.strip()
+            if git_path and os.path.isfile(git_path):
+                bin_dir = os.path.dirname(os.path.realpath(git_path))
+    except (OSError, subprocess.SubprocessError):
+        bin_dir = None
+    _REAL_GIT_BIN_DIR_CACHE["darwin"] = bin_dir
+    return bin_dir
 
 
 def _developer_read_support() -> tuple[list[str], list[str], list[str]]:
@@ -634,6 +673,9 @@ def _developer_read_support() -> tuple[list[str], list[str], list[str]]:
                 subpaths.append(os.path.dirname(dev_real))
             else:
                 subpaths.append(dev_real)
+    real_git_dir = _resolve_real_git_bin_dir()
+    if real_git_dir and real_git_dir != "/":
+        subpaths.append(real_git_dir)
     literals = _dedupe_preserve_order(literals)
     subpaths = _dedupe_preserve_order(
         [p for p in subpaths if not any(_is_within(p, sys_root) for sys_root in _SYSTEM_READ_SUBPATHS)]
@@ -873,6 +915,18 @@ def run_sandboxed_command(
         env["XDG_CONFIG_HOME"] = os.path.join(home_real, ".config")
         env["GIT_CONFIG_NOSYSTEM"] = "1"
         env["GIT_CONFIG_GLOBAL"] = "/dev/null"
+        if use_seatbelt:
+            uses_git = (
+                (shell and isinstance(cmd, str) and "git" in cmd)
+                or any(os.path.basename(tok) == "git" for tok in argv)
+            )
+            if uses_git:
+                real_git_dir = _resolve_real_git_bin_dir()
+                if real_git_dir:
+                    cur_path = env.get("PATH", "/usr/bin:/bin")
+                    parts = [p for p in cur_path.split(os.pathsep) if p]
+                    if not parts or parts[0] != real_git_dir:
+                        env["PATH"] = os.pathsep.join([real_git_dir] + [p for p in parts if p != real_git_dir])
         if env_extra:
             for key, val in env_extra.items():
                 if not isinstance(key, str) or not isinstance(val, str):
@@ -1146,10 +1200,19 @@ def _check_single_git_entry(workspace_real: str, git_path: str, *, allow_in_work
                     dirnames.remove(name)
 
 
-def _check_git_safety(workspace_real: str) -> None:
+def _check_git_safety(workspace_real: str, *, allow_linked_worktree: bool = False) -> bool:
+    """Validate git metadata safety; return True when a root linked-worktree .git file is allowed."""
+    root_gitfile_allowed = False
     root_git = _find_child_ci(workspace_real, ".git")
     if root_git is not None:
-        _check_single_git_entry(workspace_real, root_git, allow_in_workspace_gitfile=False)
+        if (
+            allow_linked_worktree
+            and not os.path.islink(root_git)
+            and os.path.isfile(root_git)
+        ):
+            root_gitfile_allowed = True
+        else:
+            _check_single_git_entry(workspace_real, root_git, allow_in_workspace_gitfile=False)
 
     # Also check nested .git entries (submodules / subrepos) without descending into root .git.
     for dirpath, dirnames, filenames in os.walk(workspace_real, topdown=True, followlinks=False):
@@ -1162,6 +1225,7 @@ def _check_git_safety(workspace_real: str) -> None:
                 _check_single_git_entry(workspace_real, nested_git, allow_in_workspace_gitfile=True)
                 if name in dirnames:
                     dirnames.remove(name)
+    return root_gitfile_allowed
 
 
 def _relative_escapes_root(rel_parent: str, raw_target: str) -> bool:
@@ -1226,11 +1290,14 @@ def _snapshot_tree(
     exclude_rel: str | None = None,
     *,
     special_out: list[str] | None = None,
+    exclude_root_git: bool = False,
 ) -> dict[str, dict[str, Any]]:
     snapshot: dict[str, dict[str, Any]] = {}
     excluded_key = _norm_rel_key(exclude_rel) if exclude_rel else None
 
     def _is_excluded(rel_posix: str) -> bool:
+        if exclude_root_git and _norm_rel_key(rel_posix) == ".git":
+            return True
         if not excluded_key:
             return False
         rel_key = _norm_rel_key(rel_posix)
@@ -1665,6 +1732,7 @@ def tx_begin(
     *,
     state_dir: Path | str | None = None,
     require_os_sandbox: bool = True,
+    allow_linked_worktree: bool = False,
 ) -> TxSession:
     """Create an isolated transactional sandbox copy of workspace."""
     workspace_real = os.path.realpath(os.fspath(workspace))
@@ -1672,12 +1740,14 @@ def tx_begin(
         raise TxError("INVALID_POLICY", f"Workspace does not exist or is not a directory: {workspace_real}")
     if not isinstance(require_os_sandbox, bool):
         raise TxError("INVALID_POLICY", "require_os_sandbox must be a bool")
+    if not isinstance(allow_linked_worktree, bool):
+        raise TxError("INVALID_POLICY", "allow_linked_worktree must be a bool")
 
     seatbelt_usable = _is_sandbox_exec_usable()
     if require_os_sandbox and not seatbelt_usable:
         raise TxError("SANDBOX_UNAVAILABLE", f"macOS Seatbelt ({SANDBOX_EXEC_PATH}) is unavailable or unusable")
 
-    _check_git_safety(workspace_real)
+    stripped_root_gitfile = _check_git_safety(workspace_real, allow_linked_worktree=allow_linked_worktree)
 
     state_dir_real = _resolve_state_dir(state_dir)
     if _same_path_case(state_dir_real.as_posix(), workspace_real):
@@ -1699,11 +1769,23 @@ def tx_begin(
 
     try:
         special_rels: list[str] = []
-        baseline = _snapshot_tree(workspace_real, exclude_rel=exclude_rel, special_out=special_rels)
+        baseline = _snapshot_tree(
+            workspace_real,
+            exclude_rel=exclude_rel,
+            special_out=special_rels,
+            exclude_root_git=stripped_root_gitfile,
+        )
         sandbox_real_str = os.path.realpath(os.fspath(sandbox_dir))
         used_cow = _clone_tree_cp_cow(workspace_real, sandbox_real_str, exclude_rel, special_rels=special_rels)
         if not used_cow:
             _clone_tree_copytree(workspace_real, sandbox_real_str, exclude_rel, special_rels=special_rels)
+        if stripped_root_gitfile:
+            cloned_root_git = _find_child_ci(sandbox_real_str, ".git")
+            if cloned_root_git is not None and os.path.lexists(cloned_root_git):
+                if os.path.isdir(cloned_root_git) and not os.path.islink(cloned_root_git):
+                    _rmtree_force(cloned_root_git)
+                else:
+                    os.unlink(cloned_root_git)
 
         if seatbelt_usable:
             isolation_level = "seatbelt_apfs_cow" if used_cow else "seatbelt_copy"
@@ -1731,6 +1813,7 @@ def tx_begin(
             "created_at_ms": session.created_at_ms,
             "state": session.state,
             "exclude_rel": exclude_rel,
+            "stripped_root_gitfile": stripped_root_gitfile,
         }
         _write_json_atomic(sdir / "baseline.json", baseline)
         _write_json_atomic(sdir / "session.json", meta)
@@ -1785,7 +1868,12 @@ def tx_diff(
     if meta.get("state") != "open":
         raise TxError("INVALID_POLICY", f"Session {session_id} is not open (state={meta.get('state')!r})")
     baseline = json.loads((sdir / "baseline.json").read_text(encoding="utf-8"))
-    sandbox_now = _snapshot_tree(meta["sandbox_dir"], exclude_rel=None)
+    stripped_root_gitfile = bool(meta.get("stripped_root_gitfile", False))
+    sandbox_now = _snapshot_tree(
+        meta["sandbox_dir"],
+        exclude_rel=None,
+        exclude_root_git=stripped_root_gitfile,
+    )
     return _diff_snapshots(baseline, sandbox_now)
 
 
@@ -1816,9 +1904,14 @@ def tx_commit(
         if _same_path_case(workspace_real, sandbox_real):
             raise TxError("COMMIT_FAILED", "Session workspace and sandbox_dir must be distinct")
         exclude_rel = _validate_exclude_rel(meta.get("exclude_rel"))
+        stripped_root_gitfile = bool(meta.get("stripped_root_gitfile", False))
         baseline = json.loads((sdir / "baseline.json").read_text(encoding="utf-8"))
 
-        host_now = _snapshot_tree(workspace_real, exclude_rel=exclude_rel)
+        host_now = _snapshot_tree(
+            workspace_real,
+            exclude_rel=exclude_rel,
+            exclude_root_git=stripped_root_gitfile,
+        )
         ignored_unrelated_drift: list[str] = []
         if drift_mode == "whole":
             if host_now != baseline:
@@ -1835,10 +1928,18 @@ def tx_commit(
                     "HOST_DRIFT_CONFLICT",
                     f"Host workspace changed since tx_begin ({len(drifted_paths)} path(s): {preview})",
                 )
-            sandbox_now = _snapshot_tree(sandbox_real, exclude_rel=None)
+            sandbox_now = _snapshot_tree(
+                sandbox_real,
+                exclude_rel=None,
+                exclude_root_git=stripped_root_gitfile,
+            )
             blast = _diff_snapshots(baseline, sandbox_now)
         else:
-            sandbox_now = _snapshot_tree(sandbox_real, exclude_rel=None)
+            sandbox_now = _snapshot_tree(
+                sandbox_real,
+                exclude_rel=None,
+                exclude_root_git=stripped_root_gitfile,
+            )
             blast = _diff_snapshots(baseline, sandbox_now)
             if host_now != baseline:
                 drift = _diff_snapshots(baseline, host_now)
@@ -2087,6 +2188,7 @@ def tx_run(
     state_dir: Path | str | None = None,
     env_extra: dict[str, str] | None = None,
     shell: bool = False,
+    allow_linked_worktree: bool = False,
 ) -> dict[str, Any]:
     """Run a single command transactionally and either commit or abort.
 
@@ -2101,6 +2203,7 @@ def tx_run(
         workspace,
         state_dir=state_dir,
         require_os_sandbox=effective_policy.require_os_sandbox,
+        allow_linked_worktree=allow_linked_worktree,
     )
     session_closed = False
     try:

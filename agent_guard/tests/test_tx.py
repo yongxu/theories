@@ -908,6 +908,59 @@ class TestAgentGuardTx(unittest.TestCase):
             self.assertTrue(_same_path_case(nfc_dir, nfd_dir))
             self.assertTrue(_same_path_case("stra\u00dfe/a", "STRASSE/A"))
 
+    def test_linked_worktree_opt_in_and_seatbelt_git_fast_path(self) -> None:
+        import subprocess
+        import time
+
+        repo = self.base / "gitrepo"
+        wt = self.base / "linked_wt"
+        repo.mkdir()
+        subprocess.run(["git", "init", "-b", "main"], cwd=repo, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=repo, check=True)
+        subprocess.run(["git", "config", "user.name", "Test"], cwd=repo, check=True)
+        (repo / "hello.txt").write_text("base\n", encoding="utf-8")
+        subprocess.run(["git", "add", "hello.txt"], cwd=repo, check=True)
+        subprocess.run(["git", "commit", "-m", "init"], cwd=repo, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(["git", "worktree", "add", "-b", "feat", str(wt)], cwd=repo, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        host_git_ptr = (wt / ".git").read_text(encoding="utf-8")
+        self.assertTrue(host_git_ptr.startswith("gitdir:"))
+
+        # Default fail-closed behavior must still reject linked worktrees.
+        with self.assertRaises(TxError) as cm:
+            tx_begin(wt, state_dir=self.state_dir)
+        self.assertEqual(cm.exception.code, "LINKED_GIT_UNSAFE")
+
+        # Opt-in strips root .git inside the clone and preserves the host pointer untouched.
+        session = tx_begin(wt, state_dir=self.state_dir, allow_linked_worktree=True)
+        self.assertFalse((Path(session.sandbox_dir) / ".git").exists())
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", "open('wt_note.txt', 'w').write('ok\\n')"],
+            SandboxPolicy(network="deny", timeout_ms=5_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0)
+        blast = tx_diff(session.session_id, state_dir=self.state_dir)
+        self.assertEqual(blast.added, ["wt_note.txt"])
+        self.assertEqual(blast.deleted, [])
+        commit_info = tx_commit(session.session_id, state_dir=self.state_dir)
+        self.assertEqual(commit_info["status"], "committed")
+        self.assertEqual((wt / "wt_note.txt").read_text(encoding="utf-8"), "ok\n")
+        self.assertEqual((wt / ".git").read_text(encoding="utf-8"), host_git_ptr)
+
+        # Verify Seatbelt git status runs via resolved real git binary.
+        if sys.platform == "darwin":
+            t0 = time.monotonic_ns()
+            git_res = run_sandboxed_command(
+                repo,
+                ["git", "status", "--short"],
+                SandboxPolicy(network="deny", timeout_ms=5_000, require_os_sandbox=True),
+            )
+            elapsed_ms = (time.monotonic_ns() - t0) // 1_000_000
+            self.assertEqual(git_res.returncode, 0, msg=git_res.stderr)
+            self.assertLess(elapsed_ms, 5_000)
+
 
 if __name__ == "__main__":
     unittest.main()

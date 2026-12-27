@@ -584,5 +584,125 @@ class TestOcapLeanParity(unittest.TestCase):
         _assert_conservation(self, broker, tokens, self_uses, self_cost)
 
 
+class TestOcapLeanGoldenTraceParity(unittest.TestCase):
+    """Replay Lean-evaluated golden traces from OcapBrokerKernel.lean step-by-step."""
+
+    def test_lean_golden_traces_match_live_broker(self) -> None:
+        import hashlib
+        import json
+        from pathlib import Path
+
+        golden_path = Path(__file__).resolve().parent / "ocap_lean_golden_traces.json"
+        golden = json.loads(golden_path.read_text(encoding="utf-8"))
+        self.assertEqual(golden["schema"], "ocap-lean-golden-traces/v1")
+        self.assertEqual(golden["lean_module"], "Dao.Alignment.Runtime.OcapBrokerKernel")
+
+        lean_path = Path(__file__).resolve().parents[2] / golden["lean_source_relpath"]
+        if lean_path.is_file():
+            digest = hashlib.sha256(lean_path.read_bytes()).hexdigest()
+            self.assertEqual(
+                digest,
+                golden["lean_source_sha256"],
+                "ocap_lean_golden_traces.json is stale relative to OcapBrokerKernel.lean",
+            )
+
+        def _spec_from_lean(raw_spec: dict, now_ms: int) -> CapabilitySpec:
+            rem_ms = raw_spec["expires_at"] - now_ms
+            ttl_s = max(1, (rem_ms + 999) // 1000)
+            return CapabilitySpec(
+                effect=raw_spec["effect"],
+                allowed_recipients=tuple(f"r{t}" for t in raw_spec["scope"]),
+                max_uses=raw_spec["max_uses"],
+                ttl_seconds=ttl_s,
+                max_cost_microusd=raw_spec["max_cost"],
+                require_human_confirm=raw_spec["require_confirm"],
+            )
+
+        traces = golden["traces"]
+        self.assertGreaterEqual(len(traces), 5)
+
+        for trace in traces:
+            mode = trace["mode"]
+            start_ms = trace["start_now_ms"]
+            clock = _ManualClock(start_ms=start_ms)
+            broker = CapBroker(clock_ms=clock)
+            dumb_baseline = _LeafOnlyBaselineBroker() if mode == "dumb_leaf" else None
+            id_map: dict[int, CapToken] = {}
+
+            for idx, step in enumerate(trace["steps"]):
+                action = step["action"]
+                exp = step["result"]
+                post = step["post_state"]
+                op = action["op"]
+                ctx_msg = f"{trace['name']}[{idx}] ({op})"
+
+                if op == "mint":
+                    spec = _spec_from_lean(action["spec"], clock())
+                    tok = broker.mint(spec)
+                    self.assertTrue(exp["ok"], msg=ctx_msg)
+                    id_map[exp["token_id"]] = tok
+                    if dumb_baseline is not None:
+                        dumb_baseline.register(tok)
+                elif op == "attenuate":
+                    parent_tok = id_map[action["parent_id"]]
+                    spec = _spec_from_lean(action["spec"], clock())
+                    if exp["ok"]:
+                        child = broker.attenuate(parent_tok, spec)
+                        id_map[exp["token_id"]] = child
+                        if dumb_baseline is not None:
+                            dumb_baseline.register(child)
+                    else:
+                        with self.assertRaises(OcapError, msg=ctx_msg) as cm:
+                            broker.attenuate(parent_tok, spec)
+                        self.assertEqual(cm.exception.code, exp["error_code"], msg=ctx_msg)
+                elif op == "invoke":
+                    tok = id_map[action["token_id"]]
+                    req = {"recipient": f"r{action['request']['tag']}"}
+                    cost = action["cost_microusd"]
+                    conf = action["confirmed"]
+                    if dumb_baseline is not None:
+                        ok = dumb_baseline.invoke(tok.token_id, cost_microusd=cost)
+                        self.assertEqual(ok, exp["ok"], msg=ctx_msg)
+                    elif exp["ok"]:
+                        res = broker.invoke(tok, req, cost_microusd=cost, human_confirmed=conf)
+                        self.assertTrue(res["ok"], msg=ctx_msg)
+                    else:
+                        with self.assertRaises(OcapError, msg=ctx_msg) as cm:
+                            broker.invoke(tok, req, cost_microusd=cost, human_confirmed=conf)
+                        self.assertEqual(cm.exception.code, exp["error_code"], msg=ctx_msg)
+                elif op == "revoke":
+                    tok = id_map[action["token_id"]]
+                    broker.revoke(tok.token_id)
+                    self.assertTrue(exp["ok"], msg=ctx_msg)
+                elif op == "tick":
+                    clock.tick(action["delta_ms"])
+                    self.assertTrue(exp["ok"], msg=ctx_msg)
+                else:
+                    self.fail(f"Unknown op {op!r} in {ctx_msg}")
+
+                self.assertEqual(clock(), post["now"], msg=ctx_msg)
+                for tstate in post["tokens"]:
+                    lid = tstate["id"]
+                    tok = id_map[lid]
+                    if dumb_baseline is not None:
+                        rec = dumb_baseline._tokens[tok.token_id]
+                        self.assertEqual(rec.remaining_uses, tstate["own_remaining_uses"], msg=ctx_msg)
+                        self.assertEqual(
+                            rec.remaining_budget,
+                            tstate["own_remaining_budget_microusd"],
+                            msg=ctx_msg,
+                        )
+                        self.assertEqual(rec.revoked, tstate["revoked"], msg=ctx_msg)
+                    else:
+                        rem = broker.remaining(tok.token_id)
+                        self.assertEqual(rem["own_remaining_uses"], tstate["own_remaining_uses"], msg=ctx_msg)
+                        self.assertEqual(
+                            rem["own_remaining_budget_microusd"],
+                            tstate["own_remaining_budget_microusd"],
+                            msg=ctx_msg,
+                        )
+                        self.assertEqual(rem["revoked"], tstate["revoked"], msg=ctx_msg)
+
+
 if __name__ == "__main__":
     unittest.main()
