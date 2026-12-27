@@ -646,11 +646,11 @@ impl UTm {
     }
 }
 
-/// Whether an attempted comparison fits; an unfinished one is an error.
+/// Whether an attempted comparison fits; an unfinished or ambiguous one is an error.
 pub(crate) fn fits(r: Result<(), UnifyError>) -> Result<bool, UnifyError> {
     match r {
         Ok(()) => Ok(true),
-        Err(e) if e.undecided() => Err(e),
+        Err(e) if e.undecided() || e.code == "E-GEN-AMBIGUOUS" => Err(e),
         Err(_) => Ok(false),
     }
 }
@@ -1264,7 +1264,7 @@ impl MetaCtx {
         let (rh, rargs) = r.spine();
         if let UTm::Meta(m, margs) = &lh {
             if let UTm::Meta(m2, margs2) = &rh {
-                if m == m2 && margs.len() == margs2.len() && largs.len() == rargs.len() {
+                if m == m2 {
                     let mut all_l = margs.clone();
                     all_l.extend(largs.clone());
                     let mut all_r = margs2.clone();
@@ -1272,7 +1272,7 @@ impl MetaCtx {
                     if all_l == all_r {
                         return Ok(());
                     }
-                    // Same unsolved meta with different spines: do not guess!
+                    // Same unsolved meta with different spines (including arity): do not guess!
                     return Err(UnifyError::ambiguous(format!(
                         "cannot unambiguously unify ?{} with itself on distinct arguments",
                         m.0
@@ -1963,5 +1963,67 @@ mod tests {
         assert_eq!(plan_construct_arity(&band_info, 3).unwrap(), ConstructPlan::Flat);
         assert_eq!(plan_construct_arity(&band_info, 4).unwrap_err().code, "E-GEN-CONSTRUCT");
         assert_eq!(plan_construct_arity(&band_info, 2).unwrap_err().code, "E-GEN-CONSTRUCT");
+    }
+
+    #[test]
+    fn fits_propagates_ambiguous_and_max_does_not_swallow() {
+        assert_eq!(fits(Ok(())), Ok(true));
+        assert_eq!(fits(Err(UnifyError::unify("mismatch"))), Ok(false));
+        let amb = fits(Err(UnifyError::ambiguous("ambiguous"))).unwrap_err();
+        assert_eq!(amb.code, "E-GEN-AMBIGUOUS");
+
+        let mut mctx = MetaCtx::new();
+        let u = mctx.fresh_level_meta();
+        let v = mctx.fresh_level_meta();
+        let a = ULevel::max(ULevel::max(ULevel::Meta(u), ULevel::Meta(v)), ULevel::Param(0));
+        let b = ULevel::max(ULevel::Param(1), ULevel::Param(0));
+        let err = mctx
+            .unify_level(&a, &b)
+            .expect_err("ambiguous nested max constraint must not be swallowed as E-GEN-UNIFY");
+        assert_eq!(err.code, "E-GEN-AMBIGUOUS");
+    }
+
+    #[test]
+    fn same_meta_mismatched_spine_lengths_returns_ambiguous() {
+        let (store, _) = load_bootstrap();
+        let mut sem = Sem::new(store.view());
+        let ty = mk(Tm::Sort(Level::Zero));
+        let ctx = [Entry { ty: ty.clone(), val: None }, Entry { ty, val: None }];
+
+        let mut mctx = MetaCtx::new();
+        let m = mctx.fresh_term_meta(0, UTm::Sort(ULevel::Zero));
+        let x = UTm::Var(0);
+        let y = UTm::Var(1);
+
+        // Direct Meta args with different lengths.
+        let err1 = mctx
+            .unify_tm(
+                &mut sem,
+                &ctx,
+                &UTm::Meta(m, vec![x.clone()]),
+                &UTm::Meta(m, vec![x.clone(), y.clone()]),
+            )
+            .expect_err("same meta with different Meta-arg arity must be ambiguous");
+        assert_eq!(err1.code, "E-GEN-AMBIGUOUS");
+
+        // Spine args via App with different lengths.
+        let err2 = mctx
+            .unify_tm(
+                &mut sem,
+                &ctx,
+                &UTm::app(UTm::Meta(m, vec![]), x.clone()),
+                &UTm::app(UTm::app(UTm::Meta(m, vec![]), x.clone()), y.clone()),
+            )
+            .expect_err("same meta with different App-spine arity must be ambiguous");
+        assert_eq!(err2.code, "E-GEN-AMBIGUOUS");
+
+        // Different split, identical flattened spine: succeeds.
+        mctx.unify_tm(
+            &mut sem,
+            &ctx,
+            &UTm::Meta(m, vec![x.clone(), y.clone()]),
+            &UTm::app(UTm::Meta(m, vec![x]), y),
+        )
+        .expect("same meta with identical flattened spine must unify");
     }
 }

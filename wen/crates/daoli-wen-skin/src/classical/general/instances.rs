@@ -117,9 +117,16 @@ impl InstanceTable {
         &self.entries
     }
 
-    /// Register a new canonical instance.
+    /// Register a new canonical instance (deduplicating identical entries,
+    /// matching [`Self::extend_exported`]).
     pub fn register(&mut self, entry: InstanceEntry) {
-        self.entries.push(entry);
+        if !self
+            .entries
+            .iter()
+            .any(|x| x.name == entry.name && x.en_name == entry.en_name && x.signature == entry.signature)
+        {
+            self.entries.push(entry);
+        }
     }
 
     /// Import `Reach::Out` entries from another unit/table (deduplicating identical entries).
@@ -128,9 +135,7 @@ impl InstanceTable {
             if e.reach != Reach::Out {
                 continue;
             }
-            if !self.entries.iter().any(|x| x.name == e.name && x.en_name == e.en_name && x.signature == e.signature) {
-                self.entries.push(e.clone());
-            }
+            self.register(e.clone());
         }
     }
 
@@ -653,4 +658,46 @@ where
 
     active_goals.pop();
     body_res
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn mk_entry(name: &str, en_name: &str, signature: &str, reach: Reach) -> InstanceEntry {
+        InstanceEntry {
+            name: name.into(),
+            en_name: en_name.into(),
+            class_head: Some("Cls".into()),
+            reach,
+            has_instance_params: false,
+            implicit_mask: vec![],
+            instance_mask: vec![],
+            signature: signature.into(),
+        }
+    }
+
+    #[test]
+    fn instance_table_register_deduplicates() {
+        let mut table = InstanceTable::new();
+        let e1 = mk_entry("例甲", "instA", "Cls Nat", Reach::Out);
+        let e1_dup = mk_entry("例甲", "instA", "Cls Nat", Reach::Out);
+        let e1_other_sig = mk_entry("例甲", "instA", "Cls Bool", Reach::Out);
+        let e_local = mk_entry("例乙", "instB", "Cls Nat", Reach::In);
+
+        table.register(e1);
+        table.register(e1_dup);
+        assert_eq!(table.len(), 1);
+
+        table.register(e1_other_sig);
+        assert_eq!(table.len(), 2);
+
+        let mut other = InstanceTable::new();
+        other.extend_exported(&[
+            mk_entry("例甲", "instA", "Cls Nat", Reach::Out),
+            mk_entry("例甲", "instA", "Cls Nat", Reach::Out),
+            e_local,
+        ]);
+        assert_eq!(other.len(), 1);
+    }
 }
