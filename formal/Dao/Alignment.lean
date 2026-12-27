@@ -80,6 +80,7 @@ import Dao.Alignment.Theory.AsyncStrategicCompat
 import Dao.Alignment.Theory.SustainedRevisionBoundary
 import Dao.Alignment.Theory.OpenCoupledEscrow
 import Dao.Alignment.Theory.MutualNourishment
+import Dao.Alignment.Theory.RevisionAffordabilityUnderDrift
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
