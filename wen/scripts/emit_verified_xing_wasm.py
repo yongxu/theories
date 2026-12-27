@@ -307,6 +307,7 @@ def build_manifest_dict(wasm_bytes: bytes, validation: dict[str, Any]) -> dict[s
         "module_name": "daoli_verified_xing",
         "lean_module": "Dao.Alignment.Runtime.XingWasmModule",
         "lean_export": "verifiedXingWasmBytes",
+        "dist_relpath": "wen/web/dist/daoli_verified_xing.wasm",
         "bytes": int(len(wasm_bytes)),
         "sha256": digest,
         "memory_pages": int(validation["memory_pages"]),

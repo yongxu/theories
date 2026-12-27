@@ -9,7 +9,7 @@
 ## 0. 表层边界与原生引擎接入（`.gwen` vs `.wenz`）
 
 1. **`.gwen` 为唯一主写作面（Authoring Surface）**：人类与代理编写的新《文》内容一律经 `daoli-wen-skin::classical::general` 编写为 `.gwen`（支持 `记法`、`句曰`、`定读`、`问读`、`推曰`、规则 A1 歧义拒收及 `Skin::Zh`/`Skin::En` 双版空库回读）。
-2. **`.wenz` 为冻结基础库兼规范交换/兼容 IR（Frozen Foundation Library & Canonical Interchange / Compatibility IR）**：`wen/wen-native/*.wenz`（`31` 个已准入单元）不仅承载编译导出产物、跨工具规范序列化与既有兼容语料，而且通过 `include_str!` 内嵌于 [`library.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/library.rs)（`NATIVE_LIBRARY`），作为 `.gwen` 篇中 `引` 语句的基础库底座（详见 §3.0）；**不再新增手工 `.wenz` 语料**。两者的共同底核仍是 `daoli-wen-ti` + `daoli-wen-li`（`Xing`）。
+2. **`.wenz` 为冻结基础库兼规范交换/兼容 IR（Frozen Foundation Library & Canonical Interchange / Compatibility IR）**：`wen/wen-native/*.wenz`（`31` 个已准入单元）不仅承载编译导出产物、跨工具规范序列化与既有兼容语料，而且通过 `include_str!` 内嵌于 [`library.rs`](../../../wen/crates/daoli-wen-gwen/src/library.rs)（`NATIVE_LIBRARY`），作为 `.gwen` 篇中 `引` 语句的基础库底座（详见 §3.0）；**不再新增手工 `.wenz` 语料**。两者的共同底核仍是 `daoli-wen-ti` + `daoli-wen-li`（`Xing`）。
 3. **`daoli-wen-m0` 动态心核接入**：`daoli-wen-m0` CLI（如 `explain` / `ask` / `evolve` / `read-bools` / `workspace`）同时支持 `--gwen`（主写作面入口，经 `GeneralSession` 编译后入库并保留双版面摘要）与 `--wenz`（规范交换 IR 兼容入口）。
 4. **`daoli-wen-native-wasm` Op 4 接入（`OP_DONG_ASK_RECHECK`）**：[`daoli-wen-native-wasm`](../../../wen/crates/daoli-wen-native-wasm/src/lib.rs) 的 Op 4（对应统一工作台 [`workbench.html`](../../../wen/web/workbench.html) 视图二「懂」）同时接受 **`gwen_source`**（主写作面输入）与兼容字段 `wenz_source`；两者均交由 `daoli-wen-dong` 执行 `telescope` / 可选 `shift::drop_entry`，并由 `WenLiLaw` 在 `Store::lin` 中对每条见证执行 `recheck` 复核（零 JS 伪造裁决）。
 
@@ -51,7 +51,7 @@
 - `省阶(e)`：推断 `type_of(e) : Sort u` 中的 `u`；
 - `省型阶(T)`：推断 `T : Sort u` 中的 `u`。
 
-### 2.3 绑定器与核心表层语法（[`parser/`](../../../wen/crates/daoli-wen-skin/src/classical/general/parser/mod.rs)）
+### 2.3 绑定器与核心表层语法（[`parser/`](../../../wen/crates/daoli-wen-gwen/src/parser/mod.rs)）
 
 - 全称/非依赖箭：`∀ (x : T), B` / `凡 (x : T), B` / `(x : T) → B` / `A → B`；
 - 存在：`∃ (x : T), P x` / `存在 (x : T), P x`（去糖为基础库 `(@ 有 省型阶(T)) T (λ (x : T) => P x)`）；
@@ -126,7 +126,7 @@
 - 与步证 `证以步：起 e0 = e1 由 pf1 ... 止`（单步亦显式加注 `: e0 = e1` 防伪右式）及等式重写/传输糖无缝协同：
   - **带显式上下文重写/传输**：`由 换 eq 于 ctx` / `由 逆换 eq 于 ctx`（要求 `ctx : A → B` 非依赖函数，编译为 `(@ 同映 u v)`，直接消除规则 A1 多红克斯歧义；非法上下文报 `E-GEN-REWRITE-TYPE`）与 `换 eq 于 P 得 pf` / `逆换 eq 于 P 得 pf`（要求 `P : A → 理境`，编译为 `(@ 同延 u)`）；
   - **序列重写/传输链**：`由 换 [r1, 逆 r2, r3 于 ctx, ...]`（编译为 `(@ 同传 u)` 链）与 `换 [r1, 逆 r2, ...] 得 pf`（编译为嵌套 `(@ 同延 u)`）；空列表与 `逆换 [...]` 报 `E-GEN-SYNTAX`，中间步出现 ≥2 处匹配或 ≥2 组实例化一律按规则 A1 报 `E-GEN-REWRITE-AMBIGUOUS`（零猜测），强制以 `于 <ctx>` 指定位置。
-- **零 TCB 策略 Tier 1 / Tier 2a（[`tactics.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/tactics.rs)，`#![no_std]` + `alloc`、`#![forbid(unsafe_code)]`、零浮点）**：直接展开为受 `WenLiLaw` 核验的内核项，无全局 `@[simp]` 库、无 `整`（`ring`）、无完整 tactic monad；各策略关键字受遮蔽保护（`由证`/`by` 仅在未被遮蔽且紧跟 `{` 时触发，步骤关键字仅作上下文关键字，不占用全局保留词）：
+- **零 TCB 策略 Tier 1 / Tier 2a（[`tactics.rs`](../../../wen/crates/daoli-wen-gwen/src/tactics.rs)，`#![no_std]` + `alloc`、`#![forbid(unsafe_code)]`、零浮点）**：直接展开为受 `WenLiLaw` 核验的内核项，无全局 `@[simp]` 库、无 `整`（`ring`）、无完整 tactic monad；各策略关键字受遮蔽保护（`由证`/`by` 仅在未被遮蔽且紧跟 `{` 时触发，步骤关键字仅作上下文关键字，不占用全局保留词）：
   - **`反` / `rfl`**：闭合定义等价的等式目标；
   - **`简证 [r1, 逆 r2, ...] [展]` / `simp`**：仅按显式有序列表重写（跳过含未解 `∀` 元的引理），`展`/`unfold` 单波展开非 `Hidden`/`Posited` 定义，内置精确项 + FNV 哈希环检测（`E-GEN-TACTIC-LOOP`）与 `MAX_SIMP_STEPS = 64` 及 `sem.exhausted()` 预算守卫（`E-GEN-TACTIC-LIMIT`）；
   - **`算证 [h1, ...]` / `omega`**：Tier 1 Peano 线性算术（`数零`/`数继`/`数加` 及常数倍，拒绝 `数减` 与非线性 `数乘`），经 AC 归一化 + 消去 + 闭合器生成真实 `(@ 同 ...)` 证明，并含 Tier 2a 有界 `i128` Fourier-Motzkin / Farkas 证明扩展（`MAX_FM_ROWS = 48`、`MAX_FM_VARS = 16`）；硬上限 `MAX_PEANO_CAP = 64`（同时约束 `sum(|coeff|) <= 64`、`|constant| <= 64` 及总 Peano 组合权重 `<= 64`，超限报 `E-GEN-TACTIC-LIMIT`）；`shift1` 统一共享 `sem.steps()` 预算；
@@ -163,7 +163,7 @@
 4. **词界歧义检查**：
    - 无空格多字汉字标识符若可被词表与记法符号切分为 ≥2 种且含记法切分，按规则 A1 报 `E-GEN-AMBIGUOUS`。
 
-### 4.1 承接上文：`设`、`改`、`例曰`（[`carry/`](../../../wen/crates/daoli-wen-skin/src/classical/general/carry/mod.rs)）
+### 4.1 承接上文：`设`、`改`、`例曰`（[`carry/`](../../../wen/crates/daoli-wen-gwen/src/carry/mod.rs)）
 
 篇首把地方、时候和前提说一次，后文默认说的都是它，不必每句重写。
 
@@ -279,16 +279,16 @@
 | **`.gwen` 主写作面 ↔ `.wenz` 规范交换 IR 边界、`daoli-wen-m0`（`--gwen`/`--wenz`）与 `daoli-wen-native-wasm` Op 4 `gwen_source`** | ✅ 已规范化（与 `gwen-wiring` 通道并行落地） | 见本文第 0 节；`workbench.html` 视图一「文」与视图二「懂」统一面向 `.gwen` |
 | Rust `daoli-wen-li` → `rustc`/LLVM TCB 精化、一般无穷域等价/反例判定与外部实证试次 | ⏳ 未实现 / 外部待验（开放） | `XingUnifiedMeta` 是单独的 Lean 模型，与 `daoli-wen-li` 的 Rust 源码之间没有精化证明，只有有限用例对照；`rustc`/LLVM TCB 也未覆盖；任意程序等价与反例综合在一般意义下不可判定；非线性 PDE Sobolev 弱解与外部试次 `L5`/`L10`/`L11` 仍敞开 |
 | `记法`（前/中/后缀）、`句曰`（mixfix + 绑定变量槽 `〔定 x〕`/`〔定 x : T〕`）、`定读`（DAG + 环拒收 + A1） | ✅ 已实现 | G1–G6 + `b2b_upgrades.rs` 回归测试 |
-| 承接上文（`设`、`改`、`例曰`），支持单篇与显式跨篇 `续篇 ... 承设 [源篇]`，按名字补全，两可就拒收 | ✅ 已实现 | 见 4.1；[`stated.rs`](../../../wen/crates/daoli-wen-skin/tests/stated.rs)（62 例）+ `b2b_upgrades.rs` |
+| 承接上文（`设`、`改`、`例曰`），支持单篇与显式跨篇 `续篇 ... 承设 [源篇]`，按名字补全，两可就拒收 | ✅ 已实现 | 见 4.1；[`stated.rs`](../../../wen/crates/daoli-wen-gwen/tests/stated.rs)（62 例）+ `b2b_upgrades.rs` |
 | `问读`（Catalan 枚举 + 内核等价类划分） | ✅ 已实现 | G3 五读回归测试 |
 | `回填核对`（一般参数抽象 + 偷步拒收） | ✅ 已实现 | G5 回归测试 |
 | `推曰`（零无证公设 + G6 闲置前提拒收 + 展开式审计） | ✅ 已实现 | G6D–H + Trial Stone 5 |
 | **传递 `Posited` 审计**（`推曰` + 展开式 + `PropositionallyEquivalent`） | ✅ 已实现 | 覆盖同篇与跨篇 `Store` DAG，见 Trial Stone 5 |
 | **`Sem` 等式/同余与重写糖**（变长 `同传`、多元 `同映`、`于 <ctx>` 上下文重写/传输、`换 [...]` 序列链） | ✅ 已实现 | 保留显式 `(@ ...)`、6 参回退、规则 A1 中间步歧义拒收与双版一致，见 `b2b_upgrades.rs` |
-| `引` 取用公共库（原有 `.wenz` 单元与 `.gwen` 公共篇） | ✅ 已实现 | 见 §3.0；[`library_import.rs`](../../../wen/crates/daoli-wen-skin/tests/library_import.rs) |
+| `引` 取用公共库（原有 `.wenz` 单元与 `.gwen` 公共篇） | ✅ 已实现 | 见 §3.0；[`library_import.rs`](../../../wen/crates/daoli-wen-gwen/tests/library_import.rs) |
 | `拆 ... 得` 可读解包糖（单构 0/1/2/3+ 字段、参数化非索引非递归、右嵌套二元积） | ✅ 已实现 | 依赖动机、多构造子、递归或带索引归纳类型仍显式拒收 `E-GEN-UNPACK`（须用显式 `析 … 归`） |
 | 确定性局部隐式参数 `{x : T}` / `{x}`（含构造子字段、局部高阶隐参、`@` 显式关闭与规则 A1 零猜测拒收） | ✅ 已实现 | `b2b_upgrades.rs` |
-| **作用域内典例解析 Tier B2**（`{{x : T}}` + `典例`/`inst_def`，有界无环链式合成 + 菱形 `def_eq_ground` 一致性、`MAX_INST_DEPTH=8`/`MAX_INST_NODES=64`/`MAX_INST_CANDIDATES=32`、`INSTANCES_V1` 条件哈希、`carry` 拒收、`引` 仅 `Reach::Out`） | ✅ 已实现（Tier B2 有界） | [`instances.rs`](../../../wen/crates/daoli-wen-gwen/src/classical/general/instances.rs) / `instances_b1.rs` / `instances_b2.rs`；无 `outParam`、无优先级排序，菱形 `Prop` 冲突报 `E-GEN-INST-AMBIGUOUS` 并显式提示 `WenLiLaw` 无定义级证明无关性 |
+| **作用域内典例解析 Tier B2**（`{{x : T}}` + `典例`/`inst_def`，有界无环链式合成 + 菱形 `def_eq_ground` 一致性、`MAX_INST_DEPTH=8`/`MAX_INST_NODES=64`/`MAX_INST_CANDIDATES=32`、`INSTANCES_V1` 条件哈希、`carry` 拒收、`引` 仅 `Reach::Out`） | ✅ 已实现（Tier B2 有界） | [`instances.rs`](../../../wen/crates/daoli-wen-gwen/src/instances.rs) / `instances_b1.rs` / `instances_b2.rs`；无 `outParam`、无优先级排序，菱形 `Prop` 冲突报 `E-GEN-INST-AMBIGUOUS` 并显式提示 `WenLiLaw` 无定义级证明无关性 |
 | **工程底座拆包、`WLZ1` 压缩、缓存、`wen-lsp` 与 P3-A `daoli_verified_xing.wasm`** | ✅ 已实现 | 拆出 `daoli-wen-gwen`（`WLZ1` 内嵌 `.wenz` 库 `270,318 B`，`daoli_wen_native_wasm.wasm` `2,420,407 B` / `-29.7%`）；线程局部 bootstrap 缓存、`wen_m0 check-gwen` SHA-256 磁盘缓存与零依赖 stdio LSP `wen-lsp`；纯 `理` 实战篇 [`workflow_lattice_spec.gwen`](../../../wen/examples/general/workflow_lattice_spec.gwen)；`Acc` 式带索引亚单例大消去与对称 `Lam/Lam` η 转换；第四核回执 `nanoda_fourth_kernel_receipt.json` 刷新为 `4/4` 当前（`20,511` 声明）；Lean 发射 P3-A [`daoli_verified_xing.wasm`](../../../wen/spec/verified_xing_wasm_manifest.json)（`5,858 B`，`20` 导出函数，零导入零浮点，3 路 `1,226` 用例 + `23` Rust 向量零失配，仅覆盖墙/阶/闭项/Sort-Pi 片段，全量 μCIC WASM 替换仍未构建） |
 | 双版 `Skin::Zh`/`Skin::En` 空库回读 `FaceId`/`RootId` 校验 | ✅ 已实现 | 每个 `VerifiedChapter` 封存即验 |
 | `GeneralBundle` + `surface_conventions_sha256` + G2 检测 + G7 四态 JSON | ✅ 已实现 | `bundle.rs` / `json.rs` |

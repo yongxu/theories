@@ -31,7 +31,7 @@
 ## 加一篇公共篇
 
 1. 在本目录写 `.gwen`，只用原有单元和排在它前面的公共篇。公共篇不立新的归纳类型（`立型`）。别的文章引它时，只取它立的字和律；它写的 `记法`、`句曰`、`推曰` 不随着带过去。
-2. 在 [`library.rs`](../crates/daoli-wen-skin/src/classical/general/library.rs) 的 `PUBLIC_CHAPTERS` 末尾加一行 `include_str!`。库文件是编进程序里的，加了、改了都要重新编译。
+2. 在 [`library.rs`](../crates/daoli-wen-gwen/src/library.rs) 的 `PUBLIC_CHAPTERS` 末尾加一行 `include_str!`。库文件是编进程序里的，加了、改了都要重新编译。
 3. 跑 `cargo test -p daoli-wen-skin --test library_import`。
 
 ## 改动会牵连到谁

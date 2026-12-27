@@ -3,6 +3,7 @@
   "module_name": "daoli_verified_xing",
   "lean_module": "Dao.Alignment.Runtime.XingWasmModule",
   "lean_export": "verifiedXingWasmBytes",
+  "dist_relpath": "wen/web/dist/daoli_verified_xing.wasm",
   "bytes": 5858,
   "sha256": "bc973ef86dd18a0389d73529760b6747ed69234d1cc5a2a27d0dc8af9a3d7e0c",
   "memory_pages": 1,
