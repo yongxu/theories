@@ -1203,7 +1203,7 @@
       "says": "一套东西失了一样，这一样还能再出现，恰好等于：剩下的此刻就造得出它。此刻造不出，以后也不会有。",
       "needs": "各样东西只互相帮忙：多了一样，能造的不会变少。造法不变。这套东西不造出自己以外的东西。只少了这一样。「能再出现」是说有一种走法会出现，不是一定会出现；回来的是同一种，不说是原来那一个。",
       "lean_anchors": [
-        "Dao.Core.Structure.SelfKeeping.atOnceOrNever"
+        "Dao.Core.SelfKeeping.SelfKeeping.atOnceOrNever"
       ],
       "dynamic_ids": [
         "D-CORE-032"
@@ -1218,8 +1218,8 @@
       "says": "东西会失，先后说不定。不管失到哪一步，整套都还能再齐，恰好等于：一定留得下的那一部分，能一步一步造出整套。",
       "needs": "种类有限，造法不变。各样东西只互相帮忙，多了一样，能造的不会变少。眼下在场又造得出的，这一步不会丢；造不出的，随时可能丢。「一定留得下的」指现有东西里最大的、能把自己全造出来的那一部分。「能再齐」是说有一种走法能到，不是一定会到。",
       "lean_anchors": [
-        "Dao.Core.Structure.SelfKeeping.surelyHealsIff",
-        "Dao.Core.Structure.SelfKeeping.whatSurelyRemains"
+        "Dao.Core.SelfKeeping.SelfKeeping.surelyHealsIff",
+        "Dao.Core.SelfKeeping.SelfKeeping.whatSurelyRemains"
       ],
       "dynamic_ids": [
         "D-CORE-032"
@@ -1233,7 +1233,7 @@
       "says": "有几样东西，不管造其中哪一样，都得先有这几样里的某一样。这几样一旦全失了，就再也不会有，别的东西再多也没用。",
       "needs": "能造出它们的每个做法，都要用掉或需要它们中的一样。它们全没了的时候，自然变化也不会让它们冒出来。只在写下的这些做法之内说；另有来路，就不在此列。这是充分条件，没有说反过来也对。只要还剩一样，它就什么也没说。",
       "lean_anchors": [
-        "Dao.Core.Structure.Upkeep.World.goneForGood"
+        "Dao.Core.SelfKeeping.Upkeep.World.goneForGood"
       ],
       "dynamic_ids": [
         "D-CORE-032"
@@ -1248,9 +1248,9 @@
       "says": "举一个例子：有一种东西专管读，比如一只耳朵、一个记忆细胞，它会用坏，要重做。靠存下的东西重做的，读的那个没了、存下的也空了，就再也不会有；只要还存着一份，下一步就能又有。靠外面供给重做的，读的那个和存下的都没了，只要供给还在，下一步也能又有。",
       "needs": "这是手写的一个小世界，不是一般的理。这里的「存」是存下来备用，不是说读的那个自己一直在。往存下的里添，要有供给，也要有一个在场的去读；从存下的重做，每次用掉一份；重做时不需要还有在场的读者。说「能又有」时，重做出来的至少要能用一步。「能」是说有一种走法做得到。回来的是新做的，不说是原来那一个，也不说以后一直会有。",
       "lean_anchors": [
-        "Dao.Core.Structure.Rebuilding.neverReturns",
-        "Dao.Core.Structure.Rebuilding.rebuiltFromStore",
-        "Dao.Core.Structure.Rebuilding.returns"
+        "Dao.Core.SelfKeeping.Rebuilding.neverReturns",
+        "Dao.Core.SelfKeeping.Rebuilding.rebuiltFromStore",
+        "Dao.Core.SelfKeeping.Rebuilding.returns"
       ],
       "dynamic_ids": [
         "D-CORE-032"
@@ -1264,8 +1264,8 @@
       "says": "会用坏的部件，如果某一类时时刻刻都有在场的，这一类就一定一次又一次被新做出来。能从某个起点起一直这样，恰好等于：有一组做法，补得上自己用掉的各样材料，要的帮手也由这组自己做出来，其中有做法做出这一类部件。",
       "needs": "部件和材料的种类有限，每种部件的寿命有上限。做出来的这一类至少能用一步，帮手要能撑过一步；有的做法可以不要帮手。帮手帮忙不损耗自己，有一个就够，一个能同时帮任意多个做法；一步里同一个做法可以做许多次。一组里同一个做法可以算几次。算补不补得上时，部件在寿命里带来的材料也算进去；外面来的东西，要写成不用材料或给得比用得多的做法，或写成部件带来的，并且假定它一直供得上。材料放着不会坏，多了不碍事。后一句说的是有一个起点能，不是眼前这个起点能，也不是一定会。这里的「生」是照已有的做法再做，不是头一次有。",
       "lean_anchors": [
-        "Dao.Core.Structure.Renewal.stayingIsRemaking",
-        "Dao.Core.Structure.Renewal.keepsOnIff"
+        "Dao.Core.SelfKeeping.Renewal.stayingIsRemaking",
+        "Dao.Core.SelfKeeping.Renewal.keepsOnIff"
       ],
       "dynamic_ids": [
         "D-CORE-032"

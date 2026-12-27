@@ -6610,8 +6610,8 @@
       "type": "tension_axis",
       "note": "失去的若当下一件也补不出，就不再回来。真回来了，途中必另有变故。",
       "lean_anchors": [
-        "Dao.Core.Structure.SelfKeeping.neverBack",
-        "Dao.Core.Structure.SelfKeeping.lateReturn"
+        "Dao.Core.SelfKeeping.SelfKeeping.neverBack",
+        "Dao.Core.SelfKeeping.SelfKeeping.lateReturn"
       ]
     },
     {
@@ -6800,7 +6800,7 @@
       "type": "causal_chain",
       "note": "一边从某时起不再有所造，另一边那类独自续不下去的事就不会一直做下去。",
       "lean_anchors": [
-        "Dao.Core.Structure.MutualMaking.cutOffStops"
+        "Dao.Core.SelfKeeping.MutualMaking.cutOffStops"
       ]
     },
     {
@@ -7463,7 +7463,7 @@
       "type": "causal_chain",
       "note": "每个部件只撑有限的轮数。又没有哪一组能自己续上，就总有撑不下去的一天。",
       "lean_anchors": [
-        "Dao.Core.Structure.Renewal.lastTurn"
+        "Dao.Core.SelfKeeping.Renewal.lastTurn"
       ]
     },
     {
@@ -7616,7 +7616,7 @@
       "type": "causal_chain",
       "note": "过一轮少一轮，到最后一轮就没了。",
       "lean_anchors": [
-        "Dao.Core.Structure.Renewal.older"
+        "Dao.Core.SelfKeeping.Renewal.older"
       ]
     },
     {
@@ -7694,7 +7694,7 @@
       "type": "near_synonym_diff",
       "note": "绝是断了路，灭是没了种。凡造它都先要有它，没了就回不来。",
       "lean_anchors": [
-        "Dao.Core.Structure.Upkeep.World.goneForGood"
+        "Dao.Core.SelfKeeping.Upkeep.World.goneForGood"
       ]
     },
     {

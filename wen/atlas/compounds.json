@@ -738,8 +738,8 @@
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Core.Structure.Rebuilding.returns",
-        "Dao.Core.Structure.Rebuilding.neverReturns"
+        "Dao.Core.SelfKeeping.Rebuilding.returns",
+        "Dao.Core.SelfKeeping.Rebuilding.neverReturns"
       ]
     },
     {
@@ -1111,7 +1111,7 @@
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Core.Structure.Upkeep.World.goneForGood"
+        "Dao.Core.SelfKeeping.Upkeep.World.goneForGood"
       ]
     },
     {
@@ -2507,7 +2507,7 @@
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Core.Structure.MutualMaking.eachMakesTheOther"
+        "Dao.Core.SelfKeeping.MutualMaking.eachMakesTheOther"
       ]
     },
     {
@@ -2788,7 +2788,7 @@
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Core.Structure.Rebuilding.supplyHorizon"
+        "Dao.Core.SelfKeeping.Rebuilding.supplyHorizon"
       ]
     },
     {
@@ -2830,7 +2830,7 @@
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Core.Structure.GoingOn.Doing.goesOnIff"
+        "Dao.Core.SelfKeeping.GoingOn.Doing.goesOnIff"
       ]
     },
     {
@@ -2920,8 +2920,8 @@
       ],
       "fit": "partial_facet",
       "lean_anchors": [
-        "Dao.Core.Structure.MutualMaking.needsOtherIff",
-        "Dao.Core.Structure.MutualMaking.cutOffStops"
+        "Dao.Core.SelfKeeping.MutualMaking.needsOtherIff",
+        "Dao.Core.SelfKeeping.MutualMaking.cutOffStops"
       ]
     },
     {

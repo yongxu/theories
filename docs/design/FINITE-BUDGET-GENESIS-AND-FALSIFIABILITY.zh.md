@@ -207,8 +207,8 @@
 
 - **机制假说**：真实生命并非一个把所有自由度汇进单一标量账本的全局优化池。细胞膜、组织隔室、突触局域微域、以及热力学上无法无损互换的不同能源/物质库存，让“在隔室 A 里腾出一点冗余能量”**不能**立刻无成本地搬运到隔室 B 里兑现成增殖优势。局部竞争触及不到的地方，中性中间体与未最优变体得以暂存。
 - **仓库形式锚点**：
-  - [`SelfKeeping.lean`](../../formal/Dao/Core/Structure/SelfKeeping.lean)（`outlineNotRestored` / `wornNotRestored` vs. `fireForgetsItsStart`）：仅靠互相帮忙守不住大小轮廓，局部耗尽与边界消耗才可能守住尺度。
-  - [`Upkeep.lean`](../../formal/Dao/Core/Structure/Upkeep.lean)（`drawsIn` / `drawsFromOutside` / `closedStops` / `goneForGood`）：样样有损耗的系统关起门来必停，且必须连周围与不可替代库存一起算。
+  - [`SelfKeeping.lean`](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)（`outlineNotRestored` / `wornNotRestored` vs. `fireForgetsItsStart`）：仅靠互相帮忙守不住大小轮廓，局部耗尽与边界消耗才可能守住尺度。
+  - [`Upkeep.lean`](../../formal/Dao/Core/SelfKeeping/Upkeep.lean)（`drawsIn` / `drawsFromOutside` / `closedStops` / `goneForGood`）：样样有损耗的系统关起门来必停，且必须连周围与不可替代库存一起算。
 - **精确代价**：维护膜、隔室边界与局部耗散需要持续投入能量与原料（`closedStops`）；隔室间协同变慢、局部闲置浪费不可避免。
 - **失效边界**：一旦全局运输/通信成本骤降、套利者打通隔室（结构上类似 `CS1` 把孤立生态位 `p_mix=0.05` 拉升至高混合 `p_mix=0.85`），物理庇护立即瓦解。
 - **竞争解释（笨基线）**：无任何“战略远见”的扩散阻力与有限混合速率。

@@ -6610,7 +6610,7 @@
       "fit": "partial_facet",
       "note": "有限几件事若每件都一再有人做，则任意晚处总有一轮把它们全做到，而且走完不比开头少。前提是历史无尽，且一路下去总有后来的状态不少于先前某个。",
       "lean_anchors": [
-        "Dao.Core.Structure.GoingOn.Doing.lateRound"
+        "Dao.Core.SelfKeeping.GoingOn.Doing.lateRound"
       ]
     },
     {
@@ -6691,7 +6691,7 @@
       "fit": "partial_facet",
       "note": "算上取用之后仍有净增，或做出能留到下一轮的部件，才算造。自己取了又还的不算。",
       "lean_anchors": [
-        "Dao.Core.Structure.MutualMaking.Makes"
+        "Dao.Core.SelfKeeping.MutualMaking.Makes"
       ]
     },
     {
@@ -6700,7 +6700,7 @@
       "fit": "partial_facet",
       "note": "失去的那些，若凭剩下的当下一件也做不出，就再也不会回来。前提是多一样只会有帮助，原来那一套又做不出自己以外的东西。",
       "lean_anchors": [
-        "Dao.Core.Structure.SelfKeeping.neverBack"
+        "Dao.Core.SelfKeeping.SelfKeeping.neverBack"
       ]
     },
     {
@@ -6718,7 +6718,7 @@
       "fit": "partial_facet",
       "note": "一类事若靠自己这一边续不下去，另一边又不再供给，它就不会一直做下去。",
       "lean_anchors": [
-        "Dao.Core.Structure.MutualMaking.cutOffStops"
+        "Dao.Core.SelfKeeping.MutualMaking.cutOffStops"
       ]
     },
     {
@@ -6819,7 +6819,7 @@
       "fit": "partial_facet",
       "note": "前提是原来那一套做不出自己以外的东西。拿走一件，剩下的当时做不出它，后来它却又在了：要么途中做出了一样原来既没有也做不出的东西，要么重新做出它的那一刻，剩下的里头又少了别的。",
       "lean_anchors": [
-        "Dao.Core.Structure.SelfKeeping.lateReturn"
+        "Dao.Core.SelfKeeping.SelfKeeping.lateReturn"
       ]
     },
     {
@@ -6846,7 +6846,7 @@
       "fit": "partial_facet",
       "note": "一类东西，凡造它的做法都先要有它才行，损耗也不会凭空生出它，那么一旦没了，就再不会有，别的再多也不行。",
       "lean_anchors": [
-        "Dao.Core.Structure.Upkeep.World.goneForGood"
+        "Dao.Core.SelfKeeping.Upkeep.World.goneForGood"
       ]
     },
     {
@@ -6855,7 +6855,7 @@
       "fit": "partial_facet",
       "note": "若每样活动都要取用些什么，又没有哪一组能自己续上自己、同时造出这种部件，那么从眼下算起，不管怎么安排，这种部件连着在场的轮数总有个上限。只说撑不下去，不说死是什么。",
       "lean_anchors": [
-        "Dao.Core.Structure.Renewal.lastTurn"
+        "Dao.Core.SelfKeeping.Renewal.lastTurn"
       ]
     },
     {
@@ -6864,7 +6864,7 @@
       "fit": "partial_facet",
       "note": "每种部件能撑几轮，是模型里事先给定的数。寿在这里是前提，不是推出来的。",
       "lean_anchors": [
-        "Dao.Core.Structure.Renewal.Make"
+        "Dao.Core.SelfKeeping.Renewal.Make"
       ]
     },
     {
@@ -6873,7 +6873,7 @@
       "fit": "partial_facet",
       "note": "过一轮，每个部件剩下的轮数少一，到了最后一轮的就没了。只有年岁，没有越老越弱。",
       "lean_anchors": [
-        "Dao.Core.Structure.Renewal.older"
+        "Dao.Core.SelfKeeping.Renewal.older"
       ]
     },
     {
@@ -6882,7 +6882,7 @@
       "fit": "partial_facet",
       "note": "若每样活动都要耗掉一点分量，损耗又不会添回分量，那么一路的花费全由开头的那点分量来付。",
       "lean_anchors": [
-        "Dao.Core.Structure.Upkeep.World.closedRunsDown"
+        "Dao.Core.SelfKeeping.Upkeep.World.closedRunsDown"
       ]
     },
     {
@@ -6891,7 +6891,7 @@
       "fit": "partial_facet",
       "note": "若每样活动都让某种分量净减，损耗也不添回，那就没有哪件事能一直做下去。这是没有来源可续，不是一时缺钱。",
       "lean_anchors": [
-        "Dao.Core.Structure.Upkeep.World.closedStops"
+        "Dao.Core.SelfKeeping.Upkeep.World.closedStops"
       ]
     },
     {
@@ -6900,7 +6900,7 @@
       "fit": "partial_facet",
       "note": "有限的分量，损耗不会添回，若一再被取用，就一再有活动给回它，给的不少于这个活动自己取走的。只把自己取的放回去也算，没说一定来自外面。",
       "lean_anchors": [
-        "Dao.Core.Structure.Upkeep.World.drawsIn"
+        "Dao.Core.SelfKeeping.Upkeep.World.drawsIn"
       ]
     },
     {
@@ -6909,7 +6909,7 @@
       "fit": "partial_facet",
       "note": "从某个开头起，某种活动能一再做下去，恰当有一组活动能自己续上自己，里面就有它。",
       "lean_anchors": [
-        "Dao.Core.Structure.Renewal.goesOnIffRenews"
+        "Dao.Core.SelfKeeping.Renewal.goesOnIffRenews"
       ]
     },
     {
@@ -6918,7 +6918,7 @@
       "fit": "partial_facet",
       "note": "某种部件若时时都在，就一定一再被重新造出来。每个部件只撑有限的轮数，是前提。",
       "lean_anchors": [
-        "Dao.Core.Structure.Renewal.stayingIsRemaking"
+        "Dao.Core.SelfKeeping.Renewal.stayingIsRemaking"
       ]
     },
     {
@@ -6927,7 +6927,7 @@
       "fit": "partial_facet",
       "note": "每一样的所需，都不多于手里所有。一样不够就是不够，不能拿别样来抵。",
       "lean_anchors": [
-        "Dao.Core.Structure.Upkeep.Le"
+        "Dao.Core.SelfKeeping.Upkeep.Le"
       ]
     },
     {

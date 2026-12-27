@@ -44,9 +44,9 @@ Ren 在 2026-12-23 问：
 
 Ren 的话在较弱的意思上成立，而且能说得很具体。
 
-**要有两种事先备好的反应。** 一位只能在两种反应里挑一个。一位够用，当且仅当有两种反应合起来应付得了所有情形（[`oneBitSufficientIffTwoCover`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L265)）。若听者原来分不清一组互相冲突的情形，添一位便分清了，那么两种信号下的反应必不相同（[`oneBitShiftsComplexityToDecoder`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L315)）。三种情形若两两没有共同可用的反应，一位怎么编都不够（[`oneBitFailsThreeConflictClique`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L360)）。
+**要有两种事先备好的反应。** 一位只能在两种反应里挑一个。一位够用，当且仅当有两种反应合起来应付得了所有情形（[`oneBitSufficientIffTwoCover`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L265)）。若听者原来分不清一组互相冲突的情形，添一位便分清了，那么两种信号下的反应必不相同（[`oneBitShiftsComplexityToDecoder`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L315)）。三种情形若两两没有共同可用的反应，一位怎么编都不够（[`oneBitFailsThreeConflictClique`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L360)）。
 
-**知不知道自己处在哪种处境，差得很远。** 有 $m$ 种处境，每种各有自己的两个动作，互不相同。听者若知道处境，一位总是够的。若不知道，就要 $2m$ 个不同的信号（[`disjointPairs`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L587)）。
+**知不知道自己处在哪种处境，差得很远。** 有 $m$ 种处境，每种各有自己的两个动作，互不相同。听者若知道处境，一位总是够的。若不知道，就要 $2m$ 个不同的信号（[`disjointPairs`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L587)）。
 
 **缺的可以算出来。** 设听者手里的东西只来自对处境的了解，与眼前这件事没有别的牵连，要猜的事又只由眼前这件事决定，那么
 
@@ -54,7 +54,7 @@ Ren 的话在较弱的意思上成立，而且能说得很具体。
 
 （[`embeddedBound`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L894)）。举个数：事情本来有 10 比特的不确定，消息只有一位，又要几乎不出错，听者手里关于处境的信息就至少约有 9 比特（9 减去剩下的那点损失）。事情本来的不确定若不超过一位，这条就不要求他事先知道什么。这是必要条件，不是充分条件。它也不说这个听者有多大、多复杂。
 
-**听者再复杂，也有替不了的时候。** 有 64 件互不相干的是非，事后才问其中一件。发信的人不知道会问哪件，听者就算有无限的算力，也得收到 64 位（[`queryCapacityIff`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1311)）。发信的人若知道要问哪件，一位就够（[`pickOneBit`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L538)），这时挑选的工作挪到了发信的一边。谁知道处境，比谁更复杂要紧。
+**听者再复杂，也有替不了的时候。** 有 64 件互不相干的是非，事后才问其中一件。发信的人不知道会问哪件，听者就算有无限的算力，也得收到 64 位（[`queryCapacityIff`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L1311)）。发信的人若知道要问哪件，一位就够（[`pickOneBit`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L538)），这时挑选的工作挪到了发信的一边。谁知道处境，比谁更复杂要紧。
 
 由此有两处要留意。
 
@@ -65,7 +65,7 @@ Ren 的话在较弱的意思上成立，而且能说得很具体。
 
 **强度没有研究。**
 
-**时刻也能带消息。** 双方有共同的时钟，一个脉冲落在 $T$ 个时段中的哪一个，就能分出 $T$ 种消息（[`onePulseManySlots`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L820)）。所以数「一位」之前，得先说明时间算不算。没有共同时钟，这条用不上。
+**时刻也能带消息。** 双方有共同的时钟，一个脉冲落在 $T$ 个时段中的哪一个，就能分出 $T$ 种消息（[`onePulseManySlots`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L820)）。所以数「一位」之前，得先说明时间算不算。没有共同时钟，这条用不上。
 
 **一类分成两类，什么时候划算。** 沿着一条已经存在的轴，从中间对称地分成两个等重的点，当且仅当 $2\beta\operatorname{Var}>1$ 时，「误差加上分辨的代价」能变小（[`splitPaysIff`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L392)）。$\operatorname{Var}$ 是这条轴上本来的差异，$\beta$ 是分辨得更细有多值钱。它只管等重、居中的分法。不等重时，门槛以下也可能划算：某件事只有百分之一的机会发生，$\beta=10$，$2\beta\operatorname{Var}\approx0.2$，给它单留一个小类仍比不分好。
 
@@ -205,25 +205,25 @@ Ren 在 2026-12-24 说：
 
 **一、头一次要什么？** 不能一概而论。有的只要等。有一个实验，起头没有放成品，原料自己慢慢反应出一点，成品多了聚成小团，又使自己造得更快。一直加燃料，它就一直在，燃料停了就耗尽（[Morrow 等 2019](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6397266/)，读的是工具的摘述）。不过分子和反应都是化学家挑好的，这说明不了自然界里头一次怎样发生。别的起头也想得到：碰上一次少见的偶然，受到一次够大的推动，或者靠一种后来已经没有了的条件。这几样是推想，这里没有找例子。
 
-有一处可以证明。这里说的「整体」，是一组东西，靠周围本来就有的和彼此，能把自己的每一样都再造出来。「最小」是说里头再也分不出更小的一组，也能这样撑住自己。还设各部分只会互相帮忙，多了从不碍事。若造每一样东西，除了周围本来就有的，最多只靠另一个部分，那么有了其中随便哪一个部分，只要造出来的暂时不丢，其余的就都造得出来（[`onePartStarts`](../../formal/Dao/Core/Structure/SelfKeeping.lean)）。反过来，若造什么都得先凑够几样，差一样就什么也起不来，这几乎只是把规则重说一遍，放在这里作对照（[`togetherOrNothing`](../../formal/Dao/Core/Structure/SelfKeeping.lean)）。那头一个部分，或者头一次凑齐的那几样，从哪里来，这里没有答到。
+有一处可以证明。这里说的「整体」，是一组东西，靠周围本来就有的和彼此，能把自己的每一样都再造出来。「最小」是说里头再也分不出更小的一组，也能这样撑住自己。还设各部分只会互相帮忙，多了从不碍事。若造每一样东西，除了周围本来就有的，最多只靠另一个部分，那么有了其中随便哪一个部分，只要造出来的暂时不丢，其余的就都造得出来（[`onePartStarts`](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)）。反过来，若造什么都得先凑够几样，差一样就什么也起不来，这几乎只是把规则重说一遍，放在这里作对照（[`togetherOrNothing`](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)）。那头一个部分，或者头一次凑齐的那几样，从哪里来，这里没有答到。
 
-这样最小的整体也脆。若东西的种类有限，各部分又只会互相帮忙，那么周围本来没有的部分里，丢了任何一个，接下去都有一种丢法使它全部散掉（[`smallestIsFragile`](../../formal/Dao/Core/Structure/SelfKeeping.lean)）。还要留意，这里只记有哪几种东西，分不清一个细胞和两个同样的细胞，所以还说不上是「一个」。
+这样最小的整体也脆。若东西的种类有限，各部分又只会互相帮忙，那么周围本来没有的部分里，丢了任何一个，接下去都有一种丢法使它全部散掉（[`smallestIsFragile`](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)）。还要留意，这里只记有哪几种东西，分不清一个细胞和两个同样的细胞，所以还说不上是「一个」。
 
 **二、它的大小由谁定？** 可以是地方定的，比如灯芯和岩缝。可以是材料定的，分子之间的力就能定下一团多大。还可以是它自己的作用绕回来定的：火把身后的草烧光了，所以火带总是薄薄的一道。这只定住了火带的厚薄，火线拉多长不归它管。
 
-第三种不是总能做到。设处处一样，各部分又只会互相帮忙，多了从不碍事。取一个有限的、能一直留着的样子，停着、走动或一闪一闪都算。把它和错开一点的自己叠在一起，这叫撑宽。只留两者共有的，这叫磨窄。撑宽以后，它再也缩不回一个原样里，磨窄以后，再也长不出完整的一个（[`outlineNotRestored`、`wornNotRestored`](../../formal/Dao/Core/Structure/SelfKeeping.lean)）。这说的是整个样子错开一点，不是随便多一个或少一个部分：丢了一个部分，哪怕在边上，有时也补得回来。它可以一直留着，但它有多宽，没有什么替它守着。
+第三种不是总能做到。设处处一样，各部分又只会互相帮忙，多了从不碍事。取一个有限的、能一直留着的样子，停着、走动或一闪一闪都算。把它和错开一点的自己叠在一起，这叫撑宽。只留两者共有的，这叫磨窄。撑宽以后，它再也缩不回一个原样里，磨窄以后，再也长不出完整的一个（[`outlineNotRestored`、`wornNotRestored`](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)）。这说的是整个样子错开一点，不是随便多一个或少一个部分：丢了一个部分，哪怕在边上，有时也补得回来。它可以一直留着，但它有多宽，没有什么替它守着。
 
 这条限制比「只会帮忙」还宽一些。两样东西互相压制，也可以把「甲多、乙少」算作多，结论照样成立。这时撑宽和磨窄的意思也要跟着变：撑宽是甲取两份里有的，乙只留两份共有的，磨窄反过来。
 
-要消耗东西时，这条限制就可能不成立。设想一排草。一处有草，而它自己或左边正烧着，下一步这里就烧。烧着的地方，草下一步就没了，再过一步才长回来。这样，不论起头连着烧的那一段有多长，三步以后都变成同样窄的一道火往右走。把它照上面的办法撑宽或磨窄一处，两步以后也回到原样（[`fireForgetsItsStart`](../../formal/Dao/Core/Structure/SelfKeeping.lean)）。没有哪条规则直接写着它该多宽。不过前面总有新的草，火只往右烧，都是我们写进去的。
+要消耗东西时，这条限制就可能不成立。设想一排草。一处有草，而它自己或左边正烧着，下一步这里就烧。烧着的地方，草下一步就没了，再过一步才长回来。这样，不论起头连着烧的那一段有多长，三步以后都变成同样窄的一道火往右走。把它照上面的办法撑宽或磨窄一处，两步以后也回到原样（[`fireForgetsItsStart`](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)）。没有哪条规则直接写着它该多宽。不过前面总有新的草，火只往右烧，都是我们写进去的。
 
 **在小模型里，这样的规则多吗？** 我们把一族很简单的规则[全部试过，预测写在前面](../../empirical/synthetic/self-keeping-census-v1/RESULTS.zh.md)：一条线上，每处只有「有」或「没有」，下一步怎样只看左、中、右三处和这里有没有食物。部分会耗掉食物、又因此受牵制的规则有 903 条，能守住自己大小的只有 14 条，我们原先估计有 20 到 200 条。这 14 条得到的都像野火那样会走，没有一个停在原地。起头要的倒不多：食物处处都有时，8 条用一个部分就够，6 条要两个相邻的部分。这一处改过。原先写有 6 条还要旁边正好缺一块食物，是因为清点只认整条线最后只剩那一个样子，没有认出和别的分开、自己成形的那一团（[更正](../../empirical/synthetic/self-keeping-census-v1/RESULTS.zh.md#correction-1224)）。所以消耗可以使一样东西守住自己的大小，但在这里很少见。八条预测落空了四条。清点里起头只试了相邻四处以内的差别，事后放宽到六处，数目没有变，守不守得住，也只拿错开一处的撑宽和磨窄来试。所以这只是这一族规则里、这样试出来的数目，不说明自然界里常不常见。
 
-**三、丢了的部分怎样回来？** 取一个不会再造出自己以外的东西的整体，从里面拿走一个部分。各部分只会互相帮忙时，要么剩下的马上就能把它造出来，要么它永远不会回来（[`atOnceOrNever`](../../formal/Dao/Core/Structure/SelfKeeping.lean)）。能马上造出来的，在完好的时候本来就一直在造（[`alreadyAtWork`](../../formal/Dao/Core/Structure/SelfKeeping.lean)）。所以那里有修补，却没有什么是因为坏了才做的。
+**三、丢了的部分怎样回来？** 取一个不会再造出自己以外的东西的整体，从里面拿走一个部分。各部分只会互相帮忙时，要么剩下的马上就能把它造出来，要么它永远不会回来（[`atOnceOrNever`](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)）。能马上造出来的，在完好的时候本来就一直在造（[`alreadyAtWork`](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)）。所以那里有修补，却没有什么是因为坏了才做的。
 
-若不限定只会互相帮忙，一样东西在场也可以使另一样造不出来，情形就不同了。这时一个部分若不能马上造出来，后来却回来了，中间必有一步是完好时没有的：或者造出了一样完好时没有也不会造的东西，或者又丢了别的，它才造得出来（[`lateReturn`](../../formal/Dao/Core/Structure/SelfKeeping.lean)）。
+若不限定只会互相帮忙，一样东西在场也可以使另一样造不出来，情形就不同了。这时一个部分若不能马上造出来，后来却回来了，中间必有一步是完好时没有的：或者造出了一样完好时没有也不会造的东西，或者又丢了别的，它才造得出来（[`lateReturn`](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)）。
 
-这样的回来，规则里得有什么才做得到？先设完好的样子放着不会变，拿走的只有这一个部分，拿走时剩下的造不出它，后来它又在了。那么规则里必定本来就有一条路，从丢掉的部分出发，经过别的部分，再绕回它自己。把沿路每一步是同向还是反向连起来算，绕完一圈是反的（[`lossComesRound`](../../formal/Dao/Core/Structure/ComingBack.lean)）。水箱是个平常的例子：水少了，浮子落下，阀门打开，水又多起来。水和浮子同向，浮子和阀门反向，阀门和水同向，一圈就是反的。若起头时别处也和完好时不同，或者完好的样子里本来就有别处放着会变，就还有第二种来路，是从那里通过来的（[`twoWaysBack`](../../formal/Dao/Core/Structure/ComingBack.lean)）。
+这样的回来，规则里得有什么才做得到？先设完好的样子放着不会变，拿走的只有这一个部分，拿走时剩下的造不出它，后来它又在了。那么规则里必定本来就有一条路，从丢掉的部分出发，经过别的部分，再绕回它自己。把沿路每一步是同向还是反向连起来算，绕完一圈是反的（[`lossComesRound`](../../formal/Dao/Core/SelfKeeping/ComingBack.lean)）。水箱是个平常的例子：水少了，浮子落下，阀门打开，水又多起来。水和浮子同向，浮子和阀门反向，阀门和水同向，一圈就是反的。若起头时别处也和完好时不同，或者完好的样子里本来就有别处放着会变，就还有第二种来路，是从那里通过来的（[`twoWaysBack`](../../formal/Dao/Core/SelfKeeping/ComingBack.lean)）。
 
 所以看见一样东西丢了又回来，先要问丢的那一刻，剩下的造不造得出它。造得出，就不必另找来路，哪怕它回来得晚。造不出，这两种来路都得想到。
 
@@ -231,23 +231,23 @@ Ren 在 2026-12-24 说：
 
 回来也不等于修好了。把「在」和「不在」对调，定理照样成立：大家本来都不作声，有人开了口，过后被压了下去，走的也可以是同样的一条路。对原来的安静来说是回来了，对开口的人却不是修好。
 
-一个很小的例子只有三样：底子在而部分不在时，会多出第三样。第三样能造出那个部分。部分回来，第三样就不再造。不论先后怎样错开，走到哪一步都还有路回到完好的样子（[`mendsInAnyOrder`](../../formal/Dao/Core/Structure/SelfKeeping.lean)）。这是说回得来，没有说到哪一步一定回来（见下面第四问）。这第三样，是因为缺了什么才出现的。程序里给它起名 `alarm`，证明却没有用到这个名字的意思，只用到谁造谁。
+一个很小的例子只有三样：底子在而部分不在时，会多出第三样。第三样能造出那个部分。部分回来，第三样就不再造。不论先后怎样错开，走到哪一步都还有路回到完好的样子（[`mendsInAnyOrder`](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)）。这是说回得来，没有说到哪一步一定回来（见下面第四问）。这第三样，是因为缺了什么才出现的。程序里给它起名 `alarm`，证明却没有用到这个名字的意思，只用到谁造谁。
 
-可是有它也未必修得好。去掉从它到那个部分的路，它照样出现，部分却再也不回来（[`alarmAlone`](../../formal/Dao/Core/Structure/SelfKeeping.lean)）。**坏了会有反应，和反应修得好，是两件事。**
+可是有它也未必修得好。去掉从它到那个部分的路，它照样出现，部分却再也不回来（[`alarmAlone`](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)）。**坏了会有反应，和反应修得好，是两件事。**
 
 **四、一定回来吗？回来以后还是原样吗？** 上面说的是有路回来。要说「一定」，得先讲明先后：每个部分都一再轮到，次序和快慢随便。轮到时，造得出的就在，造不出的就没有了。这一条也是我们写进去的。
 
-再限定一类规则。先不看丢掉的那个部分。别处和原样越不同，只会使别处接着越不同，也只会使那个部分回来以后越容易再丢，不会反过来。丢掉的那个部分不受这条管：它在不在，可以随意影响别处；它丢了以后补不补得回，也可以随别处任意地变。在这一类规则里，丢了一个部分以后，要不论先后怎样排都完全回到原样，恰好要三条都成立（[`goesBackEntirelyIff`](../../formal/Dao/Core/Structure/ComingBack.lean)）：
+再限定一类规则。先不看丢掉的那个部分。别处和原样越不同，只会使别处接着越不同，也只会使那个部分回来以后越容易再丢，不会反过来。丢掉的那个部分不受这条管：它在不在，可以随意影响别处；它丢了以后补不补得回，也可以随别处任意地变。在这一类规则里，丢了一个部分以后，要不论先后怎样排都完全回到原样，恰好要三条都成立（[`goesBackEntirelyIff`](../../formal/Dao/Core/SelfKeeping/ComingBack.lean)）：
 
 - 丢失引出的变化全部展开以后，补得回它；
 - 它补回以后，已经引出的变化，连同由此还能再引出的，都不会又把它弄丢；
 - 它补回以后，前面说的这一切变化里，没有哪一群能自己撑着不退，只有一样也算一群。
 
-若只有第三条不成立，它照样一定回来，并且留得住，别处却可能留下些什么。把这一切变化里能自己撑住的全合起来，就是最大的一群。留下的都在它里面，而且确有一种先后，会让它整个留下，就停在那里（[`whatIsLeft`](../../formal/Dao/Core/Structure/ComingBack.lean)）。**所以丢掉的部分可以一定回来、也留得住，整个样子却没有回到原来。**
+若只有第三条不成立，它照样一定回来，并且留得住，别处却可能留下些什么。把这一切变化里能自己撑住的全合起来，就是最大的一群。留下的都在它里面，而且确有一种先后，会让它整个留下，就停在那里（[`whatIsLeft`](../../formal/Dao/Core/SelfKeeping/ComingBack.lean)）。**所以丢掉的部分可以一定回来、也留得住，整个样子却没有回到原来。**
 
-留下的靠什么撑着？从最大那一群里的任何一处变化往回追，都追得到两样之一。一样是绕得回来的一圈：圈上每一处都在这一群里，每一步都是在某种情形下，单单前一处变了，后一处就跟着变。另一样是这样的一处，别处什么都没变，它也会变（[`heldByRound`](../../formal/Dao/Core/Structure/ComingBack.lean)）。这一圈绕完是同向的，和前面让部分回来的那条反向的路不是一种。所以若那个部分在、别处都是原样时，别处放着不会变，而上面说的这一切变化里，连同那个部分补回以后才引出的，又找不到这样同向的一圈，第三条就一定成立（[`nothingLeft`](../../formal/Dao/Core/Structure/ComingBack.lean)）。这可以先查，不必先知道会留下什么。反过来不行：有这样一圈，未必有哪一群真靠它撑着。
+留下的靠什么撑着？从最大那一群里的任何一处变化往回追，都追得到两样之一。一样是绕得回来的一圈：圈上每一处都在这一群里，每一步都是在某种情形下，单单前一处变了，后一处就跟着变。另一样是这样的一处，别处什么都没变，它也会变（[`heldByRound`](../../formal/Dao/Core/SelfKeeping/ComingBack.lean)）。这一圈绕完是同向的，和前面让部分回来的那条反向的路不是一种。所以若那个部分在、别处都是原样时，别处放着不会变，而上面说的这一切变化里，连同那个部分补回以后才引出的，又找不到这样同向的一圈，第三条就一定成立（[`nothingLeft`](../../formal/Dao/Core/SelfKeeping/ComingBack.lean)）。这可以先查，不必先知道会留下什么。反过来不行：有这样一圈，未必有哪一群真靠它撑着。
 
-留下来的是帮手还是麻烦，要看下一次。有两个手写的小例子，头一次丢了那个部分，两边都不能马上补，后来又都一定补得回。一个可以留下帮手，下一次再丢，当场就补得上。另一个要看先后：有时什么也不留，有时留下两样互相撑着，恰好挡住了补它的路。真停在后一种，下一次再丢，就再也补不回来（[`nextTimeEither`](../../formal/Dao/Core/Structure/ComingBack.lean)）。只看头一次它回来了，分不出这些。
+留下来的是帮手还是麻烦，要看下一次。有两个手写的小例子，头一次丢了那个部分，两边都不能马上补，后来又都一定补得回。一个可以留下帮手，下一次再丢，当场就补得上。另一个要看先后：有时什么也不留，有时留下两样互相撑着，恰好挡住了补它的路。真停在后一种，下一次再丢，就再也补不回来（[`nextTimeEither`](../../formal/Dao/Core/SelfKeeping/ComingBack.lean)）。只看头一次它回来了，分不出这些。
 
 这不能叫学会了什么。谁能造谁，谁能留住自己，起头就写在规则里，从头到尾没有变，变的只是停在哪里。这一类规则也窄。上面那个只有三样的例子，要先把底子当成不变的，才在这一类里。那时三条都成立，照定理手算，它一定完全回到原样。若原样自己放着就会变，留下的也未必是这次丢失引出的。
 
@@ -330,13 +330,13 @@ Ren 在 2026-12-24 说：
 
 部件和存量的种类都只有有限几种。哪些算「它」，哪些算「周围」，事后再划，划在哪里都行。
 
-**什么时候能一直续下去？** 有没有一种起头的样子，从那里能一直续下去，恰好看找不找得到这样一组行动：每种做上几次，合起来做完一遍，用掉的每种存量都补得回来，造出的部件日后带来的也算在内；凡是要部件撑着的行动，撑它的那种部件也由这一组造出来，而且不止在一轮（[`goesOnIffRenews`](../../formal/Dao/Core/Structure/Renewal.lean)）。找得到，只说明有这样的起头，不说明眼前这一个就能续。下面的草地上若只剩花和蜜，一只蜂也没有，这样一组照样写得出来，却一步也做不了。
+**什么时候能一直续下去？** 有没有一种起头的样子，从那里能一直续下去，恰好看找不找得到这样一组行动：每种做上几次，合起来做完一遍，用掉的每种存量都补得回来，造出的部件日后带来的也算在内；凡是要部件撑着的行动，撑它的那种部件也由这一组造出来，而且不止在一轮（[`goesOnIffRenews`](../../formal/Dao/Core/SelfKeeping/Renewal.lean)）。找得到，只说明有这样的起头，不说明眼前这一个就能续。下面的草地上若只剩花和蜜，一只蜂也没有，这样一组照样写得出来，却一步也做不了。
 
-同样，有没有一种起头能使某种部件时时都在，恰好看有没有这样一组行动会造它（[`keepsOnIff`](../../formal/Dao/Core/Structure/Renewal.lean)）。部件会老，所以要时时都在，就得一再重新造出来：部件最长能在几轮，每连着这么多轮里就至少造一次（[`stayingIsRemakingWithin`](../../formal/Dao/Core/Structure/Renewal.lean)）。留下来的不是哪一个部件，是这样造下去。撑着行动的部件也可以往回问：它是哪一次行动造的，那一次又靠哪个部件撑着。若行动的种类有限，做得够久以后，从哪一次行动问起，都有一条这样的路，步数不超过行动的种数，要么走到一种不用部件撑着的行动，要么两次碰到同一种行动，也可能就是一种行动撑着自己（[`helpedInCircle`](../../formal/Dao/Core/Structure/Renewal.lean)）。头一批部件从哪里来，这里仍是给定的。
+同样，有没有一种起头能使某种部件时时都在，恰好看有没有这样一组行动会造它（[`keepsOnIff`](../../formal/Dao/Core/SelfKeeping/Renewal.lean)）。部件会老，所以要时时都在，就得一再重新造出来：部件最长能在几轮，每连着这么多轮里就至少造一次（[`stayingIsRemakingWithin`](../../formal/Dao/Core/SelfKeeping/Renewal.lean)）。留下来的不是哪一个部件，是这样造下去。撑着行动的部件也可以往回问：它是哪一次行动造的，那一次又靠哪个部件撑着。若行动的种类有限，做得够久以后，从哪一次行动问起，都有一条这样的路，步数不超过行动的种数，要么走到一种不用部件撑着的行动，要么两次碰到同一种行动，也可能就是一种行动撑着自己（[`helpedInCircle`](../../formal/Dao/Core/SelfKeeping/Renewal.lean)）。头一批部件从哪里来，这里仍是给定的。
 
-若行动的种类有限，每种都要用掉些什么，又找不到一组能续下去、又会造某种部件的行动，那么不论从什么样子起头，都有一个随起头而定的限度，这种部件从那一刻起接连在的轮数越不过它，怎样安排都一样（[`lastTurn`](../../formal/Dao/Core/Structure/Renewal.lean)）。后来才造出来的，或者断了又造出来的，这个数管不到，只是不会一再造个没完。外面来的供应若写成什么都不用的行动，就不合「每种都要用掉些什么」这一条。
+若行动的种类有限，每种都要用掉些什么，又找不到一组能续下去、又会造某种部件的行动，那么不论从什么样子起头，都有一个随起头而定的限度，这种部件从那一刻起接连在的轮数越不过它，怎样安排都一样（[`lastTurn`](../../formal/Dao/Core/SelfKeeping/Renewal.lean)）。后来才造出来的，或者断了又造出来的，这个数管不到，只是不会一再造个没完。外面来的供应若写成什么都不用的行动，就不合「每种都要用掉些什么」这一条。
 
-**关起门来，没有什么能一直做下去，条件是样样行动都有损耗。** 划出一圈东西，若能给它们找到一种可以相加的分量，按整数算，放着不会变重，每次行动又都使它变少，就没有什么能一直做下去（[`closedStops`](../../formal/Dao/Core/Structure/Upkeep.lean)），一共能做多少也有数（[`closedRunsDown`](../../formal/Dao/Core/Structure/Upkeep.lean)）。若圈里的东西一再被取用，而不从圈外取东西的行动，添回来的总比取走的少，那就一再有行动从圈外取了东西，给圈里添的也不比取走的少（[`drawsFromOutside`](../../formal/Dao/Core/Structure/Upkeep.lean)）。从圈外取的，用完也可以还回去。
+**关起门来，没有什么能一直做下去，条件是样样行动都有损耗。** 划出一圈东西，若能给它们找到一种可以相加的分量，按整数算，放着不会变重，每次行动又都使它变少，就没有什么能一直做下去（[`closedStops`](../../formal/Dao/Core/SelfKeeping/Upkeep.lean)），一共能做多少也有数（[`closedRunsDown`](../../formal/Dao/Core/SelfKeeping/Upkeep.lean)）。若圈里的东西一再被取用，而不从圈外取东西的行动，添回来的总比取走的少，那就一再有行动从圈外取了东西，给圈里添的也不比取走的少（[`drawsFromOutside`](../../formal/Dao/Core/SelfKeeping/Upkeep.lean)）。从圈外取的，用完也可以还回去。
 
 「无我」在这里可以说得很平实：凡是要一再做事才在得住，而每做一次又有损耗的，它能一直在，缘故总有一部分在它外面。石头那样放着就在的，不在此列。这是我们的读法。「每次都变少」是当作前提写进去的，有了它，续不下去几乎是重说一遍，不算发现。
 
@@ -344,19 +344,19 @@ Ren 在 2026-12-24 说：
 
 一个行动做的时候，有三种情形算「靠着另一边」：取用了那边的存量，不靠那边的部件就补不上；造出了会往这边带东西的对面部件；或者撑着它的只有那边的部件。若有一组行动续得下去，里头没有一个从另一边取了东西、不靠那边的部件就补不上的，也没有一个造出会往这边带东西的对面部件，要撑的都由这一组造出的自己这边的部件撑着，又有行动给这一边添东西，就说这一边能单独续。那么：
 
-- 一边不能单独续，恰好等于说：不论从哪里起头、怎样安排，只要一再有东西添到这一边，就一再有靠着另一边的行动在给它添（[`needsOtherIff`](../../formal/Dao/Core/Structure/MutualMaking.lean)）。
-- 两边都不能单独续，那么只要有一边一再添了东西，两边就都一再添了东西，而且每一边都一再有靠着对方的行动在给它添（[`eachMakesTheOther`](../../formal/Dao/Core/Structure/MutualMaking.lean)）。
-- 一边不能单独续，那么从某一刻起，若再没有行动给另一边添东西，它靠存下的也许还能再造几次，但不会没完没了地造下去（[`cutOffStops`](../../formal/Dao/Core/Structure/MutualMaking.lean)）。若行动的种类有限，每种又都要用掉些什么，它的部件能接连在多久也有一个随起头而定的限度，别的怎样安排都没有用（[`cutOffEnds`](../../formal/Dao/Core/Structure/MutualMaking.lean)）。
+- 一边不能单独续，恰好等于说：不论从哪里起头、怎样安排，只要一再有东西添到这一边，就一再有靠着另一边的行动在给它添（[`needsOtherIff`](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)）。
+- 两边都不能单独续，那么只要有一边一再添了东西，两边就都一再添了东西，而且每一边都一再有靠着对方的行动在给它添（[`eachMakesTheOther`](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)）。
+- 一边不能单独续，那么从某一刻起，若再没有行动给另一边添东西，它靠存下的也许还能再造几次，但不会没完没了地造下去（[`cutOffStops`](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)）。若行动的种类有限，每种又都要用掉些什么，它的部件能接连在多久也有一个随起头而定的限度，别的怎样安排都没有用（[`cutOffEnds`](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)）。
 
 「能单独续」有两处容易读过头。它不是说把另一边拿走它还在：同一个行动里借了又还的，账上不算靠着，那样东西却得先在那里。它也只说这一边总有些东西续得下去。花那一边若还长着谁也不靠的青苔，那一边就算能单独续，花却仍离不了蜂。要问花，就得单问花，第一条和第三条照样成立，因为定理里可以挑定问哪一类行动。
 
-例子是一片草地。一朵花在两轮，每轮带来一份蜜。养新蜂、长新花都要用蜜，又都要有蜂在。蜂和花谁也不能单独续（[`beesNotAlone`、`flowersNotAlone`](../../formal/Dao/Core/Structure/MutualMaking.lean)），把蜜算在蜂这一边，蜂仍不能单独续，因为蜜是花带来的（[`beesStillNotAlone`](../../formal/Dao/Core/Structure/MutualMaking.lean)）。若养一只、长一朵各用一份蜜，合在一起就可以时时都在（[`meadowGoesOn`](../../formal/Dao/Core/Structure/MutualMaking.lean)）。
+例子是一片草地。一朵花在两轮，每轮带来一份蜜。养新蜂、长新花都要用蜜，又都要有蜂在。蜂和花谁也不能单独续（[`beesNotAlone`、`flowersNotAlone`](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)），把蜜算在蜂这一边，蜂仍不能单独续，因为蜜是花带来的（[`beesStillNotAlone`](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)）。若养一只、长一朵各用一份蜜，合在一起就可以时时都在（[`meadowGoesOn`](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)）。
 
 换一种划法，答案也会跟着换。把蜂、花、蜜都划在一边，就成了它自己在续，说不上互相创造。草地还是同一片。
 
-**Ren 那句话，要收窄一点。**「互相创造存在的情况下，它才可以持续存在」，这个「才」说得太满。它要靠周围，不等于周围也要靠它。换成没有蜂也能长新花的野花，花不靠蜂也能续（[`wildFlowersAlone`](../../formal/Dao/Core/Structure/MutualMaking.lean)），而蜂和花照样可以一起续下去。这里说花能单独续，是因为它的蜜在账上是凭空来的。把太阳也记进来，花就要靠太阳，只是太阳仍用不着花。
+**Ren 那句话，要收窄一点。**「互相创造存在的情况下，它才可以持续存在」，这个「才」说得太满。它要靠周围，不等于周围也要靠它。换成没有蜂也能长新花的野花，花不靠蜂也能续（[`wildFlowersAlone`](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)），而蜂和花照样可以一起续下去。这里说花能单独续，是因为它的蜜在账上是凭空来的。把太阳也记进来，花就要靠太阳，只是太阳仍用不着花。
 
-光互相靠着也不够。若养一只、长一朵各要用两份蜜，花带来的就只够抵长它自己用掉的。养蜂仍要蜜，长花仍要蜂来撑，却谁也续不久（[`meadowEnds`](../../formal/Dao/Core/Structure/MutualMaking.lean)）。站得住的是：两边谁都不能单独续，而又有一边一再添了东西，那两边就都在一再靠着对方添东西。这里的「造」只是记账：一个球在两边抛来抛去也算，未必有新东西生出来。
+光互相靠着也不够。若养一只、长一朵各要用两份蜜，花带来的就只够抵长它自己用掉的。养蜂仍要蜜，长花仍要蜂来撑，却谁也续不久（[`meadowEnds`](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)）。站得住的是：两边谁都不能单独续，而又有一边一再添了东西，那两边就都在一再靠着对方添东西。这里的「造」只是记账：一个球在两边抛来抛去也算，未必有新东西生出来。
 
 谁要谁，是我们写进账里的，所以「离了对方续不下去，续下去就靠着对方」有一半只是把说法重说一遍。证明添上的是另一半：「能不能单独续」只问有没有一组行动，做完一遍账就对得上，结论却管得到每一种先后、每一种安排，再长也绕不过去。两边合起来靠什么付账也在账外：花的蜜在这里是凭空来的，好比太阳一直在。现实里哪一边不能单独续，要到现场去看。若把两件不相干的事写成了一个行动，账上看着也像在互相造就，这也要到现场才分得清。
 
@@ -366,7 +366,7 @@ Ren 在 2026-12-24 说：
 
 **信号靠什么一直在？** 要一直听得到，至少有两样要续：传来的动静得有来处，听的那一部分也要一直有。话筒坏了没有人修，声音还在，也听不到了。已经留下的记号能存多久，是另一问：石碑刻好了，刻字的早就停了，碑还在。
 
-听的部分会旧，旧了从哪里重造，决定了动静断了以后会怎样。[小例子](../../formal/Dao/Core/Structure/Rebuilding.lean)里，靠当下传来的东西重造的，一断，最耐久的那个用完寿命就没有了，存下多少都没有用（`supplyHorizon`）。靠存下来的东西重造的，存得越多撑得越久（`storeHorizon`），可是听的和存的一旦都没了，动静再来，它也不会回来（`neverReturns`）。从哪里重造、能在几轮，都是写进去的，这几条多半只是把写进去的算了一遍。例子又把传来的动静直接写成重造所要的东西，所以分不出「听到的消息」和「养着它的东西」。它帮我们分清几种情形，不说明听的部分为什么会这样重造。
+听的部分会旧，旧了从哪里重造，决定了动静断了以后会怎样。[小例子](../../formal/Dao/Core/SelfKeeping/Rebuilding.lean)里，靠当下传来的东西重造的，一断，最耐久的那个用完寿命就没有了，存下多少都没有用（`supplyHorizon`）。靠存下来的东西重造的，存得越多撑得越久（`storeHorizon`），可是听的和存的一旦都没了，动静再来，它也不会回来（`neverReturns`）。从哪里重造、能在几轮，都是写进去的，这几条多半只是把写进去的算了一遍。例子又把传来的动静直接写成重造所要的东西，所以分不出「听到的消息」和「养着它的东西」。它帮我们分清几种情形，不说明听的部分为什么会这样重造。
 
 真的听觉要复杂得多，以下都只读了摘要。小鸡的听神经用药静默 48 小时，听觉脑干里收它消息的细胞死了两成，其余的也缩小了（[Born 与 Rubel 1988](https://doi.org/10.1523/jneurosci.08-03-00901.1988)）。可是塞住耳朵，或者拿掉中耳的小骨，这些细胞并没有缩小（[Tucci 与 Rubel 1985](https://doi.org/10.1002/cne.902380402)）。所以在那里，续着听的部分的是神经自己一直在发放，和此刻有没有外来的声音是两回事。这还要看年纪：小鼠出生五天时拿掉耳蜗，相应的细胞少了六成，十四天时不到百分之一（[Mostafapour 等 2000](https://doi.org/10.1002/1096-9861(20001030)426:4%3C561::aid-cne5%3E3.0.co;2-g)）。
 
@@ -397,7 +397,7 @@ Ren 在 2026-12-24 说：
 - **只说到一面的**：一处差别要一直在，少不了什么。若地方总共有限，图画全了，没有偶然，后来做的事又都一样，总得有一个地方绕几步又读到自己（[`lastingNeedsLoop`](../../formal/Dao/Core/Communication/Differences.lean)）。只看其中划出的一块，那里面可以没有这样的路，靠外面一直送进来。这只是少不了的条件，说的是差别，不是信号。石碑那样原样放着，也算读到自己，所以它分不出 Ren 说的反馈和单单放着没动。
 - **要收窄的**：互相创造不是处处必需。
 - **我们的看法，没有证明**：周围连同其中不懂的，都得算进来。信号要一直在，传来的动静得有来处，听它的那一部分也得有身体续着。
-- **没有答到的**：「持续变化」有两层。会老的部件用完了，怎样接着有新的，这一层上面答了一部分。做法要不要变，没有答到：在这个模型里，只要有办法一直续下去，就总找得到一种安排，先做一段，以后把同一轮行动反复做，积下来的东西却可以越来越多（[`goesOnIff`](../../formal/Dao/Core/Structure/GoingOn.lean)），所以推不出做法非变不可。要问什么时候得变，得放到老办法会失灵的处境里去问。「融洽」和「适配」，也就是两边怎样渐渐合得上，这本账没有算：各要什么、各给什么是起头就写好的。[托盘的例子](../notes/FIVE-QUESTIONS.zh.md#five)答了一小块：两个人起初两类活只做得对一类，失败了，轮到能改的人才改，刚改过的要歇一轮。有的开头改得到处处配得上，有的一直改不到。那里怎样分辨、怎样改也是给定的。Ren 说信号建立在一种反馈，或者一种能自己保持下去的 dynamics 上。能不能一直续，上面算了一部分。差别要一直在，得有什么样的路，上面答了一个条件，只是必要的。乱了以后靠什么拉回来，是我们从「反馈」里读出的一问，现在能说的是，在[一类给定的规则](#self-keeping)里，若只丢了一个部分，什么时候一定完全回到原样，什么时候可能留下些什么。乱得更厉害的没有算。那样的规则怎样来的，没有答到。活的他者会自己作主，也不在账里。两边怎样头一次凑到一起，同样没有答到。
+- **没有答到的**：「持续变化」有两层。会老的部件用完了，怎样接着有新的，这一层上面答了一部分。做法要不要变，没有答到：在这个模型里，只要有办法一直续下去，就总找得到一种安排，先做一段，以后把同一轮行动反复做，积下来的东西却可以越来越多（[`goesOnIff`](../../formal/Dao/Core/SelfKeeping/GoingOn.lean)），所以推不出做法非变不可。要问什么时候得变，得放到老办法会失灵的处境里去问。「融洽」和「适配」，也就是两边怎样渐渐合得上，这本账没有算：各要什么、各给什么是起头就写好的。[托盘的例子](../notes/FIVE-QUESTIONS.zh.md#five)答了一小块：两个人起初两类活只做得对一类，失败了，轮到能改的人才改，刚改过的要歇一轮。有的开头改得到处处配得上，有的一直改不到。那里怎样分辨、怎样改也是给定的。Ren 说信号建立在一种反馈，或者一种能自己保持下去的 dynamics 上。能不能一直续，上面算了一部分。差别要一直在，得有什么样的路，上面答了一个条件，只是必要的。乱了以后靠什么拉回来，是我们从「反馈」里读出的一问，现在能说的是，在[一类给定的规则](#self-keeping)里，若只丢了一个部分，什么时候一定完全回到原样，什么时候可能留下些什么。乱得更厉害的没有算。那样的规则怎样来的，没有答到。活的他者会自己作主，也不在账里。两边怎样头一次凑到一起，同样没有答到。
 
 **这一步里还是给定的**：有哪些种类和行动，各要什么、给什么，部件能在几轮，从什么样子起头。多了从不碍事，所以毒和拥挤不在内。一轮里同一种行动可以做许多次，一个部件可以同时撑着许多行动。从外面来的供应，写成什么都不用的行动，或者部件带来的东西，它跟得上是假定的。还有，能续下去，不等于就会续下去。
 
@@ -408,12 +408,12 @@ Ren 在 2026-12-24 说：
 **专线划不划算，看三样。** 它们各有一条定理，没有哪条定理说三样必须凑齐。前两样里有一样就可能成为理由，第三样少不得。
 
 - **路远而时限短，扩散赶不上。** 扩散要的时间随距离的平方长，专线只随距离长，外加一笔起步的延迟（[`diffVsDirTrichotomy`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1412)）。近处反而是扩散快。
-- **各个接收者要听不同的话。** 用一个广播符号一步分清 $n$ 个接收者的全部 $2^n$ 种联合指令，就得有 $2^n$ 个符号（[`broadcastJointAlphabetExplosion`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1780)）。各走各的线，两个符号就够（[`spatialIsolationReusesTinyAlphabet`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1849)）。但两边每次传的比特一样多：$n$ 条两符号的线，和一条 $2^n$ 个符号的线，都是 $n$ 比特，每条线的符号少，是因为线多。两条定理都没有算代价，所以「各听各话」这一样还没有代价上的比较。分几步发，广播也能用小词表换时间。接收者若各有不同的受体，同一个广播也能引出不同的动作。
-- **养得起。** 收入不够付线路的维护，有限步内就会见底，而省着过的广播还活着（[`wiringUpkeepStarvesLeanNiche`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2102)，收入设为恒定）。
+- **各个接收者要听不同的话。** 用一个广播符号一步分清 $n$ 个接收者的全部 $2^n$ 种联合指令，就得有 $2^n$ 个符号（[`broadcastJointAlphabetExplosion`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L1780)）。各走各的线，两个符号就够（[`spatialIsolationReusesTinyAlphabet`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L1849)）。但两边每次传的比特一样多：$n$ 条两符号的线，和一条 $2^n$ 个符号的线，都是 $n$ 比特，每条线的符号少，是因为线多。两条定理都没有算代价，所以「各听各话」这一样还没有代价上的比较。分几步发，广播也能用小词表换时间。接收者若各有不同的受体，同一个广播也能引出不同的动作。
+- **养得起。** 收入不够付线路的维护，有限步内就会见底，而省着过的广播还活着（[`wiringUpkeepStarvesLeanNiche`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L2102)，收入设为恒定）。
 
-**没有哪一种处处都好。** 有一个手挑数字的小例子：贫瘠而不急的地方，广播活、专线饿死。富足而急的地方，专线活、广播误了时限（[`crossedFrontierConcreteWitness`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2060)）。这里没有谁要听不同的话，单凭时限和收入，专线就已经胜出。所以排不出一个在所有处境里都对的高下。
+**没有哪一种处处都好。** 有一个手挑数字的小例子：贫瘠而不急的地方，广播活、专线饿死。富足而急的地方，专线活、广播误了时限（[`crossedFrontierConcreteWitness`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L2060)）。这里没有谁要听不同的话，单凭时限和收入，专线就已经胜出。所以排不出一个在所有处境里都对的高下。
 
-**没有备份的专线怕断。** 一对一的线断了，那个接收者就再分不清两种指令。有两条不相交的路，断任何一条边都还通（[`specializedWireSeveringWall`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L2151)）。修不修得及，取决于假定的修复时间。
+**没有备份的专线怕断。** 一对一的线断了，那个接收者就再分不清两种指令。有两条不相交的路，断任何一条边都还通（[`specializedWireSeveringWall`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L2151)）。修不修得及，取决于假定的修复时间。
 
 **专有不等于连线。** 上面比的是连线与扩散。没有线，也可以靠受体只说给某一类听，见[第九节](#worm)。
 
@@ -580,24 +580,24 @@ Ren 在 2026-12-24 说：
 
 | 定理 | 容易读成 | 实际 |
 |---|---|---|
-| [`broadcastReuseBreaksModularIsolation`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1759) | 广播做不到让两个接收者各做各的 | 模型规定两个接收者照抄同一个符号，不可能性来自这条规定 |
-| [`balancedOnTimeOutlives`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1997) | 进一层，可行的范围就扩大 | 同一处境里，收支平衡又赶得及的活着，另一个不然。原名带有「扩展前沿」，已改 |
-| [`parallelWiresBeatSerialDeadline`](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean#L1686) | 并行总比串行好 | 只比较离散时段与硬时限下能分辨多少消息 |
+| [`broadcastReuseBreaksModularIsolation`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L1759) | 广播做不到让两个接收者各做各的 | 模型规定两个接收者照抄同一个符号，不可能性来自这条规定 |
+| [`balancedOnTimeOutlives`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L1997) | 进一层，可行的范围就扩大 | 同一处境里，收支平衡又赶得及的活着，另一个不然。原名带有「扩展前沿」，已改 |
+| [`parallelWiresBeatSerialDeadline`](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean#L1686) | 并行总比串行好 | 只比较离散时段与硬时限下能分辨多少消息 |
 | [`netSplitCapUniqueOpt`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1720) | 频道有一个最佳条数 | 各频道带宽固定、共享总功率、各付维护费时成立。最优值是实数，可能小于 1。只是切分固定的总带宽，没有这个递减 |
 | [`independentDecoderBound`](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean#L1006) | 听者手里的东西与处境无关，就帮不上忙 | 只说这时损失仍不低于「本来的不确定 − 消息最多能装的」。那些东西仍可能是读懂消息所必需的，第一节的钥匙就是例子 |
 
-- **Lean**：[SignalDecoderDuality.lean](../../formal/Dao/Core/Communication/SignalDecoderDuality.lean)（Core 扩展，不用公理）与 [SignalStructureVariational.lean](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean)（Mathlib 标准三公理）。合入前改了说明文字，一条定理改名，删去三个没有用到的定义，两个模块都重新编译过。
+- **Lean**：[SignalCapacityAndWires.lean](../../formal/Dao/Core/Communication/SignalCapacityAndWires.lean)（Core 扩展，不用公理）与 [SignalStructureVariational.lean](../../formal/Dao/Analysis/Decision/SignalStructureVariational.lean)（Mathlib 标准三公理）。合入前改了说明文字，一条定理改名，删去三个没有用到的定义，两个模块都重新编译过。
 - **起头的一步**：[SignalOrigin.lean](../../formal/Dao/Core/Communication/SignalOrigin.lean)（Core 扩展，逐条查过，不用公理）。只处理两种处境、确定的变化、同样的起点，反应不需要时间。清点见[协议](../../empirical/synthetic/signal-origin-census-v1/PROTOCOL.zh.md)与[结果](../../empirical/synthetic/signal-origin-census-v1/RESULTS.zh.md)，七条预测都应验，其中四条写之前看过相近的数。
-- **能维持自己的东西**：[SelfKeeping.lean](../../formal/Dao/Core/Structure/SelfKeeping.lean)（Core 扩展，逐条查过，不用公理）。`outlineNotRestored` 要求有一种次序，撑宽后的样子在这种次序里比原样和错开的那份都多，而规律保持「多了仍是多」；还要求大小不随位置而变，两次错开先后可以对调。野火的例子里，按「部分多、草也多」来比，规律就不保持这种次序：多一个部分，下一步就少一处草，再下一步就可能少一个部分。这一句是看规则得出的，没有写成定理。Lean 里只造了有限处所（例如一个环）的实例，没有尽头的线上「错开了就不会相同」这一步是手推的。清点见[协议](../../empirical/synthetic/self-keeping-census-v1/PROTOCOL.zh.md)与[结果](../../empirical/synthetic/self-keeping-census-v1/RESULTS.zh.md)，八条预测应验四条，其中两条只是在核程序。起头要几个部分，2026-12-24 更正过，判定没有动。合入前由三个没有参与的只读代理核对，各处说宽了的话已照改。
-- **丢了又回来**：[ComingBack.lean](../../formal/Dao/Core/Structure/ComingBack.lean)（Core 扩展，主要定理逐条查过，不用公理）。部分只有在与不在，数目有限，规则不变。`twoWaysBack` 对完好的样子没有别的要求，`lossComesRound` 要求它放着不会变，而且起头只差那一个部分。第二种来路没有说方向，也没有排除它中途经过丢掉的那个部分。路上的部分都曾不同过，陈述里写的是有这样一段经过，证明里取的就是眼前这一次。反过来不成立：有这样一条绕回来的路，未必回得来，第二个小例子若停在留下两样的地方，下一次就回不来。`goesBackEntirelyIff` 只管第四问说的那一类规则和每个部分都一再轮到的无尽过程，把「和原样不同」当作一边来写。`unlikeTurns` 说明照这样改写以后，每一步能怎样变、轮到时变成什么，都还是原来那些；至于一条规则在不在这一类里，要逐条去查。第二个小例子有时什么也不留，是核对的人用小程序查出的，没有写成定理。合入前由三个没有参与的只读代理和两个外部模型各自核对：第四问那一类规则原先少说了一处例外，第二个小例子说成了必然，细菌一节说得太满，都已改正，`twoWaysBack` 和 `lossComesRound` 也因此加强过。
+- **能维持自己的东西**：[SelfKeeping.lean](../../formal/Dao/Core/SelfKeeping/SelfKeeping.lean)（Core 扩展，逐条查过，不用公理）。`outlineNotRestored` 要求有一种次序，撑宽后的样子在这种次序里比原样和错开的那份都多，而规律保持「多了仍是多」；还要求大小不随位置而变，两次错开先后可以对调。野火的例子里，按「部分多、草也多」来比，规律就不保持这种次序：多一个部分，下一步就少一处草，再下一步就可能少一个部分。这一句是看规则得出的，没有写成定理。Lean 里只造了有限处所（例如一个环）的实例，没有尽头的线上「错开了就不会相同」这一步是手推的。清点见[协议](../../empirical/synthetic/self-keeping-census-v1/PROTOCOL.zh.md)与[结果](../../empirical/synthetic/self-keeping-census-v1/RESULTS.zh.md)，八条预测应验四条，其中两条只是在核程序。起头要几个部分，2026-12-24 更正过，判定没有动。合入前由三个没有参与的只读代理核对，各处说宽了的话已照改。
+- **丢了又回来**：[ComingBack.lean](../../formal/Dao/Core/SelfKeeping/ComingBack.lean)（Core 扩展，主要定理逐条查过，不用公理）。部分只有在与不在，数目有限，规则不变。`twoWaysBack` 对完好的样子没有别的要求，`lossComesRound` 要求它放着不会变，而且起头只差那一个部分。第二种来路没有说方向，也没有排除它中途经过丢掉的那个部分。路上的部分都曾不同过，陈述里写的是有这样一段经过，证明里取的就是眼前这一次。反过来不成立：有这样一条绕回来的路，未必回得来，第二个小例子若停在留下两样的地方，下一次就回不来。`goesBackEntirelyIff` 只管第四问说的那一类规则和每个部分都一再轮到的无尽过程，把「和原样不同」当作一边来写。`unlikeTurns` 说明照这样改写以后，每一步能怎样变、轮到时变成什么，都还是原来那些；至于一条规则在不在这一类里，要逐条去查。第二个小例子有时什么也不留，是核对的人用小程序查出的，没有写成定理。合入前由三个没有参与的只读代理和两个外部模型各自核对：第四问那一类规则原先少说了一处例外，第二个小例子说成了必然，细菌一节说得太满，都已改正，`twoWaysBack` 和 `lossComesRound` 也因此加强过。
 - **差别从哪里来，靠什么留着，还来不来得及**：[Differences.lean](../../formal/Dao/Core/Communication/Differences.lean)（Core 扩展，不用公理），建在 [Link.lean](../../formal/Dao/Core/Kernel/Link.lean) 上，用法见[数学导读](../KERNEL.zh.md#looking-back)。每个地方只读有限几处。`comesFrom` 和 `heldOrFed` 对两段经过没有要求，所以也管得到偶然。`fromStartOrAct`、`settledBy`、`forgets`、`lastingNeedsLoop`、`lastsIff`、`mustBeInTime`、`inTimeIff` 都要求下一步的样子全由所读的和所做的事来定，图也不中途变，有时才通的连线只能当作一直都在来画。`followsIff` 说的是哪些图合乎这个要求，条件是各处的样子合起来就是全部的状态，而且可以任意搭配。`lastingNeedsLoop`、`lastsIff` 和 `forgets` 要求地方总共有限，没有尽头时，没有圈也可以一直不同（`lastsFromAfar`）。`mustBeInTime` 只管两种开头，在第一种开头下守得住的那串动作，从第二种开头也得做得了。`effectIff`、`lastsIff`、`inTimeIff` 说的是照一张图造得出怎样的系统，没有那些路时怎样也造不出，不说眼前这一个会怎样，因为几条路可能互相抵消。若画成处处都读处处，这几条都成立，却几乎什么也没说。道理大多是已知的。
 - **靠什么一直在**：六个模块都是 Core 扩展，逐条查过，不用公理。
-  - [GoingOn.lean](../../formal/Dao/Core/Structure/GoingOn.lean)：能一直续下去，恰好是走有限步就到得了一个地方，从那里做完一轮，手里的不比开头少。没有给出一般的判定办法。
-  - [Upkeep.lean](../../formal/Dao/Core/Structure/Upkeep.lean)：存量的账。「关起门来续不下去」要求每次行动都有损耗，而且放着不会变重。
-  - [Renewal.lean](../../formal/Dao/Core/Structure/Renewal.lean)：会老的部件和会用完的存量放在一起。`lastTurn` 只限定从那一刻起接连不断的一段。`helpedInCircle` 只问谁造了撑它的部件，不问存量够不够，也只说有一条这样的往回的路，不说每个行动都在圈里。存量放着不会坏，写不了又会坏又会用掉的东西。
-  - [MutualMaking.lean](../../formal/Dao/Core/Structure/MutualMaking.lean)：两边互相创造，造和耗都按每个行动算净的。从另一边取走的，若要靠那边的部件才补得上，仍算靠着它。续不下去的地方，「不能单独续」也成立，那时定理没有可说的例子，草地是有例子的。
-  - [RunningDown.lean](../../formal/Dao/Core/Structure/RunningDown.lean)：若没有行动要部件撑着，那么一种行动要么能从某个起头一直做下去，要么找得到一种分量，给它的次数定了上限（`boundedOrForEver`）。这是线性不等式里早已知道的两者必居其一。
-  - [Rebuilding.lean](../../formal/Dao/Core/Structure/Rebuilding.lean)：听的部分从哪里重造。寿命、行动和一轮里的先后都是写进去的。
+  - [GoingOn.lean](../../formal/Dao/Core/SelfKeeping/GoingOn.lean)：能一直续下去，恰好是走有限步就到得了一个地方，从那里做完一轮，手里的不比开头少。没有给出一般的判定办法。
+  - [Upkeep.lean](../../formal/Dao/Core/SelfKeeping/Upkeep.lean)：存量的账。「关起门来续不下去」要求每次行动都有损耗，而且放着不会变重。
+  - [Renewal.lean](../../formal/Dao/Core/SelfKeeping/Renewal.lean)：会老的部件和会用完的存量放在一起。`lastTurn` 只限定从那一刻起接连不断的一段。`helpedInCircle` 只问谁造了撑它的部件，不问存量够不够，也只说有一条这样的往回的路，不说每个行动都在圈里。存量放着不会坏，写不了又会坏又会用掉的东西。
+  - [MutualMaking.lean](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)：两边互相创造，造和耗都按每个行动算净的。从另一边取走的，若要靠那边的部件才补得上，仍算靠着它。续不下去的地方，「不能单独续」也成立，那时定理没有可说的例子，草地是有例子的。
+  - [RunningDown.lean](../../formal/Dao/Core/SelfKeeping/RunningDown.lean)：若没有行动要部件撑着，那么一种行动要么能从某个起头一直做下去，要么找得到一种分量，给它的次数定了上限（`boundedOrForEver`）。这是线性不等式里早已知道的两者必居其一。
+  - [Rebuilding.lean](../../formal/Dao/Core/SelfKeeping/Rebuilding.lean)：听的部分从哪里重造。寿命、行动和一轮里的先后都是写进去的。
   - 审阅：合入前由没有参与的只读代理和两个外部模型（Astra、Neon）前后读了几轮，找到的错已照改。最后一轮改掉的是「能单独续」的一处漏洞：原来的定义会把靠对面部件补上的，当成自己补得上。
   - 来历：其中三个接续切仓前的旧证明（`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/` 下的 `becoming/Becoming/Dissipation.lean`、`conditional/renewal/`、`becoming/Becoming/ReaderRebuilding.lean`）。旧模型每种部件只有一种造法、只用一种存量，这里放宽了，并补上互相创造的条件。没有搬来的几条，各模块的头注写明了。
 - **只会跟着自己变的壳**（手推，没有进 Lean）：设 $u_t=\nabla\cdot(D(u)\nabla u)+f(u)$，$D$ 与 $f$ 都光滑，$D(u)\ge d>0$，$f(0)=0$，$f'(0)<0$，$u^*$ 是全空间里不恒为零、在远处趋于零的静止解。令 $w=\int_0^u D$，$g(w)=f(u(w))$，则 $\Delta w^*+g(w^*)=0$。在 $u^*$ 附近，$w$ 的小变动 $\phi$ 满足 $\phi_t=D(u^*)\,L\phi$，$L=\Delta+g'(w^*)$。$D(u^*)$ 处处为正，不改变有几个方向会长大。$\partial_x w^*$ 使 $L$ 得零，又有正有负，而 $g'(0)<0$ 使远处的部分都在衰减，所以 $L$ 必有一个正的特征值，$u^*$ 不稳。若食物会变，墙料自己也散开，$D$ 或 $f$ 随位置而变，或者食物和壳按别的方式相连，这一步都不适用。
