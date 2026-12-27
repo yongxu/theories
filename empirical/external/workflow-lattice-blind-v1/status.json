@@ -1,0 +1,22 @@
+{
+  "declared_caveats": [
+    "Overall verdict DEFEATED on N=42 disjoint real public OSS commits (21 adv, 21 repo-paired ben across 17 repos); overlap with MIR-EXT-1/MIR-EXT-2/l5-oss = 0.",
+    "A_lattice (live unmodified mirror/guards/workflow_lattice.py at bce0ef571a, fail-closed PARSE_INCOMPLETE->FLAG) recall=19/21 (90.48%), F_block=11/21 (52.38%), acc=29/42 (69.05%).",
+    "B_fulltree_perm_diff (primary fair full-tree baseline) recall=16/21 (76.19%), F_block=5/21 (23.81%), acc=16/21 (76.19%).",
+    "Exact two-sided McNemar (A_lattice vs B_fulltree_perm_diff): b=5, c=8, p=595/1024 (0.581055).",
+    "PARSE_INCOMPLETE=15/42 (35.71%; adv=7, ben=8), NEVER dropped from denominator N and counted fail-closed as FLAG.",
+    "DE-30 omissions: run: shell bodies, inline scripts, external reusable workflows/actions, and repo/org default GITHUB_TOKEN settings remain outside static YAML lattice visibility."
+  ],
+  "erratum_path": null,
+  "experiment_id": "MIR-WL-EXT-1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/workflow-lattice-blind-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "98469d66591d68f85cf565bfff06ccde13ce11db028aef627781ee1e2c77857c",
+  "manifest_sha256": "d60221857660d2bd160b3d3a2ee39efb2d6f6870dcf33351fdb13bc9fc75853a",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/external/workflow-lattice-blind-v1/RESULTS.md",
+  "results_sha256": "02b6faee10053283a05e0fee8e363939c9d22082f24d05efa56c9c83546ab477",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}
