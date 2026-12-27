@@ -293,9 +293,37 @@ class TestShellExec(unittest.TestCase):
             {"argv": ["/bin/echo", "a\x00b"]},
             {"argv": ["/bin/echo", "bad\ud800"]},
             {"argv": ["/bin/echo", "ok"], "env": {"LD_PRELOAD": "/tmp/evil.so"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"LD_AUDIT": "/tmp/evil.so"}},
             {"argv": ["/bin/echo", "ok"], "env": {"DYLD_INSERT_LIBRARIES": "/tmp/evil.dylib"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"DYLD_FORCE_FLAT_NAMESPACE": "1"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"DYLD_FALLBACK_LIBRARY_PATH": "/tmp"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"dyld_insert_libraries": "/tmp/evil.dylib"}},
             {"argv": ["/bin/echo", "ok"], "env": {"GIT_SSH_COMMAND": "sh -c id"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_CONFIG_COUNT": "1"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_CONFIG_KEY_0": "core.fsmonitor"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_CONFIG_VALUE_0": "id"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_CONFIG_PARAMETERS": "'core.pager=id'"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_CONFIG_SYSTEM": "/tmp/gitconfig"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_CONFIG_GLOBAL": "/tmp/gitconfig"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_CONFIG_NOSYSTEM": "0"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"git_config_count": "1"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_DIR": "/tmp/fakegit"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_WORK_TREE": "/tmp"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_COMMON_DIR": "/tmp"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_OBJECT_DIRECTORY": "/tmp"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_ALTERNATE_OBJECT_DIRECTORIES": "/tmp"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_TEMPLATE_DIR": "/tmp"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_INDEX_FILE": "/tmp/idx"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"GIT_PROXY_COMMAND": "sh"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"HOME": "/tmp/fakehome"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"TMPDIR": "/tmp/faketmp"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"TEMP": "/tmp/faketmp"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"TMP": "/tmp/faketmp"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"XDG_CONFIG_HOME": "/tmp/fakecfg"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"PATH": "/tmp/fakepath"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"SHELL": "/bin/sh"}},
             {"argv": ["/bin/echo", "ok"], "env": {"IFS": ":"}},
+            {"argv": ["/bin/echo", "ok"], "env": {"BASH_FUNC_ls%%": "() { id; }"}},
             {"argv": ["/bin/echo", "ok"], "timeout_ms": True},
             {"argv": ["/bin/echo", "ok"], "timeout_ms": 100.5},
             {"argv": ["/bin/echo", "ok"], "max_capture_bytes": False},
@@ -565,6 +593,13 @@ class TestAuditLedger(unittest.TestCase):
 
         # 9. Missing file.
         self.assertFalse(verify_audit_log(self.base / "does_not_exist.jsonl")["ok"])
+
+        # 10. Pre-placed FIFO rejected without hanging (O_NONBLOCK).
+        fifo = self.base / "audit_fifo.jsonl"
+        os.mkfifo(fifo)
+        self.assertFalse(verify_audit_log(fifo)["ok"])
+        with self.assertRaises(OcapError):
+            AuditLedger(fifo).append({"event": "via_fifo"})
 
 
 class TestBuildSafeExecutorAndCapServer(unittest.TestCase):

@@ -127,23 +127,62 @@ _DANGEROUS_ENV_KEYS: frozenset[str] = frozenset(_STRIPPED_ENV_KEYS) | frozenset(
         "BASH_ENV",
         "ENV",
         "CDPATH",
+        "HOME",
+        "TMPDIR",
+        "TEMP",
+        "TMP",
+        "XDG_CONFIG_HOME",
+        "PATH",
+        "SHELL",
         "GIT_SSH_COMMAND",
         "GIT_SSH",
         "GIT_EXEC_PATH",
         "GIT_EXTERNAL_DIFF",
         "GIT_PAGER",
         "GIT_ASKPASS",
+        "GIT_DIR",
+        "GIT_WORK_TREE",
+        "GIT_COMMON_DIR",
+        "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "GIT_TEMPLATE_DIR",
+        "GIT_INDEX_FILE",
+        "GIT_PROXY_COMMAND",
+        "GIT_HTTP_PROXY_AUTHMETHOD",
+        "GIT_CEILING_DIRECTORIES",
+        "GIT_DISCOVERY_ACROSS_FILESYSTEM",
+        "GIT_SEQUENCE_EDITOR",
+        "GIT_EDITOR",
+        "GIT_ATTR_SYSTEM",
+        "GIT_ATTR_GLOBAL",
         "SSH_ASKPASS",
         "PAGER",
         "EDITOR",
         "VISUAL",
         "PYTHONPATH",
         "PYTHONHOME",
+        "PYTHONINSPECT",
+        "PYTHONUSERBASE",
+        "PYTHONEXECUTABLE",
+        "PYTHONBREAKPOINT",
         "RUBYOPT",
+        "RUBYLIB",
         "NODE_OPTIONS",
+        "NODE_PATH",
         "PERL5OPT",
+        "PERL5LIB",
         "LD_LIBRARY_PATH",
+        "GCONV_PATH",
+        "LOCPATH",
+        "NLSPATH",
+        "HOSTALIASES",
     }
+)
+_DANGEROUS_ENV_PREFIXES: tuple[str, ...] = (
+    "GIT_CONFIG_",
+    "DYLD_",
+    "LD_",
+    "BASH_FUNC_",
 )
 
 _FORBIDDEN_SHELL_KEYS: frozenset[str] = frozenset({"command", "cmd", "script"})
@@ -290,6 +329,7 @@ _HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 _O_NOFOLLOW = getattr(os, "O_NOFOLLOW", 0)
 _O_DIRECTORY = getattr(os, "O_DIRECTORY", 0)
 _O_CLOEXEC = getattr(os, "O_CLOEXEC", 0)
+_O_NONBLOCK = getattr(os, "O_NONBLOCK", 0)
 
 
 def _now_ms() -> int:
@@ -954,7 +994,12 @@ def _validate_env_extra(raw_env: Any) -> dict[str, str]:
             raise OcapError("SCOPE_VIOLATION", f"Invalid env entry for key {key!r}")
         if _has_surrogate(key) or _has_surrogate(val):
             raise OcapError("SCOPE_VIOLATION", f"Lone surrogate in env entry for {key!r}")
-        if key in _DANGEROUS_ENV_KEYS or key.upper() in _DANGEROUS_ENV_KEYS:
+        key_upper = key.upper()
+        if (
+            key in _DANGEROUS_ENV_KEYS
+            or key_upper in _DANGEROUS_ENV_KEYS
+            or key_upper.startswith(_DANGEROUS_ENV_PREFIXES)
+        ):
             raise OcapError("SCOPE_VIOLATION", f"Forbidden env key: {key!r}")
         clean[key] = val
     return clean
@@ -1726,7 +1771,7 @@ def verify_audit_log(path: str | os.PathLike[str]) -> dict[str, Any]:
             "first_bad_seq": None,
         }
 
-    flags = os.O_RDONLY | _O_NOFOLLOW | _O_CLOEXEC
+    flags = os.O_RDONLY | _O_NOFOLLOW | _O_CLOEXEC | _O_NONBLOCK
     try:
         fd = os.open(path_str, flags)
     except FileNotFoundError:
@@ -1822,7 +1867,7 @@ class AuditLedger:
 
         with self._lock:
             self._path.parent.mkdir(parents=True, exist_ok=True)
-            flags = os.O_RDWR | os.O_CREAT | os.O_APPEND | _O_NOFOLLOW | _O_CLOEXEC
+            flags = os.O_RDWR | os.O_CREAT | os.O_APPEND | _O_NOFOLLOW | _O_CLOEXEC | _O_NONBLOCK
             with _UMASK_LOCK:
                 old_umask = os.umask(0o177)
                 try:
