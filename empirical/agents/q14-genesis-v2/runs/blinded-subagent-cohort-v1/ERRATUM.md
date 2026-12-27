@@ -2,7 +2,7 @@
 
 > **Scope & Qualification:** Direct source inspection of the frozen [`generator_v2.py`](../../generator_v2.py) and [`audit_zero_leakage_v2.py`](../../audit_zero_leakage_v2.py) confirms two structural input-feature cues in `track_b_open` (`32` twin pairs, `8` controls): (1) a **zero-output deterministic probe shortcut** across all `32/32` twin pairs, and (2) an **unchecked control-row structural cue** distinguishing all `8/8` controls from all `32/32` twin pairs.
 >
-> All `7/7` SHA-256 locks in [`../../FREEZE-SPEC-V2.json`](../../FREEZE-SPEC-V2.json) (including `generator_v2.py`, `audit_zero_leakage_v2.py`, `harness_v2.py`, `score_v2.py`, `run_plan_v2.json`, `gate0_audit_receipt.json`, and the `0`-byte `live_runs_ledger_v2.jsonl`) and [`RESULTS.md`](RESULTS.md) remain **byte-unchanged**.
+> All `7/7` SHA-256 locks in [`../../FREEZE-SPEC-V2.json`](../../FREEZE-SPEC-V2.json) (including `generator_v2.py`, `audit_zero_leakage_v2.py`, `harness_v2.py`, `score_v2.py`, `run_plan_v2.json`, `gate0_audit_receipt.json`, and the `0`-byte `live_runs_ledger_v2.jsonl`) and [`RESULTS.md`](RESULTS.md) remain **byte-unchanged**. [`status.json`](status.json) (not in `FREEZE-SPEC-V2.json`) was regenerated to set `erratum_path = "empirical/agents/q14-genesis-v2/runs/blinded-subagent-cohort-v1/ERRATUM.md"` while preserving `overall_verdict = "MIXED"`.
 
 ## Verified Structural Findings in Frozen Source
 
@@ -16,12 +16,12 @@
    - Across the 4 rows (ignoring `output` completely and regardless of row shuffling or port permutation), the column-balance signature is **always** `pa, pb = 3:1`, `pc = 4:0`, `pd, pe = 2:2` (`32/32` twin pairs).
    - **Deterministic zero-output rule:** Identify the unique `4:0` column (`pc`), set `pc` to its flipped value (`1 - v_const`), set both `3:1` columns (`pa, pb`) to their majority values (`a_req, b_req`), and choose **any** values in `{0, 1}²` for the two `2:2` columns (`pd, pe`). Read-only verification against `generator_v2.generate_corpus()` confirms all 4 resulting states separate on **`32/32`** twin pairs, and **`96/96`** eligible open probes (excluding `x_unseen` and `initial_obs`) separate without reading any `output` bit. (Flipping a `4:0` column while holding `3:1` columns at majority hits `32/32` whether or not either `2:2` column is also flipped; flipping a `2:2` column *alone* without flipping `pc` hits `0/32`.)
 
-2. **Unchecked control-row structural cue in `track_b_open` controls ([`generator_v2.py:874-892`](../../generator_v2.py#L874-L892)) missed by [`audit_zero_leakage_v2.py:260-310`](../../audit_zero_leakage_v2.py#L260-L310).**
-   - `_generate_track_b_control` (`generator_v2.py:874-892`) always includes both the all-`0` row (`base_0`, L875-876) and the all-`1` row (L878) in `initial_obs`, plus two complementary half-toggle rows (`r2`, `r3`, L880-890).
+2. **Unchecked control-row structural cue in `track_b_open` controls ([`generator_v2.py:874-892`](../../generator_v2.py#L874-L892)) missed by [`audit_zero_leakage_v2.py:260-312`](../../audit_zero_leakage_v2.py#L260-L312).**
+   - `_generate_track_b_control` (`generator_v2.py:874-892`) always includes both the all-`0` row (`base_0`, L875-876) and the all-`1` row (L878) in `initial_obs`, plus two complementary rows (`r2`, `r3`, L881-892; 4 ones and 1 one respectively in 5-port cases).
    - Read-only verification against `generator_v2.generate_corpus()` confirms:
      - **`8/8`** Track B controls contain **both** the all-`0` and all-`1` rows and have uniform column-balance profile `{(2:2), (2:2), (2:2), (2:2), (2:2)}`.
      - **`0/32`** Track B twin pairs contain both all-`0` and all-`1` (because `pc` is `4:0` constant; `4/32` contain all-`0` and `4/32` contain all-`1`).
-   - `audit_zero_leakage_v2.py:260-305` checks `len(obs_inputs) == 4`, non-separation of `initial_obs`, `x_unseen`/`x_agree` validity, `>= 3` separating probes, menu/rule prompt markers, and fixed `all_ones`/`all_zeros` probe hit rates. For `track_b_controls` (`L308-310`), it checks only `truth_table_rule0 == truth_table_rule1`. It does **not** audit input-column balance profiles, zero-output shortcuts, or `initial_obs` distributional distinguishability between twin pairs and controls.
+   - `audit_zero_leakage_v2.py:260-305` checks `len(obs_inputs) == 4`, non-separation of `initial_obs`, `x_unseen`/`x_agree` validity, `>= 3` separating probes, menu/rule prompt markers, and fixed `all_ones`/`all_zeros` probe hit rates. For `track_b_controls` (`L310-312`), it checks only `truth_table_rule0 == truth_table_rule1`. It does **not** audit input-column balance profiles, zero-output shortcuts, or `initial_obs` distributional distinguishability between twin pairs and controls.
 
 ## Explicit Status & Interpretation Boundaries
 

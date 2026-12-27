@@ -1,6 +1,6 @@
 # RESULTS — `Q14-PROSPECTIVE-QOLD-BENCHMARK-V2`
 
-> **Erratum (2026-12-27):** See [`ERRATUM.md`](ERRATUM.md) for two verified defects in frozen `evaluator.py` (unbound predictions / non-strict `_check_refinement`, and `extra_observers` overwriting reserved `"OBS_MAJ"`/`"OBS_QOLD"`/`"OBS_QNEW"` keys). Do not reuse `evaluator.py` on external data or launch v3 without fixing both defects in a new versioned harness under Ren's authorization. All `3/3` `FREEZE-SPEC.json` locks and `status.json` (`WEI`, `0` runs) remain untouched.
+> **Erratum (2026-12-27):** See [`ERRATUM.md`](ERRATUM.md) for two verified defects in frozen `evaluator.py` (unbound predictions / non-strict `_check_refinement`, and `extra_observers` overwriting reserved `"OBS_MAJ"`/`"OBS_QOLD"`/`"OBS_QNEW"` keys). Do not reuse `evaluator.py` on external data or launch v3 without fixing both defects in a new versioned harness under Ren's authorization. All `3/3` `FREEZE-SPEC.json` locks remain untouched; `status.json` was regenerated solely to set `erratum_path = "empirical/external/q14-prospective-qold-benchmark-v2/ERRATUM.md"` and refresh `results_sha256`/`manifest_sha256`, keeping `WEI` (`0` runs).
 
 - **Benchmark ID**: `Q14-PROSPECTIVE-QOLD-BENCHMARK-V2`
 - **Standing**: `external-world` (prospective benchmark specification & exact evaluator harness **only**)

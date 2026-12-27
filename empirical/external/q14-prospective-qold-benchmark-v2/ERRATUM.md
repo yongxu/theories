@@ -2,7 +2,7 @@
 
 > **Scope & Status:** Direct source inspection of the frozen [`evaluator.py`](evaluator.py) confirms two harness defects prior to any external run. This benchmark remains **`WEI`** (`0` external runs performed, `q14_positive_half_closed = false`).
 >
-> All `3/3` SHA-256 locks in [`FREEZE-SPEC.json`](FREEZE-SPEC.json) (`PROTOCOL.md`, `evaluator.py`, `test_evaluator.py`) remain **byte-unchanged**. [`RESULTS.md`](RESULTS.md) (explicitly excluded from `FREEZE-SPEC.json`) has only a top pointer note linking to this erratum; `status.json` is left unchanged.
+> All `3/3` SHA-256 locks in [`FREEZE-SPEC.json`](FREEZE-SPEC.json) (`PROTOCOL.md`, `evaluator.py`, `test_evaluator.py`) remain **byte-unchanged**. [`RESULTS.md`](RESULTS.md) (explicitly excluded from `FREEZE-SPEC.json`) has only a top pointer note linking to this erratum; [`status.json`](status.json) (also excluded from `FREEZE-SPEC.json`) was regenerated to record `erratum_path = "empirical/external/q14-prospective-qold-benchmark-v2/ERRATUM.md"` and the updated `results_sha256` while preserving `overall_verdict = "WEI"`.
 
 ## Verified Defects in Frozen `evaluator.py`
 
@@ -30,5 +30,5 @@
 ## Explicit Status & Restrictions
 
 - **(a) Frozen SHA-256 locks untouched:** All `3/3` locked files in [`FREEZE-SPEC.json`](FREEZE-SPEC.json) (`PROTOCOL.md`, `evaluator.py`, `test_evaluator.py`) remain byte-unchanged; `--check-freeze` reports `ok: true`, `mismatches: []`.
-- **(b) `status.json` remains `WEI`:** [`status.json`](status.json) remains `overall_verdict = "WEI"` with `0` external runs performed (`q14_positive_half_closed = false`).
+- **(b) `status.json` remains `WEI`:** [`status.json`](status.json) was regenerated solely to link `erratum_path = "empirical/external/q14-prospective-qold-benchmark-v2/ERRATUM.md"` and refresh `results_sha256`/`manifest_sha256`; it preserves `overall_verdict = "WEI"` with `0` external runs performed (`q14_positive_half_closed = false`).
 - **(c) Hold on execution & reuse:** Do **not** launch benchmark v3 and do **not** reuse frozen `evaluator.py` on external data without first fixing both defects in a new versioned harness (binding predictions to readouts / enforcing strict refinement on `qNew` over `QOld`, and rejecting reserved observer keys in `extra_observers`) under Ren's authorization.

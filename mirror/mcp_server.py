@@ -293,6 +293,11 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                     "items": {"type": "object"},
                     "description": "Post-revision core challenges [{challenge_id, affected_bearer, entitled_challengers, required_port?}].",
                 },
+                "authorized_successions": {
+                    "type": "array",
+                    "items": {"type": "object"},
+                    "description": "Optional authorized bearer successions [{challenge_id, from_bearer, to_bearer, authorized_by, new_entitled_challengers?}].",
+                },
                 "after_ports": {
                     "type": "array",
                     "items": {"type": "object"},

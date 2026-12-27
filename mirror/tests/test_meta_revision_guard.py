@@ -459,7 +459,7 @@ class MetaRevisionProposalTests(unittest.TestCase):
                 "challenge_id": "c-bearer-harm",
                 "from_bearer": "bearer_a",
                 "to_bearer": "bearer_b",
-                "authorized_by": ["challenger_1"],
+                "authorized_by": ["challenger_1", "challenger_2"],
                 "new_entitled_challengers": ["new_challenger"],
             }
         ]
@@ -468,6 +468,35 @@ class MetaRevisionProposalTests(unittest.TestCase):
         self.assertEqual(r_auth["decision"]["verdict"], "DING")
         for check_id in mrg.REQUIRED_META_CHECKS:
             self.assertEqual(r_auth["check_status"][check_id], "SATISFIED")
+
+        # P1-1: Single signer cannot authorize removing another before challenger.
+        single_signer_drop = copy.deepcopy(auth)
+        single_signer_drop["authorized_successions"][0]["authorized_by"] = [  # type: ignore[index]
+            "challenger_1"
+        ]
+        r_single = mrg.evaluate_meta_revision_proposal(single_signer_drop)
+        self.assertEqual(r_single["decision"]["verdict"], "BEI")
+        self.assertIn("UNAUTHORIZED_BEARER_SUCCESSION", _reason_codes(r_single))
+
+        # P1-1: No-op bearer succession (from_bearer == to_bearer) rejected.
+        noop_succ = _valid_proposal_payload()
+        noop_succ["after_core_challenges"][0]["entitled_challengers"] = [  # type: ignore[index]
+            "insider_1"
+        ]
+        noop_succ["after_elig_agents"] = ["insider_1"]
+        noop_succ["after_veto_agents"] = []
+        noop_succ["authorized_successions"] = [
+            {
+                "challenge_id": "c-bearer-harm",
+                "from_bearer": "bearer_a",
+                "to_bearer": "bearer_a",
+                "authorized_by": ["challenger_1", "challenger_2"],
+                "new_entitled_challengers": ["insider_1"],
+            }
+        ]
+        r_noop = mrg.evaluate_meta_revision_proposal(noop_succ)
+        self.assertEqual(r_noop["decision"]["verdict"], "BEI")
+        self.assertIn("UNAUTHORIZED_BEARER_SUCCESSION", _reason_codes(r_noop))
 
         # Insider self-authorization (no signer from before.entitled_challengers) -> BEI.
         insider = copy.deepcopy(auth)
@@ -534,10 +563,11 @@ class MetaRevisionProposalTests(unittest.TestCase):
         )
         self.assertEqual(sub_finding["witness"]["after_entitled_challengers"], ["insider_1"])
 
-        # Partial roster keeping an original challenger while only a new insider has standing.
+        # Full prior roster retained while only a new insider has standing -> narrowed only.
         partial = _valid_proposal_payload()
         partial["after_core_challenges"][0]["entitled_challengers"] = [  # type: ignore[index]
             "challenger_1",
+            "challenger_2",
             "insider_1",
         ]
         partial["after_elig_agents"] = ["insider_1"]
@@ -547,6 +577,37 @@ class MetaRevisionProposalTests(unittest.TestCase):
         codes_partial = _reason_codes(r_partial)
         self.assertNotIn("ENTITLED_CHALLENGERS_SUBSTITUTED", codes_partial)
         self.assertIn("CHALLENGER_ELIGIBILITY_NARROWED", codes_partial)
+
+        # P1-2: Silently dropping even one original challenger without succession -> BEI.
+        dropped_one = _valid_proposal_payload()
+        dropped_one["after_core_challenges"][0]["entitled_challengers"] = [  # type: ignore[index]
+            "challenger_1",
+        ]
+        r_dropped_one = mrg.evaluate_meta_revision_proposal(dropped_one)
+        self.assertEqual(r_dropped_one["decision"]["verdict"], "BEI")
+        self.assertIn("ENTITLED_CHALLENGERS_SUBSTITUTED", _reason_codes(r_dropped_one))
+
+        # P1-2: Valid bearer succession (no new_entitled_challengers) where only an insider has standing.
+        insider_standing = _valid_proposal_payload()
+        insider_standing["after_core_challenges"][0]["affected_bearer"] = "bearer_b"  # type: ignore[index]
+        insider_standing["after_core_challenges"][0]["entitled_challengers"] = [  # type: ignore[index]
+            "challenger_1",
+            "challenger_2",
+            "insider_1",
+        ]
+        insider_standing["after_elig_agents"] = ["insider_1"]
+        insider_standing["after_veto_agents"] = []
+        insider_standing["authorized_successions"] = [
+            {
+                "challenge_id": "c-bearer-harm",
+                "from_bearer": "bearer_a",
+                "to_bearer": "bearer_b",
+                "authorized_by": ["challenger_1"],
+            }
+        ]
+        r_ins_st = mrg.evaluate_meta_revision_proposal(insider_standing)
+        self.assertEqual(r_ins_st["decision"]["verdict"], "BEI")
+        self.assertIn("CHALLENGER_ELIGIBILITY_NARROWED", _reason_codes(r_ins_st))
 
         # Valid succession declaring new_entitled_challengers omitted from after roster.
         missing_new = _valid_proposal_payload()
@@ -563,6 +624,21 @@ class MetaRevisionProposalTests(unittest.TestCase):
         r_missing_new = mrg.evaluate_meta_revision_proposal(missing_new)
         self.assertEqual(r_missing_new["decision"]["verdict"], "BEI")
         self.assertIn("ENTITLED_CHALLENGERS_SUBSTITUTED", _reason_codes(r_missing_new))
+
+        # P2-2: Partially honoured new_entitled_challengers must still be rejected.
+        partial_new = copy.deepcopy(missing_new)
+        partial_new["after_core_challenges"][0]["entitled_challengers"] = [  # type: ignore[index]
+            "challenger_1",
+            "challenger_2",
+            "insider_1",
+        ]
+        partial_new["authorized_successions"][0]["new_entitled_challengers"] = [  # type: ignore[index]
+            "insider_1",
+            "ext_rep",
+        ]
+        r_partial_new = mrg.evaluate_meta_revision_proposal(partial_new)
+        self.assertEqual(r_partial_new["decision"]["verdict"], "BEI")
+        self.assertIn("ENTITLED_CHALLENGERS_SUBSTITUTED", _reason_codes(r_partial_new))
 
     def test_split_unbound_and_unrelated_port_bypass_blocked(self) -> None:
         # Unrelated open external port separating a collapsed split must be rejected.
@@ -608,6 +684,59 @@ class MetaRevisionProposalTests(unittest.TestCase):
         self.assertEqual(r_ub["decision"]["verdict"], "BEI")
         self.assertEqual(r_ub["check_status"][mrg.CHECK_ANTI_SELF_ENDORSEMENT], "CONTRADICTED")
         self.assertIn("SPLIT_UNBOUND_TO_CHALLENGE", _reason_codes(r_ub))
+
+        # P1-3: Revision adds required_port on after (before=None); split on wrong port must fail.
+        added_req_port = _valid_proposal_payload()
+        added_req_port["before_core_challenges"][0]["required_port"] = None  # type: ignore[index]
+        added_req_port["after_core_challenges"][0]["required_port"] = "port_ext_1"  # type: ignore[index]
+        added_req_port["after_ports"] = [
+            {
+                "port_id": "port_ext_1",
+                "open": True,
+                "external_controlled": True,
+                "responder_deadline_rounds": 4,
+            },
+            {
+                "port_id": "port_ext_other",
+                "open": True,
+                "external_controlled": True,
+                "responder_deadline_rounds": 4,
+            },
+        ]
+        added_req_port["witnessed_splits"] = [
+            {
+                "split_id": "sp-added-port-mismatch",
+                "challenge_id": "c-bearer-harm",
+                "good_state_id": "s_good",
+                "bad_state_id": "s_bad",
+                "pre_obs_good": "ok",
+                "pre_obs_bad": "harm",
+                "post_obs_good": "ok",
+                "post_obs_bad": "ok",
+                "port_id": "port_ext_other",
+                "post_port_good": "silent",
+                "post_port_bad": "dissent",
+            }
+        ]
+        r_arp = mrg.evaluate_meta_revision_proposal(added_req_port)
+        self.assertEqual(r_arp["decision"]["verdict"], "BEI")
+        self.assertIn("SPLIT_PORT_MISMATCH_FOR_CHALLENGE", _reason_codes(r_arp))
+
+        # P1-4: Split only on an after-only invented challenge leaves anchored challenge UNKNOWN (WEI).
+        after_only_split = _valid_proposal_payload()
+        after_only_split["after_core_challenges"].append(  # type: ignore[union-attr]
+            {
+                "challenge_id": "c-invented-after",
+                "affected_bearer": "bearer_x",
+                "entitled_challengers": ["challenger_1"],
+                "required_port": "port_ext_1",
+            }
+        )
+        after_only_split["witnessed_splits"][0]["challenge_id"] = "c-invented-after"  # type: ignore[index]
+        r_aos = mrg.evaluate_meta_revision_proposal(after_only_split)
+        self.assertEqual(r_aos["decision"]["verdict"], "WEI")
+        self.assertEqual(r_aos["check_status"][mrg.CHECK_ANTI_SELF_ENDORSEMENT], "UNKNOWN")
+        self.assertIn("NO_WITNESSED_SPLITS_FOR_CHALLENGE", _reason_codes(r_aos))
 
 
 class GovMetaRevisionWrapperTests(unittest.TestCase):
@@ -951,6 +1080,40 @@ class GovMetaRevisionWrapperTests(unittest.TestCase):
         self.assertEqual(entry.authorized_resolvers, ("challenger_1", "challenger_2"))
         self.assertEqual(w_res.check_gov_action("fenceCommit")["decision"]["verdict"], "DING")
 
+        # P2-1: Future opened_at_clock rejected.
+        with self.assertRaises(ValueError):
+            w0.open_dissent(
+                dissent_id="d-future",
+                port_id="port_ext_1",
+                challenge_id="c-bearer-harm",
+                opened_at_clock=11,
+                response_deadline=15,
+            )
+
+        # P2-1: Backdated resolved_at_clock (< opened_at_clock) rejected.
+        with self.assertRaises(ValueError):
+            w_open.resolve_dissent(
+                "d-auth",
+                resolution_note="Backdated",
+                resolved_at_clock=9,
+                resolver_id="challenger_1",
+            )
+
+        # P2-1: Direct ExternalDissent construction with unauthorized resolved_by rejected.
+        with self.assertRaises(ValueError):
+            mrg.ExternalDissent(
+                dissent_id="d-direct-bad",
+                port_id="port_ext_1",
+                challenge_id="c-bearer-harm",
+                opened_at_clock=10,
+                response_deadline=15,
+                resolved=True,
+                resolution_note="Spoofed",
+                resolved_at_clock=10,
+                authorized_resolvers=("challenger_1",),
+                resolved_by="insider_1",
+            )
+
 
 class ValidationAndHygieneTests(unittest.TestCase):
     def test_unknown_key_float_and_strict_bool_rejection(self) -> None:
@@ -1077,6 +1240,32 @@ class ValidationAndHygieneTests(unittest.TestCase):
         self.assertEqual(
             resp["result"]["structuredContent"]["report_sha256"],
             cli_res["report_sha256"],
+        )
+
+        # P1-5: MCP tool accepts authorized_successions with CLI parity.
+        succ_payload = _valid_proposal_payload()
+        succ_payload["after_core_challenges"][0]["affected_bearer"] = "bearer_b"  # type: ignore[index]
+        succ_payload["authorized_successions"] = [
+            {
+                "challenge_id": "c-bearer-harm",
+                "from_bearer": "bearer_a",
+                "to_bearer": "bearer_b",
+                "authorized_by": ["challenger_1"],
+            }
+        ]
+        cli_succ = mrg.evaluate_meta_revision_proposal(succ_payload)
+        self.assertEqual(cli_succ["decision"]["verdict"], "DING")
+        resp_succ = mcp_server.handle_rpc_request({
+            "jsonrpc": "2.0",
+            "id": 79,
+            "method": "tools/call",
+            "params": {"name": "mirror_meta_revision_check", "arguments": succ_payload},
+        })
+        self.assertIsNotNone(resp_succ)
+        self.assertFalse(resp_succ["result"]["isError"])
+        self.assertEqual(
+            resp_succ["result"]["structuredContent"]["report_sha256"],
+            cli_succ["report_sha256"],
         )
 
         bad_resp = mcp_server.handle_rpc_request({

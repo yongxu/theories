@@ -9,16 +9,16 @@
     "Fixes LTEE v1 bugs documented in q14-ltee-citplus-prospective-v1/RESULTS.md §5 & §5.1 (dead else branch omitting H1/rate tests, NC3 QOld-hidden Reading-B gap, REL606 lookup fallback, pre-freeze count leakage, underpowered design unflagged, forced-clean NC1, and SPEC4 qNew >= QOld refinement omission)",
     "Adaptive-observer caveat: evaluator.py stratified permutation test is exact fixed-prediction conditional hypergeometric permutation (direct enumeration or exact integer DP convolution), not adaptive LOO re-fitting"
   ],
-  "erratum_path": null,
+  "erratum_path": "empirical/external/q14-prospective-qold-benchmark-v2/ERRATUM.md",
   "experiment_id": "Q14-PROSPECTIVE-QOLD-BENCHMARK-V2",
   "external_private_files": [],
   "freeze_spec_path": "empirical/external/q14-prospective-qold-benchmark-v2/FREEZE-SPEC.json",
   "freeze_spec_sha256": "70356bc33ce1007050f1fece355b64be7faa84c14e7b030addf9b60745a7e2e1",
-  "manifest_sha256": "e33467d53abc529d5e9489e44ad84f7bd62c52ec63aaad52b92153686ec7e0a1",
+  "manifest_sha256": "6d315ac4f617c46bdc0e9ec7424bf2bfa047532a3f6e463d0c87083e1adb36a5",
   "overall_verdict": "WEI",
   "quarantined": false,
   "results_path": "empirical/external/q14-prospective-qold-benchmark-v2/RESULTS.md",
-  "results_sha256": "d46ddfdfec7f5e2dcf9e3d1130239c7d2cd410809fcd42eda7aae8a0496b6819",
+  "results_sha256": "b7a8e20a11060acb280d4a9cb112f9f08ae8ff1718d51791c63dc87f48599cb8",
   "schema": "empirical-verdict-manifest/v1",
   "standing": "external-world"
 }

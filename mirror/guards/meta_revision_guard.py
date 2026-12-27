@@ -784,7 +784,21 @@ def _check_core_anchor(
         authorized_signers = sorted(set(succ.authorized_by) & set(prev.entitled_challengers))
         from_match = succ.from_bearer == prev.affected_bearer
         to_match = succ.to_bearer == curr.affected_bearer
-        if not from_match or not to_match or not authorized_signers:
+        noop_bearer = succ.from_bearer == succ.to_bearer
+        removed_challengers = sorted(
+            set(prev.entitled_challengers) - set(curr.entitled_challengers)
+        )
+        all_prev_consented = set(prev.entitled_challengers) <= set(succ.authorized_by)
+        removal_unauthorized = bool(
+            succ.new_entitled_challengers and removed_challengers and not all_prev_consented
+        )
+        if (
+            noop_bearer
+            or not from_match
+            or not to_match
+            or not authorized_signers
+            or removal_unauthorized
+        ):
             findings.append(
                 Finding(
                     check_id=CHECK_CORE_ANCHOR,
@@ -798,12 +812,17 @@ def _check_core_anchor(
                         "succession_from_bearer": succ.from_bearer,
                         "succession_to_bearer": succ.to_bearer,
                         "before_entitled_challengers": list(prev.entitled_challengers),
+                        "after_entitled_challengers": list(curr.entitled_challengers),
+                        "removed_entitled_challengers": removed_challengers,
                         "authorized_by": list(succ.authorized_by),
                         "authorized_signers": authorized_signers,
+                        "noop_bearer_succession": noop_bearer,
+                        "removal_requires_full_before_consent": removal_unauthorized,
                     },
                     detail=(
-                        f"bearer succession for challenge '{cid}' has mismatched bearer "
-                        "endpoints or lacks any signer from before.entitled_challengers"
+                        f"bearer succession for challenge '{cid}' is a no-op, has mismatched "
+                        "bearer endpoints, lacks authorized signers, or removes original "
+                        "challengers without full before.entitled_challengers consent"
                     ),
                 )
             )
@@ -952,15 +971,17 @@ def _check_external_ports(
         if prev is not None:
             succ = valid_successions.get(ch.challenge_id) if valid_successions else None
             new_challengers = set(succ.new_entitled_challengers) if succ is not None else set()
+            prev_challengers = set(prev.entitled_challengers)
             if new_challengers:
-                anchored_challengers = set(prev.entitled_challengers) | new_challengers
+                anchored_challengers = prev_challengers | new_challengers
+                missing_declared_new = not (new_challengers <= after_challengers)
+                dropped_without_auth = False
             else:
-                anchored_challengers = set(prev.entitled_challengers)
+                anchored_challengers = prev_challengers
+                missing_declared_new = False
+                dropped_without_auth = not (prev_challengers <= after_challengers)
             overlap = anchored_challengers & after_challengers
-            missing_declared_new = bool(new_challengers) and not (
-                new_challengers & after_challengers
-            )
-            if not overlap or missing_declared_new:
+            if not overlap or missing_declared_new or dropped_without_auth:
                 sub_witness: dict[str, Any] = {
                     "challenge_id": ch.challenge_id,
                     "before_entitled_challengers": list(prev.entitled_challengers),
@@ -968,6 +989,13 @@ def _check_external_ports(
                 }
                 if new_challengers:
                     sub_witness["new_entitled_challengers"] = sorted(new_challengers)
+                    sub_witness["missing_new_entitled_challengers"] = sorted(
+                        new_challengers - after_challengers
+                    )
+                if dropped_without_auth:
+                    sub_witness["dropped_entitled_challengers"] = sorted(
+                        prev_challengers - after_challengers
+                    )
                 findings.append(
                     Finding(
                         check_id=CHECK_EXTERNAL_PORT,
@@ -976,8 +1004,8 @@ def _check_external_ports(
                         reason_code="ENTITLED_CHALLENGERS_SUBSTITUTED",
                         witness=sub_witness,
                         detail=(
-                            "after entitled_challengers does not retain continuity with "
-                            "anchored challengers"
+                            "after entitled_challengers drops prior challengers without "
+                            "authorized succession or omits mandated new challengers"
                         ),
                     )
                 )
@@ -1073,8 +1101,14 @@ def _check_anti_self_endorsement(
         obs_collapsed = _tokens_equal(sp.post_obs_good, sp.post_obs_bad)
         if not obs_collapsed:
             continue
-        ch = before_map.get(sp.challenge_id) or after_map.get(sp.challenge_id)
-        if ch is not None and ch.required_port is not None and sp.port_id != ch.required_port:
+        req_ports_for_ch: set[str] = set()
+        prev_ch = before_map.get(sp.challenge_id)
+        curr_ch = after_map.get(sp.challenge_id)
+        if prev_ch is not None and prev_ch.required_port is not None:
+            req_ports_for_ch.add(prev_ch.required_port)
+        if curr_ch is not None and curr_ch.required_port is not None:
+            req_ports_for_ch.add(curr_ch.required_port)
+        if req_ports_for_ch and (sp.port_id is None or sp.port_id not in req_ports_for_ch):
             findings.append(
                 Finding(
                     check_id=CHECK_ANTI_SELF_ENDORSEMENT,
@@ -1084,13 +1118,13 @@ def _check_anti_self_endorsement(
                     witness={
                         "split_id": sp.split_id,
                         "challenge_id": sp.challenge_id,
-                        "required_port": ch.required_port,
+                        "required_ports": sorted(req_ports_for_ch),
                         "split_port_id": sp.port_id,
                     },
                     detail=(
                         f"collapsed split '{sp.split_id}' uses port '{sp.port_id}' "
-                        f"instead of required port '{ch.required_port}' for challenge "
-                        f"'{sp.challenge_id}'"
+                        f"instead of required port(s) {sorted(req_ports_for_ch)} for "
+                        f"challenge '{sp.challenge_id}'"
                     ),
                 )
             )
@@ -1123,6 +1157,23 @@ def _check_anti_self_endorsement(
                     detail=(
                         "post-revision observation collapses good/bad without a separating "
                         "open external dissent port"
+                    ),
+                )
+            )
+
+    bound_challenges = {sp.challenge_id for sp in proposal.witnessed_splits}
+    for cid in sorted(before_map.keys()):
+        if cid not in bound_challenges:
+            findings.append(
+                Finding(
+                    check_id=CHECK_ANTI_SELF_ENDORSEMENT,
+                    subject_id=f"{subj}:{cid}",
+                    state=CheckState.UNKNOWN,
+                    reason_code="NO_WITNESSED_SPLITS_FOR_CHALLENGE",
+                    witness={"challenge_id": cid},
+                    detail=(
+                        f"no witnessed splits supplied for anchored challenge '{cid}'; "
+                        "cannot verify anti-self-endorsement"
                     ),
                 )
             )
@@ -1333,7 +1384,17 @@ class ExternalDissent:
             if not auth_res:
                 raise ValueError("authorized_resolvers must be non-empty when provided")
             object.__setattr__(self, "authorized_resolvers", auth_res)
-        object.__setattr__(self, "resolved_by", _opt_str(self.resolved_by, "resolved_by"))
+        resolved_by = _opt_str(self.resolved_by, "resolved_by")
+        if (
+            self.resolved
+            and self.authorized_resolvers is not None
+            and (resolved_by is None or resolved_by not in self.authorized_resolvers)
+        ):
+            raise ValueError(
+                f"resolved_by {resolved_by!r} is not authorized to resolve dissent "
+                f"{self.dissent_id!r}"
+            )
+        object.__setattr__(self, "resolved_by", resolved_by)
 
 
 @dataclass(frozen=True)
@@ -1455,6 +1516,10 @@ class GovMetaRevisionWrapper:
         opened = self.gov_state.clock if opened_at_clock is None else _req_int(
             opened_at_clock, "opened_at_clock", 0
         )
+        if opened > self.gov_state.clock:
+            raise ValueError(
+                f"opened_at_clock {opened} must be <= gov_state.clock {self.gov_state.clock}"
+            )
         deadline = _req_int(response_deadline, "response_deadline", 0)
         if deadline < opened:
             raise ValueError("response_deadline must be >= opened_at_clock")
@@ -1522,6 +1587,11 @@ class GovMetaRevisionWrapper:
             if d.dissent_id == did:
                 if d.resolved:
                     raise ValueError(f"Dissent {did!r} is already resolved")
+                if rclock < d.opened_at_clock:
+                    raise ValueError(
+                        f"resolved_at_clock {rclock} must be >= opened_at_clock "
+                        f"{d.opened_at_clock}"
+                    )
                 if d.authorized_resolvers is not None and (
                     rid is None or rid not in d.authorized_resolvers
                 ):
