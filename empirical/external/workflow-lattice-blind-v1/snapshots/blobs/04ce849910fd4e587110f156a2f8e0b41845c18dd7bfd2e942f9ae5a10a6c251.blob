@@ -1,0 +1,54 @@
+name: Fuzzing
+on: [pull_request]
+permissions:  # added using https://github.com/step-security/secure-workflows
+  contents: read
+
+jobs:
+  # Run all fuzzing tests. Some of them use Go 1.18's testing.F.
+  # Others use https://github.com/AdaLogics/go-fuzz-headers.
+  ci_fuzz:
+    name: CI Fuzz
+    if: github.repository == 'containerd/containerd'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+    - name: Build Fuzzers
+      id: build
+      uses: google/oss-fuzz/infra/cifuzz/actions/build_fuzzers@c8c1b257db4da92299bdf9fd058fff1bb008b2ad # ubuntu-24-04 support
+      with:
+        oss-fuzz-project-name: 'containerd'
+        language: go
+    - name: Run Fuzzers
+      uses: google/oss-fuzz/infra/cifuzz/actions/run_fuzzers@c8c1b257db4da92299bdf9fd058fff1bb008b2ad # ubuntu-24-04 support
+      with:
+        oss-fuzz-project-name: 'containerd'
+        fuzz-seconds: 300
+        language: go
+      continue-on-error: true
+    - name: Upload Crash
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: failure() && steps.build.outcome == 'success'
+      with:
+        name: artifacts
+        path: ./out/artifacts
+
+  # Make sure all fuzzing tests which use Go 1.18's testing.F are
+  # runnable with go test -fuzz.
+  go_test_fuzz:
+    name : go test -fuzz
+    if: github.repository == 'containerd/containerd'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/install-go
+      - run: script/go-test-fuzz.sh
+      - name: Upload Crash
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: go-test-fuzz-artifacts
+          path: "**/testdata/fuzz/**"
+          if-no-files-found: ignore
