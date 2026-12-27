@@ -1589,14 +1589,17 @@ class TestS5GovernanceChecks(unittest.TestCase):
             self.assertTrue(errs)
             self.assertIn("SHA-256 mismatch", errs[0])
 
-        # Fenced-code row and section 5.2 rows must not be parsed as DE cards; malformed DE-4X in 5.1 caught
+        # Fenced-code row (incl. mismatched closing fence char), ### 5.10, and section 5.2 rows
+        # must not be parsed as DE cards; malformed DE-4X in 5.1 caught
         pad = "\n" * 184
         sample_md = (
             pad
             + "### 5.1 增补\n"
-            + "```markdown\n| **DE-99** | fake |\n```\n"
+            + "```markdown\n~~~\n| **DE-99** | fake inside mismatched fence |\n```\n"
             + "| **DE-45** | real |\n"
             + "| **DE-4X** | bad |\n"
+            + "### 5.10 附注表\n"
+            + "| **DE-02** | must not match 5.1 |\n"
             + "### 5.2 勘误索引\n"
             + "| **DE-01** | errata reference |\n"
         )
@@ -1604,7 +1607,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
         self.assertEqual(ids, ["DE-45"])
         self.assertTrue(any("DE-4X" in e for e in errs), errs)
 
-    def test_check1b_append_only_and_immutability_vs_base(self) -> None:
+    def test_check1b_append_only_ci_fallback_and_immutability_vs_base(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             sha = _init_temp_git_repo(root)
@@ -1614,42 +1617,66 @@ class TestS5GovernanceChecks(unittest.TestCase):
             de_path.write_text(json.dumps(base_de), encoding="utf-8")
             subprocess.run(["git", "add", "history/archaeology/data/dead_ends.json"], cwd=root, check=True)
             subprocess.run(["git", "commit", "-q", "-m", "base dead_ends"], cwd=root, check=True)
+            # Second commit so HEAD~1..HEAD is a valid non-empty diff range
+            (root / "mirror" / "mirror_core.py").write_text("VALUE = 2\n", encoding="utf-8")
+            subprocess.run(["git", "add", "mirror/mirror_core.py"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "second"], cwd=root, check=True)
+
+            # CI without --diff-range must fail closed instead of silently skipping
+            ci_errs = CV.check_dead_ends_append_only_vs_base(
+                root,
+                base_de,
+                None,
+                env={"GITHUB_ACTIONS": "true", "GITHUB_EVENT_NAME": "push"},
+            )
+            self.assertTrue(any("failed to resolve diff range" in e for e in ci_errs), ci_errs)
 
             # Rewriting historical field fails
             mut_field = self._base_dead_ends(sha[:10])
             mut_field["items"][0]["value_verdict"] = "tampered"
-            errs = CV.check_dead_ends_append_only_vs_base(root, mut_field, "HEAD~0..HEAD")
+            errs = CV.check_dead_ends_append_only_vs_base(root, mut_field, "HEAD~1..HEAD", env={})
             self.assertTrue(any("value_verdict mutated" in e for e in errs), errs)
 
             # Deleting log entry fails
             del_log = self._base_dead_ends(sha[:10])
             del_log["items"][0]["log"] = []
-            errs_log = CV.check_dead_ends_append_only_vs_base(root, del_log, "HEAD~0..HEAD")
+            errs_log = CV.check_dead_ends_append_only_vs_base(root, del_log, "HEAD~1..HEAD", env={})
             self.assertTrue(any("append-only prefix" in e for e in errs_log), errs_log)
 
             # Dropping base item fails
             drop_item = self._base_dead_ends(sha[:10])
             drop_item["items"] = []
-            errs_drop = CV.check_dead_ends_append_only_vs_base(root, drop_item, "HEAD~0..HEAD")
+            errs_drop = CV.check_dead_ends_append_only_vs_base(root, drop_item, "HEAD~1..HEAD", env={})
             self.assertTrue(any("append-only order/no-deletion" in e for e in errs_drop), errs_drop)
 
             # Changing status without kind='status' log entry fails
             chg_st = self._base_dead_ends(sha[:10])
             chg_st["items"][0]["status"] = "resolved"
-            errs_st = CV.check_dead_ends_append_only_vs_base(root, chg_st, "HEAD~0..HEAD")
+            errs_st = CV.check_dead_ends_append_only_vs_base(root, chg_st, "HEAD~1..HEAD", env={})
             self.assertTrue(any("without appending a kind='status'" in e for e in errs_st), errs_st)
 
-    def test_check1c_atlas_governance_parity_and_canonical_de_ids(self) -> None:
+    def test_check1c_atlas_full_parity_and_canonical_de_ids(self) -> None:
         de = self._base_dead_ends()
         atlas = json.loads(json.dumps(de))
         self.assertEqual(CV.check_dead_ends_atlas_parity(de, atlas), [])
+
         atlas["items"][0]["log"] = []
+        atlas["items"][0]["status"] = "resolved"
+        atlas["items"][0]["value_verdict"] = "rewritten"
         errs = CV.check_dead_ends_atlas_parity(de, atlas)
         self.assertTrue(any("DE-01.log drifted" in e for e in errs), errs)
+        self.assertTrue(any("DE-01.status drifted" in e for e in errs), errs)
+        self.assertTrue(any("DE-01.value_verdict drifted" in e for e in errs), errs)
 
-        bad_items = [{"id": "DE-048", "status": "standing", "status_as_of": "218a66b2d4"}]
-        errs_id = CV.validate_red_card_statuses(bad_items, "dead_ends.json")
-        self.assertTrue(any("non-canonical DE card id 'DE-048'" in e for e in errs_id), errs_id)
+        for bad_id in ("DE-048", "DX-48"):
+            bad_items = [{"id": bad_id, "status": "standing", "status_as_of": "218a66b2d4"}]
+            errs_id = CV.validate_red_card_statuses(
+                bad_items, "dead_ends.json", require_all_canonical_ids=True
+            )
+            self.assertTrue(
+                any(f"non-canonical DE card id '{bad_id}'" in e for e in errs_id),
+                errs_id,
+            )
 
     def test_check2_immutable_commits_rejects_main_short_and_unknown_hex(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -1687,6 +1714,32 @@ class TestS5GovernanceChecks(unittest.TestCase):
             good = self._base_dead_ends(sha1[:10])
             self.assertEqual(CV.check_rl_de_bidirectional_and_evidence(root, good), [])
 
+            # Restored negative assertions: dangling RL-99 & RL<->DE asymmetry & missing DE-45 evidence
+            bad_rl = self._base_dead_ends(sha1[:10])
+            bad_rl["items"][0]["rules"] = ["RL-99"]
+            errs_rl = CV.check_rl_de_bidirectional_and_evidence(root, bad_rl)
+            self.assertTrue(any("unknown rule RL-99" in e for e in errs_rl), errs_rl)
+            self.assertTrue(any("asymmetry for RL-01" in e for e in errs_rl), errs_rl)
+
+            bad_ev = self._base_dead_ends(sha1[:10])
+            (root / "docs" / "RED-LINES.zh.md").write_text(
+                "### `RL-01` · Test\n- **basis:** `[DE-01, DE-45]`\n",
+                encoding="utf-8",
+            )
+            bad_ev["items"].append(
+                {
+                    "id": "DE-45",
+                    "grade": "D",
+                    "action": "freeze_retire",
+                    "status": "standing",
+                    "status_as_of": sha1[:10],
+                    "rules": ["RL-01"],
+                    "evidence": ["HEAD:empirical/does-not-exist/RESULTS.md"],
+                }
+            )
+            errs_ev = CV.check_rl_de_bidirectional_and_evidence(root, bad_ev)
+            self.assertTrue(any("missing at entry commit" in e for e in errs_ev), errs_ev)
+
             # Duplicate RL heading & missing basis (no silent DOTALL bleed!)
             bad_rl_text = (
                 "### `RL-01` · One\nno basis here\n"
@@ -1698,13 +1751,29 @@ class TestS5GovernanceChecks(unittest.TestCase):
             self.assertTrue(any("duplicate rule heading RL-01" in e for e in parse_errs), parse_errs)
             self.assertTrue(any("RL-11 missing parseable" in e for e in parse_errs), parse_errs)
 
-            # Unsafe refs rejected, archive ref allowed
-            for bad_ref in ("HEAD:../x", "HEAD:/tmp/foo", "HEAD:#L10", "prefix HEAD:mirror/mirror_core.py"):
+            # Unsafe refs rejected (incl. embedded HEAD: even after archive prefix), plain archive ref allowed
+            for bad_ref in (
+                "HEAD:../x",
+                "HEAD:/tmp/foo",
+                "HEAD:#L10",
+                "prefix HEAD:mirror/mirror_core.py",
+                "archive/v1-final:foo HEAD:bar",
+            ):
                 self.assertTrue(CV._validate_evidence_ref(root, bad_ref, "test"), f"should reject {bad_ref}")
             self.assertEqual(
                 CV._validate_evidence_ref(root, "archive/v1-final:old/file.md", "test"),
                 [],
             )
+
+            # Historical path absent at entry.commit MUST fail even if file exists on disk today
+            (root / "docs" / "only_today.md").write_text("new\n", encoding="utf-8")
+            errs_hist = CV._validate_evidence_ref(
+                root,
+                "HEAD:docs/only_today.md",
+                "test",
+                entry_commit=sha1[:10],
+            )
+            self.assertTrue(any("missing at entry commit" in e for e in errs_hist), errs_hist)
 
             # Moved file still resolves via entry.commit
             (root / "mirror" / "moved.py").write_text("X = 1\n", encoding="utf-8")
@@ -1725,14 +1794,19 @@ class TestS5GovernanceChecks(unittest.TestCase):
                 "### `RL-11` · New\n- **basis:** `[DE-48]`\n",
                 encoding="utf-8",
             )
-            ext = self._base_dead_ends(sha1[:10])
+            subprocess.run(["git", "add", "docs/RED-LINES.zh.md"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "add RED-LINES"], cwd=root, check=True)
+            sha2 = subprocess.run(
+                ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=True
+            ).stdout.strip()
+            ext = self._base_dead_ends(sha2[:10])
             ext["items"].append(
                 {
                     "id": "DE-48",
                     "grade": "D",
                     "action": "freeze_retire",
                     "status": "standing",
-                    "status_as_of": sha1[:10],
+                    "status_as_of": sha2[:10],
                     "rules": ["RL-11"],
                     "evidence": ["HEAD:docs/RED-LINES.zh.md"],
                 }
@@ -1746,13 +1820,14 @@ class TestS5GovernanceChecks(unittest.TestCase):
         bad = self._base_dead_ends()
         bad["items"][0]["log"][0]["residual_defect"] = "   "
         bad["summary"]["by_grade"] = {"D": True}
-        bad["summary"]["by_archetype"] = {"invented": 1}
+        bad["summary"]["by_archetype"] = {"invented": 1, "baked_in_premises_and_vacuity": 99}
         errs = CV.check_dead_ends_anti_immunization_and_summary(bad)
         self.assertTrue(any("missing non-empty residual_defect" in e for e in errs), errs)
         self.assertTrue(any("by_grade must be a dict of strict non-negative ints" in e for e in errs), errs)
         self.assertTrue(any("unknown key(s): ['invented']" in e for e in errs), errs)
+        self.assertTrue(any("by_archetype sum=100" in e for e in errs), errs)
 
-    def test_check5_runtime_de30_cjk_adjacent_and_missing_target(self) -> None:
+    def test_check5_runtime_de30_cjk_adjacent_missing_target_and_unmatched_markers(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             gdir = root / "mirror" / "guards"
@@ -1761,23 +1836,70 @@ class TestS5GovernanceChecks(unittest.TestCase):
                 'DE30_BOUNDARY_NOTE = "B-TCB"\ndef f():\n    return {"de30_note": "ok"}\n',
                 encoding="utf-8",
             )
-            # Missing targets reported when require_all_targets=True
             errs_missing = CV.check_runtime_de30_boundary_lint(root, require_all_targets=True)
             self.assertTrue(any("target missing" in e for e in errs_missing), errs_missing)
 
-            # Without missing targets check, clean compat identifiers pass
             self.assertEqual(CV.check_runtime_de30_boundary_lint(root, require_all_targets=False), [])
 
-            # Chinese-adjacent DE-30边界 MUST be caught
             (gdir / "bad_guard.py").write_text("# DE-30边界\n", encoding="utf-8")
             errs = CV.check_runtime_de30_boundary_lint(root, require_all_targets=False)
             self.assertEqual(len(errs), 1, errs)
             self.assertIn("mirror/guards/bad_guard.py:1", errs[0])
             self.assertIn("B-TCB / B-INPUT / B-ORACLE", errs[0])
 
-    def test_check_history_integrity_live_wiring(self) -> None:
-        res = CV.check_history_integrity(REPO_ROOT, diff_range="main..HEAD")
+            # Unmatched S5_DE30_LINT_BEGIN marker in cutover_verify.py must fail
+            wdir = root / "wen" / "scripts"
+            wdir.mkdir(parents=True, exist_ok=True)
+            (wdir / "cutover_verify.py").write_text("# S5_DE30_LINT_BEGIN\n# DE-30\n", encoding="utf-8")
+            errs_m = CV.check_runtime_de30_boundary_lint(root, require_all_targets=False)
+            self.assertTrue(any("unmatched S5_DE30_LINT_BEGIN/END" in e for e in errs_m), errs_m)
+
+    def test_check_history_integrity_live_wiring_and_tamper_detection(self) -> None:
+        mb = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "merge-base", "main", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        head = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        dr = f"{mb}..HEAD" if mb != head else None
+        res = CV.check_history_integrity(REPO_ROOT, diff_range=dr)
         self.assertTrue(res["ok"], res.get("errors"))
+
+        # Non-trivial wiring check: tampered prefix & bare DE-30 in temp repo must fail check_history_integrity
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            sha = _init_temp_git_repo(root)
+            (root / "docs").mkdir(parents=True, exist_ok=True)
+            (root / "docs" / "RED-LINES.zh.md").write_text(
+                "### `RL-01` · One\n- **basis:** `[DE-01]`\n",
+                encoding="utf-8",
+            )
+            hist_data = root / "history" / "archaeology" / "data"
+            hist_ledgers = root / "history" / "archaeology" / "ledgers"
+            hist_data.mkdir(parents=True, exist_ok=True)
+            hist_ledgers.mkdir(parents=True, exist_ok=True)
+            (hist_data / "dead_ends.json").write_text(
+                json.dumps(self._base_dead_ends(sha[:10])),
+                encoding="utf-8",
+            )
+            (hist_ledgers / "dead-ends-and-retractions.zh.md").write_text(
+                "tampered ledger\n",
+                encoding="utf-8",
+            )
+            gdir = root / "mirror" / "guards"
+            gdir.mkdir(parents=True, exist_ok=True)
+            (gdir / "bad.py").write_text("# DE-30边界\n", encoding="utf-8")
+            bad_res = CV.check_history_integrity(root)
+            self.assertFalse(bad_res["ok"])
+            joined = "\n".join(bad_res["errors"])
+            self.assertIn("frozen prefix requires", joined)
+            self.assertIn("DE-30", joined)
 
 
 if __name__ == "__main__":

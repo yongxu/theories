@@ -2104,7 +2104,12 @@ def validate_keys_toml(
     return len(errs) == 0, len(klist), errs
 
 
-def validate_red_card_statuses(items: list[Any], source_label: str) -> list[str]:
+def validate_red_card_statuses(
+    items: list[Any],
+    source_label: str,
+    *,
+    require_all_canonical_ids: bool = False,
+) -> list[str]:
     """Validate contiguous monotonic canonical DE-01..DE-N (N >= 47) red cards."""
     errs: list[str] = []
     seen_red_cards: set[str] = set()
@@ -2115,7 +2120,7 @@ def validate_red_card_statuses(items: list[Any], source_label: str) -> list[str]
             continue
         it_id = str(it.get("id") or "").strip()
         st = it.get("status")
-        if it_id.startswith("DE-") and not RED_CARD_ID_PATTERN.fullmatch(it_id):
+        if (require_all_canonical_ids or it_id.startswith("DE-")) and not RED_CARD_ID_PATTERN.fullmatch(it_id):
             errs.append(
                 f"{source_label} items[{idx}] malformed non-canonical DE card id {it_id!r} "
                 "(expected DE-01..DE-99 or DE-100.. without leading-zero padding)"
@@ -2158,15 +2163,25 @@ def validate_red_card_statuses(items: list[Any], source_label: str) -> list[str]
 
 
 def _strip_markdown_fenced_blocks(md_text: str) -> str:
-    """Replace fenced code block bodies with blank lines, preserving line numbers."""
+    """Replace fenced code block bodies with blank lines, tracking opener char and length."""
     out: list[str] = []
-    in_fence = False
+    fence_char = ""
+    fence_len = 0
     for line in md_text.splitlines():
-        if re.match(r"^\s*(?:```|~~~)", line):
-            in_fence = not in_fence
+        m = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if not fence_char:
+            if m:
+                fence_char = m.group(1)[0]
+                fence_len = len(m.group(1))
+                out.append("")
+                continue
+            out.append(line)
+        else:
+            close_m = re.match(rf"^\s*({re.escape(fence_char)}{{{fence_len},}})\s*$", line)
+            if close_m:
+                fence_char = ""
+                fence_len = 0
             out.append("")
-            continue
-        out.append("" if in_fence else line)
     return "\n".join(out)
 
 
@@ -2178,7 +2193,7 @@ def extract_ledger_md_ids(md_text: str) -> tuple[list[str], list[str]]:
     in_sec51 = False
     for lineno, line in enumerate(cleaned_lines, start=1):
         if lineno > FROZEN_LEDGER_PREFIX_LINES:
-            if line.startswith("### 5.1"):
+            if re.match(r"^###\s+5\.1(?:\s|$)", line):
                 in_sec51 = True
                 continue
             if in_sec51 and line.startswith("### "):
@@ -2225,16 +2240,23 @@ def check_dead_ends_append_only_vs_base(
     root: Path,
     dedata: dict[str, Any],
     diff_range: str | None,
+    *,
+    env: dict[str, str] | None = None,
 ) -> list[str]:
     """Check 1b: Enforce item immutability, no tail drop, and append-only log[] vs diff base."""
-    if not diff_range:
+    resolved_range, range_err = resolve_frozen_range(
+        root, env if env is not None else dict(os.environ), diff_range
+    )
+    if range_err is not None:
+        return [f"dead_ends.json append-only check failed to resolve diff range: {range_err}"]
+    if resolved_range is None:
         return []
-    sep = "..." if "..." in diff_range else ".."
-    if sep not in diff_range:
-        return []
-    base_ref = diff_range.split(sep, 1)[0].strip()
+    sep = "..." if "..." in resolved_range else ".."
+    if sep not in resolved_range:
+        return [f"dead_ends.json append-only check got malformed range: {resolved_range!r}"]
+    base_ref = resolved_range.split(sep, 1)[0].strip()
     if not base_ref:
-        return []
+        return [f"dead_ends.json append-only check got empty base ref in range: {resolved_range!r}"]
     try:
         cp = subprocess.run(
             ["git", "-C", str(root), "show", f"{base_ref}:history/archaeology/data/dead_ends.json"],
@@ -2243,16 +2265,22 @@ def check_dead_ends_append_only_vs_base(
             timeout=10,
             check=False,
         )
-    except (OSError, subprocess.SubprocessError):
-        return []
+    except (OSError, subprocess.SubprocessError) as exc:
+        return [f"dead_ends.json append-only check failed reading base {base_ref}: {exc}"]
     if cp.returncode != 0:
-        return []
+        stderr_l = (cp.stderr or "").lower()
+        if "does not exist in" in stderr_l or "exists on disk, but not in" in stderr_l:
+            return []
+        return [
+            f"dead_ends.json append-only check failed reading base {base_ref} "
+            f"(rc={cp.returncode}): {(cp.stderr or '').strip()}"
+        ]
     try:
         base_data = json.loads(cp.stdout)
     except ValueError as exc:
         return [f"unparseable base dead_ends.json at {base_ref}: {exc}"]
     if not isinstance(base_data, dict) or not isinstance(base_data.get("items"), list):
-        return []
+        return [f"malformed base dead_ends.json at {base_ref}: missing 'items' list"]
 
     errs: list[str] = []
     base_items = [it for it in base_data["items"] if isinstance(it, dict)]
@@ -2305,7 +2333,7 @@ def check_dead_ends_append_only_vs_base(
 
 
 def check_dead_ends_atlas_parity(dedata: dict[str, Any], adata: dict[str, Any]) -> list[str]:
-    """Check 1c: Enforce governance-field parity between dead_ends.json and atlas.json."""
+    """Check 1c: Enforce full field parity between dead_ends.json and atlas.json."""
     errs: list[str] = []
     de_items = [
         it for it in dedata.get("items", []) if isinstance(it, dict) and RED_CARD_ID_PATTERN.fullmatch(str(it.get("id") or "").strip())
@@ -2319,10 +2347,18 @@ def check_dead_ends_atlas_parity(dedata: dict[str, Any], adata: dict[str, Any]) 
         errs.append(f"atlas.json DE IDs ({len(atlas_ids)}) drift from dead_ends.json ({len(de_ids)})")
         return errs
     atlas_by_id = {str(it.get("id") or "").strip(): it for it in atlas_items}
+    parity_fields = (
+        *DEAD_ENDS_ORIGINAL_FIELDS,
+        *DEAD_ENDS_STATUS_FIELDS,
+        "failure_class",
+        "rules",
+        "rules_note",
+        "log",
+    )
     for d_it in de_items:
         de_id = str(d_it.get("id") or "").strip()
         a_it = atlas_by_id[de_id]
-        for fld in ("failure_class", "rules", "rules_note", "log"):
+        for fld in parity_fields:
             if d_it.get(fld) != a_it.get(fld):
                 errs.append(
                     f"atlas.json {de_id}.{fld} drifted from dead_ends.json (rebuild atlas.json)"
@@ -2428,10 +2464,10 @@ def _validate_evidence_ref(
     ref_val = raw_ref.strip()
     if not ref_val:
         return [f"{label} is empty"]
-    if ref_val.startswith(("http://", "https://", "commit ", "tag ", "archive/v1-final:", "refs/salvage/")):
-        return []
     if "HEAD:" in ref_val and not ref_val.startswith("HEAD:"):
         return [f"{label} contains malformed embedded 'HEAD:' prefix: {ref_val!r}"]
+    if ref_val.startswith(("http://", "https://", "commit ", "tag ", "archive/v1-final:", "refs/salvage/")):
+        return []
     if ref_val.startswith("HEAD:"):
         rel_raw = ref_val[5:]
     elif allow_bare_rel:
@@ -2448,19 +2484,6 @@ def _validate_evidence_ref(
     if any(part in ("", ".", "..") for part in parts):
         return [f"{label} contains unsafe traversal segment: {raw_ref!r}"]
 
-    if entry_commit and IMMUTABLE_COMMIT_HEX_RE.fullmatch(entry_commit):
-        try:
-            cp = subprocess.run(
-                ["git", "-C", str(root), "cat-file", "-e", f"{entry_commit}:{rel_clean}"],
-                capture_output=True,
-                timeout=10,
-                check=False,
-            )
-            if cp.returncode == 0:
-                return []
-        except (OSError, subprocess.SubprocessError):
-            pass
-
     root_resolved = root.resolve()
     candidate = root / rel_clean
     try:
@@ -2473,8 +2496,23 @@ def _validate_evidence_ref(
             candidate.resolve(strict=True).relative_to(root_resolved)
         except (OSError, ValueError):
             return [f"{label} symlink escapes repository root or is broken: {raw_ref!r}"]
+
+    if ref_val.startswith("HEAD:") and entry_commit and IMMUTABLE_COMMIT_HEX_RE.fullmatch(entry_commit):
+        try:
+            cp = subprocess.run(
+                ["git", "-C", str(root), "cat-file", "-e", f"{entry_commit}:{rel_clean}"],
+                capture_output=True,
+                timeout=10,
+                check=False,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            return [f"{label} git check failed at {entry_commit}: {exc}"]
+        if cp.returncode == 0:
+            return []
+        return [f"{label} missing at entry commit {entry_commit}: {rel_clean}"]
+
     if not candidate.exists():
-        return [f"{label} missing on disk (and at entry commit): {rel_clean}"]
+        return [f"{label} missing on disk: {rel_clean}"]
     return []
 
 
@@ -2722,6 +2760,21 @@ def check_runtime_de30_boundary_lint(root: Path, *, require_all_targets: bool = 
             except (OSError, UnicodeDecodeError) as exc:
                 errs.append(f"{rel_posix}: unreadable during DE-30 lint: {exc}")
                 continue
+            if rel_posix == "wen/scripts/cutover_verify.py":
+                begin_lines = [i for i, l in enumerate(lines, start=1) if l.strip() == "# S5_DE30_LINT_BEGIN"]
+                end_lines = [i for i, l in enumerate(lines, start=1) if l.strip() == "# S5_DE30_LINT_END"]
+                if len(begin_lines) != len(end_lines) or len(begin_lines) == 0:
+                    errs.append(
+                        f"{rel_posix}: unmatched S5_DE30_LINT_BEGIN/END markers "
+                        f"(begin={begin_lines}, end={end_lines})"
+                    )
+                    continue
+                if any(b >= e for b, e in zip(begin_lines, end_lines)):
+                    errs.append(
+                        f"{rel_posix}: out-of-order S5_DE30_LINT_BEGIN/END markers "
+                        f"(begin={begin_lines}, end={end_lines})"
+                    )
+                    continue
             in_self_block = False
             for lineno, line in enumerate(lines, start=1):
                 if rel_posix == "wen/scripts/cutover_verify.py":
@@ -3283,7 +3336,7 @@ def check_history_integrity(root: Path, *, diff_range: str | None = None) -> dic
             if not isinstance(dedata, dict) or not isinstance(dedata.get("items"), list):
                 errors.append("history/archaeology/data/dead_ends.json must be a JSON object with 'items' list")
             else:
-                errors.extend(validate_red_card_statuses(dedata["items"], "dead_ends.json"))
+                errors.extend(validate_red_card_statuses(dedata["items"], "dead_ends.json", require_all_canonical_ids=True))
                 json_ids = [
                     str(it.get("id") or "").strip()
                     for it in dedata["items"]

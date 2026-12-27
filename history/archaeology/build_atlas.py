@@ -826,7 +826,7 @@ def validate_asset_section(
                     l_commit = entry.get("commit")
                     if not isinstance(l_commit, str) or not COMMIT_HEX_RE.fullmatch(l_commit.strip()):
                         errors.append(
-                            f"{lctx}: 'commit' must be a lowercase hex commit hash (7-40 chars), got {l_commit!r}"
+                            f"{lctx}: 'commit' must be a lowercase hex commit hash (10-40 chars), got {l_commit!r}"
                         )
                     l_kind = entry.get("kind")
                     if not isinstance(l_kind, str) or l_kind not in LOG_KIND_SET:
@@ -3013,6 +3013,25 @@ footer.page-foot {
     return out;
   }
 
+  function getKeyLogs(it) {
+    return (it.log || []).filter(function (e) {
+      return e && (e.kind === "correction" || e.kind === "counterevidence");
+    });
+  }
+
+  function renderVerdictWithOverlay(it) {
+    const keyLogs = getKeyLogs(it);
+    if (!keyLogs.length) {
+      return esc(it.value_verdict);
+    }
+    const overlayHtml = keyLogs.map(function (e) {
+      const label = e.kind === "counterevidence" ? "反证" : "勘误";
+      return "<div><strong>[" + label + " @ " + esc(e.commit || "") + "]</strong> " +
+        esc(e.note || "") + (e.residual_defect ? "（残留缺陷：" + esc(e.residual_defect) + "）" : "") + "</div>";
+    }).join("");
+    return overlayHtml + '<div style="margin-top:4px;color:var(--ink-muted)"><strong>[历史原判]</strong> ' + esc(it.value_verdict) + "</div>";
+  }
+
   function renderAssetCard(it) {
     const isOpen = state.openIds.has(it.id);
     const lensBadges = (it.lenses || []).map(function (lv) {
@@ -3163,7 +3182,7 @@ footer.page-foot {
               "<td>" + esc(it.kind) + '<br><span style="color:var(--ink-faint)">' + esc(it.domain) + "</span></td>" +
               "<td><strong>" + esc(it.title) + '</strong><br><span style="color:var(--ink-faint);font-family:var(--font-mono);font-size:11px">' + esc(it.metrics) + "</span></td>" +
               "<td><code>" + esc(it.location) + "</code></td>" +
-              "<td>" + esc(it.value_verdict) + "</td>" +
+              "<td>" + renderVerdictWithOverlay(it) + "</td>" +
             "</tr>"
           );
         }).join("") +
@@ -3226,8 +3245,6 @@ footer.page-foot {
       return;
     }
     grid.innerHTML = red.map(function (it) {
-      const hasCorr = (it.log || []).some(function (e) { return e.kind === "correction" || e.kind === "counterevidence"; });
-      const latestNote = hasCorr ? it.log.filter(function (e) { return e.kind === "correction" || e.kind === "counterevidence"; }).slice(-1)[0].note : "";
       return (
         '<div class="redcard-item" data-red-id="' + esc(it.id) + '">' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' +
@@ -3239,8 +3256,7 @@ footer.page-foot {
             (it.status ? '<span class="badge badge-status-' + esc(it.status) + '">' + esc(it.status === "resolved" ? "RESOLVED" : it.status === "narrowed" ? "NARROWED: " + (it.status_detail || "") : "STANDING") + "</span>" : "") +
           "</div>" +
           "<h4>" + esc(it.title) + "</h4>" +
-          (latestNote ? "<p><strong>[勘误/反证]</strong> " + esc(latestNote) + "</p>" : "") +
-          "<p>" + (hasCorr ? "<strong>[历史原判]</strong> " : "") + esc(it.value_verdict) + "</p>" +
+          "<p>" + renderVerdictWithOverlay(it) + "</p>" +
         "</div>"
       );
     }).join("");

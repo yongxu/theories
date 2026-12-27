@@ -139,7 +139,7 @@ BEI [HARD_FLOOR_BREACH] 01ff72d103~5..01ff72d103: 2 hard-floor breach(es), 1 dri
   [DRIFT] UNINTEGRATED_SPRAWL_EXCEEDED: unintegrated_sprawl_files=14 (core_debt_ledger_touches=3) exceeds threshold 10.
   Probes (voluntary, non-blocking):
     - Check docs/LOOP.md and the original question: record a clear verdict on main or connect these new files back to an existing test/ledger anchor.
-  Limit: 验 ⊭: structural git metrics do not measure semantic truth or human comprehension (B-INPUT)
+  Limit: 验 ⊭: structural git metrics do not measure semantic truth or human comprehension (B-INPUT/B-ORACLE)
 EXIT=1
 ```
 
