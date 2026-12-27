@@ -4242,6 +4242,11 @@ GRANDFATHERED_HOST_PATH_FILES: frozenset[str] = frozenset(
         "empirical/synthetic/unified-dynamics-lab/sandbox/results/bb3_bb4_metrics.json",
         "empirical/synthetic/unified-dynamics-lab/sandbox/results/llm_metrics.json",
         "empirical/synthetic/unified-dynamics-lab/v3_frontiers/04_symbiogenesis_phase_law/symbiogenesis_phase_sim.py",
+        # Frozen SHA-256-locked verbatim public OSS GitHub workflow snapshots (MIR-WL-EXT-1)
+        "empirical/external/workflow-lattice-blind-v1/snapshots/blobs/07b81efd682c462551827c55fc75cadbb597e4e98b44521c5b2de1435dfb7449.blob",
+        "empirical/external/workflow-lattice-blind-v1/snapshots/blobs/19fee1d27ceec3bc92f03292e36e08c7664a3d3959791a14ddb925e690d89e41.blob",
+        "empirical/external/workflow-lattice-blind-v1/snapshots/blobs/37815e70a32fb739da36c993eeaacf5ba5ac1d82b77f8de88554919c7354d30f.blob",
+        "empirical/external/workflow-lattice-blind-v1/snapshots/blobs/7d09f0ae744ba64f7fa688beaf121af11273ae82c4f5e842d2a91caa9e565ed6.blob",
     }
 )
 
