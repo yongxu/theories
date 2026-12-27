@@ -187,7 +187,7 @@ PINNED_MANIFEST: dict[str, Any] = {
 # BEGIN EXTENSION_PINNED_MANIFEST (regenerate via `python3 -B formal/scripts/check_spine_contract.py --print-extension-manifest`)
 EXTENSION_PINNED_MANIFEST: dict[str, Any] = {
     "contract_rel": "formal/Dao/Test/ExtensionChallengeContract.lean",
-    "file_sha256": "8bc749225f9811851371069596acb7481a61eee07ce19afd1381b1d044b20fce",
+    "file_sha256": "dd384bf302e1336f9b31be62358064c92a7b99a34876e356429b79bc5e06721c",
     "declarations": {
         "challenge_landedCatchConservationLaw": {
             "target": "Dao.Alignment.Theory.VortexAndRepair.landedCatchConservationLaw",
@@ -352,6 +352,34 @@ EXTENSION_PINNED_MANIFEST: dict[str, Any] = {
         "challenge_twoLocalFixesSealEscapeWitness": {
             "target": "Dao.Core.Structure.CompositionalRefinementCost.twoLocalFixesSealEscapeWitness",
             "signature_sha256": "c63d7ba0ea189c349f620aa126135b36b6a95cb3632105c8816de9229376826c"
+        },
+        "challenge_coupledGainSubcriticalIff": {
+            "target": "Dao.Alignment.Theory.OpenCoupledEscrow.coupledGainSubcriticalIff",
+            "signature_sha256": "c216a8039a6fa3ffafe680ac136ece7e1b3769f12288ed1e421342262d6cc0cd"
+        },
+        "challenge_coupledTwoChannelSmallGain": {
+            "target": "Dao.Alignment.Theory.OpenCoupledEscrow.coupledTwoChannelSmallGain",
+            "signature_sha256": "35c732e0058a1498381490e7f54cf6c631ebbf7cdaae37e98f0215ecc5d44dd9"
+        },
+        "challenge_escrowSingleTxPhaseBoundary": {
+            "target": "Dao.Alignment.Theory.OpenCoupledEscrow.escrowSingleTxPhaseBoundary",
+            "signature_sha256": "f3af6ac7f4111b159e087c905ca548b733bf912b23402ec8f8b728ca89c8e804"
+        },
+        "challenge_restrictMake_restoration_iff": {
+            "target": "Dao.Alignment.Theory.MutualNourishment.restrictMake_restoration_iff",
+            "signature_sha256": "03c80a635b22b354e566afe8424805dbcc26c3d1704e09a1fb4b21cdb61ca210"
+        },
+        "challenge_twoActor_turnDeficit_bound": {
+            "target": "Dao.Alignment.Theory.MutualNourishment.twoActor_turnDeficit_bound",
+            "signature_sha256": "84b32983324c74a95dc3beab7c14deccd5a4dda5a6458a6760f6e6b64207705d"
+        },
+        "challenge_enactment_breaks_paramIndep": {
+            "target": "Dao.Alignment.Theory.MutualNourishment.enactment_breaks_paramIndep",
+            "signature_sha256": "008553181ae2333a5a4edb59502621cce592788a7369043c709cc0d47619e64a"
+        },
+        "challenge_meadowNorms_separation": {
+            "target": "Dao.Alignment.Theory.MutualNourishment.meadowNorms_separation",
+            "signature_sha256": "47e7f3f6668d7fbfdba5b07493935d32a99590d85c2ddaf438047d218904bb31"
         }
     }
 }
