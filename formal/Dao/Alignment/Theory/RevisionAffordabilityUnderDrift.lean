@@ -36,8 +36,8 @@ regeneration (`c.rate * s.bias = c.regen`) at the reserve floor (`s.base = c.flo
 once revision fees exceed regeneration (`c.regen < c.rev + c.slope * s.bias`) and mismatch shock is
 positive (`0 < c.shock`), an omniscient chooser fails membership in `OneOperator.CanKeep (omniTriple c) s`
 — for every admissible `a₁` and `fresh₁`, some permitted `w₁` forces a floor breach within two steps
-(`alignedHighBiasBoundedTwoStepFailure`; `.adopt` breaches even at `w₁ = s.regime`, whereas `.keep`/`.push`
-may survive if `w₁` does not flip; does NOT require `0 < s.bias`, `readCaptured`, or `revCaptured`).
+(`alignedHighBiasBoundedTwoStepFailure`; `.adopt` breaches even at `w₁ = s.regime`, whereas `.keep` (and
+`.push` when `rate = 0`) may survive if `w₁` does not flip; does NOT require `0 < s.bias`, `readCaptured`, or `revCaptured`).
 
 **Main theorem.** `capturedPortResponseConflict`: whenever `readCaptured c s`,
 `∀ r, c.worlds r r`, `0 < c.floor`, and `s.base + c.regen < c.floor + c.shock`,
@@ -266,7 +266,7 @@ def safeStep (c : Cfg) (s : St) (a : Act) : Prop :=
   c.floor ≤ s.base ∧ Enabled (coupledProcess c) s a ∧
     ∀ t, (coupledProcess c).step s a t → c.floor ≤ t.base
 
-/-! ### Pure Arithmetic & Kernel Helpers (checked externally via `#print axioms` / `nanoda-v3`) -/
+/-! ### Pure Arithmetic & Kernel Helpers (`#print axioms` reported separately; `nanoda-v3` receipt pending after merge) -/
 
 private theorem natSuccSubSucc (x y : Nat) : x + 1 - (y + 1) = x - y := by
   induction y with
@@ -925,7 +925,7 @@ theorem alignedHighBiasBoundedTwoStepFailureLe (c : Cfg) (s : St)
 `c.rate * s.bias = c.regen`, `c.regen < c.rev + c.slope * s.bias`, and `0 < c.shock`: for every
 admissible `a₁` and `fresh₁`, some permitted `w₁` forces a floor breach within two steps (regardless
 of chooser memory). Does NOT require `0 < s.bias` (`.adopt` breaches even at `w₁ = s.regime`;
-`.keep`/`.push` may stay at `base = floor` if `w₁` does not flip). -/
+`.keep`, and `.push` when `rate = 0`, may stay at `base = floor` if `w₁` does not flip). -/
 theorem alignedHighBiasBoundedTwoStepFailure (c : Cfg) (s : St)
     (hWorlds : c.worlds = fun _ _ => True) (hFloorPos : 0 < c.floor) (hBaseEq : s.base = c.floor)
     (hAlign : s.align = s.regime) (hRate : c.rate * s.bias = c.regen)
