@@ -117,20 +117,32 @@ impl LowerScope {
     }
 
     /// Visible (`sc.in_sight()`) local `{{...}}` instance binders, shifted and zonked at `sc.ctx.len()`.
-    pub(super) fn visible_instances(&self, mctx: &MetaCtx) -> Vec<(String, u32, UTm)> {
+    /// Fails closed with `E-GEN-INST-LIMIT` if shifting or zonking any visible candidate fails.
+    pub(super) fn visible_instances(&self, mctx: &MetaCtx, pos: usize) -> R<Vec<(String, u32, UTm)>> {
         let mut out = Vec::new();
         for i in self.in_sight() {
             let at = self.names.len() - 1 - i as usize;
             if !self.local_instances.get(at).copied().unwrap_or(false) {
                 continue;
             }
-            if let Ok(shifted) = self.utys[at].shift(i + 1, 0, 0) {
-                if let Ok(z) = mctx.zonk_utm_at(&shifted, self.ctx.len()) {
-                    out.push((said(&self.names[at]), i, z));
-                }
-            }
+            let label = said(&self.names[at]);
+            let shifted = self.utys[at].shift(i + 1, 0, 0).map_err(|e| {
+                GeneralError::new(
+                    "E-GEN-INST-LIMIT",
+                    pos,
+                    format!("移位可见局部实例「{label}」类型失败：{}", e.msg),
+                )
+            })?;
+            let z = mctx.zonk_utm_at(&shifted, self.ctx.len()).map_err(|e| {
+                GeneralError::new(
+                    "E-GEN-INST-LIMIT",
+                    pos,
+                    format!("化简可见局部实例「{label}」类型失败：{}", e.msg),
+                )
+            })?;
+            out.push((label, i, z));
         }
-        out
+        Ok(out)
     }
 
     /// Extract leading instance mask from a `GenTerm` Pi/Arrow type (e.g. `∀ {{h : C}}, ...`).

@@ -165,13 +165,14 @@ pub(super) struct InstantiatedGlobal {
 
 /// Resolve a ground target class goal `goal_z` at depth 0 under strict Rule A1.
 ///
-/// - `local_candidates`: visible (`sc.in_sight()`) local `{{...}}` binders `(label, db_idx, shifted_zonked_ty)`.
+/// - `local_candidates`: visible (`sc.in_sight()`) local `{{...}}` binders
+///   `(label, db_idx, shifted_zonked_ty, rigid_head)`.
 /// - `goal_rigid_head`: rigid (non-unfoldable) head name of `goal_z`, if any.
 /// - `instantiate_global`: instantiates a `典例` entry with fresh universe/implicit metas inside `probe`.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn resolve_instance_depth0<F>(
     table: &InstanceTable,
-    local_candidates: &[(String, u32, UTm)],
+    local_candidates: &[(String, u32, UTm, Option<String>)],
     goal_rigid_head: Option<&str>,
     sem: &mut Sem,
     ctx: &[Entry],
@@ -198,7 +199,12 @@ where
     let mut saw_local_meta = false;
 
     // 1. Collect ALL matching visible local `{{...}}` candidates.
-    for (label, var_idx, cand_ty_z) in local_candidates {
+    for (label, var_idx, cand_ty_z, local_rigid) in local_candidates {
+        if let (Some(lh), Some(gh)) = (local_rigid.as_deref(), goal_rigid_head) {
+            if lh != gh {
+                continue;
+            }
+        }
         checked += 1;
         if checked > MAX_INST_CANDIDATES {
             return Err(InstanceError::new(
@@ -209,8 +215,14 @@ where
         if cand_ty_z.has_any_meta() {
             if allow_defer {
                 saw_local_meta = true;
+                continue;
             }
-            continue;
+            return Err(InstanceError::new(
+                "E-GEN-INST-AMBIGUOUS",
+                format!(
+                    "规则 A1 拒收实例歧义：{site_label} 目标「{goal_desc}」无法排除可见局部实例「{label}」（其类型仍含未解元变量）；请补充类型注解或改用 `(@ {callee_name} ...)` 显式指定"
+                ),
+            ));
         }
         let mut probe = mctx.clone();
         match probe.unify_tm(sem, ctx, cand_ty_z, goal_z) {

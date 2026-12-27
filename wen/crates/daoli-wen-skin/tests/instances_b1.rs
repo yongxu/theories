@@ -515,3 +515,42 @@ fn reach_out_export_filtering_and_printer_and_untyped_ind_rejected() {
         .expect_err("立型 must reject untyped {{x}}");
     assert_eq!(err.code, "E-GEN-SYNTAX", "unexpected: {err}");
 }
+
+#[test]
+fn unresolved_local_candidate_fails_closed_instead_of_skipping_to_global() {
+    // Same rigid class `示类`: inside `(λ {{h : 示类 _}} => 取示 数零) (示证 数)`,
+    // the lambda is lowered with `expected = None`, so `h`'s type is `示类 ?a` when
+    // `取示 数零` runs. Rule A1 must NOT silently skip `h` and pick global `典例 数示`.
+    let src_meta = "\
+篇 LOCMETA 「局部未解元」 「LocalMeta」。
+立型 示类 (A : Type 0) : 理境 | 构 示证 (A : Type 0) : 示类 A。
+典例 数示 : 示类 数 := 示证 数。
+律曰 取示 {A : Type 0} {{h : 示类 A}} (x : A) : 示类 A 证 := h。
+律曰 坏调 : 示类 数 证 :=
+  (λ {{h : 示类 _}} => 取示 数零) (示证 数)。
+";
+    let mut s = GeneralSession::with_bootstrap().unwrap();
+    let err = s
+        .compile(src_meta)
+        .expect_err("unresolved local {{h : 示类 ?a}} must fail closed instead of picking global 数示");
+    assert_eq!(err.code, "E-GEN-INST-AMBIGUOUS", "unexpected: {err}");
+    assert!(err.msg.contains("h"), "must name local candidate h: {}", err.msg);
+    assert!(err.msg.contains("(@ 取示"), "must suggest (@ 取示 ...): {}", err.msg);
+
+    // By contrast, an unrelated rigid class `{{k : 别类 _}}` does NOT block resolving `示类 数` to `数示`:
+    // it must NOT return `E-GEN-INST-AMBIGUOUS` (only the lambda's own `_` remains unsolved at boundary).
+    let src_unrelated = "\
+篇 LOCMETA2 「异类不阻」 「UnrelatedClassOk」。
+立型 示类 (A : Type 0) : 理境 | 构 示证 (A : Type 0) : 示类 A。
+立型 别类 (A : Type 0) : 理境 | 构 别证 (A : Type 0) : 别类 A。
+典例 数示 : 示类 数 := 示证 数。
+律曰 取示 {A : Type 0} {{h : 示类 A}} (x : A) : 示类 A 证 := h。
+律曰 好调 : 示类 数 证 :=
+  (λ {{k : 别类 _}} => 取示 数零) (别证 数)。
+";
+    let mut s2 = GeneralSession::with_bootstrap().unwrap();
+    let err2 = s2
+        .compile(src_unrelated)
+        .expect_err("lambda's own unsolved `_` still surfaces as E-GEN-UNSOLVED-META");
+    assert_eq!(err2.code, "E-GEN-UNSOLVED-META", "unrelated rigid class must not trigger E-GEN-INST-AMBIGUOUS: {err2}");
+}

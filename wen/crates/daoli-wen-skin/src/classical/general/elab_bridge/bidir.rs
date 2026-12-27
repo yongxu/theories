@@ -214,7 +214,14 @@ impl<'v> Lowerer<'v> {
         allow_defer: bool,
         pos: usize,
     ) -> R<ResolveOutcome> {
-        let local_cands = sc.visible_instances(mctx);
+        let local_cands_raw = sc.visible_instances(mctx, pos)?;
+        let local_cands: Vec<(String, u32, UTm, Option<String>)> = local_cands_raw
+            .into_iter()
+            .map(|(label, var_idx, ty_z)| {
+                let rh = self.rigid_head_name(&ty_z);
+                (label, var_idx, ty_z, rh)
+            })
+            .collect();
         let goal_rigid = self.rigid_head_name(goal_z);
         let goal_desc = self.fmt_goal_utm(mctx, sc, univs, goal_z);
         let zctx = zonked_ctx(mctx, sc);
