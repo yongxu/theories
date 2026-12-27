@@ -140,7 +140,7 @@ The centre comes first: the unit and the operator. Rows 01 to 51 follow by modul
 | 65 | `sybilImmuneBrakeAndGriefingWallOnSpine` | `Alignment.Spine` | `globalBrakeCooldownSybilImmuneAndGriefingWall` (drops `Nodup`; open-ID contrast + griefing `PrefixSplit`), `stakeConservedBrakeSybilInvariant` (poor-victim `PrefixSplit` + flat-burn vs. refund) | none |
 | 66 | `correlatedTriageAndHeterogeneousAuditorsOnSpine` | `Alignment.Spine` | `correlatedTriageBeatsSpotCheckCountsIff`, `correlatedTpHelpsVsFpEchoKillsWitness`, `heterogeneousMultiAuditorBoundary` (homogeneous duplication wall + coarse-fiber wall vs. complementary recovery) | none |
 | 67 | `class7AsyncInterleavingAndFlpObstructionOnSpine` | `Alignment.Spine` | orthogonal Class 7 axis: `flpAsyncConsensusImpossibility`, `class7AsyncEscapesSyncViabilityWitness`, `traceEquivPreservesViability`, `nonCommutingRaceSplitsViability`, `trueAsyncEpochFencingPreservesConsensus`, `trueAsyncSingleLeaderCrashWall` | none |
-| 68 | `class8StrategicMultiAgentAndEscrowOnSpine` | `Alignment.Spine` | orthogonal Class 8 axis: `cooperativeViableYetNoNashViable`, `braessAddingSafeOptionBreaksEquilibriumDeadline`, `vcgCoalitionManipulationCollapse`, `discreteMyersonSatterthwaiteDeficit`, `escrowAlignsCoalitionNashWithViability` (drop `AirGapCut`/threshold/dumb baseline) | none |
+| 68 | `class8StrategicMultiAgentAndEscrowOnSpine` | `Alignment.Spine` | orthogonal Class 8 axis: `cooperativeViableYetNoNashViable`, `braessAddingSafeOptionBreaksEquilibriumDeadline`, `vcgCoalitionManipulationCollapse`, `discreteMyersonSatterthwaiteDeficit`, `twoPlayerCommonsPdEscrowAlignment` (drop `AirGapCut`/threshold/dumb baseline) | none |
 | 69 | `openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine` | `Alignment.Spine` | Tier A2 open time-varying net-flow EDF `↔` + exogenous outflow `PrefixSplit` wall: `openTimeVaryingNetFlowEdfAndExogenousOutflowWall` | none |
 | 70 | `chronicDroughtTrilemmaOnSpine` | `Alignment.Spine` | Tier A2 chronic drought finite-sunset duty-cycle trilemma + dumb proportional-scaling baseline check: `chronicDroughtTrilemma` | none |
 | 71 | `hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine` | `Alignment.Spine` | Tier A2 flood-resistant hybrid spot-check Pareto trade-off + deposit anti-flood vs. poor-victim exclusion trilemma: `hybridSpotCheckFloodParetoAndDepositTrilemma` | none |
@@ -1625,7 +1625,7 @@ def row68WitnessCommons := @Dao.Core.Extensions.StrategicMultiAgent.cooperativeV
 def row68WitnessBraess := @Dao.Core.Extensions.StrategicMultiAgent.braessAddingSafeOptionBreaksEquilibriumDeadline
 def row68WitnessVcg := @Dao.Core.Extensions.StrategicMultiAgent.vcgCoalitionManipulationCollapse
 def row68LinkMs := @Dao.Core.Extensions.StrategicMultiAgent.discreteMyersonSatterthwaiteDeficit
-def row68SharpnessEscrow := @Dao.Core.Extensions.StrategicMultiAgent.escrowAlignsCoalitionNashWithViability
+def row68SharpnessEscrow := @Dao.Core.Extensions.StrategicMultiAgent.twoPlayerCommonsPdEscrowAlignment
 
 def row69Flagship := @Dao.Alignment.Spine.openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine
 def row69LinkOpenFlow := @Dao.Alignment.Theory.CompatBoundary.OnlineArrival.openTimeVaryingNetFlowEdfAndExogenousOutflowWall

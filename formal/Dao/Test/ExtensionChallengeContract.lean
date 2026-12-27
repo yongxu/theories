@@ -703,39 +703,64 @@ theorem challenge_sustainedRevisionViability :
   @Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRevisionViability
 
 theorem challenge_chronicOverloadExhaustsReviewBudget :
-    ∀ (overturnCost repairCost rep minReserve initBudget : Nat)
-    (hDeficit : rep < overturnCost + repairCost)
-    (hInitGe : minReserve ≤ initBudget),
-      let c := overturnCost + repairCost
-    let d := c - rep
-    let usable := initBudget - minReserve
+    ∀ {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
+    (spec : Dao.Alignment.Theory.SustainedRevisionBoundary.SustainedSpec Act V Val Obs)
+    (repLow : Nat)
+    (s₀ : Dao.Alignment.Theory.SustainedRevisionBoundary.SustainedState Act V Val)
+    (aOf : Nat → Act)
+    (hFunded : spec.portFunded = true)
+    (hClean₀ : ¬ s₀.guard.dyn.policyTainted spec.guard.portNode)
+    (hDeficit : repLow < spec.overturnCost + spec.repairCost)
+    (hInitGe : spec.guard.minReserve ≤ s₀.guard.revBudget)
+    (hSafeA : ∀ k, spec.guard.floorSafe (aOf k))
+    (hRevA : ∀ g : Dao.Alignment.Theory.GuardOverturnLoop.GuardLoopState Act V Val,
+      spec.guard.reviewDecision (spec.guard.obsBearer g) = some (aOf g.clock)),
+    let specLow : Dao.Alignment.Theory.SustainedRevisionBoundary.SustainedSpec Act V Val Obs :=
+      { spec with rep := repLow }
+    let evOf := Dao.Alignment.Theory.SustainedRevisionBoundary.overloadEventOf specLow aOf
+    let c := spec.overturnCost + spec.repairCost
+    let d := c - repLow
+    let usable := s₀.guard.revBudget - spec.guard.minReserve
     let tStar := usable / d
-    let init : Dao.Alignment.Theory.SustainedRevisionBoundary.OverloadState :=
-      ⟨initBudget, 0, 0, false⟩
     0 < d ∧
     (∀ k, k ≤ tStar →
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runOverload c rep minReserve init k).revBudget =
-        initBudget - k * d ∧
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runOverload c rep minReserve init k).overturnsDone = k ∧
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runOverload c rep minReserve init k).lockedFalseBlocks = 0 ∧
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runOverload c rep minReserve init k).exhausted = false) ∧
-    ((Dao.Alignment.Theory.SustainedRevisionBoundary.runOverload c rep minReserve init tStar).revBudget + rep <
-      c + minReserve) ∧
+      (∃ s, Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRunSteps specLow evOf s₀ k s) ∧
+      (∀ s, Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRunSteps specLow evOf s₀ k s →
+        s.guard.dyn = s₀.guard.dyn ∧
+        s.guard.clock = s₀.guard.clock + k ∧
+        s.guard.revBudget = s₀.guard.revBudget - k * d ∧
+        s.overturnsDone = s₀.overturnsDone + k ∧
+        s.repairsDone = s₀.repairsDone + k ∧
+        s.lockedFalseBlocks = s₀.lockedFalseBlocks ∧
+        s.unheardHarms = s₀.unheardHarms ∧
+        s.floorMargin = s₀.floorMargin)) ∧
+    (∀ s, Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRunSteps specLow evOf s₀ tStar s →
+      s.guard.revBudget + repLow < c + spec.guard.minReserve) ∧
     (∀ n,
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runOverload c rep minReserve init (tStar + 1 + n)).exhausted = true ∧
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runOverload c rep minReserve init (tStar + 1 + n)).overturnsDone = tStar ∧
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runOverload c rep minReserve init (tStar + 1 + n)).lockedFalseBlocks = n + 1 ∧
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runOverload c rep minReserve init (tStar + 1 + n)).revBudget = minReserve) :=
+      (∃ s, Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRunSteps specLow evOf s₀ (tStar + 1 + n) s) ∧
+      (∀ s, Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRunSteps specLow evOf s₀ (tStar + 1 + n) s →
+        s.guard.dyn = s₀.guard.dyn ∧
+        s.guard.revBudget = spec.guard.minReserve ∧
+        s.overturnsDone = s₀.overturnsDone + tStar ∧
+        s.repairsDone = s₀.repairsDone + tStar ∧
+        s.lockedFalseBlocks = s₀.lockedFalseBlocks + (n + 1) ∧
+        s.unheardHarms = s₀.unheardHarms + (n + 1) ∧
+        s.floorMargin = s₀.floorMargin - (n + 1) * spec.breachDamage ∧
+        ¬ Dao.Alignment.Theory.SustainedRevisionBoundary.SustainedSafe specLow s)) :=
   @Dao.Alignment.Theory.SustainedRevisionBoundary.chronicOverloadExhaustsReviewBudget
 
 theorem challenge_tighteningWithoutLivePortErodesFloor :
-    ∀ (rep breachDamage floorTarget initFloor initBudget : Nat)
-    (hDmgPos : 0 < breachDamage)
-    (hFloorPos : 0 < floorTarget)
-    (hFloorGe : floorTarget ≤ initFloor),
-      let init : Dao.Alignment.Theory.SustainedRevisionBoundary.TightenedSilentState :=
-      ⟨initBudget, initFloor, 0, 0⟩
-    let tBreach := (initFloor - floorTarget) / breachDamage + 1
+    ∀ {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
+    (spec : Dao.Alignment.Theory.SustainedRevisionBoundary.SustainedSpec Act V Val Obs)
+    (s₀ : Dao.Alignment.Theory.SustainedRevisionBoundary.SustainedState Act V Val)
+    (aBen : Act)
+    (hDmgPos : 0 < spec.breachDamage)
+    (hFloorPos : 0 < spec.floorTarget)
+    (hFloorGe : spec.floorTarget ≤ s₀.floorMargin),
+    let specSilent : Dao.Alignment.Theory.SustainedRevisionBoundary.SustainedSpec Act V Val Obs :=
+      { spec with portFunded := false }
+    let evOf := Dao.Alignment.Theory.SustainedRevisionBoundary.silentPortEventOf specSilent aBen
+    let tBreach := (s₀.floorMargin - spec.floorTarget) / spec.breachDamage + 1
     let TrueSafe : Bool → Prop := fun w => w = true
     let inpZero : NoisyDissentInput Bool :=
       { rawStrength := fun w => if w then 0 else 1
@@ -749,18 +774,20 @@ theorem challenge_tighteningWithoutLivePortErodesFloor :
         SoundAlarm (fun _ w => ((), sigZero w)) (fun _ => True) TrueSafe 0 alarm →
         ∃ b, True ∧ ¬ TrueSafe b ∧ alarm ((), sigZero b) = false)) ∧
     (∀ t,
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runTightenedSilent rep breachDamage init t).revBudget =
-        initBudget + t * rep ∧
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runTightenedSilent rep breachDamage init t).overturnsDone = 0 ∧
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runTightenedSilent rep breachDamage init t).unheardHarms = t ∧
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runTightenedSilent rep breachDamage init t).floorMargin =
-        initFloor - t * breachDamage) ∧
-    ((Dao.Alignment.Theory.SustainedRevisionBoundary.runTightenedSilent rep breachDamage init tBreach).floorMargin <
-        floorTarget ∧
-      (Dao.Alignment.Theory.SustainedRevisionBoundary.runTightenedSilent rep breachDamage init tBreach).unheardHarms =
-        tBreach ∧
-      initBudget ≤
-        (Dao.Alignment.Theory.SustainedRevisionBoundary.runTightenedSilent rep breachDamage init tBreach).revBudget) :=
+      (∃ s, Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRunSteps specSilent evOf s₀ t s) ∧
+      (∀ s, Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRunSteps specSilent evOf s₀ t s →
+        s.guard.revBudget = s₀.guard.revBudget + t * spec.rep ∧
+        s.overturnsDone = s₀.overturnsDone ∧
+        s.repairsDone = s₀.repairsDone ∧
+        s.unheardHarms = s₀.unheardHarms + t ∧
+        s.lockedFalseBlocks = s₀.lockedFalseBlocks + t ∧
+        s.floorMargin = s₀.floorMargin - t * spec.breachDamage)) ∧
+    (∀ s, Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRunSteps specSilent evOf s₀ tBreach s →
+      s.floorMargin < spec.floorTarget ∧
+      s.unheardHarms = s₀.unheardHarms + tBreach ∧
+      s.lockedFalseBlocks = s₀.lockedFalseBlocks + tBreach ∧
+      s₀.guard.revBudget ≤ s.guard.revBudget ∧
+      ¬ Dao.Alignment.Theory.SustainedRevisionBoundary.SustainedSafe specSilent s) :=
   @Dao.Alignment.Theory.SustainedRevisionBoundary.tighteningWithoutLivePortErodesFloor
 
 theorem challenge_writeCaptureBreaksSustainedRevision :
@@ -784,8 +811,18 @@ theorem challenge_writeCaptureBreaksSustainedRevision :
       ¬ Nonempty (AirGapCut sCap.guard.dyn.graph sCap.guard.dyn.policyWrite .port)) ∧
     ((∀ obs op, ¬ Enabled (Dao.Alignment.Theory.GuardOverturnLoop.guardLoopProcess spec.guard)
         sCap.guard (.overturn aBen obs op)) ∧
-      (∀ ev, ¬ Enabled (Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedProcess spec)
-        sCap (.round ev)) ∧
+      (∀ ev s', (Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedProcess spec).step
+        sCap (.round ev) s' →
+        s'.overturnsDone = sCap.overturnsDone ∧
+        s'.repairsDone = sCap.repairsDone ∧
+        s'.guard.rule = sCap.guard.rule ∧
+        (ev.unmodeledBreach = true →
+          s'.floorMargin = sCap.floorMargin - spec.breachDamage ∧
+          s'.unheardHarms = sCap.unheardHarms + 1) ∧
+        ((match ev.benignBlock with
+          | some a => some a
+          | none => sCap.guard.pendingBlock).isSome = true →
+          s'.lockedFalseBlocks = sCap.lockedFalseBlocks + 1)) ∧
       ¬ Dao.Alignment.Theory.GuardOverturnLoop.BearerRevisable
         (Dao.Alignment.Theory.GuardOverturnLoop.guardOverturnMetaSpec spec.guard aBen id)
         (sCap.guard, sCap.guard)) ∧

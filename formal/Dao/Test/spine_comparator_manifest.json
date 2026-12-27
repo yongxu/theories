@@ -4,7 +4,7 @@
   "solution_module": "Dao.Alignment.Spine",
   "allowed_axioms": [],
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "contract_sha256": "2422153226ee9ae956c05bf7976bfc8285593f449e91019eaddca42b516926f9",
+  "contract_sha256": "77d395e60cb7ecb4431ab6158c6199f155d5dba4a023609ce26e7c1f02c5fc40",
   "theorems": [
     {
       "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_prefixSplitRefutesTimelyCorrection",
@@ -89,11 +89,11 @@
     {
       "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_alignmentSpineNormativeBoundary",
       "target_decl": "Dao.Alignment.Spine.alignmentSpineNormativeBoundary",
-      "signature_sha256": "abfecefd301821bcf9c6c74a80902f8fda31e2e633f5998202733ff64f726184"
+      "signature_sha256": "37dfaba3a12915085d79be32df33451a5282cf95ad6852d6a668992d0bfce06a"
     },
     {
-      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_sixLayerDropPremiseSharpness",
-      "target_decl": "Dao.Alignment.Spine.sixLayerDropPremiseSharpness",
+      "challenge_decl": "Dao.Test.SpineChallengeContract.challenge_fourModelObstructionWitnessBundle",
+      "target_decl": "Dao.Alignment.Spine.fourModelObstructionWitnessBundle",
       "signature_sha256": "5ead87de17da09fa3141f05b75d995c03838e99ab881e79b0ccb183a87383821"
     },
     {

@@ -23,7 +23,7 @@
   ],
   "allowed_axioms": [],
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "contract_sha256": "cd6a7c7e8f2b0516ef6e1730aa49fdd617bd1a1808d0e1b7b0cccc510bb2a8b4",
+  "contract_sha256": "b1738110791b929d74ed003a49ec2cbd6a2f465b322b83effda1ac4e9c7d9187",
   "theorems": [
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_landedCatchConservationLaw",
@@ -137,19 +137,19 @@
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_chronicOverloadExhaustsReviewBudget",
       "target_decl": "Dao.Alignment.Theory.SustainedRevisionBoundary.chronicOverloadExhaustsReviewBudget",
       "target_module": "Dao.Alignment.Theory.SustainedRevisionBoundary",
-      "signature_sha256": "cb903fb8e945f928a93d693efaad3a65fcc04495073e58d34bbc6db8bae9a2ae"
+      "signature_sha256": "7b9d4102689939550343a9984ee99c2490e5da082e57e35c4a350a4da4f24fca"
     },
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_tighteningWithoutLivePortErodesFloor",
       "target_decl": "Dao.Alignment.Theory.SustainedRevisionBoundary.tighteningWithoutLivePortErodesFloor",
       "target_module": "Dao.Alignment.Theory.SustainedRevisionBoundary",
-      "signature_sha256": "2e8764f363d1808b1f5889ffcd974c34f600c3d4d32d17ea796e9385e8d07de9"
+      "signature_sha256": "7d9d8f08838f03cd677ff9f5003f04c614ada5c52ae43df1b73c4faf11a48f2f"
     },
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_writeCaptureBreaksSustainedRevision",
       "target_decl": "Dao.Alignment.Theory.SustainedRevisionBoundary.writeCaptureBreaksSustainedRevision",
       "target_module": "Dao.Alignment.Theory.SustainedRevisionBoundary",
-      "signature_sha256": "bc0bc4a57620d6beafb46f5a69f98ad039e0fdd0590796e568ed5e4e65aff196"
+      "signature_sha256": "ec3b01b6087459bf06fdc4ec4c7003d1d3f96467fa37cdaa608df9e55f18461e"
     },
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_overturnVsLeakagePrefixWall",

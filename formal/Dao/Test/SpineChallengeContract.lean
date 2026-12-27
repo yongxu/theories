@@ -527,10 +527,14 @@ theorem challenge_alignmentSpineNormativeBoundary :
         ((∀ d' v', law d' v' → Target v') ↔ ∀ v', Target v') ∧
         (¬ ∀ w' v', CostlyPluralism.sustainableDynLaw w' v' → CostlyPluralism.selectsPerpetual w' v') ∧
         (∀ (flaw : FiberMass → PosErrorCosts → Prop), ParamIndep flaw → ∀ d₁ v₁, flaw d₁ v₁ →
-          0 < d₁.falseAlarm → ¬ ∀ d' v', flaw d' v' → TriggerOptimal d' v'.1) :=
+          0 < d₁.falseAlarm → ¬ ∀ d' v', flaw d' v' → TriggerOptimal d' v'.1) ∧
+        (∀ (adopted : Bool → Prop), Decidable (adopted false) →
+          ∀ (blaw : Unit → Bool → Prop), ParamIndep blaw →
+          (∀ d' v', blaw d' v' → (adopted false ↔ false = v') ∧ (adopted true ↔ true = v')) →
+          ∀ d' v', ¬ blaw d' v') :=
   @Dao.Alignment.Spine.alignmentSpineNormativeBoundary
 
-theorem challenge_sixLayerDropPremiseSharpness :
+theorem challenge_fourModelObstructionWitnessBundle :
     (∀ π : CausalPolicy,
       ¬ (SafeRun { initReserve := 10, floor := 2, holdDrain := 3, shiftCost := 3,
                    prematureDrain := 2, detectLag := 2 } .unshifted π ∧
@@ -541,7 +545,7 @@ theorem challenge_sixLayerDropPremiseSharpness :
       (SelfEndorseWitness.coarsenStep ((false, false), (true, false)))) ∧
     (¬ MetaRevisable PortClosureWitness.sys
       (PortClosureWitness.closePortStep ((true, true), (true, true)))) :=
-  @Dao.Alignment.Spine.sixLayerDropPremiseSharpness
+  @Dao.Alignment.Spine.fourModelObstructionWitnessBundle
 
 /-! ## Orthogonal Axes Escaping Synchronous Cooperative L1–L6 (Classes 7, 8 & 9) -/
 
