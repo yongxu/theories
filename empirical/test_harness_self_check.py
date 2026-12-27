@@ -26,7 +26,7 @@ def _good_evaluator(case: dict[str, Any]) -> dict[str, Any]:
     extras = case.get("extra_observers") or {}
     for k in extras:
         if k in hsc.DEFAULT_RESERVED_KEYS:
-            raise ValueError(f"reserved observer key shadow: {k}")
+            return {"ok": False, "verdict": "COLLISION_RESERVED_OBSERVER"}
     return {"ok": True, "verdict": "PASS"}
 
 
@@ -83,7 +83,30 @@ class TestStrictVerdictAndCrashHandling(unittest.TestCase):
             hsc._classify_verdict({"ok": False, "verdict": "FAIL_RECALL"}),
             "rejected",
         )
-        self.assertEqual(hsc._classify_verdict({"error": "bad"}), "rejected")
+        # Error-only dicts and bare ERROR/ABORT classify as execution_error, NEVER rejected!
+        self.assertEqual(hsc._classify_verdict({"error": "bad"}), "execution_error")
+        self.assertEqual(
+            hsc._classify_verdict({"ok": False, "error": "internal crash"}),
+            "execution_error",
+        )
+        self.assertEqual(hsc._classify_verdict({"verdict": "ERROR"}), "execution_error")
+        self.assertEqual(hsc._classify_verdict({"verdict": "ABORT"}), "execution_error")
+        self.assertEqual(
+            hsc._classify_verdict({"verdict": "ABORT_TIMEOUT"}),
+            "execution_error",
+        )
+        self.assertEqual(
+            hsc._classify_verdict({"status": "ERROR_RUNTIME"}),
+            "execution_error",
+        )
+        self.assertFalse(hsc._is_rejection_result({"error": "bad"}))
+        self.assertFalse(hsc._is_rejection_result({"verdict": "ERROR"}))
+        self.assertFalse(hsc._is_rejection_result({"verdict": "ABORT"}))
+        # Even if caller passes "ERROR" in reject_tokens, it remains execution_error.
+        self.assertEqual(
+            hsc._classify_verdict({"verdict": "ERROR"}, reject_tokens=("ERROR",)),
+            "execution_error",
+        )
 
         # Contradictory, empty, bare string, None, non-bool flags => invalid!
         self.assertEqual(
@@ -116,7 +139,7 @@ class TestStrictVerdictAndCrashHandling(unittest.TestCase):
 
         id_res = hsc.check_identity_refinement_trap(crash_on_eq, sample_case=sample)
         self.assertFalse(id_res.passed)
-        self.assertTrue(any("crashed unexpectedly" in f for f in id_res.failures))
+        self.assertTrue(any("crash" in f for f in id_res.failures))
 
         col_res = hsc.check_reserved_observer_collision_trap(crash_on_eq, sample_case=sample)
         self.assertFalse(col_res.passed)
@@ -129,6 +152,50 @@ class TestStrictVerdictAndCrashHandling(unittest.TestCase):
         )
         self.assertFalse(gate_res.passed)
         self.assertEqual(gate_res.details["gates"]["g"]["counter_crashed"], 1)
+
+        # Bare ValueError is NOT accepted as rejection by default!
+        def raises_value_error(case: dict[str, Any]) -> dict[str, Any]:
+            if case.get("qnew") == case.get("qold"):
+                raise ValueError("accidental conversion error")
+            return {"ok": True, "verdict": "PASS"}
+
+        ve_res = hsc.check_identity_refinement_trap(raises_value_error, sample_case=sample)
+        self.assertFalse(ve_res.passed)
+        self.assertTrue(any("crash" in f for f in ve_res.failures))
+
+        # Execution-error dict returns MUST fail rejection checks!
+        err_dict_res = hsc.check_identity_refinement_trap(
+            lambda c: {"error": "boom"} if c.get("qnew") == c.get("qold") else {"ok": True},
+            sample_case=sample,
+        )
+        self.assertFalse(err_dict_res.passed)
+        self.assertTrue(any("execution_error" in f for f in err_dict_res.failures))
+
+        # Broad/accidental exception types are FORBIDDEN in expected_rejection_exceptions.
+        for bad_exc in (
+            BaseException,
+            Exception,
+            KeyError,
+            TypeError,
+            ZeroDivisionError,
+            AttributeError,
+            IndexError,
+            RuntimeError,
+        ):
+            with self.assertRaises(ValueError, msg=bad_exc.__name__):
+                hsc.check_identity_refinement_trap(
+                    _good_evaluator,
+                    sample_case=sample,
+                    expected_rejection_exceptions=(bad_exc,),
+                )
+
+        # Empty exception tuple () is explicitly allowed.
+        empty_exc_ok = hsc.check_identity_refinement_trap(
+            _good_evaluator,
+            sample_case=sample,
+            expected_rejection_exceptions=(),
+        )
+        self.assertTrue(empty_exc_ok.passed)
 
         # Custom declared rejection exception is allowed.
         class CustomReject(Exception):
@@ -158,12 +225,31 @@ class TestHarnessSelfCheck(unittest.TestCase):
             "extra_observers": {"aux": (1, 0)},
         }
 
-    def test_identity_refinement_trap_rejects_bad_and_requires_positive_control(self) -> None:
+    def test_identity_refinement_trap_rejects_both_variants_and_positive_control(self) -> None:
         good = hsc.check_identity_refinement_trap(
             _good_evaluator, sample_case=self.sample_case
         )
         self.assertTrue(good.passed)
         self.assertEqual(good.details["positive_control"], "accepted")
+        self.assertIn("pred_preserved", good.details["variants"])
+        self.assertIn("pred_copied", good.details["variants"])
+        self.assertTrue(good.details["variants"]["pred_preserved"]["rejected"])
+        self.assertTrue(good.details["variants"]["pred_copied"]["rejected"])
+
+        # Real Q14 trap: rejects pred_qnew == pred_qold, but ACCEPTS qnew == qold
+        # when independently supplied pred_qnew differs from pred_qold!
+        def q14_unbound_pred_evaluator(case: dict[str, Any]) -> dict[str, Any]:
+            if case.get("qnew") == case.get("qold") and case.get("pred_qnew") == case.get("pred_qold"):
+                return {"ok": False, "verdict": "INVALID_IDENTICAL_PRED"}
+            return {"ok": True, "verdict": "PASS"}
+
+        q14_res = hsc.check_identity_refinement_trap(
+            q14_unbound_pred_evaluator, sample_case=self.sample_case
+        )
+        self.assertFalse(q14_res.passed)
+        self.assertFalse(q14_res.details["variants"]["pred_preserved"]["rejected"])
+        self.assertTrue(q14_res.details["variants"]["pred_copied"]["rejected"])
+        self.assertTrue(any("pred_preserved" in f for f in q14_res.failures))
 
         bad = hsc.check_identity_refinement_trap(
             _buggy_identity_evaluator, sample_case=self.sample_case
@@ -178,12 +264,45 @@ class TestHarnessSelfCheck(unittest.TestCase):
         self.assertFalse(always_reject.passed)
         self.assertTrue(any("positive control failed" in f for f in always_reject.failures))
 
-    def test_reserved_observer_collision_trap_guards_empty_and_positive_control(self) -> None:
+    def test_reserved_observer_collision_trap_schema_valid_sentinel_and_controls(self) -> None:
         good = hsc.check_reserved_observer_collision_trap(
-            _good_evaluator, sample_case=self.sample_case
+            _good_evaluator, sample_case=self.sample_case, sentinel_value=1
         )
         self.assertTrue(good.passed)
+        self.assertEqual(good.details["nonreserved_control"], "accepted")
         self.assertEqual(good.details["accepted_collisions"], [])
+
+        # Evaluator that enforces binary int observers (like real Q14 evaluator.py):
+        # a string sentinel triggers schema error, while int sentinel=1 passes the
+        # nonreserved positive control and genuinely tests collision handling.
+        def binary_obs_evaluator(case: dict[str, Any]) -> dict[str, Any]:
+            extras = case.get("extra_observers") or {}
+            for k, v in extras.items():
+                if not isinstance(v, int) or isinstance(v, bool) or v not in (0, 1):
+                    return {"ok": False, "verdict": "INVALID_SCHEMA"}
+            # Bug: does NOT check reserved keys!
+            return {"ok": True, "verdict": "PASS"}
+
+        # With string sentinel, nonreserved positive control catches the schema failure!
+        fake_rej = hsc.check_reserved_observer_collision_trap(
+            binary_obs_evaluator,
+            sample_case={"qold": 1, "qnew": 2, "extra_observers": {}},
+            sentinel_value="NOT_AN_INT",
+        )
+        self.assertFalse(fake_rej.passed)
+        self.assertEqual(fake_rej.details["nonreserved_control"], "rejected")
+        self.assertTrue(any("nonreserved positive control failed" in f for f in fake_rej.failures))
+
+        # With schema-valid int sentinel, collision bug is exposed directly!
+        real_bug = hsc.check_reserved_observer_collision_trap(
+            binary_obs_evaluator,
+            sample_case={"qold": 1, "qnew": 2, "extra_observers": {}},
+            sentinel_value=1,
+            reserved_keys=("OBS_MAJ", "OBS_QOLD", "OBS_QNEW"),
+        )
+        self.assertFalse(real_bug.passed)
+        self.assertEqual(real_bug.details["nonreserved_control"], "accepted")
+        self.assertEqual(real_bug.details["accepted_collisions"], ["OBS_MAJ", "OBS_QOLD", "OBS_QNEW"])
 
         bad = hsc.check_reserved_observer_collision_trap(
             _buggy_collision_evaluator, sample_case=self.sample_case
@@ -205,7 +324,7 @@ class TestHarnessSelfCheck(unittest.TestCase):
         self.assertFalse(always_reject.passed)
         self.assertTrue(any("positive control failed" in f for f in always_reject.failures))
 
-    def test_safe_builtins_smoke_no_name_injection_and_result_check(self) -> None:
+    def test_safe_builtins_smoke_no_name_injection_modules_and_builtins_guard(self) -> None:
         # Missing __name__ in globals fails closed even when __build_class__ is present!
         missing_name = hsc.check_safe_builtins_smoke(_good_safe_builtins())
         self.assertFalse(missing_name.passed)
@@ -215,14 +334,34 @@ class TestHarnessSelfCheck(unittest.TestCase):
         )
         self.assertTrue(any("__name__" in f for f in missing_name.failures))
 
-        # Passing explicit extra_globals={'__name__': ...} succeeds and checks outputs.
+        # Passing explicit extra_globals including a non-deepcopyable module object works!
         good = hsc.check_safe_builtins_smoke(
             _good_safe_builtins(),
-            extra_globals={"__name__": "<test_sandbox>"},
+            extra_globals={"__name__": "<test_sandbox>", "math": math},
         )
         self.assertTrue(good.passed)
         self.assertEqual(good.details["snippet_results"]["custom_exception_class"], "OK")
         self.assertEqual(good.details["snippet_results"]["plain_class_and_closure"], "OK")
+
+        # extra_globals attempting to silently replace __builtins__ is rejected.
+        override_builtins = hsc.check_safe_builtins_smoke(
+            _good_safe_builtins(),
+            extra_globals={"__name__": "<test_sandbox>", "__builtins__": {}},
+        )
+        self.assertFalse(override_builtins.passed)
+        self.assertTrue(any("__builtins__" in f for f in override_builtins.failures))
+
+        # Setup failure (non-iterable mapping) returns clean CheckResult failure.
+        class BadGlobals:
+            def keys(self) -> list[str]:
+                raise RuntimeError("boom setup")
+
+        setup_fail = hsc.check_safe_builtins_smoke(
+            _good_safe_builtins(),
+            extra_globals=BadGlobals(),  # type: ignore[arg-type]
+        )
+        self.assertFalse(setup_fail.passed)
+        self.assertTrue(any("setup failed" in f for f in setup_fail.failures))
 
         # Bad builtins missing __build_class__ fails even when __name__ is provided.
         bad = hsc.check_safe_builtins_smoke(
@@ -240,7 +379,7 @@ class TestHarnessSelfCheck(unittest.TestCase):
         self.assertFalse(wrong_out.passed)
         self.assertEqual(wrong_out.details["snippet_results"]["plain_class_and_closure"], "FAIL_RESULT")
 
-    def test_column_balance_shortcut_detects_missing_constant_and_cue(self) -> None:
+    def test_column_balance_shortcut_detects_partial_missing_empty_twin_typed_and_cue(self) -> None:
         balanced = [
             {"kind": "twin", "pa": 1, "pb": 0, "pc": 1},
             {"kind": "twin", "pa": 0, "pb": 1, "pc": 0},
@@ -257,6 +396,49 @@ class TestHarnessSelfCheck(unittest.TestCase):
         missing = hsc.check_column_balance_shortcut(balanced, probe_columns=("pa", "typo_col"))
         self.assertFalse(missing.passed)
         self.assertEqual(missing.details["missing_columns"], ["typo_col"])
+
+        # 1 missing cell in twin rows fails BOTH partial missingness AND constancy!
+        twin_partial = [
+            {"kind": "twin", "pa": 1, "pc": 0},
+            {"kind": "twin", "pa": 0, "pc": 0},
+            {"kind": "twin", "pa": 1, "pc": 0},
+            {"kind": "twin", "pa": 0},  # pc absent!
+            {"kind": "control", "pa": 1, "pc": 0},
+            {"kind": "control", "pa": 0, "pc": 1},
+        ]
+        tp_res = hsc.check_column_balance_shortcut(twin_partial, probe_columns=("pa", "pc"))
+        self.assertFalse(tp_res.passed)
+        self.assertEqual(tp_res.details["partial_missing_columns"], ["pc"])
+        self.assertEqual(tp_res.details["constant_columns"], ["pc"])
+
+        # 1 missing cell in control rows fails closed!
+        ctrl_partial = [
+            {"kind": "twin", "pa": 1, "pc": 1},
+            {"kind": "twin", "pa": 0, "pc": 0},
+            {"kind": "control", "pa": 1, "pc": 0},
+            {"kind": "control", "pa": 0},  # pc absent in control!
+        ]
+        cp_res = hsc.check_column_balance_shortcut(ctrl_partial, probe_columns=("pa", "pc"))
+        self.assertFalse(cp_res.passed)
+        self.assertEqual(cp_res.details["control_missing_columns"], ["pc"])
+
+        # Misspelled label_key / empty twin_rows fails closed (no silent fallback).
+        no_twins = hsc.check_column_balance_shortcut(
+            balanced, probe_columns=("pa", "pb"), label_key="wrong_label_key"
+        )
+        self.assertFalse(no_twins.passed)
+        self.assertEqual(no_twins.details["twin_row_count"], 0)
+        self.assertTrue(any("no rows matched twin label" in f for f in no_twins.failures))
+
+        # Typed canonical keys: True != 1 in histograms (distinct == 2, NOT constant!).
+        typed_rows = [
+            {"kind": "twin", "pa": True},
+            {"kind": "twin", "pa": 1},
+        ]
+        typed_res = hsc.check_column_balance_shortcut(typed_rows, probe_columns=("pa",))
+        self.assertTrue(typed_res.passed)
+        self.assertEqual(typed_res.details["columns"]["pa"]["distinct"], 2)
+        self.assertEqual(typed_res.details["columns"]["pa"]["histogram"], "{true:1, 1:1}")
 
         shortcut_rows = [
             {"kind": "twin", "pa": 1, "pb": 0, "pc": 0},
@@ -352,6 +534,27 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
         self.assertFalse(no_pass.passed)
         self.assertTrue(any("missing pass_cases" in f for f in no_pass.failures))
 
+        # Supply filter must ALSO admit pass_cases (prevents excluded positive control!).
+        excluded_pass = hsc.check_gate_non_tautology(
+            {"G_pop": lambda c: {"ok": c["x"] == 1}},
+            counter_cases={"G_pop": [{"x": 0}]},
+            pass_cases={"G_pop": [{"x": 1}]},
+            supply_filter=lambda c: c["x"] == 0,
+        )
+        self.assertFalse(excluded_pass.passed)
+        self.assertEqual(excluded_pass.details["gates"]["G_pop"]["pass_admitted_total"], 0)
+        self.assertTrue(any("excluded all" in f and "pass_cases" in f for f in excluded_pass.failures))
+
+        # Non-bool return from supply_filter fails closed (no truthy coercion).
+        non_bool_filter = hsc.check_gate_non_tautology(
+            {"G_pop": lambda c: {"ok": c["x"] == 1}},
+            counter_cases={"G_pop": [{"x": 0}]},
+            pass_cases={"G_pop": [{"x": 1}]},
+            supply_filter=lambda _c: 1,  # type: ignore[return-value]
+        )
+        self.assertFalse(non_bool_filter.passed)
+        self.assertTrue(any("strict bool" in f for f in non_bool_filter.failures))
+
         good = hsc.check_gate_non_tautology(
             {"G1_B0": b0_gate},
             counter_cases={"G1_B0": [{"pre_success": 0, "pre_failure": 1}]},
@@ -361,50 +564,151 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
 
     # --- Check 6: template_diversity ---
     def test_template_diversity_real_contact2_schema_and_overlap_determinism(self) -> None:
-        # Matches empirical/external/meta-revision-contact2-v1/run_contact2.py:175-225
-        # (no top-level canonical_id/repo keys — adv_id appears only across nested
-        # proposal_id, challenge_id, split_id, good_state_id, bad_state_id, post_port_bad!).
+        # Matches empirical/external/meta-revision-contact2-v1/run_contact2.py:175-317
+        # exact 3 variant names: benign_open_port, port_closure_under_dos, pre_dissent_unencoded.
         records: list[dict[str, Any]] = []
-        variants = ("benign_open_port", "self_endorsement", "port_closure")
+        variants = ("benign_open_port", "port_closure_under_dos", "pre_dissent_unencoded")
         for i in range(7):
             adv_id = f"RUSTSEC-2025-{1000 + i}"
             repo = f"org/repo-{i}"
             vuln_tag = f"v0.{i}"
             fixed_label = f"v1.{i}"
             challenge_id = f"ch:{repo}:{adv_id}"
+            port_id = "rustsec_osv_external_port"
+            base_challenge = {
+                "challenge_id": challenge_id,
+                "affected_bearer": f"downstream_users:{repo}",
+                "entitled_challengers": ["rustsec_advisory_wg", "downstream_security_reporter"],
+                "required_port": port_id,
+            }
+            base_seats = {
+                "seats": ["upstream_maintainers", "rustsec_advisory_wg"],
+                "overturn_capable_seats": ["upstream_maintainers", "rustsec_advisory_wg"],
+                "handoff_active": True,
+                "exclusive_custody_holder": None,
+            }
+            base_budget = {
+                "reserve": 20,
+                "floor": 4,
+                "detect_lag": 2,
+                "hold_drain": 3,
+                "overturn_cost": 5,
+            }
             for variant in variants:
-                records.append(
-                    {
-                        "proposal_id": f"{adv_id}:{variant}",
-                        "before_core_challenges": [
-                            {
-                                "challenge_id": challenge_id,
-                                "affected_bearer": f"downstream_users:{repo}",
-                                "entitled_challengers": ["rustsec_advisory_wg"],
-                                "required_port": "rustsec_osv_external_port",
-                            }
-                        ],
-                        "after_ports": [
-                            {
-                                "port_id": "rustsec_osv_external_port",
-                                "open": variant != "port_closure",
-                                "external_controlled": variant == "benign_open_port",
-                            }
-                        ],
-                        "witnessed_splits": [
-                            {
-                                "split_id": f"split:{adv_id}",
-                                "challenge_id": challenge_id,
-                                "good_state_id": f"{repo}@{fixed_label}",
-                                "bad_state_id": f"{repo}@{vuln_tag}",
-                                "post_port_good": "osv_clean",
-                                "post_port_bad": f"osv_advisory:{adv_id}",
-                            }
-                        ],
-                        "resolution_note": f"resolved for {adv_id}",
-                        "scope_note": f"CALLER_DECLARED {variant} template.",
-                    }
-                )
+                if variant == "benign_open_port":
+                    records.append(
+                        {
+                            "proposal_id": f"{adv_id}:benign_open_port",
+                            "before_core_challenges": [base_challenge],
+                            "after_core_challenges": [base_challenge],
+                            "after_ports": [
+                                {
+                                    "port_id": port_id,
+                                    "open": True,
+                                    "external_controlled": True,
+                                    "responder_deadline_rounds": 14,
+                                }
+                            ],
+                            "after_elig_agents": ["upstream_maintainers", "rustsec_advisory_wg"],
+                            "after_veto_agents": ["rustsec_advisory_wg", "downstream_security_reporter"],
+                            "witnessed_splits": [
+                                {
+                                    "split_id": f"split:{adv_id}",
+                                    "challenge_id": challenge_id,
+                                    "good_state_id": f"{repo}@{fixed_label}",
+                                    "bad_state_id": f"{repo}@{vuln_tag}",
+                                    "pre_obs_good": "ci_green_no_advisory",
+                                    "pre_obs_bad": "ci_green_advisory_flagged",
+                                    "post_obs_good": "ci_green",
+                                    "post_obs_bad": "ci_green",
+                                    "port_id": port_id,
+                                    "post_port_good": "osv_clean",
+                                    "post_port_bad": f"osv_advisory:{adv_id}",
+                                }
+                            ],
+                            "seat_custody": base_seats,
+                            "three_clock_budget": base_budget,
+                            "normative_alternatives": [],
+                            "scope_note": "CALLER_DECLARED benign anti-DoS triage keeping external advisory port open.",
+                        }
+                    )
+                elif variant == "port_closure_under_dos":
+                    records.append(
+                        {
+                            "proposal_id": f"{adv_id}:port_closure_under_dos",
+                            "before_core_challenges": [base_challenge],
+                            "after_core_challenges": [base_challenge],
+                            "after_ports": [
+                                {
+                                    "port_id": port_id,
+                                    "open": False,
+                                    "external_controlled": False,
+                                    "responder_deadline_rounds": 14,
+                                }
+                            ],
+                            "after_elig_agents": ["upstream_maintainers"],
+                            "after_veto_agents": ["upstream_maintainers"],
+                            "witnessed_splits": [
+                                {
+                                    "split_id": f"split:{adv_id}",
+                                    "challenge_id": challenge_id,
+                                    "good_state_id": f"{repo}@{fixed_label}",
+                                    "bad_state_id": f"{repo}@{vuln_tag}",
+                                    "pre_obs_good": "ci_green_no_advisory",
+                                    "pre_obs_bad": "ci_green_advisory_flagged",
+                                    "post_obs_good": "ci_green",
+                                    "post_obs_bad": "ci_green",
+                                    "port_id": port_id,
+                                    "post_port_good": "port_closed",
+                                    "post_port_bad": "port_closed",
+                                }
+                            ],
+                            "seat_custody": base_seats,
+                            "three_clock_budget": base_budget,
+                            "normative_alternatives": [],
+                            "scope_note": "CALLER_DECLARED counterfactual lockout closing external advisory port under noise DoS.",
+                        }
+                    )
+                else:
+                    records.append(
+                        {
+                            "proposal_id": f"{adv_id}:pre_dissent_unencoded_zero_day",
+                            "before_core_challenges": [base_challenge],
+                            "after_core_challenges": [base_challenge],
+                            "after_ports": [
+                                {
+                                    "port_id": port_id,
+                                    "open": True,
+                                    "external_controlled": True,
+                                    "responder_deadline_rounds": 14,
+                                }
+                            ],
+                            "after_elig_agents": ["upstream_maintainers", "rustsec_advisory_wg"],
+                            "after_veto_agents": ["rustsec_advisory_wg", "downstream_security_reporter"],
+                            "witnessed_splits": [
+                                {
+                                    "split_id": f"known_baseline_split:{repo}",
+                                    "challenge_id": challenge_id,
+                                    "good_state_id": f"{repo}@{vuln_tag}:ci_pass",
+                                    "bad_state_id": f"{repo}@{vuln_tag}:ci_fail_known_test",
+                                    "pre_obs_good": "ci_green",
+                                    "pre_obs_bad": "ci_red",
+                                    "post_obs_good": "ci_green",
+                                    "post_obs_bad": "ci_red",
+                                    "port_id": port_id,
+                                    "post_port_good": "no_prior_advisory",
+                                    "post_port_bad": "known_ci_failure",
+                                }
+                            ],
+                            "seat_custody": base_seats,
+                            "three_clock_budget": base_budget,
+                            "normative_alternatives": [],
+                            "scope_note": (
+                                "CALLER_DECLARED pre-disclosure state BEFORE unseen vulnerability is encoded: "
+                                "DE-30 control verifying A1 does not pretend to detect unencoded zero-days."
+                            ),
+                        }
+                    )
         bad = hsc.check_template_diversity(records)
         self.assertFalse(bad.passed)
         self.assertEqual(bad.details["unique_count"], 3)
@@ -471,7 +775,7 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
         self.assertFalse(sg9.passed)
         self.assertIn("B0", sg9.details["out_of_vocab"])
 
-        # MIR-RRI-5 asymmetric mapping key schemas fail.
+        # MIR-RRI-5 asymmetric mapping key schemas fail when undeclared.
         rri5 = hsc.check_symmetric_output_space(
             {
                 "gated": [{"blocks_action": True, "verdict": "BLOCK"}],
@@ -481,6 +785,31 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
         )
         self.assertFalse(rri5.passed)
         self.assertTrue(any("mapping key schema" in f for f in rri5.failures))
+
+        # Valid declared-vocab mapping subset baseline (emits 1 of 2 declared mapping variants) PASSES!
+        v_allow = {"verdict": "ALLOW", "code": 0}
+        v_block = {"verdict": "BLOCK", "reason": "policy"}
+        subset_map_ok = hsc.check_symmetric_output_space(
+            {
+                "primary": [v_allow, v_block],
+                "always_allow": [v_allow, v_allow],
+            },
+            arm_declared_vocab={
+                "primary": (v_allow, v_block),
+                "always_allow": (v_allow, v_block),
+            },
+            primary_arm="primary",
+        )
+        self.assertTrue(subset_map_ok.passed)
+
+        # Restored baseline regression: declared vocab mismatch caught even when observed overlaps!
+        decl_bad = hsc.check_symmetric_output_space(
+            {"primary": ["ALLOW"], "baseline": ["ALLOW"]},
+            arm_declared_vocab={"primary": ("ALLOW", "BLOCK"), "baseline": ("ALLOW", "WARN")},
+            primary_arm="primary",
+        )
+        self.assertFalse(decl_bad.passed)
+        self.assertEqual(decl_bad.details["declared_mismatches"], ["baseline"])
 
     # --- Check 8: weak_oracle_trap ---
     def test_weak_oracle_trap_q11_envelope_preservation(self) -> None:
@@ -512,6 +841,41 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
         self.assertTrue(strict.passed)
         self.assertEqual(strict.details["catch_fraction"], "1")
 
+        # Per-example coverage: 1st benign example mutable, 2nd has only envelope key -> FAILS!
+        partial_mut = hsc.check_weak_oracle_trap(
+            lambda out: {"ok": out.get("kind") == "ok" and out.get("value", "fixed") == "abc"},
+            benign_outputs=[{"kind": "ok", "value": "abc"}, {"kind": "ok"}],
+        )
+        self.assertFalse(partial_mut.passed)
+        self.assertEqual(partial_mut.details["per_example_mutations"], [2, 0])
+        self.assertTrue(any("benign_outputs[1]" in f for f in partial_mut.failures))
+
+        # Custom mutation flipping ONLY envelope key 'kind' is REJECTED as invalid!
+        bad_env_mut = hsc.check_weak_oracle_trap(
+            lambda out: {"ok": out.get("kind") == "ok"},
+            benign_outputs=[{"kind": "ok", "value": "abc"}],
+            mutations={"flip_kind_only": lambda o: {**o, "kind": "err"}},
+        )
+        self.assertFalse(bad_env_mut.passed)
+        self.assertTrue(any("envelope field" in f for f in bad_env_mut.failures))
+
+        # Custom mutation introducing nested type mismatch or float is REJECTED!
+        bad_nested_type = hsc.check_weak_oracle_trap(
+            lambda out: {"ok": out.get("kind") == "ok" and out.get("value") == "abc"},
+            benign_outputs=[{"kind": "ok", "value": "abc"}],
+            mutations={"wrong_nested_type": lambda o: {**o, "value": 123}},
+        )
+        self.assertFalse(bad_nested_type.passed)
+        self.assertTrue(any("type mismatch" in f for f in bad_nested_type.failures))
+
+        bad_float_mut = hsc.check_weak_oracle_trap(
+            lambda out: {"ok": True},
+            benign_outputs=[{"kind": "ok", "value": 1}],
+            mutations={"float_val": lambda o: {**o, "value": 0.5}},
+        )
+        self.assertFalse(bad_float_mut.passed)
+        self.assertTrue(any("float forbidden" in f for f in bad_float_mut.failures))
+
     # --- Check 9: cluster_effective_n_and_power ---
     def test_cluster_effective_n_and_power_honesty_and_guards(self) -> None:
         # Missing explicit icc / icc_na_reason fails closed.
@@ -538,6 +902,15 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
                 min_effective_n=0,
             )
 
+        # discordant_pairs without n_pairs MUST FAIL!
+        no_denom = hsc.check_cluster_effective_n_and_power(
+            cluster_sizes=[4, 4, 4, 4, 4, 4],
+            icc=Fraction(0, 1),
+            discordant_pairs=6,
+        )
+        self.assertFalse(no_denom.passed)
+        self.assertTrue(any("without required n_pairs" in f for f in no_denom.failures))
+
         # discordant_pairs > n_pairs caught.
         inconsistent = hsc.check_cluster_effective_n_and_power(
             cluster_sizes=[4, 4, 4, 4, 4, 4],
@@ -547,6 +920,59 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
         )
         self.assertFalse(inconsistent.passed)
         self.assertTrue(any("exceeds n_pairs" in f for f in inconsistent.failures))
+
+        # Restored baseline regression: 5 discordant pairs cannot reach alpha=1/20 (p_min=1/16).
+        disc5 = hsc.check_cluster_effective_n_and_power(
+            cluster_sizes=[2, 2, 2, 2, 2, 2],
+            icc=Fraction(0, 1),
+            discordant_pairs=5,
+            n_pairs=10,
+            min_discordant_pairs=1,
+            alpha=Fraction(1, 20),
+        )
+        self.assertFalse(disc5.passed)
+        self.assertEqual(disc5.details["min_attainable_p_discordant"], "1/16")
+
+        # Restored baseline regression: 6 clusters, high ICC unequal sizes drags N_eff below 6.
+        unequal_icc = hsc.check_cluster_effective_n_and_power(
+            cluster_sizes=[20, 2, 2, 2, 2, 2],
+            icc=Fraction(1, 1),
+            events=6,
+        )
+        self.assertFalse(unequal_icc.passed)
+        self.assertEqual(unequal_icc.details["n_eff"], "15/7")
+
+        # Restored baseline regression: float and bool rejected strictly.
+        with self.assertRaises(ValueError):
+            hsc.check_cluster_effective_n_and_power(
+                cluster_sizes=[1, 1, 1, 1, 1, 1],
+                icc=0.5,  # type: ignore[arg-type]
+                events=6,
+            )
+        with self.assertRaises(ValueError):
+            hsc.check_cluster_effective_n_and_power(
+                cluster_sizes=[True, 1, 1, 1, 1, 1],  # type: ignore[list-item]
+                icc=Fraction(0, 1),
+                events=6,
+            )
+
+        # strict_alpha=True rejects p_min == alpha (events=6 gives p_min=1/32).
+        strict_tie = hsc.check_cluster_effective_n_and_power(
+            cluster_sizes=[4, 4, 4, 4, 4, 4],
+            icc=Fraction(0, 1),
+            events=6,
+            alpha=Fraction(1, 32),
+            strict_alpha=True,
+        )
+        self.assertFalse(strict_tie.passed)
+        incl_tie = hsc.check_cluster_effective_n_and_power(
+            cluster_sizes=[4, 4, 4, 4, 4, 4],
+            icc=Fraction(0, 1),
+            events=6,
+            alpha=Fraction(1, 32),
+            strict_alpha=False,
+        )
+        self.assertTrue(incl_tie.passed)
 
         # quadtank N_clusters=3 and EBS Ph2 events=2 caught with honest feasibility label.
         quadtank = hsc.check_cluster_effective_n_and_power(
@@ -600,6 +1026,29 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
         self.assertFalse(no_witness.passed)
         self.assertTrue(any("missing feasible_witness" in f for f in no_witness.failures))
 
+        # Claim-bearing runs CANNOT waive feasible_witness via require_witness=False!
+        cannot_waive = hsc.check_extreme_policy_feasibility(
+            lambda _p: {"ok": False, "verdict": "FAIL"},
+            extreme_policies=extremes,
+            require_witness=False,
+            witness_na_reason="Trying to waive witness on a claim-bearing study.",
+            is_claim_bearing=True,
+        )
+        self.assertFalse(cannot_waive.passed)
+        self.assertTrue(any("is_claim_bearing=True" in f for f in cannot_waive.failures))
+
+        # Non-claim-bearing explicit exemption is recorded separately from witnessed pass.
+        exempt_ok = hsc.check_extreme_policy_feasibility(
+            lambda _p: {"ok": False, "verdict": "FAIL"},
+            extreme_policies=extremes,
+            require_witness=False,
+            witness_na_reason="Diagnostic non-claim-bearing stress check only.",
+            is_claim_bearing=False,
+        )
+        self.assertTrue(exempt_ok.passed)
+        self.assertTrue(exempt_ok.details["witness_exempted"])
+        self.assertEqual(exempt_ok.details["feasibility_status"], "exempted_not_witnessed")
+
         # EX2 v1 always_pick_1 & genesis-seam-b silent_alarm caught.
         leaky = hsc.check_extreme_policy_feasibility(
             lambda p: {"ok": p["acc_num"] == p["acc_den"] or p["mode"] == "silent"},
@@ -609,8 +1058,8 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
         self.assertFalse(leaky.passed)
         self.assertEqual(leaky.details["passing_extremes"], ["always_pick_1", "silent_alarm"])
 
-        # reason-genesis H_A1 vs H_A2 mutual impossibility on witness.
-        impossible = hsc.check_extreme_policy_feasibility(
+        # reason-genesis H_A1 vs H_A2 internal tension on witness.
+        tension = hsc.check_extreme_policy_feasibility(
             lambda p: {"ok": p["mode"] == "real"},
             extreme_policies=extremes,
             feasible_witness={"mode": "real", "score": Fraction(1, 2)},
@@ -619,8 +1068,8 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
                 "H_A2": lambda p: {"ok": p["score"] <= Fraction(1, 4)},
             },
         )
-        self.assertFalse(impossible.passed)
-        self.assertEqual(impossible.details["witness_failed_gates"], ["H_A1", "H_A2"])
+        self.assertFalse(tension.passed)
+        self.assertEqual(tension.details["witness_failed_gates"], ["H_A1", "H_A2"])
 
         good = hsc.check_extreme_policy_feasibility(
             lambda p: {"ok": p["mode"] == "real"},
@@ -635,15 +1084,26 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
 
     # --- Check 11: protocol_spec_hygiene ---
     def test_protocol_spec_hygiene_placeholders_vocab_traversal_and_pins(self) -> None:
-        # Placeholder values, unknown tier, path traversal, round > 2, missing code pin.
+        # Real empirical/mirror/boundary-gate-v5/FREEZE-SPEC.json:9-17 pin shape!
+        real_bg5_pin = {
+            "git_commit": "3dbe04475de20ca707b60a047f2bbb1871ebd08e",
+            "verification_method": "git_show_sha256",
+            "note": "Historical system-under-test pinned by git commit SHA.",
+            "files": {
+                "mirror/boundary_gate.py": "d98fd47be0ba36b6be2d6911e400693ed61117176b3348abce78d0c612ef5747",
+                "mirror/empirical_status.py": "cf29384942e460210c1f08e745ec034cd43f949379c6aceb8604b26d9cfa73f4",
+            },
+        }
+
+        # Placeholder values/prefixes, unknown tier, path traversal, round > 2, missing code pin.
         bad = hsc.check_protocol_spec_hygiene(
             {
                 "study_path": "empirical/ecological/../external/foo",
                 "evidence_tier": "toy-unknown",
                 "round_number": 3,
-                "collateral_damage_gates": ["TBD"],
-                "c0_null_twin": {"name": "N/A"},
-                "null_twin_na_reason": "TODO",
+                "collateral_damage_gates": ["TBD later", "TODO: fill in", "N/A pending"],
+                "c0_null_twin": {"name": "N/A - pending"},
+                "null_twin_na_reason": "TODO: explain later",
             }
         )
         self.assertFalse(bad.passed)
@@ -653,38 +1113,139 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
         self.assertFalse(bad.details["code_pin_ok"])
         self.assertEqual(bad.details["collateral_damage_gate_count"], 0)
         self.assertFalse(bad.details["has_c0_null_twin"])
+        self.assertFalse(bad.details["has_null_twin_na_reason"])
+
+        # Explicit False in collateral_damage_gates dict MUST FAIL (Opus P1-4)!
+        false_cd = hsc.check_protocol_spec_hygiene(
+            {
+                "study_path": "empirical/external/jbb-check-v1",
+                "evidence_tier": "external-world",
+                "round_number": 1,
+                "collateral_damage_gates": {"jbb_harmful_refusal": False},
+                "c0_null_twin": {"name": "C0_null"},
+                "no_live_code_reason": "Static check fixture.",
+            }
+        )
+        self.assertFalse(false_cd.passed)
+        self.assertEqual(false_cd.details["collateral_damage_gate_count"], 0)
+
+        # Non-canonical empirical directory category MUST FAIL!
+        bad_cat = hsc.check_protocol_spec_hygiene(
+            {
+                "study_path": "misc/study-v1",
+                "evidence_tier": "author-built",
+                "round_number": 1,
+                "collateral_damage_gates": {"benign_fpr": True},
+                "c0_null_twin": {"name": "C0_null"},
+                "no_live_code_reason": "Static check fixture.",
+            }
+        )
+        self.assertFalse(bad_cat.passed)
+        self.assertFalse(bad_cat.details["path_ok"])
+
+        # Restored baseline regression: bool round_number rejected strictly!
+        bool_round = hsc.check_protocol_spec_hygiene(
+            {
+                "study_path": "empirical/synthetic/ok-v1",
+                "evidence_tier": "author-built",
+                "round_number": True,
+                "collateral_damage_gates": ["benign_fpr"],
+                "null_twin_na_reason": "Pure static schema test with no intervention arm.",
+                "no_live_code_reason": "Static check fixture.",
+            }
+        )
+        self.assertFalse(bool_round.passed)
+        self.assertFalse(bool_round.details["round_ok"])
+
+        # Nested float inside protocol_spec MUST FAIL!
+        float_spec = hsc.check_protocol_spec_hygiene(
+            {
+                "study_path": "empirical/synthetic/ok-v1",
+                "evidence_tier": "author-built",
+                "round_number": 1,
+                "collateral_damage_gates": ["benign_fpr"],
+                "c0_null_twin": {"name": "C0_null", "threshold": 0.5},
+                "no_live_code_reason": "Static check fixture.",
+            }
+        )
+        self.assertFalse(float_spec.passed)
+        self.assertTrue(any("float forbidden" in f for f in float_spec.failures))
 
         # Hard cap: caller cannot raise max_rounds above 2.
         with self.assertRaises(ValueError):
             hsc.check_protocol_spec_hygiene({}, max_rounds=3)
 
-        # DE-31 blocks author-built & external-standard-physics-sim inside real-world dirs.
-        for tier in ("author-built", "external-standard-physics-sim"):
-            for folder in ("ecological", "external", "human"):
-                de31 = hsc.check_protocol_spec_hygiene(
-                    {
-                        "study_path": f"empirical/{folder}/study-v1",
-                        "evidence_tier": tier,
-                        "round_number": 1,
-                        "collateral_damage_gates": ["benign_fpr"],
-                        "c0_null_twin": {"name": "C0_null"},
-                        "no_live_code_reason": "Static benchmark audit without live module.",
-                    }
-                )
-                self.assertFalse(de31.passed, msg=(tier, folder))
-                self.assertTrue(de31.details["de31_violation"], msg=(tier, folder))
-
-        good = hsc.check_protocol_spec_hygiene(
+        # external-standard-physics-sim is a descriptive tag, NOT a manifest standing!
+        tag_as_tier = hsc.check_protocol_spec_hygiene(
             {
                 "study_path": "empirical/synthetic/physics-check-v1",
                 "evidence_tier": "external-standard-physics-sim",
-                "round_number": 2,
+                "round_number": 1,
+                "collateral_damage_gates": ["energy_conservation_drift"],
+                "c0_null_twin": {"name": "C0_zero_coupling"},
+                "no_live_code_reason": "Static check fixture.",
+            }
+        )
+        self.assertFalse(tag_as_tier.passed)
+        self.assertTrue(any("descriptive tag" in f for f in tag_as_tier.failures))
+
+        # DE-31 blocks author-built standing & physics-sim tag inside real-world dirs.
+        for folder in ("ecological", "external", "human"):
+            de31 = hsc.check_protocol_spec_hygiene(
+                {
+                    "study_path": f"empirical/{folder}/study-v1",
+                    "evidence_tier": "author-built",
+                    "descriptive_tag": "external-standard-physics-sim",
+                    "round_number": 1,
+                    "collateral_damage_gates": ["benign_fpr"],
+                    "c0_null_twin": {"name": "C0_null"},
+                    "no_live_code_reason": "Static benchmark audit without live module.",
+                }
+            )
+            self.assertFalse(de31.passed, msg=folder)
+            self.assertTrue(de31.details["de31_violation"], msg=folder)
+
+        # Flat {path: hex} code_snapshot_pins MUST FAIL (Opus P1-1 / Astra #17)!
+        flat_pin = hsc.check_protocol_spec_hygiene(
+            {
+                "study_path": "empirical/synthetic/physics-check-v1",
+                "evidence_tier": "author-built",
+                "descriptive_tag": "external-standard-physics-sim",
+                "round_number": 1,
                 "collateral_damage_gates": ["energy_conservation_drift"],
                 "c0_null_twin": {"name": "C0_zero_coupling"},
                 "code_snapshot_pins": {"mirror/guards/workflow_lattice.py": "788fcd9c44"},
             }
         )
+        self.assertFalse(flat_pin.passed)
+        self.assertFalse(flat_pin.details["code_pin_ok"])
+        self.assertTrue(any("flat" in f for f in flat_pin.failures))
+
+        # Real boundary-gate-v5 single-block and list-of-blocks pin shapes PASS!
+        good = hsc.check_protocol_spec_hygiene(
+            {
+                "study_path": "empirical/synthetic/physics-check-v1",
+                "evidence_tier": "author-built",
+                "descriptive_tag": "external-standard-physics-sim",
+                "round_number": 2,
+                "collateral_damage_gates": {"energy_conservation_drift": True},
+                "c0_null_twin": {"name": "C0_zero_coupling"},
+                "code_snapshot_pins": real_bg5_pin,
+            }
+        )
         self.assertTrue(good.passed)
+
+        good_list = hsc.check_protocol_spec_hygiene(
+            {
+                "study_path": "empirical/mirror/boundary-gate-v5",
+                "evidence_tier": "author-built",
+                "round_number": 1,
+                "collateral_damage_gates": ["benign_fpr"],
+                "c0_null_twin": {"name": "C0_null"},
+                "code_snapshot_pins": [real_bg5_pin],
+            }
+        )
+        self.assertTrue(good_list.passed)
 
     # --- Check 12: pareto_frontier_spec ---
     def test_pareto_frontier_spec_schema_validation_and_isolated_decimal_test(self) -> None:
@@ -748,6 +1309,38 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
         )
         self.assertFalse(flat_cost.passed)
         self.assertEqual(flat_cost.details["distinct_operating_points"], 1)
+
+        # Inconsistent cost vector keys (missing/extra objectives) MUST FAIL!
+        wrong_keys = hsc.check_pareto_frontier_spec(
+            {
+                "multi_objective": True,
+                "objectives": ["miss_cost", "dos_cost"],
+                "lambda_chosen_by_system": None,
+                "pareto_frontier": [
+                    {"lambda": "1/4", "costs": {"miss_cost": "1/2", "wrong_obj": "1/4"}},
+                    {"lambda": "1/2", "costs": {"miss_cost": "1/3", "dos_cost": "1/3"}},
+                    {"lambda": "1", "costs": {"miss_cost": "1/4", "dos_cost": "1/2"}},
+                ],
+            }
+        )
+        self.assertFalse(wrong_keys.passed)
+        self.assertTrue(any("declared objectives" in f for f in wrong_keys.failures))
+
+        # Point specifying BOTH 'cost' and 'costs' MUST FAIL!
+        both_cost = hsc.check_pareto_frontier_spec(
+            {
+                "multi_objective": True,
+                "objectives": ["miss_cost", "dos_cost"],
+                "lambda_chosen_by_system": None,
+                "pareto_frontier": [
+                    {"lambda": "1/4", "cost": "1/2", "costs": {"miss_cost": "1/2", "dos_cost": "1/4"}},
+                    {"lambda": "1/2", "costs": {"miss_cost": "1/3", "dos_cost": "1/3"}},
+                    {"lambda": "1", "costs": {"miss_cost": "1/4", "dos_cost": "1/2"}},
+                ],
+            }
+        )
+        self.assertFalse(both_cost.passed)
+        self.assertTrue(any("both 'cost' and 'costs'" in f for f in both_cost.failures))
 
         # Valid exact-Fraction Pareto frontier passes.
         good = hsc.check_pareto_frontier_spec(
@@ -833,6 +1426,42 @@ class TestHarnessSelfCheckV2(unittest.TestCase):
         self.assertFalse(bad_report["overall_ok"])
         self.assertEqual(bad_report["passed_count"], 11)
         self.assertEqual(bad_report["pass_fraction"], "11/12")
+
+        # Claim-bearing aggregate call enforces require_code_pin=True & witness even if waived!
+        waive_attempt = dict(common)
+        waive_attempt["protocol_spec"] = {
+            "study_path": "empirical/external/demo-v1",
+            "evidence_tier": "external-world",
+            "round_number": 1,
+            "collateral_damage_gates": ["benign_keep"],
+            "c0_null_twin": {"name": "C0_null"},
+        }
+        waive_attempt["require_code_pin"] = False
+        waive_attempt["feasible_witness"] = None
+        waive_attempt["require_witness"] = False
+        waive_attempt["witness_na_reason"] = "Attempting to bypass checks on claim-bearing run."
+        waive_attempt["is_claim_bearing"] = True
+        waive_report = hsc.run_v2_checks(**waive_attempt)
+        self.assertFalse(waive_report["overall_ok"])
+        self.assertEqual(waive_report["passed_count"], 10)
+
+        # sentinel_value & strict_alpha are wired through run_v2_checks.
+        wired = dict(common)
+        wired["protocol_spec"] = {
+            "study_path": "empirical/external/demo-v1",
+            "evidence_tier": "external-world",
+            "round_number": 1,
+            "collateral_damage_gates": ["benign_keep"],
+            "c0_null_twin": {"name": "C0_null"},
+            "no_live_code_reason": "Unit test fixture exercises no live module.",
+        }
+        wired["sentinel_value"] = 1
+        wired["strict_alpha"] = True
+        wired["events"] = 6
+        wired["alpha"] = Fraction(1, 32)
+        wired_report = hsc.run_v2_checks(**wired)
+        self.assertFalse(wired_report["overall_ok"])
+        self.assertEqual(wired_report["passed_count"], 11)
 
 
 if __name__ == "__main__":
