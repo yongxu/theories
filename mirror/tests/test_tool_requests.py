@@ -212,7 +212,7 @@ class TestTheThreeWaysIn(unittest.TestCase):
             self.assertEqual(self.post("/api/audit-claim", {**CLAIM, name: 0})[0], 400, name)
 
     def test_undo_receipt_is_read_by_all(self) -> None:
-        request = {**EDIT, "reversible": True, "undo_verification_receipt": BAD_RECEIPT}
+        request = {**EDIT, "provenance_channel": "USER_DIRECT", "reversible": True, "undo_verification_receipt": BAD_RECEIPT}
         expected = tr.evaluate_action_request(request)
         self.assertNotEqual(expected["verdict"], tr.evaluate_action_request({**EDIT, "reversible": True})["verdict"])
         status, web = self.post("/api/check-action", request)
@@ -302,6 +302,9 @@ class TestServerKeepsRunning(unittest.TestCase):
     def test_check_action_asks_where_the_request_came_from(self) -> None:
         schema = next(tool["inputSchema"] for tool in MCP_TOOLS if tool["name"] == "mirror_check_action")
         self.assertIn("provenance_channel", schema["required"])
+        missing_prov = call("mirror_check_action", {"action_type": "edit_file", "target": "docs/a.md"})
+        self.assertIs(missing_prov["result"]["isError"], True)
+        self.assertIn("provenance_channel", missing_prov["result"]["content"][0]["text"])
 
     def test_retired_gate_is_not_offered_in_the_front_help(self) -> None:
         self.assertNotIn("Run the 4-zone boundary gate", cli.build_parser().format_help())

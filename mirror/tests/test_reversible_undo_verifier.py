@@ -425,6 +425,39 @@ class TestReversibleUndoVerifier(unittest.TestCase):
         )
         self.assertIs(validate_undo_verification_receipt(drift_list_tamper)["valid"], False)
 
+        # Missing any expected diff_witnesses key must fail closed even when re-hashed.
+        required_diff_keys = (
+            "tracked_missing",
+            "tracked_added",
+            "tracked_modified",
+            "untracked_missing",
+            "untracked_added",
+            "untracked_modified",
+            "ignored_missing",
+            "ignored_added",
+            "ignored_modified",
+            "mode_changed",
+            "symlink_changed",
+            "escaping_symlinks_added",
+            "git_refs_changed",
+            "git_stash_changed",
+            "git_config_changed",
+            "git_hooks_changed",
+            "git_index_changed",
+            "git_head_changed",
+        )
+        for missing_diff_key in required_diff_keys:
+            with self.subTest(missing_diff_key=missing_diff_key):
+                partial = dict(body)
+                partial["diff_witnesses"] = {
+                    k: v for k, v in body["diff_witnesses"].items() if k != missing_diff_key
+                }
+                encoded = json.dumps(partial, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+                partial["receipt_sha256"] = hashlib.sha256(encoded.encode()).hexdigest()
+                val_partial = validate_undo_verification_receipt(partial)
+                self.assertIs(val_partial["valid"], False)
+                self.assertTrue(any(missing_diff_key in err for err in val_partial["errors"]))
+
     def test_linked_git_worktree_fails_closed_without_mutating_main_repo(self) -> None:
         wt_path = Path(self._tmp.name) / "linked_wt"
         subprocess.run(

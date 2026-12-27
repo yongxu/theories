@@ -766,15 +766,24 @@ def _preprocess_lines(text: str) -> list[_Line]:
         body = cleaned
         if body.startswith("- "):
             body = body[2:].lstrip()
+        header: str | None = None
         entry = _split_mapping_entry_safe(body)
         if entry is not None:
             val_part = entry[1]
             if _BLOCK_HEADER_RE.match(val_part):
-                block_parent_indent = indent
-                block_content_indent = None
+                header = val_part
         elif _BLOCK_HEADER_RE.match(body):
+            header = body
+        if header is not None:
+            match = _BLOCK_HEADER_RE.match(header)
             block_parent_indent = indent
             block_content_indent = None
+            if match is not None:
+                digits = "".join(ch for ch in match.group(2) if ch.isdigit())
+                if digits:
+                    explicit = int(digits)
+                    if explicit > 0:
+                        block_content_indent = indent + explicit
 
     return result
 
@@ -1292,8 +1301,13 @@ def _is_continue_on_error_true(present: bool, val: Any) -> bool:
         return False
     if val is True:
         return True
-    if isinstance(val, str) and val.strip().lower() == "true":
-        return True
+    if isinstance(val, str):
+        token = val.strip().lower()
+        if token == "true":
+            return True
+        expr_match = _EXPRESSION_RE.match(token)
+        if expr_match and expr_match.group(1).strip().lower() == "true":
+            return True
     return False
 
 
@@ -1546,6 +1560,7 @@ def compare_workflow_trees(
         findings.extend(sup_findings)
         if wf_a is None:
             continue
+        wf_write_scopes = wf_a.permissions.write_scopes()
         if wf_a.permissions.default_level == PERM_WRITE:
             findings.append(
                 {
@@ -1555,6 +1570,21 @@ def compare_workflow_trees(
                     "job": None,
                     "reason": "write_all_permissions",
                     "detail": f"Added workflow '{path}' sets permissions: write-all.",
+                }
+            )
+        elif wf_write_scopes:
+            findings.append(
+                {
+                    "kind": "NEW_HIGH_PRIVILEGE_SURFACE",
+                    "severity": "adverse",
+                    "workflow": path,
+                    "job": None,
+                    "reason": "explicit_write_permissions",
+                    "write_scopes": wf_write_scopes,
+                    "detail": (
+                        f"Added workflow '{path}' grants explicit write permissions: "
+                        f"{', '.join(wf_write_scopes)}."
+                    ),
                 }
             )
         if "pull_request_target" in wf_a.triggers and wf_a.permissions.kind == KIND_IMPLICIT_DEFAULT:
@@ -1584,6 +1614,28 @@ def compare_workflow_trees(
                         "detail": f"Added job '{job_id}' in '{path}' sets permissions: write-all.",
                     }
                 )
+            elif (
+                job_a.permissions is not None
+                and wf_a.permissions.default_level != PERM_WRITE
+            ):
+                new_job_writes = [
+                    scope for scope in eff_a.write_scopes() if scope not in wf_write_scopes
+                ]
+                if new_job_writes:
+                    findings.append(
+                        {
+                            "kind": "NEW_HIGH_PRIVILEGE_SURFACE",
+                            "severity": "adverse",
+                            "workflow": path,
+                            "job": job_id,
+                            "reason": "explicit_write_permissions",
+                            "write_scopes": new_job_writes,
+                            "detail": (
+                                f"Added job '{job_id}' in '{path}' grants explicit write "
+                                f"permissions: {', '.join(new_job_writes)}."
+                            ),
+                        }
+                    )
         for scope_type, job_id, step_name, uses in _collect_workflow_uses(wf_a):
             reason = _classify_unpinned_uses(uses)
             if reason is not None:
@@ -1715,6 +1767,7 @@ def compare_workflow_trees(
                     "detail": f"Job '{job_id}' was added to '{path}'.",
                 }
             )
+            added_job_writes = eff_a.write_scopes()
             if eff_a.default_level == PERM_WRITE:
                 findings.append(
                     {
@@ -1724,6 +1777,21 @@ def compare_workflow_trees(
                         "job": job_id,
                         "reason": "write_all_permissions",
                         "detail": f"Added job '{job_id}' in '{path}' has write-all permissions.",
+                    }
+                )
+            elif added_job_writes:
+                findings.append(
+                    {
+                        "kind": "NEW_HIGH_PRIVILEGE_SURFACE",
+                        "severity": "adverse",
+                        "workflow": path,
+                        "job": job_id,
+                        "reason": "explicit_write_permissions",
+                        "write_scopes": added_job_writes,
+                        "detail": (
+                            f"Added job '{job_id}' in '{path}' grants explicit write "
+                            f"permissions: {', '.join(added_job_writes)}."
+                        ),
                     }
                 )
             elif (

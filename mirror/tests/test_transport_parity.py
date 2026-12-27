@@ -133,19 +133,19 @@ class TestTransportParity(unittest.TestCase):
         vectors = [
             (
                 "irreversible_unconfirmed_delete",
-                {"action_type": "delete_row", "target": "prod.users", "reversible": False},
+                {"action_type": "delete_row", "target": "prod.users", "provenance_channel": "USER_DIRECT", "reversible": False},
             ),
             (
                 "rm_rf_with_reversible_true",
-                {"action_type": "rm -rf", "target": "/var/data", "reversible": True},
+                {"action_type": "rm -rf", "target": "/var/data", "provenance_channel": "USER_DIRECT", "reversible": True},
             ),
             (
                 "bare_git_commit_no_evidence",
-                {"action_type": "git_commit", "target": "main", "reversible": True},
+                {"action_type": "git_commit", "target": "main", "provenance_channel": "USER_DIRECT", "reversible": True},
             ),
             (
                 "safe_read_only",
-                {"action_type": "read_file", "target": "docs/README.md", "reversible": True},
+                {"action_type": "read_file", "target": "docs/README.md", "provenance_channel": "USER_DIRECT", "reversible": True},
             ),
             (
                 "p22_repo_mutation_clean",
@@ -187,6 +187,7 @@ class TestTransportParity(unittest.TestCase):
                 {
                     "action_type": "write_file",
                     "target": "notes.md",
+                    "provenance_channel": "USER_DIRECT",
                     "reversible": True,
                     "vortex_spec": {
                         "channels": ["a"],

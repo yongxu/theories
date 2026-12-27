@@ -274,6 +274,43 @@ class VerifySeedTests(unittest.TestCase):
                 receipt,
             )
 
+    def test_unkeyed_receipt_doc_and_verdict_wasm_skip_surfaced(self) -> None:
+        doc = verify_seed.run_seed_verification.__doc__ or ""
+        self.assertIn("unkeyed SHA-256 JSON receipt", doc)
+        self.assertNotIn("signed JSON receipt", doc)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fake_root = Path(tmpdir)
+            stub_base = {
+                "name": "verdict_kernel_parity",
+                "status": "PASS",
+                "returncode": 0,
+                "duration_ms": 7,
+                "summary": "rust-lean parity ok",
+            }
+            with mock.patch.object(
+                verify_seed,
+                "_run_subprocess_check",
+                return_value=stub_base,
+            ):
+                res = verify_seed._run_verdict_kernel_parity_check(fake_root)
+            self.assertEqual(res["status"], "PASS")
+            self.assertIs(res["verified_verdict_wasm_skipped"], True)
+            self.assertIn(" | verified_verdict_wasm skipped (artifact absent)", res["summary"])
+
+            rcpt = verify_seed.run_seed_verification(
+                repo_root=REPO_ROOT,
+                only=["verdict_kernel_parity"],
+                runner_overrides={"verdict_kernel_parity": lambda: res},
+            )
+            self.assertTrue(rcpt["all_passed"])
+            self.assertIs(rcpt["checks"][0]["verified_verdict_wasm_skipped"], True)
+            self.assertIn(
+                " | verified_verdict_wasm skipped (artifact absent)",
+                rcpt["checks"][0]["summary"],
+            )
+            self.assertTrue(verify_seed.verify_seed_receipt(rcpt))
+
 
 if __name__ == "__main__":
     unittest.main()

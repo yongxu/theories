@@ -585,7 +585,7 @@ def validate_undo_verification_receipt(receipt: Any) -> dict[str, Any]:
                 "symlink_changed",
                 "escaping_symlinks_added",
             ):
-                if list_key in diff_w and diff_w[list_key] != []:
+                if list_key not in diff_w or diff_w[list_key] != []:
                     errors.append(f"VERIFIED_REVERSIBLE requires diff_witnesses.{list_key} == []")
             for bool_key in (
                 "git_refs_changed",
@@ -594,9 +594,9 @@ def validate_undo_verification_receipt(receipt: Any) -> dict[str, Any]:
                 "git_hooks_changed",
                 "git_index_changed",
             ):
-                if bool_key in diff_w and diff_w[bool_key] is not False:
+                if bool_key not in diff_w or diff_w[bool_key] is not False:
                     errors.append(f"VERIFIED_REVERSIBLE requires diff_witnesses.{bool_key} is False")
-            if "git_head_changed" in diff_w and diff_w["git_head_changed"] is not None:
+            if "git_head_changed" not in diff_w or diff_w["git_head_changed"] is not None:
                 errors.append("VERIFIED_REVERSIBLE requires diff_witnesses.git_head_changed is None")
         if receipt.get("outside_sandbox_writes") != []:
             errors.append("VERIFIED_REVERSIBLE requires empty outside_sandbox_writes")

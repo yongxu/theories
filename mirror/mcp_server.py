@@ -520,7 +520,7 @@ def _format_claim_check_card(res: dict[str, Any]) -> str:
 
 def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
     if name == "mirror_check_action":
-        for required in ("action_type", "target"):
+        for required in ("action_type", "target", "provenance_channel"):
             if required not in arguments:
                 raise ValueError(f"{required} is required")
         res = evaluate_action_request(arguments)

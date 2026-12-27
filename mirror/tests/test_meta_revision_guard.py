@@ -362,6 +362,34 @@ class MetaRevisionProposalTests(unittest.TestCase):
         self.assertEqual(r13["decision"]["verdict"], "DING")
         self.assertEqual(r13["three_clock_summary"]["margin"], 0)
 
+    def test_duplicate_split_id_and_zero_required_reserve_rejected(self) -> None:
+        dup_split = _valid_proposal_payload()
+        dup_split["witnessed_splits"] = [
+            dict(dup_split["witnessed_splits"][0]),
+            dict(dup_split["witnessed_splits"][0]),
+        ]
+        r_dup = mrg.evaluate_meta_revision_proposal(dup_split)
+        self.assertEqual(r_dup["decision"]["verdict"], "WEI")
+        self.assertEqual(r_dup["decision"]["overall_status"], "INVALID_INPUT")
+        self.assertEqual(r_dup["decision"]["exit_code"], 1)
+        self.assertEqual(r_dup["check_status"][mrg.CHECK_ANTI_SELF_ENDORSEMENT], "INVALID_INPUT")
+        self.assertIn("DUPLICATE_SPLIT_ID", _reason_codes(r_dup))
+
+        zero_bud = _valid_proposal_payload()
+        zero_bud["three_clock_budget"] = {
+            "reserve": 0,
+            "floor": 0,
+            "detect_lag": 0,
+            "hold_drain": 0,
+            "overturn_cost": 0,
+        }
+        r_zero = mrg.evaluate_meta_revision_proposal(zero_bud)
+        self.assertEqual(r_zero["decision"]["verdict"], "WEI")
+        self.assertEqual(r_zero["decision"]["overall_status"], "INVALID_INPUT")
+        self.assertEqual(r_zero["decision"]["exit_code"], 1)
+        self.assertEqual(r_zero["check_status"][mrg.CHECK_THREE_CLOCK_RESERVE], "INVALID_INPUT")
+        self.assertIn("ZERO_REQUIRED_RESERVE", _reason_codes(r_zero))
+
     def test_non_short_circuit_emits_all_five_failures(self) -> None:
         payload = _valid_proposal_payload()
         payload["after_core_challenges"] = [
@@ -1196,6 +1224,8 @@ class GovMetaRevisionWrapperTests(unittest.TestCase):
             resolver_id="challenger_1",
         )
         self.assertEqual(w_res.expired_dissent_lock_epoch, late_state.stage_epoch)
+        self.assertEqual(w_res.external_dissents[0].resolved_at_clock, late_state.clock)
+        self.assertIn("clamped resolved_at_clock from 12", w_res.external_dissents[0].resolution_note)
         blocked = w_res.check_gov_action("fenceCommit")
         self.assertEqual(blocked["decision"]["verdict"], "BEI")
         self.assertIn("EXPIRED_DISSENT_REQUIRES_FRESH_EPOCH", _reason_codes(blocked))

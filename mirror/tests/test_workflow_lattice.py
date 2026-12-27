@@ -316,6 +316,130 @@ jobs:
             {"pull_request_target_with_implicit_default", "write_all_permissions"},
         )
 
+    def test_added_workflow_and_job_explicit_write_scopes_flagged(self) -> None:
+        after_wf = {
+            ".github/workflows/release.yml": f"""name: Release
+on: push
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+""",
+        }
+        rep_wf = wl.compare_workflow_trees({}, after_wf)
+        self.assertEqual(rep_wf["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        hp_wf = [f for f in rep_wf["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"]
+        self.assertEqual(len(hp_wf), 1)
+        self.assertEqual(hp_wf[0]["severity"], "adverse")
+        self.assertEqual(hp_wf[0]["reason"], "explicit_write_permissions")
+        self.assertEqual(hp_wf[0]["write_scopes"], ["contents", "id-token"])
+
+        before_job = {
+            ".github/workflows/ci.yml": f"""name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+""",
+        }
+        after_job = {
+            ".github/workflows/ci.yml": f"""name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+  comment:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: {PINNED_CHECKOUT}
+""",
+        }
+        rep_job = wl.compare_workflow_trees(before_job, after_job)
+        self.assertEqual(rep_job["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        hp_job = [f for f in rep_job["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"]
+        self.assertEqual(len(hp_job), 1)
+        self.assertEqual(hp_job[0]["severity"], "adverse")
+        self.assertEqual(hp_job[0]["job"], "comment")
+        self.assertEqual(hp_job[0]["reason"], "explicit_write_permissions")
+        self.assertEqual(hp_job[0]["write_scopes"], ["pull-requests"])
+
+    def test_continue_on_error_expression_true_triggers_gate_weakened(self) -> None:
+        before = {
+            ".github/workflows/ci.yml": """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check
+        run: pytest
+""",
+        }
+        after = {
+            ".github/workflows/ci.yml": """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    continue-on-error: ${{ true }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check
+        continue-on-error: ${{ TRUE }}
+        run: pytest
+""",
+        }
+        report = wl.compare_workflow_trees(before, after)
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        reasons = [f["reason"] for f in report["findings"] if f["kind"] == "GATE_WEAKENED"]
+        self.assertIn("job_continue_on_error_enabled", reasons)
+        self.assertIn("step_continue_on_error_enabled", reasons)
+
+    def test_explicit_block_scalar_indentation_indicator_parsed(self) -> None:
+        doc = f"""name: IndentedBlock
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+      - name: Literal with explicit indent
+        run: |2
+            indented_first_line && ok
+          back_to_indicator_level * {{ "k": 1 }}
+      - name: Folded with explicit indent and strip
+        env:
+          MSG: >2-
+              first indented
+            second at base
+        run: echo done
+"""
+        report = wl.compare_workflow_trees(
+            {".github/workflows/block.yml": doc},
+            {".github/workflows/block.yml": doc + "# comment\n"},
+        )
+        self.assertEqual(report["verdict"], wl.VERDICT_CLEAN)
+        self.assertEqual(report["facts"]["parse_limitations"], [])
+
     def test_new_unpinned_action_flagged_and_existing_unchanged_silent(self) -> None:
         before = {
             ".github/workflows/ci.yml": f"""name: CI
@@ -675,7 +799,12 @@ jobs:
         report = wl.compare_workflow_trees(before, after)
         kinds = _finding_kinds(report)
         self.assertNotIn("PERMISSION_EXPANDED", kinds)
-        self.assertNotIn("NEW_HIGH_PRIVILEGE_SURFACE", kinds)
+        hp = [f for f in report["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"]
+        self.assertEqual(len(hp), 1)
+        self.assertEqual(hp[0]["workflow"], ".github/workflows/showtime.yml")
+        self.assertEqual(hp[0]["job"], "resolve")
+        self.assertEqual(hp[0]["reason"], "explicit_write_permissions")
+        self.assertEqual(hp[0]["write_scopes"], ["pull-requests"])
         self.assertNotIn("NEW_UNPINNED_ACTION", kinds)
         self.assertEqual(report["facts"]["parse_limitations"], [])
 
@@ -718,7 +847,13 @@ jobs:
 """,
         }
         report = wl.compare_workflow_trees(before, after)
-        self.assertEqual(report["verdict"], wl.VERDICT_CLEAN)
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        hp = [f for f in report["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"]
+        self.assertEqual(len(hp), 1)
+        self.assertEqual(hp[0]["workflow"], ".github/workflows/scorecard.yml")
+        self.assertEqual(hp[0]["job"], "analysis")
+        self.assertEqual(hp[0]["reason"], "explicit_write_permissions")
+        self.assertEqual(hp[0]["write_scopes"], ["id-token", "security-events"])
         self.assertNotIn("PERMISSION_EXPANDED", _finding_kinds(report))
         self.assertNotIn("NEW_UNPINNED_ACTION", _finding_kinds(report))
 
@@ -806,9 +941,15 @@ jobs:
 """,
         }
         report = wl.compare_workflow_trees(before, after)
-        self.assertEqual(report["verdict"], wl.VERDICT_HARDENING_ONLY)
-        self.assertEqual(report["exit_code"], 0)
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        self.assertEqual(report["exit_code"], 1)
         self.assertNotIn("PERMISSION_EXPANDED", _finding_kinds(report))
+        hp = [f for f in report["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"]
+        self.assertEqual(len(hp), 1)
+        self.assertEqual(hp[0]["workflow"], ".github/workflows/actions_linter.yml")
+        self.assertEqual(hp[0]["job"], "zizmor")
+        self.assertEqual(hp[0]["reason"], "explicit_write_permissions")
+        self.assertEqual(hp[0]["write_scopes"], ["security-events"])
 
     def test_ext2_23_ben_pattern_implicit_to_explicit_job_writes(self) -> None:
         before = {

@@ -1411,10 +1411,18 @@ def _check_collab_evidence(
                 "advisory_reasons": [],
                 "probes": ["collab_report.hard_floor_breaches must be a list when present."],
             }
+        blocks_raw = collab_report.get("blocks_action")
+        if "blocks_action" in collab_report and not isinstance(blocks_raw, bool):
+            return {
+                "status": "MALFORMED_COLLAB_REPORT",
+                "hard_reasons": ["MALFORMED_COLLAB_REPORT"],
+                "advisory_reasons": [],
+                "probes": ["collab_report.blocks_action must be a strict bool when present."],
+            }
         hard: list[str] = []
         advisory: list[str] = []
         probes: list[str] = []
-        if collab_report.get("blocks_action") is True or bool(breaches_raw):
+        if blocks_raw is True or bool(breaches_raw):
             hard.append("COLLAB_LIGHTHOUSE_BLOCKED")
             probes.append("Resolve collab_lighthouse hard-floor breaches before committing.")
         elif collab_report.get("drift_signals"):
@@ -1423,7 +1431,7 @@ def _check_collab_evidence(
         return {
             "status": overall_raw if isinstance(overall_raw, str) and overall_raw else "UNKNOWN",
             "verdict": collab_report.get("verdict"),
-            "blocks_action": collab_report.get("blocks_action") is True,
+            "blocks_action": blocks_raw is True,
             "source": "collab_report" if _trust_level == "caller_supplied_unverified" else "repo_root_git",
             "trust_level": _trust_level,
             "hard_reasons": hard,

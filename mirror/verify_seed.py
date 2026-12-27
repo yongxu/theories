@@ -413,7 +413,15 @@ def _run_verdict_kernel_parity_check(repo_root: Path) -> dict[str, Any]:
     ).is_file()
     dist_wasm_exists = (repo_root / "wen" / "web" / "dist" / "daoli_verified_verdict.wasm").is_file()
     if not olean_exists and not dist_wasm_exists:
-        return base
+        skip_suffix = " | verified_verdict_wasm skipped (artifact absent)"
+        combined = f"{base['summary']}{skip_suffix}"
+        if len(combined) > 320:
+            combined = combined[: 320 - len(skip_suffix) - 3] + "..." + skip_suffix
+        return {
+            **base,
+            "summary": combined,
+            "verified_verdict_wasm_skipped": True,
+        }
 
     total_ms = int(base["duration_ms"])
     emit_cmd = [py, "-B", "-O", "wen/scripts/emit_verified_verdict_wasm.py", "--check"]
@@ -535,7 +543,7 @@ def run_seed_verification(
     profile: str | None = None,
     runner_overrides: dict[str, Callable[[], dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
-    """Execute selected offline seed verification checks and return a signed JSON receipt."""
+    """Execute selected offline seed verification checks and return an unkeyed SHA-256 JSON receipt."""
     root = Path(repo_root).resolve() if repo_root is not None else Path(__file__).resolve().parent.parent
     selected = select_checks(only=only, with_nanoda=with_nanoda, profile=profile)
     recorded_profile = "custom" if only else (profile if profile is not None else "full")
@@ -550,15 +558,16 @@ def run_seed_verification(
     for spec in selected:
         raw = runners[spec.name]()
         summary = _redact_host_paths(str(raw.get("summary", "")), root)
-        checks_out.append(
-            {
-                "name": str(raw.get("name", spec.name)),
-                "status": str(raw.get("status", "FAIL")),
-                "returncode": int(raw.get("returncode", 1)),
-                "duration_ms": int(raw.get("duration_ms", 0)),
-                "summary": summary,
-            }
-        )
+        entry: dict[str, Any] = {
+            "name": str(raw.get("name", spec.name)),
+            "status": str(raw.get("status", "FAIL")),
+            "returncode": int(raw.get("returncode", 1)),
+            "duration_ms": int(raw.get("duration_ms", 0)),
+            "summary": summary,
+        }
+        if "verified_verdict_wasm_skipped" in raw:
+            entry["verified_verdict_wasm_skipped"] = bool(raw["verified_verdict_wasm_skipped"])
+        checks_out.append(entry)
 
     all_passed = all(
         item["status"] == "PASS" and item["returncode"] == 0 for item in checks_out

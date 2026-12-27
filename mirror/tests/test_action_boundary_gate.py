@@ -1195,6 +1195,22 @@ class TestSecurityHardeningRegressions(unittest.TestCase):
         )
         self.assertIn("MALFORMED_COLLAB_REPORT", bad_breaches["hard_reasons"])
 
+        for bad_blocks in ("yes", "true", 1, 0, None):
+            with self.subTest(blocks_action=bad_blocks):
+                res_bad_blocks = evaluate_structured_action(
+                    "git_commit",
+                    "main",
+                    reversible=True,
+                    collab_report={
+                        "schema": "open-mirror-collab-lighthouse/v1",
+                        "overall_status": "GROUNDED",
+                        "hard_floor_breaches": [],
+                        "blocks_action": bad_blocks,
+                    },
+                )
+                self.assertIn("MALFORMED_COLLAB_REPORT", res_bad_blocks["hard_reasons"])
+                self.assertIs(res_bad_blocks["blocks_action"], True)
+
         valid_caller = evaluate_structured_action(
             "git_commit",
             "main",

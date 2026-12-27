@@ -1094,6 +1094,19 @@ def _check_anti_self_endorsement(
             )
         ]
 
+    _, split_dupes = _index_unique(proposal.witnessed_splits, "split_id")
+    if split_dupes:
+        findings.append(
+            Finding(
+                check_id=CHECK_ANTI_SELF_ENDORSEMENT,
+                subject_id=subj,
+                state=CheckState.INVALID_INPUT,
+                reason_code="DUPLICATE_SPLIT_ID",
+                witness={"duplicate_split_ids": split_dupes},
+                detail="duplicate split_id entries in witnessed_splits are forbidden",
+            )
+        )
+
     for sp in proposal.witnessed_splits:
         if sp.challenge_id not in before_map and sp.challenge_id not in after_map:
             findings.append(
@@ -1317,6 +1330,20 @@ def _check_three_clock_reserve(
         "required_reserve": req,
         "margin": margin,
     }
+    if req == 0:
+        return [
+            Finding(
+                check_id=CHECK_THREE_CLOCK_RESERVE,
+                subject_id=subj,
+                state=CheckState.INVALID_INPUT,
+                reason_code="ZERO_REQUIRED_RESERVE",
+                witness=summary,
+                detail=(
+                    "three_clock_budget has required_reserve == 0 "
+                    "(floor, detect_lag*hold_drain, and overturn_cost are all 0)"
+                ),
+            )
+        ], summary
     if b.reserve < req:
         return [
             Finding(
@@ -1642,9 +1669,16 @@ class GovMetaRevisionWrapper:
                     raise ValueError(
                         f"resolver_id {rid!r} is not authorized to resolve dissent {did!r}"
                     )
+                effective_rclock = max(rclock, self.gov_state.clock)
+                effective_note = note
+                if rclock < self.gov_state.clock:
+                    effective_note = (
+                        f"{note} [clamped resolved_at_clock from {rclock} to "
+                        f"gov_state.clock={self.gov_state.clock}]"
+                    )
                 if (
                     self.require_fresh_epoch_after_expiry
-                    and max(rclock, self.gov_state.clock) > d.response_deadline
+                    and effective_rclock > d.response_deadline
                 ):
                     lock_epoch = (
                         self.gov_state.stage_epoch
@@ -1659,8 +1693,8 @@ class GovMetaRevisionWrapper:
                         opened_at_clock=d.opened_at_clock,
                         response_deadline=d.response_deadline,
                         resolved=True,
-                        resolution_note=note,
-                        resolved_at_clock=rclock,
+                        resolution_note=effective_note,
+                        resolved_at_clock=effective_rclock,
                         authorized_resolvers=d.authorized_resolvers,
                         resolved_by=rid,
                     )
