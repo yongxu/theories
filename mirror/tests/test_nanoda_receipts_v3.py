@@ -192,6 +192,102 @@ class CheckItself(unittest.TestCase):
         moved = self.problems(self.good, tools={**TOOLS, "lean_toolchain": "leanprover/lean4:v0.0.0"})
         self.assertEqual(moved, ([], ["formal/lean-toolchain changed since the receipts were made"]))
 
+    def test_summary_count_and_not_run_mismatches_are_rejected(self) -> None:
+        unit = "Dao.Core.Kernel.Unit"
+        missing_unit = {m: e for m, e in self.good.items() if m != unit}
+        cases = [
+            (
+                "strict_modules mismatch",
+                missing_unit,
+                lambda s: s.__setitem__("strict_modules", s["strict_modules"] - 1),
+                "summary does not match",
+            ),
+            (
+                "not_run missing module",
+                missing_unit,
+                lambda s: s.__setitem__("not_run", []),
+                "summary does not match",
+            ),
+            (
+                "not_run extra module",
+                self.good,
+                lambda s: s.__setitem__("not_run", [unit]),
+                "summary does not match",
+            ),
+            (
+                "not_run duplicate module",
+                missing_unit,
+                lambda s: s.__setitem__("not_run", [unit, unit]),
+                "summary does not match",
+            ),
+            (
+                "not_run wrong type",
+                self.good,
+                lambda s: s.__setitem__("not_run", "not-a-list"),
+                "summary does not match",
+            ),
+            (
+                "spine_modules mismatch",
+                self.good,
+                lambda s: s.__setitem__("spine_modules", s["spine_modules"] - 1),
+                "spine summary does not match",
+            ),
+            (
+                "spine_not_run mismatch",
+                self.good,
+                lambda s: s.__setitem__("spine_not_run", [unit]),
+                "spine summary does not match",
+            ),
+        ]
+        for label, entries, mutate, expected in cases:
+            with self.subTest(label), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "receipts.json"
+                bundle = gen.make_bundle(REPO_ROOT, TOOLS, entries)
+                mutate(bundle["summary"])
+                bundle.pop("digest_sha256", None)
+                bundle["digest_sha256"] = gen._digest(bundle)
+                gen.write_bundle(path, bundle)
+                wrong, _ = gen.check_receipts(REPO_ROOT, path)
+                self.assertTrue(any(expected in w for w in wrong), (label, wrong))
+
+    def test_run_prunes_non_known_entries_even_when_nothing_todo(self) -> None:
+        stale_mod = "Dao.Alignment.Quarantined.RemovedFromStrict"
+        entries = copy.deepcopy(self.good)
+        entries[stale_mod] = {
+            "module": stale_mod,
+            "source_sha256": "0" * 64,
+            "closure_modules": 1,
+            "closure_sha256": "0" * 64,
+            "status": gen.VERIFIED,
+            "named_declarations": 1,
+            "named_declarations_sha256": "0" * 64,
+            "export_sha256": "0" * 64,
+            "checked_declarations": 2,
+            "axioms": [],
+            "checker_output": "Checked 2 declarations with no errors",
+        }
+        tools = mock.Mock(available=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "receipts.json"
+            bundle = gen.make_bundle(REPO_ROOT, TOOLS, entries)
+            # Simulate a pre-quarantine receipt file that still lists stale_mod.
+            bundle["modules"].append(entries[stale_mod])
+            bundle.pop("digest_sha256", None)
+            bundle["digest_sha256"] = gen._digest(bundle)
+            gen.write_bundle(output, bundle)
+            args = mock.Mock(output=output, timeout_s=600, time_budget_s=0, num_threads=1)
+            with (
+                mock.patch.object(gen, "find_second_checker_tools", return_value=tools),
+                mock.patch.object(gen, "tool_identity", return_value=TOOLS),
+                mock.patch.object(gen, "list_declarations", return_value={}),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                rc = gen.run(args, REPO_ROOT, sorted(self.good))
+            self.assertEqual(rc, 0)
+            saved = gen.load_bundle(output)
+            self.assertNotIn(stale_mod, {e["module"] for e in saved["modules"]})
+            self.assertEqual(gen.check_receipts(REPO_ROOT, output), ([], []))
+
     def test_a_step_timeout_is_recorded_but_the_end_of_the_budget_is_not(self) -> None:
         module = "Dao.Core.Kernel.Unit"
         tools = mock.Mock(available=True)

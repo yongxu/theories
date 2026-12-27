@@ -29,7 +29,24 @@ README_BANNED_WAVE_RE = re.compile(
     r"\b(?:TRG1|AF[1-5]|V1P[1-3]|RTP[1-8]|DAO[1-3]|K(?:1[0-2]|[1-9]))\b|619/139"
 )
 SESSION_PREFIX_RE = re.compile(r"^[a-z]{2,5}\d*_")
-CORE_FORBIDDEN_RE = re.compile(r"\b(sorry|admit|axiom|native_decide|unsafe)\b")
+CORE_BASE_FORBIDDEN_TOKENS = (
+    "sorry",
+    "admit",
+    "axiom",
+    "native_decide",
+    "unsafe",
+)
+CORE_EXTENDED_FORBIDDEN_TOKENS = (
+    "implemented_by",
+    "extern",
+    "partial",
+    "opaque",
+    "ofReduceBool",
+    "trustCompiler",
+)
+CORE_FORBIDDEN_TOKENS = CORE_BASE_FORBIDDEN_TOKENS + CORE_EXTENDED_FORBIDDEN_TOKENS
+CORE_BASE_FORBIDDEN_RE = re.compile(r"\b(" + "|".join(CORE_BASE_FORBIDDEN_TOKENS) + r")\b")
+CORE_FORBIDDEN_RE = re.compile(r"\b(" + "|".join(CORE_FORBIDDEN_TOKENS) + r")\b")
 CORE_REPR_RE = re.compile(r"\bderiving\b[^\n]*\bRepr\b")
 
 THEWAY_LEAN_LINK_RE = re.compile(r"\.lean\b", re.IGNORECASE)
@@ -585,6 +602,27 @@ def check_parity_and_barrels(
                     "formal/core-isolated/lakefile.toml:1: DaoZeroAxiomDomains.roots drifts from "
                     f"layers.toml (only_in_core_isolated={only_iso}, only_in_layers={only_toml})"
                 )
+
+    # Parity check 2b: formal/lean-toolchain <-> formal/core-isolated/lean-toolchain
+    main_tc_path = formal_dir / "lean-toolchain"
+    iso_tc_path = formal_dir / "core-isolated" / "lean-toolchain"
+    if not main_tc_path.is_file():
+        errors.append("formal/lean-toolchain:1: missing formal/lean-toolchain")
+    if not iso_tc_path.is_file():
+        errors.append(
+            "formal/core-isolated/lean-toolchain:1: missing formal/core-isolated/lean-toolchain "
+            "(must match formal/lean-toolchain)"
+        )
+    if main_tc_path.is_file() and iso_tc_path.is_file():
+        main_tc = main_tc_path.read_text(encoding="utf-8").strip()
+        iso_tc = iso_tc_path.read_text(encoding="utf-8").strip()
+        if not main_tc:
+            errors.append("formal/lean-toolchain:1: empty formal/lean-toolchain")
+        elif main_tc != iso_tc:
+            errors.append(
+                f"formal/core-isolated/lean-toolchain:1: toolchain mismatch "
+                f"({iso_tc!r} != formal/lean-toolchain {main_tc!r})"
+            )
 
     # Parity check 3: formal/layers.toml <-> formal/lakefile.toml quarantine isolation & glob guards
     lakefile_path = formal_dir / "lakefile.toml"
@@ -1196,7 +1234,9 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
                         )
                         break
 
-            # Purity check across ALL Dao.* modules + Repr check on Core and zero_axiom_modules
+            # Purity check across ALL Dao.* modules + Repr check on Core and zero_axiom_modules.
+            # Dao.Test.* and Dao.Tools.* stay checked against CORE_BASE_FORBIDDEN_RE, while
+            # compiler-escape/partial/opaque tokens apply to all non-test/non-tool modules.
             is_core_file = (
                 lean_file == (dao_dir / "Core.lean")
                 or (dao_dir / "Core") in lean_file.parents
@@ -1207,20 +1247,16 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
             )
             label = "Core" if is_core_file else ("Analysis" if is_analysis_file else "Dao")
             check_repr = is_core_file or is_zero_axiom_mod
-            maybe_forbidden = (
-                "sorry" in scrubbed
-                or "admit" in scrubbed
-                or "axiom" in scrubbed
-                or "native_decide" in scrubbed
-                or "unsafe" in scrubbed
-            )
+            forbidden_tokens = CORE_BASE_FORBIDDEN_TOKENS if (is_test or is_tool) else CORE_FORBIDDEN_TOKENS
+            forbidden_re = CORE_BASE_FORBIDDEN_RE if (is_test or is_tool) else CORE_FORBIDDEN_RE
+            maybe_forbidden = any(tok in scrubbed for tok in forbidden_tokens)
             maybe_repr = check_repr and ("Repr" in scrubbed) and ("deriving" in scrubbed)
-            if (maybe_forbidden and CORE_FORBIDDEN_RE.search(scrubbed)) or (
+            if (maybe_forbidden and forbidden_re.search(scrubbed)) or (
                 maybe_repr and CORE_REPR_RE.search(scrubbed)
             ):
                 for lineno, line in enumerate(scrubbed.splitlines(), start=1):
                     if maybe_forbidden:
-                        for match in CORE_FORBIDDEN_RE.finditer(line):
+                        for match in forbidden_re.finditer(line):
                             errors.append(
                                 f"{rel_path}:{lineno}: forbidden {label} token '{match.group(1)}'"
                             )

@@ -353,18 +353,33 @@ def check_receipts(root: Path, path: Path) -> tuple[list[str], list[str]]:
         open_ += [f"{m}: no receipt" for m in strict if m not in entries]
         known = {*tree.strict_set, *tree.mathlib_allowed}
         rows = make_bundle(root, bundle["tools"], entries)["summary"]
-        if any(bundle["summary"][k] != rows[k] for k in ("verified", "import_only", "not_verified")) or (
-            set(bundle["summary"]["not_run"]) & set(entries)
+        summary = bundle["summary"]
+        raw_not_run = summary.get("not_run")
+        if (
+            any(
+                summary.get(k) != rows[k]
+                for k in ("strict_modules", "verified", "import_only", "not_verified")
+            )
+            or not isinstance(raw_not_run, list)
+            or sorted(raw_not_run) != sorted(rows["not_run"])
         ):
             wrong.append("the summary does not match the module lines")
-        if "spine_verified" in bundle["summary"] and (
-            any(
-                bundle["summary"].get(k) != rows[k]
-                for k in ("spine_verified", "spine_import_only", "spine_not_verified")
-            )
-            or (set(bundle["summary"].get("spine_not_run", ())) & set(entries))
-        ):
-            wrong.append("the spine summary does not match the module lines")
+        if "spine_verified" in summary:
+            raw_spine_not_run = summary.get("spine_not_run")
+            if (
+                any(
+                    summary.get(k) != rows[k]
+                    for k in (
+                        "spine_modules",
+                        "spine_verified",
+                        "spine_import_only",
+                        "spine_not_verified",
+                    )
+                )
+                or not isinstance(raw_spine_not_run, list)
+                or sorted(raw_spine_not_run) != sorted(rows["spine_not_run"])
+            ):
+                wrong.append("the spine summary does not match the module lines")
         canonical_receipt = (
             root / "empirical" / "mirror" / "nanoda-receipts-v3" / "strict_module_receipts.json"
         ).resolve()
@@ -622,6 +637,12 @@ def run(args: argparse.Namespace, root: Path, selected: list[str]) -> int:
             print("The checker tools changed: every module is checked again.", flush=True)
 
     tree = Tree(root)
+    known = {*tree.strict_set, *tree.mathlib_allowed}
+    pruned = len(entries) - sum(1 for m in entries if m in known)
+    if pruned:
+        entries = {m: e for m, e in entries.items() if m in known}
+        print(f"Pruned {pruned} receipt(s) no longer in strict or allowed Mathlib modules.", flush=True)
+        write_bundle(args.output, make_bundle(root, tools, entries))
     todo = [m for m in selected if m not in entries or entry_problem(entries[m], tree)]
     todo.sort(key=lambda m: m in entries and entries[m]["status"] in (FAILED, TIMEOUT))  # retry these last
     print(f"{len(selected) - len(todo)} of {len(selected)} up to date, {len(todo)} to check", flush=True)

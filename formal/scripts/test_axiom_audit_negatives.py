@@ -30,6 +30,8 @@ def _make_minimal_repo(root: Path) -> None:
     """Create a tiny valid repo fixture accepted by check_architecture.py."""
     files = {
         "THEWAY.md": "# Way\nPure prose only.\n",
+        "formal/lean-toolchain": "leanprover/lean4:v4.30.0-rc2\n",
+        "formal/core-isolated/lean-toolchain": "leanprover/lean4:v4.30.0-rc2\n",
         "formal/README.md": "# Formal\nMinimal fixture.\n",
         "formal/layers.toml": """\
 [meta]
@@ -201,6 +203,55 @@ class AxiomAuditNegativeTests(unittest.TestCase):
     def test_baseline_fixture_passes(self) -> None:
         errs = arch.check_repo(self.root, check_index=False)
         self.assertEqual(errs, [], "\n".join(errs))
+
+    def test_core_isolated_toolchain_parity(self) -> None:
+        iso_tc = self.root / "formal/core-isolated/lean-toolchain"
+        iso_tc.unlink()
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(any("missing formal/core-isolated/lean-toolchain" in e for e in errs), errs)
+
+        iso_tc.write_text("leanprover/lean4:v4.99.0\n", encoding="utf-8")
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(any("toolchain mismatch" in e for e in errs), errs)
+
+    def test_extended_forbidden_tokens_and_tool_exemptions(self) -> None:
+        leaf = self.root / "formal/Dao/Core/Leaf.lean"
+        original_leaf = leaf.read_text(encoding="utf-8")
+        snippets = {
+            "implemented_by": "@[implemented_by foo]\ndef bar : Nat := 0\n",
+            "extern": '@[extern "c_foo"]\ndef bar : Nat := 0\n',
+            "partial": "partial def bar : Nat := bar\n",
+            "opaque": "opaque bar : Nat\n",
+            "ofReduceBool": "def bar := Lean.ofReduceBool\n",
+            "trustCompiler": "def bar := Lean.trustCompiler\n",
+        }
+        for token, snippet in snippets.items():
+            with self.subTest(token=token):
+                leaf.write_text(original_leaf + snippet, encoding="utf-8")
+                errs = arch.check_repo(self.root, check_index=False)
+                self.assertTrue(
+                    any(f"forbidden Core token '{token}'" in e for e in errs),
+                    (token, errs),
+                )
+        leaf.write_text(original_leaf, encoding="utf-8")
+
+        # Tooling/test modules stay exempt from partial, while base tokens remain forbidden.
+        tool = self.root / "formal/Dao/Tools/PhiExport.lean"
+        original_tool = tool.read_text(encoding="utf-8")
+        tool.write_text(original_tool + "partial def helper (n : Nat) : Nat := helper n\n", encoding="utf-8")
+        self.assertEqual(arch.check_repo(self.root, check_index=False), [])
+        tool.write_text(original_tool + "axiom badTool : False\n", encoding="utf-8")
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(any("forbidden Dao token 'axiom'" in e for e in errs), errs)
+        tool.write_text(original_tool, encoding="utf-8")
+
+        axioms = self.root / "formal/Dao/Test/Axioms.lean"
+        original_axioms = axioms.read_text(encoding="utf-8")
+        axioms.write_text(original_axioms + "\nprivate partial def loop (n : Nat) : Nat := loop n\n", encoding="utf-8")
+        self.assertEqual(arch.check_repo(self.root, check_index=False), [])
+        axioms.write_text(original_axioms + "\naxiom badTest : False\n", encoding="utf-8")
+        errs = arch.check_repo(self.root, check_index=False)
+        self.assertTrue(any("forbidden Dao token 'axiom'" in e for e in errs), errs)
 
     def test_header_keeps_duplicate_names_and_ignores_literal_imports(self) -> None:
         src = (
@@ -665,6 +716,48 @@ end Dao.Example
     def test_fewer_axioms_than_allowed_passes(self) -> None:
         self.audit("theorem constructive : True := trivial", name="constructive",
                    allowed=("Classical.choice",))
+
+    def test_unsafe_partial_implemented_by_extern_fail(self) -> None:
+        self.audit("unsafe def badUnsafe : Nat := 0",
+                   error="Unsafe declaration in Dao.Core.Fixture (badUnsafe)")
+        self.audit("partial def badPartial (n : Nat) : Nat := badPartial n",
+                   error="Partial declaration in Dao.Core.Fixture (badPartial._unsafe_rec)")
+        self.audit(
+            "def implTarget : Nat := 1\n@[implemented_by implTarget]\ndef badImpl : Nat := 0",
+            error="implemented_by declaration in Dao.Core.Fixture (badImpl -> implTarget)",
+        )
+        self.audit(
+            '@[extern "c_bad_extern"]\ndef badExtern (n : Nat) : Nat := n',
+            error="extern declaration in Dao.Core.Fixture (badExtern)",
+        )
+
+    def test_meta_leak_checked_in_non_core_strict_and_quarantined(self) -> None:
+        meta_path = self.root / "Dao/Core/Meta.lean"
+        meta_path.parent.mkdir(parents=True, exist_ok=True)
+        meta_path.write_text("namespace Outside\ndef tool : Nat := 0\nend Outside\n", encoding="utf-8")
+        self.compile_module(self.root, meta_path)
+        for mod, extra_policy in (
+            ("Dao.Alignment.Theory.Fixture", {
+                "zero_axiom_prefixes": ["Dao.Core", "Dao.Alignment.Theory"],
+                "exclude_zero_axiom": ["Dao.Core.Meta"],
+            }),
+            ("Dao.Alignment.Quarantined.Fixture", {
+                "zero_axiom_prefixes": ["Dao.Core"],
+                "exclude_zero_axiom": ["Dao.Core.Meta"],
+                "quarantined_modules": ["Dao.Alignment.Quarantined.Fixture"],
+            }),
+        ):
+            with self.subTest(mod=mod):
+                path = self.root / (mod.replace(".", "/") + ".lean")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("import Dao.Core.Meta\ndef consumer := Outside.tool\n", encoding="utf-8")
+                self.compile_module(self.root, path)
+                policy = arch.render_policy_spec({"policy": extra_policy, "declaration_contracts": []})
+                driver = f"import Dao.Test.Audit\nimport {mod}\nopen Dao.Test.Audit\n" + policy
+                proc = self.lean("--stdin", source=driver)
+                output = proc.stdout + proc.stderr
+                self.assertNotEqual(proc.returncode, 0, output)
+                self.assertIn(f"Dao.Core.Meta leak in {mod} (consumer)", output)
 
 
 if __name__ == "__main__":

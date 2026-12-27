@@ -125,8 +125,20 @@ def audit (policy : PolicySpec) : Lean.Elab.Command.CommandElabM Unit := do
           tierStd := tierStd + 1
           if axioms.any (fun ax => !stdAxioms.contains ax) then
             bad := bad.push s!"Non-standard axiom in {modName} ({n}): [{fmtAxioms axioms}]"
+      -- Compiler/kernel escape & partiality checks on all non-test/non-tool non-Meta modules.
+      if tier != .metaMod then
+        if info.isUnsafe then
+          bad := bad.push s!"Unsafe declaration in {modName} ({n})"
+        if info.isPartial then
+          bad := bad.push s!"Partial declaration in {modName} ({n})"
+        if let some target := Lean.Compiler.getImplementedBy? env n then
+          bad := bad.push s!"implemented_by declaration in {modName} ({n} -> {target})"
+        if Lean.isExtern env n then
+          bad := bad.push s!"extern declaration in {modName} ({n})"
       -- The exception belongs to one source module, independent of namespace.
-      if matchesPrefix modStr "Dao.Core" && !policy.excludeZeroAxiom.contains modStr then
+      -- Forbid declaration-level references to excludeZeroAxiom constants in ALL
+      -- .zeroStrict and .quarantined modules (importing Dao.Core.Meta for attributes is allowed).
+      if tier == .zeroStrict || tier == .quarantined then
         let checkExpr (e : Lean.Expr) : Bool :=
           e.getUsedConstants.any (fun u => policy.excludeZeroAxiom.contains (owner u).toString)
         let leaksType := checkExpr info.type
