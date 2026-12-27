@@ -1,8 +1,8 @@
 //! Shared `#![no_std]` Stratum C Dong-Audit executor and non-bypassable
 //! closed-loop verdict reducer.
 //!
-//! Eliminates duplication between `daoli-wen-native-wasm` (`OP_COMPILE_SEXPR`)
-//! and `daoli-wen-m0` (`wen_m0 sexpr`), with zero dependency on `daoli-wen-skin`,
+//! Eliminates duplication between `daoli-wen-native-wasm` (`OP_DONG_ASK_RECHECK`)
+//! and `daoli-wen-m0` (`wen_m0 dong-audit`), with zero dependency on `daoli-wen-skin`,
 //! zero floats, and `#![forbid(unsafe_code)]`.
 //!
 //! Critical soundness rule: [`wrap_store_item_as_candidate`] inspects the
