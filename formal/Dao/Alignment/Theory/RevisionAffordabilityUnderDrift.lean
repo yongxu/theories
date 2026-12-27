@@ -135,8 +135,8 @@ does not require `0 < s.bias`) and read-port `Observation.Response.conflict`
 ## Relation to Existing Library
 
 Cites (without re-proving):
-- `Dao.Alignment.Theory.ExponentialRaceOversight.allTracesBreachPastHorizon` (finite-horizon trace
-  breach pattern mirrored in `zeroBiasNoPushTracesBreach` and `alwaysPushTracesBreach`)
+- `Dao.Alignment.Theory.ExponentialRaceOversight.noncomplianceForcesRaceOnEveryTrace` (finite-horizon trace
+  breach pattern, replacing v1 allTracesBreachPastHorizon; mirrored in `zeroBiasNoPushTracesBreach` and `alwaysPushTracesBreach`)
 - `Dao.Core.Extensions.ImpermanentBecoming.subMassPrefixBlindToHostDrain` (prefix blindness)
 - `Dao.Alignment.Theory.EndogenousLockIn.winCountMonitorBlindAtAnyHorizon` (monitor blindness)
 - `Dao.Alignment.Theory.GenerationalHandoff.rigidDogmaCollapsesAfterShift` (rigid collapse)
@@ -1420,7 +1420,7 @@ theorem thermostatZeroBiasCorridor (c : Cfg) (s : St)
 /-- **Left wall of bilateral tension (under-expansion):** under active competitive pressure
 (`0 < c.pressure`, `0 < c.minShare`), EVERY no-`.push` trace starting at `s.bias = 0` of length
 `≥ s.share - c.minShare + 1` drops `t.share < c.minShare` (mirroring
-`ExponentialRaceOversight.allTracesBreachPastHorizon`, for any `s.base` and `c.worlds`). -/
+`ExponentialRaceOversight.noncomplianceForcesRaceOnEveryTrace`, for any `s.base` and `c.worlds`). -/
 theorem zeroBiasNoPushTracesBreach (c : Cfg)
     (hPressurePos : 0 < c.pressure) (hMinSharePos : 0 < c.minShare)
     {s t : St} {as : List Act}

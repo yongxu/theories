@@ -5,7 +5,7 @@
 > - **【人类思想论断】** 我们对当下缺乏共同上位执法者的指数型竞争处境（以核军控与前沿 AI 竞逐为例，并以癌细胞对待宿主为类比；商业利润仅是其中一类域特例）的判断与主张：当参与者倾向以自我边界 $\lambda_i < 1$ 把共享宿主视作外部性，且安全税 $F^* > 0$ 与决策/核查时延固定存在时，仅把对齐当作「单边训练即可解开的技巧题」可能从起点就问偏了；在「生生不息」的价值立场下，我们主张同时探索**内部自我边界扩展（$\lambda_{\text{eff}} \to 1$）**与**跨竞争方的可核查限速与反制安排**（其各自必要性仍待现实辨认）。
 > - **【机器可核验的条件边界】** [`ExponentialRaceOversight.lean`](../../../formal/Dao/Alignment/Theory/ExponentialRaceOversight.lean)（v2，2040 行，**81 项公开声明**：2 个 `structure` + 4 个 `inductive` + 37 个 `def` + 3 个 `instance` + 35 个 `theorem`）用纯 `Init`、**严格零公理（`#[]`，75/75 `def`/`instance`/`theorem` 连 `propext`、`Quot.sound`、`Classical.choice` 亦不使用；零 `sorry`、零警告、零 `omega`）**形式化了**单一耦合过程 `oversightProcess cfg`**。针对 v1 的 5 项结构缺陷：**4 项已正面修复**（统一为单过程；删去死动作标签并将检出后合并为单一吸收态 `.exposed`；删去空壳 `DelegationChain`/未用 `layers` 并由真实无穷运行导出前缀碰撞；删去重复的 2×2 囚徒困境），**伯努利不等式局部重复仍保留并如实披露**（见 §4.2）；此外需诚实说明：核查端口 `verifyGraph`/`verifyWindow` 与 `CanKeep` 控制判定仍未接通（`CanKeep` 使用 `window := id`），`revertPenalty` 仅作毁约前投影项而不在 `step` 中实扣（见 §4.1–§4.2）。
 >
-> **实证边界：** 本文的全部形式断言均为条件数学推演，**未对本文主张做过任何现实世界实证检验**；截至本文写作时，本项目 `external-world` 正面对齐干预记录仍为 `0`（注：非干预类 `external-world` 观察项另有记录，如 `EV18`）。此外，`nanoda-v3` 独立第二证明器回执与整树 `Dao.Test.Axioms` 检查待合入本地 `main` 后定向刷新／CI 运行，目前仅完成了本模块聚焦 `./formal/lakew build` 与逐条 `#print axioms`。
+> **实证边界：** 本文的全部形式断言均为条件数学推演，**未对本文主张做过任何现实世界实证检验**；截至本文写作时，本项目 `external-world` 正面对齐干预记录仍为 `0`（注：非干预类 `external-world` 观察项另有记录，如 `EV18`）。本模块已通过 Opus (`high`/`medium`) 与 Astra (`high`) 三轮只读两阶段冷读签收，并取得独立第二证明器 `nanoda-v3` 回执（`VERIFIED`，`checked=855`，`axioms=[]`）；整树 `Dao.Test.Axioms` 检查仍待推送后由 CI 运行（本机仅跑聚焦构建与逐条 `#print axioms`）。
 
 ---
 
@@ -81,10 +81,10 @@ v2 在**广义存在动力学**框架下将模型统一为**同一个耦合过�
 
 ## 三、与姊妹线 `RevisionAffordabilityUnderDrift` 的互补对照
 
-本项目另一条互补形式化线是 [`RevisionAffordabilityUnderDrift.lean`](../../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean)（当前 `main` 上为 v2，导读见 [`COUPLED-PERSISTENCE-CORRIDOR.zh.md`](../../design/COUPLED-PERSISTENCE-CORRIDOR.zh.md)；姊妹线亦在独立工作树推进 v3 扩展）。两者共享同一套内核原语与广义存在动力学词表：
+本项目另一条互补形式化线是 [`RevisionAffordabilityUnderDrift.lean`](../../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean)（已合入本地 `main` 为 v3，导读见 [`COUPLED-PERSISTENCE-CORRIDOR.zh.md`](../../design/COUPLED-PERSISTENCE-CORRIDOR.zh.md)）。两者共享同一套内核原语与广义存在动力学词表：
 
 - **共同点：** 都使用单构造器 `Process`、零静态机制 `Bool` 开关、严格零公理 `#[]`、`OneOperator.CanKeep`、定义层直接分支于 `WriteClosure` 的动态写图门控（正向消费 `Observation.airgapCutPreservesExternalPassthrough`）。
-- **核心差异：** 本文（Lane A）聚焦**双主体（`A` 与 `B`）指数复利 + 有惯性因果刹车 `brakeLag` + `verifyLag` 投影窗口与前缀盲区**，$\lambda_B$ 进入事前毁约诱因 `defectTempted`；姊妹线（Lane B）聚焦**漂移偏向 `bias` 同时驱动持续抽水、改制费与双切口（读俘获 `.readPort` / 修订锁死 `.revPort`）**（在规划中的 v3 中将 $\lambda = 0$ 与 $\lambda = 1$ 直接置于守卫层对比）。
+- **核心差异：** 本文（Lane A）聚焦**双主体（`A` 与 `B`）指数复利 + 有惯性因果刹车 `brakeLag` + `verifyLag` 投影窗口与前缀盲区**，$\lambda_B$ 进入事前毁约诱因 `defectTempted`；姊妹线（Lane B）聚焦**漂移偏向 `bias` 同时驱动持续抽水、改制费与双切口（读俘获 `.readPort` / 修订锁死 `.revPort`）**（v3 已将 $\lambda = 0$ 与 $\lambda = 1$ 直接置于守卫层对比）。
 
 ---
 

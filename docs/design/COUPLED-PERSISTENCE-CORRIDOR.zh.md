@@ -30,8 +30,8 @@ v2 已经允许重复 `.push`，但 `.push` 在守卫层面没有任何生存收
 
 ### 与兄弟线 `ExponentialRaceOversight` 交叉启发（只读对照，未改兄弟文件）
 
-- 现行 `main`（v1）：`zeroBiasNoPushTracesBreach` 与 `alwaysPushTracesBreach` 沿用了 [`ExponentialRaceOversight.allTracesBreachPastHorizon`](../../formal/Dao/Alignment/Theory/ExponentialRaceOversight.lean#L622) 的有限步全轨迹必破模式。
-- 并行兄弟分支 `feat/exp-race-oversight-v2`（据协作板记录，**待其合入 `main` 后再核对正式 `#L...` 锚点**）：兄弟线 v2 反向吸收了本线的 `WriteGraph`/`WriteClosure`/`AirGapCut` 动态端口门控模式（3 节点 `verifyGraph`），并将 `λ_B` 放在事前 `defectTempted` 内；本线则将 `λ = 0` vs `λ = 1` 放在外生守卫（`localGuard` vs `coupledGuard`）上。
+- `ExponentialRaceOversight` v2：`zeroBiasNoPushTracesBreach` 与 `alwaysPushTracesBreach` 沿用了 [`ExponentialRaceOversight.unbrakedOvertakesHorizon`](../../formal/Dao/Alignment/Theory/ExponentialRaceOversight.lean#L962) / [`noncomplianceForcesRaceOnEveryTrace`](../../formal/Dao/Alignment/Theory/ExponentialRaceOversight.lean#L1198) 的有限步全轨迹必破模式（替代 v1 旧名 `allTracesBreachPastHorizon`）。
+- 双向互鉴：兄弟线 v2 反向吸收了本线的 `WriteGraph`/`WriteClosure`/`AirGapCut` 动态端口门控模式（3 节点 `verifyGraph`），并将 `λ_B` 放在事前 `defectTempted` 内；本线则将 `λ = 0` vs `λ = 1` 放在外生守卫（`localGuard` vs `coupledGuard`）上。
 
 ### v2 → v3 声明变更清单
 
