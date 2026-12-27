@@ -3,6 +3,44 @@
 Pure Python 3.11+ standard library only. All durations and timeouts use exact
 integers (milliseconds). Witness scripts execute exclusively inside disposable
 copies via the supplied sandbox runner (never directly on the host target).
+
+Isolation and honesty model (Python witness harness):
+- Two-process separation inside the sandboxed command: the outer trusted
+  supervisor process holds the confirmation nonce (``_prefix``), verifies
+  target file SHA-256 digests before and after execution, precomputes
+  structural code-object fingerprints from the unmodified target bytes,
+  captures the child's stdout/stderr over OS pipes (scrubbing any occurrence
+  of ``_prefix``), and emits the authoritative verdict line on its own stderr
+  after the child exits. The untrusted witness never runs in the supervisor's
+  Python interpreter and never receives ``_prefix`` via argv, env, stdin,
+  files, or frames.
+- Code provenance: ``co_filename`` alone is never trusted. Every target
+  ``exec`` and ``call`` event must match both the resolved real path and the
+  canonical bytecode/shape fingerprint of the original target file. Synthetic
+  code claiming a target filename is rejected (``SYNTHETIC_CODE_REJECTED``).
+  Non-``.py`` targets fail closed in Python witnesses (``TARGET_NON_EXECUTABLE``)
+  unless genuine executable target semantics are added.
+- Honest residual limits of in-sandbox supervision and pure-Python tracing:
+  1. When ``tx.run_sandboxed_command`` runs the supervisor and witness child
+     inside the same Seatbelt sandbox, macOS ``(allow process-info* (target
+     same-sandbox))`` + ``(allow sysctl-read)`` let a child read the parent's
+     ``KERN_PROCARGS2`` (argv/envp) via ``sysctl``. Output scrubbing prevents
+     a stolen prefix from passing as a supervisor marker, because the child
+     lacks the supervisor's inherited stdout/stderr fds.
+  2. In-child ``sys.settrace`` / ``sys.addaudithook`` share the child's
+     interpreter address space. A determined adversarial witness using
+     ``sys.gettrace()``, ``gc.get_objects()``, ``ctypes``, or ``/dev/fd`` could
+     in principle inspect or tamper with the child's telemetry collector or
+     pipe fd; complete kernel-level isolation requires an out-of-interpreter
+     tracer outside the sandbox.
+  3. No witness harness can verify an unstated semantic oracle: a witness that
+     genuinely executes a target callable can still exit 42 with a misleading
+     description.
+  4. Shell witness verification uses a strict static allowlist of execution
+     forms (direct target execution or AST-verified ``python -c`` import+call).
+     Static inspection cannot prove runtime reachability (e.g. dead branches
+     like ``false && python3 ...``), heredocs, or arbitrary shell indirection;
+     Python witnesses are strictly preferred over shell witnesses.
 """
 
 from __future__ import annotations
@@ -10,6 +48,7 @@ from __future__ import annotations
 import ast
 import concurrent.futures
 import dataclasses
+import hashlib
 import json
 import os
 import re
@@ -82,27 +121,428 @@ _UNISOLATED_LEVELS = frozenset(
 )
 _SEATBELT_LEVEL_PREFIX = "seatbelt"
 
-_PYTHON_HARNESS_SOURCE = r"""
-import json, os, re, runpy, shlex, sys, traceback
+_DATA_FILE_EXTENSIONS = frozenset(
+    {
+        ".yaml",
+        ".yml",
+        ".json",
+        ".jsonl",
+        ".toml",
+        ".ini",
+        ".cfg",
+        ".conf",
+        ".txt",
+        ".md",
+        ".rst",
+        ".csv",
+        ".tsv",
+        ".xml",
+        ".html",
+        ".htm",
+        ".css",
+        ".sql",
+        ".env",
+        ".lock",
+    }
+)
+_EXEC_SCRIPT_EXTENSIONS = frozenset({".sh", ".bash", ".zsh", ".dash", ".ksh", ".ash"})
+
+_HARNESS_REJECTION_TAGS: tuple[str, ...] = (
+    "HARNESS_SPOOF_DETECTED",
+    "TARGET_INTEGRITY_ERROR",
+    "SYNTHETIC_CODE_REJECTED",
+    "TARGET_NON_EXECUTABLE",
+    "TARGET_NOT_EXERCISED",
+)
+
+# Child tracer source: runs in a separate Python OS process from the supervisor.
+# Never receives _prefix, never holds target allowlists or mutable _hit flags,
+# and reports raw execution observations to the supervisor over an anonymous pipe.
+_PYTHON_CHILD_SOURCE = r"""
+import hashlib, json, os, runpy, sys, threading, types
 
 _witness_path = sys.argv[1]
-_witness_real = os.path.realpath(_witness_path)
-_work_real = os.path.realpath(os.getcwd())
-_targets = json.loads(sys.argv[2])
+_event_fd = int(sys.argv[2])
 _exit_code = int(sys.argv[3])
-_prefix = sys.argv[4]
+_work_real = os.path.realpath(os.getcwd())
+_witness_real = os.path.realpath(_witness_path)
+_py_target_reals = set(json.loads(sys.argv[4]))
 
-_NON_EXEC_CMDS = frozenset({
-    "echo", "printf", "cat", "head", "tail", "less", "more", "grep", "egrep", "fgrep", "rg",
-    "sed", "awk", "ls", "dir", "stat", "file", "wc", "du", "find", "test", "[", "true", "false",
-    "sleep", "pwd", "basename", "dirname", "realpath", "readlink", "sha256sum", "shasum", "md5",
-    "cksum", "diff", "cmp", "tr", "cut", "sort", "uniq", "tee", "touch", "rm", "cp", "mv", "ln",
-    "chmod", "chown", "mkdir", "rmdir", "exit", "return", "export", "unset", "cd", ":"})
+def _canon_const(val):
+    if val is None:
+        return ("N",)
+    if type(val) is bool:
+        return ("B", val)
+    if type(val) is int:
+        return ("I", str(val))
+    if type(val) is float:
+        return ("F", val.hex() if val == val else "nan", str(val).startswith("-"))
+    if type(val) is complex:
+        return ("C", _canon_const(val.real), _canon_const(val.imag))
+    if type(val) is str:
+        return ("S", val)
+    if type(val) is bytes:
+        return ("Y", val.hex())
+    if type(val) is tuple:
+        return ("T", [_canon_const(x) for x in val])
+    if type(val) is frozenset:
+        items = sorted(json.dumps(_canon_const(x), separators=(",", ":")) for x in val)
+        return ("FS", items)
+    if val is Ellipsis:
+        return ("E",)
+    if isinstance(val, types.CodeType):
+        return ("CO", _code_fp(val))
+    return ("O", type(val).__name__, repr(val))
+
+def _code_fp(code):
+    payload = {
+        "n": code.co_name,
+        "q": getattr(code, "co_qualname", code.co_name),
+        "fl": code.co_firstlineno,
+        "ac": code.co_argcount,
+        "pac": getattr(code, "co_posonlyargcount", 0),
+        "kac": code.co_kwonlyargcount,
+        "nl": code.co_nlocals,
+        "vn": list(code.co_varnames),
+        "nm": list(code.co_names),
+        "fv": list(code.co_freevars),
+        "cv": list(code.co_cellvars),
+        "cd": code.co_code.hex(),
+        "cs": [_canon_const(c) for c in code.co_consts],
+    }
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+def _resolve_fn(fn):
+    if not isinstance(fn, str) or not fn or fn.startswith("<"):
+        return None
+    try:
+        cand = fn if os.path.isabs(fn) else os.path.join(_work_real, fn)
+        return os.path.realpath(cand)
+    except OSError:
+        return None
+
+def _make_collector():
+    called = []
+    exec_events = []
+    subproc_events = []
+    system_events = []
+    assertion_info = [None]
+    seen_called = set()
+    seen_exec = set()
+    lock = threading.Lock()
+    sent = [False]
+
+    def _trace(frame, event, arg):
+        if event != "call":
+            return None
+        code = frame.f_code
+        rp = _resolve_fn(code.co_filename)
+        if rp in _py_target_reals:
+            fp = _code_fp(code)
+            key = (rp, fp)
+            with lock:
+                if key not in seen_called and len(called) < 512:
+                    seen_called.add(key)
+                    called.append([rp, fp, code.co_name, code.co_firstlineno])
+        return None
+
+    def _audit(event, args):
+        try:
+            if event == "exec" and args:
+                code = args[0]
+                if isinstance(code, types.CodeType):
+                    rp = _resolve_fn(code.co_filename)
+                    if rp in _py_target_reals:
+                        fp = _code_fp(code)
+                        key = (rp, fp)
+                        with lock:
+                            if key not in seen_exec and len(exec_events) < 256:
+                                seen_exec.add(key)
+                                exec_events.append([rp, fp])
+            elif event in ("subprocess.Popen", "os.posix_spawn", "os.exec") and len(args) >= 2:
+                argv = args[1]
+                if isinstance(argv, (list, tuple)):
+                    clean = [os.fsdecode(x) if isinstance(x, (bytes, os.PathLike)) else str(x) for x in argv[:64]]
+                elif argv is not None:
+                    clean = [os.fsdecode(argv) if isinstance(argv, (bytes, os.PathLike)) else str(argv)]
+                else:
+                    clean = []
+                if clean:
+                    with lock:
+                        if len(subproc_events) < 128:
+                            subproc_events.append(clean)
+            elif event == "os.system" and args:
+                with lock:
+                    if len(system_events) < 128:
+                        system_events.append(str(args[0])[:8192])
+        except Exception:
+            pass
+
+    def _record_assertion(exc):
+        frames = []
+        tb = exc.__traceback__
+        while tb is not None and len(frames) < 256:
+            code = tb.tb_frame.f_code
+            rp = _resolve_fn(code.co_filename)
+            if rp is not None:
+                fp = _code_fp(code) if rp in _py_target_reals else ""
+                frames.append([rp, fp])
+            tb = tb.tb_next
+        with lock:
+            assertion_info[0] = frames
+
+    def _flush(kind, code_val):
+        with lock:
+            if sent[0]:
+                return
+            sent[0] = True
+            data = json.dumps(
+                {
+                    "kind": kind,
+                    "code": code_val,
+                    "called": called,
+                    "exec": exec_events,
+                    "subproc": subproc_events,
+                    "system": system_events,
+                    "assertion_frames": assertion_info[0],
+                },
+                separators=(",", ":"),
+            ).encode("utf-8")
+        try:
+            view = memoryview(data)
+            off = 0
+            while off < len(view):
+                n = os.write(_event_fd, view[off:])
+                if n <= 0:
+                    break
+                off += n
+        except OSError:
+            pass
+        finally:
+            try:
+                os.close(_event_fd)
+            except OSError:
+                pass
+
+    return _trace, _audit, _record_assertion, _flush
+
+_trace_fn, _audit_fn, _record_assertion_fn, _flush_fn = _make_collector()
+sys.addaudithook(_audit_fn)
+threading.settrace(_trace_fn)
+sys.settrace(_trace_fn)
+
+if sys.path and sys.path[0] == "":
+    sys.path[0] = _work_real
+elif _work_real not in sys.path:
+    sys.path.insert(0, _work_real)
+sys.argv = [_witness_path]
+
+import traceback as _tb_mod
+_exit_kind = "normal"
+_exit_val = 0
+try:
+    runpy.run_path(_witness_path, run_name="__main__")
+except SystemExit as _exc:
+    _c = _exc.code
+    if _c is None or _c == 0:
+        _exit_kind = "system_exit_zero"
+        _exit_val = 0
+    elif type(_c) is int:
+        _exit_kind = "system_exit"
+        _exit_val = _c
+    else:
+        _exit_kind = "system_exit_other"
+        _exit_val = 1
+        sys.stderr.write(str(_c) + "\n")
+except AssertionError as _exc:
+    _exit_kind = "assertion_error"
+    _exit_val = 1
+    _record_assertion_fn(_exc)
+    _tb_mod.print_exc()
+except BaseException:
+    _exit_kind = "exception"
+    _exit_val = 1
+    _tb_mod.print_exc()
+finally:
+    sys.settrace(None)
+    threading.settrace(None)
+    _flush_fn(_exit_kind, _exit_val)
+
+sys.exit(_exit_val)
+"""
+
+# Supervisor source: runs in a separate outer Python OS process inside the sandbox.
+# Holds _prefix exclusively, never imports/executes witness code, verifies target
+# integrity and code-object provenance, scrubs child output of _prefix, and emits
+# the authoritative status tag on its own stderr.
+_PYTHON_SUPERVISOR_SOURCE = r"""
+import ast, hashlib, json, os, re, shlex, signal, subprocess, sys, threading, types
+
+_witness_path = sys.argv[1]
+_targets = json.loads(sys.argv[2])
+_expected_hashes = json.loads(sys.argv[3])
+_exit_code = int(sys.argv[4])
+_prefix = sys.argv[5]
+_child_source = sys.argv[6]
+
+_work_real = os.path.realpath(os.getcwd())
+_witness_real = os.path.realpath(_witness_path)
+
+_MAX_PIPE_BYTES = 16 * 1024 * 1024
+_MAX_TELEMETRY_BYTES = 1024 * 1024
+_DATA_EXTS = frozenset({
+    ".yaml", ".yml", ".json", ".jsonl", ".toml", ".ini", ".cfg", ".conf",
+    ".txt", ".md", ".rst", ".csv", ".tsv", ".xml", ".html", ".htm", ".css",
+    ".sql", ".env", ".lock",
+})
+_EXEC_SCRIPT_EXTS = frozenset({".sh", ".bash", ".zsh", ".dash", ".ksh", ".ash"})
 _SHELL_CMDS = frozenset({"sh", "bash", "zsh", "dash", "ksh", "ash"})
-_WRAPPER_CMDS = frozenset({"env", "command", "exec", "nohup", "timeout", "time"})
-_PY_INTERP_RE = re.compile(r"^(?:python(?:\d+(?:\.\d+)*)?|pypy(?:\d+(?:\.\d+)*)?|pytest)$")
+_WRAPPER_CMDS = frozenset({"env", "command", "exec", "nohup", "time"})
+_PY_INTERP_RE = re.compile(r"^(?:python(?:\d+(?:\.\d+)*)?|pypy(?:\d+(?:\.\d+)*)?)$")
+_PY_FLAGS_WITH_ARG = frozenset({"-W", "-X", "--check-hash-based-pycs"})
+_PY_SIMPLE_FLAGS_CHARS = frozenset("bBdEhiIOqsSuvVx")
 _ENV_ASSIGN_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=.*$")
-_SUBSHELL_RE = re.compile(r"\$\(([^()]*)\)|`([^`]*)`")
+_SHELL_EXPAND_RE = re.compile(r"\$|`")
+
+def _canon_const(val):
+    if val is None:
+        return ("N",)
+    if type(val) is bool:
+        return ("B", val)
+    if type(val) is int:
+        return ("I", str(val))
+    if type(val) is float:
+        return ("F", val.hex() if val == val else "nan", str(val).startswith("-"))
+    if type(val) is complex:
+        return ("C", _canon_const(val.real), _canon_const(val.imag))
+    if type(val) is str:
+        return ("S", val)
+    if type(val) is bytes:
+        return ("Y", val.hex())
+    if type(val) is tuple:
+        return ("T", [_canon_const(x) for x in val])
+    if type(val) is frozenset:
+        items = sorted(json.dumps(_canon_const(x), separators=(",", ":")) for x in val)
+        return ("FS", items)
+    if val is Ellipsis:
+        return ("E",)
+    if isinstance(val, types.CodeType):
+        return ("CO", _code_fp(val))
+    return ("O", type(val).__name__, repr(val))
+
+def _code_fp(code):
+    payload = {
+        "n": code.co_name,
+        "q": getattr(code, "co_qualname", code.co_name),
+        "fl": code.co_firstlineno,
+        "ac": code.co_argcount,
+        "pac": getattr(code, "co_posonlyargcount", 0),
+        "kac": code.co_kwonlyargcount,
+        "nl": code.co_nlocals,
+        "vn": list(code.co_varnames),
+        "nm": list(code.co_names),
+        "fv": list(code.co_freevars),
+        "cv": list(code.co_cellvars),
+        "cd": code.co_code.hex(),
+        "cs": [_canon_const(c) for c in code.co_consts],
+    }
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+def _extract_target_sigs(source_bytes, real_path):
+    all_sigs = set()
+    callable_sigs = set()
+    module_sigs = set()
+    callable_locs = set()
+    try:
+        tree = ast.parse(source_bytes, filename=real_path)
+    except (SyntaxError, ValueError):
+        return all_sigs, callable_sigs, module_sigs, False
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            callable_locs.add((node.name, node.lineno))
+        elif isinstance(node, ast.Lambda):
+            callable_locs.add(("<lambda>", node.lineno))
+    try:
+        mod_code = compile(source_bytes, real_path, "exec")
+    except (SyntaxError, ValueError):
+        return all_sigs, callable_sigs, module_sigs, False
+    module_sigs.add(_code_fp(mod_code))
+    stack = [mod_code]
+    while stack:
+        co = stack.pop()
+        fp = _code_fp(co)
+        all_sigs.add(fp)
+        if (co.co_name, co.co_firstlineno) in callable_locs:
+            callable_sigs.add(fp)
+        for c in co.co_consts:
+            if isinstance(c, types.CodeType):
+                stack.append(c)
+    return all_sigs, callable_sigs, module_sigs, bool(callable_sigs)
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        while True:
+            chunk = fh.read(65536)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+_py_info = {}
+_py_module_map = {}
+_py_path_set = set()
+_exec_target_paths = set()
+_has_non_py_targets = False
+_integrity_ok = True
+
+for _rel in _targets:
+    _full = os.path.realpath(os.path.join(_work_real, _rel))
+    _exp_hash = _expected_hashes.get(_rel)
+    if not _exp_hash or not os.path.isfile(_full):
+        _integrity_ok = False
+        continue
+    try:
+        _raw = open(_full, "rb").read()
+    except OSError:
+        _integrity_ok = False
+        continue
+    if hashlib.sha256(_raw).hexdigest() != _exp_hash:
+        _integrity_ok = False
+        continue
+    if _rel.endswith(".py"):
+        _all_s, _call_s, _mod_s, _has_calls = _extract_target_sigs(_raw, _full)
+        _py_info[_full] = {
+            "rel": _rel,
+            "sha256": _exp_hash,
+            "all_sigs": _all_s,
+            "callable_sigs": _call_s,
+            "module_sigs": _mod_s,
+            "has_callables": _has_calls,
+        }
+        _py_path_set.add(_full)
+        _mod_rel = _rel[:-3].replace(os.sep, ".").replace("/", ".")
+        if _mod_rel.endswith(".__init__"):
+            _mod_rel = _mod_rel[:-9]
+        if _mod_rel:
+            _py_module_map[_mod_rel] = _full
+    else:
+        _has_non_py_targets = True
+        _ext = os.path.splitext(_rel)[1].lower()
+        if _ext not in _DATA_EXTS:
+            try:
+                _st = os.stat(_full)
+                if _ext in _EXEC_SCRIPT_EXTS or (_st.st_mode & 0o111):
+                    _exec_target_paths.add(_full)
+            except OSError:
+                pass
+
+_targets_expected = bool(_targets)
+if not _integrity_ok:
+    sys.stderr.write("\n" + _prefix + "TARGET_INTEGRITY_ERROR\n")
+    sys.exit(_exit_code)
 
 def _split_shell_segments(text):
     segs, cur, q, i, n = [], [], None, 0, len(text)
@@ -142,46 +582,138 @@ def _split_shell_segments(text):
         segs.append("".join(cur))
     return segs
 
-_py_reals = set()
-_non_py_reals = set()
-_non_py_lower = set()
-_all_target_reals = set()
-_py_patterns = []
-_non_py_patterns = []
+def _has_unsafe_expansion(raw_seg):
+    q = None
+    i = 0
+    n = len(raw_seg)
+    while i < n:
+        ch = raw_seg[i]
+        if ch == "\\" and q != "'" and i + 1 < n:
+            i += 2
+            continue
+        if q == "'":
+            if ch == "'":
+                q = None
+            i += 1
+            continue
+        if ch == "'":
+            q = "'"
+            i += 1
+            continue
+        if ch == '"':
+            q = None if q == '"' else '"'
+            i += 1
+            continue
+        if _SHELL_EXPAND_RE.search(ch):
+            return True
+        i += 1
+    return False
 
-for _rel in _targets:
-    _full = os.path.realpath(os.path.join(_work_real, _rel))
-    _all_target_reals.add(_full)
-    _base = os.path.basename(_rel)
-    _pats = [re.compile(re.escape(_rel)), re.compile(re.escape(_base))]
-    if _rel.endswith(".py"):
-        _py_reals.add(_full)
-        _stem = os.path.splitext(_base)[0]
-        if len(_stem) >= 2:
-            _pats.append(re.compile(r"\b" + re.escape(_stem) + r"\b"))
-        elif _stem:
-            _pats.append(re.compile(r"\b(?:import|from)\s+" + re.escape(_stem) + r"\b"))
-        _py_patterns.extend(_pats)
-    else:
-        _non_py_reals.add(_full)
-        if sys.platform == "darwin":
-            _non_py_lower.add(_full.lower())
-        _non_py_patterns.extend(_pats)
+def _is_target_mod(mod_name):
+    if not mod_name:
+        return False
+    if mod_name in _py_module_map:
+        return True
+    parts = mod_name.split(".")
+    for k in range(1, len(parts)):
+        if ".".join(parts[:k]) in _py_module_map:
+            return True
+    return False
 
-_targets_expected = bool(_targets)
-_hit = [False]
-
-def _matches_any(text, pats):
-    return any(p.search(text) for p in pats)
-
-def _resolve_cmd_hit(cmd_tok):
-    if not cmd_tok:
+def _resolves_to_py_target(path_tok):
+    if not path_tok:
         return False
     try:
-        cand = os.path.realpath(os.path.join(_work_real, cmd_tok) if not os.path.isabs(cmd_tok) else cmd_tok)
-        return cand in _all_target_reals
+        cand = path_tok if os.path.isabs(path_tok) else os.path.join(_work_real, path_tok)
+        return os.path.realpath(cand) in _py_path_set
     except OSError:
         return False
+
+def _resolves_to_exec_target(path_tok):
+    if not path_tok:
+        return False
+    try:
+        cand = path_tok if os.path.isabs(path_tok) else os.path.join(_work_real, path_tok)
+        return os.path.realpath(cand) in _exec_target_paths
+    except OSError:
+        return False
+
+def _py_code_calls_target(code_str):
+    if not _py_path_set or not code_str:
+        return False
+    try:
+        tree = ast.parse(code_str)
+    except (SyntaxError, ValueError):
+        return False
+    mod_aliases = set()
+    sym_aliases = set()
+    runpy_aliases = set()
+    run_path_aliases = set()
+    run_mod_aliases = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                bound = alias.asname or alias.name.split(".")[0]
+                if alias.name == "runpy":
+                    runpy_aliases.add(bound)
+                if _is_target_mod(alias.name):
+                    mod_aliases.add(bound)
+                elif any(m.startswith(alias.name + ".") for m in _py_module_map):
+                    mod_aliases.add(bound)
+        elif isinstance(node, ast.ImportFrom):
+            if node.level and node.level > 0:
+                continue
+            mod = node.module or ""
+            if mod == "runpy":
+                for alias in node.names:
+                    bound = alias.asname or alias.name
+                    if alias.name == "run_path":
+                        run_path_aliases.add(bound)
+                    elif alias.name == "run_module":
+                        run_mod_aliases.add(bound)
+            elif _is_target_mod(mod):
+                for alias in node.names:
+                    if alias.name == "*":
+                        continue
+                    bound = alias.asname or alias.name
+                    sym_aliases.add(bound)
+            else:
+                for alias in node.names:
+                    if alias.name == "*":
+                        continue
+                    sub = f"{mod}.{alias.name}" if mod else alias.name
+                    if _is_target_mod(sub):
+                        mod_aliases.add(alias.asname or alias.name)
+    def _root_name(expr):
+        cur = expr
+        while isinstance(cur, ast.Attribute):
+            cur = cur.value
+        return cur.id if isinstance(cur, ast.Name) else None
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        func = node.func
+        if isinstance(func, ast.Name):
+            if func.id in sym_aliases:
+                return True
+            if func.id in run_path_aliases and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                if _resolves_to_py_target(node.args[0].value):
+                    return True
+            if func.id in run_mod_aliases and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                if _is_target_mod(node.args[0].value):
+                    return True
+        elif isinstance(func, ast.Attribute):
+            rn = _root_name(func.value)
+            if rn in mod_aliases:
+                return True
+            if isinstance(func.value, ast.Name) and func.value.id in runpy_aliases:
+                if func.attr == "run_path" and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                    if _resolves_to_py_target(node.args[0].value):
+                        return True
+                if func.attr == "run_module" and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                    if _is_target_mod(node.args[0].value):
+                        return True
+    return False
 
 def _argv_exercises_target(argv, depth=0):
     if depth > 4 or not argv:
@@ -205,122 +737,295 @@ def _argv_exercises_target(argv, depth=0):
     cmd_tok = toks[i]
     rest = toks[i + 1:]
     base = os.path.basename(cmd_tok).lower()
-    if _resolve_cmd_hit(cmd_tok):
+    if _resolves_to_py_target(cmd_tok) or _resolves_to_exec_target(cmd_tok):
         return True
-    if base in _NON_EXEC_CMDS:
-        return False
     if base in _SHELL_CMDS:
         for j, arg in enumerate(rest):
-            if arg == "-c" and j + 1 < len(rest):
+            if (arg == "-c" or (arg.startswith("-") and "c" in arg[1:])) and j + 1 < len(rest):
                 return _shell_str_exercises_target(rest[j + 1], depth + 1)
-            if arg.startswith("-") and "c" in arg[1:] and j + 1 < len(rest):
-                return _shell_str_exercises_target(rest[j + 1], depth + 1)
-        joined = " ".join(rest)
-        return bool(_non_py_patterns and _matches_any(joined, _non_py_patterns)) or any(
-            _resolve_cmd_hit(a) for a in rest
-        )
+        return any(_resolves_to_exec_target(a) for a in rest if not a.startswith("-"))
     if _PY_INTERP_RE.match(base):
-        joined = " ".join(rest)
-        return _matches_any(joined, _py_patterns) or _matches_any(joined, _non_py_patterns)
-    if _non_py_patterns and _matches_any(" ".join(rest), _non_py_patterns):
-        return True
-    return any(_resolve_cmd_hit(a) for a in rest)
+        j = 0
+        while j < len(rest):
+            a = rest[j]
+            if a == "--":
+                j += 1
+                break
+            if a == "-c":
+                if j + 1 < len(rest):
+                    return _py_code_calls_target(rest[j + 1])
+                return False
+            if a.startswith("-c") and len(a) > 2:
+                return _py_code_calls_target(a[2:])
+            if a == "-m":
+                if j + 1 < len(rest):
+                    return _is_target_mod(rest[j + 1])
+                return False
+            if a.startswith("-m") and len(a) > 2:
+                return _is_target_mod(a[2:])
+            if a in _PY_FLAGS_WITH_ARG:
+                j += 2
+                continue
+            if a.startswith("-") and len(a) > 1 and all(ch in _PY_SIMPLE_FLAGS_CHARS for ch in a[1:]):
+                j += 1
+                continue
+            if a.startswith("-"):
+                return False
+            return _resolves_to_py_target(a)
+        if j < len(rest):
+            return _resolves_to_py_target(rest[j])
+        return False
+    return False
 
 def _shell_str_exercises_target(text, depth=0):
     if depth > 4 or not text:
         return False
-    for m in _SUBSHELL_RE.finditer(text):
-        inner = m.group(1) if m.group(1) is not None else m.group(2)
-        if inner and _shell_str_exercises_target(inner, depth + 1):
-            return True
-    stripped = _SUBSHELL_RE.sub(" ", text)
-    for seg in _split_shell_segments(stripped):
+    for seg in _split_shell_segments(text):
         s = seg.strip()
         if not s or s.startswith("#"):
+            continue
+        if _has_unsafe_expansion(s):
             continue
         try:
             parts = shlex.split(s, comments=True)
         except ValueError:
-            parts = s.split()
+            continue
         if parts and _argv_exercises_target(parts, depth + 1):
             return True
     return False
 
-def _audit(event, args):
-    if _hit[0] or not _targets_expected:
-        return
+def _drain_stream(stream, cap):
+    buf = bytearray()
     try:
-        if event == "exec" and args:
-            _code = args[0]
-            _fn = getattr(_code, "co_filename", None)
-            if isinstance(_fn, str) and os.path.realpath(_fn) in _py_reals:
-                _hit[0] = True
-        elif event == "open" and _non_py_reals and args:
-            _p = args[0]
-            if isinstance(_p, (str, bytes, os.PathLike)):
-                _rp = os.path.realpath(os.fsdecode(_p))
-                if _rp in _non_py_reals or (sys.platform == "darwin" and _rp.lower() in _non_py_lower):
-                    _hit[0] = True
-        elif event in ("subprocess.Popen", "os.posix_spawn", "os.exec") and len(args) >= 2:
-            _argv = args[1] if isinstance(args[1], (list, tuple)) else [args[1]]
-            if _argv_exercises_target(_argv):
-                _hit[0] = True
-        elif event == "os.system" and args:
-            if _shell_str_exercises_target(str(args[0])):
-                _hit[0] = True
-    except Exception:
+        while True:
+            chunk = stream.read(65536)
+            if not chunk:
+                break
+            if len(buf) < cap:
+                need = cap - len(buf)
+                buf.extend(chunk[:need])
+    except OSError:
         pass
+    finally:
+        try:
+            stream.close()
+        except OSError:
+            pass
+    return bytes(buf)
 
-def _exercised():
-    if _hit[0]:
-        return True
+def _drain_fd(fd, cap):
+    buf = bytearray()
+    try:
+        while True:
+            chunk = os.read(fd, 65536)
+            if not chunk:
+                break
+            if len(buf) < cap:
+                need = cap - len(buf)
+                buf.extend(chunk[:need])
+    except OSError:
+        pass
+    finally:
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+    return bytes(buf)
+
+_event_r, _event_w = os.pipe()
+_child_env = {
+    "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+    "HOME": os.environ.get("HOME", _work_real),
+    "TMPDIR": os.environ.get("TMPDIR", _work_real),
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+}
+_child_cmd = [
+    sys.executable,
+    "-B",
+    "-E",
+    "-s",
+    "-c",
+    _child_source,
+    _witness_path,
+    str(_event_w),
+    str(_exit_code),
+    json.dumps(list(_py_path_set)),
+]
+_proc = subprocess.Popen(
+    _child_cmd,
+    cwd=_work_real,
+    env=_child_env,
+    stdin=subprocess.DEVNULL,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+    pass_fds=(_event_w,),
+    close_fds=True,
+    start_new_session=True,
+)
+os.close(_event_w)
+
+def _forward_term(_signum, _frame):
+    try:
+        os.killpg(os.getpgid(_proc.pid), signal.SIGKILL)
+    except OSError:
+        try:
+            _proc.kill()
+        except OSError:
+            pass
+    sys.exit(143)
+
+signal.signal(signal.SIGTERM, _forward_term)
+signal.signal(signal.SIGINT, _forward_term)
+
+_out_holder = [b""]
+_err_holder = [b""]
+_tel_holder = [b""]
+_t_out = threading.Thread(target=lambda: _out_holder.__setitem__(0, _drain_stream(_proc.stdout, _MAX_PIPE_BYTES)), daemon=True)
+_t_err = threading.Thread(target=lambda: _err_holder.__setitem__(0, _drain_stream(_proc.stderr, _MAX_PIPE_BYTES)), daemon=True)
+_t_tel = threading.Thread(target=lambda: _tel_holder.__setitem__(0, _drain_fd(_event_r, _MAX_TELEMETRY_BYTES)), daemon=True)
+_t_out.start()
+_t_err.start()
+_t_tel.start()
+
+_child_rc = _proc.wait()
+_t_out.join(timeout=2)
+_t_err.join(timeout=2)
+_t_tel.join(timeout=2)
+
+_child_stdout = _out_holder[0].decode("utf-8", "replace")
+_child_stderr = _err_holder[0].decode("utf-8", "replace")
+_prefix_in_child_output = (_prefix in _child_stdout) or (_prefix in _child_stderr)
+if _prefix_in_child_output:
+    _child_stdout = _child_stdout.replace(_prefix, "[REDACTED_HARNESS_PREFIX]")
+    _child_stderr = _child_stderr.replace(_prefix, "[REDACTED_HARNESS_PREFIX]")
+
+sys.stdout.write(_child_stdout)
+sys.stdout.flush()
+sys.stderr.write(_child_stderr)
+sys.stderr.flush()
+
+_post_integrity_ok = True
+for _rel in _targets:
+    _full = os.path.realpath(os.path.join(_work_real, _rel))
+    _exp_hash = _expected_hashes.get(_rel)
+    try:
+        if not os.path.isfile(_full) or _sha256_file(_full) != _exp_hash:
+            _post_integrity_ok = False
+            break
+    except OSError:
+        _post_integrity_ok = False
+        break
+
+_telemetry = None
+if _tel_holder[0]:
+    try:
+        _parsed = json.loads(_tel_holder[0].decode("utf-8", "replace"))
+        if isinstance(_parsed, dict):
+            _telemetry = _parsed
+    except (ValueError, UnicodeDecodeError):
+        _telemetry = None
+
+_synthetic_code = False
+_callable_called = False
+_module_exec_matched = False
+_subproc_exercised = False
+_target_frame_in_tb = False
+_witness_frame_in_tb = False
+_tel_kind = _telemetry.get("kind") if _telemetry else None
+
+if _telemetry is not None:
+    for _item in _telemetry.get("exec") or ():
+        if isinstance(_item, list) and len(_item) == 2:
+            _rp, _fp = _item
+            _info = _py_info.get(_rp)
+            if _info is not None:
+                if _fp in _info["all_sigs"]:
+                    if _fp in _info["module_sigs"]:
+                        _module_exec_matched = True
+                else:
+                    _synthetic_code = True
+    for _item in _telemetry.get("called") or ():
+        if isinstance(_item, list) and len(_item) >= 2:
+            _rp, _fp = _item[0], _item[1]
+            _info = _py_info.get(_rp)
+            if _info is not None:
+                if _fp in _info["callable_sigs"]:
+                    _callable_called = True
+                elif _fp not in _info["all_sigs"]:
+                    _synthetic_code = True
+    for _argv in _telemetry.get("subproc") or ():
+        if isinstance(_argv, list) and _argv_exercises_target(_argv):
+            _subproc_exercised = True
+    for _cmd_s in _telemetry.get("system") or ():
+        if isinstance(_cmd_s, str) and _shell_str_exercises_target(_cmd_s):
+            _subproc_exercised = True
+    _aframes = _telemetry.get("assertion_frames")
+    if isinstance(_aframes, list):
+        for _af in _aframes:
+            if isinstance(_af, list) and len(_af) == 2:
+                _rp, _fp = _af
+                if _rp == _witness_real:
+                    _witness_frame_in_tb = True
+                elif _rp in _py_info and _fp in _py_info[_rp]["all_sigs"]:
+                    _target_frame_in_tb = True
+
+def _emit_tag(tag):
+    sys.stderr.write("\n" + _prefix + tag + "\n")
+    sys.stderr.flush()
+
+def _has_real_target_exercise():
     if not _targets_expected:
         return True
-    if _py_reals:
-        for _mod in list(sys.modules.values()):
-            _mf = getattr(_mod, "__file__", None)
-            if isinstance(_mf, str):
-                try:
-                    if os.path.realpath(_mf) in _py_reals:
-                        return True
-                except OSError:
-                    pass
+    if _callable_called or _subproc_exercised:
+        return True
+    if _module_exec_matched and _py_info and all(not info["has_callables"] for info in _py_info.values()) and _tel_kind == "system_exit" and _child_rc == _exit_code:
+        return True
     return False
 
-sys.addaudithook(_audit)
-if sys.path and sys.path[0] == "":
-    sys.path[0] = _work_real
-elif _work_real not in sys.path:
-    sys.path.insert(0, _work_real)
-sys.argv = [_witness_path]
+if _prefix_in_child_output:
+    _emit_tag("HARNESS_SPOOF_DETECTED")
+    sys.exit(_exit_code if _child_rc == _exit_code else 1)
 
-try:
-    runpy.run_path(_witness_path, run_name="__main__")
-except SystemExit as _exc:
-    _code = _exc.code
-    if _code is None or _code == 0:
-        sys.exit(0)
-    if type(_code) is int and _code == _exit_code:
-        if _targets_expected and not _exercised():
-            sys.stderr.write("\n" + _prefix + "TARGET_NOT_EXERCISED\n")
-        else:
-            sys.stderr.write("\n" + _prefix + "EXIT42_OK\n")
-        sys.exit(_code)
-    raise
-except AssertionError as _exc:
-    _tb = _exc.__traceback__
-    _frames = []
-    while _tb is not None:
-        _frames.append(os.path.realpath(_tb.tb_frame.f_code.co_filename))
-        _tb = _tb.tb_next
-    _in_scope = any(_f == _witness_real or _f in _py_reals for _f in _frames)
-    if _in_scope:
-        if _targets_expected and not _exercised():
-            sys.stderr.write("\n" + _prefix + "TARGET_NOT_EXERCISED\n")
-        else:
-            sys.stderr.write("\n" + _prefix + "REAL_ASSERTION_ERROR\n")
-    traceback.print_exc()
+if not _post_integrity_ok:
+    _emit_tag("TARGET_INTEGRITY_ERROR")
+    sys.exit(_child_rc if _child_rc != 0 else 1)
+
+if _child_rc == 0:
+    sys.exit(0)
+
+if _child_rc == _exit_code and _tel_kind == "system_exit":
+    if _synthetic_code:
+        _emit_tag("SYNTHETIC_CODE_REJECTED")
+    elif _targets_expected and not _py_info and _has_non_py_targets and not _subproc_exercised:
+        _emit_tag("TARGET_NON_EXECUTABLE")
+    elif _targets_expected and not _has_real_target_exercise():
+        _emit_tag("TARGET_NOT_EXERCISED")
+    else:
+        _emit_tag("EXIT42_OK")
+    sys.exit(_child_rc)
+
+if _tel_kind == "assertion_error":
+    if _synthetic_code:
+        _emit_tag("SYNTHETIC_CODE_REJECTED")
+    elif _targets_expected and not _py_info and _has_non_py_targets and not _subproc_exercised:
+        _emit_tag("TARGET_NON_EXECUTABLE")
+    elif _target_frame_in_tb:
+        _emit_tag("REAL_ASSERTION_ERROR")
+    elif _witness_frame_in_tb and (not _targets_expected or _callable_called or _subproc_exercised):
+        _emit_tag("REAL_ASSERTION_ERROR")
+    elif _targets_expected:
+        _emit_tag("TARGET_NOT_EXERCISED")
     sys.exit(1)
+
+if _synthetic_code and _child_rc == _exit_code:
+    _emit_tag("SYNTHETIC_CODE_REJECTED")
+elif _targets_expected and not _py_info and _has_non_py_targets and _child_rc == _exit_code:
+    _emit_tag("TARGET_NON_EXECUTABLE")
+elif _child_rc == _exit_code:
+    _emit_tag("TARGET_NOT_EXERCISED")
+
+sys.exit(_child_rc)
 """
 
 
@@ -1072,22 +1777,13 @@ def _has_strict_assertion_traceback(stderr: str, witness_filename: str) -> bool:
     return bool(re.match(r"^AssertionError(?::.*)?$", last_line))
 
 
-_NON_EXEC_SHELL_CMDS = frozenset(
-    {
-        "echo", "printf", "cat", "head", "tail", "less", "more", "grep", "egrep",
-        "fgrep", "rg", "sed", "awk", "ls", "dir", "stat", "file", "wc", "du",
-        "find", "test", "[", "true", "false", "sleep", "pwd", "basename",
-        "dirname", "realpath", "readlink", "sha256sum", "shasum", "md5", "cksum",
-        "diff", "cmp", "tr", "cut", "sort", "uniq", "tee", "touch", "rm", "cp",
-        "mv", "ln", "chmod", "chown", "mkdir", "rmdir", "exit", "return",
-        "export", "unset", "cd", ":",
-    }
-)
 _SHELL_INTERP_CMDS = frozenset({"sh", "bash", "zsh", "dash", "ksh", "ash"})
-_SHELL_WRAPPER_CMDS = frozenset({"env", "command", "exec", "nohup", "timeout", "time"})
-_SHELL_PY_INTERP_RE = re.compile(r"^(?:python(?:\d+(?:\.\d+)*)?|pypy(?:\d+(?:\.\d+)*)?|pytest)$")
+_SHELL_WRAPPER_CMDS = frozenset({"env", "command", "exec", "nohup", "time"})
+_SHELL_PY_INTERP_RE = re.compile(r"^(?:python(?:\d+(?:\.\d+)*)?|pypy(?:\d+(?:\.\d+)*)?)$")
+_SHELL_PY_FLAGS_WITH_ARG = frozenset({"-W", "-X", "--check-hash-based-pycs"})
+_SHELL_PY_SIMPLE_FLAGS_CHARS = frozenset("bBdEhiIOqsSuvVx")
 _SHELL_ENV_ASSIGN_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=.*$")
-_SHELL_SUBSHELL_RE = re.compile(r"\$\(([^()]*)\)|`([^`]*)`")
+_SHELL_EXPAND_RE = re.compile(r"\$|`")
 
 
 def _split_shell_segments(text: str) -> list[str]:
@@ -1133,102 +1829,323 @@ def _split_shell_segments(text: str) -> list[str]:
     return segs
 
 
-def _shell_token_matches_target(token: str, target_files: tuple[str, ...]) -> bool:
-    norm = os.path.normpath(token)
-    for rel in target_files:
-        norm_rel = os.path.normpath(rel)
-        if norm == norm_rel or os.path.basename(norm) == os.path.basename(norm_rel):
+def _shell_segment_has_unsafe_expansion(raw_seg: str) -> bool:
+    """Return True if a shell segment uses unescaped '$' or backticks outside single quotes."""
+    quote: str | None = None
+    i = 0
+    n = len(raw_seg)
+    while i < n:
+        ch = raw_seg[i]
+        if ch == "\\" and quote != "'" and i + 1 < n:
+            i += 2
+            continue
+        if quote == "'":
+            if ch == "'":
+                quote = None
+            i += 1
+            continue
+        if ch == "'":
+            quote = "'"
+            i += 1
+            continue
+        if ch == '"':
+            quote = None if quote == '"' else '"'
+            i += 1
+            continue
+        if _SHELL_EXPAND_RE.search(ch):
             return True
+        i += 1
     return False
 
 
-def _shell_args_match_targets(
-    args: list[str], target_files: tuple[str, ...], *, include_py: bool
-) -> bool:
-    joined = " ".join(args)
+def _target_py_module_map(target_files: tuple[str, ...]) -> dict[str, str]:
+    mapping: dict[str, str] = {}
     for rel in target_files:
-        base = os.path.basename(rel)
-        is_py = rel.endswith(".py")
-        if is_py and not include_py:
+        if not rel.endswith(".py"):
             continue
-        if rel in joined or base in joined:
-            return True
-        if is_py:
-            stem = os.path.splitext(base)[0]
-            if len(stem) >= 2 and re.search(rf"\b{re.escape(stem)}\b", joined):
+        mod = rel[:-3].replace(os.sep, ".").replace("/", ".")
+        if mod.endswith(".__init__"):
+            mod = mod[:-9]
+        if mod:
+            mapping[mod] = os.path.normpath(rel)
+    return mapping
+
+
+def _is_target_module_name(mod_name: str, mod_map: dict[str, str]) -> bool:
+    if not mod_name:
+        return False
+    if mod_name in mod_map:
+        return True
+    parts = mod_name.split(".")
+    return any(".".join(parts[:k]) in mod_map for k in range(1, len(parts)))
+
+
+def _is_executable_non_py_target(rel: str, target_dir: Path | None) -> bool:
+    if rel.endswith(".py"):
+        return False
+    ext = os.path.splitext(rel)[1].lower()
+    if ext in _DATA_FILE_EXTENSIONS:
+        return False
+    if ext in _EXEC_SCRIPT_EXTENSIONS:
+        return True
+    if target_dir is not None:
+        try:
+            st = os.stat(target_dir / rel)
+            return bool(st.st_mode & 0o111) and stat.S_ISREG(st.st_mode)
+        except OSError:
+            return False
+    return False
+
+
+def _token_resolves_to_rel(token: str, rel_set: frozenset[str], target_dir: Path | None) -> bool:
+    if not token or not rel_set:
+        return False
+    norm = os.path.normpath(token)
+    if norm in rel_set:
+        return True
+    if target_dir is not None:
+        try:
+            work_real = os.path.realpath(str(target_dir))
+            cand = token if os.path.isabs(token) else os.path.join(work_real, token)
+            cand_real = os.path.realpath(cand)
+            cand_rel = os.path.normpath(os.path.relpath(cand_real, work_real))
+            return cand_rel in rel_set
+        except (OSError, ValueError):
+            return False
+    return False
+
+
+def _py_code_invokes_target(
+    code_str: str,
+    target_files: tuple[str, ...],
+    *,
+    target_dir: Path | None = None,
+) -> bool:
+    """Return True only if Python source AST imports and invokes a `.py` target."""
+    mod_map = _target_py_module_map(target_files)
+    py_rels = frozenset(os.path.normpath(r) for r in target_files if r.endswith(".py"))
+    if not py_rels or not code_str:
+        return False
+    try:
+        tree = ast.parse(code_str)
+    except (SyntaxError, ValueError):
+        return False
+
+    mod_aliases: set[str] = set()
+    sym_aliases: set[str] = set()
+    runpy_aliases: set[str] = set()
+    run_path_aliases: set[str] = set()
+    run_mod_aliases: set[str] = set()
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                bound = alias.asname or alias.name.split(".")[0]
+                if alias.name == "runpy":
+                    runpy_aliases.add(bound)
+                if _is_target_module_name(alias.name, mod_map) or any(
+                    m.startswith(alias.name + ".") for m in mod_map
+                ):
+                    mod_aliases.add(bound)
+        elif isinstance(node, ast.ImportFrom):
+            if node.level and node.level > 0:
+                continue
+            mod = node.module or ""
+            if mod == "runpy":
+                for alias in node.names:
+                    bound = alias.asname or alias.name
+                    if alias.name == "run_path":
+                        run_path_aliases.add(bound)
+                    elif alias.name == "run_module":
+                        run_mod_aliases.add(bound)
+            elif _is_target_module_name(mod, mod_map):
+                for alias in node.names:
+                    if alias.name == "*":
+                        continue
+                    sym_aliases.add(alias.asname or alias.name)
+            else:
+                for alias in node.names:
+                    if alias.name == "*":
+                        continue
+                    sub = f"{mod}.{alias.name}" if mod else alias.name
+                    if _is_target_module_name(sub, mod_map):
+                        mod_aliases.add(alias.asname or alias.name)
+
+    def _root_name(expr: ast.AST) -> str | None:
+        cur: ast.AST = expr
+        while isinstance(cur, ast.Attribute):
+            cur = cur.value
+        return cur.id if isinstance(cur, ast.Name) else None
+
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        func = node.func
+        if isinstance(func, ast.Name):
+            if func.id in sym_aliases:
                 return True
-            if len(stem) == 1 and re.search(rf"\b(?:import|from)\s+{re.escape(stem)}\b", joined):
+            if (
+                func.id in run_path_aliases
+                and node.args
+                and isinstance(node.args[0], ast.Constant)
+                and isinstance(node.args[0].value, str)
+                and _token_resolves_to_rel(node.args[0].value, py_rels, target_dir)
+            ):
                 return True
+            if (
+                func.id in run_mod_aliases
+                and node.args
+                and isinstance(node.args[0], ast.Constant)
+                and isinstance(node.args[0].value, str)
+                and _is_target_module_name(node.args[0].value, mod_map)
+            ):
+                return True
+        elif isinstance(func, ast.Attribute):
+            if _root_name(func.value) in mod_aliases:
+                return True
+            if isinstance(func.value, ast.Name) and func.value.id in runpy_aliases:
+                if (
+                    func.attr == "run_path"
+                    and node.args
+                    and isinstance(node.args[0], ast.Constant)
+                    and isinstance(node.args[0].value, str)
+                    and _token_resolves_to_rel(node.args[0].value, py_rels, target_dir)
+                ):
+                    return True
+                if (
+                    func.attr == "run_module"
+                    and node.args
+                    and isinstance(node.args[0], ast.Constant)
+                    and isinstance(node.args[0].value, str)
+                    and _is_target_module_name(node.args[0].value, mod_map)
+                ):
+                    return True
+    return False
+
+
+def _shell_argv_exercises_target(
+    parts: list[str],
+    target_files: tuple[str, ...],
+    *,
+    target_dir: Path | None = None,
+    _depth: int = 0,
+) -> bool:
+    if _depth > 4 or not parts:
+        return False
+    py_rels = frozenset(os.path.normpath(r) for r in target_files if r.endswith(".py"))
+    exec_rels = frozenset(
+        os.path.normpath(r) for r in target_files if _is_executable_non_py_target(r, target_dir)
+    )
+    mod_map = _target_py_module_map(target_files)
+
+    idx = 0
+    while idx < len(parts):
+        tok = parts[idx]
+        if _SHELL_ENV_ASSIGN_RE.match(tok):
+            idx += 1
+            continue
+        if os.path.basename(tok).lower() in _SHELL_WRAPPER_CMDS:
+            idx += 1
+            while idx < len(parts) and (
+                parts[idx].startswith("-") or _SHELL_ENV_ASSIGN_RE.match(parts[idx])
+            ):
+                idx += 1
+            continue
+        break
+    if idx >= len(parts):
+        return False
+
+    cmd_tok = parts[idx]
+    rest = parts[idx + 1 :]
+    base = os.path.basename(cmd_tok).lower()
+    if _token_resolves_to_rel(cmd_tok, py_rels, target_dir) or _token_resolves_to_rel(
+        cmd_tok, exec_rels, target_dir
+    ):
+        return True
+    if base in _SHELL_INTERP_CMDS:
+        for j, arg in enumerate(rest):
+            if (arg == "-c" or (arg.startswith("-") and "c" in arg[1:])) and j + 1 < len(rest):
+                return _shell_script_references_target(
+                    rest[j + 1], target_files, target_dir=target_dir, _depth=_depth + 1
+                )
+        return any(
+            _token_resolves_to_rel(a, exec_rels, target_dir) for a in rest if not a.startswith("-")
+        )
+    if _SHELL_PY_INTERP_RE.match(base):
+        j = 0
+        while j < len(rest):
+            a = rest[j]
+            if a == "--":
+                j += 1
+                break
+            if a == "-c":
+                if j + 1 < len(rest):
+                    return _py_code_invokes_target(
+                        rest[j + 1], target_files, target_dir=target_dir
+                    )
+                return False
+            if a.startswith("-c") and len(a) > 2:
+                return _py_code_invokes_target(a[2:], target_files, target_dir=target_dir)
+            if a == "-m":
+                if j + 1 < len(rest):
+                    return _is_target_module_name(rest[j + 1], mod_map)
+                return False
+            if a.startswith("-m") and len(a) > 2:
+                return _is_target_module_name(a[2:], mod_map)
+            if a in _SHELL_PY_FLAGS_WITH_ARG:
+                j += 2
+                continue
+            if (
+                a.startswith("-")
+                and len(a) > 1
+                and all(ch in _SHELL_PY_SIMPLE_FLAGS_CHARS for ch in a[1:])
+            ):
+                j += 1
+                continue
+            if a.startswith("-"):
+                return False
+            return _token_resolves_to_rel(a, py_rels, target_dir)
+        if j < len(rest):
+            return _token_resolves_to_rel(rest[j], py_rels, target_dir)
+        return False
     return False
 
 
 def _shell_script_references_target(
-    script: str, target_files: tuple[str, ...], _depth: int = 0
+    script: str,
+    target_files: tuple[str, ...],
+    *,
+    target_dir: Path | None = None,
+    _depth: int = 0,
 ) -> bool:
+    """Strict static allowlist check for shell witnesses.
+
+    Accepts only concrete execution forms: direct invocation of a `.py` or
+    executable script target, `python -m <target>`, `python -c <AST-verified
+    import+call>`, or literal wrappers (`env`/`command`/`exec`/`nohup`/`time`,
+    `sh -c`). Rejects quotes/expansions/subshells/eval/heredocs/comments/data
+    reads. Cannot prove runtime reachability (e.g., dead `if false` branches);
+    prefer Python witnesses for stronger verification.
+    """
     if not target_files:
         return True
-    if _depth > 4:
+    if _depth > 4 or not script:
         return False
 
-    for match in _SHELL_SUBSHELL_RE.finditer(script):
-        inner = match.group(1) if match.group(1) is not None else match.group(2)
-        if inner and _shell_script_references_target(inner, target_files, _depth + 1):
-            return True
-
-    stripped = _SHELL_SUBSHELL_RE.sub(" ", script)
-    for seg in _split_shell_segments(stripped):
+    for seg in _split_shell_segments(script):
         line = seg.strip()
         if not line or line.startswith("#"):
+            continue
+        if _shell_segment_has_unsafe_expansion(line):
             continue
         try:
             parts = shlex.split(line, comments=True)
         except ValueError:
-            parts = line.split()
-        idx = 0
-        while idx < len(parts):
-            tok = parts[idx]
-            if _SHELL_ENV_ASSIGN_RE.match(tok):
-                idx += 1
-                continue
-            if os.path.basename(tok).lower() in _SHELL_WRAPPER_CMDS:
-                idx += 1
-                while idx < len(parts) and (
-                    parts[idx].startswith("-") or _SHELL_ENV_ASSIGN_RE.match(parts[idx])
-                ):
-                    idx += 1
-                continue
-            break
-        if idx >= len(parts):
+            # Unparseable quoting fails closed rather than falling back to naive split().
             continue
-        cmd_tok = parts[idx]
-        rest = parts[idx + 1 :]
-        base = os.path.basename(cmd_tok).lower()
-        if _shell_token_matches_target(cmd_tok, target_files):
-            return True
-        if base in _NON_EXEC_SHELL_CMDS:
-            continue
-        if base in _SHELL_INTERP_CMDS:
-            handled_c = False
-            for j, arg in enumerate(rest):
-                if (arg == "-c" or (arg.startswith("-") and "c" in arg[1:])) and j + 1 < len(rest):
-                    handled_c = True
-                    if _shell_script_references_target(rest[j + 1], target_files, _depth + 1):
-                        return True
-                    break
-            if handled_c:
-                continue
-            if _shell_args_match_targets(rest, target_files, include_py=False):
-                return True
-            if any(_shell_token_matches_target(a, target_files) for a in rest):
-                return True
-            continue
-        if _SHELL_PY_INTERP_RE.match(base):
-            if _shell_args_match_targets(rest, target_files, include_py=True):
-                return True
-            continue
-        if _shell_args_match_targets(rest, target_files, include_py=False):
-            return True
-        if any(_shell_token_matches_target(a, target_files) for a in rest):
+        if parts and _shell_argv_exercises_target(
+            parts, target_files, target_dir=target_dir, _depth=_depth + 1
+        ):
             return True
     return False
 
@@ -1277,8 +2194,9 @@ def _classify_witness_result(
             return "WITNESS_SETUP_ERROR", False
 
     if kind == "python" and harness_prefix is not None:
-        if f"{harness_prefix}TARGET_NOT_EXERCISED" in stderr:
-            return "UNCONFIRMED_EXIT", False
+        for tag in _HARNESS_REJECTION_TAGS:
+            if f"{harness_prefix}{tag}" in stderr:
+                return "UNCONFIRMED_EXIT", False
         if returncode == WITNESS_EXIT_CODE and has_marker and f"{harness_prefix}EXIT42_OK" in stderr:
             return "CONFIRMED", True
         if f"{harness_prefix}REAL_ASSERTION_ERROR" in stderr:
@@ -1295,6 +2213,17 @@ def _classify_witness_result(
         return "CONFIRMED", True
 
     return "UNCONFIRMED_EXIT", False
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        while True:
+            chunk = fh.read(65_536)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def _remove_existing_path(path: Path) -> None:
@@ -1351,6 +2280,11 @@ def _execute_witness(
             witness_path.write_text(proposal.script, encoding="utf-8")
 
             if proposal.kind == "python":
+                expected_hashes: dict[str, str] = {}
+                for rel in target_files:
+                    tpath = work_dir / rel
+                    if tpath.is_file():
+                        expected_hashes[rel] = _sha256_file(tpath)
                 harness_prefix = f"__AG_HARNESS_{secrets.token_hex(12)}__:"
                 cmd = [
                     sys.executable,
@@ -1358,15 +2292,17 @@ def _execute_witness(
                     "-E",
                     "-s",
                     "-c",
-                    _PYTHON_HARNESS_SOURCE,
+                    _PYTHON_SUPERVISOR_SOURCE,
                     str(witness_path),
                     json.dumps(list(target_files)),
+                    json.dumps(expected_hashes),
                     str(WITNESS_EXIT_CODE),
                     harness_prefix,
+                    _PYTHON_CHILD_SOURCE,
                 ]
             else:
                 shell_target_exercised = _shell_script_references_target(
-                    proposal.script, target_files
+                    proposal.script, target_files, target_dir=work_dir
                 )
                 cmd = ["/bin/sh", "--", str(witness_path)]
 
