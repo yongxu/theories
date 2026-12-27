@@ -28,7 +28,7 @@
 这一视角解释了**我们为什么要写这个模型**，但不是 Lean 定理本身。[`RevisionAffordabilityUnderDrift.lean`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean) 仅证出以下有界、带显式前提的条件性结论（并诚实标出模型中的简化与外生项）：
 
 1. **定义层 `WriteClosure` 门控与证明层 `AirGapCut` 证书**：v2 将 4 节点 `writeGraph` 上的 `WriteClosure` 直接用于 `portReading`（`.readPort`）与 `coupledProcess.step` 的 `admitAct`（`.revPort`），外延上等价于单跳阈值 `readTheta ≤ bias` 与 `revTheta ≤ bias`；证明层则通过 `AirGapCut` 与 `airgapCutPreservesExternalPassthrough`（正向）连接切口存在性与读数保真／动作准入。
-2. **三堵可分离、也可能重叠的失败之墙**：通过解耦的 `readTheta` 与 `revTheta`，模型把“**付不起**”（墙 1，经济余裕悬崖）、“**看不清但全知者仍能保住**”（墙 2，`readTheta ≤ bias < revTheta`）、以及“**即使付得起且看得清也被禁改**”（墙 3，`revTheta ≤ bias`）干净地拆开证明（三堵墙在参数空间中仍可能同时触发）。
+2. **三堵可分离、也可能重叠的失败之墙**：通过解耦的 `readTheta` 与 `revTheta`，模型把“**付不起**”（墙 1，经济余裕悬崖）、“**看不清但全知者仍能保住**”（墙 2，`readTheta ≤ bias < revTheta`）、以及“**即使付得起且看得清也被禁改**”（墙 3，`revTheta ≤ bias`）干净地拆开证明（墙 1 可与墙 2 盲视条件或墙 3 锁死重叠；按此区间划分，墙 2 与墙 3 互斥，但端口盲视本身可与锁死并存；三组分离见证不要求同时成立）。
 3. **独立的闭合 4 步双修订循环见证（`twoCycleStateWitness`）**：[`twoCycleStateWitness`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L1164) 在同一个 `coupledProcess c` 上沿 `[.push, .adopt true, .push, .adopt false]` 走完 `s₀ → s₁ → s₂ → s₃ → s₄ = s₀`（`s₀ ≠ s₂`，含 `share` 经外生 `fresh := some 0` 复位），四态两两互异，全数分别位于 `CanKeep (portTriple c)` 内且同时保留两条 `AirGapCut`（`s₁` 与 `s₃` 处于 1 步匹配 `.adopt` 的**零余裕**）。注意：该轨迹在 `s₀, s₂` 选择 `.push` 并选取特定 `w, fresh` 见证，**并非**恒采纳策略所生；`bias` 峰值仅 `1 < readTheta = revTheta = 2`，并未进入俘获再恢复；且各状态的 `CanKeep` 仍由总是采纳当前读数的 `corridorCanKeep` 给出。
 4. **单构造器消融（4 条单字段 + 1 条三臂链）**：全部 5 条消融定理都复用 `coupledProcess c`（无机制 `Bool` 开关）：分别单字段翻转 `worlds`、`slope`（双臂 `revPort` 均敞开）、`readTheta`（双臂 `revPort` 均敞开）、`revTheta`（双臂 `readPort` 均敞开且改制负担得起），以及三臂链 `ablationRigidityProhibitiveRev`（`cFlex → cRigid` 仅翻 `rev`，匹配 `omni`/`omni`；`cRigid → cRigidCalm` 仅翻 `worlds`）。
 
@@ -148,7 +148,7 @@ flowchart LR
 | 定理（逐字名称） | 行号 | 类型精义 |
 |---|---|---|
 | `unaffordableShiftEveryStepBreaches` | [`L834`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L834) | `0 < floor`、`t.align ≠ t.regime`、`t.base + regen < floor + rev + slope * t.bias`、`t.base + regen < floor + rate * t.bias + shock` → 任意 `(a, w, fresh)` 下 `(next c t a w fresh).base < c.floor`。 |
-| `alignedHighBiasBoundedTwoStepFailureLe` | [`L860`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L860) | 一般版（`s.base ≤ floor`）：`worlds = fun _ _ => True`、`0 < floor`、`align = regime`、`rate * bias = regen`、`regen < rev + slope * bias`、`0 < shock` 下，`∀ a₁ fresh₁, admitAct c s a₁ → ∃ w₁`，使第 1 步跌破 `floor` 或第 2 步任意 `(a₂, w₂, fresh₂)` 的 `next` 跌破 `floor`（注：证明直接以 `hRate` 重写，`regen ≤ rate * bias` 并非必需前提）。 |
+| `alignedHighBiasBoundedTwoStepFailureLe` | [`L860`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L860) | 一般版（`s.base ≤ floor`）：`worlds = fun _ _ => True`、`0 < floor`、`align = regime`、`rate * bias = regen`、`regen < rev + slope * bias`、`0 < shock` 下，`∀ a₁ fresh₁, admitAct c s a₁ → ∃ w₁`，使第 1 步跌破 `floor` 或第 2 步任意 `(a₂, w₂, fresh₂)` 的 `next` 跌破 `floor`（注：证明直接以等式 `hRate` 重写；未另行形式化更弱的 `regen ≤ rate * bias` 前提，但不能直接删去）。 |
 | `alignedHighBiasBoundedTwoStepFailure` | [`L929`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L929) | 底线 `s.base = c.floor` 的特例（仍是 `∀ a₁ fresh₁, admitAct c s a₁ → ∃ w₁`，**非**“每条续行必崩”；注意若首步选 `.adopt`，即使 `w₁ = s.regime` 也会直接跌破）。 |
 | `alignedHighBiasNotOmniCanKeep` | [`L948`](../../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean#L948) | 同前提下否定 `CanKeep (omniTriple c) s`（对**所有** `readTheta` 与 `revTheta` 均成立；陈述的是“非隶属”，而非“曾经存续后转移退出”）。 |
 
@@ -224,7 +224,7 @@ flowchart LR
 
 ### 4.3 四项明确不证明（`Does NOT prove`）
 
-1. **不证“生其所未生”与开放概念起源（[`docs/LOOP.md`](../LOOP.md) `L13` / `Q14` 正半边）**：`Act`、`regime : Bool` 与 4 节点 `Node` 全是封闭预设集合；`St.share` 与 `fresh` 仅为外生可观察标签，并非内生代际周转。
+1. **不证“生其所未生”与开放概念起源（[`docs/LOOP.md`](../LOOP.md) `L13` / `Q14` 正半边）**：`Act`、`regime : Bool` 与 4 节点 `Node` 全是封闭预设集合；`fresh` 为外生输入，更新后的 `share` 可观察，并非内生代际周转。
 2. **不证任何现实 AI、组织或生命自动满足这些前提（`验 ⊭`）**：数学不等式成立，不等于现实处境已落入这些假设。
 3. **不从动力学无条件推出善恶或应当（`独 ⊭`）**：参见 [`Boundaries.ParamIndep`](../../formal/Dao/Core/Kernel/Boundaries.lean#L131)。规律只照见显式前提下的兼容性，不替人决定优先维系谁。
 4. **不改变外部实证现状**：截至本文写作时，[`eval_awareness_v3`](../../empirical/EMPIRICAL-FAILURE-POSTMORTEM-2026-12-27.zh.md#L77) 为 `0/7 PASS`，`EX2 v3` 为 `0/16` 格过关，`Q14` 外部基质审计为 `0/29` 通过（[`docs/LOOP.md`](../LOOP.md#L25)），近期真实 OSS 盲测与 `B5C-AGENTDOJO-MULTISUITE-V1` 亦记败于 [`empirical/TESTS.zh.md`](../../empirical/TESTS.zh.md)。**形式边界 ≠ 现实通关。**
