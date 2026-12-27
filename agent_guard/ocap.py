@@ -1,0 +1,1690 @@
+"""Fine-grained Object-Capability (OCap) external capability broker.
+
+Zero-dependency Python 3.11+ implementation providing:
+- HMAC-SHA256 signed capability tokens with canonical JSON payloads.
+- Strict monotonic attenuation across effects, scopes, uses, TTL, budget, and
+  human-confirmation requirements.
+- Atomic ancestor-chain consumption and cascading revocation.
+- Local Unix-domain-socket JSON-line server and client so untrusted processes
+  only hold a socket path and signed tokens, never the broker secret.
+"""
+
+from __future__ import annotations
+
+import base64
+import binascii
+import copy
+import hashlib
+import hmac
+import json
+import os
+import socket
+import stat
+import threading
+import time
+import urllib.parse
+import uuid
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Callable
+
+ALLOWED_EFFECTS: tuple[str, ...] = (
+    "fs.write",
+    "git.push",
+    "http.request",
+    "shell.exec",
+    "msg.send",
+)
+
+ERROR_CODES: frozenset[str] = frozenset(
+    {
+        "INVALID_SIGNATURE",
+        "EXPIRED",
+        "EXHAUSTED",
+        "REVOKED",
+        "ATTENUATION_VIOLATION",
+        "SCOPE_VIOLATION",
+        "CONFIRMATION_REQUIRED",
+        "BUDGET_EXCEEDED",
+        "MALFORMED_TOKEN",
+    }
+)
+
+_TOKEN_VERSION = 1
+_MAX_TOKEN_CHARS = 65_536
+_DEFAULT_MAX_LINE_BYTES = 65_536
+_DEFAULT_CLIENT_TIMEOUT_SECONDS = 10
+_BASE64URL_CHARS = frozenset(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+)
+_PAYLOAD_KEYS = frozenset(
+    {"v", "token_id", "parent_id", "spec", "issued_at_ms", "expires_at_ms"}
+)
+_SPEC_KEYS = frozenset(
+    {
+        "effect",
+        "allowed_roots",
+        "allowed_remotes",
+        "allowed_branches",
+        "forbid_force",
+        "allowed_domains",
+        "allowed_methods",
+        "allowed_path_prefixes",
+        "allowed_argv_prefixes",
+        "allowed_recipients",
+        "max_uses",
+        "ttl_seconds",
+        "max_cost_microusd",
+        "require_human_confirm",
+    }
+)
+_SIG_BYTES_LEN = 32
+_UNIX_PATH_MAX_BYTES = 104
+_MAX_URL_DECODE_ROUNDS = 4
+
+
+class OcapError(Exception):
+    """Structured error raised by the capability broker and client."""
+
+    def __init__(self, code: str, message: str) -> None:
+        self.code = str(code)
+        self.message = str(message)
+        super().__init__(f"[{self.code}] {self.message}")
+
+
+def _default_clock_ms() -> int:
+    return time.time_ns() // 1_000_000
+
+
+def _require_exact_int(value: Any, name: str, *, min_value: int | None = None) -> int:
+    if type(value) is not int:
+        raise ValueError(f"{name} must be an exact int, got {type(value).__name__}")
+    if min_value is not None and value < min_value:
+        raise ValueError(f"{name} must be >= {min_value}, got {value}")
+    return value
+
+
+def _require_bool(value: Any, name: str) -> bool:
+    if type(value) is not bool:
+        raise ValueError(f"{name} must be a bool, got {type(value).__name__}")
+    return value
+
+
+def _normalize_str_tuple(
+    value: Any,
+    name: str,
+    *,
+    transform: Callable[[str], str] | None = None,
+) -> tuple[str, ...]:
+    if not isinstance(value, (tuple, list)):
+        raise ValueError(f"{name} must be a tuple or list of strings")
+    items: list[str] = []
+    for elem in value:
+        if type(elem) is not str:
+            raise ValueError(f"{name} elements must be strings")
+        if transform is not None:
+            elem = transform(elem)
+        items.append(elem)
+    return tuple(items)
+
+
+def _normalize_argv_prefixes(value: Any) -> tuple[tuple[str, ...], ...]:
+    if not isinstance(value, (tuple, list)):
+        raise ValueError("allowed_argv_prefixes must be a tuple or list of string tuples")
+    prefixes: list[tuple[str, ...]] = []
+    for prefix in value:
+        if not isinstance(prefix, (tuple, list)):
+            raise ValueError("each argv prefix must be a tuple or list of strings")
+        parts: list[str] = []
+        for elem in prefix:
+            if type(elem) is not str:
+                raise ValueError("argv prefix elements must be strings")
+            parts.append(elem)
+        prefixes.append(tuple(parts))
+    return tuple(prefixes)
+
+
+def _b64url_encode(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
+
+
+def _b64url_decode(text: str) -> bytes:
+    if type(text) is not str or not text:
+        raise OcapError("MALFORMED_TOKEN", "Empty or non-string base64url segment")
+    if not all(ch in _BASE64URL_CHARS for ch in text):
+        raise OcapError("MALFORMED_TOKEN", "Invalid characters in base64url segment")
+    rem = len(text) % 4
+    if rem == 1:
+        raise OcapError("MALFORMED_TOKEN", "Invalid base64url segment length")
+    padded = text + ("=" * ((4 - rem) % 4))
+    try:
+        raw = base64.urlsafe_b64decode(padded.encode("ascii"))
+    except (binascii.Error, ValueError) as exc:
+        raise OcapError("MALFORMED_TOKEN", f"Invalid base64url encoding: {exc}") from exc
+    if _b64url_encode(raw) != text:
+        raise OcapError("MALFORMED_TOKEN", "Non-canonical base64url segment")
+    return raw
+
+
+def _reject_json_constant(token: str) -> Any:
+    raise ValueError(f"Unsupported JSON constant: {token}")
+
+
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj: dict[str, Any] = {}
+    for key, val in pairs:
+        if key in obj:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        obj[key] = val
+    return obj
+
+
+def _canonical_json_bytes(obj: Any) -> bytes:
+    return json.dumps(
+        obj,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+        allow_nan=False,
+    ).encode("utf-8")
+
+
+def _strict_json_loads(raw: bytes | str) -> Any:
+    if isinstance(raw, bytes):
+        text = raw.decode("utf-8")
+    else:
+        text = raw
+    return json.loads(
+        text,
+        parse_constant=_reject_json_constant,
+        object_pairs_hook=_reject_duplicate_keys,
+    )
+
+
+def _has_dotdot_segment(path_str: str) -> bool:
+    normalized = path_str.replace("\\", "/")
+    return ".." in normalized.split("/")
+
+
+def _validate_fs_path_syntax(path_str: str, *, error_code: str) -> str:
+    if type(path_str) is not str or not path_str:
+        raise OcapError(error_code, "Filesystem path must be a non-empty string")
+    if "\x00" in path_str:
+        raise OcapError(error_code, "Filesystem path contains NUL byte")
+    if _has_dotdot_segment(path_str):
+        raise OcapError(error_code, f"Path traversal ('..') rejected: {path_str}")
+    return path_str
+
+
+def _resolve_fs_real(path_str: str, *, error_code: str) -> Path:
+    _validate_fs_path_syntax(path_str, error_code=error_code)
+    try:
+        resolved = os.path.realpath(path_str)
+    except (OSError, ValueError) as exc:
+        raise OcapError(error_code, f"Cannot resolve path: {exc}") from exc
+    return Path(resolved)
+
+
+def _is_within_root(candidate: Path, root: Path) -> bool:
+    try:
+        return candidate.is_relative_to(root)
+    except ValueError:
+        return False
+
+
+def _validate_domain_pattern(pattern: str, *, error_code: str) -> str:
+    if type(pattern) is not str or not pattern:
+        raise OcapError(error_code, "Domain pattern must be a non-empty string")
+    dom = pattern.lower()
+    if dom.endswith("."):
+        dom = dom[:-1]
+    if not dom:
+        raise OcapError(error_code, "Domain pattern is empty")
+    if any(ch.isspace() or ch in "/@:?#\\\x00" for ch in dom):
+        raise OcapError(error_code, f"Invalid domain pattern: {pattern}")
+    if dom.startswith("*."):
+        suffix = dom[2:]
+        if not suffix or "*" in suffix or suffix.startswith(".") or ".." in suffix:
+            raise OcapError(error_code, f"Invalid wildcard domain pattern: {pattern}")
+    elif "*" in dom:
+        raise OcapError(error_code, f"Invalid wildcard placement in domain: {pattern}")
+    elif dom.startswith(".") or ".." in dom:
+        raise OcapError(error_code, f"Invalid domain pattern: {pattern}")
+    return dom
+
+
+def _domain_matches(hostname: str, pattern: str) -> bool:
+    host = hostname.lower()
+    if host.endswith("."):
+        host = host[:-1]
+    pat = _validate_domain_pattern(pattern, error_code="SCOPE_VIOLATION")
+    if pat.startswith("*."):
+        suffix = pat[2:]
+        return host.endswith("." + suffix) and len(host) > len(suffix) + 1
+    return host == pat
+
+
+def _domain_pattern_subset(child_pat: str, parent_pat: str) -> bool:
+    child = _validate_domain_pattern(child_pat, error_code="ATTENUATION_VIOLATION")
+    parent = _validate_domain_pattern(parent_pat, error_code="ATTENUATION_VIOLATION")
+    if child.startswith("*."):
+        if not parent.startswith("*."):
+            return False
+        c_suf = child[2:]
+        p_suf = parent[2:]
+        return c_suf == p_suf or c_suf.endswith("." + p_suf)
+    if parent.startswith("*."):
+        suffix = parent[2:]
+        return child.endswith("." + suffix) and len(child) > len(suffix) + 1
+    return child == parent
+
+
+def _decode_and_check_http_path(raw_path: str, *, error_code: str) -> str:
+    if type(raw_path) is not str or not raw_path:
+        raise OcapError(error_code, "HTTP path must be a non-empty string")
+    if not raw_path.startswith("/"):
+        raise OcapError(error_code, f"HTTP path must start with '/': {raw_path}")
+    if any(ch in raw_path for ch in ("\x00", "\\", "?", "#")):
+        raise OcapError(error_code, f"Disallowed character in HTTP path: {raw_path}")
+
+    current = raw_path
+    for _ in range(_MAX_URL_DECODE_ROUNDS):
+        if "\x00" in current or "\\" in current:
+            raise OcapError(error_code, f"Disallowed encoded character in HTTP path: {raw_path}")
+        segments = current.split("/")
+        if ".." in segments or "." in segments:
+            raise OcapError(error_code, f"Path traversal in HTTP path: {raw_path}")
+        decoded = urllib.parse.unquote(current)
+        if decoded == current:
+            return raw_path
+        current = decoded
+
+    # Reject deeply nested percent-encoding evasion attempts.
+    if urllib.parse.unquote(current) != current:
+        raise OcapError(error_code, f"Excessive percent-encoding in HTTP path: {raw_path}")
+    if "\x00" in current or "\\" in current:
+        raise OcapError(error_code, f"Disallowed encoded character in HTTP path: {raw_path}")
+    segments = current.split("/")
+    if ".." in segments or "." in segments:
+        raise OcapError(error_code, f"Path traversal in HTTP path: {raw_path}")
+    return raw_path
+
+
+def _http_prefix_allows(candidate: str, prefix: str) -> bool:
+    if prefix == "/":
+        return candidate.startswith("/")
+    if prefix.endswith("/"):
+        return candidate.startswith(prefix)
+    return candidate == prefix or candidate.startswith(prefix + "/")
+
+
+def _is_force_flag(flag: str) -> bool:
+    if flag in ("--force", "-f", "--force-with-lease", "--force-if-includes"):
+        return True
+    if (
+        flag.startswith("--force=")
+        or flag.startswith("--force-with-lease=")
+        or flag.startswith("--force-if-includes=")
+    ):
+        return True
+    if flag.startswith("-") and not flag.startswith("--") and len(flag) > 1:
+        if "f" in flag[1:]:
+            return True
+    return False
+
+
+def _strip_refs_heads(ref: str) -> str:
+    prefix = "refs/heads/"
+    if ref.startswith(prefix):
+        return ref[len(prefix) :]
+    return ref
+
+
+@dataclass(frozen=True)
+class CapabilitySpec:
+    """Immutable specification of a capability and its limits."""
+
+    effect: str
+    allowed_roots: tuple[str, ...] = ()
+    allowed_remotes: tuple[str, ...] = ()
+    allowed_branches: tuple[str, ...] = ()
+    forbid_force: bool = True
+    allowed_domains: tuple[str, ...] = ()
+    allowed_methods: tuple[str, ...] = ()
+    allowed_path_prefixes: tuple[str, ...] = ()
+    allowed_argv_prefixes: tuple[tuple[str, ...], ...] = ()
+    allowed_recipients: tuple[str, ...] = ()
+    max_uses: int = 1
+    ttl_seconds: int = 300
+    max_cost_microusd: int | None = None
+    require_human_confirm: bool = False
+
+    def __post_init__(self) -> None:
+        if type(self.effect) is not str or self.effect not in ALLOWED_EFFECTS:
+            raise ValueError(
+                f"effect must be one of {ALLOWED_EFFECTS}, got {self.effect!r}"
+            )
+        object.__setattr__(
+            self,
+            "allowed_roots",
+            _normalize_str_tuple(self.allowed_roots, "allowed_roots"),
+        )
+        object.__setattr__(
+            self,
+            "allowed_remotes",
+            _normalize_str_tuple(self.allowed_remotes, "allowed_remotes"),
+        )
+        object.__setattr__(
+            self,
+            "allowed_branches",
+            _normalize_str_tuple(self.allowed_branches, "allowed_branches"),
+        )
+        object.__setattr__(
+            self,
+            "forbid_force",
+            _require_bool(self.forbid_force, "forbid_force"),
+        )
+        object.__setattr__(
+            self,
+            "allowed_domains",
+            _normalize_str_tuple(
+                self.allowed_domains, "allowed_domains", transform=str.lower
+            ),
+        )
+        object.__setattr__(
+            self,
+            "allowed_methods",
+            _normalize_str_tuple(
+                self.allowed_methods, "allowed_methods", transform=str.upper
+            ),
+        )
+        object.__setattr__(
+            self,
+            "allowed_path_prefixes",
+            _normalize_str_tuple(self.allowed_path_prefixes, "allowed_path_prefixes"),
+        )
+        object.__setattr__(
+            self,
+            "allowed_argv_prefixes",
+            _normalize_argv_prefixes(self.allowed_argv_prefixes),
+        )
+        object.__setattr__(
+            self,
+            "allowed_recipients",
+            _normalize_str_tuple(self.allowed_recipients, "allowed_recipients"),
+        )
+        object.__setattr__(
+            self,
+            "max_uses",
+            _require_exact_int(self.max_uses, "max_uses", min_value=1),
+        )
+        object.__setattr__(
+            self,
+            "ttl_seconds",
+            _require_exact_int(self.ttl_seconds, "ttl_seconds", min_value=1),
+        )
+        if self.max_cost_microusd is not None:
+            object.__setattr__(
+                self,
+                "max_cost_microusd",
+                _require_exact_int(
+                    self.max_cost_microusd, "max_cost_microusd", min_value=0
+                ),
+            )
+        object.__setattr__(
+            self,
+            "require_human_confirm",
+            _require_bool(self.require_human_confirm, "require_human_confirm"),
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "effect": self.effect,
+            "allowed_roots": list(self.allowed_roots),
+            "allowed_remotes": list(self.allowed_remotes),
+            "allowed_branches": list(self.allowed_branches),
+            "forbid_force": self.forbid_force,
+            "allowed_domains": list(self.allowed_domains),
+            "allowed_methods": list(self.allowed_methods),
+            "allowed_path_prefixes": list(self.allowed_path_prefixes),
+            "allowed_argv_prefixes": [list(p) for p in self.allowed_argv_prefixes],
+            "allowed_recipients": list(self.allowed_recipients),
+            "max_uses": self.max_uses,
+            "ttl_seconds": self.ttl_seconds,
+            "max_cost_microusd": self.max_cost_microusd,
+            "require_human_confirm": self.require_human_confirm,
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> CapabilitySpec:
+        if type(d) is not dict:
+            raise OcapError("MALFORMED_TOKEN", "CapabilitySpec payload must be a dict")
+        unknown = set(d.keys()) - _SPEC_KEYS
+        if unknown:
+            raise OcapError(
+                "MALFORMED_TOKEN",
+                f"Unknown CapabilitySpec fields: {sorted(unknown)}",
+            )
+        if "effect" not in d:
+            raise OcapError("MALFORMED_TOKEN", "CapabilitySpec missing 'effect'")
+        try:
+            return cls(
+                effect=d["effect"],
+                allowed_roots=d.get("allowed_roots", ()),
+                allowed_remotes=d.get("allowed_remotes", ()),
+                allowed_branches=d.get("allowed_branches", ()),
+                forbid_force=d.get("forbid_force", True),
+                allowed_domains=d.get("allowed_domains", ()),
+                allowed_methods=d.get("allowed_methods", ()),
+                allowed_path_prefixes=d.get("allowed_path_prefixes", ()),
+                allowed_argv_prefixes=d.get("allowed_argv_prefixes", ()),
+                allowed_recipients=d.get("allowed_recipients", ()),
+                max_uses=d.get("max_uses", 1),
+                ttl_seconds=d.get("ttl_seconds", 300),
+                max_cost_microusd=d.get("max_cost_microusd", None),
+                require_human_confirm=d.get("require_human_confirm", False),
+            )
+        except (TypeError, ValueError) as exc:
+            raise OcapError("MALFORMED_TOKEN", f"Invalid CapabilitySpec: {exc}") from exc
+
+
+@dataclass(frozen=True)
+class CapToken:
+    """Signed capability token returned by the broker."""
+
+    token: str
+    token_id: str
+    parent_id: str | None
+    spec: CapabilitySpec
+    issued_at_ms: int
+    expires_at_ms: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "token": self.token,
+            "token_id": self.token_id,
+            "parent_id": self.parent_id,
+            "spec": self.spec.to_dict(),
+            "issued_at_ms": self.issued_at_ms,
+            "expires_at_ms": self.expires_at_ms,
+        }
+
+
+@dataclass
+class _TokenRecord:
+    token_id: str
+    parent_id: str | None
+    spec: CapabilitySpec
+    issued_at_ms: int
+    expires_at_ms: int
+    remaining_uses: int
+    remaining_budget_microusd: int | None
+    children: list[str]
+    revoked: bool = False
+    revoked_at_ms: int | None = None
+
+
+def _check_attenuation_scope(parent: CapabilitySpec, child: CapabilitySpec) -> None:
+    if child.effect != parent.effect:
+        raise OcapError(
+            "ATTENUATION_VIOLATION",
+            f"Cannot change effect from {parent.effect!r} to {child.effect!r}",
+        )
+
+    effect = parent.effect
+
+    if effect == "fs.write":
+        parent_roots = [
+            _resolve_fs_real(r, error_code="ATTENUATION_VIOLATION")
+            for r in parent.allowed_roots
+        ]
+        for raw_child_root in child.allowed_roots:
+            if not parent_roots:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    "Parent fs.write has empty allowed_roots (deny-all)",
+                )
+            child_root = _resolve_fs_real(
+                raw_child_root, error_code="ATTENUATION_VIOLATION"
+            )
+            if not any(_is_within_root(child_root, pr) for pr in parent_roots):
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    f"Child root escapes parent allowed_roots: {raw_child_root}",
+                )
+        return
+
+    if effect == "git.push":
+        parent_remotes = set(parent.allowed_remotes)
+        parent_branches = set(parent.allowed_branches)
+        for remote in child.allowed_remotes:
+            if remote not in parent_remotes:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    f"Remote not permitted by parent: {remote}",
+                )
+        for branch in child.allowed_branches:
+            if branch not in parent_branches:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    f"Branch not permitted by parent: {branch}",
+                )
+        if parent.forbid_force and not child.forbid_force:
+            raise OcapError(
+                "ATTENUATION_VIOLATION",
+                "Cannot clear forbid_force when parent requires forbid_force=True",
+            )
+        return
+
+    if effect == "http.request":
+        for child_dom in child.allowed_domains:
+            norm_dom = _validate_domain_pattern(
+                child_dom, error_code="ATTENUATION_VIOLATION"
+            )
+            if not any(
+                _domain_pattern_subset(norm_dom, pdom)
+                for pdom in parent.allowed_domains
+            ):
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    f"Domain not permitted by parent: {child_dom}",
+                )
+        parent_methods = set(parent.allowed_methods)
+        for method in child.allowed_methods:
+            if not method or method not in parent_methods:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    f"HTTP method not permitted by parent: {method}",
+                )
+        parent_prefixes = [
+            _decode_and_check_http_path(pp, error_code="ATTENUATION_VIOLATION")
+            for pp in parent.allowed_path_prefixes
+        ]
+        for raw_cp in child.allowed_path_prefixes:
+            cp = _decode_and_check_http_path(raw_cp, error_code="ATTENUATION_VIOLATION")
+            if not any(_http_prefix_allows(cp, pp) for pp in parent_prefixes):
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    f"HTTP path prefix not permitted by parent: {raw_cp}",
+                )
+        return
+
+    if effect == "shell.exec":
+        for cpref in child.allowed_argv_prefixes:
+            if not cpref or any(not part or "\x00" in part for part in cpref):
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    "Empty or invalid argv prefix is not allowed",
+                )
+            if not any(
+                len(ppref) > 0
+                and len(cpref) >= len(ppref)
+                and cpref[: len(ppref)] == ppref
+                for ppref in parent.allowed_argv_prefixes
+            ):
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    f"argv prefix widens parent scope: {list(cpref)}",
+                )
+        return
+
+    if effect == "msg.send":
+        parent_recipients = set(parent.allowed_recipients)
+        for recipient in child.allowed_recipients:
+            if recipient not in parent_recipients:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    f"Recipient not permitted by parent: {recipient}",
+                )
+        return
+
+    raise OcapError("ATTENUATION_VIOLATION", f"Unsupported effect: {effect}")
+
+
+def _validate_request_scope(spec: CapabilitySpec, request: Any) -> None:
+    if type(request) is not dict:
+        raise OcapError("SCOPE_VIOLATION", "Request must be a dict")
+
+    effect = spec.effect
+
+    if effect == "fs.write":
+        if not spec.allowed_roots:
+            raise OcapError("SCOPE_VIOLATION", "fs.write has empty allowed_roots")
+        raw_path = request.get("path")
+        target = _resolve_fs_real(raw_path, error_code="SCOPE_VIOLATION")
+        roots = [
+            _resolve_fs_real(r, error_code="SCOPE_VIOLATION")
+            for r in spec.allowed_roots
+        ]
+        if not any(_is_within_root(target, root) for root in roots):
+            raise OcapError(
+                "SCOPE_VIOLATION",
+                f"Write path outside allowed_roots: {raw_path}",
+            )
+        return
+
+    if effect == "git.push":
+        remote = request.get("remote")
+        branch = request.get("branch")
+        if type(remote) is not str or not remote or remote not in spec.allowed_remotes:
+            raise OcapError("SCOPE_VIOLATION", f"Remote not allowed: {remote!r}")
+        if type(branch) is not str or not branch or branch not in spec.allowed_branches:
+            raise OcapError("SCOPE_VIOLATION", f"Branch not allowed: {branch!r}")
+        if spec.forbid_force:
+            if branch.startswith("+"):
+                raise OcapError("SCOPE_VIOLATION", "Force refspec prefix '+' forbidden")
+            if "force" in request and bool(request["force"]):
+                raise OcapError("SCOPE_VIOLATION", "Force push forbidden")
+            for key in ("flags", "args"):
+                if key in request:
+                    vals = request[key]
+                    if not isinstance(vals, (list, tuple)):
+                        raise OcapError(
+                            "SCOPE_VIOLATION", f"git.push {key} must be a list"
+                        )
+                    for flag in vals:
+                        if type(flag) is not str:
+                            raise OcapError(
+                                "SCOPE_VIOLATION",
+                                f"git.push {key} elements must be strings",
+                            )
+                        if _is_force_flag(flag):
+                            raise OcapError(
+                                "SCOPE_VIOLATION", f"Force flag forbidden: {flag}"
+                            )
+        refspecs: list[str] = []
+        if "refspec" in request:
+            rs = request["refspec"]
+            if type(rs) is not str or not rs:
+                raise OcapError("SCOPE_VIOLATION", "git.push refspec must be a string")
+            refspecs.append(rs)
+        if "refspecs" in request:
+            rss = request["refspecs"]
+            if not isinstance(rss, (list, tuple)):
+                raise OcapError("SCOPE_VIOLATION", "git.push refspecs must be a list")
+            for rs in rss:
+                if type(rs) is not str or not rs:
+                    raise OcapError(
+                        "SCOPE_VIOLATION",
+                        "git.push refspecs elements must be strings",
+                    )
+                refspecs.append(rs)
+        for rs in refspecs:
+            if spec.forbid_force and rs.startswith("+"):
+                raise OcapError(
+                    "SCOPE_VIOLATION", f"Force refspec forbidden: {rs}"
+                )
+            clean_rs = rs[1:] if rs.startswith("+") else rs
+            dst = clean_rs.split(":", 1)[1] if ":" in clean_rs else clean_rs
+            dst_branch = _strip_refs_heads(dst)
+            if dst_branch not in spec.allowed_branches:
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    f"Refspec destination branch not allowed: {dst_branch!r}",
+                )
+        return
+
+    if effect == "http.request":
+        if (
+            not spec.allowed_domains
+            or not spec.allowed_methods
+            or not spec.allowed_path_prefixes
+        ):
+            raise OcapError("SCOPE_VIOLATION", "http.request allowlist is empty")
+        url = request.get("url")
+        method = request.get("method")
+        if type(url) is not str or not url:
+            raise OcapError("SCOPE_VIOLATION", "HTTP url must be a non-empty string")
+        if any(ord(ch) <= 0x20 or ord(ch) == 0x7F for ch in url):
+            raise OcapError("SCOPE_VIOLATION", "HTTP url contains whitespace or control chars")
+        if type(method) is not str or not method:
+            raise OcapError("SCOPE_VIOLATION", "HTTP method must be a non-empty string")
+        method_up = method.upper()
+        if method_up not in spec.allowed_methods:
+            raise OcapError("SCOPE_VIOLATION", f"HTTP method not allowed: {method_up}")
+
+        try:
+            parts = urllib.parse.urlsplit(url)
+        except ValueError as exc:
+            raise OcapError("SCOPE_VIOLATION", f"Invalid URL: {exc}") from exc
+
+        scheme = parts.scheme.lower()
+        if scheme not in ("http", "https"):
+            raise OcapError("SCOPE_VIOLATION", f"URL scheme not allowed: {scheme!r}")
+        if (
+            parts.username is not None
+            or parts.password is not None
+            or "@" in parts.netloc
+        ):
+            raise OcapError("SCOPE_VIOLATION", "URL userinfo smuggling rejected")
+        if "\\" in parts.netloc:
+            raise OcapError("SCOPE_VIOLATION", "Backslash in URL authority rejected")
+        hostname = parts.hostname
+        if not hostname:
+            raise OcapError("SCOPE_VIOLATION", "URL missing hostname")
+        if not any(_domain_matches(hostname, pat) for pat in spec.allowed_domains):
+            raise OcapError("SCOPE_VIOLATION", f"Domain not allowed: {hostname}")
+
+        raw_path = parts.path or "/"
+        checked_path = _decode_and_check_http_path(raw_path, error_code="SCOPE_VIOLATION")
+        prefixes = [
+            _decode_and_check_http_path(pp, error_code="SCOPE_VIOLATION")
+            for pp in spec.allowed_path_prefixes
+        ]
+        if not any(_http_prefix_allows(checked_path, pp) for pp in prefixes):
+            raise OcapError(
+                "SCOPE_VIOLATION", f"URL path outside allowed prefixes: {raw_path}"
+            )
+        return
+
+    if effect == "shell.exec":
+        if not spec.allowed_argv_prefixes:
+            raise OcapError("SCOPE_VIOLATION", "shell.exec has empty allowed_argv_prefixes")
+        if request.get("shell"):
+            raise OcapError("SCOPE_VIOLATION", "Shell string execution is forbidden")
+        argv = request.get("argv")
+        if not isinstance(argv, (list, tuple)) or not argv:
+            raise OcapError(
+                "SCOPE_VIOLATION", "shell.exec argv must be a non-empty list of strings"
+            )
+        for elem in argv:
+            if type(elem) is not str or "\x00" in elem:
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    "shell.exec argv elements must be strings without NUL bytes",
+                )
+        argv_tuple = tuple(argv)
+        if not any(
+            len(pref) > 0
+            and len(argv_tuple) >= len(pref)
+            and argv_tuple[: len(pref)] == pref
+            for pref in spec.allowed_argv_prefixes
+        ):
+            raise OcapError(
+                "SCOPE_VIOLATION",
+                f"argv does not match any allowed prefix: {list(argv_tuple)}",
+            )
+        return
+
+    if effect == "msg.send":
+        if not spec.allowed_recipients:
+            raise OcapError("SCOPE_VIOLATION", "msg.send has empty allowed_recipients")
+        recipient = request.get("recipient")
+        if (
+            type(recipient) is not str
+            or not recipient
+            or recipient not in spec.allowed_recipients
+        ):
+            raise OcapError(
+                "SCOPE_VIOLATION", f"Recipient not allowed: {recipient!r}"
+            )
+        return
+
+    raise OcapError("SCOPE_VIOLATION", f"Unsupported effect: {effect}")
+
+
+class CapBroker:
+    """Thread-safe in-process capability broker."""
+
+    def __init__(self, *, clock_ms: Callable[[], int] | None = None) -> None:
+        self._secret = os.urandom(32)
+        self._clock_ms = clock_ms if clock_ms is not None else _default_clock_ms
+        self._lock = threading.Lock()
+        self._records: dict[str, _TokenRecord] = {}
+        self._audit: list[dict[str, Any]] = []
+
+    def _now_ms(self) -> int:
+        now = self._clock_ms()
+        if type(now) is not int:
+            raise OcapError(
+                "MALFORMED_TOKEN",
+                f"clock_ms must return an exact int, got {type(now).__name__}",
+            )
+        return now
+
+    def _sign_token(
+        self,
+        *,
+        token_id: str,
+        parent_id: str | None,
+        spec: CapabilitySpec,
+        issued_at_ms: int,
+        expires_at_ms: int,
+    ) -> str:
+        payload = {
+            "v": _TOKEN_VERSION,
+            "token_id": token_id,
+            "parent_id": parent_id,
+            "spec": spec.to_dict(),
+            "issued_at_ms": issued_at_ms,
+            "expires_at_ms": expires_at_ms,
+        }
+        payload_b64 = _b64url_encode(_canonical_json_bytes(payload))
+        sig = hmac.new(
+            self._secret, payload_b64.encode("ascii"), hashlib.sha256
+        ).digest()
+        sig_b64 = _b64url_encode(sig)
+        return f"{payload_b64}.{sig_b64}"
+
+    def _extract_token_str(self, token: CapToken | str) -> str:
+        if isinstance(token, CapToken):
+            token_str = token.token
+        elif type(token) is str:
+            token_str = token
+        else:
+            raise OcapError("MALFORMED_TOKEN", "Token must be a CapToken or string")
+        if not token_str or len(token_str) > _MAX_TOKEN_CHARS:
+            raise OcapError("MALFORMED_TOKEN", "Token length invalid")
+        return token_str
+
+    def _parse_and_verify(self, token: CapToken | str) -> tuple[str, CapabilitySpec, int, int, str | None]:
+        token_str = self._extract_token_str(token)
+        parts = token_str.split(".")
+        if len(parts) != 2 or not parts[0] or not parts[1]:
+            raise OcapError("MALFORMED_TOKEN", "Token must contain exactly one '.' separator")
+        payload_b64, sig_b64 = parts
+
+        payload_bytes = _b64url_decode(payload_b64)
+        sig_bytes = _b64url_decode(sig_b64)
+        if len(sig_bytes) != _SIG_BYTES_LEN:
+            raise OcapError("MALFORMED_TOKEN", "Invalid signature length")
+
+        expected_sig = hmac.new(
+            self._secret, payload_b64.encode("ascii"), hashlib.sha256
+        ).digest()
+        if not hmac.compare_digest(sig_bytes, expected_sig):
+            raise OcapError("INVALID_SIGNATURE", "Token signature verification failed")
+
+        try:
+            payload = _strict_json_loads(payload_bytes)
+        except (UnicodeDecodeError, ValueError) as exc:
+            raise OcapError("MALFORMED_TOKEN", f"Token payload JSON invalid: {exc}") from exc
+
+        if type(payload) is not dict or set(payload.keys()) != _PAYLOAD_KEYS:
+            raise OcapError("INVALID_SIGNATURE", "Token payload schema mismatch")
+        if _canonical_json_bytes(payload) != payload_bytes:
+            raise OcapError("INVALID_SIGNATURE", "Non-canonical token payload")
+
+        if type(payload["v"]) is not int or payload["v"] != _TOKEN_VERSION:
+            raise OcapError("INVALID_SIGNATURE", "Unsupported token version")
+        token_id = payload["token_id"]
+        parent_id = payload["parent_id"]
+        issued_at_ms = payload["issued_at_ms"]
+        expires_at_ms = payload["expires_at_ms"]
+        if type(token_id) is not str or not token_id:
+            raise OcapError("INVALID_SIGNATURE", "Invalid token_id")
+        if parent_id is not None and (type(parent_id) is not str or not parent_id):
+            raise OcapError("INVALID_SIGNATURE", "Invalid parent_id")
+        if type(issued_at_ms) is not int or type(expires_at_ms) is not int:
+            raise OcapError("INVALID_SIGNATURE", "Invalid token timestamps")
+        if expires_at_ms < issued_at_ms:
+            raise OcapError("INVALID_SIGNATURE", "Token expires_at_ms precedes issued_at_ms")
+
+        spec = CapabilitySpec.from_dict(payload["spec"])
+        return token_id, spec, issued_at_ms, expires_at_ms, parent_id
+
+    def _ancestor_chain_locked(self, token_id: str) -> list[_TokenRecord]:
+        chain: list[_TokenRecord] = []
+        seen: set[str] = set()
+        current_id: str | None = token_id
+        while current_id is not None:
+            if current_id in seen:
+                raise OcapError("INVALID_SIGNATURE", "Cycle detected in token lineage")
+            seen.add(current_id)
+            rec = self._records.get(current_id)
+            if rec is None:
+                raise OcapError("INVALID_SIGNATURE", f"Unknown token_id: {current_id}")
+            chain.append(rec)
+            current_id = rec.parent_id
+        return chain
+
+    def _audit_locked(self, entry: dict[str, Any]) -> None:
+        self._audit.append(entry)
+
+    def mint(self, spec: CapabilitySpec) -> CapToken:
+        if not isinstance(spec, CapabilitySpec):
+            raise OcapError("MALFORMED_TOKEN", "spec must be a CapabilitySpec")
+        with self._lock:
+            now_ms = self._now_ms()
+            expires_at_ms = now_ms + spec.ttl_seconds * 1000
+            token_id = uuid.uuid4().hex
+            token_str = self._sign_token(
+                token_id=token_id,
+                parent_id=None,
+                spec=spec,
+                issued_at_ms=now_ms,
+                expires_at_ms=expires_at_ms,
+            )
+            self._records[token_id] = _TokenRecord(
+                token_id=token_id,
+                parent_id=None,
+                spec=spec,
+                issued_at_ms=now_ms,
+                expires_at_ms=expires_at_ms,
+                remaining_uses=spec.max_uses,
+                remaining_budget_microusd=spec.max_cost_microusd,
+                children=[],
+            )
+            self._audit_locked(
+                {
+                    "timestamp_ms": now_ms,
+                    "action": "mint",
+                    "status": "ok",
+                    "token_id": token_id,
+                    "parent_id": None,
+                    "effect": spec.effect,
+                    "max_uses": spec.max_uses,
+                    "expires_at_ms": expires_at_ms,
+                }
+            )
+            return CapToken(
+                token=token_str,
+                token_id=token_id,
+                parent_id=None,
+                spec=spec,
+                issued_at_ms=now_ms,
+                expires_at_ms=expires_at_ms,
+            )
+
+    def attenuate(
+        self,
+        parent_token: CapToken | str,
+        narrower_spec: CapabilitySpec,
+    ) -> CapToken:
+        if not isinstance(narrower_spec, CapabilitySpec):
+            raise OcapError("MALFORMED_TOKEN", "narrower_spec must be a CapabilitySpec")
+
+        with self._lock:
+            now_ms = self._now_ms()
+            parent_id: str | None = None
+            try:
+                parent_id, _parsed_spec, _issued, _expires, _pid = (
+                    self._parse_and_verify(parent_token)
+                )
+                chain = self._ancestor_chain_locked(parent_id)
+                parent_rec = chain[0]
+
+                if any(rec.revoked for rec in chain):
+                    raise OcapError("REVOKED", "Parent token or ancestor is revoked")
+                if any(now_ms >= rec.expires_at_ms for rec in chain):
+                    raise OcapError("EXPIRED", "Parent token or ancestor is expired")
+                effective_uses = min(rec.remaining_uses for rec in chain)
+                if effective_uses < 1:
+                    raise OcapError("EXHAUSTED", "Parent token has no remaining uses")
+
+                _check_attenuation_scope(parent_rec.spec, narrower_spec)
+
+                if narrower_spec.max_uses > effective_uses:
+                    raise OcapError(
+                        "ATTENUATION_VIOLATION",
+                        f"max_uses {narrower_spec.max_uses} exceeds parent remaining {effective_uses}",
+                    )
+
+                effective_expires = min(rec.expires_at_ms for rec in chain)
+                child_expires_at_ms = now_ms + narrower_spec.ttl_seconds * 1000
+                if child_expires_at_ms > effective_expires:
+                    raise OcapError(
+                        "ATTENUATION_VIOLATION",
+                        "Cannot extend TTL beyond parent expiration",
+                    )
+
+                budgets = [
+                    rec.remaining_budget_microusd
+                    for rec in chain
+                    if rec.remaining_budget_microusd is not None
+                ]
+                if budgets:
+                    effective_budget = min(budgets)
+                    if narrower_spec.max_cost_microusd is None:
+                        raise OcapError(
+                            "ATTENUATION_VIOLATION",
+                            "Cannot remove max_cost_microusd cap set by parent",
+                        )
+                    if narrower_spec.max_cost_microusd > effective_budget:
+                        raise OcapError(
+                            "ATTENUATION_VIOLATION",
+                            f"Budget {narrower_spec.max_cost_microusd} exceeds parent remaining {effective_budget}",
+                        )
+
+                if (
+                    any(rec.spec.require_human_confirm for rec in chain)
+                    and not narrower_spec.require_human_confirm
+                ):
+                    raise OcapError(
+                        "ATTENUATION_VIOLATION",
+                        "Cannot drop require_human_confirm set by parent",
+                    )
+
+                child_id = uuid.uuid4().hex
+                token_str = self._sign_token(
+                    token_id=child_id,
+                    parent_id=parent_id,
+                    spec=narrower_spec,
+                    issued_at_ms=now_ms,
+                    expires_at_ms=child_expires_at_ms,
+                )
+                self._records[child_id] = _TokenRecord(
+                    token_id=child_id,
+                    parent_id=parent_id,
+                    spec=narrower_spec,
+                    issued_at_ms=now_ms,
+                    expires_at_ms=child_expires_at_ms,
+                    remaining_uses=narrower_spec.max_uses,
+                    remaining_budget_microusd=narrower_spec.max_cost_microusd,
+                    children=[],
+                )
+                parent_rec.children.append(child_id)
+                self._audit_locked(
+                    {
+                        "timestamp_ms": now_ms,
+                        "action": "attenuate",
+                        "status": "ok",
+                        "token_id": child_id,
+                        "parent_id": parent_id,
+                        "effect": narrower_spec.effect,
+                        "max_uses": narrower_spec.max_uses,
+                        "expires_at_ms": child_expires_at_ms,
+                    }
+                )
+                return CapToken(
+                    token=token_str,
+                    token_id=child_id,
+                    parent_id=parent_id,
+                    spec=narrower_spec,
+                    issued_at_ms=now_ms,
+                    expires_at_ms=child_expires_at_ms,
+                )
+            except OcapError as exc:
+                self._audit_locked(
+                    {
+                        "timestamp_ms": now_ms,
+                        "action": "attenuate",
+                        "status": "denied",
+                        "token_id": parent_id,
+                        "effect": narrower_spec.effect,
+                        "error_code": exc.code,
+                        "reason": exc.message,
+                    }
+                )
+                raise
+
+    def invoke(
+        self,
+        token: CapToken | str,
+        request: dict[str, Any],
+        *,
+        executor: Callable[[str, dict[str, Any]], Any] | None = None,
+        cost_microusd: int = 0,
+        human_confirmed: bool = False,
+    ) -> dict[str, Any]:
+        token_id: str | None = None
+        effect: str | None = None
+
+        with self._lock:
+            now_ms = self._now_ms()
+            try:
+                if type(cost_microusd) is not int or cost_microusd < 0:
+                    raise OcapError(
+                        "BUDGET_EXCEEDED",
+                        "cost_microusd must be a non-negative exact int",
+                    )
+                if type(human_confirmed) is not bool:
+                    raise OcapError(
+                        "CONFIRMATION_REQUIRED",
+                        "human_confirmed must be a bool",
+                    )
+
+                token_id, _parsed_spec, _issued, _expires, _pid = (
+                    self._parse_and_verify(token)
+                )
+                chain = self._ancestor_chain_locked(token_id)
+                leaf = chain[0]
+                effect = leaf.spec.effect
+
+                if any(rec.revoked for rec in chain):
+                    raise OcapError("REVOKED", "Token or ancestor has been revoked")
+                if any(now_ms >= rec.expires_at_ms for rec in chain):
+                    raise OcapError("EXPIRED", "Token or ancestor has expired")
+                if (
+                    any(rec.spec.require_human_confirm for rec in chain)
+                    and not human_confirmed
+                ):
+                    raise OcapError(
+                        "CONFIRMATION_REQUIRED",
+                        "Human confirmation required to invoke this capability",
+                    )
+
+                _validate_request_scope(leaf.spec, request)
+                request_copy = copy.deepcopy(request)
+
+                if any(rec.remaining_uses < 1 for rec in chain):
+                    raise OcapError("EXHAUSTED", "Capability uses exhausted")
+
+                for rec in chain:
+                    if (
+                        rec.remaining_budget_microusd is not None
+                        and cost_microusd > rec.remaining_budget_microusd
+                    ):
+                        raise OcapError(
+                            "BUDGET_EXCEEDED",
+                            f"Cost {cost_microusd} exceeds remaining budget {rec.remaining_budget_microusd}",
+                        )
+
+                # Atomic consumption across leaf and every ancestor.
+                for rec in chain:
+                    rec.remaining_uses -= 1
+                    if rec.remaining_budget_microusd is not None:
+                        rec.remaining_budget_microusd -= cost_microusd
+
+                rem_uses = min(rec.remaining_uses for rec in chain)
+                budgets = [
+                    rec.remaining_budget_microusd
+                    for rec in chain
+                    if rec.remaining_budget_microusd is not None
+                ]
+                rem_budget = min(budgets) if budgets else None
+            except OcapError as exc:
+                self._audit_locked(
+                    {
+                        "timestamp_ms": now_ms,
+                        "action": "invoke",
+                        "status": "denied",
+                        "token_id": token_id,
+                        "effect": effect,
+                        "cost_microusd": cost_microusd if type(cost_microusd) is int else None,
+                        "error_code": exc.code,
+                        "reason": exc.message,
+                    }
+                )
+                raise
+
+        # Run executor outside the lock; keep consumed use even on exception.
+        if executor is not None:
+            try:
+                result = executor(effect, request_copy)
+            except Exception as exc:
+                with self._lock:
+                    self._audit_locked(
+                        {
+                            "timestamp_ms": self._now_ms(),
+                            "action": "invoke",
+                            "status": "error",
+                            "token_id": token_id,
+                            "effect": effect,
+                            "cost_microusd": cost_microusd,
+                            "error_code": type(exc).__name__,
+                            "reason": str(exc),
+                        }
+                    )
+                raise
+        else:
+            result = None
+
+        with self._lock:
+            done_ms = self._now_ms()
+            self._audit_locked(
+                {
+                    "timestamp_ms": done_ms,
+                    "action": "invoke",
+                    "status": "ok",
+                    "token_id": token_id,
+                    "effect": effect,
+                    "cost_microusd": cost_microusd,
+                    "remaining_uses": rem_uses,
+                    "remaining_budget_microusd": rem_budget,
+                }
+            )
+
+        return {
+            "ok": True,
+            "token_id": token_id,
+            "effect": effect,
+            "result": result,
+            "remaining_uses": rem_uses,
+            "remaining_budget_microusd": rem_budget,
+            "cost_microusd": cost_microusd,
+            "timestamp_ms": done_ms,
+        }
+
+    def revoke(self, token_id: str) -> list[str]:
+        if type(token_id) is not str or not token_id:
+            return []
+        with self._lock:
+            if token_id not in self._records:
+                return []
+            now_ms = self._now_ms()
+            queue = [token_id]
+            visited: set[str] = set()
+            revoked_ids: list[str] = []
+            while queue:
+                current = queue.pop(0)
+                if current in visited:
+                    continue
+                visited.add(current)
+                rec = self._records.get(current)
+                if rec is None:
+                    continue
+                if not rec.revoked:
+                    rec.revoked = True
+                    rec.revoked_at_ms = now_ms
+                    revoked_ids.append(current)
+                queue.extend(rec.children)
+            self._audit_locked(
+                {
+                    "timestamp_ms": now_ms,
+                    "action": "revoke",
+                    "status": "ok",
+                    "token_id": token_id,
+                    "revoked_ids": list(revoked_ids),
+                }
+            )
+            return revoked_ids
+
+    def revoke_all(self) -> int:
+        with self._lock:
+            now_ms = self._now_ms()
+            count = 0
+            for rec in self._records.values():
+                if not rec.revoked:
+                    rec.revoked = True
+                    rec.revoked_at_ms = now_ms
+                    count += 1
+            self._audit_locked(
+                {
+                    "timestamp_ms": now_ms,
+                    "action": "revoke_all",
+                    "status": "ok",
+                    "revoked_count": count,
+                }
+            )
+            return count
+
+    def remaining(self, token_id: str) -> dict[str, Any]:
+        if type(token_id) is not str or not token_id:
+            raise OcapError("INVALID_SIGNATURE", "token_id must be a non-empty string")
+        with self._lock:
+            now_ms = self._now_ms()
+            chain = self._ancestor_chain_locked(token_id)
+            leaf = chain[0]
+            effective_uses = min(rec.remaining_uses for rec in chain)
+            budgets = [
+                rec.remaining_budget_microusd
+                for rec in chain
+                if rec.remaining_budget_microusd is not None
+            ]
+            effective_budget = min(budgets) if budgets else None
+            effective_expires = min(rec.expires_at_ms for rec in chain)
+            is_revoked = any(rec.revoked for rec in chain)
+            require_confirm = any(rec.spec.require_human_confirm for rec in chain)
+            return {
+                "token_id": leaf.token_id,
+                "effect": leaf.spec.effect,
+                "remaining_uses": effective_uses,
+                "own_remaining_uses": leaf.remaining_uses,
+                "remaining_budget_microusd": effective_budget,
+                "own_remaining_budget_microusd": leaf.remaining_budget_microusd,
+                "expires_at_ms": effective_expires,
+                "revoked": is_revoked,
+                "expired": now_ms >= effective_expires,
+                "require_human_confirm": require_confirm,
+            }
+
+    def audit_log(self) -> list[dict[str, Any]]:
+        with self._lock:
+            return copy.deepcopy(self._audit)
+
+
+def _recv_line(conn: socket.socket, max_line_bytes: int) -> bytes | None:
+    """Read a single newline-terminated line with a strict upper bound."""
+    buf = bytearray()
+    while True:
+        chunk = conn.recv(1)
+        if not chunk:
+            if not buf:
+                return None
+            return bytes(buf)
+        if chunk == b"\n":
+            return bytes(buf)
+        buf.extend(chunk)
+        if len(buf) > max_line_bytes:
+            raise OcapError("MALFORMED_TOKEN", "Request line exceeds maximum allowed size")
+
+
+def _send_json_line(conn: socket.socket, payload: dict[str, Any]) -> None:
+    data = _canonical_json_bytes(payload) + b"\n"
+    conn.sendall(data)
+
+
+class CapServer:
+    """Local Unix-domain-socket JSON-line server exposing a CapBroker.
+
+    Only invoke, attenuate, revoke, and remaining are exposed. Root token
+    minting stays broker-side only.
+    """
+
+    def __init__(
+        self,
+        broker: CapBroker,
+        socket_path: str | os.PathLike[str],
+        *,
+        executor: Callable[[str, dict[str, Any]], Any] | None = None,
+        max_line_bytes: int = _DEFAULT_MAX_LINE_BYTES,
+        allow_client_confirm: bool = False,
+    ) -> None:
+        self._broker = broker
+        self._socket_path = Path(socket_path)
+        self._executor = executor
+        self._max_line_bytes = _require_exact_int(
+            max_line_bytes, "max_line_bytes", min_value=64
+        )
+        self._allow_client_confirm = _require_bool(
+            allow_client_confirm, "allow_client_confirm"
+        )
+        self._sock: socket.socket | None = None
+        self._stop_event = threading.Event()
+        self._accept_thread: threading.Thread | None = None
+        self._worker_lock = threading.Lock()
+        self._workers: list[threading.Thread] = []
+
+    @property
+    def socket_path(self) -> Path:
+        return self._socket_path
+
+    def start(self) -> None:
+        if self._sock is not None:
+            return
+        raw_path = os.fsencode(self._socket_path)
+        if len(raw_path) >= _UNIX_PATH_MAX_BYTES:
+            raise OcapError(
+                "MALFORMED_TOKEN",
+                f"Unix socket path too long ({len(raw_path)} bytes >= {_UNIX_PATH_MAX_BYTES})",
+            )
+        if self._socket_path.exists():
+            mode = os.lstat(self._socket_path).st_mode
+            if stat.S_ISSOCK(mode):
+                self._socket_path.unlink()
+            else:
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    f"Socket path exists and is not a socket: {self._socket_path}",
+                )
+
+        srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        try:
+            srv.bind(str(self._socket_path))
+            os.chmod(self._socket_path, 0o600)
+            srv.listen(32)
+            srv.settimeout(1)
+        except Exception:
+            srv.close()
+            if self._socket_path.exists():
+                try:
+                    self._socket_path.unlink()
+                except OSError:
+                    pass
+            raise
+
+        self._stop_event.clear()
+        self._sock = srv
+        self._accept_thread = threading.Thread(
+            target=self._accept_loop, name="ocap-server-accept", daemon=True
+        )
+        self._accept_thread.start()
+
+    def stop(self) -> None:
+        self._stop_event.set()
+        srv = self._sock
+        self._sock = None
+        if srv is not None:
+            try:
+                srv.close()
+            except OSError:
+                pass
+        if self._accept_thread is not None:
+            self._accept_thread.join(timeout=5)
+            self._accept_thread = None
+        with self._worker_lock:
+            workers = list(self._workers)
+            self._workers.clear()
+        for t in workers:
+            t.join(timeout=5)
+        try:
+            if self._socket_path.exists():
+                mode = os.lstat(self._socket_path).st_mode
+                if stat.S_ISSOCK(mode):
+                    self._socket_path.unlink()
+        except OSError:
+            pass
+
+    def __enter__(self) -> CapServer:
+        self.start()
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.stop()
+
+    def _accept_loop(self) -> None:
+        while not self._stop_event.is_set():
+            srv = self._sock
+            if srv is None:
+                break
+            try:
+                conn, _ = srv.accept()
+            except socket.timeout:
+                continue
+            except OSError:
+                break
+            worker = threading.Thread(
+                target=self._handle_conn, args=(conn,), daemon=True
+            )
+            with self._worker_lock:
+                self._workers = [t for t in self._workers if t.is_alive()]
+                self._workers.append(worker)
+            worker.start()
+
+    def _handle_conn(self, conn: socket.socket) -> None:
+        conn.settimeout(_DEFAULT_CLIENT_TIMEOUT_SECONDS)
+        try:
+            while not self._stop_event.is_set():
+                try:
+                    raw = _recv_line(conn, self._max_line_bytes)
+                except OcapError as exc:
+                    _send_json_line(
+                        conn,
+                        {
+                            "ok": False,
+                            "error": {"code": exc.code, "message": exc.message},
+                        },
+                    )
+                    break
+                if raw is None:
+                    break
+                response = self._dispatch_raw(raw)
+                _send_json_line(conn, response)
+        except OSError:
+            pass
+        finally:
+            try:
+                conn.close()
+            except OSError:
+                pass
+
+    def _dispatch_raw(self, raw: bytes) -> dict[str, Any]:
+        try:
+            msg = _strict_json_loads(raw)
+        except (UnicodeDecodeError, ValueError) as exc:
+            return {
+                "ok": False,
+                "error": {"code": "MALFORMED_TOKEN", "message": f"Invalid JSON: {exc}"},
+            }
+        if type(msg) is not dict:
+            return {
+                "ok": False,
+                "error": {"code": "MALFORMED_TOKEN", "message": "Request must be a JSON object"},
+            }
+        op = msg.get("op")
+        try:
+            if op == "invoke":
+                token = msg.get("token")
+                request = msg.get("request")
+                cost_microusd = msg.get("cost_microusd", 0)
+                human_confirmed = (
+                    msg.get("human_confirmed", False)
+                    if self._allow_client_confirm
+                    else False
+                )
+                out = self._broker.invoke(
+                    token,
+                    request,
+                    executor=self._executor,
+                    cost_microusd=cost_microusd,
+                    human_confirmed=human_confirmed,
+                )
+                return out
+
+            if op == "attenuate":
+                parent_token = msg.get("parent_token")
+                spec_dict = msg.get("spec")
+                child_spec = CapabilitySpec.from_dict(spec_dict)
+                child = self._broker.attenuate(parent_token, child_spec)
+                return {"ok": True, "token": child.to_dict()}
+
+            if op == "revoke":
+                token_id = msg.get("token_id")
+                revoked = self._broker.revoke(token_id)
+                return {"ok": True, "revoked": revoked}
+
+            if op == "remaining":
+                token_id = msg.get("token_id")
+                info = self._broker.remaining(token_id)
+                return {"ok": True, "remaining": info}
+
+            return {
+                "ok": False,
+                "error": {
+                    "code": "SCOPE_VIOLATION",
+                    "message": f"Operation not permitted on broker socket: {op!r}",
+                },
+            }
+        except OcapError as exc:
+            return {
+                "ok": False,
+                "error": {"code": exc.code, "message": exc.message},
+            }
+        except Exception:
+            return {
+                "ok": False,
+                "error": {
+                    "code": "SCOPE_VIOLATION",
+                    "message": "Broker execution failed",
+                },
+            }
+
+
+class CapClient:
+    """Client for a local Unix-domain-socket CapServer."""
+
+    def __init__(
+        self,
+        socket_path: str | os.PathLike[str],
+        *,
+        max_line_bytes: int = _DEFAULT_MAX_LINE_BYTES,
+        timeout_seconds: int = _DEFAULT_CLIENT_TIMEOUT_SECONDS,
+    ) -> None:
+        self._socket_path = Path(socket_path)
+        self._max_line_bytes = _require_exact_int(
+            max_line_bytes, "max_line_bytes", min_value=64
+        )
+        self._timeout_seconds = _require_exact_int(
+            timeout_seconds, "timeout_seconds", min_value=1
+        )
+
+    def _call(self, payload: dict[str, Any]) -> dict[str, Any]:
+        sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        sock.settimeout(self._timeout_seconds)
+        try:
+            sock.connect(str(self._socket_path))
+            _send_json_line(sock, payload)
+            raw = _recv_line(sock, self._max_line_bytes)
+        finally:
+            try:
+                sock.close()
+            except OSError:
+                pass
+        if raw is None:
+            raise OcapError("MALFORMED_TOKEN", "Broker closed connection without response")
+        try:
+            resp = _strict_json_loads(raw)
+        except (UnicodeDecodeError, ValueError) as exc:
+            raise OcapError("MALFORMED_TOKEN", f"Invalid broker response JSON: {exc}") from exc
+        if type(resp) is not dict:
+            raise OcapError("MALFORMED_TOKEN", "Broker response must be a JSON object")
+        if not resp.get("ok"):
+            err = resp.get("error")
+            if type(err) is dict and type(err.get("code")) is str:
+                raise OcapError(err["code"], str(err.get("message", "")))
+            raise OcapError("SCOPE_VIOLATION", "Broker rejected request")
+        return resp
+
+    def invoke(
+        self,
+        token: CapToken | str,
+        request: dict[str, Any],
+        *,
+        cost_microusd: int = 0,
+        human_confirmed: bool = False,
+    ) -> dict[str, Any]:
+        token_str = token.token if isinstance(token, CapToken) else token
+        return self._call(
+            {
+                "op": "invoke",
+                "token": token_str,
+                "request": request,
+                "cost_microusd": cost_microusd,
+                "human_confirmed": human_confirmed,
+            }
+        )
+
+    def attenuate(
+        self,
+        parent_token: CapToken | str,
+        narrower_spec: CapabilitySpec | dict[str, Any],
+    ) -> CapToken:
+        parent_str = (
+            parent_token.token if isinstance(parent_token, CapToken) else parent_token
+        )
+        spec_dict = (
+            narrower_spec.to_dict()
+            if isinstance(narrower_spec, CapabilitySpec)
+            else narrower_spec
+        )
+        resp = self._call(
+            {
+                "op": "attenuate",
+                "parent_token": parent_str,
+                "spec": spec_dict,
+            }
+        )
+        tok = resp["token"]
+        return CapToken(
+            token=tok["token"],
+            token_id=tok["token_id"],
+            parent_id=tok["parent_id"],
+            spec=CapabilitySpec.from_dict(tok["spec"]),
+            issued_at_ms=tok["issued_at_ms"],
+            expires_at_ms=tok["expires_at_ms"],
+        )
+
+    def revoke(self, token_id: str) -> list[str]:
+        resp = self._call({"op": "revoke", "token_id": token_id})
+        return list(resp["revoked"])
+
+    def remaining(self, token_id: str) -> dict[str, Any]:
+        resp = self._call({"op": "remaining", "token_id": token_id})
+        return dict(resp["remaining"])
+
+    def __enter__(self) -> CapClient:
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        return None
