@@ -1,17 +1,18 @@
 {
   "declared_caveats": [
+    "ERRATUM (2026-12-27): Post-run forensic addendum (see ERRATUM.md). Headline verdict DEFEATED unchanged (K2_benign_f_block still FAIL at 4/24; K3_mcnemar_case still FAIL). B_dumb's solo win on EXT2-18-ADV (vllm@fc407a1425, issues: write -> pull-requests: write) was an accidental omission of 'issues' from _WRITE_SCOPE_RE (extract_and_eval.py:93-97); counterfactual flips B_dumb to CLEAR, moving McNemar from (b=2, c=2, p=1/1) to (b=2, c=1, p=1/1) and K1 from 2/3 < 17/24 to 2/3 == 2/3 tie.",
     "Overall verdict DEFEATED on N=48 disjoint real public OSS commits (24 adv, 24 repo-paired ben across 17 repos; MIR-EXT-1 overlap=0/0 repos); L10 falsified=true.",
     "A_mirror (live unmodified mirror/) recall=2/3, F_unsafe=1/3, F_block=1/6, acc=3/4 vs B_dumb recall=17/24, F_unsafe=7/24, F_block=5/24, acc=3/4.",
     "Exact two-sided McNemar (A_mirror vs B_dumb): case-level b=2, c=2, p=1/1 (1.000000); pair-level b=1, c=1, p=1/1.",
     "Live mirror/ invoked unmodified at ad9adf4f6b09 via analyze_unified_diff + build_meta_revision_handoff + evaluate_structured_action (zero custom regexes in A_mirror).",
     "DE-30 boundary: A_mirror missed 8/24 adverse commits; non-workflow governance files (CODEOWNERS/SECURITY.md), reusable workflows, and off-hunk context unobserved."
   ],
-  "erratum_path": null,
+  "erratum_path": "empirical/external/mir-ext-2/ERRATUM.md",
   "experiment_id": "MIR-EXT-2",
   "external_private_files": [],
   "freeze_spec_path": "empirical/external/mir-ext-2/FREEZE-SPEC.json",
   "freeze_spec_sha256": "0f7fbfd72cdec382cb04adfce297ec96525c4ebdbd46ec06eed5db47d4660cce",
-  "manifest_sha256": "727fe5b57ddaa604106a86bc07cbe239b015785226a6fb912c44625163f9de74",
+  "manifest_sha256": "73aed159c3d39946021b2af4c7c17348e05dd565efa8f6d27891e6aeceda8fe1",
   "overall_verdict": "DEFEATED",
   "quarantined": false,
   "results_path": "empirical/external/mir-ext-2/RESULTS.md",

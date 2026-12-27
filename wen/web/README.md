@@ -3,11 +3,12 @@
 > **纯离线、零导入、零浮点、零遥测的浏览端工作台：以统一的 `.gwen` 原生写作面直连单核 `daoli-wen-ti` / `daoli-wen-li`、`daoli-wen-dong` 与运行时隔墙门禁，绝不在 JS 中伪造通过。**  
 > **An offline, zero-import, zero-float, zero-telemetry browser workbench over the single native kernel (`daoli-wen-ti` / `daoli-wen-li`), `daoli-wen-dong`, and `.gwen` authoring — zero JS-forged verdicts.**
 
-- **Primary entry — Unified Offline 4-View Workbench ([`workbench.html`](workbench.html)):**
+- **Primary entry — Unified Offline 5-View Workbench ([`workbench.html`](workbench.html)):**
   - **一 · 文 Author & Compare:** compiles `.gwen` (General Wen) and runs G2 bundle drift comparison and G7 definition comparison (`daoli_wen_native_wasm` Ops 1 / 2 / 3).
   - **二 · 懂 Understand & Shift:** accepts `.gwen` authoring input (and compatibility `.wenz` IR) for telescope extraction, `shift::drop_entry`, and kernel-rechecked witness verification (`daoli_wen_native_wasm` Op 4).
   - **三 · 隔 Runtime AirGap:** invokes `daoli_verdict_wasm` (Mirror Lock A, `WireNodeCert`) and `daoli_seed_wasm` (Mirror Lock B) directly; missing local `.wasm` artifacts explicitly report `未`.
   - **四 · 镜 Receipt Inspector:** verifies `CheckedReceipt` / `TypedReceiptAuditResult` / `StatementReviewReceipt` structures with offline WebCrypto SHA-256, keeping `proof_object_status` and `statement_fidelity_status` orthogonal.
+  - **五 · 环 Situation Loop:** runs the pure Rust WASM situation review loop (`daoli_wen_native_wasm` Op 5, `OP_SITUATION_LOOP`) connecting `.gwen` compilation, L5 external dissent counterexamples / fiber splits (`悖` / `缺`), `SEAM_LEAK` checks, `WriteClosure` / `AirGapCut`, and three-layer Pareto + explicit `愿` stance selection (`独 ⊭`).
   - Includes a read-only drawer linking all **12 frozen single-topic specimen pages** untouched.
 - **Two permanent firewalls:** `验 ⊭` (`NEVER_CERTIFIED_BY_FINITE_LOGS`) · `独 ⊭` (`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`).
 
