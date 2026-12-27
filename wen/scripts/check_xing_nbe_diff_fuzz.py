@@ -9,7 +9,7 @@ Features:
    covering four high-risk divergence surfaces:
    - `pi_eta`: type-directed Pi-eta (Lam vs Neu, matching & mismatched domains, nested Pi, beta-redexes)
    - `level_imax`: imax-RHS split-param boundaries (k = 1, 4, 11, 12, 13 vs maxSplitParams = 12),
-     plus algebraic identities (max u v = max v u, imax u 0 = 0, imax 0 u = 0, succ monotonicity)
+     plus algebraic identities (max u v = max v u, imax u 0 = 0, imax 0 u = u, succ monotonicity)
    - `let_opacity_fix`: Let/zeta reduction, Hidden opacity, Posited opacity, Fix-under-YUN vs Fix-under-LI
    - `beta_iota_negative`: beta + iota reduction on Nat / Bool / Eq and negative ill-typed adversarial terms
 2. Live Lean 4 execution mode (default): runs a generated temp script via

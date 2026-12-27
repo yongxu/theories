@@ -33,8 +33,8 @@
   - `daoli_verified_verdict.wasm`：`4,329 B`，零导入、`#[]` 精化证明；`89/89` 三方逐位一致，`98/98` 探针，`71/71` 内核对拍。
   - `daoli_verified_gov_exec.wasm`：`5,965 B`，零导入、零浮点、`#[]` 精化证明；`38/38` 场景 / `272/272` 步覆盖全部 `21` 个 `GovAction` 构造子、`14/14` 闭锁探针，在 Lean `GovExec`、Lean-WASM、Rust `daoli-wen-m0` 与 Python `mirror` 四方逐位一致。
 - **`nanoda-v3` 独立内核复核**（以 [`strict_module_receipts.json`](../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 实时 `summary` 字段为准）：
-  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `405` 个 `.lean` 文件（`252` strict `#[]`、`7` Init 3-ax、`122` Mathlib 3-ax、`14` 隔离区 strict `#[]`），标有 `279` 个 `nanoda-v3` 标记。
-  - `strict_module_receipts.json` 当前统计（共 `283` 条：`279 VERIFIED` 且当前有效、`4 IMPORT_ONLY`、`0` 未覆盖）：`spine_modules = 94`（`90 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 252`（`249 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）。
+  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `412` 个 `.lean` 文件（`258` strict `#[]`、`7` Init 3-ax、`123` Mathlib 3-ax、`14` 隔离区 strict `#[]`），标有 `280` 个 `nanoda-v3` 标记。
+  - `strict_module_receipts.json` 当前统计（共 `289` 条：`285 VERIFIED`、`4 IMPORT_ONLY`；`generate_receipts.py --check` 报 `280 VERIFIED` 且当前有效、`6` 条待重签未覆盖）：`spine_modules = 84`（`80 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 258`（`255 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）。
   - **覆盖范围说明**：Wave 1–2 新增的 4 个 `#[]` 模块（`CoupledAuditCut`、`GuardOverturnLoop`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`）均已刷新为 `VERIFIED` 且当前有效；Wave 3 两个 `Dao.Alignment.Quantitative.*` 模块属 Mathlib 3-ax 定量扩展，不在 `nanoda-v3` 收据范围内。
 
 ### 1.3 确定性结构核

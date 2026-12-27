@@ -75,6 +75,7 @@ import Dao.Core.WenSemantics.SituationOperator
 import Dao.Core.WenSemantics.XingConvSound
 import Dao.Core.WenSemantics.XingDesc
 import Dao.Core.WenSemantics.XingDescCheck
+import Dao.Core.WenSemantics.XingNbeCheck
 import Dao.Core.WenSemantics.XingDescTyping
 import Dao.Core.WenSemantics.XingEnvBoundary
 import Dao.Core.WenSemantics.XingInferSound

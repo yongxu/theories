@@ -10,12 +10,12 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `411`
-- Axiom tiers: `257` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`
-- Lifecycle tiers: `85` `spine`, `303` `extension`, `14` `quarantined`, `9` `tooling`
+- Total `.lean` files under `formal/Dao/`: `412`
+- Axiom tiers: `258` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`
+- Lifecycle tiers: `84` `spine`, `305` `extension`, `14` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `7` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `279` `nanoda-v3`, `20` `bridge-pinned`
-- Declaration-level contracts (`[[declaration_contracts]]`): `23`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `280` `nanoda-v3`, `20` `bridge-pinned`
+- Declaration-level contracts (`[[declaration_contracts]]`): `30`
 
 ## Quarantined Evidence (Tier 3)
 
@@ -234,6 +234,7 @@ that the header does not name one yet.
 | [`Dao.Core.WenSemantics.XingDescTyping`](Dao/Core/WenSemantics/XingDescTyping.lean) | Declarative Typing, Typed Conversion with Function Eta, and Domain-Erased Confluence | `erConvChurchRosser`, `deqTm_to_erConv`, `dInfer_to_dHasType`, `dCheck_to_dHasType`, `dWeakening`, `dSubstPreservesTyping`, `dSubstPreservesTypingDefn`, `dInstUnivPreservesTyping`, `dCtxWf`, `dHasTypeValidType`, `dWallTaintMonotonic`, `dXingSubjectReduction`, `eqSymmTyped`, `eqTransTyped`, `eqSubstTyped`, `existsElimTyped`, `hiddenConstNotDefEqBody`, `fixInLiWallRefused`, `declOrderNeededDesc`, `emptyDescEnvTypesWf`, `falseDescEnvTypesWf`, `badDeclaredFieldLvlRejected` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.WenSemantics.XingEnvBoundary`](Dao/Core/WenSemantics/XingEnvBoundary.lean) | Why admission needs more than strict positivity | `largeElimGateNeeded`, `ctorUniverseNeeded`, `declOrderNeeded` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.WenSemantics.XingInferSound`](Dao/Core/WenSemantics/XingInferSound.lean) | When the type checker gives a term a type, does the term have it? | `uInferFuelSound` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Core.WenSemantics.XingNbeCheck`](Dao/Core/WenSemantics/XingNbeCheck.lean) | De Bruijn Level NbE Evaluator, Readback, and Bidirectional Type Checker | `denoteValShift`, `nbeEvalFuelSoundErased`, `nbeApplyFuelSoundErased`, `quoteValFuelSoundErased`, `nbeEvalQuoteSoundErased`, `nbeWhnfFuelSoundErased`, `nbeConvFuelSoundErased`, `nbeWhnfDeltaFuelSound`, `nbeEvalFuelSound`, `nbeApplyFuelSound`, `nbeEvalQuoteSound`, `nbeWhnfFuelSound`, `nbeConvFuelSound`, `nbeInferFuelSound`, `nbeCheckFuelSound` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.WenSemantics.XingUnifiedMeta`](Dao/Core/WenSemantics/XingUnifiedMeta.lean) | Unified Xing Dependent, Inductive and Local-let Metatheory | `uConvChurchRosser`, `uXingSubjectReduction` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 
 ### R1 Analysis · import lists
@@ -505,7 +506,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Runtime.VerdictAdapters`](Dao/Alignment/Runtime/VerdictAdapters.lean) | Alignment verdict adapters onto the canonical severity lattice | `alignmentHardBreachesMapToObstruct` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictKernel`](Dao/Alignment/Runtime/VerdictKernel.lean) | Specification and fixed-point soundness of the verdict kernel | `evalVerdict_grounded_implies_all_four_airgap_cuts` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictWasmCuts`](Dao/Alignment/Runtime/VerdictWasmCuts.lean) | Compiled wire-certificate and cut solver for the verdict kernel | `execAddUniqueEdgeBodyOk` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Runtime.VerdictWasmModule`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | Compiled WASM verdict module and refinement theorems | `verifiedVerdictWasm_refines_evalVerdict` | 0-ax strict `#[]` | 1× `spine_api` | spine | `nanoda-v3` |
+| [`Dao.Alignment.Runtime.VerdictWasmModule`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | Compiled WASM verdict module and refinement theorems | `verifiedVerdictWasm_refines_evalVerdict` | 0-ax strict `#[]` | 5× `spine_api` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictWasmScalars`](Dao/Alignment/Runtime/VerdictWasmScalars.lean) | Compiled scalar functions of the verdict kernel | `storeU64LEMemory` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.WasmAst`](Dao/Alignment/Runtime/WasmAst.lean) | Integer-only WebAssembly 1.0 abstract syntax | `WModule` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.WasmCodec`](Dao/Alignment/Runtime/WasmCodec.lean) | WebAssembly 1.0 binary encoder, decoder, and opcode scanner | `encodeModuleZeroFloatAndNoImports` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -517,7 +518,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Runtime.XingTmWasm`](Dao/Alignment/Runtime/XingTmWasm.lean) | Verified `Xing` Term DAG Representation and Validator in WASM | `execValidateTmDagBodyOk` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.XingTypeWasm`](Dao/Alignment/Runtime/XingTypeWasm.lean) | Verified `Xing` Type-Checking Fragment (`Sort`/`Pi`/`Var`-of-`Sort` + Universe Conversion) | `xingCheckSortEqSpecSound` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.XingWasmCore`](Dao/Alignment/Runtime/XingWasmCore.lean) | Verified Xing WASM core: epistemic wall lattice and universe level algebra | `levelLeqDagSound` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Runtime.XingWasmModule`](Dao/Alignment/Runtime/XingWasmModule.lean) | Verified `Xing` Core Checking Kernel WASM Module | `verifiedXingWasm_bytecode_endToEnd_sound` | 0-ax strict `#[]` | 1× `spine_api` | extension | `nanoda-v3` |
+| [`Dao.Alignment.Runtime.XingWasmModule`](Dao/Alignment/Runtime/XingWasmModule.lean) | Verified `Xing` Core Checking Kernel WASM Module | `verifiedXingWasm_bytecode_endToEnd_sound` | 0-ax strict `#[]` | 4× `spine_api` | extension | `nanoda-v3` |
 
 ### R3 Systemic · Theory
 
@@ -527,7 +528,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.AntiMaximizerCorridor`](Dao/Alignment/Theory/AntiMaximizerCorridor.lean) | Multi-Agent Anti-Maximizer Corridor | `unguardedMaximizerBreachesFloorIff`, `mixedPopulationCollapseExact`, `nonSovereignContainmentPreservesFloor`, `squeezeRegimeDichotomy`, `splittingWithoutLagReductionInvariance`, `discreteCoexistenceCorridorIff`, `deterrenceVsObsFreedomIff`, `scaleOrLatencyCollapsesDeterrenceCorridor` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.AsyncDecentralizedCompat`](Dao/Alignment/Theory/AsyncDecentralizedCompat.lean) | Asynchronous Decentralized Compatibility and Epoch-Fenced Local Contracts | `asyncCompatImpliesSyncDynamicRect`, `syncRectCollapsesUnderAsyncRace`, `localEpochContractRestoresAsyncCompat`, `staleEpochBreaksAsyncCompat`, `staticPartitionVsAsyncEpochContract`, `asyncCrashObstructionForCoordinatedRights` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.BrakeReview`](Dao/Alignment/Theory/BrakeReview.lean) | Formal scope boundaries of the constitutional brake model | `constitutionalBrakeBoundarySummary` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
-| [`Dao.Alignment.Theory.CoAlignment`](Dao/Alignment/Theory/CoAlignment.lean) | Shared definitions and small models for co-alignment | `constitutionalBrakePreservation` | 0-ax strict `#[]` | — | spine | `nanoda-v1`, `nanoda-v3` |
+| [`Dao.Alignment.Theory.CoAlignment`](Dao/Alignment/Theory/CoAlignment.lean) | Shared definitions and small models for co-alignment | `constitutionalBrakePreservation` | 0-ax strict `#[]` | — | extension | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.CompatBoundary`](Dao/Alignment/Theory/CompatBoundary.lean) | Links between compatibility, repair, and budgeted expansion | `persistentCompatReductions`, `voluntaryRepairRestoresCompatibility`, `uniformStoppingCompatibilityIff`, `boundarySystemOfMonistProjectionPreserves` | 0-ax strict `#[]` | — | extension | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.CompatBoundary.OnlineArrival`](Dao/Alignment/Theory/CompatBoundary/OnlineArrival.lean) | Dynamic online arrival EDF optimality and irrevocable commitment trap | `onlineDivisibleEdfClairvoyantOptimal`, `dynamicClockAdmissionIff`, `onlineIrrevocableCommitmentTrap` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget`](Dao/Alignment/Theory/CompatBoundary/OpenExpansionBudget.lean) | Budget-conserved open expansion and static-batch scarcity tragedy | `twoBearerDivisibleAdmitIff`, `scarcityIsOughtBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -632,6 +633,10 @@ that the header does not name one yet.
 | [`Dao.Alignment.Quantitative.ReflectiveAgency.dynamicThreeCutFailureSharpness`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | `#[]` | `mathlib_zero_axiom` |
 | [`Dao.Alignment.Quantitative.CoGovernance.classicalPointwiseNonemptyIffDynamicStateRect`](Dao/Alignment/Quantitative/CoGovernance.lean) | `[Classical.choice]` | `mathlib_classical_only` |
 | [`Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_roundtrip`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_floats`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_refines_evalVerdict`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_overflow_fails_closed`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_zero_imports`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_zero_floats`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_refines_govStepExec`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
@@ -639,6 +644,9 @@ that the header does not name one yet.
 | [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_floats`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_roundtrip`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_imports`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_roundtrip`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_floats`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_bytecode_endToEnd_sound`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.CoupledAuditCut.coupledTraceVerdictKeepsOut`](Dao/Alignment/Runtime/CoupledAuditCut.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.CoupledAuditCut.statefulCoupledKernel`](Dao/Alignment/Runtime/CoupledAuditCut.lean) | `#[]` | `spine_api` |

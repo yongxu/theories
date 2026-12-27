@@ -219,7 +219,8 @@ require_explicit_spine = true
 "Dao.Alignment.Theory" = "extension"
 # Q11 layered anti-capture (soft-report split, five escape hatches with walls, nightmare corner).
 "Dao.Alignment.Theory.LayeredAntiCapture" = "extension"
-"Dao.Alignment.Theory.CoAlignment" = "spine"
+# Mixed load-bearing Brake/Veto definitions + unlinked toy models (demoted from spine).
+"Dao.Alignment.Theory.CoAlignment" = "extension"
 "Dao.Alignment.Theory.BrakeReview" = "spine"
 "Dao.Alignment.Theory.TimelyObservation" = "spine"
 "Dao.Alignment.Theory.CompatCore" = "spine"
@@ -265,7 +266,7 @@ require_explicit_spine = true
 
 # Stronger declaration-level contracts (upper-bound semantics: axioms ⊆ max_axioms ∧ ¬ sorryAx).
 # Locks the 9 #[] declarations + 1 [Classical.choice] declaration inside Mathlib modules
-# plus 13 runtime/theory zero-axiom invariants (9 WASM + 4 key audit/overturn/refinement
+# plus 20 runtime/theory zero-axiom invariants (16 WASM + 4 key audit/overturn/refinement
 # theorems); all other modules under zero_axiom_prefixes are already unconditionally enforced
 # strict #[] by Dao.Test.Audit (no redundant per-declaration ceremony).
 
@@ -325,6 +326,26 @@ max_axioms = []
 kind = "spine_api"
 
 [[declaration_contracts]]
+name = "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_roundtrip"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_floats"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_refines_evalVerdict"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_overflow_fails_closed"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
 name = "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_zero_imports"
 max_axioms = []
 kind = "spine_api"
@@ -356,6 +377,21 @@ kind = "spine_api"
 
 [[declaration_contracts]]
 name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_imports"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_roundtrip"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_floats"
 max_axioms = []
 kind = "spine_api"
 
