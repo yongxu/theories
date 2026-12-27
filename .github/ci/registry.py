@@ -193,6 +193,16 @@ def group_errors(root: Path, group: dict, files: set[str]) -> list[str]:
     if lane not in LANES:
         return [f"{gid}: lane must be one of {', '.join(LANES)}"]
     errors = []
+    if "allowed_skip_reasons" in group:
+        reasons = group["allowed_skip_reasons"]
+        if group.get("kind") not in ("unittest", "discover"):
+            errors.append(
+                f"{gid}: allowed_skip_reasons is only supported for kind 'unittest' or 'discover'"
+            )
+        if not isinstance(reasons, list) or not all(isinstance(r, str) and r.strip() for r in reasons):
+            errors.append(
+                f"{gid}: allowed_skip_reasons must be a list of non-empty, non-blank strings"
+            )
     workflow = group.get("workflow", CI)
     if job := group.get("job"):
         if group.get("kind") not in KINDS:
@@ -364,13 +374,14 @@ def run_group(root: Path, group: dict) -> list[str]:
         print(f"[{'FAIL' if code or count == 0 else 'ok'}] {gid}: {label} ({int(time.monotonic() - started)} s)", flush=True)
         reasons = group.get("allowed_skip_reasons")
         if reasons is not None:
-            found_reasons = sorted(set(re.findall(r"skipped ['\"](.*)['\"]$", output, re.M)))
-            if skips > 0 and not found_reasons:
+            raw_reasons = re.findall(r"skipped ['\"](.*)['\"]$", output, re.M)
+            if skips > 0 and len(raw_reasons) < skips:
                 errors.append(
-                    f"{gid}: {label} reported {skips} skipped test(s) without parseable skip reasons"
+                    f"{gid}: {label} reported {skips} skipped test(s) but only "
+                    f"{len(raw_reasons)} had parseable skip reasons"
                 )
             errors += [f"{gid}: skipped for a reason tests.toml does not allow: {why}"
-                       for why in found_reasons
+                       for why in sorted(set(raw_reasons))
                        if not any(reason in why for reason in reasons)]
     allowed = group.get("allowed_skips", 0)
     if "allowed_skip_reasons" not in group and skipped > allowed:

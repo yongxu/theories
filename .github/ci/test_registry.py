@@ -177,14 +177,46 @@ class RegistryTest(unittest.TestCase):
             "wen/test_quick.py",
             PASSING.replace("    def", "    @unittest.skip('ok reason')\n    def"),
         )
-        # Simulate a non-verbose runner that reports `skipped=1` without `skipped '...'` lines.
+        # 1) Non-verbose runner: 1 skip, 0 parseable reasons -> fail closed.
         with mock.patch.object(
             registry,
             "commands",
             return_value=[[sys.executable, "-B", "-m", "unittest", "wen/test_quick.py"]],
         ):
             said = self.run_job()
-        self.assertIn("without parseable skip reasons", said)
+        self.assertIn("reported 1 skipped test(s) but only 0 had parseable skip reasons", said)
+
+        # 2) Mixed skips: 1 allowed string skip + 1 non-string skip (`None`, unquoted) -> fail closed.
+        mixed = (
+            "import unittest\n"
+            "class T(unittest.TestCase):\n"
+            "    @unittest.skip('ok reason')\n"
+            "    def test_allowed(self): pass\n"
+            "    @unittest.skip(None)\n"
+            "    def test_none(self): pass\n"
+        )
+        self.write("wen/test_quick.py", mixed)
+        said_mixed = self.run_job()
+        self.assertIn("reported 2 skipped test(s) but only 1 had parseable skip reasons", said_mixed)
+
+    def test_allowed_skip_reasons_static_validation(self) -> None:
+        cases = (
+            ('kind = "python"\nallowed_skip_reasons = ["ok"]\nfiles = ["wen/test_quick.py"]',
+             "only supported for kind 'unittest' or 'discover'"),
+            ('kind = "unittest"\nallowed_skip_reasons = [""]\nfiles = ["wen/test_quick.py"]',
+             "non-empty, non-blank strings"),
+            ('kind = "unittest"\nallowed_skip_reasons = ["   "]\nfiles = ["wen/test_quick.py"]',
+             "non-empty, non-blank strings"),
+            ('kind = "unittest"\nallowed_skip_reasons = "ok"\nfiles = ["wen/test_quick.py"]',
+             "non-empty, non-blank strings"),
+        )
+        for replacement, expected in cases:
+            with self.subTest(expected=expected, replacement=replacement):
+                self.write(
+                    ".github/ci/tests.toml",
+                    TESTS.replace('kind = "unittest"\nfiles = ["wen/test_quick.py"]', replacement),
+                )
+                self.assertIn(expected, self.errors())
 
     def test_unrun_needs_a_reason_and_excludes_run(self) -> None:
         self.edit(".github/ci/tests.toml", '"finished study"', '" "')
