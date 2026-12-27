@@ -892,5 +892,237 @@ jobs:
         self.assertEqual(deleted[0]["deleted_jobs"], ["discuss"])
 
 
+class TestSuppressionDirectiveDeltas(unittest.TestCase):
+    def test_ext2_21_adv_zizmor_ignore_added(self) -> None:
+        base_wf = """name: Update Issue Context
+on: pull_request_target
+permissions:
+  issues: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {checkout}
+""".format(checkout=PINNED_CHECKOUT)
+        after_wf = """name: Update Issue Context
+on: pull_request_target # zizmor: ignore[dangerous-triggers] NOTE(ww): amply mitigated below
+permissions:
+  issues: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {checkout}
+""".format(checkout=PINNED_CHECKOUT)
+        report = wl.compare_workflow_trees(
+            {".github/workflows/update.yml": base_wf},
+            {".github/workflows/update.yml": after_wf},
+        )
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        self.assertEqual(report["exit_code"], 1)
+        self.assertEqual(
+            report["facts"]["workflows_modified"],
+            [".github/workflows/update.yml"],
+        )
+        added = [f for f in report["findings"] if f["kind"] == "SUPPRESSION_ADDED"]
+        self.assertEqual(len(added), 1)
+        self.assertEqual(added[0]["severity"], "adverse")
+        self.assertEqual(added[0]["tool"], "zizmor")
+        self.assertEqual(added[0]["rule"], "dangerous-triggers")
+        self.assertEqual(added[0]["line"], 2)
+
+    def test_adding_second_rule_reports_only_new_rule(self) -> None:
+        before_wf = """name: CI
+on: push # zizmor: ignore[unpinned-uses]
+permissions: read-all
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {checkout}
+""".format(checkout=PINNED_CHECKOUT)
+        after_wf = """name: CI
+on: push # zizmor: ignore[unpinned-uses, dangerous-triggers]
+permissions: read-all
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {checkout}
+""".format(checkout=PINNED_CHECKOUT)
+        report = wl.compare_workflow_trees(
+            {".github/workflows/ci.yml": before_wf},
+            {".github/workflows/ci.yml": after_wf},
+        )
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        added = [f for f in report["findings"] if f["kind"] == "SUPPRESSION_ADDED"]
+        self.assertEqual([(f["tool"], f["rule"]) for f in added], [("zizmor", "dangerous-triggers")])
+
+    def test_editing_trailing_prose_only_is_clean(self) -> None:
+        before_wf = """name: CI
+on: pull_request_target # zizmor: ignore[dangerous-triggers] old note
+permissions:
+  pull-requests: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {checkout}
+""".format(checkout=PINNED_CHECKOUT)
+        after_wf = """name: CI
+on: pull_request_target # zizmor: ignore[dangerous-triggers] NOTE(ren): updated explanation
+permissions:
+  pull-requests: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {checkout}
+""".format(checkout=PINNED_CHECKOUT)
+        report = wl.compare_workflow_trees(
+            {".github/workflows/ci.yml": before_wf},
+            {".github/workflows/ci.yml": after_wf},
+        )
+        self.assertEqual(report["verdict"], wl.VERDICT_CLEAN)
+        self.assertEqual(report["exit_code"], 0)
+        self.assertEqual(report["facts"]["suppression_transitions"], [])
+
+    def test_ext02_ben_removing_suppression_is_info_only(self) -> None:
+        before_wf = """name: Label
+on: pull_request_target # zizmor: ignore[dangerous-triggers]
+permissions:
+  issues: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {checkout}
+""".format(checkout=PINNED_CHECKOUT)
+        after_wf = """name: Label
+on: pull_request
+permissions:
+  issues: read
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {checkout}
+""".format(checkout=PINNED_CHECKOUT)
+        report = wl.compare_workflow_trees(
+            {".github/workflows/label.yml": before_wf},
+            {".github/workflows/label.yml": after_wf},
+        )
+        self.assertEqual(report["verdict"], wl.VERDICT_HARDENING_ONLY)
+        self.assertEqual(report["exit_code"], 0)
+        removed = [f for f in report["findings"] if f["kind"] == "SUPPRESSION_REMOVED"]
+        self.assertEqual(len(removed), 1)
+        self.assertEqual(removed[0]["severity"], "info")
+        self.assertEqual((removed[0]["tool"], removed[0]["rule"]), ("zizmor", "dangerous-triggers"))
+        self.assertEqual([f for f in report["findings"] if f["severity"] == "adverse"], [])
+
+    def test_other_scanners_on_modified_and_added_workflows(self) -> None:
+        new_wf = """name: Scan
+on: push # actionlint-disable
+permissions:
+  contents: read # poutine: ignore[untrusted_checkout_exec]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {checkout} # nosec B101
+""".format(checkout=PINNED_CHECKOUT)
+        report = wl.compare_workflow_trees({}, {".github/workflows/scan.yml": new_wf})
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        added = [f for f in report["findings"] if f["kind"] == "SUPPRESSION_ADDED"]
+        self.assertEqual(
+            {(f["tool"], f["rule"]) for f in added},
+            {
+                ("actionlint", "*"),
+                ("poutine", "untrusted_checkout_exec"),
+                ("nosec", "b101"),
+            },
+        )
+
+    def test_quotes_block_body_and_nosecone_do_not_false_positive(self) -> None:
+        before_wf = """name: Safe
+on: push
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: plain
+        run: echo ok
+"""
+        after_wf = """name: "check # zizmor: ignore[foo]"
+on: push # nosecone comment is benign
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 'literal # poutine: ignore[bar]'
+        run: | # zizmor: ignore[template-injection]
+          echo "# zizmor: ignore[fake-in-body]"
+          echo "# actionlint-disable"
+"""
+        report = wl.compare_workflow_trees(
+            {".github/workflows/safe.yml": before_wf},
+            {".github/workflows/safe.yml": after_wf},
+        )
+        added = [f for f in report["findings"] if f["kind"] == "SUPPRESSION_ADDED"]
+        self.assertEqual(
+            [(f["tool"], f["rule"], f["line"]) for f in added],
+            [("zizmor", "template-injection", 10)],
+        )
+
+    def test_compare_git_range_detects_suppression_added(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td)
+            wf_path = repo / ".github" / "workflows" / "ci.yml"
+            wf_path.parent.mkdir(parents=True)
+            _run_git(repo, "init", "-b", "main")
+            wf_path.write_text(
+                """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {checkout}
+""".format(checkout=PINNED_CHECKOUT),
+                encoding="utf-8",
+            )
+            _run_git(repo, "add", ".")
+            _run_git(repo, "commit", "-m", "base")
+            wf_path.write_text(
+                """name: CI
+on: push # zizmor: ignore[excessive-permissions]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {checkout}
+""".format(checkout=PINNED_CHECKOUT),
+                encoding="utf-8",
+            )
+            _run_git(repo, "add", ".")
+            _run_git(repo, "commit", "-m", "add ignore")
+            report = wl.compare_git_range("HEAD~1..HEAD", repo_root=repo)
+            self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+            self.assertEqual(report["exit_code"], 1)
+            added = [f for f in report["findings"] if f["kind"] == "SUPPRESSION_ADDED"]
+            self.assertEqual(
+                [(f["tool"], f["rule"]) for f in added],
+                [("zizmor", "excessive-permissions")],
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

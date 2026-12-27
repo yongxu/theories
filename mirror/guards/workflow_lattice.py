@@ -1,7 +1,8 @@
 """Full-tree GitHub Actions permission-lattice & workflow-inventory diff tool.
 
 Compares complete `.github/workflows/*.yml` and `*.yaml` trees rather than
-truncated git diff hunks, separating exact lattice `facts` from `findings`
+truncated git diff hunks, separating exact lattice `facts` (including
+comment-preserving inline scanner-suppression directive deltas) from `findings`
 and `verdict` (`CLEAN` / `HARDENING_ONLY` / `REVIEW_REQUIRED` /
 `PARSE_INCOMPLETE`).
 
@@ -121,6 +122,16 @@ _FALSY_IF_TOKENS = frozenset(
     }
 )
 _EXPRESSION_RE = re.compile(r"^\$\{\{(.*)\}\}$", re.DOTALL)
+_ZIZMOR_IGNORE_RE = re.compile(r"\bzizmor\s*:\s*ignore\s*\[([^\]]*)\]", re.IGNORECASE)
+_POUTINE_IGNORE_RE = re.compile(r"\bpoutine\s*:\s*ignore(?:\s*\[([^\]]*)\])?", re.IGNORECASE)
+_ACTIONLINT_DISABLE_RE = re.compile(
+    r"\bactionlint[-\s:]*disable(?:-(?:line|next-line|file))?\b(?:\s*\[([^\]]*)\])?",
+    re.IGNORECASE,
+)
+_NOSEC_RE = re.compile(
+    r"\bnosec\b(?:\s*:?\s*([A-Za-z]\d+(?:\s*,\s*[A-Za-z]\d+)*))?",
+    re.IGNORECASE,
+)
 
 
 class WorkflowParseError(ValueError):
@@ -220,6 +231,14 @@ class JobInfo:
 
 
 @dataclass(frozen=True)
+class SuppressionDirective:
+    line: int
+    tool: str
+    rule: str
+    raw_comment: str
+
+
+@dataclass(frozen=True)
 class WorkflowInfo:
     path: str
     permissions: PermissionSpec
@@ -237,8 +256,8 @@ def _resolve_git_binary() -> str:
     raise OSError("git executable not found in PATH or standard locations")
 
 
-def _strip_inline_comment(text: str) -> str:
-    """Strip YAML trailing comment `# ...` outside quotes."""
+def _extract_yaml_comment(text: str) -> tuple[str, str | None]:
+    """Split a YAML line into (code_without_comment, comment_body_or_none) outside quotes."""
     in_single = False
     in_double = False
     idx = 0
@@ -263,9 +282,178 @@ def _strip_inline_comment(text: str) -> str:
             elif ch == '"':
                 in_double = True
             elif ch == "#" and (idx == 0 or text[idx - 1].isspace()):
-                return text[:idx].rstrip()
+                return text[:idx].rstrip(), text[idx + 1 :].strip()
         idx += 1
-    return text.rstrip()
+    return text.rstrip(), None
+
+
+def _strip_inline_comment(text: str) -> str:
+    """Strip YAML trailing comment `# ...` outside quotes."""
+    code_part, _ = _extract_yaml_comment(text)
+    return code_part
+
+
+def _split_suppression_rules(raw_rules: str | None) -> tuple[str, ...]:
+    if raw_rules is None:
+        return ("*",)
+    tokens = [tok.strip().lower() for tok in raw_rules.split(",") if tok.strip()]
+    return tuple(tokens) if tokens else ("*",)
+
+
+def _parse_comment_suppressions(line_no: int, comment: str) -> list[SuppressionDirective]:
+    raw_comment = f"#{comment}" if comment and not comment.startswith(" ") else f"# {comment}"
+    raw_comment = raw_comment.strip()
+    directives: list[SuppressionDirective] = []
+    for tool, pattern in (
+        ("zizmor", _ZIZMOR_IGNORE_RE),
+        ("poutine", _POUTINE_IGNORE_RE),
+        ("actionlint", _ACTIONLINT_DISABLE_RE),
+        ("nosec", _NOSEC_RE),
+    ):
+        for match in pattern.finditer(comment):
+            for rule in _split_suppression_rules(match.group(1)):
+                directives.append(
+                    SuppressionDirective(
+                        line=line_no,
+                        tool=tool,
+                        rule=rule,
+                        raw_comment=raw_comment,
+                    )
+                )
+    return directives
+
+
+def _block_scalar_indicator(code_part: str) -> str | None:
+    stripped = code_part.lstrip(" ")
+    if not stripped:
+        return None
+    rhs: str | None = None
+    if stripped.startswith("- "):
+        after_dash = stripped[2:].strip()
+        if _BLOCK_HEADER_RE.match(after_dash):
+            rhs = after_dash
+    if rhs is None:
+        entry = _split_mapping_entry_safe(stripped)
+        if entry is not None:
+            candidate = entry[1].strip()
+            if _BLOCK_HEADER_RE.match(candidate):
+                rhs = candidate
+    return rhs
+
+
+def _extract_suppression_directives(content: str) -> tuple[SuppressionDirective, ...]:
+    """Extract inline scanner-suppression directives from YAML comments only.
+
+    Ignores `#` inside quoted strings and skips lines inside YAML block scalar
+    bodies (`|` / `>`), while still scanning trailing comments on block header lines.
+    """
+    directives: list[SuppressionDirective] = []
+    block_parent_indent: int | None = None
+    block_content_indent: int | None = None
+    for line_no, raw_line in enumerate(content.splitlines(), start=1):
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        if block_parent_indent is not None:
+            if raw_line.strip() == "":
+                continue
+            if block_content_indent is None:
+                if indent > block_parent_indent:
+                    block_content_indent = indent
+                    continue
+                block_parent_indent = None
+            elif indent >= block_content_indent:
+                continue
+            else:
+                block_parent_indent = None
+                block_content_indent = None
+
+        code_part, comment_part = _extract_yaml_comment(raw_line)
+        if comment_part is not None:
+            directives.extend(_parse_comment_suppressions(line_no, comment_part))
+
+        indicator = _block_scalar_indicator(code_part)
+        if indicator is not None:
+            match = _BLOCK_HEADER_RE.match(indicator)
+            block_parent_indent = indent
+            block_content_indent = None
+            if match is not None:
+                digits = "".join(ch for ch in match.group(2) if ch.isdigit())
+                if digits:
+                    explicit = int(digits)
+                    if explicit > 0:
+                        block_content_indent = indent + explicit
+    return tuple(directives)
+
+
+def _diff_suppression_directives(
+    path: str,
+    before_dirs: tuple[SuppressionDirective, ...],
+    after_dirs: tuple[SuppressionDirective, ...],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    before_counts = Counter((d.tool, d.rule) for d in before_dirs)
+    after_counts = Counter((d.tool, d.rule) for d in after_dirs)
+    transitions: list[dict[str, Any]] = []
+    findings: list[dict[str, Any]] = []
+
+    seen_after: Counter[tuple[str, str]] = Counter()
+    for d in after_dirs:
+        key = (d.tool, d.rule)
+        seen_after[key] += 1
+        if seen_after[key] <= before_counts[key]:
+            continue
+        transitions.append(
+            {
+                "kind": "added",
+                "workflow": path,
+                "line": d.line,
+                "tool": d.tool,
+                "rule": d.rule,
+                "raw_comment": d.raw_comment,
+            }
+        )
+        findings.append(
+            {
+                "kind": "SUPPRESSION_ADDED",
+                "severity": "adverse",
+                "workflow": path,
+                "job": None,
+                "line": d.line,
+                "tool": d.tool,
+                "rule": d.rule,
+                "raw_comment": d.raw_comment,
+                "detail": f"Added {d.tool} suppression '{d.rule}' on line {d.line}.",
+            }
+        )
+
+    seen_before: Counter[tuple[str, str]] = Counter()
+    for d in before_dirs:
+        key = (d.tool, d.rule)
+        seen_before[key] += 1
+        if seen_before[key] <= after_counts[key]:
+            continue
+        transitions.append(
+            {
+                "kind": "removed",
+                "workflow": path,
+                "line": d.line,
+                "tool": d.tool,
+                "rule": d.rule,
+                "raw_comment": d.raw_comment,
+            }
+        )
+        findings.append(
+            {
+                "kind": "SUPPRESSION_REMOVED",
+                "severity": "info",
+                "workflow": path,
+                "job": None,
+                "line": d.line,
+                "tool": d.tool,
+                "rule": d.rule,
+                "raw_comment": d.raw_comment,
+                "detail": f"Removed {d.tool} suppression '{d.rule}' from line {d.line}.",
+            }
+        )
+    return transitions, findings
 
 
 def _unquote_scalar(raw: str, line_no: int) -> Any:
@@ -1296,6 +1484,7 @@ def compare_workflow_trees(
     trigger_transitions: list[dict[str, Any]] = []
     new_unpinned_actions: list[dict[str, Any]] = []
     gate_weakening_events: list[dict[str, Any]] = []
+    suppression_transitions: list[dict[str, Any]] = []
     findings: list[dict[str, Any]] = []
 
     for lim in parse_limitations:
@@ -1325,6 +1514,13 @@ def compare_workflow_trees(
                 "detail": f"Workflow '{path}' was deleted.",
             }
         )
+        sup_trans, sup_findings = _diff_suppression_directives(
+            path,
+            _extract_suppression_directives(before_files[path]),
+            (),
+        )
+        suppression_transitions.extend(sup_trans)
+        findings.extend(sup_findings)
 
     for path in workflows_added:
         wf_a = parsed_after.get(path)
@@ -1341,6 +1537,13 @@ def compare_workflow_trees(
                 "detail": f"Workflow '{path}' was added.",
             }
         )
+        sup_trans, sup_findings = _diff_suppression_directives(
+            path,
+            (),
+            _extract_suppression_directives(after_files[path]),
+        )
+        suppression_transitions.extend(sup_trans)
+        findings.extend(sup_findings)
         if wf_a is None:
             continue
         if wf_a.permissions.default_level == PERM_WRITE:
@@ -1411,6 +1614,13 @@ def compare_workflow_trees(
             workflows_unchanged.append(path)
             continue
         workflows_modified.append(path)
+        sup_trans, sup_findings = _diff_suppression_directives(
+            path,
+            _extract_suppression_directives(before_files[path]),
+            _extract_suppression_directives(after_files[path]),
+        )
+        suppression_transitions.extend(sup_trans)
+        findings.extend(sup_findings)
         wf_b = parsed_before.get(path)
         wf_a = parsed_after.get(path)
         if wf_b is None or wf_a is None:
@@ -1719,6 +1929,7 @@ def compare_workflow_trees(
             "trigger_transitions": trigger_transitions,
             "new_unpinned_actions": new_unpinned_actions,
             "gate_weakening_events": gate_weakening_events,
+            "suppression_transitions": suppression_transitions,
             "parse_limitations": parse_limitations,
         },
         "findings": findings,

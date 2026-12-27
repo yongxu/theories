@@ -68,7 +68,7 @@ zizmor .github/workflows/
 python3 -B -O -m mirror workflow-lattice --range BASE..HEAD --json
 ```
 
-> **Gap note (`workflow_lattice.py`):** Comment-preserving inline suppression deltas (`# zizmor: ignore`, `# actionlint-disable`, `# poutine: ignore`, `# nosec`) are not yet tracked by [`mirror/guards/workflow_lattice.py`](../guards/workflow_lattice.py). Keep reading `git diff .github/workflows` alongside the JSON report for suppression-comment changes.
+> **Coverage note (`workflow_lattice.py`):** [`mirror/guards/workflow_lattice.py`](../guards/workflow_lattice.py) tracks full-tree permission-lattice deltas, unpinned actions, triggers, workflow deletions, and comment-preserving inline suppression deltas (`# zizmor: ignore[...]`, `# actionlint-disable`, `# poutine: ignore[...]`, `# nosec`). Non-YAML `run:` scripts, external reusable workflows/actions, and repo/org default settings remain `DE-30` blindspots — keep reviewing `git diff .github/workflows` alongside the JSON report.
 
 `.github/CODEOWNERS`:
 
