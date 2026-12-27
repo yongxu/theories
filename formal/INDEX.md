@@ -14,8 +14,8 @@
 - Axiom tiers: `258` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`
 - Lifecycle tiers: `84` `spine`, `305` `extension`, `14` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `7` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `280` `nanoda-v3`, `20` `bridge-pinned`
-- Declaration-level contracts (`[[declaration_contracts]]`): `30`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `279` `nanoda-v3`, `20` `bridge-pinned`
+- Declaration-level contracts (`[[declaration_contracts]]`): `45`
 
 ## Quarantined Evidence (Tier 3)
 
@@ -496,12 +496,12 @@ that the header does not name one yet.
 | [`Dao.Alignment.Runtime.AuditGuard`](Dao/Alignment/Runtime/AuditGuard.lean) | Verified runtime guard refinement and binary certificate bridge | `checkDynamicTraceCutSound` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.BitArithmetic`](Dao/Alignment/Runtime/BitArithmetic.lean) | Shared pure bitwise and modular arithmetic on natural numbers | `bitAnd64NeZeroIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.CoupledAuditCut`](Dao/Alignment/Runtime/CoupledAuditCut.lean) | Coupled Runtime Audit & Dynamic Non-Root `policySpawn` Cut Gate | `coupledTraceVerdictKeepsOut`, `statefulCoupledKernel` | 0-ax strict `#[]` | 2× `spine_api` | extension | `nanoda-v3` |
-| [`Dao.Alignment.Runtime.DcertWasmParser`](Dao/Alignment/Runtime/DcertWasmParser.lean) | Verified WebAssembly binary parser for canonical DCERT v1 certificates | `dcertParserWasm_refines_parseDcertSpec` | 0-ax strict `#[]` | 4× `spine_api` | spine | `nanoda-v3` |
+| [`Dao.Alignment.Runtime.DcertWasmParser`](Dao/Alignment/Runtime/DcertWasmParser.lean) | Verified WebAssembly binary parser for canonical DCERT v1 certificates | `dcertParserWasm_refines_parseDcertSpec` | 0-ax strict `#[]` | 8× `spine_api` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.ExtractorRefinement`](Dao/Alignment/Runtime/ExtractorRefinement.lean) | Extractor refinement and what extraction can miss | `conservativeRequestRefinement` | 0-ax strict `#[]` | 1× `spine_api` | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.GatedRuntime`](Dao/Alignment/Runtime/GatedRuntime.lean) | 后继审计放行的过程 | `fullBranchGatedKernel` | 0-ax strict `#[]` | — | extension | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Alignment.Runtime.GovExecRefinement`](Dao/Alignment/Runtime/GovExecRefinement.lean) | Governance Executor Multi-Step, Audit-Gated, and Dual-WASM Refinement | `govRunExecIffTrace`, `govRunExecPreservesInvariants`, `auditedGovStepExecIffFullBranchGated`, `auditedGovRunExecJointSafety`, `verdictGatedGovStepExec_conservativeMono`, `wasmAuditedGovStepRefinement`, `wasmGovTraceRefinesGovRunExec`, `auditGateBlocksUnsafeGovStep`, `unfaithfulObservationWall`, `boundedAbiCapacityOverflowWall`, `finitePrefixAndValueBoundaries` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.GovExecWasmCore`](Dao/Alignment/Runtime/GovExecWasmCore.lean) | WASM linear-memory ABI and helper functions for governance | `execConfirmEligibleOk` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Runtime.GovExecWasmModule`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | Verified WASM governance stepper module | `verifiedGovExecWasm_refines_govStepExec` | 0-ax strict `#[]` | 3× `spine_api` | spine | `nanoda-v3` |
+| [`Dao.Alignment.Runtime.GovExecWasmModule`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | Verified WASM governance stepper module | `verifiedGovExecWasm_refines_govStepExec` | 0-ax strict `#[]` | 8× `spine_api` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.ReflectiveCertChecker`](Dao/Alignment/Runtime/ReflectiveCertChecker.lean) | Reflective Certificate DAG Checker and Overflow Boundaries | `checkCertDag_iff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictAdapters`](Dao/Alignment/Runtime/VerdictAdapters.lean) | Alignment verdict adapters onto the canonical severity lattice | `alignmentHardBreachesMapToObstruct` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictKernel`](Dao/Alignment/Runtime/VerdictKernel.lean) | Specification and fixed-point soundness of the verdict kernel | `evalVerdict_grounded_implies_all_four_airgap_cuts` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
@@ -518,7 +518,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Runtime.XingTmWasm`](Dao/Alignment/Runtime/XingTmWasm.lean) | Verified `Xing` Term DAG Representation and Validator in WASM | `execValidateTmDagBodyOk` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.XingTypeWasm`](Dao/Alignment/Runtime/XingTypeWasm.lean) | Verified `Xing` Type-Checking Fragment (`Sort`/`Pi`/`Var`-of-`Sort` + Universe Conversion) | `xingCheckSortEqSpecSound` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.XingWasmCore`](Dao/Alignment/Runtime/XingWasmCore.lean) | Verified Xing WASM core: epistemic wall lattice and universe level algebra | `levelLeqDagSound` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Runtime.XingWasmModule`](Dao/Alignment/Runtime/XingWasmModule.lean) | Verified `Xing` Core Checking Kernel WASM Module | `verifiedXingWasm_bytecode_endToEnd_sound` | 0-ax strict `#[]` | 4× `spine_api` | extension | `nanoda-v3` |
+| [`Dao.Alignment.Runtime.XingWasmModule`](Dao/Alignment/Runtime/XingWasmModule.lean) | Verified `Xing` Core Checking Kernel WASM Module | `verifiedXingWasm_bytecode_endToEnd_sound` | 0-ax strict `#[]` | 10× `spine_api` | extension | `nanoda-v3-stale` |
 
 ### R3 Systemic · Theory
 
@@ -639,15 +639,30 @@ that the header does not name one yet.
 | [`Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_overflow_fails_closed`](Dao/Alignment/Runtime/VerdictWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_zero_imports`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_zero_floats`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_roundtrip`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_overflow_fails_closed`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_actionOverflow_fails_closed`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_refines_govStepExec`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_clockPumpingImmunity`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_humanSovereigntyBoundary`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_imports`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_floats`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_roundtrip`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_bounds_overflow_fails_closed`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_truncated_fails_closed`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_bad_magic_fails_closed`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_reject_fails_closed`](Dao/Alignment/Runtime/DcertWasmParser.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_imports`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_roundtrip`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_floats`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_bytecode_endToEnd_sound`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_validateLevelDag_bounds_fails_closed`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_validateTmDag_bounds_fails_closed`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_xingCheckPropType_bounds_fails_closed`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_xingCheckPropType_malformed_fails_closed`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_xingCheckSortEq_bounds_fails_closed`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
+| [`Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_xingCheckSortEq_malformed_fails_closed`](Dao/Alignment/Runtime/XingWasmModule.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.CoupledAuditCut.coupledTraceVerdictKeepsOut`](Dao/Alignment/Runtime/CoupledAuditCut.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Runtime.CoupledAuditCut.statefulCoupledKernel`](Dao/Alignment/Runtime/CoupledAuditCut.lean) | `#[]` | `spine_api` |
 | [`Dao.Alignment.Theory.GuardOverturnLoop.overturnUpdatesGuardPreservingFloorAndCut`](Dao/Alignment/Theory/GuardOverturnLoop.lean) | `#[]` | `spine_api` |

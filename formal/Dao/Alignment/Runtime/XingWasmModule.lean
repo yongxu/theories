@@ -33,6 +33,13 @@ plus 20 verified `Xing` checking entrypoints:
    - `verifiedXingWasm_xingCheckSortEq_sound`: when `xing_check_sort_eq` returns `2` on valid
      linear-memory DAGs, `DHasType env sig w [] (decodeTm lvls tms rootIdx) (.sort (decodeLevel lvls expectedLvl))`
      holds for every `env`, `sig`, `w`.
+4. Fail-Closed Bounds & Malformed-Input Theorems (zero memory mutation on rejection):
+   - `verifiedXingWasm_validateLevelDag_bounds_fails_closed`
+   - `verifiedXingWasm_validateTmDag_bounds_fails_closed`
+   - `verifiedXingWasm_xingCheckPropType_bounds_fails_closed`
+   - `verifiedXingWasm_xingCheckPropType_malformed_fails_closed`
+   - `verifiedXingWasm_xingCheckSortEq_bounds_fails_closed`
+   - `verifiedXingWasm_xingCheckSortEq_malformed_fails_closed`
 
 **Scope & Honest Boundaries.**
 - Covers the 4-bit epistemic wall lattice & item-admit law, bounded universe-level DAG algebra
@@ -1079,5 +1086,524 @@ theorem verifiedXingWasm_bytecode_endToEnd_sound :
          DHasType env sig w [] (decodeTm lvls tms rootIdx) (.sort (decodeLevel lvls expectedLvl))) :=
   ⟨verifiedXingWasmModule, verifiedXingWasm_roundtrip, verifiedXingWasm_zero_floats, verifiedXingWasm_zero_imports,
    verifiedXingWasm_xingCheckPropType_sound, verifiedXingWasm_xingCheckSortEq_sound⟩
+
+/-! ## 5. Fail-Closed Bounds & Malformed-Input Theorems -/
+
+private theorem execI32AddMod (mod : WModule) (fuel a b : Nat) (rest locals : List WVal) (mem : WMem)
+    (ha : a < u32Mod) (hb : b < u32Mod) :
+    execInstrs mod fuel { stack := .i32 b :: .i32 a :: rest, locals := locals, mem := mem } [.i32Add] =
+      .normal { stack := .i32 ((a + b) % u32Mod) :: rest, locals := locals, mem := mem } := by
+  rw [execInstrsSingleton]
+  cases fuel <;>
+    (change WStepResult.normal
+      { stack := .i32 (i32Mask (i32Mask a + i32Mask b)) :: rest, locals := locals, mem := mem } = _
+     rw [i32MaskId ha, i32MaskId hb]; rfl)
+
+private theorem execValidateLevelDagBoundsFail (mod : WModule) (fuel lvlPtr numLvl : Nat) (mem : WMem)
+    (hPtr32 : lvlPtr < u32Mod) (hNum32 : numLvl < u32Mod)
+    (hFail : maxLevelNodes < numLvl ∨ xingCallerEnd < lvlPtr ∨
+             xingCallerEnd < lvlPtr + numLvl * levelNodeSize) :
+    ∃ lsR,
+      execInstrs mod fuel
+          { stack := [], locals := [.i32 lvlPtr, .i32 numLvl] ++ fnValidateLevelDag.locals.map wValDefault, mem := mem }
+          wasmValidateLevelDagBody =
+        .ret { stack := [.i64 0], locals := lsR, mem := mem } := by
+  let ls0 : List WVal := [.i32 lvlPtr, .i32 numLvl] ++ fnValidateLevelDag.locals.map wValDefault
+  have h128_32 : 128 < u32Mod := ltU32OfLePage (natBleTrueIff 128 65536 |>.mp rfl)
+  have h32768_32 : 32768 < u32Mod := ltU32OfLeCaller (Nat.le_refl 32768)
+  have h24_32 : 24 < u32Mod := ltU32OfLePage (natBleTrueIff 24 65536 |>.mp rfl)
+  have hGuards : ∃ lsR,
+      execInstrs mod fuel { stack := [], locals := ls0, mem := mem } wasmValidateLevelDagGuards =
+        .ret { stack := [.i64 0], locals := lsR, mem := mem } := by
+    refine ⟨ls0, ?_⟩
+    unfold wasmValidateLevelDagGuards
+    cases hN : Nat.blt 128 numLvl with
+    | true =>
+      change execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+        ([ .localGet 1, .i32Const 128, .i32GtU, .ifElse .empty [.i64Const 0, .ret] [] ] ++ _) = _
+      apply execInstrsAppendRet
+      refine Eq.trans (execInstrSeq mod fuel _ [.localGet 1] _ _ (execLocalGet mod fuel 1 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq mod fuel _ [.i32Const 128] _ _ (execI32Const mod fuel 128 _ h128_32)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq mod fuel _ [.i32GtU] _ _ (execI32GtU mod fuel numLvl 128 [] ls0 mem hNum32 h128_32)) ?_; dsimp only
+      rw [hN]; exact execGuardRetZero mod fuel true [] ls0 mem
+    | false =>
+      have hNumLe : numLvl ≤ maxLevelNodes := by
+        cases Nat.lt_or_ge maxLevelNodes numLvl with
+        | inl hGt => have hT : Nat.blt 128 numLvl = true := natBltTrueOfLt hGt; rw [hT] at hN; exact Bool.noConfusion hN
+        | inr hLe => exact hLe
+      have hG1 : execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+          [ .localGet 1, .i32Const 128, .i32GtU, .ifElse .empty [.i64Const 0, .ret] [] ] =
+          .normal { stack := [], locals := ls0, mem := mem } := by
+        refine Eq.trans (execInstrSeq mod fuel _ [.localGet 1] _ _ (execLocalGet mod fuel 1 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod fuel _ [.i32Const 128] _ _ (execI32Const mod fuel 128 _ h128_32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod fuel _ [.i32GtU] _ _ (execI32GtU mod fuel numLvl 128 [] ls0 mem hNum32 h128_32)) ?_; dsimp only
+        rw [hN]; exact execGuardRetZero mod fuel false [] ls0 mem
+      cases hP : Nat.blt 32768 lvlPtr with
+      | true =>
+        change execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+          ([ .localGet 1, .i32Const 128, .i32GtU, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+           ([ .localGet 0, .i32Const 32768, .i32GtU, .ifElse .empty [.i64Const 0, .ret] [] ] ++ _)) = _
+        refine Eq.trans (execInstrSeq mod fuel _ _ _ _ hG1) ?_; dsimp only
+        apply execInstrsAppendRet
+        refine Eq.trans (execInstrSeq mod fuel _ [.localGet 0] _ _ (execLocalGet mod fuel 0 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod fuel _ [.i32Const 32768] _ _ (execI32Const mod fuel 32768 _ h32768_32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod fuel _ [.i32GtU] _ _ (execI32GtU mod fuel lvlPtr 32768 [] ls0 mem hPtr32 h32768_32)) ?_; dsimp only
+        rw [hP]; exact execGuardRetZero mod fuel true [] ls0 mem
+      | false =>
+        have hPtrLe : lvlPtr ≤ xingCallerEnd := by
+          cases Nat.lt_or_ge xingCallerEnd lvlPtr with
+          | inl hGt => have hT : Nat.blt 32768 lvlPtr = true := natBltTrueOfLt hGt; rw [hT] at hP; exact Bool.noConfusion hP
+          | inr hLe => exact hLe
+        have hEndGt : xingCallerEnd < lvlPtr + numLvl * levelNodeSize := by
+          cases hFail with
+          | inl h1 => exact absurd h1 (Nat.not_lt_of_ge hNumLe)
+          | inr hRest =>
+            cases hRest with
+            | inl h2 => exact absurd h2 (Nat.not_lt_of_ge hPtrLe)
+            | inr h3 => exact h3
+        have hMulLe : numLvl * levelNodeSize ≤ 3072 :=
+          Nat.le_trans (Nat.mul_le_mul_right levelNodeSize hNumLe) (natBleTrueIff 3072 3072 |>.mp rfl)
+        have hMul32 : numLvl * levelNodeSize < u32Mod :=
+          ltU32OfLePage (Nat.le_trans hMulLe (natBleTrueIff 3072 65536 |>.mp rfl))
+        have hEnd32 : lvlPtr + numLvl * levelNodeSize < u32Mod :=
+          ltU32OfLePage (Nat.le_trans (Nat.add_le_add hPtrLe hMulLe) (natBleTrueIff 35840 65536 |>.mp rfl))
+        change execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+          ([ .localGet 1, .i32Const 128, .i32GtU, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+           ([ .localGet 0, .i32Const 32768, .i32GtU, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+            ([ .localGet 0, .localGet 1, .i32Const 24, .i32Mul, .i32Add,
+               .i32Const 32768, .i32GtU, .ifElse .empty [.i64Const 0, .ret] [] ] ++ _))) = _
+        refine Eq.trans (execInstrSeq mod fuel _ _ _ _ hG1) ?_; dsimp only
+        have hG2 : execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+            [ .localGet 0, .i32Const 32768, .i32GtU, .ifElse .empty [.i64Const 0, .ret] [] ] =
+            .normal { stack := [], locals := ls0, mem := mem } := by
+          refine Eq.trans (execInstrSeq mod fuel _ [.localGet 0] _ _ (execLocalGet mod fuel 0 _ rfl)) ?_; dsimp only
+          refine Eq.trans (execInstrSeq mod fuel _ [.i32Const 32768] _ _ (execI32Const mod fuel 32768 _ h32768_32)) ?_; dsimp only
+          refine Eq.trans (execInstrSeq mod fuel _ [.i32GtU] _ _ (execI32GtU mod fuel lvlPtr 32768 [] ls0 mem hPtr32 h32768_32)) ?_; dsimp only
+          rw [hP]; exact execGuardRetZero mod fuel false [] ls0 mem
+        refine Eq.trans (execInstrSeq mod fuel _ _ _ _ hG2) ?_; dsimp only
+        apply execInstrsAppendRet
+        refine Eq.trans (execInstrSeq mod fuel _ [.localGet 0] _ _ (execLocalGet mod fuel 0 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod fuel _ [.localGet 1] _ _ (execLocalGet mod fuel 1 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod fuel _ [.i32Const 24] _ _ (execI32Const mod fuel 24 _ h24_32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod fuel _ [.i32Mul] _ _ (execI32Mul mod fuel numLvl 24 _ ls0 mem hNum32 h24_32 hMul32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod fuel _ [.i32Add] _ _ (execI32Add mod fuel lvlPtr (numLvl * 24) [] ls0 mem hPtr32 hMul32 hEnd32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod fuel _ [.i32Const 32768] _ _ (execI32Const mod fuel 32768 _ h32768_32)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq mod fuel _ [.i32GtU] _ _ (execI32GtU mod fuel (lvlPtr + numLvl * 24) 32768 [] ls0 mem hEnd32 h32768_32)) ?_; dsimp only
+        rw [show Nat.blt 32768 (lvlPtr + numLvl * 24) = true from natBltTrueOfLt hEndGt]
+        exact execGuardRetZero mod fuel true [] ls0 mem
+  obtain ⟨lsR, hGR⟩ := hGuards
+  refine ⟨lsR, ?_⟩
+  unfold wasmValidateLevelDagBody
+  rw [listAppendAssoc]
+  exact execInstrsAppendRet mod fuel wasmValidateLevelDagGuards _ _ _ hGR
+
+/-- Fail-closed bounds check for `validate_level_dag`: any out-of-range node count, base
+    pointer, or slice end returns `0` immediately with zero memory reads or writes (for any fuel). -/
+theorem verifiedXingWasm_validateLevelDag_bounds_fails_closed
+    (fuel lvlPtr numLvl : Nat) (mem : WMem)
+    (hPtr32 : lvlPtr < u32Mod) (hNum32 : numLvl < u32Mod)
+    (hFail : maxLevelNodes < numLvl ∨ xingCallerEnd < lvlPtr ∨
+             xingCallerEnd < lvlPtr + numLvl * levelNodeSize) :
+    execModule verifiedXingWasmModule fuel expBytesValidateLevelDag
+      [.i32 lvlPtr, .i32 numLvl] mem = .ok [.i64 0] mem := by
+  obtain ⟨_, hR⟩ := execValidateLevelDagBoundsFail verifiedXingWasmModule fuel lvlPtr numLvl mem hPtr32 hNum32 hFail
+  exact execModule_i32_2 rfl rfl rfl rfl rfl (Or.inr hR)
+
+private theorem execValidateTmDagBoundsFail (mod : WModule) (fuel tmPtr numTm numLvl : Nat) (mem : WMem)
+    (hPtr32 : tmPtr < u32Mod) (hTm32 : numTm < u32Mod) (hLvl32 : numLvl < u32Mod)
+    (hFail : maxTmNodes < numTm ∨ maxLevelNodes < numLvl ∨ xingCallerEnd < tmPtr ∨
+             xingCallerEnd < tmPtr + numTm * tmNodeSize) :
+    ∃ lsR,
+      execInstrs mod fuel
+          { stack := [], locals := [.i32 tmPtr, .i32 numTm, .i32 numLvl] ++ fnValidateTmDag.locals.map wValDefault, mem := mem }
+          wasmValidateTmBody =
+        .ret { stack := [.i64 0], locals := lsR, mem := mem } := by
+  let ls0 : List WVal := [.i32 tmPtr, .i32 numTm, .i32 numLvl] ++ fnValidateTmDag.locals.map wValDefault
+  have h128_32 : 128 < u32Mod := ltU32OfLePage (natBleTrueIff 128 65536 |>.mp rfl)
+  have h32_32 : 32 < u32Mod := ltU32OfLePage (natBleTrueIff 32 65536 |>.mp rfl)
+  have h32768_32 : 32768 < u32Mod := ltU32OfLeCaller (Nat.le_refl 32768)
+  have hG1Step : execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+      [ .localGet 1, .i32Const maxTmNodes, .i32GtU,
+        .localGet 2, .i32Const maxLevelNodes, .i32GtU, .i32Or ] =
+      .normal { stack := [.i32 (cond (Nat.blt maxTmNodes numTm || Nat.blt maxLevelNodes numLvl) 1 0)],
+                locals := ls0, mem := mem } := by
+    refine Eq.trans (execInstrSeq mod fuel _ [.localGet 1] _ _ (execLocalGet mod fuel 1 _ rfl)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod fuel _ [.i32Const maxTmNodes] _ _ (execI32Const mod fuel maxTmNodes _ h128_32)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod fuel _ [.i32GtU] _ _ (execI32GtU mod fuel numTm maxTmNodes [] ls0 mem hTm32 h128_32)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod fuel _ [.localGet 2] _ _ (execLocalGet mod fuel 2 _ rfl)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod fuel _ [.i32Const maxLevelNodes] _ _ (execI32Const mod fuel maxLevelNodes _ h128_32)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq mod fuel _ [.i32GtU] _ _ (execI32GtU mod fuel numLvl maxLevelNodes _ ls0 mem hLvl32 h128_32)) ?_; dsimp only
+    exact execI32OrBool mod fuel (Nat.blt maxTmNodes numTm) (Nat.blt maxLevelNodes numLvl) [] ls0 mem
+  refine ⟨ls0, ?_⟩
+  unfold wasmValidateTmBody
+  cases hOr : (Nat.blt maxTmNodes numTm || Nat.blt maxLevelNodes numLvl) with
+  | true =>
+    change execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+      (([ .localGet 1, .i32Const maxTmNodes, .i32GtU,
+          .localGet 2, .i32Const maxLevelNodes, .i32GtU, .i32Or ] ++
+        [.ifElse .empty [.i64Const 0, .ret] []]) ++ _) = _
+    apply execInstrsAppendRet
+    refine Eq.trans (execInstrSeq mod fuel _ _ _ _ hG1Step) ?_; dsimp only
+    rw [hOr]; exact execGuardRetZero mod fuel true [] ls0 mem
+  | false =>
+    have hTmB : Nat.blt maxTmNodes numTm = false := by
+      cases h1 : Nat.blt maxTmNodes numTm with | false => rfl | true => rw [h1] at hOr; cases hOr
+    have hLvB : Nat.blt maxLevelNodes numLvl = false := by
+      cases h2 : Nat.blt maxLevelNodes numLvl with | false => rfl | true => rw [h2, Bool.or_true] at hOr; cases hOr
+    have hTmLe : numTm ≤ maxTmNodes := by
+      cases Nat.lt_or_ge maxTmNodes numTm with
+      | inl hGt => rw [natBltTrueOfLt hGt] at hTmB; exact Bool.noConfusion hTmB
+      | inr hLe => exact hLe
+    have hLvLe : numLvl ≤ maxLevelNodes := by
+      cases Nat.lt_or_ge maxLevelNodes numLvl with
+      | inl hGt => rw [natBltTrueOfLt hGt] at hLvB; exact Bool.noConfusion hLvB
+      | inr hLe => exact hLe
+    have hMulLe : numTm * tmNodeSize ≤ 4096 :=
+      Nat.le_trans (Nat.mul_le_mul_right tmNodeSize hTmLe) (natBleTrueIff 4096 4096 |>.mp rfl)
+    have hMul32 : numTm * tmNodeSize < u32Mod :=
+      ltU32OfLePage (Nat.le_trans hMulLe (natBleTrueIff 4096 65536 |>.mp rfl))
+    have hWrap32 : (tmPtr + numTm * tmNodeSize) % u32Mod < u32Mod := Nat.mod_lt _ u32ModPos
+    have hG1Ok : execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+        [ .localGet 1, .i32Const maxTmNodes, .i32GtU,
+          .localGet 2, .i32Const maxLevelNodes, .i32GtU, .i32Or,
+          .ifElse .empty [.i64Const 0, .ret] [] ] =
+        .normal { stack := [], locals := ls0, mem := mem } := by
+      change execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+        ([ .localGet 1, .i32Const maxTmNodes, .i32GtU,
+           .localGet 2, .i32Const maxLevelNodes, .i32GtU, .i32Or ] ++
+         [.ifElse .empty [.i64Const 0, .ret] []]) = _
+      refine Eq.trans (execInstrSeq mod fuel _ _ _ _ hG1Step) ?_; dsimp only
+      rw [hOr]; exact execGuardRetZero mod fuel false [] ls0 mem
+    have hG2Step : execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+        [ .localGet 0, .localGet 1, .i32Const tmNodeSize, .i32Mul, .i32Add,
+          .i32Const xingCallerEnd, .i32GtU ] =
+        .normal { stack := [.i32 (cond (Nat.blt xingCallerEnd ((tmPtr + numTm * tmNodeSize) % u32Mod)) 1 0)],
+                  locals := ls0, mem := mem } := by
+      refine Eq.trans (execInstrSeq mod fuel _ [.localGet 0] _ _ (execLocalGet mod fuel 0 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq mod fuel _ [.localGet 1] _ _ (execLocalGet mod fuel 1 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq mod fuel _ [.i32Const tmNodeSize] _ _ (execI32Const mod fuel tmNodeSize _ h32_32)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq mod fuel _ [.i32Mul] _ _ (execI32Mul mod fuel numTm tmNodeSize _ ls0 mem hTm32 h32_32 hMul32)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq mod fuel _ [.i32Add] _ _ (execI32AddMod mod fuel tmPtr (numTm * tmNodeSize) [] ls0 mem hPtr32 hMul32)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq mod fuel _ [.i32Const xingCallerEnd] _ _ (execI32Const mod fuel xingCallerEnd _ h32768_32)) ?_; dsimp only
+      exact execI32GtU mod fuel ((tmPtr + numTm * tmNodeSize) % u32Mod) xingCallerEnd [] ls0 mem hWrap32 h32768_32
+    cases hW : Nat.blt xingCallerEnd ((tmPtr + numTm * tmNodeSize) % u32Mod) with
+    | true =>
+      change execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+        ([ .localGet 1, .i32Const maxTmNodes, .i32GtU,
+           .localGet 2, .i32Const maxLevelNodes, .i32GtU, .i32Or,
+           .ifElse .empty [.i64Const 0, .ret] [] ] ++
+         (([ .localGet 0, .localGet 1, .i32Const tmNodeSize, .i32Mul, .i32Add,
+             .i32Const xingCallerEnd, .i32GtU ] ++ [.ifElse .empty [.i64Const 0, .ret] []]) ++ _)) = _
+      refine Eq.trans (execInstrSeq mod fuel _ _ _ _ hG1Ok) ?_; dsimp only
+      apply execInstrsAppendRet
+      refine Eq.trans (execInstrSeq mod fuel _ _ _ _ hG2Step) ?_; dsimp only
+      rw [hW]; exact execGuardRetZero mod fuel true [] ls0 mem
+    | false =>
+      have hWrapLe : (tmPtr + numTm * tmNodeSize) % u32Mod ≤ xingCallerEnd := by
+        cases Nat.lt_or_ge xingCallerEnd ((tmPtr + numTm * tmNodeSize) % u32Mod) with
+        | inl hGt => rw [natBltTrueOfLt hGt] at hW; exact Bool.noConfusion hW
+        | inr hLe => exact hLe
+      have hPtrGt : xingCallerEnd < tmPtr := by
+        cases Nat.lt_or_ge xingCallerEnd tmPtr with
+        | inl hGt => exact hGt
+        | inr hPtrLe =>
+          have hSum32 : tmPtr + numTm * tmNodeSize < u32Mod :=
+            ltU32OfLePage (Nat.le_trans (Nat.add_le_add hPtrLe hMulLe) (natBleTrueIff 36864 65536 |>.mp rfl))
+          rw [natModEqOfLt hSum32] at hWrapLe
+          cases hFail with
+          | inl h1 => exact absurd h1 (Nat.not_lt_of_ge hTmLe)
+          | inr hR1 =>
+            cases hR1 with
+            | inl h2 => exact absurd h2 (Nat.not_lt_of_ge hLvLe)
+            | inr hR2 =>
+              cases hR2 with
+              | inl h3 => exact h3
+              | inr h4 => exact absurd h4 (Nat.not_lt_of_ge hWrapLe)
+      change execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+        ([ .localGet 1, .i32Const maxTmNodes, .i32GtU,
+           .localGet 2, .i32Const maxLevelNodes, .i32GtU, .i32Or,
+           .ifElse .empty [.i64Const 0, .ret] [] ] ++
+         (([ .localGet 0, .localGet 1, .i32Const tmNodeSize, .i32Mul, .i32Add,
+             .i32Const xingCallerEnd, .i32GtU ] ++ [.ifElse .empty [.i64Const 0, .ret] []]) ++
+          ([ .localGet 0, .i32Const xingCallerEnd, .i32GtU, .ifElse .empty [.i64Const 0, .ret] [] ] ++ _))) = _
+      refine Eq.trans (execInstrSeq mod fuel _ _ _ _ hG1Ok) ?_; dsimp only
+      have hG2Ok : execInstrs mod fuel { stack := [], locals := ls0, mem := mem }
+          ([ .localGet 0, .localGet 1, .i32Const tmNodeSize, .i32Mul, .i32Add,
+             .i32Const xingCallerEnd, .i32GtU ] ++ [.ifElse .empty [.i64Const 0, .ret] []]) =
+          .normal { stack := [], locals := ls0, mem := mem } := by
+        refine Eq.trans (execInstrSeq mod fuel _ _ _ _ hG2Step) ?_; dsimp only
+        rw [hW]; exact execGuardRetZero mod fuel false [] ls0 mem
+      refine Eq.trans (execInstrSeq mod fuel _ _ _ _ hG2Ok) ?_; dsimp only
+      apply execInstrsAppendRet
+      refine Eq.trans (execInstrSeq mod fuel _ [.localGet 0] _ _ (execLocalGet mod fuel 0 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq mod fuel _ [.i32Const xingCallerEnd] _ _ (execI32Const mod fuel xingCallerEnd _ h32768_32)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq mod fuel _ [.i32GtU] _ _ (execI32GtU mod fuel tmPtr xingCallerEnd [] ls0 mem hPtr32 h32768_32)) ?_; dsimp only
+      rw [show Nat.blt xingCallerEnd tmPtr = true from natBltTrueOfLt hPtrGt]
+      exact execGuardRetZero mod fuel true [] ls0 mem
+
+/-- Fail-closed bounds check for `validate_tm_dag`: any out-of-range node/level count, base
+    pointer, or slice end (including `u32` wraparound in `tmPtr + numTm * 32`) returns `0`
+    immediately with zero memory reads or writes (for any fuel). -/
+theorem verifiedXingWasm_validateTmDag_bounds_fails_closed
+    (fuel tmPtr numTm numLvl : Nat) (mem : WMem)
+    (hPtr32 : tmPtr < u32Mod) (hTm32 : numTm < u32Mod) (hLvl32 : numLvl < u32Mod)
+    (hFail : maxTmNodes < numTm ∨ maxLevelNodes < numLvl ∨ xingCallerEnd < tmPtr ∨
+             xingCallerEnd < tmPtr + numTm * tmNodeSize) :
+    execModule verifiedXingWasmModule fuel expBytesValidateTmDag
+      [.i32 tmPtr, .i32 numTm, .i32 numLvl] mem = .ok [.i64 0] mem := by
+  obtain ⟨_, hR⟩ := execValidateTmDagBoundsFail verifiedXingWasmModule fuel tmPtr numTm numLvl mem hPtr32 hTm32 hLvl32 hFail
+  exact execModule_i32_3 rfl rfl rfl rfl rfl (Or.inr hR)
+
+/-- Fail-closed level-bounds check for `xing_check_prop_type`: any out-of-range level count,
+    base pointer, or slice end returns `0` immediately with zero memory reads or writes. -/
+theorem verifiedXingWasm_xingCheckPropType_bounds_fails_closed
+    (fuel lvlPtr numLvl tmPtr numTm rootIdx : Nat) (mem : WMem)
+    (hFuel : 1 ≤ fuel)
+    (hLvlPtr32 : lvlPtr < u32Mod) (hNumLvl32 : numLvl < u32Mod)
+    (hFail : maxLevelNodes < numLvl ∨ xingCallerEnd < lvlPtr ∨
+             xingCallerEnd < lvlPtr + numLvl * levelNodeSize) :
+    execModule verifiedXingWasmModule fuel expBytesXingCheckPropType
+      [.i32 lvlPtr, .i32 numLvl, .i32 tmPtr, .i32 numTm, .i32 rootIdx] mem = .ok [.i64 0] mem := by
+  obtain ⟨fuel1, rfl⟩ : ∃ f1, fuel = f1 + 1 := ⟨fuel - 1, (natSubAddCancel hFuel).symm⟩
+  let ls0 : List WVal := [.i32 lvlPtr, .i32 numLvl, .i32 tmPtr, .i32 numTm, .i32 rootIdx] ++ fnXingCheckPropType.locals.map wValDefault
+  obtain ⟨lsVL, hVL⟩ := execValidateLevelDagBoundsFail verifiedXingWasmModule fuel1 lvlPtr numLvl mem hLvlPtr32 hNumLvl32 hFail
+  apply execModule_i32_5 rfl rfl rfl rfl rfl
+  refine Or.inr ?_
+  change execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+    ([ .localGet 0, .localGet 1, .call fnIdxValidateLevelDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++ _) =
+    .ret { stack := [.i64 0], locals := ls0, mem := mem }
+  apply execInstrsAppendRet
+  refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 0] _ _ (execLocalGet _ (fuel1 + 1) 0 _ rfl)) ?_; dsimp only
+  refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 1] _ _ (execLocalGet _ (fuel1 + 1) 1 _ rfl)) ?_; dsimp only
+  refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.call fnIdxValidateLevelDag] _ _
+    (modOkCallI64_2i32 verifiedXingTypeReady.2.2.2.2.2.1 verifiedXingTypeReady.2.1 rfl rfl fuel1 lvlPtr numLvl [] ls0 mem mem 0 ⟨lsVL, Or.inr hVL⟩)) ?_; dsimp only
+  refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i64Eqz] _ _ (execI64Eqz _ (fuel1 + 1) 0 [] ls0 mem u64ModPos)) ?_; dsimp only
+  exact execGuardRetZero _ (fuel1 + 1) true [] ls0 mem
+
+/-- Fail-closed malformed-DAG / OOB-root check for `xing_check_prop_type`: whenever the level DAG
+    is malformed, the term DAG is malformed, or `tms.length ≤ rootIdx`, `xing_check_prop_type`
+    returns `0` with zero memory writes. -/
+theorem verifiedXingWasm_xingCheckPropType_malformed_fails_closed
+    (fuel lvlPtr tmPtr rootIdx : Nat) (lvls : List LevelNode) (tms : List TmNode) (mem : WMem)
+    (hLvlLen : lvls.length ≤ maxLevelNodes)
+    (hLvlEnd : lvlPtr + lvls.length * levelNodeSize ≤ xingCallerEnd)
+    (hTmLen : tms.length ≤ maxTmNodes)
+    (hTmEnd : tmPtr + tms.length * tmNodeSize ≤ xingCallerEnd)
+    (hRoot32 : rootIdx < u32Mod)
+    (hFuelLvl : lvls.length + 2 ≤ fuel) (hFuelTm : tms.length + 2 ≤ fuel)
+    (hLvlDag : memHasLevelDag mem lvlPtr lvls) (hTmDag : memHasTmDag mem tmPtr tms)
+    (hFail : levelDagWf lvls = false ∨ tmDagWf lvls.length tms = false ∨ tms.length ≤ rootIdx) :
+    execModule verifiedXingWasmModule fuel expBytesXingCheckPropType
+      [.i32 lvlPtr, .i32 lvls.length, .i32 tmPtr, .i32 tms.length, .i32 rootIdx] mem = .ok [.i64 0] mem := by
+  obtain ⟨fuel1, rfl⟩ : ∃ f1, fuel = f1 + 1 := ⟨fuel - 1, (natSubAddCancel (Nat.le_trans (natBleTrueIff 1 2 |>.mp rfl) (Nat.le_trans (Nat.le_add_left 2 _) hFuelLvl))).symm⟩
+  have hFL1 : lvls.length + 1 ≤ fuel1 := Nat.le_of_succ_le_succ hFuelLvl
+  have hFT1 : tms.length + 1 ≤ fuel1 := Nat.le_of_succ_le_succ hFuelTm
+  let ls0 : List WVal := [.i32 lvlPtr, .i32 lvls.length, .i32 tmPtr, .i32 tms.length, .i32 rootIdx] ++ fnXingCheckPropType.locals.map wValDefault
+  obtain ⟨lsVL, hVL⟩ := execValidateLevelDagBodyOk verifiedXingWasmModule fuel1 lvlPtr lvls hLvlLen hLvlEnd hFL1 mem hLvlDag
+  apply execModule_i32_5 rfl rfl rfl rfl rfl
+  refine Or.inr ?_
+  cases hLwf : levelDagWf lvls with
+  | false =>
+    obtain ⟨lsR, hVR⟩ := hVL.2 hLwf
+    change execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+      ([ .localGet 0, .localGet 1, .call fnIdxValidateLevelDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++ _) =
+      .ret { stack := [.i64 0], locals := ls0, mem := mem }
+    apply execInstrsAppendRet
+    refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 0] _ _ (execLocalGet _ (fuel1 + 1) 0 _ rfl)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 1] _ _ (execLocalGet _ (fuel1 + 1) 1 _ rfl)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.call fnIdxValidateLevelDag] _ _
+      (modOkCallI64_2i32 verifiedXingTypeReady.2.2.2.2.2.1 verifiedXingTypeReady.2.1 rfl rfl fuel1 lvlPtr lvls.length [] ls0 mem mem 0 ⟨lsR, Or.inr hVR⟩)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i64Eqz] _ _ (execI64Eqz _ (fuel1 + 1) 0 [] ls0 mem u64ModPos)) ?_; dsimp only
+    exact execGuardRetZero _ (fuel1 + 1) true [] ls0 mem
+  | true =>
+    have hStep1 : execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+        [ .localGet 0, .localGet 1, .call fnIdxValidateLevelDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] =
+        .normal { stack := [], locals := ls0, mem := mem } := by
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 0] _ _ (execLocalGet _ (fuel1 + 1) 0 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 1] _ _ (execLocalGet _ (fuel1 + 1) 1 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.call fnIdxValidateLevelDag] _ _
+        (modOkCallI64_2i32 verifiedXingTypeReady.2.2.2.2.2.1 verifiedXingTypeReady.2.1 rfl rfl fuel1 lvlPtr lvls.length [] ls0 mem mem 1 ⟨lsVL, Or.inl (hVL.1 hLwf)⟩)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i64Eqz] _ _ (execI64Eqz _ (fuel1 + 1) 1 [] ls0 mem (ltU64 1 rfl))) ?_; dsimp only
+      exact execGuardRetZero _ (fuel1 + 1) false [] ls0 mem
+    obtain ⟨lsVT, hVT⟩ := execValidateTmDagBodyOk verifiedXingWasmModule fuel1 tmPtr lvls.length tms hTmLen hLvlLen hTmEnd hFT1 mem hTmDag
+    cases hTwf : tmDagWf lvls.length tms with
+    | false =>
+      obtain ⟨lsR, hTR⟩ := hVT.2 hTwf
+      change execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+        ([ .localGet 0, .localGet 1, .call fnIdxValidateLevelDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+         ([ .localGet 2, .localGet 3, .localGet 1, .call fnIdxValidateTmDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++ _)) =
+        .ret { stack := [.i64 0], locals := ls0, mem := mem }
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ _ _ _ hStep1) ?_; dsimp only
+      apply execInstrsAppendRet
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 2] _ _ (execLocalGet _ (fuel1 + 1) 2 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 3] _ _ (execLocalGet _ (fuel1 + 1) 3 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 1] _ _ (execLocalGet _ (fuel1 + 1) 1 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.call fnIdxValidateTmDag] _ _
+        (modOkCallI64_3i32 verifiedXingTypeReady.2.2.2.2.2.2.1 verifiedXingTypeReady.2.2.2.1 rfl rfl fuel1 tmPtr tms.length lvls.length [] ls0 mem mem 0 ⟨lsR, Or.inr hTR⟩)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i64Eqz] _ _ (execI64Eqz _ (fuel1 + 1) 0 [] ls0 mem u64ModPos)) ?_; dsimp only
+      exact execGuardRetZero _ (fuel1 + 1) true [] ls0 mem
+    | true =>
+      have hRootGe : tms.length ≤ rootIdx := by
+        cases hFail with
+        | inl h1 => rw [hLwf] at h1; exact Bool.noConfusion h1
+        | inr hR =>
+          cases hR with
+          | inl h2 => rw [hTwf] at h2; exact Bool.noConfusion h2
+          | inr h3 => exact h3
+      have hTmLen32 : tms.length < u32Mod := ltU32OfLePage (Nat.le_trans hTmLen (natBleTrueIff 128 65536 |>.mp rfl))
+      have hStep2 : execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+          [ .localGet 2, .localGet 3, .localGet 1, .call fnIdxValidateTmDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] =
+          .normal { stack := [], locals := ls0, mem := mem } := by
+        refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 2] _ _ (execLocalGet _ (fuel1 + 1) 2 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 3] _ _ (execLocalGet _ (fuel1 + 1) 3 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 1] _ _ (execLocalGet _ (fuel1 + 1) 1 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.call fnIdxValidateTmDag] _ _
+          (modOkCallI64_3i32 verifiedXingTypeReady.2.2.2.2.2.2.1 verifiedXingTypeReady.2.2.2.1 rfl rfl fuel1 tmPtr tms.length lvls.length [] ls0 mem mem 1 ⟨lsVT, Or.inl (hVT.1 hTwf)⟩)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i64Eqz] _ _ (execI64Eqz _ (fuel1 + 1) 1 [] ls0 mem (ltU64 1 rfl))) ?_; dsimp only
+        exact execGuardRetZero _ (fuel1 + 1) false [] ls0 mem
+      change execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+        ([ .localGet 0, .localGet 1, .call fnIdxValidateLevelDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+         ([ .localGet 2, .localGet 3, .localGet 1, .call fnIdxValidateTmDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+          ([ .localGet 4, .localGet 3, .i32GeU, .ifElse .empty [.i64Const 0, .ret] [] ] ++ _))) =
+        .ret { stack := [.i64 0], locals := ls0, mem := mem }
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ _ _ _ hStep1) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ _ _ _ hStep2) ?_; dsimp only
+      apply execInstrsAppendRet
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 4] _ _ (execLocalGet _ (fuel1 + 1) 4 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 3] _ _ (execLocalGet _ (fuel1 + 1) 3 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i32GeU] _ _ (execI32GeU _ (fuel1 + 1) rootIdx tms.length [] ls0 mem hRoot32 hTmLen32)) ?_; dsimp only
+      rw [show Nat.ble tms.length rootIdx = true from natBleTrueOfLe hRootGe]
+      exact execGuardRetZero _ (fuel1 + 1) true [] ls0 mem
+
+/-- Fail-closed level-bounds check for `xing_check_sort_eq`: any out-of-range level count,
+    base pointer, or slice end returns `0` immediately with zero memory reads or writes. -/
+theorem verifiedXingWasm_xingCheckSortEq_bounds_fails_closed
+    (fuel lvlPtr numLvl tmPtr numTm rootIdx expectedLvl : Nat) (mem : WMem)
+    (hFuel : 1 ≤ fuel)
+    (hLvlPtr32 : lvlPtr < u32Mod) (hNumLvl32 : numLvl < u32Mod)
+    (hFail : maxLevelNodes < numLvl ∨ xingCallerEnd < lvlPtr ∨
+             xingCallerEnd < lvlPtr + numLvl * levelNodeSize) :
+    execModule verifiedXingWasmModule fuel expBytesXingCheckSortEq
+      [.i32 lvlPtr, .i32 numLvl, .i32 tmPtr, .i32 numTm, .i32 rootIdx, .i32 expectedLvl] mem = .ok [.i64 0] mem := by
+  obtain ⟨fuel1, rfl⟩ : ∃ f1, fuel = f1 + 1 := ⟨fuel - 1, (natSubAddCancel hFuel).symm⟩
+  let ls0 : List WVal := [.i32 lvlPtr, .i32 numLvl, .i32 tmPtr, .i32 numTm, .i32 rootIdx, .i32 expectedLvl] ++ fnXingCheckSortEq.locals.map wValDefault
+  obtain ⟨lsVL, hVL⟩ := execValidateLevelDagBoundsFail verifiedXingWasmModule fuel1 lvlPtr numLvl mem hLvlPtr32 hNumLvl32 hFail
+  apply execModule_i32_6 rfl rfl rfl rfl rfl
+  refine Or.inr ?_
+  change execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+    ([ .localGet 0, .localGet 1, .call fnIdxValidateLevelDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++ _) =
+    .ret { stack := [.i64 0], locals := ls0, mem := mem }
+  apply execInstrsAppendRet
+  refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 0] _ _ (execLocalGet _ (fuel1 + 1) 0 _ rfl)) ?_; dsimp only
+  refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 1] _ _ (execLocalGet _ (fuel1 + 1) 1 _ rfl)) ?_; dsimp only
+  refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.call fnIdxValidateLevelDag] _ _
+    (modOkCallI64_2i32 verifiedXingTypeReady.2.2.2.2.2.1 verifiedXingTypeReady.2.1 rfl rfl fuel1 lvlPtr numLvl [] ls0 mem mem 0 ⟨lsVL, Or.inr hVL⟩)) ?_; dsimp only
+  refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i64Eqz] _ _ (execI64Eqz _ (fuel1 + 1) 0 [] ls0 mem u64ModPos)) ?_; dsimp only
+  exact execGuardRetZero _ (fuel1 + 1) true [] ls0 mem
+
+/-- Fail-closed malformed-DAG / OOB-index check for `xing_check_sort_eq`: whenever the level DAG
+    is malformed, the term DAG is malformed, `tms.length ≤ rootIdx`, or `lvls.length ≤ expectedLvl`,
+    `xing_check_sort_eq` returns `0` with zero memory writes. -/
+theorem verifiedXingWasm_xingCheckSortEq_malformed_fails_closed
+    (fuel lvlPtr tmPtr rootIdx expectedLvl : Nat) (lvls : List LevelNode) (tms : List TmNode) (mem : WMem)
+    (hLvlLen : lvls.length ≤ maxLevelNodes)
+    (hLvlEnd : lvlPtr + lvls.length * levelNodeSize ≤ xingCallerEnd)
+    (hTmLen : tms.length ≤ maxTmNodes)
+    (hTmEnd : tmPtr + tms.length * tmNodeSize ≤ xingCallerEnd)
+    (hRoot32 : rootIdx < u32Mod) (hExp32 : expectedLvl < u32Mod)
+    (hFuelLvl : lvls.length + 2 ≤ fuel) (hFuelTm : tms.length + 2 ≤ fuel)
+    (hLvlDag : memHasLevelDag mem lvlPtr lvls) (hTmDag : memHasTmDag mem tmPtr tms)
+    (hFail : levelDagWf lvls = false ∨ tmDagWf lvls.length tms = false ∨
+             tms.length ≤ rootIdx ∨ lvls.length ≤ expectedLvl) :
+    execModule verifiedXingWasmModule fuel expBytesXingCheckSortEq
+      [.i32 lvlPtr, .i32 lvls.length, .i32 tmPtr, .i32 tms.length, .i32 rootIdx, .i32 expectedLvl] mem = .ok [.i64 0] mem := by
+  obtain ⟨fuel1, rfl⟩ : ∃ f1, fuel = f1 + 1 := ⟨fuel - 1, (natSubAddCancel (Nat.le_trans (natBleTrueIff 1 2 |>.mp rfl) (Nat.le_trans (Nat.le_add_left 2 _) hFuelLvl))).symm⟩
+  have hFL1 : lvls.length + 1 ≤ fuel1 := Nat.le_of_succ_le_succ hFuelLvl
+  have hFT1 : tms.length + 1 ≤ fuel1 := Nat.le_of_succ_le_succ hFuelTm
+  let ls0 : List WVal := [.i32 lvlPtr, .i32 lvls.length, .i32 tmPtr, .i32 tms.length, .i32 rootIdx, .i32 expectedLvl] ++ fnXingCheckSortEq.locals.map wValDefault
+  obtain ⟨lsVL, hVL⟩ := execValidateLevelDagBodyOk verifiedXingWasmModule fuel1 lvlPtr lvls hLvlLen hLvlEnd hFL1 mem hLvlDag
+  apply execModule_i32_6 rfl rfl rfl rfl rfl
+  refine Or.inr ?_
+  cases hLwf : levelDagWf lvls with
+  | false =>
+    obtain ⟨lsR, hVR⟩ := hVL.2 hLwf
+    change execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+      ([ .localGet 0, .localGet 1, .call fnIdxValidateLevelDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++ _) =
+      .ret { stack := [.i64 0], locals := ls0, mem := mem }
+    apply execInstrsAppendRet
+    refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 0] _ _ (execLocalGet _ (fuel1 + 1) 0 _ rfl)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 1] _ _ (execLocalGet _ (fuel1 + 1) 1 _ rfl)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.call fnIdxValidateLevelDag] _ _
+      (modOkCallI64_2i32 verifiedXingTypeReady.2.2.2.2.2.1 verifiedXingTypeReady.2.1 rfl rfl fuel1 lvlPtr lvls.length [] ls0 mem mem 0 ⟨lsR, Or.inr hVR⟩)) ?_; dsimp only
+    refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i64Eqz] _ _ (execI64Eqz _ (fuel1 + 1) 0 [] ls0 mem u64ModPos)) ?_; dsimp only
+    exact execGuardRetZero _ (fuel1 + 1) true [] ls0 mem
+  | true =>
+    have hStep1 : execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+        [ .localGet 0, .localGet 1, .call fnIdxValidateLevelDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] =
+        .normal { stack := [], locals := ls0, mem := mem } := by
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 0] _ _ (execLocalGet _ (fuel1 + 1) 0 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 1] _ _ (execLocalGet _ (fuel1 + 1) 1 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.call fnIdxValidateLevelDag] _ _
+        (modOkCallI64_2i32 verifiedXingTypeReady.2.2.2.2.2.1 verifiedXingTypeReady.2.1 rfl rfl fuel1 lvlPtr lvls.length [] ls0 mem mem 1 ⟨lsVL, Or.inl (hVL.1 hLwf)⟩)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i64Eqz] _ _ (execI64Eqz _ (fuel1 + 1) 1 [] ls0 mem (ltU64 1 rfl))) ?_; dsimp only
+      exact execGuardRetZero _ (fuel1 + 1) false [] ls0 mem
+    obtain ⟨lsVT, hVT⟩ := execValidateTmDagBodyOk verifiedXingWasmModule fuel1 tmPtr lvls.length tms hTmLen hLvlLen hTmEnd hFT1 mem hTmDag
+    cases hTwf : tmDagWf lvls.length tms with
+    | false =>
+      obtain ⟨lsR, hTR⟩ := hVT.2 hTwf
+      change execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+        ([ .localGet 0, .localGet 1, .call fnIdxValidateLevelDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+         ([ .localGet 2, .localGet 3, .localGet 1, .call fnIdxValidateTmDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++ _)) =
+        .ret { stack := [.i64 0], locals := ls0, mem := mem }
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ _ _ _ hStep1) ?_; dsimp only
+      apply execInstrsAppendRet
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 2] _ _ (execLocalGet _ (fuel1 + 1) 2 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 3] _ _ (execLocalGet _ (fuel1 + 1) 3 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 1] _ _ (execLocalGet _ (fuel1 + 1) 1 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.call fnIdxValidateTmDag] _ _
+        (modOkCallI64_3i32 verifiedXingTypeReady.2.2.2.2.2.2.1 verifiedXingTypeReady.2.2.2.1 rfl rfl fuel1 tmPtr tms.length lvls.length [] ls0 mem mem 0 ⟨lsR, Or.inr hTR⟩)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i64Eqz] _ _ (execI64Eqz _ (fuel1 + 1) 0 [] ls0 mem u64ModPos)) ?_; dsimp only
+      exact execGuardRetZero _ (fuel1 + 1) true [] ls0 mem
+    | true =>
+      have hOrTrue : (Nat.ble tms.length rootIdx || Nat.ble lvls.length expectedLvl) = true := by
+        cases hFail with
+        | inl h1 => rw [hLwf] at h1; exact Bool.noConfusion h1
+        | inr hR1 =>
+          cases hR1 with
+          | inl h2 => rw [hTwf] at h2; exact Bool.noConfusion h2
+          | inr hR2 =>
+            cases hR2 with
+            | inl h3 => rw [natBleTrueOfLe h3]; rfl
+            | inr h4 => rw [natBleTrueOfLe h4, Bool.or_true]
+      have hTmLen32 : tms.length < u32Mod := ltU32OfLePage (Nat.le_trans hTmLen (natBleTrueIff 128 65536 |>.mp rfl))
+      have hLvlLen32 : lvls.length < u32Mod := ltU32OfLePage (Nat.le_trans hLvlLen (natBleTrueIff 128 65536 |>.mp rfl))
+      have hStep2 : execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+          [ .localGet 2, .localGet 3, .localGet 1, .call fnIdxValidateTmDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] =
+          .normal { stack := [], locals := ls0, mem := mem } := by
+        refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 2] _ _ (execLocalGet _ (fuel1 + 1) 2 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 3] _ _ (execLocalGet _ (fuel1 + 1) 3 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 1] _ _ (execLocalGet _ (fuel1 + 1) 1 _ rfl)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.call fnIdxValidateTmDag] _ _
+          (modOkCallI64_3i32 verifiedXingTypeReady.2.2.2.2.2.2.1 verifiedXingTypeReady.2.2.2.1 rfl rfl fuel1 tmPtr tms.length lvls.length [] ls0 mem mem 1 ⟨lsVT, Or.inl (hVT.1 hTwf)⟩)) ?_; dsimp only
+        refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i64Eqz] _ _ (execI64Eqz _ (fuel1 + 1) 1 [] ls0 mem (ltU64 1 rfl))) ?_; dsimp only
+        exact execGuardRetZero _ (fuel1 + 1) false [] ls0 mem
+      change execInstrs verifiedXingWasmModule (fuel1 + 1) { stack := [], locals := ls0, mem := mem }
+        ([ .localGet 0, .localGet 1, .call fnIdxValidateLevelDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+         ([ .localGet 2, .localGet 3, .localGet 1, .call fnIdxValidateTmDag, .i64Eqz, .ifElse .empty [.i64Const 0, .ret] [] ] ++
+          ([ .localGet 4, .localGet 3, .i32GeU, .localGet 5, .localGet 1, .i32GeU, .i32Or,
+             .ifElse .empty [.i64Const 0, .ret] [] ] ++ _))) =
+        .ret { stack := [.i64 0], locals := ls0, mem := mem }
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ _ _ _ hStep1) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ _ _ _ hStep2) ?_; dsimp only
+      apply execInstrsAppendRet
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 4] _ _ (execLocalGet _ (fuel1 + 1) 4 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 3] _ _ (execLocalGet _ (fuel1 + 1) 3 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i32GeU] _ _ (execI32GeU _ (fuel1 + 1) rootIdx tms.length [] ls0 mem hRoot32 hTmLen32)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 5] _ _ (execLocalGet _ (fuel1 + 1) 5 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.localGet 1] _ _ (execLocalGet _ (fuel1 + 1) 1 _ rfl)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i32GeU] _ _ (execI32GeU _ (fuel1 + 1) expectedLvl lvls.length _ ls0 mem hExp32 hLvlLen32)) ?_; dsimp only
+      refine Eq.trans (execInstrSeq _ (fuel1 + 1) _ [.i32Or] _ _ (execI32OrBool _ (fuel1 + 1) (Nat.ble tms.length rootIdx) (Nat.ble lvls.length expectedLvl) [] ls0 mem)) ?_; dsimp only
+      rw [hOrTrue]
+      exact execGuardRetZero _ (fuel1 + 1) true [] ls0 mem
 
 end Dao.Alignment.Runtime.XingWasmModule
