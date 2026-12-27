@@ -35,6 +35,7 @@ COPY_CHUNK_BYTES = 65_536
 _MAX_READ_CHUNKS_PER_TICK = 16
 
 VALID_NETWORK_MODES = frozenset({"deny", "allow"})
+VALID_DRIFT_MODES = frozenset({"whole", "touched"})
 VALID_ISOLATION_LEVELS = frozenset(
     {
         "seatbelt_apfs_cow",
@@ -197,6 +198,106 @@ def _normalize_rel_posix(rel_path: str) -> list[str]:
 
 def _norm_rel_key(rel_path: str) -> str:
     return "/".join(p.lower() for p in _normalize_rel_posix(rel_path))
+
+
+def _paths_overlap_case(a_key: str, b_key: str) -> bool:
+    """Return True if two normalized relative keys are equal or in an ancestor/descendant relation."""
+    if not a_key or not b_key:
+        return True
+    return (
+        a_key == b_key
+        or a_key.startswith(b_key + "/")
+        or b_key.startswith(a_key + "/")
+    )
+
+
+def _collect_symlink_resolution_keys(
+    root_real: str,
+    rel_path: str,
+    raw_target: str,
+    *,
+    max_hops: int = 32,
+) -> set[str]:
+    """Return normalized relative keys that a symlink target resolves to or traverses through.
+
+    Intermediate symlinks along the resolution walk are recorded so drift on any
+    intermediate symlink triggers a conflict. Plain intermediate directories are
+    not recorded standalone (avoiding false positives against unrelated siblings
+    inside them); the resolved target key covers ancestor-directory replacement
+    and descendant changes via ``_paths_overlap_case``.
+    """
+    keys: set[str] = set()
+    link_full = os.path.normpath(os.path.join(root_real, rel_path))
+    base = os.path.dirname(link_full)
+    pending = raw_target
+    hops = 0
+
+    def _add_if_within(path: str) -> None:
+        norm = os.path.normpath(path)
+        if not _is_within_case(norm, root_real) or _same_path_case(norm, root_real):
+            return
+        rel = os.path.relpath(norm, root_real).replace(os.sep, "/")
+        k = _norm_rel_key(rel)
+        if k and not k.startswith(".."):
+            keys.add(k)
+
+    while True:
+        target_norm = pending.replace("\\", "/")
+        if target_norm.startswith("/"):
+            cur = "/"
+        else:
+            cur = base
+        segs = [s for s in target_norm.split("/") if s and s != "."]
+
+        restarted = False
+        for idx, seg in enumerate(segs):
+            if seg == "..":
+                cur = os.path.dirname(cur)
+                continue
+            cur = os.path.join(cur, seg)
+            if _is_within_case(cur, root_real) and not _same_path_case(cur, root_real):
+                try:
+                    is_link = os.path.islink(cur)
+                except OSError:
+                    is_link = False
+                if is_link:
+                    _add_if_within(cur)
+                    if hops >= max_hops:
+                        return keys
+                    try:
+                        next_target = os.readlink(cur)
+                    except OSError:
+                        return keys
+                    hops += 1
+                    rest = segs[idx + 1 :]
+                    base = os.path.dirname(cur)
+                    if rest:
+                        sep = "" if next_target.endswith("/") else "/"
+                        pending = next_target + sep + "/".join(rest)
+                    else:
+                        pending = next_target
+                    restarted = True
+                    break
+        if not restarted:
+            _add_if_within(cur)
+            break
+
+    try:
+        resolved = os.path.realpath(link_full)
+    except OSError:
+        resolved = ""
+    if resolved:
+        _add_if_within(resolved)
+    return keys
+
+
+def _validate_drift_mode(drift_mode: str) -> str:
+    if not isinstance(drift_mode, str) or drift_mode not in VALID_DRIFT_MODES:
+        raise TxError(
+            "INVALID_POLICY",
+            f"drift_mode must be one of {sorted(VALID_DRIFT_MODES)}, got {drift_mode!r}",
+        )
+    return drift_mode
 
 
 def _validate_exclude_rel(exclude_rel: str | None) -> str | None:
@@ -1576,9 +1677,11 @@ def tx_commit(
     session_id: str,
     *,
     allow_sensitive: bool = False,
+    drift_mode: str = "whole",
     state_dir: Path | str | None = None,
 ) -> dict[str, Any]:
     """Validate and atomically apply sandbox changes back to the host workspace."""
+    _validate_drift_mode(drift_mode)
     state_dir_real, sdir, _meta_initial = _load_session_record(session_id, state_dir)
     with _session_lock(sdir):
         _state_dir_real, sdir, meta = _load_session_record(session_id, state_dir)
@@ -1595,23 +1698,66 @@ def tx_commit(
         baseline = json.loads((sdir / "baseline.json").read_text(encoding="utf-8"))
 
         host_now = _snapshot_tree(workspace_real, exclude_rel=exclude_rel)
-        if host_now != baseline:
-            drift = _diff_snapshots(baseline, host_now)
-            drifted_paths = sorted(
-                set(drift.added)
-                | set(drift.modified)
-                | set(drift.deleted)
-                | set(drift.permission_changes)
-                | set(drift.symlink_changes)
-            )
-            preview = ", ".join(drifted_paths[:5])
-            raise TxError(
-                "HOST_DRIFT_CONFLICT",
-                f"Host workspace changed since tx_begin ({len(drifted_paths)} path(s): {preview})",
-            )
-
-        sandbox_now = _snapshot_tree(sandbox_real, exclude_rel=None)
-        blast = _diff_snapshots(baseline, sandbox_now)
+        ignored_unrelated_drift: list[str] = []
+        if drift_mode == "whole":
+            if host_now != baseline:
+                drift = _diff_snapshots(baseline, host_now)
+                drifted_paths = sorted(
+                    set(drift.added)
+                    | set(drift.modified)
+                    | set(drift.deleted)
+                    | set(drift.permission_changes)
+                    | set(drift.symlink_changes)
+                )
+                preview = ", ".join(drifted_paths[:5])
+                raise TxError(
+                    "HOST_DRIFT_CONFLICT",
+                    f"Host workspace changed since tx_begin ({len(drifted_paths)} path(s): {preview})",
+                )
+            sandbox_now = _snapshot_tree(sandbox_real, exclude_rel=None)
+            blast = _diff_snapshots(baseline, sandbox_now)
+        else:
+            sandbox_now = _snapshot_tree(sandbox_real, exclude_rel=None)
+            blast = _diff_snapshots(baseline, sandbox_now)
+            if host_now != baseline:
+                drift = _diff_snapshots(baseline, host_now)
+                drifted_paths = sorted(
+                    set(drift.added)
+                    | set(drift.modified)
+                    | set(drift.deleted)
+                    | set(drift.permission_changes)
+                    | set(drift.symlink_changes)
+                )
+                sandbox_touched = sorted(
+                    set(blast.added)
+                    | set(blast.modified)
+                    | set(blast.deleted)
+                    | set(blast.permission_changes)
+                    | set(blast.symlink_changes)
+                )
+                touched_keys: set[str] = set()
+                for rel_path in sandbox_touched:
+                    touched_keys.add(_norm_rel_key(rel_path))
+                    entry = sandbox_now.get(rel_path)
+                    if entry is not None and entry["kind"] == "symlink":
+                        touched_keys.update(
+                            _collect_symlink_resolution_keys(sandbox_real, rel_path, entry["target"])
+                        )
+                        touched_keys.update(
+                            _collect_symlink_resolution_keys(workspace_real, rel_path, entry["target"])
+                        )
+                conflicting_paths: list[str] = []
+                for dp in drifted_paths:
+                    dp_key = _norm_rel_key(dp)
+                    if any(_paths_overlap_case(tk, dp_key) for tk in touched_keys):
+                        conflicting_paths.append(dp)
+                if conflicting_paths:
+                    preview = ", ".join(conflicting_paths[:5])
+                    raise TxError(
+                        "HOST_DRIFT_CONFLICT",
+                        f"Host workspace drifted on conflicting path(s) ({len(conflicting_paths)}): {preview}",
+                    )
+                ignored_unrelated_drift = drifted_paths
 
         # Never allow sandbox changes to touch a nested state_dir (or its ancestor path),
         # matching case-insensitively so APFS case aliases cannot bypass the guard.
@@ -1748,6 +1894,8 @@ def tx_commit(
                 "workspace": workspace_real,
                 "isolation_level": meta["isolation_level"],
                 "allow_sensitive": allow_sensitive,
+                "drift_mode": drift_mode,
+                "ignored_unrelated_drift": list(ignored_unrelated_drift),
                 "timestamp_ms": committed_at_ms,
                 "blast_radius": blast.to_dict(),
             },
@@ -1764,6 +1912,8 @@ def tx_commit(
             "isolation_level": meta["isolation_level"],
             "blast_radius": blast.to_dict(),
             "audit_log": os.fspath(audit_path),
+            "drift_mode": drift_mode,
+            "ignored_unrelated_drift": list(ignored_unrelated_drift),
         }
 
 
@@ -1811,11 +1961,13 @@ def tx_run(
     *,
     auto_commit: bool = False,
     allow_sensitive: bool = False,
+    drift_mode: str = "whole",
     state_dir: Path | str | None = None,
     env_extra: dict[str, str] | None = None,
     shell: bool = False,
 ) -> dict[str, Any]:
     """Run a single command transactionally and either commit or abort."""
+    _validate_drift_mode(drift_mode)
     effective_policy = SandboxPolicy() if policy is None else policy
     session = tx_begin(
         workspace,
@@ -1837,6 +1989,7 @@ def tx_run(
             commit_info = tx_commit(
                 session.session_id,
                 allow_sensitive=allow_sensitive,
+                drift_mode=drift_mode,
                 state_dir=state_dir,
             )
             session_closed = True

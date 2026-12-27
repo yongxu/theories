@@ -397,6 +397,7 @@ def _cmd_tx_commit(args: argparse.Namespace, as_json: bool) -> int:
     info = tx_commit(
         args.session,
         allow_sensitive=args.allow_sensitive,
+        drift_mode=args.drift_mode,
         state_dir=args.state_dir,
     )
     payload = {"ok": True, **info}
@@ -404,6 +405,9 @@ def _cmd_tx_commit(args: argparse.Namespace, as_json: bool) -> int:
         _emit_json(payload)
     else:
         print(f"committed {info['session_id']} -> {info['workspace']}")
+        ignored = info.get("ignored_unrelated_drift") or []
+        if ignored:
+            print(f"ignored_unrelated_drift: {len(ignored)}")
         print(f"audit_log: {info['audit_log']}")
     return EXIT_OK
 
@@ -433,6 +437,7 @@ def _cmd_tx_run(args: argparse.Namespace, cmd_parts: list[str] | None, as_json: 
         policy,
         auto_commit=args.auto_commit,
         allow_sensitive=args.allow_sensitive,
+        drift_mode=args.drift_mode,
         state_dir=args.state_dir,
         shell=args.shell,
     )
@@ -458,6 +463,24 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
     if args.token_out is not None and args.mint_spec is None:
         raise ValueError("--token-out requires --mint-spec")
 
+    executor: Any = None
+    executor_mode = args.executor
+    audit_log = args.audit_log
+    if executor_mode == "safe-local" or audit_log is not None:
+        try:
+            from .executors import build_safe_executor
+        except ImportError as exc:
+            raise ValueError(
+                "Safe executor module (agent_guard.executors) is not available in this build; "
+                "omit --executor safe-local and --audit-log, or integrate executors.py."
+            ) from exc
+        executor = build_safe_executor(
+            mode=executor_mode,
+            audit_log=audit_log,
+            live_git_push=False,
+            use_seatbelt=True,
+        )
+
     broker = CapBroker()
     minted: dict[str, Any] | None = None
     if args.mint_spec is not None:
@@ -466,7 +489,7 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
         token = broker.mint(spec)
         minted = token.to_dict()
 
-    server = CapServer(broker, args.socket, executor=None, allow_client_confirm=False)
+    server = CapServer(broker, args.socket, executor=executor, allow_client_confirm=False)
     stop_event = threading.Event()
 
     def _on_signal(_signum: int, _frame: Any) -> None:
@@ -478,18 +501,48 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
     try:
         if minted is not None and args.token_out is not None:
             _write_secret_file(Path(args.token_out), minted)
-        ready_payload: dict[str, Any] = {
-            "ok": True,
-            "event": "listening",
-            "socket": str(server.socket_path),
-            "executor": "dry_run",
-            "dry_run": True,
-            "executes_side_effects": False,
-            "note": (
-                "Dry-run mode (executor=None): invokes validate tokens and consume "
-                "uses/budget only; NO side effects are executed."
-            ),
-        }
+        if executor_mode == "safe-local":
+            ready_payload: dict[str, Any] = {
+                "ok": True,
+                "event": "listening",
+                "socket": str(server.socket_path),
+                "executor": "safe-local",
+                "dry_run": False,
+                "executes_side_effects": True,
+                "note": (
+                    "Safe-local executor enabled: validated invocations execute locally "
+                    "under executor guardrails (live_git_push=False, use_seatbelt=True)."
+                ),
+            }
+            if audit_log is not None:
+                ready_payload["audit_log"] = str(audit_log)
+            text_mode_label = (
+                "safe-local executor enabled; live_git_push=False, use_seatbelt=True"
+                + (f", audit_log={audit_log}" if audit_log is not None else "")
+            )
+        else:
+            ready_payload = {
+                "ok": True,
+                "event": "listening",
+                "socket": str(server.socket_path),
+                "executor": "dry_run",
+                "dry_run": True,
+                "executes_side_effects": False,
+                "note": (
+                    "Dry-run mode (executor=None): invokes validate tokens and consume "
+                    "uses/budget only; NO side effects are executed."
+                ),
+            }
+            if audit_log is not None:
+                ready_payload["audit_log"] = str(audit_log)
+                ready_payload["note"] = (
+                    "Dry-run mode with audit log (mode=none): invokes validate tokens, "
+                    "consume uses/budget, and append audit entries; NO side effects are executed."
+                )
+            text_mode_label = (
+                "DRY-RUN ONLY: executor=None; validates tokens and consumes budget without executing side effects"
+                + (f", audit_log={audit_log}" if audit_log is not None else "")
+            )
         if minted is not None:
             if args.token_out is not None:
                 ready_payload["token_id"] = minted["token_id"]
@@ -500,8 +553,7 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
             _emit_json(ready_payload)
         else:
             print(
-                f"listening on {server.socket_path} "
-                "(DRY-RUN ONLY: executor=None; validates tokens and consumes budget without executing side effects)",
+                f"listening on {server.socket_path} ({text_mode_label})",
                 flush=True,
             )
             if minted is not None:
@@ -677,6 +729,12 @@ def _build_parser() -> argparse.ArgumentParser:
     p_tx_commit.add_argument("--session", "--session-id", dest="session", required=True, help="Transaction session id.")
     p_tx_commit.add_argument("--state-dir", default=None, help="Directory for session state and audit logs.")
     p_tx_commit.add_argument("--allow-sensitive", action="store_true", help="Permit committing sensitive paths (e.g. .env, .git/config).")
+    p_tx_commit.add_argument(
+        "--drift-mode",
+        choices=("whole", "touched"),
+        default="whole",
+        help="Host drift conflict policy: 'whole' (default, fail-closed on any drift) or 'touched' (allow strictly disjoint host edits).",
+    )
     p_tx_commit.add_argument("--json", action="store_true", help="Emit JSON output.")
 
     p_tx_abort = tx_sub.add_parser("abort", help="Discard an open transaction session without touching the host.")
@@ -698,6 +756,12 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Commit changes automatically when true (supports --auto-commit or --auto-commit=true|false).",
     )
     p_tx_run.add_argument("--allow-sensitive", action="store_true", help="Permit committing sensitive paths.")
+    p_tx_run.add_argument(
+        "--drift-mode",
+        choices=("whole", "touched"),
+        default="whole",
+        help="Host drift conflict policy: 'whole' (default, fail-closed on any drift) or 'touched' (allow strictly disjoint host edits).",
+    )
     p_tx_run.add_argument("--no-os-sandbox", action="store_true", help="Allow unsandboxed execution if Seatbelt is unavailable.")
     p_tx_run.add_argument("--shell", action="store_true", help="Execute command via /bin/sh -c.")
     p_tx_run.add_argument("--json", action="store_true", help="Emit JSON output.")
@@ -706,10 +770,21 @@ def _build_parser() -> argparse.ArgumentParser:
     p_cap = subparsers.add_parser("cap", help="Unix-socket capability broker server and client.")
     cap_sub = p_cap.add_subparsers(dest="cap_command", required=True)
 
-    p_cap_serve = cap_sub.add_parser("serve", help="Run a local CapServer (dry-run executor; never exposes mint over socket).")
+    p_cap_serve = cap_sub.add_parser("serve", help="Run a local CapServer (dry-run by default; never exposes mint over socket).")
     p_cap_serve.add_argument("--socket", required=True, help="Unix domain socket path.")
     p_cap_serve.add_argument("--mint-spec", default=None, help="Optional CapabilitySpec JSON (or @file) to mint locally on startup.")
     p_cap_serve.add_argument("--token-out", default=None, help="Write locally minted token JSON (0600) to this file.")
+    p_cap_serve.add_argument(
+        "--executor",
+        choices=("none", "safe-local"),
+        default="none",
+        help="Executor mode: 'none' (default dry-run) or 'safe-local' (requires agent_guard.executors).",
+    )
+    p_cap_serve.add_argument(
+        "--audit-log",
+        default=None,
+        help="Optional append-only JSONL audit log path (requires agent_guard.executors).",
+    )
     p_cap_serve.add_argument("--json", action="store_true", help="Emit JSON output.")
 
     p_cap_att = cap_sub.add_parser("attenuate", help="Derive a strictly narrower child capability token.")
