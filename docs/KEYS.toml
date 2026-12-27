@@ -3,7 +3,8 @@
 schema = 1
 
 keys = [
-  { name = "loop-row",      pattern = '^L([1-9]|1[0-5])$',   home = "docs/LOOP.md",   note = "L1-L15 alignment ledger rows (R1-R4 receipts)" },
+  { name = "loop-row",      pattern = '^L([1-9]|1[0-5])$',   home = "docs/LOOP.md",   note = "Bare L1-L15 belong exclusively to docs/LOOP.md alignment ledger rows (R1-R4 receipts)" },
+  { name = "spine-layer",   pattern = '^SL[1-6]$',           home = "docs/ALIGNMENT-SPINE.zh.md", note = "Alignment spine reading layers SL1-SL6 (distinct from LOOP L1-L15)" },
   { name = "red-card",      pattern = '^DE-(?:0[1-9]|[1-9]\d+)$', home = "history/archaeology/ledgers/dead-ends-and-retractions.zh.md", note = "DE-01..DE-N; per-card status in history/archaeology/data/dead_ends.json" },
   { name = "red-line",      pattern = '^RL-(?:0[1-9]|[1-9]\d+)$', home = "docs/RED-LINES.zh.md", note = "Active operational red-line rule cards (RL-01..RL-10); sole active authority" },
   { name = "boundary",      pattern = '^B-(TCB|INPUT|ORACLE)$', home = "docs/TCB-ASSUMPTIONS.zh.md", note = "Orthogonal runtime trust-boundary keys replacing overloaded bare DE-30 labels" },
