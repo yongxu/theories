@@ -980,7 +980,7 @@ fn hidden_inductive_exposes_no_constructor() {
     assert_eq!(law_err(commit(&mut st, b.close())), LiError::HiddenInductive);
 }
 
-fn two_ctor(b: &mut B, tag: u16) -> Local {
+fn two_ctor(b: &mut B, tag: u64) -> Local {
     let (ty, s) = (b.ty(), b.selfi());
     b.ind(tag, 0, ty, &[s, s])
 }
@@ -1309,4 +1309,124 @@ fn copied_universe_arguments_are_paid_for() {
         "{r:?}"
     );
     assert_eq!(st.len(), 1);
+}
+
+#[test]
+fn acc_indexed_subsingleton_allows_large_elim_and_blocks_unindexed_non_prop() {
+    // Acc.{u} (A : Sort (u+1)) (r : A → A → Prop) : A → Prop
+    // intro (x : A) (h : ∀ (y : A), r y x → Acc r y) : Acc r x
+    let mut b = B::new();
+    let su = b.sort(Level::succ(u()));
+    let prop = b.prop();
+    let (v0, v1, v2, v3, v4, v5) = (b.v(0), b.v(1), b.v(2), b.v(3), b.v(4), b.v(5));
+    let t1 = b.pi(v1, prop);
+    let r_ty_a = b.pi(v0, t1);
+    let t2 = b.pi(v1, prop);
+    let t3 = b.pi(r_ty_a, t2);
+    let arity = b.pi(su, t3);
+    let self_i = b.selfi();
+    let t4 = b.app(v2, v0);
+    let r_y_x = b.app(t4, v1);
+    let t5 = b.app(self_i, v4);
+    let t6 = b.app(t5, v3);
+    let acc_r_y = b.app(t6, v1);
+    let t7 = b.pi(r_y_x, acc_r_y);
+    let h_ty = b.pi(v2, t7);
+    let t8 = b.app(self_i, v3);
+    let t9 = b.app(t8, v2);
+    let acc_r_x = b.app(t9, v1);
+    let t10 = b.pi(h_ty, acc_r_x);
+    let t11 = b.pi(v1, t10);
+    let t12 = b.pi(r_ty_a, t11);
+    let intro_ty = b.pi(su, t12);
+    let acc_ind = b.ind(100, 2, arity, &[intro_ty]);
+    b.out(Role::Ti, 1, arity, Body::Shown(acc_ind));
+
+    // Large elimination into Type 0 (motive level = 1, u = 0):
+    //   extract : (A : Type 0) → (r : A → A → Prop) → (x : A) → Acc.{0} A r x → A
+    // Body: `λ A r. Acc.rec.{1,0} A r motive minor`
+    let rec_t = b.irec(0, &[l1(), Level::Zero]);
+    let type0 = b.sort(l1());
+    let acc_app = |b: &mut B, a: Local, r: Local, x: Local| {
+        let ai = b.iref(0, &[Level::Zero]);
+        let f1 = b.app(ai, a);
+        let f2 = b.app(f1, r);
+        b.app(f2, x)
+    };
+    let acc_rx_m = acc_app(&mut b, v2, v1, v0);
+    let m_inner = b.lam(acc_rx_m, v3);
+    let motive = b.lam(v1, m_inner);
+    let ryx_a = b.app(v2, v0);
+    let r_y_x_m = b.app(ryx_a, v1);
+    let acc_ry_m = acc_app(&mut b, v4, v3, v1);
+    let h_inner = b.pi(r_y_x_m, acc_ry_m);
+    let h_ty_m = b.pi(v2, h_inner);
+    let ih_a = b.app(v3, v0);
+    let ih_b = b.app(ih_a, v2);
+    let ih_inner = b.pi(ih_b, v5);
+    let ih_ty_m = b.pi(v3, ih_inner);
+    let min_1 = b.lam(ih_ty_m, v2);
+    let min_2 = b.lam(h_ty_m, min_1);
+    let minor = b.lam(v1, min_2);
+    let rp_inner = b.pi(v1, prop);
+    let r_ty_param = b.pi(v0, rp_inner);
+    let acc_rx_sig = acc_app(&mut b, v2, v1, v0);
+    let sig_1 = b.pi(acc_rx_sig, v3);
+    let sig_2 = b.pi(v1, sig_1);
+    let sig_3 = b.pi(r_ty_param, sig_2);
+    let extract_sig = b.pi(type0, sig_3);
+    let rc_1 = b.app(rec_t, v1);
+    let rc_2 = b.app(rc_1, v0);
+    let rc_3 = b.app(rc_2, motive);
+    let rec_app = b.app(rc_3, minor);
+    let eb_1 = b.lam(r_ty_param, rec_app);
+    let extract_body = b.lam(type0, eb_1);
+    b.out(Role::Yong, 0, extract_sig, Body::Shown(extract_body));
+    let mut st = St::new(WenLiLaw);
+    let _ = commit(&mut st, b.close()).expect("Acc large elimination into Type 0 must be admitted");
+
+    // Bad indexed Prop with an EXTRA un-indexed non-Prop field:
+    // Bad (A : Type 0) : A → Prop | mk (x : A) (y : A) : Bad A x
+    // Must STILL reject large elimination (LevelArity expected 0, found 1)!
+    let mut b2 = B::new();
+    let type0 = b2.sort(l1());
+    let prop = b2.prop();
+    let (v0, v1, v2) = (b2.v(0), b2.v(1), b2.v(2));
+    let ba_inner = b2.pi(v0, prop);
+    let arity = b2.pi(type0, ba_inner);
+    let self_i = b2.selfi();
+    let ret_1 = b2.app(self_i, v2);
+    let ret = b2.app(ret_1, v1);
+    let mk_1 = b2.pi(v1, ret);
+    let mk_2 = b2.pi(v0, mk_1);
+    let mk_ty = b2.pi(type0, mk_2);
+    let bad_ind = b2.ind(101, 1, arity, &[mk_ty]);
+    b2.out(Role::Ti, 0, arity, Body::Shown(bad_ind));
+    let bad_rec = b2.irec(0, &[l1()]);
+    let bad_sig = b2.sort(l1());
+    b2.out(Role::Yong, 0, bad_sig, Body::Shown(bad_rec));
+    let mut st2 = St::new(WenLiLaw);
+    let err = st2.commit(Delta::Ning(b2.close()), &mut Fuel::new(200_000));
+    assert!(
+        matches!(err, Err(CommitError::Law(Rejection { error: LiError::LevelArity { expected: 0, found: 1 }, .. }))),
+        "expected unindexed non-Prop field to block large elim, got {err:?}"
+    );
+}
+
+#[test]
+fn lam_check_still_rejects_mismatched_domain_under_symmetric_eta_conv() {
+    let mut b = B::new();
+    let prop = b.prop();
+    let type0 = b.sort(l1());
+    let v0 = b.v(0);
+    // Checked against `Prop → Prop`, `λ (x : Type 0). x` must still fail TypeMismatch.
+    let sig = b.pi(prop, prop);
+    let bad_lam = b.lam(type0, v0);
+    b.out(Role::Yong, 0, sig, Body::Shown(bad_lam));
+    let mut st = St::new(WenLiLaw);
+    let err = st.commit(Delta::Ning(b.close()), &mut Fuel::new(200_000));
+    assert!(
+        matches!(err, Err(CommitError::Law(Rejection { error: LiError::TypeMismatch, .. }))),
+        "check_ must reject mismatched lambda domain, got {err:?}"
+    );
 }

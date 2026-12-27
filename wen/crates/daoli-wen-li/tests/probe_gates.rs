@@ -166,3 +166,19 @@ fn conv_closed_is_the_laws_conversion() {
         Err(LiError::Budget(_))
     ));
 }
+
+#[test]
+fn conv_closed_lam_eta_is_transitive_across_domains() {
+    let (st, logic) = store_with_logic();
+    let mut s = Scratch::new(logic);
+    let (prop, v0, not) = (s.prop, s.n(Xing::Var(0)), s.ext(NOT));
+    let type0 = s.n(Xing::Sort(daoli_wen_li::Level::one()));
+    let app = s.n(Xing::App { fun: not, arg: v0 });
+    let lam_prop = s.n(Xing::Lam { dom: prop, body: app });
+    let lam_type0 = s.n(Xing::Lam { dom: type0, body: app });
+    let (cand, at) = s.seal(&[lam_prop, not, lam_type0]);
+    let ask = |a: usize, b: usize| conv_closed(&st.view(), &cand, at[a], at[b], &mut Fuel::new(FUEL));
+    assert_eq!(ask(0, 1), Ok(true));
+    assert_eq!(ask(1, 2), Ok(true));
+    assert_eq!(ask(0, 2), Ok(true), "η conversion on Lambdas must be transitive");
+}

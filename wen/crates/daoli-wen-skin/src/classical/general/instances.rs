@@ -27,7 +27,8 @@ use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
 
-use daoli_wen_ti::Reach;
+use daoli_wen_li::level::level_is_always_zero;
+use daoli_wen_ti::{Fuel, Reach};
 
 use crate::engine::{Entry, Sem};
 
@@ -342,7 +343,7 @@ where
     }
 
     let effective_allow_defer = allow_defer && depth == 0;
-    active_goals.push(goal_tm);
+    active_goals.push(goal_tm.clone());
 
     let body_res = (|| -> Result<RecResult, InstanceError> {
         let mut checked = 0usize;
@@ -629,10 +630,16 @@ where
                             }
                         }
                         Ok(false) => {
+                            let prop_note = match sem.sort_of(&mut ctx.to_vec(), &goal_tm) {
+                                Ok(lvl) if matches!(level_is_always_zero(&lvl, &mut Fuel::new(1024)), Ok(true)) => {
+                                    "（注：该目标位于 Prop，但 WenLiLaw 无定义级证明无关性，不同证明路径须定义相等）"
+                                }
+                                _ => "",
+                            };
                             return Err(InstanceError::new(
                                 "E-GEN-INST-AMBIGUOUS",
                                 format!(
-                                    "规则 A1 拒收实例歧义：{site_label} 目标「{goal_desc}」存在多个不等价导出路径（{first_name} 与 {name_i}；全部候选：{}）；请改用 `(@ {callee_name} ...)` 显式指定",
+                                    "规则 A1 拒收实例歧义：{site_label} 目标「{goal_desc}」存在多个不等价导出路径（{first_name} 与 {name_i}；全部候选：{}）{prop_note}；请改用 `(@ {callee_name} ...)` 显式指定",
                                     names.join("、")
                                 ),
                             ));

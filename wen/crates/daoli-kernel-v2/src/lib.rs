@@ -1169,6 +1169,77 @@ mod tests {
             panic!("expected inductive");
         }
         assert_eq!(env.get(13).unwrap().level_params, 0);
+
+        // Acc (A : Type 0) (r : A → A → Prop) : A → Prop
+        // intro (x : A) (h : ∀ (y : A), r y x → Acc A r y) : Acc A r x
+        // Non-Prop field `x` occurs literally as the return index -> allows_large_elim = true!
+        let r_ty = Term::arrow(Term::Var(0), Term::arrow(Term::Var(1), Term::prop()));
+        let acc_arity = Term::pi(
+            RoleSlot::Domain,
+            Term::type0(),
+            Term::pi(
+                RoleSlot::Domain,
+                r_ty.clone(),
+                Term::arrow(Term::Var(1), Term::prop()),
+            ),
+        );
+        // Under (A, r, x, y, _ : r y x): A=Var(4), r=Var(3), y=Var(1)
+        let acc_r_y = Term::app(
+            Term::app(Term::app(Term::const_simple(20), Term::Var(4)), Term::Var(3)),
+            Term::Var(1),
+        );
+        let r_y_x = Term::app(Term::app(Term::Var(2), Term::Var(0)), Term::Var(1));
+        let h_ty = Term::pi(
+            RoleSlot::Domain,
+            Term::Var(2),
+            Term::pi(RoleSlot::Premise, r_y_x, acc_r_y),
+        );
+        // Under (A, r, x, h): A=Var(3), r=Var(2), x=Var(1)
+        let acc_r_x = Term::app(
+            Term::app(Term::app(Term::const_simple(20), Term::Var(3)), Term::Var(2)),
+            Term::Var(1),
+        );
+        let acc_intro_ty = Term::pi(
+            RoleSlot::Domain,
+            Term::type0(),
+            Term::pi(
+                RoleSlot::Domain,
+                r_ty,
+                Term::pi(
+                    RoleSlot::Domain,
+                    Term::Var(1),
+                    Term::pi(RoleSlot::Premise, h_ty, acc_r_x),
+                ),
+            ),
+        );
+        env.add_decl(
+            DeclInputV2::Inductive(InductiveInputV2 {
+                id: 20,
+                name: String::from("Acc"),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: WallTaint::pure_s1(),
+                precond: PrecondHeader::top(),
+                stratum: None,
+                num_params: 2,
+                ty: acc_arity,
+                ctors: vec![CtorInputV2 {
+                    id: 21,
+                    name: String::from("Acc.intro"),
+                    ty: acc_intro_ty,
+                }],
+                rec_id: 22,
+                rec_name: String::from("Acc.rec"),
+            }),
+            &mut budget,
+        )
+        .unwrap();
+        if let DeclKindV2::Inductive(info) = &env.get(20).unwrap().kind {
+            assert!(info.allows_large_elim, "Acc must allow large elimination");
+        } else {
+            panic!("expected Acc inductive");
+        }
+        assert_eq!(env.get(22).unwrap().level_params, 1);
     }
 
     #[test]

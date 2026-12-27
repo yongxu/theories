@@ -195,10 +195,12 @@ impl<'v> Sem<'v> {
                 let b = b.clone();
                 ct = b;
             }
-            let (mut fields, mut rec, mut props) = (0usize, Vec::new(), true);
+            let (mut fields, mut rec, mut non_prop_fields) = (0usize, Vec::new(), Vec::new());
             while let Tm::Pi(a, b) = &*ct {
                 let l = self.sort_of(&mut ctx, a)?;
-                props &= level_is_always_zero(&l, &mut fuel).map_err(|e| format!("{:?}", e))?;
+                if !level_is_always_zero(&l, &mut fuel).map_err(|e| format!("{:?}", e))? {
+                    non_prop_fields.push(fields);
+                }
                 if let Some(k) = self.recursive_field(&mut ctx, a, g)? {
                     rec.push((fields, k));
                 }
@@ -207,8 +209,14 @@ impl<'v> Sem<'v> {
                 let b = b.clone();
                 ct = b;
             }
+            let (_, ret_args) = spine(&ct);
+            let ret_indices = if ret_args.len() >= p { &ret_args[p..] } else { &[] };
+            let subsingleton_ok = non_prop_fields.iter().all(|&f_idx| {
+                let want = (fields - 1 - f_idx) as u32;
+                ret_indices.iter().any(|arg| matches!(&**arg, Tm::Var(v) if *v == want))
+            });
             ctors.push(CtorSem { fields, rec });
-            all_prop.push(props);
+            all_prop.push(subsingleton_ok);
         }
         let large = !can_prop || ctors.is_empty() || (ctors.len() == 1 && all_prop[0]);
         let ctor_tys = ind.ctor_tys.clone();

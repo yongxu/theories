@@ -442,3 +442,45 @@ fn ambiguous_level_unification_fails_closed_instead_of_skipping_candidate() {
     assert!(err.msg.contains("歧例"), "must name candidate 歧例: {}", err.msg);
     assert!(err.msg.contains("(@ 取阶"), "must suggest (@ 取阶 ...) escape hatch: {}", err.msg);
 }
+
+#[test]
+fn prop_diamond_conflict_explains_no_proof_irrelevance() {
+    let src = "\
+篇 PROPDIAM 「Prop菱形」 「PropDiamond」。
+立型 徽|Badge : 理境 | 构 徽甲|Badge.a : 徽 | 构 徽乙|Badge.b : 徽。
+典例 例甲 : 徽 := 徽甲。
+典例 例乙 : 徽 := 徽乙。
+律曰 需徽 {{h : 徽}} (p : 徽) : 徽 证 := h。
+律曰 试冲突 (p : 徽) : 徽 证 := 需徽 p。
+";
+    let mut s = GeneralSession::with_bootstrap().unwrap();
+    let err = s.compile(src).expect_err("distinct Prop proofs must fail closed");
+    assert_eq!(err.code, "E-GEN-INST-AMBIGUOUS", "unexpected: {err}");
+    assert!(
+        err.msg.contains("Prop") && err.msg.contains("证明无关性"),
+        "diagnostic should explain lack of definitional proof irrelevance: {}",
+        err.msg
+    );
+}
+
+#[test]
+fn acc_large_elim_works_end_to_end_in_gwen() {
+    let src = "\
+篇 ACCDEMO 「可达大消去」 「AccDemo」。
+引 通用记法。
+立型 可达|Acc 归 可达归|Acc.rec 设阶 u (A : Type u) (r : A → A → 理境) : A → 理境
+  | 构 可达立|Acc.intro (x : A) (h : ∀ (y : A), r y x → 可达 A r y) : 可达 A r x。
+定义 取值|extract_val (r : 数 → 数 → 理境) (n : 数) (a : 可达 数 r n) : 数 :=
+  析 a 归 (λ (k : 数) (_ : 可达 数 r k) => 数) {
+    | 可达立 (x, _h) => x
+  }。
+律曰 取值算|extract_computes (r : 数 → 数 → 理境) (n : 数)
+  (h : ∀ (y : 数), r y n → 可达 数 r y) :
+  取值 r n (可达立 数 r n h) = n
+  证 := 反。
+";
+    let mut s = GeneralSession::with_bootstrap().unwrap();
+    let b = s.compile(src).expect("Acc large elimination into Type 0 must work in .gwen");
+    assert_eq!(b.chapters[0].wall_bits, 0);
+    assert!(b.chapters[0].dual_edition_verified);
+}

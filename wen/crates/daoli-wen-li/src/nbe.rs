@@ -591,10 +591,18 @@ impl<'a, 'f> Li<'a, 'f> {
         let b = self.whnf(b)?;
         match (a, b) {
             (Val::Sort(x), Val::Sort(y)) => self.lvl_eq(&x, &y),
-            (Val::Pi(d1, c1), Val::Pi(d2, c2)) | (Val::Lam(d1, c1), Val::Lam(d2, c2)) => {
+            (Val::Pi(d1, c1), Val::Pi(d2, c2)) => {
                 if !self.conv(d, (*d1).clone(), (*d2).clone())? {
                     return Ok(false);
                 }
+                let p = self.inst(&c1, fresh(d))?;
+                let q = self.inst(&c2, fresh(d))?;
+                self.conv(d + 1, p, q)
+            }
+            (Val::Lam(_, c1), Val::Lam(_, c2)) => {
+                // Match (Lam, Neu)/(Neu, Lam) symmetry (and Lean 4's `is_def_eq`):
+                // typed `check_` still verifies binder domains against `Pi`, while
+                // `conv` itself stays transitive under η.
                 let p = self.inst(&c1, fresh(d))?;
                 let q = self.inst(&c2, fresh(d))?;
                 self.conv(d + 1, p, q)

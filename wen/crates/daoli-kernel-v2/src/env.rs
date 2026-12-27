@@ -1541,7 +1541,7 @@ impl Env {
             // Check non-param fields for universe level bound, strict positivity, and Prop subsingleton eligibility.
             let field_binders = &ctor_binders[num_params..];
             let mut rec_fields = Vec::new();
-            let mut has_non_prop_non_param_field = false;
+            let mut non_prop_fields = Vec::new();
 
             for (f_idx, (_role, f_ty)) in field_binders.iter().enumerate() {
                 let f_lvl = check_term_is_sort(&temp_env, &ctx, f_ty, budget)?;
@@ -1553,7 +1553,7 @@ impl Env {
                     });
                 }
                 if !level_is_always_zero(&f_lvl, budget)? {
-                    has_non_prop_non_param_field = true;
+                    non_prop_fields.push(f_idx);
                 }
 
                 // Strict positivity, on the literal field type (rule 3.5).
@@ -1615,6 +1615,15 @@ impl Env {
                 }
             }
             let ret_indices: Vec<Term> = ret_args[num_params..].iter().map(|&t| t.clone()).collect();
+            // Lean-4-aligned subsingleton criterion: non-Prop fields that appear
+            // literally as return index variables (e.g. `x` in `Acc.intro`) are
+            // uniquely determined by the index and permit large elimination.
+            let has_non_prop_non_param_field = non_prop_fields.iter().any(|&f_idx| {
+                let want = (num_fields - 1 - f_idx) as u32;
+                !ret_indices
+                    .iter()
+                    .any(|idx_arg| matches!(idx_arg, Term::Var(v) if *v == want))
+            });
 
             let info = CtorInfo {
                 ind_id: ind.id,

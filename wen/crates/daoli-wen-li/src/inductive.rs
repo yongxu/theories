@@ -208,13 +208,15 @@ impl<'a, 'f> Li<'a, 'f> {
             cx = cx.bind(dv);
             node = cod;
         }
-        let (mut fields, mut rec, mut all_prop) = (0usize, Vec::new(), true);
+        let (mut fields, mut rec, mut non_prop_fields) = (0usize, Vec::new(), Vec::new());
         while let Xing::Pi { dom, cod } = self.node(key.seg, node)? {
             let fl = self.sort_of(&cx, dom)?;
             if !always_prop && !level_leq(&fl, rl, self.fuel)? {
                 return Err(LiError::CtorUniverse { ctor, field: fields });
             }
-            all_prop &= level_is_always_zero(&fl, self.fuel)?;
+            if !level_is_always_zero(&fl, self.fuel)? {
+                non_prop_fields.push(fields);
+            }
             let dv = self.eval_in(&cx, dom)?;
             let pos = (ctor, fields);
             if let Some(k) = self.positivity(key, &cx, dom, &params, p + m, pos)? {
@@ -232,7 +234,27 @@ impl<'a, 'f> Li<'a, 'f> {
         if !self.literal_params(key, &args[..p], cx.depth)? {
             return Err(LiError::BadCtorReturn);
         }
-        Ok((CtorInfo { fields, rec }, all_prop))
+        // Lean-4-aligned subsingleton large elimination: a non-Prop field is
+        // harmless when it appears literally as a return index variable (e.g.
+        // `x` in `Acc.intro : (x : A) → ... → Acc r x`). Unindexed non-Prop
+        // fields (e.g. `Exists.intro`'s witness) still block large elimination.
+        let ret_indices = &args[p..];
+        let mut subsingleton_ok = true;
+        for f_idx in non_prop_fields {
+            let want = (fields - 1 - f_idx) as u32;
+            let mut determined = false;
+            for &idx_arg in ret_indices {
+                if matches!(self.node(key.seg, idx_arg)?, Xing::Var(v) if u32::from(v) == want) {
+                    determined = true;
+                    break;
+                }
+            }
+            if !determined {
+                subsingleton_ok = false;
+                break;
+            }
+        }
+        Ok((CtorInfo { fields, rec }, subsingleton_ok))
     }
 
     /// SPEC-0 rule 3.12 丁: at a self-reference, the parameter arguments are exactly the
