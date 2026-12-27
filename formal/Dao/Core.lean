@@ -4,6 +4,7 @@ import Dao.Core.Structure.ChoiceAfterExtension
 import Dao.Core.Structure.ChoiceScope
 import Dao.Core.Structure.ComingBack
 import Dao.Core.Structure.CoupledEndogenousRevision
+import Dao.Core.Structure.FalsifiabilityBoundary
 import Dao.Core.Structure.GaugeAndCompositionalAtlas
 import Dao.Core.Structure.GluingObstruction
 import Dao.Core.Structure.GoingOn
