@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `418`
-- Axiom tiers: `262` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `124` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
-- Lifecycle tiers: `84` `spine`, `310` `extension`, `14` `quarantined`, `10` `tooling`
+- Total `.lean` files under `formal/Dao/`: `419`
+- Axiom tiers: `263` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `124` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `84` `spine`, `311` `extension`, `14` `quarantined`, `10` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `7` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `289` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `290` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `45`
 
 ## Quarantined Evidence (Tier 3)
@@ -503,6 +503,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Runtime.GovExecRefinement`](Dao/Alignment/Runtime/GovExecRefinement.lean) | Governance Executor Multi-Step, Audit-Gated, and Dual-WASM Refinement | `govRunExecIffTrace`, `govRunExecPreservesInvariants`, `auditedGovStepExecIffFullBranchGated`, `auditedGovRunExecJointSafety`, `verdictGatedGovStepExec_conservativeMono`, `wasmAuditedGovStepRefinement`, `wasmGovTraceRefinesGovRunExec`, `auditGateBlocksUnsafeGovStep`, `unfaithfulObservationWall`, `boundedAbiCapacityOverflowWall`, `finitePrefixAndValueBoundaries` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.GovExecWasmCore`](Dao/Alignment/Runtime/GovExecWasmCore.lean) | WASM linear-memory ABI and helper functions for governance | `execConfirmEligibleOk` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.GovExecWasmModule`](Dao/Alignment/Runtime/GovExecWasmModule.lean) | Verified WASM governance stepper module | `verifiedGovExecWasm_refines_govStepExec` | 0-ax strict `#[]` | 8× `spine_api` | spine | `nanoda-v3` |
+| [`Dao.Alignment.Runtime.OcapBrokerKernel`](Dao/Alignment/Runtime/OcapBrokerKernel.lean) | Object-Capability Broker Kernel | `attenuate_transitive_preserves_wf`, `invoke_preserves_ancestor_budget_viability`, `revoked_ancestor_blocks_subtree_forever`, `expired_or_unconfirmed_fails_closed`, `leafOnlyDebitBreaksAncestorCapWitness` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.ReflectiveCertChecker`](Dao/Alignment/Runtime/ReflectiveCertChecker.lean) | Reflective Certificate DAG Checker and Overflow Boundaries | `checkCertDag_iff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictAdapters`](Dao/Alignment/Runtime/VerdictAdapters.lean) | Alignment verdict adapters onto the canonical severity lattice | `alignmentHardBreachesMapToObstruct` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.VerdictKernel`](Dao/Alignment/Runtime/VerdictKernel.lean) | Specification and fixed-point soundness of the verdict kernel | `evalVerdict_grounded_implies_all_four_airgap_cuts` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |

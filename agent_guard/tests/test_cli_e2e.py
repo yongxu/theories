@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from agent_guard.adversary import MockBackend, run_adversarial_verification
+from agent_guard.executors import verify_audit_log
 from agent_guard.ocap import CapBroker, CapClient, CapServer, CapabilitySpec
 
 
@@ -563,6 +564,108 @@ class TestAgentGuardCliE2E(unittest.TestCase):
         )
         self.assertEqual(inv_tok.returncode, 2)
         self.assertIn("token", json.loads(inv_tok.stdout)["error"]["message"].lower())
+
+    def test_cap_serve_safe_local_executor_and_audit_log_e2e(self) -> None:
+        sock_dir = Path(tempfile.mkdtemp(prefix="ag_safe_"))
+        proc: subprocess.Popen[str] | None = None
+        try:
+            sock_path = sock_dir / "safe.sock"
+            tok_path = sock_dir / "root_tok.json"
+            audit_path = sock_dir / "audit.jsonl"
+            root_dir = self.base / "safe_root"
+            root_dir.mkdir()
+            target_file = root_dir / "note.txt"
+            env_file = root_dir / ".env"
+
+            mint_spec = json.dumps(
+                {
+                    "effect": "fs.write",
+                    "allowed_roots": [str(root_dir)],
+                    "max_uses": 3,
+                    "ttl_seconds": 60,
+                }
+            )
+            proc = subprocess.Popen(
+                [
+                    sys.executable, "-B", "-O", "-m", "agent_guard",
+                    "cap", "serve",
+                    "--socket", str(sock_path),
+                    "--executor", "safe-local",
+                    "--audit-log", str(audit_path),
+                    "--mint-spec", mint_spec,
+                    "--token-out", str(tok_path),
+                    "--json",
+                ],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf-8",
+            )
+            assert proc.stdout is not None
+            ready_lines: list[str] = []
+            while True:
+                line = proc.stdout.readline()
+                if not line:
+                    break
+                ready_lines.append(line)
+                if line.strip() == "}":
+                    break
+            ready = json.loads("".join(ready_lines))
+            self.assertTrue(ready["ok"])
+            self.assertEqual(ready["executor"], "safe-local")
+            self.assertFalse(ready["dry_run"])
+            self.assertTrue(ready["executes_side_effects"])
+            self.assertEqual(ready["audit_log"], str(audit_path))
+
+            # Positive fs.write executed through CLI + CapServer + safe-local executor
+            inv_ok = _run_cli(
+                "cap", "invoke",
+                "--socket", str(sock_path),
+                "--token", f"@{tok_path}",
+                "--request", json.dumps({"path": str(target_file), "content": "hello safe-local\n"}),
+                "--json",
+            )
+            self.assertEqual(inv_ok.returncode, 0, msg=inv_ok.stdout + inv_ok.stderr)
+            inv_ok_data = json.loads(inv_ok.stdout)
+            self.assertTrue(inv_ok_data["ok"])
+            self.assertTrue(inv_ok_data["result"]["ok"])
+            self.assertEqual(target_file.read_text(encoding="utf-8"), "hello safe-local\n")
+
+            # Sensitive path passes broker root check but is blocked by safe-local executor
+            inv_sens = _run_cli(
+                "cap", "invoke",
+                "--socket", str(sock_path),
+                "--token", f"@{tok_path}",
+                "--request", json.dumps({"path": str(env_file), "content": "SECRET=1\n"}),
+                "--json",
+            )
+            self.assertEqual(inv_sens.returncode, 1, msg=inv_sens.stdout + inv_sens.stderr)
+            self.assertFalse(env_file.exists())
+
+            # Hash-chained audit log exists (0600), verifies cleanly, and redacts raw tokens
+            audit_check = verify_audit_log(audit_path)
+            self.assertTrue(audit_check["ok"], msg=audit_check)
+            self.assertTrue(audit_check["mode_strict_0600"])
+            self.assertEqual(audit_check["entries"], 2)
+
+            raw_token = json.loads(tok_path.read_text(encoding="utf-8"))["token"]
+            raw_audit = audit_path.read_text(encoding="utf-8")
+            self.assertNotIn(raw_token, raw_audit)
+            entries = [json.loads(line) for line in raw_audit.splitlines() if line.strip()]
+            self.assertEqual([e["record"]["status"] for e in entries], ["ok", "denied"])
+
+            # Tampering breaks hash-chain verification
+            audit_path.write_text(raw_audit.replace('"status":"ok"', '"status":"tampered"', 1), encoding="utf-8")
+            self.assertFalse(verify_audit_log(audit_path)["ok"])
+        finally:
+            if proc is not None and proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=5)
+            shutil.rmtree(sock_dir, ignore_errors=True)
 
 
 if __name__ == "__main__":

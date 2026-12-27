@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -386,16 +388,21 @@ class TestTxScopedDrift(unittest.TestCase):
 
         # cap serve --executor safe-local / --audit-log degrades cleanly with EXIT_USAGE if executors.py absent.
         sock_path = self.base / "no_exec.sock"
-        missing_exec = _run_cli(
-            "cap", "serve",
-            "--socket", str(sock_path),
-            "--executor", "safe-local",
-            "--json",
-        )
-        if missing_exec.returncode == EXIT_USAGE:
-            err = json.loads(missing_exec.stdout)
-            self.assertEqual(err["error"]["code"], "USAGE_ERROR")
-            self.assertIn("executors", err["error"]["message"])
+        buf = io.StringIO()
+        with (
+            mock.patch.dict(sys.modules, {"agent_guard.executors": None}),
+            contextlib.redirect_stdout(buf),
+        ):
+            rc = cli_main([
+                "cap", "serve",
+                "--socket", str(sock_path),
+                "--executor", "safe-local",
+                "--json",
+            ])
+        self.assertEqual(rc, EXIT_USAGE)
+        err = json.loads(buf.getvalue())
+        self.assertEqual(err["error"]["code"], "USAGE_ERROR")
+        self.assertIn("executors", err["error"]["message"])
 
         # Verify lazy import & exact signature via fake agent_guard.executors module in-process.
         called: dict[str, Any] = {}

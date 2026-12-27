@@ -117,6 +117,7 @@ import Dao.Alignment.Runtime.XingTypeWasm
 import Dao.Alignment.Runtime.XingWasmModule
 import Dao.Alignment.Runtime.ReflectiveCertChecker
 import Dao.Alignment.Runtime.CoupledAuditCut
+import Dao.Alignment.Runtime.OcapBrokerKernel
 
 -- Alignment Empirical Evidence Bridges (`0`-axiom `Init`-only, Tier 2 Extension)
 import Dao.Alignment.Evidence.TR2SplitBridge

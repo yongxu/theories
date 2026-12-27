@@ -1,6 +1,6 @@
 # `agent_guard`
 
-> **Status:** Operational Phase 2 preview (local Python 3.11+ / macOS engineering utility). **Not** validated in an `external-world` alignment trial (zero external-world `PASS` yet). CLI `cap serve` runs in dry-run mode (`executor=None`).
+> **Status:** Operational Phase 2 preview (local Python 3.11+ / macOS engineering utility). **Not** validated in an `external-world` alignment trial (zero external-world `PASS` yet). CLI `cap serve` defaults to dry-run mode (`--executor none`); opt in to guarded local execution via `--executor safe-local` and hash-chained auditing via `--audit-log <path>`.
 
 A lightweight, zero-dependency Python 3.11+ safety base for running local AI coding and ops agents.
 
@@ -40,7 +40,10 @@ python3 -B -O -m agent_guard tx diff --session "$SESSION" --json
 python3 -B -O -m agent_guard tx commit --session "$SESSION"   # or: tx abort --session "$SESSION"
 ```
 
-Useful flags: `--state-dir <dir>`, `--network deny|allow`, `--timeout-ms <int>`, `--allow-sensitive`, `--no-os-sandbox`, `--shell`, `--json`.
+Useful flags: `--state-dir <dir>`, `--network deny|allow`, `--timeout-ms <int>`, `--drift-mode whole|touched` (default `whole`), `--allow-sensitive`, `--no-os-sandbox`, `--shell`, `--json`.
+
+- **`--drift-mode whole` (default):** rejects commit with `HOST_DRIFT_CONFLICT` on any concurrent host modification.
+- **`--drift-mode touched`:** allows commit only when host drift is strictly disjoint from sandbox-touched paths (checking exact paths, parent/descendant paths, APFS case-folded collisions, and symlink resolution paths); unrelated host edits are preserved and reported via `ignored_unrelated_drift`.
 
 ### Capability broker (`cap`)
 
@@ -49,10 +52,19 @@ Start a local Unix-socket server (secret stays in memory; `mint` is never expose
 ```sh
 python3 -B -O -m agent_guard cap serve \
   --socket /tmp/ag_cap.sock \
+  --executor safe-local \
+  --audit-log /tmp/ag_audit.jsonl \
   --mint-spec '{"effect":"fs.write","allowed_roots":["/tmp/demo"],"max_uses":3,"ttl_seconds":300}' \
   --token-out /tmp/ag_root_token.json \
   --json
 ```
+
+`cap serve` accepts `--executor none|safe-local` (default `none`) and optional `--audit-log <path>`. Backed by `agent_guard/executors.py`:
+
+- **`fs.write`:** atomic temp-file + `os.replace` via `dir_fd` / `O_NOFOLLOW` / `O_DIRECTORY`, NFC + casefold APFS sensitive-path blocking, and exact integer byte cap.
+- **`shell.exec`:** strict `argv` list (`shell=False`), sanitized environment (blocks `GIT_CONFIG_*`, loader, and `HOME`/`TMPDIR`/`XDG_CONFIG_HOME` smuggling), exact integer timeout/capture cap, and optional Seatbelt wrapping.
+- **`git.push`:** blocks `--force`, `-f`, `--force-with-lease`, `--force-if-includes`, `+`/deletion refspecs, and defaults to `dry_run=True` unless `live=True`.
+- **`AuditLedger` / `verify_audit_log(path)`:** append-only `0600` (`O_NONBLOCK`) SHA-256 hash-chained canonical JSONL log with secret redaction and tamper detection.
 
 From an untrusted client process holding only the socket path and signed token:
 
@@ -115,7 +127,8 @@ python3 -B -O -m agent_guard verify \
 ## Honest limits
 
 - **Platform:** OS-level sandboxing relies on macOS Seatbelt (`/usr/bin/sandbox-exec`) and APFS copy-on-write (`cp -c`). On non-macOS hosts, Seatbelt is unavailable and calls fail closed unless `--no-os-sandbox` is explicitly set.
-- **Local `cap serve` executor:** The CLI `cap serve` command runs in dry-run enforcement mode (`executor=None`) so it never performs implicit filesystem, git, HTTP, or shell side effects. Wire concrete side-effect executors in Python via `CapServer(broker, socket_path, executor=...)`.
+- **Local `cap serve` executor:** The CLI `cap serve` command defaults to dry-run enforcement mode (`--executor none`) so it never performs implicit side effects unless `--executor safe-local` is explicitly passed (with `live_git_push=False` and `use_seatbelt=True`). Wire custom executors in Python via `CapServer(broker, socket_path, executor=...)` or `build_safe_executor(...)` from `agent_guard/executors.py`.
+- **Formal kernel parity:** The capability broker state machine and invariants (transitive attenuation, ancestor-chain budget viability, cascading subtree revocation, fail-closed expiry/confirmation, and a leaf-only-debit sharpness witness) are formalized with zero axioms (`#[]`) in `formal/Dao/Alignment/Runtime/OcapBrokerKernel.lean` and cross-checked against `agent_guard/ocap.py` by `agent_guard/tests/test_ocap_lean_parity.py`. Cryptographic primitives (HMAC-SHA256, canonical JSON), OS `0600` sockets, `threading.Lock`, effect-specific parsers, and physical clock monotonicity remain in the external TCB.
 - **Token state persistence:** `CapBroker` keeps revocation and usage counters in memory for the lifetime of the server process. Restarting `cap serve` invalidates prior tokens (new random secret).
 - **Same-UID threat model:** Seatbelt and `0600` Unix sockets protect against accidental or unprivileged escape by sandboxed commands, not against a compromised host process running outside the sandbox as the same OS user with access to the broker process memory.
 - **Verification coverage:** Passing `verify` (`NO_COUNTEREXAMPLE_FOUND`) only means the configured challengers did not produce a confirmed failing witness within the timeout; it is not a completeness proof.
