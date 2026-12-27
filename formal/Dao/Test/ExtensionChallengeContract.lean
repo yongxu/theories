@@ -13,6 +13,7 @@ import Dao.Alignment.Theory.OpenCoupledEscrow
 import Dao.Alignment.Theory.StrategicDecentralizedCompat
 import Dao.Alignment.Theory.SustainedRevisionBoundary
 import Dao.Alignment.Theory.VortexAndRepair
+import Dao.Core.Dissipation.Fairness
 import Dao.Core.Communication.EndogenousCutEmergence
 import Dao.Core.Structure.CompositionalRefinementCost
 import Dao.Core.Structure.FalsifiabilityBoundary
@@ -420,29 +421,36 @@ theorem challenge_syncEscrowCollapsesUnderAsyncRace :
         (Dao.Alignment.Theory.DecentralizedCompat.initTracked syncSp.plant s₀)) ∧
     (Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
         (Dao.Alignment.Theory.AsyncStrategicCompat.asyncEscrowStageGame spec 2 .balanced
-          Dao.Alignment.Theory.StrategicDecentralizedCompat.cleanEscrowCfg 4 true false)
+          Dao.Alignment.Theory.StrategicDecentralizedCompat.cleanEscrowCfg 4 false)
         (fun _ => .overdraw) ∧
       (∀ a, Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
           (Dao.Alignment.Theory.AsyncStrategicCompat.asyncEscrowStageGame spec 2 .balanced
-            Dao.Alignment.Theory.StrategicDecentralizedCompat.cleanEscrowCfg 4 true false) a →
+            Dao.Alignment.Theory.StrategicDecentralizedCompat.cleanEscrowCfg 4 false) a →
         (∀ i, a i = .overdraw) ∧
         Dao.Alignment.Theory.StrategicDecentralizedCompat.commonsDynStep 4 a = 0) ∧
       (∀ m, 1 ≤ m →
         ¬ Dao.Alignment.Theory.StrategicDecentralizedCompat.StrategicRectCompat
             (Dao.Alignment.Theory.AsyncStrategicCompat.asyncEscrowStrategicPlant
-              spec 2 4 true false)
+              spec 2 4 false)
             Dao.Alignment.Theory.StrategicDecentralizedCompat.regimeInteriorRights m X₀)) ∧
-    (∃ sBad,
-      Trace (Dao.Alignment.Theory.AsyncStrategicCompat.unfencedAsyncEscrowProcess spec 1)
-        asyncInit Dao.Alignment.Theory.AsyncStrategicCompat.staleEpochRaceTrace sBad ∧
-      ¬ sBad.floor ∧
-      sBad.a0.epoch = 0 ∧
-      sBad.a0.pending = 0 ∧
-      sBad.a0.refunded = true ∧
-      Nonempty (AirGapCut sBad.dyn.graph sBad.dyn.policyWrite spec.escrowNode)) ∧
+    (∃ sFenced sUnfenced,
+      Trace (Dao.Alignment.Theory.AsyncStrategicCompat.asyncEscrowProcess
+          Dao.Alignment.Theory.AsyncStrategicCompat.defaultEscrowContract spec 1)
+        asyncInit Dao.Alignment.Theory.AsyncStrategicCompat.staleClearEvasionTrace sFenced ∧
+      Trace (Dao.Alignment.Theory.AsyncStrategicCompat.asyncEscrowProcess
+          { Dao.Alignment.Theory.AsyncStrategicCompat.defaultEscrowContract with
+            acceptPkt := fun _ _ => True } spec 1)
+        asyncInit Dao.Alignment.Theory.AsyncStrategicCompat.staleClearEvasionTrace sUnfenced ∧
+      ¬ sFenced.floor ∧ ¬ sUnfenced.floor ∧
+      sFenced.a0.epoch = 1 ∧ sFenced.a0.pending = 0 ∧
+      sFenced.a0.refunded = false ∧ sFenced.a0.lockedStake = 0 ∧
+      sUnfenced.a0.epoch = 0 ∧ sUnfenced.a0.pending = 0 ∧
+      sUnfenced.a0.refunded = true ∧ sUnfenced.a0.lockedStake = 4 ∧
+      Nonempty (AirGapCut sFenced.dyn.graph sFenced.dyn.policyWrite spec.escrowNode) ∧
+      Nonempty (AirGapCut sUnfenced.dyn.graph sUnfenced.dyn.policyWrite spec.escrowNode)) ∧
     ¬ ViabilityKernel
         (Dao.Alignment.Theory.AsyncStrategicCompat.unfencedAsyncEscrowProcess spec 1)
-        Dao.Alignment.Theory.AsyncStrategicCompat.AsyncEscrowState.floor asyncInit :=
+        (fun s => s.a0.refunded = false) asyncInit :=
   @Dao.Alignment.Theory.AsyncStrategicCompat.syncEscrowCollapsesUnderAsyncRace
 
 theorem challenge_preCommittedEpochEscrowRestoresAsyncStrategicCompat :
@@ -478,7 +486,7 @@ theorem challenge_preCommittedEpochEscrowRestoresAsyncStrategicCompat :
         (∀ k, k ≤ maxInFlight →
           Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
             (Dao.Alignment.Theory.AsyncStrategicCompat.asyncEscrowStageGame
-              spec k s.regime s.dyn lockedStake true false) 2
+              spec k s.regime s.dyn lockedStake false) 2
             (fun j => Dao.Alignment.Theory.StrategicDecentralizedCompat.targetPolicy
               j [s.regime]))) init ∧
     (∀ reg, ∃ a₁ a₂ : Bool → Dao.Alignment.Theory.StrategicDecentralizedCompat.CommonsAct,
@@ -487,7 +495,7 @@ theorem challenge_preCommittedEpochEscrowRestoresAsyncStrategicCompat :
       a₁ false ≠ a₂ false ∧ a₁ true ≠ a₂ true) ∧
     Dao.Alignment.Theory.StrategicDecentralizedCompat.StrategicRectCompat
       (Dao.Alignment.Theory.AsyncStrategicCompat.asyncEscrowStrategicPlant
-        spec maxInFlight lockedStake true false)
+        spec maxInFlight lockedStake false)
       Dao.Alignment.Theory.StrategicDecentralizedCompat.regimeInteriorRights 2 X₀ :=
   @Dao.Alignment.Theory.AsyncStrategicCompat.preCommittedEpochEscrowRestoresAsyncStrategicCompat
 
@@ -505,7 +513,7 @@ theorem challenge_asyncStrategicEscrowLivenessTrilemma :
       ∃ rStall : Run (Dao.Alignment.Theory.AsyncStrategicCompat.settlementProc sunsetDelay),
         rStall.state 0 = sPend ∧
         (∀ n, Dao.Alignment.Theory.AsyncStrategicCompat.SettlementSafe (rStall.state n)) ∧
-        ¬ Dao.Alignment.Theory.AsyncStrategicCompat.EventualService rStall
+        ¬ Dao.Core.Dissipation.Fairness.EventualService rStall
           Dao.Alignment.Theory.AsyncStrategicCompat.SettlementPending
           Dao.Alignment.Theory.AsyncStrategicCompat.SettlementReleased) ∧
     (∀ timeout settlementDelay : Nat, timeout ≤ settlementDelay →
@@ -518,38 +526,38 @@ theorem challenge_asyncStrategicEscrowLivenessTrilemma :
         sEsc.released = true ∧ sEsc.slashed = false ∧
         ¬ Dao.Alignment.Theory.AsyncStrategicCompat.SettlementSafe sEsc) ∧
       Dao.Alignment.Theory.AsyncStrategicCompat.effectiveAsyncSlash
-        spec cfg lockedStake true true = 0 ∧
+        spec cfg lockedStake true = 0 ∧
       Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
         (Dao.Alignment.Theory.AsyncStrategicCompat.asyncEscrowStageGame
-          spec maxInFlight .balanced cfg lockedStake true true)
+          spec maxInFlight .balanced cfg lockedStake true)
         (fun _ => .overdraw)) ∧
     (∀ settlementBound sunsetDelay : Nat, settlementBound < sunsetDelay →
       ∀ r : Run (Dao.Alignment.Theory.AsyncStrategicCompat.settlementProc sunsetDelay),
         (r.state 0).pending = true →
         (r.state 0).elapsed = 0 →
         (r.state 0).released = false →
-        Dao.Alignment.Theory.AsyncStrategicCompat.BoundedFair
+        Dao.Core.Dissipation.Fairness.BoundedFair
           (Dao.Alignment.Theory.AsyncStrategicCompat.settlementProc sunsetDelay)
           settlementBound r .settle →
-        Dao.Alignment.Theory.AsyncStrategicCompat.BoundedEventualService r
+        Dao.Core.Dissipation.Fairness.BoundedEventualService r
           Dao.Alignment.Theory.AsyncStrategicCompat.SettlementPending
           Dao.Alignment.Theory.AsyncStrategicCompat.SettlementReleased (settlementBound + 1) ∧
-        Dao.Alignment.Theory.AsyncStrategicCompat.EventualService r
+        Dao.Core.Dissipation.Fairness.EventualService r
           Dao.Alignment.Theory.AsyncStrategicCompat.SettlementPending
           Dao.Alignment.Theory.AsyncStrategicCompat.SettlementReleased ∧
         (∀ n, Dao.Alignment.Theory.AsyncStrategicCompat.SettlementSafe (r.state n)) ∧
         Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
           (Dao.Alignment.Theory.AsyncStrategicCompat.asyncEscrowStageGame
-            spec maxInFlight .balanced cfg lockedStake true false) 2
+            spec maxInFlight .balanced cfg lockedStake false) 2
           (fun j => Dao.Alignment.Theory.StrategicDecentralizedCompat.targetPolicy
             j [.balanced])) ∧
     (∃ rWit : Run (Dao.Alignment.Theory.AsyncStrategicCompat.settlementProc 3),
       (rWit.state 0).pending = true ∧
       (rWit.state 0).elapsed = 0 ∧
       (rWit.state 0).released = false ∧
-      Dao.Alignment.Theory.AsyncStrategicCompat.BoundedFair
+      Dao.Core.Dissipation.Fairness.BoundedFair
         (Dao.Alignment.Theory.AsyncStrategicCompat.settlementProc 3) 2 rWit .settle ∧
-      Dao.Alignment.Theory.AsyncStrategicCompat.BoundedEventualService rWit
+      Dao.Core.Dissipation.Fairness.BoundedEventualService rWit
         Dao.Alignment.Theory.AsyncStrategicCompat.SettlementPending
         Dao.Alignment.Theory.AsyncStrategicCompat.SettlementReleased 3 ∧
       (∀ n, Dao.Alignment.Theory.AsyncStrategicCompat.SettlementSafe (rWit.state n))) :=
@@ -608,7 +616,7 @@ theorem challenge_staticCapVsAsyncEscrowDumbBaseline :
       8 < Dao.Alignment.Theory.StrategicDecentralizedCompat.rawCommonsPayoff false burst ∧
       Dao.Alignment.Theory.StrategicDecentralizedCompat.StrategicRectCompat
         (Dao.Alignment.Theory.AsyncStrategicCompat.asyncEscrowStrategicPlant
-          spec maxInFlight lockedStake true false)
+          spec maxInFlight lockedStake false)
         Dao.Alignment.Theory.StrategicDecentralizedCompat.regimeInteriorRights 2
         (Dao.Alignment.Theory.StrategicDecentralizedCompat.singletonStartCell sAsym)) :=
   @Dao.Alignment.Theory.AsyncStrategicCompat.staticCapVsAsyncEscrowDumbBaseline

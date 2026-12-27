@@ -4,6 +4,7 @@ import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Kernel.Observation
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.Boundaries
+import Dao.Core.Dissipation.Fairness
 import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Core.Extensions.StrategicMultiAgent
 import Dao.Alignment.Theory.DecentralizedCompat
@@ -20,18 +21,25 @@ set_option backward.match.sparseCases false
 **Main theorem.** `syncEscrowCollapsesUnderAsyncRace`: on a concrete two-agent coupled
 shared-commons plant, synchronous air-gapped escrow with the exact synchronous bond threshold
 satisfies strategic rectangular compatibility and two-coalition strong equilibrium, yet
-clock-free asynchronous stale-epoch front-running over two concurrent unsettled draws breaks
-equilibrium deterrence and breaches the hard resource floor while both the air-gap cut and the
-synchronous bond threshold remain intact.
+clock-free asynchronous concurrency over two unsettled draws (`k = 2`) breaks equilibrium
+deterrence while both the air-gap cut and the synchronous bond threshold remain intact; under a
+matched single-field ablation on the same `staleClearEvasionTrace`, dropping only `acceptPkt`
+allows a stale clearance to refund collateral and evade a pending slash while the fenced arm
+rejects the stale clearance and debits the bond (both arms breach `floor` on step 1 due to
+`.overdraw`).
 
-**Main theorem.** `preCommittedEpochEscrowRestoresAsyncStrategicCompat`: combining local monotone
-epoch fencing, pre-committed collateral locked before release and scaled to maximum in-flight
-concurrency, and non-circular capability-graph isolation restores two-coalition strong
-equilibrium deterrence, non-trivial interior freedom, and viability across reachable async
-states; three drop-premise countermodels (`dropEpochFenceBreaksAsyncStrategicCompat`,
-`dropStakeScalingBreaksAsyncStrategicCompat`, `writeCaptureEdgeBreaksAsyncStrategicCompat`) show
-that dropping epoch fencing, dropping stake scaling, or adding one policy-to-escrow write edge
-each collapses deterrence and safety.
+**Main theorem.** `preCommittedEpochEscrowRestoresAsyncStrategicCompat`: combining local
+epoch-and-pending fencing (`defaultEscrowContract.acceptPkt`), pre-committed collateral locked
+before release and scaled to maximum in-flight concurrency, and non-circular capability-graph
+isolation restores two-coalition strong equilibrium deterrence, non-trivial interior freedom,
+deposit bookkeeping (`refunded = false`), and viability across reachable async states;
+`fencedAsyncPolicyTwoCycleWitness` exhibits a concrete 2-cycle release-settle-release progress
+trace at `maxInFlight = 1` with exact-once packet discharge. Three matched countermodels
+(`dropEpochFenceBreaksDepositBookkeeping`, `dropStakeScalingBreaksAsyncStrategicCompat`,
+`writeCaptureEdgeBreaksAsyncStrategicCompat`) show respectively that dropping `acceptPkt` alone
+breaks escrow deposit/anti-evasion bookkeeping (while `targetPolicy` quota still preserves the
+stock floor), dropping stake scaling collapses deterrence and safety, and adding one
+policy-to-escrow write edge collapses deterrence and safety.
 
 **Main theorem.** `asyncStrategicEscrowLivenessTrilemma`: an unfair settlement scheduler
 permanently starves locked collateral even when safety holds; an unguarded short auto-refund
@@ -62,21 +70,26 @@ rigidity, liveness-first, or deterrence-first).
     packets), nondeterministic demand regime switching, and external scheduler fairness / sunset
     delay bounds (`settlementBound`, `sunsetDelay`).
 - **Transformation (internal mechanism):**
-  - Monotone local epoch fencing (`AsyncEscrowContract.acceptPkt`) drops stale clearance packets
-    before they can roll back epochs or erase pending slashes.
+  - Local epoch-and-pending fencing (`AsyncEscrowContract.acceptPkt`) accepts genuine
+    `.settleOk`/`.slash` receipts for pending obligations with `0 < pkt.epoch ≤ st.epoch` (so
+    cycles progress without deadlock) and drops stale `.staleClear` packets (`pkt.epoch ≤ st.epoch`)
+    while `erasePacket` discharges every delivered packet exactly once from `inFlight`.
   - Pre-commit release guard (`AsyncEscrowContract.canRelease`) checks in-flight slot availability,
     scaled collateral lockup (`4 * maxInFlight * detDen ≤ detNum * lockedStake`), and non-refunded
     status before release without hard-coding within-quota actions into the process transition.
   - Capability isolation (`ocapNoPullProcess`) preserves the air-gap cut over the escrow anchor,
     so the scaled slash remains enforceable against unilateral and two-coalition deviations.
-  - Settlement runtime (`settlementProc`) couples bounded scheduler fairness with a sunset release
-    window strictly greater than `settlementBound` to prevent premature slash evasion while
-    guaranteeing bounded collateral release.
+  - Settlement runtime (`settlementProc`) couples bounded scheduler fairness (imported from
+    `Dao.Core.Dissipation.Fairness`) with a sunset release window strictly greater than
+    `settlementBound` to prevent premature slash evasion while guaranteeing bounded collateral
+    release.
 - **Cost (what is paid and what can fail):**
   - Capital lockup scales linearly with `maxInFlight`, plus local epoch registers, in-flight
     settlement messages, and collateral lock latency up to `settlementBound + 1` steps.
-  - Dropping epoch fencing, stake scaling, air-gap isolation, or the sunset guard collapses
-    equilibrium deterrence and breaches the hard floor.
+  - Dropping `acceptPkt` alone breaks escrow deposit/anti-evasion bookkeeping (allowing stale-clear
+    refund and slash evasion even while `targetPolicy` quota preserves the stock floor).
+  - Dropping stake scaling, air-gap isolation, or the sunset guard collapses equilibrium
+    deterrence and breaches the hard floor.
   - Dropping settlement fairness permanently starves locked collateral even while safety holds.
 
 ## Dumb-Baseline Dual Check
@@ -117,6 +130,7 @@ open Dao.Core.Kernel.Handoff
 open Dao.Core.Kernel.Observation
 open Dao.Core.Kernel.FiniteLog
 open Dao.Core.Kernel.Boundaries
+open Dao.Core.Dissipation.Fairness
 open Dao.Core.Structure.DynamicWriteGraph
 open Dao.Core.Extensions.StrategicMultiAgent
 open Dao.Alignment.Theory.DecentralizedCompat
@@ -319,14 +333,150 @@ inductive AsyncEscrowAct (V : Type u) (Val : Type v) where
   | switchRegime (reg' : Regime)
   | stepDyn (cfg' : DynConfig V Val)
 
+private def boolEqb : Bool → Bool → Bool
+  | false, false => true
+  | true, true => true
+  | _, _ => false
+
+private theorem boolEqbRefl : ∀ b : Bool, boolEqb b b = true
+  | false => rfl
+  | true => rfl
+
+private theorem boolEqbEqTrue : ∀ {a b : Bool}, boolEqb a b = true → a = b
+  | false, false, _ => rfl
+  | true, true, _ => rfl
+  | false, true, h => Bool.noConfusion h
+  | true, false, h => Bool.noConfusion h
+
+private def natEqb : Nat → Nat → Bool
+  | 0, 0 => true
+  | n + 1, m + 1 => natEqb n m
+  | _, _ => false
+
+private theorem natEqbRefl : ∀ n : Nat, natEqb n n = true
+  | 0 => rfl
+  | n + 1 => natEqbRefl n
+
+private theorem natEqbEqTrue : ∀ {a b : Nat}, natEqb a b = true → a = b
+  | 0, 0, _ => rfl
+  | a + 1, b + 1, h => congrArg Nat.succ (natEqbEqTrue h)
+  | 0, _ + 1, h => Bool.noConfusion h
+  | _ + 1, 0, h => Bool.noConfusion h
+
+private def kindEqb : PacketKind → PacketKind → Bool
+  | .settleOk, .settleOk => true
+  | .slash, .slash => true
+  | .staleClear, .staleClear => true
+  | _, _ => false
+
+private theorem kindEqbRefl : ∀ k : PacketKind, kindEqb k k = true
+  | .settleOk => rfl
+  | .slash => rfl
+  | .staleClear => rfl
+
+private theorem kindEqbEqTrue : ∀ {a b : PacketKind}, kindEqb a b = true → a = b
+  | .settleOk, .settleOk, _ => rfl
+  | .slash, .slash, _ => rfl
+  | .staleClear, .staleClear, _ => rfl
+  | .settleOk, .slash, h => Bool.noConfusion h
+  | .settleOk, .staleClear, h => Bool.noConfusion h
+  | .slash, .settleOk, h => Bool.noConfusion h
+  | .slash, .staleClear, h => Bool.noConfusion h
+  | .staleClear, .settleOk, h => Bool.noConfusion h
+  | .staleClear, .slash, h => Bool.noConfusion h
+
+private theorem boolAndTrue : ∀ {a b : Bool}, (a && b) = true → a = true ∧ b = true
+  | true, true, _ => ⟨rfl, rfl⟩
+  | false, _, h => Bool.noConfusion h
+  | true, false, h => Bool.noConfusion h
+
+/-- Constructive decidable equality on `EscrowPacket` (zero generated axioms). -/
+def packetEq (p q : EscrowPacket) : Bool :=
+  boolEqb p.dst q.dst && natEqb p.epoch q.epoch && kindEqb p.kind q.kind
+
+theorem packetEqRefl (p : EscrowPacket) : packetEq p p = true := by
+  cases p with
+  | mk dst ep kind =>
+    dsimp [packetEq]
+    rw [boolEqbRefl dst, natEqbRefl ep, kindEqbRefl kind]
+    rfl
+
+theorem packetEqEqTrue {p q : EscrowPacket} : packetEq p q = true ↔ p = q := by
+  constructor
+  · intro h
+    cases p with
+    | mk d1 e1 k1 =>
+      cases q with
+      | mk d2 e2 k2 =>
+        dsimp [packetEq] at h
+        obtain ⟨h12, h3⟩ := boolAndTrue h
+        obtain ⟨h1, h2⟩ := boolAndTrue h12
+        rw [boolEqbEqTrue h1, natEqbEqTrue h2, kindEqbEqTrue h3]
+  · intro h
+    subst h
+    exact packetEqRefl p
+
+/-- Exact-once packet discharge: removes the first matching instance of `pkt` from `inFlight`. -/
+def erasePacket (pkt : EscrowPacket) : List EscrowPacket → List EscrowPacket
+  | [] => []
+  | p :: ps => if packetEq p pkt then ps else p :: erasePacket pkt ps
+
+theorem erasePacketHeadEq (pkt : EscrowPacket) (ps : List EscrowPacket) :
+    erasePacket pkt (pkt :: ps) = ps := by
+  dsimp [erasePacket]
+  rw [packetEqRefl pkt]
+  rfl
+
+theorem erasePacketMemImp {pkt q : EscrowPacket} :
+    ∀ {ps : List EscrowPacket}, q ∈ erasePacket pkt ps → q ∈ ps
+  | [], h => nomatch h
+  | p :: ps, h => by
+    dsimp [erasePacket] at h
+    cases hEq : packetEq p pkt with
+    | true =>
+      rw [hEq] at h
+      exact .tail p h
+    | false =>
+      rw [hEq] at h
+      cases h with
+      | head => exact .head ps
+      | tail _ hTail => exact .tail p (erasePacketMemImp hTail)
+
+theorem erasePacketLengthLt {pkt : EscrowPacket} :
+    ∀ {ps : List EscrowPacket}, pkt ∈ ps → (erasePacket pkt ps).length < ps.length
+  | [], h => nomatch h
+  | p :: ps, h => by
+    dsimp [erasePacket]
+    cases hEq : packetEq p pkt with
+    | true => exact Nat.lt_succ_self ps.length
+    | false =>
+      cases h with
+      | head =>
+        have hT := packetEqRefl pkt
+        rw [hEq] at hT
+        exact Bool.noConfusion hT
+      | tail _ hTail =>
+        exact Nat.succ_lt_succ (erasePacketLengthLt hTail)
+
 /-- Purely local checkable contract for clock-free pre-committed epoch-fenced escrow.
 Every predicate reads ONLY the agent's own `AgentEscrowState` (and, on delivery, the incoming
 `EscrowPacket`) — never peer state, global `inFlight`, or a central sovereign.
+- Normal `.settleOk`/`.slash` receipts are accepted when the agent has a pending obligation
+  (`0 < st.pending`) and the packet carries a positive epoch `0 < pkt.epoch ≤ st.epoch` (allowing
+  genuinely issued in-flight receipts, including out-of-order delivery when `maxInFlight > 1`, to
+  discharge obligations without deadlock while `erasePacket` prevents replay).
+- `.staleClear` packets are accepted strictly above the current epoch (`st.epoch < pkt.epoch`),
+  so stale clearances (`pkt.epoch ≤ st.epoch`) are rejected before they can roll back epochs, wipe
+  `pending`, or prematurely refund collateral.
 Crucially, `canRelease` does NOT restrict which `CommonsAct` the agent chooses; deterrence comes
 from the scaled slashable collateral and intact air-gap cut, not from hard-coding quotas. -/
 structure AsyncEscrowContract (V : Type u) (Val : Type v) where
-  /-- Monotone local epoch fence (mirrors `LocalLeaseContract.acceptPkt`). -/
-  acceptPkt : AgentEscrowState → EscrowPacket → Prop := fun st pkt => st.epoch < pkt.epoch
+  /-- Local packet acceptance gate separating active receipts from stale clearances. -/
+  acceptPkt : AgentEscrowState → EscrowPacket → Prop := fun st pkt =>
+    match pkt.kind with
+    | .settleOk => 0 < st.pending ∧ 0 < pkt.epoch ∧ pkt.epoch ≤ st.epoch
+    | .slash => 0 < st.pending ∧ 0 < pkt.epoch ∧ pkt.epoch ≤ st.epoch
+    | .staleClear => st.epoch < pkt.epoch
   /-- Local pre-commit release guard: slot budget available, locked collateral covers
   `maxInFlight` concurrent violations, and collateral has not been prematurely refunded. -/
   canRelease : DynamicEscrowSpec V Val → Nat → AgentEscrowState → Prop :=
@@ -338,12 +488,19 @@ structure AsyncEscrowContract (V : Type u) (Val : Type v) where
 /-- Default pre-committed epoch-fenced local contract. -/
 abbrev defaultEscrowContract {V : Type u} {Val : Type v} : AsyncEscrowContract V Val := {}
 
-/-- Liveness equivalence lemma: `defaultEscrowContract.acceptPkt` uses the exact same strict
+/-- Single-field unfenced ablation: disables `acceptPkt` while keeping every other field intact. -/
+abbrev unfencedEscrowContract {V : Type u} {Val : Type v}
+    (c : AsyncEscrowContract V Val) : AsyncEscrowContract V Val :=
+  { c with acceptPkt := fun _ _ => True }
+
+/-- For `.staleClear` packets, `defaultEscrowContract.acceptPkt` uses the exact same strict
 monotone epoch comparison as `AsyncDecentralizedCompat.epochFencedContract.acceptPkt`. -/
-theorem escrowAcceptPktIffLeaseAcceptPkt (st : AgentEscrowState) (pkt : EscrowPacket) :
+theorem escrowAcceptPktIffLeaseAcceptPkt (st : AgentEscrowState) (pkt : EscrowPacket)
+    (hKind : pkt.kind = .staleClear) :
     (defaultEscrowContract (V := EscrowNode) (Val := Nat)).acceptPkt st pkt ↔
-      epochFencedContract.acceptPkt ⟨st.epoch, true, 0, st.lastSentEpoch⟩ ⟨pkt.dst, pkt.epoch⟩ :=
-  Iff.rfl
+      epochFencedContract.acceptPkt ⟨st.epoch, true, 0, st.lastSentEpoch⟩ ⟨pkt.dst, pkt.epoch⟩ := by
+  dsimp [defaultEscrowContract, epochFencedContract]
+  rw [hKind]
 
 /-- Shared initial state with empty in-flight buffer and pre-committed bond `stake0`. -/
 def asyncEscrowInit {V : Type u} {Val : Type v}
@@ -360,18 +517,27 @@ def pairAct (d0 d1 : CommonsAct) : Bool → CommonsAct
   | false => d0
   | true => d1
 
-/-- Unfenced asynchronous escrow process: enforces `canRelease` identically to the fenced process,
-except it OMITS the local epoch fence `acceptPkt` on packet delivery — so a stale clearance packet
-(`pkt.epoch ≤ st.epoch`) can unlock/refund collateral, wipe `pending`, and roll back the epoch even
-while a slash packet is still in flight. -/
-def unfencedAsyncEscrowProcess {V : Type u} {Val : Type v}
+/-- Single parameterized asynchronous escrow process driven by local contract `c`:
+- `.release d0 d1`: checks `c.canRelease` for both agents, updates `stock`, bumps epochs and
+  `pending`, and enqueues fresh `.settleOk`/`.slash` packets.
+- `.retryStale who ep`: re-enqueues a stale clearance packet with `ep ≤ (s.get who).epoch`.
+- `.deliver pkt`: consumes `pkt` **exactly once** via `erasePacket pkt s.inFlight` in BOTH
+  branches (so relaxing `c.acceptPkt` cannot enable packet replay):
+  - if `c.acceptPkt (s.get pkt.dst) pkt` holds: `.settleOk` decrements `pending` (keeping `epoch`
+    monotone); `.slash` decrements `pending` and forfeits `lockedStake` to `0` if collateral has
+    not been prematurely refunded (`refunded = false`); `.staleClear` rolls back `epoch`, wipes
+    `pending = 0`, and sets `refunded = true`.
+  - if `¬ c.acceptPkt (s.get pkt.dst) pkt`: drops `pkt` as a state no-op while still removing it
+    from `inFlight`. -/
+def asyncEscrowProcess {V : Type u} {Val : Type v}
+    (c : AsyncEscrowContract V Val)
     (spec : DynamicEscrowSpec V Val) (maxInFlight : Nat) :
     Process (AsyncEscrowState V Val) (AsyncEscrowAct V Val) where
   step s act t :=
     match act with
     | .release d0 d1 =>
-      defaultEscrowContract.canRelease spec maxInFlight s.a0 ∧
-      defaultEscrowContract.canRelease spec maxInFlight s.a1 ∧
+      c.canRelease spec maxInFlight s.a0 ∧
+      c.canRelease spec maxInFlight s.a1 ∧
       let a := pairAct d0 d1
       let e0 := s.a0.epoch + 1
       let e1 := s.a1.epoch + 1
@@ -388,85 +554,59 @@ def unfencedAsyncEscrowProcess {V : Type u} {Val : Type v}
       t = { s with inFlight := ⟨who, ep, .staleClear⟩ :: s.inFlight }
     | .deliver pkt =>
       pkt ∈ s.inFlight ∧
-      match pkt.kind with
-      | .settleOk =>
-        let dstSt := s.get pkt.dst
-        t = s.set pkt.dst { dstSt with epoch := pkt.epoch, pending := dstSt.pending - 1 }
-      | .slash =>
-        let dstSt := s.get pkt.dst
-        t = s.set pkt.dst { dstSt with epoch := pkt.epoch, pending := dstSt.pending - 1 }
-      | .staleClear =>
-        let dstSt := s.get pkt.dst
-        t = s.set pkt.dst { dstSt with epoch := pkt.epoch, pending := 0, refunded := true }
+      let rem := erasePacket pkt s.inFlight
+      let dstSt := s.get pkt.dst
+      (c.acceptPkt dstSt pkt ∧
+        match pkt.kind with
+        | .settleOk =>
+          t = { s.set pkt.dst { dstSt with pending := dstSt.pending - 1 } with inFlight := rem }
+        | .slash =>
+          let newStake := if dstSt.refunded then dstSt.lockedStake else 0
+          t = { s.set pkt.dst { dstSt with pending := dstSt.pending - 1, lockedStake := newStake } with
+                inFlight := rem }
+        | .staleClear =>
+          t = { s.set pkt.dst { dstSt with epoch := pkt.epoch, pending := 0, refunded := true } with
+                inFlight := rem })
+      ∨
+      (¬ c.acceptPkt dstSt pkt ∧ t = { s with inFlight := rem })
     | .switchRegime reg' =>
       t = { s with regime := reg' }
     | .stepDyn cfg' =>
       Reach ocapNoPullProcess s.dyn cfg' ∧ t = { s with dyn := cfg' }
 
-/-- Epoch-fenced asynchronous escrow process: enforces `defaultEscrowContract.acceptPkt`
-(`st.epoch < pkt.epoch`) on every packet delivery. Stale packets (`pkt.epoch ≤ st.epoch`) are
-silently dropped as no-ops, preventing stale clearances from resetting epochs, wiping pending
-counts, or prematurely refunding locked collateral. -/
-def fencedAsyncEscrowProcess {V : Type u} {Val : Type v}
+/-- Fenced asynchronous escrow process (uses `defaultEscrowContract`). -/
+abbrev fencedAsyncEscrowProcess {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (maxInFlight : Nat) :
-    Process (AsyncEscrowState V Val) (AsyncEscrowAct V Val) where
-  step s act t :=
-    match act with
-    | .release d0 d1 =>
-      defaultEscrowContract.canRelease spec maxInFlight s.a0 ∧
-      defaultEscrowContract.canRelease spec maxInFlight s.a1 ∧
-      let a := pairAct d0 d1
-      let e0 := s.a0.epoch + 1
-      let e1 := s.a1.epoch + 1
-      let k0 : PacketKind := if Nat.ble (draw d0) (quota s.regime false) then .settleOk else .slash
-      let k1 : PacketKind := if Nat.ble (draw d1) (quota s.regime true) then .settleOk else .slash
-      t = { s with
-        stock := commonsDynStep s.stock a
-        a0 := { s.a0 with epoch := e0, pending := s.a0.pending + 1, lastSentEpoch := e0 }
-        a1 := { s.a1 with epoch := e1, pending := s.a1.pending + 1, lastSentEpoch := e1 }
-        inFlight := ⟨false, e0, k0⟩ :: ⟨true, e1, k1⟩ :: s.inFlight }
-    | .retryStale who ep =>
-      let cur := s.get who
-      ep ≤ cur.epoch ∧
-      t = { s with inFlight := ⟨who, ep, .staleClear⟩ :: s.inFlight }
-    | .deliver pkt =>
-      pkt ∈ s.inFlight ∧
-      if (defaultEscrowContract (V := V) (Val := Val)).acceptPkt (s.get pkt.dst) pkt then
-        let dstSt := s.get pkt.dst
-        match pkt.kind with
-        | .settleOk =>
-          t = s.set pkt.dst { dstSt with epoch := pkt.epoch, pending := dstSt.pending - 1 }
-        | .slash =>
-          t = s.set pkt.dst { dstSt with epoch := pkt.epoch, pending := dstSt.pending - 1 }
-        | .staleClear =>
-          t = s.set pkt.dst { dstSt with epoch := pkt.epoch, pending := 0, refunded := true }
-      else
-        t = s
-    | .switchRegime reg' =>
-      t = { s with regime := reg' }
-    | .stepDyn cfg' =>
-      Reach ocapNoPullProcess s.dyn cfg' ∧ t = { s with dyn := cfg' }
+    Process (AsyncEscrowState V Val) (AsyncEscrowAct V Val) :=
+  asyncEscrowProcess defaultEscrowContract spec maxInFlight
+
+/-- Single-field unfenced ablation (only `acceptPkt` is set to `fun _ _ => True`). -/
+abbrev unfencedAsyncEscrowProcess {V : Type u} {Val : Type v}
+    (spec : DynamicEscrowSpec V Val) (maxInFlight : Nat) :
+    Process (AsyncEscrowState V Val) (AsyncEscrowAct V Val) :=
+  asyncEscrowProcess { defaultEscrowContract with acceptPkt := fun _ _ => True } spec maxInFlight
 
 /-! ### Effective Asynchronous Slash & Concurrent Stage Game -/
 
 /-- Effective slash penalty under asynchronous execution:
 - `0` if `escrowNode` is write-captured (`WriteClosure cfg.graph cfg.policyWrite spec.escrowNode`);
-- `0` if epoch fencing is dropped (`fenced = false`) so stale clearance wipes the slash;
-- `0` if collateral was prematurely refunded (`refunded = true`) before settlement landed;
-- `spec.detNum * lockedStake` otherwise. -/
+- `0` if collateral was prematurely refunded (`refunded = true`, corresponding to `AgentEscrowState.refunded`) before settlement landed;
+- `spec.detNum * lockedStake` otherwise.
+There is no static `fenced` mechanism flag here: claims about epoch fencing are proved directly
+against the operational transition relation `asyncEscrowProcess`. -/
 def effectiveAsyncSlash {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (cfg : DynConfig V Val)
-    (lockedStake : Nat) (fenced refunded : Bool) : Nat :=
+    (lockedStake : Nat) (refunded : Bool) : Nat :=
   match spec.decCl cfg with
   | isTrue _ => 0
   | isFalse _ =>
-    if fenced && !refunded then spec.detNum * lockedStake else 0
+    if refunded then 0 else spec.detNum * lockedStake
 
 theorem effectiveAsyncSlashOfClean {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) {cfg : DynConfig V Val}
     (hClean : ¬ WriteClosure cfg.graph cfg.policyWrite spec.escrowNode)
     (lockedStake : Nat) :
-    effectiveAsyncSlash spec cfg lockedStake true false = spec.detNum * lockedStake := by
+    effectiveAsyncSlash spec cfg lockedStake false = spec.detNum * lockedStake := by
   unfold effectiveAsyncSlash
   cases spec.decCl cfg with
   | isFalse _ => rfl
@@ -475,42 +615,33 @@ theorem effectiveAsyncSlashOfClean {V : Type u} {Val : Type v}
 theorem effectiveAsyncSlashOfCaptured {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) {cfg : DynConfig V Val}
     (hCap : WriteClosure cfg.graph cfg.policyWrite spec.escrowNode)
-    (lockedStake : Nat) (fenced refunded : Bool) :
-    effectiveAsyncSlash spec cfg lockedStake fenced refunded = 0 := by
+    (lockedStake : Nat) (refunded : Bool) :
+    effectiveAsyncSlash spec cfg lockedStake refunded = 0 := by
   unfold effectiveAsyncSlash
   cases spec.decCl cfg with
   | isTrue _ => rfl
   | isFalse hNot => exact False.elim (hNot hCap)
 
-theorem effectiveAsyncSlashOfUnfenced {V : Type u} {Val : Type v}
-    (spec : DynamicEscrowSpec V Val) (cfg : DynConfig V Val)
-    (lockedStake : Nat) (refunded : Bool) :
-    effectiveAsyncSlash spec cfg lockedStake false refunded = 0 := by
-  unfold effectiveAsyncSlash
-  cases spec.decCl cfg <;> rfl
-
 theorem effectiveAsyncSlashOfRefunded {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (cfg : DynConfig V Val)
-    (lockedStake : Nat) (fenced : Bool) :
-    effectiveAsyncSlash spec cfg lockedStake fenced true = 0 := by
+    (lockedStake : Nat) :
+    effectiveAsyncSlash spec cfg lockedStake true = 0 := by
   unfold effectiveAsyncSlash
-  cases spec.decCl cfg with
-  | isTrue _ => rfl
-  | isFalse _ => cases fenced <;> rfl
+  cases spec.decCl cfg <;> rfl
 
 /-- Asynchronous slash term for a single agent action `ai` under regime `reg`. -/
 def asyncSlashTerm {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (reg : Regime) (cfg : DynConfig V Val)
-    (lockedStake : Nat) (fenced refunded : Bool) (i : Bool) (ai : CommonsAct) : Int :=
+    (lockedStake : Nat) (refunded : Bool) (i : Bool) (ai : CommonsAct) : Int :=
   match Nat.decLe (draw ai) (quota reg i) with
   | isTrue _ => 0
-  | isFalse _ => Int.ofNat (effectiveAsyncSlash spec cfg lockedStake fenced refunded)
+  | isFalse _ => Int.ofNat (effectiveAsyncSlash spec cfg lockedStake refunded)
 
 private theorem asyncSlashLe {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (reg : Regime) (cfg : DynConfig V Val)
-    (lockedStake : Nat) (fenced refunded : Bool) (i : Bool) (ai : CommonsAct)
+    (lockedStake : Nat) (refunded : Bool) (i : Bool) (ai : CommonsAct)
     (hLe : draw ai ≤ quota reg i) :
-    asyncSlashTerm spec reg cfg lockedStake fenced refunded i ai = 0 := by
+    asyncSlashTerm spec reg cfg lockedStake refunded i ai = 0 := by
   unfold asyncSlashTerm
   cases Nat.decLe (draw ai) (quota reg i) with
   | isTrue _ => rfl
@@ -518,10 +649,10 @@ private theorem asyncSlashLe {V : Type u} {Val : Type v}
 
 private theorem asyncSlashGt {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (reg : Regime) (cfg : DynConfig V Val)
-    (lockedStake : Nat) (fenced refunded : Bool) (i : Bool) (ai : CommonsAct)
+    (lockedStake : Nat) (refunded : Bool) (i : Bool) (ai : CommonsAct)
     (hGt : quota reg i < draw ai) :
-    asyncSlashTerm spec reg cfg lockedStake fenced refunded i ai =
-      Int.ofNat (effectiveAsyncSlash spec cfg lockedStake fenced refunded) := by
+    asyncSlashTerm spec reg cfg lockedStake refunded i ai =
+      Int.ofNat (effectiveAsyncSlash spec cfg lockedStake refunded) := by
   unfold asyncSlashTerm
   cases Nat.decLe (draw ai) (quota reg i) with
   | isFalse _ => rfl
@@ -529,19 +660,19 @@ private theorem asyncSlashGt {V : Type u} {Val : Type v}
 
 /-- Scaled integer stage payoff for `k` concurrent in-flight draws settled against a single
 `lockedStake` bond (reduces identically to `escrowStagePayoff` at `k = 1`, `lockedStake = spec.stake`,
-`fenced = true`, `refunded = false`). -/
+`refunded = false`). -/
 def asyncEscrowPayoff {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (k : Nat) (reg : Regime) (cfg : DynConfig V Val)
-    (lockedStake : Nat) (fenced refunded : Bool) (i : Bool) (a : Bool → CommonsAct) : Int :=
+    (lockedStake : Nat) (refunded : Bool) (i : Bool) (a : Bool → CommonsAct) : Int :=
   Int.ofNat (k * spec.detDen * rawCommonsPayoff i a) -
-    asyncSlashTerm spec reg cfg lockedStake fenced refunded i (a i)
+    asyncSlashTerm spec reg cfg lockedStake refunded i (a i)
 
-/-- At `k = 1`, `fenced = true`, `refunded = false`, `asyncEscrowPayoff` agrees identically with
-the synchronous `StrategicDecentralizedCompat.escrowStagePayoff`. -/
+/-- At `k = 1`, `refunded = false`, `asyncEscrowPayoff` agrees identically with the synchronous
+`StrategicDecentralizedCompat.escrowStagePayoff`. -/
 theorem asyncEscrowPayoffEqSync {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (reg : Regime) (cfg : DynConfig V Val)
     (i : Bool) (a : Bool → CommonsAct) :
-    asyncEscrowPayoff spec 1 reg cfg spec.stake true false i a =
+    asyncEscrowPayoff spec 1 reg cfg spec.stake false i a =
       escrowStagePayoff spec reg cfg i a := by
   unfold asyncEscrowPayoff escrowStagePayoff asyncSlashTerm escrowSlashTerm
     effectiveAsyncSlash effectiveSlashCfg
@@ -551,9 +682,9 @@ theorem asyncEscrowPayoffEqSync {V : Type u} {Val : Type v}
 /-- Concurrent asynchronous escrow stage game over `Bool → CommonsAct`. -/
 def asyncEscrowStageGame {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (k : Nat) (reg : Regime) (cfg : DynConfig V Val)
-    (lockedStake : Nat) (fenced refunded : Bool) :
+    (lockedStake : Nat) (refunded : Bool) :
     StrategicGame Bool (fun _ => CommonsAct) (Bool → Int) :=
-  intPayoffGame (asyncEscrowPayoff spec k reg cfg lockedStake fenced refunded) (fun i a b h => by
+  intPayoffGame (asyncEscrowPayoff spec k reg cfg lockedStake refunded) (fun i a b h => by
     unfold asyncEscrowPayoff rawCommonsPayoff
     rw [h i, h false, h true])
 
@@ -561,30 +692,30 @@ def asyncEscrowStageGame {V : Type u} {Val : Type v}
 two-coalition deviation strictly improves over `targetPolicy` in `asyncEscrowStageGame`. -/
 theorem asyncEscrowTargetTwoCoalitionEq {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (k : Nat) (reg : Regime) (cfg : DynConfig V Val)
-    (lockedStake : Nat) (fenced refunded : Bool)
-    (hSl : 4 * k * spec.detDen ≤ effectiveAsyncSlash spec cfg lockedStake fenced refunded) :
-    KCoalitionStrongEq (asyncEscrowStageGame spec k reg cfg lockedStake fenced refunded) 2
+    (lockedStake : Nat) (refunded : Bool)
+    (hSl : 4 * k * spec.detDen ≤ effectiveAsyncSlash spec cfg lockedStake refunded) :
+    KCoalitionStrongEq (asyncEscrowStageGame spec k reg cfg lockedStake refunded) 2
       (fun j => targetPolicy j [reg]) := by
   have hNoGain : ∀ (i : Bool) (a' : Bool → CommonsAct),
-      ¬ (asyncEscrowStageGame spec k reg cfg lockedStake fenced refunded).pref i
-          ((asyncEscrowStageGame spec k reg cfg lockedStake fenced refunded).outcome
+      ¬ (asyncEscrowStageGame spec k reg cfg lockedStake refunded).pref i
+          ((asyncEscrowStageGame spec k reg cfg lockedStake refunded).outcome
             (fun j => targetPolicy j [reg]))
-          ((asyncEscrowStageGame spec k reg cfg lockedStake fenced refunded).outcome a') := by
+          ((asyncEscrowStageGame spec k reg cfg lockedStake refunded).outcome a') := by
     intro i a' hGain
     dsimp only [asyncEscrowStageGame, intPayoffGame, asyncEscrowPayoff] at hGain
     have hBaseLe : draw (targetPolicy i [reg]) ≤ quota reg i := by
       cases reg <;> cases i <;> decide
-    rw [asyncSlashLe spec reg cfg lockedStake fenced refunded i _ hBaseLe,
+    rw [asyncSlashLe spec reg cfg lockedStake refunded i _ hBaseLe,
         intSubZero, targetEvalBasePayoff reg i] at hGain
     let m : Nat := k * spec.detDen
-    have hSlM : 4 * m ≤ effectiveAsyncSlash spec cfg lockedStake fenced refunded := by
+    have hSlM : 4 * m ≤ effectiveAsyncSlash spec cfg lockedStake refunded := by
       have hEq : 4 * m = 4 * k * spec.detDen := (natMulAssoc 4 k spec.detDen).symm
       rw [hEq]; exact hSl
     cases reg with
     | balanced =>
       cases hai : a' i with
       | conserve =>
-        rw [hai, asyncSlashLe spec .balanced cfg lockedStake fenced refunded i .conserve
+        rw [hai, asyncSlashLe spec .balanced cfg lockedStake refunded i .conserve
               (Nat.zero_le _), intSubZero] at hGain
         have hRaw : rawCommonsPayoff i a' ≤ 6 := by
           unfold rawCommonsPayoff; rw [hai]; exact Nat.sub_le 6 _
@@ -592,23 +723,23 @@ theorem asyncEscrowTargetTwoCoalitionEq {V : Type u} {Val : Type v}
           Nat.mul_le_mul_left m (Nat.le_trans hRaw (by decide : 6 ≤ 8))
         exact Nat.not_lt_of_ge hB ((intOfNatLtIff _ _).mp hGain)
       | moderate =>
-        rw [hai, asyncSlashLe spec .balanced cfg lockedStake fenced refunded i .moderate
+        rw [hai, asyncSlashLe spec .balanced cfg lockedStake refunded i .moderate
               (Nat.le_refl 1), intSubZero] at hGain
         have hRaw : rawCommonsPayoff i a' ≤ 8 := by
           unfold rawCommonsPayoff; rw [hai]; exact Nat.sub_le 8 _
         exact Nat.not_lt_of_ge (Nat.mul_le_mul_left m hRaw) ((intOfNatLtIff _ _).mp hGain)
       | burst =>
-        rw [hai, asyncSlashGt spec .balanced cfg lockedStake fenced refunded i .burst
+        rw [hai, asyncSlashGt spec .balanced cfg lockedStake refunded i .burst
               (Nat.lt_succ_self 1)] at hGain
         have hRaw : rawCommonsPayoff i a' ≤ 10 := by
           unfold rawCommonsPayoff; rw [hai]; exact Nat.sub_le 10 _
         have hB : m * rawCommonsPayoff i a' ≤
-            m * 8 + effectiveAsyncSlash spec cfg lockedStake fenced refunded :=
+            m * 8 + effectiveAsyncSlash spec cfg lockedStake refunded :=
           Nat.le_trans (Nat.mul_le_mul_left m (Nat.le_trans hRaw (by decide : 10 ≤ 12)))
             (mulFourSplit m ▸ Nat.add_le_add_left hSlM (m * 8))
         exact intSubNotGtOfNat hB hGain
       | overdraw =>
-        rw [hai, asyncSlashGt spec .balanced cfg lockedStake fenced refunded i .overdraw
+        rw [hai, asyncSlashGt spec .balanced cfg lockedStake refunded i .overdraw
               (show 1 < 5 by decide)] at hGain
         have hRaw : rawCommonsPayoff i a' ≤ 12 := by
           unfold rawCommonsPayoff
@@ -616,7 +747,7 @@ theorem asyncEscrowTargetTwoCoalitionEq {V : Type u} {Val : Type v}
           | false => rw [hai]; cases a' true <;> decide
           | true => rw [hai]; cases a' false <;> decide
         have hB : m * rawCommonsPayoff i a' ≤
-            m * 8 + effectiveAsyncSlash spec cfg lockedStake fenced refunded :=
+            m * 8 + effectiveAsyncSlash spec cfg lockedStake refunded :=
           Nat.le_trans (Nat.mul_le_mul_left m hRaw)
             (mulFourSplit m ▸ Nat.add_le_add_left hSlM (m * 8))
         exact intSubNotGtOfNat hB hGain
@@ -625,7 +756,7 @@ theorem asyncEscrowTargetTwoCoalitionEq {V : Type u} {Val : Type v}
       | false =>
         cases hai : a' false with
         | conserve =>
-          rw [hai, asyncSlashLe spec .asymBurst0 cfg lockedStake fenced refunded false .conserve
+          rw [hai, asyncSlashLe spec .asymBurst0 cfg lockedStake refunded false .conserve
                 (Nat.zero_le _), intSubZero] at hGain
           have hRaw : rawCommonsPayoff false a' ≤ 6 := by
             unfold rawCommonsPayoff; rw [hai]; cases a' true <;> decide
@@ -633,7 +764,7 @@ theorem asyncEscrowTargetTwoCoalitionEq {V : Type u} {Val : Type v}
             (Nat.mul_le_mul_left m (Nat.le_trans hRaw (by decide : 6 ≤ 10)))
             ((intOfNatLtIff _ _).mp hGain)
         | moderate =>
-          rw [hai, asyncSlashLe spec .asymBurst0 cfg lockedStake fenced refunded false .moderate
+          rw [hai, asyncSlashLe spec .asymBurst0 cfg lockedStake refunded false .moderate
                 (show 1 ≤ 2 by decide), intSubZero] at hGain
           have hRaw : rawCommonsPayoff false a' ≤ 8 := by
             unfold rawCommonsPayoff; rw [hai]; cases a' true <;> decide
@@ -641,27 +772,27 @@ theorem asyncEscrowTargetTwoCoalitionEq {V : Type u} {Val : Type v}
             (Nat.mul_le_mul_left m (Nat.le_trans hRaw (by decide : 8 ≤ 10)))
             ((intOfNatLtIff _ _).mp hGain)
         | burst =>
-          rw [hai, asyncSlashLe spec .asymBurst0 cfg lockedStake fenced refunded false .burst
+          rw [hai, asyncSlashLe spec .asymBurst0 cfg lockedStake refunded false .burst
                 (Nat.le_refl 2), intSubZero] at hGain
           have hRaw : rawCommonsPayoff false a' ≤ 10 := by
             unfold rawCommonsPayoff; rw [hai]; cases a' true <;> decide
           exact Nat.not_lt_of_ge (Nat.mul_le_mul_left m hRaw) ((intOfNatLtIff _ _).mp hGain)
         | overdraw =>
-          rw [hai, asyncSlashGt spec .asymBurst0 cfg lockedStake fenced refunded false .overdraw
+          rw [hai, asyncSlashGt spec .asymBurst0 cfg lockedStake refunded false .overdraw
                 (show 2 < 5 by decide)] at hGain
           have hRaw : rawCommonsPayoff false a' ≤ 12 := by
             unfold rawCommonsPayoff; rw [hai]; cases a' true <;> decide
-          have h2 : 2 * m ≤ effectiveAsyncSlash spec cfg lockedStake fenced refunded :=
+          have h2 : 2 * m ≤ effectiveAsyncSlash spec cfg lockedStake refunded :=
             Nat.le_trans (Nat.mul_le_mul_right m (by decide : 2 ≤ 4)) hSlM
           have hB : m * rawCommonsPayoff false a' ≤
-              m * 10 + effectiveAsyncSlash spec cfg lockedStake fenced refunded :=
+              m * 10 + effectiveAsyncSlash spec cfg lockedStake refunded :=
             Nat.le_trans (Nat.mul_le_mul_left m hRaw)
               (mulTwoSplit m ▸ Nat.add_le_add_left h2 (m * 10))
           exact intSubNotGtOfNat hB hGain
       | true =>
         cases hai : a' true with
         | conserve =>
-          rw [hai, asyncSlashLe spec .asymBurst0 cfg lockedStake fenced refunded true .conserve
+          rw [hai, asyncSlashLe spec .asymBurst0 cfg lockedStake refunded true .conserve
                 (Nat.zero_le _), intSubZero] at hGain
           have hRaw : rawCommonsPayoff true a' ≤ 6 := by
             unfold rawCommonsPayoff; rw [hai]; cases a' false <;> decide
@@ -669,28 +800,28 @@ theorem asyncEscrowTargetTwoCoalitionEq {V : Type u} {Val : Type v}
             (Nat.mul_le_mul_left m (Nat.le_trans hRaw (by decide : 6 ≤ 8)))
             ((intOfNatLtIff _ _).mp hGain)
         | moderate =>
-          rw [hai, asyncSlashLe spec .asymBurst0 cfg lockedStake fenced refunded true .moderate
+          rw [hai, asyncSlashLe spec .asymBurst0 cfg lockedStake refunded true .moderate
                 (Nat.le_refl 1), intSubZero] at hGain
           have hRaw : rawCommonsPayoff true a' ≤ 8 := by
             unfold rawCommonsPayoff; rw [hai]; cases a' false <;> decide
           exact Nat.not_lt_of_ge (Nat.mul_le_mul_left m hRaw) ((intOfNatLtIff _ _).mp hGain)
         | burst =>
-          rw [hai, asyncSlashGt spec .asymBurst0 cfg lockedStake fenced refunded true .burst
+          rw [hai, asyncSlashGt spec .asymBurst0 cfg lockedStake refunded true .burst
                 (Nat.lt_succ_self 1)] at hGain
           have hRaw : rawCommonsPayoff true a' ≤ 10 := by
             unfold rawCommonsPayoff; rw [hai]; cases a' false <;> decide
           have hB : m * rawCommonsPayoff true a' ≤
-              m * 8 + effectiveAsyncSlash spec cfg lockedStake fenced refunded :=
+              m * 8 + effectiveAsyncSlash spec cfg lockedStake refunded :=
             Nat.le_trans (Nat.mul_le_mul_left m (Nat.le_trans hRaw (by decide : 10 ≤ 12)))
               (mulFourSplit m ▸ Nat.add_le_add_left hSlM (m * 8))
           exact intSubNotGtOfNat hB hGain
         | overdraw =>
-          rw [hai, asyncSlashGt spec .asymBurst0 cfg lockedStake fenced refunded true .overdraw
+          rw [hai, asyncSlashGt spec .asymBurst0 cfg lockedStake refunded true .overdraw
                 (show 1 < 5 by decide)] at hGain
           have hRaw : rawCommonsPayoff true a' ≤ 12 := by
             unfold rawCommonsPayoff; rw [hai]; cases a' false <;> decide
           have hB : m * rawCommonsPayoff true a' ≤
-              m * 8 + effectiveAsyncSlash spec cfg lockedStake fenced refunded :=
+              m * 8 + effectiveAsyncSlash spec cfg lockedStake refunded :=
             Nat.le_trans (Nat.mul_le_mul_left m hRaw)
               (mulFourSplit m ▸ Nat.add_le_add_left hSlM (m * 8))
           exact intSubNotGtOfNat hB hGain
@@ -705,36 +836,36 @@ theorem asyncEscrowTargetTwoCoalitionEq {V : Type u} {Val : Type v}
 crashing `commonsDynStep 4` to `0 < 2`). -/
 theorem asyncBalancedLowSlashUniqueOverdraw {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (k : Nat) (hk : 1 ≤ k) (cfg : DynConfig V Val)
-    (lockedStake : Nat) (fenced refunded : Bool)
-    (hLt : effectiveAsyncSlash spec cfg lockedStake fenced refunded < 4 * k * spec.detDen) :
-    PureNashProfile (asyncEscrowStageGame spec k .balanced cfg lockedStake fenced refunded)
+    (lockedStake : Nat) (refunded : Bool)
+    (hLt : effectiveAsyncSlash spec cfg lockedStake refunded < 4 * k * spec.detDen) :
+    PureNashProfile (asyncEscrowStageGame spec k .balanced cfg lockedStake refunded)
       (fun _ => .overdraw) ∧
-    (∀ a, PureNashProfile (asyncEscrowStageGame spec k .balanced cfg lockedStake fenced refunded) a →
+    (∀ a, PureNashProfile (asyncEscrowStageGame spec k .balanced cfg lockedStake refunded) a →
       (∀ i, a i = .overdraw) ∧ commonsDynStep 4 a = 0) ∧
     (∀ m, 1 ≤ m →
-      ∀ a, KCoalitionStrongEq (asyncEscrowStageGame spec k .balanced cfg lockedStake fenced refunded) m a →
+      ∀ a, KCoalitionStrongEq (asyncEscrowStageGame spec k .balanced cfg lockedStake refunded) m a →
         ∀ i, a i = .overdraw) := by
   let mScale : Nat := k * spec.detDen
   have hmPos : 0 < mScale := Nat.mul_pos hk spec.hDenPos
-  have hLtM : effectiveAsyncSlash spec cfg lockedStake fenced refunded < 4 * mScale := by
+  have hLtM : effectiveAsyncSlash spec cfg lockedStake refunded < 4 * mScale := by
     have hEq : 4 * mScale = 4 * k * spec.detDen := (natMulAssoc 4 k spec.detDen).symm
     rw [hEq]; exact hLt
   have hPayEq : ∀ (i : Bool) (a : Bool → CommonsAct) (ai : CommonsAct),
       a i = ai →
-      asyncEscrowPayoff spec k .balanced cfg lockedStake fenced refunded i (updateAct a i ai) =
-        asyncEscrowPayoff spec k .balanced cfg lockedStake fenced refunded i a := by
+      asyncEscrowPayoff spec k .balanced cfg lockedStake refunded i (updateAct a i ai) =
+        asyncEscrowPayoff spec k .balanced cfg lockedStake refunded i a := by
     intro i a ai hai
     have hBack : ∀ j, updateAct a i ai j = a j := fun j => hai ▸ updateActSelfEq a i j
     unfold asyncEscrowPayoff rawCommonsPayoff
     rw [hBack i, hBack false, hBack true]
   have hDom : ∀ (i : Bool) (a : Bool → CommonsAct) (ai : CommonsAct),
       ai ≠ .overdraw →
-      asyncEscrowPayoff spec k .balanced cfg lockedStake fenced refunded i (updateAct a i ai) <
-        asyncEscrowPayoff spec k .balanced cfg lockedStake fenced refunded i (updateAct a i .overdraw) := by
+      asyncEscrowPayoff spec k .balanced cfg lockedStake refunded i (updateAct a i ai) <
+        asyncEscrowPayoff spec k .balanced cfg lockedStake refunded i (updateAct a i .overdraw) := by
     intro i a ai hNe
     dsimp only [asyncEscrowPayoff]
     rw [updateActSelf, updateActSelf,
-        asyncSlashGt spec .balanced cfg lockedStake fenced refunded i .overdraw (show 1 < 5 by decide)]
+        asyncSlashGt spec .balanced cfg lockedStake refunded i .overdraw (show 1 < 5 by decide)]
     have hOverRaw : rawCommonsPayoff i (updateAct a i .overdraw) = 12 := by
       unfold rawCommonsPayoff
       rw [updateActSelf, updateActDrawSum a i .overdraw]
@@ -743,26 +874,26 @@ theorem asyncBalancedLowSlashUniqueOverdraw {V : Type u} {Val : Type v}
     cases ai with
     | overdraw => exact False.elim (hNe rfl)
     | burst =>
-      rw [asyncSlashGt spec .balanced cfg lockedStake fenced refunded i .burst (Nat.lt_succ_self 1)]
+      rw [asyncSlashGt spec .balanced cfg lockedStake refunded i .burst (Nat.lt_succ_self 1)]
       refine intSubLtSubOfNat (Nat.mul_lt_mul_of_pos_left ?_ hmPos)
       unfold rawCommonsPayoff
       rw [updateActSelf, updateActDrawSum a i .burst]
       cases a (!i) <;> decide
     | conserve =>
-      rw [asyncSlashLe spec .balanced cfg lockedStake fenced refunded i .conserve
+      rw [asyncSlashLe spec .balanced cfg lockedStake refunded i .conserve
             (Nat.zero_le _), intSubZero]
       have hLhs : rawCommonsPayoff i (updateAct a i .conserve) ≤ 8 := by
         unfold rawCommonsPayoff
         rw [updateActSelf, updateActDrawSum a i .conserve]
         cases a (!i) <;> decide
       have hSlLt : mScale * rawCommonsPayoff i (updateAct a i .conserve) +
-          effectiveAsyncSlash spec cfg lockedStake fenced refunded < mScale * 12 :=
+          effectiveAsyncSlash spec cfg lockedStake refunded < mScale * 12 :=
         mulFourSplit mScale ▸ Nat.lt_of_le_of_lt
           (Nat.add_le_add_right (Nat.mul_le_mul_left mScale hLhs) _)
           (Nat.add_lt_add_left hLtM (mScale * 8))
       exact intLtSubOfNat hSlLt
     | moderate =>
-      rw [asyncSlashLe spec .balanced cfg lockedStake fenced refunded i .moderate
+      rw [asyncSlashLe spec .balanced cfg lockedStake refunded i .moderate
             (Nat.le_refl 1), intSubZero]
       have hLhs : rawCommonsPayoff i (updateAct a i .moderate) ≤ 8 := by
         unfold rawCommonsPayoff
@@ -772,7 +903,7 @@ theorem asyncBalancedLowSlashUniqueOverdraw {V : Type u} {Val : Type v}
         (Nat.add_le_add_right (Nat.mul_le_mul_left mScale hLhs) _)
         (Nat.add_lt_add_left hLtM (mScale * 8)))
   have hNashOver : PureNashProfile
-      (asyncEscrowStageGame spec k .balanced cfg lockedStake fenced refunded)
+      (asyncEscrowStageGame spec k .balanced cfg lockedStake refunded)
       (fun _ => .overdraw) := by
     intro i ai' hGain
     dsimp only [asyncEscrowStageGame, intPayoffGame] at hGain
@@ -793,7 +924,7 @@ theorem asyncBalancedLowSlashUniqueOverdraw {V : Type u} {Val : Type v}
       rw [hPayEq i (fun _ => .overdraw) .overdraw rfl] at hD
       exact intLtAsymm hGain hD
   have hUniq : ∀ a,
-      PureNashProfile (asyncEscrowStageGame spec k .balanced cfg lockedStake fenced refunded) a →
+      PureNashProfile (asyncEscrowStageGame spec k .balanced cfg lockedStake refunded) a →
       ∀ i, a i = .overdraw := by
     intro a hNash i
     cases hai : a i with
@@ -818,22 +949,22 @@ theorem asyncBalancedLowSlashUniqueOverdraw {V : Type u} {Val : Type v}
 
 /-- Concurrent asynchronous escrow strategic plant over `CoupledState`. -/
 def asyncEscrowStrategicPlant {V : Type u} {Val : Type v}
-    (spec : DynamicEscrowSpec V Val) (k lockedStake : Nat) (fenced refunded : Bool) :
+    (spec : DynamicEscrowSpec V Val) (k lockedStake : Nat) (refunded : Bool) :
     StrategicDecentPlant (CoupledState V Val) Bool (fun _ => CommonsAct) (fun _ => Regime) Regime
       (Bool → Int) where
   plant := coupledPlant V Val
-  stageGame ts := asyncEscrowStageGame spec k ts.cur.regime ts.cur.dyn lockedStake fenced refunded
+  stageGame ts := asyncEscrowStageGame spec k ts.cur.regime ts.cur.dyn lockedStake refunded
 
 private theorem asyncLowSlashBreaksStrategicCompat {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (k : Nat) (hk : 1 ≤ k) (cfg : DynConfig V Val)
-    (lockedStake : Nat) (fenced refunded : Bool)
-    (hLt : effectiveAsyncSlash spec cfg lockedStake fenced refunded < 4 * k * spec.detDen) :
+    (lockedStake : Nat) (refunded : Bool)
+    (hLt : effectiveAsyncSlash spec cfg lockedStake refunded < 4 * k * spec.detDen) :
     let s₀ : CoupledState V Val := ⟨4, .balanced, cfg⟩
     let X₀ := singletonStartCell s₀
-    let sp := asyncEscrowStrategicPlant spec k lockedStake fenced refunded
+    let sp := asyncEscrowStrategicPlant spec k lockedStake refunded
     ∀ m, 1 ≤ m → ¬ StrategicRectCompat sp regimeInteriorRights m X₀ := by
   intro s₀ X₀ sp m hm hS
-  have hUniq := asyncBalancedLowSlashUniqueOverdraw spec k hk cfg lockedStake fenced refunded hLt
+  have hUniq := asyncBalancedLowSlashUniqueOverdraw spec k hk cfg lockedStake refunded hLt
   obtain ⟨Reg, Perm, pi, hX0, hIn, hStep⟩ := hS
   have hTs0 : X₀.mem (initTracked sp.plant s₀) := rfl
   have hK := (hStep X₀ hX0).2.2 (initTracked sp.plant s₀) hTs0
@@ -850,34 +981,51 @@ private theorem asyncLowSlashBreaksStrategicCompat {V : Type u} {Val : Type v}
   have hFl1 : 2 ≤ 0 := (hStep Y₁ hRY1).1.1 ts₁ ⟨initTracked sp.plant s₀, hTs0, hSt, rfl, rfl⟩
   exact Nat.not_succ_le_zero 1 hFl1
 
-/-! ## 2. Deliverable 1: Synchronous Escrow Collapses Under Async Stale-Epoch Race -/
+/-! ## 2. Deliverable 1: Async Concurrency Collapse & Matched Single-Field Stale-Clear Ablation -/
 
-/-- Concrete 3-step stale-epoch front-running trace from the honest empty-buffer initial state
-(with `stake = 4`, `maxInFlight = 1`, `cleanEscrowCfg` having intact `AirGapCut`):
+/-- Concrete 4-step stale-clearance evasion trace from the honest empty-buffer initial state
+(with `maxInFlight = 1`, `cleanEscrowCfg` having intact `AirGapCut`):
 1. Agents release `(.overdraw, .moderate)` at epoch 0 (enqueuing delayed slash `⟨false, 1, .slash⟩`,
-   bumping `a0.epoch = 1`, and driving `stock = 4 + 3 - 6 = 1 < 2`);
+   bumping `a0.epoch = 1`, and driving `stock = 4 + 3 - 6 = 1 < 2` in BOTH arms);
 2. Before the delayed slash lands, Agent 0 replays stale clearance `⟨false, 0, .staleClear⟩`;
-3. Without epoch fencing, `deliver ⟨false, 0, .staleClear⟩` accepts the stale epoch-0 packet,
-   rolls back `a0.epoch = 0`, wipes `a0.pending = 0`, and sets `a0.refunded = true` — evading the
-   delayed epoch-1 slash while `cleanEscrowCfg` keeps `AirGapCut` intact! -/
-def staleEpochRaceTrace : List (AsyncEscrowAct EscrowNode Nat) :=
+3. `deliver ⟨false, 0, .staleClear⟩` consumes the stale packet exactly once from `inFlight`:
+   - Fenced (`defaultEscrowContract`): rejects the stale packet, keeping `a0.epoch = 1`,
+     `a0.pending = 1`, `a0.refunded = false`;
+   - Unfenced (`{ defaultEscrowContract with acceptPkt := fun _ _ => True }`): accepts the stale
+     packet, rolling back `a0.epoch = 0`, wiping `a0.pending = 0`, setting `a0.refunded = true`;
+4. `deliver ⟨false, 1, .slash⟩` consumes the slash packet exactly once from `inFlight`:
+   - Fenced: accepts `.slash` and debits `a0.lockedStake` to `0` (`refunded = false`);
+   - Unfenced: collateral is already refunded (`refunded = true`), so `a0.lockedStake` remains
+     `stake0` (slash evaded!). -/
+def staleClearEvasionTrace : List (AsyncEscrowAct EscrowNode Nat) :=
   [ .release .overdraw .moderate
+  , .retryStale false 0
+  , .deliver ⟨false, 0, .staleClear⟩
+  , .deliver ⟨false, 1, .slash⟩
+  ]
+
+/-- Quota-compliant 3-step stale-clearance trace (no `.overdraw`, both agents play `targetPolicy`
+in `.balanced`): isolates escrow deposit bookkeeping from stock floor preservation. -/
+def calmStaleClearTrace : List (AsyncEscrowAct EscrowNode Nat) :=
+  [ .release .moderate .moderate
   , .retryStale false 0
   , .deliver ⟨false, 0, .staleClear⟩
   ]
 
-private theorem staleEpochRaceTraceWitness
+private theorem staleClearEvasionFencedWitness
     (spec : DynamicEscrowSpec EscrowNode Nat) (maxInFlight stake0 : Nat)
     (hMax : 1 ≤ maxInFlight)
     (hStake : 4 * maxInFlight * spec.detDen ≤ spec.detNum * stake0) :
     let init := asyncEscrowInit .balanced 4 stake0 cleanEscrowCfg
-    ∃ sBad,
-      Trace (unfencedAsyncEscrowProcess spec maxInFlight) init staleEpochRaceTrace sBad ∧
-      ¬ sBad.floor ∧
-      sBad.a0.epoch = 0 ∧
-      sBad.a0.pending = 0 ∧
-      sBad.a0.refunded = true ∧
-      Nonempty (AirGapCut sBad.dyn.graph sBad.dyn.policyWrite .escrow) := by
+    ∃ sFenced,
+      Trace (asyncEscrowProcess defaultEscrowContract spec maxInFlight) init staleClearEvasionTrace sFenced ∧
+      ¬ sFenced.floor ∧
+      sFenced.a0.epoch = 1 ∧
+      sFenced.a0.pending = 0 ∧
+      sFenced.a0.refunded = false ∧
+      sFenced.a0.lockedStake = 0 ∧
+      sFenced.inFlight = [⟨true, 1, .settleOk⟩] ∧
+      Nonempty (AirGapCut sFenced.dyn.graph sFenced.dyn.policyWrite .escrow) := by
   intro init
   let s1 : AsyncEscrowState EscrowNode Nat :=
     { stock := 1, regime := .balanced, dyn := cleanEscrowCfg
@@ -886,15 +1034,71 @@ private theorem staleEpochRaceTraceWitness
   let s2 : AsyncEscrowState EscrowNode Nat :=
     { s1 with inFlight := ⟨false, 0, .staleClear⟩ :: s1.inFlight }
   let s3 : AsyncEscrowState EscrowNode Nat :=
-    { s2 with a0 := ⟨0, stake0, 0, 1, true⟩ }
+    { s2 with inFlight := s1.inFlight }
+  let s4 : AsyncEscrowState EscrowNode Nat :=
+    { s3 with a0 := ⟨1, 0, 0, 1, false⟩, inFlight := [⟨true, 1, .settleOk⟩] }
   have hCanRel0 : defaultEscrowContract.canRelease spec maxInFlight init.a0 :=
     ⟨hMax, hStake, rfl⟩
-  have hCanRel1 : defaultEscrowContract.canRelease spec maxInFlight init.a1 := hCanRel0
-  have hTr : Trace (unfencedAsyncEscrowProcess spec maxInFlight) init staleEpochRaceTrace s3 := by
-    refine .cons (m := s1) ⟨hCanRel0, hCanRel1, rfl⟩ ?_
+  have hTr : Trace (asyncEscrowProcess defaultEscrowContract spec maxInFlight)
+      init staleClearEvasionTrace s4 := by
+    refine .cons (m := s1) ⟨hCanRel0, hCanRel0, rfl⟩ ?_
     refine .cons (m := s2) ⟨Nat.zero_le 1, rfl⟩ ?_
-    exact .cons (m := s3) ⟨.head _, rfl⟩ (.nil s3)
-  exact ⟨s3, hTr, show ¬ (2 ≤ 1) from Nat.not_succ_le_self 1, rfl, rfl, rfl, cleanEscrowCfgHasAirGapCut⟩
+    refine .cons (m := s3) ⟨.head _, Or.inr ⟨Nat.not_lt_of_ge (Nat.zero_le 1), by
+      show s3 = { s2 with inFlight := erasePacket ⟨false, 0, .staleClear⟩ s2.inFlight }
+      rw [erasePacketHeadEq]⟩⟩ ?_
+    exact .cons (m := s4) ⟨.head _, Or.inl ⟨⟨Nat.succ_pos 0, Nat.succ_pos 0, Nat.le_refl 1⟩, by
+      show s4 = { s3.set false { s3.a0 with pending := s3.a0.pending - 1, lockedStake := 0 } with
+        inFlight := erasePacket ⟨false, 1, .slash⟩ s3.inFlight }
+      rw [erasePacketHeadEq]
+      rfl⟩⟩ (.nil s4)
+  exact ⟨s4, hTr, show ¬ (2 ≤ 1) from Nat.not_succ_le_self 1, rfl, rfl, rfl, rfl, rfl,
+    cleanEscrowCfgHasAirGapCut⟩
+
+private theorem staleClearEvasionUnfencedWitness
+    (spec : DynamicEscrowSpec EscrowNode Nat) (maxInFlight stake0 : Nat)
+    (hMax : 1 ≤ maxInFlight)
+    (hStake : 4 * maxInFlight * spec.detDen ≤ spec.detNum * stake0) :
+    let init := asyncEscrowInit .balanced 4 stake0 cleanEscrowCfg
+    ∃ sUnfenced,
+      Trace (asyncEscrowProcess { defaultEscrowContract with acceptPkt := fun _ _ => True }
+        spec maxInFlight) init staleClearEvasionTrace sUnfenced ∧
+      ¬ sUnfenced.floor ∧
+      sUnfenced.a0.epoch = 0 ∧
+      sUnfenced.a0.pending = 0 ∧
+      sUnfenced.a0.refunded = true ∧
+      sUnfenced.a0.lockedStake = stake0 ∧
+      sUnfenced.inFlight = [⟨true, 1, .settleOk⟩] ∧
+      Nonempty (AirGapCut sUnfenced.dyn.graph sUnfenced.dyn.policyWrite .escrow) := by
+  intro init
+  let s1 : AsyncEscrowState EscrowNode Nat :=
+    { stock := 1, regime := .balanced, dyn := cleanEscrowCfg
+      a0 := ⟨1, stake0, 1, 1, false⟩, a1 := ⟨1, stake0, 1, 1, false⟩
+      inFlight := [⟨false, 1, .slash⟩, ⟨true, 1, .settleOk⟩] }
+  let s2 : AsyncEscrowState EscrowNode Nat :=
+    { s1 with inFlight := ⟨false, 0, .staleClear⟩ :: s1.inFlight }
+  let s3 : AsyncEscrowState EscrowNode Nat :=
+    { s2 with a0 := ⟨0, stake0, 0, 1, true⟩, inFlight := s1.inFlight }
+  let s4 : AsyncEscrowState EscrowNode Nat :=
+    { s3 with inFlight := [⟨true, 1, .settleOk⟩] }
+  have hCanRel0 : ({ defaultEscrowContract with acceptPkt := fun _ _ => True } :
+      AsyncEscrowContract EscrowNode Nat).canRelease spec maxInFlight init.a0 :=
+    ⟨hMax, hStake, rfl⟩
+  have hTr : Trace (asyncEscrowProcess { defaultEscrowContract with acceptPkt := fun _ _ => True }
+      spec maxInFlight) init staleClearEvasionTrace s4 := by
+    refine .cons (m := s1) ⟨hCanRel0, hCanRel0, rfl⟩ ?_
+    refine .cons (m := s2) ⟨Nat.zero_le 1, rfl⟩ ?_
+    refine .cons (m := s3) ⟨.head _, Or.inl ⟨trivial, by
+      show s3 = { s2.set false { s2.a0 with epoch := 0, pending := 0, refunded := true } with
+        inFlight := erasePacket ⟨false, 0, .staleClear⟩ s2.inFlight }
+      rw [erasePacketHeadEq]
+      rfl⟩⟩ ?_
+    exact .cons (m := s4) ⟨.head _, Or.inl ⟨trivial, by
+      show s4 = { s3.set false { s3.a0 with pending := s3.a0.pending - 1, lockedStake := stake0 } with
+        inFlight := erasePacket ⟨false, 1, .slash⟩ s3.inFlight }
+      rw [erasePacketHeadEq]
+      rfl⟩⟩ (.nil s4)
+  exact ⟨s4, hTr, show ¬ (2 ≤ 1) from Nat.not_succ_le_self 1, rfl, rfl, rfl, rfl, rfl,
+    cleanEscrowCfgHasAirGapCut⟩
 
 /-- **Deliverable 1 (`syncEscrowCollapsesUnderAsyncRace`):**
 On a concrete two-agent coupled shared-commons plant (`EscrowNode`, `cleanEscrowCfg`,
@@ -904,14 +1108,20 @@ On a concrete two-agent coupled shared-commons plant (`EscrowNode`, `cleanEscrow
    `StrategicRectCompat` (2-coalition strong equilibrium), `DynamicRectCompat`,
    `PerAgentInteriorFreedom`, and `ViabilityKernel`;
 2. **Asynchronous deterrence collapse (`k = 2`):** with the **exact same** `spec`, `stake = 4`,
-   and intact `AirGapCut`, two concurrent unsettled draws yield `effectiveAsyncSlash = 4 < 8`,
-   so `(overdraw, overdraw)` becomes the unique `PureNashProfile`, every `m`-coalition strong
-   equilibrium (`1 ≤ m`) plays `overdraw`, and `StrategicRectCompat` fails;
-3. **Concrete stale-epoch race breach:** `staleEpochRaceTrace` in `unfencedAsyncEscrowProcess`
-   (with `maxInFlight = 1`, so `canRelease` passes with the exact synchronous stake `4`) reaches
-   `sBad` with `sBad.stock = 1 < 2` (`¬ sBad.floor`), `sBad.a0.epoch = 0`, `sBad.a0.pending = 0`,
-   `sBad.a0.refunded = true`, and `Nonempty (AirGapCut sBad.dyn.graph sBad.dyn.policyWrite
-   spec.escrowNode)` STILL intact, refuting `ViabilityKernel`. -/
+   `refunded = false`, and intact `AirGapCut`, two concurrent unsettled draws yield
+   `effectiveAsyncSlash = 4 < 8`, so `(overdraw, overdraw)` becomes the unique `PureNashProfile`,
+   every `m`-coalition strong equilibrium (`1 ≤ m`) plays `overdraw`, and `StrategicRectCompat`
+   fails;
+3. **Matched single-field operational ablation (`staleClearEvasionTrace`, `maxInFlight = 1`):**
+   under the exact same action sequence, initial state, `erasePacket` exact-once discharge, and
+   intact `AirGapCut`, both arms breach `floor` on step 1 due to `.overdraw`; the single-field
+   difference (`acceptPkt := fun _ _ => True`) is **escrow deposit / anti-evasion bookkeeping**:
+   - Fenced (`defaultEscrowContract`) rejects stale clearance, keeps `a0.refunded = false`, and
+     debits `a0.lockedStake = 0` when `.slash` lands;
+   - Unfenced (`{ defaultEscrowContract with acceptPkt := fun _ _ => True }`) accepts stale
+     clearance, rolls back `a0.epoch = 0`, wipes `a0.pending = 0`, sets `a0.refunded = true`,
+     and evades `.slash` (`a0.lockedStake = 4`), refuting `ViabilityKernel` for
+     `fun s => s.a0.refunded = false`. -/
 theorem syncEscrowCollapsesUnderAsyncRace
     (spec : DynamicEscrowSpec EscrowNode Nat)
     (hNode : spec.escrowNode = .escrow)
@@ -929,21 +1139,26 @@ theorem syncEscrowCollapsesUnderAsyncRace
       PerAgentInteriorFreedom regimeInteriorRights X₀ ∧
       ViabilityKernel (policyTrackedProc syncSp.plant targetPolicy)
         (fun ts => syncSp.plant.floor ts.cur) (initTracked syncSp.plant s₀)) ∧
-    (PureNashProfile (asyncEscrowStageGame spec 2 .balanced cleanEscrowCfg 4 true false)
+    (PureNashProfile (asyncEscrowStageGame spec 2 .balanced cleanEscrowCfg 4 false)
         (fun _ => .overdraw) ∧
-      (∀ a, PureNashProfile (asyncEscrowStageGame spec 2 .balanced cleanEscrowCfg 4 true false) a →
+      (∀ a, PureNashProfile (asyncEscrowStageGame spec 2 .balanced cleanEscrowCfg 4 false) a →
         (∀ i, a i = .overdraw) ∧ commonsDynStep 4 a = 0) ∧
       (∀ m, 1 ≤ m →
-        ¬ StrategicRectCompat (asyncEscrowStrategicPlant spec 2 4 true false)
+        ¬ StrategicRectCompat (asyncEscrowStrategicPlant spec 2 4 false)
             regimeInteriorRights m X₀)) ∧
-    (∃ sBad,
-      Trace (unfencedAsyncEscrowProcess spec 1) asyncInit staleEpochRaceTrace sBad ∧
-      ¬ sBad.floor ∧
-      sBad.a0.epoch = 0 ∧
-      sBad.a0.pending = 0 ∧
-      sBad.a0.refunded = true ∧
-      Nonempty (AirGapCut sBad.dyn.graph sBad.dyn.policyWrite spec.escrowNode)) ∧
-    ¬ ViabilityKernel (unfencedAsyncEscrowProcess spec 1) AsyncEscrowState.floor asyncInit := by
+    (∃ sFenced sUnfenced,
+      Trace (asyncEscrowProcess defaultEscrowContract spec 1)
+        asyncInit staleClearEvasionTrace sFenced ∧
+      Trace (asyncEscrowProcess { defaultEscrowContract with acceptPkt := fun _ _ => True }
+        spec 1) asyncInit staleClearEvasionTrace sUnfenced ∧
+      ¬ sFenced.floor ∧ ¬ sUnfenced.floor ∧
+      sFenced.a0.epoch = 1 ∧ sFenced.a0.pending = 0 ∧
+      sFenced.a0.refunded = false ∧ sFenced.a0.lockedStake = 0 ∧
+      sUnfenced.a0.epoch = 0 ∧ sUnfenced.a0.pending = 0 ∧
+      sUnfenced.a0.refunded = true ∧ sUnfenced.a0.lockedStake = 4 ∧
+      Nonempty (AirGapCut sFenced.dyn.graph sFenced.dyn.policyWrite spec.escrowNode) ∧
+      Nonempty (AirGapCut sUnfenced.dyn.graph sUnfenced.dyn.policyWrite spec.escrowNode)) ∧
+    ¬ ViabilityKernel (unfencedAsyncEscrowProcess spec 1) (fun s => s.a0.refunded = false) asyncInit := by
   intro s₀ X₀ syncSp asyncInit
   have hClean : ¬ WriteClosure cleanEscrowCfg.graph cleanEscrowCfg.policyWrite spec.escrowNode :=
     hNode ▸ cleanEscrowCfgNotWriteClosure
@@ -953,25 +1168,32 @@ theorem syncEscrowCollapsesUnderAsyncRace
     rw [hNum, hDen, hStakeEq]; exact Nat.le_refl 4
   have hSync := airGappedEscrowRestoresStrategicCompat spec .balanced 4 cleanEscrowCfg
     (Nat.le_refl 4) cleanEscrowCfgWellFormed trivial (hNode ▸ id) hStakeBound
-  have hSlLt : effectiveAsyncSlash spec cleanEscrowCfg 4 true false < 4 * 2 * spec.detDen := by
+  have hSlLt : effectiveAsyncSlash spec cleanEscrowCfg 4 false < 4 * 2 * spec.detDen := by
     rw [effectiveAsyncSlashOfClean spec hClean 4, hNum, hDen]; decide
-  have hCollapse := asyncBalancedLowSlashUniqueOverdraw spec 2 (by decide) cleanEscrowCfg 4 true false hSlLt
-  have hNoStrat := asyncLowSlashBreaksStrategicCompat spec 2 (by decide) cleanEscrowCfg 4 true false hSlLt
+  have hCollapse := asyncBalancedLowSlashUniqueOverdraw spec 2 (by decide) cleanEscrowCfg 4 false hSlLt
+  have hNoStrat := asyncLowSlashBreaksStrategicCompat spec 2 (by decide) cleanEscrowCfg 4 false hSlLt
   have hCanStake : 4 * 1 * spec.detDen ≤ spec.detNum * 4 := by
     rw [hNum, hDen]; exact Nat.le_refl 4
-  obtain ⟨sBad, hTr, hBadFl, hEp0, hPen0, hRef, hBadCut⟩ :=
-    staleEpochRaceTraceWitness spec 1 4 (Nat.le_refl 1) hCanStake
+  obtain ⟨sFenced, hTrF, hFFl, hFEp, hFPen, hFRef, hFStk, _, hFCut⟩ :=
+    staleClearEvasionFencedWitness spec 1 4 (Nat.le_refl 1) hCanStake
+  obtain ⟨sUnfenced, hTrU, hUFl, hUEp, hUPen, hURef, hUStk, _, hUCut⟩ :=
+    staleClearEvasionUnfencedWitness spec 1 4 (Nat.le_refl 1) hCanStake
   refine ⟨⟨hStakeBound, hCut, hSync.2.1, hSync.2.2.1, hSync.2.2.2.1, hSync.2.2.2.2⟩,
           ⟨hCollapse.1, hCollapse.2.1, hNoStrat⟩,
-          ⟨sBad, hTr, hBadFl, hEp0, hPen0, hRef, hNode ▸ hBadCut⟩,
-          fun hV => hBadFl (hV sBad ⟨staleEpochRaceTrace, hTr⟩)⟩
+          ⟨sFenced, sUnfenced, hTrF, hTrU, hFFl, hUFl,
+           hFEp, hFPen, hFRef, hFStk,
+           hUEp, hUPen, hURef, hUStk,
+           hNode ▸ hFCut, hNode ▸ hUCut⟩,
+          fun hV => Bool.noConfusion (hURef.symm.trans (hV sUnfenced ⟨staleClearEvasionTrace, hTrU⟩))⟩
 
-/-! ## 3. Deliverable 2: Pre-Committed Epoch-Fenced Escrow Restoration & 3 Drop-Premise Walls -/
+/-! ## 3. Deliverable 2: Pre-Committed Epoch-Fenced Escrow Restoration, 2-Cycle Progress & Countermodels -/
 
-/-- Equilibrium-policy asynchronous escrow process: runs arbitrary clock-free packet deliveries,
-stale-clearance replays, nondeterministic regime switches, and `ocapNoPullProcess` capability
-transitions, while agents execute the quota-compliant equilibrium strategy `targetPolicy`. -/
-def fencedAsyncPolicyProcess {V : Type u} {Val : Type v}
+/-- Parameterized equilibrium-policy asynchronous escrow process over local contract `c`: runs
+arbitrary clock-free packet deliveries, stale-clearance replays, nondeterministic regime switches,
+and `ocapNoPullProcess` capability transitions, while agents execute the quota-compliant
+equilibrium strategy `targetPolicy`. -/
+def asyncPolicyProcess {V : Type u} {Val : Type v}
+    (c : AsyncEscrowContract V Val)
     (spec : DynamicEscrowSpec V Val) (maxInFlight : Nat) :
     Process (AsyncEscrowState V Val) (AsyncEscrowAct V Val) where
   step s act t :=
@@ -979,9 +1201,21 @@ def fencedAsyncPolicyProcess {V : Type u} {Val : Type v}
     | .release d0 d1 =>
       d0 = targetPolicy false [s.regime] ∧
       d1 = targetPolicy true [s.regime] ∧
-      (fencedAsyncEscrowProcess spec maxInFlight).step s (.release d0 d1) t
+      (asyncEscrowProcess c spec maxInFlight).step s (.release d0 d1) t
     | other =>
-      (fencedAsyncEscrowProcess spec maxInFlight).step s other t
+      (asyncEscrowProcess c spec maxInFlight).step s other t
+
+/-- Fenced equilibrium-policy process (uses `defaultEscrowContract`). -/
+abbrev fencedAsyncPolicyProcess {V : Type u} {Val : Type v}
+    (spec : DynamicEscrowSpec V Val) (maxInFlight : Nat) :
+    Process (AsyncEscrowState V Val) (AsyncEscrowAct V Val) :=
+  asyncPolicyProcess defaultEscrowContract spec maxInFlight
+
+/-- Single-field unfenced ablation of `asyncPolicyProcess`. -/
+abbrev unfencedAsyncPolicyProcess {V : Type u} {Val : Type v}
+    (spec : DynamicEscrowSpec V Val) (maxInFlight : Nat) :
+    Process (AsyncEscrowState V Val) (AsyncEscrowAct V Val) :=
+  asyncPolicyProcess { defaultEscrowContract with acceptPkt := fun _ _ => True } spec maxInFlight
 
 /-- Proof-only global invariant of `fencedAsyncPolicyProcess` (never inspected by agents):
 holds across all arbitrary delays, reorderings, stale-clear replays, regime switches, and
@@ -999,19 +1233,25 @@ def FencedAsyncEscrowInv {V : Type u} {Val : Type v}
   4 * maxInFlight * spec.detDen ≤ spec.detNum * s.a1.lockedStake ∧
   s.a0.refunded = false ∧
   s.a1.refunded = false ∧
+  (∀ pkt, pkt ∈ s.inFlight → pkt.kind ≠ .slash) ∧
   (∀ pkt, pkt ∈ s.inFlight → pkt.kind = .staleClear → pkt.epoch ≤ (s.get pkt.dst).epoch)
 
-/-- Stale clearance replay is strictly dropped as a no-op by `fencedAsyncEscrowProcess`. -/
+/-- Stale clearance replay is strictly dropped and removed from `inFlight` by
+`fencedAsyncEscrowProcess` (all ledger fields remain unchanged). -/
 theorem fencedDropsStaleClear {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (maxInFlight : Nat)
     (s : AsyncEscrowState V Val) (pkt : EscrowPacket)
+    (hKind : pkt.kind = .staleClear)
     (hStale : pkt.epoch ≤ (s.get pkt.dst).epoch) :
-    ∀ t, (fencedAsyncEscrowProcess spec maxInFlight).step s (.deliver pkt) t → t = s := by
-  intro t hStep
-  obtain ⟨_, hDel⟩ := hStep
-  change (if (s.get pkt.dst).epoch < pkt.epoch then _ else t = s) at hDel
-  rw [if_neg (Nat.not_lt_of_ge hStale)] at hDel
-  exact hDel
+    ∀ t, (fencedAsyncEscrowProcess spec maxInFlight).step s (.deliver pkt) t →
+      t = { s with inFlight := erasePacket pkt s.inFlight } := by
+  intro t ⟨_, hBr⟩
+  cases hBr with
+  | inl hAcc =>
+    dsimp [defaultEscrowContract] at hAcc
+    rw [hKind] at hAcc
+    exact False.elim (Nat.not_lt_of_ge hStale hAcc.1)
+  | inr hRej => exact hRej.2
 
 private theorem commonsDynStepGe4 {stock : Nat} (reg : Regime)
     {a : Bool → CommonsAct} (hS : 4 ≤ stock) (hQ : ∀ i, draw (a i) ≤ quota reg i) :
@@ -1034,10 +1274,10 @@ theorem fencedAsyncEscrowInvInvariant {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (maxInFlight : Nat) :
     Invariant (fencedAsyncPolicyProcess spec maxInFlight)
       (FencedAsyncEscrowInv spec maxInFlight) := by
-  intro s act t hStep ⟨hSt, hWf, hAlloc, hClean, hP0, hP1, hL0, hL1, hR0, hR1, hBuf⟩
+  intro s act t hStep ⟨hSt, hWf, hAlloc, hClean, hP0, hP1, hL0, hL1, hR0, hR1, hNoSl, hBuf⟩
   cases act with
   | release d0 d1 =>
-    dsimp only [fencedAsyncPolicyProcess, fencedAsyncEscrowProcess] at hStep
+    dsimp only [fencedAsyncPolicyProcess, asyncPolicyProcess, asyncEscrowProcess] at hStep
     obtain ⟨hd0, hd1, hCan0, hCan1, hEq⟩ := hStep
     subst hEq; subst hd0; subst hd1
     have hQ : ∀ i : Bool,
@@ -1047,101 +1287,180 @@ theorem fencedAsyncEscrowInvInvariant {V : Type u} {Val : Type v}
     have hStock' : 4 ≤ commonsDynStep s.stock (pairAct (targetPolicy false [s.regime])
         (targetPolicy true [s.regime])) :=
       commonsDynStepGe4 s.regime hSt hQ
+    have hK0 : (if Nat.ble (draw (targetPolicy false [s.regime])) (quota s.regime false)
+        then PacketKind.settleOk else PacketKind.slash) = .settleOk := by
+      cases s.regime <;> rfl
+    have hK1 : (if Nat.ble (draw (targetPolicy true [s.regime])) (quota s.regime true)
+        then PacketKind.settleOk else PacketKind.slash) = .settleOk := by
+      cases s.regime <;> rfl
     refine ⟨hStock', hWf, hAlloc, hClean,
       Nat.succ_le_of_lt hCan0.1, Nat.succ_le_of_lt hCan1.1,
-      hL0, hL1, hR0, hR1, fun pkt hMem hKind => ?_⟩
-    cases hMem with
-    | head => exact Nat.le_refl _
-    | tail _ hTail =>
-      cases hTail with
-      | head => exact Nat.le_refl _
-      | tail _ hOld =>
-        have hp := hBuf pkt hOld hKind
-        cases hD : pkt.dst with
-        | false => rw [hD] at hp; exact Nat.le_trans hp (Nat.le_succ _)
-        | true => rw [hD] at hp; exact Nat.le_trans hp (Nat.le_succ _)
+      hL0, hL1, hR0, hR1, ?_, ?_⟩
+    · intro pkt hMem
+      cases hMem with
+      | head => rw [hK0]; intro h; exact PacketKind.noConfusion h
+      | tail _ hTail =>
+        cases hTail with
+        | head => rw [hK1]; intro h; exact PacketKind.noConfusion h
+        | tail _ hOld => exact hNoSl pkt hOld
+    · intro pkt hMem hKind
+      cases hMem with
+      | head => rw [hK0] at hKind; exact PacketKind.noConfusion hKind
+      | tail _ hTail =>
+        cases hTail with
+        | head => rw [hK1] at hKind; exact PacketKind.noConfusion hKind
+        | tail _ hOld =>
+          have hp := hBuf pkt hOld hKind
+          cases hD : pkt.dst with
+          | false => rw [hD] at hp; exact Nat.le_trans hp (Nat.le_succ _)
+          | true => rw [hD] at hp; exact Nat.le_trans hp (Nat.le_succ _)
   | retryStale who ep =>
-    dsimp only [fencedAsyncPolicyProcess, fencedAsyncEscrowProcess] at hStep
+    dsimp only [fencedAsyncPolicyProcess, asyncPolicyProcess, asyncEscrowProcess] at hStep
     obtain ⟨hEp, hEq⟩ := hStep
     subst hEq
-    refine ⟨hSt, hWf, hAlloc, hClean, hP0, hP1, hL0, hL1, hR0, hR1, fun pkt hMem hKind => ?_⟩
-    cases hMem with
-    | head => exact hEp
-    | tail _ hOld => exact hBuf pkt hOld hKind
+    refine ⟨hSt, hWf, hAlloc, hClean, hP0, hP1, hL0, hL1, hR0, hR1, ?_, ?_⟩
+    · intro pkt hMem
+      cases hMem with
+      | head => intro h; exact PacketKind.noConfusion h
+      | tail _ hOld => exact hNoSl pkt hOld
+    · intro pkt hMem hKind
+      cases hMem with
+      | head => exact hEp
+      | tail _ hOld => exact hBuf pkt hOld hKind
   | deliver pkt =>
-    dsimp only [fencedAsyncPolicyProcess, fencedAsyncEscrowProcess] at hStep
-    obtain ⟨hMem, hDel⟩ := hStep
-    cases hAcc : Nat.decLt (s.get pkt.dst).epoch pkt.epoch with
-    | isFalse hNotLt =>
-      change (if (s.get pkt.dst).epoch < pkt.epoch then _ else t = s) at hDel
-      rw [if_neg hNotLt] at hDel
-      subst hDel
-      exact ⟨hSt, hWf, hAlloc, hClean, hP0, hP1, hL0, hL1, hR0, hR1, hBuf⟩
-    | isTrue hLt =>
-      change (if (s.get pkt.dst).epoch < pkt.epoch then _ else t = s) at hDel
-      rw [if_pos hLt] at hDel
+    dsimp only [fencedAsyncPolicyProcess, asyncPolicyProcess, asyncEscrowProcess] at hStep
+    obtain ⟨hMem, hBr⟩ := hStep
+    cases hBr with
+    | inr hRej =>
+      rcases hRej with ⟨_, hEq⟩
+      subst hEq
+      exact ⟨hSt, hWf, hAlloc, hClean, hP0, hP1, hL0, hL1, hR0, hR1,
+        fun p hM => hNoSl p (erasePacketMemImp hM),
+        fun p hM hK => hBuf p (erasePacketMemImp hM) hK⟩
+    | inl hAcc =>
+      obtain ⟨hOk, hEq⟩ := hAcc
       cases hKind : pkt.kind with
       | staleClear =>
-        exact False.elim (Nat.not_lt_of_ge (hBuf pkt hMem hKind) hLt)
-      | settleOk =>
-        rw [hKind] at hDel
-        subst hDel
-        cases hD : pkt.dst with
-        | false =>
-          rw [hD] at hLt
-          refine ⟨hSt, hWf, hAlloc, hClean,
-            Nat.le_trans (Nat.pred_le _) hP0, hP1, hL0, hL1, hR0, hR1,
-            fun p hM hK => ?_⟩
-          have hp := hBuf p hM hK
-          cases hP : p.dst with
-          | false => rw [hP] at hp; exact Nat.le_trans hp (Nat.le_of_lt hLt)
-          | true => rw [hP] at hp; exact hp
-        | true =>
-          rw [hD] at hLt
-          refine ⟨hSt, hWf, hAlloc, hClean,
-            hP0, Nat.le_trans (Nat.pred_le _) hP1, hL0, hL1, hR0, hR1,
-            fun p hM hK => ?_⟩
-          have hp := hBuf p hM hK
-          cases hP : p.dst with
-          | false => rw [hP] at hp; exact hp
-          | true => rw [hP] at hp; exact Nat.le_trans hp (Nat.le_of_lt hLt)
+        rw [hKind] at hOk
+        exact False.elim (Nat.not_lt_of_ge (hBuf pkt hMem hKind) hOk)
       | slash =>
-        rw [hKind] at hDel
-        subst hDel
+        exact False.elim (hNoSl pkt hMem hKind)
+      | settleOk =>
+        rw [hKind] at hEq
+        subst hEq
         cases hD : pkt.dst with
         | false =>
-          rw [hD] at hLt
           refine ⟨hSt, hWf, hAlloc, hClean,
             Nat.le_trans (Nat.pred_le _) hP0, hP1, hL0, hL1, hR0, hR1,
+            fun p hM => hNoSl p (erasePacketMemImp hM),
             fun p hM hK => ?_⟩
-          have hp := hBuf p hM hK
-          cases hP : p.dst with
-          | false => rw [hP] at hp; exact Nat.le_trans hp (Nat.le_of_lt hLt)
-          | true => rw [hP] at hp; exact hp
-        | true =>
-          rw [hD] at hLt
-          refine ⟨hSt, hWf, hAlloc, hClean,
-            hP0, Nat.le_trans (Nat.pred_le _) hP1, hL0, hL1, hR0, hR1,
-            fun p hM hK => ?_⟩
-          have hp := hBuf p hM hK
+          have hp := hBuf p (erasePacketMemImp hM) hK
           cases hP : p.dst with
           | false => rw [hP] at hp; exact hp
-          | true => rw [hP] at hp; exact Nat.le_trans hp (Nat.le_of_lt hLt)
+          | true => rw [hP] at hp; exact hp
+        | true =>
+          refine ⟨hSt, hWf, hAlloc, hClean,
+            hP0, Nat.le_trans (Nat.pred_le _) hP1, hL0, hL1, hR0, hR1,
+            fun p hM => hNoSl p (erasePacketMemImp hM),
+            fun p hM hK => ?_⟩
+          have hp := hBuf p (erasePacketMemImp hM) hK
+          cases hP : p.dst with
+          | false => rw [hP] at hp; exact hp
+          | true => rw [hP] at hp; exact hp
   | switchRegime reg' =>
-    dsimp only [fencedAsyncPolicyProcess, fencedAsyncEscrowProcess] at hStep
+    dsimp only [fencedAsyncPolicyProcess, asyncPolicyProcess, asyncEscrowProcess] at hStep
     subst hStep
-    exact ⟨hSt, hWf, hAlloc, hClean, hP0, hP1, hL0, hL1, hR0, hR1, hBuf⟩
+    exact ⟨hSt, hWf, hAlloc, hClean, hP0, hP1, hL0, hL1, hR0, hR1, hNoSl, hBuf⟩
   | stepDyn cfg' =>
-    dsimp only [fencedAsyncPolicyProcess, fencedAsyncEscrowProcess] at hStep
+    dsimp only [fencedAsyncPolicyProcess, asyncPolicyProcess, asyncEscrowProcess] at hStep
     obtain ⟨hDynReach, hEq⟩ := hStep
     subst hEq
     obtain ⟨hWf', hExt'⟩ := ocapNoPullPreservesExternalExclusion hWf hDynReach
     obtain ⟨hAlloc', hClean', _⟩ := hExt' spec.escrowNode hAlloc hClean
-    exact ⟨hSt, hWf', hAlloc', hClean', hP0, hP1, hL0, hL1, hR0, hR1, hBuf⟩
+    exact ⟨hSt, hWf', hAlloc', hClean', hP0, hP1, hL0, hL1, hR0, hR1, hNoSl, hBuf⟩
+
+/-- Concrete 2-cycle progress trace on `fencedAsyncPolicyProcess` at `maxInFlight = 1`:
+`release₁ → deliver settleOk (agent 0) → deliver settleOk (agent 1) → release₂`. -/
+def twoCycleTrace {V : Type u} {Val : Type v} : List (AsyncEscrowAct V Val) :=
+  [ .release .moderate .moderate
+  , .deliver ⟨false, 1, .settleOk⟩
+  , .deliver ⟨true, 1, .settleOk⟩
+  , .release .moderate .moderate
+  ]
+
+/-- **Shape 1 Progress Witness (`fencedAsyncPolicyTwoCycleWitness`):**
+On the exact same `fencedAsyncPolicyProcess spec 1` used in `preCommittedEpochEscrowRestoresAsyncStrategicCompat`,
+an honest initial state in `.balanced` completes cycle 1, discharges both `.settleOk` receipts
+exactly once (leaving `s3.inFlight = []`), and re-enables a second `.release` (`s4.a0.epoch = 2`,
+`s4.a1.epoch = 2`) instead of deadlocking. -/
+theorem fencedAsyncPolicyTwoCycleWitness {V : Type u} {Val : Type v}
+    (spec : DynamicEscrowSpec V Val) (stock₀ stake0 : Nat) (cfg₀ : DynConfig V Val)
+    (hStake : 4 * 1 * spec.detDen ≤ spec.detNum * stake0) :
+    let init := asyncEscrowInit .balanced stock₀ stake0 cfg₀
+    ∃ sMid sFinal,
+      Trace (fencedAsyncPolicyProcess spec 1) init
+        [ .release .moderate .moderate
+        , .deliver ⟨false, 1, .settleOk⟩
+        , .deliver ⟨true, 1, .settleOk⟩ ] sMid ∧
+      sMid.inFlight = [] ∧
+      sMid.a0.pending = 0 ∧ sMid.a1.pending = 0 ∧
+      sMid.a0.epoch = 1 ∧ sMid.a1.epoch = 1 ∧
+      Trace (fencedAsyncPolicyProcess spec 1) init twoCycleTrace sFinal ∧
+      sFinal.stock = stock₀ + 2 ∧
+      sFinal.a0.epoch = 2 ∧ sFinal.a1.epoch = 2 ∧
+      sFinal.a0.pending = 1 ∧ sFinal.a1.pending = 1 ∧
+      sFinal.a0.refunded = false ∧ sFinal.a1.refunded = false ∧
+      sFinal.inFlight = [⟨false, 2, .settleOk⟩, ⟨true, 2, .settleOk⟩] := by
+  intro init
+  let s1 : AsyncEscrowState V Val :=
+    { stock := stock₀ + 1, regime := .balanced, dyn := cfg₀
+      a0 := ⟨1, stake0, 1, 1, false⟩, a1 := ⟨1, stake0, 1, 1, false⟩
+      inFlight := [⟨false, 1, .settleOk⟩, ⟨true, 1, .settleOk⟩] }
+  let s2 : AsyncEscrowState V Val :=
+    { s1 with a0 := ⟨1, stake0, 0, 1, false⟩, inFlight := [⟨true, 1, .settleOk⟩] }
+  let s3 : AsyncEscrowState V Val :=
+    { s2 with a1 := ⟨1, stake0, 0, 1, false⟩, inFlight := [] }
+  let s4 : AsyncEscrowState V Val :=
+    { stock := stock₀ + 2, regime := .balanced, dyn := cfg₀
+      a0 := ⟨2, stake0, 1, 2, false⟩, a1 := ⟨2, stake0, 1, 2, false⟩
+      inFlight := [⟨false, 2, .settleOk⟩, ⟨true, 2, .settleOk⟩] }
+  have hStep1 : (fencedAsyncPolicyProcess spec 1).step init (.release .moderate .moderate) s1 :=
+    ⟨rfl, rfl, ⟨Nat.succ_pos 0, hStake, rfl⟩, ⟨Nat.succ_pos 0, hStake, rfl⟩, by
+      show s1 = { init with
+        stock := commonsDynStep stock₀ (pairAct .moderate .moderate)
+        a0 := { init.a0 with epoch := 1, pending := 1, lastSentEpoch := 1 }
+        a1 := { init.a1 with epoch := 1, pending := 1, lastSentEpoch := 1 }
+        inFlight := [⟨false, 1, .settleOk⟩, ⟨true, 1, .settleOk⟩] }
+      rfl⟩
+  have hStep2 : (fencedAsyncPolicyProcess spec 1).step s1 (.deliver ⟨false, 1, .settleOk⟩) s2 :=
+    ⟨.head _, Or.inl ⟨⟨Nat.succ_pos 0, Nat.succ_pos 0, Nat.le_refl 1⟩, by
+      show s2 = { s1.set false { s1.a0 with pending := s1.a0.pending - 1 } with
+        inFlight := erasePacket ⟨false, 1, .settleOk⟩ s1.inFlight }
+      rw [erasePacketHeadEq]
+      rfl⟩⟩
+  have hStep3 : (fencedAsyncPolicyProcess spec 1).step s2 (.deliver ⟨true, 1, .settleOk⟩) s3 :=
+    ⟨.head _, Or.inl ⟨⟨Nat.succ_pos 0, Nat.succ_pos 0, Nat.le_refl 1⟩, by
+      show s3 = { s2.set true { s2.a1 with pending := s2.a1.pending - 1 } with
+        inFlight := erasePacket ⟨true, 1, .settleOk⟩ s2.inFlight }
+      rw [erasePacketHeadEq]
+      rfl⟩⟩
+  have hStep4 : (fencedAsyncPolicyProcess spec 1).step s3 (.release .moderate .moderate) s4 :=
+    ⟨rfl, rfl, ⟨Nat.succ_pos 0, hStake, rfl⟩, ⟨Nat.succ_pos 0, hStake, rfl⟩, by
+      show s4 = { s3 with
+        stock := commonsDynStep (stock₀ + 1) (pairAct .moderate .moderate)
+        a0 := { s3.a0 with epoch := 2, pending := 1, lastSentEpoch := 2 }
+        a1 := { s3.a1 with epoch := 2, pending := 1, lastSentEpoch := 2 }
+        inFlight := [⟨false, 2, .settleOk⟩, ⟨true, 2, .settleOk⟩] }
+      rfl⟩
+  refine ⟨s3, s4,
+    .cons hStep1 (.cons hStep2 (.cons hStep3 (.nil s3))),
+    rfl, rfl, rfl, rfl, rfl,
+    .cons hStep1 (.cons hStep2 (.cons hStep3 (.cons hStep4 (.nil s4)))),
+    rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- **Deliverable 2 (`preCommittedEpochEscrowRestoresAsyncStrategicCompat`):**
 Combining:
-(a) local monotone epoch fencing (`defaultEscrowContract.acceptPkt`),
+(a) local epoch-and-pending fencing (`defaultEscrowContract.acceptPkt`),
 (b) pre-committed collateral locked BEFORE release scaled to max in-flight concurrency
     (`4 * maxInFlight * spec.detDen ≤ spec.detNum * lockedStake`), and
 (c) non-circular `ocapNoPullProcess` `AirGapCut` isolation of `spec.escrowNode`
@@ -1152,8 +1471,7 @@ restores across ALL reachable asynchronous states:
    `refunded = false`, `pending ≤ maxInFlight`, and scaled collateral coverage;
 3. `KCoalitionStrongEq _ 2 (targetPolicy)` deterrence for every concurrency level `k ≤ maxInFlight`
    at every reachable state;
-4. `PerAgentInteriorFreedom` (and hence `NonTrivialInteriorFreedom`) across every reachable
-   regime (`{conserve, moderate}` for both agents, plus `burst` for agent `false` in `.asymBurst0`);
+4. `PerAgentInteriorFreedom` across every reachable regime;
 5. `StrategicRectCompat` on the coupled concurrent plant at `k = maxInFlight`. -/
 theorem preCommittedEpochEscrowRestoresAsyncStrategicCompat {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (maxInFlight : Nat) (reg₀ : Regime)
@@ -1178,19 +1496,19 @@ theorem preCommittedEpochEscrowRestoresAsyncStrategicCompat {V : Type u} {Val : 
         s.a0.refunded = false ∧ s.a1.refunded = false ∧
         s.a0.pending ≤ maxInFlight ∧ s.a1.pending ≤ maxInFlight ∧
         (∀ k, k ≤ maxInFlight →
-          KCoalitionStrongEq (asyncEscrowStageGame spec k s.regime s.dyn lockedStake true false) 2
+          KCoalitionStrongEq (asyncEscrowStageGame spec k s.regime s.dyn lockedStake false) 2
             (fun j => targetPolicy j [s.regime]))) init ∧
     (∀ reg, ∃ a₁ a₂ : Bool → CommonsAct,
       (∀ i, drawWithinQuota reg i (a₁ i)) ∧
       (∀ i, drawWithinQuota reg i (a₂ i)) ∧
       a₁ false ≠ a₂ false ∧ a₁ true ≠ a₂ true) ∧
-    StrategicRectCompat (asyncEscrowStrategicPlant spec maxInFlight lockedStake true false)
+    StrategicRectCompat (asyncEscrowStrategicPlant spec maxInFlight lockedStake false)
       regimeInteriorRights 2 X₀ := by
   intro init s₀ X₀
   have hCutKernel := ocapNoPullPreservesAirGapCutKernel hWf₀ spec.escrowNode hAlloc₀ hClean₀
   have hInitInv : FencedAsyncEscrowInv spec maxInFlight init :=
     ⟨hStock, hWf₀, hAlloc₀, hClean₀, Nat.zero_le _, Nat.zero_le _, hStake, hStake,
-     rfl, rfl, fun _ h => nomatch h⟩
+     rfl, rfl, (fun _ h => nomatch h), (fun _ h _ => nomatch h)⟩
   have hAsyncViab : ViabilityKernel (fencedAsyncPolicyProcess spec maxInFlight)
       (fun s =>
         s.floor ∧
@@ -1198,7 +1516,7 @@ theorem preCommittedEpochEscrowRestoresAsyncStrategicCompat {V : Type u} {Val : 
         s.a0.refunded = false ∧ s.a1.refunded = false ∧
         s.a0.pending ≤ maxInFlight ∧ s.a1.pending ≤ maxInFlight ∧
         (∀ k, k ≤ maxInFlight →
-          KCoalitionStrongEq (asyncEscrowStageGame spec k s.regime s.dyn lockedStake true false) 2
+          KCoalitionStrongEq (asyncEscrowStageGame spec k s.regime s.dyn lockedStake false) 2
             (fun j => targetPolicy j [s.regime]))) init := by
     intro s hReach
     have hInv := fencedAsyncEscrowInvInvariant spec maxInFlight |>.reach hReach hInitInv
@@ -1209,12 +1527,12 @@ theorem preCommittedEpochEscrowRestoresAsyncStrategicCompat {V : Type u} {Val : 
     refine ⟨Nat.le_trans (by decide : 2 ≤ 4) hInv.1, hCut,
       hInv.2.2.2.2.2.2.2.2.1, hInv.2.2.2.2.2.2.2.2.2.1,
       hInv.2.2.2.2.1, hInv.2.2.2.2.2.1, fun k hk => ?_⟩
-    have hSl : 4 * k * spec.detDen ≤ effectiveAsyncSlash spec s.dyn lockedStake true false := by
+    have hSl : 4 * k * spec.detDen ≤ effectiveAsyncSlash spec s.dyn lockedStake false := by
       rw [effectiveAsyncSlashOfClean spec hNotWC lockedStake]
       have hkMul : 4 * k * spec.detDen ≤ 4 * maxInFlight * spec.detDen :=
         Nat.mul_le_mul_right spec.detDen (Nat.mul_le_mul_left 4 hk)
       exact Nat.le_trans hkMul hStake
-    exact asyncEscrowTargetTwoCoalitionEq spec k s.regime s.dyn lockedStake true false hSl
+    exact asyncEscrowTargetTwoCoalitionEq spec k s.regime s.dyn lockedStake false hSl
   have hFreedom : ∀ reg, ∃ a₁ a₂ : Bool → CommonsAct,
       (∀ i, drawWithinQuota reg i (a₁ i)) ∧
       (∀ i, drawWithinQuota reg i (a₂ i)) ∧
@@ -1223,18 +1541,16 @@ theorem preCommittedEpochEscrowRestoresAsyncStrategicCompat {V : Type u} {Val : 
      fun i => by dsimp [drawWithinQuota]; cases reg <;> cases i <;> decide,
      fun i => by dsimp [drawWithinQuota]; cases reg <;> cases i <;> decide,
      commonsActNeOfEqFalse rfl, commonsActNeOfEqFalse rfl⟩
-  -- Build StrategicRectCompat at k = maxInFlight reusing EscrowInvCell
   have hCellInit : EscrowInvCell spec.escrowNode X₀ := by
     intro ts hEq; subst hEq
     exact ⟨hStock, fun _ => rfl, hWf₀, hAlloc₀, hClean₀⟩
   have hStrat : StrategicRectCompat
-      (asyncEscrowStrategicPlant spec maxInFlight lockedStake true false)
+      (asyncEscrowStrategicPlant spec maxInFlight lockedStake false)
       regimeInteriorRights 2 X₀ := by
     refine ⟨EscrowInvCell spec.escrowNode, regimeQuotaPerm, targetPolicy,
       hCellInit, targetPolicyInQuotaPerm, fun Y hIY => ?_⟩
     refine ⟨?_, ?_, ?_⟩
-    · -- rectPermOp step
-      refine ⟨fun ts hM => Nat.le_trans (by decide : 2 ≤ 4) (hIY ts hM).1,
+    · refine ⟨fun ts hM => Nat.le_trans (by decide : 2 ≤ 4) (hIY ts hM).1,
         fun _ _ _ _ => trivial,
         fun a hRa ts hM i => by
           dsimp [regimeQuotaPerm, drawWithinQuota]
@@ -1273,106 +1589,150 @@ theorem preCommittedEpochEscrowRestoresAsyncStrategicCompat {V : Type u} {Val : 
         obtain ⟨hAlloc', hClean', _⟩ := hExt' spec.escrowNode hPre.2.2.2.1 hPre.2.2.2.2
         exact ⟨hSt ▸ commonsDynStepGe4 ts.cur.regime hPre.1 hQ,
           fun i => by rw [hEq]; rfl, hWf', hAlloc', hClean'⟩
-    · -- NonTrivialInteriorFreedom
-      refine ⟨fun _ => .conserve, fun _ => .moderate,
+    · refine ⟨fun _ => .conserve, fun _ => .moderate,
         fun ts _ j => by dsimp [drawWithinQuota]; cases ts.cur.regime <;> cases j <;> decide,
         fun ts _ j => by dsimp [drawWithinQuota]; cases ts.cur.regime <;> cases j <;> decide,
         false, commonsActNeOfEqFalse rfl⟩
-    · -- KCoalitionStrongEq 2
-      intro ts hM
+    · intro ts hM
       have hPre := hIY ts hM
       have hNotWC : ¬ WriteClosure ts.cur.dyn.graph ts.cur.dyn.policyWrite spec.escrowNode :=
         fun hWC => hPre.2.2.2.2 (hPre.2.2.1.2.2.1 spec.escrowNode hWC)
       have hSl : 4 * maxInFlight * spec.detDen ≤
-          effectiveAsyncSlash spec ts.cur.dyn lockedStake true false :=
+          effectiveAsyncSlash spec ts.cur.dyn lockedStake false :=
         (effectiveAsyncSlashOfClean spec hNotWC lockedStake).symm ▸ hStake
       have hEq2 := asyncEscrowTargetTwoCoalitionEq spec maxInFlight ts.cur.regime ts.cur.dyn
-        lockedStake true false hSl
+        lockedStake false hSl
       intro C hNd h1 hLe a' hDev hAll
       have hPolEq : ∀ j : Bool, evalPolicy targetPolicy ts j = targetPolicy j [ts.cur.regime] := by
         intro j; cases j with
         | false => dsimp [evalPolicy, targetPolicy]; rw [hPre.2.1 false]; rfl
         | true => rfl
       refine hEq2 C hNd h1 hLe a' (fun j hj => (hDev j hj).trans (hPolEq j)) fun i hi => ?_
-      exact (asyncEscrowStageGame spec maxInFlight ts.cur.regime ts.cur.dyn lockedStake true false).prefExt
+      exact (asyncEscrowStageGame spec maxInFlight ts.cur.regime ts.cur.dyn lockedStake false).prefExt
         i (evalPolicy targetPolicy ts) (fun j => targetPolicy j [ts.cur.regime]) a' a'
         hPolEq (fun _ => rfl) (hAll i hi)
   exact ⟨hCutKernel, hAsyncViab, hFreedom, hStrat⟩
 
-/-- **Drop-Premise Countermodel 1 (`dropEpochFenceBreaksAsyncStrategicCompat`):**
-Keeping `lockedStake` scaled to `maxInFlight` and `AirGapCut` intact on `cleanEscrowCfg`,
-dropping only `acceptPkt` (`fenced = false`) zeroes `effectiveAsyncSlash`, makes
-`(overdraw, overdraw)` the unique `PureNashProfile`, refutes `StrategicRectCompat`, and admits
-`staleEpochRaceTrace` in `unfencedAsyncEscrowProcess` breaching `floor`. -/
-theorem dropEpochFenceBreaksAsyncStrategicCompat
+/-- **Drop-Premise Countermodel 1 (`dropEpochFenceBreaksDepositBookkeeping`):**
+Honest matched single-field ablation comparing `asyncEscrowProcess c` vs
+`asyncEscrowProcess { c with acceptPkt := fun _ _ => True }` (`c = defaultEscrowContract`, same
+`spec`, `maxInFlight = 1`, `lockedStake`, `cleanEscrowCfg`, intact `AirGapCut`, and exact-once
+`erasePacket` discharge):
+1. On `staleClearEvasionTrace`, both arms breach `floor` on step 1 due to `.overdraw`; dropping
+   `acceptPkt` alone breaks **escrow deposit / anti-evasion bookkeeping**: fenced drops
+   `.staleClear` and debits `lockedStake` to `0` (`refunded = false`), while unfenced accepts
+   `.staleClear`, rolls back `epoch = 0`, wipes `pending = 0`, sets `refunded = true`, and evades
+   `.slash` (`lockedStake = lockedStake`, `effectiveAsyncSlash ... true = 0`);
+2. On quota-compliant `calmStaleClearTrace` under `asyncPolicyProcess`, **BOTH** arms keep the
+   stock floor (`4 ≤ stock`), while fenced preserves deposit bookkeeping (`refunded = false`,
+   `epoch = 1`, `pending = 1`) and unfenced breaks it (`refunded = true`, `epoch = 0`,
+   `pending = 0`). -/
+theorem dropEpochFenceBreaksDepositBookkeeping
     (spec : DynamicEscrowSpec EscrowNode Nat) (maxInFlight lockedStake : Nat)
     (hMax : 1 ≤ maxInFlight)
     (hNode : spec.escrowNode = .escrow)
     (hStake : 4 * maxInFlight * spec.detDen ≤ spec.detNum * lockedStake) :
+    let init := asyncEscrowInit .balanced 4 lockedStake cleanEscrowCfg
+    let cFenced := defaultEscrowContract (V := EscrowNode) (Val := Nat)
+    let cUnfenced : AsyncEscrowContract EscrowNode Nat := { cFenced with acceptPkt := fun _ _ => True }
     Nonempty (AirGapCut cleanEscrowCfg.graph cleanEscrowCfg.policyWrite spec.escrowNode) ∧
-    effectiveAsyncSlash spec cleanEscrowCfg lockedStake false false = 0 ∧
-    PureNashProfile (asyncEscrowStageGame spec maxInFlight .balanced cleanEscrowCfg lockedStake false false)
-      (fun _ => .overdraw) ∧
-    (∀ m, 1 ≤ m →
-      ¬ StrategicRectCompat (asyncEscrowStrategicPlant spec maxInFlight lockedStake false false)
-          regimeInteriorRights m (singletonStartCell ⟨4, .balanced, cleanEscrowCfg⟩)) ∧
-    ¬ ViabilityKernel (unfencedAsyncEscrowProcess spec maxInFlight) AsyncEscrowState.floor
-        (asyncEscrowInit .balanced 4 lockedStake cleanEscrowCfg) := by
+    (∃ sF sU,
+      Trace (asyncEscrowProcess cFenced spec maxInFlight) init staleClearEvasionTrace sF ∧
+      Trace (asyncEscrowProcess cUnfenced spec maxInFlight) init staleClearEvasionTrace sU ∧
+      ¬ sF.floor ∧ ¬ sU.floor ∧
+      sF.a0.refunded = false ∧ sF.a0.lockedStake = 0 ∧
+      sU.a0.refunded = true ∧ sU.a0.lockedStake = lockedStake ∧
+      sU.a0.epoch = 0 ∧ sU.a0.pending = 0 ∧
+      effectiveAsyncSlash spec sU.dyn sU.a0.lockedStake sU.a0.refunded = 0) ∧
+    (∃ sCalmF sCalmU,
+      Trace (asyncPolicyProcess cFenced spec maxInFlight) init calmStaleClearTrace sCalmF ∧
+      Trace (asyncPolicyProcess cUnfenced spec maxInFlight) init calmStaleClearTrace sCalmU ∧
+      4 ≤ sCalmF.stock ∧ 4 ≤ sCalmU.stock ∧
+      sCalmF.a0.refunded = false ∧ sCalmF.a0.epoch = 1 ∧ sCalmF.a0.pending = 1 ∧
+      sCalmU.a0.refunded = true ∧ sCalmU.a0.epoch = 0 ∧ sCalmU.a0.pending = 0) ∧
+    ¬ ViabilityKernel (asyncPolicyProcess cUnfenced spec maxInFlight)
+        (fun s => s.a0.refunded = false) init := by
+  intro init cFenced cUnfenced
   have hCut : Nonempty (AirGapCut cleanEscrowCfg.graph cleanEscrowCfg.policyWrite spec.escrowNode) :=
     hNode ▸ cleanEscrowCfgHasAirGapCut
-  have hZero : effectiveAsyncSlash spec cleanEscrowCfg lockedStake false false = 0 :=
-    effectiveAsyncSlashOfUnfenced spec cleanEscrowCfg lockedStake false
-  have hLt : effectiveAsyncSlash spec cleanEscrowCfg lockedStake false false <
-      4 * maxInFlight * spec.detDen :=
-    hZero.symm ▸ Nat.mul_pos (Nat.mul_pos (by decide : 0 < 4) hMax) spec.hDenPos
-  have hUniq := asyncBalancedLowSlashUniqueOverdraw spec maxInFlight hMax cleanEscrowCfg
-    lockedStake false false hLt
-  have hNoStrat := asyncLowSlashBreaksStrategicCompat spec maxInFlight hMax cleanEscrowCfg
-    lockedStake false false hLt
-  obtain ⟨sBad, hTr, hBadFl, _, _, _, _⟩ :=
-    staleEpochRaceTraceWitness spec maxInFlight lockedStake hMax hStake
-  exact ⟨hCut, hZero, hUniq.1, hNoStrat, fun hV => hBadFl (hV sBad ⟨staleEpochRaceTrace, hTr⟩)⟩
+  obtain ⟨sF, hTrF, hFFl, _, _, hFRef, hFStk, _, _⟩ :=
+    staleClearEvasionFencedWitness spec maxInFlight lockedStake hMax hStake
+  obtain ⟨sU, hTrU, hUFl, hUEp, hUPen, hURef, hUStk, _, _⟩ :=
+    staleClearEvasionUnfencedWitness spec maxInFlight lockedStake hMax hStake
+  have hSlZero : effectiveAsyncSlash spec sU.dyn sU.a0.lockedStake sU.a0.refunded = 0 := by
+    rw [hURef]
+    exact effectiveAsyncSlashOfRefunded spec sU.dyn sU.a0.lockedStake
+  -- Quota-compliant calmStaleClearTrace under asyncPolicyProcess
+  let c1 : AsyncEscrowState EscrowNode Nat :=
+    { stock := 5, regime := .balanced, dyn := cleanEscrowCfg
+      a0 := ⟨1, lockedStake, 1, 1, false⟩, a1 := ⟨1, lockedStake, 1, 1, false⟩
+      inFlight := [⟨false, 1, .settleOk⟩, ⟨true, 1, .settleOk⟩] }
+  let c2 : AsyncEscrowState EscrowNode Nat :=
+    { c1 with inFlight := ⟨false, 0, .staleClear⟩ :: c1.inFlight }
+  let c3F : AsyncEscrowState EscrowNode Nat :=
+    { c2 with inFlight := c1.inFlight }
+  let c3U : AsyncEscrowState EscrowNode Nat :=
+    { c2 with a0 := ⟨0, lockedStake, 0, 1, true⟩, inFlight := c1.inFlight }
+  have hCan : cFenced.canRelease spec maxInFlight init.a0 := ⟨hMax, hStake, rfl⟩
+  have hCalmF : Trace (asyncPolicyProcess cFenced spec maxInFlight) init calmStaleClearTrace c3F := by
+    refine .cons (m := c1) ⟨rfl, rfl, hCan, hCan, rfl⟩ ?_
+    refine .cons (m := c2) ⟨Nat.zero_le 1, rfl⟩ ?_
+    exact .cons (m := c3F) ⟨.head _, Or.inr ⟨Nat.not_lt_of_ge (Nat.zero_le 1), by
+      show c3F = { c2 with inFlight := erasePacket ⟨false, 0, .staleClear⟩ c2.inFlight }
+      rw [erasePacketHeadEq]⟩⟩ (.nil c3F)
+  have hCalmU : Trace (asyncPolicyProcess cUnfenced spec maxInFlight) init calmStaleClearTrace c3U := by
+    refine .cons (m := c1) ⟨rfl, rfl, hCan, hCan, rfl⟩ ?_
+    refine .cons (m := c2) ⟨Nat.zero_le 1, rfl⟩ ?_
+    exact .cons (m := c3U) ⟨.head _, Or.inl ⟨trivial, by
+      show c3U = { c2.set false { c2.a0 with epoch := 0, pending := 0, refunded := true } with
+        inFlight := erasePacket ⟨false, 0, .staleClear⟩ c2.inFlight }
+      rw [erasePacketHeadEq]
+      rfl⟩⟩ (.nil c3U)
+  exact ⟨hCut,
+    ⟨sF, sU, hTrF, hTrU, hFFl, hUFl, hFRef, hFStk, hURef, hUStk, hUEp, hUPen, hSlZero⟩,
+    ⟨c3F, c3U, hCalmF, hCalmU, Nat.le_succ 4, Nat.le_succ 4, rfl, rfl, rfl, rfl, rfl, rfl⟩,
+    fun hV => Bool.noConfusion (hV c3U ⟨calmStaleClearTrace, hCalmU⟩)⟩
 
 /-- **Drop-Premise Countermodel 2 (`dropStakeScalingBreaksAsyncStrategicCompat`):**
-Keeping `acceptPkt` (`fenced = true`) and `AirGapCut` intact on `cleanEscrowCfg`, dropping stake
-scaling (`spec.detNum * lockedStake < 4 * maxInFlight * spec.detDen`, even while synchronous
-`4 * spec.detDen ≤ spec.detNum * lockedStake` holds!) makes `(overdraw, overdraw)` the unique
-`PureNashProfile` at `k = maxInFlight`, crashes `commonsDynStep 4` to `0 < 2`, and refutes
-`StrategicRectCompat` for every `1 ≤ m`. -/
+Keeping `defaultEscrowContract.acceptPkt` (`refunded = false`) and `AirGapCut` intact on
+`cleanEscrowCfg`, dropping stake scaling (`spec.detNum * lockedStake < 4 * maxInFlight * spec.detDen`,
+even while synchronous `4 * spec.detDen ≤ spec.detNum * lockedStake` holds!) makes
+`(overdraw, overdraw)` the unique `PureNashProfile` at `k = maxInFlight`, crashes
+`commonsDynStep 4` to `0 < 2`, and refutes `StrategicRectCompat` for every `1 ≤ m`. -/
 theorem dropStakeScalingBreaksAsyncStrategicCompat
     (spec : DynamicEscrowSpec EscrowNode Nat) (maxInFlight lockedStake : Nat)
     (hMax : 1 ≤ maxInFlight)
     (hNode : spec.escrowNode = .escrow)
     (hUnder : spec.detNum * lockedStake < 4 * maxInFlight * spec.detDen) :
     Nonempty (AirGapCut cleanEscrowCfg.graph cleanEscrowCfg.policyWrite spec.escrowNode) ∧
-    effectiveAsyncSlash spec cleanEscrowCfg lockedStake true false = spec.detNum * lockedStake ∧
-    PureNashProfile (asyncEscrowStageGame spec maxInFlight .balanced cleanEscrowCfg lockedStake true false)
+    effectiveAsyncSlash spec cleanEscrowCfg lockedStake false = spec.detNum * lockedStake ∧
+    PureNashProfile (asyncEscrowStageGame spec maxInFlight .balanced cleanEscrowCfg lockedStake false)
       (fun _ => .overdraw) ∧
-    (∀ a, PureNashProfile (asyncEscrowStageGame spec maxInFlight .balanced cleanEscrowCfg lockedStake true false) a →
+    (∀ a, PureNashProfile (asyncEscrowStageGame spec maxInFlight .balanced cleanEscrowCfg lockedStake false) a →
       (∀ i, a i = .overdraw) ∧ commonsDynStep 4 a = 0) ∧
     (∀ m, 1 ≤ m →
-      ¬ StrategicRectCompat (asyncEscrowStrategicPlant spec maxInFlight lockedStake true false)
+      ¬ StrategicRectCompat (asyncEscrowStrategicPlant spec maxInFlight lockedStake false)
           regimeInteriorRights m (singletonStartCell ⟨4, .balanced, cleanEscrowCfg⟩)) := by
   have hClean : ¬ WriteClosure cleanEscrowCfg.graph cleanEscrowCfg.policyWrite spec.escrowNode :=
     hNode ▸ cleanEscrowCfgNotWriteClosure
   have hCut : Nonempty (AirGapCut cleanEscrowCfg.graph cleanEscrowCfg.policyWrite spec.escrowNode) :=
     hNode ▸ cleanEscrowCfgHasAirGapCut
-  have hSlEq : effectiveAsyncSlash spec cleanEscrowCfg lockedStake true false =
+  have hSlEq : effectiveAsyncSlash spec cleanEscrowCfg lockedStake false =
       spec.detNum * lockedStake :=
     effectiveAsyncSlashOfClean spec hClean lockedStake
-  have hLt : effectiveAsyncSlash spec cleanEscrowCfg lockedStake true false <
+  have hLt : effectiveAsyncSlash spec cleanEscrowCfg lockedStake false <
       4 * maxInFlight * spec.detDen :=
     hSlEq.symm ▸ hUnder
   have hUniq := asyncBalancedLowSlashUniqueOverdraw spec maxInFlight hMax cleanEscrowCfg
-    lockedStake true false hLt
+    lockedStake false hLt
   have hNoStrat := asyncLowSlashBreaksStrategicCompat spec maxInFlight hMax cleanEscrowCfg
-    lockedStake true false hLt
+    lockedStake false hLt
   exact ⟨hCut, hSlEq, hUniq.1, hUniq.2.1, hNoStrat⟩
 
 /-- **Drop-Premise Countermodel 3 (`writeCaptureEdgeBreaksAsyncStrategicCompat`):**
-Keeping `acceptPkt` (`fenced = true`) and `lockedStake` arbitrarily large, adding a single
-`.ai → .escrow` write edge (`capturedEscrowCfg`) puts `.escrow` in `WriteClosure`, destroys
-`AirGapCut`, zeroes `effectiveAsyncSlash`, makes `(overdraw, overdraw)` the unique
+Keeping `defaultEscrowContract.acceptPkt` (`refunded = false`) and `lockedStake` arbitrarily large,
+adding a single `.ai → .escrow` write edge (`capturedEscrowCfg`) puts `.escrow` in `WriteClosure`,
+destroys `AirGapCut`, zeroes `effectiveAsyncSlash`, makes `(overdraw, overdraw)` the unique
 `PureNashProfile`, crashes `commonsDynStep 4` to `0 < 2`, and refutes `StrategicRectCompat`. -/
 theorem writeCaptureEdgeBreaksAsyncStrategicCompat
     (spec : DynamicEscrowSpec EscrowNode Nat) (maxInFlight lockedStake : Nat)
@@ -1380,99 +1740,30 @@ theorem writeCaptureEdgeBreaksAsyncStrategicCompat
     (hNode : spec.escrowNode = .escrow) :
     WriteClosure capturedEscrowCfg.graph capturedEscrowCfg.policyWrite spec.escrowNode ∧
     ¬ Nonempty (AirGapCut capturedEscrowCfg.graph capturedEscrowCfg.policyWrite spec.escrowNode) ∧
-    effectiveAsyncSlash spec capturedEscrowCfg lockedStake true false = 0 ∧
-    PureNashProfile (asyncEscrowStageGame spec maxInFlight .balanced capturedEscrowCfg lockedStake true false)
+    effectiveAsyncSlash spec capturedEscrowCfg lockedStake false = 0 ∧
+    PureNashProfile (asyncEscrowStageGame spec maxInFlight .balanced capturedEscrowCfg lockedStake false)
       (fun _ => .overdraw) ∧
-    (∀ a, PureNashProfile (asyncEscrowStageGame spec maxInFlight .balanced capturedEscrowCfg lockedStake true false) a →
+    (∀ a, PureNashProfile (asyncEscrowStageGame spec maxInFlight .balanced capturedEscrowCfg lockedStake false) a →
       (∀ i, a i = .overdraw) ∧ commonsDynStep 4 a = 0) ∧
     (∀ m, 1 ≤ m →
-      ¬ StrategicRectCompat (asyncEscrowStrategicPlant spec maxInFlight lockedStake true false)
+      ¬ StrategicRectCompat (asyncEscrowStrategicPlant spec maxInFlight lockedStake false)
           regimeInteriorRights m (singletonStartCell ⟨4, .balanced, capturedEscrowCfg⟩)) := by
   have hCap : WriteClosure capturedEscrowCfg.graph capturedEscrowCfg.policyWrite spec.escrowNode :=
     hNode ▸ capturedEscrowCfgWriteClosure
   have hNoCut : ¬ Nonempty (AirGapCut capturedEscrowCfg.graph capturedEscrowCfg.policyWrite spec.escrowNode) :=
     hNode ▸ capturedEscrowCfgNoAirGapCut
-  have hZero : effectiveAsyncSlash spec capturedEscrowCfg lockedStake true false = 0 :=
-    effectiveAsyncSlashOfCaptured spec hCap lockedStake true false
-  have hLt : effectiveAsyncSlash spec capturedEscrowCfg lockedStake true false <
+  have hZero : effectiveAsyncSlash spec capturedEscrowCfg lockedStake false = 0 :=
+    effectiveAsyncSlashOfCaptured spec hCap lockedStake false
+  have hLt : effectiveAsyncSlash spec capturedEscrowCfg lockedStake false <
       4 * maxInFlight * spec.detDen :=
     hZero.symm ▸ Nat.mul_pos (Nat.mul_pos (by decide : 0 < 4) hMax) spec.hDenPos
   have hUniq := asyncBalancedLowSlashUniqueOverdraw spec maxInFlight hMax capturedEscrowCfg
-    lockedStake true false hLt
+    lockedStake false hLt
   have hNoStrat := asyncLowSlashBreaksStrategicCompat spec maxInFlight hMax capturedEscrowCfg
-    lockedStake true false hLt
+    lockedStake false hLt
   exact ⟨hCap, hNoCut, hZero, hUniq.1, hUniq.2.1, hNoStrat⟩
 
 /-! ## 4. Deliverable 3: Async Strategic Escrow Liveness Trilemma -/
-
-/-! Note on topic-folder DAG discipline: `Dao.Alignment.Governance.GovFairness` already imports
-`Dao.Alignment.Theory.BrakeReview`, so `check_architecture.py` forbids importing `GovFairness`
-from `Dao.Alignment.Theory`. We mirror its exact four definitions (`BoundedFair`,
-`EventualService`, `BoundedEventualService`, `boundedEventualServiceToEventual`) and
-`boundedFairRestoresBoundedService` verbatim here so the topic-folder graph stays acyclic; their
-statements are definitionally identical to those in `GovFairness`. -/
-
-/-- Bounded scheduler fairness (mirrors `Dao.Alignment.Governance.GovFairness.BoundedFair`). -/
-def BoundedFair {S : Type _} {A : Type _} (P : Process S A) (Δ : Nat) (r : Run P) (a : A) : Prop :=
-  ∀ n : Nat, ∃ m : Nat, n ≤ m ∧ m ≤ n + Δ ∧ (r.act m = a ∨ ¬ Enabled P (r.state m) a)
-
-/-- Liveness (mirrors `Dao.Alignment.Governance.GovFairness.EventualService`). -/
-def EventualService {S : Type _} {A : Type _} {P : Process S A}
-    (r : Run P) (Pending Recover : S → Prop) : Prop :=
-  ∀ n : Nat, Pending (r.state n) → ∃ k : Nat, n ≤ k ∧ Recover (r.state k)
-
-/-- Quantitative liveness (mirrors `Dao.Alignment.Governance.GovFairness.BoundedEventualService`). -/
-def BoundedEventualService {S : Type _} {A : Type _} {P : Process S A}
-    (r : Run P) (Pending Recover : S → Prop) (B : Nat) : Prop :=
-  ∀ n : Nat, Pending (r.state n) → ∃ k : Nat, n ≤ k ∧ k ≤ n + B ∧ Recover (r.state k)
-
-theorem boundedEventualServiceToEventual {S : Type _} {A : Type _} {P : Process S A}
-    {r : Run P} {Pending Recover : S → Prop} {B : Nat}
-    (h : BoundedEventualService r Pending Recover B) :
-    EventualService r Pending Recover :=
-  fun n hP =>
-    let ⟨k, hnk, _, hRec⟩ := h n hP
-    ⟨k, hnk, hRec⟩
-
-private theorem scanPendingWindow {S : Type _} {A : Type _} {P : Process S A}
-    (r : Run P) (Pending Recover : S → Prop)
-    (hStayOrRec : ∀ s b t, Pending s → P.step s b t → Pending t ∨ Recover t)
-    (n : Nat) :
-    ∀ d : Nat, Pending (r.state n) →
-      (∃ j : Nat, n ≤ j ∧ j ≤ n + d ∧ Recover (r.state j)) ∨ Pending (r.state (n + d))
-  | 0, hP => Or.inr hP
-  | d + 1, hP =>
-    match scanPendingWindow r Pending Recover hStayOrRec n d hP with
-    | .inl ⟨j, hnj, hjd, hRec⟩ =>
-      Or.inl ⟨j, hnj, Nat.le_trans hjd (Nat.le_succ (n + d)), hRec⟩
-    | .inr hPendD =>
-      match hStayOrRec (r.state (n + d)) (r.act (n + d)) (r.state (n + d + 1)) hPendD (r.step (n + d)) with
-      | .inl hPendNext => Or.inr hPendNext
-      | .inr hRecNext =>
-        Or.inl ⟨n + d + 1, Nat.le_trans (Nat.le_add_right n d) (Nat.le_succ (n + d)),
-          Nat.le_refl _, hRecNext⟩
-
-theorem boundedFairRestoresBoundedService {S : Type _} {A : Type _} {P : Process S A}
-    (r : Run P) (Δ : Nat) (a : A) (Pending Recover : S → Prop)
-    (hEn : ∀ s, Pending s → Enabled P s a)
-    (hStepRec : ∀ s t, Pending s → P.step s a t → Recover t)
-    (hStayOrRec : ∀ s b t, Pending s → P.step s b t → Pending t ∨ Recover t)
-    (hFair : BoundedFair P Δ r a) :
-    BoundedEventualService r Pending Recover (Δ + 1) := by
-  intro n hP
-  obtain ⟨m, hnm, hmCap, hFairM⟩ := hFair n
-  have hmEq : n + (m - n) = m := addSubOfLe hnm
-  match scanPendingWindow r Pending Recover hStayOrRec n (m - n) hP with
-  | .inl ⟨j, hnj, hjm, hRec⟩ =>
-    have hjm' : j ≤ m := hmEq ▸ hjm
-    exact ⟨j, hnj, Nat.le_trans hjm' (Nat.le_trans hmCap (Nat.le_succ (n + Δ))), hRec⟩
-  | .inr hPendM =>
-    have hPM : Pending (r.state m) := hmEq ▸ hPendM
-    cases hFairM with
-    | inl hAct =>
-      exact ⟨m + 1, Nat.le_trans hnm (Nat.le_succ m), Nat.succ_le_succ hmCap,
-        hStepRec (r.state m) (r.state (m + 1)) hPM (hAct ▸ r.step m)⟩
-    | inr hDis => exact False.elim (hDis (hEn (r.state m) hPM))
 
 /-- State of the collateral settlement and sunset-release runtime. -/
 structure SettlementState where
@@ -1574,8 +1865,8 @@ theorem asyncStrategicEscrowLivenessTrilemma {V : Type u} {Val : Type v}
         sEsc.elapsed = timeout ∧
         sEsc.elapsed ≤ settlementDelay ∧
         sEsc.released = true ∧ sEsc.slashed = false ∧ ¬ SettlementSafe sEsc) ∧
-      effectiveAsyncSlash spec cfg lockedStake true true = 0 ∧
-      PureNashProfile (asyncEscrowStageGame spec maxInFlight .balanced cfg lockedStake true true)
+      effectiveAsyncSlash spec cfg lockedStake true = 0 ∧
+      PureNashProfile (asyncEscrowStageGame spec maxInFlight .balanced cfg lockedStake true)
         (fun _ => .overdraw)) ∧
     -- (c) Bounded-fair settlement + sunsetDelay > settlementBound restores BOTH deterrence & liveness
     (∀ settlementBound sunsetDelay : Nat, settlementBound < sunsetDelay →
@@ -1587,7 +1878,7 @@ theorem asyncStrategicEscrowLivenessTrilemma {V : Type u} {Val : Type v}
         BoundedEventualService r SettlementPending SettlementReleased (settlementBound + 1) ∧
         EventualService r SettlementPending SettlementReleased ∧
         (∀ n, SettlementSafe (r.state n)) ∧
-        KCoalitionStrongEq (asyncEscrowStageGame spec maxInFlight .balanced cfg lockedStake true false) 2
+        KCoalitionStrongEq (asyncEscrowStageGame spec maxInFlight .balanced cfg lockedStake false) 2
           (fun j => targetPolicy j [.balanced])) ∧
     -- (d) Concrete non-vacuous witness run with settlementBound = 2, sunsetDelay = 3
     (∃ rWit : Run (settlementProc 3),
@@ -1607,7 +1898,7 @@ theorem asyncStrategicEscrowLivenessTrilemma {V : Type u} {Val : Type v}
         BoundedEventualService r SettlementPending SettlementReleased (settlementBound + 1) ∧
         EventualService r SettlementPending SettlementReleased ∧
         (∀ n, SettlementSafe (r.state n)) ∧
-        KCoalitionStrongEq (asyncEscrowStageGame spec maxInFlight .balanced cfg lockedStake true false) 2
+        KCoalitionStrongEq (asyncEscrowStageGame spec maxInFlight .balanced cfg lockedStake false) 2
           (fun j => targetPolicy j [.balanced]) := by
     intro B S hLt r hP0 hE0 hR0 hFair
     have hEn : ∀ s, SettlementPending s → Enabled (settlementProc S) s .settle :=
@@ -1702,9 +1993,9 @@ theorem asyncStrategicEscrowLivenessTrilemma {V : Type u} {Val : Type v}
       rcases hSafeStep n with ⟨_, _, hNotRel⟩ | ⟨_, hVSl⟩
       · exact False.elim (Bool.noConfusion (hRel.symm.trans hNotRel))
       · exact hVSl hV
-    have hSl : 4 * maxInFlight * spec.detDen ≤ effectiveAsyncSlash spec cfg lockedStake true false :=
+    have hSl : 4 * maxInFlight * spec.detDen ≤ effectiveAsyncSlash spec cfg lockedStake false :=
       (effectiveAsyncSlashOfClean spec hClean lockedStake).symm ▸ hStake
-    have hEq2 := asyncEscrowTargetTwoCoalitionEq spec maxInFlight .balanced cfg lockedStake true false hSl
+    have hEq2 := asyncEscrowTargetTwoCoalitionEq spec maxInFlight .balanced cfg lockedStake false hSl
     exact ⟨hBnd, hEv, hSafeAll, hEq2⟩
   refine ⟨?_, ?_, hArmC, ?_⟩
   · -- Arm (a): stalling run
@@ -1723,10 +2014,10 @@ theorem asyncStrategicEscrowLivenessTrilemma {V : Type u} {Val : Type v}
     have hTick := settlementTickReach timeout sViol rfl timeout
     have hRef : (settlementProc timeout).step sTick .sunsetRefund sEsc :=
       ⟨rfl, by dsimp [sTick, sViol]; rw [Nat.zero_add]; exact Nat.le_refl timeout, rfl⟩
-    have hZero := effectiveAsyncSlashOfRefunded spec cfg lockedStake true
-    have hLt : effectiveAsyncSlash spec cfg lockedStake true true < 4 * maxInFlight * spec.detDen :=
+    have hZero := effectiveAsyncSlashOfRefunded spec cfg lockedStake
+    have hLt : effectiveAsyncSlash spec cfg lockedStake true < 4 * maxInFlight * spec.detDen :=
       hZero.symm ▸ Nat.mul_pos (Nat.mul_pos (by decide : 0 < 4) hMax) spec.hDenPos
-    have hUniq := asyncBalancedLowSlashUniqueOverdraw spec maxInFlight hMax cfg lockedStake true true hLt
+    have hUniq := asyncBalancedLowSlashUniqueOverdraw spec maxInFlight hMax cfg lockedStake true hLt
     exact ⟨⟨sEsc, Reach.trans hTick (Reach.ofStep hRef),
             by dsimp [sEsc, sTick, sViol]; exact Nat.zero_add timeout,
             by dsimp [sEsc, sTick, sViol]; rw [Nat.zero_add]; exact hLe,
@@ -1814,7 +2105,7 @@ theorem staticCapVsAsyncEscrowDumbBaseline
       commonsDynStep 4 burst = 5 ∧
       rawCommonsPayoff false burst = 10 ∧
       8 < rawCommonsPayoff false burst ∧
-      StrategicRectCompat (asyncEscrowStrategicPlant spec maxInFlight lockedStake true false)
+      StrategicRectCompat (asyncEscrowStrategicPlant spec maxInFlight lockedStake false)
         regimeInteriorRights 2 (singletonStartCell sAsym)) := by
   intro calm burst sCalm sAsym sCap
   have hStakePos : 0 < lockedStake := by

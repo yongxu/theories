@@ -23,7 +23,7 @@
   ],
   "allowed_axioms": [],
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "contract_sha256": "7b44bdd50d4e7c2c836df14baaccc9e3eb30c91747744f1a0faa86fce451ae85",
+  "contract_sha256": "cd6a7c7e8f2b0516ef6e1730aa49fdd617bd1a1808d0e1b7b0cccc510bb2a8b4",
   "theorems": [
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_landedCatchConservationLaw",
@@ -101,25 +101,25 @@
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_syncEscrowCollapsesUnderAsyncRace",
       "target_decl": "Dao.Alignment.Theory.AsyncStrategicCompat.syncEscrowCollapsesUnderAsyncRace",
       "target_module": "Dao.Alignment.Theory.AsyncStrategicCompat",
-      "signature_sha256": "849c177d79cb62df537cc07c64ae6b43cdccad579da70e65ff5acac850a25cda"
+      "signature_sha256": "a3ec670e2131f1c5237f8e6028af25854585647f8f7b9a0730794ce3b990df3c"
     },
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_preCommittedEpochEscrowRestoresAsyncStrategicCompat",
       "target_decl": "Dao.Alignment.Theory.AsyncStrategicCompat.preCommittedEpochEscrowRestoresAsyncStrategicCompat",
       "target_module": "Dao.Alignment.Theory.AsyncStrategicCompat",
-      "signature_sha256": "a565f9dccde7f895bf4aac2871e75b356644ceb6bd7c764eda4b36e0b7ef1936"
+      "signature_sha256": "a7b1abc8ae2ed67a2708250bdb39acf033aa0247b93cbfc86e2dc05bd7c6c51f"
     },
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_asyncStrategicEscrowLivenessTrilemma",
       "target_decl": "Dao.Alignment.Theory.AsyncStrategicCompat.asyncStrategicEscrowLivenessTrilemma",
       "target_module": "Dao.Alignment.Theory.AsyncStrategicCompat",
-      "signature_sha256": "ff6ce6d4f1dd52f68d60457943744501b650ab2f76066e3a7c270d04bfb0ee7d"
+      "signature_sha256": "3c5ba66f219554499d2b1c7286124352bf4b4f5e8456ef75e52a92c41f814e19"
     },
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_staticCapVsAsyncEscrowDumbBaseline",
       "target_decl": "Dao.Alignment.Theory.AsyncStrategicCompat.staticCapVsAsyncEscrowDumbBaseline",
       "target_module": "Dao.Alignment.Theory.AsyncStrategicCompat",
-      "signature_sha256": "a74c9a337a95885e0bc38856b7c82fac0adc7d91929411adabb73fd79bf6cb65"
+      "signature_sha256": "c883f4a0f703e996098d8ee581fdb5ae656c38881a1d3edd87497dc247410f06"
     },
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_asyncStrategicPrefixWallAndParamIndep",
