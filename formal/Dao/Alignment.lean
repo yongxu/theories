@@ -75,6 +75,7 @@ import Dao.Alignment.Theory.AntiMaximizerCorridor
 import Dao.Alignment.Theory.GuardOverturnLoop
 import Dao.Alignment.Theory.AsyncDecentralizedCompat
 import Dao.Alignment.Theory.StrategicDecentralizedCompat
+import Dao.Alignment.Theory.AnchorFreeCalibration
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState

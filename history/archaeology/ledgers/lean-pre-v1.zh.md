@@ -9,7 +9,7 @@
 <a id="sync-2026-12-27"></a>
 ## 2026-12-27 现状同步勘误（对照现役 `main`）
 
-> **说明（保留历史快照，不做破坏性重写）：** 本文件下方第一节至第四节为 **2026-12-16**（`36e7c10268`）的冻结审计快照，原文与表格完整保留。配套机读快照 [lean_pre_v1.json](../data/lean_pre_v1.json) 同为该冻结快照（供 `build_atlas.py` / `atlas.json` / `lean.json` 消费），**本次未修改**。查询现役 `formal/Dao/` 模块与公理层级的唯一实时权威源为 [formal/INDEX.md](../../../formal/INDEX.md)（自动生成；核验时点为 **`391` 个 `.lean` 文件**：`244` 严格 `#[]`、`7` Init 3-ax、`118` Mathlib 3-ax、`12` 隔离严格 `#[]`；生命周期 `94` spine / `276` extension / `12` quarantined / `9` tooling）。
+> **说明（保留历史快照，不做破坏性重写）：** 本文件下方第一节至第四节为 **2026-12-16**（`36e7c10268`）的冻结审计快照，原文与表格完整保留。配套机读快照 [lean_pre_v1.json](../data/lean_pre_v1.json) 同为该冻结快照（供 `build_atlas.py` / `atlas.json` / `lean.json` 消费），**本次未修改**。查询现役 `formal/Dao/` 模块与公理层级的唯一实时权威源为 [formal/INDEX.md](../../../formal/INDEX.md)（自动生成；本勘误初审时点为 `391` 个 `.lean` 文件，本次合入 `AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`、`CausalAbstraction`、`CatalyticBlock` 与 `AnchorFreeCalibration` 后更新为 **`396` 个 `.lean` 文件**：`249` 严格 `#[]`、`7` Init 3-ax、`118` Mathlib 3-ax、`12` 隔离严格 `#[]`；生命周期 `94` spine / `281` extension / `12` quarantined / `9` tooling）。
 
 ### 1. 原标「100% 归档 / `main` 缺失」、现已在现役 `main` 落实的 5 处高峰
 
@@ -44,7 +44,7 @@
 - `_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pe2-propext-uses/out/fallible-inquiry-verification.json`
 - `experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/evolution-connectionism/calibration-renewal-verification.json`
 
-**并行分支提醒：** 若并行的 Lane A / Lane C 分支在本勘误合入后不久落地 `main`，`CausalAbstraction`、`SharedCodes` 反例（`never_agree` / `taken_up_locks`）、`CatalyticBlock` / `Cascade`（以及无锚点跨通道校准）的迁移状态须以合入后的 [formal/INDEX.md](../../../formal/INDEX.md) 重新核对。
+**合入更新（2026-12-27 集成）：** 本次集成已合入 [CausalAbstraction.lean](../../../formal/Dao/Core/Structure/CausalAbstraction.lean)、[SharedSigns.lean](../../../formal/Dao/Core/Communication/SharedSigns.lean)（含 `Path.neverAgree` / `Gloss.takenUpLocks`）、[CatalyticBlock.lean](../../../formal/Dao/Core/Dissipation/CatalyticBlock.lean)（含 `Cascade`）与 [AnchorFreeCalibration.lean](../../../formal/Dao/Alignment/Theory/AnchorFreeCalibration.lean)；`CatalyticOpenComposition` 与 `CatalyticDiagonal` 仍未迁回，现行状态以合入后的 [formal/INDEX.md](../../../formal/INDEX.md) 为准。
 
 ---
 
