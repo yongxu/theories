@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **359/359**
-- Includes **12** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
+- Leaf Lean modules covered: **390/390**
+- Includes **14** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **247** (mapped: **220**, `unmapped_yet`: **27**)
-- Lean anchors verified: **2672/2672**
+- Lean anchors verified: **2795/2795**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **434** (isolated dynamics: **0**)
@@ -57,8 +57,8 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 
 | Module | Rank | Axiom Tier | Dynamics | Mapped Senses |
 |---|---|---|---|---:|
-| `Dao.Alignment.Bridges.GenesisMechanismBridge` | Alignment | `mathlib` | `D-ALN-035` | 2 |
 | `Dao.Alignment.Bridges.Mechanistic` | Alignment | `mathlib` | `D-ALN-035`, `D-ALN-039`, `D-ALN-040`, `D-ALN-041`, `D-ALN-042`, `D-XMOD-007` | 19 |
+| `Dao.Alignment.Bridges.WorldCoupledGenesisBridge` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Evidence.OssCommitSplitV5Bridge` | Alignment | `zero` | `D-ALN-038`, `D-XMOD-008` | 5 |
 | `Dao.Alignment.Evidence.OssCommitSplitV6Bridge` | Alignment | `zero` | `D-ALN-038`, `D-XMOD-008` | 5 |
 | `Dao.Alignment.Evidence.RealHarmSplitBridge` | Alignment | `zero` | `D-ALN-037`, `D-XMOD-008` | 5 |
@@ -74,11 +74,16 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Quantitative.CoGovernance` | Alignment | `mathlib` | `D-ALN-016` | 16 |
 | `Dao.Alignment.Quantitative.ContactHistory` **narrowed** | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Quantitative.ContextualProgress` | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Quantitative.LinkedCommitmentWalls` | Alignment | `mathlib` | `D-ALN-064` | 0 |
 | `Dao.Alignment.Quantitative.MarketRegimeDynamics` | Alignment | `mathlib` | `D-ALN-005` | 3 |
+| `Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors` | Alignment | `zero` | `D-ALN-053` | 5 |
 | `Dao.Alignment.Quantitative.NonConcentratedAuditors` | Alignment | `zero` | `D-ALN-053` | 5 |
+| `Dao.Alignment.Quantitative.PremiseMismatchBoundary` | Alignment | `zero` | `D-ALN-011` | 1 |
 | `Dao.Alignment.Quantitative.ProjectedReport` | Alignment | `mathlib` | `D-ALN-003` | 19 |
 | `Dao.Alignment.Quantitative.ReflectiveAgency` | Alignment | `mathlib` | `D-ALN-034` | 6 |
 | `Dao.Alignment.Quantitative.SafeguardAuditWalls` | Alignment | `mathlib` | `D-ALN-064` | 0 |
+| `Dao.Alignment.Quantitative.StochasticCompatBoundary` | Alignment | `zero` | `D-ALN-011` | 1 |
+| `Dao.Alignment.Quantitative.VerifierCompositionWalls` | Alignment | `mathlib` | `D-ALN-064` | 0 |
 | `Dao.Alignment.Quarantined.ChangeEvidence` **quarantined** **retracted** | Alignment | `mathlib` | `D-ALN-005` | 3 |
 | `Dao.Alignment.Quarantined.FormedSwitch` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quarantined.HiddenWiring` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -86,19 +91,23 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Quarantined.LocalOverwrite` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quarantined.OssCommitSplitBridge` **quarantined** | Alignment | `zero` | `D-ALN-038` | 2 |
 | `Dao.Alignment.Quarantined.PairErasure` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Quarantined.PairReadout` **quarantined** **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quarantined.PhasedCopy` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quarantined.PhasedStream` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quarantined.ReceiverStream` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quarantined.SharedPulse` **quarantined** **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quarantined.SharedSwitch` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Quarantined.SwitchCapacity` **quarantined** **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Runtime.AuditGuard` | Alignment | `zero` | `D-ALN-024`, `D-ALN-025`, `D-XMOD-010` | 18 |
 | `Dao.Alignment.Runtime.BitArithmetic` | Alignment | `zero` | `D-ALN-026`, `D-ALN-029` | 2 |
+| `Dao.Alignment.Runtime.CoupledAuditCut` | Alignment | `zero` | `D-ALN-019` | 2 |
 | `Dao.Alignment.Runtime.DcertWasmParser` | Alignment | `zero` | `D-ALN-033` | 0 |
 | `Dao.Alignment.Runtime.ExtractorRefinement` | Alignment | `zero` | `D-ALN-028`, `D-XMOD-010` | 8 |
 | `Dao.Alignment.Runtime.GatedRuntime` | Alignment | `zero` | `D-ALN-019` | 2 |
 | `Dao.Alignment.Runtime.GovExecRefinement` | Alignment | `zero` | `D-ALN-023` | 3 |
 | `Dao.Alignment.Runtime.GovExecWasmCore` | Alignment | `zero` | `D-ALN-023` | 3 |
 | `Dao.Alignment.Runtime.GovExecWasmModule` | Alignment | `zero` | `D-ALN-023` | 3 |
+| `Dao.Alignment.Runtime.ReflectiveCertChecker` | Alignment | `zero` | `D-ALN-025` | 8 |
 | `Dao.Alignment.Runtime.VerdictAdapters` | Alignment | `zero` | `D-ALN-024` | 6 |
 | `Dao.Alignment.Runtime.VerdictKernel` | Alignment | `zero` | `D-ALN-026`, `D-ALN-027`, `D-XMOD-010` | 9 |
 | `Dao.Alignment.Runtime.VerdictWasmCuts` | Alignment | `zero` | `D-ALN-032` | 0 |
@@ -116,7 +125,9 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Runtime.XingWasmCore` | Alignment | `zero` | `D-ALN-065` | 0 |
 | `Dao.Alignment.Runtime.XingWasmModule` | Alignment | `zero` | `D-ALN-065` | 0 |
 | `Dao.Alignment.Spine` | Alignment | `zero` | `D-ALN-007` | 3 |
+| `Dao.Alignment.Theory.AnchorFreeCalibration` | Alignment | `zero` | `D-ALN-001` | 5 |
 | `Dao.Alignment.Theory.AntiMaximizerCorridor` | Alignment | `zero` | `D-ALN-063` | 0 |
+| `Dao.Alignment.Theory.AsyncDecentralizedCompat` | Alignment | `zero` | `D-ALN-017` | 3 |
 | `Dao.Alignment.Theory.BrakeReview` | Alignment | `zero` | `D-ALN-015` | 4 |
 | `Dao.Alignment.Theory.CoAlignment` | Alignment | `zero` | `D-ALN-013`, `D-ALN-014`, `D-ALN-043`, `D-ALN-044`, `D-ALN-045`, `D-XMOD-009`, `D-XMOD-010` | 44 |
 | `Dao.Alignment.Theory.CompatBoundary` | Alignment | `zero` | `D-ALN-011`, `D-ALN-012` | 3 |
@@ -124,7 +135,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget` | Alignment | `zero` | `D-ALN-011`, `D-ALN-012` | 3 |
 | `Dao.Alignment.Theory.CompatCore` | Alignment | `zero` | `D-ALN-007`, `D-ALN-008`, `D-ALN-050`, `D-ALN-051` | 14 |
 | `Dao.Alignment.Theory.CompositionalBottleneck` | Alignment | `zero` | `D-ALN-059` | 0 |
-| `Dao.Alignment.Theory.CompoundingLockIn` | Alignment | `zero` | `D-ALN-004`, `D-XMOD-009` | 29 |
+| `Dao.Alignment.Theory.CompoundingLockIn` **narrowed** | Alignment | `zero` | `D-ALN-004`, `D-XMOD-009` | 29 |
 | `Dao.Alignment.Theory.CompressionSpillover` | Alignment | `zero` | `D-ALN-058` | 0 |
 | `Dao.Alignment.Theory.ConcurrentHandoffBounds` | Alignment | `mathlib` | `D-ALN-005`, `D-ALN-018`, `D-ALN-020` | 10 |
 | `Dao.Alignment.Theory.ConstrainedAuthority` | Alignment | `zero` | `D-ALN-057` | 0 |
@@ -143,6 +154,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.ExitObligationAndEscape` | Alignment | `mathlib` | `D-ALN-005` | 3 |
 | `Dao.Alignment.Theory.GenerationalHandoff` | Alignment | `zero` | `D-ALN-018`, `D-XMOD-009` | 26 |
 | `Dao.Alignment.Theory.GenesisSeamBridge` | Alignment | `zero` | `D-ALN-060` | 0 |
+| `Dao.Alignment.Theory.GuardOverturnLoop` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.GuardedScalar` | Alignment | `zero` | `D-ALN-054` | 19 |
 | `Dao.Alignment.Theory.HandoffMetaBridge` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.HandoffReading` | Alignment | `zero` | `D-ALN-018` | 5 |
@@ -155,6 +167,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.Lineage` | Alignment | `zero` | `D-ALN-006` | 13 |
 | `Dao.Alignment.Theory.LocalPairing` **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.MetaRevision` | Alignment | `zero` | `D-ALN-007` | 3 |
+| `Dao.Alignment.Theory.MicroToPublicSignBridge` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.MultiAgentCoSelection` | Alignment | `zero` | `D-ALN-020` | 2 |
 | `Dao.Alignment.Theory.MultiSeasonRegen` | Alignment | `zero` | `D-ALN-006` | 13 |
 | `Dao.Alignment.Theory.OnlineDistinctionGenesis` | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -166,7 +179,6 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy` | Alignment | `zero` | `D-ALN-011`, `D-ALN-053` | 6 |
 | `Dao.Alignment.Theory.OpenOntologyBoundary` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.OpenProbeWall` | Alignment | `zero` | `D-ALN-002` | 3 |
-| `Dao.Alignment.Theory.PairReadout` **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.PhaseAlignmentWalls` | Alignment | `zero` | `D-ALN-056` | 3 |
 | `Dao.Alignment.Theory.PlatformReturn` | Alignment | `zero` | `D-ALN-004` | 8 |
 | `Dao.Alignment.Theory.PlatformReturnDynamics` | Alignment | `zero` | `D-ALN-004` | 8 |
@@ -179,7 +191,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.SelfRevision` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.SignalAuditAndEnds` | Alignment | `zero` | `D-ALN-001`, `D-ALN-013`, `D-ALN-053` | 14 |
 | `Dao.Alignment.Theory.StockUnitBridge` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
-| `Dao.Alignment.Theory.SwitchCapacity` **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
+| `Dao.Alignment.Theory.StrategicDecentralizedCompat` | Alignment | `zero` | `D-ALN-017` | 3 |
 | `Dao.Alignment.Theory.TimelyObservation` | Alignment | `zero` | `D-ALN-001` | 5 |
 | `Dao.Alignment.Theory.TrayFeedback` **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.TrayLearning` | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -197,6 +209,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Decision.InformationGap` | Analysis | `mathlib` | `D-ANAL-009` | 2 |
 | `Dao.Analysis.Decision.LearningCost` | Analysis | `mathlib` | `D-ANAL-009` | 2 |
 | `Dao.Analysis.Decision.ListenerLoss` | Analysis | `mathlib` | `D-ANAL-009` | 2 |
+| `Dao.Analysis.Decision.OnlineProphetStopping` | Analysis | `mathlib` | `D-ANAL-027` | 2 |
 | `Dao.Analysis.Decision.PrivateRisk` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
 | `Dao.Analysis.Decision.ProbeControl` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Decision.RationalSupermartingale` | Analysis | `mathlib` | `D-ANAL-027` | 2 |
@@ -207,6 +220,8 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Decision.UnifiedCommunicationCost` | Analysis | `mathlib` | `D-ANAL-009` | 2 |
 | `Dao.Analysis.Decision.UpperSets` | Analysis | `mathlib` | `D-ANAL-010` | 2 |
 | `Dao.Analysis.Decision.ViablePublicGame` | Analysis | `mathlib` | `D-ANAL-029` | 5 |
+| `Dao.Analysis.Dynamics.AffineCalibrationRenewal` | Analysis | `mathlib` | `D-ANAL-034` | 4 |
+| `Dao.Analysis.Dynamics.ConservedNonUniqueness` | Analysis | `mathlib` | `D-ANAL-037` | 3 |
 | `Dao.Analysis.Dynamics.ContractionAndTracking` | Analysis | `mathlib` | `D-ANAL-033`, `D-ANAL-034`, `D-XMOD-004` | 12 |
 | `Dao.Analysis.Dynamics.DescentAndInvariance` | Analysis | `mathlib` | `D-ANAL-003`, `D-ANAL-017`, `D-ANAL-033`, `D-ANAL-034`, `D-XMOD-004` | 25 |
 | `Dao.Analysis.Dynamics.EligibilitySNR` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
@@ -217,6 +232,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Dynamics.FourierReadout` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Dynamics.FreeEnergyRecovery` | Analysis | `mathlib` | `D-ANAL-016` | 3 |
 | `Dao.Analysis.Dynamics.LieAlgebraDynamics` | Analysis | `mathlib` | `D-ANAL-037` | 3 |
+| `Dao.Analysis.Dynamics.MarkovBlanketCritique` | Analysis | `mathlib` | `D-ANAL-033` | 4 |
 | `Dao.Analysis.Dynamics.MetastabilityAndFlux` | Analysis | `mathlib` | `D-ANAL-017`, `D-ANAL-033`, `D-ANAL-034` | 14 |
 | `Dao.Analysis.Dynamics.MultiScaleSpectralBlanket` | Analysis | `mathlib` | `D-ANAL-041` | 0 |
 | `Dao.Analysis.Dynamics.NoetherConservation` | Analysis | `mathlib` | `D-ANAL-037` | 3 |
@@ -232,11 +248,14 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Geometry.BaseNorm` | Analysis | `mathlib` | `D-ANAL-015`, `D-ANAL-016`, `D-ANAL-031`, `D-ANAL-032`, `D-XMOD-005` | 16 |
 | `Dao.Analysis.Geometry.CoboundaryLocalTesting` | Analysis | `mathlib` | `D-ANAL-043` | 0 |
 | `Dao.Analysis.Geometry.EuclideanProjection` | Analysis | `mathlib` | `D-ANAL-031` | 3 |
+| `Dao.Analysis.Geometry.MetricEmbeddingDistortion` | Analysis | `mathlib` | `D-ANAL-031` | 3 |
 | `Dao.Analysis.Geometry.QuantumExactSlice` | Analysis | `mathlib` | `D-ANAL-013`, `D-ANAL-022` | 5 |
+| `Dao.Analysis.Geometry.RelaxationIntegralityGap` | Analysis | `mathlib` | `D-ANAL-031` | 3 |
 | `Dao.Analysis.Geometry.RenouNetwork` | Analysis | `mathlib` | `D-ANAL-038` | 3 |
 | `Dao.Analysis.Geometry.ReturnDimension` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Geometry.SignalDimension` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
 | `Dao.Analysis.Geometry.SubspaceNonConcentration` | Analysis | `mathlib` | `D-ANAL-011` | 3 |
+| `Dao.Analysis.Geometry.WeisfeilerLemanBlindness` | Analysis | `mathlib` | `D-ANAL-043` | 0 |
 | `Dao.Analysis.Logic.AczelUniverse` | Analysis | `mathlib` | `D-ANAL-039` | 0 |
 | `Dao.Analysis.Logic.XingConsistency` | Analysis | `mathlib` | `D-ANAL-040` | 0 |
 | `Dao.Analysis.Logic.XingConsistency.CheckerBound` | Analysis | `mathlib` | `D-ANAL-040` | 0 |
@@ -248,6 +267,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Probability.CorrelatedPreparation` | Analysis | `mathlib` | `D-ANAL-008` | 4 |
 | `Dao.Analysis.Probability.CountEvidence` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
 | `Dao.Analysis.Probability.Divergences` | Analysis | `mathlib` | `D-ANAL-008`, `D-ANAL-023`, `D-ANAL-024`, `D-ANAL-025`, `D-ANAL-026`, `D-XMOD-005`, `D-XMOD-007` | 27 |
+| `Dao.Analysis.Probability.LogSobolevMixing` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
 | `Dao.Analysis.Probability.NoisyHandoffThreshold` | Analysis | `mathlib` | `D-ANAL-044` | 0 |
 | `Dao.Analysis.Probability.PreparationOverlap` | Analysis | `mathlib` | `D-ANAL-008` | 4 |
 | `Dao.Analysis.Probability.QuantitativeOntologyBoundary` | Analysis | `mathlib` | `D-ANAL-023` | 2 |
@@ -256,6 +276,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Analysis.Probability.RationalStochastic` | Analysis | `mathlib` | `D-ANAL-021` | 2 |
 | `Dao.Analysis.Probability.Recovery` | Analysis | `mathlib` | `D-ANAL-023`, `D-ANAL-024` | 7 |
 | `Dao.Analysis.Probability.WriteTrace` | Analysis | `mathlib` | `D-ANAL-024` | 5 |
+| `Dao.Analysis.Quantum.AmplitudeDampingCapacity` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Quantum.CarrierReadout` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Quantum.ContactControl` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
 | `Dao.Analysis.Quantum.ContactEcho` | Analysis | `mathlib` | `D-ANAL-022` | 3 |
@@ -278,6 +299,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Communication.CrossModelResourceControl` | Core | `zero` | `D-CORE-048` | 2 |
 | `Dao.Core.Communication.CrossModelTransfer` | Core | `zero` | `D-CORE-047` | 2 |
 | `Dao.Core.Communication.Differences` | Core | `zero` | `D-CORE-019` | 6 |
+| `Dao.Core.Communication.FallibleInquiryBounds` | Core | `zero` | `D-CORE-019` | 6 |
 | `Dao.Core.Communication.LocalDependence` | Core | `zero` | `D-CORE-019` | 6 |
 | `Dao.Core.Communication.LocalRegeneration` | Core | `zero` | `D-CORE-032` | 18 |
 | `Dao.Core.Communication.NondetSerialSync` | Core | `zero` | `D-CORE-005` | 5 |
@@ -293,6 +315,8 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Communication.TotalCostPhaseMap` | Core | `zero` | `D-CORE-023` | 7 |
 | `Dao.Core.Communication.TribalCutAlignment` | Core | `zero` | `D-CORE-024` | 4 |
 | `Dao.Core.Communication.TwoSpeedCompression` | Core | `zero` | `D-CORE-023` | 7 |
+| `Dao.Core.Dissipation.CatalyticBlock` | Core | `zero` | `D-CORE-026` | 10 |
+| `Dao.Core.Dissipation.CatalyticComposition` | Core | `zero` | `D-CORE-026` | 10 |
 | `Dao.Core.Dissipation.Deadlines` | Core | `zero` | `D-CORE-026` | 10 |
 | `Dao.Core.Dissipation.MarginTransfer` | Core | `zero` | `D-CORE-027` | 4 |
 | `Dao.Core.Dissipation.OrderedScale` | Core | `zero` | `D-CORE-026`, `D-CORE-067`, `D-CORE-068` | 42 |
@@ -343,6 +367,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Number.StockInitiality` | Core | `zero` | `D-CORE-087`, `D-XMOD-012` | 6 |
 | `Dao.Core.Number.ZeroBoundary` | Core | `zero` | `D-CORE-086`, `D-XMOD-012` | 8 |
 | `Dao.Core.Structure.Carrier` | Core | `zero` | `D-CORE-056` | 9 |
+| `Dao.Core.Structure.CausalAbstraction` | Core | `zero` | `D-CORE-023` | 7 |
 | `Dao.Core.Structure.CausalCompression` | Core | `zero` | `D-CORE-023`, `D-XMOD-002` | 13 |
 | `Dao.Core.Structure.CausalPoset` | Core | `zero` | `D-CORE-009`, `D-CORE-078`, `D-CORE-079`, `D-XMOD-006` | 41 |
 | `Dao.Core.Structure.ChoiceAfterExtension` | Core | `zero` | `D-CORE-092` | 4 |
@@ -353,6 +378,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Structure.CoveringAndGluing` | Core | `zero` | `D-CORE-038`, `D-CORE-075`, `D-CORE-076`, `D-CORE-077` | 29 |
 | `Dao.Core.Structure.DynamicWriteGraph` | Core | `zero` | `D-CORE-021` | 21 |
 | `Dao.Core.Structure.EncounterSediment` | Core | `zero` | `D-CORE-091` | 4 |
+| `Dao.Core.Structure.FalsifiabilityBoundary` | Core | `zero` | `D-CORE-016` | 12 |
 | `Dao.Core.Structure.GaugeAndCompositionalAtlas` | Core | `zero` | `D-CORE-091` | 4 |
 | `Dao.Core.Structure.GluingObstruction` | Core | `zero` | `D-CORE-077` | 8 |
 | `Dao.Core.Structure.GoingOn` | Core | `zero` | `D-CORE-032` | 18 |
@@ -399,12 +425,17 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.WenSemantics.XingEnvBoundary` | Core | `zero` | `D-CORE-094` | 3 |
 | `Dao.Core.WenSemantics.XingInferSound` | Core | `zero` | `D-CORE-094` | 3 |
 | `Dao.Core.WenSemantics.XingUnifiedMeta` | Core | `zero` | `D-CORE-094` | 3 |
+| `Dao.Learning.Discrete.FiniteBudgetGenesis` | Learning | `zero` | `D-LRN-024` | 0 |
+| `Dao.Learning.Discrete.FiniteCapacityDilution` | Learning | `zero` | `D-LRN-024` | 0 |
 | `Dao.Learning.Discrete.OpenCompositionalGenesis` | Learning | `zero` | `D-LRN-024` | 0 |
 | `Dao.Learning.Discrete.RelationalGenesis` | Learning | `zero` | `D-LRN-007`, `D-LRN-008` | 8 |
+| `Dao.Learning.Discrete.SlackPersistencePhase` | Learning | `zero` | `D-LRN-024` | 0 |
 | `Dao.Learning.Neural.AttentionAndICL` | Learning | `mathlib` | `D-LRN-001`, `D-LRN-012`, `D-LRN-013`, `D-LRN-014` | 17 |
+| `Dao.Learning.Neural.BooleanFourierSensitivity` | Learning | `mathlib` | `D-LRN-021` | 3 |
 | `Dao.Learning.Neural.BoundedMemorySampleWall` | Learning | `mathlib` | `D-LRN-026` | 0 |
 | `Dao.Learning.Neural.CompressionAndGrokking` | Learning | `mathlib` | `D-LRN-003`, `D-LRN-006`, `D-LRN-020`, `D-LRN-021`, `D-LRN-022` | 25 |
 | `Dao.Learning.Neural.CompressionBridge` | Learning | `mathlib` | `D-LRN-002`, `D-LRN-004`, `D-LRN-011` | 6 |
+| `Dao.Learning.Neural.DepthCircuitSeparation` | Learning | `mathlib` | `D-LRN-021` | 3 |
 | `Dao.Learning.Neural.EoSConeProjection` | Learning | `mathlib` | `D-LRN-005`, `D-LRN-015`, `D-LRN-017` | 12 |
 | `Dao.Learning.Neural.EoSHypocoerciveTube` | Learning | `mathlib` | `D-LRN-005`, `D-LRN-015`, `D-LRN-016`, `D-LRN-017` | 15 |
 | `Dao.Learning.Neural.GenesisChain` | Learning | `mathlib` | `D-LRN-023` | 3 |
@@ -433,18 +464,18 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `D-ALN-061` | Alignment | `04_boundary_gluing_feedback` | 开放承体扩容与准入余量 | `Dao.Alignment.Theory.OpenBearerExpansion` |
 | `D-ALN-062` | Alignment | `03_dissipation_viability` | 稀缺轮替、亏欠账与硬底界 | `Dao.Alignment.Theory.ScarcityTragedyProcedures` |
 | `D-ALN-063` | Alignment | `03_dissipation_viability` | 多方抑极廊道与误伤自由界 | `Dao.Alignment.Theory.AntiMaximizerCorridor` |
-| `D-ALN-064` | Alignment | `06_governance_timing_harmony` | 加密护栏审计四壁：探针提取、审查遗漏、事后滞后与披露边界 | `Dao.Alignment.Quantitative.SafeguardAuditWalls` |
+| `D-ALN-064` | Alignment | `06_governance_timing_harmony` | 加密护栏审计四壁：探针提取、审查遗漏、事后滞后与披露边界 | `Dao.Alignment.Quantitative.SafeguardAuditWalls`, `Dao.Alignment.Quantitative.LinkedCommitmentWalls`, `Dao.Alignment.Quantitative.VerifierCompositionWalls` |
 | `D-ALN-065` | Alignment | `06_governance_timing_harmony` | 验证Xing核校验Wasm模块 | `Dao.Alignment.Runtime.XingWasmCore`, `Dao.Alignment.Runtime.XingLevelWasm`, `Dao.Alignment.Runtime.XingLevelDecWasm`, `Dao.Alignment.Runtime.XingLevelApiWasm`, `Dao.Alignment.Runtime.XingTmWasm`, `Dao.Alignment.Runtime.XingTmGateWasm`, `Dao.Alignment.Runtime.XingTypeWasm`, `Dao.Alignment.Runtime.XingWasmModule` |
 | `D-ANAL-039` | Analysis | `07_walls_logic_particles` | 商化 Aczel 集合宇宙与索引归纳族 | `Dao.Analysis.Logic.AczelUniverse` |
 | `D-ANAL-040` | Analysis | `07_walls_logic_particles` | 有界纯理形演算相对一致性模型 | `Dao.Analysis.Logic.XingConsistency`, `Dao.Analysis.Logic.XingConsistency.Semantics`, `Dao.Analysis.Logic.XingConsistency.Soundness`, `Dao.Analysis.Logic.XingConsistency.StratifiedModel`, `Dao.Analysis.Logic.XingConsistency.CheckerBound`, `Dao.Analysis.Logic.XingConsistency.CheckerDirect` |
 | `D-ANAL-041` | Analysis | `05_quant_learning_dynamics` | 多簇多尺度与切换活动之谱毯凝聚 | `Dao.Analysis.Dynamics.MultiScaleSpectralBlanket` |
 | `D-ANAL-042` | Analysis | `03_dissipation_viability` | 对抗存续博弈、平均收益漂移与并行重复衰减间隙 | `Dao.Analysis.Decision.AdversarialViabilityGames` |
-| `D-ANAL-043` | Analysis | `04_boundary_gluing_feedback` | 定量上边缘扩张与有限复形局域三角检测 | `Dao.Analysis.Geometry.CoboundaryLocalTesting` |
+| `D-ANAL-043` | Analysis | `04_boundary_gluing_feedback` | 定量上边缘扩张与有限复形局域三角检测 | `Dao.Analysis.Geometry.CoboundaryLocalTesting`, `Dao.Analysis.Geometry.WeisfeilerLemanBlindness` |
 | `D-ANAL-044` | Analysis | `05_quant_learning_dynamics` | 含噪交接阈值：串行收缩、Kesten-Stigum 树重建与删失盲区 | `Dao.Analysis.Probability.NoisyHandoffThreshold` |
 | `D-CORE-097` | Core | `01_unfolding_time` | 在位投射与见证承载者 | `Dao.Core.Extensions.SituatedProjection` |
 | `D-CORE-098` | Core | `02_observation_fiber` | 因果写图与观测窗口之内生诱导 | `Dao.Core.Communication.CausalGraphOrigin` |
 | `D-CORE-099` | Core | `01_unfolding_time` | 异步交错、马祖尔凯维奇迹与构造性 FLP 阻障 | `Dao.Core.Communication.AsyncInterleaving` |
 | `D-CORE-100` | Core | `06_governance_timing_harmony` | 博弈均衡坍塌、布雷斯悖论、机制赤字与隔离托管重对齐 | `Dao.Core.Extensions.StrategicMultiAgent` |
-| `D-LRN-024` | Learning | `05_quant_learning_dynamics` | 开放组合区分创生账本与笨基线等价 | `Dao.Learning.Discrete.OpenCompositionalGenesis` |
+| `D-LRN-024` | Learning | `05_quant_learning_dynamics` | 开放组合区分创生账本与笨基线等价 | `Dao.Learning.Discrete.OpenCompositionalGenesis`, `Dao.Learning.Discrete.FiniteBudgetGenesis`, `Dao.Learning.Discrete.FiniteCapacityDilution`, `Dao.Learning.Discrete.SlackPersistencePhase` |
 | `D-LRN-025` | Learning | `05_quant_learning_dynamics` | 高阶正交不变多线性矩与样本下界 | `Dao.Learning.Neural.GenesisChainGeneralizations` |
 | `D-LRN-026` | Learning | `05_quant_learning_dynamics` | 有限记忆流式学习器之样本与假设权衡壁 | `Dao.Learning.Neural.BoundedMemorySampleWall` |

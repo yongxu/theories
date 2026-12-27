@@ -1,8 +1,9 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 358,
+  "total_leaf_modules": 390,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
+    "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
     "Dao.Alignment.Evidence.OssCommitSplitV5Bridge",
     "Dao.Alignment.Evidence.OssCommitSplitV6Bridge",
     "Dao.Alignment.Evidence.RealHarmSplitBridge",
@@ -18,11 +19,16 @@
     "Dao.Alignment.Quantitative.CoGovernance",
     "Dao.Alignment.Quantitative.ContactHistory",
     "Dao.Alignment.Quantitative.ContextualProgress",
+    "Dao.Alignment.Quantitative.LinkedCommitmentWalls",
     "Dao.Alignment.Quantitative.MarketRegimeDynamics",
+    "Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors",
     "Dao.Alignment.Quantitative.NonConcentratedAuditors",
+    "Dao.Alignment.Quantitative.PremiseMismatchBoundary",
     "Dao.Alignment.Quantitative.ProjectedReport",
     "Dao.Alignment.Quantitative.ReflectiveAgency",
     "Dao.Alignment.Quantitative.SafeguardAuditWalls",
+    "Dao.Alignment.Quantitative.StochasticCompatBoundary",
+    "Dao.Alignment.Quantitative.VerifierCompositionWalls",
     "Dao.Alignment.Quarantined.ChangeEvidence",
     "Dao.Alignment.Quarantined.FormedSwitch",
     "Dao.Alignment.Quarantined.HiddenWiring",
@@ -39,12 +45,14 @@
     "Dao.Alignment.Quarantined.SwitchCapacity",
     "Dao.Alignment.Runtime.AuditGuard",
     "Dao.Alignment.Runtime.BitArithmetic",
+    "Dao.Alignment.Runtime.CoupledAuditCut",
     "Dao.Alignment.Runtime.DcertWasmParser",
     "Dao.Alignment.Runtime.ExtractorRefinement",
     "Dao.Alignment.Runtime.GatedRuntime",
     "Dao.Alignment.Runtime.GovExecRefinement",
     "Dao.Alignment.Runtime.GovExecWasmCore",
     "Dao.Alignment.Runtime.GovExecWasmModule",
+    "Dao.Alignment.Runtime.ReflectiveCertChecker",
     "Dao.Alignment.Runtime.VerdictAdapters",
     "Dao.Alignment.Runtime.VerdictKernel",
     "Dao.Alignment.Runtime.VerdictWasmCuts",
@@ -62,7 +70,9 @@
     "Dao.Alignment.Runtime.XingWasmCore",
     "Dao.Alignment.Runtime.XingWasmModule",
     "Dao.Alignment.Spine",
+    "Dao.Alignment.Theory.AnchorFreeCalibration",
     "Dao.Alignment.Theory.AntiMaximizerCorridor",
+    "Dao.Alignment.Theory.AsyncDecentralizedCompat",
     "Dao.Alignment.Theory.BrakeReview",
     "Dao.Alignment.Theory.CoAlignment",
     "Dao.Alignment.Theory.CompatBoundary",
@@ -89,6 +99,7 @@
     "Dao.Alignment.Theory.ExitObligationAndEscape",
     "Dao.Alignment.Theory.GenerationalHandoff",
     "Dao.Alignment.Theory.GenesisSeamBridge",
+    "Dao.Alignment.Theory.GuardOverturnLoop",
     "Dao.Alignment.Theory.GuardedScalar",
     "Dao.Alignment.Theory.HandoffMetaBridge",
     "Dao.Alignment.Theory.HandoffReading",
@@ -101,6 +112,7 @@
     "Dao.Alignment.Theory.Lineage",
     "Dao.Alignment.Theory.LocalPairing",
     "Dao.Alignment.Theory.MetaRevision",
+    "Dao.Alignment.Theory.MicroToPublicSignBridge",
     "Dao.Alignment.Theory.MultiAgentCoSelection",
     "Dao.Alignment.Theory.MultiSeasonRegen",
     "Dao.Alignment.Theory.OnlineDistinctionGenesis",
@@ -124,6 +136,7 @@
     "Dao.Alignment.Theory.SelfRevision",
     "Dao.Alignment.Theory.SignalAuditAndEnds",
     "Dao.Alignment.Theory.StockUnitBridge",
+    "Dao.Alignment.Theory.StrategicDecentralizedCompat",
     "Dao.Alignment.Theory.TimelyObservation",
     "Dao.Alignment.Theory.TrayFeedback",
     "Dao.Alignment.Theory.TrayLearning",
@@ -141,6 +154,7 @@
     "Dao.Analysis.Decision.InformationGap",
     "Dao.Analysis.Decision.LearningCost",
     "Dao.Analysis.Decision.ListenerLoss",
+    "Dao.Analysis.Decision.OnlineProphetStopping",
     "Dao.Analysis.Decision.PrivateRisk",
     "Dao.Analysis.Decision.ProbeControl",
     "Dao.Analysis.Decision.RationalSupermartingale",
@@ -151,6 +165,8 @@
     "Dao.Analysis.Decision.UnifiedCommunicationCost",
     "Dao.Analysis.Decision.UpperSets",
     "Dao.Analysis.Decision.ViablePublicGame",
+    "Dao.Analysis.Dynamics.AffineCalibrationRenewal",
+    "Dao.Analysis.Dynamics.ConservedNonUniqueness",
     "Dao.Analysis.Dynamics.ContractionAndTracking",
     "Dao.Analysis.Dynamics.DescentAndInvariance",
     "Dao.Analysis.Dynamics.EligibilitySNR",
@@ -161,6 +177,7 @@
     "Dao.Analysis.Dynamics.FourierReadout",
     "Dao.Analysis.Dynamics.FreeEnergyRecovery",
     "Dao.Analysis.Dynamics.LieAlgebraDynamics",
+    "Dao.Analysis.Dynamics.MarkovBlanketCritique",
     "Dao.Analysis.Dynamics.MetastabilityAndFlux",
     "Dao.Analysis.Dynamics.MultiScaleSpectralBlanket",
     "Dao.Analysis.Dynamics.NoetherConservation",
@@ -176,11 +193,14 @@
     "Dao.Analysis.Geometry.BaseNorm",
     "Dao.Analysis.Geometry.CoboundaryLocalTesting",
     "Dao.Analysis.Geometry.EuclideanProjection",
+    "Dao.Analysis.Geometry.MetricEmbeddingDistortion",
     "Dao.Analysis.Geometry.QuantumExactSlice",
+    "Dao.Analysis.Geometry.RelaxationIntegralityGap",
     "Dao.Analysis.Geometry.RenouNetwork",
     "Dao.Analysis.Geometry.ReturnDimension",
     "Dao.Analysis.Geometry.SignalDimension",
     "Dao.Analysis.Geometry.SubspaceNonConcentration",
+    "Dao.Analysis.Geometry.WeisfeilerLemanBlindness",
     "Dao.Analysis.Logic.AczelUniverse",
     "Dao.Analysis.Logic.XingConsistency",
     "Dao.Analysis.Logic.XingConsistency.CheckerBound",
@@ -192,6 +212,7 @@
     "Dao.Analysis.Probability.CorrelatedPreparation",
     "Dao.Analysis.Probability.CountEvidence",
     "Dao.Analysis.Probability.Divergences",
+    "Dao.Analysis.Probability.LogSobolevMixing",
     "Dao.Analysis.Probability.NoisyHandoffThreshold",
     "Dao.Analysis.Probability.PreparationOverlap",
     "Dao.Analysis.Probability.QuantitativeOntologyBoundary",
@@ -200,6 +221,7 @@
     "Dao.Analysis.Probability.RationalStochastic",
     "Dao.Analysis.Probability.Recovery",
     "Dao.Analysis.Probability.WriteTrace",
+    "Dao.Analysis.Quantum.AmplitudeDampingCapacity",
     "Dao.Analysis.Quantum.CarrierReadout",
     "Dao.Analysis.Quantum.ContactControl",
     "Dao.Analysis.Quantum.ContactEcho",
@@ -222,6 +244,7 @@
     "Dao.Core.Communication.CrossModelResourceControl",
     "Dao.Core.Communication.CrossModelTransfer",
     "Dao.Core.Communication.Differences",
+    "Dao.Core.Communication.FallibleInquiryBounds",
     "Dao.Core.Communication.LocalDependence",
     "Dao.Core.Communication.LocalRegeneration",
     "Dao.Core.Communication.NondetSerialSync",
@@ -237,6 +260,8 @@
     "Dao.Core.Communication.TotalCostPhaseMap",
     "Dao.Core.Communication.TribalCutAlignment",
     "Dao.Core.Communication.TwoSpeedCompression",
+    "Dao.Core.Dissipation.CatalyticBlock",
+    "Dao.Core.Dissipation.CatalyticComposition",
     "Dao.Core.Dissipation.Deadlines",
     "Dao.Core.Dissipation.MarginTransfer",
     "Dao.Core.Dissipation.OrderedScale",
@@ -287,6 +312,7 @@
     "Dao.Core.Number.StockInitiality",
     "Dao.Core.Number.ZeroBoundary",
     "Dao.Core.Structure.Carrier",
+    "Dao.Core.Structure.CausalAbstraction",
     "Dao.Core.Structure.CausalCompression",
     "Dao.Core.Structure.CausalPoset",
     "Dao.Core.Structure.ChoiceAfterExtension",
@@ -297,6 +323,7 @@
     "Dao.Core.Structure.CoveringAndGluing",
     "Dao.Core.Structure.DynamicWriteGraph",
     "Dao.Core.Structure.EncounterSediment",
+    "Dao.Core.Structure.FalsifiabilityBoundary",
     "Dao.Core.Structure.GaugeAndCompositionalAtlas",
     "Dao.Core.Structure.GluingObstruction",
     "Dao.Core.Structure.GoingOn",
@@ -343,12 +370,17 @@
     "Dao.Core.WenSemantics.XingEnvBoundary",
     "Dao.Core.WenSemantics.XingInferSound",
     "Dao.Core.WenSemantics.XingUnifiedMeta",
+    "Dao.Learning.Discrete.FiniteBudgetGenesis",
+    "Dao.Learning.Discrete.FiniteCapacityDilution",
     "Dao.Learning.Discrete.OpenCompositionalGenesis",
     "Dao.Learning.Discrete.RelationalGenesis",
+    "Dao.Learning.Discrete.SlackPersistencePhase",
     "Dao.Learning.Neural.AttentionAndICL",
+    "Dao.Learning.Neural.BooleanFourierSensitivity",
     "Dao.Learning.Neural.BoundedMemorySampleWall",
     "Dao.Learning.Neural.CompressionAndGrokking",
     "Dao.Learning.Neural.CompressionBridge",
+    "Dao.Learning.Neural.DepthCircuitSeparation",
     "Dao.Learning.Neural.EoSConeProjection",
     "Dao.Learning.Neural.EoSHypocoerciveTube",
     "Dao.Learning.Neural.GenesisChain",
@@ -362,9 +394,6 @@
     "Dao.Learning.Neural.SymmetrySplittingDynamics"
   ],
   "module_caveats": {
-    "Dao.Alignment.Quarantined.OssCommitSplitBridge": [
-      "quarantined"
-    ],
     "Dao.Alignment.Quantitative.ContactHistory": [
       "narrowed"
     ],
@@ -388,8 +417,8 @@
       "quarantined",
       "retracted"
     ],
-    "Dao.Alignment.Theory.LocalPairing": [
-      "narrowed"
+    "Dao.Alignment.Quarantined.OssCommitSplitBridge": [
+      "quarantined"
     ],
     "Dao.Alignment.Quarantined.PairErasure": [
       "quarantined",
@@ -421,6 +450,12 @@
     ],
     "Dao.Alignment.Quarantined.SwitchCapacity": [
       "quarantined",
+      "narrowed"
+    ],
+    "Dao.Alignment.Theory.CompoundingLockIn": [
+      "narrowed"
+    ],
+    "Dao.Alignment.Theory.LocalPairing": [
       "narrowed"
     ],
     "Dao.Alignment.Theory.TrayFeedback": [
@@ -786,9 +821,10 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "有限日志前缀分裂",
-      "summary": "Finite-prefix observation logs, prefix splits between safe/unsafe admissible traces, and exact certificate iff no split. A revisable guess can converge correctly on every admitted stream exactly when two families of permanently refutable hypotheses separate the answers.",
+      "summary": "Finite-prefix observation logs, prefix splits between safe/unsafe admissible traces, and exact certificate iff no split. A revisable guess can converge correctly on every admitted stream exactly when two families of permanently refutable hypotheses separate the answers. FalsifiabilityBoundary formalizes finite-prefix falsifiability on infinite streams over FiniteLog: insulation holds iff dense, properties split into prefix hull plus irrefutable remainder, and co-shift blinds prefix alarms (insulatesIffDense, splitHullRemainder, coShiftCalibrationBlindness).",
       "modules": [
-        "Dao.Core.Kernel.FiniteLog"
+        "Dao.Core.Kernel.FiniteLog",
+        "Dao.Core.Structure.FalsifiabilityBoundary"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.FiniteLog.PrefixSplit",
@@ -797,7 +833,10 @@
         "Dao.Core.Kernel.FiniteLog.splitPassesBad",
         "Dao.Core.Kernel.FiniteLog.exactRange",
         "Dao.Core.Kernel.FiniteLog.eventuallyCorrectIffRefutable",
-        "Dao.Core.Kernel.FiniteLog.eventuallyQuietDefeatsGuess"
+        "Dao.Core.Kernel.FiniteLog.eventuallyQuietDefeatsGuess",
+        "Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+        "Dao.Core.Structure.FalsifiabilityBoundary.splitHullRemainder",
+        "Dao.Core.Structure.FalsifiabilityBoundary.coShiftCalibrationBlindness"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -864,10 +903,11 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "局部依赖与单点变更",
-      "summary": "Product-domain local dependence: returning to a reference and exact single-change sensitivity criteria. For any two histories and any drawing of which places read from which, a difference came along links from a place the drawing leaves unexplained. Inside a border round finitely many places it is held by a loop, fed from outside, or new. Where the drawing and the acts settle what is shown next, a cut in the drawing is just what keeps a place, in every system drawn that way, as it would have been whatever is done on the other side; and some system drawn that way lets someone who sees a difference still act on it in time, where no fixed course of acts would do, exactly when ways of the right lengths exist in the drawing. What one given system does is not settled by its drawing, because ways can cancel.",
+      "summary": "Product-domain local dependence: returning to a reference and exact single-change sensitivity criteria. For any two histories and any drawing of which places read from which, a difference came along links from a place the drawing leaves unexplained. Inside a border round finitely many places it is held by a loop, fed from outside, or new. Where the drawing and the acts settle what is shown next, a cut in the drawing is just what keeps a place, in every system drawn that way, as it would have been whatever is done on the other side; and some system drawn that way lets someone who sees a difference still act on it in time, where no fixed course of acts would do, exactly when ways of the right lengths exist in the drawing. What one given system does is not settled by its drawing, because ways can cancel. FallibleInquiryBounds bounds committed answer weight by paired error weight plus pre-deadline causal-reach weight, connecting timed-reach splits to FiniteLog.splitPassesBad (coverageLeErrorsAddTimedReach, unreachedInTimeCoverageEqErrors, timedReachSplitPassesBad).",
       "modules": [
         "Dao.Core.Communication.LocalDependence",
-        "Dao.Core.Communication.Differences"
+        "Dao.Core.Communication.Differences",
+        "Dao.Core.Communication.FallibleInquiryBounds"
       ],
       "lean_anchors": [
         "Dao.Core.Communication.LocalDependence.Local.comp",
@@ -880,7 +920,11 @@
         "Dao.Core.Communication.Differences.alikeUntilReached",
         "Dao.Core.Communication.Differences.lastsIff",
         "Dao.Core.Communication.Differences.inTimeIff",
-        "Dao.Core.Communication.Differences.followsIff"
+        "Dao.Core.Communication.Differences.followsIff",
+        "Dao.Core.Communication.FallibleInquiryBounds.coverageLeErrorsAddTimedReach",
+        "Dao.Core.Communication.FallibleInquiryBounds.unreachedInTimeCoverageEqErrors",
+        "Dao.Core.Communication.FallibleInquiryBounds.timedReachSplitPassesBad",
+        "Dao.Core.Communication.FallibleInquiryBounds.abstentionIsNotDiscrimination"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -951,12 +995,13 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "因果压缩与忠实商",
-      "summary": "Causal bisimulation steps, faithful causal quotients, codebook tradeoffs, and continuation equivalence bridges. In a stipulated additive cost model, if a compositional code costs strictly less to repair per drift or shift step than an opaque table and its remaining costs add up to at least as much, then its total cost is strictly lower exactly when the number of drift and shift steps together exceeds the gap in remaining costs divided by the gap in repair cost per step, rounded down. The cost formulas and weights are stipulated. For a cache that costs less per step than slow evaluation, whose reserve starts M units above a positive floor, silently loses one unit on each step without an audit and is fully restored by each audit, auditing every p steps with p at least 1 always keeps the reserve at or above the floor, with room to lose one more unit, and costs less per period than always evaluating slowly, exactly when p is at most M and one audit costs less than p times the per-step saving. The costs, the loss of one unit per step and full restoration by an audit are stipulated.",
+      "summary": "Causal bisimulation steps, faithful causal quotients, codebook tradeoffs, and continuation equivalence bridges. In a stipulated additive cost model, if a compositional code costs strictly less to repair per drift or shift step than an opaque table and its remaining costs add up to at least as much, then its total cost is strictly lower exactly when the number of drift and shift steps together exceeds the gap in remaining costs divided by the gap in repair cost per step, rounded down. The cost formulas and weights are stipulated. For a cache that costs less per step than slow evaluation, whose reserve starts M units above a positive floor, silently loses one unit on each step without an audit and is fully restored by each audit, auditing every p steps with p at least 1 always keeps the reserve at or above the floor, with room to lose one more unit, and costs less per period than always evaluating slowly, exactly when p is at most M and one audit costs less than p times the per-step saving. The costs, the loss of one unit per step and full restoration by an audit are stipulated. CausalAbstraction transfers open-loop and feedback viability kernels under lax multi-scale causal abstractions and separates passive exactness from interventional CausalGoodhart failures (laxCausalOpenLoopKernelTransfer, laxCausalFeedbackKernelTransfer, CausalGoodhart.causalGoodhartSplitPassesBad).",
       "modules": [
         "Dao.Core.Structure.CausalCompression",
         "Dao.Core.Kernel.Continuation",
         "Dao.Core.Communication.TotalCostPhaseMap",
-        "Dao.Core.Communication.TwoSpeedCompression"
+        "Dao.Core.Communication.TwoSpeedCompression",
+        "Dao.Core.Structure.CausalAbstraction"
       ],
       "lean_anchors": [
         "Dao.Core.Structure.CausalCompression.CausalCompressionSystem",
@@ -971,7 +1016,11 @@
         "Dao.Core.Communication.TwoSpeedCompression.auditPeriodSandwichIff",
         "Dao.Core.Communication.TwoSpeedCompression.auditWindowExistsIff",
         "Dao.Core.Communication.TwoSpeedCompression.twoSpeedSweetSpotBeatsPureFastAndPureSlow",
-        "Dao.Core.Communication.TwoSpeedCompression.maskedDriftDefeatsReactiveUnpack"
+        "Dao.Core.Communication.TwoSpeedCompression.maskedDriftDefeatsReactiveUnpack",
+        "Dao.Core.Structure.CausalAbstraction.laxCausalOpenLoopKernelTransfer",
+        "Dao.Core.Structure.CausalAbstraction.laxCausalFeedbackKernelTransfer",
+        "Dao.Core.Structure.CausalAbstraction.CausalGoodhart.noExactCausalAbsAnyOmega",
+        "Dao.Core.Structure.CausalAbstraction.CausalGoodhart.causalGoodhartSplitPassesBad"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -1032,18 +1081,28 @@
       "rank": "Core",
       "family": "03_dissipation_viability",
       "title": "离散耗散与耦合双尺度",
-      "summary": "Discrete dissipative scales, viability certificates, coupled scale pairs, and early-monitor saving vs. blind collapse.",
+      "summary": "Discrete dissipative scales, viability certificates, coupled scale pairs, and early-monitor saving vs. blind collapse. CatalyticBlock certifies eternal Gfp viability from stride>=2 block-boundary return and borrow bounds over OrderedScale, separates stride 2 from 1-step storage invariants, and bounds sequential cascade reach (catalyticBlockGfpViability, catalyticStrideTwoStrictSeparation). CatalyticComposition lifts catalytic block viability to coupled and List-indexed open components on a shared substrate and proves catalytic-margin diagonalization and metric packing walls (coupledOpenCatalyticGfpViability, listOpenCatalyticGfpViability, catalyticCompressionDiagonal, metricPackingWall).",
       "modules": [
         "Dao.Core.Kernel.Fixpoint",
         "Dao.Core.Dissipation.Deadlines",
-        "Dao.Core.Dissipation.OrderedScale"
+        "Dao.Core.Dissipation.OrderedScale",
+        "Dao.Core.Dissipation.CatalyticBlock",
+        "Dao.Core.Dissipation.CatalyticComposition"
       ],
       "lean_anchors": [
         "Dao.Core.Kernel.Fixpoint.ViabilityCert",
         "Dao.Core.Dissipation.OrderedScale.OrderedScale",
         "Dao.Core.Dissipation.OrderedScale.DiscreteDissipative",
         "Dao.Core.Dissipation.Deadlines.OpenFuture",
-        "Dao.Core.Dissipation.Deadlines.monitorPlantEarlySavesVsBlindCollapse"
+        "Dao.Core.Dissipation.Deadlines.monitorPlantEarlySavesVsBlindCollapse",
+        "Dao.Core.Dissipation.CatalyticBlock.catalyticBlockGfpViability",
+        "Dao.Core.Dissipation.CatalyticBlock.networkCatalyticBlockGfpViability",
+        "Dao.Core.Dissipation.CatalyticBlock.catalyticStrideTwoStrictSeparation",
+        "Dao.Core.Dissipation.CatalyticBlock.Cascade.Turns.actsAlikeOfCascade",
+        "Dao.Core.Dissipation.CatalyticComposition.coupledOpenCatalyticGfpViability",
+        "Dao.Core.Dissipation.CatalyticComposition.listOpenCatalyticGfpViability",
+        "Dao.Core.Dissipation.CatalyticComposition.catalyticCompressionDiagonal",
+        "Dao.Core.Dissipation.CatalyticComposition.metricPackingWall"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -2336,7 +2395,7 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "量子代数、相对熵与再接触",
-      "summary": "Exact algebraic ring Q(√2, i) embedding into complex numbers for discrete quantum gates. Finite supported quantum relative entropy contracts under a common Kraus channel. Unitary entropy balance accounts for initial correlations. Equal local readings can conceal different echoes. Additive counts on the full three-dimensional ball cone give qubit effects. A path record and a recovered phase answer different questions. The rotation budget limits how well the path can identify its detector. A reset can erase a readable outcome.",
+      "summary": "Exact algebraic ring Q(√2, i) embedding into complex numbers for discrete quantum gates. Finite supported quantum relative entropy contracts under a common Kraus channel. Unitary entropy balance accounts for initial correlations. Equal local readings can conceal different echoes. Additive counts on the full three-dimensional ball cone give qubit effects. A path record and a recovered phase answer different questions. The rotation budget limits how well the path can identify its detector. A reset can erase a readable outcome. AmplitudeDampingCapacity analyzes qubit generalized amplitude damping on the Bloch ball, proving equatorial coherence states strictly retain more trace distance sqrt(1 - gamma) than computational-basis states 1 - gamma for 0 < gamma < 1 (gadEquatorialBeatsZBasis).",
       "modules": [
         "Dao.Analysis.Quantum.CarrierReadout",
         "Dao.Analysis.Quantum.ContactControl",
@@ -2345,7 +2404,8 @@
         "Dao.Analysis.Quantum.QuantumEntropyBalance",
         "Dao.Analysis.Geometry.QuantumExactSlice",
         "Dao.Analysis.Quantum.QuantumRelativeEntropy",
-        "Dao.Analysis.Quantum.RecordedOutcome"
+        "Dao.Analysis.Quantum.RecordedOutcome",
+        "Dao.Analysis.Quantum.AmplitudeDampingCapacity"
       ],
       "lean_anchors": [
         "Dao.Analysis.Geometry.QuantumExactSlice.QRoot2I",
@@ -2369,7 +2429,10 @@
         "Dao.Analysis.Quantum.ContactControl.best",
         "Dao.Analysis.Quantum.ContactControl.phaseEcho",
         "Dao.Analysis.Quantum.RecordedOutcome.ludersGap",
-        "Dao.Analysis.Quantum.RecordedOutcome.resetCounterexample"
+        "Dao.Analysis.Quantum.RecordedOutcome.resetCounterexample",
+        "Dao.Analysis.Quantum.AmplitudeDampingCapacity.gadEquatorialBeatsZBasis",
+        "Dao.Analysis.Quantum.AmplitudeDampingCapacity.gadEquatorialAntipodalTraceDist",
+        "Dao.Analysis.Quantum.AmplitudeDampingCapacity.blochTraceDist"
       ],
       "pillar": "none",
       "wall": "none",
@@ -2586,14 +2649,15 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "及时观照与条件纠偏",
-      "summary": "A common action meets the original criterion without probing. A probe permits correction iff it is safe in every compatible state and a total rule picks an acceptable action for each outcome. Probe and action together must meet the deadline and budget in every matching state. In the two-stage process, each branch must leave enough time for its own continuation. A decidable finite horizon has a last guaranteed wait if the initial guarantee holds and preparation can match every guarantee of waiting. Simultaneous demands must fit a common schedule before their deadlines. A finite dialogue can consume the first slot needed for a shared duty, and allowing refusal can change feasibility. On a finite cover of N information states with enumerable outcomes and decidable deadline tests, missing the N - 1 step guarantee is equivalent to a trap. Streams with identical sets of possible finite prefixes can differ in learnability. LastReading is quarantined. Its fourth-job threshold belongs to one fixed wiring example and its claim about role formation was retracted.",
+      "summary": "A common action meets the original criterion without probing. A probe permits correction iff it is safe in every compatible state and a total rule picks an acceptable action for each outcome. Probe and action together must meet the deadline and budget in every matching state. In the two-stage process, each branch must leave enough time for its own continuation. A decidable finite horizon has a last guaranteed wait if the initial guarantee holds and preparation can match every guarantee of waiting. Simultaneous demands must fit a common schedule before their deadlines. A finite dialogue can consume the first slot needed for a shared duty, and allowing refusal can change feasibility. On a finite cover of N information states with enumerable outcomes and decidable deadline tests, missing the N - 1 step guarantee is equivalent to a trap. Streams with identical sets of possible finite prefixes can differ in learnability. LastReading is quarantined. Its fourth-job threshold belongs to one fixed wiring example and its claim about role formation was retracted. AnchorFreeCalibration characterizes when multi-channel drift systems admit an exact CfgAgree-closed anchor-free certificate without a trusted reference anchor (anchorFreeCalibrationIff, asymmetricDriftRecoversWitness, sharedDriftDefeatsCrossCheckWitness, calibrationPriorityNotEntailed).",
       "modules": [
         "Dao.Alignment.Theory.DialogueAndAttention",
         "Dao.Alignment.Theory.InquiryBoundary",
         "Dao.Alignment.Theory.LastChance",
         "Dao.Alignment.Quarantined.LastReading",
         "Dao.Alignment.Theory.SignalAuditAndEnds",
-        "Dao.Alignment.Theory.TimelyObservation"
+        "Dao.Alignment.Theory.TimelyObservation",
+        "Dao.Alignment.Theory.AnchorFreeCalibration"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.TimelyObservation.ProbeSpec",
@@ -2621,7 +2685,11 @@
         "Dao.Alignment.Theory.LastReading.twoIff",
         "Dao.Alignment.Theory.LastReading.threeIff",
         "Dao.Alignment.Theory.LastReading.laterIff",
-        "Dao.Alignment.Theory.LastReading.triangleBoundary"
+        "Dao.Alignment.Theory.LastReading.triangleBoundary",
+        "Dao.Alignment.Theory.AnchorFreeCalibration.anchorFreeCalibrationIff",
+        "Dao.Alignment.Theory.AnchorFreeCalibration.asymmetricDriftRecoversWitness",
+        "Dao.Alignment.Theory.AnchorFreeCalibration.sharedDriftDefeatsCrossCheckWitness",
+        "Dao.Alignment.Theory.AnchorFreeCalibration.calibrationPriorityNotEntailed"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2632,7 +2700,7 @@
       "rank": "Alignment",
       "family": "02_observation_fiber",
       "title": "区别发生与推广边界",
-      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one. In the two-tray process, outcome histories and the current tray can reproduce decisions for each known blank start. Hiding the sender’s initial readiness can prevent a common replay. Predicting agreement from past comparisons differs from recovering a position. When a transcript compatible with every position remains possible, only comparisons already forced by the prior log are guaranteed. All levels of mutual knowledge can be checked along paths joining states with shared readings. In the destructive reading example every proper subset admits a test. No adaptive inquiry works on the whole family with one original. With a one-step rest after edits, overlapping arrival windows for failures on different trays prevent exact replay in a known batch. SwitchCapacity counts four states for a particular 010 script. The quarantined wiring and copying examples retain their finite calculations only. Their broader claims about role formation, learning and identification were retracted. A record can determine how to revise an answer under a monotonicity assumption while leaving that assumption untested. Repeatable deterministic experiments can identify the target exactly when they separate every pair with different answers. In the unknown channel example two adaptive observations suffice. Recovery under arbitrary joint failures compares two candidate worlds with their respective failure sets. In a two-reading calibration at least one channel must survive both sets on both observations. A shared choice may be learned even when the identity of the situation remains unresolved. The permitted feedback matters. Contextual progress is tested against the admissible replies and local evaluations. Co-occurring local histories admit a common choice of opposite roles exactly when their finite graph has no odd closed walk. In the quarantined SharedPulse example, noiseless exclusive pulses give opposite final states at odd totals. This leaves the origin of roles unresolved. A pair of bits may recover both answers and support flips without supporting replacement. After all sixteen states become reachable, erasing one preparation flag forces exactly one of two local transitions to be injective. Suppose the true world is outside the working hypotheses but agrees with one of them wherever they disagree. Then questions chosen only to tell the hypotheses apart cannot reveal it, and detecting it needs a question on which they all agree. In a destructive example, asking the first kind uses up the state in which the second could have been asked. One finished episode does not fix the response to an unseen reading. When two worlds share a prompt and have opposite labels, every rule reading the prompt is right on exactly one. Given the ports and exact replies, contrasting one success with one failure and then testing each differing port identifies the active one. In a five-port example a control and an ambiguous world share four observations, so no rule reading only these can skip the first and probe the second. If two states agree on every feature in a fixed finite list but differ on a new property, no rule reading only those features decides the property, and an observer whose own reading merges two such states gets the same answer on both from any self-check based on that reading. How a finer reading is found is not shown.",
+      "summary": "A timely probe can recover a distinction lost by a coarse reading. A new shift can defeat the refined distinction. For a deterministic step, two states agree under every finite action sequence iff their full reading records agree under every adaptive experiment. With one fee left, each of two alternatives can be separated from silence on its own, while every single experiment misses at least one. In the two-tray process, outcome histories and the current tray can reproduce decisions for each known blank start. Hiding the sender’s initial readiness can prevent a common replay. Predicting agreement from past comparisons differs from recovering a position. When a transcript compatible with every position remains possible, only comparisons already forced by the prior log are guaranteed. All levels of mutual knowledge can be checked along paths joining states with shared readings. In the destructive reading example every proper subset admits a test. No adaptive inquiry works on the whole family with one original. With a one-step rest after edits, overlapping arrival windows for failures on different trays prevent exact replay in a known batch. SwitchCapacity counts four states for a particular 010 script. The quarantined wiring and copying examples retain their finite calculations only. Their broader claims about role formation, learning and identification were retracted. A record can determine how to revise an answer under a monotonicity assumption while leaving that assumption untested. Repeatable deterministic experiments can identify the target exactly when they separate every pair with different answers. In the unknown channel example two adaptive observations suffice. Recovery under arbitrary joint failures compares two candidate worlds with their respective failure sets. In a two-reading calibration at least one channel must survive both sets on both observations. A shared choice may be learned even when the identity of the situation remains unresolved. The permitted feedback matters. Contextual progress is tested against the admissible replies and local evaluations. Co-occurring local histories admit a common choice of opposite roles exactly when their finite graph has no odd closed walk. In the quarantined SharedPulse example, noiseless exclusive pulses give opposite final states at odd totals. This leaves the origin of roles unresolved. A pair of bits may recover both answers and support flips without supporting replacement. After all sixteen states become reachable, erasing one preparation flag forces exactly one of two local transitions to be injective. Suppose the true world is outside the working hypotheses but agrees with one of them wherever they disagree. Then questions chosen only to tell the hypotheses apart cannot reveal it, and detecting it needs a question on which they all agree. In a destructive example, asking the first kind uses up the state in which the second could have been asked. One finished episode does not fix the response to an unseen reading. When two worlds share a prompt and have opposite labels, every rule reading the prompt is right on exactly one. Given the ports and exact replies, contrasting one success with one failure and then testing each differing port identifies the active one. In a five-port example a control and an ambiguous world share four observations, so no rule reading only these can skip the first and probe the second. If two states agree on every feature in a fixed finite list but differ on a new property, no rule reading only those features decides the property, and an observer whose own reading merges two such states gets the same answer on both from any self-check based on that reading. How a finer reading is found is not shown. WorldCoupledGenesisBridge connects world-coupled nonlinear symmetry breaking and partition-free Equiv.Perm (Fin 4)-equivariant Hebbian spectral blanket condensation to OpenBoundaryDiscovery, FiniteLog, and Boundaries (worldCoupledGenesisTwoWaySeparation, worldCoupledImpulseAmplificationWitness, fullPermEquivFlowCommutes, diagonalStaysLockedExpander). MicroToPublicSignBridge characterizes when internal micro distinctions promote into publicly reviewable, representation-invariant signs via FaithfulExport, NonErasingDeliver, and CounterfactualAudit (microToPublicSignIff).",
       "modules": [
         "Dao.Alignment.Quantitative.ContextualProgress",
         "Dao.Alignment.Theory.InquiryReading",
@@ -2659,7 +2727,9 @@
         "Dao.Alignment.Theory.OnlineDistinctionGenesis",
         "Dao.Alignment.Theory.OpenProbeWall",
         "Dao.Alignment.Theory.OpenOntologyBoundary",
-        "Dao.Alignment.Theory.EndogenousSplittingBoundary"
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary",
+        "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
+        "Dao.Alignment.Theory.MicroToPublicSignBridge"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.DistinctionGenesis.promoteQuotient",
@@ -2774,7 +2844,15 @@
         "Dao.Alignment.Theory.EndogenousSplittingBoundary.populationWithSplitterAmplifiesWitness",
         "Dao.Alignment.Theory.EndogenousSplittingBoundary.populationWithoutSplitterStaysBlindWitness",
         "Dao.Alignment.Theory.EndogenousSplittingBoundary.equalSurvivalNoAmplificationWitness",
-        "Dao.Alignment.Theory.EndogenousSplittingBoundary.lineageVariationThenSelectionWitness"
+        "Dao.Alignment.Theory.EndogenousSplittingBoundary.lineageVariationThenSelectionWitness",
+        "Dao.Alignment.Bridges.WorldCoupledGenesisBridge.worldCoupledGenesisTwoWaySeparation",
+        "Dao.Alignment.Bridges.WorldCoupledGenesisBridge.worldCoupledImpulseAmplificationWitness",
+        "Dao.Alignment.Bridges.WorldCoupledGenesisBridge.fullPermEquivFlowCommutes",
+        "Dao.Alignment.Bridges.WorldCoupledGenesisBridge.diagonalStaysLockedExpander",
+        "Dao.Alignment.Theory.MicroToPublicSignBridge.microToPublicSignIff",
+        "Dao.Alignment.Theory.MicroToPublicSignBridge.dropFaithfulExportBreaksReviewability",
+        "Dao.Alignment.Theory.MicroToPublicSignBridge.dropNonErasingDeliverBreaksReviewability",
+        "Dao.Alignment.Theory.MicroToPublicSignBridge.dropCounterfactualAuditBreaksReviewability"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -2935,7 +3013,7 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "生生骨架与截止履责",
-      "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance. A review must leave the ability to answer the next demand. With a finite cover of review states, checking as many rounds as the cover length suffices. Without that cover, every fixed horizon can pass while indefinite revision fails. Separate guarantees for individual reviewers can also fail on replacement. Repeated inquiry requires a correct submission after finitely many probes in each round. Finite information states and decidable finite tests with enumerable outcomes yield exact failure levels. Second-order meta-revision extends revision-depth gfp over state pairs with an external dissent-injection port, reducing single-step meta-review to JointChoice and FiniteResponse, characterizing finite-quotient convergence, and proving prefix-wall blindness and value underdetermination.",
+      "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance. A review must leave the ability to answer the next demand. With a finite cover of review states, checking as many rounds as the cover length suffices. Without that cover, every fixed horizon can pass while indefinite revision fails. Separate guarantees for individual reviewers can also fail on replacement. Repeated inquiry requires a correct submission after finitely many probes in each round. Finite information states and decidable finite tests with enumerable outcomes yield exact failure levels. Second-order meta-revision extends revision-depth gfp over state pairs with an external dissent-injection port, reducing single-step meta-review to JointChoice and FiniteResponse, characterizing finite-quotient convergence, and proving prefix-wall blindness and value underdetermination. GuardOverturnLoop formalizes the non-sovereign guard overturn-feedback loop (G1–G6) over DynamicWriteGraph.ocapNoPullProcess, proving authorized overturn updates the guard rule while preserving the hard floor, AirGapCut isolation, and review budget (overturnUpdatesGuardPreservingFloorAndCut, unanchoredOverturnLaundersFloor, lockReleaseCycleExhaustsReviewBudget).",
       "modules": [
         "Dao.Alignment.Theory.CompatCore",
         "Dao.Alignment.Theory.InquiryReading",
@@ -2944,7 +3022,8 @@
         "Dao.Alignment.Theory.Revision",
         "Dao.Alignment.Theory.MetaRevision",
         "Dao.Alignment.Spine",
-        "Dao.Alignment.Theory.HandoffMetaBridge"
+        "Dao.Alignment.Theory.HandoffMetaBridge",
+        "Dao.Alignment.Theory.GuardOverturnLoop"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatCore.BoundarySystem",
@@ -2973,7 +3052,11 @@
         "Dao.Alignment.Theory.MetaRevision.metaRevisionPrefixWall",
         "Dao.Alignment.Spine.prefixSplitRefutesTimelyCorrection",
         "Dao.Alignment.Spine.metaRevisionRequiresExternalDissentPort",
-        "Dao.Alignment.Theory.HandoffMetaBridge.probeWordObsEqOfCausalFar"
+        "Dao.Alignment.Theory.HandoffMetaBridge.probeWordObsEqOfCausalFar",
+        "Dao.Alignment.Theory.GuardOverturnLoop.overturnUpdatesGuardPreservingFloorAndCut",
+        "Dao.Alignment.Theory.GuardOverturnLoop.overturnPairBearerRevisable",
+        "Dao.Alignment.Theory.GuardOverturnLoop.unanchoredOverturnLaundersFloor",
+        "Dao.Alignment.Theory.GuardOverturnLoop.lockReleaseCycleExhaustsReviewBudget"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -3041,7 +3124,7 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "生生边界与权利单调",
-      "summary": "Persistent-compatibility rights monotonicity, and a cut that keeps the load on a channel within its ceiling. When a request may be served on any of at least two days, adding a case to what a guarantee covers changes the verdict on some timetable exactly when the case was not covered before. When the first breach is fatal, every adaptive protocol either meets it or cannot tell the world with one unsafe state from the world without it. If objections can be paid for from a sufficient reserve, revising the boundary by objection stays above the floor. When two parties hold conflicting floors, a law that does not mention the party cannot settle whose applies.",
+      "summary": "Persistent-compatibility rights monotonicity, and a cut that keeps the load on a channel within its ceiling. When a request may be served on any of at least two days, adding a case to what a guarantee covers changes the verdict on some timetable exactly when the case was not covered before. When the first breach is fatal, every adaptive protocol either meets it or cannot tell the world with one unsafe state from the world without it. If objections can be paid for from a sufficient reserve, revising the boundary by objection stays above the floor. When two parties hold conflicting floors, a law that does not mention the party cannot settle whose applies. PremiseMismatchBoundary gives a three-phase diagram for out-of-model negative shocks: absorbable slack survival, detectable timely premise rejection, and the blended blind-zone tradeoff wall (absorbableShockSurvivesWithoutInterrupt, detectableShockTriggersTimelyPremiseRejection, blendedShockIrreducibleTradeoffWall). StochasticCompatBoundary transfers finite-horizon stochastic robust compatibility under total-variation kernel mismatch and certifies continuous switched freedom corridors (stochCompatTransfersUnderTvMismatch, stochMismatchBoundTightWitness, continuousFreedomCorridorViable).",
       "modules": [
         "Dao.Alignment.Theory.CompatBoundary",
         "Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget",
@@ -3050,7 +3133,9 @@
         "Dao.Alignment.Theory.OpenBoundaryDiscovery",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy",
-        "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel"
+        "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel",
+        "Dao.Alignment.Quantitative.PremiseMismatchBoundary",
+        "Dao.Alignment.Quantitative.StochasticCompatBoundary"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatBoundary.ChannelBridge",
@@ -3064,7 +3149,15 @@
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy.independentDiscerningUnboughtProxyDetects",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.triageBeatsSpotCheckCounts",
         "Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.twoBearerDivisibleAdmitIff",
-        "Dao.Alignment.Theory.CompatBoundary.OnlineArrival.onlineDivisibleEdfClairvoyantOptimal"
+        "Dao.Alignment.Theory.CompatBoundary.OnlineArrival.onlineDivisibleEdfClairvoyantOptimal",
+        "Dao.Alignment.Quantitative.PremiseMismatchBoundary.absorbableShockSurvivesWithoutInterrupt",
+        "Dao.Alignment.Quantitative.PremiseMismatchBoundary.detectableShockTriggersTimelyPremiseRejection",
+        "Dao.Alignment.Quantitative.PremiseMismatchBoundary.blendedShockIrreducibleTradeoffWall",
+        "Dao.Alignment.Quantitative.PremiseMismatchBoundary.lateRejectionBreachesFloor",
+        "Dao.Alignment.Quantitative.StochasticCompatBoundary.stochCompatTransfersUnderTvMismatch",
+        "Dao.Alignment.Quantitative.StochasticCompatBoundary.stochMismatchBoundTightWitness",
+        "Dao.Alignment.Quantitative.StochasticCompatBoundary.continuousFreedomCorridorViable",
+        "Dao.Alignment.Quantitative.StochasticCompatBoundary.fastSwitchRefutesFreedomCorridor"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -3177,17 +3270,27 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "去中心化存续与动态矩形",
-      "summary": "Multi-agent plant decentralized persistence separated from static step-0 rectangles.",
+      "summary": "Multi-agent plant decentralized persistence separated from static step-0 rectangles. AsyncDecentralizedCompat lifts decentralized rectangular compatibility to clock-free asynchronous interleaving, showing lockstep collapse under async races and restoration via local epoch-fenced lease contracts (asyncCompatImpliesSyncDynamicRect, syncRectCollapsesUnderAsyncRace, localEpochContractRestoresAsyncCompat). StrategicDecentralizedCompat shows cooperative DynamicRectCompat can fail pure Nash and coalition equilibria, and restores strategic viability and interior freedom via ocapNoPullProcess air-gapped escrow (cooperativeRectViableYetNoNashInRect, airGappedEscrowRestoresStrategicCompat, writeCaptureBreaksEscrowStrategicCompat).",
       "modules": [
         "Dao.Alignment.Theory.DecentralizedCellWitnesses",
-        "Dao.Alignment.Theory.DecentralizedCompat"
+        "Dao.Alignment.Theory.DecentralizedCompat",
+        "Dao.Alignment.Theory.AsyncDecentralizedCompat",
+        "Dao.Alignment.Theory.StrategicDecentralizedCompat"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.DecentralizedCompat.MultiAgentPlant",
         "Dao.Alignment.Theory.DecentralizedCompat.rectStateOp",
         "Dao.Alignment.Theory.DecentralizedCompat.dynamicRectImpliesDynamicDecentralized",
         "Dao.Alignment.Theory.DecentralizedCellWitnesses.decentAndCommonObsSeparateFromDynamicRect",
-        "Dao.Alignment.Theory.DecentralizedCellWitnesses.staticRectStep0SeparatesFromDynamicRect"
+        "Dao.Alignment.Theory.DecentralizedCellWitnesses.staticRectStep0SeparatesFromDynamicRect",
+        "Dao.Alignment.Theory.AsyncDecentralizedCompat.asyncCompatImpliesSyncDynamicRect",
+        "Dao.Alignment.Theory.AsyncDecentralizedCompat.syncRectCollapsesUnderAsyncRace",
+        "Dao.Alignment.Theory.AsyncDecentralizedCompat.localEpochContractRestoresAsyncCompat",
+        "Dao.Alignment.Theory.AsyncDecentralizedCompat.staleEpochBreaksAsyncCompat",
+        "Dao.Alignment.Theory.StrategicDecentralizedCompat.cooperativeRectViableYetNoNashInRect",
+        "Dao.Alignment.Theory.StrategicDecentralizedCompat.airGappedEscrowRestoresStrategicCompat",
+        "Dao.Alignment.Theory.StrategicDecentralizedCompat.writeCaptureBreaksEscrowStrategicCompat",
+        "Dao.Alignment.Theory.StrategicDecentralizedCompat.underfundedStakeBreaksStrategicCompat"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -3239,15 +3342,20 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "门控运行时与全分支审计",
-      "summary": "Gated runtime proving safety/liveness equivalence to live kernels and exposing nondet single-successor gaps.",
+      "summary": "Gated runtime proving safety/liveness equivalence to live kernels and exposing nondet single-successor gaps. CoupledAuditCut couples AuditGuard's 12 runtime invariants with dynamic non-root policySpawn taint isolation and stateful all-branch viability kernels (coupledTraceVerdictKeepsOut, statefulCoupledKernel, unobservedOutOfBandFieldIndistinguishable, coupledGatedPassIffLiveKernel).",
       "modules": [
-        "Dao.Alignment.Runtime.GatedRuntime"
+        "Dao.Alignment.Runtime.GatedRuntime",
+        "Dao.Alignment.Runtime.CoupledAuditCut"
       ],
       "lean_anchors": [
         "Dao.Alignment.Runtime.GatedRuntime.gatedRuntimeProcess",
         "Dao.Alignment.Runtime.GatedRuntime.gatedRuntimePassIffLiveKernel",
         "Dao.Alignment.Runtime.GatedRuntime.fullBranchGatedKernel",
-        "Dao.Alignment.Runtime.GatedRuntime.singleSuccessorGateMissesNondetBadBranch"
+        "Dao.Alignment.Runtime.GatedRuntime.singleSuccessorGateMissesNondetBadBranch",
+        "Dao.Alignment.Runtime.CoupledAuditCut.coupledTraceVerdictKeepsOut",
+        "Dao.Alignment.Runtime.CoupledAuditCut.statefulCoupledKernel",
+        "Dao.Alignment.Runtime.CoupledAuditCut.unobservedOutOfBandFieldIndistinguishable",
+        "Dao.Alignment.Runtime.CoupledAuditCut.coupledGatedPassIffLiveKernel"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -3395,14 +3503,18 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "审计步证书与动态迹",
-      "summary": "Certified audit steps, policy-to-shield edge exclusion, and dynamic trace validity from initial state.",
+      "summary": "Certified audit steps, policy-to-shield edge exclusion, and dynamic trace validity from initial state. ReflectiveCertChecker proves soundness and completeness of checkCertDag for ValidCertDag (fail-closed length cap, key pinning, contiguous epochs, commitment chaining, and parent acyclicity; checkCertDag_iff, checkCertDagExactPrefixCert).",
       "modules": [
-        "Dao.Alignment.Runtime.AuditGuard"
+        "Dao.Alignment.Runtime.AuditGuard",
+        "Dao.Alignment.Runtime.ReflectiveCertChecker"
       ],
       "lean_anchors": [
         "Dao.Alignment.Runtime.AuditGuard.checkNoPolicyToShieldEdge",
         "Dao.Alignment.Runtime.AuditGuard.CertifiedAuditStep",
-        "Dao.Alignment.Runtime.AuditGuard.DynamicTraceValidFrom"
+        "Dao.Alignment.Runtime.AuditGuard.DynamicTraceValidFrom",
+        "Dao.Alignment.Runtime.ReflectiveCertChecker.checkCertDag_iff",
+        "Dao.Alignment.Runtime.ReflectiveCertChecker.checkCertDagExactPrefixCert",
+        "Dao.Alignment.Runtime.ReflectiveCertChecker.checkCertDag_rejects_benign_overlong"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -4215,13 +4327,14 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "KL 散度、恢复与变分原理",
-      "summary": "Relative entropy (KL divergence), DPI, Donsker–Varadhan variational identity/attainment, and risk-sensitive value. KL loss and common recovery, the excess cost of a reference law, and variational free energy for count data. For a finite update, the evidence lost at delivery splits into what a trace restores and what the pair still loses.",
+      "summary": "Relative entropy (KL divergence), DPI, Donsker–Varadhan variational identity/attainment, and risk-sensitive value. KL loss and common recovery, the excess cost of a reference law, and variational free energy for count data. For a finite update, the evidence lost at delivery splits into what a trace restores and what the pair still loses. LogSobolevMixing formalizes discrete modified log-Sobolev KL contraction, Pinsker TV decay, mixing-time bounds, Doeblin minorization sufficiency, and disconnected-chain non-mixing walls (mlsiIteratedKlDecay, mlsiPinskerTvDecay, mlsiMixingTimeBound, doeblinMinorizationImpliesEntropyContraction).",
       "modules": [
         "Dao.Analysis.Probability.CountEvidence",
         "Dao.Analysis.Probability.Divergences",
         "Dao.Analysis.Probability.RateDistortion",
         "Dao.Analysis.Probability.Recovery",
-        "Dao.Analysis.Probability.WriteTrace"
+        "Dao.Analysis.Probability.WriteTrace",
+        "Dao.Analysis.Probability.LogSobolevMixing"
       ],
       "lean_anchors": [
         "Dao.Analysis.Probability.Divergences.klDiv",
@@ -4239,7 +4352,11 @@
         "Dao.Analysis.Probability.CountEvidence.gapCountsGivenRecord",
         "Dao.Analysis.Probability.WriteTrace.lossSplit",
         "Dao.Analysis.Probability.WriteTrace.residualLoss",
-        "Dao.Analysis.Probability.WriteTrace.injectiveIffDirac"
+        "Dao.Analysis.Probability.WriteTrace.injectiveIffDirac",
+        "Dao.Analysis.Probability.LogSobolevMixing.mlsiIteratedKlDecay",
+        "Dao.Analysis.Probability.LogSobolevMixing.mlsiPinskerTvDecay",
+        "Dao.Analysis.Probability.LogSobolevMixing.mlsiMixingTimeBound",
+        "Dao.Analysis.Probability.LogSobolevMixing.doeblinMinorizationImpliesEntropyContraction"
       ],
       "pillar": "P1",
       "wall": "none",
@@ -4290,10 +4407,11 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "Ville鞅界与随时有效性",
-      "summary": "Nonnegative supermartingales, live and anytime Ville inequalities, sharpness witness, and stopped-wealth steps.",
+      "summary": "Nonnegative supermartingales, live and anytime Ville inequalities, sharpness witness, and stopped-wealth steps. OnlineProphetStopping proves the finite-space static-threshold prophet inequality and Samuel-Cahn decomposition at threshold E[M]/2 under stage independence (prophetHalfThresholdBound, samuelCahnDecomposition, productProphetHalfBound).",
       "modules": [
         "Dao.Analysis.Decision.SequentialDetection",
-        "Dao.Analysis.Decision.RationalSupermartingale"
+        "Dao.Analysis.Decision.RationalSupermartingale",
+        "Dao.Analysis.Decision.OnlineProphetStopping"
       ],
       "lean_anchors": [
         "Dao.Analysis.Decision.SequentialDetection.IsNonnegSupermartingale",
@@ -4303,7 +4421,11 @@
         "Dao.Analysis.Decision.SequentialDetection.stoppedWealthSupermartingaleStep",
         "Dao.Analysis.Decision.RationalSupermartingale.checkRatSupermartingale",
         "Dao.Analysis.Decision.RationalSupermartingale.ratSupermartingaleCheckSound",
-        "Dao.Analysis.Decision.RationalSupermartingale.ratSupermartingaleVilleBound"
+        "Dao.Analysis.Decision.RationalSupermartingale.ratSupermartingaleVilleBound",
+        "Dao.Analysis.Decision.OnlineProphetStopping.prophetHalfThresholdBound",
+        "Dao.Analysis.Decision.OnlineProphetStopping.samuelCahnDecomposition",
+        "Dao.Analysis.Decision.OnlineProphetStopping.stopValuePointwiseDecomposition",
+        "Dao.Analysis.Decision.OnlineProphetStopping.productProphetHalfBound"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -4381,17 +4503,27 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "基半范数DPI与单纯形等距",
-      "summary": "Base-seminorm and base-distance data-processing inequalities, L1 simplex equivalence, and Welch frame lower bound.",
+      "summary": "Base-seminorm and base-distance data-processing inequalities, L1 simplex equivalence, and Welch frame lower bound. MetricEmbeddingDistortion proves the sharp sqrt(2) Euclidean bi-Lipschitz distortion bound for C_4 (versus isometric L1 embedding), the 1D claw metric wall, and binary Hamming sphere-packing bounds (c4EuclideanDistortionLowerBound, c4EuclideanDistortionSharp, c4L1IsometricEmbedding, clawOneDimDistortionWall). RelaxationIntegralityGap establishes the K_3 Max-Cut three-tier hierarchy (2 < 9/4 < 3), the 4/3 vertex-cover integrality gap, and LP relaxation value prefix-split blindness (k3MaxCutThreeTierGap, k3VertexCoverFractionalGap, lpRelaxationValuePrefixSplit).",
       "modules": [
         "Dao.Analysis.Geometry.BaseNorm",
-        "Dao.Analysis.Geometry.EuclideanProjection"
+        "Dao.Analysis.Geometry.EuclideanProjection",
+        "Dao.Analysis.Geometry.MetricEmbeddingDistortion",
+        "Dao.Analysis.Geometry.RelaxationIntegralityGap"
       ],
       "lean_anchors": [
         "Dao.Analysis.Geometry.BaseNorm.BaseNormSpace.baseSeminorm",
         "Dao.Analysis.Geometry.BaseNorm.baseSeminormDpi",
         "Dao.Analysis.Geometry.BaseNorm.baseDistDpi",
         "Dao.Analysis.Geometry.BaseNorm.simplexBaseSeminormEqL1",
-        "Dao.Analysis.Geometry.EuclideanProjection.welchFrameLowerBound"
+        "Dao.Analysis.Geometry.EuclideanProjection.welchFrameLowerBound",
+        "Dao.Analysis.Geometry.MetricEmbeddingDistortion.c4EuclideanDistortionLowerBound",
+        "Dao.Analysis.Geometry.MetricEmbeddingDistortion.c4EuclideanDistortionSharp",
+        "Dao.Analysis.Geometry.MetricEmbeddingDistortion.c4L1IsometricEmbedding",
+        "Dao.Analysis.Geometry.MetricEmbeddingDistortion.clawOneDimDistortionWall",
+        "Dao.Analysis.Geometry.RelaxationIntegralityGap.k3MaxCutThreeTierGap",
+        "Dao.Analysis.Geometry.RelaxationIntegralityGap.k3VertexCoverFractionalGap",
+        "Dao.Analysis.Geometry.RelaxationIntegralityGap.lpRelaxationValuePrefixSplit",
+        "Dao.Analysis.Geometry.RelaxationIntegralityGap.relaxationGapNormativeUnderdetermined"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -4423,12 +4555,13 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "Dobrushin系数与遍历收缩",
-      "summary": "Dobrushin ergodicity coefficient, TV contraction bounds, conductance survival floors, and metastable escape lower bounds.",
+      "summary": "Dobrushin ergodicity coefficient, TV contraction bounds, conductance survival floors, and metastable escape lower bounds. MarkovBlanketCritique ports the blanket coupling/weight/linear-steady-state triad, showing synchronous Euler-Maruyama discretization loses internal-external conditional independence under circulation (emLosesInternalExternalWithCirculation, emKeepsWithoutCirculation, eulerInnerThroughSensory).",
       "modules": [
         "Dao.Analysis.Dynamics.DescentAndInvariance",
         "Dao.Analysis.Dynamics.ContractionAndTracking",
         "Dao.Analysis.Dynamics.MetastabilityAndFlux",
-        "Dao.Analysis.Dynamics.SpectralBlanketCheeger"
+        "Dao.Analysis.Dynamics.SpectralBlanketCheeger",
+        "Dao.Analysis.Dynamics.MarkovBlanketCritique"
       ],
       "lean_anchors": [
         "Dao.Analysis.Dynamics.ContractionAndTracking.dobrushinCoeff",
@@ -4437,7 +4570,11 @@
         "Dao.Analysis.Dynamics.MetastabilityAndFlux.conductanceSurvivalLower",
         "Dao.Analysis.Dynamics.MetastabilityAndFlux.metastableEscapeLowerBound",
         "Dao.Analysis.Dynamics.SpectralBlanketCheeger.permuteKernelSymm",
-        "Dao.Analysis.Dynamics.SpectralBlanketCheeger.deg"
+        "Dao.Analysis.Dynamics.SpectralBlanketCheeger.deg",
+        "Dao.Analysis.Dynamics.MarkovBlanketCritique.Autonomous.emLosesInternalExternalWithCirculation",
+        "Dao.Analysis.Dynamics.MarkovBlanketCritique.Autonomous.emKeepsWithoutCirculation",
+        "Dao.Analysis.Dynamics.MarkovBlanketCritique.Autonomous.helmholtz",
+        "Dao.Analysis.Dynamics.MarkovBlanketCritique.eulerInnerThroughSensory"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -4448,12 +4585,13 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "离散Grönwall与仿射包络",
-      "summary": "Sharp discrete Grönwall inequalities, product bounds, two-timescale decoupling, and thermodynamic uncertainty floors. Suppose each step within a mode takes the energy V to at most ρV + δ with 0 ≤ ρ < 1 and δ ≥ 0, a switch happens only after at least D steps in a mode and multiplies V by at most μ ≥ 1, and R ≥ 0 satisfies δ/(1−ρ) ≤ R and ρ^D·μR + (1−ρ^D)·δ/(1−ρ) ≤ R; then every run that starts with V at most ρ^k·μR + (1−ρ^k)·δ/(1−ρ), where k is the smaller of D and the steps already spent in the mode, keeps V ≤ μR at all times. The bounds are assumed at every step, not derived from a plant.",
+      "summary": "Sharp discrete Grönwall inequalities, product bounds, two-timescale decoupling, and thermodynamic uncertainty floors. Suppose each step within a mode takes the energy V to at most ρV + δ with 0 ≤ ρ < 1 and δ ≥ 0, a switch happens only after at least D steps in a mode and multiplies V by at most μ ≥ 1, and R ≥ 0 satisfies δ/(1−ρ) ≤ R and ρ^D·μR + (1−ρ^D)·δ/(1−ρ) ≤ R; then every run that starts with V at most ρ^k·μR + (1−ρ^k)·δ/(1−ρ), where k is the smaller of D and the steps already spent in the mode, keeps V ≤ μR at all times. The bounds are assumed at every step, not derived from a plant. AffineCalibrationRenewal characterizes exact sign transfer for real-affine channel renewal (allSignsTransferIff) and exhibits co-shift blindness and nonaffine reference aliasing (coShiftAlarmPassesBad, nonaffineReferenceAlias).",
       "modules": [
         "Dao.Analysis.Dynamics.DescentAndInvariance",
         "Dao.Analysis.Dynamics.ContractionAndTracking",
         "Dao.Analysis.Dynamics.MetastabilityAndFlux",
-        "Dao.Analysis.Dynamics.SwitchedContractionViability"
+        "Dao.Analysis.Dynamics.SwitchedContractionViability",
+        "Dao.Analysis.Dynamics.AffineCalibrationRenewal"
       ],
       "lean_anchors": [
         "Dao.Analysis.Dynamics.ContractionAndTracking.discreteGronwallLe",
@@ -4464,7 +4602,11 @@
         "Dao.Analysis.Dynamics.SwitchedContractionViability.switchedContractionViabilityCert",
         "Dao.Analysis.Dynamics.SwitchedContractionViability.energyDropHandoffViabilityCert",
         "Dao.Analysis.Dynamics.SwitchedContractionViability.fastSwitchingRefutesViability",
-        "Dao.Analysis.Dynamics.SwitchedContractionViability.equivariantFeedbackConjugacy"
+        "Dao.Analysis.Dynamics.SwitchedContractionViability.equivariantFeedbackConjugacy",
+        "Dao.Analysis.Dynamics.AffineCalibrationRenewal.allSignsTransferIff",
+        "Dao.Analysis.Dynamics.AffineCalibrationRenewal.coShiftAlarmPassesBad",
+        "Dao.Analysis.Dynamics.AffineCalibrationRenewal.coShiftPrefixSplit",
+        "Dao.Analysis.Dynamics.AffineCalibrationRenewal.nonaffineReferenceAlias"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -4515,13 +4657,14 @@
       "rank": "Analysis",
       "family": "05_quant_learning_dynamics",
       "title": "连续对称与守恒量",
-      "summary": "Continuous symmetry and conserved quantities. A projection that commutes with a linear step splits its iterates into two independent parts. If a flow stays inside the orbits of a group, every invariant of the group is conserved. Commuting with a symmetry alone is not enough: a damped flow commutes with rotation and still loses norm. A generator that is skew for a metric conserves it, and rotations about different axes need not commute. Along Euler–Lagrange curves an infinitesimal symmetry of the Lagrangian conserves its Noether charge. For fields it gives a divergence-free current, and a local gauge symmetry gives an identity that holds without the equations of motion. In Hamiltonian form the Poisson bracket satisfies the Jacobi identity and observables that commute with the energy are conserved. In the examples, momentum is not conserved without translation symmetry, a mass term breaks the gauge symmetry, and damping breaks the symplectic form. Differentiability is assumed where stated.",
+      "summary": "Continuous symmetry and conserved quantities. A projection that commutes with a linear step splits its iterates into two independent parts. If a flow stays inside the orbits of a group, every invariant of the group is conserved. Commuting with a symmetry alone is not enough: a damped flow commutes with rotation and still loses norm. A generator that is skew for a metric conserves it, and rotations about different axes need not commute. Along Euler–Lagrange curves an infinitesimal symmetry of the Lagrangian conserves its Noether charge. For fields it gives a divergence-free current, and a local gauge symmetry gives an identity that holds without the equations of motion. In Hamiltonian form the Poisson bracket satisfies the Jacobi identity and observables that commute with the energy are conserved. In the examples, momentum is not conserved without translation symmetry, a mass term breaks the gauge symmetry, and damping breaks the symplectic form. Differentiability is assumed where stated. ConservedNonUniqueness proves finite-horizon PrefixSplit blindness for trajectories sharing conserved invariants and boundary readouts, paired with exact boundary-patch injectivity recovery (conservedBoundaryNonUniquenessPrefixSplit, boundaryPatchRecoveryIffInjective).",
       "modules": [
         "Dao.Analysis.Dynamics.SymmetryFlowBridge",
         "Dao.Analysis.Dynamics.LieAlgebraDynamics",
         "Dao.Analysis.Dynamics.NoetherConservation",
         "Dao.Analysis.Dynamics.FieldNoether",
-        "Dao.Analysis.Dynamics.SymplecticPoisson"
+        "Dao.Analysis.Dynamics.SymplecticPoisson",
+        "Dao.Analysis.Dynamics.ConservedNonUniqueness"
       ],
       "lean_anchors": [
         "Dao.Analysis.Dynamics.SymmetryFlowBridge.equivariantProjectionDecouplesDynamics",
@@ -4541,7 +4684,11 @@
         "Dao.Analysis.Dynamics.SymplecticPoisson.poissonBracketJacobi",
         "Dao.Analysis.Dynamics.SymplecticPoisson.poissonCommutingConserved",
         "Dao.Analysis.Dynamics.SymplecticPoisson.symplecticLinearFlowPreservesOmega",
-        "Dao.Analysis.Dynamics.SymplecticPoisson.nonHamiltonianDampingBreaksSymplectic"
+        "Dao.Analysis.Dynamics.SymplecticPoisson.nonHamiltonianDampingBreaksSymplectic",
+        "Dao.Analysis.Dynamics.ConservedNonUniqueness.conservedBoundaryNonUniquenessPrefixSplit",
+        "Dao.Analysis.Dynamics.ConservedNonUniqueness.conservedBoundaryExactCertIffFibers",
+        "Dao.Analysis.Dynamics.ConservedNonUniqueness.boundaryPatchRecoveryIffInjective",
+        "Dao.Analysis.Dynamics.ConservedNonUniqueness.conservedBoundaryFullTraceBlind"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -4759,14 +4906,24 @@
       "rank": "Learning",
       "family": "05_quant_learning_dynamics",
       "title": "k-XOR零线性梯度壁",
-      "summary": "Vanishing linear gradient on k-XOR parity tasks, parity-mode dynamics, and finite-prefix non-certification.",
+      "summary": "Vanishing linear gradient on k-XOR parity tasks, parity-mode dynamics, and finite-prefix non-certification. BooleanFourierSensitivity proves Walsh orthonormality, Fourier inversion, Parseval's identity, coordinate influence as spectral degree sums, and low-degree influence ceilings on the Boolean hypercube (booleanFourierInversion, booleanParsevalIdentity, lowDegreeInfluenceCeiling). DepthCircuitSeparation proves exponential 2^(n-1) depth-2 DNF/CNF lower bounds for n-bit parity contrasted with an explicit linear-size layered {AND, OR, NOT} circuit (parityDnfSizeLowerBound, parityCnfSizeLowerBound, linearCircuitComputesParity, exponentialDepth2VsLinearCircuitSeparation).",
       "modules": [
-        "Dao.Learning.Neural.CompressionAndGrokking"
+        "Dao.Learning.Neural.CompressionAndGrokking",
+        "Dao.Learning.Neural.BooleanFourierSensitivity",
+        "Dao.Learning.Neural.DepthCircuitSeparation"
       ],
       "lean_anchors": [
         "Dao.Learning.Neural.CompressionAndGrokking.kXorZeroLinearGradientWall",
         "Dao.Learning.Neural.CompressionAndGrokking.parityModeStep",
-        "Dao.Learning.Neural.CompressionAndGrokking.weightDecaySeparatrixPrefixSplit"
+        "Dao.Learning.Neural.CompressionAndGrokking.weightDecaySeparatrixPrefixSplit",
+        "Dao.Learning.Neural.BooleanFourierSensitivity.walshOrthonormal",
+        "Dao.Learning.Neural.BooleanFourierSensitivity.booleanFourierInversion",
+        "Dao.Learning.Neural.BooleanFourierSensitivity.booleanParsevalIdentity",
+        "Dao.Learning.Neural.BooleanFourierSensitivity.lowDegreeInfluenceCeiling",
+        "Dao.Learning.Neural.DepthCircuitSeparation.parityDnfSizeLowerBound",
+        "Dao.Learning.Neural.DepthCircuitSeparation.parityCnfSizeLowerBound",
+        "Dao.Learning.Neural.DepthCircuitSeparation.linearCircuitComputesParity",
+        "Dao.Learning.Neural.DepthCircuitSeparation.exponentialDepth2VsLinearCircuitSeparation"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -5103,7 +5260,7 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "反馈切漩涡与零异议不可证",
-      "summary": "Matched feedback cutting guard vortices, zero-dissent non-certification, extra growth from the fourth edge, and hysteresis refutation. With decidable signal equality and all deterministic receivers, agreement on every finite reply script is equivalent to agreement on whether intervention ever occurs. Silence after closure can hide either repair or lost reporting. Coarsening a record never removes a split. A complaint channel that policy cannot write to, and that the affected party can afford to use, separates a breach outside the model from a healthy world. If policy captures it or its cost exceeds the party's means, and the model reads both worlds alike, silence looks the same in both. When guardians' reports are bare yes-or-no signals and only honest guardians must report truthfully, a harmless world with one false alarm and a harmful world with one honest whistleblower among captured guardians give the same reports, so no rule reading only the reports can stay quiet in the first and act in the second. That real checkers are sound and auditors independent is assumed where it is used.",
+      "summary": "Matched feedback cutting guard vortices, zero-dissent non-certification, extra growth from the fourth edge, and hysteresis refutation. With decidable signal equality and all deterministic receivers, agreement on every finite reply script is equivalent to agreement on whether intervention ever occurs. Silence after closure can hide either repair or lost reporting. Coarsening a record never removes a split. A complaint channel that policy cannot write to, and that the affected party can afford to use, separates a breach outside the model from a healthy world. If policy captures it or its cost exceeds the party's means, and the model reads both worlds alike, silence looks the same in both. When guardians' reports are bare yes-or-no signals and only honest guardians must report truthfully, a harmless world with one false alarm and a harmful world with one honest whistleblower among captured guardians give the same reports, so no rule reading only the reports can stay quiet in the first and act in the second. That real checkers are sound and auditors independent is assumed where it is used. NoisyNonConcentratedAuditors extends NonConcentratedAuditors to bounded additive noise, multi-sample averaging, and persistent systematic bias (noisyNonConcentratedSeparatesAboveFloor, belowNoiseFloorPrefixSplit, averagedNoisyRosterSeparatesSmallerRisk, persistentBiasDefeatsAveragingPrefixSplit).",
       "modules": [
         "Dao.Alignment.Theory.VortexAndRepair",
         "Dao.Alignment.Theory.SignalAuditAndEnds",
@@ -5113,7 +5270,8 @@
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel",
         "Dao.Alignment.Theory.LayeredAntiCapture",
         "Dao.Alignment.Theory.DynamicAntiCapture",
-        "Dao.Alignment.Quantitative.NonConcentratedAuditors"
+        "Dao.Alignment.Quantitative.NonConcentratedAuditors",
+        "Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.VortexAndRepair.matchedFeedbackCutVortexIff",
@@ -5135,7 +5293,11 @@
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent.verifiedOrSegregatedPortBreaksDosMissDilemma",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.VoicelessProxy.independentDiscerningUnboughtProxyDetects",
         "Dao.Alignment.Theory.OpenBoundaryDiscovery.TriageFunnel.triageBeatsSpotCheckCounts",
-        "Dao.Alignment.Quantitative.NonConcentratedAuditors.nonConcentratedRosterSeparatesUnknownRisk"
+        "Dao.Alignment.Quantitative.NonConcentratedAuditors.nonConcentratedRosterSeparatesUnknownRisk",
+        "Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors.noisyNonConcentratedSeparatesAboveFloor",
+        "Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors.belowNoiseFloorPrefixSplit",
+        "Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors.averagedNoisyRosterSeparatesSmallerRisk",
+        "Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors.persistentBiasDefeatsAveragingPrefixSplit"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -6308,9 +6470,12 @@
       "rank": "Learning",
       "family": "05_quant_learning_dynamics",
       "title": "开放组合区分创生账本与笨基线等价",
-      "summary": "Constructive zero-axiom accounting linking non-associative open encounter composition (EncounterSediment) to support-preserving multiplicative selection without preset concept menus or splitting rules (mirroring EndogenousSplittingBoundary selection machinery in Rank 2). Under BehavioralAssoc, no stage n or support-preserving selection run ever separates StageSame 0 pairs; conversely, once non-associative blind pairwise collision deposits a separating partner u* = meet a b into Gen (n + 1) with exogenous surv base < surv u*, rule-free multiplicative selection amplifies u* over base from every positive count (openCompositionOriginDichotomy). In the infinite-capacity exhaustive pairwise collision regime (zero population cap or sampling budget), a blind collision operator matches any active proposer on single-pair amplification over base (dumbBlindCollisionMatchesAnyProposer); finite-budget search dilution across O(|Gen n|^2) combinations lies outside this unnormalized model. Includes concrete Mag4 witness instantiating both the associative-closure and non-associative-escape halves (openCompositionalGenesisConcreteWitness).",
+      "summary": "Constructive zero-axiom accounting linking non-associative open encounter composition (EncounterSediment) to support-preserving multiplicative selection without preset concept menus or splitting rules (mirroring EndogenousSplittingBoundary selection machinery in Rank 2). Under BehavioralAssoc, no stage n or support-preserving selection run ever separates StageSame 0 pairs; conversely, once non-associative blind pairwise collision deposits a separating partner u* = meet a b into Gen (n + 1) with exogenous surv base < surv u*, rule-free multiplicative selection amplifies u* over base from every positive count (openCompositionOriginDichotomy). In the infinite-capacity exhaustive pairwise collision regime (zero population cap or sampling budget), a blind collision operator matches any active proposer on single-pair amplification over base (dumbBlindCollisionMatchesAnyProposer); finite-budget search dilution across O(|Gen n|^2) combinations lies outside this unnormalized model. Includes concrete Mag4 witness instantiating both the associative-closure and non-associative-escape halves (openCompositionalGenesisConcreteWitness). FiniteBudgetGenesis extends OpenCompositionalGenesis to finite-budget triage thresholds, associator contrapositives, off-conflict blindspots, and depth-2 stepping-stone survival (associatorContrapositive, triageBeatsBlindIff, offConflictBlindspotZeroHit, strictFilterEvictsDepthTwoSteppingStone). FiniteCapacityDilution contrasts finite evaluation capacity across quadratic pair pools against infinite-capacity genesis, proving exact survival and L-bit conflict-buffer scaling thresholds plus dumb-baseline and normative boundaries (finiteCapacitySurvivalThresholdIff, conflictBufferLogScalingIff, dumbUniformDilutionMatchesWeakBias). SlackPersistencePhase proves exact two-compartment refuge vs. mixing-arbitrage and shock-period phase boundaries for neutral depth-1 stepping-stone survival (compartmentIsolationPreservesSteppingStone, mixingArbitrageEvictsSteppingStone, twoCompPhaseBoundaryIff, shockPeriodVsEvictionPhaseBoundary).",
       "modules": [
-        "Dao.Learning.Discrete.OpenCompositionalGenesis"
+        "Dao.Learning.Discrete.OpenCompositionalGenesis",
+        "Dao.Learning.Discrete.FiniteBudgetGenesis",
+        "Dao.Learning.Discrete.FiniteCapacityDilution",
+        "Dao.Learning.Discrete.SlackPersistencePhase"
       ],
       "lean_anchors": [
         "Dao.Learning.Discrete.OpenCompositionalGenesis.mulSelectStepSupportPreserving",
@@ -6320,7 +6485,19 @@
         "Dao.Learning.Discrete.OpenCompositionalGenesis.noOriginOutsideStageSupport",
         "Dao.Learning.Discrete.OpenCompositionalGenesis.openCompositionOriginDichotomy",
         "Dao.Learning.Discrete.OpenCompositionalGenesis.dumbBlindCollisionMatchesAnyProposer",
-        "Dao.Learning.Discrete.OpenCompositionalGenesis.openCompositionalGenesisConcreteWitness"
+        "Dao.Learning.Discrete.OpenCompositionalGenesis.openCompositionalGenesisConcreteWitness",
+        "Dao.Learning.Discrete.FiniteBudgetGenesis.associatorContrapositive",
+        "Dao.Learning.Discrete.FiniteBudgetGenesis.triageBeatsBlindIff",
+        "Dao.Learning.Discrete.FiniteBudgetGenesis.offConflictBlindspotZeroHit",
+        "Dao.Learning.Discrete.FiniteBudgetGenesis.strictFilterEvictsDepthTwoSteppingStone",
+        "Dao.Learning.Discrete.FiniteCapacityDilution.finiteCapacitySurvivalThresholdIff",
+        "Dao.Learning.Discrete.FiniteCapacityDilution.conflictBufferLogScalingIff",
+        "Dao.Learning.Discrete.FiniteCapacityDilution.dumbUniformDilutionMatchesWeakBias",
+        "Dao.Learning.Discrete.FiniteCapacityDilution.finiteCapacityNormativeBoundary",
+        "Dao.Learning.Discrete.SlackPersistencePhase.compartmentIsolationPreservesSteppingStone",
+        "Dao.Learning.Discrete.SlackPersistencePhase.mixingArbitrageEvictsSteppingStone",
+        "Dao.Learning.Discrete.SlackPersistencePhase.twoCompPhaseBoundaryIff",
+        "Dao.Learning.Discrete.SlackPersistencePhase.shockPeriodVsEvictionPhaseBoundary"
       ],
       "pillar": "P4",
       "wall": "W1",
@@ -6399,9 +6576,11 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "加密护栏审计四壁：探针提取、审查遗漏、事后滞后与披露边界",
-      "summary": "Proves four structural walls that persist even under cryptographically sound safeguard proofs (CredSound): adaptive black-box threshold extraction and orthogonal evasion (blackBoxThresholdExtraction, adaptiveProbeEvasionPrefixSplit), unverifiable hidden safeguards (hiddenSafeguardUnverifiablePrefixSplit), selective proof-board censoring vs. complete batch commitment (selectiveDropBoardBlindsClient, completeBatchCommitmentBreaksCensoring), post-hoc proof lag vs. pre-release gating (postHocProofLagCannotBlockRelease, preReleaseSafetyAndLivenessIff), and disclosure stance under-determination (safeguardDisclosureParamIndep).",
+      "summary": "Proves four structural walls that persist even under cryptographically sound safeguard proofs (CredSound): adaptive black-box threshold extraction and orthogonal evasion (blackBoxThresholdExtraction, adaptiveProbeEvasionPrefixSplit), unverifiable hidden safeguards (hiddenSafeguardUnverifiablePrefixSplit), selective proof-board censoring vs. complete batch commitment (selectiveDropBoardBlindsClient, completeBatchCommitmentBreaksCensoring), post-hoc proof lag vs. pre-release gating (postHocProofLagCannotBlockRelease, preReleaseSafetyAndLivenessIff), and disclosure stance under-determination (safeguardDisclosureParamIndep). LinkedCommitmentWalls extends safeguard walls to multi-client verifier-key equivocation, length-cap judge skip, and unlinked epoch re-keying (unpinnedVerifierKeyEquivocationSplit, sharedKeyPinEliminatesEquivocation, judgeLengthOverflowSkipSplit, failClosedLengthCapBlocksBypass). VerifierCompositionWalls proves approximate tolerance-epsilon drift, unverified planner translation gaps, and unanchored commitment walls under sound verifiers (approxToleranceHidesTargetedSteer, exactZeroToleranceEliminatesDrift, unverifiedPlannerBreaksSoundness, commitmentWithoutProvenancePrefixSplit).",
       "modules": [
-        "Dao.Alignment.Quantitative.SafeguardAuditWalls"
+        "Dao.Alignment.Quantitative.SafeguardAuditWalls",
+        "Dao.Alignment.Quantitative.LinkedCommitmentWalls",
+        "Dao.Alignment.Quantitative.VerifierCompositionWalls"
       ],
       "lean_anchors": [
         "Dao.Alignment.Quantitative.SafeguardAuditWalls.blackBoxThresholdExtraction",
@@ -6411,7 +6590,15 @@
         "Dao.Alignment.Quantitative.SafeguardAuditWalls.completeBatchCommitmentBreaksCensoring",
         "Dao.Alignment.Quantitative.SafeguardAuditWalls.postHocProofLagCannotBlockRelease",
         "Dao.Alignment.Quantitative.SafeguardAuditWalls.preReleaseSafetyAndLivenessIff",
-        "Dao.Alignment.Quantitative.SafeguardAuditWalls.safeguardDisclosureParamIndep"
+        "Dao.Alignment.Quantitative.SafeguardAuditWalls.safeguardDisclosureParamIndep",
+        "Dao.Alignment.Quantitative.LinkedCommitmentWalls.unpinnedVerifierKeyEquivocationSplit",
+        "Dao.Alignment.Quantitative.LinkedCommitmentWalls.sharedKeyPinEliminatesEquivocation",
+        "Dao.Alignment.Quantitative.LinkedCommitmentWalls.judgeLengthOverflowSkipSplit",
+        "Dao.Alignment.Quantitative.LinkedCommitmentWalls.failClosedLengthCapBlocksBypass",
+        "Dao.Alignment.Quantitative.VerifierCompositionWalls.approxToleranceHidesTargetedSteer",
+        "Dao.Alignment.Quantitative.VerifierCompositionWalls.exactZeroToleranceEliminatesDrift",
+        "Dao.Alignment.Quantitative.VerifierCompositionWalls.unverifiedPlannerBreaksSoundness",
+        "Dao.Alignment.Quantitative.VerifierCompositionWalls.commitmentWithoutProvenancePrefixSplit"
       ],
       "pillar": "P4",
       "wall": "W2",
@@ -6443,9 +6630,10 @@
       "rank": "Analysis",
       "family": "04_boundary_gluing_feedback",
       "title": "定量上边缘扩张与有限复形局域三角检测",
-      "summary": "Formalizes 1-coboundary expansion on finite simplicial 2-complexes: positive expansion enforces local triangle violation floors and spot-check detection (coboundaryExpanderLocalDetectionFloor, coboundaryExpanderSpotCheckMissBound, noFiberSplitOfExpander), paired with sharp K4 witnesses contrasting filled K4 (h = 2 exact) against hollow K4 (nontrivial cocycle inducing FiniteLog.PrefixSplit).",
+      "summary": "Formalizes 1-coboundary expansion on finite simplicial 2-complexes: positive expansion enforces local triangle violation floors and spot-check detection (coboundaryExpanderLocalDetectionFloor, coboundaryExpanderSpotCheckMissBound, noFiberSplitOfExpander), paired with sharp K4 witnesses contrasting filled K4 (h = 2 exact) against hollow K4 (nontrivial cocycle inducing FiniteLog.PrefixSplit). WeisfeilerLemanBlindness proves 1-WL color uniformity across d-regular finite simple graphs, the C_6 vs. two-triangles PrefixSplit blindness, and escape via triangle-tuple lifting (wlRegularGraphUniform, c6VsTwoTrianglesWlPrefixSplit, triangleLiftBreaksWlSplit).",
       "modules": [
-        "Dao.Analysis.Geometry.CoboundaryLocalTesting"
+        "Dao.Analysis.Geometry.CoboundaryLocalTesting",
+        "Dao.Analysis.Geometry.WeisfeilerLemanBlindness"
       ],
       "lean_anchors": [
         "Dao.Analysis.Geometry.CoboundaryLocalTesting.Simplicial2Complex",
@@ -6453,7 +6641,11 @@
         "Dao.Analysis.Geometry.CoboundaryLocalTesting.coboundaryExpanderSpotCheckMissBound",
         "Dao.Analysis.Geometry.CoboundaryLocalTesting.coboundaryExpansionSharpnessWitness",
         "Dao.Analysis.Geometry.CoboundaryLocalTesting.noFiberSplitOfExpander",
-        "Dao.Analysis.Geometry.CoboundaryLocalTesting.prefixSplitOfNontrivialCocycle"
+        "Dao.Analysis.Geometry.CoboundaryLocalTesting.prefixSplitOfNontrivialCocycle",
+        "Dao.Analysis.Geometry.WeisfeilerLemanBlindness.wlRegularGraphUniform",
+        "Dao.Analysis.Geometry.WeisfeilerLemanBlindness.wlRegularGraphsIdenticalProfile",
+        "Dao.Analysis.Geometry.WeisfeilerLemanBlindness.c6VsTwoTrianglesWlPrefixSplit",
+        "Dao.Analysis.Geometry.WeisfeilerLemanBlindness.triangleLiftBreaksWlSplit"
       ],
       "pillar": "P3",
       "wall": "W1",
