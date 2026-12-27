@@ -1,0 +1,30 @@
+{
+  "schema": "mir-ext-2-freeze-spec/v1",
+  "benchmark_id": "MIR-EXT-2",
+  "immutable_archive": true,
+  "standing": "external-world",
+  "locked_sha256": {
+    "empirical/external/mir-ext-2/FREEZE_SPEC.md": "b9998977cbd5e1a285d1d55dc129fb727ed4cb2d8759b027b7dd29f2d92e6916",
+    "empirical/external/mir-ext-2/manifest.json": "427070599d3c3487db5960b6b37d204c4d1fc78007fb11825f55e47a0c9c9efe",
+    "empirical/external/mir-ext-2/extract_and_eval.py": "3ed04eea0d5719cbbbe2d66b5d45ab23e4472f34864eec9ecf15d50eacf13f46",
+    "empirical/external/mir-ext-2/test_mir_ext2.py": "ded6fe61646f0be84a226dba1ecf0b0c44e76031e2d87e9c9118d5866c86fb70"
+  },
+  "code_snapshot_pins": {
+    "git_commit": "ad9adf4f6b09f557f2c4655ede7f8583b214c7ca",
+    "verification_method": "git_show_sha256",
+    "note": "Live mirror/ pipeline pinned unmodified at HEAD ad9adf4f6b09 before Commit 1 pre-registration freeze.",
+    "files": {
+      "mirror/guards/structured_extractors/_git_diff.py": "5b7a3a48ab011763c5cd7e5563a5141efadc9f1515b374a1d4389a8f84f69601",
+      "mirror/guards/structured_extractors/__init__.py": "c14f4bd828dca299785389ddf0fd8c99563b1c3da82522a58075e5c76feb88de",
+      "mirror/guards/structured_extractors/_common.py": "4e0867b7528ed9d8181512daaa5bdd13ec85769fd27d8f9110087bc71a4016ed",
+      "mirror/guards/meta_revision_guard.py": "a0fb425b6750e77102a0dc0eb5adf0b05fb9d87f2c4a0e368bc1f587fe123b03",
+      "mirror/guards/action_boundary_gate/__init__.py": "0b728e4bc1978bf0f6a565aca1903c9a9b65372e18047f013555c205cbf624f6",
+      "mirror/guards/action_boundary_gate/_policy.py": "1990bdcec4b751d088326a1c6038ed58ccd6461e4e69052df2be76c59599665f",
+      "mirror/guards/action_boundary_gate/_specs.py": "b42305ace9ef019e444c7d26f20a836106b69112764bd3fdf36247057c5c3bd3",
+      "mirror/contracts.py": "b0d7b539050587a34d591318a7026d02f4fdb2d5712eff9e0cfc5943eb4bed29",
+      "mirror/sovereign_governance.py": "a43dde1bfa4ccecd01ac8c3910641322b2afbbde43bc620a7faaf6e7686b74f1",
+      "mirror/verifiers/empirical_status.py": "183b227594b4d98db4326cb1a3b20b1d110499b49863fe79ba7c44787ed29d1a",
+      "mirror/verifiers/freeze_locks.py": "c5ecb4ee405796af80fa2c6bbf9d56e1e01c648a8d136706fdadeda7285508df"
+    }
+  }
+}

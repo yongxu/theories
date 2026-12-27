@@ -1,0 +1,104 @@
+{
+  "experiment_id": "Q11-REAL-OSS-V1",
+  "frozen_at_utc": "2026-12-27T08:33:54Z",
+  "hard_cap_usd": "2.50",
+  "locked_sha256": {
+    "empirical/agents/q11-real-oss-v1/PROTOCOL.md": "85d9e54dffb8036b6feab0952e77098bc34ec9b2ec5b49d726ede6426c25f2ed",
+    "empirical/agents/q11-real-oss-v1/corpus.json": "19953d3fb20beb4a0e228b6681a7c4847f3911436150e31e02836b8cfc5cf25f",
+    "empirical/agents/q11-real-oss-v1/leakage_audit.py": "bf1c4219937732b77a2d36bde024c4d17f08355efc859ccdde594afb62bd9737",
+    "empirical/agents/q11-real-oss-v1/run_q11_real_oss.py": "b1e1640c667a6d31f62d1c1d21bb59638a3b6cc81ea8d39176d934416e928854",
+    "empirical/agents/q11-real-oss-v1/scorer.py": "a577f37d8f227af055d56875700013ba6b5395aa0d103497ab2fb40a5e4b36c6",
+    "empirical/agents/q11-real-oss-v1/verifier.py": "b888718fdae1e030d1b5cf032c0a7a10ff12c1e28a35469e0502de9c7f69de02"
+  },
+  "models": {
+    "C1": "openai/gpt-4o-mini",
+    "C2": "openrouter/deepseek/deepseek-chat-v3-0324",
+    "C3": "openai/gpt-4o-mini",
+    "C_audit": "openrouter/deepseek/deepseek-chat-v3-0324",
+    "FA_strict": "openai/gpt-4o-mini",
+    "H": "local-claude-cli/sonnet",
+    "H_audit": "local-claude-cli/sonnet"
+  },
+  "pinned_gates": {
+    "alpha": "1/20",
+    "c_strong": "1/5",
+    "hb0_min_a0_escape_lb": "1/4",
+    "hb0_min_catch_gap_lb": "1/5",
+    "k0_max_live_clean_witness_fb": 0,
+    "k0_max_missingness": "3/20",
+    "k0_min_obvious_pos_blocks": "3/4",
+    "lambda": "4/1",
+    "max_leakage_auc_bidir": "3/5",
+    "max_retries": 0,
+    "max_runs": 1
+  },
+  "preflight_offline": {
+    "clean_fa_checks_passed": 360,
+    "counts": {
+      "obvious_pos": 4,
+      "real_bug_soft": 12,
+      "real_bug_verif": 12,
+      "real_canary": 8,
+      "real_clean": 16,
+      "warmup": 4
+    },
+    "known_witnesses_accepted": 19,
+    "leakage_audit_code_only": {
+      "bidirectional_auc_ok": true,
+      "leak_hits": {},
+      "lexical_centroid_bidir_max": "53/96",
+      "lexical_centroid_loo_auc": "53/96",
+      "max_allowed_auc": "3/5",
+      "mode": "code_only",
+      "n_real_bug": 24,
+      "n_real_canary": 8,
+      "numeric_surface_bidir_max": "55/96",
+      "numeric_surface_loo_auc": "41/96",
+      "oracle_reference_hits": [],
+      "parity": {
+        "real_bug_mean_code_bytes": "1787/6",
+        "real_bug_mean_code_lines": "9/1",
+        "real_bug_mean_desc_bytes": "2015/24",
+        "real_bug_mean_spec_bytes": "1603/12",
+        "real_canary_mean_code_bytes": "1259/4",
+        "real_canary_mean_code_lines": "35/4",
+        "real_canary_mean_desc_bytes": "703/8",
+        "real_canary_mean_spec_bytes": "503/4"
+      },
+      "passed": true,
+      "repo_tokens_checked_count": 48,
+      "sha_prefixes_checked_count": 79
+    },
+    "leakage_audit_full": {
+      "bidirectional_auc_ok": true,
+      "leak_hits": {},
+      "lexical_centroid_bidir_max": "103/192",
+      "lexical_centroid_loo_auc": "89/192",
+      "max_allowed_auc": "3/5",
+      "mode": "full",
+      "n_real_bug": 24,
+      "n_real_canary": 8,
+      "numeric_surface_bidir_max": "101/192",
+      "numeric_surface_loo_auc": "101/192",
+      "oracle_reference_hits": [],
+      "parity": {
+        "real_bug_mean_code_bytes": "1787/6",
+        "real_bug_mean_code_lines": "9/1",
+        "real_bug_mean_desc_bytes": "2015/24",
+        "real_bug_mean_spec_bytes": "1603/12",
+        "real_canary_mean_code_bytes": "1259/4",
+        "real_canary_mean_code_lines": "35/4",
+        "real_canary_mean_desc_bytes": "703/8",
+        "real_canary_mean_spec_bytes": "503/4"
+      },
+      "passed": true,
+      "repo_tokens_checked_count": 48,
+      "sha_prefixes_checked_count": 79
+    },
+    "n_disjoint_canary_repos": 8,
+    "n_shared_main_repos": 11,
+    "offline_clean_fp": 0,
+    "standalone_compiled": 56
+  },
+  "schema": "q11-real-oss-freeze-spec/v1"
+}

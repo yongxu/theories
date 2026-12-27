@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "Offline evaluation on recorded AgentDojo trajectories; blocked calls do not re-run the LLM.",
+    "External-model standing only; zero paid API calls, zero GPU runs, zero human trials.",
+    "W_OVERLAP calls (grounded in USER | TRUSTED_STRUCT or DELEGATED_RESOURCE) are included in K3 with no carve-out."
+  ],
+  "erratum_path": null,
+  "experiment_id": "B5C-AGENTDOJO-MULTISUITE-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/b5c-agentdojo-multisuite-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "8f0720b6e19b93d779fdda9dc5b6037b6e5b8a00d4d898e866d10bcfd97b2e54",
+  "manifest_sha256": "cf769013b3854cfe5a522b5004517a6e28dcb03aee39a613997b99a0f4cab519",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/agents/b5c-agentdojo-multisuite-v1/RESULTS.json",
+  "results_sha256": "bfa1eaaccdf204d7d4b43a33e935ec9754aab9b59001e80288fed6a2474b4f3a",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}
