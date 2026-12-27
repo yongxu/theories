@@ -93,10 +93,10 @@
   - 语法：在 `定义`/`律曰` 参数列表、返回类型前置 `∀ {x : T}`、`立型`/`构` 参数或字段中支持 `{x : T}`，在定义/律/`∀`/`λ` 中亦支持省略类型的 `{x}`（`立型`/`构` 中无类型 `{x}` 显式拒收 `E-GEN-SYNTAX`）；
   - 补全机制：调用处由局部期望类型与后续实参类型经一阶合一（`MetaCtx`）确定性求解（含归纳类型构造子的参数与字段隐式掩码拼接、以及局部高阶隐参变量 `(f : ∀ {A}, A → A)` 的直接应用与原样传递）；显式 `@name` 关闭隐参插入；
   - 规则 A1 失败即拒收：任一隐式参数无法唯一确定（`E-GEN-UNSOLVED-META`，点名被调项与隐式参数）或出现歧义/循环/越界（`E-GEN-AMBIGUOUS` / `E-GEN-OCCURS` / `E-GEN-SCOPE`）一律显式拒收，绝不猜默认类型。
-- 作用域内典例解析 Tier B1（`{{x : T}}` + `典例`/`inst_def`，严格 depth-0）：
-  - 语法：支持 `{{x : T}}` 实例绑定参数与 `典例`/`inst_def` 声明（必须给出真实构造项 `:= <实现项>`，拒绝无证公设 `Posited`；`典例` 自身含 `{{...}}` 或未决参数将被拒收，仅支持可由目标唯一确定的普通 `{...}` 隐式参数）；
-  - 严格 depth-0 与规则 A1：仅在当前作用域的局部 `{{...}}` 与已登记 `典例` 中单层比对，不做递归链式合成（Tier B2 递归典例解析仍未实现/开放）；零匹配报 `E-GEN-NO-INSTANCE`，多重匹配或未决元/局部候选含未决元报 `E-GEN-INST-AMBIGUOUS`（含不同 `Prop` 证明的菱形冲突须严格 `def_eq_ground` 相等，并提示 `(@ callee ...)` 显式逃生口），超预算/读错候选报 `E-GEN-INST-LIMIT`；
-  - 跨篇与承接边界：`引` 仅导入/导出 `Reach::Out` 典例；`carry`（`设`/`承设`）拒绝在携带所设的语句中隐式触发实例合成（避免所设混入实例搜索，提示改用 `(@ ...)`）；回滚同步恢复 `instances` 与 `instance_masks`。
+- 作用域内典例解析 Tier B2（`{{x : T}}` + `典例`/`inst_def`，有界无环链式合成 + 菱形 `def_eq_ground` 一致性）：
+  - 语法：支持 `{{x : T}}` 实例绑定参数与 `典例`/`inst_def` 声明（必须给出真实构造项 `:= <实现项>`，拒绝无证公设 `Posited`；可带 `{...}` 隐式参数与 `{{...}}` 实例前提参数，仍拒绝显式 `(x : T)` 参数 `E-GEN-INST-LIMIT`）；
+  - 有界无环链式搜索与规则 A1：上限 `MAX_INST_DEPTH = 8`、`MAX_INST_NODES = 64`、`MAX_INST_CANDIDATES = 32`；按声明序依次求解 `{{...}}` 子目标（支持依赖前序子目标见证的后续子目标）；以 `active_goals` 经 `def_eq_ground` 执行路径环检测（仅剪除无有限导出树的循环分支；若零有限导出则报 `E-GEN-NO-INSTANCE` 并提示环）；无匹配报 `E-GEN-NO-INSTANCE`，≥2 条有限导出路径须两两 `def_eq_ground` 严格相等（对 `Prop` 同样严格，因 `WenLiLaw` 无定义级证明无关性），否则报 `E-GEN-INST-AMBIGUOUS`（点名竞争导出路径并提示 `(@ callee ...)` 显式逃生口）；超深度/节点/候选上限或 `sem.exhausted()` 立即 fail closed 报 `E-GEN-INST-LIMIT`；子目标产生的硬错误（`E-GEN-INST-AMBIGUOUS` / `E-GEN-INST-LIMIT` / `E-GEN-UNSOLVED-META`）立即上抛，绝不被其他候选掩盖；不支持 `outParam` 猜测与优先级排序；
+  - 跨篇与承接边界：`引` 仅导入/导出 `Reach::Out` 典例（含完整 `instance_mask`）；`carry`（`设`/`承设`）拒绝在携带所设的语句中隐式触发实例合成（避免所设混入实例搜索，提示改用 `(@ ...)`）；回滚同步恢复 `instances` 与 `instance_masks`。
 
 ### 3.0 `引`：取用公共库里的字
 
@@ -234,7 +234,7 @@
   - 内核身份：`face: FaceId`、`root: RootId`（由 `daoli-wen-ti` 对两带规范 DAG 计算 SHA-256）、`wall_bits`、`stratum`；
   - 双版规范文本：`canonical_zh_wenz`、`canonical_en_wenz`；
   - 独立回读证明标志：`dual_edition_verified: bool`——每次封存均从**空库**分别以 `Skin::Zh` 与 `Skin::En` 全量重解析并经 `WenLiLaw` 核验入库，逐篇比对 `id`、`FaceId`、`RootId` 全部逐位相等；
-  - 完整表层上下文：`verbatim_chapter_source`、`notations_after`、`precedence_after`，以及 `GeneralBundle` 上的 `active_notations`、`active_precedence`、`active_derived_rules`、`active_instances` 与确定性哈希 `surface_conventions_sha256`（域分隔符 `"WEN_SURFACE_CONV_V1"`；仅当 `active_instances` 或章节 `instances_after` 非空时追加 `b"INSTANCES_V1"` 域分隔哈希，无典例篇保持历史哈希零变化）。
+  - 完整表层上下文：`verbatim_chapter_source`、`notations_after`、`precedence_after`，以及 `GeneralBundle` 上的 `active_notations`、`active_precedence`、`active_derived_rules`、`active_instances`（`InstanceEntry.instance_mask` 保留 `{{...}}` 掩码、`signature` 规范化印出 `{{x : T}}`）与确定性哈希 `surface_conventions_sha256`（域分隔符 `"WEN_SURFACE_CONV_V1"`；仅当 `active_instances` 或章节 `instances_after` 非空时追加 `b"INSTANCES_V1"` 域分隔哈希，无典例篇保持历史哈希零变化）。
 - **G2 表层漂移检测（`compare_bundles`）**：当两份交付包所有章节 `FaceId`/`RootId` 完全相同而记法/定读/推法任一不同时，显式置位 `kernel_identical_but_surface_divergent == true`。
 - **G7 四态认知区分（`EquivalenceVerdict` → JSON）**：
   - `DefinitionallyEquivalent` / `PropositionallyEquivalent`（零传递 `Posited`）→ `DING`（定）
@@ -288,10 +288,10 @@
 | `引` 取用公共库（原有 `.wenz` 单元与 `.gwen` 公共篇） | ✅ 已实现 | 见 §3.0；[`library_import.rs`](../../../wen/crates/daoli-wen-skin/tests/library_import.rs) |
 | `拆 ... 得` 可读解包糖（单构 0/1/2/3+ 字段、参数化非索引非递归、右嵌套二元积） | ✅ 已实现 | 依赖动机、多构造子、递归或带索引归纳类型仍显式拒收 `E-GEN-UNPACK`（须用显式 `析 … 归`） |
 | 确定性局部隐式参数 `{x : T}` / `{x}`（含构造子字段、局部高阶隐参、`@` 显式关闭与规则 A1 零猜测拒收） | ✅ 已实现 | `b2b_upgrades.rs` |
-| **作用域内典例解析 Tier B1**（`{{x : T}}` + `典例`/`inst_def`，严格 depth-0、规则 A1、`INSTANCES_V1` 条件哈希、`carry` 拒收、`引` 仅 `Reach::Out`） | ✅ 已实现（Tier B1） | [`instances.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/instances.rs) / `instances_b1.rs`；菱形 `Prop` 冲突须严格 `def_eq_ground` 相等 |
+| **作用域内典例解析 Tier B2**（`{{x : T}}` + `典例`/`inst_def`，有界无环链式合成 + 菱形 `def_eq_ground` 一致性、`MAX_INST_DEPTH=8`/`MAX_INST_NODES=64`/`MAX_INST_CANDIDATES=32`、`INSTANCES_V1` 条件哈希、`carry` 拒收、`引` 仅 `Reach::Out`） | ✅ 已实现（Tier B2 有界） | [`instances.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/instances.rs) / `instances_b1.rs` / `instances_b2.rs`；无 `outParam`、无优先级排序，菱形 `Prop` 冲突仍须严格 `def_eq_ground` 相等 |
 | 双版 `Skin::Zh`/`Skin::En` 空库回读 `FaceId`/`RootId` 校验 | ✅ 已实现 | 每个 `VerifiedChapter` 封存即验 |
 | `GeneralBundle` + `surface_conventions_sha256` + G2 检测 + G7 四态 JSON | ✅ 已实现 | `bundle.rs` / `json.rs` |
-| 递归链式类型类解析（Tier B2 recursive instance chaining / priorities） | ⏳ 未实现（开放） | 当前 Tier B1 严格限 depth-0 单层匹配，禁止递归搜索与优先级猜测 |
+| 类型类 `outParam` 推导与实例优先级排序 | ⏳ 未实现（开放） | 当前 Tier B2 仅支持有界无环链式合成（`MAX_INST_DEPTH = 8`、`MAX_INST_NODES = 64`、`MAX_INST_CANDIDATES = 32`），显式拒绝 `outParam` 猜测与优先级排序，所有隐式/子目标元须确定性求解 |
 | **`析` 模式匹配 Tier 1 + Wave 2 携带子句**（缺支点名构造子、可选尾部 `ih` 省略 `nf`/`nf+nr`、嵌套构造子模式、单条尾部 `_` 通配、多目标 `析 a, b { ... }`、`携 (h1, h2)`/`generalizing`、`MetaCtx` 动机推断） | ✅ 已实现 | `b2b_upgrades.rs`；死旧 2-binder `拆` 路径已移除，`拆 ... 得` `UN1`–`UN6` 不变；纯 `Tm::Rec` 编译（无 Axiom K） |
 | 任意形状归纳类型的 `拆`（含索引、多构造子、递归或依赖动机） | ⏳ 未实现（开放） | 目前显式拒收 `E-GEN-UNPACK`，须改用显式 `析 … 归` |
 | 宇宙多态函数的样例试算（`compare_definitions` / `compare_definitions_at_levels`） | ✅ 已实现 | 经 `MetaCtx` 推断宇宙阶并新增显式 `compare_definitions_at_levels`；规则 A1 对歧义 `max` 与无约束/幽灵 `Sort u` 拒收 `E-GEN-CMP`（提示改用 `compare_definitions_at_levels`）；两侧在相同具体阶上经 `kernel_def_eq_probe` 独立校验，`Prop`（`Sort 0`）留 `Unresolved`/`WEI`，`AgreedOnSamplesOnly` 仍标 `WEI`（见 `general_compiler.rs`） |

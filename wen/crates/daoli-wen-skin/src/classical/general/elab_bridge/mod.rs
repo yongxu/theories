@@ -34,7 +34,7 @@ use super::bundle::{
     DerivedRuleSnapshot, GeneralBundle, ReadingClass, ReadingEntry, ReadingReport, VerifiedChapter,
 };
 use super::instances::{
-    resolve_instance_depth0, InstanceEntry, InstanceError, InstanceTable, InstantiatedGlobal,
+    resolve_instance, InstanceEntry, InstanceError, InstanceTable, InstantiatedGlobal,
     ResolveOutcome,
 };
 use super::library::{library_fuel, Library, LibraryUnit, PUBLIC_CHAPTERS};

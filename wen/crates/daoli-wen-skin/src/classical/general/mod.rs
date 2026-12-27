@@ -45,7 +45,7 @@ pub use bundle::{
     SplitObservationCheck, StatedThing, VerifiedChapter,
 };
 pub use elab_bridge::{DerivedRule, FillBackReport, GeneralError, GeneralSession, BOOTSTRAP_WENZ};
-pub use instances::{InstanceSnapshot, MAX_INST_CANDIDATES};
+pub use instances::{InstanceSnapshot, MAX_INST_CANDIDATES, MAX_INST_DEPTH, MAX_INST_NODES};
 pub use library::{library_index, replay_library, LibraryEntry, LibraryUnit, NATIVE_LIBRARY, PUBLIC_CHAPTERS};
 pub use lexer::{lex_general, GenTok, GenToken, LexError};
 pub use notation::{

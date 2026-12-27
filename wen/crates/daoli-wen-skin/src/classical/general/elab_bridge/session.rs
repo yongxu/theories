@@ -747,20 +747,11 @@ impl GeneralSession {
                 Ok(())
             }
             Stmt::CanonInst { reach, body_kind, name, univs, walls, params, ty, value } => {
-                if params.iter().any(|b| b.instance)
-                    || LowerScope::leading_instance_mask(&ty).is_some()
-                {
-                    return Err(GeneralError::new(
-                        "E-GEN-INST-LIMIT",
-                        pos,
-                        "Tier B1 暂不支持实例链（典例本身不得带 `{{...}}` 实例参数）",
-                    ));
-                }
                 if params.iter().any(|b| !b.implicit) {
                     return Err(GeneralError::new(
                         "E-GEN-INST-LIMIT",
                         pos,
-                        "Tier B1 典例仅支持无显式参数（可带 `{...}` 隐式参数，由目标类类型统一求解）",
+                        "Tier B2 典例仅支持无显式参数（可带 `{...}` 隐式参数与 `{{...}}` 实例前提参数，由目标类类型统一求解与有界无环链式合成）",
                     ));
                 }
                 let imp_mask = Self::decl_implicit_mask(&params, &ty);
@@ -770,7 +761,13 @@ impl GeneralSession {
                 } else {
                     let ps: Vec<String> = params
                         .iter()
-                        .map(|b| format!("{{{} : {}}}", b.name, fmt_gen_term(&b.ty)))
+                        .map(|b| {
+                            if b.instance {
+                                format!("{{{{{} : {}}}}}", b.name, fmt_gen_term(&b.ty))
+                            } else {
+                                format!("{{{} : {}}}", b.name, fmt_gen_term(&b.ty))
+                            }
+                        })
                         .collect();
                     format!("{} : {}", ps.join(" "), fmt_gen_term(&ty))
                 };
@@ -791,13 +788,15 @@ impl GeneralSession {
                 self.record_decl_words(&decl);
                 self.record_implicits(&decl.name, &imp_mask);
                 self.record_instance_masks(&decl.name, &inst_mask);
+                let has_instance_params = inst_mask.iter().any(|&b| b);
                 self.instances.register(InstanceEntry {
                     name: decl.name.zh.clone(),
                     en_name: decl.name.en.clone(),
                     class_head,
                     reach,
-                    has_instance_params: false,
+                    has_instance_params,
                     implicit_mask: imp_mask,
+                    instance_mask: inst_mask,
                     signature: sig_str,
                 });
                 draft.decls.push(decl);
@@ -911,11 +910,25 @@ impl GeneralSession {
 
     fn rigid_head_of_decl_ty(&self, prior_decls: &[DeclAst], decl: &DeclAst) -> Option<String> {
         let mut l = self.build_lowerer(prior_decls).ok()?;
+        let mut bound: BTreeSet<&str> = decl.params.iter().map(|p| p.name.as_str()).collect();
         let mut cur = &decl.ty;
         let head = loop {
             match cur {
+                Term::Forall { binders, body } => {
+                    for b in binders {
+                        bound.insert(b.name.as_str());
+                    }
+                    cur = body;
+                }
+                Term::Arrow { cod, .. } => cur = cod,
                 Term::App { head, .. } => cur = head,
-                Term::Ident(name) | Term::Inst { name, .. } => break name,
+                Term::Ident(name) => {
+                    if bound.contains(name.as_str()) {
+                        return None;
+                    }
+                    break name;
+                }
+                Term::Inst { name, .. } => break name,
                 _ => return None,
             }
         };

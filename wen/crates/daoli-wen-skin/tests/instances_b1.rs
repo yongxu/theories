@@ -356,15 +356,15 @@ fn no_instance_and_unsolved_meta_errors() {
 }
 
 #[test]
-fn chaining_rejected_and_candidate_cap_enforced() {
-    let src_chain = "\
-篇 CHN 「禁链」 「NoChain」。
+fn explicit_param_rejected_and_candidate_cap_enforced() {
+    let src_exp = "\
+篇 EXP 「禁显」 「NoExplicit」。
 立型 甲类 : 理境 | 构 甲证 : 甲类。
 立型 乙类 : 理境 | 构 乙证 : 乙类。
-典例 链例 {{h : 甲类}} : 乙类 := 乙证。
+典例 显例 (h : 甲类) : 乙类 := 乙证。
 ";
     let mut s = GeneralSession::with_bootstrap().unwrap();
-    let err = s.compile(src_chain).expect_err("B1 must reject chained 典例");
+    let err = s.compile(src_exp).expect_err("B2 must still reject explicit (x : T) params on 典例");
     assert_eq!(err.code, "E-GEN-INST-LIMIT", "unexpected: {err}");
 
     let mut src_cap = String::from(
@@ -465,6 +465,7 @@ fn reach_out_export_filtering_and_printer_and_untyped_ind_rejected() {
         reach: Reach::Out,
         has_instance_params: false,
         implicit_mask: Vec::new(),
+        instance_mask: Vec::new(),
         signature: String::from("示类"),
     });
     src_tbl.register(InstanceEntry {
@@ -474,6 +475,7 @@ fn reach_out_export_filtering_and_printer_and_untyped_ind_rejected() {
         reach: Reach::In,
         has_instance_params: false,
         implicit_mask: Vec::new(),
+        instance_mask: Vec::new(),
         signature: String::from("示类"),
     });
     let mut dst_tbl = InstanceTable::new();

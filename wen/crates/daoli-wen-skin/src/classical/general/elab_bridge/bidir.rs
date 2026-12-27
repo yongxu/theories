@@ -167,26 +167,33 @@ impl<'v> Lowerer<'v> {
 
     /// Return `Some(name)` ONLY when the head of `t` is rigid (cannot unfold via a `Shown` def).
     pub(super) fn rigid_head_name(&mut self, t: &UTm) -> Option<String> {
+        Self::rigid_head_of_utm(&mut self.sem, &self.local_items, self.table, t)
+    }
+
+    fn rigid_head_of_utm(
+        sem: &mut Sem,
+        local_items: &[ItemNames],
+        table: &SkinSideTable,
+        t: &UTm,
+    ) -> Option<String> {
         let (h, _) = t.spine();
         match h {
             UTm::Const(g, _) => {
-                let item = self.sem.item(g).ok()?;
+                let item = sem.item(g).ok()?;
                 if matches!(item.body, SemBody::Def(_)) {
                     return None;
                 }
                 match g {
-                    GRef::Local(i) => self.local_items.get(i as usize).map(|n| n.name.zh.clone()),
-                    GRef::Ext(f, i) => self.table.item_names(f, ItemIdx(i)).map(|n| n.name.zh.clone()),
+                    GRef::Local(i) => local_items.get(i as usize).map(|n| n.name.zh.clone()),
+                    GRef::Ext(f, i) => table.item_names(f, ItemIdx(i)).map(|n| n.name.zh.clone()),
                 }
             }
             UTm::Ctor(g, c, _) => match g {
-                GRef::Local(i) => self
-                    .local_items
+                GRef::Local(i) => local_items
                     .get(i as usize)
                     .and_then(|n| n.ctors.get(c as usize))
                     .map(|cn| cn.name.zh.clone()),
-                GRef::Ext(f, i) => self
-                    .table
+                GRef::Ext(f, i) => table
                     .item_names(f, ItemIdx(i))
                     .and_then(|n| n.ctors.get(c as usize))
                     .map(|cn| cn.name.zh.clone()),
@@ -238,8 +245,9 @@ impl<'v> Lowerer<'v> {
 
         let tables = self.instances;
         let local_items = &self.local_items;
+        let table = self.table;
         let sem = &mut self.sem;
-        let res = resolve_instance_depth0(
+        let res = resolve_instance(
             tables,
             &local_cands,
             goal_rigid.as_deref(),
@@ -251,6 +259,7 @@ impl<'v> Lowerer<'v> {
             site_label,
             callee_name,
             allow_defer,
+            |sem, t| Self::rigid_head_of_utm(sem, local_items, table, t),
             |entry, probe, sem| {
                 let Some(&tg) = resolved_targets.get(&entry.name) else {
                     return Ok(None);
@@ -298,15 +307,16 @@ impl<'v> Lowerer<'v> {
                     }
                     LocalTarget::Rec(_) => return Ok(None),
                 };
-                let _ = local_items;
                 let mut sig = subst_univ_self_utm(&UTm::from_tm(&raw_sig), &ls, self_ref, 0, sem.steps())
                     .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e.msg))?;
                 let mut head_u = Self::build_head_utm(tg, ls);
-                let mut fresh_term_metas = Vec::new();
-                for &is_imp in &entry.implicit_mask {
+                let mut implicit_term_metas = Vec::new();
+                let mut subgoal_metas = Vec::new();
+                for (idx, &is_imp) in entry.implicit_mask.iter().enumerate() {
                     if !is_imp {
                         break;
                     }
+                    let is_inst = entry.instance_mask.get(idx).copied().unwrap_or(false);
                     let mut cur = probe
                         .zonk_utm_at(&sig, zctx.len())
                         .map_err(|e| InstanceError::new("E-GEN-INST-LIMIT", e.msg))?;
@@ -322,14 +332,26 @@ impl<'v> Lowerer<'v> {
                             None => break,
                         }
                     }
+                    if sem.exhausted() {
+                        return Err(InstanceError::new(
+                            "E-GEN-INST-LIMIT",
+                            format!("{site_label}：展开典例「{}」签名时步数预算耗尽", entry.name),
+                        ));
+                    }
                     let UTm::Pi(dom, cod) = cur else {
                         return Err(InstanceError::new(
                             "E-GEN-INST-LIMIT",
-                            format!("典例「{}」隐式参数与签名不符", entry.name),
+                            format!("典例「{}」隐式/实例参数与签名不符", entry.name),
                         ));
                     };
-                    let pm = probe.fresh_term_meta(zctx.len(), *dom);
-                    fresh_term_metas.push(pm);
+                    let dom_ty = *dom;
+                    let pm = probe.fresh_term_meta(zctx.len(), dom_ty.clone());
+                    if is_inst {
+                        let label = format!("典例「{}」的第 {} 个实例前提", entry.name, idx + 1);
+                        subgoal_metas.push((pm, dom_ty, label));
+                    } else {
+                        implicit_term_metas.push(pm);
+                    }
                     let mu = UTm::Meta(pm, vec![]);
                     head_u = UTm::app(head_u, mu.clone());
                     sig = cod
@@ -339,7 +361,8 @@ impl<'v> Lowerer<'v> {
                 Ok(Some(InstantiatedGlobal {
                     witness_head: head_u,
                     conclusion_ty: sig,
-                    fresh_term_metas,
+                    implicit_term_metas,
+                    subgoal_metas,
                     fresh_level_metas,
                 }))
             },
