@@ -45,10 +45,14 @@ COUNT_MARKER_FILES = (
     "AGENTS.md",
     "docs/README.md",
     "docs/LOOP.md",
+    "docs/LOOP-NOTES.md",
     "docs/THE-WHOLE-PICTURE.zh.md",
     "docs/THE-WHOLE-PICTURE.md",
     "docs/KERNEL.zh.md",
     "docs/KERNEL.md",
+    "docs/TCB-ASSUMPTIONS.zh.md",
+    "docs/design/TCB-THREAT-MODEL.zh.md",
+    "docs/design/shengsheng-boundary/FORMAL-CLOSURE-2026-12-27.zh.md",
     "formal/README.md",
     "docs/design/shengsheng-boundary/CORE-ARCHITECTURE.zh.md",
     "docs/design/shengsheng-boundary/UNIFICATION-ARCHITECTURE.zh.md",
@@ -314,6 +318,83 @@ def _compute_fourth_receipt_stats(repo_root: Path) -> dict[str, int | str]:
     }
 
 
+def _compute_nanoda_v3_stats(repo_root: Path) -> dict[str, int]:
+    """Compute `nanoda-v3` receipt counts from `strict_module_receipts.json` + `formal/layers.toml`."""
+    receipt_path = repo_root / NANODA_RECEIPTS["nanoda-v3"]
+    layers_path = repo_root / LAYERS_REL
+    if not receipt_path.is_file() or not layers_path.is_file():
+        return {}
+    bundle = json.loads(receipt_path.read_text(encoding="utf-8"))
+    mods = bundle.get("modules")
+    if not isinstance(mods, list):
+        return {}
+
+    with layers_path.open("rb") as f:
+        layers = tomllib.load(f)
+    policy = layers.get("policy", {})
+    zero_prefixes = list(policy.get("zero_axiom_prefixes", []))
+    zero_modules = set(policy.get("zero_axiom_modules", []))
+    excluded = (
+        set(policy.get("exclude_zero_axiom", []))
+        | set(policy.get("quarantined_modules", []))
+        | set(policy.get("legacy_inj_eq_exempt", []))
+    )
+    prefix_tiers: dict[str, str] = dict(policy.get("prefix_tiers", {}))
+    spine_set = {m for m, tier in prefix_tiers.items() if tier == "spine"}
+
+    formal_dir = repo_root / "formal"
+    strict_set: set[str] = set()
+    for path in _walk_dao_lean_files(formal_dir / "Dao"):
+        mod_name = ".".join(path.relative_to(formal_dir).with_suffix("").parts)
+        if mod_name not in excluded and (
+            mod_name in zero_modules or _match_prefix(mod_name, zero_prefixes) is not None
+        ):
+            strict_set.add(mod_name)
+
+    by_mod: dict[str, dict[str, object]] = {}
+    for entry in mods:
+        if isinstance(entry, dict) and isinstance(entry.get("module"), str):
+            by_mod[entry["module"]] = entry
+
+    return {
+        "nanoda_v3_total": len(mods),
+        "nanoda_v3_verified": sum(1 for e in mods if isinstance(e, dict) and e.get("status") == "VERIFIED"),
+        "nanoda_v3_import_only": sum(1 for e in mods if isinstance(e, dict) and e.get("status") == "IMPORT_ONLY"),
+        "nanoda_v3_strict_verified": sum(
+            1 for m in strict_set if m in by_mod and by_mod[m].get("status") == "VERIFIED"
+        ),
+        "nanoda_v3_strict_import_only": sum(
+            1 for m in strict_set if m in by_mod and by_mod[m].get("status") == "IMPORT_ONLY"
+        ),
+        "nanoda_v3_spine_verified": sum(
+            1 for m in spine_set if m in by_mod and by_mod[m].get("status") == "VERIFIED"
+        ),
+        "nanoda_v3_spine_import_only": sum(
+            1 for m in spine_set if m in by_mod and by_mod[m].get("status") == "IMPORT_ONLY"
+        ),
+    }
+
+
+def _compute_pinned_contract_stats(repo_root: Path) -> dict[str, int]:
+    """Compute Tier-S / Tier-E pinned theorem counts from comparator manifests."""
+    out: dict[str, int] = {}
+    spine_manifest = repo_root / "formal" / "Dao" / "Test" / "spine_comparator_manifest.json"
+    ext_manifest = repo_root / "formal" / "Dao" / "Test" / "extension_comparator_manifest.json"
+    if spine_manifest.is_file():
+        data = json.loads(spine_manifest.read_text(encoding="utf-8"))
+        theorems = data.get("theorems")
+        if isinstance(theorems, list):
+            out["spine_pinned_count"] = len(theorems)
+    if ext_manifest.is_file():
+        data = json.loads(ext_manifest.read_text(encoding="utf-8"))
+        theorems = data.get("theorems")
+        if isinstance(theorems, list):
+            out["extension_pinned_count"] = len(theorems)
+    if "spine_pinned_count" in out and "extension_pinned_count" in out:
+        out["total_pinned_count"] = out["spine_pinned_count"] + out["extension_pinned_count"]
+    return out
+
+
 def compute_doc_counts(repo_root: Path) -> dict[str, int | str]:
     """Compute deterministic repository SSOT counts/ranges used by auto-sync markers."""
     papers_dir = repo_root / "docs" / "papers"
@@ -346,6 +427,8 @@ def compute_doc_counts(repo_root: Path) -> dict[str, int | str]:
         "stable_bridges": stable_bridges,
     }
     counts.update(_compute_formal_stats(repo_root))
+    counts.update(_compute_nanoda_v3_stats(repo_root))
+    counts.update(_compute_pinned_contract_stats(repo_root))
     counts.update(_compute_red_card_stats(repo_root))
     counts.update(_compute_empirical_stats(repo_root))
     counts.update(_compute_fourth_receipt_stats(repo_root))

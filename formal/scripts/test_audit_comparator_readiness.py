@@ -11,7 +11,6 @@ import shutil
 import sys
 import tempfile
 import unittest
-from unittest import mock
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
@@ -68,7 +67,22 @@ def _run_main(argv: list[str]) -> tuple[int, str, str]:
 
 class TestAuditComparatorReadiness(unittest.TestCase):
     def test_real_repo_check_passes(self) -> None:
-        expected_count = len(csc.PINNED_MANIFEST["declarations"])
+        spine_pin, s_errs = csc.load_comparator_manifest(
+            REPO_ROOT, csc.SPINE_MANIFEST_REL, contract_rel=csc.CONTRACT_REL
+        )
+        self.assertEqual(s_errs, [])
+        self.assertIsNotNone(spine_pin)
+        expected_count = len(spine_pin["declarations"])
+        self.assertEqual(expected_count, 22)
+
+        ext_pin, e_errs = csc.load_comparator_manifest(
+            REPO_ROOT, csc.EXTENSION_MANIFEST_REL, contract_rel=csc.EXTENSION_CONTRACT_REL
+        )
+        self.assertEqual(e_errs, [])
+        self.assertIsNotNone(ext_pin)
+        expected_ext_count = len(ext_pin["declarations"])
+        self.assertEqual(expected_ext_count, 48)
+
         errors, expected = acr.audit_repo(REPO_ROOT)
         self.assertEqual(errors, [], f"expected zero errors on real repo, got: {errors}")
         self.assertIsNotNone(expected)
@@ -79,6 +93,8 @@ class TestAuditComparatorReadiness(unittest.TestCase):
         self.assertEqual(stderr, "")
         self.assertIn("PASS: formal/Dao/Test/spine_comparator_manifest.json", stdout)
         self.assertIn(f"theorems={expected_count}", stdout)
+        self.assertIn("PASS: formal/Dao/Test/extension_comparator_manifest.json", stdout)
+        self.assertIn(f"theorems={expected_ext_count}", stdout)
         self.assertIn("allowed_axioms=[]", stdout)
 
         # Default mode without --check/--write must also check and pass.
@@ -87,7 +103,11 @@ class TestAuditComparatorReadiness(unittest.TestCase):
         self.assertEqual(stdout_default, stdout)
         self.assertEqual(stderr_default, "")
 
-        # Cross-check manifest contents against check_spine_contract.PINNED_MANIFEST.
+        # Cross-check manifest contents against SpineChallengeContract.lean.
+        built, b_errs = csc.build_manifest(
+            (REPO_ROOT / csc.CONTRACT_REL).read_text(encoding="utf-8")
+        )
+        self.assertEqual(b_errs, [])
         manifest = json.loads((REPO_ROOT / acr.MANIFEST_REL).read_text(encoding="utf-8"))
         self.assertEqual(manifest["schema_version"], "dao-comparator-manifest-v1")
         self.assertEqual(manifest["challenge_module"], "Dao.Test.SpineChallengeContract")
@@ -97,7 +117,7 @@ class TestAuditComparatorReadiness(unittest.TestCase):
             manifest["lean_toolchain"],
             (REPO_ROOT / acr.TOOLCHAIN_REL).read_text(encoding="utf-8").strip(),
         )
-        self.assertEqual(manifest["contract_sha256"], csc.PINNED_MANIFEST["file_sha256"])
+        self.assertEqual(manifest["contract_sha256"], built["file_sha256"])
         self.assertEqual(len(manifest["theorems"]), expected_count)
         self.assertEqual(
             manifest["theorems"],
@@ -107,7 +127,7 @@ class TestAuditComparatorReadiness(unittest.TestCase):
                     "target_decl": info["target"],
                     "signature_sha256": info["signature_sha256"],
                 }
-                for name, info in csc.PINNED_MANIFEST["declarations"].items()
+                for name, info in built["declarations"].items()
             ],
         )
 
@@ -300,24 +320,47 @@ class TestAuditComparatorReadiness(unittest.TestCase):
                 self.assertEqual(rc, 1)
                 self.assertIn("must have tier 'spine' in policy.prefix_tiers", stderr)
 
-    def test_contract_tampering_caught_and_blocks_write(self) -> None:
+    def test_contract_tampering_caught_and_reviewed_write_manifest_updates(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             _copy_minimal_repo(root)
             cpath = root / csc.CONTRACT_REL
-            cpath.write_text(
-                cpath.read_text(encoding="utf-8") + "\n-- unpinned drift\n",
-                encoding="utf-8",
-            )
+            mpath = root / acr.MANIFEST_REL
+            orig_manifest_bytes = mpath.read_bytes()
+            orig_contract_text = cpath.read_text(encoding="utf-8")
 
+            # 1. Hygiene violation (`sorry`) fails both --check and --write-manifest.
+            bad_contract = orig_contract_text.replace(
+                "@Dao.Alignment.Spine.lockInDichotomyOnSpine",
+                "sorry",
+                1,
+            )
+            cpath.write_text(bad_contract, encoding="utf-8")
+            rc_bad_chk, _, err_bad_chk = _run_main(["--root", str(root), "--check"])
+            self.assertEqual(rc_bad_chk, 1)
+            self.assertIn("forbidden token 'sorry'", err_bad_chk)
+
+            rc_bad_w, _, err_bad_w = _run_main(["--root", str(root), "--write-manifest"])
+            self.assertEqual(rc_bad_w, 1)
+            self.assertIn("forbidden token 'sorry'", err_bad_w)
+            self.assertEqual(mpath.read_bytes(), orig_manifest_bytes)
+
+            # 2. Unreviewed clean edit fails --check with SHA-256 drift.
+            cpath.write_text(orig_contract_text + "\n-- reviewed contract note\n", encoding="utf-8")
             rc_check, _, stderr_check = _run_main(["--root", str(root), "--check"])
             self.assertEqual(rc_check, 1)
             self.assertIn("contract file SHA-256 drift", stderr_check)
             self.assertIn("contract_sha256 drift", stderr_check)
 
-            rc_write, _, stderr_write = _run_main(["--root", str(root), "--write"])
-            self.assertEqual(rc_write, 1)
-            self.assertIn("contract file SHA-256 drift", stderr_write)
+            # 3. After review, --write-manifest regenerates JSON cleanly and --check passes.
+            rc_write, out_write, stderr_write = _run_main(["--root", str(root), "--write-manifest"])
+            self.assertEqual(rc_write, 0, f"stderr={stderr_write!r}")
+            self.assertIn(f"PASS: wrote {acr.MANIFEST_REL}", out_write)
+            self.assertNotEqual(mpath.read_bytes(), orig_manifest_bytes)
+
+            rc_after, out_after, err_after = _run_main(["--root", str(root), "--check"])
+            self.assertEqual(rc_after, 0, f"stderr={err_after!r}")
+            self.assertIn(f"PASS: {acr.MANIFEST_REL}", out_after)
 
     def test_write_round_trip_idempotence_on_temp_copy(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -486,109 +529,121 @@ class TestAuditComparatorReadiness(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            pin, errs = csc.build_extension_manifest(sample_ext)
-            self.assertEqual(errs, [])
+            # Missing extension manifest fails --check.
+            rc_miss, _, err_miss = _run_main(["--root", str(root), "--check"])
+            self.assertEqual(rc_miss, 1)
+            self.assertIn("missing extension comparator manifest file", err_miss)
 
-            with mock.patch.object(csc, "EXTENSION_PINNED_MANIFEST", pin):
-                # Missing extension manifest fails --check.
-                rc_miss, _, err_miss = _run_main(["--root", str(root), "--check"])
-                self.assertEqual(rc_miss, 1)
-                self.assertIn("missing extension comparator manifest file", err_miss)
+            # --write-manifest writes BOTH spine and extension manifests.
+            rc_w, out_w, err_w = _run_main(["--root", str(root), "--write-manifest"])
+            self.assertEqual(rc_w, 0, f"stderr={err_w!r}")
+            self.assertIn(f"PASS: wrote {acr.MANIFEST_REL}", out_w)
+            self.assertIn(f"PASS: wrote {acr.EXTENSION_MANIFEST_REL}", out_w)
 
-                # --write-manifest writes BOTH spine and extension manifests.
-                rc_w, out_w, err_w = _run_main(["--root", str(root), "--write-manifest"])
-                self.assertEqual(rc_w, 0, f"stderr={err_w!r}")
-                self.assertIn(f"PASS: wrote {acr.MANIFEST_REL}", out_w)
-                self.assertIn(f"PASS: wrote {acr.EXTENSION_MANIFEST_REL}", out_w)
+            # Spine manifest schema stays unchanged.
+            spine_data = json.loads((root / acr.MANIFEST_REL).read_text(encoding="utf-8"))
+            self.assertEqual(set(spine_data.keys()), set(acr.REQUIRED_TOP_KEYS))
+            self.assertEqual(spine_data["schema_version"], "dao-comparator-manifest-v1")
 
-                # Spine manifest schema stays unchanged.
-                spine_data = json.loads((root / acr.MANIFEST_REL).read_text(encoding="utf-8"))
-                self.assertEqual(set(spine_data.keys()), set(acr.REQUIRED_TOP_KEYS))
-                self.assertEqual(spine_data["schema_version"], "dao-comparator-manifest-v1")
+            # Extension manifest schema and contents match.
+            ext_mpath = root / acr.EXTENSION_MANIFEST_REL
+            ext_bytes = ext_mpath.read_bytes()
+            ext_data = json.loads(ext_bytes.decode("utf-8"))
+            self.assertEqual(set(ext_data.keys()), set(acr.EXTENSION_REQUIRED_TOP_KEYS))
+            self.assertEqual(
+                ext_data["schema_version"], "dao-extension-comparator-manifest-v1"
+            )
+            self.assertEqual(
+                ext_data["challenge_module"], "Dao.Test.ExtensionChallengeContract"
+            )
+            self.assertEqual(
+                ext_data["solution_modules"],
+                [
+                    "Dao.Alignment.Theory.AsyncStrategicCompat",
+                    "Dao.Core.Structure.FalsifiabilityBoundary",
+                ],
+            )
+            self.assertEqual(ext_data["allowed_axioms"], [])
+            self.assertEqual(len(ext_data["theorems"]), 2)
 
-                # Extension manifest schema and contents match.
-                ext_mpath = root / acr.EXTENSION_MANIFEST_REL
-                ext_bytes = ext_mpath.read_bytes()
-                ext_data = json.loads(ext_bytes.decode("utf-8"))
-                self.assertEqual(set(ext_data.keys()), set(acr.EXTENSION_REQUIRED_TOP_KEYS))
-                self.assertEqual(
-                    ext_data["schema_version"], "dao-extension-comparator-manifest-v1"
-                )
-                self.assertEqual(
-                    ext_data["challenge_module"], "Dao.Test.ExtensionChallengeContract"
-                )
-                self.assertEqual(
-                    ext_data["solution_modules"],
-                    [
-                        "Dao.Alignment.Theory.AsyncStrategicCompat",
-                        "Dao.Core.Structure.FalsifiabilityBoundary",
-                    ],
-                )
-                self.assertEqual(ext_data["allowed_axioms"], [])
-                self.assertEqual(len(ext_data["theorems"]), 2)
+            # --check passes and emits both PASS lines.
+            rc_ok, out_ok, err_ok = _run_main(["--root", str(root), "--check"])
+            self.assertEqual(rc_ok, 0, f"stderr={err_ok!r}")
+            self.assertIn("PASS: formal/Dao/Test/spine_comparator_manifest.json", out_ok)
+            self.assertIn(
+                "PASS: formal/Dao/Test/extension_comparator_manifest.json", out_ok
+            )
 
-                # --check passes and emits both PASS lines.
-                rc_ok, out_ok, err_ok = _run_main(["--root", str(root), "--check"])
-                self.assertEqual(rc_ok, 0, f"stderr={err_ok!r}")
-                self.assertIn("PASS: formal/Dao/Test/spine_comparator_manifest.json", out_ok)
-                self.assertIn(
-                    "PASS: formal/Dao/Test/extension_comparator_manifest.json", out_ok
-                )
+            # Idempotence on second --write-manifest.
+            rc_w2, _, err_w2 = _run_main(["--root", str(root), "--write-manifest"])
+            self.assertEqual(rc_w2, 0, f"stderr={err_w2!r}")
+            self.assertEqual(ext_mpath.read_bytes(), ext_bytes)
 
-                # Idempotence on second --write-manifest.
-                rc_w2, _, err_w2 = _run_main(["--root", str(root), "--write-manifest"])
-                self.assertEqual(rc_w2, 0, f"stderr={err_w2!r}")
-                self.assertEqual(ext_mpath.read_bytes(), ext_bytes)
+            # Unreviewed extension .lean edit fails --check, then --write-manifest updates it.
+            ext_contract.write_text(sample_ext + "\n-- reviewed extension note\n", encoding="utf-8")
+            rc_ext_drift, _, err_ext_drift = _run_main(["--root", str(root), "--check"])
+            self.assertEqual(rc_ext_drift, 1)
+            self.assertIn("extension contract file SHA-256 drift", err_ext_drift)
+            self.assertIn("contract_sha256 drift", err_ext_drift)
 
-                # Drift cases on extension_comparator_manifest.json
-                drift_cases = [
-                    ("solution_modules", ["Dao.Core.Structure.FalsifiabilityBoundary"], "solution_modules mismatch"),
-                    ("allowed_axioms", ["propext"], "allowed_axioms must be empty []"),
-                    ("contract_sha256", "0" * 64, "contract_sha256 drift"),
-                    ("lean_toolchain", "leanprover/lean4:v4.29.0", "lean_toolchain mismatch"),
-                ]
-                for key, bad_val, expected_msg in drift_cases:
-                    with self.subTest(drift=key):
-                        bad = dict(ext_data)
-                        bad[key] = bad_val
-                        ext_mpath.write_text(json.dumps(bad, indent=2) + "\n", encoding="utf-8")
-                        rc_b, _, err_b = _run_main(["--root", str(root), "--check"])
-                        self.assertEqual(rc_b, 1)
-                        self.assertIn(expected_msg, err_b)
+            rc_ext_w, _, err_ext_w = _run_main(["--root", str(root), "--write-manifest"])
+            self.assertEqual(rc_ext_w, 0, f"stderr={err_ext_w!r}")
+            rc_ext_ok, _, err_ext_ok = _run_main(["--root", str(root), "--check"])
+            self.assertEqual(rc_ext_ok, 0, f"stderr={err_ext_ok!r}")
 
-                # target_module tamper
-                bad_tm = json.loads(ext_bytes.decode("utf-8"))
-                bad_tm["theorems"][0]["target_module"] = "Dao.Alignment.Wrong"
-                ext_mpath.write_text(json.dumps(bad_tm, indent=2) + "\n", encoding="utf-8")
-                rc_tm, _, err_tm = _run_main(["--root", str(root), "--check"])
-                self.assertEqual(rc_tm, 1)
-                self.assertIn("target_module mismatch", err_tm)
+            # Restore original contract & manifest for drift cases below.
+            ext_contract.write_text(sample_ext, encoding="utf-8")
+            ext_mpath.write_bytes(ext_bytes)
 
-                # order tamper
-                bad_ord = json.loads(ext_bytes.decode("utf-8"))
-                bad_ord["theorems"][0], bad_ord["theorems"][1] = (
-                    bad_ord["theorems"][1],
-                    bad_ord["theorems"][0],
-                )
-                ext_mpath.write_text(json.dumps(bad_ord, indent=2) + "\n", encoding="utf-8")
-                rc_ord, _, err_ord = _run_main(["--root", str(root), "--check"])
-                self.assertEqual(rc_ord, 1)
-                self.assertIn("order does not match", err_ord)
+            # Drift cases on extension_comparator_manifest.json
+            drift_cases = [
+                ("solution_modules", ["Dao.Core.Structure.FalsifiabilityBoundary"], "solution_modules mismatch"),
+                ("allowed_axioms", ["propext"], "allowed_axioms must be empty []"),
+                ("contract_sha256", "0" * 64, "contract_sha256 drift"),
+                ("lean_toolchain", "leanprover/lean4:v4.29.0", "lean_toolchain mismatch"),
+            ]
+            for key, bad_val, expected_msg in drift_cases:
+                with self.subTest(drift=key):
+                    bad = dict(ext_data)
+                    bad[key] = bad_val
+                    ext_mpath.write_text(json.dumps(bad, indent=2) + "\n", encoding="utf-8")
+                    rc_b, _, err_b = _run_main(["--root", str(root), "--check"])
+                    self.assertEqual(rc_b, 1)
+                    self.assertIn(expected_msg, err_b)
 
-                # Restore good manifest and test layers.toml exclusion violation.
-                ext_mpath.write_bytes(ext_bytes)
-                lpath = root / acr.LAYERS_REL
-                orig_layers = lpath.read_text(encoding="utf-8")
-                lpath.write_text(
-                    orig_layers.replace(
-                        'exclude_zero_axiom = ["Dao.Core.Meta"]',
-                        'exclude_zero_axiom = ["Dao.Core.Meta", "Dao.Core.Structure.FalsifiabilityBoundary"]',
-                    ),
-                    encoding="utf-8",
-                )
-                rc_ly, _, err_ly = _run_main(["--root", str(root), "--check"])
-                self.assertEqual(rc_ly, 1)
-                self.assertIn("must NOT appear in policy.exclude_zero_axiom", err_ly)
+            # target_module tamper
+            bad_tm = json.loads(ext_bytes.decode("utf-8"))
+            bad_tm["theorems"][0]["target_module"] = "Dao.Alignment.Wrong"
+            ext_mpath.write_text(json.dumps(bad_tm, indent=2) + "\n", encoding="utf-8")
+            rc_tm, _, err_tm = _run_main(["--root", str(root), "--check"])
+            self.assertEqual(rc_tm, 1)
+            self.assertIn("target_module mismatch", err_tm)
+
+            # order tamper
+            bad_ord = json.loads(ext_bytes.decode("utf-8"))
+            bad_ord["theorems"][0], bad_ord["theorems"][1] = (
+                bad_ord["theorems"][1],
+                bad_ord["theorems"][0],
+            )
+            ext_mpath.write_text(json.dumps(bad_ord, indent=2) + "\n", encoding="utf-8")
+            rc_ord, _, err_ord = _run_main(["--root", str(root), "--check"])
+            self.assertEqual(rc_ord, 1)
+            self.assertIn("order does not match", err_ord)
+
+            # Restore good manifest and test layers.toml exclusion violation.
+            ext_mpath.write_bytes(ext_bytes)
+            lpath = root / acr.LAYERS_REL
+            orig_layers = lpath.read_text(encoding="utf-8")
+            lpath.write_text(
+                orig_layers.replace(
+                    'exclude_zero_axiom = ["Dao.Core.Meta"]',
+                    'exclude_zero_axiom = ["Dao.Core.Meta", "Dao.Core.Structure.FalsifiabilityBoundary"]',
+                ),
+                encoding="utf-8",
+            )
+            rc_ly, _, err_ly = _run_main(["--root", str(root), "--check"])
+            self.assertEqual(rc_ly, 1)
+            self.assertIn("must NOT appear in policy.exclude_zero_axiom", err_ly)
 
     def test_require_extension_fails_when_missing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -3,28 +3,30 @@
 
 Standalone Python 3.11+ standard-library checker (safe under `python3 -B -O`, zero bare `assert`).
 Builds directly on `formal/scripts/check_spine_contract.py` (zero duplication) and cross-checks:
-  1. `formal/Dao/Test/SpineChallengeContract.lean` passes all contract, hygiene, pinned-digest,
-     and `formal/Dao/Alignment/Spine.lean` target checks via `check_spine_contract.check_repo`.
-  2. `formal/Dao/Test/spine_comparator_manifest.json` matches:
+  1. `formal/Dao/Test/SpineChallengeContract.lean` passes all structural, hygiene, namespace,
+     and `formal/Dao/Alignment/Spine.lean` target checks (and in `--check` mode, matches the
+     pinned JSON manifest SHA-256, per-theorem digests, and order via `check_spine_contract.check_repo`).
+  2. `formal/Dao/Test/spine_comparator_manifest.json` (single source of truth) matches:
        - `schema_version == "dao-comparator-manifest-v1"`
        - `challenge_module == "Dao.Test.SpineChallengeContract"`
        - `solution_module == "Dao.Alignment.Spine"`
        - `allowed_axioms == []` (strict `#[]` zero-axiom policy)
        - `lean_toolchain` == `formal/lean-toolchain`
        - `contract_sha256` == SHA-256 of `formal/Dao/Test/SpineChallengeContract.lean`
-       - `theorems`: exact ordered list of all pinned `{challenge_decl, target_decl, signature_sha256}`
-         entries matching `SpineChallengeContract.lean` and `check_spine_contract.PINNED_MANIFEST`.
+       - `theorems`: exact ordered list of all `{challenge_decl, target_decl, signature_sha256}`
+         entries matching `SpineChallengeContract.lean`.
   3. `formal/layers.toml` lists `Dao.Alignment.Spine` in `policy.zero_axiom_prefixes` (and tier
      `"spine"` when `policy.prefix_tiers` is present), and NOT in `policy.exclude_zero_axiom`
      or `policy.quarantined_modules`.
-  4. When `formal/Dao/Test/ExtensionChallengeContract.lean` exists (or is required/pinned),
+  4. When `formal/Dao/Test/ExtensionChallengeContract.lean` exists (or is required/manifest exists),
      also validates companion `formal/Dao/Test/extension_comparator_manifest.json` with schema
      `"dao-extension-comparator-manifest-v1"` and zero-axiom policy for every owning module.
 
 Modes:
   --check (default)  : verify manifest(s) and readiness invariants, print PASS/FAIL summary, exit 0/1.
-  --write-manifest   : verify prerequisites and deterministically regenerate both
-                       `spine_comparator_manifest.json` and (when present)
+  --write-manifest   : validate structural/hygiene/target/policy/toolchain/namespace invariants
+                       without requiring the old JSON manifest SHA-256 to match, then deterministically
+                       regenerate `spine_comparator_manifest.json` and (when present)
                        `extension_comparator_manifest.json` (`--write` kept as alias).
 """
 from __future__ import annotations
@@ -49,8 +51,8 @@ SOLUTION_MODULE = "Dao.Alignment.Spine"
 EXTENSION_SCHEMA_VERSION = "dao-extension-comparator-manifest-v1"
 EXTENSION_CHALLENGE_MODULE = "Dao.Test.ExtensionChallengeContract"
 
-MANIFEST_REL = "formal/Dao/Test/spine_comparator_manifest.json"
-EXTENSION_MANIFEST_REL = "formal/Dao/Test/extension_comparator_manifest.json"
+MANIFEST_REL = csc.SPINE_MANIFEST_REL
+EXTENSION_MANIFEST_REL = csc.EXTENSION_MANIFEST_REL
 TOOLCHAIN_REL = "formal/lean-toolchain"
 LAYERS_REL = "formal/layers.toml"
 
@@ -222,34 +224,34 @@ def _build_theorems_list(declarations: dict[str, dict[str, str]]) -> list[dict[s
     ]
 
 
+def _dedup_errors(errors: list[str]) -> list[str]:
+    seen: set[str] = set()
+    out: list[str] = []
+    for err in errors:
+        if err not in seen:
+            seen.add(err)
+            out.append(err)
+    return out
+
+
 def compute_expected_extension_manifest(
     repo_root: Path,
     *,
     contract_path: Path | None = None,
-    pinned_manifest: dict[str, Any] | None = None,
     check_targets: bool = True,
 ) -> tuple[dict[str, Any] | None, list[str]]:
-    """Run prerequisite checks and compute the canonical extension comparator manifest dict."""
+    """Validate structural/hygiene/target/policy/toolchain invariants and compute extension manifest."""
     errors: list[str] = []
-    pin = pinned_manifest if pinned_manifest is not None else csc.EXTENSION_PINNED_MANIFEST
     target_contract = (
         contract_path if contract_path is not None else (repo_root / csc.EXTENSION_CONTRACT_REL)
     )
     rel_contract = _display_rel(target_contract, repo_root, csc.EXTENSION_CONTRACT_REL)
 
-    errors.extend(
-        csc.check_extension_repo(
-            repo_root,
-            contract_path=target_contract,
-            manifest=pin,
-            check_targets=check_targets,
-        )
-    )
-
     toolchain, tc_errors = read_lean_toolchain(repo_root)
     errors.extend(tc_errors)
 
     if not target_contract.is_file():
+        errors.append(f"{csc.EXTENSION_CONTRACT_REL}:1: missing extension challenge contract file")
         return None, errors
 
     try:
@@ -259,25 +261,23 @@ def compute_expected_extension_manifest(
         errors.append(f"{rel_contract}:1: failed to read UTF-8 extension contract file: {exc}")
         return None, errors
 
+    parsed, parse_errs = csc.parse_extension_contract(raw_text, rel_path=rel_contract)
+    errors.extend(parse_errs)
+
+    if check_targets:
+        errors.extend(csc.check_extension_targets(repo_root, parsed, rel_contract))
+
     file_sha256 = csc.sha256_bytes(raw_bytes)
-    built, _parse_errs = csc.build_extension_manifest(raw_text, rel_path=rel_contract)
-    if file_sha256 != built["file_sha256"]:
+    utf8_sha256 = csc.sha256_bytes(raw_text.encode("utf-8"))
+    if file_sha256 != utf8_sha256:
         errors.append(
             f"{rel_contract}:1: raw byte SHA-256 ({file_sha256[:16]}...) differs from "
-            f"UTF-8 decoded SHA-256 ({built['file_sha256'][:16]}...)"
-        )
-
-    built_order = list(built["declarations"].keys())
-    pinned_order = list(pin.get("declarations", {}).keys())
-    if built_order != pinned_order and set(built_order) == set(pinned_order):
-        errors.append(
-            f"{rel_contract}:1: theorem declaration order differs from "
-            "check_spine_contract.EXTENSION_PINNED_MANIFEST"
+            f"UTF-8 decoded SHA-256 ({utf8_sha256[:16]}...)"
         )
 
     theorems: list[dict[str, str]] = []
     solution_modules_set: set[str] = set()
-    for short_name, info in built["declarations"].items():
+    for short_name, info in parsed.items():
         t_decl = info["target"]
         mod_name, _mod_path = csc.resolve_owning_module(repo_root, t_decl)
         if mod_name is None:
@@ -306,7 +306,7 @@ def compute_expected_extension_manifest(
         "contract_sha256": file_sha256,
         "theorems": theorems,
     }
-    return expected, errors
+    return expected, _dedup_errors(errors)
 
 
 def validate_extension_manifest_data(
@@ -474,45 +474,41 @@ def compute_expected_manifest(
     *,
     check_spine: bool = True,
 ) -> tuple[dict[str, Any] | None, list[str]]:
-    """Run prerequisite checks and compute the canonical manifest dict from repo state."""
+    """Validate structural/hygiene/target/policy/toolchain/namespace invariants and compute spine manifest."""
     errors: list[str] = []
 
-    # 1. Reuse check_spine_contract.py directly (zero duplication).
-    errors.extend(csc.check_repo(repo_root, check_spine=check_spine))
-
-    # 2. Verify layers.toml zero-axiom policy for Dao.Alignment.Spine.
+    # 1. Verify layers.toml zero-axiom policy for Dao.Alignment.Spine.
     errors.extend(check_layers_policy(repo_root))
 
-    # 3. Read lean-toolchain.
+    # 2. Read lean-toolchain.
     toolchain, tc_errors = read_lean_toolchain(repo_root)
     errors.extend(tc_errors)
 
-    # 4. Derive contract SHA-256 and ordered theorem list from SpineChallengeContract.lean.
+    # 3. Parse and validate SpineChallengeContract.lean (without checking stale JSON manifest).
     contract_path = repo_root / csc.CONTRACT_REL
     if not contract_path.is_file():
-        return None, errors
+        errors.append(f"{csc.CONTRACT_REL}:1: missing challenge contract file")
+        return None, _dedup_errors(errors)
 
     try:
         raw_bytes = contract_path.read_bytes()
         raw_text = raw_bytes.decode("utf-8")
     except (OSError, UnicodeDecodeError) as exc:
         errors.append(f"{csc.CONTRACT_REL}:1: failed to read UTF-8 contract file: {exc}")
-        return None, errors
+        return None, _dedup_errors(errors)
+
+    parsed, parse_errs = csc.parse_contract(raw_text, rel_path=csc.CONTRACT_REL)
+    errors.extend(parse_errs)
+
+    if check_spine:
+        errors.extend(csc.check_spine_targets(repo_root / csc.SPINE_REL, parsed, csc.CONTRACT_REL))
 
     file_sha256 = csc.sha256_bytes(raw_bytes)
-    built, _parse_errs = csc.build_manifest(raw_text, rel_path=csc.CONTRACT_REL)
-    if file_sha256 != built["file_sha256"]:
+    utf8_sha256 = csc.sha256_bytes(raw_text.encode("utf-8"))
+    if file_sha256 != utf8_sha256:
         errors.append(
             f"{csc.CONTRACT_REL}:1: raw byte SHA-256 ({file_sha256[:16]}...) differs from "
-            f"UTF-8 decoded SHA-256 ({built['file_sha256'][:16]}...)"
-        )
-
-    built_order = list(built["declarations"].keys())
-    pinned_order = list(csc.PINNED_MANIFEST.get("declarations", {}).keys())
-    if built_order != pinned_order and set(built_order) == set(pinned_order):
-        errors.append(
-            f"{csc.CONTRACT_REL}:1: theorem declaration order differs from "
-            "check_spine_contract.PINNED_MANIFEST"
+            f"UTF-8 decoded SHA-256 ({utf8_sha256[:16]}...)"
         )
 
     scrubbed_lines = {
@@ -535,9 +531,9 @@ def compute_expected_manifest(
         "allowed_axioms": [],
         "lean_toolchain": toolchain if toolchain is not None else "",
         "contract_sha256": file_sha256,
-        "theorems": _build_theorems_list(built["declarations"]),
+        "theorems": _build_theorems_list(parsed),
     }
-    return expected, errors
+    return expected, _dedup_errors(errors)
 
 
 def render_manifest_json(manifest: dict[str, Any]) -> str:
@@ -711,12 +707,13 @@ def audit_repo(
 ) -> tuple[list[str], dict[str, Any] | None]:
     """Run all comparator-readiness checks on `repo_root`."""
     expected, errors = compute_expected_manifest(repo_root, check_spine=check_spine)
-    target_manifest = manifest_path if manifest_path is not None else (repo_root / MANIFEST_REL)
+    default_manifest = repo_root / MANIFEST_REL
+    target_manifest = manifest_path if manifest_path is not None else default_manifest
     manifest_rel = _display_rel(target_manifest, repo_root, MANIFEST_REL)
 
     if not target_manifest.is_file():
-        errors.append(f"{manifest_rel}:1: missing comparator manifest file (run --write)")
-        return errors, expected
+        errors.append(f"{manifest_rel}:1: missing comparator manifest file (run --write-manifest)")
+        return _dedup_errors(errors), expected
 
     try:
         loaded = json.loads(
@@ -725,12 +722,28 @@ def audit_repo(
         )
     except (OSError, UnicodeDecodeError, ValueError) as exc:
         errors.append(f"{manifest_rel}:1: invalid JSON manifest: {exc}")
-        return errors, expected
+        return _dedup_errors(errors), expected
+
+    if (repo_root / csc.CONTRACT_REL).is_file():
+        if target_manifest.resolve() == default_manifest.resolve():
+            errors.extend(csc.check_repo(repo_root, check_spine=check_spine))
+        else:
+            pin, load_errs = csc.load_comparator_manifest(
+                target_manifest.parent,
+                target_manifest.name,
+                contract_rel=csc.CONTRACT_REL,
+            )
+            if load_errs or pin is None:
+                errors.extend(load_errs)
+            else:
+                errors.extend(
+                    csc.check_repo(repo_root, manifest=pin, check_spine=check_spine)
+                )
 
     if expected is not None:
         errors.extend(validate_manifest_data(loaded, expected, manifest_rel=manifest_rel))
 
-    return errors, expected
+    return _dedup_errors(errors), expected
 
 
 def write_manifest(
@@ -739,7 +752,7 @@ def write_manifest(
     manifest_path: Path | None = None,
     check_spine: bool = True,
 ) -> tuple[list[str], dict[str, Any] | None]:
-    """Deterministically regenerate `spine_comparator_manifest.json` after prerequisite checks."""
+    """Deterministically regenerate `spine_comparator_manifest.json` after structural/policy checks."""
     expected, errors = compute_expected_manifest(repo_root, check_spine=check_spine)
     if errors or expected is None:
         return errors, None
@@ -755,26 +768,27 @@ def audit_extension_repo(
     *,
     contract_path: Path | None = None,
     manifest_path: Path | None = None,
-    pinned_manifest: dict[str, Any] | None = None,
     check_targets: bool = True,
 ) -> tuple[list[str], dict[str, Any] | None]:
     """Run all comparator-readiness checks on the extension contract and manifest."""
     expected, errors = compute_expected_extension_manifest(
         repo_root,
         contract_path=contract_path,
-        pinned_manifest=pinned_manifest,
         check_targets=check_targets,
     )
-    target_manifest = (
-        manifest_path if manifest_path is not None else (repo_root / EXTENSION_MANIFEST_REL)
-    )
+    default_manifest = repo_root / EXTENSION_MANIFEST_REL
+    target_manifest = manifest_path if manifest_path is not None else default_manifest
     manifest_rel = _display_rel(target_manifest, repo_root, EXTENSION_MANIFEST_REL)
+    target_contract = (
+        contract_path if contract_path is not None else (repo_root / csc.EXTENSION_CONTRACT_REL)
+    )
+    rel_contract = _display_rel(target_contract, repo_root, csc.EXTENSION_CONTRACT_REL)
 
     if not target_manifest.is_file():
         errors.append(
             f"{manifest_rel}:1: missing extension comparator manifest file (run --write-manifest)"
         )
-        return errors, expected
+        return _dedup_errors(errors), expected
 
     try:
         loaded = json.loads(
@@ -783,12 +797,39 @@ def audit_extension_repo(
         )
     except (OSError, UnicodeDecodeError, ValueError) as exc:
         errors.append(f"{manifest_rel}:1: invalid JSON manifest: {exc}")
-        return errors, expected
+        return _dedup_errors(errors), expected
+
+    if target_contract.is_file():
+        if target_manifest.resolve() == default_manifest.resolve():
+            errors.extend(
+                csc.check_extension_repo(
+                    repo_root,
+                    contract_path=target_contract,
+                    check_targets=check_targets,
+                )
+            )
+        else:
+            pin, load_errs = csc.load_comparator_manifest(
+                target_manifest.parent,
+                target_manifest.name,
+                contract_rel=rel_contract,
+            )
+            if load_errs or pin is None:
+                errors.extend(load_errs)
+            else:
+                errors.extend(
+                    csc.check_extension_repo(
+                        repo_root,
+                        contract_path=target_contract,
+                        manifest=pin,
+                        check_targets=check_targets,
+                    )
+                )
 
     if expected is not None:
         errors.extend(validate_extension_manifest_data(loaded, expected, manifest_rel=manifest_rel))
 
-    return errors, expected
+    return _dedup_errors(errors), expected
 
 
 def write_extension_manifest(
@@ -796,14 +837,12 @@ def write_extension_manifest(
     *,
     contract_path: Path | None = None,
     manifest_path: Path | None = None,
-    pinned_manifest: dict[str, Any] | None = None,
     check_targets: bool = True,
 ) -> tuple[list[str], dict[str, Any] | None]:
-    """Deterministically regenerate `extension_comparator_manifest.json` after checks."""
+    """Deterministically regenerate `extension_comparator_manifest.json` after structural/policy checks."""
     expected, errors = compute_expected_extension_manifest(
         repo_root,
         contract_path=contract_path,
-        pinned_manifest=pinned_manifest,
         check_targets=check_targets,
     )
     if errors or expected is None:
@@ -885,12 +924,16 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     ext_contract_exists = (repo_root / csc.EXTENSION_CONTRACT_REL).is_file()
-    ext_pinned_nonempty = bool(csc.EXTENSION_PINNED_MANIFEST.get("declarations"))
+    ext_manifest_exists = (
+        ext_manifest_path.is_file()
+        if ext_manifest_path is not None
+        else (repo_root / EXTENSION_MANIFEST_REL).is_file()
+    )
     handle_extension = (
         args.require_extension
         or args.extension_manifest is not None
         or ext_contract_exists
-        or ext_pinned_nonempty
+        or ext_manifest_exists
     )
 
     if args.write:
