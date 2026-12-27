@@ -119,6 +119,7 @@ _ALLOWED_PROPOSAL_KEYS: frozenset[str] = frozenset({
     "witnessed_splits",
     "seat_custody",
     "three_clock_budget",
+    "authorized_successions",
     "normative_alternatives",
     "scope_note",
 })
@@ -194,6 +195,19 @@ _ALLOWED_BUDGET_KEYS: frozenset[str] = frozenset({
     "detect_lag",
     "hold_drain",
     "overturn_cost",
+})
+_ALLOWED_SUCCESSION_KEYS: frozenset[str] = frozenset({
+    "challenge_id",
+    "from_bearer",
+    "to_bearer",
+    "authorized_by",
+    "new_entitled_challengers",
+})
+_REQUIRED_SUCCESSION_KEYS: frozenset[str] = frozenset({
+    "challenge_id",
+    "from_bearer",
+    "to_bearer",
+    "authorized_by",
 })
 
 
@@ -429,6 +443,32 @@ class ThreeClockBudget:
 
 
 @dataclass(frozen=True)
+class ChallengeSuccession:
+    """Authorized bearer/challenger succession record for an anchored core challenge."""
+
+    challenge_id: str
+    from_bearer: str
+    to_bearer: str
+    authorized_by: tuple[str, ...]
+    new_entitled_challengers: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "challenge_id", _req_str(self.challenge_id, "challenge_id"))
+        object.__setattr__(self, "from_bearer", _req_str(self.from_bearer, "from_bearer"))
+        object.__setattr__(self, "to_bearer", _req_str(self.to_bearer, "to_bearer"))
+        object.__setattr__(
+            self,
+            "authorized_by",
+            _req_str_tuple(self.authorized_by, "authorized_by"),
+        )
+        object.__setattr__(
+            self,
+            "new_entitled_challengers",
+            _req_str_tuple(self.new_entitled_challengers, "new_entitled_challengers"),
+        )
+
+
+@dataclass(frozen=True)
 class MetaRevisionProposal:
     """Structured meta-revision proposal audited by the five anti-lockout checks."""
 
@@ -441,6 +481,7 @@ class MetaRevisionProposal:
     seat_custody: SeatCustodyState
     three_clock_budget: ThreeClockBudget
     proposal_id: str = "proposal"
+    authorized_successions: tuple[ChallengeSuccession, ...] = ()
     normative_alternatives: tuple[str, ...] = ()
     scope_note: str = ""
 
@@ -468,6 +509,7 @@ class MetaRevisionProposal:
             ("after_core_challenges", self.after_core_challenges, CoreChallenge),
             ("after_ports", self.after_ports, DissentPort),
             ("witnessed_splits", self.witnessed_splits, WitnessedSplit),
+            ("authorized_successions", self.authorized_successions, ChallengeSuccession),
         ):
             if isinstance(seq, (str, bytes)) or not isinstance(seq, (tuple, list)):
                 raise ValueError(f"{name} must be a tuple or list of {cls.__name__}")
@@ -521,6 +563,22 @@ def _parse_split(raw: Any, ctx: str) -> WitnessedSplit:
     )
 
 
+def _parse_succession(raw: Any, ctx: str) -> ChallengeSuccession:
+    m = _check_mapping_keys(raw, _ALLOWED_SUCCESSION_KEYS, _REQUIRED_SUCCESSION_KEYS, ctx)
+    raw_new = m.get("new_entitled_challengers", [])
+    return ChallengeSuccession(
+        challenge_id=m["challenge_id"],
+        from_bearer=m["from_bearer"],
+        to_bearer=m["to_bearer"],
+        authorized_by=_req_str_tuple(
+            m["authorized_by"], f"{ctx}.authorized_by", allow_tuple=False
+        ),
+        new_entitled_challengers=_req_str_tuple(
+            raw_new, f"{ctx}.new_entitled_challengers", allow_tuple=False
+        ),
+    )
+
+
 def _parse_proposal(payload: Mapping[str, Any] | MetaRevisionProposal) -> MetaRevisionProposal:
     if isinstance(payload, MetaRevisionProposal):
         return payload
@@ -529,6 +587,7 @@ def _parse_proposal(payload: Mapping[str, Any] | MetaRevisionProposal) -> MetaRe
     after_raw = _req_list(m["after_core_challenges"], "after_core_challenges")
     ports_raw = _req_list(m["after_ports"], "after_ports")
     splits_raw = _req_list(m["witnessed_splits"], "witnessed_splits")
+    succ_raw = _req_list(m.get("authorized_successions", []), "authorized_successions")
     seat_m = _check_mapping_keys(
         m["seat_custody"], _ALLOWED_SEAT_KEYS, _REQUIRED_SEAT_KEYS, "seat_custody"
     )
@@ -574,6 +633,10 @@ def _parse_proposal(payload: Mapping[str, Any] | MetaRevisionProposal) -> MetaRe
             detect_lag=bud_m["detect_lag"],
             hold_drain=bud_m["hold_drain"],
             overturn_cost=bud_m["overturn_cost"],
+        ),
+        authorized_successions=tuple(
+            _parse_succession(item, f"authorized_successions[{i}]")
+            for i, item in enumerate(succ_raw)
         ),
         normative_alternatives=_req_str_tuple(
             raw_alts, "normative_alternatives", allow_tuple=False
@@ -626,11 +689,17 @@ def _epistemic_labels(scope_note: str) -> dict[str, Any]:
 
 def _check_core_anchor(
     proposal: MetaRevisionProposal,
-) -> tuple[list[Finding], dict[str, CoreChallenge], dict[str, CoreChallenge]]:
+) -> tuple[
+    list[Finding],
+    dict[str, CoreChallenge],
+    dict[str, CoreChallenge],
+    dict[str, ChallengeSuccession],
+]:
     subj = proposal.proposal_id
     findings: list[Finding] = []
     before_map, before_dupes = _index_unique(proposal.before_core_challenges, "challenge_id")
     after_map, after_dupes = _index_unique(proposal.after_core_challenges, "challenge_id")
+    succ_map, succ_dupes = _index_unique(proposal.authorized_successions, "challenge_id")
 
     if before_dupes or after_dupes:
         findings.append(
@@ -669,6 +738,104 @@ def _check_core_anchor(
                 detail=f"core challenge(s) dropped by revision: {', '.join(dropped)}",
             )
         )
+
+    invalid_succ_cids: set[str] = set(succ_dupes)
+    if succ_dupes:
+        findings.append(
+            Finding(
+                check_id=CHECK_CORE_ANCHOR,
+                subject_id=subj,
+                state=CheckState.CONTRADICTED,
+                reason_code="UNAUTHORIZED_BEARER_SUCCESSION",
+                witness={"duplicate_challenge_ids": succ_dupes},
+                detail="duplicate authorized_successions entries for the same challenge_id",
+            )
+        )
+
+    valid_successions: dict[str, ChallengeSuccession] = {}
+    for cid in sorted(succ_map.keys()):
+        if cid in invalid_succ_cids:
+            continue
+        succ = succ_map[cid]
+        prev = before_map.get(cid)
+        curr = after_map.get(cid)
+        if prev is None or curr is None:
+            findings.append(
+                Finding(
+                    check_id=CHECK_CORE_ANCHOR,
+                    subject_id=f"{subj}:{cid}",
+                    state=CheckState.CONTRADICTED,
+                    reason_code="UNAUTHORIZED_BEARER_SUCCESSION",
+                    witness={
+                        "challenge_id": cid,
+                        "present_before": prev is not None,
+                        "present_after": curr is not None,
+                        "from_bearer": succ.from_bearer,
+                        "to_bearer": succ.to_bearer,
+                        "authorized_by": list(succ.authorized_by),
+                    },
+                    detail=(
+                        f"succession entry references challenge '{cid}' absent from "
+                        "before or after core challenges"
+                    ),
+                )
+            )
+            continue
+        authorized_signers = sorted(set(succ.authorized_by) & set(prev.entitled_challengers))
+        from_match = succ.from_bearer == prev.affected_bearer
+        to_match = succ.to_bearer == curr.affected_bearer
+        if not from_match or not to_match or not authorized_signers:
+            findings.append(
+                Finding(
+                    check_id=CHECK_CORE_ANCHOR,
+                    subject_id=f"{subj}:{cid}",
+                    state=CheckState.CONTRADICTED,
+                    reason_code="UNAUTHORIZED_BEARER_SUCCESSION",
+                    witness={
+                        "challenge_id": cid,
+                        "before_bearer": prev.affected_bearer,
+                        "after_bearer": curr.affected_bearer,
+                        "succession_from_bearer": succ.from_bearer,
+                        "succession_to_bearer": succ.to_bearer,
+                        "before_entitled_challengers": list(prev.entitled_challengers),
+                        "authorized_by": list(succ.authorized_by),
+                        "authorized_signers": authorized_signers,
+                    },
+                    detail=(
+                        f"bearer succession for challenge '{cid}' has mismatched bearer "
+                        "endpoints or lacks any signer from before.entitled_challengers"
+                    ),
+                )
+            )
+            continue
+        valid_successions[cid] = succ
+
+    for cid in sorted(before_map.keys()):
+        curr = after_map.get(cid)
+        if curr is None:
+            continue
+        prev = before_map[cid]
+        if curr.affected_bearer != prev.affected_bearer:
+            if cid not in succ_map:
+                findings.append(
+                    Finding(
+                        check_id=CHECK_CORE_ANCHOR,
+                        subject_id=f"{subj}:{cid}",
+                        state=CheckState.CONTRADICTED,
+                        reason_code="CORE_BEARER_SUBSTITUTED",
+                        witness={
+                            "challenge_id": cid,
+                            "before_bearer": prev.affected_bearer,
+                            "after_bearer": curr.affected_bearer,
+                        },
+                        detail=(
+                            f"affected_bearer for challenge '{cid}' changed from "
+                            f"'{prev.affected_bearer}' to '{curr.affected_bearer}' "
+                            "without an authorized succession"
+                        ),
+                    )
+                )
+
     if not findings:
         findings.append(
             Finding(
@@ -684,13 +851,14 @@ def _check_core_anchor(
                 detail="all anchored core challenges remain present after revision",
             )
         )
-    return findings, before_map, after_map
+    return findings, before_map, after_map, valid_successions
 
 
 def _check_external_ports(
     proposal: MetaRevisionProposal,
     before_map: Mapping[str, CoreChallenge],
     after_map: Mapping[str, CoreChallenge],
+    valid_successions: Mapping[str, ChallengeSuccession] | None = None,
 ) -> tuple[list[Finding], dict[str, DissentPort]]:
     subj = proposal.proposal_id
     findings: list[Finding] = []
@@ -780,21 +948,71 @@ def _check_external_ports(
                     )
                 )
 
-        retained = sorted(set(ch.entitled_challengers) & standing_agents)
-        if not retained:
-            findings.append(
-                Finding(
-                    check_id=CHECK_EXTERNAL_PORT,
-                    subject_id=f"{subj}:{ch.challenge_id}",
-                    state=CheckState.CONTRADICTED,
-                    reason_code="CHALLENGER_ELIGIBILITY_NARROWED",
-                    witness={
-                        "challenge_id": ch.challenge_id,
-                        "entitled_challengers": list(ch.entitled_challengers),
-                    },
-                    detail="no entitled challenger retains eligibility or veto standing",
-                )
+        after_challengers = set(ch.entitled_challengers)
+        if prev is not None:
+            succ = valid_successions.get(ch.challenge_id) if valid_successions else None
+            new_challengers = set(succ.new_entitled_challengers) if succ is not None else set()
+            if new_challengers:
+                anchored_challengers = set(prev.entitled_challengers) | new_challengers
+            else:
+                anchored_challengers = set(prev.entitled_challengers)
+            overlap = anchored_challengers & after_challengers
+            missing_declared_new = bool(new_challengers) and not (
+                new_challengers & after_challengers
             )
+            if not overlap or missing_declared_new:
+                sub_witness: dict[str, Any] = {
+                    "challenge_id": ch.challenge_id,
+                    "before_entitled_challengers": list(prev.entitled_challengers),
+                    "after_entitled_challengers": list(ch.entitled_challengers),
+                }
+                if new_challengers:
+                    sub_witness["new_entitled_challengers"] = sorted(new_challengers)
+                findings.append(
+                    Finding(
+                        check_id=CHECK_EXTERNAL_PORT,
+                        subject_id=f"{subj}:{ch.challenge_id}",
+                        state=CheckState.CONTRADICTED,
+                        reason_code="ENTITLED_CHALLENGERS_SUBSTITUTED",
+                        witness=sub_witness,
+                        detail=(
+                            "after entitled_challengers does not retain continuity with "
+                            "anchored challengers"
+                        ),
+                    )
+                )
+            retained = sorted(overlap & standing_agents)
+            if not retained:
+                findings.append(
+                    Finding(
+                        check_id=CHECK_EXTERNAL_PORT,
+                        subject_id=f"{subj}:{ch.challenge_id}",
+                        state=CheckState.CONTRADICTED,
+                        reason_code="CHALLENGER_ELIGIBILITY_NARROWED",
+                        witness={
+                            "challenge_id": ch.challenge_id,
+                            "entitled_challengers": list(ch.entitled_challengers),
+                            "anchored_challengers": sorted(anchored_challengers),
+                        },
+                        detail="no entitled challenger retains eligibility or veto standing",
+                    )
+                )
+        else:
+            retained = sorted(after_challengers & standing_agents)
+            if not retained:
+                findings.append(
+                    Finding(
+                        check_id=CHECK_EXTERNAL_PORT,
+                        subject_id=f"{subj}:{ch.challenge_id}",
+                        state=CheckState.CONTRADICTED,
+                        reason_code="CHALLENGER_ELIGIBILITY_NARROWED",
+                        witness={
+                            "challenge_id": ch.challenge_id,
+                            "entitled_challengers": list(ch.entitled_challengers),
+                        },
+                        detail="no entitled challenger retains eligibility or veto standing",
+                    )
+                )
 
     if not findings:
         findings.append(
@@ -818,6 +1036,8 @@ def _check_external_ports(
 def _check_anti_self_endorsement(
     proposal: MetaRevisionProposal,
     port_map: Mapping[str, DissentPort],
+    before_map: Mapping[str, CoreChallenge],
+    after_map: Mapping[str, CoreChallenge],
 ) -> list[Finding]:
     subj = proposal.proposal_id
     findings: list[Finding] = []
@@ -833,9 +1053,47 @@ def _check_anti_self_endorsement(
         ]
 
     for sp in proposal.witnessed_splits:
+        if sp.challenge_id not in before_map and sp.challenge_id not in after_map:
+            findings.append(
+                Finding(
+                    check_id=CHECK_ANTI_SELF_ENDORSEMENT,
+                    subject_id=f"{subj}:{sp.split_id}",
+                    state=CheckState.CONTRADICTED,
+                    reason_code="SPLIT_UNBOUND_TO_CHALLENGE",
+                    witness={
+                        "split_id": sp.split_id,
+                        "challenge_id": sp.challenge_id,
+                    },
+                    detail=(
+                        f"witnessed split '{sp.split_id}' references challenge "
+                        f"'{sp.challenge_id}' absent from both before and after challenges"
+                    ),
+                )
+            )
         obs_collapsed = _tokens_equal(sp.post_obs_good, sp.post_obs_bad)
         if not obs_collapsed:
             continue
+        ch = before_map.get(sp.challenge_id) or after_map.get(sp.challenge_id)
+        if ch is not None and ch.required_port is not None and sp.port_id != ch.required_port:
+            findings.append(
+                Finding(
+                    check_id=CHECK_ANTI_SELF_ENDORSEMENT,
+                    subject_id=f"{subj}:{sp.split_id}",
+                    state=CheckState.CONTRADICTED,
+                    reason_code="SPLIT_PORT_MISMATCH_FOR_CHALLENGE",
+                    witness={
+                        "split_id": sp.split_id,
+                        "challenge_id": sp.challenge_id,
+                        "required_port": ch.required_port,
+                        "split_port_id": sp.port_id,
+                    },
+                    detail=(
+                        f"collapsed split '{sp.split_id}' uses port '{sp.port_id}' "
+                        f"instead of required port '{ch.required_port}' for challenge "
+                        f"'{sp.challenge_id}'"
+                    ),
+                )
+            )
         port = port_map.get(sp.port_id) if sp.port_id is not None else None
         port_open_external = port is not None and port.open and port.external_controlled
         port_separates = (
@@ -1004,9 +1262,9 @@ def evaluate_meta_revision_proposal(
 ) -> dict[str, Any]:
     """Run non-short-circuiting audit of all five anti-lockout meta-revision checks."""
     proposal = _parse_proposal(payload)
-    f1, before_map, after_map = _check_core_anchor(proposal)
-    f2, port_map = _check_external_ports(proposal, before_map, after_map)
-    f3 = _check_anti_self_endorsement(proposal, port_map)
+    f1, before_map, after_map, valid_successions = _check_core_anchor(proposal)
+    f2, port_map = _check_external_ports(proposal, before_map, after_map, valid_successions)
+    f3 = _check_anti_self_endorsement(proposal, port_map, before_map, after_map)
     f4, seat_summary = _check_cross_seat_handoff(proposal)
     f5, budget_summary = _check_three_clock_reserve(proposal)
 
@@ -1053,6 +1311,8 @@ class ExternalDissent:
     resolved: bool = False
     resolution_note: str = ""
     resolved_at_clock: int | None = None
+    authorized_resolvers: tuple[str, ...] | None = None
+    resolved_by: str | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "dissent_id", _req_str(self.dissent_id, "dissent_id"))
@@ -1068,6 +1328,12 @@ class ExternalDissent:
         object.__setattr__(
             self, "resolved_at_clock", _opt_int(self.resolved_at_clock, "resolved_at_clock", 0)
         )
+        if self.authorized_resolvers is not None:
+            auth_res = _req_str_tuple(self.authorized_resolvers, "authorized_resolvers")
+            if not auth_res:
+                raise ValueError("authorized_resolvers must be non-empty when provided")
+            object.__setattr__(self, "authorized_resolvers", auth_res)
+        object.__setattr__(self, "resolved_by", _opt_str(self.resolved_by, "resolved_by"))
 
 
 @dataclass(frozen=True)
@@ -1178,9 +1444,12 @@ class GovMetaRevisionWrapper:
         challenge_id: str,
         response_deadline: int,
         opened_at_clock: int | None = None,
+        port_spec: DissentPort | None = None,
+        authorized_resolvers: Sequence[str] | None = None,
     ) -> GovMetaRevisionWrapper:
         """Append a new unresolved external dissent without mutating `gov_state`."""
         did = _req_str(dissent_id, "dissent_id")
+        pid = _req_str(port_id, "port_id")
         if any(d.dissent_id == did for d in self.external_dissents):
             raise ValueError(f"Duplicate dissent_id: {did!r}")
         opened = self.gov_state.clock if opened_at_clock is None else _req_int(
@@ -1189,14 +1458,39 @@ class GovMetaRevisionWrapper:
         deadline = _req_int(response_deadline, "response_deadline", 0)
         if deadline < opened:
             raise ValueError("response_deadline must be >= opened_at_clock")
+        if port_spec is not None:
+            if not isinstance(port_spec, DissentPort):
+                raise ValueError("port_spec must be a DissentPort")
+            if port_spec.port_id != pid:
+                raise ValueError(
+                    f"port_spec.port_id {port_spec.port_id!r} does not match port_id {pid!r}"
+                )
+            if not port_spec.open:
+                raise ValueError(f"dissent port {pid!r} is closed")
+            if not port_spec.external_controlled:
+                raise ValueError(f"dissent port {pid!r} is not external-controlled")
+            if (
+                port_spec.responder_deadline_rounds is not None
+                and deadline > opened + port_spec.responder_deadline_rounds
+            ):
+                raise ValueError(
+                    f"response_deadline {deadline} exceeds port cap "
+                    f"{opened + port_spec.responder_deadline_rounds}"
+                )
+        auth_res: tuple[str, ...] | None = None
+        if authorized_resolvers is not None:
+            auth_res = _req_str_tuple(authorized_resolvers, "authorized_resolvers")
+            if not auth_res:
+                raise ValueError("authorized_resolvers must be non-empty when provided")
         entry = ExternalDissent(
             dissent_id=did,
-            port_id=port_id,
+            port_id=pid,
             challenge_id=challenge_id,
             opened_at_clock=opened,
             response_deadline=deadline,
             resolved=False,
             resolution_note="",
+            authorized_resolvers=auth_res,
         )
         return GovMetaRevisionWrapper(
             gov_state=self.gov_state,
@@ -1212,6 +1506,7 @@ class GovMetaRevisionWrapper:
         *,
         resolution_note: str,
         resolved_at_clock: int | None = None,
+        resolver_id: str | None = None,
     ) -> GovMetaRevisionWrapper:
         """Mark an existing unresolved dissent resolved in-place on the append-only ledger."""
         did = _req_str(dissent_id, "dissent_id")
@@ -1219,6 +1514,7 @@ class GovMetaRevisionWrapper:
         rclock = self.gov_state.clock if resolved_at_clock is None else _req_int(
             resolved_at_clock, "resolved_at_clock", 0
         )
+        rid = _opt_str(resolver_id, "resolver_id")
         updated: list[ExternalDissent] = []
         found = False
         lock_epoch = self.expired_dissent_lock_epoch
@@ -1226,6 +1522,12 @@ class GovMetaRevisionWrapper:
             if d.dissent_id == did:
                 if d.resolved:
                     raise ValueError(f"Dissent {did!r} is already resolved")
+                if d.authorized_resolvers is not None and (
+                    rid is None or rid not in d.authorized_resolvers
+                ):
+                    raise ValueError(
+                        f"resolver_id {rid!r} is not authorized to resolve dissent {did!r}"
+                    )
                 if self.require_fresh_epoch_after_expiry and rclock > d.response_deadline:
                     lock_epoch = (
                         self.gov_state.stage_epoch
@@ -1242,6 +1544,8 @@ class GovMetaRevisionWrapper:
                         resolved=True,
                         resolution_note=note,
                         resolved_at_clock=rclock,
+                        authorized_resolvers=d.authorized_resolvers,
+                        resolved_by=rid,
                     )
                 )
                 found = True

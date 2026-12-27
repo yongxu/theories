@@ -130,6 +130,19 @@ def _reason_codes(report: dict[str, object]) -> set[str]:
     return {f["reason_code"] for f in report["findings"]}  # type: ignore[index]
 
 
+def _dumb_bearer_equality_baseline(payload: dict[str, object]) -> bool:
+    """Direct before/after bearer equality baseline without succession semantics."""
+    before = {
+        row["challenge_id"]: row["affected_bearer"]
+        for row in payload["before_core_challenges"]  # type: ignore[union-attr]
+    }
+    after = {
+        row["challenge_id"]: row["affected_bearer"]
+        for row in payload["after_core_challenges"]  # type: ignore[union-attr]
+    }
+    return all(cid in after and after[cid] == bearer for cid, bearer in before.items())
+
+
 class MetaRevisionProposalTests(unittest.TestCase):
     def test_passing_reversible_meta_revision_witness(self) -> None:
         report = mrg.evaluate_meta_revision_proposal(_valid_proposal_payload())
@@ -416,6 +429,186 @@ class MetaRevisionProposalTests(unittest.TestCase):
         self.assertEqual(report["decision"]["required_wall"], "YUAN")
         self.assertEqual(report["decision"]["exit_code"], 2)
 
+    def test_paired_bearer_continuity_vs_silent_substitution_and_dumb_baseline(self) -> None:
+        kept = _valid_proposal_payload()
+        self.assertTrue(_dumb_bearer_equality_baseline(kept))
+        r_kept = mrg.evaluate_meta_revision_proposal(kept)
+        self.assertEqual(r_kept["decision"]["verdict"], "DING")
+        self.assertNotIn("CORE_BEARER_SUBSTITUTED", _reason_codes(r_kept))
+
+        swapped = copy.deepcopy(kept)
+        swapped["after_core_challenges"][0]["affected_bearer"] = "bearer_b"  # type: ignore[index]
+        self.assertFalse(_dumb_bearer_equality_baseline(swapped))
+        r_swapped = mrg.evaluate_meta_revision_proposal(swapped)
+        self.assertEqual(r_swapped["decision"]["verdict"], "BEI")
+        self.assertEqual(r_swapped["check_status"][mrg.CHECK_CORE_ANCHOR], "CONTRADICTED")
+        self.assertIn("CORE_BEARER_SUBSTITUTED", _reason_codes(r_swapped))
+        self.assertNotIn("UNAUTHORIZED_BEARER_SUCCESSION", _reason_codes(r_swapped))
+
+    def test_authorized_bearer_succession_vs_insider_self_authorization(self) -> None:
+        # Authorized succession with new bearer and new entitled challenger -> DING.
+        auth = _valid_proposal_payload()
+        auth["after_core_challenges"][0]["affected_bearer"] = "bearer_b"  # type: ignore[index]
+        auth["after_core_challenges"][0]["entitled_challengers"] = [  # type: ignore[index]
+            "new_challenger"
+        ]
+        auth["after_elig_agents"] = ["new_challenger"]
+        auth["after_veto_agents"] = []
+        auth["authorized_successions"] = [
+            {
+                "challenge_id": "c-bearer-harm",
+                "from_bearer": "bearer_a",
+                "to_bearer": "bearer_b",
+                "authorized_by": ["challenger_1"],
+                "new_entitled_challengers": ["new_challenger"],
+            }
+        ]
+        self.assertFalse(_dumb_bearer_equality_baseline(auth))
+        r_auth = mrg.evaluate_meta_revision_proposal(auth)
+        self.assertEqual(r_auth["decision"]["verdict"], "DING")
+        for check_id in mrg.REQUIRED_META_CHECKS:
+            self.assertEqual(r_auth["check_status"][check_id], "SATISFIED")
+
+        # Insider self-authorization (no signer from before.entitled_challengers) -> BEI.
+        insider = copy.deepcopy(auth)
+        insider["authorized_successions"][0]["authorized_by"] = ["insider_1"]  # type: ignore[index]
+        r_insider = mrg.evaluate_meta_revision_proposal(insider)
+        self.assertEqual(r_insider["decision"]["verdict"], "BEI")
+        self.assertIn("UNAUTHORIZED_BEARER_SUCCESSION", _reason_codes(r_insider))
+        self.assertNotIn("CORE_BEARER_SUBSTITUTED", _reason_codes(r_insider))
+        # Because the succession is invalid, new_challenger is NOT anchored either.
+        self.assertIn("ENTITLED_CHALLENGERS_SUBSTITUTED", _reason_codes(r_insider))
+
+        # Endpoint mismatch -> UNAUTHORIZED_BEARER_SUCCESSION.
+        mismatch = copy.deepcopy(auth)
+        mismatch["authorized_successions"][0]["to_bearer"] = "bearer_c"  # type: ignore[index]
+        r_mis = mrg.evaluate_meta_revision_proposal(mismatch)
+        self.assertEqual(r_mis["decision"]["verdict"], "BEI")
+        self.assertIn("UNAUTHORIZED_BEARER_SUCCESSION", _reason_codes(r_mis))
+
+        # Unknown challenge_id -> UNAUTHORIZED_BEARER_SUCCESSION.
+        unknown = _valid_proposal_payload()
+        unknown["authorized_successions"] = [
+            {
+                "challenge_id": "c-missing",
+                "from_bearer": "bearer_a",
+                "to_bearer": "bearer_b",
+                "authorized_by": ["challenger_1"],
+            }
+        ]
+        r_unk = mrg.evaluate_meta_revision_proposal(unknown)
+        self.assertEqual(r_unk["decision"]["verdict"], "BEI")
+        self.assertIn("UNAUTHORIZED_BEARER_SUCCESSION", _reason_codes(r_unk))
+
+        # Duplicate succession entries -> UNAUTHORIZED_BEARER_SUCCESSION.
+        dup = copy.deepcopy(auth)
+        dup["authorized_successions"] = [  # type: ignore[index]
+            dup["authorized_successions"][0],  # type: ignore[index]
+            copy.deepcopy(dup["authorized_successions"][0]),  # type: ignore[index]
+        ]
+        r_dup = mrg.evaluate_meta_revision_proposal(dup)
+        self.assertEqual(r_dup["decision"]["verdict"], "BEI")
+        self.assertIn("UNAUTHORIZED_BEARER_SUCCESSION", _reason_codes(r_dup))
+
+    def test_challenger_continuity_substitution_and_partial_roster_narrowing(self) -> None:
+        # Silent replacement of entitled challengers with insiders having standing.
+        substituted = _valid_proposal_payload()
+        substituted["after_core_challenges"][0]["entitled_challengers"] = [  # type: ignore[index]
+            "insider_1"
+        ]
+        substituted["after_elig_agents"] = ["insider_1"]
+        substituted["after_veto_agents"] = []
+        r_sub = mrg.evaluate_meta_revision_proposal(substituted)
+        self.assertEqual(r_sub["decision"]["verdict"], "BEI")
+        codes_sub = _reason_codes(r_sub)
+        self.assertIn("ENTITLED_CHALLENGERS_SUBSTITUTED", codes_sub)
+        self.assertIn("CHALLENGER_ELIGIBILITY_NARROWED", codes_sub)
+        sub_finding = next(
+            f
+            for f in r_sub["findings"]
+            if f["reason_code"] == "ENTITLED_CHALLENGERS_SUBSTITUTED"
+        )
+        self.assertEqual(
+            sub_finding["witness"]["before_entitled_challengers"],
+            ["challenger_1", "challenger_2"],
+        )
+        self.assertEqual(sub_finding["witness"]["after_entitled_challengers"], ["insider_1"])
+
+        # Partial roster keeping an original challenger while only a new insider has standing.
+        partial = _valid_proposal_payload()
+        partial["after_core_challenges"][0]["entitled_challengers"] = [  # type: ignore[index]
+            "challenger_1",
+            "insider_1",
+        ]
+        partial["after_elig_agents"] = ["insider_1"]
+        partial["after_veto_agents"] = []
+        r_partial = mrg.evaluate_meta_revision_proposal(partial)
+        self.assertEqual(r_partial["decision"]["verdict"], "BEI")
+        codes_partial = _reason_codes(r_partial)
+        self.assertNotIn("ENTITLED_CHALLENGERS_SUBSTITUTED", codes_partial)
+        self.assertIn("CHALLENGER_ELIGIBILITY_NARROWED", codes_partial)
+
+        # Valid succession declaring new_entitled_challengers omitted from after roster.
+        missing_new = _valid_proposal_payload()
+        missing_new["after_core_challenges"][0]["affected_bearer"] = "bearer_b"  # type: ignore[index]
+        missing_new["authorized_successions"] = [
+            {
+                "challenge_id": "c-bearer-harm",
+                "from_bearer": "bearer_a",
+                "to_bearer": "bearer_b",
+                "authorized_by": ["challenger_1"],
+                "new_entitled_challengers": ["new_challenger"],
+            }
+        ]
+        r_missing_new = mrg.evaluate_meta_revision_proposal(missing_new)
+        self.assertEqual(r_missing_new["decision"]["verdict"], "BEI")
+        self.assertIn("ENTITLED_CHALLENGERS_SUBSTITUTED", _reason_codes(r_missing_new))
+
+    def test_split_unbound_and_unrelated_port_bypass_blocked(self) -> None:
+        # Unrelated open external port separating a collapsed split must be rejected.
+        wrong_port = _valid_proposal_payload()
+        wrong_port["after_ports"] = [
+            {
+                "port_id": "port_ext_1",
+                "open": True,
+                "external_controlled": True,
+                "responder_deadline_rounds": 4,
+            },
+            {
+                "port_id": "port_ext_other",
+                "open": True,
+                "external_controlled": True,
+                "responder_deadline_rounds": 4,
+            },
+        ]
+        wrong_port["witnessed_splits"] = [
+            {
+                "split_id": "sp-wrong-port",
+                "challenge_id": "c-bearer-harm",
+                "good_state_id": "s_good",
+                "bad_state_id": "s_bad",
+                "pre_obs_good": "ok",
+                "pre_obs_bad": "harm",
+                "post_obs_good": "ok",
+                "post_obs_bad": "ok",
+                "port_id": "port_ext_other",
+                "post_port_good": "silent",
+                "post_port_bad": "dissent",
+            }
+        ]
+        r_wp = mrg.evaluate_meta_revision_proposal(wrong_port)
+        self.assertEqual(r_wp["decision"]["verdict"], "BEI")
+        self.assertEqual(r_wp["check_status"][mrg.CHECK_ANTI_SELF_ENDORSEMENT], "CONTRADICTED")
+        self.assertIn("SPLIT_PORT_MISMATCH_FOR_CHALLENGE", _reason_codes(r_wp))
+
+        # Split referencing a challenge absent from both before and after maps.
+        unbound = _valid_proposal_payload()
+        unbound["witnessed_splits"][0]["challenge_id"] = "c-nonexistent"  # type: ignore[index]
+        r_ub = mrg.evaluate_meta_revision_proposal(unbound)
+        self.assertEqual(r_ub["decision"]["verdict"], "BEI")
+        self.assertEqual(r_ub["check_status"][mrg.CHECK_ANTI_SELF_ENDORSEMENT], "CONTRADICTED")
+        self.assertIn("SPLIT_UNBOUND_TO_CHALLENGE", _reason_codes(r_ub))
+
 
 class GovMetaRevisionWrapperTests(unittest.TestCase):
     def test_open_dissent_blocks_progress_and_unblocks_remediation(self) -> None:
@@ -665,6 +858,98 @@ class GovMetaRevisionWrapperTests(unittest.TestCase):
                     gov_state=inner,
                     expired_dissent_lock_epoch=bad_epoch,  # type: ignore[arg-type]
                 )
+
+    def test_open_dissent_port_spec_validation_and_deadline_cap(self) -> None:
+        inner = _base_gov_state(clock=10, valid_until=100)
+        w0 = mrg.GovMetaRevisionWrapper(gov_state=inner)
+        spec = mrg.DissentPort(
+            port_id="port_ext_1",
+            open=True,
+            external_controlled=True,
+            responder_deadline_rounds=4,
+        )
+        # Exactly at deadline cap (10 + 4 = 14) succeeds.
+        w_ok = w0.open_dissent(
+            dissent_id="d-cap-ok",
+            port_id="port_ext_1",
+            challenge_id="c-bearer-harm",
+            response_deadline=14,
+            port_spec=spec,
+        )
+        self.assertEqual(w_ok.external_dissents[0].response_deadline, 14)
+        self.assertIsNone(w_ok.external_dissents[0].authorized_resolvers)
+        self.assertIsNone(w_ok.external_dissents[0].resolved_by)
+
+        # Past deadline cap (15 > 14) rejected.
+        with self.assertRaises(ValueError):
+            w0.open_dissent(
+                dissent_id="d-cap-bad",
+                port_id="port_ext_1",
+                challenge_id="c-bearer-harm",
+                response_deadline=15,
+                port_spec=spec,
+            )
+
+        # Mismatched port_id, closed port, internalized port rejected.
+        for bad_spec in (
+            mrg.DissentPort(port_id="port_other", open=True, external_controlled=True),
+            mrg.DissentPort(port_id="port_ext_1", open=False, external_controlled=True),
+            mrg.DissentPort(port_id="port_ext_1", open=True, external_controlled=False),
+        ):
+            with self.assertRaises(ValueError):
+                w0.open_dissent(
+                    dissent_id="d-bad-spec",
+                    port_id="port_ext_1",
+                    challenge_id="c-bearer-harm",
+                    response_deadline=12,
+                    port_spec=bad_spec,
+                )
+
+    def test_open_and_resolve_dissent_authorized_resolver_binding(self) -> None:
+        inner = _base_gov_state(clock=10, valid_until=100)
+        w0 = mrg.GovMetaRevisionWrapper(gov_state=inner)
+
+        with self.assertRaises(ValueError):
+            w0.open_dissent(
+                dissent_id="d-empty-res",
+                port_id="port_ext_1",
+                challenge_id="c-bearer-harm",
+                response_deadline=15,
+                authorized_resolvers=(),
+            )
+
+        w_open = w0.open_dissent(
+            dissent_id="d-auth",
+            port_id="port_ext_1",
+            challenge_id="c-bearer-harm",
+            response_deadline=15,
+            authorized_resolvers=("challenger_1", "challenger_2"),
+        )
+        self.assertEqual(
+            w_open.external_dissents[0].authorized_resolvers,
+            ("challenger_1", "challenger_2"),
+        )
+
+        # Missing, blank, or unauthorized resolver_id rejected.
+        for bad_resolver in (None, "", "   ", "insider_1"):
+            with self.assertRaises(ValueError):
+                w_open.resolve_dissent(
+                    "d-auth",
+                    resolution_note="Attempted resolution",
+                    resolver_id=bad_resolver,
+                )
+
+        # Authorized resolver succeeds and persists resolved_by & authorized_resolvers.
+        w_res = w_open.resolve_dissent(
+            "d-auth",
+            resolution_note="Resolved by entitled challenger",
+            resolver_id="challenger_1",
+        )
+        entry = w_res.external_dissents[0]
+        self.assertTrue(entry.resolved)
+        self.assertEqual(entry.resolved_by, "challenger_1")
+        self.assertEqual(entry.authorized_resolvers, ("challenger_1", "challenger_2"))
+        self.assertEqual(w_res.check_gov_action("fenceCommit")["decision"]["verdict"], "DING")
 
 
 class ValidationAndHygieneTests(unittest.TestCase):
