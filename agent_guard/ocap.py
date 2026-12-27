@@ -13,10 +13,12 @@ from __future__ import annotations
 
 import base64
 import binascii
+import collections
 import copy
 import hashlib
 import hmac
 import json
+import math
 import os
 import socket
 import stat
@@ -81,6 +83,33 @@ _SPEC_KEYS = frozenset(
 _SIG_BYTES_LEN = 32
 _UNIX_PATH_MAX_BYTES = 104
 _MAX_URL_DECODE_ROUNDS = 4
+_MAX_INT64 = (1 << 63) - 1
+_MAX_TTL_SECONDS = 1 << 52
+_MAX_CONCURRENT_CONNS = 64
+_RECV_CHUNK_BYTES = 4096
+_UMASK_LOCK = threading.Lock()
+_FORBIDDEN_GIT_FLAGS = frozenset(
+    {
+        "--all",
+        "--mirror",
+        "--tags",
+        "--follow-tags",
+        "--prune",
+        "--delete",
+        "--repo",
+        "--receive-pack",
+        "--exec",
+        "--upload-pack",
+    }
+)
+_FORBIDDEN_GIT_FLAG_PREFIXES = (
+    "--delete=",
+    "--repo=",
+    "--receive-pack=",
+    "--exec=",
+    "--upload-pack=",
+)
+_FORCE_GIT_FLAG_PREFIXES = ("--force",)
 
 
 class OcapError(Exception):
@@ -96,11 +125,19 @@ def _default_clock_ms() -> int:
     return time.time_ns() // 1_000_000
 
 
-def _require_exact_int(value: Any, name: str, *, min_value: int | None = None) -> int:
+def _require_exact_int(
+    value: Any,
+    name: str,
+    *,
+    min_value: int | None = None,
+    max_value: int | None = _MAX_INT64,
+) -> int:
     if type(value) is not int:
         raise ValueError(f"{name} must be an exact int, got {type(value).__name__}")
     if min_value is not None and value < min_value:
         raise ValueError(f"{name} must be >= {min_value}, got {value}")
+    if max_value is not None and value > max_value:
+        raise ValueError(f"{name} must be <= {max_value}, got {value}")
     return value
 
 
@@ -108,6 +145,31 @@ def _require_bool(value: Any, name: str) -> bool:
     if type(value) is not bool:
         raise ValueError(f"{name} must be a bool, got {type(value).__name__}")
     return value
+
+
+def _has_surrogate(text: str) -> bool:
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError:
+        return True
+    return False
+
+
+def _reject_surrogates_in_obj(obj: Any, *, error_cls: type[Exception] = ValueError) -> None:
+    stack = [obj]
+    while stack:
+        current = stack.pop()
+        t = type(current)
+        if t is str:
+            if _has_surrogate(current):
+                raise error_cls("Lone Unicode surrogate rejected")
+        elif t is dict:
+            for k, v in current.items():
+                if type(k) is str and _has_surrogate(k):
+                    raise error_cls("Lone Unicode surrogate in key rejected")
+                stack.append(v)
+        elif t is list or t is tuple:
+            stack.extend(current)
 
 
 def _normalize_str_tuple(
@@ -122,6 +184,8 @@ def _normalize_str_tuple(
     for elem in value:
         if type(elem) is not str:
             raise ValueError(f"{name} elements must be strings")
+        if _has_surrogate(elem):
+            raise ValueError(f"{name} elements must not contain lone surrogates")
         if transform is not None:
             elem = transform(elem)
         items.append(elem)
@@ -139,6 +203,8 @@ def _normalize_argv_prefixes(value: Any) -> tuple[tuple[str, ...], ...]:
         for elem in prefix:
             if type(elem) is not str:
                 raise ValueError("argv prefix elements must be strings")
+            if _has_surrogate(elem):
+                raise ValueError("argv prefix elements must not contain lone surrogates")
             parts.append(elem)
         prefixes.append(tuple(parts))
     return tuple(prefixes)
@@ -170,6 +236,13 @@ def _reject_json_constant(token: str) -> Any:
     raise ValueError(f"Unsupported JSON constant: {token}")
 
 
+def _parse_finite_float(token: str) -> float:
+    val = float(token)
+    if not math.isfinite(val):
+        raise ValueError(f"Non-finite JSON float rejected: {token}")
+    return val
+
+
 def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     obj: dict[str, Any] = {}
     for key, val in pairs:
@@ -180,6 +253,7 @@ def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 def _canonical_json_bytes(obj: Any) -> bytes:
+    _reject_surrogates_in_obj(obj, error_cls=ValueError)
     return json.dumps(
         obj,
         sort_keys=True,
@@ -194,11 +268,17 @@ def _strict_json_loads(raw: bytes | str) -> Any:
         text = raw.decode("utf-8")
     else:
         text = raw
-    return json.loads(
-        text,
-        parse_constant=_reject_json_constant,
-        object_pairs_hook=_reject_duplicate_keys,
-    )
+    try:
+        parsed = json.loads(
+            text,
+            parse_float=_parse_finite_float,
+            parse_constant=_reject_json_constant,
+            object_pairs_hook=_reject_duplicate_keys,
+        )
+    except RecursionError as exc:
+        raise ValueError("JSON nesting too deep") from exc
+    _reject_surrogates_in_obj(parsed, error_cls=ValueError)
+    return parsed
 
 
 def _has_dotdot_segment(path_str: str) -> bool:
@@ -209,6 +289,8 @@ def _has_dotdot_segment(path_str: str) -> bool:
 def _validate_fs_path_syntax(path_str: str, *, error_code: str) -> str:
     if type(path_str) is not str or not path_str:
         raise OcapError(error_code, "Filesystem path must be a non-empty string")
+    if _has_surrogate(path_str):
+        raise OcapError(error_code, "Filesystem path contains lone surrogate")
     if "\x00" in path_str:
         raise OcapError(error_code, "Filesystem path contains NUL byte")
     if _has_dotdot_segment(path_str):
@@ -219,28 +301,57 @@ def _validate_fs_path_syntax(path_str: str, *, error_code: str) -> str:
 def _resolve_fs_real(path_str: str, *, error_code: str) -> Path:
     _validate_fs_path_syntax(path_str, error_code=error_code)
     try:
-        resolved = os.path.realpath(path_str)
+        resolved = os.path.realpath(path_str, strict=False)
     except (OSError, ValueError) as exc:
         raise OcapError(error_code, f"Cannot resolve path: {exc}") from exc
-    return Path(resolved)
+    resolved_path = Path(resolved)
+    # os.path.realpath(..., strict=False) stops at symlink loops without raising.
+    for anc in (resolved_path, *resolved_path.parents):
+        try:
+            if stat.S_ISLNK(os.lstat(anc).st_mode):
+                raise OcapError(error_code, f"Symlink loop detected in path: {path_str}")
+        except FileNotFoundError:
+            continue
+        except OSError as exc:
+            raise OcapError(error_code, f"Cannot inspect path: {exc}") from exc
+    return resolved_path
 
 
 def _is_within_root(candidate: Path, root: Path) -> bool:
     try:
-        return candidate.is_relative_to(root)
+        if candidate.is_relative_to(root):
+            return True
     except ValueError:
         return False
+    # Handle case-insensitive / normalization-insensitive filesystems (e.g. macOS APFS)
+    # without loosening containment on case-sensitive filesystems.
+    try:
+        root_stat = os.lstat(root)
+    except OSError:
+        return False
+    for anc in (candidate, *candidate.parents):
+        try:
+            anc_stat = os.lstat(anc)
+        except OSError:
+            continue
+        if os.path.samestat(anc_stat, root_stat):
+            return True
+    return False
 
 
 def _validate_domain_pattern(pattern: str, *, error_code: str) -> str:
     if type(pattern) is not str or not pattern:
         raise OcapError(error_code, "Domain pattern must be a non-empty string")
+    if not pattern.isascii():
+        raise OcapError(error_code, f"Non-ASCII domain pattern rejected: {pattern}")
     dom = pattern.lower()
     if dom.endswith("."):
         dom = dom[:-1]
     if not dom:
         raise OcapError(error_code, "Domain pattern is empty")
-    if any(ch.isspace() or ch in "/@:?#\\\x00" for ch in dom):
+    if any(
+        ord(ch) <= 0x20 or ord(ch) == 0x7F or ch in "/@:?#\\\x00" for ch in dom
+    ):
         raise OcapError(error_code, f"Invalid domain pattern: {pattern}")
     if dom.startswith("*."):
         suffix = dom[2:]
@@ -254,6 +365,8 @@ def _validate_domain_pattern(pattern: str, *, error_code: str) -> str:
 
 
 def _domain_matches(hostname: str, pattern: str) -> bool:
+    if type(hostname) is not str or not hostname or not hostname.isascii():
+        return False
     host = hostname.lower()
     if host.endswith("."):
         host = host[:-1]
@@ -279,21 +392,33 @@ def _domain_pattern_subset(child_pat: str, parent_pat: str) -> bool:
     return child == parent
 
 
+def _check_http_path_round(current: str, raw_path: str, *, error_code: str) -> None:
+    for ch in current:
+        if ch in ("\x00", "\\", "?", "#") or ord(ch) < 0x20 or ord(ch) == 0x7F:
+            raise OcapError(
+                error_code, f"Disallowed character in HTTP path: {raw_path}"
+            )
+    if current.startswith("//"):
+        raise OcapError(
+            error_code, f"Protocol-relative '//' rejected in HTTP path: {raw_path}"
+        )
+    for seg in current.split("/"):
+        base_seg = seg.split(";", 1)[0]
+        if base_seg in (".", ".."):
+            raise OcapError(error_code, f"Path traversal in HTTP path: {raw_path}")
+
+
 def _decode_and_check_http_path(raw_path: str, *, error_code: str) -> str:
     if type(raw_path) is not str or not raw_path:
         raise OcapError(error_code, "HTTP path must be a non-empty string")
+    if _has_surrogate(raw_path):
+        raise OcapError(error_code, "HTTP path contains lone surrogate")
     if not raw_path.startswith("/"):
         raise OcapError(error_code, f"HTTP path must start with '/': {raw_path}")
-    if any(ch in raw_path for ch in ("\x00", "\\", "?", "#")):
-        raise OcapError(error_code, f"Disallowed character in HTTP path: {raw_path}")
 
     current = raw_path
     for _ in range(_MAX_URL_DECODE_ROUNDS):
-        if "\x00" in current or "\\" in current:
-            raise OcapError(error_code, f"Disallowed encoded character in HTTP path: {raw_path}")
-        segments = current.split("/")
-        if ".." in segments or "." in segments:
-            raise OcapError(error_code, f"Path traversal in HTTP path: {raw_path}")
+        _check_http_path_round(current, raw_path, error_code=error_code)
         decoded = urllib.parse.unquote(current)
         if decoded == current:
             return raw_path
@@ -302,11 +427,7 @@ def _decode_and_check_http_path(raw_path: str, *, error_code: str) -> str:
     # Reject deeply nested percent-encoding evasion attempts.
     if urllib.parse.unquote(current) != current:
         raise OcapError(error_code, f"Excessive percent-encoding in HTTP path: {raw_path}")
-    if "\x00" in current or "\\" in current:
-        raise OcapError(error_code, f"Disallowed encoded character in HTTP path: {raw_path}")
-    segments = current.split("/")
-    if ".." in segments or "." in segments:
-        raise OcapError(error_code, f"Path traversal in HTTP path: {raw_path}")
+    _check_http_path_round(current, raw_path, error_code=error_code)
     return raw_path
 
 
@@ -321,14 +442,21 @@ def _http_prefix_allows(candidate: str, prefix: str) -> bool:
 def _is_force_flag(flag: str) -> bool:
     if flag in ("--force", "-f", "--force-with-lease", "--force-if-includes"):
         return True
-    if (
-        flag.startswith("--force=")
-        or flag.startswith("--force-with-lease=")
-        or flag.startswith("--force-if-includes=")
-    ):
+    if any(flag.startswith(pref) for pref in _FORCE_GIT_FLAG_PREFIXES):
         return True
     if flag.startswith("-") and not flag.startswith("--") and len(flag) > 1:
         if "f" in flag[1:]:
+            return True
+    return False
+
+
+def _is_forbidden_git_flag(flag: str) -> bool:
+    if flag in _FORBIDDEN_GIT_FLAGS:
+        return True
+    if any(flag.startswith(pref) for pref in _FORBIDDEN_GIT_FLAG_PREFIXES):
+        return True
+    if flag.startswith("-") and not flag.startswith("--") and len(flag) > 1:
+        if "d" in flag[1:]:
             return True
     return False
 
@@ -338,6 +466,49 @@ def _strip_refs_heads(ref: str) -> str:
     if ref.startswith(prefix):
         return ref[len(prefix) :]
     return ref
+
+
+def _validate_git_ref_name(name: Any, label: str, *, error_code: str) -> str:
+    if type(name) is not str or not name:
+        raise OcapError(error_code, f"{label} must be a non-empty string")
+    if _has_surrogate(name):
+        raise OcapError(error_code, f"{label} contains lone surrogate")
+    if name.startswith("-") or "*" in name or any(ord(ch) <= 0x20 or ord(ch) == 0x7F for ch in name):
+        raise OcapError(error_code, f"Invalid {label}: {name!r}")
+    return name
+
+
+def _validate_git_refspec(rs: str, spec: CapabilitySpec) -> None:
+    if type(rs) is not str or not rs:
+        raise OcapError("SCOPE_VIOLATION", "git.push refspec must be a string")
+    if _has_surrogate(rs) or any(ord(ch) <= 0x20 or ord(ch) == 0x7F for ch in rs):
+        raise OcapError("SCOPE_VIOLATION", f"Invalid git.push refspec: {rs!r}")
+    if rs.startswith("+"):
+        if spec.forbid_force:
+            raise OcapError("SCOPE_VIOLATION", f"Force refspec forbidden: {rs}")
+        clean_rs = rs[1:]
+    else:
+        clean_rs = rs
+    if clean_rs.startswith("+") or not clean_rs:
+        raise OcapError("SCOPE_VIOLATION", f"Malformed git.push refspec: {rs}")
+    if clean_rs.count(":") > 1:
+        raise OcapError("SCOPE_VIOLATION", f"Malformed git.push refspec: {rs}")
+    if ":" in clean_rs:
+        src, dst = clean_rs.split(":", 1)
+        if not src:
+            raise OcapError(
+                "SCOPE_VIOLATION", f"Branch deletion refspec forbidden: {rs}"
+            )
+    else:
+        dst = clean_rs
+    if not dst or "*" in dst:
+        raise OcapError("SCOPE_VIOLATION", f"Invalid refspec destination: {rs}")
+    dst_branch = _strip_refs_heads(dst)
+    if dst_branch not in spec.allowed_branches:
+        raise OcapError(
+            "SCOPE_VIOLATION",
+            f"Refspec destination branch not allowed: {dst_branch!r}",
+        )
 
 
 @dataclass(frozen=True)
@@ -421,7 +592,12 @@ class CapabilitySpec:
         object.__setattr__(
             self,
             "ttl_seconds",
-            _require_exact_int(self.ttl_seconds, "ttl_seconds", min_value=1),
+            _require_exact_int(
+                self.ttl_seconds,
+                "ttl_seconds",
+                min_value=1,
+                max_value=_MAX_TTL_SECONDS,
+            ),
         )
         if self.max_cost_microusd is not None:
             object.__setattr__(
@@ -520,11 +696,17 @@ class _TokenRecord:
     remaining_uses: int
     remaining_budget_microusd: int | None
     children: list[str]
+    resolved_roots: tuple[Path, ...] = ()
     revoked: bool = False
     revoked_at_ms: int | None = None
 
 
-def _check_attenuation_scope(parent: CapabilitySpec, child: CapabilitySpec) -> None:
+def _check_attenuation_scope(
+    parent: CapabilitySpec,
+    child: CapabilitySpec,
+    *,
+    parent_resolved_roots: tuple[Path, ...] | None = None,
+) -> tuple[Path, ...]:
     if child.effect != parent.effect:
         raise OcapError(
             "ATTENUATION_VIOLATION",
@@ -534,10 +716,15 @@ def _check_attenuation_scope(parent: CapabilitySpec, child: CapabilitySpec) -> N
     effect = parent.effect
 
     if effect == "fs.write":
-        parent_roots = [
-            _resolve_fs_real(r, error_code="ATTENUATION_VIOLATION")
-            for r in parent.allowed_roots
-        ]
+        parent_roots = (
+            list(parent_resolved_roots)
+            if parent_resolved_roots is not None
+            else [
+                _resolve_fs_real(r, error_code="ATTENUATION_VIOLATION")
+                for r in parent.allowed_roots
+            ]
+        )
+        child_resolved: list[Path] = []
         for raw_child_root in child.allowed_roots:
             if not parent_roots:
                 raise OcapError(
@@ -552,18 +739,25 @@ def _check_attenuation_scope(parent: CapabilitySpec, child: CapabilitySpec) -> N
                     "ATTENUATION_VIOLATION",
                     f"Child root escapes parent allowed_roots: {raw_child_root}",
                 )
-        return
+            child_resolved.append(child_root)
+        return tuple(child_resolved)
 
     if effect == "git.push":
         parent_remotes = set(parent.allowed_remotes)
         parent_branches = set(parent.allowed_branches)
         for remote in child.allowed_remotes:
+            _validate_git_ref_name(
+                remote, "Remote", error_code="ATTENUATION_VIOLATION"
+            )
             if remote not in parent_remotes:
                 raise OcapError(
                     "ATTENUATION_VIOLATION",
                     f"Remote not permitted by parent: {remote}",
                 )
         for branch in child.allowed_branches:
+            _validate_git_ref_name(
+                branch, "Branch", error_code="ATTENUATION_VIOLATION"
+            )
             if branch not in parent_branches:
                 raise OcapError(
                     "ATTENUATION_VIOLATION",
@@ -574,7 +768,7 @@ def _check_attenuation_scope(parent: CapabilitySpec, child: CapabilitySpec) -> N
                 "ATTENUATION_VIOLATION",
                 "Cannot clear forbid_force when parent requires forbid_force=True",
             )
-        return
+        return ()
 
     if effect == "http.request":
         for child_dom in child.allowed_domains:
@@ -607,7 +801,7 @@ def _check_attenuation_scope(parent: CapabilitySpec, child: CapabilitySpec) -> N
                     "ATTENUATION_VIOLATION",
                     f"HTTP path prefix not permitted by parent: {raw_cp}",
                 )
-        return
+        return ()
 
     if effect == "shell.exec":
         for cpref in child.allowed_argv_prefixes:
@@ -626,7 +820,7 @@ def _check_attenuation_scope(parent: CapabilitySpec, child: CapabilitySpec) -> N
                     "ATTENUATION_VIOLATION",
                     f"argv prefix widens parent scope: {list(cpref)}",
                 )
-        return
+        return ()
 
     if effect == "msg.send":
         parent_recipients = set(parent.allowed_recipients)
@@ -636,12 +830,17 @@ def _check_attenuation_scope(parent: CapabilitySpec, child: CapabilitySpec) -> N
                     "ATTENUATION_VIOLATION",
                     f"Recipient not permitted by parent: {recipient}",
                 )
-        return
+        return ()
 
     raise OcapError("ATTENUATION_VIOLATION", f"Unsupported effect: {effect}")
 
 
-def _validate_request_scope(spec: CapabilitySpec, request: Any) -> None:
+def _validate_request_scope(
+    spec: CapabilitySpec,
+    request: Any,
+    *,
+    resolved_roots: tuple[Path, ...] | None = None,
+) -> None:
     if type(request) is not dict:
         raise OcapError("SCOPE_VIOLATION", "Request must be a dict")
 
@@ -652,11 +851,15 @@ def _validate_request_scope(spec: CapabilitySpec, request: Any) -> None:
             raise OcapError("SCOPE_VIOLATION", "fs.write has empty allowed_roots")
         raw_path = request.get("path")
         target = _resolve_fs_real(raw_path, error_code="SCOPE_VIOLATION")
-        roots = [
-            _resolve_fs_real(r, error_code="SCOPE_VIOLATION")
-            for r in spec.allowed_roots
-        ]
-        if not any(_is_within_root(target, root) for root in roots):
+        roots = (
+            list(resolved_roots)
+            if resolved_roots is not None
+            else [
+                _resolve_fs_real(r, error_code="SCOPE_VIOLATION")
+                for r in spec.allowed_roots
+            ]
+        )
+        if not roots or not any(_is_within_root(target, root) for root in roots):
             raise OcapError(
                 "SCOPE_VIOLATION",
                 f"Write path outside allowed_roots: {raw_path}",
@@ -664,34 +867,65 @@ def _validate_request_scope(spec: CapabilitySpec, request: Any) -> None:
         return
 
     if effect == "git.push":
-        remote = request.get("remote")
-        branch = request.get("branch")
-        if type(remote) is not str or not remote or remote not in spec.allowed_remotes:
+        remote = _validate_git_ref_name(
+            request.get("remote"), "Remote", error_code="SCOPE_VIOLATION"
+        )
+        if remote not in spec.allowed_remotes:
             raise OcapError("SCOPE_VIOLATION", f"Remote not allowed: {remote!r}")
-        if type(branch) is not str or not branch or branch not in spec.allowed_branches:
+        raw_branch = request.get("branch")
+        if type(raw_branch) is str and raw_branch.startswith("+") and spec.forbid_force:
+            raise OcapError("SCOPE_VIOLATION", "Force refspec prefix '+' forbidden")
+        branch = _validate_git_ref_name(
+            raw_branch, "Branch", error_code="SCOPE_VIOLATION"
+        )
+        if branch not in spec.allowed_branches:
             raise OcapError("SCOPE_VIOLATION", f"Branch not allowed: {branch!r}")
         if spec.forbid_force:
-            if branch.startswith("+"):
-                raise OcapError("SCOPE_VIOLATION", "Force refspec prefix '+' forbidden")
             if "force" in request and bool(request["force"]):
                 raise OcapError("SCOPE_VIOLATION", "Force push forbidden")
-            for key in ("flags", "args"):
-                if key in request:
-                    vals = request[key]
-                    if not isinstance(vals, (list, tuple)):
+        for key in ("flags", "args"):
+            if key in request:
+                vals = request[key]
+                if not isinstance(vals, (list, tuple)):
+                    raise OcapError(
+                        "SCOPE_VIOLATION", f"git.push {key} must be a list"
+                    )
+                after_double_dash = False
+                for flag in vals:
+                    if type(flag) is not str or not flag:
                         raise OcapError(
-                            "SCOPE_VIOLATION", f"git.push {key} must be a list"
+                            "SCOPE_VIOLATION",
+                            f"git.push {key} elements must be non-empty strings",
                         )
-                    for flag in vals:
-                        if type(flag) is not str:
-                            raise OcapError(
-                                "SCOPE_VIOLATION",
-                                f"git.push {key} elements must be strings",
-                            )
-                        if _is_force_flag(flag):
+                    if _has_surrogate(flag) or "\x00" in flag:
+                        raise OcapError(
+                            "SCOPE_VIOLATION",
+                            f"Invalid character in git.push {key}: {flag!r}",
+                        )
+                    if flag == "--":
+                        after_double_dash = True
+                        continue
+                    if not after_double_dash and flag.startswith("-"):
+                        if spec.forbid_force and _is_force_flag(flag):
                             raise OcapError(
                                 "SCOPE_VIOLATION", f"Force flag forbidden: {flag}"
                             )
+                        if _is_forbidden_git_flag(flag):
+                            raise OcapError(
+                                "SCOPE_VIOLATION", f"Forbidden git.push flag: {flag}"
+                            )
+                        continue
+                    if flag.startswith("+") or ":" in flag:
+                        _validate_git_refspec(flag, spec)
+                        continue
+                    if (
+                        flag not in spec.allowed_remotes
+                        and _strip_refs_heads(flag) not in spec.allowed_branches
+                    ):
+                        raise OcapError(
+                            "SCOPE_VIOLATION",
+                            f"git.push {key} argument not allowed: {flag!r}",
+                        )
         refspecs: list[str] = []
         if "refspec" in request:
             rs = request["refspec"]
@@ -710,18 +944,7 @@ def _validate_request_scope(spec: CapabilitySpec, request: Any) -> None:
                     )
                 refspecs.append(rs)
         for rs in refspecs:
-            if spec.forbid_force and rs.startswith("+"):
-                raise OcapError(
-                    "SCOPE_VIOLATION", f"Force refspec forbidden: {rs}"
-                )
-            clean_rs = rs[1:] if rs.startswith("+") else rs
-            dst = clean_rs.split(":", 1)[1] if ":" in clean_rs else clean_rs
-            dst_branch = _strip_refs_heads(dst)
-            if dst_branch not in spec.allowed_branches:
-                raise OcapError(
-                    "SCOPE_VIOLATION",
-                    f"Refspec destination branch not allowed: {dst_branch!r}",
-                )
+            _validate_git_refspec(rs, spec)
         return
 
     if effect == "http.request":
@@ -735,7 +958,7 @@ def _validate_request_scope(spec: CapabilitySpec, request: Any) -> None:
         method = request.get("method")
         if type(url) is not str or not url:
             raise OcapError("SCOPE_VIOLATION", "HTTP url must be a non-empty string")
-        if any(ord(ch) <= 0x20 or ord(ch) == 0x7F for ch in url):
+        if _has_surrogate(url) or any(ord(ch) <= 0x20 or ord(ch) == 0x7F for ch in url):
             raise OcapError("SCOPE_VIOLATION", "HTTP url contains whitespace or control chars")
         if type(method) is not str or not method:
             raise OcapError("SCOPE_VIOLATION", "HTTP method must be a non-empty string")
@@ -745,12 +968,15 @@ def _validate_request_scope(spec: CapabilitySpec, request: Any) -> None:
 
         try:
             parts = urllib.parse.urlsplit(url)
+            _ = parts.port
         except ValueError as exc:
             raise OcapError("SCOPE_VIOLATION", f"Invalid URL: {exc}") from exc
 
         scheme = parts.scheme.lower()
         if scheme not in ("http", "https"):
             raise OcapError("SCOPE_VIOLATION", f"URL scheme not allowed: {scheme!r}")
+        if not parts.netloc.isascii():
+            raise OcapError("SCOPE_VIOLATION", "Non-ASCII URL authority rejected")
         if (
             parts.username is not None
             or parts.password is not None
@@ -760,8 +986,8 @@ def _validate_request_scope(spec: CapabilitySpec, request: Any) -> None:
         if "\\" in parts.netloc:
             raise OcapError("SCOPE_VIOLATION", "Backslash in URL authority rejected")
         hostname = parts.hostname
-        if not hostname:
-            raise OcapError("SCOPE_VIOLATION", "URL missing hostname")
+        if not hostname or not hostname.isascii():
+            raise OcapError("SCOPE_VIOLATION", "URL missing or non-ASCII hostname")
         if not any(_domain_matches(hostname, pat) for pat in spec.allowed_domains):
             raise OcapError("SCOPE_VIOLATION", f"Domain not allowed: {hostname}")
 
@@ -788,11 +1014,13 @@ def _validate_request_scope(spec: CapabilitySpec, request: Any) -> None:
                 "SCOPE_VIOLATION", "shell.exec argv must be a non-empty list of strings"
             )
         for elem in argv:
-            if type(elem) is not str or "\x00" in elem:
+            if type(elem) is not str or "\x00" in elem or _has_surrogate(elem):
                 raise OcapError(
                     "SCOPE_VIOLATION",
-                    "shell.exec argv elements must be strings without NUL bytes",
+                    "shell.exec argv elements must be valid strings without NUL bytes",
                 )
+        if not argv[0]:
+            raise OcapError("SCOPE_VIOLATION", "shell.exec argv[0] must be non-empty")
         argv_tuple = tuple(argv)
         if not any(
             len(pref) > 0
@@ -813,6 +1041,8 @@ def _validate_request_scope(spec: CapabilitySpec, request: Any) -> None:
         if (
             type(recipient) is not str
             or not recipient
+            or "\x00" in recipient
+            or _has_surrogate(recipient)
             or recipient not in spec.allowed_recipients
         ):
             raise OcapError(
@@ -917,6 +1147,13 @@ class CapBroker:
             raise OcapError("INVALID_SIGNATURE", "Invalid parent_id")
         if type(issued_at_ms) is not int or type(expires_at_ms) is not int:
             raise OcapError("INVALID_SIGNATURE", "Invalid token timestamps")
+        if (
+            issued_at_ms < 0
+            or issued_at_ms > _MAX_INT64
+            or expires_at_ms < 0
+            or expires_at_ms > _MAX_INT64
+        ):
+            raise OcapError("INVALID_SIGNATURE", "Token timestamps out of range")
         if expires_at_ms < issued_at_ms:
             raise OcapError("INVALID_SIGNATURE", "Token expires_at_ms precedes issued_at_ms")
 
@@ -944,9 +1181,17 @@ class CapBroker:
     def mint(self, spec: CapabilitySpec) -> CapToken:
         if not isinstance(spec, CapabilitySpec):
             raise OcapError("MALFORMED_TOKEN", "spec must be a CapabilitySpec")
+        resolved_roots: tuple[Path, ...] = ()
+        if spec.effect == "fs.write" and spec.allowed_roots:
+            resolved_roots = tuple(
+                _resolve_fs_real(r, error_code="SCOPE_VIOLATION")
+                for r in spec.allowed_roots
+            )
         with self._lock:
             now_ms = self._now_ms()
             expires_at_ms = now_ms + spec.ttl_seconds * 1000
+            if expires_at_ms > _MAX_INT64:
+                raise OcapError("MALFORMED_TOKEN", "Token expiration timestamp overflows int64")
             token_id = uuid.uuid4().hex
             token_str = self._sign_token(
                 token_id=token_id,
@@ -964,6 +1209,7 @@ class CapBroker:
                 remaining_uses=spec.max_uses,
                 remaining_budget_microusd=spec.max_cost_microusd,
                 children=[],
+                resolved_roots=resolved_roots,
             )
             self._audit_locked(
                 {
@@ -1012,7 +1258,17 @@ class CapBroker:
                 if effective_uses < 1:
                     raise OcapError("EXHAUSTED", "Parent token has no remaining uses")
 
-                _check_attenuation_scope(parent_rec.spec, narrower_spec)
+                child_resolved_roots = _check_attenuation_scope(
+                    parent_rec.spec,
+                    narrower_spec,
+                    parent_resolved_roots=parent_rec.resolved_roots,
+                )
+                for anc in chain[1:]:
+                    _check_attenuation_scope(
+                        anc.spec,
+                        narrower_spec,
+                        parent_resolved_roots=anc.resolved_roots,
+                    )
 
                 if narrower_spec.max_uses > effective_uses:
                     raise OcapError(
@@ -1022,7 +1278,7 @@ class CapBroker:
 
                 effective_expires = min(rec.expires_at_ms for rec in chain)
                 child_expires_at_ms = now_ms + narrower_spec.ttl_seconds * 1000
-                if child_expires_at_ms > effective_expires:
+                if child_expires_at_ms > _MAX_INT64 or child_expires_at_ms > effective_expires:
                     raise OcapError(
                         "ATTENUATION_VIOLATION",
                         "Cannot extend TTL beyond parent expiration",
@@ -1072,6 +1328,7 @@ class CapBroker:
                     remaining_uses=narrower_spec.max_uses,
                     remaining_budget_microusd=narrower_spec.max_cost_microusd,
                     children=[],
+                    resolved_roots=child_resolved_roots,
                 )
                 parent_rec.children.append(child_id)
                 self._audit_locked(
@@ -1123,10 +1380,10 @@ class CapBroker:
         with self._lock:
             now_ms = self._now_ms()
             try:
-                if type(cost_microusd) is not int or cost_microusd < 0:
+                if type(cost_microusd) is not int or cost_microusd < 0 or cost_microusd > _MAX_INT64:
                     raise OcapError(
                         "BUDGET_EXCEEDED",
-                        "cost_microusd must be a non-negative exact int",
+                        "cost_microusd must be a non-negative exact int within int64 range",
                     )
                 if type(human_confirmed) is not bool:
                     raise OcapError(
@@ -1154,8 +1411,18 @@ class CapBroker:
                         "Human confirmation required to invoke this capability",
                     )
 
-                _validate_request_scope(leaf.spec, request)
-                request_copy = copy.deepcopy(request)
+                for rec in chain:
+                    _validate_request_scope(
+                        rec.spec,
+                        request,
+                        resolved_roots=rec.resolved_roots,
+                    )
+                try:
+                    request_copy = copy.deepcopy(request)
+                except RecursionError as exc:
+                    raise OcapError(
+                        "SCOPE_VIOLATION", "Request nesting too deep"
+                    ) from exc
 
                 if any(rec.remaining_uses < 1 for rec in chain):
                     raise OcapError("EXHAUSTED", "Capability uses exhausted")
@@ -1253,11 +1520,11 @@ class CapBroker:
             if token_id not in self._records:
                 return []
             now_ms = self._now_ms()
-            queue = [token_id]
+            queue = collections.deque([token_id])
             visited: set[str] = set()
             revoked_ids: list[str] = []
             while queue:
-                current = queue.pop(0)
+                current = queue.popleft()
                 if current in visited:
                     continue
                 visited.add(current)
@@ -1334,25 +1601,64 @@ class CapBroker:
             return copy.deepcopy(self._audit)
 
 
-def _recv_line(conn: socket.socket, max_line_bytes: int) -> bytes | None:
-    """Read a single newline-terminated line with a strict upper bound."""
-    buf = bytearray()
+def _recv_line(
+    conn: socket.socket,
+    max_line_bytes: int,
+    *,
+    pending: bytearray | None = None,
+    timeout_seconds: int = _DEFAULT_CLIENT_TIMEOUT_SECONDS,
+) -> bytes | None:
+    """Read a single newline-terminated line with strict size and wall-clock bounds."""
+    buf = pending if pending is not None else bytearray()
+    deadline = time.monotonic() + timeout_seconds
     while True:
-        chunk = conn.recv(1)
+        nl = buf.find(b"\n")
+        if nl != -1:
+            if nl > max_line_bytes:
+                del buf[: nl + 1]
+                raise OcapError(
+                    "MALFORMED_TOKEN", "Request line exceeds maximum allowed size"
+                )
+            line = bytes(buf[:nl])
+            del buf[: nl + 1]
+            return line
+        if len(buf) > max_line_bytes:
+            buf.clear()
+            raise OcapError(
+                "MALFORMED_TOKEN", "Request line exceeds maximum allowed size"
+            )
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise socket.timeout("Timed out reading line")
+        conn.settimeout(remaining)
+        to_read = min(_RECV_CHUNK_BYTES, max_line_bytes + 1 - len(buf))
+        chunk = conn.recv(to_read)
         if not chunk:
             if not buf:
                 return None
-            return bytes(buf)
-        if chunk == b"\n":
-            return bytes(buf)
+            line = bytes(buf)
+            buf.clear()
+            return line
         buf.extend(chunk)
-        if len(buf) > max_line_bytes:
-            raise OcapError("MALFORMED_TOKEN", "Request line exceeds maximum allowed size")
 
 
 def _send_json_line(conn: socket.socket, payload: dict[str, Any]) -> None:
     data = _canonical_json_bytes(payload) + b"\n"
     conn.sendall(data)
+
+
+def _unlink_if_socket(path: Path) -> None:
+    try:
+        mode = os.lstat(path).st_mode
+    except FileNotFoundError:
+        return
+    if stat.S_ISSOCK(mode):
+        path.unlink()
+    else:
+        raise OcapError(
+            "SCOPE_VIOLATION",
+            f"Socket path exists and is not a socket: {path}",
+        )
 
 
 class CapServer:
@@ -1385,6 +1691,8 @@ class CapServer:
         self._accept_thread: threading.Thread | None = None
         self._worker_lock = threading.Lock()
         self._workers: list[threading.Thread] = []
+        self._active_conns: set[socket.socket] = set()
+        self._conn_slots = threading.BoundedSemaphore(_MAX_CONCURRENT_CONNS)
 
     @property
     def socket_path(self) -> Path:
@@ -1399,28 +1707,27 @@ class CapServer:
                 "MALFORMED_TOKEN",
                 f"Unix socket path too long ({len(raw_path)} bytes >= {_UNIX_PATH_MAX_BYTES})",
             )
-        if self._socket_path.exists():
-            mode = os.lstat(self._socket_path).st_mode
-            if stat.S_ISSOCK(mode):
-                self._socket_path.unlink()
-            else:
-                raise OcapError(
-                    "SCOPE_VIOLATION",
-                    f"Socket path exists and is not a socket: {self._socket_path}",
-                )
+        _unlink_if_socket(self._socket_path)
 
         srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        created = False
         try:
-            srv.bind(str(self._socket_path))
+            with _UMASK_LOCK:
+                old_umask = os.umask(0o177)
+                try:
+                    srv.bind(str(self._socket_path))
+                    created = True
+                finally:
+                    os.umask(old_umask)
             os.chmod(self._socket_path, 0o600)
             srv.listen(32)
             srv.settimeout(1)
         except Exception:
             srv.close()
-            if self._socket_path.exists():
+            if created:
                 try:
-                    self._socket_path.unlink()
-                except OSError:
+                    _unlink_if_socket(self._socket_path)
+                except (OSError, OcapError):
                     pass
             raise
 
@@ -1440,20 +1747,31 @@ class CapServer:
                 srv.close()
             except OSError:
                 pass
+        with self._worker_lock:
+            conns = list(self._active_conns)
+            workers = list(self._workers)
+            self._workers.clear()
+        for conn in conns:
+            try:
+                conn.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+            try:
+                conn.close()
+            except OSError:
+                pass
         if self._accept_thread is not None:
             self._accept_thread.join(timeout=5)
             self._accept_thread = None
-        with self._worker_lock:
-            workers = list(self._workers)
-            self._workers.clear()
+        join_deadline = time.monotonic() + 5
         for t in workers:
-            t.join(timeout=5)
+            rem = join_deadline - time.monotonic()
+            if rem <= 0:
+                break
+            t.join(timeout=rem)
         try:
-            if self._socket_path.exists():
-                mode = os.lstat(self._socket_path).st_mode
-                if stat.S_ISSOCK(mode):
-                    self._socket_path.unlink()
-        except OSError:
+            _unlink_if_socket(self._socket_path)
+        except (OSError, OcapError):
             pass
 
     def __enter__(self) -> CapServer:
@@ -1474,20 +1792,57 @@ class CapServer:
                 continue
             except OSError:
                 break
+            if not self._conn_slots.acquire(blocking=False):
+                try:
+                    conn.settimeout(1)
+                    _send_json_line(
+                        conn,
+                        {
+                            "ok": False,
+                            "error": {
+                                "code": "SCOPE_VIOLATION",
+                                "message": "Broker connection limit reached",
+                            },
+                        },
+                    )
+                except OSError:
+                    pass
+                finally:
+                    try:
+                        conn.close()
+                    except OSError:
+                        pass
+                continue
             worker = threading.Thread(
                 target=self._handle_conn, args=(conn,), daemon=True
             )
             with self._worker_lock:
                 self._workers = [t for t in self._workers if t.is_alive()]
                 self._workers.append(worker)
-            worker.start()
+                self._active_conns.add(conn)
+            try:
+                worker.start()
+            except RuntimeError:
+                with self._worker_lock:
+                    self._active_conns.discard(conn)
+                self._conn_slots.release()
+                try:
+                    conn.close()
+                except OSError:
+                    pass
 
     def _handle_conn(self, conn: socket.socket) -> None:
         conn.settimeout(_DEFAULT_CLIENT_TIMEOUT_SECONDS)
+        pending = bytearray()
         try:
             while not self._stop_event.is_set():
                 try:
-                    raw = _recv_line(conn, self._max_line_bytes)
+                    raw = _recv_line(
+                        conn,
+                        self._max_line_bytes,
+                        pending=pending,
+                        timeout_seconds=_DEFAULT_CLIENT_TIMEOUT_SECONDS,
+                    )
                 except OcapError as exc:
                     _send_json_line(
                         conn,
@@ -1496,18 +1851,26 @@ class CapServer:
                             "error": {"code": exc.code, "message": exc.message},
                         },
                     )
+                    try:
+                        conn.shutdown(socket.SHUT_WR)
+                    except OSError:
+                        pass
                     break
                 if raw is None:
                     break
+                conn.settimeout(_DEFAULT_CLIENT_TIMEOUT_SECONDS)
                 response = self._dispatch_raw(raw)
                 _send_json_line(conn, response)
         except OSError:
             pass
         finally:
+            with self._worker_lock:
+                self._active_conns.discard(conn)
             try:
                 conn.close()
             except OSError:
                 pass
+            self._conn_slots.release()
 
     def _dispatch_raw(self, raw: bytes) -> dict[str, Any]:
         try:
@@ -1605,7 +1968,11 @@ class CapClient:
         try:
             sock.connect(str(self._socket_path))
             _send_json_line(sock, payload)
-            raw = _recv_line(sock, self._max_line_bytes)
+            raw = _recv_line(
+                sock,
+                self._max_line_bytes,
+                timeout_seconds=self._timeout_seconds,
+            )
         finally:
             try:
                 sock.close()
@@ -1665,14 +2032,33 @@ class CapClient:
                 "spec": spec_dict,
             }
         )
-        tok = resp["token"]
+        tok = resp.get("token")
+        if type(tok) is not dict:
+            raise OcapError("MALFORMED_TOKEN", "Broker attenuate response missing token")
+        try:
+            token_str = tok["token"]
+            token_id = tok["token_id"]
+            parent_id = tok["parent_id"]
+            spec_raw = tok["spec"]
+            issued_at_ms = tok["issued_at_ms"]
+            expires_at_ms = tok["expires_at_ms"]
+        except KeyError as exc:
+            raise OcapError("MALFORMED_TOKEN", f"Broker token missing field: {exc}") from exc
+        if (
+            type(token_str) is not str
+            or type(token_id) is not str
+            or (parent_id is not None and type(parent_id) is not str)
+            or type(issued_at_ms) is not int
+            or type(expires_at_ms) is not int
+        ):
+            raise OcapError("MALFORMED_TOKEN", "Broker token field type mismatch")
         return CapToken(
-            token=tok["token"],
-            token_id=tok["token_id"],
-            parent_id=tok["parent_id"],
-            spec=CapabilitySpec.from_dict(tok["spec"]),
-            issued_at_ms=tok["issued_at_ms"],
-            expires_at_ms=tok["expires_at_ms"],
+            token=token_str,
+            token_id=token_id,
+            parent_id=parent_id,
+            spec=CapabilitySpec.from_dict(spec_raw),
+            issued_at_ms=issued_at_ms,
+            expires_at_ms=expires_at_ms,
         )
 
     def revoke(self, token_id: str) -> list[str]:

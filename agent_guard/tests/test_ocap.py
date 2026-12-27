@@ -901,6 +901,309 @@ class TestC5OverlapAndUnixSocket(unittest.TestCase):
                 self.assertNotIn(secret_hex, haystack)
 
 
+class TestSecurityAuditRegressions(unittest.TestCase):
+    def test_canonical_json_rejects_dup_keys_surrogates_overflow_and_depth(self) -> None:
+        clock = _ManualClock()
+        broker = CapBroker(clock_ms=clock)
+        tok = broker.mint(
+            CapabilitySpec(effect="msg.send", allowed_recipients=("alice",), max_uses=2)
+        )
+
+        # Duplicate keys in socket request JSON rejected.
+        with tempfile.TemporaryDirectory(prefix="ag_") as tmp:
+            sock_path = Path(tmp) / "dup.sock"
+            with CapServer(broker, sock_path):
+                bad_lines = [
+                    b'{"op":"remaining","op":"revoke","token_id":"' + tok.token_id.encode("ascii") + b'"}\n',
+                    b'{"op":"invoke","token":"' + tok.token.encode("ascii") + b'","request":{"recipient":"alice","x":NaN}}\n',
+                    b'{"op":"invoke","token":"' + tok.token.encode("ascii") + b'","request":{"recipient":"alice","x":Infinity}}\n',
+                    b'{"op":"invoke","token":"' + tok.token.encode("ascii") + b'","request":{"recipient":"alice","x":1e500}}\n',
+                    b'{"op":"invoke","token":"' + tok.token.encode("ascii") + b'","request":{"recipient":"\\ud800"}}\n',
+                    (b"[" * 2000) + (b"]" * 2000) + b"\n",
+                ]
+                for payload in bad_lines:
+                    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                    s.settimeout(5)
+                    try:
+                        s.connect(str(sock_path))
+                        s.sendall(payload)
+                        resp = json.loads(s.recv(4096).decode("utf-8"))
+                        self.assertFalse(resp["ok"], msg=f"payload={payload[:60]!r}")
+                        self.assertEqual(resp["error"]["code"], "MALFORMED_TOKEN")
+                    finally:
+                        s.close()
+
+        # Lone surrogates and int64 overflow rejected in CapabilitySpec / invoke.
+        with self.assertRaises(ValueError):
+            CapabilitySpec(effect="msg.send", allowed_recipients=("\ud800",))
+        with self.assertRaises(ValueError):
+            CapabilitySpec(effect="msg.send", allowed_recipients=("alice",), ttl_seconds=1 << 60)
+        with self.assertRaises(ValueError):
+            CapabilitySpec(effect="msg.send", allowed_recipients=("alice",), max_uses=1 << 63)
+        with self.assertRaises(OcapError) as cost_ctx:
+            broker.invoke(tok, {"recipient": "alice"}, cost_microusd=1 << 63)
+        self.assertEqual(cost_ctx.exception.code, "BUDGET_EXCEEDED")
+
+        # Duplicate keys inside token payload rejected even if signed with broker secret.
+        import hashlib
+        import hmac
+
+        dup_raw = b'{"expires_at_ms":1,"issued_at_ms":1,"parent_id":null,"spec":{"effect":"msg.send"},"token_id":"a","token_id":"b","v":1}'
+        dup_b64 = base64.urlsafe_b64encode(dup_raw).rstrip(b"=").decode("ascii")
+        sig = hmac.new(broker._secret, dup_b64.encode("ascii"), hashlib.sha256).digest()
+        sig_b64 = base64.urlsafe_b64encode(sig).rstrip(b"=").decode("ascii")
+        with self.assertRaises(OcapError) as dup_ctx:
+            broker.invoke(f"{dup_b64}.{sig_b64}", {"recipient": "alice"})
+        self.assertEqual(dup_ctx.exception.code, "MALFORMED_TOKEN")
+
+    def test_fs_write_symlink_retarget_root_swap_loop_and_case(self) -> None:
+        broker = CapBroker()
+        with tempfile.TemporaryDirectory(prefix="ag_") as tmp:
+            base = Path(tmp)
+            root = base / "work"
+            sub = root / "sub"
+            outside = base / "outside"
+            sub.mkdir(parents=True)
+            outside.mkdir()
+            link = root / "link"
+            link.symlink_to(sub)
+
+            parent = broker.mint(
+                CapabilitySpec(effect="fs.write", allowed_roots=(str(root),), max_uses=5)
+            )
+            child = broker.attenuate(
+                parent,
+                CapabilitySpec(effect="fs.write", allowed_roots=(str(link),), max_uses=3),
+            )
+            # Retarget symlink outside parent root AFTER attenuation.
+            link.unlink()
+            link.symlink_to(outside)
+            with self.assertRaises(OcapError) as ctx:
+                broker.invoke(child, {"path": str(link / "pwned.txt")})
+            self.assertEqual(ctx.exception.code, "SCOPE_VIOLATION")
+
+            # Replace minted root dir itself with symlink to outside.
+            real_dir = base / "target_dir"
+            moved_dir = base / "moved_dir"
+            real_dir.mkdir()
+            root_tok = broker.mint(
+                CapabilitySpec(effect="fs.write", allowed_roots=(str(real_dir),), max_uses=2)
+            )
+            real_dir.rename(moved_dir)
+            real_dir.symlink_to(outside)
+            with self.assertRaises(OcapError) as ctx2:
+                broker.invoke(root_tok, {"path": str(real_dir / "escape.txt")})
+            self.assertEqual(ctx2.exception.code, "SCOPE_VIOLATION")
+
+            # Symlink loop rejected.
+            loop_a = root / "loop_a"
+            loop_b = root / "loop_b"
+            loop_a.symlink_to(loop_b)
+            loop_b.symlink_to(loop_a)
+            with self.assertRaises(OcapError) as loop_ctx:
+                broker.invoke(parent, {"path": str(loop_a / "x.txt")})
+            self.assertEqual(loop_ctx.exception.code, "SCOPE_VIOLATION")
+
+            # Case-insensitive FS (e.g. macOS APFS) preserves exact directory identity.
+            upper_root = base / "WORK"
+            if upper_root.exists() and os.path.samefile(root, upper_root):
+                self.assertTrue(
+                    broker.invoke(parent, {"path": str(upper_root / "new_file.txt")})["ok"]
+                )
+            with self.assertRaises(OcapError) as out_ctx:
+                broker.invoke(parent, {"path": str(base / "OUTSIDE" / "x.txt")})
+            self.assertEqual(out_ctx.exception.code, "SCOPE_VIOLATION")
+
+    def test_git_push_flags_args_and_refspec_bypasses(self) -> None:
+        broker = CapBroker()
+        tok = broker.mint(
+            CapabilitySpec(
+                effect="git.push",
+                allowed_remotes=("origin",),
+                allowed_branches=("feat/fix-1",),
+                forbid_force=True,
+                max_uses=10,
+            )
+        )
+        bad_reqs = [
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["origin", "main"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["--all"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["--mirror"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["--tags"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["--follow-tags"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["--prune"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["--delete"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["-d"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["--repo=https://evil.example/r.git"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["--receive-pack=/tmp/evil"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["--", "+HEAD:refs/heads/main"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["+HEAD:refs/heads/feat/fix-1"]},
+            {"remote": "origin", "branch": "feat/fix-1", "flags": ["--all"]},
+            {"remote": "origin", "branch": "feat/fix-1", "flags": ["-d"]},
+            {"remote": "origin", "branch": "feat/fix-1", "flags": ["--delete"]},
+            {"remote": "origin", "branch": "feat/fix-1", "flags": ["--force-custom"]},
+            {"remote": "origin", "branch": "feat/fix-1", "refspec": ":refs/heads/feat/fix-1"},
+            {"remote": "origin", "branch": "feat/fix-1", "refspec": "++HEAD:refs/heads/feat/fix-1"},
+            {"remote": "origin", "branch": "feat/fix-1", "refspec": "a:b:c"},
+        ]
+        for req in bad_reqs:
+            with self.assertRaises(OcapError, msg=f"req={req}") as ctx:
+                broker.invoke(tok, req)
+            self.assertEqual(ctx.exception.code, "SCOPE_VIOLATION")
+
+        # Benign flags/args still succeed.
+        self.assertTrue(
+            broker.invoke(
+                tok,
+                {
+                    "remote": "origin",
+                    "branch": "feat/fix-1",
+                    "flags": ["-u", "--dry-run"],
+                    "args": ["origin", "feat/fix-1"],
+                },
+            )["ok"]
+        )
+
+        # Even with forbid_force=False, mass/delete/foreign-branch args are blocked.
+        force_tok = broker.mint(
+            CapabilitySpec(
+                effect="git.push",
+                allowed_remotes=("origin",),
+                allowed_branches=("feat/fix-1",),
+                forbid_force=False,
+                max_uses=5,
+            )
+        )
+        for req in (
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["--all"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["--delete"]},
+            {"remote": "origin", "branch": "feat/fix-1", "args": ["origin", "main"]},
+        ):
+            with self.assertRaises(OcapError, msg=f"req={req}") as ctx:
+                broker.invoke(force_tok, req)
+            self.assertEqual(ctx.exception.code, "SCOPE_VIOLATION")
+
+    def test_http_unicode_host_control_matrix_and_port(self) -> None:
+        broker = CapBroker()
+        tok = broker.mint(
+            CapabilitySpec(
+                effect="http.request",
+                allowed_domains=("k.example.com", "api.example.com"),
+                allowed_methods=("GET",),
+                allowed_path_prefixes=("/repos/org/proj",),
+                max_uses=5,
+            )
+        )
+        root_tok = broker.mint(
+            CapabilitySpec(
+                effect="http.request",
+                allowed_domains=("api.example.com",),
+                allowed_methods=("GET",),
+                allowed_path_prefixes=("/",),
+                max_uses=2,
+            )
+        )
+        bad_urls = [
+            "https://\u212a.example.com/repos/org/proj/issues",
+            "https://api.example.com/repos/org/proj/issues%0d%0aX-Evil:1",
+            "https://api.example.com/repos/org/proj/issues%3fadmin=1",
+            "https://api.example.com/repos/org/proj/issues%23frag",
+            "https://api.example.com/repos/org/proj/..;/admin",
+            "https://api.example.com:99999/repos/org/proj/issues",
+        ]
+        for url in bad_urls:
+            with self.assertRaises(OcapError, msg=f"url={url!r}") as ctx:
+                broker.invoke(tok, {"url": url, "method": "GET"})
+            self.assertEqual(ctx.exception.code, "SCOPE_VIOLATION")
+
+        with self.assertRaises(OcapError) as sl_ctx:
+            broker.invoke(root_tok, {"url": "https://api.example.com//evil.com/x", "method": "GET"})
+        self.assertEqual(sl_ctx.exception.code, "SCOPE_VIOLATION")
+
+        # Benign query/fragment URL still succeeds.
+        self.assertTrue(
+            broker.invoke(
+                tok,
+                {"url": "https://api.example.com/repos/org/proj/issues?page=2#top", "method": "GET"},
+            )["ok"]
+        )
+
+        # Non-ASCII domain in attenuation rejected.
+        with self.assertRaises(OcapError) as dom_ctx:
+            broker.attenuate(
+                tok,
+                CapabilitySpec(
+                    effect="http.request",
+                    allowed_domains=("\u212a.example.com",),
+                    allowed_methods=("GET",),
+                    allowed_path_prefixes=("/repos/org/proj",),
+                ),
+            )
+        self.assertEqual(dom_ctx.exception.code, "ATTENUATION_VIOLATION")
+
+    def test_socket_dangling_symlink_pipelining_and_confirm_flag(self) -> None:
+        broker = CapBroker()
+        tok = broker.mint(
+            CapabilitySpec(
+                effect="msg.send",
+                allowed_recipients=("alice",),
+                require_human_confirm=True,
+                max_uses=3,
+            )
+        )
+        with tempfile.TemporaryDirectory(prefix="ag_") as tmp:
+            base = Path(tmp)
+            # Dangling symlink at socket path must be rejected cleanly.
+            dangling = base / "dangling.sock"
+            dangling.symlink_to(base / "does-not-exist")
+            with self.assertRaises(OcapError) as sym_ctx:
+                CapServer(broker, dangling).start()
+            self.assertEqual(sym_ctx.exception.code, "SCOPE_VIOLATION")
+            self.assertTrue(dangling.is_symlink())
+
+            # Pipelined requests on a single persistent connection + idle conn fast stop.
+            sock_path = base / "pipe.sock"
+            with CapServer(broker, sock_path, allow_client_confirm=True) as srv:
+                mode = stat.S_IMODE(os.lstat(srv.socket_path).st_mode)
+                self.assertEqual(mode, 0o600)
+
+                s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                s.settimeout(5)
+                try:
+                    s.connect(str(sock_path))
+                    req1 = json.dumps({"op": "remaining", "token_id": tok.token_id}) + "\n"
+                    req2 = json.dumps(
+                        {
+                            "op": "invoke",
+                            "token": tok.token,
+                            "request": {"recipient": "alice"},
+                            "human_confirmed": 1,
+                        }
+                    ) + "\n"
+                    s.sendall((req1 + req2).encode("utf-8"))
+                    chunks = bytearray()
+                    while chunks.count(b"\n") < 2:
+                        part = s.recv(4096)
+                        if not part:
+                            break
+                        chunks.extend(part)
+                    lines = chunks.decode("utf-8").splitlines()
+                    self.assertEqual(len(lines), 2)
+                    r1 = json.loads(lines[0])
+                    r2 = json.loads(lines[1])
+                    self.assertTrue(r1["ok"])
+                    self.assertFalse(r2["ok"])
+                    self.assertEqual(r2["error"]["code"], "CONFIRMATION_REQUIRED")
+                finally:
+                    s.close()
+
+                # Leave an idle connection open when exiting CapServer to confirm clean shutdown.
+                idle = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                idle.settimeout(5)
+                idle.connect(str(sock_path))
+            idle.close()
+
+
 class TestStaticHygiene(unittest.TestCase):
     def test_ocap_has_no_floats_no_asserts_no_user_paths(self) -> None:
         ocap_path = Path(__file__).resolve().parent.parent / "ocap.py"
