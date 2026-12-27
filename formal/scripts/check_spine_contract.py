@@ -633,7 +633,12 @@ def parse_extension_contract(
         for imp in imps:
             if imp.startswith("Dao."):
                 seen_dao = True
-            if not _is_allowed_import(imp):
+            if imp == "Dao.Alignment.Spine" or imp.startswith("Dao.Alignment.Spine."):
+                errors.append(
+                    f"{rel_path}:{lineno}: forbidden import '{imp}' in extension challenge contract "
+                    "(Tier E must pin owning modules directly without importing Dao.Alignment.Spine)"
+                )
+            elif not _is_allowed_import(imp):
                 errors.append(
                     f"{rel_path}:{lineno}: forbidden import '{imp}' in extension challenge contract "
                     "(only zero-axiom Init/Dao.Core/Dao.Alignment modules allowed)"
@@ -704,6 +709,12 @@ def parse_extension_contract(
             )
             continue
         target_fqn = tm.group(1)
+        if target_fqn.startswith("Dao.Alignment.Spine."):
+            errors.append(
+                f"{rel_path}:{start_line}: theorem '{decl_name}' targets forbidden Spine wrapper "
+                f"'{target_fqn}' (Tier E must pin owning modules directly)"
+            )
+            continue
         if _is_forbidden_module(target_fqn):
             errors.append(
                 f"{rel_path}:{start_line}: theorem '{decl_name}' targets forbidden module "

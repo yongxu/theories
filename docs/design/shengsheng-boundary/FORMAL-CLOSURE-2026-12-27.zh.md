@@ -10,7 +10,7 @@
 
 | 类别 | 范围 | 依据与现状 |
 |---|---|---|
-| **(一) 形式内已收束（有界前提下）** | `formal/Dao/` `414` 个 `.lean` 模块、三层脊柱解耦契约（**Tier S**：`Dao.Alignment.Spine` **`22`** 条核心绑定；**Tier E**：`ExtensionChallengeContract.lean` 直属模块 **`41`** 条零重导出膨胀锁定 = **`63`** 条签名锁定契约）、`SpineSharpness.lean` 尖锐性矩阵、`nanoda-v3` 第二内核回执 | 零公理 `260` 个现役严格 `#[]` + `14` 个隔离区严格 `#[]` + `7` 个 Init 3-ax + `123` 个 Mathlib 3-ax（`0` 个旧 `.injEq` 豁免）；`strict_module_receipts.json` 含 `291` 条记录（`287 VERIFIED` + `4 IMPORT_ONLY`），`nanoda-receipts-v3: PASS (287 modules verified and current, 0 not covered)`；`45` 条声明级契约 `[[declaration_contracts]]`（含 `main` `0f74f33f4b` 新增的 15 条 WASM 声明契约）；`20` 条 `bridge-pinned` |
+| **(一) 形式内已收束（有界前提下）** | `formal/Dao/` `415` 个 `.lean` 模块、三层脊柱解耦契约（**Tier S**：`Dao.Alignment.Spine` **`22`** 条核心绑定；**Tier E**：`ExtensionChallengeContract.lean` 直属模块 **`41`** 条零重导出膨胀锁定 = **`63`** 条签名锁定契约）、`SpineSharpness.lean` 尖锐性矩阵、`nanoda-v3` 第二内核回执 | 零公理 `260` 个现役严格 `#[]` + `14` 个隔离区严格 `#[]` + `7` 个 Init 3-ax + `123` 个 Mathlib 3-ax（`0` 个旧 `.injEq` 豁免）；`strict_module_receipts.json` 含 `291` 条记录（`287 VERIFIED` + `4 IMPORT_ONLY`），`nanoda-receipts-v3: PASS (287 modules verified and current, 0 not covered)`；`45` 条声明级契约 `[[declaration_contracts]]`（含 `main` `0f74f33f4b` 新增的 15 条 WASM 声明契约）；`20` 条 `bridge-pinned` |
 | **(二) 由定理证明必须保持敞开** | 有限历史盲区（`验 ⊭`）、规范欠定（`独 ⊭`）、理想特例边界（`contestSignal`/`decSafe` 零噪声特例、`CompoundingLockIn` 常速率线性加法竞速）、可信计算基与模型/现实映射边界（`DE-30`） | 任何无误报有限前缀警报在存在 `PrefixSplit` 时必漏放（[`FiniteLog.lean`](../../../formal/Dao/Core/Kernel/FiniteLog.lean)）；任何满足 `ParamIndep` 的动力学律推不出非普适规范取舍（[`Boundaries.lean`](../../../formal/Dao/Core/Kernel/Boundaries.lean)）；独立核 `nanoda-v3` 与自证 WASM 只验证证明对象与指定精化边界，不验证散文转译、宿主引擎、外部时钟、密码学与硬件 |
 | **(三) 形式化之外（Tier P）** | `Q14` 正半边外部载体供给、`LOOP.md` `L11`、现实世界检验与 Phase 2 确定性工程 | 外部载体审计去重后 `0/29` `SUPPLY_LIMITED`（[`Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md`](../Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md)，`q14_positive_half_closed = false`）；`LOOP.md` `L11` 维持 `open`；现实机构/真人的理解与纠偏不在形式日志覆盖内 |
 
@@ -41,7 +41,7 @@
 
 按三层脊柱解耦约定，`Dao.Alignment.Spine` 与 [`SpineChallengeContract.lean`](../../../formal/Dao/Test/SpineChallengeContract.lean) 仅保留 **`22`** 条核心 Tier-S 绑定；下述 **`41`** 条扩展旗舰定理改由 [`ExtensionChallengeContract.lean`](../../../formal/Dao/Test/ExtensionChallengeContract.lean)（配套 [`extension_comparator_manifest.json`](../../../formal/Dao/Test/extension_comparator_manifest.json)）**直接指向各自所属的 `.lean` 模块**锁定签名（合计 `22 + 41 = 63` 条签名锁定契约，零 `Spine.lean` 重导出膨胀；下表沿用原 `e4c9b2db7e` 快照中的对应主题名供溯源）：
 
-| 组别 | 源模块 | 并入 `Dao.Alignment.Spine` 的定理（一对一薄重导出） |
+| 组别 | 源模块 | 原 `e4c9b2db7e` 主题名（现由 `ExtensionChallengeContract` 直属锁定） |
 |---|---|---|
 | C1 漩涡修复、统一停时与去中心矩形 | `VortexAndRepair` · `DecentralizedCompat` | `landedCatchConservationLawOnSpine`、`uniformStoppingIffOnSpine`、`voluntaryRepairKeepsFloorReachesCutOnSpine`、`dynamicDecentralizedImpliesCentralizedOnSpine` |
 | C2 动态守卫翻案与托管耦合 | `GuardOverturnLoop` · `JointOverturnEscrow` | `overturnUpdatesGuardPreservingFloorAndCutOnSpine`、`jointOverturnPreservesEscrowViabilityOnSpine`、`commonsWriteCaptureDisablesOverturnOnSpine` |

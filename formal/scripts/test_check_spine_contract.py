@@ -312,6 +312,16 @@ class TestExtensionChallengeContract(unittest.TestCase):
                     "forbidden import 'Dao.Core.Meta'",
                 ),
                 (
+                    "spine_import",
+                    "import Dao.Alignment.Spine\n" + self.SAMPLE_EXT_CONTRACT,
+                    "forbidden import 'Dao.Alignment.Spine'",
+                ),
+                (
+                    "spine_sub_import",
+                    "import Dao.Alignment.Spine.Extra\n" + self.SAMPLE_EXT_CONTRACT,
+                    "forbidden import 'Dao.Alignment.Spine.Extra'",
+                ),
+                (
                     "helper_def",
                     self.SAMPLE_EXT_CONTRACT.replace(
                         "end Dao.Test.ExtensionChallengeContract",
@@ -342,6 +352,14 @@ class TestExtensionChallengeContract(unittest.TestCase):
                         "@Dao.Alignment.Quarantined.SharedPulse.someThm",
                     ),
                     "targets forbidden module",
+                ),
+                (
+                    "spine_target",
+                    self.SAMPLE_EXT_CONTRACT.replace(
+                        "@Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+                        "@Dao.Alignment.Spine.someWrapper",
+                    ),
+                    "targets forbidden Spine wrapper",
                 ),
                 (
                     "non_matching_target_regex",
