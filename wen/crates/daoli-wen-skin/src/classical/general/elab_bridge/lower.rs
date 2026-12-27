@@ -834,6 +834,7 @@ impl<'v> Lowerer<'v> {
             | GenTerm::Rfl
             | GenTerm::Simp { .. }
             | GenTerm::Omega { .. }
+            | GenTerm::By(_)
             | GenTerm::Rewrite { .. }
             | GenTerm::RewriteChain { .. } => {
                 let mut mctx = MetaCtx::new();

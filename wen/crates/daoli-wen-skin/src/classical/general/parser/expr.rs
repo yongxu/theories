@@ -1,6 +1,6 @@
 //! Expression, form, span-boundary, application, and atom parsing.
 
-use super::super::notation::GenPat;
+use super::super::notation::{GenPat, GenTacticArm, GenTacticStep};
 use super::*;
 
 impl<'a> Parser<'a> {
@@ -848,6 +848,15 @@ impl<'a> Parser<'a> {
                         };
                         Ok(GenTerm::Omega { hints })
                     }
+                    "由证" | "by"
+                        if !self.is_given(&word)
+                            && !self.known_words.contains(&word)
+                            && matches!(self.toks.get(self.i + 1).map(|t| &t.tok), Some(GenTok::LBrace)) =>
+                    {
+                        self.i += 1;
+                        let steps = self.parse_tactic_block()?;
+                        Ok(GenTerm::By(steps))
+                    }
                     "成" if matches!(self.toks.get(self.i + 1).map(|t| &t.tok), Some(GenTok::LParen)) => {
                         self.i += 2;
                         if self.at(&GenTok::RParen) {
@@ -1174,6 +1183,187 @@ impl<'a> Parser<'a> {
                     Ok((GenPat::Var(name), false))
                 }
             }
+        }
+    }
+
+    fn parse_tactic_block(&mut self) -> R<Vec<GenTacticStep>> {
+        self.expect(&GenTok::LBrace, "`{`")?;
+        let steps = self.parse_tactic_steps_until(&[GenTok::RBrace])?;
+        self.expect(&GenTok::RBrace, "`}`")?;
+        Ok(steps)
+    }
+
+    fn parse_tactic_steps_until(&mut self, stops: &[GenTok]) -> R<Vec<GenTacticStep>> {
+        let mut steps = Vec::new();
+        let given = self.shared.given.borrow().len();
+        loop {
+            while self.eat(&GenTok::Semi) {}
+            if self.peek().is_none() || stops.iter().any(|st| self.at(st)) {
+                break;
+            }
+            let step = self.parse_tactic_step(stops)?;
+            if let GenTacticStep::Intros(ref names) = step {
+                for n in names {
+                    self.give(n);
+                }
+            }
+            steps.push(step);
+            if !self.eat(&GenTok::Semi) {
+                if self.peek().is_none() || stops.iter().any(|st| self.at(st)) {
+                    break;
+                }
+                return self.err("E-GEN-SYNTAX", "「由证」步骤之间需要 `;` 分隔");
+            }
+        }
+        self.shared.given.borrow_mut().truncate(given);
+        Ok(steps)
+    }
+
+    fn parse_tactic_step(&mut self, stops: &[GenTok]) -> R<GenTacticStep> {
+        let kw = match self.peek() {
+            Some(GenTok::Ident(s)) => s.clone(),
+            _ => return self.err("E-GEN-SYNTAX", "「由证」内缺少策略关键字"),
+        };
+        match kw.as_str() {
+            "入" | "intros" => {
+                self.i += 1;
+                let mut names = Vec::new();
+                while !self.at(&GenTok::Semi)
+                    && self.peek().is_some()
+                    && !stops.iter().any(|st| self.at(st))
+                {
+                    let n = self.bind_ident("入变量名")?;
+                    names.push(n);
+                    let _ = self.eat(&GenTok::Comma);
+                }
+                if names.is_empty() {
+                    return self.err("E-GEN-SYNTAX", "「入」/「intros」至少需要一个变量名");
+                }
+                Ok(GenTacticStep::Intros(names))
+            }
+            "假" | "assumption" => {
+                self.i += 1;
+                Ok(GenTacticStep::Assumption)
+            }
+            "反" | "rfl" => {
+                self.i += 1;
+                Ok(GenTacticStep::Rfl)
+            }
+            "即" | "exact" => {
+                self.i += 1;
+                let mut stop_set = vec![GenTok::Semi];
+                stop_set.extend(stops.iter().cloned());
+                let e = self.parse_expr_until(&stop_set)?;
+                Ok(GenTacticStep::Exact(e))
+            }
+            "简证" | "simp" => {
+                self.i += 1;
+                let lemmas = if self.eat(&GenTok::LBracket) {
+                    let mut items = Vec::new();
+                    if !self.at(&GenTok::RBracket) {
+                        loop {
+                            let reverse = if self.at_ident("逆") || self.at_ident("sym") {
+                                if self.at_ident("逆") {
+                                    self.refuse_two_meanings("逆", "倒转等式", true)?;
+                                }
+                                self.i += 1;
+                                true
+                            } else {
+                                false
+                            };
+                            let eq = self.parse_expr_until(&[GenTok::Comma, GenTok::RBracket])?;
+                            items.push(RewriteItem { eq, reverse, ctx: None });
+                            if !self.eat(&GenTok::Comma) {
+                                break;
+                            }
+                            if self.at(&GenTok::RBracket) {
+                                return self.err("E-GEN-SYNTAX", "「简证 [...]」列表逗号后缺少引理项");
+                            }
+                        }
+                    }
+                    self.expect(&GenTok::RBracket, "`]`")?;
+                    items
+                } else {
+                    Vec::new()
+                };
+                let unfold = self.eat_ident("展") || self.eat_ident("unfold");
+                Ok(GenTacticStep::Simp { lemmas, unfold })
+            }
+            "算证" | "omega" => {
+                self.i += 1;
+                let hints = if self.eat(&GenTok::LBracket) {
+                    let mut items = Vec::new();
+                    if !self.at(&GenTok::RBracket) {
+                        loop {
+                            items.push(self.parse_expr_until(&[GenTok::Comma, GenTok::RBracket])?);
+                            if !self.eat(&GenTok::Comma) {
+                                break;
+                            }
+                            if self.at(&GenTok::RBracket) {
+                                return self.err("E-GEN-SYNTAX", "「算证 [...]」列表逗号后缺少提示项");
+                            }
+                        }
+                    }
+                    self.expect(&GenTok::RBracket, "`]`")?;
+                    Some(items)
+                } else {
+                    None
+                };
+                Ok(GenTacticStep::Omega { hints })
+            }
+            "成" | "ctor" => {
+                self.i += 1;
+                let mut subgoals = Vec::new();
+                if self.eat(&GenTok::LBrace) {
+                    while !self.at(&GenTok::RBrace) {
+                        while self.eat(&GenTok::Semi) {}
+                        if self.at(&GenTok::RBrace) {
+                            break;
+                        }
+                        if self.at(&GenTok::LBrace) {
+                            subgoals.push(self.parse_tactic_block()?);
+                        } else {
+                            let one = self.parse_tactic_step(&[GenTok::Semi, GenTok::RBrace])?;
+                            subgoals.push(vec![one]);
+                        }
+                        let _ = self.eat(&GenTok::Semi);
+                    }
+                    self.expect(&GenTok::RBrace, "`}`")?;
+                }
+                Ok(GenTacticStep::SplitCtor { subgoals })
+            }
+            "归" | "induction" => {
+                self.i += 1;
+                let target = self.expect_ident("归纳目标变量名")?;
+                self.expect(&GenTok::LBrace, "`{`")?;
+                let mut arms = Vec::new();
+                while self.eat(&GenTok::Pipe) {
+                    let ctor = self.expect_ident("构造子名")?;
+                    let mut binders = Vec::new();
+                    if self.eat(&GenTok::LParen) {
+                        while !self.at(&GenTok::RParen) {
+                            let b = self.bind_ident("构造子字段或归纳假设名")?;
+                            binders.push(b);
+                            let _ = self.eat(&GenTok::Comma) || self.eat(&GenTok::Pause);
+                        }
+                        self.expect(&GenTok::RParen, "`)`")?;
+                    }
+                    let given = self.shared.given.borrow().len();
+                    for b in &binders {
+                        self.give(b);
+                    }
+                    self.expect(&GenTok::FatArrow, "`=>`")?;
+                    let body = self.parse_tactic_steps_until(&[GenTok::Pipe, GenTok::RBrace])?;
+                    self.shared.given.borrow_mut().truncate(given);
+                    arms.push(GenTacticArm { ctor, binders, body });
+                }
+                self.expect(&GenTok::RBrace, "`}`")?;
+                Ok(GenTacticStep::Induction { target, arms })
+            }
+            other => self.err(
+                "E-GEN-SYNTAX",
+                format!("未知「由证」策略步骤 `{other}`（支持：入/intros、假/assumption、反/rfl、即/exact、简证/simp、算证/omega、成/ctor、归/induction）"),
+            ),
         }
     }
 }

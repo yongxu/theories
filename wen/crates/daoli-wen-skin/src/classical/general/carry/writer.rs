@@ -802,6 +802,7 @@ impl<'a> Writer<'a> {
                 };
                 GenTerm::Omega { hints: out_hints }
             }
+            GenTerm::By(steps) => GenTerm::By(self.walk_tactic_steps(steps, &mut flow)?),
             GenTerm::Type(l) => GenTerm::Type(self.level(l)?),
             GenTerm::Sort(l) => GenTerm::Sort(self.level(l)?),
             GenTerm::Slot(_) => {
@@ -917,5 +918,70 @@ impl<'a> Writer<'a> {
             _ => done,
         };
         Ok((done, flow))
+    }
+
+    fn walk_tactic_steps(
+        &mut self,
+        steps: &[super::super::notation::GenTacticStep],
+        flow: &mut Flow,
+    ) -> R<Vec<super::super::notation::GenTacticStep>> {
+        use super::super::notation::{GenTacticArm, GenTacticStep, RewriteItem};
+        let saved = self.scope.len();
+        let mut out = Vec::with_capacity(steps.len());
+        for s in steps {
+            let mapped = match s {
+                GenTacticStep::Intros(names) => GenTacticStep::Intros(self.names(names)?),
+                GenTacticStep::Assumption => GenTacticStep::Assumption,
+                GenTacticStep::Rfl => GenTacticStep::Rfl,
+                GenTacticStep::Exact(e) => GenTacticStep::Exact(self.next(e, flow)?),
+                GenTacticStep::Simp { lemmas, unfold } => {
+                    let mut out_items = Vec::with_capacity(lemmas.len());
+                    for item in lemmas {
+                        let eq = self.next(&item.eq, flow)?;
+                        let ctx = match &item.ctx {
+                            Some(c) => Some(self.next(c, flow)?),
+                            None => None,
+                        };
+                        out_items.push(RewriteItem { eq, reverse: item.reverse, ctx });
+                    }
+                    GenTacticStep::Simp { lemmas: out_items, unfold: *unfold }
+                }
+                GenTacticStep::Omega { hints } => {
+                    let out_hints = match hints {
+                        Some(hs) => Some(self.walk_all(hs, flow)?),
+                        None => None,
+                    };
+                    GenTacticStep::Omega { hints: out_hints }
+                }
+                GenTacticStep::SplitCtor { subgoals } => {
+                    let mut out_subs = Vec::with_capacity(subgoals.len());
+                    for sub in subgoals {
+                        out_subs.push(self.walk_tactic_steps(sub, flow)?);
+                    }
+                    GenTacticStep::SplitCtor { subgoals: out_subs }
+                }
+                GenTacticStep::Induction { target, arms } => {
+                    let new_target = match self.scope.iter().rposition(|l| l.said == *target) {
+                        Some(at) => match self.local(at)? {
+                            GenTerm::Ident(n) => n,
+                            _ => target.clone(),
+                        },
+                        None => target.clone(),
+                    };
+                    let mut out_arms = Vec::with_capacity(arms.len());
+                    for arm in arms {
+                        let arm_saved = self.scope.len();
+                        let binders = self.names(&arm.binders)?;
+                        let body = self.walk_tactic_steps(&arm.body, flow)?;
+                        self.scope.truncate(arm_saved);
+                        out_arms.push(GenTacticArm { ctor: arm.ctor.clone(), binders, body });
+                    }
+                    GenTacticStep::Induction { target: new_target, arms: out_arms }
+                }
+            };
+            out.push(mapped);
+        }
+        self.scope.truncate(saved);
+        Ok(out)
     }
 }

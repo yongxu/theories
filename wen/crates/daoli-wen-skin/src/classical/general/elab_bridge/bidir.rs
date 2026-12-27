@@ -28,6 +28,7 @@ impl<'v> Lowerer<'v> {
             | GenTerm::Rfl
             | GenTerm::Simp { .. }
             | GenTerm::Omega { .. }
+            | GenTerm::By(_)
             | GenTerm::Rewrite { .. }
             | GenTerm::RewriteChain { .. } => true,
             GenTerm::Ident(_) | GenTerm::Word(_) => {
@@ -663,6 +664,9 @@ impl<'v> Lowerer<'v> {
             }
             GenTerm::Omega { hints } => {
                 self.lower_omega_tactic(mctx, univs, self_ind, sc, hints.as_deref(), expected, pos)
+            }
+            GenTerm::By(steps) => {
+                self.lower_by_tactic(mctx, univs, self_ind, sc, steps, expected, pos)
             }
             GenTerm::Rewrite { eq, reverse, ctx, body } => {
                 let exp_u = expected.ok_or_else(|| {
@@ -1364,6 +1368,10 @@ impl<'v> Lowerer<'v> {
             le_of_succ_le_succ: req_in(nat_face, "去继保逾")?,
             le_of_add_le_add_right: req_in(nat_face, "逾右消")?,
             le_of_eq: req_in(nat_face, "等得逾")?,
+            empty: opt_in(eq_face, "空"),
+            or: opt_in(eq_face, "分命"),
+            not_g: opt_in(eq_face, "非"),
+            le_or_lt: opt_in(nat_face, "逾或小"),
         })
     }
 
@@ -1471,5 +1479,343 @@ impl<'v> Lowerer<'v> {
         let pf = super::super::tactics::solve_omega_nat(&mut self.sem, &zctx, comb, &nr, &goal_tm, &hyps)
             .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
         Ok(UTm::from_tm(&pf))
+    }
+
+    // ------------------------------------------------------------ Sequential `由证 { ... }` (Wave 2 Tier 2a)
+
+    /// Beta-reduce only top-level `(λ x => body) arg` redexes without unfolding
+    /// transparent abbreviations like `不逾`, `↔`, `严小`, or `非`.
+    fn beta_head(&mut self, t: &T, pos: usize) -> R<T> {
+        let mut cur = t.clone();
+        while let Tm::App(f, a) = &*cur {
+            if let Tm::Lam(_, body) = &**f {
+                cur = crate::tm::inst(body, a, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-TACTIC-LIMIT", pos, e))?;
+            } else {
+                break;
+            }
+        }
+        Ok(cur)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn lower_by_tactic(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        steps: &[super::super::notation::GenTacticStep],
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<UTm> {
+        let exp_u = expected.ok_or_else(|| {
+            GeneralError::new("E-GEN-TACTIC-GOAL", pos, "「由证 { ... }」/「by { ... }」需要已知的目标类型")
+        })?;
+        self.propagate_meta_sorts(mctx, sc);
+        let goal_tm = mctx
+            .zonk_tm_at(exp_u, sc.ctx.len())
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        let pf = self.run_tactic_steps(mctx, univs, self_ind, sc, steps, &goal_tm, pos)?;
+        Ok(UTm::from_tm(&pf))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn run_tactic_steps(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        steps: &[super::super::notation::GenTacticStep],
+        goal: &T,
+        pos: usize,
+    ) -> R<T> {
+        use super::super::notation::GenTacticStep;
+        let Some((first, rest)) = steps.split_first() else {
+            return Err(GeneralError::new(
+                "E-GEN-TACTIC-UNSOLVED",
+                pos,
+                "「由证」步骤已执行完毕，但目标尚未闭合",
+            ));
+        };
+        match first {
+            GenTacticStep::Intros(names) => {
+                let Some((head_name, tail_names)) = names.split_first() else {
+                    return self.run_tactic_steps(mctx, univs, self_ind, sc, rest, goal, pos);
+                };
+                let zctx = zonked_ctx(mctx, sc);
+                let w = self
+                    .sem
+                    .whnf(&zctx, goal)
+                    .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSOLVED", pos, e))?;
+                let Tm::Pi(dom, cod) = &*w else {
+                    return Err(GeneralError::new(
+                        "E-GEN-TACTIC-UNSOLVED",
+                        pos,
+                        format!("「入 {head_name}」需要函数/全称目标（∀ / →）"),
+                    ));
+                };
+                sc.push(head_name, dom.clone());
+                let next_steps: Vec<GenTacticStep> = if tail_names.is_empty() {
+                    rest.to_vec()
+                } else {
+                    let mut v = vec![GenTacticStep::Intros(tail_names.to_vec())];
+                    v.extend(rest.iter().cloned());
+                    v
+                };
+                let body_res = self.run_tactic_steps(mctx, univs, self_ind, sc, &next_steps, cod, pos);
+                sc.pop(1);
+                let body = body_res?;
+                Ok(mk(Tm::Lam(dom.clone(), body)))
+            }
+            GenTacticStep::Assumption => {
+                if !rest.is_empty() {
+                    return Err(GeneralError::new("E-GEN-TACTIC-UNSOLVED", pos, "「假」闭合目标后不应再有后续步骤"));
+                }
+                let zctx = zonked_ctx(mctx, sc);
+                super::super::tactics::solve_assumption(&mut self.sem, &zctx, goal)
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))
+            }
+            GenTacticStep::Rfl => {
+                if !rest.is_empty() {
+                    return Err(GeneralError::new("E-GEN-TACTIC-UNSOLVED", pos, "「反」闭合目标后不应再有后续步骤"));
+                }
+                let comb = self
+                    .eq_combinators(pos)
+                    .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, e.msg))?;
+                let mut local_mctx = mctx.clone();
+                let u = super::super::tactics::solve_rfl(
+                    &mut self.sem,
+                    &mut local_mctx,
+                    &zonked_ctx(mctx, sc),
+                    comb,
+                    &UTm::from_tm(goal),
+                )
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                local_mctx
+                    .zonk_tm_at(&u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))
+            }
+            GenTacticStep::Exact(expr) => {
+                if !rest.is_empty() {
+                    return Err(GeneralError::new("E-GEN-TACTIC-UNSOLVED", pos, "「即」闭合目标后不应再有后续步骤"));
+                }
+                let exp_u = UTm::from_tm(goal);
+                let out_u = self.lower_term_bidir(mctx, univs, self_ind, sc, expr, Some(&exp_u), pos)?;
+                let out_tm = mctx
+                    .zonk_tm_at(&out_u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                Ok(out_tm)
+            }
+            GenTacticStep::Simp { lemmas, unfold } => {
+                let comb = self
+                    .eq_combinators(pos)
+                    .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, e.msg))?;
+                let mut raw = Vec::with_capacity(lemmas.len());
+                for item in lemmas {
+                    let eq_u = self.lower_term_bidir(mctx, univs, self_ind, sc, &item.eq, None, pos)?;
+                    let eq_tm = mctx
+                        .zonk_tm_at(&eq_u, sc.ctx.len())
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    raw.push((eq_tm, item.reverse));
+                }
+                self.propagate_meta_sorts(mctx, sc);
+                let zctx = zonked_ctx(mctx, sc);
+                let allow_partial = !rest.is_empty();
+                let outcome = super::super::tactics::solve_simp_outcome(
+                    &mut self.sem,
+                    &zctx,
+                    comb,
+                    goal,
+                    &raw,
+                    *unfold,
+                    allow_partial,
+                )
+                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                match outcome {
+                    super::super::tactics::SimpOutcome::Closed(pf) => {
+                        if !rest.is_empty() {
+                            return Err(GeneralError::new(
+                                "E-GEN-TACTIC-UNSOLVED",
+                                pos,
+                                "「简证」已闭合目标，但后面仍有未执行步骤",
+                            ));
+                        }
+                        Ok(pf)
+                    }
+                    super::super::tactics::SimpOutcome::Reduced { next_goal, wrap } => {
+                        let cont_pf = self.run_tactic_steps(mctx, univs, self_ind, sc, rest, &next_goal, pos)?;
+                        Ok(wrap.apply(comb, cont_pf))
+                    }
+                }
+            }
+            GenTacticStep::Omega { hints } => {
+                if !rest.is_empty() {
+                    return Err(GeneralError::new("E-GEN-TACTIC-UNSOLVED", pos, "「算证」闭合目标后不应再有后续步骤"));
+                }
+                let out_u = self.lower_omega_tactic(
+                    mctx,
+                    univs,
+                    self_ind,
+                    sc,
+                    hints.as_deref(),
+                    Some(&UTm::from_tm(goal)),
+                    pos,
+                )?;
+                mctx.zonk_tm_at(&out_u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))
+            }
+            GenTacticStep::SplitCtor { subgoals } => {
+                if !rest.is_empty() {
+                    return Err(GeneralError::new("E-GEN-TACTIC-UNSOLVED", pos, "「成 { ... }」闭合目标后不应再有后续步骤"));
+                }
+                let zctx = zonked_ctx(mctx, sc);
+                let w = self
+                    .sem
+                    .whnf(&zctx, goal)
+                    .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, e))?;
+                let (head, args) = spine(&w);
+                let Tm::Const(g, ls) = &*head else {
+                    return Err(GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, "「成」仅适用于单构造子归纳目标（如 ∧ / ↔ / ∃）"));
+                };
+                let (g, ls) = (*g, ls.clone());
+                let info = self
+                    .sem
+                    .ind(g)
+                    .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, e))?;
+                if info.ctors.len() != 1 || info.indices != 0 || args.len() != info.params {
+                    return Err(GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, "「成」仅适用于无索引单构造子目标"));
+                }
+                let nfields = info.ctors[0].fields;
+                if subgoals.len() != nfields {
+                    return Err(GeneralError::new(
+                        "E-GEN-TACTIC-UNSOLVED",
+                        pos,
+                        format!("「成」给了 {} 个子目标块，但构造子需要 {} 个字段", subgoals.len(), nfields),
+                    ));
+                }
+                let mut cur = self
+                    .sem
+                    .ctor_type(g, 0, &ls)
+                    .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, e))?;
+                for pa in &args {
+                    let cw = self
+                        .sem
+                        .whnf(&zctx, &cur)
+                        .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, e))?;
+                    let Tm::Pi(_, b) = &*cw else {
+                        return Err(GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, "构造子参数缺失"));
+                    };
+                    cur = crate::tm::inst(b, pa, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-TACTIC-LIMIT", pos, e))?;
+                }
+                let mut ctor_args = args;
+                for sub in subgoals {
+                    let cw = self
+                        .sem
+                        .whnf(&zctx, &cur)
+                        .map_err(|e| GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, e))?;
+                    let Tm::Pi(fty, cod) = &*cw else {
+                        return Err(GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, "构造子字段缺失"));
+                    };
+                    let fty_w = self.beta_head(fty, pos)?;
+                    let field_pf = self.run_tactic_steps(mctx, univs, self_ind, sc, sub, &fty_w, pos)?;
+                    cur = crate::tm::inst(cod, &field_pf, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-TACTIC-LIMIT", pos, e))?;
+                    ctor_args.push(field_pf);
+                }
+                Ok(apps(mk(Tm::Ctor(g, 0, ls)), &ctor_args))
+            }
+            GenTacticStep::Induction { target, arms } => {
+                if !rest.is_empty() {
+                    return Err(GeneralError::new("E-GEN-TACTIC-UNSOLVED", pos, "「归」闭合目标后不应再有后续步骤"));
+                }
+                let Some(pos_in_names) = sc
+                    .names
+                    .iter()
+                    .rposition(|n| !n.is_empty() && said(n) == *target)
+                else {
+                    return Err(GeneralError::new(
+                        "E-GEN-TACTIC-UNSOLVED",
+                        pos,
+                        format!("「归 {target}」找不到局部归纳变量 `{target}`"),
+                    ));
+                };
+                let db_idx = (sc.names.len() - 1 - pos_in_names) as u32;
+                let s_tm = mk(Tm::Var(db_idx));
+                let zctx = zonked_ctx(mctx, sc);
+                let s_ty = shift(&zctx[pos_in_names].ty, db_idx + 1, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-TACTIC-LIMIT", pos, e))?;
+                let abs_goal = super::super::tactics::abstract_var_for_motive(goal, db_idx, self.sem.steps())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                let m_tm = mk(Tm::Lam(s_ty, abs_goal));
+                let (g, ls, info, params_tm, idx_tm, rec_ls) = self.prepare_match(sc, &s_tm, &m_tm, pos)?;
+                if info.indices != 0 {
+                    return Err(GeneralError::new(
+                        "E-GEN-TACTIC-UNSUPPORTED",
+                        pos,
+                        "「归」策略暂不支持带索引的归纳类型，请改用显式「析 ... 归」",
+                    ));
+                }
+                let (p, nc) = (info.params, info.ctors.len());
+                let mut by_ctor: Vec<Option<usize>> = vec![None; nc];
+                for (idx, arm) in arms.iter().enumerate() {
+                    let Some(LocalTarget::Ctor(cg, ci)) = self.resolve(&arm.ctor) else {
+                        return Err(GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, format!("「{}」不是构造子", arm.ctor)));
+                    };
+                    if cg != g {
+                        return Err(GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, format!("「{}」不是被归纳类型的构造子", arm.ctor)));
+                    }
+                    if by_ctor[ci as usize].replace(idx).is_some() {
+                        return Err(GeneralError::new("E-GEN-TACTIC-UNSUPPORTED", pos, format!("「归」中构造子「{}」重复分支", arm.ctor)));
+                    }
+                }
+                let mut minors: Vec<T> = Vec::with_capacity(nc);
+                for (ci, maybe_idx) in by_ctor.iter().enumerate() {
+                    let Some(orig_idx) = maybe_idx else {
+                        let cname = self
+                            .resolve_gref_name(g, Some(ci as u16), false, pos)
+                            .unwrap_or_else(|_| format!("第 {ci} 个构造子"));
+                        return Err(GeneralError::new(
+                            "E-GEN-TACTIC-UNSOLVED",
+                            pos,
+                            format!("「归 {target}」缺少构造子「{cname}」分支"),
+                        ));
+                    };
+                    let arm = &arms[*orig_idx];
+                    let cs = &info.ctors[ci];
+                    let vars = sc.vars(&arm.binders);
+                    let doms = self.push_match_arm_binders(sc, g, ci as u16, &ls, &params_tm, &m_tm, cs, p, &vars, pos)?;
+                    let nd = doms.len();
+                    let nf = cs.fields;
+                    let mut ctor_app_args = Vec::with_capacity(p + nf);
+                    for pa in &params_tm {
+                        ctor_app_args.push(
+                            shift(pa, nd as u32, 0, 0, self.sem.steps())
+                                .map_err(|e| GeneralError::new("E-GEN-TACTIC-LIMIT", pos, e))?,
+                        );
+                    }
+                    for f in 0..nf {
+                        ctor_app_args.push(mk(Tm::Var((nd - 1 - f) as u32)));
+                    }
+                    let m_shifted = shift(&m_tm, nd as u32, 0, 0, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-TACTIC-LIMIT", pos, e))?;
+                    let ctor_val = apps(mk(Tm::Ctor(g, ci as u16, ls.clone())), &ctor_app_args);
+                    let arm_goal_raw = app(m_shifted, ctor_val);
+                    let arm_goal = self.beta_head(&arm_goal_raw, pos)?;
+                    let res = self.run_tactic_steps(mctx, univs, self_ind, sc, &arm.body, &arm_goal, pos);
+                    sc.pop(nd);
+                    let body = res?;
+                    minors.push(wrap_lam(&doms, body));
+                }
+                let mut all = params_tm;
+                all.push(m_tm);
+                all.extend(minors);
+                all.extend(idx_tm);
+                all.push(s_tm);
+                Ok(apps(mk(Tm::Rec(g, rec_ls)), &all))
+            }
+        }
     }
 }
