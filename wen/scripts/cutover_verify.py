@@ -4248,6 +4248,26 @@ GRANDFATHERED_HOST_PATH_FILES: frozenset[str] = frozenset(
         "empirical/external/workflow-lattice-blind-v1/snapshots/blobs/19fee1d27ceec3bc92f03292e36e08c7664a3d3959791a14ddb925e690d89e41.blob",
         "empirical/external/workflow-lattice-blind-v1/snapshots/blobs/37815e70a32fb739da36c993eeaacf5ba5ac1d82b77f8de88554919c7354d30f.blob",
         "empirical/external/workflow-lattice-blind-v1/snapshots/blobs/7d09f0ae744ba64f7fa688beaf121af11273ae82c4f5e842d2a91caa9e565ed6.blob",
+        # Frozen SHA-256-locked verbatim public OSS GitHub workflow snapshots (MIR-WL-EXT-2; generic CI runner/dependabot/linuxbrew paths only)
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/00700c9843ad287fd3a421c497bd6f4aa7d10bd3b70679c1d5af3ce91a41e271.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/12d644c305c2d12d5c1d710af0a8a8fd0ee1791f5a3ee638619a8c6d8dfe681f.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/16d1b1aaf7e5c100b29aac4170c6fc3f367aef3869f6ed534bc12bb4dfdae0ce.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/1c70b483b1763f3d0140715906041c8f13bb06450f71c9f4065a65bad1449d00.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/62dcb754a929a58d7e50fafa352b9b47fd85f0ea5f31c2e930f84512442befcb.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/67a8c7c60c6037eb38328afb85e52732e1dede0743b13849f591cd0114c1696c.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/69c4063d2b1e34b2e17097294ce35cdfe2b3be3d48243afd91bab82c5d0209fc.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/6f88bd6157ded59c80c25f3ae4aca59e5ff277d7edf60bbe746af156d2ab035f.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/7e38920c3d47b0f966bc2d6b6d7708f8b325d60d612083f86fef967f35a74193.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/8f0131cefafcf62f7ef973411a5b7e30235b67e28f2a1c13bc92551458034853.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/a7564e281a75db61064baab102bfb5d9a5d98253c696a0bbd17ae145070f5075.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/c1b0294e3245cae9651946c0cab112b111433c6e44f491217eda033f5decfe32.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/c860c3c4739e09c90ab749b4327712e549817a96f6ee2f44c38c9794d32b5e55.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/ca2d9f3d5751483368257283fe3738c707438b13a9d156ad5185c2f81941202a.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/cb036c5f6f9ccf9046b7bdb35017c070ff56b3fa536083143bfec8ecc742fb17.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/dfea7afaeb9e991d50ca9b2660dcda71f3738a167c6452c853687af4b651c045.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/e385a1beb2271fe25f924f95927e400eebfea458eee7989861b3253582b8f94c.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/f43c937d6f515e01fc2d902e978160298afb9326b3f2ee5ade2c07c76e0a30e0.blob",
+        "empirical/external/workflow-lattice-blind-v2/snapshots/blobs/fa315435808753831742d7d34bfb766e20c6d505b0d3b49305e835c0f00152df.blob",
     }
 )
 
