@@ -14,8 +14,7 @@ Built on top of `Dao.Analysis.Probability.Divergences` (reusing its Walsh parity
 `walshParityOrthogonal` without duplicating that proof) and paired with the kernel boundary
 theorems in `Dao.Core.Kernel.FiniteLog` and `Dao.Core.Kernel.Boundaries`. Distinct from
 `Dao.Learning.Neural.NonlinearSpectralDiscovery` (rotation-invariant Stein operators and Le Cam
-sample floors) and `Dao.Learning.Neural.GenesisChainGeneralizations` (multilinear cross-moment
-ladders): this module formalizes exact Boolean Fourier inversion, Parseval's identity,
+sample floors): this module formalizes exact Boolean Fourier inversion, Parseval's identity,
 coordinate influence, the spectral degree identity for total influence, the low-degree influence
 ceiling, and the dictator-vs-parity sensitivity wall.
 

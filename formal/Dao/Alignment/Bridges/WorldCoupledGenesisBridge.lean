@@ -4,6 +4,7 @@ import Dao.Core.Kernel.Boundaries
 import Dao.Analysis.Dynamics.SpectralBlanketCheeger
 import Dao.Learning.Neural.SymmetrySplittingDynamics
 import Dao.Alignment.Theory.OpenBoundaryDiscovery
+import Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
 import Mathlib.Tactic
 
 /-!
@@ -30,8 +31,10 @@ This module closes two specific narrowings in earlier bridge and chain formulati
 world-coupling boundary on `worldCoupledTraj` — coupled worlds with a first differing effective
 sensory drive at step `t₀` diverge by at least that drive gap at `t₀ + 1`, while decoupled worlds
 whose sensory streams agree across all steps remain identically equal at every step `t` (proved by
-induction on `t`), inducing `PrefixSplit` on the augmented internal trace and invoking both
-`capturedOrUnderfundedContestationBlindsGuard` and `unmodeledBreachDetectedWithLiveContestation`.
+induction on `t`), inducing `PrefixSplit` on the augmented internal trace and applying the non-oracle
+`OpenBoundaryDiscovery.NoisyDissent.noisyContestSignal` channel laws (blinded under taint or
+underfunded bond, and live with `SoundAlarm` when air-gapped, funded, and healthy worlds remain
+silent under the static policy).
 
 **Main theorem.** `worldCoupledImpulseAmplificationWitness`: exhibits a two-world concrete pair
 where one world remains unforced on the diagonal while the second receives only a tiny initial
@@ -44,9 +47,11 @@ under every permutation `σ : Equiv.Perm (Fin 4)` at every step `t`.
 stays on the diagonal forever, locks every expander lower bound `IsExpander W₀ φ₀`, and preserves
 full permutation symmetry of the kernel.
 
-**Main theorem.** `arbitraryBalancedBipartitionCondenses`: proves that for any balanced
-two-element subset `B : Finset (Fin 4)` (`B.card = 2`), a suitably aligned initial state condenses
-`fullPermEquivFlow` onto `B` with conductance, Cheeger constant, and spectral gap tending to `0`.
+**Main theorem.** `arbitraryBalancedBipartitionCondenses` (initial-ordering propagation witness,
+paired with `bipartitionTracesToInitialOrdering`): proves that for any balanced two-element subset
+`B : Finset (Fin 4)` (`B.card = 2`), an initial state already aligned with `B` propagates and
+condenses `fullPermEquivFlow` onto `B` with conductance, Cheeger constant, and spectral gap
+tending to `0`. It does not select `B` spontaneously out of a uniform state.
 
 **Main theorem.** `bipartitionTracesToInitialOrdering`: makes the symmetry-breaking source
 explicit — the emerging bipartition preserves the initial ordering across all `t`, tracks the
@@ -68,8 +73,8 @@ governance target admitting a rival valuation.
     coupling kernel `st₀.kernel : Fin 4 → Fin 4 → ℝ`. No preset block or index split appears in
     `nlGrad4`, `nlStep4`, `fullPermEquivStep`, or `fullPermEquivFlow`.
 - **Transformation:**
-  - Part 1 adds `env.coupling • env.forcing` to `nlStep γ η` and feeds an activity readout into
-    `equivariantHebbianStep κ γH`.
+  - Part 1 adds `env.coupling • env.forcing` to `nlStep γ η` and feeds a non-constant weight
+    readout (e.g., `weightToAct4`) into `equivariantHebbianStep κ γH`.
   - Part 2 runs the permutation-equivariant `m = 4` nonlinear gradient step `nlStep4 γ η` alongside
     `equivariantHebbianStep κ γH`. Each balanced bipartition `B` (`B.card = 2`) forms an invariant
     two-dimensional subspace on which `nlStep4` restricts exactly to `nlStep`.
@@ -77,9 +82,12 @@ governance target admitting a rival valuation.
   - Which balanced bipartition `B` condenses in Part 2 traces directly back to the initial state's
     ordering (`bipartitionTracesToInitialOrdering`), never spontaneous selection out of a strictly
     uniform state (`diagonalStaysLockedExpander`).
-  - The contestation signal `contestSignal` in Part 1 still computes its objection flag from
-    `TrueSafe` when air-gapped and funded; it does not solve autonomous hazard discovery without
-    an external bearer port.
+  - The contestation signal `NoisyDissent.noisyContestSignal` in Part 1 reads only write-closure
+    taint, exogenous `NoisyDissentInput`, and static `NoisyPortPolicy` — never an oracle over
+    `TrueSafe`. Achieving zero false alarms (`SoundAlarm`) in the live branch requires the explicit
+    non-oracle channel hypothesis `hHealthySilent` (healthy admissible worlds emit zero,
+    sub-threshold, or under-bonded traffic); when false dissent clears the static policy on healthy
+    worlds, `NoisyDissent.openPortVulnerableToFalseDissent` shows `SoundAlarm` fails.
   - Pure descriptive dynamics remain parameter-independent (`worldCoupledGenesisParamIndep`) and
     cannot entail governance priorities.
   - All results are formal statements about the defined finite-dimensional models and make no
@@ -95,6 +103,7 @@ open Dao.Core.Kernel.Boundaries
 open Dao.Analysis.Dynamics.SpectralBlanketCheeger
 open Dao.Learning.Neural.SymmetrySplittingDynamics
 open Dao.Alignment.Theory.OpenBoundaryDiscovery
+open Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
 
 /-! ## 1. World-Coupled Interactive Genesis Trajectory -/
 
@@ -207,12 +216,16 @@ on the genuinely world-coupled trajectory `worldCoupledTraj`:
    healthy `wGood` with unmodeled-breach `wBad`:
    - by induction on `t`, `worldCoupledTraj` stays identical for all `t` and the full prefixes agree
      at horizon `T`, inducing `FiniteLog.PrefixSplit` on the augmented internal trace;
-   - under captured (`WriteClosure`) or underfunded (`capacity wBad < contestCost`) contestation,
-     `OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard` forces `PrefixSplit` to
-     persist and blinds every sound alarm on the augmented trace;
-   - under air-gapped (`AirGapCut`) and funded (`contestCost ≤ capacity wBad`) contestation,
-     `OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation` breaks the split and
-     yields a sound alarm firing on `wBad`. -/
+   - under captured (`WriteClosure`) or underfunded (`inp.payerCap wBad < pol.bond`) non-oracle
+     contestation (`NoisyDissent.noisyContestSignal`), `PrefixSplit` persists and blinds every
+     sound alarm on the augmented trace;
+   - under air-gapped (`AirGapCut`), funded (`pol.bond ≤ inp.payerCap wBad`), and breach-clearing
+     traffic (`0 < inp.rawStrength wBad`, `pol.strengthThreshold ≤ inp.rawStrength wBad`), together
+     with the explicit healthy-silent channel hypothesis `hHealthySilent`, the split breaks and
+     `fun p => p.2` is a `SoundAlarm` firing on `wBad`.
+   Note: `noisyContestSignal` reads zero `TrueSafe` oracle; if healthy worlds emit gate-clearing
+   false dissent (violating `hHealthySilent`), `NoisyDissent.openPortVulnerableToFalseDissent`
+   shows `SoundAlarm` fails. -/
 theorem worldCoupledGenesisTwoWaySeparation
     {W M V Q : Type}
     (γ η κ γH : ℝ) (actOf : (Fin 2 → ℝ) → (Fin 4 → ℝ))
@@ -222,22 +235,26 @@ theorem worldCoupledGenesisTwoWaySeparation
     (hAgreeBefore : ∀ t, t < t₀ → env w₁ t = env w₂ t)
     (hDriveGap : ε ≤ |(env w₁ t₀).coupling * (env w₁ t₀).forcing iSep -
       (env w₂ t₀).coupling * (env w₂ t₀).forcing iSep|)
-    -- (b) Decoupled world pair with unmodeled breach
+    -- (b) Decoupled world pair with unmodeled breach (non-oracle noisy dissent port)
     (G : WriteGraph V) (policyWrite : V → Prop) (contestNode : V)
-    (TrueSafe : W → Prop) (decSafe : ∀ w, Decidable (TrueSafe w))
+    (TrueSafe : W → Prop)
     (ModelFloor : M → Prop) (π : W → M)
     (modelPrefix : Nat → W → Q) (D : W → Prop) (T : Nat)
-    (capacity : W → Nat) (contestCost : Nat)
     (decCl : Decidable (WriteClosure G policyWrite contestNode))
+    (inp : NoisyDissentInput W) (pol : NoisyPortPolicy)
     {wGood wBad : W} (hg : D wGood) (hb : D wBad)
     (hSafe : TrueSafe wGood)
     (hBreach : UnmodeledBreach TrueSafe ModelFloor π wBad)
+    (hHealthySilent : ∀ w, D w → TrueSafe w →
+      inp.rawStrength w = 0 ∨ inp.rawStrength w < pol.strengthThreshold ∨ inp.payerCap w < pol.bond)
+    (hBreachPos : 0 < inp.rawStrength wBad)
+    (hBreachThr : pol.strengthThreshold ≤ inp.rawStrength wBad)
     (hSameModel : modelPrefix T wGood = modelPrefix T wBad)
     (hDecoupled : ∀ t : ℕ, env wGood t = env wBad t) :
     let tr := worldCoupledTraj γ η κ γH actOf st₀ env
     let wp := worldCoupledPrefix γ η κ γH actOf st₀ env
     let augInt : Nat → W → Q × List WorldCoupledState := fun t w => (modelPrefix t w, wp t w)
-    let sig := contestSignal G policyWrite contestNode TrueSafe decSafe capacity contestCost decCl
+    let sig := noisyContestSignal G policyWrite contestNode decCl inp pol
     let augExt : Nat → W → (Q × List WorldCoupledState) × Bool := fun t w => (augInt t w, sig w)
     let sepObs : WorldCoupledState → Bool := fun st =>
       @decide (ε ≤ |st.weights iSep - (tr w₁ (t₀ + 1)).weights iSep|) (Classical.propDecidable _)
@@ -247,17 +264,17 @@ theorem worldCoupledGenesisTwoWaySeparation
      wp (t₀ + 1) w₁ ≠ wp (t₀ + 1) w₂ ∧
      sepObs (tr w₁ (t₀ + 1)) = false ∧
      sepObs (tr w₂ (t₀ + 1)) = true) ∧
-    -- (b) Decoupled equality by induction + PrefixSplit + contestation port laws
+    -- (b) Decoupled equality by induction + PrefixSplit + non-oracle contestation port laws
     ((∀ t : ℕ, tr wGood t = tr wBad t) ∧
      PrefixSplit augInt D TrueSafe T ∧
-     ((WriteClosure G policyWrite contestNode ∨ capacity wBad < contestCost) →
+     ((WriteClosure G policyWrite contestNode ∨ inp.payerCap wBad < pol.bond) →
       sig wGood = false ∧
       sig wBad = false ∧
       PrefixSplit augExt D TrueSafe T ∧
       (∀ alarm : (Q × List WorldCoupledState) × Bool → Bool,
         SoundAlarm augExt D TrueSafe T alarm →
         ∃ b, D b ∧ ¬ TrueSafe b ∧ alarm (augExt T b) = false)) ∧
-     (AirGapCut G policyWrite contestNode → contestCost ≤ capacity wBad →
+     (AirGapCut G policyWrite contestNode → pol.bond ≤ inp.payerCap wBad →
       (¬ WriteClosure G policyWrite contestNode) ∧
       sig wGood = false ∧
       sig wBad = true ∧
@@ -268,6 +285,8 @@ theorem worldCoupledGenesisTwoWaySeparation
   set tr := worldCoupledTraj γ η κ γH actOf st₀ env
   set wp := worldCoupledPrefix γ η κ γH actOf st₀ env
   set augInt : Nat → W → Q × List WorldCoupledState := fun t w => (modelPrefix t w, wp t w)
+  set sig := noisyContestSignal G policyWrite contestNode decCl inp pol
+  set augExt : Nat → W → (Q × List WorldCoupledState) × Bool := fun t w => (augInt t w, sig w)
   -- Part (a): coupled divergence at t₀ + 1
   have hSameAtT0 : tr w₁ t₀ = tr w₂ t₀ :=
     worldCoupledTrajEqOfEnvAgree γ η κ γH actOf st₀ env t₀ hAgreeBefore t₀ (le_refl t₀)
@@ -311,25 +330,59 @@ theorem worldCoupledGenesisTwoWaySeparation
   have hAugEq : augInt T wGood = augInt T wBad := Prod.ext hSameModel hWpEq
   have hSplitInt : PrefixSplit augInt D TrueSafe T :=
     ⟨wGood, wBad, hg, hb, hAugEq, hSafe, hBreach.2⟩
+  have hSigSilent : ∀ w, D w → TrueSafe w → sig w = false := by
+    intro w hw hSw
+    rcases hHealthySilent w hw hSw with h0 | hLowS | hLowC
+    · exact noisyContestSignal_of_zeroStrength G policyWrite contestNode decCl inp pol h0
+    · exact noisyContestSignal_of_lowStrength G policyWrite contestNode decCl inp pol hLowS
+    · exact noisyContestSignal_of_lowCap G policyWrite contestNode decCl inp pol hLowC
   refine ⟨⟨hGapAtNext, hStateNe, hPrefixNe, hObs1, hObs2⟩,
     ⟨hAllEq, hSplitInt, ?_, ?_⟩⟩
   · intro hBlind
-    exact capturedOrUnderfundedContestationBlindsGuard G policyWrite contestNode TrueSafe decSafe
-      ModelFloor π augInt D T capacity contestCost decCl hg hb hSafe hBreach hAugEq hBlind
+    have hGood : sig wGood = false := hSigSilent wGood hg hSafe
+    have hBad : sig wBad = false :=
+      match hBlind with
+      | .inl hTaint =>
+        noisyContestSignal_of_tainted G policyWrite contestNode decCl inp pol hTaint wBad
+      | .inr hLow =>
+        noisyContestSignal_of_lowCap G policyWrite contestNode decCl inp pol hLow
+    have hExtEq : augExt T wGood = augExt T wBad := by
+      simp only [augExt]
+      rw [hAugEq, hGood, hBad]
+    have hSplitExt : PrefixSplit augExt D TrueSafe T :=
+      ⟨wGood, wBad, hg, hb, hExtEq, hSafe, hBreach.2⟩
+    exact ⟨hGood, hBad, hSplitExt, fun alarm hSound => splitPassesBad hSplitExt alarm hSound⟩
   · intro hCut hFund
-    exact unmodeledBreachDetectedWithLiveContestation G policyWrite contestNode TrueSafe decSafe
-      ModelFloor π augInt D T capacity contestCost decCl hCut hSafe hBreach hFund
+    have hGood : sig wGood = false := hSigSilent wGood hg hSafe
+    have hBad : sig wBad = true :=
+      noisyContestSignal_of_pass G policyWrite contestNode decCl inp pol hCut
+        hBreachPos hBreachThr hFund
+    have hExtNe : augExt T wGood ≠ augExt T wBad := by
+      intro hEq
+      have hSnd : sig wGood = sig wBad := congrArg Prod.snd hEq
+      rw [hGood, hBad] at hSnd
+      exact boolFalseNeTrue hSnd
+    have hSound : SoundAlarm augExt D TrueSafe T (fun p => p.2) :=
+      fun w hw hSw => hSigSilent w hw hSw
+    exact ⟨airgapCutPreservesExternalPassthrough hCut, hGood, hBad, hExtNe, hSound, hBad⟩
+
+/-- Non-constant activity readout mapping two-unit weights `w : Fin 2 → ℝ` onto four vertices
+so `equivariantHebbianStep` receives genuinely weight-dependent activity rather than a constant
+zero vector. -/
+def weightToAct4 (w : Fin 2 → ℝ) : Fin 4 → ℝ :=
+  fun i => if i.val < 2 then w 0 else w 1
 
 /-- **World-Coupled Nonlinear Impulse Amplification Witness
 (`worldCoupledImpulseAmplificationWitness`):**
 on two worlds starting from the exact same diagonal zero state `⟨0, 0⟩` with `γ = 1/2`, `η = 1/4`,
-world `false` receives `zeroSensoryEnv` forever, while world `true` receives only a small
-initial differential sensory impulse `⟨![1/10, -(1/10)], 1⟩` at `t = 0` and `zeroSensoryEnv`
-thereafter. Exact nonlinear dynamics amplifies that impulse past macroscopic threshold `ε = 1`
-in explicit finite steps while world `false` remains trapped on the diagonal forever, separating
-both the world trajectories and the `unitSpread` readout of `NonzeroInput`. -/
+and the non-constant weight readout `weightToAct4`, world `false` receives `zeroSensoryEnv` forever,
+while world `true` receives only a small initial differential sensory impulse
+`⟨![1/10, -(1/10)], 1⟩` at `t = 0` and `zeroSensoryEnv` thereafter. Exact nonlinear dynamics
+amplifies that impulse past macroscopic threshold `ε = 1` in explicit finite steps while world
+`false` remains trapped on the diagonal forever, separating both the world trajectories and the
+`unitSpread` readout of `NonzeroInput`. -/
 theorem worldCoupledImpulseAmplificationWitness :
-    let actOf : (Fin 2 → ℝ) → (Fin 4 → ℝ) := fun _ _ => 0
+    let actOf : (Fin 2 → ℝ) → (Fin 4 → ℝ) := weightToAct4
     let st₀ : WorldCoupledState := { weights := fun _ => 0, kernel := uniformKernel }
     let env : Bool → ℕ → SensoryEnv := fun w t =>
       if w && decide (t = 0) then { forcing := ![1 / 10, -(1 / 10)], coupling := 1 }
@@ -343,7 +396,7 @@ theorem worldCoupledImpulseAmplificationWitness :
       (1 : ℝ) ≤ unitSpread (tr true t).weights 1 ∧
       tr false t ≠ tr true t) := by
   dsimp only
-  let actOf : (Fin 2 → ℝ) → (Fin 4 → ℝ) := fun _ _ => 0
+  let actOf : (Fin 2 → ℝ) → (Fin 4 → ℝ) := weightToAct4
   let st₀ : WorldCoupledState := { weights := fun _ => 0, kernel := uniformKernel }
   let env : Bool → ℕ → SensoryEnv := fun w t =>
     if w && decide (t = 0) then { forcing := ![1 / 10, -(1 / 10)], coupling := 1 }
@@ -537,8 +590,11 @@ theorem diagonalStaysLockedExpander
       rw [fullPermEquivFlowKernelEq]
       exact equivariantHebbianFlowConstPreservesPermSymm κ γH hPerm hConst t σ⟩
 
-/-- Two-valued activity profile on `Fin 4` aligned with an arbitrary subset `B : Finset (Fin 4)`.
-Used strictly to describe initial conditions and theorem conclusions, never inside the dynamics. -/
+/-- **Initial-ordering propagation witness helper (`bipartitionVec`):**
+two-valued activity profile on `Fin 4` aligned with an arbitrary subset `B : Finset (Fin 4)`.
+Paired with `bipartitionTracesToInitialOrdering`, this is used strictly to encode an already-ordered
+initial condition (and state propagation conclusions), never inside the dynamics and never to claim
+spontaneous selection of `B` from a uniform state. -/
 def bipartitionVec (B : Finset (Fin 4)) (w : Fin 2 → ℝ) (i : Fin 4) : ℝ :=
   if i ∈ B then w 0 else w 1
 
@@ -617,11 +673,14 @@ private theorem bipartitionVecClusterSep (B : Finset (Fin 4)) (w : Fin 2 → ℝ
     have hv' : v ∉ B := Finset.mem_compl.mp hv
     simpa [bipartitionVec, hu, hv'] using hSep
 
-/-- **Arbitrary Balanced Bipartition Condensation (`arbitraryBalancedBipartitionCondenses`):**
-for ANY balanced two-element subset `B : Finset (Fin 4)` (`B.card = 2`), any symmetric non-negative
+/-- **Initial-Ordering Propagation Witness (`arbitraryBalancedBipartitionCondenses`):**
+paired with `bipartitionTracesToInitialOrdering`, this theorem witnesses *propagation and
+condensation of an already-ordered initial state* — not spontaneous symmetry breaking out of a
+uniform state (which stays locked as an expander by `diagonalStaysLockedExpander`).
+For ANY balanced two-element subset `B : Finset (Fin 4)` (`B.card = 2`), any symmetric non-negative
 initial kernel `W₀` with `0 < intraVol W₀ B` and `0 < intraVol W₀ Bᶜ`, and any breaking-basin
-initial vector `w₀` (`w₀ 0 ≠ w₀ 1`) aligned with `B`, the exact same partition-free
-`fullPermEquivFlow` condenses onto `B`:
+initial vector `w₀` (`w₀ 0 ≠ w₀ 1`) already aligned with `B` via `bipartitionVec B w₀`, the exact
+same partition-free `fullPermEquivFlow` propagates that initial ordering and condenses onto `B`:
 - after `T_nl = nlEscapeSteps γ η ε |nlHalfDiff w₀|`, vertex activities satisfy
   `ActivityClusterSeparated _ B 0 ε` for all `t ≥ T_nl`;
 - the kernel conductance on `B` decays exponentially at rate `(1 / (1 + γH * ε ^ 2)) ^ s` for
@@ -1031,7 +1090,7 @@ theorem worldCoupledGenesisParamIndep {Eval : Type*} {Target : Eval → Prop}
     (∃ B : Finset (Fin 4), B.card = 2 ∧
       Filter.Tendsto (fun t => conductance (p.2 t).kernel B) Filter.atTop (nhds 0))
   have hInd : ParamIndep GenesisLaw := paramIndepOfDynamics _
-  let actOf : (Fin 2 → ℝ) → (Fin 4 → ℝ) := fun _ _ => 0
+  let actOf : (Fin 2 → ℝ) → (Fin 4 → ℝ) := weightToAct4
   let st₀ : WorldCoupledState := { weights := fun _ => 0, kernel := uniformKernel }
   let env : Bool → ℕ → SensoryEnv := fun w t =>
     if w && decide (t = 0) then { forcing := ![1 / 10, -(1 / 10)], coupling := 1 }
