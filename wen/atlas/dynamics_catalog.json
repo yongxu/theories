@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 395,
+  "total_leaf_modules": 396,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -112,6 +112,7 @@
     "Dao.Alignment.Theory.MultiSeasonRegen",
     "Dao.Alignment.Theory.MutualNourishment",
     "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift",
+    "Dao.Alignment.Theory.ExponentialRaceOversight",
     "Dao.Alignment.Theory.OnlineDistinctionGenesis",
     "Dao.Alignment.Theory.OnlineHandoff",
     "Dao.Alignment.Theory.OpenBearerExpansion",
@@ -2948,13 +2949,14 @@
       "rank": "Alignment",
       "family": "03_dissipation_viability",
       "title": "内生锁定与可逆运行",
-      "summary": "Endogenous lock-in across repeated trials contrasted with reversible runs that never lock. The quarantined ChangeEvidence example compares two hand-picked rules. They agree on the original wire and diverge after reversal. The general identifiability claim was retracted. When both sides gain a bonus while ahead and the bonus stops at a fixed round, an initial lead below the lock-in gap locks in exactly when the lock-in time comes no later than that round. In a maintenance model started at or below its cap, a return produced by the activity itself and a substitute supplying the same return at each level give the same record, so at every finite horizon no exact test of the undisturbed record tells them apart, while cutting only the activity's return separates them in one step if the state is at or above the threshold and wear is positive, at most the threshold and less than the return. No parameter is calibrated and no real return path is identified. When a full pause and a slowdown out of a race are judged under the same conditions, there are conditions where the pause meets its success criteria and the slowdown does not, and conditions where the reverse holds, so neither one's success implies the other's. The success criteria are stipulated, and the separation rests on numerical examples. In a deterministic rational model of market share, quality and influence, with admissible parameters, no error, quality correction rate α, influence damage rate β, influence ceiling λ and quality floor θ, a margin α(1−θ) − βλθ of at least zero takes every state in the unit cube with positive share and influence at most λ to share at least 3/4, quality at least θ and influence at most λ/4 at some finite step, while a negative margin gives two coexisting invariant regions, one with quality always below θ and one with quality always at or above it. The region is reached at some step, with no uniform bound on when and no claim that the run stays there. If a floor on the support stock is enforced, then for any initial stock at or above it some state that recovers in the projected model fails. Nothing is calibrated to a real market.",
+      "summary": "Endogenous lock-in across repeated trials contrasted with reversible runs that never lock. The quarantined ChangeEvidence example compares two hand-picked rules. They agree on the original wire and diverge after reversal. The general identifiability claim was retracted. When both sides gain a bonus while ahead and the bonus stops at a fixed round, an initial lead below the lock-in gap locks in exactly when the lock-in time comes no later than that round. In a maintenance model started at or below its cap, a return produced by the activity itself and a substitute supplying the same return at each level give the same record, so at every finite horizon no exact test of the undisturbed record tells them apart, while cutting only the activity's return separates them in one step if the state is at or above the threshold and wear is positive, at most the threshold and less than the return. No parameter is calibrated and no real return path is identified. When a full pause and a slowdown out of a race are judged under the same conditions, there are conditions where the pause meets its success criteria and the slowdown does not, and conditions where the reverse holds, so neither one's success implies the other's. The success criteria are stipulated, and the separation rests on numerical examples. In a deterministic rational model of market share, quality and influence, with admissible parameters, no error, quality correction rate α, influence damage rate β, influence ceiling λ and quality floor θ, a margin α(1−θ) − βλθ of at least zero takes every state in the unit cube with positive share and influence at most λ to share at least 3/4, quality at least θ and influence at most λ/4 at some finite step, while a negative margin gives two coexisting invariant regions, one with quality always below θ and one with quality always at or above it. The region is reached at some step, with no uniform bound on when and no claim that the run stays there. If a floor on the support stock is enforced, then for any initial stock at or above it some state that recovers in the projected model fails. Nothing is calibrated to a real market. ExponentialRaceOversight gives four pure-Init zero-axiom (#[]) conditional lemma groups (not coupled into a single repeated-game model; Parts 2b and 4 reuse Part 1's arithmetic overtaking lemmas): natural-number exponential overtaking of a fixed latency bound (sufficient upper bound q*R₀+1, preserved under p≤q), one-shot symmetric Prisoner's Dilemma dominance plus a static two-branch TreatyGame comparison iff ¬breaksOut (not a repeated-game equilibrium), assumed index-T observation collision with pair-wise anchor separation and ParamIndep non-entailment, and a single-field growthNum 1→2 viability separation on a no-brake process where action choice does not alter stock/denom/reserve.",
       "modules": [
         "Dao.Alignment.Quarantined.ChangeEvidence",
         "Dao.Alignment.Theory.EndogenousLockIn",
         "Dao.Alignment.Theory.ConcurrentHandoffBounds",
         "Dao.Alignment.Theory.ExitObligationAndEscape",
         "Dao.Alignment.Theory.RaceExitComparison",
+        "Dao.Alignment.Theory.ExponentialRaceOversight",
         "Dao.Alignment.Quantitative.MarketRegimeDynamics"
       ],
       "lean_anchors": [
@@ -2983,7 +2985,14 @@
         "Dao.Alignment.Quantitative.MarketRegimeDynamics.critical_finite_landing",
         "Dao.Alignment.Quantitative.MarketRegimeDynamics.dualRegimeCoexistence",
         "Dao.Alignment.Quantitative.MarketRegimeDynamics.arbitrarily_small_error_blocks_universal_landing",
-        "Dao.Alignment.Quantitative.MarketRegimeDynamics.projected_recovery_and_actual_failure"
+        "Dao.Alignment.Quantitative.MarketRegimeDynamics.projected_recovery_and_actual_failure",
+        "Dao.Alignment.Theory.ExponentialRaceOversight.exponentialOvertakesConstantLatency",
+        "Dao.Alignment.Theory.ExponentialRaceOversight.cappedGrowthPreservesHumanHorizon",
+        "Dao.Alignment.Theory.ExponentialRaceOversight.uncoordinatedRaceUniqueNashDominatesPause",
+        "Dao.Alignment.Theory.ExponentialRaceOversight.defectValueLeTreatyIffNotBreakout",
+        "Dao.Alignment.Theory.ExponentialRaceOversight.recursiveDelegationPrefixSplitBlindsHuman",
+        "Dao.Alignment.Theory.ExponentialRaceOversight.allTracesBreachPastHorizon",
+        "Dao.Alignment.Theory.ExponentialRaceOversight.singleFieldExponentialRaceBreaksCanKeep"
       ],
       "pillar": "P2",
       "wall": "none",

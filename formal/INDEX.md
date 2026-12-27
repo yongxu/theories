@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `411`
-- Axiom tiers: `256` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
-- Lifecycle tiers: `83` `spine`, `304` `extension`, `14` `quarantined`, `10` `tooling`
+- Total `.lean` files under `formal/Dao/`: `412`
+- Axiom tiers: `257` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `83` `spine`, `305` `extension`, `14` `quarantined`, `10` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `11` `retracted`, `7` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `279` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `280` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `27`
 
 ## Quarantined Evidence (Tier 3)
@@ -545,6 +545,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.EndogenousLockIn`](Dao/Alignment/Theory/EndogenousLockIn.lean) | Win-to-compute feedback: lock-in after a given lead, and leads that dissolve | `winCountMonitorBlindToEndogenousBudget` | 0-ax strict `#[]` | — | extension | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.EndogenousSplittingBoundary`](Dao/Alignment/Theory/EndogenousSplittingBoundary.lean) | Population Survival Amplification vs. Endogenous Origin of New Distinctions | `singleLifeIrreversibleNoSplit`, `populationSelectionSeparatesIff`, `noOriginOutsideSupport` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.ExitObligationAndEscape`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | Exit Obligations, Recursive-Source Indistinguishability, and Custody Deterrence | `jointlyFundableDeterrenceExact` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.ExponentialRaceOversight`](Dao/Alignment/Theory/ExponentialRaceOversight.lean) | Fixed Decision Latency Under Exponential Growth, Verification-Lag Payoffs, and Observation Conflict | `exponentialOvertakesConstantLatency`, `uncoordinatedRaceUniqueNashDominatesPause`, `recursiveDelegationPrefixSplitBlindsHuman` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | Conditional generational followability under regime shifts | `followableHarmonyPreservesHandoffViability` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GenesisSeamBridge`](Dao/Alignment/Theory/GenesisSeamBridge.lean) | Joint witnesses for post-scaling detection and two-payment solvency | `coupledDropViableIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GuardOverturnLoop`](Dao/Alignment/Theory/GuardOverturnLoop.lean) | Non-Sovereign Guard Overturn-Feedback Loop (G1–G6) | `overturnUpdatesGuardPreservingFloorAndCut`, `unanchoredOverturnLaundersFloor`, `lockReleaseCycleExhaustsReviewBudget`, `logOnlyOverturnRepeatsFalseBlocks`, `dumbBaselinesVsOverturnGuard`, `overturnThresholdPrefixWallAndParamIndep` | 0-ax strict `#[]` | 1× `spine_api` | extension | `nanoda-v3` |
