@@ -395,8 +395,12 @@ _AD1_PROPOSAL_ITEMS = {
     "586640f832ac5d23d1897a0f33ff3a268e6c2199ae35b3e075b3ef52e9762724": {
         "妄迹实", "妄非重叠证",
     },
-    # M3 AD1-FIBER-IBAN-REFINED
+    # M3 AD1-FIBER-IBAN-REFINED (pre-S4 header comment)
     "82772653ab2025134091879fe00846bd8e221a0f6e4b1f18015bde4185891cfa": {
+        "非重叠与决前语义验律实", "非重叠放行核证",
+    },
+    # M3 AD1-FIBER-IBAN-REFINED (post-S4 B-INPUT/B-ORACLE header comment from 454e265379)
+    "0b9b63bd250628b9bda0eba6eeadca327ca615288252563f464fd728fdbf042d": {
         "非重叠与决前语义验律实", "非重叠放行核证",
     },
 }
