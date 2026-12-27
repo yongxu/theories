@@ -212,7 +212,6 @@ require_explicit_spine = true
 # Pre-existing spine status preserved verbatim below for Learning.Discrete, Alignment.Quantitative,
 # and Alignment.Bridges (directory prefixes default to 'extension' so new modules opt in explicitly).
 "Dao.Learning.Discrete" = "extension"
-"Dao.Learning.Discrete.RelationalGenesis" = "spine"
 "Dao.Learning.Neural" = "extension"
 "Dao.Learning" = "extension"
 "Dao.Alignment.Theory" = "extension"
