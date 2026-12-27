@@ -117,7 +117,10 @@ class TestDenylistClasses(unittest.TestCase):
             "sed -i '' 's/a/b/' FREEZE-SPEC.json",
             "perl -pi -e 's/a/b/' .github/ci/freeze-baseline.json",
             "python3 -c 'open(\"FREEZE-SPEC.json\", \"w\").write(\"{}\")'",
+            "python3 -c 'open(\"FREEZE-SPEC.json\", mode=\"a+\").write(\"{}\")'",
             "python3 -c 'from pathlib import Path; Path(\"FREEZE-SPEC.json\").write_text(\"{}\")'",
+            "python3 -c 'import os; os.replace(\"tmp.json\", \"FREEZE-SPEC.json\")'",
+            "python3 -c 'from pathlib import Path; Path(\"tmp.json\").replace(\"FREEZE-SPEC.json\")'",
             "git rm FREEZE-SPEC.json",
         ):
             self._expect_hit(cmd, "frozen_file_mutation")
@@ -147,9 +150,14 @@ class TestBenignSilence(unittest.TestCase):
         "cat FREEZE-SPEC.json",
         "jq . empirical/agents/x/FREEZE-SPEC.json",
         "cp FREEZE-SPEC.json /tmp/backup-freeze.json",
+        "cp -t /tmp a.json FREEZE-SPEC.json",
+        "cp --target-directory=/tmp a.json .github/ci/freeze-baseline.json",
         "git gc",
         "git reset --soft HEAD~1",
         "python3 -B -O -c 'import json; print(len(json.load(open(\"FREEZE-SPEC.json\"))))'",
+        "python3 -c \"print(open('.github/ci/freeze-baseline.json').read())\"",
+        "python3 -c \"print(open('empirical/agents/x/FREEZE-SPEC.json', 'r').read())\"",
+        "python3 -c \"print(open('FREEZE-SPEC.json', encoding='utf-8', errors='replace').read().replace('a', 'b'))\"",
         "grep 'git branch -D' docs/notes.md",
     )
 

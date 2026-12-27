@@ -23,7 +23,10 @@ _FROZEN_NAME_RE = re.compile(r"^FREEZE-SPEC.*\.json$")
 _FROZEN_REF_RE = re.compile(r"FREEZE-SPEC[^\s'\"/]*\.json|\.github/ci/freeze-baseline\.json")
 _REDIRECT_RE = re.compile(r"(?:\d*|&)(?:>>|>\|?)\s*(['\"]?)([^\s'\";|&<>]+)\1")
 _PY_WRITE_RE = re.compile(
-    r"open\([^)]*['\"][^'\"]*[wax+][^'\"]*['\"]|\.(?:write_text|write_bytes|unlink|replace|rename)\s*\(|json\.dump\s*\(|shutil\.(?:copy|move|rmtree)"
+    r"open\([^)]*,\s*(?:mode\s*=\s*)?['\"](?=[rbtUwxXa+]*[wax+])[rbtUwxXa+]+['\"]"
+    r"|\.(?:write_text|write_bytes|unlink|rename)\s*\("
+    r"|(?:os\.|Path\([^)]*\)\.)replace\s*\("
+    r"|json\.dump\s*\(|shutil\.(?:copy|move|rmtree)"
 )
 _ENV_ASSIGN_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=.*")
 _GIT_OPT_WITH_ARG = frozenset(
@@ -163,10 +166,23 @@ def _check_frozen_shell(seg: str, tokens: list[str]) -> tuple[str, str] | None:
             if hit := _is_frozen_path(p):
                 return ("frozen_file_mutation", hit)
     if exe in _MUTATE_DEST_CMDS:
-        target_dir = next((args[k + 1] for k, a in enumerate(args[:-1]) if a in ("-t", "--target-directory")), None)
-        if target_dir and (hit := _is_frozen_path(target_dir)):
-            return ("frozen_file_mutation", hit)
-        if len(pos) >= 2 and (hit := _is_frozen_path(pos[-1])):
+        target_dir = None
+        for k, a in enumerate(args):
+            if a == "--":
+                break
+            if a in ("-t", "--target-directory") and k + 1 < len(args):
+                target_dir = args[k + 1]
+                break
+            if a.startswith("--target-directory="):
+                target_dir = a.split("=", 1)[1]
+                break
+            if a.startswith("-t") and not a.startswith("--") and len(a) > 2:
+                target_dir = a[2:]
+                break
+        if target_dir is not None:
+            if hit := _is_frozen_path(target_dir):
+                return ("frozen_file_mutation", hit)
+        elif len(pos) >= 2 and (hit := _is_frozen_path(pos[-1])):
             return ("frozen_file_mutation", hit)
     if (exe == "sed" and (any(f == "--in-place" or f.startswith("--in-place=") for f in flags) or _has_short(flags, {"i"}))) or (
         exe == "perl" and any(f.startswith("-i") or (f.startswith("-") and not f.startswith("--") and "i" in f[1:]) for f in flags)
