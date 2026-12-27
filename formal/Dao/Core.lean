@@ -1,6 +1,7 @@
 import Dao.Core.Spine
 import Dao.Core.Dissipation.CatalyticBlock
 import Dao.Core.Dissipation.CatalyticComposition
+import Dao.Core.Dissipation.Fairness
 import Dao.Core.Structure.CausalAbstraction
 import Dao.Core.Structure.CausalPoset
 import Dao.Core.Structure.ChoiceAfterExtension

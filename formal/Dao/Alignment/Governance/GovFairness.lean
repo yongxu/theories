@@ -1,6 +1,7 @@
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Fixpoint
 import Dao.Core.Dissipation.Deadlines
+import Dao.Core.Dissipation.Fairness
 import Dao.Alignment.Theory.BrakeReview
 import Dao.Alignment.Theory.CompatCore
 import Dao.Alignment.Governance.GovState
@@ -178,14 +179,14 @@ def Enabled (P : Process S A) (s : S) (a : A) : Prop :=
 def ClockProgress (r : Run govProcess) : Prop :=
   ∀ T : Nat, ∃ n : Nat, T ≤ (r.state n).clock
 
-def PosWeakFair (P : Process S A) (r : Run P) (a : A) : Prop :=
-  ∀ N : Nat, ∃ m : Nat, N ≤ m ∧ (r.act m = a ∨ ¬ Enabled P (r.state m) a)
+abbrev PosWeakFair {S : Type _} {A : Type _} (P : Process S A) (r : Run P) (a : A) : Prop :=
+  Dao.Core.Dissipation.Fairness.PosWeakFair P r a
 
 def ClockPeriod (P : Nat) (r : Run govProcess) : Prop :=
   0 < P ∧ ∀ k : Nat, (r.state k).clock < (r.state (k + P)).clock
 
-def BoundedFair (P : Process S A) (Δ : Nat) (r : Run P) (a : A) : Prop :=
-  ∀ n : Nat, ∃ m : Nat, n ≤ m ∧ m ≤ n + Δ ∧ (r.act m = a ∨ ¬ Enabled P (r.state m) a)
+abbrev BoundedFair {S : Type _} {A : Type _} (P : Process S A) (Δ : Nat) (r : Run P) (a : A) : Prop :=
+  Dao.Core.Dissipation.Fairness.BoundedFair P Δ r a
 
 /-- **10. `sunsetStarvationCounterexamples`:**
 Establishes dual independence of `ClockProgress` and `PosWeakFair .sunsetRelease` even with
@@ -864,39 +865,20 @@ theorem tickProjectedClockUnitStep :
 /-! ## 5. Liveness, Scheduling Fairness, and OpenFuture Separation -/
 
 /-- Liveness: every visit to `Pending` along infinite run `r` eventually reaches `Recover`. -/
-def EventualService {S : Type _} {A : Type _} {P : Process S A}
+abbrev EventualService {S : Type _} {A : Type _} {P : Process S A}
     (r : Run P) (Pending Recover : S → Prop) : Prop :=
-  ∀ n : Nat, Pending (r.state n) → ∃ k : Nat, n ≤ k ∧ Recover (r.state k)
+  Dao.Core.Dissipation.Fairness.EventualService r Pending Recover
 
 /-- Quantitative liveness: every visit to `Pending` reaches `Recover` within `B` steps. -/
-def BoundedEventualService {S : Type _} {A : Type _} {P : Process S A}
+abbrev BoundedEventualService {S : Type _} {A : Type _} {P : Process S A}
     (r : Run P) (Pending Recover : S → Prop) (B : Nat) : Prop :=
-  ∀ n : Nat, Pending (r.state n) → ∃ k : Nat, n ≤ k ∧ k ≤ n + B ∧ Recover (r.state k)
+  Dao.Core.Dissipation.Fairness.BoundedEventualService r Pending Recover B
 
 theorem boundedEventualServiceToEventual {S : Type _} {A : Type _} {P : Process S A}
     {r : Run P} {Pending Recover : S → Prop} {B : Nat}
     (h : BoundedEventualService r Pending Recover B) :
     EventualService r Pending Recover :=
-  fun n hP =>
-    let ⟨k, hnk, _, hRec⟩ := h n hP
-    ⟨k, hnk, hRec⟩
-
-private theorem scanPendingWindow {S : Type _} {A : Type _} {P : Process S A}
-    (r : Run P) (Pending Recover : S → Prop)
-    (hStayOrRec : ∀ s b t, Pending s → P.step s b t → Pending t ∨ Recover t)
-    (n : Nat) :
-    ∀ d : Nat, Pending (r.state n) →
-      (∃ j : Nat, n ≤ j ∧ j ≤ n + d ∧ Recover (r.state j)) ∨ Pending (r.state (n + d))
-  | 0, hP => Or.inr hP
-  | d + 1, hP =>
-    match scanPendingWindow r Pending Recover hStayOrRec n d hP with
-    | .inl ⟨j, hnj, hjd, hRec⟩ =>
-      Or.inl ⟨j, hnj, Nat.le_trans hjd (Nat.le_succ (n + d)), hRec⟩
-    | .inr hPendD =>
-      match hStayOrRec (r.state (n + d)) (r.act (n + d)) (r.state (n + d + 1)) hPendD (r.step (n + d)) with
-      | .inl hPendNext => Or.inr hPendNext
-      | .inr hRecNext =>
-        Or.inl ⟨n + d + 1, Nat.le_trans (Nat.le_add_right n d) (Nat.le_succ (n + d)), Nat.le_refl _, hRecNext⟩
+  Dao.Core.Dissipation.Fairness.boundedEventualServiceToEventual h
 
 /-- Positive weak fairness restores `EventualService` whenever `a` is enabled across `Pending`,
 moves `Pending` directly to `Recover`, and every other step keeps `Pending` or reaches `Recover`. -/
@@ -906,19 +888,9 @@ theorem posWeakFairRestoresEventualService {S : Type _} {A : Type _} {P : Proces
     (hStepRec : ∀ s t, Pending s → P.step s a t → Recover t)
     (hStayOrRec : ∀ s b t, Pending s → P.step s b t → Pending t ∨ Recover t)
     (hFair : PosWeakFair P r a) :
-    EventualService r Pending Recover := by
-  intro n hP
-  obtain ⟨m, hnm, hFairM⟩ := hFair n
-  have hmEq : n + (m - n) = m := natAddSubOfLe hnm
-  match scanPendingWindow r Pending Recover hStayOrRec n (m - n) hP with
-  | .inl ⟨j, hnj, _, hRec⟩ => exact ⟨j, hnj, hRec⟩
-  | .inr hPendM =>
-    have hPM : Pending (r.state m) := hmEq ▸ hPendM
-    cases hFairM with
-    | inl hAct =>
-      exact ⟨m + 1, Nat.le_trans hnm (Nat.le_succ m),
-        hStepRec (r.state m) (r.state (m + 1)) hPM (hAct ▸ r.step m)⟩
-    | inr hDis => exact False.elim (hDis (hEn (r.state m) hPM))
+    EventualService r Pending Recover :=
+  Dao.Core.Dissipation.Fairness.posWeakFairRestoresEventualService r a Pending Recover
+    hEn hStepRec hStayOrRec hFair
 
 /-- Bounded scheduler fairness (`BoundedFair P Δ r a`) upgrades `EventualService` to an explicit
 `Δ + 1` quantitative step bound (`BoundedEventualService r Pending Recover (Δ + 1)`). -/
@@ -928,21 +900,9 @@ theorem boundedFairRestoresBoundedService {S : Type _} {A : Type _} {P : Process
     (hStepRec : ∀ s t, Pending s → P.step s a t → Recover t)
     (hStayOrRec : ∀ s b t, Pending s → P.step s b t → Pending t ∨ Recover t)
     (hFair : BoundedFair P Δ r a) :
-    BoundedEventualService r Pending Recover (Δ + 1) := by
-  intro n hP
-  obtain ⟨m, hnm, hmCap, hFairM⟩ := hFair n
-  have hmEq : n + (m - n) = m := natAddSubOfLe hnm
-  match scanPendingWindow r Pending Recover hStayOrRec n (m - n) hP with
-  | .inl ⟨j, hnj, hjm, hRec⟩ =>
-    have hjm' : j ≤ m := hmEq ▸ hjm
-    exact ⟨j, hnj, Nat.le_trans hjm' (Nat.le_trans hmCap (Nat.le_succ (n + Δ))), hRec⟩
-  | .inr hPendM =>
-    have hPM : Pending (r.state m) := hmEq ▸ hPendM
-    cases hFairM with
-    | inl hAct =>
-      exact ⟨m + 1, Nat.le_trans hnm (Nat.le_succ m), Nat.succ_le_succ hmCap,
-        hStepRec (r.state m) (r.state (m + 1)) hPM (hAct ▸ r.step m)⟩
-    | inr hDis => exact False.elim (hDis (hEn (r.state m) hPM))
+    BoundedEventualService r Pending Recover (Δ + 1) :=
+  Dao.Core.Dissipation.Fairness.boundedFairRestoresBoundedService r Δ a Pending Recover
+    hEn hStepRec hStayOrRec hFair
 
 /-- Lift any run of `nonHumanGovProcess` to a run of `govProcess`. -/
 def liftNonHumanRun (r : Run nonHumanGovProcess) : Run govProcess where
