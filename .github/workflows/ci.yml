@@ -37,6 +37,7 @@ jobs:
       wen_rust: ${{ steps.filter.outputs.wen_rust }}
       wen_pages: ${{ steps.filter.outputs.wen_pages }}
       mirror: ${{ steps.filter.outputs.mirror }}
+      agent_guard: ${{ steps.filter.outputs.agent_guard }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,7 +53,7 @@ jobs:
           set -euo pipefail
           emit_all_true() {
             echo "Running all CI buckets ($1)"
-            for k in formal_core_or_all formal_wasm wen_bridges wen_rust wen_pages mirror; do
+            for k in formal_core_or_all formal_wasm wen_bridges wen_rust wen_pages mirror agent_guard; do
               echo "$k=true" | tee -a "$GITHUB_OUTPUT"
             done
             exit 0
@@ -94,6 +95,7 @@ jobs:
           wen_rust=false
           wen_pages=false
           mirror=false
+          agent_guard=false
 
           while IFS= read -r f; do
             [ -z "$f" ] && continue
@@ -194,6 +196,13 @@ jobs:
                 mirror=true
                 ;;
             esac
+
+            # 7. agent_guard: agent-guard & agent-guard-macos
+            case "$f" in
+              agent_guard/*|formal/Dao/Alignment/Runtime/OcapBrokerKernel.lean)
+                agent_guard=true
+                ;;
+            esac
           done <<< "$CHANGED"
 
           echo "formal_core_or_all=$formal_core_or_all" | tee -a "$GITHUB_OUTPUT"
@@ -202,6 +211,7 @@ jobs:
           echo "wen_rust=$wen_rust" | tee -a "$GITHUB_OUTPUT"
           echo "wen_pages=$wen_pages" | tee -a "$GITHUB_OUTPUT"
           echo "mirror=$mirror" | tee -a "$GITHUB_OUTPUT"
+          echo "agent_guard=$agent_guard" | tee -a "$GITHUB_OUTPUT"
 
   # Always runs on every push/PR/dispatch: architecture, registry, static guards, freeze & secret checks.
   formal-arch:
@@ -283,6 +293,7 @@ jobs:
       - name: Test live native General Wen & Lock A Rust crates
         run: |
           cargo test --manifest-path wen/Cargo.toml \
+            -p daoli-wen-gwen \
             -p daoli-wen-ti -p daoli-wen-li -p daoli-wen-skin \
             -p daoli-wen-probe \
             -p daoli-wen-dong -p daoli-wen-referee \
@@ -407,6 +418,8 @@ jobs:
         with:
           python-version: "3.11"
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
       - name: Cache elan toolchain
         uses: actions/cache@v4
         with:
@@ -445,6 +458,14 @@ jobs:
           )
           lake build "${TARGETS[@]}"
           LAKE_ARTIFACT_CACHE=true lake --offline --no-build build "${TARGETS[@]}"
+      - name: Build Rust daoli-verdict-wasm (wasm32-unknown-unknown) for 3-way parity
+        run: |
+          cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
+            -p daoli-verdict-wasm
+          mkdir -p wen/web/dist
+          cp wen/target/wasm32-unknown-unknown/release/daoli_verdict_wasm.wasm \
+            wen/web/dist/daoli_verdict_wasm.wasm
+          test -s wen/web/dist/daoli_verdict_wasm.wasm
       - name: Emit & verify Lean-compiled verdict and gov_exec WASM with --require-built-wasm
         run: |
           python3 -B -O wen/scripts/emit_verified_verdict_wasm.py --out wen/web/dist/daoli_verified_verdict.wasm
@@ -627,6 +648,38 @@ jobs:
         run: |
           PYBIN="$(command -v python3)"
           PATH="" "$PYBIN" -B -O -m mirror demo --mode compact
+
+  agent-guard:
+    name: Agent Guard (Portable Python, Ocap, Adversary & Lean Golden Parity)
+    needs: changes
+    if: ${{ needs.changes.outputs.agent_guard == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run portable agent_guard tests (Seatbelt-only tests skip honestly on Ubuntu)
+        run: python3 -B -O .github/ci/registry.py run --job agent-guard
+
+  agent-guard-macos:
+    name: Agent Guard (macOS Seatbelt & APFS CoW Isolation)
+    needs: changes
+    if: ${{ needs.changes.outputs.agent_guard == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run live macOS Seatbelt & APFS CoW agent_guard tests (zero skips)
+        run: python3 -B -O .github/ci/registry.py run --job agent-guard-macos
 
   full-release-verify:
     name: Full Server Release Suite (workflow_dispatch only)

@@ -36,6 +36,7 @@ files = [
   "formal/scripts/test_in_slot.py",
   "formal/scripts/test_lean_build.py",
   "formal/scripts/test_prune_stale_oleans.py",
+  "formal/scripts/test_retained_modules.py",
   "formal/scripts/test_seed_lean_packages.py",
 ]
 
@@ -171,6 +172,7 @@ files = [
   "wen/tests/test_renew_brake.py",
   "wen/tests/test_response_bridge.py",
   "wen/tests/test_retirement_inventory.py",
+  "wen/tests/test_xing_nbe_diff_fuzz.py",
   "history/test_query.py",
   "wen/atlas/tests/test_atlas.py",
   "wen/examples/induction/test_ticket_words.py",
@@ -207,6 +209,7 @@ lane = "push"
 by = ".github/workflows/ci.yml"
 in_job = "wen-native-general"
 crates = [
+  "daoli-wen-gwen",
   "daoli-wen-ti",
   "daoli-wen-li",
   "daoli-wen-skin",
@@ -381,6 +384,45 @@ files = [
   "empirical/mirror/open-mirror-phase2-live-adversarial/test_mirror_p2.py",
 ]
 
+[[group]]
+id = "empirical-harness"
+lane = "push"
+job = "mirror-and-docs"
+kind = "unittest"
+files = [
+  "empirical/test_harness_self_check.py",
+]
+
+# Portable pure-Python / socket / HMAC / adversary / Lean golden-trace tests run on ubuntu-latest.
+# Seatbelt-only tests in test_adversary*.py skip honestly on Ubuntu ("macOS sandbox-exec required")
+# rather than claiming execution; live macOS Seatbelt / APFS CoW suites run in agent-guard-macos.
+[[group]]
+id = "agent-guard"
+lane = "push"
+job = "agent-guard"
+kind = "unittest"
+allowed_skip_reasons = ["macOS sandbox-exec required"]
+files = [
+  "agent_guard/tests/test_adversary.py",
+  "agent_guard/tests/test_adversary_antispoof.py",
+  "agent_guard/tests/test_ocap.py",
+  "agent_guard/tests/test_ocap_lean_parity.py",
+]
+
+# Live macOS Seatbelt (/usr/bin/sandbox-exec) and APFS CoW isolation suites; zero skips on macos-latest.
+[[group]]
+id = "agent-guard-macos"
+lane = "push"
+job = "agent-guard-macos"
+kind = "unittest"
+files = [
+  "agent_guard/tests/test_cli_e2e.py",
+  "agent_guard/tests/test_executors.py",
+  "agent_guard/tests/test_ocap_auth_tx_hardening.py",
+  "agent_guard/tests/test_tx.py",
+  "agent_guard/tests/test_tx_scoped_drift.py",
+]
+
 # ---- release ----
 
 [[group]]
@@ -448,6 +490,7 @@ files = [
 reason = "Each belongs to one finished study: it tests that study's own runner or analysis, and is rerun to repeat the study. Results are not re-derived in CI. A new study's test must be added here or to a group, which is the moment to decide whether something live depends on it."
 files = [
   "empirical/agents/agentdojo-causal-oversight/test_agentdojo_oversight.py",
+  "empirical/agents/b5c-agentdojo-multisuite-v1/test_b5c_multisuite.py",
   "empirical/agents/concern-contrast/test_before_postage.py",
   "empirical/agents/concern-contrast/test_consent.py",
   "empirical/agents/concern-contrast/test_contrast.py",
@@ -490,6 +533,7 @@ files = [
   "empirical/agents/q11-anticapture-canary-v2/test_q11_v2.py",
   "empirical/agents/q11-anticapture-v2/heldout_asym_v1/test_heldout_asym.py",
   "empirical/agents/q11-anticapture-v2/test_q11_v2.py",
+  "empirical/agents/q11-real-oss-v1/test_q11_real_oss.py",
   "empirical/agents/q14-genesis-v2/test_q14_v2.py",
   "empirical/agents/q14-open-probe-v1/test_open_probe_v1.py",
   "empirical/agents/q14-paired-control/test_paired.py",
@@ -518,12 +562,16 @@ files = [
   "empirical/external/crossed-context-harmony-v1/test_crossed_context_harmony.py",
   "empirical/external/dep-cut-resilience-v1/test_dep_cut_resilience.py",
   "empirical/external/meta-revision-contact2-v1/test_contact2.py",
+  "empirical/external/mir-ext-2/test_mir_ext2.py",
   "empirical/external/n1-03-diversity-pace-v1/test_analysis.py",
   "empirical/external/oss-review-capacity-v1/test_analysis.py",
   "empirical/external/q14-ltee-citplus-prospective-v1/test_ltee_route_a.py",
+  "empirical/external/q14-prospective-qold-benchmark-v2/test_evaluator.py",
   "empirical/external/t1-09-open-ontology-supply-v1/test_supply_audit.py",
   "empirical/external/t16-platform-return-v1/scripts/test_t16_gate0.py",
   "empirical/external/t16-platform-return-v1/scripts/test_t16_reversibility.py",
+  "empirical/external/workflow-lattice-blind-v1/test_workflow_lattice_blind.py",
+  "empirical/external/workflow-lattice-blind-v2/test_workflow_lattice_blind_v2.py",
   "empirical/human/kampala-reports/test_returning.py",
   "empirical/human/q5-bearer-return-v1/test_q5_bearer_return.py",
   "empirical/human/wen-mirror-pilot-v2/test_pilot_v2.py",
