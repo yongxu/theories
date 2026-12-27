@@ -1,6 +1,6 @@
 # 見道 · 全史考古图谱与一页全景制高点（2021-05 → 2026-12-16）
 
-> **有意冻结（2026-12-25 注）**：这份静态图谱按设计**冻结于 `36e7c10268`（`2026-12-16`）**，此后不再随现役仓库补录分期、模块或实验。现在 [`data/atlas.json`](data/atlas.json) 共 **`254`** 张卡（含红牌 `DE-01..DE-40`；`DE-34..DE-40` 与 `RET-*` 为冻结后追加的登记，下文正文的 `243` 张、`DE-01..DE-33` 是追加前的口径，以 `atlas.json` 的 `summary` 为准）。**2026-12-16 之后的现役状态**不在这里，而由能自动校验的现役索引承担：[`formal/INDEX.md`](../../formal/INDEX.md)（Lean 模块，与磁盘逐一对照）、[`wen/atlas/`](../../wen/atlas/README.md)（《文》字义与律）、[`empirical/TESTS.md`](../../empirical/TESTS.md)（实证总簿）、[`docs/LOOP.md`](../../docs/LOOP.md)（对齐诚实核对账本）。
+> **有意冻结（2026-12-25 注，2026-12-27 更新计数）**：这份静态图谱按设计**冻结于 `36e7c10268`（`2026-12-16`）**，此后不再随现役仓库补录分期、模块或实验。现在 [`data/atlas.json`](data/atlas.json) 共 **`261`** 张卡（含红牌 `DE-01..DE-47`，共 `74` 张 D 级；`DE-34..DE-47` 与 `RET-*` 为冻结后追加的登记，下文正文的 `243` 张、`DE-01..DE-33` 与 `60` 张 D 级是追加前的口径，以 `atlas.json` 的 `summary` 为准）。**2026-12-16 之后的现役状态**不在这里，而由能自动校验的现役索引承担：[`formal/INDEX.md`](../../formal/INDEX.md)（Lean 模块，与磁盘逐一对照）、[`wen/atlas/`](../../wen/atlas/README.md)（《文》字义与律）、[`empirical/TESTS.md`](../../empirical/TESTS.md)（实证总簿）、[`docs/LOOP.md`](../../docs/LOOP.md)（对齐诚实核对账本）；现役红线规则唯一权威源为 `docs/RED-LINES.zh.md`（`RL-01..RL-10`）。
 
 > **历史快照状态横幅（Frozen Baseline Notice）**：本考古图谱严格冻结于 **`36e7c10268`**（`2026-12-16 01:41 +07:00`）审计瞬间，下文第 1/5/6 节中以现在时描述的欠账（`CoAlignment` 刹车未修、`EX9` `* 2` 重复、`wen4-kernel`/`compiler` 3/3 失败）均指 **R1–R4 闭环之前**的快照现场。查看 **R1–R4 闭环之后**的实时现役状态与剩余敞口，请直接阅读 [**`docs/LOOP.md`（对齐闭环总账）**](../../docs/LOOP.md) 与 [**`docs/README.md`（全景八行地图）**](../../docs/README.md)。
 >
@@ -174,7 +174,7 @@ python3 -B -O wen/scripts/cutover_verify.py --static-only
 ## 八、查询、反向链接与状态刷新（`history/query.py`）
 
 - **一条命令搜遍五视图**：`python3 -B -O history/query.py --all <词>`；默认（不带旗标）只搜图谱与解包件，但会在末尾给出 `Other views with matches: --branches (n), --salvage (n) ...`，零命中不再等于“没有”。中英别名已内建（`大同`/`大同未来`↔`datong`、`中华变化论`/`变化论`↔`zhonghua`、`kernel-0`↔`kernel0`、`MEOS1`↔`meos1`），`--domain` 同时认图谱标签与 `pieces/` 目录名。索引只覆盖路径与卡片字段。不加筛选时，查询有两个以上的词，或加了 `--text`，还会到现役和旧库的 Lean 文件及旧结论的正文里找最接近的。要逐字查找，用 `rg --no-ignore -F`。
-- **红牌状态**：`query.py DE-06` 显示 `[RESOLVED by R1/L1: ...]`，`DE-28` 显示 `[NARROWED: 458→434→368 ...]`（Round 2B 刷新）；`--status standing|narrowed|resolved` 过滤；`--red-cards --numbered` 仅列 `DE-01..DE-33`（不加 `--numbered` 为全部 60 张 D 级）。
+- **红牌状态**：`query.py DE-06` 显示 `[RESOLVED by R1/L1: ...]`，`DE-28` 显示 `[NARROWED: 458→434→368 ...]`（Round 2B 刷新）；`--status standing|narrowed|resolved` 过滤；`--red-cards --numbered` 仅列 `DE-01..DE-47`（不加 `--numbered` 为全部 `74` 张 D 级）。
 - **反向链接**：`query.py --refs <KEY>`（别名 `--backlinks`）由 [`docs/KEYS.toml`](../../docs/KEYS.toml)（仅命名空间，不含边）、`formal/Dao/**/*.lean` 声明与全文字面扫描现场推导，**零手写图**。
 - **修订提示**：卡片的 `location` 指向 `archive/v1-final`、而本地解包副本取自另一修订（如 `refs/salvage/37papers-remediated-20261210` 的 `palomar/Challenge.lean`、P15）时，`build_atlas.py` 自动生成 `revision_note`，`query.py` 与 `index.html` 都会打印，二者不得混为一谈。
 - **`history/branches/` 与 `SALVAGE-INDEX.json`**：[`branches/`](../branches/README.md) 是四条未合入分支相对 merge-base 的**差异叠层**（不是完整仓库副本）；[`SALVAGE-INDEX.json`](../SALVAGE-INDEX.json) 机读索引全部 `refs/salvage/*`。`atlas` 卡片通过 `related_paths` 指向对应叠层（`sub-wen-kernel0-parked-m2` → `kernel0-20261211`，`sub-branch-codex-organizing-action` → `organizing-action-20261216`）。

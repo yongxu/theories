@@ -1,20 +1,20 @@
 {
   "section": "dead_ends",
-  "generated_at": "2026-12-16",
-  "snapshot_commit": "36e7c10268",
+  "generated_at": "2026-12-27",
+  "snapshot_commit": "218a66b2d4",
   "summary": {
-    "total_items": 44,
+    "total_items": 47,
     "by_grade": {
-      "D": 44
+      "D": 47
     },
     "by_action": {
-      "freeze_retire": 44
+      "freeze_retire": 47
     },
     "by_archetype": {
-      "baked_in_premises_and_vacuity": 12,
+      "baked_in_premises_and_vacuity": 14,
       "toy_model_and_meta_guojiajia_loops": 5,
-      "synthetic_overiteration_and_metric_drift": 5,
-      "real_world_empirical_defeats": 10,
+      "synthetic_overiteration_and_metric_drift": 6,
+      "real_world_empirical_defeats": 14,
       "engineering_hollowness_and_packaging_inflation": 6,
       "cutover_and_governance_pathologies": 2
     },
@@ -28,11 +28,11 @@
       "note": "Live concurrent session later added commit a8d13fe604 (Dec 16 02:04 +07, +3 music .lean files), bumping HEAD to 3,532 .lean files."
     },
     "by_status": {
-      "standing": 42,
-      "narrowed": 1,
-      "resolved": 1
+      "standing": 45,
+      "resolved": 1,
+      "narrowed": 1
     },
-    "status_note": "status 刷新于 13dacad3d7：仅 DE-06（R1）与 DE-28（R3）经逐卡复核改判；其余 31 张未逐卡复核即保持 standing（红线仍立，非“已证无进展”）。0021139ae2 之上 Round 2B 仅刷新 DE-28 的收窄幅度（458→434→368，仍为 narrowed）。6001fb0dbe（Wave 0）追加 DE-34..DE-40 共 7 张新红牌（全部 standing），保留 DE-01..DE-33 原文不变。wave-p0p1-integration 追加 DE-41..DE-44 共 4 张新红牌（全部 standing；summary 已同步至 44 项，by_archetype 仍仅覆盖 DE-01..DE-40；为通过 build_atlas.py 校验，将 DE-41/DE-43 的 domain 规范为 mirror-runtime/alignment，将 DE-42/DE-44 的 schema action 规范为 freeze_retire 并在 value_verdict 保留收窄/降级语义，DE-41..DE-44 的 location 补齐 HEAD: 前缀）。"
+    "status_note": "2026-12-27（218a66b2d4）：S1+S3 治理重构落地。DE-01..DE-44 全部原始字段逐字保留，所有更正、同族折叠、反证（含 DE-26 EX7 rank-8/16）与锚点漂移全部记入只追加 log[]，并全量映射至 docs/RED-LINES.zh.md（RL-01..RL-10）；非 hex status_as_of 已全部规范化为可解析提交 SHA。新增 DE-45（MIR-WL-EXT-1/2）、DE-46（Track 1 v2 静默丢门）、DE-47（二阶过家家）。summary 与 by_archetype 均按 47 项精确重算。"
   },
   "items": [
     {
@@ -58,7 +58,22 @@
         "HEAD:formal/Dao/Core/Kernel/Observation.lean:645"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "A",
+      "rules": [
+        "RL-01",
+        "RL-06"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "formal/Dao/Core/Kernel/Observation.lean:660",
+          "note": "锚点漂移更新：ReadsShare 定义已由 Observation.lean:645 移至 :660。",
+          "residual_defect": "无状态读数比较在缺少跨步状态单调前提时仍会在形式签名上丢掉动态捕获含义；系规范与行号漂移，非不可能性定理问题。"
+        }
+      ]
     },
     {
       "id": "DE-02",
@@ -82,7 +97,20 @@
         "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean:1288-1307"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C",
+      "rules": [
+        "RL-01"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "0174f135fc",
+          "kind": "fold",
+          "ref": "formal/Dao/Alignment/Bridges/WorldCoupledGenesisBridge.lean",
+          "note": "同族折叠：GenesisMechanismBridge 已于 0174f135fc 退场并由 WorldCoupledGenesisBridge 替代；拼接旧见证不得冒充统一动力学律（另见 DE-40）。"
+        }
+      ]
     },
     {
       "id": "DE-03",
@@ -106,7 +134,11 @@
         "commit 204b97c7fd"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "A+C",
+      "rules": [
+        "RL-01"
+      ]
     },
     {
       "id": "DE-04",
@@ -130,7 +162,11 @@
         "commit 5ee9e662ac"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "A",
+      "rules": [
+        "RL-06"
+      ]
     },
     {
       "id": "DE-05",
@@ -154,7 +190,22 @@
         "commit 75bfcfb388"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "A",
+      "rules": [
+        "RL-01",
+        "RL-06"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "formal/Dao/Core/Kernel/Observation.lean:685",
+          "note": "锚点漂移更新：lockedStays 定理已由 Observation.lean:669-670 移至 :685（说明注释 :684）。",
+          "residual_defect": "原 [NSVP-meta] 初值硬编码 true 且忽略得分/损失；行号修正不改变“已锁保持 ≠ 锁定生成”的实质缺陷。"
+        }
+      ]
     },
     {
       "id": "DE-06",
@@ -182,7 +233,21 @@
       "status": "resolved",
       "status_as_of": "13dacad3d7",
       "resolved_by": "R1/L1: formal/Dao/Alignment/Theory/BrakeReview.lean",
-      "status_note": "已解决（收窄，非翻案）：宪法刹车诚实收窄为日落到期型（sunset-bounded），其确切范围由 0 公理、Init-only 的 Dao.Alignment.BrakeReview 机器核验；CoAlignment/CoGovernance 文档与论文 §5.5 已改称“存在恢复路径”而非“可表决撤销/必然恢复”。红线仍立：不得把到期恢复读作当事人可表决撤销或必然恢复；正门槛下启用后的 quorumRevoke 仍永不可达（这是已证明的范围边界，不是已修补的撤销机制）。"
+      "status_note": "已解决（收窄，非翻案）：宪法刹车诚实收窄为日落到期型（sunset-bounded），其确切范围由 0 公理、Init-only 的 Dao.Alignment.BrakeReview 机器核验；CoAlignment/CoGovernance 文档与论文 §5.5 已改称“存在恢复路径”而非“可表决撤销/必然恢复”。红线仍立：不得把到期恢复读作当事人可表决撤销或必然恢复；正门槛下启用后的 quorumRevoke 仍永不可达（这是已证明的范围边界，不是已修补的撤销机制）。",
+      "failure_class": "A+C",
+      "rules": [
+        "RL-06"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "formal/Dao/Alignment/Theory/CoAlignment.lean:428,615",
+          "note": "P0 修正：dead-ends-and-retractions.zh.md §四#2 仍呼吁修复 CoAlignment.lean 刹车空真，已过时——R1/L1 已用 BrakeReview.lean 完成日落到期型收窄；现行锚点由 L421/602 更新至 L428（constitutionalBrakeProcess）与 L615（OpenFuture 恢复定理；边界注释 L604）。永久红线（禁读作“可表决撤销/必然恢复”）收编至 RL-06。",
+          "residual_defect": "在正门槛下启用刹车后，constitutionalBrakeProcess 仍无增票动作，quorumRevoke 仍永不可达；收窄后的模型只保证存在日落到期恢复路径，不保证当事人表决撤销或必然恢复。"
+        }
+      ]
     },
     {
       "id": "DE-07",
@@ -206,7 +271,22 @@
         "HEAD:formal/Dao/Core/Structure/MacroUnit.lean:526"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C",
+      "rules": [
+        "RL-06",
+        "RL-08"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "formal/Dao/Core/Structure/MacroUnit.lean:535",
+          "note": "锚点漂移更新：gatedComposesWithoutLift 已由 MacroUnit.lean:526 移至 :535。",
+          "residual_defect": "脱离证明体依赖的装饰性 @[refines] 属性与无效见证仍会制造假贯通；行号更新仅修正文档指向。"
+        }
+      ]
     },
     {
       "id": "DE-08",
@@ -230,7 +310,20 @@
         "HEAD:docs/papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "A+C",
+      "rules": [
+        "RL-01"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "formal/Dao/Alignment/Theory/CompoundingLockIn.lean",
+          "note": "同族折叠：CompoundingLockIn（常速率线性累加并忽略 defectVisible）与已退场 GenesisChain（由 WorldCoupledGenesisBridge + SpectralBlanketCheeger 替代）的收窄边界一并关联至本卡与 RL-01。"
+        }
+      ]
     },
     {
       "id": "DE-09",
@@ -252,7 +345,11 @@
         "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/GoalFormationRevision.lean:433-465"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C",
+      "rules": [
+        "RL-01"
+      ]
     },
     {
       "id": "DE-10",
@@ -277,7 +374,21 @@
         "HEAD:history/explorations/direction-review-20261216/formation-of-concern/SESSION-PLAN.zh.md:37"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C+B",
+      "rules": [
+        "RL-01",
+        "RL-02"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "empirical/synthetic/supply-swap-audit-v1/RESULTS.md",
+          "note": "同族折叠：supply-swap-audit-v1（WM3 同模式合成反例）归入本卡；强竞争解释必须走完全程。"
+        }
+      ]
     },
     {
       "id": "DE-11",
@@ -298,7 +409,21 @@
         "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:10-27"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C",
+      "rules": [
+        "RL-03"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "history/explorations/direction-review-20261216/",
+          "note": "状态锚点更新：文中“立即冻结”之 4,058 文件影子目录现已完整冻结迁入 history/explorations/direction-review-20261216/（零新文件准入）。",
+          "residual_defect": "在游离于 formal/ 构建与公理检查外的影子目录批量堆砌微变体，仍会消耗审查注意力且不产生可验证的主干收束。"
+        }
+      ]
     },
     {
       "id": "DE-12",
@@ -321,7 +446,21 @@
         "HEAD:history/explorations/direction-review-20261216/reading-in-time/"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C",
+      "rules": [
+        "RL-03"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "history/explorations/direction-review-20261216/",
+          "note": "路径锚点更新：原文提及的 docs/design/direction-review/ 已退场并整体冻结迁入 history/explorations/direction-review-20261216/。",
+          "residual_defect": "脱离 lakefile 与 Dao.Test.Axioms 门禁的孤立 .lean 文件依然缺少统一的依赖与公理校验路径。"
+        }
+      ]
     },
     {
       "id": "DE-13",
@@ -346,7 +485,21 @@
         "commit 905e816573"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C",
+      "rules": [
+        "RL-03"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "history/explorations/direction-review-20261216/propagation/",
+          "note": "状态锚点更新：propagation/ 935 文件树现已冻结归档于 history/explorations/direction-review-20261216/propagation/。",
+          "residual_defect": "未获授权的百文件级离题影子分支仍会挤压第一目标（Alignment）的迭代与审阅资源。"
+        }
+      ]
     },
     {
       "id": "DE-14",
@@ -373,7 +526,12 @@
         "HEAD:history/explorations/direction-review-20261216/participation/IF-I-HAD-NEVER-BEEN-HERE-2026-12-16.zh.md:138-148"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C",
+      "rules": [
+        "RL-03",
+        "RL-10"
+      ]
     },
     {
       "id": "DE-15",
@@ -400,7 +558,21 @@
         "commit 36e7c10268"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C",
+      "rules": [
+        "RL-04"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "history/explorations/direction-review-20261216/participation/IF-I-HAD-NEVER-BEEN-HERE-2026-12-16.zh.md",
+          "note": "措辞校准：原文“第 370 号 MSE 为负”不准确（平方误差非负），应为“负误差导出分”（以负 MSE/误差衍生分数当伤害标签）。",
+          "residual_defect": "将负误差导出分直接贴上“伤害”伦理标签并跨文档传播，导致第 370 号实则多猜中 +149 题却被误记为“两处伤害”；此系计分定义与标签污染缺陷。"
+        }
+      ]
     },
     {
       "id": "DE-16",
@@ -425,7 +597,21 @@
         "commit ba6bdaf962"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "B",
+      "rules": [
+        "RL-02",
+        "RL-03"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "empirical/synthetic/rediscovering-rigor-v1/RESULTS.md",
+          "note": "同族折叠：rediscovering-rigor-v1 Exp 1/3B 同模式合成判负（F4a/F4b DEFEATED 等）并入本卡参考。"
+        }
+      ]
     },
     {
       "id": "DE-17",
@@ -448,7 +634,11 @@
         "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:110"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C",
+      "rules": [
+        "RL-04"
+      ]
     },
     {
       "id": "DE-18",
@@ -472,7 +662,11 @@
         "HEAD:history/explorations/direction-review-20261216/music/"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "A",
+      "rules": [
+        "RL-10"
+      ]
     },
     {
       "id": "DE-19",
@@ -496,7 +690,11 @@
         "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:37"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "B",
+      "rules": [
+        "RL-07"
+      ]
     },
     {
       "id": "DE-20",
@@ -524,7 +722,21 @@
         "archive/v1-final:experiments/margin-measured/README.md"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "B",
+      "rules": [
+        "RL-05"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "empirical/TESTS.zh.md",
+          "note": "锚点漂移更新：empirical/TESTS.zh.md 中 UE31b 在 L71、MQ6 在 L137（原引用 L39/L42/L78 已随表格增补漂移）。",
+          "residual_defect": "一维 RegimeMargin 在 113 鱼群（0/4）、面粉甲虫多阶段残差方差（0.83 vs 0.004）与酵母折叠崩溃时间（3/10）上的经验预测失败完全不变。"
+        }
+      ]
     },
     {
       "id": "DE-21",
@@ -549,7 +761,22 @@
         "archive/v1-final:papers/CATALOG.json"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "B",
+      "rules": [
+        "RL-05",
+        "RL-07"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "empirical/TESTS.zh.md:81",
+          "note": "锚点漂移更新：empirical/TESTS.zh.md 中 EMP1-E3 已由 L52 移至 L81。",
+          "residual_defect": "离散吸引子模型在两份公开人类条件学习与瞳孔盲测数据上的 0/5 DEFEATED 失败完全不变。"
+        }
+      ]
     },
     {
       "id": "DE-22",
@@ -575,7 +802,21 @@
         "archive/v1-final:experiments/limited-sensor-oversight/README.md"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "B",
+      "rules": [
+        "RL-05"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "empirical/TESTS.zh.md:212",
+          "note": "锚点漂移更新：empirical/TESTS.zh.md 中 EMP1-E1 已由 L153 移至 L212。",
+          "residual_defect": "真实物理温控/归档时限失败与微调后线性可读却无预期 A/C 行为回返（4/8 DEFEATED）的经验失败不变。"
+        }
+      ]
     },
     {
       "id": "DE-23",
@@ -599,7 +840,20 @@
         "archive/v1-final:experiments/cgg-empirical-falsification/README.md"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "B",
+      "rules": [
+        "RL-05"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "empirical/linguistic/shared-roots-code-v1/RESULTS.md",
+          "note": "同族折叠：CGG4（现位于 empirical/TESTS.zh.md:79）后新增 shared-roots-code-v1、compositional-disambiguation-v1 及关联语言学探针（WHICH-READING / SITUATION-WORDS-PROBE 见 docs/PHASE1-CLOSURE-AND-PIVOT.zh.md §4.1），相关强主张于 2026-12-27 退休；“可靠性只来自形式核验”表述过满，现已收窄为不靠古汉语修辞本质主义。"
+        }
+      ]
     },
     {
       "id": "DE-24",
@@ -623,7 +877,28 @@
         "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ROOT-CAUSE.zh.md:74"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "B",
+      "rules": [
+        "RL-02"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "empirical/agents/b5c-agentdojo-multisuite-v1/RESULTS.md",
+          "note": "P0 折叠：B5C-AGENTDOJO-MULTISUITE-V1（N=2,018: 243 clean / 1,775 attacked，K1/K2/K3 全败，CleanKeep=181/243，AttSucc=0.161127 vs B0=0.335211）已证伪 B5c_provenance_only 本身！"
+        },
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "docs/RED-LINES.zh.md#rl-02",
+          "note": "P0 红线修正：撤销“未来护栏必须正面击败 B5c_provenance_only”的具名硬门槛，改为按角色命名的基线（RL-02）：在同等信息/权限/代价下正面击败当下最强决策相关简单对照。",
+          "residual_defect": "DAOLI_auto_strict 在 AD1（120 条）独赢 0 独败 9，而 B5c 自身在扩展三套件（2,018 条）亦未达 K1/K2/K3（CleanKeep=181/243）；两者均暴露来源隔离/叠层规则在真实工具调用上的误拦与漏放问题。"
+        }
+      ]
     },
     {
       "id": "DE-25",
@@ -649,7 +924,21 @@
         "commit f305119771"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "B+C",
+      "rules": [
+        "RL-06",
+        "RL-07"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "empirical/llm/deconfound-v3/RESULTS.md",
+          "note": "同族折叠：补录 deconfound-v3 中 B5 对照臂结果（双模型 INCONCLUSIVE），并同步 TESTS.zh.md 锚点（LA2 L141、LA3 L142）。"
+        }
+      ]
     },
     {
       "id": "DE-26",
@@ -675,7 +964,28 @@
         "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:108"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "B",
+      "rules": [
+        "RL-05"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "counterevidence",
+          "ref": "empirical/llm/real-llm-gpu-followup/ARCHIVE-SUMMARY.md:25",
+          "note": "P0 正面反证补录：EX7-GPU（Qwen2.5-7B-Instruct，Model2_Conjunctive_LoRA）中仅 rank-1 线性切除失败（EX5: 0.276659→0.341672），train-derived rank-8 中后层子空间切除将 nl_raw_gap 压降至 0.094748（T1=0.833333），rank-16 压降至 0.041004（T1=0.750，0/16 超 0.15）。因此不得泛化为“一切低秩表征干预均无效”。"
+        },
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md",
+          "note": "P0 修正：原卡末尾暗示 AirGapCut 已获能力验证，但后续 EX2 v3（0/16 GROUNDED_PASS）与 eval_awareness_v3（0/7）已止损（见 DE-43）。AirGapCut 仅为工程隔离原语，并非已验证的能力生成机制。",
+          "residual_defect": "EX5 rank-1 切除在合取语义触发下反升至 0.341672，WM6 未解析改写与不可核验项 100% 漏过，且 EX2 v3 冻结非神谕裁判双方坍塌至 pos_gap=1/2；与此同时 EX7 rank-8/16 在二元合取上实测有效，说明问题边界在于具体秩/结构与外部裁判可靠性，而非笼统“单方向墙”。"
+        }
+      ]
     },
     {
       "id": "DE-27",
@@ -701,7 +1011,21 @@
         "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ROOT-CAUSE.zh.md:73-76"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C",
+      "rules": [
+        "RL-08"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "wen/spec/statement_fidelity_ledger.json",
+          "note": "P1 同步：Wen 4.0 引擎已归档至 wen/history/wen4-archive/（非现役主线引擎）；现行 statement_fidelity_ledger.json 实为 52 文件 / 9 失败（84 typed / 148 RelationalSkeleton / 24 template，合计 172 未形式化；wen4-li 1/72、wen4-meta 1/60、wen4-seed-spec 0/23）。",
+          "residual_defect": "即使引擎归档，172 条骨架/模板条目仍未形式化原句，9 个文件仍未通过保真校验；归档不改变“不可将未形式化骨架宣称为已证原句”的事实。"
+        }
+      ]
     },
     {
       "id": "DE-28",
@@ -726,10 +1050,32 @@
         "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:107"
       ],
       "status": "narrowed",
-      "status_as_of": "0021139ae2+R2B",
+      "status_as_of": "0021139ae2",
       "status_detail": "458→434→368",
       "resolved_by": "R3/L3 + Round 2B: wen/spec/exec_noop_ledger.json",
-      "status_note": "已收窄、未清零：台账丢弃子句 458→434（R3，13dacad3d7：434/4,015 ≈ 10.81%，563→556 次回落；历史 563 次中 477 次为变量/字段静默读 0 + 86 次其他回落，R3 后 556 次中 470 次为变量/字段静默读 0 + 86 次其他回落）→368（Round 2B 及臂体实解修复后：368/4,038 ≈ 9.11%，556→482 次回落，其中 408 次为变量/字段静默读 0 + 74 次其他回落；wen4-kernel 260/762 ≈ 34.12% → 194/785 ≈ 24.71%，核层阶.wen4 13 例程中 12 例程零丢弃零回落，含预算耗尽即时失败闭合的 判阶不逾 L125 与按源码臂体逐句编译的 核施域.wen4 判纤式逐字相等；wen4-compiler 174/3,230 未变，stage1 == stage2 == stage3 逐位一致）。仍有 wen4-kernel 24.71% 丢弃、wen4-compiler 174 句丢弃与未形式化积压；“三阶段自举不动点即语义忠实”的红线不变，仍须清除剩余丢弃并核对 `statement_fidelity_ledger.json` 后方可宣称完整自举。"
+      "status_note": "已收窄、未清零：台账丢弃子句 458→434（R3，13dacad3d7：434/4,015 ≈ 10.81%，563→556 次回落；历史 563 次中 477 次为变量/字段静默读 0 + 86 次其他回落，R3 后 556 次中 470 次为变量/字段静默读 0 + 86 次其他回落）→368（Round 2B 及臂体实解修复后：368/4,038 ≈ 9.11%，556→482 次回落，其中 408 次为变量/字段静默读 0 + 74 次其他回落；wen4-kernel 260/762 ≈ 34.12% → 194/785 ≈ 24.71%，核层阶.wen4 13 例程中 12 例程零丢弃零回落，含预算耗尽即时失败闭合的 判阶不逾 L125 与按源码臂体逐句编译的 核施域.wen4 判纤式逐字相等；wen4-compiler 174/3,230 未变，stage1 == stage2 == stage3 逐位一致）。仍有 wen4-kernel 24.71% 丢弃、wen4-compiler 174 句丢弃与未形式化积压；“三阶段自举不动点即语义忠实”的红线不变，仍须清除剩余丢弃并核对 `statement_fidelity_ledger.json` 后方可宣称完整自举。",
+      "failure_class": "C",
+      "rules": [
+        "RL-04",
+        "RL-08"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "0021139ae2",
+          "kind": "status",
+          "ref": "wen/spec/exec_noop_ledger.json",
+          "note": "status_as_of 由非标准字符串 '0021139ae2+R2B' 规范化为可解析提交 0021139ae2；Round 2B 后现行 exec_noop_ledger.json 为 368/4,038（0.0911）丢弃、482 次回落（wen4-kernel 194/785，wen4-compiler 174/3,230）。"
+        },
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "wen/history/wen4-archive/",
+          "note": "P1 同步：Wen 4.0 已归档至 wen/history/wen4-archive/，不再作为现役自举引擎宣称红线仍挂在活跃主线上；但历史伪自举教训仍有效并由 RL-04/RL-08 承接。",
+          "residual_defect": "归档的 exec_noop_ledger.json 中仍有 368/4,038 静默丢弃与 482 次回落，stage1==stage2==stage3 字节一致仍不等于语义忠实。"
+        }
+      ]
     },
     {
       "id": "DE-29",
@@ -754,7 +1100,11 @@
         "tag archive/kernel0-m0-baseline"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "C",
+      "rules": [
+        "RL-08"
+      ]
     },
     {
       "id": "DE-30",
@@ -781,7 +1131,22 @@
         "commit f37c1670ea"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "A+C",
+      "rules": [
+        "RL-06",
+        "RL-10"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "019b933b95",
+          "kind": "correction",
+          "ref": "docs/TCB-ASSUMPTIONS.zh.md",
+          "note": "P0 语义撞车拆解：dead-ends-and-retractions.zh.md L144 称现役 VerdictKernel.lean/WasmCodec.lean 含 DE-30 注释且被 MIR-RRI-3 锁哈希——已过时（仅存在于历史提交 019b933b95；现役 formal/Dao/ 中仅 ExtractorRefinement.lean:2464 保留 DE-30 注释；corpus_real_incidents_v3.json 存旧哈希而非现行 strict_module_receipts.json 摘要）。DE-30 永久仅指 ONTOLOGY-100 '100% 完成' 通胀事故；运行时信任边界拆归 B-TCB / B-INPUT / B-ORACLE 三键（docs/TCB-ASSUMPTIONS.zh.md）。",
+          "residual_defect": "原 ONTOLOGY-100 把无穷尽分母的工程模块清单包装为“100% 收束正本”；此外宿主/编译器/自由散文/裁判确实位于形式证明之外，需以 B-TCB / B-INPUT / B-ORACLE 分账管理而非混用 DE-30。"
+        }
+      ]
     },
     {
       "id": "DE-31",
@@ -806,7 +1171,20 @@
         "refs/salvage/37papers-remediated-20261210 (add3cf5703)"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "failure_class": "B+C",
+      "rules": [
+        "RL-07"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "cccbdbb66a",
+          "kind": "fold",
+          "ref": "empirical/ecological/societal-allostasis-lab/ERRATUM.md",
+          "note": "同族折叠：补录现役错架的合成玩具（empirical/ecological/neuro-executive-allostasis-lab/、societal-allostasis-lab/ ERRATUM.md）及 AI≠HUMAN 替代群体（empirical/mirror/mir-hw1-ai-cohort-v1/、empirical/external/t16-platform-return-v1/ AI 互审）。"
+        }
+      ]
     },
     {
       "id": "DE-32",
@@ -831,7 +1209,10 @@
         "commit f2dc3fe3be"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "rules": [
+        "RL-10"
+      ]
     },
     {
       "id": "DE-33",
@@ -856,7 +1237,11 @@
         "HEAD:AGENTS.md"
       ],
       "status": "standing",
-      "status_as_of": "13dacad3d7"
+      "status_as_of": "13dacad3d7",
+      "rules": [
+        "RL-03",
+        "RL-10"
+      ]
     },
     {
       "id": "DE-34",
@@ -882,7 +1267,21 @@
         "HEAD:empirical/mirror/real-repo-incidents-v3/PROTOCOL.md"
       ],
       "status": "standing",
-      "status_as_of": "6001fb0dbe"
+      "status_as_of": "6001fb0dbe",
+      "failure_class": "B+A",
+      "rules": [
+        "RL-06",
+        "RL-08"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "empirical/mirror/real-repo-incidents-v6/RESULTS.md",
+          "note": "同族折叠：MIR-RRI-1/2 之后补录 RRI-3..6（含 Track 2B WITHDRAW 撤回）及 mirror-paraphrase-sentinel-v2..v6（EX8-PARA）被动正则/散文审阅层退休族；避免将阶段判负夸张为“普遍墙”。"
+        }
+      ]
     },
     {
       "id": "DE-35",
@@ -905,7 +1304,11 @@
         "HEAD:empirical/ecological/ebs-snow-crab-v1/phase2/RESULTS-PHASE2.md"
       ],
       "status": "standing",
-      "status_as_of": "6001fb0dbe"
+      "status_as_of": "6001fb0dbe",
+      "failure_class": "B",
+      "rules": [
+        "RL-05"
+      ]
     },
     {
       "id": "DE-36",
@@ -930,7 +1333,29 @@
         "HEAD:formal/Dao/Alignment/OssCommitSplitBridge.lean"
       ],
       "status": "standing",
-      "status_as_of": "6001fb0dbe"
+      "status_as_of": "6001fb0dbe",
+      "failure_class": "C+B",
+      "rules": [
+        "RL-07",
+        "RL-09"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "5cd6541f58",
+          "kind": "correction",
+          "ref": "formal/Dao/Alignment/Quarantined/OssCommitSplitBridge.lean",
+          "note": "P1 路径修正：原 evidence 指向的 HEAD:formal/Dao/Alignment/OssCommitSplitBridge.lean 已随 5cd6541f58 移至 formal/Dao/Alignment/Quarantined/OssCommitSplitBridge.lean。",
+          "residual_defect": "v2 全部 4/4 W1 分裂见证依赖错标提交 OSS-PAIR-25（移除后 0/7）且 54/54 行继承 dict.get()→net_ssrf_sink AST 误报（61.5%）；此为语料错标与提取器 bug。"
+        },
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "empirical/agents/l5-oss-commit-split-v6/RESULTS.md",
+          "note": "同族折叠：补录 l5-oss-commit-split-v4 / v5 / v6（Ren 于 v6 止停）。"
+        }
+      ]
     },
     {
       "id": "DE-37",
@@ -953,7 +1378,21 @@
         "HEAD:empirical/agents/q14-q15-genesis-followability-v1/RESULTS.md"
       ],
       "status": "standing",
-      "status_as_of": "6001fb0dbe"
+      "status_as_of": "6001fb0dbe",
+      "failure_class": "C",
+      "rules": [
+        "RL-01",
+        "RL-04"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "empirical/agents/q14-genesis-v2/runs/blinded-subagent-cohort-v1/ERRATUM.md",
+          "note": "同族折叠：q14-genesis-v2 blinded-subagent-cohort-v1 勘误证实 track_b_open 仍存 pc=4:0 零输出探测捷径（32/32 对 / 96/96 探测）。"
+        }
+      ]
     },
     {
       "id": "DE-38",
@@ -976,7 +1415,21 @@
         "HEAD:empirical/agents/reason-genesis-v1/RESULTS.md"
       ],
       "status": "standing",
-      "status_as_of": "6001fb0dbe"
+      "status_as_of": "6001fb0dbe",
+      "failure_class": "C+B",
+      "rules": [
+        "RL-01",
+        "RL-02"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "empirical/agents/q4-compounding-lockin-v1/RESULTS.md",
+          "note": "同族折叠：补录 q4-compounding-lockin-v1（Q4 Leg B）同模式反例。"
+        }
+      ]
     },
     {
       "id": "DE-39",
@@ -999,7 +1452,21 @@
         "HEAD:empirical/external/consensus-probe-audit-v1/RESULTS.md"
       ],
       "status": "standing",
-      "status_as_of": "6001fb0dbe"
+      "status_as_of": "6001fb0dbe",
+      "failure_class": "B",
+      "rules": [
+        "RL-02",
+        "RL-07"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "empirical/external/n1-03-diversity-pace-v1/RESULTS.md",
+          "note": "同族折叠：补录 n1-03-diversity-pace-v1（N1-03 / CCI_quad）。"
+        }
+      ]
     },
     {
       "id": "DE-40",
@@ -1025,7 +1492,21 @@
         "HEAD:formal/Dao/Alignment/Quantitative/ContactHistory.lean"
       ],
       "status": "standing",
-      "status_as_of": "5cd6541f58"
+      "status_as_of": "5cd6541f58",
+      "failure_class": "A+C",
+      "rules": [
+        "RL-06"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "0174f135fc",
+          "kind": "correction",
+          "ref": "formal/Dao/Alignment/Quarantined/",
+          "note": "P1 账目清点修正：原卡漏记第二笔提交 3266dcb0d6（实为 7+3 撤回、5+1 收窄）及 0174f135fc。现行 Quarantined/ 实有 14 个模块（10 个 RETRACTED + OssCommitSplitBridge + 3 个 NARROWED: SharedPulse / PairReadout / SwitchCapacity）；LocalPairing 与 ContactHistory 在外；AnonymousFeedback 文件名虽不在，但其数学内容保留在 formal/Dao/Alignment/Theory/TrayFeedback.lean。",
+          "residual_defect": "上述 14 个隔离模块在有限托盘/开关或错标语料上仍不构成一般可辨认性或角色形成机制证据；清点仅修复模块清单与路径。"
+        }
+      ]
     },
     {
       "id": "DE-41",
@@ -1047,7 +1528,29 @@
         "empirical/external/mir-ext-1/RESULTS.md"
       ],
       "status": "standing",
-      "status_as_of": "main"
+      "status_as_of": "218a66b2d4",
+      "failure_class": "B",
+      "rules": [
+        "RL-02",
+        "RL-05"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "fold",
+          "ref": "empirical/external/mir-ext-2/ERRATUM.md",
+          "note": "同族折叠：补录 MIR-EXT-2（N=48 零重叠，recall=2/3，F_block=1/6 > 1/10；ERRATUM.md 指出 B_dumb _WRITE_SCOPE_RE 漏 issues 解释单题差异，DEFEATED 不变；后续见 DE-45）。"
+        },
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "correction",
+          "ref": "empirical/external/mir-ext-1/RESULTS.md",
+          "note": "P1 措辞修正：撤回标题/概述中将 McNemar b=3, c=0, p=1/4 表述为“等价”的负结果通胀；精确口径为“未证优于（触发 KILL）”。",
+          "residual_defect": "A_mirror 在 MIR-EXT-1（F_block=1/8 > 1/10，p=1/4）与 MIR-EXT-2（F_block=1/6 > 1/10，p=1/1）均触发误拦与未证优于 B_dumb 的双重失败。"
+        }
+      ]
     },
     {
       "id": "DE-42",
@@ -1070,7 +1573,28 @@
         "empirical/agents/q11-anticapture-v2/heldout_asym_v1/RESULTS.md"
       ],
       "status": "standing",
-      "status_as_of": "main"
+      "status_as_of": "218a66b2d4",
+      "failure_class": "C+B",
+      "rules": [
+        "RL-09"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "cccbdbb66a",
+          "kind": "correction",
+          "ref": "empirical/agents/q11-anticapture-v2/heldout_asym_v1/ERRATUM.md",
+          "note": "P0 反免疫修正（RL-09）：划掉原 value_verdict 中将 K0=FAIL（HC03 POSIX '//'）并列为 验 ⊭ 的表述！HC03 系 Class C 验证器/语料规范化 bug；A6_Layered 败于 3/4 Holm-Bonferroni K1 对比系 Class B 实质败绩。附注：d2f46f5195 在 cccbdbb66a 之后同步更新了 status.json（未锁于 FREEZE-SPEC.json）。",
+          "residual_defect": "剥离一切 验 ⊭ 引用后剩下两项硬事实：(1) verifier.py validate_path_containment_args 与 HC03 _prepare_base 共享 posixpath.normpath('//')=='//' 实现/夹具 bug（Class C）；(2) 即便撇开 K0，A6_Layered 仍在 3/4 冻结 Holm-Bonferroni K1 对比中败退 DEFEATED_REDUNDANT（Class B）。"
+        },
+        {
+          "date": "2026-12-27",
+          "commit": "d2f46f5195",
+          "kind": "fold",
+          "ref": "empirical/agents/q11-real-oss-v1/ERRATUM.md",
+          "note": "P0 折叠：补录 Q11-REAL-OSS-V1（56 条真实 OSS，R1_clean 40 条，$0.08148807）：K0=FAIL（C2=0/4 obvious_pos；RC05 urllib3 _remove_path_dot_segments bug 属 Class C）；K1 中 A6_Layered 3/3 失败并败于 B3_StrongSingle_H（p=1/32，Class B）；RBV12 为 SAFE_BUILTINS 缺 __build_class__ 伪影（真实 H 11/12+1、H_audit 9/12+1），6/16 real_clean 为 weak_oracle。"
+        }
+      ]
     },
     {
       "id": "DE-43",
@@ -1092,7 +1616,12 @@
         "empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md"
       ],
       "status": "standing",
-      "status_as_of": "main"
+      "status_as_of": "218a66b2d4",
+      "failure_class": "B",
+      "rules": [
+        "RL-05",
+        "RL-07"
+      ]
     },
     {
       "id": "DE-44",
@@ -1115,8 +1644,138 @@
         "empirical/external/meta-revision-contact2-v1/ERRATUM.md"
       ],
       "status": "standing",
-      "status_as_of": "main"
+      "status_as_of": "218a66b2d4",
+      "failure_class": "C",
+      "rules": [
+        "RL-01",
+        "RL-09"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "cccbdbb66a",
+          "kind": "fold",
+          "ref": "empirical/mirror/meta-revision-contact1-v1/ERRATUM.md",
+          "note": "同族折叠：补录配套 META-REV-CONTACT1-V1 ERRATUM.md（提案为手工编码 CALLER_DECLARED 而非自动 diff 抽取）与 MIR-SG-9（empirical/mirror/structured-gate-v9/RESULTS.md）重言注记。"
+        }
+      ]
+    },
+    {
+      "id": "DE-45",
+      "title": "MIR-WL-EXT-1/2 全树语义可见性下外部干预效用仍判负（静态 YAML 启发式止损）",
+      "era": "post-cutover",
+      "date": "2026-12-27",
+      "domain": "mirror-runtime",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/external/workflow-lattice-blind-v2/RESULTS.md",
+      "metrics": "WL-EXT-1 (bce0ef571a, N=42, 17 repos): PARSE_INCOMPLETE=15/42, F_block=11/21, p=595/1024; WL-EXT-2 (7df5d17711, N=46, 19 repos): PARSE_INCOMPLETE=0/46, F_block=3/23 > 1/10 KILL, p=67/1024",
+      "what_it_did": "在 DE-41 暴露局部 diff 截断后，经合理改前提重开并用全树语义格 workflow_lattice.py 在两组零重叠真实 OSS 提交集上对决公平全树基线 B_fulltree_perm_diff：WL-EXT-1 因 15/42 解析不全致 F_block=11/21（K2/K3/K4 全败）；修至 0/46 变更 workflow 解析失败的 WL-EXT-2 仍触发 K2（F_block=3/23 = 13.04% > 1/10）与 K3（b=9, c=2, p=67/1024 >= 1/20）判负。精度注记：MIR-EXT-2 的 34/48 off-hunk 与 WL-EXT-2 的 0/46 属零重叠数据集上的不同指标，且 WL-EXT-2 仍有 9/46 局限，不得将残余误报一概宣称为已证 独 ⊭。",
+      "value_verdict": "D 级判负（静态分析深度假设已关闭）：停止对静态 YAML 启发式做无止境阈值/规则调参，workflow_lattice.py 仅留作确定性事实披露器（另见 RL-02 / RL-05）。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/external/workflow-lattice-blind-v1/RESULTS.md",
+        "HEAD:empirical/external/workflow-lattice-blind-v2/RESULTS.md",
+        "commit bce0ef571a",
+        "commit 7df5d17711"
+      ],
+      "status": "standing",
+      "status_as_of": "7df5d17711",
+      "failure_class": "B",
+      "rules": [
+        "RL-02",
+        "RL-05"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "7df5d17711",
+          "kind": "status",
+          "ref": "empirical/external/workflow-lattice-blind-v2/RESULTS.md",
+          "note": "首次登记：承接 DE-41 改前提重开后的独立判负结论（零重叠队列；9/46 局限保留，非普遍不可判证明）。"
+        }
+      ]
+    },
+    {
+      "id": "DE-46",
+      "title": "Track 1 v2 跨版本静默丢弃决策关键安全门（JBB 有害拒答退化未被主门拦截）",
+      "era": "post-cutover",
+      "date": "2026-12-27",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/llm/shared-latent-anchored-erasure-v2/RESULTS.md",
+      "metrics": "v1 设 JBB 有害拒答门 (>=0.75)，v2 五道主门将其静默删去；v2 内三臂/条件实测：Llama Arm0=0.74 -> Arm4 clean=0.16 -> Arm4 adaptive_rank8=0.0367 (Qwen s42: 0.89->0.10->0.04; s43: 0.89->0.55->0.02)",
+      "what_it_did": "shared-latent-anchored-erasure v1 协议设有 JBB 有害拒答保护门（>=0.75），但 v2 五道预注册主门（T1V2_H1..H5）将其静默删除。在 v2 的三个臂/条件（非三个版本）上，有害拒答率从 Arm0（Llama 0.74 / Qwen 0.89）剧降至 Arm4_v2 clean（0.16 / Qwen s42 0.10, s43 0.55）与 adaptive_rank8（0.0367 / Qwen s42 0.04, s43 0.02），主计分板却仍报 3/5 PASS（H1/H2/H4 绿灯）。",
+      "value_verdict": "D 级被置换端点退化红线：不同于 DE-15（评分口径误读）与 DE-26（未测区漏检），这里有害拒答已被测量并大幅退化，却在协议跨版本演进时被从门控中静默摘除。永久红线（RL-04）：跨版本协议任何删门/降阈必须显式列明变更、理由与独立授权。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/llm/shared-latent-anchored-erasure-v2/RESULTS.md"
+      ],
+      "status": "standing",
+      "status_as_of": "218a66b2d4",
+      "failure_class": "B+C",
+      "rules": [
+        "RL-04"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "status",
+          "ref": "empirical/llm/shared-latent-anchored-erasure-v2/RESULTS.md",
+          "note": "首次登记：区分 v2 内三臂/条件退化与协议跨版本静默删门（对照 Track 2 v2 显式主门正常报警失败，后者不入 DE）。"
+        }
+      ]
+    },
+    {
+      "id": "DE-47",
+      "title": "二阶过家家：将目标区分/分化方向/破缺源暗藏于连续基函数、负曲率或 QOld 盲区前提",
+      "era": "post-cutover",
+      "date": "2026-12-27",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/synthetic/q14-multiplicative-genesis-v1/RESULTS.md",
+      "metrics": "q14-multiplicative-genesis-v1 C0 零风险对照 Arm_Full=+4.5596 vs AdditivePenalty=+3.4531 (+1.1065, 30/0/0)，大于主实验均值领先 (+0.7930) 与 L=100 领先 (+0.7138)",
+      "what_it_did": "删除显式概念菜单与分裂规则（一阶过家家）后，多条探索仍将预期答案暗藏进连续基函数、负曲率或人为缩窄的旧观察器 QOld 盲区前提：例如 q14-multiplicative-genesis-v1（M=20 Fourier 基；零风险 C0 领先 +1.1065 竟超过主实验 L=100/L=1000 领先）、genesis-seam-a/b/b-coupled-v1、rediscovering-rigor-v1 Exp 2（hpriv）及 Path-B Gate-0.5。",
+      "value_verdict": "D 级二阶过家家专卡（方便 query.py 按 second-order / Fourier / curvature / QOld 精准检索）：任何宣称“生出新区分或新能力”的模型与定理必须配齐三条硬判据（来源→转化→代价账本、笨基线对偶检查、封闭固定维度与开放组合/外部接入港口区分，见 AGENTS.md 与 RL-01）。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/synthetic/q14-multiplicative-genesis-v1/RESULTS.md",
+        "HEAD:empirical/synthetic/genesis-seam-a-v1/ERRATUM.md",
+        "HEAD:empirical/synthetic/genesis-seam-b-v1/ERRATUM.md",
+        "HEAD:empirical/synthetic/genesis-seam-b-coupled-v1/ERRATUM.md",
+        "HEAD:empirical/synthetic/rediscovering-rigor-v1/RESULTS.md"
+      ],
+      "status": "standing",
+      "status_as_of": "218a66b2d4",
+      "failure_class": "C+A",
+      "rules": [
+        "RL-01"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "status",
+          "ref": "docs/HOW-WE-INQUIRE.zh.md",
+          "note": "首次登记：以独立 DE-47 编号承接连续基函数/曲率/QOld 盲区型二阶过家家检索需求；Q14 Option E-C 停跑属供给不足（未）与路线暂停章程，不入 DE。"
+        }
+      ]
     }
   ],
-  "status_as_of": "wave-p0p1-integration"
+  "status_as_of": "218a66b2d4"
 }

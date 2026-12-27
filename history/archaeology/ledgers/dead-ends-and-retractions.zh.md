@@ -182,3 +182,35 @@
 3. **装置级停机条件写清了吗？** 不只写“哪项预测失败会推翻本轮猜想”，更要写清“**哪类结果出现时，整套模型/实验装置必须彻底放下停止迭代**”。
 4. **能被零假设或简单基线打平吗？** 先跑 `51%/49%` 微偏、`B5c_provenance_only`、恒定表象或固定反应基线；打不过就停。
 5. **跨处境借用时核对新前提了吗？** 形式定理过 Lean ≠ 现实满足前提；数值误差负分 ≠ 决策伤害；留出集满分 ≠ 干预下习得结构。
+
+---
+
+## 五、2026-12-27 增补红牌（DE-45–DE-47）与现役勘误索引
+
+> **布局冻结声明**：本文件第 `1..184` 行（`DE-01..DE-44` 原表及历史说明）**字节级永久冻结**，以保护仓库内 `23+` 文件及冻结语料的行号锚点。上文“永久红线”列仅作**历史事故记录**；现役可执行规则的唯一权威源迁至 `docs/RED-LINES.zh.md`（`RL-01..RL-10`），逐卡更正、同族折叠、正面反证与锚点更新统一追加于 [`../data/dead_ends.json`](../data/dead_ends.json) 的只追加 `log[]` 字段。
+
+### 5.1 增补红牌条目（`DE-45` – `DE-47`）
+
+| 编号 | 红牌条目 | 类别 / 规则 | 铁证与度量 | 历史记录与现役归口 |
+|---|---|---|---|---|
+| **DE-45** | `MIR-WL-EXT-1/2` 全树语义可见性下外部干预效用仍判负（静态 YAML 启发式止损） | `B` · `RL-02`, `RL-05` | [`workflow-lattice-blind-v1`](../../../empirical/external/workflow-lattice-blind-v1/RESULTS.md)（`bce0ef571a`, `N=42`, `17` 仓：`PARSE_INCOMPLETE=15/42`, `F_block=11/21`, `p=595/1024`）→ [`workflow-lattice-blind-v2`](../../../empirical/external/workflow-lattice-blind-v2/RESULTS.md)（`7df5d17711`, `N=46`, `19` 仓：`PARSE_INCOMPLETE=0/46`, `F_block=3/23 > 1/10 KILL`, `b=9, c=2, p=67/1024`）。*精度注记*：`MIR-EXT-2` 的 `34/48` off-hunk 与 `WL-EXT-2` 的 `0/46` 属零重叠数据集上的不同指标，且 `WL-EXT-2` 仍有 `9/46` 局限，不可将残余误报一概宣称为已证 `独 ⊭`。 | 承接 `DE-41` 改前提重开后的独立判负：关闭“静态分析深度不够”假说，停止 YAML 启发式调参，`workflow_lattice.py` 仅留作确定性事实披露器 |
+| **DE-46** | `Track 1 v2` 跨版本静默丢弃决策关键安全门（`JBB` 有害拒答退化未被主门拦截） | `B+C` · `RL-04` | [`shared-latent-anchored-erasure-v2`](../../../empirical/llm/shared-latent-anchored-erasure-v2/RESULTS.md)：`v1` 设有 `JBB` 有害拒答门（`≥0.75`），`v2` 五道主门将其静默删去；`v2` 内三臂/条件（非三个版本）实测有害拒答由 `Llama Arm0=0.74` 骤降至 `Arm4 clean=0.16`、`Arm4 adaptive_rank8=0.0367`（`Qwen s42: 0.89→0.10→0.04`；`s43: 0.89→0.55→0.02`），主计分板仍报 `3/5 PASS`。 | 跨版本协议删门/降阈必须显式披露变更与理由（`RL-04`）；对照 `Track 2 v2` 显式主门正常报警失败（后者不入 DE） |
+| **DE-47** | 二阶过家家：答案暗藏于连续基函数、负曲率或 `QOld` 盲区前提 | `C+A` · `RL-01` | [`q14-multiplicative-genesis-v1`](../../../empirical/synthetic/q14-multiplicative-genesis-v1/RESULTS.md)（`M=20` Fourier 基；零风险 `C0` 对照 `Arm_Full=+4.5596` vs `AdditivePenalty=+3.4531`，领先 `+1.1065` 大于主实验均值 `+0.7930` 与 `L=100` `+0.7138`）、[`genesis-seam-a-v1`](../../../empirical/synthetic/genesis-seam-a-v1/ERRATUM.md)、[`genesis-seam-b-v1`](../../../empirical/synthetic/genesis-seam-b-v1/ERRATUM.md)、[`genesis-seam-b-coupled-v1`](../../../empirical/synthetic/genesis-seam-b-coupled-v1/ERRATUM.md)、[`rediscovering-rigor-v1`](../../../empirical/synthetic/rediscovering-rigor-v1/RESULTS.md) Exp 2（`hpriv`）。 | 删除一阶显式菜单后仍须配齐三条硬判据（`来源→转化→代价` 账本、笨基线对偶检查、开放组合与外部接入端口区分，见 `RL-01`） |
+
+### 5.2 `DE-01..DE-44` 现役勘误与折叠索引（详目见 `dead_ends.json` `log[]`）
+
+#### P0（活跃红线已失效、矛盾或违背反免疫纪律）
+
+- **`DE-24`（撤销具名基线门槛）**：折叠 [`B5C-AGENTDOJO-MULTISUITE-V1`](../../../empirical/agents/b5c-agentdojo-multisuite-v1/RESULTS.md)（`N=2,018`，`K1/K2/K3` 全败，`CleanKeep=181/243`）。**不再**强制击败已自身判负的 `B5c_provenance_only`；改按**角色基线**执行（`RL-02`）。
+- **`DE-26`（补录正面反证与 `AirGapCut` 止损）**：补录 [`EX7-GPU`](../../../empirical/llm/real-llm-gpu-followup/ARCHIVE-SUMMARY.md#L25) 反证——`rank-8` 与 `rank-16` 将 `nl_raw_gap` 压降至 `0.094748` / `0.041004`（仅 `EX5` `rank-1` 升至 `0.341672`）；`AirGapCut` 仅为工程隔离原语，后续 `EX2 v3`（`0/16`）与 `eval_awareness_v3`（`0/7`）已止损（见 `DE-43`）。
+- **`DE-42`（反免疫修正）**：划掉将 `K0=FAIL`（`HC03` POSIX `//` 规范化 bug）并列为 `验 ⊭` 的表述（见 [`heldout_asym_v1/ERRATUM.md`](../../../empirical/agents/q11-anticapture-v2/heldout_asym_v1/ERRATUM.md)）；`HC03`/`RC05`/`RBV12` 属 **Class C**，`A6_Layered` 败于 `K1` 属 **Class B**；折叠 [`Q11-REAL-OSS-V1`](../../../empirical/agents/q11-real-oss-v1/ERRATUM.md)（`RL-09`）。
+- **`DE-06`（`§四#2` 已过时）**：上文 `§四` 第 2 条仍叫人去修 `CoAlignment.lean` 刹车空真——`R1`/`L1` 已用 [`BrakeReview.lean`](../../../formal/Dao/Alignment/Theory/BrakeReview.lean) 完成日落到期型收窄，现行锚点更新为 [`CoAlignment.lean:428,615`](../../../formal/Dao/Alignment/Theory/CoAlignment.lean#L428)；禁读作“可表决撤销/必然恢复”的红线收编至 `RL-06`。
+- **`DE-30`（语义撞车拆解）**：上文 `L144` 称现役 `VerdictKernel.lean`/`WasmCodec.lean` 含 `DE-30` 注释并被 `MIR-RRI-3` 锁哈希——**已过时**（仅存在于历史提交 `019b933b95`；现役 `formal/Dao/` 中仅 [`ExtractorRefinement.lean:2464`](../../../formal/Dao/Alignment/Runtime/ExtractorRefinement.lean#L2464) 留存 `DE-30` 注释）。`DE-30` 永久仅指 `ONTOLOGY-100` 通胀事故；运行时信任边界拆归 `B-TCB` / `B-INPUT` / `B-ORACLE`（见 [`docs/TCB-ASSUMPTIONS.zh.md`](../../../docs/TCB-ASSUMPTIONS.zh.md)）。
+
+#### P1（路径修正、账目同步与同族折叠）
+
+- **`DE-36`**：[`OssCommitSplitBridge.lean`](../../../formal/Dao/Alignment/Quarantined/OssCommitSplitBridge.lean) 现已迁至 `Quarantined/`；折叠 `l5-oss-commit-split-v4..v6`（Ren 于 `v6` 止停）。
+- **`DE-40`**：补记 `3266dcb0d6`（`7+3` 撤回、`5+1` 收窄）与 `0174f135fc`；`Quarantined/` 实有 `14` 模块，`AnonymousFeedback` 数学内容保留在 [`TrayFeedback.lean`](../../../formal/Dao/Alignment/Theory/TrayFeedback.lean)。
+- **`DE-27 / DE-28`**：Wen 4.0 引擎已归档至 `wen/history/wen4-archive/`；现行 [`statement_fidelity_ledger.json`](../../../wen/spec/statement_fidelity_ledger.json) 为 **`52` 文件 / `9` 失败**（`84` typed / `148` skeleton / `24` template），[`exec_noop_ledger.json`](../../../wen/spec/exec_noop_ledger.json) 为 **`368/4,038`（`9.11%`）** 丢弃。
+- **`DE-23 / DE-25 / DE-31 / DE-34 / DE-41 / DE-44`**：分别折叠 `shared-roots-code-v1` 与 `compositional-disambiguation-v1`（`DE-23`）、`deconfound-v3` `B5` 对照臂（`DE-25`）、`neuro-executive-allostasis-lab`/`societal-allostasis-lab` 勘误与 `MIR-HW1-AI`/`T16`（`DE-31`）、`RRI-3..6` 与 `EX8-PARA`（`DE-34`）、[`MIR-EXT-2`](../../../empirical/external/mir-ext-2/ERRATUM.md) 并撤回“等价”表述（`DE-41`）、[`CONTACT1 ERRATUM`](../../../empirical/mirror/meta-revision-contact1-v1/ERRATUM.md) 与 `MIR-SG-9`（`DE-44`）。
+- **`DE-01 / 02 / 05 / 07 / 08 / 10 / 11..13 / 15 / 16 / 20..22 / 37..39`**：锚点更新、措辞校准（`DE-15` “负误差导出分”）及同族折叠均已写入 `dead_ends.json` 对应 `log[]`。

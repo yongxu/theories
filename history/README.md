@@ -20,13 +20,13 @@ Before writing a proof, or saying that something is missing, ask [`history/query
 python3 -B -O history/query.py "Where someone sees only a reading, the largest set of states from which one action can always be chosen that keeps the guard"
 ```
 
-One word queries the full-history atlas, red cards (`DE-01..DE-44`) and unpacked pieces by name (zero dependencies, read-only, human & `--json` output); add `--text` to look inside the files as well:
+One word queries the full-history atlas, red cards (`DE-01..DE-47`) and unpacked pieces by name (zero dependencies, read-only, human & `--json` output); add `--text` to look inside the files as well:
 
 ```bash
 python3 -B -O history/query.py UmegakiDPI
 python3 -B -O history/query.py --all 大同
 python3 -B -O history/query.py DE-06
-python3 -B -O history/query.py --red-cards --numbered --limit 40
+python3 -B -O history/query.py --red-cards --numbered --limit 47
 python3 -B -O history/query.py --refs splitPassesBad
 python3 -B -O history/query.py --branches 29d6783ebd
 python3 -B -O history/query.py --pieces --grade A --limit 10
@@ -58,12 +58,12 @@ Choose the view that matches your question (or search all five at once with `pyt
 
 ### View A · Era Timeline & Red-Card Archaeology (`history/archaeology/`)
 
-Start here to understand **when** an idea arose, **what** falsified or narrowed it, and **which dead ends (`DE-01..DE-44`) must not be repeated**:
+Start here to understand **when** an idea arose, **what** falsified or narrowed it, and **which dead ends (`DE-01..DE-47`) must not be repeated**:
 
-- [**One-Page Synthesis (`archaeology/README.zh.md`)**](archaeology/README.zh.md) — Ten-epoch timeline (`2021-05 → 2026-12-16`), 243-item scorecard, dual-axis rubric, and Ren's Full-Picture Ruling.
+- [**One-Page Synthesis (`archaeology/README.zh.md`)**](archaeology/README.zh.md) — Ten-epoch timeline (`2021-05 → 2026-12-16`), frozen atlas scorecard, dual-axis rubric, and Ren's Full-Picture Ruling.
 - [**Offline Interactive Atlas (`archaeology/index.html`)**](archaeology/index.html) — Zero-dependency single-file browser (`file://`-safe) with filterable cards, direct links into unpacked `history/pieces/`, and copyable `git show` anchors.
 - [**Five Historical Lenses (`archaeology/FIVE-LENSES.zh.md`)**](archaeology/FIVE-LENSES.zh.md) — Truth, Farthest Reach, Load-Bearing Connections, System Wisdom, and Clarified Dynamics.
-- [**Red-Card Dead Ends & Retractions (`archaeology/ledgers/dead-ends-and-retractions.zh.md`)**](archaeology/ledgers/dead-ends-and-retractions.zh.md) — `DE-01..DE-44` permanent red lines.
+- [**Red-Card Dead Ends & Retractions (`archaeology/ledgers/dead-ends-and-retractions.zh.md`)**](archaeology/ledgers/dead-ends-and-retractions.zh.md) — `DE-01..DE-47` historical incident ledger (active rules live in [`docs/RED-LINES.zh.md`](../docs/RED-LINES.zh.md)).
 - [**Cross-Model Independent Review (`archaeology/ledgers/cross-model-review.zh.md`)**](archaeology/ledgers/cross-model-review.zh.md) — Warm/cold GPT Astra 6.3, independent Claude Opus 5.5, and Gemini Neon audit matrix.
 
 ### View B · Missing-Piece Domain Pull (`history/pieces/`)

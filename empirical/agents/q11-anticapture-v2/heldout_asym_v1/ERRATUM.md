@@ -39,3 +39,9 @@ In contrast to `K0`, the `K1` outcome is **not** a bug or artifact:
 - The exact rational `λ = missCost / dosCost` Pareto frontier (`独 ⊭`, `thresholdValueUnderdetermined`) remains intact as a **diagnostic** on this author-constructed pool (Regime I `R1_clean`: `A5` on `[0, 4/33]`, `A3` on `[4/33, 4/3]`, `A4`/`A6` on `[4/3, +∞)`; Regime I `R1_FA`: `B1` on `[0, 1/2]`, `A4`/`A6`/`B3` on `[1/2, +∞)`; Regime II `R2_clean`: `A6` point estimate across `[0, +∞)` though without Holm-Bonferroni significance vs. `A4`/`A5`).
 - Single-run freeze integrity (`$0.15003059` USD paid spend, `0` retries, `0` post-hoc edits) and all original frozen files remain untouched.
 - `DE-30` author-constructed pool limitations remain in force: does not establish external OSS PR rates, `EX1` immunity, or human committee behavior.
+
+---
+
+## Addendum (`2026-12-27`) — `status.json` Post-Erratum Sync Note
+
+Note on the "Freeze Integrity" bullet above: `status.json` was subsequently synced in commit `d2f46f5195` (after erratum commit `cccbdbb66a`) to surface the `2026-12-27` erratum summary and `erratum_path` field (`status.json` is not SHA-256-locked by `FREEZE-SPEC.json`). All hash-locked files (`RESULTS.md`, `FREEZE-SPEC.json`, `PROTOCOL.md`, `heldout_corpus.json`, and `runs/`) remain untouched.
