@@ -266,9 +266,9 @@ def _compute_red_card_stats(repo_root: Path) -> dict[str, int | str]:
     numbered: list[tuple[int, str]] = []
     for item in items:
         if isinstance(item, dict) and isinstance(item.get("id"), str):
-            m = DE_NUM_RE.fullmatch(item["id"].strip())
+            m = DE_NUM_RE.fullmatch(item["id"])
             if m:
-                numbered.append((int(m.group(1)), item["id"].strip()))
+                numbered.append((int(m.group(1)), item["id"]))
     if not numbered:
         return {}
     numbered.sort(key=lambda pair: pair[0])

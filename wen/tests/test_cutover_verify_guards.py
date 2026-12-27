@@ -1760,7 +1760,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
     def test_check1c_atlas_full_parity_and_canonical_de_ids(self) -> None:
         de = self._base_dead_ends()
         atlas = json.loads(json.dumps(de))
-        atlas["source_summaries"] = {"dead_ends": {"by_archetype": dict(de["summary"]["by_archetype"])}}
+        atlas["source_summaries"] = {"dead_ends": json.loads(json.dumps(de["summary"]))}
         self.assertEqual(CV.check_dead_ends_atlas_parity(de, atlas), [])
 
         atlas["items"][0]["log"] = []
@@ -1769,6 +1769,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
         atlas["items"][0]["archetype"] = "real_world_empirical_defeats"
         atlas["items"][0]["evidence_commit"] = "deadbeef00"
         atlas["source_summaries"]["dead_ends"]["by_archetype"] = {"real_world_empirical_defeats": 1}
+        atlas["source_summaries"]["dead_ends"]["status_note"] = "stale note"
         errs = CV.check_dead_ends_atlas_parity(de, atlas)
         self.assertTrue(any("DE-01.log drifted" in e for e in errs), errs)
         self.assertTrue(any("DE-01.status drifted" in e for e in errs), errs)
@@ -1776,12 +1777,13 @@ class TestS5GovernanceChecks(unittest.TestCase):
         self.assertTrue(any("DE-01.archetype drifted" in e for e in errs), errs)
         self.assertTrue(any("DE-01.evidence_commit presence drifted" in e for e in errs), errs)
         self.assertTrue(any("source_summaries.dead_ends.by_archetype drifted" in e for e in errs), errs)
+        self.assertTrue(any("source_summaries.dead_ends.status_note drifted" in e for e in errs), errs)
 
         # Missing vs null presence mismatch must fail
         de_null = self._base_dead_ends()
         de_null["items"][0]["rules_note"] = None
         atlas_missing = json.loads(json.dumps(self._base_dead_ends()))
-        atlas_missing["source_summaries"] = {"dead_ends": {"by_archetype": dict(de_null["summary"]["by_archetype"])}}
+        atlas_missing["source_summaries"] = {"dead_ends": json.loads(json.dumps(de_null["summary"]))}
         errs_pres = CV.check_dead_ends_atlas_parity(de_null, atlas_missing)
         self.assertTrue(any("DE-01.rules_note presence drifted" in e for e in errs_pres), errs_pres)
 
@@ -1832,6 +1834,10 @@ class TestS5GovernanceChecks(unittest.TestCase):
             bad_evc_fmt["items"][0]["evidence_commit"] = "main"
             errs_evc_fmt = CV.check_dead_ends_immutable_commits(root, bad_evc_fmt, verify_git=False)
             self.assertTrue(any("DE-01.evidence_commit" in e for e in errs_evc_fmt), errs_evc_fmt)
+            bad_evc_pad = self._base_dead_ends(real_sha[:10])
+            bad_evc_pad["items"][0]["evidence_commit"] = f" {real_sha[:10]} "
+            errs_evc_pad = CV.check_dead_ends_immutable_commits(root, bad_evc_pad, verify_git=False)
+            self.assertTrue(any("DE-01.evidence_commit" in e and "without padding" in e for e in errs_evc_pad), errs_evc_pad)
             bad_evc_missing = self._base_dead_ends(real_sha[:10])
             bad_evc_missing["items"][0]["evidence_commit"] = "deadbeef00"
             errs_evc_missing = CV.check_dead_ends_immutable_commits(root, bad_evc_missing, verify_git=True)
@@ -1862,6 +1868,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
             sha1 = _init_temp_git_repo(root)
             (root / "docs").mkdir(parents=True, exist_ok=True)
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "## 快速扫描索引\n"
                 "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n\n"
                 "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
                 encoding="utf-8",
@@ -1871,6 +1878,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
 
             # Quick-index 依据 vs card basis mismatch must fail
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "## 快速扫描索引\n"
                 "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01, DE-02` |\n\n"
                 "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
                 encoding="utf-8",
@@ -1879,13 +1887,31 @@ class TestS5GovernanceChecks(unittest.TestCase):
             self.assertTrue(any("quick-index vs card basis mismatch for RL-01" in e for e in errs_qi), errs_qi)
             self.assertTrue(any("only_in_index=['DE-02']" in e for e in errs_qi), errs_qi)
 
-            # Missing quick-index table must fail
+            # Missing quick-index heading/table must fail (never fall back to preamble)
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n\n"
                 "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
                 encoding="utf-8",
             )
             errs_no_qi = CV.check_rl_de_bidirectional_and_evidence(root, good)
-            self.assertTrue(any("zero quick-index RL-xx table rows" in e for e in errs_no_qi), errs_no_qi)
+            self.assertTrue(any("missing required '## 快速扫描索引' section heading" in e for e in errs_no_qi), errs_no_qi)
+
+            # Missing-pipe table row and indented duplicate basis must fail
+            bad_qi_nopipe = (
+                "## 快速扫描索引\n"
+                "[`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-99` |\n\n"
+                "### `RL-01` · Test\n- **basis:** `[DE-01]`\n"
+            )
+            _, qi_np_errs = CV._parse_red_lines_quick_index(bad_qi_nopipe)
+            self.assertTrue(any("malformed quick-index row" in e for e in qi_np_errs), qi_np_errs)
+
+            bad_indented_basis = (
+                "### `RL-01` · Test\n"
+                "- **basis:** `[DE-01]`\n"
+                "  - **basis:** `[DE-99]`\n"
+            )
+            _, ib_errs = CV._parse_red_lines_md(bad_indented_basis)
+            self.assertTrue(any("RL-01 expected exactly 1 parseable" in e and "2 basis-like" in e for e in ib_errs), ib_errs)
 
             # 7-column quick-index row, duplicate row, and orphan row must all fail
             bad_qi_7col = (
@@ -1906,6 +1932,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
             self.assertTrue(any("duplicate quick-index row for RL-01" in e for e in qi_dup_errs), qi_dup_errs)
 
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "## 快速扫描索引\n"
                 "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n"
                 "| [`RL-02`](#rl-02) | q | `A` | `尺1` | `active` | `DE-01` |\n\n"
                 "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
@@ -1918,6 +1945,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
             empty_ev = self._base_dead_ends(sha1[:10])
             empty_ev["items"][0]["evidence"] = []
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "## 快速扫描索引\n"
                 "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n\n"
                 "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
                 encoding="utf-8",
@@ -1927,6 +1955,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
 
             # Restore matching quick-index
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "## 快速扫描索引\n"
                 "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n\n"
                 "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
                 encoding="utf-8",
@@ -1941,6 +1970,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
 
             bad_ev = self._base_dead_ends(sha1[:10])
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "## 快速扫描索引\n"
                 "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01, DE-45` |\n\n"
                 "### `RL-01` · Test\n- **basis:** `[DE-01, DE-45]`\n",
                 encoding="utf-8",
@@ -1976,6 +2006,9 @@ class TestS5GovernanceChecks(unittest.TestCase):
                 "HEAD:../x",
                 "HEAD:/tmp/foo",
                 "HEAD:#L10",
+                "HEAD:mirror/mirror_core.py#L12-34",
+                "HEAD:mirror/mirror_core.py#L20-L10",
+                "HEAD:mirror/mirror_core.py#L0",
                 "prefix HEAD:mirror/mirror_core.py",
                 "archive/v1-final:foo HEAD:bar",
             ):
@@ -2022,6 +2055,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
             # passes when file is moved/deleted in sha2 after evidence_commit=sha1 while status_as_of=sha2,
             # fails when file was created in sha2 (absent at evidence_commit=sha1) even though present today.
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "## 快速扫描索引\n"
                 "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n"
                 "| [`RL-11`](#rl-11) | q | `A` | `尺1` | `active` | `DE-48` |\n\n"
                 "### `RL-01` · One\n- **basis:** `[DE-01]`\n\n"
@@ -2225,6 +2259,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
             sha = _init_temp_git_repo(root)
             (root / "docs").mkdir(parents=True, exist_ok=True)
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "## 快速扫描索引\n"
                 "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n\n"
                 "### `RL-01` · One\n- **basis:** `[DE-01]`\n",
                 encoding="utf-8",
@@ -2249,36 +2284,6 @@ class TestS5GovernanceChecks(unittest.TestCase):
             joined = "\n".join(bad_res["errors"])
             self.assertIn("frozen prefix requires", joined)
             self.assertIn("mirror/guards/bad.py:1: bare 'DE-30' token", joined)
-
-    def test_build_atlas_rejects_padded_archetype_and_float_summary(self) -> None:
-        ba_mod = _load_module("build_atlas_under_test", REPO_ROOT / "history" / "archaeology" / "build_atlas.py")
-        with tempfile.TemporaryDirectory() as td:
-            fake_root = Path(td)
-            atlas_dir = fake_root / "history" / "archaeology"
-            data_dir = atlas_dir / "data"
-            data_dir.mkdir(parents=True)
-            (data_dir / "epochs.json").write_text(json.dumps({"section": "epochs", "items": []}), encoding="utf-8")
-            for sec, fname in ba_mod.ASSET_SOURCES:
-                if sec == "dead_ends":
-                    bad_item_json = json.dumps(
-                        {
-                            **self._base_dead_ends()["items"][0],
-                            "archetype": " baked_in_premises_and_vacuity ",
-                        }
-                    )
-                    (data_dir / fname).write_text(
-                        '{"section": "dead_ends", '
-                        '"summary": {"by_archetype": {"baked_in_premises_and_vacuity": 1.0}}, '
-                        f'"items": [{bad_item_json}]}}',
-                        encoding="utf-8",
-                    )
-                else:
-                    (data_dir / fname).write_text(json.dumps({"section": sec, "items": []}), encoding="utf-8")
-            rep = ba_mod.build_atlas(atlas_dir, fake_root, write_outputs=False)
-            self.assertFalse(rep["ok"])
-            joined = "\n".join(rep["errors"])
-            self.assertIn("invalid archetype ' baked_in_premises_and_vacuity '", joined)
-            self.assertIn("strict non-negative ints (no bool/float)", joined)
 
 
 if __name__ == "__main__":

@@ -87,7 +87,6 @@
 
 1. **`验 ⊭`（有限前缀盲区）**：`prefixSplitRefutesTimelyCorrection`、`overturnVsLeakagePrefixWallOnSpine`、`asyncStrategicPrefixWallAndParamIndepOnSpine`、`failOpenCapBypassPrefixSplitOnSpine` 与 `denseRevisionSilencesSoundAlarmOnSpine` 证明：只要存在同前缀但未来分叉的容许轨迹，任何零误报前缀警报都必漏放危险，且单靠增加有限历史观测不保证消除该分裂。
 2. **`独 ⊭`（规范欠定）**：`alignmentSpineNormativeBoundary`、`extendedNormativeBoundariesOnSpine`、`dosVsMissThresholdUnderdeterminedOnSpine`、`asyncStrategicPrefixWallAndParamIndepOnSpine` 与 `sustainedRevisionParamIndepOnSpine` 证明：纯动力学相容性推不出应选哪一种价值排序或风险权重（如零破产 vs 零泄漏、突发自由 vs 静态零竞态）。
-3. **[`B-TCB` / `B-INPUT` / `B-ORACLE`](../../TCB-ASSUMPTIONS.zh.md)（可信计算基与输入/真值源边界）**：详见 [`TCB-THREAT-MODEL.zh.md`](../TCB-THREAT-MODEL.zh.md) 与 [`TCB-ASSUMPTIONS.zh.md`](../../TCB-ASSUMPTIONS.zh.md)。Lean 内核、`nanoda-v3` 第二内核与自证 WASM 模块只核对形式对象与显式契约；宿主环境、WASM 引擎、OS/硬件、外部时钟、密码学原语、自然语言到结构化输入的抽提，以及「现实是否满足定理前提」，全部在形式证明之外。
 
 ---
 
@@ -96,6 +95,7 @@
 1. **`Q14` 正半边与开放外部载体**：去重总账 [`Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md`](../Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md) 当前为 `0/29` `SUPPLY_LIMITED`（`q14_positive_half_closed = false`）。本次形式收口**不**宣称已经回答「新区分如何在无菜单、无外插的前提下于现实中内生起源」。
 2. **`docs/LOOP.md` `L11` 维持 `open`**：未触碰 `L11` 判定状态。
 3. **Phase 2 确定性工程与外部实证**：[`mirror/`](../../../mirror/README.md) 确定性结构化审计器、[`wen/`](../../../wen/README.md) 桥与核校验工具链以及任何未来预注册外部实验均按各自判据独立检验，不借形式主干声望充数。
+4. **工程可信计算基与模型/现实映射边界（[`B-TCB` / `B-INPUT` / `B-ORACLE`](../../TCB-ASSUMPTIONS.zh.md)）**：详见 [`TCB-THREAT-MODEL.zh.md`](../TCB-THREAT-MODEL.zh.md) 与 [`TCB-ASSUMPTIONS.zh.md`](../../TCB-ASSUMPTIONS.zh.md)。Lean 内核、`nanoda-v3` 第二内核与自证 WASM 模块只核对形式对象与显式契约；宿主环境、WASM 引擎、OS/硬件、外部时钟、密码学原语、自然语言到结构化输入的抽提，以及「现实是否满足定理前提」，全部属工程信任假设而非定理本身推出。
 
 ---
 

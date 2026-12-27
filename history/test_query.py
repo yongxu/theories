@@ -612,11 +612,63 @@ class HistoryQueryRegressionTests(unittest.TestCase):
         self.assertIn("Dynamics atlas (", out_h)
         self.assertNotIn("No matches found.", out_h)
 
-        # Graceful fallback when ref is missing
+        # graceful fallback when ref is missing
         self.assertEqual(
             QUERY_MOD._load_dynamics_entries("refs/nonexistent-ref-99999:missing.json"),
             [],
         )
+
+    def test_build_atlas_rejects_padded_archetype_and_float_summary(self) -> None:
+        import tempfile
+
+        spec = importlib.util.spec_from_file_location("build_atlas_under_test", BUILD_ATLAS_PATH)
+        if spec is None or spec.loader is None:
+            raise RuntimeError(f"Unable to load {BUILD_ATLAS_PATH}")
+        ba_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ba_mod)
+
+        with tempfile.TemporaryDirectory() as td:
+            fake_root = Path(td)
+            atlas_dir = fake_root / "history" / "archaeology"
+            data_dir = atlas_dir / "data"
+            data_dir.mkdir(parents=True)
+            (data_dir / "epochs.json").write_text(json.dumps({"section": "epochs", "items": []}), encoding="utf-8")
+            bad_item_json = json.dumps(
+                {
+                    "id": "DE-01",
+                    "title": "Sample",
+                    "era": "E6",
+                    "date": "2026-12-09",
+                    "domain": "alignment",
+                    "kind": "dead-end",
+                    "grade": "D",
+                    "action": "freeze_retire",
+                    "location": "HEAD:docs/RED-LINES.zh.md",
+                    "metrics": "m",
+                    "what_it_did": "w",
+                    "value_verdict": "v",
+                    "lenses": ["truth"],
+                    "evidence": ["HEAD:docs/RED-LINES.zh.md"],
+                    "status": "standing",
+                    "status_as_of": "218a66b2d4",
+                    "archetype": " baked_in_premises_and_vacuity ",
+                }
+            )
+            for sec, fname in ba_mod.ASSET_SOURCES:
+                if sec == "dead_ends":
+                    (data_dir / fname).write_text(
+                        '{"section": "dead_ends", '
+                        '"summary": {"by_archetype": {"baked_in_premises_and_vacuity": 1.0}}, '
+                        f'"items": [{bad_item_json}]}}',
+                        encoding="utf-8",
+                    )
+                else:
+                    (data_dir / fname).write_text(json.dumps({"section": sec, "items": []}), encoding="utf-8")
+            rep = ba_mod.build_atlas(atlas_dir, fake_root, write_outputs=False)
+            self.assertFalse(rep["ok"])
+            joined = "\n".join(rep["errors"])
+            self.assertIn("invalid archetype ' baked_in_premises_and_vacuity '", joined)
+            self.assertIn("strict non-negative ints (no bool/float)", joined)
 
 
 if __name__ == "__main__":
