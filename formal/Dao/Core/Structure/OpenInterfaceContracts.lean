@@ -1,6 +1,7 @@
 import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Kernel.Unfolding
 import Dao.Core.Kernel.Fixpoint
+import Dao.Core.Kernel.OneOperator
 
 set_option genInjectivity false
 set_option autoImplicit false
@@ -36,11 +37,33 @@ maintain permanent `ViabilityKernel` (with universal tolerance and admissibility
 vacuity). Because draw permissions differ across the two witnesses, this theorem does not isolate
 the causal benefit of observation widening on its own.
 
+**Main theorem.** `closeContractLive`, `replaceContractLive`, and `rewriteStepLive`: pair
+`ViabilityKernel` safety with perpetual reachability-progress (`CanStep` at every reachable state)
+under explicit non-blocking admissibility (`NonBlockingAdm`), tolerance-preserving refinement
+(`ContractRefinesLive`), and (for `rewriteStepLive`) an explicit target-existence witness ensuring
+that a live mid-run swap is always enabled from every reachable phase-1 state.
+`replaceContractDropsTolDeadlocks` is a sharpness counterexample showing that bare
+`ContractRefines` without tolerance preservation allows replacing a live contract with one whose
+`closedProcess` has zero enabled steps while `replaceContractViable` still succeeds.
+
+**Main theorem.** `widenInterfacePureObsSeparation`: isolates pure observation widening using an
+identical `coupledStep` process (`PureObsWitness.pureObsProc`), identical action set `Bool`
+(`false` = draw `0`, `true` = draw `1`), monotone regeneration (`PureObsWitness.gSub`,
+`PureObsWitness.gSubRises`), and guard `4 ≤ x ∧ x ≤ 7` across all observers. Both the blind `Unit`
+observer and the guard-aware observer (`PureObsWitness.obsNarrowWithGuard`) fail
+`Dao.Core.Kernel.OneOperator.CanKeep` at `4` and `7`, whereas adding the single threshold bit
+`Nat.blt x 6` (`PureObsWitness.obsWide`) achieves `CanKeep` at `4` and `7` (in fact across all of
+`4 ≤ x ∧ x ≤ 7`). Because `OneOperator.CanKeep` requires every state in an accepted observation
+fiber to satisfy the guard, both `obsNarrowWithGuard` and `obsWide` carry the same guard bit;
+`PureObsWitness.pureObsPlainBltFails` records that bare `Nat.blt x 6` on `Nat` fails `CanKeep`
+since out-of-guard states `0` and `8` share its fibers.
+
 Restores core open-interface contract, horizontal composition, contract refinement, live
 reconfiguration, and interface-widening results from the archived Becoming/OpenComposition.lean
 module in `archive/v1-final`, building on `Arithmetic.natMax`, `Arithmetic.subAntitone`,
 `Arithmetic.leSubOfAddLe`, `Arithmetic.addMulSplit`, `Unfolding.Process`, `Unfolding.Invariant`,
-`Fixpoint.ViabilityCert`, and `Fixpoint.ViabilityKernel`.
+`Fixpoint.ViabilityCert`, `Fixpoint.ViabilityKernel`, `JointKernel.CanStep`, and
+`OneOperator.CanKeep`.
 
 1. **Coupled indexed substrate and countdown margin step** (§1): `coupledStep`, `Rises`,
    `coupledStepMono`, `coupledStepAntitoneDraw`, `coupledStepGeSub`, `effFloor`,
@@ -61,6 +84,13 @@ module in `archive/v1-final`, building on `Arithmetic.natMax`, `Arithmetic.subAn
 5. **Interface widening witness** (§5): `orbit`, `WideningWitness` (`gShared`, `gSharedRises`,
    `narrowBlindCrashes`, `widenedAgent`, `widenedContract`, `widenedHealsKernel`), and
    `widenInterfaceHealsBlindness`.
+6. **Non-blocking live progress and sharpness counterexample** (§6): `NonBlockingAdm`,
+   `nonBlockingImpliesCanStep`, `ContractRefinesLive`, `closeContractLive`, `replaceContractLive`,
+   `replaceContractDropsTolDeadlocks`, and `rewriteStepLive`.
+7. **Pure observation widening separation** (§7): `PureObsWitness` (`gSub`, `gSubRises`,
+   `pureObsDraw`, `pureObsGuard`, `pureObsProc`, `inGuardBool`, `obsNarrow`,
+   `obsNarrowWithGuard`, `obsWide`, `obsPlainBlt`, `pureObsTriple`, `pureObsPlainBltFails`), and
+   `widenInterfacePureObsSeparation`.
 
 What was intentionally omitted from the archive (illustrative, not exhaustive): the general
 signal-polymorphic open-port wrapper, boundary hiding and structural/contract equivalences, right-slot
@@ -74,6 +104,9 @@ namespace Dao.Core.Structure.OpenInterfaceContracts
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
 open Dao.Core.Kernel.Fixpoint
+open Dao.Core.Kernel.JointKernel
+open Dao.Core.Kernel.Unit
+open Dao.Core.Kernel.OneOperator
 
 /-! ## 0. Small constructive helpers -/
 
@@ -1415,5 +1448,551 @@ theorem widenInterfaceHealsBlindness :
       (fun _ => 6, (true, true)) :=
   ⟨fun dA dB nA nB rA rB fA fB => WideningWitness.narrowBlindCrashes dA dB fA fB nA nB rA rB,
    WideningWitness.widenedHealsKernel⟩
+
+/-! ## 6. Non-blocking live progress and sharpness counterexample -/
+
+/-- Non-blocking admissibility: `envReq` is inhabited and every required environment satisfies
+`jointAdm` and admits a disturbance tolerated by `c` for every observation/alarm pair (so
+`closedAdm c jointAdm (env, d)` holds for that pair). -/
+def NonBlockingAdm {S Obs Dist Int Ext Env : Type}
+    {C : OpenComponent S Obs Dist Int Ext} {init : S}
+    (c : InterfaceContract C init)
+    (jointAdm : Env → Prop)
+    (envReq : Env → Prop) : Prop :=
+  (∃ env, envReq env) ∧ ∀ env, envReq env → jointAdm env ∧ ∃ d, ∀ ob, c.tol ob d
+
+/-- Under `NonBlockingAdm`, every state of `closedProcess` has at least one enabled step
+(zero deadlock). -/
+theorem nonBlockingImpliesCanStep {S Obs Dist Int Ext Env : Type}
+    (C : OpenComponent S Obs Dist Int Ext) {init : S}
+    (c : InterfaceContract C init)
+    (obs : (Ext → Nat) → Obs)
+    (channel : Bool → Nat → Env → Bool)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat)
+    (jointAdm envReq : Env → Prop)
+    (hLive : NonBlockingAdm c jointAdm envReq)
+    (st : (Ext → Nat) × S) :
+    CanStep (closedProcess C c obs channel G envDraw jointAdm) st := by
+  obtain ⟨⟨env, hReq⟩, hAll⟩ := hLive
+  obtain ⟨hAdm, d, hTol⟩ := hAll env hReq
+  exact ⟨(env, d), closedStep C obs channel G envDraw st (env, d), ⟨hAdm, hTol⟩, rfl⟩
+
+/-- Live contract refinement: extends `ContractRefines` by requiring tolerance/progress preservation
+over `envReq`, preventing replacement from shrinking `tol` to empty ordinary transitions. -/
+structure ContractRefinesLive
+    {S₁ S₂ Obs₁ Obs₂ Dist₁ Dist₂ Int₁ Int₂ Ext Env : Type}
+    {A : OpenComponent S₁ Obs₁ Dist₁ Int₁ Ext}
+    {A' : OpenComponent S₂ Obs₂ Dist₂ Int₂ Ext}
+    {init₁ : S₁} {init₂ : S₂}
+    (cA : InterfaceContract A init₁)
+    (cA' : InterfaceContract A' init₂)
+    (obs₁ : (Ext → Nat) → Obs₁)
+    (obs₂ : (Ext → Nat) → Obs₂)
+    (warnLevel : Ext → Nat)
+    (envReq : Env → Prop) : Prop extends
+    ContractRefines cA cA' obs₁ obs₂ warnLevel where
+  tol_preserved : ∀ env, envReq env →
+    (∃ d, ∀ ob, cA.tol ob d) → ∃ d', ∀ ob, cA'.tol ob d'
+
+/-- `ContractRefinesLive` carries `NonBlockingAdm` across contract replacement. -/
+theorem ContractRefinesLive.preservesNonBlocking
+    {S₁ S₂ Obs₁ Obs₂ Dist₁ Dist₂ Int₁ Int₂ Ext Env : Type}
+    {A : OpenComponent S₁ Obs₁ Dist₁ Int₁ Ext}
+    {A' : OpenComponent S₂ Obs₂ Dist₂ Int₂ Ext}
+    {init₁ : S₁} {init₂ : S₂}
+    {cA : InterfaceContract A init₁}
+    {cA' : InterfaceContract A' init₂}
+    {obs₁ : (Ext → Nat) → Obs₁}
+    {obs₂ : (Ext → Nat) → Obs₂}
+    {warnLevel : Ext → Nat}
+    {jointAdm envReq : Env → Prop}
+    (ref : ContractRefinesLive cA cA' obs₁ obs₂ warnLevel envReq)
+    (hLive : NonBlockingAdm cA jointAdm envReq) :
+    NonBlockingAdm cA' jointAdm envReq :=
+  ⟨hLive.1, fun env hReq =>
+    let ⟨hAdm, hTol⟩ := hLive.2 env hReq
+    ⟨hAdm, ref.tol_preserved env hReq hTol⟩⟩
+
+/-- Live closure: under `NonBlockingAdm`, closing an `OpenComponent` onto a monotone coupled
+substrate certifies BOTH permanent `ViabilityKernel` AND perpetual progress (`CanStep` at every
+reachable state). -/
+theorem closeContractLive {S Obs Dist Int Ext Env : Type}
+    (C : OpenComponent S Obs Dist Int Ext) {init : S}
+    (c : InterfaceContract C init)
+    (obs : (Ext → Nat) → Obs)
+    (channel : Bool → Nat → Env → Bool)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat) (envCap : Ext → Nat) (jointAdm envReq : Env → Prop)
+    (hLive : NonBlockingAdm c jointAdm envReq)
+    (env_within : ∀ env, jointAdm env → ∀ k, envDraw env k ≤ envCap k)
+    (x_crit warnLevel H_safe x₀ : Ext → Nat)
+    (obs_detects : ∀ x k, x k < warnLevel k → c.warnObs (obs x))
+    (channel_fires : ∀ load env, jointAdm env → load ≤ c.maxSilence →
+      channel true load env = true)
+    (G_rises : ∀ k, Rises (G k))
+    (post_viable : ∀ k, x_crit k ≤ coupledStep G H_safe x_crit k)
+    (post_budget : ∀ k, c.postBudgetExt k + envCap k ≤ H_safe k)
+    (warn_margin : ∀ k, x_crit k + (c.maxLag + 1) * (c.preCapExt k + envCap k) ≤ warnLevel k)
+    (init_margin : ∀ k, x_crit k + c.eta init * (c.preCapExt k + envCap k) ≤ x₀ k) :
+    let P := closedProcess C c obs channel G envDraw jointAdm
+    ViabilityKernel P (closedGuard C c x_crit) (x₀, init) ∧
+    ∀ st, Reach P (x₀, init) st → CanStep P st :=
+  ⟨closeContractKernel C c obs channel G envDraw envCap jointAdm env_within
+      x_crit warnLevel H_safe x₀ obs_detects channel_fires G_rises post_viable post_budget
+      warn_margin init_margin,
+   fun st _ => nonBlockingImpliesCanStep C c obs channel G envDraw jointAdm envReq hLive st⟩
+
+/-- Live component replacement: replacing `(C, cC, obs)` with `(C', cC', obs')` satisfying
+`ContractRefinesLive` preserves BOTH `ViabilityKernel` AND perpetual progress (`CanStep` at every
+reachable state). -/
+theorem replaceContractLive
+    {S S' Obs Obs' Dist Dist' Int Int' Ext Env : Type}
+    (C : OpenComponent S Obs Dist Int Ext)
+    (C' : OpenComponent S' Obs' Dist' Int' Ext)
+    {init : S} {init' : S'}
+    (cC : InterfaceContract C init)
+    (cC' : InterfaceContract C' init')
+    (obs : (Ext → Nat) → Obs)
+    (obs' : (Ext → Nat) → Obs')
+    (channel : Bool → Nat → Env → Bool)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat) (envCap : Ext → Nat) (jointAdm envReq : Env → Prop)
+    (hLive : NonBlockingAdm cC jointAdm envReq)
+    (env_within : ∀ env, jointAdm env → ∀ k, envDraw env k ≤ envCap k)
+    (x_crit warnLevel H_safe x₀ : Ext → Nat)
+    (refines : ContractRefinesLive cC cC' obs obs' warnLevel envReq)
+    (obs_detects : ∀ x k, x k < warnLevel k → cC.warnObs (obs x))
+    (channel_fires : ∀ load env, jointAdm env → load ≤ cC.maxSilence →
+      channel true load env = true)
+    (G_rises : ∀ k, Rises (G k))
+    (post_viable : ∀ k, x_crit k ≤ coupledStep G H_safe x_crit k)
+    (post_allow : ∀ k, cC.postBudgetExt k + envCap k ≤ H_safe k)
+    (warn_margin : ∀ k, x_crit k + (cC.maxLag + 1) * (cC.preCapExt k + envCap k) ≤ warnLevel k)
+    (init_margin : ∀ k, x_crit k + cC.eta init * (cC.preCapExt k + envCap k) ≤ x₀ k) :
+    let P' := closedProcess C' cC' obs' channel G envDraw jointAdm
+    ViabilityKernel P' (closedGuard C' cC' x_crit) (x₀, init') ∧
+    ∀ st, Reach P' (x₀, init') st → CanStep P' st :=
+  ⟨replaceContractViable C C' cC cC' obs obs' channel G envDraw envCap jointAdm env_within
+      x_crit warnLevel H_safe x₀ refines.toContractRefines obs_detects channel_fires G_rises
+      post_viable post_allow warn_margin init_margin,
+   fun st _ =>
+     nonBlockingImpliesCanStep C' cC' obs' channel G envDraw jointAdm envReq
+       (refines.preservesNonBlocking hLive) st⟩
+
+namespace DeadlockSharpnessWitness
+
+def idleComp : OpenComponent Unit Unit Unit Empty Unit where
+  next _ _ _ := ()
+  drawInt _ e := Empty.elim e
+  drawExt _ _ := 0
+  emitAlarm _ _ := true
+  silenceLoad _ := 0
+  favours _ := False
+
+def liveContract : InterfaceContract idleComp () where
+  tol _ _ := True
+  warnObs _ := True
+  preCapInt e := Empty.elim e
+  preCapExt _ := 0
+  postBudgetInt e := Empty.elim e
+  postBudgetExt _ := 0
+  maxSilence := 0
+  maxLag := 0
+  K _ := True
+  eta _ := 0
+  init_in := trivial
+  cert := certificateDisturbedIff.mpr
+    ⟨fun _ _ => ⟨fun e => Empty.elim e, fun _ => Nat.le_refl 0, Nat.le_refl 0,
+       fun _ => ⟨fun h => h, fun e => Empty.elim e, fun _ => Nat.le_refl 0⟩⟩,
+     fun _ _ _ _ => trivial⟩
+  eta_bound _ _ := Nat.le_refl 0
+  emits_on_warn _ _ _ _ := rfl
+  eta_alarm_step _ _ _ _ _ pos := absurd pos (Nat.lt_irrefl 0)
+  eta_alarm_zero _ _ _ _ _ _ := rfl
+
+def deadContract : InterfaceContract idleComp () where
+  tol _ _ := False
+  warnObs _ := True
+  preCapInt e := Empty.elim e
+  preCapExt _ := 0
+  postBudgetInt e := Empty.elim e
+  postBudgetExt _ := 0
+  maxSilence := 0
+  maxLag := 0
+  K _ := True
+  eta _ := 0
+  init_in := trivial
+  cert := certificateDisturbedIff.mpr
+    ⟨fun _ _ => ⟨fun e => Empty.elim e, fun _ => Nat.le_refl 0, Nat.le_refl 0,
+       fun _ => ⟨fun h => h, fun e => Empty.elim e, fun _ => Nat.le_refl 0⟩⟩,
+     fun _ _ hFalse _ => False.elim hFalse⟩
+  eta_bound _ _ := Nat.le_refl 0
+  emits_on_warn _ _ _ _ := rfl
+  eta_alarm_step _ _ _ _ _ pos := absurd pos (Nat.lt_irrefl 0)
+  eta_alarm_zero _ _ _ _ _ _ := rfl
+
+def gZero (_ : Unit) (_ : Unit → Nat) : Nat := 0
+
+theorem gZeroRises : ∀ k : Unit, Rises (gZero k) :=
+  fun _ _ _ _ => Nat.le_refl 0
+
+end DeadlockSharpnessWitness
+
+/-- Sharpness counterexample: bare `ContractRefines` (without tolerance preservation) permits
+replacing a non-blocking contract (`NonBlockingAdm`) with one whose `closedProcess` has ZERO
+enabled steps at every state (`∀ st, ¬ CanStep`), even though `replaceContractViable` succeeds. -/
+theorem replaceContractDropsTolDeadlocks :
+    NonBlockingAdm DeadlockSharpnessWitness.liveContract (fun (_ : Unit) => True) (fun _ => True) ∧
+    ContractRefines DeadlockSharpnessWitness.liveContract DeadlockSharpnessWitness.deadContract
+      (fun _ => ()) (fun _ => ()) (fun _ => 0) ∧
+    let Pdead := closedProcess DeadlockSharpnessWitness.idleComp
+      DeadlockSharpnessWitness.deadContract
+      (fun _ => ()) (fun (b : Bool) (_ : Nat) (_ : Unit) => b)
+      DeadlockSharpnessWitness.gZero (fun _ _ => 0) (fun _ => True)
+    ViabilityKernel Pdead
+      (closedGuard DeadlockSharpnessWitness.idleComp DeadlockSharpnessWitness.deadContract (fun _ => 0))
+      (fun _ => 0, ()) ∧
+    ∀ st, ¬ CanStep Pdead st := by
+  have hRef : ContractRefines DeadlockSharpnessWitness.liveContract
+      DeadlockSharpnessWitness.deadContract (fun _ => ()) (fun _ => ()) (fun _ => 0) :=
+    { preCapExt_le := fun _ => Nat.le_refl 0
+      postBudgetExt_le := fun _ => Nat.le_refl 0
+      maxSilence_le := Nat.le_refl 0
+      maxLag_le := Nat.le_refl 0
+      init_eta_le := Nat.le_refl 0
+      warn_preserved := fun _ _ _ => trivial }
+  have hLive : NonBlockingAdm DeadlockSharpnessWitness.liveContract
+      (fun (_ : Unit) => True) (fun _ => True) :=
+    ⟨⟨(), trivial⟩, fun _ _ => ⟨trivial, (), fun _ => trivial⟩⟩
+  have hViable := replaceContractViable
+    DeadlockSharpnessWitness.idleComp DeadlockSharpnessWitness.idleComp
+    DeadlockSharpnessWitness.liveContract DeadlockSharpnessWitness.deadContract
+    (fun _ => ()) (fun _ => ()) (fun (b : Bool) (_ : Nat) (_ : Unit) => b)
+    DeadlockSharpnessWitness.gZero (fun _ _ => 0) (fun _ => 0) (fun _ => True)
+    (fun _ _ _ => Nat.le_refl 0)
+    (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0)
+    hRef
+    (fun _ _ _ => trivial)
+    (fun _ _ _ _ => rfl)
+    DeadlockSharpnessWitness.gZeroRises
+    (fun _ => Nat.le_refl 0)
+    (fun _ => Nat.le_refl 0)
+    (fun _ => Nat.le_refl 0)
+    (fun _ => Nat.le_refl 0)
+  have hDead : ∀ st, ¬ CanStep
+      (closedProcess DeadlockSharpnessWitness.idleComp DeadlockSharpnessWitness.deadContract
+        (fun _ => ()) (fun (b : Bool) (_ : Nat) (_ : Unit) => b)
+        DeadlockSharpnessWitness.gZero (fun _ _ => 0) (fun _ => True)) st :=
+    fun _ ⟨⟨_, _⟩, _, ⟨_, hTol⟩, _⟩ => hTol ((), true)
+  exact ⟨hLive, hRef, hViable, hDead⟩
+
+/-- Live one-way mid-run rewrite: given `NonBlockingAdm` for both phases and an explicit
+target-existence witness `hTarget` covering every live phase-1 invariant state, `ReconfigProcess`
+guarantees (1) `ViabilityKernel` of the active phase's `closedGuard`, (2) perpetual progress
+(`CanStep`) at every reachable state in both phases, and (3) a genuinely enabled `.reconfig` swap
+transition from every reachable phase-1 state (no deadlock, no vacuous swap). -/
+theorem rewriteStepLive
+    {S₁ S₁' Obs₁ Obs₁' Dist₁ Dist₁' Int₁ Int₁' Ext Env : Type}
+    (A : OpenComponent S₁ Obs₁ Dist₁ Int₁ Ext)
+    (A' : OpenComponent S₁' Obs₁' Dist₁' Int₁' Ext)
+    {init₁ : S₁} {init₁' : S₁'}
+    (cA : InterfaceContract A init₁)
+    (cA' : InterfaceContract A' init₁')
+    (obs₁ : (Ext → Nat) → Obs₁)
+    (obs₁' : (Ext → Nat) → Obs₁')
+    (channel : Bool → Nat → Env → Bool)
+    (G : Ext → (Ext → Nat) → Nat)
+    (envDraw : Env → Ext → Nat) (envCap : Ext → Nat)
+    (jointAdm envReq₁ envReq₂ : Env → Prop)
+    (hLive₁ : NonBlockingAdm cA jointAdm envReq₁)
+    (hLive₂ : NonBlockingAdm cA' jointAdm envReq₂)
+    (env_within : ∀ env, jointAdm env → ∀ k, envDraw env k ≤ envCap k)
+    (x_crit warnLevel H_safe x₀ : Ext → Nat)
+    (cap_le : ∀ k, cA'.preCapExt k ≤ cA.preCapExt k)
+    (post_le : ∀ k, cA'.postBudgetExt k ≤ cA.postBudgetExt k)
+    (sil_le : cA'.maxSilence ≤ cA.maxSilence)
+    (lag_le : cA'.maxLag ≤ cA.maxLag)
+    (obs_detects₁ : ∀ x k, x k < warnLevel k → cA.warnObs (obs₁ x))
+    (obs_detects₂ : ∀ x k, x k < warnLevel k → cA'.warnObs (obs₁' x))
+    (channel_fires : ∀ load env, jointAdm env → load ≤ cA.maxSilence →
+      channel true load env = true)
+    (G_rises : ∀ k, Rises (G k))
+    (post_viable : ∀ k, x_crit k ≤ coupledStep G H_safe x_crit k)
+    (post_budget : ∀ k, cA.postBudgetExt k + envCap k ≤ H_safe k)
+    (warn_margin : ∀ k, x_crit k + (cA.maxLag + 1) * (cA.preCapExt k + envCap k) ≤ warnLevel k)
+    (init_margin : ∀ k, x_crit k + cA.eta init₁ * (cA.preCapExt k + envCap k) ≤ x₀ k)
+    (hTarget : ∀ st₁, closedInv cA envCap x_crit st₁ →
+      ∃ s', cA'.K s' ∧ cA'.eta s' ≤ cA.eta st₁.2) :
+    let P := ReconfigProcess A A' cA cA' obs₁ obs₁' channel G envDraw jointAdm
+    ViabilityKernel P
+      (fun st => match st with
+        | .inl st₁ => closedGuard A cA x_crit st₁
+        | .inr st₂ => closedGuard A' cA' x_crit st₂)
+      (.inl (x₀, init₁)) ∧
+    (∀ st, Reach P (.inl (x₀, init₁)) st → CanStep P st) ∧
+    (∀ st₁, Reach P (.inl (x₀, init₁)) (.inl st₁) →
+      ∃ s' st', P.step (.inl st₁) (.reconfig s') st') := by
+  intro P
+  let Inv : Sum ((Ext → Nat) × S₁) ((Ext → Nat) × S₁') → Prop
+    | .inl st₁ => closedInv cA envCap x_crit st₁
+    | .inr st₂ => closedInv cA' envCap x_crit st₂
+  have v₁ := closeContractViable A cA obs₁ channel G envDraw envCap jointAdm env_within
+    x_crit warnLevel H_safe x₀ obs_detects₁ channel_fires G_rises post_viable post_budget
+    warn_margin init_margin
+  have cert₂ := (closeContractViable A' cA' obs₁' channel G envDraw envCap jointAdm env_within
+    x_crit warnLevel H_safe
+    (fun k => x_crit k + cA'.eta init₁' * (cA'.preCapExt k + envCap k))
+    obs_detects₂
+    (fun load env adm le => channel_fires load env adm (Nat.le_trans le sil_le))
+    G_rises post_viable
+    (fun k => Nat.le_trans (Nat.add_le_add_right (post_le k) _) (post_budget k))
+    (fun k => Nat.le_trans
+      (Nat.add_le_add_left (Nat.mul_le_mul (Nat.succ_le_succ lag_le)
+        (Nat.add_le_add_right (cap_le k) _)) _)
+      (warn_margin k))
+    (fun _ => Nat.le_refl _)).2
+  have fullCert : ViabilityCert P
+      (fun st => match st with
+        | .inl st₁ => closedGuard A cA x_crit st₁
+        | .inr st₂ => closedGuard A' cA' x_crit st₂)
+      Inv := by
+    refine ⟨?_, ?_⟩
+    · intro st hInv
+      cases st with
+      | inl st₁ => exact v₁.2.within st₁ hInv
+      | inr st₂ => exact cert₂.within st₂ hInv
+    · intro st act st' hstep hInv
+      cases st with
+      | inl st₁ =>
+        cases act with
+        | stepLeft env d =>
+          match hstep with
+          | ⟨envOk, tolOk, hEq⟩ =>
+            subst hEq
+            exact v₁.2.closed st₁ (env, d) _ ⟨⟨envOk, tolOk⟩, rfl⟩ hInv
+        | stepRight _ _ => exact False.elim hstep
+        | reconfig s' =>
+          match hstep with
+          | ⟨hK', hEta', hEq⟩ =>
+            subst hEq
+            refine ⟨hK', fun k => ?_⟩
+            have etaMul : cA'.eta s' * (cA'.preCapExt k + envCap k) ≤
+                cA.eta st₁.2 * (cA.preCapExt k + envCap k) :=
+              Nat.mul_le_mul hEta' (Nat.add_le_add_right (cap_le k) _)
+            exact Nat.le_trans (Nat.add_le_add_left etaMul (x_crit k)) (hInv.2 k)
+      | inr st₂ =>
+        cases act with
+        | stepLeft _ _ => exact False.elim hstep
+        | stepRight env d' =>
+          match hstep with
+          | ⟨envOk, tolOk, hEq⟩ =>
+            subst hEq
+            exact cert₂.closed st₂ (env, d') _ ⟨⟨envOk, tolOk⟩, rfl⟩ hInv
+        | reconfig _ => exact False.elim hstep
+  refine ⟨fullCert.kernel v₁.1, ?_, ?_⟩
+  · intro st _
+    cases st with
+    | inl st₁ =>
+      obtain ⟨⟨env, hReq⟩, hAll⟩ := hLive₁
+      obtain ⟨hAdm, d, hTol⟩ := hAll env hReq
+      exact ⟨.stepLeft env d, .inl (closedStep A obs₁ channel G envDraw st₁ (env, d)),
+        hAdm, hTol, rfl⟩
+    | inr st₂ =>
+      obtain ⟨⟨env, hReq⟩, hAll⟩ := hLive₂
+      obtain ⟨hAdm, d', hTol'⟩ := hAll env hReq
+      exact ⟨.stepRight env d', .inr (closedStep A' obs₁' channel G envDraw st₂ (env, d')),
+        hAdm, hTol', rfl⟩
+  · intro st₁ hReach
+    have hInv : closedInv cA envCap x_crit st₁ := fullCert.closed.reach hReach v₁.1
+    obtain ⟨s', hK', hEta'⟩ := hTarget st₁ hInv
+    exact ⟨s', .inr (st₁.1, s'), hK', hEta', rfl⟩
+
+/-! ## 7. Pure observation widening separation (`OneOperator.CanKeep`) -/
+
+namespace PureObsWitness
+
+/-- Monotone regeneration rule: `0` when post-draw stock is `≤ 5`, `1` when `≥ 6`. -/
+def gSub (_ : Unit) (e : Unit → Nat) : Nat := if e () ≤ 5 then 0 else 1
+
+theorem gSubRises : ∀ k : Unit, Rises (gSub k) :=
+  fun _ e₁ e₂ below =>
+    match Nat.decLe (e₁ ()) 5 with
+    | isTrue h₁ => Nat.le_trans (Nat.le_of_eq (if_pos h₁)) (zeroLeAny _)
+    | isFalse h₁ =>
+      have h₂ : ¬ e₂ () ≤ 5 := fun le₂ => h₁ (Nat.le_trans (below ()) le₂)
+      Nat.le_trans (Nat.le_of_eq (if_neg h₁)) (Nat.le_of_eq (if_neg h₂).symm)
+
+/-- Action draw: `false` draws `0`, `true` draws `1`. -/
+def pureObsDraw (a : Bool) : Nat := if a then 1 else 0
+
+/-- Safety guard: `4 ≤ x ∧ x ≤ 7`. -/
+def pureObsGuard (x : Nat) : Prop := 4 ≤ x ∧ x ≤ 7
+
+/-- Boolean indicator of `pureObsGuard`. -/
+def inGuardBool (x : Nat) : Bool := Nat.ble 4 x && Nat.ble x 7
+
+private theorem inGuardBoolTrueOfGuard {x : Nat} (h : pureObsGuard x) :
+    inGuardBool x = true := by
+  unfold inGuardBool
+  rw [Nat.ble_eq_true_of_le h.1, Nat.ble_eq_true_of_le h.2]
+  rfl
+
+private theorem guardOfInGuardBoolTrue {x : Nat} (h : inGuardBool x = true) :
+    pureObsGuard x := by
+  unfold inGuardBool at h
+  cases h₁ : Nat.ble 4 x with
+  | false =>
+    rw [h₁] at h
+    exact Bool.noConfusion h
+  | true =>
+    rw [h₁] at h
+    exact ⟨Nat.le_of_ble_eq_true h₁, Nat.le_of_ble_eq_true h⟩
+
+/-- Single shared process on `Nat` with action set `Bool`, driven by `coupledStep gSub`. -/
+def pureObsProc : Process Nat Bool where
+  step x a y := y = coupledStep gSub (fun _ => pureObsDraw a) (fun _ => x) ()
+
+/-- Blind narrow observation exposing nothing (`Unit`). -/
+def obsNarrow (_ : Nat) : Unit := ()
+
+/-- Guard-aware narrow observation exposing only whether `pureObsGuard` holds. -/
+def obsNarrowWithGuard (x : Nat) : Bool := inGuardBool x
+
+/-- Widened observation adding the single threshold bit `Nat.blt x 6` to the same guard bit. -/
+def obsWide (x : Nat) : Bool × Bool := (Nat.blt x 6, inGuardBool x)
+
+/-- Bare threshold observation `Nat.blt x 6` without the guard bit. -/
+def obsPlainBlt (x : Nat) : Bool := Nat.blt x 6
+
+/-- Build a `Unit.Triple` over the identical `pureObsProc`, `Bool` actions, and `pureObsGuard`. -/
+def pureObsTriple {O : Type} (obs : Nat → O) : Triple Nat Bool O where
+  proc := pureObsProc
+  window := obs
+  guard := pureObsGuard
+
+private theorem canKeepGuard {O : Type} {obs : Nat → O} {x : Nat}
+    (h : CanKeep (pureObsTriple obs) x) : pureObsGuard x :=
+  ((gfpFixed (chooseOpMono (pureObsTriple obs)) x).mp h).elim fun _ ok => (ok x rfl).1
+
+private theorem narrowFiberFails {O : Type} {obs : Nat → O}
+    (hSame : obs 4 = obs 7) {s : Nat} (hs : obs s = obs 4) :
+    ¬ CanKeep (pureObsTriple obs) s := by
+  intro hKeep
+  obtain ⟨a, ok⟩ := (gfpFixed (chooseOpMono (pureObsTriple obs)) s).mp hKeep
+  cases a with
+  | false =>
+    have h7 : CanKeep (pureObsTriple obs) 8 :=
+      (ok 7 (hs.trans hSame)).2.2 8 rfl
+    exact absurd (canKeepGuard h7).2 (by decide)
+  | true =>
+    have h4 : CanKeep (pureObsTriple obs) 3 :=
+      (ok 4 hs).2.2 3 rfl
+    exact absurd (canKeepGuard h4).1 (by decide)
+
+private theorem wideAcceptsGuard {x : Nat} (hx : pureObsGuard x) :
+    CanKeep (pureObsTriple obsWide) x := by
+  refine (canKeepIff (pureObsTriple obsWide) x).mpr ⟨pureObsGuard, hx, ?_⟩
+  intro r hr
+  have hrG : inGuardBool r = true := inGuardBoolTrueOfGuard hr
+  cases hLt : Nat.blt r 6 with
+  | true =>
+    refine ⟨false, fun y hEq => ?_⟩
+    have hFst : Nat.blt y 6 = true := (congrArg Prod.fst hEq).symm.trans hLt
+    have hSnd : inGuardBool y = true := (congrArg Prod.snd hEq).symm.trans hrG
+    have hyG : pureObsGuard y := guardOfInGuardBoolTrue hSnd
+    have hyLe5 : y ≤ 5 := Nat.le_of_succ_le_succ (Nat.le_of_ble_eq_true hFst)
+    refine ⟨hyG, ⟨_, rfl⟩, fun t ht => ?_⟩
+    subst ht
+    have hStepEq : coupledStep gSub (fun _ => pureObsDraw false) (fun _ => y) () = y := by
+      change (y - 0) + (if y - 0 ≤ 5 then 0 else 1) = y
+      rw [Nat.sub_zero, if_pos hyLe5, Nat.add_zero]
+    rw [hStepEq]
+    exact hyG
+  | false =>
+    refine ⟨true, fun y hEq => ?_⟩
+    have hFst : Nat.blt y 6 = false := (congrArg Prod.fst hEq).symm.trans hLt
+    have hSnd : inGuardBool y = true := (congrArg Prod.snd hEq).symm.trans hrG
+    have hyG : pureObsGuard y := guardOfInGuardBoolTrue hSnd
+    have hGe6 : 6 ≤ y := by
+      cases Nat.lt_or_ge y 6 with
+      | inl lt =>
+        have : Nat.blt y 6 = true := natBltTrueOfLt lt
+        rw [this] at hFst
+        exact Bool.noConfusion hFst
+      | inr ge => exact ge
+    refine ⟨hyG, ⟨_, rfl⟩, fun t ht => ?_⟩
+    subst ht
+    have hSub : y - 1 = 5 ∨ y - 1 = 6 := by
+      cases Nat.eq_or_lt_of_le hGe6 with
+      | inl eq6 => subst eq6; exact Or.inl rfl
+      | inr gt6 =>
+        have eq7 : y = 7 := Nat.le_antisymm hyG.2 gt6
+        subst eq7
+        exact Or.inr rfl
+    cases hSub with
+    | inl h5 =>
+      have hStepEq : coupledStep gSub (fun _ => pureObsDraw true) (fun _ => y) () = 5 := by
+        unfold coupledStep gSub pureObsDraw
+        change (y - 1) + (if y - 1 ≤ 5 then 0 else 1) = 5
+        rw [h5]
+        rfl
+      rw [hStepEq]
+      exact ⟨by decide, by decide⟩
+    | inr h6 =>
+      have hStepEq : coupledStep gSub (fun _ => pureObsDraw true) (fun _ => y) () = 7 := by
+        unfold coupledStep gSub pureObsDraw
+        change (y - 1) + (if y - 1 ≤ 5 then 0 else 1) = 7
+        rw [h6]
+        rfl
+      rw [hStepEq]
+      exact ⟨by decide, by decide⟩
+
+/-- Plain `Nat.blt x 6` without the guard bit fails `OneOperator.CanKeep` on `Nat` because
+out-of-guard states `0` and `8` share the observation fibers of `4` and `7`. -/
+theorem pureObsPlainBltFails :
+    ¬ CanKeep (pureObsTriple obsPlainBlt) 4 ∧
+    ¬ CanKeep (pureObsTriple obsPlainBlt) 7 :=
+  ⟨fun h => by
+      obtain ⟨_, ok⟩ := (gfpFixed (chooseOpMono (pureObsTriple obsPlainBlt)) 4).mp h
+      exact absurd (ok 0 rfl).1.1 (by decide),
+   fun h => by
+      obtain ⟨_, ok⟩ := (gfpFixed (chooseOpMono (pureObsTriple obsPlainBlt)) 7).mp h
+      exact absurd (ok 8 rfl).1.2 (by decide)⟩
+
+end PureObsWitness
+
+/-- Pure observation widening separation with identical `Process`, identical action set `Bool`,
+monotone regeneration (`PureObsWitness.gSub`), and identical guard `4 ≤ x ∧ x ≤ 7`:
+1. `gSub` is monotone (`Rises`).
+2. Concrete transitions separate the boundaries: `4` stays safe on `false` (`4 ↦ 4`) and leaves
+   the guard on `true` (`4 ↦ 3`); `7` leaves the guard on `false` (`7 ↦ 8`) and stays safe on
+   `true` (`7 ↦ 7`).
+3. Both the blind `Unit` observer (`obsNarrow`) and the guard-aware observer
+   (`obsNarrowWithGuard`) fail `OneOperator.CanKeep` at `4` and `7`.
+4. Adding the single threshold bit `Nat.blt x 6` (`obsWide`) makes `OneOperator.CanKeep` hold at
+   both `4` and `7`. -/
+theorem widenInterfacePureObsSeparation :
+    (∀ k : Unit, Rises (PureObsWitness.gSub k)) ∧
+    (PureObsWitness.pureObsProc.step 4 false 4 ∧
+     PureObsWitness.pureObsProc.step 4 true 3 ∧
+     ¬ PureObsWitness.pureObsGuard 3 ∧
+     PureObsWitness.pureObsProc.step 7 false 8 ∧
+     ¬ PureObsWitness.pureObsGuard 8 ∧
+     PureObsWitness.pureObsProc.step 7 true 7) ∧
+    (¬ CanKeep (PureObsWitness.pureObsTriple PureObsWitness.obsNarrow) 4 ∧
+     ¬ CanKeep (PureObsWitness.pureObsTriple PureObsWitness.obsNarrow) 7) ∧
+    (¬ CanKeep (PureObsWitness.pureObsTriple PureObsWitness.obsNarrowWithGuard) 4 ∧
+     ¬ CanKeep (PureObsWitness.pureObsTriple PureObsWitness.obsNarrowWithGuard) 7) ∧
+    (CanKeep (PureObsWitness.pureObsTriple PureObsWitness.obsWide) 4 ∧
+     CanKeep (PureObsWitness.pureObsTriple PureObsWitness.obsWide) 7) :=
+  ⟨PureObsWitness.gSubRises,
+   ⟨rfl, rfl, fun h => absurd h.1 (by decide), rfl, fun h => absurd h.2 (by decide), rfl⟩,
+   ⟨PureObsWitness.narrowFiberFails rfl rfl,
+    PureObsWitness.narrowFiberFails rfl rfl⟩,
+   ⟨PureObsWitness.narrowFiberFails rfl rfl,
+    PureObsWitness.narrowFiberFails rfl rfl⟩,
+   ⟨PureObsWitness.wideAcceptsGuard ⟨by decide, by decide⟩,
+    PureObsWitness.wideAcceptsGuard ⟨by decide, by decide⟩⟩⟩
 
 end Dao.Core.Structure.OpenInterfaceContracts
