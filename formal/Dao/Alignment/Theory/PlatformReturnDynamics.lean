@@ -130,8 +130,8 @@ private theorem subLtOfLtAdd {a b c : Nat} (hb : 0 < b) (h : a < b + c) : a - c 
 /-! ## 1. Shared State Record & Dissenter Selection (`Y_t = X_t D_t`) -/
 
 /-- One platform return-path record: retained/exited cohorts, rule strictness, trust stock,
-shared support stock, and commitment horizon. Sharing a record does not make the fields interact:
-the cohort counts feed no update of trust or support, and no statement here uses `commitHorizon`. -/
+and shared support stock. Sharing a record does not make the fields interact:
+the cohort counts feed no update of trust or support. -/
 structure ReturnPathState where
   retainedGood   : Nat
   retainedTotal  : Nat
@@ -140,7 +140,6 @@ structure ReturnPathState where
   ruleStrictness : Nat
   trustStock     : Nat
   supportStock   : Nat
-  commitHorizon  : Nat
 
 /-- Exact cross-multiplied comparison: apparent retained rate of `s₁` is at least that of `s₂`. -/
 def ApparentRateGe (s₁ s₂ : ReturnPathState) : Prop :=
@@ -288,8 +287,8 @@ private theorem evalRejectReaches (drain : Nat) (s₀ : ReturnPathState) :
       exact rfl
     have heq : { s₀ with supportStock := s₀.supportStock - 0 * drain } = s₀ := by
       cases s₀ with
-      | mk a b c d e f g h =>
-        exact congrArg (fun z => ReturnPathState.mk a b c d e f z h) h0
+      | mk a b c d e f g =>
+        exact congrArg (fun z => ReturnPathState.mk a b c d e f z) h0
     exact heq.symm ▸ Reach.refl _ s₀
   | k + 1 => by
     have ih := evalRejectReaches drain s₀ k
@@ -789,7 +788,7 @@ def DownstreamBestResp
 /-- **Forward commitment shortening (`#[]`):**
 When tightening makes short commitments strictly dominate long commitments while exit remains
 blocked (`altPayoff - exitCost < stayShortPayoff .tighten`), `.shortCommit` is the unique
-downstream best response. Both payoff comparisons are assumed. `commitHorizon` does not appear, and
+downstream best response. Both payoff comparisons are assumed, and
 `conditionalReturnPathDichotomy` does not use this theorem. -/
 theorem forwardCommitmentShortening
     (stayLongPayoff stayShortPayoff : PlatformAction → Nat)

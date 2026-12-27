@@ -8,6 +8,8 @@ import Dao.Alignment.Theory.GuardOverturnLoop
 import Dao.Alignment.Theory.HandoffMetaBridge
 import Dao.Alignment.Theory.JointOverturnEscrow
 import Dao.Alignment.Theory.MicroToPublicSignBridge
+import Dao.Alignment.Theory.MutualNourishment
+import Dao.Alignment.Theory.OpenCoupledEscrow
 import Dao.Alignment.Theory.StrategicDecentralizedCompat
 import Dao.Alignment.Theory.SustainedRevisionBoundary
 import Dao.Alignment.Theory.VortexAndRepair
@@ -22,7 +24,7 @@ set_option backward.match.sparseCases false
 /-!
 # Tier-E Extension Challenge Contract
 
-Pins the exact type signatures of the 41 flagship Tier-E theorems moved out of
+Pins the exact type signatures of the 48 flagship Tier-E theorems moved out of
 `Dao.Alignment.Spine` directly at their owning `Dao.Core.*` / `Dao.Alignment.*`
 modules, with zero thin re-export wrappers and zero `Dao.Alignment.Spine` import.
 
@@ -1221,5 +1223,142 @@ theorem challenge_twoLocalFixesSealEscapeWitness :
         Dao.Core.Structure.CompositionalRefinementCost.chainCorridor
         Dao.Core.Structure.CompositionalRefinementCost.chainTarget 1 .s2) :=
   @Dao.Core.Structure.CompositionalRefinementCost.twoLocalFixesSealEscapeWitness
+
+theorem challenge_coupledGainSubcriticalIff :
+    ∀ {num den cap d_cap H_max : Nat}
+    (hDen : 0 < den) (hSub : num < den),
+      ViabilityKernel (Dao.Alignment.Theory.OpenCoupledEscrow.CoupledGainProcess num den cap d_cap)
+        (· ≤ H_max) 0 ↔
+        cap * d_cap < (den - num) * H_max + den :=
+  @Dao.Alignment.Theory.OpenCoupledEscrow.coupledGainSubcriticalIff
+
+theorem challenge_coupledTwoChannelSmallGain :
+    ∀ {den num₁ num₂ cap₁ cap₂ d₁ d₂ u₁ u₂ : Nat}
+    (hSG : num₁ * num₂ < den * den)
+    (h₁ : den * u₁ ≤ num₁ * u₂ + cap₁ * d₁)
+    (h₂ : den * u₂ ≤ num₂ * u₁ + cap₂ * d₂),
+      (den * den - num₁ * num₂) * u₁ ≤ den * cap₁ * d₁ + num₁ * cap₂ * d₂ :=
+  @Dao.Alignment.Theory.OpenCoupledEscrow.coupledTwoChannelSmallGain
+
+theorem challenge_escrowSingleTxPhaseBoundary :
+    ∀ {H_max ρ_irr B_tx K W_hold : Nat} {authCut : Bool}
+    (hHigh : H_max < B_tx) (hK : 0 < K),
+      Dao.Alignment.Theory.OpenCoupledEscrow.EscrowSingleSafe H_max ρ_irr B_tx K authCut W_hold ↔
+        authCut = true ∧ K ≤ W_hold ∧ ρ_irr ≤ H_max :=
+  @Dao.Alignment.Theory.OpenCoupledEscrow.escrowSingleTxPhaseBoundary
+
+theorem challenge_restrictMake_restoration_iff :
+    ∀ {Kind : Type u} {Stock : Type v} {P : Type w}
+    {M : Dao.Core.SelfKeeping.Renewal.Make Kind Stock P}
+    {kinds : List Kind} {cut : Dao.Core.SelfKeeping.MutualMaking.Cut Kind Stock} {N : Nat}
+    {allow₁ allow₂ : P → Prop}
+    {sort : P → Prop}
+    (ofSide : ∀ p, sort p → Dao.Core.SelfKeeping.MutualMaking.Makes M kinds cut true p)
+    (hNot : ¬ Dao.Core.SelfKeeping.MutualMaking.Alone M kinds cut true sort)
+    (hBlock₁ : ∀ p, allow₁ p → ¬ Dao.Core.SelfKeeping.MutualMaking.Makes M kinds cut false p)
+    {stocks : List Stock} (hs : ∀ s, s ∈ stocks) (hk : ∀ k, k ∈ kinds)
+    (fits : ∀ k, M.span k ≤ N + 1)
+    (knownFree : ∀ p, M.free p ∨ ¬ M.free p)
+    (known : ∀ j p, M.supports j p ∨ ¬ M.supports j p),
+      (¬ Dao.Alignment.Theory.MutualNourishment.CanSustain
+          (Dao.Alignment.Theory.MutualNourishment.restrictMake M allow₁) kinds (fun p => sort p.1) ∧
+        Dao.Alignment.Theory.MutualNourishment.CanSustain
+          (Dao.Alignment.Theory.MutualNourishment.restrictMake M allow₂) kinds (fun p => sort p.1)) ↔
+      ∃ group : List P,
+        (∀ p, p ∈ group → allow₂ p) ∧
+        (∃ b, b ∈ group ∧ (allow₂ b ∧ ¬ allow₁ b) ∧
+          Dao.Core.SelfKeeping.MutualMaking.Makes M kinds cut false b) ∧
+        (∃ a, a ∈ group ∧ sort a) ∧
+        (∀ p, p ∈ group → M.free p ∨
+          ∃ q j, q ∈ group ∧ 0 < M.forms q j ∧ M.supports j p ∧ 2 ≤ M.span j) ∧
+        (∀ s, Dao.Core.Kernel.Arithmetic.total group (fun p => M.takes p s) ≤
+          Dao.Core.Kernel.Arithmetic.total group (Dao.Core.SelfKeeping.Renewal.yields M kinds s)) :=
+  @Dao.Alignment.Theory.MutualNourishment.restrictMake_restoration_iff
+
+theorem challenge_twoActor_turnDeficit_bound :
+    ∀ {C : Type u} {P : Type v}
+    (W : Dao.Core.SelfKeeping.Upkeep.World C P)
+    {φ : (C → Nat) → Nat} (hAdds : Dao.Core.SelfKeeping.Upkeep.Adds φ)
+    (wears : ∀ m, φ (W.wear m) ≤ φ m)
+    (allow_A : P → Prop) (l_A l_B : Nat → List P) (δ : Nat)
+    (hLegal : ∀ t p, p ∈ l_A t → allow_A p)
+    (hDeficit : ∀ t l, (∀ p, p ∈ l → allow_A p) →
+      Dao.Core.SelfKeeping.Upkeep.sum φ W.give (l ++ l_B t) + δ ≤
+        Dao.Core.SelfKeeping.Upkeep.sum φ W.take (l ++ l_B t))
+    {m : C → Nat} (e : W.doing.Endless m (fun t => l_A t ++ l_B t)),
+      ∀ t, φ (W.doing.state m (fun t => l_A t ++ l_B t) t) + t * δ ≤ φ m :=
+  @Dao.Alignment.Theory.MutualNourishment.twoActor_turnDeficit_bound
+
+theorem challenge_enactment_breaks_paramIndep :
+    ∀ {D : Type u} {V : Type v} {S : Type w} {Act : Type x}
+    (enact : D → V → Process S Act) (Enactable : D → V → S → Prop) (s₀ : S)
+    {d₀ : D} {v_ok v_bad : V}
+    (hOk : Dao.Alignment.Theory.MutualNourishment.SelfSustaining enact Enactable s₀ d₀ v_ok)
+    (hBad : ¬ Dao.Alignment.Theory.MutualNourishment.SelfSustaining enact Enactable s₀ d₀ v_bad),
+      ¬ ParamIndep (Dao.Alignment.Theory.MutualNourishment.SelfSustaining enact Enactable s₀) :=
+  @Dao.Alignment.Theory.MutualNourishment.enactment_breaks_paramIndep
+
+theorem challenge_meadowNorms_separation :
+    ∀ {b cost : Nat} (hSurp : cost < 2 * b),
+      let h := Dao.Alignment.Theory.MutualNourishment.meadowSurplus b cost
+      (¬ Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+          (Dao.Alignment.Theory.MutualNourishment.meadowEnact b cost)
+          (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+          (Dao.Alignment.Theory.MutualNourishment.meadowSteady b) ()
+          Dao.Alignment.Theory.MutualNourishment.meadowBlock) ∧
+      (¬ Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+          (Dao.Alignment.Theory.MutualNourishment.meadowEnact b cost)
+          (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+          (Dao.Alignment.Theory.MutualNourishment.meadowSteady b) ()
+          (Dao.Alignment.Theory.MutualNourishment.meadowPara b cost)) ∧
+      Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+        (Dao.Alignment.Theory.MutualNourishment.meadowEnact b cost)
+        (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+        (Dao.Alignment.Theory.MutualNourishment.meadowSteady b) ()
+        (Dao.Alignment.Theory.MutualNourishment.meadowSym b cost) ∧
+      Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+        (Dao.Alignment.Theory.MutualNourishment.meadowEnact b cost)
+        (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+        (Dao.Alignment.Theory.MutualNourishment.meadowSteady b) ()
+        (Dao.Alignment.Theory.MutualNourishment.meadowAsym b cost) ∧
+      Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+        (Dao.Alignment.Theory.MutualNourishment.meadowEnact b cost)
+        (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+        (Dao.Alignment.Theory.MutualNourishment.meadowSteady b) ()
+        (Dao.Alignment.Theory.MutualNourishment.meadowAsym' b cost) ∧
+      Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+        (Dao.Alignment.Theory.MutualNourishment.meadowEnact b cost)
+        (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+        (Dao.Alignment.Theory.MutualNourishment.meadowSteady b) ()
+        Dao.Alignment.Theory.MutualNourishment.meadowQuiet ∧
+      (Dao.Alignment.Theory.MutualNourishment.meadowSym b cost ≠
+          Dao.Alignment.Theory.MutualNourishment.meadowAsym b cost ∧
+        Dao.Alignment.Theory.MutualNourishment.meadowSym b cost ≠
+          Dao.Alignment.Theory.MutualNourishment.meadowAsym' b cost ∧
+        Dao.Alignment.Theory.MutualNourishment.meadowSym b cost ≠
+          Dao.Alignment.Theory.MutualNourishment.meadowQuiet ∧
+        Dao.Alignment.Theory.MutualNourishment.meadowAsym b cost ≠
+          Dao.Alignment.Theory.MutualNourishment.meadowAsym' b cost ∧
+        Dao.Alignment.Theory.MutualNourishment.meadowAsym b cost ≠
+          Dao.Alignment.Theory.MutualNourishment.meadowQuiet ∧
+        Dao.Alignment.Theory.MutualNourishment.meadowAsym' b cost ≠
+          Dao.Alignment.Theory.MutualNourishment.meadowQuiet) ∧
+      ¬ ParamIndep (Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+          (Dao.Alignment.Theory.MutualNourishment.meadowEnact b cost)
+          (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+          (Dao.Alignment.Theory.MutualNourishment.meadowSteady b)) ∧
+      ¬ (∀ ν, Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+          (Dao.Alignment.Theory.MutualNourishment.meadowEnact b cost)
+          (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+          (Dao.Alignment.Theory.MutualNourishment.meadowSteady b) () ν → ν.kA = ν.kB) ∧
+      ¬ (∀ ν, Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+          (Dao.Alignment.Theory.MutualNourishment.meadowEnact b cost)
+          (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+          (Dao.Alignment.Theory.MutualNourishment.meadowSteady b) () ν → 0 < ν.kB) ∧
+      ¬ (∀ ν, Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+          (Dao.Alignment.Theory.MutualNourishment.meadowEnact b cost)
+          (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+          (Dao.Alignment.Theory.MutualNourishment.meadowSteady b) () ν → ν.kA + ν.kB = 2 * h) :=
+  @Dao.Alignment.Theory.MutualNourishment.meadowNorms_separation
 
 end Dao.Test.ExtensionChallengeContract

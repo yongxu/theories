@@ -17,7 +17,7 @@ set_option backward.match.sparseCases false
 /-!
 # Mutual Nourishment, Viability Coupling, and the `ParamIndep` Dichotomy
 
-**Main theorem.** `restrictMake_restoration_iff`: lifting a policy ban `allow₁ ⊆ allow₂` restores `A`'s continuation iff an `allow₂`-feasible renewing group uses `B`'s newly freed `Δ`-acts, includes a `sort` act, closes internal support, and balances every stock.
+**Main theorem.** `restrictMake_restoration_iff`: replacing policy `allow₁` with `allow₂` restores `A`'s continuation iff an `allow₂`-feasible renewing group uses an act in `allow₂ \ allow₁` making `B`, includes a `sort` act, closes internal support, and balances every stock.
 
 Formalizes Problem 2 (mutual nourishment / "生与养" and viability coupling between dynamics and
 norms) using pure Init primitives from Dao.Core and CompatCore:
@@ -25,9 +25,10 @@ norms) using pure Init primitives from Dao.Core and CompatCore:
 1. **T1a (`restrictMake` self-strangulation & exact `↔` restoration):**
    Restricting actions via `restrictMake` never creates solo autonomy (`restrictMake_not_alone`).
    Blocking `B`-making acts ends `A`'s target sort via MutualMaking.cutOffStops / cutOffEnds (with
-   explicit `decAllow : ∀ p, Decidable (allow p)`). Lifting `allow₁ ⊆ allow₂` restores `A`'s
-   continuation iff an `allow₂`-feasible renewing group uses `B`'s newly freed `Δ`-acts, includes
-   a `sort` act, closes internal support, and balances every stock (`restrictMake_restoration_iff`,
+   explicit `decAllow : ∀ p, Decidable (allow p)`). Replacing `allow₁` with `allow₂` (without
+   assuming `allow₁ ⊆ allow₂`) restores `A`'s
+   continuation iff an `allow₂`-feasible renewing group uses an act in `allow₂ \ allow₁` making `B`,
+   includes a `sort` act, closes internal support, and balances every stock (`restrictMake_restoration_iff`,
    requiring `ofSide : ∀ p, sort p → Makes M kinds cut true p` and without any unused
    `∀ p, Δ p → ¬ sort p` hypothesis).
 2. **T1b (Slack-preserving room / "亦容其自在"):**
@@ -340,13 +341,13 @@ theorem restrictMake_cutOffEnds
     (restrictMake_not_alone hNot) b
   exact ⟨n, fun ls hGo => hn ls hGo (fun p _ hMakes => hBlock p.1 p.2 hMakes)⟩
 
-/-- **T1a.3 (Exact `↔` restoration):** Lifting `allow₁ ⊆ allow₂` restores `A`'s continuation iff
-there is an `allow₂`-feasible renewing group containing at least one newly freed `Δ`-act making `B`
-and at least one `sort` act. Requires `ofSide` so `(←)` cannot admit a `free` non-making `sort`
+/-- **T1a.3 (Exact `↔` restoration):** Replacing `allow₁` with `allow₂` (without assuming
+`allow₁ ⊆ allow₂`) restores `A`'s continuation iff
+there is an `allow₂`-feasible renewing group containing at least one act allowed by `allow₂` and
+disallowed by `allow₁` making `B` and at least one `sort` act. Requires `ofSide` so `(←)` cannot admit a `free` non-making `sort`
 act surviving under `allow₁`; omits any unused `∀ p, Δ p → ¬ sort p` hypothesis. -/
 theorem restrictMake_restoration_iff
     {allow₁ allow₂ : P → Prop}
-    (_hSub : ∀ p, allow₁ p → allow₂ p)
     {sort : P → Prop}
     (ofSide : ∀ p, sort p → Makes M kinds cut true p)
     (hNot : ¬ Alone M kinds cut true sort)
@@ -1616,7 +1617,7 @@ private theorem afterSwapPt (b cost : Nat) (l : List MeadowAct) (s : MeadowState
       rw [Nat.add_comm (b * s.partT1) (b * s.partF1)]
 
 /-- Genuine `EncounterSediment.ProcessAuto` witness on the single parameter-tagged process
-`meadowOpenProc b cost` (strict `#[]` zero-axiom: `leftInv`/`rightInv` hold by `rfl`). -/
+`meadowOpenProc b cost` (strict zero axioms: `leftInv`/`rightInv` hold by `rfl`). -/
 def meadowOpenSwapAuto (b cost : Nat) : ProcessAuto (meadowOpenProc b cost) where
   fwd := swapMeadowTag
   inv := swapMeadowTag

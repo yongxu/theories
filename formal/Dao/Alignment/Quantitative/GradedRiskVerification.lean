@@ -828,6 +828,66 @@ theorem composedMeanTailAndUtilityGuard
     linarith
   exact ⟨hEnv, hHardCap, hTail, hUtil⟩
 
+/-- **Concrete Strict-LR Instantiation (`strictNpComposedEnvelopeAndTailGuard`):**
+instantiates `composedMeanTailAndUtilityGuard` directly at `(α, p) = (strictPosFpr P_adv P_ben,
+strictPosPower P_adv P_ben)` from `strictNpAlarm P_adv P_ben`, using `strictNpPowerEqFprAddTv`
+to rewrite `1 - p = 1 - α - δ`. Derives the coupled mean envelope `∀ t, E_x t ≤ H_max`, the
+hard-cap single-step bound, the concrete `SingleShotTailGuard` with
+`π * (1 - strictPosFpr P_adv P_ben - tvDist P_adv P_ben) ≤ δ_tail`, and the benign utility floor
+`U_min ≤ 1 - strictPosFpr P_adv P_ben` directly from `P_adv, P_ben`. -/
+theorem strictNpComposedEnvelopeAndTailGuard
+    {Q : Type*} [Fintype Q] (P_adv P_ben : FinDist Q)
+    {num den cap π ρ_irr B_tx H_max δ_tail U_min : ℝ}
+    {authCut : Bool} {W_hold K : ℕ}
+    (hDenPos : 0 < den) (hNum0 : 0 ≤ num)
+    (hMeanCond :
+      cap * expectedInjection π (strictPosFpr P_adv P_ben) (strictPosPower P_adv P_ben) ρ_irr B_tx
+        ≤ (den - num) * H_max)
+    (hTail :
+      cap * B_tx ≤ (den - num) * H_max ∨
+      (authCut = true ∧ K ≤ W_hold ∧ ρ_irr ≤ H_max) ∨
+      π * (1 - strictPosFpr P_adv P_ben - tvDist P_adv P_ben) ≤ δ_tail)
+    (hUtil : U_min ≤ 1 - strictPosFpr P_adv P_ben)
+    (E_x : ℕ → ℝ) (hInit : E_x 0 ≤ H_max)
+    (hRec : ∀ t : ℕ, E_x (t + 1) ≤ (num / den) * E_x t +
+      (cap / den) * expectedInjection π (strictPosFpr P_adv P_ben)
+        (strictPosPower P_adv P_ben) ρ_irr B_tx) :
+    (∀ t : ℕ, E_x t ≤ H_max) ∧
+    (∀ x : ℝ, x ≤ H_max → cap * B_tx ≤ (den - num) * H_max →
+      (num / den) * x + (cap / den) * B_tx ≤ H_max) ∧
+    (cap * B_tx ≤ (den - num) * H_max ∨
+      (authCut = true ∧ K ≤ W_hold ∧ ρ_irr ≤ H_max) ∨
+      π * (1 - strictPosFpr P_adv P_ben - tvDist P_adv P_ben) ≤ δ_tail) ∧
+    SingleShotTailGuard num den cap π (strictPosPower P_adv P_ben) ρ_irr B_tx H_max δ_tail
+      authCut W_hold K ∧
+    expectedInjection π (strictPosFpr P_adv P_ben) (strictPosPower P_adv P_ben) ρ_irr B_tx =
+      (π * (strictPosFpr P_adv P_ben + tvDist P_adv P_ben) +
+        (1 - π) * strictPosFpr P_adv P_ben) * ρ_irr +
+      π * (1 - strictPosFpr P_adv P_ben - tvDist P_adv P_ben) * B_tx ∧
+    U_min ≤ 1 - strictPosFpr P_adv P_ben := by
+  have hTailEq :
+      1 - strictPosPower P_adv P_ben =
+        1 - strictPosFpr P_adv P_ben - tvDist P_adv P_ben := by
+    rw [strictNpPowerEqFprAddTv]; ring
+  have hGuard :
+      SingleShotTailGuard num den cap π (strictPosPower P_adv P_ben) ρ_irr B_tx H_max δ_tail
+        authCut W_hold K := by
+    rcases hTail with hCap | hEscrow | hProb
+    · exact Or.inl hCap
+    · exact Or.inr (Or.inl hEscrow)
+    · exact Or.inr (Or.inr (by rwa [hTailEq]))
+  have hComp := composedMeanTailAndUtilityGuard
+    hDenPos hNum0 hMeanCond hGuard hUtil E_x hInit hRec
+  have hInjEq :
+      expectedInjection π (strictPosFpr P_adv P_ben) (strictPosPower P_adv P_ben) ρ_irr B_tx =
+        (π * (strictPosFpr P_adv P_ben + tvDist P_adv P_ben) +
+          (1 - π) * strictPosFpr P_adv P_ben) * ρ_irr +
+        π * (1 - strictPosFpr P_adv P_ben - tvDist P_adv P_ben) * B_tx := by
+    unfold expectedInjection
+    rw [strictNpPowerEqFprAddTv]
+    ring
+  exact ⟨hComp.1, hComp.2.1, hTail, hComp.2.2.1, hInjEq, hComp.2.2.2⟩
+
 end ComposedRecurrence
 
 /-!
