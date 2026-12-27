@@ -878,7 +878,10 @@ class TestC5OverlapAndUnixSocket(unittest.TestCase):
                 raw_sock.settimeout(5)
                 try:
                     raw_sock.connect(str(sock_path))
-                    raw_sock.sendall(b"x" * 70_000 + b"\n")
+                    try:
+                        raw_sock.sendall(b"x" * 70_000 + b"\n")
+                    except (BrokenPipeError, ConnectionResetError):
+                        pass  # Server may reject & close after >64 KiB before client finishes writing
                     data = raw_sock.recv(4096)
                     err_resp = json.loads(data.decode("utf-8"))
                     self.assertFalse(err_resp["ok"])

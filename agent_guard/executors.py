@@ -58,7 +58,7 @@ from .tx import (
     MAX_CAPTURE_BYTES as _TX_MAX_CAPTURE_BYTES,
     SandboxPolicy,
     TxError,
-    _STRIPPED_ENV_KEYS,
+    _is_sensitive_env_key,
     run_sandboxed_command,
 )
 
@@ -121,7 +121,7 @@ _DARWIN_SYSTEM_SYMLINK_PREFIXES: tuple[tuple[str, str], ...] = (
     ("/etc/", "/private/etc/"),
 )
 
-_DANGEROUS_ENV_KEYS: frozenset[str] = frozenset(_STRIPPED_ENV_KEYS) | frozenset(
+_DANGEROUS_ENV_KEYS: frozenset[str] = frozenset(
     {
         "IFS",
         "BASH_ENV",
@@ -999,6 +999,7 @@ def _validate_env_extra(raw_env: Any) -> dict[str, str]:
             key in _DANGEROUS_ENV_KEYS
             or key_upper in _DANGEROUS_ENV_KEYS
             or key_upper.startswith(_DANGEROUS_ENV_PREFIXES)
+            or _is_sensitive_env_key(key)
         ):
             raise OcapError("SCOPE_VIOLATION", f"Forbidden env key: {key!r}")
         clean[key] = val
@@ -1140,7 +1141,7 @@ def execute_shell_exec(
             "duration_ms": res.duration_ms,
         }
 
-    env = {k: v for k, v in os.environ.items() if k not in _STRIPPED_ENV_KEYS}
+    env = {k: v for k, v in os.environ.items() if not _is_sensitive_env_key(k)}
     env["GIT_CONFIG_NOSYSTEM"] = "1"
     env["GIT_CONFIG_GLOBAL"] = "/dev/null"
     if env_extra:
@@ -1502,7 +1503,7 @@ def execute_git_push(
             "duration_ms": res.duration_ms,
         }
 
-    env = {k: v for k, v in os.environ.items() if k not in _STRIPPED_ENV_KEYS}
+    env = {k: v for k, v in os.environ.items() if not _is_sensitive_env_key(k)}
     env["GIT_TERMINAL_PROMPT"] = "0"
     env["GIT_CONFIG_NOSYSTEM"] = "1"
     env["GIT_CONFIG_GLOBAL"] = "/dev/null"

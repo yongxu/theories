@@ -559,7 +559,9 @@ class CapabilitySpec:
             self,
             "allowed_domains",
             _normalize_str_tuple(
-                self.allowed_domains, "allowed_domains", transform=str.lower
+                self.allowed_domains,
+                "allowed_domains",
+                transform=lambda s: s.lower() if s.isascii() else s,
             ),
         )
         object.__setattr__(
