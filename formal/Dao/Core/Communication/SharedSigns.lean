@@ -394,4 +394,362 @@ theorem eitherOrderSettles (start : Bool → Unit → F) (e : Hearing Bool Unit)
   · exact ⟨one.trans other.symm, one⟩
   · exact absurd rfl two
 
+/-! ## Counterexamples ported from Becoming.SharedCodes (tag `archive/v1-final`) -/
+
+/-! Three formations coupled on a path `a - c - b` and indexed `a < b < c`, each following the
+least-indexed of itself and the formations it couples with. -/
+namespace Path
+
+/-- Iterated application of a pointer map. -/
+def orbit {α : Type u} (p : α → α) (x : α) : Nat → α
+  | 0 => x
+  | n + 1 => orbit p (p x) n
+
+private theorem orbitShift {α : Type u} (p : α → α) (x : α) :
+    ∀ n, orbit p x (n + 1) = p (orbit p x n)
+  | 0 => rfl
+  | n + 1 => orbitShift p (p x) n
+
+/-- Every formation takes at once the sign map of the formation `p` points it to. -/
+def follow {I : Type u} {M : Type v} {F : Type w} (p : I → I) (X : I → M → F) : I → M → F :=
+  fun i => X (p i)
+
+/-- Canonical run of a deterministic rule starting at `s₀`. -/
+def detRun {S : Type u} (rule : S → S) (s₀ : S) : Run (detProcess rule) where
+  state := orbit rule s₀
+  act := fun _ => ()
+  step := orbitShift rule s₀
+
+/-- Following, each formation holds the start's code of where its pointer leads. -/
+theorem followState {I : Type u} {M : Type v} {F : Type w} (p : I → I) (X : I → M → F) :
+    ∀ n i, (detRun (follow p) X).state n i = X (orbit p i n)
+  | 0, _ => rfl
+  | n + 1, i => (followState p (follow p X) n i).trans (congrArg X (orbitShift p i n).symm)
+
+inductive Node where
+  | a
+  | b
+  | c
+
+def rank : Node → Nat
+  | .a => 0
+  | .b => 1
+  | .c => 2
+
+def couples : Node → Node → Prop
+  | .a, .a => False
+  | .a, .b => False
+  | .a, .c => True
+  | .b, .a => False
+  | .b, .b => False
+  | .b, .c => True
+  | .c, .a => True
+  | .c, .b => True
+  | .c, .c => False
+
+/-- Every two formations are joined through couplings. -/
+theorem joined : ∀ i j, i = j ∨ couples i j ∨ (couples i .c ∧ couples .c j)
+  | .a, .a => .inl rfl
+  | .a, .b => .inr (.inr ⟨trivial, trivial⟩)
+  | .a, .c => .inr (.inl trivial)
+  | .b, .a => .inr (.inr ⟨trivial, trivial⟩)
+  | .b, .b => .inl rfl
+  | .b, .c => .inr (.inl trivial)
+  | .c, .a => .inr (.inl trivial)
+  | .c, .b => .inr (.inl trivial)
+  | .c, .c => .inl rfl
+
+def least : Node → Node
+  | .a => .a
+  | .b => .b
+  | .c => .a
+
+/-- `least` points each formation to itself or a formation it couples with. -/
+theorem leastCoupled : ∀ i, least i = i ∨ couples i (least i)
+  | .a => .inl rfl
+  | .b => .inl rfl
+  | .c => .inr trivial
+
+/-- `least` selects the least-indexed among itself and its couplings. -/
+theorem leastLeast : ∀ i j, (j = i ∨ couples i j) → rank (least i) ≤ rank j
+  | .a, _, _ => Nat.zero_le _
+  | .c, _, _ => Nat.zero_le _
+  | .b, .b, _ => Nat.le.refl
+  | .b, .c, _ => Nat.le.step Nat.le.refl
+  | .b, .a, .inl h => Node.noConfusion h
+  | .b, .a, .inr h => False.elim h
+
+theorem staysA : ∀ n, orbit least .a n = .a
+  | 0 => rfl
+  | n + 1 => staysA n
+
+theorem staysB : ∀ n, orbit least .b n = .b
+  | 0 => rfl
+  | n + 1 => staysB n
+
+/-- **Joined and following, they never agree.** Every two formations are joined through
+couplings, and `least` points each to the least-indexed of itself and its couplings; yet from the
+start naming each formation by itself, `a` and `b` hold different forms at every step. -/
+theorem neverAgree :
+    (∀ i j, i = j ∨ couples i j ∨ (couples i .c ∧ couples .c j)) ∧
+    (∀ i, least i = i ∨ couples i (least i)) ∧
+    (∀ i j, (j = i ∨ couples i j) → rank (least i) ≤ rank j) ∧
+    ∀ n, (detRun (follow least) (fun i (_ : Unit) => i)).state n .a () ≠
+      (detRun (follow least) (fun i (_ : Unit) => i)).state n .b () :=
+  ⟨joined, leastCoupled, leastLeast, fun n same => Node.noConfusion ((staysA n).symm.trans
+    ((congrFun (followState least _ n .a) ()).symm.trans
+      (same.trans ((congrFun (followState least _ n .b) ()).trans (staysB n)))))⟩
+
+end Path
+
+/-! A form whose earlier sense is `0` and a reading `1` taken up: records name one sense each. -/
+namespace Gloss
+
+/-- Unique element of a list, if it is a singleton. -/
+def unique {M : Type u} : List M → Option M
+  | [] => none
+  | [e] => some e
+  | _ :: _ :: _ => none
+
+private theorem uniqueEqSomeIff {M : Type u} : ∀ {l : List M} {e : M}, unique l = some e ↔ l = [e]
+  | [], _ => ⟨(fun h => nomatch h), (fun h => nomatch h)⟩
+  | [_], _ => ⟨fun h => congrArg (fun y => [y]) (Option.some.inj h),
+      fun h => congrArg some (List.cons.inj h).1⟩
+  | _ :: _ :: _, _ => ⟨(fun h => nomatch h), (fun h => nomatch h)⟩
+
+/-- Whether sense `m` stands consistent with every record bearing on the form. -/
+def stands {R : Type u} {M : Type v} (bears : R → Bool) (offers : R → M → Bool) :
+    List R → M → Bool
+  | [], _ => true
+  | r :: rs, m => (!bears r || offers r m) && stands bears offers rs m
+
+private theorem standsTrueIff {R : Type u} {M : Type v}
+    {bears : R → Bool} {offers : R → M → Bool} :
+    ∀ {rs : List R} {m : M}, stands bears offers rs m = true ↔
+      ∀ r, r ∈ rs → bears r = true → offers r m = true
+  | [], _ => ⟨(fun _ _ h => nomatch h), fun _ => rfl⟩
+  | r :: rs, m => by
+    unfold stands
+    constructor
+    · intro h r' hr' hb
+      cases h1 : (!bears r || offers r m) with
+      | false => rw [h1] at h; exact Bool.noConfusion h
+      | true =>
+        rw [h1] at h
+        cases hr' with
+        | head =>
+          rw [hb] at h1
+          exact h1
+        | tail _ hmem => exact standsTrueIff.mp h r' hmem hb
+    · intro hall
+      have hhead : (!bears r || offers r m) = true := by
+        cases hb : bears r with
+        | false => rfl
+        | true =>
+          show (!true || offers r m) = true
+          rw [hall r (.head rs) hb]
+          rfl
+      rw [hhead]
+      exact standsTrueIff.mpr fun r' hr' hb => hall r' (.tail r hr') hb
+
+/-- Candidates surviving all records in `rs`. -/
+def candidates {R : Type u} {M : Type v} (bears : R → Bool) (offers : R → M → Bool)
+    (rep : List M) (rs : List R) : List M :=
+  List.filter (stands bears offers rs) rep
+
+private theorem memFilterIff {α : Type u} {p : α → Bool} {a : α} :
+    ∀ {l : List α}, a ∈ List.filter p l ↔ a ∈ l ∧ p a = true
+  | [] => ⟨(fun h => nomatch h), (fun ⟨h, _⟩ => nomatch h)⟩
+  | x :: xs => by
+    unfold List.filter
+    cases hp : p x with
+    | false =>
+      exact memFilterIff.trans
+        ⟨fun ⟨hm, hpa⟩ => ⟨.tail x hm, hpa⟩,
+         fun ⟨hm, hpa⟩ => match hm with
+           | .head _ => absurd (hpa.symm.trans hp) Bool.noConfusion
+           | .tail _ hm' => ⟨hm', hpa⟩⟩
+    | true =>
+      constructor
+      · intro h
+        cases h with
+        | head => exact ⟨.head xs, hp⟩
+        | tail _ hm =>
+          obtain ⟨hm', hpa⟩ := memFilterIff.mp hm
+          exact ⟨.tail x hm', hpa⟩
+      · intro ⟨hm, hpa⟩
+        cases hm with
+        | head => exact .head _
+        | tail _ hm' => exact .tail x (memFilterIff.mpr ⟨hm', hpa⟩)
+
+private theorem memCandidates {R : Type u} {M : Type v}
+    {bears : R → Bool} {offers : R → M → Bool} {rep : List M} {rs : List R} {m : M} :
+    m ∈ candidates bears offers rep rs ↔
+      m ∈ rep ∧ ∀ r, r ∈ rs → bears r = true → offers r m = true :=
+  memFilterIff.trans (and_congr_right fun _ => standsTrueIff)
+
+/-- What the records resolve the form to: their unique candidate, if there is one. -/
+def resolve {R : Type u} {M : Type v} (bears : R → Bool) (offers : R → M → Bool)
+    (rep : List M) (rs : List R) : Option M :=
+  unique (candidates bears offers rep rs)
+
+/-- One generation reading the previous generation's records: it resolves the form from them and
+writes a record of what it resolved; otherwise the records pass on as they were. -/
+def nextCohort {R : Type u} {M : Type v} (bears : R → Bool) (offers : R → M → Bool)
+    (rep : List M) (writes : M → R) (rs : List R) : List R :=
+  match resolve bears offers rep rs with
+  | some e => [writes e]
+  | none => rs
+
+/-- The record `writes e` bears on the form and offers `e` and nothing else. -/
+def WritesExactly {R : Type u} {M : Type v} (bears : R → Bool) (offers : R → M → Bool)
+    (writes : M → R) : Prop :=
+  ∀ e, bears (writes e) = true ∧ offers (writes e) e = true ∧ ∀ n, n ≠ e → offers (writes e) n = false
+
+/-- Local distinctness predicate avoiding an import of `Arithmetic`. -/
+def DistinctList {α : Type u} : List α → Prop
+  | [] => True
+  | a :: l => (∀ x, x ∈ l → a ≠ x) ∧ DistinctList l
+
+private theorem memSingletonIff {α : Type u} {a b : α} : a ∈ [b] ↔ a = b :=
+  ⟨(fun h => match h with | .head _ => rfl | .tail _ h' => nomatch h'),
+   fun h => h ▸ List.Mem.head []⟩
+
+private theorem filterEqNil {M : Type u} (p : M → Bool) :
+    ∀ {l : List M}, (∀ m, m ∈ l → p m = false) → List.filter p l = []
+  | [], _ => rfl
+  | y :: ys, hall => by
+    unfold List.filter
+    rw [hall y (.head ys)]
+    exact filterEqNil p fun z hz => hall z (.tail y hz)
+
+private theorem filterEqSingleton {M : Type u} (p : M → Bool) {e : M} :
+    ∀ {l : List M}, DistinctList l → e ∈ l → p e = true →
+      (∀ m, m ∈ l → m ≠ e → p m = false) → List.filter p l = [e]
+  | [], _, hmem, _, _ => nomatch hmem
+  | x :: xs, ⟨hhead, hrest⟩, hmem, hpe, hothers => by
+    unfold List.filter
+    cases hmem with
+    | head =>
+      rw [hpe]
+      have hnil : List.filter p xs = [] :=
+        filterEqNil p fun z hz => hothers z (.tail _ hz) (fun heq => hhead z hz heq.symm)
+      rw [hnil]
+    | tail _ hmem' =>
+      have hpx : p x = false := hothers x (.head xs) (hhead e hmem')
+      rw [hpx]
+      exact filterEqSingleton p hrest hmem' hpe (fun m hm => hothers m (.tail x hm))
+
+private theorem resolveMem {R : Type u} {M : Type v}
+    {bears : R → Bool} {offers : R → M → Bool} {rep : List M} {rs : List R} {e : M}
+    (h : resolve bears offers rep rs = some e) : e ∈ rep :=
+  (memCandidates.mp ((uniqueEqSomeIff.mp h) ▸ List.Mem.head [])).1
+
+private theorem resolveWritten {R : Type u} {M : Type v}
+    {bears : R → Bool} {offers : R → M → Bool} {rep : List M} {writes : M → R}
+    (exact : WritesExactly bears offers writes) (distinct : DistinctList rep)
+    {e : M} (mem : e ∈ rep) : resolve bears offers rep [writes e] = some e := by
+  unfold resolve candidates
+  apply uniqueEqSomeIff.mpr
+  refine filterEqSingleton (stands bears offers [writes e]) distinct mem ?_ ?_
+  · show (!bears (writes e) || offers (writes e) e) && true = true
+    rw [(exact e).1, (exact e).2.1]
+    rfl
+  · intro m _ hne
+    show ((!bears (writes e) || offers (writes e) m) && true) = false
+    rw [(exact e).1, (exact e).2.2 m hne]
+    rfl
+
+private theorem nextCohortOfResolved {R : Type u} {M : Type v}
+    {bears : R → Bool} {offers : R → M → Bool} {rep : List M} {writes : M → R}
+    {rs : List R} {e : M} (h : resolve bears offers rep rs = some e) :
+    nextCohort bears offers rep writes rs = [writes e] := by
+  unfold nextCohort
+  rw [h]
+
+private theorem writtenRests {R : Type u} {M : Type v}
+    {bears : R → Bool} {offers : R → M → Bool} {rep : List M} {writes : M → R}
+    (exact : WritesExactly bears offers writes) (distinct : DistinctList rep)
+    {rs : List R} {e : M} (h : resolve bears offers rep rs = some e) :
+    ∀ n, (Path.detRun (nextCohort bears offers rep writes) rs).state (n + 1) = [writes e]
+  | 0 => nextCohortOfResolved h
+  | n + 1 => by
+    change Path.orbit (nextCohort bears offers rep writes) rs (n + 2) = [writes e]
+    rw [Path.orbitShift]
+    have hprev : Path.orbit (nextCohort bears offers rep writes) rs (n + 1) = [writes e] :=
+      writtenRests exact distinct h n
+    rw [hprev]
+    exact nextCohortOfResolved (resolveWritten exact distinct (resolveMem h))
+
+private theorem omittedRest {R : Type u} {M : Type v}
+    {bears : R → Bool} {offers : R → M → Bool} {rep : List M} {writes : M → R}
+    (exact : WritesExactly bears offers writes) (distinct : DistinctList rep)
+    {rs : List R} {t e : M} (ne : t ≠ e) (h : resolve bears offers rep rs = some e) (n : Nat) :
+    t ∉ candidates bears offers rep ((Path.detRun (nextCohort bears offers rep writes) rs).state (n + 1)) ∧
+      e ∈ candidates bears offers rep ((Path.detRun (nextCohort bears offers rep writes) rs).state (n + 1)) :=
+  have rest := writtenRests (writes := writes) exact distinct h n
+  ⟨fun mem =>
+    have offered := (memCandidates.mp (rest ▸ mem)).2 (writes e) (.head []) (exact e).1
+    Bool.noConfusion (((exact e).2.2 t ne).symm.trans offered),
+   rest ▸ memCandidates.mpr ⟨resolveMem h, fun _ inr _ => (memSingletonIff.mp inr) ▸ (exact e).2.1⟩⟩
+
+/-- Records only added to: each step appends the records it adds. -/
+def adding {R : Type u} : Process (List R) (List R) := ⟨fun rs more rs' => rs' = rs ++ more⟩
+
+/-- The record `r` bears on the form and offers the sense `r` alone. -/
+def offersOne (r m : Nat) : Bool := Nat.beq m r
+
+def rep : List Nat := [0, 1]
+
+private theorem beqSelfNat : ∀ n : Nat, Nat.beq n n = true
+  | 0 => rfl
+  | n + 1 => beqSelfNat n
+
+theorem exact : WritesExactly (fun _ : Nat => true) offersOne id :=
+  fun e => ⟨rfl, beqSelfNat e, fun n ne => show Nat.beq n e = false from
+    match h : Nat.beq n e with
+    | false => rfl
+    | true => absurd (Nat.eq_of_beq_eq_true h) ne⟩
+
+theorem zeroNeOne : (0 : Nat) ≠ 1 := fun h => Bool.noConfusion (congrArg (fun n => Nat.beq n 0) h)
+
+theorem distinct : DistinctList rep :=
+  ⟨fun _ mem => by rw [memSingletonIff.mp mem]; exact zeroNeOne,
+   (fun _ mem => nomatch mem), trivial⟩
+
+/-- Records of the earlier sense resolve the form to it, and written back it rests. -/
+theorem earlierRests (n : Nat) :
+    (Path.detRun (nextCohort (fun _ => true) offersOne rep id) [0]).state (n + 1) = [0] :=
+  writtenRests exact distinct (rs := [0]) rfl n
+
+/-- **A reading taken up in place of the earlier records locks**: from the record of `1` alone,
+every later generation's records are `[1]`, and the earlier sense `0` is never a candidate again. -/
+theorem takenUpLocks (n : Nat) :
+    (Path.detRun (nextCohort (fun _ => true) offersOne rep id) [1]).state (n + 1) = [1] ∧
+      0 ∉ candidates (fun _ => true) offersOne rep
+        ((Path.detRun (nextCohort (fun _ => true) offersOne rep id) [1]).state (n + 1)) :=
+  ⟨writtenRests exact distinct (rs := [1]) rfl n,
+   (omittedRest exact distinct (rs := [1]) zeroNeOne rfl n).1⟩
+
+/-- The record of the reading `1` added to the record of `0`, and nothing added after. -/
+def uptake : Run (adding (R := Nat)) where
+  state := fun n => match n with
+    | 0 => [0]
+    | _ + 1 => [0, 1]
+  act := fun n => match n with
+    | 0 => [1]
+    | _ + 1 => []
+  step := fun n => match n with
+    | 0 => rfl
+    | _ + 1 => rfl
+
+/-- **Kept, the earlier records bar it**: where the record of `0` is kept and the record of `1` is
+added, the resolution to `0` is lost from then on and never replaced by `1`. -/
+theorem uptakeLoses :
+    resolve (fun _ => true) offersOne rep (uptake.state 0) = some 0 ∧
+      ∀ n, resolve (fun _ => true) offersOne rep (uptake.state (n + 1)) = none :=
+  ⟨rfl, fun _ => rfl⟩
+
+end Gloss
+
 end Dao.Core.Communication.SharedSigns
