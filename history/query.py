@@ -5,7 +5,7 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 (ZERO bare ``assert`` statements, ZERO floating-point literals).
 
 Five views, one command (``--all`` searches all of them):
-  1. Atlas       ``history/archaeology/data/atlas.json`` (curated cards, ``DE-01..DE-44`` red cards,
+  1. Atlas       ``history/archaeology/data/atlas.json`` (curated cards, ``DE-01..DE-47`` red cards,
                  per-card ``status`` / ``resolved_by`` verdict freshness)
   2. Pieces      ``history/pieces/MANIFEST.json`` (unpacked, sanitized source files)
   3. Branches    ``history/branches/MANIFEST.json`` (diff overlays of unmerged branches)
@@ -270,11 +270,23 @@ def _item_match_rank(
         "superseded_by",
         "extracted_witnesses",
         "keywords",
+        "failure_class",
+        "rules_note",
     )
     if any(_has(str(item.get(f) or "").lower(), terms) for f in other_fields):
         return 4
     if any(_has(str(e).lower(), terms) for e in (item.get("evidence") or [])):
         return 4
+    if any(_has(str(r).lower(), terms) for r in (item.get("rules") or [])):
+        return 4
+    raw_log = item.get("log")
+    if isinstance(raw_log, list):
+        for entry in raw_log:
+            if not isinstance(entry, dict):
+                continue
+            for lf in ("note", "ref", "residual_defect", "kind", "commit"):
+                if _has(str(entry.get(lf) or "").lower(), terms):
+                    return 4
     return None
 
 
@@ -1466,15 +1478,32 @@ def _format_human_output(
                 lines.append(f"  Governance:  {' · '.join(meta_parts)}")
             item_log = item.get("log") or []
             if isinstance(item_log, list) and item_log:
-                latest = item_log[-1]
-                if isinstance(latest, dict):
-                    l_date = str(latest.get("date") or "")
-                    l_kind = str(latest.get("kind") or "")
-                    l_commit = str(latest.get("commit") or "")
-                    l_note = str(latest.get("note") or "")
-                    if len(l_note) > 140:
-                        l_note = l_note[:137] + "..."
-                    lines.append(f"  Latest log:  [{l_date} {l_kind} @ {l_commit}] {l_note} ({len(item_log)} entries)")
+                dict_entries = [e for e in item_log if isinstance(e, dict)]
+                latest_corr = next(
+                    (e for e in reversed(dict_entries) if e.get("kind") == "correction"), None
+                )
+                latest_ce = next(
+                    (e for e in reversed(dict_entries) if e.get("kind") == "counterevidence"), None
+                )
+                latest_any = dict_entries[-1] if dict_entries else None
+                shown_entries: list[tuple[str, dict[str, Any]]] = []
+                if latest_corr is not None:
+                    shown_entries.append(("Correction:", latest_corr))
+                if latest_ce is not None:
+                    shown_entries.append(("Counterev.:", latest_ce))
+                if latest_any is not None and latest_any is not latest_corr and latest_any is not latest_ce:
+                    shown_entries.append(("Latest log:", latest_any))
+                for label, entry in shown_entries:
+                    l_date = str(entry.get("date") or "")
+                    l_kind = str(entry.get("kind") or "")
+                    l_commit = str(entry.get("commit") or "")
+                    l_note = str(entry.get("note") or "")
+                    if label == "Latest log:" and len(l_note) > 220:
+                        l_note = l_note[:217] + "..."
+                    lines.append(
+                        f"  {label:<12} [{l_date} {l_kind} @ {l_commit}] {l_note}"
+                    )
+                lines.append(f"  Log entries: {len(dict_entries)}")
 
             history_path = str(item.get("history_path") or "")
             if history_path.startswith("history/pieces/"):
@@ -1511,7 +1540,12 @@ def _format_human_output(
 
             verdict = str(item.get("value_verdict") or "")
             if verdict:
-                lines.append(f"  Verdict / Bounds: {verdict}")
+                has_corr_or_ce = isinstance(item_log, list) and any(
+                    isinstance(e, dict) and e.get("kind") in ("correction", "counterevidence")
+                    for e in item_log
+                )
+                vlabel = "Original verdict (historical):" if has_corr_or_ce else "Verdict / Bounds:"
+                lines.append(f"  {vlabel} {verdict}")
             lines.append("")
 
     if piece_total > 0:
@@ -1699,7 +1733,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--numbered",
         action="store_true",
-        help="With --red-cards, keep only the numbered DE-01..DE-44 registry (default lists every grade-D entry).",
+        help="With --red-cards, keep only the numbered DE-01..DE-N registry (default lists every grade-D entry).",
     )
     parser.add_argument(
         "--pieces",

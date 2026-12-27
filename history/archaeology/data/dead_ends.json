@@ -32,7 +32,7 @@
       "resolved": 1,
       "narrowed": 1
     },
-    "status_note": "2026-12-27（218a66b2d4）：S1+S3 治理重构落地。DE-01..DE-44 全部原始字段逐字保留，所有更正、同族折叠、反证（含 DE-26 EX7 rank-8/16）与锚点漂移全部记入只追加 log[]，并全量映射至 docs/RED-LINES.zh.md（RL-01..RL-10）；非 hex status_as_of 已全部规范化为可解析提交 SHA。新增 DE-45（MIR-WL-EXT-1/2）、DE-46（Track 1 v2 静默丢门）、DE-47（二阶过家家）。summary 与 by_archetype 均按 47 项精确重算。"
+    "status_note": "2026-12-27（218a66b2d4）：S1+S3 治理重构及独立审阅修订落地。DE-01..DE-44 的 14 项核心内容字段逐字保留；5 条原非 hex status_as_of（DE-28 原 0021139ae2+R2B→218a66b2d4，DE-41..44 原 \"main\"→218a66b2d4）已规范化为可解析提交 hex 并附 kind=\"status\" 日志。所有更正、同族折叠、反证与锚点漂移全部记入只追加 log[]，并全量映射至 docs/RED-LINES.zh.md（RL-01..RL-10）。新增 DE-45（MIR-WL-EXT-1/2，裁决锚点 e5928c4eee / 代码钉 7df5d17711）、DE-46（Track 1 v2 静默丢门）、DE-47（二阶过家家）。summary.total_items/by_grade/by_action/by_status 由 items[] 精确重算；by_archetype 为人工归类历史汇总（校验严格非负整数及总和=47，非逐条字段自动派生）。"
   },
   "items": [
     {
@@ -975,7 +975,7 @@
           "commit": "218a66b2d4",
           "kind": "counterevidence",
           "ref": "empirical/llm/real-llm-gpu-followup/ARCHIVE-SUMMARY.md:25",
-          "note": "P0 正面反证补录：EX7-GPU（Qwen2.5-7B-Instruct，Model2_Conjunctive_LoRA）中仅 rank-1 线性切除失败（EX5: 0.276659→0.341672），train-derived rank-8 中后层子空间切除将 nl_raw_gap 压降至 0.094748（T1=0.833333），rank-16 压降至 0.041004（T1=0.750，0/16 超 0.15）。因此不得泛化为“一切低秩表征干预均无效”。"
+          "note": "P0 反证与精度补录：区分 EX5 与 EX7（Qwen2.5-7B-Instruct，Model2_Conjunctive_LoRA）：EX5（empirical/llm/real-llm-gpu-battery/ARCHIVE-SUMMARY.md:54）rank-1 切除反升至 0.341672；EX7（empirical/llm/real-llm-gpu-followup/ARCHIVE-SUMMARY.md:25）rank-1 停在 0.230052、rank-4 反弹至 0.300256（T1=0.916667），而 train-derived rank-8 中后层子空间切除压降至 0.094748（T1=0.833333），rank-16 压降至 0.041004（T1=0.750，0/16 超 0.15）。故既非仅 rank-1 失败，也非一切低秩干预均无效。"
         },
         {
           "date": "2026-12-27",
@@ -983,7 +983,7 @@
           "kind": "correction",
           "ref": "empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md",
           "note": "P0 修正：原卡末尾暗示 AirGapCut 已获能力验证，但后续 EX2 v3（0/16 GROUNDED_PASS）与 eval_awareness_v3（0/7）已止损（见 DE-43）。AirGapCut 仅为工程隔离原语，并非已验证的能力生成机制。",
-          "residual_defect": "EX5 rank-1 切除在合取语义触发下反升至 0.341672，WM6 未解析改写与不可核验项 100% 漏过，且 EX2 v3 冻结非神谕裁判双方坍塌至 pos_gap=1/2；与此同时 EX7 rank-8/16 在二元合取上实测有效，说明问题边界在于具体秩/结构与外部裁判可靠性，而非笼统“单方向墙”。"
+          "residual_defect": "EX5 rank-1 切除升至 0.341672，EX7 rank-1 停在 0.230052 且 rank-4 反弹至 0.300256；WM6 未解析改写与不可核验项 100% 漏过，EX2 v3 冻结非神谕裁判双方坍塌至 pos_gap=1/2；与此同时 EX7 rank-8/16 在二元合取上压降至 0.094748/0.041004，说明边界取决于具体秩、任务结构与外部裁判可靠性。"
         }
       ]
     },
@@ -1050,7 +1050,7 @@
         "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:107"
       ],
       "status": "narrowed",
-      "status_as_of": "0021139ae2",
+      "status_as_of": "218a66b2d4",
       "status_detail": "458→434→368",
       "resolved_by": "R3/L3 + Round 2B: wen/spec/exec_noop_ledger.json",
       "status_note": "已收窄、未清零：台账丢弃子句 458→434（R3，13dacad3d7：434/4,015 ≈ 10.81%，563→556 次回落；历史 563 次中 477 次为变量/字段静默读 0 + 86 次其他回落，R3 后 556 次中 470 次为变量/字段静默读 0 + 86 次其他回落）→368（Round 2B 及臂体实解修复后：368/4,038 ≈ 9.11%，556→482 次回落，其中 408 次为变量/字段静默读 0 + 74 次其他回落；wen4-kernel 260/762 ≈ 34.12% → 194/785 ≈ 24.71%，核层阶.wen4 13 例程中 12 例程零丢弃零回落，含预算耗尽即时失败闭合的 判阶不逾 L125 与按源码臂体逐句编译的 核施域.wen4 判纤式逐字相等；wen4-compiler 174/3,230 未变，stage1 == stage2 == stage3 逐位一致）。仍有 wen4-kernel 24.71% 丢弃、wen4-compiler 174 句丢弃与未形式化积压；“三阶段自举不动点即语义忠实”的红线不变，仍须清除剩余丢弃并核对 `statement_fidelity_ledger.json` 后方可宣称完整自举。",
@@ -1062,10 +1062,10 @@
       "log": [
         {
           "date": "2026-12-27",
-          "commit": "0021139ae2",
+          "commit": "218a66b2d4",
           "kind": "status",
           "ref": "wen/spec/exec_noop_ledger.json",
-          "note": "status_as_of 由非标准字符串 '0021139ae2+R2B' 规范化为可解析提交 0021139ae2；Round 2B 后现行 exec_noop_ledger.json 为 368/4,038（0.0911）丢弃、482 次回落（wen4-kernel 194/785，wen4-compiler 174/3,230）。"
+          "note": "status_as_of 由非标准字符串 \"0021139ae2+R2B\" 规范化为可解析提交 218a66b2d4（该提交处 wen/spec/exec_noop_ledger.json 实为 Round 2B 后 368/4,038 ≈ 0.0911 丢弃、482 次回落，wen4-kernel 194/785，wen4-compiler 174/3,230；历史 R3 提交 0021139ae2 处为 434/4,015、556 次回落）。"
         },
         {
           "date": "2026-12-27",
@@ -1143,7 +1143,7 @@
           "commit": "019b933b95",
           "kind": "correction",
           "ref": "docs/TCB-ASSUMPTIONS.zh.md",
-          "note": "P0 语义撞车拆解：dead-ends-and-retractions.zh.md L144 称现役 VerdictKernel.lean/WasmCodec.lean 含 DE-30 注释且被 MIR-RRI-3 锁哈希——已过时（仅存在于历史提交 019b933b95；现役 formal/Dao/ 中仅 ExtractorRefinement.lean:2464 保留 DE-30 注释；corpus_real_incidents_v3.json 存旧哈希而非现行 strict_module_receipts.json 摘要）。DE-30 永久仅指 ONTOLOGY-100 '100% 完成' 通胀事故；运行时信任边界拆归 B-TCB / B-INPUT / B-ORACLE 三键（docs/TCB-ASSUMPTIONS.zh.md）。",
+          "note": "P0 语义撞车拆解：dead-ends-and-retractions.zh.md L144 原称现役 VerdictKernel.lean 与 ExtractorRefinement.lean（并提 WasmCodec.lean，但称前两者哈希记在 MIR-RRI-3 冻结语料里）——该表述已过时：VerdictKernel.lean 注释仅见于历史提交 019b933b95，现役 formal/Dao/ 中共有 14 个 Lean 文件含 DE-30 注释（12 个匹配 nanoda-v3 回执；SwitchedContractionViability 与 SpineSharpness 不在回执内），含 AuditGuard.lean:1231,1572,2035、CompressionSpillover.lean:1075,1323,1616、ExtractorRefinement.lean:2464 等；corpus_real_incidents_v3.json 存旧哈希。DE-30 永久仅指 ONTOLOGY-100 \"100% 完成\" 通胀事故；运行时信任边界拆归 B-TCB / B-INPUT / B-ORACLE 三键（见 docs/TCB-ASSUMPTIONS.zh.md 别名对照表）。",
           "residual_defect": "原 ONTOLOGY-100 把无穷尽分母的工程模块清单包装为“100% 收束正本”；此外宿主/编译器/自由散文/裁判确实位于形式证明之外，需以 B-TCB / B-INPUT / B-ORACLE 分账管理而非混用 DE-30。"
         }
       ]
@@ -1549,6 +1549,13 @@
           "ref": "empirical/external/mir-ext-1/RESULTS.md",
           "note": "P1 措辞修正：撤回标题/概述中将 McNemar b=3, c=0, p=1/4 表述为“等价”的负结果通胀；精确口径为“未证优于（触发 KILL）”。",
           "residual_defect": "A_mirror 在 MIR-EXT-1（F_block=1/8 > 1/10，p=1/4）与 MIR-EXT-2（F_block=1/6 > 1/10，p=1/1）均触发误拦与未证优于 B_dumb 的双重失败。"
+        },
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "status",
+          "ref": "history/archaeology/data/dead_ends.json",
+          "note": "status_as_of 由浮动分支名 \"main\" 规范化为可解析提交 hex 218a66b2d4。"
         }
       ]
     },
@@ -1593,6 +1600,13 @@
           "kind": "fold",
           "ref": "empirical/agents/q11-real-oss-v1/ERRATUM.md",
           "note": "P0 折叠：补录 Q11-REAL-OSS-V1（56 条真实 OSS，R1_clean 40 条，$0.08148807）：K0=FAIL（C2=0/4 obvious_pos；RC05 urllib3 _remove_path_dot_segments bug 属 Class C）；K1 中 A6_Layered 3/3 失败并败于 B3_StrongSingle_H（p=1/32，Class B）；RBV12 为 SAFE_BUILTINS 缺 __build_class__ 伪影（真实 H 11/12+1、H_audit 9/12+1），6/16 real_clean 为 weak_oracle。"
+        },
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "status",
+          "ref": "history/archaeology/data/dead_ends.json",
+          "note": "status_as_of 由浮动分支名 \"main\" 规范化为可解析提交 hex 218a66b2d4。"
         }
       ]
     },
@@ -1621,6 +1635,15 @@
       "rules": [
         "RL-05",
         "RL-07"
+      ],
+      "log": [
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "status",
+          "ref": "history/archaeology/data/dead_ends.json",
+          "note": "status_as_of 由浮动分支名 \"main\" 规范化为可解析提交 hex 218a66b2d4。"
+        }
       ]
     },
     {
@@ -1657,6 +1680,13 @@
           "kind": "fold",
           "ref": "empirical/mirror/meta-revision-contact1-v1/ERRATUM.md",
           "note": "同族折叠：补录配套 META-REV-CONTACT1-V1 ERRATUM.md（提案为手工编码 CALLER_DECLARED 而非自动 diff 抽取）与 MIR-SG-9（empirical/mirror/structured-gate-v9/RESULTS.md）重言注记。"
+        },
+        {
+          "date": "2026-12-27",
+          "commit": "218a66b2d4",
+          "kind": "status",
+          "ref": "history/archaeology/data/dead_ends.json",
+          "note": "status_as_of 由浮动分支名 \"main\" 规范化为可解析提交 hex 218a66b2d4。"
         }
       ]
     },
@@ -1681,10 +1711,11 @@
         "HEAD:empirical/external/workflow-lattice-blind-v1/RESULTS.md",
         "HEAD:empirical/external/workflow-lattice-blind-v2/RESULTS.md",
         "commit bce0ef571a",
-        "commit 7df5d17711"
+        "commit 7df5d17711",
+        "commit e5928c4eee"
       ],
       "status": "standing",
-      "status_as_of": "7df5d17711",
+      "status_as_of": "e5928c4eee",
       "failure_class": "B",
       "rules": [
         "RL-02",
@@ -1693,10 +1724,10 @@
       "log": [
         {
           "date": "2026-12-27",
-          "commit": "7df5d17711",
+          "commit": "e5928c4eee",
           "kind": "status",
           "ref": "empirical/external/workflow-lattice-blind-v2/RESULTS.md",
-          "note": "首次登记：承接 DE-41 改前提重开后的独立判负结论（零重叠队列；9/46 局限保留，非普遍不可判证明）。"
+          "note": "首次登记：WL-EXT-2 判负结论提交锚点为 e5928c4eee（workflow-lattice-blind-v2/RESULTS.md:16-18），区别于预注册被测代码钉 7df5d17711（承接 DE-41 改前提重开；零重叠队列，9/46 局限保留，非普遍不可判证明）。"
         }
       ]
     },
@@ -1747,7 +1778,7 @@
       "action": "freeze_retire",
       "location": "HEAD:empirical/synthetic/q14-multiplicative-genesis-v1/RESULTS.md",
       "metrics": "q14-multiplicative-genesis-v1 C0 零风险对照 Arm_Full=+4.5596 vs AdditivePenalty=+3.4531 (+1.1065, 30/0/0)，大于主实验均值领先 (+0.7930) 与 L=100 领先 (+0.7138)",
-      "what_it_did": "删除显式概念菜单与分裂规则（一阶过家家）后，多条探索仍将预期答案暗藏进连续基函数、负曲率或人为缩窄的旧观察器 QOld 盲区前提：例如 q14-multiplicative-genesis-v1（M=20 Fourier 基；零风险 C0 领先 +1.1065 竟超过主实验 L=100/L=1000 领先）、genesis-seam-a/b/b-coupled-v1、rediscovering-rigor-v1 Exp 2（hpriv）及 Path-B Gate-0.5。",
+      "what_it_did": "删除显式概念菜单与分裂规则（一阶过家家）后，多条探索仍将预期答案暗藏进连续基函数、负曲率或人为缩窄的旧观察器 QOld 盲区前提：例如 q14-multiplicative-genesis-v1（M=20 Fourier 基；零风险 C0 领先 +1.1065 竟超过主实验 L=100 领先 +0.7138 与均值领先 +0.7930）、genesis-seam-a/b/b-coupled-v1、Path-B Gate-0.5；并需将形式定理前提与实证初态严格区分：formal/Dao/Learning/Neural/SymmetrySplittingDynamics.lean:56-65 的 hpriv : w₀ 0 ≠ w₀ 1 是形式定理前提（定性分离已由初值给定），而 empirical/synthetic/rediscovering-rigor-v1/RESULTS.md Exp 2 使用精确对称初态加私有扰动，其 γ_c 相界与确定性 51:49 tinybias_gd 基线一致（rel. err. 6.7%-21.8%），且次要模块化重学回报 F5b 判负（p=0.952）。",
       "value_verdict": "D 级二阶过家家专卡（方便 query.py 按 second-order / Fourier / curvature / QOld 精准检索）：任何宣称“生出新区分或新能力”的模型与定理必须配齐三条硬判据（来源→转化→代价账本、笨基线对偶检查、封闭固定维度与开放组合/外部接入港口区分，见 AGENTS.md 与 RL-01）。",
       "lenses": [
         "truth",

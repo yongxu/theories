@@ -68,7 +68,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s mirror/tests -p 
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O empirical/llm/real-llm-gpu-followup/replay_ex9.py --check
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/scripts/cutover_verify.py --static-only
 
-# 6. Query the full-history atlas, red cards (DE-01..DE-44), pieces, branches, and salvage snapshots
+# 6. Query the full-history atlas, red cards (DE-01..DE-47), pieces, branches, and salvage snapshots
 python3 -B -O history/query.py UmegakiDPI
 python3 -B -O history/query.py --red-cards --limit 10
 python3 -B -O history/query.py --branches kernel0 --limit 5

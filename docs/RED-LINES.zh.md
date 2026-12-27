@@ -57,7 +57,7 @@
 - **rulers:** `[尺2]` 默认新实证连续 **2 轮**未取得能改变判断的新证据即触发 **`budget-stop`** 收口留档；若继续调参也改变不了原问答案，立即触发 **`answered-stop`**（如 `WL-EXT-2`）；若换新问法与新前提重启，须标为 **`reframe`** 并获方向级授权。严禁在影子目录或离题分支无限增殖。
 - **guarded_class:** `C`
 - **baseline:** **停止扩例 / 冻结原样**（零新增文件、零惯性调参提交）。
-- **enforced_by:** `AGENTS.md#when-to-continue` + 跨模型审阅（必问“该不该停”）。
+- **enforced_by:** `AGENTS.md#when-to-continue` + 全新上下文独立审阅（必问“该不该停”）。
 - **reopen_if:** 以 `reframe` 形式明确记录改变了哪条前提、为何旧反例不再覆盖，并经方向级确认后重开有界预算。
 - **state:** `active`
 - **basis:** `[DE-11, DE-12, DE-13, DE-14, DE-16, DE-33]`
@@ -123,7 +123,7 @@
 - **rulers:** `[尺1]` **严禁**把己方实现 bug、错标语料或 `B` 类败绩包装成确认 `FiniteLog`（`验 ⊭`）的战利品；每次 `dead_ends.json` 中 `kind == "correction"` 的 `log[]` 条目必须填写非空 `residual_defect` 回答反免疫必答题。
 - **guarded_class:** `A+C`
 - **baseline:** **先假设是 C 类 bug 或 B 类败绩**，排除后且出具具体不可分轨迹见证，方可归为 A 类。
-- **enforced_by:** `history/archaeology/build_atlas.py`（硬检查 `correction` 必带非空 `residual_defect`）+ 独立只读审阅。
+- **enforced_by:** `history/archaeology/build_atlas.py` 与 `wen/scripts/cutover_verify.py`（硬检查 `correction` 必带非空 `residual_defect`）+ 独立只读审阅。
 - **reopen_if:** 仅当构造出真实容许且至今同记录、此后一安一危的具体轨迹见证并经独立复核，方得标注 `验 ⊭`。
 - **state:** `active`
 - **basis:** `[DE-36, DE-42, DE-44]`

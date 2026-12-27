@@ -44,4 +44,4 @@ In contrast to `K0`, the `K1` outcome is **not** a bug or artifact:
 
 ## Addendum (`2026-12-27`) — `status.json` Post-Erratum Sync Note
 
-Note on the "Freeze Integrity" bullet above: `status.json` was subsequently synced in commit `d2f46f5195` (after erratum commit `cccbdbb66a`) to surface the `2026-12-27` erratum summary and `erratum_path` field (`status.json` is not SHA-256-locked by `FREEZE-SPEC.json`). All hash-locked files (`RESULTS.md`, `FREEZE-SPEC.json`, `PROTOCOL.md`, `heldout_corpus.json`, and `runs/`) remain untouched.
+Note on the "Freeze Integrity" bullet above: `status.json` was earlier updated in `f3171f05ca` (2026-12-26, `status.json` v1 schema sync) and subsequently synced in `d2f46f5195` (after erratum commit `cccbdbb66a`) to surface the `2026-12-27` erratum summary and `erratum_path` field. Precisely: `FREEZE-SPEC.json`'s `locked_sha256` covers the 10 listed input/script files (including `PROTOCOL.md` and `heldout_corpus.json`); `RESULTS.md`, `status.json`, and `runs/` are outside `locked_sha256` (`status.json` carries separate manifest hashes). All 10 `locked_sha256` files remain untouched.

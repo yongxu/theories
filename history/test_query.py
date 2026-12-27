@@ -236,9 +236,11 @@ class HistoryQueryRegressionTests(unittest.TestCase):
         atlas_data = json.loads(
             (HISTORY_DIR / "archaeology" / "data" / "atlas.json").read_text(encoding="utf-8")
         )
-        expected_all_red = sum(1 for it in atlas_data["items"] if it.get("grade") == "D")
+        expected_all_red = sum(
+            1 for it in atlas_data["items"] if it.get("grade") == "D" or it.get("kind") == "dead-end"
+        )
 
-        numbered = _run_json(["--red-cards", "--numbered", "--limit", "200"])
+        numbered = _run_json(["--red-cards", "--numbered", "--limit", str(len(expected_numbered_ids) + 100)])
         self.assertEqual(numbered["atlas_total_matched"], len(expected_numbered_ids))
         ids = [it["id"] for it in numbered["items"]]
         self.assertEqual(ids, expected_numbered_ids)
@@ -276,6 +278,21 @@ class HistoryQueryRegressionTests(unittest.TestCase):
         rc01, out01, _ = _run_cli(["DE-01", "--limit", "1"])
         self.assertEqual(rc01, 0)
         self.assertIn("[STANDING]", out01)
+
+        # Verify query searches log[] and surfaces correction/counterevidence even behind later folds
+        q11 = _run_json(["--red-cards", "Q11-REAL-OSS-V1", "--limit", "5"])
+        self.assertIn("DE-42", [it["id"] for it in q11["items"]])
+        rc42, out42, _ = _run_cli(["DE-42", "--limit", "1"])
+        self.assertEqual(rc42, 0)
+        self.assertIn("Correction:", out42)
+        self.assertIn("HC03", out42)
+        self.assertIn("Original verdict (historical):", out42)
+        rc26, out26, _ = _run_cli(["DE-26", "--limit", "1"])
+        self.assertEqual(rc26, 0)
+        self.assertIn("Counterev.:", out26)
+        self.assertIn("rank-8", out26)
+        self.assertIn("0.094748", out26)
+        self.assertIn("rank-4", out26)
 
     def test_revision_note_displayed_when_piece_source_ref_differs(self) -> None:
         for item_query in ("paper-p15", "lean-pre-palomar-facade"):

@@ -74,7 +74,7 @@ python3 -B -O -m mirror action-boundary --action-type read_only --target docs/LO
 ```
 
 ```text
-[敞镜 · 动作守界 DING] FREE_INTERIOR_SILENT | read_only -> docs/LOOP.md | caller-input (DE-30) | 验⊭ NEVER_CERTIFIED_BY_FINITE_LOGS
+[敞镜 · 动作守界 DING] FREE_INTERIOR_SILENT | read_only -> docs/LOOP.md | caller-input (B-INPUT) | 验⊭ NEVER_CERTIFIED_BY_FINITE_LOGS
 EXIT=0
 ```
 
@@ -139,7 +139,7 @@ BEI [HARD_FLOOR_BREACH] 01ff72d103~5..01ff72d103: 2 hard-floor breach(es), 1 dri
   [DRIFT] UNINTEGRATED_SPRAWL_EXCEEDED: unintegrated_sprawl_files=14 (core_debt_ledger_touches=3) exceeds threshold 10.
   Probes (voluntary, non-blocking):
     - Check docs/LOOP.md and the original question: record a clear verdict on main or connect these new files back to an existing test/ledger anchor.
-  Limit: 验 ⊭: structural git metrics do not measure semantic truth or human comprehension (DE-30)
+  Limit: 验 ⊭: structural git metrics do not measure semantic truth or human comprehension (B-INPUT)
 EXIT=1
 ```
 

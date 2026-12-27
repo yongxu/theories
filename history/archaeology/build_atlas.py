@@ -98,7 +98,7 @@ STATUSES: tuple[str, ...] = ("standing", "narrowed", "resolved")
 STATUS_SET: frozenset[str] = frozenset(STATUSES)
 RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2,}$")
 RULE_ID_RE: re.Pattern[str] = re.compile(r"^RL-\d{2,}$")
-COMMIT_HEX_RE: re.Pattern[str] = re.compile(r"^[0-9a-f]{7,40}$")
+COMMIT_HEX_RE: re.Pattern[str] = re.compile(r"^[0-9a-f]{10,40}$")
 FAILURE_CLASS_RE: re.Pattern[str] = re.compile(r"^[ABC](?:\+[ABC])*$")
 LOG_KINDS: tuple[str, ...] = ("fold", "correction", "counterevidence", "status")
 LOG_KIND_SET: frozenset[str] = frozenset(LOG_KINDS)
@@ -2958,9 +2958,12 @@ footer.page-foot {
 
   // Precompute lowercase search blob per item
   ITEMS.forEach(function (it) {
+    const logBlob = (it.log || []).map(function (e) {
+      return [e.kind || "", e.commit || "", e.ref || "", e.note || "", e.residual_defect || ""].join(" ");
+    }).join(" ");
     it._haystack = [
       it.id, it.title, it.era, it.date, it.domain, it.kind, it.grade, it.action,
-      it.location, it.history_path || "", (it.related_paths || []).join(" "), it.status || "", it.resolved_by || "", it.status_detail || "", it.revision_note || "", it.metrics, it.what_it_did, it.value_verdict,
+      it.location, it.history_path || "", (it.related_paths || []).join(" "), it.status || "", it.resolved_by || "", it.status_detail || "", it.revision_note || "", it.failure_class || "", (it.rules || []).join(" "), logBlob, it.metrics, it.what_it_did, it.value_verdict,
       (it.lenses || []).join(" "),
       (it.evidence || []).join(" "),
       it.source_section
@@ -3046,6 +3049,15 @@ footer.page-foot {
         statusRow =
           '<div class="anchor-row"><span class="anchor-code"><strong>状态说明' +
           (it.status_as_of ? "（刷新于 " + esc(it.status_as_of) + "）" : "") + "：</strong>" + esc(it.status_note || "") + "</span></div>";
+      }
+      if (it.log && it.log.length) {
+        const keyLogs = it.log.filter(function (e) { return e.kind === "correction" || e.kind === "counterevidence"; });
+        const shown = keyLogs.length ? keyLogs : [it.log[it.log.length - 1]];
+        shown.forEach(function (e) {
+          statusRow +=
+            '<div class="anchor-row"><span class="anchor-code"><strong>[' + esc(e.kind) + " @ " + esc(e.commit) + "]：</strong>" +
+            esc(e.note || "") + (e.residual_defect ? "（残留缺陷：" + esc(e.residual_defect) + "）" : "") + "</span></div>";
+        });
       }
     }
     let revisionRow = "";
@@ -3214,6 +3226,8 @@ footer.page-foot {
       return;
     }
     grid.innerHTML = red.map(function (it) {
+      const hasCorr = (it.log || []).some(function (e) { return e.kind === "correction" || e.kind === "counterevidence"; });
+      const latestNote = hasCorr ? it.log.filter(function (e) { return e.kind === "correction" || e.kind === "counterevidence"; }).slice(-1)[0].note : "";
       return (
         '<div class="redcard-item" data-red-id="' + esc(it.id) + '">' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' +
@@ -3221,10 +3235,12 @@ footer.page-foot {
             '<span class="badge badge-neutral">' + esc(it.era) + "</span>" +
             '<span class="badge badge-neutral">' + esc(it.kind) + "</span>" +
             '<span class="badge badge-action-' + esc(it.action) + '">' + esc(it.action) + "</span>" +
+            (it.failure_class ? '<span class="badge badge-neutral">' + esc(it.failure_class) + "</span>" : "") +
             (it.status ? '<span class="badge badge-status-' + esc(it.status) + '">' + esc(it.status === "resolved" ? "RESOLVED" : it.status === "narrowed" ? "NARROWED: " + (it.status_detail || "") : "STANDING") + "</span>" : "") +
           "</div>" +
           "<h4>" + esc(it.title) + "</h4>" +
-          "<p>" + esc(it.value_verdict) + "</p>" +
+          (latestNote ? "<p><strong>[勘误/反证]</strong> " + esc(latestNote) + "</p>" : "") +
+          "<p>" + (hasCorr ? "<strong>[历史原判]</strong> " : "") + esc(it.value_verdict) + "</p>" +
         "</div>"
       );
     }).join("");
