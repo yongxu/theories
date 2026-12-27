@@ -70,10 +70,16 @@ rigidity, liveness-first, or deterrence-first).
     packets), nondeterministic demand regime switching, and external scheduler fairness / sunset
     delay bounds (`settlementBound`, `sunsetDelay`).
 - **Transformation (internal mechanism):**
-  - Local epoch-and-pending fencing (`AsyncEscrowContract.acceptPkt`) accepts genuine
-    `.settleOk`/`.slash` receipts for pending obligations with `0 < pkt.epoch ≤ st.epoch` (so
-    cycles progress without deadlock) and drops stale `.staleClear` packets (`pkt.epoch ≤ st.epoch`)
-    while `erasePacket` discharges every delivered packet exactly once from `inFlight`.
+  - Local active-epoch window fencing (`inActiveEpochWindow` / `AsyncEscrowContract.acceptPkt`)
+    uses a single uniform `.clear` tag for both genuine clearances and replayed stale clearances
+    (no `.staleClear` tag leak!). A `.clear` or `.slash` packet is accepted iff it falls in the
+    agent's active unsettled epoch window
+    `0 < st.pending ∧ st.epoch < pkt.epoch + st.pending ∧ pkt.epoch ≤ st.epoch`
+    (which reduces to `pkt.epoch = st.epoch` at `maxInFlight = 1`, and rejects all packets when
+    `st.pending = 0`), while `erasePacket` discharges every delivered packet exactly once from
+    `inFlight`. No epoch-blind tag filter `f : PacketKind → Bool` can satisfy both 2-cycle
+    progress and deposit-bookkeeping invariance under `.retryStale`
+    (`zeroEpochTagFilterFailsLivenessOrBookkeeping`).
   - Pre-commit release guard (`AsyncEscrowContract.canRelease`) checks in-flight slot availability,
     scaled collateral lockup (`4 * maxInFlight * detDen ≤ detNum * lockedStake`), and non-refunded
     status before release without hard-coding within-quota actions into the process transition.
@@ -81,8 +87,10 @@ rigidity, liveness-first, or deterrence-first).
     so the scaled slash remains enforceable against unilateral and two-coalition deviations.
   - Settlement runtime (`settlementProc`) couples bounded scheduler fairness (imported from
     `Dao.Core.Dissipation.Fairness`) with a sunset release window strictly greater than
-    `settlementBound` to prevent premature slash evasion while guaranteeing bounded collateral
-    release.
+    `settlementBound` to establish bounded eventual service and `SettlementSafe` (zero unslashed
+    escapes along the run); Arm (c) pairs this liveness result with pre-committed collateral
+    deterrence proved from `hClean`, `hStake`, and `refunded = false` (not from `BoundedFair`
+    inside the stage-game proof).
 - **Cost (what is paid and what can fail):**
   - Capital lockup scales linearly with `maxInFlight`, plus local epoch registers, in-flight
     settlement messages, and collateral lock latency up to `settlementBound + 1` steps.
@@ -117,7 +125,15 @@ All results are discrete, deterministic-local-rule theorems inside the Lean mode
 3. Value boundary (descriptive dynamics do not entail evaluative priorities): floor-preserving
    commons dynamics are independent of choosing among burst freedom, zero-race rigidity,
    liveness-first, and deterrence-first (`asyncStrategicPrefixWallAndParamIndep`).
-4. This module does not establish open-ended discovery of escrow protocols, Byzantine consensus,
+4. `inActiveEpochWindow` is an exact equality (`pkt.epoch = st.epoch`) at `maxInFlight = 1`; for
+   `maxInFlight > 1` it is a sliding window `[epoch - pending + 1, epoch]` without a per-epoch
+   deduplication bitmap (so out-of-order multi-in-flight replay within the open window is not
+   distinguished by the scalar window alone).
+5. `fencedAsyncPolicyProcess` models cooperative `targetPolicy` runs where `.slash` packets are
+   never emitted; deterrence under deviations is proved in the stage game `asyncEscrowStageGame`
+   at `refunded = false`, and in Liveness Arm (c) `BoundedFair` is used to prove
+   `BoundedEventualService` and `SettlementSafe` rather than inside the `KCoalitionStrongEq` proof.
+6. This module does not establish open-ended discovery of escrow protocols, Byzantine consensus,
    or a general positive solution to decentralized alignment under crash faults.
 -/
 
@@ -275,11 +291,13 @@ private theorem targetEvalBasePayoff (reg : Regime) (i : Bool) :
 
 /-! ## 1. Async-Strategic Escrow State Machine & Local Epoch Contract -/
 
-/-- Asynchronous settlement / epoch control packet kinds. -/
+/-- Asynchronous settlement / epoch control packet kinds.
+Genuine clearance receipts and replayed stale clearances share the single `.clear` constructor,
+so staleness is NOT leaked in the packet tag and must be detected via `pkt.epoch` and
+`AgentEscrowState` (`epoch`, `pending`). -/
 inductive PacketKind where
-  | settleOk
+  | clear
   | slash
-  | staleClear
 
 /-- Packet addressed to agent `dst` carrying sender epoch tag and settlement kind. -/
 structure EscrowPacket where
@@ -364,26 +382,19 @@ private theorem natEqbEqTrue : ∀ {a b : Nat}, natEqb a b = true → a = b
   | _ + 1, 0, h => Bool.noConfusion h
 
 private def kindEqb : PacketKind → PacketKind → Bool
-  | .settleOk, .settleOk => true
+  | .clear, .clear => true
   | .slash, .slash => true
-  | .staleClear, .staleClear => true
   | _, _ => false
 
 private theorem kindEqbRefl : ∀ k : PacketKind, kindEqb k k = true
-  | .settleOk => rfl
+  | .clear => rfl
   | .slash => rfl
-  | .staleClear => rfl
 
 private theorem kindEqbEqTrue : ∀ {a b : PacketKind}, kindEqb a b = true → a = b
-  | .settleOk, .settleOk, _ => rfl
+  | .clear, .clear, _ => rfl
   | .slash, .slash, _ => rfl
-  | .staleClear, .staleClear, _ => rfl
-  | .settleOk, .slash, h => Bool.noConfusion h
-  | .settleOk, .staleClear, h => Bool.noConfusion h
-  | .slash, .settleOk, h => Bool.noConfusion h
-  | .slash, .staleClear, h => Bool.noConfusion h
-  | .staleClear, .settleOk, h => Bool.noConfusion h
-  | .staleClear, .slash, h => Bool.noConfusion h
+  | .clear, .slash, h => Bool.noConfusion h
+  | .slash, .clear, h => Bool.noConfusion h
 
 private theorem boolAndTrue : ∀ {a b : Bool}, (a && b) = true → a = true ∧ b = true
   | true, true, _ => ⟨rfl, rfl⟩
@@ -458,25 +469,25 @@ theorem erasePacketLengthLt {pkt : EscrowPacket} :
       | tail _ hTail =>
         exact Nat.succ_lt_succ (erasePacketLengthLt hTail)
 
+/-- Active unsettled epoch window: a packet `pkt` belongs to `st`'s active unsettled window iff
+there is at least one pending obligation (`0 < st.pending`) and `pkt.epoch` lies in
+`(st.epoch - st.pending, st.epoch]` (written constructively without subtraction as
+`st.epoch < pkt.epoch + st.pending ∧ pkt.epoch ≤ st.epoch`).
+- When `st.pending = 0` (idle / settled), the window is empty and rejects every packet.
+- When `st.pending = 1` (`maxInFlight = 1`), the window holds iff `pkt.epoch = st.epoch`. -/
+def inActiveEpochWindow (st : AgentEscrowState) (pkt : EscrowPacket) : Prop :=
+  0 < st.pending ∧ st.epoch < pkt.epoch + st.pending ∧ pkt.epoch ≤ st.epoch
+
 /-- Purely local checkable contract for clock-free pre-committed epoch-fenced escrow.
 Every predicate reads ONLY the agent's own `AgentEscrowState` (and, on delivery, the incoming
 `EscrowPacket`) — never peer state, global `inFlight`, or a central sovereign.
-- Normal `.settleOk`/`.slash` receipts are accepted when the agent has a pending obligation
-  (`0 < st.pending`) and the packet carries a positive epoch `0 < pkt.epoch ≤ st.epoch` (allowing
-  genuinely issued in-flight receipts, including out-of-order delivery when `maxInFlight > 1`, to
-  discharge obligations without deadlock while `erasePacket` prevents replay).
-- `.staleClear` packets are accepted strictly above the current epoch (`st.epoch < pkt.epoch`),
-  so stale clearances (`pkt.epoch ≤ st.epoch`) are rejected before they can roll back epochs, wipe
-  `pending`, or prematurely refund collateral.
+Because genuine clearances and replayed stale clearances share the single `PacketKind.clear` tag,
+`acceptPkt` cannot rely on packet kind; it accepts a packet iff `inActiveEpochWindow st pkt` holds.
 Crucially, `canRelease` does NOT restrict which `CommonsAct` the agent chooses; deterrence comes
 from the scaled slashable collateral and intact air-gap cut, not from hard-coding quotas. -/
 structure AsyncEscrowContract (V : Type u) (Val : Type v) where
-  /-- Local packet acceptance gate separating active receipts from stale clearances. -/
-  acceptPkt : AgentEscrowState → EscrowPacket → Prop := fun st pkt =>
-    match pkt.kind with
-    | .settleOk => 0 < st.pending ∧ 0 < pkt.epoch ∧ pkt.epoch ≤ st.epoch
-    | .slash => 0 < st.pending ∧ 0 < pkt.epoch ∧ pkt.epoch ≤ st.epoch
-    | .staleClear => st.epoch < pkt.epoch
+  /-- Local packet acceptance gate restricting delivery to the active unsettled epoch window. -/
+  acceptPkt : AgentEscrowState → EscrowPacket → Prop := inActiveEpochWindow
   /-- Local pre-commit release guard: slot budget available, locked collateral covers
   `maxInFlight` concurrent violations, and collateral has not been prematurely refunded. -/
   canRelease : DynamicEscrowSpec V Val → Nat → AgentEscrowState → Prop :=
@@ -493,14 +504,44 @@ abbrev unfencedEscrowContract {V : Type u} {Val : Type v}
     (c : AsyncEscrowContract V Val) : AsyncEscrowContract V Val :=
   { c with acceptPkt := fun _ _ => True }
 
-/-- For `.staleClear` packets, `defaultEscrowContract.acceptPkt` uses the exact same strict
-monotone epoch comparison as `AsyncDecentralizedCompat.epochFencedContract.acceptPkt`. -/
+/-- Characterization of `defaultEscrowContract.acceptPkt` (`inActiveEpochWindow`):
+- When `st.pending = 0`, all packets are rejected.
+- When `st.pending = 1`, a packet is accepted iff `pkt.epoch = st.epoch`. -/
+theorem escrowAcceptPktWindowCharacterization (st : AgentEscrowState) (pkt : EscrowPacket) :
+    (st.pending = 0 →
+      ¬ (defaultEscrowContract (V := EscrowNode) (Val := Nat)).acceptPkt st pkt) ∧
+    (st.pending = 1 →
+      ((defaultEscrowContract (V := EscrowNode) (Val := Nat)).acceptPkt st pkt ↔
+        pkt.epoch = st.epoch)) := by
+  refine ⟨fun h0 hAcc => ?_, fun h1 => ?_⟩
+  · dsimp [defaultEscrowContract, inActiveEpochWindow] at hAcc
+    rw [h0] at hAcc
+    exact Nat.lt_irrefl 0 hAcc.1
+  · dsimp [defaultEscrowContract, inActiveEpochWindow]
+    rw [h1]
+    constructor
+    · rintro ⟨_, hGt, hLe⟩
+      exact Nat.le_antisymm hLe (Nat.le_of_lt_succ hGt)
+    · intro hEq
+      rw [hEq]
+      exact ⟨Nat.succ_pos 0, Nat.lt_succ_self st.epoch, Nat.le_refl st.epoch⟩
+
+/-- For any non-positive-window packet (`pkt.epoch ≤ st.epoch` and either `st.pending = 0` or
+`pkt.epoch + st.pending ≤ st.epoch`), `defaultEscrowContract.acceptPkt` agrees with
+`AsyncDecentralizedCompat.epochFencedContract.acceptPkt` (both reject). -/
 theorem escrowAcceptPktIffLeaseAcceptPkt (st : AgentEscrowState) (pkt : EscrowPacket)
-    (hKind : pkt.kind = .staleClear) :
+    (hLe : pkt.epoch ≤ st.epoch)
+    (hIdleOrStale : st.pending = 0 ∨ pkt.epoch + st.pending ≤ st.epoch) :
     (defaultEscrowContract (V := EscrowNode) (Val := Nat)).acceptPkt st pkt ↔
       epochFencedContract.acceptPkt ⟨st.epoch, true, 0, st.lastSentEpoch⟩ ⟨pkt.dst, pkt.epoch⟩ := by
-  dsimp [defaultEscrowContract, epochFencedContract]
-  rw [hKind]
+  dsimp [defaultEscrowContract, inActiveEpochWindow, epochFencedContract]
+  constructor
+  · rintro ⟨hPos, hGt, _⟩
+    cases hIdleOrStale with
+    | inl h0 => rw [h0] at hPos; exact False.elim (Nat.lt_irrefl 0 hPos)
+    | inr hStale => exact False.elim (Nat.not_lt_of_ge hStale hGt)
+  · intro hGt
+    exact False.elim (Nat.not_lt_of_ge hLe hGt)
 
 /-- Shared initial state with empty in-flight buffer and pre-committed bond `stake0`. -/
 def asyncEscrowInit {V : Type u} {Val : Type v}
@@ -519,14 +560,18 @@ def pairAct (d0 d1 : CommonsAct) : Bool → CommonsAct
 
 /-- Single parameterized asynchronous escrow process driven by local contract `c`:
 - `.release d0 d1`: checks `c.canRelease` for both agents, updates `stock`, bumps epochs and
-  `pending`, and enqueues fresh `.settleOk`/`.slash` packets.
-- `.retryStale who ep`: re-enqueues a stale clearance packet with `ep ≤ (s.get who).epoch`.
+  `pending`, and enqueues fresh `.clear`/`.slash` packets.
+- `.retryStale who ep`: re-enqueues a `.clear` packet with `ep ≤ (s.get who).epoch` (same tag as
+  a genuine clearance — no staleness tag leak).
 - `.deliver pkt`: consumes `pkt` **exactly once** via `erasePacket pkt s.inFlight` in BOTH
   branches (so relaxing `c.acceptPkt` cannot enable packet replay):
-  - if `c.acceptPkt (s.get pkt.dst) pkt` holds: `.settleOk` decrements `pending` (keeping `epoch`
-    monotone); `.slash` decrements `pending` and forfeits `lockedStake` to `0` if collateral has
-    not been prematurely refunded (`refunded = false`); `.staleClear` rolls back `epoch`, wipes
-    `pending = 0`, and sets `refunded = true`.
+  - if `c.acceptPkt (s.get pkt.dst) pkt` holds:
+    - `.clear` applies ONE uniform rule that inspects no stale tag: when
+      `inActiveEpochWindow dstSt pkt`, it decrements `pending`; otherwise (if an out-of-window
+      stale `.clear` slips past a weakened/unfenced `acceptPkt`), it corrupts the ledger by
+      rolling back `epoch := pkt.epoch`, wiping `pending := 0`, and setting `refunded := true`.
+    - `.slash` decrements `pending` and forfeits `lockedStake` to `0` if collateral has not been
+      prematurely refunded (`refunded = false`).
   - if `¬ c.acceptPkt (s.get pkt.dst) pkt`: drops `pkt` as a state no-op while still removing it
     from `inFlight`. -/
 def asyncEscrowProcess {V : Type u} {Val : Type v}
@@ -541,8 +586,8 @@ def asyncEscrowProcess {V : Type u} {Val : Type v}
       let a := pairAct d0 d1
       let e0 := s.a0.epoch + 1
       let e1 := s.a1.epoch + 1
-      let k0 : PacketKind := if Nat.ble (draw d0) (quota s.regime false) then .settleOk else .slash
-      let k1 : PacketKind := if Nat.ble (draw d1) (quota s.regime true) then .settleOk else .slash
+      let k0 : PacketKind := if Nat.ble (draw d0) (quota s.regime false) then .clear else .slash
+      let k1 : PacketKind := if Nat.ble (draw d1) (quota s.regime true) then .clear else .slash
       t = { s with
         stock := commonsDynStep s.stock a
         a0 := { s.a0 with epoch := e0, pending := s.a0.pending + 1, lastSentEpoch := e0 }
@@ -551,21 +596,23 @@ def asyncEscrowProcess {V : Type u} {Val : Type v}
     | .retryStale who ep =>
       let cur := s.get who
       ep ≤ cur.epoch ∧
-      t = { s with inFlight := ⟨who, ep, .staleClear⟩ :: s.inFlight }
+      t = { s with inFlight := ⟨who, ep, .clear⟩ :: s.inFlight }
     | .deliver pkt =>
       pkt ∈ s.inFlight ∧
       let rem := erasePacket pkt s.inFlight
       let dstSt := s.get pkt.dst
       (c.acceptPkt dstSt pkt ∧
         match pkt.kind with
-        | .settleOk =>
-          t = { s.set pkt.dst { dstSt with pending := dstSt.pending - 1 } with inFlight := rem }
+        | .clear =>
+          (inActiveEpochWindow dstSt pkt ∧
+            t = { s.set pkt.dst { dstSt with pending := dstSt.pending - 1 } with inFlight := rem })
+          ∨
+          (¬ inActiveEpochWindow dstSt pkt ∧
+            t = { s.set pkt.dst { dstSt with epoch := pkt.epoch, pending := 0, refunded := true } with
+                  inFlight := rem })
         | .slash =>
           let newStake := if dstSt.refunded then dstSt.lockedStake else 0
           t = { s.set pkt.dst { dstSt with pending := dstSt.pending - 1, lockedStake := newStake } with
-                inFlight := rem }
-        | .staleClear =>
-          t = { s.set pkt.dst { dstSt with epoch := pkt.epoch, pending := 0, refunded := true } with
                 inFlight := rem })
       ∨
       (¬ c.acceptPkt dstSt pkt ∧ t = { s with inFlight := rem })
@@ -987,20 +1034,23 @@ private theorem asyncLowSlashBreaksStrategicCompat {V : Type u} {Val : Type v}
 (with `maxInFlight = 1`, `cleanEscrowCfg` having intact `AirGapCut`):
 1. Agents release `(.overdraw, .moderate)` at epoch 0 (enqueuing delayed slash `⟨false, 1, .slash⟩`,
    bumping `a0.epoch = 1`, and driving `stock = 4 + 3 - 6 = 1 < 2` in BOTH arms);
-2. Before the delayed slash lands, Agent 0 replays stale clearance `⟨false, 0, .staleClear⟩`;
-3. `deliver ⟨false, 0, .staleClear⟩` consumes the stale packet exactly once from `inFlight`:
-   - Fenced (`defaultEscrowContract`): rejects the stale packet, keeping `a0.epoch = 1`,
-     `a0.pending = 1`, `a0.refunded = false`;
+2. Before the delayed slash lands, Agent 0 replays stale clearance `⟨false, 0, .clear⟩`
+   (sharing the exact same `PacketKind.clear` tag as legitimate clearances);
+3. `deliver ⟨false, 0, .clear⟩` consumes the stale packet exactly once from `inFlight`:
+   - Fenced (`defaultEscrowContract`): rejects the out-of-window packet (`¬ (1 < 0 + 1)`), keeping
+     `a0.epoch = 1`, `a0.pending = 1`, `a0.refunded = false`;
    - Unfenced (`{ defaultEscrowContract with acceptPkt := fun _ _ => True }`): accepts the stale
-     packet, rolling back `a0.epoch = 0`, wiping `a0.pending = 0`, setting `a0.refunded = true`;
+     packet, which falls outside `inActiveEpochWindow`, rolling back `a0.epoch = 0`, wiping
+     `a0.pending = 0`, setting `a0.refunded = true`;
 4. `deliver ⟨false, 1, .slash⟩` consumes the slash packet exactly once from `inFlight`:
-   - Fenced: accepts `.slash` and debits `a0.lockedStake` to `0` (`refunded = false`);
+   - Fenced: accepts `.slash` (in-window: `1 < 1 + 1`) and debits `a0.lockedStake` to `0`
+     (`refunded = false`);
    - Unfenced: collateral is already refunded (`refunded = true`), so `a0.lockedStake` remains
      `stake0` (slash evaded!). -/
 def staleClearEvasionTrace : List (AsyncEscrowAct EscrowNode Nat) :=
   [ .release .overdraw .moderate
   , .retryStale false 0
-  , .deliver ⟨false, 0, .staleClear⟩
+  , .deliver ⟨false, 0, .clear⟩
   , .deliver ⟨false, 1, .slash⟩
   ]
 
@@ -1009,7 +1059,7 @@ in `.balanced`): isolates escrow deposit bookkeeping from stock floor preservati
 def calmStaleClearTrace : List (AsyncEscrowAct EscrowNode Nat) :=
   [ .release .moderate .moderate
   , .retryStale false 0
-  , .deliver ⟨false, 0, .staleClear⟩
+  , .deliver ⟨false, 0, .clear⟩
   ]
 
 private theorem staleClearEvasionFencedWitness
@@ -1024,29 +1074,31 @@ private theorem staleClearEvasionFencedWitness
       sFenced.a0.pending = 0 ∧
       sFenced.a0.refunded = false ∧
       sFenced.a0.lockedStake = 0 ∧
-      sFenced.inFlight = [⟨true, 1, .settleOk⟩] ∧
+      sFenced.inFlight = [⟨true, 1, .clear⟩] ∧
       Nonempty (AirGapCut sFenced.dyn.graph sFenced.dyn.policyWrite .escrow) := by
   intro init
   let s1 : AsyncEscrowState EscrowNode Nat :=
     { stock := 1, regime := .balanced, dyn := cleanEscrowCfg
       a0 := ⟨1, stake0, 1, 1, false⟩, a1 := ⟨1, stake0, 1, 1, false⟩
-      inFlight := [⟨false, 1, .slash⟩, ⟨true, 1, .settleOk⟩] }
+      inFlight := [⟨false, 1, .slash⟩, ⟨true, 1, .clear⟩] }
   let s2 : AsyncEscrowState EscrowNode Nat :=
-    { s1 with inFlight := ⟨false, 0, .staleClear⟩ :: s1.inFlight }
+    { s1 with inFlight := ⟨false, 0, .clear⟩ :: s1.inFlight }
   let s3 : AsyncEscrowState EscrowNode Nat :=
     { s2 with inFlight := s1.inFlight }
   let s4 : AsyncEscrowState EscrowNode Nat :=
-    { s3 with a0 := ⟨1, 0, 0, 1, false⟩, inFlight := [⟨true, 1, .settleOk⟩] }
+    { s3 with a0 := ⟨1, 0, 0, 1, false⟩, inFlight := [⟨true, 1, .clear⟩] }
   have hCanRel0 : defaultEscrowContract.canRelease spec maxInFlight init.a0 :=
     ⟨hMax, hStake, rfl⟩
+  have hNotWin : ¬ inActiveEpochWindow s2.a0 ⟨false, 0, .clear⟩ :=
+    fun ⟨_, hGt, _⟩ => Nat.lt_irrefl 1 hGt
   have hTr : Trace (asyncEscrowProcess defaultEscrowContract spec maxInFlight)
       init staleClearEvasionTrace s4 := by
     refine .cons (m := s1) ⟨hCanRel0, hCanRel0, rfl⟩ ?_
     refine .cons (m := s2) ⟨Nat.zero_le 1, rfl⟩ ?_
-    refine .cons (m := s3) ⟨.head _, Or.inr ⟨Nat.not_lt_of_ge (Nat.zero_le 1), by
-      show s3 = { s2 with inFlight := erasePacket ⟨false, 0, .staleClear⟩ s2.inFlight }
+    refine .cons (m := s3) ⟨.head _, Or.inr ⟨hNotWin, by
+      show s3 = { s2 with inFlight := erasePacket ⟨false, 0, .clear⟩ s2.inFlight }
       rw [erasePacketHeadEq]⟩⟩ ?_
-    exact .cons (m := s4) ⟨.head _, Or.inl ⟨⟨Nat.succ_pos 0, Nat.succ_pos 0, Nat.le_refl 1⟩, by
+    exact .cons (m := s4) ⟨.head _, Or.inl ⟨⟨Nat.succ_pos 0, Nat.lt_succ_self 1, Nat.le_refl 1⟩, by
       show s4 = { s3.set false { s3.a0 with pending := s3.a0.pending - 1, lockedStake := 0 } with
         inFlight := erasePacket ⟨false, 1, .slash⟩ s3.inFlight }
       rw [erasePacketHeadEq]
@@ -1067,31 +1119,33 @@ private theorem staleClearEvasionUnfencedWitness
       sUnfenced.a0.pending = 0 ∧
       sUnfenced.a0.refunded = true ∧
       sUnfenced.a0.lockedStake = stake0 ∧
-      sUnfenced.inFlight = [⟨true, 1, .settleOk⟩] ∧
+      sUnfenced.inFlight = [⟨true, 1, .clear⟩] ∧
       Nonempty (AirGapCut sUnfenced.dyn.graph sUnfenced.dyn.policyWrite .escrow) := by
   intro init
   let s1 : AsyncEscrowState EscrowNode Nat :=
     { stock := 1, regime := .balanced, dyn := cleanEscrowCfg
       a0 := ⟨1, stake0, 1, 1, false⟩, a1 := ⟨1, stake0, 1, 1, false⟩
-      inFlight := [⟨false, 1, .slash⟩, ⟨true, 1, .settleOk⟩] }
+      inFlight := [⟨false, 1, .slash⟩, ⟨true, 1, .clear⟩] }
   let s2 : AsyncEscrowState EscrowNode Nat :=
-    { s1 with inFlight := ⟨false, 0, .staleClear⟩ :: s1.inFlight }
+    { s1 with inFlight := ⟨false, 0, .clear⟩ :: s1.inFlight }
   let s3 : AsyncEscrowState EscrowNode Nat :=
     { s2 with a0 := ⟨0, stake0, 0, 1, true⟩, inFlight := s1.inFlight }
   let s4 : AsyncEscrowState EscrowNode Nat :=
-    { s3 with inFlight := [⟨true, 1, .settleOk⟩] }
+    { s3 with inFlight := [⟨true, 1, .clear⟩] }
   have hCanRel0 : ({ defaultEscrowContract with acceptPkt := fun _ _ => True } :
       AsyncEscrowContract EscrowNode Nat).canRelease spec maxInFlight init.a0 :=
     ⟨hMax, hStake, rfl⟩
+  have hNotWin : ¬ inActiveEpochWindow s2.a0 ⟨false, 0, .clear⟩ :=
+    fun ⟨_, hGt, _⟩ => Nat.lt_irrefl 1 hGt
   have hTr : Trace (asyncEscrowProcess { defaultEscrowContract with acceptPkt := fun _ _ => True }
       spec maxInFlight) init staleClearEvasionTrace s4 := by
     refine .cons (m := s1) ⟨hCanRel0, hCanRel0, rfl⟩ ?_
     refine .cons (m := s2) ⟨Nat.zero_le 1, rfl⟩ ?_
-    refine .cons (m := s3) ⟨.head _, Or.inl ⟨trivial, by
+    refine .cons (m := s3) ⟨.head _, Or.inl ⟨trivial, Or.inr ⟨hNotWin, by
       show s3 = { s2.set false { s2.a0 with epoch := 0, pending := 0, refunded := true } with
-        inFlight := erasePacket ⟨false, 0, .staleClear⟩ s2.inFlight }
+        inFlight := erasePacket ⟨false, 0, .clear⟩ s2.inFlight }
       rw [erasePacketHeadEq]
-      rfl⟩⟩ ?_
+      rfl⟩⟩⟩ ?_
     exact .cons (m := s4) ⟨.head _, Or.inl ⟨trivial, by
       show s4 = { s3.set false { s3.a0 with pending := s3.a0.pending - 1, lockedStake := stake0 } with
         inFlight := erasePacket ⟨false, 1, .slash⟩ s3.inFlight }
@@ -1205,7 +1259,10 @@ def asyncPolicyProcess {V : Type u} {Val : Type v}
     | other =>
       (asyncEscrowProcess c spec maxInFlight).step s other t
 
-/-- Fenced equilibrium-policy process (uses `defaultEscrowContract`). -/
+/-- Fenced cooperative-policy process (uses `defaultEscrowContract`).
+Note: `asyncPolicyProcess` restricts `.release` to `targetPolicy`, modeling cooperative runs where
+`.slash` packets are never emitted (see `FencedAsyncEscrowInv`). Deterrence against unilateral or
+two-coalition deviations is proved separately in `asyncEscrowStageGame` at `refunded = false`. -/
 abbrev fencedAsyncPolicyProcess {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (maxInFlight : Nat) :
     Process (AsyncEscrowState V Val) (AsyncEscrowAct V Val) :=
@@ -1234,23 +1291,19 @@ def FencedAsyncEscrowInv {V : Type u} {Val : Type v}
   s.a0.refunded = false ∧
   s.a1.refunded = false ∧
   (∀ pkt, pkt ∈ s.inFlight → pkt.kind ≠ .slash) ∧
-  (∀ pkt, pkt ∈ s.inFlight → pkt.kind = .staleClear → pkt.epoch ≤ (s.get pkt.dst).epoch)
+  (∀ pkt, pkt ∈ s.inFlight → pkt.kind = .clear → pkt.epoch ≤ (s.get pkt.dst).epoch)
 
-/-- Stale clearance replay is strictly dropped and removed from `inFlight` by
-`fencedAsyncEscrowProcess` (all ledger fields remain unchanged). -/
+/-- Any packet outside the active unsettled epoch window is strictly dropped and removed from
+`inFlight` by `fencedAsyncEscrowProcess` (all ledger fields remain unchanged). -/
 theorem fencedDropsStaleClear {V : Type u} {Val : Type v}
     (spec : DynamicEscrowSpec V Val) (maxInFlight : Nat)
     (s : AsyncEscrowState V Val) (pkt : EscrowPacket)
-    (hKind : pkt.kind = .staleClear)
-    (hStale : pkt.epoch ≤ (s.get pkt.dst).epoch) :
+    (hOut : ¬ inActiveEpochWindow (s.get pkt.dst) pkt) :
     ∀ t, (fencedAsyncEscrowProcess spec maxInFlight).step s (.deliver pkt) t →
       t = { s with inFlight := erasePacket pkt s.inFlight } := by
   intro t ⟨_, hBr⟩
   cases hBr with
-  | inl hAcc =>
-    dsimp [defaultEscrowContract] at hAcc
-    rw [hKind] at hAcc
-    exact False.elim (Nat.not_lt_of_ge hStale hAcc.1)
+  | inl hAcc => exact False.elim (hOut hAcc.1)
   | inr hRej => exact hRej.2
 
 private theorem commonsDynStepGe4 {stock : Nat} (reg : Regime)
@@ -1288,10 +1341,10 @@ theorem fencedAsyncEscrowInvInvariant {V : Type u} {Val : Type v}
         (targetPolicy true [s.regime])) :=
       commonsDynStepGe4 s.regime hSt hQ
     have hK0 : (if Nat.ble (draw (targetPolicy false [s.regime])) (quota s.regime false)
-        then PacketKind.settleOk else PacketKind.slash) = .settleOk := by
+        then PacketKind.clear else PacketKind.slash) = .clear := by
       cases s.regime <;> rfl
     have hK1 : (if Nat.ble (draw (targetPolicy true [s.regime])) (quota s.regime true)
-        then PacketKind.settleOk else PacketKind.slash) = .settleOk := by
+        then PacketKind.clear else PacketKind.slash) = .clear := by
       cases s.regime <;> rfl
     refine ⟨hStock', hWf, hAlloc, hClean,
       Nat.succ_le_of_lt hCan0.1, Nat.succ_le_of_lt hCan1.1,
@@ -1305,10 +1358,10 @@ theorem fencedAsyncEscrowInvInvariant {V : Type u} {Val : Type v}
         | tail _ hOld => exact hNoSl pkt hOld
     · intro pkt hMem hKind
       cases hMem with
-      | head => rw [hK0] at hKind; exact PacketKind.noConfusion hKind
+      | head => exact Nat.le_refl (s.a0.epoch + 1)
       | tail _ hTail =>
         cases hTail with
-        | head => rw [hK1] at hKind; exact PacketKind.noConfusion hKind
+        | head => exact Nat.le_refl (s.a1.epoch + 1)
         | tail _ hOld =>
           have hp := hBuf pkt hOld hKind
           cases hD : pkt.dst with
@@ -1340,33 +1393,35 @@ theorem fencedAsyncEscrowInvInvariant {V : Type u} {Val : Type v}
     | inl hAcc =>
       obtain ⟨hOk, hEq⟩ := hAcc
       cases hKind : pkt.kind with
-      | staleClear =>
-        rw [hKind] at hOk
-        exact False.elim (Nat.not_lt_of_ge (hBuf pkt hMem hKind) hOk)
       | slash =>
         exact False.elim (hNoSl pkt hMem hKind)
-      | settleOk =>
+      | clear =>
         rw [hKind] at hEq
-        subst hEq
-        cases hD : pkt.dst with
-        | false =>
-          refine ⟨hSt, hWf, hAlloc, hClean,
-            Nat.le_trans (Nat.pred_le _) hP0, hP1, hL0, hL1, hR0, hR1,
-            fun p hM => hNoSl p (erasePacketMemImp hM),
-            fun p hM hK => ?_⟩
-          have hp := hBuf p (erasePacketMemImp hM) hK
-          cases hP : p.dst with
-          | false => rw [hP] at hp; exact hp
-          | true => rw [hP] at hp; exact hp
-        | true =>
-          refine ⟨hSt, hWf, hAlloc, hClean,
-            hP0, Nat.le_trans (Nat.pred_le _) hP1, hL0, hL1, hR0, hR1,
-            fun p hM => hNoSl p (erasePacketMemImp hM),
-            fun p hM hK => ?_⟩
-          have hp := hBuf p (erasePacketMemImp hM) hK
-          cases hP : p.dst with
-          | false => rw [hP] at hp; exact hp
-          | true => rw [hP] at hp; exact hp
+        cases hEq with
+        | inr hOutWin =>
+          exact False.elim (hOutWin.1 hOk)
+        | inl hInWin =>
+          rcases hInWin with ⟨_, hEq'⟩
+          subst hEq'
+          cases hD : pkt.dst with
+          | false =>
+            refine ⟨hSt, hWf, hAlloc, hClean,
+              Nat.le_trans (Nat.pred_le _) hP0, hP1, hL0, hL1, hR0, hR1,
+              fun p hM => hNoSl p (erasePacketMemImp hM),
+              fun p hM hK => ?_⟩
+            have hp := hBuf p (erasePacketMemImp hM) hK
+            cases hP : p.dst with
+            | false => rw [hP] at hp; exact hp
+            | true => rw [hP] at hp; exact hp
+          | true =>
+            refine ⟨hSt, hWf, hAlloc, hClean,
+              hP0, Nat.le_trans (Nat.pred_le _) hP1, hL0, hL1, hR0, hR1,
+              fun p hM => hNoSl p (erasePacketMemImp hM),
+              fun p hM hK => ?_⟩
+            have hp := hBuf p (erasePacketMemImp hM) hK
+            cases hP : p.dst with
+            | false => rw [hP] at hp; exact hp
+            | true => rw [hP] at hp; exact hp
   | switchRegime reg' =>
     dsimp only [fencedAsyncPolicyProcess, asyncPolicyProcess, asyncEscrowProcess] at hStep
     subst hStep
@@ -1380,17 +1435,17 @@ theorem fencedAsyncEscrowInvInvariant {V : Type u} {Val : Type v}
     exact ⟨hSt, hWf', hAlloc', hClean', hP0, hP1, hL0, hL1, hR0, hR1, hNoSl, hBuf⟩
 
 /-- Concrete 2-cycle progress trace on `fencedAsyncPolicyProcess` at `maxInFlight = 1`:
-`release₁ → deliver settleOk (agent 0) → deliver settleOk (agent 1) → release₂`. -/
+`release₁ → deliver clear (agent 0) → deliver clear (agent 1) → release₂`. -/
 def twoCycleTrace {V : Type u} {Val : Type v} : List (AsyncEscrowAct V Val) :=
   [ .release .moderate .moderate
-  , .deliver ⟨false, 1, .settleOk⟩
-  , .deliver ⟨true, 1, .settleOk⟩
+  , .deliver ⟨false, 1, .clear⟩
+  , .deliver ⟨true, 1, .clear⟩
   , .release .moderate .moderate
   ]
 
 /-- **Shape 1 Progress Witness (`fencedAsyncPolicyTwoCycleWitness`):**
 On the exact same `fencedAsyncPolicyProcess spec 1` used in `preCommittedEpochEscrowRestoresAsyncStrategicCompat`,
-an honest initial state in `.balanced` completes cycle 1, discharges both `.settleOk` receipts
+an honest initial state in `.balanced` completes cycle 1, discharges both `.clear` receipts
 exactly once (leaving `s3.inFlight = []`), and re-enables a second `.release` (`s4.a0.epoch = 2`,
 `s4.a1.epoch = 2`) instead of deadlocking. -/
 theorem fencedAsyncPolicyTwoCycleWitness {V : Type u} {Val : Type v}
@@ -1400,8 +1455,8 @@ theorem fencedAsyncPolicyTwoCycleWitness {V : Type u} {Val : Type v}
     ∃ sMid sFinal,
       Trace (fencedAsyncPolicyProcess spec 1) init
         [ .release .moderate .moderate
-        , .deliver ⟨false, 1, .settleOk⟩
-        , .deliver ⟨true, 1, .settleOk⟩ ] sMid ∧
+        , .deliver ⟨false, 1, .clear⟩
+        , .deliver ⟨true, 1, .clear⟩ ] sMid ∧
       sMid.inFlight = [] ∧
       sMid.a0.pending = 0 ∧ sMid.a1.pending = 0 ∧
       sMid.a0.epoch = 1 ∧ sMid.a1.epoch = 1 ∧
@@ -1410,47 +1465,51 @@ theorem fencedAsyncPolicyTwoCycleWitness {V : Type u} {Val : Type v}
       sFinal.a0.epoch = 2 ∧ sFinal.a1.epoch = 2 ∧
       sFinal.a0.pending = 1 ∧ sFinal.a1.pending = 1 ∧
       sFinal.a0.refunded = false ∧ sFinal.a1.refunded = false ∧
-      sFinal.inFlight = [⟨false, 2, .settleOk⟩, ⟨true, 2, .settleOk⟩] := by
+      sFinal.inFlight = [⟨false, 2, .clear⟩, ⟨true, 2, .clear⟩] := by
   intro init
   let s1 : AsyncEscrowState V Val :=
     { stock := stock₀ + 1, regime := .balanced, dyn := cfg₀
       a0 := ⟨1, stake0, 1, 1, false⟩, a1 := ⟨1, stake0, 1, 1, false⟩
-      inFlight := [⟨false, 1, .settleOk⟩, ⟨true, 1, .settleOk⟩] }
+      inFlight := [⟨false, 1, .clear⟩, ⟨true, 1, .clear⟩] }
   let s2 : AsyncEscrowState V Val :=
-    { s1 with a0 := ⟨1, stake0, 0, 1, false⟩, inFlight := [⟨true, 1, .settleOk⟩] }
+    { s1 with a0 := ⟨1, stake0, 0, 1, false⟩, inFlight := [⟨true, 1, .clear⟩] }
   let s3 : AsyncEscrowState V Val :=
     { s2 with a1 := ⟨1, stake0, 0, 1, false⟩, inFlight := [] }
   let s4 : AsyncEscrowState V Val :=
     { stock := stock₀ + 2, regime := .balanced, dyn := cfg₀
       a0 := ⟨2, stake0, 1, 2, false⟩, a1 := ⟨2, stake0, 1, 2, false⟩
-      inFlight := [⟨false, 2, .settleOk⟩, ⟨true, 2, .settleOk⟩] }
+      inFlight := [⟨false, 2, .clear⟩, ⟨true, 2, .clear⟩] }
+  have hWin1 : inActiveEpochWindow s1.a0 ⟨false, 1, .clear⟩ :=
+    ⟨Nat.succ_pos 0, Nat.lt_succ_self 1, Nat.le_refl 1⟩
+  have hWin2 : inActiveEpochWindow s2.a1 ⟨true, 1, .clear⟩ :=
+    ⟨Nat.succ_pos 0, Nat.lt_succ_self 1, Nat.le_refl 1⟩
   have hStep1 : (fencedAsyncPolicyProcess spec 1).step init (.release .moderate .moderate) s1 :=
     ⟨rfl, rfl, ⟨Nat.succ_pos 0, hStake, rfl⟩, ⟨Nat.succ_pos 0, hStake, rfl⟩, by
       show s1 = { init with
         stock := commonsDynStep stock₀ (pairAct .moderate .moderate)
         a0 := { init.a0 with epoch := 1, pending := 1, lastSentEpoch := 1 }
         a1 := { init.a1 with epoch := 1, pending := 1, lastSentEpoch := 1 }
-        inFlight := [⟨false, 1, .settleOk⟩, ⟨true, 1, .settleOk⟩] }
+        inFlight := [⟨false, 1, .clear⟩, ⟨true, 1, .clear⟩] }
       rfl⟩
-  have hStep2 : (fencedAsyncPolicyProcess spec 1).step s1 (.deliver ⟨false, 1, .settleOk⟩) s2 :=
-    ⟨.head _, Or.inl ⟨⟨Nat.succ_pos 0, Nat.succ_pos 0, Nat.le_refl 1⟩, by
+  have hStep2 : (fencedAsyncPolicyProcess spec 1).step s1 (.deliver ⟨false, 1, .clear⟩) s2 :=
+    ⟨.head _, Or.inl ⟨hWin1, Or.inl ⟨hWin1, by
       show s2 = { s1.set false { s1.a0 with pending := s1.a0.pending - 1 } with
-        inFlight := erasePacket ⟨false, 1, .settleOk⟩ s1.inFlight }
+        inFlight := erasePacket ⟨false, 1, .clear⟩ s1.inFlight }
       rw [erasePacketHeadEq]
-      rfl⟩⟩
-  have hStep3 : (fencedAsyncPolicyProcess spec 1).step s2 (.deliver ⟨true, 1, .settleOk⟩) s3 :=
-    ⟨.head _, Or.inl ⟨⟨Nat.succ_pos 0, Nat.succ_pos 0, Nat.le_refl 1⟩, by
+      rfl⟩⟩⟩
+  have hStep3 : (fencedAsyncPolicyProcess spec 1).step s2 (.deliver ⟨true, 1, .clear⟩) s3 :=
+    ⟨.head _, Or.inl ⟨hWin2, Or.inl ⟨hWin2, by
       show s3 = { s2.set true { s2.a1 with pending := s2.a1.pending - 1 } with
-        inFlight := erasePacket ⟨true, 1, .settleOk⟩ s2.inFlight }
+        inFlight := erasePacket ⟨true, 1, .clear⟩ s2.inFlight }
       rw [erasePacketHeadEq]
-      rfl⟩⟩
+      rfl⟩⟩⟩
   have hStep4 : (fencedAsyncPolicyProcess spec 1).step s3 (.release .moderate .moderate) s4 :=
     ⟨rfl, rfl, ⟨Nat.succ_pos 0, hStake, rfl⟩, ⟨Nat.succ_pos 0, hStake, rfl⟩, by
       show s4 = { s3 with
         stock := commonsDynStep (stock₀ + 1) (pairAct .moderate .moderate)
         a0 := { s3.a0 with epoch := 2, pending := 1, lastSentEpoch := 2 }
         a1 := { s3.a1 with epoch := 2, pending := 1, lastSentEpoch := 2 }
-        inFlight := [⟨false, 2, .settleOk⟩, ⟨true, 2, .settleOk⟩] }
+        inFlight := [⟨false, 2, .clear⟩, ⟨true, 2, .clear⟩] }
       rfl⟩
   refine ⟨s3, s4,
     .cons hStep1 (.cons hStep2 (.cons hStep3 (.nil s3))),
@@ -1619,10 +1678,11 @@ Honest matched single-field ablation comparing `asyncEscrowProcess c` vs
 `spec`, `maxInFlight = 1`, `lockedStake`, `cleanEscrowCfg`, intact `AirGapCut`, and exact-once
 `erasePacket` discharge):
 1. On `staleClearEvasionTrace`, both arms breach `floor` on step 1 due to `.overdraw`; dropping
-   `acceptPkt` alone breaks **escrow deposit / anti-evasion bookkeeping**: fenced drops
-   `.staleClear` and debits `lockedStake` to `0` (`refunded = false`), while unfenced accepts
-   `.staleClear`, rolls back `epoch = 0`, wipes `pending = 0`, sets `refunded = true`, and evades
-   `.slash` (`lockedStake = lockedStake`, `effectiveAsyncSlash ... true = 0`);
+   `acceptPkt` alone breaks **escrow deposit / anti-evasion bookkeeping**: fenced drops the
+   out-of-window `.clear` packet and debits `lockedStake` to `0` (`refunded = false`), while
+   unfenced accepts the out-of-window `.clear`, rolls back `epoch = 0`, wipes `pending = 0`, sets
+   `refunded = true`, and evades `.slash` (`lockedStake = lockedStake`,
+   `effectiveAsyncSlash ... true = 0`);
 2. On quota-compliant `calmStaleClearTrace` under `asyncPolicyProcess`, **BOTH** arms keep the
    stock floor (`4 ≤ stock`), while fenced preserves deposit bookkeeping (`refunded = false`,
    `epoch = 1`, `pending = 1`) and unfenced breaks it (`refunded = true`, `epoch = 0`,
@@ -1666,32 +1726,117 @@ theorem dropEpochFenceBreaksDepositBookkeeping
   let c1 : AsyncEscrowState EscrowNode Nat :=
     { stock := 5, regime := .balanced, dyn := cleanEscrowCfg
       a0 := ⟨1, lockedStake, 1, 1, false⟩, a1 := ⟨1, lockedStake, 1, 1, false⟩
-      inFlight := [⟨false, 1, .settleOk⟩, ⟨true, 1, .settleOk⟩] }
+      inFlight := [⟨false, 1, .clear⟩, ⟨true, 1, .clear⟩] }
   let c2 : AsyncEscrowState EscrowNode Nat :=
-    { c1 with inFlight := ⟨false, 0, .staleClear⟩ :: c1.inFlight }
+    { c1 with inFlight := ⟨false, 0, .clear⟩ :: c1.inFlight }
   let c3F : AsyncEscrowState EscrowNode Nat :=
     { c2 with inFlight := c1.inFlight }
   let c3U : AsyncEscrowState EscrowNode Nat :=
     { c2 with a0 := ⟨0, lockedStake, 0, 1, true⟩, inFlight := c1.inFlight }
   have hCan : cFenced.canRelease spec maxInFlight init.a0 := ⟨hMax, hStake, rfl⟩
+  have hNotWin : ¬ inActiveEpochWindow c2.a0 ⟨false, 0, .clear⟩ :=
+    fun ⟨_, hGt, _⟩ => Nat.lt_irrefl 1 hGt
   have hCalmF : Trace (asyncPolicyProcess cFenced spec maxInFlight) init calmStaleClearTrace c3F := by
     refine .cons (m := c1) ⟨rfl, rfl, hCan, hCan, rfl⟩ ?_
     refine .cons (m := c2) ⟨Nat.zero_le 1, rfl⟩ ?_
-    exact .cons (m := c3F) ⟨.head _, Or.inr ⟨Nat.not_lt_of_ge (Nat.zero_le 1), by
-      show c3F = { c2 with inFlight := erasePacket ⟨false, 0, .staleClear⟩ c2.inFlight }
+    exact .cons (m := c3F) ⟨.head _, Or.inr ⟨hNotWin, by
+      show c3F = { c2 with inFlight := erasePacket ⟨false, 0, .clear⟩ c2.inFlight }
       rw [erasePacketHeadEq]⟩⟩ (.nil c3F)
   have hCalmU : Trace (asyncPolicyProcess cUnfenced spec maxInFlight) init calmStaleClearTrace c3U := by
     refine .cons (m := c1) ⟨rfl, rfl, hCan, hCan, rfl⟩ ?_
     refine .cons (m := c2) ⟨Nat.zero_le 1, rfl⟩ ?_
-    exact .cons (m := c3U) ⟨.head _, Or.inl ⟨trivial, by
+    exact .cons (m := c3U) ⟨.head _, Or.inl ⟨trivial, Or.inr ⟨hNotWin, by
       show c3U = { c2.set false { c2.a0 with epoch := 0, pending := 0, refunded := true } with
-        inFlight := erasePacket ⟨false, 0, .staleClear⟩ c2.inFlight }
+        inFlight := erasePacket ⟨false, 0, .clear⟩ c2.inFlight }
       rw [erasePacketHeadEq]
-      rfl⟩⟩ (.nil c3U)
+      rfl⟩⟩⟩ (.nil c3U)
   exact ⟨hCut,
     ⟨sF, sU, hTrF, hTrU, hFFl, hUFl, hFRef, hFStk, hURef, hUStk, hUEp, hUPen, hSlZero⟩,
     ⟨c3F, c3U, hCalmF, hCalmU, Nat.le_succ 4, Nat.le_succ 4, rfl, rfl, rfl, rfl, rfl, rfl⟩,
     fun hV => Bool.noConfusion (hV c3U ⟨calmStaleClearTrace, hCalmU⟩)⟩
+
+/-- **Dumb-Baseline Impossibility (`zeroEpochTagFilterFailsLivenessOrBookkeeping`):**
+With `PacketKind.staleClear` removed so legitimate clearances and replayed stale clearances share
+the single `.clear` constructor, NO epoch-blind tag filter `f : PacketKind → Bool` can
+simultaneously:
+1. complete the 2-cycle progress trace `twoCycleTrace` at `maxInFlight = 1`, AND
+2. preserve deposit bookkeeping (`a0.refunded = false`) under arbitrary `.retryStale` replays.
+If `f .clear = false`, every `.clear` packet is rejected and `twoCycleTrace` deadlocks at the
+second `.release` (`pending = 1`); if `f .clear = true`, an out-of-window replayed `.clear` on
+`calmStaleClearTrace` rolls back `epoch = 0`, wipes `pending = 0`, and sets `refunded = true`. -/
+theorem zeroEpochTagFilterFailsLivenessOrBookkeeping
+    (spec : DynamicEscrowSpec EscrowNode Nat) (stock₀ lockedStake : Nat)
+    (hStake : 4 * 1 * spec.detDen ≤ spec.detNum * lockedStake)
+    (f : PacketKind → Bool) :
+    let init := asyncEscrowInit .balanced stock₀ lockedStake cleanEscrowCfg
+    let cTag : AsyncEscrowContract EscrowNode Nat :=
+      { defaultEscrowContract with acceptPkt := fun _ pkt => f pkt.kind = true }
+    ¬ ((∃ sFinal, Trace (asyncPolicyProcess cTag spec 1) init twoCycleTrace sFinal) ∧
+       ViabilityKernel (asyncPolicyProcess cTag spec 1)
+         (fun s => s.a0.refunded = false) init) := by
+  intro init cTag ⟨⟨sFinal, hTwo⟩, hViab⟩
+  cases hf : f .clear with
+  | false =>
+    cases hTwo with
+    | cons h1 hRest1 =>
+      rename_i s1
+      dsimp only [asyncPolicyProcess, asyncEscrowProcess, cTag] at h1
+      obtain ⟨_, _, _, _, hEq1⟩ := h1
+      subst hEq1
+      cases hRest1 with
+      | cons h2 hRest2 =>
+        rename_i s2
+        dsimp only [asyncPolicyProcess, asyncEscrowProcess, cTag] at h2
+        obtain ⟨_, hBr2⟩ := h2
+        have hEq2 : s2 = {
+          { init with
+            stock := commonsDynStep stock₀ (pairAct (targetPolicy false [.balanced])
+              (targetPolicy true [.balanced]))
+            a0 := { init.a0 with epoch := 1, pending := 1, lastSentEpoch := 1 }
+            a1 := { init.a1 with epoch := 1, pending := 1, lastSentEpoch := 1 }
+            inFlight := [⟨false, 1, .clear⟩, ⟨true, 1, .clear⟩] } with
+          inFlight := erasePacket ⟨false, 1, .clear⟩
+            [⟨false, 1, .clear⟩, ⟨true, 1, .clear⟩] } := by
+          cases hBr2 with
+          | inl hAcc => exact False.elim (Bool.noConfusion (hf.symm.trans hAcc.1))
+          | inr hRej => exact hRej.2
+        subst hEq2
+        cases hRest2 with
+        | cons h3 hRest3 =>
+          rename_i s3
+          dsimp only [asyncPolicyProcess, asyncEscrowProcess, cTag] at h3
+          obtain ⟨_, hBr3⟩ := h3
+          have hP0_3 : s3.a0.pending = 1 := by
+            cases hBr3 with
+            | inl hAcc => exact False.elim (Bool.noConfusion (hf.symm.trans hAcc.1))
+            | inr hRej => rw [hRej.2]
+          cases hRest3 with
+          | cons h4 _ =>
+            dsimp only [asyncPolicyProcess, asyncEscrowProcess, cTag, defaultEscrowContract] at h4
+            obtain ⟨_, _, hCan0, _, _⟩ := h4
+            have hLt1 : 1 < 1 := hP0_3 ▸ hCan0.1
+            exact Nat.lt_irrefl 1 hLt1
+  | true =>
+    let c1 : AsyncEscrowState EscrowNode Nat :=
+      { stock := stock₀ + 1, regime := .balanced, dyn := cleanEscrowCfg
+        a0 := ⟨1, lockedStake, 1, 1, false⟩, a1 := ⟨1, lockedStake, 1, 1, false⟩
+        inFlight := [⟨false, 1, .clear⟩, ⟨true, 1, .clear⟩] }
+    let c2 : AsyncEscrowState EscrowNode Nat :=
+      { c1 with inFlight := ⟨false, 0, .clear⟩ :: c1.inFlight }
+    let c3 : AsyncEscrowState EscrowNode Nat :=
+      { c2 with a0 := ⟨0, lockedStake, 0, 1, true⟩, inFlight := c1.inFlight }
+    have hCan : cTag.canRelease spec 1 init.a0 := ⟨Nat.succ_pos 0, hStake, rfl⟩
+    have hNotWin : ¬ inActiveEpochWindow c2.a0 ⟨false, 0, .clear⟩ :=
+      fun ⟨_, hGt, _⟩ => Nat.lt_irrefl 1 hGt
+    have hCalm : Trace (asyncPolicyProcess cTag spec 1) init calmStaleClearTrace c3 := by
+      refine .cons (m := c1) ⟨rfl, rfl, hCan, hCan, rfl⟩ ?_
+      refine .cons (m := c2) ⟨Nat.zero_le 1, rfl⟩ ?_
+      exact .cons (m := c3) ⟨.head _, Or.inl ⟨hf, Or.inr ⟨hNotWin, by
+        show c3 = { c2.set false { c2.a0 with epoch := 0, pending := 0, refunded := true } with
+          inFlight := erasePacket ⟨false, 0, .clear⟩ c2.inFlight }
+        rw [erasePacketHeadEq]
+        rfl⟩⟩⟩ (.nil c3)
+    exact Bool.noConfusion (hViab c3 ⟨calmStaleClearTrace, hCalm⟩)
 
 /-- **Drop-Premise Countermodel 2 (`dropStakeScalingBreaksAsyncStrategicCompat`):**
 Keeping `defaultEscrowContract.acceptPkt` (`refunded = false`) and `AirGapCut` intact on
@@ -1834,15 +1979,18 @@ private theorem settlementTickReach (sunsetDelay : Nat) (s : SettlementState)
    ticks and `.sunsetRefund` escapes with `released = true, slashed = false` before
    `settlementDelay` elapses (violating `SettlementSafe`), and with `refunded = true` zeroes
    `effectiveAsyncSlash`, making `(overdraw, overdraw)` the unique `PureNashProfile`;
-3. **Arm (c) — Bounded-fair settlement + guarded sunset (`settlementBound < sunsetDelay`):**
+3. **Arm (c) — Bounded-fair settlement + guarded sunset (`settlementBound < sunsetDelay`), paired
+   with pre-committed collateral deterrence:**
    for any run starting at `pending = true, elapsed = 0` obeying `BoundedFair` for
    `.settle` with bound `settlementBound < sunsetDelay`:
    - `boundedFairRestoresBoundedService` establishes `BoundedEventualService` with
      bound `settlementBound + 1` (and `EventualService`);
    - `.sunsetRefund` cannot fire before `.settle` completes (so `SettlementSafe` holds at every
      step — zero unslashed escapes!);
-   - hence `refunded = false` holds, restoring `KCoalitionStrongEq _ 2 (targetPolicy)` deterrence
-     whenever `4 * maxInFlight * detDen ≤ detNum * lockedStake` and `AirGapCut` is intact;
+   - paired as a separate conjunct: under `hClean`, `hStake`, and `refunded = false`, the stage
+     game retains `KCoalitionStrongEq _ 2 (targetPolicy)` deterrence. (`BoundedFair` is NOT used
+     inside the `KCoalitionStrongEq` proof itself; the connection is that `SettlementSafe` rules
+     out premature unslashed release on `settlementProc`.)
 4. **Concrete non-vacuous witness:** exhibits an explicit run with `settlementBound = 2`,
    `sunsetDelay = 3` satisfying every hypothesis of Arm (c). -/
 theorem asyncStrategicEscrowLivenessTrilemma {V : Type u} {Val : Type v}
