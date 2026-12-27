@@ -15,6 +15,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from agent_guard.cli import _read_admin_secret_file
 from agent_guard.ocap import CapBroker, CapClient, CapServer, CapabilitySpec, OcapError
 from agent_guard.tx import (
     SandboxPolicy,
@@ -311,6 +312,44 @@ class TestOcapSocketAuthHardening(unittest.TestCase):
             if proc.stderr is not None:
                 proc.stderr.close()
 
+    def test_read_admin_secret_file_rejects_permissive_and_non_regular(self) -> None:
+        secret_file = self.sock_dir / "manual.secret"
+        secret_file.write_text("my-secret-value-123456\n", encoding="utf-8")
+
+        # Overly permissive modes fail closed with chmod 0600 guidance.
+        for bad_mode in (0o644, 0o640, 0o604):
+            os.chmod(secret_file, bad_mode)
+            with self.assertRaises(ValueError) as ctx:
+                _read_admin_secret_file(secret_file)
+            self.assertIn("chmod 0600", str(ctx.exception))
+
+        # 0600 regular file is accepted.
+        os.chmod(secret_file, 0o600)
+        self.assertEqual(_read_admin_secret_file(secret_file), "my-secret-value-123456")
+
+        # Empty 0600 file fails closed.
+        empty_file = self.sock_dir / "empty.secret"
+        empty_file.write_text("  \n", encoding="utf-8")
+        os.chmod(empty_file, 0o600)
+        with self.assertRaises(ValueError):
+            _read_admin_secret_file(empty_file)
+
+        # Non-regular file (FIFO) fails closed without blocking.
+        if hasattr(os, "mkfifo"):
+            fifo_path = self.sock_dir / "secret.fifo"
+            os.mkfifo(fifo_path, 0o600)
+            os.chmod(fifo_path, 0o600)
+            with self.assertRaises(ValueError) as fifo_ctx:
+                _read_admin_secret_file(fifo_path)
+            self.assertIn("not a regular file", str(fifo_ctx.exception))
+
+        # Symlink fails closed when O_NOFOLLOW is supported.
+        if hasattr(os, "O_NOFOLLOW"):
+            link_path = self.sock_dir / "link.secret"
+            os.symlink(secret_file, link_path)
+            with self.assertRaises(OSError):
+                _read_admin_secret_file(link_path)
+
 
 class TestTxHardening(unittest.TestCase):
     def setUp(self) -> None:
@@ -472,6 +511,14 @@ class TestTxHardening(unittest.TestCase):
             "SMTP_PASS": "s5",
             "APP_CREDENTIALS_JSON": "s6",
             "OAUTH_AUTH_HEADER": "s7",
+            "API_AUTH": "s7a",
+            "OAUTH_TOKEN": "s7b",
+            "SERVICE_AUTH_KEY": "s7c",
+            "SERVICE_AUTH_HEADER": "s7d",
+            "AUTH_HEADER": "s7e",
+            "AUTH_TOKEN": "s7f",
+            "OAUTH_SECRET": "s7g",
+            "AUTH": "s7h",
             "aws_custom_var": "s8",
             "ANTHROPIC_CUSTOM_ENDPOINT": "s9",
             "OPENAI_ORG_ID": "s10",
@@ -495,6 +542,9 @@ class TestTxHardening(unittest.TestCase):
             "SHELL": "/bin/sh",
             "PWD": str(self.workspace),
             "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+            "MY_AUTHOR": "ren",
+            "GIT_AUTHOR_NAME": "Ren",
+            "GIT_AUTHOR_EMAIL": "ren@example.invalid",
             "SAFE_PLAIN_FLAG": "hello",
         }
 

@@ -3856,14 +3856,20 @@ def check_doc_contract_anti_drift(root: Path) -> dict[str, Any]:
             if doc_rel == "docs/TCB-ASSUMPTIONS.zh.md" and not l_vals:
                 errors.append(f"{doc_rel} missing formal/Dao/ total .lean count")
 
-    # (c) empirical/TESTS.md unqualified ## Passed vs ERRATUM.md & status.json
-    tests_en_path = root / "empirical" / "TESTS.md"
+    # (c) empirical/TESTS.md unqualified ## Passed and empirical/TESTS.zh.md unqualified ## 通过
+    #     vs ERRATUM.md & status.json
     empirical_root = (root / "empirical").resolve()
     passed_checked = 0
-    if not tests_en_path.is_file():
-        errors.append("missing empirical/TESTS.md")
-    else:
-        t_txt = tests_en_path.read_text(encoding="utf-8", errors="replace")
+    ledger_specs = (
+        ("empirical/TESTS.md", "Passed", "Test"),
+        ("empirical/TESTS.zh.md", "通过", "检验"),
+    )
+    for ledger_rel, target_section, header_col in ledger_specs:
+        ledger_path = root / ledger_rel
+        if not ledger_path.is_file():
+            errors.append(f"missing {ledger_rel}")
+            continue
+        t_txt = ledger_path.read_text(encoding="utf-8", errors="replace")
         section: str | None = None
         subsection: str | None = None
         for lineno, raw_line in enumerate(t_txt.splitlines(), 1):
@@ -3875,10 +3881,10 @@ def check_doc_contract_anti_drift(root: Path) -> dict[str, Any]:
             if stripped.startswith("### "):
                 subsection = stripped[4:].strip()
                 continue
-            if section != "Passed" or subsection is not None or not stripped.startswith("|"):
+            if section != target_section or subsection is not None or not stripped.startswith("|"):
                 continue
             cells = [c.strip() for c in stripped.strip("|").split("|")]
-            if not cells or cells[0] == "Test" or all(
+            if not cells or cells[0] == header_col or all(
                 re.fullmatch(r":?-{3,}:?", c.replace(" ", "")) for c in cells
             ):
                 continue
@@ -3904,29 +3910,29 @@ def check_doc_contract_anti_drift(root: Path) -> dict[str, Any]:
 
                 if (study_dir / "ERRATUM.md").is_file():
                     errors.append(
-                        f"empirical/TESTS.md:{lineno}: entry under unqualified '## Passed' links to directory with ERRATUM.md ({rel_dir})"
+                        f"{ledger_rel}:{lineno}: entry under unqualified '## {target_section}' links to directory with ERRATUM.md ({rel_dir})"
                     )
 
                 status_path = study_dir / "status.json"
                 if not status_path.is_file():
                     if in_empirical and study_dir.is_dir() and rel_dir not in _HISTORICAL_PRE_SCHEMA_PASSED_DIRS:
                         errors.append(
-                            f"empirical/TESTS.md:{lineno}: entry under unqualified '## Passed' is missing status.json ({rel_dir})"
+                            f"{ledger_rel}:{lineno}: entry under unqualified '## {target_section}' is missing status.json ({rel_dir})"
                         )
                     continue
                 try:
                     status_data = json.loads(status_path.read_text(encoding="utf-8"))
                 except (OSError, ValueError) as exc:
-                    errors.append(f"empirical/TESTS.md:{lineno}: unreadable {status_path.name}: {exc}")
+                    errors.append(f"{ledger_rel}:{lineno}: unreadable {status_path.name}: {exc}")
                     continue
                 if not isinstance(status_data, dict):
-                    errors.append(f"empirical/TESTS.md:{lineno}: non-object {status_path.name} ({rel_dir})")
+                    errors.append(f"{ledger_rel}:{lineno}: non-object {status_path.name} ({rel_dir})")
                     continue
                 verdict = status_data.get("overall_verdict")
                 passed_checked += 1
                 if isinstance(verdict, str) and verdict.upper() in _INVALID_PASSED_STATUS_VERDICTS:
                     errors.append(
-                        f"empirical/TESTS.md:{lineno}: entry under unqualified '## Passed' has status.json overall_verdict={verdict!r} ({rel})"
+                        f"{ledger_rel}:{lineno}: entry under unqualified '## {target_section}' has status.json overall_verdict={verdict!r} ({rel})"
                     )
 
     return {

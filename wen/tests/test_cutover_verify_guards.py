@@ -631,6 +631,10 @@ class TestCutoverVerifyGuards(unittest.TestCase):
                 "## Passed\n| [**A**](trial-a/RESULTS.md) | ok |\n",
                 encoding="utf-8",
             )
+            (root / "empirical" / "TESTS.zh.md").write_text(
+                "## 通过\n| [**A**](trial-a/RESULTS.md) | ok |\n",
+                encoding="utf-8",
+            )
             ok_res = CV.check_doc_contract_anti_drift(root)
             self.assertTrue(ok_res["ok"], ok_res)
 
@@ -651,6 +655,94 @@ class TestCutoverVerifyGuards(unittest.TestCase):
             self.assertIn("contract count 92 != formal/layers.toml 2", joined)
             self.assertIn(".lean count 9 != formal/INDEX.md 10", joined)
             self.assertIn("overall_verdict='PARTIAL'", joined)
+
+    def test_doc_contract_anti_drift_guards_tests_zh_passed_section(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "formal").mkdir(parents=True)
+            (root / "docs" / "design").mkdir(parents=True)
+            (root / "formal" / "layers.toml").write_text(
+                "[[declaration_contracts]]\nname = 'a'\n",
+                encoding="utf-8",
+            )
+            (root / "formal" / "INDEX.md").write_text(
+                "- Total `.lean` files under `formal/Dao/`: `1`\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "LOOP-NOTES.md").write_text(
+                "Axioms.lean (1 contracts); `1` `[[declaration_contracts]]`.\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "TCB-ASSUMPTIONS.zh.md").write_text(
+                "formal/Dao/ 共 **`1`** 个 `.lean` 模块（含 `1` 条 `[[declaration_contracts]]`）。\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "design" / "TCB-THREAT-MODEL.zh.md").write_text(
+                "formal/Dao/T.lean（`1` 条声明契约），formal/Dao/ 共 `1` 个 `.lean`。\n",
+                encoding="utf-8",
+            )
+            for name, status_verdict, add_erratum in (
+                ("good", "PASS", False),
+                ("err", "PASS", True),
+                ("withdraw", "WITHDRAW", False),
+                ("mixed", "MIXED", False),
+                ("nostatus", None, False),
+            ):
+                d = root / "empirical" / name
+                d.mkdir(parents=True)
+                (d / "RESULTS.md").write_text("# res\n", encoding="utf-8")
+                if status_verdict is not None:
+                    (d / "status.json").write_text(
+                        json.dumps({"overall_verdict": status_verdict}),
+                        encoding="utf-8",
+                    )
+                if add_erratum:
+                    (d / "ERRATUM.md").write_text("# err\n", encoding="utf-8")
+
+            (root / "empirical" / "TESTS.md").write_text(
+                "## Passed\n"
+                "| Test | Note |\n"
+                "|---|---|\n"
+                "| [**GOOD**](good/RESULTS.md) | ok |\n",
+                encoding="utf-8",
+            )
+            # All qualified entries under ### 收窄 / 附勘误 / 作者自建合成检验 must pass.
+            (root / "empirical" / "TESTS.zh.md").write_text(
+                "## 通过\n"
+                "| 检验 | 论题 | 冻结 | 运行 | 结果解读 |\n"
+                "|---|---|---|---|---|\n"
+                "| [**GOOD**](good/RESULTS.md) | — | — | — | ok |\n\n"
+                "### 收窄 / 附勘误 / 作者自建合成检验\n"
+                "| 检验 | 论题 | 冻结 | 运行 | 结果解读 |\n"
+                "|---|---|---|---|---|\n"
+                "| [**ERR**](err/RESULTS.md) | — | — | — | err |\n"
+                "| [**WD**](withdraw/RESULTS.md) | — | — | — | wd |\n"
+                "| [**MX**](mixed/RESULTS.md) | — | — | — | mx |\n"
+                "| [**NS**](nostatus/RESULTS.md) | — | — | — | ns |\n",
+                encoding="utf-8",
+            )
+            ok_res = CV.check_doc_contract_anti_drift(root)
+            self.assertTrue(ok_res["ok"], ok_res)
+
+            # Placing ERRATUM.md, WITHDRAW, MIXED, or missing status.json under unqualified ## 通过 must fail.
+            (root / "empirical" / "TESTS.zh.md").write_text(
+                "## 通过\n"
+                "| 检验 | 论题 | 冻结 | 运行 | 结果解读 |\n"
+                "|---|---|---|---|---|\n"
+                "| [**GOOD**](good/RESULTS.md) | — | — | — | ok |\n"
+                "| [**ERR**](err/RESULTS.md) | — | — | — | err |\n"
+                "| [**WD**](withdraw/RESULTS.md) | — | — | — | wd |\n"
+                "| [**MX**](mixed/RESULTS.md) | — | — | — | mx |\n"
+                "| [**NS**](nostatus/RESULTS.md) | — | — | — | ns |\n",
+                encoding="utf-8",
+            )
+            bad_res = CV.check_doc_contract_anti_drift(root)
+            self.assertFalse(bad_res["ok"])
+            joined = "\n".join(bad_res["errors"])
+            self.assertIn("empirical/TESTS.zh.md:5: entry under unqualified '## 通过' links to directory with ERRATUM.md (empirical/err)", joined)
+            self.assertIn("empirical/TESTS.zh.md:6: entry under unqualified '## 通过' has status.json overall_verdict='WITHDRAW' (withdraw/RESULTS.md)", joined)
+            self.assertIn("empirical/TESTS.zh.md:7: entry under unqualified '## 通过' has status.json overall_verdict='MIXED' (mixed/RESULTS.md)", joined)
+            self.assertIn("empirical/TESTS.zh.md:8: entry under unqualified '## 通过' is missing status.json (empirical/nostatus)", joined)
 
     # ---- Guard 6: host_path_privacy_guard (Disease 3) ----
 
