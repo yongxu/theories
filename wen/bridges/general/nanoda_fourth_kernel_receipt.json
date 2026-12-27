@@ -1,7 +1,7 @@
 {
   "schema": "nanoda-fourth-kernel-receipt/v1",
-  "generated_at_utc": "2026-12-27T10:14:40Z",
-  "base_commit": "31d6daaf09",
+  "generated_at_utc": "2026-12-27T18:54:09Z",
+  "base_commit": "c686d019d8",
   "checker": "nanoda_bin",
   "checker_path": "~/.local/bin/nanoda_bin",
   "checker_version": "nanoda_bin 0.4.33",
@@ -80,24 +80,24 @@
     {
       "target": "GeneralCorpus",
       "source_path": "wen/bridges/general/export/GeneralCorpus.lean",
-      "source_sha256": "00cb982ed5702d09c1522ea919ac5b0eca52de9e3e7c05807575bfa1e9651ea8",
+      "source_sha256": "876901cc83da2ea30f98fd66d26a41c64cc0a6e2537fa40c420ca439a3518395",
       "export_mode": "wencone_theorem_roots",
       "export_roots_count": 564,
       "owned_declarations_count": 32817,
       "exported_declaration_blocks": 10272,
       "checked_declarations_count": 16452,
-      "export_bytes": 26314962,
-      "export_sha256": "5ec2bf0d7aa08de187dfca7e920d5fd0e84efaf6d4c0ab2a129a6903e76ef586",
+      "export_bytes": 26313658,
+      "export_sha256": "59680216937c02e69961e581971426e37e26a53de44da9e1bf0b6067410f2549",
       "permitted_axioms": [],
       "axioms_observed": [],
       "sorry_count": 0,
       "returncode": 0,
-      "elapsed_ms": 466,
+      "elapsed_ms": 511,
       "stdout_summary": "Checked 16452 declarations with no errors",
-      "checked_at_utc": "2026-12-27T10:14:40Z",
-      "entry_digest_sha256": "44ab3d951bc40fdecb362ffcc08d9f704b2ca35a0f84bee677f87fa3d7c7b8f4"
+      "checked_at_utc": "2026-12-27T18:54:09Z",
+      "entry_digest_sha256": "78554ba391fd02152d1d7146c64ab5525caf82d6a79dd53ba22458dd72bbffc0"
     }
   ],
   "statement_fidelity_note": "nanoda_bin independently verifies proof-object type-checking soundness and strict zero-axiom closure (permitted_axioms=[], unpermitted_axiom_hard_error=true) over the lean4export v3.1.0 NDJSON declaration cones ONLY. It does NOT establish prose-to-statement fidelity, empirical validity, or cross-language AST equivalence (which are audited separately by check_xing_lean_rust_parity.py and statement review).",
-  "receipt_digest_sha256": "5fc8350626b36654e429aad77337e85c9865b159ca2f85bf1a3cd5dffdfeabbc"
+  "receipt_digest_sha256": "d1bd849086dde18ffb7444adb98498aa015c0e382d8412eecfc9e1f8423dfb35"
 }
