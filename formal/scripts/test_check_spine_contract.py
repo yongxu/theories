@@ -9,7 +9,6 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest import mock
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
@@ -28,9 +27,33 @@ class TestCheckSpineContract(unittest.TestCase):
 
     def test_real_contract_passes(self) -> None:
         errors = csc.check_repo(REPO_ROOT)
-        self.assertEqual(errors, [], f"expected zero errors on real contract, got: {errors}")
+        self.assertEqual(errors, [], f"expected zero errors on real spine contract, got: {errors}")
+        ext_errors = csc.check_extension_repo(REPO_ROOT)
+        self.assertEqual(
+            ext_errors, [], f"expected zero errors on real extension contract, got: {ext_errors}"
+        )
+        spine_pin, s_errs = csc.load_comparator_manifest(
+            REPO_ROOT, csc.SPINE_MANIFEST_REL, contract_rel=csc.CONTRACT_REL
+        )
+        self.assertEqual(s_errs, [])
+        self.assertIsNotNone(spine_pin)
+        self.assertEqual(len(spine_pin["declarations"]), 22)
+
+        ext_pin, e_errs = csc.load_comparator_manifest(
+            REPO_ROOT, csc.EXTENSION_MANIFEST_REL, contract_rel=csc.EXTENSION_CONTRACT_REL
+        )
+        self.assertEqual(e_errs, [])
+        self.assertIsNotNone(ext_pin)
+        self.assertEqual(len(ext_pin["declarations"]), 48)
+
         self.assertEqual(csc.main(["--root", str(REPO_ROOT), "--quiet"]), 0)
-        self.assertGreaterEqual(len(csc.PINNED_MANIFEST["declarations"]), 13)
+        out = io.StringIO()
+        err = io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            rc = csc.main(["--root", str(REPO_ROOT), "--require-extension"])
+        self.assertEqual(rc, 0, f"stderr={err.getvalue()!r}")
+        self.assertIn("22 pinned flagship spine bindings", out.getvalue())
+        self.assertIn("48 pinned extension bindings", out.getvalue())
 
     def test_injected_sorry_fails(self) -> None:
         tampered = self.real_text.replace(
@@ -191,6 +214,160 @@ class TestCheckSpineContract(unittest.TestCase):
             any("contract file SHA-256 drift" in e for e in errors),
             f"unpinned comment edit must still trigger file SHA-256 drift: {errors}",
         )
+        self.assertTrue(
+            any("audit_comparator_readiness.py --write-manifest" in e for e in errors),
+            f"drift diagnostic should mention --write-manifest remediation: {errors}",
+        )
+
+    def test_declaration_order_mismatch_fails(self) -> None:
+        pin, errs = csc.load_comparator_manifest(
+            REPO_ROOT, csc.SPINE_MANIFEST_REL, contract_rel=csc.CONTRACT_REL
+        )
+        self.assertEqual(errs, [])
+        self.assertIsNotNone(pin)
+        items = list(pin["declarations"].items())
+        items[0], items[1] = items[1], items[0]
+        swapped_pin = dict(pin)
+        swapped_pin["declarations"] = dict(items)
+        errors = csc.check_contract_text(
+            self.real_text, manifest=swapped_pin, spine_path=self.spine_path
+        )
+        self.assertTrue(
+            any("theorem declaration order does not match" in e for e in errors),
+            f"expected declaration order mismatch diagnostic, got: {errors}",
+        )
+
+    def test_load_comparator_manifest_fail_closed(self) -> None:
+        good_sha = "a" * 64
+        good_sig = "b" * 64
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            mrel = csc.SPINE_MANIFEST_REL
+            mpath = root / mrel
+            mpath.parent.mkdir(parents=True, exist_ok=True)
+
+            # Missing file
+            pin, errs = csc.load_comparator_manifest(root, mrel, contract_rel=csc.CONTRACT_REL)
+            self.assertIsNone(pin)
+            self.assertTrue(any("missing comparator manifest file" in e for e in errs))
+
+            bad_cases: list[tuple[str, str, str]] = [
+                ("invalid_json", "{broken", "invalid JSON manifest"),
+                (
+                    "duplicate_json_key",
+                    f'{{"contract_sha256": "{good_sha}", "contract_sha256": "{good_sha}", "theorems": []}}',
+                    "duplicate JSON key",
+                ),
+                ("root_array", "[]", "manifest root must be a JSON object"),
+                (
+                    "bad_contract_sha_len",
+                    json.dumps({"contract_sha256": "abc", "theorems": []}),
+                    "64-char lowercase hex",
+                ),
+                (
+                    "bad_contract_sha_upper",
+                    json.dumps({"contract_sha256": "A" * 64, "theorems": []}),
+                    "64-char lowercase hex",
+                ),
+                (
+                    "theorems_not_list",
+                    json.dumps({"contract_sha256": good_sha, "theorems": {}}),
+                    "'theorems' must be a JSON array",
+                ),
+                (
+                    "theorems_empty",
+                    json.dumps({"contract_sha256": good_sha, "theorems": []}),
+                    "non-empty JSON array",
+                ),
+                (
+                    "theorem_not_dict",
+                    json.dumps({"contract_sha256": good_sha, "theorems": ["bad"]}),
+                    "must be a JSON object",
+                ),
+                (
+                    "empty_challenge_decl",
+                    json.dumps({
+                        "contract_sha256": good_sha,
+                        "theorems": [{"challenge_decl": "", "target_decl": "T", "signature_sha256": good_sig}],
+                    }),
+                    "challenge_decl must be a non-empty string",
+                ),
+                (
+                    "duplicate_challenge_decl",
+                    json.dumps({
+                        "contract_sha256": good_sha,
+                        "theorems": [
+                            {"challenge_decl": "M.challenge_a", "target_decl": "T1", "signature_sha256": good_sig},
+                            {"challenge_decl": "M.challenge_a", "target_decl": "T2", "signature_sha256": good_sig},
+                        ],
+                    }),
+                    "duplicate challenge_decl",
+                ),
+                (
+                    "short_name_collision",
+                    json.dumps({
+                        "contract_sha256": good_sha,
+                        "theorems": [
+                            {"challenge_decl": "M1.challenge_a", "target_decl": "T1", "signature_sha256": good_sig},
+                            {"challenge_decl": "M2.challenge_a", "target_decl": "T2", "signature_sha256": good_sig},
+                        ],
+                    }),
+                    "duplicate challenge_decl 'challenge_a'",
+                ),
+                (
+                    "wrong_challenge_module_prefix",
+                    json.dumps({
+                        "challenge_module": "Dao.Test.SpineChallengeContract",
+                        "contract_sha256": good_sha,
+                        "theorems": [
+                            {"challenge_decl": "Other.Mod.challenge_a", "target_decl": "T1", "signature_sha256": good_sig},
+                        ],
+                    }),
+                    "does not start with challenge_module prefix",
+                ),
+                (
+                    "empty_target_decl",
+                    json.dumps({
+                        "contract_sha256": good_sha,
+                        "theorems": [{"challenge_decl": "M.challenge_a", "target_decl": "", "signature_sha256": good_sig}],
+                    }),
+                    "target_decl must be a non-empty string",
+                ),
+                (
+                    "bad_signature_sha",
+                    json.dumps({
+                        "contract_sha256": good_sha,
+                        "theorems": [{"challenge_decl": "M.challenge_a", "target_decl": "T1", "signature_sha256": "xyz"}],
+                    }),
+                    "signature_sha256 must be a 64-char lowercase hex",
+                ),
+            ]
+            for label, payload, expected_msg in bad_cases:
+                with self.subTest(case=label):
+                    mpath.write_text(payload, encoding="utf-8")
+                    got_pin, got_errs = csc.load_comparator_manifest(
+                        root, mrel, contract_rel=csc.CONTRACT_REL
+                    )
+                    self.assertIsNone(got_pin)
+                    self.assertTrue(
+                        any(expected_msg in e for e in got_errs),
+                        f"[{label}] expected {expected_msg!r} in {got_errs}",
+                    )
+
+            # check_repo fails closed when manifest is invalid
+            cpath = root / csc.CONTRACT_REL
+            cpath.parent.mkdir(parents=True, exist_ok=True)
+            cpath.write_text(self.real_text, encoding="utf-8")
+            mpath.write_text("{bad", encoding="utf-8")
+            repo_errs = csc.check_repo(root, check_spine=False)
+            self.assertTrue(any("invalid JSON manifest" in e for e in repo_errs))
+
+            # check_extension_repo fails closed when manifest is missing
+            ext_path = root / csc.EXTENSION_CONTRACT_REL
+            ext_path.parent.mkdir(parents=True, exist_ok=True)
+            ext_path.write_text(TestExtensionChallengeContract.SAMPLE_EXT_CONTRACT, encoding="utf-8")
+            ext_errs = csc.check_extension_repo(root, check_targets=False)
+            self.assertTrue(any("missing comparator manifest file" in e for e in ext_errs))
 
 
 class TestExtensionChallengeContract(unittest.TestCase):
@@ -266,13 +443,29 @@ class TestExtensionChallengeContract(unittest.TestCase):
             self.assertEqual(printed, manifest)
             self.assertEqual(len(printed["declarations"]), 2)
 
-            with mock.patch.object(csc, "EXTENSION_PINNED_MANIFEST", manifest):
-                out2 = io.StringIO()
-                err2 = io.StringIO()
-                with redirect_stdout(out2), redirect_stderr(err2):
-                    rc2 = csc.main(["--root", str(root), "--extension-only"])
-                self.assertEqual(rc2, 0, f"stderr={err2.getvalue()!r}")
-                self.assertIn(f"OK: {csc.EXTENSION_CONTRACT_REL}", out2.getvalue())
+            ext_manifest_json = {
+                "challenge_module": csc.EXTENSION_NAMESPACE,
+                "contract_sha256": manifest["file_sha256"],
+                "theorems": [
+                    {
+                        "challenge_decl": f"{csc.EXTENSION_NAMESPACE}.{name}",
+                        "target_decl": info["target"],
+                        "signature_sha256": info["signature_sha256"],
+                    }
+                    for name, info in manifest["declarations"].items()
+                ],
+            }
+            ext_manifest_path = root / csc.EXTENSION_MANIFEST_REL
+            ext_manifest_path.parent.mkdir(parents=True, exist_ok=True)
+            ext_manifest_path.write_text(json.dumps(ext_manifest_json, indent=2) + "\n", encoding="utf-8")
+
+            out2 = io.StringIO()
+            err2 = io.StringIO()
+            with redirect_stdout(out2), redirect_stderr(err2):
+                rc2 = csc.main(["--root", str(root), "--extension-only"])
+            self.assertEqual(rc2, 0, f"stderr={err2.getvalue()!r}")
+            self.assertIn(f"OK: {csc.EXTENSION_CONTRACT_REL}", out2.getvalue())
+            self.assertIn("2 pinned extension bindings", out2.getvalue())
 
     def test_extension_hygiene_rejections(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -455,6 +648,19 @@ class TestExtensionChallengeContract(unittest.TestCase):
             self.assertFalse(any("forbidden token" in e for e in errs_c))
             self.assertTrue(
                 any("extension contract file SHA-256 drift" in e for e in errs_c)
+            )
+
+            # Declaration order mismatch
+            items = list(manifest["declarations"].items())
+            items[0], items[1] = items[1], items[0]
+            swapped = dict(manifest)
+            swapped["declarations"] = dict(items)
+            errs_o = csc.check_extension_contract_text(
+                self.SAMPLE_EXT_CONTRACT, manifest=swapped, repo_root=root
+            )
+            self.assertTrue(
+                any("extension theorem declaration order does not match" in e for e in errs_o),
+                f"expected extension declaration order mismatch, got: {errs_o}",
             )
 
             # Unpinned extra declaration
