@@ -140,6 +140,7 @@ import Dao.Alignment.Quantitative.PremiseMismatchBoundary
 -- One-Way Mechanistic Bridges (`Mathlib` 3-axiom; import `Dao.Learning.*`)
 import Dao.Alignment.Bridges.Mechanistic
 import Dao.Alignment.Bridges.GenesisMechanismBridge
+import Dao.Alignment.Bridges.WorldCoupledGenesisBridge
 
 /-!
 # Alignment, Governance, Runtime & Mechanistic Bridges (`Dao.Alignment`, Rank 3)

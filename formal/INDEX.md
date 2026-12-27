@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `403`
-- Axiom tiers: `252` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `122` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `94` `spine`, `288` `extension`, `12` `quarantined`, `9` `tooling`
+- Total `.lean` files under `formal/Dao/`: `406`
+- Axiom tiers: `254` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `123` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `94` `spine`, `291` `extension`, `12` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `275` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `18`
@@ -371,8 +371,10 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Learning.Discrete.FiniteBudgetGenesis`](Dao/Learning/Discrete/FiniteBudgetGenesis.lean) | Finite-Budget Compositional Genesis Accounting | `associatorContrapositive`, `triageBeatsBlindIff`, `offConflictBlindspotZeroHit`, `strictFilterEvictsDepthTwoSteppingStone`, `finiteBudgetGenesisNormativeBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Learning.Discrete.FiniteCapacityDilution`](Dao/Learning/Discrete/FiniteCapacityDilution.lean) | Finite-Capacity Dilution and Multi-Bit Conflict-Buffer Scaling | `finiteCapacitySurvivalThresholdIff`, `finiteCapacityVsInfiniteBlindWitness`, `conflictBufferLogScalingIff`, `dumbUniformDilutionMatchesWeakBias`, `finiteCapacityNormativeBoundary` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Learning.Discrete.OpenCompositionalGenesis`](Dao/Learning/Discrete/OpenCompositionalGenesis.lean) | Open Compositional Distinction Genesis Accounting | `openCompositionOriginDichotomy`, `dumbBlindCollisionMatchesAnyProposer`, `openCompositionalGenesisConcreteWitness` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Learning.Discrete.RelationalGenesis`](Dao/Learning/Discrete/RelationalGenesis.lean) | Discrete Residual, Attention and Slot Models | `pureChainDrainsVsResidualBusPreserves`, `boundedSlotsForceCollision` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Learning.Discrete.SlackPersistencePhase`](Dao/Learning/Discrete/SlackPersistencePhase.lean) | Phase Boundaries for Slack Persistence and Stepping-Stone Survival | `compartmentIsolationPreservesSteppingStone`, `mixingArbitrageEvictsSteppingStone`, `twoCompPhaseBoundaryIff`, `shockPeriodVsEvictionPhaseBoundary`, `passiveBetHedgingMatchesActiveForesight`, `persistenceDynamicsCannotEntailPreference` | 0-ax strict `#[]` | — | extension | — |
 
 ### R2 Domains · Neural
 
@@ -414,6 +416,7 @@ that the header does not name one yet.
 |---|---|---|---|---|---|---|
 | [`Dao.Alignment.Bridges.GenesisMechanismBridge`](Dao/Alignment/Bridges/GenesisMechanismBridge.lean) | Bridge Between Endogenous Genesis Mechanisms and Alignment Boundaries | `originAmplificationComplementarity`, `internalGenesisDoesNotReplaceExternalDissentPort`, `genesisMechanismBridgeConcreteWitness` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | Projected reports and a catalogue of mechanistic examples | `entangledSurgeryContinuousPareto` | Mathlib 3-ax | — | spine | `nanoda-v3` |
+| [`Dao.Alignment.Bridges.WorldCoupledGenesisBridge`](Dao/Alignment/Bridges/WorldCoupledGenesisBridge.lean) | World-Coupled Genesis Dynamics and Partition-Free Permutation-Equivariant Blanket Flow | `worldCoupledGenesisTwoWaySeparation`, `worldCoupledImpulseAmplificationWitness`, `fullPermEquivFlowCommutes`, `diagonalStaysLockedExpander`, `arbitraryBalancedBipartitionCondenses`, `bipartitionTracesToInitialOrdering`, `worldCoupledGenesisParamIndep` | Mathlib 3-ax | — | extension | — |
 
 ### R3 Systemic · Evidence
 
