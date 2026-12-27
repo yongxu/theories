@@ -1913,6 +1913,14 @@ class TestS5GovernanceChecks(unittest.TestCase):
             _, ib_errs = CV._parse_red_lines_md(bad_indented_basis)
             self.assertTrue(any("RL-01 expected exactly 1 parseable" in e and "2 basis-like" in e for e in ib_errs), ib_errs)
 
+            bad_alt_bullet_basis = (
+                "### `RL-01` · Test\n"
+                "- **basis:** `[DE-01]`\n"
+                "* **basis:** `[DE-99]`\n"
+            )
+            _, ab_errs = CV._parse_red_lines_md(bad_alt_bullet_basis)
+            self.assertTrue(any("RL-01 expected exactly 1 parseable" in e and "2 basis-like" in e for e in ab_errs), ab_errs)
+
             # 7-column quick-index row, duplicate row, and orphan row must all fail
             bad_qi_7col = (
                 "## 快速扫描索引\n"

@@ -2411,11 +2411,23 @@ def check_dead_ends_atlas_parity(dedata: dict[str, Any], adata: dict[str, Any]) 
                 errs.append(
                     f"atlas.json {de_id}.{fld} drifted from dead_ends.json (rebuild atlas.json)"
                 )
-        # Also verify source-supplied history_path/related_paths if declared in dead_ends.json.
-        for opt_fld in ("history_path", "related_paths"):
-            if opt_fld in d_it and not _json_values_strictly_equal(d_it[opt_fld], a_it.get(opt_fld)):
+        # Also verify source-supplied history_path/related_paths if declared in dead_ends.json
+        # (matching build_atlas.py trailing-slash normalization).
+        if "history_path" in d_it:
+            d_hp = d_it["history_path"].strip().rstrip("/") if isinstance(d_it["history_path"], str) else d_it["history_path"]
+            if not _json_values_strictly_equal(d_hp, a_it.get("history_path")):
                 errs.append(
-                    f"atlas.json {de_id}.{opt_fld} drifted from dead_ends.json (rebuild atlas.json)"
+                    f"atlas.json {de_id}.history_path drifted from dead_ends.json (rebuild atlas.json)"
+                )
+        if "related_paths" in d_it:
+            d_rp = (
+                [p.strip().rstrip("/") if isinstance(p, str) else p for p in d_it["related_paths"]]
+                if isinstance(d_it["related_paths"], list)
+                else d_it["related_paths"]
+            )
+            if not _json_values_strictly_equal(d_rp, a_it.get("related_paths")):
+                errs.append(
+                    f"atlas.json {de_id}.related_paths drifted from dead_ends.json (rebuild atlas.json)"
                 )
     de_summary = dedata.get("summary")
     a_sources = adata.get("source_summaries")
@@ -2689,7 +2701,9 @@ def _parse_red_lines_md(rl_text: str) -> tuple[dict[str, set[str]], list[str]]:
         next_h2 = re.search(r"^##\s+", section, re.MULTILINE)
         if next_h2:
             section = section[: next_h2.start()]
-        basis_like_lines = list(re.finditer(r"^\s*(?:-\s*)?\*\*basis:\*\*.*$", section, re.MULTILINE))
+        basis_like_lines = list(
+            re.finditer(r"^\s*(?:[-*+]\s+)?\*\*basis:\*\*.*$", section, re.MULTILINE)
+        )
         basis_matches = list(re.finditer(r"^-\s+\*\*basis:\*\*\s+`\[([^\]]+)\]`\s*$", section, re.MULTILINE))
         if len(basis_like_lines) != 1 or len(basis_matches) != 1:
             errs.append(
