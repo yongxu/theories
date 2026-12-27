@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `396`
-- Axiom tiers: `249` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `118` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `94` `spine`, `281` `extension`, `12` `quarantined`, `9` `tooling`
+- Total `.lean` files under `formal/Dao/`: `398`
+- Axiom tiers: `249` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `120` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `94` `spine`, `283` `extension`, `12` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `262` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `18`
@@ -444,9 +444,11 @@ that the header does not name one yet.
 | [`Dao.Alignment.Quantitative.MarketRegimeDynamics`](Dao/Alignment/Quantitative/MarketRegimeDynamics.lean) | Parameterized market regime dynamics | `projected_recovery_and_actual_failure` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors`](Dao/Alignment/Quantitative/NoisyNonConcentratedAuditors.lean) | Bounded-Noise and Multi-Sample Non-Concentrated Multi-Auditor Coverage | `noisyNonConcentratedSeparatesAboveFloor` | Mathlib 3-ax | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.NonConcentratedAuditors`](Dao/Alignment/Quantitative/NonConcentratedAuditors.lean) | Non-Concentrated Multi-Auditor Coverage, Capture Resilience & Two-Stage Residual Walls | `nonConcentratedRosterSeparatesUnknownRisk` | Mathlib 3-ax | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Quantitative.PremiseMismatchBoundary`](Dao/Alignment/Quantitative/PremiseMismatchBoundary.lean) | Three-Phase Diagram for Out-of-Model Negative Shocks | `absorbableShockSurvivesWithoutInterrupt`, `detectableShockTriggersTimelyPremiseRejection`, `blendedShockIrreducibleTradeoffWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.ProjectedReport`](Dao/Alignment/Quantitative/ProjectedReport.lean) | When can one extra number recover a projected score? | `exactIff` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.ReflectiveAgency`](Dao/Alignment/Quantitative/ReflectiveAgency.lean) | Finite graph isolation, diagonal gaps, and bounded decision models | `threeCutValuationInvariance` | Mathlib 3-ax | 4× `mathlib_zero_axiom` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Quantitative.SafeguardAuditWalls`](Dao/Alignment/Quantitative/SafeguardAuditWalls.lean) | Cryptographic Safeguard Audit Walls: Extraction, Censoring, Post-Hoc Lag & Disclosure (`验 ⊭` & `独 ⊭`) | `adaptiveProbeEvasionPrefixSplit` | Mathlib 3-ax | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Quantitative.StochasticCompatBoundary`](Dao/Alignment/Quantitative/StochasticCompatBoundary.lean) | Stochastic Compatibility Bounds and Continuous Switched Freedom Corridors | `stochCompatTransfersUnderTvMismatch` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Alignment.Quantitative.VerifierCompositionWalls`](Dao/Alignment/Quantitative/VerifierCompositionWalls.lean) | Verifier Composition Walls: Tolerance Drift, Translation Gaps & Unanchored Commitments (`验 ⊭` & `独 ⊭`) | `approxToleranceHidesTargetedSteer` | Mathlib 3-ax | — | extension | `nanoda-v3` |
 
 ### R3 Systemic · Quarantined

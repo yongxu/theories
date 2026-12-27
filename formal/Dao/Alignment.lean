@@ -133,6 +133,8 @@ import Dao.Alignment.Quantitative.SafeguardAuditWalls
 import Dao.Alignment.Quantitative.VerifierCompositionWalls
 import Dao.Alignment.Quantitative.LinkedCommitmentWalls
 import Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors
+import Dao.Alignment.Quantitative.StochasticCompatBoundary
+import Dao.Alignment.Quantitative.PremiseMismatchBoundary
 
 -- One-Way Mechanistic Bridges (`Mathlib` 3-axiom; import `Dao.Learning.*`)
 import Dao.Alignment.Bridges.Mechanistic
