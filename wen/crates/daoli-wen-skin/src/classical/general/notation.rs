@@ -154,6 +154,37 @@ pub struct RewriteItem {
     pub ctx: Option<GenTerm>,
 }
 
+/// One constructor arm inside a tactic `归 x { | Ctor (fs...) => ... }` step.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GenTacticArm {
+    pub ctor: String,
+    pub binders: Vec<String>,
+    pub body: Vec<GenTacticStep>,
+}
+
+/// One deterministic step inside a sequential zero-TCB `由证 { ... }` tactic block.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum GenTacticStep {
+    Intros(Vec<String>),
+    Assumption,
+    Rfl,
+    Exact(GenTerm),
+    Simp {
+        lemmas: Vec<RewriteItem>,
+        unfold: bool,
+    },
+    Omega {
+        hints: Option<Vec<GenTerm>>,
+    },
+    SplitCtor {
+        subgoals: Vec<Vec<GenTacticStep>>,
+    },
+    Induction {
+        target: String,
+        arms: Vec<GenTacticArm>,
+    },
+}
+
 /// Justification for a step in an equational proof chain (`步证`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum EqJustification {
@@ -279,6 +310,9 @@ pub enum GenTerm {
     Omega {
         hints: Option<Vec<GenTerm>>,
     },
+    /// `由证 { s1; s2; ... }` / `by { s1; s2; ... }`:
+    /// sequential zero-TCB tactic block elaborated before `.wenz` serialization.
+    By(Vec<GenTacticStep>),
     /// `换 <eq> [于 <pred>] 得 <body>` or `逆换 <eq> [于 <pred>] 得 <body>`: predicate transport / rewrite.
     Rewrite {
         eq: Box<GenTerm>,
@@ -905,6 +939,7 @@ impl<'a> SlotAudit<'a> {
                 }
                 Ok(())
             }
+            GenTerm::By(steps) => self.check_tactic_steps(steps),
             GenTerm::Type(l) | GenTerm::Sort(l) => self.check_level(l),
             GenTerm::Slot(s) => {
                 if !self.declared.contains(s) {
@@ -1132,6 +1167,7 @@ fn collect_slot_enclosing(
                 }
             }
         }
+        GenTerm::By(steps) => collect_slot_enclosing_steps(steps, binders, ty_owners, active, out),
         GenTerm::Type(l) | GenTerm::Sort(l) => collect_level_enclosing(l, binders, ty_owners, active, out),
         GenTerm::Slot(s) => {
             if !binders.contains(s) {
@@ -1301,6 +1337,7 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
                 }
             }
         }
+        GenTerm::By(steps) => collect_slots_steps(steps, out),
         GenTerm::Type(l) | GenTerm::Sort(l) => collect_level_slots(l, out),
         GenTerm::Slot(s) => {
             out.insert(s.clone());
@@ -1446,6 +1483,7 @@ pub(super) fn each_part(t: &GenTerm, see: &mut dyn FnMut(&GenTerm)) {
                 }
             }
         }
+        GenTerm::By(steps) => each_part_steps(steps, see),
         GenTerm::Type(l) | GenTerm::Sort(l) => each_part_of_level(l, see),
         GenTerm::Inst { levels, .. } => levels.iter().for_each(|l| each_part_of_level(l, see)),
         GenTerm::Arrow { doms, cod } => {
@@ -1572,6 +1610,7 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
                 }
             }
         }
+        GenTerm::By(steps) => free_idents_steps(steps, bound, out),
         GenTerm::InBlank { said, .. } | GenTerm::Blank { said, .. } | GenTerm::Phrase { body: said, .. } | GenTerm::Bracketed(said) => {
             free_idents(said, bound, out);
         }
@@ -1970,6 +2009,7 @@ fn rename_rec(
                 .as_ref()
                 .map(|hs| hs.iter().map(|h| rename_rec(h, renames, blocked, avoid)).collect()),
         },
+        GenTerm::By(steps) => GenTerm::By(rename_steps(steps, renames, blocked, avoid)),
         GenTerm::Type(l) => GenTerm::Type(rename_level_rec(l, renames, blocked, avoid)),
         GenTerm::Sort(l) => GenTerm::Sort(rename_level_rec(l, renames, blocked, avoid)),
         GenTerm::Ident(s) => {
@@ -2233,6 +2273,7 @@ fn subst_slots(t: &GenTerm, ctx: &SubstCtx<'_>, state: &mut SubstState) -> GenTe
                 .as_ref()
                 .map(|hs| hs.iter().map(|h| subst_slots(h, ctx, state)).collect()),
         },
+        GenTerm::By(steps) => GenTerm::By(subst_slots_steps(steps, ctx, state)),
         GenTerm::Type(l) => GenTerm::Type(subst_slots_level(l, ctx, state)),
         GenTerm::Sort(l) => GenTerm::Sort(subst_slots_level(l, ctx, state)),
         GenTerm::Ident(s) => match state.own.iter().rev().find(|e| !e.hidden_here && !e.is_user_slot && e.said == *s) {
@@ -2611,6 +2652,10 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
             }
             None => String::from("算证"),
         },
+        GenTerm::By(steps) => {
+            let ps: Vec<String> = steps.iter().map(fmt_tactic_step).collect();
+            format!("由证 {{ {} }}", ps.join("; "))
+        }
         GenTerm::Rewrite { eq, reverse, ctx, body } => {
             let kw = if *reverse { "逆换" } else { "换" };
             match ctx {
@@ -2653,5 +2698,393 @@ fn fmt_gen_binder(b: &GenBinder) -> String {
         format!("{{{} : {}}}", nm, fmt_gen_term(&b.ty))
     } else {
         format!("({} : {})", nm, fmt_gen_term(&b.ty))
+    }
+}
+
+impl SlotAudit<'_> {
+    fn check_tactic_steps(&mut self, steps: &[GenTacticStep]) -> Result<(), NotationError> {
+        for s in steps {
+            match s {
+                GenTacticStep::Intros(_) | GenTacticStep::Assumption | GenTacticStep::Rfl => {}
+                GenTacticStep::Exact(e) => self.check(e)?,
+                GenTacticStep::Simp { lemmas, .. } => {
+                    for it in lemmas {
+                        self.check(&it.eq)?;
+                        if let Some(c) = &it.ctx {
+                            self.check(c)?;
+                        }
+                    }
+                }
+                GenTacticStep::Omega { hints } => {
+                    if let Some(hs) = hints {
+                        for h in hs {
+                            self.check(h)?;
+                        }
+                    }
+                }
+                GenTacticStep::SplitCtor { subgoals } => {
+                    for sub in subgoals {
+                        self.check_tactic_steps(sub)?;
+                    }
+                }
+                GenTacticStep::Induction { arms, .. } => {
+                    for arm in arms {
+                        self.check_tactic_steps(&arm.body)?;
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+}
+
+fn collect_slot_enclosing_steps(
+    steps: &[GenTacticStep],
+    binders: &BTreeSet<String>,
+    ty_owners: &BTreeMap<String, String>,
+    active: &mut Vec<String>,
+    out: &mut BTreeMap<String, BTreeSet<String>>,
+) {
+    for s in steps {
+        match s {
+            GenTacticStep::Intros(_) | GenTacticStep::Assumption | GenTacticStep::Rfl => {}
+            GenTacticStep::Exact(e) => collect_slot_enclosing(e, binders, ty_owners, active, out),
+            GenTacticStep::Simp { lemmas, .. } => {
+                for it in lemmas {
+                    collect_slot_enclosing(&it.eq, binders, ty_owners, active, out);
+                    if let Some(c) = &it.ctx {
+                        collect_slot_enclosing(c, binders, ty_owners, active, out);
+                    }
+                }
+            }
+            GenTacticStep::Omega { hints } => {
+                if let Some(hs) = hints {
+                    for h in hs {
+                        collect_slot_enclosing(h, binders, ty_owners, active, out);
+                    }
+                }
+            }
+            GenTacticStep::SplitCtor { subgoals } => {
+                for sub in subgoals {
+                    collect_slot_enclosing_steps(sub, binders, ty_owners, active, out);
+                }
+            }
+            GenTacticStep::Induction { arms, .. } => {
+                for arm in arms {
+                    collect_slot_enclosing_steps(&arm.body, binders, ty_owners, active, out);
+                }
+            }
+        }
+    }
+}
+
+fn collect_slots_steps(steps: &[GenTacticStep], out: &mut BTreeSet<String>) {
+    for s in steps {
+        match s {
+            GenTacticStep::Intros(_) | GenTacticStep::Assumption | GenTacticStep::Rfl => {}
+            GenTacticStep::Exact(e) => collect_slots(e, out),
+            GenTacticStep::Simp { lemmas, .. } => {
+                for it in lemmas {
+                    collect_slots(&it.eq, out);
+                    if let Some(c) = &it.ctx {
+                        collect_slots(c, out);
+                    }
+                }
+            }
+            GenTacticStep::Omega { hints } => {
+                if let Some(hs) = hints {
+                    for h in hs {
+                        collect_slots(h, out);
+                    }
+                }
+            }
+            GenTacticStep::SplitCtor { subgoals } => {
+                for sub in subgoals {
+                    collect_slots_steps(sub, out);
+                }
+            }
+            GenTacticStep::Induction { arms, .. } => {
+                for arm in arms {
+                    collect_slots_steps(&arm.body, out);
+                }
+            }
+        }
+    }
+}
+
+fn each_part_steps(steps: &[GenTacticStep], see: &mut dyn FnMut(&GenTerm)) {
+    for s in steps {
+        match s {
+            GenTacticStep::Intros(_) | GenTacticStep::Assumption | GenTacticStep::Rfl => {}
+            GenTacticStep::Exact(e) => each_part(e, see),
+            GenTacticStep::Simp { lemmas, .. } => {
+                for it in lemmas {
+                    each_part(&it.eq, see);
+                    if let Some(c) = &it.ctx {
+                        each_part(c, see);
+                    }
+                }
+            }
+            GenTacticStep::Omega { hints } => {
+                if let Some(hs) = hints {
+                    for h in hs {
+                        each_part(h, see);
+                    }
+                }
+            }
+            GenTacticStep::SplitCtor { subgoals } => {
+                for sub in subgoals {
+                    each_part_steps(sub, see);
+                }
+            }
+            GenTacticStep::Induction { arms, .. } => {
+                for arm in arms {
+                    each_part_steps(&arm.body, see);
+                }
+            }
+        }
+    }
+}
+
+fn free_idents_steps(steps: &[GenTacticStep], bound: &BTreeSet<String>, out: &mut Around) {
+    let mut inner = bound.clone();
+    for s in steps {
+        match s {
+            GenTacticStep::Intros(names) => {
+                for n in names {
+                    inner.insert(n.clone());
+                }
+            }
+            GenTacticStep::Assumption | GenTacticStep::Rfl => {}
+            GenTacticStep::Exact(e) => free_idents(e, &inner, out),
+            GenTacticStep::Simp { lemmas, .. } => {
+                for it in lemmas {
+                    free_idents(&it.eq, &inner, out);
+                    if let Some(c) = &it.ctx {
+                        free_idents(c, &inner, out);
+                    }
+                }
+            }
+            GenTacticStep::Omega { hints } => {
+                if let Some(hs) = hints {
+                    for h in hs {
+                        free_idents(h, &inner, out);
+                    }
+                }
+            }
+            GenTacticStep::SplitCtor { subgoals } => {
+                for sub in subgoals {
+                    free_idents_steps(sub, &inner, out);
+                }
+            }
+            GenTacticStep::Induction { target, arms } => {
+                if !inner.contains(target) {
+                    out.names.insert(target.clone());
+                }
+                for arm in arms {
+                    let mut arm_bound = inner.clone();
+                    for b in &arm.binders {
+                        arm_bound.insert(b.clone());
+                    }
+                    free_idents_steps(&arm.body, &arm_bound, out);
+                }
+            }
+        }
+    }
+}
+
+fn rename_steps(
+    steps: &[GenTacticStep],
+    renames: &BTreeMap<String, String>,
+    blocked: &mut BTreeSet<String>,
+    avoid: &BTreeSet<String>,
+) -> Vec<GenTacticStep> {
+    let mut newly_blocked = Vec::new();
+    let mut out = Vec::with_capacity(steps.len());
+    for s in steps {
+        let mapped = match s {
+            GenTacticStep::Intros(names) => {
+                for n in names {
+                    if blocked.insert(n.clone()) {
+                        newly_blocked.push(n.clone());
+                    }
+                }
+                GenTacticStep::Intros(names.clone())
+            }
+            GenTacticStep::Assumption => GenTacticStep::Assumption,
+            GenTacticStep::Rfl => GenTacticStep::Rfl,
+            GenTacticStep::Exact(e) => GenTacticStep::Exact(rename_rec(e, renames, blocked, avoid)),
+            GenTacticStep::Simp { lemmas, unfold } => GenTacticStep::Simp {
+                lemmas: lemmas
+                    .iter()
+                    .map(|it| RewriteItem {
+                        eq: rename_rec(&it.eq, renames, blocked, avoid),
+                        reverse: it.reverse,
+                        ctx: it.ctx.as_ref().map(|c| rename_rec(c, renames, blocked, avoid)),
+                    })
+                    .collect(),
+                unfold: *unfold,
+            },
+            GenTacticStep::Omega { hints } => GenTacticStep::Omega {
+                hints: hints
+                    .as_ref()
+                    .map(|hs| hs.iter().map(|h| rename_rec(h, renames, blocked, avoid)).collect()),
+            },
+            GenTacticStep::SplitCtor { subgoals } => GenTacticStep::SplitCtor {
+                subgoals: subgoals
+                    .iter()
+                    .map(|sub| rename_steps(sub, renames, blocked, avoid))
+                    .collect(),
+            },
+            GenTacticStep::Induction { target, arms } => {
+                let new_target = if !blocked.contains(target) {
+                    renames.get(target).cloned().unwrap_or_else(|| target.clone())
+                } else {
+                    target.clone()
+                };
+                let new_arms = arms
+                    .iter()
+                    .map(|arm| {
+                        let mut arm_new = Vec::new();
+                        for b in &arm.binders {
+                            if blocked.insert(b.clone()) {
+                                arm_new.push(b.clone());
+                            }
+                        }
+                        let body = rename_steps(&arm.body, renames, blocked, avoid);
+                        for b in arm_new {
+                            blocked.remove(&b);
+                        }
+                        GenTacticArm {
+                            ctor: arm.ctor.clone(),
+                            binders: arm.binders.clone(),
+                            body,
+                        }
+                    })
+                    .collect();
+                GenTacticStep::Induction { target: new_target, arms: new_arms }
+            }
+        };
+        out.push(mapped);
+    }
+    for n in newly_blocked {
+        blocked.remove(&n);
+    }
+    out
+}
+
+fn subst_slots_steps(
+    steps: &[GenTacticStep],
+    ctx: &SubstCtx<'_>,
+    state: &mut SubstState,
+) -> Vec<GenTacticStep> {
+    let saved = state.own.len();
+    let mut out = Vec::with_capacity(steps.len());
+    for s in steps {
+        let mapped = match s {
+            GenTacticStep::Intros(names) => {
+                let mut new_names = Vec::with_capacity(names.len());
+                for n in names {
+                    let chosen = bind_own_name(n, state, &ctx.avoid);
+                    new_names.push(chosen);
+                }
+                GenTacticStep::Intros(new_names)
+            }
+            GenTacticStep::Assumption => GenTacticStep::Assumption,
+            GenTacticStep::Rfl => GenTacticStep::Rfl,
+            GenTacticStep::Exact(e) => GenTacticStep::Exact(subst_slots(e, ctx, state)),
+            GenTacticStep::Simp { lemmas, unfold } => GenTacticStep::Simp {
+                lemmas: lemmas
+                    .iter()
+                    .map(|it| RewriteItem {
+                        eq: subst_slots(&it.eq, ctx, state),
+                        reverse: it.reverse,
+                        ctx: it.ctx.as_ref().map(|c| subst_slots(c, ctx, state)),
+                    })
+                    .collect(),
+                unfold: *unfold,
+            },
+            GenTacticStep::Omega { hints } => GenTacticStep::Omega {
+                hints: hints
+                    .as_ref()
+                    .map(|hs| hs.iter().map(|h| subst_slots(h, ctx, state)).collect()),
+            },
+            GenTacticStep::SplitCtor { subgoals } => GenTacticStep::SplitCtor {
+                subgoals: subgoals.iter().map(|sub| subst_slots_steps(sub, ctx, state)).collect(),
+            },
+            GenTacticStep::Induction { target, arms } => {
+                let new_target = match state
+                    .own
+                    .iter()
+                    .rev()
+                    .find(|e| !e.hidden_here && !e.is_user_slot && e.said == *target)
+                {
+                    Some(e) => e.now.clone(),
+                    None => target.clone(),
+                };
+                let new_arms = arms
+                    .iter()
+                    .map(|arm| {
+                        let arm_saved = state.own.len();
+                        let binders = arm
+                            .binders
+                            .iter()
+                            .map(|b| bind_own_name(b, state, &ctx.avoid))
+                            .collect();
+                        let body = subst_slots_steps(&arm.body, ctx, state);
+                        state.own.truncate(arm_saved);
+                        GenTacticArm { ctor: arm.ctor.clone(), binders, body }
+                    })
+                    .collect();
+                GenTacticStep::Induction { target: new_target, arms: new_arms }
+            }
+        };
+        out.push(mapped);
+    }
+    state.own.truncate(saved);
+    out
+}
+
+fn fmt_tactic_step(step: &GenTacticStep) -> String {
+    match step {
+        GenTacticStep::Intros(names) => format!("入 {}", names.join(", ")),
+        GenTacticStep::Assumption => String::from("假"),
+        GenTacticStep::Rfl => String::from("反"),
+        GenTacticStep::Exact(e) => format!("即 {}", fmt_gen_term(e)),
+        GenTacticStep::Simp { lemmas, unfold } => {
+            let ps: Vec<String> = lemmas.iter().map(fmt_rewrite_item).collect();
+            if *unfold {
+                format!("简证 [{}] 展", ps.join(", "))
+            } else {
+                format!("简证 [{}]", ps.join(", "))
+            }
+        }
+        GenTacticStep::Omega { hints } => match hints {
+            Some(hs) => {
+                let ps: Vec<String> = hs.iter().map(fmt_gen_term).collect();
+                format!("算证 [{}]", ps.join(", "))
+            }
+            None => String::from("算证"),
+        },
+        GenTacticStep::SplitCtor { subgoals } => {
+            let ps: Vec<String> = subgoals
+                .iter()
+                .map(|sub| {
+                    let inner: Vec<String> = sub.iter().map(fmt_tactic_step).collect();
+                    format!("{{ {} }}", inner.join("; "))
+                })
+                .collect();
+            format!("成 {{ {} }}", ps.join("; "))
+        }
+        GenTacticStep::Induction { target, arms } => {
+            let ps: Vec<String> = arms
+                .iter()
+                .map(|a| {
+                    let inner: Vec<String> = a.body.iter().map(fmt_tactic_step).collect();
+                    format!("| {} ({}) => {}", a.ctor, a.binders.join(" "), inner.join("; "))
+                })
+                .collect();
+            format!("归 {} {{ {} }}", target, ps.join(" "))
+        }
     }
 }

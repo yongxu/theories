@@ -3,6 +3,7 @@
 //! checking, and elaboration bridge unit tests.
 
 use super::*;
+use crate::classical::general::notation::GenTacticStep;
 
 /// A `改` that no `设` stands behind.
 pub(super) fn not_stated(what: &[(String, GenTerm)], pos: usize) -> GeneralError {
@@ -366,9 +367,47 @@ impl TemplateUsage<'_, '_> {
                     }
                 }
             }
+            GenTerm::By(steps) => {
+                result = self.project_tactic_steps(result, steps, d)?;
+            }
             GenTerm::Prop | GenTerm::Type(_) | GenTerm::Sort(_) | GenTerm::InferType(_)
             | GenTerm::InferCtx(_) | GenTerm::InBlank { .. } | GenTerm::Hole | GenTerm::Omitted | GenTerm::Refl
             | GenTerm::Rfl | GenTerm::Phrase { .. } | GenTerm::Bracketed(_) | GenTerm::Blank { .. } | GenTerm::Change { .. } => {}
+        }
+        Ok(result)
+    }
+
+    fn project_tactic_steps(&mut self, mut result: T, steps: &[GenTacticStep], d: u32) -> Result<T, String> {
+        for s in steps {
+            match s {
+                GenTacticStep::Intros(_) | GenTacticStep::Assumption | GenTacticStep::Rfl => {}
+                GenTacticStep::Exact(e) => result = app(result, self.project(e, d)?),
+                GenTacticStep::Simp { lemmas, .. } => {
+                    for it in lemmas {
+                        result = app(result, self.project(&it.eq, d)?);
+                        if let Some(c) = &it.ctx {
+                            result = app(result, self.project(c, d)?);
+                        }
+                    }
+                }
+                GenTacticStep::Omega { hints } => {
+                    if let Some(hs) = hints {
+                        for h in hs {
+                            result = app(result, self.project(h, d)?);
+                        }
+                    }
+                }
+                GenTacticStep::SplitCtor { subgoals } => {
+                    for sub in subgoals {
+                        result = self.project_tactic_steps(result, sub, d)?;
+                    }
+                }
+                GenTacticStep::Induction { arms, .. } => {
+                    for arm in arms {
+                        result = self.project_tactic_steps(result, &arm.body, d)?;
+                    }
+                }
+            }
         }
         Ok(result)
     }
