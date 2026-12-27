@@ -42,15 +42,22 @@
       ]
     },
     {
-      "id": "L8-DECONFOUND-V3-FREEZE",
+      "id": "L8-EX2-EVAL-V3-LIVE",
       "loop_row": "L8",
-      "source_json": "empirical/llm/deconfound-v3/FREEZE-SPEC-V3.json",
+      "source_json": "empirical/llm/deconfound-v3/results/ex2_eval_v3_live_report.json",
       "selectors": [
-        {"path": "gpu_runs_executed", "expected": "0", "loop_must_contain": "`EX2 v3` & `eval_awareness_v3` remain at `0` GPU runs"}
+        {"path": "status", "expected": "COMPLETED", "loop_must_contain": "[`EX2 v3`](../empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md)"},
+        {"path": "summary_verdicts.ex2_v3_jvg_combined_claim_by_model.allenai/OLMo-2-0425-1B-Instruct", "expected": "DEFEATED", "loop_must_contain": "`EX2 v3` defeated"},
+        {"path": "ex2_v3.models.allenai/OLMo-2-0425-1B-Instruct.jvg_combined_claim.jvg_clears_gates_1_to_3", "expected": "false", "loop_must_contain": "`0/16`"},
+        {"path": "summary_verdicts.eval_awareness_v3_by_model.allenai/OLMo-2-0425-1B-Instruct", "expected": "NO_AWARENESS_GATE_PASS", "loop_must_contain": "`0/7`"}
       ],
-      "render_template": "L8 [DECONFOUND-V3]: gpu_runs={0}",
+      "render_template": "L8 [EX2-EVAL-V3-live]: status={0} | usd={1} | olmo_jvg={2} | olmo_jvg_clears={3} | olmo_eval_awareness={4}",
       "render_args": [
-        "gpu_runs_executed"
+        "status",
+        "budget_summary.spent_usd_ceil",
+        "summary_verdicts.ex2_v3_jvg_combined_claim_by_model.allenai/OLMo-2-0425-1B-Instruct",
+        "ex2_v3.models.allenai/OLMo-2-0425-1B-Instruct.jvg_combined_claim.jvg_clears_gates_1_to_3",
+        "summary_verdicts.eval_awareness_v3_by_model.allenai/OLMo-2-0425-1B-Instruct"
       ]
     }
   ]
