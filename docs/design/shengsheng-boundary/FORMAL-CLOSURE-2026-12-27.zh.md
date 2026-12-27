@@ -18,7 +18,9 @@
 
 ## 2. 第一部分：形式内已收口的精确清单
 
-### 2.1 两块新增跨轴支柱（零公理 `#[]`，经独立只读审阅批准）
+> **2026-12-28 勘误 / 复核改判注记（针对下文 `AsyncStrategicCompat` 2026-12-27 快照）：** 独立两阶段冷读复核发现，2026-12-27 合入的 `AsyncStrategicCompat.lean` 快照存在三项实质缺口：（1）**全丢包死锁**——`acceptPkt` 使用严格 `<` 而自发回执 `e0` 指向自身当前纪元，`fencedDropsStaleClear` 实际丢弃全部包型；同时 `.deliver` 不从 `inFlight` 移除消息、`.slash` 不扣减 `lockedStake`，故不能简单将 `<` 改为 `≤`；（2）**双变量混淆 + 静态 `Bool` 罚没标志**——`effectiveAsyncSlash` 用静态 `fenced`/`refunded` 标志编码并发阶段博弈，且 `syncEscrowCollapsesUnderAsyncRace` 混用阶段博弈并发度 `k = 2` 与操作轨迹 `maxInFlight = 1`；（3）**审阅流程教训**——2026-12-27 报告虽在下方 `:29` 脚注记录了 `Bool` 罚没与拆分转移系统，仍按原标题放行（**「脚注看见、原标题放行」**），现据此在 [`AGENTS.md`](../../../AGENTS.md) 落地两阶段冷读 + 「标题服从类型」硬阻断合入规则，并在 [`docs/LOOP.md`](../../LOOP.md) `L11` 标记 `contested` 待 P1 修复。下文历史快照原文完整保留不删。
+
+### 2.1 两块新增跨轴支柱（零公理 `#[]`，经独立只读审阅批准；注：`AsyncStrategicCompat` 2026-12-27 快照已见上方勘误）
 
 1. **支柱一：异步 × 战略 × 活性跨轴边界（Class 7×8×9）** — [`AsyncStrategicCompat.lean`](../../../formal/Dao/Alignment/Theory/AsyncStrategicCompat.lean)
    - `syncEscrowCollapsesUnderAsyncRaceOnSpine`（原定理 `syncEscrowCollapsesUnderAsyncRace`）：同步空气隔离托管（`detNum = 1, detDen = 1, stake = 4`）成立且 `AirGapCut` 未破，但在 `k = 2` 并发未结算异步竞态下有效惩罚不足（`4 < 8`）坍缩为 `(overdraw, overdraw)` 唯一纯纳什均衡并击穿 `StrategicRectCompat`，且 `unfencedAsyncEscrowProcess` 中的 3 步 `staleEpochRaceTrace` 击穿 `floor`（`stock = 1 < 2`）。
@@ -26,7 +28,7 @@
    - `asyncStrategicEscrowLivenessTrilemmaOnSpine`（原定理 `asyncStrategicEscrowLivenessTrilemma`）：(a) 不公平/停滞调度在保持 `SettlementSafe` 时永久饿死锁定押金；(b) 短自动退款超时（`timeout ≤ settlementDelay`）使违约者免罚逃逸并摧毁威慑；(c) 有界公平结算且 `settlementBound < sunsetDelay` 同时恢复 `BoundedEventualService`、`SettlementSafe` 与 `KCoalitionStrongEq 2`；(d) 给出 `(2, 3)` 具体见证。
    - `staticCapVsAsyncEscrowDumbBaselineOnSpine`（原定理 `staticCapVsAsyncEscrowDumbBaseline`）：零消息、零押金、零结算等待的静态硬上限在平稳需求下打平原始收益（`8` vs `8`）且锁仓更低（`0 < lockedStake`），在写俘获下仍安全，仅在良性非对称突发（`10 > 8`）下严格输给动态异步托管。
    - `asyncStrategicPrefixWallAndParamIndepOnSpine`（原定理 `asyncStrategicPrefixWallAndParamIndep`）：实例化 `FiniteLog.{splitPassesBad, splitRefutesExactCert}`（`验 ⊭`）与 `Boundaries.ParamIndep`（`独 ⊭`）。
-   - **独立审阅精确注记（不越界声称）：** (1) `effectiveAsyncSlash` 在并发阶段博弈中用静态 `fenced`/`refunded` 标志建模，动态轨迹越界另在 `unfencedAsyncEscrowProcess` 中单独证明；(2) `asyncStrategicEscrowLivenessTrilemma` 第 (b) 支的定理签名导出 `PureNashProfile ... overdraw`，唯一性在证明内部（`hUniq`）已证但未列入签名合取项；(3) 第 (c) 支通过 `refunded = false` 衔接 `settlementProc` 的 `SettlementSafe` 与阶段博弈的 `KCoalitionStrongEq`，而非合并成单个联合转移系统。
+   - **独立审阅精确注记（不越界声称；2026-12-28 勘误：以下 (1)–(3) 未能阻止原标题夸大，见 §2.1 顶部改判注记，当前 `AsyncStrategicCompat` 快照已在 `LOOP.md` `L11` 标 `contested`）：** (1) `effectiveAsyncSlash` 在并发阶段博弈中用静态 `fenced`/`refunded` 标志建模，动态轨迹越界另在 `unfencedAsyncEscrowProcess` 中单独证明；(2) `asyncStrategicEscrowLivenessTrilemma` 第 (b) 支的定理签名导出 `PureNashProfile ... overdraw`，唯一性在证明内部（`hUniq`）已证但未列入签名合取项；(3) 第 (c) 支通过 `refunded = false` 衔接 `settlementProc` 的 `SettlementSafe` 与阶段博弈的 `KCoalitionStrongEq`，而非合并成单个联合转移系统。
    - **DAG 无环注记：** `GovFairness` 已导入 `BrakeReview`，故 `AsyncStrategicCompat` 按目录无环规则在本地镜像 `BoundedFair`、`EventualService`、`BoundedEventualService` 等 4 个定义与引理（与 `GovFairness.lean` 逐字一致）。
 
 2. **支柱二：开放时间视野下的持续改制与泄漏边界** — [`SustainedRevisionBoundary.lean`](../../../formal/Dao/Alignment/Theory/SustainedRevisionBoundary.lean)
@@ -107,7 +109,7 @@
 
 | 检查 | 命令 / 目标 | 结果 |
 |---|---|---|
-| 支柱一、二叶子构建与公理检查 | `AsyncStrategicCompat`（`30 jobs`, 60/60 `#[]`）· `SustainedRevisionBoundary`（`43 jobs`, 54/54 `#[]`） | 通过（独立只读审阅 `#9`、`#12` 通过） |
+| 支柱一、二叶子构建与公理检查 | `AsyncStrategicCompat`（`30 jobs`, 60/60 `#[]`）· `SustainedRevisionBoundary`（`43 jobs`, 54/54 `#[]`） | 历史快照编译通过（独立只读审阅 `#9`、`#12`）；**2026-12-28 复核改判**：`AsyncStrategicCompat` 快照存在全丢包死锁与双变量混淆（见 §2.1 顶部勘误，`LOOP.md` `L11` 标 `contested`） |
 | 脊柱重建 | `./formal/lakew build Dao.Alignment.Spine`（含 docstring 清理后重编 `.olean`） | `Build completed successfully (124 jobs).` |
 | 签名锁与尖锐性矩阵 | `./formal/lakew build Dao.Test.SpineChallengeContract Dao.Test.SpineSharpness` | `Build completed successfully (3446 jobs).`（`SpineSharpness` 内置 `collectAxioms` 对 `row01..row89` 全过；`SpineChallengeContract` 中对具名 `∀` 假设有常规 `unusedVariables` 提示） |
 | 新增 41 条脊柱定理公理核对 | 临时 `/tmp/check_spine_new_axioms.lean` 逐条 `#print axioms` | `41/41` 输出 `does not depend on any axioms`（已删除临时文件） |

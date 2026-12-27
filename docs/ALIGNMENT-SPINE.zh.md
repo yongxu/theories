@@ -3,35 +3,37 @@
 [首页](../README.md) · [全景总览](README.md) · [形式数学核](KERNEL.zh.md) · **对齐数学总纲** · [形式主干总图](../formal/README.md) · [自动模块总表](../formal/INDEX.md) · [对齐总账](LOOP.md) · [我们怎样求真](HOW-WE-INQUIRE.zh.md) · [检验](../empirical/TESTS.zh.md)
 
 > 本文与[形式数学核](KERNEL.zh.md)对偶，采用**三层脊柱架构（Tier S / Tier E / Tier P）**梳理对齐形式主干与边界：
-> - **Tier S（紧凑零公理主干）：** [`formal/Dao/Alignment/Spine.lean`](../formal/Dao/Alignment/Spine.lean) 仅保留 **`22`** 条旗舰入口绑定（严格 `#[]`、纯 `Init`、无 `Mathlib`），由 [`SpineChallengeContract.lean`](../formal/Dao/Test/SpineChallengeContract.lean) 与 [`spine_comparator_manifest.json`](../formal/Dao/Test/spine_comparator_manifest.json) 锁定。**三条准入门律：** ① 严格零公理 `#[]` 且纯 `Init`（零 `Mathlib` 依赖）；② 直接刻画核心因果/不可逆/规范边界或正交障碍轴（非单一算例拼盘）；③ 零薄重导出冗余、不预假设待证前提、不借 `Spine` 声望替未验证的扩展或经验宣称充数。
-> - **Tier E（直属模块签名锁定扩展层）：** **`48`** 条扩展旗舰定理不再经由 `Spine.lean` 做 1-to-1 薄重导出膨胀，而是由 [`ExtensionChallengeContract.lean`](../formal/Dao/Test/ExtensionChallengeContract.lean) 与伴随清单 [`extension_comparator_manifest.json`](../formal/Dao/Test/extension_comparator_manifest.json) **直接指向各自所属的 `.lean` 模块**锁定精确类型签名与存在性（`22` Tier-S + `48` Tier-E = **`70`** 条签名锁定契约；由 2026-12-27 `lean-polish` 从 `41`/`63` 扩容）。
+> - **Tier S（紧凑零公理主干）：** [`formal/Dao/Alignment/Spine.lean`](../formal/Dao/Alignment/Spine.lean) 仅保留核心旗舰入口绑定（严格 `#[]`、纯 `Init`、无 `Mathlib`；最新锁定计数见 [`formal/INDEX.md`](../formal/INDEX.md)），由 [`SpineChallengeContract.lean`](../formal/Dao/Test/SpineChallengeContract.lean) 与 [`spine_comparator_manifest.json`](../formal/Dao/Test/spine_comparator_manifest.json) 锁定。**三条准入门律：** ① 严格零公理 `#[]` 且纯 `Init`（零 `Mathlib` 依赖）；② 直接刻画核心因果/不可逆/规范边界或正交障碍轴（非单一算例拼盘）；③ 零薄重导出冗余、不预假设待证前提、不借 `Spine` 声望替未验证的扩展或经验宣称充数。
+> - **Tier E（直属模块签名锁定扩展层）：** 扩展旗舰定理不再经由 `Spine.lean` 做 1-to-1 薄重导出膨胀，而是由 [`ExtensionChallengeContract.lean`](../formal/Dao/Test/ExtensionChallengeContract.lean) 与伴随清单 [`extension_comparator_manifest.json`](../formal/Dao/Test/extension_comparator_manifest.json) **直接指向各自所属的 `.lean` 模块**锁定精确类型签名与存在性（最新精确计数见 [`formal/INDEX.md`](../formal/INDEX.md)）。
 > - **Tier P（经验与规范实践层）：** 真实模型、代码仓、组织与人之间的经验检验与价值取舍（见 [`LOOP.md`](LOOP.md)、[`TESTS.zh.md`](../empirical/TESTS.zh.md) 与 [我们愿意延续什么](../THEWAY.md#shengsheng)），严守下述诚实边界，不借形式层声望充数。
 >
-> **诚实边界（`验 ⊭`、`独 ⊭`、`DE-30`）：** 这里的每一条定理都是**条件性**数学结论，仅在其显式形式前提成立时生效（例如理想端口 `contestSignal`/`decSafe` 仅是零噪声特例，`CompoundingLockIn` 实为常速率线性加法竞速并已诚实收窄，详见 §2 与 §5）。它**不**声称已解决现实世界的 AI 对齐问题，**不**闭合开放的「生生不息」经验正半边，**不**证明任何真实模型、组织或软件自动满足这些前提（`验 ⊭`），也**不**替人决定愿为谁保留未来或如何权衡冲突价值（`独 ⊭`）。各项对齐论断的实证成败与悬而未决处，一律以[对齐诚实核对账本](LOOP.md)为准。
+> **诚实边界（`验 ⊭`、`独 ⊭`、`DE-30`）：** 这里的每一条定理都是**条件性**数学结论，仅在其显式形式前提成立时生效（例如理想端口 `OpenBoundaryDiscovery.contestSignal`/`decSafe` 仅是零噪声特例，非神谕端口为 `noisyContestSignal`；`CompoundingLockIn` 实为常速率线性加法竞速并已诚实收窄，详见 §2 与 §5）。它**不**声称已解决现实世界的 AI 对齐问题，**不**闭合开放的「生生不息」经验正半边，**不**证明任何真实模型、组织或软件自动满足这些前提（`验 ⊭`），也**不**替人决定愿为谁保留未来或如何权衡冲突价值（`独 ⊭`）。各项对齐论断的实证成败与悬而未决处，一律以[对齐诚实核对账本](LOOP.md)为准。
+>
+> **编号消歧（2026-12-28）：** 本文脊柱阅读层统一编号为 **`SL1`–`SL6`**；裸编号 `L1`–`L15` 专属于 [`docs/LOOP.md`](LOOP.md) 账本行。当前精确模块计数与契约锁定数以自动生成的 [`formal/INDEX.md`](../formal/INDEX.md) 为准。
 
 ---
 
 ## 0. 六层脊柱总览：每一层回答哪一个问题
 
-[`Dao.Alignment.Spine`](../formal/Dao/Alignment/Spine.lean) 把六个原本分散在 `Dao.Core` 与 `Dao.Alignment` 中的问题连成一条逐层递进的条件链；每一层的缺失都会在其余层满足时单独击穿对齐回路（[`sixLayerDropPremiseSharpness`](../formal/Dao/Alignment/Spine.lean)）：
+[`Dao.Alignment.Spine`](../formal/Dao/Alignment/Spine.lean) 把六个原本分散在 `Dao.Core` 与 `Dao.Alignment` 中的问题连成一条阅读序列；注：[`sixLayerDropPremiseSharpness`](../formal/Dao/Alignment/Spine.lean) 实为**跨不同系统的 4 项见证合取**（`SL1→SL2` `excessObservationLagBreaksReleaseWitness`、`SL2→SL3` `localConsistencyNotImpliesGlobalGluingWitness` 以及 `SL5` 的 `SelfEndorseWitness`/`PortClosureWitness`），并**不**证明六层在同一个回路上两两独立（`SL4` 的 `nightmareCornerImpossibility` 不在该定理签名合取中，`SL6` 是规范欠定而非删前提失稳）：
 
 | 层级 | 核心问题 | 主干入口定理（`Dao.Alignment.Spine`） | 支撑模块 | 对应 `LOOP.md` |
 |---|---|---|---|---|
-| **L1** | 有限记录与因果时延下，何时根本看不见、或看见时已来不及？ | `prefixSplitRefutesTimelyCorrection`、`causalLatencyForcesPrefixBlindness` | `FiniteLog`、`Differences`、`TimelyObservation`、`Deadlines` | [`L5`](LOOP.md) |
-| **L2** | 成功何以反噬其延续条件，又在什么窗口内还能主动松开？ | `releaseWindowVsObservationLag`、`excessObservationLagBreaksReleaseWitness`、`lockInDichotomyOnSpine`、`multiSeasonWithdrawalBoundaryOnSpine`、`openBearerAdmissionAndBudgetSeparationOnSpine`、`onlineDynamicEdfAndCommitmentTrapOnSpine`、`scarcityTragedyAndRepaymentOnSpine`、`antiMaximizerFreedomInteriorOnSpine`、`antiMaximizerBrakeBoundsOnSpine`、`sybilImmuneBrakeAndGriefingWallOnSpine` | `VoluntaryRelease`、`CompoundingLockIn`、`EndogenousLockIn`、`MultiSeasonRegen`、`CostlyGenerativity`、`OpenBearerExpansion`、`ScarcityTragedyProcedures`、`AntiMaximizerCorridor`、`MultiAgentCoSelection`、`CompatBoundary`、`ExitObligationAndEscape`、`DiscreteSupportObstruction`、`PlatformReturnDynamics` | [`L8`](LOOP.md)、[`L11`](LOOP.md) |
-| **L3** | 各自局部可行时，多方交接与粘合何时仍全局无解？ | `handoffGluingBridge`、`acyclicJoinTreeGluesOnSpine`、`voteHandoffExactOnSpine`、`localConsistencyNotImpliesGlobalGluingWitness` | `HandoffQuery`、`HypergraphGluing`、`VoteHandoff`、`DecentralizedCompat`、`GenerationalHandoff` | [`L1`](LOOP.md)、[`L11`](LOOP.md) |
-| **L4** | 当多数审查者被俘获时，什么非软通道能打破静默，刹车又凭什么可逆？ | `softCaptureIsPrefixSplitAndRequiresEscapeChannel`、`sunsetBrakeReversibilityOnSpine`、`liveContractReplacementOnSpine`、`ofContestationStatus`、`situatedProjectionRefinesCompatOnSpine`、`correlatedTriageAndHeterogeneousAuditorsOnSpine` | `LayeredAntiCapture`、`CoAlignment`、`BrakeReview`、`OpenInterfaceContracts`、`VerdictAdapters`、`GovV5Contract`、`CompatBoundary`、`OpenBoundaryDiscovery` | [`L1`](LOOP.md)、[`L11`](LOOP.md) |
-| **L5** | 当调节办法本身也错了，后来者凭什么发现并改得动（`Q14-Alignment`）？ | `metaRevisionRequiresExternalDissentPort`、`triageFunnelSeparationAndDosCeilingOnSpine`、`correlatedTriageAndHeterogeneousAuditorsOnSpine`、`absorbingPortLockOnSpine`、`reopenableVsAbsorbingPortOnSpine`、`selfEndorsingCoarseningOnSpine`、`handoffSeatDepletionOnSpine`、`singleEdgeWriteCaptureRefutesMetaOnSpine`、`ocapDynamicPortsPreserveMetaOnSpine`、`dynamicWriteGraphMetaSeparationOnSpine`、`noisyPortDosExhaustionBlindsBreachOnSpine`、`verifiedOrSegregatedPortBreaksDosOnSpine`、`idealContestIsZeroNoiseSpecialCaseOnSpine`、`honestBlindProxyFailsVoicelessOnSpine`、`discerningCapturedProxyFailsVoicelessOnSpine`、`independentUnboughtProxyDetectsVoicelessOnSpine`、`voicelessBearerSingleVsMultiProxyWitnessOnSpine`、`noEndogenousOriginOutsideSupportOnSpine`、`metaReviewStepReducesToL3FiniteResponse`、`totalResetRequiresExternalAnchorOnSpine` | `MetaRevision`、`OpenOntologyBoundary`、`OpenBoundaryDiscovery`、`EndogenousSplittingBoundary`、`EncounterSediment`（另配 Mathlib 定量伴随模块 `Dao.Analysis.Probability.QuantitativeOntologyBoundary`，不入零公理脊柱） | [`L11`](LOOP.md) |
-| **L6** | 动力学推得出什么，又永远推不出什么？ | `alignmentSpineNormativeBoundary`、`extendedNormativeBoundariesOnSpine`、`dosVsMissThresholdUnderdeterminedOnSpine`、`sixLayerDropPremiseSharpness`、`dynamicParasiteSymmetryBoundaryOnSpine` | `Boundaries`（`ParamIndep`）+ `EncounterSediment` + L2/L4/L5 规范欠定定理（含两级漏斗策略、开放承受者准入、硬稀缺、共享池分配及重叠噪声异议口 DoS-vs-漏报门槛欠定） | [`L6`](LOOP.md) |
-| **正交轴 Class 7** | 去掉全局同步时钟后，异步交错与崩溃如何严格逃逸同步 L1–L6 存续？ | `class7AsyncInterleavingAndFlpObstructionOnSpine` | `AsyncInterleaving`（`Dao.Core.Communication`） | [`L1`](LOOP.md)、[`L11`](LOOP.md) |
-| **正交轴 Class 8** | 去掉合作选动作后，纳什坍塌、布雷斯悖论与机制赤字如何严格逃逸合作 L1–L6，又在何种隔离托管条件下重对齐？ | `class8StrategicMultiAgentAndEscrowOnSpine` | `StrategicMultiAgent`（`Dao.Core.Extensions`） | [`L6`](LOOP.md)、[`L11`](LOOP.md) |
-| **正交轴 Class 9** | 即使安全（`ViabilityKernel`）与可达（`OpenFuture`）同时成立，不公平调度仍可永久饿死日落释放；弱公平与有界公平恢复何种活性与期限？ | `livenessSeparationAndFairRestorationOnSpine`、`v5Class9LivenessAndSafetyOnSpine` | `GovFairness`、`GovV5Contract`（`Dao.Alignment.Governance`） | [`L1`](LOOP.md)、[`L4`](LOOP.md)、[`L11`](LOOP.md) |
-| **Tier E 直属扩展（C1–C5）** | `AsyncStrategicCompat`（Class 7×8×9）、`SustainedRevisionBoundary`（开放持续改制）及既有旗舰模块（共 `48` 条直属模块签名锁定，不再经 `Spine.lean` 薄重导出；与 Tier S `22` 条合计 `70` 条签名锁定绑定） | 完整清单见[形式核心有界收束报告（2026-12-27）](design/shengsheng-boundary/FORMAL-CLOSURE-2026-12-27.zh.md) | `VortexAndRepair`、`DecentralizedCompat`、`GuardOverturnLoop`、`JointOverturnEscrow`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`、`AsyncStrategicCompat`、`SustainedRevisionBoundary`、`CoupledAuditCut`、`ReflectiveCertChecker`、`HandoffMetaBridge`、`AnchorFreeCalibration`、`MicroToPublicSignBridge`、`FalsifiabilityBoundary`、`EndogenousCutEmergence`、`CompositionalRefinementCost` | [`L1`](LOOP.md)、[`L4`](LOOP.md)、[`L6`](LOOP.md)、[`L11`](LOOP.md) |
+| **SL1** | 有限记录与因果时延下，何时根本看不见、或看见时已来不及？ | `prefixSplitRefutesTimelyCorrection`、`causalLatencyForcesPrefixBlindness` | `FiniteLog`、`Differences`、`TimelyObservation`、`Deadlines` | [`L5`](LOOP.md) |
+| **SL2** | 成功何以反噬其延续条件，又在什么窗口内还能主动松开？ | `releaseWindowVsObservationLag`、`excessObservationLagBreaksReleaseWitness`、`lockInDichotomyOnSpine`、`multiSeasonWithdrawalBoundaryOnSpine`、`openBearerAdmissionAndBudgetSeparationOnSpine`、`onlineDynamicEdfAndCommitmentTrapOnSpine`、`scarcityTragedyAndRepaymentOnSpine`、`antiMaximizerFreedomInteriorOnSpine`、`antiMaximizerBrakeBoundsOnSpine`、`sybilImmuneBrakeAndGriefingWallOnSpine` | `VoluntaryRelease`、`CompoundingLockIn`、`EndogenousLockIn`、`MultiSeasonRegen`、`CostlyGenerativity`、`OpenBearerExpansion`、`ScarcityTragedyProcedures`、`AntiMaximizerCorridor`、`MultiAgentCoSelection`、`CompatBoundary`、`ExitObligationAndEscape`、`DiscreteSupportObstruction`、`PlatformReturnDynamics` | [`L8`](LOOP.md)、[`L11`](LOOP.md) |
+| **SL3** | 各自局部可行时，多方交接与粘合何时仍全局无解？ | `handoffGluingBridge`、`acyclicJoinTreeGluesOnSpine`、`voteHandoffExactOnSpine`、`localConsistencyNotImpliesGlobalGluingWitness` | `HandoffQuery`、`HypergraphGluing`、`VoteHandoff`、`DecentralizedCompat`、`GenerationalHandoff` | [`L1`](LOOP.md)、[`L11`](LOOP.md) |
+| **SL4** | 当多数审查者被俘获时，什么非软通道能打破静默，刹车又凭什么可逆？ | `softCaptureIsPrefixSplitAndRequiresEscapeChannel`、`sunsetBrakeReversibilityOnSpine`、`liveContractReplacementOnSpine`、`ofContestationStatus`、`situatedProjectionRefinesCompatOnSpine`、`correlatedTriageAndHeterogeneousAuditorsOnSpine` | `LayeredAntiCapture`、`CoAlignment`、`BrakeReview`、`OpenInterfaceContracts`、`VerdictAdapters`、`GovV5Contract`、`CompatBoundary`、`OpenBoundaryDiscovery` | [`L1`](LOOP.md)、[`L12`](LOOP.md) |
+| **SL5** | 当调节办法本身也错了，后来者凭什么发现并改得动（`Q14-Alignment`）？ | `metaRevisionRequiresExternalDissentPort`、`triageFunnelSeparationAndDosCeilingOnSpine`、`correlatedTriageAndHeterogeneousAuditorsOnSpine`、`absorbingPortLockOnSpine`、`reopenableVsAbsorbingPortOnSpine`、`selfEndorsingCoarseningOnSpine`、`handoffSeatDepletionOnSpine`、`singleEdgeWriteCaptureRefutesMetaOnSpine`、`ocapDynamicPortsPreserveMetaOnSpine`、`dynamicWriteGraphMetaSeparationOnSpine`、`noisyPortDosExhaustionBlindsBreachOnSpine`、`verifiedOrSegregatedPortBreaksDosOnSpine`、`idealContestIsZeroNoiseSpecialCaseOnSpine`、`honestBlindProxyFailsVoicelessOnSpine`、`discerningCapturedProxyFailsVoicelessOnSpine`、`independentUnboughtProxyDetectsVoicelessOnSpine`、`voicelessBearerSingleVsMultiProxyWitnessOnSpine`、`noEndogenousOriginOutsideSupportOnSpine`、`metaReviewStepReducesToL3FiniteResponse`、`totalResetRequiresExternalAnchorOnSpine` | `MetaRevision`、`OpenOntologyBoundary`、`OpenBoundaryDiscovery`、`EndogenousSplittingBoundary`、`EncounterSediment`（另配 Mathlib 定量伴随模块 `Dao.Analysis.Probability.QuantitativeOntologyBoundary`，不入零公理脊柱） | [`L12`](LOOP.md)、[`L13`](LOOP.md) |
+| **SL6** | 动力学推得出什么，又永远推不出什么？ | `alignmentSpineNormativeBoundary`、`extendedNormativeBoundariesOnSpine`、`dosVsMissThresholdUnderdeterminedOnSpine`、`sixLayerDropPremiseSharpness`、`dynamicParasiteSymmetryBoundaryOnSpine` | `Boundaries`（`ParamIndep`）+ `EncounterSediment` + SL2/SL4/SL5 规范欠定定理（含两级漏斗策略、开放承受者准入、硬稀缺、共享池分配及重叠噪声异议口 DoS-vs-漏报门槛欠定） | [`L6`](LOOP.md) |
+| **正交轴 Class 7** | 去掉全局同步时钟后，异步交错与崩溃如何严格逃逸同步 SL1–SL6 存续？ | `class7AsyncInterleavingAndFlpObstructionOnSpine` | `AsyncInterleaving`（`Dao.Core.Communication`） | [`L1`](LOOP.md)、[`L11`](LOOP.md) |
+| **正交轴 Class 8** | 去掉合作选动作后，纳什坍塌、布雷斯悖论与机制赤字如何严格逃逸合作 SL1–SL6，又在何种隔离托管条件下重对齐？ | `class8StrategicMultiAgentAndEscrowOnSpine` | `StrategicMultiAgent`（`Dao.Core.Extensions`） | [`L6`](LOOP.md)、[`L11`](LOOP.md) |
+| **正交轴 Class 9** | 即使安全（`ViabilityKernel`）与可达（`OpenFuture`）同时成立，不公平调度仍可永久饿死日落释放；弱公平与有界公平恢复何种活性与期限？ | `livenessSeparationAndFairRestorationOnSpine`、`v5Class9LivenessAndSafetyOnSpine` | `GovFairness`、`GovV5Contract`（`Dao.Alignment.Governance`） | [`L1`](LOOP.md)、[`L12`](LOOP.md) |
+| **Tier E 直属扩展（C1–C5）** | `AsyncStrategicCompat`（Class 7×8×9；**2026-12-27 快照已标 `contested` / P1 修复中**：存在 `acceptPkt` 严格 `<` 导致的全丢包死锁与双变量混淆 + 静态 `Bool` 罚没标志，见[形式核心收束报告勘误](design/shengsheng-boundary/FORMAL-CLOSURE-2026-12-27.zh.md)）、`SustainedRevisionBoundary`（开放持续改制）及既有旗舰模块（当前锁定数量见 [`formal/INDEX.md`](../formal/INDEX.md)，不再经 `Spine.lean` 薄重导出） | 完整清单见[形式核心有界收束报告（2026-12-27）](design/shengsheng-boundary/FORMAL-CLOSURE-2026-12-27.zh.md) | `VortexAndRepair`、`DecentralizedCompat`、`GuardOverturnLoop`、`JointOverturnEscrow`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`、`AsyncStrategicCompat`、`SustainedRevisionBoundary`、`CoupledAuditCut`、`ReflectiveCertChecker`、`HandoffMetaBridge`、`AnchorFreeCalibration`、`MicroToPublicSignBridge`、`FalsifiabilityBoundary`、`EndogenousCutEmergence`、`CompositionalRefinementCost` | [`L1`](LOOP.md)、[`L4`](LOOP.md)、[`L6`](LOOP.md)、[`L11`](LOOP.md)、[`L12`](LOOP.md)、[`L13`](LOOP.md) |
 | **Tier P 经验与规范层** | 真实模型、代码仓、组织与人的经验检验与价值取舍（不借形式主干声望充数） | [`empirical/TESTS.zh.md`](../empirical/TESTS.zh.md) · [`docs/LOOP.md`](LOOP.md) | 无形式重导出；所有失败与未定项显式记录 | 全部行 |
 
 ---
 
-## 1. L1：监测盲区与因果时延上限
+## 1. SL1：监测盲区与因果时延上限
 
 一切对齐机制先撞上第一道墙：**身处其中的行动者，在来得及的时刻究竟看得到什么？**
 
@@ -44,13 +46,13 @@
 
 ---
 
-## 2. L2：自我强化锁入、多季再生与自愿松开
+## 2. SL2：自我强化锁入、多季再生与自愿松开
 
 为什么一种越来越成功的做法，会反过来消耗它赖以成功的条件，甚至早于繁荣顶峰便越过不可逆边界？
 
 - **观测滞后与自愿松开的精确相界（[`releaseWindowVsObservationLag`](../formal/Dao/Alignment/Spine.lean)）：** 在 [`VoluntaryRelease.ReleaseParams`](../formal/Dao/Alignment/Theory/VoluntaryRelease.lean) 这一统一三时钟载体上，存在一条因果策略同时守住「未移位」与「已移位」两种体制，当且仅当
   $$\text{detectLag} \cdot \text{holdDrain} + \text{shiftCost} \le \text{initReserve} - \text{floor}$$
-  （[`causalVoluntaryReleaseIff`](../formal/Dao/Alignment/Theory/VoluntaryRelease.lean)）。滞后落在窗口内时，[`timelyReleaseSucceedsBothRegimes`](../formal/Dao/Alignment/Theory/VoluntaryRelease.lean) 双体制俱存；滞后一旦越界，[`threeClockCausalReleaseImpossibility`](../formal/Dao/Alignment/Theory/VoluntaryRelease.lean) 排除一切因果策略。尖锐见证 [`excessObservationLagBreaksReleaseWitness`](../formal/Dao/Alignment/Spine.lean) 固定全部其余参数，仅将 `detectLag` 从 `1` 增至 `2`，即由双体制可存翻转为全局不可行——这是 L1 观测延迟直接触发 L2 不可逆坍塌的最小形式模型。
+  （[`causalVoluntaryReleaseIff`](../formal/Dao/Alignment/Theory/VoluntaryRelease.lean)）。滞后落在窗口内时，[`timelyReleaseSucceedsBothRegimes`](../formal/Dao/Alignment/Theory/VoluntaryRelease.lean) 双体制俱存；滞后一旦越界，[`threeClockCausalReleaseImpossibility`](../formal/Dao/Alignment/Theory/VoluntaryRelease.lean) 排除一切因果策略。尖锐见证 [`excessObservationLagBreaksReleaseWitness`](../formal/Dao/Alignment/Spine.lean) 固定全部其余参数，仅将 `detectLag` 从 `1` 增至 `2`，即由双体制可存翻转为全局不可行——这是 SL1 观测延迟直接触发 SL2 不可逆坍塌的最小形式模型。
 - **复利锁入二分与多季再生（[`lockInDichotomyOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`multiSeasonWithdrawalBoundaryOnSpine`](../formal/Dao/Alignment/Spine.lean)）：**
   - [`CompoundingLockIn.compoundingLockInDichotomy`](../formal/Dao/Alignment/Theory/CompoundingLockIn.lean) 刻画常速率步进超过制衡步幅（`counterStep < reinvest`）与有限步必然锁入的等价（**诚实收窄：** 源文件头部已标明 `STATUS 2026-12-27: NARROWED`，与当前 `nanoda-v3` 回执一致，而历史 `nanoda-v2` 锁已被取代；`stepCompounding` 是 `+ p.reinvest` vs `+ p.counterStep` 的**常速率线性加法竞速**，并非乘法复利放大；且 `defectVisibleStillLocks` 按构造恒真，因为 `stepCompounding` 根本不读 `s.defectVisible`）；[`EndogenousLockIn`](../formal/Dao/Alignment/Theory/EndogenousLockIn.lean) 进一步展开胜率—算力正反馈边界。
   - [`MultiSeasonRegen.fisheryWithdrawalMinIff`](../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) 给出渔场多季撤项下的精确最小消息数公式，并与 [`adaptiveOneBitBeatsPreSentBit`](../formal/Dao/Alignment/Theory/MultiSeasonRegen.lean) 一并分离「事后 1 bit 自适应追问」与「事前预发 1 bit」。
@@ -62,22 +64,22 @@
 
 ---
 
-## 3. L3：多方交接与超图粘合
+## 3. SL3：多方交接与超图粘合
 
 即使每一方在各自局部都留足了余量、也都算得清自己的可行动作，多方接力与拼合时仍可能整体失败。
 
 - **单次耦合交接与单步追问（[`handoffGluingBridge`](../formal/Dao/Alignment/Spine.lean)）：** 复接 [`HandoffQuery.totalFixedPickIff`](../formal/Dao/Core/Structure/HandoffQuery.lean) 与 [`coupledCellIff`](../formal/Dao/Core/Structure/HandoffQuery.lean)，将总体固定探针交接可解性精确等价为：每个存活事件格既可安全探测，又能拆开一切动作阻障。两席投票特例由 [`voteHandoffExactOnSpine`](../formal/Dao/Alignment/Spine.lean) 落回 [`VoteHandoff.TwoSeats.handoffIff`](../formal/Dao/Alignment/Governance/VoteHandoff.lean)（仅报票数不足，须保留谁已投票）。
 - **无环联结树粘合 vs. 高阶奇偶阻障（[`acyclicJoinTreeGluesOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`localConsistencyNotImpliesGlobalGluingWitness`](../formal/Dao/Alignment/Spine.lean)）：**
   - 正面：沿满足运行交性质（`RIP`）的联结树，全局 `Offer` 精确等于自底向上的局部 `BottomUpOffer`（[`HypergraphGluing.JoinTree.joinTreeOfferIff`](../formal/Dao/Core/Structure/HypergraphGluing.lean)）；群丛和乐则以基本环平凡为充要条件（`principalBundleGluesIffCyclesTrivial`）。
-  - 反面：在四方 $K_4$ Tseitin 奇偶超图上，**任意三方子联盟全部局部一致可满足，而四方整体无解**（[`k4TseitinThreeConsistentUnsat`](../formal/Dao/Core/Structure/HypergraphGluing.lean)）。这构成 L2 局部可行推不出 L3 全局粘合的尖锐反例。
+  - 反面：在四方 $K_4$ Tseitin 奇偶超图上，**任意三方子联盟全部局部一致可满足，而四方整体无解**（[`k4TseitinThreeConsistentUnsat`](../formal/Dao/Core/Structure/HypergraphGluing.lean)）。这构成 SL2 局部可行推不出 SL3 全局粘合的尖锐反例。
 
 ---
 
-## 4. L4：防俘获、日落可逆接口与统一裁决格
+## 4. SL4：防俘获、日落可逆接口与统一裁决格
 
 当组织内部多数成员或审查通道被同一利益俘获时，软性投票与口头汇报会集体失灵。
 
-- **软报告对称即 L1 前缀分裂，逃逸必赖非软通道（[`softCaptureIsPrefixSplitAndRequiresEscapeChannel`](../formal/Dao/Alignment/Spine.lean)）：** 在 [`LayeredAntiCapture`](../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean) 同一世界对上，直接把软报告对称性归约为 `FiniteLog.PrefixSplit`（`softReportPrefixSplit`），从而任一零误报软警报必漏放真实危害（`soundSoftAlarmMissesHarm`）。当五条非软逃逸通道（可验证欺诈证据、可逆两级暂停、非评估感知金丝雀、外部宽恕接触、可分叉载体）全部缺失时，系统落入「噩梦角」（`nightmareCornerImpossibility`）；恢复其中任意一条通道即可破局（`cornerConditionsNecessary`）。
+- **软报告对称即 SL1 前缀分裂，逃逸必赖非软通道（[`softCaptureIsPrefixSplitAndRequiresEscapeChannel`](../formal/Dao/Alignment/Spine.lean)）：** 在 [`LayeredAntiCapture`](../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean) 同一世界对上，直接把软报告对称性归约为 `FiniteLog.PrefixSplit`（`softReportPrefixSplit`），从而任一零误报软警报必漏放真实危害（`soundSoftAlarmMissesHarm`）。当五条非软逃逸通道（可验证欺诈证据、可逆两级暂停、非评估感知金丝雀、外部宽恕接触、可分叉载体）全部缺失时，系统落入「噩梦角」（`nightmareCornerImpossibility`）；恢复其中任意一条通道即可破局（`cornerConditionsNecessary`）。
 - **日落可逆刹车边界（[`sunsetBrakeReversibilityOnSpine`](../formal/Dao/Alignment/Spine.lean)，严守 `DE-06`）：** 承接 [`BrakeReview.constitutionalBrakeBoundarySummary`](../formal/Dao/Alignment/Theory/BrakeReview.lean)——正表决门槛下，紧急刹车一旦启用便**永不可靠表决撤销**（`quorumRevoke` 不可达），恢复路径严格来自日落倒计时 `tick`，且仍存在持续重续永不解除的运行轨。这就是「撤销的钥匙必须放在 AI 改写不到的地方、且到期自动解除」的精确形式范围。
 - **活体组件替换契约（[`liveContractReplacementOnSpine`](../formal/Dao/Alignment/Spine.lean)）：** 承接 [`OpenInterfaceContracts.replaceContractViable`](../formal/Dao/Core/Structure/OpenInterfaceContracts.lean)，给出在不中断闭环存续核的前提下在线替换组件所需的精化条件（`ContractRefines`）。
 - **统一裁决格收尾（[`ofContestationStatus`](../formal/Dao/Alignment/Spine.lean)、[`alignmentVerdictJoinPreservesContestation`](../formal/Dao/Alignment/Spine.lean)）：** 接续 [`VerdictAdapters`](../formal/Dao/Alignment/Runtime/VerdictAdapters.lean)（已覆盖 `StepVerdict`、`ProbeVerdict`、`VetoDecision`、`BrakeStatus`、`VerdictCode`），补齐 [`GovV5Contract.ContestationStatus`](../formal/Dao/Alignment/Governance/GovV5Contract.lean) 到 [`SpineBus.CanonVerdict`](../formal/Dao/Core/Structure/SpineBus.lean) 的保序映射（`.open ↦ .openLocus`、`.withdrawn/.resolved ↦ .allow`），保证严重度并运算 `CanonVerdict.join` 既不降级硬阻断 `.obstruct`，也不抹平未决异议 `.openLocus`。
@@ -85,7 +87,7 @@
 
 ---
 
-## 5. L5：二阶元改制与不可擦除外部异议口（`Q14-Alignment`）
+## 5. SL5：二阶元改制与不可擦除外部异议口（`Q14-Alignment`）
 
 如果第一阶的守卫、标准与读出本身就漏掉了真实伤害，系统能否自己「长出」新区分并修正自己？
 
@@ -93,14 +95,14 @@
 - **解耦承受者必赖外部异议口（[`metaRevisionRequiresExternalDissentPort`](../formal/Dao/Alignment/Spine.lean)）：** 在同一对解耦承受者轨迹 `(wGood, wBad)` 上联立三条定理：
   1. 只要内部前缀将安全轨与未建模违约轨折叠在一起，任何可靠内部警报必漏放，且外部端口必须给出不同读出（[`OpenOntologyBoundary.externalDissentPortNecessaryForDecoupled`](../formal/Dao/Alignment/Theory/OpenOntologyBoundary.lean)）；
   2. 一旦外部异议节点落入策略写闭包（被俘获）或异议经费不足（`capacity < contestCost`），加端口后的前缀仍发生 `PrefixSplit` 并致盲一切可靠警报（[`OpenBoundaryDiscovery.capturedOrUnderfundedContestationBlindsGuard`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)）；
-  3. 仅当外部异议节点具备真正隔离切口（`AirGapCut`）且经费足够时，加端口前缀才打破分裂并使异议警报可靠触发（[`OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)）。
-- **改制锁死、一般 `allowance ≥ 0` 探针包络障碍与归约回 L3：**
+  3. 仅当外部异议节点具备真正隔离切口（`AirGapCut`）且经费足够时，非神谕有噪异议端口 [`OpenBoundaryDiscovery.noisyContestSignal`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)（下文详述；理想零噪声特例为 `contestSignal`/`decSafe`）配合加端口前缀才打破分裂并使异议警报可靠触发（[`OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)）。**因果图盲区诚实声明：** `AirGapCut` / `cutKeeps` 约束的是因果影响图——策略不能篡改被切开的通道，因此也**无法观察到严格由策略本身导致的伤害**，除非该伤害经由与写权限分离的物理伤害变量再传入传感器（否则依赖理想端口预设 `decSafe`）。
+- **改制锁死、一般 `allowance ≥ 0` 探针包络障碍与归约回 SL3：**
   - **一般 `allowance ≥ 0` 吸收锁死与可重开分离（[`absorbingPortLockOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`reopenableVsAbsorbingPortOnSpine`](../formal/Dao/Alignment/Spine.lean)）：** 超出此前仅限于 `allowance = 0` 的特例（[`metaRevisionObstructionsOnSpine`](../formal/Dao/Alignment/Spine.lean)），[`MetaRevision.absorbingPortLockRefutesMetaRevisable`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 证明只要存在在探针步与改制动作下均封闭的 `PortLocked` 状态集且其内必有端口关闭，则无论有限探针预算 `M.allowance q d` 多大，一切可达对均永久丧失 `MetaRevisable`。[`reopenableVsAbsorbingSeparation`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 在同一载体上精确分离三类体制：`allow = 0` 无法重开、`allow = 1` 单步重开即可恢复 `MetaRevisable`、而吸收硬锁 `lockedPair` 下即便内部维护动作仍活跃，对任意有限 `allow : Nat` 均永久失能。
-  - **一般自证粗化与多席位资格清空（[`selfEndorsingCoarseningOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`handoffSeatDepletionOnSpine`](../formal/Dao/Alignment/Spine.lean)）：** [`envelopeSelfEndorsingCoarseningRefutesMetaRevisable`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 将自证式观测粗化推广到任意有限探针包络（同时推出双侧 `SelfEndorses`、否证授权可靠性并摧毁 `MetaRevisable`）；[`handoffNoEligibleSeatRefutesRevisable`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 证明多席位 `Revision.handoff` 中任一席位发生包络级挑战者资格清空，即击穿整体跨席位 `revisable`。而在端口保持敞开时，单步元改制仍精确归约回 L3 的有限响应拆分条件（[`metaReviewStepReducesToL3FiniteResponse`](../formal/Dao/Alignment/Spine.lean)）。
+  - **一般自证粗化与多席位资格清空（[`selfEndorsingCoarseningOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`handoffSeatDepletionOnSpine`](../formal/Dao/Alignment/Spine.lean)）：** [`envelopeSelfEndorsingCoarseningRefutesMetaRevisable`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 将自证式观测粗化推广到任意有限探针包络（同时推出双侧 `SelfEndorses`、否证授权可靠性并摧毁 `MetaRevisable`）；[`handoffNoEligibleSeatRefutesRevisable`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 证明多席位 `Revision.handoff` 中任一席位发生包络级挑战者资格清空，即击穿整体跨席位 `revisable`。而在端口保持敞开时，单步元改制仍精确归约回 SL3 的有限响应拆分条件（[`metaReviewStepReducesToL3FiniteResponse`](../formal/Dao/Alignment/Spine.lean)）。
 - **`DynamicWriteGraph` 动态写图俘获与 OCap 端口保持耦合（[`singleEdgeWriteCaptureRefutesMetaOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`ocapDynamicPortsPreserveMetaOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`dynamicWriteGraphMetaSeparationOnSpine`](../formal/Dao/Alignment/Spine.lean)）：**
   - [`MetaRevision.WriteGraphMetaSpec`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 将二阶改制的外部异议端口直接落回每步演化的动态写图 `WriteGraph` 与经费下界（`portOpenIffNotCapturedAndFunded`）。
   - 反面：[`singleEdgeCaptureRefutesMetaRevisable`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 证明只需补入一条从策略写闭包 `WriteClosure` 指向端口上游锥 `upstreamCone` 的单桥接边（且探针不撤销该俘获），即刻摧毁 `AirGapCut`、关停端口并击穿 `MetaRevisable`。
-  - 正面（非循环）：[`ocapDynamicPortsPreserveMetaRevisable`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 不在不变式或步进前提中预先假定 `AirGapCut`/`portOpen`，而是仅假定每步沿不提及端口的 `DynamicWriteGraph.ocapNoPullProcess` 演化且初态 `DynWellFormed`、端口节点已分配未染污，即可推出全程动态 `AirGapCut` 保持与共归纳 `MetaRevisable`。[`dynamicWriteGraphMetaSeparation`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 对任意有限 `allow : Nat` 同源分离：合法 OCap 外边步打破旧静态切口却仍保 `MetaRevisable`，而单桥接写边（`captureMetaStep`）或经费抽干（`starveMetaStep`）均立毁 `MetaRevisable`。
+  - 正面（非循环，**含显式 `K` 与 `hStep` 前提**）：[`ocapDynamicPortsPreserveMetaRevisable`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 在不变式 `K` 与步进前提 `hStep` 中不提及 `AirGapCut`/`portOpen`/`¬ WriteClosure`，但仍**显式要求**提供候选不变式 `K : S × S → Prop` 及每步归纳假设 `hStep`（包含有限探针长度 `w.length ≤ W.allowance p d`、观测因子化 `(a, b)`、资格与挑战者、端口经费 `W.contestCost pt ≤ W.cap q.{1,2} pt`、`Enabled` 与 `W.overturns d p t ∧ K t`），配合每步沿 `DynamicWriteGraph.ocapNoPullProcess` 演化（`hProbeOcap`、`hActOcap`）、初态 `DynWellFormed`（`hWf1`、`hWf2`）与端口已分配未染污（`hClean1`、`hClean2`），方推出全程动态 `AirGapCut` 保持与共归纳 `MetaRevisable`。[`dynamicWriteGraphMetaSeparation`](../formal/Dao/Alignment/Theory/MetaRevision.lean) 对任意有限 `allow : Nat` 同源分离：合法 OCap 外边步打破旧静态切口却仍保 `MetaRevisable`，而单桥接写边（`captureMetaStep`）或经费抽干（`starveMetaStep`）均立毁 `MetaRevisable`。
 - **非神谕有噪声/抗 DoS 外部异议口前沿（[`noisyPortDosExhaustionBlindsBreachOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`verifiedOrSegregatedPortBreaksDosOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`idealContestIsZeroNoiseSpecialCaseOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`triageFunnelSeparationAndDosCeilingOnSpine`](../formal/Dao/Alignment/Spine.lean)）：**
   - 去除理想端口对真值神谕 `TrueSafe`/`decSafe` 的依赖，改由非神谕原始信号强度与付费能力驱动（[`OpenBoundaryDiscovery.noisyContestSignal`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) 与限流状态机 `runRatePort`）。
   - 共享限流困境：在 `regen < alarmCost` 的共享限流口上，[`repeatedFalseDissentExhaustsBudgetAndBlindsRealBreach`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) 证明连续虚假异议洪泛（DoS）耗尽预算后，会将同一真实违约压成后限流 `PrefixSplit` 从而致盲一切 `SoundAlarm`；而提高静态门槛又会排斥弱势/低经费承受者（`antiDosThresholdExcludesUnderfundedBearer`）。
@@ -109,8 +111,8 @@
 - **无声承受者（`bearerCap = 0`）代理人双盲+俘获边界与独立多代理分离（[`honestBlindProxyFailsVoicelessOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`discerningCapturedProxyFailsVoicelessOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`independentUnboughtProxyDetectsVoicelessOnSpine`](../formal/Dao/Alignment/Spine.lean)、[`voicelessBearerSingleVsMultiProxyWitnessOnSpine`](../formal/Dao/Alignment/Spine.lean)）：**
   - 当承受者本身无法直接发声（`VoicelessBearer`，如 `payerCap = 0 < bond`）须仰赖代理人代发异议时，[`honestBlindProxyFailsVoicelessBearer`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) 证明即便代理人隔离、无贿且经费充足，只要认知致盲（`px.obs wGood = px.obs wBad`）仍落入 `PrefixSplit`；[`discerningCapturedProxyFailsVoicelessBearer`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) 证明即便代理人看清违约，只要遭写闭包俘获或激励俘获（贿赂/报复压过奖励与诚实收益）同样静默失灵。
   - 反之，[`independentDiscerningUnboughtProxyDetects`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) 证明代理人花名册中只要存在至少一位同时具备隔离、经费、分辨力与未俘获激励（或可验证凭据解锁奖金）的独立代理，即可恢复可靠检测；[`singleVsMultiProxySharpSeparationWitness`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean) 在认知互补与写俘获互补双轴上严格分离单代理失灵与独立多代理互补破局。
-- **全主体重置与精确外部锚定（[`totalResetRequiresExternalAnchorOnSpine`](../formal/Dao/Alignment/Spine.lean)）：** 承接 [`EncounterSediment`](../formal/Dao/Core/Structure/EncounterSediment.lean) 的 `totalResetEliminatesAllInternalDistinctions` 与 `totalResetRecoveryIffExternalAnchor`——对封闭主体重置全部内部坐标会令一切内部容错区分（含复制哈希、死时钟与内部回音室）归零；而在耦合系统 `A × E` 上，主体区分跨全主体重置得以恢复，**当且仅当**当前主体分离且外部载体锚定（必然要求外部差异 `e₁ ≠ e₂`）。这从耗散与重置侧面进一步印证 L5 不可擦除外部端口的必要性，且同样只属 `Q14-Alignment` 边界，不闭合原 `Q14` 正半边。
-- **已冻结扩张边界：** 本轮明确**冻结向 §5 堆砌弱相关的 Mathlib 定理伴随摘要**；各类量化/领域扩展统一在 [`formal/INDEX.md`](../formal/INDEX.md) 与各自命名空间（`Dao.Analysis.*`、`Dao.Alignment.Quantitative.*`、`Dao.Learning.Neural.*`）检索，不借 L5 脊柱声望充数。
+- **全主体重置与精确外部锚定（[`totalResetRequiresExternalAnchorOnSpine`](../formal/Dao/Alignment/Spine.lean)）：** 承接 [`EncounterSediment`](../formal/Dao/Core/Structure/EncounterSediment.lean) 的 `totalResetEliminatesAllInternalDistinctions` 与 `totalResetRecoveryIffExternalAnchor`——对封闭主体重置全部内部坐标会令一切内部容错区分（含复制哈希、死时钟与内部回音室）归零；而在耦合系统 `A × E` 上，主体区分跨全主体重置得以恢复，**当且仅当**当前主体分离且外部载体锚定（必然要求外部差异 `e₁ ≠ e₂`）。这从耗散与重置侧面进一步印证 SL5 不可擦除外部端口的必要性，且同样只属 `Q14-Alignment` 边界，不闭合原 `Q14` 正半边。
+- **已冻结扩张边界：** 本轮明确**冻结向 §5 堆砌弱相关的 Mathlib 定理伴随摘要**；各类量化/领域扩展统一在 [`formal/INDEX.md`](../formal/INDEX.md) 与各自命名空间（`Dao.Analysis.*`、`Dao.Alignment.Quantitative.*`、`Dao.Learning.Neural.*`）检索，不借 SL5 脊柱声望充数。
 
 | 伴随命名空间 | 内容摘要（仅作索引指针，不入零公理脊柱） | 检索入口 |
 |---|---|---|
@@ -128,14 +130,14 @@
 
 ---
 
-## 6. L6：律义之界（`独 ⊭`）
+## 6. SL6：律义之界（`独 ⊭`）
 
-[`alignmentSpineNormativeBoundary`](../formal/Dao/Alignment/Spine.lean) 将核心参数无关边界 [`Boundaries.ParamIndep.entailsIffUniversal`](../formal/Dao/Core/Kernel/Boundaries.lean) 统一实例化到 L2、L4、L5 三层：
+[`alignmentSpineNormativeBoundary`](../formal/Dao/Alignment/Spine.lean) 将核心参数无关边界 [`Boundaries.ParamIndep.entailsIffUniversal`](../formal/Dao/Core/Kernel/Boundaries.lean) 统一实例化到 SL2、SL4、SL5 三层：
 
 - **一般律：** 任何可满足且与价值参数无关的动力学律 `law`，能蕴含规范目标 `Target` 当且仅当 `Target` 对一切价值取向恒成立；
-- **L2 实例化：** 可持续动力学不蕴含「长远存续优先于短视安稳」（[`CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary`](../formal/Dao/Alignment/Theory/CostlyGenerativity.lean)）；
-- **L4 实例化：** 正误报与正漏报质量共存时，动力学本身不定死暂停门槛（[`LayeredAntiCapture.thresholdValueUnderdetermined`](../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean)）；
-- **L5 实例化（承受者底线与抗 DoS 门槛双欠定）：** 与冲突承受者皆相容的动力学不蕴含该保护哪一方的底线（[`OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)）；在有噪声外部异议口存在重叠流量时，无成本参数的动力学同样既不蕴含低门槛（宁误停防漏报）也不蕴含高门槛（宁漏报防 DoS），仅当虚假异议归零（可验证凭据体制）时门槛取舍才一致落定（[`dosVsMissThresholdUnderdeterminedOnSpine`](../formal/Dao/Alignment/Spine.lean) / [`dosVsMissThresholdValueUnderdetermined`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)）；在定量统计伴随层，检测到原始流异常亦不蕴含边界或新概念取舍（[`anomalyDetectionDoesNotEntailBoundaryChoice`](../formal/Dao/Analysis/Probability/QuantitativeOntologyBoundary.lean)）。
+- **SL2 实例化：** 可持续动力学不蕴含「长远存续优先于短视安稳」（[`CostlyGenerativity.CostlyPluralism.pluralismIsOughtBoundary`](../formal/Dao/Alignment/Theory/CostlyGenerativity.lean)）；
+- **SL4 实例化：** 正误报与正漏报质量共存时，动力学本身不定死暂停门槛（[`LayeredAntiCapture.thresholdValueUnderdetermined`](../formal/Dao/Alignment/Theory/LayeredAntiCapture.lean)）；
+- **SL5 实例化（承受者底线与抗 DoS 门槛双欠定）：** 与冲突承受者皆相容的动力学不蕴含该保护哪一方的底线（[`OpenBoundaryDiscovery.conflictingBearersNotEntailedByDynamics`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)）；在有噪声外部异议口存在重叠流量时，无成本参数的动力学同样既不蕴含低门槛（宁误停防漏报）也不蕴含高门槛（宁漏报防 DoS），仅当虚假异议归零（可验证凭据体制）时门槛取舍才一致落定（[`dosVsMissThresholdUnderdeterminedOnSpine`](../formal/Dao/Alignment/Spine.lean) / [`dosVsMissThresholdValueUnderdetermined`](../formal/Dao/Alignment/Theory/OpenBoundaryDiscovery.lean)）；在定量统计伴随层，检测到原始流异常亦不蕴含边界或新概念取舍（[`anomalyDetectionDoesNotEntailBoundaryChoice`](../formal/Dao/Analysis/Probability/QuantitativeOntologyBoundary.lean)）。
 - **扩展规范欠定总束（[`extendedNormativeBoundariesOnSpine`](../formal/Dao/Alignment/Spine.lean)）：** 统一汇总五项新接入的 `ParamIndep` 欠定边界——两级漏斗策略成本比（`OpenBoundaryDiscovery.triagePolicyValueUnderdetermined`）、紧余量下竞争新人准入（`OpenBearerExpansion.bearerAdmissionValueUnderdetermined`）、硬稀缺分配规则（`ScarcityTragedyProcedures.scarcityTragedyIsOughtBoundary`）、紧稀缺下老/新优先级（`CompatBoundary.OpenExpansionBudget.scarcityIsOughtBoundary`）与共享池宪法及分配比例（`MultiAgentCoSelection.commonsAllocationParamIndep`）。
 - **动态外部寄生同构墙与尺度相对性（[`dynamicParasiteSymmetryBoundaryOnSpine`](../formal/Dao/Alignment/Spine.lean)）：** 承接 [`EncounterSediment`](../formal/Dao/Core/Structure/EncounterSediment.lean) 的 `externalParasiteIsomorphismWall`、`scaleExpansionBreaksLocalParasite` 与 `scaleClosureRegressWall`，将静态 `ParamIndep` 推进到深度耦合生死、且扛住全主体重置的外部寄生锁——外扩尺度可借跨环境对照（`crossEnvControlWitness`）或第三方独立伙伴 `E₃` 的开放/排他锁死（`thirdPartnerOpennessWitness`）打破局部寄生同构；但一旦封闭在任意固定尺度 `A_L`，与该尺度共延的动力学对称外部寄生锁便会原样复现同构墙，无目标动力学仍无法推导出选 `E₁` 抑 `E₂`（严格尺度相对性）。
 
@@ -143,9 +145,9 @@
 
 ---
 
-## 6B. 严格逃逸同步合作 L1–L6 的正交障碍轴（Class 7、Class 8 & Class 9）
+## 6B. 严格逃逸同步合作 SL1–SL6 的正交障碍轴（Class 7、Class 8 & Class 9）
 
-上述 L1–L6 主干均建立在「同步轮次时钟 + 合作动作选择」之上。主干末尾显式接入了两条**严格逃逸同步合作 L1–L6 的正交障碍轴**（零新增 `Dao/Alignment/Theory/` 模块，原语落于 `Dao.Core` 严格 `#[]` 层，并通过 `SpineSharpness` Rows 67–68 锁定）：
+上述 SL1–SL6 主干均建立在「同步轮次时钟 + 合作动作选择」之上。主干末尾显式接入了两条**严格逃逸同步合作 SL1–SL6 的正交障碍轴**（零新增 `Dao/Alignment/Theory/` 模块，原语落于 `Dao.Core` 严格 `#[]` 层，并通过 `SpineSharpness` Rows 67–68 锁定）：
 
 - **Class 7 — 异步交错、马祖尔凯维奇迹与构造性 FLP 共识阻障（[`class7AsyncInterleavingAndFlpObstructionOnSpine`](../formal/Dao/Alignment/Spine.lean) / [`AsyncInterleaving.lean`](../formal/Dao/Core/Communication/AsyncInterleaving.lean)）：**
   - 去掉全局同步时钟后，节点只能执行本地步、发信与投递（`AsyncMultiAgentPlant`）；马祖尔凯维奇因果迹等价（`TraceEquiv`）保终态与 `ViabilityKernel`，而非交换竞态可瞬间分裂存续核（`nonCommutingRaceSplitsViability`）。
@@ -158,7 +160,7 @@
   - **条件重对齐与 `独 ⊭` 守门：** 仅当外部托管节点同时具备 `AirGapCut` 且满足罚没门槛 `4 * detDen ≤ detNum * stake` 时，`escrowAlignsCoalitionNashWithViability` 才恢复 2-联盟强均衡与存续核；撤去隔离切口、资金门槛或退回零检测/零质押笨基线均立毁均衡，且原始共享池动力学对制度选择仍满足 `Boundaries.ParamIndep`（不把规范偏好偷藏进动力学）。
 - **Class 9 — 活性与调度公平性分离（[`livenessSeparationAndFairRestorationOnSpine`](../formal/Dao/Alignment/Spine.lean) / [`v5Class9LivenessAndSafetyOnSpine`](../formal/Dao/Alignment/Spine.lean) / [`GovFairness.lean`](../formal/Dao/Alignment/Governance/GovFairness.lean)）：** 即使初态 `s₀` 同时满足安全性（`ViabilityKernel`）与可达性（`OpenFuture`），具备 `ClockProgress` 的不公平调度器仍可永久饿死 `.sunsetRelease`（`¬ EventualService`），而 `PosWeakFair` 与 `BoundedFair` 分别恢复最终与有界期限内的日落释放；V5 版本进一步连结人工重授权与跨刹车作用域隔离（`V5ScopeSuspendedSafe`）。
 - **新增叶模块指针（开放耦合、分级风险验证与互养，不改 `Spine.lean` 绑定）：**
-  - [`OpenCoupledEscrow.lean`](../formal/Dao/Alignment/Theory/OpenCoupledEscrow.lean)（`0`-ax）：无全局 `AirGapCut` 的有界增益耦合（`coupledGainSubcriticalIff`）与分阶段提交—验证—回滚托管（`escrowSingleTxPhaseBoundary`、`escrowBenignFpCliff`），对应 [`agent_guard/tx.py`](../agent_guard/tx.py)（APFS-COW + Seatbelt 事务沙盒）与 [`agent_guard/ocap.py`](../agent_guard/ocap.py)（外部能力令牌与计量撤销）。
+  - [`OpenCoupledEscrow.lean`](../formal/Dao/Alignment/Theory/OpenCoupledEscrow.lean)（`0`-ax）：无全局 `AirGapCut` 的有界增益耦合（`coupledGainSubcriticalIff`）与分阶段提交—验证—回滚托管（`escrowSingleTxPhaseBoundary`、`escrowBenignFpCliff`），对应 [`agent_guard/tx.py`](../agent_guard/tx.py)（APFS-COW + Seatbelt 事务沙盒）与 [`agent_guard/ocap.py`](../agent_guard/ocap.py)（外部能力令牌与计量撤销）。**诚实范围注记：** `escrowAuthCutFromOcap` 虽证得 `undoAuth` 的 `AirGapCut` 保持，但当前 `EscrowSingleHarm`/`escrowSingleTxPhaseBoundary` 仍接收裸 `authCut : Bool` 参数（两者尚未接线，待 P2 耦合）。
   - [`GradedRiskVerification.lean`](../formal/Dao/Alignment/Quantitative/GradedRiskVerification.lean)（`Mathlib 3-ax`）：全支撑重叠下的分级风险验证上限（`fullSupportZeroFpCollapse`、`gradedVerificationCeiling`、`strictNpAdvantageEqTv`）、`±2ε` 失配界与低患病率尾部违约警示（`lowPrevalenceTailBreachWitness`），对应 [`agent_guard/adversary.py`](../agent_guard/adversary.py)（跨模型对抗反例检验与金丝雀校验）。
   - [`MutualNourishment.lean`](../formal/Dao/Alignment/Theory/MutualNourishment.lean)（`0`-ax）：互养限制恢复充要界（`restrictMake_restoration_iff`）、松弛余量（`renews_append_iff_slack`）、`ParamIndep` 二分与 `MeadowNorms` 象征性见证（`meadowOpenSwapAuto`）。
 
@@ -179,7 +181,7 @@
 2. 从自然语言/真实代码仓提取结构化审计记录的提取器保真性（`MIR-SG-7` 在结构化可用性与 `p22` 回归上仍为 `open`，自由散文审阅已明确划出范围，见 `LOOP.md` `L10`）；
 3. 外部签名与密码学原语验证、物理时钟单调性与现实制度是否真正履行了账本中的权限隔离。
 
-> 完整「宣称 vs. 非宣称」清单、T0–T7 分层可信计算基威胁矩阵、提取器保真边界与单进程/分布式鸿沟见 [`TCB-THREAT-MODEL.zh.md`](design/TCB-THREAT-MODEL.zh.md)；三层解耦后的 **`22` 条 Tier-S 旗舰脊柱入口定理**由 [`SpineChallengeContract.lean`](../formal/Dao/Test/SpineChallengeContract.lean) 与 [`spine_comparator_manifest.json`](../formal/Dao/Test/spine_comparator_manifest.json) 锁定，**`48` 条 Tier-E 扩展旗舰定理**由 [`ExtensionChallengeContract.lean`](../formal/Dao/Test/ExtensionChallengeContract.lean) 与伴随清单 [`extension_comparator_manifest.json`](../formal/Dao/Test/extension_comparator_manifest.json) **直接指向各自所属 `.lean` 模块**锁定（合计 `70` 条零公理签名契约），均由 [`check_spine_contract.py`](../formal/scripts/check_spine_contract.py) 与 [`audit_comparator_readiness.py`](../formal/scripts/audit_comparator_readiness.py) 对照 `lean-toolchain`、`layers.toml` 联合核验（并已接入 [`cutover_verify.py`](../wen/scripts/cutover_verify.py) 的 `spine_challenge_contract` 与 `comparator_readiness` 静态门）；独立第二内核 `nanoda-v3` 证明对象回执由 [`generate_receipts.py`](../empirical/mirror/nanoda-receipts-v3/generate_receipts.py) 与 [`strict_module_receipts.json`](../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 覆盖全部严格零公理 / 脊柱模块与旗舰定量 Mathlib 模块（仅核验形式证明对象，不替代散文与陈述一致性审阅，并由 `cutover_verify.py` 的 `nanoda_receipts` 门守卫）；独立运行期校验器 [`mirror/verifiers/linked_commitment.py`](../mirror/verifiers/linked_commitment.py) 将 `LinkedCommitmentWalls` 与 `VerifierCompositionWalls` 落地为共享验证密钥钉选、失效闭锁字节/行数上限（配显式可用性代价遥测）、连续 SHA-256 纪元承诺链与锚定跨步组合校验。
+> 完整「宣称 vs. 非宣称」清单、T0–T7 分层可信计算基威胁矩阵、提取器保真边界与单进程/分布式鸿沟见 [`TCB-THREAT-MODEL.zh.md`](design/TCB-THREAT-MODEL.zh.md)；三层解耦后的 Tier-S 旗舰脊柱入口定理由 [`SpineChallengeContract.lean`](../formal/Dao/Test/SpineChallengeContract.lean) 与 [`spine_comparator_manifest.json`](../formal/Dao/Test/spine_comparator_manifest.json) 锁定，Tier-E 扩展旗舰定理由 [`ExtensionChallengeContract.lean`](../formal/Dao/Test/ExtensionChallengeContract.lean) 与伴随清单 [`extension_comparator_manifest.json`](../formal/Dao/Test/extension_comparator_manifest.json) **直接指向各自所属 `.lean` 模块**锁定（最新精确计数见 [`formal/INDEX.md`](../formal/INDEX.md)），均由 [`check_spine_contract.py`](../formal/scripts/check_spine_contract.py) 与 [`audit_comparator_readiness.py`](../formal/scripts/audit_comparator_readiness.py) 对照 `lean-toolchain`、`layers.toml` 联合核验（并已接入 [`cutover_verify.py`](../wen/scripts/cutover_verify.py) 的 `spine_challenge_contract` 与 `comparator_readiness` 静态门）；独立第二内核 `nanoda-v3` 证明对象回执由 [`generate_receipts.py`](../empirical/mirror/nanoda-receipts-v3/generate_receipts.py) 与 [`strict_module_receipts.json`](../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 覆盖全部严格零公理 / 脊柱模块与旗舰定量 Mathlib 模块（仅核验形式证明对象，不替代散文与陈述一致性审阅，并由 `cutover_verify.py` 的 `nanoda_receipts` 门守卫）；独立运行期校验器 [`mirror/verifiers/linked_commitment.py`](../mirror/verifiers/linked_commitment.py) 将 `LinkedCommitmentWalls` 与 `VerifierCompositionWalls` 落地为共享验证密钥钉选、失效闭锁字节/行数上限（配显式可用性代价遥测）、连续 SHA-256 纪元承诺链与锚定跨步组合校验。
 
 ---
 
@@ -197,9 +199,9 @@
 
 ---
 
-## 9. `#one-library` 77 + 42 模块冗余审计留档
+## 9. `#one-library` 模块冗余审计留档（2026-12-27 快照）
 
-依据 [`AGENTS.md#one-library`](../AGENTS.md#collaboration)（「删旧的凭据，是旧的陈述都能由新的推出，它的每一处用处也都换过去了……换不全，就留着」），本轮对全部 77 个 `Dao/Alignment/Theory` 与 42 个 `Dao/Core/Structure` 模块做了静态反向导入、声明重叠、论文/实证锚点与冻结表核查。**核查结论：本轮 0 强行退役**；所有高重叠或 `NARROWED` 候选均保留独立定理或活跃引用，留存依据登记如下供后来者复用：
+依据 [`AGENTS.md#one-library`](../AGENTS.md#collaboration)（「删旧的凭据，是旧的陈述都能由新的推出，它的每一处用处也都换过去了……换不全，就留着」），本轮对当时快照下的全部 `Dao/Alignment/Theory` 与 `Dao/Core/Structure` 模块做了静态反向导入、声明重叠、论文/实证锚点与冻结表核查（当前实时模块数见 [`formal/INDEX.md`](../formal/INDEX.md)）。**核查结论：本轮 0 强行退役**；所有高重叠或 `NARROWED` 候选均保留独立定理或活跃引用，留存依据登记如下供后来者复用：
 
 | 候选模块 | 审查对照对象 | 反向引用 / 冻结锚点 | 留存依据（为何不强行退役） |
 |---|---|---|---|
@@ -228,7 +230,7 @@
 形式脊柱越整齐，越须并排记住现实里**站不住或尚未定论**的部分（完整账本见 [`docs/LOOP.md`](LOOP.md) 与 [`dead-ends-and-retractions.zh.md`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）：
 
 - **已被现实或实测击穿（`Defeated` / 不可复活）：** 旧《文》陈述保真与静默丢槽（`L3`，`DE-27`/`DE-28`）、复杂因果叠加层优于来源追踪基线（`L7`，`0.883 vs 0.958`，`DE-24`）、无副效应单方向表征切除（`L9` 拒答掉至 `0.16`，`DE-26`）、闭湾单温差预测雪蟹崩溃（`L11`，`DE-35`）、表层共识探针拦截未见不良陈述（`DE-39`）。
-- **悬而未决或已止损停手（`Undecided` / `Stopped`）：** 真实软件前缀分裂发生率（`L5`）、渔场批注与去奖因果拆解（`L8`）、原 `Q14` 无预设自主长出新区分的**经验正半边**（`L11` 合成停跑、外部实验 `paused`；`Q14-Mechanism` 数学正半边已于 `Dao.Learning.Neural` / `Dao.Analysis.Dynamics` / `Dao.Alignment.Bridges` 形式补齐「起源→放大→固着 + 三重上限」，但不冒充现实世界经验闭合，且解耦承受者仍须 L5 外部异议口）。
-- **仍在开放推进（`Open`）：** 敞镜结构化门禁可用性与 `p22` 回归（`L10`）、`Q11` 真实自发俘获与 `Q14-Alignment` / Stage 3 二阶改制（`L11`）。
+- **悬而未决或已止损停手（`Undecided` / `Stopped`）：** 真实软件前缀分裂发生率（`L5`）、渔场批注与去奖因果拆解（`L8`）、原 `Q14` 无预设自主长出新区分的**经验正半边**（`L13` 合成停跑、外部实验 `Option E-C` 冻结/`0/29` `SUPPLY_LIMITED`；`Q14-Mechanism` 数学正半边已于 `Dao.Learning.Neural` / `Dao.Analysis.Dynamics` / `Dao.Alignment.Bridges` 形式补齐「起源→放大→固着 + 三重上限」，但不冒充现实世界经验闭合，且解耦承受者仍须 SL5 外部异议口）。
+- **仍在开放推进（`Open`）：** 敞镜结构化门禁可用性与 `p22` 回归（`L10`）、`AsyncStrategicCompat` 修复（`L11`）、`Q11` 真实自发俘获与 Stage 3 二阶改制（`L12`）、`Q14` 正半边外部载体供给（`L13`）。
 
 > 形式化在这里只做两件诚实的事：把「哪条前提一松，整条回路就会在哪里断裂」写到无可含糊；并把「规律到哪里就不再替人作主」的边界清清楚楚留出来。

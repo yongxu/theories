@@ -52,7 +52,7 @@
 ### 2026-12-25 现状核对（并发合入与后续模块冻结）
 
 - **关于并发合入的 [`EndogenousSplittingBoundary.lean`](../../formal/Dao/Alignment/Theory/EndogenousSplittingBoundary.lean)（提交 `e9d9d6b4b9`，862 行，`#[]`，60 条显式顶层声明；配套说明见 [`Q14-ENDOGENOUS-SPLITTING-BOUNDARY.zh.md`](Q14-ENDOGENOUS-SPLITTING-BOUNDARY.zh.md)）**：该独立模块系在路径 B「不新开独立 Q14 Lean 模块」裁定并行落地时合入。它**进一步收紧负面边界**（单生命致命首次伤害下不可区分 `singleLifeIrreversibleNoSplit`、群体生存放大须先在支集内 `populationSelectionSeparatesIff`、支集外零起源 `noOriginOutsideSupport`），并**明确不闭合原 `Q14` 正半边**。其定位保持 `extension`、不作后续扩展起点。
-- **后续冻结约定**：自 2026-12-25 起，**冻结新建独立的 `formal/Dao/Alignment/Theory/*.lean` 模块**，除非某模块为现役运行时规格所直接必需，或按 [`AGENTS.md#one-library`](../../AGENTS.md#one-library) 用于替换/退役现有模块。
+- **后续冻结约定（2026-12-28 已撤回）：** 2026-12-25 曾约定冻结新建独立的 `formal/Dao/Alignment/Theory/*.lean` 模块（除非现役运行时规格必需或替换/退役旧模块）。**Ren 于 2026-12-28 正式撤回该按目录一刀切冻结**，改由 [`AGENTS.md`](../../AGENTS.md) 的 4 行提问式默认准入与两阶段冷读硬阻断规则取代（`Q14` 外部实证正半边 `Option E-C` 冻结不受影响）。
 - **账本同步注**：§6 公共账本草稿中的主体条目已分别通过 `ca5ef9eb69` 与本轮同步落地至 [`docs/LOOP.md`](../LOOP.md)、[`docs/LOOP-NOTES.md`](../LOOP-NOTES.md) 与 [`docs/design/README.md`](README.md)。
 
 ### 2026-12-26 进展注记：`Q14-Mechanism` 形式理论正半边补齐与对齐边界衔接
