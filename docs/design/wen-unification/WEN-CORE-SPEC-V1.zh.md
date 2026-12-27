@@ -77,11 +77,12 @@
 ## 3. 归纳类型与归约子模型
 
 - 归纳声明：`立型 Name|EnName 归 RecName|EnRec [设阶 ...] [壁 ...] (params...) : arity | 构 Ctor|EnCtor (fields...) : ret`。
-- 消去/模式匹配（`析` Tier 1）：`析 scrutinee, ... [归 motive] { | pat, ... => body ... }`，在 `elab_bridge/`（`sugar.rs` / `bidir_sugar.rs`）中直接降级为真实 `Tm::Rec(g, rec_ls)`（按 `info.large` 决定是否前置动机宇宙阶），绝不使用 `Fix` 或 `Sort(0)` 占位符，且不引入 Axiom K。支持：
+- 消去/模式匹配（`析` Tier 1 + Wave 2 携带子句）：`析 scrutinee, ... [携 (h1, h2, ...)] [归 motive] { | pat, ... => body ... }`（英文 `match s generalizing ...`），在 `elab_bridge/`（`sugar.rs` / `bidir_sugar.rs`）中直接降级为真实 `Tm::Rec(g, rec_ls)`（按 `info.large` 决定是否前置动机宇宙阶），绝不使用 `Fix` 或 `Sort(0)` 占位符，且不引入 Axiom K。支持：
   - 缺支报错显式点名缺失构造子；
   - 递归分支可选省略尾部 `ih`（仅接受精确 `nf` 或 `nf + nr` 参数个数）；
   - 嵌套构造子模式、单条尾部 `_` 通配分支（非尾部/多重/冗余 `_`、重叠/重复行及非线性重绑均按规则 A1 拒收）；
   - 多目标匹配 `析 a, b { ... }` 与 `MetaCtx` 动机推断（经 `bidir` 路由）；
+  - **携带子句 `携 (h1, h2)` / `generalizing`（Wave 2）**：`携`/`generalizing` 仅为上下文关键字（不占用全局保留词）；将所列局部前提/假设抽象进 `Tm::Rec` 动机（`lift_convoy_into_motive` + `peel_convoy_pis`）并保持纯 `Tm::Rec` 降级与零 Axiom K；仍受 `Prop` 大消去门禁约束；非法/未知/重复/待析目标自身/`_`/空列表/尾逗号一律拒收 `E-GEN-MATCH`；
   - 死旧 2-binder `拆` 路径已从 `sugar.rs` 移除，`拆 ... 得` 对外契约（`UN1`–`UN6`）不变。
 - `拆 ... 得` 可读解包糖：
   - 语法：`拆 s 得 (a, b, ...); body`（或 `unpack s as (a, b, ...); body`；支持 0 字段 `拆 u 得 (); body`、1 字段、2 字段、3+ 字段及参数化非索引单构造子归纳类型）；
@@ -92,6 +93,10 @@
   - 语法：在 `定义`/`律曰` 参数列表、返回类型前置 `∀ {x : T}`、`立型`/`构` 参数或字段中支持 `{x : T}`，在定义/律/`∀`/`λ` 中亦支持省略类型的 `{x}`（`立型`/`构` 中无类型 `{x}` 显式拒收 `E-GEN-SYNTAX`）；
   - 补全机制：调用处由局部期望类型与后续实参类型经一阶合一（`MetaCtx`）确定性求解（含归纳类型构造子的参数与字段隐式掩码拼接、以及局部高阶隐参变量 `(f : ∀ {A}, A → A)` 的直接应用与原样传递）；显式 `@name` 关闭隐参插入；
   - 规则 A1 失败即拒收：任一隐式参数无法唯一确定（`E-GEN-UNSOLVED-META`，点名被调项与隐式参数）或出现歧义/循环/越界（`E-GEN-AMBIGUOUS` / `E-GEN-OCCURS` / `E-GEN-SCOPE`）一律显式拒收，绝不猜默认类型。
+- 作用域内典例解析 Tier B1（`{{x : T}}` + `典例`/`inst_def`，严格 depth-0）：
+  - 语法：支持 `{{x : T}}` 实例绑定参数与 `典例`/`inst_def` 声明（必须给出真实构造项 `:= <实现项>`，拒绝无证公设 `Posited`；`典例` 自身含 `{{...}}` 或未决参数将被拒收，仅支持可由目标唯一确定的普通 `{...}` 隐式参数）；
+  - 严格 depth-0 与规则 A1：仅在当前作用域的局部 `{{...}}` 与已登记 `典例` 中单层比对，不做递归链式合成（Tier B2 递归典例解析仍未实现/开放）；零匹配报 `E-GEN-NO-INSTANCE`，多重匹配或未决元/局部候选含未决元报 `E-GEN-INST-AMBIGUOUS`（含不同 `Prop` 证明的菱形冲突须严格 `def_eq_ground` 相等，并提示 `(@ callee ...)` 显式逃生口），超预算/读错候选报 `E-GEN-INST-LIMIT`；
+  - 跨篇与承接边界：`引` 仅导入/导出 `Reach::Out` 典例；`carry`（`设`/`承设`）拒绝在携带所设的语句中隐式触发实例合成（避免所设混入实例搜索，提示改用 `(@ ...)`）；回滚同步恢复 `instances` 与 `instance_masks`。
 
 ### 3.0 `引`：取用公共库里的字
 
@@ -121,10 +126,11 @@
 - 与步证 `证以步：起 e0 = e1 由 pf1 ... 止`（单步亦显式加注 `: e0 = e1` 防伪右式）及等式重写/传输糖无缝协同：
   - **带显式上下文重写/传输**：`由 换 eq 于 ctx` / `由 逆换 eq 于 ctx`（要求 `ctx : A → B` 非依赖函数，编译为 `(@ 同映 u v)`，直接消除规则 A1 多红克斯歧义；非法上下文报 `E-GEN-REWRITE-TYPE`）与 `换 eq 于 P 得 pf` / `逆换 eq 于 P 得 pf`（要求 `P : A → 理境`，编译为 `(@ 同延 u)`）；
   - **序列重写/传输链**：`由 换 [r1, 逆 r2, r3 于 ctx, ...]`（编译为 `(@ 同传 u)` 链）与 `换 [r1, 逆 r2, ...] 得 pf`（编译为嵌套 `(@ 同延 u)`）；空列表与 `逆换 [...]` 报 `E-GEN-SYNTAX`，中间步出现 ≥2 处匹配或 ≥2 组实例化一律按规则 A1 报 `E-GEN-REWRITE-AMBIGUOUS`（零猜测），强制以 `于 <ctx>` 指定位置。
-- **零 TCB 策略 Tier 1（[`tactics.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/tactics.rs)，`#![no_std]` + `alloc`、`#![forbid(unsafe_code)]`、零浮点）**：直接展开为受 `WenLiLaw` 核验的内核项，无全局 `@[simp]` 库、无 `整`（`ring`）、无完整 tactic monad；三个关键字均受遮蔽保护（被 `设` 或已定义词遮蔽时不触发）：
+- **零 TCB 策略 Tier 1 / Tier 2a（[`tactics.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/tactics.rs)，`#![no_std]` + `alloc`、`#![forbid(unsafe_code)]`、零浮点）**：直接展开为受 `WenLiLaw` 核验的内核项，无全局 `@[simp]` 库、无 `整`（`ring`）、无完整 tactic monad；各策略关键字受遮蔽保护（`由证`/`by` 仅在未被遮蔽且紧跟 `{` 时触发，步骤关键字仅作上下文关键字，不占用全局保留词）：
   - **`反` / `rfl`**：闭合定义等价的等式目标；
   - **`简证 [r1, 逆 r2, ...] [展]` / `simp`**：仅按显式有序列表重写（跳过含未解 `∀` 元的引理），`展`/`unfold` 单波展开非 `Hidden`/`Posited` 定义，内置精确项 + FNV 哈希环检测（`E-GEN-TACTIC-LOOP`）与 `MAX_SIMP_STEPS = 64` 及 `sem.exhausted()` 预算守卫（`E-GEN-TACTIC-LIMIT`）；
-  - **`算证 [h1, ...]` / `omega`**：Tier 1 Peano 线性算术（`数零`/`数继`/`数加` 及常数倍，拒绝 `数减` 与非线性 `数乘`），经 AC 归一化 + 消去 + 闭合器生成真实 `(@ 同 ...)` 证明，硬上限 `MAX_PEANO_CAP = 64`（含 `k * total_weight(b)`，`E-GEN-TACTIC-LIMIT`）。
+  - **`算证 [h1, ...]` / `omega`**：Tier 1 Peano 线性算术（`数零`/`数继`/`数加` 及常数倍，拒绝 `数减` 与非线性 `数乘`），经 AC 归一化 + 消去 + 闭合器生成真实 `(@ 同 ...)` 证明，并含 Tier 2a 有界 `i128` Fourier-Motzkin / Farkas 证明扩展（`MAX_FM_ROWS = 48`、`MAX_FM_VARS = 16`）；硬上限 `MAX_PEANO_CAP = 64`（同时约束 `sum(|coeff|) <= 64`、`|constant| <= 64` 及总 Peano 组合权重 `<= 64`，超限报 `E-GEN-TACTIC-LIMIT`）；`shift1` 统一共享 `sem.steps()` 预算；
+  - **`由证 { ... }` / `by { ... }` 顺序策略块（Tier 2a）**：支持步骤 `入`/`intros`、`假`/`assumption`（严格规则 A1，多匹配报 `E-GEN-TACTIC-AMBIGUOUS`，无匹配报 `E-GEN-TACTIC-UNSOLVED`）、`反`/`rfl`、`即`/`exact`、`简证`/`simp`、`算证`/`omega`、`成`/`ctor`，以及省略归纳动机的 `归 x { ... }`/`induction`（`abstract_var_for_motive` 纯降级为 `Xing`/`Tm::Rec` 并经 `WenLiLaw` 核验）。
 
 ---
 
@@ -228,7 +234,7 @@
   - 内核身份：`face: FaceId`、`root: RootId`（由 `daoli-wen-ti` 对两带规范 DAG 计算 SHA-256）、`wall_bits`、`stratum`；
   - 双版规范文本：`canonical_zh_wenz`、`canonical_en_wenz`；
   - 独立回读证明标志：`dual_edition_verified: bool`——每次封存均从**空库**分别以 `Skin::Zh` 与 `Skin::En` 全量重解析并经 `WenLiLaw` 核验入库，逐篇比对 `id`、`FaceId`、`RootId` 全部逐位相等；
-  - 完整表层上下文：`verbatim_chapter_source`、`notations_after`、`precedence_after`，以及 `GeneralBundle` 上的 `active_notations`、`active_precedence`、`active_derived_rules` 与确定性哈希 `surface_conventions_sha256`（域分隔符 `"WEN_SURFACE_CONV_V1"`）。
+  - 完整表层上下文：`verbatim_chapter_source`、`notations_after`、`precedence_after`，以及 `GeneralBundle` 上的 `active_notations`、`active_precedence`、`active_derived_rules`、`active_instances` 与确定性哈希 `surface_conventions_sha256`（域分隔符 `"WEN_SURFACE_CONV_V1"`；仅当 `active_instances` 或章节 `instances_after` 非空时追加 `b"INSTANCES_V1"` 域分隔哈希，无典例篇保持历史哈希零变化）。
 - **G2 表层漂移检测（`compare_bundles`）**：当两份交付包所有章节 `FaceId`/`RootId` 完全相同而记法/定读/推法任一不同时，显式置位 `kernel_identical_but_surface_divergent == true`。
 - **G7 四态认知区分（`EquivalenceVerdict` → JSON）**：
   - `DefinitionallyEquivalent` / `PropositionallyEquivalent`（零传递 `Posited`）→ `DING`（定）
@@ -281,13 +287,14 @@
 | **`Sem` 等式/同余与重写糖**（变长 `同传`、多元 `同映`、`于 <ctx>` 上下文重写/传输、`换 [...]` 序列链） | ✅ 已实现 | 保留显式 `(@ ...)`、6 参回退、规则 A1 中间步歧义拒收与双版一致，见 `b2b_upgrades.rs` |
 | `引` 取用公共库（原有 `.wenz` 单元与 `.gwen` 公共篇） | ✅ 已实现 | 见 §3.0；[`library_import.rs`](../../../wen/crates/daoli-wen-skin/tests/library_import.rs) |
 | `拆 ... 得` 可读解包糖（单构 0/1/2/3+ 字段、参数化非索引非递归、右嵌套二元积） | ✅ 已实现 | 依赖动机、多构造子、递归或带索引归纳类型仍显式拒收 `E-GEN-UNPACK`（须用显式 `析 … 归`） |
-| 确定性局部隐式参数 `{x : T}` / `{x}`（含构造子字段、局部高阶隐参、`@` 显式关闭与规则 A1 零猜测拒收） | ✅ 已实现 | `b2b_upgrades.rs`；自动类型类/实例解析仍未实现 |
+| 确定性局部隐式参数 `{x : T}` / `{x}`（含构造子字段、局部高阶隐参、`@` 显式关闭与规则 A1 零猜测拒收） | ✅ 已实现 | `b2b_upgrades.rs` |
+| **作用域内典例解析 Tier B1**（`{{x : T}}` + `典例`/`inst_def`，严格 depth-0、规则 A1、`INSTANCES_V1` 条件哈希、`carry` 拒收、`引` 仅 `Reach::Out`） | ✅ 已实现（Tier B1） | [`instances.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/instances.rs) / `instances_b1.rs`；菱形 `Prop` 冲突须严格 `def_eq_ground` 相等 |
 | 双版 `Skin::Zh`/`Skin::En` 空库回读 `FaceId`/`RootId` 校验 | ✅ 已实现 | 每个 `VerifiedChapter` 封存即验 |
 | `GeneralBundle` + `surface_conventions_sha256` + G2 检测 + G7 四态 JSON | ✅ 已实现 | `bundle.rs` / `json.rs` |
-| 自动类型类解析（Typeclass / Instance resolution） | ⏳ 未实现（开放） | 当前隐式参数 `{x}` 仅作确定性局部一阶合一，不做全局实例搜索 |
-| **`析` 模式匹配 Tier 1**（缺支点名构造子、可选尾部 `ih` 省略 `nf`/`nf+nr`、嵌套构造子模式、单条尾部 `_` 通配、多目标 `析 a, b { ... }`、`MetaCtx` 动机推断） | ✅ 已实现 | `b2b_upgrades.rs`；死旧 2-binder `拆` 路径已移除，`拆 ... 得` `UN1`–`UN6` 不变；纯 `Tm::Rec` 编译（无 Axiom K） |
+| 递归链式类型类解析（Tier B2 recursive instance chaining / priorities） | ⏳ 未实现（开放） | 当前 Tier B1 严格限 depth-0 单层匹配，禁止递归搜索与优先级猜测 |
+| **`析` 模式匹配 Tier 1 + Wave 2 携带子句**（缺支点名构造子、可选尾部 `ih` 省略 `nf`/`nf+nr`、嵌套构造子模式、单条尾部 `_` 通配、多目标 `析 a, b { ... }`、`携 (h1, h2)`/`generalizing`、`MetaCtx` 动机推断） | ✅ 已实现 | `b2b_upgrades.rs`；死旧 2-binder `拆` 路径已移除，`拆 ... 得` `UN1`–`UN6` 不变；纯 `Tm::Rec` 编译（无 Axiom K） |
 | 任意形状归纳类型的 `拆`（含索引、多构造子、递归或依赖动机） | ⏳ 未实现（开放） | 目前显式拒收 `E-GEN-UNPACK`，须改用显式 `析 … 归` |
 | 宇宙多态函数的样例试算（`compare_definitions` / `compare_definitions_at_levels`） | ✅ 已实现 | 经 `MetaCtx` 推断宇宙阶并新增显式 `compare_definitions_at_levels`；规则 A1 对歧义 `max` 与无约束/幽灵 `Sort u` 拒收 `E-GEN-CMP`（提示改用 `compare_definitions_at_levels`）；两侧在相同具体阶上经 `kernel_def_eq_probe` 独立校验，`Prop`（`Sort 0`）留 `Unresolved`/`WEI`，`AgreedOnSamplesOnly` 仍标 `WEI`（见 `general_compiler.rs`） |
 | Level-0 自举元核验器（在《文》内部自证 `WenLiLaw` 可靠性） | 🚫 受分层边界限制 | 依 `SelfReferenceBoundary.noTotalSelfTruthPredicate`，须在 Level-1 进行 |
-| **零 TCB 策略 Tier 1**（`反`/`rfl`、显式列表 `简证`/`simp`、Peano `≤ 64` `算证`/`omega`） | ✅ 已实现（Tier 1 有界） | `tactics.rs` / `tactics_wave1.rs`；无全局 `@[simp]`、无 `整`（`ring`）、无完整 tactic monad |
-| 通用 `tactic` monad / 全局 `@[simp]` / `整`（`ring`） / 一般整数 `omega` | ⏳ 未实现（开放） | 超出当前 Tier 1 有界零 TCB 策略范围 |
+| **零 TCB 策略 Tier 1 / Tier 2a**（`反`/`rfl`、显式列表 `简证`/`simp`、Peano `≤ 64` + 有界 `i128` FM `算证`/`omega`、`由证 { ... }` 顺序块与 `归 x { ... }` 动机省略） | ✅ 已实现（Tier 2a 有界） | `tactics.rs` / `tactics_wave1.rs` / `tactics_wave2.rs`；无全局 `@[simp]`、无 `整`（`ring`）、无完整 tactic monad |
+| 通用 `tactic` monad / 全局 `@[simp]` / `整`（`ring`） / 一般整数 `omega` | ⏳ 未实现（开放） | 超出当前 Tier 2a 有界零 TCB 策略范围 |
