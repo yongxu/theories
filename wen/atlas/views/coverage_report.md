@@ -2,15 +2,15 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **402/402**
+- Leaf Lean modules covered: **401/401**
 - Includes **14** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
-- Dynamics catalog entries: **247** (mapped: **220**, `unmapped_yet`: **27**)
-- Lean anchors verified: **2884/2884**
+- Dynamics catalog entries: **246** (mapped: **220**, `unmapped_yet`: **26**)
+- Lean anchors verified: **2879/2879**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
-- Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **434** (isolated dynamics: **0**)
-- **L1+L2 Lexical Precision**: **170/247** total (**170/241** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **81**
+- Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **433** (isolated dynamics: **0**)
+- **L1+L2 Lexical Precision**: **170/246** total (**170/240** non-Wasm) — `exact_primitive` dynamics: **117**, `exact_combinator` dynamics: **81**
 - Of the 213 compounds, **116** are names made here for a dynamic. **53** dynamics have an exact match only through such a name, which is no evidence that Chinese already says it.
 
 ## 4-Layer Architectural Coverage (`L1–L4` Disjoint)
@@ -19,17 +19,17 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 
 | Layer | Dynamics | Share |
 |---|---:|---:|
-| `L1_primitive` | 117 | 47.4% |
+| `L1_primitive` | 117 | 47.6% |
 | `L2_combinator` | 53 | 21.5% |
-| `L3_law` | 51 | 20.6% |
+| `L3_law` | 51 | 20.7% |
 | `L4_contract` | 6 | 2.4% |
-| `unrepresented` | 20 | 8.1% |
+| `unrepresented` | 19 | 7.7% |
 
 ## Dynamic Relations Graph (`dynamic_relations.json`)
 
-- Total edges: **434** | Isolated dynamics (degree 0): **0**
-- By type: `refines` **58**, `analogous_to` **24**, `instantiates` **60**, `lifts_to` **135**, `dual_of` **8**, `obstructs` **6**, `composes_with` **140**, `counter_regime_of` **3**
-- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **265**, `xmod_spine` **60**, `math_dual` **37**
+- Total edges: **433** | Isolated dynamics (degree 0): **0**
+- By type: `refines` **58**, `analogous_to` **24**, `instantiates` **60**, `lifts_to` **134**, `dual_of` **8**, `obstructs` **6**, `composes_with` **140**, `counter_regime_of` **3**
+- By evidence: `lean_refines` **54**, `lean_analogous` **18**, `lean_import` **264**, `xmod_spine` **60**, `math_dual` **37**
 
 ## Coverage by Rank
 
@@ -37,7 +37,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 |---|---:|---:|---:|
 | Core | 100 | 96 | 4 |
 | Analysis | 44 | 38 | 6 |
-| Learning | 26 | 23 | 3 |
+| Learning | 25 | 23 | 2 |
 | Alignment | 65 | 51 | 14 |
 | CrossRank | 12 | 12 | 0 |
 
@@ -90,7 +90,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Quarantined.HiddenWiring` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quarantined.LastReading` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-001` | 5 |
 | `Dao.Alignment.Quarantined.LocalOverwrite` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
-| `Dao.Alignment.Quarantined.OssCommitSplitBridge` **quarantined** | Alignment | `zero` | `D-ALN-038` | 2 |
+| `Dao.Alignment.Quarantined.OssCommitSplitBridge` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-038` | 2 |
 | `Dao.Alignment.Quarantined.PairErasure` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quarantined.PairReadout` **quarantined** **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Quarantined.PhasedCopy` **quarantined** **retracted** | Alignment | `zero` | `D-ALN-002` | 3 |
@@ -451,7 +451,6 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Learning.Neural.DepthCircuitSeparation` | Learning | `mathlib` | `D-LRN-021` | 3 |
 | `Dao.Learning.Neural.EoSConeProjection` | Learning | `mathlib` | `D-LRN-005`, `D-LRN-015`, `D-LRN-017` | 12 |
 | `Dao.Learning.Neural.EoSHypocoerciveTube` | Learning | `mathlib` | `D-LRN-005`, `D-LRN-015`, `D-LRN-016`, `D-LRN-017` | 15 |
-| `Dao.Learning.Neural.GenesisChainGeneralizations` | Learning | `mathlib` | `D-LRN-025` | 0 |
 | `Dao.Learning.Neural.NonConcentratedSpectralDiscovery` | Learning | `mathlib` | `D-LRN-023` | 3 |
 | `Dao.Learning.Neural.NonlinearSpectralDiscovery` | Learning | `mathlib` | `D-LRN-023` | 3 |
 | `Dao.Learning.Neural.ResidualAndNorm` | Learning | `mathlib` | `D-LRN-009` | 4 |
@@ -460,7 +459,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Learning.Neural.SymmetrySplitting` | Learning | `mathlib` | `D-LRN-023` | 3 |
 | `Dao.Learning.Neural.SymmetrySplittingDynamics` | Learning | `mathlib` | `D-LRN-023` | 3 |
 
-## `unmapped_yet` Dynamics (27)
+## `unmapped_yet` Dynamics (26)
 
 | ID | Rank | Family | Title | Modules |
 |---|---|---|---|---|
@@ -489,5 +488,4 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `D-CORE-099` | Core | `01_unfolding_time` | 异步交错、马祖尔凯维奇迹与构造性 FLP 阻障 | `Dao.Core.Communication.AsyncInterleaving` |
 | `D-CORE-100` | Core | `06_governance_timing_harmony` | 博弈均衡坍塌、布雷斯悖论、机制赤字与隔离托管重对齐 | `Dao.Core.Extensions.StrategicMultiAgent` |
 | `D-LRN-024` | Learning | `05_quant_learning_dynamics` | 开放组合区分创生账本与笨基线等价 | `Dao.Learning.Discrete.OpenCompositionalGenesis`, `Dao.Learning.Discrete.FiniteBudgetGenesis`, `Dao.Learning.Discrete.FiniteCapacityDilution`, `Dao.Learning.Discrete.SlackPersistencePhase` |
-| `D-LRN-025` | Learning | `05_quant_learning_dynamics` | 高阶正交不变多线性矩与样本下界 | `Dao.Learning.Neural.GenesisChainGeneralizations` |
 | `D-LRN-026` | Learning | `05_quant_learning_dynamics` | 有限记忆流式学习器之样本与假设权衡壁 | `Dao.Learning.Neural.BoundedMemorySampleWall` |

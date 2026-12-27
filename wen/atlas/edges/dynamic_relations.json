@@ -2865,13 +2865,6 @@
       "note": "OpenCompositionalGenesis imports Observation FiberSplit to show support-preserving selection over stage n stays blind until non-associative encounter deposits a separating partner."
     },
     {
-      "from": "D-LRN-023",
-      "to": "D-LRN-025",
-      "type": "lifts_to",
-      "evidence": "lean_import",
-      "note": "GenesisChainGeneralizations imports NonlinearSpectralDiscovery and generalizes bilinear/cubic moment separation to arbitrary order k with O(d) invariance (orderKMomentOrthogonalInvariant, orderKPlusOneOddParityBlind, rotatedOrderDRecoveryWithLeCamFloor)."
-    },
-    {
       "from": "D-CORE-078",
       "to": "D-CORE-099",
       "type": "composes_with",

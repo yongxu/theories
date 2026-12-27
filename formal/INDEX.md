@@ -10,10 +10,10 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `419`
-- Axiom tiers: `263` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `124` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
-- Lifecycle tiers: `84` `spine`, `311` `extension`, `14` `quarantined`, `10` `tooling`
-- Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `7` `narrowed`
+- Total `.lean` files under `formal/Dao/`: `418`
+- Axiom tiers: `263` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `84` `spine`, `310` `extension`, `14` `quarantined`, `10` `tooling`
+- Status headers (`STATUS YYYY-MM-DD`): `11` `retracted`, `7` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `290` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `45`
 
@@ -26,7 +26,7 @@
 | [`Dao.Alignment.Quarantined.HiddenWiring`](Dao/Alignment/Quarantined/HiddenWiring.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Quarantined.LastReading`](Dao/Alignment/Quarantined/LastReading.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Quarantined.LocalOverwrite`](Dao/Alignment/Quarantined/LocalOverwrite.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Quarantined.OssCommitSplitBridge`](Dao/Alignment/Quarantined/OssCommitSplitBridge.lean) | 0-ax strict (quarantined) | quarantined | `quarantined` |
+| [`Dao.Alignment.Quarantined.OssCommitSplitBridge`](Dao/Alignment/Quarantined/OssCommitSplitBridge.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Quarantined.PairErasure`](Dao/Alignment/Quarantined/PairErasure.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Quarantined.PairReadout`](Dao/Alignment/Quarantined/PairReadout.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `narrowed` |
 | [`Dao.Alignment.Quarantined.PhasedCopy`](Dao/Alignment/Quarantined/PhasedCopy.lean) | 0-ax strict (quarantined) | quarantined | `quarantined`, `retracted` |
@@ -388,7 +388,7 @@ that the header does not name one yet.
 | [`Dao.Learning.Discrete.FiniteCapacityDilution`](Dao/Learning/Discrete/FiniteCapacityDilution.lean) | Finite-Capacity Dilution and Multi-Bit Conflict-Buffer Scaling | `finiteCapacitySurvivalThresholdIff`, `finiteCapacityVsInfiniteBlindWitness`, `conflictBufferLogScalingIff`, `dumbUniformDilutionMatchesWeakBias`, `finiteCapacityNormativeBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Learning.Discrete.OpenCompositionalGenesis`](Dao/Learning/Discrete/OpenCompositionalGenesis.lean) | Open Compositional Distinction Genesis Accounting | `openCompositionOriginDichotomy`, `dumbBlindCollisionMatchesAnyProposer`, `openCompositionalGenesisConcreteWitness` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Learning.Discrete.RelationalGenesis`](Dao/Learning/Discrete/RelationalGenesis.lean) | Discrete Residual, Attention and Slot Models | `pureChainDrainsVsResidualBusPreserves`, `boundedSlotsForceCollision` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Learning.Discrete.SlackPersistencePhase`](Dao/Learning/Discrete/SlackPersistencePhase.lean) | Phase Boundaries for Slack Persistence and Stepping-Stone Survival | `compartmentIsolationPreservesSteppingStone`, `mixingArbitrageEvictsSteppingStone`, `twoCompPhaseBoundaryIff`, `shockPeriodVsEvictionPhaseBoundary`, `fixedParameterTrajectoryOracleInvariant`, `budgetedActiveReallocationComparison`, `persistenceDynamicsCannotEntailPreference` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Learning.Discrete.SlackPersistencePhase`](Dao/Learning/Discrete/SlackPersistencePhase.lean) | Phase Boundaries for Slack Persistence and Stepping-Stone Survival | `compartmentIsolationPreservesSteppingStone`, `mixingArbitrageEvictsSteppingStone`, `twoCompPhaseBoundaryIff`, `shockPeriodVsEvictionPhaseBoundary`, `budgetedActiveReallocationComparison`, `persistenceDynamicsCannotEntailPreference` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 
 ### R2 Domains · Neural
 
@@ -402,7 +402,6 @@ that the header does not name one yet.
 | [`Dao.Learning.Neural.DepthCircuitSeparation`](Dao/Learning/Neural/DepthCircuitSeparation.lean) | Depth-2 DNF/CNF Exponential Lower Bounds vs. Linear-Size Layered Boolean Circuits for Parity | `parityBool_flipCoord`, `parityBool_true_card`, `parityDnfSizeLowerBound`, `parityCnfSizeLowerBound`, `linearCircuitComputesParity`, `shallowDnfParityPrefixSplit`, `exponentialDepth2VsLinearCircuitSeparation`, `circuitDepthTradeoffParamIndep` | Mathlib 3-ax | — | extension | `nanoda-v3` |
 | [`Dao.Learning.Neural.EoSConeProjection`](Dao/Learning/Neural/EoSConeProjection.lean) | Multi-Eigenvalue EoS Cone Projection and Mode-Selection LCP | `multiEosLcpIffConeProjection`, `multiEosLcpExistsUniqueOfSpd` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.EoSHypocoerciveTube`](Dao/Learning/Neural/EoSHypocoerciveTube.lean) | Multi-Eigenvalue EoS Hypocoercive Tube and Escape Wall | `multiEosDiscreteHypocoerciveContraction`, `multiEosCrossModeHardeningEscapeWall` | Mathlib 3-ax | — | extension | — |
-| [`Dao.Learning.Neural.GenesisChainGeneralizations`](Dao/Learning/Neural/GenesisChainGeneralizations.lean) | Generalized Multilinear Moment Ladder: Arbitrary Order `k` and `O(d)` Rotation Invariance | `orderKMomentOrthogonalInvariant`, `orderKPlusOneOddParityBlind`, `orderKMomentRecoversRotatedMultilinear`, `orderTwoMomentNonZeroOnConstantRepeated`, `rotatedOrderDRecoveryWithLeCamFloor` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.NonConcentratedSpectralDiscovery`](Dao/Learning/Neural/NonConcentratedSpectralDiscovery.lean) | Anisotropic Non-Concentrated Spectral Discovery (`Q14-Mechanism`: Beyond Covariance Isotropy) | `nonConcentratedBilinearEnergyLowerBound` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.NonlinearSpectralDiscovery`](Dao/Learning/Neural/NonlinearSpectralDiscovery.lean) | Rotation-Invariant Nonlinear Spectral Discovery and Finite-Sample Ladder Walls | `secondOrderSteinRotateLaw`, `secondOrderSteinBilinearOfIsotropic4`, `steinRank2OpOrthogonalInvariant`, `finiteSampleChebyshevNCrit`, `degreeDHypercubeLeCamSampleFloor`, `driftVelocityCadenceOutrunsGapMargin` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Learning.Neural.ResidualAndNorm`](Dao/Learning/Neural/ResidualAndNorm.lean) | Residual Streams, RMSNorm, AdamW and Edge of Stability | `preRmsNormSphereInvariance`, `edgeOfStabilityInstabilityWall` | Mathlib 3-ax | — | extension | — |
@@ -428,7 +427,7 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Alignment.Bridges.Mechanistic`](Dao/Alignment/Bridges/Mechanistic.lean) | Projected reports and a catalogue of mechanistic examples | `entangledSurgeryContinuousPareto` | Mathlib 3-ax | — | spine | `nanoda-v3` |
-| [`Dao.Alignment.Bridges.WorldCoupledGenesisBridge`](Dao/Alignment/Bridges/WorldCoupledGenesisBridge.lean) | World-Coupled Genesis Dynamics and Partition-Free Permutation-Equivariant Blanket Flow | `worldCoupledGenesisTwoWaySeparation`, `worldCoupledImpulseAmplificationWitness`, `fullPermEquivFlowCommutes`, `diagonalStaysLockedExpander`, `arbitraryBalancedBipartitionCondenses`, `bipartitionTracesToInitialOrdering`, `worldCoupledGenesisParamIndep` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Alignment.Bridges.WorldCoupledGenesisBridge`](Dao/Alignment/Bridges/WorldCoupledGenesisBridge.lean) | World-Coupled Genesis Dynamics and Partition-Free Permutation-Equivariant Blanket Flow | `worldCoupledGenesisTwoWaySeparation`, `worldCoupledImpulseAmplificationWitness`, `fullPermEquivFlowCommutes`, `diagonalStaysLockedExpander`, `bipartitionTracesToInitialOrdering`, `worldCoupledGenesisParamIndep` | Mathlib 3-ax | — | extension | — |
 
 ### R3 Systemic · Evidence
 
@@ -480,7 +479,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Quarantined.HiddenWiring`](Dao/Alignment/Quarantined/HiddenWiring.lean) | When does the identity of the received tray matter? | `noBlind010` | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Quarantined.LastReading`](Dao/Alignment/Quarantined/LastReading.lean) | Reading the copy only at a prescribed time | `laterIff` | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Quarantined.LocalOverwrite`](Dao/Alignment/Quarantined/LocalOverwrite.lean) | A pair of bits can hold two answers. Can both be rewritten? | `copiesIff` | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
-| [`Dao.Alignment.Quarantined.OssCommitSplitBridge`](Dao/Alignment/Quarantined/OssCommitSplitBridge.lean) | External OSS SZZ-strict finite-log split bridge (quarantined v2) | `ossW1RefutesExactCert` | 0-ax strict (quarantined) | — | quarantined | `quarantined` |
+| [`Dao.Alignment.Quarantined.OssCommitSplitBridge`](Dao/Alignment/Quarantined/OssCommitSplitBridge.lean) | External OSS SZZ-strict finite-log split bridge (quarantined v2) | `ossW1RefutesExactCert` | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Quarantined.PairErasure`](Dao/Alignment/Quarantined/PairErasure.lean) | Which side of a pair can forget? | `split` | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |
 | [`Dao.Alignment.Quarantined.PairReadout`](Dao/Alignment/Quarantined/PairReadout.lean) | Two anonymous bits with a joint reader | `flipsIff` | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `narrowed` |
 | [`Dao.Alignment.Quarantined.PhasedCopy`](Dao/Alignment/Quarantined/PhasedCopy.lean) | Copying the actual four-state receiver | `copiesIff` | 0-ax strict (quarantined) | — | quarantined | `quarantined`, `retracted` |

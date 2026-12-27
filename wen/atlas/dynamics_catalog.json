@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 402,
+  "total_leaf_modules": 401,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -396,7 +396,6 @@
     "Dao.Learning.Neural.DepthCircuitSeparation",
     "Dao.Learning.Neural.EoSConeProjection",
     "Dao.Learning.Neural.EoSHypocoerciveTube",
-    "Dao.Learning.Neural.GenesisChainGeneralizations",
     "Dao.Learning.Neural.NonConcentratedSpectralDiscovery",
     "Dao.Learning.Neural.NonlinearSpectralDiscovery",
     "Dao.Learning.Neural.ResidualAndNorm",
@@ -430,7 +429,8 @@
       "retracted"
     ],
     "Dao.Alignment.Quarantined.OssCommitSplitBridge": [
-      "quarantined"
+      "quarantined",
+      "retracted"
     ],
     "Dao.Alignment.Quarantined.PairErasure": [
       "quarantined",
@@ -6592,26 +6592,6 @@
       "pillar": "P4",
       "wall": "W1",
       "axiom_tier": "zero"
-    },
-    {
-      "id": "D-LRN-025",
-      "rank": "Learning",
-      "family": "05_quant_learning_dynamics",
-      "title": "高阶正交不变多线性矩与样本下界",
-      "summary": "Generalizes the bilinear/cubic moment separation in NonlinearSpectralDiscovery to arbitrary interaction order k and arbitrary O(d) orthogonal rotation Q. Proves exact O(d)-equivariance of the order-k multilinear cross-moment (orderKMomentOrthogonalInvariant), exact order-(k+1) odd-parity blindness on any sign-symmetric law (orderKPlusOneOddParityBlind), exact recovery of co-rotated order-k hypercube Rademacher multilinear interactions when queried at the rotated target tuple u vs vanishing on unaligned rotated basis tuples and mismatched orders m != k (orderKMomentRecoversRotatedMultilinear), explicit sharpness distinguishing raw multilinear cross-moments from mean-subtracted Stein/Hermite tensors on repeated directions (orderTwoMomentNonZeroOnConstantRepeated), and direct coupling of degree-d rotated recovery with the matching Omega(2^(d-1)) Le Cam sample floor on hypercubeRademacherLaw d (rotatedOrderDRecoveryWithLeCamFloor). Explicitly notes the C(d, k) basis-query cost and co-rotation requirement; strictly Q14-Mechanism foundational theory.",
-      "modules": [
-        "Dao.Learning.Neural.GenesisChainGeneralizations"
-      ],
-      "lean_anchors": [
-        "Dao.Learning.Neural.GenesisChainGeneralizations.orderKMomentOrthogonalInvariant",
-        "Dao.Learning.Neural.GenesisChainGeneralizations.orderKPlusOneOddParityBlind",
-        "Dao.Learning.Neural.GenesisChainGeneralizations.orderKMomentRecoversRotatedMultilinear",
-        "Dao.Learning.Neural.GenesisChainGeneralizations.orderTwoMomentNonZeroOnConstantRepeated",
-        "Dao.Learning.Neural.GenesisChainGeneralizations.rotatedOrderDRecoveryWithLeCamFloor"
-      ],
-      "pillar": "P2",
-      "wall": "W1",
-      "axiom_tier": "mathlib"
     },
     {
       "id": "D-CORE-099",
