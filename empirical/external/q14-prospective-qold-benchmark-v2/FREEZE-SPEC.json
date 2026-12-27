@@ -1,0 +1,39 @@
+{
+  "benchmark_id": "Q14-PROSPECTIVE-QOLD-BENCHMARK-V2",
+  "default_thresholds": {
+    "fisher_sided": "two",
+    "h1_min_rate_diff": "1/4",
+    "h1_pair_alpha": "1/20",
+    "h2_alpha": "1/20",
+    "h3_max_gap_over_maj": "1/8",
+    "max_direct_perm_enum": 50000,
+    "max_dp_work": 500000,
+    "mcnemar_sided": "two",
+    "min_discordant_pairs_per_stratum": 5,
+    "min_h1_colliding_pairs_per_stratum": 5,
+    "min_mixed_strata": 3,
+    "perm_mode": "auto",
+    "power_alt_prob": "4/5",
+    "power_min_target": "4/5",
+    "require_rate_denominators": true
+  },
+  "external_runs_performed": 0,
+  "freeze_date": "2026-12-27",
+  "freeze_note": "Experiment-local SHA-256 locks for PROTOCOL.md, evaluator.py, and test_evaluator.py ONLY. RESULTS.md and status.json are intentionally excluded to avoid circular self-locks. No external dataset is locked here and 0 external runs have been performed. Optional OSF public timestamping requires Ren authorization and has NOT been done.",
+  "locked_files_sha256": {
+    "PROTOCOL.md": "0f7fddede69a741deae3be9f5a33074493200e76397a94923202f62e7c4859dd",
+    "evaluator.py": "23ece5853e3e39af4abbe818a60878cfba8cc407f0244a583c8ce26fbb01c167",
+    "test_evaluator.py": "19a6e669a5fe4437f690f3d5cf52ce74fcf0805493f3efe28faf9ea6025c430c"
+  },
+  "no_live_code_reason": "Standalone prospective benchmark specification and pure-stdlib Python evaluator harness awaiting future external-world data (0 external runs, imports no repository mirror/formal/wen code).",
+  "osf_public_timestamped": false,
+  "q14_positive_half_closed": false,
+  "rational_format": "canonical reduced \"p/q\" string (q >= 1); input also accepts int or {\"num\": int, \"den\": int}",
+  "schema": "q14-prospective-qold-benchmark-freeze/v2",
+  "standing": "external-world",
+  "status_at_freeze": "FROZEN_AWAITING_EXTERNAL_DATA",
+  "tracks": [
+    "PROSP-ALIFE-CONT-2027",
+    "PROSP-BIO-CLONE-2027"
+  ]
+}
