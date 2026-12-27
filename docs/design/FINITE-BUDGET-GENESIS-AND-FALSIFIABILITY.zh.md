@@ -1,11 +1,11 @@
 # 有限预算下的组合起源、可证伪反免疫边界与自由松弛的存续条件
 
-> **文档定位（2026-12-27）**：理论综合与设计规格稿。本文把两条刚完成严格零公理（`#[]`）形式化的新支柱——[`FiniteBudgetGenesis.lean`](../../formal/Dao/Learning/Discrete/FiniteBudgetGenesis.lean)（提交 `aa0ee23c488770e2730af289ea9b534a0b399952`，Rank 2）与 [`FalsifiabilityBoundary.lean`](../../formal/Dao/Core/Structure/FalsifiabilityBoundary.lean)（提交 `36a75cc6b724bf10b23e98c5caebfdc1c7cec84c`，Rank 0）——与仓库既有的组合起源、分流漏斗、定量本体边界、可证伪归档、以及「生生不息之界」架构拧成一条统一线索，并正面追问一个更深的问题：**在真实生命、学习与组织系统里，用来保住深度跳板的自由松弛槽 $C_{\text{slack}}$，究竟凭什么没被局部效率竞争吞掉？**
+> **文档定位（2026-12-27）**：理论综合与设计规格稿。本文把两条刚完成严格零公理（`#[]`）形式化的新支柱——[`FiniteBudgetGenesis.lean`](../../formal/Dao/Learning/Discrete/FiniteBudgetGenesis.lean)（合入 `main` 提交 `fede4dd362`，并在后续收口中移除未用前提）与 [`FalsifiabilityBoundary.lean`](../../formal/Dao/Core/Structure/FalsifiabilityBoundary.lean)（合入 `main` 提交 `f3898e970d`，Rank 0）——与仓库既有的组合起源、分流漏斗、定量本体边界、可证伪归档、以及「生生不息之界」架构拧成一条统一线索，并正面追问一个更深的问题：**在真实生命、学习与组织系统里，用来保住深度跳板的自由松弛槽 $C_{\text{slack}}$，究竟凭什么没被局部效率竞争吞掉？**
 >
 > **诚实边界与未闭合声明**：
 > - **零外部实证宣称**：本文不含新的真实世界实验数据，也不把合成模型、纸笔推算或生物学类比冒充为已验证定理。
-> - **`Q14` 正半边依然保持 `open`**：[`docs/LOOP.md`](../LOOP.md) `L11` 中的原 `Q14` 正半边（「在无预置菜单、无预写电路、无外部注入的开放世界里自发长出全新区分」）维持 **`undecided / stopped`**（合成运行已停，外部运行因供给墙暂停/冻结，见 [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md)）。本文不关闭 `Q14`，也不改动 `docs/LOOP.md`、`docs/design/README.md` 或任何既有文件。
-> - **核验范围**：上述两个新 Lean 文件已在各自工作树通过单模块 `./lakew build` 与逐声明 `#print axioms`（全部 `does not depend on any axioms`、0 `sorry`）；截至本稿撰写时，它们尚未并入 `Dao.Learning.lean` / `Dao.Core.lean` 聚合桶，全量 `lake build`、`Dao.Test.Axioms` 与 `nanoda` 回执均未运行。
+> - **`Q14` 正半边依然保持 `open`**：[`docs/LOOP.md`](../LOOP.md) `L11` 中的原 `Q14` 正半边（「在无预置菜单、无预写电路、无外部注入的开放世界里自发长出全新区分」）维持 **`undecided / stopped`**（合成运行已停，外部运行因供给墙暂停/冻结，见 [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md)）。本文不关闭 `Q14`，也不改动 `docs/LOOP.md`。
+> - **核验范围**：上述两个新 Lean 文件已接入 [`Dao/Learning.lean`](../../formal/Dao/Learning.lean) / [`Dao/Core.lean`](../../formal/Dao/Core.lean) 聚合桶并登记于 [`formal/INDEX.md`](../../formal/INDEX.md) 与 [`docs/design/README.md`](README.md)，通过单模块 `./lakew build`、逐声明 `#print axioms`（全部 `does not depend on any axioms`、0 `sorry`）及独立第二内核 `nanoda-v3` 校验（见 `empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json`）；按本机验证规则，全量 `lake build`、`lake test` 与整树 `Dao.Test.Axioms` 未在本机运行。
 > - **沿用既有形式收窄（2026-12-27）**：下文引用既有模块时严格遵守 [`docs/LOOP-NOTES.md`](../LOOP-NOTES.md#l11) 记录的三项收窄：`CompoundingLockIn.stepCompounding` 为常速率线性加法且无条件忽略 `s.defectVisible`；`GenesisMechanismBridge` 中 `genesisObs` 丢弃 `w` 并用 `rfl` 消除；`GenesisChain` / `SymmetrySplittingDynamics` 预设 `t=0` 已有微差与固定 `pairIdx`。
 
 ---
@@ -40,7 +40,7 @@
 
 ### 1.2 结合子反证定理：破坏结合律只是必要条件，不是充分条件
 
-既然非结合性是逃离阶段 `0` 的前提，能否直接把“寻找不结合的三元组”当成万能的分离器？[`FiniteBudgetGenesis.lean`](../../formal/Dao/Learning/Discrete/FiniteBudgetGenesis.lean)（`aa0ee23c488770e2730af289ea9b534a0b399952`）给出了精准的双向界定：
+既然非结合性是逃离阶段 `0` 的前提，能否直接把“寻找不结合的三元组”当成万能的分离器？[`FiniteBudgetGenesis.lean`](../../formal/Dao/Learning/Discrete/FiniteBudgetGenesis.lean)（`fede4dd362`，已合入 `main`）给出了精准的双向界定：
 
 | 声明名 | 性质 | 精确陈述与含义 |
 |---|---|---|
@@ -64,11 +64,11 @@
 
 当预算只够先用廉价第一阶段（成本 `c1`、真阳性率 `tp/D`、假阳性率 `fp/D`）筛一轮，再把过筛对送进昂贵实测（成本 `c2`）时，精确盈亏边界完全可以不用浮点、也不用会截断的 `Nat` 减法写死。
 
-#### (a) `FiniteBudgetGenesis.lean` 的纯 `Nat` 精确界（`aa0ee23c488770e2730af289ea9b534a0b399952`）
+#### (a) `FiniteBudgetGenesis.lean` 的纯 `Nat` 精确界（`fede4dd362`，收口后 `triageBeatsBlindIff` 仅保留 `r ≤ M`）
 
 | 声明名 | 前提（均显式传入） | 精确结论（无浮点、代价差无截断减法） |
 |---|---|---|
-| `triageBeatsBlindIff` | `0 < M`, `0 < r ≤ M`, `0 < c2`, `0 < D`, `tp ≤ D`, `fp ≤ D` | `c1 * M * D + (r * tp + (M - r) * fp) * c2 < M * tp * c2 ↔ c1 * M * D + (M - r) * fp * c2 < (M - r) * tp * c2`。即：**筛查总开销 + 假阳性实测费 < 在 `M - r` 个无用对上省下的真阳性等价实测费**。 |
+| `triageBeatsBlindIff` | `r ≤ M` | `c1 * M * D + (r * tp + (M - r) * fp) * c2 < M * tp * c2 ↔ c1 * M * D + (M - r) * fp * c2 < (M - r) * tp * c2`。即：**筛查总开销 + 假阳性实测费 < 在 `M - r` 个无用对上省下的真阳性等价实测费**。 |
 | `singleBitBufferCeiling` | `r ≤ M`, `tp ≤ 2 * fp`（**显式外生前提**，Lean 不建模位宽 `L`） | `M * tp * c2 ≤ 2 * (c1 * M * D + (r * tp + (M - r) * fp) * c2)`；且当 `0 < c1 * M * D + r * tp * c2` 时**严格小于**。该定理以 `tp ≤ 2 * fp`（即 `f₁ ≥ r₁/2`，用以刻画平衡 1 对冲突缓冲区的假设情形）为**前提**而非从 `L = 1` 推得；在此前提下，两阶段分流相对于盲搜最多只有 **$2\times$ 的常数天花板**。 |
 | `spuriousFloodWorseThanBlind` | `0 < M`, `0 < c1`, `0 < D`, `tp ≤ fp` | `M * tp * c2 < c1 * M * D + (r * tp + (M - r) * fp) * c2`：一旦假阳性率追上真阳性率且筛查有正成本，两阶段分流**严格劣于盲搜**。 |
 | `triageBeatsBlindWitness` | `M=10, r=2, c1=1, c2=10, tp=8, fp=0, D=10` | 具体非空见证，验证高选择性筛查确实严格胜过盲搜。 |
@@ -95,7 +95,7 @@
 
 - **7 态非结合代数 `Step7`**（`.c, .u1, .u2, .s1, .s2, .aux, .hit`，`stepMeet`、`stepObs`、`stepSeed`、`StageTwoExactCompose`）：
   - `depthTwoSteppingStoneWitness`：目标对 `(.s1, .s2)` 在 `StageSame 0` **和** `StageSame 1` 上都不可区分；唯有合成到深度 2 的 `.u2 = stepMeet .u1 .c`（其中 `.u1 ∈ Gen 1`、`.c ∈ Gen 0`）才能分开 `(.s1, .s2)`；同时 `.u1` 恰好能分开一个更浅的辅助冲突 `(.aux, .s1)`，且 `.s1` 在 `(.u1, .c)` 上破坏结合律。
-- **灭绝墙 `strictFilterEvictsDepthTwoSteppingStone`**：只要阶段 1 使用一个 `SupportPreserving` 过滤器，清零所有在目标对 `(.s1, .s2)` 上没有即时分离能力的非种子伴侣（`hFiltDrop`），并需 `[∀ u, Decidable (G₀ u)]`，那么 `u₁` 必被淘汰；在任意精确阶段 2 合成 `StageTwoExactCompose` 下，系统永远产不出 `Gen 1` 之外的新伴侣，后续一切保支集运行都被锁死在 `FiberSplit`（无解码器）里。
+- **灭绝墙 `strictFilterEvictsDepthTwoSteppingStone`**：只要阶段 1 过滤器清零所有在目标对 `(.s1, .s2)` 上没有即时分离能力的非种子伴侣（`hFiltDrop`，无需额外假定过滤器自身保支集），并需 `[∀ u, Decidable (G₀ u)]`，那么 `u₁` 必被淘汰；在任意精确阶段 2 合成 `StageTwoExactCompose` 下，系统永远产不出 `Gen 1` 之外的新伴侣，后续一切保支集运行都被锁死在 `FiberSplit`（无解码器）里。
 - **具体打包见证 `step7WallAndExitsWitness`**：在 `Step7` 上同时实例化了灭绝墙、跨冲突借壳出路与中性松弛出路。
 - **规范边界 `finiteBudgetGenesisNormativeBoundary` 与 `step7PolicyNormativeBoundaryWitness`**：定义 `BudgetPolicy`（`hardFloor : U → Prop` 与 `slackCap : Nat`），复用 `Dao.Core.Kernel.Boundaries.ParamIndep` 与 `paramIndepRefutesClosedCert`，证明只要动力学律本身不依赖于 `BudgetPolicy`，它就既容许正松弛也容许零松弛策略，**绝推不出**应当采纳哪一道硬底线或多少松弛槽（`独 ⊭`）。*注：`step7PolicyNormativeBoundaryWitness` 通过 `paramIndepOfDynamics` 令 `dynLaw := fun _ _ => StageSame stepMeet stepObs stepSeed 1 .s1 .s2`（在构造上忽略 `BudgetPolicy`），是一个最小 `ParamIndep` 见证——它不声称更丰富的带容量约束动力学律绝不能依赖策略参数。*
 
@@ -117,7 +117,7 @@
 ### 2.1 历史溯源与现役重构
 
 - **【归档溯源 · `archive/v1-final`】** 本支柱继承自只读标签 `archive/v1-final` 中的 `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Verification.lean`（如 `VerifiableBy`、`RemainderBy`、`splitBy`、`insulates_iff_dense`、`Sequences.recurs_dense`、`Sequences.recurs_not_verifiable`）与综合页 `theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.zh.md`（表列 `T1.4`/`T1.6` 将有限前缀不自证与抗同向偏移校准对接到 Popper/Lakatos/Longino 科学哲学与 JCGM/GUM 计量学校准传统，历史试验 `@demarcation` 与 `@timed-lab` 亦记于该归档页——**注：现役重构不导入 `history/`，也不把归档合成实验当作现役闭环证据**）。
-- **【现役重构 · `#[]`】** [`FalsifiabilityBoundary.lean`](../../formal/Dao/Core/Structure/FalsifiabilityBoundary.lean)（提交 `36a75cc6b724bf10b23e98c5caebfdc1c7cec84c`，Rank 0，仅依赖 `Dao.Core.Kernel.FiniteLog`，共 **47** 条公开定理与 **24** 个公开类型/定义/结构，全部零公理、零 `sorry`）。
+- **【现役重构 · `#[]`】** [`FalsifiabilityBoundary.lean`](../../formal/Dao/Core/Structure/FalsifiabilityBoundary.lean)（提交 `f3898e970d`，Rank 0，仅依赖 `Dao.Core.Kernel.FiniteLog`，共 **47** 条公开定理与 **24** 个公开类型/定义/结构，全部零公理、零 `sorry`）。
 
 ### 2.2 开闭集分解与「壳—余（安全—活性）」分解
 

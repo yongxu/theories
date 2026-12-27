@@ -14,7 +14,7 @@
 - Axiom tiers: `244` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `118` Mathlib 3-ax, `12` quarantined strict `#[]`
 - Lifecycle tiers: `94` `spine`, `276` `extension`, `12` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `267` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `269` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `18`
 
 ## Quarantined Evidence (Tier 3)
@@ -168,7 +168,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | CoverSite, WallTaint, Precondition Fibers & Yu Maps | `globalGlueIffCompatCocone` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.DynamicWriteGraph`](Dao/Core/Structure/DynamicWriteGraph.lean) | Dynamic `WriteGraph` Evolution & Object-Capability Isolation | `notWriteClosureIffNonemptyAirGapCut`, `ocapNoPullTraceNonInterference` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Structure.EncounterSediment`](Dao/Core/Structure/EncounterSediment.lean) | Staged Encounters, Factor Sedimentation, and Scale Relativity | `behavioralAssocCollapsesStages`, `hammingSupportLowerBound`, `totalResetRecoveryIffExternalAnchor`, `externalParasiteIsomorphismWall` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
-| [`Dao.Core.Structure.FalsifiabilityBoundary`](Dao/Core/Structure/FalsifiabilityBoundary.lean) | Finite-Prefix Falsifiability Boundary, Hull–Remainder Split, and Anti-Insulation | `insulatesIffDense`, `splitHullRemainder`, `coShiftCalibrationBlindness` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Core.Structure.FalsifiabilityBoundary`](Dao/Core/Structure/FalsifiabilityBoundary.lean) | Finite-Prefix Falsifiability Boundary, Hull–Remainder Split, and Anti-Insulation | `insulatesIffDense`, `splitHullRemainder`, `coShiftCalibrationBlindness` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.GaugeAndCompositionalAtlas`](Dao/Core/Structure/GaugeAndCompositionalAtlas.lean) | Gauge Confounding, Controllable Chart Uniqueness & Compositional Atlas | `gaugePlantConfoundingObsTraceEq`, `uniqueChartIffTrivialStabilizer` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.GluingObstruction`](Dao/Core/Structure/GluingObstruction.lean) | Gluing Obstructions for Partial-Observation Multi-Agent Systems | `acyclicOverlapGluesGlobal`, `cycleGluesIffHolonomyFixpoint` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.GoingOn`](Dao/Core/Structure/GoingOn.lean) | What can go on for ever comes back to no less than it had | `goesOnIff`, `comesWithIff`, `hasADate` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -364,7 +364,7 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
-| [`Dao.Learning.Discrete.FiniteBudgetGenesis`](Dao/Learning/Discrete/FiniteBudgetGenesis.lean) | Finite-Budget Compositional Genesis Accounting | `associatorContrapositive`, `triageBeatsBlindIff`, `offConflictBlindspotZeroHit`, `strictFilterEvictsDepthTwoSteppingStone`, `finiteBudgetGenesisNormativeBoundary` | 0-ax strict `#[]` | — | extension | — |
+| [`Dao.Learning.Discrete.FiniteBudgetGenesis`](Dao/Learning/Discrete/FiniteBudgetGenesis.lean) | Finite-Budget Compositional Genesis Accounting | `associatorContrapositive`, `triageBeatsBlindIff`, `offConflictBlindspotZeroHit`, `strictFilterEvictsDepthTwoSteppingStone`, `finiteBudgetGenesisNormativeBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Learning.Discrete.OpenCompositionalGenesis`](Dao/Learning/Discrete/OpenCompositionalGenesis.lean) | Open Compositional Distinction Genesis Accounting | `openCompositionOriginDichotomy`, `dumbBlindCollisionMatchesAnyProposer`, `openCompositionalGenesisConcreteWitness` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Learning.Discrete.RelationalGenesis`](Dao/Learning/Discrete/RelationalGenesis.lean) | Discrete Residual, Attention and Slot Models | `pureChainDrainsVsResidualBusPreserves`, `boundedSlotsForceCollision` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 
