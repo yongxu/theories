@@ -80,7 +80,7 @@ A rank may import the ones above it and never the ones below. Alignment reaches 
 
 [Using the proofs](../docs/SDK.md#guarantees) has a longer table with the exact conditions.
 
-<!-- auto:quarantined_count -->12<!-- /auto:quarantined_count --> modules under [`Quarantined`](Dao/Alignment/Quarantined/) keep proofs whose reading as evidence was withdrawn or is held apart. [The index lists them](INDEX.md#quarantined-evidence-tier-3), and [How roles form](../docs/papers/how-roles-form/paper-zh.md) says why. They still compile, with `./formal/lakew build DaoQuarantined`, and use no axioms. No default target includes them. Outside that folder, only the axiom audit may import them.
+<!-- auto:quarantined_count -->14<!-- /auto:quarantined_count --> modules under [`Quarantined`](Dao/Alignment/Quarantined/) keep proofs whose reading as evidence was withdrawn or is held apart. [The index lists them](INDEX.md#quarantined-evidence-tier-3), and [How roles form](../docs/papers/how-roles-form/paper-zh.md) says why. They still compile, with `./formal/lakew build DaoQuarantined`, and use no axioms. No default target includes them. Outside that folder, only the axiom audit may import them.
 
 ## Build and check
 
