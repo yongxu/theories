@@ -597,7 +597,9 @@ where
         match matched.len() {
             0 => Ok(RecResult::NoInstance { saw_cycle }),
             1 => {
-                let (label, witness) = matched.pop().unwrap();
+                let Some((label, witness)) = matched.pop() else {
+                    return Ok(RecResult::NoInstance { saw_cycle });
+                };
                 Ok(RecResult::Resolved { witness, label })
             }
             _ => {

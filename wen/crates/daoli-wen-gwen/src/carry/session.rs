@@ -85,13 +85,18 @@ impl GeneralSession {
                 let kind = if body_kind == BodyKind::Posited { Kind::Posited } else { Kind::Law };
                 let parts = Parts { params, ty, value: Some(proof) };
                 let (p, after) = self.write(prior, kind, &name, &univs, &walls, &parts, pos)?;
-                let proof = p.value.unwrap();
+                let proof = p.value.ok_or_else(|| {
+                    GeneralError::new(CARRY, pos, format!("定律「{}」缺少证明体", name.zh))
+                })?;
                 let stmt = Stmt::Theorem { reach, body_kind, name, univs, walls, params: p.params, ty: p.ty, proof };
                 return Ok(Some((stmt, after)));
             }
             Stmt::Example { name, univs, walls, params, ty, proof } => {
                 let parts = Parts { params, ty, value: Some(proof) };
                 let (p, after) = self.write(prior, Kind::Example, &name, &univs, &walls, &parts, pos)?;
+                let proof = p.value.ok_or_else(|| {
+                    GeneralError::new(CARRY, pos, format!("例「{}」缺少证明体", name.zh))
+                })?;
                 let stmt = Stmt::Theorem {
                     reach: Reach::Out,
                     body_kind: BodyKind::Hidden,
@@ -100,7 +105,7 @@ impl GeneralSession {
                     walls,
                     params: p.params,
                     ty: p.ty,
-                    proof: p.value.unwrap(),
+                    proof,
                 };
                 return Ok(Some((stmt, after)));
             }

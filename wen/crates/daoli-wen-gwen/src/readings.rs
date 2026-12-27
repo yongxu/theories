@@ -143,7 +143,13 @@ impl Reading {
             Node::Done { term, .. } => Ok(term.clone()),
             Node::Open(e) => Err(e.clone()),
             Node::Arrow(..) => {
-                let mut cod = inside.pop().unwrap();
+                let Some(mut cod) = inside.pop() else {
+                    return Err(ParseError::new(
+                        "E-GEN-READ",
+                        self.start,
+                        "箭头读法缺少结论部分",
+                    ));
+                };
                 if let GenTerm::Arrow { doms: inner, cod: inner_cod } = cod {
                     inside.extend(inner);
                     cod = *inner_cod;
@@ -306,7 +312,14 @@ impl<'a> Parser<'a> {
             many => {
                 let clear: Vec<_> = many.iter().filter(|r| r.open().is_none()).collect();
                 let [a, second, ..] = clear[..] else {
-                    return Err(many.iter().find_map(|r| r.open()).unwrap().clone());
+                    if let Some(err) = many.iter().find_map(|r| r.open()) {
+                        return Err(err.clone());
+                    }
+                    return Err(ParseError::new(
+                        "E-GEN-AMBIGUOUS",
+                        self.base_offset + self.toks[start].start,
+                        "规则 A1 拒收：这一句不止一种读法，且无法确定唯一读法",
+                    ));
                 };
                 // Two of different kinds show best where the difference lies.
                 let b = clear.iter().find(|r| r.kind != a.kind).unwrap_or(&second);

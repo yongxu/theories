@@ -428,7 +428,9 @@ impl<'a> Parser<'a> {
             operands.push(self.parse_prefix_app_term(stops, stop_idents, stop_syms)?);
         }
         if ops.is_empty() {
-            return Ok(operands.pop().unwrap());
+            return operands
+                .pop()
+                .ok_or_else(|| ParseError::new("E-GEN-PARSE", self.pos(), "中缀表达式缺少操作数"));
         }
         let tree = self
             .prec

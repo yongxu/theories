@@ -427,7 +427,9 @@ impl<'a> Writer<'a> {
         let frame = Frame { turns: self.turns.len(), scope: self.scope.len(), in_blank: false, pieces: Vec::new() };
         self.frames.push(frame);
         let read = self.walk(text);
-        let frame = self.frames.pop().unwrap();
+        let Some(frame) = self.frames.pop() else {
+            return self.no(String::from("句式携境栈为空，无法结束当前句式"));
+        };
         let (body, own) = read?;
         if !self.strict() {
             return Ok((body, own));

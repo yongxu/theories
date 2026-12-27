@@ -142,7 +142,9 @@ pub fn lex_general(src: &str, extra_symbols: &BTreeSet<String>) -> Result<Vec<Ge
 
     while i < src.len() {
         let rest = &src[i..];
-        let c = rest.chars().next().unwrap();
+        let Some(c) = rest.chars().next() else {
+            break;
+        };
 
         // Skip whitespace
         if c.is_whitespace() {
@@ -168,7 +170,9 @@ pub fn lex_general(src: &str, extra_symbols: &BTreeSet<String>) -> Result<Vec<Ge
             let mut val = String::new();
             let mut closed = false;
             while i < src.len() {
-                let ch = src[i..].chars().next().unwrap();
+                let Some(ch) = src[i..].chars().next() else {
+                    break;
+                };
                 i += ch.len_utf8();
                 if ch == '"' {
                     closed = true;
@@ -203,7 +207,9 @@ pub fn lex_general(src: &str, extra_symbols: &BTreeSet<String>) -> Result<Vec<Ge
             let mut val = String::new();
             let mut depth = 1usize;
             while i < src.len() {
-                let ch = src[i..].chars().next().unwrap();
+                let Some(ch) = src[i..].chars().next() else {
+                    break;
+                };
                 i += ch.len_utf8();
                 if ch == '「' {
                     depth += 1;
@@ -231,7 +237,9 @@ pub fn lex_general(src: &str, extra_symbols: &BTreeSet<String>) -> Result<Vec<Ge
             let mut val = String::new();
             let mut closed = false;
             while i < src.len() {
-                let ch = src[i..].chars().next().unwrap();
+                let Some(ch) = src[i..].chars().next() else {
+                    break;
+                };
                 i += ch.len_utf8();
                 if ch == '〕' {
                     closed = true;
@@ -331,7 +339,9 @@ pub fn lex_general(src: &str, extra_symbols: &BTreeSet<String>) -> Result<Vec<Ge
         if is_ident_start(c) {
             i += c.len_utf8();
             while i < src.len() {
-                let ch = src[i..].chars().next().unwrap();
+                let Some(ch) = src[i..].chars().next() else {
+                    break;
+                };
                 // Allow `.` inside qualified English names like `Eq.refl` or `Nat.zero`
                 if ch == '.' {
                     let after = &src[i + 1..];

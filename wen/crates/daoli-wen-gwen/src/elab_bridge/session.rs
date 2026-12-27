@@ -17,11 +17,12 @@ impl GeneralSession {
                 > = const { std::cell::RefCell::new(None) };
             }
             BOOT.with(|cell| -> R<_> {
-                if cell.borrow().is_none() {
-                    let built = Self::build_bootstrap_state()?;
-                    *cell.borrow_mut() = Some(built);
+                if let Some(state) = cell.borrow().as_ref() {
+                    return Ok(state.clone());
                 }
-                Ok(cell.borrow().as_ref().unwrap().clone())
+                let built = Self::build_bootstrap_state()?;
+                *cell.borrow_mut() = Some(built.clone());
+                Ok(built)
             })?
         };
         #[cfg(not(feature = "std"))]
@@ -120,9 +121,9 @@ impl GeneralSession {
                         });
                     }
                     other => {
-                        if draft.is_none() {
+                        let d = draft.get_or_insert_with(|| {
                             let idx = self.chapters.len() + 1;
-                            draft = Some(ChapterDraft {
+                            ChapterDraft {
                                 id: format!("GEN-CH{idx}"),
                                 zh_label: format!("第{idx}篇"),
                                 en_label: format!("Chapter{idx}"),
@@ -132,9 +133,8 @@ impl GeneralSession {
                                 fill_backs: Vec::new(),
                                 source_chunks: Vec::new(),
                                 carried: Vec::new(),
-                            });
-                        }
-                        let d = draft.as_mut().unwrap();
+                            }
+                        });
                         d.source_chunks.push(slice);
                         self.process_statement(d, other, offset)?;
                     }
@@ -403,9 +403,9 @@ impl GeneralSession {
                     });
                 }
                 other => {
-                    if draft.is_none() {
+                    let d = draft.get_or_insert_with(|| {
                         let idx = self.chapters.len() + 1;
-                        draft = Some(ChapterDraft {
+                        ChapterDraft {
                             id: format!("GEN-CH{idx}"),
                             zh_label: format!("第{idx}篇"),
                             en_label: format!("Chapter{idx}"),
@@ -415,9 +415,8 @@ impl GeneralSession {
                             fill_backs: Vec::new(),
                             source_chunks: Vec::new(),
                             carried: Vec::new(),
-                        });
-                    }
-                    let d = draft.as_mut().unwrap();
+                        }
+                    });
                     d.source_chunks.push(String::from(slice));
                     self.process_statement(d, other, offset)?;
                 }
@@ -1492,6 +1491,7 @@ pub(super) fn push_admitted_chapter(session: &mut GeneralSession, u: UnitAst, fa
     let canonical_en_wenz = zi_to_wenz(&session.table, zi, Skin::En)
         .map_err(|e| GeneralError::new("E-GEN-PRINT", 0, format!("无法印出英文 .wenz: {e}")))?;
     let root = zi.root();
+    let last_chapter_id = u.id.clone();
     session.chapters.push(VerifiedChapter {
         id: u.id,
         zh_label: u.zh_label,
@@ -1517,7 +1517,7 @@ pub(super) fn push_admitted_chapter(session: &mut GeneralSession, u: UnitAst, fa
         carried: Vec::new(),
         carried_from: None,
     });
-    session.last_chapter_id = Some(session.chapters.last().unwrap().id.clone());
+    session.last_chapter_id = Some(last_chapter_id);
     Ok(())
 }
 

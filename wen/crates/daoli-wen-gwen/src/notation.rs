@@ -456,7 +456,11 @@ impl MixfixTemplate {
         let mut words = vec![false];
         for p in &self.parts {
             match p {
-                MixfixPart::Lit(w) => *words.last_mut().unwrap() |= w.chars().any(char::is_alphanumeric),
+                MixfixPart::Lit(w) => {
+                    if let Some(last) = words.last_mut() {
+                        *last |= w.chars().any(char::is_alphanumeric);
+                    }
+                }
                 MixfixPart::Hole(_) => words.push(false),
                 MixfixPart::Binder { ty: Some(_), .. } => words.push(false),
                 MixfixPart::Binder { ty: None, .. } => {}

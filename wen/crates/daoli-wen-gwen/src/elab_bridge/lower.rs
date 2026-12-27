@@ -881,6 +881,9 @@ impl<'v> Lowerer<'v> {
                             })?;
                             let trans_head_tm = self.build_target("同传", trans_tm, Some(vec![sort_lvl.clone()]), pos)?;
                             let prev_e_tm = self.ast_to_tm(univs, self_ind, sc, &prev_ast)?;
+                            let prev_pf_tm = acc_tm.ok_or_else(|| {
+                                GeneralError::new("E-GEN-EQCHAIN", pos, "步证缺少前序证明项")
+                            })?;
                             let combined_tm = apps(
                                 trans_head_tm,
                                 &[
@@ -888,7 +891,7 @@ impl<'v> Lowerer<'v> {
                                     e0_tm.clone(),
                                     prev_e_tm,
                                     rhs_tm,
-                                    acc_tm.unwrap(),
+                                    prev_pf_tm,
                                     pf_tm,
                                 ],
                             );
@@ -898,7 +901,10 @@ impl<'v> Lowerer<'v> {
                     }
                     prev_ast = rhs_ast;
                 }
-                Ok((acc_ast.unwrap(), acc_tm.unwrap()))
+                let (Some(final_ast), Some(final_tm)) = (acc_ast, acc_tm) else {
+                    return Err(GeneralError::new("E-GEN-EQCHAIN", pos, "步证至少需要一个等式步骤"));
+                };
+                Ok((final_ast, final_tm))
             }
             GenTerm::RuleCall { rule, args } => {
                 let Some(def) = self.rules.get(rule) else {

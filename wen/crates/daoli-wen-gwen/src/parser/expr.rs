@@ -570,13 +570,10 @@ impl<'a> Parser<'a> {
     /// Prefix notations, function application (juxtaposition & `f(a, b)`), and postfix notations.
     pub(super) fn parse_prefix_app_term(&mut self, stops: &[GenTok], stop_idents: &[&str], stop_syms: &[&str]) -> R<GenTerm> {
         // Prefix notation?
-        if let Some(sym) = match self.peek() {
-            Some(GenTok::Sym(s)) | Some(GenTok::Ident(s)) if self.notations.get_prefix(s).is_some() => {
-                Some(s.clone())
-            }
+        if let Some(note) = match self.peek() {
+            Some(GenTok::Sym(s)) | Some(GenTok::Ident(s)) => self.notations.get_prefix(s).cloned(),
             _ => None,
         } {
-            let note = self.notations.get_prefix(&sym).unwrap().clone();
             self.i += 1;
             self.enter()?;
             let arg = self.parse_prefix_app_term(stops, stop_idents, stop_syms)?;
@@ -602,13 +599,10 @@ impl<'a> Parser<'a> {
 
         // Trailing postfix notation on the whole application if present.
         let mut signs = 0;
-        while let Some(sym) = match self.peek() {
-            Some(GenTok::Sym(s)) | Some(GenTok::Ident(s)) if self.notations.get_postfix(s).is_some() => {
-                Some(s.clone())
-            }
+        while let Some(note) = match self.peek() {
+            Some(GenTok::Sym(s)) | Some(GenTok::Ident(s)) => self.notations.get_postfix(s).cloned(),
             _ => None,
         } {
-            let note = self.notations.get_postfix(&sym).unwrap().clone();
             self.i += 1;
             signs += 1;
             self.not_too_long(signs)?;
@@ -712,13 +706,10 @@ impl<'a> Parser<'a> {
 
     pub(super) fn parse_postfix_atom(&mut self) -> R<GenTerm> {
         let mut t = self.parse_atom()?;
-        while let Some(sym) = match self.peek() {
-            Some(GenTok::Sym(s)) | Some(GenTok::Ident(s)) if self.notations.get_postfix(s).is_some() => {
-                Some(s.clone())
-            }
+        while let Some(note) = match self.peek() {
+            Some(GenTok::Sym(s)) | Some(GenTok::Ident(s)) => self.notations.get_postfix(s).cloned(),
             _ => None,
         } {
-            let note = self.notations.get_postfix(&sym).unwrap().clone();
             self.i += 1;
             t = self.notations.fill(&note.body, &note.slots, note.words(), vec![t]);
         }
@@ -1028,7 +1019,10 @@ impl<'a> Parser<'a> {
                                         "单对象「析」分支只能包含一个模式",
                                     );
                                 }
-                                let p0 = raw_pats.pop().unwrap();
+                                let Some(p0) = raw_pats.pop() else {
+                                    self.shared.given.borrow_mut().truncate(given);
+                                    return self.err("E-GEN-MATCH", "单对象「析」分支缺少模式");
+                                };
                                 match p0 {
                                     GenPat::Wild => {
                                         self.expect(&GenTok::FatArrow, "`=>`")?;
@@ -1082,7 +1076,10 @@ impl<'a> Parser<'a> {
                         let scrutinee = if is_multi {
                             GenTerm::Construct(scrutinees)
                         } else {
-                            scrutinees.pop().unwrap()
+                            let Some(s) = scrutinees.pop() else {
+                                return self.err("E-GEN-MATCH", "单对象「析」缺少被析对象");
+                            };
+                            s
                         };
                         Ok(GenTerm::Match {
                             scrutinee: Box::new(scrutinee),

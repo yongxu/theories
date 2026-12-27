@@ -198,7 +198,9 @@ pub fn split_statements(src: &str) -> Result<Vec<(usize, &str)>, ParseError> {
 
     while i < src.len() {
         let rest = &src[i..];
-        let c = rest.chars().next().unwrap();
+        let Some(c) = rest.chars().next() else {
+            break;
+        };
 
         if in_str {
             i += c.len_utf8();

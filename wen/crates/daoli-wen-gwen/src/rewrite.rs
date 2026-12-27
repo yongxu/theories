@@ -891,8 +891,10 @@ pub(crate) fn plan_rewrite(
 
     // Step A: strict direct match (no unfolding of lhs/rhs).
     let strict_cands = find_rewrite_candidates(sem, ctx, &opened, lhs, rhs, reverse, false)?;
-    if strict_cands.len() == 1 {
-        let cand = strict_cands.into_iter().next().unwrap();
+    if strict_cands.len() > 1 {
+        return Err(format_ambiguous("rewrite", &strict_cands, reverse));
+    }
+    if let Some(cand) = strict_cands.into_iter().next() {
         return finalize_rewrite(
             sem,
             ctx,
@@ -904,9 +906,6 @@ pub(crate) fn plan_rewrite(
             reverse,
             false,
         );
-    }
-    if strict_cands.len() > 1 {
-        return Err(format_ambiguous("rewrite", &strict_cands, reverse));
     }
 
     // Step B: fluent transparent unfolding (`Shown` definitions only, bounded waves).
@@ -927,8 +926,10 @@ pub(crate) fn plan_rewrite(
         }
         let cands =
             find_rewrite_candidates(sem, ctx, &opened, &cur_lhs, &cur_rhs, reverse, true)?;
-        if cands.len() == 1 {
-            let cand = cands.into_iter().next().unwrap();
+        if cands.len() > 1 {
+            return Err(format_ambiguous("rewrite (after transparent unfold)", &cands, reverse));
+        }
+        if let Some(cand) = cands.into_iter().next() {
             return finalize_rewrite(
                 sem,
                 ctx,
@@ -940,9 +941,6 @@ pub(crate) fn plan_rewrite(
                 reverse,
                 true,
             );
-        }
-        if cands.len() > 1 {
-            return Err(format_ambiguous("rewrite (after transparent unfold)", &cands, reverse));
         }
     }
 
@@ -1354,15 +1352,15 @@ fn find_unique_intermediate(
     step_idx: usize,
 ) -> Result<IntermediateCand, RewriteError> {
     let strict = find_intermediate_candidates(sem, ctx, opened, cur, reverse, false)?;
-    if strict.len() == 1 {
-        return Ok(strict.into_iter().next().unwrap());
-    }
     if strict.len() > 1 {
         return Err(RewriteError::ambiguous(format!(
             "Rule A1 拒收：换写链第 {} 步存在 {} 处匹配（多处出现或多组实例化），请在该项显式写「于 (λ z => ...)」指定替换位置",
             step_idx + 1,
             strict.len()
         )));
+    }
+    if let Some(cand) = strict.into_iter().next() {
+        return Ok(cand);
     }
 
     let mut cur_unfolded = cur.clone();
@@ -1375,15 +1373,15 @@ fn find_unique_intermediate(
             cur_unfolded = next_c;
         }
         let cands = find_intermediate_candidates(sem, ctx, opened, &cur_unfolded, reverse, true)?;
-        if cands.len() == 1 {
-            return Ok(cands.into_iter().next().unwrap());
-        }
         if cands.len() > 1 {
             return Err(RewriteError::ambiguous(format!(
                 "Rule A1 拒收：换写链第 {} 步经透明展开后存在 {} 处匹配，请在该项显式写「于 (λ z => ...)」指定替换位置",
                 step_idx + 1,
                 cands.len()
             )));
+        }
+        if let Some(cand) = cands.into_iter().next() {
+            return Ok(cand);
         }
     }
 
@@ -1561,8 +1559,9 @@ pub(crate) fn plan_rewrite_chain(
         cur = next_cur;
     }
 
+    let proof_tm = acc_pf.ok_or_else(|| RewriteError::rewrite("换写链不能为空"))?;
     Ok(RewriteSolution {
-        proof_tm: acc_pf.unwrap(),
+        proof_tm,
         #[cfg(test)]
         proof_args: Vec::new(),
         #[cfg(test)]
@@ -1784,8 +1783,10 @@ fn plan_transport_with_ty(
             !reverse,
             wave > 0,
         )?;
-        if cands.len() == 1 {
-            let cand = cands.into_iter().next().unwrap();
+        if cands.len() > 1 {
+            return Err(format_ambiguous("transport", &cands, reverse));
+        }
+        if let Some(cand) = cands.into_iter().next() {
             let raw_h = apps(eq_proof_tm.clone(), &cand.proof_args);
             let oriented_h = if reverse {
                 apps(
@@ -1822,9 +1823,6 @@ fn plan_transport_with_ty(
                 #[cfg(test)]
                 occurrence_count: cand.occurrence_count,
             });
-        }
-        if cands.len() > 1 {
-            return Err(format_ambiguous("transport", &cands, reverse));
         }
     }
 

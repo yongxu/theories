@@ -362,8 +362,10 @@ impl<'v> Lowerer<'v> {
         }
         let mut all = params_tm;
         all.push(m_tm.clone());
-        for m in minors {
-            all.push(m.unwrap());
+        for (ci, m) in minors.into_iter().enumerate() {
+            all.push(m.ok_or_else(|| {
+                GeneralError::new("E-GEN-MATCH", pos, format!("「析」缺少第 {ci} 个分支项"))
+            })?);
         }
         all.extend(idx_tm);
         all.push(s_tm.clone());
