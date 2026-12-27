@@ -7,14 +7,15 @@ use super::*;
 /// Evaluate whether two admitted items `name_a` and `name_b` in `session` are:
 /// - definitionally equal everywhere (kernel `Eq.refl`),
 /// - propositionally equal everywhere (verified non-posited `proof_thm`),
-/// - witnessed divergent on one of `sample_arg_lists`,
-/// - unresolved (at an opaque/stuck sample or when no sample was given), or
+/// - witnessed divergent on one of `sample_arg_lists` (at explicit or inferred concrete levels),
+/// - unresolved (at an opaque/stuck/Prop sample or when no sample was given), or
 /// - agreed on all tested sample inputs only (`tested_count >= 1`).
 pub(crate) fn probe_definition_equivalence(
     session: &GeneralSession,
     name_a: &str,
     name_b: &str,
     proof_thm: Option<&str>,
+    explicit_levels: Option<&[LevelAst]>,
     sample_arg_lists: &[Vec<&str>],
 ) -> R<super::bundle::DefinitionComparison> {
     let mut l = Lowerer::new(session.store().view(), session.table(), session.derived_rules(), session.implicits());
@@ -30,6 +31,29 @@ pub(crate) fn probe_definition_equivalence(
             ),
         ));
     }
+    let resolved_explicit_levels: Option<Vec<Level>> = if let Some(exp) = explicit_levels {
+        if exp.len() != univ_a {
+            return Err(GeneralError::new(
+                "E-GEN-CMP",
+                0,
+                format!(
+                    "显式宇宙阶参数个数不匹配：需要 {} 个，实给 {} 个",
+                    univ_a,
+                    exp.len()
+                ),
+            ));
+        }
+        let mut out = Vec::with_capacity(exp.len());
+        for lv in exp {
+            let evaluated = l
+                .eval_level_ast(&[], lv, 0)
+                .map_err(|e| GeneralError::new("E-GEN-CMP", 0, format!("显式宇宙阶非法：{}", e.msg)))?;
+            out.push(evaluated);
+        }
+        Some(out)
+    } else {
+        None
+    };
     let univs: Vec<String> = (0..univ_a).map(|i| format!("u{i}")).collect();
     let lvl_params: Vec<LevelAst> = univs.iter().map(|u| LevelAst::Param(u.clone())).collect();
     let sig_a = l.resolve_item_sig(name_a, 0)?;
@@ -191,21 +215,26 @@ pub(crate) fn probe_definition_equivalence(
     }
 
     // 2. Test concrete sample inputs:
-    //    - Universe-polymorphic functions require concrete type arguments; skip only if empty.
-    //    - Reject ill-typed samples with `Err(E-GEN-CMP)` (never conflate type errors with divergence!)
-    //    - Only report `WitnessedDivergence` when WHNF separates distinct constructors;
-    //      otherwise report `Unresolved` (preserving 定/悖/未 epistemic discipline).
+    //    - For universe-polymorphic definitions, use `explicit_levels` if supplied,
+    //      otherwise infer concrete universe levels from sample arguments via
+    //      `MetaCtx::fresh_level_meta` + `unify_tm`/`unify_level`.
+    //    - Rule A1: on ambiguous `max` constraints or unconstrained universe params,
+    //      fail loudly with `E-GEN-CMP` instructing `compare_definitions_at_levels`.
+    //    - Reject ill-typed samples with `Err(E-GEN-CMP)` (never conflate type errors with divergence!).
+    //    - Only report `WitnessedDivergence` when WHNF separates distinct non-`Prop` constructors
+    //      at the SAME concrete levels; otherwise report `Unresolved` (preserving 定/悖/未 honesty).
     let mut tested = 0usize;
     let mut unresolved: Option<(String, String, String)> = None;
     let sample_univs: Vec<String> = Vec::new();
+    let explicit_level_asts: Option<Vec<LevelAst>> = resolved_explicit_levels
+        .as_ref()
+        .map(|lvs| {
+            lvs.iter()
+                .map(|lv| level_to_ast(lv, &[]).map_err(|e| GeneralError::new("E-GEN-CMP", 0, e)))
+                .collect::<R<Vec<_>>>()
+        })
+        .transpose()?;
     for sample in sample_arg_lists {
-        if univ_a > 0 {
-            return Err(GeneralError::new(
-                "E-GEN-CMP",
-                0,
-                "宇宙多态定义暂不支持按无阶样例试算；请改用 `compare_definitions_with_proof` 给出全称证明",
-            ));
-        }
         if sample.len() != params.len() {
             return Err(GeneralError::new(
                 "E-GEN-CMP",
@@ -213,7 +242,7 @@ pub(crate) fn probe_definition_equivalence(
                 format!("样例参数个数不符：需要 {} 个，实给 {} 个", params.len(), sample.len()),
             ));
         }
-        let mut s_args = Vec::with_capacity(sample.len());
+        let mut parsed_args = Vec::with_capacity(sample.len());
         let mut s_labels = Vec::with_capacity(sample.len());
         for &arg_src in sample {
             s_labels.push(String::from(arg_src));
@@ -223,20 +252,116 @@ pub(crate) fn probe_definition_equivalence(
             let Stmt::Def { value: Some(gt), .. } = parsed else {
                 return Err(GeneralError::new("E-GEN-CMP", 0, "样例参数解析失败"));
             };
-            let mut empty_sc = LowerScope::default();
-            let (ast, _) = l.lower_term(&sample_univs, None, &mut empty_sc, &gt, 0)?;
-            s_args.push(ast);
+            parsed_args.push(gt);
         }
-        let s_lhs = if s_args.is_empty() {
+        let (resolved_level_asts, s_args) = if univ_a == 0 && resolved_explicit_levels.is_none() {
+            let mut s_args = Vec::with_capacity(parsed_args.len());
+            for gt in &parsed_args {
+                let mut empty_sc = LowerScope::default();
+                let (ast, _) = l.lower_term(&sample_univs, None, &mut empty_sc, gt, 0)?;
+                s_args.push(ast);
+            }
+            (Vec::new(), s_args)
+        } else {
+            let mut mctx = MetaCtx::new();
+            let univ_uls: Vec<ULevel> = match &resolved_explicit_levels {
+                Some(concrete) => concrete.iter().map(ULevel::from_level).collect(),
+                None => (0..univ_a).map(|_| ULevel::Meta(mctx.fresh_level_meta())).collect(),
+            };
+            let Some(tg_a) = l.resolve(name_a) else {
+                return Err(GeneralError::new("E-GEN-CMP", 0, format!("未找到声明「{}」", name_a)));
+            };
+            let mut head_ty = l
+                .target_sig_utm(tg_a, &univ_uls, 0)
+                .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e.msg))?;
+            let mut empty_sc = LowerScope::default();
+            let mut arg_us = Vec::with_capacity(parsed_args.len());
+            for gt in &parsed_args {
+                let dom_cod = match l.whnf_utm(&mctx, &empty_sc, &head_ty, 0) {
+                    Ok(UTm::Pi(d, c)) => Some((*d, *c)),
+                    _ => None,
+                };
+                let expected_dom = dom_cod.as_ref().map(|(d, _)| d);
+                let a_u = l
+                    .lower_term_bidir(&mut mctx, &[], None, &mut empty_sc, gt, expected_dom, 0)
+                    .map_err(|e| map_sample_cmp_err(&s_labels, e.code, &e.msg))?;
+                if let Some((ref dom, _)) = dom_cod {
+                    let aty = l
+                        .infer_utm(&mut mctx, &mut empty_sc, &a_u, 0)
+                        .map_err(|e| map_sample_cmp_err(&s_labels, e.code, &e.msg))?;
+                    mctx.unify_tm(&mut l.sem, &empty_sc.ctx, &aty, dom)
+                        .map_err(|e| map_sample_cmp_err(&s_labels, e.code, &e.msg))?;
+                    l.propagate_meta_sorts(&mut mctx, &empty_sc);
+                }
+                head_ty = dom_cod
+                    .and_then(|(_, cod)| cod.inst(&a_u).ok())
+                    .ok_or_else(|| {
+                        GeneralError::new(
+                            "E-GEN-CMP",
+                            0,
+                            format!("样例 ({}) 参数个数与签名不匹配", s_labels.join(", ")),
+                        )
+                    })?;
+                arg_us.push(a_u);
+            }
+            l.finished(0)
+                .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e.msg))?;
+
+            let mut resolved_asts = Vec::with_capacity(univ_uls.len());
+            for (i, u) in univ_uls.iter().enumerate() {
+                let lv = mctx.zonk_level(u).map_err(|e| {
+                    if e.code == "E-GEN-UNSOLVED-META" {
+                        GeneralError::new(
+                            "E-GEN-CMP",
+                            0,
+                            format!(
+                                "样例 ({}) 未能唯一确定宇宙阶参数 {}；请改用 `compare_definitions_at_levels` 显式指定宇宙阶",
+                                s_labels.join(", "),
+                                univs[i]
+                            ),
+                        )
+                    } else {
+                        map_sample_cmp_err(&s_labels, e.code, &e.msg)
+                    }
+                })?;
+                let lv_ast = level_to_ast(&lv, &[])
+                    .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e))?;
+                resolved_asts.push(lv_ast);
+            }
+
+            let mut s_args = Vec::with_capacity(arg_us.len());
+            for a_u in &arg_us {
+                let a_tm = mctx
+                    .zonk_tm_at(a_u, 0)
+                    .map_err(|e| map_sample_cmp_err(&s_labels, e.code, &e.msg))?;
+                let a_ast = l
+                    .tm_to_ast(&a_tm, &[], &[], 0)
+                    .map_err(|e| GeneralError::new("E-GEN-CMP", 0, e.msg))?;
+                s_args.push(a_ast);
+            }
+            (resolved_asts, s_args)
+        };
+        let s_head_a = if resolved_level_asts.is_empty() {
             Term::Ident(String::from(name_a))
         } else {
-            Term::App { head: Box::new(Term::Ident(String::from(name_a))), args: s_args.clone() }
+            Term::Inst { name: String::from(name_a), levels: resolved_level_asts.clone() }
         };
-        let s_rhs = if s_args.is_empty() {
+        let s_head_b = if resolved_level_asts.is_empty() {
             Term::Ident(String::from(name_b))
         } else {
-            Term::App { head: Box::new(Term::Ident(String::from(name_b))), args: s_args }
+            Term::Inst { name: String::from(name_b), levels: resolved_level_asts.clone() }
         };
+        let s_lhs = if s_args.is_empty() {
+            s_head_a
+        } else {
+            Term::App { head: Box::new(s_head_a), args: s_args.clone() }
+        };
+        let s_rhs = if s_args.is_empty() {
+            s_head_b
+        } else {
+            Term::App { head: Box::new(s_head_b), args: s_args }
+        };
+        let sample_label = format_sample_label(&univs, &resolved_level_asts, &s_labels);
         let mut empty_sc = LowerScope::default();
         let sl_tm = l.ast_to_tm(&sample_univs, None, &mut empty_sc, &s_lhs)?;
         let sr_tm = l.ast_to_tm(&sample_univs, None, &mut empty_sc, &s_rhs)?;
@@ -262,7 +387,7 @@ pub(crate) fn probe_definition_equivalence(
             return Err(GeneralError::new(
                 "E-GEN-CMP",
                 0,
-                format!("样例 ({}) 类型不合法，无法送入内核比较", s_labels.join(", ")),
+                format!("样例 ({}) 类型不合法，无法送入内核比较", sample_label),
             ));
         }
 
@@ -285,14 +410,14 @@ pub(crate) fn probe_definition_equivalence(
                     name_a: String::from(name_a),
                     name_b: String::from(name_b),
                     verdict: super::bundle::EquivalenceVerdict::WitnessedDivergence {
-                        witness: s_labels.join(", "),
+                        witness: sample_label,
                         lhs_whnf: l_nf,
                         rhs_whnf: r_nf,
                     },
                 });
             }
             if unresolved.is_none() {
-                unresolved = Some((s_labels.join(", "), l_nf, r_nf));
+                unresolved = Some((sample_label, l_nf, r_nf));
             }
             continue;
         }
@@ -313,11 +438,15 @@ pub(crate) fn probe_definition_equivalence(
 
     // Zero samples tested is NEVER "agreed on samples" — honestly report `Unresolved` (未)!
     if tested == 0 {
+        let sample = match &explicit_level_asts {
+            Some(lvs) if !lvs.is_empty() => format_sample_label(&univs, lvs, &[String::from("<未提供样例>")]),
+            _ => String::from("<未提供样例>"),
+        };
         return Ok(super::bundle::DefinitionComparison {
             name_a: String::from(name_a),
             name_b: String::from(name_b),
             verdict: super::bundle::EquivalenceVerdict::Unresolved {
-                sample: String::from("<未提供样例>"),
+                sample,
                 lhs_whnf: fmt_ast_term(&lhs),
                 rhs_whnf: fmt_ast_term(&rhs),
             },
@@ -388,7 +517,7 @@ pub(crate) fn run_compare_independent_authors(
     };
 
     let definition_comparison =
-        probe_definition_equivalence(&joint, &mapped_a, &mapped_b, proof_thm, sample_arg_lists)?;
+        probe_definition_equivalence(&joint, &mapped_a, &mapped_b, proof_thm, None, sample_arg_lists)?;
 
     Ok(super::bundle::IndependentAuthorComparison {
         bundle_a,
@@ -597,6 +726,80 @@ fn rename_term_ast(t: Term, bound: &BTreeSet<String>, map: &BTreeMap<String, Str
                 .collect();
             Term::Match { scrutinee, motive, arms }
         }
+    }
+}
+
+fn map_sample_cmp_err(s_labels: &[String], code: &str, msg: &str) -> GeneralError {
+    let joined = s_labels.join(", ");
+    if code == "E-GEN-AMBIGUOUS" {
+        GeneralError::new(
+            "E-GEN-CMP",
+            0,
+            format!(
+                "样例 ({joined}) 的宇宙阶约束存在歧义（{msg}）；请改用 `compare_definitions_at_levels` 显式指定宇宙阶"
+            ),
+        )
+    } else if code == "E-GEN-UNSOLVED-META" {
+        GeneralError::new(
+            "E-GEN-CMP",
+            0,
+            format!(
+                "样例 ({joined}) 存在未确定元变量（{msg}）；请改用 `compare_definitions_at_levels` 显式指定宇宙阶"
+            ),
+        )
+    } else {
+        GeneralError::new(
+            "E-GEN-CMP",
+            0,
+            format!("样例 ({joined}) 类型不合法，无法送入内核比较：{msg}"),
+        )
+    }
+}
+
+fn fmt_level_ast(l: &LevelAst) -> String {
+    match l {
+        LevelAst::Zero => String::from("0"),
+        LevelAst::Lit(n) => format!("{n}"),
+        LevelAst::Succ(inner) => {
+            let mut k = 1u32;
+            let mut cur = inner.as_ref();
+            while let LevelAst::Succ(next) = cur {
+                k = k.saturating_add(1);
+                cur = next.as_ref();
+            }
+            match cur {
+                LevelAst::Zero => format!("{k}"),
+                LevelAst::Lit(n) => format!("{}", n.saturating_add(k)),
+                other => {
+                    let mut s = fmt_level_ast(other);
+                    for _ in 0..k {
+                        s = format!("succ({s})");
+                    }
+                    s
+                }
+            }
+        }
+        LevelAst::Max(a, b) => format!("max({}, {})", fmt_level_ast(a), fmt_level_ast(b)),
+        LevelAst::IMax(a, b) => format!("imax({}, {})", fmt_level_ast(a), fmt_level_ast(b)),
+        LevelAst::Param(p) => p.clone(),
+    }
+}
+
+fn format_sample_label(univ_names: &[String], levels: &[LevelAst], arg_labels: &[String]) -> String {
+    let args = arg_labels.join(", ");
+    if levels.is_empty() {
+        return args;
+    }
+    let lv_str = univ_names
+        .iter()
+        .zip(levels)
+        .map(|(u, lv)| format!("{u}={}", fmt_level_ast(lv)))
+        .collect::<Vec<_>>()
+        .join(", ");
+    if args.is_empty() {
+        lv_str
+    } else {
+        format!("{lv_str}; {args}")
     }
 }
 

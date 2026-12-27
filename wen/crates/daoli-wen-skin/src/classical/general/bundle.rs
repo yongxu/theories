@@ -367,7 +367,20 @@ pub fn compare_definitions(
     name_b: &str,
     sample_arg_lists: &[Vec<&str>],
 ) -> Result<DefinitionComparison, GeneralError> {
-    probe_definition_equivalence(session, name_a, name_b, None, sample_arg_lists)
+    probe_definition_equivalence(session, name_a, name_b, None, None, sample_arg_lists)
+}
+
+/// Compare two universe-polymorphic definitions `name_a` and `name_b` in
+/// `session` at explicit concrete universe levels `levels` (G7):
+/// rejects `levels.len() != univ_count` or free universe parameters with `E-GEN-CMP`.
+pub fn compare_definitions_at_levels(
+    session: &GeneralSession,
+    name_a: &str,
+    name_b: &str,
+    levels: &[crate::ast::LevelAst],
+    sample_arg_lists: &[Vec<&str>],
+) -> Result<DefinitionComparison, GeneralError> {
+    probe_definition_equivalence(session, name_a, name_b, None, Some(levels), sample_arg_lists)
 }
 
 /// Compare two definitions `name_a` and `name_b` in `session`, optionally
@@ -380,7 +393,7 @@ pub fn compare_definitions_with_proof(
     proof_thm: Option<&str>,
     sample_arg_lists: &[Vec<&str>],
 ) -> Result<DefinitionComparison, GeneralError> {
-    probe_definition_equivalence(session, name_a, name_b, proof_thm, sample_arg_lists)
+    probe_definition_equivalence(session, name_a, name_b, proof_thm, None, sample_arg_lists)
 }
 
 /// Compare two independently authored documents where each author may reuse the
@@ -417,7 +430,7 @@ pub fn analyze_concept_split(
     let mut forced_split = false;
     for (label, obs_a, obs_b, samples) in observations {
         let sample_refs: Vec<Vec<&str>> = samples.iter().map(|v| v.iter().copied().collect()).collect();
-        let cmp = probe_definition_equivalence(session, obs_a, obs_b, None, &sample_refs)?;
+        let cmp = probe_definition_equivalence(session, obs_a, obs_b, None, None, &sample_refs)?;
         if matches!(cmp.verdict, EquivalenceVerdict::WitnessedDivergence { .. }) {
             forced_split = true;
         }

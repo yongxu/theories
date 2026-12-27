@@ -8,10 +8,11 @@
 //! `daoli_wen_ti::Store<Xing, WenLiLaw>` with independent ZH/EN dual-edition
 //! `FaceId`/`RootId` verification.
 
+use daoli_wen_skin::LevelAst;
 use daoli_wen_skin::classical::general::{
-    analyze_concept_split, compare_bundles, compare_definitions, compare_definitions_with_proof,
-    compare_independent_authors, compile_chapters, compile_document, render_chapter_readable,
-    EquivalenceVerdict, GeneralSession,
+    analyze_concept_split, compare_bundles, compare_definitions, compare_definitions_at_levels,
+    compare_definitions_with_proof, compare_independent_authors, compile_chapters,
+    compile_document, render_chapter_readable, EquivalenceVerdict, GeneralSession,
 };
 
 // ============================================================================
@@ -813,6 +814,244 @@ fn golden_g7_independent_authors_definition_comparison() {
     let stuck_json = stuck.to_json();
     assert!(stuck_json.contains("\"verdict\":\"WEI\""));
     assert!(stuck_json.contains("\"subkind\":\"Unresolved\""));
+}
+
+#[test]
+fn golden_g7_universe_polymorphic_sample_evaluation() {
+    let doc = r#"
+篇 G7-UNIV 「宇宙多态样例试算」 「UnivPolySampleEval」。
+
+// 1. Type-polymorphic pair selectors (u = 0 for 数 / 然否)
+定义 选左型|pick_l_ty 设阶 u (A : Type u) (x : A) (y : A) : A := x。
+定义 选左型同|pick_l_ty_eq 设阶 u (A : Type u) (x : A) (y : A) : A := x。
+定义 选右型|pick_r_ty 设阶 u (A : Type u) (x : A) (y : A) : A := y。
+
+// 2. Sort-polymorphic pair selectors (u = 0 is Prop; u = 1 is Type 0)
+定义 选左界|pick_l_sort 设阶 u (A : Sort u) (x : A) (y : A) : A := x。
+定义 选右界|pick_r_sort 设阶 u (A : Sort u) (x : A) (y : A) : A := y。
+
+// 3. Phantom/unconstrained universe parameter
+定义 虚阶甲|phantom_a 设阶 u (b : 然否) : 然否 := b。
+定义 虚阶乙|phantom_b 设阶 u (b : 然否) : 然否 := 然反 b。
+
+// 4. Ambiguous `max` universe constraint
+定义 混阶甲|max_a 设阶 u v (A : Type (max u v)) (x : A) (y : A) : A := x。
+定义 混阶乙|max_b 设阶 u v (A : Type (max u v)) (x : A) (y : A) : A := y。
+
+// 5. Mismatched universe arity (`0` vs `1`)
+定义 单阶然|mono_bool (b : 然否) : 然否 := b。
+"#;
+
+    let mut session = GeneralSession::with_bootstrap().unwrap();
+    session.compile(doc).unwrap();
+
+    // Case 1a: Identical poly defs stay DefinitionallyEquivalent (DING)
+    let eq_res =
+        compare_definitions(&session, "选左型", "选左型同", &[vec!["数", "1", "1"]]).unwrap();
+    assert_eq!(eq_res.verdict, EquivalenceVerdict::DefinitionallyEquivalent);
+
+    // Case 1b: Agree on `["数", "1", "1"]` (inferred u0=0) -> AgreedOnSamplesOnly (WEI), never DING!
+    let agree_res =
+        compare_definitions(&session, "选左型", "选右型", &[vec!["数", "1", "1"]]).unwrap();
+    assert_eq!(
+        agree_res.verdict,
+        EquivalenceVerdict::AgreedOnSamplesOnly { tested_count: 1 }
+    );
+    let agree_json = agree_res.to_json();
+    assert!(agree_json.contains("\"verdict\":\"WEI\""));
+    assert!(!agree_json.contains("\"verdict\":\"DING\""));
+
+    // Case 1c: Diverge on `["然否", "真然", "假然"]` (inferred u0=0) -> WitnessedDivergence (BEI) with u0=0
+    let div_res = compare_definitions(
+        &session,
+        "选左型",
+        "选右型",
+        &[vec!["数", "1", "1"], vec!["然否", "真然", "假然"]],
+    )
+    .unwrap();
+    match &div_res.verdict {
+        EquivalenceVerdict::WitnessedDivergence { witness, lhs_whnf, rhs_whnf } => {
+            assert_eq!(witness, "u0=0; 然否, 真然, 假然");
+            assert_eq!(lhs_whnf, "真然");
+            assert_eq!(rhs_whnf, "假然");
+        }
+        other => panic!("expected WitnessedDivergence at u0=0, got {:?}", other),
+    }
+    assert!(div_res.to_json().contains("\"verdict\":\"BEI\""));
+
+    // Case 2a: `Sort u` at `u = 0` (`Prop`, 2-ctor `分命 真 真`) MUST stay Unresolved (WEI), NEVER fake BEI!
+    let prop_res = compare_definitions(
+        &session,
+        "选左界",
+        "选右界",
+        &[vec!["分命 真 真", "分命左 真 真 真立", "分命右 真 真 真立"]],
+    )
+    .unwrap();
+    match &prop_res.verdict {
+        EquivalenceVerdict::Unresolved { sample, .. } => {
+            assert!(sample.starts_with("u0=0; "), "expected u0=0 in sample, got {sample}");
+        }
+        other => panic!("expected Unresolved in Prop (no fake BEI), got {:?}", other),
+    }
+    assert!(prop_res.to_json().contains("\"verdict\":\"WEI\""));
+
+    // Case 2b: `Sort u` at `u = 1` (`Type 0`, `然否`) genuinely separates `真然` vs `假然` -> BEI with u0=1!
+    let type0_res =
+        compare_definitions(&session, "选左界", "选右界", &[vec!["然否", "真然", "假然"]]).unwrap();
+    match &type0_res.verdict {
+        EquivalenceVerdict::WitnessedDivergence { witness, lhs_whnf, rhs_whnf } => {
+            assert_eq!(witness, "u0=1; 然否, 真然, 假然");
+            assert_eq!(lhs_whnf, "真然");
+            assert_eq!(rhs_whnf, "假然");
+        }
+        other => panic!("expected WitnessedDivergence at u0=1, got {:?}", other),
+    }
+
+    // Case 3a: Unconstrained/phantom universe param fails closed with E-GEN-CMP (Rule A1, no silent guess!)
+    let phantom_err =
+        compare_definitions(&session, "虚阶甲", "虚阶乙", &[vec!["真然"]]).unwrap_err();
+    assert_eq!(phantom_err.code, "E-GEN-CMP");
+    assert!(
+        phantom_err.msg.contains("compare_definitions_at_levels"),
+        "expected guidance to explicit levels, got: {}",
+        phantom_err.msg
+    );
+
+    // Case 3b: Explicit `compare_definitions_at_levels` with [0] succeeds and records u0=0
+    let exp_zero = compare_definitions_at_levels(
+        &session,
+        "虚阶甲",
+        "虚阶乙",
+        &[LevelAst::Zero],
+        &[vec!["真然"]],
+    )
+    .unwrap();
+    match &exp_zero.verdict {
+        EquivalenceVerdict::WitnessedDivergence { witness, lhs_whnf, rhs_whnf } => {
+            assert_eq!(witness, "u0=0; 真然");
+            assert_eq!(lhs_whnf, "真然");
+            assert_eq!(rhs_whnf, "假然");
+        }
+        other => panic!("expected WitnessedDivergence with explicit u0=0, got {:?}", other),
+    }
+
+    // Case 3c: Explicit `compare_definitions_at_levels` with [1] (`Succ(Zero)`) works at Sort 1 / Type 1
+    let exp_one = compare_definitions_at_levels(
+        &session,
+        "选左界",
+        "选右界",
+        &[LevelAst::Succ(Box::new(LevelAst::Zero))],
+        &[vec!["然否", "真然", "假然"]],
+    )
+    .unwrap();
+    match &exp_one.verdict {
+        EquivalenceVerdict::WitnessedDivergence { witness, .. } => {
+            assert_eq!(witness, "u0=1; 然否, 真然, 假然");
+        }
+        other => panic!("expected WitnessedDivergence with explicit u0=1, got {:?}", other),
+    }
+
+    // Case 3d: Explicit `compare_definitions_at_levels` rejects wrong length, free Param, and wrong-level sample
+    let bad_len = compare_definitions_at_levels(&session, "虚阶甲", "虚阶乙", &[], &[vec!["真然"]])
+        .unwrap_err();
+    assert_eq!(bad_len.code, "E-GEN-CMP");
+    let free_param = compare_definitions_at_levels(
+        &session,
+        "虚阶甲",
+        "虚阶乙",
+        &[LevelAst::Param(String::from("u"))],
+        &[vec!["真然"]],
+    )
+    .unwrap_err();
+    assert_eq!(free_param.code, "E-GEN-CMP");
+    let wrong_lv_sample = compare_definitions_at_levels(
+        &session,
+        "选左型",
+        "选右型",
+        &[LevelAst::Succ(Box::new(LevelAst::Zero))],
+        &[vec!["然否", "真然", "假然"]],
+    )
+    .unwrap_err();
+    assert_eq!(wrong_lv_sample.code, "E-GEN-CMP");
+
+    // Case 4: Ambiguous `max u v` constraint fails closed with E-GEN-CMP (Rule A1, never guesses!)
+    let ambig_err = compare_definitions(
+        &session,
+        "混阶甲",
+        "混阶乙",
+        &[vec!["然否", "真然", "假然"]],
+    )
+    .unwrap_err();
+    assert_eq!(ambig_err.code, "E-GEN-CMP");
+    assert!(
+        ambig_err.msg.contains("compare_definitions_at_levels"),
+        "expected guidance to explicit levels, got: {}",
+        ambig_err.msg
+    );
+    // Explicit levels resolve the ambiguous `max` cleanly
+    let ambig_explicit = compare_definitions_at_levels(
+        &session,
+        "混阶甲",
+        "混阶乙",
+        &[LevelAst::Zero, LevelAst::Zero],
+        &[vec!["然否", "真然", "假然"]],
+    )
+    .unwrap();
+    match &ambig_explicit.verdict {
+        EquivalenceVerdict::WitnessedDivergence { witness, lhs_whnf, rhs_whnf } => {
+            assert_eq!(witness, "u0=0, u1=0; 然否, 真然, 假然");
+            assert_eq!(lhs_whnf, "真然");
+            assert_eq!(rhs_whnf, "假然");
+        }
+        other => panic!("expected WitnessedDivergence with explicit [0, 0], got {:?}", other),
+    }
+
+    // Case 5: Wrong-typed sample and mismatched `univ_a != univ_b` still return E-GEN-CMP
+    let bad_arg = compare_definitions(
+        &session,
+        "选左型",
+        "选右型",
+        &[vec!["数", "真然", "1"]],
+    )
+    .unwrap_err();
+    assert_eq!(bad_arg.code, "E-GEN-CMP");
+    let bad_univ_cnt =
+        compare_definitions(&session, "虚阶甲", "单阶然", &[vec!["真然"]]).unwrap_err();
+    assert_eq!(bad_univ_cnt.code, "E-GEN-CMP");
+
+    // Case 6: Cross-author `compare_independent_authors` with two poly defs sharing the same name
+    let author_a = r#"
+篇 G7-AUTH-A 「甲多态选」 「AuthorAPolyPick」。
+定义 选|pick 设阶 u (A : Type u) (x : A) (y : A) : A := x。
+"#;
+    let author_b = r#"
+篇 G7-AUTH-B 「乙多态选」 「AuthorBPolyPick」。
+定义 选|pick 设阶 u (A : Type u) (x : A) (y : A) : A := y。
+"#;
+    let x_agree =
+        compare_independent_authors(author_a, author_b, "选", "选", &[vec!["数", "1", "1"]], None)
+            .unwrap();
+    assert_eq!(
+        x_agree.definition_comparison.verdict,
+        EquivalenceVerdict::AgreedOnSamplesOnly { tested_count: 1 }
+    );
+    let x_div = compare_independent_authors(
+        author_a,
+        author_b,
+        "选",
+        "选",
+        &[vec!["然否", "真然", "假然"]],
+        None,
+    )
+    .unwrap();
+    match &x_div.definition_comparison.verdict {
+        EquivalenceVerdict::WitnessedDivergence { witness, lhs_whnf, rhs_whnf } => {
+            assert_eq!(witness, "u0=0; 然否, 真然, 假然");
+            assert_eq!(lhs_whnf, "真然");
+            assert_eq!(rhs_whnf, "假然");
+        }
+        other => panic!("expected cross-author WitnessedDivergence, got {:?}", other),
+    }
 }
 
 #[test]

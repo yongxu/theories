@@ -36,10 +36,11 @@ pub mod rewrite;
 pub mod unify;
 
 pub use bundle::{
-    analyze_concept_split, compare_bundles, compare_definitions, compare_definitions_with_proof,
-    compare_independent_authors, BundleComparison, CarryNote, ConceptSplitReport, DefinitionComparison,
-    DerivedRuleSnapshot, EquivalenceVerdict, GeneralBundle, IndependentAuthorComparison,
-    ReadingClass, ReadingEntry, ReadingReport, SplitObservationCheck, StatedThing, VerifiedChapter,
+    analyze_concept_split, compare_bundles, compare_definitions, compare_definitions_at_levels,
+    compare_definitions_with_proof, compare_independent_authors, BundleComparison, CarryNote,
+    ConceptSplitReport, DefinitionComparison, DerivedRuleSnapshot, EquivalenceVerdict,
+    GeneralBundle, IndependentAuthorComparison, ReadingClass, ReadingEntry, ReadingReport,
+    SplitObservationCheck, StatedThing, VerifiedChapter,
 };
 pub use elab_bridge::{DerivedRule, FillBackReport, GeneralError, GeneralSession, BOOTSTRAP_WENZ};
 pub use library::{library_index, replay_library, LibraryEntry, LibraryUnit, NATIVE_LIBRARY, PUBLIC_CHAPTERS};
