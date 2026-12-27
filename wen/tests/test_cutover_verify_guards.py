@@ -477,10 +477,12 @@ class TestCutoverVerifyGuards(unittest.TestCase):
             root = Path(td)
             mp = root / "wen" / "spec" / "verified_verdict_wasm_manifest.json"
             mp.parent.mkdir(parents=True, exist_ok=True)
+            lean_src_text = "def verifiedVerdictWasmBytes := []\n"
             manifest = {
                 "schema": "daoli-verified-verdict-wasm-manifest/v1",
                 "module_name": "daoli_verified_verdict",
                 "lean_module": "Dao.Alignment.Runtime.VerdictWasmModule",
+                "lean_source_sha256": _sha256_bytes(lean_src_text.encode("utf-8")),
                 "lean_export": "verifiedVerdictWasmBytes",
                 "dist_relpath": "wen/web/dist/daoli_verified_verdict.wasm",
                 "bytes": 8,
@@ -500,9 +502,35 @@ class TestCutoverVerifyGuards(unittest.TestCase):
             # Adding Lean source makes static check pass (with warning), and adding exact wasm passes --require-built-wasm
             lean_file = root / "formal" / "Dao" / "Alignment" / "Runtime" / "VerdictWasmModule.lean"
             lean_file.parent.mkdir(parents=True, exist_ok=True)
-            lean_file.write_text("def verifiedVerdictWasmBytes := []\n", encoding="utf-8")
+            lean_file.write_text(lean_src_text, encoding="utf-8")
             self.assertTrue(CV.check_verified_verdict_wasm(root, require_built_wasm=False)["ok"])
             self.assertFalse(CV.check_verified_verdict_wasm(root, require_built_wasm=True)["ok"])
+
+            # Comment-only mention of theorem anchor must fail
+            comment_only = "-- def verifiedVerdictWasmBytes := []\n"
+            manifest_comment = dict(manifest)
+            manifest_comment["lean_source_sha256"] = _sha256_bytes(comment_only.encode("utf-8"))
+            lean_file.write_text(comment_only, encoding="utf-8")
+            mp.write_text(json.dumps(manifest_comment), encoding="utf-8")
+            res_comment = CV.check_verified_verdict_wasm(root, require_built_wasm=False)
+            self.assertFalse(res_comment["ok"])
+            self.assertTrue(any("declaration line not found" in e for e in res_comment["errors"]))
+
+            # Missing lean_source_sha256 must fail
+            lean_file.write_text(lean_src_text, encoding="utf-8")
+            manifest_no_sha = {k: v for k, v in manifest.items() if k != "lean_source_sha256"}
+            mp.write_text(json.dumps(manifest_no_sha), encoding="utf-8")
+            res_no_sha = CV.check_verified_verdict_wasm(root, require_built_wasm=False)
+            self.assertFalse(res_no_sha["ok"])
+            self.assertTrue(any("lean_source_sha256" in e for e in res_no_sha["errors"]))
+
+            # Restore valid manifest & check mismatched lean_source_sha256
+            mp.write_text(json.dumps(manifest), encoding="utf-8")
+            lean_file.write_text(lean_src_text + "-- drifted\n", encoding="utf-8")
+            res_drift_sha = CV.check_verified_verdict_wasm(root, require_built_wasm=False)
+            self.assertFalse(res_drift_sha["ok"])
+            self.assertTrue(any("lean_source_sha256 mismatch" in e for e in res_drift_sha["errors"]))
+            lean_file.write_text(lean_src_text, encoding="utf-8")
 
             wasm_file = root / "wen" / "web" / "dist" / "daoli_verified_verdict.wasm"
             wasm_file.parent.mkdir(parents=True, exist_ok=True)
@@ -535,10 +563,12 @@ class TestCutoverVerifyGuards(unittest.TestCase):
             root = Path(td)
             mp = root / "wen" / "spec" / "verified_gov_exec_wasm_manifest.json"
             mp.parent.mkdir(parents=True, exist_ok=True)
+            lean_src_text = "def verifiedGovExecWasmBytes := []\n"
             manifest = {
                 "schema": "daoli-verified-gov-exec-wasm-manifest/v1",
                 "module_name": "daoli_verified_gov_exec",
                 "lean_module": "Dao.Alignment.Runtime.GovExecWasmModule",
+                "lean_source_sha256": _sha256_bytes(lean_src_text.encode("utf-8")),
                 "lean_export": "verifiedGovExecWasmBytes",
                 "dist_relpath": "wen/web/dist/daoli_verified_gov_exec.wasm",
                 "bytes": 8,
@@ -555,7 +585,7 @@ class TestCutoverVerifyGuards(unittest.TestCase):
 
             lean_file = root / "formal" / "Dao" / "Alignment" / "Runtime" / "GovExecWasmModule.lean"
             lean_file.parent.mkdir(parents=True, exist_ok=True)
-            lean_file.write_text("def verifiedGovExecWasmBytes := []\n", encoding="utf-8")
+            lean_file.write_text(lean_src_text, encoding="utf-8")
             self.assertTrue(CV.check_verified_gov_exec_wasm(root, require_built_wasm=False)["ok"])
             self.assertFalse(CV.check_verified_gov_exec_wasm(root, require_built_wasm=True)["ok"])
 
@@ -566,6 +596,61 @@ class TestCutoverVerifyGuards(unittest.TestCase):
 
             wasm_file.write_bytes(b"\x00asm\x01\x00\x00\x01")
             self.assertFalse(CV.check_verified_gov_exec_wasm(root, require_built_wasm=True)["ok"])
+
+    def test_doc_contract_anti_drift_passes_on_clean_and_fails_on_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "formal").mkdir(parents=True)
+            (root / "docs" / "design").mkdir(parents=True)
+            (root / "empirical" / "trial-a").mkdir(parents=True)
+            (root / "formal" / "layers.toml").write_text(
+                "[[declaration_contracts]]\nname = 'a'\n[[declaration_contracts]]\nname = 'b'\n",
+                encoding="utf-8",
+            )
+            (root / "formal" / "INDEX.md").write_text(
+                "- Total `.lean` files under `formal/Dao/`: `10`\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "LOOP-NOTES.md").write_text(
+                "Axioms.lean (2 contracts); `2` `[[declaration_contracts]]`.\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "TCB-ASSUMPTIONS.zh.md").write_text(
+                "formal/Dao/ 共 **`10`** 个 `.lean` 模块（含 `2` 条 `[[declaration_contracts]]`）。\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "design" / "TCB-THREAT-MODEL.zh.md").write_text(
+                "formal/Dao/T.lean（`2` 条声明契约），formal/Dao/ 共 `10` 个 `.lean`。\n",
+                encoding="utf-8",
+            )
+            (root / "empirical" / "trial-a" / "status.json").write_text(
+                json.dumps({"overall_verdict": "PASS"}),
+                encoding="utf-8",
+            )
+            (root / "empirical" / "TESTS.md").write_text(
+                "## Passed\n| [**A**](trial-a/RESULTS.md) | ok |\n",
+                encoding="utf-8",
+            )
+            ok_res = CV.check_doc_contract_anti_drift(root)
+            self.assertTrue(ok_res["ok"], ok_res)
+
+            # Inject stale 92 contracts, wrong .lean count, and PARTIAL under ## Passed
+            (root / "docs" / "LOOP-NOTES.md").write_text("Axioms.lean (92 contracts)\n", encoding="utf-8")
+            (root / "docs" / "TCB-ASSUMPTIONS.zh.md").write_text(
+                "formal/Dao/ 共 **`9`** 个 `.lean` 模块（含 `92` 条 `[[declaration_contracts]]`）。\n",
+                encoding="utf-8",
+            )
+            (root / "empirical" / "trial-a" / "status.json").write_text(
+                json.dumps({"overall_verdict": "PARTIAL"}),
+                encoding="utf-8",
+            )
+            bad_res = CV.check_doc_contract_anti_drift(root)
+            self.assertFalse(bad_res["ok"])
+            joined = "\n".join(bad_res["errors"])
+            self.assertIn("92 contracts", joined)
+            self.assertIn("contract count 92 != formal/layers.toml 2", joined)
+            self.assertIn(".lean count 9 != formal/INDEX.md 10", joined)
+            self.assertIn("overall_verdict='PARTIAL'", joined)
 
     # ---- Guard 6: host_path_privacy_guard (Disease 3) ----
 

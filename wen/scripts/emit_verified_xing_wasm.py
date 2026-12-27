@@ -28,6 +28,7 @@ from typing import Any, Sequence
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_LEAN_SOURCE_REL = Path("formal") / "Dao" / "Alignment" / "Runtime" / "XingWasmModule.lean"
 HOST_MJS_REL = Path("wen") / "runtime" / "daoli_host.mjs"
 MANIFEST_SCHEMA = "daoli-verified-xing-wasm-manifest/v1"
 
@@ -299,13 +300,29 @@ def validate_verified_xing_wasm(
     return info
 
 
-def build_manifest_dict(wasm_bytes: bytes, validation: dict[str, Any]) -> dict[str, Any]:
+def _compute_lean_source_sha256(repo_root: Path | None = None) -> str:
+    root = (repo_root or REPO_ROOT).resolve()
+    lean_path = root / DEFAULT_LEAN_SOURCE_REL
+    if not lean_path.is_file():
+        raise RuntimeError(f"Missing Lean source: {DEFAULT_LEAN_SOURCE_REL.as_posix()}")
+    return hashlib.sha256(lean_path.read_bytes()).hexdigest()
+
+
+def build_manifest_dict(
+    wasm_bytes: bytes,
+    validation: dict[str, Any],
+    *,
+    repo_root: Path | None = None,
+    lean_source_sha256: str | None = None,
+) -> dict[str, Any]:
     """Build deterministic manifest payload (zero floats, zero host paths)."""
     digest = hashlib.sha256(wasm_bytes).hexdigest()
+    src_sha = lean_source_sha256 if lean_source_sha256 is not None else _compute_lean_source_sha256(repo_root)
     return {
         "schema": MANIFEST_SCHEMA,
         "module_name": "daoli_verified_xing",
         "lean_module": "Dao.Alignment.Runtime.XingWasmModule",
+        "lean_source_sha256": src_sha,
         "lean_export": "verifiedXingWasmBytes",
         "dist_relpath": "wen/web/dist/daoli_verified_xing.wasm",
         "bytes": int(len(wasm_bytes)),
@@ -371,6 +388,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         if args.manifest_out is not None:
             m_path = Path(args.manifest_out).resolve()
+            if args.check is not None and m_path.is_file():
+                existing_manifest = json.loads(m_path.read_text(encoding="utf-8"))
+                if existing_manifest.get("lean_source_sha256") != manifest["lean_source_sha256"]:
+                    raise RuntimeError(
+                        f"lean_source_sha256 mismatch: actual={manifest['lean_source_sha256']} "
+                        f"manifest={existing_manifest.get('lean_source_sha256')}"
+                    )
             m_path.parent.mkdir(parents=True, exist_ok=True)
             m_path.write_text(
                 json.dumps(manifest, indent=2, ensure_ascii=False, sort_keys=False) + "\n",
@@ -382,6 +406,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "mode": run_mode,
             "bytes": manifest["bytes"],
             "sha256": manifest["sha256"],
+            "lean_source_sha256": manifest["lean_source_sha256"],
             "exports_count": len(manifest["exports"]),
             "func_exports_count": len(EXPECTED_FUNC_EXPORTS),
             "memory_pages": manifest["memory_pages"],

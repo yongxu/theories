@@ -3123,6 +3123,9 @@ def _check_verified_wasm_manifest(
     anchors = manifest.get("theorem_anchors")
     if not isinstance(anchors, list) or len(anchors) == 0 or any(not isinstance(a, str) or not a.strip() for a in anchors):
         errors.append("manifest 'theorem_anchors' must be a non-empty list of strings")
+    expected_lean_src_sha = manifest.get("lean_source_sha256")
+    if not isinstance(expected_lean_src_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_lean_src_sha):
+        errors.append(f"missing/invalid 64-hex field 'lean_source_sha256': {expected_lean_src_sha!r}")
 
     # Static Lean source verification (always runs even if wasm binary is absent locally)
     lean_module = str(manifest.get("lean_module") or "")
@@ -3142,8 +3145,12 @@ def _check_verified_wasm_manifest(
                 for anchor in anchors:
                     if isinstance(anchor, str) and anchor.startswith(lean_module + "."):
                         decl_name = anchor[len(lean_module) + 1 :]
-                        if decl_name and not re.search(rf"\b{re.escape(decl_name)}\b", lean_txt):
-                            errors.append(f"theorem anchor {anchor!r} not found in {lean_rel}")
+                        decl_re = re.compile(
+                            rf"^\s*(?:private\s+|protected\s+)?(?:theorem|lemma|def|abbrev|inductive|structure)\s+{re.escape(decl_name)}\b",
+                            re.M,
+                        )
+                        if decl_name and not decl_re.search(lean_txt):
+                            errors.append(f"theorem anchor {anchor!r} declaration line not found in {lean_rel}")
 
     # If the manifest also records explicit Lean source SHA-256 locks, verify every one statically.
     for map_key in ("lean_sources_sha256", "sources_sha256", "dao_sources_sha256"):
@@ -3158,8 +3165,8 @@ def _check_verified_wasm_manifest(
                     lean_sources_checked += 1
                     if actual_sha != str(expected_sha):
                         errors.append(f"{map_key}: SHA-256 mismatch on {srel}")
-    if isinstance(manifest.get("lean_source_sha256"), str) and lean_source_sha256 is not None:
-        if lean_source_sha256 != manifest["lean_source_sha256"]:
+    if isinstance(expected_lean_src_sha, str) and re.fullmatch(r"[0-9a-f]{64}", expected_lean_src_sha) and lean_source_sha256 is not None:
+        if lean_source_sha256 != expected_lean_src_sha:
             errors.append(f"lean_source_sha256 mismatch on {lean_rel}")
 
     dist_rel = str(manifest.get("dist_relpath") or "")
@@ -3771,6 +3778,155 @@ def check_doc_ssot_sync(root: Path) -> dict[str, Any]:
         timeout_s=120,
     )
     return {"ok": ok, "rc": rc, "tail": tail}
+
+
+_INVALID_PASSED_STATUS_VERDICTS: frozenset[str] = frozenset(
+    {"PARTIAL", "DEFEATED", "INCONCLUSIVE", "QUARANTINED"}
+)
+
+
+def check_doc_contract_anti_drift(root: Path) -> dict[str, Any]:
+    """Lightweight static anti-drift checks:
+    (a) docs/LOOP-NOTES.md has no stale '92 contracts' and matches formal/layers.toml
+        [[declaration_contracts]] count.
+    (b) docs/TCB-ASSUMPTIONS.zh.md & docs/design/TCB-THREAT-MODEL.zh.md match
+        formal/layers.toml contract count and formal/INDEX.md total .lean count.
+    (c) empirical/TESTS.md '## Passed' section has zero entries whose sibling
+        status.json overall_verdict is PARTIAL/DEFEATED/INCONCLUSIVE/QUARANTINED.
+    """
+    root = root.resolve()
+    errors: list[str] = []
+
+    layers_path = root / "formal" / "layers.toml"
+    index_path = root / "formal" / "INDEX.md"
+    expected_contracts: int | None = None
+    expected_lean_total: int | None = None
+
+    if not layers_path.is_file():
+        errors.append("missing formal/layers.toml")
+    else:
+        try:
+            layers = tomllib.loads(layers_path.read_text(encoding="utf-8"))
+            dcs = layers.get("declaration_contracts", [])
+            expected_contracts = len(dcs) if isinstance(dcs, list) else None
+        except (OSError, ValueError) as exc:
+            errors.append(f"cannot parse formal/layers.toml: {exc}")
+
+    if not index_path.is_file():
+        errors.append("missing formal/INDEX.md")
+    else:
+        idx_txt = index_path.read_text(encoding="utf-8", errors="replace")
+        m_total = re.search(r"Total `\.lean` files under `formal/Dao/`: `(\d+)`", idx_txt)
+        if m_total:
+            expected_lean_total = int(m_total.group(1))
+        else:
+            errors.append("formal/INDEX.md: missing total .lean count line")
+
+    # (a) docs/LOOP-NOTES.md
+    loop_notes_path = root / "docs" / "LOOP-NOTES.md"
+    if not loop_notes_path.is_file():
+        errors.append("missing docs/LOOP-NOTES.md")
+    else:
+        ln_txt = loop_notes_path.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"\b92\s+contracts\b", ln_txt, re.I):
+            errors.append("docs/LOOP-NOTES.md contains stale '92 contracts'")
+        if expected_contracts is not None:
+            ln_matches = [
+                int(m.group(1))
+                for m in re.finditer(r"`?(\d+)`?\s*`?\[\[declaration_contracts\]\]`?", ln_txt)
+            ]
+            ln_matches.extend(
+                int(m.group(1))
+                for m in re.finditer(r"Axioms\.lean\s*\(\s*(\d+)\s+contracts\s*\)", ln_txt, re.I)
+            )
+            for found in ln_matches:
+                if found != expected_contracts:
+                    errors.append(
+                        f"docs/LOOP-NOTES.md contract count {found} != formal/layers.toml {expected_contracts}"
+                    )
+
+    # (b) docs/TCB-ASSUMPTIONS.zh.md & docs/design/TCB-THREAT-MODEL.zh.md
+    for doc_rel in ("docs/TCB-ASSUMPTIONS.zh.md", "docs/design/TCB-THREAT-MODEL.zh.md"):
+        doc_path = root / doc_rel
+        if not doc_path.is_file():
+            errors.append(f"missing {doc_rel}")
+            continue
+        dtxt = doc_path.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"`?92`?\s*(?:contracts|条\s*声明契约)", dtxt, re.I):
+            errors.append(f"{doc_rel} contains stale 92 contracts count")
+        if expected_contracts is not None:
+            c_vals = [
+                int(next(g for g in m.groups() if g is not None))
+                for m in re.finditer(r"(?:\*\*`?(\d+)`?\*\*|`(\d+)`|(\d+))\s*条\s*(?:`\[\[declaration_contracts\]\]`|声明契约)", dtxt)
+            ]
+            for found in c_vals:
+                if found != expected_contracts:
+                    errors.append(
+                        f"{doc_rel} contract count {found} != formal/layers.toml {expected_contracts}"
+                    )
+            if not c_vals:
+                errors.append(f"{doc_rel} missing declaration contract count")
+        if expected_lean_total is not None:
+            l_vals = [
+                int(next(g for g in m.groups() if g is not None))
+                for m in re.finditer(
+                    r"formal/Dao/`?\s*(?:共\s*)?(?:\*\*`?(\d+)`?\*\*|`(\d+)`|(\d+))\s*个\s*`?\.lean`?",
+                    dtxt,
+                )
+            ]
+            for found in l_vals:
+                if found != expected_lean_total:
+                    errors.append(
+                        f"{doc_rel} .lean count {found} != formal/INDEX.md {expected_lean_total}"
+                    )
+            if doc_rel == "docs/TCB-ASSUMPTIONS.zh.md" and not l_vals:
+                errors.append(f"{doc_rel} missing formal/Dao/ total .lean count")
+
+    # (c) empirical/TESTS.md ## Passed vs status.json overall_verdict
+    tests_en_path = root / "empirical" / "TESTS.md"
+    passed_checked = 0
+    if not tests_en_path.is_file():
+        errors.append("missing empirical/TESTS.md")
+    else:
+        t_txt = tests_en_path.read_text(encoding="utf-8", errors="replace")
+        section: str | None = None
+        for lineno, raw_line in enumerate(t_txt.splitlines(), 1):
+            stripped = raw_line.strip()
+            if stripped.startswith("## "):
+                section = stripped[3:].strip()
+                continue
+            if section != "Passed" or not stripped.startswith("|"):
+                continue
+            for m_link in re.finditer(r"\]\(([^)#]+\.md)(?:#[^)]*)?\)", stripped):
+                rel = m_link.group(1)
+                if rel.startswith(("http://", "https://", "/")):
+                    continue
+                target_md = (root / "empirical" / rel).resolve()
+                status_path = target_md.parent / "status.json"
+                if not status_path.is_file():
+                    continue
+                try:
+                    status_data = json.loads(status_path.read_text(encoding="utf-8"))
+                except (OSError, ValueError) as exc:
+                    errors.append(f"empirical/TESTS.md:{lineno}: unreadable {status_path.name}: {exc}")
+                    break
+                if not isinstance(status_data, dict):
+                    break
+                verdict = status_data.get("overall_verdict")
+                passed_checked += 1
+                if isinstance(verdict, str) and verdict.upper() in _INVALID_PASSED_STATUS_VERDICTS:
+                    errors.append(
+                        f"empirical/TESTS.md:{lineno}: entry under '## Passed' has status.json overall_verdict={verdict!r} ({rel})"
+                    )
+                break
+
+    return {
+        "ok": len(errors) == 0,
+        "expected_contracts": expected_contracts,
+        "expected_lean_total": expected_lean_total,
+        "passed_status_checked": passed_checked,
+        "errors": errors,
+    }
 
 
 _TRIAL_ANCHOR_RE: re.Pattern[str] = re.compile(r'<a\s+id="(trial-[^"]+)"\s*></a>')
@@ -4455,6 +4611,7 @@ def main(argv: list[str] | None = None) -> int:
         ("history_integrity", lambda: check_history_integrity(root)),
         ("formal_check_architecture", _run_formal_check_architecture),
         ("doc_ssot_sync", lambda: check_doc_ssot_sync(root)),
+        ("doc_contract_anti_drift", lambda: check_doc_contract_anti_drift(root)),
         ("formal_sitop_wire_parity", _run_formal_sitop_wire_parity),
         ("anchor_registry", _run_anchor_registry),
         ("spine_challenge_contract", _run_spine_challenge_contract),

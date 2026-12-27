@@ -1060,7 +1060,7 @@
       "formal/Dao/Alignment/Runtime/XingTmWasm.lean": "e10d8946f268eea88e5134986931ec675623d9875dc25e677b595a2c1a653afc",
       "formal/Dao/Alignment/Runtime/XingTypeWasm.lean": "a6818667a97b54fced82872a4623e7e2b755e308504317063ad662d2318c2354",
       "formal/Dao/Alignment/Runtime/XingWasmCore.lean": "37daa0efa1e46f864699f129e85b31cbf097e7c27d66217aef3c691fcea596b6",
-      "formal/Dao/Alignment/Runtime/XingWasmModule.lean": "b75c085ccbf92c65712304ff7d3cde2ae77a6e24cdfd433b82684d5fdc31a3c5",
+      "formal/Dao/Alignment/Runtime/XingWasmModule.lean": "e2fe4a4e217b679fffd330ebda58039c1bf21323db1fa4822e0c2be86f2ea890",
       "formal/Dao/Alignment/Spine.lean": "c931567d81a08ed028da76b3254875bc988ac6b2f75c5dd3e23ecf40c37ddc1e",
       "formal/Dao/Alignment/Theory/AnchorFreeCalibration.lean": "e9a36535c24ba6e75a0f101f0c1f525f2452e54463b441b6413d5974fdaf0519",
       "formal/Dao/Alignment/Theory/AntiMaximizerCorridor.lean": "0f288119a32f5958b694b96218d671c2f686aaa382ecb3a6f729833499155e84",

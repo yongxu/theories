@@ -2,6 +2,7 @@
   "schema": "daoli-verified-dcert-parser-wasm-manifest/v1",
   "module_name": "daoli_verified_dcert_parser",
   "lean_module": "Dao.Alignment.Runtime.DcertWasmParser",
+  "lean_source_sha256": "71a0a11c8ff0113eed3442dbe85bd017fbc744922f7520dd41467b1dcd42f5f5",
   "lean_export": "dcertParserWasmBytes",
   "dist_relpath": "wen/web/dist/daoli_verified_dcert_parser.wasm",
   "bytes": 3110,

@@ -9,7 +9,7 @@
 //!   → `textDocument/publishDiagnostics` (UTF-16 line/char + `GeneralError` code)
 //! - `textDocument/hover` (dual name, kind, wall, chapter `FaceId`, `carry` provenance)
 //! - `textDocument/definition` (declaration / `设` / `记法` / `句曰` / `推曰` / `典例` span)
-//! - `textDocument/documentSymbol` (chapters & declarations hierarchy)
+//! - `textDocument/documentSymbol` (flat list of chapters & declarations)
 
 #![forbid(unsafe_code)]
 
@@ -150,18 +150,21 @@ impl<'a> JParser<'a> {
         if self.b.get(self.p) == Some(&b'-') {
             self.p += 1;
         }
+        let digits_start = self.p;
         while self.p < self.b.len() && self.b[self.p].is_ascii_digit() {
             self.p += 1;
         }
-        let s = std::str::from_utf8(&self.b[start..self.p]).map_err(|e| e.to_string())?;
-        // Consume any ignored fractional/exponent suffix without using floats.
-        if self.b.get(self.p) == Some(&b'.') {
-            self.p += 1;
-            while self.p < self.b.len() && self.b[self.p].is_ascii_digit() {
-                self.p += 1;
-            }
+        if self.p == digits_start {
+            return Err(String::from("invalid integer"));
         }
-        let n = s.parse::<i64>().unwrap_or(0);
+        // Fail closed on fractional or exponent suffixes (zero-float LSP parser).
+        if matches!(self.b.get(self.p), Some(b'.' | b'e' | b'E')) {
+            return Err(String::from("fractional/exponent numbers are not supported"));
+        }
+        let s = std::str::from_utf8(&self.b[start..self.p]).map_err(|e| e.to_string())?;
+        let n = s
+            .parse::<i64>()
+            .map_err(|e| format!("integer overflow or invalid literal: {e}"))?;
         Ok(JVal::Int(n))
     }
     fn parse_string(&mut self) -> Result<String, String> {
@@ -361,13 +364,24 @@ fn scan_symbols(text: &str, bundle: Option<&GeneralBundle>) -> Vec<SymEntry> {
         ];
         for &(kw, kind, lsp_kind) in kw_map {
             if let Some(after) = trimmed.strip_prefix(kw) {
-                let mut parts = after.split_whitespace();
+                let mut search_offset = lead + kw.len();
                 let raw_name = match kind {
                     "notation" => {
-                        let _fixity = parts.next();
-                        parts.next().unwrap_or("")
+                        let ws_trimmed = after.trim_start();
+                        let lead_after_kw = after.len() - ws_trimmed.len();
+                        let fixity_len = ws_trimmed
+                            .find(char::is_whitespace)
+                            .unwrap_or(ws_trimmed.len());
+                        let after_fixity = &ws_trimmed[fixity_len..];
+                        let ws_after_fixity = after_fixity.trim_start();
+                        search_offset += lead_after_kw + fixity_len + (after_fixity.len() - ws_after_fixity.len());
+                        ws_after_fixity.split_whitespace().next().unwrap_or("")
                     }
-                    _ => parts.next().unwrap_or(""),
+                    _ => {
+                        let ws_trimmed = after.trim_start();
+                        search_offset += after.len() - ws_trimmed.len();
+                        ws_trimmed.split_whitespace().next().unwrap_or("")
+                    }
                 };
                 let cleaned = raw_name.trim_matches(|c: char| matches!(c, '「' | '」' | '。' | '：' | ':'));
                 if cleaned.is_empty() {
@@ -378,7 +392,10 @@ fn scan_symbols(text: &str, bundle: Option<&GeneralBundle>) -> Vec<SymEntry> {
                 } else {
                     (cleaned.to_string(), None)
                 };
-                let name_pos = raw_line.find(&zh_name).unwrap_or(lead);
+                let name_pos = raw_line[search_offset..]
+                    .find(&zh_name)
+                    .map(|rel| search_offset + rel)
+                    .unwrap_or(search_offset);
                 let byte_start = line_start + name_pos;
                 let byte_end = byte_start + zh_name.len();
                 if kind == "chapter" {
@@ -725,6 +742,8 @@ fn build_diagnostics(uri: &str, text: &str, err: Option<&GeneralError>) -> Strin
     out
 }
 
+const MAX_FRAME_BYTES: usize = 16 * 1024 * 1024;
+
 fn read_frame<R: BufRead>(r: &mut R) -> io::Result<Option<String>> {
     let mut content_len: Option<usize> = None;
     loop {
@@ -737,11 +756,32 @@ fn read_frame<R: BufRead>(r: &mut R) -> io::Result<Option<String>> {
         if trimmed.is_empty() {
             break;
         }
-        if let Some(v) = trimmed.strip_prefix("Content-Length:") {
-            content_len = v.trim().parse::<usize>().ok();
+        if let Some((name, val)) = trimmed.split_once(':') {
+            if name.trim().eq_ignore_ascii_case("content-length") {
+                let parsed = val.trim().parse::<usize>().map_err(|_| {
+                    io::Error::new(io::ErrorKind::InvalidData, "invalid Content-Length")
+                })?;
+                if let Some(prev) = content_len {
+                    if prev != parsed {
+                        return Err(io::Error::new(
+                            io::ErrorKind::InvalidData,
+                            "conflicting Content-Length headers",
+                        ));
+                    }
+                }
+                content_len = Some(parsed);
+            }
         }
     }
-    let len = content_len.ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "missing Content-Length"))?;
+    let len = content_len.ok_or_else(|| {
+        io::Error::new(io::ErrorKind::InvalidData, "missing Content-Length")
+    })?;
+    if len > MAX_FRAME_BYTES {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "Content-Length exceeds 16 MiB cap",
+        ));
+    }
     let mut buf = vec![0u8; len];
     r.read_exact(&mut buf)?;
     String::from_utf8(buf)
@@ -785,4 +825,63 @@ fn main() -> ExitCode {
         }
     }
     ExitCode::from(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Cursor;
+
+    #[test]
+    fn parse_int_fails_closed_on_overflow_and_floats() {
+        assert_eq!(parse_json("42"), Ok(JVal::Int(42)));
+        assert_eq!(parse_json("-7"), Ok(JVal::Int(-7)));
+        assert!(parse_json("999999999999999999999999999").is_err());
+        assert!(parse_json("1.5").is_err());
+        assert!(parse_json("1e5").is_err());
+        assert!(parse_json("1E-2").is_err());
+        assert!(parse_json("-").is_err());
+    }
+
+    #[test]
+    fn scan_symbols_avoids_keyword_prefix_collision() {
+        let src = "定义 定义 := 甲\n设 设 : 甲\n记法 左置 左置 := 甲\n";
+        let syms = scan_symbols(src, None);
+        assert_eq!(syms.len(), 3);
+        for s in &syms {
+            let slice = &src[s.byte_start..s.byte_end];
+            assert_eq!(slice, s.zh_name);
+        }
+        // Must point at the declared name, NOT the keyword prefix at column 0.
+        let line0_kw_len = "定义 ".len();
+        assert_eq!(syms[0].byte_start, line0_kw_len);
+        let line1_start = "定义 定义 := 甲\n".len();
+        assert_eq!(syms[1].byte_start, line1_start + "设 ".len());
+        let line2_start = line1_start + "设 设 : 甲\n".len();
+        assert_eq!(syms[2].byte_start, line2_start + "记法 左置 ".len());
+    }
+
+    #[test]
+    fn read_frame_is_case_insensitive_and_caps_at_16_mib() {
+        let body = "{\"jsonrpc\":\"2.0\"}";
+        let frame = format!("content-length: {}\r\n\r\n{body}", body.len());
+        let mut cursor = Cursor::new(frame.as_bytes());
+        assert_eq!(read_frame(&mut cursor).unwrap().as_deref(), Some(body));
+
+        let mixed = format!("CONTENT-LENGTH: {}\r\n\r\n{body}", body.len());
+        let mut cursor2 = Cursor::new(mixed.as_bytes());
+        assert_eq!(read_frame(&mut cursor2).unwrap().as_deref(), Some(body));
+
+        let oversized = format!("Content-Length: {}\r\n\r\n", MAX_FRAME_BYTES + 1);
+        let mut cursor3 = Cursor::new(oversized.as_bytes());
+        let err = read_frame(&mut cursor3).unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::InvalidData);
+
+        let conflict = "Content-Length: 2\r\ncontent-length: 3\r\n\r\n{}";
+        let mut cursor4 = Cursor::new(conflict.as_bytes());
+        assert_eq!(
+            read_frame(&mut cursor4).unwrap_err().kind(),
+            io::ErrorKind::InvalidData
+        );
+    }
 }

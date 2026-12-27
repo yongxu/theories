@@ -28,6 +28,7 @@ from typing import Any, Sequence
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_WASM_REL = Path("wen") / "web" / "dist" / "daoli_verified_verdict.wasm"
 DEFAULT_MANIFEST_REL = Path("wen") / "spec" / "verified_verdict_wasm_manifest.json"
+DEFAULT_LEAN_SOURCE_REL = Path("formal") / "Dao" / "Alignment" / "Runtime" / "VerdictWasmModule.lean"
 HOST_MJS_REL = Path("wen") / "runtime" / "daoli_host.mjs"
 MANIFEST_SCHEMA = "daoli-verified-verdict-wasm-manifest/v1"
 
@@ -265,13 +266,29 @@ def validate_verified_verdict_wasm(
     return info
 
 
-def build_manifest_dict(wasm_bytes: bytes, validation: dict[str, Any]) -> dict[str, Any]:
+def _compute_lean_source_sha256(repo_root: Path | None = None) -> str:
+    root = (repo_root or REPO_ROOT).resolve()
+    lean_path = root / DEFAULT_LEAN_SOURCE_REL
+    if not lean_path.is_file():
+        raise RuntimeError(f"Missing Lean source: {DEFAULT_LEAN_SOURCE_REL.as_posix()}")
+    return hashlib.sha256(lean_path.read_bytes()).hexdigest()
+
+
+def build_manifest_dict(
+    wasm_bytes: bytes,
+    validation: dict[str, Any],
+    *,
+    repo_root: Path | None = None,
+    lean_source_sha256: str | None = None,
+) -> dict[str, Any]:
     """Build deterministic manifest payload (zero floats, zero host paths)."""
     digest = hashlib.sha256(wasm_bytes).hexdigest()
+    src_sha = lean_source_sha256 if lean_source_sha256 is not None else _compute_lean_source_sha256(repo_root)
     return {
         "schema": MANIFEST_SCHEMA,
         "module_name": "daoli_verified_verdict",
         "lean_module": "Dao.Alignment.Runtime.VerdictWasmModule",
+        "lean_source_sha256": src_sha,
         "lean_export": "verifiedVerdictWasmBytes",
         "dist_relpath": DEFAULT_WASM_REL.as_posix(),
         "bytes": int(len(wasm_bytes)),
@@ -301,7 +318,7 @@ def write_verified_verdict_wasm_and_manifest(
 
     wasm_bytes = emit_wasm_bytes_from_lean(root)
     validation = validate_verified_verdict_wasm(wasm_bytes, repo_root=root, node_bin=node_bin)
-    manifest = build_manifest_dict(wasm_bytes, validation)
+    manifest = build_manifest_dict(wasm_bytes, validation, repo_root=root)
 
     target_wasm.parent.mkdir(parents=True, exist_ok=True)
     target_wasm.write_bytes(wasm_bytes)
@@ -334,7 +351,7 @@ def check_verified_verdict_wasm_manifest(
     if target_wasm.is_file():
         disk_bytes = target_wasm.read_bytes()
         disk_val = validate_verified_verdict_wasm(disk_bytes, repo_root=root, node_bin=node_bin)
-        disk_manifest = build_manifest_dict(disk_bytes, disk_val)
+        disk_manifest = build_manifest_dict(disk_bytes, disk_val, repo_root=root)
         if disk_manifest != manifest:
             raise RuntimeError(
                 f"On-disk WASM does not match manifest: "
@@ -346,13 +363,20 @@ def check_verified_verdict_wasm_manifest(
     if check_lean_repro:
         lean_bytes = emit_wasm_bytes_from_lean(root)
         lean_val = validate_verified_verdict_wasm(lean_bytes, repo_root=root, node_bin=node_bin)
-        lean_manifest = build_manifest_dict(lean_bytes, lean_val)
+        lean_manifest = build_manifest_dict(lean_bytes, lean_val, repo_root=root)
         if lean_manifest != manifest:
             raise RuntimeError(
                 f"Lean-emitted WASM does not match manifest: "
                 f"lean_sha256={lean_manifest['sha256']} manifest_sha256={manifest.get('sha256')}"
             )
         lean_checked = True
+
+    if not disk_checked and not lean_checked:
+        src_sha = _compute_lean_source_sha256(root)
+        if manifest.get("lean_source_sha256") != src_sha:
+            raise RuntimeError(
+                f"lean_source_sha256 mismatch: actual={src_sha} manifest={manifest.get('lean_source_sha256')}"
+            )
 
     return {
         "ok": True,

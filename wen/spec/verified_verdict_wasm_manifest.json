@@ -2,6 +2,7 @@
   "schema": "daoli-verified-verdict-wasm-manifest/v1",
   "module_name": "daoli_verified_verdict",
   "lean_module": "Dao.Alignment.Runtime.VerdictWasmModule",
+  "lean_source_sha256": "c46e5cd4772c3500438272fc0568bc182578b36543df664ca0d81f0bdfff6a6d",
   "lean_export": "verifiedVerdictWasmBytes",
   "dist_relpath": "wen/web/dist/daoli_verified_verdict.wasm",
   "bytes": 4329,

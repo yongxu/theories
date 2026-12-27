@@ -194,6 +194,48 @@ class TestXingNbeDiffFuzz(unittest.TestCase):
             self.assertFalse(res["ok"])
             self.assertTrue(any("unexpected_mismatches" in e for e in res["errors"]))
 
+    def test_with_rust_crosscheck_reuses_gen2_parity_helper(self) -> None:
+        class _FakeParityMod:
+            def __init__(self, mismatches: int) -> None:
+                self._mismatches = mismatches
+
+            def run_rust_gen2_probe(self, repo_root: Path):
+                return "{}", {"vectors": []}
+
+            def run_lean_gen2_runner(self, raw: str, repo_root: Path):
+                return {"verdicts": []}
+
+            def evaluate_parity(self, raw: str, rust_doc: dict, lean_doc: dict):
+                return {
+                    "schema": "xing-gen2-parity-report/v1",
+                    "total_vectors": 28,
+                    "parity_agree": 25 if self._mismatches == 0 else 24,
+                    "documented_divergences": 3,
+                    "unexpected_mismatches": self._mismatches,
+                    "mismatch_details": [] if self._mismatches == 0 else [{"id": "v1", "error": "drift"}],
+                }
+
+        ok_res = self.mod.run_rust_parity_crosscheck(parity_mod=_FakeParityMod(0))
+        self.assertTrue(ok_res["ok"])
+        self.assertEqual(ok_res["total_vectors"], 28)
+        self.assertEqual(ok_res["unexpected_mismatches"], 0)
+
+        bad_res = self.mod.run_rust_parity_crosscheck(parity_mod=_FakeParityMod(1))
+        self.assertFalse(bad_res["ok"])
+        self.assertEqual(bad_res["unexpected_mismatches"], 1)
+
+    def test_with_rust_cli_flag_fails_closed_on_missing_helper(self) -> None:
+        from unittest import mock
+
+        suite = self.mod.generate_vectors(seed=7, count=8)
+        mock_lean = _mock_verdicts_matching(suite)
+        with mock.patch.object(self.mod, "run_lean_diff_fuzz_runner", return_value=mock_lean):
+            with mock.patch.object(
+                self.mod, "run_rust_parity_crosscheck", side_effect=FileNotFoundError("missing helper")
+            ):
+                rc = self.mod.main(["--seed", "7", "--count", "8", "--with-rust"])
+                self.assertEqual(rc, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

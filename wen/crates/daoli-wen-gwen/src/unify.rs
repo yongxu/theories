@@ -1689,7 +1689,7 @@ mod tests {
     use daoli_wen_li::WenLiLaw;
     use daoli_wen_ti::Store;
 
-    const BOOTSTRAP: &str = include_str!("../../../../../wen-native/00_c0_bootstrap.wenz");
+    const BOOTSTRAP: &str = include_str!("../../../wen-native/00_c0_bootstrap.wenz");
 
     fn load_bootstrap() -> (Store<daoli_wen_li::Xing, WenLiLaw>, SkinSideTable) {
         let mut store = Store::new(WenLiLaw);

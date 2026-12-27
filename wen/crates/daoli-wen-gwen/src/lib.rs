@@ -55,8 +55,8 @@ pub use bundle::{
 pub use elab_bridge::{bootstrap_wenz, DerivedRule, FillBackReport, GeneralError, GeneralSession};
 pub use instances::{InstanceSnapshot, MAX_INST_CANDIDATES, MAX_INST_DEPTH, MAX_INST_NODES};
 pub use library::{
-    library_index, native_library_sources, replay_library, LibraryEntry, LibraryUnit,
-    PUBLIC_CHAPTERS,
+    bootstrap_fingerprint, library_index, native_library_sources, replay_library, LibraryEntry,
+    LibraryUnit, PUBLIC_CHAPTERS,
 };
 pub use lexer::{lex_general, GenTok, GenToken, LexError};
 pub use notation::{

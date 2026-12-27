@@ -17,7 +17,11 @@ Features:
    (`dCheckFuel`, `dConvFuel`, `levelEqDec`, `levelLeqDec`), cleaning up temp files on exit.
 3. Optional `--with-nbe`: when `Dao.Core.WenSemantics.XingNbeCheck` exists, also imports and
    cross-checks its evaluator/checker; fails closed cleanly (exit 2) when the module is absent.
-4. Optional `--verify-existing-parity-report`: read-only verification of
+4. Optional `--with-rust`: reuses `wen/scripts/check_xing_desc_gen2_parity.py`
+   (`run_rust_gen2_probe` + `evaluate_parity`) to cross-check live Rust
+   `daoli-wen-li` and `daoli-kernel-v2` verdicts against `XingDescCheck` on the
+   Gen-2 vector suite, failing closed on unexpected mismatches or missing probe.
+5. Optional `--verify-existing-parity-report`: read-only verification of
    `wen/spec/xing_gen2_parity_report.json` (schema, required keys, zero `unexpected_mismatches`,
    pinned `DOCUMENTED_DIVERGENCES`) with zero Cargo invocations.
 """
@@ -26,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import random
@@ -1694,6 +1699,46 @@ def verify_existing_parity_report(report_path: Path | None = None) -> dict[str, 
     }
 
 
+def _load_gen2_parity_module():
+    """Load wen/scripts/check_xing_desc_gen2_parity.py without mutating sys.path permanently."""
+    parity_path = Path(__file__).resolve().with_name("check_xing_desc_gen2_parity.py")
+    if not parity_path.is_file():
+        raise FileNotFoundError(f"Gen-2 parity helper missing: {parity_path.name}")
+    mod_name = "check_xing_desc_gen2_parity"
+    existing = sys.modules.get(mod_name)
+    if existing is not None:
+        return existing
+    spec = importlib.util.spec_from_file_location(mod_name, parity_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"failed to load module spec from {parity_path.name}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def run_rust_parity_crosscheck(
+    repo_root: Path = REPO_ROOT,
+    *,
+    parity_mod=None,
+) -> dict[str, object]:
+    """Run the existing Gen-2 Rust <-> Lean parity helper (daoli-wen-li + daoli-kernel-v2)."""
+    mod = parity_mod if parity_mod is not None else _load_gen2_parity_module()
+    raw_rust, rust_doc = mod.run_rust_gen2_probe(repo_root=repo_root)
+    lean_doc = mod.run_lean_gen2_runner(raw_rust, repo_root=repo_root)
+    parity_report = mod.evaluate_parity(raw_rust, rust_doc, lean_doc)
+    unexpected = int(parity_report.get("unexpected_mismatches", 0))
+    return {
+        "ok": unexpected == 0,
+        "schema": parity_report.get("schema"),
+        "total_vectors": parity_report.get("total_vectors"),
+        "parity_agree": parity_report.get("parity_agree"),
+        "documented_divergences": parity_report.get("documented_divergences"),
+        "unexpected_mismatches": unexpected,
+        "mismatch_details": parity_report.get("mismatch_details", []),
+    }
+
+
 def format_json(obj: dict[str, object]) -> str:
     return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
 
@@ -1707,6 +1752,11 @@ def main(argv: list[str] | None = None) -> int:
         "--with-nbe",
         action="store_true",
         help="Also cross-check Dao.Core.WenSemantics.XingNbeCheck (fails closed if absent)",
+    )
+    parser.add_argument(
+        "--with-rust",
+        action="store_true",
+        help="Also run live Rust parity cross-check via check_xing_desc_gen2_parity.py (daoli-wen-li + daoli-kernel-v2)",
     )
     parser.add_argument(
         "--verify-existing-parity-report",
@@ -1756,8 +1806,22 @@ def main(argv: list[str] | None = None) -> int:
         sys.stderr.write(f"error: {exc}\n")
         return 1
 
+    report["with_rust"] = bool(args.with_rust)
+    rust_ok = True
+    if args.with_rust:
+        try:
+            rust_res = run_rust_parity_crosscheck(repo_root=REPO_ROOT)
+        except FileNotFoundError as exc:
+            sys.stderr.write(f"error: {exc}\n")
+            return 2
+        except (RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
+            sys.stderr.write(f"error: {exc}\n")
+            return 1
+        report["rust_parity"] = rust_res
+        rust_ok = bool(rust_res["ok"])
+
     sys.stdout.write(format_json(report))
-    return 0 if report["unexpected_mismatches"] == 0 else 1
+    return 0 if (report["unexpected_mismatches"] == 0 and rust_ok) else 1
 
 
 if __name__ == "__main__":

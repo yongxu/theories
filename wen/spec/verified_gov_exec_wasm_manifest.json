@@ -2,6 +2,7 @@
   "schema": "daoli-verified-gov-exec-wasm-manifest/v1",
   "module_name": "daoli_verified_gov_exec",
   "lean_module": "Dao.Alignment.Runtime.GovExecWasmModule",
+  "lean_source_sha256": "4d90085f44d448618f2badc62f100d095225124dfc512a5c4146602a4e17e46d",
   "lean_export": "verifiedGovExecWasmBytes",
   "dist_relpath": "wen/web/dist/daoli_verified_gov_exec.wasm",
   "bytes": 5965,

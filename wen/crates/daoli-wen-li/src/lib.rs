@@ -16,9 +16,11 @@
 //! sort, constructors returning `SelfInd params indices` with the declared
 //! parameters, strict positivity with uniform parameters, field universes
 //! bounded unless the type is in `Prop`, and large elimination out of `Prop`
-//! only for subsingletons (≤ 1 constructor, all fields in `Prop`; the
-//! `daoli-kernel-v2` criterion). The synthesized recursor type is itself
-//! re-checked to be a type.
+//! only for subsingletons (≤ 1 constructor, where every non-`Prop` field
+//! appears literally as a return index variable, e.g. `Acc.intro`; unindexed
+//! non-`Prop` fields such as `Exists.intro`'s witness still block large
+//! elimination). The synthesized recursor type is itself re-checked to be a
+//! type.
 //!
 //! Every step charges [`daoli_wen_ti::Fuel`]; native recursion is bounded by
 //! [`MAX_DEPTH`] nested steps, so a `wasm32` host cannot be driven into stack

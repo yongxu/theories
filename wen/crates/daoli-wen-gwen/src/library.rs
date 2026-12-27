@@ -55,6 +55,31 @@ pub fn native_library_sources() -> [String; 5] {
     ]
 }
 
+/// Deterministic SHA-256 fingerprint of the embedded bootstrap library
+/// (`NATIVE_LIBRARY_WLZ` + `PUBLIC_CHAPTERS` + crate version).
+///
+/// Length-prefixed over every input chunk so edits to any native unit,
+/// public chapter, or crate version automatically change the fingerprint.
+pub fn bootstrap_fingerprint() -> [u8; 32] {
+    let mut h = daoli_wen_ti::sha256::Sha256::new();
+    h.update(b"WEN_GWEN_BOOTSTRAP_V1");
+    let ver = env!("CARGO_PKG_VERSION").as_bytes();
+    h.update(&(ver.len() as u64).to_le_bytes());
+    h.update(ver);
+    h.update(&(NATIVE_LIBRARY_WLZ.len() as u64).to_le_bytes());
+    for chunk in NATIVE_LIBRARY_WLZ {
+        h.update(&(chunk.len() as u64).to_le_bytes());
+        h.update(chunk);
+    }
+    h.update(&(PUBLIC_CHAPTERS.len() as u64).to_le_bytes());
+    for chapter in PUBLIC_CHAPTERS {
+        let bytes = chapter.as_bytes();
+        h.update(&(bytes.len() as u64).to_le_bytes());
+        h.update(bytes);
+    }
+    h.finalize()
+}
+
 /// Public chapters, each allowed to import the native units and the chapters before it.
 pub const PUBLIC_CHAPTERS: &[&str] = &[include_str!("../../../library/split.gwen")];
 

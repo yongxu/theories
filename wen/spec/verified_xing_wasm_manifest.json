@@ -2,6 +2,7 @@
   "schema": "daoli-verified-xing-wasm-manifest/v1",
   "module_name": "daoli_verified_xing",
   "lean_module": "Dao.Alignment.Runtime.XingWasmModule",
+  "lean_source_sha256": "e2fe4a4e217b679fffd330ebda58039c1bf21323db1fa4822e0c2be86f2ea890",
   "lean_export": "verifiedXingWasmBytes",
   "dist_relpath": "wen/web/dist/daoli_verified_xing.wasm",
   "bytes": 5858,
