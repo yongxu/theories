@@ -1736,13 +1736,16 @@ class TestS5GovernanceChecks(unittest.TestCase):
         self.assertTrue(any("DE-01.status drifted" in e for e in errs), errs)
         self.assertTrue(any("DE-01.value_verdict drifted" in e for e in errs), errs)
 
-        for bad_id in ("DE-048", "DX-48"):
+        for bad_id in ("DE-048", "DX-48", " DE-48 "):
             bad_items = [{"id": bad_id, "status": "standing", "status_as_of": "218a66b2d4"}]
             errs_id = CV.validate_red_card_statuses(
                 bad_items, "dead_ends.json", require_all_canonical_ids=True
             )
             self.assertTrue(
-                any(f"non-canonical DE card id '{bad_id}'" in e for e in errs_id),
+                any(
+                    ("non-canonical DE card id" in e or "surrounding whitespace" in e)
+                    for e in errs_id
+                ),
                 errs_id,
             )
 
@@ -1915,27 +1918,55 @@ class TestS5GovernanceChecks(unittest.TestCase):
             self.assertIn("mirror/guards/bad_guard.py:1", errs[0])
             self.assertIn("B-TCB / B-INPUT / B-ORACLE", errs[0])
 
-            # Unmatched S5_DE30_LINT_BEGIN marker in cutover_verify.py must fail
+            # Unmatched or nested S5_DE30_LINT_BEGIN/END markers in cutover_verify.py must fail
             wdir = root / "wen" / "scripts"
             wdir.mkdir(parents=True, exist_ok=True)
             (wdir / "cutover_verify.py").write_text("# S5_DE30_LINT_BEGIN\n# DE-30\n", encoding="utf-8")
             errs_m = CV.check_runtime_de30_boundary_lint(root, require_all_targets=False)
-            self.assertTrue(any("unmatched S5_DE30_LINT_BEGIN/END" in e for e in errs_m), errs_m)
+            self.assertTrue(any("exactly one non-nested" in e for e in errs_m), errs_m)
+
+            (wdir / "cutover_verify.py").write_text(
+                "# S5_DE30_LINT_BEGIN\n# S5_DE30_LINT_BEGIN\n# DE-30\n# S5_DE30_LINT_END\n# S5_DE30_LINT_END\n",
+                encoding="utf-8",
+            )
+            errs_n = CV.check_runtime_de30_boundary_lint(root, require_all_targets=False)
+            self.assertTrue(any("exactly one non-nested" in e for e in errs_n), errs_n)
+
+            # Documented historical ONTOLOGY-100 context in scanned .md is allowed
+            (wdir / "cutover_verify.py").write_text(
+                "# S5_DE30_LINT_BEGIN\n# S5_DE30_LINT_END\n",
+                encoding="utf-8",
+            )
+            (wdir / "README.md").write_text("Historical DE-30: ONTOLOGY-100 inflation.\n", encoding="utf-8")
+            errs_hist_md = CV.check_runtime_de30_boundary_lint(root, require_all_targets=False)
+            self.assertEqual([e for e in errs_hist_md if "README.md" in e], [], errs_hist_md)
 
     def test_check_history_integrity_live_wiring_and_tamper_detection(self) -> None:
-        mb = subprocess.run(
-            ["git", "-C", str(REPO_ROOT), "merge-base", "main", "HEAD"],
+        dr: str | None = None
+        has_main = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "rev-parse", "--verify", "--quiet", "refs/heads/main"],
             capture_output=True,
             text=True,
-            check=True,
-        ).stdout.strip()
-        head = subprocess.run(
-            ["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"],
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
-        dr = f"{mb}..HEAD" if mb != head else None
+            check=False,
+        )
+        if has_main.returncode == 0:
+            mb_cp = subprocess.run(
+                ["git", "-C", str(REPO_ROOT), "merge-base", "main", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            head_cp = subprocess.run(
+                ["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if mb_cp.returncode == 0 and head_cp.returncode == 0:
+                mb = mb_cp.stdout.strip()
+                head = head_cp.stdout.strip()
+                if mb and head and mb != head:
+                    dr = f"{mb}..HEAD"
         res = CV.check_history_integrity(REPO_ROOT, diff_range=dr)
         self.assertTrue(res["ok"], res.get("errors"))
 

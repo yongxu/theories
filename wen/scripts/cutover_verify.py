@@ -2118,7 +2118,13 @@ def validate_red_card_statuses(
         if not isinstance(it, dict):
             errs.append(f"{source_label} items[{idx}] is not a JSON object")
             continue
-        it_id = str(it.get("id") or "").strip()
+        raw_id = it.get("id")
+        if isinstance(raw_id, str) and raw_id != raw_id.strip():
+            errs.append(
+                f"{source_label} items[{idx}] DE card id contains surrounding whitespace: {raw_id!r}"
+            )
+            continue
+        it_id = str(raw_id or "").strip()
         st = it.get("status")
         if (require_all_canonical_ids or it_id.startswith("DE-")) and not RED_CARD_ID_PATTERN.fullmatch(it_id):
             errs.append(
@@ -2763,15 +2769,15 @@ def check_runtime_de30_boundary_lint(root: Path, *, require_all_targets: bool = 
             if rel_posix == "wen/scripts/cutover_verify.py":
                 begin_lines = [i for i, l in enumerate(lines, start=1) if l.strip() == "# S5_DE30_LINT_BEGIN"]
                 end_lines = [i for i, l in enumerate(lines, start=1) if l.strip() == "# S5_DE30_LINT_END"]
-                if len(begin_lines) != len(end_lines) or len(begin_lines) == 0:
+                valid_pairs = (
+                    len(begin_lines) >= 1
+                    and len(begin_lines) == len(end_lines)
+                    and all(begin_lines[i] < end_lines[i] for i in range(len(begin_lines)))
+                    and all(end_lines[i] < begin_lines[i + 1] for i in range(len(begin_lines) - 1))
+                )
+                if not valid_pairs:
                     errs.append(
-                        f"{rel_posix}: unmatched S5_DE30_LINT_BEGIN/END markers "
-                        f"(begin={begin_lines}, end={end_lines})"
-                    )
-                    continue
-                if any(b >= e for b, e in zip(begin_lines, end_lines)):
-                    errs.append(
-                        f"{rel_posix}: out-of-order S5_DE30_LINT_BEGIN/END markers "
+                        f"{rel_posix}: expected exactly one non-nested S5_DE30_LINT_BEGIN/END pair sequence "
                         f"(begin={begin_lines}, end={end_lines})"
                     )
                     continue
@@ -2789,6 +2795,8 @@ def check_runtime_de30_boundary_lint(root: Path, *, require_all_targets: bool = 
                         continue
                 if BARE_DE30_TOKEN_RE.search(line):
                     if (rel_posix, line.strip()) in RUNTIME_DE30_ALLOWLIST:
+                        continue
+                    if fpath.suffix == ".md" and "ONTOLOGY-100" in line:
                         continue
                     errs.append(
                         f"{rel_posix}:{lineno}: bare 'DE-30' token in active runtime target; "
