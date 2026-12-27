@@ -1319,7 +1319,7 @@
       "sense_id": "妄@wàng@H4",
       "dynamic_id": "D-ALN-038",
       "fit": "partial_facet",
-      "note": "ossW0RefutesExactCert 证伪无误报精确前缀证书（注：受 DE-30 隔离制约）。"
+      "note": "ossW0RefutesExactCert 证伪无误报精确前缀证书（注：受 DE-36 隔离制约）。"
     },
     {
       "sense_id": "妄@wàng@H4",
@@ -1793,7 +1793,7 @@
       "sense_id": "异@yì@H4",
       "dynamic_id": "D-ALN-038",
       "fit": "partial_facet",
-      "note": "OssCommitSplitBridge 构造同仓提交前缀分裂见证（注：受 DE-30 隔离制约，仅作结构演示）。"
+      "note": "OssCommitSplitBridge 构造同仓提交前缀分裂见证（注：受 DE-36 隔离制约，仅作结构演示）。"
     },
     {
       "sense_id": "弈@yì@H4",
