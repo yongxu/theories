@@ -106,7 +106,7 @@
 
 ## 5. 可信计算基（TCB）诚实边界
 
-按 `DE-30` 与项目求真原则，以下边界必须明确声明，不得以形式化证明替宿主机背书：
+按 [`B-TCB` / `B-INPUT`](../TCB-ASSUMPTIONS.zh.md) 与项目求真原则，以下边界必须明确声明，不得以形式化证明替宿主机背书：
 
 1. **已由 Lean 4 核验证的部分**：`WasmAst` / `WasmSemantics` / `WasmCodec` 下的模块良构性、零导入、零浮点、编解码往返、20 导出函数的操作语义精化，以及返回 `2` 时的 `XingUnifiedMeta` / `XingDesc` / `XingDescTyping.DHasType` 语义可靠性（全部依赖集合为空 `#[]`）。
 2. **位于 Lean TCB 之外的部分**：

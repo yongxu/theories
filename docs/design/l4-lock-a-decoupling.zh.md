@@ -1,6 +1,6 @@
 # L4 Lock A 解耦与运行时到 `Refinement.lean` / `VerdictKernel.lean` 对应边界说明
 
-> **定位：** 记录 `L4`（[`mirror/wen4_bridge.py`](../../mirror/wen/wen4_bridge/__init__.py)）对 `(C)` 待退役组件 `wen4_compiler_stage2.wasm` 的运行期解耦方案、独立 `#![no_std]` Rust→`wasm32-unknown-unknown` 微核 [`wen/crates/daoli-verdict-wasm`](../../wen/crates/daoli-verdict-wasm/src/lib.rs) 的精确语义与契约，以及其与 [`formal/Dao/Alignment/Refinement.lean`](../../formal/Dao/Alignment/Runtime/AuditGuard.lean) 及完整微核形式规格 [`formal/Dao/Alignment/VerdictKernel.lean`](../../formal/Dao/Alignment/Runtime/VerdictKernel.lean) 之间严格不夸大的对应边界（遵循 [`DE-30`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）。
+> **定位：** 记录 `L4`（[`mirror/wen4_bridge.py`](../../mirror/wen/wen4_bridge/__init__.py)）对 `(C)` 待退役组件 `wen4_compiler_stage2.wasm` 的运行期解耦方案、独立 `#![no_std]` Rust→`wasm32-unknown-unknown` 微核 [`wen/crates/daoli-verdict-wasm`](../../wen/crates/daoli-verdict-wasm/src/lib.rs) 的精确语义与契约，以及其与 [`formal/Dao/Alignment/Refinement.lean`](../../formal/Dao/Alignment/Runtime/AuditGuard.lean) 及完整微核形式规格 [`formal/Dao/Alignment/VerdictKernel.lean`](../../formal/Dao/Alignment/Runtime/VerdictKernel.lean) 之间严格不夸大的对应边界（见 [`B-TCB` / `B-INPUT`](../TCB-ASSUMPTIONS.zh.md)）。
 
 ---
 
@@ -37,7 +37,7 @@
 
 ---
 
-## 三、与 `Refinement.lean` / `VerdictKernel.lean` 的对应边界（严禁夸大，`DE-30`）
+## 三、与 `Refinement.lean` / `VerdictKernel.lean` 的对应边界（严禁夸大，[`B-TCB` / `B-INPUT`](../TCB-ASSUMPTIONS.zh.md)）
 
 1. **已建立的对应（完整微核 Lean 4 规格、机械化定理与活体 WASM 差分互验）：**
    - **`WireNodeCert` 线证书对齐**：`daoli-verdict-wasm` 的 `WireNodeCert` 谓词（`check_cut_mask`、`check_taint_path`）与 [`Refinement.lean`](../../formal/Dao/Alignment/Runtime/AuditGuard.lean#L1028-L1078) 中的 `WireNodeCert`、`checkCutMask`、`checkTaintPath` 在有限节点上界（`num_nodes <= 64`，实际受 `_NODE_CLAUSE_SLOTS = 50` 约束为 `<= 55`）下逐谓词对齐。

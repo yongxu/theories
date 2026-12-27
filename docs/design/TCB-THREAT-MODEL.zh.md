@@ -2,7 +2,7 @@
 
 > **定位：** 参照“显式宣称（Claim）vs. 显式非宣称（Non-Claim）+ 分层 TCB 威胁矩阵”纪律，为本仓的形式化脊柱（[`Dao.Alignment.Spine`](../../formal/Dao/Alignment/Spine.lean)）、第二内核回执（[`nanoda-v3`](../../empirical/mirror/nanoda-receipts-v3/README.md)）、自证 WASM 治理运行时（[`daoli_verified_gov_exec.wasm`](../../wen/spec/verified_gov_exec_wasm_manifest.json) / [`mirror/verifiers/gov_exec_wasm_runtime.py`](../../mirror/verifiers/gov_exec_wasm_runtime.py)）以及 [`LOOP.md`](../LOOP.md)（`L4`、`L10`、`L11`）划出可审计的机器与环境信任边界。
 >
-> **总原则（`验 ⊭`、`独 ⊭`、`DE-30`）：** 任何一项验证只担保它实际核对的对象；把「证明推导成立」或「有界字节码精化成立」读成「现实部署安全」，本身就是本模型首要防堵的失效模式。
+> **总原则（`验 ⊭`、`独 ⊭`、[`B-TCB` / `B-INPUT` / `B-ORACLE`](../TCB-ASSUMPTIONS.zh.md)）：** 任何一项验证只担保它实际核对的对象；把「证明推导成立」或「有界字节码精化成立」读成「现实部署安全」，本身就是本模型首要防堵的失效模式。
 
 ---
 
@@ -43,7 +43,7 @@
 | **T3 独立编译链路（对比件）** | `rustc` / LLVM 编译出的 `daoli-wen-m0` 与旧 Rust `daoli_verdict_wasm.wasm` | **部分（已移出认证 WASM 路径，仍在兼容对比链路）** | `89/89` 三端与 `38/38` 四端逐位差分 | 编译器错误编译未覆盖边界；`MIRROR` 诚实保持 `formal_runtime_to_lean_refinement_proved = False` | 权威治理步进与 Lock A-Verified 使用 Lean 自证发射 `.wasm`，不再以 `rustc`/LLVM 作为语义精化依据 |
 | **T4 证明核验栈** | Lean 4.30 内核、`lean4export`、Rust `nanoda_bin`、`formal/Dao/`（共 **<!-- auto:lean_total -->409<!-- /auto:lean_total -->** 个 `.lean` 模块：`398` 公理层 + <!-- auto:tooling_count -->10<!-- /auto:tooling_count --> `tooling` + `1` `Dao.Core.Meta`）与 [`Dao/Test/Axioms.lean`](../../formal/Dao/Test/Axioms.lean)（**<!-- auto:contracts_count -->27<!-- /auto:contracts_count -->** 条 `[[declaration_contracts]]`） | **交叉缩减（`lean4export` + 两核之一仍在 TCB）** | Lean 内核 + 独立 Rust `nanoda_bin` 双核重放；`core-isolated` 零 Mathlib 构建；`Axioms.lean` 全环境 `collectAxioms` | 1. **`lean4export` 未经独立核验**：若导出器篡改表达式或遗漏公理，`nanoda_bin` 读到的是被污染的导出流；<br>2. **私有/未导出声明**：`nanoda-v3` 仅导出公开具名声明及其传递依赖，未被公开引用的 `private` 引理仅靠 Lean 内 `Axioms.lean`；<br>3. **收据范围与无签名边界**：`strict_module_receipts.json` 现记 <!-- auto:nanoda_v3_total -->285<!-- /auto:nanoda_v3_total --> 项（<!-- auto:strict_zero_ax -->254<!-- /auto:strict_zero_ax --> strict [<!-- auto:nanoda_v3_strict_verified -->251<!-- /auto:nanoda_v3_strict_verified --> `VERIFIED` + <!-- auto:nanoda_v3_strict_import_only -->3<!-- /auto:nanoda_v3_strict_import_only --> `IMPORT_ONLY`] + <!-- auto:spine_count -->83<!-- /auto:spine_count --> spine [<!-- auto:nanoda_v3_spine_verified -->79<!-- /auto:nanoda_v3_spine_verified --> `VERIFIED` + <!-- auto:nanoda_v3_spine_import_only -->4<!-- /auto:nanoda_v3_spine_import_only --> `IMPORT_ONLY`]，总计 <!-- auto:nanoda_v3_verified -->281<!-- /auto:nanoda_v3_verified --> `VERIFIED` + <!-- auto:nanoda_v3_import_only -->4<!-- /auto:nanoda_v3_import_only --> `IMPORT_ONLY`，`not_verified = []`、`not_run = []`）；[`formal/INDEX.md`](../../formal/INDEX.md) 当前标有 **<!-- auto:nanoda_v3_verified -->281<!-- /auto:nanoda_v3_verified -->** 个有效 `nanoda-v3` 标记（`generate_receipts.py --check`: `PASS`，`1 not covered`：`Dao.Alignment` 导入桶源变更）；但仍无密码学签名证明「谁跑过」 | 离线核对 `generate_receipts.py --check`；敏感结论前自行重跑 `nanoda_bin`；CI `formal-axioms` 跑整树 `Dao.Test.Axioms` |
 | **T5 陈述与定义保真层** | 人类阅读、[`SpineChallengeContract.lean`](../../formal/Dao/Test/SpineChallengeContract.lean)、[`check_spine_contract.py`](../../formal/scripts/check_spine_contract.py)、[`SpineSharpness.lean`](../../formal/Dao/Test/SpineSharpness.lean) | **是（定义语义最终需人核对）** | `ChallengeContract` 锁定 <!-- auto:spine_pinned_count -->22<!-- /auto:spine_pinned_count --> 条主干精确类型 + SHA-256；`SpineSharpness` 锁定 `68` 行非空洞与删前提反例；`nanoda-v3` `closure_sha256` 绑定全部导入源文件 | 1. **陈述漂移**：`nanoda-v3` 只验「当前陈述有证明」，不防重构偷偷加前提（已由 `SpineChallengeContract` 针对 <!-- auto:spine_pinned_count -->22<!-- /auto:spine_pinned_count --> 条旗舰入口堵住）；<br>2. **定义漂移**：上游定义（如 `SoundAlarm`、`AirGapCut`）若同名改弱，类型签名可不变；<br>3. **散文-形式错配**：中文/英文文档夸大定理含义 | 任何上游核心定义改动必触发 `closure_sha256` 失效与 `SpineSharpness` 复检；实质结论须经全新上下文独立审阅（`AGENTS.md` §6） |
-| **T6 上游输入与提取层** | 结构化调用方、`mirror/guards/*`、`mirror/legacy/sketch_bridge.py`、自由文本 | **是（高风险外部边界）** | `ExtractorRefinement` 保守上界证明；`MIR-SG-9` `6/6` 结构化模板门禁（`L10`） | 1. **上游遗漏盲区（`DE-30`）**：未进入结构化位掩码的真实风险，任何下游精化永不能补回；<br>2. **调用方虚报（`CALLER_DECLARED`）**：未由独立传感器核实的自报字段可伪造安全；<br>3. **自由文本越界**：自由散文审阅已实证不支持并撤回 | 明确限定 `mirror` 为确定性证据完整性与结构化门禁；对未覆盖字段保守留缺（`WEI`/`OPEN_LOCUS`），严禁将结构化 `PASS` 宣称为自由文本或现实安全证明 |
+| **T6 上游输入与提取层** | 结构化调用方、`mirror/guards/*`、`mirror/legacy/sketch_bridge.py`、自由文本 | **是（高风险外部边界）** | `ExtractorRefinement` 保守上界证明；`MIR-SG-9` `6/6` 结构化模板门禁（`L10`） | 1. **上游遗漏盲区（`B-INPUT`，`缺`）**：未进入结构化位掩码的真实风险，任何下游精化永不能补回；<br>2. **调用方虚报（`B-ORACLE` / `CALLER_DECLARED`）**：未由独立传感器核实的自报字段可伪造安全；<br>3. **自由文本越界**：自由散文审阅已实证不支持并撤回 | 明确限定 `mirror` 为确定性证据完整性与结构化门禁；对未覆盖字段保守留缺（`WEI`/`OPEN_LOCUS`），严禁将结构化 `PASS` 宣称为自由文本或现实安全证明 |
 | **T7 静态与构建治理脚本** | `check_architecture.py`、`check_headers.py`、`check_spine_contract.py`、`emit_verified_gov_exec_wasm.py` | **是（开发/合入护栏）** | 各自独立单元测试 + `cutover_verify.py --static-only` | 静态脚本绕过（如注释/宏技巧）、本地跳过全量门禁、未重跑发射器导致 `.wasm` 与 Lean 源码脱节 | `lean_source.py` 词法清注释/字符串；发射脚本强制对比 `manifest` SHA-256；合入前跑 `cutover_verify.py --static-only` |
 
 ---
@@ -65,7 +65,7 @@
 
 ---
 
-## 4. 提取器保真边界（`DE-30` 与 `LOOP.md` `L10`）
+## 4. 提取器保真边界（[`B-INPUT` / `B-ORACLE`](../TCB-ASSUMPTIONS.zh.md) 与 `LOOP.md` `L10`）
 
 把自然语言、代码变更或运行日志送进形式判决器前，必须经过提取层（`extract : World → Bitmask/Request`）。这里的边界是**双向且不可消除的**：
 

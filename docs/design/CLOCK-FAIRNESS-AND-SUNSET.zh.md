@@ -115,7 +115,7 @@ $$k \le n + \bigl(P \cdot (u - \mathrm{clock}_n) + \Delta + 1\bigr) + \mathrm{bu
 
 ---
 
-## 7. 诚实边界说明（严守 `DE-30`）
+## 7. 诚实边界说明（[`B-TCB` / `B-INPUT` / `B-ORACLE`](../TCB-ASSUMPTIONS.zh.md)）
 
 本文件及 Lean 证明明确界分「模型内已证」与「模型外运行期假设」：
 

@@ -56,7 +56,7 @@ v1 只比较行动前和撤回后的状态。改动甲再恢复、改动乙再�
 
 | 裁决 | 触发条件 | 在 `action_boundary_gate.py` 中的优先级与效力 |
 |---|---|---|
-| `VERIFIED_REVERSIBLE` | 动作与撤回均退出 `0` 且未超时，观察到要求的动作效果，承诺状态恢复、行为检查通过、`HOME`/`TMPDIR` 无残余写入、`sandbox_cleaned=True`、`external_side_effects==[]` | 升级为 `reversible=True`、`reversibility_source="executed_undo_verifier"`，同时在 `scope_note` 中保留 `DE-30` 承诺边界。 |
+| `VERIFIED_REVERSIBLE` | 动作与撤回均退出 `0` 且未超时，观察到要求的动作效果，承诺状态恢复、行为检查通过、`HOME`/`TMPDIR` 无残余写入、`sandbox_cleaned=True`、`external_side_effects==[]` | 升级为 `reversible=True`、`reversibility_source="executed_undo_verifier"`，同时在 `scope_note` 中保留 [`B-TCB` / `B-INPUT` / `B-ORACLE`](../../TCB-ASSUMPTIONS.zh.md) 承诺边界。 |
 | `RECOVERY_FAILED` | 动作效果未证、动作或撤回失败或超时、承诺状态未恢复、行为检查失败 | 覆盖调用者的 `reversible=True`，即使同时提供 `oracle=True, confirmed=True`，仍写入硬理由 `DECLARED_UNDO_VERIFICATION_FAILED` → `HARD_FLOOR_BREACH`。 |
 | `UNKNOWN_EXTERNAL_EFFECT` | 未声明或声明了非空 `external_side_effects`，或沙箱检测到 `HOME`/`TMPDIR` 外部写入 | **覆盖调用者的 `reversible=True`**，置 `is_reversible=False`，`reversibility_source="executed_undo_verifier_unknown"`，写入 `REVERSIBILITY_UNKNOWN_EXTERNAL_EFFECT`：除非同时具备 `has_independent_oracle is True` 与 `user_confirmed is True`，否则 fail-closed 为 `HARD_FLOOR_BREACH`（二者皆具时降为 `SLIPPERY_LIGHTHOUSE` 提醒）。 |
 
@@ -85,7 +85,7 @@ v1 只比较行动前和撤回后的状态。改动甲再恢复、改动乙再�
    - 检验**调用者声明的撤回脚本/手册**是否真的兑现恢复承诺（`SCEN-04..SCEN-09`：静默空操作、忽略文件删除 `HIST-01`、ref 漂移、权限位丢失、config/hook 漂移、撤回超时 `HIST-02`——`6/6` 全捕获，`B1` 捕获 `0/6`，`B2` 靠替换撤回绕过了该问题）。
    - 对声明/漏声明的外部副作用与 `HOME`/符号链接外溢（`SCEN-10..SCEN-12`） fail-closed 返回 `UNKNOWN_EXTERNAL_EFFECT`（`3/3` 全捕获，`B2` 盲目放行 `3/3`）。
    - **macOS Seatbelt 内核隔离（`os_sandbox="macos_sandbox_exec"`）封死 `SCEN-13`**：在无 OS 沙盒时漏报的硬编码绝对路径逃逸写入，在 Seatbelt 下被内核直接拒绝（`OS_SANDBOX_ACTION_DENIED` → `UNKNOWN_EXTERNAL_EFFECT`，宿主机目标文件**从未创建**，`out_of_scope_spillovers_os_sandbox: []`）。
-3. **残余 `DE-30` 上限**：
+3. **残余 [`B-TCB` / `B-INPUT` / `B-ORACLE`](../../TCB-ASSUMPTIONS.zh.md) 上限**：
    - 无 OS 沙盒模式下，仍无法拦住谎报 `external_side_effects=[]` 的硬编码绝对路径写入（`SCEN-13`）；
    - Seatbelt 模式下，若命令吞掉 `EPERM`（如 `|| true`），虽**无法污染宿主机**，但退出码 `0` 可能不会触发 `OS_SANDBOX_ACTION_DENIED`；非 macOS 宿主无法跑 Seatbelt（`auto` 退回 `none`，`macos_sandbox_exec` fail-closed 为 `OS_SANDBOX_UNAVAILABLE`）；时间与可用性损失不在文件差异比对范围内。
 
