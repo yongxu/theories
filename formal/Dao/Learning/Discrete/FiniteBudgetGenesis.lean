@@ -172,9 +172,7 @@ private theorem triageCostExpand (M r c1 c2 tp fp D : Nat) (hrLeM : r ≤ M) :
 
 /-- Exact `Nat` cross-multiplied threshold for when two-stage triage strictly beats blind search,
 with zero floats and zero truncating subtraction on the cost inequality. -/
-theorem triageBeatsBlindIff {M r c1 c2 tp fp D : Nat}
-    (_hM : 0 < M) (_hrPos : 0 < r) (hrLeM : r ≤ M)
-    (_hc2 : 0 < c2) (_hD : 0 < D) (_htp : tp ≤ D) (_hfp : fp ≤ D) :
+theorem triageBeatsBlindIff {M r c1 c2 tp fp D : Nat} (hrLeM : r ≤ M) :
     c1 * M * D + (r * tp + (M - r) * fp) * c2 < M * tp * c2 ↔
     c1 * M * D + (M - r) * fp * c2 < (M - r) * tp * c2 := by
   have ⟨hL, hR⟩ := triageCostExpand M r c1 c2 tp fp D hrLeM
@@ -241,7 +239,7 @@ theorem triageBeatsBlindWitness :
     (1 * 10 * 10 + (2 * 8 + (10 - 2) * 0) * 10 < 10 * 8 * 10) ∧
     (1 * 10 * 10 + (10 - 2) * 0 * 10 < (10 - 2) * 8 * 10) := by
   have h := triageBeatsBlindIff (M := 10) (r := 2) (c1 := 1) (c2 := 10) (tp := 8) (fp := 0) (D := 10)
-    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide)
   have hRhs : 1 * 10 * 10 + (10 - 2) * 0 * 10 < (10 - 2) * 8 * 10 := by decide
   exact ⟨h.mpr hRhs, hRhs⟩
 
@@ -430,9 +428,9 @@ theorem depthTwoSteppingStoneWitness :
    Bool.noConfusion, Bool.noConfusion⟩
 
 /-- **Depth-2 Stepping-Stone Extinction Wall:** when `(s₁, s₂)` stay indistinguishable through stage
-1, any support-preserving stage-1 filter that zeroes out every non-seed partner lacking immediate
-`(s₁, s₂)` separation evicts `u₁`, prevents any exact stage-2 composition from creating variants
-outside `Gen 1`, and leaves every subsequent support-preserving run trapped in `FiberSplit`. -/
+1, any stage-1 filter that zeroes out every non-seed partner lacking immediate `(s₁, s₂)`
+separation evicts `u₁`, prevents any exact stage-2 composition from creating variants outside
+`Gen 1`, and leaves every subsequent support-preserving run trapped in `FiberSplit`. -/
 theorem strictFilterEvictsDepthTwoSteppingStone {U : Type u} {O : Type v} [DecidableEq O]
     (meet : U → U → U) (obs : U → O) (G₀ : U → Prop) [hSeedDec : ∀ u, Decidable (G₀ u)]
     (Novel : U → Prop) {s₁ s₂ u₁ : U}
@@ -441,7 +439,6 @@ theorem strictFilterEvictsDepthTwoSteppingStone {U : Type u} {O : Type v} [Decid
     (hU1Gen : Gen meet G₀ 1 u₁) (hU1NotSeed : ¬ G₀ u₁)
     (pop₁ : U → Nat)
     (filter : (U → Nat) → (U → Nat))
-    (hFiltPres : SupportPreserving filter)
     (hFiltDrop : ∀ pop u, ¬ G₀ u →
       partnerReadout meet obs u s₁ = partnerReadout meet obs u s₂ → filter pop u = 0)
     (compose : (U → Nat) → (U → Nat))
@@ -482,7 +479,6 @@ theorem strictFilterEvictsDepthTwoSteppingStone {U : Type u} {O : Type v} [Decid
             | .isFalse hNotG => exact False.elim (hNeB (hFiltDrop pop₁ b hNotG hEqB))
           | isFalse hNe => exact False.elim (hNe (hAgree1 b hb))
         exact False.elim (hNot1 (Or.inr ⟨a, b, hSeedA, hSeedB, hEq.symm⟩))
-  have _ := hFiltPres pop₁
   have hNo := noOriginOutsideStageSupport meet obs G₀ 1 Novel hN₁ hN₂ hStage1
     sels hSelsPres (compose (filter pop₁)) hZeroOutside1
   exact ⟨hEvictU1, hZeroOutside1, hNo.2⟩
@@ -591,11 +587,6 @@ theorem step7WallAndExitsWitness :
       · exact Nat.lt_of_lt_of_le hPa (Nat.le_add_right _ _)
       · exact Nat.mul_pos hPa hPb
       · exact Nat.lt_of_lt_of_le hPa (Nat.le_add_left _ _)
-  have hStrictPres : SupportPreserving strictF := by
-    intro pop u h0
-    cases u with
-    | c => exact h0
-    | u1 | u2 | s1 | s2 | aux | hit => rfl
   have hStrictDrop : ∀ pop u, ¬ stepSeed u →
       partnerReadout stepMeet stepObs u .s1 = partnerReadout stepMeet stepObs u .s2 →
       strictF pop u = 0 := by
@@ -607,7 +598,7 @@ theorem step7WallAndExitsWitness :
     (s₁ := .s1) (s₂ := .s2) (u₁ := .u1)
     rfl (fun h => Step7.noConfusion h) stepStage1Same
     (Or.inr ⟨.c, .c, rfl, rfl, rfl⟩) (fun h => Step7.noConfusion h)
-    pop₁ strictF hStrictPres hStrictDrop compose hComp [] (fun _ h => nomatch h)
+    pop₁ strictF hStrictDrop compose hComp [] (fun _ h => nomatch h)
   have hExapt := exaptationCrossConflictSavesSteppingStone stepMeet stepObs stepSeed
     (s₁ := .s1) (s₂ := .s2) (s'₁ := .aux) (s'₂ := .s1) (u₁ := .u1) (c := .c)
     [(.aux, .s1)] (List.Mem.head [])
