@@ -5,7 +5,7 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 (ZERO bare ``assert`` statements, ZERO floating-point literals).
 
 Five views, one command (``--all`` searches all of them):
-  1. Atlas       ``history/archaeology/data/atlas.json`` (curated cards, ``DE-01..DE-40`` red cards,
+  1. Atlas       ``history/archaeology/data/atlas.json`` (curated cards, ``DE-01..DE-44`` red cards,
                  per-card ``status`` / ``resolved_by`` verdict freshness)
   2. Pieces      ``history/pieces/MANIFEST.json`` (unpacked, sanitized source files)
   3. Branches    ``history/branches/MANIFEST.json`` (diff overlays of unmerged branches)
@@ -30,7 +30,7 @@ Examples:
   python3 -B -O history/query.py UmegakiDPI
   python3 -B -O history/query.py --all 大同
   python3 -B -O history/query.py DE-06
-  python3 -B -O history/query.py --red-cards --numbered --limit 40
+  python3 -B -O history/query.py --red-cards --numbered --limit 44
   python3 -B -O history/query.py --refs splitPassesBad
   python3 -B -O history/query.py --branches 29d6783ebd
   python3 -B -O history/query.py --domain physics-quantum --grade A
@@ -1678,7 +1678,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--numbered",
         action="store_true",
-        help="With --red-cards, keep only the numbered DE-01..DE-40 registry (default lists every grade-D entry).",
+        help="With --red-cards, keep only the numbered DE-01..DE-44 registry (default lists every grade-D entry).",
     )
     parser.add_argument(
         "--pieces",

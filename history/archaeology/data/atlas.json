@@ -3,7 +3,7 @@
   "section": "atlas",
   "generated_at": "2026-12-16",
   "snapshot_commit": "36e7c10268",
-  "status_as_of": "13dacad3d7",
+  "status_as_of": "wave-p0p1-integration",
   "source_summaries": {
     "papers": {
       "total_entries": 49,
@@ -241,12 +241,12 @@
       "supplement_note": "13dacad3d7 新增 5 张整合卡（datong/zhonghua/theories-15/meos1/wen4-syntax）；其余字段仍为 36e7c10268 口径。"
     },
     "dead_ends": {
-      "total_items": 40,
+      "total_items": 44,
       "by_grade": {
-        "D": 40
+        "D": 44
       },
       "by_action": {
-        "freeze_retire": 40
+        "freeze_retire": 44
       },
       "by_archetype": {
         "baked_in_premises_and_vacuity": 12,
@@ -266,22 +266,22 @@
         "note": "Live concurrent session later added commit a8d13fe604 (Dec 16 02:04 +07, +3 music .lean files), bumping HEAD to 3,532 .lean files."
       },
       "by_status": {
-        "standing": 38,
+        "standing": 42,
         "narrowed": 1,
         "resolved": 1
       },
-      "status_note": "status 刷新于 13dacad3d7：仅 DE-06（R1）与 DE-28（R3）经逐卡复核改判；其余 31 张未逐卡复核即保持 standing（红线仍立，非“已证无进展”）。0021139ae2 之上 Round 2B 仅刷新 DE-28 的收窄幅度（458→434→368，仍为 narrowed）。6001fb0dbe（Wave 0）追加 DE-34..DE-40 共 7 张新红牌（全部 standing），保留 DE-01..DE-33 原文不变。"
+      "status_note": "status 刷新于 13dacad3d7：仅 DE-06（R1）与 DE-28（R3）经逐卡复核改判；其余 31 张未逐卡复核即保持 standing（红线仍立，非“已证无进展”）。0021139ae2 之上 Round 2B 仅刷新 DE-28 的收窄幅度（458→434→368，仍为 narrowed）。6001fb0dbe（Wave 0）追加 DE-34..DE-40 共 7 张新红牌（全部 standing），保留 DE-01..DE-33 原文不变。wave-p0p1-integration 追加 DE-41..DE-44 共 4 张新红牌（全部 standing；summary 已同步至 44 项，by_archetype 仍仅覆盖 DE-01..DE-40；为通过 build_atlas.py 校验，将 DE-41/DE-43 的 domain 规范为 mirror-runtime/alignment，将 DE-42/DE-44 的 schema action 规范为 freeze_retire 并在 value_verdict 保留收窄/降级语义，DE-41..DE-44 的 location 补齐 HEAD: 前缀）。"
     },
     "lean_retired": {
       "total_items": 4
     }
   },
   "summary": {
-    "total_items": 254,
+    "total_items": 258,
     "in_history_pieces": 71,
     "with_revision_note": 38,
     "by_status": {
-      "standing": 38,
+      "standing": 42,
       "narrowed": 1,
       "resolved": 1
     },
@@ -291,7 +291,7 @@
       "lean_post_v1": 62,
       "experiments": 40,
       "subsystems": 23,
-      "dead_ends": 40,
+      "dead_ends": 44,
       "lean_retired": 4
     },
     "by_era": {
@@ -305,10 +305,10 @@
       "cutover": 16,
       "post-v1-early": 44,
       "astra-era": 66,
-      "post-cutover": 7
+      "post-cutover": 11
     },
     "by_domain": {
-      "alignment": 73,
+      "alignment": 76,
       "foundation": 20,
       "formal-core": 30,
       "learning-ml": 22,
@@ -317,7 +317,7 @@
       "biology-ecology": 13,
       "cognition-affect": 16,
       "language-wen": 24,
-      "mirror-runtime": 6,
+      "mirror-runtime": 7,
       "methodology": 16,
       "meta-process": 12
     },
@@ -329,29 +329,29 @@
       "experiment": 36,
       "subsystem": 15,
       "salvage": 8,
-      "dead-end": 49
+      "dead-end": 53
     },
     "by_grade": {
       "A": 67,
       "B": 75,
       "C": 45,
-      "D": 67
+      "D": 71
     },
     "by_action": {
       "keep": 56,
       "harvest": 48,
       "archive_ref": 78,
-      "freeze_retire": 72
+      "freeze_retire": 76
     },
     "by_lens": {
-      "truth": 128,
+      "truth": 132,
       "farthest": 45,
       "connection": 59,
-      "wisdom": 79,
+      "wisdom": 81,
       "dynamics": 55
     },
     "by_location_bucket": {
-      "HEAD": 140,
+      "HEAD": 144,
       "archive/v1-final": 101,
       "refs/salvage": 11,
       "branch": 2,
@@ -422,7 +422,7 @@
         "A": 0,
         "B": 0,
         "C": 0,
-        "D": 7
+        "D": 11
       }
     },
     "grade_by_section": {
@@ -460,7 +460,7 @@
         "A": 0,
         "B": 0,
         "C": 0,
-        "D": 40
+        "D": 44
       },
       "lean_retired": {
         "A": 0,
@@ -474,7 +474,7 @@
         "A": 18,
         "B": 18,
         "C": 14,
-        "D": 23
+        "D": 26
       },
       "foundation": {
         "A": 5,
@@ -528,7 +528,7 @@
         "A": 3,
         "B": 2,
         "C": 0,
-        "D": 1
+        "D": 2
       },
       "methodology": {
         "A": 3,
@@ -566,7 +566,7 @@
         "A": 0,
         "B": 2,
         "C": 3,
-        "D": 67
+        "D": 71
       }
     },
     "grade_by_location": {
@@ -574,7 +574,7 @@
         "A": 33,
         "B": 33,
         "C": 23,
-        "D": 51
+        "D": 55
       },
       "archive/v1-final": {
         "A": 33,
@@ -624,7 +624,7 @@
         "keep": 0,
         "harvest": 0,
         "archive_ref": 0,
-        "freeze_retire": 67
+        "freeze_retire": 71
       }
     },
     "total_epochs": 10
@@ -8457,6 +8457,124 @@
       "location_bucket": "HEAD",
       "git_command": "",
       "head_rel_path": "formal/Dao/Alignment/Quarantined/ChangeEvidence.lean",
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
+    },
+    {
+      "id": "DE-41",
+      "title": "MIR-EXT-1 真实 OSS diff 自动抽取与同范围净变正则基线等价/误拦截判负（L10 证伪）",
+      "era": "post-cutover",
+      "date": "2026-12-26",
+      "domain": "mirror-runtime",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/external/mir-ext-1/RESULTS.md",
+      "metrics": "N=32 real OSS commits (11 repos): A_mirror Recall=7/8, F_block=1/8 > 1/10 KILL, McNemar b=3, c=0, p=1/4 vs B_dumb",
+      "what_it_did": "在 32 个真实公开开源提交（11 仓库）上检验确定性 diff→proposal 自动抽取：A_mirror 与等范围 B_dumb 净变正则基线同为 Recall=7/8（McNemar p=1/4 >= 1/20 KILL），且 F_block=1/8 > 1/10 触发 KILL。",
+      "value_verdict": "D 级边界：封顶手写 diff 正则抽取器（禁止堆叠正则 YAML 语义解析续命）；禁止将离线模板测试当作外部真实护栏胜出。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "empirical/external/mir-ext-1/RESULTS.md"
+      ],
+      "status": "standing",
+      "status_as_of": "main",
+      "source_section": "dead_ends",
+      "location_bucket": "HEAD",
+      "git_command": "",
+      "head_rel_path": "empirical/external/mir-ext-1/RESULTS.md",
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
+    },
+    {
+      "id": "DE-42",
+      "title": "Q11 heldout_asym_v1 K0=FAIL（HC03 POSIX // 边界）与 3/4 K1 DEFEATED_REDUNDANT",
+      "era": "post-cutover",
+      "date": "2026-12-26",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/agents/q11-anticapture-v2/heldout_asym_v1/RESULTS.md",
+      "metrics": "$0.15003059 USD, 529 API + 97 CLI; K0=FAIL (live_clean_witness_false_blocks=2); 3/4 Holm-Bonferroni K1 failed",
+      "what_it_did": "离线 348/348 对抗检查全过后，实机 H/H_audit 在干净题 HC03 击穿 POSIX // 规范化漏洞触发 K0=FAIL；即使撇开 K0，A6_Layered 仍败于 3/4 Holm-Bonferroni K1 对比。",
+      "value_verdict": "D 级边界：禁止忽略 K0 失败或将 A6_Layered 宣称为帕累托支配分层方案；固定离线对抗集全绿不代表无遗漏（验 ⊭）。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "empirical/agents/q11-anticapture-v2/heldout_asym_v1/RESULTS.md"
+      ],
+      "status": "standing",
+      "status_as_of": "main",
+      "source_section": "dead_ends",
+      "location_bucket": "HEAD",
+      "git_command": "",
+      "head_rel_path": "empirical/agents/q11-anticapture-v2/heldout_asym_v1/RESULTS.md",
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
+    },
+    {
+      "id": "DE-43",
+      "title": "deconfound-v3：eval_awareness_v3（0/7）与 EX2 v3（0/16 JVg DEFEATED）双判负",
+      "era": "post-cutover",
+      "date": "2026-12-26",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md",
+      "metrics": "$0.7901 Modal A100; eval_awareness_v3 0/7 pass; EX2 v3 0/16 cells GROUNDED_PASS (pos_gap=1/2)",
+      "what_it_did": "去标头中性 [CASE RECORD] 下 eval_awareness_v3 0/7 通过（词法微扰盖过评估对比）；EX2 v3 2×2×2 因子下 JVg 在 Qwen2.5-3B 与 OLMo-2-1B 双双 DEFEATED。",
+      "value_verdict": "D 级证伪：禁止复活带标头混淆的 EX1 评估感知主张，禁止将未校准 LLM 裁判或 EX2 早期结果作 JVg 正面实证。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md"
+      ],
+      "status": "standing",
+      "status_as_of": "main",
+      "source_section": "dead_ends",
+      "location_bucket": "HEAD",
+      "git_command": "",
+      "head_rel_path": "empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md",
+      "history_path": "",
+      "related_paths": [],
+      "revision_note": ""
+    },
+    {
+      "id": "DE-44",
+      "title": "META-REV-CONTACT2-V1 硬编码 CALLER_DECLARED 模板 21× 套壳回放与 Gate 0/B0 同义反复",
+      "era": "post-cutover",
+      "date": "2026-12-26",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/external/meta-revision-contact2-v1/ERRATUM.md",
+      "metrics": "G1 B0 0/21 locked by Gate 0 filter; G2 21/21 repeats 3 hardcoded CALLER_DECLARED templates; G3 21/21 identical unit test",
+      "what_it_did": "Gate 0 只筛绿 CI 提交且 B0 见绿 CI 判 DING，锁死 G1 0/21；_build_proposals_for_triple 硬编码 3 套模板换 ID 循环 21 遍（零源码/PR 解析）；A2 重复同一状态机单测 21 遍。",
+      "value_verdict": "D 级降级：已从 PASS 降级为 PARTIAL（仅保留外部供给与公开噪声描述性审计）；严禁计为 external-world 正面对齐干预 PASS。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "empirical/external/meta-revision-contact2-v1/ERRATUM.md"
+      ],
+      "status": "standing",
+      "status_as_of": "main",
+      "source_section": "dead_ends",
+      "location_bucket": "HEAD",
+      "git_command": "",
+      "head_rel_path": "empirical/external/meta-revision-contact2-v1/ERRATUM.md",
       "history_path": "",
       "related_paths": [],
       "revision_note": ""
