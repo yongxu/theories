@@ -102,6 +102,7 @@
 | :--- | :---: | :--- |
 | [**全局一页纸**](THE-WHOLE-PICTURE.zh.md) · [**English**](THE-WHOLE-PICTURE.md) | 中文 · EN | **第一次来先读这一页**：我们在问什么，什么站得住，什么败了，还有什么没解决 |
 | [**我们怎样求真**](HOW-WE-INQUIRE.zh.md) | 中文 | [总纲](../AGENTS.md)各条规则的理由和例子，含已定稿的「当下的第一目标」以及「二阶过家家与正面出路」 |
+| [**第一阶段收口与范式转向**](PHASE1-CLOSURE-AND-PIVOT.zh.md) | 中文 | 第一阶段站得住的资产、Focus 2 三项外部证伪与 `DE-44` 下调、永久止损清单、第二阶段四条工程原语及反身推翻条件 |
 | [**`LOOP.md`**](LOOP.md) · [**`LOOP-NOTES.md`**](LOOP-NOTES.md) | EN | **对齐账本**：每条论断一行，写明答案（已证、有支持、已推翻、未定）和是否还在做。细节、数字与保留意见都在笔记里 |
 | [**实验教会了我们什么**](../empirical/README.md) · [**`TESTS.zh.md`**](../empirical/TESTS.zh.md) · [**`TESTS.md`**](../empirical/TESTS.md) | EN · 中文 | **实证**：前一页按问题讲学到了什么，以及怎样新添一项研究；后两页是每项检验一行的登记册 |
 | [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **定日旗舰长文与 10 分钟实作入口**（2026-12-10 稿，非现役全局总览；现役总览见[全局一页纸](THE-WHOLE-PICTURE.zh.md)）：从同一份记录能容许的不同后果，谈 AI 对齐与共同判断 |
