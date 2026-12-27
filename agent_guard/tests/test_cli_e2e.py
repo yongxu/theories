@@ -420,6 +420,150 @@ class TestAgentGuardCliE2E(unittest.TestCase):
             srv.close()
             thread.join(timeout=2)
 
+    def test_cap_serve_dry_run_honesty_and_token_out_guard(self) -> None:
+        sock_dir = Path(tempfile.mkdtemp(prefix="ag_dry_"))
+        proc: subprocess.Popen[str] | None = None
+        try:
+            # --token-out without --mint-spec must fail with exit 2
+            bad_args = _run_cli(
+                "cap", "serve",
+                "--socket", str(sock_dir / "nope.sock"),
+                "--token-out", str(sock_dir / "tok.json"),
+                "--json",
+            )
+            self.assertEqual(bad_args.returncode, 2)
+            self.assertEqual(json.loads(bad_args.stdout)["error"]["code"], "USAGE_ERROR")
+
+            sock_path = sock_dir / "dry.sock"
+            tok_path = sock_dir / "root_tok.json"
+            root_dir = self.base / "dry_root"
+            root_dir.mkdir()
+            mint_spec = json.dumps(
+                {
+                    "effect": "fs.write",
+                    "allowed_roots": [str(root_dir)],
+                    "max_uses": 2,
+                    "ttl_seconds": 60,
+                }
+            )
+            proc = subprocess.Popen(
+                [
+                    sys.executable, "-B", "-O", "-m", "agent_guard",
+                    "cap", "serve",
+                    "--socket", str(sock_path),
+                    "--mint-spec", mint_spec,
+                    "--token-out", str(tok_path),
+                    "--json",
+                ],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="utf-8",
+            )
+            assert proc.stdout is not None
+            ready_lines: list[str] = []
+            while True:
+                line = proc.stdout.readline()
+                if not line:
+                    break
+                ready_lines.append(line)
+                if line.strip() == "}":
+                    break
+            ready = json.loads("".join(ready_lines))
+            self.assertTrue(ready["ok"])
+            self.assertEqual(ready["executor"], "dry_run")
+            self.assertTrue(ready["dry_run"])
+            self.assertFalse(ready["executes_side_effects"])
+            self.assertIn("NO side effects", ready["note"])
+            self.assertTrue(tok_path.is_file())
+            self.assertEqual(tok_path.stat().st_mode & 0o777, 0o600)
+
+            inv_json = _run_cli(
+                "cap", "invoke",
+                "--socket", str(sock_path),
+                "--token", f"@{tok_path}",
+                "--request", json.dumps({"path": str(root_dir / "x.txt")}),
+                "--json",
+            )
+            self.assertEqual(inv_json.returncode, 0, msg=inv_json.stderr)
+            inv_data = json.loads(inv_json.stdout)
+            self.assertIsNone(inv_data["result"])
+            self.assertIn("do not assume side effects", inv_data["side_effect_note"])
+
+            inv_text = _run_cli(
+                "cap", "invoke",
+                "--socket", str(sock_path),
+                "--token", f"@{tok_path}",
+                "--request", json.dumps({"path": str(root_dir / "y.txt")}),
+            )
+            self.assertEqual(inv_text.returncode, 0, msg=inv_text.stderr)
+            self.assertIn("NOT confirmed", inv_text.stdout)
+        finally:
+            if proc is not None and proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=5)
+            shutil.rmtree(sock_dir, ignore_errors=True)
+
+    def test_cli_shell_escaping_double_dash_backend_and_token_errors(self) -> None:
+        # Multi-arg --shell must not interpret '; touch injected.txt' as shell syntax
+        inj = _run_cli(
+            "tx", "run",
+            "--workspace", str(self.workspace),
+            "--state-dir", str(self.state_dir),
+            "--auto-commit=true",
+            "--shell",
+            "--json",
+            "--",
+            "echo", "hello; touch injected.txt",
+        )
+        self.assertEqual(inj.returncode, 0, msg=inj.stdout + inj.stderr)
+        self.assertFalse((self.workspace / "injected.txt").exists())
+
+        # Unexpected '--' on commands that don't accept passthrough commands
+        extra_dd = _run_cli("doctor", "--json", "--", "unexpected")
+        self.assertEqual(extra_dd.returncode, 2)
+        self.assertEqual(json.loads(extra_dd.stdout)["error"]["code"], "USAGE_ERROR")
+
+        # Codex config injection rejected at backend parsing
+        bad_backend = _run_cli(
+            "verify",
+            "--target-dir", str(self.workspace),
+            "--files", "app.py",
+            "--backend", 'codex-raw:astra:high"\nsandbox_mode="danger-full-access',
+            "--json",
+        )
+        self.assertEqual(bad_backend.returncode, 2)
+        self.assertEqual(json.loads(bad_backend.stdout)["error"]["code"], "USAGE_ERROR")
+
+        # verify text mode surfaces CANARY_FAILED
+        ver_text = _run_cli(
+            "verify",
+            "--target-dir", str(self.workspace),
+            "--files", "app.py",
+            "--backend", 'mock:{"proposals":[]}',
+            "--with-canary",
+        )
+        self.assertEqual(ver_text.returncode, 1)
+        self.assertIn("CHALLENGER_DEGRADED", ver_text.stdout)
+        self.assertIn("canary failed", ver_text.stdout)
+
+        # Invalid JSON token file returns clear USAGE_ERROR (exit 2)
+        bad_tok = self.base / "bad_tok.json"
+        bad_tok.write_text('{"wrong_key": "abc"}', encoding="utf-8")
+        inv_tok = _run_cli(
+            "cap", "invoke",
+            "--socket", str(self.base / "missing.sock"),
+            "--token", f"@{bad_tok}",
+            "--request", "{}",
+            "--json",
+        )
+        self.assertEqual(inv_tok.returncode, 2)
+        self.assertIn("token", json.loads(inv_tok.stdout)["error"]["message"].lower())
+
 
 if __name__ == "__main__":
     unittest.main()

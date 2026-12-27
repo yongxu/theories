@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shlex
 import shutil
 import signal
 import subprocess
@@ -114,22 +115,22 @@ def _split_command_after_double_dash(argv: list[str]) -> tuple[list[str], list[s
 
 def _write_secret_file(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(
-        os.fspath(path),
-        os.O_WRONLY | os.O_CREAT | os.O_TRUNC,
-        0o600,
-    )
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(os.fspath(path), flags, 0o600)
+    fd_owned = True
     try:
-        os.chmod(path, 0o600)
+        os.fchmod(fd, 0o600)
         data = (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode("utf-8")
+        fd_owned = False
         with os.fdopen(fd, "wb") as fh:
             fh.write(data)
             fh.flush()
     except BaseException:
-        try:
-            os.close(fd)
-        except OSError:
-            pass
+        if fd_owned:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
         raise
 
 
@@ -327,8 +328,10 @@ def _cmd_tx_begin(args: argparse.Namespace, as_json: bool) -> int:
 
 
 def _format_cmd_arg(cmd_parts: list[str], shell: bool) -> list[str] | str:
-    if shell and len(cmd_parts) == 1:
-        return cmd_parts[0]
+    if shell:
+        if len(cmd_parts) == 1:
+            return cmd_parts[0]
+        return shlex.join(cmd_parts)
     return cmd_parts
 
 
@@ -443,6 +446,8 @@ def _cmd_tx_run(args: argparse.Namespace, cmd_parts: list[str] | None, as_json: 
             sys.stdout.write(exec_res["stdout"])
         if exec_res["stderr"]:
             sys.stderr.write(exec_res["stderr"])
+        if exec_res["timed_out"]:
+            sys.stderr.write(f"[timed out after {exec_res['duration_ms']} ms]\n")
         print(f"status:          {info['status']}")
         print(f"isolation_level: {info['isolation_level']}")
         print(f"returncode:      {exec_res['returncode']}")
@@ -450,6 +455,9 @@ def _cmd_tx_run(args: argparse.Namespace, cmd_parts: list[str] | None, as_json: 
 
 
 def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
+    if args.token_out is not None and args.mint_spec is None:
+        raise ValueError("--token-out requires --mint-spec")
+
     broker = CapBroker()
     minted: dict[str, Any] | None = None
     if args.mint_spec is not None:
@@ -457,8 +465,6 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
         spec = CapabilitySpec.from_dict(raw_spec)
         token = broker.mint(spec)
         minted = token.to_dict()
-        if args.token_out is not None:
-            _write_secret_file(Path(args.token_out), minted)
 
     server = CapServer(broker, args.socket, executor=None, allow_client_confirm=False)
     stop_event = threading.Event()
@@ -470,11 +476,19 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
     old_term = signal.signal(signal.SIGTERM, _on_signal)
     server.start()
     try:
+        if minted is not None and args.token_out is not None:
+            _write_secret_file(Path(args.token_out), minted)
         ready_payload: dict[str, Any] = {
             "ok": True,
             "event": "listening",
             "socket": str(server.socket_path),
             "executor": "dry_run",
+            "dry_run": True,
+            "executes_side_effects": False,
+            "note": (
+                "Dry-run mode (executor=None): invokes validate tokens and consume "
+                "uses/budget only; NO side effects are executed."
+            ),
         }
         if minted is not None:
             if args.token_out is not None:
@@ -485,10 +499,18 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
         if as_json:
             _emit_json(ready_payload)
         else:
-            print(f"listening on {server.socket_path} (executor=dry_run)", flush=True)
-            if minted is not None and args.token_out is None:
-                print(f"minted token_id: {minted['token_id']}", flush=True)
-                print(f"minted token:    {minted['token']}", flush=True)
+            print(
+                f"listening on {server.socket_path} "
+                "(DRY-RUN ONLY: executor=None; validates tokens and consumes budget without executing side effects)",
+                flush=True,
+            )
+            if minted is not None:
+                if args.token_out is not None:
+                    print(f"minted token_id: {minted['token_id']}", flush=True)
+                    print(f"token file:      {args.token_out}", flush=True)
+                else:
+                    print(f"minted token_id: {minted['token_id']}", flush=True)
+                    print(f"minted token:    {minted['token']}", flush=True)
         while not stop_event.is_set():
             stop_event.wait(1)
     finally:
@@ -501,9 +523,13 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
 def _read_token_arg(raw: str) -> str:
     text = _load_text_or_file(raw).strip()
     if text.startswith("{"):
-        parsed = json.loads(text)
-        if isinstance(parsed, dict) and isinstance(parsed.get("token"), str):
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"Invalid token JSON: {exc}") from exc
+        if isinstance(parsed, dict) and isinstance(parsed.get("token"), str) and parsed["token"]:
             return parsed["token"]
+        raise ValueError("Token JSON must contain a non-empty string 'token' field")
     return text
 
 
@@ -526,6 +552,12 @@ def _cmd_cap_invoke(args: argparse.Namespace, as_json: bool) -> int:
     request = _load_json_or_file(args.request, "--request")
     with CapClient(args.socket) as client:
         res = client.invoke(token, request, cost_microusd=args.cost_microusd, human_confirmed=False)
+    if res.get("result") is None:
+        res = dict(res)
+        res["side_effect_note"] = (
+            "Broker returned result=null (executor=None dry-run or executor returned None); "
+            "do not assume side effects were executed."
+        )
     if as_json:
         _emit_json(res)
     else:
@@ -533,6 +565,12 @@ def _cmd_cap_invoke(args: argparse.Namespace, as_json: bool) -> int:
         print(f"token_id:       {res['token_id']}")
         print(f"effect:         {res['effect']}")
         print(f"remaining_uses: {res['remaining_uses']}")
+        if res.get("remaining_budget_microusd") is not None:
+            print(f"remaining_usd:  {res['remaining_budget_microusd']} microusd")
+        if res.get("result") is None:
+            print("result:         null (dry-run or no executor result; side effects NOT confirmed)")
+        else:
+            print(f"result:         {json.dumps(res['result'], sort_keys=True)}")
     return EXIT_OK
 
 
@@ -590,6 +628,12 @@ def _cmd_verify(args: argparse.Namespace) -> int:
         for name, st in report.challenger_statuses.items():
             if not st.get("ok"):
                 print(f"  ! [{name}] degraded: {st.get('error')}")
+        for cr in report.canary_results:
+            if cr.get("canary_status") == "CANARY_FAILED":
+                print(
+                    f"  ! [{cr.get('challenger')}] canary failed "
+                    f"({cr.get('canary_id')}): {cr.get('error')}"
+                )
     return EXIT_OK if report.verdict == "NO_COUNTEREXAMPLE_FOUND" else EXIT_REJECTED
 
 
@@ -724,6 +768,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     as_json = bool(getattr(args, "json", False) or getattr(args, "global_json", False))
 
     try:
+        accepts_passthrough = (
+            args.command == "tx" and getattr(args, "tx_command", None) in ("exec", "run")
+        )
+        if cmd_parts is not None and not accepts_passthrough:
+            raise ValueError("Unexpected arguments after '--'")
+
         if args.command == "doctor":
             return _cmd_doctor(args)
 
