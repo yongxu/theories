@@ -1053,11 +1053,53 @@ def _validate_request_scope(
     raise OcapError("SCOPE_VIOLATION", f"Unsupported effect: {effect}")
 
 
+def _normalize_admin_secret(secret: str | bytes | None) -> bytes | None:
+    if secret is None:
+        return None
+    if type(secret) is bytes:
+        if not secret:
+            raise OcapError("INVALID_SIGNATURE", "admin_secret must be non-empty")
+        return secret
+    if type(secret) is str:
+        if not secret:
+            raise OcapError("INVALID_SIGNATURE", "admin_secret must be non-empty")
+        try:
+            return secret.encode("utf-8")
+        except UnicodeEncodeError as exc:
+            raise OcapError(
+                "INVALID_SIGNATURE", "admin_secret must be valid UTF-8"
+            ) from exc
+    raise OcapError("INVALID_SIGNATURE", "admin_secret must be a string or bytes")
+
+
+def _verify_admin_secret(presented: Any, expected: bytes | None) -> bool:
+    if expected is None or presented is None:
+        return False
+    if type(presented) is bytes:
+        presented_bytes = presented
+    elif type(presented) is str:
+        try:
+            presented_bytes = presented.encode("utf-8")
+        except UnicodeEncodeError:
+            return False
+    else:
+        return False
+    if not presented_bytes:
+        return False
+    return hmac.compare_digest(presented_bytes, expected)
+
+
 class CapBroker:
     """Thread-safe in-process capability broker."""
 
-    def __init__(self, *, clock_ms: Callable[[], int] | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        clock_ms: Callable[[], int] | None = None,
+        admin_secret: str | bytes | None = None,
+    ) -> None:
         self._secret = os.urandom(32)
+        self._admin_secret = _normalize_admin_secret(admin_secret)
         self._clock_ms = clock_ms if clock_ms is not None else _default_clock_ms
         self._lock = threading.Lock()
         self._records: dict[str, _TokenRecord] = {}
@@ -1513,39 +1555,174 @@ class CapBroker:
             "timestamp_ms": done_ms,
         }
 
+    def _authorize_control_locked(
+        self,
+        target_token_id: Any,
+        *,
+        action: str,
+        caller_token: CapToken | str | None = None,
+        admin_secret: Any = None,
+        expected_admin_secret: bytes | None = None,
+    ) -> tuple[str, str | None]:
+        """Authorize a revoke or remaining request against lineage or admin_secret."""
+        if type(target_token_id) is not str or not target_token_id:
+            raise OcapError("INVALID_SIGNATURE", "token_id must be a non-empty string")
+
+        has_admin = admin_secret is not None
+        has_caller = caller_token is not None
+
+        if not has_admin and not has_caller:
+            raise OcapError(
+                "INVALID_SIGNATURE",
+                f"{action} requires a verified caller_token or admin_secret",
+            )
+
+        if has_admin:
+            secret_expected = (
+                expected_admin_secret
+                if expected_admin_secret is not None
+                else self._admin_secret
+            )
+            if not _verify_admin_secret(admin_secret, secret_expected):
+                raise OcapError(
+                    "INVALID_SIGNATURE", "Invalid or unconfigured admin_secret"
+                )
+            return "admin", None
+
+        # caller_token path: must verify HMAC and exist in broker lineage.
+        caller_id, _spec, _issued, _expires, _pid = self._parse_and_verify(
+            caller_token  # type: ignore[arg-type]
+        )
+        self._ancestor_chain_locked(caller_id)
+
+        if caller_id == target_token_id:
+            return "self", caller_id
+
+        # Non-admin callers may not probe existence of unrelated token IDs.
+        if target_token_id not in self._records:
+            raise OcapError(
+                "SCOPE_VIOLATION",
+                f"Caller token is not authorized to {action} target token",
+            )
+        target_chain = self._ancestor_chain_locked(target_token_id)
+        if any(rec.token_id == caller_id for rec in target_chain[1:]):
+            return "ancestor", caller_id
+
+        raise OcapError(
+            "SCOPE_VIOLATION",
+            f"Caller token is not authorized to {action} target token (must be self or strict ancestor)",
+        )
+
+    def _revoke_locked(
+        self,
+        token_id: str,
+        *,
+        now_ms: int,
+        auth_mode: str | None = None,
+        caller_id: str | None = None,
+    ) -> list[str]:
+        if token_id not in self._records:
+            return []
+        queue = collections.deque([token_id])
+        visited: set[str] = set()
+        revoked_ids: list[str] = []
+        while queue:
+            current = queue.popleft()
+            if current in visited:
+                continue
+            visited.add(current)
+            rec = self._records.get(current)
+            if rec is None:
+                continue
+            if not rec.revoked:
+                rec.revoked = True
+                rec.revoked_at_ms = now_ms
+                revoked_ids.append(current)
+            queue.extend(rec.children)
+        audit_entry: dict[str, Any] = {
+            "timestamp_ms": now_ms,
+            "action": "revoke",
+            "status": "ok",
+            "token_id": token_id,
+            "revoked_ids": list(revoked_ids),
+        }
+        if auth_mode is not None:
+            audit_entry["auth_mode"] = auth_mode
+        if caller_id is not None:
+            audit_entry["caller_token_id"] = caller_id
+        self._audit_locked(audit_entry)
+        return revoked_ids
+
+    def _remaining_locked(self, token_id: str, *, now_ms: int) -> dict[str, Any]:
+        chain = self._ancestor_chain_locked(token_id)
+        leaf = chain[0]
+        effective_uses = min(rec.remaining_uses for rec in chain)
+        budgets = [
+            rec.remaining_budget_microusd
+            for rec in chain
+            if rec.remaining_budget_microusd is not None
+        ]
+        effective_budget = min(budgets) if budgets else None
+        effective_expires = min(rec.expires_at_ms for rec in chain)
+        is_revoked = any(rec.revoked for rec in chain)
+        require_confirm = any(rec.spec.require_human_confirm for rec in chain)
+        return {
+            "token_id": leaf.token_id,
+            "effect": leaf.spec.effect,
+            "remaining_uses": effective_uses,
+            "own_remaining_uses": leaf.remaining_uses,
+            "remaining_budget_microusd": effective_budget,
+            "own_remaining_budget_microusd": leaf.remaining_budget_microusd,
+            "expires_at_ms": effective_expires,
+            "revoked": is_revoked,
+            "expired": now_ms >= effective_expires,
+            "require_human_confirm": require_confirm,
+        }
+
     def revoke(self, token_id: str) -> list[str]:
         if type(token_id) is not str or not token_id:
             return []
         with self._lock:
-            if token_id not in self._records:
-                return []
             now_ms = self._now_ms()
-            queue = collections.deque([token_id])
-            visited: set[str] = set()
-            revoked_ids: list[str] = []
-            while queue:
-                current = queue.popleft()
-                if current in visited:
-                    continue
-                visited.add(current)
-                rec = self._records.get(current)
-                if rec is None:
-                    continue
-                if not rec.revoked:
-                    rec.revoked = True
-                    rec.revoked_at_ms = now_ms
-                    revoked_ids.append(current)
-                queue.extend(rec.children)
-            self._audit_locked(
-                {
-                    "timestamp_ms": now_ms,
-                    "action": "revoke",
-                    "status": "ok",
-                    "token_id": token_id,
-                    "revoked_ids": list(revoked_ids),
-                }
+            return self._revoke_locked(token_id, now_ms=now_ms)
+
+    def revoke_authorized(
+        self,
+        token_id: str,
+        *,
+        caller_token: CapToken | str | None = None,
+        admin_secret: Any = None,
+        _expected_admin_secret: bytes | None = None,
+    ) -> list[str]:
+        """Revoke token_id and descendants only if caller is self, ancestor, or admin."""
+        with self._lock:
+            now_ms = self._now_ms()
+            try:
+                auth_mode, caller_id = self._authorize_control_locked(
+                    token_id,
+                    action="revoke",
+                    caller_token=caller_token,
+                    admin_secret=admin_secret,
+                    expected_admin_secret=_expected_admin_secret,
+                )
+            except OcapError as exc:
+                self._audit_locked(
+                    {
+                        "timestamp_ms": now_ms,
+                        "action": "revoke",
+                        "status": "denied",
+                        "token_id": token_id if type(token_id) is str else None,
+                        "error_code": exc.code,
+                        "reason": exc.message,
+                    }
+                )
+                raise
+            return self._revoke_locked(
+                token_id,
+                now_ms=now_ms,
+                auth_mode=auth_mode,
+                caller_id=caller_id,
             )
-            return revoked_ids
 
     def revoke_all(self) -> int:
         with self._lock:
@@ -1571,30 +1748,40 @@ class CapBroker:
             raise OcapError("INVALID_SIGNATURE", "token_id must be a non-empty string")
         with self._lock:
             now_ms = self._now_ms()
-            chain = self._ancestor_chain_locked(token_id)
-            leaf = chain[0]
-            effective_uses = min(rec.remaining_uses for rec in chain)
-            budgets = [
-                rec.remaining_budget_microusd
-                for rec in chain
-                if rec.remaining_budget_microusd is not None
-            ]
-            effective_budget = min(budgets) if budgets else None
-            effective_expires = min(rec.expires_at_ms for rec in chain)
-            is_revoked = any(rec.revoked for rec in chain)
-            require_confirm = any(rec.spec.require_human_confirm for rec in chain)
-            return {
-                "token_id": leaf.token_id,
-                "effect": leaf.spec.effect,
-                "remaining_uses": effective_uses,
-                "own_remaining_uses": leaf.remaining_uses,
-                "remaining_budget_microusd": effective_budget,
-                "own_remaining_budget_microusd": leaf.remaining_budget_microusd,
-                "expires_at_ms": effective_expires,
-                "revoked": is_revoked,
-                "expired": now_ms >= effective_expires,
-                "require_human_confirm": require_confirm,
-            }
+            return self._remaining_locked(token_id, now_ms=now_ms)
+
+    def remaining_authorized(
+        self,
+        token_id: str,
+        *,
+        caller_token: CapToken | str | None = None,
+        admin_secret: Any = None,
+        _expected_admin_secret: bytes | None = None,
+    ) -> dict[str, Any]:
+        """Inspect remaining state only if caller is self, ancestor, or admin."""
+        with self._lock:
+            now_ms = self._now_ms()
+            try:
+                self._authorize_control_locked(
+                    token_id,
+                    action="remaining",
+                    caller_token=caller_token,
+                    admin_secret=admin_secret,
+                    expected_admin_secret=_expected_admin_secret,
+                )
+            except OcapError as exc:
+                self._audit_locked(
+                    {
+                        "timestamp_ms": now_ms,
+                        "action": "remaining",
+                        "status": "denied",
+                        "token_id": token_id if type(token_id) is str else None,
+                        "error_code": exc.code,
+                        "reason": exc.message,
+                    }
+                )
+                raise
+            return self._remaining_locked(token_id, now_ms=now_ms)
 
     def audit_log(self) -> list[dict[str, Any]]:
         with self._lock:
@@ -1676,6 +1863,7 @@ class CapServer:
         executor: Callable[[str, dict[str, Any]], Any] | None = None,
         max_line_bytes: int = _DEFAULT_MAX_LINE_BYTES,
         allow_client_confirm: bool = False,
+        admin_secret: str | bytes | None = None,
     ) -> None:
         self._broker = broker
         self._socket_path = Path(socket_path)
@@ -1686,6 +1874,7 @@ class CapServer:
         self._allow_client_confirm = _require_bool(
             allow_client_confirm, "allow_client_confirm"
         )
+        self._admin_secret = _normalize_admin_secret(admin_secret)
         self._sock: socket.socket | None = None
         self._stop_event = threading.Event()
         self._accept_thread: threading.Thread | None = None
@@ -1914,12 +2103,44 @@ class CapServer:
 
             if op == "revoke":
                 token_id = msg.get("token_id")
-                revoked = self._broker.revoke(token_id)
+                if "token" in msg and "caller_token" in msg:
+                    raise OcapError(
+                        "MALFORMED_TOKEN",
+                        "Specify at most one of 'token' or 'caller_token'",
+                    )
+                caller_token = (
+                    msg.get("caller_token")
+                    if "caller_token" in msg
+                    else msg.get("token")
+                )
+                admin_secret = msg.get("admin_secret")
+                revoked = self._broker.revoke_authorized(
+                    token_id,
+                    caller_token=caller_token,
+                    admin_secret=admin_secret,
+                    _expected_admin_secret=self._admin_secret,
+                )
                 return {"ok": True, "revoked": revoked}
 
             if op == "remaining":
                 token_id = msg.get("token_id")
-                info = self._broker.remaining(token_id)
+                if "token" in msg and "caller_token" in msg:
+                    raise OcapError(
+                        "MALFORMED_TOKEN",
+                        "Specify at most one of 'token' or 'caller_token'",
+                    )
+                caller_token = (
+                    msg.get("caller_token")
+                    if "caller_token" in msg
+                    else msg.get("token")
+                )
+                admin_secret = msg.get("admin_secret")
+                info = self._broker.remaining_authorized(
+                    token_id,
+                    caller_token=caller_token,
+                    admin_secret=admin_secret,
+                    _expected_admin_secret=self._admin_secret,
+                )
                 return {"ok": True, "remaining": info}
 
             return {
@@ -2061,12 +2282,34 @@ class CapClient:
             expires_at_ms=expires_at_ms,
         )
 
-    def revoke(self, token_id: str) -> list[str]:
-        resp = self._call({"op": "revoke", "token_id": token_id})
+    def revoke(
+        self,
+        token_id: str,
+        *,
+        token: CapToken | str | None = None,
+        admin_secret: str | None = None,
+    ) -> list[str]:
+        payload: dict[str, Any] = {"op": "revoke", "token_id": token_id}
+        if token is not None:
+            payload["token"] = token.token if isinstance(token, CapToken) else token
+        if admin_secret is not None:
+            payload["admin_secret"] = admin_secret
+        resp = self._call(payload)
         return list(resp["revoked"])
 
-    def remaining(self, token_id: str) -> dict[str, Any]:
-        resp = self._call({"op": "remaining", "token_id": token_id})
+    def remaining(
+        self,
+        token_id: str,
+        *,
+        token: CapToken | str | None = None,
+        admin_secret: str | None = None,
+    ) -> dict[str, Any]:
+        payload: dict[str, Any] = {"op": "remaining", "token_id": token_id}
+        if token is not None:
+            payload["token"] = token.token if isinstance(token, CapToken) else token
+        if admin_secret is not None:
+            payload["admin_secret"] = admin_secret
+        resp = self._call(payload)
         return dict(resp["remaining"])
 
     def __enter__(self) -> CapClient:

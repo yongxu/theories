@@ -242,11 +242,12 @@ class TestAgentGuardCliE2E(unittest.TestCase):
                 self.assertEqual(inv_bad.returncode, 1, msg=inv_bad.stdout + inv_bad.stderr)
                 self.assertEqual(json.loads(inv_bad.stdout)["error"]["code"], "SCOPE_VIOLATION")
 
-                # Check remaining via CLI
+                # Check remaining via CLI (authenticated with child token)
                 rem = _run_cli(
                     "cap", "remaining",
                     "--socket", str(sock_path),
                     "--token-id", child_tok["token_id"],
+                    "--token", child_tok["token"],
                     "--json",
                 )
                 self.assertEqual(rem.returncode, 0, msg=rem.stderr)
@@ -254,12 +255,16 @@ class TestAgentGuardCliE2E(unittest.TestCase):
 
                 # Confirm CapClient sees same remaining and revoking via CLI blocks future invokes
                 with CapClient(sock_path) as client:
-                    self.assertEqual(client.remaining(root_tok.token_id)["remaining_uses"], 2)
+                    self.assertEqual(
+                        client.remaining(root_tok.token_id, token=root_tok.token)["remaining_uses"],
+                        2,
+                    )
 
                 rev = _run_cli(
                     "cap", "revoke",
                     "--socket", str(sock_path),
                     "--token-id", root_tok.token_id,
+                    "--token", root_tok.token,
                     "--json",
                 )
                 self.assertEqual(rev.returncode, 0, msg=rev.stderr)

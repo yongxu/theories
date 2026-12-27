@@ -74,31 +74,136 @@ _SYSTEM_DENY_READ_SUBPATHS: tuple[str, ...] = (
     "/Library/Keychains",
 )
 
-_STRIPPED_ENV_KEYS: frozenset[str] = frozenset(
+_STRIPPED_ENV_EXACT: frozenset[str] = frozenset(
     {
+        "DATABASE_URL",
+        "PRIVATE_KEY",
+        "API_KEY",
+        "SECRET_KEY",
+        "ACCESS_KEY",
+        "TOKEN",
+        "SECRET",
+        "PASSWORD",
+        "PASSWD",
         "SSH_AUTH_SOCK",
-        "AWS_ACCESS_KEY_ID",
-        "AWS_SECRET_ACCESS_KEY",
-        "AWS_SESSION_TOKEN",
-        "OPENAI_API_KEY",
-        "ANTHROPIC_API_KEY",
-        "GEMINI_API_KEY",
-        "GOOGLE_API_KEY",
-        "GITHUB_TOKEN",
-        "GH_TOKEN",
-        "GITLAB_TOKEN",
-        "HF_TOKEN",
-        "NPM_TOKEN",
+        "SSH_AGENT_PID",
+        "GPG_AGENT_INFO",
         "PIP_INDEX_URL",
+        "PIP_EXTRA_INDEX_URL",
+        "PIP_CONFIG_FILE",
+        "UV_INDEX_URL",
+        "UV_EXTRA_INDEX_URL",
         "DOCKER_HOST",
+        "DOCKER_CERT_PATH",
+        "DOCKER_CONFIG",
         "KUBECONFIG",
-        "DYLD_INSERT_LIBRARIES",
-        "DYLD_LIBRARY_PATH",
-        "DYLD_FRAMEWORK_PATH",
-        "LD_PRELOAD",
         "PYTHONSTARTUP",
+        "REDIS_URL",
+        "MONGO_URI",
+        "MONGODB_URI",
+        "MYSQL_PWD",
+        "PGPASSWORD",
+        "NETRC",
+        "GOOGLE_APPLICATION_CREDENTIALS",
+        "NPM_TOKEN",
     }
 )
+
+_STRIPPED_ENV_PREFIXES: tuple[str, ...] = (
+    "AWS_",
+    "ANTHROPIC_",
+    "OPENAI_",
+    "GEMINI_",
+    "GOOGLE_API_",
+    "GH_",
+    "GITHUB_",
+    "GITLAB_",
+    "PYPI_",
+    "TWINE_",
+    "NPM_CONFIG_",
+    "AZURE_",
+    "GCP_",
+    "GCLOUD_",
+    "CLOUDSDK_",
+    "VAULT_",
+    "KUBE_",
+    "DYLD_",
+    "LD_",
+    "SSH_AUTH",
+    "SSH_AGENT",
+    "HF_",
+    "HUGGINGFACE_",
+    "HUGGING_FACE_",
+    "OPENROUTER_",
+    "COHERE_",
+    "MISTRAL_",
+    "GROQ_",
+    "DEEPSEEK_",
+    "XAI_",
+    "PERPLEXITY_",
+    "REPLICATE_",
+    "WANDB_",
+    "STRIPE_",
+    "TWILIO_",
+    "SENDGRID_",
+    "SLACK_",
+    "DISCORD_",
+    "CARGO_REGISTRIES_",
+    "CARGO_REGISTRY_",
+    "BONFIRE_",
+    "SECRET_",
+    "TOKEN_",
+    "PASSWORD_",
+    "PASSWD_",
+    "AUTH_",
+    "CREDENTIAL_",
+    "CREDENTIALS_",
+    "PRIVATE_KEY_",
+    "API_KEY_",
+)
+
+_STRIPPED_ENV_SUFFIXES: tuple[str, ...] = (
+    "_KEY",
+    "_TOKEN",
+    "_SECRET",
+    "_PASSWORD",
+    "_PASS",
+    "_PASSWD",
+    "_PWD",
+    "_APIKEY",
+    "_WEBHOOK",
+    "_WEBHOOK_URL",
+    "_DSN",
+    "_CONN_STR",
+    "_CONNECTION_STRING",
+    "_ACCESS_KEY_ID",
+    "_SECRET_KEY_ID",
+    "_AUTH_SOCK",
+    "_PRIVATE_KEY",
+)
+
+_STRIPPED_ENV_SUBSTRINGS: tuple[str, ...] = (
+    "_CREDENTIAL",
+    "_AUTH",
+    "_SECRET_",
+    "_TOKEN_",
+    "_PASSWORD_",
+    "_API_KEY",
+    "_PRIVATE_KEY",
+    "_ACCESS_KEY",
+)
+
+
+def _is_sensitive_env_key(key: str) -> bool:
+    """Return True if env var name matches secret, credential, or loader patterns."""
+    upper = key.upper()
+    if upper in _STRIPPED_ENV_EXACT:
+        return True
+    if upper.startswith(_STRIPPED_ENV_PREFIXES):
+        return True
+    if upper.endswith(_STRIPPED_ENV_SUFFIXES):
+        return True
+    return any(sub in upper for sub in _STRIPPED_ENV_SUBSTRINGS)
 
 _SENSITIVE_BASENAMES = frozenset(
     {
@@ -752,7 +857,7 @@ def run_sandboxed_command(
             launch_argv = argv
             isolation_level = "unsandboxed_copy"
 
-        env = {k: v for k, v in os.environ.items() if k not in _STRIPPED_ENV_KEYS}
+        env = {k: v for k, v in os.environ.items() if not _is_sensitive_env_key(k)}
         env["HOME"] = home_real
         env["TMPDIR"] = tmp_real
         env["TEMP"] = tmp_real
@@ -1637,26 +1742,29 @@ def tx_exec(
     shell: bool = False,
 ) -> SandboxExecResult:
     """Execute a command inside an open transaction session's sandbox."""
-    state_dir_real, sdir, meta = _load_session_record(session_id, state_dir)
-    if meta.get("state") != "open":
-        raise TxError("INVALID_POLICY", f"Session {session_id} is not open (state={meta.get('state')!r})")
-    effective_policy = SandboxPolicy() if policy is None else policy
-    deny_controls = (
-        os.fspath(sdir / "session.json"),
-        os.fspath(sdir / "baseline.json"),
-        os.fspath(state_dir_real / "audit.jsonl"),
-    )
-    return run_sandboxed_command(
-        Path(meta["sandbox_dir"]),
-        cmd,
-        effective_policy,
-        env_extra=env_extra,
-        shell=shell,
-        home_dir=Path(meta["home_dir"]),
-        tmp_dir=Path(meta["tmp_dir"]),
-        isolation_level_hint=meta.get("isolation_level"),
-        _deny_write_paths=deny_controls,
-    )
+    state_dir_real, sdir, _meta_initial = _load_session_record(session_id, state_dir)
+    with _session_lock(sdir):
+        state_dir_real, sdir, meta = _load_session_record(session_id, state_dir)
+        if meta.get("state") != "open":
+            raise TxError("INVALID_POLICY", f"Session {session_id} is not open (state={meta.get('state')!r})")
+        effective_policy = SandboxPolicy() if policy is None else policy
+        deny_controls = (
+            os.fspath(sdir / "session.json"),
+            os.fspath(sdir / "baseline.json"),
+            os.fspath(state_dir_real / "audit.jsonl"),
+            os.fspath(sdir / ".tx.lock"),
+        )
+        return run_sandboxed_command(
+            Path(meta["sandbox_dir"]),
+            cmd,
+            effective_policy,
+            env_extra=env_extra,
+            shell=shell,
+            home_dir=Path(meta["home_dir"]),
+            tmp_dir=Path(meta["tmp_dir"]),
+            isolation_level_hint=meta.get("isolation_level"),
+            _deny_write_paths=deny_controls,
+        )
 
 
 def tx_diff(
@@ -1680,7 +1788,12 @@ def tx_commit(
     drift_mode: str = "whole",
     state_dir: Path | str | None = None,
 ) -> dict[str, Any]:
-    """Validate and atomically apply sandbox changes back to the host workspace."""
+    """Validate and apply sandbox changes back to the host workspace.
+
+    Per-file replacement uses atomic ``os.replace``. Multi-file commit is
+    sequential best-effort guarded by pre-commit drift verification and path
+    pre-validation (not an all-or-nothing multi-file filesystem transaction).
+    """
     _validate_drift_mode(drift_mode)
     state_dir_real, sdir, _meta_initial = _load_session_record(session_id, state_dir)
     with _session_lock(sdir):
@@ -1960,14 +2073,21 @@ def tx_run(
     policy: SandboxPolicy | None = None,
     *,
     auto_commit: bool = False,
+    commit_on_failure: bool = False,
     allow_sensitive: bool = False,
     drift_mode: str = "whole",
     state_dir: Path | str | None = None,
     env_extra: dict[str, str] | None = None,
     shell: bool = False,
 ) -> dict[str, Any]:
-    """Run a single command transactionally and either commit or abort."""
+    """Run a single command transactionally and either commit or abort.
+
+    When ``auto_commit=True``, commit is refused if the command exits non-zero
+    or times out unless ``commit_on_failure=True`` is explicitly set.
+    """
     _validate_drift_mode(drift_mode)
+    if not isinstance(commit_on_failure, bool):
+        raise TxError("INVALID_POLICY", "commit_on_failure must be a bool")
     effective_policy = SandboxPolicy() if policy is None else policy
     session = tx_begin(
         workspace,
@@ -1985,7 +2105,8 @@ def tx_run(
             shell=shell,
         )
         blast = tx_diff(session.session_id, state_dir=state_dir)
-        if auto_commit:
+        succeeded = (result.returncode == 0) and (not result.timed_out)
+        if auto_commit and (succeeded or commit_on_failure):
             commit_info = tx_commit(
                 session.session_id,
                 allow_sensitive=allow_sensitive,
@@ -2010,7 +2131,7 @@ def tx_run(
             }
         abort_info = tx_abort(session.session_id, state_dir=state_dir)
         session_closed = True
-        return {
+        payload: dict[str, Any] = {
             "session_id": session.session_id,
             "status": "aborted",
             "isolation_level": result.isolation_level,
@@ -2025,6 +2146,12 @@ def tx_run(
             "blast_radius": blast.to_dict(),
             "abort": abort_info,
         }
+        if auto_commit and not succeeded:
+            payload["auto_commit_refused"] = True
+            payload["auto_commit_refused_reason"] = (
+                "timed_out" if result.timed_out else f"returncode={result.returncode}"
+            )
+        return payload
     finally:
         if not session_closed:
             try:

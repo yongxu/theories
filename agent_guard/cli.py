@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import secrets
 import shlex
 import shutil
 import signal
@@ -132,6 +133,46 @@ def _write_secret_file(path: Path, payload: dict[str, Any]) -> None:
             except OSError:
                 pass
         raise
+
+
+def _load_or_create_admin_secret_file(path: Path) -> str:
+    """Read an existing admin secret file (O_NOFOLLOW) or generate a new 0600 file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    create_flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        fd = os.open(os.fspath(path), create_flags, 0o600)
+    except FileExistsError:
+        return _read_admin_secret_file(path)
+    secret = secrets.token_urlsafe(32)
+    fd_owned = True
+    try:
+        os.fchmod(fd, 0o600)
+        fd_owned = False
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(secret + "\n")
+            fh.flush()
+    except BaseException:
+        if fd_owned:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        try:
+            path.unlink()
+        except OSError:
+            pass
+        raise
+    return secret
+
+
+def _read_admin_secret_file(path: Path) -> str:
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(os.fspath(path), flags)
+    with os.fdopen(fd, "r", encoding="utf-8") as fh:
+        secret = fh.read().strip()
+    if not secret:
+        raise ValueError(f"Admin secret file is empty: {path}")
+    return secret
 
 
 def _probe_python() -> dict[str, Any]:
@@ -489,7 +530,17 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
         token = broker.mint(spec)
         minted = token.to_dict()
 
-    server = CapServer(broker, args.socket, executor=executor, allow_client_confirm=False)
+    admin_secret: str | None = None
+    if args.admin_secret_file is not None:
+        admin_secret = _load_or_create_admin_secret_file(Path(args.admin_secret_file))
+
+    server = CapServer(
+        broker,
+        args.socket,
+        executor=executor,
+        allow_client_confirm=False,
+        admin_secret=admin_secret,
+    )
     stop_event = threading.Event()
 
     def _on_signal(_signum: int, _frame: Any) -> None:
@@ -543,6 +594,8 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
                 "DRY-RUN ONLY: executor=None; validates tokens and consumes budget without executing side effects"
                 + (f", audit_log={audit_log}" if audit_log is not None else "")
             )
+        if args.admin_secret_file is not None:
+            ready_payload["admin_secret_file"] = str(args.admin_secret_file)
         if minted is not None:
             if args.token_out is not None:
                 ready_payload["token_id"] = minted["token_id"]
@@ -556,6 +609,8 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
                 f"listening on {server.socket_path} ({text_mode_label})",
                 flush=True,
             )
+            if args.admin_secret_file is not None:
+                print(f"admin secret file: {args.admin_secret_file}", flush=True)
             if minted is not None:
                 if args.token_out is not None:
                     print(f"minted token_id: {minted['token_id']}", flush=True)
@@ -627,8 +682,18 @@ def _cmd_cap_invoke(args: argparse.Namespace, as_json: bool) -> int:
 
 
 def _cmd_cap_revoke(args: argparse.Namespace, as_json: bool) -> int:
+    caller_token = _read_token_arg(args.token) if args.token is not None else None
+    admin_secret = (
+        _read_admin_secret_file(Path(args.admin_secret_file))
+        if args.admin_secret_file is not None
+        else None
+    )
     with CapClient(args.socket) as client:
-        revoked = client.revoke(args.token_id)
+        revoked = client.revoke(
+            args.token_id,
+            token=caller_token,
+            admin_secret=admin_secret,
+        )
     payload = {"ok": True, "revoked": revoked}
     if as_json:
         _emit_json(payload)
@@ -638,8 +703,18 @@ def _cmd_cap_revoke(args: argparse.Namespace, as_json: bool) -> int:
 
 
 def _cmd_cap_remaining(args: argparse.Namespace, as_json: bool) -> int:
+    caller_token = _read_token_arg(args.token) if args.token is not None else None
+    admin_secret = (
+        _read_admin_secret_file(Path(args.admin_secret_file))
+        if args.admin_secret_file is not None
+        else None
+    )
     with CapClient(args.socket) as client:
-        info = client.remaining(args.token_id)
+        info = client.remaining(
+            args.token_id,
+            token=caller_token,
+            admin_secret=admin_secret,
+        )
     payload = {"ok": True, "remaining": info}
     if as_json:
         _emit_json(payload)
@@ -725,7 +800,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_tx_diff.add_argument("--state-dir", default=None, help="Directory for session state and audit logs.")
     p_tx_diff.add_argument("--json", action="store_true", help="Emit JSON output.")
 
-    p_tx_commit = tx_sub.add_parser("commit", help="Validate and atomically commit sandbox changes to the host.")
+    p_tx_commit = tx_sub.add_parser("commit", help="Validate and commit sandbox changes (per-file atomic os.replace, sequential best-effort across files).")
     p_tx_commit.add_argument("--session", "--session-id", dest="session", required=True, help="Transaction session id.")
     p_tx_commit.add_argument("--state-dir", default=None, help="Directory for session state and audit logs.")
     p_tx_commit.add_argument("--allow-sensitive", action="store_true", help="Permit committing sensitive paths (e.g. .env, .git/config).")
@@ -785,6 +860,11 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional append-only JSONL audit log path (requires agent_guard.executors).",
     )
+    p_cap_serve.add_argument(
+        "--admin-secret-file",
+        default=None,
+        help="Optional path to read or generate a 0600 admin secret file for broker control operations.",
+    )
     p_cap_serve.add_argument("--json", action="store_true", help="Emit JSON output.")
 
     p_cap_att = cap_sub.add_parser("attenuate", help="Derive a strictly narrower child capability token.")
@@ -803,11 +883,15 @@ def _build_parser() -> argparse.ArgumentParser:
     p_cap_rev = cap_sub.add_parser("revoke", help="Revoke a capability token and all descendants.")
     p_cap_rev.add_argument("--socket", required=True, help="Unix domain socket path.")
     p_cap_rev.add_argument("--token-id", required=True, help="Token id to revoke.")
+    p_cap_rev.add_argument("--token", default=None, help="Caller token (self or ancestor) string, JSON, or @file.")
+    p_cap_rev.add_argument("--admin-secret-file", default=None, help="Path to broker admin secret file.")
     p_cap_rev.add_argument("--json", action="store_true", help="Emit JSON output.")
 
     p_cap_rem = cap_sub.add_parser("remaining", help="Inspect remaining uses, budget, and revocation state.")
     p_cap_rem.add_argument("--socket", required=True, help="Unix domain socket path.")
     p_cap_rem.add_argument("--token-id", required=True, help="Token id to query.")
+    p_cap_rem.add_argument("--token", default=None, help="Caller token (self or ancestor) string, JSON, or @file.")
+    p_cap_rem.add_argument("--admin-secret-file", default=None, help="Path to broker admin secret file.")
     p_cap_rem.add_argument("--json", action="store_true", help="Emit JSON output.")
 
     # verify

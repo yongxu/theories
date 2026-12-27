@@ -850,8 +850,8 @@ class TestC5OverlapAndUnixSocket(unittest.TestCase):
                     )
                 self.assertEqual(c_ctx.exception.code, "CONFIRMATION_REQUIRED")
 
-                # Inspect remaining.
-                rem = client.remaining(child.token_id)
+                # Inspect remaining (authenticated with child token itself).
+                rem = client.remaining(child.token_id, token=child.token)
                 self.assertEqual(rem["remaining_uses"], 1)
 
                 # Untrusted client cannot mint root tokens.
@@ -866,8 +866,8 @@ class TestC5OverlapAndUnixSocket(unittest.TestCase):
                     )
                 self.assertEqual(m_ctx.exception.code, "SCOPE_VIOLATION")
 
-                # Revoke over socket cascades.
-                revoked = client.revoke(root_tok.token_id)
+                # Revoke over socket cascades (authenticated with root token).
+                revoked = client.revoke(root_tok.token_id, token=root_tok.token)
                 self.assertIn(child.token_id, revoked)
                 with self.assertRaises(OcapError) as r_ctx:
                     client.invoke(child.token, {"recipient": "alice"})
@@ -1171,7 +1171,16 @@ class TestSecurityAuditRegressions(unittest.TestCase):
                 s.settimeout(5)
                 try:
                     s.connect(str(sock_path))
-                    req1 = json.dumps({"op": "remaining", "token_id": tok.token_id}) + "\n"
+                    req1 = (
+                        json.dumps(
+                            {
+                                "op": "remaining",
+                                "token_id": tok.token_id,
+                                "token": tok.token,
+                            }
+                        )
+                        + "\n"
+                    )
                     req2 = json.dumps(
                         {
                             "op": "invoke",
