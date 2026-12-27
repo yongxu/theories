@@ -475,9 +475,13 @@ impl<'v> Lowerer<'v> {
         }
 
         let s_u = self.lower_term_bidir(mctx, univs, self_ind, sc, scrutinee, None, pos)?;
-        let s_tm = mctx
+        let s_tm_raw = mctx
             .zonk_tm_at(&s_u, sc.ctx.len())
             .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        let s_tm = {
+            let zctx = zonked_ctx(mctx, sc);
+            follow_var_alias(&zctx, &s_tm_raw)
+        };
         let convoy_pairs = if convoy.is_empty() {
             Vec::new()
         } else {
@@ -835,6 +839,11 @@ impl<'v> Lowerer<'v> {
         expected: Option<&UTm>,
         pos: usize,
     ) -> R<T> {
+        let s_tms: Vec<T> = {
+            let zctx = zonked_ctx(mctx, sc);
+            s_tms.iter().map(|s| follow_var_alias(&zctx, s)).collect()
+        };
+        let s_tms = s_tms.as_slice();
         let convoy_pairs = if convoy.is_empty() {
             Vec::new()
         } else {
@@ -2370,6 +2379,33 @@ impl<'v> Lowerer<'v> {
         }
         idx_tms
     }
+}
+
+/// Chase `let`-variable aliases (`Tm::Var(i)` whose context entry is
+/// `val: Some(Tm::Var(target))`) so pattern-match motive abstraction and convoy
+/// lifting operate on the canonical binder variable instead of an erased alias
+/// introduced by an enclosing pattern-matrix leaf.
+fn follow_var_alias(ctx: &[Entry], t: &T) -> T {
+    let mut cur = t.clone();
+    for _ in 0..ctx.len() {
+        let Tm::Var(i) = &*cur else {
+            break;
+        };
+        let Some(at) = ctx.len().checked_sub(*i as usize + 1) else {
+            break;
+        };
+        let Some(val) = &ctx[at].val else {
+            break;
+        };
+        let Tm::Var(target) = &**val else {
+            break;
+        };
+        let Some(next) = target.checked_add(*i).and_then(|v| v.checked_add(1)) else {
+            break;
+        };
+        cur = mk(Tm::Var(next));
+    }
+    cur
 }
 
 /// Validate convoy variable names against local scope, scrutinees, and indexed
