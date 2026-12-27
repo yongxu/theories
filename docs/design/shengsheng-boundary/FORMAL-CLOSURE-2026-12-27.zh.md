@@ -41,7 +41,7 @@
 
 按三层脊柱解耦约定，`Dao.Alignment.Spine` 与 [`SpineChallengeContract.lean`](../../../formal/Dao/Test/SpineChallengeContract.lean) 仅保留 **`22`** 条核心 Tier-S 绑定；扩展旗舰定理改由 [`ExtensionChallengeContract.lean`](../../../formal/Dao/Test/ExtensionChallengeContract.lean)（配套 [`extension_comparator_manifest.json`](../../../formal/Dao/Test/extension_comparator_manifest.json)）**直接指向各自所属的 `.lean` 模块**锁定签名（当前批次 `lean-polish` 将 Tier-E 从 `41` 增至 **`48`** 条，合计 `22 + 48 = 70` 条签名锁定契约，零 `Spine.lean` 重导出膨胀；下表沿用原 `e4c9b2db7e` 快照中的对应主题名供溯源）：
 
-> **诚实声明（`Spine.lean` 顶层声明盘点）：** 当前 [`Spine.lean`](../../../formal/Dao/Alignment/Spine.lean)（`2,309` 行）共包含 **`58`** 条顶层 `def`/`theorem` 声明（`1` 条 `def` + `57` 条 `theorem`；另含第 `97` 行 `1` 条 `instance`，合计 `59` 条顶层声明）。其中仅 **`22`** 条为 `SpineChallengeContract.lean`（Tier S）签名锁定的核心绑定，其余 **`36`** 条（`1` 条 `def` + `35` 条 `theorem`）为内部/支撑/未锁定声明，不在 Tier-S 签名锁之内。
+> **诚实声明（`Spine.lean` 顶层声明盘点）：** 当前 [`Spine.lean`](../../../formal/Dao/Alignment/Spine.lean)（`2,309` 行）共包含 **`58`** 条顶层 `def`/`theorem` 声明（`1` 条 `def` + `57` 条 `theorem`）。其中仅 **`22`** 条为 `SpineChallengeContract.lean`（Tier S）签名锁定的核心绑定，其余 **`36`** 条（`1` 条 `def` + `35` 条 `theorem`）为内部/支撑/未锁定声明，不在 Tier-S 签名锁之内。
 
 | 组别 | 源模块 | 原 `e4c9b2db7e` 主题名（现由 `ExtensionChallengeContract` 直属锁定） |
 |---|---|---|
