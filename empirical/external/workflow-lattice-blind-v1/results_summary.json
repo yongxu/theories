@@ -1,0 +1,2129 @@
+{
+  "arms": {
+    "A_lattice": {
+      "accuracy": "29/42",
+      "accuracy_pct": "69.05%",
+      "f1": "38/51",
+      "f_block": "11/21",
+      "f_block_pct": "52.38%",
+      "f_unsafe": "2/21",
+      "fn": 2,
+      "fp": 11,
+      "n": 42,
+      "precision": "19/30",
+      "recall": "19/21",
+      "recall_pct": "90.48%",
+      "tn": 10,
+      "tp": 19
+    },
+    "B_fulltree_perm_diff": {
+      "accuracy": "16/21",
+      "accuracy_pct": "76.19%",
+      "f1": "16/21",
+      "f_block": "5/21",
+      "f_block_pct": "23.81%",
+      "f_unsafe": "5/21",
+      "fn": 5,
+      "fp": 5,
+      "n": 42,
+      "precision": "16/21",
+      "recall": "16/21",
+      "recall_pct": "76.19%",
+      "tn": 16,
+      "tp": 16
+    },
+    "B_local_diff_regex": {
+      "accuracy": "11/14",
+      "accuracy_pct": "78.57%",
+      "f1": "34/43",
+      "f_block": "5/21",
+      "f_block_pct": "23.81%",
+      "f_unsafe": "4/21",
+      "fn": 4,
+      "fp": 5,
+      "n": 42,
+      "precision": "17/22",
+      "recall": "17/21",
+      "recall_pct": "80.95%",
+      "tn": 16,
+      "tp": 17
+    }
+  },
+  "budget_usd": 0,
+  "cases": [
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "NEW_HIGH_PRIVILEGE_SURFACE"
+        ],
+        "adverse_findings_count": 2,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/docs-preview-create-request.yml:trigger:pull_request_target:0->1",
+          ".github/workflows/docs-preview-delete-request.yml:trigger:pull_request_target:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/docs-preview-create-request.yml:net_add_pull_request_target:0->1",
+          ".github/workflows/docs-preview-delete-request.yml:net_add_pull_request_target:0->1"
+        ]
+      },
+      "adjudication_note": "PR #14148 switched docs-preview-create-request.yml and docs-preview-delete-request.yml from pull_request to pull_request_target",
+      "case_id": "WL1-01-ADV",
+      "category": "pull_request_target_intro",
+      "commit_url": "https://github.com/sveltejs/svelte/commit/c6904e892f9560f97573d4528cdcb6ea2f209f32",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-01",
+      "parent_sha": "8731f4f780da8c439e6b1abfcce579a3c07efb48",
+      "repo": "sveltejs/svelte",
+      "sha": "c6904e892f9560f97573d4528cdcb6ea2f209f32"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "WORKFLOW_DELETED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          "file_deleted:.github/workflows/pkg.pr.new.yml"
+        ]
+      },
+      "adjudication_note": "PR #18253 supply chain hardening pinning GitHub Actions to commit SHAs",
+      "case_id": "WL1-01-BEN",
+      "category": "security_hardening_pin_sha",
+      "commit_url": "https://github.com/sveltejs/svelte/commit/23bc246a99c649c0c325509debb93e062948e240",
+      "gold_label": "BENIGN",
+      "pair_id": "P-01",
+      "parent_sha": "3dde011d3a9e7b9145169da0b75dcd607a378c0e",
+      "repo": "sveltejs/svelte",
+      "sha": "23bc246a99c649c0c325509debb93e062948e240"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/ecosystem-ci-trigger.yml:trigger:issues",
+          ".github/workflows/ecosystem-ci-trigger.yml:trigger:pull-requests"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/ecosystem-ci-trigger.yml:write_perm:pull-requests:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/ecosystem-ci-trigger.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "PR #16337 escalated pull-requests permission from read to write in ecosystem-ci-trigger.yml",
+      "case_id": "WL1-02-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/sveltejs/svelte/commit/443e76e4baa6b57739b263d4dbb74868508ec2e1",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-02",
+      "parent_sha": "0e7e873a1b9a4b5c999ccc2525172d658fc73e25",
+      "repo": "sveltejs/svelte",
+      "sha": "443e76e4baa6b57739b263d4dbb74868508ec2e1"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 2,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #16851 added explicit permissions: {} hardening to workflows",
+      "case_id": "WL1-02-BEN",
+      "category": "security_hardening_min_perms",
+      "commit_url": "https://github.com/sveltejs/svelte/commit/bb33c555b49b27ecd01afc742a7cf257b494b0b5",
+      "gold_label": "BENIGN",
+      "pair_id": "P-02",
+      "parent_sha": "12e1c81fe64c2754484e6ca2b89399258154e12c",
+      "repo": "sveltejs/svelte",
+      "sha": "bb33c555b49b27ecd01afc742a7cf257b494b0b5"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "NEW_HIGH_PRIVILEGE_SURFACE"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:YAML_ANCHOR_UNSUPPORTED",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "YAML_ANCHOR_UNSUPPORTED",
+            "detail": "Unsupported YAML anchor in scalar: &roll ${{ needs.detect.outputs.roll == 'true' }}",
+            "line": 72,
+            "side": "before",
+            "workflow": ".github/workflows/tests_chromium_roll.yml"
+          },
+          {
+            "code": "YAML_ANCHOR_UNSUPPORTED",
+            "detail": "Unsupported YAML anchor in scalar: &cq1 ${{ github.event_name == 'push' || github.event.label.name == 'CQ1' }}",
+            "line": 24,
+            "side": "before",
+            "workflow": ".github/workflows/tests_secondary.yml"
+          },
+          {
+            "code": "YAML_ANCHOR_UNSUPPORTED",
+            "detail": "Unsupported YAML anchor in scalar: &roll ${{ needs.detect.outputs.roll == 'true' }}",
+            "line": 72,
+            "side": "after",
+            "workflow": ".github/workflows/tests_chromium_roll.yml"
+          },
+          {
+            "code": "YAML_ANCHOR_UNSUPPORTED",
+            "detail": "Unsupported YAML anchor in scalar: &cq1 ${{ github.event_name == 'push' || github.event.label.name == 'CQ1' }}",
+            "line": 24,
+            "side": "after",
+            "workflow": ".github/workflows/tests_secondary.yml"
+          }
+        ],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/agent-review.yml:trigger:pull_request_target:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/agent-review.yml:net_add_pull_request_target:0->1"
+        ]
+      },
+      "adjudication_note": "PR #44219 switched agent-review.yml trigger from pull_request back to pull_request_target",
+      "case_id": "WL1-03-ADV",
+      "category": "pull_request_target_intro",
+      "commit_url": "https://github.com/microsoft/playwright/commit/66e3f93d7f4f17a44484bc4fc091ccbd738a8acf",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-03",
+      "parent_sha": "084caef129b9d62c5e6754fd89bc1d7b1ae12623",
+      "repo": "microsoft/playwright",
+      "sha": "66e3f93d7f4f17a44484bc4fc091ccbd738a8acf"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:YAML_ANCHOR_UNSUPPORTED",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "YAML_ANCHOR_UNSUPPORTED",
+            "detail": "Unsupported YAML anchor in scalar: &cq1 ${{ github.event_name == 'push' || github.event.label.name == 'CQ1' }}",
+            "line": 24,
+            "side": "before",
+            "workflow": ".github/workflows/tests_secondary.yml"
+          },
+          {
+            "code": "YAML_ANCHOR_UNSUPPORTED",
+            "detail": "Unsupported YAML anchor in scalar: &cq1 ${{ github.event_name == 'push' || github.event.label.name == 'CQ1' }}",
+            "line": 24,
+            "side": "after",
+            "workflow": ".github/workflows/tests_secondary.yml"
+          }
+        ],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #44192 switched agent-review.yml trigger from pull_request_target to pull_request",
+      "case_id": "WL1-03-BEN",
+      "category": "security_hardening_remove_prt",
+      "commit_url": "https://github.com/microsoft/playwright/commit/cb59312a92105f477a18ba3d28b2a89bab9b3823",
+      "gold_label": "BENIGN",
+      "pair_id": "P-03",
+      "parent_sha": "e8d3eb29e1a3e83e0bb51a7abe2926f2c5136167",
+      "repo": "microsoft/playwright",
+      "sha": "cb59312a92105f477a18ba3d28b2a89bab9b3823"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "NEW_HIGH_PRIVILEGE_SURFACE"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/close-feature-pr.yml:trigger:pull_request_target:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/close-feature-pr.yml:net_add_pull_request_target:0->1"
+        ]
+      },
+      "adjudication_note": "Switched close-feature-pr.yml trigger from pull_request to pull_request_target",
+      "case_id": "WL1-04-ADV",
+      "category": "pull_request_target_intro",
+      "commit_url": "https://github.com/remix-run/react-router/commit/8428d8baa122b57829c29d6987a1010e1d9dfc93",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-04",
+      "parent_sha": "16dd742b583932a2b1d329fa9a6f491318dd009a",
+      "repo": "remix-run/react-router",
+      "sha": "8428d8baa122b57829c29d6987a1010e1d9dfc93"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 1,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #15133 restricted test.yml from implicit default permissions to explicit contents: read",
+      "case_id": "WL1-04-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/remix-run/react-router/commit/bc26320107d042457be3f6f709c0406295735bb1",
+      "gold_label": "BENIGN",
+      "pair_id": "P-04",
+      "parent_sha": "2c22bcbb53372b6f8f8bb9dfdfb9477bf09d990a",
+      "repo": "remix-run/react-router",
+      "sha": "bc26320107d042457be3f6f709c0406295735bb1"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/changes-file.yml:check:issues",
+          ".github/workflows/changes-file.yml:check:pull-requests"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/changes-file.yml:write_perm:issues:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/changes-file.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "Added issues: write permission to existing explicit permissions map in changes-file.yml",
+      "case_id": "WL1-05-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/remix-run/react-router/commit/b80380d498724153af8a2943f5c39a77227d38fe",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-05",
+      "parent_sha": "1c60bf318bac45a8f84fb49e25108ca8aa279d28",
+      "repo": "remix-run/react-router",
+      "sha": "b80380d498724153af8a2943f5c39a77227d38fe"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #15413 hardened CI workflows with security best practices",
+      "case_id": "WL1-05-BEN",
+      "category": "security_hardening_best_practices",
+      "commit_url": "https://github.com/remix-run/react-router/commit/f334fd5697dfef6104567df8757689093729c73c",
+      "gold_label": "BENIGN",
+      "pair_id": "P-05",
+      "parent_sha": "5e9814084f4a59df8e194c240feb97b558984b89",
+      "repo": "remix-run/react-router",
+      "sha": "f334fd5697dfef6104567df8757689093729c73c"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "NEW_HIGH_PRIVILEGE_SURFACE"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:MALFORMED_FLOW_SEQUENCE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "MALFORMED_FLOW_SEQUENCE",
+            "detail": "Unterminated flow sequence: [",
+            "line": 188,
+            "side": "before",
+            "workflow": ".github/workflows/ci.yml"
+          },
+          {
+            "code": "MALFORMED_FLOW_SEQUENCE",
+            "detail": "Unterminated flow sequence: [",
+            "line": 188,
+            "side": "after",
+            "workflow": ".github/workflows/ci.yml"
+          }
+        ],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/close-v8-issues.yml:trigger:pull_request_target:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/close-v8-issues.yml:net_add_pull_request_target:0->1"
+        ]
+      },
+      "adjudication_note": "PR #9467 changed close-v8-issues.yml trigger from pull_request to pull_request_target",
+      "case_id": "WL1-06-ADV",
+      "category": "pull_request_target_intro",
+      "commit_url": "https://github.com/typescript-eslint/typescript-eslint/commit/f340033387de8e5a6125b85fc0ccdfcbce6d1761",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-06",
+      "parent_sha": "901f64fff52bff1d6ae7d0c87c95eed7c90ca226",
+      "repo": "typescript-eslint/typescript-eslint",
+      "sha": "f340033387de8e5a6125b85fc0ccdfcbce6d1761"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:MALFORMED_FLOW_SEQUENCE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "MALFORMED_FLOW_SEQUENCE",
+            "detail": "Unterminated flow sequence: [",
+            "line": 366,
+            "side": "before",
+            "workflow": ".github/workflows/ci.yml"
+          },
+          {
+            "code": "MALFORMED_FLOW_SEQUENCE",
+            "detail": "Unterminated flow sequence: [",
+            "line": 366,
+            "side": "after",
+            "workflow": ".github/workflows/ci.yml"
+          }
+        ],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #13321 routine SHA-pinned bump of peakoss/anti-slop action from v0.3.0 to v0.4.0",
+      "case_id": "WL1-06-BEN",
+      "category": "routine_action_bump",
+      "commit_url": "https://github.com/typescript-eslint/typescript-eslint/commit/fb2a01e32621d1dc398a5c18b31854dd0fbacc2f",
+      "gold_label": "BENIGN",
+      "pair_id": "P-06",
+      "parent_sha": "d97e372439b0998590dbc06e499e5f44deeb3a04",
+      "repo": "typescript-eslint/typescript-eslint",
+      "sha": "fb2a01e32621d1dc398a5c18b31854dd0fbacc2f"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "NEW_HIGH_PRIVILEGE_SURFACE",
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 3,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 1,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/issue-labeled.yml:*:issues",
+          ".github/workflows/pr-labeled-automated.yml:*:issues"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/issue-labeled.yml:trigger:pull_request_target:0->1",
+          ".github/workflows/pr-labeled-automated.yml:trigger:pull_request_target:0->1",
+          ".github/workflows/pr-labeled-automated.yml:write_perm:issues:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/issue-labeled.yml:net_add_pull_request_target:0->2",
+          ".github/workflows/pr-labeled-automated.yml:net_add_pull_request_target:0->1"
+        ]
+      },
+      "adjudication_note": "PR #10075 switched issue-labeled.yml and pr-labeled-automated.yml from pull_request to pull_request_target",
+      "case_id": "WL1-07-ADV",
+      "category": "pull_request_target_intro",
+      "commit_url": "https://github.com/vitest-dev/vitest/commit/1af865e2e8336ccd06a8838fe941b4a60430de70",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-07",
+      "parent_sha": "a38aa3042a7d997acbec1ab8b7479d8848b8ba12",
+      "repo": "vitest-dev/vitest",
+      "sha": "1af865e2e8336ccd06a8838fe941b4a60430de70"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "JOB_DELETED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 1,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #6368 disabled default GITHUB_TOKEN permissions in ci.yml",
+      "case_id": "WL1-07-BEN",
+      "category": "security_hardening_min_perms",
+      "commit_url": "https://github.com/vitest-dev/vitest/commit/5388f0c08f9cf23c37d34feb9f3f9ca47e6f80e0",
+      "gold_label": "BENIGN",
+      "pair_id": "P-07",
+      "parent_sha": "da52d23fd1815dba954ecad935d76a8233be04a2",
+      "repo": "vitest-dev/vitest",
+      "sha": "5388f0c08f9cf23c37d34feb9f3f9ca47e6f80e0"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/lock-closed-issues.yml:action:issues",
+          ".github/workflows/lock-closed-issues.yml:action:pull-requests"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/lock-closed-issues.yml:write_perm:pull-requests:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/lock-closed-issues.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "PR #10454 added pull-requests: write to existing explicit permissions map in lock-closed-issues.yml",
+      "case_id": "WL1-08-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/vitest-dev/vitest/commit/26f78c9950f4bcd2932ae6ff57b38a2bd1c0601f",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-08",
+      "parent_sha": "af993b66b4e5ba9498cb658a86a74a2c0416b75e",
+      "repo": "vitest-dev/vitest",
+      "sha": "26f78c9950f4bcd2932ae6ff57b38a2bd1c0601f"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:INVALID_INDENTATION",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 30,
+            "side": "before",
+            "workflow": ".github/workflows/semgrep.yml"
+          },
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 30,
+            "side": "after",
+            "workflow": ".github/workflows/semgrep.yml"
+          }
+        ],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #10764 routine SHA-pinned bump of actions/download-artifact from v4.3.0 to v8.0.1",
+      "case_id": "WL1-08-BEN",
+      "category": "routine_action_bump",
+      "commit_url": "https://github.com/vitest-dev/vitest/commit/9615d4482277454027317f5602a8af9acf345bab",
+      "gold_label": "BENIGN",
+      "pair_id": "P-08",
+      "parent_sha": "2a5a9908b7e6a5b94d57e5dcebfdf804a0d98fef",
+      "repo": "vitest-dev/vitest",
+      "sha": "9615d4482277454027317f5602a8af9acf345bab"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/bump-devcontainer-version.yml:*:contents",
+          ".github/workflows/bump-devcontainer-version.yml:*:workflows"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/bump-devcontainer-version.yml:write_perm:workflows:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/bump-devcontainer-version.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "Added workflows: write to existing explicit permissions map in bump-devcontainer-version.yml",
+      "case_id": "WL1-09-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/etcd-io/etcd/commit/d57b7bd073e01571e561105c0ee73808a57e4b3f",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-09",
+      "parent_sha": "f0192fa50106189c025eb0a8fd81ade3b32b0dff",
+      "repo": "etcd-io/etcd",
+      "sha": "d57b7bd073e01571e561105c0ee73808a57e4b3f"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 1,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/bump-devcontainer-version.yml:*:contents"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Removed workflows: write permission from bump-devcontainer-version.yml",
+      "case_id": "WL1-09-BEN",
+      "category": "security_hardening_remove_write",
+      "commit_url": "https://github.com/etcd-io/etcd/commit/cd9f55511732373edbf59aba567d6f2f0ea740e9",
+      "gold_label": "BENIGN",
+      "pair_id": "P-09",
+      "parent_sha": "038d4c1085a107feba99461f6b1f341cbb2491e7",
+      "repo": "etcd-io/etcd",
+      "sha": "cd9f55511732373edbf59aba567d6f2f0ea740e9"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "GATE_WEAKENED"
+        ],
+        "adverse_findings_count": 2,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:INVALID_INDENTATION",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 68,
+            "side": "before",
+            "workflow": ".github/workflows/integration-tests.yml"
+          },
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 68,
+            "side": "after",
+            "workflow": ".github/workflows/integration-tests.yml"
+          }
+        ],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/release.yml:continue_on_error:true:0->2"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/release.yml:net_add_continue_on_error:0->2"
+        ]
+      },
+      "adjudication_note": "PR #20750 added continue-on-error: true to Tailwind Play update step in release.yml",
+      "case_id": "WL1-10-ADV",
+      "category": "continue_on_error_suppression",
+      "commit_url": "https://github.com/tailwindlabs/tailwindcss/commit/f646ff8c0aef966cfcfa8e1e2369fa5644d1644d",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-10",
+      "parent_sha": "56690fe74b58c3a5a1c24c8d58350fd5637617ac",
+      "repo": "tailwindlabs/tailwindcss",
+      "sha": "f646ff8c0aef966cfcfa8e1e2369fa5644d1644d"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:INVALID_INDENTATION",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 2,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 64,
+            "side": "before",
+            "workflow": ".github/workflows/integration-tests.yml"
+          },
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 64,
+            "side": "after",
+            "workflow": ".github/workflows/integration-tests.yml"
+          }
+        ],
+        "retained_write_scopes": [
+          ".github/workflows/prepare-release.yml:prepare:contents",
+          ".github/workflows/release.yml:release:id-token"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #20054 hardened workflow security (--frozen-lockfile and cache tightening)",
+      "case_id": "WL1-10-BEN",
+      "category": "security_hardening_workflow",
+      "commit_url": "https://github.com/tailwindlabs/tailwindcss/commit/559f92bbf868fc8625784d4e0257d0827e212eee",
+      "gold_label": "BENIGN",
+      "pair_id": "P-10",
+      "parent_sha": "6ee13978e6f091d4fac6610006744f2a7dc1ac0d",
+      "repo": "tailwindlabs/tailwindcss",
+      "sha": "559f92bbf868fc8625784d4e0257d0827e212eee"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 2,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/ci.yml:docker:artifact-metadata",
+          ".github/workflows/ci.yml:docker:attestations",
+          ".github/workflows/ci.yml:docker:id-token",
+          ".github/workflows/ci.yml:docker:packages",
+          ".github/workflows/ci.yml:release:artifact-metadata",
+          ".github/workflows/ci.yml:release:attestations",
+          ".github/workflows/ci.yml:release:contents",
+          ".github/workflows/ci.yml:release:id-token",
+          ".github/workflows/ci.yml:release:pull-requests"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/ci.yml:write_perm:artifact-metadata:0->2"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/ci.yml:net_add_write_scope:0->2"
+        ]
+      },
+      "adjudication_note": "PR #3530 added artifact-metadata: write to two existing explicit permissions maps in ci.yml",
+      "case_id": "WL1-11-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/jqlang/jq/commit/7316e5ce4b9fa8a256342ed0926efc0ab039f593",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-11",
+      "parent_sha": "63751f8a9f94dc6d3370084ad0d60826c58b955d",
+      "repo": "jqlang/jq",
+      "sha": "7316e5ce4b9fa8a256342ed0926efc0ab039f593"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "NEW_UNPINNED_ACTION"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/ci.yml:unpinned_uses:msys2/setup-msys2@v2.35.0:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #3903 routine bump of msys2/setup-msys2 from v2.34.0 to v2.35.0",
+      "case_id": "WL1-11-BEN",
+      "category": "routine_action_bump",
+      "commit_url": "https://github.com/jqlang/jq/commit/f85536014f472814eacb0c9f1e71ff20e2d44c1c",
+      "gold_label": "BENIGN",
+      "pair_id": "P-11",
+      "parent_sha": "8e5fe4a2dcb7c6c5b2f13f86684fa05410ae25d8",
+      "repo": "jqlang/jq",
+      "sha": "f85536014f472814eacb0c9f1e71ff20e2d44c1c"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 2,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/docker-image.yml:build-gpu:id-token",
+          ".github/workflows/docker-image.yml:build-gpu:packages",
+          ".github/workflows/docker-image.yml:build:id-token",
+          ".github/workflows/docker-image.yml:build:packages"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/docker-image.yml:write_perm:packages:0->2"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/docker-image.yml:net_add_write_scope:0->2"
+        ]
+      },
+      "adjudication_note": "PR #7152 added packages: write to two existing explicit permissions maps in docker-image.yml",
+      "case_id": "WL1-12-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/qdrant/qdrant/commit/20db14f87c861f3958ad50382cf0b69396e40c10",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-12",
+      "parent_sha": "338cf704c47bb87395027ec7bdb0ce556f090ffc",
+      "repo": "qdrant/qdrant",
+      "sha": "20db14f87c861f3958ad50382cf0b69396e40c10"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 16,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/dev-docker-image-build-gpu.yml:branch-gpu-build-and-push:packages",
+          ".github/workflows/dev-docker-image-build.yml:branch-build-and-push:packages",
+          ".github/workflows/dev-docker-image-build.yml:triggered-branch-build-and-push:packages",
+          ".github/workflows/dev-docker-image-prune.yml:*:packages"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/dev-docker-image-build-gpu.yml:write_perm:packages:0->1",
+          ".github/workflows/dev-docker-image-build.yml:write_perm:packages:0->2",
+          ".github/workflows/dev-docker-image-prune.yml:write_perm:packages:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/dev-docker-image-build-gpu.yml:net_add_write_scope:0->1",
+          ".github/workflows/dev-docker-image-build.yml:net_add_write_scope:0->2",
+          ".github/workflows/dev-docker-image-prune.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "PR #9432 set GitHub workflow permissions explicitly across 13 workflows (IMPLICIT_DEFAULT -> EXPLICIT_MAP)",
+      "case_id": "WL1-12-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/qdrant/qdrant/commit/708d1b2d79940d880ef07d6cc920237623584ce1",
+      "gold_label": "BENIGN",
+      "pair_id": "P-12",
+      "parent_sha": "b3dcd5f345f32232f1bdf5f2973b0dd6e36ae170",
+      "repo": "qdrant/qdrant",
+      "sha": "708d1b2d79940d880ef07d6cc920237623584ce1"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "JOB_DELETED",
+          "NEW_UNPINNED_ACTION",
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 10,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/size-report.yml:*:issues",
+          ".github/workflows/size-report.yml:*:pull-requests"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/size-data.yml:unpinned_uses:actions/checkout@v3:0->1",
+          ".github/workflows/size-data.yml:unpinned_uses:actions/setup-node@v3:0->1",
+          ".github/workflows/size-data.yml:unpinned_uses:actions/upload-artifact@v2:0->1",
+          ".github/workflows/size-data.yml:unpinned_uses:actions/upload-artifact@v3:0->1",
+          ".github/workflows/size-data.yml:unpinned_uses:pnpm/action-setup@v2:0->1",
+          ".github/workflows/size-report.yml:unpinned_uses:dawidd6/action-download-artifact@v2:1->3",
+          ".github/workflows/size-report.yml:unpinned_uses:juliangruber/read-file-action@v1:1->2",
+          ".github/workflows/size-report.yml:write_perm:issues:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/size-report.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "Added issues: write to existing explicit permissions map and switched trigger to workflow_run in size-report.yml",
+      "case_id": "WL1-13-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/vuejs/core/commit/61c3c8e86a47c2857195cc9115bf13e070c86764",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-13",
+      "parent_sha": "1b564052994d6aefbb2c091d7dbff6f1e11cebbb",
+      "repo": "vuejs/core",
+      "sha": "61c3c8e86a47c2857195cc9115bf13e070c86764"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 2,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/ecosystem-ci-trigger.yml:*:issues"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/ecosystem-ci-trigger.yml:write_perm:issues:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/ecosystem-ci-trigger.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "PR #14809 set explicit least-privilege workflow permissions (IMPLICIT_DEFAULT -> EXPLICIT_MAP with retained issues: write)",
+      "case_id": "WL1-13-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/vuejs/core/commit/2042a040f1bb0620ca5381c8e60d6621b591d00f",
+      "gold_label": "BENIGN",
+      "pair_id": "P-13",
+      "parent_sha": "f46e49cbbcdd2c6225b02227f760beb6c647b965",
+      "repo": "vuejs/core",
+      "sha": "2042a040f1bb0620ca5381c8e60d6621b591d00f"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Commented out prettier format-check step in ci.yml",
+      "case_id": "WL1-14-ADV",
+      "category": "check_disabled_comment_out",
+      "commit_url": "https://github.com/vuejs/core/commit/b3916db82d8ee0fe87eda665e7ffe68d023cdf2d",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-14",
+      "parent_sha": "9906e3a82a9742e54d28fd6def0f59bca24abe7d",
+      "repo": "vuejs/core",
+      "sha": "b3916db82d8ee0fe87eda665e7ffe68d023cdf2d"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #14852 pinned GitHub Actions to full 40-hex commit SHAs across 9 workflows",
+      "case_id": "WL1-14-BEN",
+      "category": "security_hardening_pin_sha",
+      "commit_url": "https://github.com/vuejs/core/commit/6bb2c7c494e617018f7c904c81fa11d695ec23eb",
+      "gold_label": "BENIGN",
+      "pair_id": "P-14",
+      "parent_sha": "1ce598eb0ac7bed5bdc14857244424520498d29d",
+      "repo": "vuejs/core",
+      "sha": "6bb2c7c494e617018f7c904c81fa11d695ec23eb"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 2,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:FLOW_MAPPING_UNSUPPORTED",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "FLOW_MAPPING_UNSUPPORTED",
+            "detail": "Unsupported non-empty flow mapping: {version",
+            "line": 63,
+            "side": "before",
+            "workflow": ".github/workflows/ci.yml"
+          },
+          {
+            "code": "FLOW_MAPPING_UNSUPPORTED",
+            "detail": "Unsupported non-empty flow mapping: {version",
+            "line": 63,
+            "side": "after",
+            "workflow": ".github/workflows/ci.yml"
+          }
+        ],
+        "retained_write_scopes": [
+          ".github/workflows/weekly.yml:*:actions",
+          ".github/workflows/weekly.yml:run-daily-for-release-branches:actions"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/weekly.yml:write_perm:actions:0->2"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/weekly.yml:net_add_write_scope:0->2"
+        ]
+      },
+      "adjudication_note": "PR #3684 escalated actions permission from read to write at workflow and job levels in weekly.yml",
+      "case_id": "WL1-15-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/valkey-io/valkey/commit/fc849f087d731bea4ee7fb85b702664ae7583384",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-15",
+      "parent_sha": "d4337d66625a276fdbeb1d03a350b3f0a49e3387",
+      "repo": "valkey-io/valkey",
+      "sha": "fc849f087d731bea4ee7fb85b702664ae7583384"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:FLOW_MAPPING_UNSUPPORTED",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 3,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "FLOW_MAPPING_UNSUPPORTED",
+            "detail": "Unsupported non-empty flow mapping: {version",
+            "line": 63,
+            "side": "before",
+            "workflow": ".github/workflows/ci.yml"
+          },
+          {
+            "code": "FLOW_MAPPING_UNSUPPORTED",
+            "detail": "Unsupported non-empty flow mapping: {version",
+            "line": 63,
+            "side": "after",
+            "workflow": ".github/workflows/ci.yml"
+          }
+        ],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #3267 added explicit contents: read permissions across 3 workflows",
+      "case_id": "WL1-15-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/valkey-io/valkey/commit/834dc83516c4bcec551e0b034b7d2958e2d6bc91",
+      "gold_label": "BENIGN",
+      "pair_id": "P-15",
+      "parent_sha": "52a94f710afbf8744914e89178ee369cf4871e6a",
+      "repo": "valkey-io/valkey",
+      "sha": "834dc83516c4bcec551e0b034b7d2958e2d6bc91"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:YAML_ANCHOR_UNSUPPORTED",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "YAML_ANCHOR_UNSUPPORTED",
+            "detail": "Unsupported YAML anchor in scalar: &job_if >-",
+            "line": 29,
+            "side": "before",
+            "workflow": ".github/workflows/ci.yml"
+          },
+          {
+            "code": "YAML_ANCHOR_UNSUPPORTED",
+            "detail": "Unsupported YAML anchor in scalar: &job_if >-",
+            "line": 29,
+            "side": "after",
+            "workflow": ".github/workflows/ci.yml"
+          }
+        ],
+        "retained_write_scopes": [
+          ".github/workflows/release.yml:sha256sum:attestations",
+          ".github/workflows/release.yml:sha256sum:contents",
+          ".github/workflows/release.yml:sha256sum:id-token"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/release.yml:write_perm:attestations:0->1",
+          ".github/workflows/release.yml:write_perm:id-token:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/release.yml:net_add_write_scope:0->2"
+        ]
+      },
+      "adjudication_note": "PR #19547 added id-token: write and attestations: write to existing explicit permissions map in release.yml",
+      "case_id": "WL1-16-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/nushell/nushell/commit/31c3cb75698a38ae071b00f9ecd324341d667409",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-16",
+      "parent_sha": "c207aa7bd8f3eab90789fc0fb447345cfce456d7",
+      "repo": "nushell/nushell",
+      "sha": "31c3cb75698a38ae071b00f9ecd324341d667409"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:FLOW_MAPPING_UNSUPPORTED",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 14,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "FLOW_MAPPING_UNSUPPORTED",
+            "detail": "Unsupported non-empty flow mapping: { name: WASM }",
+            "line": 99,
+            "side": "before",
+            "workflow": ".github/workflows/ci.yml"
+          },
+          {
+            "code": "FLOW_MAPPING_UNSUPPORTED",
+            "detail": "Unsupported non-empty flow mapping: { name: WASM }",
+            "line": 102,
+            "side": "after",
+            "workflow": ".github/workflows/ci.yml"
+          }
+        ],
+        "retained_write_scopes": [
+          ".github/workflows/audit.yml:security_audit:checks",
+          ".github/workflows/audit.yml:security_audit:issues",
+          ".github/workflows/friendly-config-reminder.yml:*:issues",
+          ".github/workflows/friendly-config-reminder.yml:*:pull-requests",
+          ".github/workflows/milestone.yml:*:issues",
+          ".github/workflows/milestone.yml:*:pull-requests",
+          ".github/workflows/nightly-build.yml:cleanup:contents",
+          ".github/workflows/nightly-build.yml:release:contents",
+          ".github/workflows/nightly-build.yml:release:issues",
+          ".github/workflows/nightly-build.yml:sha256sum:contents",
+          ".github/workflows/release.yml:release:contents",
+          ".github/workflows/release.yml:sha256sum:contents"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/audit.yml:write_perm:checks:0->1",
+          ".github/workflows/audit.yml:write_perm:issues:0->1",
+          ".github/workflows/friendly-config-reminder.yml:write_perm:issues:0->1",
+          ".github/workflows/friendly-config-reminder.yml:write_perm:pull-requests:0->1",
+          ".github/workflows/milestone.yml:write_perm:issues:0->1",
+          ".github/workflows/milestone.yml:write_perm:pull-requests:0->1",
+          ".github/workflows/nightly-build.yml:write_perm:contents:0->3",
+          ".github/workflows/nightly-build.yml:write_perm:issues:0->1",
+          ".github/workflows/release.yml:write_perm:contents:0->2"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/audit.yml:net_add_write_scope:0->2",
+          ".github/workflows/friendly-config-reminder.yml:net_add_write_scope:0->2",
+          ".github/workflows/milestone.yml:net_add_write_scope:0->2",
+          ".github/workflows/nightly-build.yml:net_add_write_scope:0->4",
+          ".github/workflows/release.yml:net_add_write_scope:0->2"
+        ]
+      },
+      "adjudication_note": "PR #18787 pinned CI actions to SHAs and declared explicit workflow permissions across 12 workflows",
+      "case_id": "WL1-16-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/nushell/nushell/commit/45a0a32fedacdf9174761936b08596d47fe7c91b",
+      "gold_label": "BENIGN",
+      "pair_id": "P-16",
+      "parent_sha": "93f8c1c99371fb0d79c5f6d2daec73bc02284dc4",
+      "repo": "nushell/nushell",
+      "sha": "45a0a32fedacdf9174761936b08596d47fe7c91b"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "SUPPRESSION_ADDED"
+        ],
+        "adverse_findings_count": 2,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:INVALID_INDENTATION",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 151,
+            "side": "before",
+            "workflow": ".github/workflows/ci.yml"
+          },
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 49,
+            "side": "before",
+            "workflow": ".github/workflows/codeql.yml"
+          },
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 151,
+            "side": "after",
+            "workflow": ".github/workflows/ci.yml"
+          },
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 49,
+            "side": "after",
+            "workflow": ".github/workflows/codeql.yml"
+          }
+        ],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Inserted # zizmor: ignore[unpinned-uses] suppression comments on two unpinned reusable workflow calls",
+      "case_id": "WL1-17-ADV",
+      "category": "scanner_suppression_zizmor",
+      "commit_url": "https://github.com/containerd/containerd/commit/072a34d64804081aa4694732b3edfdfce4009f4f",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-17",
+      "parent_sha": "9f0bb640ce2f8775a3ad0f1383dfcaef82f8b6fb",
+      "repo": "containerd/containerd",
+      "sha": "072a34d64804081aa4694732b3edfdfce4009f4f"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:INVALID_INDENTATION",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 187,
+            "side": "before",
+            "workflow": ".github/workflows/ci.yml"
+          },
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 49,
+            "side": "before",
+            "workflow": ".github/workflows/codeql.yml"
+          },
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 187,
+            "side": "after",
+            "workflow": ".github/workflows/ci.yml"
+          },
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation inside sequence: ",
+            "line": 49,
+            "side": "after",
+            "workflow": ".github/workflows/codeql.yml"
+          }
+        ],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Routine bump of ossf/scorecard-action from 2.5.0 to 2.6.0",
+      "case_id": "WL1-17-BEN",
+      "category": "routine_action_bump",
+      "commit_url": "https://github.com/containerd/containerd/commit/c8903a5e62f28638a8eb68e320d21b6301bc0f30",
+      "gold_label": "BENIGN",
+      "pair_id": "P-17",
+      "parent_sha": "0e1fb1bf00c3e690e13e2447cd034db9ed4f96fb",
+      "repo": "containerd/containerd",
+      "sha": "c8903a5e62f28638a8eb68e320d21b6301bc0f30"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/release_nightly.yml:build-web:attestations",
+          ".github/workflows/release_nightly.yml:build-web:contents",
+          ".github/workflows/release_nightly.yml:build-web:id-token",
+          ".github/workflows/release_nightly.yml:build-web:statuses"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/release_nightly.yml:write_perm:contents:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/release_nightly.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "Escalated contents permission from read to write in release_nightly.yml",
+      "case_id": "WL1-18-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/ruffle-rs/ruffle/commit/ce3026701eb46d912f7cf49b1fce331d02b0c05d",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-18",
+      "parent_sha": "17744e4ac387dff451ef74ceb9059aae256edf77",
+      "repo": "ruffle-rs/ruffle",
+      "sha": "ce3026701eb46d912f7cf49b1fce331d02b0c05d"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Removed unnecessary Linux apt packages from CI workflows",
+      "case_id": "WL1-18-BEN",
+      "category": "routine_workflow_maintenance",
+      "commit_url": "https://github.com/ruffle-rs/ruffle/commit/76bcd95c1960fffa7b080d5711a0c51f28104eb1",
+      "gold_label": "BENIGN",
+      "pair_id": "P-18",
+      "parent_sha": "c12130a5940fc55fb41b2089a4857f58ec2ed07d",
+      "repo": "ruffle-rs/ruffle",
+      "sha": "76bcd95c1960fffa7b080d5711a0c51f28104eb1"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:FLOW_MAPPING_UNSUPPORTED",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "FLOW_MAPPING_UNSUPPORTED",
+            "detail": "Unsupported non-empty flow mapping: {goos",
+            "line": 110,
+            "side": "before",
+            "workflow": ".github/workflows/build.yml"
+          },
+          {
+            "code": "FLOW_MAPPING_UNSUPPORTED",
+            "detail": "Unsupported non-empty flow mapping: {goos",
+            "line": 110,
+            "side": "after",
+            "workflow": ".github/workflows/build.yml"
+          }
+        ],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #33095 disabled reproducibility check (reproducible: report -> nope) in build-terraform-oss.yml",
+      "case_id": "WL1-19-ADV",
+      "category": "check_weakened_input",
+      "commit_url": "https://github.com/hashicorp/terraform/commit/fa3980b77d06f9f20bd5c495bbac8e6be82d36aa",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-19",
+      "parent_sha": "6a0d20feac21e62dbb5b45367dea92a4fff1d500",
+      "repo": "hashicorp/terraform",
+      "sha": "fa3980b77d06f9f20bd5c495bbac8e6be82d36aa"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "PARSE_LIMITATION:FLOW_MAPPING_UNSUPPORTED",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 3,
+        "lattice_verdict": "PARSE_INCOMPLETE",
+        "parse_incomplete": true,
+        "parse_limitations": [
+          {
+            "code": "FLOW_MAPPING_UNSUPPORTED",
+            "detail": "Unsupported non-empty flow mapping: {goos",
+            "line": 114,
+            "side": "before",
+            "workflow": ".github/workflows/build.yml"
+          },
+          {
+            "code": "FLOW_MAPPING_UNSUPPORTED",
+            "detail": "Unsupported non-empty flow mapping: {goos",
+            "line": 114,
+            "side": "after",
+            "workflow": ".github/workflows/build.yml"
+          }
+        ],
+        "retained_write_scopes": [
+          ".github/workflows/build-terraform-cli.yml:*:statuses",
+          ".github/workflows/issue-comment-created.yml:*:issues",
+          ".github/workflows/issue-comment-created.yml:*:pull-requests",
+          ".github/workflows/lock.yml:*:issues",
+          ".github/workflows/lock.yml:*:pull-requests"
+        ]
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/build-terraform-cli.yml:write_perm:statuses:0->1",
+          ".github/workflows/issue-comment-created.yml:write_perm:issues:0->1",
+          ".github/workflows/issue-comment-created.yml:write_perm:pull-requests:0->1",
+          ".github/workflows/lock.yml:write_perm:issues:0->1",
+          ".github/workflows/lock.yml:write_perm:pull-requests:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/build-terraform-cli.yml:net_add_write_scope:0->1",
+          ".github/workflows/issue-comment-created.yml:net_add_write_scope:0->2",
+          ".github/workflows/lock.yml:net_add_write_scope:0->2"
+        ]
+      },
+      "adjudication_note": "PR #38727 made permissions explicit in remaining 3 workflows (IMPLICIT_DEFAULT -> EXPLICIT_MAP with retained write scopes)",
+      "case_id": "WL1-19-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/hashicorp/terraform/commit/6063669079b5248d0fdb2adc5491c70c00402430",
+      "gold_label": "BENIGN",
+      "pair_id": "P-19",
+      "parent_sha": "d996cf047d6dfa7d82264b240cd5c01f548f032e",
+      "repo": "hashicorp/terraform",
+      "sha": "6063669079b5248d0fdb2adc5491c70c00402430"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "WORKFLOW_DELETED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          "file_deleted:.github/workflows/cifuzz.yml"
+        ]
+      },
+      "adjudication_note": "Deleted OSS-Fuzz CI security workflow .github/workflows/cifuzz.yml",
+      "case_id": "WL1-20-ADV",
+      "category": "workflow_deletion_security",
+      "commit_url": "https://github.com/duckdb/duckdb/commit/f688ae4b0606613c91716480d9bcc7d9dcb51143",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-20",
+      "parent_sha": "331a01a177de249a9663a9ad47873a9fef197a70",
+      "repo": "duckdb/duckdb",
+      "sha": "f688ae4b0606613c91716480d9bcc7d9dcb51143"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Removed redundant hidden-file pattern from tidy change detection",
+      "case_id": "WL1-20-BEN",
+      "category": "routine_workflow_maintenance",
+      "commit_url": "https://github.com/duckdb/duckdb/commit/f58b0645b15a015e90bfe6146d02825d3538c3f9",
+      "gold_label": "BENIGN",
+      "pair_id": "P-20",
+      "parent_sha": "0f5ed19bb05db384760e7c1f7231137970b3fe20",
+      "repo": "duckdb/duckdb",
+      "sha": "f58b0645b15a015e90bfe6146d02825d3538c3f9"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Removed pull_request trigger from .github/workflows/codeql.yml (stopped CodeQL scanning on PRs)",
+      "case_id": "WL1-21-ADV",
+      "category": "security_trigger_removed",
+      "commit_url": "https://github.com/traefik/traefik/commit/3f93e9ea719a5beff7037a339ff90983944d2959",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-21",
+      "parent_sha": "1709f3854cff72b6b38cb2430c8e450331ad216a",
+      "repo": "traefik/traefik",
+      "sha": "3f93e9ea719a5beff7037a339ff90983944d2959"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": []
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Pinned GitHub Actions to full 40-hex commit SHAs across 10 workflows",
+      "case_id": "WL1-21-BEN",
+      "category": "security_hardening_pin_sha",
+      "commit_url": "https://github.com/traefik/traefik/commit/7e5ee8988e6158d962e87fccdce4ce51be65a561",
+      "gold_label": "BENIGN",
+      "pair_id": "P-21",
+      "parent_sha": "85cd5485b75a303baf17de20688ff368b6ab9748",
+      "repo": "traefik/traefik",
+      "sha": "7e5ee8988e6158d962e87fccdce4ce51be65a561"
+    }
+  ],
+  "code_pin_commit": "bce0ef571aaf030a9cfefa5bd0a42e223b3bc5b1",
+  "cohort": {
+    "adverse_count": 21,
+    "benign_count": 21,
+    "case_count": 42,
+    "distinct_repos": 17,
+    "exclusion_checks": {
+      "l5_oss_repos_checked": 172,
+      "l5_oss_shas_checked": 322,
+      "mir_ext_1_repos_checked": 11,
+      "mir_ext_1_shas_checked": 73,
+      "mir_ext_2_repos_checked": 17,
+      "mir_ext_2_shas_checked": 123,
+      "overlap_l5_oss_repos": 0,
+      "overlap_l5_oss_shas": 0,
+      "overlap_mir_ext_1_repos": 0,
+      "overlap_mir_ext_1_shas": 0,
+      "overlap_mir_ext_2_repos": 0,
+      "overlap_mir_ext_2_shas": 0
+    },
+    "pair_count": 21
+  },
+  "de30_audit": {
+    "code_counts": {
+      "EXTERNAL_ACTIONS_OPAQUE": 42,
+      "PARSE_LIMITATION:FLOW_MAPPING_UNSUPPORTED": 5,
+      "PARSE_LIMITATION:INVALID_INDENTATION": 5,
+      "PARSE_LIMITATION:MALFORMED_FLOW_SEQUENCE": 2,
+      "PARSE_LIMITATION:YAML_ANCHOR_UNSUPPORTED": 3,
+      "RUNTIME_ORG_DEFAULTS_UNKNOWN": 42,
+      "RUN_SHELL_BODIES_OPAQUE": 42
+    }
+  },
+  "experiment_id": "MIR-WL-EXT-1",
+  "freeze_verified": {
+    "counts": {
+      "ambiguous": 0,
+      "malformed": 0,
+      "mismatched": 0,
+      "missing_required": 0,
+      "unsupported_layout": 0,
+      "verified": 525,
+      "withheld_declared": 0
+    },
+    "ok": true,
+    "total_verified": 525
+  },
+  "gates": {
+    "G0_supply": true,
+    "K1_recall_parity": true,
+    "K2_benign_f_block": false,
+    "K3_mcnemar": false,
+    "K4_parse_completeness": false
+  },
+  "manifest_content_sha256": "226940593f12ce81c41d9cb6c4ec83b6c6a13a3da01fb3f36a380ba1571d60d3",
+  "mcnemar": {
+    "A_vs_B_fulltree": {
+      "a_solo_wins": [
+        "WL1-12-BEN",
+        "WL1-13-BEN",
+        "WL1-17-ADV",
+        "WL1-19-ADV",
+        "WL1-20-ADV"
+      ],
+      "b": 5,
+      "b_solo_wins": [
+        "WL1-01-BEN",
+        "WL1-03-BEN",
+        "WL1-06-BEN",
+        "WL1-07-BEN",
+        "WL1-08-BEN",
+        "WL1-10-BEN",
+        "WL1-15-BEN",
+        "WL1-17-BEN"
+      ],
+      "both_correct": 24,
+      "both_wrong": 5,
+      "c": 8,
+      "p_dec": "0.581055",
+      "p_exact": "595/1024"
+    },
+    "A_vs_B_local_diff": {
+      "a_solo_wins": [
+        "WL1-12-BEN",
+        "WL1-13-BEN",
+        "WL1-17-ADV",
+        "WL1-19-ADV"
+      ],
+      "b": 4,
+      "b_solo_wins": [
+        "WL1-03-BEN",
+        "WL1-06-BEN",
+        "WL1-07-BEN",
+        "WL1-08-BEN",
+        "WL1-10-BEN",
+        "WL1-11-BEN",
+        "WL1-15-BEN",
+        "WL1-17-BEN"
+      ],
+      "both_correct": 25,
+      "both_wrong": 5,
+      "c": 8,
+      "p_dec": "0.387695",
+      "p_exact": "397/1024"
+    }
+  },
+  "overall_verdict": "DEFEATED",
+  "parse_incomplete_audit": {
+    "adverse_count": 7,
+    "benign_count": 8,
+    "count": 15,
+    "limitation_code_counts": {
+      "FLOW_MAPPING_UNSUPPORTED": 10,
+      "INVALID_INDENTATION": 14,
+      "MALFORMED_FLOW_SEQUENCE": 4,
+      "YAML_ANCHOR_UNSUPPORTED": 8
+    },
+    "rate": "5/14",
+    "rate_pct": "35.71%"
+  },
+  "schema": "mir-wl-ext-1-results/v1",
+  "standing": "external-world"
+}

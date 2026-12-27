@@ -87,6 +87,7 @@ CONST_SHOWN_NAT_SUCC = 6   # shown: Pi Nat Nat := lam Nat (Nat.succ (var 0)), wa
 DIFF_FUZZ_DOCUMENTED_DIVERGENCES: dict[str, dict[str, object]] = {
     "DIV-GEN2-LEVEL-SPLIT-12-VS-32": {
         "expected_lean": False,
+        "expected_nbe": False,
         "root_cause": (
             "XingDescCheck.maxSplitParams = 12 fails closed above 12 distinct imax-RHS "
             "universe parameters (returning false, which does not prove semantic inequality), "
@@ -95,10 +96,12 @@ DIFF_FUZZ_DOCUMENTED_DIVERGENCES: dict[str, dict[str, object]] = {
     },
     "DIV-GEN2-ETA-TYPED-VS-UNTYPED-NBE": {
         "expected_lean": False,
+        "expected_nbe": True,
         "root_cause": (
             "XingDescCheck.dConvFuel performs type-directed Pi-eta at the expected domain "
-            "and rejects mismatched lambda domains, whereas untyped NbE conversion ignores "
-            "the domain annotation (sound only after full type checking)."
+            "and rejects mismatched lambda domains. XingNbeCheck.nbeConvFuel checks domain "
+            "conversion on symmetric Lam/Lam η (mirroring nbe.rs) but ignores the lambda domain "
+            "annotation on Lam/Neu and Neu/Lam η (sound only after full type checking)."
         ),
     },
 }
@@ -1176,6 +1179,22 @@ def generate_vectors(seed: int = DEFAULT_SEED, count: int = DEFAULT_COUNT, fuel:
 def _build_lean_runner(with_nbe: bool) -> str:
     nbe_import = f"import {NBE_MODULE_NAME}\n" if with_nbe else ""
     nbe_open = f"open {NBE_MODULE_NAME}\n" if with_nbe else ""
+    nbe_helper_block = (
+        """
+private def buildNCtx (fuel : Nat) : List DCtxEntry → NCtx → Option NCtx
+  | [], cx => some cx
+  | .bind ty :: rest, cx =>
+    match nbeEvalFuel fuel cx.env ty with
+    | some tv => buildNCtx fuel rest (cx.bind tv)
+    | none => none
+  | .defn ty val :: rest, cx =>
+    match nbeEvalFuel fuel cx.env ty, nbeEvalFuel fuel cx.env val with
+    | some tv, some vv => buildNCtx fuel rest (cx.define tv vv)
+    | _, _ => none
+"""
+        if with_nbe
+        else ""
+    )
     nbe_eval_block = (
         """
   let (nbeAccepted, nbeReason) ←
@@ -1185,18 +1204,30 @@ def _build_lean_runner(with_nbe: bool) -> str:
     | "check" => do
       let term ← parseDTm (← payload.getObjVal? "term")
       let expTy ← parseDTm (← payload.getObjVal? "expected_ty")
-      if nbeCheckFuel wenCoreDescEnv fuzzSig w ctx fuel term expTy then
-        pure (true, "nbeCheckFuel_accepted")
-      else
-        pure (false, "nbeCheckFuel_rejected")
+      match buildNCtx fuel ctx.reverse NCtx.empty with
+      | none => pure (false, "buildNCtx_failed")
+      | some ncx =>
+        match nbeSortOfFuel wenCoreDescEnv fuzzSig w fuel ncx expTy, nbeEvalFuel fuel ncx.env expTy with
+        | some _, some expTyV =>
+          if nbeCheckFuel wenCoreDescEnv fuzzSig w fuel ncx term expTyV then
+            pure (true, "nbeCheckFuel_accepted")
+          else
+            pure (false, "nbeCheckFuel_rejected")
+        | none, _ => pure (false, "nbeSortOfFuel_expected_ty_rejected")
+        | _, none => pure (false, "nbeEvalFuel_expected_ty_failed")
     | "conv" => do
       let lhs ← parseDTm (← payload.getObjVal? "lhs")
       let rhs ← parseDTm (← payload.getObjVal? "rhs")
-      let convTy ← parseDTm (← payload.getObjVal? "conv_ty")
-      if nbeConvFuel wenCoreDescEnv fuzzSig w ctx fuel lhs rhs convTy then
-        pure (true, "nbeConvFuel_accepted")
-      else
-        pure (false, "nbeConvFuel_rejected")
+      match buildNCtx fuel ctx.reverse NCtx.empty with
+      | none => pure (false, "buildNCtx_failed")
+      | some ncx =>
+        match nbeEvalFuel fuel ncx.env lhs, nbeEvalFuel fuel ncx.env rhs with
+        | some lv, some rv =>
+          if nbeConvFuel wenCoreDescEnv fuzzSig w fuel ncx.depth lv rv then
+            pure (true, "nbeConvFuel_accepted")
+          else
+            pure (false, "nbeConvFuel_rejected")
+        | _, _ => pure (false, "nbeEvalFuel_failed")
     | other => throw s!"unknown vector kind for nbe: {other}"
   pure <| Json.mkObj [
     ("id", Json.str id),
@@ -1226,6 +1257,7 @@ open Dao.Core.WenSemantics.XingUnifiedMeta (XingLevel WallMask)
 open Dao.Core.WenSemantics.XingDesc
 open Dao.Core.WenSemantics.XingDescCheck
 {nbe_open}
+{nbe_helper_block}
 private def parseNat (j : Json) (field : String) : Except String Nat := do
   let v ← j.getObjVal? field
   v.getNat?
@@ -1535,23 +1567,25 @@ def evaluate_results(
         }
 
         mismatch_reasons: list[str] = []
-        if with_nbe:
-            nbe_ok = bool(verdict["nbe_accepted"])
-            nbe_reason = str(verdict.get("nbe_reason", ""))
-            entry["nbe_accepted"] = nbe_ok
-            entry["nbe_reason"] = nbe_reason
-            if nbe_ok != lean_ok:
-                mismatch_reasons.append(f"XingNbeCheck ({nbe_ok}) != XingDescCheck ({lean_ok})")
-
         if div_id is not None:
             pin = DIFF_FUZZ_DOCUMENTED_DIVERGENCES.get(str(div_id))
+            if with_nbe:
+                nbe_ok = bool(verdict["nbe_accepted"])
+                nbe_reason = str(verdict.get("nbe_reason", ""))
+                entry["nbe_accepted"] = nbe_ok
+                entry["nbe_reason"] = nbe_reason
             if pin is None:
                 mismatch_reasons.append(f"unknown documented_divergence_id: {div_id}")
-            elif lean_ok != pin["expected_lean"] or expected_lean != pin["expected_lean"]:
-                mismatch_reasons.append(
-                    f"documented divergence {div_id} drifted: expected_lean={pin['expected_lean']}, got {lean_ok}"
-                )
-            elif not mismatch_reasons:
+            else:
+                if lean_ok != pin["expected_lean"] or expected_lean != pin["expected_lean"]:
+                    mismatch_reasons.append(
+                        f"documented divergence {div_id} drifted: expected_lean={pin['expected_lean']}, got {lean_ok}"
+                    )
+                if with_nbe and bool(verdict["nbe_accepted"]) != pin["expected_nbe"]:
+                    mismatch_reasons.append(
+                        f"documented divergence {div_id} drifted: expected_nbe={pin['expected_nbe']}, got {bool(verdict['nbe_accepted'])}"
+                    )
+            if not mismatch_reasons and pin is not None:
                 entry["classification"] = "DOCUMENTED_DIVERGENCE"
                 entry["divergence_id"] = str(div_id)
                 entry["root_cause"] = str(pin["root_cause"])
@@ -1559,6 +1593,13 @@ def evaluate_results(
                 results.append(entry)
                 continue
         else:
+            if with_nbe:
+                nbe_ok = bool(verdict["nbe_accepted"])
+                nbe_reason = str(verdict.get("nbe_reason", ""))
+                entry["nbe_accepted"] = nbe_ok
+                entry["nbe_reason"] = nbe_reason
+                if nbe_ok != lean_ok:
+                    mismatch_reasons.append(f"XingNbeCheck ({nbe_ok}) != XingDescCheck ({lean_ok})")
             if lean_ok != expected_lean:
                 mismatch_reasons.append(f"expected_lean={expected_lean}, got {lean_ok} ({lean_reason})")
 

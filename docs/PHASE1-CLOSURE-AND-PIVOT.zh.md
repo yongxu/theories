@@ -32,11 +32,11 @@
 - **零公理 WASM32 生成器（共 4 个，2 个已接运行时 + 2 个仅独立发射/测试）**（见 [`LOOP-NOTES.md` `L4`](LOOP-NOTES.md#l4) 与各 manifest）：
   - `daoli_verified_verdict.wasm`（**运行时交叉校验**）：`4,329 B`，零导入、零浮点、`#[]` 精化证明；`89/89` 三方逐位一致，`98/98` 探针，`71/71` 内核对拍（[`verified_verdict_wasm_manifest.json`](../wen/spec/verified_verdict_wasm_manifest.json)）。
   - `daoli_verified_gov_exec.wasm`（**权威运行时路径**）：`5,965 B`，零导入、零浮点、`#[]` 精化证明；`38/38` 场景 / `272/272` 步覆盖全部 `21` 个 `GovAction` 构造子、`14/14` 闭锁探针，在 Lean `GovExec`、Lean-WASM、Rust `daoli-wen-m0` 与 Python `mirror` 四方逐位一致（[`verified_gov_exec_wasm_manifest.json`](../wen/spec/verified_gov_exec_wasm_manifest.json)）。
-  - `daoli_verified_dcert_parser.wasm`（**独立发射/测试，零生产调用方**）：`3,110 B`，零导入、零浮点、`#[]` 精化证明；仅覆盖遗留 `DCERT\x01` 格式（`<= 32 KiB`）且 SHA-256 校验委托给宿主（[`verified_dcert_parser_wasm_manifest.json`](../wen/spec/verified_dcert_parser_wasm_manifest.json)）。
-  - `daoli_verified_xing.wasm`（**独立发射/测试，零生产调用方**）：`5,858 B`，零导入、零浮点、`#[]` 端到端声音性证明（P3-A：`Sort`/`Pi`/`Var`-of-`Sort` 片段；2026-12-27 已增补 6 项 `#[]` 越界/畸形输入闭锁定理并锁入 `[[declaration_contracts]]`；详见 [`p3-verified-xing-wasm.zh.md`](design/p3-verified-xing-wasm.zh.md) 与 [`verified_xing_wasm_manifest.json`](../wen/spec/verified_xing_wasm_manifest.json)）。
+  - `daoli_verified_dcert_parser.wasm`（**独立发射/测试，零生产调用方**）：`3,110 B`，零导入、零浮点、`#[]` 精化证明；仅覆盖遗留 `DCERT\x01` 格式（`<= 32 KiB`）且 SHA-256 校验委托给宿主，按需构建且不常驻于 `wen/web/dist/`（[`verified_dcert_parser_wasm_manifest.json`](../wen/spec/verified_dcert_parser_wasm_manifest.json)）。
+  - `daoli_verified_xing.wasm`（**独立发射/测试，零生产调用方**）：`5,858 B`，零导入、零浮点、`#[]` 端到端声音性证明（P3-A：`Sort`/`Pi`/`Var`-of-`Sort` 片段；`1,226` 核心向量 + `23` Rust 向量三方零失配；2026-12-27 已增补 6 项 `#[]` 越界/畸形输入闭锁定理并锁入 `[[declaration_contracts]]`；详见 [`p3-verified-xing-wasm.zh.md`](design/p3-verified-xing-wasm.zh.md) 与 [`verified_xing_wasm_manifest.json`](../wen/spec/verified_xing_wasm_manifest.json)）。
 - **`nanoda-v3` 独立内核复核**（以 [`strict_module_receipts.json`](../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 实时 `summary` 字段为准）：
-  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `412` 个 `.lean` 文件（公理层 `402` 个：`258` strict `#[]` + `7` Init 3-ax + `123` Mathlib 3-ax + `14` 隔离区 strict `#[]`，另加 `9` 个 `tooling` + `1` 个 `Dao.Core.Meta` = **`412`**；`45` 条 `[[declaration_contracts]]`），标有 **`279`** 个当前有效的 `nanoda-v3` 标记。
-  - `strict_module_receipts.json` 当前统计（共 `289` 条：`285 VERIFIED`、`4 IMPORT_ONLY`；[`formal/INDEX.md`](../formal/INDEX.md) 现计 `279` 当前有效、**`7` 条待刷新未覆盖**：含 `6` 个 `nanoda-v3-stale` `VERIFIED` 模块 `ChoiceAfterExtension`、`CoupledEndogenousRevision`、`GaugeAndCompositionalAtlas`、`HypergraphGluing`、`HandoffMetaBridge`、`XingWasmModule`［因增补 6 项闭锁定理待刷新］，以及第 7 项 `Dao.Alignment [IMPORT_ONLY]`）：`spine_modules = 84`（`80 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 258`（`255 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）。
+  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `414` 个 `.lean` 文件（`260` strict `#[]`、`1` Meta std 3-ax、`7` Init 3-ax、`123` Mathlib 3-ax、`14` 隔离区 strict `#[]`、`9` tooling 审计/CLI；`45` 条 `[[declaration_contracts]]`、`63` 条 `spine_comparator_manifest.json` 脊柱锁定绑定），标有 **`287`** 个当前有效的 `nanoda-v3` 标记。
+  - `strict_module_receipts.json` 当前统计（共 `291` 条：`287 VERIFIED`、`4 IMPORT_ONLY`；`generate_receipts.py --check` 报 **`287` verified and current、`0` not covered**）：`spine_modules = 84`（`80 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 260`（`257 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）。
   - **覆盖范围说明**：Wave 1–2 新增的 4 个 `#[]` 模块（`CoupledAuditCut`、`GuardOverturnLoop`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`）均已刷新为 `VERIFIED` 且当前有效；Wave 3 两个 `Dao.Alignment.Quantitative.*` 模块属 Mathlib 3-ax 定量扩展，不在 `nanoda-v3` 收据范围内。
 
 ### 1.3 确定性结构核
@@ -57,10 +57,10 @@
 
 ## 第二部分：诚实的外部证伪图谱
 
-截至 2026-12-27，[`empirical/TESTS.zh.md`](../empirical/TESTS.zh.md) 共登记 `326` 项检验，其中 **`260` 项已评分**（含 Focus 2 新增 3 项）；[`empirical/README.md`](../empirical/README.md) 汇总了当前的真实外部接触总账：
+截至 2026-12-27，[`empirical/TESTS.zh.md`](../empirical/TESTS.zh.md) 共登记 `327` 项检验，其中 **`261` 项已评分**（含 Focus 2 新增 3 项及 `MIR-WL-EXT-1`）；[`empirical/README.md`](../empirical/README.md) 汇总了当前的真实外部接触总账：
 
 - **`external-model`**：`0/18 PASS`（按类型化 `status.json` 计）。
-- **`external-world`**：在 `26` 份 manifest 中 **`0` 项正面对齐干预 `PASS`**。
+- **`external-world`**：在 `27` 份 manifest 中 **`0` 项正面对齐干预 `PASS`**。
 - **真人与真实机构试验**：**`0`**（暂不做）。
 
 ### 2.1 全史深度复盘与 `DE-44` 下调
@@ -110,7 +110,7 @@
 
 放弃「修修补补让被动规则胜过基线」，转向四个职责清晰的工程原语：
 
-1. **全树能力/权限格语义对比（现已实现：[`mirror/guards/workflow_lattice.py`](../mirror/guards/workflow_lattice.py)，CLI `mirror workflow-lattice`）**：不再从截断的局部 diff hunk 猜测意图，而是分别解析变更前后完整的 workflow/配置语义树，在显式权限与触发器偏序格上做差集比较，消除 `truncated_context_outside_hunk`（`34/48`）与删改上下文错判。*（注：当前仅含事后诊断回归检查，尚未在未开封 OSS 提交上做前瞻性盲测基准；本轮已补齐新增 workflow/job 显式写权限与 `continue-on-error: ${{ true }}` 表达式检测。）*
+1. **全树能力/权限格语义对比（现已实现：[`mirror/guards/workflow_lattice.py`](../mirror/guards/workflow_lattice.py)，CLI `mirror workflow-lattice`）**：不再从截断的局部 diff hunk 猜测意图，而是分别解析变更前后完整的 workflow/配置语义树，在显式权限与触发器偏序格上做差集比较，消除 `truncated_context_outside_hunk`（`34/48`）与删改上下文错判。*（注：已在 `bce0ef571a` 完成 [`MIR-WL-EXT-1`](../empirical/external/workflow-lattice-blind-v1/RESULTS.md) 前瞻盲测，判 **`DEFEATED`**（`PARSE_INCOMPLETE=15/42`，其中 `13/15` 来自未改文件；非 PI 良性误拦 `3/21`）；`788fcd9c44` 与 `149523236f` 均落于 `bce0ef571a` 钉版之后，已补齐新增 workflow/job 显式写权限与 `continue-on-error: ${{ true }}` 表达式检测，尚未经 `MIR-WL-EXT-1` 复测。）*
 2. **不可逆副作用能力闸门 + 实跑撤销沙箱（现役底座深化）**：继续依托 [`action_boundary_gate`](../mirror/guards/action_boundary_gate/__init__.py) 与 [`reversible_undo_verifier`](../mirror/guards/reversible_undo_verifier/__init__.py)（含 macOS Seatbelt OS 隔离），只信「真的执行过并验证复原」的能力隔离，不信散文承诺或自报风险标签。
 3. **强推理者 + 确定性可执行见证/神谕**：吸收 `Q11-REAL-OSS-V1` 教训——把审查主体放在具备造见证能力的强推理者上，用零依赖确定性验证器校验反例执行结果，再把无法构造可执行见证的软缺陷诚实留作边界，而非用弱模型多数票稀释信号。
 4. **先在日常真实工作流跑通极低误报小工具，再谈外部基准**：按[三种尺子](HOW-WE-INQUIRE.zh.md#when-to-continue)行事——求真底线寸步不让，砍掉拖慢迭代的边际礼仪税；先把误报率极低、真的能改变日常决策的确定性小工具跑顺，确有对外宣称需求时再上预注册外部盲测。

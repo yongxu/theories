@@ -11,7 +11,7 @@
 ## Summary
 
 - Total `.lean` files under `formal/Dao/`: `414`
-- Axiom tiers: `260` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`
+- Axiom tiers: `260` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `9` tooling (audit/CLI)
 - Lifecycle tiers: `84` `spine`, `307` `extension`, `14` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `7` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `287` `nanoda-v3`, `20` `bridge-pinned`
