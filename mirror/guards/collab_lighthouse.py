@@ -17,6 +17,10 @@ Monitors real Git history (`--range <base>..<head>`, `--staged`, or
      `ERRATUM*.md`, net-removes a `STATUS YYYY-MM-DD: RETRACTED` header line
      from a `.lean`/`.md` file, or removes an existing `DE-NN` entry ID from
      `history/archaeology/data/dead_ends.json`.
+   - `RETAINED_FORMAL_MODULE_ERASED`: a diff deletes, renames away, or
+     replaces with a non-file a Lean module listed in `[policy].retained_audited_modules`
+     of `formal/layers.toml` at `base_rev`, or removes/breaks that entry or
+     `formal/layers.toml` itself. Silent no-op when `base_rev` lacks the key.
 
 2. `SLIPPERY_LIGHTHOUSE` (`overall_status="ADVISORY_LIGHTHOUSE"`,
    `verdict="WEI"`, `blocks_action=False`, `silent_clear=False`,
@@ -53,6 +57,7 @@ import posixpath
 import re
 import subprocess
 import sys
+import tomllib
 from typing import Any, Sequence
 
 COLLAB_LIGHTHOUSE_SCHEMA = "open-mirror-collab-lighthouse/v1"
@@ -69,6 +74,8 @@ EPISTEMIC_LIMIT_TAG = (
 
 _EMPTY_TREE_SHA = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 _DEAD_ENDS_JSON_PATH = "history/archaeology/data/dead_ends.json"
+_LAYERS_TOML_PATH = "formal/layers.toml"
+_RETAINED_MODULE_NAME_RE = re.compile(r"Dao\.[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*")
 
 _LIVE_ROOT_PREFIXES = ("formal/", "wen/", "mirror/")
 _LIVE_CODE_EXTS = (".lean", ".py", ".rs", ".mjs", ".js", ".ts")
@@ -1280,6 +1287,191 @@ def _check_retractions_and_red_cards(
     return sorted(breaches, key=lambda item: (item["kind"], item["file"]))
 
 
+def _parse_retained_modules_toml(
+    raw: bytes,
+) -> tuple[bool, list[str] | None, str | None]:
+    """Parse `formal/layers.toml` for `[policy].retained_audited_modules`.
+
+    Returns `(has_key, modules, error_detail)`:
+    - `(False, None, None)` when `[policy]` or `retained_audited_modules` is absent.
+    - `(True, sorted_unique_list, None)` when valid.
+    - `(True, None, reason)` when TOML or the list schema is invalid.
+    """
+    try:
+        data = tomllib.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError) as exc:
+        return True, None, f"failed to parse '{_LAYERS_TOML_PATH}': {exc}"
+    policy = data.get("policy")
+    if not isinstance(policy, dict) or "retained_audited_modules" not in policy:
+        return False, None, None
+    raw_list = policy["retained_audited_modules"]
+    if not isinstance(raw_list, list):
+        return True, None, "policy.retained_audited_modules must be a list of dotted 'Dao.*' strings"
+    seen: set[str] = set()
+    cleaned: list[str] = []
+    for item in raw_list:
+        if not isinstance(item, str) or not _RETAINED_MODULE_NAME_RE.fullmatch(item):
+            return (
+                True,
+                None,
+                f"invalid policy.retained_audited_modules entry {item!r} "
+                "(must be a dotted 'Dao.*' module name)",
+            )
+        if item in seen:
+            return (
+                True,
+                None,
+                f"duplicate policy.retained_audited_modules entry '{item}'",
+            )
+        seen.add(item)
+        cleaned.append(item)
+    return True, sorted(cleaned), None
+
+
+def _check_retained_formal_modules_erased(
+    repo_root: Path,
+    changes: Sequence[_FileChange],
+    base_rev: str | None,
+    head_rev: str | None,
+    *,
+    mode: str,
+    git_errors: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    del git_errors  # blob reads go through _read_blob_bytes; malformed TOML fails closed below.
+    if base_rev is None or base_rev == _EMPTY_TREE_SHA:
+        return []
+    base_raw = _read_blob_bytes(repo_root, base_rev, _LAYERS_TOML_PATH, staged=False)
+    if base_raw is None:
+        return []
+    has_key, base_retained, base_err = _parse_retained_modules_toml(base_raw)
+    if not has_key:
+        return []
+    if base_err is not None or base_retained is None:
+        return [
+            {
+                "code": "RETAINED_FORMAL_MODULE_ERASED",
+                "kind": "RETAINED_LIST_BROKEN",
+                "file": _LAYERS_TOML_PATH,
+                "detail": f"Base '{_LAYERS_TOML_PATH}' is malformed: {base_err}",
+            }
+        ]
+    if not base_retained:
+        return []
+
+    breaches: list[dict[str, Any]] = []
+    path_to_mod = {
+        f"formal/{mod.replace('.', '/')}.lean": mod
+        for mod in base_retained
+    }
+    for ch in changes:
+        if ch.status in ("D", "T") and ch.path in path_to_mod:
+            mod = path_to_mod[ch.path]
+            breaches.append(
+                {
+                    "code": "RETAINED_FORMAL_MODULE_ERASED",
+                    "kind": "RETAINED_MODULE_DELETED",
+                    "file": ch.path,
+                    "module": mod,
+                    "detail": (
+                        f"Retained audited module '{mod}' ('{ch.path}') was "
+                        + ("deleted." if ch.status == "D" else "replaced with a non-file.")
+                    ),
+                }
+            )
+        elif (
+            ch.status == "R"
+            and ch.old_path is not None
+            and ch.old_path in path_to_mod
+            and ch.path != ch.old_path
+        ):
+            mod = path_to_mod[ch.old_path]
+            breaches.append(
+                {
+                    "code": "RETAINED_FORMAL_MODULE_ERASED",
+                    "kind": "RETAINED_MODULE_RENAMED_AWAY",
+                    "file": ch.old_path,
+                    "new_file": ch.path,
+                    "module": mod,
+                    "detail": (
+                        f"Retained audited module '{mod}' ('{ch.old_path}') was "
+                        f"renamed away to '{ch.path}'."
+                    ),
+                }
+            )
+
+    layers_touched = any(
+        ch.path == _LAYERS_TOML_PATH or ch.old_path == _LAYERS_TOML_PATH
+        for ch in changes
+    )
+    if layers_touched:
+        layers_typechanged = any(
+            ch.path == _LAYERS_TOML_PATH and ch.status == "T"
+            for ch in changes
+        )
+        if layers_typechanged:
+            breaches.append(
+                {
+                    "code": "RETAINED_FORMAL_MODULE_ERASED",
+                    "kind": "RETAINED_LIST_BROKEN",
+                    "file": _LAYERS_TOML_PATH,
+                    "detail": f"'{_LAYERS_TOML_PATH}' was replaced with a non-regular file.",
+                }
+            )
+        else:
+            after_rev = head_rev if mode == "range" else None
+            after_staged = mode == "staged"
+            after_raw = _read_blob_bytes(
+                repo_root, after_rev, _LAYERS_TOML_PATH, staged=after_staged
+            )
+            if after_raw is None:
+                breaches.append(
+                    {
+                        "code": "RETAINED_FORMAL_MODULE_ERASED",
+                        "kind": "RETAINED_LIST_BROKEN",
+                        "file": _LAYERS_TOML_PATH,
+                        "detail": f"'{_LAYERS_TOML_PATH}' was deleted or moved away.",
+                    }
+                )
+            else:
+                after_has_key, after_retained, after_err = _parse_retained_modules_toml(after_raw)
+                if not after_has_key:
+                    breaches.append(
+                        {
+                            "code": "RETAINED_FORMAL_MODULE_ERASED",
+                            "kind": "RETAINED_LIST_BROKEN",
+                            "file": _LAYERS_TOML_PATH,
+                            "detail": (
+                                f"'{_LAYERS_TOML_PATH}' removed [policy].retained_audited_modules."
+                            ),
+                        }
+                    )
+                elif after_err is not None or after_retained is None:
+                    breaches.append(
+                        {
+                            "code": "RETAINED_FORMAL_MODULE_ERASED",
+                            "kind": "RETAINED_LIST_BROKEN",
+                            "file": _LAYERS_TOML_PATH,
+                            "detail": f"Updated '{_LAYERS_TOML_PATH}' is malformed: {after_err}",
+                        }
+                    )
+                else:
+                    for mod in sorted(set(base_retained) - set(after_retained)):
+                        breaches.append(
+                            {
+                                "code": "RETAINED_FORMAL_MODULE_ERASED",
+                                "kind": "RETAINED_ENTRY_REMOVED",
+                                "file": _LAYERS_TOML_PATH,
+                                "module": mod,
+                                "detail": (
+                                    f"Retained audited module '{mod}' was removed from "
+                                    f"[policy].retained_audited_modules in '{_LAYERS_TOML_PATH}'."
+                                ),
+                            }
+                        )
+
+    return sorted(breaches, key=lambda item: (item["kind"], item["file"], item.get("module", "")))
+
+
 def _is_core_ledger_or_debt_file(path: str) -> bool:
     if path in _CORE_LEDGER_EXACT_PATHS:
         return True
@@ -1589,6 +1781,16 @@ def evaluate_git_history(
     )
     hard_breaches.extend(
         _check_retractions_and_red_cards(
+            repo_root,
+            changes,
+            base_rev,
+            head_rev,
+            mode=mode,
+            git_errors=git_errors,
+        )
+    )
+    hard_breaches.extend(
+        _check_retained_formal_modules_erased(
             repo_root,
             changes,
             base_rev,
