@@ -2,9 +2,14 @@
 """Unit tests for `formal/scripts/check_spine_contract.py`."""
 from __future__ import annotations
 
+from contextlib import redirect_stderr, redirect_stdout
+import io
+import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
@@ -186,6 +191,296 @@ class TestCheckSpineContract(unittest.TestCase):
             any("contract file SHA-256 drift" in e for e in errors),
             f"unpinned comment edit must still trigger file SHA-256 drift: {errors}",
         )
+
+
+class TestExtensionChallengeContract(unittest.TestCase):
+    """Standalone fixture tests for Tier-E direct-module ExtensionChallengeContract."""
+
+    SAMPLE_EXT_CONTRACT = (
+        "import Dao.Core.Structure.FalsifiabilityBoundary\n"
+        "import Dao.Alignment.Theory.AsyncStrategicCompat\n"
+        "\n"
+        "set_option autoImplicit false\n"
+        "set_option genInjectivity false\n"
+        "set_option backward.match.sparseCases false\n"
+        "\n"
+        "namespace Dao.Test.ExtensionChallengeContract\n"
+        "\n"
+        "theorem challenge_insulatesIffDense :\n"
+        "    ∀ (p : Prop), p ↔ p :=\n"
+        "  @Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense\n"
+        "\n"
+        "theorem challenge_nestedTheorem :\n"
+        "    ∀ (p : Prop), p → p :=\n"
+        "  @Dao.Alignment.Theory.AsyncStrategicCompat.Sub.nestedTheorem\n"
+        "\n"
+        "end Dao.Test.ExtensionChallengeContract\n"
+    )
+
+    def _build_fixture_repo(self, root: Path, contract_text: str | None = None) -> dict:
+        text = self.SAMPLE_EXT_CONTRACT if contract_text is None else contract_text
+        ext_path = root / csc.EXTENSION_CONTRACT_REL
+        ext_path.parent.mkdir(parents=True, exist_ok=True)
+        ext_path.write_text(text, encoding="utf-8")
+
+        core_mod = root / "formal/Dao/Core/Structure/FalsifiabilityBoundary.lean"
+        core_mod.parent.mkdir(parents=True, exist_ok=True)
+        core_mod.write_text(
+            "namespace Dao.Core.Structure.FalsifiabilityBoundary\n"
+            "theorem insulatesIffDense (p : Prop) : p ↔ p := Iff.rfl\n"
+            "private theorem hiddenHelper : True := trivial\n"
+            "end Dao.Core.Structure.FalsifiabilityBoundary\n",
+            encoding="utf-8",
+        )
+
+        align_mod = root / "formal/Dao/Alignment/Theory/AsyncStrategicCompat.lean"
+        align_mod.parent.mkdir(parents=True, exist_ok=True)
+        align_mod.write_text(
+            "namespace Dao.Alignment.Theory.AsyncStrategicCompat\n"
+            "namespace Sub\n"
+            "section Inner\n"
+            "end Inner\n"
+            "theorem nestedTheorem (p : Prop) : p → p := id\n"
+            "end Sub\n"
+            "end Dao.Alignment.Theory.AsyncStrategicCompat\n",
+            encoding="utf-8",
+        )
+
+        manifest, errs = csc.build_extension_manifest(text)
+        self.assertEqual(errs, [], f"fixture contract failed to parse: {errs}")
+        return manifest
+
+    def test_valid_extension_contract_and_manifest_round_trip(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = self._build_fixture_repo(root)
+            errors = csc.check_extension_repo(root, manifest=manifest, check_targets=True)
+            self.assertEqual(errors, [], f"expected zero errors, got: {errors}")
+
+            out = io.StringIO()
+            err = io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                rc = csc.main(["--root", str(root), "--print-extension-manifest"])
+            self.assertEqual(rc, 0, f"stderr={err.getvalue()!r}")
+            printed = json.loads(out.getvalue())
+            self.assertEqual(printed, manifest)
+            self.assertEqual(len(printed["declarations"]), 2)
+
+            with mock.patch.object(csc, "EXTENSION_PINNED_MANIFEST", manifest):
+                out2 = io.StringIO()
+                err2 = io.StringIO()
+                with redirect_stdout(out2), redirect_stderr(err2):
+                    rc2 = csc.main(["--root", str(root), "--extension-only"])
+                self.assertEqual(rc2, 0, f"stderr={err2.getvalue()!r}")
+                self.assertIn(f"OK: {csc.EXTENSION_CONTRACT_REL}", out2.getvalue())
+
+    def test_extension_hygiene_rejections(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = self._build_fixture_repo(root)
+
+            cases = [
+                (
+                    "forbidden_token_sorry",
+                    self.SAMPLE_EXT_CONTRACT.replace(
+                        "@Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+                        "sorry",
+                    ),
+                    "forbidden token 'sorry'",
+                ),
+                (
+                    "tactic_body",
+                    self.SAMPLE_EXT_CONTRACT.replace(
+                        "@Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+                        "by exact @Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+                    ),
+                    "body must be exact",
+                ),
+                (
+                    "mathlib_import",
+                    "import Mathlib.Data.Nat.Basic\n" + self.SAMPLE_EXT_CONTRACT,
+                    "forbidden import 'Mathlib.Data.Nat.Basic'",
+                ),
+                (
+                    "quarantined_import",
+                    "import Dao.Alignment.Quarantined.SharedPulse\n" + self.SAMPLE_EXT_CONTRACT,
+                    "forbidden import 'Dao.Alignment.Quarantined.SharedPulse'",
+                ),
+                (
+                    "core_meta_import",
+                    "import Dao.Core.Meta\n" + self.SAMPLE_EXT_CONTRACT,
+                    "forbidden import 'Dao.Core.Meta'",
+                ),
+                (
+                    "helper_def",
+                    self.SAMPLE_EXT_CONTRACT.replace(
+                        "end Dao.Test.ExtensionChallengeContract",
+                        "def helper : Nat := 0\nend Dao.Test.ExtensionChallengeContract",
+                    ),
+                    "disallowed declaration keyword 'def'",
+                ),
+                (
+                    "pre_colon_binder",
+                    self.SAMPLE_EXT_CONTRACT.replace(
+                        "theorem challenge_insulatesIffDense :",
+                        "theorem challenge_insulatesIffDense (h : False) :",
+                    ),
+                    "no pre-colon binders",
+                ),
+                (
+                    "wrong_namespace",
+                    self.SAMPLE_EXT_CONTRACT.replace(
+                        "namespace Dao.Test.ExtensionChallengeContract",
+                        "namespace Dao.Test.WrongNamespace",
+                    ),
+                    "expected 'namespace Dao.Test.ExtensionChallengeContract'",
+                ),
+                (
+                    "quarantined_target",
+                    self.SAMPLE_EXT_CONTRACT.replace(
+                        "@Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+                        "@Dao.Alignment.Quarantined.SharedPulse.someThm",
+                    ),
+                    "targets forbidden module",
+                ),
+                (
+                    "non_matching_target_regex",
+                    self.SAMPLE_EXT_CONTRACT.replace(
+                        "@Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+                        "@Mathlib.Logic.Basic.iff_rfl",
+                    ),
+                    "body must be exact",
+                ),
+            ]
+
+            for label, tampered, expected_msg in cases:
+                with self.subTest(case=label):
+                    errs = csc.check_extension_contract_text(
+                        tampered, manifest=manifest, repo_root=root
+                    )
+                    self.assertTrue(
+                        any(expected_msg in e for e in errs),
+                        f"[{label}] expected {expected_msg!r} in {errs}",
+                    )
+
+    def test_extension_target_existence_and_privacy_checks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._build_fixture_repo(root)
+
+            # Missing owning .lean file
+            missing_mod = self.SAMPLE_EXT_CONTRACT.replace(
+                "@Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+                "@Dao.Core.Structure.NoSuchModule.insulatesIffDense",
+            )
+            m_missing, _ = csc.build_extension_manifest(missing_mod)
+            errs = csc.check_extension_contract_text(
+                missing_mod, manifest=m_missing, repo_root=root
+            )
+            self.assertTrue(
+                any("owning `.lean` file under formal/Dao/ not found" in e for e in errs),
+                f"expected missing owning module error, got: {errs}",
+            )
+
+            # Missing theorem in existing owning .lean file
+            missing_thm = self.SAMPLE_EXT_CONTRACT.replace(
+                "@Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+                "@Dao.Core.Structure.FalsifiabilityBoundary.noSuchTheorem",
+            )
+            m_thm, _ = csc.build_extension_manifest(missing_thm)
+            errs2 = csc.check_extension_contract_text(
+                missing_thm, manifest=m_thm, repo_root=root
+            )
+            self.assertTrue(
+                any("not found as a public theorem/lemma" in e for e in errs2),
+                f"expected missing theorem error, got: {errs2}",
+            )
+
+            # Private theorem must not satisfy public target check
+            priv_thm = self.SAMPLE_EXT_CONTRACT.replace(
+                "@Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+                "@Dao.Core.Structure.FalsifiabilityBoundary.hiddenHelper",
+            )
+            m_priv, _ = csc.build_extension_manifest(priv_thm)
+            errs3 = csc.check_extension_contract_text(
+                priv_thm, manifest=m_priv, repo_root=root
+            )
+            self.assertTrue(
+                any("not found as a public theorem/lemma" in e for e in errs3),
+                f"expected private theorem rejection, got: {errs3}",
+            )
+
+    def test_extension_silent_drift_and_duplicate_target(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = self._build_fixture_repo(root)
+
+            # Signature drift
+            weakened = self.SAMPLE_EXT_CONTRACT.replace("p ↔ p", "p → p", 1)
+            errs = csc.check_extension_contract_text(
+                weakened, manifest=manifest, repo_root=root
+            )
+            self.assertTrue(
+                any("signature drift on 'challenge_insulatesIffDense'" in e for e in errs),
+                f"expected signature drift error, got: {errs}",
+            )
+            self.assertTrue(
+                any("extension contract file SHA-256 drift" in e for e in errs),
+                f"expected file SHA-256 drift error, got: {errs}",
+            )
+
+            # Comment-only edit still triggers file SHA-256 drift (no false positive on 'sorry')
+            commented = self.SAMPLE_EXT_CONTRACT + "\n-- note mentioning sorry\n"
+            errs_c = csc.check_extension_contract_text(
+                commented, manifest=manifest, repo_root=root
+            )
+            self.assertFalse(any("forbidden token" in e for e in errs_c))
+            self.assertTrue(
+                any("extension contract file SHA-256 drift" in e for e in errs_c)
+            )
+
+            # Unpinned extra declaration
+            extra = self.SAMPLE_EXT_CONTRACT.replace(
+                "end Dao.Test.ExtensionChallengeContract",
+                "theorem challenge_extra : True := @Dao.Core.Structure.FalsifiabilityBoundary.extra\n"
+                "end Dao.Test.ExtensionChallengeContract",
+            )
+            errs_e = csc.check_extension_contract_text(extra, manifest=manifest, repo_root=root)
+            self.assertTrue(
+                any("unpinned extension challenge declaration 'challenge_extra'" in e for e in errs_e),
+                f"expected unpinned declaration error, got: {errs_e}",
+            )
+
+            # Duplicate target across two challenge declarations
+            dup_target = self.SAMPLE_EXT_CONTRACT.replace(
+                "@Dao.Alignment.Theory.AsyncStrategicCompat.Sub.nestedTheorem",
+                "@Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+            )
+            errs_d = csc.check_extension_contract_text(
+                dup_target, manifest=manifest, repo_root=root
+            )
+            self.assertTrue(
+                any("duplicate target" in e for e in errs_d),
+                f"expected duplicate target error, got: {errs_d}",
+            )
+
+    def test_backward_compat_stdout_and_missing_extension_flag(self) -> None:
+        out = io.StringIO()
+        err = io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            rc = csc.main(["--root", str(REPO_ROOT)])
+        self.assertEqual(rc, 0, f"stderr={err.getvalue()!r}")
+        self.assertIn("OK: formal/Dao/Test/SpineChallengeContract.lean", out.getvalue())
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Only spine contract present, missing extension contract: fails with --require-extension
+            out2 = io.StringIO()
+            err2 = io.StringIO()
+            with redirect_stdout(out2), redirect_stderr(err2):
+                rc2 = csc.main(["--root", str(root), "--extension-only", "--require-extension"])
+            self.assertEqual(rc2, 1)
+            self.assertIn("missing extension challenge contract file", err2.getvalue())
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit Palomar/Comparator readiness for all pinned flagship `Dao.Alignment.Spine` theorems.
+"""Audit Palomar/Comparator readiness for pinned Tier-S (`Spine`) and Tier-E (`Extension`) theorems.
 
 Standalone Python 3.11+ standard-library checker (safe under `python3 -B -O`, zero bare `assert`).
 Builds directly on `formal/scripts/check_spine_contract.py` (zero duplication) and cross-checks:
@@ -17,11 +17,15 @@ Builds directly on `formal/scripts/check_spine_contract.py` (zero duplication) a
   3. `formal/layers.toml` lists `Dao.Alignment.Spine` in `policy.zero_axiom_prefixes` (and tier
      `"spine"` when `policy.prefix_tiers` is present), and NOT in `policy.exclude_zero_axiom`
      or `policy.quarantined_modules`.
+  4. When `formal/Dao/Test/ExtensionChallengeContract.lean` exists (or is required/pinned),
+     also validates companion `formal/Dao/Test/extension_comparator_manifest.json` with schema
+     `"dao-extension-comparator-manifest-v1"` and zero-axiom policy for every owning module.
 
 Modes:
-  --check (default): verify all checks, print a deterministic PASS/FAIL summary, exit 0 or 1.
-  --write          : verify contract/toolchain/layers prerequisites and deterministically
-                     regenerate `formal/Dao/Test/spine_comparator_manifest.json`.
+  --check (default)  : verify manifest(s) and readiness invariants, print PASS/FAIL summary, exit 0/1.
+  --write-manifest   : verify prerequisites and deterministically regenerate both
+                       `spine_comparator_manifest.json` and (when present)
+                       `extension_comparator_manifest.json` (`--write` kept as alias).
 """
 from __future__ import annotations
 
@@ -42,7 +46,11 @@ SCHEMA_VERSION = "dao-comparator-manifest-v1"
 CHALLENGE_MODULE = "Dao.Test.SpineChallengeContract"
 SOLUTION_MODULE = "Dao.Alignment.Spine"
 
+EXTENSION_SCHEMA_VERSION = "dao-extension-comparator-manifest-v1"
+EXTENSION_CHALLENGE_MODULE = "Dao.Test.ExtensionChallengeContract"
+
 MANIFEST_REL = "formal/Dao/Test/spine_comparator_manifest.json"
+EXTENSION_MANIFEST_REL = "formal/Dao/Test/extension_comparator_manifest.json"
 TOOLCHAIN_REL = "formal/lean-toolchain"
 LAYERS_REL = "formal/layers.toml"
 
@@ -58,6 +66,21 @@ REQUIRED_TOP_KEYS = (
 REQUIRED_THEOREM_KEYS = (
     "challenge_decl",
     "target_decl",
+    "signature_sha256",
+)
+EXTENSION_REQUIRED_TOP_KEYS = (
+    "schema_version",
+    "challenge_module",
+    "solution_modules",
+    "allowed_axioms",
+    "lean_toolchain",
+    "contract_sha256",
+    "theorems",
+)
+EXTENSION_REQUIRED_THEOREM_KEYS = (
+    "challenge_decl",
+    "target_decl",
+    "target_module",
     "signature_sha256",
 )
 
@@ -136,6 +159,58 @@ def check_layers_policy(repo_root: Path) -> list[str]:
     return errors
 
 
+def _matches_prefix(mod: str, prefix: str) -> bool:
+    return mod == prefix or mod.startswith(prefix + ".")
+
+
+def check_extension_layers_policy(repo_root: Path, solution_modules: list[str]) -> list[str]:
+    """Verify every extension owning module is covered by zero-axiom policy and not excluded."""
+    layers_path = repo_root / LAYERS_REL
+    if not layers_path.is_file():
+        return [f"{LAYERS_REL}:1: missing layers.toml policy file"]
+    try:
+        data = tomllib.loads(layers_path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        return [f"{LAYERS_REL}:1: failed to parse layers.toml: {exc}"]
+
+    policy = data.get("policy")
+    if not isinstance(policy, dict):
+        return [f"{LAYERS_REL}:1: missing [policy] table"]
+
+    errors: list[str] = []
+    zero_prefixes = policy.get("zero_axiom_prefixes")
+    exclude_zero = policy.get("exclude_zero_axiom")
+    quarantined = policy.get("quarantined_modules")
+
+    if not isinstance(zero_prefixes, list) or not all(isinstance(x, str) for x in zero_prefixes):
+        errors.append(f"{LAYERS_REL}:1: policy.zero_axiom_prefixes must be a list of strings")
+        zero_prefixes = []
+    if not isinstance(exclude_zero, list) or not all(isinstance(x, str) for x in exclude_zero):
+        errors.append(f"{LAYERS_REL}:1: policy.exclude_zero_axiom must be a list of strings")
+        exclude_zero = []
+    if quarantined is not None and (
+        not isinstance(quarantined, list) or not all(isinstance(x, str) for x in quarantined)
+    ):
+        errors.append(f"{LAYERS_REL}:1: policy.quarantined_modules must be a list of strings")
+        quarantined = []
+    quarantined_list = quarantined if isinstance(quarantined, list) else []
+
+    for mod in solution_modules:
+        if not any(_matches_prefix(mod, pref) for pref in zero_prefixes):
+            errors.append(
+                f"{LAYERS_REL}:1: extension module '{mod}' is not covered by policy.zero_axiom_prefixes"
+            )
+        if mod in exclude_zero:
+            errors.append(
+                f"{LAYERS_REL}:1: extension module '{mod}' must NOT appear in policy.exclude_zero_axiom"
+            )
+        if mod in quarantined_list:
+            errors.append(
+                f"{LAYERS_REL}:1: extension module '{mod}' must NOT appear in policy.quarantined_modules"
+            )
+    return errors
+
+
 def _build_theorems_list(declarations: dict[str, dict[str, str]]) -> list[dict[str, str]]:
     return [
         {
@@ -145,6 +220,253 @@ def _build_theorems_list(declarations: dict[str, dict[str, str]]) -> list[dict[s
         }
         for short_name, info in declarations.items()
     ]
+
+
+def compute_expected_extension_manifest(
+    repo_root: Path,
+    *,
+    contract_path: Path | None = None,
+    pinned_manifest: dict[str, Any] | None = None,
+    check_targets: bool = True,
+) -> tuple[dict[str, Any] | None, list[str]]:
+    """Run prerequisite checks and compute the canonical extension comparator manifest dict."""
+    errors: list[str] = []
+    pin = pinned_manifest if pinned_manifest is not None else csc.EXTENSION_PINNED_MANIFEST
+    target_contract = (
+        contract_path if contract_path is not None else (repo_root / csc.EXTENSION_CONTRACT_REL)
+    )
+    rel_contract = _display_rel(target_contract, repo_root, csc.EXTENSION_CONTRACT_REL)
+
+    errors.extend(
+        csc.check_extension_repo(
+            repo_root,
+            contract_path=target_contract,
+            manifest=pin,
+            check_targets=check_targets,
+        )
+    )
+
+    toolchain, tc_errors = read_lean_toolchain(repo_root)
+    errors.extend(tc_errors)
+
+    if not target_contract.is_file():
+        return None, errors
+
+    try:
+        raw_bytes = target_contract.read_bytes()
+        raw_text = raw_bytes.decode("utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        errors.append(f"{rel_contract}:1: failed to read UTF-8 extension contract file: {exc}")
+        return None, errors
+
+    file_sha256 = csc.sha256_bytes(raw_bytes)
+    built, _parse_errs = csc.build_extension_manifest(raw_text, rel_path=rel_contract)
+    if file_sha256 != built["file_sha256"]:
+        errors.append(
+            f"{rel_contract}:1: raw byte SHA-256 ({file_sha256[:16]}...) differs from "
+            f"UTF-8 decoded SHA-256 ({built['file_sha256'][:16]}...)"
+        )
+
+    built_order = list(built["declarations"].keys())
+    pinned_order = list(pin.get("declarations", {}).keys())
+    if built_order != pinned_order and set(built_order) == set(pinned_order):
+        errors.append(
+            f"{rel_contract}:1: theorem declaration order differs from "
+            "check_spine_contract.EXTENSION_PINNED_MANIFEST"
+        )
+
+    theorems: list[dict[str, str]] = []
+    solution_modules_set: set[str] = set()
+    for short_name, info in built["declarations"].items():
+        t_decl = info["target"]
+        mod_name, _mod_path = csc.resolve_owning_module(repo_root, t_decl)
+        if mod_name is None:
+            if check_targets:
+                mod_name = ""
+            else:
+                mod_name = t_decl.rsplit(".", 1)[0]
+        if mod_name:
+            solution_modules_set.add(mod_name)
+        theorems.append({
+            "challenge_decl": f"{EXTENSION_CHALLENGE_MODULE}.{short_name}",
+            "target_decl": t_decl,
+            "target_module": mod_name,
+            "signature_sha256": info["signature_sha256"],
+        })
+
+    solution_modules = sorted(solution_modules_set)
+    errors.extend(check_extension_layers_policy(repo_root, solution_modules))
+
+    expected: dict[str, Any] = {
+        "schema_version": EXTENSION_SCHEMA_VERSION,
+        "challenge_module": EXTENSION_CHALLENGE_MODULE,
+        "solution_modules": solution_modules,
+        "allowed_axioms": [],
+        "lean_toolchain": toolchain if toolchain is not None else "",
+        "contract_sha256": file_sha256,
+        "theorems": theorems,
+    }
+    return expected, errors
+
+
+def validate_extension_manifest_data(
+    manifest: Any,
+    expected: dict[str, Any],
+    *,
+    manifest_rel: str = EXTENSION_MANIFEST_REL,
+) -> list[str]:
+    """Validate decoded extension comparator manifest JSON against expected canonical manifest."""
+    if not isinstance(manifest, dict):
+        return [f"{manifest_rel}:1: manifest root must be a JSON object"]
+
+    errors: list[str] = []
+    missing_keys = [k for k in EXTENSION_REQUIRED_TOP_KEYS if k not in manifest]
+    if missing_keys:
+        errors.append(f"{manifest_rel}:1: missing required top-level key(s): {missing_keys}")
+    extra_keys = sorted(set(manifest.keys()) - set(EXTENSION_REQUIRED_TOP_KEYS))
+    if extra_keys:
+        errors.append(f"{manifest_rel}:1: unexpected top-level key(s): {extra_keys}")
+
+    if manifest.get("schema_version") != expected["schema_version"]:
+        errors.append(
+            f"{manifest_rel}:1: schema_version mismatch "
+            f"(got {manifest.get('schema_version')!r}, expected {expected['schema_version']!r})"
+        )
+    if manifest.get("challenge_module") != expected["challenge_module"]:
+        errors.append(
+            f"{manifest_rel}:1: challenge_module mismatch "
+            f"(got {manifest.get('challenge_module')!r}, expected {expected['challenge_module']!r})"
+        )
+
+    got_mods = manifest.get("solution_modules")
+    if (
+        not isinstance(got_mods, list)
+        or not all(isinstance(m, str) and m for m in got_mods)
+        or got_mods != expected["solution_modules"]
+    ):
+        errors.append(
+            f"{manifest_rel}:1: solution_modules mismatch "
+            f"(got {got_mods!r}, expected {expected['solution_modules']!r})"
+        )
+
+    allowed_axioms = manifest.get("allowed_axioms")
+    if not isinstance(allowed_axioms, list) or len(allowed_axioms) != 0:
+        errors.append(
+            f"{manifest_rel}:1: allowed_axioms must be empty [] (strict zero-axiom), "
+            f"got {allowed_axioms!r}"
+        )
+
+    got_toolchain = manifest.get("lean_toolchain")
+    if not isinstance(got_toolchain, str) or not got_toolchain.strip():
+        errors.append(
+            f"{manifest_rel}:1: lean_toolchain must be a non-empty string, got {got_toolchain!r}"
+        )
+    elif expected["lean_toolchain"] and got_toolchain != expected["lean_toolchain"]:
+        errors.append(
+            f"{manifest_rel}:1: lean_toolchain mismatch "
+            f"(got {got_toolchain!r}, expected {expected['lean_toolchain']!r})"
+        )
+
+    if manifest.get("contract_sha256") != expected["contract_sha256"]:
+        got_sha = manifest.get("contract_sha256")
+        exp_sha = expected["contract_sha256"]
+        got_disp = got_sha[:16] + "..." if isinstance(got_sha, str) else repr(got_sha)
+        errors.append(
+            f"{manifest_rel}:1: contract_sha256 drift "
+            f"(got {got_disp}, expected {exp_sha[:16]}...)"
+        )
+
+    raw_theorems = manifest.get("theorems")
+    exp_theorems: list[dict[str, str]] = expected["theorems"]
+    if not isinstance(raw_theorems, list):
+        errors.append(f"{manifest_rel}:1: 'theorems' must be a JSON array")
+        return errors
+
+    if len(raw_theorems) != len(exp_theorems):
+        errors.append(
+            f"{manifest_rel}:1: theorem count mismatch "
+            f"(got {len(raw_theorems)}, expected {len(exp_theorems)})"
+        )
+
+    seen_challenges: dict[str, dict[str, str]] = {}
+    seen_targets: set[str] = set()
+    actual_order: list[str] = []
+    structural_ok = True
+
+    for idx, entry in enumerate(raw_theorems):
+        if not isinstance(entry, dict):
+            errors.append(f"{manifest_rel}:1: theorems[{idx}] must be a JSON object")
+            structural_ok = False
+            continue
+        missing_e = [k for k in EXTENSION_REQUIRED_THEOREM_KEYS if k not in entry]
+        extra_e = sorted(set(entry.keys()) - set(EXTENSION_REQUIRED_THEOREM_KEYS))
+        if missing_e:
+            errors.append(f"{manifest_rel}:1: theorems[{idx}] missing key(s): {missing_e}")
+            structural_ok = False
+            continue
+        if extra_e:
+            errors.append(f"{manifest_rel}:1: theorems[{idx}] unexpected key(s): {extra_e}")
+            structural_ok = False
+        if not all(
+            isinstance(entry[k], str) and entry[k] for k in EXTENSION_REQUIRED_THEOREM_KEYS
+        ):
+            errors.append(
+                f"{manifest_rel}:1: theorems[{idx}] fields {list(EXTENSION_REQUIRED_THEOREM_KEYS)} "
+                "must be non-empty strings"
+            )
+            structural_ok = False
+            continue
+        c_decl = entry["challenge_decl"]
+        t_decl = entry["target_decl"]
+        if c_decl in seen_challenges:
+            errors.append(f"{manifest_rel}:1: duplicate challenge_decl '{c_decl}'")
+            structural_ok = False
+            continue
+        if t_decl in seen_targets:
+            errors.append(f"{manifest_rel}:1: duplicate target_decl '{t_decl}'")
+            structural_ok = False
+        seen_challenges[c_decl] = entry
+        seen_targets.add(t_decl)
+        actual_order.append(c_decl)
+
+    exp_by_challenge = {e["challenge_decl"]: e for e in exp_theorems}
+    exp_order = [e["challenge_decl"] for e in exp_theorems]
+
+    for exp_entry in exp_theorems:
+        c_decl = exp_entry["challenge_decl"]
+        if c_decl not in seen_challenges:
+            errors.append(
+                f"{manifest_rel}:1: missing theorem entry '{c_decl}' -> '{exp_entry['target_decl']}'"
+            )
+            continue
+        got_entry = seen_challenges[c_decl]
+        if got_entry["target_decl"] != exp_entry["target_decl"]:
+            errors.append(
+                f"{manifest_rel}:1: theorem '{c_decl}' target_decl mismatch "
+                f"(got {got_entry['target_decl']!r}, expected {exp_entry['target_decl']!r})"
+            )
+        if got_entry["target_module"] != exp_entry["target_module"]:
+            errors.append(
+                f"{manifest_rel}:1: theorem '{c_decl}' target_module mismatch "
+                f"(got {got_entry['target_module']!r}, expected {exp_entry['target_module']!r})"
+            )
+        if got_entry["signature_sha256"] != exp_entry["signature_sha256"]:
+            errors.append(
+                f"{manifest_rel}:1: theorem '{c_decl}' signature_sha256 drift "
+                f"(got {got_entry['signature_sha256'][:16]}..., "
+                f"expected {exp_entry['signature_sha256'][:16]}...)"
+            )
+
+    for c_decl in actual_order:
+        if c_decl not in exp_by_challenge:
+            errors.append(f"{manifest_rel}:1: unexpected theorem entry '{c_decl}'")
+
+    if structural_ok and set(actual_order) == set(exp_order) and actual_order != exp_order:
+        errors.append(
+            f"{manifest_rel}:1: 'theorems' order does not match {csc.EXTENSION_CONTRACT_REL}"
+        )
+
+    return errors
 
 
 def compute_expected_manifest(
@@ -428,6 +750,73 @@ def write_manifest(
     return [], expected
 
 
+def audit_extension_repo(
+    repo_root: Path,
+    *,
+    contract_path: Path | None = None,
+    manifest_path: Path | None = None,
+    pinned_manifest: dict[str, Any] | None = None,
+    check_targets: bool = True,
+) -> tuple[list[str], dict[str, Any] | None]:
+    """Run all comparator-readiness checks on the extension contract and manifest."""
+    expected, errors = compute_expected_extension_manifest(
+        repo_root,
+        contract_path=contract_path,
+        pinned_manifest=pinned_manifest,
+        check_targets=check_targets,
+    )
+    target_manifest = (
+        manifest_path if manifest_path is not None else (repo_root / EXTENSION_MANIFEST_REL)
+    )
+    manifest_rel = _display_rel(target_manifest, repo_root, EXTENSION_MANIFEST_REL)
+
+    if not target_manifest.is_file():
+        errors.append(
+            f"{manifest_rel}:1: missing extension comparator manifest file (run --write-manifest)"
+        )
+        return errors, expected
+
+    try:
+        loaded = json.loads(
+            target_manifest.read_text(encoding="utf-8"),
+            object_pairs_hook=_reject_duplicate_json_keys,
+        )
+    except (OSError, UnicodeDecodeError, ValueError) as exc:
+        errors.append(f"{manifest_rel}:1: invalid JSON manifest: {exc}")
+        return errors, expected
+
+    if expected is not None:
+        errors.extend(validate_extension_manifest_data(loaded, expected, manifest_rel=manifest_rel))
+
+    return errors, expected
+
+
+def write_extension_manifest(
+    repo_root: Path,
+    *,
+    contract_path: Path | None = None,
+    manifest_path: Path | None = None,
+    pinned_manifest: dict[str, Any] | None = None,
+    check_targets: bool = True,
+) -> tuple[list[str], dict[str, Any] | None]:
+    """Deterministically regenerate `extension_comparator_manifest.json` after checks."""
+    expected, errors = compute_expected_extension_manifest(
+        repo_root,
+        contract_path=contract_path,
+        pinned_manifest=pinned_manifest,
+        check_targets=check_targets,
+    )
+    if errors or expected is None:
+        return errors, None
+
+    target_manifest = (
+        manifest_path if manifest_path is not None else (repo_root / EXTENSION_MANIFEST_REL)
+    )
+    target_manifest.parent.mkdir(parents=True, exist_ok=True)
+    target_manifest.write_text(render_manifest_json(expected), encoding="utf-8", newline="\n")
+    return [], expected
+
+
 def main(argv: list[str] | None = None) -> int:
     doc_first = __doc__.splitlines()[0] if __doc__ else ""
     parser = argparse.ArgumentParser(description=doc_first)
@@ -441,44 +830,92 @@ def main(argv: list[str] | None = None) -> int:
         "--manifest",
         type=Path,
         default=None,
-        help=f"override manifest path (default: <root>/{MANIFEST_REL})",
+        help=f"override spine manifest path (default: <root>/{MANIFEST_REL})",
+    )
+    parser.add_argument(
+        "--extension-manifest",
+        type=Path,
+        default=None,
+        help=f"override extension manifest path (default: <root>/{EXTENSION_MANIFEST_REL})",
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--check",
         action="store_true",
-        help="verify comparator manifest and readiness invariants (default)",
+        help="verify comparator manifest(s) and readiness invariants (default)",
     )
     mode.add_argument(
         "--write",
+        "--write-manifest",
+        dest="write",
         action="store_true",
-        help="deterministically regenerate the comparator manifest",
+        help="deterministically regenerate spine (and present extension) comparator manifest(s)",
     )
     parser.add_argument(
         "--skip-spine-check",
         action="store_true",
         help="skip cross-checking target theorem existence in formal/Dao/Alignment/Spine.lean",
     )
+    parser.add_argument(
+        "--skip-target-check",
+        action="store_true",
+        help="skip cross-checking extension target existence in owning formal/Dao/**/*.lean files",
+    )
+    parser.add_argument(
+        "--require-extension",
+        action="store_true",
+        help="fail if formal/Dao/Test/ExtensionChallengeContract.lean is missing",
+    )
     args = parser.parse_args(argv)
 
     repo_root = args.root.resolve()
     manifest_path = args.manifest.resolve() if args.manifest is not None else None
+    ext_manifest_path = (
+        args.extension_manifest.resolve() if args.extension_manifest is not None else None
+    )
     display_manifest = _display_rel(
         manifest_path if manifest_path is not None else (repo_root / MANIFEST_REL),
         repo_root,
         MANIFEST_REL,
     )
+    display_ext_manifest = _display_rel(
+        ext_manifest_path if ext_manifest_path is not None else (repo_root / EXTENSION_MANIFEST_REL),
+        repo_root,
+        EXTENSION_MANIFEST_REL,
+    )
+
+    ext_contract_exists = (repo_root / csc.EXTENSION_CONTRACT_REL).is_file()
+    ext_pinned_nonempty = bool(csc.EXTENSION_PINNED_MANIFEST.get("declarations"))
+    handle_extension = (
+        args.require_extension
+        or args.extension_manifest is not None
+        or ext_contract_exists
+        or ext_pinned_nonempty
+    )
 
     if args.write:
-        errors, written = write_manifest(
+        spine_errors, written = write_manifest(
             repo_root,
             manifest_path=manifest_path,
             check_spine=not args.skip_spine_check,
         )
-        if errors or written is None:
-            for err in errors:
+        ext_errors: list[str] = []
+        ext_written: dict[str, Any] | None = None
+        if handle_extension:
+            ext_errors, ext_written = write_extension_manifest(
+                repo_root,
+                manifest_path=ext_manifest_path,
+                check_targets=not args.skip_target_check,
+            )
+        if spine_errors or written is None:
+            for err in spine_errors:
                 print(err, file=sys.stderr)
-            print(f"FAIL: {display_manifest} ({len(errors)} error(s))", file=sys.stderr)
+            print(f"FAIL: {display_manifest} ({len(spine_errors)} error(s))", file=sys.stderr)
+        if handle_extension and (ext_errors or ext_written is None):
+            for err in ext_errors:
+                print(err, file=sys.stderr)
+            print(f"FAIL: {display_ext_manifest} ({len(ext_errors)} error(s))", file=sys.stderr)
+        if spine_errors or written is None or (handle_extension and (ext_errors or ext_written is None)):
             return 1
         print(
             f"PASS: wrote {display_manifest} "
@@ -489,17 +926,41 @@ def main(argv: list[str] | None = None) -> int:
             f"contract_sha256={written['contract_sha256'][:16]}..., "
             f"layers_policy=zero_axiom)"
         )
+        if handle_extension and ext_written is not None:
+            print(
+                f"PASS: wrote {display_ext_manifest} "
+                f"(schema={ext_written['schema_version']}, "
+                f"toolchain={ext_written['lean_toolchain']}, "
+                f"modules={len(ext_written['solution_modules'])}, "
+                f"theorems={len(ext_written['theorems'])}, "
+                f"allowed_axioms=[], "
+                f"contract_sha256={ext_written['contract_sha256'][:16]}..., "
+                f"layers_policy=zero_axiom)"
+            )
         return 0
 
-    errors, expected = audit_repo(
+    spine_errors, expected = audit_repo(
         repo_root,
         manifest_path=manifest_path,
         check_spine=not args.skip_spine_check,
     )
-    if errors or expected is None:
-        for err in errors:
+    ext_errors = []
+    ext_expected: dict[str, Any] | None = None
+    if handle_extension:
+        ext_errors, ext_expected = audit_extension_repo(
+            repo_root,
+            manifest_path=ext_manifest_path,
+            check_targets=not args.skip_target_check,
+        )
+    if spine_errors or expected is None:
+        for err in spine_errors:
             print(err, file=sys.stderr)
-        print(f"FAIL: {display_manifest} ({len(errors)} error(s))", file=sys.stderr)
+        print(f"FAIL: {display_manifest} ({len(spine_errors)} error(s))", file=sys.stderr)
+    if handle_extension and (ext_errors or ext_expected is None):
+        for err in ext_errors:
+            print(err, file=sys.stderr)
+        print(f"FAIL: {display_ext_manifest} ({len(ext_errors)} error(s))", file=sys.stderr)
+    if spine_errors or expected is None or (handle_extension and (ext_errors or ext_expected is None)):
         return 1
 
     print(
@@ -511,6 +972,17 @@ def main(argv: list[str] | None = None) -> int:
         f"contract_sha256={expected['contract_sha256'][:16]}..., "
         f"layers_policy=zero_axiom)"
     )
+    if handle_extension and ext_expected is not None:
+        print(
+            f"PASS: {display_ext_manifest} "
+            f"(schema={ext_expected['schema_version']}, "
+            f"toolchain={ext_expected['lean_toolchain']}, "
+            f"modules={len(ext_expected['solution_modules'])}, "
+            f"theorems={len(ext_expected['theorems'])}, "
+            f"allowed_axioms=[], "
+            f"contract_sha256={ext_expected['contract_sha256'][:16]}..., "
+            f"layers_policy=zero_axiom)"
+        )
     return 0
 
 
