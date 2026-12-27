@@ -26,17 +26,36 @@ FIXTURE_FILES = (
     csc.CONTRACT_REL,
     csc.SPINE_REL,
     acr.MANIFEST_REL,
+    csc.EXTENSION_CONTRACT_REL,
+    acr.EXTENSION_MANIFEST_REL,
     acr.TOOLCHAIN_REL,
     acr.LAYERS_REL,
 )
 
 
-def _copy_minimal_repo(dst_root: Path) -> None:
+def _copy_minimal_repo(dst_root: Path, *, include_extension: bool = True) -> None:
     for rel in FIXTURE_FILES:
+        if not include_extension and rel in (
+            csc.EXTENSION_CONTRACT_REL,
+            acr.EXTENSION_MANIFEST_REL,
+        ):
+            continue
         src = REPO_ROOT / rel
+        if not src.is_file():
+            continue
         dst = dst_root / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
+    if include_extension:
+        ext_manifest_path = REPO_ROOT / acr.EXTENSION_MANIFEST_REL
+        if ext_manifest_path.is_file():
+            ext_data = json.loads(ext_manifest_path.read_text(encoding="utf-8"))
+            for mod in ext_data.get("solution_modules", []):
+                rel = Path("formal") / Path(*mod.split(".")).with_suffix(".lean")
+                src = REPO_ROOT / rel
+                dst = dst_root / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
 
 
 def _run_main(argv: list[str]) -> tuple[int, str, str]:
@@ -445,7 +464,7 @@ class TestAuditComparatorReadiness(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            _copy_minimal_repo(root)
+            _copy_minimal_repo(root, include_extension=False)
             ext_contract = root / csc.EXTENSION_CONTRACT_REL
             ext_contract.parent.mkdir(parents=True, exist_ok=True)
             ext_contract.write_text(sample_ext, encoding="utf-8")
@@ -574,7 +593,7 @@ class TestAuditComparatorReadiness(unittest.TestCase):
     def test_require_extension_fails_when_missing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            _copy_minimal_repo(root)
+            _copy_minimal_repo(root, include_extension=False)
             rc, _, stderr = _run_main(["--root", str(root), "--check", "--require-extension"])
             self.assertEqual(rc, 1)
             self.assertIn("missing extension challenge contract file", stderr)

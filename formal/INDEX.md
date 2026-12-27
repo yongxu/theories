@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `414`
-- Axiom tiers: `260` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `9` tooling (audit/CLI)
-- Lifecycle tiers: `84` `spine`, `307` `extension`, `14` `quarantined`, `9` `tooling`
+- Total `.lean` files under `formal/Dao/`: `415`
+- Axiom tiers: `260` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `84` `spine`, `307` `extension`, `14` `quarantined`, `10` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `7` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `287` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `45`
@@ -609,6 +609,7 @@ that the header does not name one yet.
 | [`Dao.Test.Audit`](Dao/Test/Audit.lean) | Axiom policy and environment audit | — | Audit driver | — | tooling | — |
 | [`Dao.Test.Axioms`](Dao/Test/Axioms.lean) | Black-Box Axiom, Purity & Pillar Audit | — | Audit driver | — | tooling | — |
 | [`Dao.Test.BookingClient`](Dao/Test/BookingClient.lean) | Can we book a time while one reply is missing? | — | Audit driver | — | tooling | — |
+| [`Dao.Test.ExtensionChallengeContract`](Dao/Test/ExtensionChallengeContract.lean) | Tier-E Extension Challenge Contract | — | Audit driver | — | tooling | — |
 | [`Dao.Test.ReadingClient`](Dao/Test/ReadingClient.lean) | — | — | Audit driver | — | tooling | — |
 | [`Dao.Test.ResponseClient`](Dao/Test/ResponseClient.lean) | — | — | Audit driver | — | tooling | — |
 | [`Dao.Test.SpineChallengeContract`](Dao/Test/SpineChallengeContract.lean) | Alignment Spine Statement-Pinning Challenge Contract | — | Audit driver | — | tooling | — |

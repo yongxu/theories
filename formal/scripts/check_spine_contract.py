@@ -89,270 +89,271 @@ PUBLIC_THEOREM_RE = re.compile(
 
 # BEGIN PINNED_MANIFEST (regenerate via `python3 -B formal/scripts/check_spine_contract.py --print-manifest`)
 PINNED_MANIFEST: dict[str, Any] = {
-    "contract_rel": CONTRACT_REL,
-    "file_sha256": "f0ec04b951b74da391d9f6755d50494f14aa67f7a66fe01f43fee16c9a177b80",
+    "contract_rel": "formal/Dao/Test/SpineChallengeContract.lean",
+    "file_sha256": "6875adcb78a7f31e31b6f0d6b5571288dbb66626f21ea1d822e56544208cf63b",
     "declarations": {
         "challenge_prefixSplitRefutesTimelyCorrection": {
             "target": "Dao.Alignment.Spine.prefixSplitRefutesTimelyCorrection",
-            "signature_sha256": "ffe1a0f96ad0f1dde764bebff0b5791b379913e318359756f2c650755e88762e",
+            "signature_sha256": "ffe1a0f96ad0f1dde764bebff0b5791b379913e318359756f2c650755e88762e"
         },
         "challenge_causalLatencyForcesPrefixBlindness": {
             "target": "Dao.Alignment.Spine.causalLatencyForcesPrefixBlindness",
-            "signature_sha256": "5a932d1f61f4edbd70a8e249a01090d2e5185b560394af170cbe27b709876d0a",
+            "signature_sha256": "5a932d1f61f4edbd70a8e249a01090d2e5185b560394af170cbe27b709876d0a"
         },
         "challenge_releaseWindowVsObservationLag": {
             "target": "Dao.Alignment.Spine.releaseWindowVsObservationLag",
-            "signature_sha256": "b22c9cc5e77bed991c260bfe8ecf0b854c954f1e22d0ce018e28a1e73ea10be2",
+            "signature_sha256": "b22c9cc5e77bed991c260bfe8ecf0b854c954f1e22d0ce018e28a1e73ea10be2"
         },
         "challenge_lockInDichotomyOnSpine": {
             "target": "Dao.Alignment.Spine.lockInDichotomyOnSpine",
-            "signature_sha256": "377de3150fb9a52ebb2f68f9113bf01957243001035e56b240fcfba36fff89ce",
+            "signature_sha256": "377de3150fb9a52ebb2f68f9113bf01957243001035e56b240fcfba36fff89ce"
         },
         "challenge_onlineDynamicEdfAndCommitmentTrapOnSpine": {
             "target": "Dao.Alignment.Spine.onlineDynamicEdfAndCommitmentTrapOnSpine",
-            "signature_sha256": "08ea7547d6a184a951c72da14deb7281a774cd0320030b61ccb63c0f392fa653",
+            "signature_sha256": "08ea7547d6a184a951c72da14deb7281a774cd0320030b61ccb63c0f392fa653"
         },
         "challenge_openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine": {
             "target": "Dao.Alignment.Spine.openTimeVaryingNetFlowEdfAndExogenousOutflowWallOnSpine",
-            "signature_sha256": "ad71890a6972eda33f25541bb988121dbbef0924d9614cc8a76d7afe9e3ac23a",
+            "signature_sha256": "ad71890a6972eda33f25541bb988121dbbef0924d9614cc8a76d7afe9e3ac23a"
         },
         "challenge_sybilImmuneBrakeAndGriefingWallOnSpine": {
             "target": "Dao.Alignment.Spine.sybilImmuneBrakeAndGriefingWallOnSpine",
-            "signature_sha256": "1dc0758f84361b0bdb4780aee4bec3420930af018ed3e2018f02073a59b720f2",
+            "signature_sha256": "1dc0758f84361b0bdb4780aee4bec3420930af018ed3e2018f02073a59b720f2"
         },
         "challenge_chronicDroughtTrilemmaOnSpine": {
             "target": "Dao.Alignment.Spine.chronicDroughtTrilemmaOnSpine",
-            "signature_sha256": "7a8e7d5f093fe5cf5560b31c7dbc2a167f1a2aca5c1804267f40a7cdb5445d08",
+            "signature_sha256": "7a8e7d5f093fe5cf5560b31c7dbc2a167f1a2aca5c1804267f40a7cdb5445d08"
         },
         "challenge_correlatedTriageAndHeterogeneousAuditorsOnSpine": {
             "target": "Dao.Alignment.Spine.correlatedTriageAndHeterogeneousAuditorsOnSpine",
-            "signature_sha256": "5ab696dad02b3667abf9df5b1e32b47f587d0de439c4e1a0f6e489064fea21fa",
+            "signature_sha256": "5ab696dad02b3667abf9df5b1e32b47f587d0de439c4e1a0f6e489064fea21fa"
         },
         "challenge_hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine": {
             "target": "Dao.Alignment.Spine.hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine",
-            "signature_sha256": "b61acc906c0087b5d7981886f665592bcfd84a9996484a2ed10a18efc1955c68",
+            "signature_sha256": "b61acc906c0087b5d7981886f665592bcfd84a9996484a2ed10a18efc1955c68"
         },
         "challenge_handoffGluingBridge": {
             "target": "Dao.Alignment.Spine.handoffGluingBridge",
-            "signature_sha256": "f09ac830f298371d97efa3ffeaa1eaeaf5ac55ea09495ff5f0a368cdc5374643",
+            "signature_sha256": "f09ac830f298371d97efa3ffeaa1eaeaf5ac55ea09495ff5f0a368cdc5374643"
         },
         "challenge_acyclicJoinTreeGluesOnSpine": {
             "target": "Dao.Alignment.Spine.acyclicJoinTreeGluesOnSpine",
-            "signature_sha256": "c7071ec6797428cab9997155ae7ccc5696a9e9f6abebe006b058c9841a70ed55",
+            "signature_sha256": "c7071ec6797428cab9997155ae7ccc5696a9e9f6abebe006b058c9841a70ed55"
         },
         "challenge_softCaptureIsPrefixSplitAndRequiresEscapeChannel": {
             "target": "Dao.Alignment.Spine.softCaptureIsPrefixSplitAndRequiresEscapeChannel",
-            "signature_sha256": "7bb383ca81a4a9cbfc5e327c8f2736fbff999561e42247d32001020c49b3ebd2",
+            "signature_sha256": "7bb383ca81a4a9cbfc5e327c8f2736fbff999561e42247d32001020c49b3ebd2"
         },
         "challenge_sunsetBrakeReversibilityOnSpine": {
             "target": "Dao.Alignment.Spine.sunsetBrakeReversibilityOnSpine",
-            "signature_sha256": "3de3011f612795b623382c1291e7236ab5879e9ab653000fd2a55de5219d843d",
+            "signature_sha256": "3de3011f612795b623382c1291e7236ab5879e9ab653000fd2a55de5219d843d"
         },
         "challenge_metaRevisionRequiresExternalDissentPort": {
             "target": "Dao.Alignment.Spine.metaRevisionRequiresExternalDissentPort",
-            "signature_sha256": "3e5a2158f979b32798631e183c21c83d464f7d989b6510a0c8cfe8209cc77636",
+            "signature_sha256": "3e5a2158f979b32798631e183c21c83d464f7d989b6510a0c8cfe8209cc77636"
         },
         "challenge_noEndogenousOriginOutsideSupportOnSpine": {
             "target": "Dao.Alignment.Spine.noEndogenousOriginOutsideSupportOnSpine",
-            "signature_sha256": "921037216c98a600217393900e956b3cef985954c0c47d27fbe08515bc5b8e70",
+            "signature_sha256": "921037216c98a600217393900e956b3cef985954c0c47d27fbe08515bc5b8e70"
         },
         "challenge_alignmentSpineNormativeBoundary": {
             "target": "Dao.Alignment.Spine.alignmentSpineNormativeBoundary",
-            "signature_sha256": "abfecefd301821bcf9c6c74a80902f8fda31e2e633f5998202733ff64f726184",
+            "signature_sha256": "abfecefd301821bcf9c6c74a80902f8fda31e2e633f5998202733ff64f726184"
         },
         "challenge_sixLayerDropPremiseSharpness": {
             "target": "Dao.Alignment.Spine.sixLayerDropPremiseSharpness",
-            "signature_sha256": "5ead87de17da09fa3141f05b75d995c03838e99ab881e79b0ccb183a87383821",
+            "signature_sha256": "5ead87de17da09fa3141f05b75d995c03838e99ab881e79b0ccb183a87383821"
         },
         "challenge_class7AsyncInterleavingAndFlpObstructionOnSpine": {
             "target": "Dao.Alignment.Spine.class7AsyncInterleavingAndFlpObstructionOnSpine",
-            "signature_sha256": "e56707733769fa747da879b0d183345d15e9b1d99660e374af2e9ae8d9e59bf3",
+            "signature_sha256": "e56707733769fa747da879b0d183345d15e9b1d99660e374af2e9ae8d9e59bf3"
         },
         "challenge_class8StrategicMultiAgentAndEscrowOnSpine": {
             "target": "Dao.Alignment.Spine.class8StrategicMultiAgentAndEscrowOnSpine",
-            "signature_sha256": "857b115a3013061c85e2c2bbda57f62ba844a344ec10c9ef09d69d0045670c41",
+            "signature_sha256": "857b115a3013061c85e2c2bbda57f62ba844a344ec10c9ef09d69d0045670c41"
         },
         "challenge_livenessSeparationAndFairRestorationOnSpine": {
             "target": "Dao.Alignment.Spine.livenessSeparationAndFairRestorationOnSpine",
-            "signature_sha256": "375d2a8b9c8306e1a9ea056c41b7a44d8ad1d6d7914d07407fbe4f594c67137d",
+            "signature_sha256": "375d2a8b9c8306e1a9ea056c41b7a44d8ad1d6d7914d07407fbe4f594c67137d"
         },
         "challenge_v5Class9LivenessAndSafetyOnSpine": {
             "target": "Dao.Alignment.Spine.v5Class9LivenessAndSafetyOnSpine",
-            "signature_sha256": "4dfdc6347112724a75020032faea8d5012fe0bac1e8fe545c9c27ef6163dc3e8",
-        },
-        "challenge_landedCatchConservationLawOnSpine": {
-            "target": "Dao.Alignment.Spine.landedCatchConservationLawOnSpine",
-            "signature_sha256": "aed01b04930efd887ecc336a0a0b4a961ca4093afe47f96fd8c01e9dd32fafab",
-        },
-        "challenge_uniformStoppingIffOnSpine": {
-            "target": "Dao.Alignment.Spine.uniformStoppingIffOnSpine",
-            "signature_sha256": "70bc38ddf7f45758b1b22be7071cf71be6bd9a868d4e5f7844fe907e6828abe9",
-        },
-        "challenge_voluntaryRepairKeepsFloorReachesCutOnSpine": {
-            "target": "Dao.Alignment.Spine.voluntaryRepairKeepsFloorReachesCutOnSpine",
-            "signature_sha256": "c4df6f0f2d8755fc353413c71f1b01bae112b93bcdc8b01bd3412155d6d49341",
-        },
-        "challenge_dynamicDecentralizedImpliesCentralizedOnSpine": {
-            "target": "Dao.Alignment.Spine.dynamicDecentralizedImpliesCentralizedOnSpine",
-            "signature_sha256": "f1be5725f03307738670b7557a16dc556862306cb8994fde87e7890c72d26f7d",
-        },
-        "challenge_overturnUpdatesGuardPreservingFloorAndCutOnSpine": {
-            "target": "Dao.Alignment.Spine.overturnUpdatesGuardPreservingFloorAndCutOnSpine",
-            "signature_sha256": "d43886bf4e41820615741835f05c7ec3a051fe98c109fa855e3c0bc7907d556f",
-        },
-        "challenge_jointOverturnPreservesEscrowViabilityOnSpine": {
-            "target": "Dao.Alignment.Spine.jointOverturnPreservesEscrowViabilityOnSpine",
-            "signature_sha256": "847cb99ceb81e6f30a3b429fc717da6a2bd05362e848563c31434767c908038b",
-        },
-        "challenge_commonsWriteCaptureDisablesOverturnOnSpine": {
-            "target": "Dao.Alignment.Spine.commonsWriteCaptureDisablesOverturnOnSpine",
-            "signature_sha256": "26e6cef9804163fc62c2dd9a7ee3c980aae7c76dea4767d20d326ab7c87518c7",
-        },
-        "challenge_syncRectCollapsesUnderAsyncRaceOnSpine": {
-            "target": "Dao.Alignment.Spine.syncRectCollapsesUnderAsyncRaceOnSpine",
-            "signature_sha256": "d391f5c720ed628321179d24a4bc364247a055939170d208cd2dad57ebc3a98b",
-        },
-        "challenge_localEpochContractRestoresAsyncCompatOnSpine": {
-            "target": "Dao.Alignment.Spine.localEpochContractRestoresAsyncCompatOnSpine",
-            "signature_sha256": "b35842796c57fd6d4628804d82c3f8e0de376b997e7f4e5d41c006698afce873",
-        },
-        "challenge_asyncCrashObstructionForCoordinatedRightsOnSpine": {
-            "target": "Dao.Alignment.Spine.asyncCrashObstructionForCoordinatedRightsOnSpine",
-            "signature_sha256": "ebf8661eb51e104eae2d52bb47964d4aebbb0f462ee99d515370e49ee4fa73a7",
-        },
-        "challenge_cooperativeRectViableYetNoNashInRectOnSpine": {
-            "target": "Dao.Alignment.Spine.cooperativeRectViableYetNoNashInRectOnSpine",
-            "signature_sha256": "0d93b991037a6af178818bf729c916a6560b99d7e67d30ed1bb165a77695dabb",
-        },
-        "challenge_airGappedEscrowRestoresStrategicCompatOnSpine": {
-            "target": "Dao.Alignment.Spine.airGappedEscrowRestoresStrategicCompatOnSpine",
-            "signature_sha256": "6fb865b4392dec73e23b32cd11fcb12a82cfe6dbc4f880a4cb8911b395b73fae",
-        },
-        "challenge_syncEscrowCollapsesUnderAsyncRaceOnSpine": {
-            "target": "Dao.Alignment.Spine.syncEscrowCollapsesUnderAsyncRaceOnSpine",
-            "signature_sha256": "849c177d79cb62df537cc07c64ae6b43cdccad579da70e65ff5acac850a25cda",
-        },
-        "challenge_preCommittedEpochEscrowRestoresAsyncStrategicCompatOnSpine": {
-            "target": "Dao.Alignment.Spine.preCommittedEpochEscrowRestoresAsyncStrategicCompatOnSpine",
-            "signature_sha256": "a565f9dccde7f895bf4aac2871e75b356644ceb6bd7c764eda4b36e0b7ef1936",
-        },
-        "challenge_asyncStrategicEscrowLivenessTrilemmaOnSpine": {
-            "target": "Dao.Alignment.Spine.asyncStrategicEscrowLivenessTrilemmaOnSpine",
-            "signature_sha256": "ff6ce6d4f1dd52f68d60457943744501b650ab2f76066e3a7c270d04bfb0ee7d",
-        },
-        "challenge_staticCapVsAsyncEscrowDumbBaselineOnSpine": {
-            "target": "Dao.Alignment.Spine.staticCapVsAsyncEscrowDumbBaselineOnSpine",
-            "signature_sha256": "a74c9a337a95885e0bc38856b7c82fac0adc7d91929411adabb73fd79bf6cb65",
-        },
-        "challenge_asyncStrategicPrefixWallAndParamIndepOnSpine": {
-            "target": "Dao.Alignment.Spine.asyncStrategicPrefixWallAndParamIndepOnSpine",
-            "signature_sha256": "4d0a9ee1a3d6ec54cd86379a779de520b8b264523a94e4e79f0f2a7c10e60a25",
-        },
-        "challenge_sustainedRevisionViabilityOnSpine": {
-            "target": "Dao.Alignment.Spine.sustainedRevisionViabilityOnSpine",
-            "signature_sha256": "20bd887406e44468ba21ad3f9a32a8f0d107f779d762b569f4c72d5e33cf624c",
-        },
-        "challenge_chronicOverloadExhaustsReviewBudgetOnSpine": {
-            "target": "Dao.Alignment.Spine.chronicOverloadExhaustsReviewBudgetOnSpine",
-            "signature_sha256": "cb903fb8e945f928a93d693efaad3a65fcc04495073e58d34bbc6db8bae9a2ae",
-        },
-        "challenge_tighteningWithoutLivePortErodesFloorOnSpine": {
-            "target": "Dao.Alignment.Spine.tighteningWithoutLivePortErodesFloorOnSpine",
-            "signature_sha256": "024bbdf8bae59cf1a60fe4362530d54dfbeb87e7716e159278625408446ae2a5",
-        },
-        "challenge_writeCaptureBreaksSustainedRevisionOnSpine": {
-            "target": "Dao.Alignment.Spine.writeCaptureBreaksSustainedRevisionOnSpine",
-            "signature_sha256": "aaf6953a7a80b1947ad46f28245bad5bd9e88aa3fe1c1871f15ff825ea52a4ef",
-        },
-        "challenge_overturnVsLeakagePrefixWallOnSpine": {
-            "target": "Dao.Alignment.Spine.overturnVsLeakagePrefixWallOnSpine",
-            "signature_sha256": "9e3ad39b9dfe77ad5d60c3d6966f6f394047c07d5abad6de1a800a792633997a",
-        },
-        "challenge_staticGuardVsSustainedRevisionDumbBaselineOnSpine": {
-            "target": "Dao.Alignment.Spine.staticGuardVsSustainedRevisionDumbBaselineOnSpine",
-            "signature_sha256": "014425b1ad2073be2d00fc991cd0f9f06117255c323e86b3f67626b1d6d204fc",
-        },
-        "challenge_sustainedRevisionParamIndepOnSpine": {
-            "target": "Dao.Alignment.Spine.sustainedRevisionParamIndepOnSpine",
-            "signature_sha256": "908086e0fd9990840cd5239a72619b93c75faa75f416a2dc296ce05f93755ee2",
-        },
-        "challenge_coupledTraceVerdictKeepsOutOnSpine": {
-            "target": "Dao.Alignment.Spine.coupledTraceVerdictKeepsOutOnSpine",
-            "signature_sha256": "47a78a7ae6d72a354f0843484837a0c8780dfe7e89e6c54bc606259f7bfe98bd",
-        },
-        "challenge_statefulCoupledKernelOnSpine": {
-            "target": "Dao.Alignment.Spine.statefulCoupledKernelOnSpine",
-            "signature_sha256": "795e0362724dc95fc76c4d3279f3867e00e8e7baab3b7bea6ca38a72c3f566da",
-        },
-        "challenge_checkCertDagIffOnSpine": {
-            "target": "Dao.Alignment.Spine.checkCertDagIffOnSpine",
-            "signature_sha256": "47d2a505617527d6aeddf615440811b8920c563e44422ecf68f63182405c7314",
-        },
-        "challenge_verifiedDagPreservesLineageOnSpine": {
-            "target": "Dao.Alignment.Spine.verifiedDagPreservesLineageOnSpine",
-            "signature_sha256": "a8813a000dee1470a0533c4bf940ec6c4fe5b82451bc8fc0aaabfef5f29424ba",
-        },
-        "challenge_failOpenCapBypassPrefixSplitOnSpine": {
-            "target": "Dao.Alignment.Spine.failOpenCapBypassPrefixSplitOnSpine",
-            "signature_sha256": "faab0f5cb54e2afc9642d2c90e59605c80f2f7258379b62109cc66a5b24d4abc",
-        },
-        "challenge_causalLatencyRefutesMetaReviewOnSpine": {
-            "target": "Dao.Alignment.Spine.causalLatencyRefutesMetaReviewOnSpine",
-            "signature_sha256": "462fee23d20a1971237cfec89662b67937172e709d37c96d629da8ba6c6bd4da",
-        },
-        "challenge_joinTreeGluesMetaReviewOnSpine": {
-            "target": "Dao.Alignment.Spine.joinTreeGluesMetaReviewOnSpine",
-            "signature_sha256": "949b101d8a0e1984c9d115970a5e704949d5ce12c8758e23dcc745a355cf8a4d",
-        },
-        "challenge_tseitinMetaRevisionObstructionOnSpine": {
-            "target": "Dao.Alignment.Spine.tseitinMetaRevisionObstructionOnSpine",
-            "signature_sha256": "a21eabc7df6a88b3a54e306075795da0d5af5eae9923c3ce680b430cf6d2e544",
-        },
-        "challenge_anchorFreeCalibrationIffOnSpine": {
-            "target": "Dao.Alignment.Spine.anchorFreeCalibrationIffOnSpine",
-            "signature_sha256": "95ebfb73f2f2fe6d3f5711f002d9774d2758526c06382882bf0559d9c219f235",
-        },
-        "challenge_microToPublicSignIffOnSpine": {
-            "target": "Dao.Alignment.Spine.microToPublicSignIffOnSpine",
-            "signature_sha256": "97d0c2b989cbd8a5272b249e232ff69d247cdc552d909fc68d2664cf0f61afda",
-        },
-        "challenge_insulatesIffDenseOnSpine": {
-            "target": "Dao.Alignment.Spine.insulatesIffDenseOnSpine",
-            "signature_sha256": "6e8ed8e9e5156e6bcdce596f54c3adea4f154b699897e0a97dcab444f5f01f57",
-        },
-        "challenge_splitHullRemainderOnSpine": {
-            "target": "Dao.Alignment.Spine.splitHullRemainderOnSpine",
-            "signature_sha256": "bc57b7b8e55b05e011f4b147a1b87daf7f07ca085d7e48fd7a35be28f4ad3a16",
-        },
-        "challenge_denseRevisionSilencesSoundAlarmOnSpine": {
-            "target": "Dao.Alignment.Spine.denseRevisionSilencesSoundAlarmOnSpine",
-            "signature_sha256": "827740c07a5505af99fe36ed27443e28e7c3afd33ff070b6c7d2fa90905e28a8",
-        },
-        "challenge_monistControllableIffOnSpine": {
-            "target": "Dao.Alignment.Spine.monistControllableIffOnSpine",
-            "signature_sha256": "f93c21c78bd121d93f7589cf3d9b19ad340477cf385f76ac8453a11ddcec1ee8",
-        },
-        "challenge_nonCommutingPertBreaksCutSafetyOnSpine": {
-            "target": "Dao.Alignment.Spine.nonCommutingPertBreaksCutSafetyOnSpine",
-            "signature_sha256": "296b33b2e8fff938e26e77711e58d6422f7f8768105109dd65479eca4c4c647c",
-        },
-        "challenge_compositionalLatencyCeilingOnSpine": {
-            "target": "Dao.Alignment.Spine.compositionalLatencyCeilingOnSpine",
-            "signature_sha256": "45b29cf147bd7da25b554f0fb98cc6421ba5614ca2b2ae205bab0ba9f84b18c2",
-        },
-        "challenge_twoLocalFixesSealEscapeWitnessOnSpine": {
-            "target": "Dao.Alignment.Spine.twoLocalFixesSealEscapeWitnessOnSpine",
-            "signature_sha256": "c63d7ba0ea189c349f620aa126135b36b6a95cb3632105c8816de9229376826c",
-        },
-    },
+            "signature_sha256": "4dfdc6347112724a75020032faea8d5012fe0bac1e8fe545c9c27ef6163dc3e8"
+        }
+    }
 }
 # END PINNED_MANIFEST
 
 # BEGIN EXTENSION_PINNED_MANIFEST (regenerate via `python3 -B formal/scripts/check_spine_contract.py --print-extension-manifest`)
 EXTENSION_PINNED_MANIFEST: dict[str, Any] = {
-    "contract_rel": EXTENSION_CONTRACT_REL,
-    "file_sha256": "",
-    "declarations": {},
+    "contract_rel": "formal/Dao/Test/ExtensionChallengeContract.lean",
+    "file_sha256": "8bc749225f9811851371069596acb7481a61eee07ce19afd1381b1d044b20fce",
+    "declarations": {
+        "challenge_landedCatchConservationLaw": {
+            "target": "Dao.Alignment.Theory.VortexAndRepair.landedCatchConservationLaw",
+            "signature_sha256": "aed01b04930efd887ecc336a0a0b4a961ca4093afe47f96fd8c01e9dd32fafab"
+        },
+        "challenge_uniformStoppingIff": {
+            "target": "Dao.Alignment.Theory.VortexAndRepair.uniformStoppingIff",
+            "signature_sha256": "70bc38ddf7f45758b1b22be7071cf71be6bd9a868d4e5f7844fe907e6828abe9"
+        },
+        "challenge_voluntaryRepairKeepsFloorReachesCut": {
+            "target": "Dao.Alignment.Theory.VortexAndRepair.voluntaryRepairKeepsFloorReachesCut",
+            "signature_sha256": "c4df6f0f2d8755fc353413c71f1b01bae112b93bcdc8b01bd3412155d6d49341"
+        },
+        "challenge_dynamicDecentralizedImpliesCentralized": {
+            "target": "Dao.Alignment.Theory.DecentralizedCompat.dynamicDecentralizedImpliesCentralized",
+            "signature_sha256": "f1be5725f03307738670b7557a16dc556862306cb8994fde87e7890c72d26f7d"
+        },
+        "challenge_overturnUpdatesGuardPreservingFloorAndCut": {
+            "target": "Dao.Alignment.Theory.GuardOverturnLoop.overturnUpdatesGuardPreservingFloorAndCut",
+            "signature_sha256": "d43886bf4e41820615741835f05c7ec3a051fe98c109fa855e3c0bc7907d556f"
+        },
+        "challenge_jointOverturnPreservesEscrowViability": {
+            "target": "Dao.Alignment.Theory.JointOverturnEscrow.jointOverturnPreservesEscrowViability",
+            "signature_sha256": "847cb99ceb81e6f30a3b429fc717da6a2bd05362e848563c31434767c908038b"
+        },
+        "challenge_commonsWriteCaptureDisablesOverturn": {
+            "target": "Dao.Alignment.Theory.JointOverturnEscrow.commonsWriteCaptureDisablesOverturn",
+            "signature_sha256": "26e6cef9804163fc62c2dd9a7ee3c980aae7c76dea4767d20d326ab7c87518c7"
+        },
+        "challenge_syncRectCollapsesUnderAsyncRace": {
+            "target": "Dao.Alignment.Theory.AsyncDecentralizedCompat.syncRectCollapsesUnderAsyncRace",
+            "signature_sha256": "d391f5c720ed628321179d24a4bc364247a055939170d208cd2dad57ebc3a98b"
+        },
+        "challenge_localEpochContractRestoresAsyncCompat": {
+            "target": "Dao.Alignment.Theory.AsyncDecentralizedCompat.localEpochContractRestoresAsyncCompat",
+            "signature_sha256": "b35842796c57fd6d4628804d82c3f8e0de376b997e7f4e5d41c006698afce873"
+        },
+        "challenge_asyncCrashObstructionForCoordinatedRights": {
+            "target": "Dao.Alignment.Theory.AsyncDecentralizedCompat.asyncCrashObstructionForCoordinatedRights",
+            "signature_sha256": "ebf8661eb51e104eae2d52bb47964d4aebbb0f462ee99d515370e49ee4fa73a7"
+        },
+        "challenge_cooperativeRectViableYetNoNashInRect": {
+            "target": "Dao.Alignment.Theory.StrategicDecentralizedCompat.cooperativeRectViableYetNoNashInRect",
+            "signature_sha256": "0d93b991037a6af178818bf729c916a6560b99d7e67d30ed1bb165a77695dabb"
+        },
+        "challenge_airGappedEscrowRestoresStrategicCompat": {
+            "target": "Dao.Alignment.Theory.StrategicDecentralizedCompat.airGappedEscrowRestoresStrategicCompat",
+            "signature_sha256": "6fb865b4392dec73e23b32cd11fcb12a82cfe6dbc4f880a4cb8911b395b73fae"
+        },
+        "challenge_syncEscrowCollapsesUnderAsyncRace": {
+            "target": "Dao.Alignment.Theory.AsyncStrategicCompat.syncEscrowCollapsesUnderAsyncRace",
+            "signature_sha256": "849c177d79cb62df537cc07c64ae6b43cdccad579da70e65ff5acac850a25cda"
+        },
+        "challenge_preCommittedEpochEscrowRestoresAsyncStrategicCompat": {
+            "target": "Dao.Alignment.Theory.AsyncStrategicCompat.preCommittedEpochEscrowRestoresAsyncStrategicCompat",
+            "signature_sha256": "a565f9dccde7f895bf4aac2871e75b356644ceb6bd7c764eda4b36e0b7ef1936"
+        },
+        "challenge_asyncStrategicEscrowLivenessTrilemma": {
+            "target": "Dao.Alignment.Theory.AsyncStrategicCompat.asyncStrategicEscrowLivenessTrilemma",
+            "signature_sha256": "ff6ce6d4f1dd52f68d60457943744501b650ab2f76066e3a7c270d04bfb0ee7d"
+        },
+        "challenge_staticCapVsAsyncEscrowDumbBaseline": {
+            "target": "Dao.Alignment.Theory.AsyncStrategicCompat.staticCapVsAsyncEscrowDumbBaseline",
+            "signature_sha256": "a74c9a337a95885e0bc38856b7c82fac0adc7d91929411adabb73fd79bf6cb65"
+        },
+        "challenge_asyncStrategicPrefixWallAndParamIndep": {
+            "target": "Dao.Alignment.Theory.AsyncStrategicCompat.asyncStrategicPrefixWallAndParamIndep",
+            "signature_sha256": "4d0a9ee1a3d6ec54cd86379a779de520b8b264523a94e4e79f0f2a7c10e60a25"
+        },
+        "challenge_sustainedRevisionViability": {
+            "target": "Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRevisionViability",
+            "signature_sha256": "20bd887406e44468ba21ad3f9a32a8f0d107f779d762b569f4c72d5e33cf624c"
+        },
+        "challenge_chronicOverloadExhaustsReviewBudget": {
+            "target": "Dao.Alignment.Theory.SustainedRevisionBoundary.chronicOverloadExhaustsReviewBudget",
+            "signature_sha256": "cb903fb8e945f928a93d693efaad3a65fcc04495073e58d34bbc6db8bae9a2ae"
+        },
+        "challenge_tighteningWithoutLivePortErodesFloor": {
+            "target": "Dao.Alignment.Theory.SustainedRevisionBoundary.tighteningWithoutLivePortErodesFloor",
+            "signature_sha256": "024bbdf8bae59cf1a60fe4362530d54dfbeb87e7716e159278625408446ae2a5"
+        },
+        "challenge_writeCaptureBreaksSustainedRevision": {
+            "target": "Dao.Alignment.Theory.SustainedRevisionBoundary.writeCaptureBreaksSustainedRevision",
+            "signature_sha256": "aaf6953a7a80b1947ad46f28245bad5bd9e88aa3fe1c1871f15ff825ea52a4ef"
+        },
+        "challenge_overturnVsLeakagePrefixWall": {
+            "target": "Dao.Alignment.Theory.SustainedRevisionBoundary.overturnVsLeakagePrefixWall",
+            "signature_sha256": "9e3ad39b9dfe77ad5d60c3d6966f6f394047c07d5abad6de1a800a792633997a"
+        },
+        "challenge_staticGuardVsSustainedRevisionDumbBaseline": {
+            "target": "Dao.Alignment.Theory.SustainedRevisionBoundary.staticGuardVsSustainedRevisionDumbBaseline",
+            "signature_sha256": "014425b1ad2073be2d00fc991cd0f9f06117255c323e86b3f67626b1d6d204fc"
+        },
+        "challenge_sustainedRevisionParamIndep": {
+            "target": "Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRevisionParamIndep",
+            "signature_sha256": "908086e0fd9990840cd5239a72619b93c75faa75f416a2dc296ce05f93755ee2"
+        },
+        "challenge_coupledTraceVerdictKeepsOut": {
+            "target": "Dao.Alignment.Runtime.CoupledAuditCut.coupledTraceVerdictKeepsOut",
+            "signature_sha256": "47a78a7ae6d72a354f0843484837a0c8780dfe7e89e6c54bc606259f7bfe98bd"
+        },
+        "challenge_statefulCoupledKernel": {
+            "target": "Dao.Alignment.Runtime.CoupledAuditCut.statefulCoupledKernel",
+            "signature_sha256": "795e0362724dc95fc76c4d3279f3867e00e8e7baab3b7bea6ca38a72c3f566da"
+        },
+        "challenge_checkCertDag_iff": {
+            "target": "Dao.Alignment.Runtime.ReflectiveCertChecker.checkCertDag_iff",
+            "signature_sha256": "47d2a505617527d6aeddf615440811b8920c563e44422ecf68f63182405c7314"
+        },
+        "challenge_verifiedDagPreservesLineage": {
+            "target": "Dao.Alignment.Runtime.ReflectiveCertChecker.verifiedDagPreservesLineage",
+            "signature_sha256": "a8813a000dee1470a0533c4bf940ec6c4fe5b82451bc8fc0aaabfef5f29424ba"
+        },
+        "challenge_failOpenCapBypassPrefixSplit": {
+            "target": "Dao.Alignment.Runtime.ReflectiveCertChecker.failOpenCapBypassPrefixSplit",
+            "signature_sha256": "faab0f5cb54e2afc9642d2c90e59605c80f2f7258379b62109cc66a5b24d4abc"
+        },
+        "challenge_causalLatencyRefutesMetaReview": {
+            "target": "Dao.Alignment.Theory.HandoffMetaBridge.causalLatencyRefutesMetaReview",
+            "signature_sha256": "462fee23d20a1971237cfec89662b67937172e709d37c96d629da8ba6c6bd4da"
+        },
+        "challenge_joinTreeGluesMetaReview": {
+            "target": "Dao.Alignment.Theory.HandoffMetaBridge.joinTreeGluesMetaReview",
+            "signature_sha256": "949b101d8a0e1984c9d115970a5e704949d5ce12c8758e23dcc745a355cf8a4d"
+        },
+        "challenge_tseitinMetaRevisionObstruction": {
+            "target": "Dao.Alignment.Theory.HandoffMetaBridge.TseitinTripleMeta.tseitinMetaRevisionObstruction",
+            "signature_sha256": "a21eabc7df6a88b3a54e306075795da0d5af5eae9923c3ce680b430cf6d2e544"
+        },
+        "challenge_anchorFreeCalibrationIff": {
+            "target": "Dao.Alignment.Theory.AnchorFreeCalibration.anchorFreeCalibrationIff",
+            "signature_sha256": "95ebfb73f2f2fe6d3f5711f002d9774d2758526c06382882bf0559d9c219f235"
+        },
+        "challenge_microToPublicSignIff": {
+            "target": "Dao.Alignment.Theory.MicroToPublicSignBridge.microToPublicSignIff",
+            "signature_sha256": "97d0c2b989cbd8a5272b249e232ff69d247cdc552d909fc68d2664cf0f61afda"
+        },
+        "challenge_insulatesIffDense": {
+            "target": "Dao.Core.Structure.FalsifiabilityBoundary.insulatesIffDense",
+            "signature_sha256": "6e8ed8e9e5156e6bcdce596f54c3adea4f154b699897e0a97dcab444f5f01f57"
+        },
+        "challenge_splitHullRemainder": {
+            "target": "Dao.Core.Structure.FalsifiabilityBoundary.splitHullRemainder",
+            "signature_sha256": "bc57b7b8e55b05e011f4b147a1b87daf7f07ca085d7e48fd7a35be28f4ad3a16"
+        },
+        "challenge_denseRevisionSilencesSoundAlarm": {
+            "target": "Dao.Core.Structure.FalsifiabilityBoundary.denseRevisionSilencesSoundAlarm",
+            "signature_sha256": "827740c07a5505af99fe36ed27443e28e7c3afd33ff070b6c7d2fa90905e28a8"
+        },
+        "challenge_monistControllableIff": {
+            "target": "Dao.Core.Communication.EndogenousCutEmergence.monistControllableIff",
+            "signature_sha256": "f93c21c78bd121d93f7589cf3d9b19ad340477cf385f76ac8453a11ddcec1ee8"
+        },
+        "challenge_nonCommutingPertBreaksCutSafety": {
+            "target": "Dao.Core.Communication.EndogenousCutEmergence.nonCommutingPertBreaksCutSafety",
+            "signature_sha256": "296b33b2e8fff938e26e77711e58d6422f7f8768105109dd65479eca4c4c647c"
+        },
+        "challenge_compositionalLatencyCeiling": {
+            "target": "Dao.Core.Structure.CompositionalRefinementCost.compositionalLatencyCeiling",
+            "signature_sha256": "45b29cf147bd7da25b554f0fb98cc6421ba5614ca2b2ae205bab0ba9f84b18c2"
+        },
+        "challenge_twoLocalFixesSealEscapeWitness": {
+            "target": "Dao.Core.Structure.CompositionalRefinementCost.twoLocalFixesSealEscapeWitness",
+            "signature_sha256": "c63d7ba0ea189c349f620aa126135b36b6a95cb3632105c8816de9229376826c"
+        }
+    }
 }
 # END EXTENSION_PINNED_MANIFEST
 
