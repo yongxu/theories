@@ -73,7 +73,7 @@ No downloads, paid APIs, GPU runs, or OSF posts were executed in this audit. Nex
 ### (a) `$0` Public Read-Only Dataset Downloads (No Paid APIs, Lightweight Local Compute)
 1. **Track B Calibration — `CAND-18` (NOAA GML / WMO CCL CO2 X2007 vs X2019)**: Small public-domain calibration tables via `getresults.php` / `getresultsx2007.php` to test retrospective scale-drift auditing.
 2. **Track B Public-Sign — `CAND-20` (OSV.dev permissive subset + NIST NVD API 2.0)**: Bounded JSON snapshot strictly from `CC0`/`MIT`/`BSD`/`Apache-2.0`/`CC-BY 4.0` feeds (excluding `CC-BY-NC-ND 4.0`) + rate-limited NVD API 2.0 queries to audit upstream-vs-converted enrichment lag.
-3. **Track A Prospective Pilot — `CAND-13` (Yeast Barcoded Lineage Evolution)**: Small CC-BY 4.0 *eLife* 2020 (`10.7554/eLife.61271`) source-data tables only (no bulk raw amplicon SRA downloads), paired with the frozen `q14-prospective-qold-benchmark-v2` harness.
+3. **Track A Prospective Pilot — `CAND-13` (Yeast Barcoded Lineage Evolution)**: Small CC-BY 4.0 *eLife* 2020 (`10.7554/eLife.61271`) source-data tables only (no bulk raw amplicon SRA downloads). **Do NOT run frozen `q14-prospective-qold-benchmark-v2` `evaluator.py` directly on external data:** it has two documented defects (unbound/non-strict refinement allowing `qnew := qold`, and `extra_observers` reserved-key overwrite; see [`ERRATUM.md`](../q14-prospective-qold-benchmark-v2/ERRATUM.md)), which must first be fixed in a new versioned harness under Ren's authorization.
 4. **Track B Scoped Check — `CAND-19` (Debian `.buildinfo` small sample)**: Small fixed list of `.buildinfo` manifests only (zero binary package rebuilds) to resolve `C4`.
 
 ### (b) Optional OSF Public Pre-Registration Timestamping
