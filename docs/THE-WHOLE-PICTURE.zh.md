@@ -30,7 +30,7 @@
 
 ## 什么站得住，到哪里为止
 
-- **证明。** 核心部分除了 Lean 本身的规则，不用任何公理。Lean 核对结论是否从前提推得出，核对不了前提是否合乎现实，也核对不了我们的话是否说准了那条定理。[索引](../formal/INDEX.md)写明每个模块的现状，包括哪些由另一个独立的检查器按现在的源文件确认过。2026-12-27 形式层的三分收口（含新增跨轴支柱、`70` 条签名锁定契约［`22` Tier-S + `48` Tier-E］与 `289` 项 `VERIFIED` 独立核回执［`strict_module_receipts.json` 共 `293` 条，含 `4` 项 `IMPORT_ONLY`］，同时保留 `验 ⊭`、`独 ⊭` 与 `L11` `open`）见[形式层三分圆满收口报告](design/shengsheng-boundary/FORMAL-CLOSURE-2026-12-27.zh.md)。
+- **证明。** 核心部分除了 Lean 本身的规则，不用任何公理。Lean 核对结论是否从前提推得出，核对不了前提是否合乎现实，也核对不了我们的话是否说准了那条定理。[索引](../formal/INDEX.md)写明每个模块的现状，包括哪些由另一个独立的检查器按现在的源文件确认过。2026-12-27 形式层的三分收口（含新增跨轴支柱、`70` 条签名锁定契约［`22` Tier-S + `48` Tier-E］与 `289` 项 `VERIFIED` 独立核回执［`strict_module_receipts.json` 共 `293` 条，含 `4` 项 `IMPORT_ONLY`］，同时保留 `验 ⊭`、`独 ⊭` 与 `L11` `open`）见[形式核心有界收束报告](design/shengsheng-boundary/FORMAL-CLOSURE-2026-12-27.zh.md)。
 - **《文》。** 写下的句子由一个很小的核来核对，其中一些与 Lean 定理对应。它还不能直接读平常的文章。[它要做什么，今天还做不到什么](../wen/README.md#aim)。
 - **敞镜。** 对结构化的东西，它是管用的：摘要、引用，以及在临时副本里真跑一遍撤销，看文件是否复原。没有证据表明它能评判平常的散文。[说明](../mirror/README.md)。
 - **由 Lean 写出的程序。** 有四个小的零导入、零浮点 WebAssembly 模块由 Lean 程序生成，均已在写明的边界内给出零公理精化或端到端声音性证明：**2 个已接运行时**——[裁决微核 `daoli_verified_verdict.wasm`](design/l4-verified-wasm-refinement.zh.md)与[全 21 动作治理执行器 `daoli_verified_gov_exec.wasm`](design/l4-verified-gov-exec-wasm.zh.md)（含动作溢出闭锁、双 WASM 步进契约与权威运行时接入及四方逐步比对）；**2 个仅独立发射/测试、无生产运行时调用方**——遗留 `DCERT\x01` 解析微核 `daoli_verified_dcert_parser.wasm` 与 P3-A 类型核校验微核 [`daoli_verified_xing.wasm`](design/p3-verified-xing-wasm.zh.md)（仅覆盖 `Sort`/`Pi`/`Var`-of-`Sort` 片段，已于 2026-12-27 增补 6 项 `#[]` 越界/畸形输入闭锁定理）。运行它们的宿主与 WASM 引擎、编译器、操作系统、硬件、外部时钟与密码学验证仍在证明之外，把平常的话变成结构化输入时漏掉的东西也不在。

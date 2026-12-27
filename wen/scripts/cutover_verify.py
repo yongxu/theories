@@ -3782,7 +3782,26 @@ def check_doc_ssot_sync(root: Path) -> dict[str, Any]:
 
 
 _INVALID_PASSED_STATUS_VERDICTS: frozenset[str] = frozenset(
-    {"PARTIAL", "DEFEATED", "INCONCLUSIVE", "QUARANTINED"}
+    {"PARTIAL", "DEFEATED", "INCONCLUSIVE", "QUARANTINED", "WITHDRAW", "MIXED"}
+)
+
+# Historical pre-schema empirical directories (2026-12-05..2026-12-15) that
+# predate empirical-verdict-manifest/v1 status.json and carry no ERRATUM.md.
+_HISTORICAL_PRE_SCHEMA_PASSED_DIRS: frozenset[str] = frozenset(
+    {
+        "empirical/agents/real-trace-pipeline",
+        "empirical/synthetic/ex8-paraphrase-canonical-lab",
+        "empirical/synthetic/inquiry-inheritance/alignment",
+        "empirical/synthetic/inquiry-inheritance/before-reserving",
+        "empirical/synthetic/inquiry-inheritance/before-reserving/asking/during",
+        "empirical/synthetic/inquiry-inheritance/feedback",
+        "empirical/synthetic/inquiry-inheritance/forms",
+        "empirical/synthetic/inquiry-inheritance/questions",
+        "empirical/synthetic/inquiry-inheritance/renewal",
+        "empirical/synthetic/learning-opportunities/readback",
+        "empirical/synthetic/multipolar-airgap-bootstrap",
+        "empirical/synthetic/prospective-daoli-neural-guard",
+    }
 )
 
 
@@ -3792,8 +3811,11 @@ def check_doc_contract_anti_drift(root: Path) -> dict[str, Any]:
         [[declaration_contracts]] count.
     (b) docs/TCB-ASSUMPTIONS.zh.md & docs/design/TCB-THREAT-MODEL.zh.md match
         formal/layers.toml contract count and formal/INDEX.md total .lean count.
-    (c) empirical/TESTS.md '## Passed' section has zero entries whose sibling
-        status.json overall_verdict is PARTIAL/DEFEATED/INCONCLUSIVE/QUARANTINED.
+    (c) empirical/TESTS.md unqualified '## Passed' table (before any '### '
+        subsection) has zero entries whose linked/sibling directory contains
+        ERRATUM.md, has status.json overall_verdict in
+        PARTIAL/DEFEATED/INCONCLUSIVE/QUARANTINED/WITHDRAW/MIXED, or lacks
+        status.json outside _HISTORICAL_PRE_SCHEMA_PASSED_DIRS.
     """
     root = root.resolve()
     errors: list[str] = []
@@ -3883,43 +3905,78 @@ def check_doc_contract_anti_drift(root: Path) -> dict[str, Any]:
             if doc_rel == "docs/TCB-ASSUMPTIONS.zh.md" and not l_vals:
                 errors.append(f"{doc_rel} missing formal/Dao/ total .lean count")
 
-    # (c) empirical/TESTS.md ## Passed vs status.json overall_verdict
+    # (c) empirical/TESTS.md unqualified ## Passed vs ERRATUM.md & status.json
     tests_en_path = root / "empirical" / "TESTS.md"
+    empirical_root = (root / "empirical").resolve()
     passed_checked = 0
     if not tests_en_path.is_file():
         errors.append("missing empirical/TESTS.md")
     else:
         t_txt = tests_en_path.read_text(encoding="utf-8", errors="replace")
         section: str | None = None
+        subsection: str | None = None
         for lineno, raw_line in enumerate(t_txt.splitlines(), 1):
             stripped = raw_line.strip()
             if stripped.startswith("## "):
                 section = stripped[3:].strip()
+                subsection = None
                 continue
-            if section != "Passed" or not stripped.startswith("|"):
+            if stripped.startswith("### "):
+                subsection = stripped[4:].strip()
                 continue
+            if section != "Passed" or subsection is not None or not stripped.startswith("|"):
+                continue
+            cells = [c.strip() for c in stripped.strip("|").split("|")]
+            if not cells or cells[0] == "Test" or all(
+                re.fullmatch(r":?-{3,}:?", c.replace(" ", "")) for c in cells
+            ):
+                continue
+            seen_dirs: set[Path] = set()
             for m_link in re.finditer(r"\]\(([^)#]+\.md)(?:#[^)]*)?\)", stripped):
                 rel = m_link.group(1)
                 if rel.startswith(("http://", "https://", "/")):
                     continue
-                target_md = (root / "empirical" / rel).resolve()
-                status_path = target_md.parent / "status.json"
+                target_md = (empirical_root / rel).resolve()
+                study_dir = target_md.parent
+                if study_dir in seen_dirs:
+                    continue
+                seen_dirs.add(study_dir)
+                try:
+                    rel_dir = study_dir.relative_to(root).as_posix()
+                except ValueError:
+                    rel_dir = str(study_dir)
+                try:
+                    study_dir.relative_to(empirical_root)
+                    in_empirical = True
+                except ValueError:
+                    in_empirical = False
+
+                if (study_dir / "ERRATUM.md").is_file():
+                    errors.append(
+                        f"empirical/TESTS.md:{lineno}: entry under unqualified '## Passed' links to directory with ERRATUM.md ({rel_dir})"
+                    )
+
+                status_path = study_dir / "status.json"
                 if not status_path.is_file():
+                    if in_empirical and study_dir.is_dir() and rel_dir not in _HISTORICAL_PRE_SCHEMA_PASSED_DIRS:
+                        errors.append(
+                            f"empirical/TESTS.md:{lineno}: entry under unqualified '## Passed' is missing status.json ({rel_dir})"
+                        )
                     continue
                 try:
                     status_data = json.loads(status_path.read_text(encoding="utf-8"))
                 except (OSError, ValueError) as exc:
                     errors.append(f"empirical/TESTS.md:{lineno}: unreadable {status_path.name}: {exc}")
-                    break
+                    continue
                 if not isinstance(status_data, dict):
-                    break
+                    errors.append(f"empirical/TESTS.md:{lineno}: non-object {status_path.name} ({rel_dir})")
+                    continue
                 verdict = status_data.get("overall_verdict")
                 passed_checked += 1
                 if isinstance(verdict, str) and verdict.upper() in _INVALID_PASSED_STATUS_VERDICTS:
                     errors.append(
-                        f"empirical/TESTS.md:{lineno}: entry under '## Passed' has status.json overall_verdict={verdict!r} ({rel})"
+                        f"empirical/TESTS.md:{lineno}: entry under unqualified '## Passed' has status.json overall_verdict={verdict!r} ({rel})"
                     )
-                break
 
     return {
         "ok": len(errors) == 0,

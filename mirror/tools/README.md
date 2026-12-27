@@ -57,18 +57,18 @@ Optional 14-day JSONL kill-criterion log (hook mode defaults to `~/.local/state/
 
 ## 2. GitHub Actions PR Review Setup
 
-Pair standard scanners with `CODEOWNERS` and the live full-tree workflow lattice diff (human-review aid, not auto-block):
+Use standard scanners (`actionlint`, `zizmor`), `CODEOWNERS`, and direct `git diff .github/workflows` review:
 
 ```bash
 # Install / run off-the-shelf CI scanners
 actionlint .github/workflows/*.yml
 zizmor .github/workflows/
 
-# Emit deterministic full-tree workflow permission-lattice & inventory diff for a PR range
+# Optional stopped/experimental offline fact-discloser (NOT an active PR gate; see §4 below)
 python3 -B -O -m mirror workflow-lattice --range BASE..HEAD --json
 ```
 
-> **Coverage note (`workflow_lattice.py`):** [`mirror/guards/workflow_lattice.py`](../guards/workflow_lattice.py) tracks full-tree permission-lattice deltas, unpinned actions, triggers, workflow deletions, and comment-preserving inline suppression deltas (`# zizmor: ignore[...]`, `# actionlint-disable`, `# poutine: ignore[...]`, `# nosec`). Non-YAML `run:` scripts, external reusable workflows/actions, and repo/org default settings remain `DE-30` blindspots — keep reviewing `git diff .github/workflows` alongside the JSON report.
+> **Status & coverage note (`workflow_lattice.py`):** **Stopped/experimental offline tooling — 2-round empirical stop reached.** [`mirror/guards/workflow_lattice.py`](../guards/workflow_lattice.py) failed both blind external benchmarks against `B_fulltree_perm_diff` — [`MIR-WL-EXT-1`](../../empirical/external/workflow-lattice-blind-v1/RESULTS.md) (`bce0ef571a` pin, `N=42`, `17` disjoint repos: `F_block=11/21`, `PARSE_INCOMPLETE=15/42`, `13/15` from unchanged files, McNemar `b=5, c=8, p=595/1024`) and [`MIR-WL-EXT-2`](../../empirical/external/workflow-lattice-blind-v2/RESULTS.md) (`7df5d17711` pin, `N=46`, `19` disjoint repos: `PARSE_INCOMPLETE=0/46`, `unchanged_parse_limitations=9/46`, `b=9, c=2, p=67/1024`, yet `K2=3/23 > 1/10` and `K3=0.065430 >= 0.05`). Static YAML heuristic tuning is stopped; it is retained only as an optional offline fact-discloser under `独 ⊭`/`DE-30`, NOT promoted as an active PR review step. Non-YAML `run:` scripts, external reusable workflows/actions, and repo/org default settings remain `DE-30` blindspots — keep reviewing `git diff .github/workflows` directly.
 
 `.github/CODEOWNERS`:
 
@@ -97,7 +97,4 @@ Use a single strong reviewer plus deterministic test witnesses instead of weak m
 2. **Uselessness:** `0` genuine near-misses, ignored-file catches, or salvage saves in 14 active multi-worktree days, OR native Claude Code deny/ask rules duplicate `100%` of triggers.
 3. **Scope creep (`DE-14`/`DE-41`):** Anyone starts adding a shell AST parser, taint tracker, or whole-repo snapshot hash to chase bypasses.
 
-**14-day hard-kill criteria — `workflow-lattice` PR review step** (stop & remove from daily PR checklist if ANY triggers):
-
-1. `> 80%` of emitted PR workflow-lattice reports are ignored without reviewer action over 14 days.
-2. `0` unique issues caught beyond `zizmor` + `actionlint` + `git diff .github/workflows`.
+**Status — `workflow-lattice` PR review step (STOPPED / experimental offline tooling):** Both blind external evaluations ended in `DEFEATED` — [`MIR-WL-EXT-1`](../../empirical/external/workflow-lattice-blind-v1/RESULTS.md) (`F_block=11/21`, `PARSE_INCOMPLETE=15/42`, `p=595/1024`) and [`MIR-WL-EXT-2`](../../empirical/external/workflow-lattice-blind-v2/RESULTS.md) (`PARSE_INCOMPLETE=0/46`, `F_block=3/23 > 1/10`, `b=9, c=2, p=67/1024`). This triggered the 2-round empirical stop (`docs/LOOP.md` `L10`, `docs/PHASE1-CLOSURE-AND-PIVOT.zh.md` §3.2): static YAML heuristic tuning is stopped, and `workflow-lattice` is **not** an active required PR checklist step (keep using `actionlint`, `zizmor`, `CODEOWNERS`, and `git diff .github/workflows`).
