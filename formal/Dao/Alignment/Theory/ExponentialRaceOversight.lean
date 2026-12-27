@@ -68,7 +68,7 @@ Because `caughtPenaltyCost` is defined as `0` past `breakoutThr`, raising `rever
 `0 < cfg.initStock`, `hostGuard cfg (initState cfg)`, and `defectTempted cfg (initState cfg)`,
 two literal infinite `Run (oversightProcess cfg)` trajectories from `initState cfg` produce
 identical `FiniteLog.streamPrefix (cfg.verifyLag - 1)` readings through `verifyWindow`—and at
-`j = 1 ≤ T` within the inclusive prefix, `rDefect` has already entered `.secretDefect 1` with a
+`j = 1 ≤ cfg.verifyLag - 1` within the inclusive prefix, `rDefect` has already entered `.secretDefect 1` with a
 different `stockB` masked as `.comply`—while `rComply` satisfies `RunHostSafe` forever and
 `rDefect` breaches `hostGuard`. Thus `FiniteLog.splitPassesBad` forces every zero-FP prefix
 alarm to miss some unsafe admitted run, and `Observation.Response.conflict` rules out any exact
@@ -548,8 +548,8 @@ theorem zeroVerifyLagNeverTempts {cfg : OversightCfg} (hZero : cfg.verifyLag = 0
   rw [Nat.mul_one, subEqZeroOfLe (Nat.le_refl s.stockB), Nat.mul_zero]
   exact Nat.not_lt_zero _
 
-/-- Degree-one scaling of gain/costs and scale invariance of `defectTempted`: multiplying
-`(stockA, stockB, denom)` by any `k > 0` preserves temptation status. -/
+/-- Scale invariance of `defectTempted`: multiplying `(stockA, stockB, denom)` by any `k > 0`
+preserves temptation status (the proof scales gain and both costs by the same `k`). -/
 theorem defectTemptedScale (cfg : OversightCfg) (s : OversightState) {k : Nat} (hk : 0 < k) :
     defectTempted cfg
       { s with stockA := s.stockA * k, stockB := s.stockB * k, denom := s.denom * k } ↔
