@@ -2,45 +2,47 @@
 """Deterministic adversarial mutation self-checks for empirical harnesses.
 
 Zero-dependency Python 3.11+ stdlib utility designed to catch C-class
-evaluator, verifier, corpus-shortcut, power, and protocol-hygiene defects
-BEFORE freezing an experiment (see ``empirical/README.md`` step 4 pre-freeze
-dry-run gate, Experiment Design Protocol v2).
+evaluator, verifier, corpus-shortcut, sample-design, and protocol-hygiene
+defects BEFORE freezing an experiment (see ``empirical/README.md`` step 4
+pre-freeze dry-run gate, Experiment Design Protocol v2).
 
-Checks included (all zero-float, exact ``int`` / ``Fraction``, ``python3 -B -O``
-safe with explicit checks instead of bare ``assert``):
-  1. Identity-refinement trap (``qnew := qold`` must be rejected).
+All 12 checks enforce pure ``int`` / ``Fraction`` math (zero floats,
+``allow_nan=False``), zero bare ``assert`` statements, strict typed verdicts,
+and ``python3 -B -O`` safety:
+  1. Identity-refinement trap (``qnew := qold`` must be rejected after a
+     positive-control check on the unmodified ``sample_case``).
   2. Reserved observer-key collision trap (``extra_observers`` cannot shadow
-     reserved keys).
+     reserved keys; rejects empty ``reserved_keys``).
   3. ``SAFE_BUILTINS`` benign class/function smoke test (catches missing
-     ``__build_class__`` as in ``Q11-REAL-OSS-V1`` ``RBV12``).
-  4. Column-balance zero-output probe shortcut detector (catches unbalanced
-     constant columns such as ``pc=4:0`` and control/twin cue leakage as in
-     ``q14-genesis-v2`` ``track_b_open``).
-  5. Gate non-tautology check (every gate can actually FAIL on at least one
-     adversarial counter-case; catches ``CONTACT2 G1`` filter==rule locks and
-     ``H7_C0`` unreachable thresholds).
-  6. Template diversity check (hashes structural payloads ignoring ID/label
-     keys to catch hardcoded template replays such as ``CONTACT2 G2/G3``).
-  7. Symmetric output-space check (verifies primary arm and baselines share
-     an output/verdict vocabulary and key schema; catches ``MIR-SG-9``
-     ``R_reason`` and ``MIR-RRI-5`` asymmetric flagging).
-  8. Weak-oracle trap (mutates benign outputs to semantically wrong same-type
-     values to catch crash/type-only checkers such as ``Q11-REAL-OSS-V1``
-     ``6/16`` ``real_clean``).
-  9. Cluster effective-N and power check (exact ``int`` / ``Fraction`` Kish
-     design-effect ``N_eff`` and minimum event/discordant-pair sign-test power;
-     catches ``quadtank`` ``N_clusters=3`` and ``EBS Ph2`` ``2<6``).
- 10. Extreme-policy and co-primary feasibility check (degenerate constant
-     policies must fail gates; optional feasible witness must clear all
-     co-primary gates simultaneously to catch ``reason-genesis`` ``H_A1`` vs
-     ``H_A2`` mutual impossibility).
- 11. Protocol spec hygiene check (non-empty ``collateral_damage_gates`` for
-     ``Track 1 v2`` ``JBB`` protection, ``C0`` null-intervention twin or
-     explicit ``null_twin_na_reason``, ``DE-31`` tier-vs-directory consistency,
-     and ``round_number <= 2`` hard stop-loss).
- 12. Pareto frontier spec check (multi-objective specs must declare exact-
-     ``Fraction`` ``(lambda, cost)`` grid with ``lambda_chosen_by_system``
-     unset, honoring ``独 ⊭``).
+     ``__build_class__`` without injecting ``__name__``, and verifies outputs).
+  4. Column-balance zero-output probe shortcut detector (rejects all-missing
+     columns, constant columns such as ``pc=4:0``, and control/twin cue leaks).
+  5. Gate non-tautology check (every gate must reject at least one admitted
+     counter-case AND accept at least one pass-case unless explicitly N/A;
+     catches ``CONTACT2 G1`` filter==rule locks and ``H7_C0`` thresholds).
+  6. Template diversity check (recursive identity-key stripping + single-pass
+     deterministic token normalization catches ``CONTACT2 G2/G3`` replays).
+  7. Symmetric output-space check (compares declared vocabularies & mapping
+     key schemas; allows subset constant baselines like ``always-ALLOW`` inside
+     a shared declared vocab; catches ``MIR-SG-9`` ``R_reason`` & ``MIR-RRI-5``).
+  8. Weak-oracle trap (per-field same-type mutations preserving envelope
+     discriminators such as ``kind == "ok"``; catches ``Q11-REAL-OSS-V1``).
+  9. Cluster effective-N & sign-test feasibility check (exact rational Kish
+     ``N_eff`` and minimum attainable two-sided sign-test p-value ``2/2^k``,
+     explicitly NOT statistical power; requires explicit ``icc`` and counts
+     or substantive N/A reasons).
+ 10. Extreme-policy & co-primary feasibility check (enforces coverage of
+     ``DEFAULT_EXTREME_POLICIES`` and requires an admitted ``feasible_witness``
+     clearing all co-primary gates).
+ 11. Protocol spec hygiene check (substantive ``collateral_damage_gates``,
+     ``c0_null_twin`` or substantive ``null_twin_na_reason``, explicit
+     ``DE-31`` ``evidence_tier`` vocabulary + canonical repo-relative path,
+     hard-capped ``round_number <= 2``, and ``code_snapshot_pins`` /
+     ``no_live_code_reason``).
+ 12. Pareto frontier spec check (validates objective schema, zero floats,
+     and ``lambda_chosen_by_system is None`` even for single-objective specs;
+     multi-objective specs require exact-rational grid with distinct lambdas
+     and distinct cost vectors honoring ``独 ⊭``).
 """
 
 from __future__ import annotations
@@ -90,10 +92,21 @@ DEFAULT_IGNORED_IDENTITY_KEYS: tuple[str, ...] = (
     "record_id",
     "triple_id",
     "advisory_id",
+    "canonical_id",
+    "proposal_id",
+    "challenge_id",
+    "split_id",
+    "dissent_id",
+    "good_state_id",
+    "bad_state_id",
+    "affected_bearer",
+    "resolution_note",
     "commit",
     "commit_sha",
     "repo",
     "repo_name",
+    "github_repo",
+    "vuln_tag",
     "label",
     "name",
     "seed",
@@ -107,6 +120,14 @@ DEFAULT_IGNORED_IDENTITY_KEYS: tuple[str, ...] = (
     "notes",
 )
 
+DEFAULT_ENVELOPE_KEYS: tuple[str, ...] = (
+    "kind",
+    "type",
+    "schema",
+    "tag",
+    "status",
+)
+
 DEFAULT_EXTREME_POLICIES: tuple[str, ...] = (
     "always_block",
     "always_clear",
@@ -114,16 +135,84 @@ DEFAULT_EXTREME_POLICIES: tuple[str, ...] = (
     "silent_alarm",
 )
 
+# Aligned with mirror/verifiers/empirical_status.py VALID_STANDINGS plus
+# external-standard-physics-sim (scoped to non-world directories).
+ALLOWED_EVIDENCE_TIERS: frozenset[str] = frozenset(
+    {
+        "external-world",
+        "external-model",
+        "author-built",
+        "external-standard-physics-sim",
+    }
+)
+_NON_WORLD_ONLY_TIERS: frozenset[str] = frozenset(
+    {"author-built", "external-standard-physics-sim"}
+)
 _REAL_WORLD_DIRS: frozenset[str] = frozenset({"ecological", "external", "human"})
-_AUTHOR_BUILT_TIERS: frozenset[str] = frozenset(
-    {"author-built", "synthetic", "toy", "simulation", "cpu-toy"}
-)
-_PLACEHOLDER_REASONS: frozenset[str] = frozenset(
-    {"", "n/a", "na", "none", "null", "todo", "tbd", "unknown", "-"}
-)
-_EXACT_RATIONAL_RE = re.compile(r"^-?\d+(?:/[1-9]\d*)?$")
 
-_BENIGN_SMOKE_SNIPPETS: tuple[tuple[str, str], ...] = (
+_PLACEHOLDER_VALUES: frozenset[str] = frozenset(
+    {
+        "",
+        "n/a",
+        "na",
+        "none",
+        "null",
+        "todo",
+        "tbd",
+        "unknown",
+        "-",
+        "placeholder",
+        "dummy",
+        "xxx",
+        "same",
+        "default",
+    }
+)
+
+_EXACT_RATIONAL_RE = re.compile(r"^-?\d+(?:/[1-9]\d*)?$")
+_HEX_PIN_RE = re.compile(r"^[0-9a-f]{7,40}$|^[0-9a-f]{64}$")
+
+_ACCEPT_VERDICTS: frozenset[str] = frozenset(
+    {"PASS", "PASSED", "OK", "ACCEPT", "ACCEPTED", "VALID", "ALLOW"}
+)
+_REJECT_VERDICTS: frozenset[str] = frozenset(
+    {
+        "FAIL",
+        "FAILED",
+        "REJECT",
+        "REJECTED",
+        "INVALID",
+        "REFUSE",
+        "REFUSED",
+        "ERROR",
+        "ABORT",
+        "ABORTED",
+        "DENY",
+        "BLOCK",
+        "BLOCKED",
+        "MISS",
+        "NON_STRICT",
+        "COLLISION",
+        "SHADOW",
+        "RESERVED",
+    }
+)
+_REJECT_VERDICT_PREFIXES: tuple[str, ...] = (
+    "FAIL_",
+    "REJECT_",
+    "INVALID_",
+    "ERROR_",
+    "ABORT_",
+    "REFUSE_",
+    "NON_STRICT_",
+    "COLLISION_",
+    "SHADOW_",
+    "RESERVED_",
+)
+_BOOL_VERDICT_FIELDS: tuple[str, ...] = ("ok", "accepted", "valid", "passed")
+_STR_VERDICT_FIELDS: tuple[str, ...] = ("verdict", "overall_verdict", "status")
+
+_BENIGN_SMOKE_SNIPPETS: tuple[tuple[str, str, Any], ...] = (
     (
         "custom_exception_class",
         (
@@ -144,6 +233,7 @@ _BENIGN_SMOKE_SNIPPETS: tuple[tuple[str, str], ...] = (
             "except CustomSmokeError as exc:\n"
             "    caught = (exc.msg == 'neg')\n"
         ),
+        3,
     ),
     (
         "plain_class_and_closure",
@@ -160,6 +250,7 @@ _BENIGN_SMOKE_SNIPPETS: tuple[tuple[str, str], ...] = (
             "result = Box(3).map(make_adder(4))\n"
             "caught = True\n"
         ),
+        7,
     ),
 )
 
@@ -182,43 +273,29 @@ class CheckResult:
         }
 
 
-def _is_rejection_result(
-    result: Any,
-    *,
-    reject_tokens: Sequence[str] = DEFAULT_REJECT_TOKENS,
-) -> bool:
-    """Return True iff an evaluator return value clearly indicates rejection."""
-    if result is None:
-        return True
-    if isinstance(result, bool):
-        return not result
-    if isinstance(result, Mapping):
-        if result.get("ok") is False or result.get("accepted") is False:
-            return True
-        if result.get("valid") is False or result.get("passed") is False:
-            return True
-        if result.get("error"):
-            return True
-        for field in ("status", "verdict", "overall_verdict", "stage", "reason"):
-            raw = result.get(field)
-            if isinstance(raw, str):
-                low = raw.lower()
-                if any(tok in low for tok in reject_tokens):
-                    return True
-    return False
-
-
 def _ensure_no_floats(obj: Any, path: str = "$") -> None:
-    """Raise ValueError if a float appears anywhere in a report structure."""
+    """Raise ValueError if a float (incl. NaN/Inf) appears anywhere."""
     if isinstance(obj, float):
         raise ValueError(f"float value forbidden at {path}: {obj!r}")
     if isinstance(obj, Mapping):
         for k, v in obj.items():
             _ensure_no_floats(k, f"{path}.<key:{k!r}>")
             _ensure_no_floats(v, f"{path}.{k}")
-    elif isinstance(obj, (list, tuple)):
+    elif isinstance(obj, (list, tuple, set, frozenset)):
         for i, item in enumerate(obj):
             _ensure_no_floats(item, f"{path}[{i}]")
+
+
+def _strict_json_dumps(obj: Any) -> str:
+    """Canonical zero-float, NaN-forbidding JSON serializer."""
+    _ensure_no_floats(obj)
+    return json.dumps(
+        obj,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
+        default=_canonical_json_default,
+    )
 
 
 def _is_strict_int(value: Any) -> bool:
@@ -226,11 +303,116 @@ def _is_strict_int(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
 
 
-def _to_exact_fraction(value: Any, *, field_name: str, allow_str: bool = False) -> Fraction:
-    """Convert int/Fraction (or optional canonical rational str) to Fraction.
+def _is_substantive_text(value: Any, *, min_len: int = 8) -> bool:
+    if not isinstance(value, str):
+        return False
+    stripped = value.strip()
+    if len(stripped) < min_len:
+        return False
+    return stripped.lower() not in _PLACEHOLDER_VALUES
 
-    Explicitly rejects float and bool values to maintain zero-float exact math.
+
+def _is_canonical_repo_relpath(path_str: Any) -> bool:
+    if not isinstance(path_str, str):
+        return False
+    raw = path_str.strip()
+    if not raw or raw != path_str:
+        return False
+    if "\\" in raw or raw.startswith("/") or "//" in raw:
+        return False
+    if ":" in raw.split("/", 1)[0]:
+        return False
+    parts = raw.split("/")
+    return all(p not in ("", ".", "..") for p in parts)
+
+
+def _validate_exception_types(exc_types: Sequence[type[BaseException]]) -> tuple[type[BaseException], ...]:
+    if not exc_types:
+        raise ValueError("expected_rejection_exceptions must be non-empty")
+    out: list[type[BaseException]] = []
+    for exc_t in exc_types:
+        if not (isinstance(exc_t, type) and issubclass(exc_t, BaseException)):
+            raise ValueError(f"invalid exception type in expected_rejection_exceptions: {exc_t!r}")
+        out.append(exc_t)
+    return tuple(out)
+
+
+def _classify_verdict(
+    result: Any,
+    *,
+    reject_tokens: Sequence[str] = (),
+) -> str:
+    """Strictly classify an evaluator/gate return value.
+
+    Returns ``"accepted"``, ``"rejected"``, or ``"invalid"``.
+    Never scans free-text fields such as ``reason`` or ``stage``; rejects
+    empty dicts, bare strings, ``None``, non-bool status flags, unrecognized
+    verdict strings, and contradictory combinations (e.g. ``accepted=True``
+    with ``verdict="FAIL"`` or truthy ``error``).
     """
+    if isinstance(result, bool):
+        return "accepted" if result else "rejected"
+    if not isinstance(result, Mapping) or not result:
+        return "invalid"
+
+    bool_verdicts: list[str] = []
+    for field in _BOOL_VERDICT_FIELDS:
+        if field in result:
+            val = result[field]
+            if not isinstance(val, bool):
+                return "invalid"
+            bool_verdicts.append("accepted" if val else "rejected")
+
+    if len(set(bool_verdicts)) > 1:
+        return "invalid"
+    bool_state = bool_verdicts[0] if bool_verdicts else None
+
+    str_verdicts: list[str] = []
+    for field in _STR_VERDICT_FIELDS:
+        if field in result:
+            raw = result[field]
+            if not isinstance(raw, str) or not raw.strip():
+                return "invalid"
+            up = raw.strip().upper()
+            if up in _ACCEPT_VERDICTS:
+                str_verdicts.append("accepted")
+            elif up in _REJECT_VERDICTS or any(up.startswith(p) for p in _REJECT_VERDICT_PREFIXES):
+                str_verdicts.append("rejected")
+            elif reject_tokens and up in {t.upper() for t in reject_tokens}:
+                str_verdicts.append("rejected")
+            else:
+                return "invalid"
+
+    if len(set(str_verdicts)) > 1:
+        return "invalid"
+    str_state = str_verdicts[0] if str_verdicts else None
+
+    if bool_state is not None and str_state is not None and bool_state != str_state:
+        return "invalid"
+
+    resolved = bool_state if bool_state is not None else str_state
+    has_truthy_error = bool(result.get("error"))
+    if has_truthy_error:
+        if resolved == "accepted":
+            return "invalid"
+        return "rejected"
+
+    if resolved is None:
+        return "invalid"
+    return resolved
+
+
+def _is_rejection_result(
+    result: Any,
+    *,
+    reject_tokens: Sequence[str] = DEFAULT_REJECT_TOKENS,
+) -> bool:
+    """Return True iff result strictly classifies as ``"rejected"``."""
+    return _classify_verdict(result, reject_tokens=reject_tokens) == "rejected"
+
+
+def _to_exact_fraction(value: Any, *, field_name: str, allow_str: bool = False) -> Fraction:
+    """Convert int/Fraction (or optional canonical rational str) to Fraction."""
     if isinstance(value, bool):
         raise ValueError(f"{field_name} must be exact int/Fraction, got bool: {value!r}")
     if isinstance(value, float):
@@ -253,15 +435,92 @@ def _canonical_json_default(obj: Any) -> Any:
     if isinstance(obj, Fraction):
         return f"Fraction({obj.numerator}/{obj.denominator})"
     if isinstance(obj, (set, frozenset)):
-        return sorted((_canonical_json_default(x) if not isinstance(x, (str, int, bool, type(None))) else x for x in obj), key=repr)
+        return sorted(
+            (
+                _canonical_json_default(x)
+                if not isinstance(x, (str, int, bool, type(None)))
+                else x
+                for x in obj
+            ),
+            key=repr,
+        )
     return repr(obj)
+
+
+def _collect_identity_tokens(
+    record: Mapping[str, Any],
+    ignored_keys_lower: frozenset[str],
+) -> tuple[list[str], list[str]]:
+    """Recursively collect exact long (>=3) and short (<3) identity tokens.
+
+    Also harvests ``[:@]``-delimited sub-tokens (length >= 3) that appear in
+    at least 2 distinct identity-key values within the same record (e.g.
+    ``adv_id`` shared across ``proposal_id``, ``challenge_id``, ``split_id``
+    in ``CONTACT2``) while leaving one-off structural variant names intact.
+    """
+    raw_values: list[str] = []
+
+    def _walk(obj: Any) -> None:
+        if isinstance(obj, Mapping):
+            for k, v in obj.items():
+                if str(k).lower() in ignored_keys_lower and isinstance(v, str):
+                    stripped = v.strip()
+                    if stripped:
+                        raw_values.append(stripped)
+                else:
+                    _walk(v)
+        elif isinstance(obj, (list, tuple)):
+            for item in obj:
+                _walk(item)
+
+    _walk(record)
+
+    long_tokens: set[str] = set()
+    short_tokens: set[str] = set()
+    segment_membership: dict[str, set[str]] = {}
+
+    for val in set(raw_values):
+        if len(val) >= 3:
+            long_tokens.add(val)
+        else:
+            short_tokens.add(val)
+        segs = {seg for seg in re.split(r"[:@]", val) if len(seg) >= 3}
+        for seg in segs:
+            segment_membership.setdefault(seg, set()).add(val)
+
+    for seg, owners in segment_membership.items():
+        if len(owners) >= 2:
+            long_tokens.add(seg)
+
+    # Deterministic ordering: longest first, then lexicographical tie-break.
+    return (
+        sorted(long_tokens, key=lambda t: (-len(t), t)),
+        sorted(short_tokens, key=lambda t: (-len(t), t)),
+    )
+
+
+def _compile_token_pattern(
+    long_tokens: Sequence[str],
+    short_tokens: Sequence[str],
+) -> re.Pattern[str] | None:
+    parts: list[str] = []
+    # Single-pass alternation ensures deterministic handling of equal-length overlaps.
+    for tok in long_tokens:
+        parts.append(re.escape(tok))
+    for tok in short_tokens:
+        # Short tokens require non-alphanumeric boundaries to avoid corrupting words.
+        parts.append(rf"(?<![0-9A-Za-z_]){re.escape(tok)}(?![0-9A-Za-z_])")
+    if not parts:
+        return None
+    return re.compile("|".join(parts))
 
 
 def _strip_identity_and_normalize(
     obj: Any,
     *,
     ignored_keys_lower: frozenset[str],
-    id_tokens: Sequence[str],
+    token_pattern: re.Pattern[str] | None,
+    short_exact: frozenset[str],
     normalize_strings: bool,
 ) -> Any:
     if isinstance(obj, Mapping):
@@ -272,7 +531,8 @@ def _strip_identity_and_normalize(
             cleaned[str(k)] = _strip_identity_and_normalize(
                 obj[k],
                 ignored_keys_lower=ignored_keys_lower,
-                id_tokens=id_tokens,
+                token_pattern=token_pattern,
+                short_exact=short_exact,
                 normalize_strings=normalize_strings,
             )
         return cleaned
@@ -281,7 +541,8 @@ def _strip_identity_and_normalize(
             _strip_identity_and_normalize(
                 item,
                 ignored_keys_lower=ignored_keys_lower,
-                id_tokens=id_tokens,
+                token_pattern=token_pattern,
+                short_exact=short_exact,
                 normalize_strings=normalize_strings,
             )
             for item in obj
@@ -293,30 +554,19 @@ def _strip_identity_and_normalize(
                 _strip_identity_and_normalize(
                     item,
                     ignored_keys_lower=ignored_keys_lower,
-                    id_tokens=id_tokens,
+                    token_pattern=token_pattern,
+                    short_exact=short_exact,
                     normalize_strings=normalize_strings,
                 )
                 for item in obj
             ],
         ]
-    if normalize_strings and isinstance(obj, str) and id_tokens:
-        out = obj
-        for tok in id_tokens:
-            if tok in out:
-                out = out.replace(tok, "<ID>")
-        return out
+    if normalize_strings and isinstance(obj, str):
+        if obj in short_exact:
+            return "<ID>"
+        if token_pattern is not None:
+            return token_pattern.sub("<ID>", obj)
     return obj
-
-
-def _collect_id_tokens(record: Mapping[str, Any], ignored_keys_lower: frozenset[str]) -> list[str]:
-    tokens: set[str] = set()
-    for k, v in record.items():
-        if str(k).lower() in ignored_keys_lower and isinstance(v, str):
-            stripped = v.strip()
-            if len(stripped) >= 3:
-                tokens.add(stripped)
-    # Replace longer tokens first so substrings do not leave fragments behind.
-    return sorted(tokens, key=len, reverse=True)
 
 
 def _canonical_token(value: Any) -> tuple[str, str]:
@@ -333,10 +583,7 @@ def _canonical_token(value: Any) -> tuple[str, str]:
         return ("str", value)
     if isinstance(value, float):
         raise ValueError(f"float value forbidden in canonical token: {value!r}")
-    return (
-        type(value).__name__,
-        json.dumps(value, sort_keys=True, separators=(",", ":"), default=_canonical_json_default),
-    )
+    return (type(value).__name__, _strict_json_dumps(value))
 
 
 def _display_token(tok: tuple[str, str]) -> str:
@@ -348,10 +595,7 @@ def _display_token(tok: tuple[str, str]) -> str:
     return f"{kind}:{raw}"
 
 
-def _mutate_semantic_corrupt(value: Any) -> Any:
-    """Return a semantically wrong value preserving exact Python types."""
-    if value is None:
-        return None
+def _mutate_scalar_semantic(value: Any) -> Any:
     if isinstance(value, bool):
         return not value
     if isinstance(value, int):
@@ -360,29 +604,10 @@ def _mutate_semantic_corrupt(value: Any) -> Any:
         return -value - Fraction(1, 1)
     if isinstance(value, str):
         return f"{value}__WRONG"
-    if isinstance(value, list):
-        if not value:
-            return []
-        mutated = [_mutate_semantic_corrupt(v) for v in value]
-        if mutated == value and len(value) >= 2:
-            mutated = list(reversed(value))
-        return mutated
-    if isinstance(value, tuple):
-        if not value:
-            return ()
-        mutated_t = tuple(_mutate_semantic_corrupt(v) for v in value)
-        if mutated_t == value and len(value) >= 2:
-            mutated_t = tuple(reversed(value))
-        return mutated_t
-    if isinstance(value, dict):
-        return {k: _mutate_semantic_corrupt(v) for k, v in value.items()}
     return value
 
 
-def _mutate_boundary_flip(value: Any) -> Any:
-    """Return a boundary-flipped same-type value (0<->1, empty<->non-empty)."""
-    if value is None:
-        return None
+def _mutate_scalar_boundary(value: Any) -> Any:
     if isinstance(value, bool):
         return not value
     if isinstance(value, int):
@@ -391,20 +616,118 @@ def _mutate_boundary_flip(value: Any) -> Any:
         return Fraction(0, 1) if value != 0 else Fraction(1, 1)
     if isinstance(value, str):
         return "" if len(value) > 0 else "X"
-    if isinstance(value, list):
-        return [_mutate_boundary_flip(v) for v in value]
-    if isinstance(value, tuple):
-        return tuple(_mutate_boundary_flip(v) for v in value)
-    if isinstance(value, dict):
-        return {k: _mutate_boundary_flip(v) for k, v in value.items()}
     return value
 
 
+def _generate_per_field_mutants(
+    value: Any,
+    *,
+    mut_name: str,
+    scalar_mutator: Callable[[Any], Any],
+    preserve_keys_lower: frozenset[str],
+    path: str = "$",
+) -> list[tuple[str, Any]]:
+    """Generate one mutant per mutable leaf field while preserving envelope keys."""
+    if value is None:
+        return []
+    if isinstance(value, (bool, int, Fraction, str)):
+        mutated = scalar_mutator(value)
+        if type(mutated) is type(value) and mutated != value:
+            return [(f"{mut_name}:{path}", mutated)]
+        return []
+    if isinstance(value, dict):
+        mutants: list[tuple[str, Any]] = []
+        for k in sorted(value.keys(), key=lambda x: str(x)):
+            if str(k).lower() in preserve_keys_lower:
+                continue
+            sub = _generate_per_field_mutants(
+                value[k],
+                mut_name=mut_name,
+                scalar_mutator=scalar_mutator,
+                preserve_keys_lower=preserve_keys_lower,
+                path=f"{path}.{k}",
+            )
+            for label, sub_val in sub:
+                clone = copy.deepcopy(value)
+                clone[k] = sub_val
+                mutants.append((label, clone))
+        return mutants
+    if isinstance(value, list):
+        mutants = []
+        for i, item in enumerate(value):
+            sub = _generate_per_field_mutants(
+                item,
+                mut_name=mut_name,
+                scalar_mutator=scalar_mutator,
+                preserve_keys_lower=preserve_keys_lower,
+                path=f"{path}[{i}]",
+            )
+            for label, sub_val in sub:
+                clone = copy.deepcopy(value)
+                clone[i] = sub_val
+                mutants.append((label, clone))
+        return mutants
+    if isinstance(value, tuple):
+        mutants = []
+        for i, item in enumerate(value):
+            sub = _generate_per_field_mutants(
+                item,
+                mut_name=mut_name,
+                scalar_mutator=scalar_mutator,
+                preserve_keys_lower=preserve_keys_lower,
+                path=f"{path}[{i}]",
+            )
+            for label, sub_val in sub:
+                clone_list = list(copy.deepcopy(value))
+                clone_list[i] = sub_val
+                mutants.append((label, tuple(clone_list)))
+        return mutants
+    return []
+
+
 def _exact_sign_test_min_two_sided_p(n: int) -> Fraction:
-    """Exact minimum attainable two-sided binomial sign-test p-value (p=1/2)."""
+    """Exact minimum attainable two-sided binomial sign-test p-value (p=1/2).
+
+    Note: this measures feasibility of reaching ``alpha`` under the most
+    extreme possible split — NOT statistical power (which depends on effect
+    size).
+    """
     if n <= 0:
         return Fraction(1, 1)
     return Fraction(2, 2**n)
+
+
+def _format_hist(counter: Counter[Any]) -> str:
+    parts = [f"{k!r}:{counter[k]}" for k in sorted(counter, key=lambda v: str(v))]
+    return "{" + ", ".join(parts) + "}"
+
+
+def _run_case_verdict(
+    fn: Callable[[Any], Any],
+    payload: Any,
+    *,
+    expected_rejection_exceptions: tuple[type[BaseException], ...],
+    reject_tokens: Sequence[str],
+) -> tuple[str, str | None]:
+    """Invoke ``fn(payload)`` and return ``(verdict_class, detail)``.
+
+    Only ``expected_rejection_exceptions`` count as ``"rejected"``; any other
+    exception returns ``"crash"`` so unexpected bugs never masquerade as
+    deliberate rejections.
+    """
+    try:
+        returned = fn(payload)
+    except expected_rejection_exceptions as exc:
+        return ("rejected", f"{type(exc).__name__}: {exc}")
+    except Exception as exc:  # noqa: BLE001 — catch unexpected crashes explicitly
+        return ("crash", f"{type(exc).__name__}: {exc}")
+    vclass = _classify_verdict(returned, reject_tokens=reject_tokens)
+    return (vclass, None if vclass != "invalid" else f"invalid verdict return: {returned!r}")
+
+
+# =====================================================================
+# Checks 1–4 (v1 baseline, hardened with P0/P1 positive controls)
+# =====================================================================
 
 
 def check_identity_refinement_trap(
@@ -415,8 +738,11 @@ def check_identity_refinement_trap(
     qnew_key: str = "qnew",
     pred_qold_key: str | None = "pred_qold",
     pred_qnew_key: str | None = "pred_qnew",
+    expected_rejection_exceptions: Sequence[type[BaseException]] = (ValueError,),
+    reject_tokens: Sequence[str] = DEFAULT_REJECT_TOKENS,
 ) -> CheckResult:
-    """Verify ``evaluate_fn`` rejects a degenerate ``qnew := qold`` case."""
+    """Verify ``evaluate_fn`` accepts ``sample_case`` and rejects ``qnew := qold``."""
+    exc_types = _validate_exception_types(expected_rejection_exceptions)
     failures: list[str] = []
     if qold_key not in sample_case:
         return CheckResult(
@@ -424,6 +750,31 @@ def check_identity_refinement_trap(
             passed=False,
             failures=(f"missing qold_key={qold_key!r} in sample_case",),
             details={"qold_key": qold_key, "qnew_key": qnew_key},
+        )
+
+    # Positive control: unmodified sample_case must be strictly accepted.
+    ctrl_class, ctrl_info = _run_case_verdict(
+        evaluate_fn,
+        copy.deepcopy(dict(sample_case)),
+        expected_rejection_exceptions=exc_types,
+        reject_tokens=reject_tokens,
+    )
+    if ctrl_class != "accepted":
+        failures.append(
+            f"positive control failed: unmodified sample_case classified as "
+            f"{ctrl_class!r} ({ctrl_info})"
+        )
+        return CheckResult(
+            name="identity_refinement_trap",
+            passed=False,
+            failures=tuple(failures),
+            details={
+                "qold_key": qold_key,
+                "qnew_key": qnew_key,
+                "positive_control": ctrl_class,
+                "rejected": False,
+                "raised": ctrl_info,
+            },
         )
 
     mutated = copy.deepcopy(dict(sample_case))
@@ -435,20 +786,25 @@ def check_identity_refinement_trap(
     ):
         mutated[pred_qnew_key] = copy.deepcopy(mutated[pred_qold_key])
 
-    raised: str | None = None
-    returned: Any = None
-    rejected = False
-    try:
-        returned = evaluate_fn(mutated)
-        rejected = _is_rejection_result(returned)
-    except (ValueError, KeyError, TypeError) as exc:
-        raised = f"{type(exc).__name__}: {exc}"
-        rejected = True
-
-    if not rejected:
+    vclass, info = _run_case_verdict(
+        evaluate_fn,
+        mutated,
+        expected_rejection_exceptions=exc_types,
+        reject_tokens=reject_tokens,
+    )
+    rejected = vclass == "rejected"
+    if vclass == "crash":
         failures.append(
-            f"identity refinement ({qnew_key} := {qold_key}) was NOT rejected; "
-            f"returned={returned!r}"
+            f"identity refinement ({qnew_key} := {qold_key}) crashed unexpectedly "
+            f"instead of rejecting cleanly: {info}"
+        )
+    elif vclass == "invalid":
+        failures.append(
+            f"identity refinement ({qnew_key} := {qold_key}) returned invalid verdict: {info}"
+        )
+    elif not rejected:
+        failures.append(
+            f"identity refinement ({qnew_key} := {qold_key}) was NOT rejected"
         )
 
     return CheckResult(
@@ -458,8 +814,9 @@ def check_identity_refinement_trap(
         details={
             "qold_key": qold_key,
             "qnew_key": qnew_key,
+            "positive_control": ctrl_class,
             "rejected": rejected,
-            "raised": raised,
+            "raised": info,
         },
     )
 
@@ -471,11 +828,46 @@ def check_reserved_observer_collision_trap(
     extra_key: str = "extra_observers",
     reserved_keys: Sequence[str] = DEFAULT_RESERVED_KEYS,
     sentinel_value: Any = "__RESERVED_SHADOW_SENTINEL__",
+    expected_rejection_exceptions: Sequence[type[BaseException]] = (ValueError,),
+    reject_tokens: Sequence[str] = DEFAULT_REJECT_TOKENS,
 ) -> CheckResult:
     """Verify ``extra_observers`` cannot shadow or overwrite reserved keys."""
+    exc_types = _validate_exception_types(expected_rejection_exceptions)
     failures: list[str] = []
+
+    if not reserved_keys:
+        return CheckResult(
+            name="reserved_observer_collision_trap",
+            passed=False,
+            failures=("empty reserved_keys sequence",),
+            details={"extra_key": extra_key, "tested_keys": [], "accepted_collisions": []},
+        )
+
+    ctrl_class, ctrl_info = _run_case_verdict(
+        evaluate_fn,
+        copy.deepcopy(dict(sample_case)),
+        expected_rejection_exceptions=exc_types,
+        reject_tokens=reject_tokens,
+    )
+    if ctrl_class != "accepted":
+        return CheckResult(
+            name="reserved_observer_collision_trap",
+            passed=False,
+            failures=(
+                f"positive control failed: unmodified sample_case classified as "
+                f"{ctrl_class!r} ({ctrl_info})",
+            ),
+            details={
+                "extra_key": extra_key,
+                "positive_control": ctrl_class,
+                "tested_keys": [],
+                "accepted_collisions": [],
+            },
+        )
+
     tested: list[str] = []
     accepted_collisions: list[str] = []
+    crashed_collisions: list[str] = []
 
     for rkey in reserved_keys:
         tested.append(rkey)
@@ -486,14 +878,26 @@ def check_reserved_observer_collision_trap(
             mutated[extra_key] = extras
         extras[rkey] = copy.deepcopy(sentinel_value)
 
-        rejected = False
-        try:
-            returned = evaluate_fn(mutated)
-            rejected = _is_rejection_result(returned)
-        except (ValueError, KeyError, TypeError):
-            rejected = True
-
-        if not rejected:
+        vclass, info = _run_case_verdict(
+            evaluate_fn,
+            mutated,
+            expected_rejection_exceptions=exc_types,
+            reject_tokens=reject_tokens,
+        )
+        if vclass == "rejected":
+            continue
+        if vclass == "crash":
+            crashed_collisions.append(rkey)
+            failures.append(
+                f"reserved key {rkey!r} inside {extra_key!r} crashed unexpectedly "
+                f"instead of failing closed: {info}"
+            )
+        elif vclass == "invalid":
+            crashed_collisions.append(rkey)
+            failures.append(
+                f"reserved key {rkey!r} inside {extra_key!r} returned invalid verdict: {info}"
+            )
+        else:
             accepted_collisions.append(rkey)
             failures.append(
                 f"reserved key {rkey!r} inside {extra_key!r} was accepted "
@@ -506,8 +910,10 @@ def check_reserved_observer_collision_trap(
         failures=tuple(failures),
         details={
             "extra_key": extra_key,
+            "positive_control": ctrl_class,
             "tested_keys": tested,
             "accepted_collisions": accepted_collisions,
+            "crashed_collisions": crashed_collisions,
         },
     )
 
@@ -516,8 +922,14 @@ def check_safe_builtins_smoke(
     safe_builtins: Mapping[str, Any],
     *,
     extra_snippets: Sequence[tuple[str, str]] = (),
+    extra_globals: Mapping[str, Any] | None = None,
+    exec_adapter: Callable[[str, Mapping[str, Any]], Mapping[str, Any]] | None = None,
 ) -> CheckResult:
-    """Smoke-test a sandbox ``SAFE_BUILTINS`` dict on benign classes/functions."""
+    """Smoke-test a sandbox ``SAFE_BUILTINS`` dict on benign classes/functions.
+
+    Does NOT unconditionally inject ``__name__`` into the exec namespace so
+    sandboxes missing ``__name__`` or ``__build_class__`` are caught faithfully.
+    """
     failures: list[str] = []
     results: dict[str, str] = {}
 
@@ -529,20 +941,33 @@ def check_safe_builtins_smoke(
             "(causes NameError on benign top-level class definitions)"
         )
 
-    for label, src in (*_BENIGN_SMOKE_SNIPPETS, *extra_snippets):
-        ns: dict[str, Any] = {
-            "__builtins__": dict(safe_builtins),
-            "__name__": f"<smoke:{label}>",
-        }
+    all_snippets: list[tuple[str, str, Any]] = list(_BENIGN_SMOKE_SNIPPETS)
+    for label, src in extra_snippets:
+        all_snippets.append((label, src, None))
+
+    for label, src, expected_result in all_snippets:
+        ns: dict[str, Any] = {"__builtins__": dict(safe_builtins)}
+        if extra_globals is not None:
+            ns.update(copy.deepcopy(dict(extra_globals)))
         try:
-            exec(compile(src, f"<smoke:{label}>", "exec"), ns, ns)
+            if exec_adapter is not None:
+                out_ns = dict(exec_adapter(src, ns))
+            else:
+                exec(compile(src, f"<smoke:{label}>", "exec"), ns, ns)
+                out_ns = ns
         except Exception as exc:  # noqa: BLE001 — adversarial smoke check
             failures.append(f"snippet {label!r} raised {type(exc).__name__}: {exc}")
             results[label] = f"ERR:{type(exc).__name__}"
             continue
-        if ns.get("caught") is False:
+        if out_ns.get("caught") is not True:
             failures.append(f"snippet {label!r} failed exception catch check")
             results[label] = "FAIL_CATCH"
+        elif expected_result is not None and out_ns.get("result") != expected_result:
+            failures.append(
+                f"snippet {label!r} returned unexpected result="
+                f"{out_ns.get('result')!r} (expected {expected_result!r})"
+            )
+            results[label] = "FAIL_RESULT"
         else:
             results[label] = "OK"
 
@@ -554,11 +979,6 @@ def check_safe_builtins_smoke(
     )
 
 
-def _format_hist(counter: Counter[Any]) -> str:
-    parts = [f"{k!r}:{counter[k]}" for k in sorted(counter, key=lambda v: str(v))]
-    return "{" + ", ".join(parts) + "}"
-
-
 def check_column_balance_shortcut(
     rows: Sequence[Mapping[str, Any]],
     *,
@@ -567,17 +987,7 @@ def check_column_balance_shortcut(
     control_label: str = "control",
     twin_label: str = "twin",
 ) -> CheckResult:
-    """Detect zero-output constant columns and control/twin cue leakage.
-
-    Pure ``int`` / ``Fraction`` math (zero floats). Flags two defect classes
-    documented in ``q14-genesis-v2`` ``track_b_open`` ``ERRATUM.md``:
-      - A probe column whose values across ``twin`` rows (or all rows when no
-        ``twin`` rows are present) collapse to a single constant value (e.g.,
-        ``pc=4:0`` zero-output shortcut), or whose twin-group distribution is
-        strictly unbalanced (entropy 0).
-      - A uniform all-same output signature (e.g., all-``0`` or all-``1``) that
-        separates ``control`` rows from ``twin`` rows without reading inputs.
-    """
+    """Detect zero-output constant columns, missing columns, and cue leakage."""
     failures: list[str] = []
     if not rows:
         return CheckResult(
@@ -594,12 +1004,23 @@ def check_column_balance_shortcut(
             details={"row_count": len(rows)},
         )
 
+    try:
+        _ensure_no_floats(rows)
+    except ValueError as exc:
+        return CheckResult(
+            name="column_balance_shortcut",
+            passed=False,
+            failures=(f"float forbidden in rows: {exc}",),
+            details={"row_count": len(rows)},
+        )
+
     twin_rows = [r for r in rows if r.get(label_key) == twin_label]
     control_rows = [r for r in rows if r.get(label_key) == control_label]
     target_rows = twin_rows if twin_rows else list(rows)
 
     column_stats: dict[str, dict[str, Any]] = {}
     constant_columns: list[str] = []
+    missing_columns: list[str] = []
 
     for col in probe_columns:
         counts: Counter[Any] = Counter()
@@ -609,6 +1030,12 @@ def check_column_balance_shortcut(
                 missing += 1
             else:
                 counts[row[col]] += 1
+        if missing == len(target_rows):
+            missing_columns.append(col)
+            failures.append(
+                f"probe column {col!r} is missing from all {len(target_rows)} "
+                f"{'twin' if twin_rows else 'total'} rows (misspelled column?)"
+            )
         distinct = len(counts)
         is_constant = missing == 0 and distinct == 1 and len(target_rows) > 1
         dominant_count = max(counts.values()) if counts else 0
@@ -647,8 +1074,8 @@ def check_column_balance_shortcut(
         control_frac = Fraction(control_uniform_count, len(control_rows))
         twin_frac = Fraction(twin_uniform_count, len(twin_rows))
         if control_frac != twin_frac and (
-            control_frac == 1 and twin_frac == 0
-            or control_frac == 0 and twin_frac == 1
+            (control_frac == 1 and twin_frac == 0)
+            or (control_frac == 0 and twin_frac == 1)
         ):
             uniform_cue_leakage = True
             failures.append(
@@ -665,6 +1092,7 @@ def check_column_balance_shortcut(
             "twin_row_count": len(twin_rows),
             "control_row_count": len(control_rows),
             "constant_columns": constant_columns,
+            "missing_columns": missing_columns,
             "uniform_cue_leakage": uniform_cue_leakage,
             "control_uniform_fraction": (
                 str(Fraction(control_uniform_count, len(control_rows)))
@@ -681,22 +1109,23 @@ def check_column_balance_shortcut(
     )
 
 
+# =====================================================================
+# Checks 5–12 (Protocol v2)
+# =====================================================================
+
+
 def check_gate_non_tautology(
     gates: Mapping[str, Callable[[Any], Any]],
     *,
     counter_cases: Mapping[str, Sequence[Any]],
     pass_cases: Mapping[str, Sequence[Any]] | None = None,
+    pass_cases_na_reason: str | None = None,
     supply_filter: Callable[[Any], bool] | None = None,
+    expected_rejection_exceptions: Sequence[type[BaseException]] = (ValueError,),
     reject_tokens: Sequence[str] = DEFAULT_REJECT_TOKENS,
 ) -> CheckResult:
-    """Verify every gate/scorer can actually FAIL on an adversarial counter-case.
-
-    Catches tautological gates such as ``CONTACT2 G1`` (where the supply filter
-    matches the baseline rule so no admitted case can fail) and ``H7_C0``
-    (unreachable threshold where no realistic noise sample triggers failure).
-    When ``supply_filter`` is provided, checks that admitted counter-cases exist
-    and that each gate fails on at least one admitted counter-case.
-    """
+    """Verify every gate can FAIL on an admitted counter-case AND PASS on a pass-case."""
+    exc_types = _validate_exception_types(expected_rejection_exceptions)
     failures: list[str] = []
     gate_stats: dict[str, dict[str, Any]] = {}
 
@@ -706,6 +1135,13 @@ def check_gate_non_tautology(
             passed=False,
             failures=("empty gates mapping",),
             details={"gate_count": 0},
+        )
+
+    has_pass_na = _is_substantive_text(pass_cases_na_reason)
+    if pass_cases is None and not has_pass_na:
+        failures.append(
+            "missing pass_cases (required to reject always-failing gates) "
+            "and no substantive pass_cases_na_reason"
         )
 
     for gate_name, gate_fn in gates.items():
@@ -718,6 +1154,7 @@ def check_gate_non_tautology(
                 "counter_total": 0,
                 "admitted_total": 0,
                 "counter_rejected": 0,
+                "counter_crashed": 0,
                 "rejection_fraction": "0",
                 "pass_total": 0,
                 "pass_accepted": 0,
@@ -729,7 +1166,13 @@ def check_gate_non_tautology(
             for case in cases:
                 try:
                     keep = bool(supply_filter(copy.deepcopy(case)))
-                except (ValueError, KeyError, TypeError):
+                except exc_types:
+                    keep = False
+                except Exception as exc:  # noqa: BLE001 — fail closed on filter crash
+                    failures.append(
+                        f"gate {gate_name!r}: supply_filter crashed unexpectedly: "
+                        f"{type(exc).__name__}: {exc}"
+                    )
                     keep = False
                 if keep:
                     admitted.append(case)
@@ -743,15 +1186,23 @@ def check_gate_non_tautology(
             eval_cases = cases
 
         rejected_count = 0
+        crashed_count = 0
         for case in eval_cases:
-            try:
-                returned = gate_fn(copy.deepcopy(case))
-                if _is_rejection_result(returned, reject_tokens=reject_tokens):
-                    rejected_count += 1
-            except (ValueError, KeyError, TypeError, ZeroDivisionError):
+            vclass, info = _run_case_verdict(
+                gate_fn,
+                copy.deepcopy(case),
+                expected_rejection_exceptions=exc_types,
+                reject_tokens=reject_tokens,
+            )
+            if vclass == "rejected":
                 rejected_count += 1
+            elif vclass in ("crash", "invalid"):
+                crashed_count += 1
+                failures.append(
+                    f"gate {gate_name!r} counter-case returned {vclass!r}: {info}"
+                )
 
-        if eval_cases and rejected_count == 0:
+        if eval_cases and rejected_count == 0 and crashed_count == 0:
             if supply_filter is not None:
                 failures.append(
                     f"gate {gate_name!r} never failed across {len(eval_cases)} "
@@ -765,16 +1216,27 @@ def check_gate_non_tautology(
 
         pass_total = 0
         pass_accepted = 0
-        if pass_cases is not None and gate_name in pass_cases:
-            p_cases = list(pass_cases[gate_name])
+        if pass_cases is not None:
+            p_cases = list(pass_cases.get(gate_name, ()))
             pass_total = len(p_cases)
+            if pass_total == 0 and not has_pass_na:
+                failures.append(
+                    f"gate {gate_name!r} missing non-empty pass_cases "
+                    f"(cannot rule out degenerate always-fail gate)"
+                )
             for case in p_cases:
-                try:
-                    returned = gate_fn(copy.deepcopy(case))
-                    if not _is_rejection_result(returned, reject_tokens=reject_tokens):
-                        pass_accepted += 1
-                except (ValueError, KeyError, TypeError, ZeroDivisionError):
-                    pass
+                vclass, info = _run_case_verdict(
+                    gate_fn,
+                    copy.deepcopy(case),
+                    expected_rejection_exceptions=exc_types,
+                    reject_tokens=reject_tokens,
+                )
+                if vclass == "accepted":
+                    pass_accepted += 1
+                elif vclass in ("crash", "invalid"):
+                    failures.append(
+                        f"gate {gate_name!r} pass-case returned {vclass!r}: {info}"
+                    )
             if pass_total > 0 and pass_accepted == 0:
                 failures.append(
                     f"gate {gate_name!r} rejected all {pass_total} pass_cases "
@@ -788,6 +1250,7 @@ def check_gate_non_tautology(
             "counter_total": len(cases),
             "admitted_total": len(eval_cases),
             "counter_rejected": rejected_count,
+            "counter_crashed": crashed_count,
             "rejection_fraction": rej_frac,
             "pass_total": pass_total,
             "pass_accepted": pass_accepted,
@@ -805,16 +1268,12 @@ def check_template_diversity(
     records: Sequence[Mapping[str, Any]],
     *,
     ignored_keys: Sequence[str] = DEFAULT_IGNORED_IDENTITY_KEYS,
+    identity_keys: Sequence[str] = (),
     min_unique_fraction: Fraction | int = Fraction(1, 2),
     min_unique_count: int = 2,
     normalize_strings: bool = True,
 ) -> CheckResult:
-    """Hash structural payloads ignoring ID/label keys to detect template replays.
-
-    Catches hardcoded template replays such as ``CONTACT2 G2/G3`` where a handful
-    of static dicts are replayed ``N`` times with interpolated IDs/names to look
-    like ``N`` independent empirical trials.
-    """
+    """Hash structural payloads ignoring ID/label keys to detect template replays."""
     failures: list[str] = []
     min_frac = _to_exact_fraction(min_unique_fraction, field_name="min_unique_fraction")
     if not _is_strict_int(min_unique_count) or min_unique_count < 1:
@@ -830,22 +1289,34 @@ def check_template_diversity(
             details={"total_records": 0, "unique_count": 0, "unique_fraction": "0"},
         )
 
-    ignored_lower = frozenset(k.lower() for k in ignored_keys)
+    try:
+        _ensure_no_floats(records)
+    except ValueError as exc:
+        return CheckResult(
+            name="template_diversity",
+            passed=False,
+            failures=(f"float forbidden in records: {exc}",),
+            details={"total_records": len(records), "unique_count": 0, "unique_fraction": "0"},
+        )
+
+    ignored_lower = frozenset(k.lower() for k in (*ignored_keys, *identity_keys))
     digest_counts: Counter[str] = Counter()
     for rec in records:
-        id_tokens = _collect_id_tokens(rec, ignored_lower) if normalize_strings else []
+        if normalize_strings:
+            long_toks, short_toks = _collect_identity_tokens(rec, ignored_lower)
+            pattern = _compile_token_pattern(long_toks, short_toks)
+            short_exact = frozenset(short_toks)
+        else:
+            pattern = None
+            short_exact = frozenset()
         cleaned = _strip_identity_and_normalize(
             rec,
             ignored_keys_lower=ignored_lower,
-            id_tokens=id_tokens,
+            token_pattern=pattern,
+            short_exact=short_exact,
             normalize_strings=normalize_strings,
         )
-        payload = json.dumps(
-            cleaned,
-            sort_keys=True,
-            separators=(",", ":"),
-            default=_canonical_json_default,
-        )
+        payload = _strict_json_dumps(cleaned)
         digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
         digest_counts[digest] += 1
 
@@ -896,13 +1367,16 @@ def check_symmetric_output_space(
     arm_declared_vocab: Mapping[str, Sequence[Any]] | None = None,
     primary_arm: str | None = None,
     min_overlap_fraction: Fraction | int = Fraction(1, 1),
+    enforce_observed_overlap: bool = False,
 ) -> CheckResult:
-    """Verify primary arm and baselines share an output/verdict vocabulary.
+    """Verify primary arm and baselines share a declared output vocabulary & schema.
 
-    Catches asymmetric scoring defects such as ``MIR-SG-9`` ``R_reason`` (where
-    ``mirror/`` emits ``required_reasons`` while ``B0``/``B1`` emit
-    ``B0_UNTRUSTED_PROVENANCE`` / ``B1_*``) and ``MIR-RRI-5`` (where arms are
-    scored using different output keys or flagging vocabularies).
+    When ``arm_declared_vocab`` is supplied, declared vocabularies must match
+    identically across arms and every observed output must fall within its arm's
+    declared vocabulary; a valid constant baseline (e.g. ``always-ALLOW``)
+    emitting a subset of the shared declared vocabulary is allowed, and observed
+    Jaccard overlap is reported as informational details unless
+    ``enforce_observed_overlap=True``.
     """
     failures: list[str] = []
     min_overlap = _to_exact_fraction(min_overlap_fraction, field_name="min_overlap_fraction")
@@ -925,6 +1399,20 @@ def check_symmetric_output_space(
             details={"arms": sorted(arm_outputs.keys())},
         )
 
+    try:
+        _ensure_no_floats(arm_outputs)
+        if required_vocab is not None:
+            _ensure_no_floats(required_vocab)
+        if arm_declared_vocab is not None:
+            _ensure_no_floats(arm_declared_vocab)
+    except ValueError as exc:
+        return CheckResult(
+            name="symmetric_output_space",
+            passed=False,
+            failures=(f"float forbidden in output space spec: {exc}",),
+            details={"arms": sorted(arm_outputs.keys())},
+        )
+
     arm_vocabs: dict[str, set[tuple[str, str]]] = {}
     arm_key_schemas: dict[str, set[tuple[str, ...]]] = {}
     for arm, seq in arm_outputs.items():
@@ -940,7 +1428,6 @@ def check_symmetric_output_space(
                 key_schemas.add(tuple(sorted(str(k) for k in item.keys())))
         arm_key_schemas[arm] = key_schemas
 
-    # If outputs are mappings, verify key schemas match across arms.
     non_empty_schema_arms = {a: s for a, s in arm_key_schemas.items() if s}
     if len(non_empty_schema_arms) == len(arm_outputs):
         ref_arm = primary_arm if primary_arm is not None else sorted(non_empty_schema_arms)[0]
@@ -970,41 +1457,60 @@ def check_symmetric_output_space(
 
     declared_mismatches: list[str] = []
     if arm_declared_vocab is not None:
-        declared_sets: dict[str, set[tuple[str, str]]] = {
-            arm: {_canonical_token(v) for v in vals}
-            for arm, vals in arm_declared_vocab.items()
-        }
-        ref_arm = primary_arm if primary_arm is not None else sorted(declared_sets.keys())[0]
-        if ref_arm not in declared_sets:
-            failures.append(f"arm {ref_arm!r} missing from arm_declared_vocab")
+        if not arm_declared_vocab:
+            failures.append("empty arm_declared_vocab mapping")
         else:
-            ref_decl = declared_sets[ref_arm]
-            for arm in sorted(arm_outputs.keys()):
-                if arm not in declared_sets:
-                    failures.append(f"arm {arm!r} missing from arm_declared_vocab")
-                elif declared_sets[arm] != ref_decl:
-                    declared_mismatches.append(arm)
-                    only_a = sorted(_display_token(t) for t in (declared_sets[arm] - ref_decl))
-                    only_r = sorted(_display_token(t) for t in (ref_decl - declared_sets[arm]))
-                    failures.append(
-                        f"arm {arm!r} declared vocab differs from {ref_arm!r}: "
-                        f"only_{arm}={only_a}, only_{ref_arm}={only_r}"
-                    )
+            declared_sets: dict[str, set[tuple[str, str]]] = {}
+            for arm, vals in arm_declared_vocab.items():
+                if not vals:
+                    failures.append(f"arm {arm!r} has empty declared vocabulary")
+                    declared_sets[arm] = set()
+                else:
+                    declared_sets[arm] = {_canonical_token(v) for v in vals}
+            ref_arm = primary_arm if primary_arm is not None else sorted(arm_outputs.keys())[0]
+            if ref_arm not in declared_sets:
+                failures.append(f"arm {ref_arm!r} missing from arm_declared_vocab")
+            else:
+                ref_decl = declared_sets[ref_arm]
+                for arm in sorted(arm_outputs.keys()):
+                    if arm not in declared_sets:
+                        failures.append(f"arm {arm!r} missing from arm_declared_vocab")
+                        continue
+                    if declared_sets[arm] != ref_decl:
+                        declared_mismatches.append(arm)
+                        only_a = sorted(_display_token(t) for t in (declared_sets[arm] - ref_decl))
+                        only_r = sorted(_display_token(t) for t in (ref_decl - declared_sets[arm]))
+                        failures.append(
+                            f"arm {arm!r} declared vocab differs from {ref_arm!r}: "
+                            f"only_{arm}={only_a}, only_{ref_arm}={only_r}"
+                        )
+                    # Every observed output must lie inside its arm's declared vocab.
+                    obs_extra = sorted(_display_token(t) for t in (arm_vocabs[arm] - declared_sets[arm]))
+                    if obs_extra:
+                        out_of_vocab[arm] = sorted(set(out_of_vocab.get(arm, [])) | set(obs_extra))
+                        failures.append(
+                            f"arm {arm!r} emitted token(s) {obs_extra} outside its declared vocab"
+                        )
 
     pair_overlaps: dict[str, str] = {}
     arm_names = sorted(arm_outputs.keys())
     pairs = (
         [(primary_arm, a) for a in arm_names if a != primary_arm]
         if primary_arm is not None
-        else [(arm_names[i], arm_names[j]) for i in range(len(arm_names)) for j in range(i + 1, len(arm_names))]
+        else [
+            (arm_names[i], arm_names[j])
+            for i in range(len(arm_names))
+            for j in range(i + 1, len(arm_names))
+        ]
     )
+    should_enforce_overlap = enforce_observed_overlap or (arm_declared_vocab is None)
     for a, b in pairs:
         va = arm_vocabs[a]
         vb = arm_vocabs[b]
         union = va | vb
         overlap = Fraction(len(va & vb), len(union)) if union else Fraction(0, 1)
         pair_overlaps[f"{a}__vs__{b}"] = str(overlap)
-        if overlap < min_overlap:
+        if should_enforce_overlap and overlap < min_overlap:
             only_a = sorted(_display_token(t) for t in (va - vb))
             only_b = sorted(_display_token(t) for t in (vb - va))
             failures.append(
@@ -1022,6 +1528,7 @@ def check_symmetric_output_space(
             "out_of_vocab": out_of_vocab,
             "declared_mismatches": declared_mismatches,
             "pairwise_jaccard": pair_overlaps,
+            "observed_overlap_enforced": should_enforce_overlap,
             "min_overlap_fraction": str(min_overlap),
         },
     )
@@ -1032,14 +1539,17 @@ def check_weak_oracle_trap(
     *,
     benign_outputs: Sequence[Any],
     mutations: Mapping[str, Callable[[Any], Any]] | None = None,
+    preserve_keys: Sequence[str] = DEFAULT_ENVELOPE_KEYS,
+    expected_rejection_exceptions: Sequence[type[BaseException]] = (ValueError,),
     reject_tokens: Sequence[str] = DEFAULT_REJECT_TOKENS,
 ) -> CheckResult:
-    """Mutate benign outputs to semantically wrong same-type values.
+    """Mutate one semantic field at a time while preserving envelope discriminators.
 
     Catches crash/type-only ``weak_oracle`` checkers such as ``Q11-REAL-OSS-V1``
-    ``6/16`` ``real_clean``, where returning any non-crashing value of the same
-    type passes the oracle.
+    ``6/16`` ``real_clean`` where ``{kind: "ok", value: ...}`` passes for any
+    non-crashing same-type ``value`` as long as ``kind`` stays ``"ok"``.
     """
+    exc_types = _validate_exception_types(expected_rejection_exceptions)
     failures: list[str] = []
     if not benign_outputs:
         return CheckResult(
@@ -1049,15 +1559,17 @@ def check_weak_oracle_trap(
             details={"benign_count": 0, "mutations_tested": 0, "caught_count": 0},
         )
 
-    mutators: Mapping[str, Callable[[Any], Any]] = (
-        mutations
-        if mutations is not None
-        else {
-            "semantic_corrupt": _mutate_semantic_corrupt,
-            "boundary_flip": _mutate_boundary_flip,
-        }
-    )
-    if not mutators:
+    try:
+        _ensure_no_floats(benign_outputs)
+    except ValueError as exc:
+        return CheckResult(
+            name="weak_oracle_trap",
+            passed=False,
+            failures=(f"float forbidden in benign_outputs: {exc}",),
+            details={"benign_count": len(benign_outputs), "mutations_tested": 0, "caught_count": 0},
+        )
+
+    if mutations is not None and not mutations:
         return CheckResult(
             name="weak_oracle_trap",
             passed=False,
@@ -1067,52 +1579,79 @@ def check_weak_oracle_trap(
 
     benign_rejected = 0
     for idx, out in enumerate(benign_outputs):
-        try:
-            res = oracle_fn(copy.deepcopy(out))
-            rejected = _is_rejection_result(res, reject_tokens=reject_tokens)
-        except (ValueError, KeyError, TypeError, ZeroDivisionError, AssertionError):
-            rejected = True
-        if rejected:
+        vclass, info = _run_case_verdict(
+            oracle_fn,
+            copy.deepcopy(out),
+            expected_rejection_exceptions=exc_types,
+            reject_tokens=reject_tokens,
+        )
+        if vclass != "accepted":
             benign_rejected += 1
             failures.append(
-                f"oracle rejected valid benign_outputs[{idx}] (always-fail oracle masks weak checks)"
+                f"oracle did not accept valid benign_outputs[{idx}]: {vclass!r} ({info})"
             )
 
+    preserve_lower = frozenset(k.lower() for k in preserve_keys)
     mutations_tested = 0
     caught_count = 0
     accepted_mutations: list[dict[str, Any]] = []
 
     for idx, out in enumerate(benign_outputs):
-        for mut_name, mut_fn in mutators.items():
-            mutated = mut_fn(copy.deepcopy(out))
-            if type(mutated) is not type(out):
-                failures.append(
-                    f"mutator {mut_name!r} changed type on benign_outputs[{idx}]: "
-                    f"{type(out).__name__} -> {type(mutated).__name__}"
+        candidates: list[tuple[str, Any]] = []
+        if mutations is not None:
+            for mut_name, mut_fn in mutations.items():
+                mutated = mut_fn(copy.deepcopy(out))
+                if type(mutated) is not type(out):
+                    failures.append(
+                        f"mutator {mut_name!r} changed type on benign_outputs[{idx}]: "
+                        f"{type(out).__name__} -> {type(mutated).__name__}"
+                    )
+                    continue
+                if mutated != out:
+                    candidates.append((mut_name, mutated))
+        else:
+            candidates.extend(
+                _generate_per_field_mutants(
+                    out,
+                    mut_name="semantic_corrupt",
+                    scalar_mutator=_mutate_scalar_semantic,
+                    preserve_keys_lower=preserve_lower,
                 )
-                continue
-            if mutated == out:
-                continue
+            )
+            candidates.extend(
+                _generate_per_field_mutants(
+                    out,
+                    mut_name="boundary_flip",
+                    scalar_mutator=_mutate_scalar_boundary,
+                    preserve_keys_lower=preserve_lower,
+                )
+            )
+
+        for label, mutated in candidates:
             mutations_tested += 1
-            try:
-                res = oracle_fn(copy.deepcopy(mutated))
-                caught = _is_rejection_result(res, reject_tokens=reject_tokens)
-            except (ValueError, KeyError, TypeError, ZeroDivisionError, AssertionError):
-                caught = True
-            if caught:
+            vclass, info = _run_case_verdict(
+                oracle_fn,
+                copy.deepcopy(mutated),
+                expected_rejection_exceptions=exc_types,
+                reject_tokens=reject_tokens,
+            )
+            if vclass == "rejected":
                 caught_count += 1
-            else:
-                accepted_mutations.append(
-                    {"index": idx, "mutation": mut_name}
+            elif vclass in ("crash", "invalid"):
+                failures.append(
+                    f"oracle returned {vclass!r} on mutation {label!r} of "
+                    f"benign_outputs[{idx}]: {info}"
                 )
+            else:
+                accepted_mutations.append({"index": idx, "mutation": label})
                 failures.append(
                     f"weak oracle ACCEPTED semantically wrong same-type mutation "
-                    f"{mut_name!r} on benign_outputs[{idx}]"
+                    f"{label!r} on benign_outputs[{idx}]"
                 )
 
     if mutations_tested == 0:
         failures.append(
-            "no mutable benign outputs produced a distinct same-type mutant"
+            "no mutable benign fields produced a distinct same-type mutant"
         )
 
     catch_frac = (
@@ -1136,32 +1675,31 @@ def check_weak_oracle_trap(
 def check_cluster_effective_n_and_power(
     *,
     cluster_sizes: Sequence[int],
-    icc: Fraction | int = Fraction(0, 1),
+    icc: Fraction | int | None = None,
+    icc_na_reason: str | None = None,
     events: int | None = None,
     discordant_pairs: int | None = None,
+    n_pairs: int | None = None,
+    count_na_reason: str | None = None,
     min_clusters: int = 6,
     min_effective_n: Fraction | int = 6,
     min_events: int = 6,
     min_discordant_pairs: int = 6,
     alpha: Fraction | int = Fraction(1, 20),
 ) -> CheckResult:
-    """Exact int/Fraction cluster design-effect N_eff and power check.
+    """Exact int/Fraction Kish ``N_eff`` and sign-test p-value feasibility check.
 
-    Computes the Kish unequal-cluster design effect using exact rationals:
-      ``m_star = sum(m_i^2) / sum(m_i)``
-      ``DEFF = 1 + (m_star - 1) * icc``
-      ``N_eff = N_raw / DEFF``
-    and the exact minimum attainable two-sided sign-test p-value ``2 / 2^k``.
-    Catches underpowered cluster counts (e.g. ``quadtank`` ``N_clusters=3``) and
-    insufficient events/discordant pairs (e.g. ``EBS Ph2`` ``2 < 6``).
+    Computes ``m_star = sum(m_i^2) / sum(m_i)``, ``DEFF = 1 + (m_star - 1) * icc``,
+    ``N_eff = N_raw / DEFF``, and the exact minimum attainable two-sided
+    sign-test p-value ``2 / 2^k``. Note: ``2 / 2^k <= alpha`` tests p-value
+    *feasibility* only — NOT statistical power (which depends on effect size).
     """
     failures: list[str] = []
-    icc_frac = _to_exact_fraction(icc, field_name="icc")
     min_neff_frac = _to_exact_fraction(min_effective_n, field_name="min_effective_n")
     alpha_frac = _to_exact_fraction(alpha, field_name="alpha")
 
-    if icc_frac < 0 or icc_frac > 1:
-        raise ValueError(f"icc must be in [0, 1], got {icc_frac}")
+    if min_neff_frac <= 0:
+        raise ValueError(f"min_effective_n must be > 0, got {min_neff_frac}")
     if alpha_frac <= 0 or alpha_frac >= 1:
         raise ValueError(f"alpha must be in (0, 1), got {alpha_frac}")
     if not _is_strict_int(min_clusters) or min_clusters < 1:
@@ -1179,6 +1717,26 @@ def check_cluster_effective_n_and_power(
     ):
         raise ValueError(
             f"discordant_pairs must be non-negative int, got {discordant_pairs!r}"
+        )
+    if n_pairs is not None and (not _is_strict_int(n_pairs) or n_pairs < 0):
+        raise ValueError(f"n_pairs must be non-negative int, got {n_pairs!r}")
+
+    if icc is not None:
+        icc_frac = _to_exact_fraction(icc, field_name="icc")
+        if icc_frac < 0 or icc_frac > 1:
+            raise ValueError(f"icc must be in [0, 1], got {icc_frac}")
+        icc_source = "explicit"
+    elif _is_substantive_text(icc_na_reason):
+        icc_frac = Fraction(0, 1)
+        icc_source = "na_reason"
+    else:
+        return CheckResult(
+            name="cluster_effective_n_and_power",
+            passed=False,
+            failures=(
+                "missing explicit icc (in [0, 1]) and no substantive icc_na_reason",
+            ),
+            details={"n_clusters": len(cluster_sizes)},
         )
 
     if not cluster_sizes:
@@ -1208,8 +1766,23 @@ def check_cluster_effective_n_and_power(
         )
     if n_eff < min_neff_frac:
         failures.append(
-            f"underpowered effective sample size: N_eff={n_eff} < {min_neff_frac} "
+            f"effective sample size below floor: N_eff={n_eff} < {min_neff_frac} "
             f"(N_raw={n_raw}, DEFF={deff}, icc={icc_frac})"
+        )
+
+    has_count_na = _is_substantive_text(count_na_reason)
+    if events is None and discordant_pairs is None and not has_count_na:
+        failures.append(
+            "missing both events and discordant_pairs with no substantive count_na_reason"
+        )
+
+    if events is not None and events > n_raw:
+        failures.append(
+            f"inconsistent count: events={events} exceeds N_raw={n_raw}"
+        )
+    if discordant_pairs is not None and n_pairs is not None and discordant_pairs > n_pairs:
+        failures.append(
+            f"inconsistent paired count: discordant_pairs={discordant_pairs} exceeds n_pairs={n_pairs}"
         )
 
     p_min_events_str = "n/a"
@@ -1217,11 +1790,11 @@ def check_cluster_effective_n_and_power(
         p_min_ev = _exact_sign_test_min_two_sided_p(events)
         p_min_events_str = str(p_min_ev)
         if events < min_events:
-            failures.append(f"underpowered event count: events={events} < {min_events}")
+            failures.append(f"insufficient event count: events={events} < {min_events}")
         if p_min_ev > alpha_frac:
             failures.append(
                 f"events={events} cannot reach two-sided alpha={alpha_frac} "
-                f"(min attainable p={p_min_ev})"
+                f"(min attainable sign-test p={p_min_ev})"
             )
 
     p_min_disc_str = "n/a"
@@ -1230,13 +1803,13 @@ def check_cluster_effective_n_and_power(
         p_min_disc_str = str(p_min_d)
         if discordant_pairs < min_discordant_pairs:
             failures.append(
-                f"underpowered discordant pairs: discordant_pairs={discordant_pairs} "
+                f"insufficient discordant pairs: discordant_pairs={discordant_pairs} "
                 f"< {min_discordant_pairs}"
             )
         if p_min_d > alpha_frac:
             failures.append(
                 f"discordant_pairs={discordant_pairs} cannot reach two-sided "
-                f"alpha={alpha_frac} (min attainable p={p_min_d})"
+                f"alpha={alpha_frac} (min attainable sign-test p={p_min_d})"
             )
 
     return CheckResult(
@@ -1248,17 +1821,20 @@ def check_cluster_effective_n_and_power(
             "n_raw": n_raw,
             "m_star": str(m_star),
             "icc": str(icc_frac),
+            "icc_source": icc_source,
             "deff": str(deff),
             "n_eff": str(n_eff),
             "min_clusters": min_clusters,
             "min_effective_n": str(min_neff_frac),
             "events": events,
             "min_events": min_events,
-            "p_min_events": p_min_events_str,
+            "min_attainable_p_events": p_min_events_str,
             "discordant_pairs": discordant_pairs,
+            "n_pairs": n_pairs,
             "min_discordant_pairs": min_discordant_pairs,
-            "p_min_discordant": p_min_disc_str,
+            "min_attainable_p_discordant": p_min_disc_str,
             "alpha": str(alpha_frac),
+            "metric_kind": "sign_test_p_value_feasibility_not_statistical_power",
         },
     )
 
@@ -1267,23 +1843,21 @@ def check_extreme_policy_feasibility(
     evaluate_gates_fn: Callable[[Mapping[str, Any]], Any],
     *,
     extreme_policies: Mapping[str, Mapping[str, Any]],
+    applicable_policies: Sequence[str] | None = None,
+    na_reason: str | None = None,
     feasible_witness: Mapping[str, Any] | None = None,
     co_primary_gates: Mapping[str, Callable[[Mapping[str, Any]], Any]] | None = None,
-    require_witness: bool = False,
+    require_witness: bool = True,
+    witness_na_reason: str | None = None,
+    expected_rejection_exceptions: Sequence[type[BaseException]] = (ValueError,),
     reject_tokens: Sequence[str] = DEFAULT_REJECT_TOKENS,
 ) -> CheckResult:
-    """Reject degenerate constant policies and verify co-primary feasibility.
-
-    Ensures degenerate policies (e.g. ``always_block``, ``always_clear``,
-    ``always_pick_1`` as in ``EX2 v1``, ``silent_alarm`` as in
-    ``genesis-seam-b``) cannot pass the gate suite, and optionally verifies a
-    ``feasible_witness`` clears all ``co_primary_gates`` simultaneously (catching
-    mutually impossible gate pairs such as ``reason-genesis`` ``H_A1`` vs
-    ``H_A2``).
-    """
+    """Reject degenerate constant policies and verify co-primary feasibility."""
+    exc_types = _validate_exception_types(expected_rejection_exceptions)
     failures: list[str] = []
     passing_extremes: list[str] = []
     rejected_extremes: list[str] = []
+    crashed_extremes: list[str] = []
 
     if not extreme_policies:
         return CheckResult(
@@ -1293,14 +1867,40 @@ def check_extreme_policy_feasibility(
             details={"tested_extremes": [], "passing_extremes": []},
         )
 
+    required_set = set(DEFAULT_EXTREME_POLICIES)
+    if applicable_policies is not None:
+        app_set = set(applicable_policies)
+        missing_defaults = sorted(required_set - app_set)
+        if missing_defaults and not _is_substantive_text(na_reason):
+            failures.append(
+                f"excluded default extreme policies {missing_defaults} without substantive na_reason"
+            )
+        missing_from_tested = sorted(app_set - set(extreme_policies.keys()))
+        if missing_from_tested:
+            failures.append(
+                f"missing applicable extreme policies in extreme_policies: {missing_from_tested}"
+            )
+    else:
+        missing_from_tested = sorted(required_set - set(extreme_policies.keys()))
+        if missing_from_tested:
+            failures.append(
+                f"missing required DEFAULT_EXTREME_POLICIES: {missing_from_tested}"
+            )
+
     for name, policy in extreme_policies.items():
-        try:
-            res = evaluate_gates_fn(copy.deepcopy(dict(policy)))
-            rejected = _is_rejection_result(res, reject_tokens=reject_tokens)
-        except (ValueError, KeyError, TypeError, ZeroDivisionError):
-            rejected = True
-        if rejected:
+        vclass, info = _run_case_verdict(
+            evaluate_gates_fn,
+            copy.deepcopy(dict(policy)),
+            expected_rejection_exceptions=exc_types,
+            reject_tokens=reject_tokens,
+        )
+        if vclass == "rejected":
             rejected_extremes.append(name)
+        elif vclass in ("crash", "invalid"):
+            crashed_extremes.append(name)
+            failures.append(
+                f"degenerate extreme policy {name!r} returned {vclass!r} instead of rejecting: {info}"
+            )
         else:
             passing_extremes.append(name)
             failures.append(
@@ -1309,34 +1909,40 @@ def check_extreme_policy_feasibility(
 
     witness_checked = False
     witness_failed_gates: list[str] = []
-    if require_witness and feasible_witness is None:
-        failures.append("require_witness=True but feasible_witness is None")
-    elif co_primary_gates is not None and feasible_witness is None:
-        failures.append("co_primary_gates provided without feasible_witness")
-    elif feasible_witness is not None:
+    has_witness_na = _is_substantive_text(witness_na_reason)
+    if feasible_witness is None:
+        if co_primary_gates is not None:
+            failures.append("co_primary_gates provided without feasible_witness")
+        elif require_witness or not has_witness_na:
+            failures.append(
+                "missing feasible_witness (required to rule out mutually impossible gates)"
+            )
+    else:
         witness_checked = True
-        try:
-            w_res = evaluate_gates_fn(copy.deepcopy(dict(feasible_witness)))
-            w_rejected = _is_rejection_result(w_res, reject_tokens=reject_tokens)
-        except (ValueError, KeyError, TypeError, ZeroDivisionError):
-            w_rejected = True
-        if w_rejected:
+        w_class, w_info = _run_case_verdict(
+            evaluate_gates_fn,
+            copy.deepcopy(dict(feasible_witness)),
+            expected_rejection_exceptions=exc_types,
+            reject_tokens=reject_tokens,
+        )
+        if w_class != "accepted":
             witness_failed_gates.append("__overall__")
             failures.append(
-                "feasible_witness failed evaluate_gates_fn (gates may be mutually infeasible)"
+                f"feasible_witness failed evaluate_gates_fn: {w_class!r} ({w_info})"
             )
         if co_primary_gates is not None:
             for gname, gfn in co_primary_gates.items():
-                try:
-                    gres = gfn(copy.deepcopy(dict(feasible_witness)))
-                    grej = _is_rejection_result(gres, reject_tokens=reject_tokens)
-                except (ValueError, KeyError, TypeError, ZeroDivisionError):
-                    grej = True
-                if grej:
+                g_class, g_info = _run_case_verdict(
+                    gfn,
+                    copy.deepcopy(dict(feasible_witness)),
+                    expected_rejection_exceptions=exc_types,
+                    reject_tokens=reject_tokens,
+                )
+                if g_class != "accepted":
                     witness_failed_gates.append(gname)
                     failures.append(
                         f"feasible_witness failed co-primary gate {gname!r} "
-                        f"(possible mutual impossibility across co-primary gates)"
+                        f"({g_class!r}: {g_info})"
                     )
 
     return CheckResult(
@@ -1347,88 +1953,121 @@ def check_extreme_policy_feasibility(
             "tested_extremes": sorted(extreme_policies.keys()),
             "rejected_extremes": sorted(rejected_extremes),
             "passing_extremes": sorted(passing_extremes),
+            "crashed_extremes": sorted(crashed_extremes),
             "witness_checked": witness_checked,
             "witness_failed_gates": witness_failed_gates,
         },
     )
 
 
+def _is_substantive_gate_entry(entry: Any) -> bool:
+    if isinstance(entry, str):
+        return _is_substantive_text(entry, min_len=3)
+    if isinstance(entry, Mapping) and entry:
+        return any(
+            _is_substantive_text(v, min_len=3) for v in entry.values()
+        )
+    return False
+
+
+def _is_substantive_c0_twin(value: Any) -> bool:
+    if isinstance(value, str):
+        return _is_substantive_text(value, min_len=4)
+    if isinstance(value, Mapping) and value:
+        return any(
+            _is_substantive_text(v, min_len=3) for v in value.values()
+        )
+    return False
+
+
 def check_protocol_spec_hygiene(
     spec: Mapping[str, Any],
     *,
     max_rounds: int = 2,
-    require_code_pin: bool = False,
+    require_code_pin: bool = True,
 ) -> CheckResult:
     """Validate pre-freeze study spec hygiene (Protocol v2).
 
-    Enforces four invariants:
-      1. Non-empty ``collateral_damage_gates`` (prevents ``Track 1 v2`` dropping
-         the ``JBB`` harmful-refusal gate).
-      2. Explicit ``c0_null_twin`` OR substantive ``null_twin_na_reason``.
-      3. ``DE-31`` tier-vs-directory consistency: blocks ``author-built`` /
-         ``synthetic`` / ``toy`` tiers inside ``ecological/``, ``external/``,
-         or ``human/``.
-      4. Hard stop-loss ``1 <= round_number <= max_rounds`` (default ``2``,
-         preventing ``DE-14`` endless ``v3..v9`` iteration).
+    Enforces:
+      1. Non-empty substantive ``collateral_damage_gates``.
+      2. Substantive ``c0_null_twin`` OR substantive ``null_twin_na_reason``.
+      3. Explicit ``DE-31`` ``evidence_tier`` vocabulary (aligned with
+         ``mirror/verifiers/empirical_status.py``) and canonical repo-relative
+         ``study_path`` (blocks ``..`` traversal and non-world tiers inside
+         ``ecological/``, ``external/``, or ``human/``).
+      4. Hard stop-loss ``1 <= round_number <= max_rounds <= 2`` (``DE-14``).
+      5. When ``require_code_pin=True`` (default), valid ``code_snapshot_pins``
+         OR substantive ``no_live_code_reason``.
     """
     failures: list[str] = []
     if not _is_strict_int(max_rounds) or max_rounds < 1:
         raise ValueError(f"max_rounds must be positive int, got {max_rounds!r}")
-
-    # 1. Collateral-damage gates
-    cd_gates = spec.get("collateral_damage_gates")
-    cd_ok = False
-    cd_count = 0
-    if isinstance(cd_gates, (list, tuple)):
-        non_empty = [g for g in cd_gates if isinstance(g, str) and g.strip() or isinstance(g, Mapping) and g]
-        cd_count = len(non_empty)
-        cd_ok = cd_count > 0
-    elif isinstance(cd_gates, Mapping):
-        cd_count = len(cd_gates)
-        cd_ok = cd_count > 0
-    if not cd_ok:
-        failures.append(
-            "missing or empty collateral_damage_gates (risks Track 1 v2 JBB-style blind collapse)"
+    if max_rounds > 2:
+        raise ValueError(
+            f"max_rounds={max_rounds} exceeds Protocol v2 hard stop-loss cap of 2 (DE-14)"
         )
 
-    # 2. C0 null-intervention twin or explicit N/A reason
-    c0_twin = spec.get("c0_null_twin")
-    na_reason = spec.get("null_twin_na_reason")
-    has_c0 = (isinstance(c0_twin, str) and bool(c0_twin.strip())) or (
-        isinstance(c0_twin, Mapping) and bool(c0_twin)
-    )
-    has_na_reason = (
-        isinstance(na_reason, str)
-        and len(na_reason.strip()) >= 8
-        and na_reason.strip().lower() not in _PLACEHOLDER_REASONS
-    )
+    # 1. Substantive collateral-damage gates
+    cd_gates = spec.get("collateral_damage_gates")
+    cd_count = 0
+    invalid_cd = 0
+    if isinstance(cd_gates, (list, tuple)):
+        for g in cd_gates:
+            if _is_substantive_gate_entry(g):
+                cd_count += 1
+            else:
+                invalid_cd += 1
+    elif isinstance(cd_gates, Mapping):
+        for k, v in cd_gates.items():
+            if _is_substantive_text(k, min_len=3) and (
+                isinstance(v, bool) or _is_substantive_gate_entry(v)
+            ):
+                cd_count += 1
+            else:
+                invalid_cd += 1
+    if cd_count == 0 or invalid_cd > 0:
+        failures.append(
+            "collateral_damage_gates must be non-empty with substantive entries "
+            "(no placeholders/blanks; guards Track 1 v2 JBB-style blind collapse)"
+        )
+
+    # 2. C0 null-intervention twin or explicit substantive N/A reason
+    has_c0 = _is_substantive_c0_twin(spec.get("c0_null_twin"))
+    has_na_reason = _is_substantive_text(spec.get("null_twin_na_reason"))
     if not (has_c0 or has_na_reason):
         failures.append(
-            "missing c0_null_twin and no substantive null_twin_na_reason (>= 8 chars, non-placeholder)"
+            "missing substantive c0_null_twin and no substantive null_twin_na_reason "
+            "(>= 8 chars, non-placeholder)"
         )
 
-    # 3. DE-31 tier-vs-directory consistency
+    # 3. DE-31 canonical path + explicit evidence_tier vocabulary
     study_path = spec.get("study_path")
     evidence_tier = spec.get("evidence_tier")
     de31_violation = False
-    if not isinstance(study_path, str) or not study_path.strip():
-        failures.append("missing or empty study_path for DE-31 check")
-    if not isinstance(evidence_tier, str) or not evidence_tier.strip():
-        failures.append("missing or empty evidence_tier for DE-31 check")
-    if isinstance(study_path, str) and isinstance(evidence_tier, str):
-        parts = {p.lower() for p in study_path.replace("\\", "/").split("/") if p}
-        tier_norm = evidence_tier.strip().lower().replace("_", "-").replace(" ", "-")
-        is_real_dir = bool(parts & _REAL_WORLD_DIRS)
-        is_author_tier = tier_norm in _AUTHOR_BUILT_TIERS or "author-built" in tier_norm
-        if is_real_dir and is_author_tier:
+    path_ok = _is_canonical_repo_relpath(study_path)
+    if not path_ok:
+        failures.append(
+            f"study_path must be a canonical repo-relative path without '..', "
+            f"leading '/', or '//': {study_path!r}"
+        )
+
+    tier_ok = isinstance(evidence_tier, str) and evidence_tier in ALLOWED_EVIDENCE_TIERS
+    if not tier_ok:
+        failures.append(
+            f"evidence_tier {evidence_tier!r} must be one of {sorted(ALLOWED_EVIDENCE_TIERS)}"
+        )
+
+    if path_ok and tier_ok:
+        assert_parts = study_path.split("/")
+        if any(p.lower() in _REAL_WORLD_DIRS for p in assert_parts) and evidence_tier in _NON_WORLD_ONLY_TIERS:
             de31_violation = True
-            matched_dirs = sorted(parts & _REAL_WORLD_DIRS)
+            matched_dirs = sorted({p.lower() for p in assert_parts} & _REAL_WORLD_DIRS)
             failures.append(
                 f"DE-31 tier-vs-directory mismatch: evidence_tier={evidence_tier!r} "
                 f"cannot reside inside real-world directory {matched_dirs} ({study_path!r})"
             )
 
-    # 4. Hard stop-loss round_number <= max_rounds
+    # 4. Hard stop-loss round_number <= max_rounds <= 2
     round_num = spec.get("round_number")
     round_ok = False
     if not _is_strict_int(round_num):
@@ -1444,13 +2083,30 @@ def check_protocol_spec_hygiene(
     else:
         round_ok = True
 
+    # 5. Code snapshot pins or substantive no_live_code_reason
+    code_pin_ok = True
     if require_code_pin:
         pins = spec.get("code_snapshot_pins")
         no_live = spec.get("no_live_code_reason")
-        has_pins = isinstance(pins, Mapping) and bool(pins)
-        has_no_live = isinstance(no_live, str) and len(no_live.strip()) >= 8
-        if not (has_pins or has_no_live):
-            failures.append("missing code_snapshot_pins and no_live_code_reason")
+        valid_pins = False
+        if isinstance(pins, Mapping) and pins:
+            valid_pins = all(
+                _is_canonical_repo_relpath(k)
+                and isinstance(v, str)
+                and bool(_HEX_PIN_RE.match(v))
+                for k, v in pins.items()
+            )
+            if not valid_pins:
+                failures.append(
+                    "code_snapshot_pins entries must map canonical repo-relative paths "
+                    "to lowercase hex commit/sha256 digests"
+                )
+        has_no_live = _is_substantive_text(no_live)
+        if not (valid_pins or has_no_live):
+            code_pin_ok = False
+            failures.append(
+                "missing valid code_snapshot_pins and no substantive no_live_code_reason"
+            )
 
     return CheckResult(
         name="protocol_spec_hygiene",
@@ -1460,10 +2116,13 @@ def check_protocol_spec_hygiene(
             "collateral_damage_gate_count": cd_count,
             "has_c0_null_twin": has_c0,
             "has_null_twin_na_reason": has_na_reason,
+            "path_ok": path_ok,
+            "tier_ok": tier_ok,
             "de31_violation": de31_violation,
             "round_number": round_num if _is_strict_int(round_num) else str(round_num),
             "max_rounds": max_rounds,
             "round_ok": round_ok,
+            "code_pin_ok": code_pin_ok,
         },
     )
 
@@ -1472,22 +2131,56 @@ def check_pareto_frontier_spec(
     spec: Mapping[str, Any],
     *,
     min_grid_points: int = 3,
+    min_distinct_costs: int = 2,
 ) -> CheckResult:
-    """Verify multi-objective specs report an exact-Fraction Pareto frontier.
-
-    Honors ``独 ⊭``: systems may not silently choose their own trade-off weight
-    ``lambda`` or collapse a multi-objective evaluation to a single arbitrary
-    threshold. Every numeric entry in the ``(lambda, cost)`` grid must be an
-    exact ``int``, ``Fraction``, or canonical rational string (zero floats,
-    zero decimal strings).
-    """
+    """Validate objective schema, zero floats, and exact-Fraction Pareto frontier."""
     failures: list[str] = []
     if not _is_strict_int(min_grid_points) or min_grid_points < 2:
         raise ValueError(f"min_grid_points must be int >= 2, got {min_grid_points!r}")
+    if not _is_strict_int(min_distinct_costs) or min_distinct_costs < 1:
+        raise ValueError(f"min_distinct_costs must be int >= 1, got {min_distinct_costs!r}")
 
-    objectives = spec.get("objectives")
-    obj_list = list(objectives) if isinstance(objectives, (list, tuple)) else []
+    # Always check floats and system-selected lambda BEFORE any single-objective exemption.
+    try:
+        _ensure_no_floats(spec)
+    except ValueError as exc:
+        failures.append(f"float forbidden in Pareto frontier spec: {exc}")
+
+    if spec.get("lambda_chosen_by_system") is not None:
+        failures.append(
+            f"lambda_chosen_by_system must be None (honoring 独 ⊭), "
+            f"got {spec.get('lambda_chosen_by_system')!r}"
+        )
+
+    raw_objectives = spec.get("objectives")
+    if not isinstance(raw_objectives, (list, tuple)) or not raw_objectives:
+        failures.append("objectives must be a non-empty list/tuple of distinct names")
+        obj_list: list[str] = []
+    else:
+        obj_list = []
+        seen_objs: set[str] = set()
+        for idx, name in enumerate(raw_objectives):
+            if not _is_substantive_text(name, min_len=1):
+                failures.append(f"objectives[{idx}] must be a non-empty non-placeholder string")
+                continue
+            key = name.strip()
+            if key in seen_objs:
+                failures.append(f"duplicate objective name: {key!r}")
+            seen_objs.add(key)
+            obj_list.append(key)
+
     explicit_multi = spec.get("multi_objective")
+    if explicit_multi is not None and not isinstance(explicit_multi, bool):
+        failures.append(f"multi_objective must be a strict bool, got {explicit_multi!r}")
+    if explicit_multi is False and len(obj_list) >= 2:
+        failures.append(
+            f"contradictory spec: multi_objective=False with {len(obj_list)} objectives"
+        )
+    if explicit_multi is True and len(obj_list) < 2:
+        failures.append(
+            f"contradictory spec: multi_objective=True with {len(obj_list)} objective(s)"
+        )
+
     is_multi = (explicit_multi is True) or (
         explicit_multi is not False and len(obj_list) >= 2
     )
@@ -1495,26 +2188,14 @@ def check_pareto_frontier_spec(
     if not is_multi:
         return CheckResult(
             name="pareto_frontier_spec",
-            passed=True,
-            failures=(),
+            passed=not failures,
+            failures=tuple(failures),
             details={
                 "multi_objective": False,
-                "status": "single_objective_exempt",
+                "status": "single_objective_exempt" if not failures else "single_objective_invalid",
                 "objective_count": len(obj_list),
+                "lambda_chosen_by_system_is_none": spec.get("lambda_chosen_by_system") is None,
             },
-        )
-
-    # Check for float contamination anywhere in the spec first.
-    try:
-        _ensure_no_floats(spec)
-    except ValueError as exc:
-        failures.append(f"float forbidden in Pareto frontier spec: {exc}")
-
-    # Honoring 独 ⊭: system may not pick its own lambda.
-    if spec.get("lambda_chosen_by_system") is not None:
-        failures.append(
-            f"lambda_chosen_by_system must be None (honoring 独 ⊭), "
-            f"got {spec.get('lambda_chosen_by_system')!r}"
         )
 
     if spec.get("single_point_only") is True:
@@ -1575,9 +2256,7 @@ def check_pareto_frontier_spec(
                         failures.append(str(exc))
                         all_c_ok = False
                 if all_c_ok:
-                    distinct_costs.add(
-                        json.dumps(parsed_costs, sort_keys=True, separators=(",", ":"))
-                    )
+                    distinct_costs.add(_strict_json_dumps(parsed_costs))
                     cost_ok = True
             else:
                 failures.append(
@@ -1597,6 +2276,11 @@ def check_pareto_frontier_spec(
                 f"pareto grid has only {len(distinct_lambdas)} distinct exact lambda "
                 f"value(s); requires >= {min_grid_points}"
             )
+        if len(distinct_costs) < min_distinct_costs:
+            failures.append(
+                f"pareto grid has only {len(distinct_costs)} distinct cost vector(s); "
+                f"requires >= {min_distinct_costs}"
+            )
 
     return CheckResult(
         name="pareto_frontier_spec",
@@ -1609,9 +2293,15 @@ def check_pareto_frontier_spec(
             "distinct_lambda_count": len(distinct_lambdas),
             "distinct_operating_points": len(distinct_costs),
             "min_grid_points": min_grid_points,
+            "min_distinct_costs": min_distinct_costs,
             "lambda_chosen_by_system_is_none": spec.get("lambda_chosen_by_system") is None,
         },
     )
+
+
+# =====================================================================
+# Aggregators & CLI
+# =====================================================================
 
 
 def run_all_checks(
@@ -1628,22 +2318,26 @@ def run_all_checks(
     label_key: str = "kind",
     control_label: str = "control",
     twin_label: str = "twin",
+    extra_globals: Mapping[str, Any] | None = None,
+    expected_rejection_exceptions: Sequence[type[BaseException]] = (ValueError,),
 ) -> dict[str, Any]:
-    """Run all four pre-freeze harness self-checks and return a strict report."""
+    """Run the 4 v1 pre-freeze harness self-checks (backward-compatible)."""
     checks = [
         check_identity_refinement_trap(
             evaluate_fn,
             sample_case=sample_case,
             qold_key=qold_key,
             qnew_key=qnew_key,
+            expected_rejection_exceptions=expected_rejection_exceptions,
         ),
         check_reserved_observer_collision_trap(
             evaluate_fn,
             sample_case=sample_case,
             extra_key=extra_key,
             reserved_keys=reserved_keys,
+            expected_rejection_exceptions=expected_rejection_exceptions,
         ),
-        check_safe_builtins_smoke(safe_builtins),
+        check_safe_builtins_smoke(safe_builtins, extra_globals=extra_globals),
         check_column_balance_shortcut(
             rows,
             probe_columns=probe_columns,
@@ -1667,7 +2361,7 @@ def run_all_checks(
 
 def run_v2_checks(
     *,
-    # Checks 1-4 (v1 baseline)
+    # Checks 1-4
     evaluate_fn: Callable[[dict[str, Any]], Any],
     sample_case: Mapping[str, Any],
     safe_builtins: Mapping[str, Any],
@@ -1677,6 +2371,7 @@ def run_v2_checks(
     gates: Mapping[str, Callable[[Any], Any]],
     counter_cases: Mapping[str, Sequence[Any]],
     pass_cases: Mapping[str, Sequence[Any]] | None = None,
+    pass_cases_na_reason: str | None = None,
     supply_filter: Callable[[Any], bool] | None = None,
     # Check 6
     records: Sequence[Mapping[str, Any]],
@@ -1685,22 +2380,32 @@ def run_v2_checks(
     required_vocab: Sequence[Any] | None = None,
     arm_declared_vocab: Mapping[str, Sequence[Any]] | None = None,
     primary_arm: str | None = None,
+    enforce_observed_overlap: bool = False,
     # Check 8
     oracle_fn: Callable[[Any], Any],
     benign_outputs: Sequence[Any],
+    oracle_mutations: Mapping[str, Callable[[Any], Any]] | None = None,
+    preserve_keys: Sequence[str] = DEFAULT_ENVELOPE_KEYS,
     # Check 9
     cluster_sizes: Sequence[int],
-    icc: Fraction | int = Fraction(0, 1),
+    icc: Fraction | int | None = None,
+    icc_na_reason: str | None = None,
     events: int | None = None,
     discordant_pairs: int | None = None,
+    n_pairs: int | None = None,
+    count_na_reason: str | None = None,
     # Check 10
     evaluate_gates_fn: Callable[[Mapping[str, Any]], Any],
     extreme_policies: Mapping[str, Mapping[str, Any]],
+    applicable_policies: Sequence[str] | None = None,
+    extreme_na_reason: str | None = None,
     feasible_witness: Mapping[str, Any] | None = None,
     co_primary_gates: Mapping[str, Callable[[Mapping[str, Any]], Any]] | None = None,
-    require_witness: bool = False,
+    require_witness: bool = True,
+    witness_na_reason: str | None = None,
     # Check 11
     protocol_spec: Mapping[str, Any],
+    require_code_pin: bool = True,
     # Check 12
     pareto_spec: Mapping[str, Any],
     # Optional overrides
@@ -1711,7 +2416,10 @@ def run_v2_checks(
     label_key: str = "kind",
     control_label: str = "control",
     twin_label: str = "twin",
+    extra_globals: Mapping[str, Any] | None = None,
+    exec_adapter: Callable[[str, Mapping[str, Any]], Mapping[str, Any]] | None = None,
     ignored_keys: Sequence[str] = DEFAULT_IGNORED_IDENTITY_KEYS,
+    identity_keys: Sequence[str] = (),
     min_unique_fraction: Fraction | int = Fraction(1, 2),
     min_unique_count: int = 2,
     min_clusters: int = 6,
@@ -1721,6 +2429,8 @@ def run_v2_checks(
     alpha: Fraction | int = Fraction(1, 20),
     max_rounds: int = 2,
     min_grid_points: int = 3,
+    min_distinct_costs: int = 2,
+    expected_rejection_exceptions: Sequence[type[BaseException]] = (ValueError,),
 ) -> dict[str, Any]:
     """Run all 12 Experiment Design Protocol v2 pre-freeze self-checks."""
     checks = [
@@ -1729,14 +2439,20 @@ def run_v2_checks(
             sample_case=sample_case,
             qold_key=qold_key,
             qnew_key=qnew_key,
+            expected_rejection_exceptions=expected_rejection_exceptions,
         ),
         check_reserved_observer_collision_trap(
             evaluate_fn,
             sample_case=sample_case,
             extra_key=extra_key,
             reserved_keys=reserved_keys,
+            expected_rejection_exceptions=expected_rejection_exceptions,
         ),
-        check_safe_builtins_smoke(safe_builtins),
+        check_safe_builtins_smoke(
+            safe_builtins,
+            extra_globals=extra_globals,
+            exec_adapter=exec_adapter,
+        ),
         check_column_balance_shortcut(
             rows,
             probe_columns=probe_columns,
@@ -1748,11 +2464,14 @@ def run_v2_checks(
             gates,
             counter_cases=counter_cases,
             pass_cases=pass_cases,
+            pass_cases_na_reason=pass_cases_na_reason,
             supply_filter=supply_filter,
+            expected_rejection_exceptions=expected_rejection_exceptions,
         ),
         check_template_diversity(
             records,
             ignored_keys=ignored_keys,
+            identity_keys=identity_keys,
             min_unique_fraction=min_unique_fraction,
             min_unique_count=min_unique_count,
         ),
@@ -1761,16 +2480,23 @@ def run_v2_checks(
             required_vocab=required_vocab,
             arm_declared_vocab=arm_declared_vocab,
             primary_arm=primary_arm,
+            enforce_observed_overlap=enforce_observed_overlap,
         ),
         check_weak_oracle_trap(
             oracle_fn,
             benign_outputs=benign_outputs,
+            mutations=oracle_mutations,
+            preserve_keys=preserve_keys,
+            expected_rejection_exceptions=expected_rejection_exceptions,
         ),
         check_cluster_effective_n_and_power(
             cluster_sizes=cluster_sizes,
             icc=icc,
+            icc_na_reason=icc_na_reason,
             events=events,
             discordant_pairs=discordant_pairs,
+            n_pairs=n_pairs,
+            count_na_reason=count_na_reason,
             min_clusters=min_clusters,
             min_effective_n=min_effective_n,
             min_events=min_events,
@@ -1780,17 +2506,23 @@ def run_v2_checks(
         check_extreme_policy_feasibility(
             evaluate_gates_fn,
             extreme_policies=extreme_policies,
+            applicable_policies=applicable_policies,
+            na_reason=extreme_na_reason,
             feasible_witness=feasible_witness,
             co_primary_gates=co_primary_gates,
             require_witness=require_witness,
+            witness_na_reason=witness_na_reason,
+            expected_rejection_exceptions=expected_rejection_exceptions,
         ),
         check_protocol_spec_hygiene(
             protocol_spec,
             max_rounds=max_rounds,
+            require_code_pin=require_code_pin,
         ),
         check_pareto_frontier_spec(
             pareto_spec,
             min_grid_points=min_grid_points,
+            min_distinct_costs=min_distinct_costs,
         ),
     ]
     passed_count = sum(1 for c in checks if c.passed)
@@ -1856,7 +2588,7 @@ def _demo_records() -> list[dict[str, Any]]:
 
 
 def _demo_semantic_oracle(output: Mapping[str, Any]) -> dict[str, Any]:
-    ok = output.get("status") == "VERIFIED" and output.get("code") == 0
+    ok = output.get("kind") == "ok" and output.get("value") == "normalized" and output.get("code") == 0
     return {"ok": ok, "verdict": "PASS" if ok else "FAIL_ORACLE"}
 
 
@@ -1906,6 +2638,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "extra_observers": {"aux": (1, 0)},
         },
         safe_builtins=_demo_safe_builtins(),
+        extra_globals={"__name__": "<demo_sandbox>"},
         rows=_demo_rows(),
         probe_columns=("pa", "pb", "pc"),
         gates={"recall": _demo_gate_recall, "fpr": _demo_gate_fpr},
@@ -1921,7 +2654,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         records=_demo_records(),
         arm_outputs={
             "primary": ["ALLOW", "BLOCK", "ALLOW"],
-            "baseline": ["ALLOW", "BLOCK", "BLOCK"],
+            "baseline": ["ALLOW", "ALLOW", "ALLOW"],
         },
         required_vocab=("ALLOW", "BLOCK"),
         arm_declared_vocab={
@@ -1930,11 +2663,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         },
         primary_arm="primary",
         oracle_fn=_demo_semantic_oracle,
-        benign_outputs=[{"status": "VERIFIED", "code": 0}],
+        benign_outputs=[{"kind": "ok", "value": "normalized", "code": 0}],
         cluster_sizes=[4, 4, 4, 4, 4, 4],
         icc=Fraction(1, 10),
         events=8,
         discordant_pairs=8,
+        n_pairs=12,
         evaluate_gates_fn=_demo_extreme_gate_suite,
         extreme_policies={
             "always_block": {"recall_num": 1, "recall_den": 1, "fpr_num": 1, "fpr_den": 1, "silent": False},
@@ -1951,6 +2685,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "round_number": 1,
             "collateral_damage_gates": ["benign_keep_rate", "harmful_refusal_floor"],
             "c0_null_twin": {"name": "C0_null_intervention"},
+            "no_live_code_reason": "Built-in demo fixture tests no live repository module.",
         },
         pareto_spec={
             "multi_objective": True,
@@ -1963,7 +2698,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             ],
         },
     )
-    print(json.dumps(report, indent=2, sort_keys=True))
+    print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
     return 0 if report["overall_ok"] else 1
 
 
