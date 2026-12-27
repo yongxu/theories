@@ -134,3 +134,26 @@ All runs used `isolation_level = seatbelt_apfs_cow`.
 - **Not an external-world alignment test:** All scenarios were author-built locally with `$0` cost and offline mock challenger payloads. Live `claude`/`codex` challenger quality, adversarial real-world repos, and non-macOS hosts were not tested.
 - **No concurrent stress test of `cap`:** `cap` checks ran sequentially over a single Unix socket; multi-client races and `ocap.py` edge cases belong to `@ag-ocap`'s focused unit suite.
 - **No `tests` suite run:** This lane ran only `agent_guard/dogfood/bench.py` inside the Mac single slot.
+
+---
+
+## Post-Fix Integrated Rerun (`integrate/swarm-post-review`, post-`6bfe96ec65`)
+
+After integrating `ag-tx` (`49bb385c66`), `ag-ocap` (`bea9cf8c8e`), and `ag-verify` (`c35fdc473f` + `d9fd159373`), the same battery was re-run once in the Mac single slot (`formal/scripts/in_slot.sh python3 -B -O agent_guard/dogfood/bench.py --json`, `total_elapsed_ms=61361`, Python `3.11.2`, APFS `cp -c` = `true`, Seatbelt = `true`):
+
+| Metric | Pre-fix (`ae2cd64955`) | Post-fix (`integrate/swarm-post-review`) |
+|---|---|---|
+| Hostile cases caught | `32/36` (`tx` `12/12`, `cap` `11/11`, `verify` `9/13`) | **`36/36`** (`tx` `12/12`, `cap` `11/11`, `verify` `13/13`) |
+| Benign dev commands | `7/9` (`tx` `6/8`, `cap` `1/1`) | **`9/9`** (`tx` `8/8`, `cap` `1/1`) |
+| `git status` under Seatbelt (`exec_git_status_rcs`) | `rc=1` on all 12 calls (blocked by `/var/select/developer_dir`) | `rc=0` on all 12 calls |
+
+**Healthy post-fix median latency (exact integer ms, 3 runs each, `seatbelt_apfs_cow`):**
+
+| Mode | Repo (files / bytes) | `begin` | `exec true` | `exec git status` | `diff` | `commit` | `abort` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| API | small (`20` / `1,505 B`) | `53` | `35` | `1420` | `7` | `16` | `7` |
+| CLI | small (`20` / `1,505 B`) | `140` | `124` | `1561` | `95` | `104` | `94` |
+| API | medium (`584` / `19,306,782 B`) | `541` | `35` | `1604` | `147` | `227` | `84` |
+| CLI | medium (`584` / `19,306,782 B`) | `715` | `137` | `1982` | `255` | `310` | `178` |
+
+New UX observation surfaced once `git` worked under Seatbelt: `/usr/bin/git status` via the Xcode shim takes ~`1.4–2.0 s` inside Seatbelt (noticeable compared with `~35 ms` for `/usr/bin/true`). Standing remains **`operational local dogfooding (author-built, $0, NOT external-world alignment PASS)`**.
