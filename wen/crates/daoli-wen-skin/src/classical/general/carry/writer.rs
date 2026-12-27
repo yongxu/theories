@@ -1,5 +1,6 @@
 //! [`Writer`] state, lexical scope/turn bookkeeping, and `GenTerm` traversal.
 
+use super::super::notation::GenPat;
 use super::*;
 
 impl<'a> Writer<'a> {
@@ -671,20 +672,56 @@ impl<'a> Writer<'a> {
 
     pub(super) fn cases(&mut self, scrutinee: &GenTerm, motive: &GenTerm, arms: &[GenArm], flow: &mut Flow) -> R<GenTerm> {
         let outer = self.scope.len();
-        let scrutinee = self.next_box(scrutinee, flow)?;
+        let is_multi = arms.iter().any(|a| a.pats.len() > 1);
+        let scrutinee = if is_multi {
+            if let GenTerm::Construct(scruts) = scrutinee {
+                Box::new(GenTerm::Construct(self.walk_all(scruts, flow)?))
+            } else {
+                self.next_box(scrutinee, flow)?
+            }
+        } else {
+            self.next_box(scrutinee, flow)?
+        };
         let motive = self.next_box(motive, flow)?;
         let mut out = Vec::with_capacity(arms.len());
         let mut after = Flow::default();
         for arm in arms {
-            let binders = self.names(&arm.binders)?;
+            let (binders, pats) = if arm.pats.is_empty() {
+                (self.names(&arm.binders)?, Vec::new())
+            } else {
+                let mut bs = Vec::with_capacity(arm.binders.len());
+                let mut ps = Vec::with_capacity(arm.pats.len());
+                for p in &arm.pats {
+                    ps.push(self.walk_pat(p, &mut bs)?);
+                }
+                (bs, ps)
+            };
             let (body, one) = self.walk(&arm.body)?;
             self.scope.truncate(outer);
             after.add(one);
-            out.push(GenArm { ctor: arm.ctor.clone(), binders, body });
+            out.push(GenArm { ctor: arm.ctor.clone(), binders, pats, body });
         }
         self.follow(flow, after)?;
         flow.open.clear();
         Ok(GenTerm::Match { scrutinee, motive, arms: out })
+    }
+
+    fn walk_pat(&mut self, p: &GenPat, out_bs: &mut Vec<String>) -> R<GenPat> {
+        match p {
+            GenPat::Wild => Ok(GenPat::Wild),
+            GenPat::Var(v) => {
+                let nv = self.bind(v, None, false)?;
+                out_bs.push(nv.clone());
+                Ok(GenPat::Var(nv))
+            }
+            GenPat::Ctor { ctor, args } => {
+                let mut new_args = Vec::with_capacity(args.len());
+                for a in args {
+                    new_args.push(self.walk_pat(a, out_bs)?);
+                }
+                Ok(GenPat::Ctor { ctor: ctor.clone(), args: new_args })
+            }
+        }
     }
 
     pub(super) fn in_steps(&mut self, start: &GenTerm, steps: &[EqStep], flow: &mut Flow) -> R<GenTerm> {

@@ -89,6 +89,7 @@ impl<'v> Lowerer<'v> {
             }
             GenTerm::Match { scrutinee, motive, arms } => {
                 motive.is_omitted()
+                    || arms.iter().any(|a| !a.pats.is_empty())
                     || self.term_uses_bidir(sc, scrutinee)
                     || self.term_uses_bidir(sc, motive)
                     || arms.iter().any(|a| self.term_uses_bidir(sc, &a.body))

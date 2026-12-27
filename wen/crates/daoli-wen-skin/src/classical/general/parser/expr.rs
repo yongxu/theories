@@ -1,5 +1,6 @@
 //! Expression, form, span-boundary, application, and atom parsing.
 
+use super::super::notation::GenPat;
 use super::*;
 
 impl<'a> Parser<'a> {
@@ -863,38 +864,134 @@ impl<'a> Parser<'a> {
                     }
                     "析" | "match" => {
                         self.i += 1;
-                        let scrutinee = self.parse_expr_until_ident_or(
-                            &["归"],
-                            &[GenTok::Colon, GenTok::LBrace],
-                        )?;
+                        let mut scrutinees = Vec::new();
+                        loop {
+                            let s = self.parse_expr_until_ident_or(
+                                &["归"],
+                                &[GenTok::Comma, GenTok::Colon, GenTok::LBrace],
+                            )?;
+                            scrutinees.push(s);
+                            if !self.eat(&GenTok::Comma) {
+                                break;
+                            }
+                        }
                         let motive = if self.eat_ident("归") || self.eat(&GenTok::Colon) {
                             self.parse_expr_until(&[GenTok::LBrace])?
                         } else {
                             GenTerm::Omitted
                         };
                         self.expect(&GenTok::LBrace, "`{`")?;
+                        let is_multi = scrutinees.len() > 1;
                         let mut arms = Vec::new();
                         while !self.at(&GenTok::RBrace) {
                             self.eat(&GenTok::Pipe);
-                            let ctor = self.expect_ident("构造子名")?;
                             let given = self.shared.given.borrow().len();
-                            let mut binders = Vec::new();
-                            if self.eat(&GenTok::LParen) {
-                                while !self.at(&GenTok::RParen) {
-                                    let name = self.bind_ident("分支变量名")?;
-                                    self.give(&name);
-                                    binders.push(name);
-                                    self.eat(&GenTok::Comma);
-                                    self.eat(&GenTok::Pause);
+                            let mut raw_pats = Vec::new();
+                            let mut had_arg_sep = false;
+                            loop {
+                                let (p, arg_comma) = self.parse_pat(0)?;
+                                had_arg_sep |= arg_comma;
+                                raw_pats.push(p);
+                                if !self.eat(&GenTok::Comma) {
+                                    break;
                                 }
-                                self.expect(&GenTok::RParen, "`)`")?;
                             }
-                            self.expect(&GenTok::FatArrow, "`=>`")?;
-                            let body = self.parse_expr_until(&[GenTok::Pipe, GenTok::RBrace])?;
-                            self.shared.given.borrow_mut().truncate(given);
-                            arms.push(GenArm { ctor, binders, body });
+                            let arm = if is_multi {
+                                let pats = if raw_pats.len() == 1 && matches!(raw_pats[0], GenPat::Wild) {
+                                    vec![GenPat::Wild; scrutinees.len()]
+                                } else if raw_pats.len() == scrutinees.len() {
+                                    raw_pats
+                                } else {
+                                    self.shared.given.borrow_mut().truncate(given);
+                                    return self.err(
+                                        "E-GEN-MATCH",
+                                        format!(
+                                            "「析」分支模式数 ({}) 与被析对象数 ({}) 不匹配",
+                                            raw_pats.len(),
+                                            scrutinees.len()
+                                        ),
+                                    );
+                                };
+                                let ctor = match &pats[0] {
+                                    GenPat::Ctor { ctor, .. } => ctor.clone(),
+                                    GenPat::Var(v) => v.clone(),
+                                    GenPat::Wild => String::from("_"),
+                                };
+                                let mut binders = Vec::new();
+                                for p in &pats {
+                                    p.collect_vars(&mut binders);
+                                }
+                                for b in &binders {
+                                    self.give(b);
+                                }
+                                self.expect(&GenTok::FatArrow, "`=>`")?;
+                                let body = self.parse_expr_until(&[GenTok::Pipe, GenTok::RBrace])?;
+                                self.shared.given.borrow_mut().truncate(given);
+                                GenArm { ctor, binders, pats, body }
+                            } else {
+                                if raw_pats.len() != 1 {
+                                    self.shared.given.borrow_mut().truncate(given);
+                                    return self.err(
+                                        "E-GEN-MATCH",
+                                        "单对象「析」分支只能包含一个模式",
+                                    );
+                                }
+                                let p0 = raw_pats.pop().unwrap();
+                                match p0 {
+                                    GenPat::Wild => {
+                                        self.expect(&GenTok::FatArrow, "`=>`")?;
+                                        let body = self.parse_expr_until(&[GenTok::Pipe, GenTok::RBrace])?;
+                                        self.shared.given.borrow_mut().truncate(given);
+                                        GenArm {
+                                            ctor: String::from("_"),
+                                            binders: Vec::new(),
+                                            pats: vec![GenPat::Wild],
+                                            body,
+                                        }
+                                    }
+                                    GenPat::Var(name) => {
+                                        // Top-level bare name in single-scrutinee match is a constructor name.
+                                        self.expect(&GenTok::FatArrow, "`=>`")?;
+                                        let body = self.parse_expr_until(&[GenTok::Pipe, GenTok::RBrace])?;
+                                        self.shared.given.borrow_mut().truncate(given);
+                                        GenArm { ctor: name, binders: Vec::new(), pats: Vec::new(), body }
+                                    }
+                                    GenPat::Ctor { ctor, args } => {
+                                        let all_plain_vars = args.iter().all(|a| matches!(a, GenPat::Var(_)));
+                                        let mut binders = Vec::new();
+                                        for a in &args {
+                                            a.collect_vars(&mut binders);
+                                        }
+                                        for b in &binders {
+                                            self.give(b);
+                                        }
+                                        self.expect(&GenTok::FatArrow, "`=>`")?;
+                                        let body = self.parse_expr_until(&[GenTok::Pipe, GenTok::RBrace])?;
+                                        self.shared.given.borrow_mut().truncate(given);
+                                        if all_plain_vars && !had_arg_sep {
+                                            GenArm { ctor, binders, pats: Vec::new(), body }
+                                        } else {
+                                            GenArm {
+                                                ctor: ctor.clone(),
+                                                binders,
+                                                pats: vec![GenPat::Ctor { ctor, args }],
+                                                body,
+                                            }
+                                        }
+                                    }
+                                }
+                            };
+                            arms.push(arm);
                         }
                         self.expect(&GenTok::RBrace, "`}`")?;
+                        if is_multi && arms.is_empty() {
+                            return self.err("E-GEN-MATCH", "多对象「析」至少需要一个分支");
+                        }
+                        let scrutinee = if is_multi {
+                            GenTerm::Construct(scrutinees)
+                        } else {
+                            scrutinees.pop().unwrap()
+                        };
                         Ok(GenTerm::Match {
                             scrutinee: Box::new(scrutinee),
                             motive: Box::new(motive),
@@ -939,6 +1036,60 @@ impl<'a> Parser<'a> {
                 Ok(t)
             }
             other => self.err("E-GEN-SYNTAX", format!("期望表达式原子，实得 {:?}", other)),
+        }
+    }
+
+    /// Parse one pattern inside a `析`/`match` arm.
+    /// Returns `(pattern, saw_comma_inside_args)`.
+    fn parse_pat(&mut self, depth: u32) -> R<(GenPat, bool)> {
+        if depth > MAX_PARSE_DEPTH {
+            return self.err("E-GEN-DEPTH", format!("模式嵌套深度超过上限 {MAX_PARSE_DEPTH}"));
+        }
+        match self.peek() {
+            Some(GenTok::Ident(s)) if s == "_" => {
+                self.i += 1;
+                Ok((GenPat::Wild, false))
+            }
+            Some(GenTok::Nat(n)) => {
+                let n = *n;
+                if n > MAX_PARSE_DEPTH {
+                    return self.err(
+                        "E-GEN-DEPTH",
+                        format!("字面量自然数 {} 超过嵌套深度上限 {}", n, MAX_PARSE_DEPTH),
+                    );
+                }
+                self.i += 1;
+                let mut p = GenPat::Ctor { ctor: String::from("数零"), args: Vec::new() };
+                for _ in 0..n {
+                    p = GenPat::Ctor { ctor: String::from("数继"), args: vec![p] };
+                }
+                Ok((p, false))
+            }
+            Some(GenTok::LParen) => {
+                self.i += 1;
+                let inner = self.parse_pat(depth + 1)?;
+                self.expect(&GenTok::RParen, "`)`")?;
+                Ok((inner.0, true))
+            }
+            _ => {
+                let name = self.bind_ident("构造子或分支变量名")?;
+                if self.eat(&GenTok::LParen) {
+                    let mut args = Vec::new();
+                    let mut saw_sep = false;
+                    while !self.at(&GenTok::RParen) {
+                        let (arg, inner_comma) = self.parse_pat(depth + 1)?;
+                        saw_sep |= inner_comma;
+                        args.push(arg);
+                        if self.eat(&GenTok::Comma) || self.eat(&GenTok::Pause) {
+                            saw_sep = true;
+                        }
+                    }
+                    self.expect(&GenTok::RParen, "`)`")?;
+                    Ok((GenPat::Ctor { ctor: name, args }, saw_sep))
+                } else {
+                    Ok((GenPat::Var(name), false))
+                }
+            }
         }
     }
 }

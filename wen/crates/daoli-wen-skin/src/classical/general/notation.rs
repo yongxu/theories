@@ -78,11 +78,71 @@ impl GenBinder {
     }
 }
 
+/// Pattern inside a [`GenArm`] (used for nested constructors, wildcards, and
+/// multi-scrutinee matches).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum GenPat {
+    /// Wildcard pattern `_` (matches anything, binds nothing).
+    Wild,
+    /// Variable pattern `x` (or a bare nullary constructor resolved during elaboration).
+    Var(String),
+    /// Constructor pattern `C (p1, p2, ...)` (or `C ()` for explicit 0-arg constructor).
+    Ctor {
+        ctor: String,
+        args: Vec<GenPat>,
+    },
+}
+
+impl GenPat {
+    /// Collect all constructor names explicitly written in `self`.
+    pub fn collect_ctors(&self, out: &mut Vec<String>) {
+        if let GenPat::Ctor { ctor, args } = self {
+            out.push(ctor.clone());
+            for a in args {
+                a.collect_ctors(out);
+            }
+        }
+    }
+
+    /// Collect all `GenPat::Var` names in left-to-right order.
+    pub fn collect_vars(&self, out: &mut Vec<String>) {
+        match self {
+            GenPat::Wild => {}
+            GenPat::Var(v) => out.push(v.clone()),
+            GenPat::Ctor { args, .. } => {
+                for a in args {
+                    a.collect_vars(out);
+                }
+            }
+        }
+    }
+
+    /// Format pattern concisely for diagnostics and structural printing.
+    pub fn fmt_pat(&self) -> String {
+        match self {
+            GenPat::Wild => String::from("_"),
+            GenPat::Var(v) => v.clone(),
+            GenPat::Ctor { ctor, args } if args.is_empty() => ctor.clone(),
+            GenPat::Ctor { ctor, args } => {
+                let ps: Vec<String> = args.iter().map(GenPat::fmt_pat).collect();
+                format!("{} ({})", ctor, ps.join(", "))
+            }
+        }
+    }
+}
+
 /// Match arm in a [`GenTerm`].
+///
+/// For legacy single-scrutinee flat arms (`| C (x y) => e`), `pats` is empty and
+/// `ctor` + `binders` hold the constructor name and binder names directly.
+/// For nested, wildcard, or multi-scrutinee arms, `pats` holds one pattern per
+/// scrutinee, `ctor` holds the leading constructor name (or `"_"`), and `binders`
+/// holds the collected pattern variable names in left-to-right order.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct GenArm {
     pub ctor: String,
     pub binders: Vec<String>,
+    pub pats: Vec<GenPat>,
     pub body: GenTerm,
 }
 
@@ -1481,7 +1541,17 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
             free_idents(scrutinee, bound, out);
             free_idents(motive, bound, out);
             for arm in arms {
-                out.names.insert(arm.ctor.clone());
+                if arm.pats.is_empty() {
+                    out.names.insert(arm.ctor.clone());
+                } else {
+                    let mut ctors = Vec::new();
+                    for p in &arm.pats {
+                        p.collect_ctors(&mut ctors);
+                    }
+                    for c in ctors {
+                        out.names.insert(c);
+                    }
+                }
                 let mut b2 = bound.clone();
                 for bn in &arm.binders {
                     b2.insert(bn.clone());
@@ -1901,6 +1971,7 @@ fn rename_rec(
                     GenArm {
                         ctor: arm.ctor.clone(),
                         binders: arm.binders.clone(),
+                        pats: arm.pats.clone(),
                         body: rename_rec(&arm.body, renames, &mut lb, avoid),
                     }
                 })
@@ -2150,13 +2221,39 @@ fn subst_slots(t: &GenTerm, ctx: &SubstCtx<'_>, state: &mut SubstState) -> GenTe
             let mut new_arms = Vec::with_capacity(arms.len());
             for arm in arms {
                 let outer = state.own.len();
-                let mut new_bs = Vec::with_capacity(arm.binders.len());
-                for bn in &arm.binders {
-                    new_bs.push(bind_own_name(bn, state, ctx.avoid));
-                }
+                let (new_bs, new_pats) = if arm.pats.is_empty() {
+                    let mut bs = Vec::with_capacity(arm.binders.len());
+                    for bn in &arm.binders {
+                        bs.push(bind_own_name(bn, state, ctx.avoid));
+                    }
+                    (bs, Vec::new())
+                } else {
+                    fn subst_pat(
+                        p: &GenPat,
+                        ctx: &SubstCtx<'_>,
+                        state: &mut SubstState,
+                        out_bs: &mut Vec<String>,
+                    ) -> GenPat {
+                        match p {
+                            GenPat::Wild => GenPat::Wild,
+                            GenPat::Var(v) => {
+                                let nv = bind_own_name(v, state, ctx.avoid);
+                                out_bs.push(nv.clone());
+                                GenPat::Var(nv)
+                            }
+                            GenPat::Ctor { ctor, args } => GenPat::Ctor {
+                                ctor: ctor.clone(),
+                                args: args.iter().map(|a| subst_pat(a, ctx, state, out_bs)).collect(),
+                            },
+                        }
+                    }
+                    let mut bs = Vec::with_capacity(arm.binders.len());
+                    let pats = arm.pats.iter().map(|p| subst_pat(p, ctx, state, &mut bs)).collect();
+                    (bs, pats)
+                };
                 let body = subst_slots(&arm.body, ctx, state);
                 state.own.truncate(outer);
-                new_arms.push(GenArm { ctor: arm.ctor.clone(), binders: new_bs, body });
+                new_arms.push(GenArm { ctor: arm.ctor.clone(), binders: new_bs, pats: new_pats, body });
             }
             GenTerm::Match { scrutinee, motive, arms: new_arms }
         }
@@ -2319,7 +2416,14 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
         GenTerm::Match { scrutinee, motive, arms } => {
             let as_: Vec<String> = arms
                 .iter()
-                .map(|a| format!("| {} ({}) => {}", a.ctor, a.binders.join(" "), fmt_gen_term(&a.body)))
+                .map(|a| {
+                    if a.pats.is_empty() {
+                        format!("| {} ({}) => {}", a.ctor, a.binders.join(" "), fmt_gen_term(&a.body))
+                    } else {
+                        let ps: Vec<String> = a.pats.iter().map(GenPat::fmt_pat).collect();
+                        format!("| {} => {}", ps.join(", "), fmt_gen_term(&a.body))
+                    }
+                })
                 .collect();
             format!("(match {} : {} {{ {} }})", fmt_gen_term(scrutinee), fmt_gen_term(motive), as_.join(" "))
         }
