@@ -927,7 +927,7 @@ impl<'a> Parser<'a> {
                         let mut scrutinees = Vec::new();
                         loop {
                             let s = self.parse_expr_until_ident_or(
-                                &["归"],
+                                &["归", "携", "generalizing"],
                                 &[GenTok::Comma, GenTok::Colon, GenTok::LBrace],
                             )?;
                             scrutinees.push(s);
@@ -935,6 +935,29 @@ impl<'a> Parser<'a> {
                                 break;
                             }
                         }
+                        let convoy = if self.eat_ident("携") || self.eat_ident("generalizing") {
+                            let mut hs = Vec::new();
+                            if self.eat(&GenTok::LParen) {
+                                if self.at(&GenTok::RParen) {
+                                    return self.err("E-GEN-MATCH", "「携 (...)」变量列表不能为空");
+                                }
+                                loop {
+                                    hs.push(self.expect_ident("被携变量名")?);
+                                    if !self.eat(&GenTok::Comma) {
+                                        break;
+                                    }
+                                    if self.at(&GenTok::RParen) {
+                                        return self.err("E-GEN-MATCH", "「携 (...)」逗号后缺少变量名");
+                                    }
+                                }
+                                self.expect(&GenTok::RParen, "`)`")?;
+                            } else {
+                                hs.push(self.expect_ident("被携变量名")?);
+                            }
+                            hs
+                        } else {
+                            Vec::new()
+                        };
                         let motive = if self.eat_ident("归") || self.eat(&GenTok::Colon) {
                             self.parse_expr_until(&[GenTok::LBrace])?
                         } else {
@@ -1054,6 +1077,7 @@ impl<'a> Parser<'a> {
                         };
                         Ok(GenTerm::Match {
                             scrutinee: Box::new(scrutinee),
+                            convoy,
                             motive: Box::new(motive),
                             arms,
                         })

@@ -221,6 +221,7 @@ pub enum GenTerm {
     },
     Match {
         scrutinee: Box<GenTerm>,
+        convoy: Vec<String>,
         motive: Box<GenTerm>,
         arms: Vec<GenArm>,
     },
@@ -996,7 +997,7 @@ impl<'a> SlotAudit<'a> {
                 self.active_binders.truncate(outer);
                 res
             }
-            GenTerm::Match { scrutinee, motive, arms } => {
+            GenTerm::Match { scrutinee, motive, arms, .. } => {
                 self.check(scrutinee)?;
                 self.check(motive)?;
                 for arm in arms {
@@ -1189,7 +1190,7 @@ fn collect_slot_enclosing(
             collect_slot_enclosing(body, binders, ty_owners, active, out);
             active.truncate(outer);
         }
-        GenTerm::Match { scrutinee, motive, arms } => {
+        GenTerm::Match { scrutinee, motive, arms, .. } => {
             collect_slot_enclosing(scrutinee, binders, ty_owners, active, out);
             collect_slot_enclosing(motive, binders, ty_owners, active, out);
             for arm in arms {
@@ -1333,7 +1334,7 @@ pub fn collect_slots(t: &GenTerm, out: &mut BTreeSet<String>) {
             collect_slots(val, out);
             collect_slots(body, out);
         }
-        GenTerm::Match { scrutinee, motive, arms } => {
+        GenTerm::Match { scrutinee, motive, arms, .. } => {
             collect_slots(scrutinee, out);
             collect_slots(motive, out);
             for arm in arms {
@@ -1461,7 +1462,7 @@ pub(super) fn each_part(t: &GenTerm, see: &mut dyn FnMut(&GenTerm)) {
             args.iter().for_each(|a| each_part(a, see));
         }
         GenTerm::Let { ty, val, body, .. } => [ty, val, body].into_iter().for_each(|e| each_part(e, see)),
-        GenTerm::Match { scrutinee, motive, arms } => {
+        GenTerm::Match { scrutinee, motive, arms, .. } => {
             each_part(scrutinee, see);
             each_part(motive, see);
             arms.iter().for_each(|a| each_part(&a.body, see));
@@ -1628,8 +1629,13 @@ pub(super) fn free_idents(t: &GenTerm, bound: &BTreeSet<String>, out: &mut Aroun
             }
             free_idents(body, &b2, out);
         }
-        GenTerm::Match { scrutinee, motive, arms } => {
+        GenTerm::Match { scrutinee, convoy, motive, arms } => {
             free_idents(scrutinee, bound, out);
+            for h in convoy {
+                if !bound.contains(h) {
+                    out.names.insert(h.clone());
+                }
+            }
             free_idents(motive, bound, out);
             for arm in arms {
                 if arm.pats.is_empty() {
@@ -2065,8 +2071,18 @@ fn rename_rec(
             let body = Box::new(rename_rec(body, &local_renames, &mut local_blocked, avoid));
             GenTerm::Fix { name: new_name, ty, body, origin: *origin }
         }
-        GenTerm::Match { scrutinee, motive, arms } => GenTerm::Match {
+        GenTerm::Match { scrutinee, convoy, motive, arms } => GenTerm::Match {
             scrutinee: Box::new(rename_rec(scrutinee, renames, blocked, avoid)),
+            convoy: convoy
+                .iter()
+                .map(|h| {
+                    if blocked.contains(h) {
+                        h.clone()
+                    } else {
+                        renames.get(h).cloned().unwrap_or_else(|| h.clone())
+                    }
+                })
+                .collect(),
             motive: Box::new(rename_rec(motive, renames, blocked, avoid)),
             arms: arms
                 .iter()
@@ -2339,8 +2355,20 @@ fn subst_slots(t: &GenTerm, ctx: &SubstCtx<'_>, state: &mut SubstState) -> GenTe
             state.active_slot_renames.truncate(outer_ren);
             GenTerm::Let { name: new_name, ty, val, body, origin: new_origin }
         }
-        GenTerm::Match { scrutinee, motive, arms } => {
+        GenTerm::Match { scrutinee, convoy, motive, arms } => {
             let scrutinee = Box::new(subst_slots(scrutinee, ctx, state));
+            let convoy = convoy
+                .iter()
+                .map(|h| {
+                    state
+                        .own
+                        .iter()
+                        .rev()
+                        .find(|e| !e.hidden_here && !e.is_user_slot && e.said == *h)
+                        .map(|e| e.now.clone())
+                        .unwrap_or_else(|| h.clone())
+                })
+                .collect();
             let motive = Box::new(subst_slots(motive, ctx, state));
             let mut new_arms = Vec::with_capacity(arms.len());
             for arm in arms {
@@ -2379,7 +2407,7 @@ fn subst_slots(t: &GenTerm, ctx: &SubstCtx<'_>, state: &mut SubstState) -> GenTe
                 state.own.truncate(outer);
                 new_arms.push(GenArm { ctor: arm.ctor.clone(), binders: new_bs, pats: new_pats, body });
             }
-            GenTerm::Match { scrutinee, motive, arms: new_arms }
+            GenTerm::Match { scrutinee, convoy, motive, arms: new_arms }
         }
         GenTerm::Fix { name, ty, body, origin } => {
             let ty = Box::new(subst_slots(ty, ctx, state));
@@ -2537,7 +2565,7 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
             let nm = fmt_binder_name(name, *origin);
             format!("(let {} : {} := {} in {})", nm, fmt_gen_term(ty), fmt_gen_term(val), fmt_gen_term(body))
         }
-        GenTerm::Match { scrutinee, motive, arms } => {
+        GenTerm::Match { scrutinee, convoy, motive, arms } => {
             let as_: Vec<String> = arms
                 .iter()
                 .map(|a| {
@@ -2549,7 +2577,12 @@ pub fn fmt_gen_term(t: &GenTerm) -> String {
                     }
                 })
                 .collect();
-            format!("(match {} : {} {{ {} }})", fmt_gen_term(scrutinee), fmt_gen_term(motive), as_.join(" "))
+            let convoy_s = if convoy.is_empty() {
+                String::new()
+            } else {
+                format!(" generalizing ({})", convoy.join(", "))
+            };
+            format!("(match {}{} : {} {{ {} }})", fmt_gen_term(scrutinee), convoy_s, fmt_gen_term(motive), as_.join(" "))
         }
         GenTerm::Fix { name, ty, body, origin } => {
             let nm = fmt_binder_name(name, *origin);

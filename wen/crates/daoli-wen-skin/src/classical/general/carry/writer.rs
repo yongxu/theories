@@ -670,7 +670,7 @@ impl<'a> Writer<'a> {
         Ok(GenTerm::Let { name, ty, val: Box::new(val), body: self.next_box(body, flow)?, origin })
     }
 
-    pub(super) fn cases(&mut self, scrutinee: &GenTerm, motive: &GenTerm, arms: &[GenArm], flow: &mut Flow) -> R<GenTerm> {
+    pub(super) fn cases(&mut self, scrutinee: &GenTerm, convoy: &[String], motive: &GenTerm, arms: &[GenArm], flow: &mut Flow) -> R<GenTerm> {
         let outer = self.scope.len();
         let is_multi = arms.iter().any(|a| a.pats.len() > 1);
         let scrutinee = if is_multi {
@@ -682,6 +682,17 @@ impl<'a> Writer<'a> {
         } else {
             self.next_box(scrutinee, flow)?
         };
+        let mut out_convoy = Vec::with_capacity(convoy.len());
+        for h in convoy {
+            if let Some(at) = self.scope.iter().rposition(|l| l.said == *h) {
+                match self.local(at)? {
+                    GenTerm::Ident(nh) | GenTerm::Word(nh) => out_convoy.push(nh),
+                    _ => out_convoy.push(h.clone()),
+                }
+            } else {
+                out_convoy.push(h.clone());
+            }
+        }
         let motive = self.next_box(motive, flow)?;
         let mut out = Vec::with_capacity(arms.len());
         let mut after = Flow::default();
@@ -703,7 +714,7 @@ impl<'a> Writer<'a> {
         }
         self.follow(flow, after)?;
         flow.open.clear();
-        Ok(GenTerm::Match { scrutinee, motive, arms: out })
+        Ok(GenTerm::Match { scrutinee, convoy: out_convoy, motive, arms: out })
     }
 
     fn walk_pat(&mut self, p: &GenPat, out_bs: &mut Vec<String>) -> R<GenPat> {
@@ -830,7 +841,7 @@ impl<'a> Writer<'a> {
             GenTerm::Forall { binders, body } | GenTerm::Fun { binders, body } => self.over(t, binders, body, &mut flow)?,
             GenTerm::App { head, args } => self.given_to(head, args, &mut flow)?,
             GenTerm::Let { name, ty, val, body, origin } => self.named(name, ty, val, body, *origin, &mut flow)?,
-            GenTerm::Match { scrutinee, motive, arms } => self.cases(scrutinee, motive, arms, &mut flow)?,
+            GenTerm::Match { scrutinee, convoy, motive, arms } => self.cases(scrutinee, convoy, motive, arms, &mut flow)?,
             GenTerm::Fix { name, ty, body, origin } => {
                 let ty = self.next_box(ty, &mut flow)?;
                 let name = self.bind(name, written_type(&ty), *origin == BinderOrigin::FromSlot)?;

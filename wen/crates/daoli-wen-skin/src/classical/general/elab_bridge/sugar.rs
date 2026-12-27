@@ -284,10 +284,11 @@ impl<'v> Lowerer<'v> {
         ma: Term,
         s_tm: &T,
         m_tm: &T,
+        convoy: &[String],
         arms: &[super::notation::GenArm],
         pos: usize,
     ) -> R<(Term, T)> {
-        if arms.iter().any(|a| !a.pats.is_empty()) {
+        if !convoy.is_empty() || arms.iter().any(|a| !a.pats.is_empty()) {
             let mut mctx = MetaCtx::new();
             let out_tm = self.compile_match_entry(
                 &mut mctx,
@@ -295,6 +296,7 @@ impl<'v> Lowerer<'v> {
                 self_ind,
                 sc,
                 core::slice::from_ref(s_tm),
+                convoy,
                 arms,
                 Some(m_tm.clone()),
                 None,
