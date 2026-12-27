@@ -31,7 +31,7 @@ def _error_codes(report: dict) -> set[str]:
 
 
 class TestRealCorpusCoverage(unittest.TestCase):
-    """Verify exact live counts across all 5 .wenz files and all 26 .gwen files."""
+    """Verify exact live counts across all 5 .wenz files and all 28 .gwen files."""
 
     report: dict
 
@@ -42,12 +42,12 @@ class TestRealCorpusCoverage(unittest.TestCase):
     def test_overall_ok_and_zero_fix(self) -> None:
         self.assertTrue(self.report["ok"])
         comb = self.report["combined_summary"]
-        self.assertEqual(comb["total_inductive_families"], 192)
-        self.assertEqual(comb["ind_desc_conforming"]["count"], 192)
+        self.assertEqual(comb["total_inductive_families"], 201)
+        self.assertEqual(comb["ind_desc_conforming"]["count"], 201)
         self.assertEqual(comb["ind_desc_conforming"]["pct"], "100.00%")
         self.assertEqual(comb["ind_desc_non_conforming_count"], 0)
         self.assertEqual(comb["fix_items_count"], 0)
-        self.assertEqual(comb["large_elim"]["large_elim_true"], 169)
+        self.assertEqual(comb["large_elim"]["large_elim_true"], 178)
         self.assertEqual(comb["large_elim"]["large_elim_false"], 23)
         self.assertEqual(comb["large_elim"]["large_elim_undetermined"], 0)
 
@@ -152,21 +152,21 @@ class TestRealCorpusCoverage(unittest.TestCase):
 
     def test_gwen_exact_counts_and_before_after_coverage(self) -> None:
         g = self.report["gwen"]
-        self.assertEqual(g["files_count"], 26)
-        self.assertEqual(g["files_with_inductives"], 21)
-        self.assertEqual(g["inductives_count"], 126)
-        self.assertEqual(g["defs_count"], 841)
-        self.assertEqual(g["laws_count"], 578)
-        self.assertEqual(g["examples_count"], 7)
+        self.assertEqual(g["files_count"], 28)
+        self.assertEqual(g["files_with_inductives"], 23)
+        self.assertEqual(g["inductives_count"], 135)
+        self.assertEqual(g["defs_count"], 875)
+        self.assertEqual(g["laws_count"], 613)
+        self.assertEqual(g["examples_count"], 8)
         self.assertEqual(g["fix_items_count"], 0)
 
         gi = g["inductives_summary"]
-        self.assertEqual(gi["total_families"], 126)
-        self.assertEqual(gi["ind_desc_conforming"]["count"], 126)
+        self.assertEqual(gi["total_families"], 135)
+        self.assertEqual(gi["ind_desc_conforming"]["count"], 135)
         self.assertEqual(gi["ind_desc_non_conforming_count"], 0)
-        self.assertEqual(gi["shape_breakdown"]["with_higher_order_rec_fields"], 1)
-        self.assertEqual(gi["shape_breakdown"]["max_rec_field_binders"], 1)
-        self.assertEqual(gi["large_elim"]["large_elim_true"], 107)
+        self.assertEqual(gi["shape_breakdown"]["with_higher_order_rec_fields"], 2)
+        self.assertEqual(gi["shape_breakdown"]["max_rec_field_binders"], 2)
+        self.assertEqual(gi["large_elim"]["large_elim_true"], 116)
         self.assertEqual(gi["large_elim"]["large_elim_false"], 19)
         self.assertEqual(gi["large_elim"]["large_elim_undetermined"], 0)
         self.assertEqual(
@@ -195,17 +195,17 @@ class TestRealCorpusCoverage(unittest.TestCase):
         )
 
         gb = g["coverage_comparison"]["before_xing_unified_meta"]
-        self.assertEqual(gb["plain_inductive_families_local"]["count"], 60)
-        self.assertEqual(gb["plain_inductive_families_transitive"]["count"], 60)
+        self.assertEqual(gb["plain_inductive_families_local"]["count"], 67)
+        self.assertEqual(gb["plain_inductive_families_transitive"]["count"], 67)
         self.assertEqual(gb["laws_covered_transitive"]["count"], 7)
-        self.assertEqual(gb["laws_covered_transitive"]["total"], 578)
-        self.assertEqual(gb["laws_covered_transitive"]["pct"], "1.21%")
+        self.assertEqual(gb["laws_covered_transitive"]["total"], 613)
+        self.assertEqual(gb["laws_covered_transitive"]["pct"], "1.14%")
 
         ga = g["coverage_comparison"]["after_xing_desc"]
-        self.assertEqual(ga["inductive_families_covered"]["count"], 126)
-        self.assertEqual(ga["laws_covered"]["count"], 578)
+        self.assertEqual(ga["inductive_families_covered"]["count"], 135)
+        self.assertEqual(ga["laws_covered"]["count"], 613)
         self.assertEqual(ga["laws_covered"]["pct"], "100.00%")
-        self.assertEqual(ga["all_decls_covered"]["count"], 1552)
+        self.assertEqual(ga["all_decls_covered"]["count"], 1631)
 
     def test_gwen_flagship_families(self) -> None:
         by_en = {f["en_name"]: f for f in self.report["gwen"]["families"]}
@@ -240,6 +240,15 @@ class TestRealCorpusCoverage(unittest.TestCase):
         self.assertTrue(tb["conforms_ind_desc"])
         self.assertEqual(tb["result_sort"], "Sort (1)")
         self.assertTrue(tb["fits_xing_unified_meta_local"])
+
+        wf_acc = by_en["WfAcc"]
+        self.assertTrue(wf_acc["conforms_ind_desc"])
+        self.assertEqual(wf_acc["params_count"], 2)
+        self.assertEqual(wf_acc["indices_count"], 1)
+        self.assertEqual(wf_acc["rec_fields_count"], 1)
+        self.assertEqual(wf_acc["max_rec_field_binders"], 2)
+        self.assertTrue(wf_acc["large_elim"])
+        self.assertEqual(wf_acc["large_elim_reason"], "subsingleton_indexed_non_prop_fields")
 
 
 class TestIndDescNegativeMutations(unittest.TestCase):
@@ -619,6 +628,29 @@ class TestIndDescNegativeMutations(unittest.TestCase):
         self.assertFalse(rep_neg["conforms_ind_desc"])
         self.assertIn("non_positive_rec_field", _error_codes(rep_neg))
 
+    def test_gwen_canon_inst_and_indexed_subsingleton_large_elim(self) -> None:
+        src = """
+        篇 T-INST 「典例与可达」 「InstAndAcc」。
+        立型 默|DefCfg : Type 0
+          | 构 默立|DefCfg.mk (n : 数) : 默。
+        典例 标默 : 默 := 默立 0。
+        定义 用默|use_cfg {{d : 默}} : 默 := d。
+        立型 可达|AccTest 归 可达归|AccTest.rec 设阶 u (A : Type u) (r : A → A → 理境) : A → 理境
+          | 构 可达立|AccTest.intro (x : A) (h : ∀ (y : A), r y x → 可达 A r y) : 可达 A r x。
+        立型 藏证|HideTest 归 藏证归|HideTest.rec 设阶 u (A : Type u) (P : A → 理境) : 理境
+          | 构 藏证立|HideTest.intro (x : A) (h : P x) : 藏证 A P。
+        """
+        gast = aud.parse_gwen_file(src, "synthetic_inst_acc.gwen")
+        self.assertEqual(gast.stmt_counts.get("典例"), 1)
+        self.assertEqual(len(gast.defs), 2)
+        reps = {r["en_name"]: r for r in aud.audit_gwen_inductive_source(src)}
+        self.assertTrue(reps["AccTest"]["conforms_ind_desc"], msg=str(reps["AccTest"]["errors"]))
+        self.assertTrue(reps["AccTest"]["large_elim"])
+        self.assertEqual(reps["AccTest"]["large_elim_reason"], "subsingleton_indexed_non_prop_fields")
+        self.assertTrue(reps["HideTest"]["conforms_ind_desc"], msg=str(reps["HideTest"]["errors"]))
+        self.assertFalse(reps["HideTest"]["large_elim"])
+        self.assertEqual(reps["HideTest"]["large_elim_reason"], "prop_singleton_non_prop_field")
+
     # --- 7. Cross-file Fix and non-conforming dependency exclusion (Astra P2 #4) ---
 
     def test_cross_file_fix_and_nonconforming_dependency_exclusion(self) -> None:
@@ -708,7 +740,7 @@ class TestCliAndCodeHygiene(unittest.TestCase):
         self.assertEqual(data["schema_version"], aud.SCHEMA_VERSION)
         self.assertTrue(data["ok"])
         self.assertEqual(data["wenz"]["inductives_summary"]["total_families"], 66)
-        self.assertEqual(data["gwen"]["inductives_summary"]["total_families"], 126)
+        self.assertEqual(data["gwen"]["inductives_summary"]["total_families"], 135)
 
         proc_tbl = subprocess.run(
             [sys.executable, "-B", "-O", str(script)],
@@ -720,7 +752,7 @@ class TestCliAndCodeHygiene(unittest.TestCase):
         self.assertEqual(proc_tbl.returncode, 0, msg=proc_tbl.stderr)
         self.assertFalse(_has_forbidden_host_path(proc_tbl.stdout))
         self.assertIn("66/66 (100.00%)", proc_tbl.stdout)
-        self.assertIn("126/126 (100.00%)", proc_tbl.stdout)
+        self.assertIn("135/135 (100.00%)", proc_tbl.stdout)
 
     def test_zero_bare_asserts_and_zero_floats_in_script_and_tests(self) -> None:
         paths = [

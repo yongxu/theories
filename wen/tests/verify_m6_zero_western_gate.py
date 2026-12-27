@@ -72,6 +72,7 @@ ALLOWED_ROOT_ENTRIES = frozenset({
     "LICENSE",
     "README.md",
     "THEWAY.md",
+    "agent_guard",
     "docs",
     "empirical",
     "formal",

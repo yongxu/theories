@@ -2124,10 +2124,19 @@ def parse_gwen_file(src: str, file_rel: str = "") -> GwenFileAst:
             inductives.append(d)
             continue
 
-        if p.eat_ident("定义") or p.eat_ident("立定") or p.eat_ident("def") or p.eat_ident("立据") or p.eat_ident("立公"):
+        if (
+            p.eat_ident("定义")
+            or p.eat_ident("立定")
+            or p.eat_ident("def")
+            or p.eat_ident("典例")
+            or p.eat_ident("inst_def")
+            or p.eat_ident("立据")
+            or p.eat_ident("立公")
+        ):
             head_tok = toks[p.i - 1].value
             is_posited = head_tok in ("立据", "立公") or explicit_body == "立"
-            stmt_counts["立据" if is_posited else "定义"] += 1
+            is_inst_def = head_tok in ("典例", "inst_def")
+            stmt_counts["立据" if is_posited else ("典例" if is_inst_def else "定义")] += 1
             body_kind = "立" if is_posited else (explicit_body or "透")
             name, en_name = p.parse_dual_name()
             univs = p.parse_optional_univs()
@@ -2267,6 +2276,8 @@ def _collect_param_header_names(toks: list[GenToken], out: set[str]) -> None:
             open_k = toks[i].kind
             close_k = pairs[open_k]
             j = i + 1
+            if open_k == "LBRACE" and j < n and toks[j].kind == "LBRACE":
+                j += 1
             group_names: list[str] = []
             while j < n and toks[j].kind in ("IDENT", "COMMA", "PAUSE"):
                 if toks[j].kind == "IDENT":
@@ -3010,6 +3021,7 @@ def audit_inductive_decl(
     total_rec_fields = 0
     max_rec_binders = 0
     all_ctor_prop_flags: list[bool | None] = []
+    all_ctor_subsingleton_flags: list[tuple[bool | None, bool]] = []
 
     for c_idx, ctor in enumerate(decl.ctors):
         c_scope = list(scope)
@@ -3017,6 +3029,8 @@ def audit_inductive_decl(
         prev_field_names: set[str] = set()
         field_reports: list[dict[str, Any]] = []
         ctor_all_prop: bool | None = True
+        non_prop_field_indices: list[int] = []
+        has_unknown_prop_field = False
 
         for f_idx, (fname, fty) in enumerate(ctor.fields):
             where_f = f"ctor[{c_idx}]:{ctor.name}.field[{f_idx}]:{fname}"
@@ -3033,8 +3047,11 @@ def audit_inductive_decl(
             )
             if f_is_prop is False:
                 ctor_all_prop = False
-            elif f_is_prop is None and ctor_all_prop is True:
-                ctor_all_prop = None
+                non_prop_field_indices.append(f_idx)
+            elif f_is_prop is None:
+                has_unknown_prop_field = True
+                if ctor_all_prop is True:
+                    ctor_all_prop = None
 
             # Enforce field universe bound (`f_sort_lvl <= result_lvl` unless result is always Prop),
             # matching `daoli-wen-li/src/inductive.rs:214` and `XingDesc.CtorUnivOk`.
@@ -3149,7 +3166,35 @@ def audit_inductive_decl(
         if not ok_ret:
             errors.extend(ret_errs)
 
+        # Lean-4 / daoli-wen-li aligned subsingleton large elimination:
+        # a non-Prop field is harmless when it appears literally as a return index
+        # variable (e.g. `x` in `Acc.intro : (x : A) -> ... -> Acc r x`).
+        if not non_prop_field_indices:
+            ctor_subsingleton_ok: bool | None = None if has_unknown_prop_field else True
+            used_indexed_non_prop = False
+        elif ok_ret:
+            all_indexed = all(
+                any(
+                    isinstance(idx_arg, tuple)
+                    and len(idx_arg) == 2
+                    and idx_arg[0] == "Ident"
+                    and _lookup_depth(c_scope, idx_arg[1]) == len(scope) + f_idx
+                    for idx_arg in ret_indices
+                )
+                for f_idx in non_prop_field_indices
+            )
+            if not all_indexed:
+                ctor_subsingleton_ok = False
+                used_indexed_non_prop = False
+            else:
+                ctor_subsingleton_ok = None if has_unknown_prop_field else True
+                used_indexed_non_prop = True
+        else:
+            ctor_subsingleton_ok = False
+            used_indexed_non_prop = False
+
         all_ctor_prop_flags.append(ctor_all_prop)
+        all_ctor_subsingleton_flags.append((ctor_subsingleton_ok, used_indexed_non_prop))
         ctor_reports.append(
             {
                 "name": ctor.name,
@@ -3158,13 +3203,14 @@ def audit_inductive_decl(
                 "plain_fields": sum(1 for f in field_reports if f["kind"] == "plain"),
                 "rec_fields": sum(1 for f in field_reports if f["kind"] == "recField"),
                 "all_prop_fields": ctor_all_prop,
+                "subsingleton_ok": ctor_subsingleton_ok,
                 "ret_indices_count": len(ret_indices) if ok_ret else None,
                 "fields": field_reports,
             }
         )
 
     # 4. Exact `largeElim` matching daoli-wen-li/src/inductive.rs:
-    #    large = !can_prop || ctors.is_empty() || (ctors.len() == 1 && all_prop_fields[0])
+    #    large = !can_prop || ctors.is_empty() || (ctors.len() == 1 && subsingleton_ok[0])
     if not can_prop:
         large_elim: bool | None = True
         large_elim_reason = "non_prop_sort"
@@ -3172,10 +3218,15 @@ def audit_inductive_decl(
         large_elim = True
         large_elim_reason = "empty_prop"
     elif len(decl.ctors) == 1:
-        if all_ctor_prop_flags[0] is True:
+        sub_ok, used_idx = all_ctor_subsingleton_flags[0]
+        if sub_ok is True:
             large_elim = True
-            large_elim_reason = "subsingleton_all_prop_fields"
-        elif all_ctor_prop_flags[0] is False:
+            large_elim_reason = (
+                "subsingleton_indexed_non_prop_fields"
+                if used_idx
+                else "subsingleton_all_prop_fields"
+            )
+        elif sub_ok is False:
             large_elim = False
             large_elim_reason = "prop_singleton_non_prop_field"
         else:
