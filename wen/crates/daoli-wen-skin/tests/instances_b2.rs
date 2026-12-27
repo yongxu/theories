@@ -420,3 +420,25 @@ fn interleaved_forall_binders_and_cross_chapter_rollback_and_hash() {
     let cmp = compare_bundles(&ba1, &ba_diff);
     assert!(cmp.same_faces && cmp.same_roots && cmp.kernel_identical_but_surface_divergent);
 }
+
+#[test]
+fn ambiguous_level_unification_fails_closed_instead_of_skipping_candidate() {
+    // `max(?u, ?v) = max(w1, w2)` admits two distinct level solutions (`E-GEN-AMBIGUOUS`).
+    // Rule A1 must fail closed with `E-GEN-INST-AMBIGUOUS` naming `歧例` rather than
+    // silently skipping it and letting a subsequent candidate `直例` win.
+    let src = "\
+篇 MAXAMB 「阶歧义」 「MaxLevelAmb」。
+立型 阶类 设阶 w : 理境 | 构 阶构 : 阶类。
+典例 歧例 设阶 u v : (@ 阶类 (大 u v)) := (@ 阶构 (大 u v))。
+典例 直例 设阶 w : (@ 阶类 w) := (@ 阶构 w)。
+律曰 取阶 设阶 w {{h : (@ 阶类 w)}} (x : (@ 阶类 w)) : (@ 阶类 w) 证 := h。
+律曰 坏调 设阶 w1 w2 (x : (@ 阶类 (大 w1 w2))) : (@ 阶类 (大 w1 w2)) 证 := 取阶 x。
+";
+    let mut s = GeneralSession::with_bootstrap().unwrap();
+    let err = s
+        .compile(src)
+        .expect_err("ambiguous max-level unification must fail closed as E-GEN-INST-AMBIGUOUS");
+    assert_eq!(err.code, "E-GEN-INST-AMBIGUOUS", "unexpected: {err}");
+    assert!(err.msg.contains("歧例"), "must name candidate 歧例: {}", err.msg);
+    assert!(err.msg.contains("(@ 取阶"), "must suggest (@ 取阶 ...) escape hatch: {}", err.msg);
+}

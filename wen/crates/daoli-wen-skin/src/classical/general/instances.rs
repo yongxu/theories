@@ -391,6 +391,15 @@ where
                             format!("{site_label}：比对局部实例「{label}」时预算耗尽：{}", e.msg),
                         ));
                     }
+                    if e.code == "E-GEN-AMBIGUOUS" {
+                        return Err(InstanceError::new(
+                            "E-GEN-INST-AMBIGUOUS",
+                            format!(
+                                "规则 A1 拒收实例歧义：{site_label} 比对局部实例「{label}」与目标「{goal_desc}」时产生歧义（{}）；请改用 `(@ {callee_name} ...)` 显式指定",
+                                e.msg
+                            ),
+                        ));
+                    }
                 }
             }
         }
@@ -564,6 +573,15 @@ where
                         return Err(InstanceError::new(
                             "E-GEN-INST-LIMIT",
                             format!("{site_label}：比对典例「{}」时预算耗尽：{}", entry.name, e.msg),
+                        ));
+                    }
+                    if e.code == "E-GEN-AMBIGUOUS" {
+                        return Err(InstanceError::new(
+                            "E-GEN-INST-AMBIGUOUS",
+                            format!(
+                                "规则 A1 拒收实例歧义：{site_label} 比对典例「{}」与目标「{goal_desc}」时产生歧义（{}）；请改用 `(@ {callee_name} ...)` 显式指定",
+                                entry.name, e.msg
+                            ),
                         ));
                     }
                 }
