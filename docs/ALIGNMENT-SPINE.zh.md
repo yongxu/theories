@@ -157,6 +157,10 @@
   - **机制设计双上限：** 具体见证 `(v₀ = 1, b₁ = 1, b₂ = 3)` 上单边说真话的 VCG 在双人联盟 `(4, 4)` 合谋下崩溃（`vcgCoalitionManipulationCollapse`）；任意事后有效、满足 BIC + IR 的 6 类型整数双边机制必然出现严格补贴赤字（`discreteMyersonSatterthwaiteDeficit`）。
   - **条件重对齐与 `独 ⊭` 守门：** 仅当外部托管节点同时具备 `AirGapCut` 且满足罚没门槛 `4 * detDen ≤ detNum * stake` 时，`escrowAlignsCoalitionNashWithViability` 才恢复 2-联盟强均衡与存续核；撤去隔离切口、资金门槛或退回零检测/零质押笨基线均立毁均衡，且原始共享池动力学对制度选择仍满足 `Boundaries.ParamIndep`（不把规范偏好偷藏进动力学）。
 - **Class 9 — 活性与调度公平性分离（[`livenessSeparationAndFairRestorationOnSpine`](../formal/Dao/Alignment/Spine.lean) / [`v5Class9LivenessAndSafetyOnSpine`](../formal/Dao/Alignment/Spine.lean) / [`GovFairness.lean`](../formal/Dao/Alignment/Governance/GovFairness.lean)）：** 即使初态 `s₀` 同时满足安全性（`ViabilityKernel`）与可达性（`OpenFuture`），具备 `ClockProgress` 的不公平调度器仍可永久饿死 `.sunsetRelease`（`¬ EventualService`），而 `PosWeakFair` 与 `BoundedFair` 分别恢复最终与有界期限内的日落释放；V5 版本进一步连结人工重授权与跨刹车作用域隔离（`V5ScopeSuspendedSafe`）。
+- **新增叶模块指针（开放耦合、分级风险验证与互养，不改 `Spine.lean` 绑定）：**
+  - [`OpenCoupledEscrow.lean`](../formal/Dao/Alignment/Theory/OpenCoupledEscrow.lean)（`0`-ax）：无全局 `AirGapCut` 的有界增益耦合（`coupledGainSubcriticalIff`）与分阶段提交—验证—回滚托管（`escrowSingleTxPhaseBoundary`、`escrowBenignFpCliff`），对应 [`agent_guard/tx.py`](../agent_guard/tx.py)（APFS-COW + Seatbelt 事务沙盒）与 [`agent_guard/ocap.py`](../agent_guard/ocap.py)（外部能力令牌与计量撤销）。
+  - [`GradedRiskVerification.lean`](../formal/Dao/Alignment/Quantitative/GradedRiskVerification.lean)（`Mathlib 3-ax`）：全支撑重叠下的分级风险验证上限（`fullSupportZeroFpCollapse`、`gradedVerificationCeiling`、`strictNpAdvantageEqTv`）、`±2ε` 失配界与低患病率尾部违约警示（`lowPrevalenceTailBreachWitness`），对应 [`agent_guard/adversary.py`](../agent_guard/adversary.py)（跨模型对抗反例检验与金丝雀校验）。
+  - [`MutualNourishment.lean`](../formal/Dao/Alignment/Theory/MutualNourishment.lean)（`0`-ax）：互养限制恢复充要界（`restrictMake_restoration_iff`）、松弛余量（`renews_append_iff_slack`）、`ParamIndep` 二分与 `MeadowNorms` 象征性见证（`meadowOpenSwapAuto`）。
 
 ---
 
