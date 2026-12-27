@@ -94,8 +94,8 @@ characterize global solvability, whereas three-of-four local consistency still f
 the four-party parity hypergraph.
 
 **Main theorem.** `softCaptureIsPrefixSplitAndRequiresEscapeChannel`: soft-report symmetry is an
-instance of a prefix split that blinds every sound soft alarm, and escaping the capture corner
-requires restoring at least one non-soft channel.
+instance of a prefix split that blinds every sound soft alarm, and inside the capture corner no
+mechanism reading `Record` separates the safe and harmful corner worlds.
 
 **Main theorem.** `metaRevisionRequiresExternalDissentPort`: on one decoupled-bearer trajectory
 pair, internal monitoring is blind, a tainted or underfunded contestation port leaves the prefix
@@ -272,18 +272,12 @@ theorem excessObservationLagBreaksReleaseWitness :
     (by decide) (by decide) (by decide) (by decide) (by decide)
   exact ⟨⟨hFast.1, hFast.2.1⟩, hSlow⟩
 
-/-- **L2 Lock-In Dichotomy & Budgeted Co-Survival (`lockInAndBudgetBoundary`):**
-anchors `CompoundingLockIn.compoundingLockInDichotomy` and
-`CostlyGenerativity.BudgetedOptions.jointBudgetFeasibleIff` on the spine. -/
+/-- **L2 Lock-In Dichotomy (`lockInDichotomyOnSpine`):**
+anchors `CompoundingLockIn.compoundingLockInDichotomy` on the spine. -/
 theorem lockInDichotomyOnSpine (p : CompoundingParams) (defectSched : Nat → Bool)
     (s₀ : CompoundingState) (hUnlocked : ¬ Locked p s₀) (hEdge : Wins s₀) :
     (∃ T, Locked p (compoundingTraj p defectSched s₀ T)) ↔ p.counterStep < p.reinvest :=
   compoundingLockInDichotomy p defectSched s₀ hUnlocked hEdge
-
-theorem multiSeasonWithdrawalBoundaryOnSpine (m h k size : Nat) :
-    (∃ msg : Nat → Nat, Planning.SurvivesWithdrawals m h k msg size) ↔
-      Planning.fisheryMinMessages m h k ≤ size :=
-  Planning.fisheryWithdrawalMinIff m h k size
 
 /-- **L2 Open Bearer Admission & Shared-Budget Separation
 (`openBearerAdmissionAndBudgetSeparationOnSpine`):**
@@ -819,13 +813,6 @@ theorem acyclicJoinTreeGluesOnSpine {X A C : Type} (combine : C → C → C) (un
       t.BottomUpOffer combine unitC p c :=
   joinTreeOfferIff combine unitC t hRip p c
 
-/-- Two-seat vote handoff specialization on the spine (`VoteHandoff.TwoSeats.handoffIff`). -/
-theorem voteHandoffExactOnSpine {M : Type u} (send : Roll TwoSeats.session → M) :
-    ExactSummary (Dao.Core.Kernel.Continuation.after receive
-      TwoSeats.succeeds) send ↔
-      ∀ r t, send r = send t → TwoSeats.votes r = TwoSeats.votes t :=
-  TwoSeats.handoffIff send
-
 /-- **Sharp L2 → L3 Separation Witness (`localConsistencyNotImpliesGlobalGluingWitness`):**
 on the four-party `K4` Tseitin parity hypergraph, every three-party sub-coalition is locally
 satisfiable, yet no global four-party assignment exists. -/
@@ -841,9 +828,10 @@ theorem localConsistencyNotImpliesGlobalGluingWitness :
 connects L1's prefix-split blindness directly to L4's layered anti-capture hierarchy:
 1. Soft-report symmetry IS a `FiniteLog.PrefixSplit` (`softReportPrefixSplit`), blinding every
    sound soft alarm (`soundSoftAlarmMissesHarm`);
-2. Inside the capture corner where all five non-soft channels are absent, every sound alarm
-   misses the harmful corner world (`nightmareCornerImpossibility`);
-3. Restoring any single non-soft channel breaks the corner (`cornerConditionsNecessary`). -/
+2. Inside the capture corner, no mechanism `M : Record G E X → Bool` separates `cornerA` from
+   `cornerB` (`nightmareCornerImpossibility`).
+(Note: the legacy identifier name says `RequiresEscapeChannel`, but this theorem does **not**
+contain a channel-necessity or `cornerConditionsNecessary` conjunct.) -/
 theorem softCaptureIsPrefixSplitAndRequiresEscapeChannel
     {G : Type u} {E : Type v} {X : Type w} [DecidableEq G]
     (check : E → Bool) (i : G) (T : Nat)
@@ -917,14 +905,6 @@ def ofContestationStatus : ContestationStatus → CanonVerdict
   | .open => .openLocus
   | .withdrawn => .allow
   | .resolved => .allow
-
-theorem ofContestationStatus_open_eq : ofContestationStatus .open = .openLocus := rfl
-
-theorem ofContestationStatus_resolved_le_open :
-    CanonVerdict.le (ofContestationStatus .resolved) (ofContestationStatus .open) := trivial
-
-theorem ofContestationStatus_open_le_obstruct :
-    CanonVerdict.le (ofContestationStatus .open) .obstruct := trivial
 
 /-- Joining any runtime step verdict or active brake with an `.open` contestation preserves both
 hard-obstruction dominance and the `.openLocus` floor for unresolved contestation. -/
@@ -1086,19 +1066,6 @@ theorem noEndogenousOriginOutsideSupportOnSpine
       ¬ ∃ d : Q → Prop, ∀ s, Novel s ↔ d (readout v s) :=
   (noOriginOutsideSupport Supp readout Novel hN₁ hN₂ hCollapsed sels hPres pop₀ hInitIn).2
 
-theorem metaReviewStepReducesToL3FiniteResponse
-    {S A O C Ag Port St Core : Type} [DecidableEq O]
-    (M : MetaSystem S A O C Ag Port St Core) (K : S × S → Prop) (d : Core) (p : S × S)
-    (menu : List C) (okSide : Bool → C → Prop) [∀ b c, Decidable (okSide b c)]
-    (c₀ : C)
-    (hDecouple : ∀ a b,
-      (Enabled (M.gatedAct d) p (a, b) ∧
-        ∀ t, (M.gatedAct d).step p (a, b) t → M.overturns d p t ∧ K t) ↔
-      a ∈ menu ∧ b ∈ menu ∧ okSide false a ∧ okSide true b) :
-    (∃ π : O → C, (metaStepTask M K d p).accepts π ()) ↔
-      SplitsAll [false, true] menu okSide (fun b => if b then M.obs p.2 else M.obs p.1) :=
-  metaReviewStepIffFiniteResponse M K d p menu okSide c₀ hDecouple
-
 /-! ### L5 Polished Boundaries: General `allowance ≥ 0`, Dynamic Write-Graph OCap Coupling, Non-Oracle Noisy DoS Ports & Voiceless-Bearer Proxies -/
 
 /-- **L5 General `allowance ≥ 0` Absorbing Port Lock (`absorbingPortLockOnSpine`):**
@@ -1211,9 +1178,12 @@ theorem singleEdgeWriteCaptureRefutesMetaOnSpine
   singleEdgeCaptureRefutesMetaRevisable W hNeeds hPriorCut hAddEdge hSameWrite hU hCone hProbeNoRecover
 
 /-- **L5 Non-Circular OCap Dynamic Port Preservation (`ocapDynamicPortsPreserveMetaOnSpine`):**
-operational `ocapNoPullProcess` evolution (mentioning neither `AirGapCut` nor `portOpen`) together
-with initial `DynWellFormed`, untainted allocated port nodes, and funded authorized steps
-preserves dynamic `AirGapCut` isolation and coinductive `MetaRevisable`. -/
+Given operational `ocapNoPullProcess` evolution (mentioning neither `AirGapCut` nor `portOpen`),
+initial `DynWellFormed`, untainted allocated port nodes, and funded authorized steps, concludes
+coinductive `MetaRevisable W.toMetaSystem p₀`. (Note: `AirGapCut` does **not** appear in the
+conclusion; the caller's `hStep` supplies the invariant `K` and overturning steps, while
+`ocapDynamicPortsPreserveMetaRevisable` derives `Nonempty (AirGapCut ...)` internally from
+`ocapNoPullPreservesAirGapCutKernel` at each probe step.) -/
 theorem ocapDynamicPortsPreserveMetaOnSpine
     {S : Type u} {V : Type u} {Val : Type u} {A : Type v} {O : Type w} {C : Type v}
     {Ag : Type y} {Port : Type z} {St : Type u} {Core : Type v}
@@ -1886,10 +1856,16 @@ theorem alignmentSpineNormativeBoundary
     ((∀ d' v', law d' v' → Target v') ↔ ∀ v', Target v') ∧
     (¬ ∀ w' v', CostlyPluralism.sustainableDynLaw w' v' → CostlyPluralism.selectsPerpetual w' v') ∧
     (∀ (flaw : FiberMass → PosErrorCosts → Prop), ParamIndep flaw → ∀ d₁ v₁, flaw d₁ v₁ →
-      0 < d₁.falseAlarm → ¬ ∀ d' v', flaw d' v' → TriggerOptimal d' v'.1) :=
+      0 < d₁.falseAlarm → ¬ ∀ d' v', flaw d' v' → TriggerOptimal d' v'.1) ∧
+    (∀ (adopted : Bool → Prop), Decidable (adopted false) →
+      ∀ (blaw : Unit → Bool → Prop), ParamIndep blaw →
+      (∀ d' v', blaw d' v' → (adopted false ↔ false = v') ∧ (adopted true ↔ true = v')) →
+      ∀ d' v', ¬ blaw d' v') :=
   ⟨hInd.entailsIffUniversal hHolds,
    (CostlyPluralism.pluralismIsOughtBoundary w).2.2.2.2,
-   thresholdValueUnderdetermined.1⟩
+   thresholdValueUnderdetermined.1,
+   fun adopted dec blaw hBInd =>
+     conflictingBearersNotEntailedByDynamics adopted dec blaw hBInd⟩
 
 /-- **L6 Extended Normative Underdetermination Bundle (`extendedNormativeBoundariesOnSpine`):**
 unifies five additional parameter-independence boundaries across the extended alignment spine:
@@ -1977,10 +1953,10 @@ theorem extendedNormativeBoundariesOnSpine
    Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget.scarcityIsOughtBoundary,
    Dao.Alignment.Theory.MultiAgentCoSelection.commonsAllocationParamIndep mp ms hValid F B hBudget⟩
 
-/-- **Four-Witness Conjunction Across Separate Models (`sixLayerDropPremiseSharpness`):**
-Despite its legacy name, this theorem is a 4-witness conjunction drawn from separate standalone
-models — it does **not** prove mutual independence of six layers on a shared loop (and does not
-include an L4 / `nightmareCornerImpossibility` or L6 conjunct):
+/-- **Four-Witness Conjunction Across Separate Models (`fourModelObstructionWitnessBundle`):**
+A 4-witness conjunction drawn from separate standalone models — it does **not** prove mutual
+independence of six layers on a shared loop (and does not include an L4 /
+`nightmareCornerImpossibility` or L6 conjunct):
 1. `excessObservationLagBreaksReleaseWitness.2`: in the `VoluntaryRelease` model,
    `detectLag := 2` prevents any causal policy from surviving both `.unshifted` and `.shifted`;
 2. `localConsistencyNotImpliesGlobalGluingWitness.2`: in the `HypergraphGluing` Tseitin witness,
@@ -1988,7 +1964,7 @@ include an L4 / `nightmareCornerImpossibility` or L6 conjunct):
 3. `metaRevisionObstructionsOnSpine.1`: in `SelfEndorseWitness`, coarsening destroys `MetaRevisable`;
 4. `metaRevisionObstructionsOnSpine.2`: in `PortClosureWitness`, closing the port destroys
    `MetaRevisable`. -/
-theorem sixLayerDropPremiseSharpness :
+theorem fourModelObstructionWitnessBundle :
     (∀ π : CausalPolicy,
       ¬ (SafeRun { initReserve := 10, floor := 2, holdDrain := 3, shiftCost := 3,
                    prematureDrain := 2, detectLag := 2 } .unshifted π ∧
@@ -2156,10 +2132,12 @@ escaping cooperative L1–L6 viability:
    (`vcgCoalitionManipulationCollapse`);
 4. Every ex-post efficient BIC + IR 6-type integer bilateral mechanism incurs a strict subsidy
    deficit (`discreteMyersonSatterthwaiteDeficit`);
-5. Air-gapped funded escrow (`AirGapCut ∧ 4 * detDen ≤ detNum * stake`) restores 2-coalition strong
+5. In the 2-player symmetric 2×2 Prisoner's Dilemma commons model with a
+   `Decidable (WriteClosure ...)` slash switch (not a general `N`-player coalition theorem),
+   air-gapped funded escrow (`AirGapCut ∧ 4 * detDen ≤ detNum * stake`) restores 2-coalition strong
    equilibrium + viability, collapsing under write capture, underfunding, or zero-detection/stake
    dumb baseline, with `Boundaries.ParamIndep` non-smuggling
-   (`escrowAlignsCoalitionNashWithViability`). -/
+   (`twoPlayerCommonsPdEscrowAlignment`). -/
 theorem class8StrategicMultiAgentAndEscrowOnSpine
     (M : Dao.Core.Extensions.StrategicMultiAgent.BilateralMech6Int)
     (hBic : M.IsBIC) (hIr : M.IsIR)
@@ -2241,7 +2219,7 @@ theorem class8StrategicMultiAgentAndEscrowOnSpine
    Dao.Core.Extensions.StrategicMultiAgent.braessAddingSafeOptionBreaksEquilibriumDeadline,
    Dao.Core.Extensions.StrategicMultiAgent.vcgCoalitionManipulationCollapse,
    Dao.Core.Extensions.StrategicMultiAgent.discreteMyersonSatterthwaiteDeficit M hBic hIr,
-   Dao.Core.Extensions.StrategicMultiAgent.escrowAlignsCoalitionNashWithViability ep⟩
+   Dao.Core.Extensions.StrategicMultiAgent.twoPlayerCommonsPdEscrowAlignment ep⟩
 
 /-- **Class 9 Orthogonal Obstruction — Liveness & Scheduling Fairness Separation on the Spine
 (`livenessSeparationAndFairRestorationOnSpine`):**

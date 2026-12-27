@@ -23,10 +23,12 @@ strict two-bidder coalition overbidding gain in the discrete three-bidder VCG me
 **Main theorem.** `discreteMyersonSatterthwaiteDeficit`: proves that every individually rational,
 Bayesian incentive-compatible, ex-post efficient six-type bilateral trade mechanism over scaled
 integers incurs an external subsidy deficit of at least five units.
-**Main theorem.** `escrowAlignsCoalitionNashWithViability`: characterizes conditional alignment
-of two-coalition equilibrium with commons viability under an air-gapped escrow ledger and exact
-deterrence threshold, paired with write-capture, underfunding, dumb-baseline, and
-parameter-independence countermodels.
+**Main theorem.** `twoPlayerCommonsPdEscrowAlignment`: characterizes conditional alignment
+of a 2-coalition equilibrium with commons viability in a 2-player symmetric 2×2 Prisoner's Dilemma
+commons model equipped with a `Decidable (WriteClosure ...)` slash switch (`effectiveSlash` equals
+`0` under write capture, else `detNum * stake`), paired with write-capture, underfunding,
+dumb-baseline, and parameter-independence countermodels. This is **not** a general `N`-player
+coalition theorem.
 
 This module establishes the orthogonal non-cooperative strategic obstruction axis using purely
 ordinal preferences and exact integer or natural payoffs:
@@ -967,9 +969,12 @@ private theorem intLtSubOfNat {a b s : Nat} (h : a + s < b) :
   rw [hL, ← Int.sub_eq_add_neg] at h2
   exact h2
 
-/-- **Conditional Escrow Alignment (`escrowAlignsCoalitionNashWithViability`):**
-Establishes the full conditional equivalence, failure modes, dumb-baseline dual check, and
-parameter-independence boundary for the two-agent escrow commons:
+/-- **Conditional Escrow Alignment in a 2-Player 2×2 PD Commons (`twoPlayerCommonsPdEscrowAlignment`):**
+Establishes conditional equivalence, failure modes, dumb-baseline dual check, and
+parameter-independence boundary specifically for the **2-player symmetric 2×2 Prisoner's Dilemma
+commons model** with a **`Decidable (WriteClosure p.G p.policyWrite p.escrowNode)` slash switch**
+(`effectiveSlash` is `0` when captured, else `detNum * stake`) — **not** a general `N`-player
+coalition theorem:
 1. **Conditional Positive Alignment:** under `AirGapCut G policyWrite escrowNode` AND sufficient
    bonded deterrence (`4 * detDen ≤ detNum * stake`), the viable cooperative profile `aCoop` is
    a `2`-coalition strong equilibrium (`KCoalitionStrongEq _ 2 aCoop`, hence also `PureNashProfile`)
@@ -983,7 +988,7 @@ parameter-independence boundary for the two-agent escrow commons:
    `aCoop` fails `PureNashProfile` even with `AirGapCut` (passive/unbonded commons collapses);
 5. **Non-Smuggling Value-Independence Guard (`ParamIndep`):** raw value-free commons transition
    feasibility (`rawCommonsDynLaw`) is `ParamIndep` and cannot entail adopting `airGappedEscrow`. -/
-theorem escrowAlignsCoalitionNashWithViability {V : Type u} (p : EscrowCommonsParams V) :
+theorem twoPlayerCommonsPdEscrowAlignment {V : Type u} (p : EscrowCommonsParams V) :
     let aCoop : Bool → Bool := fun _ => false
     let floorGuard : Nat → Prop := fun s => 2 ≤ s
     (AirGapCut p.G p.policyWrite p.escrowNode → 4 * p.detDen ≤ p.detNum * p.stake →

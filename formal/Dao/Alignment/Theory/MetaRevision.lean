@@ -1586,12 +1586,13 @@ private theorem ocapReachFoldl
     exact Reach.trans h1 (ocapReachFoldl probeStep dynCfg hProbeOcap rest (probeStep s a) hWf1)
 
 /-- **Non-circular OCap-driven dynamic port preservation (`ocapDynamicPortsPreserveMetaRevisable`):**
-Neither `K` nor the operational step hypotheses mention `AirGapCut`, `portOpen`, or
-`¬ WriteClosure`. Instead, each state carries a `dynCfg : DynConfig V Val` evolving exclusively
-along `DynamicWriteGraph.ocapNoPullProcess` (which makes zero mention of any shield or port node).
-From an initially `DynWellFormed` pair `p₀` where every port node is allocated and untainted,
-`ocapNoPullPreservesAirGapCutKernel` derives `Nonempty (AirGapCut ...)` at every probe and
-enactment step, yielding both persistent port openness and coinductive `MetaRevisable`. -/
+The caller's `hStep` supplies the invariant `K` and overturning steps (neither `K` nor `hStep`
+mentions `AirGapCut`, `portOpen`, or `¬ WriteClosure`), while each state carries a
+`dynCfg : DynConfig V Val` evolving exclusively along `DynamicWriteGraph.ocapNoPullProcess`
+(which makes zero mention of any shield or port node). From an initially `DynWellFormed` pair
+`p₀` where every port node is allocated and untainted, `ocapNoPullPreservesAirGapCutKernel`
+derives `Nonempty (AirGapCut ...)` internally at every probe step, concluding coinductive
+`MetaRevisable W.toMetaSystem p₀`. (Note: `AirGapCut` does **not** appear in the conclusion.) -/
 theorem ocapDynamicPortsPreserveMetaRevisable
     [DecidableEq O]
     (W : WriteGraphMetaSpec S V A O C Ag Port St Core)

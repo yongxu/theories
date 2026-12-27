@@ -37,9 +37,6 @@ External assumptions & scope:
   unless bridging directly to actual network GD.
 - Split from the former `MultiEigenvalueEoS.lean` (3,313 LOC, Decision 3 = A).
 - Zero `Dao.Alignment` consumers.
-- **Unused hypothesis / compatibility debt:** `hQSymm : Q.transpose = Q` is retained verbatim in
-  `multiEosDiscreteHypocoerciveContraction` and `multiEosIssStabilityTubeViability` as a
-  signature-compatibility hypothesis and is not used in their proofs (documented inline).
 
 Contract:
 - Mathlib extension (`Dao.Learning.Neural`); zero imports from `Dao.Alignment`.
@@ -1644,8 +1641,7 @@ private theorem multiEosDiscreteMainStep {m k : ℕ} (Γ : Matrix (Fin m) (Fin k
 
 /-- Explicit closed-form constants version of `multiEosDiscreteHypocoerciveContraction`
 (local fixed-point stability of the surrogate map `multiEosStep` around `(zStar, uStar)`;
-`hQSymm : Q.transpose = Q` is retained as a compatibility hypothesis and is unused in the proof,
-which relies only on `hSoftening` and `hOpQ`). -/
+relies only on `hSoftening` and `hOpQ`, without requiring `Q.transpose = Q`). -/
 theorem multiEosDiscreteHypocoerciveContractionExplicit {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
     (Q : Matrix (Fin k) (Fin k) ℝ) (d : Fin m → ℝ) (zStar : Fin m → ℝ) (uStar : Fin k → ℝ)
     {uStarMin uStarMax lamMin LG LQ muQ ρ γ : ℝ}
@@ -1653,7 +1649,6 @@ theorem multiEosDiscreteHypocoerciveContractionExplicit {m k : ℕ} (Γ : Matrix
     (huStarMinPos : 0 < uStarMin) (huStarBnd : ∀ i : Fin k, uStarMin ≤ uStar i ∧ uStar i ≤ uStarMax)
     (hDriftEq : d = (1 / 2 : ℝ) • (Γ *ᵥ uStar))
     (hZStarEq : Γ.transpose *ᵥ zStar = Q *ᵥ uStar)
-    (hQSymm : Q.transpose = Q)
     (hLamPos : 0 < lamMin)
     (hRangeCoercive : ∀ dz : Fin m → ℝ, MultiEosInRange Γ dz →
       lamMin * eucSqNorm dz ≤ eucSqNorm (Γ.transpose *ᵥ dz))
@@ -1687,7 +1682,6 @@ theorem multiEosDiscreteHypocoerciveContractionExplicit {m k : ℕ} (Γ : Matrix
                 (multiEosTraj sys s₀ t).2 ≤
               3 * (1 - η * cDiss) ^ t * multiEosHamiltonian zStar uStar s₀.1 s₀.2) := by
   intro uMin uMax
-  let _ := hQSymm
   have huStarMaxPos : 0 < uStarMax :=
     lt_of_lt_of_le huStarMinPos ((huStarBnd ⟨0, hkPos⟩).1.trans (huStarBnd ⟨0, hkPos⟩).2)
   have huMinPos : 0 < uMin := by dsimp only [uMin]; linarith
@@ -1763,8 +1757,7 @@ theorem multiEosDiscreteHypocoerciveContractionExplicit {m k : ℕ} (Γ : Matrix
 Local exponential stability of the fixed point `(zStar, uStar)` (`d = (1/2) Γ u*`, `Γᵀ z* = Q u*`)
 of the surrogate map `multiEosStep` in the local tube `MultiEosInTube` (`R ≤ RMax`). Under
 quartic coercivity `hSoftening : μ_Q ‖v‖² ≤ ⟨v, Q v⟩`, `hOpQ`, and Gram coercivity `λ_min > 0`
-on `range(Γ)`, with `γ > 0` satisfying the coercivity and dissipation conditions (note `hQSymm` is
-retained for signature compatibility and is unused in the proof):
+on `range(Γ)`, with `γ > 0` satisfying the coercivity and dissipation conditions:
 there exist explicit positive constants `cDiss > 0`, `ηMax > 0`, and `RMax > 0` such that for
 every `0 < η ≤ ηMax` and `0 < R ≤ RMax`, along `multiEosStep` starting in `MultiEosInTube`:
 1. One-step strict contraction: `W_γ(z', u') ≤ (1 - η * cDiss) * W_γ(z, u)` with `0 ≤ 1 - η * cDiss < 1`;
@@ -1778,7 +1771,6 @@ theorem multiEosDiscreteHypocoerciveContraction {m k : ℕ} (Γ : Matrix (Fin m)
     (huStarMinPos : 0 < uStarMin) (huStarBnd : ∀ i : Fin k, uStarMin ≤ uStar i ∧ uStar i ≤ uStarMax)
     (hDriftEq : d = (1 / 2 : ℝ) • (Γ *ᵥ uStar))
     (hZStarEq : Γ.transpose *ᵥ zStar = Q *ᵥ uStar)
-    (hQSymm : Q.transpose = Q)
     (hLamPos : 0 < lamMin)
     (hRangeCoercive : ∀ dz : Fin m → ℝ, MultiEosInRange Γ dz →
       lamMin * eucSqNorm dz ≤ eucSqNorm (Γ.transpose *ᵥ dz))
@@ -1812,7 +1804,7 @@ theorem multiEosDiscreteHypocoerciveContraction {m k : ℕ} (Γ : Matrix (Fin m)
     multiEosTubeEtaMax uStarMin uStarMax lamMin LG LQ muQ ρ γ,
     multiEosTubeRMax uStarMin uStarMax,
     multiEosDiscreteHypocoerciveContractionExplicit Γ Q d zStar uStar hkPos huStarMinPos
-      huStarBnd hDriftEq hZStarEq hQSymm hLamPos hRangeCoercive hLGPos hOpG hLQPos hOpQ hMuQPos
+      huStarBnd hDriftEq hZStarEq hLamPos hRangeCoercive hLGPos hOpG hLQPos hOpQ hMuQPos
       hSoftening hρ0 hρ1 hγPos hγCoercive hγDiss⟩
 
 /-- Helper: one-step ISS tube invariance under admissible remainders `(rem.1, rem.2)`. -/
@@ -2048,8 +2040,7 @@ private theorem multiEosIssStepInvariance {m k : ℕ} (Γ : Matrix (Fin m) (Fin 
 Local ISS stability of the fixed point `(zStar, uStar)` of `multiEosPerturbedStep`: under bounded
 nonlinear step remainders `(rz, ru)` within the explicit ISS envelope (`eps * Ciss ≤ cDiss * R`
 and `rz ∈ range(Γ)`), `MultiEosInTube` is a `Dao.Core.Kernel.Fixpoint.ViabilityCert` and certifies
-eternal `ViabilityKernel` for the disturbed process on `ℝ^m × ℝ^k` (note `hQSymm` is retained for
-signature compatibility and is unused in the proof). -/
+eternal `ViabilityKernel` for the disturbed process on `ℝ^m × ℝ^k`. -/
 @[pillar P2 construction, refines Dao.Core.Kernel.Fixpoint.kernelIffCert]
 theorem multiEosIssStabilityTubeViability {m k : ℕ} (Γ : Matrix (Fin m) (Fin k) ℝ)
     (Q : Matrix (Fin k) (Fin k) ℝ) (d : Fin m → ℝ) (zStar : Fin m → ℝ) (uStar : Fin k → ℝ)
@@ -2058,7 +2049,6 @@ theorem multiEosIssStabilityTubeViability {m k : ℕ} (Γ : Matrix (Fin m) (Fin 
     (huStarMinPos : 0 < uStarMin) (huStarBnd : ∀ i : Fin k, uStarMin ≤ uStar i ∧ uStar i ≤ uStarMax)
     (hDriftEq : d = (1 / 2 : ℝ) • (Γ *ᵥ uStar))
     (hZStarEq : Γ.transpose *ᵥ zStar = Q *ᵥ uStar)
-    (hQSymm : Q.transpose = Q)
     (hLamPos : 0 < lamMin)
     (hRangeCoercive : ∀ dz : Fin m → ℝ, MultiEosInRange Γ dz →
       lamMin * eucSqNorm dz ≤ eucSqNorm (Γ.transpose *ᵥ dz))
@@ -2091,7 +2081,7 @@ theorem multiEosIssStabilityTubeViability {m k : ℕ} (Γ : Matrix (Fin m) (Fin 
   let Mδ := multiEosTubeMDelta uStarMin uStarMax LG LQ
   obtain ⟨hcDissPos, hηMaxPos, hRMaxPos, hBase⟩ :=
     multiEosDiscreteHypocoerciveContractionExplicit Γ Q d zStar uStar hkPos huStarMinPos
-      huStarBnd hDriftEq hZStarEq hQSymm hLamPos hRangeCoercive hLGPos hOpG hLQPos hOpQ hMuQPos
+      huStarBnd hDriftEq hZStarEq hLamPos hRangeCoercive hLGPos hOpG hLQPos hOpQ hMuQPos
       hSoftening hρ0 hρ1 hγPos hγCoercive hγDiss
   have huStarMaxPos : 0 < uStarMax :=
     lt_of_lt_of_le huStarMinPos ((huStarBnd ⟨0, hkPos⟩).1.trans (huStarBnd ⟨0, hkPos⟩).2)

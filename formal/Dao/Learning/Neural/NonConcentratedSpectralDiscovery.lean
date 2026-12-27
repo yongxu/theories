@@ -67,7 +67,7 @@ on the latent base law `L`:
     require rectangular `d × M` mixing matrices).
   - Strictly foundational learning theory (`Q14-Mechanism`, Rank 2, zero imports from `Dao.Alignment`);
     does NOT alter L5 external dissent port necessity for decoupled bearers or claim empirical closure
-    of unprompted open-world concept genesis (`docs/LOOP.md` `L11`).
+    of unprompted open-world concept genesis (`docs/LOOP.md` `L13`).
 -/
 
 namespace Dao.Learning.Neural.NonConcentratedSpectralDiscovery

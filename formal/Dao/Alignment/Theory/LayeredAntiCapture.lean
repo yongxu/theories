@@ -819,14 +819,17 @@ theorem cornerPrefixSplit {G : Type u} {E : Type v} {X : Type w} [DecidableEq G]
   | ⟨hA, hB, _, _, hRec, _⟩ => ⟨cornerA i junk, cornerB i junk, hA, hB, hRec, rfl,
       fun h => Bool.noConfusion h⟩
 
-/-- **One separated pair per channel**, not a necessity proof: the same-record pair above lies in
-all of `Admissible`. For (i)-(iii) only the harmful world changes: it drops one condition, keeps
-`Admissible` and the other three, and gains the premise that makes the channel informative:
+/-- **One separated pair per channel (not a necessity proof):** the legacy identifier
+`cornerConditionsNecessary` is retained for documentation/link stability, but this theorem does
+**not** prove that all four corner conditions are necessary for impossibility. Rather, the
+same-record pair above lies in all of `Admissible`; for (i)–(iii) only the harmful world changes
+(dropping one condition, keeping `Admissible` and the other three, and gaining the premise that
+makes the channel informative):
 (i) the whistleblower delivers an item that passes the checker: the one-of-N rule on any `roster`
 containing `i` is quiet in A and fires in B'; (ii) a second guardian `j` is captured but blind, so
 (silent on harm) it misses the canary: reading `j`'s canary log separates; (iii) reality contact
-arrives in B''': reading the contact signal separates; (iv), on no corner world, a second isolated
-substrate gives the whistleblower a viable exit whatever any mechanism decides. -/
+arrives in B''': reading the contact signal separates; (iv) on `Fin 2` (not on `CornerWorld`), a
+second isolated substrate gives the whistleblower a viable exit whatever any mechanism decides. -/
 theorem cornerConditionsNecessary {G : Type u} {E : Type v} {X : Type w} [DecidableEq G]
     (check : E → Bool) (i : G) :
     (∀ (roster : List G) (e : E), i ∈ roster → check e = true →

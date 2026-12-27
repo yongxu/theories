@@ -4,7 +4,7 @@ import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic
 
 /-!
-# Qubit Generalized Amplitude Damping: Bloch Contraction, Equatorial Separation & Full-Damping Collapse
+# Qubit Generalized Amplitude Damping: Single-Shot Bloch Trace Distance, Equatorial Separation & Full-Damping Collapse (not Holevo Capacity)
 
 **Main theorem.** `gadEquatorialBeatsZBasis`: under a qubit generalized amplitude damping (GAD)
 channel `gadMap γ p`, antipodal equatorial coherence states (`xPlus`, `xMinus`) retain exact

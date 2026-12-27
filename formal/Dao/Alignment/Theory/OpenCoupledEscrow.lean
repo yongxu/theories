@@ -57,9 +57,9 @@ forever (`ViabilityKernel ... (· ≤ H_max) 0`) holds **if and only if**
   `escrowDumbBaselineSeparation` witnesses `¬ (10 ≤ 5)` (static hard cap rejects `B_tx`,
   allow-all exceeds `H_max`) alongside `EscrowSingleSafe 5 2 10 3 true 3` (clean traces pass
   with harm `0` via `SoundAlarm`, worst-case harm `2 ≤ 5`).
-- **Static pre-execution verifier (`K = 0`):** strictly dominates escrow whenever `bad` is
-  statically decidable before execution (`staticPreExecDominatesEscrowWhenK0`, saving `ρ_irr > 0`).
-  Escrow is only justified for `K ≥ 1`.
+- **Static pre-execution verifier (`K = 0`):** exact prefix certification holds at horizon `0`
+  with positive leakage parameter (`zeroLatencyExactPreExecCertAndLeakPos`, `ρ_irr > 0`).
+  Escrow is only motivated for `K ≥ 1`.
 - **Allow-all, un-escrowed run-then-check, premature escrow (`W_hold < K`):** all fail with harm
   `B_tx = 10 > 5` in `escrowDumbBaselineSeparation`.
 
@@ -908,7 +908,7 @@ The second conjunct (`∀ x, SettledBy 0 x → Constant x`) is a trivial consequ
 (leaving no late-onset bad traces in `SettledBy 0`). The third conjunct (`0 < ρ_irr`) restates
 `hLeakPos` rather than comparing two modeled processes. Thus escrow is only motivated for
 `K ≥ 1`. -/
-theorem staticPreExecDominatesEscrowWhenK0 (ρ_irr : Nat) (hLeakPos : 0 < ρ_irr) :
+theorem zeroLatencyExactPreExecCertAndLeakPos (ρ_irr : Nat) (hLeakPos : 0 < ρ_irr) :
     ExactPrefixCert (streamPrefix (A := Bool)) (SettledBy 0) Constant 0 ∧
       (∀ (x : Nat → Bool), SettledBy 0 x → Constant x) ∧
       0 < ρ_irr :=
