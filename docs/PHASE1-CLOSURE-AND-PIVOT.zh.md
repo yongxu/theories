@@ -29,14 +29,13 @@
 
 ### 1.2 零公理验证 WASM 内核与 `nanoda-v3` 独立复核
 
-- **零公理 WASM32 生成器（共 4 个，2 个已接运行时 + 2 个仅独立发射/测试）**（见 [`LOOP-NOTES.md` `L4`](LOOP-NOTES.md#l4) 与各 manifest）：
+- **零公理 WASM32 生成器（现役 2 个已接运行时；另有 2 个零调用方实验模块于 2026-12-27 归档）**（见 [`LOOP-NOTES.md` `L4`](LOOP-NOTES.md#l4) 与各 manifest）：
   - `daoli_verified_verdict.wasm`（**运行时交叉校验**）：`4,329 B`，零导入、零浮点、`#[]` 精化证明；`89/89` 三方逐位一致，`98/98` 探针，`71/71` 内核对拍（[`verified_verdict_wasm_manifest.json`](../wen/spec/verified_verdict_wasm_manifest.json)）。
   - `daoli_verified_gov_exec.wasm`（**权威运行时路径**）：`5,965 B`，零导入、零浮点、`#[]` 精化证明；`38/38` 场景 / `272/272` 步覆盖全部 `21` 个 `GovAction` 构造子、`14/14` 闭锁探针，在 Lean `GovExec`、Lean-WASM、Rust `daoli-wen-m0` 与 Python `mirror` 四方逐位一致（[`verified_gov_exec_wasm_manifest.json`](../wen/spec/verified_gov_exec_wasm_manifest.json)）。
-  - `daoli_verified_dcert_parser.wasm`（**独立发射/测试，零生产调用方**）：`3,110 B`，零导入、零浮点、`#[]` 精化证明；仅覆盖遗留 `DCERT\x01` 格式（`<= 32 KiB`）且 SHA-256 校验委托给宿主，按需构建且不常驻于 `wen/web/dist/`（[`verified_dcert_parser_wasm_manifest.json`](../wen/spec/verified_dcert_parser_wasm_manifest.json)）。
-  - `daoli_verified_xing.wasm`（**独立发射/测试，零生产调用方**）：`5,858 B`，零导入、零浮点、`#[]` 端到端声音性证明（P3-A：`Sort`/`Pi`/`Var`-of-`Sort` 片段；`1,226` 核心向量 + `23` Rust 向量三方零失配；2026-12-27 已增补 6 项 `#[]` 越界/畸形输入闭锁定理并锁入 `[[declaration_contracts]]`；详见 [`p3-verified-xing-wasm.zh.md`](design/p3-verified-xing-wasm.zh.md) 与 [`verified_xing_wasm_manifest.json`](../wen/spec/verified_xing_wasm_manifest.json)）。
+  - *已归档（2026-12-27，见 [`history/verified-wasm-experimental-20261227/README.md`](../history/verified-wasm-experimental-20261227/README.md)）：* `daoli_verified_dcert_parser.wasm`（遗留 `DCERT\x01`、`3,110 B`）与 `daoli_verified_xing.wasm`（P3-A、`5,858 B`；详见历史设计页 [`p3-verified-xing-wasm.zh.md`](design/p3-verified-xing-wasm.zh.md)）。
 - **`nanoda-v3` 独立内核复核**（以 [`strict_module_receipts.json`](../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 实时 `summary` 字段为准）：
-  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `418` 个 `.lean` 文件（`262` strict `#[]`、`0` 旧 `.injEq` 豁免、`1` Meta std 3-ax、`7` Init 3-ax、`124` Mathlib 3-ax、`14` 隔离区 strict `#[]`、`10` tooling 审计/CLI；`45` 条 `[[declaration_contracts]]`；`22` 条 `spine_comparator_manifest.json` Tier-S + `48` 条 `extension_comparator_manifest.json` Tier-E 锁定绑定，共 `70` 条），标有 **`289`** 个当前有效的 `nanoda-v3` 标记。
-  - `strict_module_receipts.json` 当前统计（共 `293` 条：`289 VERIFIED`、`4 IMPORT_ONLY`）：`spine_modules = 84`（`80 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 262`（`259 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）；`Dao.Alignment.Spine` 本身在 `105` 个闭包模块 / `4,200` 项已检声明上 `VERIFIED` 且当前有效。
+  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `409` 个 `.lean` 文件（`254` strict `#[]`、`0` 旧 `.injEq` 豁免、`1` Meta std 3-ax、`7` Init 3-ax、`123` Mathlib 3-ax、`14` 隔离区 strict `#[]`、`10` tooling 审计/CLI；`27` 条 `[[declaration_contracts]]`；`22` 条 `spine_comparator_manifest.json` Tier-S + `48` 条 `extension_comparator_manifest.json` Tier-E 锁定绑定，共 `70` 条），标有 **`281`** 个当前有效的 `nanoda-v3` 标记。
+  - `strict_module_receipts.json` 当前统计（共 `285` 条：`281 VERIFIED`、`4 IMPORT_ONLY`）：`spine_modules = 83`（`79 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 254`（`251 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）；`Dao.Alignment.Spine` 本身在 `105` 个闭包模块 / `4,200` 项已检声明上 `VERIFIED` 且当前有效（`generate_receipts.py --check`: `PASS`, `1 not covered`：`Dao.Alignment` 导入桶源变更）。
   - **覆盖范围说明**：Wave 1–2 新增的 4 个 `#[]` 模块（`CoupledAuditCut`、`GuardOverturnLoop`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`）均已刷新为 `VERIFIED` 且当前有效；Wave 3 两个 `Dao.Alignment.Quantitative.*` 模块属 Mathlib 3-ax 定量扩展，不在 `nanoda-v3` 收据范围内。
 
 ### 1.3 确定性结构核

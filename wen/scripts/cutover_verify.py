@@ -15,8 +15,8 @@ formal architecture, formal doc SSOT sync, SitOp wire parity, Lean anchor regist
 Markdown relative links, zero-codename, secrets, host-path privacy, FREEZE-SPEC
 live-code guard, the hash of every file a FREEZE-SPEC locks, freeze-before-results order for new
 studies, TESTS.md/TESTS.zh.md ledger integrity, history integrity, LOOP.md
-4-leg consistency, classic & general Wen→Dao bridges ledgers, verified verdict/gov_exec/
-dcert_parser wasm manifests, SpineChallengeContract manifest integrity, and non-vacuous
+4-leg consistency, classic & general Wen→Dao bridges ledgers, verified verdict/gov_exec
+wasm manifests, SpineChallengeContract manifest integrity, and non-vacuous
 nanoda receipt integrity gates without invoking Node/Cargo/Lean/unittest suites.
 
 Every mode also lists, under ``warnings`` and on stderr, the Lean modules that have no entry in
@@ -233,6 +233,23 @@ ARCHIVED_DESIGN_LEAN_PATHS: frozenset[str] = frozenset(
         "history/design-archive/formal-spine-review/tools/depgraph.lean",
         "history/design-archive/formal-spine-review/tools/depgraph_with_private.lean",
         "history/design-archive/formal-spine-review/tools/extract_laws.lean",
+    }
+)
+
+# Exact set-subtraction allowlist for the 9 zero-caller experimental verified WASM Lean modules
+# extracted to history/verified-wasm-experimental-20261227/ (salvage ref
+# refs/salvage/verified-wasm-experimental-20261227).
+ARCHIVED_EXPERIMENTAL_WASM_LEAN_PATHS: frozenset[str] = frozenset(
+    {
+        "history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/DcertWasmParser.lean",
+        "history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingWasmCore.lean",
+        "history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingLevelWasm.lean",
+        "history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingLevelDecWasm.lean",
+        "history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingLevelApiWasm.lean",
+        "history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingTmWasm.lean",
+        "history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingTmGateWasm.lean",
+        "history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingTypeWasm.lean",
+        "history/verified-wasm-experimental-20261227/formal/Dao/Alignment/Runtime/XingWasmModule.lean",
     }
 )
 
@@ -1283,6 +1300,8 @@ def check_lean_location_firewall(root: Path) -> dict[str, Any]:
                 continue
             if rel in ARCHIVED_DESIGN_LEAN_PATHS:
                 design_archive_present += 1
+                continue
+            if rel in ARCHIVED_EXPERIMENTAL_WASM_LEAN_PATHS:
                 continue
             if rel in manifest_lean_paths:
                 manifest_present += 1
@@ -3250,74 +3269,6 @@ def check_verified_gov_exec_wasm(
     )
 
 
-def check_verified_dcert_parser_wasm(
-    root: Path,
-    *,
-    require_built_wasm: bool = False,
-) -> dict[str, Any]:
-    """Always validate wen/spec/verified_dcert_parser_wasm_manifest.json structure and its
-    referenced Lean source(s) statically (never a silent no-op). Scope is strictly the legacy
-    binary ``DCERT\\x01`` (``dcert_version = 1``, ``magic_hex = 444345525401``) parser; SHA-256
-    checking remains host-side per manifest ABI. When daoli_verified_dcert_parser.wasm exists on
-    disk, verify its exact byte length, WASM magic, and SHA-256; when absent, record an explicit
-    warning (`binary_not_built_locally`) or hard FAIL if `require_built_wasm=True`."""
-    manifest_rel = "wen/spec/verified_dcert_parser_wasm_manifest.json"
-    res = _check_verified_wasm_manifest(
-        root,
-        manifest_rel=manifest_rel,
-        expected_schema="daoli-verified-dcert-parser-wasm-manifest/v1",
-        emit_script_rel="wen/scripts/emit_verified_dcert_parser_wasm.py",
-        require_built_wasm=require_built_wasm,
-    )
-    res["scope"] = "legacy_dcert_v1_binary_parser (DCERT\\x01, sha256_checked_by_host=1)"
-    mp = root / manifest_rel
-    if mp.is_file():
-        try:
-            manifest = json.loads(mp.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            manifest = None
-        if isinstance(manifest, dict) and isinstance(manifest.get("abi"), dict):
-            abi = manifest["abi"]
-            scope_errors: list[str] = []
-            if abi.get("magic_hex") != "444345525401":
-                scope_errors.append(
-                    f"unexpected dcert parser abi.magic_hex: {abi.get('magic_hex')!r} (expected '444345525401' for legacy DCERT\\x01)"
-                )
-            if abi.get("dcert_version") != 1:
-                scope_errors.append(
-                    f"unexpected dcert parser abi.dcert_version: {abi.get('dcert_version')!r} (expected 1 for legacy DCERT\\x01)"
-                )
-            if abi.get("sha256_checked_by_host") != 1:
-                scope_errors.append(
-                    f"unexpected dcert parser abi.sha256_checked_by_host: {abi.get('sha256_checked_by_host')!r} (expected 1)"
-                )
-            if scope_errors:
-                errs = list(res.get("errors") or [])
-                errs.extend(scope_errors)
-                res["errors"] = errs
-                res["ok"] = False
-                res["manifest_valid"] = False
-    return res
-
-
-def check_verified_xing_wasm(
-    root: Path,
-    *,
-    require_built_wasm: bool = False,
-) -> dict[str, Any]:
-    """Always validate wen/spec/verified_xing_wasm_manifest.json structure and its referenced
-    Lean source(s) statically (never a silent no-op). When daoli_verified_xing.wasm exists on
-    disk, verify its exact byte length, WASM magic, and SHA-256; when absent, record an explicit
-    warning (`binary_not_built_locally`) or hard FAIL if `require_built_wasm=True`."""
-    return _check_verified_wasm_manifest(
-        root,
-        manifest_rel="wen/spec/verified_xing_wasm_manifest.json",
-        expected_schema="daoli-verified-xing-wasm-manifest/v1",
-        emit_script_rel="wen/scripts/emit_verified_xing_wasm.py",
-        require_built_wasm=require_built_wasm,
-    )
-
-
 LIVE_CODE_FREEZE_PREFIXES: tuple[str, ...] = (
     "mirror/",
     "formal/Dao/",
@@ -4703,8 +4654,6 @@ def main(argv: list[str] | None = None) -> int:
         ("wen_general_bridges_ledger", lambda: check_general_bridges_ledger(root)),
         ("verified_verdict_wasm", lambda: check_verified_verdict_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
         ("verified_gov_exec_wasm", lambda: check_verified_gov_exec_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
-        ("verified_dcert_parser_wasm", lambda: check_verified_dcert_parser_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
-        ("verified_xing_wasm", lambda: check_verified_xing_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
         ("nanoda_receipts", lambda: check_nanoda_receipts(root)),
         ("collab_lighthouse_hard_floors", lambda: check_collab_lighthouse_hard_floors(root, diff_range=args.diff_range)),
     ]
@@ -4953,12 +4902,6 @@ def main(argv: list[str] | None = None) -> int:
     gw_warn = gates.get("verified_gov_exec_wasm", {}).get("warning")
     if gw_warn:
         warnings.append(f"verified_gov_exec_wasm: {gw_warn}")
-    dw_warn = gates.get("verified_dcert_parser_wasm", {}).get("warning")
-    if dw_warn:
-        warnings.append(f"verified_dcert_parser_wasm: {dw_warn}")
-    xw_warn = gates.get("verified_xing_wasm", {}).get("warning")
-    if xw_warn:
-        warnings.append(f"verified_xing_wasm: {xw_warn}")
     report = {
         "overall_ok": len(failed) == 0,
         "root": str(root),

@@ -266,7 +266,6 @@ require_explicit_spine = true
 "Dao.Alignment.Runtime.VerdictKernel" = "spine"
 "Dao.Alignment.Runtime.VerdictWasmModule" = "spine"
 "Dao.Alignment.Runtime.GovExecWasmModule" = "spine"
-"Dao.Alignment.Runtime.DcertWasmParser" = "spine"
 "Dao.Alignment.Runtime.ExtractorRefinement" = "extension"
 "Dao.Alignment.Evidence" = "extension"
 "Dao.Alignment.Quantitative" = "extension"
@@ -284,7 +283,7 @@ require_explicit_spine = true
 
 # Stronger declaration-level contracts (upper-bound semantics: axioms ⊆ max_axioms ∧ ¬ sorryAx).
 # Locks the 9 #[] declarations + 1 [Classical.choice] declaration inside Mathlib modules
-# plus 35 runtime/theory zero-axiom invariants (31 WASM + 4 key audit/overturn/refinement
+# plus 17 runtime/theory zero-axiom invariants (13 WASM + 4 key audit/overturn/refinement
 # theorems); all other modules under zero_axiom_prefixes are already unconditionally enforced
 # strict #[] by Dao.Test.Audit (no redundant per-declaration ceremony).
 
@@ -400,96 +399,6 @@ kind = "spine_api"
 
 [[declaration_contracts]]
 name = "Dao.Alignment.Runtime.GovExecWasmModule.verifiedGovExecWasm_humanSovereigntyBoundary"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_imports"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_floats"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_roundtrip"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_bounds_overflow_fails_closed"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_truncated_fails_closed"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_bad_magic_fails_closed"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_reject_fails_closed"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_imports"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_roundtrip"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_floats"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_bytecode_endToEnd_sound"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_validateLevelDag_bounds_fails_closed"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_validateTmDag_bounds_fails_closed"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_xingCheckPropType_bounds_fails_closed"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_xingCheckPropType_malformed_fails_closed"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_xingCheckSortEq_bounds_fails_closed"
-max_axioms = []
-kind = "spine_api"
-
-[[declaration_contracts]]
-name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_xingCheckSortEq_malformed_fails_closed"
 max_axioms = []
 kind = "spine_api"
 

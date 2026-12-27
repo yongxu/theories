@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 401,
+  "total_leaf_modules": 392,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -47,7 +47,6 @@
     "Dao.Alignment.Runtime.AuditGuard",
     "Dao.Alignment.Runtime.BitArithmetic",
     "Dao.Alignment.Runtime.CoupledAuditCut",
-    "Dao.Alignment.Runtime.DcertWasmParser",
     "Dao.Alignment.Runtime.ExtractorRefinement",
     "Dao.Alignment.Runtime.GatedRuntime",
     "Dao.Alignment.Runtime.GovExecRefinement",
@@ -62,14 +61,6 @@
     "Dao.Alignment.Runtime.WasmAst",
     "Dao.Alignment.Runtime.WasmCodec",
     "Dao.Alignment.Runtime.WasmSemantics",
-    "Dao.Alignment.Runtime.XingLevelApiWasm",
-    "Dao.Alignment.Runtime.XingLevelDecWasm",
-    "Dao.Alignment.Runtime.XingLevelWasm",
-    "Dao.Alignment.Runtime.XingTmGateWasm",
-    "Dao.Alignment.Runtime.XingTmWasm",
-    "Dao.Alignment.Runtime.XingTypeWasm",
-    "Dao.Alignment.Runtime.XingWasmCore",
-    "Dao.Alignment.Runtime.XingWasmModule",
     "Dao.Alignment.Spine",
     "Dao.Alignment.Theory.AnchorFreeCalibration",
     "Dao.Alignment.Theory.AntiMaximizerCorridor",
@@ -3732,18 +3723,13 @@
       "title": "验证裁决Wasm顶层",
       "summary": "Zero-import verified verdict Wasm module well-formedness and roundtrip proofs.",
       "modules": [
-        "Dao.Alignment.Runtime.VerdictWasmModule",
-        "Dao.Alignment.Runtime.DcertWasmParser"
+        "Dao.Alignment.Runtime.VerdictWasmModule"
       ],
       "lean_anchors": [
         "Dao.Alignment.Runtime.VerdictWasmModule.evalVerdictCallReady",
         "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasmModuleWf",
         "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_zero_imports",
-        "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_roundtrip",
-        "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_imports",
-        "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_floats",
-        "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_roundtrip",
-        "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec"
+        "Dao.Alignment.Runtime.VerdictWasmModule.verifiedVerdictWasm_roundtrip"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -6785,40 +6771,6 @@
       "pillar": "P1",
       "wall": "W2",
       "axiom_tier": "mathlib"
-    },
-    {
-      "id": "D-ALN-065",
-      "rank": "Alignment",
-      "family": "06_governance_timing_harmony",
-      "title": "验证Xing核校验Wasm模块",
-      "summary": "Strict zero-axiom Lean-to-WASM 1.0 compilation of the Xing core checking kernel (P3-A): 32-function, 20-export, 1-page (65536 B), zero-import, zero-float module covering the 4-bit epistemic WallMask lattice and item-admission gate, bounded universe-level DAG algebra (level_leq_dec, level_eq_dec, level_is_always_zero, level_eval, level_can_be_zero), DTm wall taint / De Bruijn closedness / prescan gates, and the Sort/Pi/Var-of-Sort declarative DHasType fragment with semantic universe conversion (verifiedXingWasm_bytecode_endToEnd_sound). Full WHNF/NbE, function-eta, inductive positivity/recursor synthesis, and host WASM runtime/OS/CPU lie outside the P3-A proof.",
-      "modules": [
-        "Dao.Alignment.Runtime.XingWasmCore",
-        "Dao.Alignment.Runtime.XingLevelWasm",
-        "Dao.Alignment.Runtime.XingLevelDecWasm",
-        "Dao.Alignment.Runtime.XingLevelApiWasm",
-        "Dao.Alignment.Runtime.XingTmWasm",
-        "Dao.Alignment.Runtime.XingTmGateWasm",
-        "Dao.Alignment.Runtime.XingTypeWasm",
-        "Dao.Alignment.Runtime.XingWasmModule"
-      ],
-      "lean_anchors": [
-        "Dao.Alignment.Runtime.XingWasmCore.levelLeqDagSound",
-        "Dao.Alignment.Runtime.XingLevelWasm.execValidateLevelDagBodyOk",
-        "Dao.Alignment.Runtime.XingLevelDecWasm.execEvalBranchDagBody",
-        "Dao.Alignment.Runtime.XingLevelApiWasm.execLevelLeqDecBody",
-        "Dao.Alignment.Runtime.XingTmWasm.execValidateTmDagBodyOk",
-        "Dao.Alignment.Runtime.XingTmGateWasm.execTmPrescanItemBody",
-        "Dao.Alignment.Runtime.XingTypeWasm.xingCheckSortEqSpecSound",
-        "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_wf",
-        "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_imports",
-        "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_roundtrip",
-        "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_floats",
-        "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_bytecode_endToEnd_sound"
-      ],
-      "pillar": "P3",
-      "wall": "none",
-      "axiom_tier": "zero"
     }
   ]
 }

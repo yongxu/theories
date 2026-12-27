@@ -56,7 +56,7 @@
 ### 2.3 定量伴随与第二内核回执（`nanoda-v3`）
 
 - 全部量化与概率/几何/神经伴随模块（`124` 个 Mathlib 3-ax 模块，如 `Dao.Analysis.*`、`Dao.Alignment.Quantitative.*`、`Dao.Learning.Neural.*`）保持严格分层隔离，不进入零公理 `Dao.Alignment.Spine`。
-- `nanoda-v3` 现役回执（[`strict_module_receipts.json`](../../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json)）共 **`293`** 条（**`289 VERIFIED` + `4 IMPORT_ONLY`**；`strict_modules=262`：`259 VERIFIED`、`3 IMPORT_ONLY`、`not_verified=[]`、`not_run=[]`；`spine_modules=84`：`80 VERIFIED`、`4 IMPORT_ONLY`），并已覆盖下文 §2.4 新增的两枚零公理阶段二模块：
+- `nanoda-v3` 现役回执（[`strict_module_receipts.json`](../../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json)）共 **`285`** 条（**`281 VERIFIED` + `4 IMPORT_ONLY`**；`strict_modules=254`：`251 VERIFIED`、`3 IMPORT_ONLY`、`not_verified=[]`、`not_run=[]`；`spine_modules=83`：`79 VERIFIED`、`4 IMPORT_ONLY`），并已覆盖下文 §2.4 新增的两枚零公理阶段二模块：
   - **`VERIFIED Dao.Alignment.Spine` — `closure_modules=105`, `checked_declarations=4200`, `named_declarations=63`, `axioms=[]`**（解耦后 `d460a4c235` 刷新并保持至 `HEAD`；*注：此前 `28e529da12` 对应解耦前 `e4c9b2db7e` 快照的回执为 `closure_modules=123`, `checked_declarations=6006`, `named_declarations=105`［`6970 ms`］，现已由 `4200` 取代*）
   - `VERIFIED Dao.Alignment.Theory.AsyncStrategicCompat` — `closure_modules=29`, `checked_declarations=1188`（`28e529da12` 实测 `3747 ms`）
   - `VERIFIED Dao.Alignment.Theory.SustainedRevisionBoundary` — `closure_modules=42`, `checked_declarations=1171`（`28e529da12` 实测 `3604 ms`）
@@ -65,11 +65,11 @@
   - `VERIFIED Dao.Core.Structure.ChoiceAfterExtension` — `closure_modules=38`, `checked_declarations=307`（`28e529da12` 实测 `3201 ms`）
   - `VERIFIED Dao.Core.Structure.CoupledEndogenousRevision` — `closure_modules=37`, `checked_declarations=499`（`28e529da12` 实测 `3211 ms`）
   - `VERIFIED Dao.Core.Structure.GaugeAndCompositionalAtlas` — `closure_modules=38`, `checked_declarations=288`（`28e529da12` 实测 `3440 ms`）
-  - `VERIFIED Dao.Alignment.Runtime.XingWasmModule` — `closure_modules=37`, `checked_declarations=2512`（rebase 至 `3c6e5ad5d2` 后定向刷新，`9690 ms`）
+  - *（已归档，2026-12-27）* 原 `Dao.Alignment.Runtime.XingWasmModule` 及其 7 个伴随模块（及 `DcertWasmParser`）因零生产调用方已移入 [`history/verified-wasm-experimental-20261227/README.md`](../../../history/verified-wasm-experimental-20261227/README.md)（历史快照回执：`closure_modules=37`, `checked_declarations=2512`）。
   - `VERIFIED Dao.Alignment.Theory.OpenCoupledEscrow` — `closure_modules=18`, `checked_declarations=801`（`fca2015c93` 集成）
   - `VERIFIED Dao.Alignment.Theory.MutualNourishment` — `closure_modules=22`, `checked_declarations=1077`（`fca2015c93` 集成）
-  - `IMPORT_ONLY Dao.Alignment` — `closure_modules=246`, `checked=None`（纯导入桶，无本模块声明体）
-- 最终离线校验：`python3 -B -O empirical/mirror/nanoda-receipts-v3/generate_receipts.py --check` 输出 **`nanoda-receipts-v3: PASS (289 modules verified and current, 0 not covered)`**（`293` 条记录：`289 VERIFIED` + `4 IMPORT_ONLY`）。
+  - `IMPORT_ONLY Dao.Alignment` — `closure_modules=237`, `checked=None`（纯导入桶，无本模块声明体；移除 9 个归档实验 WASM 导入后待刷新）
+- 最终离线校验：`python3 -B -O empirical/mirror/nanoda-receipts-v3/generate_receipts.py --check` 输出 **`nanoda-receipts-v3: PASS (281 modules verified and current, 1 not covered)`**（`285` 条记录：`281 VERIFIED` + `4 IMPORT_ONLY`）。
 
 ### 2.4 新增三枚阶段二叶模块与 `#one-library` 留存审计（2026-12-27）
 
