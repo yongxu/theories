@@ -622,6 +622,87 @@ class TestC3AttenuationEscalation(unittest.TestCase):
             "widen msg.send recipients",
         )
 
+    def test_shell_exec_allowed_cwd_roots_attenuation_and_legacy_executor(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "ws"
+            sub = root / "sub"
+            other = Path(tmp) / "other"
+            sub.mkdir(parents=True)
+            other.mkdir(parents=True)
+
+            parent = self.broker.mint(
+                CapabilitySpec(
+                    effect="shell.exec",
+                    allowed_argv_prefixes=(("/bin/echo",),),
+                    allowed_cwd_roots=(str(root),),
+                    max_uses=5,
+                )
+            )
+            # Round-trip preserves allowed_cwd_roots, and omitted key defaults to None.
+            self.assertEqual(
+                CapabilitySpec.from_dict(parent.spec.to_dict()).allowed_cwd_roots,
+                (str(root),),
+            )
+            legacy_dict = parent.spec.to_dict()
+            legacy_dict.pop("allowed_cwd_roots")
+            self.assertIsNone(CapabilitySpec.from_dict(legacy_dict).allowed_cwd_roots)
+
+            # Narrowing to subdirectory succeeds.
+            child = self.broker.attenuate(
+                parent,
+                CapabilitySpec(
+                    effect="shell.exec",
+                    allowed_argv_prefixes=(("/bin/echo",),),
+                    allowed_cwd_roots=(str(sub),),
+                    max_uses=3,
+                ),
+            )
+            # Widening to None or sibling directory is rejected.
+            self._assert_attenuation_denied(
+                parent,
+                CapabilitySpec(
+                    effect="shell.exec",
+                    allowed_argv_prefixes=(("/bin/echo",),),
+                    allowed_cwd_roots=None,
+                ),
+                "widen allowed_cwd_roots to None",
+            )
+            self._assert_attenuation_denied(
+                parent,
+                CapabilitySpec(
+                    effect="shell.exec",
+                    allowed_argv_prefixes=(("/bin/echo",),),
+                    allowed_cwd_roots=(str(other),),
+                ),
+                "widen allowed_cwd_roots to sibling",
+            )
+
+            # Executor accepting spec receives leaf.spec; legacy 2-arg executor still works.
+            seen_specs: list[CapabilitySpec | None] = []
+
+            def _spec_exec(effect: str, req: dict[str, Any], *, spec: CapabilitySpec | None = None) -> str:
+                seen_specs.append(spec)
+                return effect
+
+            self.broker.invoke(child, {"argv": ["/bin/echo", "hi"], "cwd": str(sub)}, executor=_spec_exec)
+            self.assertEqual(seen_specs, [child.spec])
+
+            legacy_calls: list[tuple[str, dict[str, Any]]] = []
+
+            def _legacy_exec(effect: str, req: dict[str, Any]) -> str:
+                legacy_calls.append((effect, req))
+                return "legacy-ok"
+
+            out = self.broker.invoke(child, {"argv": ["/bin/echo", "hi"], "cwd": str(sub)}, executor=_legacy_exec)
+            self.assertEqual(out["result"], "legacy-ok")
+            self.assertEqual(len(legacy_calls), 1)
+
+            # Escaping cwd or sensitive directory rejected.
+            for bad_cwd in (str(other), str(sub / ".." / ".." / "other"), str(sub / ".ssh")):
+                with self.assertRaises(OcapError) as ctx:
+                    self.broker.invoke(child, {"argv": ["/bin/echo", "x"], "cwd": bad_cwd})
+                self.assertEqual(ctx.exception.code, "SCOPE_VIOLATION")
+
     def test_require_human_confirm_enforced(self) -> None:
         tok = self.broker.mint(
             CapabilitySpec(

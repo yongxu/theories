@@ -17,6 +17,7 @@ import collections
 import copy
 import hashlib
 import hmac
+import inspect
 import json
 import math
 import os
@@ -24,6 +25,7 @@ import socket
 import stat
 import threading
 import time
+import unicodedata
 import urllib.parse
 import uuid
 from dataclasses import dataclass
@@ -73,6 +75,7 @@ _SPEC_KEYS = frozenset(
         "allowed_methods",
         "allowed_path_prefixes",
         "allowed_argv_prefixes",
+        "allowed_cwd_roots",
         "allowed_recipients",
         "max_uses",
         "ttl_seconds",
@@ -110,6 +113,69 @@ _FORBIDDEN_GIT_FLAG_PREFIXES = (
     "--upload-pack=",
 )
 _FORCE_GIT_FLAG_PREFIXES = ("--force",)
+_SENSITIVE_CWD_DIRS: frozenset[str] = frozenset({".ssh", ".aws", ".gnupg"})
+_SENSITIVE_GIT_ENTRIES: frozenset[str] = frozenset(
+    {"hooks", "config", "config.worktree", "commondir"}
+)
+
+
+def _fold_name(segment: str) -> str:
+    """Unicode NFC + casefold normalization for APFS-safe comparisons."""
+    return unicodedata.normalize("NFC", segment).casefold()
+
+
+def _is_sensitive_dir_path(path_str: str) -> bool:
+    """Return True if path_str traverses a sensitive directory (NFC+casefold)."""
+    normalized = path_str.replace("\\", "/")
+    parts = [seg for seg in normalized.split("/") if seg and seg != "."]
+    if not parts:
+        return False
+    folded = [_fold_name(p) for p in parts]
+    if folded[-1] == ".git":
+        return True
+    n = len(folded)
+    for i, part in enumerate(folded):
+        if part in _SENSITIVE_CWD_DIRS:
+            return True
+        if part == ".git" and i + 1 < n:
+            nxt = folded[i + 1]
+            if nxt in _SENSITIVE_GIT_ENTRIES:
+                return True
+            if (
+                nxt == "objects"
+                and i + 3 < n
+                and folded[i + 2] == "info"
+                and folded[i + 3] == "alternates"
+            ):
+                return True
+            if nxt == "modules" and i + 2 < n:
+                rest = folded[i + 2 :]
+                if any(seg in _SENSITIVE_GIT_ENTRIES for seg in rest):
+                    return True
+                for j in range(len(rest) - 2):
+                    if (
+                        rest[j] == "objects"
+                        and rest[j + 1] == "info"
+                        and rest[j + 2] == "alternates"
+                    ):
+                        return True
+    return False
+
+
+def _executor_accepts_spec(executor: Callable[..., Any]) -> bool:
+    try:
+        sig = inspect.signature(executor)
+    except (TypeError, ValueError):
+        return False
+    for param in sig.parameters.values():
+        if param.kind is inspect.Parameter.VAR_KEYWORD:
+            return True
+        if param.name == "spec" and param.kind in (
+            inspect.Parameter.POSITIONAL_OR_KEYWORD,
+            inspect.Parameter.KEYWORD_ONLY,
+        ):
+            return True
+    return False
 
 
 class OcapError(Exception):
@@ -524,6 +590,7 @@ class CapabilitySpec:
     allowed_methods: tuple[str, ...] = ()
     allowed_path_prefixes: tuple[str, ...] = ()
     allowed_argv_prefixes: tuple[tuple[str, ...], ...] = ()
+    allowed_cwd_roots: tuple[str, ...] | None = None
     allowed_recipients: tuple[str, ...] = ()
     max_uses: int = 1
     ttl_seconds: int = 300
@@ -581,6 +648,12 @@ class CapabilitySpec:
             "allowed_argv_prefixes",
             _normalize_argv_prefixes(self.allowed_argv_prefixes),
         )
+        if self.allowed_cwd_roots is not None:
+            object.__setattr__(
+                self,
+                "allowed_cwd_roots",
+                _normalize_str_tuple(self.allowed_cwd_roots, "allowed_cwd_roots"),
+            )
         object.__setattr__(
             self,
             "allowed_recipients",
@@ -626,6 +699,11 @@ class CapabilitySpec:
             "allowed_methods": list(self.allowed_methods),
             "allowed_path_prefixes": list(self.allowed_path_prefixes),
             "allowed_argv_prefixes": [list(p) for p in self.allowed_argv_prefixes],
+            "allowed_cwd_roots": (
+                list(self.allowed_cwd_roots)
+                if self.allowed_cwd_roots is not None
+                else None
+            ),
             "allowed_recipients": list(self.allowed_recipients),
             "max_uses": self.max_uses,
             "ttl_seconds": self.ttl_seconds,
@@ -656,6 +734,7 @@ class CapabilitySpec:
                 allowed_methods=d.get("allowed_methods", ()),
                 allowed_path_prefixes=d.get("allowed_path_prefixes", ()),
                 allowed_argv_prefixes=d.get("allowed_argv_prefixes", ()),
+                allowed_cwd_roots=d.get("allowed_cwd_roots", None),
                 allowed_recipients=d.get("allowed_recipients", ()),
                 max_uses=d.get("max_uses", 1),
                 ttl_seconds=d.get("ttl_seconds", 300),
@@ -822,6 +901,42 @@ def _check_attenuation_scope(
                     "ATTENUATION_VIOLATION",
                     f"argv prefix widens parent scope: {list(cpref)}",
                 )
+        if parent.allowed_cwd_roots is not None:
+            if child.allowed_cwd_roots is None:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    "Cannot clear allowed_cwd_roots set by parent",
+                )
+            parent_cwd_roots = (
+                list(parent_resolved_roots)
+                if parent_resolved_roots is not None
+                else [
+                    _resolve_fs_real(r, error_code="ATTENUATION_VIOLATION")
+                    for r in parent.allowed_cwd_roots
+                ]
+            )
+            child_resolved_cwd: list[Path] = []
+            for raw_child_cwd in child.allowed_cwd_roots:
+                if not parent_cwd_roots:
+                    raise OcapError(
+                        "ATTENUATION_VIOLATION",
+                        "Parent shell.exec has empty allowed_cwd_roots (deny-all)",
+                    )
+                child_cwd = _resolve_fs_real(
+                    raw_child_cwd, error_code="ATTENUATION_VIOLATION"
+                )
+                if not any(_is_within_root(child_cwd, pr) for pr in parent_cwd_roots):
+                    raise OcapError(
+                        "ATTENUATION_VIOLATION",
+                        f"Child cwd root escapes parent allowed_cwd_roots: {raw_child_cwd}",
+                    )
+                child_resolved_cwd.append(child_cwd)
+            return tuple(child_resolved_cwd)
+        if child.allowed_cwd_roots is not None:
+            return tuple(
+                _resolve_fs_real(r, error_code="ATTENUATION_VIOLATION")
+                for r in child.allowed_cwd_roots
+            )
         return ()
 
     if effect == "msg.send":
@@ -1034,6 +1149,42 @@ def _validate_request_scope(
                 "SCOPE_VIOLATION",
                 f"argv does not match any allowed prefix: {list(argv_tuple)}",
             )
+        raw_cwd = request.get("cwd")
+        if raw_cwd is not None:
+            if type(raw_cwd) is not str or not raw_cwd:
+                raise OcapError(
+                    "SCOPE_VIOLATION", "shell.exec cwd must be a non-empty string"
+                )
+            _validate_fs_path_syntax(raw_cwd, error_code="SCOPE_VIOLATION")
+            cwd_real = _resolve_fs_real(raw_cwd, error_code="SCOPE_VIOLATION")
+            if _is_sensitive_dir_path(raw_cwd) or _is_sensitive_dir_path(
+                os.fspath(cwd_real)
+            ):
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    f"shell.exec cwd points to sensitive directory: {raw_cwd}",
+                )
+            if spec.allowed_cwd_roots is not None:
+                cwd_roots = (
+                    list(resolved_roots)
+                    if resolved_roots is not None
+                    else [
+                        _resolve_fs_real(r, error_code="SCOPE_VIOLATION")
+                        for r in spec.allowed_cwd_roots
+                    ]
+                )
+                if not cwd_roots or not any(
+                    _is_within_root(cwd_real, r) for r in cwd_roots
+                ):
+                    raise OcapError(
+                        "SCOPE_VIOLATION",
+                        f"shell.exec cwd outside allowed_cwd_roots: {raw_cwd}",
+                    )
+        elif spec.allowed_cwd_roots is not None and not spec.allowed_cwd_roots:
+            raise OcapError(
+                "SCOPE_VIOLATION",
+                "shell.exec has empty allowed_cwd_roots (deny-all)",
+            )
         return
 
     if effect == "msg.send":
@@ -1231,6 +1382,11 @@ class CapBroker:
                 _resolve_fs_real(r, error_code="SCOPE_VIOLATION")
                 for r in spec.allowed_roots
             )
+        elif spec.effect == "shell.exec" and spec.allowed_cwd_roots:
+            resolved_roots = tuple(
+                _resolve_fs_real(r, error_code="SCOPE_VIOLATION")
+                for r in spec.allowed_cwd_roots
+            )
         with self._lock:
             now_ms = self._now_ms()
             expires_at_ms = now_ms + spec.ttl_seconds * 1000
@@ -1414,7 +1570,7 @@ class CapBroker:
         token: CapToken | str,
         request: dict[str, Any],
         *,
-        executor: Callable[[str, dict[str, Any]], Any] | None = None,
+        executor: Callable[..., Any] | None = None,
         cost_microusd: int = 0,
         human_confirmed: bool = False,
     ) -> dict[str, Any]:
@@ -1512,7 +1668,10 @@ class CapBroker:
         # Run executor outside the lock; keep consumed use even on exception.
         if executor is not None:
             try:
-                result = executor(effect, request_copy)
+                if _executor_accepts_spec(executor):
+                    result = executor(effect, request_copy, spec=leaf.spec)
+                else:
+                    result = executor(effect, request_copy)
             except Exception as exc:
                 with self._lock:
                     self._audit_locked(
@@ -1862,7 +2021,7 @@ class CapServer:
         broker: CapBroker,
         socket_path: str | os.PathLike[str],
         *,
-        executor: Callable[[str, dict[str, Any]], Any] | None = None,
+        executor: Callable[..., Any] | None = None,
         max_line_bytes: int = _DEFAULT_MAX_LINE_BYTES,
         allow_client_confirm: bool = False,
         admin_secret: str | bytes | None = None,

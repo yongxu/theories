@@ -892,6 +892,22 @@ class TestAgentGuardTx(unittest.TestCase):
         self.assertTrue(res.timed_out)
         self.assertNotEqual(res.returncode, 0)
 
+    def test_unicode_nfc_casefold_normalization(self) -> None:
+        import unicodedata
+        from agent_guard.tx import _is_sensitive_path, _norm_rel_key, _same_path_case
+
+        # Kelvin sign (U+212A) casefolds to 'k', whereas .lower() returns 'k' only for ASCII/simple;
+        # German sharp s (ß) casefolds to 'ss', whereas .lower() keeps 'ß'.
+        # Combining accent (NFD) normalizes to composed form (NFC).
+        nfc_dir = unicodedata.normalize("NFC", "café/.ssh/id_rsa")
+        nfd_dir = unicodedata.normalize("NFD", "CAFÉ/.SSH/ID_RSA")
+        self.assertEqual(_norm_rel_key(nfc_dir), _norm_rel_key(nfd_dir))
+        self.assertTrue(_is_sensitive_path(nfd_dir))
+        self.assertTrue(_is_sensitive_path(unicodedata.normalize("NFD", "repo/.git/hooks/pre-commit")))
+        if sys.platform == "darwin":
+            self.assertTrue(_same_path_case(nfc_dir, nfd_dir))
+            self.assertTrue(_same_path_case("stra\u00dfe/a", "STRASSE/A"))
+
 
 if __name__ == "__main__":
     unittest.main()

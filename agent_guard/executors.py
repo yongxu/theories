@@ -43,6 +43,7 @@ from pathlib import Path
 from typing import Any
 
 from .ocap import (
+    CapabilitySpec,
     OcapError,
     _canonical_json_bytes,
     _has_dotdot_segment,
@@ -93,7 +94,7 @@ _SENSITIVE_BASENAMES: frozenset[str] = frozenset(
         ".git-credentials",
     }
 )
-_SENSITIVE_DIRS: frozenset[str] = frozenset({".ssh", ".aws"})
+_SENSITIVE_DIRS: frozenset[str] = frozenset({".ssh", ".aws", ".gnupg"})
 _SENSITIVE_GIT_ENTRIES: frozenset[str] = frozenset(
     {"hooks", "config", "config.worktree", "commondir"}
 )
@@ -1009,18 +1010,32 @@ def _validate_env_extra(raw_env: Any) -> dict[str, str]:
 def _validate_cwd(
     raw_cwd: Any,
     cwd_roots: Sequence[str | os.PathLike[str]] | None,
+    *,
+    allow_sensitive: bool = False,
 ) -> Path:
     if raw_cwd is None:
         if cwd_roots is not None:
             roots = _normalize_root_list(cwd_roots, label="cwd_roots")
-            return roots[0][1]
-        return _resolve_fs_real(os.getcwd(), error_code="SCOPE_VIOLATION")
+            cwd_real = roots[0][1]
+        else:
+            cwd_real = _resolve_fs_real(os.getcwd(), error_code="SCOPE_VIOLATION")
+    else:
+        _validate_fs_path_syntax(raw_cwd, error_code="SCOPE_VIOLATION")
+        _validate_no_control_chars(raw_cwd, "cwd")
+        if not allow_sensitive and _is_sensitive_path(raw_cwd):
+            raise OcapError(
+                "SCOPE_VIOLATION",
+                f"Refusing to run in sensitive cwd: {raw_cwd}",
+            )
+        cwd_real = _resolve_fs_real(raw_cwd, error_code="SCOPE_VIOLATION")
+        if not cwd_real.is_dir():
+            raise OcapError("SCOPE_VIOLATION", f"cwd does not exist or is not a directory: {raw_cwd}")
 
-    _validate_fs_path_syntax(raw_cwd, error_code="SCOPE_VIOLATION")
-    _validate_no_control_chars(raw_cwd, "cwd")
-    cwd_real = _resolve_fs_real(raw_cwd, error_code="SCOPE_VIOLATION")
-    if not cwd_real.is_dir():
-        raise OcapError("SCOPE_VIOLATION", f"cwd does not exist or is not a directory: {raw_cwd}")
+    if not allow_sensitive and _is_sensitive_path(os.fspath(cwd_real)):
+        raise OcapError(
+            "SCOPE_VIOLATION",
+            f"Refusing to run in sensitive cwd: {raw_cwd if raw_cwd is not None else cwd_real}",
+        )
     if cwd_roots is not None:
         roots = _normalize_root_list(cwd_roots, label="cwd_roots")
         if not any(_is_within_root(cwd_real, resolved) for _, resolved in roots):
@@ -1039,6 +1054,7 @@ def execute_shell_exec(
     require_os_sandbox: bool | None = None,
     network: str = "deny",
     cwd_roots: Sequence[str | os.PathLike[str]] | None = None,
+    allow_sensitive: bool = False,
 ) -> dict[str, Any]:
     """Execute a strict ``argv`` list with ``shell=False``, timeout, and capture cap."""
     if type(request) is not dict:
@@ -1105,7 +1121,7 @@ def execute_shell_exec(
     if "env" in request:
         env_extra = _validate_env_extra(request["env"])
 
-    cwd_real = _validate_cwd(request.get("cwd"), cwd_roots)
+    cwd_real = _validate_cwd(request.get("cwd"), cwd_roots, allow_sensitive=allow_sensitive)
 
     if use_sb:
         policy = SandboxPolicy(
@@ -2036,6 +2052,46 @@ def _resolve_unscoped_write_root(request: dict[str, Any], *, allow_sensitive: bo
     return [os.fspath(parent_real)]
 
 
+def _intersect_root_lists(
+    server_roots: tuple[str, ...] | None,
+    spec_roots: Sequence[str] | None,
+    *,
+    label: str,
+) -> tuple[str, ...] | None:
+    """Return the exact subtree intersection of server and token root lists."""
+    if server_roots is None and spec_roots is None:
+        return None
+    if server_roots is not None and spec_roots is None:
+        return server_roots
+    if server_roots is None and spec_roots is not None:
+        normalized = _normalize_root_list(spec_roots, label=label)
+        return tuple(os.fspath(resolved) for _, resolved in normalized)
+    if server_roots is None or spec_roots is None:
+        return None
+    if not server_roots or not spec_roots:
+        raise OcapError("SCOPE_VIOLATION", f"{label} intersection is empty (deny-all)")
+    srv_norm = _normalize_root_list(server_roots, label=f"server {label}")
+    tok_norm = _normalize_root_list(spec_roots, label=f"token {label}")
+    out: list[str] = []
+    seen: set[str] = set()
+    for _, srv_res in srv_norm:
+        for _, tok_res in tok_norm:
+            cand: str | None = None
+            if _is_within_root(tok_res, srv_res):
+                cand = os.fspath(tok_res)
+            elif _is_within_root(srv_res, tok_res):
+                cand = os.fspath(srv_res)
+            if cand is not None and cand not in seen:
+                seen.add(cand)
+                out.append(cand)
+    if not out:
+        raise OcapError(
+            "SCOPE_VIOLATION",
+            f"Token {label} does not intersect server {label}",
+        )
+    return tuple(out)
+
+
 def build_safe_executor(
     mode: str = "safe-local",
     audit_log: str | os.PathLike[str] | None = None,
@@ -2051,7 +2107,7 @@ def build_safe_executor(
     max_capture_bytes: int = DEFAULT_MAX_CAPTURE_BYTES,
     forbid_force: bool = True,
     allow_sensitive_paths: bool = False,
-) -> Callable[[str, dict[str, Any]], dict[str, Any]]:
+) -> Callable[..., dict[str, Any]]:
     """Build a fail-closed executor callable for ``CapServer(..., executor=...)``.
 
     Unsupported effects raise ``OcapError("SCOPE_VIOLATION", ...)``.
@@ -2074,9 +2130,24 @@ def build_safe_executor(
         normalized = _normalize_root_list(allowed_roots, label="allowed_roots")
         pre_roots = tuple(os.fspath(resolved) for _, resolved in normalized)
 
+    pre_cwd_roots: tuple[str, ...] | None = None
+    if allowed_cwd_roots is not None:
+        normalized_cwd = _normalize_root_list(allowed_cwd_roots, label="allowed_cwd_roots")
+        pre_cwd_roots = tuple(os.fspath(resolved) for _, resolved in normalized_cwd)
+
+    pre_repos: tuple[str, ...] | None = None
+    if allowed_repos is not None:
+        normalized_repos = _normalize_root_list(allowed_repos, label="allowed_repos")
+        pre_repos = tuple(os.fspath(resolved) for _, resolved in normalized_repos)
+
     ledger = AuditLedger(audit_log) if audit_log is not None else None
 
-    def _executor(effect: str, request: dict[str, Any]) -> dict[str, Any]:
+    def _executor(
+        effect: str,
+        request: dict[str, Any],
+        *,
+        spec: CapabilitySpec | None = None,
+    ) -> dict[str, Any]:
         req_summary = _summarize_request(effect if type(effect) is str else "", request)
         try:
             if type(effect) is not str:
@@ -2098,9 +2169,17 @@ def build_safe_executor(
                     f"Effect not permitted by {mode} executor: {effect!r}",
                 )
             elif effect == "fs.write":
+                spec_fs_roots = (
+                    spec.allowed_roots
+                    if spec is not None and spec.effect == "fs.write"
+                    else None
+                )
+                effective_fs_roots = _intersect_root_lists(
+                    pre_roots, spec_fs_roots, label="allowed_roots"
+                )
                 roots_for_write = (
-                    pre_roots
-                    if pre_roots is not None
+                    effective_fs_roots
+                    if effective_fs_roots is not None
                     else _resolve_unscoped_write_root(request, allow_sensitive=allow_sens)
                 )
                 result = execute_fs_write(
@@ -2110,6 +2189,19 @@ def build_safe_executor(
                     allow_sensitive=allow_sens,
                 )
             elif effect == "shell.exec":
+                spec_cwd_roots = (
+                    spec.allowed_cwd_roots
+                    if spec is not None and spec.effect == "shell.exec"
+                    else None
+                )
+                effective_cwd_roots = _intersect_root_lists(
+                    pre_cwd_roots, spec_cwd_roots, label="allowed_cwd_roots"
+                )
+                if effective_cwd_roots is None or not effective_cwd_roots:
+                    raise OcapError(
+                        "SCOPE_VIOLATION",
+                        "shell.exec requires explicit allowed_cwd_roots on server or capability token",
+                    )
                 result = execute_shell_exec(
                     request,
                     default_timeout_ms=def_to,
@@ -2117,14 +2209,32 @@ def build_safe_executor(
                     default_max_capture_bytes=cap_bytes,
                     max_capture_bytes=cap_bytes,
                     use_seatbelt=sb_enabled,
-                    cwd_roots=allowed_cwd_roots,
+                    cwd_roots=effective_cwd_roots,
+                    allow_sensitive=allow_sens,
                 )
             elif effect == "git.push":
+                spec_remotes = (
+                    spec.allowed_remotes
+                    if spec is not None and spec.effect == "git.push"
+                    else None
+                )
+                spec_branches = (
+                    spec.allowed_branches
+                    if spec is not None and spec.effect == "git.push"
+                    else None
+                )
+                spec_forbid_force = force_blocked or (
+                    spec.forbid_force
+                    if spec is not None and spec.effect == "git.push"
+                    else False
+                )
                 result = execute_git_push(
                     request,
-                    forbid_force=force_blocked,
+                    forbid_force=spec_forbid_force,
                     live=is_live_git,
-                    allowed_repos=allowed_repos,
+                    allowed_remotes=spec_remotes,
+                    allowed_branches=spec_branches,
+                    allowed_repos=pre_repos,
                     timeout_ms=def_to,
                     max_capture_bytes=cap_bytes,
                     use_seatbelt=sb_enabled,

@@ -704,6 +704,7 @@ class TestBuildSafeExecutorAndCapServer(unittest.TestCase):
             use_seatbelt=True,
             max_write_bytes=1024,
             allowed_roots=[str(self.root)],
+            allowed_cwd_roots=[str(self.root)],
         )
 
         with CapServer(broker, self.sock_path, executor=executor):
@@ -752,6 +753,186 @@ class TestBuildSafeExecutorAndCapServer(unittest.TestCase):
         self.assertTrue(check["ok"])
         self.assertTrue(check["mode_strict_0600"])
         self.assertEqual(check["entries"], 4)
+
+    def test_shell_exec_fails_closed_without_cwd_roots_and_blocks_sensitive(self) -> None:
+        broker = CapBroker()
+        unscoped_tok = broker.mint(
+            CapabilitySpec(
+                effect="shell.exec",
+                allowed_argv_prefixes=(("/bin/echo",),),
+                max_uses=4,
+            )
+        )
+        ex_no_cwd = build_safe_executor(mode="safe-local", audit_log=self.audit, use_seatbelt=False)
+        with self.assertRaises(OcapError) as ctx_unscoped:
+            broker.invoke(
+                unscoped_tok,
+                {"argv": ["/bin/echo", "nope"], "cwd": str(self.root)},
+                executor=ex_no_cwd,
+            )
+        self.assertEqual(ctx_unscoped.exception.code, "SCOPE_VIOLATION")
+
+        ssh_dir = self.root / ".ssh"
+        ssh_dir.mkdir()
+        hooks_dir = self.root / ".git" / "hooks"
+        hooks_dir.mkdir(parents=True)
+        gnupg_dir = self.root / ".gnupg"
+        gnupg_dir.mkdir()
+
+        scoped_tok = broker.mint(
+            CapabilitySpec(
+                effect="shell.exec",
+                allowed_argv_prefixes=(("/bin/echo",),),
+                allowed_cwd_roots=(str(self.root),),
+                max_uses=8,
+            )
+        )
+        # Sensitive directories are blocked even inside allowed_cwd_roots.
+        for bad_cwd in (
+            str(ssh_dir),
+            str(self.root / ".SSH"),
+            str(hooks_dir),
+            str(self.root / ".GIT" / "Hooks"),
+            str(gnupg_dir),
+            "~/.ssh",
+        ):
+            with self.subTest(bad_cwd=bad_cwd):
+                with self.assertRaises(OcapError) as ctx_sens:
+                    broker.invoke(
+                        scoped_tok,
+                        {"argv": ["/bin/echo", "bad"], "cwd": bad_cwd},
+                        executor=ex_no_cwd,
+                    )
+                self.assertEqual(ctx_sens.exception.code, "SCOPE_VIOLATION")
+
+        # Symlink inside allowed root pointing to sensitive directory is blocked.
+        sym_ssh = self.root / "alias_to_ssh"
+        os.symlink(ssh_dir, sym_ssh)
+        with self.assertRaises(OcapError) as ctx_sym:
+            broker.invoke(
+                scoped_tok,
+                {"argv": ["/bin/echo", "bad"], "cwd": str(sym_ssh)},
+                executor=ex_no_cwd,
+            )
+        self.assertEqual(ctx_sym.exception.code, "SCOPE_VIOLATION")
+
+        # Explicitly scoped non-sensitive cwd succeeds via token allowed_cwd_roots.
+        ok_dir = self.root / "workdir"
+        ok_dir.mkdir()
+        res_ok = broker.invoke(
+            scoped_tok,
+            {"argv": ["/bin/echo", "scoped-ok"], "cwd": str(ok_dir)},
+            executor=ex_no_cwd,
+        )
+        self.assertTrue(res_ok["result"]["ok"])
+        self.assertEqual(res_ok["result"]["stdout"].strip(), "scoped-ok")
+
+        # Server-side allowed_cwd_roots intersects with token allowed_cwd_roots.
+        other_dir = self.base / "other_cwd"
+        other_dir.mkdir()
+        ex_other = build_safe_executor(
+            mode="safe-local",
+            use_seatbelt=False,
+            allowed_cwd_roots=[str(other_dir)],
+        )
+        with self.assertRaises(OcapError) as ctx_disjoint:
+            broker.invoke(
+                scoped_tok,
+                {"argv": ["/bin/echo", "bad"], "cwd": str(ok_dir)},
+                executor=ex_other,
+            )
+        self.assertEqual(ctx_disjoint.exception.code, "SCOPE_VIOLATION")
+
+    def test_fs_write_create_parents_uses_token_allowed_roots(self) -> None:
+        broker = CapBroker()
+        fs_tok = broker.mint(
+            CapabilitySpec(
+                effect="fs.write",
+                allowed_roots=(str(self.root),),
+                max_uses=3,
+            )
+        )
+        # Server allowed_roots=None falls back to token spec.allowed_roots.
+        ex_no_server_roots = build_safe_executor(
+            mode="safe-local",
+            audit_log=self.audit,
+            use_seatbelt=False,
+        )
+        nested_target = self.root / "a" / "b" / "c.txt"
+        res = broker.invoke(
+            fs_tok,
+            {"path": str(nested_target), "content": "nested-ok", "create_parents": True},
+            executor=ex_no_server_roots,
+        )
+        self.assertTrue(res["result"]["ok"])
+        self.assertEqual(nested_target.read_text(encoding="utf-8"), "nested-ok")
+
+        # Writes outside token allowed_roots are rejected before burning a use.
+        before = broker.remaining(fs_tok.token_id)
+        outside_target = self.base / "outside" / "escape.txt"
+        with self.assertRaises(OcapError) as ctx_out:
+            broker.invoke(
+                fs_tok,
+                {"path": str(outside_target), "content": "nope", "create_parents": True},
+                executor=ex_no_server_roots,
+            )
+        self.assertEqual(ctx_out.exception.code, "SCOPE_VIOLATION")
+        self.assertEqual(broker.remaining(fs_tok.token_id)["own_remaining_uses"], before["own_remaining_uses"])
+        self.assertFalse(outside_target.exists())
+
+        # Intersection with disjoint server allowed_roots fails closed.
+        other_root = self.base / "other_root"
+        other_root.mkdir()
+        ex_disjoint = build_safe_executor(
+            mode="safe-local",
+            allowed_roots=[str(other_root)],
+            use_seatbelt=False,
+        )
+        with self.assertRaises(OcapError) as ctx_disjoint:
+            broker.invoke(
+                fs_tok,
+                {"path": str(self.root / "x" / "y.txt"), "content": "nope", "create_parents": True},
+                executor=ex_disjoint,
+            )
+        self.assertEqual(ctx_disjoint.exception.code, "SCOPE_VIOLATION")
+
+    def test_cli_cap_serve_root_options_passed_to_builder(self) -> None:
+        from unittest import mock
+        from agent_guard.cli import main as cli_main
+
+        captured: dict[str, Any] = {}
+
+        def _fake_build(**kwargs: Any) -> Any:
+            captured.update(kwargs)
+            return lambda effect, req, *, spec=None: {"ok": True}
+
+        fake_mod = type(sys)("agent_guard.executors")
+        fake_mod.build_safe_executor = _fake_build  # type: ignore[attr-defined]
+        extra_root = self.base / "extra_root"
+        extra_root.mkdir()
+
+        class _StopAfterStart(RuntimeError):
+            pass
+
+        with (
+            mock.patch.dict(sys.modules, {"agent_guard.executors": fake_mod}),
+            mock.patch("agent_guard.cli.CapServer.start", side_effect=_StopAfterStart()),
+        ):
+            with self.assertRaises(_StopAfterStart):
+                cli_main([
+                    "cap", "serve",
+                    "--socket", str(self.sock_path),
+                    "--executor", "safe-local",
+                    "--allowed-roots", str(self.root),
+                    "--allowed-roots", str(extra_root),
+                    "--allowed-cwd-roots", str(self.root),
+                    "--allowed-repos", str(extra_root),
+                    "--json",
+                ])
+
+        self.assertEqual(captured["allowed_roots"], [str(self.root), str(extra_root)])
+        self.assertEqual(captured["allowed_cwd_roots"], [str(self.root)])
+        self.assertEqual(captured["allowed_repos"], [str(extra_root)])
 
 
 if __name__ == "__main__":

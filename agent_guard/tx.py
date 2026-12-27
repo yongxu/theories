@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -273,9 +274,14 @@ def _is_within(path: str, root: str) -> bool:
     return common == root
 
 
+def _fold_name(segment: str) -> str:
+    """Unicode NFC + casefold normalization for APFS-safe comparisons."""
+    return unicodedata.normalize("NFC", segment).casefold()
+
+
 def _is_within_case(path: str, root: str) -> bool:
     if sys.platform == "darwin":
-        return _is_within(os.path.normpath(path).lower(), os.path.normpath(root).lower())
+        return _is_within(_fold_name(os.path.normpath(path)), _fold_name(os.path.normpath(root)))
     return _is_within(os.path.normpath(path), os.path.normpath(root))
 
 
@@ -283,7 +289,7 @@ def _same_path_case(a: str, b: str) -> bool:
     na = os.path.normpath(a)
     nb = os.path.normpath(b)
     if sys.platform == "darwin":
-        return na.lower() == nb.lower()
+        return _fold_name(na) == _fold_name(nb)
     return na == nb
 
 
@@ -304,7 +310,7 @@ def _normalize_rel_posix(rel_path: str) -> list[str]:
 
 
 def _norm_rel_key(rel_path: str) -> str:
-    return "/".join(p.lower() for p in _normalize_rel_posix(rel_path))
+    return "/".join(_fold_name(p) for p in _normalize_rel_posix(rel_path))
 
 
 def _paths_overlap_case(a_key: str, b_key: str) -> bool:
@@ -425,7 +431,7 @@ def _is_sensitive_path(rel_path: str) -> bool:
     parts = _normalize_rel_posix(rel_path)
     if not parts:
         return False
-    parts_lower = [p.lower() for p in parts]
+    parts_lower = [_fold_name(p) for p in parts]
     # A leaf named ".git" is a regular file or symlink (e.g. gitdir: injection);
     # real ".git" directories are never entries in snapshots.
     if parts_lower[-1] == ".git":

@@ -528,12 +528,19 @@ def _cmd_cap_serve(args: argparse.Namespace, as_json: bool) -> int:
                 "Safe executor module (agent_guard.executors) is not available in this build; "
                 "omit --executor safe-local and --audit-log, or integrate executors.py."
             ) from exc
-        executor = build_safe_executor(
-            mode=executor_mode,
-            audit_log=audit_log,
-            live_git_push=False,
-            use_seatbelt=True,
-        )
+        executor_kwargs: dict[str, Any] = {
+            "mode": executor_mode,
+            "audit_log": audit_log,
+            "live_git_push": False,
+            "use_seatbelt": True,
+        }
+        if args.allowed_roots is not None:
+            executor_kwargs["allowed_roots"] = args.allowed_roots
+        if args.allowed_cwd_roots is not None:
+            executor_kwargs["allowed_cwd_roots"] = args.allowed_cwd_roots
+        if args.allowed_repos is not None:
+            executor_kwargs["allowed_repos"] = args.allowed_repos
+        executor = build_safe_executor(**executor_kwargs)
 
     broker = CapBroker()
     minted: dict[str, Any] | None = None
@@ -877,6 +884,24 @@ def _build_parser() -> argparse.ArgumentParser:
         "--admin-secret-file",
         default=None,
         help="Optional path to read or generate a 0600 admin secret file for broker control operations.",
+    )
+    p_cap_serve.add_argument(
+        "--allowed-roots",
+        action="append",
+        default=None,
+        help="Allowed root directory for fs.write (repeatable).",
+    )
+    p_cap_serve.add_argument(
+        "--allowed-cwd-roots",
+        action="append",
+        default=None,
+        help="Allowed working directory root for shell.exec (repeatable).",
+    )
+    p_cap_serve.add_argument(
+        "--allowed-repos",
+        action="append",
+        default=None,
+        help="Allowed git repository directory for git.push (repeatable).",
     )
     p_cap_serve.add_argument("--json", action="store_true", help="Emit JSON output.")
 
