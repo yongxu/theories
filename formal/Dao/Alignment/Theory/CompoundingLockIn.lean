@@ -9,7 +9,7 @@ set_option genInjectivity false
 /-!
 # Compounding lock-in formation and bearer-return separation
 
-**Main theorem.** `lateDelayLocksBeforeDetection`: Starting from an unlocked state with a small reversible lead, sufficiently late detection allows compounding reinvestment to lock the lead in.
+**Main theorem.** `lateDelayLocksBeforeDetection`: Starting from an unlocked state with a small reversible lead, sufficiently late detection allows constant-rate linear additive reinvestment (`+ p.reinvest` vs `+ p.counterStep`, not multiplicative/exponential compounding) to push the lead past the lock-in threshold.
 
 Built on (`Init` + `Dao.Core.*` only, zero Mathlib) formalization of two causal
 mechanisms from *《大同未来》* (`L25`, `L32`, `L36`) identified as missing in
@@ -19,18 +19,21 @@ mechanisms from *《大同未来》* (`L25`, `L32`, `L36`) identified as missing
 * **`Observation.lockedStays` (persistence boundary):** proves *persistence* — assuming the system is
   **already locked** at `t`, it remains locked for all `t + k`.
 * **What is proved here:** *formation* from an explicitly **unlocked** initial state (`¬ Locked p s₀`)
-  holding only a small reversible initial edge (`Wins s₀`, *「一时之先」*), under general `Nat`
-  multi-round selection & reinvestment dynamics (`reinvest`, `counterStep`, `lockMargin`):
+  holding only a small reversible initial edge (`Wins s₀`, *「一时之先」*), under a **constant-rate
+  linear additive race** over `Nat` (`+ p.reinvest` vs `+ p.counterStep` per round — **not**
+  multiplicative or exponential compounding amplification):
   1. `compoundingLockInIff` & `compoundingReachesLockIn`: given `¬ Locked p s₀` and `Wins s₀`, when
      `reinvest > counterStep`, the trajectory crosses from `¬ Locked` into `Locked` at the **exact**
      closed-form round
      `lockInHorizon p s₀ = ((s₀.counterCap + p.lockMargin - s₀.leadCompute) - 1) / (p.reinvest - p.counterStep) + 1`
      and stays locked for all subsequent rounds;
-  2. `defectVisibleStillLocks` (*「弊虽已见，其法犹传」*): given `¬ Locked p s₀` and `Wins s₀`, even
-     when a defect signal `defectVisible = true` is visible at every round from round `0` onward, if
-     reinvestment remains coupled to win-share (`reinvest > counterStep`), the unlocked state still
-     crosses into lock-in at `lockInHorizon p s₀`; contrasted with `defectGatedHaltsLockIn` where
-     gating reinvestment on `defectVisible` preserves reversibility (`¬ Locked`);
+  2. `defectVisibleStillLocks` (*「弊虽已见，其法犹传」*): **holds by construction** because
+     `stepCompounding` never reads `s.defectVisible` (it only overwrites `defectVisible` with
+     `defectSched (t + 1)`). Given `¬ Locked p s₀` and `Wins s₀`, even when `defectVisible = true`
+     at every round from round `0` onward, the linear additive race (`+ p.reinvest` vs
+     `+ p.counterStep`, with `reinvest > counterStep`) still crosses into lock-in at
+     `lockInHorizon p s₀`; contrasted with `defectGatedHaltsLockIn` where `stepDefectGated`
+     explicitly reads and gates reinvestment on `defectVisible` to preserve reversibility (`¬ Locked`);
   3. `decoupledReinvestmentStaysReversible` & `compoundingLockInDichotomy`: when reinvestment is
      capped/decoupled (`reinvest ≤ counterStep`), every initially unlocked state (`¬ Locked p s₀`)
      stays strictly reversible (`¬ Locked`) for all `t : Nat`, and whenever `¬ Locked p s₀` and
@@ -69,12 +72,16 @@ mechanisms from *《大同未来》* (`L25`, `L32`, `L36`) identified as missing
    permanent oligopoly stickiness above a lower band (`≥ 25`).
 
 ## Scope boundary (honest standing)
-* **Proved here:** exact `Nat` threshold dynamics for additive win-to-compute compounding, delayed
-  gating threshold iff, diminishing-return / exit-reversion sticky-band models, exact finite-log
-  blindness of aggregate-only monitors to bearer-agency loss, exact linear-erosion revision
-  deadlines, and evaluative independence of aggregate efficiency laws.
-* **Not proved here:** stochastic noise, multi-coalition strategic entry/exit games, or empirical
-  measurement of compute reinvestment rates or bearer agency in real economies or AI deployments.
+* **Proved here:** exact `Nat` threshold dynamics for a **constant-rate linear additive race**
+  (`+ p.reinvest` vs `+ p.counterStep`, **not** multiplicative/exponential compounding; and
+  `defectVisibleStillLocks` holds **by construction** because `stepCompounding` never reads
+  `s.defectVisible`), delayed gating threshold iff, diminishing-return / exit-reversion sticky-band
+  models, exact finite-log blindness of aggregate-only monitors to bearer-agency loss, exact
+  linear-erosion revision deadlines, and evaluative independence of aggregate efficiency laws.
+* **Not proved here:** multiplicative or exponential compounding amplification, causal mechanisms
+  for why an actor ignores a visible defect, stochastic noise, multi-coalition strategic entry/exit
+  games, or empirical measurement of compute reinvestment rates or bearer agency in real economies
+  or AI deployments.
 -/
 
 namespace Dao.Alignment.Theory.CompoundingLockIn
@@ -165,10 +172,13 @@ unlocked (`¬ Locked p s₀`) is explicit and testable. -/
 def Locked (p : CompoundingParams) (s : CompoundingState) : Prop :=
   s.counterCap + p.lockMargin ≤ s.leadCompute
 
-/-- One round of win-coupled compounding selection:
-if the leader wins (`s.counterCap < s.leadCompute`), its win-share surplus adds `p.reinvest` to
-`leadCompute` regardless of `s.defectVisible`; otherwise `leadCompute` does not grow.
-Counter-capacity grows by `p.counterStep` each round, and visibility updates via `defectSched`. -/
+/-- One round of a **constant-rate linear additive race** (not multiplicative/exponential
+compounding amplification):
+if the leader wins (`s.counterCap < s.leadCompute`), `leadCompute` increases by the constant
+`+ p.reinvest`; otherwise `leadCompute` does not grow. Counter-capacity always increases by the
+constant `+ p.counterStep`.
+**By construction, `stepCompounding` never reads `s.defectVisible`** — the field is only
+overwritten with `defectSched (t + 1)`. -/
 def stepCompounding (p : CompoundingParams) (defectSched : Nat → Bool) (t : Nat)
     (s : CompoundingState) : CompoundingState :=
   if s.counterCap < s.leadCompute then
@@ -323,11 +333,13 @@ theorem compoundingDefectVisibleSucc (p : CompoundingParams) (defectSched : Nat 
   split <;> rfl
 
 /-- **`Q4` *「弊虽已见，其法犹传」* (`defectVisibleStillLocks`):**
-Starting from `¬ Locked p s₀` with an initial reversible edge `Wins s₀`, even when a defect is
-publicly visible from round `0` onward (`s₀.defectVisible = true` and
-`∀ t, defectSched (t + 1) = true`), as long as reinvestment stays coupled to win-share with
-`p.counterStep < p.reinvest`, the trajectory STILL crosses the lock-in threshold at
-`lockInHorizon p s₀` and remains locked forever while displaying the defect at every round. -/
+**True by construction:** `stepCompounding` never reads `s.defectVisible` (it only overwrites it
+with `defectSched (t + 1)`) and runs a **constant-rate linear additive race** (`+ p.reinvest` vs
+`+ p.counterStep`, not multiplicative/exponential compounding). Consequently, starting from
+`¬ Locked p s₀` with an initial reversible edge `Wins s₀` and `p.counterStep < p.reinvest`, setting
+`s₀.defectVisible = true` and `∀ t, defectSched (t + 1) = true` has no effect on `leadCompute` or
+`counterCap`, so the trajectory still crosses the lock-in threshold at `lockInHorizon p s₀` and
+stays locked forever while carrying the unconsumed flag `defectVisible = true` at every round. -/
 theorem defectVisibleStillLocks (p : CompoundingParams) (defectSched : Nat → Bool)
     (s₀ : CompoundingState) (hUnlocked : ¬ Locked p s₀) (hEdge : Wins s₀)
     (hAmp : p.counterStep < p.reinvest)
