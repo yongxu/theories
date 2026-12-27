@@ -57,9 +57,7 @@ python3 -B -O formal/scripts/check_architecture.py
 
 # 4. Fresh-checkout WASM bootstrap (matches .github/actions/build-wen-dist/action.yml; for only the primary native workbench, see wen/README.md#build-workbench)
 cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
-  -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
-  -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm -p daoli-verdict-wasm \
-  -p daoli-wen-native-wasm
+  -p daoli-seed-wasm -p daoli-verdict-wasm -p daoli-wen-native-wasm
 node --no-maglev wen/web/copy_wasm.mjs
 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-m0 -p daoli-wen-native-wasm -p daoli-verdict-wasm
 
