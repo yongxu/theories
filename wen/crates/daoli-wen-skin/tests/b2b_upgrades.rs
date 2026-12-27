@@ -1460,6 +1460,36 @@ fn match_convoy_rejects_invalid_and_preserves_prop_gate() {
         matches!(e_prop.code, "E-GEN-KERNEL" | "E-GEN-MATCH"),
         "Prop large elim via convoy must be refused, got {e_prop}"
     );
+
+    // 8. Convoy variable coinciding with an indexed scrutinee's index variable (`idx_tm`)
+    //    must be rejected cleanly with `E-GEN-MATCH` on both direct and pattern-matrix paths.
+    let e_idx_direct = compile_document(
+        r#"
+篇 CV-N8A。
+引 通用记法。
+立型 标箱|IdxBox 归 标箱归|IdxBox.rec : 数 → Type 0
+  | 构 标装|IdxBox.mk (n : 数) : 标箱 n。
+定义 bad (n : 数) (d : 标箱 n) : 数 :=
+  析 d 携 n 归 (λ (k : 数) (_ : 标箱 k) => 数) { | 标装 (k) => k }。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_idx_direct.code, "E-GEN-MATCH", "got {e_idx_direct}");
+    assert!(e_idx_direct.msg.contains("索引变量"), "got {e_idx_direct}");
+
+    let e_idx_pat = compile_document(
+        r#"
+篇 CV-N8B。
+引 通用记法。
+立型 标箱|IdxBox 归 标箱归|IdxBox.rec : 数 → Type 0
+  | 构 标装|IdxBox.mk (n : 数) : 标箱 n。
+定义 bad (n : 数) (d : 标箱 n) : 数 :=
+  析 d 携 n { | 标装 (k) => k }。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_idx_pat.code, "E-GEN-MATCH", "got {e_idx_pat}");
+    assert!(e_idx_pat.msg.contains("索引变量"), "got {e_idx_pat}");
 }
 
 #[test]
@@ -1647,4 +1677,92 @@ fn match_convoy_nested_pattern_and_omitted_expected() {
     let b = compile_document(src).expect("nested pattern, inferred motive, and shadowed nested convoy must compile");
     assert_eq!(b.chapters[0].wall_bits, 0);
     assert!(b.chapters[0].dual_edition_verified);
+}
+
+#[test]
+fn nested_multi_scrutinee_inside_convoy_match() {
+    let base = r#"
+篇 CV-NEST-MULTI 「携内多析」 「ConvoyNestedMulti」。
+引 通用记法。
+
+立型 仓态|Mode 归 仓态归|Mode.rec : Type 0
+  | 构 启仓|Mode.open : 仓态
+  | 构 封仓|Mode.frozen : 仓态。
+
+立型 托管态|Escrow 归 托管态归|Escrow.rec : Type 0
+  | 构 态立|Escrow.mk (m : 仓态) (a : 数) (l : 数) (q : 数) (s : 数) : 托管态。
+
+立型 仓令|Cmd 归 仓令归|Cmd.rec : Type 0
+  | 构 封冻|Cmd.freeze : 仓令
+  | 构 解冻|Cmd.unfreeze : 仓令
+  | 构 提额|Cmd.bump (extra : 数) : 仓令
+  | 构 留空|Cmd.noop : 仓令
+  | 构 停甲|Cmd.stop_a : 仓令
+  | 构 停乙|Cmd.stop_b : 仓令。
+
+定义 总账面|total (st : 托管态) : 数 :=
+  析 st { | 态立 (_m, a, l, _q, s) => a + l + s }。
+
+定义 步态|step (st : 托管态) (cmd : 仓令) : 托管态 :=
+  析 st, cmd {
+    | 态立 (启仓, a, l, q, s), 封冻 => 态立 封仓 a l q s
+    | 态立 (封仓, a, l, q, s), 解冻 => 态立 启仓 a l q s
+    | 态立 (启仓, a, l, q, s), 提额 (_extra) => 态立 启仓 a l q s
+    | _, _ => st
+  }。
+"#;
+
+    // Case A: outer `析 st 携 h`, inner multi-scrutinee `析 m, cmd 携 h`
+    let case_a = format!(
+        r#"{base}
+律曰 守恒甲|cons_a (st : 托管态) (cmd : 仓令) (cap : 数) :
+  总账面 st = cap → 总账面 (步态 st cmd) = cap
+  证 := λ h => 析 st 携 h {{
+    | 态立 (m, a, l, q, s) => 析 m, cmd 携 h {{
+        | 启仓, 封冻 => h
+        | 封仓, 解冻 => h
+        | 启仓, 提额 (_extra) => h
+        | _ => h
+      }}
+  }}。
+"#
+    );
+
+    // Case D: outer `析 st 携 h`, inner multi-scrutinee `析 m, cmd` (no inner `携`)
+    let case_d = format!(
+        r#"{base}
+律曰 守恒丁|cons_d (st : 托管态) (cmd : 仓令) (cap : 数) :
+  总账面 st = cap → 总账面 (步态 st cmd) = cap
+  证 := λ h => 析 st 携 h {{
+    | 态立 (m, a, l, q, s) => 析 m, cmd {{
+        | 启仓, 封冻 => h
+        | 封仓, 解冻 => h
+        | 启仓, 提额 (_extra) => h
+        | _ => h
+      }}
+  }}。
+"#
+    );
+
+    // Case E: outer `析 st 携 h 归 ...`, inner multi-scrutinee `析 m, cmd` (no inner `携`)
+    let case_e = format!(
+        r#"{base}
+律曰 守恒戊|cons_e (st : 托管态) (cmd : 仓令) (cap : 数) :
+  总账面 st = cap → 总账面 (步态 st cmd) = cap
+  证 := λ h => 析 st 携 h 归 (λ (s0 : 托管态) => 总账面 (步态 s0 cmd) = cap) {{
+    | 态立 (m, a, l, q, s) => 析 m, cmd {{
+        | 启仓, 封冻 => h
+        | 封仓, 解冻 => h
+        | 启仓, 提额 (_extra) => h
+        | _ => h
+      }}
+  }}。
+"#
+    );
+
+    for (label, src) in [("A", &case_a), ("D", &case_d), ("E", &case_e)] {
+        let b = compile_document(src).unwrap_or_else(|e| panic!("case {label} failed: {e}"));
+        assert_eq!(b.chapters[0].wall_bits, 0, "case {label} wall_bits");
+        assert!(b.chapters[0].dual_edition_verified, "case {label} dual_edition_verified");
+    }
 }

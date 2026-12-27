@@ -475,10 +475,20 @@ impl<'v> Lowerer<'v> {
         }
 
         let s_u = self.lower_term_bidir(mctx, univs, self_ind, sc, scrutinee, None, pos)?;
-        let s_tm = mctx
+        let s_tm_raw = mctx
             .zonk_tm_at(&s_u, sc.ctx.len())
             .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-        let convoy_pairs = validate_convoy(sc, convoy, core::slice::from_ref(&s_tm), pos)?;
+        let s_tm = {
+            let zctx = zonked_ctx(mctx, sc);
+            follow_var_alias(&zctx, &s_tm_raw)
+        };
+        let convoy_pairs = if convoy.is_empty() {
+            Vec::new()
+        } else {
+            let mut zctx = zonked_ctx(mctx, sc);
+            let idx_tms = self.collect_scrutinee_indices(&mut zctx, core::slice::from_ref(&s_tm));
+            validate_convoy(sc, convoy, core::slice::from_ref(&s_tm), &idx_tms, pos)?
+        };
 
         let concrete_exp = expected.and_then(|eu| {
             let z = mctx.zonk_utm_at(eu, sc.ctx.len()).ok()?;
@@ -829,7 +839,18 @@ impl<'v> Lowerer<'v> {
         expected: Option<&UTm>,
         pos: usize,
     ) -> R<T> {
-        let convoy_pairs = validate_convoy(sc, convoy, s_tms, pos)?;
+        let s_tms: Vec<T> = {
+            let zctx = zonked_ctx(mctx, sc);
+            s_tms.iter().map(|s| follow_var_alias(&zctx, s)).collect()
+        };
+        let s_tms = s_tms.as_slice();
+        let convoy_pairs = if convoy.is_empty() {
+            Vec::new()
+        } else {
+            let mut zctx = zonked_ctx(mctx, sc);
+            let idx_tms = self.collect_scrutinee_indices(&mut zctx, s_tms);
+            validate_convoy(sc, convoy, s_tms, &idx_tms, pos)?
+        };
         if arms.is_empty() {
             return Err(GeneralError::new("E-GEN-MATCH", pos, "「析」至少需要一个分支"));
         }
@@ -1271,6 +1292,15 @@ impl<'v> Lowerer<'v> {
         let (p, nc) = (info.params, info.ctors.len());
         let params_tm = sargs[..p].to_vec();
         let idx_tm = sargs[p..].to_vec();
+        if let Some((name, _)) = convoy.iter().find(|(_, ci)| {
+            idx_tm.iter().any(|t| matches!(&**t, Tm::Var(ii) if ii == ci))
+        }) {
+            return Err(GeneralError::new(
+                "E-GEN-MATCH",
+                pos,
+                format!("「携」中变量「{name}」不能与被析对象的索引变量相同"),
+            ));
+        }
 
         // Check exhaustiveness upfront so missing-ctor diagnostics name the constructor directly.
         let mut spec_rows: Vec<SpecBucket> = vec![Vec::new(); nc];
@@ -2324,15 +2354,68 @@ impl<'v> Lowerer<'v> {
         Ok(UTm::from_tm(&acc_tm.unwrap()))
     }
 
+    /// Collect index arguments (`sargs[params..]`) from scrutinees whose WHNF
+    /// type is a known inductive constant. Non-inductive scrutinees are skipped
+    /// here so downstream matching reports the normal non-inductive diagnostic.
+    fn collect_scrutinee_indices(&mut self, zctx: &mut Vec<Entry>, s_tms: &[T]) -> Vec<T> {
+        let mut idx_tms = Vec::new();
+        for s_tm in s_tms {
+            let Ok(sty) = self.sem.infer(zctx, s_tm, 0) else {
+                continue;
+            };
+            let Ok(sw) = self.sem.whnf(zctx, &sty) else {
+                continue;
+            };
+            let (sh, sargs) = spine(&sw);
+            let Tm::Const(sg, _) = &*sh else {
+                continue;
+            };
+            let Ok(sinfo) = self.sem.ind(*sg) else {
+                continue;
+            };
+            if sargs.len() > sinfo.params {
+                idx_tms.extend(sargs[sinfo.params..].iter().cloned());
+            }
+        }
+        idx_tms
+    }
 }
 
-/// Validate convoy variable names against local scope and scrutinees, returning
-/// `[(name, db_idx)]` sorted in telescope order (descending de Bruijn index =
-/// earliest bound first, latest bound last).
+/// Chase `let`-variable aliases (`Tm::Var(i)` whose context entry is
+/// `val: Some(Tm::Var(target))`) so pattern-match motive abstraction and convoy
+/// lifting operate on the canonical binder variable instead of an erased alias
+/// introduced by an enclosing pattern-matrix leaf.
+fn follow_var_alias(ctx: &[Entry], t: &T) -> T {
+    let mut cur = t.clone();
+    for _ in 0..ctx.len() {
+        let Tm::Var(i) = &*cur else {
+            break;
+        };
+        let Some(at) = ctx.len().checked_sub(*i as usize + 1) else {
+            break;
+        };
+        let Some(val) = &ctx[at].val else {
+            break;
+        };
+        let Tm::Var(target) = &**val else {
+            break;
+        };
+        let Some(next) = target.checked_add(*i).and_then(|v| v.checked_add(1)) else {
+            break;
+        };
+        cur = mk(Tm::Var(next));
+    }
+    cur
+}
+
+/// Validate convoy variable names against local scope, scrutinees, and indexed
+/// scrutinee index arguments, returning `[(name, db_idx)]` sorted in telescope
+/// order (descending de Bruijn index = earliest bound first, latest bound last).
 fn validate_convoy(
     sc: &LowerScope,
     convoy: &[String],
     s_tms: &[T],
+    idx_tms: &[T],
     pos: usize,
 ) -> R<Vec<(String, u32)>> {
     if convoy.is_empty() {
@@ -2367,6 +2450,13 @@ fn validate_convoy(
                 "E-GEN-MATCH",
                 pos,
                 format!("「携」中变量「{name}」不能与被析对象相同"),
+            ));
+        }
+        if idx_tms.iter().any(|t| matches!(&**t, Tm::Var(ii) if *ii == idx)) {
+            return Err(GeneralError::new(
+                "E-GEN-MATCH",
+                pos,
+                format!("「携」中变量「{name}」不能与被析对象的索引变量相同"),
             ));
         }
         pairs.push((name.clone(), idx));
