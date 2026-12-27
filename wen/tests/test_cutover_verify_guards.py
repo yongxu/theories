@@ -656,6 +656,74 @@ class TestCutoverVerifyGuards(unittest.TestCase):
             self.assertIn(".lean count 9 != formal/INDEX.md 10", joined)
             self.assertIn("overall_verdict='PARTIAL'", joined)
 
+    def test_doc_contract_anti_drift_strips_auto_markers(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "formal").mkdir(parents=True)
+            (root / "docs" / "design").mkdir(parents=True)
+            (root / "empirical" / "trial-a").mkdir(parents=True)
+            (root / "formal" / "layers.toml").write_text(
+                "[[declaration_contracts]]\nname = 'a'\n[[declaration_contracts]]\nname = 'b'\n",
+                encoding="utf-8",
+            )
+            (root / "formal" / "INDEX.md").write_text(
+                "- Total `.lean` files under `formal/Dao/`: `10`\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "LOOP-NOTES.md").write_text(
+                "Axioms.lean (<!-- auto:contracts_count -->2<!-- /auto:contracts_count --> contracts); "
+                "<!-- auto:contracts_count -->2<!-- /auto:contracts_count --> `[[declaration_contracts]]`.\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "TCB-ASSUMPTIONS.zh.md").write_text(
+                "formal/Dao/ 共 **<!-- auto:lean_total -->10<!-- /auto:lean_total -->** 个 `.lean` 模块"
+                "（含 **<!-- auto:contracts_count -->2<!-- /auto:contracts_count -->** 条 `[[declaration_contracts]]`）。\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "design" / "TCB-THREAT-MODEL.zh.md").write_text(
+                "formal/Dao/T.lean（<!-- auto:contracts_count -->2<!-- /auto:contracts_count --> 条声明契约），"
+                "formal/Dao/ 共 <!-- auto:lean_total -->10<!-- /auto:lean_total --> 个 `.lean`。\n",
+                encoding="utf-8",
+            )
+            (root / "empirical" / "trial-a" / "status.json").write_text(
+                json.dumps({"overall_verdict": "PASS"}),
+                encoding="utf-8",
+            )
+            (root / "empirical" / "TESTS.md").write_text(
+                "## Passed\n| [**A**](trial-a/RESULTS.md) | ok |\n",
+                encoding="utf-8",
+            )
+            (root / "empirical" / "TESTS.zh.md").write_text(
+                "## 通过\n| [**A**](trial-a/RESULTS.md) | ok |\n",
+                encoding="utf-8",
+            )
+            ok_res = CV.check_doc_contract_anti_drift(root)
+            self.assertTrue(ok_res["ok"], ok_res)
+
+            # Drifted values inside auto markers must still fail exact agreement.
+            (root / "docs" / "LOOP-NOTES.md").write_text(
+                "Axioms.lean (<!-- auto:contracts_count -->92<!-- /auto:contracts_count --> contracts)\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "TCB-ASSUMPTIONS.zh.md").write_text(
+                "formal/Dao/ 共 **<!-- auto:lean_total -->9<!-- /auto:lean_total -->** 个 `.lean` 模块"
+                "（含 **<!-- auto:contracts_count -->92<!-- /auto:contracts_count -->** 条 `[[declaration_contracts]]`）。\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "design" / "TCB-THREAT-MODEL.zh.md").write_text(
+                "formal/Dao/T.lean（<!-- auto:contracts_count -->92<!-- /auto:contracts_count --> 条声明契约），"
+                "formal/Dao/ 共 <!-- auto:lean_total -->9<!-- /auto:lean_total --> 个 `.lean`。\n",
+                encoding="utf-8",
+            )
+            bad_res = CV.check_doc_contract_anti_drift(root)
+            self.assertFalse(bad_res["ok"])
+            joined = "\n".join(bad_res["errors"])
+            self.assertIn("docs/LOOP-NOTES.md contains stale '92 contracts'", joined)
+            self.assertIn("docs/TCB-ASSUMPTIONS.zh.md contract count 92 != formal/layers.toml 2", joined)
+            self.assertIn("docs/TCB-ASSUMPTIONS.zh.md .lean count 9 != formal/INDEX.md 10", joined)
+            self.assertIn("docs/design/TCB-THREAT-MODEL.zh.md contract count 92 != formal/layers.toml 2", joined)
+            self.assertIn("docs/design/TCB-THREAT-MODEL.zh.md .lean count 9 != formal/INDEX.md 10", joined)
+
     def test_doc_contract_anti_drift_guards_tests_zh_passed_section(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

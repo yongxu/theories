@@ -3797,11 +3797,14 @@ def check_doc_contract_anti_drift(root: Path) -> dict[str, Any]:
             errors.append("formal/INDEX.md: missing total .lean count line")
 
     # (a) docs/LOOP-NOTES.md
+    auto_marker_re = re.compile(r"<!-- /?auto:[a-z0-9_]+ -->")
     loop_notes_path = root / "docs" / "LOOP-NOTES.md"
     if not loop_notes_path.is_file():
         errors.append("missing docs/LOOP-NOTES.md")
     else:
-        ln_txt = loop_notes_path.read_text(encoding="utf-8", errors="replace")
+        ln_txt = auto_marker_re.sub(
+            "", loop_notes_path.read_text(encoding="utf-8", errors="replace")
+        )
         if re.search(r"\b92\s+contracts\b", ln_txt, re.I):
             errors.append("docs/LOOP-NOTES.md contains stale '92 contracts'")
         if expected_contracts is not None:
@@ -3825,7 +3828,7 @@ def check_doc_contract_anti_drift(root: Path) -> dict[str, Any]:
         if not doc_path.is_file():
             errors.append(f"missing {doc_rel}")
             continue
-        dtxt = doc_path.read_text(encoding="utf-8", errors="replace")
+        dtxt = auto_marker_re.sub("", doc_path.read_text(encoding="utf-8", errors="replace"))
         if re.search(r"`?92`?\s*(?:contracts|条\s*声明契约)", dtxt, re.I):
             errors.append(f"{doc_rel} contains stale 92 contracts count")
         if expected_contracts is not None:
