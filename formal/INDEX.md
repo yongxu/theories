@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `387`
-- Axiom tiers: `240` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `118` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `94` `spine`, `272` `extension`, `12` `quarantined`, `9` `tooling`
+- Total `.lean` files under `formal/Dao/`: `389`
+- Axiom tiers: `242` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `118` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `94` `spine`, `274` `extension`, `12` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `267` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `18`
@@ -468,6 +468,7 @@ that the header does not name one yet.
 |---|---|---|---|---|---|---|
 | [`Dao.Alignment.Runtime.AuditGuard`](Dao/Alignment/Runtime/AuditGuard.lean) | Verified runtime guard refinement and binary certificate bridge | `checkDynamicTraceCutSound` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.BitArithmetic`](Dao/Alignment/Runtime/BitArithmetic.lean) | Shared pure bitwise and modular arithmetic on natural numbers | `bitAnd64NeZeroIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Runtime.CoupledAuditCut`](Dao/Alignment/Runtime/CoupledAuditCut.lean) | Coupled Runtime Audit & Dynamic Non-Root `policySpawn` Cut Gate | `coupledTraceVerdictKeepsOut`, `statefulCoupledKernel` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Runtime.DcertWasmParser`](Dao/Alignment/Runtime/DcertWasmParser.lean) | Verified WebAssembly binary parser for canonical DCERT v1 certificates | `dcertParserWasm_refines_parseDcertSpec` | 0-ax strict `#[]` | 4× `spine_api` | spine | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.ExtractorRefinement`](Dao/Alignment/Runtime/ExtractorRefinement.lean) | Extractor refinement and what extraction can miss | `conservativeRequestRefinement` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Runtime.GatedRuntime`](Dao/Alignment/Runtime/GatedRuntime.lean) | 后继审计放行的过程 | `fullBranchGatedKernel` | 0-ax strict `#[]` | — | extension | `nanoda-v1`, `nanoda-v3` |
@@ -523,6 +524,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.ExitObligationAndEscape`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | Exit Obligations, Recursive-Source Indistinguishability, and Custody Deterrence | `jointlyFundableDeterrenceExact` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | Conditional generational followability under regime shifts | `followableHarmonyPreservesHandoffViability` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GenesisSeamBridge`](Dao/Alignment/Theory/GenesisSeamBridge.lean) | Joint witnesses for post-scaling detection and two-payment solvency | `coupledDropViableIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.GuardOverturnLoop`](Dao/Alignment/Theory/GuardOverturnLoop.lean) | Non-Sovereign Guard Overturn-Feedback Loop (G1–G6) | `overturnUpdatesGuardPreservingFloorAndCut`, `unanchoredOverturnLaundersFloor`, `lockReleaseCycleExhaustsReviewBudget`, `logOnlyOverturnRepeatsFalseBlocks`, `dumbBaselinesVsOverturnGuard`, `overturnThresholdPrefixWallAndParamIndep` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.GuardedScalar`](Dao/Alignment/Theory/GuardedScalar.lean) | Four-guard scalarization interface and independence countermodels | `guardedScalarGuidesSafePolicy` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.HandoffMetaBridge`](Dao/Alignment/Theory/HandoffMetaBridge.lean) | Causal Latency, Coupled Handoff Gluing, and Second-Order Meta-Revision Bridge | `causalLatencyRefutesMetaReview`, `causalLineLatencyWitness`, `handoffQueryToMetaReview`, `handoffQueryFixedPointToMetaRevisable`, `joinTreeGluesMetaReview`, `joinTreeBudgetedMetaReview`, `kConsistentMetaRevisionObstruction`, `tseitinMetaRevisionObstruction`, `internalMenuBlindnessRequiresOpenExternalPort`, `openPortRestoresMetaRevisableWitness` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.HandoffReading`](Dao/Alignment/Theory/HandoffReading.lean) | Handoff Reports and Successor Reading Across Generational Replacement | `HandoffReports.recoversIff`, `SuccessorReading.enoughEverywhereIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |

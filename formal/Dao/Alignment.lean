@@ -72,6 +72,7 @@ import Dao.Alignment.Theory.HandoffMetaBridge
 import Dao.Alignment.Theory.OpenBearerExpansion
 import Dao.Alignment.Theory.ScarcityTragedyProcedures
 import Dao.Alignment.Theory.AntiMaximizerCorridor
+import Dao.Alignment.Theory.GuardOverturnLoop
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
@@ -108,6 +109,7 @@ import Dao.Alignment.Runtime.XingTmGateWasm
 import Dao.Alignment.Runtime.XingTypeWasm
 import Dao.Alignment.Runtime.XingWasmModule
 import Dao.Alignment.Runtime.ReflectiveCertChecker
+import Dao.Alignment.Runtime.CoupledAuditCut
 
 -- Alignment Empirical Evidence Bridges (`0`-axiom `Init`-only, Tier 2 Extension)
 import Dao.Alignment.Evidence.TR2SplitBridge
