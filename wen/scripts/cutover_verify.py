@@ -1943,8 +1943,24 @@ def _check_loop_erratum_propagation(root: Path, loop_text: str) -> list[str]:
 
 
 VALID_RED_CARD_STATUSES: frozenset[str] = frozenset({"standing", "narrowed", "resolved"})
-EXPECTED_RED_CARD_IDS: frozenset[str] = frozenset(f"DE-{i:02d}" for i in range(1, 34))
+EXPECTED_RED_CARD_IDS: frozenset[str] = frozenset(f"DE-{i:02d}" for i in range(1, 48))
 RED_CARD_ID_PATTERN: re.Pattern[str] = re.compile(r"^DE-\d{2,}$")
+RED_LINE_ID_PATTERN: re.Pattern[str] = re.compile(r"^RL-\d{2,}$")
+IMMUTABLE_COMMIT_HEX_RE: re.Pattern[str] = re.compile(r"^[0-9a-f]{7,40}$")
+FROZEN_LEDGER_PREFIX_LINES: int = 184
+FROZEN_LEDGER_PREFIX_SHA256: str = "c0c48f4ea7aa9f2876ec1d0eead6cf49e1f86c5ed2bb9adda3dec0f1c0aa64ec"
+RUNTIME_DE30_SCAN_TARGETS: tuple[str, ...] = (
+    "mirror/guards",
+    "mirror/mcp_server.py",
+    "mirror/tools",
+    "wen/scripts",
+)
+RUNTIME_DE30_SKIP_PATHS: frozenset[str] = frozenset({"wen/scripts/cutover_verify.py"})
+RUNTIME_DE30_ALLOWLIST: frozenset[tuple[str, str]] = frozenset()
+RUNTIME_DE30_SUFFIXES: frozenset[str] = frozenset(
+    {".py", ".md", ".sh", ".mjs", ".js", ".toml", ".json", ".yml", ".yaml"}
+)
+BARE_DE30_TOKEN_RE: re.Pattern[str] = re.compile(r"\bDE-30\b")
 
 
 def validate_keys_toml(
@@ -2075,6 +2091,295 @@ def validate_red_card_statuses(items: list[Any], source_label: str) -> list[str]
                 f"{source_label} red card IDs must be contiguous monotonic DE-01..DE-{len(seen_red_cards):02d} "
                 f"(got {len(ordered_nums)} entries, first={ordered_nums[0]}, last={ordered_nums[-1]})"
             )
+    return errs
+
+
+def check_dead_ends_prefix_freeze(md_path: Path) -> list[str]:
+    """Check 1: Ensure lines 1..184 of dead-ends-and-retractions.zh.md stay byte-identical."""
+    if not md_path.is_file() or md_path.is_symlink():
+        return ["missing or symlinked history/archaeology/ledgers/dead-ends-and-retractions.zh.md"]
+    try:
+        raw_lines = md_path.read_bytes().splitlines(keepends=True)
+    except OSError as exc:
+        return [f"unreadable dead-ends-and-retractions.zh.md: {exc}"]
+    if len(raw_lines) < FROZEN_LEDGER_PREFIX_LINES:
+        return [
+            f"dead-ends-and-retractions.zh.md has only {len(raw_lines)} lines "
+            f"(frozen prefix requires >= {FROZEN_LEDGER_PREFIX_LINES})"
+        ]
+    digest = hashlib.sha256(b"".join(raw_lines[:FROZEN_LEDGER_PREFIX_LINES])).hexdigest()
+    if digest != FROZEN_LEDGER_PREFIX_SHA256:
+        return [
+            f"dead-ends-and-retractions.zh.md frozen prefix (lines 1..{FROZEN_LEDGER_PREFIX_LINES}) "
+            f"SHA-256 mismatch: got {digest}, expected {FROZEN_LEDGER_PREFIX_SHA256}"
+        ]
+    return []
+
+
+def check_dead_ends_immutable_commits(
+    root: Path,
+    dedata: dict[str, Any],
+    *,
+    verify_git: bool = True,
+) -> list[str]:
+    """Check 2: Reject non-hex or unresolvable status_as_of / log[].commit anchors."""
+    errs: list[str] = []
+    shas_to_check: list[tuple[str, str]] = []
+
+    top_as_of = dedata.get("status_as_of")
+    if not isinstance(top_as_of, str) or not IMMUTABLE_COMMIT_HEX_RE.fullmatch(top_as_of.strip()):
+        errs.append(f"dead_ends.json top-level status_as_of must be commit hex, got {top_as_of!r}")
+    else:
+        shas_to_check.append(("top-level status_as_of", top_as_of.strip()))
+
+    for it in dedata.get("items", []):
+        if not isinstance(it, dict):
+            continue
+        it_id = str(it.get("id") or "?")
+        as_of = it.get("status_as_of")
+        if not isinstance(as_of, str) or not IMMUTABLE_COMMIT_HEX_RE.fullmatch(as_of.strip()):
+            errs.append(f"dead_ends.json {it_id} status_as_of must be commit hex, got {as_of!r}")
+        else:
+            shas_to_check.append((f"{it_id}.status_as_of", as_of.strip()))
+        raw_log = it.get("log")
+        if isinstance(raw_log, list):
+            for l_idx, entry in enumerate(raw_log):
+                if not isinstance(entry, dict):
+                    continue
+                l_commit = entry.get("commit")
+                if not isinstance(l_commit, str) or not IMMUTABLE_COMMIT_HEX_RE.fullmatch(l_commit.strip()):
+                    errs.append(
+                        f"dead_ends.json {it_id}.log[{l_idx}].commit must be commit hex, got {l_commit!r}"
+                    )
+                else:
+                    shas_to_check.append((f"{it_id}.log[{l_idx}].commit", l_commit.strip()))
+
+    if verify_git and shas_to_check:
+        resolved_cache: dict[str, bool] = {}
+        for label, sha in shas_to_check:
+            if sha not in resolved_cache:
+                try:
+                    cp = subprocess.run(
+                        ["git", "-C", str(root), "cat-file", "-e", f"{sha}^{{commit}}"],
+                        capture_output=True,
+                        timeout=10,
+                        check=False,
+                    )
+                    resolved_cache[sha] = cp.returncode == 0
+                except (OSError, subprocess.SubprocessError):
+                    resolved_cache[sha] = False
+            if not resolved_cache[sha]:
+                errs.append(f"dead_ends.json {label} commit hex does not resolve locally: {sha}")
+    return errs
+
+
+def _strip_anchor_line_suffix(rel_path: str) -> str:
+    """Strip trailing ':123' or '#L123' suffixes from a HEAD: repo-relative path."""
+    cleaned = rel_path.strip()
+    if "#" in cleaned:
+        cleaned = cleaned.split("#", 1)[0]
+    cleaned = re.sub(r":\d+(?:[-,]\d+)*$", "", cleaned)
+    return cleaned.rstrip("/")
+
+
+def check_rl_de_bidirectional_and_evidence(root: Path, dedata: dict[str, Any]) -> list[str]:
+    """Check 3: Bidirectional RL-xx <-> DE-xx parity plus HEAD: evidence path resolution."""
+    errs: list[str] = []
+    rl_path = root / "docs" / "RED-LINES.zh.md"
+    if not rl_path.is_file() or rl_path.is_symlink():
+        return ["missing or symlinked docs/RED-LINES.zh.md"]
+    try:
+        rl_text = rl_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        return [f"unreadable docs/RED-LINES.zh.md: {exc}"]
+
+    rl_to_des: dict[str, set[str]] = {}
+    for match in re.finditer(
+        r"^###\s+`(RL-\d{2,})`.*?\n-\s+\*\*basis:\*\*\s+`\[([^\]]+)\]`",
+        rl_text,
+        re.MULTILINE | re.DOTALL,
+    ):
+        rl_id = match.group(1)
+        basis_tokens = [tok.strip() for tok in match.group(2).split(",") if tok.strip()]
+        rl_to_des[rl_id] = set(basis_tokens)
+
+    if not rl_to_des:
+        errs.append("docs/RED-LINES.zh.md parsed zero RL-xx rule cards with basis lists")
+        return errs
+
+    de_items = [it for it in dedata.get("items", []) if isinstance(it, dict)]
+    known_de_ids = {
+        str(it.get("id") or "").strip()
+        for it in de_items
+        if RED_CARD_ID_PATTERN.fullmatch(str(it.get("id") or "").strip())
+    }
+    known_rl_ids = set(rl_to_des.keys())
+
+    de_to_rls: dict[str, set[str]] = {}
+    for it in de_items:
+        de_id = str(it.get("id") or "").strip()
+        if not RED_CARD_ID_PATTERN.fullmatch(de_id):
+            continue
+        raw_rules = it.get("rules")
+        rules_set: set[str] = set()
+        if raw_rules is not None:
+            if not isinstance(raw_rules, list):
+                errs.append(f"dead_ends.json {de_id}.rules must be a list")
+            else:
+                for rv in raw_rules:
+                    if not isinstance(rv, str) or not RED_LINE_ID_PATTERN.fullmatch(rv.strip()):
+                        errs.append(f"dead_ends.json {de_id}.rules invalid entry {rv!r}")
+                    else:
+                        rules_set.add(rv.strip())
+        de_to_rls[de_id] = rules_set
+
+        for rl_ref in sorted(rules_set - known_rl_ids):
+            errs.append(f"dead_ends.json {de_id}.rules references unknown rule {rl_ref}")
+
+        if it.get("status") == "standing":
+            has_note = isinstance(it.get("rules_note"), str) and bool(str(it["rules_note"]).strip())
+            if not rules_set and not has_note:
+                errs.append(f"dead_ends.json standing card {de_id} must have non-empty rules[] or rules_note")
+
+        # Verify HEAD: paths in log[].ref and DE-45+ evidence[] exist on disk
+        raw_log = it.get("log")
+        if isinstance(raw_log, list):
+            for l_idx, entry in enumerate(raw_log):
+                if not isinstance(entry, dict):
+                    continue
+                l_ref = entry.get("ref")
+                if isinstance(l_ref, str) and l_ref.strip():
+                    ref_val = l_ref.strip()
+                    if ref_val.startswith("HEAD:"):
+                        ref_val = ref_val[5:]
+                    rel_clean = _strip_anchor_line_suffix(ref_val)
+                    if rel_clean and not rel_clean.startswith(("http://", "https://", "commit ", "tag ")):
+                        if not (root / rel_clean).exists():
+                            errs.append(
+                                f"dead_ends.json {de_id}.log[{l_idx}].ref missing on disk: {rel_clean}"
+                            )
+
+        num = int(de_id.split("-", 1)[1])
+        if num >= 45:
+            ev_list = it.get("evidence")
+            if isinstance(ev_list, list):
+                for e_idx, ev in enumerate(ev_list):
+                    if isinstance(ev, str) and ev.strip().startswith("HEAD:"):
+                        rel_ev = _strip_anchor_line_suffix(ev.strip()[5:])
+                        if rel_ev and not (root / rel_ev).exists():
+                            errs.append(
+                                f"dead_ends.json {de_id}.evidence[{e_idx}] missing on disk: {rel_ev}"
+                            )
+
+    for rl_id, des in sorted(rl_to_des.items()):
+        for de_ref in sorted(des - known_de_ids):
+            errs.append(f"docs/RED-LINES.zh.md {rl_id}.basis references unknown DE card {de_ref}")
+        rev_des = {de_id for de_id, rls in de_to_rls.items() if rl_id in rls}
+        if des != rev_des:
+            only_in_rl = sorted(des - rev_des)
+            only_in_de = sorted(rev_des - des)
+            errs.append(
+                f"RL<->DE asymmetry for {rl_id}: only_in_RL={only_in_rl}, only_in_DE={only_in_de}"
+            )
+    return errs
+
+
+def check_dead_ends_anti_immunization_and_summary(dedata: dict[str, Any]) -> list[str]:
+    """Check 4: Enforce residual_defect on correction logs and exact summary counts."""
+    errs: list[str] = []
+    items = [it for it in dedata.get("items", []) if isinstance(it, dict)]
+
+    by_grade: dict[str, int] = {}
+    by_action: dict[str, int] = {}
+    by_status: dict[str, int] = {}
+    for it in items:
+        de_id = str(it.get("id") or "?")
+        g = it.get("grade")
+        a = it.get("action")
+        s = it.get("status")
+        if isinstance(g, str) and g:
+            by_grade[g] = by_grade.get(g, 0) + 1
+        if isinstance(a, str) and a:
+            by_action[a] = by_action.get(a, 0) + 1
+        if isinstance(s, str) and s:
+            by_status[s] = by_status.get(s, 0) + 1
+        raw_log = it.get("log")
+        if isinstance(raw_log, list):
+            for l_idx, entry in enumerate(raw_log):
+                if isinstance(entry, dict) and entry.get("kind") == "correction":
+                    rd = entry.get("residual_defect")
+                    if not isinstance(rd, str) or not rd.strip():
+                        errs.append(
+                            f"dead_ends.json {de_id}.log[{l_idx}] kind='correction' "
+                            "missing non-empty residual_defect"
+                        )
+
+    summary = dedata.get("summary")
+    if not isinstance(summary, dict):
+        errs.append("dead_ends.json missing 'summary' dict")
+        return errs
+
+    if summary.get("total_items") != len(items):
+        errs.append(
+            f"dead_ends.json summary.total_items={summary.get('total_items')!r} != len(items)={len(items)}"
+        )
+    if summary.get("by_grade") != by_grade:
+        errs.append(
+            f"dead_ends.json summary.by_grade={summary.get('by_grade')!r} != actual {by_grade!r}"
+        )
+    if summary.get("by_action") != by_action:
+        errs.append(
+            f"dead_ends.json summary.by_action={summary.get('by_action')!r} != actual {by_action!r}"
+        )
+    if summary.get("by_status") != by_status:
+        errs.append(
+            f"dead_ends.json summary.by_status={summary.get('by_status')!r} != actual {by_status!r}"
+        )
+    by_arch = summary.get("by_archetype")
+    if by_arch is not None:
+        if not isinstance(by_arch, dict) or any(
+            not isinstance(v, int) or isinstance(v, bool) or v < 0 for v in by_arch.values()
+        ):
+            errs.append("dead_ends.json summary.by_archetype must map strings to non-negative ints")
+        elif sum(by_arch.values()) != len(items):
+            errs.append(
+                f"dead_ends.json summary.by_archetype sum={sum(by_arch.values())} != len(items)={len(items)}"
+            )
+    return errs
+
+
+def check_runtime_de30_boundary_lint(root: Path) -> list[str]:
+    """Check 5: Reject bare literal DE-30 trust-boundary tags in active runtime scripts/guards."""
+    errs: list[str] = []
+    for rel_target in RUNTIME_DE30_SCAN_TARGETS:
+        target = root / rel_target
+        if not target.exists():
+            continue
+        files: list[Path]
+        if target.is_file():
+            files = [target]
+        else:
+            files = sorted(p for p in target.rglob("*") if p.is_file())
+        for fpath in files:
+            if "__pycache__" in fpath.parts or fpath.name.startswith("test_"):
+                continue
+            if fpath.suffix not in RUNTIME_DE30_SUFFIXES:
+                continue
+            rel_posix = fpath.relative_to(root).as_posix()
+            if rel_posix in RUNTIME_DE30_SKIP_PATHS:
+                continue
+            try:
+                lines = fpath.read_text(encoding="utf-8", errors="ignore").splitlines()
+            except OSError:
+                continue
+            for lineno, line in enumerate(lines, start=1):
+                if BARE_DE30_TOKEN_RE.search(line):
+                    if (rel_posix, line.strip()) in RUNTIME_DE30_ALLOWLIST:
+                        continue
+                    errs.append(
+                        f"{rel_posix}:{lineno}: bare literal 'DE-30' in active runtime target; "
+                        "use B-TCB / B-INPUT / B-ORACLE (docs/TCB-ASSUMPTIONS.zh.md)"
+                    )
     return errs
 
 
@@ -2604,7 +2909,8 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         except (OSError, ValueError) as exc:
             errors.append(f"unreadable history/archaeology/data/atlas.json: {exc}")
 
-    # 6b. Verify dead_ends.json and dead-ends-and-retractions.zh.md share contiguous monotonic DE-01..DE-N (N >= 33)
+    # 6b. Verify dead_ends.json, atlas.json, and dead-ends-and-retractions.zh.md share
+    # contiguous monotonic DE-01..DE-N (N >= 47) plus S5 governance checks 1..5.
     dead_ends_path = hist_dir / "archaeology" / "data" / "dead_ends.json"
     dead_ends_md_path = hist_dir / "archaeology" / "ledgers" / "dead-ends-and-retractions.zh.md"
     if not dead_ends_path.is_file() or dead_ends_path.is_symlink():
@@ -2621,9 +2927,25 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
                     for it in dedata["items"]
                     if isinstance(it, dict) and RED_CARD_ID_PATTERN.fullmatch(str(it.get("id") or "").strip())
                 ]
-                if not dead_ends_md_path.is_file() or dead_ends_md_path.is_symlink():
-                    errors.append("missing or symlinked history/archaeology/ledgers/dead-ends-and-retractions.zh.md")
-                else:
+                if atlas_path.is_file() and not atlas_path.is_symlink():
+                    try:
+                        _adata = json.loads(atlas_path.read_text(encoding="utf-8"))
+                        if isinstance(_adata, dict) and isinstance(_adata.get("items"), list):
+                            atlas_de_ids = [
+                                str(it.get("id") or "").strip()
+                                for it in _adata["items"]
+                                if isinstance(it, dict)
+                                and RED_CARD_ID_PATTERN.fullmatch(str(it.get("id") or "").strip())
+                            ]
+                            if atlas_de_ids != json_ids:
+                                errors.append(
+                                    f"atlas.json DE IDs ({len(atlas_de_ids)}) drift from "
+                                    f"dead_ends.json ({len(json_ids)})"
+                                )
+                    except (OSError, ValueError):
+                        pass
+                errors.extend(check_dead_ends_prefix_freeze(dead_ends_md_path))
+                if dead_ends_md_path.is_file() and not dead_ends_md_path.is_symlink():
                     md_ids = re.findall(
                         r"^\|\s*\*\*(DE-\d{2,})\*\*\s*\|",
                         dead_ends_md_path.read_text(encoding="utf-8"),
@@ -2634,8 +2956,13 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
                             f"dead-ends-and-retractions.zh.md IDs ({len(md_ids)}) drift from "
                             f"dead_ends.json ({len(json_ids)})"
                         )
+                errors.extend(check_dead_ends_immutable_commits(root, dedata, verify_git=True))
+                errors.extend(check_rl_de_bidirectional_and_evidence(root, dedata))
+                errors.extend(check_dead_ends_anti_immunization_and_summary(dedata))
         except (OSError, ValueError) as exc:
             errors.append(f"unreadable history/archaeology/data/dead_ends.json: {exc}")
+
+    errors.extend(check_runtime_de30_boundary_lint(root))
 
     # 7. Verify history/SALVAGE-INDEX.json exists, parses cleanly, has required fields, unique refs, and zero host paths
     salvage_path = hist_dir / "SALVAGE-INDEX.json"

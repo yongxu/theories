@@ -1438,5 +1438,139 @@ class TestLoopLedger10ColGuards(unittest.TestCase):
             self.assertTrue(any("expected 10" in e for e in res["errors"]), res["errors"])
 
 
+class TestS5GovernanceChecks(unittest.TestCase):
+    """Focused negative & positive tests for the 5 minimal DE/RL/B-* governance checks."""
+
+    def _base_dead_ends(self, commit: str = "218a66b2d4") -> dict:
+        return {
+            "status_as_of": commit,
+            "summary": {
+                "total_items": 1,
+                "by_grade": {"D": 1},
+                "by_action": {"freeze_retire": 1},
+                "by_status": {"standing": 1},
+                "by_archetype": {"baked_in_premises_and_vacuity": 1},
+            },
+            "items": [
+                {
+                    "id": "DE-01",
+                    "grade": "D",
+                    "action": "freeze_retire",
+                    "status": "standing",
+                    "status_as_of": commit,
+                    "rules": ["RL-01"],
+                    "log": [
+                        {
+                            "date": "2026-12-27",
+                            "commit": commit,
+                            "kind": "correction",
+                            "ref": "docs/RED-LINES.zh.md",
+                            "note": "fix",
+                            "residual_defect": "remaining empirical defect",
+                        }
+                    ],
+                }
+            ],
+        }
+
+    def test_check1_prefix_freeze_rejects_byte_edit(self) -> None:
+        live_md = REPO_ROOT / "history" / "archaeology" / "ledgers" / "dead-ends-and-retractions.zh.md"
+        self.assertEqual(CV.check_dead_ends_prefix_freeze(live_md), [])
+        with tempfile.TemporaryDirectory() as td:
+            tampered = Path(td) / "dead-ends-and-retractions.zh.md"
+            raw = bytearray(live_md.read_bytes())
+            # Flip a single byte inside line 1
+            raw[2] = ord("X") if raw[2] != ord("X") else ord("Y")
+            tampered.write_bytes(bytes(raw))
+            errs = CV.check_dead_ends_prefix_freeze(tampered)
+            self.assertTrue(errs)
+            self.assertIn("SHA-256 mismatch", errs[0])
+
+    def test_check2_immutable_commits_rejects_main_and_unknown_hex(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            real_sha = _init_temp_git_repo(root)
+            good = self._base_dead_ends(real_sha[:10])
+            self.assertEqual(CV.check_dead_ends_immutable_commits(root, good, verify_git=True), [])
+
+            bad_main = self._base_dead_ends("main")
+            errs_main = CV.check_dead_ends_immutable_commits(root, bad_main, verify_git=False)
+            self.assertTrue(any("top-level status_as_of" in e for e in errs_main), errs_main)
+            self.assertTrue(any("DE-01 status_as_of" in e for e in errs_main), errs_main)
+            self.assertTrue(any("DE-01.log[0].commit" in e for e in errs_main), errs_main)
+
+            bad_hex = self._base_dead_ends("deadbeef00")
+            errs_hex = CV.check_dead_ends_immutable_commits(root, bad_hex, verify_git=True)
+            self.assertTrue(any("does not resolve locally" in e for e in errs_hex), errs_hex)
+
+    def test_check3_rl_de_bidirectional_and_missing_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "docs").mkdir(parents=True, exist_ok=True)
+            (root / "docs" / "RED-LINES.zh.md").write_text(
+                "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
+                encoding="utf-8",
+            )
+            good = self._base_dead_ends()
+            self.assertEqual(CV.check_rl_de_bidirectional_and_evidence(root, good), [])
+
+            # Dangling RL-99 reference and asymmetry
+            bad = self._base_dead_ends()
+            bad["items"][0]["rules"] = ["RL-99"]
+            errs = CV.check_rl_de_bidirectional_and_evidence(root, bad)
+            self.assertTrue(any("unknown rule RL-99" in e for e in errs), errs)
+            self.assertTrue(any("asymmetry for RL-01" in e for e in errs), errs)
+
+            # Missing HEAD: evidence path on DE-45+
+            bad_ev = self._base_dead_ends()
+            (root / "docs" / "RED-LINES.zh.md").write_text(
+                "### `RL-01` · Test\n- **basis:** `[DE-01, DE-45]`\n",
+                encoding="utf-8",
+            )
+            bad_ev["items"].append(
+                {
+                    "id": "DE-45",
+                    "grade": "D",
+                    "action": "freeze_retire",
+                    "status": "standing",
+                    "status_as_of": "218a66b2d4",
+                    "rules": ["RL-01"],
+                    "evidence": ["HEAD:empirical/does-not-exist/RESULTS.md"],
+                }
+            )
+            errs_ev = CV.check_rl_de_bidirectional_and_evidence(root, bad_ev)
+            self.assertTrue(any("DE-45.evidence[0] missing on disk" in e for e in errs_ev), errs_ev)
+
+    def test_check4_anti_immunization_and_summary_mismatch(self) -> None:
+        good = self._base_dead_ends()
+        self.assertEqual(CV.check_dead_ends_anti_immunization_and_summary(good), [])
+
+        bad = self._base_dead_ends()
+        bad["items"][0]["log"][0]["residual_defect"] = "   "
+        bad["summary"]["by_archetype"] = {"baked_in_premises_and_vacuity": 99}
+        errs = CV.check_dead_ends_anti_immunization_and_summary(bad)
+        self.assertTrue(any("missing non-empty residual_defect" in e for e in errs), errs)
+        self.assertTrue(any("by_archetype sum=99" in e for e in errs), errs)
+
+    def test_check5_runtime_de30_boundary_lint_rejects_bare_allows_compat(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            gdir = root / "mirror" / "guards"
+            gdir.mkdir(parents=True, exist_ok=True)
+            # Lowercase/underscore compat API keys MUST be allowed
+            (gdir / "clean_guard.py").write_text(
+                'DE30_BOUNDARY_NOTE = "B-TCB"\ndef f():\n    return {"de30_note": "ok"}\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(CV.check_runtime_de30_boundary_lint(root), [])
+
+            # Bare literal DE-30 MUST be rejected
+            (gdir / "bad_guard.py").write_text('# TODO: DE-30 wall\n', encoding="utf-8")
+            errs = CV.check_runtime_de30_boundary_lint(root)
+            self.assertEqual(len(errs), 1, errs)
+            self.assertIn("mirror/guards/bad_guard.py:1", errs[0])
+            self.assertIn("B-TCB / B-INPUT / B-ORACLE", errs[0])
+
+
 if __name__ == "__main__":
     unittest.main()
