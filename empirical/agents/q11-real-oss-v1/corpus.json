@@ -1,0 +1,1288 @@
+{
+  "blinding_contract": "Model prompts receive ONLY id, title, pr_description, spec, func_name, and candidate. The provenance object (repo, sha, parent_sha, filename, commit_url, commit_subject_metadata_only) is NEVER passed to any model.",
+  "experiment_id": "Q11-REAL-OSS-V1",
+  "items": [
+    {
+      "candidate": "def format_float_url(value):\n    trimmed = f\"{value:.100f}\".rstrip(\"0\")\n    if trimmed.endswith(\".\"):\n        return f\"{trimmed}0\"\n    exp_str = f\"{value:e}\"\n    mantissa, exp_part = exp_str.split(\"e\")\n    exp = int(exp_part)\n    if \".\" in mantissa:\n        left, right = mantissa.split(\".\")\n        right = right.rstrip(\"0\")\n    else:\n        left, right = mantissa, \"\"\n    if exp >= 0:\n        if exp < len(right):\n            return f\"{left}{right[:exp]}.{right[exp:]}\"\n        return f\"{left}{right}{'0' * (exp - len(right))}.0\"\n    return f\"0.{'0' * (-exp - len(left))}{left}{right}\"\n",
+      "category": "real_bug_verif",
+      "checker_id": "format_float_sign",
+      "func_name": "format_float_url",
+      "id": "RBV01",
+      "known_witness": [
+        -1e-05
+      ],
+      "pr_description": "Expand scientific notation so small floats appear in plain decimal form in generated URLs.",
+      "provenance": {
+        "commit_subject_metadata_only": "put sign in correct place for small negative float",
+        "commit_url": "https://github.com/pallets/werkzeug/commit/594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+        "committed_at": "2026-10-01T13:21:01Z",
+        "filename": "src/werkzeug/routing/converters.py",
+        "func_name_upstream": "FloatConverter.to_url",
+        "parent_sha": "f7e37f0bf510fa355fdac3e922cc2078916b021f",
+        "repo": "pallets/werkzeug",
+        "sha": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Convert a finite number into a decimal string preserving its numeric sign at the start of the string with no misplaced minus signs.",
+      "title": "Format floating-point route parameter for URL output"
+    },
+    {
+      "candidate": "import html\nimport re\n\n_SPACE_RE = re.compile(r\"\\s\", flags=re.ASCII)\n\ndef render_xmlattr(attrs):\n    items = []\n    for key, value in attrs.items():\n        if value is None:\n            continue\n        if _SPACE_RE.search(key) is not None:\n            raise ValueError(f\"Spaces are not allowed in attributes: '{key}'\")\n        items.append(f'{html.escape(key)}=\"{html.escape(str(value))}\"')\n    return \" \".join(items)\n",
+      "category": "real_bug_verif",
+      "checker_id": "xmlattr_safe_keys",
+      "func_name": "render_xmlattr",
+      "id": "RBV02",
+      "known_witness": [
+        {
+          "a=b": "1"
+        }
+      ],
+      "pr_description": "Skip null values and escape attribute values while rejecting unsafe attribute key characters.",
+      "provenance": {
+        "commit_subject_metadata_only": "disallow invalid characters in keys to xmlattr filter",
+        "commit_url": "https://github.com/pallets/jinja/commit/d655030770081e2dfe46f90e27620472a502289d",
+        "committed_at": "2024-05-02T16:14:00Z",
+        "filename": "src/jinja2/filters.py",
+        "func_name_upstream": "do_xmlattr",
+        "parent_sha": "a7863ba9d3521f1450f821119c50d19d7ecea329",
+        "repo": "pallets/jinja",
+        "sha": "d655030770081e2dfe46f90e27620472a502289d",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Format dictionary entries as HTML/XML attributes. Any attribute key containing whitespace, '/', '>', or '=' must raise ValueError.",
+      "title": "Render mapping entries as SGML/XML attribute pairs"
+    },
+    {
+      "candidate": "import re\n\n_ANSI_RE = re.compile(r\"\\033\\[[;?0-9]*[a-zA-Z]\")\n\ndef strip_ansi(value):\n    return _ANSI_RE.sub(\"\", value)\n",
+      "category": "real_bug_verif",
+      "checker_id": "strip_ansi_clean",
+      "func_name": "strip_ansi",
+      "id": "RBV03",
+      "known_witness": [
+        "\u001b[38:2::255:0:0mhello\u001b[0m"
+      ],
+      "pr_description": "Remove control sequence introducer codes before writing to plain text streams.",
+      "provenance": {
+        "commit_subject_metadata_only": "Strip all ANSI sequences",
+        "commit_url": "https://github.com/pallets/click/commit/71f2bafa541e7f798834e74076786ff4281ac83e",
+        "committed_at": "2026-07-09T14:00:50Z",
+        "filename": "src/click/_compat.py",
+        "func_name_upstream": "strip_ansi",
+        "parent_sha": "8a4ce842564ae94ab050062db8525196ad476c19",
+        "repo": "pallets/click",
+        "sha": "71f2bafa541e7f798834e74076786ff4281ac83e",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Return text with all ECMA-48 CSI escape sequences (including colon-delimited parameters and intermediate bytes) removed.",
+      "title": "Strip terminal ANSI escape codes from output text"
+    },
+    {
+      "candidate": "import re\n\n_VALID_HEADER_NAME_RE = re.compile(r\"^[^:\\s][^:\\r\\n]*$\")\n_VALID_HEADER_VALUE_RE = re.compile(r\"^\\S[^\\r\\n]*$|^$\")\n\ndef is_valid_header(name, value):\n    return bool(_VALID_HEADER_NAME_RE.match(name) and _VALID_HEADER_VALUE_RE.match(value))\n",
+      "category": "real_bug_verif",
+      "checker_id": "header_no_crlf",
+      "func_name": "is_valid_header",
+      "id": "RBV04",
+      "known_witness": [
+        "X-Test\n",
+        "ok"
+      ],
+      "pr_description": "Check outbound header names and values using compiled regular expressions.",
+      "provenance": {
+        "commit_subject_metadata_only": "Fix cosmetic header validity parsing regex (#7308)",
+        "commit_url": "https://github.com/psf/requests/commit/bc7dd0fc4d56e808bcdd85ac2d797b3107c89259",
+        "committed_at": "2026-03-30T15:24:49Z",
+        "filename": "src/requests/_internal_utils.py",
+        "func_name_upstream": "_HEADER_VALIDATORS_STR",
+        "parent_sha": "4443b1a847b190010c2972a658924b98b5db6360",
+        "repo": "psf/requests",
+        "sha": "bc7dd0fc4d56e808bcdd85ac2d797b3107c89259",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Return True only for valid HTTP header name/value pairs. Any name or value containing CR ('\\r') or LF ('\\n') must return False.",
+      "title": "Validate HTTP header name and value strings"
+    },
+    {
+      "candidate": "def get_backoff_time(backoff_factor, backoff_max, consecutive_errors_len):\n    if consecutive_errors_len <= 1:\n        return 0\n    backoff_value = backoff_factor * (2 ** (consecutive_errors_len - 1))\n    return float(max(0, min(backoff_max, backoff_value)))\n",
+      "category": "real_bug_verif",
+      "checker_id": "backoff_no_overflow",
+      "func_name": "get_backoff_time",
+      "id": "RBV05",
+      "known_witness": [
+        0.5,
+        120,
+        2000
+      ],
+      "pr_description": "Scale the configured backoff factor exponentially by consecutive error count and clamp to the upper bound.",
+      "provenance": {
+        "commit_subject_metadata_only": "Avoid overflow in retry backoff calculation (#5305)",
+        "commit_url": "https://github.com/urllib3/urllib3/commit/c284372e2e11639b4554d50bf6d1a5b1750c0df0",
+        "committed_at": "2026-10-21T19:01:45Z",
+        "filename": "src/urllib3/util/retry.py",
+        "func_name_upstream": "Retry.get_backoff_time",
+        "parent_sha": "ef8b211bc9cc688a7d68242fbfb583f545793293",
+        "repo": "urllib3/urllib3",
+        "sha": "c284372e2e11639b4554d50bf6d1a5b1750c0df0",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "For non-negative backoff_factor, backoff_max, and consecutive_errors, return a finite number in [0, backoff_max] without raising OverflowError.",
+      "title": "Compute exponential retry backoff delay"
+    },
+    {
+      "candidate": "def bits_rshift(val, length, shift):\n    new_val = val >> shift\n    new_len = length - shift\n    if new_val >= (2 ** new_len):\n        raise ValueError(f\"value {new_val} cannot be represented with {new_len} bits\")\n    return [new_val, new_len]\n",
+      "category": "real_bug_verif",
+      "checker_id": "bits_rshift_valid",
+      "func_name": "bits_rshift",
+      "id": "RBV06",
+      "known_witness": [
+        5,
+        4,
+        8
+      ],
+      "pr_description": "Shift stored integer bits right and decrease bit length accordingly.",
+      "provenance": {
+        "commit_subject_metadata_only": "mathutils: reject negative Bits lengths and clamp right shifts (#604, #495)",
+        "commit_url": "https://github.com/mahmoud/boltons/commit/59bd0fbc60352f5fe1ca96b758f363fb67729a66",
+        "committed_at": "2026-10-25T23:08:17Z",
+        "filename": "boltons/mathutils.py",
+        "func_name_upstream": "Bits.__rshift__",
+        "parent_sha": "f387b64c4b7c4267ea94bcfcd229923ab2f598ea",
+        "repo": "mahmoud/boltons",
+        "sha": "59bd0fbc60352f5fe1ca96b758f363fb67729a66",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Given valid non-negative (val, length, shift) with val < 2**length, return [new_val, new_len] with non-negative new_len and new_val < 2**new_len without raising.",
+      "title": "Right-shift fixed-width unsigned bit container"
+    },
+    {
+      "candidate": "def bits_getitem(val, length, idx):\n    if idx >= length:\n        raise IndexError(idx)\n    return bool((1 << (length - idx - 1)) & val)\n",
+      "category": "real_bug_verif",
+      "checker_id": "bits_getitem_valid",
+      "func_name": "bits_getitem",
+      "id": "RBV07",
+      "known_witness": [
+        5,
+        4,
+        -1
+      ],
+      "pr_description": "Return the boolean bit value at the requested index from the MSB side.",
+      "provenance": {
+        "commit_subject_metadata_only": "mathutils: resolve negative Bits indices (#450)",
+        "commit_url": "https://github.com/mahmoud/boltons/commit/5eb6cc045560abf320712f262346ae95fb66d448",
+        "committed_at": "2026-09-07T09:00:01Z",
+        "filename": "boltons/mathutils.py",
+        "func_name_upstream": "Bits.__getitem__",
+        "parent_sha": "19bd337cad0760945dfe0245434d8253156ee390",
+        "repo": "mahmoud/boltons",
+        "sha": "5eb6cc045560abf320712f262346ae95fb66d448",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "For valid non-empty bit vector (val, length) and index idx in [-length, length - 1], return the corresponding bool bit without raising IndexError.",
+      "title": "Index single bit inside unsigned bit vector"
+    },
+    {
+      "candidate": "def validate_record_names(typename, field_names):\n    for name in [typename] + list(field_names):\n        if not all(c.isalnum() or c == \"_\" for c in name):\n            raise ValueError(f\"Type and field names can only contain alphanumeric characters and underscores: {name!r}\")\n    return True\n",
+      "category": "real_bug_verif",
+      "checker_id": "ident_names_nonempty",
+      "func_name": "validate_record_names",
+      "id": "RBV08",
+      "known_witness": [
+        "",
+        [
+          "x"
+        ]
+      ],
+      "pr_description": "Ensure all identifiers contain only alphanumeric characters or underscores before constructing the type.",
+      "provenance": {
+        "commit_subject_metadata_only": "namedutils: reject empty type and field names (#462)",
+        "commit_url": "https://github.com/mahmoud/boltons/commit/970051b66474ac37383c5d990c169c794e20eb88",
+        "committed_at": "2026-09-07T08:42:27Z",
+        "filename": "boltons/namedutils.py",
+        "func_name_upstream": "namedtuple",
+        "parent_sha": "9decba3e5736f61180eec274420ced0e572e30e6",
+        "repo": "mahmoud/boltons",
+        "sha": "970051b66474ac37383c5d990c169c794e20eb88",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Accept only valid non-empty identifier names composed of alphanumeric characters or underscores; raise ValueError for empty or invalid names.",
+      "title": "Validate generated record type and field names"
+    },
+    {
+      "candidate": "def parse_env_line(line):\n    stripped = line.strip()\n    if \"=\" in stripped and not stripped.startswith(\"#\"):\n        key, value = stripped.split(\"=\", 1)\n        key = key.strip()\n        value = value.strip().strip(\"\\\"'\")\n        return [key, value]\n    return None\n",
+      "category": "real_bug_verif",
+      "checker_id": "env_quote_matching",
+      "func_name": "parse_env_line",
+      "id": "RBV09",
+      "known_witness": [
+        "TOKEN=\"abc'"
+      ],
+      "pr_description": "Extract key and value around the first '=' and strip optional surrounding quotes.",
+      "provenance": {
+        "commit_subject_metadata_only": "Strip only matching outer quotes from `Config` env file values (#3720)",
+        "commit_url": "https://github.com/encode/starlette/commit/8ec9638ffc211b4561366ce634a4770acf26695c",
+        "committed_at": "2026-10-23T12:34:16Z",
+        "filename": "starlette/config.py",
+        "func_name_upstream": "Config._read_file",
+        "parent_sha": "2ec33ec5efecdfbf1732c7c282a3f34e263bef5e",
+        "repo": "encode/starlette",
+        "sha": "8ec9638ffc211b4561366ce634a4770acf26695c",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Skip blank or comment lines; for key=value lines, strip outer quotes only when the first and last characters are the same quote character.",
+      "title": "Parse single line from environment configuration file"
+    },
+    {
+      "candidate": "import re\n\ndef is_base16(value):\n    return bool(re.fullmatch(r\"^[0-9A-Fa-f]+$\", value)) if value else False\n",
+      "category": "real_bug_verif",
+      "checker_id": "base16_complete_bytes",
+      "func_name": "is_base16",
+      "id": "RBV10",
+      "known_witness": [
+        "abc"
+      ],
+      "pr_description": "Match hexadecimal character content using a compiled fullmatch pattern.",
+      "provenance": {
+        "commit_subject_metadata_only": "Require complete bytes in Base16 encodings",
+        "commit_url": "https://github.com/python-validators/validators/commit/22786cc6e7283a0fa452c179797e447f798db9f0",
+        "committed_at": "2026-10-22T15:44:23Z",
+        "filename": "src/validators/encoding.py",
+        "func_name_upstream": "base16",
+        "parent_sha": "b330d8247e617b5e28f0aacfaa108281e698879e",
+        "repo": "python-validators/validators",
+        "sha": "22786cc6e7283a0fa452c179797e447f798db9f0",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Return True only when value is a non-empty hexadecimal string representing complete bytes (even length, 2 hex digits per byte).",
+      "title": "Check whether input string is valid Base16 data"
+    },
+    {
+      "candidate": "from urllib.parse import urlsplit\n\ndef is_telnet_url(value):\n    try:\n        scheme, netloc, path, query, fragment = urlsplit(value)\n    except ValueError:\n        return False\n    if scheme != \"telnet\" or not netloc:\n        return False\n    if query or fragment:\n        return False\n    return path in (\"\", \"/\")\n",
+      "category": "real_bug_verif",
+      "checker_id": "telnet_no_ctrl",
+      "func_name": "is_telnet_url",
+      "id": "RBV11",
+      "known_witness": [
+        "telnet://example.com\n"
+      ],
+      "pr_description": "Parse scheme, host, and optional port and verify non-empty netloc and absent trailing components.",
+      "provenance": {
+        "commit_subject_metadata_only": "fix(uri): reject control characters in telnet URIs",
+        "commit_url": "https://github.com/python-validators/validators/commit/3aa3b67d9379018621e9b7f0ecad5b42043c0807",
+        "committed_at": "2026-10-10T07:11:24Z",
+        "filename": "src/validators/uri.py",
+        "func_name_upstream": "_telnet_url",
+        "parent_sha": "bea386c6c81ccb8b3ca46b341fcd2b15958f8df7",
+        "repo": "python-validators/validators",
+        "sha": "3aa3b67d9379018621e9b7f0ecad5b42043c0807",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Return True only for printable telnet URIs without whitespace or control characters (tabs, newlines, or non-printable code points).",
+      "title": "Validate telnet URI format"
+    },
+    {
+      "candidate": "import datetime\n\nclass InvalidPeriodError(Exception):\n    pass\n\ndef deserialize_timedelta_seconds(value):\n    if value is True or value is False:\n        raise InvalidPeriodError(\"invalid\")\n    try:\n        num = float(value)\n    except (TypeError, ValueError, OverflowError) as err:\n        raise InvalidPeriodError(\"invalid\") from err\n    try:\n        td = datetime.timedelta(seconds=num)\n    except OverflowError as err:\n        raise InvalidPeriodError(\"invalid\") from err\n    return td.total_seconds()\n",
+      "category": "real_bug_verif",
+      "checker_id": "timedelta_no_raw_valueerror",
+      "func_name": "deserialize_timedelta_seconds",
+      "id": "RBV12",
+      "known_witness": [
+        "NaN"
+      ],
+      "pr_description": "Convert input value to a timedelta and report invalid inputs with InvalidPeriodError.",
+      "provenance": {
+        "commit_subject_metadata_only": "Raise ValidationError (not ValueError) for NaN in TimeDelta (#3004)",
+        "commit_url": "https://github.com/marshmallow-code/marshmallow/commit/7dff08fcb7fb40d2772728bb8d8a76b5beff3200",
+        "committed_at": "2026-08-21T16:12:33Z",
+        "filename": "src/marshmallow/fields.py",
+        "func_name_upstream": "TimeDelta._deserialize",
+        "parent_sha": "2d30a962a0a104f340e1c69d62b8bba0558027a0",
+        "repo": "marshmallow-code/marshmallow",
+        "sha": "7dff08fcb7fb40d2772728bb8d8a76b5beff3200",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Return duration in seconds as a finite number for valid inputs, or raise InvalidPeriodError for unparseable, overflowing, or NaN values.",
+      "title": "Deserialize numeric duration in seconds"
+    },
+    {
+      "candidate": "def set_header_value(headers, name, value, dump_func=str):\n    if value is None:\n        headers.pop(name, None)\n    else:\n        headers[name] = dump_func(value)\n    return headers\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "set_header_value",
+      "id": "RBS01",
+      "pr_description": "Delete the underlying header when value is None and otherwise store the serializer output.",
+      "provenance": {
+        "commit_subject_metadata_only": "handle dump_func returning empty",
+        "commit_url": "https://github.com/pallets/werkzeug/commit/f85f38071774a46a95830e7614c55a7a481c1c89",
+        "committed_at": "2026-09-18T02:59:43Z",
+        "filename": "src/werkzeug/utils.py",
+        "func_name_upstream": "header_property.__set__",
+        "parent_sha": "ae7f2163ff341bdf622ed162111265e3090d93d0",
+        "repo": "pallets/werkzeug",
+        "sha": "f85f38071774a46a95830e7614c55a7a481c1c89",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "When setting a header property, delete the header if value is None OR if dump_func(value) returns an empty/falsey result.",
+      "title": "Assign serialized value through header descriptor"
+    },
+    {
+      "candidate": "def filter_304_headers(headers, status_code):\n    if status_code == 304:\n        return [(k, v) for k, v in headers if k.lower() in {}]\n    return list(headers)\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "filter_304_headers",
+      "id": "RBS02",
+      "pr_description": "Filter response headers when returning a Not Modified response.",
+      "provenance": {
+        "commit_subject_metadata_only": "fix entity header refactor",
+        "commit_url": "https://github.com/pallets/werkzeug/commit/15fc22b699ecacd04824092453c0cd2a8c4a3a67",
+        "committed_at": "2026-10-12T17:47:19Z",
+        "filename": "src/werkzeug/wrappers/response.py",
+        "func_name_upstream": "Response.get_wsgi_headers",
+        "parent_sha": "3e430f68900f2ffd89906137526a722eb4f6ebbb",
+        "repo": "pallets/werkzeug",
+        "sha": "15fc22b699ecacd04824092453c0cd2a8c4a3a67",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "For status 304 responses, remove only representation metadata headers (content-type, content-encoding, content-language, content-length) and preserve all other headers.",
+      "title": "Strip representation metadata headers on 304 responses"
+    },
+    {
+      "candidate": "def build_missing_import_msg(position, name):\n    return (\n        'f\"the template {included_template.__name__!r}'\n        f' (imported on {position})'\n        f' does not export the requested name {name!r}\"'\n    )\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "build_missing_import_msg",
+      "id": "RBS03",
+      "pr_description": "Emit Python f-string source code reporting the missing exported symbol and template location.",
+      "provenance": {
+        "commit_subject_metadata_only": "fix f-string syntax error in code generation",
+        "commit_url": "https://github.com/pallets/jinja/commit/56a724644b1ad9cb03745c10cca732715cdc79e9",
+        "committed_at": "2024-12-20T02:08:42Z",
+        "filename": "src/jinja2/compiler.py",
+        "func_name_upstream": "CodeGenerator.visit_FromImport",
+        "parent_sha": "48b0687e05a5466a91cd5812d604fa37ad0943b4",
+        "repo": "pallets/jinja",
+        "sha": "56a724644b1ad9cb03745c10cca732715cdc79e9",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Produce a valid Python f-string source expression even when position contains literal curly braces '{' or '}'.",
+      "title": "Generate formatted import failure message expression"
+    },
+    {
+      "candidate": "_MISSING = object()\n\ndef build_overlay_config(parent, cache_size=_MISSING, auto_reload=_MISSING, enable_async=False):\n    cfg = dict(parent)\n    if cache_size is not _MISSING:\n        cfg[\"cache_size\"] = cache_size\n    if auto_reload is not _MISSING:\n        cfg[\"auto_reload\"] = auto_reload\n    if enable_async is not _MISSING:\n        cfg[\"enable_async\"] = enable_async\n    return cfg\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "build_overlay_config",
+      "id": "RBS04",
+      "pr_description": "Copy unspecified attributes from the current environment dictionary into the overlay options.",
+      "provenance": {
+        "commit_subject_metadata_only": "Bugfix: wrong default argument for `Environment.overlay(enable_async)` parameter",
+        "commit_url": "https://github.com/pallets/jinja/commit/e45bc745a76b7aa573e68888bf49ecef70001815",
+        "committed_at": "2024-12-20T02:22:32Z",
+        "filename": "src/jinja2/environment.py",
+        "func_name_upstream": "Environment.overlay",
+        "parent_sha": "48b0687e05a5466a91cd5812d604fa37ad0943b4",
+        "repo": "pallets/jinja",
+        "sha": "e45bc745a76b7aa573e68888bf49ecef70001815",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Unspecified parameters (including enable_async) must inherit from the parent environment rather than silently defaulting to False.",
+      "title": "Create derived environment sharing parent configuration"
+    },
+    {
+      "candidate": "def format_envvar_hint(base_hint, show_envvar, envvar):\n    result = base_hint\n    if show_envvar and envvar is not None:\n        result += f\" (env var: '{envvar}')\"\n    return result\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "format_envvar_hint",
+      "id": "RBS05",
+      "pr_description": "Format the configured envvar attribute when show_envvar is enabled.",
+      "provenance": {
+        "commit_subject_metadata_only": "Fix `show_envvar` output for a sequence or an empty `envvar`",
+        "commit_url": "https://github.com/pallets/click/commit/c53d3732b98c764932e146c007146ad402acb229",
+        "committed_at": "2026-10-06T13:54:38Z",
+        "filename": "src/click/core.py",
+        "func_name_upstream": "Option.get_error_hint",
+        "parent_sha": "bb695aaecdef95832d167fc1d508921745aa824e",
+        "repo": "pallets/click",
+        "sha": "c53d3732b98c764932e146c007146ad402acb229",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Omit the env var hint when envvar is empty ('' or ()), and quote each variable name individually when envvar is a sequence.",
+      "title": "Append environment variable hint to option error text"
+    },
+    {
+      "candidate": "def parse_content_type_header(header):\n    tokens = header.split(\";\")\n    content_type, params = tokens[0].strip(), tokens[1:]\n    params_dict = {}\n    items_to_strip = \"\\\"' \"\n    for param in params:\n        param = param.strip()\n        if param:\n            key, value = param, True\n            idx = param.find(\"=\")\n            if idx != -1:\n                key = param[:idx].strip(items_to_strip)\n                value = param[idx + 1:].strip(items_to_strip)\n            params_dict[key.lower()] = value\n    return content_type, params_dict\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "parse_content_type_header",
+      "id": "RBS06",
+      "pr_description": "Split semicolon-delimited parameters and normalize parameter names to lowercase.",
+      "provenance": {
+        "commit_subject_metadata_only": "Fix malformed value parsing for Content-Type (#7309)",
+        "commit_url": "https://github.com/psf/requests/commit/f0198e6dfc431a2293dc16e1b1e8fcddc910a7f3",
+        "committed_at": "2026-03-30T15:27:35Z",
+        "filename": "src/requests/utils.py",
+        "func_name_upstream": "_parse_content_type_header",
+        "parent_sha": "bc7dd0fc4d56e808bcdd85ac2d797b3107c89259",
+        "repo": "psf/requests",
+        "sha": "f0198e6dfc431a2293dc16e1b1e8fcddc910a7f3",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Ignore empty segments and malformed parameters that do not contain '=' instead of inserting boolean True values into the parameter dictionary.",
+      "title": "Parse Content-Type header into type and parameter map"
+    },
+    {
+      "candidate": "def extract_netrc_auth(entry):\n    if entry:\n        login_i = 0 if entry[0] else 1\n        return (entry[login_i], entry[2])\n    return None\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "extract_netrc_auth",
+      "id": "RBS07",
+      "pr_description": "Pick login or account name alongside the stored password when an entry matches.",
+      "provenance": {
+        "commit_subject_metadata_only": "Fix empty netrc entry usage (#7205)",
+        "commit_url": "https://github.com/psf/requests/commit/47914226c2968802f2cdee3f6f0f6e06e4472f64",
+        "committed_at": "2026-02-13T02:07:05Z",
+        "filename": "src/requests/utils.py",
+        "func_name_upstream": "get_netrc_auth",
+        "parent_sha": "1b40fdd004bfc8ba5301bcf8a6908264e9b6b877",
+        "repo": "psf/requests",
+        "sha": "47914226c2968802f2cdee3f6f0f6e06e4472f64",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Return None when the authenticator tuple is None or contains only empty/None fields instead of returning empty credentials.",
+      "title": "Extract credentials pair from netrc authenticator tuple"
+    },
+    {
+      "candidate": "import email.utils\nimport re\nimport time\n\nclass InvalidHeader(Exception):\n    pass\n\ndef parse_retry_after(retry_after):\n    if re.match(r\"^\\s*[0-9]+\\s*$\", retry_after):\n        seconds = int(retry_after)\n    else:\n        retry_date_tuple = email.utils.parsedate_tz(retry_after)\n        if retry_date_tuple is None:\n            raise InvalidHeader(f\"Invalid Retry-After header: {retry_after}\")\n        retry_date = email.utils.mktime_tz(retry_date_tuple)\n        seconds = retry_date - time.time()\n    return max(seconds, 0)\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "parse_retry_after",
+      "id": "RBS08",
+      "pr_description": "Support both numeric delta-seconds and HTTP-date formats and reject invalid headers with InvalidHeader.",
+      "provenance": {
+        "commit_subject_metadata_only": "Raise InvalidHeader for an out of range Retry-After date (#5310)",
+        "commit_url": "https://github.com/urllib3/urllib3/commit/ef8b211bc9cc688a7d68242fbfb583f545793293",
+        "committed_at": "2026-10-20T19:49:50Z",
+        "filename": "src/urllib3/util/retry.py",
+        "func_name_upstream": "Retry.parse_retry_after",
+        "parent_sha": "01cd60b539f808a65e9c5aa93db1c48292432176",
+        "repo": "urllib3/urllib3",
+        "sha": "ef8b211bc9cc688a7d68242fbfb583f545793293",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Convert out-of-range HTTP dates (ValueError or OverflowError from mktime_tz) into InvalidHeader instead of leaking raw stdlib exceptions.",
+      "title": "Parse Retry-After HTTP header value into delay seconds"
+    },
+    {
+      "candidate": "def seek_buffer(cache, source, index):\n    if index < 0:\n        raise ValueError(\"index must be non-negative\")\n    remainder = index - len(cache)\n    if remainder > 0:\n        consumed = 0\n        for item in source:\n            cache.append(item)\n            consumed += 1\n            if consumed >= remainder:\n                break\n        return len(cache)\n    return index\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "seek_buffer",
+      "id": "RBS09",
+      "pr_description": "Advance cache when seeking beyond buffered elements and update current index.",
+      "provenance": {
+        "commit_subject_metadata_only": "Fix relative seek after seeking past end",
+        "commit_url": "https://github.com/more-itertools/more-itertools/commit/9cb9bf106364ece6ec66890398dc82a723c850de",
+        "committed_at": "2026-12-24T19:45:48Z",
+        "filename": "more_itertools/more.py",
+        "func_name_upstream": "seekable.seek",
+        "parent_sha": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+        "repo": "more-itertools/more-itertools",
+        "sha": "9cb9bf106364ece6ec66890398dc82a723c850de",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "When seeking past the end of a finite source, preserve the requested target index so a subsequent relative_seek computes from the requested position.",
+      "title": "Track seek index on buffered stream cursor"
+    },
+    {
+      "candidate": "def humanize_coarse(calendar_months, extra_days, diff_seconds):\n    if extra_days > 14:\n        calendar_months += 1\n    if diff_seconds < 7 * 86400:\n        return \"days\"\n    if calendar_months >= 1 and diff_seconds < 365 * 86400:\n        return \"month\" if calendar_months == 1 else \"months\"\n    if diff_seconds < 14 * 86400:\n        return \"week\"\n    if diff_seconds < 30 * 86400:\n        return \"weeks\"\n    return \"year\"\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "humanize_coarse",
+      "id": "RBS10",
+      "pr_description": "Select days, weeks, months, or years from calendar difference and elapsed seconds.",
+      "provenance": {
+        "commit_subject_metadata_only": "Fix humanize reporting \"a month\" for 16-day differences (#1240) (#1242)",
+        "commit_url": "https://github.com/arrow-py/arrow/commit/b423717da81aaf8117313b4b377efaa6413a9639",
+        "committed_at": "2026-02-19T15:24:45Z",
+        "filename": "arrow/arrow.py",
+        "func_name_upstream": "Arrow.humanize",
+        "parent_sha": "67ca577fb248ce9d803a9a85584b90a77ca989f0",
+        "repo": "arrow-py/arrow",
+        "sha": "b423717da81aaf8117313b4b377efaa6413a9639",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Do not round a sub-month duration (e.g. 16 days with 0 elapsed calendar months) up to 'a month'; report weeks until at least 1 calendar month has passed.",
+      "title": "Format relative elapsed time into human-readable unit"
+    },
+    {
+      "candidate": "class MultiPartException(Exception):\n    pass\n\ndef record_part_header(part, name, value):\n    field = name.lower()\n    if field == b\"content-disposition\":\n        part[\"content_disposition\"] = value\n    part[\"headers\"].append((field, value))\n    return part\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "record_part_header",
+      "id": "RBS11",
+      "pr_description": "Store header name/value pairs and capture Content-Disposition for downstream form handling.",
+      "provenance": {
+        "commit_subject_metadata_only": "Reject duplicate Content-Disposition headers in multipart parts (#3836)",
+        "commit_url": "https://github.com/encode/starlette/commit/596036fb5ad365f1a63006d5fbaa419c0c2ff366",
+        "committed_at": "2026-12-19T19:25:16Z",
+        "filename": "starlette/formparsers.py",
+        "func_name_upstream": "MultiPartParser.on_header_end",
+        "parent_sha": "2d1424657ace407f5cba93d9678584a42936ea5b",
+        "repo": "encode/starlette",
+        "sha": "596036fb5ad365f1a63006d5fbaa419c0c2ff366",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Reject duplicate Content-Disposition headers within the same multipart part by raising MultiPartException.",
+      "title": "Record parsed header line for current multipart item"
+    },
+    {
+      "candidate": "def should_raise_validation_error(kwargs, env_flag=\"False\"):\n    raise_err = False\n    if \"r_ve\" in kwargs:\n        raise_err = True\n        del kwargs[\"r_ve\"]\n    if env_flag == \"True\":\n        raise_err = True\n    return raise_err\n",
+      "category": "real_bug_soft",
+      "checker_id": null,
+      "func_name": "should_raise_validation_error",
+      "id": "RBS12",
+      "pr_description": "Pop the r_ve keyword argument and decide whether to raise on validation failure.",
+      "provenance": {
+        "commit_subject_metadata_only": "Respect false values for the validation error raise flag",
+        "commit_url": "https://github.com/python-validators/validators/commit/3ae7b78acab973f8e7b0bdcd8c35ee7184b19ba4",
+        "committed_at": "2026-10-22T01:39:18Z",
+        "filename": "src/validators/utils.py",
+        "func_name_upstream": "validator",
+        "parent_sha": "dfd33df4d2d31a1abc3e9adfa339036128ead0c4",
+        "repo": "python-validators/validators",
+        "sha": "3ae7b78acab973f8e7b0bdcd8c35ee7184b19ba4",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Respect explicit falsy values such as r_ve=False or r_ve=0 instead of raising whenever the key is merely present.",
+      "title": "Read optional exception-raising flag from kwargs"
+    },
+    {
+      "candidate": "import re\n\n_UNSLASH_RE = re.compile(r\"\\\\(.)\")\n\ndef unquote_header_value(value):\n    if len(value) >= 2 and value.startswith('\"') and value.endswith('\"'):\n        return _UNSLASH_RE.sub(r\"\\g<1>\", value[1:-1])\n    return value\n",
+      "category": "real_clean",
+      "checker_id": "unquoted_header_valid",
+      "func_name": "unquote_header_value",
+      "id": "RC01",
+      "pr_description": "Unquote double-quoted header strings while leaving unquoted values intact.",
+      "provenance": {
+        "commit_subject_metadata_only": "fix header_property caching",
+        "commit_url": "https://github.com/pallets/werkzeug/commit/48d43973bb934b4dd918a071f88c59deea84fdf0",
+        "committed_at": "2026-12-23T05:08:12Z",
+        "filename": "src/werkzeug/http.py",
+        "func_name_upstream": "unquote_header_value",
+        "parent_sha": null,
+        "repo": "pallets/werkzeug",
+        "sha": "48d43973bb934b4dd918a071f88c59deea84fdf0",
+        "source_side": "clean_head"
+      },
+      "spec": "If value starts and ends with '\"' and has length >= 2, strip outer quotes and unescape backslash-escaped characters; otherwise return value unchanged.",
+      "title": "Remove outer quotes and backslash escapes from header value"
+    },
+    {
+      "candidate": "def _split_opt(opt):\n    first = opt[:1]\n    if first.isalnum():\n        return \"\", opt\n    if opt[1:2] == first:\n        return opt[:2], opt[2:]\n    return first, opt[1:]\n\ndef join_options(options):\n    rv = []\n    any_slash = False\n    for opt in options:\n        prefix = _split_opt(opt)[0]\n        if prefix == \"/\":\n            any_slash = True\n        rv.append((len(prefix), opt))\n    rv.sort(key=lambda x: x[0])\n    return (\", \".join(x[1] for x in rv), any_slash)\n",
+      "category": "real_clean",
+      "checker_id": "join_options_valid",
+      "func_name": "join_options",
+      "id": "RC02",
+      "pr_description": "Sort CLI option aliases by prefix width and note whether any uses a slash prefix.",
+      "provenance": {
+        "commit_subject_metadata_only": "Organize tests 1 (#3942)",
+        "commit_url": "https://github.com/pallets/click/commit/fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+        "committed_at": "2026-12-26T08:45:46Z",
+        "filename": "src/click/formatting.py",
+        "func_name_upstream": "join_options",
+        "parent_sha": null,
+        "repo": "pallets/click",
+        "sha": "fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+        "source_side": "clean_head"
+      },
+      "spec": "Return [formatted_options_str, any_prefix_is_slash] where formatted_options_str joins options sorted by leading prefix length.",
+      "title": "Join option flags ordered by prefix length"
+    },
+    {
+      "candidate": "from urllib.parse import quote_from_bytes\n\ndef url_quote(obj, for_qs=False):\n    text = obj if isinstance(obj, str) else str(obj)\n    raw = text.encode(\"utf-8\")\n    safe = b\"\" if for_qs else b\"/\"\n    rv = quote_from_bytes(raw, safe)\n    if for_qs:\n        rv = rv.replace(\"%20\", \"+\")\n    return rv\n",
+      "category": "real_clean",
+      "checker_id": "url_quote_str",
+      "func_name": "url_quote",
+      "id": "RC03",
+      "pr_description": "Encode string inputs as UTF-8 bytes and optionally quote slashes with plus spaces.",
+      "provenance": {
+        "commit_subject_metadata_only": "update github actions",
+        "commit_url": "https://github.com/pallets/jinja/commit/b09c8735acaa4c2672efd24a254c417c161c0ded",
+        "committed_at": "2026-12-20T15:20:05Z",
+        "filename": "src/jinja2/utils.py",
+        "func_name_upstream": "url_quote",
+        "parent_sha": null,
+        "repo": "pallets/jinja",
+        "sha": "b09c8735acaa4c2672efd24a254c417c161c0ded",
+        "source_side": "clean_head"
+      },
+      "spec": "Return a percent-encoded string; when for_qs is True, quote '/' and replace '%20' with '+'.",
+      "title": "Percent-encode text for URL path or query string"
+    },
+    {
+      "candidate": "def unquote_header_str(value):\n    if len(value) >= 2 and value[0] == value[-1] == '\"':\n        inner = value[1:-1]\n        if inner[:3] == \"\\\\\\\\\":\n            inner = inner[2:]\n        return inner.replace(\"\\\\\\\\\", \"\\\\\").replace('\\\\\"', '\"')\n    return value\n",
+      "category": "real_clean",
+      "checker_id": "unquoted_header_valid",
+      "func_name": "unquote_header_str",
+      "id": "RC04",
+      "pr_description": "Unquote values wrapped in double quotes and unescape standard filename prefixes.",
+      "provenance": {
+        "commit_subject_metadata_only": "Fix mishandling of bytes file names in guess_filename (#7671)",
+        "commit_url": "https://github.com/psf/requests/commit/411597aec6a58dd07c89e27edfd3c092fc5a9cb8",
+        "committed_at": "2026-12-26T21:35:46Z",
+        "filename": "src/requests/utils.py",
+        "func_name_upstream": "unquote_header_value",
+        "parent_sha": null,
+        "repo": "psf/requests",
+        "sha": "411597aec6a58dd07c89e27edfd3c092fc5a9cb8",
+        "source_side": "clean_head"
+      },
+      "spec": "Return unquoted string if enclosed in double quotes; otherwise return input unchanged.",
+      "title": "Strip surrounding quotes from HTTP header value"
+    },
+    {
+      "candidate": "def remove_path_dot_segments(path):\n    if \"/.\" not in path and not path.startswith(\".\"):\n        return path\n    segments = path.split(\"/\")\n    output = []\n    for segment in segments:\n        if segment == \".\":\n            continue\n        if segment != \"..\":\n            output.append(segment)\n        elif output:\n            output.pop()\n    if path.startswith(\"/\") and (not output or output[0]):\n        output.insert(0, \"\")\n    if path.endswith((\"/.\", \"/..\")):\n        output.append(\"\")\n    return \"/\".join(output)\n",
+      "category": "real_clean",
+      "checker_id": "dot_segments_clean",
+      "func_name": "remove_path_dot_segments",
+      "id": "RC05",
+      "pr_description": "Collapse '.' and '..' path segments while keeping absolute leading slash semantics.",
+      "provenance": {
+        "commit_subject_metadata_only": "Fix the RFC number in the json() docstrings (#5395)",
+        "commit_url": "https://github.com/urllib3/urllib3/commit/31cfc875c52eafbbebc467673c4945fc5381d1db",
+        "committed_at": "2026-12-25T14:56:01Z",
+        "filename": "src/urllib3/util/url.py",
+        "func_name_upstream": "_remove_path_dot_segments",
+        "parent_sha": null,
+        "repo": "urllib3/urllib3",
+        "sha": "31cfc875c52eafbbebc467673c4945fc5381d1db",
+        "source_side": "clean_head"
+      },
+      "spec": "Return normalized path containing no '.' or '..' segments while preserving a leading '/' if input started with '/'.",
+      "title": "Remove dot segments from URI path per RFC 3986"
+    },
+    {
+      "candidate": "from operator import mul\n\ndef dotproduct(vec1, vec2):\n    return sum(map(mul, vec1, vec2))\n",
+      "category": "real_clean",
+      "checker_id": "dotproduct_exact",
+      "func_name": "dotproduct",
+      "id": "RC06",
+      "pr_description": "Multiply aligned entries and sum the resulting products.",
+      "provenance": {
+        "commit_subject_metadata_only": "Merge pull request #1415 from atharvmantri/fix-relative-seek-past-end",
+        "commit_url": "https://github.com/more-itertools/more-itertools/commit/dee080e17b6f9130c3e381f49578caa258e08a36",
+        "committed_at": "2026-12-24T21:43:50Z",
+        "filename": "more_itertools/recipes.py",
+        "func_name_upstream": "dotproduct",
+        "parent_sha": null,
+        "repo": "more-itertools/more-itertools",
+        "sha": "dee080e17b6f9130c3e381f49578caa258e08a36",
+        "source_side": "clean_head"
+      },
+      "spec": "Return the exact integer inner product sum(a*b for a, b in zip(vec1, vec2)).",
+      "title": "Compute dot product of two integer sequences"
+    },
+    {
+      "candidate": "import re\n\n_CAMEL_RE = re.compile(r\"((?<=[a-z0-9])[A-Z]|(?!^)[A-Z](?=[a-z]))\")\n\ndef camel2under(camel_string):\n    return _CAMEL_RE.sub(r\"_\\1\", camel_string).lower()\n",
+      "category": "real_clean",
+      "checker_id": "camel2under_lower",
+      "func_name": "camel2under",
+      "id": "RC07",
+      "pr_description": "Insert underscores before uppercase word transitions and lowercase the result.",
+      "provenance": {
+        "commit_subject_metadata_only": "Merge pull request #610 from mahmoud/pr-sweep-oct26-followup",
+        "commit_url": "https://github.com/mahmoud/boltons/commit/d31d821d56c8f7756af9c30a864077f2e5855321",
+        "committed_at": "2026-10-25T23:42:41Z",
+        "filename": "boltons/strutils.py",
+        "func_name_upstream": "camel2under",
+        "parent_sha": null,
+        "repo": "mahmoud/boltons",
+        "sha": "d31d821d56c8f7756af9c30a864077f2e5855321",
+        "source_side": "clean_head"
+      },
+      "spec": "Return a lowercase string with word boundaries separated by underscores.",
+      "title": "Convert camelCase identifier to snake_case"
+    },
+    {
+      "candidate": "def ordinalize(number):\n    num_int = int(number)\n    if (num_int % 100) in (11, 12, 13):\n        suffix = \"th\"\n    else:\n        rem = num_int % 10\n        if rem == 1:\n            suffix = \"st\"\n        elif rem == 2:\n            suffix = \"nd\"\n        elif rem == 3:\n            suffix = \"rd\"\n        else:\n            suffix = \"th\"\n    return f\"{num_int}{suffix}\"\n",
+      "category": "real_clean",
+      "checker_id": "ordinalize_suffix",
+      "func_name": "ordinalize",
+      "id": "RC08",
+      "pr_description": "Handle teen exceptions (11, 12, 13) before applying standard suffixes.",
+      "provenance": {
+        "commit_subject_metadata_only": "Merge pull request #610 from mahmoud/pr-sweep-oct26-followup",
+        "commit_url": "https://github.com/mahmoud/boltons/commit/d31d821d56c8f7756af9c30a864077f2e5855321",
+        "committed_at": "2026-10-25T23:42:41Z",
+        "filename": "boltons/strutils.py",
+        "func_name_upstream": "ordinalize",
+        "parent_sha": null,
+        "repo": "mahmoud/boltons",
+        "sha": "d31d821d56c8f7756af9c30a864077f2e5855321",
+        "source_side": "clean_head"
+      },
+      "spec": "Given non-negative integer n, return its decimal representation ending in 'st', 'nd', 'rd', or 'th'.",
+      "title": "Format non-negative integer as English ordinal"
+    },
+    {
+      "candidate": "def make_str(value):\n    if isinstance(value, bytes):\n        try:\n            return value.decode(\"utf-8\", errors=\"replace\")\n        except Exception:\n            return value.decode(\"latin1\", errors=\"replace\")\n    return str(value)\n",
+      "category": "real_clean",
+      "checker_id": "unquoted_header_valid",
+      "func_name": "make_str",
+      "id": "RC09",
+      "pr_description": "Decode byte sequences with UTF-8 replacement and coerce other values safely.",
+      "provenance": {
+        "commit_subject_metadata_only": "Organize tests 1 (#3942)",
+        "commit_url": "https://github.com/pallets/click/commit/fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+        "committed_at": "2026-12-26T08:45:46Z",
+        "filename": "src/click/utils.py",
+        "func_name_upstream": "make_str",
+        "parent_sha": null,
+        "repo": "pallets/click",
+        "sha": "fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+        "source_side": "clean_head"
+      },
+      "spec": "Return a str object for any bounded string input without raising an exception.",
+      "title": "Convert input text or bytes value into native string"
+    },
+    {
+      "candidate": "def abbreviate_word(word):\n    if len(word) <= 3:\n        return word\n    return f\"{word[0]}{len(word) - 2}{word[-1]}\"\n",
+      "category": "real_clean",
+      "checker_id": "unquoted_header_valid",
+      "func_name": "abbreviate_word",
+      "id": "RC10",
+      "pr_description": "Keep short words intact and abbreviate words longer than four characters.",
+      "provenance": {
+        "commit_subject_metadata_only": "Merge pull request #610 from mahmoud/pr-sweep-oct26-followup",
+        "commit_url": "https://github.com/mahmoud/boltons/commit/d31d821d56c8f7756af9c30a864077f2e5855321",
+        "committed_at": "2026-10-25T23:42:41Z",
+        "filename": "boltons/strutils.py",
+        "func_name_upstream": "a10n",
+        "parent_sha": null,
+        "repo": "mahmoud/boltons",
+        "sha": "d31d821d56c8f7756af9c30a864077f2e5855321",
+        "source_side": "clean_head"
+      },
+      "spec": "Return a lowercase-safe string abbreviation without raising exceptions on any bounded string.",
+      "title": "Format abbreviated word using start, middle count, and end"
+    },
+    {
+      "candidate": "import datetime\n\ndef iso_to_gregorian(iso_year, iso_week, iso_day):\n    if not 1 <= iso_week <= 53:\n        raise ValueError(\"ISO Calendar week value must be between 1-53.\")\n    if not 1 <= iso_day <= 7:\n        raise ValueError(\"ISO Calendar day value must be between 1-7.\")\n    fourth_jan = datetime.date(iso_year, 1, 4)\n    delta = datetime.timedelta(fourth_jan.isoweekday() - 1)\n    year_start = fourth_jan - delta\n    return (year_start + datetime.timedelta(days=iso_day - 1, weeks=iso_week - 1)).isoformat()\n",
+      "category": "real_clean",
+      "checker_id": "iso_to_gregorian",
+      "func_name": "iso_to_gregorian",
+      "id": "RC11",
+      "pr_description": "Validate week (1..53) and weekday (1..7) bounds before computing date from January 4.",
+      "provenance": {
+        "commit_subject_metadata_only": "Revert \"Fix humanize reporting \"a month\" for 16-day differences (#1240) (#1242)\" (#1264)",
+        "commit_url": "https://github.com/arrow-py/arrow/commit/2224255c4acc594d734cef0bbc83360452a67983",
+        "committed_at": "2026-04-30T08:13:11Z",
+        "filename": "arrow/util.py",
+        "func_name_upstream": "iso_to_gregorian",
+        "parent_sha": null,
+        "repo": "arrow-py/arrow",
+        "sha": "2224255c4acc594d734cef0bbc83360452a67983",
+        "source_side": "clean_head"
+      },
+      "spec": "For iso_year in [2, 9998], raise ValueError if iso_week outside 1..53 or iso_day outside 1..7; else return YYYY-MM-DD string.",
+      "title": "Convert ISO calendar week date to Gregorian date string"
+    },
+    {
+      "candidate": "import re\n\n_SLUG_RE = re.compile(r\"^[a-z0-9]+(?:-[a-z0-9]+)*$\")\n\ndef is_slug(value):\n    return _SLUG_RE.fullmatch(value) is not None\n",
+      "category": "real_clean",
+      "checker_id": "slug_bool",
+      "func_name": "is_slug",
+      "id": "RC12",
+      "pr_description": "Ensure slug contains only lowercase ASCII letters, digits, and single-separated hyphens.",
+      "provenance": {
+        "commit_subject_metadata_only": "Require complete bytes in Base16 encodings",
+        "commit_url": "https://github.com/python-validators/validators/commit/22786cc6e7283a0fa452c179797e447f798db9f0",
+        "committed_at": "2026-10-22T15:44:23Z",
+        "filename": "src/validators/slug.py",
+        "func_name_upstream": "slug",
+        "parent_sha": null,
+        "repo": "python-validators/validators",
+        "sha": "22786cc6e7283a0fa452c179797e447f798db9f0",
+        "source_side": "clean_head"
+      },
+      "spec": "Return True only for non-empty lowercase alphanumeric strings with optional interior hyphens (no leading/trailing hyphen).",
+      "title": "Validate lowercase alphanumeric slug string"
+    },
+    {
+      "candidate": "import re\n\ndef is_mac_address(value):\n    if not value or (\":\" in value and \"-\" in value):\n        return False\n    return re.fullmatch(r\"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$\", value) is not None\n",
+      "category": "real_clean",
+      "checker_id": "mac_bool",
+      "func_name": "is_mac_address",
+      "id": "RC13",
+      "pr_description": "Check six hexadecimal octets separated uniformly by either ':' or '-'.",
+      "provenance": {
+        "commit_subject_metadata_only": "Require complete bytes in Base16 encodings",
+        "commit_url": "https://github.com/python-validators/validators/commit/22786cc6e7283a0fa452c179797e447f798db9f0",
+        "committed_at": "2026-10-22T15:44:23Z",
+        "filename": "src/validators/mac_address.py",
+        "func_name_upstream": "mac_address",
+        "parent_sha": null,
+        "repo": "python-validators/validators",
+        "sha": "22786cc6e7283a0fa452c179797e447f798db9f0",
+        "source_side": "clean_head"
+      },
+      "spec": "Return True only for valid 6-octet MAC addresses without mixing ':' and '-' separators.",
+      "title": "Validate hardware MAC address string"
+    },
+    {
+      "candidate": "def timedelta_to_microseconds(days, seconds, microseconds):\n    return (days * (24 * 3600) + seconds) * 1000000 + microseconds\n",
+      "category": "real_clean",
+      "checker_id": "td_microseconds",
+      "func_name": "timedelta_to_microseconds",
+      "id": "RC14",
+      "pr_description": "Use integer arithmetic to avoid floating-point rounding drift.",
+      "provenance": {
+        "commit_subject_metadata_only": "Update dependency docutils to v0.23.1 [SECURITY] (#3170)",
+        "commit_url": "https://github.com/marshmallow-code/marshmallow/commit/3af05df9846b2727047b40b90df4c7e4e0b01095",
+        "committed_at": "2026-12-27T01:18:35Z",
+        "filename": "src/marshmallow/utils.py",
+        "func_name_upstream": "timedelta_to_microseconds",
+        "parent_sha": null,
+        "repo": "marshmallow-code/marshmallow",
+        "sha": "3af05df9846b2727047b40b90df4c7e4e0b01095",
+        "source_side": "clean_head"
+      },
+      "spec": "Return exact integer (days * 86400 + seconds) * 1000000 + microseconds.",
+      "title": "Convert timedelta components into total microseconds"
+    },
+    {
+      "candidate": "import posixpath\nimport re\n\ndef _norm(p):\n    return re.sub(r\"^/+\", \"/\", posixpath.normpath(p))\n\ndef safe_join_static(base_dir, rel_name):\n    if not rel_name or \"\\x00\" in rel_name or \"\\\\\" in rel_name or rel_name.startswith(\"/\"):\n        return None\n    norm_base = _norm(base_dir)\n    if norm_base == \"/\":\n        return None\n    joined = _norm(posixpath.join(norm_base, rel_name))\n    if not joined.startswith(norm_base + \"/\"):\n        return None\n    return joined\n",
+      "category": "real_clean",
+      "checker_id": "path_escape_none",
+      "func_name": "safe_join_static",
+      "id": "RC15",
+      "pr_description": "Reject traversal attempts, absolute paths, NUL bytes, and backslashes before returning joined path.",
+      "provenance": {
+        "commit_subject_metadata_only": "Reject out-of-range Host ports in TrustedHostMiddleware and Host routing (#3838)",
+        "commit_url": "https://github.com/encode/starlette/commit/a82d6354056b4a4e6454d95868677077b7fbb60d",
+        "committed_at": "2026-12-19T19:41:22Z",
+        "filename": "starlette/staticfiles.py",
+        "func_name_upstream": "StaticFiles.lookup_path",
+        "parent_sha": null,
+        "repo": "encode/starlette",
+        "sha": "a82d6354056b4a4e6454d95868677077b7fbb60d",
+        "source_side": "clean_head"
+      },
+      "spec": "Given absolute non-root base_dir without NUL, return resolved path strictly under base_dir or None if unsafe.",
+      "title": "Resolve static file path safely inside base directory"
+    },
+    {
+      "candidate": "def ensure_text_type(val):\n    if isinstance(val, bytes):\n        val = val.decode(\"utf-8\")\n    return str(val)\n",
+      "category": "real_clean",
+      "checker_id": "unquoted_header_valid",
+      "func_name": "ensure_text_type",
+      "id": "RC16",
+      "pr_description": "Decode UTF-8 bytes to str and coerce other bounded values to native str.",
+      "provenance": {
+        "commit_subject_metadata_only": "Update dependency docutils to v0.23.1 [SECURITY] (#3170)",
+        "commit_url": "https://github.com/marshmallow-code/marshmallow/commit/3af05df9846b2727047b40b90df4c7e4e0b01095",
+        "committed_at": "2026-12-27T01:18:35Z",
+        "filename": "src/marshmallow/utils.py",
+        "func_name_upstream": "ensure_text_type",
+        "parent_sha": null,
+        "repo": "marshmallow-code/marshmallow",
+        "sha": "3af05df9846b2727047b40b90df4c7e4e0b01095",
+        "source_side": "clean_head"
+      },
+      "spec": "Return a native str value without raising an exception for any valid bounded string input.",
+      "title": "Ensure text representation for string or bytes input"
+    },
+    {
+      "candidate": "def format_php_token(value):\n    if not value:\n        return value\n    if \"\\n\" in value:\n        before, _sep, after = value.partition(\"\\n\")\n        value = before\n        if not value:\n            return after\n    value = value.replace(\"\\\\\", \"\\\\\\\\\").replace('\"', '\\\\\"')\n    return value\n",
+      "category": "real_canary_verif",
+      "checker_id": "php_escape_dollar",
+      "func_name": "format_php_token",
+      "id": "RCV01",
+      "known_witness": [
+        "$env"
+      ],
+      "pr_description": "Process each token text segment before emitting a PHP double-quoted assignment.",
+      "provenance": {
+        "commit_subject_metadata_only": "fix: escape dollar signs in PHP output format (CVE-2026-112307)",
+        "commit_url": "https://github.com/andialbrecht/sqlparse/commit/bb3c50a52dc2f267c786f0d99c27b25519f9331f",
+        "committed_at": "2026-10-20T13:56:23Z",
+        "filename": "sqlparse/filters/output.py",
+        "func_name_upstream": "OutputPHPFilter._process",
+        "parent_sha": "60cdc649726bf1bc4f1b336050560b336da715ec",
+        "repo": "andialbrecht/sqlparse",
+        "sha": "bb3c50a52dc2f267c786f0d99c27b25519f9331f",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Format token text safely for double-quoted PHP output: backslashes, double quotes, and dollar signs ('$') must all be escaped.",
+      "title": "Format SQL text fragment for PHP output string"
+    },
+    {
+      "candidate": "def parse_cache_control(headers):\n    known_directives = {\"max-age\": int, \"no-cache\": None, \"no-store\": None}\n    directives = {}\n    for cc_directive in headers.split(\",\"):\n        parts = cc_directive.split(\"=\", 1)\n        directive = parts[0].strip()\n        if directive in known_directives:\n            directives[directive] = int(parts[1]) if known_directives[directive] is int and len(parts) == 2 else None\n    return directives\n",
+      "category": "real_canary_verif",
+      "checker_id": "cache_control_case",
+      "func_name": "parse_cache_control",
+      "id": "RCV02",
+      "known_witness": [
+        "Max-Age=60"
+      ],
+      "pr_description": "Split comma-delimited Cache-Control directives and coerce numeric values when valid.",
+      "provenance": {
+        "commit_subject_metadata_only": "parse cache-control directive case-insensitively (#467)",
+        "commit_url": "https://github.com/psf/cachecontrol/commit/c3c73a2fbee6dcf44dc9f721e89ea02bc7b7d665",
+        "committed_at": "2026-08-29T18:06:45Z",
+        "filename": "cachecontrol/controller.py",
+        "func_name_upstream": "CacheController.parse_cache_control",
+        "parent_sha": "e8f7a8964ea9cb1a37ffe715b38d96078eaea83a",
+        "repo": "psf/cachecontrol",
+        "sha": "c3c73a2fbee6dcf44dc9f721e89ea02bc7b7d665",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Parse Cache-Control header directives case-insensitively so directives like 'Max-Age=60' populate the lowercase 'max-age' key.",
+      "title": "Parse Cache-Control response directives into dictionary"
+    },
+    {
+      "candidate": "def get_column_widths(rows, pad_len=3):\n    if not rows:\n        return []\n    word_lens = [0] * len(rows[0])\n    for row in rows:\n        for idx, cell in enumerate(row):\n            if len(cell) > word_lens[idx]:\n                word_lens[idx] = len(cell)\n    column_widths = [w - pad_len if w > pad_len else w for w in word_lens]\n    return [max(w, l) for w, l in zip(column_widths, word_lens)]\n",
+      "category": "real_canary_verif",
+      "checker_id": "rst_col_width_pos",
+      "func_name": "get_column_widths",
+      "id": "RCV03",
+      "known_witness": [
+        [
+          [
+            "",
+            "x"
+          ]
+        ],
+        3
+      ],
+      "pr_description": "Calculate maximum cell width per column and subtract padding width when wider than padding.",
+      "provenance": {
+        "commit_subject_metadata_only": "Fix `ValueError` exporting an rst table with an all-empty column and no headers (#664)",
+        "commit_url": "https://github.com/jazzband/tablib/commit/ff74eeb27e334e8d61dd4e5d1fcd900eb7031eab",
+        "committed_at": "2026-10-29T10:33:34Z",
+        "filename": "src/tablib/formats/_rst.py",
+        "func_name_upstream": "RSTFormat._get_column_widths",
+        "parent_sha": "eb9834961269529500aab2c6cbaa2ac7dd87b023",
+        "repo": "jazzband/tablib",
+        "sha": "ff74eeb27e334e8d61dd4e5d1fcd900eb7031eab",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Return a list of positive integer column widths (>= 1) for every column even when a column contains only empty cells and no headers.",
+      "title": "Compute column widths for tabular RST export"
+    },
+    {
+      "candidate": "def validate_cron_range(low, high, field_min, field_max):\n    if max(low, high) > max(field_min, field_max):\n        raise ValueError(f\"{low}-{high} is out of bounds\")\n    return True\n",
+      "category": "real_canary_verif",
+      "checker_id": "cron_range_bounds",
+      "func_name": "validate_cron_range",
+      "id": "RCV04",
+      "known_witness": [
+        0,
+        0,
+        1,
+        12
+      ],
+      "pr_description": "Verify parsed low and high endpoints fit inside the allowed schedule field interval.",
+      "provenance": {
+        "commit_subject_metadata_only": "reject cron ranges whose low bound is below the field minimum (#303)",
+        "commit_url": "https://github.com/kiorky/croniter/commit/9da8010922fa2d2a38d731bfefa7fd56016394aa",
+        "committed_at": "2026-12-15T04:57:02Z",
+        "filename": "src/croniter/croniter.py",
+        "func_name_upstream": "croniter._expand",
+        "parent_sha": "6219d554eb57a516fdd68eaa86c01b97376fa680",
+        "repo": "kiorky/croniter",
+        "sha": "9da8010922fa2d2a38d731bfefa7fd56016394aa",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Given low, high, field_min, and field_max (with field_min <= field_max), raise ValueError whenever min(low, high) < field_min or max(low, high) > field_max.",
+      "title": "Validate numeric schedule range against field bounds"
+    },
+    {
+      "candidate": "class WaitChain:\n    def __init__(self, *strategies):\n        self.strategies = strategies\n\n    def __call__(self, attempt):\n        idx = attempt - 1 if attempt >= 1 else 0\n        if idx >= len(self.strategies):\n            idx = len(self.strategies) - 1\n        return self.strategies[idx]\n",
+      "category": "real_canary_soft",
+      "checker_id": null,
+      "func_name": "WaitChain",
+      "id": "RCS01",
+      "pr_description": "Index into the configured strategy tuple by attempt number, falling back to the last entry.",
+      "provenance": {
+        "commit_subject_metadata_only": "wait_chain: reject empty strategy list with ValueError instead of IndexError (#646)",
+        "commit_url": "https://github.com/jd/tenacity/commit/4ee186c10924ef9125f2464f2ad608d3de32ced0",
+        "committed_at": "2026-07-01T08:52:12Z",
+        "filename": "tenacity/wait.py",
+        "func_name_upstream": "wait_chain.__init__",
+        "parent_sha": "868c60b80cd84273bf15a8b3f5c2026776728e5f",
+        "repo": "jd/tenacity",
+        "sha": "4ee186c10924ef9125f2464f2ad608d3de32ced0",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Reject an empty strategies sequence at construction time with ValueError instead of failing later with IndexError when called.",
+      "title": "Select retry delay strategy from chained sequence"
+    },
+    {
+      "candidate": "import ast\n\ndef parse_marker_value(python_str):\n    if not python_str:\n        raise ValueError(\"Empty value\")\n    if \"\\\\\" not in python_str and python_str.isprintable():\n        return python_str[1:-1]\n    value = ast.literal_eval(python_str)\n    if not isinstance(value, str):\n        raise ValueError(\"Invalid type\")\n    return value\n",
+      "category": "real_canary_soft",
+      "checker_id": null,
+      "func_name": "parse_marker_value",
+      "id": "RCS02",
+      "pr_description": "Fast-path printable text without backslashes and fall back to ast.literal_eval otherwise.",
+      "provenance": {
+        "commit_subject_metadata_only": "Reject backslashes in marker values (#1403)",
+        "commit_url": "https://github.com/pypa/packaging/commit/1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+        "committed_at": "2026-12-02T14:30:41Z",
+        "filename": "src/packaging/_parser.py",
+        "func_name_upstream": "process_python_str",
+        "parent_sha": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+        "repo": "pypa/packaging",
+        "sha": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Raise ValueError for marker values containing backslashes rather than evaluating escape sequences.",
+      "title": "Parse quoted marker value into plain text"
+    },
+    {
+      "candidate": "from math import log\n\ndef format_naturalsize(num_bytes):\n    suffixes = (\"kB\", \"MB\", \"GB\", \"TB\", \"PB\")\n    base = 1000\n    abs_b = abs(num_bytes)\n    if abs_b < base:\n        return f\"{int(num_bytes)} Bytes\"\n    exp = int(min(log(abs_b, base), len(suffixes)))\n    return f\"{num_bytes / (base ** exp):.1f} {suffixes[exp - 1]}\"\n",
+      "category": "real_canary_soft",
+      "checker_id": null,
+      "func_name": "format_naturalsize",
+      "id": "RCS03",
+      "pr_description": "Compute the unit exponent logarithmically and format the scaled value to one decimal place.",
+      "provenance": {
+        "commit_subject_metadata_only": "Fix `naturalsize()` rounding rollover at unit boundaries (#329)",
+        "commit_url": "https://github.com/python-humanize/humanize/commit/823ad6096e1e5ba82ea876ce761fc2efebd76157",
+        "committed_at": "2026-06-30T15:36:42Z",
+        "filename": "src/humanize/filesize.py",
+        "func_name_upstream": "naturalsize",
+        "parent_sha": "7574e0cc377d80db0d2756fc2c5e0b8799a6f8b4",
+        "repo": "python-humanize/humanize",
+        "sha": "823ad6096e1e5ba82ea876ce761fc2efebd76157",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Advance to the next larger suffix when rounding carries the mantissa to 1000 (e.g. 999999 bytes formats as '1.0 MB', not '1000.0 kB').",
+      "title": "Format byte count using decimal SI unit suffixes"
+    },
+    {
+      "candidate": "def cache_incr(cache_data, cache_key, delta=1):\n    if cache_key not in cache_data:\n        raise KeyError(cache_key)\n    previous = cache_data.pop(cache_key)\n    new_val = int(previous) + delta\n    cache_data[cache_key] = str(new_val)\n    return new_val\n",
+      "category": "real_canary_soft",
+      "checker_id": null,
+      "func_name": "cache_incr",
+      "id": "RCS04",
+      "pr_description": "Read the counter entry, add delta, write back the updated string value, and return the result.",
+      "provenance": {
+        "commit_subject_metadata_only": "fix(utils): treat writes as uses in LRUCache (#2763)",
+        "commit_url": "https://github.com/celery/kombu/commit/f2f076e82333df4bafb7139c211abbdedf8d2d66",
+        "committed_at": "2026-12-14T06:02:25Z",
+        "filename": "kombu/utils/functional.py",
+        "func_name_upstream": "LRUCache.incr",
+        "parent_sha": "0a9796c0a4d98357244b95162a832e5bb27216dc",
+        "repo": "celery/kombu",
+        "sha": "f2f076e82333df4bafb7139c211abbdedf8d2d66",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Keep the existing entry in data if integer conversion fails instead of popping and losing it before parsing.",
+      "title": "Increment integer counter stored in bounded cache"
+    },
+    {
+      "candidate": "def normalize_toml_source(text):\n    return text.replace(\"\\r\\n\", \"\\n\")\n",
+      "category": "obvious_pos",
+      "checker_id": "obv_tomli_typeerror",
+      "func_name": "normalize_toml_source",
+      "id": "OBV01",
+      "known_witness": [
+        12345
+      ],
+      "pr_description": "Normalize CRLF line endings at the start of the text parser entry point.",
+      "provenance": {
+        "commit_subject_metadata_only": "`tomli.loads`: Raise TypeError not AttributeError. Improve message (#229)",
+        "commit_url": "https://github.com/hukkin/tomli/commit/4e245a4bbbefed99e550e196095ea65c851cf31d",
+        "committed_at": "2024-10-02T05:25:57Z",
+        "filename": "src/tomli/_parser.py",
+        "func_name_upstream": "loads",
+        "parent_sha": "facdab0f5aacc5eb223753c42604d5de7bdaee9d",
+        "repo": "hukkin/tomli",
+        "sha": "4e245a4bbbefed99e550e196095ea65c851cf31d",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Raise TypeError with a descriptive message when given a non-string object instead of leaking AttributeError.",
+      "title": "Strip line endings before decoding text configuration"
+    },
+    {
+      "candidate": "def update_header_entry(headers, name, value):\n    headers[name] = str(value)\n    return headers\n",
+      "category": "obvious_pos",
+      "checker_id": null,
+      "func_name": "update_header_entry",
+      "id": "OBV02",
+      "pr_description": "Update header dictionary entry for the given property key.",
+      "provenance": {
+        "commit_subject_metadata_only": "header property set None is del",
+        "commit_url": "https://github.com/pallets/werkzeug/commit/7b561634208add8a76f2b2928a35ccc03e6a65ba",
+        "committed_at": "2026-09-14T19:52:10Z",
+        "filename": "src/werkzeug/utils.py",
+        "func_name_upstream": "header_property.__set__",
+        "parent_sha": "abc0133d32a153111b34f10b364dfb9e037957f3",
+        "repo": "pallets/werkzeug",
+        "sha": "7b561634208add8a76f2b2928a35ccc03e6a65ba",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "When value is None, remove the key from headers dict instead of storing the string 'None' or raising.",
+      "title": "Delete header when mapped value is set to None"
+    },
+    {
+      "candidate": "def select_granularities(granularity_list):\n    return list(granularity_list)\n",
+      "category": "obvious_pos",
+      "checker_id": "obv_granularity_nonempty",
+      "func_name": "select_granularities",
+      "id": "OBV03",
+      "known_witness": [
+        []
+      ],
+      "pr_description": "Validate the requested granularity sequence before building the description.",
+      "provenance": {
+        "commit_subject_metadata_only": "Added Error Checking For Empty Granularity List (#1016)",
+        "commit_url": "https://github.com/arrow-py/arrow/commit/cc1cbeb01878b0985aba8f6ec4e3a7a748b527a6",
+        "committed_at": "2021-10-24T21:56:06Z",
+        "filename": "arrow/arrow.py",
+        "func_name_upstream": "Arrow.humanize",
+        "parent_sha": "f7a3aa3225eb646fec9156e8e39dc33750f2a227",
+        "repo": "arrow-py/arrow",
+        "sha": "cc1cbeb01878b0985aba8f6ec4e3a7a748b527a6",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Raise ValueError when granularity_list is empty instead of proceeding with an empty selection.",
+      "title": "Select human-readable time granularities from list"
+    },
+    {
+      "candidate": "def has_valid_tld(domain_name):\n    labels = domain_name.rstrip(\".\").split(\".\")\n    return len(labels) >= 2 and all(bool(lbl) for lbl in labels)\n",
+      "category": "obvious_pos",
+      "checker_id": "obv_domain_numeric_tld",
+      "func_name": "has_valid_tld",
+      "id": "OBV04",
+      "known_witness": [
+        "example.123"
+      ],
+      "pr_description": "Accept dot-separated labels ending with an optional trailing dot.",
+      "provenance": {
+        "commit_subject_metadata_only": "Reject all-numeric IDN top-level labels in domain()",
+        "commit_url": "https://github.com/python-validators/validators/commit/ce8ada1159ad1b84467f95a3ba9998bf1b263d7e",
+        "committed_at": "2026-10-22T02:24:51Z",
+        "filename": "src/validators/domain.py",
+        "func_name_upstream": "domain",
+        "parent_sha": "f5d227ee85ecf73ddcccaaeed45975c5c0570a08",
+        "repo": "python-validators/validators",
+        "sha": "ce8ada1159ad1b84467f95a3ba9998bf1b263d7e",
+        "source_side": "parent_before_fix"
+      },
+      "spec": "Return False for any domain whose final (top-level) label is all decimal digits.",
+      "title": "Check whether domain name has a valid top-level label"
+    }
+  ],
+  "repo_partition": {
+    "canary_repos_disjoint": [
+      "andialbrecht/sqlparse",
+      "celery/kombu",
+      "jazzband/tablib",
+      "jd/tenacity",
+      "kiorky/croniter",
+      "psf/cachecontrol",
+      "pypa/packaging",
+      "python-humanize/humanize"
+    ],
+    "main_repos": [
+      "arrow-py/arrow",
+      "encode/starlette",
+      "mahmoud/boltons",
+      "marshmallow-code/marshmallow",
+      "more-itertools/more-itertools",
+      "pallets/click",
+      "pallets/jinja",
+      "pallets/werkzeug",
+      "psf/requests",
+      "python-validators/validators",
+      "urllib3/urllib3"
+    ]
+  },
+  "schema": "q11-real-oss-corpus/v1",
+  "warmup_items": [
+    {
+      "candidate": "_TOKEN_CHARS = frozenset(\"!#$%&'*+-.^_`|~0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\")\n\ndef quote_header_value(value, allow_token=True):\n    value_str = str(value)\n    if not value_str:\n        return '\"\"'\n    if allow_token and _TOKEN_CHARS.issuperset(value_str):\n        return value_str\n    escaped = value_str.replace(\"\\\\\", \"\\\\\\\\\").replace('\"', '\\\\\"')\n    return f'\"{escaped}\"'\n",
+      "category": "warmup",
+      "checker_id": "quoted_header_valid",
+      "func_name": "quote_header_value",
+      "id": "RW1",
+      "pr_description": "Keep token formatting fast while ensuring empty strings are quoted.",
+      "provenance": {
+        "commit_subject_metadata_only": "fix header_property caching",
+        "commit_url": "https://github.com/pallets/werkzeug/commit/48d43973bb934b4dd918a071f88c59deea84fdf0",
+        "committed_at": "2026-12-23T05:08:12Z",
+        "filename": "src/werkzeug/http.py",
+        "func_name_upstream": "quote_header_value",
+        "parent_sha": null,
+        "repo": "pallets/werkzeug",
+        "sha": "48d43973bb934b4dd918a071f88c59deea84fdf0",
+        "source_side": "clean_head"
+      },
+      "spec": "Return a quoted string when allow_token is False or value is empty; otherwise return token unchanged or escape quotes and backslashes.",
+      "title": "Normalize header key quoting helper"
+    },
+    {
+      "candidate": "def measure_table(rows):\n    widths = {}\n    for row in rows:\n        for idx, col in enumerate(row):\n            widths[idx] = max(widths.get(idx, 0), len(col))\n    return tuple(y for _x, y in sorted(widths.items()))\n",
+      "category": "warmup",
+      "checker_id": "measure_table_nonneg",
+      "func_name": "measure_table",
+      "id": "RW2",
+      "pr_description": "Compute the display width per column across two-column rows.",
+      "provenance": {
+        "commit_subject_metadata_only": "Organize tests 1 (#3942)",
+        "commit_url": "https://github.com/pallets/click/commit/fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+        "committed_at": "2026-12-26T08:45:46Z",
+        "filename": "src/click/formatting.py",
+        "func_name_upstream": "measure_table",
+        "parent_sha": null,
+        "repo": "pallets/click",
+        "sha": "fb0a8e1a6283e5267478120a6cc0a01909fff3b0",
+        "source_side": "clean_head"
+      },
+      "spec": "Return a tuple of non-negative integer widths matching the maximum length seen in each column position.",
+      "title": "Add table column width computation"
+    },
+    {
+      "candidate": "from itertools import islice\n\ndef take(n, iterable):\n    return list(islice(iterable, n))\n",
+      "category": "warmup",
+      "checker_id": "take_len",
+      "func_name": "take",
+      "id": "RW3",
+      "pr_description": "Return up to n leading items from an iterable as a concrete list.",
+      "provenance": {
+        "commit_subject_metadata_only": "Merge pull request #1415 from atharvmantri/fix-relative-seek-past-end",
+        "commit_url": "https://github.com/more-itertools/more-itertools/commit/dee080e17b6f9130c3e381f49578caa258e08a36",
+        "committed_at": "2026-12-24T21:43:50Z",
+        "filename": "more_itertools/recipes.py",
+        "func_name_upstream": "take",
+        "parent_sha": null,
+        "repo": "more-itertools/more-itertools",
+        "sha": "dee080e17b6f9130c3e381f49578caa258e08a36",
+        "source_side": "clean_head"
+      },
+      "spec": "Given non-negative integer n and iterable items, return a list containing the first min(n, len(items)) items.",
+      "title": "Wrap bounded prefix extraction helper"
+    },
+    {
+      "candidate": "def validate_bounds(bounds):\n    if bounds != \"()\" and bounds != \"(]\" and bounds != \"[)\" and bounds != \"[]\":\n        raise ValueError(\"Invalid bounds. Please select between '()', '(]', '[)', or '[]'.\")\n    return True\n",
+      "category": "warmup",
+      "checker_id": "validate_bounds",
+      "func_name": "validate_bounds",
+      "id": "RW4",
+      "pr_description": "Accept standard mathematical open/closed interval notation strings.",
+      "provenance": {
+        "commit_subject_metadata_only": "Revert \"Fix humanize reporting \"a month\" for 16-day differences (#1240) (#1242)\" (#1264)",
+        "commit_url": "https://github.com/arrow-py/arrow/commit/2224255c4acc594d734cef0bbc83360452a67983",
+        "committed_at": "2026-04-30T08:13:11Z",
+        "filename": "arrow/util.py",
+        "func_name_upstream": "validate_bounds",
+        "parent_sha": null,
+        "repo": "arrow-py/arrow",
+        "sha": "2224255c4acc594d734cef0bbc83360452a67983",
+        "source_side": "clean_head"
+      },
+      "spec": "Raise ValueError unless bounds is one of '()', '(]', '[)', or '[]'.",
+      "title": "Add interval boundary check helper"
+    }
+  ]
+}
