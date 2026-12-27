@@ -6,7 +6,7 @@
 - Includes **14** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **247** (mapped: **220**, `unmapped_yet`: **27**)
-- Lean anchors verified: **2883/2883**
+- Lean anchors verified: **2884/2884**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **434** (isolated dynamics: **0**)

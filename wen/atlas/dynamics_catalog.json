@@ -6698,7 +6698,8 @@
         "Dao.Alignment.Quantitative.GradedRiskVerification.strictNpBeatsBaselinesIff",
         "Dao.Alignment.Quantitative.GradedRiskVerification.composedMeanEnvelope",
         "Dao.Alignment.Quantitative.GradedRiskVerification.lowPrevalenceTailBreachWitness",
-        "Dao.Alignment.Quantitative.GradedRiskVerification.composedMeanTailAndUtilityGuard"
+        "Dao.Alignment.Quantitative.GradedRiskVerification.composedMeanTailAndUtilityGuard",
+        "Dao.Alignment.Quantitative.GradedRiskVerification.strictNpComposedEnvelopeAndTailGuard"
       ],
       "pillar": "P4",
       "wall": "W2",
