@@ -57,16 +57,18 @@ Optional 14-day JSONL kill-criterion log (hook mode defaults to `~/.local/state/
 
 ## 2. GitHub Actions PR Review Setup
 
-Pair standard scanners with `CODEOWNERS` and the delta card (human-review aid, not auto-block):
+Pair standard scanners with `CODEOWNERS` and the live full-tree workflow lattice diff (human-review aid, not auto-block):
 
 ```bash
 # Install / run off-the-shelf CI scanners
 actionlint .github/workflows/*.yml
 zizmor .github/workflows/
 
-# Emit deterministic workflow delta card for a PR range
-python3 -B -O mirror/tools/gha_delta_card.py --git-range BASE..HEAD
+# Emit deterministic full-tree workflow permission-lattice & inventory diff for a PR range
+python3 -B -O -m mirror workflow-lattice --range BASE..HEAD --json
 ```
+
+> **Gap note (`workflow_lattice.py`):** Comment-preserving inline suppression deltas (`# zizmor: ignore`, `# actionlint-disable`, `# poutine: ignore`, `# nosec`) are not yet tracked by [`mirror/guards/workflow_lattice.py`](../guards/workflow_lattice.py). Keep reading `git diff .github/workflows` alongside the JSON report for suppression-comment changes.
 
 `.github/CODEOWNERS`:
 
@@ -95,7 +97,7 @@ Use a single strong reviewer plus deterministic test witnesses instead of weak m
 2. **Uselessness:** `0` genuine near-misses, ignored-file catches, or salvage saves in 14 active multi-worktree days, OR native Claude Code deny/ask rules duplicate `100%` of triggers.
 3. **Scope creep (`DE-14`/`DE-41`):** Anyone starts adding a shell AST parser, taint tracker, or whole-repo snapshot hash to chase bypasses.
 
-**14-day hard-kill criteria — `gha_delta_card.py`** (stop & remove if ANY triggers):
+**14-day hard-kill criteria — `workflow-lattice` PR review step** (stop & remove from daily PR checklist if ANY triggers):
 
-1. `> 80%` of emitted PR delta cards are ignored without reviewer action over 14 days.
+1. `> 80%` of emitted PR workflow-lattice reports are ignored without reviewer action over 14 days.
 2. `0` unique issues caught beyond `zizmor` + `actionlint` + `git diff .github/workflows`.
