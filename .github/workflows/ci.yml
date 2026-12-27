@@ -561,6 +561,12 @@ jobs:
           done < <(find Dao/Core Dao/Alignment/Theory Dao/Alignment/Governance Dao/Alignment/Runtime \
                         Dao/Alignment/Evidence Dao/Learning/Discrete -name '*.lean' | sort)
           LAKE_ARTIFACT_CACHE=true lake --offline --no-build build "${ZERO_MATHLIB_TARGETS[@]}"
+      # leanchecker replays compiled .olean files through Lean's own C++ kernel family
+      # (SINGLE_KERNEL_CHECKED — distinct from independent nanoda_bin). In v4.30.0-rc2,
+      # the binary accepts `--fresh`, `--verbose`, and module name(s) (no `--help`).
+      - name: Replay Dao.Alignment.Spine with leanchecker (--fresh)
+        working-directory: formal
+        run: lake env leanchecker --fresh Dao.Alignment.Spine
 
   mirror-and-docs:
     name: Open Mirror (Stdlib + Active WASM Locks) & Docs Integrity

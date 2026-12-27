@@ -1,6 +1,11 @@
-//! Exact computable `WireNodeCert` predicates matching `formal/Dao/Alignment/Runtime/AuditGuard.lean`
-//! (`bitAt`, `masksDisjointBits`, `allBackwardClosed`, `checkCutMask`,
-//! `checkNoPolicyToShieldEdge`, `checkTaintPath`), bounded to `u64` (`num_nodes <= 64`).
+//! Exact computable `WireNodeCert` **v1** predicates matching
+//! `AuditGuard.WireNodeCert` (`formal/Dao/Alignment/Runtime/AuditGuard.lean:1013`):
+//! `bitAt`, `masksDisjointBits`, `allBackwardClosed`, `checkCutMask`,
+//! `checkNoPolicyToShieldEdge`, and `checkTaintPath`, bounded to `u64` (`num_nodes <= 64`).
+//!
+//! Scope & TCB note: this module mirrors `WireNodeCert` **v1** ONLY — it does NOT mirror
+//! `WireNodeCertV2` (`formal/Dao/Alignment/Runtime/AuditGuard.lean:1714`) or
+//! `Dao.Alignment.Runtime.CoupledAuditCut`. Rust-to-Lean refinement remains outside Lean's TCB.
 
 use alloc::vec::Vec;
 
