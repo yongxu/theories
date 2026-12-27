@@ -2356,6 +2356,8 @@ def check_dead_ends_atlas_parity(dedata: dict[str, Any], adata: dict[str, Any]) 
     parity_fields = (
         *DEAD_ENDS_ORIGINAL_FIELDS,
         *DEAD_ENDS_STATUS_FIELDS,
+        "archetype",
+        "evidence_commit",
         "failure_class",
         "rules",
         "rules_note",
@@ -2398,6 +2400,15 @@ def check_dead_ends_immutable_commits(
             errs.append(f"dead_ends.json {it_id} status_as_of must be 10-40 char commit hex, got {as_of!r}")
         else:
             shas_to_check.append((f"{it_id}.status_as_of", as_of.strip()))
+
+        ev_commit = it.get("evidence_commit")
+        if ev_commit is not None:
+            if not isinstance(ev_commit, str) or not IMMUTABLE_COMMIT_HEX_RE.fullmatch(ev_commit.strip()):
+                errs.append(
+                    f"dead_ends.json {it_id}.evidence_commit must be 10-40 char commit hex, got {ev_commit!r}"
+                )
+            else:
+                shas_to_check.append((f"{it_id}.evidence_commit", ev_commit.strip()))
         raw_log = it.get("log")
         if raw_log is not None and not isinstance(raw_log, list):
             errs.append(f"dead_ends.json {it_id}.log must be a list")
@@ -2556,8 +2567,48 @@ def _parse_red_lines_md(rl_text: str) -> tuple[dict[str, set[str]], list[str]]:
     return rl_to_des, errs
 
 
+def _parse_red_lines_quick_index(rl_text: str) -> tuple[dict[str, set[str]], list[str]]:
+    """Parse docs/RED-LINES.zh.md quick-index table rows mapping RL-xx -> basis DE ID set."""
+    errs: list[str] = []
+    idx_to_des: dict[str, set[str]] = {}
+    cleaned = _strip_markdown_fenced_blocks(rl_text)
+    for lineno, line in enumerate(cleaned.splitlines(), start=1):
+        m = re.match(r"^\|\s*\[`(RL-[^`]+)`\]\([^)]+\)\s*\|", line)
+        if not m:
+            continue
+        rl_id = m.group(1).strip()
+        if not RED_LINE_ID_PATTERN.fullmatch(rl_id):
+            errs.append(f"docs/RED-LINES.zh.md:{lineno}: malformed quick-index rule id {rl_id!r}")
+            continue
+        if rl_id in idx_to_des:
+            errs.append(f"docs/RED-LINES.zh.md:{lineno}: duplicate quick-index row for {rl_id}")
+            continue
+        cols = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cols) < 6:
+            errs.append(
+                f"docs/RED-LINES.zh.md:{lineno}: quick-index row for {rl_id} has {len(cols)} columns (expected >= 6)"
+            )
+            idx_to_des[rl_id] = set()
+            continue
+        basis_col = cols[-1].strip().strip("`").strip()
+        if not basis_col:
+            errs.append(f"docs/RED-LINES.zh.md:{lineno}: quick-index row for {rl_id} has empty basis column")
+            idx_to_des[rl_id] = set()
+            continue
+        tokens = [tok.strip() for tok in basis_col.split(",") if tok.strip()]
+        bad_tokens = [tok for tok in tokens if not RED_CARD_ID_PATTERN.fullmatch(tok)]
+        if bad_tokens:
+            errs.append(
+                f"docs/RED-LINES.zh.md:{lineno}: quick-index row for {rl_id} has malformed DE token(s): {bad_tokens}"
+            )
+        idx_to_des[rl_id] = set(tokens)
+    if not idx_to_des:
+        errs.append("docs/RED-LINES.zh.md parsed zero quick-index RL-xx table rows")
+    return idx_to_des, errs
+
+
 def check_rl_de_bidirectional_and_evidence(root: Path, dedata: dict[str, Any]) -> list[str]:
-    """Check 3: Bidirectional RL-xx <-> DE-xx parity plus revision-scoped evidence validation."""
+    """Check 3: Bidirectional RL-xx <-> DE-xx parity (incl. quick-index) plus revision-scoped evidence validation."""
     errs: list[str] = []
     rl_path = root / "docs" / "RED-LINES.zh.md"
     if not rl_path.is_file() or rl_path.is_symlink():
@@ -2569,8 +2620,23 @@ def check_rl_de_bidirectional_and_evidence(root: Path, dedata: dict[str, Any]) -
 
     rl_to_des, parse_errs = _parse_red_lines_md(rl_text)
     errs.extend(parse_errs)
+    quick_idx_to_des, idx_errs = _parse_red_lines_quick_index(rl_text)
+    errs.extend(idx_errs)
     if not rl_to_des:
         return errs
+    if quick_idx_to_des:
+        for rl_id in sorted(set(rl_to_des.keys()) | set(quick_idx_to_des.keys())):
+            if rl_id not in quick_idx_to_des:
+                errs.append(f"docs/RED-LINES.zh.md quick-index missing row for {rl_id}")
+            elif rl_id not in rl_to_des:
+                errs.append(f"docs/RED-LINES.zh.md quick-index has orphan row for {rl_id}")
+            elif quick_idx_to_des[rl_id] != rl_to_des[rl_id]:
+                only_in_idx = sorted(quick_idx_to_des[rl_id] - rl_to_des[rl_id])
+                only_in_card = sorted(rl_to_des[rl_id] - quick_idx_to_des[rl_id])
+                errs.append(
+                    f"docs/RED-LINES.zh.md quick-index vs card basis mismatch for {rl_id}: "
+                    f"only_in_index={only_in_idx}, only_in_card={only_in_card}"
+                )
 
     de_items = [it for it in dedata.get("items", []) if isinstance(it, dict)]
     known_de_ids = {
@@ -2631,7 +2697,11 @@ def check_rl_de_bidirectional_and_evidence(root: Path, dedata: dict[str, Any]) -
         if num >= 45:
             ev_list = it.get("evidence")
             if isinstance(ev_list, list):
-                ev_commit = str(it.get("status_as_of") or "").strip() or None
+                raw_ev_commit = it.get("evidence_commit")
+                if isinstance(raw_ev_commit, str) and raw_ev_commit.strip():
+                    ev_commit: str | None = raw_ev_commit.strip()
+                else:
+                    ev_commit = str(it.get("status_as_of") or "").strip() or None
                 for e_idx, ev in enumerate(ev_list):
                     if isinstance(ev, str):
                         errs.extend(
@@ -2669,11 +2739,13 @@ def check_dead_ends_anti_immunization_and_summary(dedata: dict[str, Any]) -> lis
     by_grade: dict[str, int] = {}
     by_action: dict[str, int] = {}
     by_status: dict[str, int] = {}
+    by_archetype: dict[str, int] = {}
     for it in items:
         de_id = str(it.get("id") or "?")
         g = it.get("grade")
         a = it.get("action")
         s = it.get("status")
+        arch = it.get("archetype")
         if not isinstance(g, str) or not g:
             errs.append(f"dead_ends.json {de_id} missing non-empty 'grade'")
         else:
@@ -2686,6 +2758,16 @@ def check_dead_ends_anti_immunization_and_summary(dedata: dict[str, Any]) -> lis
             errs.append(f"dead_ends.json {de_id} missing non-empty 'status'")
         else:
             by_status[s] = by_status.get(s, 0) + 1
+        if arch is None:
+            if RED_CARD_ID_PATTERN.fullmatch(de_id):
+                errs.append(f"dead_ends.json {de_id} missing non-empty 'archetype'")
+        elif not isinstance(arch, str) or arch not in KNOWN_ARCHETYPE_KEYS:
+            errs.append(
+                f"dead_ends.json {de_id} invalid archetype {arch!r} "
+                f"(expected one of {sorted(KNOWN_ARCHETYPE_KEYS)})"
+            )
+        else:
+            by_archetype[arch] = by_archetype.get(arch, 0) + 1
         raw_log = it.get("log")
         if raw_log is not None and not isinstance(raw_log, list):
             errs.append(f"dead_ends.json {de_id}.log must be a list")
@@ -2737,12 +2819,21 @@ def check_dead_ends_anti_immunization_and_summary(dedata: dict[str, Any]) -> lis
             errs.append(
                 f"dead_ends.json summary.by_archetype sum={sum(by_arch.values())} != len(items)={len(items)}"
             )
+        if by_arch != by_archetype:
+            errs.append(
+                f"dead_ends.json summary.by_archetype={by_arch!r} != derived {by_archetype!r}"
+            )
     return errs
 
 
 # S5_DE30_LINT_BEGIN
 def check_runtime_de30_boundary_lint(root: Path, *, require_all_targets: bool = True) -> list[str]:
-    """Check 5: Reject bare DE-30 trust-boundary tags (incl. CJK-adjacent) in active runtime files."""
+    """Check 5: Reject bare DE-30 trust-boundary tags (incl. CJK-adjacent) in active runtime files.
+
+    `require_all_targets=True` is fail-closed: archiving, moving, or removing any mirror/ or
+    wen/scripts path listed in `RUNTIME_DE30_SCAN_TARGETS` requires updating that tuple in the
+    same change.
+    """
     errs: list[str] = []
     for rel_target in RUNTIME_DE30_SCAN_TARGETS:
         target = root / rel_target

@@ -133,14 +133,18 @@ python3 -B -O history/archaeology/build_atlas.py --strict
    - 抢救分支对象：`refs/salvage/<ref>:<path>`
    - 其他分支/工作树：`branch:<branch-name>` 或 `branch:<branch-name>:<path>`
 5. **`evidence`**：非空字符串数组，列出可核验的提交哈希、标签名、`git show` 路径或 `file:line` 锚点。
-6. **红牌新鲜度、分类、规则映射与追加式日志（`status*` / `failure_class` / `rules` / `log[]`）**：
-   - `status`（编号红牌 `^DE-\d{2,}$` 必填）：`standing` | `narrowed` | `resolved`（`resolved` 必带 `resolved_by`；`narrowed` 必带 `status_detail`）。
-   - `status_as_of`（编号红牌 `^DE-\d{2,}$` **必填**，顶层与 `log[].commit` 同规）：必须为本地可解析的不可变小写十六进制 git commit SHA（10–40 位），禁止使用浮动分支名如 `"main"` 或未解析标签。
+6. **红牌新鲜度、分类、规则映射与追加式日志（`status*` / `archetype` / `evidence_commit` / `failure_class` / `rules` / `log[]`）**：
+   - 规范编号红牌 ID 正则（与 `docs/KEYS.toml`、`build_atlas.py`、`query.py`、`cutover_verify.py` 统一）：`^DE-(?:0[1-9]|[1-9]\d+)$`（拒绝 `DE-0`、`DE-1`、`DE-00`、`DE-048` 等非规范补零或单位数写法）。
+   - `status`（规范编号红牌必填）：`standing` | `narrowed` | `resolved`（`resolved` 必带 `resolved_by`；`narrowed` 必带 `status_detail`）。
+   - `status_as_of`（规范编号红牌 **必填**，顶层与 `log[].commit` 同规）：必须为本地可解析的不可变小写十六进制 git commit SHA（10–40 位），禁止使用浮动分支名如 `"main"` 或未解析标签。
+   - `archetype`（`dead_ends.json` 规范编号红牌 **必填**，6 选 1）：`baked_in_premises_and_vacuity` | `toy_model_and_meta_guojiajia_loops` | `synthetic_overiteration_and_metric_drift` | `real_world_empirical_defeats` | `engineering_hollowness_and_packaging_inflation` | `cutover_and_governance_pathologies`。
+   - `evidence_commit`（`DE-45+` 钉死证据快照，10–40 位小写十六进制 git commit SHA，且须为 `HEAD` 祖先）：`cutover_verify.py` 在 `evidence_commit` 处校验每条 `HEAD:` 证据路径（仅在省略 `evidence_commit` 时回退至 `status_as_of`）；`atlas.json` 与 `dead_ends.json` 逐字段核对 `archetype` 与 `evidence_commit` 一致性。
    - `status_note` / `resolved_by` / `status_detail` / `rules_note`（可选非空字符串）。
    - `failure_class`（可选，纯治理卡如 `DE-32`/`DE-33` 可省略或为 `null`）：`A`、`B`、`C` 或其 `+` 组合（如 `B+C`、`C+A`）。
-   - `rules`（可选，与 `docs/RED-LINES.zh.md` 双向对应）：`^RL-\d{2,}$` 字符串数组。
+   - `rules`（可选，与 `docs/RED-LINES.zh.md` 详则 `basis:` 及顶部快速扫描索引 `依据` 三方双向对应）：`^RL-(?:0[1-9]|[1-9]\d+)$` 字符串数组。
    - `log`（可选，**只追加不删改**；由 `cutover_verify.py` 对 `--diff-range` 基线强制前缀校验）：对象数组，每项含必填 `date`（非空字符串）、`commit`（10–40 位小写十六进制 commit SHA）、`kind`（`fold` | `correction` | `counterevidence` | `status`）、`note`（非空字符串），以及可选 `ref`、`class`、`residual_defect`。**硬约束**：当 `kind == "correction"` 时，必须提供非空 `residual_defect`（反免疫必答题：剥离一切不可能性定理引用后，仍存在的经验失败或测量缺陷是什么）。
-   - `summary.by_archetype`：人工归类历史汇总（非逐条字段自动派生）；`cutover_verify.py` 校验严格非负整数键值及总和等于 `len(items)`。
+   - `summary.by_archetype`：由逐条 `items[].archetype` **自动派生**；`build_atlas.py` 与 `cutover_verify.py` 均强制校验严格非负整数键值及**逐键精确相等**（不仅校验总和等于 `len(items)`）。
+   - 运行时 `DE-30` 边界 lint（`check_runtime_de30_boundary_lint`）：默认 `require_all_targets=True`（fail-closed）；若归档、移动或删除 `RUNTIME_DE30_SCAN_TARGETS` 中列出的任何 `mirror/` 或 `wen/scripts` 目标路径，必须在同一次改动内同步更新 `RUNTIME_DE30_SCAN_TARGETS`。
 7. **可选扩展字段**：允许按需附加领域元信息（如 `lineage`、`species`、`pass_defeat`、`notes`、`related_paths`、`history_path`），`build_atlas.py` 在校验必填项与枚举后会完整透传至 `atlas.json`。
 
 ### 5.2 分期时间线文件（`data/epochs.json`）

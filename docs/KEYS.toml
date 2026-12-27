@@ -4,7 +4,7 @@ schema = 1
 
 keys = [
   { name = "loop-row",      pattern = '^L([1-9]|1[0-5])$',   home = "docs/LOOP.md",   note = "L1-L15 alignment ledger rows (R1-R4 receipts)" },
-  { name = "red-card",      pattern = '^DE-\d{2,}$', home = "history/archaeology/ledgers/dead-ends-and-retractions.zh.md", note = "DE-01..DE-N; per-card status in history/archaeology/data/dead_ends.json" },
+  { name = "red-card",      pattern = '^DE-(?:0[1-9]|[1-9]\d+)$', home = "history/archaeology/ledgers/dead-ends-and-retractions.zh.md", note = "DE-01..DE-N; per-card status in history/archaeology/data/dead_ends.json" },
   { name = "red-line",      pattern = '^RL-\d{2,}$', home = "docs/RED-LINES.zh.md", note = "Active operational red-line rule cards (RL-01..RL-10); sole active authority" },
   { name = "boundary",      pattern = '^B-(TCB|INPUT|ORACLE)$', home = "docs/TCB-ASSUMPTIONS.zh.md", note = "Orthogonal runtime trust-boundary keys replacing overloaded bare DE-30 labels" },
   { name = "empirical-id",  pattern = '^(EX[1-9]|TR2|LA4|AD1|UE31b|MQ[1-7]|EV1[89]|MIR-RRI-[12]|MIR-HW-(1|P1)|DECONFOUND-V2|TR2-L5|EBS-SNOW-CRAB-V1)$', home = "empirical/TESTS.md", note = "registered trials" },

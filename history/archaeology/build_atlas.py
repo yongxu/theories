@@ -96,7 +96,16 @@ ASSET_SOURCES: tuple[tuple[str, str], ...] = (
 # Optional per-card freshness fields (red-card / historical verdict status overlay).
 STATUSES: tuple[str, ...] = ("standing", "narrowed", "resolved")
 STATUS_SET: frozenset[str] = frozenset(STATUSES)
-RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2,}$")
+ARCHETYPES: tuple[str, ...] = (
+    "baked_in_premises_and_vacuity",
+    "toy_model_and_meta_guojiajia_loops",
+    "synthetic_overiteration_and_metric_drift",
+    "real_world_empirical_defeats",
+    "engineering_hollowness_and_packaging_inflation",
+    "cutover_and_governance_pathologies",
+)
+ARCHETYPE_SET: frozenset[str] = frozenset(ARCHETYPES)
+RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-(?:0[1-9]|[1-9]\d+)$")
 RULE_ID_RE: re.Pattern[str] = re.compile(r"^RL-\d{2,}$")
 COMMIT_HEX_RE: re.Pattern[str] = re.compile(r"^[0-9a-f]{10,40}$")
 FAILURE_CLASS_RE: re.Pattern[str] = re.compile(r"^[ABC](?:\+[ABC])*$")
@@ -108,6 +117,8 @@ OPTIONAL_STRING_ITEM_FIELDS: tuple[str, ...] = (
     "status_note",
     "status_as_of",
     "rules_note",
+    "archetype",
+    "evidence_commit",
 )
 
 REQUIRED_ITEM_FIELDS: tuple[str, ...] = (
@@ -793,6 +804,31 @@ def validate_asset_section(
             ov = item.get(opt)
             if ov is not None and (not isinstance(ov, str) or not ov.strip()):
                 errors.append(f"{ctx} ({id_label}): '{opt}' must be a non-empty string when present")
+
+        archetype = item.get("archetype")
+        if archetype is None:
+            if (
+                section_name == "dead_ends"
+                and isinstance(item_id, str)
+                and RED_CARD_ID_RE.fullmatch(item_id.strip())
+            ):
+                errors.append(
+                    f"{ctx} ({id_label}): numbered red card must carry 'archetype' "
+                    f"({'/'.join(ARCHETYPES)})"
+                )
+        elif not isinstance(archetype, str) or archetype.strip() not in ARCHETYPE_SET:
+            errors.append(
+                f"{ctx} ({id_label}): invalid archetype {archetype!r} "
+                f"(expected one of {', '.join(ARCHETYPES)})"
+            )
+
+        ev_commit = item.get("evidence_commit")
+        if ev_commit is not None:
+            if not isinstance(ev_commit, str) or not COMMIT_HEX_RE.fullmatch(ev_commit.strip()):
+                errors.append(
+                    f"{ctx} ({id_label}): 'evidence_commit' must be a lowercase hex commit hash "
+                    f"(10-40 chars), got {ev_commit!r}"
+                )
 
         fclass = item.get("failure_class")
         if fclass is not None:
@@ -3363,6 +3399,29 @@ def build_atlas(
         )
         section_items[section_name] = items
         all_items.extend(items)
+        if section_name == "dead_ends":
+            arch_counts: dict[str, int] = {}
+            for de_item in items:
+                arch_val = de_item.get("archetype")
+                if isinstance(arch_val, str) and arch_val in ARCHETYPE_SET:
+                    arch_counts[arch_val] = arch_counts.get(arch_val, 0) + 1
+            derived_by_archetype: dict[str, int] = {
+                a: arch_counts[a] for a in ARCHETYPES if arch_counts.get(a, 0) > 0
+            }
+            declared_summary = source_summaries.get("dead_ends")
+            if isinstance(declared_summary, dict):
+                declared_by_arch = declared_summary.get("by_archetype")
+                if declared_by_arch is not None and declared_by_arch != derived_by_archetype:
+                    errors.append(
+                        f"dead_ends.json summary.by_archetype={declared_by_arch!r} "
+                        f"!= derived {derived_by_archetype!r}"
+                    )
+                source_summaries["dead_ends"] = {
+                    **declared_summary,
+                    "by_archetype": derived_by_archetype,
+                }
+            else:
+                source_summaries["dead_ends"] = {"by_archetype": derived_by_archetype}
 
     lean_items = section_items.get("lean_pre_v1", []) + section_items.get("lean_post_v1", [])
     lean_summary = compute_item_summary(lean_items)

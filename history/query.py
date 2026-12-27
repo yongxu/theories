@@ -87,7 +87,7 @@ OLD_WORKING_COPIES_RE: re.Pattern[str] = re.compile(
     r"/runs?/|-runs/|/history/(?!becoming/)|/development/|/sources/|-verification/"
 )
 
-RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2,}$")
+RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-(?:0[1-9]|[1-9]\d+)$")
 
 # Bilingual / spelling aliases: a query equal (case-insensitive) to any member searches all members.
 ALIAS_GROUPS: tuple[tuple[str, ...], ...] = (

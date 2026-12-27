@@ -247,9 +247,16 @@ class HistoryQueryRegressionTests(unittest.TestCase):
         self.assertEqual(ids[0], "DE-01")
         self.assertGreaterEqual(len(ids), 44)
 
+        self.assertIsNotNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-01"))
+        self.assertIsNotNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-48"))
         self.assertIsNotNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-100"))
         self.assertIsNotNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-999"))
+        self.assertIsNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-0"))
         self.assertIsNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-1"))
+        self.assertIsNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-00"))
+        self.assertIsNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-048"))
+        self.assertIsNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-0100"))
+        self.assertNotIn("DE-048", ids)
 
         all_red = _run_json(["--red-cards", "--limit", "200"])
         self.assertEqual(all_red["atlas_total_matched"], expected_all_red)

@@ -1629,6 +1629,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
                     "evidence": ["HEAD:docs/RED-LINES.zh.md"],
                     "status": "standing",
                     "status_as_of": commit,
+                    "archetype": "baked_in_premises_and_vacuity",
                     "failure_class": "A",
                     "rules": ["RL-01"],
                     "log": [
@@ -1731,10 +1732,14 @@ class TestS5GovernanceChecks(unittest.TestCase):
         atlas["items"][0]["log"] = []
         atlas["items"][0]["status"] = "resolved"
         atlas["items"][0]["value_verdict"] = "rewritten"
+        atlas["items"][0]["archetype"] = "real_world_empirical_defeats"
+        atlas["items"][0]["evidence_commit"] = "deadbeef00"
         errs = CV.check_dead_ends_atlas_parity(de, atlas)
         self.assertTrue(any("DE-01.log drifted" in e for e in errs), errs)
         self.assertTrue(any("DE-01.status drifted" in e for e in errs), errs)
         self.assertTrue(any("DE-01.value_verdict drifted" in e for e in errs), errs)
+        self.assertTrue(any("DE-01.archetype drifted" in e for e in errs), errs)
+        self.assertTrue(any("DE-01.evidence_commit drifted" in e for e in errs), errs)
 
         for bad_id in ("DE-048", "DX-48", " DE-48 "):
             bad_items = [{"id": bad_id, "status": "standing", "status_as_of": "218a66b2d4"}]
@@ -1773,17 +1778,59 @@ class TestS5GovernanceChecks(unittest.TestCase):
             errs_hex = CV.check_dead_ends_immutable_commits(root, bad_hex, verify_git=True)
             self.assertTrue(any("does not resolve locally" in e for e in errs_hex), errs_hex)
 
+            # evidence_commit validation (accepts valid ancestor, rejects non-hex and non-resolving SHA)
+            good_evc = self._base_dead_ends(real_sha[:10])
+            good_evc["items"][0]["evidence_commit"] = real_sha[:10]
+            self.assertEqual(
+                CV.check_dead_ends_immutable_commits(root, good_evc, verify_git=True, require_ancestor=True),
+                [],
+            )
+            bad_evc_fmt = self._base_dead_ends(real_sha[:10])
+            bad_evc_fmt["items"][0]["evidence_commit"] = "main"
+            errs_evc_fmt = CV.check_dead_ends_immutable_commits(root, bad_evc_fmt, verify_git=False)
+            self.assertTrue(any("DE-01.evidence_commit" in e for e in errs_evc_fmt), errs_evc_fmt)
+            bad_evc_missing = self._base_dead_ends(real_sha[:10])
+            bad_evc_missing["items"][0]["evidence_commit"] = "deadbeef00"
+            errs_evc_missing = CV.check_dead_ends_immutable_commits(root, bad_evc_missing, verify_git=True)
+            self.assertTrue(any("DE-01.evidence_commit" in e and "does not resolve locally" in e for e in errs_evc_missing), errs_evc_missing)
+
     def test_check3_rl_parser_evidence_containment_and_entry_commit(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             sha1 = _init_temp_git_repo(root)
             (root / "docs").mkdir(parents=True, exist_ok=True)
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n\n"
                 "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
                 encoding="utf-8",
             )
             good = self._base_dead_ends(sha1[:10])
             self.assertEqual(CV.check_rl_de_bidirectional_and_evidence(root, good), [])
+
+            # Quick-index 依据 vs card basis mismatch must fail
+            (root / "docs" / "RED-LINES.zh.md").write_text(
+                "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01, DE-02` |\n\n"
+                "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
+                encoding="utf-8",
+            )
+            errs_qi = CV.check_rl_de_bidirectional_and_evidence(root, good)
+            self.assertTrue(any("quick-index vs card basis mismatch for RL-01" in e for e in errs_qi), errs_qi)
+            self.assertTrue(any("only_in_index=['DE-02']" in e for e in errs_qi), errs_qi)
+
+            # Missing quick-index table must fail
+            (root / "docs" / "RED-LINES.zh.md").write_text(
+                "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
+                encoding="utf-8",
+            )
+            errs_no_qi = CV.check_rl_de_bidirectional_and_evidence(root, good)
+            self.assertTrue(any("zero quick-index RL-xx table rows" in e for e in errs_no_qi), errs_no_qi)
+
+            # Restore matching quick-index
+            (root / "docs" / "RED-LINES.zh.md").write_text(
+                "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n\n"
+                "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
+                encoding="utf-8",
+            )
 
             # Restored negative assertions: dangling RL-99 & RL<->DE asymmetry & missing DE-45 evidence
             bad_rl = self._base_dead_ends(sha1[:10])
@@ -1794,6 +1841,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
 
             bad_ev = self._base_dead_ends(sha1[:10])
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01, DE-45` |\n\n"
                 "### `RL-01` · Test\n- **basis:** `[DE-01, DE-45]`\n",
                 encoding="utf-8",
             )
@@ -1804,6 +1852,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
                     "action": "freeze_retire",
                     "status": "standing",
                     "status_as_of": sha1[:10],
+                    "archetype": "real_world_empirical_defeats",
                     "rules": ["RL-01"],
                     "evidence": ["HEAD:empirical/does-not-exist/RESULTS.md"],
                 }
@@ -1859,8 +1908,12 @@ class TestS5GovernanceChecks(unittest.TestCase):
                 [],
             )
 
-            # Valid DE-48 + RL-11 addition passes
+            # Valid DE-48 + RL-11 addition passes, AND DE-45+ evidence_commit pinning:
+            # passes when file is moved/deleted after evidence_commit even when status_as_of is later,
+            # fails when file is absent at evidence_commit even if present today.
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n"
+                "| [`RL-11`](#rl-11) | q | `A` | `尺1` | `active` | `DE-48` |\n\n"
                 "### `RL-01` · One\n- **basis:** `[DE-01]`\n\n"
                 "### `RL-11` · New\n- **basis:** `[DE-48]`\n",
                 encoding="utf-8",
@@ -1878,15 +1931,79 @@ class TestS5GovernanceChecks(unittest.TestCase):
                     "action": "freeze_retire",
                     "status": "standing",
                     "status_as_of": sha2[:10],
+                    "evidence_commit": sha2[:10],
+                    "archetype": "real_world_empirical_defeats",
                     "rules": ["RL-11"],
                     "evidence": ["HEAD:docs/RED-LINES.zh.md"],
                 }
             )
             self.assertEqual(CV.check_rl_de_bidirectional_and_evidence(root, ext), [])
 
+            # File moved/deleted after evidence_commit (sha1) while status_as_of points to sha2:
+            # passes because mirror/mirror_core.py existed at evidence_commit=sha1!
+            ext_pinned = self._base_dead_ends(sha2[:10])
+            ext_pinned["items"].append(
+                {
+                    "id": "DE-48",
+                    "grade": "D",
+                    "action": "freeze_retire",
+                    "status": "standing",
+                    "status_as_of": sha2[:10],
+                    "evidence_commit": sha1[:10],
+                    "archetype": "real_world_empirical_defeats",
+                    "rules": ["RL-11"],
+                    "evidence": ["HEAD:mirror/mirror_core.py"],
+                }
+            )
+            self.assertEqual(CV.check_rl_de_bidirectional_and_evidence(root, ext_pinned), [])
+
+            # File exists today (sha2) but was absent at evidence_commit=sha1: must fail!
+            ext_absent = self._base_dead_ends(sha2[:10])
+            ext_absent["items"].append(
+                {
+                    "id": "DE-48",
+                    "grade": "D",
+                    "action": "freeze_retire",
+                    "status": "standing",
+                    "status_as_of": sha2[:10],
+                    "evidence_commit": sha1[:10],
+                    "archetype": "real_world_empirical_defeats",
+                    "rules": ["RL-11"],
+                    "evidence": ["HEAD:docs/only_today.md"],
+                }
+            )
+            errs_absent = CV.check_rl_de_bidirectional_and_evidence(root, ext_absent)
+            self.assertTrue(any(f"missing at entry commit {sha1[:10]}: docs/only_today.md" in e for e in errs_absent), errs_absent)
+
     def test_check4_anti_immunization_strict_ints_and_archetype_keys(self) -> None:
         good = self._base_dead_ends()
         self.assertEqual(CV.check_dead_ends_anti_immunization_and_summary(good), [])
+
+        # Same total sum (2 == 2) but per-key mismatch MUST fail!
+        same_sum = self._base_dead_ends()
+        same_sum["items"].append(
+            {
+                **same_sum["items"][0],
+                "id": "DE-02",
+                "archetype": "real_world_empirical_defeats",
+            }
+        )
+        same_sum["summary"]["total_items"] = 2
+        same_sum["summary"]["by_grade"] = {"D": 2}
+        same_sum["summary"]["by_action"] = {"freeze_retire": 2}
+        same_sum["summary"]["by_status"] = {"standing": 2}
+        same_sum["summary"]["by_archetype"] = {"baked_in_premises_and_vacuity": 2}
+        errs_same_sum = CV.check_dead_ends_anti_immunization_and_summary(same_sum)
+        self.assertTrue(
+            any("summary.by_archetype=" in e and "!= derived" in e for e in errs_same_sum),
+            errs_same_sum,
+        )
+
+        # Missing archetype on numbered DE card must fail
+        missing_arch = self._base_dead_ends()
+        del missing_arch["items"][0]["archetype"]
+        errs_missing_arch = CV.check_dead_ends_anti_immunization_and_summary(missing_arch)
+        self.assertTrue(any("missing non-empty 'archetype'" in e for e in errs_missing_arch), errs_missing_arch)
 
         bad = self._base_dead_ends()
         bad["items"][0]["log"][0]["residual_defect"] = "   "
@@ -1976,6 +2093,7 @@ class TestS5GovernanceChecks(unittest.TestCase):
             sha = _init_temp_git_repo(root)
             (root / "docs").mkdir(parents=True, exist_ok=True)
             (root / "docs" / "RED-LINES.zh.md").write_text(
+                "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n\n"
                 "### `RL-01` · One\n- **basis:** `[DE-01]`\n",
                 encoding="utf-8",
             )
