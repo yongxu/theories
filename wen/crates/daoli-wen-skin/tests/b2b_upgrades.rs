@@ -1027,6 +1027,21 @@ fn match_tier1_nested_wildcard_multi_scrutinee_ih_omission_and_motive_unify() {
     | 假然 => 有箱 数 n
   }。
 律曰 选数验|choose_opt_ok : 选数 假然 5 = 有箱 数 5 证 := 展。
+
+// 6) Explicit-motive single-scrutinee wildcard and nested matches
+定义 显归通配|explicit_motive_wild (b : 然否) : 数 :=
+  析 b 归 (λ (_ : 然否) => 数) {
+    | 真然 => 0
+    | _ => 1
+  }。
+律曰 显归通配验|explicit_motive_wild_ok : 显归通配 假然 = 1 证 := 展。
+
+定义 显归嵌套|explicit_motive_nested (s : 晨景) : 然否 :=
+  析 s 归 (λ (_ : 晨景) => 然否) {
+    | 景立 (真然, x, _) => x
+    | 景立 (假然, _, y) => y
+  }。
+律曰 显归嵌套验|explicit_motive_nested_ok : 显归嵌套 (景立 假然 假然 真然) = 真然 证 := 展。
 "#;
     let bundle = compile_document(src).expect("match tier 1 suite must compile");
     let ch = &bundle.chapters[0];

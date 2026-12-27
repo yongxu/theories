@@ -280,11 +280,13 @@ impl<'v> Lowerer<'v> {
         univs: &[String],
         self_ind: Option<&DualName>,
         sc: &mut LowerScope,
+        sa: Term,
+        ma: Term,
         s_tm: &T,
         m_tm: &T,
         arms: &[super::notation::GenArm],
         pos: usize,
-    ) -> R<(Vec<Arm>, T)> {
+    ) -> R<(Term, T)> {
         if arms.iter().any(|a| !a.pats.is_empty()) {
             let mut mctx = MetaCtx::new();
             let out_tm = self.compile_match_entry(
@@ -298,15 +300,8 @@ impl<'v> Lowerer<'v> {
                 None,
                 pos,
             )?;
-            let ast_arms = arms
-                .iter()
-                .map(|a| Arm {
-                    ctor: a.ctor.clone(),
-                    binders: a.binders.clone(),
-                    body: Term::Prop,
-                })
-                .collect();
-            return Ok((ast_arms, out_tm));
+            let out_ast = self.tm_to_ast(&out_tm, &sc.names, univs, pos)?;
+            return Ok((out_ast, out_tm));
         }
         let (g, ls, info, params_tm, idx_tm, rec_ls) = self.prepare_match(sc, s_tm, m_tm, pos)?;
         let (p, nc) = (info.params, info.ctors.len());
@@ -370,7 +365,10 @@ impl<'v> Lowerer<'v> {
         }
         all.extend(idx_tm);
         all.push(s_tm.clone());
-        Ok((ast_arms, apps(mk(Tm::Rec(g, rec_ls)), &all)))
+        Ok((
+            Term::Match { scrutinee: Box::new(sa), motive: Box::new(ma), arms: ast_arms },
+            apps(mk(Tm::Rec(g, rec_ls)), &all),
+        ))
     }
 
     #[allow(clippy::too_many_arguments)]
