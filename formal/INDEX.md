@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `391`
-- Axiom tiers: `244` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `118` Mathlib 3-ax, `12` quarantined strict `#[]`
-- Lifecycle tiers: `94` `spine`, `276` `extension`, `12` `quarantined`, `9` `tooling`
+- Total `.lean` files under `formal/Dao/`: `393`
+- Axiom tiers: `246` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `118` Mathlib 3-ax, `12` quarantined strict `#[]`
+- Lifecycle tiers: `94` `spine`, `278` `extension`, `12` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `6` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `269` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `18`
@@ -500,6 +500,7 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Alignment.Theory.AntiMaximizerCorridor`](Dao/Alignment/Theory/AntiMaximizerCorridor.lean) | Multi-Agent Anti-Maximizer Corridor | `unguardedMaximizerBreachesFloorIff`, `mixedPopulationCollapseExact`, `nonSovereignContainmentPreservesFloor`, `squeezeRegimeDichotomy`, `splittingWithoutLagReductionInvariance`, `discreteCoexistenceCorridorIff`, `deterrenceVsObsFreedomIff`, `scaleOrLatencyCollapsesDeterrenceCorridor` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.AsyncDecentralizedCompat`](Dao/Alignment/Theory/AsyncDecentralizedCompat.lean) | Asynchronous Decentralized Compatibility and Epoch-Fenced Local Contracts | `asyncCompatImpliesSyncDynamicRect`, `syncRectCollapsesUnderAsyncRace`, `localEpochContractRestoresAsyncCompat`, `staleEpochBreaksAsyncCompat`, `staticPartitionVsAsyncEpochContract`, `asyncCrashObstructionForCoordinatedRights` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.BrakeReview`](Dao/Alignment/Theory/BrakeReview.lean) | Formal scope boundaries of the constitutional brake model | `constitutionalBrakeBoundarySummary` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.CoAlignment`](Dao/Alignment/Theory/CoAlignment.lean) | Shared definitions and small models for co-alignment | `constitutionalBrakePreservation` | 0-ax strict `#[]` | — | spine | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.CompatBoundary`](Dao/Alignment/Theory/CompatBoundary.lean) | Links between compatibility, repair, and budgeted expansion | `persistentCompatReductions`, `voluntaryRepairRestoresCompatibility`, `uniformStoppingCompatibilityIff`, `boundarySystemOfMonistProjectionPreserves` | 0-ax strict `#[]` | — | extension | `nanoda-v2`, `nanoda-v3` |
@@ -563,6 +564,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.SelfRevision`](Dao/Alignment/Theory/SelfRevision.lean) | Which changes of a binary response rule are compelled by the trials? | `changedIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.SignalAuditAndEnds`](Dao/Alignment/Theory/SignalAuditAndEnds.lean) | Signal Response, Silent Audits, and Changing Ends | `SignalResponse.sameIffEveryReceiver`, `SilentAudit.canDecideIff`, `ChangingEnds.exactChanges` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.StockUnitBridge`](Dao/Alignment/Theory/StockUnitBridge.lean) | Counting branching stocks and projecting them to item states | `stockBehEq_iff_stockCount_eq` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.StrategicDecentralizedCompat`](Dao/Alignment/Theory/StrategicDecentralizedCompat.lean) | Strategic Dynamic Decentralized Compatibility and Air-Gapped Escrow | `cooperativeRectViableYetNoNashInRect`, `airGappedEscrowRestoresStrategicCompat` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.SwitchCapacity`](Dao/Alignment/Theory/SwitchCapacity.lean) | Private states needed to learn and then relearn a tray convention | `capacity` | 0-ax strict `#[]` | — | extension | `narrowed`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.TimelyObservation`](Dao/Alignment/Theory/TimelyObservation.lean) | Timely observation criterion and common acceptable actions | `timelyObservationSplitsIff` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.TrayFeedback`](Dao/Alignment/Theory/TrayFeedback.lean) | Anonymous Feedback and Learned Reading Over Tray Allocations | `AnonymousFeedback.finalPickIff`, `LearnedReading.replayIff` | 0-ax strict `#[]` | — | extension | `narrowed`, `nanoda-v3` |
