@@ -434,7 +434,11 @@ def verify_reversible_undo(
 
         # The trial leaves the original as it was. For real, the action has changed it before the undo runs.
         roots = "|".join(re.escape(root) for root in {str(target_path), os.path.realpath(target_path)})
-        names_original = any(re.search(rf"(?:{roots})(?![\w.-])", word, re.IGNORECASE) for word in (*action_cmd, *undo_cmd))
+        check_words = active_promise.behavioral_check_cmd or ()
+        names_original = any(
+            re.search(rf"(?:{roots})(?![\w.-])", word, re.IGNORECASE)
+            for word in (*action_cmd, *undo_cmd, *check_words)
+        )
         if names_original:
             failure_reasons.append("COMMAND_NAMES_ORIGINAL_WORKSPACE")
 
@@ -594,7 +598,7 @@ def validate_undo_verification_receipt(receipt: Any) -> dict[str, Any]:
                     errors.append(f"VERIFIED_REVERSIBLE requires diff_witnesses.{bool_key} is False")
             if "git_head_changed" in diff_w and diff_w["git_head_changed"] is not None:
                 errors.append("VERIFIED_REVERSIBLE requires diff_witnesses.git_head_changed is None")
-        if receipt.get("outside_sandbox_writes") not in ([], None):
+        if receipt.get("outside_sandbox_writes") != []:
             errors.append("VERIFIED_REVERSIBLE requires empty outside_sandbox_writes")
         action_res = receipt.get("action_result")
         undo_res = receipt.get("undo_result")
@@ -614,7 +618,7 @@ def validate_undo_verification_receipt(receipt: Any) -> dict[str, Any]:
             or undo_res.get("spawn_error") is not None
         ):
             errors.append("VERIFIED_REVERSIBLE requires undo_result with exit_code==0, timed_out==False")
-        if receipt.get("failure_reasons") not in ([], None):
+        if receipt.get("failure_reasons") != []:
             errors.append("VERIFIED_REVERSIBLE requires empty failure_reasons")
 
     expected_sha = receipt.get("receipt_sha256")

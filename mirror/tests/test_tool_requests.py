@@ -283,7 +283,10 @@ class TestServerKeepsRunning(unittest.TestCase):
         folder = json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/call",
                              "params": {"name": "mirror_prw_phi_status", "arguments": {"ledger_path": "/"}}}).encode() + b"\n"
         surrogate = b'{"jsonrpc":"2.0","id":3,"method":"\\ud800"}\n'
-        for bad in (folder, surrogate, b"[" * 200_000 + b"\n", b"Content-Length: -5\r\n", b"Content-Length: x\r\n", b"\xff\n", b"5\n"):
+        oversized = f"Content-Length: {mcp_server.MAX_MCP_CONTENT_LENGTH + 1}\r\n".encode("ascii")
+        with self.assertRaises(ValueError):
+            mcp_server._read_message(io.BytesIO(oversized + b"\r\n{}"))
+        for bad in (folder, surrogate, b"[" * 200_000 + b"\n", b"Content-Length: -5\r\n", oversized, b"Content-Length: x\r\n", b"\xff\n", b"5\n"):
             with self.subTest(bad=bad[:40]):
                 out = io.BytesIO()
                 self.assertEqual(serve_mcp(io.BytesIO(bad + ping), out), 0)

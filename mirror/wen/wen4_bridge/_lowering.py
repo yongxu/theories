@@ -790,9 +790,6 @@ def _resolve_node_bin(node_bin: str | Path | None = None) -> str | None:
         return str(p) if (p.is_file() and os.access(p, os.X_OK)) else None
     if os.environ.get("PATH") == "":
         return None
-    pinned = Path("/opt/homebrew/Cellar/node/23.11.0/bin/node")
-    if pinned.is_file() and os.access(pinned, os.X_OK):
-        return str(pinned)
     return shutil.which("node")
 
 

@@ -563,6 +563,23 @@ class TestCollabLighthouseCliAndMcp(unittest.TestCase):
             )
             self.assertTrue(resp_bad_thresh["result"]["isError"])
 
+            for bad_args in (
+                {"repo_root": str(repo), "staged": "true"},
+                {"repo_root": str(repo), "working_tree": 1},
+            ):
+                resp_bad_bool = mcp_server.handle_rpc_request(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": 13,
+                        "method": "tools/call",
+                        "params": {
+                            "name": "mirror_collab_lighthouse",
+                            "arguments": bad_args,
+                        },
+                    }
+                )
+                self.assertTrue(resp_bad_bool["result"]["isError"], bad_args)
+
     def test_loop_md_touch_does_not_zero_unintegrated_sprawl(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

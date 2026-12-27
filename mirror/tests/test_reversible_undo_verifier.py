@@ -355,6 +355,20 @@ class TestReversibleUndoVerifier(unittest.TestCase):
         self.assertIn("BEHAVIORAL_CHECK_MUTATED_WORKSPACE", receipt["failure_reasons"])
         self.assertIs(receipt["action_effect_observed"], False)
 
+    def test_behavioral_check_naming_original_workspace_fails_closed(self) -> None:
+        promise = RestorationPromise(
+            external_side_effects=(),
+            behavioral_check_cmd=(sys.executable, "-c", f"print({str(self.repo)!r})"),
+        )
+        res = verify_reversible_undo(
+            self.repo,
+            [sys.executable, "-c", "open('a.txt','w').write('x\\n')"],
+            ["git", "checkout", "--", "a.txt"],
+            promise,
+        )
+        self.assertEqual(res["verdict"], VERDICT_UNKNOWN_EXTERNAL_EFFECT)
+        self.assertIn("COMMAND_NAMES_ORIGINAL_WORKSPACE", res["failure_reasons"])
+
     def test_validate_receipt_rejects_tampering_and_floats(self) -> None:
         res = verify_reversible_undo(
             self.repo,
@@ -375,12 +389,21 @@ class TestReversibleUndoVerifier(unittest.TestCase):
             {"action_result": dict(res["action_result"], exit_code=1)},
             {"action_result": dict(res["action_result"], exit_code=False)},
             {"schema": "open-mirror-reversible-undo-verifier/v1"},
+            {"outside_sandbox_writes": None},
+            {"failure_reasons": None},
         ):
             with self.subTest(change=change):
                 altered = body | change
                 encoded = json.dumps(altered, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
                 altered["receipt_sha256"] = hashlib.sha256(encoded.encode()).hexdigest()
                 self.assertIs(validate_undo_verification_receipt(altered)["valid"], False)
+
+        for missing_key in ("outside_sandbox_writes", "failure_reasons"):
+            with self.subTest(missing_key=missing_key):
+                omitted = {k: v for k, v in body.items() if k != missing_key}
+                encoded = json.dumps(omitted, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+                omitted["receipt_sha256"] = hashlib.sha256(encoded.encode()).hexdigest()
+                self.assertIs(validate_undo_verification_receipt(omitted)["valid"], False)
 
         tampered = dict(res)
         tampered["diff_witnesses"] = dict(res["diff_witnesses"], has_drift=True)

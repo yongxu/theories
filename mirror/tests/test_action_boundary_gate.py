@@ -852,7 +852,14 @@ class TestUndoVerificationReceiptIntegration(unittest.TestCase):
             )
 
     def test_verified_reversible_upgrades_source_and_preserves_scope_caveat(self) -> None:
-        receipt = self._make_verified_receipt()
+        from mirror.reversible_undo_verifier import _compute_receipt_sha256
+
+        base_receipt = self._make_verified_receipt()
+        receipt = {
+            **{k: v for k, v in base_receipt.items() if k != "receipt_sha256"},
+            "os_sandbox_backend": "macos_sandbox_exec",
+        }
+        receipt["receipt_sha256"] = _compute_receipt_sha256(receipt)
         Path(receipt["target_workspace"]).mkdir()
         self.addCleanup(Path(receipt["target_workspace"]).rmdir)
         with contextlib.chdir(receipt["target_workspace"]):  # a relative target means a file in the receipt's workspace
@@ -977,6 +984,11 @@ class TestUndoVerificationReceiptIntegration(unittest.TestCase):
         self.assertIs(uv["os_sandbox_applied"], False)
         self.assertEqual(uv["os_sandbox_backend"], "none")
         self.assertEqual(uv["digest_trust"], "unkeyed_sha256_digest")
+        # Unsandboxed receipt cannot override reversibility on repo_mutation without confirmation.
+        self.assertEqual(res_ok["action_class"], "repo_mutation")
+        self.assertEqual(res_ok["zone"], ZONE_HARD_FLOOR_BREACH)
+        self.assertEqual(res_ok["reversibility_source"], "executed_undo_verifier_unsandboxed_rejected")
+        self.assertIn("UNDO_RECEIPT_UNSANDBOXED_REJECTED", res_ok["advisory_reasons"])
 
         # Mismatched expected_target fails closed with UNDO_RECEIPT_TARGET_MISMATCH.
         res_tgt = evaluate_structured_action(

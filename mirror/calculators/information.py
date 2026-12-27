@@ -22,14 +22,14 @@ Law = Mapping[tuple[Hashable, Hashable, Hashable], Number]
 Reward = Callable[[Hashable, Hashable, Hashable], Number]
 
 
-def _exact(n: Number) -> Number:
-    if not isinstance(n, (int, Fraction)):
+def _exact(n: Number, *, allow_bool: bool = True) -> Number:
+    if (not allow_bool and isinstance(n, bool)) or not isinstance(n, (int, Fraction)):
         raise TypeError("use int or Fraction for probabilities and rewards")
     return n
 
 
 def _check(law: Mapping) -> None:
-    if any(_exact(p) < 0 for p in law.values()) or sum(law.values()) != 1:
+    if any(_exact(p, allow_bool=False) < 0 for p in law.values()) or sum(law.values()) != 1:
         raise ValueError("probabilities must be nonnegative and sum to one")
 
 

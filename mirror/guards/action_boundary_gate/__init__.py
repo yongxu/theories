@@ -253,7 +253,7 @@ def evaluate_structured_action(
                     )
                 elif (
                     uv_os_backend != "macos_sandbox_exec"
-                    and not {"irreversible_op", "shell_exec"}.isdisjoint(classes)
+                    and not {"irreversible_op", "shell_exec", "repo_mutation"}.isdisjoint(classes)
                     and not confirmed
                 ):
                     undo_reversible_override = False

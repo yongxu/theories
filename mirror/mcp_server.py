@@ -425,6 +425,9 @@ for _tool in MCP_TOOLS:
 _TOOL_FIELDS: dict[str, dict[str, Any]] = {_tool["name"]: _tool["inputSchema"]["properties"] for _tool in MCP_TOOLS}
 
 
+MAX_MCP_CONTENT_LENGTH = 4 * 1024 * 1024
+
+
 def _read_message(stream: BinaryIO) -> tuple[dict[str, Any], str] | None:
     """Read one JSON-RPC message, returning (parsed_obj, framing='jsonl'|'lsp') or None on EOF."""
     while True:
@@ -439,7 +442,7 @@ def _read_message(stream: BinaryIO) -> tuple[dict[str, Any], str] | None:
                 content_length = int(stripped.split(b":", 1)[1].strip())
             except ValueError as exc:
                 raise ValueError(f"Malformed Content-Length header: {line!r}") from exc
-            if content_length < 0:
+            if content_length < 0 or content_length > MAX_MCP_CONTENT_LENGTH:
                 raise ValueError(f"Malformed Content-Length header: {line!r}")
             # Consume remaining headers until empty line
             while True:
@@ -591,8 +594,14 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         rev_range = arguments.get("rev_range")
         if rev_range is not None and not isinstance(rev_range, str):
             raise ValueError("rev_range must be a string")
-        staged = arguments.get("staged") is True
-        working_tree = arguments.get("working_tree") is True
+        raw_staged = arguments.get("staged")
+        raw_working_tree = arguments.get("working_tree")
+        if raw_staged is not None and not isinstance(raw_staged, bool):
+            raise ValueError("staged must be a strict boolean")
+        if raw_working_tree is not None and not isinstance(raw_working_tree, bool):
+            raise ValueError("working_tree must be a strict boolean")
+        staged = raw_staged is True
+        working_tree = raw_working_tree is True
         mode_count = int(bool(rev_range)) + int(staged) + int(working_tree)
         if mode_count != 1:
             raise ValueError("Specify exactly one of rev_range, staged=true, or working_tree=true")

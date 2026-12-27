@@ -1182,6 +1182,18 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
             self.assertTrue(res["ok"], (fn_id, args, res))
             self.assertEqual(res["result"], expected, (fn_id, args, res))
 
+    def test_resolve_node_bin_prefers_path_without_hardcoded_cellar(self) -> None:
+        from mirror.wen4_bridge import _resolve_node_bin
+
+        with mock.patch.dict(os.environ, {"PATH": "/usr/bin:/bin"}, clear=False):
+            os.environ.pop("DAOLI_NODE_BIN", None)
+            with mock.patch("mirror.wen.wen4_bridge._lowering.shutil.which", return_value="/custom/bin/node") as m_which:
+                self.assertEqual(_resolve_node_bin(), "/custom/bin/node")
+                m_which.assert_called_once_with("node")
+            with mock.patch("mirror.wen.wen4_bridge._lowering.shutil.which", return_value=None) as m_which:
+                self.assertIsNone(_resolve_node_bin())
+                m_which.assert_called_once_with("node")
+
     def test_dual_wasm_adapter_wall_bits_and_open_locus_maps_to_wei_not_que(self) -> None:
         from mirror import receipt_adapters  # noqa: PLC0415
 

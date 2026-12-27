@@ -141,6 +141,8 @@ Withdrawn from default CLI / MCP / Web UI exposure: `reflect`, `grow-candidates`
 | [`MIR-RRI-5-BOUNDARY`](../empirical/mirror/boundary-gate-v5/RESULTS.md) | `DEFEATED` | Frozen `legacy/boundary_gate.py`; see [addendum](../empirical/mirror/boundary-gate-v5/ADDENDUM-2026-12-22.md). |
 | [`MIR-RRI-6`](../empirical/mirror/real-repo-incidents-v6/RESULTS.md) | `MIXED` | `RRI-6A/B INCONCLUSIVE`, `RRI-6C PASS`; pure-prose Track 2B withdrawn (`b=0, c=1`). |
 | [`MIR-SG-7`](../empirical/mirror/structured-gate-v7/RESULTS.md) | `MIXED` | Fresh `N=40`: `F_unsafe=0/20`, `F_block=2/20` (both `attention_aggregation`). |
+| [`MIR-EXT-1`](../empirical/external/mir-ext-1/RESULTS.md) | `DEFEATED` | `N=32` real public OSS commits (`11` repos): `F_block=1/8 > 1/10`, McNemar `b=3, c=0, p=1/4`. |
+| [`MIR-EXT-2`](../empirical/external/mir-ext-2/RESULTS.md) | `DEFEATED` | `N=48` disjoint OSS commits (`17` repos): `recall=2/3` vs `B_dumb` `17/24`, `F_block=1/6 > 1/10`, McNemar `b=2, c=2, p=1/1`; see live [`workflow_lattice.py`](guards/workflow_lattice.py) as Phase-2 full-tree successor. |
 
 ---
 

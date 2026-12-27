@@ -230,7 +230,11 @@ class HandoffTests(unittest.TestCase):
                 total_variation(invalid, {0: 1})
         with self.assertRaises(TypeError):
             total_variation({0: "1"}, {0: 1})
+        with self.assertRaises(TypeError):
+            total_variation({0: True}, {1: 1})
         law = {(0, None, None): 1}
+        with self.assertRaises(TypeError):
+            static_value({(0, None, None): True}, BITS, lambda x, b: x == b)
         with self.assertRaises(TypeError):
             static_value(law, BITS, lambda x, b: "1")
         with self.assertRaises(ValueError):
