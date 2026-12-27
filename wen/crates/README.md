@@ -16,7 +16,7 @@ Every crate here is part of the live native `.gwen` / `Xing` stack and runs on e
 | [`daoli-wen-dong`](daoli-wen-dong/src/lib.rs) 懂 | `wen/Cargo.toml` | Untrusted understanding engine (`telescope`, `usage`, `shift`, `ablate`, `recognize`, `situation`, `speak`, `probe_split`); every non-`未` answer carries a witness rechecked by `WenLiLaw`. |
 | [`daoli-wen-m0`](daoli-wen-m0/src/lib.rs) | `wen/Cargo.toml` | Native dynamic heart CLI (`wen_m0`), workspaces, and governance over `--gwen` and `--wenz`. |
 | [`daoli-wen-referee`](daoli-wen-referee/src/lib.rs) 证 | `wen/Cargo.toml` | Dual-key referee against `daoli-kernel-v2` and zero-axiom `import Init` Lean 4 cone exporter. |
-| [`daoli-wen-native-wasm`](daoli-wen-native-wasm/src/lib.rs) | `wen/Cargo.toml` | Zero-import, zero-float 3-function WASM host (Ops `0..4`) powering [`workbench.html`](../web/workbench.html) Views 1 (`文`) & 2 (`懂`). |
+| [`daoli-wen-native-wasm`](daoli-wen-native-wasm/src/lib.rs) | `wen/Cargo.toml` | Zero-import, zero-float 3-function WASM host (Ops `0..5`, including `OP_SITUATION_LOOP`) powering [`workbench.html`](../web/workbench.html) Views 1 (`文`), 2 (`懂`) & 5 (`环`). |
 | [`daoli-wen-probe`](daoli-wen-probe/src/lib.rs) 探 | `wen/Cargo.toml` | `#![no_std]` + `alloc` runtime probes (`FocusStack`, `SitOpRoleFrame`, `GradableDriftTracker`, `SingleCharGrammarRegistry`), bounded 5-family finite-carrier counterexample synthesizer, and untrusted-oracle pure-`理` certifier (`ExactLinearRationalOracle`, `FiniteExhaustiveOracle`, `JsonCandidateOracle`). Strictly one-way dependency on `daoli-wen-skin`; zero legacy dev-dependencies. |
 
 ## Tier 2 — Active Cross-Check, Mirror AirGap & Trunk Support (6 crates)

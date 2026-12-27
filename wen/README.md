@@ -60,7 +60,7 @@ RUSTFLAGS="-D warnings" cargo test --manifest-path wen/Cargo.toml \
   -p daoli-wen-ti -p daoli-wen-li -p daoli-wen-skin -p daoli-wen-dong \
   -p daoli-wen-referee -p daoli-wen-m0 -p daoli-wen-native-wasm
 
-# 2. Build daoli-wen-native-wasm for the Unified Offline 4-View Workbench
+# 2. Build daoli-wen-native-wasm for the Unified Offline 5-View Workbench
 cargo build --manifest-path wen/Cargo.toml -p daoli-wen-native-wasm \
   --release --target wasm32-unknown-unknown
 cp wen/target/wasm32-unknown-unknown/release/daoli_wen_native_wasm.wasm wen/web/dist/
@@ -69,7 +69,7 @@ cp wen/target/wasm32-unknown-unknown/release/daoli_wen_native_wasm.wasm wen/web/
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/bridges/verify_bridges.py --check --require-fresh
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/bridges/general/verify_general_bridges.py --check
 
-# 4. Launch the Unified Offline 4-View Workbench locally
+# 4. Launch the Unified Offline 5-View Workbench locally
 node --no-maglev wen/web/serve_local.mjs
 # Open http://127.0.0.1:8787/workbench.html
 

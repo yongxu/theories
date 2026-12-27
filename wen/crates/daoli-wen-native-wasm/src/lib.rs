@@ -18,6 +18,10 @@
 //!   or `.wenz` source, run `daoli_wen_dong` `telescope` / optional `shift::drop_entry`,
 //!   re-check every witness via `Verdict::recheck` / `Witness::recheck`, and return
 //!   `"wen-dong-report/v1"` JSON with `source_kind: "gwen" | "wenz"`.
+//! - `op == 5` (`OP_SITUATION_LOOP`): pure `no_std` Situation Review Loop
+//!   (`situation::op_situation_loop`) connecting `.gwen` compilation, `daoli-wen-dong`
+//!   rehearsal / ablation (`悖`), seam checking, fiber split (`缺`), `WriteClosure` /
+//!   `AirGapCut`, and three-layer Pareto + explicit `愿` stance selection.
 
 #![cfg_attr(target_arch = "wasm32", no_std)]
 
