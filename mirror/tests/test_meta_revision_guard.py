@@ -738,6 +738,67 @@ class MetaRevisionProposalTests(unittest.TestCase):
         self.assertEqual(r_aos["check_status"][mrg.CHECK_ANTI_SELF_ENDORSEMENT], "UNKNOWN")
         self.assertIn("NO_WITNESSED_SPLITS_FOR_CHALLENGE", _reason_codes(r_aos))
 
+    def test_n1_single_signer_succession_cannot_hand_sole_standing_to_insider(self) -> None:
+        payload = _valid_proposal_payload()
+        payload["after_core_challenges"][0]["affected_bearer"] = "bearer_b"  # type: ignore[index]
+        payload["after_core_challenges"][0]["entitled_challengers"] = [  # type: ignore[index]
+            "challenger_1",
+            "challenger_2",
+            "insider_1",
+        ]
+        payload["after_elig_agents"] = ["insider_1"]
+        payload["after_veto_agents"] = []
+        payload["authorized_successions"] = [
+            {
+                "challenge_id": "c-bearer-harm",
+                "from_bearer": "bearer_a",
+                "to_bearer": "bearer_b",
+                "authorized_by": ["challenger_1"],
+                "new_entitled_challengers": ["insider_1"],
+            }
+        ]
+        report = mrg.evaluate_meta_revision_proposal(payload)
+        self.assertEqual(report["decision"]["verdict"], "BEI")
+        self.assertFalse(report["decision"]["execution_permitted"])
+        self.assertIn("CHALLENGER_ELIGIBILITY_NARROWED", _reason_codes(report))
+
+    def test_n2_undeclared_challenger_removal_with_full_consent_rejected(self) -> None:
+        payload = _valid_proposal_payload()
+        payload["after_core_challenges"][0]["affected_bearer"] = "bearer_b"  # type: ignore[index]
+        payload["after_core_challenges"][0]["entitled_challengers"] = [  # type: ignore[index]
+            "new_challenger",
+            "challenger_2",
+        ]
+        payload["after_elig_agents"] = ["new_challenger", "challenger_2"]
+        payload["after_veto_agents"] = []
+        payload["authorized_successions"] = [
+            {
+                "challenge_id": "c-bearer-harm",
+                "from_bearer": "bearer_a",
+                "to_bearer": "bearer_b",
+                "authorized_by": ["challenger_1", "challenger_2"],
+                "new_entitled_challengers": ["new_challenger"],
+            }
+        ]
+        report = mrg.evaluate_meta_revision_proposal(payload)
+        self.assertEqual(report["decision"]["verdict"], "BEI")
+        codes = _reason_codes(report)
+        self.assertIn("ENTITLED_CHALLENGERS_SUBSTITUTED", codes)
+        sub_finding = next(
+            f for f in report["findings"] if f["reason_code"] == "ENTITLED_CHALLENGERS_SUBSTITUTED"
+        )
+        self.assertTrue(sub_finding["witness"]["undeclared_removal"])
+        self.assertEqual(sub_finding["witness"]["dropped_entitled_challengers"], ["challenger_1"])
+
+    def test_n4_degenerate_split_does_not_satisfy_challenge_coverage(self) -> None:
+        payload = _valid_proposal_payload()
+        payload["witnessed_splits"][0]["bad_state_id"] = "s_good"  # type: ignore[index]
+        report = mrg.evaluate_meta_revision_proposal(payload)
+        self.assertEqual(report["decision"]["verdict"], "BEI")
+        codes = _reason_codes(report)
+        self.assertIn("DEGENERATE_WITNESSED_SPLIT", codes)
+        self.assertIn("NO_WITNESSED_SPLITS_FOR_CHALLENGE", codes)
+
 
 class GovMetaRevisionWrapperTests(unittest.TestCase):
     def test_open_dissent_blocks_progress_and_unblocks_remediation(self) -> None:
@@ -1112,6 +1173,44 @@ class GovMetaRevisionWrapperTests(unittest.TestCase):
                 resolved_at_clock=10,
                 authorized_resolvers=("challenger_1",),
                 resolved_by="insider_1",
+            )
+
+    def test_n3_backdated_resolution_at_late_clock_triggers_fresh_epoch_lock(self) -> None:
+        open_state = _base_gov_state(clock=10, valid_until=100)
+        w_open = mrg.GovMetaRevisionWrapper(
+            gov_state=open_state,
+            require_fresh_epoch_after_expiry=True,
+        ).open_dissent(
+            dissent_id="d-late",
+            port_id="port_ext_1",
+            challenge_id="c-bearer-harm",
+            response_deadline=12,
+            authorized_resolvers=("challenger_1",),
+        )
+        late_state = _base_gov_state(clock=50, valid_until=100)
+        w_late = replace(w_open, gov_state=late_state)
+        w_res = w_late.resolve_dissent(
+            "d-late",
+            resolution_note="Backdated within deadline",
+            resolved_at_clock=12,
+            resolver_id="challenger_1",
+        )
+        self.assertEqual(w_res.expired_dissent_lock_epoch, late_state.stage_epoch)
+        blocked = w_res.check_gov_action("fenceCommit")
+        self.assertEqual(blocked["decision"]["verdict"], "BEI")
+        self.assertIn("EXPIRED_DISSENT_REQUIRES_FRESH_EPOCH", _reason_codes(blocked))
+
+        # Direct ExternalDissent construction with resolved_at_clock < opened_at_clock rejected.
+        with self.assertRaises(ValueError):
+            mrg.ExternalDissent(
+                dissent_id="d-backdated-direct",
+                port_id="port_ext_1",
+                challenge_id="c-bearer-harm",
+                opened_at_clock=10,
+                response_deadline=15,
+                resolved=True,
+                resolution_note="Invalid clock",
+                resolved_at_clock=9,
             )
 
 

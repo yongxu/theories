@@ -976,12 +976,22 @@ def _check_external_ports(
                 anchored_challengers = prev_challengers | new_challengers
                 missing_declared_new = not (new_challengers <= after_challengers)
                 dropped_without_auth = False
+                undeclared_removal = (
+                    not (prev_challengers <= after_challengers)
+                    and after_challengers != new_challengers
+                )
             else:
                 anchored_challengers = prev_challengers
                 missing_declared_new = False
                 dropped_without_auth = not (prev_challengers <= after_challengers)
+                undeclared_removal = False
             overlap = anchored_challengers & after_challengers
-            if not overlap or missing_declared_new or dropped_without_auth:
+            if (
+                not overlap
+                or missing_declared_new
+                or dropped_without_auth
+                or undeclared_removal
+            ):
                 sub_witness: dict[str, Any] = {
                     "challenge_id": ch.challenge_id,
                     "before_entitled_challengers": list(prev.entitled_challengers),
@@ -992,10 +1002,12 @@ def _check_external_ports(
                     sub_witness["missing_new_entitled_challengers"] = sorted(
                         new_challengers - after_challengers
                     )
-                if dropped_without_auth:
+                if dropped_without_auth or undeclared_removal:
                     sub_witness["dropped_entitled_challengers"] = sorted(
                         prev_challengers - after_challengers
                     )
+                if undeclared_removal:
+                    sub_witness["undeclared_removal"] = True
                 findings.append(
                     Finding(
                         check_id=CHECK_EXTERNAL_PORT,
@@ -1005,11 +1017,13 @@ def _check_external_ports(
                         witness=sub_witness,
                         detail=(
                             "after entitled_challengers drops prior challengers without "
-                            "authorized succession or omits mandated new challengers"
+                            "full-replacement authorized succession or omits mandated new challengers"
                         ),
                     )
                 )
-            retained = sorted(overlap & standing_agents)
+            full_consent = succ is not None and prev_challengers <= set(succ.authorized_by)
+            standing_anchor = anchored_challengers if full_consent else prev_challengers
+            retained = sorted(standing_anchor & after_challengers & standing_agents)
             if not retained:
                 findings.append(
                     Finding(
@@ -1161,7 +1175,29 @@ def _check_anti_self_endorsement(
                 )
             )
 
-    bound_challenges = {sp.challenge_id for sp in proposal.witnessed_splits}
+    bound_challenges: set[str] = set()
+    for sp in proposal.witnessed_splits:
+        if sp.good_state_id == sp.bad_state_id:
+            findings.append(
+                Finding(
+                    check_id=CHECK_ANTI_SELF_ENDORSEMENT,
+                    subject_id=f"{subj}:{sp.split_id}",
+                    state=CheckState.CONTRADICTED,
+                    reason_code="DEGENERATE_WITNESSED_SPLIT",
+                    witness={
+                        "split_id": sp.split_id,
+                        "challenge_id": sp.challenge_id,
+                        "good_state_id": sp.good_state_id,
+                        "bad_state_id": sp.bad_state_id,
+                    },
+                    detail=(
+                        f"witnessed split '{sp.split_id}' has identical good_state_id "
+                        f"and bad_state_id ('{sp.good_state_id}')"
+                    ),
+                )
+            )
+        else:
+            bound_challenges.add(sp.challenge_id)
     for cid in sorted(before_map.keys()):
         if cid not in bound_challenges:
             findings.append(
@@ -1311,7 +1347,12 @@ def _check_three_clock_reserve(
 def evaluate_meta_revision_proposal(
     payload: Mapping[str, Any] | MetaRevisionProposal,
 ) -> dict[str, Any]:
-    """Run non-short-circuiting audit of all five anti-lockout meta-revision checks."""
+    """Run non-short-circuiting audit of all five anti-lockout meta-revision checks.
+
+    Scope limit (single-proposal audit): evaluates one transition at a time and
+    cannot by itself prevent a two-proposal sequence that first adds an insider
+    challenger and then shifts sole standing in a subsequent proposal.
+    """
     proposal = _parse_proposal(payload)
     f1, before_map, after_map, valid_successions = _check_core_anchor(proposal)
     f2, port_map = _check_external_ports(proposal, before_map, after_map, valid_successions)
@@ -1376,9 +1417,12 @@ class ExternalDissent:
         _req_bool(self.resolved, "resolved")
         if not isinstance(self.resolution_note, str):
             raise ValueError("resolution_note must be a string")
-        object.__setattr__(
-            self, "resolved_at_clock", _opt_int(self.resolved_at_clock, "resolved_at_clock", 0)
-        )
+        resolved_at = _opt_int(self.resolved_at_clock, "resolved_at_clock", 0)
+        if self.resolved and resolved_at is not None and resolved_at < opened:
+            raise ValueError(
+                f"resolved_at_clock {resolved_at} must be >= opened_at_clock {opened}"
+            )
+        object.__setattr__(self, "resolved_at_clock", resolved_at)
         if self.authorized_resolvers is not None:
             auth_res = _req_str_tuple(self.authorized_resolvers, "authorized_resolvers")
             if not auth_res:
@@ -1598,7 +1642,10 @@ class GovMetaRevisionWrapper:
                     raise ValueError(
                         f"resolver_id {rid!r} is not authorized to resolve dissent {did!r}"
                     )
-                if self.require_fresh_epoch_after_expiry and rclock > d.response_deadline:
+                if (
+                    self.require_fresh_epoch_after_expiry
+                    and max(rclock, self.gov_state.clock) > d.response_deadline
+                ):
                     lock_epoch = (
                         self.gov_state.stage_epoch
                         if lock_epoch is None
