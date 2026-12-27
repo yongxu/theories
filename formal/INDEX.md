@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `405`
-- Axiom tiers: `252` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `122` Mathlib 3-ax, `14` quarantined strict `#[]`
-- Lifecycle tiers: `94` `spine`, `288` `extension`, `14` `quarantined`, `9` `tooling`
+- Total `.lean` files under `formal/Dao/`: `408`
+- Axiom tiers: `254` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`
+- Lifecycle tiers: `94` `spine`, `291` `extension`, `14` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `7` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `279` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `18`
@@ -105,6 +105,7 @@ that the header does not name one yet.
 | [`Dao.Core.Communication.SharedSigns`](Dao/Core/Communication/SharedSigns.lean) | How does a sign become shared, and what is lost when it does? | `shareableIffInUse` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.SignalDecoderDuality`](Dao/Core/Communication/SignalDecoderDuality.lean) | Signals and Decoders: Symbol Counts, Reconfiguration, Wires & Deadlines | `oneBitSufficientIffTwoCover` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.SignalOrigin`](Dao/Core/Communication/SignalOrigin.lean) | How a body's own difference can come to work as a signal | `bothIff`, `firstResponsePlace`, `searchStops` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Core.Communication.SubsystemFactorization`](Dao/Core/Communication/SubsystemFactorization.lean) | Unfactored Monist Subsystem Factorization, Gauge Ambiguity and Rigidity | `dynAutoTransportsCut`, `gaugeAmbiguityFourStateWitness`, `causalDirectionReversalWitness`, `rigidityIffSamePertClasses`, `selfMaintainingCutInducesZiCore`, `monistDynamicsCannotSelectCut` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Communication.TotalCostPhaseMap`](Dao/Core/Communication/TotalCostPhaseMap.lean) | Total-Cost Phase Map for Multi-Speaker Communication | `twoSpeedDominatesBothInMixedRegime` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.TribalCutAlignment`](Dao/Core/Communication/TribalCutAlignment.lean) | When Two Partitions Translate Into Each Other | `operationalEquivCoarsestAlignedCut` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.TwoSpeedCompression`](Dao/Core/Communication/TwoSpeedCompression.lean) | Two-Speed Compression Dynamics: Cache, Unpack & Local Provenance Repair | `auditPeriodSandwichIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -194,6 +195,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.Rebuilding`](Dao/Core/Structure/Rebuilding.lean) | What a store is worth depends on where the reader is rebuilt from | `storeHorizon`, `supplyHorizon`, `neverReturns` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.RecordedFeeding`](Dao/Core/Structure/RecordedFeeding.lean) | Recorded Feeding Loops, Multi-Part Living as One, and Escalating Draw | `lastingCompositionPluralLoop`, `loopInTimeWithinCapacity`, `liveAsOneIffCrossings`, `halfStands` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.RecursiveUnit`](Dao/Core/Structure/RecursiveUnit.lean) | Cross-Scale Recursive Closure | `macroScaleUnitKernelIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Core.Structure.RefinementDelayPhase`](Dao/Core/Structure/RefinementDelayPhase.lean) | Compositional Refinement–Delay Phase Dichotomy and Re-Revisable Rule Revision | `refinementDelayPhaseDichotomy`, `sweetSpotIff`, `surgicalRevisionIff` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Core.Structure.Renewal`](Dao/Core/Structure/Renewal.lean) | When a whole whose parts wear out can keep making its parts | `goesOnIffRenews`, `keepsOnIff`, `helpedInCircle`, `lastTurn` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.ReserveDuration`](Dao/Core/Structure/ReserveDuration.lean) | Reserves, Dormancy Bounds, and Lagged Coextinction | `Web.Carries.lastsWithin`, `Web.lateReturnFindsNone`, `Web.lpoOfEnding` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.RunningDown`](Dao/Core/Structure/RunningDown.lean) | Either it can be paid for, or something runs down | `paysOrRunsDown`, `boundedOrForEver` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -265,6 +267,7 @@ that the header does not name one yet.
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
 | [`Dao.Analysis.Dynamics.AffineCalibrationRenewal`](Dao/Analysis/Dynamics/AffineCalibrationRenewal.lean) | Real-Affine Calibration Renewal & Co-Shift Blindness | `allSignsTransferIff` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.BandwidthDriftThreshold`](Dao/Analysis/Dynamics/BandwidthDriftThreshold.lean) | Bandwidth–Drift–Delay Data-Rate Phase Transition | `dataRatePhaseDichotomy` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.ConservedNonUniqueness`](Dao/Analysis/Dynamics/ConservedNonUniqueness.lean) | Conservative Non-Uniqueness and Boundary-Patch Recovery | `conservedBoundaryNonUniquenessPrefixSplit` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.ContractionAndTracking`](Dao/Analysis/Dynamics/ContractionAndTracking.lean) | Dobrushin Contraction, Discrete Grönwall & Tracking Balls | `dobrushinContraction` | Mathlib 3-ax | — | spine | `nanoda-v3` |
 | [`Dao.Analysis.Dynamics.DescentAndInvariance`](Dao/Analysis/Dynamics/DescentAndInvariance.lean) | Smooth Descent, Overshoot Escape & Spherical Norm Invariance | `smoothStepDescent` | Mathlib 3-ax | — | spine | `nanoda-v3` |

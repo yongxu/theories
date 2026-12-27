@@ -22,6 +22,7 @@ import Dao.Core.Structure.OpenRevision
 import Dao.Core.Structure.Rebuilding
 import Dao.Core.Structure.RecordedFeeding
 import Dao.Core.Structure.RecursiveUnit
+import Dao.Core.Structure.RefinementDelayPhase
 import Dao.Core.Structure.Renewal
 import Dao.Core.Structure.ReserveDuration
 import Dao.Core.Structure.RunningDown
@@ -36,6 +37,7 @@ import Dao.Core.Communication.FallibleInquiryBounds
 import Dao.Core.Communication.ProjectionAudit
 import Dao.Core.Communication.SignalDecoderDuality
 import Dao.Core.Communication.SignalOrigin
+import Dao.Core.Communication.SubsystemFactorization
 import Dao.Core.Communication.TotalCostPhaseMap
 import Dao.Core.Communication.TribalCutAlignment
 import Dao.Core.Communication.TwoSpeedCompression
