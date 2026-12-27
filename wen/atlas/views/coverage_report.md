@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **393/393**
+- Leaf Lean modules covered: **394/394**
 - Includes **14** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **245** (mapped: **220**, `unmapped_yet`: **25**)
-- Lean anchors verified: **2868/2868**
+- Lean anchors verified: **2873/2873**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **430** (isolated dynamics: **0**)
@@ -320,6 +320,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Core.Dissipation.CatalyticBlock` | Core | `zero` | `D-CORE-026` | 10 |
 | `Dao.Core.Dissipation.CatalyticComposition` | Core | `zero` | `D-CORE-026` | 10 |
 | `Dao.Core.Dissipation.Deadlines` | Core | `zero` | `D-CORE-026` | 10 |
+| `Dao.Core.Dissipation.Fairness` | Core | `zero` | `D-CORE-026` | 10 |
 | `Dao.Core.Dissipation.MarginTransfer` | Core | `zero` | `D-CORE-027` | 4 |
 | `Dao.Core.Dissipation.OrderedScale` | Core | `zero` | `D-CORE-026`, `D-CORE-067`, `D-CORE-068` | 42 |
 | `Dao.Core.Dissipation.QuasiMetric` | Core | `zero` | `D-CORE-035`, `D-XMOD-004` | 10 |

@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `409`
-- Axiom tiers: `254` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
-- Lifecycle tiers: `83` `spine`, `302` `extension`, `14` `quarantined`, `10` `tooling`
+- Total `.lean` files under `formal/Dao/`: `410`
+- Axiom tiers: `255` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `83` `spine`, `303` `extension`, `14` `quarantined`, `10` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `11` `retracted`, `7` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `281` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `282` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `27`
 
 ## Quarantined Evidence (Tier 3)
@@ -118,6 +118,7 @@ that the header does not name one yet.
 | [`Dao.Core.Dissipation.CatalyticBlock`](Dao/Core/Dissipation/CatalyticBlock.lean) | Stride ≥ 2 Catalytic Block Viability and Sequential Cascade Reach Bounds | `catalyticBlockGfpViability` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Dissipation.CatalyticComposition`](Dao/Core/Dissipation/CatalyticComposition.lean) | Coupled Open-Component Catalytic Composition & Catalytic-Margin Diagonalization | `coupledOpenCatalyticGfpViability` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Dissipation.Deadlines`](Dao/Core/Dissipation/Deadlines.lean) | Competing-Clock Deadlines & Point of No Return | `CutAt.turnInTimeIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
+| [`Dao.Core.Dissipation.Fairness`](Dao/Core/Dissipation/Fairness.lean) | Scheduler Fairness and Eventual Service | `boundedFairRestoresBoundedService` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Dissipation.MarginTransfer`](Dao/Core/Dissipation/MarginTransfer.lean) | Margin Transfer Between Two Worlds With the Same Reading | `blindSafetyLeavesOffset` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Dissipation.OrderedScale`](Dao/Core/Dissipation/OrderedScale.lean) | Ordered Scales & Discrete Dissipative Open Systems | `neutralPairGfpViability` | 0-ax strict `#[]` | — | spine | `nanoda-v3`, `bridge-pinned` |
 | [`Dao.Core.Dissipation.QuasiMetric`](Dao/Core/Dissipation/QuasiMetric.lean) | Ordered-Scale Quasi-Metrics, DPI & Lax Simulations | `VSimulation.absorbingRadiusTransfer` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
