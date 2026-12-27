@@ -7,7 +7,7 @@ use alloc::vec;
 use alloc::vec::Vec;
 use core::cmp::Ordering;
 
-use daoli_wen_skin::classical::general::GeneralSession;
+use daoli_wen_gwen::GeneralSession;
 
 use crate::counterexample::{
     emit_gwen, CounterexampleFamily, PrefixSplitMonitorFailureWitness, WitnessPayload,

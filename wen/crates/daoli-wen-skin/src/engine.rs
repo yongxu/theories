@@ -22,14 +22,14 @@ use crate::STEP_BUDGET;
 
 /// What the skin knows about an item.
 #[derive(Debug)]
-pub(crate) struct ItemSem {
+pub struct ItemSem {
     pub univ: usize,
     pub sig: T,
     pub body: SemBody,
 }
 
 #[derive(Debug)]
-pub(crate) enum SemBody {
+pub enum SemBody {
     /// A `Shown` definition: δ unfolds it.
     Def(T),
     /// Hidden, posited, or an inductive whose shape is not (yet) known.
@@ -38,7 +38,7 @@ pub(crate) enum SemBody {
 }
 
 #[derive(Debug)]
-pub(crate) struct IndSem {
+pub struct IndSem {
     pub univ: usize,
     pub params: usize,
     pub indices: usize,
@@ -50,7 +50,7 @@ pub(crate) struct IndSem {
 }
 
 #[derive(Debug)]
-pub(crate) struct CtorSem {
+pub struct CtorSem {
     pub fields: usize,
     /// Recursive fields: (field index, binders before the inductive).
     pub rec: Vec<(usize, usize)>,
@@ -65,12 +65,12 @@ impl IndSem {
 /// One variable in scope: its type and, for a `let`, its value (both relative
 /// to the context before it).
 #[derive(Clone, Debug)]
-pub(crate) struct Entry {
+pub struct Entry {
     pub ty: T,
     pub val: Option<T>,
 }
 
-pub(crate) struct Sem<'v> {
+pub struct Sem<'v> {
     view: StoreView<'v, Xing>,
     pub locals: Vec<Rc<ItemSem>>,
     ext: BTreeMap<(FaceId, u16), Rc<ItemSem>>,

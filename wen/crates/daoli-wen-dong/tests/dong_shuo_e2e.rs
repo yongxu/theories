@@ -12,7 +12,7 @@ use daoli_wen_dong::speak::speak_report;
 use daoli_wen_dong::telescope::{telescope, Split};
 use daoli_wen_dong::usage::usage;
 use daoli_wen_dong::{ItemAt, Pool, Verdict};
-use daoli_wen_skin::classical::general::{
+use daoli_wen_gwen::{
     render_chapter_readable, render_term_readable, GeneralSession,
 };
 use daoli_wen_skin::{parse_wenz, Skin};

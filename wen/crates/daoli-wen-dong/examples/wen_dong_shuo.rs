@@ -38,7 +38,7 @@ use daoli_wen_probe::{
     ExactLinearRationalOracle, ExactRat, FiniteExhaustiveOracle, GradableDriftTracker,
     GradableVerdict, OracleCandidate, OracleOutcome, OracleQuery, ScaleObservation, ThresholdBand,
 };
-use daoli_wen_skin::classical::general::{render_term_readable_with_implicits, GeneralSession};
+use daoli_wen_gwen::{render_term_readable_with_implicits, GeneralSession};
 use daoli_wen_skin::{parse_wenz, Skin, SkinSideTable};
 use daoli_wen_ti::{Fuel, Wall};
 

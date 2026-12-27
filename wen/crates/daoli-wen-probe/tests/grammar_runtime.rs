@@ -9,7 +9,7 @@ use daoli_wen_probe::{
     GrammarPrimitiveEntry, RoleBinding, RoleSlotSpec, ScaleObservation, SingleCharGrammarRegistry,
     SitOpRoleFrame, ThresholdBand, EXCLUDED_PRAGMATIC_SCOPES,
 };
-use daoli_wen_skin::classical::general::GeneralSession;
+use daoli_wen_gwen::GeneralSession;
 
 fn assert_pure_li_dual_edition_gwen(src: &str, label: &str) {
     assert!(

@@ -22,8 +22,8 @@ use daoli_wen_dong::{
     Verdict, WenStore,
 };
 use daoli_wen_li::{WenLiLaw, Xing};
-use daoli_wen_skin::classical::general::{
-    replay_library, GeneralBundle, GeneralError, GeneralSession, BOOTSTRAP_WENZ,
+use daoli_wen_gwen::{
+    replay_library, GeneralBundle, GeneralError, GeneralSession, bootstrap_wenz,
 };
 use daoli_wen_skin::{admit_source, unit_to_wenz, Skin, SkinError, SkinSideTable};
 use daoli_wen_ti::sha256::Sha256;
@@ -392,7 +392,8 @@ impl GroundedStore {
         let mut session = GeneralSession::with_bootstrap()?;
         let bundle = session.compile(source)?;
         if self.names.item_by_name("同").is_none() && self.names.item_by_name("数").is_none() {
-            admit_source(&mut self.store, &mut self.names, BOOTSTRAP_WENZ, Skin::Zh, fuel)?;
+            let boot = bootstrap_wenz();
+            admit_source(&mut self.store, &mut self.names, &boot, Skin::Zh, fuel)?;
         }
         replay_library(&bundle.library_units, &mut self.store, &mut self.names, fuel)?;
         for ch in &bundle.chapters {

@@ -29,7 +29,7 @@ use daoli_wen_m0::{
     DongAuditFiberSplitSpec, DongAuditLawSpec, DongAuditStancePreference,
     DongAuditYuanFrontierSpec,
 };
-use daoli_wen_skin::classical::general::{render_term_readable_with_implicits, GeneralSession};
+use daoli_wen_gwen::{render_term_readable_with_implicits, GeneralSession};
 use daoli_wen_skin::{parse_wenz, Skin, SkinSideTable};
 use daoli_wen_ti::{Body, CandidateZi, Fuel, ItemIdx, Reach, Role, Wall};
 

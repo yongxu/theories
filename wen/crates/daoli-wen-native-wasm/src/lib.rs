@@ -38,8 +38,8 @@ use daoli_wen_dong::shift::{drop_entry, DropClass, Hole};
 use daoli_wen_dong::telescope::{telescope, EntryKind, Telescope};
 use daoli_wen_dong::{Checked, ItemAt, Obligation, Pool, Source, Split, Verdict, WenStore, Witness};
 use daoli_wen_li::{WenLiLaw, Xing};
-use daoli_wen_skin::classical::general::{
-    compare_bundles, compare_definitions, replay_library, GeneralError, GeneralSession, BOOTSTRAP_WENZ,
+use daoli_wen_gwen::{
+    compare_bundles, compare_definitions, replay_library, GeneralError, GeneralSession, bootstrap_wenz,
 };
 use daoli_wen_skin::{admit_source, Skin, SkinSideTable};
 use daoli_wen_ti::{Body, Delta, Fuel, ItemIdx, Reach, Store, Wall};
@@ -853,7 +853,8 @@ fn op_dong_ask_recheck(input: &[u8]) -> Vec<u8> {
         } else {
             bundle.chapters.last().map(|ch| ch.face)
         };
-        if let Err(e) = admit_source(&mut store, &mut table, BOOTSTRAP_WENZ, Skin::Zh, &mut fuel) {
+        let boot = bootstrap_wenz();
+        if let Err(e) = admit_source(&mut store, &mut table, &boot, Skin::Zh, &mut fuel) {
             return err_json("E-DONG-BOOTSTRAP", &format!("{e:?}"), None);
         }
         if let Err(e) = replay_library(&bundle.library_units, &mut store, &mut table, &mut fuel) {

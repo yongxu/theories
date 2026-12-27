@@ -17,7 +17,7 @@
 //!    `DwVerdict`, reusing `grammar_runtime::emit_drift_witness_gwen` and
 //!    `counterexample::emit_gwen` directly whenever applicable — zero dummy
 //!    boolean placeholders and zero `立据` axioms).
-//! 3. It compiles the witness through [`daoli_wen_skin::classical::general::GeneralSession::with_bootstrap`]
+//! 3. It compiles the witness through [`daoli_wen_gwen::GeneralSession::with_bootstrap`]
 //!    and returns [`CertifiedVerdict::BeiCertified`] **only** when
 //!    `wall_bits == 0 && dual_edition_verified`.
 //!

@@ -4,7 +4,7 @@ use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 
 use daoli_wen_dong::ItemAt;
-use daoli_wen_skin::classical::general::GeneralSession;
+use daoli_wen_gwen::GeneralSession;
 use daoli_wen_skin::Skin;
 use daoli_wen_ti::sha256::Sha256;
 use daoli_wen_ti::{Fuel, Wall};

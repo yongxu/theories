@@ -7,7 +7,7 @@ use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
 
-use daoli_wen_skin::classical::general::{lex_general, GenTok, GeneralError, GeneralSession};
+use daoli_wen_gwen::{lex_general, GenTok, GeneralError, GeneralSession};
 use daoli_wen_skin::KEYWORDS;
 
 use super::{json_bool, json_escape, json_key};

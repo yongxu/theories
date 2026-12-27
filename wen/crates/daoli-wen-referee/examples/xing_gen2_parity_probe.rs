@@ -969,7 +969,7 @@ fn lower_ind_desc(d: &NIndDesc, b: &mut B, imp: &Imports) -> (Local, Local) {
         let fields_ty = b.pis(&f_doms, ret);
         ctor_locals.push(b.pis(&p_doms, fields_ty));
     }
-    let ind_node = b.ind(d.tag as u16, d.params.len() as u16, arity, &ctor_locals);
+    let ind_node = b.ind(d.tag as u64, d.params.len() as u16, arity, &ctor_locals);
     (arity, ind_node)
 }
 

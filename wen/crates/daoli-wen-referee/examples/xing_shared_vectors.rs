@@ -445,7 +445,7 @@ fn build_fixture() -> (St, Fixture) {
         let mut b = B::new();
         let ty = b.ty();
         let s = b.selfi();
-        let bi = b.ind(TAG_BOOL as u16, 0, ty, &[s, s]);
+        let bi = b.ind(TAG_BOOL as u64, 0, ty, &[s, s]);
         b.item(Role::Ti, Reach::Out, Wall::LI, 0, ty, Body::Shown(bi));
         commit(&mut st, b.close()).expect("Bool")
     };
@@ -456,7 +456,7 @@ fn build_fixture() -> (St, Fixture) {
         let ty = b.ty();
         let s = b.selfi();
         let succ_t = b.pi(s, s);
-        let ni = b.ind(TAG_NAT as u16, 0, ty, &[s, succ_t]);
+        let ni = b.ind(TAG_NAT as u64, 0, ty, &[s, succ_t]);
         b.item(Role::Ti, Reach::Out, Wall::LI, 0, ty, Body::Shown(ni));
         commit(&mut st, b.close()).expect("Nat")
     };
@@ -466,7 +466,7 @@ fn build_fixture() -> (St, Fixture) {
         let mut b = B::new();
         let prop = b.prop();
         let s = b.selfi();
-        let oi = b.ind(TAG_OR0 as u16, 0, prop, &[s, s]);
+        let oi = b.ind(TAG_OR0 as u64, 0, prop, &[s, s]);
         b.item(Role::Ti, Reach::Out, Wall::LI, 0, prop, Body::Shown(oi));
         commit(&mut st, b.close()).expect("Or0")
     };
@@ -482,7 +482,7 @@ fn build_fixture() -> (St, Fixture) {
         let s = b.selfi();
         let rr = b.apps(s, &[v1, v0, v0]);
         let refl = b.pis(&[su, v0], rr);
-        let eqi = b.ind(TAG_EQ as u16, 2, eq_ar, &[refl]);
+        let eqi = b.ind(TAG_EQ as u64, 2, eq_ar, &[refl]);
         b.item(Role::Ti, Reach::Out, Wall::LI, 1, eq_ar, Body::Shown(eqi));
         commit(&mut st, b.close()).expect("Eq")
     };

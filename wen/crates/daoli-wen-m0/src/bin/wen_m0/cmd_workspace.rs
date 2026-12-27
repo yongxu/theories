@@ -1,7 +1,7 @@
 use std::fs;
 use std::path::PathBuf;
 
-use daoli_wen_skin::classical::general::GeneralSession;
+use daoli_wen_gwen::GeneralSession;
 use daoli_wen_skin::{parse_wenz, Skin};
 use daoli_wen_ti::sha256::Sha256;
 

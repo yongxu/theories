@@ -14,6 +14,7 @@ daoli-wen-li = { path = "../daoli-wen-li" }
 
 [dev-dependencies]
 daoli-wen-skin = { path = "../daoli-wen-skin" }
+daoli-wen-gwen = { path = "../daoli-wen-gwen", features = ["std"] }
 daoli-wen-probe = { path = "../daoli-wen-probe" }
 
 [lints]

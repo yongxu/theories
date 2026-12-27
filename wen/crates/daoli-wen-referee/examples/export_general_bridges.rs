@@ -19,7 +19,7 @@ use daoli_wen_referee::{
     cone_namespace, english_symbol_names, export_named_cones, verify_unit_cone,
     EnglishItem, RefereeError, SymbolNames, ZiSource,
 };
-use daoli_wen_skin::classical::general::GeneralSession;
+use daoli_wen_gwen::GeneralSession;
 use daoli_wen_skin::UnitNames;
 use daoli_wen_ti::{FaceId, ItemIdx, Reach, Role, Wall, Zi};
 

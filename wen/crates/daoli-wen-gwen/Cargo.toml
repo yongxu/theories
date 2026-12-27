@@ -1,0 +1,21 @@
+[package]
+name = "daoli-wen-gwen"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+description = "General full-dependent-type formal Classical Chinese authoring, notation, tactics, instances, carry, and library layer (.gwen) atop daoli-wen-skin/li/ti."
+
+[features]
+default = []
+std = []
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+daoli-wen-ti = { path = "../daoli-wen-ti" }
+daoli-wen-li = { path = "../daoli-wen-li" }
+daoli-wen-skin = { path = "../daoli-wen-skin" }
+
+[lints]
+workspace = true

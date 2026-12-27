@@ -65,6 +65,7 @@ async function copyJsonFirst(srcUrls,dstName,optional=false){
 
 for(const name of ['daoli_seed_wasm','daoli_verdict_wasm'])await copy(name,release,false);
 await copy('daoli_wen_native_wasm',release,true,true);
+await copy('daoli_kernel_v2_wasm',release,true,true);
 await copyJsonFirst([
  new URL('../spec/dist/hover_docs.json',import.meta.url),
  new URL('../../spec/dist/hover_docs.json',import.meta.url),
@@ -85,11 +86,11 @@ for(const specFile of ['wenli_sitop_v1.json','wen_op_v0.json','parent_laws_v1.js
 }
 await writeFile(new URL('manifest.json',dist),JSON.stringify(manifest,null,2)+'\n');
 // Remove any stale .wasm artifacts in dist/ that are not in the active manifest
-// (prevents local accumulation of orphan binaries from archived crates).
-// Note: Lean-emitted daoli_verified_*.wasm are produced after copy_wasm.mjs in CI.
+// (prevents local accumulation of orphan binaries from archived crates), while
+// preserving Lean-emitted `daoli_verified_*.wasm` modules.
 const activeWasm=new Set(Object.keys(manifest).map((name)=>name+'.wasm'));
 for(const entry of await readdir(dist,{withFileTypes:true})){
- if((entry.isFile()||entry.isSymbolicLink())&&entry.name.endsWith('.wasm')&&!activeWasm.has(entry.name)){
+ if((entry.isFile()||entry.isSymbolicLink())&&entry.name.endsWith('.wasm')&&!activeWasm.has(entry.name)&&!entry.name.startsWith('daoli_verified_')){
   await rm(new URL(entry.name,dist),{force:true});
   console.log('removed stale wasm: '+entry.name);
  }

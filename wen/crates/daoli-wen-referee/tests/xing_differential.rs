@@ -19,7 +19,7 @@
 
 use daoli_wen_li::{Level, LiError, Rejection, WenLiLaw, Xing};
 use daoli_wen_referee::{referee_verify_zi, verify_unit_cone, RefereeError};
-use daoli_wen_skin::classical::general::GeneralSession;
+use daoli_wen_gwen::GeneralSession;
 use daoli_wen_ti::{
     Body, CandidateZi, CommitError, Delta, FaceId, Fuel, ImportIdx, ItemIdx, ItemMeta, Law, Local,
     Reach, Role, Store, Wall, Yun,

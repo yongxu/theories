@@ -10,6 +10,7 @@ crate-type = ["rlib"]
 
 [dependencies]
 daoli-wen-skin = { path = "../daoli-wen-skin" }
+daoli-wen-gwen = { path = "../daoli-wen-gwen" }
 
 [lints]
 workspace = true

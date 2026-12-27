@@ -14,7 +14,7 @@ use daoli_wen_probe::{
     search_with_stats, synthesize, synthesize_all, CounterexampleFamily, SearchBounds,
     WitnessPayload, ALL_FAMILIES,
 };
-use daoli_wen_skin::classical::general::GeneralSession;
+use daoli_wen_gwen::GeneralSession;
 
 #[test]
 fn minimality_exhaustively_verified_below_minimal_n() {

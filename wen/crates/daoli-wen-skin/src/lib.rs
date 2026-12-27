@@ -20,9 +20,8 @@
 //! * [`unit_to_wenz`] prints an admitted unit back in either skin. Re-parsing and
 //!   re-elaborating the printed text from an empty store gives the same
 //!   [`daoli_wen_ti::FaceId`] and [`daoli_wen_ti::RootId`], bit for bit.
-//! * [`classical`] hosts the general formal Classical Chinese authoring layer
-//!   ([`classical::general`], `.gwen`). The frozen bracketless signature skin
-//!   lives in `daoli-wen-skin-legacy`.
+//! * [`daoli_wen_gwen`] (separate crate) hosts the general formal Classical
+//!   Chinese authoring layer (`.gwen`).
 //!
 //! `no_std`, no `unsafe`, no floating point; every recursion is bounded by
 //! [`MAX_DEPTH`] and every reduction by a step budget, so a `wasm32` host cannot
@@ -32,20 +31,28 @@
 
 extern crate alloc;
 
-mod ast;
-pub mod classical;
-mod elab;
-mod engine;
-mod error;
-mod keywords;
+#[doc(hidden)]
+pub mod ast;
+#[doc(hidden)]
+pub mod elab;
+#[doc(hidden)]
+pub mod engine;
+#[doc(hidden)]
+pub mod error;
+#[doc(hidden)]
+pub mod keywords;
 mod lexer;
-mod parser;
-mod printer;
-mod table;
-mod tm;
+#[doc(hidden)]
+pub mod parser;
+#[doc(hidden)]
+pub mod printer;
+#[doc(hidden)]
+pub mod table;
+#[doc(hidden)]
+pub mod tm;
 
 pub use ast::{Arm, Binder, BodyKind, CtorAst, DeclAst, DualName, LevelAst, Term, UnitAst, WallTag};
-pub use elab::{admit_source, admit_unit, elaborate_unit, Elaborated, FORMAT_VERSION};
+pub use elab::{admit_source, admit_unit, elaborate_unit, inductive_tag, Elaborated, FORMAT_VERSION};
 pub use error::SkinError;
 pub use keywords::{Kw, Skin, KEYWORDS};
 pub use lexer::{tokenize, Token, TokenKind};

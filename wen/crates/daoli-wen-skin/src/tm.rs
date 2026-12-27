@@ -14,17 +14,17 @@ use daoli_wen_ti::{FaceId, Import};
 use crate::ast::{LevelAst, MAX_LEVEL_LIT};
 use crate::{MAX_DEPTH, STEP_BUDGET};
 
-pub(crate) type R<X> = Result<X, String>;
+pub type R<X> = Result<X, String>;
 
 /// An item: of the unit being built or printed (`Local`), or of a committed unit.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub(crate) enum GRef {
+pub enum GRef {
     Local(u16),
     Ext(FaceId, u16),
 }
 
 #[derive(Debug, PartialEq, Eq)]
-pub(crate) enum Tm {
+pub enum Tm {
     Sort(Level),
     Var(u32),
     Const(GRef, Rc<[Level]>),
@@ -38,7 +38,7 @@ pub(crate) enum Tm {
     Fix(T, T),
 }
 
-pub(crate) type T = Rc<Tm>;
+pub type T = Rc<Tm>;
 
 impl Tm {
     /// The child slots of this node.
@@ -84,10 +84,10 @@ impl Drop for Tm {
 }
 
 /// A comparison that ends with one of these was not finished: nobody may read it as "different".
-pub(crate) const TOO_DEEP: &str = "term nested deeper than the skin's depth bound";
-pub(crate) const STEPS_SPENT: &str = "reduction step budget exhausted";
+pub const TOO_DEEP: &str = "term nested deeper than the skin's depth bound";
+pub const STEPS_SPENT: &str = "reduction step budget exhausted";
 
-pub(crate) fn deeper(d: u32) -> R<u32> {
+pub fn deeper(d: u32) -> R<u32> {
     if d >= MAX_DEPTH {
         Err(String::from(TOO_DEEP))
     } else {
@@ -97,7 +97,7 @@ pub(crate) fn deeper(d: u32) -> R<u32> {
 
 /// The level a numeral stands for. Every elaborator builds numerals here, whatever parser or
 /// caller made the tree.
-pub(crate) fn level_literal(n: u32) -> R<Level> {
+pub fn level_literal(n: u32) -> R<Level> {
     if n > MAX_LEVEL_LIT {
         return Err(format!("universe literal {n} is above the cap {MAX_LEVEL_LIT}"));
     }
@@ -116,7 +116,7 @@ fn level_lit(l: &Level) -> Option<u32> {
 
 /// Convert a kernel [`Level`] back into a syntactic [`LevelAst`] using the
 /// enclosing item's exact universe parameter names.
-pub(crate) fn level_to_ast(l: &Level, univs: &[String]) -> R<LevelAst> {
+pub fn level_to_ast(l: &Level, univs: &[String]) -> R<LevelAst> {
     level_to_ast_d(l, univs, 0)
 }
 
@@ -144,7 +144,7 @@ fn level_to_ast_d(l: &Level, univs: &[String], d: u32) -> R<LevelAst> {
 }
 
 /// Charge one step of the budget behind `steps`.
-pub(crate) fn tick(steps: &mut u64) -> R<()> {
+pub fn tick(steps: &mut u64) -> R<()> {
     *steps += 1;
     if *steps > STEP_BUDGET {
         Err(String::from(STEPS_SPENT))
@@ -158,10 +158,10 @@ pub(crate) fn tick(steps: &mut u64) -> R<()> {
 /// Paid for: levels copied while universe arguments are put in, levels copied while [`crate::engine::Sem`]
 /// infers a type, and terms built by `whnf_step_utm`. Not paid for: what the general elaborator
 /// copies when it fills in metavariables or infers the type of a term that still has some.
-pub(crate) const LEVEL_NODE_STEPS: u64 = 16;
+pub const LEVEL_NODE_STEPS: u64 = 16;
 
 /// Pay for copying `below` further nodes under one node of a universe argument, and go deeper.
-pub(crate) fn level_copy_tick(d: u32, below: u64, steps: &mut u64) -> R<u32> {
+pub fn level_copy_tick(d: u32, below: u64, steps: &mut u64) -> R<u32> {
     if below > 0 {
         *steps += (below * LEVEL_NODE_STEPS).saturating_sub(1);
         tick(steps)?;
@@ -169,15 +169,15 @@ pub(crate) fn level_copy_tick(d: u32, below: u64, steps: &mut u64) -> R<u32> {
     deeper(d)
 }
 
-pub(crate) fn mk(t: Tm) -> T {
+pub fn mk(t: Tm) -> T {
     Rc::new(t)
 }
 
-pub(crate) fn app(f: T, a: T) -> T {
+pub fn app(f: T, a: T) -> T {
     mk(Tm::App(f, a))
 }
 
-pub(crate) fn apps(mut f: T, args: &[T]) -> T {
+pub fn apps(mut f: T, args: &[T]) -> T {
     for a in args {
         f = app(f, a.clone());
     }
@@ -185,7 +185,7 @@ pub(crate) fn apps(mut f: T, args: &[T]) -> T {
 }
 
 /// `f a₁ … aₙ` ↦ `(f, [a₁ … aₙ])` (iterative).
-pub(crate) fn spine(t: &T) -> (T, Vec<T>) {
+pub fn spine(t: &T) -> (T, Vec<T>) {
     let mut args = Vec::new();
     let mut cur = t.clone();
     while let Tm::App(f, a) = &*cur {
@@ -227,7 +227,7 @@ fn map_children(t: &T, mut f: impl FnMut(&T, u32) -> R<T>) -> R<T> {
 }
 
 /// Shift free variables `≥ cutoff` up by `by`.
-pub(crate) fn shift(t: &T, by: u32, cutoff: u32, d: u32, steps: &mut u64) -> R<T> {
+pub fn shift(t: &T, by: u32, cutoff: u32, d: u32, steps: &mut u64) -> R<T> {
     if by == 0 {
         return Ok(t.clone());
     }
@@ -253,12 +253,12 @@ fn subst(t: &T, k: u32, arg: &T, d: u32, steps: &mut u64) -> R<T> {
 }
 
 /// `body[arg/0]`.
-pub(crate) fn inst(body: &T, arg: &T, steps: &mut u64) -> R<T> {
+pub fn inst(body: &T, arg: &T, steps: &mut u64) -> R<T> {
     subst(body, 0, arg, 0, steps)
 }
 
 /// Does `Var(k)` occur free in `t`?
-pub(crate) fn has_var(t: &T, k: u32, d: u32, steps: &mut u64) -> R<bool> {
+pub fn has_var(t: &T, k: u32, d: u32, steps: &mut u64) -> R<bool> {
     let d = deeper(d)?;
     tick(steps)?;
     Ok(match &**t {
@@ -273,7 +273,7 @@ pub(crate) fn has_var(t: &T, k: u32, d: u32, steps: &mut u64) -> R<bool> {
 }
 
 /// A copy of a universe argument, paid for before each node is made.
-pub(crate) fn copy_level(l: &Level, d: u32, steps: &mut u64) -> R<Level> {
+pub fn copy_level(l: &Level, d: u32, steps: &mut u64) -> R<Level> {
     let below = match l {
         Level::Zero | Level::Param(_) => 0,
         Level::Succ(_) => 1,
@@ -312,7 +312,7 @@ fn inst_levels(v: &[Level], ls: &[Level], steps: &mut u64) -> R<Rc<[Level]>> {
 
 /// Instantiate universe parameters with `ls` and, when `self_ref` is given,
 /// read `SelfInd` as that inductive at `ls`.
-pub(crate) fn inst_univ(t: &T, ls: &[Level], self_ref: Option<GRef>, d: u32, steps: &mut u64) -> R<T> {
+pub fn inst_univ(t: &T, ls: &[Level], self_ref: Option<GRef>, d: u32, steps: &mut u64) -> R<T> {
     let d = deeper(d)?;
     tick(steps)?;
     Ok(match &**t {
@@ -333,7 +333,7 @@ pub(crate) fn inst_univ(t: &T, ls: &[Level], self_ref: Option<GRef>, d: u32, ste
 
 /// An `Ind` node read back from a sealed unit.
 #[derive(Debug)]
-pub(crate) struct IndNode {
+pub struct IndNode {
     pub tag: u64,
     pub num_params: u16,
     pub arity: T,
@@ -341,7 +341,7 @@ pub(crate) struct IndNode {
 }
 
 #[derive(Debug, Clone)]
-pub(crate) enum DNode {
+pub enum DNode {
     T(T),
     Ind(Rc<IndNode>),
 }
@@ -362,7 +362,7 @@ fn lv(ls: &[Level]) -> Rc<[Level]> {
 /// Decoded nodes. Dropped parents-first, so a long chain of shared nodes is
 /// released without deep recursion.
 #[derive(Debug)]
-pub(crate) struct Nodes(pub Vec<DNode>);
+pub struct Nodes(pub Vec<DNode>);
 
 impl Drop for Nodes {
     fn drop(&mut self) {
@@ -374,7 +374,7 @@ impl Drop for Nodes {
 ///
 /// `self_face = None` keeps the unit's own items `Local` (printing it);
 /// `Some(face)` names them as items of that committed unit (citing it).
-pub(crate) fn decode(nodes: &[Xing], imports: &[Import], self_face: Option<FaceId>) -> R<Nodes> {
+pub fn decode(nodes: &[Xing], imports: &[Import], self_face: Option<FaceId>) -> R<Nodes> {
     decode_vec(nodes, imports, self_face).map(Nodes)
 }
 

@@ -34,7 +34,7 @@ use daoli_wen_dong::telescope::{telescope, EntryKind, Split, Telescope};
 use daoli_wen_dong::usage::usage;
 use daoli_wen_dong::{Draft, DraftBody, ItemAt, Pool, Shape, WenStore};
 use daoli_wen_li::{Level, Xing};
-use daoli_wen_skin::classical::general::GeneralSession;
+use daoli_wen_gwen::GeneralSession;
 use daoli_wen_skin::{Skin, SkinSideTable};
 use daoli_wen_ti::{Body, CandidateZi, Fuel, ItemIdx, Reach, Role, Wall};
 

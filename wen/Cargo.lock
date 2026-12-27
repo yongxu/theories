@@ -32,8 +32,18 @@ dependencies = [
 name = "daoli-wen-dong"
 version = "0.1.0"
 dependencies = [
+ "daoli-wen-gwen",
  "daoli-wen-li",
  "daoli-wen-probe",
+ "daoli-wen-skin",
+ "daoli-wen-ti",
+]
+
+[[package]]
+name = "daoli-wen-gwen"
+version = "0.1.0"
+dependencies = [
+ "daoli-wen-li",
  "daoli-wen-skin",
  "daoli-wen-ti",
 ]
@@ -50,6 +60,7 @@ name = "daoli-wen-m0"
 version = "0.1.0"
 dependencies = [
  "daoli-wen-dong",
+ "daoli-wen-gwen",
  "daoli-wen-li",
  "daoli-wen-referee",
  "daoli-wen-skin",
@@ -61,6 +72,7 @@ name = "daoli-wen-native-wasm"
 version = "0.1.0"
 dependencies = [
  "daoli-wen-dong",
+ "daoli-wen-gwen",
  "daoli-wen-li",
  "daoli-wen-skin",
  "daoli-wen-ti",
@@ -70,6 +82,7 @@ dependencies = [
 name = "daoli-wen-probe"
 version = "0.1.0"
 dependencies = [
+ "daoli-wen-gwen",
  "daoli-wen-skin",
 ]
 
@@ -78,6 +91,7 @@ name = "daoli-wen-referee"
 version = "0.1.0"
 dependencies = [
  "daoli-kernel-v2",
+ "daoli-wen-gwen",
  "daoli-wen-li",
  "daoli-wen-skin",
  "daoli-wen-ti",
