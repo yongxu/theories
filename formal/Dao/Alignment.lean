@@ -82,6 +82,7 @@ import Dao.Alignment.Theory.OpenCoupledEscrow
 import Dao.Alignment.Theory.MutualNourishment
 import Dao.Alignment.Theory.RevisionAffordabilityUnderDrift
 import Dao.Alignment.Theory.ExponentialRaceOversight
+import Dao.Alignment.Theory.OversightGameBoundaries
 import Dao.Alignment.Theory.ConflictVarietyWall
 import Dao.Alignment.Theory.AwarenessCapacityCollapse
 
