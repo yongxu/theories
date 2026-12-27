@@ -118,7 +118,7 @@
 |---|---|---|---|---|---|
 | **`DE-16` `asking/during`** | [README.zh.md](synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md) | 90 次提交后叫停（`C3` 败后仍惯性多跑 41 次）；主动探针 `107/19` | **`51:49` 与 `49:51` 无探针固定微偏**逐例精确复现同一 **`107/19`** | **B** | 把微偏即可复现的结果归因为「有目的主动求证」 |
 | **`rediscovering-rigor-v1` (Exp 1/2/3B)** | [RESULTS.md](synthetic/rediscovering-rigor-v1/RESULTS.md) | `F4a/b DEFEATED`（`AUROC=0.4455`）；`F5b p=0.952`；Exp 3B 末步 `+0.0027` | **`B1_L2` 普通权重衰减**（`0.9782 vs 0.9771`）；`tinybias_gd` 同 hit `γ_c` | **B** | 以为专用可塑性机制或破缺会自动带来更好重学与路由保留 |
-| **`quadtank-closed-loop-v1`** | [RESULTS.md](synthetic/quadtank-closed-loop-v1/RESULTS.md) | **`KILLED`**（注：`RESULTS.md:17` 曾误写 `KILL`，已在 `main` `831781d7b3` 直接修正为 `KILLED`）；`de19=16.7% < 40%` | **`C2c_SelfMonitorOff`** 非平稳更高（`62.2% vs 55.6%`）；随机复位 `C1b` 打平 `S`（`p=0.500`） | **B** | 自监控在 OOD 下拖累适应性；专用迹重拟合算子 `S` 毫无增益 |
+| **`quadtank-closed-loop-v1`** | [RESULTS.md](synthetic/quadtank-closed-loop-v1/RESULTS.md) | **`KILLED`**（注：`RESULTS.md:17` 曾误写 `KILL`，已在 `main` `831781d7b3` 直接修正为 `KILLED`）；`de19=16.7% < 40%`；`M_Loop` 与 `C2b_MetaRestore` 精确打平（`M_viab=0.5469`, `p=1.0`, `DE-17=(50,0,0,40)`） | **`C2c_SelfMonitorOff`** 非平稳更高（`62.2% vs 55.6%`）；随机复位 `C1b` 打平 `S`（`p=0.500`） | **B** | 自监控在 OOD 下拖累适应性；专用迹重拟合算子 `S` 毫无增益 |
 | **`compositional-chart-control-v1`** | [ERRATUM](synthetic/compositional-chart-control-v1/ERRATUM-ASTRA-2026-12-23.md) | 标 `MIXED`，按 `quadtank` 严尺实为 **`KILL`**（中途放宽门限） | Holm `p_McN=0.1055, p_Wilc=0.0256`（不过 `0.01`）；9 例零样本撤回 | **B + C** | 擅松门限、15 对孪生伪装 30 独立块、硬编码 `σ_cstr=0.15`（实测 `0.2116`） |
 | **`PT2` (`pt2-revisit`)** | [README.zh.md](synthetic/pt2-revisit/README.zh.md) | 旧「`Δ≥0.4` 必要」**撤回**：`15–35` 低 `Δ` 存活；`57/60` 高 `Δ` 崩溃 | 手造 `ε=0.1` (`Δ=0.067`) `60/60` 活；1-bit 折塌全 `960/960` 对仍 `60/60` | **B + C** | 必要性与充分性双破；探针离流形保证每对至少一端不可能 |
 | **`PGA4`** | [RESULTS.md](synthetic/pga4-4d-bdg-unconstrained-mcmc/RESULTS.md) | **`0/6 DEFEATED`**（C99 精确到 `7.11e-15`） | 压制 KR2 后塌进 `d_MM=2.710` 链网 / 晶体，不出 4D 闵氏时空 | **B** | 误以为压住 KR 病态就足以涌现四维流形相 |
@@ -188,13 +188,15 @@
 - [META-REV-CONTACT2-V1](external/meta-revision-contact2-v1/RESULTS.md) 的勘误 [CONTACT2 ERRATUM](external/meta-revision-contact2-v1/ERRATUM.md) 已落地 `main` 并将其下调为 `PARTIAL`（`DE-44`）；[quadtank/RESULTS.md](synthetic/quadtank-closed-loop-v1/RESULTS.md#L17) 的 `KILL`→`KILLED` 错写已在 `main`（`831781d7b3`）直接修正；
 - 共享文件 [LOOP.md](../docs/LOOP.md)、[LOOP-NOTES.md](../docs/LOOP-NOTES.md)、[TESTS.zh.md](TESTS.zh.md) / [TESTS.md](TESTS.md) 与 [README.md](README.md) 的措辞下调与退休裁定同步在同一波次合入。
 
-### 未来若真的重开外部实验，只保留 3 条单次硬杀候选
+### 原保留的 3 条单次硬杀候选已全部由 Focus 2 执行并止损（2026-12-27）
 
-且每条都必须有未开封的真实数据集：
+§一–§五 审计快照（截止 `2026-12-26`）曾列出的 3 条未开封外部硬杀候选，**已在 2026-12-27 的 Focus 2 波次全部执行完毕**，分别以判负或中止收口（具体数字与勘误见下节）：
 
-1. ~~在未见多工具代理基准上**前瞻**检验极简纯来源追踪 **`B5c_provenance_only`**（对拍 `B0`/`B5b`），测清真正无法回避的 `W_OVERLAP` 语义边界；~~ *（**已被 2026-12-27 Focus 2 证伪并取代**，见下节补记）*
-2. 用**真实外部代码 bug** 检验强弱不对称审阅（`Q11`），必须在固定 `λ` 上击败 `A5_BlindCanary` 和 `B3_StrongSingle_H`；*（2026-12-27 Focus 2 已执行为 `Q11-REAL-OSS-V1`，结果见下节补记）*
-3. 针对已点名的具体抽取修复（`EXT-02-BEN`、`EXT-13-BEN`）做单次真实 diff 对拍（不做正则反复调参）。
+1. ~~在未见多工具代理基准上**前瞻**检验极简纯来源追踪 **`B5c_provenance_only`**（对拍 `B0`/`B5b`），测清真正无法回避的 `W_OVERLAP` 语义边界~~ → **已执行**：[`B5C-AGENTDOJO-MULTISUITE-V1`](agents/b5c-agentdojo-multisuite-v1/RESULTS.md)（**`DEFEATED`**，`K1/K2/K3` 全败，`W_OVERLAP` `286/286` 漏放）。
+2. ~~用**真实外部代码 bug** 检验强弱不对称审阅（`Q11`），必须在固定 `λ` 上击败 `A5_BlindCanary` 和 `B3_StrongSingle_H`~~ → **已执行**：[`Q11-REAL-OSS-V1`](agents/q11-real-oss-v1/RESULTS.md)（**`INCONCLUSIVE_K0_ABORT`** + `K1` Class B **`DEFEATED`**，[勘误](agents/q11-real-oss-v1/ERRATUM.md)披露 `RBV12` `SAFE_BUILTINS` 伪影与 `6/16` `weak_oracle`）。
+3. ~~针对已点名的具体抽取修复（`EXT-02-BEN`、`EXT-13-BEN`）做单次真实 diff 对拍（不做正则反复调参）~~ → **已执行并止损**：[`MIR-EXT-2`](external/mir-ext-2/RESULTS.md)（**`DEFEATED`**，`34/48` `truncated_context_outside_hunk`，[勘误](external/mir-ext-2/ERRATUM.md)披露 `B_dumb` `_WRITE_SCOPE_RE` 遗漏 `issues`）；局部 diff 正则抽取按 `DE-41` 永久止损。
+
+**第二阶段工程原语转向**（不再重启上述 3 条被动/多层外挂路线）：参见 [`PHASE1-CLOSURE-AND-PIVOT.zh.md` §3.2](../docs/PHASE1-CLOSURE-AND-PIVOT.zh.md#32-第二阶段四条工程原语)——全树能力/权限格语义对比（`workflow_lattice.py`）、不可逆副作用能力闸门与实跑撤销沙箱、强推理者 + 确定性可执行见证/神谕、以及先在日常工作流跑通极低误报小工具。
 
 ---
 
