@@ -100,7 +100,10 @@ STANDARD_DE30_OMISSIONS: tuple[dict[str, str], ...] = (
 _SHA40_RE = re.compile(r"^[0-9a-fA-F]{40}$")
 _DOCKER_DIGEST_RE = re.compile(r"@sha256:[0-9a-fA-F]{64}$")
 _EMPTY_FLOW_MAP_RE = re.compile(r"^\{\s*\}$")
-_BLOCK_HEADER_RE = re.compile(r"^([|>])([+-]?\d*|\d*[+-]?)$")
+_BLOCK_HEADER_RE = re.compile(r"^([|>])([+-]?[1-9]?|[1-9]?[+-]?)$")
+_INVALID_BLOCK_HEADER_RE = re.compile(
+    r"^[|>](?:[+-]?0\d*|[+-]?[1-9]\d+[+-]?|\d+[+-]{2,}|[+-]{2,}\d*|[+-][1-9][+-])$"
+)
 _ANCHOR_RE = re.compile(r"^&[A-Za-z0-9_-]+(?:\s|$)")
 _ALIAS_RE = re.compile(r"^\*[A-Za-z0-9_-]+(?:\s|$)")
 _TAG_RE = re.compile(r"^![!A-Za-z0-9_<>:-]*(?:\s|$)")
@@ -122,10 +125,20 @@ _FALSY_IF_TOKENS = frozenset(
     }
 )
 _EXPRESSION_RE = re.compile(r"^\$\{\{(.*)\}\}$", re.DOTALL)
-_ZIZMOR_IGNORE_RE = re.compile(r"\bzizmor\s*:\s*ignore\s*\[([^\]]*)\]", re.IGNORECASE)
-_POUTINE_IGNORE_RE = re.compile(r"\bpoutine\s*:\s*ignore(?:\s*\[([^\]]*)\])?", re.IGNORECASE)
+_ZIZMOR_IGNORE_RE = re.compile(
+    r"\bzizmor\s*:\s*ignore(?:\s*\[([^\]\r\n]*)\]?)?",
+    re.IGNORECASE,
+)
+_POUTINE_IGNORE_RE = re.compile(
+    r"\bpoutine\s*:\s*ignore(?:\s*\[([^\]\r\n]*)\]?)?",
+    re.IGNORECASE,
+)
+_CODEQL_SUPPRESS_RE = re.compile(
+    r"\b(?:codeql|lgtm)\s*(?:\[([^\]\r\n]*)\]?|:\s*ignore(?:\s*\[([^\]\r\n]*)\]?)?)",
+    re.IGNORECASE,
+)
 _ACTIONLINT_DISABLE_RE = re.compile(
-    r"\bactionlint[-\s:]*disable(?:-(?:line|next-line|file))?\b(?:\s*\[([^\]]*)\])?",
+    r"\bactionlint[-\s:]*disable(?:-(?:line|next-line|file))?\b(?:\s*\[([^\]\r\n]*)\]?|\s*=\s*([A-Za-z0-9_.,-]+))?",
     re.IGNORECASE,
 )
 _NOSEC_RE = re.compile(
@@ -307,11 +320,13 @@ def _parse_comment_suppressions(line_no: int, comment: str) -> list[SuppressionD
     for tool, pattern in (
         ("zizmor", _ZIZMOR_IGNORE_RE),
         ("poutine", _POUTINE_IGNORE_RE),
+        ("codeql", _CODEQL_SUPPRESS_RE),
         ("actionlint", _ACTIONLINT_DISABLE_RE),
         ("nosec", _NOSEC_RE),
     ):
         for match in pattern.finditer(comment):
-            for rule in _split_suppression_rules(match.group(1)):
+            raw_rules = next((g for g in match.groups() if g is not None), None)
+            for rule in _split_suppression_rules(raw_rules):
                 directives.append(
                     SuppressionDirective(
                         line=line_no,
@@ -323,22 +338,33 @@ def _parse_comment_suppressions(line_no: int, comment: str) -> list[SuppressionD
     return directives
 
 
-def _block_scalar_indicator(code_part: str) -> str | None:
+def _block_scalar_header_info(code_part: str, base_indent: int) -> tuple[int, str] | None:
+    """Return `(parent_indent, header)` when `code_part` opens a YAML block scalar.
+
+    For sequence-mapping lines like `- run: |`, the block scalar's parent
+    indentation is the column of `run`, matching `_parse_sequence`'s `item_col`
+    rather than the column of `-`.
+    """
     stripped = code_part.lstrip(" ")
     if not stripped:
         return None
-    rhs: str | None = None
-    if stripped.startswith("- "):
-        after_dash = stripped[2:].strip()
+    parent_indent = base_indent
+    body = stripped
+    if body.startswith("- "):
+        after_dash = body[2:].lstrip(" ")
+        item_col = base_indent + (len(body) - len(after_dash))
         if _BLOCK_HEADER_RE.match(after_dash):
-            rhs = after_dash
-    if rhs is None:
-        entry = _split_mapping_entry_safe(stripped)
-        if entry is not None:
-            candidate = entry[1].strip()
-            if _BLOCK_HEADER_RE.match(candidate):
-                rhs = candidate
-    return rhs
+            return (base_indent, after_dash)
+        body = after_dash
+        parent_indent = item_col
+    entry = _split_mapping_entry_safe(body)
+    if entry is not None:
+        candidate = entry[1].strip()
+        if _BLOCK_HEADER_RE.match(candidate):
+            return (parent_indent, candidate)
+    elif _BLOCK_HEADER_RE.match(body):
+        return (base_indent, body)
+    return None
 
 
 def _extract_suppression_directives(content: str) -> tuple[SuppressionDirective, ...]:
@@ -350,8 +376,10 @@ def _extract_suppression_directives(content: str) -> tuple[SuppressionDirective,
     directives: list[SuppressionDirective] = []
     block_parent_indent: int | None = None
     block_content_indent: int | None = None
-    for line_no, raw_line in enumerate(content.splitlines(), start=1):
-        indent = len(raw_line) - len(raw_line.lstrip(" "))
+    raw_lines = content.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    for line_no, raw_line in enumerate(raw_lines, start=1):
+        lead_ws = raw_line[: len(raw_line) - len(raw_line.lstrip(" \t"))]
+        indent = len(lead_ws.replace("\t", "    "))
         if block_parent_indent is not None:
             if raw_line.strip() == "":
                 continue
@@ -370,17 +398,18 @@ def _extract_suppression_directives(content: str) -> tuple[SuppressionDirective,
         if comment_part is not None:
             directives.extend(_parse_comment_suppressions(line_no, comment_part))
 
-        indicator = _block_scalar_indicator(code_part)
-        if indicator is not None:
+        header_info = _block_scalar_header_info(code_part, indent)
+        if header_info is not None:
+            parent_indent, indicator = header_info
             match = _BLOCK_HEADER_RE.match(indicator)
-            block_parent_indent = indent
+            block_parent_indent = parent_indent
             block_content_indent = None
             if match is not None:
                 digits = "".join(ch for ch in match.group(2) if ch.isdigit())
                 if digits:
                     explicit = int(digits)
                     if explicit > 0:
-                        block_content_indent = indent + explicit
+                        block_content_indent = parent_indent + explicit
     return tuple(directives)
 
 
@@ -479,6 +508,12 @@ def _unquote_scalar(raw: str, line_no: int) -> Any:
             "YAML_TAG_UNSUPPORTED",
             f"Unsupported YAML tag in scalar: {text}",
         )
+    if _INVALID_BLOCK_HEADER_RE.match(text):
+        raise WorkflowParseError(
+            line_no,
+            "INVALID_BLOCK_HEADER",
+            f"Unsupported or invalid YAML block scalar header: {text}",
+        )
     if text[0] == "'":
         if len(text) < 2 or not text.endswith("'"):
             raise WorkflowParseError(
@@ -486,8 +521,14 @@ def _unquote_scalar(raw: str, line_no: int) -> Any:
                 "MALFORMED_QUOTE",
                 f"Unterminated single-quoted scalar: {text}",
             )
-        inner = text[1:-1]
-        return inner.replace("''", "'")
+        decoded_sq = _parse_single_quoted_literal(text)
+        if decoded_sq is None:
+            raise WorkflowParseError(
+                line_no,
+                "MALFORMED_QUOTE",
+                f"Invalid single-quoted scalar (unescaped quote or trailing content): {text}",
+            )
+        return decoded_sq
     if text[0] == '"':
         if len(text) < 2 or not text.endswith('"'):
             raise WorkflowParseError(
@@ -763,27 +804,18 @@ def _preprocess_lines(text: str) -> list[_Line]:
                 )
         result.append(_Line(line_no, indent, cleaned))
         # Detect block scalar header at end of mapping entry or sequence item.
-        body = cleaned
-        if body.startswith("- "):
-            body = body[2:].lstrip()
-        header: str | None = None
-        entry = _split_mapping_entry_safe(body)
-        if entry is not None:
-            val_part = entry[1]
-            if _BLOCK_HEADER_RE.match(val_part):
-                header = val_part
-        elif _BLOCK_HEADER_RE.match(body):
-            header = body
-        if header is not None:
+        header_info = _block_scalar_header_info(cleaned, indent)
+        if header_info is not None:
+            parent_indent, header = header_info
             match = _BLOCK_HEADER_RE.match(header)
-            block_parent_indent = indent
+            block_parent_indent = parent_indent
             block_content_indent = None
             if match is not None:
                 digits = "".join(ch for ch in match.group(2) if ch.isdigit())
                 if digits:
                     explicit = int(digits)
                     if explicit > 0:
-                        block_content_indent = indent + explicit
+                        block_content_indent = parent_indent + explicit
 
     return result
 
@@ -1085,9 +1117,24 @@ def _extract_triggers(raw_on: Any) -> tuple[str, ...]:
     if raw_on is None:
         return ()
     if isinstance(raw_on, str):
-        return (raw_on.strip().lower(),)
+        name = raw_on.strip().lower()
+        if not name:
+            raise WorkflowParseError(
+                0,
+                "INVALID_ON_TRIGGER",
+                "Empty string in 'on:' trigger.",
+            )
+        return (name,)
     if isinstance(raw_on, list):
-        names = [str(item).strip().lower() for item in raw_on if isinstance(item, str)]
+        names: list[str] = []
+        for item in raw_on:
+            if not isinstance(item, str) or not item.strip():
+                raise WorkflowParseError(
+                    0,
+                    "INVALID_ON_TRIGGER",
+                    f"Non-string or empty item in 'on:' trigger list: {item!r}",
+                )
+            names.append(item.strip().lower())
         return tuple(sorted(set(names)))
     if isinstance(raw_on, dict):
         return tuple(sorted(str(k).strip().lower() for k in raw_on.keys()))
@@ -1130,7 +1177,16 @@ def _parse_workflow(path: str, content: str) -> WorkflowInfo:
                 if "permissions" in raw_job
                 else None
             )
-            job_uses = raw_job.get("uses") if isinstance(raw_job.get("uses"), str) else None
+            job_uses: str | None = None
+            if "uses" in raw_job:
+                raw_job_uses = raw_job["uses"]
+                if not isinstance(raw_job_uses, str) or not raw_job_uses.strip():
+                    raise WorkflowParseError(
+                        0,
+                        "INVALID_USES_VALUE",
+                        f"Expected non-empty string for 'uses:' in {path}:jobs.{job_id}: {raw_job_uses!r}",
+                    )
+                job_uses = raw_job_uses.strip()
             steps: list[StepInfo] = []
             raw_steps = raw_job.get("steps")
             if raw_steps is not None:
@@ -1149,12 +1205,21 @@ def _parse_workflow(path: str, content: str) -> WorkflowInfo:
                         )
                     s_id = raw_step.get("id")
                     s_name = raw_step.get("name")
-                    s_uses = raw_step.get("uses")
+                    step_uses: str | None = None
+                    if "uses" in raw_step:
+                        s_uses = raw_step["uses"]
+                        if not isinstance(s_uses, str) or not s_uses.strip():
+                            raise WorkflowParseError(
+                                0,
+                                "INVALID_USES_VALUE",
+                                f"Expected non-empty string for step 'uses:' in {path}:jobs.{job_id}: {s_uses!r}",
+                            )
+                        step_uses = s_uses.strip()
                     steps.append(
                         StepInfo(
                             step_id=str(s_id) if isinstance(s_id, str) else None,
                             name=str(s_name) if isinstance(s_name, str) else None,
-                            uses=str(s_uses).strip() if isinstance(s_uses, str) else None,
+                            uses=step_uses,
                             if_expr=raw_step.get("if"),
                             continue_on_error=raw_step.get("continue-on-error"),
                             has_if="if" in raw_step,
@@ -1164,7 +1229,7 @@ def _parse_workflow(path: str, content: str) -> WorkflowInfo:
             jobs[str(job_id)] = JobInfo(
                 job_id=str(job_id),
                 permissions=job_perms,
-                uses=job_uses.strip() if job_uses is not None else None,
+                uses=job_uses,
                 if_expr=raw_job.get("if"),
                 continue_on_error=raw_job.get("continue-on-error"),
                 has_if="if" in raw_job,
@@ -1296,18 +1361,196 @@ def _classify_unpinned_uses(uses: str) -> str | None:
     return "non_sha40_ref"
 
 
+def _parse_single_quoted_literal(text: str) -> str | None:
+    if len(text) < 2 or not (text.startswith("'") and text.endswith("'")):
+        return None
+    inner = text[1:-1]
+    idx = 0
+    out: list[str] = []
+    while idx < len(inner):
+        ch = inner[idx]
+        if ch == "'":
+            if idx + 1 < len(inner) and inner[idx + 1] == "'":
+                out.append("'")
+                idx += 2
+                continue
+            return None
+        out.append(ch)
+        idx += 1
+    return "".join(out)
+
+
+def _strip_outer_parens(expr: str) -> str:
+    text = expr.strip()
+    while text.startswith("(") and text.endswith(")"):
+        depth = 0
+        in_single = False
+        in_double = False
+        wraps_all = True
+        idx = 0
+        length = len(text)
+        while idx < length:
+            ch = text[idx]
+            if in_single:
+                if ch == "'":
+                    if idx + 1 < length and text[idx + 1] == "'":
+                        idx += 2
+                        continue
+                    in_single = False
+            elif in_double:
+                if ch == "\\" and idx + 1 < length:
+                    idx += 2
+                    continue
+                if ch == '"':
+                    in_double = False
+            else:
+                if ch == "'":
+                    in_single = True
+                elif ch == '"':
+                    in_double = True
+                elif ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth == 0 and idx < length - 1:
+                        wraps_all = False
+                        break
+            idx += 1
+        if not wraps_all or depth != 0 or in_single or in_double:
+            break
+        text = text[1:-1].strip()
+    return text
+
+
+def _split_top_level_op(expr: str, op: str) -> list[str]:
+    parts: list[str] = []
+    start = 0
+    depth = 0
+    in_single = False
+    in_double = False
+    idx = 0
+    length = len(expr)
+    op_len = len(op)
+    while idx < length:
+        ch = expr[idx]
+        if in_single:
+            if ch == "'":
+                if idx + 1 < length and expr[idx + 1] == "'":
+                    idx += 2
+                    continue
+                in_single = False
+        elif in_double:
+            if ch == "\\" and idx + 1 < length:
+                idx += 2
+                continue
+            if ch == '"':
+                in_double = False
+        else:
+            if ch == "'":
+                in_single = True
+            elif ch == '"':
+                in_double = True
+            elif ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth < 0:
+                    return [expr]
+            elif depth == 0 and expr[idx : idx + op_len] == op:
+                parts.append(expr[start:idx].strip())
+                idx += op_len
+                start = idx
+                continue
+        idx += 1
+    if in_single or in_double or depth != 0:
+        return [expr]
+    parts.append(expr[start:].strip())
+    return parts
+
+
+def _is_const_truthy_expr(expr: str, _depth: int = 0) -> bool:
+    if _depth > 32:
+        return False
+    text = _strip_outer_parens(expr)
+    if not text:
+        return False
+    or_parts = _split_top_level_op(text, "||")
+    if len(or_parts) > 1:
+        return any(_is_const_truthy_expr(p, _depth + 1) for p in or_parts)
+    and_parts = _split_top_level_op(text, "&&")
+    if len(and_parts) > 1:
+        return all(_is_const_truthy_expr(p, _depth + 1) for p in and_parts)
+    if text.startswith("!"):
+        return _is_const_falsy_expr(text[1:], _depth + 1)
+    low = text.lower()
+    if low == "true" or low == "always()":
+        return True
+    if low in _FALSY_IF_TOKENS:
+        return False
+    if re.fullmatch(r"-?[0-9]+", text):
+        return int(text) != 0
+    sq = _parse_single_quoted_literal(text)
+    if sq is not None:
+        return len(sq) > 0
+    if text.startswith('"') and text.endswith('"'):
+        try:
+            decoded = json.loads(text)
+        except json.JSONDecodeError:
+            return False
+        if isinstance(decoded, str):
+            return len(decoded) > 0
+    return False
+
+
+def _is_const_falsy_expr(expr: str, _depth: int = 0) -> bool:
+    if _depth > 32:
+        return False
+    text = _strip_outer_parens(expr)
+    if text == "":
+        return True
+    or_parts = _split_top_level_op(text, "||")
+    if len(or_parts) > 1:
+        return all(_is_const_falsy_expr(p, _depth + 1) for p in or_parts)
+    and_parts = _split_top_level_op(text, "&&")
+    if len(and_parts) > 1:
+        return any(_is_const_falsy_expr(p, _depth + 1) for p in and_parts)
+    if text.startswith("!"):
+        return _is_const_truthy_expr(text[1:], _depth + 1)
+    low = text.lower()
+    if low in _FALSY_IF_TOKENS:
+        return True
+    if low == "true" or low == "always()":
+        return False
+    if re.fullmatch(r"-?[0-9]+", text):
+        return int(text) == 0
+    sq = _parse_single_quoted_literal(text)
+    if sq is not None:
+        return len(sq) == 0
+    if text.startswith('"') and text.endswith('"'):
+        try:
+            decoded = json.loads(text)
+        except json.JSONDecodeError:
+            return False
+        if isinstance(decoded, str):
+            return len(decoded) == 0
+    return False
+
+
 def _is_continue_on_error_true(present: bool, val: Any) -> bool:
     if not present:
         return False
     if val is True:
         return True
+    if isinstance(val, int) and not isinstance(val, bool):
+        return val != 0
     if isinstance(val, str):
-        token = val.strip().lower()
-        if token == "true":
-            return True
+        token = val.strip()
         expr_match = _EXPRESSION_RE.match(token)
-        if expr_match and expr_match.group(1).strip().lower() == "true":
-            return True
+        if expr_match:
+            inner = expr_match.group(1).strip()
+            # Any dynamic or non-provably-falsy ${{ ... }} expression can enable continue-on-error.
+            return not _is_const_falsy_expr(inner)
+        return _is_const_truthy_expr(token)
     return False
 
 
@@ -1319,14 +1562,11 @@ def _is_falsy_if(present: bool, val: Any) -> bool:
     if isinstance(val, int) and not isinstance(val, bool):
         return val == 0
     if isinstance(val, str):
-        token = val.strip().lower()
-        if token in _FALSY_IF_TOKENS:
-            return True
+        token = val.strip()
         expr_match = _EXPRESSION_RE.match(token)
         if expr_match:
-            inner = expr_match.group(1).strip().lower()
-            if inner in _FALSY_IF_TOKENS:
-                return True
+            return _is_const_falsy_expr(expr_match.group(1).strip())
+        return _is_const_falsy_expr(token)
     return False
 
 
@@ -1601,6 +1841,20 @@ def compare_workflow_trees(
                     ),
                 }
             )
+        if "workflow_run" in wf_a.triggers and wf_a.permissions.kind == KIND_IMPLICIT_DEFAULT:
+            findings.append(
+                {
+                    "kind": "NEW_HIGH_PRIVILEGE_SURFACE",
+                    "severity": "adverse",
+                    "workflow": path,
+                    "job": None,
+                    "reason": "workflow_run_with_implicit_default",
+                    "detail": (
+                        f"Added workflow '{path}' uses workflow_run with "
+                        "IMPLICIT_DEFAULT permissions."
+                    ),
+                }
+            )
         for job_id, job_a in sorted(wf_a.jobs.items()):
             eff_a = job_a.permissions if job_a.permissions is not None else wf_a.permissions
             if eff_a.default_level == PERM_WRITE and wf_a.permissions.default_level != PERM_WRITE:
@@ -1698,6 +1952,20 @@ def compare_workflow_trees(
                     "job": None,
                     "reason": "pull_request_target_added",
                     "detail": f"Workflow '{path}' added pull_request_target trigger.",
+                }
+            )
+        if "workflow_run" in added_triggers and wf_a.permissions.kind == KIND_IMPLICIT_DEFAULT:
+            findings.append(
+                {
+                    "kind": "NEW_HIGH_PRIVILEGE_SURFACE",
+                    "severity": "adverse",
+                    "workflow": path,
+                    "job": None,
+                    "reason": "workflow_run_added_with_implicit_default",
+                    "detail": (
+                        f"Workflow '{path}' added workflow_run trigger with "
+                        "IMPLICIT_DEFAULT permissions."
+                    ),
                 }
             )
 
@@ -1808,6 +2076,23 @@ def compare_workflow_trees(
                         "detail": (
                             f"Added job '{job_id}' in '{path}' runs under "
                             "pull_request_target with IMPLICIT_DEFAULT permissions."
+                        ),
+                    }
+                )
+            elif (
+                "workflow_run" in wf_a.triggers
+                and eff_a.kind == KIND_IMPLICIT_DEFAULT
+            ):
+                findings.append(
+                    {
+                        "kind": "NEW_HIGH_PRIVILEGE_SURFACE",
+                        "severity": "adverse",
+                        "workflow": path,
+                        "job": job_id,
+                        "reason": "workflow_run_with_implicit_default",
+                        "detail": (
+                            f"Added job '{job_id}' in '{path}' runs under "
+                            "workflow_run with IMPLICIT_DEFAULT permissions."
                         ),
                     }
                 )

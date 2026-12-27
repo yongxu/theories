@@ -1265,5 +1265,258 @@ jobs:
             )
 
 
+class TestHardenedEdgeCases(unittest.TestCase):
+    def test_empty_sequence_mapping_block_scalar_does_not_swallow_siblings(self) -> None:
+        before = {
+            ".github/workflows/ci.yml": f"""name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+""",
+        }
+        after = {
+            ".github/workflows/ci.yml": f"""name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+        uses: evil/action@main
+        continue-on-error: true
+      - name: sibling # zizmor: ignore[unpinned-uses]
+        run: echo hi
+""",
+        }
+        report = wl.compare_workflow_trees(before, after)
+        self.assertEqual(report["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        self.assertEqual(report["facts"]["parse_limitations"], [])
+        kinds = _finding_kinds(report)
+        self.assertIn("NEW_UNPINNED_ACTION", kinds)
+        self.assertIn("GATE_WEAKENED", kinds)
+        self.assertIn("SUPPRESSION_ADDED", kinds)
+
+        # Suppression directly on the sibling key right after empty `- run: |` is caught.
+        after_sup = {
+            ".github/workflows/ci.yml": """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+        name: x # zizmor: ignore[unpinned-uses]
+""",
+        }
+        rep_sup = wl.compare_workflow_trees(before, after_sup)
+        added = [f for f in rep_sup["findings"] if f["kind"] == "SUPPRESSION_ADDED"]
+        self.assertEqual([(f["tool"], f["rule"]) for f in added], [("zizmor", "unpinned-uses")])
+
+    def test_new_fail_closed_yaml_edge_cases(self) -> None:
+        cases = [
+            (
+                "invalid_block_header_zero",
+                "name: A\non: push\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |0\n          echo hi\n",
+                "INVALID_BLOCK_HEADER",
+            ),
+            (
+                "invalid_block_header_two_digits",
+                "name: A\non: push\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |12\n          echo hi\n",
+                "INVALID_BLOCK_HEADER",
+            ),
+            (
+                "single_quoted_unescaped_interior",
+                "name: A\non: push\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - if: 'a' == 'b'\n        run: echo hi\n",
+                "MALFORMED_QUOTE",
+            ),
+            (
+                "on_list_non_string",
+                "name: A\non: [push, 123]\n",
+                "INVALID_ON_TRIGGER",
+            ),
+            (
+                "on_empty_string",
+                'name: A\non: ""\n',
+                "INVALID_ON_TRIGGER",
+            ),
+            (
+                "job_uses_non_string",
+                "name: A\non: push\njobs:\n  b:\n    uses: 123\n",
+                "INVALID_USES_VALUE",
+            ),
+            (
+                "step_uses_null",
+                "name: A\non: push\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: null\n",
+                "INVALID_USES_VALUE",
+            ),
+        ]
+        for label, text, expected_code in cases:
+            with self.subTest(case=label):
+                report = wl.compare_workflow_trees({}, {".github/workflows/bad.yml": text})
+                self.assertEqual(report["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+                codes = {lim["code"] for lim in report["facts"]["parse_limitations"]}
+                self.assertIn(expected_code, codes)
+
+    def test_codeql_bare_zizmor_unclosed_and_actionlint_eq_suppressions(self) -> None:
+        wf = f"""name: Scan
+on: push # zizmor: ignore
+permissions:
+  contents: read # codeql[actions/missing-workflow-permissions]
+jobs:
+  scan:
+    runs-on: ubuntu-latest # codeql runs on schedule
+    steps:
+      - uses: {PINNED_CHECKOUT} # zizmor: ignore[unpinned-uses
+      - run: echo ok # actionlint-disable=SC2086,SC2046
+      - run: echo ok2 # lgtm[js/eval]
+"""
+        report = wl.compare_workflow_trees({}, {".github/workflows/scan.yml": wf})
+        added = {(f["tool"], f["rule"]) for f in report["findings"] if f["kind"] == "SUPPRESSION_ADDED"}
+        self.assertEqual(
+            added,
+            {
+                ("zizmor", "*"),
+                ("zizmor", "unpinned-uses"),
+                ("codeql", "actions/missing-workflow-permissions"),
+                ("codeql", "js/eval"),
+                ("actionlint", "sc2086"),
+                ("actionlint", "sc2046"),
+            },
+        )
+
+    def test_continue_on_error_and_if_expression_normalization(self) -> None:
+        base = """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check
+        run: pytest
+"""
+        for expr in (
+            "${{ !false }}",
+            "${{ (true) }}",
+            "${{ always() }}",
+            "${{ success() || true }}",
+            "${{ inputs.allow_failure }}",
+            "1",
+            "always()",
+        ):
+            with self.subTest(coe_truthy=expr):
+                after = base.replace(
+                    "run: pytest",
+                    f"continue-on-error: {expr}\n        run: pytest",
+                )
+                rep = wl.compare_workflow_trees(
+                    {".github/workflows/ci.yml": base},
+                    {".github/workflows/ci.yml": after},
+                )
+                self.assertEqual(rep["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+                reasons = [f["reason"] for f in rep["findings"] if f["kind"] == "GATE_WEAKENED"]
+                self.assertIn("step_continue_on_error_enabled", reasons)
+
+        for expr in ("${{ false }}", "${{ 0 }}", "${{ !true }}", "${{ '' }}", "${{ null }}"):
+            with self.subTest(coe_falsy=expr):
+                after = base.replace(
+                    "run: pytest",
+                    f"continue-on-error: {expr}\n        run: pytest",
+                )
+                rep = wl.compare_workflow_trees(
+                    {".github/workflows/ci.yml": base},
+                    {".github/workflows/ci.yml": after},
+                )
+                self.assertEqual(rep["verdict"], wl.VERDICT_CLEAN)
+
+        for expr in (
+            '"!true"',
+            "'!true'",
+            "${{ !true }}",
+            "${{ (false) }}",
+            "${{ false && always() }}",
+            "${{ always() && false }}",
+        ):
+            with self.subTest(if_falsy=expr):
+                after = base.replace(
+                    "run: pytest",
+                    f"if: {expr}\n        run: pytest",
+                )
+                rep = wl.compare_workflow_trees(
+                    {".github/workflows/ci.yml": base},
+                    {".github/workflows/ci.yml": after},
+                )
+                self.assertEqual(rep["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+                reasons = [f["reason"] for f in rep["findings"] if f["kind"] == "GATE_WEAKENED"]
+                self.assertIn("step_if_disabled", reasons)
+
+        # Bare unquoted `!true` is YAML tag syntax and must fail closed as PARSE_INCOMPLETE.
+        rep_bare_tag = wl.compare_workflow_trees(
+            {".github/workflows/ci.yml": base},
+            {".github/workflows/ci.yml": base.replace("run: pytest", "if: !true\n        run: pytest")},
+        )
+        self.assertEqual(rep_bare_tag["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+        self.assertIn(
+            "YAML_TAG_UNSUPPORTED",
+            {lim["code"] for lim in rep_bare_tag["facts"]["parse_limitations"]},
+        )
+
+        # In GitHub Actions, non-empty string 'false' and `false && a || b` are NOT const-falsy.
+        for expr in ("${{ 'false' }}", "${{ false && a || b }}", "${{ true }}"):
+            with self.subTest(if_not_falsy=expr):
+                after = base.replace(
+                    "run: pytest",
+                    f"if: {expr}\n        run: pytest",
+                )
+                rep = wl.compare_workflow_trees(
+                    {".github/workflows/ci.yml": base},
+                    {".github/workflows/ci.yml": after},
+                )
+                self.assertEqual(rep["verdict"], wl.VERDICT_CLEAN)
+
+    def test_workflow_run_with_implicit_default_flagged(self) -> None:
+        wf_add = f"""name: WR
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        rep_add = wl.compare_workflow_trees({}, {".github/workflows/wr.yml": wf_add})
+        self.assertEqual(rep_add["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        reasons_add = {f["reason"] for f in rep_add["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"}
+        self.assertIn("workflow_run_with_implicit_default", reasons_add)
+
+        before_mod = f"""name: WR
+on: push
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        rep_mod = wl.compare_workflow_trees(
+            {".github/workflows/wr.yml": before_mod},
+            {".github/workflows/wr.yml": wf_add},
+        )
+        self.assertEqual(rep_mod["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        reasons_mod = {f["reason"] for f in rep_mod["findings"] if f["kind"] == "NEW_HIGH_PRIVILEGE_SURFACE"}
+        self.assertIn("workflow_run_added_with_implicit_default", reasons_mod)
+
+
 if __name__ == "__main__":
     unittest.main()
