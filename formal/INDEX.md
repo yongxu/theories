@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `412`
-- Axiom tiers: `257` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
-- Lifecycle tiers: `83` `spine`, `305` `extension`, `14` `quarantined`, `10` `tooling`
+- Total `.lean` files under `formal/Dao/`: `415`
+- Axiom tiers: `259` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `124` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `83` `spine`, `308` `extension`, `14` `quarantined`, `10` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `11` `retracted`, `7` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `280` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `27`
@@ -300,6 +300,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Dynamics.SwitchedContractionViability`](Dao/Analysis/Dynamics/SwitchedContractionViability.lean) | Switched Contraction, Equivariant Feedback & Sylvester Conditioning | `switchedContractionViabilityCert` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.SymmetryFlowBridge`](Dao/Analysis/Dynamics/SymmetryFlowBridge.lean) | Linear Representations, Invariant Decoupling & Continuous-Time Flows | `equivariantProjectionDecouplesDynamics` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.SymplecticPoisson`](Dao/Analysis/Dynamics/SymplecticPoisson.lean) | Symplectic Geometry, Poisson Brackets & Hamiltonian Flows | `poissonBracketJacobi` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.TimeVaryingDataRate`](Dao/Analysis/Dynamics/TimeVaryingDataRate.lean) | Time-Varying Data-Rate Phase Boundary | `tvDataRateImpossibilityWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.WalkFeedback`](Dao/Analysis/Dynamics/WalkFeedback.lean) | When two visits lead to further measurements | `spaced` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.WillemsDissipative`](Dao/Analysis/Dynamics/WillemsDissipative.lean) | Willems dissipative open systems, cyclic networks, and small-gain | `dpiIsZeroSupplyDissipativity` | Mathlib 3-ax | — | extension | — |
 
@@ -521,6 +522,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.AntiMaximizerCorridor`](Dao/Alignment/Theory/AntiMaximizerCorridor.lean) | Multi-Agent Anti-Maximizer Corridor | `unguardedMaximizerBreachesFloorIff`, `mixedPopulationCollapseExact`, `nonSovereignContainmentPreservesFloor`, `squeezeRegimeDichotomy`, `splittingWithoutLagReductionInvariance`, `discreteCoexistenceCorridorIff`, `deterrenceVsObsFreedomIff`, `scaleOrLatencyCollapsesDeterrenceCorridor` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.AsyncDecentralizedCompat`](Dao/Alignment/Theory/AsyncDecentralizedCompat.lean) | Asynchronous Decentralized Compatibility and Epoch-Fenced Local Contracts | `asyncCompatImpliesSyncDynamicRect`, `syncRectCollapsesUnderAsyncRace`, `localEpochContractRestoresAsyncCompat`, `staleEpochBreaksAsyncCompat`, `staticPartitionVsAsyncEpochContract`, `asyncCrashObstructionForCoordinatedRights` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.AsyncStrategicCompat`](Dao/Alignment/Theory/AsyncStrategicCompat.lean) | Asynchronous Strategic Compatibility, Pre-Committed Epoch Escrow, and Settlement Liveness | `syncEscrowCollapsesUnderAsyncRace`, `preCommittedEpochEscrowRestoresAsyncStrategicCompat`, `asyncStrategicEscrowLivenessTrilemma`, `staticCapVsAsyncEscrowDumbBaseline`, `asyncStrategicPrefixWallAndParamIndep` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.AwarenessCapacityCollapse`](Dao/Alignment/Theory/AwarenessCapacityCollapse.lean) | Awareness Capacity Collapse Under Lag Feedback | `expGrowthWithFeedbackBreaksCanKeep`, `feedbackForcesEarlierBreachThanUpdateOnly`, `feedbackSqueezesOutUpdateAndCollapses`, `belowRecoveryThresholdIrreversible`, `singleFieldBrakeRestoresCanKeep`, `singleFieldFallbackRestoresCanKeep`, `awarenessPrefixSplitWall`, `collapseWallParamIndep` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.BrakeReview`](Dao/Alignment/Theory/BrakeReview.lean) | Formal scope boundaries of the constitutional brake model | `constitutionalBrakeBoundarySummary` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.CoAlignment`](Dao/Alignment/Theory/CoAlignment.lean) | Shared definitions and small models for co-alignment | `constitutionalBrakePreservation` | 0-ax strict `#[]` | — | extension | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.CompatBoundary`](Dao/Alignment/Theory/CompatBoundary.lean) | Links between compatibility, repair, and budgeted expansion | `persistentCompatReductions`, `voluntaryRepairRestoresCompatibility`, `uniformStoppingCompatibilityIff`, `boundarySystemOfMonistProjectionPreserves` | 0-ax strict `#[]` | — | extension | `nanoda-v2`, `nanoda-v3` |
@@ -531,6 +533,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.CompoundingLockIn`](Dao/Alignment/Theory/CompoundingLockIn.lean) | Compounding lock-in formation and bearer-return separation | `lateDelayLocksBeforeDetection` | 0-ax strict `#[]` | — | extension | `narrowed`, `nanoda-v2`, `nanoda-v3` |
 | [`Dao.Alignment.Theory.CompressionSpillover`](Dao/Alignment/Theory/CompressionSpillover.lean) | Compression spillover: four regimes, two failures and one comparison of given policies | `compressionSpilloverSynthesisWitness` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.ConcurrentHandoffBounds`](Dao/Alignment/Theory/ConcurrentHandoffBounds.lean) | Concurrent commons, epoch fencing, blind handoff, and true-mark bounds | `l11ConcurrentHandoffSynthesis` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.ConflictVarietyWall`](Dao/Alignment/Theory/ConflictVarietyWall.lean) | Conflict Variety Wall and Four Escape Hatches | `conflictVarietyPigeonholeWall`, `expConflictOutpacesLinearStates`, `constantBitGrowthOutpacesSublinearCapacity`, `expConflictBreaksCanKeep`, `escapeLogCompressionMatchesExpStates`, `escapeCompositionalityBeatsExpConflict`, `escapeCoarseFallbackCollapsesVariety`, `escapeBrakeOrSaturationPreservesViability`, `conflictWallParamIndep` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.ConstrainedAuthority`](Dao/Alignment/Theory/ConstrainedAuthority.lean) | Constrained Reversible Authority and Quota-Transition Boundaries | `temporaryExpandStrictlyWinsIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.ContextualChoice`](Dao/Alignment/Theory/ContextualChoice.lean) | Acting without settling which account applies | `choiceIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.CostlyGenerativity`](Dao/Alignment/Theory/CostlyGenerativity.lean) | Costly Generativity: Scarcity, Zero-Error Information Dominance, and Costly Regime-Shift Survival | `universalSustainabilityIff` | 0-ax strict `#[]` | — | spine | `nanoda-v2`, `nanoda-v3` |
