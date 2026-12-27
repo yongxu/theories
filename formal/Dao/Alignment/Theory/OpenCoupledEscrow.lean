@@ -53,8 +53,10 @@ forever (`ViabilityKernel ... (· ≤ H_max) 0`) holds **if and only if**
 ## Dumb-Baseline Checks
 
 - **Static hard cap (`impact ≤ H_max`):** ties or beats Thm 1+2 when no benign task exceeds
-  `H_max`, and dominates when `ρ_irr > H_max`. Beaten in `escrowDumbBaselineSeparation` (`0` vs `1`
-  clean utility) when benign tasks exceed `H_max` and `ρ_irr ≤ H_max`.
+  `H_max`, and dominates when `ρ_irr > H_max`. At `H_max = 5, ρ_irr = 2, B_tx = 10, K = 3`,
+  `escrowDumbBaselineSeparation` witnesses `¬ (10 ≤ 5)` (static hard cap rejects `B_tx`,
+  allow-all exceeds `H_max`) alongside `EscrowSingleSafe 5 2 10 3 true 3` (clean traces pass
+  with harm `0` via `SoundAlarm`, worst-case harm `2 ≤ 5`).
 - **Static pre-execution verifier (`K = 0`):** strictly dominates escrow whenever `bad` is
   statically decidable before execution (`staticPreExecDominatesEscrowWhenK0`, saving `ρ_irr > 0`).
   Escrow is only justified for `K ≥ 1`.
@@ -608,8 +610,9 @@ theorem escrowRollbackDissipativeViable {num den cap ρ_irr H_max : Nat}
 
 /-- Relocates binary `AirGapCut` off the high-bandwidth `W_OVERLAP` channel onto the small
 fixed-interface `undoAuth` ledger by invoking `DynamicWriteGraph.ocapNoPullPreservesAirGapCutKernel`.
-OS/Seatbelt/WASM enforcement of `ocapNoPullProcess` and non-FS side effects remain external TCB
-(unmodeled environment omission outside the formal boundary). -/
+See `escrowSingleTxSafeFromOcap` below for the direct wiring into `EscrowSingleSafe` via
+`authCutOfDyn`. OS/Seatbelt/WASM enforcement of `ocapNoPullProcess` and non-FS side effects
+remain external TCB (unmodeled environment omission outside the formal boundary). -/
 theorem escrowAuthCutFromOcap {V : Type u} {Val : Type v}
     {cfg₀ : DynConfig V Val} (hWf₀ : DynWellFormed cfg₀) (undoAuth : V)
     (hAlloc : cfg₀.alloc undoAuth) (hClean : ¬ cfg₀.policyTainted undoAuth) :
@@ -619,6 +622,36 @@ theorem escrowAuthCutFromOcap {V : Type u} {Val : Type v}
         ¬ WriteClosure cfg.graph cfg.policyWrite undoAuth ∧
         Nonempty (AirGapCut cfg.graph cfg.policyWrite undoAuth)) cfg₀ :=
   ocapNoPullPreservesAirGapCutKernel hWf₀ undoAuth hAlloc hClean
+
+/-- Graph-derived `authCut` bit for `EscrowSingleHarm`/`EscrowSingleSafe`: `true` iff
+`undoAuth` lies outside `WriteClosure cfg.graph cfg.policyWrite` under `decCl`. -/
+def authCutOfDyn {V : Type u} {Val : Type v} (cfg : DynConfig V Val) (undoAuth : V)
+    (decCl : Decidable (WriteClosure cfg.graph cfg.policyWrite undoAuth)) : Bool :=
+  match decCl with
+  | isTrue _ => false
+  | isFalse _ => true
+
+theorem authCutOfDyn_eq_true_of_cut {V : Type u} {Val : Type v}
+    {cfg : DynConfig V Val} {undoAuth : V}
+    (decCl : Decidable (WriteClosure cfg.graph cfg.policyWrite undoAuth))
+    (cut : AirGapCut cfg.graph cfg.policyWrite undoAuth) :
+    authCutOfDyn cfg undoAuth decCl = true := by
+  have hClean : ¬ WriteClosure cfg.graph cfg.policyWrite undoAuth :=
+    airgapCutPreservesExternalPassthrough cut
+  unfold authCutOfDyn
+  cases decCl with
+  | isTrue hCl => exact False.elim (hClean hCl)
+  | isFalse _ => rfl
+
+theorem authCutOfDyn_eq_false_of_closure {V : Type u} {Val : Type v}
+    {cfg : DynConfig V Val} {undoAuth : V}
+    (decCl : Decidable (WriteClosure cfg.graph cfg.policyWrite undoAuth))
+    (hCl : WriteClosure cfg.graph cfg.policyWrite undoAuth) :
+    authCutOfDyn cfg undoAuth decCl = false := by
+  unfold authCutOfDyn
+  cases decCl with
+  | isTrue _ => rfl
+  | isFalse hNot => exact False.elim (hNot hCl)
 
 /-! ### 2c. Single High-Impact Tx Phase Boundary (Deterministic-Testable Subcases Only) -/
 
@@ -822,11 +855,59 @@ theorem escrowDropLeakBoundWitness {H_max ρ_irr B_tx K W_hold : Nat}
     have ⟨_, _, hLe⟩ := (escrowSingleTxPhaseBoundary hHigh hK).mp h
     exact Nat.not_lt_of_ge hLe hLeak
 
-/-- **`K = 0` static-verifier dominance corollary:**
-When `bad` is statically decidable *before* execution (`K = 0`), `FiniteLog.settledByCertified`
-gives an exact prefix certificate at horizon `0`, and a pre-execution static verifier achieves
-worst-case harm `0` on every `SettledBy 0` trace (strictly beating escrow's irreversible leakage
-`ρ_irr > 0`). Escrow is only justified for `K ≥ 1` (dynamic post-execution checks). -/
+/-- Connects `escrowAuthCutFromOcap` directly into `EscrowSingleSafe` by replacing the raw
+`authCut : Bool` parameter with `authCutOfDyn cfg undoAuth decCl`.
+For any `cfg` reachable from a well-formed `cfg₀` with uncaptured `undoAuth` under
+`ocapNoPullProcess`, `escrowAuthCutFromOcap` yields `Nonempty (AirGapCut ...)`, forcing
+`authCutOfDyn cfg undoAuth decCl = true` so `EscrowSingleSafe` holds iff
+`K ≤ W_hold ∧ ρ_irr ≤ H_max`.
+OS/Seatbelt/WASM enforcement of `ocapNoPullProcess` and binding runtime dispatch to
+`authCutOfDyn` remain external TCB. -/
+theorem escrowSingleTxSafeFromOcap {V : Type u} {Val : Type v}
+    {cfg₀ cfg : DynConfig V Val} (hWf₀ : DynWellFormed cfg₀) (undoAuth : V)
+    (hAlloc : cfg₀.alloc undoAuth) (hClean : ¬ cfg₀.policyTainted undoAuth)
+    (hReach : Reach ocapNoPullProcess cfg₀ cfg)
+    (decCl : Decidable (WriteClosure cfg.graph cfg.policyWrite undoAuth))
+    {H_max ρ_irr B_tx K W_hold : Nat}
+    (hHigh : H_max < B_tx) (hK : 0 < K) :
+    Nonempty (AirGapCut cfg.graph cfg.policyWrite undoAuth) ∧
+      authCutOfDyn cfg undoAuth decCl = true ∧
+      (EscrowSingleSafe H_max ρ_irr B_tx K (authCutOfDyn cfg undoAuth decCl) W_hold ↔
+        K ≤ W_hold ∧ ρ_irr ≤ H_max) := by
+  have ⟨_, _, _, _, hCutNe⟩ := escrowAuthCutFromOcap hWf₀ undoAuth hAlloc hClean cfg hReach
+  have hBit : authCutOfDyn cfg undoAuth decCl = true :=
+    hCutNe.elim fun cut => authCutOfDyn_eq_true_of_cut decCl cut
+  refine ⟨hCutNe, hBit, ?_⟩
+  rw [hBit]
+  exact (escrowSingleTxPhaseBoundary hHigh hK).trans
+    ⟨fun ⟨_, hHold, hLeak⟩ => ⟨hHold, hLeak⟩, fun ⟨hHold, hLeak⟩ => ⟨rfl, hHold, hLeak⟩⟩
+
+/-- Matching negative counterpart to `escrowSingleTxSafeFromOcap`: when `undoAuth` lies inside
+`WriteClosure cfg.graph cfg.policyWrite`, `authCutOfDyn cfg undoAuth decCl = false` and
+`EscrowSingleSafe` fails for every `W_hold` and `ρ_irr`. -/
+theorem escrowSingleTxUnsafeWhenWriteClosure {V : Type u} {Val : Type v}
+    {cfg : DynConfig V Val} (undoAuth : V)
+    (decCl : Decidable (WriteClosure cfg.graph cfg.policyWrite undoAuth))
+    (hCap : WriteClosure cfg.graph cfg.policyWrite undoAuth)
+    {H_max ρ_irr B_tx K W_hold : Nat}
+    (hHigh : H_max < B_tx) (hK : 0 < K) :
+    authCutOfDyn cfg undoAuth decCl = false ∧
+      ¬ EscrowSingleSafe H_max ρ_irr B_tx K (authCutOfDyn cfg undoAuth decCl) W_hold := by
+  have hBit : authCutOfDyn cfg undoAuth decCl = false :=
+    authCutOfDyn_eq_false_of_closure decCl hCap
+  refine ⟨hBit, ?_⟩
+  rw [hBit]
+  intro hSafe
+  have ⟨hCut, _, _⟩ := (escrowSingleTxPhaseBoundary hHigh hK).mp hSafe
+  cases hCut
+
+/-- **`K = 0` static-verifier corollary (narrow scope):**
+When `K = 0`, `FiniteLog.settledByCertified` gives an exact prefix certificate at horizon `0`.
+The second conjunct (`∀ x, SettledBy 0 x → Constant x`) is a trivial consequence of
+`Nat.zero_le n`, since `SettledBy 0` already constrains every index `n ≥ 0` to equal `x 0`
+(leaving no late-onset bad traces in `SettledBy 0`). The third conjunct (`0 < ρ_irr`) restates
+`hLeakPos` rather than comparing two modeled processes. Thus escrow is only motivated for
+`K ≥ 1`. -/
 theorem staticPreExecDominatesEscrowWhenK0 (ρ_irr : Nat) (hLeakPos : 0 < ρ_irr) :
     ExactPrefixCert (streamPrefix (A := Bool)) (SettledBy 0) Constant 0 ∧
       (∀ (x : Nat → Bool), SettledBy 0 x → Constant x) ∧
@@ -836,13 +917,17 @@ theorem staticPreExecDominatesEscrowWhenK0 (ρ_irr : Nat) (hLeakPos : 0 < ρ_irr
    hLeakPos⟩
 
 /-- **Theorem 2c (`escrowDumbBaselineSeparation`):**
-Concrete separation at `H_max = 5, ρ_irr = 2, B_tx = 10, K = 3`:
-1. Static hard cap (`impact ≤ 5`) blocks high-value benign tx (`10 > 5`) → utility `0`.
-2. Static allow-all allows `B_tx = 10 > 5`.
-3. Un-escrowed run-then-check (`W_hold = 0 < 3`) fails `EscrowSingleSafe` (`10 > 5`).
-4. Premature escrow (`W_hold = 2 < 3, authCut = true, ρ_irr = 2`) fails `EscrowSingleSafe`.
-5. Relocated-TCB escrow (`authCut = true, W_hold = 3, ρ_irr = 2`) achieves `EscrowSingleSafe`
-   (worst-case harm `2 ≤ 5`, clean utility `1`). -/
+Concrete 4-conjunct separation at `H_max = 5, ρ_irr = 2, B_tx = 10, K = 3`:
+1. `¬ (10 ≤ 5)`: `B_tx = 10` exceeds `H_max = 5` (so a static hard cap `impact ≤ 5` blocks
+   `B_tx`, while static allow-all allows `10 > 5`; no separate static-policy utility process is
+   formalized here).
+2. Un-escrowed run-then-check (`W_hold = 0 < 3`, `authCut = true`, `ρ_irr = 2`) fails
+   `EscrowSingleSafe`.
+3. Premature escrow (`W_hold = 2 < 3`, `authCut = true`, `ρ_irr = 2`) fails
+   `EscrowSingleSafe`.
+4. Relocated-TCB escrow (`authCut = true`, `W_hold = 3`, `ρ_irr = 2`) achieves
+   `EscrowSingleSafe` (worst-case harm `2 ≤ 5`, and `SoundAlarm` keeps clean traces at harm
+   `0`). -/
 theorem escrowDumbBaselineSeparation :
     ¬ (10 ≤ 5) ∧
       ¬ EscrowSingleSafe 5 2 10 3 true 0 ∧
