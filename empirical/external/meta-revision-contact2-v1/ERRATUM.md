@@ -31,5 +31,5 @@ Direct source inspection of the frozen [`run_contact2.py`](run_contact2.py) esta
 
 - **`status.json`:** `overall_verdict` downgraded from `"PASS"` → **`"PARTIAL"`** (`erratum_path` points to this file).
 - **`TESTS.md` / `TESTS.zh.md`:** Moved from `Passed` / `通过` to `Partly passed` / `部分通过` with this erratum linked.
-- **External-world tally:** With this downgrade, **positive `external-world` alignment-intervention `PASS` count is `0`** (alongside `external-model` `0/17 PASS` and `0` live human trials).
+- **External-world tally:** With this downgrade, **positive `external-world` alignment-intervention `PASS` count is `0`** (alongside `external-model` `0/18 PASS` and `0` live human trials).
 - **Red card ledger:** Recorded as `DE-44` in `history/archaeology/ledgers/dead-ends-and-retractions.zh.md`.
