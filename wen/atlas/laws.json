@@ -617,7 +617,7 @@
         "Dao.Learning.Discrete.RelationalGenesis.residualPassthroughLower",
         "Dao.Learning.Discrete.RelationalGenesis.intLipResidualShiftFloor"
       ],
-      "note": "Zero-axiom Core arithmetic and residual bound. residualPassthroughLower proves (k - m) * |x - y| <= k * |(x + f x) - (y + f y)| for integer LipBound k m f with m <= k. residualStackUniformFloor extends this uniformly to any list of ResidualShaper k layers provided 0 < k and listSum (stackBounds k ls) <= k, giving (k - listSum (stackBounds k ls)) * |x - y| <= k * |applyStack k ls x - applyStack k ls y|. Note that when listSum = k the lower bound degrades trivially to 0 (strict positivity requires listSum < k)."
+      "note": "Zero-axiom Core arithmetic and residual bound. residualPassthroughLower proves (k - m) * |x - y| <= k * |(x + f x) - (y + f y)| for integer LipBound k m f with m <= k. residualStackUniformFloor extends this uniformly to any list of ResidualShaper k layers provided 0 < k and listSum (stackBounds k ls) <= k, giving (k - listSum (stackBounds k ls)) * |x - y| <= k * |applyStack k ls x - applyStack k ls y|. Note that when listSum = k the lower bound degrades trivially to 0 (strict positivity requires listSum < k). Note (2026-12-27): RelationalGenesis is an extension module (demoted from spine); on Int, strict contraction in intLipResidualShiftFloor forces constant translations, so @[refines intLipResidualShiftFloor] was unbound from pureChainDrainsVsResidualBusPreserves (declaration retained for legacy anchors). For non-degenerate continuous residual bounds, see Dao.Learning.Neural.ResidualAndNorm and Dao.Learning.Neural.ResidualReadout."
     },
     {
       "id": "LAW-022",

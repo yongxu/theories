@@ -13,7 +13,7 @@
 | :--- | ---: | :--- |
 | **`Dao.Core`** | **131** | `Kernel` 21 + `Kernel.lean` 1、`Structure` 44、`Communication` 22（含 `CausalGraphOrigin` 与 Class 7 `AsyncInterleaving`）、`WenSemantics` 13、`Number` 9、`Dissipation` 7、`Extensions` 7（含 Class 8 `StrategicMultiAgent`）、`Models` 4、`Core` 1、`Spine` 1、`Meta` 1 |
 | **`Dao.Analysis`** | **90** | `Dynamics` 23（含 `ConservedNonUniqueness`）、`Decision` 22（含 `ViablePublicGame`、`OnlineProphetStopping`）、`Probability` 13（含 `NoisyHandoffThreshold`、`LogSobolevMixing`）、`Quantum` 10、`Geometry` 9（含 `SubspaceNonConcentration`、`WeisfeilerLemanBlindness`）、`Logic` 7（`AczelUniverse`、`XingConsistency` + 5 子模块）、`Quotients` 5、`Analysis` 1 |
-| **`Dao.Learning`** | **19** | `Neural` 16（含 `BoundedMemorySampleWall`、`NonConcentratedSpectralDiscovery`、`BooleanFourierSensitivity`）、`Discrete` 2、`Learning` 1 |
+| **`Dao.Learning`** | **22** | `Neural` 16（含 `BoundedMemorySampleWall`、`NonlinearSpectralDiscovery`、`NonConcentratedSpectralDiscovery`、`BooleanFourierSensitivity`、`GenesisChainGeneralizations`；原 `GenesisChain` 已退役并泛化入 `SpectralBlanketCheeger`）、`Discrete` 5（`OpenCompositionalGenesis`、`FiniteBudgetGenesis`、`FiniteCapacityDilution`、`SlackPersistencePhase`、`RelationalGenesis`［已降为 `extension`］）、`Learning` 1（2026-12-27 精确核验 `find formal/Dao/Learning -name '*.lean'`） |
 | **`Dao.Alignment`** | **131** | `Theory` 70（65 顶层 + `CompatBoundary/` 2 + `OpenBoundaryDiscovery/` 3）、`Runtime` 24（含 A4 `DcertWasmParser` 与 8 个 P3-A `Xing*Wasm`）、`Quarantined` 12、`Quantitative` 9（含 `VerifierCompositionWalls`）、`Governance` 7（含 A3 `GovFairness`）、`Evidence` 5、`Bridges` 2、`Alignment` 1、`Spine` 1 |
 | **`Dao.Test` + `Dao.Tools`** | **9** | `Test` 8（含 `SpineChallengeContract`）、`Tools` 1 |
 
@@ -28,7 +28,7 @@
   - **柱 A（余量与时间窗）**：`Core.Dissipation`（7）+ 储量/期限类 `Theory`（含 `CompatCore`、`CompatBoundary`、`CostlyGenerativity`、`VoluntaryRelease`、`TimelyObservation`、`CompoundingLockIn`、`MultiSeasonRegen`、`VortexAndRepair` 等）+ `Analysis.Dynamics.{Envelopes, DescentAndInvariance, ContractionAndTracking}` + `Geometry.WillemsDissipative`。
   - **柱 B（多方交接与粘合）**：`Core.Structure`（`HandoffQuery`、`HypergraphGluing`、`CoveringAndGluing`、`GluingObstruction`、`JointChoice` 等）+ `Governance.*`（7）+ 交接/多主体类 `Theory`（含 `DecentralizedCompat`、`MultiAgentCoSelection`、`ConcurrentHandoffBounds`、`GenerationalHandoff` 等）。
   - **柱 C（写图隔离与二阶元修订）**：`Core.Structure`（`DynamicWriteGraph`、`SelfReferenceBoundary`、`OpenCarrierDynamics`、`OpenRevision`、`SurgicalIntervention` 等）+ 抗俘获/异议/修订类 `Theory`（含 `LayeredAntiCapture`、`DynamicAntiCapture`、`BrakeReview`、`CoAlignment`、`MetaRevision`、`Revision`、`OpenOntologyBoundary`、`OpenBoundaryDiscovery`、`EndogenousSplittingBoundary` 等）+ `Runtime.*`（24）+ `Evidence.*`（5）。
-  - **柱 D（定量概率与连续破缺）**：`Dao.Analysis.*`（90）+ `Dao.Learning.*`（19）+ `Alignment.Quantitative.*`（9）+ `Alignment.Bridges.*`（2）+ `Theory.{UnitFormation, GuardedScalar, StockUnitBridge, PhaseAlignmentWalls, RelativeAlignmentArchitecture}`。
+  - **柱 D（定量概率与连续破缺）**：`Dao.Analysis.*`（90）+ `Dao.Learning.*`（22，2026-12-27 实计）+ `Alignment.Quantitative.*`（9）+ `Alignment.Bridges.*`（2）+ `Theory.{UnitFormation, GuardedScalar, StockUnitBridge, PhaseAlignmentWalls, RelativeAlignmentArchitecture}`。
 - **领域底座与隔离区**：`Core.Communication`（22，含 `CausalGraphOrigin` 与 Class 7 `AsyncInterleaving`）、`Core.WenSemantics`（13）、`Core.Number`（9）、`Core.Extensions`（7，含 `SituatedProjection` 与 Class 8 `StrategicMultiAgent`）、`Core.Models`（4），以及不进 `Spine` 与默认导出包的 `Alignment.Quarantined`（12）。
 
 ### `Dao/Alignment/Theory/` 分层归类（原 82 模块，收束清理后现役 70 文件）

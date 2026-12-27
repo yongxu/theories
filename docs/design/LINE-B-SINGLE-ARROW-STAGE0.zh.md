@@ -112,7 +112,7 @@
   - **严格受 Gate 2 `PASS` 解锁的 Stage B/C/D**：
     - Stage B（断口 2）：`ConditionedProcess` & `FeasibleContinuation.SameViable`（复用 `OrderedScale`、`Deadlines.CutAt.lateTurnFails`、`Boundaries.ParamIndep.notEntails`）；
     - Stage C（断口 3）：复用现役 [`GluingObstruction.lean`](../../formal/Dao/Core/Structure/GluingObstruction.lean) 与 [`CausalCompression.lean`](../../formal/Dao/Core/Structure/CausalCompression.lean)，以有限已实现迹替换 `hInner`/`hOuter`；
-    - Stage D（断口 4）：严格保持单向层序——**Rank-1 `Dao.Analysis.*`**（复用 [`MorphismTower.lean`](../../formal/Dao/Analysis/Quotients/MorphismTower.lean)）与 **Rank-2 `Dao.Learning.Neural.*`**（复用 `EoSHypocoerciveTube` / `ResidualAndNorm`）单向导入 Rank-0 `Dao.Core.*`，补齐无死锁/无发散定理与 3 组反 `DE-02` 拔线反例。
+    - Stage D（断口 4）：严格保持单向层序——**Rank-1 `Dao.Analysis.*`**（复用 [`MorphismTower.lean`](../../formal/Dao/Analysis/Quotients/MorphismTower.lean)）与 **Rank-2 `Dao.Learning.Neural.*`**（复用 `ResidualAndNorm`；注：`EoSHypocoerciveTube` 为冻结的替身不动点映射扩展，不作为真实网络 GD 定理引用）单向导入 Rank-0 `Dao.Core.*`，补齐无死锁/无发散定理与 3 组反 `DE-02` 拔线反例。
 
 ---
 

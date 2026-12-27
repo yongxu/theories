@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 390,
+  "total_leaf_modules": 389,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -383,7 +383,6 @@
     "Dao.Learning.Neural.DepthCircuitSeparation",
     "Dao.Learning.Neural.EoSConeProjection",
     "Dao.Learning.Neural.EoSHypocoerciveTube",
-    "Dao.Learning.Neural.GenesisChain",
     "Dao.Learning.Neural.GenesisChainGeneralizations",
     "Dao.Learning.Neural.NonConcentratedSpectralDiscovery",
     "Dao.Learning.Neural.NonlinearSpectralDiscovery",
@@ -4957,7 +4956,6 @@
         "Dao.Learning.Neural.SymmetrySplitting",
         "Dao.Learning.Neural.SymmetrySplittingDynamics",
         "Dao.Learning.Neural.NonlinearSpectralDiscovery",
-        "Dao.Learning.Neural.GenesisChain",
         "Dao.Learning.Neural.NonConcentratedSpectralDiscovery"
       ],
       "lean_anchors": [
@@ -4970,8 +4968,6 @@
         "Dao.Learning.Neural.SymmetrySplittingDynamics.equivariantTrajKeepsDiagonal",
         "Dao.Learning.Neural.SymmetrySplittingDynamics.commonNoiseTrajKeepsDiagonal",
         "Dao.Learning.Neural.NonlinearSpectralDiscovery.matVecAddVec",
-        "Dao.Learning.Neural.GenesisChain.unitActivityConstOfOnDiagonal",
-        "Dao.Learning.Neural.GenesisChain.unitActivityClusterSeparated",
         "Dao.Learning.Neural.NonConcentratedSpectralDiscovery.nonConcentratedBilinearEnergyLowerBound"
       ],
       "pillar": "P2",
