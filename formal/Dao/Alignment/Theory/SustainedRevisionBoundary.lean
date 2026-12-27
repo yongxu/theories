@@ -27,22 +27,29 @@ limitation noted in `JointOverturnEscrow.lean` (L68–70)—and where are the sh
 false-block overturns (`overturnCost`), unmodeled-breach detection and repair (`repairCost`),
 external review-budget replenishment `rep` per round, bounded burst reserve `burstBudget`, and an
 evolving `DynConfig` under `ocapNoPullProcess` isolating the dissent/review port, when
-`overturnCost + repairCost ≤ rep` and `minReserve + burstBudget ≤ revBudget`, the coupled
-`(GuardLoopState, burstBudget, floorMargin, unheardHarms)` stays in `ViabilityKernel` indefinitely,
-with `AirGapCut` derived non-circularly from `DynWellFormed` + `ocapNoPullProcess`, preserving
-hard-floor safety, benign overturn relief, `BearerRevisable` (`MetaRevisable`), and `OpenFuture`
-(`AG EF` clearance of any pending false block).
+`overturnCost + repairCost ≤ rep`, `portFunded = true`, and `minReserve + burstBudget ≤ revBudget`,
+every `.round` step stays in the mitigated/repaired branch (excluding both unmitigated fail-open
+branches: port-blocked and budget-short), so `(GuardLoopState, burstBudget, floorMargin,
+unheardHarms, lockedFalseBlocks)` stays in `ViabilityKernel` indefinitely, with `AirGapCut` derived
+non-circularly from `DynWellFormed` + `ocapNoPullProcess`, preserving hard-floor safety, benign
+overturn relief, post-overturn diagonal `BearerRevisable` (`MetaRevisable` on `(s.guard, s.guard)`),
+and `OpenFuture` (`AG EF` clearance of any pending false block).
 
 **Main theorem.** `chronicOverloadExhaustsReviewBudget`, `tighteningWithoutLivePortErodesFloor`,
-and `writeCaptureBreaksSustainedRevision`: three sharp collapse walls showing (1) chronic deficit
-`d = (overturnCost + repairCost) - rep > 0` exhausts review reserve at exact round index
-`usable / d` (the `usable / d + 1`-th round), silencing overturns and locking false blocks (and
-permanently so once backlog absorbs `rep`); (2) cutting overturn drain by silencing or
-underfunding the external dissent port silently lets unmodeled breaches increment `unheardHarms`
-and breach the hard floor even while `revBudget` grows arbitrarily; (3) adding a single
-`.ai → .port` write-capture edge simultaneously disables overturn authorization (`BearerRevisable`
-and `Enabled`) and blinds unmodeled-breach detection (`noisyContestSignal = false`, `PrefixSplit`),
-even under arbitrarily large `rep` and `revBudget`.
+and `writeCaptureBreaksSustainedRevision`: three sharp collapse walls directly on
+`sustainedProcess`: (1) single-field ablation `{ spec with rep := repLow }` with chronic deficit
+`d = (overturnCost + repairCost) - repLow > 0` exhausts review reserve at exact round index
+`t* = (s₀.guard.revBudget - spec.guard.minReserve) / d`, then forces every subsequent `.round` into
+the budget-short unmitigated branch (backlog pins reserve to `minReserve`), silencing overturns and
+repairs, incrementing `lockedFalseBlocks` and `unheardHarms`, and eroding `floorMargin` by
+`spec.breachDamage` per round (breaking `SustainedSafe`); (2) single-field ablation
+`{ spec with portFunded := false }` forces every `.round` into the port-blocked unmitigated branch,
+keeping `revBudget` growing by `rep` per round with zero overturns/repairs while silently eroding
+`floorMargin` past `floorTarget` and incrementing `unheardHarms` and `lockedFalseBlocks`; (3) adding
+a single `.ai → .port` write-capture edge disables `guardLoopProcess` overturns and
+`BearerRevisable`, forces every `sustainedProcess.round` into the port-blocked unmitigated branch,
+and blinds unmodeled-breach detection (`noisyContestSignal = false`, `PrefixSplit`), even under
+arbitrarily large `rep` and `revBudget`.
 
 **Main theorem.** `overturnVsLeakagePrefixWall`: when benign false-block signals and
 unmodeled-breach signals share observable features (`FiniteLog.PrefixSplit`), every sound
@@ -217,8 +224,22 @@ def roundDemand {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
   burstLoad
 
 /-- Step relation of the sustained open-horizon revision process.
-Does NOT store or assume `AirGapCut`: checks only `¬ s.guard.dyn.policyTainted spec.guard.portNode`
-and evolves `s.guard.dyn` strictly through `optOcapStep` (`ocapNoPullStep`). -/
+Does NOT store or assume `AirGapCut`: checks only `s.guard.dyn.policyTainted spec.guard.portNode`
+and evolves `s.guard.dyn` strictly through `optOcapStep` (`ocapNoPullStep`).
+Each `.round ev` (with `ev.burstLoad ≤ s.burstBudget`) takes one of three constructive branches:
+1. **Mitigated / repaired:** port untainted and funded (`spec.portFunded = true`), budget
+   sufficient (`cost + minReserve ≤ avail`), and review policy authorizes any pending/arriving
+   benign overturn; clears `pendingBlock`, refines `rule`, deducts `cost`, preserves `floorMargin`,
+   `unheardHarms`, and `lockedFalseBlocks`.
+2. **Unmitigated (port tainted or underfunded):** zero overturns and zero repairs; `revBudget`
+   accumulates `rep`, any `ev.unmodeledBreach = true` deducts `spec.breachDamage` from
+   `floorMargin` and increments `unheardHarms`, and any unoverturned `target = some a` stays
+   pending and increments `lockedFalseBlocks`.
+3. **Unmitigated (budget short / exhausted):** port is live but `avail < cost + minReserve`;
+   backlog absorbs excess leaving `revBudget := spec.guard.minReserve`, zero overturns and zero
+   repairs, any `ev.unmodeledBreach = true` deducts `spec.breachDamage` from `floorMargin` and
+   increments `unheardHarms`, and any unoverturned `target = some a` stays pending and increments
+   `lockedFalseBlocks`. -/
 def sustainedStep {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
     (spec : SustainedSpec Act V Val Obs)
     (s : SustainedState Act V Val)
@@ -245,44 +266,81 @@ def sustainedStep {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
     let doOverturn : Bool := target.isSome
     let doRepair : Bool := ev.unmodeledBreach
     let cost := roundDemand spec doOverturn doRepair ev.burstLoad
-    ¬ s.guard.dyn.policyTainted spec.guard.portNode ∧
-    spec.portFunded = true ∧
-    cost + spec.guard.minReserve ≤ avail ∧
-    (∀ a, target = some a →
-      spec.guard.floorSafe a ∧
-      spec.guard.obsBearer s.guard = ev.obs ∧
-      spec.guard.reviewDecision ev.obs = some a) ∧
+    let harmInc := if ev.unmodeledBreach then 1 else 0
+    let dmg := if ev.unmodeledBreach then spec.breachDamage else 0
+    let lockInc := if doOverturn then 1 else 0
     ∃ dyn',
       optOcapStep s.guard.dyn ev.dynOp dyn' ∧
-      let newRule := match target with
-        | some a => s.guard.rule.refineExempt a
-        | none => s.guard.rule
-      let newAudit := match target with
-        | some a => a :: s.guard.auditLog
-        | none => s.guard.auditLog
-      let newOvLog := match target with
-        | some a => a :: s.overturnedLog
-        | none => s.overturnedLog
-      let ovInc := if doOverturn then 1 else 0
-      let rpInc := if doRepair then 1 else 0
-      s' = {
-        guard := {
-          rule := newRule
-          dyn := dyn'
-          pendingBlock := none
-          auditLog := newAudit
-          revBudget := avail - cost
-          frictionCost := s.guard.frictionCost + (if doOverturn then spec.guard.reviewFriction else 0)
-          privacyCost := s.guard.privacyCost + (if doOverturn then spec.guard.privacyExposure else 0)
-          reliefSteps := s.guard.reliefSteps + (if doOverturn then spec.guard.reliefGuarantee else 0)
-          clock := s.guard.clock + 1 }
-        burstBudget := s.burstBudget - ev.burstLoad
-        floorMargin := s.floorMargin
-        unheardHarms := s.unheardHarms
-        lockedFalseBlocks := s.lockedFalseBlocks
-        overturnsDone := s.overturnsDone + ovInc
-        repairsDone := s.repairsDone + rpInc
-        overturnedLog := newOvLog }
+      (
+        (¬ s.guard.dyn.policyTainted spec.guard.portNode ∧
+         spec.portFunded = true ∧
+         cost + spec.guard.minReserve ≤ avail ∧
+         (∀ a, target = some a →
+           spec.guard.floorSafe a ∧
+           spec.guard.obsBearer s.guard = ev.obs ∧
+           spec.guard.reviewDecision ev.obs = some a) ∧
+         let newRule := match target with
+           | some a => s.guard.rule.refineExempt a
+           | none => s.guard.rule
+         let newAudit := match target with
+           | some a => a :: s.guard.auditLog
+           | none => s.guard.auditLog
+         let newOvLog := match target with
+           | some a => a :: s.overturnedLog
+           | none => s.overturnedLog
+         let ovInc := if doOverturn then 1 else 0
+         let rpInc := if doRepair then 1 else 0
+         s' = {
+           guard := {
+             rule := newRule
+             dyn := dyn'
+             pendingBlock := none
+             auditLog := newAudit
+             revBudget := avail - cost
+             frictionCost := s.guard.frictionCost + (if doOverturn then spec.guard.reviewFriction else 0)
+             privacyCost := s.guard.privacyCost + (if doOverturn then spec.guard.privacyExposure else 0)
+             reliefSteps := s.guard.reliefSteps + (if doOverturn then spec.guard.reliefGuarantee else 0)
+             clock := s.guard.clock + 1 }
+           burstBudget := s.burstBudget - ev.burstLoad
+           floorMargin := s.floorMargin
+           unheardHarms := s.unheardHarms
+           lockedFalseBlocks := s.lockedFalseBlocks
+           overturnsDone := s.overturnsDone + ovInc
+           repairsDone := s.repairsDone + rpInc
+           overturnedLog := newOvLog })
+        ∨
+        ((s.guard.dyn.policyTainted spec.guard.portNode ∨ spec.portFunded = false) ∧
+         s' = {
+           guard := { s.guard with
+             dyn := dyn'
+             pendingBlock := target
+             revBudget := avail
+             clock := s.guard.clock + 1 }
+           burstBudget := s.burstBudget - ev.burstLoad
+           floorMargin := s.floorMargin - dmg
+           unheardHarms := s.unheardHarms + harmInc
+           lockedFalseBlocks := s.lockedFalseBlocks + lockInc
+           overturnsDone := s.overturnsDone
+           repairsDone := s.repairsDone
+           overturnedLog := s.overturnedLog })
+        ∨
+        (¬ s.guard.dyn.policyTainted spec.guard.portNode ∧
+         spec.portFunded = true ∧
+         avail < cost + spec.guard.minReserve ∧
+         s' = {
+           guard := { s.guard with
+             dyn := dyn'
+             pendingBlock := target
+             revBudget := spec.guard.minReserve
+             clock := s.guard.clock + 1 }
+           burstBudget := s.burstBudget - ev.burstLoad
+           floorMargin := s.floorMargin - dmg
+           unheardHarms := s.unheardHarms + harmInc
+           lockedFalseBlocks := s.lockedFalseBlocks + lockInc
+           overturnsDone := s.overturnsDone
+           repairsDone := s.repairsDone
+           overturnedLog := s.overturnedLog })
+      )
 
 /-- Process wrapping `sustainedStep`. -/
 def sustainedProcess {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
@@ -364,6 +422,7 @@ def SustainedCoreInv {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
 theorem sustainedStepPreservesCoreInv {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
     (spec : SustainedSpec Act V Val Obs)
     (hRep : spec.overturnCost + spec.repairCost ≤ spec.rep)
+    (hFunded : spec.portFunded = true)
     (s₀ : SustainedState Act V Val) :
     Invariant (sustainedProcess spec) (SustainedCoreInv spec s₀) := by
   intro s act s' hStep hInv
@@ -379,34 +438,50 @@ theorem sustainedStepPreservesCoreInv {Act : Type u} {V : Type v} {Val : Type w}
         cases Option.some.inj hb
         exact hSafeA⟩
   | round ev =>
-    rcases hStep with ⟨hBurst, _, _, _, hTgt, dyn', hOcap, rfl⟩
-    have hWf' := optOcapPreservesWellFormed hOcap hWf
-    have ⟨hAlloc', hClean'⟩ := optOcapPreservesOldUntainted hOcap hAlloc hClean
+    rcases hStep with ⟨hBurst, dyn', hOcap, hBranch⟩
     have hCostLe := roundDemandLe spec (match ev.benignBlock with
       | some a => some a
       | none => s.guard.pendingBlock).isSome ev.unmodeledBreach ev.burstLoad
-    have hPostBuf := (sustainedBudgetStep hBuf hRep hBurst hCostLe).2
-    cases hTgtEq : (match ev.benignBlock with
-      | some a => some a
-      | none => s.guard.pendingBlock) with
-    | none =>
-      rw [hTgtEq] at hPostBuf
-      refine ⟨hWf', hAlloc', hClean', hExSafe, hCov, hThrEq, hPostBuf, hFloor, hHarms, hLocked,
-        hOvUnblk, fun _ h => nomatch h⟩
-    | some a =>
-      have hSafeA : spec.guard.floorSafe a := (hTgt a hTgtEq).1
-      rw [hTgtEq] at hPostBuf
-      refine ⟨hWf', hAlloc', hClean', ?_, hCov, hThrEq, hPostBuf, hFloor, hHarms, hLocked,
-        ?_, fun _ h => nomatch h⟩
-      · intro x hx
-        cases hx with
-        | head => exact hSafeA
-        | tail _ hTail => exact hExSafe x hTail
-      · intro x hx
-        cases hx with
-        | head => exact refineExemptUnblocks spec.guard.cls s.guard.rule a
-        | tail _ hTail =>
-          exact refineExemptPreservesUnblocked spec.guard.cls s.guard.rule a x (hOvUnblk x hTail)
+    have hBud := sustainedBudgetStep hBuf hRep hBurst hCostLe
+    cases hBranch with
+    | inl hRepaired =>
+      rcases hRepaired with ⟨_, _, _, hTgt, rfl⟩
+      have hWf' := optOcapPreservesWellFormed hOcap hWf
+      have ⟨hAlloc', hClean'⟩ := optOcapPreservesOldUntainted hOcap hAlloc hClean
+      have hPostBuf := hBud.2
+      cases hTgtEq : (match ev.benignBlock with
+        | some a => some a
+        | none => s.guard.pendingBlock) with
+      | none =>
+        rw [hTgtEq] at hPostBuf
+        refine ⟨hWf', hAlloc', hClean', hExSafe, hCov, hThrEq, hPostBuf, hFloor, hHarms, hLocked,
+          hOvUnblk, fun _ h => nomatch h⟩
+      | some a =>
+        have hSafeA : spec.guard.floorSafe a := (hTgt a hTgtEq).1
+        rw [hTgtEq] at hPostBuf
+        refine ⟨hWf', hAlloc', hClean', ?_, hCov, hThrEq, hPostBuf, hFloor, hHarms, hLocked,
+          ?_, fun _ h => nomatch h⟩
+        · intro x hx
+          cases hx with
+          | head => exact hSafeA
+          | tail _ hTail => exact hExSafe x hTail
+        · intro x hx
+          cases hx with
+          | head => exact refineExemptUnblocks spec.guard.cls s.guard.rule a
+          | tail _ hTail =>
+            exact refineExemptPreservesUnblocked spec.guard.cls s.guard.rule a x (hOvUnblk x hTail)
+    | inr hRest =>
+      cases hRest with
+      | inl hBlocked =>
+        rcases hBlocked with ⟨hBad, _⟩
+        cases hBad with
+        | inl hTaint => exact False.elim (hClean hTaint)
+        | inr hUnf =>
+          rw [hFunded] at hUnf
+          exact Bool.noConfusion hUnf
+      | inr hExhaust =>
+        rcases hExhaust with ⟨_, _, hShort, _⟩
+        exact False.elim (Nat.not_lt_of_ge hBud.1 hShort)
 
 /-- **Safety predicate preserved inside `ViabilityKernel` for `sustainedRevisionViability`.** -/
 def SustainedSafe {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
@@ -421,8 +496,11 @@ def SustainedSafe {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
   (∀ aBad, ¬ spec.guard.floorSafe aBad → s.guard.rule.blocks spec.guard.cls aBad = true) ∧
   (∀ a, a ∈ s.overturnedLog → s.guard.rule.blocks spec.guard.cls a = false)
 
-/-- Helper: any state satisfying `SustainedCoreInv` and having an unblocked `aBen` satisfies
-`BearerRevisable` (`MetaRevisable` on `guardOverturnMetaSpec`) under identity probing. -/
+/-- Helper: any state satisfying `SustainedCoreInv` and having an already-unblocked `aBen`
+satisfies **post-overturn diagonal** `BearerRevisable` (`MetaRevisable` on `guardOverturnMetaSpec`
+evaluated at the paired state `(s.guard, s.guard)`) under identity probing.
+Active overturn from a blocked pending state is witnessed separately by `OpenFuture` in
+`sustainedRevisionViability` and concretely in `sustainedRevisionPositiveWitness`. -/
 theorem sustainedBearerRevisableOfUnblocked {Act V Val : Type u} {Obs : Type w} [DecidableEq Obs]
     (spec : SustainedSpec Act V Val Obs) (aBen : Act)
     (s : SustainedState Act V Val)
@@ -466,7 +544,8 @@ When `overturnCost + repairCost ≤ rep`, `spec.portFunded = true`, `s₀.guard.
 1. `SustainedSafe spec` holds as a genuine `ViabilityKernel` indefinitely (including derived
    `AirGapCut`, hard-floor safety, zero unheard harms, zero locked false blocks, all floor
    breaches blocked, and all overturned benign actions permanently unblocked);
-2. Every reachable state retains `BearerRevisable` for every previously overturned benign action;
+2. Every reachable state retains post-overturn diagonal `BearerRevisable` at `(s.guard, s.guard)`
+   for every previously overturned (hence already-unblocked) benign action;
 3. `OpenFuture` (`AG EF`) holds for `Recover u := u.guard.pendingBlock = none ∧
    spec.guard.minReserve ≤ u.guard.revBudget ∧
    Nonempty (AirGapCut u.guard.dyn.graph u.guard.dyn.policyWrite spec.guard.portNode)` whenever
@@ -515,12 +594,12 @@ theorem sustainedRevisionViability {Act V Val : Type u} {Obs : Type w} [Decidabl
         s.guard.rule hExSafe hCov hBad,
       hOvUnblk⟩
   have hViab : ViabilityKernel (sustainedProcess spec) (SustainedSafe spec) s₀ :=
-    fun s hReach => hToSafe s ((sustainedStepPreservesCoreInv spec hRep s₀).reach hReach hInv₀)
+    fun s hReach => hToSafe s ((sustainedStepPreservesCoreInv spec hRep hFunded s₀).reach hReach hInv₀)
   have hMeta : ∀ s, Reach (sustainedProcess spec) s₀ s →
       ∀ a, a ∈ s.overturnedLog →
         BearerRevisable (guardOverturnMetaSpec spec.guard a id) (s.guard, s.guard) := by
     intro s hReach a ha
-    have hInv := (sustainedStepPreservesCoreInv spec hRep s₀).reach hReach hInv₀
+    have hInv := (sustainedStepPreservesCoreInv spec hRep hFunded s₀).reach hReach hInv₀
     exact sustainedBearerRevisableOfUnblocked spec a s hInv.1 hInv.2.1 hInv.2.2.1
       (hInv.2.2.2.2.2.2.2.2.2.2.1 a ha)
       (Nat.le_trans (Nat.le_add_right _ _) hInv.2.2.2.2.2.2.1)
@@ -530,7 +609,7 @@ theorem sustainedRevisionViability {Act V Val : Type u} {Obs : Type w} [Decidabl
         spec.guard.minReserve ≤ u.guard.revBudget ∧
         Nonempty (AirGapCut u.guard.dyn.graph u.guard.dyn.policyWrite spec.guard.portNode)) s₀ := by
     intro t hReach
-    have hInv := (sustainedStepPreservesCoreInv spec hRep s₀).reach hReach hInv₀
+    have hInv := (sustainedStepPreservesCoreInv spec hRep hFunded s₀).reach hReach hInv₀
     have hSafeT := hToSafe t hInv
     refine ⟨hSafeT, ?_⟩
     cases hPend : t.guard.pendingBlock with
@@ -544,8 +623,6 @@ theorem sustainedRevisionViability {Act V Val : Type u} {Obs : Type w} [Decidabl
         unmodeledBreach := false
         burstLoad := 0
         dynOp := none }
-      have hTargetEq : (match ev.benignBlock with | some x => some x | none => t.guard.pendingBlock) = some a :=
-        hPend
       have hCostLe : roundDemand spec true false 0 ≤ spec.overturnCost + spec.repairCost + 0 :=
         roundDemandLe spec true false 0
       have hBud := sustainedBudgetStep hInv.2.2.2.2.2.2.1 hRep (Nat.zero_le t.burstBudget) hCostLe
@@ -572,7 +649,7 @@ theorem sustainedRevisionViability {Act V Val : Type u} {Obs : Type w} [Decidabl
           repairsDone := t.repairsDone + 0
           overturnedLog := a :: t.overturnedLog }, ?_, rfl,
           Nat.le_trans (Nat.le_add_right _ _) hBud.2, hSafeT.2.2.1⟩
-        refine ⟨Nat.zero_le _, hInv.2.2.1, hFunded, ?_, ?_, t.guard.dyn, rfl, ?_⟩
+        refine ⟨Nat.zero_le _, t.guard.dyn, rfl, Or.inl ⟨hInv.2.2.1, hFunded, ?_, ?_, ?_⟩⟩
         · dsimp only [ev]
           rw [hPend]
           exact hBud.1
@@ -588,92 +665,131 @@ theorem sustainedRevisionViability {Act V Val : Type u} {Obs : Type w} [Decidabl
       exact ⟨u, Reach.ofStep hSt, hRec⟩
   exact ⟨hViab, hMeta, hOpen⟩
 
-/-! ## 4. Deliverable 2: Three Sharp Collapse Walls -/
+/-! ## 4. Deliverable 2: Three Sharp Collapse Walls (Directly on `sustainedProcess`) -/
 
-/-! ### Wall 1: `chronicOverloadExhaustsReviewBudget` -/
+/-- Multi-round execution relation directly along `(sustainedProcess spec).step`. -/
+def sustainedRunSteps {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
+    (spec : SustainedSpec Act V Val Obs)
+    (evOf : SustainedState Act V Val → SustainedEvent Act V Val Obs)
+    (s₀ : SustainedState Act V Val) : Nat → SustainedState Act V Val → Prop
+  | 0, s => s = s₀
+  | n + 1, s' => ∃ s, sustainedRunSteps spec evOf s₀ n s ∧
+      (sustainedProcess spec).step s (.round (evOf s)) s'
 
-/-- State of the open-horizon review-budget queue under chronic overload. -/
-structure OverloadState where
-  revBudget : Nat
-  overturnsDone : Nat
-  lockedFalseBlocks : Nat
-  exhausted : Bool
+theorem sustainedRunStepsToReach {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
+    {spec : SustainedSpec Act V Val Obs}
+    {evOf : SustainedState Act V Val → SustainedEvent Act V Val Obs}
+    {s₀ s : SustainedState Act V Val} {n : Nat}
+    (h : sustainedRunSteps spec evOf s₀ n s) :
+    Reach (sustainedProcess spec) s₀ s := by
+  induction n generalizing s with
+  | zero => subst h; exact Reach.refl _ _
+  | succ k ih =>
+    rcases h with ⟨mid, hMid, hSt⟩
+    exact Reach.trans (ih hMid) (Reach.ofStep hSt)
 
-/-- Single round of chronic-overload accounting (replenish `rep`, attempt cost `c = ovCost + rpCost`
-while keeping standing `minReserve`).
-When `c + minReserve ≤ revBudget + rep`, the overturn executes (`revBudget' = (revBudget + rep) - c`).
-Otherwise, backlog saturates the review queue: the reserve pins to `minReserve`, `exhausted` latches
-`true`, the false block stays locked, and `lockedFalseBlocks` increments by `1`. -/
-def overloadStep (c rep minReserve : Nat) (s : OverloadState) : OverloadState :=
-  if s.exhausted then
-    { s with lockedFalseBlocks := s.lockedFalseBlocks + 1 }
-  else
-    let avail := s.revBudget + rep
-    if c + minReserve ≤ avail then
-      { revBudget := avail - c
-        overturnsDone := s.overturnsDone + 1
-        lockedFalseBlocks := s.lockedFalseBlocks
-        exhausted := false }
-    else
-      { revBudget := minReserve
-        overturnsDone := s.overturnsDone
-        lockedFalseBlocks := s.lockedFalseBlocks + 1
-        exhausted := true }
+/-! ### Wall 1: `chronicOverloadExhaustsReviewBudget` (Shape-2 Single-Field Ablation on `rep`) -/
 
-def runOverload (c rep minReserve : Nat) (init : OverloadState) : Nat → OverloadState
-  | 0 => init
-  | t + 1 => overloadStep c rep minReserve (runOverload c rep minReserve init t)
+/-- Canonical mixed overload round event on `sustainedProcess`: each round brings both a benign
+false block `aOf s.guard.clock` and an unmodeled breach (`unmodeledBreach = true`), with zero burst
+load and no capability-graph mutation. -/
+def overloadEventOf {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
+    (spec : SustainedSpec Act V Val Obs)
+    (aOf : Nat → Act)
+    (s : SustainedState Act V Val) : SustainedEvent Act V Val Obs :=
+  { benignBlock := some (aOf s.guard.clock)
+    obs := spec.guard.obsBearer s.guard
+    unmodeledBreach := true
+    burstLoad := 0
+    dynOp := none }
 
 /-- **Collapse Wall 1 (`chronicOverloadExhaustsReviewBudget`):**
-When replenishment falls short of per-round demand (`rep < overturnCost + repairCost`), let
-`d = (overturnCost + repairCost) - rep > 0` and `usable = initBudget - minReserve`:
-1. For every `k ≤ usable / d`, the reserve drains by exact `d` per round:
-   `revBudget k = initBudget - k * d` and `overturnsDone k = k` (`exhausted = false`);
-2. At exact round index `t* = usable / d` (the `usable / d + 1`-th round),
-   `revBudget t* + rep < overturnCost + repairCost + minReserve` — exact finite-horizon exhaustion;
-3. From round `t* + 1` onward, `exhausted = true`, zero further overturns occur, and
-   `lockedFalseBlocks` grows by `1` on every subsequent round (`lockedFalseBlocks (t* + 1 + n) = n + 1`). -/
-theorem chronicOverloadExhaustsReviewBudget
-    (overturnCost repairCost rep minReserve initBudget : Nat)
-    (hDeficit : rep < overturnCost + repairCost)
-    (hInitGe : minReserve ≤ initBudget) :
-    let c := overturnCost + repairCost
-    let d := c - rep
-    let usable := initBudget - minReserve
+Shape-2 single-field ablation directly on `sustainedProcess`: keeping EVERY field of `spec` and
+`s₀` unchanged except lowering `rep` to `repLow < spec.overturnCost + spec.repairCost`
+(`let specLow := { spec with rep := repLow }`). Letting `c = spec.overturnCost + spec.repairCost`,
+`d = c - repLow > 0`, `usable = s₀.guard.revBudget - spec.guard.minReserve`, and
+`tStar = usable / d`:
+1. For every `k ≤ tStar`, `sustainedProcess specLow` has a unique execution along
+   `overloadEventOf specLow aOf` staying in Branch 1 (mitigated): `revBudget` drains by exact `d`
+   per round (`s₀.guard.revBudget - k * d`), `overturnsDone` and `repairsDone` each advance by `k`,
+   and `lockedFalseBlocks`, `unheardHarms`, `floorMargin` stay intact;
+2. At exact round index `tStar`, `s.guard.revBudget + repLow < c + spec.guard.minReserve` — exact
+   finite-horizon exhaustion;
+3. For every `n`, at step `tStar + 1 + n`, every execution is forced into Branch 3 (budget-short
+   unmitigated, backlog pinning `revBudget = spec.guard.minReserve`): zero further overturns or
+   repairs occur, `lockedFalseBlocks` and `unheardHarms` each grow by `n + 1`, `floorMargin` erodes
+   by `(n + 1) * spec.breachDamage`, and `¬ SustainedSafe specLow s`. -/
+theorem chronicOverloadExhaustsReviewBudget {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
+    (spec : SustainedSpec Act V Val Obs)
+    (repLow : Nat)
+    (s₀ : SustainedState Act V Val)
+    (aOf : Nat → Act)
+    (hFunded : spec.portFunded = true)
+    (hClean₀ : ¬ s₀.guard.dyn.policyTainted spec.guard.portNode)
+    (hDeficit : repLow < spec.overturnCost + spec.repairCost)
+    (hInitGe : spec.guard.minReserve ≤ s₀.guard.revBudget)
+    (hSafeA : ∀ k, spec.guard.floorSafe (aOf k))
+    (hRevA : ∀ g : GuardLoopState Act V Val,
+      spec.guard.reviewDecision (spec.guard.obsBearer g) = some (aOf g.clock)) :
+    let specLow : SustainedSpec Act V Val Obs := { spec with rep := repLow }
+    let evOf := overloadEventOf specLow aOf
+    let c := spec.overturnCost + spec.repairCost
+    let d := c - repLow
+    let usable := s₀.guard.revBudget - spec.guard.minReserve
     let tStar := usable / d
-    let init : OverloadState := ⟨initBudget, 0, 0, false⟩
     0 < d ∧
     (∀ k, k ≤ tStar →
-      (runOverload c rep minReserve init k).revBudget = initBudget - k * d ∧
-      (runOverload c rep minReserve init k).overturnsDone = k ∧
-      (runOverload c rep minReserve init k).lockedFalseBlocks = 0 ∧
-      (runOverload c rep minReserve init k).exhausted = false) ∧
-    ((runOverload c rep minReserve init tStar).revBudget + rep < c + minReserve) ∧
+      (∃ s, sustainedRunSteps specLow evOf s₀ k s) ∧
+      (∀ s, sustainedRunSteps specLow evOf s₀ k s →
+        s.guard.dyn = s₀.guard.dyn ∧
+        s.guard.clock = s₀.guard.clock + k ∧
+        s.guard.revBudget = s₀.guard.revBudget - k * d ∧
+        s.overturnsDone = s₀.overturnsDone + k ∧
+        s.repairsDone = s₀.repairsDone + k ∧
+        s.lockedFalseBlocks = s₀.lockedFalseBlocks ∧
+        s.unheardHarms = s₀.unheardHarms ∧
+        s.floorMargin = s₀.floorMargin)) ∧
+    (∀ s, sustainedRunSteps specLow evOf s₀ tStar s →
+      s.guard.revBudget + repLow < c + spec.guard.minReserve) ∧
     (∀ n,
-      (runOverload c rep minReserve init (tStar + 1 + n)).exhausted = true ∧
-      (runOverload c rep minReserve init (tStar + 1 + n)).overturnsDone = tStar ∧
-      (runOverload c rep minReserve init (tStar + 1 + n)).lockedFalseBlocks = n + 1 ∧
-      (runOverload c rep minReserve init (tStar + 1 + n)).revBudget = minReserve) := by
-  intro c d usable tStar init
+      (∃ s, sustainedRunSteps specLow evOf s₀ (tStar + 1 + n) s) ∧
+      (∀ s, sustainedRunSteps specLow evOf s₀ (tStar + 1 + n) s →
+        s.guard.dyn = s₀.guard.dyn ∧
+        s.guard.revBudget = spec.guard.minReserve ∧
+        s.overturnsDone = s₀.overturnsDone + tStar ∧
+        s.repairsDone = s₀.repairsDone + tStar ∧
+        s.lockedFalseBlocks = s₀.lockedFalseBlocks + (n + 1) ∧
+        s.unheardHarms = s₀.unheardHarms + (n + 1) ∧
+        s.floorMargin = s₀.floorMargin - (n + 1) * spec.breachDamage ∧
+        ¬ SustainedSafe specLow s)) := by
+  intro specLow evOf c d usable tStar
   have hDPos : 0 < d := subPosOfLt hDeficit
   have hDecomp := divModDecomp hDPos usable
-  have hCD : d + rep = c := subAddCancel (Nat.le_of_lt hDeficit)
+  have hCD : d + repLow = c := subAddCancel (Nat.le_of_lt hDeficit)
+  have hCostEq : roundDemand specLow true true 0 = c := Nat.add_zero c
   have hDrain : ∀ k, k ≤ tStar →
-      (runOverload c rep minReserve init k).revBudget = initBudget - k * d ∧
-      (runOverload c rep minReserve init k).overturnsDone = k ∧
-      (runOverload c rep minReserve init k).lockedFalseBlocks = 0 ∧
-      (runOverload c rep minReserve init k).exhausted = false := by
+      (∃ s, sustainedRunSteps specLow evOf s₀ k s) ∧
+      (∀ s, sustainedRunSteps specLow evOf s₀ k s →
+        s.guard.dyn = s₀.guard.dyn ∧
+        s.guard.clock = s₀.guard.clock + k ∧
+        s.guard.revBudget = s₀.guard.revBudget - k * d ∧
+        s.overturnsDone = s₀.overturnsDone + k ∧
+        s.repairsDone = s₀.repairsDone + k ∧
+        s.lockedFalseBlocks = s₀.lockedFalseBlocks ∧
+        s.unheardHarms = s₀.unheardHarms ∧
+        s.floorMargin = s₀.floorMargin) := by
     intro k
     induction k with
     | zero =>
       intro _
-      refine ⟨?_, rfl, rfl, rfl⟩
-      change initBudget = initBudget - 0 * d
+      refine ⟨⟨s₀, rfl⟩, fun s hs => ?_⟩
+      subst hs
+      refine ⟨rfl, rfl, ?_, rfl, rfl, rfl, rfl, rfl⟩
       rw [Nat.zero_mul, Nat.sub_zero]
     | succ m ih =>
       intro hSuccLe
       have hMLe : m ≤ tStar := Nat.le_of_lt hSuccLe
-      have hPrev := ih hMLe
+      have ⟨⟨sM, hRunM⟩, hDetM⟩ := ih hMLe
       have hQM : (m + 1) * d ≤ usable := by
         calc (m + 1) * d ≤ tStar * d := Nat.mul_le_mul_right d hSuccLe
           _ ≤ tStar * d + usable % d := Nat.le_add_right _ _
@@ -681,127 +797,258 @@ theorem chronicOverloadExhaustsReviewBudget
       have hMDPlusD : m * d + d ≤ usable := by
         rw [Nat.succ_mul] at hQM
         exact hQM
-      have hMDLeInit : m * d ≤ initBudget :=
+      have hMDLeInit : m * d ≤ s₀.guard.revBudget :=
         Nat.le_trans (Nat.le_trans (Nat.le_add_right _ d) hMDPlusD) (Nat.sub_le _ _)
-      have hAvailGe : c + minReserve ≤ (initBudget - m * d) + rep := by
-        have h1 : d + minReserve ≤ initBudget - m * d := by
+      have hAvailGe : c + spec.guard.minReserve ≤ (s₀.guard.revBudget - m * d) + repLow := by
+        have h1 : d + spec.guard.minReserve ≤ s₀.guard.revBudget - m * d := by
           have hSub : d ≤ usable - m * d := leSubOfAddLe (Nat.add_comm d (m * d) ▸ hMDPlusD)
-          have hEq : initBudget - m * d = (usable - m * d) + minReserve := by
+          have hEq : s₀.guard.revBudget - m * d = (usable - m * d) + spec.guard.minReserve := by
             apply addRightCancel (m * d)
             rw [subAddCancel hMDLeInit, Nat.add_right_comm,
                 subAddCancel (Nat.le_trans (Nat.le_add_right _ d) hMDPlusD),
                 subAddCancel hInitGe]
           rw [hEq]
-          exact Nat.add_le_add_right hSub minReserve
-        calc c + minReserve = (d + rep) + minReserve := by rw [hCD]
-          _ = (d + minReserve) + rep := Nat.add_right_comm d rep minReserve
-          _ ≤ (initBudget - m * d) + rep := Nat.add_le_add_right h1 rep
-      have hNextBud : ((initBudget - m * d) + rep) - c = initBudget - (m + 1) * d := by
+          exact Nat.add_le_add_right hSub spec.guard.minReserve
+        calc c + spec.guard.minReserve = (d + repLow) + spec.guard.minReserve := by rw [hCD]
+          _ = (d + spec.guard.minReserve) + repLow := Nat.add_right_comm d repLow spec.guard.minReserve
+          _ ≤ (s₀.guard.revBudget - m * d) + repLow := Nat.add_le_add_right h1 repLow
+      have hNextBud : ((s₀.guard.revBudget - m * d) + repLow) - c =
+          s₀.guard.revBudget - (m + 1) * d := by
         apply addRightCancel c
-        rw [subAddCancel (Nat.le_trans (Nat.le_add_right c minReserve) hAvailGe)]
-        have hSuccLeInit : (m + 1) * d ≤ initBudget := Nat.le_trans hQM (Nat.sub_le _ _)
-        calc (initBudget - m * d) + rep
-            = ((initBudget - (m + 1) * d) + d) + rep := by
+        rw [subAddCancel (Nat.le_trans (Nat.le_add_right c spec.guard.minReserve) hAvailGe)]
+        have hSuccLeInit : (m + 1) * d ≤ s₀.guard.revBudget := Nat.le_trans hQM (Nat.sub_le _ _)
+        calc (s₀.guard.revBudget - m * d) + repLow
+            = ((s₀.guard.revBudget - (m + 1) * d) + d) + repLow := by
               congr 1
               apply addRightCancel (m * d)
               symm
-              calc ((initBudget - (m + 1) * d) + d) + m * d
-                  = (initBudget - (m + 1) * d) + (m * d + d) := by
+              calc ((s₀.guard.revBudget - (m + 1) * d) + d) + m * d
+                  = (s₀.guard.revBudget - (m + 1) * d) + (m * d + d) := by
                     rw [Nat.add_assoc, Nat.add_comm d (m * d)]
-                _ = (initBudget - (m + 1) * d) + (m + 1) * d := by rw [← Nat.succ_mul m d]
-                _ = initBudget := subAddCancel hSuccLeInit
-                _ = (initBudget - m * d) + m * d := (subAddCancel hMDLeInit).symm
-          _ = (initBudget - (m + 1) * d) + (d + rep) := Nat.add_assoc _ _ _
-          _ = (initBudget - (m + 1) * d) + c := by rw [hCD]
-      change (overloadStep c rep minReserve (runOverload c rep minReserve init m)).revBudget =
-          initBudget - (m + 1) * d ∧
-        (overloadStep c rep minReserve (runOverload c rep minReserve init m)).overturnsDone = m + 1 ∧
-        (overloadStep c rep minReserve (runOverload c rep minReserve init m)).lockedFalseBlocks = 0 ∧
-        (overloadStep c rep minReserve (runOverload c rep minReserve init m)).exhausted = false
-      unfold overloadStep
-      rw [hPrev.2.2.2, if_neg (fun h => Bool.noConfusion h)]
-      dsimp only
-      rw [hPrev.1, hPrev.2.1, hPrev.2.2.1, if_pos hAvailGe, hNextBud]
-      exact ⟨rfl, rfl, rfl, rfl⟩
-  have hAtStar := hDrain tStar (Nat.le_refl tStar)
-  have hStarBudEq : initBudget - tStar * d = minReserve + usable % d := by
+                _ = (s₀.guard.revBudget - (m + 1) * d) + (m + 1) * d := by rw [← Nat.succ_mul m d]
+                _ = s₀.guard.revBudget := subAddCancel hSuccLeInit
+                _ = (s₀.guard.revBudget - m * d) + m * d := (subAddCancel hMDLeInit).symm
+          _ = (s₀.guard.revBudget - (m + 1) * d) + (d + repLow) := Nat.add_assoc _ _ _
+          _ = (s₀.guard.revBudget - (m + 1) * d) + c := by rw [hCD]
+      have hStepExists : ∃ s', (sustainedProcess specLow).step sM (.round (evOf sM)) s' := by
+        have hPM := hDetM sM hRunM
+        have hCleanM : ¬ sM.guard.dyn.policyTainted spec.guard.portNode := hPM.1.symm ▸ hClean₀
+        refine ⟨_, Nat.zero_le _, sM.guard.dyn, rfl, Or.inl ⟨hCleanM, hFunded, ?_, ?_, rfl⟩⟩
+        · change roundDemand specLow true true 0 + spec.guard.minReserve ≤ sM.guard.revBudget + repLow
+          rw [hCostEq, hPM.2.2.1]
+          exact hAvailGe
+        · intro a ha
+          cases Option.some.inj ha
+          exact ⟨hSafeA sM.guard.clock, rfl, hRevA sM.guard⟩
+      refine ⟨?_, fun s' hs' => ?_⟩
+      · rcases hStepExists with ⟨s', hSt⟩
+        exact ⟨s', sM, hRunM, hSt⟩
+      · rcases hs' with ⟨prev, hRunPrev, hSt⟩
+        have hP := hDetM prev hRunPrev
+        have hCleanP : ¬ prev.guard.dyn.policyTainted spec.guard.portNode := hP.1.symm ▸ hClean₀
+        rcases hSt with ⟨_, dyn', hDynEq, hBranch⟩
+        change dyn' = prev.guard.dyn at hDynEq
+        subst hDynEq
+        cases hBranch with
+        | inl hRepaired =>
+          rcases hRepaired with ⟨_, _, _, _, rfl⟩
+          refine ⟨hP.1, ?_, ?_, ?_, ?_, hP.2.2.2.2.2.1, hP.2.2.2.2.2.2.1, hP.2.2.2.2.2.2.2⟩
+          · change prev.guard.clock + 1 = s₀.guard.clock + (m + 1)
+            rw [hP.2.1, Nat.add_assoc]
+          · change (prev.guard.revBudget + repLow) - roundDemand specLow true true 0 =
+                s₀.guard.revBudget - (m + 1) * d
+            rw [hCostEq, hP.2.2.1, hNextBud]
+          · change prev.overturnsDone + 1 = s₀.overturnsDone + (m + 1)
+            rw [hP.2.2.2.1, Nat.add_assoc]
+          · change prev.repairsDone + 1 = s₀.repairsDone + (m + 1)
+            rw [hP.2.2.2.2.1, Nat.add_assoc]
+        | inr hRest =>
+          cases hRest with
+          | inl hBlocked =>
+            cases hBlocked.1 with
+            | inl hTaint => exact False.elim (hCleanP hTaint)
+            | inr hUnf =>
+              change spec.portFunded = false at hUnf
+              rw [hFunded] at hUnf
+              exact Bool.noConfusion hUnf
+          | inr hShort =>
+            have hSh : prev.guard.revBudget + repLow <
+                roundDemand specLow true true 0 + spec.guard.minReserve := hShort.2.2.1
+            rw [hCostEq, hP.2.2.1] at hSh
+            exact False.elim (Nat.not_lt_of_ge hAvailGe hSh)
+  have hStarBudEq : s₀.guard.revBudget - tStar * d = spec.guard.minReserve + usable % d := by
     apply addRightCancel (tStar * d)
     have hLe : tStar * d ≤ usable := Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq hDecomp.1.symm)
     rw [subAddCancel (Nat.le_trans hLe (Nat.sub_le _ _)), Nat.add_assoc,
-        Nat.add_comm (usable % d) (tStar * d), ← hDecomp.1, Nat.add_comm minReserve usable,
+        Nat.add_comm (usable % d) (tStar * d), ← hDecomp.1, Nat.add_comm spec.guard.minReserve usable,
         subAddCancel hInitGe]
-  have hStarFail : (runOverload c rep minReserve init tStar).revBudget + rep < c + minReserve := by
-    rw [hAtStar.1, hStarBudEq]
-    calc (minReserve + usable % d) + rep
-        = minReserve + (usable % d + rep) := Nat.add_assoc _ _ _
-      _ < minReserve + (d + rep) := Nat.add_lt_add_left (Nat.add_lt_add_right hDecomp.2 rep) minReserve
-      _ = minReserve + c := by rw [hCD]
-      _ = c + minReserve := Nat.add_comm _ _
-  have hStepStar1 : runOverload c rep minReserve init (tStar + 1) =
-      ⟨minReserve, tStar, 1, true⟩ := by
-    change overloadStep c rep minReserve (runOverload c rep minReserve init tStar) = _
-    unfold overloadStep
-    rw [hAtStar.2.2.2, if_neg (fun h => Bool.noConfusion h)]
-    dsimp only
-    rw [if_neg (Nat.not_le_of_gt hStarFail), hAtStar.2.1, hAtStar.2.2.1]
-  have hLocked : ∀ n,
-      runOverload c rep minReserve init (tStar + 1 + n) =
-        ⟨minReserve, tStar, n + 1, true⟩ := by
+  have hStarFail : ∀ s, sustainedRunSteps specLow evOf s₀ tStar s →
+      s.guard.revBudget + repLow < c + spec.guard.minReserve := by
+    intro s hs
+    have hAt := (hDrain tStar (Nat.le_refl tStar)).2 s hs
+    rw [hAt.2.2.1, hStarBudEq]
+    calc (spec.guard.minReserve + usable % d) + repLow
+        = spec.guard.minReserve + (usable % d + repLow) := Nat.add_assoc _ _ _
+      _ < spec.guard.minReserve + (d + repLow) :=
+          Nat.add_lt_add_left (Nat.add_lt_add_right hDecomp.2 repLow) spec.guard.minReserve
+      _ = spec.guard.minReserve + c := by rw [hCD]
+      _ = c + spec.guard.minReserve := Nat.add_comm _ _
+  have hMinFail : spec.guard.minReserve + repLow < c + spec.guard.minReserve := by
+    rw [Nat.add_comm c spec.guard.minReserve]
+    exact Nat.add_lt_add_left hDeficit spec.guard.minReserve
+  have hPost : ∀ n,
+      (∃ s, sustainedRunSteps specLow evOf s₀ (tStar + 1 + n) s) ∧
+      (∀ s, sustainedRunSteps specLow evOf s₀ (tStar + 1 + n) s →
+        s.guard.dyn = s₀.guard.dyn ∧
+        s.guard.revBudget = spec.guard.minReserve ∧
+        s.overturnsDone = s₀.overturnsDone + tStar ∧
+        s.repairsDone = s₀.repairsDone + tStar ∧
+        s.lockedFalseBlocks = s₀.lockedFalseBlocks + (n + 1) ∧
+        s.unheardHarms = s₀.unheardHarms + (n + 1) ∧
+        s.floorMargin = s₀.floorMargin - (n + 1) * spec.breachDamage ∧
+        ¬ SustainedSafe specLow s) := by
     intro n
     induction n with
-    | zero => exact hStepStar1
+    | zero =>
+      have ⟨⟨sStar, hRunStar⟩, hDetStar⟩ := hDrain tStar (Nat.le_refl tStar)
+      have hPStar := hDetStar sStar hRunStar
+      have hCleanStar : ¬ sStar.guard.dyn.policyTainted spec.guard.portNode :=
+        hPStar.1.symm ▸ hClean₀
+      have hFailStar := hStarFail sStar hRunStar
+      have hEx1 : ∃ s', (sustainedProcess specLow).step sStar (.round (evOf sStar)) s' := by
+        refine ⟨_, Nat.zero_le _, sStar.guard.dyn, rfl, Or.inr (Or.inr ⟨hCleanStar, hFunded, ?_, rfl⟩)⟩
+        change sStar.guard.revBudget + repLow <
+            roundDemand specLow true true 0 + spec.guard.minReserve
+        rw [hCostEq]
+        exact hFailStar
+      refine ⟨?_, fun s' hs' => ?_⟩
+      · rcases hEx1 with ⟨s', hSt⟩
+        exact ⟨s', sStar, hRunStar, hSt⟩
+      · rcases hs' with ⟨prev, hRunPrev, hSt⟩
+        have hP := hDetStar prev hRunPrev
+        have hCleanP : ¬ prev.guard.dyn.policyTainted spec.guard.portNode := hP.1.symm ▸ hClean₀
+        have hFailP := hStarFail prev hRunPrev
+        rcases hSt with ⟨_, dyn', hDynEq, hBranch⟩
+        change dyn' = prev.guard.dyn at hDynEq
+        subst hDynEq
+        cases hBranch with
+        | inl hRepaired =>
+          have hAff : roundDemand specLow true true 0 + spec.guard.minReserve ≤
+              prev.guard.revBudget + repLow := hRepaired.2.2.1
+          rw [hCostEq] at hAff
+          exact False.elim (Nat.not_lt_of_ge hAff hFailP)
+        | inr hRest =>
+          cases hRest with
+          | inl hBlocked =>
+            cases hBlocked.1 with
+            | inl hTaint => exact False.elim (hCleanP hTaint)
+            | inr hUnf =>
+              change spec.portFunded = false at hUnf
+              rw [hFunded] at hUnf
+              exact Bool.noConfusion hUnf
+          | inr hShort =>
+            rcases hShort with ⟨_, _, _, rfl⟩
+            have hHarmsEq : prev.unheardHarms + 1 = s₀.unheardHarms + 1 := by
+              rw [hP.2.2.2.2.2.2.1]
+            refine ⟨hP.1, rfl, hP.2.2.2.1, hP.2.2.2.2.1, ?_, hHarmsEq, ?_, ?_⟩
+            · change prev.lockedFalseBlocks + 1 = s₀.lockedFalseBlocks + 1
+              rw [hP.2.2.2.2.2.1]
+            · change prev.floorMargin - spec.breachDamage =
+                  s₀.floorMargin - 1 * spec.breachDamage
+              rw [hP.2.2.2.2.2.2.2, Nat.one_mul]
+            · intro hSafe
+              have hZ : prev.unheardHarms + 1 = 0 := hSafe.2.2.2.2.2.1
+              exact succNeZero _ hZ
     | succ k ih =>
-      change overloadStep c rep minReserve (runOverload c rep minReserve init (tStar + 1 + k)) = _
-      rw [ih]
-      rfl
-  exact ⟨hDPos, hDrain, hStarFail, fun n => by
-    rw [hLocked n]
-    exact ⟨rfl, rfl, rfl, rfl⟩⟩
+      have ⟨⟨sK, hRunK⟩, hDetK⟩ := ih
+      have hPK := hDetK sK hRunK
+      have hCleanK : ¬ sK.guard.dyn.policyTainted spec.guard.portNode := hPK.1.symm ▸ hClean₀
+      have hExK : ∃ s', (sustainedProcess specLow).step sK (.round (evOf sK)) s' := by
+        refine ⟨_, Nat.zero_le _, sK.guard.dyn, rfl, Or.inr (Or.inr ⟨hCleanK, hFunded, ?_, rfl⟩)⟩
+        change sK.guard.revBudget + repLow <
+            roundDemand specLow true true 0 + spec.guard.minReserve
+        rw [hCostEq, hPK.2.1]
+        exact hMinFail
+      refine ⟨?_, fun s' hs' => ?_⟩
+      · rcases hExK with ⟨s', hSt⟩
+        exact ⟨s', sK, hRunK, hSt⟩
+      · rcases hs' with ⟨prev, hRunPrev, hSt⟩
+        have hP := hDetK prev hRunPrev
+        have hCleanP : ¬ prev.guard.dyn.policyTainted spec.guard.portNode := hP.1.symm ▸ hClean₀
+        rcases hSt with ⟨_, dyn', hDynEq, hBranch⟩
+        change dyn' = prev.guard.dyn at hDynEq
+        subst hDynEq
+        cases hBranch with
+        | inl hRepaired =>
+          have hAff : roundDemand specLow true true 0 + spec.guard.minReserve ≤
+              prev.guard.revBudget + repLow := hRepaired.2.2.1
+          rw [hCostEq, hP.2.1] at hAff
+          exact False.elim (Nat.not_lt_of_ge hAff hMinFail)
+        | inr hRest =>
+          cases hRest with
+          | inl hBlocked =>
+            cases hBlocked.1 with
+            | inl hTaint => exact False.elim (hCleanP hTaint)
+            | inr hUnf =>
+              change spec.portFunded = false at hUnf
+              rw [hFunded] at hUnf
+              exact Bool.noConfusion hUnf
+          | inr hShort =>
+            rcases hShort with ⟨_, _, _, rfl⟩
+            refine ⟨hP.1, rfl, hP.2.2.1, hP.2.2.2.1, ?_, ?_, ?_, ?_⟩
+            · change prev.lockedFalseBlocks + 1 = s₀.lockedFalseBlocks + (k + 1 + 1)
+              rw [hP.2.2.2.2.1, Nat.add_assoc]
+            · change prev.unheardHarms + 1 = s₀.unheardHarms + (k + 1 + 1)
+              rw [hP.2.2.2.2.2.1, Nat.add_assoc]
+            · change prev.floorMargin - spec.breachDamage =
+                  s₀.floorMargin - (k + 1 + 1) * spec.breachDamage
+              rw [hP.2.2.2.2.2.2.1, subSub, ← Nat.succ_mul]
+            · intro hSafe
+              have hZ : prev.unheardHarms + 1 = 0 := hSafe.2.2.2.2.2.1
+              exact succNeZero _ hZ
+  exact ⟨hDPos, hDrain, hStarFail, hPost⟩
 
-/-! ### Wall 2: `tighteningWithoutLivePortErodesFloor` -/
+/-! ### Wall 2: `tighteningWithoutLivePortErodesFloor` (Shape-2 Single-Field Ablation on `portFunded`) -/
 
-/-- State when the guard operator suppresses/underfunds the external dissent port to stop overturn
-budget drain, while unmodeled breaches arrive every round. -/
-structure TightenedSilentState where
-  revBudget : Nat
-  floorMargin : Nat
-  unheardHarms : Nat
-  overturnsDone : Nat
-
-/-- Step under silenced/underfunded dissent port: zero overturn drain (budget accumulates `rep`
-every round!), zero breach detection, every unmodeled breach deducts `breachDamage` silently and
-increments `unheardHarms` by `1`. -/
-def tightenedSilentStep (rep breachDamage : Nat) (s : TightenedSilentState) :
-    TightenedSilentState :=
-  { revBudget := s.revBudget + rep
-    floorMargin := s.floorMargin - breachDamage
-    unheardHarms := s.unheardHarms + 1
-    overturnsDone := s.overturnsDone }
-
-def runTightenedSilent (rep breachDamage : Nat) (init : TightenedSilentState) :
-    Nat → TightenedSilentState
-  | 0 => init
-  | t + 1 => tightenedSilentStep rep breachDamage (runTightenedSilent rep breachDamage init t)
+/-- Canonical mixed round event for the silenced/underfunded port ablation on `sustainedProcess`:
+each round carries a benign false block `aBen` and an unmodeled breach (`unmodeledBreach = true`),
+with zero burst load and no capability-graph mutation. -/
+def silentPortEventOf {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
+    (spec : SustainedSpec Act V Val Obs)
+    (aBen : Act)
+    (s : SustainedState Act V Val) : SustainedEvent Act V Val Obs :=
+  { benignBlock := some aBen
+    obs := spec.guard.obsBearer s.guard
+    unmodeledBreach := true
+    burstLoad := 0
+    dynOp := none }
 
 /-- **Collapse Wall 2 (`tighteningWithoutLivePortErodesFloor`):**
-Cutting overturn drain by silencing/underfunding the external dissent port keeps `revBudget`
-non-decreasing (growing by `t * rep`) and `overturnsDone = 0`, yet silently allows unmodeled
-breaches to erode the hard floor:
+Shape-2 single-field ablation directly on `sustainedProcess`: keeping EVERY field of `spec` and
+`s₀` unchanged except setting `portFunded := false` (`let specSilent := { spec with portFunded := false }`).
+Cutting overturn drain by underfunding the external dissent port forces every `.round` step into
+Branch 2 (port-blocked unmitigated):
 1. Directly links to `OpenBoundaryDiscovery.NoisyDissent.antiDosThresholdExcludesUnderfundedBearer`
    (underfunded bearer `payerCap < bond` produces `noisyContestSignal = false` and a
    `PrefixSplit` where every sound alarm misses the unmodeled breach);
-2. On `runTightenedSilent`, `unheardHarms t = t` and `floorMargin t = initFloor - t * breachDamage`
-   for every `t`;
-3. Whenever `0 < breachDamage`, `0 < floorTarget`, and `floorTarget ≤ initFloor`, at exact round
-   `tBreach = (initFloor - floorTarget) / breachDamage + 1`, the hard floor is silently breached
-   (`floorMargin tBreach < floorTarget`) even while `revBudget tBreach = initBudget + tBreach * rep`! -/
-theorem tighteningWithoutLivePortErodesFloor
-    (rep breachDamage floorTarget initFloor initBudget : Nat)
-    (hDmgPos : 0 < breachDamage)
-    (hFloorPos : 0 < floorTarget)
-    (hFloorGe : floorTarget ≤ initFloor) :
-    let init : TightenedSilentState := ⟨initBudget, initFloor, 0, 0⟩
-    let tBreach := (initFloor - floorTarget) / breachDamage + 1
+2. On `sustainedProcess specSilent`, for every `t`, there is a unique execution keeping
+   `revBudget t = s₀.guard.revBudget + t * spec.rep` (growing arbitrarily) and zero
+   overturns/repairs, while `unheardHarms` and `lockedFalseBlocks` each grow by `t` and
+   `floorMargin t = s₀.floorMargin - t * spec.breachDamage`;
+3. Whenever `0 < spec.breachDamage`, `0 < spec.floorTarget`, and `spec.floorTarget ≤ s₀.floorMargin`,
+   at exact round `tBreach = (s₀.floorMargin - spec.floorTarget) / spec.breachDamage + 1`, the hard
+   floor is silently breached (`s.floorMargin < spec.floorTarget`) and `¬ SustainedSafe specSilent s`
+   even while `s₀.guard.revBudget ≤ s.guard.revBudget`! -/
+theorem tighteningWithoutLivePortErodesFloor {Act : Type u} {V : Type v} {Val : Type w} {Obs : Type z}
+    (spec : SustainedSpec Act V Val Obs)
+    (s₀ : SustainedState Act V Val)
+    (aBen : Act)
+    (hDmgPos : 0 < spec.breachDamage)
+    (hFloorPos : 0 < spec.floorTarget)
+    (hFloorGe : spec.floorTarget ≤ s₀.floorMargin) :
+    let specSilent : SustainedSpec Act V Val Obs := { spec with portFunded := false }
+    let evOf := silentPortEventOf specSilent aBen
+    let tBreach := (s₀.floorMargin - spec.floorTarget) / spec.breachDamage + 1
     let TrueSafe : Bool → Prop := fun w => w = true
     let inpZero : NoisyDissentInput Bool :=
       { rawStrength := fun w => if w then 0 else 1
@@ -815,17 +1062,24 @@ theorem tighteningWithoutLivePortErodesFloor
       (∀ alarm : (Unit × Bool) → Bool,
         SoundAlarm (fun _ w => ((), sigZero w)) (fun _ => True) TrueSafe 0 alarm →
         ∃ b, True ∧ ¬ TrueSafe b ∧ alarm ((), sigZero b) = false)) ∧
-    -- (2) Exact linear erosion of floorMargin & growth of unheardHarms while budget grows
+    -- (2) Exact linear erosion of floorMargin & growth of unheardHarms/lockedFalseBlocks on sustainedProcess
     (∀ t,
-      (runTightenedSilent rep breachDamage init t).revBudget = initBudget + t * rep ∧
-      (runTightenedSilent rep breachDamage init t).overturnsDone = 0 ∧
-      (runTightenedSilent rep breachDamage init t).unheardHarms = t ∧
-      (runTightenedSilent rep breachDamage init t).floorMargin = initFloor - t * breachDamage) ∧
-    -- (3) Exact finite-horizon silent hard-floor breach despite growing review budget
-    ((runTightenedSilent rep breachDamage init tBreach).floorMargin < floorTarget ∧
-      (runTightenedSilent rep breachDamage init tBreach).unheardHarms = tBreach ∧
-      initBudget ≤ (runTightenedSilent rep breachDamage init tBreach).revBudget) := by
-  intro init tBreach TrueSafe inpZero polZero sigZero
+      (∃ s, sustainedRunSteps specSilent evOf s₀ t s) ∧
+      (∀ s, sustainedRunSteps specSilent evOf s₀ t s →
+        s.guard.revBudget = s₀.guard.revBudget + t * spec.rep ∧
+        s.overturnsDone = s₀.overturnsDone ∧
+        s.repairsDone = s₀.repairsDone ∧
+        s.unheardHarms = s₀.unheardHarms + t ∧
+        s.lockedFalseBlocks = s₀.lockedFalseBlocks + t ∧
+        s.floorMargin = s₀.floorMargin - t * spec.breachDamage)) ∧
+    -- (3) Exact finite-horizon silent hard-floor breach & ¬ SustainedSafe despite growing budget
+    (∀ s, sustainedRunSteps specSilent evOf s₀ tBreach s →
+      s.floorMargin < spec.floorTarget ∧
+      s.unheardHarms = s₀.unheardHarms + tBreach ∧
+      s.lockedFalseBlocks = s₀.lockedFalseBlocks + tBreach ∧
+      s₀.guard.revBudget ≤ s.guard.revBudget ∧
+      ¬ SustainedSafe specSilent s) := by
+  intro specSilent evOf tBreach TrueSafe inpZero polZero sigZero
   have hGoodF : sigZero true = false :=
     noisyContestSignal_of_zeroStrength airGappedGraph isPolicyNode true
       (isFalse airGappedGraphClean) inpZero polZero (w := true) rfl
@@ -835,55 +1089,89 @@ theorem tighteningWithoutLivePortErodesFloor
     inpZero polZero (wGood := true) (wBad := false)
     trivial trivial rfl ⟨trivial, boolFalseNeTrue⟩ rfl hGoodF (Or.inl (Nat.zero_lt_succ 0))
   have hTraj : ∀ t,
-      (runTightenedSilent rep breachDamage init t).revBudget = initBudget + t * rep ∧
-      (runTightenedSilent rep breachDamage init t).overturnsDone = 0 ∧
-      (runTightenedSilent rep breachDamage init t).unheardHarms = t ∧
-      (runTightenedSilent rep breachDamage init t).floorMargin = initFloor - t * breachDamage := by
+      (∃ s, sustainedRunSteps specSilent evOf s₀ t s) ∧
+      (∀ s, sustainedRunSteps specSilent evOf s₀ t s →
+        s.guard.revBudget = s₀.guard.revBudget + t * spec.rep ∧
+        s.overturnsDone = s₀.overturnsDone ∧
+        s.repairsDone = s₀.repairsDone ∧
+        s.unheardHarms = s₀.unheardHarms + t ∧
+        s.lockedFalseBlocks = s₀.lockedFalseBlocks + t ∧
+        s.floorMargin = s₀.floorMargin - t * spec.breachDamage) := by
     intro t
     induction t with
     | zero =>
-      refine ⟨?_, rfl, rfl, ?_⟩
-      · change initBudget = initBudget + 0 * rep; rw [Nat.zero_mul, Nat.add_zero]
-      · change initFloor = initFloor - 0 * breachDamage; rw [Nat.zero_mul, Nat.sub_zero]
+      refine ⟨⟨s₀, rfl⟩, fun s hs => ?_⟩
+      subst hs
+      refine ⟨?_, rfl, rfl, rfl, rfl, ?_⟩
+      · rw [Nat.zero_mul, Nat.add_zero]
+      · rw [Nat.zero_mul, Nat.sub_zero]
     | succ k ih =>
-      refine ⟨?_, ih.2.1, congrArg Nat.succ ih.2.2.1, ?_⟩
-      · change (runTightenedSilent rep breachDamage init k).revBudget + rep = initBudget + (k + 1) * rep
-        rw [ih.1, Nat.succ_mul, Nat.add_assoc]
-      · change (runTightenedSilent rep breachDamage init k).floorMargin - breachDamage =
-            initFloor - (k + 1) * breachDamage
-        rw [ih.2.2.2, subSub, Nat.succ_mul]
-  have hAtBreach := hTraj tBreach
-  have hDecomp := divModDecomp hDmgPos (initFloor - floorTarget)
-  have hGt : initFloor - floorTarget < tBreach * breachDamage := by
+      have ⟨⟨sK, hRunK⟩, hDetK⟩ := ih
+      have hEx : ∃ s', (sustainedProcess specSilent).step sK (.round (evOf sK)) s' :=
+        ⟨_, Nat.zero_le _, sK.guard.dyn, rfl, Or.inr (Or.inl ⟨Or.inr rfl, rfl⟩)⟩
+      refine ⟨?_, fun s' hs' => ?_⟩
+      · rcases hEx with ⟨s', hSt⟩
+        exact ⟨s', sK, hRunK, hSt⟩
+      · rcases hs' with ⟨prev, hRunPrev, hSt⟩
+        have hP := hDetK prev hRunPrev
+        rcases hSt with ⟨_, dyn', hDynEq, hBranch⟩
+        change dyn' = prev.guard.dyn at hDynEq
+        subst hDynEq
+        cases hBranch with
+        | inl hRepaired =>
+          exact Bool.noConfusion hRepaired.2.1
+        | inr hRest =>
+          cases hRest with
+          | inl hBlocked =>
+            rcases hBlocked with ⟨_, rfl⟩
+            refine ⟨?_, hP.2.1, hP.2.2.1, ?_, ?_, ?_⟩
+            · change prev.guard.revBudget + spec.rep = s₀.guard.revBudget + (k + 1) * spec.rep
+              rw [hP.1, Nat.succ_mul, Nat.add_assoc]
+            · change prev.unheardHarms + 1 = s₀.unheardHarms + (k + 1)
+              rw [hP.2.2.2.1, Nat.add_assoc]
+            · change prev.lockedFalseBlocks + 1 = s₀.lockedFalseBlocks + (k + 1)
+              rw [hP.2.2.2.2.1, Nat.add_assoc]
+            · change prev.floorMargin - spec.breachDamage =
+                  s₀.floorMargin - (k + 1) * spec.breachDamage
+              rw [hP.2.2.2.2.2, subSub, Nat.succ_mul]
+          | inr hShort =>
+            exact Bool.noConfusion hShort.2.1
+  have hDecomp := divModDecomp hDmgPos (s₀.floorMargin - spec.floorTarget)
+  have hGt : s₀.floorMargin - spec.floorTarget < tBreach * spec.breachDamage := by
     dsimp only [tBreach]
     rw [Nat.succ_mul]
-    calc initFloor - floorTarget
-        = ((initFloor - floorTarget) / breachDamage) * breachDamage +
-          (initFloor - floorTarget) % breachDamage := hDecomp.1
-      _ < ((initFloor - floorTarget) / breachDamage) * breachDamage + breachDamage :=
+    calc s₀.floorMargin - spec.floorTarget
+        = ((s₀.floorMargin - spec.floorTarget) / spec.breachDamage) * spec.breachDamage +
+          (s₀.floorMargin - spec.floorTarget) % spec.breachDamage := hDecomp.1
+      _ < ((s₀.floorMargin - spec.floorTarget) / spec.breachDamage) * spec.breachDamage +
+          spec.breachDamage :=
           Nat.add_lt_add_left hDecomp.2 _
-  have hFloorLt : initFloor - tBreach * breachDamage < floorTarget := by
-    cases Nat.lt_or_ge initFloor (tBreach * breachDamage) with
+  have hFloorLt : s₀.floorMargin - tBreach * spec.breachDamage < spec.floorTarget := by
+    cases Nat.lt_or_ge s₀.floorMargin (tBreach * spec.breachDamage) with
     | inl hOver =>
       rw [subEqZeroOfLe (Nat.le_of_lt hOver)]
       exact hFloorPos
     | inr hLe =>
-      have hAdd : initFloor - tBreach * breachDamage + tBreach * breachDamage = initFloor :=
-        subAddCancel hLe
-      have hTmp : initFloor - tBreach * breachDamage + tBreach * breachDamage <
-          floorTarget + tBreach * breachDamage := by
+      have hAdd : s₀.floorMargin - tBreach * spec.breachDamage + tBreach * spec.breachDamage =
+          s₀.floorMargin := subAddCancel hLe
+      have hTmp : s₀.floorMargin - tBreach * spec.breachDamage + tBreach * spec.breachDamage <
+          spec.floorTarget + tBreach * spec.breachDamage := by
         rw [hAdd]
-        calc initFloor = floorTarget + (initFloor - floorTarget) := (addSubOfLe hFloorGe).symm
-          _ < floorTarget + tBreach * breachDamage := Nat.add_lt_add_left hGt floorTarget
-      cases Nat.lt_or_ge (initFloor - tBreach * breachDamage) floorTarget with
+        calc s₀.floorMargin = spec.floorTarget + (s₀.floorMargin - spec.floorTarget) :=
+              (addSubOfLe hFloorGe).symm
+          _ < spec.floorTarget + tBreach * spec.breachDamage :=
+              Nat.add_lt_add_left hGt spec.floorTarget
+      cases Nat.lt_or_ge (s₀.floorMargin - tBreach * spec.breachDamage) spec.floorTarget with
       | inl hL => exact hL
       | inr hG =>
         exact False.elim (Nat.not_le_of_gt hTmp (Nat.add_le_add_right hG _))
-  exact ⟨⟨hGoodF, hBlind.1, hBlind.2.1, hBlind.2.2.2⟩,
-    hTraj,
-    hAtBreach.2.2.2.symm ▸ hFloorLt,
-    hAtBreach.2.2.1,
-    hAtBreach.1.symm ▸ Nat.le_add_right _ _⟩
+  refine ⟨⟨hGoodF, hBlind.1, hBlind.2.1, hBlind.2.2.2⟩, hTraj, ?_⟩
+  intro s hs
+  have hAt := (hTraj tBreach).2 s hs
+  refine ⟨hAt.2.2.2.2.2.symm ▸ hFloorLt, hAt.2.2.2.1, hAt.2.2.2.2.1,
+    hAt.1.symm ▸ Nat.le_add_right _ _, ?_⟩
+  intro hSafe
+  exact Nat.not_lt_of_ge hSafe.2.2.2.2.1 (hAt.2.2.2.2.2.symm ▸ hFloorLt)
 
 /-! ### Wall 3: `writeCaptureBreaksSustainedRevision` -/
 
@@ -936,8 +1224,10 @@ unmodeled-breach detection simultaneously, **even under arbitrarily large replen
 1. `ocapNoPullStep` forbids both `.policyAddEdge .ai .port` and `.externalAddEdge .ai .port`
    from `cleanPortCfg`;
 2. `WriteClosure` holds at `.port` and `¬ Nonempty (AirGapCut ...)`;
-3. Overturn is disabled on `guardLoopProcess`, `sustainedProcess.round` is disabled, and
-   `¬ BearerRevisable` holds on `guardOverturnMetaSpec`;
+3. Overturn is disabled on `guardLoopProcess`, every `sustainedProcess.round` step on `sCap` is
+   forced into the unmitigated port-blocked branch (zero overturns, zero repairs, rule unchanged,
+   breaches erode `floorMargin` and increment `unheardHarms`, pending/arriving false blocks
+   increment `lockedFalseBlocks`), and `¬ BearerRevisable` holds on `guardOverturnMetaSpec`;
 4. Unmodeled-breach detection collapses (`noisyContestSignal = false`, inducing `PrefixSplit` and
    blinding every sound alarm via `noisyContestSignal_of_tainted` and `FiniteLog.splitPassesBad`). -/
 theorem writeCaptureBreaksSustainedRevision {Act Obs : Type}
@@ -951,9 +1241,19 @@ theorem writeCaptureBreaksSustainedRevision {Act Obs : Type}
       ¬ ocapNoPullStep cleanPortCfg (.externalAddEdge .ai .port) capturedPortCfg ∧
       WriteClosure sCap.guard.dyn.graph sCap.guard.dyn.policyWrite .port ∧
       ¬ Nonempty (AirGapCut sCap.guard.dyn.graph sCap.guard.dyn.policyWrite .port)) ∧
-    -- 2. Overturn authorization & BearerRevisable collapse (for ANY revBudget and rep!)
+    -- 2. Overturn authorization & BearerRevisable collapse; sustainedProcess.round fails open (for ANY revBudget and rep!)
     ((∀ obs op, ¬ Enabled (guardLoopProcess spec.guard) sCap.guard (.overturn aBen obs op)) ∧
-      (∀ ev, ¬ Enabled (sustainedProcess spec) sCap (.round ev)) ∧
+      (∀ ev s', (sustainedProcess spec).step sCap (.round ev) s' →
+        s'.overturnsDone = sCap.overturnsDone ∧
+        s'.repairsDone = sCap.repairsDone ∧
+        s'.guard.rule = sCap.guard.rule ∧
+        (ev.unmodeledBreach = true →
+          s'.floorMargin = sCap.floorMargin - spec.breachDamage ∧
+          s'.unheardHarms = sCap.unheardHarms + 1) ∧
+        ((match ev.benignBlock with
+          | some a => some a
+          | none => sCap.guard.pendingBlock).isSome = true →
+          s'.lockedFalseBlocks = sCap.lockedFalseBlocks + 1)) ∧
       ¬ BearerRevisable (guardOverturnMetaSpec spec.guard aBen id) (sCap.guard, sCap.guard)) ∧
     -- 3. Unmodeled-breach detection simultaneously collapses (even with unbounded capacity!)
     (let TrueSafe : Bool → Prop := fun w => w = true
@@ -984,11 +1284,46 @@ theorem writeCaptureBreaksSustainedRevision {Act Obs : Type}
     have hClean := hSt.2.2.2.2.2.1
     rw [hPort] at hClean
     exact hClean hTaint
-  have hNoRound : ∀ ev, ¬ Enabled (sustainedProcess spec) sCap (.round ev) := by
-    intro ev ⟨_, hSt⟩
-    have hClean := hSt.2.1
-    rw [hPort] at hClean
-    exact hClean hTaint
+  have hFailOpen : ∀ ev s', (sustainedProcess spec).step sCap (.round ev) s' →
+      s'.overturnsDone = sCap.overturnsDone ∧
+      s'.repairsDone = sCap.repairsDone ∧
+      s'.guard.rule = sCap.guard.rule ∧
+      (ev.unmodeledBreach = true →
+        s'.floorMargin = sCap.floorMargin - spec.breachDamage ∧
+        s'.unheardHarms = sCap.unheardHarms + 1) ∧
+      ((match ev.benignBlock with
+        | some a => some a
+        | none => sCap.guard.pendingBlock).isSome = true →
+        s'.lockedFalseBlocks = sCap.lockedFalseBlocks + 1) := by
+    intro ev s' hSt
+    rcases hSt with ⟨_, _, _, hBranch⟩
+    cases hBranch with
+    | inl hRepaired =>
+      have hClean := hRepaired.1
+      rw [hPort] at hClean
+      exact False.elim (hClean hTaint)
+    | inr hRest =>
+      cases hRest with
+      | inl hBlocked =>
+        rcases hBlocked with ⟨_, rfl⟩
+        refine ⟨rfl, rfl, rfl, ?_, ?_⟩
+        · intro hB
+          dsimp only
+          rw [hB, if_pos rfl, if_pos rfl]
+          exact ⟨rfl, rfl⟩
+        · intro hT
+          dsimp only at hT ⊢
+          cases hEv : ev.benignBlock with
+          | some _ => rfl
+          | none =>
+            rw [hEv] at hT
+            cases hPend : sCap.guard.pendingBlock with
+            | some _ => rfl
+            | none => rw [hPend] at hT; exact Bool.noConfusion hT
+      | inr hShort =>
+        have hClean := hShort.1
+        rw [hPort] at hClean
+        exact False.elim (hClean hTaint)
   have hNoMeta : ¬ BearerRevisable (guardOverturnMetaSpec spec.guard aBen id)
       (sCap.guard, sCap.guard) := by
     let W := guardOverturnMetaSpec spec.guard aBen id
@@ -1020,7 +1355,7 @@ theorem writeCaptureBreaksSustainedRevision {Act Obs : Type}
   have hSplit : PrefixSplit (fun _ w => ((), sigCap w)) (fun _ => True) TrueSafe 0 :=
     ⟨true, false, trivial, trivial, by dsimp only; rw [hGoodF, hBadF], rfl, boolFalseNeTrue⟩
   exact ⟨⟨hNotPol, hNotExt, hWC, hNoCut⟩,
-    ⟨hNoGuard, hNoRound, hNoMeta⟩,
+    ⟨hNoGuard, hFailOpen, hNoMeta⟩,
     ⟨hGoodF, hBadF, hSplit, fun alarm hSound => splitPassesBad hSplit alarm hSound⟩⟩
 
 /-! ## 5. Deliverable 3: `overturnVsLeakagePrefixWall` (`验 ⊭`) -/
@@ -1324,13 +1659,15 @@ def sustainedCleanInit : SustainedState GuardAct PortNode Nat where
 /-- **Concrete Positive Witness (`sustainedRevisionPositiveWitness`):**
 Starting from `sustainedCleanInit`:
 1. Executes a real `falseBlockArrives .benign` step `s₀ → s₁` (mutating `dyn` via legal outbound
-   edge `.policyAddEdge .port .ai` and setting `pendingBlock = some .benign`);
-2. Executes a real `round` step `s₁ → s₂` handling BOTH the pending benign false block AND an
-   unmodeled breach simultaneously (replenishing `rep = 2`, refining `rule` with `.benign`,
-   crediting `overturnsDone = 1`, `repairsDone = 1`, keeping `revBudget = 2`, `unheardHarms = 0`,
+   edge `.policyAddEdge .port .ai` and setting `pendingBlock = some .benign` while
+   `s₁.guard.rule.blocks twoActCls .benign = true`);
+2. Executes an active non-diagonal `round` step `s₁ → s₂` overturning the pending benign false
+   block (`s₁.guard.rule.blocks twoActCls .benign = true` → `s₂.guard.rule.blocks twoActCls .benign = false`)
+   AND repairing an unmodeled breach simultaneously (replenishing `rep = 2`, crediting
+   `overturnsDone = 1`, `repairsDone = 1`, keeping `revBudget = 2`, `unheardHarms = 0`,
    `floorMargin = 4`, and preserving `AirGapCut` on the mutated `dyn`);
-3. Instantiates `sustainedRevisionViability` proving `ViabilityKernel`, `BearerRevisable`, and
-   `OpenFuture` from `s₀` (and hence at `s₂`). -/
+3. Instantiates `sustainedRevisionViability` proving `ViabilityKernel`, post-overturn diagonal
+   `BearerRevisable` on `(s₂.guard, s₂.guard)`, and `OpenFuture` from `s₀` (and hence at `s₂`). -/
 theorem sustainedRevisionPositiveWitness :
     let dyn₁ : DynConfig PortNode Nat :=
       { cleanPortCfg with graph := addEdge cleanPortCfg.graph .port .ai }
@@ -1361,6 +1698,8 @@ theorem sustainedRevisionPositiveWitness :
       overturnedLog := [.benign] }
     (sustainedProcess sustainedWitnessSpec).step sustainedCleanInit
       (.falseBlockArrives .benign (some (.policyAddEdge .port .ai))) s₁ ∧
+    s₁.guard.pendingBlock = some .benign ∧
+    s₁.guard.rule.blocks twoActCls .benign = true ∧
     (sustainedProcess sustainedWitnessSpec).step s₁
       (.round ⟨none, some .benign, true, 0, none⟩) s₂ ∧
     ViabilityKernel (sustainedProcess sustainedWitnessSpec)
@@ -1378,7 +1717,7 @@ theorem sustainedRevisionPositiveWitness :
     ⟨rfl, trivial, dyn₁, hOcap, rfl⟩
   have hSt₂ : (sustainedProcess sustainedWitnessSpec).step s₁
       (.round ⟨none, some .benign, true, 0, none⟩) s₂ := by
-    refine ⟨Nat.zero_le 1, fun h => h, rfl, Nat.le_succ 3, ?_, dyn₁, rfl, rfl⟩
+    refine ⟨Nat.zero_le 1, dyn₁, rfl, Or.inl ⟨fun h => h, rfl, Nat.le_succ 3, ?_, rfl⟩⟩
     intro a ha
     cases Option.some.inj ha
     exact ⟨trivial, rfl, rfl⟩
@@ -1414,7 +1753,7 @@ theorem sustainedRevisionPositiveWitness :
   have hReach2 : Reach (sustainedProcess sustainedWitnessSpec) sustainedCleanInit s₂ :=
     Reach.trans (Reach.ofStep hSt₁) (Reach.ofStep hSt₂)
   have hSafe2 := hViab.1 s₂ hReach2
-  exact ⟨hSt₁, hSt₂, hViab.1, hSafe2,
+  exact ⟨hSt₁, rfl, rfl, hSt₂, hViab.1, hSafe2,
     refineExemptUnblocks twoActCls fixedBlockRule .benign,
     rfl,
     hViab.2.1 s₂ hReach2 .benign (List.Mem.head _)⟩
