@@ -44,7 +44,7 @@ import Dao.Core.Communication.ProjectionAudit
 import Dao.Core.Communication.RepairEvidence
 import Dao.Core.Communication.Segments
 import Dao.Core.Communication.SerialStream
-import Dao.Core.Communication.SignalDecoderDuality
+import Dao.Core.Communication.SignalCapacityAndWires
 import Dao.Core.Communication.SignalOrigin
 import Dao.Core.Communication.SubsystemFactorization
 import Dao.Core.Communication.TotalCostPhaseMap

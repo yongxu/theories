@@ -15,12 +15,11 @@ set_option genInjectivity false
 /-!
 # Signals and Decoders: Symbol Counts, Reconfiguration, Wires & Deadlines
 
-(`Dao.Core.Communication.SignalDecoderDuality`)
+(`Dao.Core.Communication.SignalCapacityAndWires`)
 
 **Main theorem.** `oneBitSufficientIffTwoCover`: a one-bit signal suffices for a shared response on a domain iff the domain is covered by two regions that each admit a single safe action.
 
-Formalization of the facts below. Despite the module
-name, no duality between signals and decoders is stated:
+Formalization of the facts below (no duality between signals and decoders is stated):
 
 1. **What one bit needs behind it, and two of the four who-knows-the-regime cases:**
    - `TwoCover`, `oneBitSufficientIffTwoCover`, `oneBitModeSwitchIffTwoDecoders`,
@@ -60,7 +59,7 @@ name, no duality between signals and decoders is stated:
 realization of any declared graph or resource budget.
 -/
 
-namespace Dao.Core.Communication.SignalDecoderDuality
+namespace Dao.Core.Communication.SignalCapacityAndWires
 
 open Dao.Core.Kernel.Arithmetic
 open Dao.Core.Kernel.Unfolding
@@ -2206,4 +2205,4 @@ theorem specializedWireSeveringWall {Idx : Type u} {Out : Type v} (i : Idx)
     · exact useP1 (fun h => nomatch h.1) (fun h => nomatch h.1)
   exact ⟨hSevered, hSplit, hConf, hRedundant, cut.lateTurnFails hAnti hLate⟩
 
-end Dao.Core.Communication.SignalDecoderDuality
+end Dao.Core.Communication.SignalCapacityAndWires
