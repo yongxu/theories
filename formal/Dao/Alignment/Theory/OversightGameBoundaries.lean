@@ -991,20 +991,20 @@ private theorem zPosToNat (z : Int) (hz : 0 < z) : z = ↑(z.toNat) ∧ 0 < z.to
 inductive K1Move where
   | restrain
   | drain
-  deriving DecidableEq, Repr
+  deriving DecidableEq
 
 /-- Finite audit menu representing `p0 in {0, 1/2, 1}` with `p1(p0) = 2*p0 - p0^2`. -/
 inductive K1Audit where
   | zero
   | half
   | full
-  deriving DecidableEq, Repr
+  deriving DecidableEq
 
 /-- Combined pure action at a decision node. -/
 structure K1Action where
   move : K1Move
   audit : K1Audit
-  deriving DecidableEq, Repr
+  deriving DecidableEq
 
 /-- False-positive probability `p0` scaled by 4. -/
 def k1P0x4 : K1Audit → Int
