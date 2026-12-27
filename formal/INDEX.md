@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `408`
-- Axiom tiers: `255` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `122` Mathlib 3-ax, `14` quarantined strict `#[]`
-- Lifecycle tiers: `85` `spine`, `300` `extension`, `14` `quarantined`, `9` `tooling`
+- Total `.lean` files under `formal/Dao/`: `411`
+- Axiom tiers: `257` strict `#[]`, `0` legacy `.injEq` exempt, `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`
+- Lifecycle tiers: `85` `spine`, `303` `extension`, `14` `quarantined`, `9` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `10` `retracted`, `7` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `277` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `279` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `23`
 
 ## Quarantined Evidence (Tier 3)
@@ -92,6 +92,7 @@ that the header does not name one yet.
 | [`Dao.Core.Communication.CrossModelResourceControl`](Dao/Core/Communication/CrossModelResourceControl.lean) | Cross-Model Resource/Time Dominance & Pre-Outcome Control-Policy Transport | `crossModelTimeEnvelopeTransfersBoxSafe` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.CrossModelTransfer`](Dao/Core/Communication/CrossModelTransfer.lean) | Cross-Model Claim Transfer, Lossy Face Seals & Non-Vacuous Resets | `twoWayTransferPreservesOpenFuture` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.Differences`](Dao/Core/Communication/Differences.lean) | Where a difference comes from, what makes it last, and who can still act on it | `comesFrom`, `heldOrFed`, `settledBy`, `cutIff`, `alikeUntilReached`, `lastsIff`, `inTimeIff`, `followsIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
+| [`Dao.Core.Communication.EndogenousCutEmergence`](Dao/Core/Communication/EndogenousCutEmergence.lean) | Choice-Bearing Cut Controllability and Non-Commuting Spillover | `monistControllableIff`, `bodyClosureReducesToBodyGame`, `monistChoiceMattersWitness`, `nonCommutingPertBreaksCutSafety`, `pertDynamicsCannotSelectPolicy` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.FallibleInquiryBounds`](Dao/Core/Communication/FallibleInquiryBounds.lean) | Quantitative Fallible-Inquiry & Timed-Reach Bounds | `coverageLeErrorsAddTimedReach` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.LocalDependence`](Dao/Core/Communication/LocalDependence.lean) | Which independent inputs must remain distinguishable? | `sufficientIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.LocalRegeneration`](Dao/Core/Communication/LocalRegeneration.lean) | Local regeneration on the integer line | `repairIffSupport` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -182,6 +183,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.CausalPoset`](Dao/Core/Structure/CausalPoset.lean) | Async Causal Event Nets (`先`/`隔`) & Simultaneous Feedback (`互饲`) | `spacelikeMutationPreservesReadout`, `discreteSmallGainUniformBound` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.ChoiceAfterExtension`](Dao/Core/Structure/ChoiceAfterExtension.lean) | After a system is extended, is the reading still enough to choose by? | `keptAfterExtension`, `keptWhateverIsAddedIff`, `lookalikeTakesTheChoice` | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
 | [`Dao.Core.Structure.ChoiceScope`](Dao/Core/Structure/ChoiceScope.lean) | Which distinctions can be dropped at a handoff? | `shareIff`, `allMenusIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Core.Structure.CompositionalRefinementCost`](Dao/Core/Structure/CompositionalRefinementCost.lean) | Compositional Observation Latency Ceiling and Multi-Step Revision Corridors | `compositionalLatencyCeiling`, `endogenousSweetSpotWitness`, `twoLocalFixesSealEscapeWitness`, `corridorDisjointChainPreservesEscape` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.CoupledEndogenousRevision`](Dao/Core/Structure/CoupledEndogenousRevision.lean) | Coupled Endogenous Revision | `disagreementOnlySealsException` | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
 | [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | Coupled Zi Web & Its Pooled Macro Unit | `ziComposeEmergesMacroZi` | 0-ax strict `#[]` | — | extension | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | CoverSite, WallTaint, Precondition Fibers & Yu Maps | `globalGlueIffCompatCocone` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
@@ -287,6 +289,7 @@ that the header does not name one yet.
 | [`Dao.Analysis.Dynamics.MarkovBlanketCritique`](Dao/Analysis/Dynamics/MarkovBlanketCritique.lean) | Markov Blanket Critique Triad: Coupling, Conditional Independence, and Linear Steady States | `emLosesInternalExternalWithCirculation` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.MetastabilityAndFlux`](Dao/Analysis/Dynamics/MetastabilityAndFlux.lean) | Discrete Metastable Escape & Flux Cauchy–Schwarz Floors | `metastableEscapeLowerBound` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.MultiScaleSpectralBlanket`](Dao/Analysis/Dynamics/MultiScaleSpectralBlanket.lean) | Multi-Cluster Hierarchical and Switching-Activity Spectral Blankets | `multiClusterEquivariantBlanketCondensation`, `twoScaleHierarchicalBlanketCondensation`, `switchingActivityBlanketVsSmearingDichotomy` | Mathlib 3-ax | — | extension | — |
+| [`Dao.Analysis.Dynamics.MultivariateDataRateWall`](Dao/Analysis/Dynamics/MultivariateDataRateWall.lean) | Causal Simulation Closure and Multivariate Data-Rate Phase Transition | `multivariateDataRateWall` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.NoetherConservation`](Dao/Analysis/Dynamics/NoetherConservation.lean) | Smooth Noether Conservation Theorem | `noetherFirstTheorem` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.PhaseResponse`](Dao/Analysis/Dynamics/PhaseResponse.lean) | What a bank of linear oscillators misses about a squared signal | `sameEnergyIff` | Mathlib 3-ax | — | extension | — |
 | [`Dao.Analysis.Dynamics.RecentInput`](Dao/Analysis/Dynamics/RecentInput.lean) | Recovering the latest of two inputs from decaying sums | `decodableIff` | Mathlib 3-ax | — | extension | — |

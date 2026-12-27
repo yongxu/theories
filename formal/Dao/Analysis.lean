@@ -59,6 +59,7 @@ import Dao.Analysis.Dynamics.ConservedNonUniqueness
 import Dao.Analysis.Dynamics.MarkovBlanketCritique
 import Dao.Analysis.Dynamics.AffineCalibrationRenewal
 import Dao.Analysis.Dynamics.BandwidthDriftThreshold
+import Dao.Analysis.Dynamics.MultivariateDataRateWall
 import Dao.Analysis.Quotients.QuantitativeLift
 import Dao.Analysis.Quotients.DeterministicQuotientBridge
 import Dao.Analysis.Quotients.AdaptiveQuotientRollout

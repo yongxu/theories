@@ -5,6 +5,7 @@ import Dao.Core.Structure.CausalAbstraction
 import Dao.Core.Structure.CausalPoset
 import Dao.Core.Structure.ChoiceAfterExtension
 import Dao.Core.Structure.ChoiceScope
+import Dao.Core.Structure.CompositionalRefinementCost
 import Dao.Core.Structure.CoupledEndogenousRevision
 import Dao.Core.Structure.CoupledWeb
 import Dao.Core.Structure.FalsifiabilityBoundary
@@ -35,6 +36,7 @@ import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Communication.CrossModelTransfer
 import Dao.Core.Communication.CausalGraphOrigin
 import Dao.Core.Communication.Completion
+import Dao.Core.Communication.EndogenousCutEmergence
 import Dao.Core.Communication.FallibleInquiryBounds
 import Dao.Core.Communication.LocalRegeneration
 import Dao.Core.Communication.NondetSerialSync
