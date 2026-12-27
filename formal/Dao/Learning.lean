@@ -1,3 +1,4 @@
+import Dao.Learning.Discrete.FiniteBudgetGenesis
 import Dao.Learning.Discrete.RelationalGenesis
 import Dao.Learning.Discrete.OpenCompositionalGenesis
 import Dao.Learning.Neural.ResidualAndNorm
@@ -21,7 +22,7 @@ import Dao.Learning.Neural.DepthCircuitSeparation
 /-!
 # Learning Dynamics & Representational Obstructions Barrel (`Dao.Learning`, Rank 2)
 
-Re-exports all 19 `Dao.Learning` modules across 2 axiom-pure sub-namespaces:
+Re-exports all 20 `Dao.Learning` modules across 2 axiom-pure sub-namespaces:
 `Discrete` (`0`-axiom `Init`-only `#[]`) and `Neural` (Mathlib standard axioms, `0 sorryAx`).
 No module in `Dao.Learning` imports `Dao.Alignment`.
 -/
