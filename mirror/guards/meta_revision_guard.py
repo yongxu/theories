@@ -1549,16 +1549,31 @@ class GovMetaRevisionWrapper:
                 raise ValueError(f"external_dissents[{idx}] must be ExternalDissent")
             if d.dissent_id in seen:
                 raise ValueError(f"Duplicate dissent_id: {d.dissent_id!r}")
-            if (
-                self.require_fresh_epoch_after_expiry
-                and d.resolved
-                and (d.resolved_at_clock is None or d.resolved_at_clock > d.response_deadline)
-                and self.expired_dissent_lock_epoch is None
-            ):
-                raise ValueError(
-                    f"require_fresh_epoch_after_expiry=True requires expired_dissent_lock_epoch "
-                    f"when resolved dissent {d.dissent_id!r} has missing or late resolved_at_clock"
-                )
+            if self.require_fresh_epoch_after_expiry and d.resolved:
+                if d.resolved_at_clock is None:
+                    raise ValueError(
+                        f"require_fresh_epoch_after_expiry=True requires resolved_at_clock "
+                        f"for resolved dissent {d.dissent_id!r}"
+                    )
+                if d.resolved_at_clock > d.response_deadline:
+                    if self.expired_dissent_lock_epoch is None:
+                        raise ValueError(
+                            f"require_fresh_epoch_after_expiry=True requires "
+                            f"expired_dissent_lock_epoch when resolved dissent "
+                            f"{d.dissent_id!r} is late "
+                            f"(resolved_at_clock={d.resolved_at_clock} > "
+                            f"response_deadline={d.response_deadline})"
+                        )
+                    if (
+                        d.resolved_at_clock == self.gov_state.clock
+                        and self.expired_dissent_lock_epoch < self.gov_state.stage_epoch
+                    ):
+                        raise ValueError(
+                            f"Stale expired_dissent_lock_epoch "
+                            f"{self.expired_dissent_lock_epoch} < gov_state.stage_epoch "
+                            f"{self.gov_state.stage_epoch} for late dissent {d.dissent_id!r} "
+                            f"resolved at current clock {self.gov_state.clock}"
+                        )
             seen.add(d.dissent_id)
         object.__setattr__(self, "external_dissents", dissents)
 

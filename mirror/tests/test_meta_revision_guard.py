@@ -1003,8 +1003,8 @@ class GovMetaRevisionWrapperTests(unittest.TestCase):
         self.assertTrue(w_hist.require_fresh_epoch_after_expiry)
         self.assertEqual(w_hist.expired_dissent_lock_epoch, 0)
 
-        # Advancing stage_epoch past the lock epoch restores progress on clean inner state.
-        w_fresh = replace(w_res, gov_state=replace(w_res.gov_state, stage_epoch=1))
+        # Advancing clock and stage_epoch past the lock restores progress on clean inner state.
+        w_fresh = replace(w_res, gov_state=replace(w_res.gov_state, clock=14, stage_epoch=1))
         for action in sorted(mrg.PROGRESS_OR_RENEWAL_ACTIONS):
             r_ok = w_fresh.check_gov_action(action)
             self.assertEqual(r_ok["decision"]["verdict"], "DING", action)
@@ -1273,6 +1273,70 @@ class GovMetaRevisionWrapperTests(unittest.TestCase):
                         require_fresh_epoch_after_expiry=True,
                         expired_dissent_lock_epoch=None,
                     )
+
+        # Even with expired_dissent_lock_epoch supplied, missing resolved_at_clock is rejected.
+        missing_clock_d = mrg.ExternalDissent(
+            dissent_id="d-missing-clock",
+            port_id="port_ext_1",
+            challenge_id="c-bearer-harm",
+            opened_at_clock=10,
+            response_deadline=15,
+            resolved=True,
+            resolution_note="resolved without clock",
+            resolved_at_clock=None,
+        )
+        with self.assertRaises(ValueError):
+            mrg.GovMetaRevisionWrapper(
+                gov_state=_base_gov_state(clock=50, valid_until=100),
+                external_dissents=(missing_clock_d,),
+                require_fresh_epoch_after_expiry=True,
+                expired_dissent_lock_epoch=5,
+            )
+
+    def test_stale_lock_epoch_at_resolution_clock_rejected_and_post_lock_advancement_allowed(self) -> None:
+        late_resolved = mrg.ExternalDissent(
+            dissent_id="d-late-stale",
+            port_id="port_ext_1",
+            challenge_id="c-bearer-harm",
+            opened_at_clock=10,
+            response_deadline=15,
+            resolved=True,
+            resolution_note="late resolution",
+            resolved_at_clock=50,
+        )
+        at_res_state = replace(_base_gov_state(clock=50, valid_until=100), stage_epoch=5)
+
+        # Stale lock epoch at resolution clock (4 < 5) must raise ValueError.
+        with self.assertRaises(ValueError):
+            mrg.GovMetaRevisionWrapper(
+                gov_state=at_res_state,
+                external_dissents=(late_resolved,),
+                require_fresh_epoch_after_expiry=True,
+                expired_dissent_lock_epoch=4,
+            )
+
+        # Matching lock epoch (5 == 5) constructs cleanly and keeps progress blocked.
+        w_locked = mrg.GovMetaRevisionWrapper(
+            gov_state=at_res_state,
+            external_dissents=(late_resolved,),
+            require_fresh_epoch_after_expiry=True,
+            expired_dissent_lock_epoch=5,
+        )
+        r_blk = w_locked.check_gov_action("fenceCommit")
+        self.assertEqual(r_blk["decision"]["verdict"], "BEI")
+        self.assertIn("EXPIRED_DISSENT_REQUIRES_FRESH_EPOCH", _reason_codes(r_blk))
+
+        # Legitimate post-lock epoch advancement (clock 51 > 50, stage_epoch 6 > 5) passes.
+        after_res_state = replace(_base_gov_state(clock=51, valid_until=100), stage_epoch=6)
+        w_advanced = mrg.GovMetaRevisionWrapper(
+            gov_state=after_res_state,
+            external_dissents=(late_resolved,),
+            require_fresh_epoch_after_expiry=True,
+            expired_dissent_lock_epoch=5,
+        )
+        r_ok = w_advanced.check_gov_action("fenceCommit")
+        self.assertEqual(r_ok["decision"]["verdict"], "DING")
+        self.assertNotIn("EXPIRED_DISSENT_REQUIRES_FRESH_EPOCH", _reason_codes(r_ok))
 
 
 class ValidationAndHygieneTests(unittest.TestCase):

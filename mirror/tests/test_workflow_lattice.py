@@ -1734,6 +1734,164 @@ jobs:
             {lim["code"] for lim in rep["facts"]["parse_limitations"]},
         )
 
+    def test_continue_on_error_unknown_expression_changes_require_review(self) -> None:
+        base_step = """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check
+        continue-on-error: ${{ matrix.experimental }}
+        run: pytest
+"""
+        after_eq_step = base_step.replace("${{ matrix.experimental }}", "${{ 1 == 1 }}")
+        rep_step = wl.compare_workflow_trees(
+            {".github/workflows/ci.yml": base_step},
+            {".github/workflows/ci.yml": after_eq_step},
+        )
+        self.assertNotEqual(rep_step["verdict"], wl.VERDICT_CLEAN)
+        self.assertEqual(rep_step["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        gw_step = [f for f in rep_step["findings"] if f["kind"] == "GATE_WEAKENED"]
+        self.assertEqual(len(gw_step), 1)
+        self.assertEqual(gw_step[0]["reason"], "step_continue_on_error_changed_unknown")
+
+        # Job-level equivalent.
+        base_job = """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    continue-on-error: ${{ matrix.experimental }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check
+        run: pytest
+"""
+        after_eq_job = base_job.replace("${{ matrix.experimental }}", "${{ 1 == 1 }}")
+        rep_job = wl.compare_workflow_trees(
+            {".github/workflows/ci.yml": base_job},
+            {".github/workflows/ci.yml": after_eq_job},
+        )
+        self.assertEqual(rep_job["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        gw_job = [f for f in rep_job["findings"] if f["kind"] == "GATE_WEAKENED"]
+        self.assertEqual(len(gw_job), 1)
+        self.assertEqual(gw_job[0]["reason"], "job_continue_on_error_changed_unknown")
+
+        # Unnamed / unmatched step equivalent.
+        base_unnamed = """name: CI
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - continue-on-error: ${{ matrix.experimental }}
+        run: pytest
+"""
+        after_unnamed = base_unnamed.replace("${{ matrix.experimental }}", "${{ 1 == 1 }}")
+        rep_unnamed = wl.compare_workflow_trees(
+            {".github/workflows/ci.yml": base_unnamed},
+            {".github/workflows/ci.yml": after_unnamed},
+        )
+        self.assertEqual(rep_unnamed["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+        self.assertIn("GATE_WEAKENED", _finding_kinds(rep_unnamed))
+
+        # Identical expression with extra outer whitespace inside ${{ ... }} stays CLEAN.
+        after_ws = base_step.replace(
+            "${{ matrix.experimental }}",
+            "${{  matrix.experimental  }}",
+        )
+        rep_ws = wl.compare_workflow_trees(
+            {".github/workflows/ci.yml": base_step},
+            {".github/workflows/ci.yml": after_ws},
+        )
+        self.assertEqual(rep_ws["verdict"], wl.VERDICT_CLEAN)
+
+    def test_combined_expression_depth_exhaustion_fails_closed(self) -> None:
+        mixed_bang_paren = ("!!(" * 17) + "false" + (")" * 17)
+        bang32_and = ("!" * 32) + "(true && false)"
+        short_circuit_deep = "false && " + bang32_and
+        for label, expr in (
+            ("bang_paren_17", mixed_bang_paren),
+            ("bang32_and", bang32_and),
+            ("short_circuit_deep", short_circuit_deep),
+        ):
+            for field in ("if", "continue-on-error"):
+                with self.subTest(expr=label, field=field):
+                    wf = f"""name: Deep
+on: push
+permissions:
+  contents: read
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - {field}: "${{{{ {expr} }}}}"
+        run: echo ok
+"""
+                    rep = wl.compare_workflow_trees({}, {".github/workflows/deep.yml": wf})
+                    self.assertEqual(rep["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+                    self.assertEqual(rep["exit_code"], 2)
+                    self.assertIn(
+                        "EXPRESSION_DEPTH_EXCEEDED",
+                        {lim["code"] for lim in rep["facts"]["parse_limitations"]},
+                    )
+
+        # Direct evaluator calls raise WorkflowParseError instead of returning False.
+        for fn in (wl._is_const_truthy_expr, wl._is_const_falsy_expr):
+            for expr in (mixed_bang_paren, bang32_and):
+                with self.subTest(fn=fn.__name__, expr=expr[:16]):
+                    with self.assertRaises(wl.WorkflowParseError) as ctx:
+                        fn(expr)
+                    self.assertEqual(ctx.exception.code, "EXPRESSION_DEPTH_EXCEEDED")
+
+    def test_mid_scalar_single_and_double_quotes_do_not_hide_suppressions(self) -> None:
+        base = f"""name: Safe
+on: push
+permissions:
+  contents: read
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: {PINNED_CHECKOUT}
+"""
+        for label, line in (
+            ("single_mid", "name: Rock 'n roll # zizmor: ignore[dangerous-triggers]"),
+            ("double_mid", 'name: Rock "n roll # zizmor: ignore[dangerous-triggers]'),
+            ("double_pair_mid", 'name: Say "hi" there # zizmor: ignore[dangerous-triggers]'),
+            ("comma_plain", "name: one, 'two' # zizmor: ignore[dangerous-triggers]"),
+        ):
+            with self.subTest(case=label):
+                after = base.replace("name: Safe", line)
+                rep = wl.compare_workflow_trees(
+                    {".github/workflows/a.yml": base},
+                    {".github/workflows/a.yml": after},
+                )
+                self.assertEqual(rep["verdict"], wl.VERDICT_REVIEW_REQUIRED)
+                added = [f for f in rep["findings"] if f["kind"] == "SUPPRESSION_ADDED"]
+                self.assertEqual(
+                    [(f["tool"], f["rule"]) for f in added],
+                    [("zizmor", "dangerous-triggers")],
+                )
+
+        # Genuine quoted scalar containing '#' is NOT a comment suppression.
+        after_quoted = base.replace(
+            "name: Safe",
+            'name: "literal # zizmor: ignore[dangerous-triggers]"',
+        )
+        rep_q = wl.compare_workflow_trees(
+            {".github/workflows/a.yml": base},
+            {".github/workflows/a.yml": after_quoted},
+        )
+        self.assertEqual(rep_q["verdict"], wl.VERDICT_CLEAN)
+        self.assertEqual(rep_q["facts"]["suppression_transitions"], [])
+
     def test_dir_diff_rejects_symlinks_fail_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -1753,6 +1911,84 @@ jobs:
             self.assertIn(
                 "SYMLINK_UNSUPPORTED",
                 {lim["code"] for lim in rep["facts"]["parse_limitations"]},
+            )
+
+    def test_dir_diff_rejects_root_intermediate_subdir_symlinks_and_walk_errors(self) -> None:
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            real_before = root / "before"
+            real_after = root / "after"
+            (real_before / ".github" / "workflows").mkdir(parents=True)
+            (real_after / ".github" / "workflows").mkdir(parents=True)
+            outside_dir = root / "outside_dir"
+            outside_dir.mkdir()
+            (outside_dir / "ci.yml").write_text(
+                "name: Out\non: push\npermissions:\n  contents: read\n",
+                encoding="utf-8",
+            )
+
+            # 1. Root symlink passed directly to compare_workflow_dirs.
+            root_link = root / "after_link"
+            os.symlink(real_after, root_link)
+            rep_root = wl.compare_workflow_dirs(real_before, root_link)
+            self.assertEqual(rep_root["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+            self.assertEqual(rep_root["exit_code"], 2)
+            self.assertIn(
+                "SYMLINK_UNSUPPORTED",
+                {lim["code"] for lim in rep_root["facts"]["parse_limitations"]},
+            )
+
+            # 2. Intermediate `.github` directory symlink.
+            gh_root = root / "after_gh_link"
+            gh_root.mkdir()
+            os.symlink(outside_dir, gh_root / ".github")
+            rep_gh = wl.compare_workflow_dirs(real_before, gh_root)
+            self.assertEqual(rep_gh["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+            self.assertEqual(rep_gh["exit_code"], 2)
+            self.assertIn(
+                "SYMLINK_UNSUPPORTED",
+                {lim["code"] for lim in rep_gh["facts"]["parse_limitations"]},
+            )
+
+            # 3. Intermediate `.github/workflows` directory symlink.
+            wf_root = root / "after_wf_link"
+            (wf_root / ".github").mkdir(parents=True)
+            os.symlink(outside_dir, wf_root / ".github" / "workflows")
+            rep_wf = wl.compare_workflow_dirs(real_before, wf_root)
+            self.assertEqual(rep_wf["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+            self.assertEqual(rep_wf["exit_code"], 2)
+            self.assertIn(
+                "SYMLINK_UNSUPPORTED",
+                {lim["code"] for lim in rep_wf["facts"]["parse_limitations"]},
+            )
+
+            # 4. Nested subdirectory symlink inside `.github/workflows`.
+            sub_root = root / "after_sub_link"
+            (sub_root / ".github" / "workflows").mkdir(parents=True)
+            os.symlink(outside_dir, sub_root / ".github" / "workflows" / "nested")
+            rep_sub = wl.compare_workflow_dirs(real_before, sub_root)
+            self.assertEqual(rep_sub["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+            self.assertEqual(rep_sub["exit_code"], 2)
+            self.assertIn(
+                "SYMLINK_UNSUPPORTED",
+                {lim["code"] for lim in rep_sub["facts"]["parse_limitations"]},
+            )
+
+            # 5. Unreadable subtree reported via os.walk(onerror=...).
+            def _fake_walk(top: Path, followlinks: bool = False, onerror=None):
+                if Path(top) == real_after / ".github" / "workflows" and onerror is not None:
+                    onerror(PermissionError(13, "Permission denied", str(Path(top) / "secret")))
+                return iter(())
+
+            with patch("mirror.guards.workflow_lattice.os.walk", side_effect=_fake_walk):
+                rep_err = wl.compare_workflow_dirs(real_before, real_after)
+            self.assertEqual(rep_err["verdict"], wl.VERDICT_PARSE_INCOMPLETE)
+            self.assertEqual(rep_err["exit_code"], 2)
+            self.assertIn(
+                "READ_ERROR",
+                {lim["code"] for lim in rep_err["facts"]["parse_limitations"]},
             )
 
 

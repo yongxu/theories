@@ -62,13 +62,34 @@ _V3_IMPORT_ONLY_REQUIRED_KEYS: tuple[str, ...] = (
 )
 
 
-def _v3_contains_float(val: Any) -> bool:
+_V3_MAX_JSON_DEPTH = 64
+
+
+def _v3_contains_float(
+    val: Any,
+    _active: set[int] | None = None,
+    _depth: int = 0,
+) -> bool:
     if isinstance(val, float):
         return True
-    if isinstance(val, Mapping):
-        return any(_v3_contains_float(k) or _v3_contains_float(v) for k, v in val.items())
-    if isinstance(val, (list, tuple)):
-        return any(_v3_contains_float(item) for item in val)
+    if isinstance(val, (Mapping, list, tuple)):
+        if _depth > _V3_MAX_JSON_DEPTH:
+            raise ValueError("MAX_DEPTH_EXCEEDED")
+        active = set() if _active is None else _active
+        obj_id = id(val)
+        if obj_id in active:
+            raise ValueError("CYCLIC_CONTAINER")
+        active.add(obj_id)
+        try:
+            if isinstance(val, Mapping):
+                return any(
+                    _v3_contains_float(k, active, _depth + 1)
+                    or _v3_contains_float(v, active, _depth + 1)
+                    for k, v in val.items()
+                )
+            return any(_v3_contains_float(item, active, _depth + 1) for item in val)
+        finally:
+            active.discard(obj_id)
     return False
 
 
@@ -93,27 +114,47 @@ def _v3_module_to_rel_path(module_name: str) -> str | None:
     return "formal/" + "/".join(parts) + ".lean"
 
 
-def _v3_normalize_json_value(val: Any) -> Any:
+def _v3_normalize_json_value(
+    val: Any,
+    _active: set[int] | None = None,
+    _depth: int = 0,
+) -> Any:
     """Recursively normalize `Mapping` / sequence values to plain JSON containers.
 
-    Raises `ValueError("FLOAT_REJECTED")` on floats and `ValueError("UNSUPPORTED_CONTAINER")`
+    Raises `ValueError("FLOAT_REJECTED")` on floats, `ValueError("CYCLIC_CONTAINER")` on
+    reference cycles, `ValueError("MAX_DEPTH_EXCEEDED")` beyond `_V3_MAX_JSON_DEPTH`,
+    `UnicodeEncodeError` on unpaired surrogates, and `ValueError("UNSUPPORTED_CONTAINER")`
     on non-JSON types or non-string mapping keys.
     """
     if isinstance(val, float):
         raise ValueError("FLOAT_REJECTED")
-    if val is None or isinstance(val, (bool, int, str)):
+    if isinstance(val, str):
+        val.encode("utf-8", errors="strict")
         return val
-    if isinstance(val, Mapping):
-        out: dict[str, Any] = {}
-        for k, v in val.items():
-            if not isinstance(k, str):
-                if isinstance(k, float):
-                    raise ValueError("FLOAT_REJECTED")
-                raise ValueError("UNSUPPORTED_CONTAINER")
-            out[k] = _v3_normalize_json_value(v)
-        return out
-    if isinstance(val, (list, tuple)):
-        return [_v3_normalize_json_value(item) for item in val]
+    if val is None or isinstance(val, (bool, int)):
+        return val
+    if isinstance(val, (Mapping, list, tuple)):
+        if _depth > _V3_MAX_JSON_DEPTH:
+            raise ValueError("MAX_DEPTH_EXCEEDED")
+        active = set() if _active is None else _active
+        obj_id = id(val)
+        if obj_id in active:
+            raise ValueError("CYCLIC_CONTAINER")
+        active.add(obj_id)
+        try:
+            if isinstance(val, Mapping):
+                out: dict[str, Any] = {}
+                for k, v in val.items():
+                    if not isinstance(k, str):
+                        if isinstance(k, float):
+                            raise ValueError("FLOAT_REJECTED")
+                        raise ValueError("UNSUPPORTED_CONTAINER")
+                    k.encode("utf-8", errors="strict")
+                    out[k] = _v3_normalize_json_value(v, active, _depth + 1)
+                return out
+            return [_v3_normalize_json_value(item, active, _depth + 1) for item in val]
+        finally:
+            active.discard(obj_id)
     raise ValueError("UNSUPPORTED_CONTAINER")
 
 
@@ -391,7 +432,15 @@ def _validate_single_nanoda_v3_entry(
         base["reasons"] = ["INVALID_RECEIPT_SCHEMA"]
         return base
 
-    if _v3_contains_float(dict(entry)):
+    try:
+        has_float = _v3_contains_float(dict(entry))
+    except (UnicodeEncodeError, RecursionError, ValueError, TypeError) as exc:
+        return _v3_not_clean(
+            base,
+            "INVALID_RECEIPT_SCHEMA",
+            f"Receipt entry is malformed or exceeds nesting limits ({type(exc).__name__}).",
+        )
+    if has_float:
         return _v3_not_clean(
             base, "FLOAT_REJECTED", "Receipt contains disallowed floating-point values."
         )
@@ -712,21 +761,29 @@ def validate_nanoda_v3_receipt(
         base["detail"] = "Receipt must be a JSON object."
         return base
 
-    if _v3_contains_float(dict(receipt)):
+    try:
+        has_float = _v3_contains_float(dict(receipt))
+    except (UnicodeEncodeError, RecursionError, ValueError, TypeError) as exc:
+        return _v3_not_clean(
+            base,
+            "INVALID_RECEIPT_SCHEMA",
+            f"Receipt is malformed or exceeds nesting limits ({type(exc).__name__}).",
+        )
+    if has_float:
         return _v3_not_clean(
             base, "FLOAT_REJECTED", "Receipt contains disallowed floating-point values."
         )
     try:
         receipt = _v3_normalize_json_value(receipt)
-    except ValueError as exc:
-        if str(exc) == "FLOAT_REJECTED":
+    except (UnicodeEncodeError, RecursionError, ValueError, TypeError) as exc:
+        if isinstance(exc, ValueError) and str(exc) == "FLOAT_REJECTED":
             return _v3_not_clean(
                 base, "FLOAT_REJECTED", "Receipt contains disallowed floating-point values."
             )
         return _v3_not_clean(
             base,
             "INVALID_RECEIPT_SCHEMA",
-            "Receipt contains unsupported non-JSON container or non-string mapping key.",
+            f"Receipt contains malformed, cyclic, non-UTF-8, or unsupported values ({type(exc).__name__}).",
         )
 
     if root_error is not None:
@@ -764,7 +821,14 @@ def validate_nanoda_v3_receipt(
                 "Plural v3 bundle requires a canonical 'digest_sha256' field.",
             )
         declared_digest = receipt.get("digest_sha256")
-        expected_digest = _v3_canonical_digest(receipt)
+        try:
+            expected_digest = _v3_canonical_digest(receipt)
+        except (UnicodeEncodeError, RecursionError, ValueError, TypeError) as exc:
+            return _v3_not_clean(
+                base,
+                "INVALID_RECEIPT_SCHEMA",
+                f"Cannot compute canonical bundle digest ({type(exc).__name__}).",
+            )
         if not _v3_is_sha256_hex(declared_digest) or declared_digest != expected_digest:
             return _v3_fail_closed(
                 base,

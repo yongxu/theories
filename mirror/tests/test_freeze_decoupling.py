@@ -782,6 +782,66 @@ class TestFreezeDecouplingAndUnifiedStack(unittest.TestCase):
         res_set = validate_nanoda_v3_receipt(bad_set, repo_root=REPO_ROOT)
         self.assertEqual(res_set["reason_code"], "INVALID_RECEIPT_SCHEMA")
 
+        # Cyclic dict fails closed cleanly on BOTH singular and bundle paths.
+        cyclic_child: dict = {}
+        cyclic_child["self"] = cyclic_child
+        sing_cyclic = {
+            "schema": NANODA_V3_MODULE_SCHEMA,
+            **open_rev,
+            "extra": cyclic_child,
+        }
+        res_sing_cyc = validate_nanoda_v3_receipt(sing_cyclic, repo_root=REPO_ROOT)
+        self.assertEqual(res_sing_cyc["reason_code"], "INVALID_RECEIPT_SCHEMA")
+        self.assertEqual(res_sing_cyc["verdict"], "WEI")
+
+        bundle_cyclic = {
+            "schema": NANODA_V3_BUNDLE_SCHEMA,
+            "modules": [dict(open_rev)],
+            "extra": cyclic_child,
+            "digest_sha256": "0" * 64,
+        }
+        res_bundle_cyc = validate_nanoda_v3_receipt(bundle_cyclic, repo_root=REPO_ROOT)
+        self.assertEqual(res_bundle_cyc["reason_code"], "INVALID_RECEIPT_SCHEMA")
+        self.assertEqual(res_bundle_cyc["verdict"], "WEI")
+
+        # Deeply nested container (> 64) fails closed cleanly instead of RecursionError.
+        deep_node: dict = {"leaf": "ok"}
+        for _ in range(70):
+            deep_node = {"next": deep_node}
+        sing_deep = {"schema": NANODA_V3_MODULE_SCHEMA, **open_rev, "extra": deep_node}
+        res_deep = validate_nanoda_v3_receipt(sing_deep, repo_root=REPO_ROOT)
+        self.assertEqual(res_deep["reason_code"], "INVALID_RECEIPT_SCHEMA")
+
+        # Unpaired Unicode surrogate ("\ud800") fails closed cleanly on BOTH singular and bundle paths.
+        surrogate = "\ud800"
+        sing_surr = {"schema": NANODA_V3_MODULE_SCHEMA, **open_rev, "extra": surrogate}
+        res_sing_surr = validate_nanoda_v3_receipt(sing_surr, repo_root=REPO_ROOT)
+        self.assertEqual(res_sing_surr["reason_code"], "INVALID_RECEIPT_SCHEMA")
+
+        sing_surr_key = {"schema": NANODA_V3_MODULE_SCHEMA, **open_rev, surrogate: "v"}
+        res_sing_surr_key = validate_nanoda_v3_receipt(sing_surr_key, repo_root=REPO_ROOT)
+        self.assertEqual(res_sing_surr_key["reason_code"], "INVALID_RECEIPT_SCHEMA")
+
+        bundle_surr = {
+            "schema": NANODA_V3_BUNDLE_SCHEMA,
+            "modules": [dict(open_rev)],
+            "extra": surrogate,
+            "digest_sha256": "0" * 64,
+        }
+        res_bundle_surr = validate_nanoda_v3_receipt(bundle_surr, repo_root=REPO_ROOT)
+        self.assertEqual(res_bundle_surr["reason_code"], "INVALID_RECEIPT_SCHEMA")
+
+        # Non-cyclic shared dict DAG remains valid on both singular and bundle paths.
+        shared_meta = {"tag": "ok"}
+        sing_dag = {
+            "schema": NANODA_V3_MODULE_SCHEMA,
+            **open_rev,
+            "meta_a": shared_meta,
+            "meta_b": shared_meta,
+        }
+        res_dag = validate_nanoda_v3_receipt(sing_dag, repo_root=REPO_ROOT)
+        self.assertEqual(res_dag["reason_code"], "CALLER_DECLARED_DIGEST_CONSISTENT")
+
     def test_v3_axiom_policy_rejects_nonstandard_axioms_even_when_not_strict(self) -> None:
         _bundle, open_rev, barrel = self._bound_entries()
         for entry in (open_rev, barrel):
