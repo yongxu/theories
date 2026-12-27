@@ -24527,7 +24527,7 @@
     "formal/Dao/Alignment/Theory/CompatBoundary/OnlineArrival.lean": "8a9ea20e14d9d618061fa67627d149212c040c8be20cc1dbca97fc54b2d05f3e",
     "formal/Dao/Alignment/Theory/CompatBoundary/OpenExpansionBudget.lean": "6df7117bc87b4b4c5d42a41a32400032991fdc95b517e0aa3053d5b2e6ab2612",
     "formal/Dao/Alignment/Theory/CompatCore.lean": "bbf14853d49ddd52e98de675ca0f65d50f3da5ebd02e401b728ba55bdd841ee4",
-    "formal/Dao/Alignment/Theory/CompoundingLockIn.lean": "be5945d50ee08592fcc98e87241a57ebd713a117d8b9e56e59aad996d888e75c",
+    "formal/Dao/Alignment/Theory/CompoundingLockIn.lean": "6bce6bf710806bc67a92d55f10449eff239c060d98728151180e2f2588e7c9a6",
     "formal/Dao/Alignment/Theory/CostlyGenerativity.lean": "db59dcc66103823ff977d602436283798d9c4fcfa04189e902e793d05047511a",
     "formal/Dao/Alignment/Theory/DecentralizedCellWitnesses.lean": "b456191140fb997d13a19b5112018cf0c61aef23b1025c69aca17d3e1ff8db84",
     "formal/Dao/Alignment/Theory/DecentralizedCompat.lean": "bb5dff43a85075e8ee7b4dc5a9901dc52ca155ee9b9618e736c0e6a55113ab25",
