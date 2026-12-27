@@ -90,8 +90,9 @@ impl<'v> Lowerer<'v> {
             GenTerm::Fix { ty, body, .. } => {
                 self.term_uses_bidir(sc, ty) || self.term_uses_bidir(sc, body)
             }
-            GenTerm::Match { scrutinee, motive, arms } => {
-                motive.is_omitted()
+            GenTerm::Match { scrutinee, convoy, motive, arms } => {
+                !convoy.is_empty()
+                    || motive.is_omitted()
                     || arms.iter().any(|a| !a.pats.is_empty())
                     || self.term_uses_bidir(sc, scrutinee)
                     || self.term_uses_bidir(sc, motive)
@@ -790,8 +791,8 @@ impl<'v> Lowerer<'v> {
                 .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
                 Ok(UTm::from_tm(&sol.proof_tm))
             }
-            GenTerm::Match { scrutinee, motive, arms } => {
-                self.lower_match_bidir(mctx, univs, self_ind, sc, scrutinee, motive, arms, expected, pos)
+            GenTerm::Match { scrutinee, convoy, motive, arms } => {
+                self.lower_match_bidir(mctx, univs, self_ind, sc, scrutinee, convoy, motive, arms, expected, pos)
             }
             GenTerm::Unpack { scrutinee, binders, body } => {
                 self.lower_unpack_bidir(mctx, univs, self_ind, sc, scrutinee, binders, body, expected, pos)

@@ -1303,3 +1303,348 @@ fn match_tier1_dogfood_shi_intervention_identical_face_id() {
         "shrunk Tier 1 pattern block must preserve exact FaceId"
     );
 }
+
+#[test]
+fn match_convoy_single_en_alias_and_omitted_motive() {
+    let base = r#"
+篇 CV-SINGLE 「携测试」 「ConvoySingle」。
+引 通用记法。
+
+定义 翻转|flip (b : 然否) : 然否 :=
+  析 b { | 真然 => 假然 | 假然 => 真然 }。
+
+律曰 显式动机携|convoy_explicit (b : 然否) :
+  ¬ (b = 假然) → 翻转 b = 假然
+  证 := λ (h : ¬ (b = 假然)) =>
+    析 b 携 h 归 (λ (x : 然否) => 翻转 x = 假然) {
+      | 真然 => 展
+      | 假然 => 空消命 (真然 = 假然) (h 展)
+    }。
+
+律曰 省略动机携|convoy_omitted (b : 然否) :
+  ¬ (b = 假然) → 翻转 b = 假然
+  证 := λ (h : ¬ (b = 假然)) =>
+    析 b 携 h {
+      | 真然 => 展
+      | 假然 => 空消命 (真然 = 假然) (h 展)
+    }。
+
+律曰 英文携|convoy_en (b : 然否) :
+  ¬ (b = 假然) → 翻转 b = 假然
+  证 := λ (h : ¬ (b = 假然)) =>
+    match b generalizing h : (fun (x : 然否) => 翻转 x = 假然) {
+      | 真然 => 展
+      | 假然 => 空消命 (真然 = 假然) (h 展)
+    }。
+
+律曰 英文省动机携|convoy_en_omitted (b : 然否) :
+  ¬ (b = 假然) → 翻转 b = 假然
+  证 := λ (h : ¬ (b = 假然)) =>
+    match b generalizing h {
+      | 真然 => 展
+      | 假然 => 空消命 (真然 = 假然) (h 展)
+    }。
+"#;
+    let b = compile_document(base).expect("single convoy (zh/en, explicit/omitted motive) must compile");
+    assert_eq!(b.chapters[0].wall_bits, 0);
+    assert!(b.chapters[0].dual_edition_verified);
+}
+
+#[test]
+fn match_convoy_dependent_reverse_order_and_inductive_ih() {
+    // 1. Two-variable dependent convoy written in REVERSE order `携 (h2, h1)` where `h2` mentions `h1` and `b`.
+    // 2. Inductive `数` convoy where the step MUST call `ih` at a *different* value of `acc` (`数继 acc`).
+    // 3. Contextual check: `generalizing` and `携` are NOT reserved outside `析`/`match`.
+    let src_clean = r#"
+篇 CV-DEP 「依赖携」 「ConvoyDep」。
+引 通用记法。
+
+定义 保持|keep (n : 数) (acc : 数) : 数 :=
+  析 n {
+    | 数零 => acc
+    | 数继 (_k, ih) => 数继 ih
+  }。
+
+律曰 逆序依赖携|convoy_dep_reverse (b : 然否) (h1 : b = 真然) (h2 : (b = 真然) → (真然 = 真然)) :
+  b = 真然
+  证 := 析 b 携 (h2, h1) 归 (λ (x : 然否) => x = 真然) {
+    | 真然 => h2 h1
+    | 假然 => 空消命 (假然 = 真然) (真异假 ((@ 同对 1) 然否 假然 真然 h1))
+  }。
+
+// `ih` is generalized over `acc`, so `ih` has type `∀ acc, 保持 k (数继 acc) = 数继 (保持 k acc)`.
+律曰 归纳携异值|convoy_ih_different_arg (n : 数) (acc : 数) :
+  保持 n (数继 acc) = 数继 (保持 n acc)
+  证 := 析 n 携 acc 归 (λ (k : 数) => 保持 k (数继 acc) = 数继 (保持 k acc)) {
+    | 数零 => 展
+    | 数继 (k, ih) => 同映 (λ (x : 数) => 数继 x) (ih acc)
+  }。
+
+定义 尾加|tail_add (n : 数) (acc : 数) : 数 :=
+  析 n 携 acc {
+    | 数零 => acc
+    | 数继 (_k, ih) => ih (数继 acc)
+  }。
+
+律曰 尾递归携|convoy_tail_rec_ih (n : 数) (acc : 数) :
+  尾加 n acc = 保持 n acc
+  证 := 析 n 携 acc 归 (λ (k : 数) => 尾加 k acc = 保持 k acc) {
+    | 数零 => 展
+    | 数继 (k, ih) =>
+      起 尾加 (数继 k) acc
+        = 尾加 k (数继 acc) 由 展
+        = 保持 k (数继 acc) 由 ih (数继 acc)
+        = 数继 (保持 k acc) 由 归纳携异值 k acc
+      止
+  }。
+
+定义 generalizing (x : 数) : 数 := x。
+定义 携 (x : 数) : 数 := generalizing x。
+"#;
+    let b = compile_document(src_clean)
+        .expect("dependent reverse-order convoy, inductive ih convoy, and contextual keywords must compile");
+    assert_eq!(b.chapters[0].wall_bits, 0);
+    assert!(b.chapters[0].dual_edition_verified);
+}
+
+#[test]
+fn match_convoy_rejects_invalid_and_preserves_prop_gate() {
+    // 1. Unknown convoy variable
+    let e_unknown = compile_document(
+        "篇 CV-N1。 定义 bad (b : 然否) : 然否 := 析 b 携 nope { | 真然 => 真然 | 假然 => 假然 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_unknown.code, "E-GEN-MATCH", "got {e_unknown}");
+
+    // 2. Duplicate convoy variable
+    let e_dup = compile_document(
+        "篇 CV-N2。 引 通用记法。 定义 bad (b : 然否) (h : b = b) : 然否 := 析 b 携 (h, h) { | 真然 => 真然 | 假然 => 假然 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_dup.code, "E-GEN-MATCH", "got {e_dup}");
+
+    // 3. Convoy variable equals scrutinee variable
+    let e_scrut = compile_document(
+        "篇 CV-N3。 定义 bad (b : 然否) : 然否 := 析 b 携 b { | 真然 => 真然 | 假然 => 假然 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_scrut.code, "E-GEN-MATCH", "got {e_scrut}");
+
+    // 4. Wildcard `_` in convoy
+    let e_wild = compile_document(
+        "篇 CV-N4。 定义 bad (b : 然否) : 然否 := 析 b 携 _ { | 真然 => 真然 | 假然 => 假然 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_wild.code, "E-GEN-MATCH", "got {e_wild}");
+
+    // 5. Empty parens `携 ()`
+    let e_empty = compile_document(
+        "篇 CV-N5。 定义 bad (b : 然否) : 然否 := 析 b 携 () { | 真然 => 真然 | 假然 => 假然 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_empty.code, "E-GEN-MATCH", "got {e_empty}");
+
+    // 6. Trailing comma `携 (h, )`
+    let e_trail = compile_document(
+        "篇 CV-N6。 引 通用记法。 定义 bad (b : 然否) (h : b = b) : 然否 := 析 b 携 (h, ) { | 真然 => 真然 | 假然 => 假然 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_trail.code, "E-GEN-MATCH", "got {e_trail}");
+
+    // 7. Prop large-elimination gate on `∃` (`有`) still enforced with convoy
+    let e_prop = compile_document(
+        "篇 CV-N7。 引 通用记法。 定义 bad (p : ∃ (x : 数), x = 0) (k : 数) : 数 := 析 p 携 k { | 有立 (x, _hx) => x }。",
+    )
+    .unwrap_err();
+    assert!(
+        matches!(e_prop.code, "E-GEN-KERNEL" | "E-GEN-MATCH"),
+        "Prop large elim via convoy must be refused, got {e_prop}"
+    );
+}
+
+#[test]
+fn match_convoy_dogfood_shi_intervention_identical_face_id() {
+    // Exact original convoy block from `wen/examples/general/shi_intervention.gwen`
+    // (lines 149–212, focusing on `景换外` L196–L210 manual convoy lambdas).
+    let orig = r#"
+篇 DOGFOOD-CONVOY 「公鸡携模型」 「DogfoodConvoy」。
+引 通用记法。
+
+立型 三处|ShiChan 归 三处归|ShiChan.rec : Type 0
+  | 构 晨|ShiChan.dawn : 三处
+  | 构 鸡|ShiChan.rooster : 三处
+  | 构 天|ShiChan.day : 三处。
+
+立型 晨景|ShiScene 归 晨景归|ShiScene.rec : Type 0
+  | 构 景立|ShiScene.mk (z : 然否) (x : 然否) (y : 然否) : 晨景。
+
+定义 景换|shi_scene_override (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  晨景 → 然否 :=
+  析 i 归 (λ (_ : 三处) => 晨景 → 然否) {
+    | 晨 () => 析 j 归 (λ (_ : 三处) => 晨景 → 然否) {
+        | 晨 () => m | 鸡 () => sys 鸡 | 天 () => sys 天
+      }
+    | 鸡 () => 析 j 归 (λ (_ : 三处) => 晨景 → 然否) {
+        | 晨 () => sys 晨 | 鸡 () => m | 天 () => sys 天
+      }
+    | 天 () => 析 j 归 (λ (_ : 三处) => 晨景 → 然否) {
+        | 晨 () => sys 晨 | 鸡 () => sys 鸡 | 天 () => m
+      }
+  }。
+
+律曰 景换外|shi_scene_override_ne (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  ¬ (j = i) → 景换 sys i m j = sys j
+  证 := 析 i 归 (λ (k : 三处) => ¬ (j = k) → 景换 sys k m j = sys j) {
+    | 晨 () => 析 j 归 (λ (l : 三处) => ¬ (l = 晨) → 景换 sys 晨 m l = sys l) {
+        | 晨 () => λ (h : ¬ (晨 = 晨)) => 空消命 (景换 sys 晨 m 晨 = sys 晨) (h 展)
+        | 鸡 () => λ (_ : ¬ (鸡 = 晨)) => 展
+        | 天 () => λ (_ : ¬ (天 = 晨)) => 展
+      }
+    | 鸡 () => 析 j 归 (λ (l : 三处) => ¬ (l = 鸡) → 景换 sys 鸡 m l = sys l) {
+        | 晨 () => λ (_ : ¬ (晨 = 鸡)) => 展
+        | 鸡 () => λ (h : ¬ (鸡 = 鸡)) => 空消命 (景换 sys 鸡 m 鸡 = sys 鸡) (h 展)
+        | 天 () => λ (_ : ¬ (天 = 鸡)) => 展
+      }
+    | 天 () => 析 j 归 (λ (l : 三处) => ¬ (l = 天) → 景换 sys 天 m l = sys l) {
+        | 晨 () => λ (_ : ¬ (晨 = 天)) => 展
+        | 鸡 () => λ (_ : ¬ (鸡 = 天)) => 展
+        | 天 () => λ (h : ¬ (天 = 天)) => 空消命 (景换 sys 天 m 天 = sys 天) (h 展)
+      }
+  }。
+"#;
+
+    // Convoy-shrunk version: explicit inner motive `归 m` with `携 h` (zero manual `λ h =>` in arms),
+    // PLUS a second theorem using multi-scrutinee `析 i, j 携 h` with omitted motive & `_ => 展`.
+    let shrunk_explicit = r#"
+篇 DOGFOOD-CONVOY 「公鸡携模型」 「DogfoodConvoy」。
+引 通用记法。
+
+立型 三处|ShiChan 归 三处归|ShiChan.rec : Type 0
+  | 构 晨|ShiChan.dawn : 三处
+  | 构 鸡|ShiChan.rooster : 三处
+  | 构 天|ShiChan.day : 三处。
+
+立型 晨景|ShiScene 归 晨景归|ShiScene.rec : Type 0
+  | 构 景立|ShiScene.mk (z : 然否) (x : 然否) (y : 然否) : 晨景。
+
+定义 景换|shi_scene_override (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  晨景 → 然否 :=
+  析 i, j {
+    | 晨, 晨 => m | 晨, 鸡 => sys 鸡 | 晨, 天 => sys 天
+    | 鸡, 晨 => sys 晨 | 鸡, 鸡 => m | 鸡, 天 => sys 天
+    | 天, 晨 => sys 晨 | 天, 鸡 => sys 鸡 | 天, 天 => m
+  }。
+
+律曰 景换外|shi_scene_override_ne (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  ¬ (j = i) → 景换 sys i m j = sys j
+  证 := λ h => 析 i 携 h 归 (λ (k : 三处) => 景换 sys k m j = sys j) {
+    | 晨 => 析 j 携 h 归 (λ (l : 三处) => 景换 sys 晨 m l = sys l) {
+        | 晨 => 空消命 (景换 sys 晨 m 晨 = sys 晨) (h 展)
+        | 鸡 => 展
+        | 天 => 展
+      }
+    | 鸡 => 析 j 携 h 归 (λ (l : 三处) => 景换 sys 鸡 m l = sys l) {
+        | 晨 => 展
+        | 鸡 => 空消命 (景换 sys 鸡 m 鸡 = sys 鸡) (h 展)
+        | 天 => 展
+      }
+    | 天 => 析 j 携 h 归 (λ (l : 三处) => 景换 sys 天 m l = sys l) {
+        | 晨 => 展
+        | 鸡 => 展
+        | 天 => 空消命 (景换 sys 天 m 天 = sys 天) (h 展)
+      }
+  }。
+"#;
+
+    let shrunk_multi = r#"
+篇 DOGFOOD-CONVOY 「公鸡携模型」 「DogfoodConvoy」。
+引 通用记法。
+
+立型 三处|ShiChan 归 三处归|ShiChan.rec : Type 0
+  | 构 晨|ShiChan.dawn : 三处
+  | 构 鸡|ShiChan.rooster : 三处
+  | 构 天|ShiChan.day : 三处。
+
+立型 晨景|ShiScene 归 晨景归|ShiScene.rec : Type 0
+  | 构 景立|ShiScene.mk (z : 然否) (x : 然否) (y : 然否) : 晨景。
+
+定义 景换|shi_scene_override (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  晨景 → 然否 :=
+  析 i, j {
+    | 晨, 晨 => m | 晨, 鸡 => sys 鸡 | 晨, 天 => sys 天
+    | 鸡, 晨 => sys 晨 | 鸡, 鸡 => m | 鸡, 天 => sys 天
+    | 天, 晨 => sys 晨 | 天, 鸡 => sys 鸡 | 天, 天 => m
+  }。
+
+律曰 景换外|shi_scene_override_ne (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  ¬ (j = i) → 景换 sys i m j = sys j
+  证 := λ h => 析 i, j 携 h {
+    | 晨, 晨 => 空消命 (景换 sys 晨 m 晨 = sys 晨) (h 展)
+    | 鸡, 鸡 => 空消命 (景换 sys 鸡 m 鸡 = sys 鸡) (h 展)
+    | 天, 天 => 空消命 (景换 sys 天 m 天 = sys 天) (h 展)
+    | _ => 展
+  }。
+"#;
+
+    let b_orig = compile_document(orig).expect("original shi_intervention block must compile");
+    let b_exp = compile_document(shrunk_explicit).expect("explicit-motive convoy block must compile");
+    let b_multi = compile_document(shrunk_multi).expect("multi-scrutinee convoy block must compile");
+    for (label, b) in [("orig", &b_orig), ("explicit", &b_exp), ("multi", &b_multi)] {
+        assert_eq!(b.chapters[0].wall_bits, 0, "{label} wall_bits");
+        assert!(b.chapters[0].dual_edition_verified, "{label} dual_edition_verified");
+    }
+    assert_eq!(
+        b_orig.chapters[0].face, b_exp.chapters[0].face,
+        "explicit-motive convoy block must preserve exact FaceId"
+    );
+    assert_eq!(
+        b_orig.chapters[0].face, b_multi.chapters[0].face,
+        "multi-scrutinee convoy block must preserve exact FaceId"
+    );
+}
+
+#[test]
+fn match_convoy_nested_pattern_and_omitted_expected() {
+    let src = r#"
+篇 CV-NEST 「嵌套携」 「ConvoyNest」。
+引 通用记法。
+
+立型 匣|BoxB 归 匣归|BoxB.rec : Type 0
+  | 构 装|BoxB.mk (v : 然否) : 匣。
+
+律曰 嵌套携|convoy_nested (w : 匣) :
+  ¬ (w = 装 假然) → w = 装 真然
+  证 := λ h => 析 w 携 h {
+    | 装 (真然 ()) => 展
+    | 装 (假然 ()) => 空消命 (装 假然 = 装 真然) (h 展)
+  }。
+
+// Omitted motive with NO expected type (`: _`) on a single-scrutinee convoy match.
+定义 携无期|convoy_inferred (b : 然否) (acc : 数) : _ :=
+  析 b 携 acc {
+    | 真然 => acc
+    | 假然 => 数继 acc
+  }。
+
+// Nested convoy where inner `析` shadows outer `h` and carries the specialized type.
+立型 双态|Two 归 双态归|Two.rec : Type 0
+  | 构 甲|Two.a : 双态
+  | 构 乙|Two.b : 双态。
+
+律曰 双层嵌套携|convoy_inner_nested (x : 双态) (y : 双态) :
+  ¬ (x = y) → (析 x { | 甲 => 析 y { | 甲 => 假然 | 乙 => 真然 } | 乙 => 析 y { | 甲 => 真然 | 乙 => 假然 } }) = 真然
+  证 := λ h => 析 x 携 h {
+    | 甲 => 析 y 携 h {
+        | 甲 => 空消命 (假然 = 真然) (h 展)
+        | 乙 => 展
+      }
+    | 乙 => 析 y 携 h {
+        | 甲 => 展
+        | 乙 => 空消命 (假然 = 真然) (h 展)
+      }
+  }。
+"#;
+    let b = compile_document(src).expect("nested pattern, inferred motive, and shadowed nested convoy must compile");
+    assert_eq!(b.chapters[0].wall_bits, 0);
+    assert!(b.chapters[0].dual_edition_verified);
+}

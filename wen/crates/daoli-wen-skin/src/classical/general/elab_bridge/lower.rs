@@ -638,10 +638,10 @@ impl<'v> Lowerer<'v> {
                     mk(Tm::Fix(tt, bt)),
                 ))
             }
-            GenTerm::Match { scrutinee, motive, arms } => {
+            GenTerm::Match { scrutinee, convoy, motive, arms } => {
                 let (sa, s_tm) = self.lower_term(univs, self_ind, sc, scrutinee, pos)?;
                 let (ma, m_tm) = self.lower_term(univs, self_ind, sc, motive, pos)?;
-                self.lower_match_gen(univs, self_ind, sc, sa, ma, &s_tm, &m_tm, arms, pos)
+                self.lower_match_gen(univs, self_ind, sc, sa, ma, &s_tm, &m_tm, convoy, arms, pos)
             }
             GenTerm::InferType(e) => {
                 let (_, tm) = self.lower_term(univs, self_ind, sc, e, pos)?;

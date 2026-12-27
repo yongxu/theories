@@ -395,7 +395,7 @@ fn takes(opener: &GenTok, stop: &GenTok) -> bool {
         "拆" | "unpack" => {
             matches!(stop, GenTok::Semi | GenTok::Comma | GenTok::FatArrow | GenTok::MapsTo) || is(&["得", "as"])
         }
-        "析" | "match" => matches!(stop, GenTok::Colon | GenTok::LBrace) || is(&["归"]),
+        "析" | "match" => matches!(stop, GenTok::Colon | GenTok::LBrace) || is(&["归", "携", "generalizing"]),
         "步证" | "起" => is(&["=", "由", "by", "于", "止"]),
         _ => false,
     }

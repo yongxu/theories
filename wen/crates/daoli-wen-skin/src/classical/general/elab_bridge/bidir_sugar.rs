@@ -421,6 +421,7 @@ impl<'v> Lowerer<'v> {
         self_ind: Option<&DualName>,
         sc: &mut LowerScope,
         scrutinee: &GenTerm,
+        convoy: &[String],
         motive: &GenTerm,
         arms: &[super::notation::GenArm],
         expected: Option<&UTm>,
@@ -464,6 +465,7 @@ impl<'v> Lowerer<'v> {
                 self_ind,
                 sc,
                 &s_tms,
+                convoy,
                 arms,
                 explicit_motive,
                 expected,
@@ -476,6 +478,7 @@ impl<'v> Lowerer<'v> {
         let s_tm = mctx
             .zonk_tm_at(&s_u, sc.ctx.len())
             .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        let convoy_pairs = validate_convoy(sc, convoy, core::slice::from_ref(&s_tm), pos)?;
 
         let concrete_exp = expected.and_then(|eu| {
             let z = mctx.zonk_utm_at(eu, sc.ctx.len()).ok()?;
@@ -483,7 +486,7 @@ impl<'v> Lowerer<'v> {
         });
         let mut inferred_seeds: Vec<(usize, usize, T)> = Vec::new();
 
-        let m_tm = if motive.is_omitted() {
+        let m_inner = if motive.is_omitted() {
             let mut zctx = zonked_ctx(mctx, sc);
             let sty = self
                 .sem
@@ -549,15 +552,35 @@ impl<'v> Lowerer<'v> {
                 let cs = &sinfo.ctors[ci as usize];
                 let vars = sc.vars(&seed_arm.binders);
                 let dummy_m = mk(Tm::Lam(sty.clone(), mk(Tm::Sort(Level::Zero))));
+                let dummy_lifted_m = if convoy_pairs.is_empty() {
+                    dummy_m
+                } else {
+                    self.lift_convoy_into_motive(&mut zctx, &dummy_m, &s_tm, &[], &convoy_pairs, pos)?
+                };
                 let doms = self.push_match_arm_binders(
-                    sc, *sg, ci, &ls, &params_tm, &dummy_m, cs, sinfo.params, &vars, pos,
+                    sc, *sg, ci, &ls, &params_tm, &dummy_lifted_m, cs, sinfo.params, &vars, pos,
                 )?;
                 let outer_ctx_len = sc.ctx.len() - doms.len();
+                let convoy_doms = if convoy_pairs.is_empty() {
+                    Vec::new()
+                } else {
+                    let Some(bexp) = self.compute_branch_exp(
+                        &dummy_lifted_m, *sg, ci, &ls, &params_tm, cs, doms.len(), sc,
+                    ) else {
+                        sc.pop(doms.len());
+                        return Err(GeneralError::new("E-GEN-MATCH", pos, "「携」动机展开失败"));
+                    };
+                    match self.peel_convoy_pis(sc, mctx, &bexp, &convoy_pairs, pos) {
+                        Ok((cd, _)) => cd,
+                        Err(e) => { sc.pop(doms.len()); return Err(e); }
+                    }
+                };
+                let total_len = doms.len() + convoy_doms.len();
                 let res_sort = mctx.fresh_level_meta();
                 let res_meta = mctx.fresh_term_meta(outer_ctx_len, UTm::Sort(ULevel::Meta(res_sort)));
                 let res_u = UTm::Meta(res_meta, Vec::new());
                 let res_shifted = res_u
-                    .shift(doms.len() as u32, 0, 0)
+                    .shift(total_len as u32, 0, 0)
                     .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e.msg))?;
                 let seed_res = self.lower_term_bidir(
                     mctx, univs, self_ind, sc, &seed_arm.body, Some(&res_shifted), pos,
@@ -566,26 +589,26 @@ impl<'v> Lowerer<'v> {
                     Ok(u) => {
                         let inf_u = match self.infer_utm(mctx, sc, &u, pos) {
                             Ok(t) => t,
-                            Err(e) => { sc.pop(doms.len()); return Err(e); }
+                            Err(e) => { sc.pop(total_len); return Err(e); }
                         };
                         let inner_zctx = zonked_ctx(mctx, sc);
                         if let Err(e) = mctx.unify_tm(&mut self.sem, &inner_zctx, &inf_u, &res_shifted) {
-                            sc.pop(doms.len());
+                            sc.pop(total_len);
                             return Err(GeneralError::new("E-GEN-MATCH", pos, format!("省略「归 motive」时分支类型推断失败: {}", e.msg)));
                         }
                         u
                     }
                     Err(e) => {
-                        sc.pop(doms.len());
+                        sc.pop(total_len);
                         return Err(e);
                     }
                 };
-                sc.pop(doms.len());
+                sc.pop(total_len);
                 // If `res_u` still contains unsolved metavariables (e.g. arm 0 is `无箱 _`),
                 // check remaining non-recursive arms sharing `res_u` so they can solve them.
-                let mut pre_checked: Vec<(usize, usize, Vec<T>, UTm)> = Vec::new();
+                let mut pre_checked: Vec<(usize, usize, Vec<T>, Vec<T>, UTm)> = Vec::new();
                 if cs.rec.is_empty() {
-                    pre_checked.push((ci as usize, seed_pos, doms, seed_u));
+                    pre_checked.push((ci as usize, seed_pos, doms, convoy_doms, seed_u));
                 }
                 if mctx.zonk_tm_at(&res_u, outer_ctx_len).is_err() {
                     for (oidx, arm) in arms.iter().enumerate() {
@@ -596,10 +619,25 @@ impl<'v> Lowerer<'v> {
                         if !acs.rec.is_empty() { continue; }
                         let avars = sc.vars(&arm.binders);
                         let adoms = self.push_match_arm_binders(
-                            sc, *sg, aci, &ls, &params_tm, &dummy_m, acs, sinfo.params, &avars, pos,
+                            sc, *sg, aci, &ls, &params_tm, &dummy_lifted_m, acs, sinfo.params, &avars, pos,
                         )?;
+                        let aconvoy_doms = if convoy_pairs.is_empty() {
+                            Vec::new()
+                        } else {
+                            let Some(bexp) = self.compute_branch_exp(
+                                &dummy_lifted_m, *sg, aci, &ls, &params_tm, acs, adoms.len(), sc,
+                            ) else {
+                                sc.pop(adoms.len());
+                                return Err(GeneralError::new("E-GEN-MATCH", pos, "「携」动机展开失败"));
+                            };
+                            match self.peel_convoy_pis(sc, mctx, &bexp, &convoy_pairs, pos) {
+                                Ok((cd, _)) => cd,
+                                Err(e) => { sc.pop(adoms.len()); return Err(e); }
+                            }
+                        };
+                        let atotal = adoms.len() + aconvoy_doms.len();
                         let a_res_shifted = res_u
-                            .shift(adoms.len() as u32, 0, 0)
+                            .shift(atotal as u32, 0, 0)
                             .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e.msg))?;
                         let a_res = self.lower_term_bidir(
                             mctx, univs, self_ind, sc, &arm.body, Some(&a_res_shifted), pos,
@@ -608,30 +646,30 @@ impl<'v> Lowerer<'v> {
                             Ok(u) => {
                                 let inf_u = match self.infer_utm(mctx, sc, &u, pos) {
                                     Ok(t) => t,
-                                    Err(e) => { sc.pop(adoms.len()); return Err(e); }
+                                    Err(e) => { sc.pop(atotal); return Err(e); }
                                 };
                                 let inner_zctx = zonked_ctx(mctx, sc);
                                 if let Err(e) = mctx.unify_tm(&mut self.sem, &inner_zctx, &inf_u, &a_res_shifted) {
-                                    sc.pop(adoms.len());
+                                    sc.pop(atotal);
                                     return Err(GeneralError::new("E-GEN-MATCH", pos, format!("省略「归 motive」时分支类型不一致: {}", e.msg)));
                                 }
                                 u
                             }
                             Err(e) => {
-                                sc.pop(adoms.len());
+                                sc.pop(atotal);
                                 return Err(e);
                             }
                         };
-                        sc.pop(adoms.len());
-                        pre_checked.push((aci as usize, oidx, adoms, au));
+                        sc.pop(atotal);
+                        pre_checked.push((aci as usize, oidx, adoms, aconvoy_doms, au));
                     }
                 }
                 let res_ty = mctx
                     .zonk_tm_at(&res_u, outer_ctx_len)
                     .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-                for (pci, poidx, pdoms, pu) in pre_checked {
-                    if let Ok(bt) = mctx.zonk_tm_at(&pu, outer_ctx_len + pdoms.len()) {
-                        inferred_seeds.push((pci, poidx, wrap_lam(&pdoms, bt)));
+                for (pci, poidx, pdoms, pcdoms, pu) in pre_checked {
+                    if let Ok(bt) = mctx.zonk_tm_at(&pu, outer_ctx_len + pdoms.len() + pcdoms.len()) {
+                        inferred_seeds.push((pci, poidx, wrap_lam(&pdoms, wrap_lam(&pcdoms, bt))));
                     }
                 }
                 if let Some(eu) = expected {
@@ -648,6 +686,40 @@ impl<'v> Lowerer<'v> {
             let mu = self.lower_term_bidir(mctx, univs, self_ind, sc, motive, None, pos)?;
             mctx.zonk_tm_at(&mu, sc.ctx.len())
                 .map_err(|e| GeneralError::new(e.code, pos, e.msg))?
+        };
+
+        // Lift convoy variables into the motive before preparing the recursor.
+        let m_tm = if convoy_pairs.is_empty() {
+            m_inner
+        } else {
+            let mut zctx = zonked_ctx(mctx, sc);
+            let sty = self
+                .sem
+                .infer(&mut zctx, &s_tm, 0)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let sw = self
+                .sem
+                .whnf(&zctx, &sty)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let (sh, sargs) = spine(&sw);
+            let Tm::Const(sg, _) = &*sh else {
+                return Err(GeneralError::new("E-GEN-MATCH", pos, "析之对象非归纳类型"));
+            };
+            let sinfo = self
+                .sem
+                .ind(*sg)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            if sargs.len() != sinfo.params + sinfo.indices {
+                return Err(GeneralError::new("E-GEN-MATCH", pos, "析之对象类型未完全应用"));
+            }
+            self.lift_convoy_into_motive(
+                &mut zctx,
+                &m_inner,
+                &s_tm,
+                &sargs[sinfo.params..],
+                &convoy_pairs,
+                pos,
+            )?
         };
 
         // The variables whose types were left out have them by now.
@@ -687,7 +759,24 @@ impl<'v> Lowerer<'v> {
             let doms = self.push_match_arm_binders(
                 sc, g, ci as u16, &ls, &params_tm, &m_tm, cs, p, &vars, pos,
             )?;
-            let arm_exp = self.compute_arm_expected(&m_tm, g, ci as u16, &ls, &params_tm, cs, doms.len(), sc, pos);
+            let (convoy_doms, arm_exp) = if convoy_pairs.is_empty() {
+                (
+                    Vec::new(),
+                    self.compute_arm_expected(&m_tm, g, ci as u16, &ls, &params_tm, cs, doms.len(), sc, pos),
+                )
+            } else {
+                let Some(bexp) = self.compute_branch_exp(
+                    &m_tm, g, ci as u16, &ls, &params_tm, cs, doms.len(), sc,
+                ) else {
+                    sc.pop(doms.len());
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, "「携」动机展开失败"));
+                };
+                match self.peel_convoy_pis(sc, mctx, &bexp, &convoy_pairs, pos) {
+                    Ok((cd, inner)) => (cd, Some(UTm::from_tm(&inner))),
+                    Err(e) => { sc.pop(doms.len()); return Err(e); }
+                }
+            };
+            let total_len = doms.len() + convoy_doms.len();
             let res = self.lower_term_bidir(mctx, univs, self_ind, sc, &arm.body, arm_exp.as_ref(), pos);
             let arm_bt = res.and_then(|u| {
                 if motive.is_omitted() {
@@ -706,8 +795,8 @@ impl<'v> Lowerer<'v> {
                 mctx.zonk_tm_at(&u, sc.ctx.len())
                     .map_err(|e| GeneralError::new(e.code, pos, e.msg))
             });
-            sc.pop(doms.len());
-            minors[ci] = Some(wrap_lam(&doms, arm_bt?));
+            sc.pop(total_len);
+            minors[ci] = Some(wrap_lam(&doms, wrap_lam(&convoy_doms, arm_bt?)));
         }
         let mut all = params_tm;
         all.push(m_tm);
@@ -716,7 +805,12 @@ impl<'v> Lowerer<'v> {
         }
         all.extend(idx_tm);
         all.push(s_tm);
-        Ok(UTm::from_tm(&apps(mk(Tm::Rec(g, rec_ls)), &all)))
+        let mut out_tm = apps(mk(Tm::Rec(g, rec_ls)), &all);
+        if !convoy_pairs.is_empty() {
+            let convoy_args: Vec<T> = convoy_pairs.iter().map(|(_, idx)| mk(Tm::Var(*idx))).collect();
+            out_tm = apps(out_tm, &convoy_args);
+        }
+        Ok(UTm::from_tm(&out_tm))
     }
 
     // ------------------------------------------------------------ Pattern-matrix compiler (`析` Tier 1)
@@ -729,11 +823,13 @@ impl<'v> Lowerer<'v> {
         self_ind: Option<&DualName>,
         sc: &mut LowerScope,
         s_tms: &[T],
+        convoy: &[String],
         arms: &[super::notation::GenArm],
         explicit_motive: Option<T>,
         expected: Option<&UTm>,
         pos: usize,
     ) -> R<T> {
+        let convoy_pairs = validate_convoy(sc, convoy, s_tms, pos)?;
         if arms.is_empty() {
             return Err(GeneralError::new("E-GEN-MATCH", pos, "「析」至少需要一个分支"));
         }
@@ -876,6 +972,7 @@ impl<'v> Lowerer<'v> {
             sc,
             &cols,
             &rows,
+            &convoy_pairs,
             arms,
             cur_exp.as_ref(),
             explicit_motive.as_ref(),
@@ -1082,6 +1179,7 @@ impl<'v> Lowerer<'v> {
         sc: &mut LowerScope,
         cols: &[PatCol],
         rows: &[PatRow],
+        convoy: &[(String, u32)],
         arms: &[super::notation::GenArm],
         cur_exp: Option<&T>,
         explicit_motive: Option<&T>,
@@ -1216,13 +1314,18 @@ impl<'v> Lowerer<'v> {
 
         // Build motive and compile constructor minors.
         let (m_tm, minors) = if let Some(em) = explicit_motive {
+            let m = if convoy.is_empty() {
+                em.clone()
+            } else {
+                self.lift_convoy_into_motive(&mut zctx, em, &col.tm, &idx_tm, convoy, pos)?
+            };
             let minors = self.compile_all_buckets(
                 mctx, univs, self_ind, sc, g, &ls, &info, &params_tm, cols, col_idx,
-                rows, &spec_rows, arms, em, true, None, used_rows, pos,
+                rows, convoy, &spec_rows, arms, &m, true, None, used_rows, pos,
             )?;
-            (em.clone(), minors)
+            (m, minors)
         } else if let Some(exp_tm) = cur_exp {
-            let m = if info.indices == 0 {
+            let m_inner = if info.indices == 0 {
                 let (mbody, _) = abstract_all_tm(exp_tm, &col.tm, 0, 0, self.sem.steps())
                     .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
                 mk(Tm::Lam(col.ty.clone(), mbody))
@@ -1239,9 +1342,14 @@ impl<'v> Lowerer<'v> {
                 }
                 mbody
             };
+            let m = if convoy.is_empty() {
+                m_inner
+            } else {
+                self.lift_convoy_into_motive(&mut zctx, &m_inner, &col.tm, &idx_tm, convoy, pos)?
+            };
             let minors = self.compile_all_buckets(
                 mctx, univs, self_ind, sc, g, &ls, &info, &params_tm, cols, col_idx,
-                rows, &spec_rows, arms, &m, true, None, used_rows, pos,
+                rows, convoy, &spec_rows, arms, &m, true, None, used_rows, pos,
             )?;
             (m, minors)
         } else {
@@ -1259,6 +1367,11 @@ impl<'v> Lowerer<'v> {
             let mut slots: Vec<Option<T>> = vec![None; nc];
             let mut solved_m: Option<T> = None;
             let dummy_m = mk(Tm::Lam(col.ty.clone(), mk(Tm::Sort(Level::Zero))));
+            let dummy_lifted = if convoy.is_empty() {
+                dummy_m
+            } else {
+                self.lift_convoy_into_motive(&mut zctx, &dummy_m, &col.tm, &idx_tm, convoy, pos)?
+            };
             for ci in order {
                 let cs = &info.ctors[ci];
                 if !cs.rec.is_empty() && solved_m.is_none() {
@@ -1266,16 +1379,22 @@ impl<'v> Lowerer<'v> {
                         if let Ok(rt) = mctx.zonk_tm_at(rm, sc.ctx.len()) {
                             let mbody = shift(&rt, 1, 0, 0, self.sem.steps())
                                 .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                            solved_m = Some(mk(Tm::Lam(col.ty.clone(), mbody)));
+                            let m_in = mk(Tm::Lam(col.ty.clone(), mbody));
+                            let m_lifted = if convoy.is_empty() {
+                                m_in
+                            } else {
+                                self.lift_convoy_into_motive(&mut zctx, &m_in, &col.tm, &idx_tm, convoy, pos)?
+                            };
+                            solved_m = Some(m_lifted);
                         }
                     }
                 }
                 let use_exp = solved_m.is_some();
-                let m_cur = solved_m.as_ref().unwrap_or(&dummy_m);
+                let m_cur = solved_m.as_ref().unwrap_or(&dummy_lifted);
                 let rm_opt = if use_exp { None } else { res_meta };
                 let minor = self.compile_one_bucket(
                     mctx, univs, self_ind, sc, g, &ls, &info, &params_tm, cols, col_idx,
-                    rows, ci, &spec_rows[ci], arms, m_cur, use_exp, rm_opt, used_rows, pos,
+                    rows, convoy, ci, &spec_rows[ci], arms, m_cur, use_exp, rm_opt, used_rows, pos,
                 )?;
                 slots[ci] = Some(minor);
             }
@@ -1290,7 +1409,12 @@ impl<'v> Lowerer<'v> {
                 };
                 let mbody = shift(&res_ty, 1, 0, 0, self.sem.steps())
                     .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                mk(Tm::Lam(col.ty.clone(), mbody))
+                let m_in = mk(Tm::Lam(col.ty.clone(), mbody));
+                if convoy.is_empty() {
+                    m_in
+                } else {
+                    self.lift_convoy_into_motive(&mut zctx, &m_in, &col.tm, &idx_tm, convoy, pos)?
+                }
             };
             (m, slots.into_iter().map(Option::unwrap).collect())
         };
@@ -1307,7 +1431,12 @@ impl<'v> Lowerer<'v> {
         all.extend(minors);
         all.extend(idx_tm);
         all.push(col.tm.clone());
-        Ok(apps(mk(Tm::Rec(g, rec_ls)), &all))
+        let mut out_tm = apps(mk(Tm::Rec(g, rec_ls)), &all);
+        if !convoy.is_empty() {
+            let convoy_args: Vec<T> = convoy.iter().map(|(_, idx)| mk(Tm::Var(*idx))).collect();
+            out_tm = apps(out_tm, &convoy_args);
+        }
+        Ok(out_tm)
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -1324,6 +1453,7 @@ impl<'v> Lowerer<'v> {
         cols: &[PatCol],
         col_idx: usize,
         rows: &[PatRow],
+        convoy: &[(String, u32)],
         spec_rows: &[SpecBucket],
         arms: &[super::notation::GenArm],
         m_tm: &T,
@@ -1336,7 +1466,7 @@ impl<'v> Lowerer<'v> {
         for (ci, bucket) in spec_rows.iter().enumerate() {
             minors.push(self.compile_one_bucket(
                 mctx, univs, self_ind, sc, g, ls, info, params_tm, cols, col_idx,
-                rows, ci, bucket, arms, m_tm, use_branch_exp, res_meta, used_rows, pos,
+                rows, convoy, ci, bucket, arms, m_tm, use_branch_exp, res_meta, used_rows, pos,
             )?);
         }
         Ok(minors)
@@ -1356,6 +1486,7 @@ impl<'v> Lowerer<'v> {
         cols: &[PatCol],
         col_idx: usize,
         rows: &[PatRow],
+        convoy: &[(String, u32)],
         ci: usize,
         bucket: &SpecBucket,
         arms: &[super::notation::GenArm],
@@ -1379,21 +1510,40 @@ impl<'v> Lowerer<'v> {
         let doms = self.push_match_arm_binders(
             sc, g, ci as u16, ls, params_tm, m_tm, cs, p, &binder_names, pos,
         )?;
+        let (convoy_doms, branch_exp) = if convoy.is_empty() {
+            let be = if use_branch_exp {
+                self.compute_branch_exp(m_tm, g, ci as u16, ls, params_tm, cs, arm_len, sc)
+            } else {
+                None
+            };
+            (Vec::new(), be)
+        } else {
+            let Some(bexp) = self.compute_branch_exp(m_tm, g, ci as u16, ls, params_tm, cs, arm_len, sc) else {
+                sc.pop(arm_len);
+                return Err(GeneralError::new("E-GEN-MATCH", pos, "「携」动机展开失败"));
+            };
+            match self.peel_convoy_pis(sc, mctx, &bexp, convoy, pos) {
+                Ok((cd, inner)) => (cd, if use_branch_exp { Some(inner) } else { None }),
+                Err(e) => { sc.pop(arm_len); return Err(e); }
+            }
+        };
+        let n_convoy = convoy_doms.len();
+        let total_len = arm_len + n_convoy;
         let mut child_cols = Vec::with_capacity(cols.len() - 1 + nf);
         for (oi, c) in cols.iter().enumerate() {
             if oi == col_idx {
                 for f in 0..nf {
-                    let fty = shift(&doms[f], (arm_len - f) as u32, 0, 0, self.sem.steps())
+                    let fty = shift(&doms[f], (total_len - f) as u32, 0, 0, self.sem.steps())
                         .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
                     child_cols.push(PatCol {
-                        tm: mk(Tm::Var((arm_len - 1 - f) as u32)),
+                        tm: mk(Tm::Var((total_len - 1 - f) as u32)),
                         ty: fty,
                     });
                 }
             } else {
-                let ctm = shift(&c.tm, arm_len as u32, 0, 0, self.sem.steps())
+                let ctm = shift(&c.tm, total_len as u32, 0, 0, self.sem.steps())
                     .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                let cty = shift(&c.ty, arm_len as u32, 0, 0, self.sem.steps())
+                let cty = shift(&c.ty, total_len as u32, 0, 0, self.sem.steps())
                     .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
                 child_cols.push(PatCol { tm: ctm, ty: cty });
             }
@@ -1411,25 +1561,29 @@ impl<'v> Lowerer<'v> {
             }
             let mut new_binds = Vec::with_capacity(row.binds.len() + 1 + nr);
             for (bn, btm, bty) in &row.binds {
-                let btm_s = shift(btm, arm_len as u32, 0, 0, self.sem.steps())
+                let btm_s = shift(btm, total_len as u32, 0, 0, self.sem.steps())
                     .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                let bty_s = shift(bty, arm_len as u32, 0, 0, self.sem.steps())
+                let bty_s = shift(bty, total_len as u32, 0, 0, self.sem.steps())
                     .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
                 new_binds.push((bn.clone(), btm_s, bty_s));
             }
             if let Some((bn, btm, bty)) = maybe_bind {
-                let btm_s = shift(btm, arm_len as u32, 0, 0, self.sem.steps())
+                let btm_s = shift(btm, total_len as u32, 0, 0, self.sem.steps())
                     .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                let bty_s = shift(bty, arm_len as u32, 0, 0, self.sem.steps())
+                let bty_s = shift(bty, total_len as u32, 0, 0, self.sem.steps())
                     .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
                 new_binds.push((bn.clone(), btm_s, bty_s));
             }
             if nr > 0 && ih_names.len() == nr && !(bucket.len() == 1 && !ih_names.is_empty()) {
                 for r in 0..nr {
                     if !ih_names[r].is_empty() && ih_names[r] != "_" {
-                        let ity = shift(&doms[nf + r], (arm_len - (nf + r)) as u32, 0, 0, self.sem.steps())
+                        let ity = shift(&doms[nf + r], (total_len - (nf + r)) as u32, 0, 0, self.sem.steps())
                             .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                        new_binds.push((ih_names[r].clone(), mk(Tm::Var((nr - 1 - r) as u32)), ity));
+                        new_binds.push((
+                            ih_names[r].clone(),
+                            mk(Tm::Var((nr - 1 - r + n_convoy) as u32)),
+                            ity,
+                        ));
                     }
                 }
             }
@@ -1439,15 +1593,15 @@ impl<'v> Lowerer<'v> {
                 binds: new_binds,
             });
         }
-        let branch_exp = if use_branch_exp {
-            self.compute_branch_exp(m_tm, g, ci as u16, ls, params_tm, cs, arm_len, sc)
-        } else {
-            None
-        };
+        let child_convoy: Vec<(String, u32)> = convoy
+            .iter()
+            .enumerate()
+            .map(|(k, (nm, _))| (nm.clone(), (n_convoy - 1 - k) as u32))
+            .collect();
         let child_rm = if use_branch_exp {
             None
         } else {
-            res_meta.and_then(|rm| rm.shift(arm_len as u32, 0, 0).ok())
+            res_meta.and_then(|rm| rm.shift(total_len as u32, 0, 0).ok())
         };
         let res = self.compile_pat_matrix(
             mctx,
@@ -1456,6 +1610,7 @@ impl<'v> Lowerer<'v> {
             sc,
             &child_cols,
             &child_rows,
+            &child_convoy,
             arms,
             branch_exp.as_ref(),
             None,
@@ -1463,8 +1618,151 @@ impl<'v> Lowerer<'v> {
             used_rows,
             pos,
         );
-        sc.pop(arm_len);
-        Ok(wrap_lam(&doms, res?))
+        sc.pop(total_len);
+        Ok(wrap_lam(&doms, wrap_lam(&convoy_doms, res?)))
+    }
+
+    /// Lift convoy variables `[(name, db_idx)]` (in telescope order, descending `db_idx`)
+    /// into motive `m_inner`, abstracting the scrutinee (and variable indices) out of each
+    /// convoy variable's type and abstracting outer convoy vars out of later types and `m_body`.
+    #[allow(clippy::too_many_arguments)]
+    fn lift_convoy_into_motive(
+        &mut self,
+        zctx: &mut Vec<Entry>,
+        m_inner: &T,
+        s_tm: &T,
+        idx_tm: &[T],
+        convoy: &[(String, u32)],
+        pos: usize,
+    ) -> R<T> {
+        if convoy.is_empty() {
+            return Ok(m_inner.clone());
+        }
+        let d = idx_tm.len();
+        let r = convoy.len();
+        let base_len = zctx.len();
+        let mut m_doms = Vec::with_capacity(d + 1);
+        let mut cur_lam = m_inner.clone();
+        let mut remaining = d + 1;
+        while remaining > 0 {
+            if let Tm::Lam(dom, body) = &*cur_lam {
+                m_doms.push(dom.clone());
+                zctx.push(Entry { ty: dom.clone(), val: None });
+                cur_lam = body.clone();
+                remaining -= 1;
+            } else {
+                break;
+            }
+        }
+        let m_body = if remaining == 0 {
+            cur_lam
+        } else {
+            let mut cur_ty = self
+                .sem
+                .infer(zctx, &cur_lam, 0)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let rem = remaining;
+            for _ in 0..rem {
+                let mw = self
+                    .sem
+                    .whnf(zctx, &cur_ty)
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                let Tm::Pi(dom, cod) = &*mw else {
+                    zctx.truncate(base_len);
+                    return Err(GeneralError::new(
+                        "E-GEN-MATCH",
+                        pos,
+                        "析之「归」(motive) 须为从索引及被析项映向某个界/理境的函数",
+                    ));
+                };
+                m_doms.push(dom.clone());
+                zctx.push(Entry { ty: dom.clone(), val: None });
+                cur_ty = cod.clone();
+            }
+            let f = shift(&cur_lam, rem as u32, 0, 0, self.sem.steps())
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let args: Vec<T> = (0..rem).map(|k| mk(Tm::Var((rem - 1 - k) as u32))).collect();
+            apps(f, &args)
+        };
+        zctx.truncate(base_len);
+
+        let mut convoy_tys = Vec::with_capacity(r);
+        for (k, (_, idx_k)) in convoy.iter().enumerate() {
+            let at_k = base_len
+                .checked_sub(*idx_k as usize + 1)
+                .ok_or_else(|| GeneralError::new("E-GEN-MATCH", pos, "「携」变量索引越界"))?;
+            let ty_in_outer = shift(&zctx[at_k].ty, (*idx_k + 1) as u32, 0, 0, self.sem.steps())
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let lift = (d + 1 + k) as u32;
+            let ty_shifted = shift(&ty_in_outer, lift, 0, 0, self.sem.steps())
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let mut rules: Vec<(T, u32)> = Vec::with_capacity(k + 1 + d);
+            let s_shifted = shift(s_tm, lift, 0, 0, self.sem.steps())
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            rules.push((s_shifted, k as u32));
+            for (q, idx_t) in idx_tm.iter().enumerate() {
+                if matches!(&**idx_t, Tm::Var(_)) {
+                    let it_shifted = shift(idx_t, lift, 0, 0, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                    rules.push((it_shifted, (d - q + k) as u32));
+                }
+            }
+            for (j, (_, idx_j)) in convoy[..k].iter().enumerate() {
+                rules.push((mk(Tm::Var(*idx_j + lift)), (k - 1 - j) as u32));
+            }
+            let ty_gen = replace_many_tm(&ty_shifted, &rules, 0, 0, self.sem.steps())
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            convoy_tys.push(ty_gen);
+        }
+
+        let m_body_shifted = shift(&m_body, r as u32, 0, 0, self.sem.steps())
+            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        let body_lift = (d + 1 + r) as u32;
+        let body_rules: Vec<(T, u32)> = convoy
+            .iter()
+            .enumerate()
+            .map(|(j, (_, idx_j))| (mk(Tm::Var(*idx_j + body_lift)), (r - 1 - j) as u32))
+            .collect();
+        let m_body_gen = replace_many_tm(&m_body_shifted, &body_rules, 0, 0, self.sem.steps())
+            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        Ok(wrap_lam(&m_doms, wrap_pi(&convoy_tys, m_body_gen)))
+    }
+
+    /// Peel `convoy.len()` leading `Pi` binders from `ty`, pushing each into `sc` with its
+    /// surface name so arm bodies shadow the outer convoy variables cleanly.
+    fn peel_convoy_pis(
+        &mut self,
+        sc: &mut LowerScope,
+        mctx: &MetaCtx,
+        ty: &T,
+        convoy: &[(String, u32)],
+        pos: usize,
+    ) -> R<(Vec<T>, T)> {
+        let mut cur = ty.clone();
+        let mut convoy_doms = Vec::with_capacity(convoy.len());
+        for (c_name, _) in convoy {
+            let pi_tm = if matches!(&*cur, Tm::Pi(..)) {
+                cur.clone()
+            } else {
+                let zctx = zonked_ctx(mctx, sc);
+                self.sem
+                    .whnf(&zctx, &cur)
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?
+            };
+            let Tm::Pi(dom, cod) = &*pi_tm else {
+                sc.pop(convoy_doms.len());
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    format!("「携」变量「{c_name}」在分支动机中缺少对应全称前缀"),
+                ));
+            };
+            let pushed = sc.var(c_name);
+            sc.enter(&pushed, dom.clone(), None);
+            convoy_doms.push(dom.clone());
+            cur = cod.clone();
+        }
+        Ok((convoy_doms, cur))
     }
 
     /// Compute the branch expected type by β-reducing `m_tm` (when it is a `Tm::Lam`)
@@ -2026,4 +2324,107 @@ impl<'v> Lowerer<'v> {
         Ok(UTm::from_tm(&acc_tm.unwrap()))
     }
 
+}
+
+/// Validate convoy variable names against local scope and scrutinees, returning
+/// `[(name, db_idx)]` sorted in telescope order (descending de Bruijn index =
+/// earliest bound first, latest bound last).
+fn validate_convoy(
+    sc: &LowerScope,
+    convoy: &[String],
+    s_tms: &[T],
+    pos: usize,
+) -> R<Vec<(String, u32)>> {
+    if convoy.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut seen = BTreeSet::new();
+    let mut pairs = Vec::with_capacity(convoy.len());
+    for name in convoy {
+        if name.is_empty() || name == "_" {
+            return Err(GeneralError::new(
+                "E-GEN-MATCH",
+                pos,
+                "「携」中不能使用匿名占位符「_」",
+            ));
+        }
+        if !seen.insert(name.as_str()) {
+            return Err(GeneralError::new(
+                "E-GEN-MATCH",
+                pos,
+                format!("「携」中变量「{name}」重复"),
+            ));
+        }
+        let Some(idx) = sc.lookup(name) else {
+            return Err(GeneralError::new(
+                "E-GEN-MATCH",
+                pos,
+                format!("「携」中的变量「{name}」不在当前局部上下文中"),
+            ));
+        };
+        if s_tms.iter().any(|s| matches!(&**s, Tm::Var(si) if *si == idx)) {
+            return Err(GeneralError::new(
+                "E-GEN-MATCH",
+                pos,
+                format!("「携」中变量「{name}」不能与被析对象相同"),
+            ));
+        }
+        pairs.push((name.clone(), idx));
+    }
+    pairs.sort_by(|a, b| b.1.cmp(&a.1));
+    Ok(pairs)
+}
+
+/// Simultaneously substitute exact subterms `[(from_tm, to_var_idx)]` in `t`
+/// without shifting unrelated free variables (matches `from_tm` shifted by `depth`
+/// and replaces it with `Tm::Var(to_var_idx + depth)`).
+fn replace_many_tm(
+    t: &T,
+    rules: &[(T, u32)],
+    depth: u32,
+    rec_d: u32,
+    steps: &mut u64,
+) -> Result<T, String> {
+    if rules.is_empty() {
+        return Ok(t.clone());
+    }
+    let rec_d = deeper(rec_d)?;
+    tick(steps)?;
+    for (from, to_idx) in rules {
+        let lifted = shift(from, depth, 0, rec_d, steps)?;
+        if **t == *lifted {
+            return Ok(mk(Tm::Var(*to_idx + depth)));
+        }
+    }
+    Ok(match &**t {
+        Tm::Var(_) | Tm::Sort(_) | Tm::Const(..) | Tm::Ctor(..) | Tm::Rec(..) | Tm::SelfInd => {
+            t.clone()
+        }
+        Tm::App(f, a) => {
+            let f2 = replace_many_tm(f, rules, depth, rec_d, steps)?;
+            let a2 = replace_many_tm(a, rules, depth, rec_d, steps)?;
+            mk(Tm::App(f2, a2))
+        }
+        Tm::Lam(a, b) => {
+            let a2 = replace_many_tm(a, rules, depth, rec_d, steps)?;
+            let b2 = replace_many_tm(b, rules, depth + 1, rec_d, steps)?;
+            mk(Tm::Lam(a2, b2))
+        }
+        Tm::Pi(a, b) => {
+            let a2 = replace_many_tm(a, rules, depth, rec_d, steps)?;
+            let b2 = replace_many_tm(b, rules, depth + 1, rec_d, steps)?;
+            mk(Tm::Pi(a2, b2))
+        }
+        Tm::Fix(a, b) => {
+            let a2 = replace_many_tm(a, rules, depth, rec_d, steps)?;
+            let b2 = replace_many_tm(b, rules, depth + 1, rec_d, steps)?;
+            mk(Tm::Fix(a2, b2))
+        }
+        Tm::Let(a, v, b) => {
+            let a2 = replace_many_tm(a, rules, depth, rec_d, steps)?;
+            let v2 = replace_many_tm(v, rules, depth, rec_d, steps)?;
+            let b2 = replace_many_tm(b, rules, depth + 1, rec_d, steps)?;
+            mk(Tm::Let(a2, v2, b2))
+        }
+    })
 }
