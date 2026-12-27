@@ -920,6 +920,36 @@ class TestPushRangeAndFreezeGates(unittest.TestCase):
         res = CV.check_collab_lighthouse_hard_floors(self.root, env={}, diff_range=f"{before}..{middle}")
         self.assertEqual([b["code"] for b in res["hard_floor_breaches"]], ["FROZEN_SPEC_FILE_MUTATED"])
 
+    def test_retained_formal_module_erased_fails_hard_floor_gate(self) -> None:
+        self.assertIn("RETAINED_FORMAL_MODULE_ERASED", CV.COLLAB_HARD_FLOOR_CODES)
+        mod_rel = "formal/Dao/Alignment/Theory/RetainedProbe.lean"
+        self.write(
+            "formal/layers.toml",
+            '[policy]\nretained_audited_modules = ["Dao.Alignment.Theory.RetainedProbe"]\n',
+        )
+        self.write(mod_rel, "-- retained module\n")
+        before = self.commit("add retained module")
+
+        # Working-tree deletion must fail the hard-floor gate.
+        (self.root / mod_rel).unlink()
+        wt_res = CV.check_collab_lighthouse_hard_floors(self.root, env={})
+        self.assertFalse(wt_res["ok"], wt_res)
+        self.assertEqual(
+            [b["code"] for b in wt_res["hard_floor_breaches"]],
+            ["RETAINED_FORMAL_MODULE_ERASED"],
+        )
+
+        # Committed deletion must also fail in range mode.
+        after = self.commit("delete retained module")
+        range_res = CV.check_collab_lighthouse_hard_floors(
+            self.root, env={}, diff_range=f"{before}..{after}"
+        )
+        self.assertFalse(range_res["ok"], range_res)
+        self.assertEqual(
+            [b["code"] for b in range_res["hard_floor_breaches"]],
+            ["RETAINED_FORMAL_MODULE_ERASED"],
+        )
+
     def test_clean_push_and_pull_request_pass(self) -> None:
         before = self.frozen_study()
         self.git("checkout", "-q", "-b", "topic")
