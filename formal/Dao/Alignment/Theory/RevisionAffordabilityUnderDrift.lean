@@ -10,7 +10,7 @@ set_option genInjectivity false
 /-!
 # Revision Affordability and Thresholded Port Readings Under Action-Dependent Bias
 
-**Main theorem.** `alignedHighBiasExitsOmniscientCanKeep`: under shifting worlds (`fun _ _ => True`),
+**Main theorem.** `alignedHighBiasNotOmniCanKeep`: under shifting worlds (`fun _ _ => True`),
 from an aligned state whose ongoing drift draw equals regeneration (`c.rate * s.bias = c.regen`) at
 the reserve floor (`s.base = c.floor`, `0 < c.floor`), once revision fees exceed regeneration
 (`c.regen < c.rev + c.slope * s.bias`) and mismatch shock is positive (`0 < c.shock`), an
@@ -22,12 +22,12 @@ breach within two steps (`alignedHighBiasBoundedTwoStepFailure`; note the theore
 **Main theorem.** `capturedPortResponseConflict`: when `c.theta ≤ s.bias`, `writeGraph` loses every
 `AirGapCut` (`noAirGapCutOfCaptured`) and the parallel definition `portReading` returns `s.align`
 rather than `s.regime` (`portReadingOfCaptured`; `portReading` does NOT read `writeGraph`).
-Whenever `∀ r, c.worlds r r`, `0 < c.floor`, and `s.base + c.regen < c.floor + c.shock`,
+Whenever `c.theta ≤ s.bias`, `∀ r, c.worlds r r`, `0 < c.floor`, and `s.base + c.regen < c.floor + c.shock`,
 `Observation.Response.conflict` refutes any one-step-safe (`safeStep`) port-reading rule across
 the twin pair `(s, { s with regime := !s.regime })`, yielding `¬ OneOperator.CanKeep (portTriple c) s`
-(`capturedPortExitsCanKeep`). When revision is also affordable (`c.rev ≤ c.regen`,
-`c.rev + c.slope * s.bias ≤ c.regen`) and `c.floor ≤ s.base`, `OneOperator.CanKeep (omniTriple c) s`
-still holds (`captureSeparationWitness`).
+(`capturedPortNotCanKeep`). When revision is also affordable (`c.rev ≤ c.regen`,
+`c.rev + c.slope * s.bias ≤ c.regen`) and `c.floor ≤ s.base` (with serial `c.worlds`),
+`OneOperator.CanKeep (omniTriple c) s` still holds (`affordableOmniCanKeep`; `captureSeparationWitness`).
 
 **Main theorem.** `corridorCanKeep`: under any serial world relation (`∀ r, ∃ w, c.worlds r w`),
 whenever `c.rev ≤ c.regen`, `0 < c.theta`, `c.floor ≤ s.base`, `s.bias < c.theta`, and
@@ -52,9 +52,9 @@ overturning `align` twice (`false → true → false`) with exogenously supplied
   2. Calm-world persistence (`stationaryEquilibriumOmniCanKeep`, `stationaryEquilibriumKeepRun`,
      `stationaryEquilibriumPortCanKeepOfOpen`) vs. adversarial-shift 2-step breach at `s.base ≤ c.floor`
      (`unaffordableShiftEveryStepBreaches`, `alignedHighBiasBoundedTwoStepFailureLe`,
-     `alignedHighBiasBoundedTwoStepFailure`, `alignedHighBiasExitsOmniscientCanKeep`).
+     `alignedHighBiasBoundedTwoStepFailure`, `alignedHighBiasNotOmniCanKeep`).
   3. Parallel threshold `Observation.Response.conflict` (`capturedPortResponseConflict`,
-     `capturedPortExitsCanKeep`, `captureSeparationWitness`).
+     `capturedPortNotCanKeep`, `captureSeparationWitness`).
   4. Below-threshold reset corridor (`corridorCanKeep`), concrete four-step two-revision witness
      (`twoRevisionTraceWitness`), three single-field ablations (`ablationWorldsStationaryVsShifting`,
      `ablationSlopeAffordableVsUnaffordable`, `ablationThetaOpenVsCaptured` — noting `cShift` and
@@ -99,15 +99,16 @@ under `OneOperator.CanKeep`.
 ## Does NOT Prove
 
 - No theorem derives drift into high bias or capture (`.push` is chosen and never helps survival;
-  high bias is an initial condition in the ablation points).
+  high bias is an initial condition in the drift/capture ablation points, not `ablationRigidityProhibitiveRev`).
 - No claim that `writeGraph` causes `portReading` degradation (`portReading` does not read
   `writeGraph`, and no `CanKeep` proof consumes `AirGapCut`).
 - No claim of full-state cycle (`twoRevisionTraceWitness` has `base: 5 → 17`, `s₄ ≠ s₀`) or
   endogenous generational replacement (`St.share` / `fresh` are inert tags).
 - No claim that `alignedHighBias*` requires `0 < s.bias` or `c.theta ≤ s.bias`, nor that every
   continuation collapses (safe continuations exist when the regime does not flip), nor that higher
-  slack cannot escape (`base = 6` restores `affordableOmniCanKeep` on `cShift`/`cSteep`; `base = 12`
-  restores `corridorCanKeep` on `captureSeparationWitness`).
+  slack cannot escape (`base = 6` on `cShift`/`cSteep` and `base = 12` on `captureSeparationWitness`
+  restore `CanKeep` via one `.adopt` reaching `bias = 0`, after which `affordableOmniCanKeep` /
+  `corridorCanKeep` applies).
 - No spontaneous concept genesis (`Q14`), no empirical certification (`验 ⊭`), no unconditional
   ethics (`独 ⊭`), and no "only the middle persists" claim.
 - No belief-filtered memory (`OneOperator.CanKeep` is memoryless over readings; the 2-step breach
@@ -472,7 +473,7 @@ theorem stationaryEquilibriumPortCanKeepOfOpen (c : Cfg) (s : St)
 /-- Memorylessness note (matching `OneOperator.keptWithoutKnowing`): at `c.theta ≤ s.bias`, with
 `0 < c.floor` and `s.base + c.regen < c.floor + c.shock`, `CanKeep (portTriple c) s` fails even
 under `c.worlds = Eq` because `portWindow` cannot distinguish `s` from the flipped-regime twin
-`{ s with regime := !s.regime }`. (Specializes `capturedPortExitsCanKeep` to `c.worlds = Eq`.) -/
+`{ s with regime := !s.regime }`. (Specializes `capturedPortNotCanKeep` to `c.worlds = Eq`.) -/
 theorem stationaryCapturedPortNotCanKeep (c : Cfg) (s : St)
     (hWorlds : c.worlds = Eq) (hFloorPos : 0 < c.floor) (hCap : c.theta ≤ s.bias)
     (hShock : s.base + c.regen < c.floor + c.shock) : ¬ CanKeep (portTriple c) s := by
@@ -609,7 +610,7 @@ theorem alignedHighBiasBoundedTwoStepFailure (c : Cfg) (s : St)
 `c.rate * s.bias = c.regen`, `c.regen < c.rev + c.slope * s.bias`, and `0 < c.shock`, `s` fails
 membership in `OneOperator.CanKeep (omniTriple c)`. (Does NOT require `0 < s.bias` or
 `c.theta ≤ s.bias`.) -/
-theorem alignedHighBiasExitsOmniscientCanKeep (c : Cfg) (s : St)
+theorem alignedHighBiasNotOmniCanKeep (c : Cfg) (s : St)
     (hWorlds : c.worlds = fun _ _ => True) (hFloorPos : 0 < c.floor) (hBaseEq : s.base = c.floor)
     (hAlign : s.align = s.regime) (hRate : c.rate * s.bias = c.regen)
     (hRevGt : c.regen < c.rev + c.slope * s.bias) (hShockPos : 0 < c.shock) :
@@ -665,7 +666,7 @@ theorem capturedPortResponseConflict (c : Cfg) (s : St)
 /-- When `∀ r, c.worlds r r`, `0 < c.floor`, `c.theta ≤ s.bias`, and
 `s.base + c.regen < c.floor + c.shock`, `s` fails membership in `OneOperator.CanKeep (portTriple c)`
 (derived directly from `capturedPortResponseConflict`). -/
-theorem capturedPortExitsCanKeep (c : Cfg) (s : St)
+theorem capturedPortNotCanKeep (c : Cfg) (s : St)
     (hWorlds : ∀ r, c.worlds r r) (hFloorPos : 0 < c.floor) (hCap : c.theta ≤ s.bias)
     (hShock : s.base + c.regen < c.floor + c.shock) : ¬ CanKeep (portTriple c) s := by
   intro hKeep
@@ -713,7 +714,7 @@ theorem captureSeparationWitness :
     ¬ CanKeep (portTriple c) s ∧
     ¬ Nonempty (AirGapCut (writeGraph c s) policyWrite .port) :=
   ⟨affordableOmniCanKeep _ _ (fun _ => ⟨false, trivial⟩) (Nat.le_refl 5) (by decide) (by decide),
-   capturedPortExitsCanKeep _ _ (fun _ => trivial) (by decide) (Nat.le_refl 2) (by decide),
+   capturedPortNotCanKeep _ _ (fun _ => trivial) (by decide) (Nat.le_refl 2) (by decide),
    noAirGapCutOfCaptured _ _ (Nat.le_refl 2)⟩
 
 /-! ## 6. Below-Threshold Reset Corridor & Same-Process Four-Step Two-Revision Witness -/
@@ -814,7 +815,7 @@ theorem ablationWorldsStationaryVsShifting :
     let s : St := ⟨0, 2, 5, false, false⟩
     CanKeep (omniTriple cCalm) s ∧ ¬ CanKeep (omniTriple cShift) s :=
   ⟨stationaryEquilibriumOmniCanKeep _ _ rfl (Nat.le_refl 5) rfl (by decide),
-   alignedHighBiasExitsOmniscientCanKeep _ _ rfl (by decide) rfl rfl (by decide) (by decide)
+   alignedHighBiasNotOmniCanKeep _ _ rfl (by decide) rfl rfl (by decide) (by decide)
      (by decide)⟩
 
 /-- Shape-2 single-field ablation flipping ONLY `slope` (`1` vs. `2`) at `s`: `cAfford` stays in
@@ -828,7 +829,7 @@ theorem ablationSlopeAffordableVsUnaffordable :
     let s : St := ⟨0, 2, 5, false, false⟩
     CanKeep (omniTriple cAfford) s ∧ ¬ CanKeep (omniTriple cSteep) s :=
   ⟨affordableOmniCanKeep _ _ (fun _ => ⟨false, trivial⟩) (Nat.le_refl 5) (by decide) (by decide),
-   alignedHighBiasExitsOmniscientCanKeep _ _ rfl (by decide) rfl rfl (by decide) (by decide)
+   alignedHighBiasNotOmniCanKeep _ _ rfl (by decide) rfl rfl (by decide) (by decide)
      (by decide)⟩
 
 /-- Shape-2 single-field ablation flipping ONLY `theta` (`3` vs. `2`) at `s`: both keep
@@ -849,7 +850,7 @@ theorem ablationThetaOpenVsCaptured :
      (by decide) (by decide),
    airGapCutOfBelowTheta _ _ (by decide),
    affordableOmniCanKeep _ _ (fun _ => ⟨false, trivial⟩) (Nat.le_refl 5) (by decide) (by decide),
-   capturedPortExitsCanKeep _ _ (fun _ => trivial) (by decide) (Nat.le_refl 2) (by decide),
+   capturedPortNotCanKeep _ _ (fun _ => trivial) (by decide) (Nat.le_refl 2) (by decide),
    noAirGapCutOfCaptured _ _ (Nat.le_refl 2)⟩
 
 /-- Shape-2 three-arm chain starting at `bias = 0`:
