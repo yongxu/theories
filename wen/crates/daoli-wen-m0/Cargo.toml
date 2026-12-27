@@ -8,6 +8,14 @@ description = "Native M0 dynamic and interactive heart of Wen atop daoli-wen-ti/
 [lib]
 crate-type = ["rlib"]
 
+[[bin]]
+name = "wen_m0"
+path = "src/bin/wen_m0.rs"
+
+[[bin]]
+name = "wen-lsp"
+path = "src/bin/wen_lsp.rs"
+
 [dependencies]
 daoli-wen-ti = { path = "../daoli-wen-ti" }
 daoli-wen-li = { path = "../daoli-wen-li" }

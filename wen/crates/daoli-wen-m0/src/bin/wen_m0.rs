@@ -5,6 +5,8 @@ use std::process::ExitCode;
 
 #[path = "wen_m0/cli_parse.rs"]
 mod cli_parse;
+#[path = "wen_m0/cmd_cache.rs"]
+mod cmd_cache;
 #[path = "wen_m0/cmd_core.rs"]
 mod cmd_core;
 #[path = "wen_m0/cmd_dong.rs"]
@@ -25,6 +27,7 @@ fn print_usage() {
         "usage: wen_m0 <subcommand> [args]\n\
          subcommands:\n  \
            check-receipt <path.json|->\n  \
+           check-gwen <file.gwen> [--cache-dir <dir>] [--no-cache] [--json]\n  \
            ingest-draft <path.json|->\n  \
            live-evolve <receipt.json>\n  \
            cut-gate --prior-match <true|false> --dims <n> --vocab <n> --turns <n> --sb <none|bijective>\n  \
@@ -58,6 +61,7 @@ fn main() -> ExitCode {
 
     let code = match sub.as_str() {
         "check-receipt" => cmd_core::cmd_check_receipt(rest),
+        "check-gwen" => cmd_cache::cmd_check_gwen(rest),
         "ingest-draft" => cmd_core::cmd_ingest_draft(rest),
         "live-evolve" => cmd_core::cmd_live_evolve(rest),
         "cut-gate" => cmd_core::cmd_cut_gate(rest),

@@ -481,6 +481,7 @@ fn chain_step<N>(prev: &[u8; 32], delta: &Delta<N>) -> [u8; 32] {
 }
 
 /// The committed units, their log and chain digest, under one law.
+#[derive(Clone)]
 pub struct Store<N, L> {
     law: L,
     units: BTreeMap<FaceId, Zi<N>>,

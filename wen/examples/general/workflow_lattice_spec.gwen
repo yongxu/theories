@@ -1,0 +1,139 @@
+// Phase-2 dogfood: formalizing the core permission & suppression lattice model
+// of `mirror/guards/workflow_lattice.py` in pure `理` (`Wall::LI`, zero `Posited`,
+// dual-edition bit-identical).
+//
+// Exercises ALL 2026-12-27 upgrades together:
+//   1. Late `引` AFTER user-defined `立型` (content-derived `u64` `Ind::tag`);
+//   2. `Acc` indexed subsingleton large elimination into `Type 0` (computing via `反`);
+//   3. Wave 1+2 `析` / `携`, `典例`, `由证 { ... }`, and `设` / `改` / `例曰`.
+
+篇 WF-LATTICE 「工作流权限格」 「WorkflowLattice」。
+引 通用记法。
+
+// 1. Permission lattice: 无权 < 只读 < 可写
+立型 权限|PermLevel 归 权限归|PermLevel.rec : Type 0
+  | 构 无权|PermLevel.none : 权限
+  | 构 只读|PermLevel.read : 权限
+  | 构 可写|PermLevel.write : 权限。
+
+// Late library import AFTER user-defined inductive (would have failed E-GEN-IMPORT-LATE before Item 1!)
+引 裂蕴。
+
+定义 权序|perm_rank (p : 权限) : 数 :=
+  析 p {
+    | 无权 => 0
+    | 只读 => 1
+    | 可写 => 2
+  }。
+
+定义 权并|perm_join (a : 权限) (b : 权限) : 权限 :=
+  析 a, b {
+    | 可写, 无权 => 可写
+    | 可写, 只读 => 可写
+    | 可写, 可写 => 可写
+    | 只读, 可写 => 可写
+    | 只读, 只读 => 只读
+    | 只读, 无权 => 只读
+    | 无权, 可写 => 可写
+    | 无权, 只读 => 只读
+    | 无权, 无权 => 无权
+  }。
+
+定义 权逾|perm_le (a : 权限) (b : 权限) : 理境 := 权序 a ≤ 权序 b。
+
+// Scoped instance (`典例`) for default least-privilege permission
+立型 默权|DefaultPerm : Type 0
+  | 构 默权立|DefaultPerm.mk (p : 权限) : 默权。
+
+典例 最少默权 : 默权 := 默权立 无权。
+
+定义 初权|initial_perm {{d : 默权}} : 权限 :=
+  析 d { | 默权立 (p) => p }。
+
+律曰 初权为空|initial_perm_is_none : 初权 = 无权
+  证 := 由证 { 反 }。
+
+// Lattice laws proved purely in `理`
+律曰 权并自反|perm_join_idem (a : 权限) : 权并 a a = a
+  证 := 析 a 归 (λ (x : 权限) => 权并 x x = x) {
+    | 无权 => 反
+    | 只读 => 反
+    | 可写 => 反
+  }。
+
+律曰 权并扩左|perm_le_join_left (a : 权限) (b : 权限) : 权逾 a (权并 a b)
+  证 := 析 a, b {
+    | 无权, 无权 => 逾反 0
+    | 无权, 只读 => 零不逾 1
+    | 无权, 可写 => 零不逾 2
+    | 只读, 无权 => 逾反 1
+    | 只读, 只读 => 逾反 1
+    | 只读, 可写 => 继保逾 0 1 (零不逾 1)
+    | 可写, 无权 => 逾反 2
+    | 可写, 只读 => 逾反 2
+    | 可写, 可写 => 逾反 2
+  }。
+
+律曰 权逾递|perm_le_trans (a : 权限) (b : 权限) (c : 权限)
+  (hab : 权序 a ≤ 权序 b) (hbc : 权序 b ≤ 权序 c) :
+  权序 a ≤ 权序 c
+  证 := 由证 { 算证 }。
+
+// 2. Full-tree grant delta & comment-preserving suppression delta
+立型 授态|GrantState 归 授态归|GrantState.rec : Type 0
+  | 构 授立|GrantState.mk (perm : 权限) (suppressed : 然否) : 授态。
+
+定义 取权|grant_perm (g : 授态) : 权限 :=
+  拆 g 得 (p, _s); p。
+
+定义 取抑|grant_suppressed (g : 授态) : 然否 :=
+  拆 g 得 (_p, s); s。
+
+定义 扩权警|perm_expanded (before : 授态) (after : 授态) : 理境 :=
+  ¬ (权逾 (取权 after) (取权 before))。
+
+律曰 抑不掩扩|suppression_cannot_mask_expansion (before : 授态) (after : 授态)
+  (hb : 取权 before = 只读) (ha : 取权 after = 可写) :
+  扩权警 before after
+  证 := λ (hle : 权逾 (取权 after) (取权 before)) =>
+    置 h1 : 权序 (取权 after) ≤ 1 为 换 hb 于 (λ (p : 权限) => 权序 (取权 after) ≤ 权序 p) 得 hle;
+    置 hbad : 2 ≤ 1 为 换 ha 于 (λ (p : 权限) => 权序 p ≤ 1) 得 h1;
+    继不逾零 0 (去继保逾 1 0 hbad)。
+
+// 3. `Acc`-style indexed subsingleton large elimination into `Type 0` (Item 3!)
+立型 可达|WfAcc 归 可达归|WfAcc.rec 设阶 u (A : Type u) (r : A → A → 理境) : A → 理境
+  | 构 可达立|WfAcc.intro (x : A) (h : ∀ (y : A), r y x → 可达 A r y) : 可达 A r x。
+
+定义 取可达值|wf_extract (r : 权限 → 权限 → 理境) (p : 权限) (a : 可达 权限 r p) : 权限 :=
+  析 a 归 (λ (q : 权限) (_ : 可达 权限 r q) => 权限) {
+    | 可达立 (x, _h) => x
+  }。
+
+律曰 可达值算|wf_extract_computes (r : 权限 → 权限 → 理境) (p : 权限)
+  (h : ∀ (y : 权限), r y p → 可达 权限 r y) :
+  取可达值 r p (可达立 权限 r p h) = p
+  证 := 反。
+
+// 4. Convoy `析 p 携 h` proving exact rank preservation across safe downgrades
+定义 是无权|is_none_perm (p : 权限) : 理境 :=
+  析 p {
+    | 无权 => 真
+    | 只读 => 空
+    | 可写 => 空
+  }。
+
+律曰 降写不变|downgrade_preserves_none (p : 权限) :
+  p = 无权 → 权并 p 无权 = 无权
+  证 := λ (h : p = 无权) =>
+    析 p 携 h {
+      | 无权 => 反
+      | 只读 => (@ 空消 0) (权并 只读 无权 = 无权) (逆换 h 于 是无权 得 真立)
+      | 可写 => (@ 空消 0) (权并 可写 无权 = 无权) (逆换 h 于 是无权 得 真立)
+    }。
+
+// 5. Carried scenario context (`设` / `改` / `例曰`) demonstrating non-vacuous workflow check
+续篇 WF-SCENARIO 「工作流格情景」 「WorkflowScenario」。
+设 今授 「workflow_lattice.py」 : 授态。
+设 无扩 「策略基线」 : 权逾 (取权 今授) 只读。
+例曰 合例|fits : 权逾 (取权 今授) 只读 证 :=
+  成(授立 只读 假然, 逾反 1, 逾反 1)。

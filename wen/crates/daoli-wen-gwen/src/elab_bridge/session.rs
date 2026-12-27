@@ -6,14 +6,26 @@ use super::*;
 
 impl GeneralSession {
     /// Start a new session preloaded with the standard Wen C0 bootstrap (`00_c0_bootstrap.wenz`).
+    /// Under the `std` feature, the verified bootstrap store/table is memoized per-thread
+    /// so repeated calls clone `Rc`-backed units in microseconds.
     pub fn with_bootstrap() -> R<Self> {
-        let mut store = Store::new(WenLiLaw);
-        let mut table = SkinSideTable::new();
-        let mut fuel = Fuel::new(STEP_BUDGET);
-        let boot = bootstrap_wenz();
-        admit_source(&mut store, &mut table, &boot, Skin::Zh, &mut fuel)
-            .map_err(|e| GeneralError::new("E-GEN-BOOTSTRAP", 0, format!("基础库载入失败: {e}")))?;
-        let known_words: BTreeSet<String> = table.all_names().map(String::from).collect();
+        #[cfg(feature = "std")]
+        let (store, table, known_words) = {
+            std::thread_local! {
+                static BOOT: std::cell::RefCell<
+                    Option<(Store<Xing, WenLiLaw>, SkinSideTable, BTreeSet<String>)>
+                > = const { std::cell::RefCell::new(None) };
+            }
+            BOOT.with(|cell| -> R<_> {
+                if cell.borrow().is_none() {
+                    let built = Self::build_bootstrap_state()?;
+                    *cell.borrow_mut() = Some(built);
+                }
+                Ok(cell.borrow().as_ref().unwrap().clone())
+            })?
+        };
+        #[cfg(not(feature = "std"))]
+        let (store, table, known_words) = Self::build_bootstrap_state()?;
         Ok(Self {
             with_bootstrap: true,
             store,
@@ -37,6 +49,17 @@ impl GeneralSession {
             library_units: Vec::new(),
             public_limit: PUBLIC_CHAPTERS.len(),
         })
+    }
+
+    fn build_bootstrap_state() -> R<(Store<Xing, WenLiLaw>, SkinSideTable, BTreeSet<String>)> {
+        let mut store = Store::new(WenLiLaw);
+        let mut table = SkinSideTable::new();
+        let mut fuel = Fuel::new(STEP_BUDGET);
+        let boot = bootstrap_wenz();
+        admit_source(&mut store, &mut table, &boot, Skin::Zh, &mut fuel)
+            .map_err(|e| GeneralError::new("E-GEN-BOOTSTRAP", 0, format!("基础库载入失败: {e}")))?;
+        let known_words: BTreeSet<String> = table.all_names().map(String::from).collect();
+        Ok((store, table, known_words))
     }
 
     /// Compile a pre-parsed stream of `(offset, source_slice, Stmt)` entries
