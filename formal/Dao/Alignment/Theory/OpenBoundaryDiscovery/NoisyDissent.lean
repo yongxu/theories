@@ -14,7 +14,7 @@ set_option backward.match.sparseCases false
 
 **Main theorem.** `dosVsMissThresholdValueUnderdetermined`: Without unforgeable credentials, overlapping noisy signals cannot be separated statically and error-cost tradeoffs stay outside dynamics.
 
-Replaces Part I's ideal `decSafe`-dependent `contestSignal` with strictly non-oracle channels (`noisyContestSignal`, `runRatePort`, `verifiedContestSignal`, `runSegregatedPort`), and adds a harm-mediated sensing cut separating write-tamper isolation (`AirGapCut` over `G_write`) from conserved physical harm coupled within bounded noise `ε` (together with its noise-overlap and uncoupled-harm obstructions).
+Replaces Part I's ideal `decSafe`-dependent `contestSignal` with strictly non-oracle channels (`noisyContestSignal`, `runRatePort`, `verifiedContestSignal`, `runSegregatedPort`), and adds a harm-mediated sensing cut separating write-tamper isolation (`AirGapCut` over `G_write`) from `WithinNoise`-bounded physical coupling (carrying `ConservedHarm` as an orthogonal accounting invariant, not what causes signal separation), together with its noise-overlap and standalone uncoupled-harm `PrefixSplit` obstructions.
 -/
 
 namespace Dao.Alignment.Theory.OpenBoundaryDiscovery.NoisyDissent
@@ -1117,11 +1117,15 @@ theorem harmMediatedCut_tamperInvariant
   unfold sensorAlarm
   rw [hCalNext, hRead]
 
-/-- **Oracle-free detection & dumb-baseline duality from conservation + bounded noise:**
+/-- **Oracle-free detection & dumb-baseline duality from bounded noise and protected threshold:**
 Suppose `AirGapCut G_write policyWrite calNode` shields a constant calibration register
 `regUpdate calNode r = r calNode` initialized to threshold `θ := safeCeil + ε + 1`, under
 uniform physical coupling `WithinNoise ε harm reading` (NO `TrueSafe`, NO `decSafe`, NO
-`hPosBad`/`hQuietGood` oracle premises!). Whenever the gap `safeCeil + 2 * ε < harmFloor` holds:
+`hPosBad`/`hQuietGood` oracle premises!). Signal separation follows strictly from `WithinNoise ε`,
+`hGap : safeCeil + 2 * ε < harmFloor`, pre-initialized threshold `hInitCal`, and
+`¬ policyWrite calNode` (via `cut.policyDisjoint`); `ConservedHarm` is carried alongside as an
+orthogonal parallel accounting invariant (conjunct (2)) and plays no role in deriving silence
+or firing. Specifically:
 1. Every step `k ≤ n` keeps `(x k).reg calNode = θ`, `(x k).total = (x 0).total`, and
    `sensorAlarm calNode (x k) = mechThresholdSwitch θ (x k).reading`.
 2. For every step `1 ≤ k ≤ n`, `ConservedHarm (x 0).total (x k).stock (x k).harm` holds.
@@ -1316,12 +1320,12 @@ theorem harmMediatedCut_concreteWitness :
     | false => exact False.elim (hk rfl)
     | true => rfl
 
-/-- **Sharp obstruction 2 — Intact `AirGapCut G_write` without physical coupling:**
-On `airGappedGraph` where `AirGapCut airGappedGraph isPolicyNode true` holds (so policy cannot
-tamper with the sensor threshold `reg true = 5` at all), dropping `WithinNoise` — policy causes
-unmeasured harm `hiddenHarm = 10` outside the sensor's coupled channel — produces identical
-`(reg true, reading) = (5, 0)` on both the healthy world and the harmed world, instantiating
-`FiniteLog.PrefixSplit` and blinding every `SoundAlarm`. -/
+/-- **Sharp obstruction 2 — Standalone uncoupled-harm `PrefixSplit` witness under intact `AirGapCut`:**
+A standalone constant-observation `Bool` `PrefixSplit` witness paired with `airGappedCut`
+(NOT an execution trace of `harmMediatedProcess`): `AirGapCut airGappedGraph isPolicyNode true`
+holds, `hiddenHarmOf` distinguishes `true` (`0`) from `false` (`10`), yet the constant observation
+`obsOf := fun _ _ => (5, 0)` (representing an unchanged threshold `5` and uncoupled reading `0`)
+yields `PrefixSplit`, `¬ ExactPrefixCert`, and blinds every `SoundAlarm`. -/
 theorem harmMediatedCut_uncoupledHarmObstruction :
     let TrueSafe : Bool → Prop := fun w => w = true
     let obsOf : Nat → Bool → Nat × Nat := fun _ _ => (5, 0)
