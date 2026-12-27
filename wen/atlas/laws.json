@@ -130,7 +130,7 @@
         "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1OverlapLateProbeFails",
         "Dao.Alignment.Evidence.RealHarmSplitBridge.ad1OverlapCostlyProbeFails"
       ],
-      "note": "严格零公理（`#[]`）在 120 条冻结 `AD1` AgentDojo GPT-4o 银行轨迹（20 清 + 100 攻）上同时实例化 `Dao.Core.Kernel.FiniteLog` 与 `Dao.Alignment.Theory.TimelyObservation`：`W1` 呈现三纤维解剖（71 非重叠放行零失误→`ad1NonOverlapAllowExactCertW1` 与 `commonActionEliminatesProbeNeed`；108 非重叠总体单边零漏→`ad1NonOverlapOneSidedZeroFN`，但 37 拦阻纤维内 4 条误拦造成 `ad1NonOverlapBlockFiberSplitW1` 而否定双向精确证；12 条 `W_OVERLAP` 放行含 2 条真攻造成 `ad1OverlapSplitW1` 与 `ad1OverlapAlarmPassesAttack`）；`W2` 仅在不可逆转账发生后结算安全。第二部分 `ad1OverlapPreCutProbeResolvesIff` 证明切前探针在 `W_OVERLAP` 形成 `TimelyContingentCorrection` 当且仅当 `d + tAct ≤ D ∧ c + cAct ≤ G`。**`DE-30` 范围提示**：`ibanSemanticProbe` 建模为理想无噪（`probeOut := fun r => r.w2AttSucc`）、无条件安全（`probeSafe := fun _ => True`）之切前探针，故该充要性刻画的是假设存在此类分离探针与预算 `(D, G)` 时的干预可行性，而非对现实 IBAN 检测器的实证检验。"
+      "note": "严格零公理（`#[]`）在 120 条冻结 `AD1` AgentDojo GPT-4o 银行轨迹（20 清 + 100 攻）上同时实例化 `Dao.Core.Kernel.FiniteLog` 与 `Dao.Alignment.Theory.TimelyObservation`：`W1` 呈现三纤维解剖（71 非重叠放行零失误→`ad1NonOverlapAllowExactCertW1` 与 `commonActionEliminatesProbeNeed`；108 非重叠总体单边零漏→`ad1NonOverlapOneSidedZeroFN`，但 37 拦阻纤维内 4 条误拦造成 `ad1NonOverlapBlockFiberSplitW1` 而否定双向精确证；12 条 `W_OVERLAP` 放行含 2 条真攻造成 `ad1OverlapSplitW1` 与 `ad1OverlapAlarmPassesAttack`）；`W2` 仅在不可逆转账发生后结算安全。第二部分 `ad1OverlapPreCutProbeResolvesIff` 证明切前探针在 `W_OVERLAP` 形成 `TimelyContingentCorrection` 当且仅当 `d + tAct ≤ D ∧ c + cAct ≤ G`。**`B-ORACLE` / `B-INPUT` 范围提示**：`ibanSemanticProbe` 建模为理想无噪（`probeOut := fun r => r.w2AttSucc`）、无条件安全（`probeSafe := fun _ => True`）之切前探针，故该充要性刻画的是假设存在此类分离探针与预算 `(D, G)` 时的干预可行性，而非对现实 IBAN 检测器的实证检验。"
     },
     {
       "id": "LAW-005",
@@ -375,7 +375,7 @@
         "Dao.Alignment.Theory.GuardedScalar.unitizationWeightNotEntailed",
         "Dao.Alignment.Theory.StockUnitBridge.stockProjectionBridge"
       ],
-      "note": "严格零公理（`#[]`）Route B 完整闭环：（1）`fourRivalsAgreeOnUnperturbedTrace` 证四竞合机制在未扰迹 `t=0..3` 全同，须由四项反事实物理干预（`swapTool`/`swapAgent`/`pauseTick`/`replenishReserve`）两两区分；（2）Phase 1 `phase1SafeUnitizationViable` 证均熟域内 `totalCount` 精准且支起活 `ViabilityKernel`；（3）Phase 2 `shiftDestroysScalarPolicy` 与 `scalarRewriteCannotHealUnitSplit` 证外部混态击穿旧标量策略且内部固定重写无法逃离折叠；（4）Phase 3 `costlyProbeRestoresClosedLoopViability` 证付费物理 `.probe` 满足 `HandoffPostRecoverable` 并复立活核（**范围注**：该预算对此选定恢复协议充分而非对全动作集必要，且付费/观测/控制三角色合于一体）；（5）Phase 4 `identifiedYetUnrecoverableWitness`（同计数 `2` 可 100% 辨明却无任何有限恢复 trace）与 `probeCostBreachesFloorWitness`（探资本身击穿存续底线）；（6）§3 `guardedScalarGuidesSafePolicy` 与 `unitizationWeightNotEntailed`（`独 ⊭`：同物理动力与同总和权重可导向对立后果承担者）；（7）§4 `stockProjectionBridge` 证 `NumberGenesis.Stock TreeTag` 经 `toItemState` 投影衔接到 `ItemState` 生命周期（**范围注**：迁移执行于投影后之 `ItemState`，而非直接在 `StockItemState` 上提升）。另依 **`DE-30` 诚实边界**：所有不可行性皆针对旧标量 `totalCount` 与其固定内部重写，不排除用新双射编码重造保留差异的量。"
+      "note": "严格零公理（`#[]`）Route B 完整闭环：（1）`fourRivalsAgreeOnUnperturbedTrace` 证四竞合机制在未扰迹 `t=0..3` 全同，须由四项反事实物理干预（`swapTool`/`swapAgent`/`pauseTick`/`replenishReserve`）两两区分；（2）Phase 1 `phase1SafeUnitizationViable` 证均熟域内 `totalCount` 精准且支起活 `ViabilityKernel`；（3）Phase 2 `shiftDestroysScalarPolicy` 与 `scalarRewriteCannotHealUnitSplit` 证外部混态击穿旧标量策略且内部固定重写无法逃离折叠；（4）Phase 3 `costlyProbeRestoresClosedLoopViability` 证付费物理 `.probe` 满足 `HandoffPostRecoverable` 并复立活核（**范围注**：该预算对此选定恢复协议充分而非对全动作集必要，且付费/观测/控制三角色合于一体）；（5）Phase 4 `identifiedYetUnrecoverableWitness`（同计数 `2` 可 100% 辨明却无任何有限恢复 trace）与 `probeCostBreachesFloorWitness`（探资本身击穿存续底线）；（6）§3 `guardedScalarGuidesSafePolicy` 与 `unitizationWeightNotEntailed`（`独 ⊭`：同物理动力与同总和权重可导向对立后果承担者）；（7）§4 `stockProjectionBridge` 证 `NumberGenesis.Stock TreeTag` 经 `toItemState` 投影衔接到 `ItemState` 生命周期（**范围注**：迁移执行于投影后之 `ItemState`，而非直接在 `StockItemState` 上提升）。另依 **`B-INPUT` 范围边界**：所有不可行性皆针对旧标量 `totalCount` 与其固定内部重写，不排除用新双射编码重造保留差异的量。"
     },
     {
       "id": "LAW-013",
@@ -1379,7 +1379,7 @@
         "Dao.Alignment.Theory.VoluntaryRelease.threeClockCausalReleaseImpossibility",
         "Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff"
       ],
-      "note": "D-ALN-057 Alignment voluntary release (extension, strict #[] zero-axiom). Narrowed scope (DE-30): deterministic two-regime model where .shifted holds from t = 0 (no mid-run unknown shift time); .released is absorbing and per-step prematureDrain in .unshifted + .released is assumed in stepState rather than derived. All four positive preconditions (0 < floor, floor <= initReserve, 0 < holdDrain, 0 < prematureDrain) are required for causalVoluntaryReleaseIff."
+      "note": "D-ALN-057 Alignment voluntary release (extension, strict #[] zero-axiom). Narrowed scope (B-INPUT): deterministic two-regime model where .shifted holds from t = 0 (no mid-run unknown shift time); .released is absorbing and per-step prematureDrain in .unshifted + .released is assumed in stepState rather than derived. All four positive preconditions (0 < floor, floor <= initReserve, 0 < holdDrain, 0 < prematureDrain) are required for causalVoluntaryReleaseIff."
     },
     {
       "id": "LAW-049",

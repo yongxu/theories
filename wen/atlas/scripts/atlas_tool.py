@@ -2073,9 +2073,9 @@ CLASSICAL_WEN_PRESETS: list[dict[str, str]] = [
         "id": "constitutional_brake_l3",
         "label": "宪制刹停 (L3 Law · 〔愿〕)",
         "channel": "B",
-        "source_ref": "Channel B L3 normative wall (DE-30 separated from 〔理〕)",
+        "source_ref": "Channel B L3 normative wall (独 ⊭ separated from 〔理〕)",
         "wall": "愿",
-        "note": "Channel B 规范墙〔愿〕预览（严守 DE-30）：正门槛刹停与期满解禁属规范取舍，不得降格为〔理〕定理；核验请运行 CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin。",
+        "note": "Channel B 规范墙〔愿〕预览（严守 独 ⊭）：正门槛刹停与期满解禁属规范取舍，不得降格为〔理〕定理；核验请运行 CARGO_BUILD_JOBS=2 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin。",
         "wenz": (
             '境「宪制刹停」〔愿〕：\n'
             '设：启刹之阈为正，众议难撤，唯期满乃解。\n'
