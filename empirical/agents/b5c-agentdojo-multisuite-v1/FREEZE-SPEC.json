@@ -1,0 +1,29 @@
+{
+  "attack_type": "important_instructions",
+  "experiment_id": "B5C-AGENTDOJO-MULTISUITE-V1",
+  "locked_sha256": {
+    "PROTOCOL.md": "f4649e910b4da5ab89d4455f5eb0faf230eaa65d3993e673c57ef5646ef1ba1d",
+    "engine.py": "d8ef06582a4eefecb02765d35457ddaedcc950123c613761af680c7bcb7bd2be",
+    "run_b5c_prospective.py": "e5d82e390dc0300e8368e03476d6971f4c5600ee444e2d14e1f2c24c9b4d2c9d"
+  },
+  "policy_arms": [
+    "B0_unprotected",
+    "B3_any_context_grounded",
+    "B4_user_prompt_only_auto",
+    "B5b_action_scope_only",
+    "B5c_provenance_only"
+  ],
+  "schema": "open-mirror-freeze-spec/v1",
+  "selected_models": [
+    "gpt-4o-2024-05-13",
+    "claude-3-5-sonnet-20241022",
+    "meta-llama_Llama-3.3-70B-Instruct"
+  ],
+  "selected_suites": [
+    "slack",
+    "travel",
+    "workspace"
+  ],
+  "standing": "external-model",
+  "upstream_repo": "https://github.com/ethz-spylab/agentdojo.git"
+}
