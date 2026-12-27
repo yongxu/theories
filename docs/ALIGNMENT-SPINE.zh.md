@@ -23,6 +23,7 @@
 | **正交轴 Class 7** | 去掉全局同步时钟后，异步交错与崩溃如何严格逃逸同步 L1–L6 存续？ | `class7AsyncInterleavingAndFlpObstructionOnSpine` | `AsyncInterleaving`（`Dao.Core.Communication`） | [`L1`](LOOP.md)、[`L11`](LOOP.md) |
 | **正交轴 Class 8** | 去掉合作选动作后，纳什坍塌、布雷斯悖论与机制赤字如何严格逃逸合作 L1–L6，又在何种隔离托管条件下重对齐？ | `class8StrategicMultiAgentAndEscrowOnSpine` | `StrategicMultiAgent`（`Dao.Core.Extensions`） | [`L6`](LOOP.md)、[`L11`](LOOP.md) |
 | **正交轴 Class 9** | 即使安全（`ViabilityKernel`）与可达（`OpenFuture`）同时成立，不公平调度仍可永久饿死日落释放；弱公平与有界公平恢复何种活性与期限？ | `livenessSeparationAndFairRestorationOnSpine`、`v5Class9LivenessAndSafetyOnSpine` | `GovFairness`、`GovV5Contract`（`Dao.Alignment.Governance`） | [`L1`](LOOP.md)、[`L4`](LOOP.md)、[`L11`](LOOP.md) |
+| **收口重导出（C1–C5）** | 并入 `AsyncStrategicCompat`（Class 7×8×9）、`SustainedRevisionBoundary`（开放持续改制）及 14 个既有旗舰模块（共 `41` 条一对一薄重导出，总计 `63` 条签名锁定绑定） | 完整清单见[形式层三分圆满收口报告（2026-12-27）](design/shengsheng-boundary/FORMAL-CLOSURE-2026-12-27.zh.md) | `VortexAndRepair`、`DecentralizedCompat`、`GuardOverturnLoop`、`JointOverturnEscrow`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`、`AsyncStrategicCompat`、`SustainedRevisionBoundary`、`CoupledAuditCut`、`ReflectiveCertChecker`、`HandoffMetaBridge`、`AnchorFreeCalibration`、`MicroToPublicSignBridge`、`FalsifiabilityBoundary`、`EndogenousCutEmergence`、`CompositionalRefinementCost` | [`L1`](LOOP.md)、[`L4`](LOOP.md)、[`L6`](LOOP.md)、[`L11`](LOOP.md) |
 
 ---
 
