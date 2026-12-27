@@ -4,6 +4,47 @@
 
 use super::*;
 
+#[derive(Clone, Debug)]
+struct PatCol {
+    tm: T,
+    ty: T,
+}
+
+#[derive(Clone, Debug)]
+enum RPat {
+    Wild,
+    Var(String),
+    Ctor {
+        g: GRef,
+        ci: u16,
+        args: Vec<RPat>,
+        ih_names: Vec<String>,
+    },
+}
+
+#[derive(Clone, Debug)]
+struct PatRow {
+    orig_idx: usize,
+    pats: Vec<RPat>,
+    binds: Vec<(String, T, T)>,
+}
+
+type SpecBucket = Vec<(usize, Vec<RPat>, Vec<String>, Option<(String, T, T)>)>;
+
+fn rpat_overlap(a: &RPat, b: &RPat) -> bool {
+    match (a, b) {
+        (RPat::Wild | RPat::Var(_), _) | (_, RPat::Wild | RPat::Var(_)) => true,
+        (
+            RPat::Ctor { g: g1, ci: c1, args: a1, .. },
+            RPat::Ctor { g: g2, ci: c2, args: a2, .. },
+        ) => g1 == g2 && c1 == c2 && rpats_slice_overlap(a1, a2),
+    }
+}
+
+fn rpats_slice_overlap(a: &[RPat], b: &[RPat]) -> bool {
+    a.len() == b.len() && a.iter().zip(b.iter()).all(|(x, y)| rpat_overlap(x, y))
+}
+
 impl<'v> Lowerer<'v> {
     pub(super) fn extract_eq_args_utm(
         &mut self,
@@ -385,10 +426,62 @@ impl<'v> Lowerer<'v> {
         expected: Option<&UTm>,
         pos: usize,
     ) -> R<UTm> {
+        let is_multi = arms.iter().any(|a| a.pats.len() > 1);
+        let uses_pat_matrix = is_multi || arms.iter().any(|a| !a.pats.is_empty());
+        if uses_pat_matrix {
+            let s_tms = if is_multi {
+                let GenTerm::Construct(scruts) = scrutinee else {
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, "多对象「析」的被析项列表无效"));
+                };
+                let mut out = Vec::with_capacity(scruts.len());
+                for s in scruts {
+                    let su = self.lower_term_bidir(mctx, univs, self_ind, sc, s, None, pos)?;
+                    let stm = mctx
+                        .zonk_tm_at(&su, sc.ctx.len())
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                    out.push(stm);
+                }
+                out
+            } else {
+                let su = self.lower_term_bidir(mctx, univs, self_ind, sc, scrutinee, None, pos)?;
+                let stm = mctx
+                    .zonk_tm_at(&su, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                vec![stm]
+            };
+            let explicit_motive = if motive.is_omitted() {
+                None
+            } else {
+                let mu = self.lower_term_bidir(mctx, univs, self_ind, sc, motive, None, pos)?;
+                Some(
+                    mctx.zonk_tm_at(&mu, sc.ctx.len())
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?,
+                )
+            };
+            let out_tm = self.compile_match_entry(
+                mctx,
+                univs,
+                self_ind,
+                sc,
+                &s_tms,
+                arms,
+                explicit_motive,
+                expected,
+                pos,
+            )?;
+            return Ok(UTm::from_tm(&out_tm));
+        }
+
         let s_u = self.lower_term_bidir(mctx, univs, self_ind, sc, scrutinee, None, pos)?;
         let s_tm = mctx
             .zonk_tm_at(&s_u, sc.ctx.len())
             .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+
+        let concrete_exp = expected.and_then(|eu| {
+            let z = mctx.zonk_utm_at(eu, sc.ctx.len()).ok()?;
+            if z.has_any_meta() { None } else { z.to_tm().ok() }
+        });
+        let mut inferred_seeds: Vec<(usize, usize, T)> = Vec::new();
 
         let m_tm = if motive.is_omitted() {
             let mut zctx = zonked_ctx(mctx, sc);
@@ -408,61 +501,15 @@ impl<'v> Lowerer<'v> {
                 .sem
                 .ind(*sg)
                 .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-            if expected.is_none() {
-                if sinfo.indices > 0 || arms.is_empty() {
-                    return Err(GeneralError::new("E-GEN-MATCH", pos, "省略「归 motive」时需要期望目标类型"));
-                }
-                // Synthesize a common non-dependent motive by inferring the first arm's type.
-                let first_arm = &arms[0];
-                let Some(LocalTarget::Ctor(cg, ci)) = self.resolve(&first_arm.ctor) else {
-                    return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「{}」不是构造子", first_arm.ctor)));
-                };
-                if cg != *sg {
-                    return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「{}」不是被析归纳类型的构造子", first_arm.ctor)));
-                }
-                let ls: Vec<Level> = match &*sh {
-                    Tm::Const(_, lv) => lv.iter().cloned().collect(),
-                    _ => Vec::new(),
-                };
-                let params_tm = sargs[..sinfo.params].to_vec();
-                let cs = &sinfo.ctors[ci as usize];
-                let vars = sc.vars(&first_arm.binders);
-                let dummy_m = mk(Tm::Lam(sty.clone(), mk(Tm::Sort(Level::Zero))));
-                let doms = self.push_match_arm_binders(
-                    sc, *sg, ci, &ls, &params_tm, &dummy_m, cs, sinfo.params, &vars, pos,
-                )?;
-                let mut inner_zctx = zonked_ctx(mctx, sc);
-                let res = self.lower_term_bidir(mctx, univs, self_ind, sc, &first_arm.body, None, pos);
-                let arm_ty_res = res.and_then(|u| {
-                    let btm = mctx.zonk_tm_at(&u, sc.ctx.len()).map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-                    inner_zctx = zonked_ctx(mctx, sc);
-                    let inf = self.sem.infer(&mut inner_zctx, &btm, 0).map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                    for vi in 0..doms.len() {
-                        if has_var(&inf, vi as u32, 0, self.sem.steps()).unwrap_or(true) {
-                            return Err(GeneralError::new("E-GEN-MATCH", pos, "省略「归 motive」时分支类型依赖内部绑定变量"));
-                        }
-                    }
-                    unshift(&inf, doms.len() as u32, 0, 0, self.sem.steps())
-                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))
-                });
-                sc.pop(doms.len());
-                let res_ty = arm_ty_res?;
-                let mbody = shift(&res_ty, 1, 0, 0, self.sem.steps())
-                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
-                mk(Tm::Lam(sty, mbody))
-            } else {
-                let exp_u = expected.unwrap();
-                let exp_tm = mctx
-                    .zonk_tm_at(exp_u, sc.ctx.len())
-                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+            if let Some(exp_tm) = concrete_exp.as_ref() {
                 if sinfo.indices == 0 {
                     // Abstract scrutinee out of `exp_tm` if it occurs; otherwise constant motive.
-                    let (mbody, _) = abstract_all_tm(&exp_tm, &s_tm, 0, 0, self.sem.steps())
+                    let (mbody, _) = abstract_all_tm(exp_tm, &s_tm, 0, 0, self.sem.steps())
                         .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
                     mk(Tm::Lam(sty, mbody))
                 } else {
                     // Indexed inductive: build non-dependent motive over indices + scrutinee.
-                    let mut mbody = shift(&exp_tm, (sinfo.indices + 1) as u32, 0, 0, self.sem.steps())
+                    let mut mbody = shift(exp_tm, (sinfo.indices + 1) as u32, 0, 0, self.sem.steps())
                         .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
                     mbody = mk(Tm::Lam(sty, mbody));
                     for idx_tm in sargs[sinfo.params..].iter().rev() {
@@ -474,6 +521,128 @@ impl<'v> Lowerer<'v> {
                     }
                     mbody
                 }
+            } else {
+                if sinfo.indices > 0 || arms.is_empty() {
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, "省略「归 motive」时需要期望目标类型"));
+                }
+                // Synthesize a common non-dependent motive by inferring a seed arm's type
+                // (preferring a non-recursive branch when available) and unifying across all arms.
+                let ls: Vec<Level> = match &*sh {
+                    Tm::Const(_, lv) => lv.iter().cloned().collect(),
+                    _ => Vec::new(),
+                };
+                let params_tm = sargs[..sinfo.params].to_vec();
+                let seed_pos = arms
+                    .iter()
+                    .position(|a| {
+                        matches!(self.resolve(&a.ctor), Some(LocalTarget::Ctor(cg, ci))
+                            if cg == *sg && sinfo.ctors.get(ci as usize).is_some_and(|c| c.rec.is_empty()))
+                    })
+                    .unwrap_or(0);
+                let seed_arm = &arms[seed_pos];
+                let Some(LocalTarget::Ctor(cg, ci)) = self.resolve(&seed_arm.ctor) else {
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「{}」不是构造子", seed_arm.ctor)));
+                };
+                if cg != *sg {
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「{}」不是被析归纳类型的构造子", seed_arm.ctor)));
+                }
+                let cs = &sinfo.ctors[ci as usize];
+                let vars = sc.vars(&seed_arm.binders);
+                let dummy_m = mk(Tm::Lam(sty.clone(), mk(Tm::Sort(Level::Zero))));
+                let doms = self.push_match_arm_binders(
+                    sc, *sg, ci, &ls, &params_tm, &dummy_m, cs, sinfo.params, &vars, pos,
+                )?;
+                let outer_ctx_len = sc.ctx.len() - doms.len();
+                let res_sort = mctx.fresh_level_meta();
+                let res_meta = mctx.fresh_term_meta(outer_ctx_len, UTm::Sort(ULevel::Meta(res_sort)));
+                let res_u = UTm::Meta(res_meta, Vec::new());
+                let res_shifted = res_u
+                    .shift(doms.len() as u32, 0, 0)
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e.msg))?;
+                let seed_res = self.lower_term_bidir(
+                    mctx, univs, self_ind, sc, &seed_arm.body, Some(&res_shifted), pos,
+                );
+                let seed_u = match seed_res {
+                    Ok(u) => {
+                        let inf_u = match self.infer_utm(mctx, sc, &u, pos) {
+                            Ok(t) => t,
+                            Err(e) => { sc.pop(doms.len()); return Err(e); }
+                        };
+                        let inner_zctx = zonked_ctx(mctx, sc);
+                        if let Err(e) = mctx.unify_tm(&mut self.sem, &inner_zctx, &inf_u, &res_shifted) {
+                            sc.pop(doms.len());
+                            return Err(GeneralError::new("E-GEN-MATCH", pos, format!("省略「归 motive」时分支类型推断失败: {}", e.msg)));
+                        }
+                        u
+                    }
+                    Err(e) => {
+                        sc.pop(doms.len());
+                        return Err(e);
+                    }
+                };
+                sc.pop(doms.len());
+                // If `res_u` still contains unsolved metavariables (e.g. arm 0 is `无箱 _`),
+                // check remaining non-recursive arms sharing `res_u` so they can solve them.
+                let mut pre_checked: Vec<(usize, usize, Vec<T>, UTm)> = Vec::new();
+                if cs.rec.is_empty() {
+                    pre_checked.push((ci as usize, seed_pos, doms, seed_u));
+                }
+                if mctx.zonk_tm_at(&res_u, outer_ctx_len).is_err() {
+                    for (oidx, arm) in arms.iter().enumerate() {
+                        if oidx == seed_pos { continue; }
+                        let Some(LocalTarget::Ctor(acg, aci)) = self.resolve(&arm.ctor) else { continue; };
+                        if acg != *sg { continue; }
+                        let acs = &sinfo.ctors[aci as usize];
+                        if !acs.rec.is_empty() { continue; }
+                        let avars = sc.vars(&arm.binders);
+                        let adoms = self.push_match_arm_binders(
+                            sc, *sg, aci, &ls, &params_tm, &dummy_m, acs, sinfo.params, &avars, pos,
+                        )?;
+                        let a_res_shifted = res_u
+                            .shift(adoms.len() as u32, 0, 0)
+                            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e.msg))?;
+                        let a_res = self.lower_term_bidir(
+                            mctx, univs, self_ind, sc, &arm.body, Some(&a_res_shifted), pos,
+                        );
+                        let au = match a_res {
+                            Ok(u) => {
+                                let inf_u = match self.infer_utm(mctx, sc, &u, pos) {
+                                    Ok(t) => t,
+                                    Err(e) => { sc.pop(adoms.len()); return Err(e); }
+                                };
+                                let inner_zctx = zonked_ctx(mctx, sc);
+                                if let Err(e) = mctx.unify_tm(&mut self.sem, &inner_zctx, &inf_u, &a_res_shifted) {
+                                    sc.pop(adoms.len());
+                                    return Err(GeneralError::new("E-GEN-MATCH", pos, format!("省略「归 motive」时分支类型不一致: {}", e.msg)));
+                                }
+                                u
+                            }
+                            Err(e) => {
+                                sc.pop(adoms.len());
+                                return Err(e);
+                            }
+                        };
+                        sc.pop(adoms.len());
+                        pre_checked.push((aci as usize, oidx, adoms, au));
+                    }
+                }
+                let res_ty = mctx
+                    .zonk_tm_at(&res_u, outer_ctx_len)
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+                for (pci, poidx, pdoms, pu) in pre_checked {
+                    if let Ok(bt) = mctx.zonk_tm_at(&pu, outer_ctx_len + pdoms.len()) {
+                        inferred_seeds.push((pci, poidx, wrap_lam(&pdoms, bt)));
+                    }
+                }
+                if let Some(eu) = expected {
+                    let outer_u = UTm::from_tm(&res_ty);
+                    let zctx_now = zonked_ctx(mctx, sc);
+                    mctx.unify_tm(&mut self.sem, &zctx_now, &outer_u, eu)
+                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, format!("「析」推断结果类型与期望不符: {}", e.msg)))?;
+                }
+                let mbody = shift(&res_ty, 1, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                mk(Tm::Lam(sty, mbody))
             }
         } else {
             let mu = self.lower_term_bidir(mctx, univs, self_ind, sc, motive, None, pos)?;
@@ -503,8 +672,15 @@ impl<'v> Lowerer<'v> {
         let mut minors: Vec<Option<T>> = vec![None; nc];
         for (ci, maybe_idx) in by_ctor.iter().enumerate() {
             let Some(orig_idx) = maybe_idx else {
-                return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「析」缺少第 {ci} 个构造子分支")));
+                let cname = self
+                    .resolve_gref_name(g, Some(ci as u16), false, pos)
+                    .unwrap_or_else(|_| format!("第 {ci} 个构造子"));
+                return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「析」缺少构造子「{cname}」分支")));
             };
+            if let Some((_, _, seed_minor)) = inferred_seeds.iter().find(|(sci, sorig, _)| *sci == ci && *sorig == *orig_idx) {
+                minors[ci] = Some(seed_minor.clone());
+                continue;
+            }
             let arm = &arms[*orig_idx];
             let cs = &info.ctors[ci];
             let vars = sc.vars(&arm.binders);
@@ -514,6 +690,19 @@ impl<'v> Lowerer<'v> {
             let arm_exp = self.compute_arm_expected(&m_tm, g, ci as u16, &ls, &params_tm, cs, doms.len(), sc, pos);
             let res = self.lower_term_bidir(mctx, univs, self_ind, sc, &arm.body, arm_exp.as_ref(), pos);
             let arm_bt = res.and_then(|u| {
+                if motive.is_omitted() {
+                    if let Some(exp_u) = arm_exp.as_ref() {
+                        let inf_u = self.infer_utm(mctx, sc, &u, pos)?;
+                        let inner_zctx = zonked_ctx(mctx, sc);
+                        mctx.unify_tm(&mut self.sem, &inner_zctx, &inf_u, exp_u).map_err(|e| {
+                            GeneralError::new(
+                                "E-GEN-MATCH",
+                                pos,
+                                format!("「析」分支「{}」类型与动机不一致: {}", arm.ctor, e.msg),
+                            )
+                        })?;
+                    }
+                }
                 mctx.zonk_tm_at(&u, sc.ctx.len())
                     .map_err(|e| GeneralError::new(e.code, pos, e.msg))
             });
@@ -528,6 +717,788 @@ impl<'v> Lowerer<'v> {
         all.extend(idx_tm);
         all.push(s_tm);
         Ok(UTm::from_tm(&apps(mk(Tm::Rec(g, rec_ls)), &all)))
+    }
+
+    // ------------------------------------------------------------ Pattern-matrix compiler (`析` Tier 1)
+
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn compile_match_entry(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        s_tms: &[T],
+        arms: &[super::notation::GenArm],
+        explicit_motive: Option<T>,
+        expected: Option<&UTm>,
+        pos: usize,
+    ) -> R<T> {
+        if arms.is_empty() {
+            return Err(GeneralError::new("E-GEN-MATCH", pos, "「析」至少需要一个分支"));
+        }
+        let is_multi = s_tms.len() > 1;
+        if is_multi && explicit_motive.is_some() {
+            return Err(GeneralError::new(
+                "E-GEN-MATCH",
+                pos,
+                "多对象「析」暂不支持显式「归 motive」，请省略「归」以自动推断或依赖抽象",
+            ));
+        }
+
+        // Validate single trailing wildcard rule (Rule A1).
+        let is_all_wild_arm = |a: &super::notation::GenArm| {
+            !a.pats.is_empty() && a.pats.iter().all(|p| matches!(p, super::notation::GenPat::Wild))
+        };
+        let mut trailing_wild_idx: Option<usize> = None;
+        for (idx, arm) in arms.iter().enumerate() {
+            if is_all_wild_arm(arm) {
+                if idx + 1 != arms.len() {
+                    return Err(GeneralError::new(
+                        "E-GEN-MATCH",
+                        pos,
+                        "通配分支「_」只能作为「析」的最后一个分支",
+                    ));
+                }
+                trailing_wild_idx = Some(idx);
+            }
+        }
+
+        // Build initial pattern columns.
+        let mut zctx = zonked_ctx(mctx, sc);
+        let mut cols = Vec::with_capacity(s_tms.len());
+        for s_tm in s_tms {
+            let sty = self
+                .sem
+                .infer(&mut zctx, s_tm, 0)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            let sw = self
+                .sem
+                .whnf(&zctx, &sty)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+            cols.push(PatCol { tm: s_tm.clone(), ty: sw });
+        }
+
+        // Resolve all arms into `RPat` rows and validate arities + linear bindings.
+        let mut rows = Vec::with_capacity(arms.len());
+        for (orig_idx, arm) in arms.iter().enumerate() {
+            let mut seen_vars = alloc::collections::BTreeSet::new();
+            let raw_pats: Vec<super::notation::GenPat> = if !arm.pats.is_empty() {
+                arm.pats.clone()
+            } else {
+                vec![super::notation::GenPat::Ctor {
+                    ctor: arm.ctor.clone(),
+                    args: arm
+                        .binders
+                        .iter()
+                        .map(|b| super::notation::GenPat::Var(b.clone()))
+                        .collect(),
+                }]
+            };
+            if raw_pats.len() != cols.len() {
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    format!(
+                        "「析」第 {} 个分支模式数 ({}) 与被析对象数 ({}) 不匹配",
+                        orig_idx + 1,
+                        raw_pats.len(),
+                        cols.len()
+                    ),
+                ));
+            }
+            let mut rpats = Vec::with_capacity(cols.len());
+            for (ci, gp) in raw_pats.iter().enumerate() {
+                let rp = self.resolve_gen_pat(
+                    &mut zctx,
+                    &cols[ci].ty,
+                    gp,
+                    !is_multi,
+                    &mut seen_vars,
+                    pos,
+                )?;
+                rpats.push(rp);
+            }
+            rows.push(PatRow {
+                orig_idx,
+                pats: rpats,
+                binds: Vec::new(),
+            });
+        }
+
+        // Rule A1: Reject duplicate / overlapping pairs among non-trailing-wildcard rows.
+        let non_wild_len = trailing_wild_idx.unwrap_or(rows.len());
+        for i in 0..non_wild_len {
+            for j in (i + 1)..non_wild_len {
+                if rpats_slice_overlap(&rows[i].pats, &rows[j].pats) {
+                    return Err(GeneralError::new(
+                        "E-GEN-MATCH",
+                        pos,
+                        format!(
+                            "「析」第 {} 个分支与第 {} 个分支模式重叠或重复（Rule A1）",
+                            rows[i].orig_idx + 1,
+                            rows[j].orig_idx + 1
+                        ),
+                    ));
+                }
+            }
+        }
+
+        // Resolve expected type / shared result metavariable.
+        let concrete_exp = if let Some(ref em) = explicit_motive {
+            // Single-scrutinee explicit motive: compute expected for top level only via `explicit_motive`.
+            let _ = em;
+            None
+        } else {
+            expected.and_then(|eu| {
+                let z = mctx.zonk_utm_at(eu, sc.ctx.len()).ok()?;
+                if z.has_any_meta() { None } else { z.to_tm().ok() }
+            })
+        };
+
+        let mut inferred_res_meta: Option<UTm> = None;
+        let cur_exp = if let Some(etm) = concrete_exp {
+            Some(etm)
+        } else if explicit_motive.is_none() {
+            let sort_l = mctx.fresh_level_meta();
+            let res_m = mctx.fresh_term_meta(sc.ctx.len(), UTm::Sort(ULevel::Meta(sort_l)));
+            inferred_res_meta = Some(UTm::Meta(res_m, Vec::new()));
+            None
+        } else {
+            None
+        };
+
+        let mut used_rows = vec![false; arms.len()];
+        let out_tm = self.compile_pat_matrix(
+            mctx,
+            univs,
+            self_ind,
+            sc,
+            &cols,
+            &rows,
+            arms,
+            cur_exp.as_ref(),
+            explicit_motive.as_ref(),
+            inferred_res_meta.as_ref(),
+            &mut used_rows,
+            pos,
+        )?;
+
+        // Check every arm was reachable (catches trailing `_` when already exhaustive!).
+        for (idx, used) in used_rows.iter().enumerate() {
+            if !used {
+                if trailing_wild_idx == Some(idx) {
+                    return Err(GeneralError::new(
+                        "E-GEN-MATCH",
+                        pos,
+                        "通配分支「_」不可达：所有构造子已被前面的分支覆盖",
+                    ));
+                }
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    format!("「析」第 {} 个分支不可达/冗余（Rule A1）", idx + 1),
+                ));
+            }
+        }
+
+        // Unify inferred result meta with caller's `expected` if caller passed a meta.
+        if let (Some(rm), Some(eu)) = (inferred_res_meta.as_ref(), expected) {
+            let zctx_now = zonked_ctx(mctx, sc);
+            mctx.unify_tm(&mut self.sem, &zctx_now, rm, eu)
+                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, format!("「析」推断结果类型与期望不符: {}", e.msg)))?;
+        }
+        Ok(out_tm)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn resolve_gen_pat(
+        &mut self,
+        ctx: &mut Vec<Entry>,
+        col_ty: &T,
+        pat: &super::notation::GenPat,
+        is_single_top: bool,
+        seen_vars: &mut alloc::collections::BTreeSet<String>,
+        pos: usize,
+    ) -> R<RPat> {
+        let sw = self
+            .sem
+            .whnf(ctx, col_ty)
+            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        let (sh, sargs) = spine(&sw);
+        let col_ind = match &*sh {
+            Tm::Const(g, ls) => Some((*g, ls.clone())),
+            _ => None,
+        };
+        match pat {
+            super::notation::GenPat::Wild => Ok(RPat::Wild),
+            super::notation::GenPat::Var(name) => {
+                if let Some((col_g, _)) = &col_ind {
+                    if let Some(LocalTarget::Ctor(cg, ci)) = self.resolve(name) {
+                        if cg == *col_g {
+                            let info = self
+                                .sem
+                                .ind(cg)
+                                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                            let nf = info.ctors[ci as usize].fields;
+                            if nf == 0 {
+                                return Ok(RPat::Ctor {
+                                    g: cg,
+                                    ci,
+                                    args: Vec::new(),
+                                    ih_names: Vec::new(),
+                                });
+                            }
+                            return Err(GeneralError::new(
+                                "E-GEN-MATCH",
+                                pos,
+                                format!("构造子「{name}」需要 {nf} 个参数"),
+                            ));
+                        }
+                    }
+                }
+                if is_single_top {
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「{name}」不是构造子")));
+                }
+                if name != "_" && !seen_vars.insert(name.clone()) {
+                    return Err(GeneralError::new(
+                        "E-GEN-MATCH",
+                        pos,
+                        format!("「析」同一分支中模式变量「{name}」重复绑定"),
+                    ));
+                }
+                Ok(RPat::Var(name.clone()))
+            }
+            super::notation::GenPat::Ctor { ctor, args } => {
+                let Some((col_g, ls)) = col_ind else {
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, "析之对象非归纳类型"));
+                };
+                let Some(LocalTarget::Ctor(cg, ci)) = self.resolve(ctor) else {
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, format!("「{ctor}」不是构造子")));
+                };
+                if cg != col_g {
+                    return Err(GeneralError::new(
+                        "E-GEN-MATCH",
+                        pos,
+                        format!("「{ctor}」不是被析归纳类型的构造子"),
+                    ));
+                }
+                let info = self
+                    .sem
+                    .ind(cg)
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                let cs = &info.ctors[ci as usize];
+                let nf = cs.fields;
+                let nr = cs.rec.len();
+                if args.len() != nf && args.len() != nf + nr {
+                    return Err(GeneralError::new(
+                        "E-GEN-MATCH",
+                        pos,
+                        format!(
+                            "构造子「{ctor}」模式参数数 ({}) 不匹配，实际需要 {} 个字段（可选再加 {} 个归纳假设，共 {} 个）",
+                            args.len(),
+                            nf,
+                            nr,
+                            nf + nr
+                        ),
+                    ));
+                }
+                let params_tm = &sargs[..info.params];
+                let mut cur = self
+                    .sem
+                    .ctor_type(cg, ci, &ls)
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                for pa in params_tm {
+                    let cw = self
+                        .sem
+                        .whnf(ctx, &cur)
+                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                    let Tm::Pi(_, b) = &*cw else {
+                        return Err(GeneralError::new("E-GEN-MATCH", pos, "构造子参数缺失"));
+                    };
+                    cur = crate::tm::inst(b, pa, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                }
+                let base_len = ctx.len();
+                let mut rargs = Vec::with_capacity(nf);
+                for arg in &args[..nf] {
+                    let cw = self
+                        .sem
+                        .whnf(ctx, &cur)
+                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                    let Tm::Pi(dom, cod) = &*cw else {
+                        ctx.truncate(base_len);
+                        return Err(GeneralError::new("E-GEN-MATCH", pos, "构造子字段缺失"));
+                    };
+                    let rp = self.resolve_gen_pat(ctx, dom, arg, false, seen_vars, pos);
+                    let rp = match rp {
+                        Ok(r) => r,
+                        Err(e) => {
+                            ctx.truncate(base_len);
+                            return Err(e);
+                        }
+                    };
+                    ctx.push(Entry { ty: dom.clone(), val: None });
+                    cur = cod.clone();
+                    rargs.push(rp);
+                }
+                ctx.truncate(base_len);
+                let mut ih_names = Vec::new();
+                if args.len() == nf + nr {
+                    for ih_pat in &args[nf..] {
+                        match ih_pat {
+                            super::notation::GenPat::Wild => ih_names.push(String::new()),
+                            super::notation::GenPat::Var(v) => {
+                                if v != "_" && !seen_vars.insert(v.clone()) {
+                                    return Err(GeneralError::new(
+                                        "E-GEN-MATCH",
+                                        pos,
+                                        format!("「析」同一分支中归纳假设「{v}」重复绑定"),
+                                    ));
+                                }
+                                ih_names.push(v.clone());
+                            }
+                            super::notation::GenPat::Ctor { ctor: ic, .. } => {
+                                return Err(GeneralError::new(
+                                    "E-GEN-MATCH",
+                                    pos,
+                                    format!("归纳假设位置不能使用构造子模式「{ic}」"),
+                                ));
+                            }
+                        }
+                    }
+                }
+                Ok(RPat::Ctor { g: cg, ci, args: rargs, ih_names })
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn compile_pat_matrix(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        cols: &[PatCol],
+        rows: &[PatRow],
+        arms: &[super::notation::GenArm],
+        cur_exp: Option<&T>,
+        explicit_motive: Option<&T>,
+        res_meta: Option<&UTm>,
+        used_rows: &mut [bool],
+        pos: usize,
+    ) -> R<T> {
+        let Some(first_row) = rows.first() else {
+            return Err(GeneralError::new("E-GEN-MATCH", pos, "「析」分支未覆盖所有情形"));
+        };
+        // Pick the first column where any row matches on a constructor.
+        let split_col = (0..cols.len()).find(|&ci| {
+            rows.iter().any(|r| matches!(r.pats[ci], RPat::Ctor { .. }))
+        });
+        let Some(col_idx) = split_col else {
+            // Leaf: every pattern in `rows[0]` is `Wild` or `Var`.
+            used_rows[first_row.orig_idx] = true;
+            let mut all_binds: Vec<(String, T, T)> = first_row.binds.clone();
+            for (ci, pat) in first_row.pats.iter().enumerate() {
+                if let RPat::Var(v) = pat {
+                    if v != "_" && !v.is_empty() {
+                        all_binds.push((v.clone(), cols[ci].tm.clone(), cols[ci].ty.clone()));
+                    }
+                }
+            }
+            let num_binds = all_binds.len();
+            let mut let_entries = Vec::with_capacity(num_binds);
+            for (k, (vname, val_tm, val_ty)) in all_binds.iter().enumerate() {
+                let val_s = shift(val_tm, k as u32, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                let ty_s = shift(val_ty, k as u32, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                let pushed_name = sc.var(vname);
+                sc.enter(&pushed_name, ty_s.clone(), Some(val_s.clone()));
+                let_entries.push((ty_s, val_s));
+            }
+            let leaf_exp = if let Some(etm) = cur_exp {
+                let shifted = shift(etm, num_binds as u32, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                Some(UTm::from_tm(&shifted))
+            } else if let Some(rm) = res_meta {
+                rm.shift(num_binds as u32, 0, 0).ok()
+            } else {
+                None
+            };
+            let arm_body = &arms[first_row.orig_idx].body;
+            let res = self.lower_term_bidir(mctx, univs, self_ind, sc, arm_body, leaf_exp.as_ref(), pos);
+            let outcome = res.and_then(|u| {
+                if cur_exp.is_none() {
+                    if let Some(rm_s) = leaf_exp.as_ref() {
+                        let inf_u = self.infer_utm(mctx, sc, &u, pos)?;
+                        let inner_zctx = zonked_ctx(mctx, sc);
+                        mctx.unify_tm(&mut self.sem, &inner_zctx, &inf_u, rm_s)
+                            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, format!("省略「归 motive」时分支类型不一致: {}", e.msg)))?;
+                    }
+                }
+                mctx.zonk_tm_at(&u, sc.ctx.len())
+                    .map_err(|e| GeneralError::new(e.code, pos, e.msg))
+            });
+            sc.pop(num_binds);
+            let mut out_tm = outcome?;
+            for (ty_s, val_s) in let_entries.into_iter().rev() {
+                if matches!(&*val_s, Tm::Var(_)) {
+                    out_tm = crate::tm::inst(&out_tm, &val_s, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                } else {
+                    out_tm = mk(Tm::Let(ty_s, val_s, out_tm));
+                }
+            }
+            return Ok(out_tm);
+        };
+
+        // Split on `cols[col_idx]`.
+        let col = &cols[col_idx];
+        let mut zctx = zonked_ctx(mctx, sc);
+        let sw = self
+            .sem
+            .whnf(&zctx, &col.ty)
+            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        let (sh, sargs) = spine(&sw);
+        let Tm::Const(g, ls) = &*sh else {
+            return Err(GeneralError::new("E-GEN-MATCH", pos, "析之对象非归纳类型"));
+        };
+        let (g, ls) = (*g, ls.clone());
+        let info = self
+            .sem
+            .ind(g)
+            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+        let (p, nc) = (info.params, info.ctors.len());
+        let params_tm = sargs[..p].to_vec();
+        let idx_tm = sargs[p..].to_vec();
+
+        // Check exhaustiveness upfront so missing-ctor diagnostics name the constructor directly.
+        let mut spec_rows: Vec<SpecBucket> = vec![Vec::new(); nc];
+        for (ri, row) in rows.iter().enumerate() {
+            match &row.pats[col_idx] {
+                RPat::Ctor { g: pg, ci: pci, args, ih_names } if *pg == g => {
+                    spec_rows[*pci as usize].push((ri, args.clone(), ih_names.clone(), None));
+                }
+                RPat::Ctor { .. } => {}
+                RPat::Wild => {
+                    for ci in 0..nc {
+                        let nf = info.ctors[ci].fields;
+                        spec_rows[ci].push((ri, vec![RPat::Wild; nf], Vec::new(), None));
+                    }
+                }
+                RPat::Var(v) => {
+                    let bind = if v != "_" && !v.is_empty() {
+                        Some((v.clone(), col.tm.clone(), col.ty.clone()))
+                    } else {
+                        None
+                    };
+                    for ci in 0..nc {
+                        let nf = info.ctors[ci].fields;
+                        spec_rows[ci].push((ri, vec![RPat::Wild; nf], Vec::new(), bind.clone()));
+                    }
+                }
+            }
+        }
+        for (ci, bucket) in spec_rows.iter().enumerate() {
+            if bucket.is_empty() {
+                let cname = self
+                    .resolve_gref_name(g, Some(ci as u16), false, pos)
+                    .unwrap_or_else(|_| format!("第 {ci} 个构造子"));
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    format!("「析」缺少构造子「{cname}」分支"),
+                ));
+            }
+        }
+
+        // Build motive and compile constructor minors.
+        let (m_tm, minors) = if let Some(em) = explicit_motive {
+            let minors = self.compile_all_buckets(
+                mctx, univs, self_ind, sc, g, &ls, &info, &params_tm, cols, col_idx,
+                rows, &spec_rows, arms, em, true, None, used_rows, pos,
+            )?;
+            (em.clone(), minors)
+        } else if let Some(exp_tm) = cur_exp {
+            let m = if info.indices == 0 {
+                let (mbody, _) = abstract_all_tm(exp_tm, &col.tm, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                mk(Tm::Lam(col.ty.clone(), mbody))
+            } else {
+                let mut mbody = shift(exp_tm, (info.indices + 1) as u32, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                mbody = mk(Tm::Lam(col.ty.clone(), mbody));
+                for idx_t in idx_tm.iter().rev() {
+                    let ity = self
+                        .sem
+                        .infer(&mut zctx, idx_t, 0)
+                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                    mbody = mk(Tm::Lam(ity, mbody));
+                }
+                mbody
+            };
+            let minors = self.compile_all_buckets(
+                mctx, univs, self_ind, sc, g, &ls, &info, &params_tm, cols, col_idx,
+                rows, &spec_rows, arms, &m, true, None, used_rows, pos,
+            )?;
+            (m, minors)
+        } else {
+            if info.indices > 0 {
+                return Err(GeneralError::new(
+                    "E-GEN-MATCH",
+                    pos,
+                    "省略「归 motive」时暂不支持带索引归纳类型",
+                ));
+            }
+            // Compile non-recursive constructors first so `res_meta` solves before
+            // recursive constructors need a real motive for their `ih` types.
+            let mut order: Vec<usize> = (0..nc).collect();
+            order.sort_by_key(|&ci| !info.ctors[ci].rec.is_empty());
+            let mut slots: Vec<Option<T>> = vec![None; nc];
+            let mut solved_m: Option<T> = None;
+            let dummy_m = mk(Tm::Lam(col.ty.clone(), mk(Tm::Sort(Level::Zero))));
+            for ci in order {
+                let cs = &info.ctors[ci];
+                if !cs.rec.is_empty() && solved_m.is_none() {
+                    if let Some(rm) = res_meta {
+                        if let Ok(rt) = mctx.zonk_tm_at(rm, sc.ctx.len()) {
+                            let mbody = shift(&rt, 1, 0, 0, self.sem.steps())
+                                .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                            solved_m = Some(mk(Tm::Lam(col.ty.clone(), mbody)));
+                        }
+                    }
+                }
+                let use_exp = solved_m.is_some();
+                let m_cur = solved_m.as_ref().unwrap_or(&dummy_m);
+                let rm_opt = if use_exp { None } else { res_meta };
+                let minor = self.compile_one_bucket(
+                    mctx, univs, self_ind, sc, g, &ls, &info, &params_tm, cols, col_idx,
+                    rows, ci, &spec_rows[ci], arms, m_cur, use_exp, rm_opt, used_rows, pos,
+                )?;
+                slots[ci] = Some(minor);
+            }
+            let m = if let Some(sm) = solved_m {
+                sm
+            } else {
+                let res_ty = if let Some(rm) = res_meta {
+                    mctx.zonk_tm_at(rm, sc.ctx.len())
+                        .map_err(|e| GeneralError::new(e.code, pos, e.msg))?
+                } else {
+                    return Err(GeneralError::new("E-GEN-MATCH", pos, "省略「归 motive」时未能推断目标类型"));
+                };
+                let mbody = shift(&res_ty, 1, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                mk(Tm::Lam(col.ty.clone(), mbody))
+            };
+            (m, slots.into_iter().map(Option::unwrap).collect())
+        };
+
+        // Compute `rec_ls` using `prepare_match`.
+        let zctx_now = zonked_ctx(mctx, sc);
+        let saved_ctx = core::mem::replace(&mut sc.ctx, zctx_now);
+        let prepared = self.prepare_match(sc, &col.tm, &m_tm, pos);
+        sc.ctx = saved_ctx;
+        let (_, _, _, _, _, rec_ls) = prepared?;
+
+        let mut all = params_tm;
+        all.push(m_tm);
+        all.extend(minors);
+        all.extend(idx_tm);
+        all.push(col.tm.clone());
+        Ok(apps(mk(Tm::Rec(g, rec_ls)), &all))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn compile_all_buckets(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        g: GRef,
+        ls: &[Level],
+        info: &crate::engine::IndSem,
+        params_tm: &[T],
+        cols: &[PatCol],
+        col_idx: usize,
+        rows: &[PatRow],
+        spec_rows: &[SpecBucket],
+        arms: &[super::notation::GenArm],
+        m_tm: &T,
+        use_branch_exp: bool,
+        res_meta: Option<&UTm>,
+        used_rows: &mut [bool],
+        pos: usize,
+    ) -> R<Vec<T>> {
+        let mut minors = Vec::with_capacity(spec_rows.len());
+        for (ci, bucket) in spec_rows.iter().enumerate() {
+            minors.push(self.compile_one_bucket(
+                mctx, univs, self_ind, sc, g, ls, info, params_tm, cols, col_idx,
+                rows, ci, bucket, arms, m_tm, use_branch_exp, res_meta, used_rows, pos,
+            )?);
+        }
+        Ok(minors)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn compile_one_bucket(
+        &mut self,
+        mctx: &mut MetaCtx,
+        univs: &[String],
+        self_ind: Option<&DualName>,
+        sc: &mut LowerScope,
+        g: GRef,
+        ls: &[Level],
+        info: &crate::engine::IndSem,
+        params_tm: &[T],
+        cols: &[PatCol],
+        col_idx: usize,
+        rows: &[PatRow],
+        ci: usize,
+        bucket: &SpecBucket,
+        arms: &[super::notation::GenArm],
+        m_tm: &T,
+        use_branch_exp: bool,
+        res_meta: Option<&UTm>,
+        used_rows: &mut [bool],
+        pos: usize,
+    ) -> R<T> {
+        let p = info.params;
+        let cs = &info.ctors[ci];
+        let nf = cs.fields;
+        let nr = cs.rec.len();
+        let arm_len = nf + nr;
+        let mut binder_names = vec![String::new(); arm_len];
+        if nr > 0 && bucket.len() == 1 && bucket[0].2.len() == nr {
+            for r in 0..nr {
+                binder_names[nf + r] = bucket[0].2[r].clone();
+            }
+        }
+        let doms = self.push_match_arm_binders(
+            sc, g, ci as u16, ls, params_tm, m_tm, cs, p, &binder_names, pos,
+        )?;
+        let mut child_cols = Vec::with_capacity(cols.len() - 1 + nf);
+        for (oi, c) in cols.iter().enumerate() {
+            if oi == col_idx {
+                for f in 0..nf {
+                    let fty = shift(&doms[f], (arm_len - f) as u32, 0, 0, self.sem.steps())
+                        .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                    child_cols.push(PatCol {
+                        tm: mk(Tm::Var((arm_len - 1 - f) as u32)),
+                        ty: fty,
+                    });
+                }
+            } else {
+                let ctm = shift(&c.tm, arm_len as u32, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                let cty = shift(&c.ty, arm_len as u32, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                child_cols.push(PatCol { tm: ctm, ty: cty });
+            }
+        }
+        let mut child_rows = Vec::with_capacity(bucket.len());
+        for (ri, sub_pats, ih_names, maybe_bind) in bucket {
+            let row = &rows[*ri];
+            let mut new_pats = Vec::with_capacity(row.pats.len() - 1 + nf);
+            for (oi, rp) in row.pats.iter().enumerate() {
+                if oi == col_idx {
+                    new_pats.extend(sub_pats.iter().cloned());
+                } else {
+                    new_pats.push(rp.clone());
+                }
+            }
+            let mut new_binds = Vec::with_capacity(row.binds.len() + 1 + nr);
+            for (bn, btm, bty) in &row.binds {
+                let btm_s = shift(btm, arm_len as u32, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                let bty_s = shift(bty, arm_len as u32, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                new_binds.push((bn.clone(), btm_s, bty_s));
+            }
+            if let Some((bn, btm, bty)) = maybe_bind {
+                let btm_s = shift(btm, arm_len as u32, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                let bty_s = shift(bty, arm_len as u32, 0, 0, self.sem.steps())
+                    .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                new_binds.push((bn.clone(), btm_s, bty_s));
+            }
+            if nr > 0 && ih_names.len() == nr && !(bucket.len() == 1 && !ih_names.is_empty()) {
+                for r in 0..nr {
+                    if !ih_names[r].is_empty() && ih_names[r] != "_" {
+                        let ity = shift(&doms[nf + r], (arm_len - (nf + r)) as u32, 0, 0, self.sem.steps())
+                            .map_err(|e| GeneralError::new("E-GEN-MATCH", pos, e))?;
+                        new_binds.push((ih_names[r].clone(), mk(Tm::Var((nr - 1 - r) as u32)), ity));
+                    }
+                }
+            }
+            child_rows.push(PatRow {
+                orig_idx: row.orig_idx,
+                pats: new_pats,
+                binds: new_binds,
+            });
+        }
+        let branch_exp = if use_branch_exp {
+            self.compute_branch_exp(m_tm, g, ci as u16, ls, params_tm, cs, arm_len, sc)
+        } else {
+            None
+        };
+        let child_rm = if use_branch_exp {
+            None
+        } else {
+            res_meta.and_then(|rm| rm.shift(arm_len as u32, 0, 0).ok())
+        };
+        let res = self.compile_pat_matrix(
+            mctx,
+            univs,
+            self_ind,
+            sc,
+            &child_cols,
+            &child_rows,
+            arms,
+            branch_exp.as_ref(),
+            None,
+            child_rm.as_ref(),
+            used_rows,
+            pos,
+        );
+        sc.pop(arm_len);
+        Ok(wrap_lam(&doms, res?))
+    }
+
+    /// Compute the branch expected type by β-reducing `m_tm` (when it is a `Tm::Lam`)
+    /// directly without unfolding definitions inside the goal type.
+    #[allow(clippy::too_many_arguments)]
+    fn compute_branch_exp(
+        &mut self,
+        m_tm: &T,
+        g: GRef,
+        ci: u16,
+        ls: &[Level],
+        params_tm: &[T],
+        cs: &crate::engine::CtorSem,
+        arm_binders: usize,
+        sc: &LowerScope,
+    ) -> Option<T> {
+        if let Ok(info) = self.sem.ind(g) {
+            if info.indices == 0 {
+                if let Tm::Lam(_, mbody) = &**m_tm {
+                    let mut c_app = mk(Tm::Ctor(g, ci, ls.to_vec().into()));
+                    for p in params_tm {
+                        let ps = shift(p, arm_binders as u32, 0, 0, self.sem.steps()).ok()?;
+                        c_app = app(c_app, ps);
+                    }
+                    for fi in 0..cs.fields {
+                        c_app = app(c_app, mk(Tm::Var((arm_binders - 1 - fi) as u32)));
+                    }
+                    let mbody_s = shift(mbody, arm_binders as u32, 1, 0, self.sem.steps()).ok()?;
+                    return crate::tm::inst(&mbody_s, &c_app, self.sem.steps()).ok();
+                }
+            }
+        }
+        self.compute_arm_expected(m_tm, g, ci, ls, params_tm, cs, arm_binders, sc, 0)
+            .and_then(|u| u.to_tm().ok())
     }
 
     #[allow(clippy::too_many_arguments)]

@@ -945,3 +945,346 @@ fn upgrade4_sequential_rewrite_and_transport_chains_and_rollback() {
     assert_eq!(clean_bundle.chapters[0].id, "RWC-ROLLBACK-OK");
     assert!(clean_bundle.chapters[0].dual_edition_verified);
 }
+
+// ===========================================================================
+// Wave 1 Lane B: General Pattern Matching Tier 1 (`析` upgrades)
+// ===========================================================================
+
+#[test]
+fn match_tier1_nested_wildcard_multi_scrutinee_ih_omission_and_motive_unify() {
+    let src = r#"
+篇 MATCH-T1 「析一阶升级」 「MatchTier1」。
+引 通用记法。
+
+立型 三处|ShiChan 归 三处归|ShiChan.rec : Type 0
+  | 构 晨|ShiChan.dawn : 三处
+  | 构 鸡|ShiChan.rooster : 三处
+  | 构 天|ShiChan.day : 三处。
+
+立型 晨景|ShiScene 归 晨景归|ShiScene.rec : Type 0
+  | 构 景立|ShiScene.mk (z : 然否) (x : 然否) (y : 然否) : 晨景。
+
+// 1) Nested constructor patterns + wildcard field + omitted motive
+定义 挑景|pick_scene (s : 晨景) : 然否 :=
+  析 s {
+    | 景立 (真然, x, _) => x
+    | 景立 (假然, _, y) => y
+  }。
+律曰 挑景真|pick_scene_true : 挑景 (景立 真然 假然 真然) = 假然 证 := 展。
+律曰 挑景假|pick_scene_false : 挑景 (景立 假然 假然 真然) = 真然 证 := 展。
+
+// 2) Nested recursive patterns + nat literals + single trailing `_`
+定义 减二|sub2 (n : 数) : 数 :=
+  析 n {
+    | 数继 (数继 (k)) => k
+    | _ => 0
+  }。
+律曰 减二零|sub2_0 : 减二 0 = 0 证 := 展。
+律曰 减二一|sub2_1 : 减二 1 = 0 证 := 展。
+律曰 减二三|sub2_3 : 减二 3 = 1 证 := 展。
+
+// 3) Optional trailing `ih` omission (exact `nf` binders vs `nf + nr` binders)
+定义 前驱省|pred_no_ih (n : 数) : 数 :=
+  析 n {
+    | 数零 => 0
+    | 数继 (k) => k
+  }。
+律曰 前驱省验|pred_no_ih_ok : 前驱省 4 = 3 证 := 展。
+
+定义 前驱显归|pred_explicit_motive (n : 数) : 数 :=
+  析 n 归 (λ (_ : 数) => 数) {
+    | 数零 => 0
+    | 数继 (k) => k
+  }。
+律曰 前驱显归验|pred_explicit_motive_ok : 前驱显归 2 = 1 证 := 展。
+
+定义 加二倍|double_with_ih (n : 数) : 数 :=
+  析 n {
+    | 数零 => 0
+    | 数继 (_k, ih) => 数继 (数继 ih)
+  }。
+律曰 加二倍验|double_with_ih_ok : 加二倍 3 = 6 证 := 展。
+
+// 4) Multi-scrutinee with single trailing `_` wildcard and omitted motive
+定义 同处|same_chan (a b : 三处) : 然否 :=
+  析 a, b {
+    | 晨, 晨 => 真然
+    | 鸡, 鸡 => 真然
+    | 天, 天 => 真然
+    | _ => 假然
+  }。
+律曰 同处验一|same_chan_1 : 同处 鸡 鸡 = 真然 证 := 展。
+律曰 同处验二|same_chan_2 : 同处 晨 天 = 假然 证 := 展。
+
+// 5) Improved MetaCtx motive inference: arm 0 polymorphic/hole solved by arm 1
+立型 选箱|OptBox (A : Type 0) : Type 0
+  | 构 无箱|OptBox.none : 选箱 A
+  | 构 有箱|OptBox.some (v : A) : 选箱 A。
+
+定义 选数|choose_opt (b : 然否) (n : 数) : _ :=
+  析 b {
+    | 真然 => 无箱 _
+    | 假然 => 有箱 数 n
+  }。
+律曰 选数验|choose_opt_ok : 选数 假然 5 = 有箱 数 5 证 := 展。
+"#;
+    let bundle = compile_document(src).expect("match tier 1 suite must compile");
+    let ch = &bundle.chapters[0];
+    assert_eq!(ch.wall_bits, 0);
+    assert!(ch.dual_edition_verified);
+}
+
+#[test]
+fn match_tier1_rule_a1_negatives_and_named_missing_ctors() {
+    // 1. Missing constructor error names the actual constructor (NOT `第 1 个构造子`)
+    let e_miss = compile_document(
+        "篇 MT-N1。 定义 bad (b : 然否) : 数 := 析 b 归 (λ (_ : 然否) => 数) { | 真然 => 0 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_miss.code, "E-GEN-MATCH", "got {e_miss}");
+    assert!(
+        e_miss.msg.contains("假然"),
+        "expected missing ctor name `假然`, got: {}",
+        e_miss.msg
+    );
+
+    let e_miss_bidir = compile_document(
+        "篇 MT-N1B。 定义 bad (b : 然否) : 数 := 析 b { | 真然 => 0 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_miss_bidir.code, "E-GEN-MATCH", "got {e_miss_bidir}");
+    assert!(
+        e_miss_bidir.msg.contains("假然"),
+        "expected missing ctor name `假然`, got: {}",
+        e_miss_bidir.msg
+    );
+
+    // 2. Non-trailing `_` wildcard refused
+    let e_non_trail = compile_document(
+        "篇 MT-N2。 定义 bad (b : 然否) : 数 := 析 b { | _ => 0 | 真然 => 1 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_non_trail.code, "E-GEN-MATCH", "got {e_non_trail}");
+
+    // 3. Multiple `_` wildcard arms refused
+    let e_multi_wild = compile_document(
+        "篇 MT-N3。 定义 bad (b : 然否) : 数 := 析 b { | _ => 0 | _ => 1 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_multi_wild.code, "E-GEN-MATCH", "got {e_multi_wild}");
+
+    // 4. Redundant trailing `_` when all constructors already covered refused
+    let e_redun_wild = compile_document(
+        "篇 MT-N4。 定义 bad (b : 然否) : 数 := 析 b { | 真然 => 0 | 假然 => 1 | _ => 2 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_redun_wild.code, "E-GEN-MATCH", "got {e_redun_wild}");
+
+    // 5. Partial overlap under Rule A1 refused
+    let e_overlap = compile_document(
+        "篇 MT-N5。 定义 bad (a b : 然否) : 数 := 析 a, b { | 真然, _ => 0 | _, 真然 => 1 | _, _ => 2 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_overlap.code, "E-GEN-MATCH", "got {e_overlap}");
+
+    // 6. Duplicate nested row refused
+    let e_dup_nested = compile_document(
+        r#"
+篇 MT-N6。
+立型 晨景 : Type 0 | 构 景立 (z x y : 然否) : 晨景。
+定义 bad (s : 晨景) : 然否 :=
+  析 s {
+    | 景立 (真然, x, _y) => x
+    | 景立 (真然, _a, b) => b
+    | _ => 假然
+  }。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_dup_nested.code, "E-GEN-MATCH", "got {e_dup_nested}");
+
+    // 7. Wrong arity on recursive ctor (neither `nf` nor `nf + nr`) refused
+    let e_arity = compile_document(
+        r#"
+篇 MT-N7。
+立型 树 : Type 0
+  | 构 叶 : 树
+  | 构 枝 (v : 数) (l : 树) (r : 树) : 树。
+定义 bad (t : 树) : 数 :=
+  析 t {
+    | 叶 => 0
+    | 枝 (v, _l, _r, _ih1) => v
+  }。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_arity.code, "E-GEN-MATCH", "got {e_arity}");
+
+    // 8. Non-linear duplicate variable name inside one pattern arm refused
+    let e_nonlin = compile_document(
+        r#"
+篇 MT-N8。
+立型 对 : Type 0 | 构 对立 (a b : 然否) : 对。
+定义 bad (p : 对) : 然否 := 析 p { | 对立 (x, x) => x }。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_nonlin.code, "E-GEN-MATCH", "got {e_nonlin}");
+
+    // 9. Multi-scrutinee pattern arity mismatch refused
+    let e_multi_arity = compile_document(
+        "篇 MT-N9。 定义 bad (a b : 然否) : 数 := 析 a, b { | 真然 => 0 | _ => 1 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_multi_arity.code, "E-GEN-MATCH", "got {e_multi_arity}");
+
+    // 10. Omitted-motive arm type mismatch refused
+    let e_arm_mismatch = compile_document(
+        "篇 MT-N10。 定义 bad (b : 然否) : _ := 析 b { | 真然 => 0 | 假然 => 真然 }。",
+    )
+    .unwrap_err();
+    assert_eq!(e_arm_mismatch.code, "E-GEN-MATCH", "got {e_arm_mismatch}");
+
+    // 11. Prop large elimination gate still enforced on `析`
+    let e_prop_elim = compile_document(
+        "篇 MT-N11。 引 通用记法。 定义 bad (h : ∃ (x : 数), x = 0) : 数 := 析 h { | 有立 (x, _hx) => x }。",
+    )
+    .unwrap_err();
+    assert!(
+        matches!(e_prop_elim.code, "E-GEN-KERNEL" | "E-GEN-MATCH"),
+        "Prop large elim via 析 must be refused, got {e_prop_elim}"
+    );
+}
+
+#[test]
+fn match_tier1_dogfood_shi_intervention_identical_face_id() {
+    // Original nested `析 ... 归 ...` block from `wen/examples/general/shi_intervention.gwen`
+    // (lines 149–212: `三处`, `景读`, `景换`, `景换中`, `景换外`).
+    let orig = r#"
+篇 DOGFOOD-SHI 「公鸡模型」 「DogfoodShi」。
+引 通用记法。
+
+立型 三处|ShiChan 归 三处归|ShiChan.rec : Type 0
+  | 构 晨|ShiChan.dawn : 三处
+  | 构 鸡|ShiChan.rooster : 三处
+  | 构 天|ShiChan.day : 三处。
+
+立型 晨景|ShiScene 归 晨景归|ShiScene.rec : Type 0
+  | 构 景立|ShiScene.mk (z : 然否) (x : 然否) (y : 然否) : 晨景。
+
+定义 景读|shi_scene_read (i : 三处) (s : 晨景) : 然否 :=
+  析 s 归 (λ (_ : 晨景) => 然否) {
+    | 景立 (z x y) => 析 i 归 (λ (_ : 三处) => 然否) {
+        | 晨 () => z
+        | 鸡 () => x
+        | 天 () => y
+      }
+  }。
+
+定义 景换|shi_scene_override (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  晨景 → 然否 :=
+  析 i 归 (λ (_ : 三处) => 晨景 → 然否) {
+    | 晨 () => 析 j 归 (λ (_ : 三处) => 晨景 → 然否) {
+        | 晨 () => m
+        | 鸡 () => sys 鸡
+        | 天 () => sys 天
+      }
+    | 鸡 () => 析 j 归 (λ (_ : 三处) => 晨景 → 然否) {
+        | 晨 () => sys 晨
+        | 鸡 () => m
+        | 天 () => sys 天
+      }
+    | 天 () => 析 j 归 (λ (_ : 三处) => 晨景 → 然否) {
+        | 晨 () => sys 晨
+        | 鸡 () => sys 鸡
+        | 天 () => m
+      }
+  }。
+
+律曰 景换中|shi_scene_override_eq (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) :
+  景换 sys i m i = m
+  证 := 析 i 归 (λ (k : 三处) => 景换 sys k m k = m) {
+    | 晨 () => 展
+    | 鸡 () => 展
+    | 天 () => 展
+  }。
+
+律曰 景换外|shi_scene_override_ne (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  ¬ (j = i) → 景换 sys i m j = sys j
+  证 := 析 i 归 (λ (k : 三处) => ¬ (j = k) → 景换 sys k m j = sys j) {
+    | 晨 () => 析 j 归 (λ (l : 三处) => ¬ (l = 晨) → 景换 sys 晨 m l = sys l) {
+        | 晨 () => λ (h : ¬ (晨 = 晨)) => 空消命 (景换 sys 晨 m 晨 = sys 晨) (h 展)
+        | 鸡 () => λ (_ : ¬ (鸡 = 晨)) => 展
+        | 天 () => λ (_ : ¬ (天 = 晨)) => 展
+      }
+    | 鸡 () => 析 j 归 (λ (l : 三处) => ¬ (l = 鸡) → 景换 sys 鸡 m l = sys l) {
+        | 晨 () => λ (_ : ¬ (晨 = 鸡)) => 展
+        | 鸡 () => λ (h : ¬ (鸡 = 鸡)) => 空消命 (景换 sys 鸡 m 鸡 = sys 鸡) (h 展)
+        | 天 () => λ (_ : ¬ (天 = 鸡)) => 展
+      }
+    | 天 () => 析 j 归 (λ (l : 三处) => ¬ (l = 天) → 景换 sys 天 m l = sys l) {
+        | 晨 () => λ (_ : ¬ (晨 = 天)) => 展
+        | 鸡 () => λ (_ : ¬ (鸡 = 天)) => 展
+        | 天 () => λ (h : ¬ (天 = 天)) => 空消命 (景换 sys 天 m 天 = sys 天) (h 展)
+      }
+  }。
+"#;
+
+    // Shrunk Tier 1 version: zero `归 (...)` motives, multi-scrutinee `析 i, j`,
+    // nested `景立 (z, x, y)` pattern, and trailing `_` wildcard.
+    let shrunk = r#"
+篇 DOGFOOD-SHI 「公鸡模型」 「DogfoodShi」。
+引 通用记法。
+
+立型 三处|ShiChan 归 三处归|ShiChan.rec : Type 0
+  | 构 晨|ShiChan.dawn : 三处
+  | 构 鸡|ShiChan.rooster : 三处
+  | 构 天|ShiChan.day : 三处。
+
+立型 晨景|ShiScene 归 晨景归|ShiScene.rec : Type 0
+  | 构 景立|ShiScene.mk (z : 然否) (x : 然否) (y : 然否) : 晨景。
+
+定义 景读|shi_scene_read (i : 三处) (s : 晨景) : 然否 :=
+  析 s, i {
+    | 景立 (z, _x, _y), 晨 => z
+    | 景立 (_z, x, _y), 鸡 => x
+    | 景立 (_z, _x, y), 天 => y
+  }。
+
+定义 景换|shi_scene_override (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  晨景 → 然否 :=
+  析 i, j {
+    | 晨, 晨 => m | 晨, 鸡 => sys 鸡 | 晨, 天 => sys 天
+    | 鸡, 晨 => sys 晨 | 鸡, 鸡 => m | 鸡, 天 => sys 天
+    | 天, 晨 => sys 晨 | 天, 鸡 => sys 鸡 | 天, 天 => m
+  }。
+
+律曰 景换中|shi_scene_override_eq (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) :
+  景换 sys i m i = m
+  证 := 析 i {
+    | 晨 => 展
+    | 鸡 => 展
+    | 天 => 展
+  }。
+
+律曰 景换外|shi_scene_override_ne (sys : 三处 → (晨景 → 然否)) (i : 三处) (m : 晨景 → 然否) (j : 三处) :
+  ¬ (j = i) → 景换 sys i m j = sys j
+  证 := 析 i, j {
+    | 晨, 晨 => λ h => 空消命 (景换 sys 晨 m 晨 = sys 晨) (h 展)
+    | 鸡, 鸡 => λ h => 空消命 (景换 sys 鸡 m 鸡 = sys 鸡) (h 展)
+    | 天, 天 => λ h => 空消命 (景换 sys 天 m 天 = sys 天) (h 展)
+    | _ => λ _ => 展
+  }。
+"#;
+
+    let b_orig = compile_document(orig).expect("original shi_intervention block must compile");
+    let b_shrunk = compile_document(shrunk).expect("shrunk Tier 1 shi_intervention block must compile");
+    assert_eq!(b_orig.chapters[0].wall_bits, 0);
+    assert_eq!(b_shrunk.chapters[0].wall_bits, 0);
+    assert!(b_orig.chapters[0].dual_edition_verified);
+    assert!(b_shrunk.chapters[0].dual_edition_verified);
+    assert_eq!(
+        b_orig.chapters[0].face, b_shrunk.chapters[0].face,
+        "shrunk Tier 1 pattern block must preserve exact FaceId"
+    );
+}

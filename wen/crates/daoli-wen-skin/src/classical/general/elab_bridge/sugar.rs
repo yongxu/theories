@@ -263,174 +263,15 @@ impl<'v> Lowerer<'v> {
         body: &GenTerm,
         pos: usize,
     ) -> R<(Term, T)> {
-        if binders.len() != 2 {
-            let mut mctx = MetaCtx::new();
-            let out_u = self.lower_unpack_bidir(
-                &mut mctx, univs, self_ind, sc, scrutinee, binders, body, None, pos,
-            )?;
-            let out_tm = mctx
-                .zonk_tm_at(&out_u, sc.ctx.len())
-                .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
-            let out_ast = self.tm_to_ast(&out_tm, &sc.names, univs, pos)?;
-            return Ok((out_ast, out_tm));
-        }
-        let (sa, s_tm) = self.lower_term(univs, self_ind, sc, scrutinee, pos)?;
-        let sty = self
-            .sem
-            .infer(&mut sc.ctx, &s_tm, 0)
-            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解对象推断类型失败: {e}")))?;
-        let sw = self
-            .sem
-            .whnf(&sc.ctx, &sty)
-            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
-        let (h, sargs) = spine(&sw);
-        let Tm::Const(g, ls) = &*h else {
-            return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解对象不是归纳类型"));
-        };
-        let (g, ls) = (*g, ls.clone());
-        let info = self
-            .sem
-            .ind(g)
-            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
-        if info.ctors.len() != 1 || info.ctors[0].fields != 2 || !info.ctors[0].rec.is_empty() {
-            return Err(GeneralError::new(
-                "E-GEN-UNPACK",
-                pos,
-                "「拆 … 得 (a, b)」仅适用于单构造子、双字段、非递归的归纳类型（如 合/有/积）",
-            ));
-        }
-        let p = info.params;
-        if sargs.len() != p + info.indices || info.indices != 0 {
-            return Err(GeneralError::new(
-                "E-GEN-UNPACK",
-                pos,
-                "「拆 … 得」暂不支持带索引的归纳类型，请改用显式「析 … 归」",
-            ));
-        }
-        let params_tm = sargs[..p].to_vec();
-        let ctor_name = self.resolve_gref_name(g, Some(0), false, pos)?;
-
-        let mut cur = self
-            .sem
-            .ctor_type(g, 0, &ls)
-            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
-        for pa in &params_tm {
-            let cw = self
-                .sem
-                .whnf(&sc.ctx, &cur)
-                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
-            let Tm::Pi(_, b) = &*cw else {
-                return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子参数缺失"));
-            };
-            cur = crate::tm::inst(b, pa, self.sem.steps())
-                .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
-        }
-        let b0_name = sc.var(&binders[0]);
-        let (b1_name, inner_res) = if binders.len() == 2 {
-            let cw0 = self.sem.whnf(&sc.ctx, &cur).map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
-            let Tm::Pi(dom0, b0) = &*cw0 else {
-                return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少首字段"));
-            };
-            let dom0 = dom0.clone();
-            sc.enter(&b0_name, dom0.clone(), None);
-            let cw1 = self.sem.whnf(&sc.ctx, b0).map_err(|e| {
-                sc.pop(1);
-                GeneralError::new("E-GEN-UNPACK", pos, e)
-            })?;
-            let Tm::Pi(dom1, _) = &*cw1 else {
-                sc.pop(1);
-                return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少次字段"));
-            };
-            let dom1 = dom1.clone();
-            let b1_n = sc.push(&binders[1], dom1.clone());
-            let r = self.lower_term(univs, self_ind, sc, body, pos);
-            let b_ty_res = r.and_then(|(ba, bt)| {
-                let bty = self
-                    .sem
-                    .infer(&mut sc.ctx, &bt, 0)
-                    .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解体推断类型失败: {e}")))?;
-                let bty = self.sem.whnf(&sc.ctx, &bty).unwrap_or(bty);
-                Ok((ba, bt, bty, dom0, dom1))
-            });
-            sc.pop(2);
-            (b1_n, b_ty_res)
-        } else {
-            let cw0 = self.sem.whnf(&sc.ctx, &cur).map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
-            let Tm::Pi(dom0, b0) = &*cw0 else {
-                return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少首字段"));
-            };
-            let dom0 = dom0.clone();
-            sc.enter(&b0_name, dom0.clone(), None);
-            let cw1 = self.sem.whnf(&sc.ctx, b0).map_err(|e| {
-                sc.pop(1);
-                GeneralError::new("E-GEN-UNPACK", pos, e)
-            })?;
-            let Tm::Pi(dom1, _) = &*cw1 else {
-                sc.pop(1);
-                return Err(GeneralError::new("E-GEN-UNPACK", pos, "拆解构造子缺少次字段"));
-            };
-            let dom1 = dom1.clone();
-            let tmp_name = own_var(&sc.names);
-            sc.enter(&tmp_name, dom1.clone(), None);
-            let next_scrut = GenTerm::Ident(tmp_name.clone());
-            let r = self.lower_unpack(univs, self_ind, sc, &next_scrut, &binders[1..], body, pos);
-            let b_ty_res = r.and_then(|(ba, bt)| {
-                let bty = self
-                    .sem
-                    .infer(&mut sc.ctx, &bt, 0)
-                    .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, format!("拆解体推断类型失败: {e}")))?;
-                let bty = self.sem.whnf(&sc.ctx, &bty).unwrap_or(bty);
-                Ok((ba, bt, bty, dom0, dom1))
-            });
-            sc.pop(2);
-            (tmp_name, b_ty_res)
-        };
-        let (body_ast, body_tm, inner_ty, dom0, dom1) = inner_res?;
-
-        // Check non-dependency of the motive return type on the two unpacked binders!
-        if has_var(&inner_ty, 0, 0, self.sem.steps()).unwrap_or(true)
-            || has_var(&inner_ty, 1, 0, self.sem.steps()).unwrap_or(true)
-        {
-            return Err(GeneralError::new(
-                "E-GEN-UNPACK",
-                pos,
-                format!(
-                    "拆解结果的结论类型依赖于被拆出的内部变量 ({} / {})，请改用显式「析 … 归」给出依赖动机",
-                    said(&b0_name), said(&b1_name)
-                ),
-            ));
-        }
-        let outer_ty = unshift(&inner_ty, 2, 0, 0, self.sem.steps())
-            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?;
-        let sty_ast = self.tm_to_ast(&sty, &sc.names, univs, pos)?;
-        let outer_ty_ast = self.tm_to_ast(&outer_ty, &sc.names, univs, pos)?;
-
-        let motive_ast = Term::Fun {
-            binders: vec![Binder { name: String::new(), ty: sty_ast }],
-            body: Box::new(outer_ty_ast),
-        };
-        let m_tm = mk(Tm::Lam(sty.clone(), shift(&outer_ty, 1, 0, 0, self.sem.steps())
-            .map_err(|e| GeneralError::new("E-GEN-UNPACK", pos, e))?));
-
-        // Build `rec params m_tm (λ b0 b1 => body_tm) s_tm` using `prepare_match`.
-        let (_, _, _, _, _, rec_ls) = self.prepare_match(sc, &s_tm, &m_tm, pos)?;
-        let minor = wrap_lam(&[dom0, dom1], body_tm);
-        let mut all = params_tm;
-        all.push(m_tm);
-        all.push(minor);
-        all.push(s_tm);
-        let rec_tm = apps(mk(Tm::Rec(g, rec_ls)), &all);
-
-        let match_ast = Term::Match {
-            scrutinee: Box::new(sa),
-            motive: Box::new(motive_ast),
-            arms: vec![Arm {
-                ctor: ctor_name,
-                binders: vec![b0_name, b1_name],
-                body: body_ast,
-            }],
-        };
-        Ok((match_ast, rec_tm))
+        let mut mctx = MetaCtx::new();
+        let out_u = self.lower_unpack_bidir(
+            &mut mctx, univs, self_ind, sc, scrutinee, binders, body, None, pos,
+        )?;
+        let out_tm = mctx
+            .zonk_tm_at(&out_u, sc.ctx.len())
+            .map_err(|e| GeneralError::new(e.code, pos, e.msg))?;
+        let out_ast = self.tm_to_ast(&out_tm, &sc.names, univs, pos)?;
+        Ok((out_ast, out_tm))
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -444,6 +285,29 @@ impl<'v> Lowerer<'v> {
         arms: &[super::notation::GenArm],
         pos: usize,
     ) -> R<(Vec<Arm>, T)> {
+        if arms.iter().any(|a| !a.pats.is_empty()) {
+            let mut mctx = MetaCtx::new();
+            let out_tm = self.compile_match_entry(
+                &mut mctx,
+                univs,
+                self_ind,
+                sc,
+                core::slice::from_ref(s_tm),
+                arms,
+                Some(m_tm.clone()),
+                None,
+                pos,
+            )?;
+            let ast_arms = arms
+                .iter()
+                .map(|a| Arm {
+                    ctor: a.ctor.clone(),
+                    binders: a.binders.clone(),
+                    body: Term::Prop,
+                })
+                .collect();
+            return Ok((ast_arms, out_tm));
+        }
         let (g, ls, info, params_tm, idx_tm, rec_ls) = self.prepare_match(sc, s_tm, m_tm, pos)?;
         let (p, nc) = (info.params, info.ctors.len());
         let mut by_ctor: Vec<Option<usize>> = vec![None; nc];
@@ -474,10 +338,13 @@ impl<'v> Lowerer<'v> {
         let mut ast_arms = Vec::with_capacity(arms.len());
         for (ci, maybe_idx) in by_ctor.iter().enumerate() {
             let Some(orig_idx) = maybe_idx else {
+                let cname = self
+                    .resolve_gref_name(g, Some(ci as u16), false, pos)
+                    .unwrap_or_else(|_| format!("第 {ci} 个构造子"));
                 return Err(GeneralError::new(
                     "E-GEN-MATCH",
                     pos,
-                    format!("「析」缺少第 {} 个构造子分支", ci),
+                    format!("「析」缺少构造子「{cname}」分支"),
                 ));
             };
             let arm = &arms[*orig_idx];
@@ -488,9 +355,11 @@ impl<'v> Lowerer<'v> {
             sc.pop(doms.len());
             let (ba, bt) = res?;
             minors[ci] = Some(wrap_lam(&doms, bt));
+            let mut ast_binders = vars;
+            ast_binders.resize(doms.len(), String::new());
             ast_arms.push(Arm {
                 ctor: arm.ctor.clone(),
-                binders: vars,
+                binders: ast_binders,
                 body: ba,
             });
         }
@@ -544,7 +413,10 @@ impl<'v> Lowerer<'v> {
         let mut minors = Vec::with_capacity(nc);
         for (ci, arm_opt) in by_ctor.iter().enumerate() {
             let arm = arm_opt.ok_or_else(|| {
-                GeneralError::new("E-GEN-MATCH", pos, format!("「析」缺少第 {} 个构造子分支", ci))
+                let cname = self
+                    .resolve_gref_name(g, Some(ci as u16), false, pos)
+                    .unwrap_or_else(|_| format!("第 {ci} 个构造子"));
+                GeneralError::new("E-GEN-MATCH", pos, format!("「析」缺少构造子「{cname}」分支"))
             })?;
             let cs = &info.ctors[ci];
             let doms = self.push_match_arm_binders(sc, g, ci as u16, &ls, &params_tm, m_tm, cs, p, &arm.binders, pos)?;
@@ -655,15 +527,16 @@ impl<'v> Lowerer<'v> {
     ) -> R<Vec<T>> {
         let nf = cs.fields;
         let nr = cs.rec.len();
-        if binders.len() != nf + nr {
+        if binders.len() != nf && binders.len() != nf + nr {
             return Err(GeneralError::new(
                 "E-GEN-MATCH",
                 pos,
                 format!(
-                    "「析」分支绑定了 {} 个名字，实际需要 {} 个字段与 {} 个归纳假设",
+                    "「析」分支绑定了 {} 个名字，实际需要 {} 个字段（可选再加 {} 个归纳假设，共 {} 个）",
                     binders.len(),
                     nf,
-                    nr
+                    nr,
+                    nf + nr
                 ),
             ));
         }
@@ -713,7 +586,8 @@ impl<'v> Lowerer<'v> {
             }
             let ih = wrap_pi(&bdoms, app(target, fb));
             doms.push(ih.clone());
-            sc.enter(&binders[nf + r], ih, None);
+            let ih_name = if nf + r < binders.len() { binders[nf + r].as_str() } else { "" };
+            sc.enter(ih_name, ih, None);
         }
         Ok(doms)
     }
