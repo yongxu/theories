@@ -264,8 +264,9 @@ require_explicit_spine = true
 
 # Stronger declaration-level contracts (upper-bound semantics: axioms ⊆ max_axioms ∧ ¬ sorryAx).
 # Locks the 9 #[] declarations + 1 [Classical.choice] declaration inside Mathlib modules
-# plus the 8 WASM runtime invariants; all other modules under zero_axiom_prefixes are already
-# unconditionally enforced strict #[] by Dao.Test.Audit (no redundant per-declaration ceremony).
+# plus 13 runtime/theory zero-axiom invariants (9 WASM + 4 key audit/overturn/refinement
+# theorems); all other modules under zero_axiom_prefixes are already unconditionally enforced
+# strict #[] by Dao.Test.Audit (no redundant per-declaration ceremony).
 
 [[declaration_contracts]]
 name = "Dao.Analysis.Quotients.QuantitativeLift.boolScale"
@@ -354,6 +355,31 @@ kind = "spine_api"
 
 [[declaration_contracts]]
 name = "Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_bytecode_endToEnd_sound"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.CoupledAuditCut.coupledTraceVerdictKeepsOut"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.CoupledAuditCut.statefulCoupledKernel"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Theory.GuardOverturnLoop.overturnUpdatesGuardPreservingFloorAndCut"
+max_axioms = []
+kind = "spine_api"
+
+[[declaration_contracts]]
+name = "Dao.Alignment.Runtime.ExtractorRefinement.conservativeRequestRefinement"
 max_axioms = []
 kind = "spine_api"
 

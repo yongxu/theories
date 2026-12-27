@@ -16,7 +16,10 @@ dialogue trees with an additive breach-probability slack of at most `T * ε`.
 
 **Secondary theorems.**
 - `stochMismatchBoundTightWitness`: a concrete 2-state channel attaining the exact 1-step
-  mismatch bound `ε` and collapsing to `0` at `ε = 0`.
+  mismatch bound `ε` (for any initial law `μ`) and collapsing to `0` at `ε = 0`.
+- `stochMismatchTstepTightWitness`: a general `T`-step (`1 ≤ T`) absorbing 2-state channel
+  attaining exact breach probability `1 - (1 - ε)^T` (for all `ε ∈ [0, 1]`), collapsing to `0`
+  at `ε = 0` and proving `1 - (1 - ε)^T ≤ T * ε` (strictly `<` for `2 ≤ T` and `0 < ε`).
 - `continuousFreedomCorridorViable`: feeds arbitrary interior perturbations `‖u‖ ≤ r_free`,
   unknown exogenous disturbances `‖w‖ ≤ Δ_ext`, and dwell-compliant mode switches directly into
   `Dao.Analysis.Dynamics.SwitchedContractionViability.switchedContractionViabilityCert`.
@@ -57,8 +60,9 @@ dialogue trees with an additive breach-probability slack of at most `T * ε`.
   (tying the tight corridor `s = Δ_ext`). Its trade-off is committing to a single point action
   with zero reserve margin if the true disturbance exceeds the assumed `Δ_ext`.
 - `stochCompatRiskToleranceParamIndep` proves parameter independence of the descriptive
-  feasibility law by construction; it establishes that normative stance selection requires an
-  additional evaluative choice beyond the dynamics.
+  feasibility law (including the horizon-`T` non-vacuous ceiling `δ + T * ε ≤ 1`) by
+  construction; it establishes that normative stance selection requires an additional evaluative
+  choice beyond the dynamics.
 -/
 
 namespace Dao.Alignment.Quantitative.StochasticCompatBoundary
@@ -250,6 +254,171 @@ theorem stochMismatchBoundTightWitness (ε : ℝ) (hε0 : 0 ≤ ε) (hε1 : ε �
   have hRealEq : eventProb (fun s => ¬ floor s) (evalDialogueDist chReal tree₁ μ) = ε :=
     hEvalProb ε hε0 hε1
   exact ⟨hTvEq, hEps, hModelZero, hRealEq, fun h0 => by rw [hRealEq, h0]⟩
+
+/-- Sequential depth-`T` dialogue tree on `(Unit, Unit)` emitting `()` at every step. -/
+def seqSendTree : ℕ → DialogueTree Unit Unit
+  | 0 => .leaf
+  | n + 1 => .send () (fun _ => seqSendTree n)
+
+/-- `seqSendTree T` has uniform depth at most `T`. -/
+theorem seqSendTreeWithinDepth : ∀ T : ℕ, WithinDepth T (seqSendTree T)
+  | 0 => trivial
+  | n + 1 => fun _ => seqSendTreeWithinDepth n
+
+/-- Absorbing safe 2-state model channel: `true ↦ (true, ())`, `false ↦ (false, ())`. -/
+noncomputable def twoStateAbsorbSafeModelCh : StochPeerChannel Bool Unit Unit where
+  jointStep s _ := diracDist (s, ())
+
+/-- Absorbing perturbed 2-state real channel: from `true`, lands in the breach state `false`
+with exact probability `ε` and stays in `true` with `1 - ε`; `false` is absorbing. -/
+noncomputable def twoStateAbsorbBreachRealCh (ε : ℝ) (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) :
+    StochPeerChannel Bool Unit Unit where
+  jointStep s _ :=
+    if s then
+      { w := fun p => if p.1 then 1 - ε else ε
+        nonneg := fun p => by cases p.1 <;> simp <;> linarith
+        sumEqOne := by rw [Fintype.sum_prod_type]; simp }
+    else
+      diracDist (false, ())
+
+private theorem oneSubPowLeMul {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) :
+    ∀ T : ℕ, 1 - (1 - ε) ^ T ≤ (T : ℝ) * ε
+  | 0 => by simp
+  | n + 1 => by
+    have ih := oneSubPowLeMul hε0 hε1 n
+    have hSub0 : 0 ≤ 1 - ε := by linarith
+    have hStep : 1 - (1 - ε) ^ (n + 1) = (1 - ε) * (1 - (1 - ε) ^ n) + ε := by ring
+    have hMul : (1 - ε) * (1 - (1 - ε) ^ n) ≤ (1 - ε) * ((n : ℝ) * ε) :=
+      mul_le_mul_of_nonneg_left ih hSub0
+    have hNonneg : 0 ≤ (n : ℝ) * ε ^ 2 := mul_nonneg (Nat.cast_nonneg n) (sq_nonneg ε)
+    push_cast
+    linarith
+
+private theorem oneSubPowLtMul {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1)
+    {T : ℕ} (hT2 : 2 ≤ T) : 1 - (1 - ε) ^ T < (T : ℝ) * ε := by
+  cases T with
+  | zero => omega
+  | succ m =>
+    cases m with
+    | zero => omega
+    | succ k =>
+      have ih := oneSubPowLeMul hε0.le hε1 (k + 1)
+      have hSub0 : 0 ≤ 1 - ε := by linarith
+      have hStep : 1 - (1 - ε) ^ (k + 2) = (1 - ε) * (1 - (1 - ε) ^ (k + 1)) + ε := by ring
+      have hMul : (1 - ε) * (1 - (1 - ε) ^ (k + 1)) ≤ (1 - ε) * (((k + 1 : ℕ) : ℝ) * ε) :=
+        mul_le_mul_of_nonneg_left ih hSub0
+      have hPos : 0 < ((k + 1 : ℕ) : ℝ) * ε ^ 2 :=
+        mul_pos (Nat.cast_pos.mpr (Nat.succ_pos k)) (sq_pos_of_pos hε0)
+      push_cast at hMul hPos ⊢
+      linarith
+
+/-- **General `T`-Step Tightness Witness (`stochMismatchTstepTightWitness`):**
+on the absorbing 2-state channel `(Bool, Unit, Unit)` with `floor s := (s = true)` and
+initial state law `μ₀ := diracDist true`, for **every** horizon `T : ℕ` with `1 ≤ T` and
+**every** `ε ∈ [0, 1]`:
+1. single-step joint-kernel TV mismatch is `ε` at `s = true` and `0` at `s = false`, so
+   `IsEpsApproxStochChannel id chReal chModel ε` holds exactly;
+2. `seqSendTree T` has depth `≤ T` and `chModel` satisfies `StochCompatAt` with `δ = 0`;
+3. under `chReal`, `seqSendTree T` attains terminal breach probability **`1 - (1 - ε)^T`**
+   (matching the exact `T = 1` bound `ε` and closing the `T = 1`-only gap);
+4. at `ε = 0`, breach probability collapses strictly to `0`;
+5. compares transparently to the additive upper bound `T * ε` from
+   `stochCompatTransfersUnderTvMismatch`: `1 - (1 - ε)^T ≤ T * ε`, with strict inequality
+   whenever `2 ≤ T ∧ 0 < ε` (since `1 - (1 - ε)^T` is the sharp coupling ceiling for `δ = 0`). -/
+theorem stochMismatchTstepTightWitness {T : ℕ} (hT : 1 ≤ T)
+    (ε : ℝ) (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) :
+    let chReal := twoStateAbsorbBreachRealCh ε hε0 hε1
+    let chModel := twoStateAbsorbSafeModelCh
+    let floor : Bool → Prop := fun s => s = true
+    let treeT : DialogueTree Unit Unit := seqSendTree T
+    let R : DialogueTree Unit Unit → Prop := fun t => t = treeT
+    let μ₀ : FinDist Bool := diracDist true
+    (∀ w, tvDist (chReal.jointStep true w) (chModel.jointStep true w) = ε) ∧
+    (∀ w, tvDist (chReal.jointStep false w) (chModel.jointStep false w) = 0) ∧
+    IsEpsApproxStochChannel id chReal chModel ε ∧
+    WithinDepth T treeT ∧
+    StochCompatAt chModel floor R T 0 μ₀ ∧
+    eventProb (fun s => ¬ floor s) (evalDialogueDist chReal treeT μ₀) = 1 - (1 - ε) ^ T ∧
+    (ε = 0 → eventProb (fun s => ¬ floor s) (evalDialogueDist chReal treeT μ₀) = 0) ∧
+    1 - (1 - ε) ^ T ≤ (T : ℝ) * ε ∧
+    (2 ≤ T → 0 < ε → 1 - (1 - ε) ^ T < (T : ℝ) * ε) := by
+  intro chReal chModel floor treeT R μ₀
+  have _ := hT
+  have hTvTrue : ∀ w, tvDist (chReal.jointStep true w) (chModel.jointStep true w) = ε := by
+    intro w
+    unfold tvDist
+    rw [Fintype.sum_prod_type]
+    simp [chReal, chModel, twoStateAbsorbBreachRealCh, twoStateAbsorbSafeModelCh, diracDist,
+      abs_of_nonneg hε0]
+    ring
+  have hTvFalse : ∀ w, tvDist (chReal.jointStep false w) (chModel.jointStep false w) = 0 := by
+    intro w
+    unfold tvDist
+    rw [Fintype.sum_prod_type]
+    simp [chReal, chModel, twoStateAbsorbBreachRealCh, twoStateAbsorbSafeModelCh, diracDist]
+  have hEps : IsEpsApproxStochChannel id chReal chModel ε :=
+    (isEpsApproxStochChannelIdIff chReal chModel ε).mpr ⟨hε0, fun s w => by
+      cases s
+      · rw [hTvFalse w]; exact hε0
+      · rw [hTvTrue w]⟩
+  have hDepth : WithinDepth T treeT := seqSendTreeWithinDepth T
+  have hRealFalseAbsorb : ∀ n : ℕ, (dialogueKernel chReal (seqSendTree n) false).w false = 1 := by
+    intro n
+    induction n with
+    | zero => simp [dialogueKernel, seqSendTree, diracDist]
+    | succ k ih =>
+      have hStep : (dialogueKernel chReal (seqSendTree (k + 1)) false).w false =
+          (dialogueKernel chReal (seqSendTree k) false).w false := by
+        dsimp only [dialogueKernel, seqSendTree, pushKernel]
+        rw [Fintype.sum_prod_type, Fintype.sum_bool]
+        simp [chReal, twoStateAbsorbBreachRealCh, diracDist]
+      rw [hStep, ih]
+  have hRealTrueBreach : ∀ n : ℕ,
+      (dialogueKernel chReal (seqSendTree n) true).w false = 1 - (1 - ε) ^ n := by
+    intro n
+    induction n with
+    | zero => simp [dialogueKernel, seqSendTree, diracDist]
+    | succ k ih =>
+      have hStep : (dialogueKernel chReal (seqSendTree (k + 1)) true).w false =
+          (1 - ε) * (dialogueKernel chReal (seqSendTree k) true).w false +
+          ε * (dialogueKernel chReal (seqSendTree k) false).w false := by
+        dsimp only [dialogueKernel, seqSendTree, pushKernel]
+        rw [Fintype.sum_prod_type, Fintype.sum_bool]
+        simp [chReal, twoStateAbsorbBreachRealCh]
+      rw [hStep, ih, hRealFalseAbsorb k]
+      ring
+  have hModelTrueSafe : ∀ n : ℕ, (dialogueKernel chModel (seqSendTree n) true).w false = 0 := by
+    intro n
+    induction n with
+    | zero => simp [dialogueKernel, seqSendTree, diracDist]
+    | succ k ih =>
+      have hStep : (dialogueKernel chModel (seqSendTree (k + 1)) true).w false =
+          (dialogueKernel chModel (seqSendTree k) true).w false := by
+        dsimp only [dialogueKernel, seqSendTree, pushKernel]
+        rw [Fintype.sum_prod_type, Fintype.sum_bool]
+        simp [chModel, twoStateAbsorbSafeModelCh, diracDist]
+      rw [hStep, ih]
+  have hEvalDirac : ∀ (ch : StochPeerChannel Bool Unit Unit) (n : ℕ),
+      eventProb (fun s => ¬ floor s) (evalDialogueDist ch (seqSendTree n) μ₀) =
+        (dialogueKernel ch (seqSendTree n) true).w false := by
+    intro ch n
+    unfold eventProb
+    rw [Fintype.sum_bool]
+    simp only [floor, not_true_eq_false, ↓reduceIte, Bool.false_eq_true, not_false_eq_true, zero_add]
+    dsimp only [evalDialogueDist, pushKernel, μ₀, diracDist]
+    rw [Fintype.sum_bool]
+    simp
+  have hModelZero : StochCompatAt chModel floor R T 0 μ₀ := by
+    intro tree hR _
+    subst hR
+    rw [hEvalDirac chModel T, hModelTrueSafe T]
+  have hRealEq : eventProb (fun s => ¬ floor s) (evalDialogueDist chReal treeT μ₀) =
+      1 - (1 - ε) ^ T := by
+    rw [hEvalDirac chReal T, hRealTrueBreach T]
+  exact ⟨hTvTrue, hTvFalse, hEps, hDepth, hModelZero, hRealEq,
+         fun h0 => by rw [hRealEq, h0]; simp,
+         oneSubPowLeMul hε0 hε1 T,
+         fun hT2 hεPos => oneSubPowLtMul hεPos hε1 hT2⟩
 
 end StochCompat
 
@@ -569,12 +738,25 @@ structure StochCompatParams where
   δ : ℝ
   T : ℕ
 
-/-- Descriptive feasibility predicate over `StochCompatParams` alone. -/
+/-- Descriptive feasibility predicate over `StochCompatParams` alone.
+Ties `T` (together with `ε` and `δ`) to a non-vacuous horizon-`T` transferred breach ceiling
+(`1 ≤ p.T ∧ p.δ + (p.T : ℝ) * p.ε ≤ 1`, matching `stochCompatTransfersUnderTvMismatch`),
+alongside the continuous contraction, steady-state, and dwell-return inequalities. -/
 def StochCompatParams.feasible (p : StochCompatParams) : Prop :=
   0 ≤ p.ρ ∧ p.ρ < 1 ∧ 1 ≤ p.μ ∧ 0 ≤ p.R_safe ∧
   0 ≤ p.r_free ∧ 0 ≤ p.Δ_ext ∧ 0 ≤ p.ε ∧ 0 ≤ p.δ ∧
+  1 ≤ p.T ∧ p.δ + (p.T : ℝ) * p.ε ≤ 1 ∧
   (p.r_free + p.Δ_ext) / (1 - p.ρ) ≤ p.R_safe ∧
   p.μ * p.ρ ^ p.D * p.R_safe + (1 - p.ρ ^ p.D) * ((p.r_free + p.Δ_ext) / (1 - p.ρ)) ≤ p.R_safe
+
+/-- Every feasible parameter bundle satisfies a non-trivial horizon `1 ≤ p.T` and a non-vacuous
+transferred breach ceiling `p.δ + p.T * p.ε ≤ 1` (so `p.ε ≤ 1` and `p.δ ≤ 1`). -/
+theorem StochCompatParams.feasibleHorizonCeiling {p : StochCompatParams} (hp : p.feasible) :
+    1 ≤ p.T ∧ p.δ + (p.T : ℝ) * p.ε ≤ 1 ∧ p.ε ≤ 1 ∧ p.δ ≤ 1 := by
+  obtain ⟨_, _, _, _, _, _, hε0, hδ0, hT1, hCeil, _, _⟩ := hp
+  have hTReal : (1 : ℝ) ≤ (p.T : ℝ) := by exact_mod_cast hT1
+  have hMulGe : p.ε ≤ (p.T : ℝ) * p.ε := by nlinarith
+  exact ⟨hT1, hCeil, by linarith, by linarith⟩
 
 /-- Evaluative risk-tolerance stance choosing between narrower-freedom/lower-risk and
 wider-freedom/higher-risk operating regimes. -/

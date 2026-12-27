@@ -93,7 +93,12 @@ private def policy : PolicySpec := {
     { name := `Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_imports, maxAxioms := #[] },
     { name := `Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_zero_floats, maxAxioms := #[] },
     { name := `Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_roundtrip, maxAxioms := #[] },
-    { name := `Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec, maxAxioms := #[] }
+    { name := `Dao.Alignment.Runtime.DcertWasmParser.dcertParserWasm_refines_parseDcertSpec, maxAxioms := #[] },
+    { name := `Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_bytecode_endToEnd_sound, maxAxioms := #[] },
+    { name := `Dao.Alignment.Runtime.CoupledAuditCut.coupledTraceVerdictKeepsOut, maxAxioms := #[] },
+    { name := `Dao.Alignment.Runtime.CoupledAuditCut.statefulCoupledKernel, maxAxioms := #[] },
+    { name := `Dao.Alignment.Theory.GuardOverturnLoop.overturnUpdatesGuardPreservingFloorAndCut, maxAxioms := #[] },
+    { name := `Dao.Alignment.Runtime.ExtractorRefinement.conservativeRequestRefinement, maxAxioms := #[] }
   ]
 }
 
