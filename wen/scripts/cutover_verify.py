@@ -1963,9 +1963,9 @@ def _check_loop_erratum_propagation(root: Path, loop_text: str) -> list[str]:
 
 VALID_RED_CARD_STATUSES: frozenset[str] = frozenset({"standing", "narrowed", "resolved"})
 EXPECTED_RED_CARD_IDS: frozenset[str] = frozenset(f"DE-{i:02d}" for i in range(1, 48))
-RED_CARD_ID_PATTERN: re.Pattern[str] = re.compile(r"^DE-(?:0[1-9]|[1-9]\d+)$")
-RED_LINE_ID_PATTERN: re.Pattern[str] = re.compile(r"^RL-(?:0[1-9]|[1-9]\d+)$")
-IMMUTABLE_COMMIT_HEX_RE: re.Pattern[str] = re.compile(r"^[0-9a-f]{10,40}$")
+RED_CARD_ID_PATTERN: re.Pattern[str] = re.compile(r"^DE-(?:0[1-9]|[1-9]\d+)$", re.ASCII)
+RED_LINE_ID_PATTERN: re.Pattern[str] = re.compile(r"^RL-(?:0[1-9]|[1-9]\d+)$", re.ASCII)
+IMMUTABLE_COMMIT_HEX_RE: re.Pattern[str] = re.compile(r"^[0-9a-f]{10,40}$", re.ASCII)
 FROZEN_LEDGER_PREFIX_LINES: int = 184
 FROZEN_LEDGER_PREFIX_SHA256: str = "c0c48f4ea7aa9f2876ec1d0eead6cf49e1f86c5ed2bb9adda3dec0f1c0aa64ec"
 DEAD_ENDS_ORIGINAL_FIELDS: tuple[str, ...] = (
@@ -2335,11 +2335,51 @@ def check_dead_ends_append_only_vs_base(
                     f"dead_ends.json {de_id} changed status/status_* vs {base_ref} "
                     "without appending a kind='status' log[] entry"
                 )
+        # Protect established evidence_commit pins (initial adoption on items lacking one at base is allowed).
+        if "evidence_commit" in b_it and b_it.get("evidence_commit") is not None:
+            if c_it.get("evidence_commit") != b_it.get("evidence_commit"):
+                has_pin_log = any(
+                    isinstance(e, dict) and e.get("kind") in ("correction", "status")
+                    for e in new_logs
+                )
+                if not has_pin_log:
+                    errs.append(
+                        f"dead_ends.json {de_id} changed or removed pinned evidence_commit vs {base_ref} "
+                        "without appending a kind='correction' or 'status' log[] entry"
+                    )
     return errs
 
 
+ATLAS_ENRICHED_ITEM_FIELDS: frozenset[str] = frozenset(
+    {
+        "source_section",
+        "location_bucket",
+        "git_command",
+        "head_rel_path",
+        "history_path",
+        "related_paths",
+        "revision_note",
+    }
+)
+
+
+def _json_values_strictly_equal(left: Any, right: Any) -> bool:
+    """Compare JSON values recursively requiring exact Python types (int != float != bool)."""
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, list):
+        return len(left) == len(right) and all(
+            _json_values_strictly_equal(a, b) for a, b in zip(left, right)
+        )
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(
+            _json_values_strictly_equal(left[k], right[k]) for k in left
+        )
+    return left == right
+
+
 def check_dead_ends_atlas_parity(dedata: dict[str, Any], adata: dict[str, Any]) -> list[str]:
-    """Check 1c: Enforce full field parity between dead_ends.json and atlas.json."""
+    """Check 1c: Enforce full field parity (presence, type, value) & source summary parity."""
     errs: list[str] = []
     de_items = [
         it for it in dedata.get("items", []) if isinstance(it, dict) and RED_CARD_ID_PATTERN.fullmatch(str(it.get("id") or "").strip())
@@ -2353,24 +2393,37 @@ def check_dead_ends_atlas_parity(dedata: dict[str, Any], adata: dict[str, Any]) 
         errs.append(f"atlas.json DE IDs ({len(atlas_ids)}) drift from dead_ends.json ({len(de_ids)})")
         return errs
     atlas_by_id = {str(it.get("id") or "").strip(): it for it in atlas_items}
-    parity_fields = (
-        *DEAD_ENDS_ORIGINAL_FIELDS,
-        *DEAD_ENDS_STATUS_FIELDS,
-        "archetype",
-        "evidence_commit",
-        "failure_class",
-        "rules",
-        "rules_note",
-        "log",
-    )
     for d_it in de_items:
         de_id = str(d_it.get("id") or "").strip()
         a_it = atlas_by_id[de_id]
-        for fld in parity_fields:
-            if d_it.get(fld) != a_it.get(fld):
+        source_fields = sorted(
+            (set(d_it.keys()) | set(a_it.keys())) - ATLAS_ENRICHED_ITEM_FIELDS
+        )
+        for fld in source_fields:
+            in_d = fld in d_it
+            in_a = fld in a_it
+            if in_d != in_a:
+                errs.append(
+                    f"atlas.json {de_id}.{fld} presence drifted from dead_ends.json "
+                    f"(dead_ends={in_d}, atlas={in_a})"
+                )
+            elif not _json_values_strictly_equal(d_it[fld], a_it[fld]):
                 errs.append(
                     f"atlas.json {de_id}.{fld} drifted from dead_ends.json (rebuild atlas.json)"
                 )
+    de_summary = dedata.get("summary")
+    a_sources = adata.get("source_summaries")
+    if isinstance(de_summary, dict) and "by_archetype" in de_summary:
+        a_de_summary = a_sources.get("dead_ends") if isinstance(a_sources, dict) else None
+        if not isinstance(a_de_summary, dict) or "by_archetype" not in a_de_summary:
+            errs.append("atlas.json source_summaries.dead_ends.by_archetype missing (rebuild atlas.json)")
+        elif not _json_values_strictly_equal(
+            de_summary["by_archetype"], a_de_summary["by_archetype"]
+        ):
+            errs.append(
+                f"atlas.json source_summaries.dead_ends.by_archetype drifted from dead_ends.json "
+                f"(atlas={a_de_summary['by_archetype']!r}, dead_ends={de_summary['by_archetype']!r})"
+            )
     return errs
 
 
@@ -2460,13 +2513,30 @@ def check_dead_ends_immutable_commits(
     return errs
 
 
-def _strip_anchor_line_suffix(rel_path: str) -> str:
-    """Strip trailing ':123' or '#L123' suffixes from a repo-relative path."""
+def _strip_anchor_line_suffix(
+    rel_path: str, *, strict_file_ref: bool = False
+) -> tuple[str, str | None]:
+    """Strip trailing line/section anchor; enforce #L<n> and no trailing slash when strict_file_ref."""
     cleaned = rel_path.strip()
     if "#" in cleaned:
-        cleaned = cleaned.split("#", 1)[0]
-    cleaned = re.sub(r":\d+(?:[-,]\d+)*$", "", cleaned)
-    return cleaned.rstrip("/")
+        path_part, frag = cleaned.split("#", 1)
+        if strict_file_ref and not re.fullmatch(r"L\d+(?:-L?\d+)?", frag, re.ASCII):
+            return "", f"invalid fragment anchor '#{frag}' (expected #L<n> or #L<n>-L<m>)"
+        if not strict_file_ref and not re.fullmatch(r"[A-Za-z0-9_.\-]+", frag, re.ASCII):
+            return "", f"invalid fragment anchor '#{frag}'"
+        cleaned = path_part
+    else:
+        m = re.match(r"^(.*?):([^:/]+)$", cleaned)
+        if m:
+            if re.fullmatch(r"\d+(?:[-,]\d+)*", m.group(2), re.ASCII):
+                cleaned = m.group(1)
+            else:
+                return "", f"invalid colon anchor ':{m.group(2)}'"
+    if cleaned.endswith("/"):
+        if strict_file_ref:
+            return "", "trailing slash not allowed for pinned file evidence ref"
+        cleaned = cleaned.rstrip("/")
+    return cleaned, None
 
 
 def _validate_evidence_ref(
@@ -2476,23 +2546,45 @@ def _validate_evidence_ref(
     *,
     entry_commit: str | None = None,
     allow_bare_rel: bool = False,
+    reject_unknown: bool = False,
 ) -> list[str]:
-    """Check 3 helper: Validate containment and revision-scoped existence of an evidence ref."""
+    """Check 3 helper: Validate containment, regular-blob type, and revision-scoped existence."""
     ref_val = raw_ref.strip()
     if not ref_val:
         return [f"{label} is empty"]
     if "HEAD:" in ref_val and not ref_val.startswith("HEAD:"):
         return [f"{label} contains malformed embedded 'HEAD:' prefix: {ref_val!r}"]
-    if ref_val.startswith(("http://", "https://", "commit ", "tag ", "archive/v1-final:", "refs/salvage/")):
+    if ref_val.startswith("commit "):
+        sha = ref_val[len("commit ") :].strip()
+        if not IMMUTABLE_COMMIT_HEX_RE.fullmatch(sha):
+            return [f"{label} malformed commit ref {ref_val!r} (expected 10-40 char hex)"]
+        if (root / ".git").exists():
+            try:
+                cp = subprocess.run(
+                    ["git", "-C", str(root), "cat-file", "-e", f"{sha}^{{commit}}"],
+                    capture_output=True,
+                    timeout=10,
+                    check=False,
+                )
+            except (OSError, subprocess.SubprocessError) as exc:
+                return [f"{label} git commit check failed for {sha}: {exc}"]
+            if cp.returncode != 0:
+                return [f"{label} commit ref does not resolve locally: {sha}"]
+        return []
+    if ref_val.startswith(("http://", "https://", "tag ", "archive/v1-final:", "refs/salvage/")):
         return []
     if ref_val.startswith("HEAD:"):
         rel_raw = ref_val[5:]
     elif allow_bare_rel:
         rel_raw = ref_val
+    elif reject_unknown:
+        return [f"{label} unrecognized evidence reference format: {raw_ref!r}"]
     else:
         return []
 
-    rel_clean = _strip_anchor_line_suffix(rel_raw)
+    rel_clean, anchor_err = _strip_anchor_line_suffix(rel_raw, strict_file_ref=not allow_bare_rel)
+    if anchor_err is not None:
+        return [f"{label} {anchor_err}: {raw_ref!r}"]
     if not rel_clean:
         return [f"{label} has empty path after stripping prefix/anchor: {raw_ref!r}"]
     if rel_clean.startswith("/") or "\\" in rel_clean:
@@ -2517,16 +2609,32 @@ def _validate_evidence_ref(
     if ref_val.startswith("HEAD:") and entry_commit and IMMUTABLE_COMMIT_HEX_RE.fullmatch(entry_commit):
         try:
             cp = subprocess.run(
-                ["git", "-C", str(root), "cat-file", "-e", f"{entry_commit}:{rel_clean}"],
+                ["git", "-C", str(root), "ls-tree", entry_commit, "--", rel_clean],
                 capture_output=True,
+                text=True,
                 timeout=10,
                 check=False,
             )
         except (OSError, subprocess.SubprocessError) as exc:
-            return [f"{label} git check failed at {entry_commit}: {exc}"]
-        if cp.returncode == 0:
-            return []
-        return [f"{label} missing at entry commit {entry_commit}: {rel_clean}"]
+            return [f"{label} git ls-tree failed at {entry_commit}: {exc}"]
+        if cp.returncode != 0:
+            return [f"{label} git ls-tree error at {entry_commit}: {rel_clean}"]
+        rows = [ln for ln in cp.stdout.splitlines() if ln.strip()]
+        if not rows:
+            return [f"{label} missing at entry commit {entry_commit}: {rel_clean}"]
+        if len(rows) != 1:
+            return [f"{label} ambiguous ls-tree output at {entry_commit}: {rel_clean}"]
+        meta, _, matched_path = rows[0].partition("\t")
+        meta_parts = meta.split()
+        if len(meta_parts) != 3 or matched_path != rel_clean:
+            return [f"{label} malformed or non-exact ls-tree entry at {entry_commit}: {rows[0]!r}"]
+        mode, obj_type, _oid = meta_parts
+        if obj_type != "blob" or mode not in ("100644", "100755"):
+            return [
+                f"{label} at entry commit {entry_commit} must be regular-file blob "
+                f"(got mode={mode} type={obj_type}): {rel_clean}"
+            ]
+        return []
 
     if not candidate.exists():
         return [f"{label} missing on disk: {rel_clean}"]
@@ -2534,7 +2642,7 @@ def _validate_evidence_ref(
 
 
 def _parse_red_lines_md(rl_text: str) -> tuple[dict[str, set[str]], list[str]]:
-    """Parse RL-xx card sections strictly by heading boundaries (no lazy DOTALL bleed)."""
+    """Parse RL-xx card sections strictly by heading boundaries (exactly 1 basis per card)."""
     errs: list[str] = []
     rl_to_des: dict[str, set[str]] = {}
     cleaned = _strip_markdown_fenced_blocks(rl_text)
@@ -2553,44 +2661,90 @@ def _parse_red_lines_md(rl_text: str) -> tuple[dict[str, set[str]], list[str]]:
         start = hm.end()
         end = heading_matches[idx + 1].start() if idx + 1 < len(heading_matches) else len(cleaned)
         section = cleaned[start:end]
-        # Stop at next '## ' major heading if present
         next_h2 = re.search(r"^##\s+", section, re.MULTILINE)
         if next_h2:
             section = section[: next_h2.start()]
-        bm = re.search(r"^-\s+\*\*basis:\*\*\s+`\[([^\]]+)\]`\s*$", section, re.MULTILINE)
-        if not bm:
-            errs.append(f"docs/RED-LINES.zh.md {rl_id} missing parseable '- **basis:** `[...]`' line")
+        basis_matches = list(re.finditer(r"^-\s+\*\*basis:\*\*\s+`\[([^\]]+)\]`\s*$", section, re.MULTILINE))
+        if len(basis_matches) != 1:
+            errs.append(
+                f"docs/RED-LINES.zh.md {rl_id} expected exactly 1 parseable '- **basis:** `[...]`' line "
+                f"(got {len(basis_matches)})"
+            )
             rl_to_des[rl_id] = set()
             continue
-        basis_tokens = [tok.strip() for tok in bm.group(1).split(",") if tok.strip()]
+        basis_tokens = [tok.strip() for tok in basis_matches[0].group(1).split(",") if tok.strip()]
         rl_to_des[rl_id] = set(basis_tokens)
     return rl_to_des, errs
 
 
 def _parse_red_lines_quick_index(rl_text: str) -> tuple[dict[str, set[str]], list[str]]:
-    """Parse docs/RED-LINES.zh.md quick-index table rows mapping RL-xx -> basis DE ID set."""
+    """Parse docs/RED-LINES.zh.md quick-index table rows strictly (exact 6 cols, #rl-xx anchor)."""
     errs: list[str] = []
     idx_to_des: dict[str, set[str]] = {}
-    cleaned = _strip_markdown_fenced_blocks(rl_text)
-    for lineno, line in enumerate(cleaned.splitlines(), start=1):
-        m = re.match(r"^\|\s*\[`(RL-[^`]+)`\]\([^)]+\)\s*\|", line)
-        if not m:
+    cleaned_lines = _strip_markdown_fenced_blocks(rl_text).splitlines()
+    # Scope to the quick-index section when present; otherwise scan before first ### card heading.
+    sec_start = 1
+    sec_end = len(cleaned_lines)
+    for lineno, line in enumerate(cleaned_lines, start=1):
+        if re.match(r"^##\s+快速扫描索引", line):
+            sec_start = lineno + 1
+            for end_no in range(sec_start, len(cleaned_lines) + 1):
+                if re.match(r"^##\s+", cleaned_lines[end_no - 1]):
+                    sec_end = end_no - 1
+                    break
+            break
+        if re.match(r"^###\s+`RL-", line):
+            sec_end = lineno - 1
+            break
+
+    for lineno in range(sec_start, sec_end + 1):
+        line = cleaned_lines[lineno - 1]
+        if not re.match(r"^\s*\|", line):
             continue
-        rl_id = m.group(1).strip()
+        # Ignore table header and separator rows.
+        stripped = line.strip()
+        if re.match(r"^\|\s*ID\s*\|", stripped) or re.fullmatch(r"\|[\s:\-|]+\|", stripped):
+            continue
+        m = re.match(r"^\|\s*\[`(RL-[^`]+)`\]\(([^)]+)\)\s*\|", stripped)
+        if not m or line != line.lstrip():
+            if "RL-" in line:
+                errs.append(f"docs/RED-LINES.zh.md:{lineno}: malformed quick-index row: {line!r}")
+            continue
+        rl_id = m.group(1)
+        anchor = m.group(2).strip()
         if not RED_LINE_ID_PATTERN.fullmatch(rl_id):
             errs.append(f"docs/RED-LINES.zh.md:{lineno}: malformed quick-index rule id {rl_id!r}")
             continue
+        expected_anchor = f"#{rl_id.lower()}"
+        if anchor != expected_anchor:
+            errs.append(
+                f"docs/RED-LINES.zh.md:{lineno}: quick-index anchor mismatch for {rl_id} "
+                f"(got {anchor!r}, expected {expected_anchor!r})"
+            )
         if rl_id in idx_to_des:
             errs.append(f"docs/RED-LINES.zh.md:{lineno}: duplicate quick-index row for {rl_id}")
             continue
-        cols = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cols) < 6:
+        if not stripped.endswith("|"):
+            errs.append(f"docs/RED-LINES.zh.md:{lineno}: quick-index row for {rl_id} missing trailing '|'")
+            idx_to_des[rl_id] = set()
+            continue
+        cols = [c.strip() for c in stripped[1:-1].split("|")]
+        if len(cols) != 6:
             errs.append(
-                f"docs/RED-LINES.zh.md:{lineno}: quick-index row for {rl_id} has {len(cols)} columns (expected >= 6)"
+                f"docs/RED-LINES.zh.md:{lineno}: quick-index row for {rl_id} has {len(cols)} columns (expected exactly 6)"
             )
             idx_to_des[rl_id] = set()
             continue
-        basis_col = cols[-1].strip().strip("`").strip()
+        raw_basis = cols[5].strip()
+        if raw_basis.count("`") not in (0, 2) or (
+            raw_basis.count("`") == 2 and not (raw_basis.startswith("`") and raw_basis.endswith("`"))
+        ):
+            errs.append(
+                f"docs/RED-LINES.zh.md:{lineno}: quick-index row for {rl_id} has malformed/unmatched backticks: {raw_basis!r}"
+            )
+            idx_to_des[rl_id] = set()
+            continue
+        basis_col = raw_basis[1:-1].strip() if raw_basis.startswith("`") else raw_basis
         if not basis_col:
             errs.append(f"docs/RED-LINES.zh.md:{lineno}: quick-index row for {rl_id} has empty basis column")
             idx_to_des[rl_id] = set()
@@ -2693,6 +2847,10 @@ def check_rl_de_bidirectional_and_evidence(root: Path, dedata: dict[str, Any]) -
                         )
                     )
 
+        ev_list_any = it.get("evidence")
+        if not isinstance(ev_list_any, list) or len(ev_list_any) == 0:
+            errs.append(f"dead_ends.json {de_id}.evidence must be a non-empty list")
+
         num = int(de_id.split("-", 1)[1])
         if num >= 45:
             ev_list = it.get("evidence")
@@ -2711,6 +2869,7 @@ def check_rl_de_bidirectional_and_evidence(root: Path, dedata: dict[str, Any]) -
                                 f"dead_ends.json {de_id}.evidence[{e_idx}]",
                                 entry_commit=ev_commit,
                                 allow_bare_rel=False,
+                                reject_unknown=True,
                             )
                         )
 
@@ -2860,15 +3019,26 @@ def check_runtime_de30_boundary_lint(root: Path, *, require_all_targets: bool = 
             if rel_posix == "wen/scripts/cutover_verify.py":
                 begin_lines = [i for i, l in enumerate(lines, start=1) if l.strip() == "# S5_DE30_LINT_BEGIN"]
                 end_lines = [i for i, l in enumerate(lines, start=1) if l.strip() == "# S5_DE30_LINT_END"]
+                bad_marker_lines = [
+                    i
+                    for i, l in enumerate(lines, start=1)
+                    if re.match(r"^\s*#.*S5_DE30_LINT_", l)
+                    and l.strip() not in ("# S5_DE30_LINT_BEGIN", "# S5_DE30_LINT_END")
+                ]
+                if bad_marker_lines:
+                    errs.append(
+                        f"{rel_posix}: malformed S5_DE30_LINT_* marker comment line(s): {bad_marker_lines}"
+                    )
+                    continue
                 valid_pairs = (
-                    len(begin_lines) >= 1
+                    len(begin_lines) in (1, 2)
                     and len(begin_lines) == len(end_lines)
                     and all(begin_lines[i] < end_lines[i] for i in range(len(begin_lines)))
                     and all(end_lines[i] < begin_lines[i + 1] for i in range(len(begin_lines) - 1))
                 )
                 if not valid_pairs:
                     errs.append(
-                        f"{rel_posix}: expected exactly one non-nested S5_DE30_LINT_BEGIN/END pair sequence "
+                        f"{rel_posix}: expected 1 or 2 non-nested S5_DE30_LINT_BEGIN/END pairs "
                         f"(begin={begin_lines}, end={end_lines})"
                     )
                     continue
@@ -2887,8 +3057,13 @@ def check_runtime_de30_boundary_lint(root: Path, *, require_all_targets: bool = 
                 if BARE_DE30_TOKEN_RE.search(line):
                     if (rel_posix, line.strip()) in RUNTIME_DE30_ALLOWLIST:
                         continue
-                    if fpath.suffix == ".md" and "ONTOLOGY-100" in line:
-                        continue
+                    if fpath.suffix == ".md":
+                        # Narrow exemption: every bare DE-30 hit must sit within 25 chars of ONTOLOGY-100.
+                        if all(
+                            "ONTOLOGY-100" in line[max(0, m.start() - 25) : m.end() + 25]
+                            for m in BARE_DE30_TOKEN_RE.finditer(line)
+                        ):
+                            continue
                     errs.append(
                         f"{rel_posix}:{lineno}: bare 'DE-30' token in active runtime target; "
                         "use B-TCB / B-INPUT / B-ORACLE (docs/TCB-ASSUMPTIONS.zh.md)"

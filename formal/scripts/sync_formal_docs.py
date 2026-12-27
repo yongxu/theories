@@ -51,6 +51,9 @@ COUNT_MARKER_FILES = (
     "docs/KERNEL.zh.md",
     "docs/KERNEL.md",
     "docs/TCB-ASSUMPTIONS.zh.md",
+    "docs/design/ALIGNMENT-UNIFIED-SKELETON-AND-GAPS.zh.md",
+    "docs/design/LINE-B-SINGLE-ARROW-STAGE0.zh.md",
+    "docs/design/LIVING-INQUIRY-WHOLE-PICTURE.zh.md",
     "docs/design/TCB-THREAT-MODEL.zh.md",
     "docs/design/shengsheng-boundary/FORMAL-CLOSURE-2026-12-27.zh.md",
     "formal/README.md",
@@ -67,7 +70,7 @@ DECL_HINT_RE = re.compile(
     r"(?:def|theorem|lemma|abbrev|structure|inductive|class|opaque|axiom|constant|instance)\b"
 )
 TESTS_SUMMARY_RE = re.compile(r"There are (\d+) entries \(([^)]+)\)")
-DE_NUM_RE = re.compile(r"^DE-(\d+)$")
+DE_NUM_RE = re.compile(r"^DE-(0[1-9]|[1-9]\d+)$", re.ASCII)
 
 
 def scan_status_header(raw_text: str) -> str | None:
@@ -263,7 +266,7 @@ def _compute_red_card_stats(repo_root: Path) -> dict[str, int | str]:
     numbered: list[tuple[int, str]] = []
     for item in items:
         if isinstance(item, dict) and isinstance(item.get("id"), str):
-            m = DE_NUM_RE.match(item["id"].strip())
+            m = DE_NUM_RE.fullmatch(item["id"].strip())
             if m:
                 numbered.append((int(m.group(1)), item["id"].strip()))
     if not numbered:

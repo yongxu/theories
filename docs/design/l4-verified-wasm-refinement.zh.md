@@ -52,6 +52,6 @@
 
 即使 `Lock A-Verified` 已将 `rustc`/LLVM 移出验证内核的可信计算基（TCB），以下边界**永久或暂留于形式精化之外**：
 
-1. **Rust `daoli_verdict_wasm.wasm` 链路与全局元数据标志：** 原 Rust 版 `daoli_verdict_wasm.wasm` 仍作为 Lock A 主兼容件参与双锁互验，`MIRROR` 全局 [`VERIFICATION_SCOPE_METADATA["formal_runtime_to_lean_refinement_proved"]`](../../mirror/wen4_bridge.py#L266) 及 `verified_wasm_refinement.rust_formal_refinement_proved` 均诚实保持 **`False`**，仅当 `daoli_verified_verdict.wasm` 实际参与核验时置 `lean_compiled_wasm_checked = True`。
+1. **Rust `daoli_verdict_wasm.wasm` 链路与全局元数据标志：** 原 Rust 版 `daoli_verdict_wasm.wasm` 仍作为 Lock A 主兼容件参与双锁互验，`MIRROR` 全局 [`VERIFICATION_SCOPE_METADATA["formal_runtime_to_lean_refinement_proved"]`](../../mirror/wen/wen4_bridge/_lowering.py#L269-L279) 及 `verified_wasm_refinement.rust_formal_refinement_proved` 均诚实保持 **`False`**，仅当 `daoli_verified_verdict.wasm` 实际参与核验时置 `lean_compiled_wasm_checked = True`。
 2. **宿主机、V8 与 Lean 内核：** 浏览器/Node WebAssembly 运行时、操作系统、CPU 硬件，以及 Lean 4 内核自身（已另由独立 Rust 第二内核 [`nanoda_bin`](thermometer/CHECKER-FEASIBILITY.md) 交叉检查）不在对象层证明之内。
 3. **上游自然语言语义理解：** Python 正则/启发式提取（[`mirror/sketch_bridge.py`](../../mirror/legacy/sketch_bridge.py)）若在更早端就彻底遗漏真实危险语义，任何基于提取后位掩码的微核精化都无法凭空补全（`验 ⊭`、`独 ⊭` 与 `extractorBlindspotRefinementWall` 永恒有效）。

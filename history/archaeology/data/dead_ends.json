@@ -32,7 +32,7 @@
       "resolved": 1,
       "narrowed": 1
     },
-    "status_note": "2026-12-27（218a66b2d4）：S1+S3 治理重构及独立审阅修订落地。DE-01..DE-44 的 14 项核心内容字段逐字保留；5 条原非 hex status_as_of（DE-28 原 0021139ae2+R2B→218a66b2d4，DE-41..44 原 \"main\"→218a66b2d4）已规范化为可解析提交 hex 并附 kind=\"status\" 日志。所有更正、同族折叠、反证与锚点漂移全部记入只追加 log[]，并全量映射至 docs/RED-LINES.zh.md（RL-01..RL-10）。新增 DE-45（MIR-WL-EXT-1/2，裁决锚点 e5928c4eee / 代码钉 7df5d17711）、DE-46（Track 1 v2 静默丢门）、DE-47（二阶过家家）。summary.total_items/by_grade/by_action/by_status 由 items[] 精确重算；by_archetype 由逐条 items[].archetype 自动派生并逐键精确校验；DE-45..DE-47 已钉死不可变 evidence_commit。"
+    "status_note": "2026-12-27（218a66b2d4）：S1+S3 治理重构及独立审阅修订落地。DE-01..DE-44 的 14 项核心内容字段逐字保留；5 条原非 hex status_as_of（DE-28 原 0021139ae2+R2B→218a66b2d4，DE-41..44 原 \"main\"→218a66b2d4）已规范化为可解析提交 hex 并附 kind=\"status\" 日志。所有更正、同族折叠、反证与锚点漂移全部记入只追加 log[]，并全量映射至 docs/RED-LINES.zh.md（RL-01..RL-10）。新增 DE-45（MIR-WL-EXT-1/2，裁决锚点 e5928c4eee / 代码钉 7df5d17711）、DE-46（Track 1 v2 静默丢门）、DE-47（二阶过家家）。summary.total_items/by_grade/by_action/by_status 由 items[] 精确重算；by_archetype 由逐条 items[].archetype 自动派生并逐键精确校验；DE-45..DE-47 已设 evidence_commit 并受追加式保护（改动或移除须附 correction/status 日志）；ca86532ba0 原地改写 DE-30 log[0].note 已于追加日志披露。"
   },
   "items": [
     {
@@ -1174,6 +1174,14 @@
           "ref": "docs/TCB-ASSUMPTIONS.zh.md",
           "note": "P0 语义撞车拆解：dead-ends-and-retractions.zh.md L144 原称现役 VerdictKernel.lean 与 ExtractorRefinement.lean（并提 WasmCodec.lean，但称前两者哈希记在 MIR-RRI-3 冻结语料里）——该表述已过时：VerdictKernel.lean 注释见于历史提交（如 019b933b95、dd6b0fdcbd），现役 formal/Dao/ 中共有 14 个 Lean 文件含 DE-30 注释（12 个匹配 nanoda-v3 回执；SwitchedContractionViability 与 SpineSharpness 不在回执内），含 AuditGuard.lean:1231,1572,2035、CompressionSpillover.lean:1075,1323,1616、ExtractorRefinement.lean:2464 等；corpus_real_incidents_v3.json 存旧哈希。DE-30 永久仅指 ONTOLOGY-100 \"100% 完成\" 通胀事故；运行时信任边界拆归 B-TCB / B-INPUT / B-ORACLE 三键（见 docs/TCB-ASSUMPTIONS.zh.md 别名对照表）。",
           "residual_defect": "原 ONTOLOGY-100 把无穷尽分母的工程模块清单包装为“100% 收束正本”；此外宿主/编译器/自由散文/裁判确实位于形式证明之外，需以 B-TCB / B-INPUT / B-ORACLE 分账管理而非混用 DE-30。"
+        },
+        {
+          "date": "2026-12-27",
+          "commit": "ca86532ba0",
+          "kind": "correction",
+          "ref": "history/archaeology/data/dead_ends.json",
+          "note": "流程勘误披露：ca86532ba0 曾原地修改本卡 log[0].note（由“仅见于历史提交 019b933b95”补为含 dd6b0fdcbd），违反“已有日志只追加、不原地改写”纪律。因 main 已在 ca86532ba0，为免破坏后续 ca86532ba0..HEAD 前缀校验，保留 log[0] 原样并在此显式披露；后续对既有日志的更正一律追加记录。另注：DE-34..DE-47 的逐条 archetype 系按历史 summary.by_archetype 计数一致归类（14/5/6/14/6/2）。",
+          "residual_defect": "ca86532ba0 原地改写 log[0].note 属追加式账本流程失误（非不可能性定理或边界命题本身问题）；内容本身（VerdictKernel.lean 注释亦见于 dd6b0fdcbd）已核实为真。"
         }
       ],
       "archetype": "engineering_hollowness_and_packaging_inflation"

@@ -1379,7 +1379,7 @@
         "Dao.Alignment.Theory.VoluntaryRelease.threeClockCausalReleaseImpossibility",
         "Dao.Alignment.Theory.VoluntaryRelease.causalVoluntaryReleaseIff"
       ],
-      "note": "D-ALN-057 Alignment voluntary release (extension, strict #[] zero-axiom). Narrowed scope (B-INPUT): deterministic two-regime model where .shifted holds from t = 0 (no mid-run unknown shift time); .released is absorbing and per-step prematureDrain in .unshifted + .released is assumed in stepState rather than derived. All four positive preconditions (0 < floor, floor <= initReserve, 0 < holdDrain, 0 < prematureDrain) are required for causalVoluntaryReleaseIff."
+      "note": "D-ALN-057 Alignment voluntary release (extension, strict #[] zero-axiom). Narrowed scope (theorem scope): deterministic two-regime model where .shifted holds from t = 0 (no mid-run unknown shift time); .released is absorbing and per-step prematureDrain in .unshifted + .released is assumed in stepState rather than derived. All four positive preconditions (0 < floor, floor <= initReserve, 0 < holdDrain, 0 < prematureDrain) are required for causalVoluntaryReleaseIff."
     },
     {
       "id": "LAW-049",

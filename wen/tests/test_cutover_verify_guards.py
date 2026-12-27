@@ -1724,9 +1724,43 @@ class TestS5GovernanceChecks(unittest.TestCase):
             errs_st = CV.check_dead_ends_append_only_vs_base(root, chg_st, "HEAD~1..HEAD", env={})
             self.assertTrue(any("without appending a kind='status'" in e for e in errs_st), errs_st)
 
+            # Initial pin adoption allowed; changing or removing an established evidence_commit pin without log fails
+            pinned_base = self._base_dead_ends(sha[:10])
+            pinned_base["items"][0]["evidence_commit"] = sha[:10]
+            (root / "history" / "archaeology" / "data" / "dead_ends.json").write_text(
+                json.dumps(pinned_base), encoding="utf-8"
+            )
+            subprocess.run(["git", "add", "history/archaeology/data/dead_ends.json"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "pin evidence_commit"], cwd=root, check=True)
+            sha_pin = subprocess.run(
+                ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=True
+            ).stdout.strip()
+            # Extra commit so HEAD~1..HEAD is non-empty with HEAD~1 == pinned_base
+            (root / "mirror" / "mirror_core.py").write_text("VALUE = 3\n", encoding="utf-8")
+            subprocess.run(["git", "add", "mirror/mirror_core.py"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "after pin"], cwd=root, check=True)
+
+            chg_pin = json.loads(json.dumps(pinned_base))
+            chg_pin["items"][0]["evidence_commit"] = sha_pin[:10]
+            errs_chg_pin = CV.check_dead_ends_append_only_vs_base(root, chg_pin, "HEAD~1..HEAD", env={})
+            self.assertTrue(any("changed or removed pinned evidence_commit" in e for e in errs_chg_pin), errs_chg_pin)
+
+            del_pin = json.loads(json.dumps(pinned_base))
+            del del_pin["items"][0]["evidence_commit"]
+            errs_del_pin = CV.check_dead_ends_append_only_vs_base(root, del_pin, "HEAD~1..HEAD", env={})
+            self.assertTrue(any("changed or removed pinned evidence_commit" in e for e in errs_del_pin), errs_del_pin)
+
+            # Changing with appended correction log passes
+            chg_pin_ok = json.loads(json.dumps(chg_pin))
+            chg_pin_ok["items"][0]["log"].append(
+                {"date": "2026-12-27", "commit": sha_pin[:10], "kind": "correction", "note": "re-pin", "residual_defect": "pin drift"}
+            )
+            self.assertEqual(CV.check_dead_ends_append_only_vs_base(root, chg_pin_ok, "HEAD~1..HEAD", env={}), [])
+
     def test_check1c_atlas_full_parity_and_canonical_de_ids(self) -> None:
         de = self._base_dead_ends()
         atlas = json.loads(json.dumps(de))
+        atlas["source_summaries"] = {"dead_ends": {"by_archetype": dict(de["summary"]["by_archetype"])}}
         self.assertEqual(CV.check_dead_ends_atlas_parity(de, atlas), [])
 
         atlas["items"][0]["log"] = []
@@ -1734,25 +1768,34 @@ class TestS5GovernanceChecks(unittest.TestCase):
         atlas["items"][0]["value_verdict"] = "rewritten"
         atlas["items"][0]["archetype"] = "real_world_empirical_defeats"
         atlas["items"][0]["evidence_commit"] = "deadbeef00"
+        atlas["source_summaries"]["dead_ends"]["by_archetype"] = {"real_world_empirical_defeats": 1}
         errs = CV.check_dead_ends_atlas_parity(de, atlas)
         self.assertTrue(any("DE-01.log drifted" in e for e in errs), errs)
         self.assertTrue(any("DE-01.status drifted" in e for e in errs), errs)
         self.assertTrue(any("DE-01.value_verdict drifted" in e for e in errs), errs)
         self.assertTrue(any("DE-01.archetype drifted" in e for e in errs), errs)
-        self.assertTrue(any("DE-01.evidence_commit drifted" in e for e in errs), errs)
+        self.assertTrue(any("DE-01.evidence_commit presence drifted" in e for e in errs), errs)
+        self.assertTrue(any("source_summaries.dead_ends.by_archetype drifted" in e for e in errs), errs)
 
-        for bad_id in ("DE-048", "DX-48", " DE-48 "):
+        # Missing vs null presence mismatch must fail
+        de_null = self._base_dead_ends()
+        de_null["items"][0]["rules_note"] = None
+        atlas_missing = json.loads(json.dumps(self._base_dead_ends()))
+        atlas_missing["source_summaries"] = {"dead_ends": {"by_archetype": dict(de_null["summary"]["by_archetype"])}}
+        errs_pres = CV.check_dead_ends_atlas_parity(de_null, atlas_missing)
+        self.assertTrue(any("DE-01.rules_note presence drifted" in e for e in errs_pres), errs_pres)
+
+        # Each bad ID must emit its exact specific diagnostic
+        for bad_id, expected_frag in (
+            ("DE-048", "non-canonical DE card id"),
+            ("DX-48", "non-canonical DE card id"),
+            (" DE-48 ", "surrounding whitespace"),
+        ):
             bad_items = [{"id": bad_id, "status": "standing", "status_as_of": "218a66b2d4"}]
             errs_id = CV.validate_red_card_statuses(
                 bad_items, "dead_ends.json", require_all_canonical_ids=True
             )
-            self.assertTrue(
-                any(
-                    ("non-canonical DE card id" in e or "surrounding whitespace" in e)
-                    for e in errs_id
-                ),
-                errs_id,
-            )
+            self.assertTrue(any(expected_frag in e for e in errs_id), (bad_id, errs_id))
 
     def test_check2_immutable_commits_rejects_main_short_and_unknown_hex(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -1794,6 +1837,25 @@ class TestS5GovernanceChecks(unittest.TestCase):
             errs_evc_missing = CV.check_dead_ends_immutable_commits(root, bad_evc_missing, verify_git=True)
             self.assertTrue(any("DE-01.evidence_commit" in e and "does not resolve locally" in e for e in errs_evc_missing), errs_evc_missing)
 
+            # Non-ancestor evidence_commit (on side branch) must fail require_ancestor=True
+            subprocess.run(["git", "checkout", "-q", "-b", "side"], cwd=root, check=True)
+            (root / "side.txt").write_text("side\n", encoding="utf-8")
+            subprocess.run(["git", "add", "side.txt"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "side commit"], cwd=root, check=True)
+            side_sha = subprocess.run(
+                ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=True
+            ).stdout.strip()
+            subprocess.run(["git", "checkout", "-q", "-"], cwd=root, check=True)
+            bad_evc_anc = self._base_dead_ends(real_sha[:10])
+            bad_evc_anc["items"][0]["evidence_commit"] = side_sha[:10]
+            errs_evc_anc = CV.check_dead_ends_immutable_commits(
+                root, bad_evc_anc, verify_git=True, require_ancestor=True
+            )
+            self.assertTrue(
+                any("DE-01.evidence_commit" in e and "not an ancestor of HEAD" in e for e in errs_evc_anc),
+                errs_evc_anc,
+            )
+
     def test_check3_rl_parser_evidence_containment_and_entry_commit(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -1824,6 +1886,44 @@ class TestS5GovernanceChecks(unittest.TestCase):
             )
             errs_no_qi = CV.check_rl_de_bidirectional_and_evidence(root, good)
             self.assertTrue(any("zero quick-index RL-xx table rows" in e for e in errs_no_qi), errs_no_qi)
+
+            # 7-column quick-index row, duplicate row, and orphan row must all fail
+            bad_qi_7col = (
+                "## 快速扫描索引\n"
+                "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-99` | `DE-01` |\n\n"
+                "### `RL-01` · Test\n- **basis:** `[DE-01]`\n"
+            )
+            _, qi_7_errs = CV._parse_red_lines_quick_index(bad_qi_7col)
+            self.assertTrue(any("has 7 columns (expected exactly 6)" in e for e in qi_7_errs), qi_7_errs)
+
+            bad_qi_dup = (
+                "## 快速扫描索引\n"
+                "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n"
+                "| [`RL-01`](#rl-01) | q2 | `A` | `尺1` | `active` | `DE-01` |\n\n"
+                "### `RL-01` · Test\n- **basis:** `[DE-01]`\n"
+            )
+            _, qi_dup_errs = CV._parse_red_lines_quick_index(bad_qi_dup)
+            self.assertTrue(any("duplicate quick-index row for RL-01" in e for e in qi_dup_errs), qi_dup_errs)
+
+            (root / "docs" / "RED-LINES.zh.md").write_text(
+                "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n"
+                "| [`RL-02`](#rl-02) | q | `A` | `尺1` | `active` | `DE-01` |\n\n"
+                "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
+                encoding="utf-8",
+            )
+            errs_orphan_qi = CV.check_rl_de_bidirectional_and_evidence(root, good)
+            self.assertTrue(any("orphan row for RL-02" in e for e in errs_orphan_qi), errs_orphan_qi)
+
+            # Empty evidence list on DE card must fail
+            empty_ev = self._base_dead_ends(sha1[:10])
+            empty_ev["items"][0]["evidence"] = []
+            (root / "docs" / "RED-LINES.zh.md").write_text(
+                "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n\n"
+                "### `RL-01` · Test\n- **basis:** `[DE-01]`\n",
+                encoding="utf-8",
+            )
+            errs_empty_ev = CV.check_rl_de_bidirectional_and_evidence(root, empty_ev)
+            self.assertTrue(any("DE-01.evidence must be a non-empty list" in e for e in errs_empty_ev), errs_empty_ev)
 
             # Restore matching quick-index
             (root / "docs" / "RED-LINES.zh.md").write_text(
@@ -1867,9 +1967,9 @@ class TestS5GovernanceChecks(unittest.TestCase):
                 "### `RL-11` · Trailing missing basis\nno basis\n"
             )
             _, parse_errs = CV._parse_red_lines_md(bad_rl_text)
-            self.assertTrue(any("RL-01 missing parseable" in e for e in parse_errs), parse_errs)
+            self.assertTrue(any("RL-01 expected exactly 1 parseable" in e for e in parse_errs), parse_errs)
             self.assertTrue(any("duplicate rule heading RL-01" in e for e in parse_errs), parse_errs)
-            self.assertTrue(any("RL-11 missing parseable" in e for e in parse_errs), parse_errs)
+            self.assertTrue(any("RL-11 expected exactly 1 parseable" in e for e in parse_errs), parse_errs)
 
             # Unsafe refs rejected (incl. embedded HEAD: even after archive prefix), plain archive ref allowed
             for bad_ref in (
@@ -1895,9 +1995,19 @@ class TestS5GovernanceChecks(unittest.TestCase):
             )
             self.assertTrue(any("missing at entry commit" in e for e in errs_hist), errs_hist)
 
-            # Moved file still resolves via entry.commit
+            # Tree dir and symlink (mode 120000) at pinned commit must be rejected as non-regular blobs
+            errs_tree = CV._validate_evidence_ref(
+                root,
+                "HEAD:mirror",
+                "test",
+                entry_commit=sha1[:10],
+            )
+            self.assertTrue(any("must be regular-file blob" in e and "type=tree" in e for e in errs_tree), errs_tree)
+
+            # Move mirror_core.py, create only_today.md + symlink sym_link.md, and COMMIT them as sha2!
             (root / "mirror" / "moved.py").write_text("X = 1\n", encoding="utf-8")
             (root / "mirror" / "mirror_core.py").unlink()
+            (root / "docs" / "sym_link.md").symlink_to("only_today.md")
             self.assertEqual(
                 CV._validate_evidence_ref(
                     root,
@@ -1909,8 +2019,8 @@ class TestS5GovernanceChecks(unittest.TestCase):
             )
 
             # Valid DE-48 + RL-11 addition passes, AND DE-45+ evidence_commit pinning:
-            # passes when file is moved/deleted after evidence_commit even when status_as_of is later,
-            # fails when file is absent at evidence_commit even if present today.
+            # passes when file is moved/deleted in sha2 after evidence_commit=sha1 while status_as_of=sha2,
+            # fails when file was created in sha2 (absent at evidence_commit=sha1) even though present today.
             (root / "docs" / "RED-LINES.zh.md").write_text(
                 "| [`RL-01`](#rl-01) | q | `A` | `尺1` | `active` | `DE-01` |\n"
                 "| [`RL-11`](#rl-11) | q | `A` | `尺1` | `active` | `DE-48` |\n\n"
@@ -1918,11 +2028,20 @@ class TestS5GovernanceChecks(unittest.TestCase):
                 "### `RL-11` · New\n- **basis:** `[DE-48]`\n",
                 encoding="utf-8",
             )
-            subprocess.run(["git", "add", "docs/RED-LINES.zh.md"], cwd=root, check=True)
-            subprocess.run(["git", "commit", "-q", "-m", "add RED-LINES"], cwd=root, check=True)
+            subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "move mirror_core, add only_today & symlink & RED-LINES"], cwd=root, check=True)
             sha2 = subprocess.run(
                 ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=True
             ).stdout.strip()
+
+            errs_sym = CV._validate_evidence_ref(
+                root,
+                "HEAD:docs/sym_link.md",
+                "test",
+                entry_commit=sha2[:10],
+            )
+            self.assertTrue(any("must be regular-file blob" in e and "mode=120000" in e for e in errs_sym), errs_sym)
+
             ext = self._base_dead_ends(sha2[:10])
             ext["items"].append(
                 {
@@ -2035,28 +2154,41 @@ class TestS5GovernanceChecks(unittest.TestCase):
             self.assertIn("mirror/guards/bad_guard.py:1", errs[0])
             self.assertIn("B-TCB / B-INPUT / B-ORACLE", errs[0])
 
-            # Unmatched or nested S5_DE30_LINT_BEGIN/END markers in cutover_verify.py must fail
+            # Unmatched, nested, or malformed S5_DE30_LINT_* markers in cutover_verify.py must fail
             wdir = root / "wen" / "scripts"
             wdir.mkdir(parents=True, exist_ok=True)
             (wdir / "cutover_verify.py").write_text("# S5_DE30_LINT_BEGIN\n# DE-30\n", encoding="utf-8")
             errs_m = CV.check_runtime_de30_boundary_lint(root, require_all_targets=False)
-            self.assertTrue(any("exactly one non-nested" in e for e in errs_m), errs_m)
+            self.assertTrue(any("1 or 2 non-nested" in e for e in errs_m), errs_m)
 
             (wdir / "cutover_verify.py").write_text(
                 "# S5_DE30_LINT_BEGIN\n# S5_DE30_LINT_BEGIN\n# DE-30\n# S5_DE30_LINT_END\n# S5_DE30_LINT_END\n",
                 encoding="utf-8",
             )
             errs_n = CV.check_runtime_de30_boundary_lint(root, require_all_targets=False)
-            self.assertTrue(any("exactly one non-nested" in e for e in errs_n), errs_n)
+            self.assertTrue(any("1 or 2 non-nested" in e for e in errs_n), errs_n)
 
-            # Documented historical ONTOLOGY-100 context in scanned .md is allowed
+            (wdir / "cutover_verify.py").write_text(
+                "# S5_DE30_LINT_BEGIN\n# S5_DE30_LINT_END\n# S5_DE30_LINT_TYPO\n",
+                encoding="utf-8",
+            )
+            errs_typo = CV.check_runtime_de30_boundary_lint(root, require_all_targets=False)
+            self.assertTrue(any("malformed S5_DE30_LINT_* marker" in e for e in errs_typo), errs_typo)
+
+            # Documented historical ONTOLOGY-100 context adjacent to DE-30 is allowed; far away fails
             (wdir / "cutover_verify.py").write_text(
                 "# S5_DE30_LINT_BEGIN\n# S5_DE30_LINT_END\n",
                 encoding="utf-8",
             )
-            (wdir / "README.md").write_text("Historical DE-30: ONTOLOGY-100 inflation.\n", encoding="utf-8")
+            (wdir / "README.md").write_text(
+                "Historical DE-30: ONTOLOGY-100 inflation.\n"
+                "ONTOLOGY-100 is unrelated here; " + ("x" * 40) + " DE-30 runtime bug.\n",
+                encoding="utf-8",
+            )
             errs_hist_md = CV.check_runtime_de30_boundary_lint(root, require_all_targets=False)
-            self.assertEqual([e for e in errs_hist_md if "README.md" in e], [], errs_hist_md)
+            readme_errs = [e for e in errs_hist_md if "README.md" in e]
+            self.assertEqual(len(readme_errs), 1, readme_errs)
+            self.assertIn("README.md:2", readme_errs[0])
 
     def test_check_history_integrity_live_wiring_and_tamper_detection(self) -> None:
         dr: str | None = None
@@ -2116,7 +2248,37 @@ class TestS5GovernanceChecks(unittest.TestCase):
             self.assertFalse(bad_res["ok"])
             joined = "\n".join(bad_res["errors"])
             self.assertIn("frozen prefix requires", joined)
-            self.assertIn("DE-30", joined)
+            self.assertIn("mirror/guards/bad.py:1: bare 'DE-30' token", joined)
+
+    def test_build_atlas_rejects_padded_archetype_and_float_summary(self) -> None:
+        ba_mod = _load_module("build_atlas_under_test", REPO_ROOT / "history" / "archaeology" / "build_atlas.py")
+        with tempfile.TemporaryDirectory() as td:
+            fake_root = Path(td)
+            atlas_dir = fake_root / "history" / "archaeology"
+            data_dir = atlas_dir / "data"
+            data_dir.mkdir(parents=True)
+            (data_dir / "epochs.json").write_text(json.dumps({"section": "epochs", "items": []}), encoding="utf-8")
+            for sec, fname in ba_mod.ASSET_SOURCES:
+                if sec == "dead_ends":
+                    bad_item_json = json.dumps(
+                        {
+                            **self._base_dead_ends()["items"][0],
+                            "archetype": " baked_in_premises_and_vacuity ",
+                        }
+                    )
+                    (data_dir / fname).write_text(
+                        '{"section": "dead_ends", '
+                        '"summary": {"by_archetype": {"baked_in_premises_and_vacuity": 1.0}}, '
+                        f'"items": [{bad_item_json}]}}',
+                        encoding="utf-8",
+                    )
+                else:
+                    (data_dir / fname).write_text(json.dumps({"section": sec, "items": []}), encoding="utf-8")
+            rep = ba_mod.build_atlas(atlas_dir, fake_root, write_outputs=False)
+            self.assertFalse(rep["ok"])
+            joined = "\n".join(rep["errors"])
+            self.assertIn("invalid archetype ' baked_in_premises_and_vacuity '", joined)
+            self.assertIn("strict non-negative ints (no bool/float)", joined)
 
 
 if __name__ == "__main__":

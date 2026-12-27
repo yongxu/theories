@@ -87,7 +87,7 @@ OLD_WORKING_COPIES_RE: re.Pattern[str] = re.compile(
     r"/runs?/|-runs/|/history/(?!becoming/)|/development/|/sources/|-verification/"
 )
 
-RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-(?:0[1-9]|[1-9]\d+)$")
+RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-(?:0[1-9]|[1-9]\d+)$", re.ASCII)
 
 # Bilingual / spelling aliases: a query equal (case-insensitive) to any member searches all members.
 ALIAS_GROUPS: tuple[tuple[str, ...], ...] = (
@@ -350,7 +350,7 @@ def _query_atlas_items(
 
         if red_cards and not (item_kind == "dead-end" or item_grade == "D"):
             continue
-        if numbered and not RED_CARD_ID_RE.match(item_id):
+        if numbered and not RED_CARD_ID_RE.fullmatch(item_id):
             continue
         if pieces_only and not history_path.startswith("history/pieces/"):
             continue
