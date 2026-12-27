@@ -56,6 +56,8 @@ import Dao.Analysis.Dynamics.FieldNoether
 import Dao.Analysis.Dynamics.SpectralBlanketCheeger
 import Dao.Analysis.Dynamics.MultiScaleSpectralBlanket
 import Dao.Analysis.Dynamics.ConservedNonUniqueness
+import Dao.Analysis.Dynamics.MarkovBlanketCritique
+import Dao.Analysis.Dynamics.AffineCalibrationRenewal
 import Dao.Analysis.Quotients.QuantitativeLift
 import Dao.Analysis.Quotients.DeterministicQuotientBridge
 import Dao.Analysis.Quotients.AdaptiveQuotientRollout

@@ -1,5 +1,6 @@
 import Dao.Core.Spine
 import Dao.Core.Dissipation.CatalyticBlock
+import Dao.Core.Dissipation.CatalyticComposition
 import Dao.Core.Structure.CausalAbstraction
 import Dao.Core.Structure.CausalPoset
 import Dao.Core.Structure.ChoiceAfterExtension
@@ -31,6 +32,7 @@ import Dao.Core.Communication.CrossModelResourceControl
 import Dao.Core.Communication.CausalGraphOrigin
 import Dao.Core.Communication.Completion
 import Dao.Core.Communication.Differences
+import Dao.Core.Communication.FallibleInquiryBounds
 import Dao.Core.Communication.ProjectionAudit
 import Dao.Core.Communication.SignalDecoderDuality
 import Dao.Core.Communication.SignalOrigin
