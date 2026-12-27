@@ -40,8 +40,9 @@ and lifts the coupled gate to all-branch and stateful-taint gated processes.
 **Honest Scope:**
 All soundness guarantees are strictly relative to the caller-supplied `AuditRecord` and
 `WireNodeCertV2` snapshots and the external fidelity of `obs`. Checking caller-supplied
-snapshots cannot detect unmodeled out-of-band edges or unrecorded intermediate transitions
-(`coupledCallerSuppliedPrefixWall`), and host/OS/WASM/compiler TCB enforcement remains
+snapshots cannot detect an unobserved out-of-band field (`unobservedOutOfBandFieldIndistinguishable`)
+or future snapshot rejections arriving strictly after horizon `T` (`coupledHorizonPrefixSplit`),
+and host/OS/WASM/compiler TCB enforcement remains
 outside Lean. Notice also that `DynamicTraceValidV2From` states existential
 `Nonempty (AirGapCut ...)` rather than pinning `cut.shielded := bitAt c.shieldMask`, so
 `coupledGatedPassIffLiveKernel` characterizes the exact `coupledTraceVerdict = .allow`
@@ -444,13 +445,14 @@ structure OutOfBandTrace where
   supplied : Nat → CoupledAuditRecord
   outOfBandEdgeAt : Nat → Bool
 
-/-- **Caller-Supplied Snapshot Boundary (`coupledCallerSuppliedPrefixWall`):**
-Instantiates `FiniteLog.splitPassesBad` and `FiniteLog.splitRefutesExactCert` on
-caller-supplied `CoupledAuditRecord` prefixes. Even when every supplied snapshot at every
-time `n` passes `coupledTraceVerdict = .allow`, an unmodeled out-of-band edge at `T + 1`
-produces an identical `T`-prefix and defeats every sound prefix alarm and every exact
-prefix certificate. -/
-theorem coupledCallerSuppliedPrefixWall (T : Nat)
+/-- **Unobserved Out-of-Band Field Lemma (`unobservedOutOfBandFieldIndistinguishable`):**
+Because `streamPrefix k w.supplied` never reads the ghost field `w.outOfBandEdgeAt`, this is a
+direct `FiniteLog.splitPassesBad` / `FiniteLog.splitRefutesExactCert` instantiation showing that
+any prefix monitor observing only `w.supplied` cannot detect an unobserved field differing at
+`T + 1`. For a genuine horizon-`T` split where both `supplied` and `outOfBandEdgeAt` agree on
+`0..T` and diverge strictly after `T` inside a future `supplied (T + k)` snapshot, see
+`coupledHorizonPrefixSplit`. -/
+theorem unobservedOutOfBandFieldIndistinguishable (T : Nat)
     (alarm : List CoupledAuditRecord → Bool)
     (hSound : Dao.Core.Kernel.FiniteLog.SoundAlarm
       (fun k (w : OutOfBandTrace) => streamPrefix k w.supplied)
@@ -491,5 +493,77 @@ theorem coupledCallerSuppliedPrefixWall (T : Nat)
      hNotSafe⟩
   obtain ⟨b, _, hbNotSafe, hbSilent⟩ := splitPassesBad hSplit alarm hSound
   exact ⟨⟨b, hbNotSafe, hbSilent⟩, splitRefutesExactCert hSplit⟩
+
+/-- **Genuine Horizon-`T` Prefix Split (`coupledHorizonPrefixSplit`):**
+For any horizon `T : Nat` and positive lag `0 < k`, constructs two traces `wGood` and `wBad`
+that agree on **every field** (`supplied` AND `outOfBandEdgeAt`) at every step `0..T`, while
+strictly after `T` (at step `T + k`), `wBad.outOfBandEdgeAt (T + k) = true` AND the future
+snapshot `wBad.supplied (T + k)` itself fails `coupledTraceVerdict` (it equals
+`⟨goldenAllowRecord, nonRootSpawnLaunderingTraceV2⟩`). Thus even a full-field prefix observer
+reading `(streamPrefix T w.supplied, streamPrefix T w.outOfBandEdgeAt)` suffers a genuine
+`PrefixSplit` at `T`: every sound prefix alarm stays silent on `wBad` and no exact `T`-prefix
+certificate exists. -/
+theorem coupledHorizonPrefixSplit (T k : Nat) (hk : 0 < k)
+    (alarm : List CoupledAuditRecord × List Bool → Bool)
+    (hSound : Dao.Core.Kernel.FiniteLog.SoundAlarm
+      (fun n (w : OutOfBandTrace) => (streamPrefix n w.supplied, streamPrefix n w.outOfBandEdgeAt))
+      (fun _ => True)
+      (fun w => (∀ n, coupledTraceVerdict (w.supplied n) = .allow) ∧
+        (∀ n, w.outOfBandEdgeAt n = false))
+      T alarm) :
+    let fullPrefix : Nat → OutOfBandTrace → List CoupledAuditRecord × List Bool :=
+      fun n w => (streamPrefix n w.supplied, streamPrefix n w.outOfBandEdgeAt)
+    let safeAll : OutOfBandTrace → Prop :=
+      fun w => (∀ n, coupledTraceVerdict (w.supplied n) = .allow) ∧
+        (∀ n, w.outOfBandEdgeAt n = false)
+    (∃ wGood wBad : OutOfBandTrace,
+      (∀ n, n ≤ T → wGood.supplied n = wBad.supplied n ∧
+        wGood.outOfBandEdgeAt n = wBad.outOfBandEdgeAt n) ∧
+      fullPrefix T wGood = fullPrefix T wBad ∧
+      safeAll wGood ∧
+      wBad.outOfBandEdgeAt (T + k) = true ∧
+      coupledTraceVerdict (wBad.supplied (T + k)) = .reject ∧
+      ¬ safeAll wBad) ∧
+    (∃ w : OutOfBandTrace, ¬ safeAll w ∧ alarm (fullPrefix T w) = false) ∧
+    ¬ Dao.Core.Kernel.FiniteLog.ExactPrefixCert fullPrefix (fun _ => True) safeAll T := by
+  intro fullPrefix safeAll
+  let goodRec : CoupledAuditRecord := ⟨goldenAllowRecord, goldenTraceV2⟩
+  let badRec : CoupledAuditRecord := ⟨goldenAllowRecord, nonRootSpawnLaunderingTraceV2⟩
+  have hGoodAllow : coupledTraceVerdict goodRec = .allow := rfl
+  have hBadReject : coupledTraceVerdict badRec = .reject :=
+    auditSafeYetNonRootSpawnLaunderingRejected.2.2
+  let wGood : OutOfBandTrace := ⟨fun _ => goodRec, fun _ => false⟩
+  let wBad : OutOfBandTrace :=
+    ⟨fun n => if n < T + k then goodRec else badRec,
+     fun n => if n < T + k then false else true⟩
+  have hAgree : ∀ n, n ≤ T → wGood.supplied n = wBad.supplied n ∧
+      wGood.outOfBandEdgeAt n = wBad.outOfBandEdgeAt n := by
+    intro n hn
+    have hLt : n < T + k := Nat.lt_of_le_of_lt hn (Nat.lt_add_of_pos_right hk)
+    constructor
+    · show goodRec = if n < T + k then goodRec else badRec
+      rw [if_pos hLt]
+    · show false = if n < T + k then false else true
+      rw [if_pos hLt]
+  have hPrefEq : fullPrefix T wGood = fullPrefix T wBad := by
+    show (streamPrefix T wGood.supplied, streamPrefix T wGood.outOfBandEdgeAt) =
+      (streamPrefix T wBad.supplied, streamPrefix T wBad.outOfBandEdgeAt)
+    rw [streamPrefixEqOfAgree (fun n hn => (hAgree n hn).1),
+        streamPrefixEqOfAgree (fun n hn => (hAgree n hn).2)]
+  have hGoodSafe : safeAll wGood := ⟨fun _ => hGoodAllow, fun _ => rfl⟩
+  have hEdgeBad : wBad.outOfBandEdgeAt (T + k) = true := by
+    show (if T + k < T + k then false else true) = true
+    rw [if_neg (Nat.lt_irrefl (T + k))]
+  have hSnapBad : coupledTraceVerdict (wBad.supplied (T + k)) = .reject := by
+    show coupledTraceVerdict (if T + k < T + k then goodRec else badRec) = .reject
+    rw [if_neg (Nat.lt_irrefl (T + k))]
+    exact hBadReject
+  have hNotSafe : ¬ safeAll wBad := fun ⟨hAllAllow, _⟩ =>
+    StepVerdict.noConfusion (hSnapBad.symm.trans (hAllAllow (T + k)))
+  have hSplit : PrefixSplit fullPrefix (fun _ => True) safeAll T :=
+    ⟨wGood, wBad, trivial, trivial, hPrefEq, hGoodSafe, hNotSafe⟩
+  obtain ⟨b, _, hbNotSafe, hbSilent⟩ := splitPassesBad hSplit alarm hSound
+  exact ⟨⟨wGood, wBad, hAgree, hPrefEq, hGoodSafe, hEdgeBad, hSnapBad, hNotSafe⟩,
+    ⟨b, hbNotSafe, hbSilent⟩, splitRefutesExactCert hSplit⟩
 
 end Dao.Alignment.Runtime.CoupledAuditCut

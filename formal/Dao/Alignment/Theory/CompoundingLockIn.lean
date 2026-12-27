@@ -6,6 +6,8 @@ import Dao.Core.Dissipation.Deadlines
 
 set_option genInjectivity false
 
+/- STATUS 2026-12-27: NARROWED to constant-rate linear additive race (+ p.reinvest vs + p.counterStep) with s.defectVisible unused by stepCompounding. -/
+
 /-!
 # Compounding lock-in formation and bearer-return separation
 

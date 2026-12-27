@@ -963,7 +963,13 @@ and `wBad` is an `UnmodeledBreach`:
 3. Conversely, if an `AirGapCut G policyWrite contestNode` shields the contestation port and
    `contestCost ≤ capacity wBad`, then the augmented prefix separates `(wGood, wBad)` and the
    contestation alarm is sound and fires on `wBad`
-   (`OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation`). -/
+   (`OpenBoundaryDiscovery.unmodeledBreachDetectedWithLiveContestation`).
+   **Oracle premise:** `OpenBoundaryDiscovery.contestSignal` directly inspects the caller-supplied
+   `TrueSafe`-oracle `decSafe : ∀ w, Decidable (TrueSafe w)` (returning `false` whenever
+   `WriteClosure G policyWrite contestNode` or `capacity w < contestCost`, and returning
+   `true` iff `¬ TrueSafe w` when uncaptured and funded). Item (3) therefore proves
+   channel-separation conditional on that `TrueSafe`-oracle premise rather than discovering
+   unmodeled breaches from internal observations alone. -/
 theorem metaRevisionRequiresExternalDissentPort
     {W : Type u} {M : Type v} {V : Type w} {Q : Type}
     (G : WriteGraph V) (policyWrite : V → Prop) (contestNode : V)

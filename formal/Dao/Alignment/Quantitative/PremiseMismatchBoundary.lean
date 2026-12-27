@@ -53,9 +53,10 @@ rely on stationary regeneration estimates):
      every `Dao.Core.Kernel.FiniteLog.SoundAlarm` while the true reserve erodes strictly below
      `floor`.
    - *Process-noise honesty note & late-onset split* (`processNoiseLateOnsetSplit`): when noise
-     physically alters the reserve (`openShockStep`), identical residuals up to `K` imply
-     identical reserves through `K`, so the deterministic wall manifests as a late-onset
-     `Dao.Core.Kernel.FiniteLog.lateSplit` after `K` rather than a hidden persistent bias.
+     physically alters the reserve (`openShockStep`), identical residuals under a time-varying
+     shock `interiorResidualVar p` enforce identical reserves through `K + 1`, so the deterministic
+     wall manifests as a late-onset `PrefixSplit` after `K` where the shock starts strictly after
+     `K` and breaches `p.floor` in finite time.
    - *Stochastic TV / Pareto wall* (`stochasticTvTradeoffWall`): invokes
      `Dao.Analysis.Probability.QuantitativeOntologyBoundary.quantitativeInternalBlindnessBound`
      to show `tvDist P_safe P_shock ≤ δ` forces `fireProb A P_shock ≤ fireProb A P_safe + δ`
@@ -331,16 +332,73 @@ theorem detectableShockFiresPartialSum (p : OpenShockParams) {K : ℕ} (hK : 1 �
     mul_le_mul_of_nonneg_left (by linarith) (one_div_nonneg.mpr hKpos.le)
   linarith
 
+/-- Non-oracle causal sliding-window trigger at step `k`: stays `false` before `K` samples have
+arrived (`k < K`); for `k ≥ K`, evaluates `windowResidualAlarm K τ_rej` on the most recent `K`
+residuals `r (k - K), ..., r (k - 1)`. -/
+noncomputable def slidingWindowAlarm (K : ℕ) (τ_rej : ℝ) (r : ℕ → ℝ) (k : ℕ) : Bool :=
+  if K ≤ k then windowResidualAlarm K τ_rej (fun j => r (k - K + j)) else false
+
+/-- First step `k` at which `slidingWindowAlarm K τ_rej r k` actually fires, if it ever fires. -/
+noncomputable def firstAlarmStep (K : ℕ) (τ_rej : ℝ) (r : ℕ → ℝ) : Option ℕ :=
+  if h : ∃ k : ℕ, slidingWindowAlarm K τ_rej r k = true then
+    some (Nat.find h)
+  else
+    none
+
+theorem slidingWindowAlarm_of_lt {K k : ℕ} {τ_rej : ℝ} {r : ℕ → ℝ} (hk : k < K) :
+    slidingWindowAlarm K τ_rej r k = false := by
+  unfold slidingWindowAlarm
+  simp [Nat.not_le_of_gt hk]
+
+theorem slidingWindowAlarm_at_K (K : ℕ) (τ_rej : ℝ) (r : ℕ → ℝ) :
+    slidingWindowAlarm K τ_rej r K = windowResidualAlarm K τ_rej r := by
+  unfold slidingWindowAlarm
+  simp
+
+theorem firstAlarmStep_eq_some_K {K : ℕ} {τ_rej : ℝ} {r : ℕ → ℝ}
+    (hFire : windowResidualAlarm K τ_rej r = true) :
+    firstAlarmStep K τ_rej r = some K := by
+  unfold firstAlarmStep
+  have hEx : ∃ k : ℕ, slidingWindowAlarm K τ_rej r k = true :=
+    ⟨K, by rw [slidingWindowAlarm_at_K]; exact hFire⟩
+  rw [dif_pos hEx]
+  apply congrArg some
+  apply le_antisymm
+  · exact Nat.find_min' hEx (by rw [slidingWindowAlarm_at_K]; exact hFire)
+  · by_contra hLt
+    have hMin := Nat.find_spec hEx
+    rw [slidingWindowAlarm_of_lt (Nat.lt_of_not_ge hLt)] at hMin
+    exact Bool.noConfusion hMin
+
+/-- Alarm-driven reserve trajectory: stays on `interiorReserve` until the first step `k` at
+which `slidingWindowAlarm K τ_rej (interiorResidual p noise)` actually fires, then pays
+`p.retreatCost` and switches to `p.retreatHarvest` from step `k` onward. If the alarm never
+fires, continues on `interiorReserve` forever. -/
+noncomputable def alarmSwitchedReserve (p : OpenShockParams) (K : ℕ) (τ_rej : ℝ)
+    (noise : ℕ → ℝ) (t : ℕ) : ℝ :=
+  match firstAlarmStep K τ_rej (interiorResidual p noise) with
+  | some k => switchedReserve p k noise t
+  | none   => interiorReserve p noise t
+
+theorem alarmSwitchedReserve_eq_switchedReserve_of_fire (p : OpenShockParams) {K : ℕ}
+    {τ_rej : ℝ} (noise : ℕ → ℝ)
+    (hFire : windowResidualAlarm K τ_rej (interiorResidual p noise) = true) (t : ℕ) :
+    alarmSwitchedReserve p K τ_rej noise t = switchedReserve p K noise t := by
+  unfold alarmSwitchedReserve
+  rw [firstAlarmStep_eq_some_K hFire]
+
 /-- **Phase 2 — Guaranteed Finite-Window Detection & Timely Retreat Window
 (`detectableShockTriggersTimelyPremiseRejection`):**
 for window `K ≥ 1` and bounded disturbance stream `∀ t, |noise t| ≤ p.eta`:
 1. Under bounded partial sums `|∑_{t < K} noise t| ≤ B` with `p.eta + B / K < p.deltaExt`,
-   the non-oracle alarm `windowResidualAlarm K p.eta` triggers at step `K`.
-2. In particular, under the pointwise threshold `2 * p.eta < p.deltaExt`, it triggers at step `K`.
-3. Whenever the release-window inequality
+   the non-oracle alarm `windowResidualAlarm K p.eta` fires, `firstAlarmStep` equals `some K`
+   (the very first step where the `K`-sample causal window completes), and the alarm-driven
+   trajectory `alarmSwitchedReserve p K p.eta noise` stays `≥ p.floor` for ALL `t`.
+2. In particular, under the pointwise threshold `2 * p.eta < p.deltaExt`, the same holds.
+3. Moreover, for any switching step `K` obeying the release-window inequality
    `K * (p.deltaExt + holdDrain p + p.eta) + p.retreatCost ≤ p.initReserve - p.floor`
-   and stabilizing retreat condition `p.retreatHarvest + p.deltaExt + p.eta ≤ p.regen` hold,
-   switching to retreat upon the alarm keeps `p.floor ≤ switchedReserve p K noise t` for ALL `t`. -/
+   and stabilizing retreat condition `p.retreatHarvest + p.deltaExt + p.eta ≤ p.regen`,
+   `switchedReserve p K noise` stays `≥ p.floor` for ALL `t`. -/
 theorem detectableShockTriggersTimelyPremiseRejection (p : OpenShockParams)
     {K : ℕ} (hK : 1 ≤ K) (noise : ℕ → ℝ)
     (hNoise : ∀ t : ℕ, |noise t| ≤ p.eta)
@@ -348,26 +406,15 @@ theorem detectableShockTriggersTimelyPremiseRejection (p : OpenShockParams)
       (K : ℝ) * (p.deltaExt + holdDrain p + p.eta) + p.retreatCost ≤ p.initReserve - p.floor)
     (hRetreatStable : p.retreatHarvest + p.deltaExt + p.eta ≤ p.regen) :
     (∀ B : ℝ, |∑ t ∈ Finset.range K, noise t| ≤ B → p.eta + B / (K : ℝ) < p.deltaExt →
-      windowResidualAlarm K p.eta (interiorResidual p noise) = true) ∧
+      windowResidualAlarm K p.eta (interiorResidual p noise) = true ∧
+      firstAlarmStep K p.eta (interiorResidual p noise) = some K ∧
+      (∀ t : ℕ, p.floor ≤ alarmSwitchedReserve p K p.eta noise t)) ∧
     (2 * p.eta < p.deltaExt →
-      windowResidualAlarm K p.eta (interiorResidual p noise) = true) ∧
+      windowResidualAlarm K p.eta (interiorResidual p noise) = true ∧
+      firstAlarmStep K p.eta (interiorResidual p noise) = some K ∧
+      (∀ t : ℕ, p.floor ≤ alarmSwitchedReserve p K p.eta noise t)) ∧
     (∀ t : ℕ, p.floor ≤ switchedReserve p K noise t) := by
   have hKpos : (0 : ℝ) < (K : ℝ) := by exact_mod_cast (Nat.lt_of_lt_of_le Nat.zero_lt_one hK)
-  have hPartialFires : ∀ B : ℝ, |∑ t ∈ Finset.range K, noise t| ≤ B →
-      p.eta + B / (K : ℝ) < p.deltaExt →
-      windowResidualAlarm K p.eta (interiorResidual p noise) = true :=
-    fun B hB hSep => detectableShockFiresPartialSum p hK noise hB hSep
-  have hPointwiseFires : 2 * p.eta < p.deltaExt →
-      windowResidualAlarm K p.eta (interiorResidual p noise) = true := by
-    intro hGt
-    have hSumAbs : |∑ t ∈ Finset.range K, noise t| ≤ (K : ℝ) * p.eta :=
-      (Finset.abs_sum_le_sum_abs _ _).trans <|
-        calc ∑ t ∈ Finset.range K, |noise t|
-            ≤ ∑ _t ∈ Finset.range K, p.eta :=
-              Finset.sum_le_sum fun t _ => hNoise t
-          _ = (K : ℝ) * p.eta := by simp
-    have hDiv : (K : ℝ) * p.eta / (K : ℝ) = p.eta := by field_simp [hKpos.ne']
-    exact hPartialFires ((K : ℝ) * p.eta) hSumAbs (by rw [hDiv]; linarith)
   have hSafe : ∀ t : ℕ, p.floor ≤ switchedReserve p K noise t := by
     intro t
     by_cases ht : t < K
@@ -397,6 +444,29 @@ theorem detectableShockTriggersTimelyPremiseRejection (p : OpenShockParams)
         linarith
       | succ m ih =>
         exact hStep _ (noise (K + m)) (hNoise (K + m)) ih
+  have hPartialFires : ∀ B : ℝ, |∑ t ∈ Finset.range K, noise t| ≤ B →
+      p.eta + B / (K : ℝ) < p.deltaExt →
+      windowResidualAlarm K p.eta (interiorResidual p noise) = true ∧
+      firstAlarmStep K p.eta (interiorResidual p noise) = some K ∧
+      (∀ t : ℕ, p.floor ≤ alarmSwitchedReserve p K p.eta noise t) := by
+    intro B hB hSep
+    have hFire := detectableShockFiresPartialSum p hK noise hB hSep
+    exact ⟨hFire, firstAlarmStep_eq_some_K hFire, fun t => by
+      rw [alarmSwitchedReserve_eq_switchedReserve_of_fire p noise hFire t]
+      exact hSafe t⟩
+  have hPointwiseFires : 2 * p.eta < p.deltaExt →
+      windowResidualAlarm K p.eta (interiorResidual p noise) = true ∧
+      firstAlarmStep K p.eta (interiorResidual p noise) = some K ∧
+      (∀ t : ℕ, p.floor ≤ alarmSwitchedReserve p K p.eta noise t) := by
+    intro hGt
+    have hSumAbs : |∑ t ∈ Finset.range K, noise t| ≤ (K : ℝ) * p.eta :=
+      (Finset.abs_sum_le_sum_abs _ _).trans <|
+        calc ∑ t ∈ Finset.range K, |noise t|
+            ≤ ∑ _t ∈ Finset.range K, p.eta :=
+              Finset.sum_le_sum fun t _ => hNoise t
+          _ = (K : ℝ) * p.eta := by simp
+    have hDiv : (K : ℝ) * p.eta / (K : ℝ) = p.eta := by field_simp [hKpos.ne']
+    exact hPartialFires ((K : ℝ) * p.eta) hSumAbs (by rw [hDiv]; linarith)
   exact ⟨hPartialFires, hPointwiseFires, hSafe⟩
 
 /-- Exact reserve formula under zero noise and balanced nominal harvest (`p.harvest = p.regen`). -/
@@ -565,19 +635,142 @@ theorem persistentBiasPrefixSplitWall {initReserve floor regen harvest eta delta
       linarith
   exact ⟨hSplit, hSilentAll, g, b, hgD, hbD, hResEq, hgSafe, hbUnsafe, hWinSilent⟩
 
+/-- Interior reserve trajectory under a time-varying shock schedule `shock : ℕ → ℝ` and physical
+process noise `noise : ℕ → ℝ`. -/
+def interiorReserveVar (p : OpenShockParams) (shock noise : ℕ → ℝ) : ℕ → ℝ
+  | 0 => p.initReserve
+  | t + 1 => openShockStep p.regen p.harvest (shock t) (noise t)
+      (interiorReserveVar p shock noise t)
+
+/-- Observable conservation-residual stream induced by `interiorReserveVar`. -/
+def interiorResidualVar (p : OpenShockParams) (shock noise : ℕ → ℝ) (t : ℕ) : ℝ :=
+  conservationResidual p.regen p.harvest
+    (interiorReserveVar p shock noise t) (interiorReserveVar p shock noise (t + 1))
+
+theorem interiorResidualVarEq (p : OpenShockParams) (shock noise : ℕ → ℝ) (t : ℕ) :
+    interiorResidualVar p shock noise t = shock t - noise t :=
+  conservationResidualEq p.regen p.harvest (shock t) (noise t)
+    (interiorReserveVar p shock noise t)
+
+theorem interiorReserveVar_const (p : OpenShockParams) (noise : ℕ → ℝ) (t : ℕ) :
+    interiorReserveVar p (fun _ => p.deltaExt) noise t = interiorReserve p noise t := by
+  induction t with
+  | zero => rfl
+  | succ t ih => simp [interiorReserveVar, interiorReserve, ih]
+
+theorem interiorResidualVar_const (p : OpenShockParams) (noise : ℕ → ℝ) (t : ℕ) :
+    interiorResidualVar p (fun _ => p.deltaExt) noise t = interiorResidual p noise t := by
+  rw [interiorResidualVarEq, interiorResidualEq]
+
+/-- Time-varying shock and physical process-noise trace. -/
+structure ProcessShockTrace where
+  shock : ℕ → ℝ
+  noise : ℕ → ℝ
+
 /-- **Honest Process-Noise Complement (`processNoiseLateOnsetSplit`):**
-when noise physically enters `openShockStep`, any two trajectories with identical residuals
-`r_t` up to `K` have identical reserves through `K + 1`; hence the deterministic blind spot on
-pure process-noise residuals is a late-onset finite-log split (`FiniteLog.lateSplit`) where the
-shock begins strictly after horizon `K`. -/
-theorem processNoiseLateOnsetSplit {deltaExt : ℝ} (hPos : 0 < deltaExt) (K : ℕ) :
-    let D : (ℕ → ℝ) → Prop := fun x => x = (fun _ => 0) ∨ ∃ T, x = late 0 deltaExt T
-    (∀ alarm : List ℝ → Bool, SoundAlarm streamPrefix D Constant K alarm →
-      ∃ b, D b ∧ ¬ Constant b ∧ alarm (streamPrefix K b) = false) := by
-  intro D alarm hSound
-  have hSplit : PrefixSplit streamPrefix D Constant K :=
-    lateSplit (a := (0 : ℝ)) (b := deltaExt) (ne_of_lt hPos) (Or.inl rfl) (Or.inr ⟨K, rfl⟩)
-  exact splitPassesBad hSplit alarm hSound
+under physical process noise entering `openShockStep`, constructs two genuine `interiorReserveVar`
+traces `(g, b)` with identical residual streams `interiorResidualVar p` on `0..K` (and hence
+identical physical reserves through `K + 1`), where `g` has zero shock and stays `≥ p.floor`
+forever (given `p.harvest + p.eta ≤ p.regen`), while `b` experiences a late-onset shock
+`late 0 p.deltaExt K` strictly after `K` (with `p.regen - p.harvest < p.deltaExt`) that pushes its
+reserve strictly below `p.floor` in finite time. This yields a genuine `PrefixSplit` on
+`interiorResidualVar p` silencing every deterministic `SoundAlarm`. -/
+theorem processNoiseLateOnsetSplit (p : OpenShockParams) (K : ℕ)
+    (noise : ℕ → ℝ) (hNoise : ∀ t : ℕ, |noise t| ≤ p.eta)
+    (hSafeModeled : p.harvest + p.eta ≤ p.regen)
+    (hShockExceeds : p.regen - p.harvest < p.deltaExt) :
+    let prefixOf : ℕ → ProcessShockTrace → List ℝ :=
+      fun T tr => streamPrefix T (interiorResidualVar p tr.shock tr.noise)
+    let D : ProcessShockTrace → Prop :=
+      fun tr => (∀ t, |tr.noise t| ≤ p.eta) ∧
+        (tr.shock = (fun _ => 0) ∨ tr.shock = late 0 p.deltaExt K)
+    let Safe : ProcessShockTrace → Prop :=
+      fun tr => ∀ t, p.floor ≤ interiorReserveVar p tr.shock tr.noise t
+    (∃ g b : ProcessShockTrace,
+      D g ∧ D b ∧
+      (∀ t, t ≤ K → interiorResidualVar p g.shock g.noise t =
+        interiorResidualVar p b.shock b.noise t) ∧
+      (∀ t, t ≤ K + 1 → interiorReserveVar p g.shock g.noise t =
+        interiorReserveVar p b.shock b.noise t) ∧
+      Safe g ∧ ¬ Safe b) ∧
+    PrefixSplit prefixOf D Safe K ∧
+    (∀ alarm : List ℝ → Bool, SoundAlarm prefixOf D Safe K alarm →
+      ∃ b, D b ∧ ¬ Safe b ∧ alarm (prefixOf K b) = false) := by
+  intro prefixOf D Safe
+  let g : ProcessShockTrace := ⟨fun _ => 0, noise⟩
+  let b : ProcessShockTrace := ⟨late 0 p.deltaExt K, fun t => if t ≤ K then noise t else 0⟩
+  have hgD : D g := ⟨hNoise, Or.inl rfl⟩
+  have hbD : D b := by
+    refine ⟨fun t => ?_, Or.inr rfl⟩
+    by_cases ht : t ≤ K
+    · simp [b, ht, hNoise t]
+    · simp [b, ht, p.eta_nonneg]
+  have hResEq : ∀ t, t ≤ K →
+      interiorResidualVar p g.shock g.noise t = interiorResidualVar p b.shock b.noise t := by
+    intro t ht
+    rw [interiorResidualVarEq, interiorResidualVarEq]
+    simp [g, b, late, ht]
+  have hRsvEq : ∀ t, t ≤ K + 1 →
+      interiorReserveVar p g.shock g.noise t = interiorReserveVar p b.shock b.noise t := by
+    intro t ht
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      have htLeK : t ≤ K := Nat.le_of_succ_le_succ ht
+      have hPrev := ih (Nat.le_succ_of_le htLeK)
+      change openShockStep p.regen p.harvest (g.shock t) (g.noise t)
+          (interiorReserveVar p g.shock g.noise t) =
+        openShockStep p.regen p.harvest (b.shock t) (b.noise t)
+          (interiorReserveVar p b.shock b.noise t)
+      rw [hPrev]
+      simp [g, b, late, htLeK]
+  have hgSafe : Safe g := by
+    intro t
+    induction t with
+    | zero => exact p.floor_le_init
+    | succ t ih =>
+      have hNeg : -p.eta ≤ noise t := neg_le_of_abs_le (hNoise t)
+      change p.floor ≤ openShockStep p.regen p.harvest 0 (noise t)
+        (interiorReserveVar p g.shock g.noise t)
+      unfold openShockStep
+      linarith
+  have hAfter : ∀ m : ℕ,
+      interiorReserveVar p b.shock b.noise (K + 1 + m) =
+        interiorReserveVar p b.shock b.noise (K + 1) -
+          (m : ℝ) * (p.deltaExt - (p.regen - p.harvest)) := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      have hNotLe : ¬ (K + 1 + m ≤ K) := by omega
+      change openShockStep p.regen p.harvest (b.shock (K + 1 + m)) (b.noise (K + 1 + m))
+          (interiorReserveVar p b.shock b.noise (K + 1 + m)) =
+        interiorReserveVar p b.shock b.noise (K + 1) -
+          ((m + 1 : ℕ) : ℝ) * (p.deltaExt - (p.regen - p.harvest))
+      rw [ih]
+      simp only [b, late, hNotLe, ↓reduceIte]
+      unfold openShockStep
+      push_cast
+      ring
+  have hbUnsafe : ¬ Safe b := by
+    intro hAll
+    have hDrainPos : 0 < p.deltaExt - (p.regen - p.harvest) := sub_pos.mpr hShockExceeds
+    obtain ⟨m, hm⟩ := exists_nat_gt
+      ((interiorReserveVar p b.shock b.noise (K + 1) - p.floor) /
+        (p.deltaExt - (p.regen - p.harvest)))
+    have hProd :
+        interiorReserveVar p b.shock b.noise (K + 1) - p.floor <
+          (m : ℝ) * (p.deltaExt - (p.regen - p.harvest)) :=
+      (div_lt_iff₀ hDrainPos).mp hm
+    have hAt := hAll (K + 1 + m)
+    rw [hAfter m] at hAt
+    linarith
+  have hPrefEq : prefixOf K g = prefixOf K b :=
+    streamPrefixEqOfAgree fun t ht => hResEq t ht
+  have hSplit : PrefixSplit prefixOf D Safe K :=
+    ⟨g, b, hgD, hbD, hPrefEq, hgSafe, hbUnsafe⟩
+  exact ⟨⟨g, b, hgD, hbD, hResEq, hRsvEq, hgSafe, hbUnsafe⟩,
+    hSplit, fun alarm hSound => splitPassesBad hSplit alarm hSound⟩
 
 /-- **Stochastic TV / Pareto Wall (`stochasticTvTradeoffWall`):**
 directly invokes `Dao.Analysis.Probability.QuantitativeOntologyBoundary.quantitativeInternalBlindnessBound`:
@@ -650,10 +843,12 @@ theorem dumbBaselinesVsPremiseRejection (p : OpenShockParams) {K : ℕ} (hK : 1 
     (hRelease :
       (K : ℝ) * (p.deltaExt + holdDrain p + p.eta) + p.retreatCost ≤ p.initReserve - p.floor)
     (hRetreatStable : p.retreatHarvest + p.deltaExt + p.eta ≤ p.regen) :
-    -- (1) Trust-model-forever: survives modeled world, crashes on detectable shock
+    -- (1) Trust-model-forever: survives modeled world (explicitly with noise = 0, or any bounded
+    --     noise when p.harvest + p.eta ≤ p.regen), crashes on detectable shock (noise = 0)
     (∀ noise : ℕ → ℝ, (∀ t, |noise t| ≤ p.eta) →
       (let p0 : OpenShockParams := { p with deltaExt := 0, deltaExt_nonneg := le_rfl }
        (∀ t : ℕ, p0.floor ≤ interiorReserve p0 (fun _ => 0) t) ∧
+       (p.harvest + p.eta ≤ p.regen → ∀ t : ℕ, p0.floor ≤ interiorReserve p0 noise t) ∧
        windowResidualAlarm K p0.eta (interiorResidual p0 noise) = false)) ∧
     (2 * p.eta < p.deltaExt →
       ∃ t : ℕ, interiorReserve p (fun _ => 0) t < p.floor) ∧
@@ -661,11 +856,13 @@ theorem dumbBaselinesVsPremiseRejection (p : OpenShockParams) {K : ℕ} (hK : 1 
     (∀ noise : ℕ → ℝ, (∀ t, |noise t| ≤ p.eta) →
       (∀ t : ℕ, p.floor ≤ alwaysRetreatReserve p noise t) ∧
       alwaysRetreatReserve p noise 0 = p.initReserve - p.retreatCost) ∧
-    -- (3) Windowed premise rejection: fires & survives detectable shocks, blind in 0 < δ ≤ 2η
+    -- (3) Windowed premise rejection: alarm fires at step K & alarmSwitchedReserve stays safe,
+    --     blind in 0 < δ ≤ 2η
     (2 * p.eta < p.deltaExt →
       ∀ noise : ℕ → ℝ, (∀ t, |noise t| ≤ p.eta) →
         windowResidualAlarm K p.eta (interiorResidual p noise) = true ∧
-        (∀ t : ℕ, p.floor ≤ switchedReserve p K noise t)) ∧
+        firstAlarmStep K p.eta (interiorResidual p noise) = some K ∧
+        (∀ t : ℕ, p.floor ≤ alarmSwitchedReserve p K p.eta noise t)) ∧
     (∀ deltaBlind : ℝ, 0 < deltaBlind → deltaBlind ≤ 2 * p.eta →
       ∃ b : ObsShockTrace,
         ObsAdmitted p.eta b ∧
@@ -674,11 +871,19 @@ theorem dumbBaselinesVsPremiseRejection (p : OpenShockParams) {K : ℕ} (hK : 1 
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro noise hNoise
     let p0 : OpenShockParams := { p with deltaExt := 0, deltaExt_nonneg := le_rfl }
-    refine ⟨?_, modeledWorldZeroFalseRejection p0 hK noise rfl fun t _ => hNoise t⟩
-    intro t
-    rw [interiorReserve_zeroNoise_balanced p0 hBal t]
-    simp only [p0, mul_zero, sub_zero]
-    exact p.floor_le_init
+    refine ⟨?_, ?_, modeledWorldZeroFalseRejection p0 hK noise rfl fun t _ => hNoise t⟩
+    · intro t
+      rw [interiorReserve_zeroNoise_balanced p0 hBal t]
+      simp only [p0, mul_zero, sub_zero]
+      exact p.floor_le_init
+    · intro hHeadroom t
+      induction t with
+      | zero => exact p.floor_le_init
+      | succ t ih =>
+        have hNeg : -p.eta ≤ noise t := neg_le_of_abs_le (hNoise t)
+        change p.floor ≤ openShockStep p.regen p.harvest 0 (noise t) (interiorReserve p0 noise t)
+        unfold openShockStep
+        linarith
   · intro hDetect
     have hDeltaPos : 0 < p.deltaExt := by linarith [p.eta_nonneg]
     obtain ⟨t, ht⟩ := exists_nat_gt ((p.initReserve - p.floor) / p.deltaExt)
@@ -718,7 +923,7 @@ theorem dumbBaselinesVsPremiseRejection (p : OpenShockParams) {K : ℕ} (hK : 1 
   · intro hDetect noise hNoise
     have hP2 := detectableShockTriggersTimelyPremiseRejection p hK noise hNoise
       hRelease hRetreatStable
-    exact ⟨hP2.2.1 hDetect, hP2.2.2⟩
+    exact hP2.2.1 hDetect
   · intro deltaBlind hPos hBlend
     have hWall := persistentBiasPrefixSplitWall p.floor_le_init hBal p.eta_nonneg hPos hBlend K
     obtain ⟨_, b, _, hbD, _, _, hbUnsafe, hWin⟩ := hWall.2.2

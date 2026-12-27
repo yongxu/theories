@@ -39,11 +39,19 @@ dual check and a normative independence boundary:
      only if `T_evict < T_shock`, with matching depth-2 assembly reachability vs. `FiberSplit`
      lockout.
 
-3. **Dumb-baseline dual check and normative boundary:**
-   - **Main theorem.** `passiveBetHedgingMatchesActiveForesight`: under identical compartment and
-     periodic-shock dynamics (`twoCompStep` and `shockStep`), blind passive bet-hedging (no
-     lookahead or oracle) matches the exact survival outcome and depth-2 assembly reachability of
-     any dynamics-bound active foresight policy.
+3. **Recurrence-invariance check, budgeted active-choice comparison, and normative boundary:**
+   - **Main theorem.** `fixedParameterTrajectoryOracleInvariant`: under identical fixed compartment
+     and periodic-shock transition parameters (`twoCompStep` and `shockStep`), any trajectory
+     parameterized by `oracle : Nat → Bool` that obeys the same initial state and step law equals
+     `twoCompRun` / `shockRun` identically (a trivial recurrence-invariance check, not a claim
+     about active planners).
+   - **Main theorem.** `budgetedActiveReallocationComparison`: compares passive bet-hedging
+     `⟨r₀, d₀⟩` against a budget-constrained active planner that may pay a reallocation/barrier
+     fee `fee` from `d₀` to shift `shift` units into the refuge (`shift + fee ≤ d₀`), reduce
+     mixing leakage `m` by `mixCut`, and pay per-step isolation upkeep `upkeep` reducing `g` to
+     `g - upkeep` — showing exact two-sided tradeoffs (active beats passive in the marginal-drain
+     regime while paying `fee` + `upkeep`; passive retains strictly larger dominant/total pool when
+     already safe; over-taxed active loses to passive).
    - **Main theorem.** `persistenceDynamicsCannotEntailPreference`: invokes
      `Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail` to show that persistence dynamics laws
      alone do not entail a normative preference over safety versus exploration.
@@ -59,10 +67,10 @@ dual check and a normative independence boundary:
 - **Costs and honest scope:**
   - Compartment isolation pays local replenishment `g` and forfeits dominant-pool pooling; periodic
     shocks do not resurrect already extinct lineages (`shockStepExtinctAbsorbing`).
-  - `passiveBetHedgingMatchesActiveForesight` constrains the active agent to the same transition
-    parameters `(g, m, r₀, H)` and `(T_shock, T_evict)`. An active planner allowed to alter `m`,
-    `g`, `r₀`, or drop slack during stationary windows longer than `T_evict` to save upkeep is
-    outside this equivalence.
+  - `fixedParameterTrajectoryOracleInvariant` is strictly a fixed-parameter recurrence-invariance
+    check: it constrains the `oracle`-indexed trajectory to the exact same `(g, m, r₀, d₀, H)` and
+    `(T_shock, T_evict)` step law. For an active planner allowed to reallocate budget or alter
+    mixing/replenishment at explicit cost, see `budgetedActiveReallocationComparison`.
   - `shockPeriodVsEvictionPhaseBoundary` proves persistence across shocks, not that a surviving
     lineage automatically learns a new concept after an environmental shift.
   - `persistenceDynamicsCannotEntailPreference` applies to laws independent of
@@ -624,16 +632,16 @@ theorem shockPeriodVsEvictionPhaseBoundary {U : Type u} {O : Type v}
       sels hSelsPres (compose (shockPop u₁ (shockRun T_shock T_evict t) basePop)) hZeroOutside1
     exact ⟨hExt, fun u hPosU => ⟨(hNo.2 u hPosU).2.1, (hNo.2 u hPosU).2.2⟩⟩
 
-/-! ## 3. Dumb-Baseline Dual Check and Normative Boundary -/
+/-! ## 3. Recurrence Invariance, Budgeted Active Comparison, and Normative Boundary -/
 
-/-- **Mandatory Dumb-Baseline Dual Check (`passiveBetHedgingMatchesActiveForesight`):**
-under identical compartment-isolation parameters `(g, m, r₀, H)` and periodic-shock parameters
-`(T_shock, T_evict)`, a blind passive bet-hedging strategy (zero lookahead, zero oracle, static
-initial refuge split `r₀`) matches the exact survival outcome and depth-2 assembly reachability of
-any active foresight agent—even one parameterized by an arbitrary lookahead oracle
-`oracle : Nat → Bool`—so long as both obey the same physical transition laws. This prevents
-over-attribution of foresight or planning to pure structural isolation or shock-period timing. -/
-theorem passiveBetHedgingMatchesActiveForesight {U : Type u} {O : Type v} [DecidableEq U]
+/-- **Fixed-Parameter Recurrence Invariance (`fixedParameterTrajectoryOracleInvariant`):**
+a trivial induction check showing that any trajectory parameterized by `oracle : Nat → Bool` that
+is constrained to the **exact same** initial state and transition parameters `(g, m, r₀, d₀)` /
+`(T_shock, T_evict)` as `twoCompStep` and `shockStep` coincides identically with `twoCompRun` /
+`shockRun`. This does **not** constrain an active planner allowed to pay cost to reallocate `r₀`
+or alter mixing/replenishment; see `budgetedActiveReallocationComparison` for that non-trivial
+comparison. -/
+theorem fixedParameterTrajectoryOracleInvariant {U : Type u} {O : Type v} [DecidableEq U]
     (meet : U → U → U) (obs : U → O) (G₀ : U → Prop)
     {s₁ s₂ u₁ c : U} (hNeCU1 : c ≠ u₁)
     (hU1Gen : Gen meet G₀ 1 u₁) (hCGen : Gen meet G₀ 0 c)
@@ -703,6 +711,133 @@ theorem passiveBetHedgingMatchesActiveForesight {U : Type u} {O : Type v} [Decid
   have hShockHit : 0 < compose (shockPop u₁ passiveShock basePop) (meet u₁ c) :=
     hComp.2 _ u₁ c hU1Gen (Or.inl hCGen) hShockU1 hShockC
   exact ⟨hCompHit, hCompEq.symm ▸ hCompHit, hShockHit, hShockEq.symm ▸ hShockHit, hTargetSep⟩
+
+/-- Budgeted active allocation parameters relative to a passive baseline `(r₀, d₀, g, m)`:
+the active planner reallocates `shift` units from the dominant pool `d₀` into the refuge at a
+one-time barrier/reallocation fee `fee` (`shift + fee ≤ d₀`), reduces mixing leakage `m` by
+`mixCut`, and pays per-step upkeep `upkeep` out of local replenishment `g`. -/
+structure ActiveAllocPlan where
+  shift  : Nat
+  fee    : Nat
+  mixCut : Nat
+  upkeep : Nat
+
+/-- **Budgeted Active-Choice Comparison (`budgetedActiveReallocationComparison`):**
+non-strawman two-sided comparison on the same initial total pool `r₀ + d₀` between passive
+bet-hedging `⟨r₀, d₀⟩` under `(g, m)` and a budgeted active planner applying `plan : ActiveAllocPlan`
+(starting at `⟨r₀ + plan.shift, d₀ - (plan.shift + plan.fee)⟩` under `(g - plan.upkeep, m - plan.mixCut)`):
+1. **Exact budget accounting:** active's initial pool plus `plan.fee` equals passive's initial pool
+   `r₀ + d₀` (so `plan.fee` is paid out of real budget, never conjured).
+2. **Exact survival boundary for active:** `0 < activeH.refuge ↔ mAct * H < rAct + gAct * H`.
+3. **Active beats passive in the marginal-drain regime:** if passive drains (`r₀ + g * H ≤ m * H`)
+   while active stays below its threshold (`mAct * H < rAct + gAct * H`), then passive evicts `u₁`
+   and traps stage-2 composition in `FiberSplit`, whereas active keeps `u₁` positive and assembles
+   `meet u₁ c` to break `StageSame 1` (at explicit cost `plan.fee` and per-step `plan.upkeep`).
+4. **Passive preserves more pool when already safe:** whenever passive survives
+   (`m * H < r₀ + g * H`), paying any positive `plan.fee` or `plan.shift` leaves active with
+   strictly less initial dominant allocation (`dAct < d₀`, and `rAct + dAct < r₀ + d₀` when
+   `0 < plan.fee`).
+5. **Over-taxed active loses to passive:** if passive survives (`m * H < r₀ + g * H`) while
+   active's upkeep pushes it to or past eviction (`rAct + gAct * H ≤ mAct * H`), active drains to
+   `0` and locks stage-2 in `FiberSplit` while passive survives and breaks `StageSame 1`. -/
+theorem budgetedActiveReallocationComparison {U : Type u} {O : Type v}
+    [DecidableEq U] [DecidableEq O]
+    (meet : U → U → U) (obs : U → O) (G₀ : U → Prop) [hSeedDec : ∀ u, Decidable (G₀ u)]
+    (Novel : U → Prop) {s₁ s₂ u₁ c : U}
+    (hNeCU1 : c ≠ u₁) (hN₁ : Novel s₁) (hN₂ : ¬ Novel s₂)
+    (hStage1 : StageSame meet obs G₀ 1 s₁ s₂)
+    (hU1Gen : Gen meet G₀ 1 u₁) (hCGen : Gen meet G₀ 0 c)
+    (hTargetSep : partnerReadout meet obs (meet u₁ c) s₁ ≠
+      partnerReadout meet obs (meet u₁ c) s₂)
+    {g m r₀ d₀ H : Nat} (hR0 : 0 < r₀) (hH : 0 < H)
+    (plan : ActiveAllocPlan) (hBudget : plan.shift + plan.fee ≤ d₀)
+    (basePop : U → Nat) (hBaseC : 0 < basePop c)
+    (hBaseOnlySeed : ∀ u, ¬ G₀ u → basePop u = 0)
+    (compose : (U → Nat) → (U → Nat))
+    (hComp : StageTwoExactCompose meet G₀ compose)
+    (sels : List ((U → Nat) → (U → Nat)))
+    (hSelsPres : ∀ sel, sel ∈ sels → SupportPreserving sel) :
+    let rAct := r₀ + plan.shift
+    let dAct := d₀ - (plan.shift + plan.fee)
+    let gAct := g - plan.upkeep
+    let mAct := m - plan.mixCut
+    let passiveH := twoCompRun g m (fun _ => 0) H ⟨r₀, d₀⟩
+    let activeH := twoCompRun gAct mAct (fun _ => 0) H ⟨rAct, dAct⟩
+    (rAct + dAct + plan.fee = r₀ + d₀) ∧
+    (0 < activeH.refuge ↔ mAct * H < rAct + gAct * H) ∧
+    (r₀ + g * H ≤ m * H → mAct * H < rAct + gAct * H →
+      passiveH.refuge = 0 ∧
+      0 < activeH.refuge ∧
+      0 < compose (twoCompPop u₁ activeH basePop) (meet u₁ c) ∧
+      partnerReadout meet obs (meet u₁ c) s₁ ≠ partnerReadout meet obs (meet u₁ c) s₂ ∧
+      (∀ u, 0 < selRun sels (compose (twoCompPop u₁ passiveH basePop)) u →
+        FiberSplit (partnerReadout meet obs u) Novel ∧
+        ¬ ∃ d : O → Prop, ∀ s, Novel s ↔ d (partnerReadout meet obs u s))) ∧
+    (m * H < r₀ + g * H →
+      0 < passiveH.refuge ∧
+      0 < compose (twoCompPop u₁ passiveH basePop) (meet u₁ c) ∧
+      (0 < plan.shift + plan.fee → dAct < d₀) ∧
+      (0 < plan.fee → rAct + dAct < r₀ + d₀)) ∧
+    (m * H < r₀ + g * H → rAct + gAct * H ≤ mAct * H →
+      0 < passiveH.refuge ∧
+      activeH.refuge = 0 ∧
+      (∀ u, 0 < selRun sels (compose (twoCompPop u₁ activeH basePop)) u →
+        FiberSplit (partnerReadout meet obs u) Novel ∧
+        ¬ ∃ d : O → Prop, ∀ s, Novel s ↔ d (partnerReadout meet obs u s))) := by
+  intro rAct dAct gAct mAct passiveH activeH
+  have hRActPos : 0 < rAct := Nat.lt_of_lt_of_le hR0 (Nat.le_add_right r₀ plan.shift)
+  have hMass : rAct + dAct + plan.fee = r₀ + d₀ := by
+    show (r₀ + plan.shift) + (d₀ - (plan.shift + plan.fee)) + plan.fee = r₀ + d₀
+    calc (r₀ + plan.shift) + (d₀ - (plan.shift + plan.fee)) + plan.fee
+        = r₀ + (plan.shift + (d₀ - (plan.shift + plan.fee)) + plan.fee) := by
+            rw [Nat.add_assoc r₀ plan.shift (d₀ - (plan.shift + plan.fee)),
+                Nat.add_assoc r₀ (plan.shift + (d₀ - (plan.shift + plan.fee))) plan.fee]
+      _ = r₀ + ((d₀ - (plan.shift + plan.fee)) + (plan.shift + plan.fee)) := by
+            apply congrArg (r₀ + ·)
+            calc plan.shift + (d₀ - (plan.shift + plan.fee)) + plan.fee
+                = (d₀ - (plan.shift + plan.fee)) + plan.shift + plan.fee := by
+                    rw [Nat.add_comm plan.shift (d₀ - (plan.shift + plan.fee))]
+              _ = (d₀ - (plan.shift + plan.fee)) + (plan.shift + plan.fee) :=
+                    Nat.add_assoc _ plan.shift plan.fee
+      _ = r₀ + d₀ := by rw [subAddCancel hBudget]
+  have hActIff : 0 < activeH.refuge ↔ mAct * H < rAct + gAct * H :=
+    twoCompRunPhaseBoundaryIff (d₀ := dAct) hRActPos
+  refine ⟨hMass, hActIff, ?_, ?_, ?_⟩
+  · intro hPassDrain hActSurv
+    have hPassEv := mixingArbitrageEvictsSteppingStone meet obs G₀ Novel
+      (s₁ := s₁) (s₂ := s₂) (u₁ := u₁) hN₁ hN₂ hStage1
+      (g := g) (m := m) (r₀ := r₀) (d₀ := d₀) (H := H)
+      hR0 hH hPassDrain basePop hBaseOnlySeed compose hComp sels hSelsPres
+    have hActIso := compartmentIsolationPreservesSteppingStone meet obs G₀
+      (s₁ := s₁) (s₂ := s₂) (u₁ := u₁) (c := c) hNeCU1 hU1Gen hCGen hTargetSep
+      (g := gAct) (m := mAct) (r₀ := rAct) (d₀ := dAct) (H := H)
+      hRActPos hH hActSurv basePop hBaseC compose hComp
+    exact ⟨hPassEv.1, hActIso.2.1, hActIso.2.2.2.1, hActIso.2.2.2.2,
+      fun u hu => ⟨(hPassEv.2.2.2.2 u hu).2.1, (hPassEv.2.2.2.2 u hu).2.2⟩⟩
+  · intro hPassSurv
+    have hPassIso := compartmentIsolationPreservesSteppingStone meet obs G₀
+      (s₁ := s₁) (s₂ := s₂) (u₁ := u₁) (c := c) hNeCU1 hU1Gen hCGen hTargetSep
+      (g := g) (m := m) (r₀ := r₀) (d₀ := d₀) (H := H)
+      hR0 hH hPassSurv basePop hBaseC compose hComp
+    refine ⟨hPassIso.2.1, hPassIso.2.2.2.1, ?_, ?_⟩
+    · intro hPosCost
+      have hAddLt : dAct + (plan.shift + plan.fee) = d₀ := subAddCancel hBudget
+      have hLt : dAct < dAct + (plan.shift + plan.fee) := Nat.lt_add_of_pos_right hPosCost
+      rwa [hAddLt] at hLt
+    · intro hPosFee
+      have hLt : rAct + dAct < rAct + dAct + plan.fee := Nat.lt_add_of_pos_right hPosFee
+      rwa [hMass] at hLt
+  · intro hPassSurv hActDrain
+    have hPassIso := compartmentIsolationPreservesSteppingStone meet obs G₀
+      (s₁ := s₁) (s₂ := s₂) (u₁ := u₁) (c := c) hNeCU1 hU1Gen hCGen hTargetSep
+      (g := g) (m := m) (r₀ := r₀) (d₀ := d₀) (H := H)
+      hR0 hH hPassSurv basePop hBaseC compose hComp
+    have hActEv := mixingArbitrageEvictsSteppingStone meet obs G₀ Novel
+      (s₁ := s₁) (s₂ := s₂) (u₁ := u₁) hN₁ hN₂ hStage1
+      (g := gAct) (m := mAct) (r₀ := rAct) (d₀ := dAct) (H := H)
+      hRActPos hH hActDrain basePop hBaseOnlySeed compose hComp sels hSelsPres
+    exact ⟨hPassIso.2.1, hActEv.1,
+      fun u hu => ⟨(hActEv.2.2.2.2 u hu).2.1, (hActEv.2.2.2.2 u hu).2.2⟩⟩
 
 /-- Normative preference parameter between immediate safety/efficiency and retaining exploratory
 slack. -/
@@ -916,5 +1051,61 @@ theorem phasePersistencePreferenceWitness :
     (spec := spec) (pYes := .prioritizeSafety) (pNo := .prioritizeExploration)
     (hHolds .prioritizeSafety) rfl (fun h => SafetyExplorationPref.noConfusion h)).1
   exact ⟨hHolds .prioritizeExploration, hHolds .prioritizeSafety, hNoExp, hNoSaf⟩
+
+/-- Concrete `Step7` witnesses for `budgetedActiveReallocationComparison` across all three regimes:
+1. **Active saves stepping-stone in drain regime (`r₀ = 3, d₀ = 4, g = 1, m = 2, H = 3`,
+   `shift = 1, fee = 1`)**: passive drains to `0`, active survives and assembles `.u2`, paying
+   exact fee `1` (`4 + 2 + 1 = 3 + 4`).
+2. **Passive retains more pool when already safe (`r₀ = 4, d₀ = 4, g = 2, m = 2, H = 3`,
+   `shift = 0, fee = 1, upkeep = 1`)**: passive survives with strictly larger dominant (`3 < 4`)
+   and total initial pool (`7 < 8`).
+3. **Over-taxed active loses to passive (`r₀ = 3, d₀ = 4, g = 2, m = 2, H = 3`,
+   `shift = 0, fee = 1, upkeep = 1`)**: passive survives while active's upkeep drains it to `0`
+   and traps stage-2 in `FiberSplit`. -/
+theorem step7BudgetedActiveComparisonWitness :
+    let Novel : Step7 → Prop := fun x => x = .s1
+    let pSave : ActiveAllocPlan := ⟨1, 1, 0, 0⟩
+    ((twoCompRun 1 2 (fun _ => 0) 3 ⟨3, 4⟩).refuge = 0 ∧
+      0 < (twoCompRun 1 2 (fun _ => 0) 3 ⟨4, 2⟩).refuge ∧
+      0 < step7Compose (twoCompPop .u1 (twoCompRun 1 2 (fun _ => 0) 3 ⟨4, 2⟩) step7BasePop) .u2 ∧
+      4 + 2 + pSave.fee = 3 + 4) ∧
+    (0 < (twoCompRun 2 2 (fun _ => 0) 3 ⟨4, 4⟩).refuge ∧ 3 < 4 ∧ 4 + 3 < 4 + 4) ∧
+    (0 < (twoCompRun 2 2 (fun _ => 0) 3 ⟨3, 4⟩).refuge ∧
+      (twoCompRun 1 2 (fun _ => 0) 3 ⟨3, 3⟩).refuge = 0 ∧
+      ∀ u, 0 < step7Compose (twoCompPop .u1 (twoCompRun 1 2 (fun _ => 0) 3 ⟨3, 3⟩) step7BasePop) u →
+        FiberSplit (partnerReadout stepMeet stepObs u) Novel) := by
+  intro Novel pSave
+  letI : ∀ u : Step7, Decidable (stepSeed u) := fun u => decEq u .c
+  have hBaseSeed : ∀ u, ¬ stepSeed u → step7BasePop u = 0 := fun u hu => by
+    cases u with
+    | c => exact False.elim (hu rfl)
+    | u1 | u2 | s1 | s2 | aux | hit => rfl
+  have hCase1 := budgetedActiveReallocationComparison stepMeet stepObs stepSeed Novel
+    (s₁ := .s1) (s₂ := .s2) (u₁ := .u1) (c := .c)
+    (fun h => Step7.noConfusion h) rfl (fun h => Step7.noConfusion h) step7Stage1Same
+    (Or.inr ⟨.c, .c, rfl, rfl, rfl⟩) rfl Bool.noConfusion
+    (g := 1) (m := 2) (r₀ := 3) (d₀ := 4) (H := 3) (Nat.succ_pos 2) (Nat.succ_pos 2)
+    pSave (by decide) step7BasePop (Nat.succ_pos 0) hBaseSeed step7Compose step7ExactCompose
+    [] (fun _ h => nomatch h)
+  have hC1 := hCase1.2.2.1 (by decide) (by decide)
+  have hCase2 := budgetedActiveReallocationComparison stepMeet stepObs stepSeed Novel
+    (s₁ := .s1) (s₂ := .s2) (u₁ := .u1) (c := .c)
+    (fun h => Step7.noConfusion h) rfl (fun h => Step7.noConfusion h) step7Stage1Same
+    (Or.inr ⟨.c, .c, rfl, rfl, rfl⟩) rfl Bool.noConfusion
+    (g := 2) (m := 2) (r₀ := 4) (d₀ := 4) (H := 3) (Nat.succ_pos 3) (Nat.succ_pos 2)
+    ⟨0, 1, 0, 1⟩ (by decide) step7BasePop (Nat.succ_pos 0) hBaseSeed step7Compose step7ExactCompose
+    [] (fun _ h => nomatch h)
+  have hC2 := hCase2.2.2.2.1 (by decide)
+  have hCase3 := budgetedActiveReallocationComparison stepMeet stepObs stepSeed Novel
+    (s₁ := .s1) (s₂ := .s2) (u₁ := .u1) (c := .c)
+    (fun h => Step7.noConfusion h) rfl (fun h => Step7.noConfusion h) step7Stage1Same
+    (Or.inr ⟨.c, .c, rfl, rfl, rfl⟩) rfl Bool.noConfusion
+    (g := 2) (m := 2) (r₀ := 3) (d₀ := 4) (H := 3) (Nat.succ_pos 2) (Nat.succ_pos 2)
+    ⟨0, 1, 0, 1⟩ (by decide) step7BasePop (Nat.succ_pos 0) hBaseSeed step7Compose step7ExactCompose
+    [] (fun _ h => nomatch h)
+  have hC3 := hCase3.2.2.2.2 (by decide) (by decide)
+  exact ⟨⟨hC1.1, hC1.2.1, hC1.2.2.1, hCase1.1⟩,
+    ⟨hC2.1, hC2.2.2.1 (by decide), hC2.2.2.2 (by decide)⟩,
+    ⟨hC3.1, hC3.2.1, fun u hu => (hC3.2.2 u hu).1⟩⟩
 
 end Dao.Learning.Discrete.SlackPersistencePhase
