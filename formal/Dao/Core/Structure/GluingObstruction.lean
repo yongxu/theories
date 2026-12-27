@@ -18,6 +18,15 @@ yields a `GlobalSection`.
 and only if its composed cycle holonomy has a fixed point whose intermediate iterates stay inside
 every vertex domain.
 
+**See also.** `Dao.Core.Structure.HypergraphGluing` generalizes both theorems via
+`Dao.Core.Structure.HypergraphGluing.joinTreeOfferIff` /
+`Dao.Core.Structure.HypergraphGluing.acyclicOverlapGluesGlobalOfJoinTree` (recovering
+`acyclicOverlapGluesGlobal`),
+`Dao.Core.Structure.HypergraphGluing.relCycleGluesIffDiag` (generalizing
+`cycleGluesIffHolonomyFixpoint` to non-deterministic relations),
+`Dao.Core.Structure.HypergraphGluing.principalBundleGluesIffCyclesTrivial`, and
+`Dao.Core.Structure.HypergraphGluing.parityGluesIffNoContradiction`.
+
 **Proved inside this model:**
 1. Finite/indexed patch-agent overlap systems (`OverlapSystem`, `LocalChoice`, `PairwiseCompat`,
    `GlobalSection`) with exact bridges to `HorizonAtlas` (`atlasToOverlap`,

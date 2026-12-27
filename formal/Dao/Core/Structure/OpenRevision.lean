@@ -19,6 +19,13 @@ set_option backward.match.sparseCases false
 untainted anchor, the revision step preserves the dependency-cone valuation, viability kernel,
 observation distinctions, anchor non-capture, and prior question rows.
 
+**See also.** `Dao.Core.Structure.CoupledEndogenousRevision` is the primary revision model
+(`localUpdate`, `PatchTransition`, `ObservedConsequenceSplit`, `disagreementOnlySealsException`,
+ablation countermodels); `Dao.Core.Structure.CoupledEndogenousRevision.openRevisionStepAsPatch`
+shows `OpenRevisionStep` is its conservative (`Unchanged := fun _ => True`) bundled 5-component
+special case. Coupling `DynamicWriteGraph` capability evolution into endogenous revision remains
+open.
+
 Constructive (`Init` + `Dao.Core.*` only) model of simultaneous
 open revision across five bundled components:
 
