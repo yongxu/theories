@@ -265,6 +265,35 @@ class GovernanceParityAndCompatTests(unittest.TestCase):
         diamond = (entry(4, 2, 3, 2), entry(3, 1), entry(2, 1), entry(1))
         self.assertTrue(sg.dep_valid(diamond, world, 4))
 
+    def test_dep_valid_matches_lean_registration_order(self) -> None:
+        world = sg.WorldNode(availability=sg.Availability.free())
+
+        def entry(dep_id: int, *ups: int) -> sg.DepEntry:
+            return sg.DepEntry(dep_id=dep_id, upstream_deps=ups, attested=True)
+
+        # Newest-first (as produced by registerDep): valid in both Python and Lean.
+        in_order = (entry(2, 1), entry(1))
+        self.assertTrue(sg.dep_valid(in_order, world, 2))
+        self.assertTrue(sg.dep_valid(in_order, world, 1))
+
+        # Oldest-first (out of registration order): refused to match Lean depValid/WASM.
+        out_of_order = (entry(1), entry(2, 1))
+        self.assertFalse(sg.dep_valid(out_of_order, world, 2))
+        self.assertTrue(sg.dep_valid(out_of_order, world, 1))
+
+        # Memoization trap: 1 is after 2 (valid) but before 3 (invalid in Lean).
+        mixed_a = (entry(4, 2, 3), entry(2, 1), entry(1), entry(3, 1))
+        mixed_b = (entry(4, 3, 2), entry(2, 1), entry(1), entry(3, 1))
+        self.assertFalse(sg.dep_valid(mixed_a, world, 4))
+        self.assertFalse(sg.dep_valid(mixed_b, world, 4))
+
+        # Duplicate id anywhere along reachable subgraph remains refused.
+        dup_upstream = (entry(2, 1), entry(1), entry(1))
+        self.assertFalse(sg.dep_valid(dup_upstream, world, 2))
+        # Unrelated duplicate does not taint an independent entry.
+        unrelated_dup = (entry(1), entry(9), entry(9))
+        self.assertTrue(sg.dep_valid(unrelated_dup, world, 1))
+
     @needs_lean
     def test_three_way_lean_rust_python_differential_parity(self) -> None:
         ok, summary = vgp.run_parity_check()

@@ -194,34 +194,35 @@ def has_dep_id(u: int, reg: tuple[DepEntry, ...]) -> bool:
 
 
 def dep_valid(reg: tuple[DepEntry, ...], w: WorldNode, dep_id: int) -> bool:
-    """Positive transitive dependency validity.
+    """Positive transitive dependency validity matching Lean `depValid` order.
 
-    Lean `depValid` looks for an upstream only among entries registered earlier, so a cycle
-    is never valid there, nor here. An id entered twice is refused too: which entry counts
-    would depend on the order of the list.
-
-    Order is not checked: an acyclic registry listed out of registration order is accepted
-    here and refused by Lean. `registerDep` never produces one.
+    Lean `depValid` looks for each upstream only among entries registered earlier (strictly
+    higher index in the newest-first `reg` tuple), so cycles and out-of-order registries
+    are both refused, matching the WASM runtime. A duplicate `dep_id` along the reachable
+    subgraph is also refused so validity never depends on shadowing.
     """
-    open_ids: set[int] = set()
+    by_id: dict[int, list[tuple[int, DepEntry]]] = {}
+    for idx, entry in enumerate(reg):
+        by_id.setdefault(entry.dep_id, []).append((idx, entry))
     done: set[int] = set()
-    stack = [(dep_id, False)]
+    stack: list[tuple[int, int]] = [(dep_id, -1)]
     while stack:
-        cur, leaving = stack.pop()
-        if leaving:
-            open_ids.remove(cur)
-            done.add(cur)
-            continue
+        cur, parent_idx = stack.pop()
         if cur in done:
+            matches = by_id.get(cur)
+            if matches is None or len(matches) != 1 or matches[0][0] <= parent_idx:
+                return False
             continue
-        if cur in open_ids or is_tainted_dep(w, cur):
+        if is_tainted_dep(w, cur):
             return False
-        entries = [e for e in reg if e.dep_id == cur]
-        if len(entries) != 1 or not entries[0].attested:
+        matches = by_id.get(cur)
+        if matches is None or len(matches) != 1:
             return False
-        open_ids.add(cur)
-        stack.append((cur, True))
-        stack.extend((up, False) for up in entries[0].upstream_deps)
+        cur_idx, entry = matches[0]
+        if cur_idx <= parent_idx or not entry.attested:
+            return False
+        done.add(cur)
+        stack.extend((up, cur_idx) for up in entry.upstream_deps)
     return True
 
 

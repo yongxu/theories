@@ -9,7 +9,9 @@ from __future__ import annotations
 import ast
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import tokenize
@@ -349,6 +351,135 @@ class VerifiedGovExecWasmRuntimeTests(unittest.TestCase):
             self.assertEqual(res_mm.reason, "verified_wasm_shadow_parity_mismatch")
             self.assertEqual(res_mm.state, s_clean)
             self.assertFalse(tel_mm["shadow_parity_ok"])
+
+    def test_worker_spawn_command_includes_no_maglev(self) -> None:
+        captured_cmds: list[list[str]] = []
+        with tempfile.TemporaryDirectory() as tmpdir:
+            host_mjs = Path(tmpdir) / "daoli_host.mjs"
+            host_mjs.write_text("// stub\n", encoding="utf-8")
+            wasm_path = Path(tmpdir) / "dummy.wasm"
+            wasm_path.write_bytes(b"\x00asm\x01\x00\x00\x00")
+            r_fd, w_fd = os.pipe()
+            os.write(w_fd, b'{"ready":true}\n{"ok":true,"code":1}\n')
+            os.close(w_fd)
+            fake_stdout = os.fdopen(r_fd, "rb", buffering=0)
+            fake_stdin = io.BytesIO()
+            fake_proc = mock.Mock()
+            fake_proc.stdin = fake_stdin
+            fake_proc.stdout = fake_stdout
+            fake_proc.stderr = None
+            fake_proc.poll.return_value = None
+            fake_proc.wait.return_value = 0
+
+            def fake_popen(cmd: list[str], **kwargs: object) -> mock.Mock:
+                captured_cmds.append(list(cmd))
+                return fake_proc
+
+            worker = gwr._VerifiedGovExecWasmWorker(
+                host_mjs=host_mjs,
+                wasm_path=wasm_path,
+                expected_sha="0" * 64,
+                expected_bytes=8,
+                timeout_ms=1000,
+            )
+            with (
+                mock.patch.object(gwr.shutil, "which", return_value="/bin/node"),
+                mock.patch.object(gwr.subprocess, "Popen", side_effect=fake_popen),
+            ):
+                resp = worker.call({"op": "ping"})
+            worker.close()
+        self.assertEqual(resp, {"ok": True, "code": 1})
+        self.assertEqual(len(captured_cmds), 1)
+        self.assertIn("--no-maglev", captured_cmds[0])
+        self.assertEqual(captured_cmds[0][1], "--no-maglev")
+
+    def test_read_line_with_timeout_handles_buffered_and_partial_reads(self) -> None:
+        r_fd, w_fd = os.pipe()
+        stream = os.fdopen(r_fd, "rb", buffering=0)
+        try:
+            buf = bytearray()
+            os.write(w_fd, b'{"a":1}\n{"b":')
+            line1 = gwr._read_line_with_timeout(stream, buf, 500)
+            self.assertEqual(line1, '{"a":1}\n')
+            os.write(w_fd, b"2}\n")
+            line2 = gwr._read_line_with_timeout(stream, buf, 500)
+            self.assertEqual(line2, '{"b":2}\n')
+            buf.extend(b'{"c":3}\n')
+            line3 = gwr._read_line_with_timeout(stream, buf, 500)
+            self.assertEqual(line3, '{"c":3}\n')
+            os.close(w_fd)
+            w_fd = -1
+            self.assertEqual(gwr._read_line_with_timeout(stream, buf, 500), "")
+        finally:
+            stream.close()
+            if w_fd >= 0:
+                os.close(w_fd)
+
+    def test_worker_timeout_kills_and_reaps_hanging_subprocess(self) -> None:
+        hang_startup_js = (
+            "import sys, time\n"
+            "time.sleep(30)\n"
+        )
+        hang_call_js = (
+            "import sys, time\n"
+            "sys.stdout.write('{\"ready\":true}\\n')\n"
+            "sys.stdout.flush()\n"
+            "sys.stdin.readline()\n"
+            "time.sleep(30)\n"
+        )
+        spawned: list[subprocess.Popen[bytes]] = []
+        real_popen = subprocess.Popen
+
+        def wrap_popen(script: str):
+            def _factory(cmd: list[str], **kwargs: object) -> subprocess.Popen[bytes]:
+                proc = real_popen([sys.executable, "-u", "-c", script], **kwargs)
+                spawned.append(proc)
+                return proc
+
+            return _factory
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            host_mjs = Path(tmpdir) / "daoli_host.mjs"
+            host_mjs.write_text("// stub\n", encoding="utf-8")
+            wasm_path = Path(tmpdir) / "dummy.wasm"
+            wasm_path.write_bytes(b"\x00asm\x01\x00\x00\x00")
+
+            # Startup hang
+            w_start = gwr._VerifiedGovExecWasmWorker(
+                host_mjs=host_mjs,
+                wasm_path=wasm_path,
+                expected_sha="0" * 64,
+                expected_bytes=8,
+                timeout_ms=150,
+            )
+            with mock.patch.object(
+                gwr.subprocess, "Popen", side_effect=wrap_popen(hang_startup_js)
+            ):
+                resp_start = w_start.call({"op": "ping"})
+            self.assertFalse(resp_start["ok"])
+            self.assertIn("startup_timeout", str(resp_start["error"]))
+            self.assertIsNotNone(spawned[-1].poll())
+            self.assertTrue(w_start._lock.acquire(blocking=False))
+            w_start._lock.release()
+
+            # Call hang after ready
+            w_call = gwr._VerifiedGovExecWasmWorker(
+                host_mjs=host_mjs,
+                wasm_path=wasm_path,
+                expected_sha="0" * 64,
+                expected_bytes=8,
+                timeout_ms=150,
+            )
+            with mock.patch.object(
+                gwr.subprocess, "Popen", side_effect=wrap_popen(hang_call_js)
+            ):
+                resp_call = w_call.call({"op": "ping"})
+            self.assertFalse(resp_call["ok"])
+            self.assertIn("wasm_worker_timeout", str(resp_call["error"]))
+            self.assertIsNotNone(spawned[-1].poll())
+            self.assertIsNone(w_call._proc)
+            self.assertTrue(w_call._lock.acquire(blocking=False))
+            w_call._lock.release()
 
 
 if __name__ == "__main__":

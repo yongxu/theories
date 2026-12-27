@@ -15,9 +15,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import select
 import shutil
 import subprocess
 import threading
+import time
 from typing import Any
 from mirror._shared import (
     is_strict_int as _is_strict_int,
@@ -31,6 +33,7 @@ BUILD_HINT = "python3 -B -O wen/scripts/emit_verified_gov_exec_wasm.py --write"
 ENV_WASM_PATH = "DAOLI_VERIFIED_GOV_EXEC_WASM"
 
 U64_MAX = (1 << 64) - 1
+DEFAULT_WORKER_TIMEOUT_MS = 30_000
 
 ACTION_TAGS: dict[str, int] = {
     "registerDep": 0,
@@ -825,6 +828,66 @@ def decode_gov_state_from_wasm(raw: dict[str, Any], sg_mod: Any) -> Any:
     )
 
 
+def _read_line_with_timeout(
+    stream: Any,
+    buf: bytearray,
+    timeout_ms: int,
+) -> str:
+    """Read one UTF-8 line from a binary pipe without blocking past `timeout_ms`."""
+    deadline_ns = time.monotonic_ns() + timeout_ms * 1_000_000
+    while True:
+        nl_idx = buf.find(b"\n")
+        if nl_idx >= 0:
+            raw = bytes(buf[: nl_idx + 1])
+            del buf[: nl_idx + 1]
+            return raw.decode("utf-8")
+        remaining_ns = deadline_ns - time.monotonic_ns()
+        if remaining_ns <= 0:
+            raise TimeoutError(f"wasm_worker_timeout_after_{timeout_ms}ms")
+        fd = stream.fileno()
+        ready, _, _ = select.select([fd], [], [], remaining_ns / 1_000_000_000)
+        if not ready:
+            raise TimeoutError(f"wasm_worker_timeout_after_{timeout_ms}ms")
+        chunk = os.read(fd, 65536)
+        if not chunk:
+            if buf:
+                raw = bytes(buf)
+                buf.clear()
+                return raw.decode("utf-8")
+            return ""
+        buf.extend(chunk)
+
+
+def _read_stderr_snippet(stream: Any, timeout_ms: int = 200) -> str:
+    """Read up to a short snippet from stderr without blocking indefinitely."""
+    if stream is None:
+        return ""
+    try:
+        fd = stream.fileno()
+    except (AttributeError, OSError, ValueError):
+        return ""
+    buf = bytearray()
+    deadline_ns = time.monotonic_ns() + timeout_ms * 1_000_000
+    while len(buf) < 512:
+        remaining_ns = deadline_ns - time.monotonic_ns()
+        if remaining_ns <= 0:
+            break
+        try:
+            ready, _, _ = select.select([fd], [], [], remaining_ns / 1_000_000_000)
+        except (OSError, ValueError):
+            break
+        if not ready:
+            break
+        try:
+            chunk = os.read(fd, 512 - len(buf))
+        except OSError:
+            break
+        if not chunk:
+            break
+        buf.extend(chunk)
+    return bytes(buf).decode("utf-8", errors="replace").strip()[:240]
+
+
 class _VerifiedGovExecWasmWorker:
     """Persistent Node/V8 worker hosting one manifest-verified `daoli_verified_gov_exec.wasm`."""
 
@@ -835,13 +898,18 @@ class _VerifiedGovExecWasmWorker:
         wasm_path: Path,
         expected_sha: str,
         expected_bytes: int,
+        timeout_ms: int = DEFAULT_WORKER_TIMEOUT_MS,
     ) -> None:
+        if not _is_strict_int(timeout_ms) or timeout_ms <= 0:
+            raise ValueError("timeout_ms must be a positive int")
         self._host_mjs = host_mjs
         self._wasm_path = wasm_path
         self._expected_sha = expected_sha
         self._expected_bytes = expected_bytes
+        self._timeout_ms = timeout_ms
         self._lock = threading.Lock()
-        self._proc: subprocess.Popen[str] | None = None
+        self._proc: subprocess.Popen[bytes] | None = None
+        self._stdout_buf = bytearray()
 
     def _start_locked(self) -> tuple[bool, str]:
         node_bin = shutil.which("node")
@@ -851,6 +919,7 @@ class _VerifiedGovExecWasmWorker:
             return False, "daoli_host_mjs_missing"
         cmd = [
             node_bin,
+            "--no-maglev",
             "--input-type=module",
             "-e",
             _NODE_WORKER_JS,
@@ -866,32 +935,52 @@ class _VerifiedGovExecWasmWorker:
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
-                text=True,
-                encoding="utf-8",
+                bufsize=0,
             )
         except OSError as exc:
             return False, f"node_spawn_failed:{exc}"
         if proc.stdout is None or proc.stdin is None:
             self._terminate_proc(proc)
             return False, "node_pipe_unavailable"
-        ready_line = proc.stdout.readline()
-        if not ready_line:
-            err_txt = proc.stderr.read().strip() if proc.stderr is not None else ""
+        self._stdout_buf.clear()
+        try:
+            ready_line = _read_line_with_timeout(
+                proc.stdout,
+                self._stdout_buf,
+                self._timeout_ms,
+            )
+        except TimeoutError as exc:
             self._terminate_proc(proc)
-            return False, f"wasm_worker_startup_failed:{err_txt[:240]}"
+            self._stdout_buf.clear()
+            return False, f"wasm_worker_startup_timeout:{exc}"
+        except UnicodeDecodeError:
+            self._terminate_proc(proc)
+            self._stdout_buf.clear()
+            return False, "wasm_worker_invalid_ready_json"
+        except OSError as exc:
+            self._terminate_proc(proc)
+            self._stdout_buf.clear()
+            return False, f"wasm_worker_startup_io_error:{exc}"
+        if not ready_line:
+            err_txt = _read_stderr_snippet(proc.stderr)
+            self._terminate_proc(proc)
+            self._stdout_buf.clear()
+            return False, f"wasm_worker_startup_failed:{err_txt}"
         try:
             ready = json.loads(ready_line)
         except ValueError:
             self._terminate_proc(proc)
+            self._stdout_buf.clear()
             return False, "wasm_worker_invalid_ready_json"
         if not ready.get("ready"):
             self._terminate_proc(proc)
+            self._stdout_buf.clear()
             return False, "wasm_worker_not_ready"
         self._proc = proc
         return True, ""
 
     @staticmethod
-    def _terminate_proc(proc: subprocess.Popen[str]) -> None:
+    def _terminate_proc(proc: subprocess.Popen[bytes]) -> None:
         for stream in (proc.stdin, proc.stdout, proc.stderr):
             if stream is not None:
                 try:
@@ -924,16 +1013,27 @@ class _VerifiedGovExecWasmWorker:
             if proc is None or proc.stdin is None or proc.stdout is None:
                 return {"ok": False, "error": "wasm_worker_unavailable"}
             try:
-                proc.stdin.write(json.dumps(payload, separators=(",", ":")) + "\n")
+                raw_req = (json.dumps(payload, separators=(",", ":")) + "\n").encode("utf-8")
+                proc.stdin.write(raw_req)
                 proc.stdin.flush()
-                line = proc.stdout.readline()
+                line = _read_line_with_timeout(
+                    proc.stdout,
+                    self._stdout_buf,
+                    self._timeout_ms,
+                )
+            except TimeoutError as exc:
+                self.close_locked()
+                return {"ok": False, "error": f"wasm_worker_timeout:{exc}"}
+            except UnicodeDecodeError:
+                self.close_locked()
+                return {"ok": False, "error": "wasm_worker_invalid_response_json"}
             except OSError as exc:
                 self.close_locked()
                 return {"ok": False, "error": f"wasm_worker_io_error:{exc}"}
             if not line:
-                err_txt = proc.stderr.read().strip() if proc.stderr is not None else ""
+                err_txt = _read_stderr_snippet(proc.stderr)
                 self.close_locked()
-                return {"ok": False, "error": f"wasm_worker_eof:{err_txt[:240]}"}
+                return {"ok": False, "error": f"wasm_worker_eof:{err_txt}"}
             try:
                 resp = json.loads(line)
             except ValueError:
@@ -946,6 +1046,7 @@ class _VerifiedGovExecWasmWorker:
     def close_locked(self) -> None:
         proc = self._proc
         self._proc = None
+        self._stdout_buf.clear()
         if proc is None:
             return
         self._terminate_proc(proc)
