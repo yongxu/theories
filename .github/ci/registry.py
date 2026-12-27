@@ -309,7 +309,9 @@ def commands(group: dict) -> list[list[str]]:
         return [["node", "--no-maglev", f, *args] for f in files]
     if kind == "unittest":
         # No -O here: it would strip any `assert` a test relies on.
-        return [[sys.executable, "-B", "-m", "unittest", f] for f in files]
+        # Pass -v when allowed_skip_reasons is configured so unittest emits each `skipped '...'` reason.
+        verbose = ["-v"] if group.get("allowed_skip_reasons") is not None else []
+        return [[sys.executable, "-B", "-m", "unittest", *verbose, f] for f in files]
     if kind == "discover":
         return [[sys.executable, "-B", "-O", "-m", "unittest", "discover", "-s", group["folder"], "-p", "test_*.py", "-v"]]
     if kind == "python":
@@ -362,8 +364,13 @@ def run_group(root: Path, group: dict) -> list[str]:
         print(f"[{'FAIL' if code or count == 0 else 'ok'}] {gid}: {label} ({int(time.monotonic() - started)} s)", flush=True)
         reasons = group.get("allowed_skip_reasons")
         if reasons is not None:
+            found_reasons = sorted(set(re.findall(r"skipped ['\"](.*)['\"]$", output, re.M)))
+            if skips > 0 and not found_reasons:
+                errors.append(
+                    f"{gid}: {label} reported {skips} skipped test(s) without parseable skip reasons"
+                )
             errors += [f"{gid}: skipped for a reason tests.toml does not allow: {why}"
-                       for why in sorted(set(re.findall(r"skipped ['\"](.*)['\"]$", output, re.M)))
+                       for why in found_reasons
                        if not any(reason in why for reason in reasons)]
     allowed = group.get("allowed_skips", 0)
     if "allowed_skip_reasons" not in group and skipped > allowed:

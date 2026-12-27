@@ -148,6 +148,44 @@ class RegistryTest(unittest.TestCase):
         self.write("wen/test_quick.py", PASSING.replace("    def", "    @unittest.skip('file gone')\n    def"))
         self.assertIn("does not allow: file gone", self.run_job())
 
+    def test_unittest_allows_only_the_listed_skip_reasons(self) -> None:
+        self.edit(
+            ".github/ci/tests.toml",
+            'kind = "unittest"\nfiles = ["wen/test_quick.py"]',
+            'kind = "unittest"\nallowed_skip_reasons = ["macOS sandbox-exec required"]\nfiles = ["wen/test_quick.py"]',
+        )
+        self.write(
+            "wen/test_quick.py",
+            PASSING.replace("    def", "    @unittest.skip('macOS sandbox-exec required for Seatbelt')\n    def"),
+        )
+        self.assertEqual(self.run_job(), "")
+        self.write(
+            "wen/test_quick.py",
+            PASSING.replace("    def", "    @unittest.skip('unexpected reason')\n    def"),
+        )
+        self.assertIn("does not allow: unexpected reason", self.run_job())
+
+    def test_allowed_skip_reasons_fails_closed_when_reasons_unparseable(self) -> None:
+        from unittest import mock
+
+        self.edit(
+            ".github/ci/tests.toml",
+            'kind = "unittest"\nfiles = ["wen/test_quick.py"]',
+            'kind = "unittest"\nallowed_skip_reasons = ["ok reason"]\nfiles = ["wen/test_quick.py"]',
+        )
+        self.write(
+            "wen/test_quick.py",
+            PASSING.replace("    def", "    @unittest.skip('ok reason')\n    def"),
+        )
+        # Simulate a non-verbose runner that reports `skipped=1` without `skipped '...'` lines.
+        with mock.patch.object(
+            registry,
+            "commands",
+            return_value=[[sys.executable, "-B", "-m", "unittest", "wen/test_quick.py"]],
+        ):
+            said = self.run_job()
+        self.assertIn("without parseable skip reasons", said)
+
     def test_unrun_needs_a_reason_and_excludes_run(self) -> None:
         self.edit(".github/ci/tests.toml", '"finished study"', '" "')
         self.assertIn("no reason", self.errors())
