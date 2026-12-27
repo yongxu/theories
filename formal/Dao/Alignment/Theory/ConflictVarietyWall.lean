@@ -30,8 +30,9 @@ every sound alarm and refutes exact prefix certificates.
 
 **Main theorem.** `expConflictOutpacesLinearStates`: exponential conflict variety `c * p ^ t`
 (with `0 < c`, `0 < q < p`) outpaces linear state budgets `(u0 + r * t) * q ^ t` at an explicit
-finite horizon, and double-exponential conflict states `2 ^ (2 ^ t)` outpace linear cumulative bit
-budgets `2 ^ (u0 + r * t)`, triggering the pigeonhole wall for every policy.
+finite horizon, triggering the pigeonhole wall for every policy, and proves the double-exponential
+inequality `2 ^ (u0 + r * tBits) < 2 ^ (2 ^ tBits)` (whose pigeonhole-wall corollary is
+`doubleExpBitsTriggersWall`).
 
 **Main theorem.** `constantBitGrowthOutpacesSublinearCapacity`: constant `d ≥ 1` new independent
 conflict bits per step (`2 ^ (d * t)`) outpaces any cumulative bit budget `b t < d * t`, including
