@@ -1549,6 +1549,16 @@ class GovMetaRevisionWrapper:
                 raise ValueError(f"external_dissents[{idx}] must be ExternalDissent")
             if d.dissent_id in seen:
                 raise ValueError(f"Duplicate dissent_id: {d.dissent_id!r}")
+            if (
+                self.require_fresh_epoch_after_expiry
+                and d.resolved
+                and (d.resolved_at_clock is None or d.resolved_at_clock > d.response_deadline)
+                and self.expired_dissent_lock_epoch is None
+            ):
+                raise ValueError(
+                    f"require_fresh_epoch_after_expiry=True requires expired_dissent_lock_epoch "
+                    f"when resolved dissent {d.dissent_id!r} has missing or late resolved_at_clock"
+                )
             seen.add(d.dissent_id)
         object.__setattr__(self, "external_dissents", dissents)
 

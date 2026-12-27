@@ -1253,6 +1253,27 @@ class GovMetaRevisionWrapperTests(unittest.TestCase):
                 response_deadline=9,
             )
 
+        # Direct GovMetaRevisionWrapper cannot bypass fresh-epoch lock for late/missing resolved_at_clock.
+        for bad_resolved_at in (None, 16):
+            with self.subTest(bad_resolved_at=bad_resolved_at):
+                late_d = mrg.ExternalDissent(
+                    dissent_id="d-bypass",
+                    port_id="port_ext_1",
+                    challenge_id="c-bearer-harm",
+                    opened_at_clock=10,
+                    response_deadline=15,
+                    resolved=True,
+                    resolution_note="resolved",
+                    resolved_at_clock=bad_resolved_at,
+                )
+                with self.assertRaises(ValueError):
+                    mrg.GovMetaRevisionWrapper(
+                        gov_state=late_state,
+                        external_dissents=(late_d,),
+                        require_fresh_epoch_after_expiry=True,
+                        expired_dissent_lock_epoch=None,
+                    )
+
 
 class ValidationAndHygieneTests(unittest.TestCase):
     def test_unknown_key_float_and_strict_bool_rejection(self) -> None:

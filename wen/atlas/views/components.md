@@ -26,7 +26,7 @@
 | 近 | 斤 | `近@jìn@H4` | `partial_facet` | 仅到 D-CORE-078 | 过去光锥局读(ConeLocalReadout)只依赖因果邻域。 |
 | 返 | 反 | `返@fǎn@H1` | `counter_regime` | `Core.Communication.SerialStream.absorbingCutBlocksReturn` | 进了只进不出的状态，就没有路返回。 |
 | 返 | 反 | `返@fǎn@H4` | `partial_facet` | 仅到 D-CORE-006 | 自适应对话树探索中的回溯与状态返回。 |
-| 还 | 不 | `还@huán@H1` | `partial_facet` | `Core.Structure.SelfKeeping.lateReturn` | 前提是原来那一套做不出自己以外的东西。拿走一件，剩下的当时做不出它，后来它却又在了：要么途中做出了一样原来既没有也做不出的东西，要么重新做出它的那一刻，剩下的里头又少了别的。 |
+| 还 | 不 | `还@huán@H1` | `partial_facet` | `Core.SelfKeeping.SelfKeeping.lateReturn` | 前提是原来那一套做不出自己以外的东西。拿走一件，剩下的当时做不出它，后来它却又在了：要么途中做出了一样原来既没有也做不出的东西，要么重新做出它的那一刻，剩下的里头又少了别的。 |
 | 还 | 不 | `还@huán@H4` | `partial_facet` | 仅到 D-CORE-019 | 乘积域局部依赖中「回到参考点」以检出单点变更敏感度。 |
 | 进 | 井 | `进@jìn@H4` | `partial_facet` | 仅到 D-CORE-001 | 动作带标单步前推。 |
 | 远 | 元 | `远@yuǎn@H4` | `partial_facet` | 仅到 D-CORE-078 | 光锥外远距突变不影响局域读出。 |
@@ -57,9 +57,9 @@
 | 通 | 甬 | `通@tōng@H4` | `partial_facet` | 仅到 D-ALN-011 | ChannelBridge 为受守卫通道桥接。 |
 | 通 | 甬 | `通@tōng@H4` | `partial_facet` | 仅到 D-CORE-047 | BackwardSim / ForwardTransport 建立跨模型双向通路。 |
 | 通 | 甬 | `通@tōng@H4` | `partial_facet` | 仅到 D-LRN-008 | 残差总线提供信号直通通道。 |
-| 逝 | 折 | `逝@shì@H1` | `partial_facet` | `Core.Structure.SelfKeeping.neverBack` | 失去的那些，若凭剩下的当下一件也做不出，就再也不会回来。前提是多一样只会有帮助，原来那一套又做不出自己以外的东西。 |
+| 逝 | 折 | `逝@shì@H1` | `partial_facet` | `Core.SelfKeeping.SelfKeeping.neverBack` | 失去的那些，若凭剩下的当下一件也做不出，就再也不会回来。前提是多一样只会有帮助，原来那一套又做不出自己以外的东西。 |
 | 速 | 束 | `速@sù@H4` | `partial_facet` | `Core.Communication.TwoSpeedCompression.twoSpeedBeatsPureSlowIff` | 走捷径更省，当且仅当核对一次的代价小于一路省下的总和。 |
-| 造 | 告 | `造@zào@H1` | `partial_facet` | `Core.Structure.MutualMaking.Makes` | 算上取用之后仍有净增，或做出能留到下一轮的部件，才算造。自己取了又还的不算。 |
+| 造 | 告 | `造@zào@H1` | `partial_facet` | `Core.SelfKeeping.MutualMaking.Makes` | 算上取用之后仍有净增，或做出能留到下一轮的部件，才算造。自己取了又还的不算。 |
 | 逮 | 隶 | `逮@dài@H1` | `partial_facet` | `Core.Dissipation.Deadlines.NoReturnAt.recoverableIff` | 来得及，当且仅当现在还早于不可挽回的那一刻。前提是确有这样一刻。 |
 | 逸 | 兔 | `逸@yì@H1` | `partial_facet` | `Core.Dissipation.StorageEscape.boundedStorageEscape` | 守线之内储量有上限，而每走一段至少又涨一截，涨到下界超过上限时，途中必有一处已经越线。 |
 | 逸 | 兔 | `逸@yì@H4` | `partial_facet` | 仅到 D-ALN-012 | landedShockHorizon 揭示纠偏前冲击已落地逃逸。 |
@@ -68,8 +68,8 @@
 | 逾 | 俞 | `逾@yú@H1` | `partial_facet` | `Core.Dissipation.OrderedScale.OrderedScale` | 这里只定义了「不逾」，没有定义「逾」，也不保证两量可比。所以「不逾」不成立，未必就是反过来的大小。 |
 | 逾 | 俞 | `逾@yú@H4` | `partial_facet` | 仅到 D-ALN-027 | goldenFiftyOneSlotOverflow 刻画切面位掩码槽位越界溢出边界。 |
 | 遇 | 禺 | `遇@yù@H1` | `partial_facet` | `Core.Structure.GaugeAndCompositionalAtlas.axisEncountersCoverProduct` | 两个因素各在某一次里遇见过，合起来的那一对就查得到，不必亲自遇过。前提是两个因素分开记。 |
-| 遍 | 扁 | `遍@biàn@H1` | `partial_facet` | `Core.Structure.GoingOn.Doing.lateRound` | 有限几件事若每件都一再有人做，则任意晚处总有一轮把它们全做到，而且走完不比开头少。前提是历史无尽，且一路下去总有后来的状态不少于先前某个。 |
-| 遏 | 曷 | `遏@è@H1` | `partial_facet` | `Core.Structure.MutualMaking.cutOffStops` | 一类事若靠自己这一边续不下去，另一边又不再供给，它就不会一直做下去。 |
+| 遍 | 扁 | `遍@biàn@H1` | `partial_facet` | `Core.SelfKeeping.GoingOn.Doing.lateRound` | 有限几件事若每件都一再有人做，则任意晚处总有一轮把它们全做到，而且走完不比开头少。前提是历史无尽，且一路下去总有后来的状态不少于先前某个。 |
+| 遏 | 曷 | `遏@è@H1` | `partial_facet` | `Core.SelfKeeping.MutualMaking.cutOffStops` | 一类事若靠自己这一边续不下去，另一边又不再供给，它就不会一直做下去。 |
 | 道 | 首 | `道@dào@H3` | `wall_marker` | 仅到 D-CORE-052 | 宋明道学「道体」(S3)跨层包袱过重，显式隔离不作S1原语。 |
 | 遗 | 贵 | `遗@yí@H1` | `partial_facet` | `Core.Structure.GroupFactorization.nonInjectiveNoLeftInverse` | 两样并成一样之后，没有还原的办法。只是没带上、别处还留着的，不在内。 |
 | 遡 | 朔 | `遡@sù@H4` | `partial_facet` | `Core.Structure.DynamicWriteGraph.upstreamCone` | 逆着写入的方向往上找，它自己和凡能写到它的都在内。这是定义。 |
@@ -84,7 +84,7 @@
 | 从 | 到 | 关系 | Lean 声明 | 说明 |
 |---|---|---|---|---|
 | `退@tuì@H4` | `返@fǎn@H1` | `near_synonym_diff` | `Core.Communication.SerialStream.irrevCutEscapesRollback` | 记录可以退回原样，进了只进不出的状态却回不来：退得了，未必返得了。 |
-| `逝@shì@H1` | `还@huán@H1` | `tension_axis` | `Core.Structure.SelfKeeping.neverBack`<br>`Core.Structure.SelfKeeping.lateReturn` | 失去的若当下一件也补不出，就不再回来。真回来了，途中必另有变故。 |
+| `逝@shì@H1` | `还@huán@H1` | `tension_axis` | `Core.SelfKeeping.SelfKeeping.neverBack`<br>`Core.SelfKeeping.SelfKeeping.lateReturn` | 失去的若当下一件也补不出，就不再回来。真回来了，途中必另有变故。 |
 | `遗@yí@H1` | `还@huán@H4` | `tension_axis` | `Core.Structure.GroupFactorization.nonInjectiveNoLeftInverse` | 并掉了分别，就没有办法一一还原。 |
 | `遡@sù@H4` | `脉@mài@H4` | `near_synonym_diff` | `Core.Structure.DynamicWriteGraph.upstreamCone` | 「脉」是上游的脉络，「遡」是逆着它往上找。 |
 | `追@zhuī@H4` | `及@jí@H1` | `tension_axis` | `Analysis.Dynamics.FeedbackWeight.tracksIff` | 定理只说越来越近，不说到了。追与及之间还差这一步。 |
@@ -93,7 +93,7 @@
 | `速@sù@H4` | `巡@xún@H1` | `tension_axis` | `Core.Communication.TwoSpeedCompression.shortDeadlineForcesPureSlow` | 期限太短，就没有既来得及又更省的巡查间隔。 |
 | `过@guò@H1#1` | `迹@jì@H4` | `causal_chain` | `Core.Kernel.Unfolding.traceAppendIff` | 一条迹由前后两段接成，恰是中途经过了接头那一处。 |
 | `边@biān@H4` | `连@lián@H4` | `causal_chain` | `Core.Structure.OrderAndCycles.EdgeReach` | 一条条边首尾相接，才连成路。 |
-| `造@zào@H1` | `遏@è@H1` | `causal_chain` | `Core.Structure.MutualMaking.cutOffStops` | 一边从某时起不再有所造，另一边那类独自续不下去的事就不会一直做下去。 |
+| `造@zào@H1` | `遏@è@H1` | `causal_chain` | `Core.SelfKeeping.MutualMaking.cutOffStops` | 一边从某时起不再有所造，另一边那类独自续不下去的事就不会一直做下去。 |
 | `逮@dài@H1` | `迟@chí@H1` | `dual_of` | `Core.Dissipation.Deadlines.NoReturnAt.recoverableIff` | 同一刻为界：之前来得及，到了就迟了。 |
 | `迄@qì@H1` | `迹@jì@H4` | `causal_chain` | `Core.Kernel.FiniteLog.splitRefutesExactCert` | 迄今的迹相同、安危不同的两条，凭迹判不准。 |
 
