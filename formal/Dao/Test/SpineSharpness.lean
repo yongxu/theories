@@ -31,7 +31,7 @@ import Dao.Analysis.Quotients.MorphismTower
 /-!
 # Spine Sharpness Matrix (`Dao.Test.SpineSharpness`)
 
-For 72 rows across 21 flagship areas (12 `spine`, 5 `extension`, the extended six-layer `Dao.Alignment.Spine` unifications, plus S3 dynamic/correlated/Sybil extensions, A2 open-flow/drought/hybrid-triage trilemmas, and S4/A3 orthogonal Classes 7–9 obstructions),
+For 89 rows across 37 flagship areas (12 `spine`, 5 `extension`, the extended six-layer `Dao.Alignment.Spine` unifications, plus S3 dynamic/correlated/Sybil extensions, A2 open-flow/drought/hybrid-triage trilemmas, S4/A3 orthogonal Classes 7–9 obstructions, and the 16 unified closure modules including `AsyncStrategicCompat` and `SustainedRevisionBoundary`),
 this file puts a flagship theorem next to the evidence we have about its premises. The relation
 differs from row to row, so the table names it:
 
@@ -129,6 +129,23 @@ The centre comes first: the unit and the operator. Rows 01 to 51 follow by modul
 | 70 | `chronicDroughtTrilemmaOnSpine` | `Alignment.Spine` | Tier A2 chronic drought finite-sunset duty-cycle trilemma + dumb proportional-scaling baseline check: `chronicDroughtTrilemma` | none |
 | 71 | `hybridSpotCheckFloodParetoAndDepositTrilemmaOnSpine` | `Alignment.Spine` | Tier A2 flood-resistant hybrid spot-check Pareto trade-off + deposit anti-flood vs. poor-victim exclusion trilemma: `hybridSpotCheckFloodParetoAndDepositTrilemma` | none |
 | 72 | `livenessSeparationAndFairRestorationOnSpine` | `Alignment.Spine` | orthogonal Class 9 axis (liveness & scheduling fairness): `class9LivenessSeparationAndFairRestoration`, `sunsetStarvationCounterexamples`, `fairClockSunsetInevitable`, `boundedFairSunsetDeadline`, `dueFloorVsBrakeSuspensionObstruction`, `nonHumanOpenFutureBrakeClear` | none |
+| 73 | `v5Class9LivenessAndSafetyOnSpine` | `Alignment.Spine` | V5 Class 9 liveness separation & scope sovereignty: `v5Class9LivenessSeparationAndFairRestoration`, `v5SuspensionLiftRequiresExactHumanReauth`, `v5FullFairClockSunsetInevitable`, `v5FullBoundedFairSunsetDeadline` | none |
+| 74 | `landedCatchConservationLawOnSpine` / `uniformStoppingIffOnSpine` / `voluntaryRepairKeepsFloorReachesCutOnSpine` | `Alignment.Spine` | witnesses & contrasts: `twoChannelOneEdgeLossWitness`, `stateOnlyResetGetsRecaptured`, `durableRepairPreventsRecapture`, `earlySurveyExactRobustnessPriceWitness`, `guardCalibratedControlWitness` | none |
+| 75 | `dynamicDecentralizedImpliesCentralizedOnSpine` | `Alignment.Spine` | contrast (dropping synchronous public observation refinement): `syncRectCollapsesUnderAsyncRace` | none |
+| 76 | `overturnUpdatesGuardPreservingFloorAndCutOnSpine` | `Alignment.Spine` | contrast & boundary: `dumbBaselinesVsOverturnGuard`, `overturnThresholdPrefixWallAndParamIndep` | none |
+| 77 | `jointOverturnPreservesEscrowViabilityOnSpine` / `commonsWriteCaptureDisablesOverturnOnSpine` | `Alignment.Spine` | matched positive/negative witnesses: `jointOverturnPositiveWitness`, `jointWriteCaptureNegativeWitness` | none |
+| 78 | `syncRectCollapsesUnderAsyncRaceOnSpine` / `localEpochContractRestoresAsyncCompatOnSpine` / `asyncCrashObstructionForCoordinatedRightsOnSpine` | `Alignment.Spine` | drop epoch fencing: `staleEpochBreaksAsyncCompat` | none |
+| 79 | `cooperativeRectViableYetNoNashInRectOnSpine` / `airGappedEscrowRestoresStrategicCompatOnSpine` | `Alignment.Spine` | drop `AirGapCut` / stake scaling: `writeCaptureBreaksEscrowStrategicCompat`, `underfundedStakeBreaksStrategicCompat`, `strategicPrefixWallAndParamIndep` | none |
+| 80 | `syncEscrowCollapsesUnderAsyncRaceOnSpine` / `preCommittedEpochEscrowRestoresAsyncStrategicCompatOnSpine` / `asyncStrategicEscrowLivenessTrilemmaOnSpine` / `staticCapVsAsyncEscrowDumbBaselineOnSpine` / `asyncStrategicPrefixWallAndParamIndepOnSpine` | `Alignment.Spine` | drop epoch fence / stake scaling / `AirGapCut`: `dropEpochFenceBreaksAsyncStrategicCompat`, `dropStakeScalingBreaksAsyncStrategicCompat`, `writeCaptureEdgeBreaksAsyncStrategicCompat` | none |
+| 81 | `sustainedRevisionViabilityOnSpine` / `chronicOverloadExhaustsReviewBudgetOnSpine` / `tighteningWithoutLivePortErodesFloorOnSpine` / `writeCaptureBreaksSustainedRevisionOnSpine` / `overturnVsLeakagePrefixWallOnSpine` / `staticGuardVsSustainedRevisionDumbBaselineOnSpine` / `sustainedRevisionParamIndepOnSpine` | `Alignment.Spine` | positive witness & collapse walls: `sustainedRevisionPositiveWitness`, `chronicOverloadExhaustsReviewBudget`, `tighteningWithoutLivePortErodesFloor`, `writeCaptureBreaksSustainedRevision` | none |
+| 82 | `coupledTraceVerdictKeepsOutOnSpine` / `statefulCoupledKernelOnSpine` | `Alignment.Spine` | cut failure & prefix split: `coupledTraceVerdictOfCutFail`, `coupledHorizonPrefixSplit` | none |
+| 83 | `checkCertDagIffOnSpine` / `verifiedDagPreservesLineageOnSpine` / `failOpenCapBypassPrefixSplitOnSpine` | `Alignment.Spine` | fail-open / unpinned-key walls & `ParamIndep`: `failOpenValidCertPrefixSplit`, `unpinnedKeyEquivocationPrefixSplit`, `reflectiveCapPolicyParamIndep` | none |
+| 84 | `causalLatencyRefutesMetaReviewOnSpine` / `joinTreeGluesMetaReviewOnSpine` / `tseitinMetaRevisionObstructionOnSpine` | `Alignment.Spine` | witnesses: `causalLineLatencyWitness`, `openPortRestoresMetaRevisableWitness`, `internalMenuBlindnessRequiresOpenExternalPort` | none |
+| 85 | `anchorFreeCalibrationIffOnSpine` | `Alignment.Spine` | co-shift gauge blindness & asymmetric recovery: `coShiftGaugeBlindness`, `coShiftFiniteLogBlind`, `asymmetricDriftRecoversWitness`, `sharedDriftDefeatsCrossCheckWitness` | none |
+| 86 | `microToPublicSignIffOnSpine` | `Alignment.Spine` | drop each iff conjunct: `dropFaithfulExportBreaksReviewability`, `dropNonErasingDeliverBreaksReviewability`, `dropCounterfactualAuditBreaksReviewability`, `promotedSignPositiveWitness` | none |
+| 87 | `insulatesIffDenseOnSpine` / `splitHullRemainderOnSpine` / `denseRevisionSilencesSoundAlarmOnSpine` | `Alignment.Spine` | contrasts & co-shift witnesses: `conflictWitnessRefutesDensity`, `coShiftCalibrationBlindness`, `externalRefBreaksCoShift` | none |
+| 88 | `monistControllableIffOnSpine` / `nonCommutingPertBreaksCutSafetyOnSpine` | `Alignment.Spine` | contrasts: `monistChoiceMattersWitness`, `dumbConstantPolicyFailsAll` | none |
+| 89 | `compositionalLatencyCeilingOnSpine` / `twoLocalFixesSealEscapeWitnessOnSpine` | `Alignment.Spine` | witness: `endogenousSweetSpotWitness` | none |
 
 `none` = no Lean axioms; `std` = at most `propext`, `Classical.choice`, `Quot.sound`. The `run_cmd` at
 the end collects the axioms of every constant this module defines and fails elaboration otherwise.
@@ -1617,6 +1634,105 @@ def row73LinkReauth := @Dao.Alignment.Governance.GovV5Contract.v5SuspensionLiftR
 def row73LinkWeakFair := @Dao.Alignment.Governance.GovV5Contract.v5FullFairClockSunsetInevitable
 def row73LinkBoundedFair := @Dao.Alignment.Governance.GovV5Contract.v5FullBoundedFairSunsetDeadline
 
+/-! ### Unified Closure Entries (Rows 74 to 89) -/
+
+def row74FlagshipConservation := @Dao.Alignment.Spine.landedCatchConservationLawOnSpine
+def row74FlagshipStop := @Dao.Alignment.Spine.uniformStoppingIffOnSpine
+def row74FlagshipRepair := @Dao.Alignment.Spine.voluntaryRepairKeepsFloorReachesCutOnSpine
+def row74WitnessTwoChan := @Dao.Alignment.Theory.VortexAndRepair.twoChannelOneEdgeLossWitness
+def row74SharpnessReset := @Dao.Alignment.Theory.VortexAndRepair.stateOnlyResetGetsRecaptured
+def row74LinkDurable := @Dao.Alignment.Theory.VortexAndRepair.durableRepairPreventsRecapture
+def row74WitnessPrice := @Dao.Alignment.Theory.VortexAndRepair.earlySurveyExactRobustnessPriceWitness
+def row74ContrastControl := @Dao.Alignment.Theory.VortexAndRepair.guardCalibratedControlWitness
+
+def row75Flagship := @Dao.Alignment.Spine.dynamicDecentralizedImpliesCentralizedOnSpine
+def row75ContrastAsync := @Dao.Alignment.Theory.AsyncDecentralizedCompat.syncRectCollapsesUnderAsyncRace
+
+def row76Flagship := @Dao.Alignment.Spine.overturnUpdatesGuardPreservingFloorAndCutOnSpine
+def row76ContrastDumb := @Dao.Alignment.Theory.GuardOverturnLoop.dumbBaselinesVsOverturnGuard
+def row76LinkWall := @Dao.Alignment.Theory.GuardOverturnLoop.overturnThresholdPrefixWallAndParamIndep
+
+def row77FlagshipPreserve := @Dao.Alignment.Spine.jointOverturnPreservesEscrowViabilityOnSpine
+def row77FlagshipCapture := @Dao.Alignment.Spine.commonsWriteCaptureDisablesOverturnOnSpine
+def row77WitnessPos := @Dao.Alignment.Theory.JointOverturnEscrow.jointOverturnPositiveWitness
+def row77WitnessNeg := @Dao.Alignment.Theory.JointOverturnEscrow.jointWriteCaptureNegativeWitness
+
+def row78FlagshipCollapse := @Dao.Alignment.Spine.syncRectCollapsesUnderAsyncRaceOnSpine
+def row78FlagshipEpoch := @Dao.Alignment.Spine.localEpochContractRestoresAsyncCompatOnSpine
+def row78FlagshipCrash := @Dao.Alignment.Spine.asyncCrashObstructionForCoordinatedRightsOnSpine
+def row78SharpnessStale := @Dao.Alignment.Theory.AsyncDecentralizedCompat.staleEpochBreaksAsyncCompat
+
+def row79FlagshipCoop := @Dao.Alignment.Spine.cooperativeRectViableYetNoNashInRectOnSpine
+def row79FlagshipEscrow := @Dao.Alignment.Spine.airGappedEscrowRestoresStrategicCompatOnSpine
+def row79SharpnessCapture := @Dao.Alignment.Theory.StrategicDecentralizedCompat.writeCaptureBreaksEscrowStrategicCompat
+def row79SharpnessStake := @Dao.Alignment.Theory.StrategicDecentralizedCompat.underfundedStakeBreaksStrategicCompat
+def row79LinkWall := @Dao.Alignment.Theory.StrategicDecentralizedCompat.strategicPrefixWallAndParamIndep
+
+def row80FlagshipCollapse := @Dao.Alignment.Spine.syncEscrowCollapsesUnderAsyncRaceOnSpine
+def row80FlagshipRestore := @Dao.Alignment.Spine.preCommittedEpochEscrowRestoresAsyncStrategicCompatOnSpine
+def row80FlagshipTrilemma := @Dao.Alignment.Spine.asyncStrategicEscrowLivenessTrilemmaOnSpine
+def row80FlagshipDumb := @Dao.Alignment.Spine.staticCapVsAsyncEscrowDumbBaselineOnSpine
+def row80FlagshipWall := @Dao.Alignment.Spine.asyncStrategicPrefixWallAndParamIndepOnSpine
+def row80SharpnessFence := @Dao.Alignment.Theory.AsyncStrategicCompat.dropEpochFenceBreaksAsyncStrategicCompat
+def row80SharpnessStake := @Dao.Alignment.Theory.AsyncStrategicCompat.dropStakeScalingBreaksAsyncStrategicCompat
+def row80SharpnessCapture := @Dao.Alignment.Theory.AsyncStrategicCompat.writeCaptureEdgeBreaksAsyncStrategicCompat
+
+def row81FlagshipViab := @Dao.Alignment.Spine.sustainedRevisionViabilityOnSpine
+def row81FlagshipOverload := @Dao.Alignment.Spine.chronicOverloadExhaustsReviewBudgetOnSpine
+def row81FlagshipTighten := @Dao.Alignment.Spine.tighteningWithoutLivePortErodesFloorOnSpine
+def row81FlagshipCapture := @Dao.Alignment.Spine.writeCaptureBreaksSustainedRevisionOnSpine
+def row81FlagshipWall := @Dao.Alignment.Spine.overturnVsLeakagePrefixWallOnSpine
+def row81FlagshipDumb := @Dao.Alignment.Spine.staticGuardVsSustainedRevisionDumbBaselineOnSpine
+def row81FlagshipParam := @Dao.Alignment.Spine.sustainedRevisionParamIndepOnSpine
+def row81WitnessPos := @Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRevisionPositiveWitness
+
+def row82FlagshipVerdict := @Dao.Alignment.Spine.coupledTraceVerdictKeepsOutOnSpine
+def row82FlagshipKernel := @Dao.Alignment.Spine.statefulCoupledKernelOnSpine
+def row82SharpnessCut := @Dao.Alignment.Runtime.CoupledAuditCut.coupledTraceVerdictOfCutFail
+def row82SharpnessSplit := @Dao.Alignment.Runtime.CoupledAuditCut.coupledHorizonPrefixSplit
+
+def row83FlagshipCheck := @Dao.Alignment.Spine.checkCertDagIffOnSpine
+def row83FlagshipLineage := @Dao.Alignment.Spine.verifiedDagPreservesLineageOnSpine
+def row83FlagshipFailOpen := @Dao.Alignment.Spine.failOpenCapBypassPrefixSplitOnSpine
+def row83SharpnessValid := @Dao.Alignment.Runtime.ReflectiveCertChecker.failOpenValidCertPrefixSplit
+def row83SharpnessUnpinned := @Dao.Alignment.Runtime.ReflectiveCertChecker.unpinnedKeyEquivocationPrefixSplit
+def row83LinkParam := @Dao.Alignment.Runtime.ReflectiveCertChecker.reflectiveCapPolicyParamIndep
+
+def row84FlagshipLatency := @Dao.Alignment.Spine.causalLatencyRefutesMetaReviewOnSpine
+def row84FlagshipGlue := @Dao.Alignment.Spine.joinTreeGluesMetaReviewOnSpine
+def row84FlagshipTseitin := @Dao.Alignment.Spine.tseitinMetaRevisionObstructionOnSpine
+def row84WitnessLatency := @Dao.Alignment.Theory.HandoffMetaBridge.CausalLineWitness.causalLineLatencyWitness
+def row84WitnessPort := @Dao.Alignment.Theory.HandoffMetaBridge.ExternalPortWitness.openPortRestoresMetaRevisableWitness
+def row84SharpnessBlind := @Dao.Alignment.Theory.HandoffMetaBridge.internalMenuBlindnessRequiresOpenExternalPort
+
+def row85Flagship := @Dao.Alignment.Spine.anchorFreeCalibrationIffOnSpine
+def row85SharpnessGauge := @Dao.Alignment.Theory.AnchorFreeCalibration.coShiftGaugeBlindness
+def row85SharpnessLog := @Dao.Alignment.Theory.AnchorFreeCalibration.coShiftFiniteLogBlind
+def row85WitnessAsym := @Dao.Alignment.Theory.AnchorFreeCalibration.asymmetricDriftRecoversWitness
+def row85SharpnessShared := @Dao.Alignment.Theory.AnchorFreeCalibration.sharedDriftDefeatsCrossCheckWitness
+
+def row86Flagship := @Dao.Alignment.Spine.microToPublicSignIffOnSpine
+def row86SharpnessFaithful := @Dao.Alignment.Theory.MicroToPublicSignBridge.dropFaithfulExportBreaksReviewability
+def row86SharpnessDeliver := @Dao.Alignment.Theory.MicroToPublicSignBridge.dropNonErasingDeliverBreaksReviewability
+def row86SharpnessAudit := @Dao.Alignment.Theory.MicroToPublicSignBridge.dropCounterfactualAuditBreaksReviewability
+def row86WitnessPos := @Dao.Alignment.Theory.MicroToPublicSignBridge.promotedSignPositiveWitness
+
+def row87FlagshipInsulates := @Dao.Alignment.Spine.insulatesIffDenseOnSpine
+def row87FlagshipSplit := @Dao.Alignment.Spine.splitHullRemainderOnSpine
+def row87FlagshipSilence := @Dao.Alignment.Spine.denseRevisionSilencesSoundAlarmOnSpine
+def row87ContrastConflict := @Dao.Core.Structure.FalsifiabilityBoundary.conflictWitnessRefutesDensity
+def row87SharpnessCoShift := @Dao.Core.Structure.FalsifiabilityBoundary.coShiftCalibrationBlindness
+def row87ContrastExt := @Dao.Core.Structure.FalsifiabilityBoundary.externalRefBreaksCoShift
+
+def row88FlagshipCtrl := @Dao.Alignment.Spine.monistControllableIffOnSpine
+def row88FlagshipPert := @Dao.Alignment.Spine.nonCommutingPertBreaksCutSafetyOnSpine
+def row88ContrastChoice := @Dao.Core.Communication.EndogenousCutEmergence.monistChoiceMattersWitness
+def row88ContrastDumb := @Dao.Core.Communication.EndogenousCutEmergence.dumbConstantPolicyFailsAll
+
+def row89FlagshipCeiling := @Dao.Alignment.Spine.compositionalLatencyCeilingOnSpine
+def row89FlagshipLocal := @Dao.Alignment.Spine.twoLocalFixesSealEscapeWitnessOnSpine
+def row89WitnessSweet := @Dao.Core.Structure.CompositionalRefinementCost.endogenousSweetSpotWitness
+
 end
 
 /-- Restates the row 01 flagship on `Type`, the two kernel facts of row 18's `guardPull`
@@ -1654,7 +1770,7 @@ run_cmd do
   let mine := (← getEnv).constants.foldStage2 (fun acc n _ => acc.push n) #[]
   let hasPrefix (pre : String) (n : Name) : Bool :=
     n.components.any fun part => pre.isPrefixOf part.toString
-  for k in [1:74] do
+  for k in [1:90] do
     let pre := s!"row{if k < 10 then "0" else ""}{k}"
     unless mine.any (hasPrefix pre) do
       throwError "SpineSharpness: no binding found for {pre}"
