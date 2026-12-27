@@ -84,6 +84,24 @@ standalone_analysis_modules = [
   # Logic: quotiented Aczel set universe for semantic consistency models
   "Dao.Analysis.Logic.AczelUniverse",
 ]
+# Audited modules explicitly retained under AGENTS.md#one-library (no Lean replacement covers
+# their full statements, or they remain active imports / honest paper & empirical anchors).
+# Enforced by formal/scripts/check_architecture.py (existence, active rank, non-quarantined)
+# and mirror/guards/collab_lighthouse.py (RETAINED_FORMAL_MODULE_ERASED hard-floor diff guard).
+# Removing or deleting any entry requires explicit Ren review and a full #one-library proof.
+retained_audited_modules = [
+  "Dao.Alignment.Bridges.Mechanistic",
+  "Dao.Alignment.Theory.CompoundingLockIn",
+  "Dao.Alignment.Theory.GenesisSeamBridge",
+  "Dao.Alignment.Theory.LocalPairing",
+  "Dao.Alignment.Theory.OpenProbeWall",
+  "Dao.Alignment.Theory.PlatformReturn",
+  "Dao.Alignment.Theory.PlatformReturnDynamics",
+  "Dao.Alignment.Theory.StockUnitBridge",
+  "Dao.Alignment.Theory.TrayFeedback",
+  "Dao.Core.Structure.ChoiceAfterExtension",
+  "Dao.Core.Structure.MacroUnit",
+]
 optional_targets = []
 # Require every 'spine' module (including barrels and Dao.Core.Kernel.*) to appear as an
 # exact key in [policy.prefix_tiers] rather than silently inheriting 'spine' from a prefix.

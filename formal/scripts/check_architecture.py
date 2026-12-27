@@ -854,6 +854,60 @@ def check_analysis_connectivity(
 
 
 PRELUDE_HEADER_RE = re.compile(r"\s*(?:module\s+)?prelude\b")
+RETAINED_MODULE_NAME_RE = re.compile(r"Dao\.[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*")
+
+
+def check_retained_audited_modules(
+    formal_dir: Path,
+    layers: dict,
+    disk_rank_mods: dict[str, str],
+    errors: list[str],
+) -> None:
+    """Enforce that every [policy].retained_audited_modules entry exists on disk,
+    stays in active ranks, is not quarantined, and uses a valid unique Dao.* name."""
+    policy = layers.get("policy", {})
+    raw_list = policy.get("retained_audited_modules")
+    if raw_list is None:
+        return
+    if not isinstance(raw_list, list):
+        errors.append("formal/layers.toml:1: retained_audited_modules must be a list of strings")
+        return
+    raw_q = policy.get("quarantined_modules", [])
+    quarantined = (
+        set(raw_q)
+        if isinstance(raw_q, list) and all(isinstance(v, str) for v in raw_q)
+        else set()
+    )
+    seen: set[str] = set()
+    for mod in raw_list:
+        if not isinstance(mod, str) or not RETAINED_MODULE_NAME_RE.fullmatch(mod):
+            errors.append(
+                f"formal/layers.toml:1: invalid retained_audited_modules entry {mod!r} "
+                "(must be a dotted 'Dao.*' module name)"
+            )
+            continue
+        if mod in seen:
+            errors.append(
+                f"formal/layers.toml:1: duplicate entry '{mod}' in retained_audited_modules"
+            )
+            continue
+        seen.add(mod)
+        if mod in quarantined:
+            errors.append(
+                f"formal/layers.toml:1: retained_audited_modules entry '{mod}' "
+                "must not be listed in quarantined_modules"
+            )
+        lean_rel = Path(*mod.split(".")).with_suffix(".lean")
+        if not (formal_dir / lean_rel).is_file():
+            errors.append(
+                f"formal/layers.toml:1: retained audited module '{mod}' is missing on disk "
+                f"(expected formal/{lean_rel.as_posix()})"
+            )
+        if mod not in disk_rank_mods:
+            errors.append(
+                f"formal/layers.toml:1: retained audited module '{mod}' is not an active "
+                "rank module on disk"
+            )
 
 
 def check_minimal_prelude_core(
@@ -1297,6 +1351,7 @@ def check_repo(repo_root: Path, *, check_index: bool = True) -> list[str]:
             check_policy_spec(axioms_path, expected_policy, errors, preloaded=preloaded_files.get(axioms_path))
             check_parity_and_barrels(formal_dir, layers, all_adj, disk_rank_mods, rank_zero, errors)
             check_analysis_connectivity(layers, all_adj, disk_rank_mods, errors)
+            check_retained_audited_modules(formal_dir, layers, disk_rank_mods, errors)
             check_minimal_prelude_core(
                 repo_root,
                 layers,
