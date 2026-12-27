@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `415`
-- Axiom tiers: `259` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `124` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
-- Lifecycle tiers: `83` `spine`, `308` `extension`, `14` `quarantined`, `10` `tooling`
+- Total `.lean` files under `formal/Dao/`: `416`
+- Axiom tiers: `260` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `124` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `83` `spine`, `309` `extension`, `14` `quarantined`, `10` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `11` `retracted`, `7` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `282` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `283` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `27`
 
 ## Quarantined Evidence (Tier 3)
@@ -579,6 +579,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.OpenCoupledEscrow`](Dao/Alignment/Theory/OpenCoupledEscrow.lean) | Open-Coupled Bounded Gain & Staged Escrow Without Absolute `AirGapCut` | `coupledGainSubcriticalIff`, `escrowSingleTxPhaseBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenOntologyBoundary`](Dao/Alignment/Theory/OpenOntologyBoundary.lean) | Fixed menus, merged readings, and conditions on a claimed new distinction | `noExactSelfAwarenessAlarm` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenProbeWall`](Dao/Alignment/Theory/OpenProbeWall.lean) | Open-probe abstention wall and version-space separation | `openObservationAbstentionWall` | 0-ax strict `#[]` | — | extension | `nanoda-v2`, `nanoda-v3` |
+| [`Dao.Alignment.Theory.OversightGameBoundaries`](Dao/Alignment/Theory/OversightGameBoundaries.lean) | Oversight Game and Channel Boundaries | `k1_mixedMpeRestAtThree`, `k1_atMostOneRestAndStakeBound`, `k1_endGameTipFiniteBound`, `k2_midpointCompletionOfSquare`, `k2_optimalSplitGlobal`, `k2_advanceFeedbackNoFixedPoint`, `k3_credibilitySqueezeWitness`, `k3_hrelNonSinglePeakedAndJoining` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.PhaseAlignmentWalls`](Dao/Alignment/Theory/PhaseAlignmentWalls.lean) | Phase interference and two-agent relative chirality walls | `localRealMonitorBlindToRelativeChirality` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.PlatformReturn`](Dao/Alignment/Theory/PlatformReturn.lean) | Platform return-channel identifiability and normative boundaries | `confounderProducesIdenticalPrediction` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.PlatformReturnDynamics`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | Conditional platform return-path dynamics | `conditionalReturnPathDichotomy` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
