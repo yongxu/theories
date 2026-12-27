@@ -17,13 +17,14 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+from types import MappingProxyType
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from mirror._shared import contains_float, sha256_bytes
+from mirror._shared import canonical_json, check_no_floats, contains_float, sha256_bytes
 from mirror.verifiers.linked_commitment import (
     SCHEMA_AUDIT_BUNDLE,
     compute_descriptor_commit,
@@ -659,6 +660,65 @@ class TestUnifiedAuditBundleAndSafetyProperties(unittest.TestCase):
             tree = ast.parse(src, filename=rel)
             assert_nodes = [node for node in ast.walk(tree) if isinstance(node, ast.Assert)]
             self.assertEqual(assert_nodes, [], f"Bare assert found in {rel}")
+
+
+class TestSharedFloatGuards(unittest.TestCase):
+    def test_contains_float_catches_mapping_proxy_and_sets(self) -> None:
+        nested_val = MappingProxyType({"outer": [{"inner": MappingProxyType({"x": 1.5})}]})
+        self.assertTrue(contains_float(nested_val))
+        nested_key = MappingProxyType({(1, 0.25): "ok"})
+        self.assertTrue(contains_float(nested_key))
+        self.assertTrue(contains_float({"items": {1, 2.0}}))
+        self.assertTrue(contains_float(MappingProxyType({"frozen": frozenset([3.25])})))
+        clean = MappingProxyType(
+            {
+                "n": 7,
+                "flag": True,
+                "tags": frozenset({"a", "b"}),
+                "seen": {1, 2, 3},
+                "ratio": Fraction(3, 5),
+                "nested": MappingProxyType({"ok": (0, "z")}),
+            }
+        )
+        self.assertFalse(contains_float(clean))
+
+    def test_check_no_floats_rejects_mapping_proxy_keys_and_sets(self) -> None:
+        with self.assertRaises(ValueError) as ctx_val:
+            check_no_floats(MappingProxyType({"a": MappingProxyType({"b": [0.5]})}))
+        self.assertIn("$.a.b[0]", str(ctx_val.exception))
+
+        with self.assertRaises(ValueError) as ctx_key:
+            check_no_floats(MappingProxyType({(1, 2.5): "v"}))
+        self.assertIn("<key:", str(ctx_key.exception))
+
+        with self.assertRaises(ValueError):
+            check_no_floats({"s": {1, 2.25}})
+
+        with self.assertRaises(ValueError):
+            check_no_floats(MappingProxyType({"fs": frozenset([float("nan")])}))
+
+        check_no_floats(
+            MappingProxyType(
+                {
+                    "ok": [1, True, "s", Fraction(1, 3)],
+                    "tags": frozenset({"x"}),
+                    "nums": {1, 2},
+                }
+            )
+        )
+
+    def test_canonical_json_rejects_nan_and_inf_fail_closed(self) -> None:
+        for bad in (
+            float("nan"),
+            float("inf"),
+            float("-inf"),
+            {"nested": [1, float("nan")]},
+            {"nested": {"k": float("inf")}},
+            (float("-inf"),),
+        ):
+            with self.assertRaises(ValueError):
+                canonical_json(bad)
+        self.assertEqual(canonical_json({"b": 1, "a": [True, None, "ok"]}), '{"a":[true,null,"ok"],"b":1}')
 
 
 if __name__ == "__main__":

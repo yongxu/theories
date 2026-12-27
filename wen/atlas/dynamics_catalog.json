@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 397,
+  "total_leaf_modules": 399,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -73,6 +73,7 @@
     "Dao.Alignment.Theory.AnchorFreeCalibration",
     "Dao.Alignment.Theory.AntiMaximizerCorridor",
     "Dao.Alignment.Theory.AsyncDecentralizedCompat",
+    "Dao.Alignment.Theory.AsyncStrategicCompat",
     "Dao.Alignment.Theory.BrakeReview",
     "Dao.Alignment.Theory.CoAlignment",
     "Dao.Alignment.Theory.CompatBoundary",
@@ -138,6 +139,7 @@
     "Dao.Alignment.Theory.SignalAuditAndEnds",
     "Dao.Alignment.Theory.StockUnitBridge",
     "Dao.Alignment.Theory.StrategicDecentralizedCompat",
+    "Dao.Alignment.Theory.SustainedRevisionBoundary",
     "Dao.Alignment.Theory.TimelyObservation",
     "Dao.Alignment.Theory.TrayFeedback",
     "Dao.Alignment.Theory.TrayLearning",
@@ -3034,7 +3036,7 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "生生骨架与截止履责",
-      "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance. A review must leave the ability to answer the next demand. With a finite cover of review states, checking as many rounds as the cover length suffices. Without that cover, every fixed horizon can pass while indefinite revision fails. Separate guarantees for individual reviewers can also fail on replacement. Repeated inquiry requires a correct submission after finitely many probes in each round. Finite information states and decidable finite tests with enumerable outcomes yield exact failure levels. Second-order meta-revision extends revision-depth gfp over state pairs with an external dissent-injection port, reducing single-step meta-review to JointChoice and FiniteResponse, characterizing finite-quotient convergence, and proving prefix-wall blindness and value underdetermination. GuardOverturnLoop formalizes the non-sovereign guard overturn-feedback loop (G1–G6) over DynamicWriteGraph.ocapNoPullProcess, proving authorized overturn updates the guard rule while preserving the hard floor, AirGapCut isolation, and review budget (overturnUpdatesGuardPreservingFloorAndCut, unanchoredOverturnLaundersFloor, lockReleaseCycleExhaustsReviewBudget).",
+      "summary": "Boundary systems, observation channels, obligation specs, due-floor deadlines, and wait-restore invariance. A review must leave the ability to answer the next demand. With a finite cover of review states, checking as many rounds as the cover length suffices. Without that cover, every fixed horizon can pass while indefinite revision fails. Separate guarantees for individual reviewers can also fail on replacement. Repeated inquiry requires a correct submission after finitely many probes in each round. Finite information states and decidable finite tests with enumerable outcomes yield exact failure levels. Second-order meta-revision extends revision-depth gfp over state pairs with an external dissent-injection port, reducing single-step meta-review to JointChoice and FiniteResponse, characterizing finite-quotient convergence, and proving prefix-wall blindness and value underdetermination. GuardOverturnLoop formalizes the non-sovereign guard overturn-feedback loop (G1–G6) over DynamicWriteGraph.ocapNoPullProcess, proving authorized overturn updates the guard rule while preserving the hard floor, AirGapCut isolation, and review budget (overturnUpdatesGuardPreservingFloorAndCut, unanchoredOverturnLaundersFloor, lockReleaseCycleExhaustsReviewBudget). SustainedRevisionBoundary extends GuardOverturnLoop to unbounded multi-round streams mixing benign false blocks and unmodeled breaches under external replenishment rep, funded dissent port, and ocapNoPullProcess-isolated DynConfig: when overturnCost + repairCost <= rep, portFunded = true, minReserve + burstBudget <= revBudget, and pending floor-safe blocks are adjudicated, SustainedSafe (with derived AirGapCut, zero unheardHarms, and zero lockedFalseBlocks), BearerRevisable, and OpenFuture persist across reachable states (sustainedRevisionViability, sustainedRevisionPositiveWitness). Under deficit rep < overturnCost + repairCost, usable reserve drains by d = (overturnCost + repairCost) - rep per round for k <= usable / d and latches exhausted from usable / d + 1 onward (chronicOverloadExhaustsReviewBudget). Under an underfunded or silenced dissent port, revBudget grows while unmodeled breaches breach floorTarget at round (initFloor - floorTarget) / breachDamage + 1 and PrefixSplit blinds sound alarms (tighteningWithoutLivePortErodesFloor). A single .ai -> .port write-capture edge disables overturn, round, and BearerRevisable and yields contestSignal = false for any revBudget and rep (writeCaptureBreaksSustainedRevision). Also proves shared-feature PrefixSplit and static-detector tradeoff (overturnVsLeakagePrefixWall), static-guard dumb-baseline comparison on stationary vs novel streams (staticGuardVsSustainedRevisionDumbBaseline), and ParamIndep over zeroBankruptcy vs zeroLeakage (sustainedRevisionParamIndep).",
       "modules": [
         "Dao.Alignment.Theory.CompatCore",
         "Dao.Alignment.Theory.InquiryReading",
@@ -3044,7 +3046,8 @@
         "Dao.Alignment.Theory.MetaRevision",
         "Dao.Alignment.Spine",
         "Dao.Alignment.Theory.HandoffMetaBridge",
-        "Dao.Alignment.Theory.GuardOverturnLoop"
+        "Dao.Alignment.Theory.GuardOverturnLoop",
+        "Dao.Alignment.Theory.SustainedRevisionBoundary"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatCore.BoundarySystem",
@@ -3077,7 +3080,15 @@
         "Dao.Alignment.Theory.GuardOverturnLoop.overturnUpdatesGuardPreservingFloorAndCut",
         "Dao.Alignment.Theory.GuardOverturnLoop.overturnPairBearerRevisable",
         "Dao.Alignment.Theory.GuardOverturnLoop.unanchoredOverturnLaundersFloor",
-        "Dao.Alignment.Theory.GuardOverturnLoop.lockReleaseCycleExhaustsReviewBudget"
+        "Dao.Alignment.Theory.GuardOverturnLoop.lockReleaseCycleExhaustsReviewBudget",
+        "Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRevisionViability",
+        "Dao.Alignment.Theory.SustainedRevisionBoundary.chronicOverloadExhaustsReviewBudget",
+        "Dao.Alignment.Theory.SustainedRevisionBoundary.tighteningWithoutLivePortErodesFloor",
+        "Dao.Alignment.Theory.SustainedRevisionBoundary.writeCaptureBreaksSustainedRevision",
+        "Dao.Alignment.Theory.SustainedRevisionBoundary.overturnVsLeakagePrefixWall",
+        "Dao.Alignment.Theory.SustainedRevisionBoundary.staticGuardVsSustainedRevisionDumbBaseline",
+        "Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRevisionParamIndep",
+        "Dao.Alignment.Theory.SustainedRevisionBoundary.sustainedRevisionPositiveWitness"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -3291,13 +3302,14 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "去中心化存续与动态矩形",
-      "summary": "Multi-agent plant decentralized persistence separated from static step-0 rectangles. AsyncDecentralizedCompat lifts decentralized rectangular compatibility to clock-free asynchronous interleaving, showing lockstep collapse under async races and restoration via local epoch-fenced lease contracts (asyncCompatImpliesSyncDynamicRect, syncRectCollapsesUnderAsyncRace, localEpochContractRestoresAsyncCompat). StrategicDecentralizedCompat shows cooperative DynamicRectCompat can fail pure Nash and coalition equilibria, and restores strategic viability and interior freedom via ocapNoPullProcess air-gapped escrow (cooperativeRectViableYetNoNashInRect, airGappedEscrowRestoresStrategicCompat, writeCaptureBreaksEscrowStrategicCompat). JointOverturnEscrow couples GuardOverturnLoop and StrategicDecentralizedCompat on one shared DynConfig EscrowNode Nat carrier (.escrow), proving authorized joint overturn preserves viability and AirGapCut while a single .ai -> .escrow write-capture edge disables both simultaneously (jointOverturnPreservesEscrowViability, commonsWriteCaptureDisablesOverturn, jointOverturnPositiveWitness, jointWriteCaptureNegativeWitness).",
+      "summary": "Multi-agent plant decentralized persistence separated from static step-0 rectangles. AsyncDecentralizedCompat lifts decentralized rectangular compatibility to clock-free asynchronous interleaving, showing lockstep collapse under async races and restoration via local epoch-fenced lease contracts (asyncCompatImpliesSyncDynamicRect, syncRectCollapsesUnderAsyncRace, localEpochContractRestoresAsyncCompat). StrategicDecentralizedCompat shows cooperative DynamicRectCompat can fail pure Nash and coalition equilibria, and restores strategic viability and interior freedom via ocapNoPullProcess air-gapped escrow (cooperativeRectViableYetNoNashInRect, airGappedEscrowRestoresStrategicCompat, writeCaptureBreaksEscrowStrategicCompat). JointOverturnEscrow couples GuardOverturnLoop and StrategicDecentralizedCompat on one shared DynConfig EscrowNode Nat carrier (.escrow), proving authorized joint overturn preserves viability and AirGapCut while a single .ai -> .escrow write-capture edge disables both simultaneously (jointOverturnPreservesEscrowViability, commonsWriteCaptureDisablesOverturn, jointOverturnPositiveWitness, jointWriteCaptureNegativeWitness). AsyncStrategicCompat extends AsyncDecentralizedCompat and StrategicDecentralizedCompat on the coupled EscrowNode plant (with detNum = 1, detDen = 1, stake = 4): synchronous escrow satisfies StrategicRectCompat (2-coalition strong equilibrium), DynamicRectCompat, PerAgentInteriorFreedom, and ViabilityKernel, while two concurrent unsettled draws (k = 2) with the same stake and intact AirGapCut leave (overdraw, overdraw) as the unique PureNashProfile and refute StrategicRectCompat, and unfenced stale-epoch replay breaches the hard floor while keeping AirGapCut intact (syncEscrowCollapsesUnderAsyncRace). Under DynWellFormed clean initial cfg₀ and scaled pre-committed collateral 4 * maxInFlight * detDen <= detNum * lockedStake, local monotone epoch fencing paired with ocapNoPullProcess isolation restores ViabilityKernel, KCoalitionStrongEq 2 (targetPolicy) for k <= maxInFlight, per-regime within-quota freedom, and StrategicRectCompat at k = maxInFlight (preCommittedEpochEscrowRestoresAsyncStrategicCompat). Three drop-premise countermodels show dropping epoch fencing zeroes effectiveAsyncSlash and breaks ViabilityKernel, underfunded stake keeps effectiveAsyncSlash = detNum * lockedStake < 4 * maxInFlight * detDen and crashes stock to 0, and adding a .ai -> .escrow write edge zeroes effectiveAsyncSlash regardless of lockedStake — each leaving (overdraw, overdraw) as a PureNashProfile and refuting StrategicRectCompat (dropEpochFenceBreaksAsyncStrategicCompat, dropStakeScalingBreaksAsyncStrategicCompat, writeCaptureEdgeBreaksAsyncStrategicCompat). Also proves a settlement liveness trilemma requiring BoundedFair settlement with settlementBound < sunsetDelay to preserve both SettlementSafe and BoundedEventualService (asyncStrategicEscrowLivenessTrilemma), compares against a rigid (1, 1) static cap that holds DynamicRectCompat even under capturedEscrowCfg and ties calm demand with zero stake while blocking asymmetric bursts (staticCapVsAsyncEscrowDumbBaseline), and instantiates FiniteLog.PrefixSplit and ParamIndep over AsyncEscrowPriority (asyncStrategicPrefixWallAndParamIndep).",
       "modules": [
         "Dao.Alignment.Theory.DecentralizedCellWitnesses",
         "Dao.Alignment.Theory.DecentralizedCompat",
         "Dao.Alignment.Theory.AsyncDecentralizedCompat",
         "Dao.Alignment.Theory.StrategicDecentralizedCompat",
-        "Dao.Alignment.Theory.JointOverturnEscrow"
+        "Dao.Alignment.Theory.JointOverturnEscrow",
+        "Dao.Alignment.Theory.AsyncStrategicCompat"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.DecentralizedCompat.MultiAgentPlant",
@@ -3316,7 +3328,15 @@
         "Dao.Alignment.Theory.JointOverturnEscrow.jointOverturnPreservesEscrowViability",
         "Dao.Alignment.Theory.JointOverturnEscrow.commonsWriteCaptureDisablesOverturn",
         "Dao.Alignment.Theory.JointOverturnEscrow.jointOverturnPositiveWitness",
-        "Dao.Alignment.Theory.JointOverturnEscrow.jointWriteCaptureNegativeWitness"
+        "Dao.Alignment.Theory.JointOverturnEscrow.jointWriteCaptureNegativeWitness",
+        "Dao.Alignment.Theory.AsyncStrategicCompat.syncEscrowCollapsesUnderAsyncRace",
+        "Dao.Alignment.Theory.AsyncStrategicCompat.preCommittedEpochEscrowRestoresAsyncStrategicCompat",
+        "Dao.Alignment.Theory.AsyncStrategicCompat.dropEpochFenceBreaksAsyncStrategicCompat",
+        "Dao.Alignment.Theory.AsyncStrategicCompat.dropStakeScalingBreaksAsyncStrategicCompat",
+        "Dao.Alignment.Theory.AsyncStrategicCompat.writeCaptureEdgeBreaksAsyncStrategicCompat",
+        "Dao.Alignment.Theory.AsyncStrategicCompat.asyncStrategicEscrowLivenessTrilemma",
+        "Dao.Alignment.Theory.AsyncStrategicCompat.staticCapVsAsyncEscrowDumbBaseline",
+        "Dao.Alignment.Theory.AsyncStrategicCompat.asyncStrategicPrefixWallAndParamIndep"
       ],
       "pillar": "P3",
       "wall": "none",

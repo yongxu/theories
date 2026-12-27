@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **397/397**
+- Leaf Lean modules covered: **399/399**
 - Includes **14** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **247** (mapped: **220**, `unmapped_yet`: **27**)
-- Lean anchors verified: **2842/2842**
+- Lean anchors verified: **2858/2858**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **434** (isolated dynamics: **0**)
@@ -128,6 +128,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.AnchorFreeCalibration` | Alignment | `zero` | `D-ALN-001` | 5 |
 | `Dao.Alignment.Theory.AntiMaximizerCorridor` | Alignment | `zero` | `D-ALN-063` | 0 |
 | `Dao.Alignment.Theory.AsyncDecentralizedCompat` | Alignment | `zero` | `D-ALN-017` | 3 |
+| `Dao.Alignment.Theory.AsyncStrategicCompat` | Alignment | `zero` | `D-ALN-017` | 3 |
 | `Dao.Alignment.Theory.BrakeReview` | Alignment | `zero` | `D-ALN-015` | 4 |
 | `Dao.Alignment.Theory.CoAlignment` | Alignment | `zero` | `D-ALN-013`, `D-ALN-014`, `D-ALN-043`, `D-ALN-044`, `D-ALN-045`, `D-XMOD-009`, `D-XMOD-010` | 44 |
 | `Dao.Alignment.Theory.CompatBoundary` | Alignment | `zero` | `D-ALN-011`, `D-ALN-012` | 3 |
@@ -193,6 +194,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.SignalAuditAndEnds` | Alignment | `zero` | `D-ALN-001`, `D-ALN-013`, `D-ALN-053` | 14 |
 | `Dao.Alignment.Theory.StockUnitBridge` | Alignment | `zero` | `D-ALN-054`, `D-XMOD-011` | 29 |
 | `Dao.Alignment.Theory.StrategicDecentralizedCompat` | Alignment | `zero` | `D-ALN-017` | 3 |
+| `Dao.Alignment.Theory.SustainedRevisionBoundary` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.TimelyObservation` | Alignment | `zero` | `D-ALN-001` | 5 |
 | `Dao.Alignment.Theory.TrayFeedback` **narrowed** | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.TrayLearning` | Alignment | `zero` | `D-ALN-002` | 3 |

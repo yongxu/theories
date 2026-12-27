@@ -5,6 +5,7 @@ Pure Python 3.11+ standard library only. Zero floats. Zero bare assert statement
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from fractions import Fraction
 import hashlib
 import json
@@ -116,17 +117,23 @@ def loads_strict_no_float(raw_json: str) -> dict[str, Any]:
 
 
 def canonical_json(obj: Any) -> str:
-    """Render deterministic compact canonical JSON (sorted keys, UTF-8 safe)."""
-    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    """Render deterministic compact canonical JSON (sorted keys, UTF-8 safe, no NaN/Inf)."""
+    return json.dumps(
+        obj,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    )
 
 
 def contains_float(obj: Any) -> bool:
     """Return True if any nested value in `obj` is a float."""
     if isinstance(obj, float):
         return True
-    if isinstance(obj, dict):
+    if isinstance(obj, Mapping):
         return any(contains_float(k) or contains_float(v) for k, v in obj.items())
-    if isinstance(obj, (list, tuple)):
+    if isinstance(obj, (list, tuple, set, frozenset)):
         return any(contains_float(item) for item in obj)
     return False
 
@@ -135,12 +142,16 @@ def check_no_floats(value: Any, path: str = "$") -> None:
     """Raise ValueError if any float appears anywhere inside `value`."""
     if isinstance(value, float):
         raise ValueError(f"floating-point value forbidden at {path}: {value!r}")
-    if isinstance(value, dict):
+    if isinstance(value, Mapping):
         for k, v in value.items():
+            check_no_floats(k, f"{path}.<key:{k!r}>")
             check_no_floats(v, f"{path}.{k}")
     elif isinstance(value, (list, tuple)):
         for idx, item in enumerate(value):
             check_no_floats(item, f"{path}[{idx}]")
+    elif isinstance(value, (set, frozenset)):
+        for item in value:
+            check_no_floats(item, f"{path}{{elem}}")
 
 
 def fraction_to_dict(frac: Fraction) -> dict[str, Any]:
