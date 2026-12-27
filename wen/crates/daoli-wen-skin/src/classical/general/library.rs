@@ -8,11 +8,9 @@
 //!    language on top of the native units.
 //!
 //! `引 裂蕴。` admits the unit that declares 裂蕴 and the units it rests on, and
-//! nothing else. An inductive's kernel identity contains its ordinal, so each
-//! library unit is admitted at the ordinal it has when the whole library is
-//! loaded in order, and a text's own types are numbered after the whole library.
-//! Two texts that import a word therefore hold the same `FaceId`, whatever else
-//! either of them imports.
+//! nothing else. Because every inductive carries a content-derived 64-bit tag
+//! scoped to its own unit, library units can be admitted in any order and after
+//! user-defined inductives without changing any `FaceId`.
 
 use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
@@ -77,8 +75,6 @@ pub struct LibraryEntry {
 #[derive(Debug)]
 pub(crate) struct LibUnit {
     pub(crate) ast: UnitAst,
-    /// How many inductive types precede this unit in library order.
-    inductive_base: u32,
     /// Direct dependencies, as indices into [`Library::units`].
     deps: BTreeSet<usize>,
     pub(crate) implicits: BTreeMap<String, Vec<bool>>,
@@ -94,7 +90,6 @@ pub(crate) struct Library {
     by_word: BTreeMap<String, usize>,
     /// Unit ids and both labels. A word goes before them: 子 names a unit and, elsewhere, a word.
     by_title: BTreeMap<String, usize>,
-    inductive_total: u32,
     public_loaded: usize,
 }
 
@@ -104,7 +99,6 @@ impl Library {
             units: Vec::new(),
             by_word: BTreeMap::new(),
             by_title: BTreeMap::new(),
-            inductive_total: 0,
             public_loaded: 0,
         };
         for (file, src) in NATIVE_LIBRARY.iter().enumerate() {
@@ -194,11 +188,8 @@ impl Library {
         for w in [&ast.id, &ast.zh_label, &ast.en_label] {
             self.by_title.entry(w.clone()).or_insert(idx);
         }
-        let inductive_base = self.inductive_total;
-        self.inductive_total += ast.decls.iter().filter(|d| d.rec_name.is_some()).count() as u32;
         self.units.push(Rc::new(LibUnit {
             ast,
-            inductive_base,
             deps,
             implicits,
             instance_masks,
@@ -216,14 +207,6 @@ impl Library {
         &self.units[idx]
     }
 
-    /// Inductive types in the preloaded units.
-    pub(crate) fn preloaded_inductives(&self) -> u32 {
-        self.units
-            .iter()
-            .find(|u| !u.preloaded)
-            .map_or(self.inductive_total, |u| u.inductive_base)
-    }
-
     /// `idx` and everything it rests on, in library order, the preloaded units left out.
     pub(crate) fn closure(&self, idx: usize) -> Vec<usize> {
         let mut seen = BTreeSet::new();
@@ -236,8 +219,8 @@ impl Library {
         seen.into_iter().collect()
     }
 
-    /// Admit unit `idx` at its library ordinal. What follows is numbered after the
-    /// whole library.
+    /// Admit unit `idx`. Its inductive tags are content-derived, so admission
+    /// order never changes its `FaceId`.
     pub(crate) fn admit(
         &self,
         idx: usize,
@@ -246,10 +229,7 @@ impl Library {
         fuel: &mut Fuel,
     ) -> R<LibraryUnit> {
         let u = &self.units[idx];
-        let before = table.inductive_count();
-        table.set_inductive_count(u.inductive_base);
         let res = admit_unit(store, table, &u.ast, fuel);
-        table.set_inductive_count(if res.is_ok() { before.max(self.inductive_total) } else { before });
         let receipt =
             res.map_err(|e| GeneralError::new("E-GEN-LIBRARY", 0, format!("公共库单元「{}」入库失败: {e}", u.ast.id)))?;
         let zi = store

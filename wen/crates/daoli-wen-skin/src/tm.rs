@@ -334,7 +334,7 @@ pub(crate) fn inst_univ(t: &T, ls: &[Level], self_ref: Option<GRef>, d: u32, ste
 /// An `Ind` node read back from a sealed unit.
 #[derive(Debug)]
 pub(crate) struct IndNode {
-    pub tag: u16,
+    pub tag: u64,
     pub num_params: u16,
     pub arity: T,
     pub ctor_tys: Vec<T>,

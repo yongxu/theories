@@ -97,7 +97,7 @@ impl B {
     fn irec(&mut self, item: u16, ls: &[Level]) -> Local {
         self.n(Xing::ItemRec { item: ItemIdx(item), levels: ls.into() })
     }
-    fn ind(&mut self, tag: u16, num_params: u16, arity: Local, ctors: &[Local]) -> Local {
+    fn ind(&mut self, tag: u64, num_params: u16, arity: Local, ctors: &[Local]) -> Local {
         self.n(Xing::Ind { tag, num_params, arity, ctor_tys: ctors.into() })
     }
     fn selfi(&mut self) -> Local {

@@ -402,7 +402,7 @@ impl<'v> Lowerer<'v> {
                     fields: c.fields.iter().map(|f| said(&f.name)).collect(),
                 });
             }
-            let tag = (self.table.inductive_count() + self.local_inductives) as u16;
+            let tag = crate::elab::inductive_tag("", &decl.name.zh, &decl.name.en, self.local_inductives);
             self.local_inductives += 1;
             let node = IndNode { tag, num_params: ptys.len() as u16, arity: arity.clone(), ctor_tys };
             if decl.body == BodyKind::Shown {

@@ -504,18 +504,6 @@ impl GeneralSession {
         if lib.unit(idx).preloaded {
             return Ok(());
         }
-        if self.library_units.is_empty() {
-            let late = if draft.decls.iter().any(|d| d.rec_name.is_some()) {
-                "要写在本篇第一个「立型」之前"
-            } else if self.table.inductive_count() != lib.preloaded_inductives() {
-                "来得太晚：同一会话里，前面的篇已经「立型」而没有引过公共库。把引库的篇放到最前面，或另开会话"
-            } else {
-                ""
-            };
-            if !late.is_empty() {
-                return Err(GeneralError::new("E-GEN-IMPORT-LATE", pos, format!("「引 {name}」{late}")));
-            }
-        }
         let closure = lib.closure(idx);
         let need: Vec<usize> = closure
             .iter()

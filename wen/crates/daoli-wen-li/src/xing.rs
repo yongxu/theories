@@ -31,7 +31,7 @@ pub enum Xing {
     Let { ty: Local, val: Local, body: Local },
     /// Only as an item's body. `ctor_tys` are closed Π-telescopes
     /// `Π params, Π fields, SelfInd params indices`.
-    Ind { tag: u16, num_params: u16, arity: Local, ctor_tys: Box<[Local]> },
+    Ind { tag: u64, num_params: u16, arity: Local, ctor_tys: Box<[Local]> },
     /// The inductive being declared; only inside `Ind::ctor_tys`.
     SelfInd,
     ExtCtor { import: ImportIdx, ctor_idx: u16, levels: Box<[Level]> },

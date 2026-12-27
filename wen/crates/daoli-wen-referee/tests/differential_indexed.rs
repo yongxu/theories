@@ -174,7 +174,7 @@ impl N {
 
 struct U {
     y: Yun<Xing>,
-    tag: u16,
+    tag: u64,
 }
 
 impl U {

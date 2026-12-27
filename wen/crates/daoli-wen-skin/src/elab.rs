@@ -7,8 +7,9 @@
 //!   `Ind` node (never under λ): its constructor types are closed
 //!   `Π params, Π fields, SelfInd params indices`, where every mention of the
 //!   inductive inside a constructor (`I …` or `((@ I u…) …)`) lowers to
-//!   `SelfInd`. Its `tag` is its ordinal among all inductives of the table,
-//!   so equal shapes stay distinct nodes and faces.
+//!   `SelfInd`. Its `tag` is a deterministic 64-bit hash derived from
+//!   `(unit_id, name.zh, name.en, local_ind_idx)` so equal shapes stay distinct
+//!   across independent units without any global ordinal coupling.
 //! * A name resolves to a binder, then to an earlier item of the unit, then to
 //!   an `Out` item of an admitted unit (which becomes an import). An `In` item
 //!   of another unit cannot be named; nothing can be named before it is declared.
@@ -24,10 +25,29 @@ use alloc::vec;
 use alloc::vec::Vec;
 
 use daoli_wen_li::{Level, Rejection, WenLiLaw, Xing};
+use daoli_wen_ti::sha256::Sha256;
 use daoli_wen_ti::{
     Body, CandidateZi, CommitError, Delta, FaceId, Fuel, ImportIdx, ItemIdx, ItemMeta, Law, Local, Reach,
     Receipt, Store, StoreView, Wall, Yun,
 };
+
+/// Domain-separated 64-bit inductive identity tag derived solely from the
+/// unit id, the inductive's canonical dual name, and its ordinal *within that
+/// unit*. Independent of global load order and library imports, identical
+/// across `Skin::Zh` / `Skin::En` editions, and collision-resistant across
+/// independent authors defining structurally isomorphic types.
+pub fn inductive_tag(unit_id: &str, zh_name: &str, en_name: &str, local_ind_idx: u32) -> u64 {
+    let mut h = Sha256::new();
+    h.update(b"WEN_IND_TAG_V2");
+    for s in [unit_id, zh_name, en_name] {
+        let b = s.as_bytes();
+        h.update(&(b.len() as u32).to_le_bytes());
+        h.update(b);
+    }
+    h.update(&local_ind_idx.to_le_bytes());
+    let d = h.finalize();
+    u64::from_le_bytes([d[0], d[1], d[2], d[3], d[4], d[5], d[6], d[7]])
+}
 
 use crate::ast::{BodyKind, DeclAst, DualName, LevelAst, Term, UnitAst, said};
 use crate::engine::{Entry, ItemSem, SemBody, Sem};
@@ -89,6 +109,7 @@ struct DeclCx<'a> {
 }
 
 struct UnitElab<'v, 't> {
+    unit_id: &'v str,
     sem: Sem<'v>,
     view: StoreView<'v, Xing>,
     table: &'t SkinSideTable,
@@ -539,12 +560,7 @@ impl<'v, 't> UnitElab<'v, 't> {
                 ctor_tys.push(wrap_pi(&ptys, wrap_pi(&ftys, ret)));
                 names.ctors.push(CtorNames { name: c.name.clone(), fields: c.fields.iter().map(|f| said(&f.name)).collect() });
             }
-            let tag = self
-                .table
-                .inductive_count()
-                .checked_add(self.inductives)
-                .and_then(|t| u16::try_from(t).ok())
-                .ok_or_else(|| String::from("inductive tags exhausted"))?;
+            let tag = inductive_tag(self.unit_id, &decl.name.zh, &decl.name.en, self.inductives);
             self.inductives += 1;
             let num_params = u16::try_from(ptys.len()).map_err(|_| String::from("too many parameters"))?;
             let node = IndNode { tag, num_params, arity: arity.clone(), ctor_tys };
@@ -617,6 +633,7 @@ pub fn elaborate_unit(
     unit: &UnitAst,
 ) -> Result<Elaborated, SkinError> {
     let mut el = UnitElab {
+        unit_id: &unit.id,
         sem: Sem::new(view),
         view,
         table,

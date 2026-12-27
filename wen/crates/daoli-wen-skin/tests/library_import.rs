@@ -153,9 +153,13 @@ fn imports_that_cannot_be_honoured_are_refused() {
     const LAMP: &str = "立型 灯|Lamp 归 灯归|Lamp.rec : Type 0 | 构 明|Lamp.on : 灯。";
     const ONE: &str = "律曰 甲甲|a_a : 真 证 := 真立。";
     assert_eq!(code("篇 T。 引 无此字。"), "E-GEN-IMPORT");
-    // After the text's own first type, in the same chapter or a later one.
-    assert_eq!(code(&format!("篇 T。 {LAMP} 引 裂蕴。")), "E-GEN-IMPORT-LATE");
-    assert_eq!(code(&format!("篇 T。 {LAMP} 续篇 U。 引 裂蕴。")), "E-GEN-IMPORT-LATE");
+    // With content-derived u64 Ind::tag, library imports work cleanly after user-defined types,
+    // both in the same chapter and in a later continuation chapter, with identical FaceIds.
+    let late_same = compile_document(&format!("篇 T。 {LAMP} 引 裂蕴。 {ONE}")).unwrap();
+    let early_same = compile_document(&format!("篇 T。 引 裂蕴。 {LAMP} {ONE}")).unwrap();
+    assert_eq!(late_same.chapters[0].face, early_same.chapters[0].face);
+    assert_eq!(library_faces(&late_same), library_faces(&early_same));
+    compile_document(&format!("篇 T。 {LAMP} 续篇 U。 引 裂蕴。 {ONE}")).unwrap();
     // Once the library is open, later imports keep their place.
     compile_document(&format!("篇 T。 引 裂蕴。 {LAMP} 续篇 U。 引 存续核。 {ONE}")).unwrap();
     // The text's own word stands; the library's must not silently replace it, nor the reverse.
@@ -192,11 +196,14 @@ fn a_refused_draft_leaves_no_library_behind() {
 #[test]
 fn texts_in_one_session_share_what_was_imported() {
     const LAMP: &str = "立型 灯|Lamp 归 灯归|Lamp.rec : Type 0 | 构 明|Lamp.on : 灯。";
+    // Independent chapters defining structurally isomorphic enums get distinct FaceIds
+    // and coexist peacefully in one Store without DuplicateFace collisions.
     let mut sess = GeneralSession::with_bootstrap().unwrap();
     sess.compile(&format!("篇 T。 {LAMP}")).unwrap();
-    let err = sess.compile("篇 U。 引 裂蕴。 律曰 甲甲|a_a : 真 证 := 真立。").unwrap_err();
-    assert_eq!(err.code, "E-GEN-IMPORT-LATE");
-    assert!(err.msg.contains("前面的篇"), "the advice must fit a text that already imports first: {err}");
+    sess.compile("篇 VAULT。 立型 仓态|VaultMode 归 仓态归|VaultMode.rec : Type 0 | 构 启仓|VaultMode.open : 仓态。").unwrap();
+    assert_ne!(sess.table().units()[1].face, sess.table().units()[2].face);
+    // Importing a library word in a later chapter after user-defined inductives now succeeds.
+    sess.compile("篇 U。 引 裂蕴。 律曰 甲甲|a_a : 真 证 := 真立。").unwrap();
 
     let mut sess = GeneralSession::with_bootstrap().unwrap();
     sess.compile("篇 T。 引 通用记法。 引 裂蕴。 律曰 甲丙|a_c : 真 证 := 真立。").unwrap();

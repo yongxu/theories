@@ -141,15 +141,10 @@ impl SkinSideTable {
         Some(self.item_names(face, item)?.name.for_skin(skin))
     }
 
-    /// Inductive items registered so far (the next inductive's tag).
+    /// Inductive items registered so far (informational statistic only;
+    /// kernel inductive tags are content-derived per unit).
     pub fn inductive_count(&self) -> u32 {
         self.inductives
-    }
-
-    /// Number the next inductive `n`. Only the library loader does this: it admits a
-    /// unit at the ordinal the unit has when the whole library is loaded in order.
-    pub(crate) fn set_inductive_count(&mut self, n: u32) {
-        self.inductives = n;
     }
 
     /// Every registered zh and en name.
