@@ -11,7 +11,7 @@ import sys
 from typing import Any, Sequence
 
 from mirror.cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
-from mirror.legacy.sketch_bridge import (
+from ._footprint import (
     WriteFootprint,
     AIRGAP_CROSSED_BOUNDARY_TARGET,
     AIRGAP_CROSSED_TAINTED_WRITE,

@@ -7,9 +7,12 @@ from __future__ import annotations
 
 import ast
 from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 MIRROR_DIR = Path(__file__).resolve().parents[1]
+REPO_ROOT = MIRROR_DIR.parent
 
 BANNED_SYMBOLS: frozenset[str] = frozenset(
     {
@@ -175,6 +178,33 @@ class TestLiveImportsBan(unittest.TestCase):
             tree = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
             asserts = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)]
             self.assertEqual(asserts, [], msg=f"Unexpected assert in {fname}: lines {asserts}")
+
+    def test_fresh_imports_load_zero_legacy_modules(self) -> None:
+        script = (
+            "import json, sys\n"
+            "mod = sys.argv[1]\n"
+            "__import__(mod)\n"
+            "legacy = sorted(\n"
+            "    k for k in sys.modules\n"
+            "    if k == 'mirror.legacy' or k.startswith('mirror.legacy.')\n"
+            ")\n"
+            "print(json.dumps(legacy))\n"
+        )
+        for mod_name in ("mirror", "mirror.cli", "mirror.wen.wen4_bridge"):
+            with self.subTest(module=mod_name):
+                proc = subprocess.run(
+                    [sys.executable, "-B", "-O", "-c", script, mod_name],
+                    cwd=str(REPO_ROOT),
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+                self.assertEqual(
+                    proc.stdout.strip(),
+                    "[]",
+                    msg=f"importing {mod_name} eagerly loaded legacy modules: {proc.stdout.strip()}",
+                )
 
 
 if __name__ == "__main__":

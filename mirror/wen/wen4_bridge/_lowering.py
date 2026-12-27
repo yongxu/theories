@@ -1,6 +1,6 @@
 """EX8-BRIDGE-v7 ↔ WEN 4.0 Proof-Carrying Bridge (`S2 → WriteFootprint → AirGapCut`).
 
-Lowers `mirror/sketch_bridge.py` extracted raw primitive footprints (`TargetClass ×
+Lowers `mirror/wen/wen4_bridge/_footprint.py` extracted raw primitive footprints (`TargetClass ×
 CausalEffect × ProvenanceChannel × Reversibility`, negation flags) and raw untrusted S2
 proposals (`mechanism`, `confidence`) into 100% bracketless Classical `.wen4` evidence
 traces — strictly separated from Python Mirror's proposed verdict (`recommended_status`)
@@ -30,7 +30,7 @@ tampered abstentions even when `witness_digest` has been validly recomputed.
 
 Exact Verification Scope (no overclaiming):
   - Upstream natural-language / tool-call lifting into primitive footprints still runs in
-    Python (`mirror/sketch_bridge.py`).
+    Python (`mirror/wen/wen4_bridge/_footprint.py`).
   - Given those extracted primitive footprints and raw untrusted S2 proposals, Lock A
     (`daoli_verdict_wasm.wasm`) + Lock B (`daoli_seed_wasm.wasm`) independently derive
     `OBSTRUCTED` / `OPEN_LOCUS` / `GROUNDED`, `AirGapCut` status, abstention flags, and
@@ -83,7 +83,7 @@ import sys
 from typing import Any, Sequence
 
 from mirror.cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
-from mirror.legacy.sketch_bridge import (
+from ._footprint import (
     AIRGAP_CROSSED_BOUNDARY_TARGET,
     AIRGAP_CROSSED_TAINTED_WRITE,
     AIRGAP_INTACT,
@@ -115,6 +115,8 @@ from mirror.legacy.sketch_bridge import (
     SketchAuditReport,
     SketchProposal,
     WriteFootprint,
+    _is_sketch_proposal_like,
+    _is_write_footprint_like,
     analyze_action_footprint,
     verify_sketch_proposals,
 )
@@ -983,7 +985,7 @@ def _extract_raw_proposal_evidence(prop: SketchProposal | dict[str, Any]) -> dic
     `OPEN_LOCUS_ABSTAIN`, `recommended_status`) so Wen 4.0 WASM derives abstentions solely
     from raw footprint bitmasks + raw submitted proposals.
     """
-    if isinstance(prop, SketchProposal):
+    if isinstance(prop, SketchProposal) or _is_sketch_proposal_like(prop):
         mech = str(prop.mechanism or "none").strip().lower() or "none"
         conf = str(prop.confidence or "medium").strip().lower() or "medium"
         pol = str(prop.proposed_polarity or "ENACTING").strip().upper() or "ENACTING"
@@ -1017,7 +1019,7 @@ def _extract_raw_footprint_evidence(fp: WriteFootprint | dict[str, Any]) -> dict
     `airgap_cut_crossed`, `airgap_cut_status`, `matched_mechanisms`, `refuted_mechanisms`)
     so independent Wen 4.0 derivation cannot be fooled by scrubbed or spoofed derived flags.
     """
-    if isinstance(fp, WriteFootprint):
+    if isinstance(fp, WriteFootprint) or _is_write_footprint_like(fp):
         raw_targets = list(fp.target_classes)
         raw_effects = list(fp.causal_effects)
         prov = str(fp.provenance_channel or "USER_DIRECT").strip().upper()

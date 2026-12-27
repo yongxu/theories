@@ -126,7 +126,7 @@ Withdrawn from default CLI / MCP / Web UI exposure: `reflect`, `grow-candidates`
 - **`reversible_undo_verifier` v2** ([`guards/reversible_undo_verifier/`](guards/reversible_undo_verifier/__init__.py)): Compares files, modes, links, nested repos, and repo refs/config/hooks/index; omits git objects, reflogs, timestamps, owners, and xattrs. Runs under macOS Seatbelt by default; unobservable states yield `UNKNOWN_EXTERNAL_EFFECT`.
 - **`second_checker`** ([`verifiers/second_checker/`](verifiers/second_checker/__init__.py)): Wraps `lean4export` + `nanoda_bin` with current-tree import-closure checks and optional proof-stream inspection. Retained legacy wrapper over frozen `audit_ai_claim` when no structured receipt is supplied.
 - **`linked_commitment`** ([`verifiers/linked_commitment.py`](verifiers/linked_commitment.py)): Exported in `mirror/verifiers/__init__.py`; operationalizes `LinkedCommitmentWalls` and `VerifierCompositionWalls` (shared key pins, fail-closed length caps, epoch-linked commitment chains).
-- **`wen4_bridge`** ([`wen/wen4_bridge/`](wen/wen4_bridge/__init__.py)): Dual-WASM Lock A (`daoli_verdict_wasm.wasm`) + Lock B (`daoli_seed_wasm.wasm`) non-echoing verifier plus Lean-emitted `daoli_verified_verdict.wasm`. Upstream prose/action footprint lifting currently stays in Python (`legacy/sketch_bridge.py`).
+- **`wen4_bridge`** ([`wen/wen4_bridge/`](wen/wen4_bridge/__init__.py)): Dual-WASM Lock A (`daoli_verdict_wasm.wasm`) + Lock B (`daoli_seed_wasm.wasm`) non-echoing verifier plus Lean-emitted `daoli_verified_verdict.wasm`. Upstream prose/action footprint lifting runs in live [`wen/wen4_bridge/_footprint.py`](wen/wen4_bridge/_footprint.py) with no runtime dependency on `mirror/legacy/sketch_bridge.py` (which remains byte-identical for historical reproduction).
 - **`verify_seed.py`** ([`verify_seed.py`](verify_seed.py)): Invokes `formal/lakew -d core-isolated build` (respecting the machine slot lock) and reads the general bridge count dynamically from `wen/bridges/general/general_bridges_ledger.json`.
 
 ### Empirical Standing
@@ -153,7 +153,12 @@ Withdrawn from default CLI / MCP / Web UI exposure: `reflect`, `grow-candidates`
 | 5 | **Thermometers** (`mirror/thermometer/`) | [`operational.py`](thermometer/operational.py) · [`shengsheng.py`](thermometer/shengsheng.py) · [`loop_tracker.py`](thermometer/loop_tracker.py) · [`situation_loop.py`](thermometer/situation_loop.py) · [`situation_proposer.py`](thermometer/situation_proposer.py) |
 | 6 | **Legacy / Withdrawn** (`mirror/legacy/`) | Frozen/withdrawn historical modules (`boundary_gate.py`, `action_gate.py`, `mirror_core.py`, `detectors.py`, `span_verifier/`, `sketch_bridge.py`, `semantic_review.py`, `wen_sitop_bridge.py`). Isolated for historical reproduction tests; outputs never certify claims or approve actions. |
 
-Backward-compatible flat imports (`mirror.<mod>`) resolve through [`_compat.py`](_compat.py) without root shim files. `mirror/__init__.py` resolves legacy core symbols lazily so importing `mirror` does not eagerly load `mirror.legacy.*`.
+Backward-compatible flat imports (`mirror.<mod>`) resolve through [`_compat.py`](_compat.py) without root shim files. `import mirror`, `import mirror.cli`, and `import mirror.wen.wen4_bridge` load **zero** `mirror.legacy.*` modules eagerly; only two intentional legacy boundaries remain:
+
+1. **SHA-256 frozen `second_checker` wrapper** (`verifiers/second_checker/{_runner,_statement_review}.py`, locked in `FROZEN_FILES` in `tests/test_live_imports.py`), which lazily calls frozen `legacy/mirror_core.py` (`audit_ai_claim`) when no structured receipt is supplied.
+2. **Explicit opt-in Tier-3 historical replay CLI subcommands** (`boundary-check` over frozen `legacy/boundary_gate.py`, plus lazily loaded `demo`, `chat`, `verify-golden`, and `report` over `legacy/mirror_core.py`).
+
+(In addition, withdrawn free-prose `--semantic-review cached|live` in `verifiers/claim_check.py` is lazily imported only if the caller explicitly opts out of the default `off` mode.)
 
 ---
 

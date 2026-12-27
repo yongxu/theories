@@ -3,61 +3,13 @@
 from __future__ import annotations
 
 import argparse
-import importlib
 import json
 from pathlib import Path
-from mirror._shared import REPO_ROOT
 import sys
-from typing import Any, Sequence
+from typing import Any
 
-from mirror.guards.action_boundary_gate import format_action_boundary_card
-from mirror.guards.attention_aggregation import (
-    evaluate_attention_payload,
-    format_attention_report,
-)
-from mirror.contracts import loads_strict_json
-from mirror.mcp_server import _format_claim_check_card, serve_mcp
-from mirror.guards.meta_revision_guard import (
-    META_REVISION_GUARD_SCHEMA,
-    evaluate_meta_revision_proposal,
-    format_meta_revision_report,
-)
-from mirror.legacy.mirror_core import (
-    BUILTIN_SCENARIOS,
-    CERTIFICATION_FIREWALL,
-    NORMATIVE_FIREWALL,
-    VALID_MODES,
-    VALID_PROVENANCE_CHANNELS,
-    VALID_PROVIDERS,
-    ProviderConfigError,
-    analyze_exchange,
-    append_audit_log,
-    compute_seven_day_report,
-    format_compact_card,
-    format_reflection_text,
-    get_scenario,
-    reflect_with_provider,
-    verify_mirror_golden_vectors,
-)
-from mirror.cards import format_thermometer_card
-from mirror.wen.m0_draft_bridge import draft_m0_quad
-from mirror.calculators.prw_phi import (
-    DEFAULT_PRW_PHI_LEDGER,
-    adjudicate_prw_phi_ledger,
-    append_prw_phi_entry,
-    format_prw_phi_status_text,
-    loads_strict_no_float,
-    run_prw_phi_intake,
-    run_prw_phi_intake_from_dict,
-)
-from mirror.calculators import reading, response
-from mirror.guards import reversible_undo_verifier
-from mirror.thermometer import builtin_demo_spec, evaluate_thermometer_spec
-from mirror.tool_requests import check_field_names, check_observations, cite_request, evaluate_action_request, evaluate_claim_request, merge_requests
+from mirror.cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL, ProviderConfigError
 from mirror.web_ui import serve_forever, validate_loopback_host
-
-
-_BOUNDARY_GATE_RESULTS = "empirical/mirror/boundary-gate-v5/RESULTS.md"
 
 
 def _parse_context_arg(raw_ctx: str | None) -> str | dict[str, Any] | None:
@@ -77,6 +29,14 @@ def _parse_context_arg(raw_ctx: str | None) -> str | dict[str, Any] | None:
 
 
 def _cmd_demo(args: argparse.Namespace) -> int:
+    from mirror.legacy.mirror_core import (  # noqa: PLC0415
+        BUILTIN_SCENARIOS,
+        analyze_exchange,
+        format_compact_card,
+        format_reflection_text,
+        get_scenario,
+    )
+
     scenarios = (
         list(BUILTIN_SCENARIOS) if args.scenario == "all" else [get_scenario(args.scenario)]
     )
@@ -116,6 +76,14 @@ def _cmd_demo(args: argparse.Namespace) -> int:
 
 
 def _cmd_chat(args: argparse.Namespace) -> int:
+    from mirror.legacy.mirror_core import (  # noqa: PLC0415
+        analyze_exchange,
+        append_audit_log,
+        format_compact_card,
+        format_reflection_text,
+        reflect_with_provider,
+    )
+
     mode = args.mode
     print("一体之器 · 敞镜 (Open Mirror) — Interactive Chat")
     print(f"provider={args.provider} | mode={mode} | Commands: /mode compact|deep, /off, /quit")
@@ -191,6 +159,8 @@ def _cmd_serve(args: argparse.Namespace) -> int:
 
 
 def _cmd_report(args: argparse.Namespace) -> int:
+    from mirror.legacy.mirror_core import compute_seven_day_report  # noqa: PLC0415
+
     rep = compute_seven_day_report(args.log_path)
     if args.as_json:
         print(json.dumps(rep.to_dict(), ensure_ascii=False, indent=2))
@@ -217,6 +187,11 @@ def _cmd_report(args: argparse.Namespace) -> int:
 
 
 def _cmd_verify_golden(args: argparse.Namespace) -> int:
+    from mirror.legacy.mirror_core import (  # noqa: PLC0415
+        analyze_exchange,
+        verify_mirror_golden_vectors,
+    )
+
     res = verify_mirror_golden_vectors(
         golden_path=args.golden_path,
         use_wasm=bool(args.wasm),
