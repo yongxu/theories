@@ -2,11 +2,11 @@
 
 ## Summary
 
-- Leaf Lean modules covered: **394/394**
+- Leaf Lean modules covered: **395/395**
 - Includes **14** quarantined modules retained for audit. Coverage checks public names. A retracted claim cannot support a general conclusion, and a narrowed claim applies only within its source header’s stated scope.
 - Import-only modules outside the leaf count: `Dao.Core.Kernel`, `Dao.Core.Spine`
 - Dynamics catalog entries: **245** (mapped: **220**, `unmapped_yet`: **25**)
-- Lean anchors verified: **2873/2873**
+- Lean anchors verified: **2881/2881**
 - Glyphs: **621** | Senses: **2335** | Compounds: **213** | Specimens: **20**
 - L3 Laws: **51** (`law_formula` 46, `wall_law` 2, `instance_binding` 3) | L4 Lowering Contracts: **6** (`L4_machine_refinement` 5, `L4_meta_index` 1)
 - Edges: intra **2273**, inter **1278**, sense→dynamic **1155**, dynamic_relations **430** (isolated dynamics: **0**)
@@ -184,6 +184,7 @@ Precedence per dynamic: `L1_primitive` (`exact_primitive` Sense) → `L2_combina
 | `Dao.Alignment.Theory.ResponseAndService` | Alignment | `zero` | `D-ALN-002`, `D-ALN-003`, `D-ALN-007`, `D-ALN-011` | 26 |
 | `Dao.Alignment.Theory.ReviewDepth` | Alignment | `zero` | `D-ALN-007` | 3 |
 | `Dao.Alignment.Theory.Revision` | Alignment | `zero` | `D-ALN-007` | 3 |
+| `Dao.Alignment.Theory.RevisionAffordabilityUnderDrift` | Alignment | `zero` | `D-ALN-011` | 1 |
 | `Dao.Alignment.Theory.ScarcityTragedyProcedures` | Alignment | `zero` | `D-ALN-062` | 0 |
 | `Dao.Alignment.Theory.SelfRevision` | Alignment | `zero` | `D-ALN-002` | 3 |
 | `Dao.Alignment.Theory.SignalAuditAndEnds` | Alignment | `zero` | `D-ALN-001`, `D-ALN-013`, `D-ALN-053` | 14 |

@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `410`
-- Axiom tiers: `255` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
-- Lifecycle tiers: `83` `spine`, `303` `extension`, `14` `quarantined`, `10` `tooling`
+- Total `.lean` files under `formal/Dao/`: `411`
+- Axiom tiers: `256` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `123` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `83` `spine`, `304` `extension`, `14` `quarantined`, `10` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `11` `retracted`, `7` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `278` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `279` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `27`
 
 ## Quarantined Evidence (Tier 3)
@@ -583,6 +583,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.ResponseAndService`](Dao/Alignment/Theory/ResponseAndService.lean) | Unasked Responses, Standpoint Reports, Open Duties, Retry, and Scope of Service | `UnaskedResponse.bridgeGain`, `StandpointReports.regroupIff`, `OpenDuties.servesIffRanks`, `Retry.deadlineIff`, `ScopeOfService.scopeIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.ReviewDepth`](Dao/Alignment/Theory/ReviewDepth.lean) | How many consecutive reviews suffice? | `gfpIffRounds` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.Revision`](Dao/Alignment/Theory/Revision.lean) | A correction that can itself be corrected | `finiteIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.RevisionAffordabilityUnderDrift`](Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean) | Revision Affordability and Thresholded Port Readings Under Action-Dependent Bias | `alignedHighBiasNotOmniCanKeep`, `capturedPortResponseConflict`, `corridorCanKeep` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.ScarcityTragedyProcedures`](Dao/Alignment/Theory/ScarcityTragedyProcedures.lean) | Scarcity Tragedy Procedures: Rotation, Deficit Ledgers, Consent Gates, and Hard Floors | `twoTierRotationViableIff`, `greedyLocksOutForeverAndBeatsOutput`, `priorityRepaymentRestoresAgency`, `outcomeObserverBlindToConsent`, `hardScarcityThresholdIff`, `scarcityTragedyIsOughtBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.SelfRevision`](Dao/Alignment/Theory/SelfRevision.lean) | Which changes of a binary response rule are compelled by the trials? | `changedIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.SignalAuditAndEnds`](Dao/Alignment/Theory/SignalAuditAndEnds.lean) | Signal Response, Silent Audits, and Changing Ends | `SignalResponse.sameIffEveryReceiver`, `SilentAudit.canDecideIff`, `ChangingEnds.exactChanges` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
