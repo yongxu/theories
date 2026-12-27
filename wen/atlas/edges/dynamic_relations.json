@@ -2897,7 +2897,7 @@
       "to": "D-CORE-100",
       "type": "composes_with",
       "evidence": "lean_import",
-      "note": "StrategicMultiAgent imports Boundaries ParamIndep to guard rawCommonsDynLaw against value-smuggling in escrowAlignsCoalitionNashWithViability."
+      "note": "StrategicMultiAgent imports Boundaries ParamIndep to guard rawCommonsDynLaw against value-smuggling in twoPlayerCommonsPdEscrowAlignment."
     },
     {
       "from": "D-CORE-021",
