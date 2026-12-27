@@ -21,13 +21,14 @@ arbitrary time-varying sequences `(α t, M t)`. The phase boundary is governed b
 cumulative expansion `∏ i : Fin T, α i.val` to cumulative channel alphabet
 `∏ i : Fin T, (M i.val : ℝ)`:
 
-* Sublinear cumulative capacity fails against constant exponential drift
+* Sub-exponential cumulative capacity (including polynomial/sublinear-bit growth and sparse active
+  schedules) fails against constant exponential drift
   (`sublinearCapacityFailsExpDrift`, `polyCapacityFailsExpDrift`,
   `sublinearActiveStepsFailExpDrift`).
 * Constant per-step capacity fails against accelerating expansion
   (`constantCapacityFailsAcceleratingDrift`, `factorialDriftFailsConstantChannel`).
-* Conversely, when the channel keeps pace (`α t ≤ (M t : ℝ)` for `t ≥ τ`) and the pre-actuation
-  product stays within `B`, a static time-varying uniform quantizer certifies
+* Conversely, when `1 ≤ α t`, the channel keeps pace (`α t ≤ (M t : ℝ)` for `t ≥ τ`), and the
+  pre-actuation product stays within `B`, a static time-varying uniform quantizer certifies
   `Dao.Core.Kernel.Fixpoint.ViabilityKernel` for all `t : ℕ` (`tvUniformQuantizerViable`).
 * When cumulative expansion saturates (`∏ i : Fin T, α i.val ≤ S` and `S * δ ≤ B`), a zero-bit
   channel (`M t = 1`) with zero control keeps the state inside `[-B, B]` for all `t : ℕ`
