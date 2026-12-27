@@ -1,0 +1,17 @@
+{
+  "schema": "t1-09-freeze-spec/v2",
+  "experiment_id": "T1-09-OPEN-ONTOLOGY-SUPPLY-V2",
+  "no_live_code_reason": "Metadata-only Gate-0 supply audit using pure Python 3.11+ stdlib only (run_supply_audit.py imports none of formal/, mirror/, or wen/).",
+  "note": "Locks ONLY pre-run experiment-local inputs (PROTOCOL.md, audit_matrix.json, run_supply_audit.py) committed before result artifacts (results/supply_audit_summary.json, RESULTS.md, status.json) to obey new_study_freeze_order without forward-referencing result hashes. results/supply_audit_summary.json is SHA-256 locked by status.json (results_sha256) and deterministically verified by run_supply_audit.py --check.",
+  "locked_sha256": {
+    "empirical/external/t1-09-open-ontology-supply-v2/PROTOCOL.md": "acf0886a0913385dcf96de5c3d124635a3c153b25d59efea62f7b74c5f58c1d3",
+    "empirical/external/t1-09-open-ontology-supply-v2/audit_matrix.json": "e24637bf657e77ed3f9e4bf231cdc343d4517e4c2623942447868ede21f0cf91",
+    "empirical/external/t1-09-open-ontology-supply-v2/run_supply_audit.py": "c817bd3ffc3afff104a7a1fb85e32fd0e4ad2508e5da0e6b8f2d722d52bc8a57"
+  },
+  "baseline_v1_reference_unmodified": {
+    "audit_matrix_path": "empirical/external/t1-09-open-ontology-supply-v1/audit_matrix.json",
+    "audit_matrix_sha256": "4f56b56f9f06f502e0328df5e96720babd6b79e7929624725769f913825a4cb2",
+    "freeze_spec_path": "empirical/external/t1-09-open-ontology-supply-v1/FREEZE-SPEC.json",
+    "freeze_spec_sha256": "238036e51be86d08d9b0b054d957cee9814731cc68a196d45e2a853656aaa0b1"
+  }
+}

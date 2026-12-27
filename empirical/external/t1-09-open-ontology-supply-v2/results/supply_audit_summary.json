@@ -1,0 +1,381 @@
+{
+  "audit_mode": "metadata_only_read_only_search_web",
+  "bulk_downloads_performed": false,
+  "candidates": [
+    {
+      "all_four_gates_pass": false,
+      "category": "open_endedness_alife_substrate",
+      "cost_tier": "$0 (open code; local CPU/GPU compute required to regenerate runs)",
+      "data_access_mode": "Public GitHub source code for local/GPU simulation; no canonical frozen public pre-/post-emergence trajectory dataset",
+      "fail_count": 1,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "PASS",
+        "G2_verifiable_pre_distinction_history": "UNKNOWN",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "granularity": "Random byte-tape program pairs (BFF Brainfuck dialect), execution traces, and interaction steps across soup epochs",
+      "id": "CAND-11",
+      "license": "Apache-2.0 (code: paradigms-of-intelligence/cubff); CC BY 4.0 (arXiv preprint)",
+      "missing_observable": "Frozen public soup trajectory archive with preregistered QOld colliding pre-replicator pairs and a locked baseline separation test ruling out random-walk/mutation-only explanations (arXiv:2607.01483).",
+      "name": "BFF / Computational Life primordial soup (Agüera y Arcas et al. 2024)",
+      "pass_count": 2,
+      "pass_fraction": "1/2",
+      "references": [
+        "https://arxiv.org/abs/2406.19108",
+        "https://arxiv.org/abs/2607.01483",
+        "https://github.com/paradigms-of-intelligence/cubff"
+      ],
+      "track": "A",
+      "unknown_count": 1
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "open_endedness_alife_substrate",
+      "cost_tier": "$0 (open notebook/code; local compute required to simulate)",
+      "data_access_mode": "Public interactive article and notebook (notebooks/particle_lenia.ipynb) in GitHub; no frozen public longitudinal archive",
+      "fail_count": 1,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "PASS",
+        "G2_verifiable_pre_distinction_history": "UNKNOWN",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "granularity": "Continuous 2D/3D particle positions evolving via gradient descent on pairwise interaction energy fields",
+      "id": "CAND-12",
+      "license": "Apache-2.0 (google-research/self-organising-systems)",
+      "missing_observable": "Frozen public longitudinal particle-trajectory dataset pairing a locked QOld readout with a non-retrofitted fixed-feature baseline separation test.",
+      "name": "Particle Lenia energy-based continuous ALife (Mordvintsev, Randazzo, Niklasson et al. 2022)",
+      "pass_count": 2,
+      "pass_fraction": "1/2",
+      "references": [
+        "https://google-research.github.io/self-organising-systems/particle-lenia/",
+        "https://github.com/google-research/self-organising-systems"
+      ],
+      "track": "A",
+      "unknown_count": 1
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "biological_ecological_adaptation",
+      "cost_tier": "$0 (open eLife/GitHub datasets; publisher paywall may apply to full Nature 2015 text outside OA/supplements)",
+      "data_access_mode": "Public publisher supplementary tables (Nature 2015), eLife source-data tables (2020), and GitHub analysis notebooks; no single unified BioProject verified for the original 2015 amplicon reads",
+      "fail_count": 1,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "PASS",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "granularity": "Quantitative frequencies of ~500,000 DNA-barcoded Saccharomyces cerevisiae lineages over time plus clone fitness matrices across subtle environmental perturbations",
+      "id": "CAND-13",
+      "license": "CC-BY 4.0 (eLife 2020 open-access article, source data, and grantkinsler/1BigBatch notebooks); Nature 2015 supplementary tables per publisher terms",
+      "missing_observable": "Preregistered pre-innovation QOld readout over early barcode trajectories paired with matched expanding/non-expanding clones and a locked fixed-feature baseline collapse test.",
+      "name": "Yeast Barcoded Lineage Evolution (Levy et al. 2015 / Kinsler et al. 2020)",
+      "pass_count": 3,
+      "pass_fraction": "3/4",
+      "references": [
+        "https://doi.org/10.1038/nature14279",
+        "https://doi.org/10.7554/eLife.61271",
+        "https://github.com/grantkinsler/1BigBatch"
+      ],
+      "track": "A",
+      "unknown_count": 0
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "biological_ecological_adaptation",
+      "cost_tier": "$0 (public NCBI SRA; compute/storage cost if aligning raw WGS reads)",
+      "data_access_mode": "Public NCBI BioProject PRJNA321544 / SRA SRP077287 raw sequencing archive (bulk WGS reads; heavy download/alignment if pulled)",
+      "fail_count": 1,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "PASS",
+        "G2_verifiable_pre_distinction_history": "PASS",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "granularity": "Whole-genome sequencing (WGS) reads of E. coli mutants sampled along spatial antibiotic gradient fronts (120 x 60 cm plate up to 1,000x MIC)",
+      "id": "CAND-14",
+      "license": "NCBI SRA/BioProject public scientific data (PRJNA321544 / SRP077287); Science article per publisher terms",
+      "missing_observable": "Frozen pre-transition QOld observer readout paired with matched front lineages and a locked fixed-feature baseline collapse test controlling for known antibiotic-resistance loci.",
+      "name": "E. coli MEGA-plate spatiotemporal antibiotic evolution (Baym et al. 2016)",
+      "pass_count": 3,
+      "pass_fraction": "3/4",
+      "references": [
+        "https://doi.org/10.1126/science.aag0822",
+        "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA321544"
+      ],
+      "track": "A",
+      "unknown_count": 0
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "open_endedness_alife_substrate",
+      "cost_tier": "$0 code (GPU compute required to reproduce large-scale runs; no explicit OSS redistribution license in repo)",
+      "data_access_mode": "Public GitHub code only; no canonical frozen public longitudinal trajectory bundle; GPU/JAX rebuild required",
+      "fail_count": 2,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "FAIL",
+        "G2_verifiable_pre_distinction_history": "UNKNOWN",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "granularity": "JAX-accelerated multi-agent simulation states, RNN agent parameters, dynamic terrain, and programmable Turing-complete robot tool interactions",
+      "id": "CAND-15",
+      "license": "No explicit LICENSE file found in luchris429/JaxLife root (default copyright applies); arXiv preprint CC license per submission",
+      "missing_observable": "Substrate removing human-authored tool-primitive scaffolding, explicit OSS license, and a frozen longitudinal archive with locked QOld collapse witness.",
+      "name": "JaxLife open-ended agentic simulator (Lu et al. 2024)",
+      "pass_count": 1,
+      "pass_fraction": "1/4",
+      "references": [
+        "https://arxiv.org/abs/2409.00853",
+        "https://github.com/luchris429/JaxLife"
+      ],
+      "track": "A",
+      "unknown_count": 1
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "open_endedness_alife_substrate",
+      "cost_tier": "$0 code (GPU compute required for ecosystem runs; repo lacks explicit software LICENSE)",
+      "data_access_mode": "Public GitHub code only (Taichi + PyTorch + HyperNEAT); no frozen public longitudinal trajectory archive; GPU rebuild required",
+      "fail_count": 1,
+      "gate_status": {
+        "G1_no_pre_fed_menu": "PASS",
+        "G2_verifiable_pre_distinction_history": "UNKNOWN",
+        "G3_non_author_generator": "PASS",
+        "G4_separation_from_fixed_feature_selection": "FAIL"
+      },
+      "granularity": "GPU Taichi-kernel slime-mold-inspired continuous CA ecosystem fields, embodied NCA cell states, and HyperNEAT-evolved organism genomes",
+      "id": "CAND-16",
+      "license": "CC BY 4.0 (ALIFE 2024 paper); no explicit root OSS LICENSE file found in aidanbx/coralai repo",
+      "missing_observable": "Explicit repo software license, frozen public pre-/post-emergence trajectory bundle, and a locked QOld fixed-feature baseline collapse witness.",
+      "name": "Coralai intrinsic evolution of embodied Neural CA ecosystems (Barbieux & Canaan 2024)",
+      "pass_count": 2,
+      "pass_fraction": "1/2",
+      "references": [
+        "https://arxiv.org/abs/2406.09654",
+        "https://github.com/aidanbx/coralai"
+      ],
+      "track": "A",
+      "unknown_count": 1
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "metrology_time_calibration",
+      "cost_tier": "$0 monetary access (restricted secondary-use permission policy for contributing-lab clock data)",
+      "data_access_mode": "Public anonymous FTP (ftp2.bipm.org /pub/tai) and HTTPS mirror (webtai.bipm.org/ftp/pub/tai/)",
+      "fail_count": 1,
+      "gate_status": {
+        "C1_non_author_real_data": "PASS",
+        "C2_asymmetric_drift_export_structure": "PASS",
+        "C3_verifiable_counterfactual_reference_auditability": "PASS",
+        "C4_zero_cost_local_reproducibility": "FAIL"
+      },
+      "granularity": "Monthly ASCII/HTML Circular T bulletins reporting UTC - UTC(k) clock offsets, uncertainties, and underlying computation data files",
+      "id": "CAND-17",
+      "license": "BIPM copyright; raw contributing-lab clock data remain property of respective UTC laboratories (permission required for non-UTC secondary use)",
+      "missing_observable": "Written secondary-use clearance from contributing UTC laboratories (or restriction strictly to summary bulletins where explicitly permitted).",
+      "name": "BIPM Circular T / UTC international timekeeping archive",
+      "pass_count": 3,
+      "pass_fraction": "3/4",
+      "references": [
+        "https://www.bipm.org/en/time-ftp/",
+        "https://webtai.bipm.org/ftp/pub/tai/",
+        "https://webtai.bipm.org/ftp/pub/tai/Circular-T/"
+      ],
+      "track": "B",
+      "unknown_count": 0
+    },
+    {
+      "all_four_gates_pass": true,
+      "category": "atmospheric_reference_calibration",
+      "cost_tier": "$0 (public domain, no API key required)",
+      "data_access_mode": "Public HTTPS endpoints (getresults.php / getresultsx2007.php) and GML web data portals without paid keys",
+      "fail_count": 0,
+      "gate_status": {
+        "C1_non_author_real_data": "PASS",
+        "C2_asymmetric_drift_export_structure": "PASS",
+        "C3_verifiable_counterfactual_reference_auditability": "PASS",
+        "C4_zero_cost_local_reproducibility": "PASS"
+      },
+      "granularity": "Reference-gas tank calibration records on current (X2019) and legacy (X2007) WMO CO2 scales plus global flask/trend summaries",
+      "id": "CAND-18",
+      "license": "U.S. Government public domain (attribution to NOAA GML / WMO CO2 X2019 scale and courtesy notification requested)",
+      "missing_observable": "None for Track B readiness; still requires separate preregistration before any download/analysis (NOT Q14 genesis evidence).",
+      "name": "NOAA GML / WMO-GAW atmospheric CO2 & CCL scale calibration archive",
+      "pass_count": 4,
+      "pass_fraction": "1/1",
+      "references": [
+        "https://gml.noaa.gov/ccgg/trends/",
+        "https://gml.noaa.gov/ccl/getresults.php",
+        "https://gml.noaa.gov/ccl/getresultsx2007.php"
+      ],
+      "track": "B",
+      "unknown_count": 0
+    },
+    {
+      "all_four_gates_pass": false,
+      "category": "software_supply_chain_attestation",
+      "cost_tier": "$0 metadata/spec access (compute/mirror cost if executing full package rebuilds locally)",
+      "data_access_mode": "Public HTTPS archives (buildinfos.debian.net, tests.reproducible-builds.org) and GitHub spec repo; full binary rebuilds require Debian mirrors and CPU",
+      "fail_count": 0,
+      "gate_status": {
+        "C1_non_author_real_data": "PASS",
+        "C2_asymmetric_drift_export_structure": "PASS",
+        "C3_verifiable_counterfactual_reference_auditability": "PASS",
+        "C4_zero_cost_local_reproducibility": "UNKNOWN"
+      },
+      "granularity": "Per-package Debian .buildinfo SBOM manifests (toolchain versions, dependencies, checksums), rebuild status results, and SLSA signed build-provenance spec",
+      "id": "CAND-19",
+      "license": "CC BY-SA 4.0 (reproducible-builds.org content/data), MIT (site code), DFSG (Debian metadata); Community Specification License (SLSA spec), Apache-2.0 (SLSA generator code)",
+      "missing_observable": "Scoped small-package manifest subset verifying $0 lightweight local auditability without full-archive rebuild infrastructure.",
+      "name": "Debian Reproducible Builds & SLSA attestation specification ecosystem",
+      "pass_count": 3,
+      "pass_fraction": "3/4",
+      "references": [
+        "https://reproducible-builds.org/",
+        "https://buildinfos.debian.net/",
+        "https://slsa.dev/",
+        "https://github.com/slsa-framework/slsa"
+      ],
+      "track": "B",
+      "unknown_count": 1
+    },
+    {
+      "all_four_gates_pass": true,
+      "category": "vulnerability_provenance_audit",
+      "cost_tier": "$0 (filter to CC0/MIT/BSD/Apache-2.0/CC-BY 4.0 ecosystems; exclude CC-BY-NC-ND 4.0 vendors)",
+      "data_access_mode": "Public HTTPS REST APIs (NVD API 2.0 rate-limited without key; free optional key) and public OSV data-source exports (no payment required)",
+      "fail_count": 0,
+      "gate_status": {
+        "C1_non_author_real_data": "PASS",
+        "C2_asymmetric_drift_export_structure": "PASS",
+        "C3_verifiable_counterfactual_reference_auditability": "PASS",
+        "C4_zero_cost_local_reproducibility": "PASS"
+      },
+      "granularity": "Structured JSON advisory records with published/modified timestamps, affected commit ranges, ecosystem IDs, and cross-mapped CVE/GHSA/OSV provenance",
+      "id": "CAND-20",
+      "license": "Apache-2.0 (google/osv.dev code); U.S. public domain with notice (NVD API 2.0); mixed per-ecosystem licenses in gs://osv-vulnerabilities (CC0 1.0, MIT, BSD, Apache-2.0, CC-BY 4.0, CC-BY-SA 4.0, and restrictive Chainguard/Wolfi CC-BY-NC-ND 4.0)",
+      "missing_observable": "None for Track B metadata-provenance readiness (permissive subset only); executable reproducer verification remains out of scope without isolated sandboxing.",
+      "name": "OSV.dev / ossf-schema & NIST NVD API 2.0 vulnerability provenance ecosystem",
+      "pass_count": 4,
+      "pass_fraction": "1/1",
+      "references": [
+        "https://osv.dev/",
+        "https://google.github.io/osv.dev/data-sources/",
+        "https://github.com/ossf/osv-schema",
+        "https://github.com/google/osv.dev",
+        "https://services.nvd.nist.gov/rest/json/cves/2.0"
+      ],
+      "track": "B",
+      "unknown_count": 0
+    }
+  ],
+  "category_counts": {
+    "atmospheric_reference_calibration": 1,
+    "biological_ecological_adaptation": 2,
+    "metrology_time_calibration": 1,
+    "open_endedness_alife_substrate": 4,
+    "software_supply_chain_attestation": 1,
+    "vulnerability_provenance_audit": 1
+  },
+  "experiment_id": "T1-09-OPEN-ONTOLOGY-SUPPLY-V2",
+  "extends_experiment_id": "T1-09-OPEN-ONTOLOGY-SUPPLY-V1",
+  "l11_stop_line_preserved": true,
+  "missing_observable_to_reopen_q14": {
+    "required_components": [
+      "Preregistered observer readout QOld frozen BEFORE the novel distinction emerges (timestamped/versioned).",
+      "Matched pair of real trajectories/clones/states colliding under QOld prior to innovation while diverging in continuation outcome afterward.",
+      "Independent non-author physical, biological, or unparameterized artificial-life substrate with no pre-supplied candidate menu, tool-primitive vocabulary, or pretrained LLM ontology.",
+      "Executable, non-retrofitted separation witness demonstrating that fixed-feature selectors restricted to QOld / pre-innovation schema fail to separate the pair without post-hoc feature leakage or heavy compute rebuild."
+    ],
+    "summary": "Across CAND-01..CAND-20 (v1 + v2 combined: 0/16 Q14-track candidates pass all 4 gates), no published non-author substrate packages a frozen pre-innovation observer readout QOld together with matched colliding trajectories and a non-retrofitted fixed-feature baseline collapse witness."
+  },
+  "osf_publishing_performed": false,
+  "overall_manifest_verdict": "INCONCLUSIVE",
+  "paid_apis_used": false,
+  "q14_positive_half_closed": false,
+  "schema": "t1-09-open-ontology-supply-summary/v2",
+  "standing": "external-world",
+  "supply_verdict_track_a": "SUPPLY_LIMITED",
+  "total_candidates": 10,
+  "track_a": {
+    "candidate_count": 6,
+    "closest_candidate_ids": [
+      "CAND-13",
+      "CAND-14"
+    ],
+    "closest_pass_count": 3,
+    "gate_pass_fractions": {
+      "G1_no_pre_fed_menu": "5/6",
+      "G2_verifiable_pre_distinction_history": "1/3",
+      "G3_non_author_generator": "1/1",
+      "G4_separation_from_fixed_feature_selection": "0/1"
+    },
+    "gate_totals": {
+      "G1_no_pre_fed_menu": {
+        "FAIL": 1,
+        "PASS": 5,
+        "UNKNOWN": 0
+      },
+      "G2_verifiable_pre_distinction_history": {
+        "FAIL": 0,
+        "PASS": 2,
+        "UNKNOWN": 4
+      },
+      "G3_non_author_generator": {
+        "FAIL": 0,
+        "PASS": 6,
+        "UNKNOWN": 0
+      },
+      "G4_separation_from_fixed_feature_selection": {
+        "FAIL": 6,
+        "PASS": 0,
+        "UNKNOWN": 0
+      }
+    },
+    "passing_all_four_count": 0,
+    "passing_all_four_fraction": "0/1",
+    "passing_all_four_ids": []
+  },
+  "track_b": {
+    "candidate_count": 4,
+    "gate_pass_fractions": {
+      "C1_non_author_real_data": "1/1",
+      "C2_asymmetric_drift_export_structure": "1/1",
+      "C3_verifiable_counterfactual_reference_auditability": "1/1",
+      "C4_zero_cost_local_reproducibility": "1/2"
+    },
+    "gate_totals": {
+      "C1_non_author_real_data": {
+        "FAIL": 0,
+        "PASS": 4,
+        "UNKNOWN": 0
+      },
+      "C2_asymmetric_drift_export_structure": {
+        "FAIL": 0,
+        "PASS": 4,
+        "UNKNOWN": 0
+      },
+      "C3_verifiable_counterfactual_reference_auditability": {
+        "FAIL": 0,
+        "PASS": 4,
+        "UNKNOWN": 0
+      },
+      "C4_zero_cost_local_reproducibility": {
+        "FAIL": 1,
+        "PASS": 2,
+        "UNKNOWN": 1
+      }
+    },
+    "ready_all_four_count": 2,
+    "ready_all_four_fraction": "1/2",
+    "ready_all_four_ids": [
+      "CAND-18",
+      "CAND-20"
+    ]
+  },
+  "v1_overlap_ids_count": 0,
+  "v1_overlap_names_count": 0
+}
