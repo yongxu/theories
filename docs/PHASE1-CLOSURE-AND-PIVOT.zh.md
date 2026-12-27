@@ -20,7 +20,7 @@
 
 | 波次 | 模块 | 公理层级 | 实际证了什么（含显式代价/前提） |
 |---|---|---|---|
-| **Wave 1** | [`CoupledAuditCut`](../formal/Dao/Alignment/Runtime/CoupledAuditCut.lean) | 严格 `#[]`（纯 `Init`） | 将 `AuditGuard` 的 12 项检查与 `WireNodeCertV2` 累积污点动态割检查耦合，并给出 `statefulCoupledKernel` 与双向分离见证；局限：仅约束调用方传入的快照，不防未建模的带外边（`coupledCallerSuppliedPrefixWall`） |
+| **Wave 1** | [`CoupledAuditCut`](../formal/Dao/Alignment/Runtime/CoupledAuditCut.lean) | 严格 `#[]`（纯 `Init`） | 将 `AuditGuard` 的 12 项检查与 `WireNodeCertV2` 累积污点动态割检查耦合，并给出 `statefulCoupledKernel` 与双向分离见证；局限：仅约束调用方传入的快照，不防未建模的带外边（`unobservedOutOfBandFieldIndistinguishable`） |
 | **Wave 1** | [`GuardOverturnLoop`](../formal/Dao/Alignment/Theory/GuardOverturnLoop.lean) | 严格 `#[]`（纯 `Init`） | 刻画非主权守卫在 `G1–G6` 下经授权推翻误拦后真正更新规则 `θ → θ'`、守住硬底线与动态 `AirGapCut` 且不耗尽审阅预算的回路；含去前提反例与静态基线对比 |
 | **Wave 2** | [`AsyncDecentralizedCompat`](../formal/Dao/Alignment/Theory/AsyncDecentralizedCompat.lean) | 严格 `#[]`（纯 `Init`） | 在无全局时钟异步交错下证明同步矩形兼容性会崩溃，局部单调 epoch 契约可恢复安全与内部自由（须付两步交接与丢包检查代价），并结合 FLP 障碍分离开崩溃故障墙 |
 | **Wave 2** | [`StrategicDecentralizedCompat`](../formal/Dao/Alignment/Theory/StrategicDecentralizedCompat.lean) | 严格 `#[]`（纯 `Init`） | 证明合作 `DynamicRectCompat` 下纳什与强均衡仍可一步击穿底线；引入 `ocapNoPullProcess` 写隔离托管与押金门槛 `4 * detDen ≤ detNum * stake` 后恢复强均衡，写俘获或欠押均击穿 |
@@ -33,8 +33,8 @@
   - `daoli_verified_verdict.wasm`：`4,329 B`，零导入、`#[]` 精化证明；`89/89` 三方逐位一致，`98/98` 探针，`71/71` 内核对拍。
   - `daoli_verified_gov_exec.wasm`：`5,965 B`，零导入、零浮点、`#[]` 精化证明；`38/38` 场景 / `272/272` 步覆盖全部 `21` 个 `GovAction` 构造子、`14/14` 闭锁探针，在 Lean `GovExec`、Lean-WASM、Rust `daoli-wen-m0` 与 Python `mirror` 四方逐位一致。
 - **`nanoda-v3` 独立内核复核**（以 [`strict_module_receipts.json`](../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 实时 `summary` 字段为准）：
-  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `406` 个 `.lean` 文件（`254` strict `#[]`、`7` Init 3-ax、`123` Mathlib 3-ax、`12` 隔离区 strict `#[]`），标有 `281` 个 `nanoda-v3` 标记。
-  - `strict_module_receipts.json` 当前统计（共 `285` 条：`281 VERIFIED` 且当前有效、`4 IMPORT_ONLY`、`0` 未覆盖）：`spine_modules = 94`（`90 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 254`（`251 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）。
+  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `405` 个 `.lean` 文件（`252` strict `#[]`、`7` Init 3-ax、`122` Mathlib 3-ax、`14` 隔离区 strict `#[]`），标有 `279` 个 `nanoda-v3` 标记。
+  - `strict_module_receipts.json` 当前统计（共 `283` 条：`279 VERIFIED` 且当前有效、`4 IMPORT_ONLY`、`0` 未覆盖）：`spine_modules = 94`（`90 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 252`（`249 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）。
   - **覆盖范围说明**：Wave 1–2 新增的 4 个 `#[]` 模块（`CoupledAuditCut`、`GuardOverturnLoop`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`）均已刷新为 `VERIFIED` 且当前有效；Wave 3 两个 `Dao.Alignment.Quantitative.*` 模块属 Mathlib 3-ax 定量扩展，不在 `nanoda-v3` 收据范围内。
 
 ### 1.3 确定性结构核
