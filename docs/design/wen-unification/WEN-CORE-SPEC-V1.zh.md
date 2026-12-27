@@ -102,7 +102,7 @@
 
 - `引 X` 依次在「通用记法」、本会话已封存的篇、[公共库](../../../wen/library/README.md)里找 `X`。库里的一个字、单元编号或单元名都可以写。取来的是声明这个字的**整个单元**，连同它所依赖的单元，其中的字从此都有所指；内核逐个重新核过。
 - 公共库由两部分组成：原有的五个 `.wenz` 文件，和用 `.gwen` 写的公共篇。加一篇公共篇不改内核规则。公共篇不立新的归纳类型。
-- **同字同义**：同一个单元，不论哪篇文章取来，`FaceId` 都相同。归纳类型的编号会进入身份，所以取来的单元一律用它在整座库里的编号，文章自立的归纳类型排在整座库之后。因此第一次从库里 `引` 要写在本文第一个 `立型` 之前，同一会话里先编译的篇也算在内（`E-GEN-IMPORT-LATE`）。
+- **同字同义（已与全局序号解耦，`E-GEN-IMPORT-LATE` 已退役）**：同一个单元，不论哪篇文章、在 `立型` 之前还是之后取来，`FaceId` 都相同。`Xing::Ind::tag` 已拓宽为 `u64`，由 `inductive_tag(unit_id, zh_name, en_name, local_ind_idx)` 经 `WEN_IND_TAG_V2` SHA-256 确定性派生（不再依赖全局顺序编号），因此 `E-GEN-IMPORT-LATE` 守卫已移除；独立作者的同名同构归纳族亦天然获得不同的 `FaceId`。
 - 与本文已有的字、所设的名字或算符同名，拒收 `E-GEN-IMPORT-NAME`；与前面一篇曾设过的名字同名，也拒收，除非直接写明 `引` 的就是那个字；找不到，拒收 `E-GEN-IMPORT`；库里的单元与记录不符（`face` 或 `root`），拒收 `E-GEN-LIBRARY`。一次失败的编译不留下任何取来的单元。
 - `GeneralBundle.library_units` 记下取来的每个单元和它的身份；在别处重放一篇文章，先按这份记录载入（`replay_library`）。
 - 代价：改了公共篇的定义或律的陈述，凡取用它的文章，身份都随之改变；只改证明，`FaceId` 不变。一个字所在的单元越大，占去的名字越多，两篇文章同放一处时越容易撞名。
@@ -288,7 +288,8 @@
 | `引` 取用公共库（原有 `.wenz` 单元与 `.gwen` 公共篇） | ✅ 已实现 | 见 §3.0；[`library_import.rs`](../../../wen/crates/daoli-wen-skin/tests/library_import.rs) |
 | `拆 ... 得` 可读解包糖（单构 0/1/2/3+ 字段、参数化非索引非递归、右嵌套二元积） | ✅ 已实现 | 依赖动机、多构造子、递归或带索引归纳类型仍显式拒收 `E-GEN-UNPACK`（须用显式 `析 … 归`） |
 | 确定性局部隐式参数 `{x : T}` / `{x}`（含构造子字段、局部高阶隐参、`@` 显式关闭与规则 A1 零猜测拒收） | ✅ 已实现 | `b2b_upgrades.rs` |
-| **作用域内典例解析 Tier B2**（`{{x : T}}` + `典例`/`inst_def`，有界无环链式合成 + 菱形 `def_eq_ground` 一致性、`MAX_INST_DEPTH=8`/`MAX_INST_NODES=64`/`MAX_INST_CANDIDATES=32`、`INSTANCES_V1` 条件哈希、`carry` 拒收、`引` 仅 `Reach::Out`） | ✅ 已实现（Tier B2 有界） | [`instances.rs`](../../../wen/crates/daoli-wen-skin/src/classical/general/instances.rs) / `instances_b1.rs` / `instances_b2.rs`；无 `outParam`、无优先级排序，菱形 `Prop` 冲突仍须严格 `def_eq_ground` 相等 |
+| **作用域内典例解析 Tier B2**（`{{x : T}}` + `典例`/`inst_def`，有界无环链式合成 + 菱形 `def_eq_ground` 一致性、`MAX_INST_DEPTH=8`/`MAX_INST_NODES=64`/`MAX_INST_CANDIDATES=32`、`INSTANCES_V1` 条件哈希、`carry` 拒收、`引` 仅 `Reach::Out`） | ✅ 已实现（Tier B2 有界） | [`instances.rs`](../../../wen/crates/daoli-wen-gwen/src/classical/general/instances.rs) / `instances_b1.rs` / `instances_b2.rs`；无 `outParam`、无优先级排序，菱形 `Prop` 冲突报 `E-GEN-INST-AMBIGUOUS` 并显式提示 `WenLiLaw` 无定义级证明无关性 |
+| **工程底座拆包、`WLZ1` 压缩、缓存、`wen-lsp` 与 P3-A `daoli_verified_xing.wasm`** | ✅ 已实现 | 拆出 `daoli-wen-gwen`（`WLZ1` 内嵌 `.wenz` 库 `270,318 B`，`daoli_wen_native_wasm.wasm` `2,420,407 B` / `-29.7%`）；线程局部 bootstrap 缓存、`wen_m0 check-gwen` SHA-256 磁盘缓存与零依赖 stdio LSP `wen-lsp`；纯 `理` 实战篇 [`workflow_lattice_spec.gwen`](../../../wen/examples/general/workflow_lattice_spec.gwen)；`Acc` 式带索引亚单例大消去与对称 `Lam/Lam` η 转换；第四核回执 `nanoda_fourth_kernel_receipt.json` 刷新为 `4/4` 当前（`20,511` 声明）；Lean 发射 P3-A [`daoli_verified_xing.wasm`](../../../wen/spec/verified_xing_wasm_manifest.json)（`5,858 B`，`20` 导出函数，零导入零浮点，3 路 `1,226` 用例 + `23` Rust 向量零失配，仅覆盖墙/阶/闭项/Sort-Pi 片段，全量 μCIC WASM 替换仍未构建） |
 | 双版 `Skin::Zh`/`Skin::En` 空库回读 `FaceId`/`RootId` 校验 | ✅ 已实现 | 每个 `VerifiedChapter` 封存即验 |
 | `GeneralBundle` + `surface_conventions_sha256` + G2 检测 + G7 四态 JSON | ✅ 已实现 | `bundle.rs` / `json.rs` |
 | 类型类 `outParam` 推导与实例优先级排序 | ⏳ 未实现（开放） | 当前 Tier B2 仅支持有界无环链式合成（`MAX_INST_DEPTH = 8`、`MAX_INST_NODES = 64`、`MAX_INST_CANDIDATES = 32`），显式拒绝 `outParam` 猜测与优先级排序，所有隐式/子目标元须确定性求解 |

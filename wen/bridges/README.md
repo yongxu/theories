@@ -97,7 +97,7 @@ Alongside the `30` classical bridges recorded in [`../spec/bridges_ledger.json`]
 
 > **Freeze policy (2026-12-26):** 冻结批量 `.gwen` 正典定理搬运与新增 grade (c) 桥。维持现有 **88** 条通用桥通过；后续聚焦 5–10 条核心对齐锚点与书写人体工学。
 
-The separate fourth-kernel receipt [`general/nanoda_fourth_kernel_receipt.json`](general/nanoda_fourth_kernel_receipt.json) is **stale/archived (`0/4` current — 不声称现役第四内核覆盖)**: it records an earlier `nanoda_bin` `0.4.33` run checking <!-- auto:fourth_receipt_targets -->4<!-- /auto:fourth_receipt_targets --> targets with no axiom permitted (<!-- auto:fourth_receipt_decls -->19,648<!-- /auto:fourth_receipt_decls --> declarations in all; the receipt gives each target's count and date): `XingUnifiedMeta`, `GradableScaleDrift` and `GrammarDynamicsMap` in `all_owned_declarations` mode, and **`GeneralCorpus` in `wencone_theorem_roots` mode**, which covers part of its owned declarations. Targets whose source file is still the one it checked (imports not compared): <!-- auto:fourth_receipt_current -->0<!-- /auto:fourth_receipt_current -->. The JSON file itself is left unmodified to preserve its `nanoda-fourth-kernel-receipt/v1` schema and `receipt_digest_sha256`. This receipt is distinct from `empirical/mirror/nanoda-receipts-v1` (`41,449` decls) and `v2` (`8,771` decls), and verifies historical proof-object soundness only — not prose-to-statement fidelity.
+The separate fourth-kernel receipt [`general/nanoda_fourth_kernel_receipt.json`](general/nanoda_fourth_kernel_receipt.json) is **current (`4/4` targets)** (refreshed via [`general/refresh_fourth_kernel_receipt.py`](general/refresh_fourth_kernel_receipt.py), `receipt_digest_sha256: 5fc8350626b36654…`): it records a `nanoda_bin` `0.4.33` run checking <!-- auto:fourth_receipt_targets -->4<!-- /auto:fourth_receipt_targets --> targets with no axiom permitted (<!-- auto:fourth_receipt_decls -->20,511<!-- /auto:fourth_receipt_decls --> declarations in all; the receipt gives each target's count and date): `XingUnifiedMeta`, `GradableScaleDrift` and `GrammarDynamicsMap` in `all_owned_declarations` mode, and **`GeneralCorpus` in `wencone_theorem_roots` mode** (`564/564` cone roots, which covers part of its `32,817` owned declarations). Targets whose source file is still the one it checked (imports not compared): <!-- auto:fourth_receipt_current -->4<!-- /auto:fourth_receipt_current -->. This receipt is distinct from `empirical/mirror/nanoda-receipts-v1` (`41,449` decls) and `v2` (`8,771` decls), and verifies proof-object soundness and zero-axiom closure only — not prose-to-statement fidelity.
 
 ## Files
 
@@ -177,7 +177,7 @@ verifier. That catches a committed export or Dao source that moved without the l
 `.wenz` edit whose export was never regenerated: that is caught by the runner gate
 `wen-bridges-verify` of `wen/tests/run_wen4_all.mjs` (`verify_bridges.py --check --require-fresh`,
 cargo and Lean, a phase-end gate), beside `cargo-test-wen-native-crates` (the tests of
-`daoli-wen-ti`, `daoli-wen-li`, `daoli-wen-skin`, `daoli-wen-referee`, `daoli-wen-dong`).
+`daoli-wen-ti`, `daoli-wen-li`, `daoli-wen-skin`, `daoli-wen-gwen`, `daoli-wen-referee`, `daoli-wen-dong`).
 
 Cone namespaces are named by theorem, so adding or removing a pure theorem upstream renames no
 bridge; a bridge's names change only when its own law is renamed, or when the law stops having a

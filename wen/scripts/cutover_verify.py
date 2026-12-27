@@ -3292,6 +3292,24 @@ def check_verified_dcert_parser_wasm(
     return res
 
 
+def check_verified_xing_wasm(
+    root: Path,
+    *,
+    require_built_wasm: bool = False,
+) -> dict[str, Any]:
+    """Always validate wen/spec/verified_xing_wasm_manifest.json structure and its referenced
+    Lean source(s) statically (never a silent no-op). When daoli_verified_xing.wasm exists on
+    disk, verify its exact byte length, WASM magic, and SHA-256; when absent, record an explicit
+    warning (`binary_not_built_locally`) or hard FAIL if `require_built_wasm=True`."""
+    return _check_verified_wasm_manifest(
+        root,
+        manifest_rel="wen/spec/verified_xing_wasm_manifest.json",
+        expected_schema="daoli-verified-xing-wasm-manifest/v1",
+        emit_script_rel="wen/scripts/emit_verified_xing_wasm.py",
+        require_built_wasm=require_built_wasm,
+    )
+
+
 LIVE_CODE_FREEZE_PREFIXES: tuple[str, ...] = (
     "mirror/",
     "formal/Dao/",
@@ -4446,6 +4464,7 @@ def main(argv: list[str] | None = None) -> int:
         ("verified_verdict_wasm", lambda: check_verified_verdict_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
         ("verified_gov_exec_wasm", lambda: check_verified_gov_exec_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
         ("verified_dcert_parser_wasm", lambda: check_verified_dcert_parser_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
+        ("verified_xing_wasm", lambda: check_verified_xing_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
         ("nanoda_receipts", lambda: check_nanoda_receipts(root)),
         ("collab_lighthouse_hard_floors", lambda: check_collab_lighthouse_hard_floors(root, diff_range=args.diff_range)),
     ]
@@ -4697,6 +4716,9 @@ def main(argv: list[str] | None = None) -> int:
     dw_warn = gates.get("verified_dcert_parser_wasm", {}).get("warning")
     if dw_warn:
         warnings.append(f"verified_dcert_parser_wasm: {dw_warn}")
+    xw_warn = gates.get("verified_xing_wasm", {}).get("warning")
+    if xw_warn:
+        warnings.append(f"verified_xing_wasm: {xw_warn}")
     report = {
         "overall_ok": len(failed) == 0,
         "root": str(root),

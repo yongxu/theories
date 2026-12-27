@@ -1,0 +1,136 @@
+{
+  "schema": "daoli-verified-xing-wasm-manifest/v1",
+  "module_name": "daoli_verified_xing",
+  "lean_module": "Dao.Alignment.Runtime.XingWasmModule",
+  "lean_export": "verifiedXingWasmBytes",
+  "bytes": 5858,
+  "sha256": "bc973ef86dd18a0389d73529760b6747ed69234d1cc5a2a27d0dc8af9a3d7e0c",
+  "memory_pages": 1,
+  "memory_bytes": 65536,
+  "zero_imports": true,
+  "zero_floats": true,
+  "webassembly_validate": true,
+  "exports": [
+    {
+      "name": "level_can_be_zero",
+      "kind": "function"
+    },
+    {
+      "name": "level_eq_dec",
+      "kind": "function"
+    },
+    {
+      "name": "level_eval",
+      "kind": "function"
+    },
+    {
+      "name": "level_is_always_zero",
+      "kind": "function"
+    },
+    {
+      "name": "level_leq_dec",
+      "kind": "function"
+    },
+    {
+      "name": "memory",
+      "kind": "memory"
+    },
+    {
+      "name": "tm_is_closed",
+      "kind": "function"
+    },
+    {
+      "name": "tm_prescan_item",
+      "kind": "function"
+    },
+    {
+      "name": "tm_wall_of",
+      "kind": "function"
+    },
+    {
+      "name": "tm_wall_ok",
+      "kind": "function"
+    },
+    {
+      "name": "validate_level_dag",
+      "kind": "function"
+    },
+    {
+      "name": "validate_tm_dag",
+      "kind": "function"
+    },
+    {
+      "name": "wall_allows_fix",
+      "kind": "function"
+    },
+    {
+      "name": "wall_contains",
+      "kind": "function"
+    },
+    {
+      "name": "wall_is_pure_li",
+      "kind": "function"
+    },
+    {
+      "name": "wall_item_admit_ok",
+      "kind": "function"
+    },
+    {
+      "name": "wall_join",
+      "kind": "function"
+    },
+    {
+      "name": "wall_le",
+      "kind": "function"
+    },
+    {
+      "name": "wall_valid",
+      "kind": "function"
+    },
+    {
+      "name": "xing_check_prop_type",
+      "kind": "function"
+    },
+    {
+      "name": "xing_check_sort_eq",
+      "kind": "function"
+    }
+  ],
+  "abi": {
+    "memory_pages": 1,
+    "memory_bytes": 65536,
+    "caller_end": 32768,
+    "max_level_nodes": 128,
+    "max_level_params": 16,
+    "max_level_split_params": 12,
+    "level_node_size": 24,
+    "max_tm_nodes": 128,
+    "max_sig_items": 128,
+    "tm_node_size": 32,
+    "max_type_depth": 32,
+    "scratch_norm": 32768,
+    "scratch_eval_val": 51200,
+    "scratch_params": 52224,
+    "scratch_rhs": 53248,
+    "scratch_split": 54272,
+    "scratch_tm_aux": 54400,
+    "scratch_tm_aux2": 55424,
+    "scratch_ctx": 56448,
+    "scratch_level_tmp": 56704,
+    "scratch_next_lvl": 59776,
+    "scratch_sort_out": 59784
+  },
+  "theorem_anchors": [
+    "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_wf",
+    "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_imports",
+    "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_roundtrip",
+    "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_zero_floats",
+    "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_levelLeqDec_sound",
+    "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_levelEqDec_sound",
+    "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_levelIsAlwaysZero_sound",
+    "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_refines_tmPrescanItem",
+    "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_xingCheckPropType_sound",
+    "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_xingCheckSortEq_sound",
+    "Dao.Alignment.Runtime.XingWasmModule.verifiedXingWasm_bytecode_endToEnd_sound"
+  ]
+}
