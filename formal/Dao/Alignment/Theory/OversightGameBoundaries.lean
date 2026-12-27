@@ -14,7 +14,7 @@ quantiles, or Lambert-W functions appear here).
 **Main theorem.** `k1_mixedMpeRestAtThree`: on a symmetric three-level audit game with finite
 audit menu `{0, 1/2, 1}` obeying `p1(p0) = 2 * p0 - p0^2` and parameters `gamma = 9/10`, `pi = 1`,
 `S = 11`, `c = 9/5`, `P = 25/7`, the profile that selects mutual unaudited draining at level 1
-(with lone survivors preserving the last unit forever), mixes `(4/5)` unaudited-cost-optimal
+(with lone survivors preserving the last unit forever), mixes `(4/5)` audit-cost-optimal
 restraint at `p0 = 1/2` with `(1/5)` unaudited draining at level 2, and restrains without auditing
 at level 3 is sequentially rational on every listed pure deviation (unified audit cost charged to
 both restraint and draining at level 2), yielding a strict full-rest state at level 3 (refuting
