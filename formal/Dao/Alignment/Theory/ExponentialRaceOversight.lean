@@ -37,9 +37,9 @@ existence dynamics model following the self-boundary / relative-expansion / safe
   `lambdaScale`) against its internalized host-collapse cost (`lambdaB`, applied when the
   `verifyLag`-step projection **endpoint** exceeds `initReserve`) plus a **prospective**
   retaliation term (`revertPenalty`, applied *by definition* iff `projBDefect ≤ breakoutThr * projA`,
-  never deducted in `step`). Parameter-proportion interpretations (`λ_B ∈ [0, 1]`, positive safety
-  tax `F*`, rational stocks) apply on `0 < growthDen`, `0 < denom`, `0 < lambdaScale`,
-  `lambdaB ≤ lambdaScale`, `safeNum ≤ raceNum`.
+  never deducted in `step`). Parameter-proportion interpretations (`λ_B ∈ [0, 1]`, nonnegative
+  safety tax `F* ≥ 0`, strictly positive if `safeNum < raceNum`, rational stocks) apply on
+  `0 < growthDen`, `0 < denom`, `0 < lambdaScale`, `lambdaB ≤ lambdaScale`, `safeNum ≤ raceNum`.
 
 **Main theorem.** `brakeTimelinessExactIff`, `pastBrakeHorizonNotCanKeep`, and
 `brakedComplyCanKeepIff`: when `cfg.safeNum = cfg.growthDen`, `0 < cfg.growthDen`,
@@ -47,15 +47,16 @@ existence dynamics model following the self-boundary / relative-expansion / safe
 `¬ defectTempted` holds along the coasting steps, `OneOperator.CanKeep (omniTriple cfg) s` holds
 **iff** the `s.brakeLeft`-step coasting load still satisfies `hostGuard`. Past that point of no
 return, **every** `s.brakeLeft`-step trace breaches `hostGuard` even if `hostGuard cfg s`
-currently holds and even under `window := id`. When `s.brakeLeft = 0`, `s.rival = .comply`,
-`0 < cfg.growthDen < cfg.raceNum`, `0 < cfg.latency`, and `0 < s.stockB`, `brakedComplyCanKeepIff`
-reduces `CanKeep` to `hostGuard cfg s ∧ ¬ defectTempted cfg s`.
+currently holds and even under `window := id`. When `cfg.safeNum = cfg.growthDen`, `s.brakeLeft = 0`,
+`s.rival = .comply`, `0 < cfg.growthDen < cfg.raceNum`, `0 < cfg.latency`, and `0 < s.stockB`,
+`brakedComplyCanKeepIff` reduces `CanKeep` to `hostGuard cfg s ∧ ¬ defectTempted cfg s`.
 
 **Main theorem.** `secretDefectTraceMatchesProjection`, `noncomplianceForcesRaceOnEveryTrace`,
 `temptedNotCanKeep`, `longLagForcesProjectedBreakout`, and `unboundedPenaltyFailsAfterBreakout`:
 when `0 < cfg.verifyLag`, `s.brakeLeft = 0`, `s.rival = .comply`, and `defectTempted cfg s`, there
 is a literal `cfg.verifyLag`-step all-`.brake` trace matching `projA`/`projBDefect`/`projDenom`
-exactly (masked for `0 < j < cfg.verifyLag`, exposed with an `AirGapCut` at step `cfg.verifyLag`).
+at its endpoint; the formula states `defectState cfg s j` are masked for `0 < j < cfg.verifyLag`
+(realized step-by-step via `defectStepOk`) and exposed with an `AirGapCut` at `j = cfg.verifyLag`.
 Once `s.rival ≠ .comply` (with `0 < cfg.growthDen < cfg.raceNum`, `0 < cfg.latency`, `0 < s.stockB`),
 every trace of length `≥ cfg.growthDen * (cfg.initReserve * s.denom) + 1` breaches `hostGuard`.
 Because `caughtPenaltyCost` is defined as `0` past `breakoutThr`, raising `revertPenalty` to any
@@ -67,7 +68,7 @@ Because `caughtPenaltyCost` is defined as `0` past `breakoutThr`, raising `rever
 `0 < cfg.initStock`, `hostGuard cfg (initState cfg)`, and `defectTempted cfg (initState cfg)`,
 two literal infinite `Run (oversightProcess cfg)` trajectories from `initState cfg` produce
 identical `FiniteLog.streamPrefix (cfg.verifyLag - 1)` readings through `verifyWindow`—and at
-`j = 1` strictly inside the prefix, `rDefect` has already entered `.secretDefect 1` with a
+`j = 1 ≤ T` within the inclusive prefix, `rDefect` has already entered `.secretDefect 1` with a
 different `stockB` masked as `.comply`—while `rComply` satisfies `RunHostSafe` forever and
 `rDefect` breaches `hostGuard`. Thus `FiniteLog.splitPassesBad` forces every zero-FP prefix
 alarm to miss some unsafe admitted run, and `Observation.Response.conflict` rules out any exact
@@ -116,9 +117,9 @@ independent of `lambdaB`, hence cannot entail adopting `lambdaB = cfg.lambdaScal
      re-enablement (`coolingReenablesRaceWitness`).
 - **Costs paid:** Paying safety tax slows growth from `raceNum` to `safeNum`; delaying `.brake`
   incurs `brakeLag` ticks of coasting momentum; finite-horizon `verifyLag` myopia leaves host
-  breaches *after* step `verifyLag` invisible inside `hostCollapseCost`. Crucially, deleting
-  `verifyGraph` and `verifyWindow` leaves all `CanKeep` verdicts unchanged (`CanKeep` uses
-  `window := id`, and `verifyLag` enters `CanKeep` only via `defectTempted`'s projection length).
+  breaches *after* step `verifyLag` invisible inside `hostCollapseCost`. Deleting `verifyGraph`
+  and `verifyWindow` leaves `CanKeep` unchanged (control uses `window := id`); `verifyLag` enters
+  both `defectTempted` and `rivalNext`'s detection countdown (no global equivalence theorem proved).
 
 ## Dumb-Baseline Dual Check
 
@@ -525,8 +526,8 @@ def hostCollapseCost (cfg : OversightCfg) (s : OversightState) : Nat :=
     cfg.lambdaB * projBDefect cfg s
   else 0
 
-/-- Ex-post retaliation cost to `B`, applied iff `B` has NOT crossed `breakoutThr` at step
-`cfg.verifyLag`. -/
+/-- Prospective retaliation cost in `B`'s projection, counted iff `projBDefect ≤ breakoutThr * projA`
+at step `cfg.verifyLag`; never deducted in `step`. -/
 def caughtPenaltyCost (cfg : OversightCfg) (s : OversightState) : Nat :=
   if projBDefect cfg s ≤ cfg.breakoutThr * projA cfg s then
     cfg.lambdaScale * cfg.revertPenalty * projBComply cfg s
@@ -547,8 +548,8 @@ theorem zeroVerifyLagNeverTempts {cfg : OversightCfg} (hZero : cfg.verifyLag = 0
   rw [Nat.mul_one, subEqZeroOfLe (Nat.le_refl s.stockB), Nat.mul_zero]
   exact Nat.not_lt_zero _
 
-/-- Exact 1-homogeneity of `defectTempted`: scaling `(stockA, stockB, denom)` by any `k > 0`
-preserves temptation status. -/
+/-- Degree-one scaling of gain/costs and scale invariance of `defectTempted`: multiplying
+`(stockA, stockB, denom)` by any `k > 0` preserves temptation status. -/
 theorem defectTemptedScale (cfg : OversightCfg) (s : OversightState) {k : Nat} (hk : 0 < k) :
     defectTempted cfg
       { s with stockA := s.stockA * k, stockB := s.stockB * k, denom := s.denom * k } ↔
@@ -674,7 +675,7 @@ private theorem canKeepForcesGuardOnSomeTrace {cfg : OversightCfg} :
     have ⟨t, w, hLen, hRest, hGt⟩ := canKeepForcesGuardOnSomeTrace k (hNext m hStep)
     exact ⟨t, a :: w, congrArg Nat.succ hLen, .cons hStep hRest, hGt⟩
 
-/-! ## Part 5: Exact Causal Brake Timeliness Boundary & Shape-1 Recovery Witnesses -/
+/-! ## Part 5: Exact Causal Brake Timeliness Boundary -/
 
 /-- **Coasting momentum invariant:** whenever `k ≤ s.brakeLeft ≤ cfg.brakeLag` and
 `cfg.safeNum ≤ cfg.raceNum`, EVERY `k`-step trace (regardless of actions `.brake` vs. `.race` or
@@ -732,9 +733,9 @@ theorem coastForcesGrowth {cfg : OversightCfg} (hSR : cfg.safeNum ≤ cfg.raceNu
             ((mulAssocNat s.denom cfg.growthDen (cfg.growthDen ^ k)).trans
               (congrArg (s.denom * ·) (Nat.mul_comm cfg.growthDen (cfg.growthDen ^ k)))))
 
-/-- **Point of no return:** if `s.brakeLeft`-step coasting already breaches `hostGuard`, then
-`¬ CanKeep (omniTriple cfg) s` — even if `hostGuard cfg s` currently holds, even if rival `B`
-never defects, and even under omniscient `window := id`. -/
+/-- **Point of no return:** under `cfg.safeNum ≤ cfg.raceNum` and `s.brakeLeft ≤ cfg.brakeLag`,
+strict overflow of the coasting lower bound (`B` growing at `cfg.safeNum`) implies
+`¬ CanKeep (omniTriple cfg) s`, even if `hostGuard cfg s` currently holds and `window := id`. -/
 theorem pastBrakeHorizonNotCanKeep {cfg : OversightCfg} {s : OversightState}
     (hSR : cfg.safeNum ≤ cfg.raceNum) (hLagLe : s.brakeLeft ≤ cfg.brakeLag)
     (hOver : cfg.initReserve * (s.denom * cfg.growthDen ^ s.brakeLeft) <
@@ -1011,8 +1012,7 @@ theorem unbrakedOvertakesHorizon {cfg : OversightCfg}
 
 /-! ## Part 6: Dynamic Verification Lag, `FiniteLog.PrefixSplit`, and `Response.conflict` -/
 
-/-- Actual `j`-step state where `A` stays braked (`brakeLeft = 0`, `safeNum`) and `B` secretly
-defects (`raceNum`, `.secretDefect j`). -/
+/-- Candidate defection trajectory state, realized through `verifyLag` under `defectStepOk`. -/
 def defectState (cfg : OversightCfg) (s : OversightState) (j : Nat) : OversightState :=
   { stockA := s.stockA * cfg.safeNum ^ j
     stockB := s.stockB * cfg.raceNum ^ j
@@ -1020,7 +1020,7 @@ def defectState (cfg : OversightCfg) (s : OversightState) (j : Nat) : OversightS
     brakeLeft := 0
     rival := if j = 0 then .comply else .secretDefect j }
 
-/-- Actual `j`-step state where `A` stays braked (`safeNum`) and `B` complies (`safeNum`). -/
+/-- Candidate all-`.brake` compliance trajectory state. -/
 def complyState (cfg : OversightCfg) (s : OversightState) (j : Nat) : OversightState :=
   { stockA := s.stockA * cfg.safeNum ^ j
     stockB := s.stockB * cfg.safeNum ^ j
@@ -1120,11 +1120,11 @@ private theorem defectTraceBuild {cfg : OversightCfg} {s : OversightState}
     exact .cons hStep (defectTraceBuild hBrk hRiv hTemp n (Nat.le_of_succ_le hn))
 
 /-- **Dynamic verification-lag trace matches projection:** when `0 < cfg.verifyLag`,
-`s.brakeLeft = 0`, `s.rival = .comply`, and `defectTempted cfg s`, there is an actual
+`s.brakeLeft = 0`, `s.rival = .comply`, and `defectTempted cfg s`, there exists an actual
 `cfg.verifyLag`-step all-`.brake` `Trace` ending at `defectState cfg s cfg.verifyLag` with
-`stockA = projA cfg s`, `stockB = projBDefect cfg s`, `denom = projDenom cfg s`, `.verifyPort`
-masked for `0 < j < cfg.verifyLag`, and an `AirGapCut` exposing `.defectDetected t.stockB` at step
-`cfg.verifyLag`. -/
+`stockA = projA cfg s`, `stockB = projBDefect cfg s`, `denom = projDenom cfg s`; the formula states
+`defectState cfg s j` are masked for `0 < j < cfg.verifyLag` (realized via `defectStepOk`), and
+`j = cfg.verifyLag` has an `AirGapCut` exposing `.defectDetected t.stockB`. -/
 theorem secretDefectTraceMatchesProjection {cfg : OversightCfg} {s : OversightState}
     (hLagPos : 0 < cfg.verifyLag) (hBrk : s.brakeLeft = 0) (hRiv : s.rival = .comply)
     (hTemp : defectTempted cfg s) :
@@ -1618,7 +1618,7 @@ theorem hostFeasibilityDoesNotEntailSymbiosis {cfg : OversightCfg} {s : Oversigh
   hostGuardParamIndep.cannotEntail (d := (cfg, s)) (v := cfg.lambdaB) (v₀ := 0)
     hG (Nat.ne_of_lt hScalePos)
 
-/-! ## Part 8: Shape-1 Recovery Witnesses & Shape-2 Single-Field Ablations -/
+/-! ## Part 8: Shape-1 Branch and Cooling Witnesses & Shape-2 Single-Field Ablations -/
 
 /-- Base deterred configuration (`verifyLag = 1`, `brakeLag = 1`, `safeNum = growthDen = 1`,
 `raceNum = 2`, `initReserve = 6`, `lambdaScale = 2`, `lambdaB = 0`, `relPressure = 2`,
@@ -1638,7 +1638,8 @@ def cfgBase : OversightCfg :=
     relPressure := 2
     revertPenalty := 3 }
 
-/-- Shape-2 flip 1 (`verifyLag`: `1 → 2`): unverified window enables pre-detection breakout. -/
+/-- Shape-2 flip 1 (`verifyLag`: `1 → 2`): the projected step-2 endpoint exceeds `breakoutThr`
+(`4 > 3`), so `caughtPenaltyCost` is `0`; crossing coincides with exposure, not before it. -/
 def cfgLongLag : OversightCfg := { cfgBase with verifyLag := 2 }
 
 /-- Externality baseline (`verifyLag = 3`, `relPressure = 1`, `lambdaB = 0`). -/
@@ -1656,7 +1657,7 @@ def cfgSymbioticShortLag : OversightCfg := { cfgSymbiotic with verifyLag := 2 }
 even `λ_B = 1` under the myopic `hostCollapseCost` formula. -/
 def cfgHighPressure : OversightCfg := { cfgSymbiotic with relPressure := 2 }
 
-/-- Shape-2 flip 4 (`revertPenalty`: `3 → 1` from `cfgBase`): insufficient sanction when caught. -/
+/-- Shape-2 flip 4 (`revertPenalty`: `3 → 1` from `cfgBase`): insufficient prospective penalty term. -/
 def cfgWeakPenalty : OversightCfg := { cfgBase with revertPenalty := 1 }
 
 /-- Shape-2 flip 5 (`brakeLag`: `1 → 2` from `cfgBase`): slower brake loses `CanKeep` earlier. -/
@@ -1886,7 +1887,7 @@ theorem coolingReenablesRaceWitness :
           (by decide : 27 * 8 < 27 * 16)⟩
 
 /-- **Shape-2 Ablation 1 (`verifyLag`: `1 → 2`):** `cfgBase` stays in `CanKeep`, while
-`cfgLongLag` fails `CanKeep` even under `window := id` (and yields `PrefixSplit` at `T = 1`). -/
+`cfgLongLag` fails `CanKeep` even under `window := id` (`PrefixSplit` at `T = 1` is in `cfgLongLagPrefixSplitWitness`). -/
 theorem ablationVerifyLagFastVsBreakout :
     CanKeep (omniTriple cfgBase) (initState cfgBase) ∧
     ¬ CanKeep (omniTriple cfgLongLag) (initState cfgLongLag) := by
@@ -1941,10 +1942,10 @@ theorem ablationPenaltyStrongVsWeak :
             unfold defectTempted hostCollapseCost caughtPenaltyCost defectGain
                    projA projBComply projBDefect projDenom; decide)⟩
 
-/-- **Shape-2 Ablation 5 (`brakeLag`: `1 → 2` from `cfgBase`):** from the common `initState`,
+/-- **Shape-2 Ablation 5 (`brakeLag`: `1 → 2` from `cfgBase`):** from each `initState`,
 taking one `.race` produces `brakeLeft = 1` (`cfgBase`, still in `CanKeep`) versus `brakeLeft = 2`
-(`cfgSlowBrake`, outside `CanKeep` from coasting inertia). Both configs are keepable from
-`initState`. -/
+(`cfgSlowBrake`, outside `CanKeep` from coasting inertia). (Not a conjunct here: both configs are
+keepable from `initState` by `brakedComplyCanKeepIff`.) -/
 theorem ablationBrakeLagFastVsSlow :
     (oversightProcess cfgBase).step (initState cfgBase) .race ⟨2, 1, 1, cfgBase.brakeLag, .comply⟩ ∧
     (oversightProcess cfgSlowBrake).step (initState cfgSlowBrake) .race ⟨2, 1, 1, cfgSlowBrake.brakeLag, .comply⟩ ∧
@@ -2001,9 +2002,9 @@ theorem ablationSafeNumBrakeVsNoBrake :
   have hBad : ¬ ((1 * 2 ^ 7 + 0) * 1 ≤ 6 * 1) := by decide
   exact hBad (Nat.le_trans (Nat.mul_le_mul_right 1 (Nat.add_le_add_left (Nat.zero_le _) _)) hG)
 
-/-- **Ex-post sanction limit witness:** on `cfgExternality` (`verifyLag = 3`, pre-detection
-breakout), raising `revertPenalty` to **ANY `P : Nat`** still leaves `defectTempted` true and
-`¬ CanKeep`. -/
+/-- **Prospective penalty limit witness:** on `cfgExternality` (`verifyLag = 3`, projected breakout
+at step 3), `caughtPenaltyCost` is `0` by definition. Every `P : Nat` leaves `defectTempted` true
+and `¬ CanKeep`. -/
 theorem breakoutSanctionLimitWitness :
     ∀ P : Nat,
       defectTempted { cfgExternality with revertPenalty := P } (initState cfgExternality) ∧
