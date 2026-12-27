@@ -24,6 +24,11 @@ with a valid small positive-volume cut, `(1 / 2) * cheegerConstant W ^ 2 ≤ spe
 **Main theorem.** `equivariantHebbianFlowConstPreservesExpander`: under constant (unbroken)
 activity, the block-free permutation-equivariant local Hebbian flow strictly preserves global
 permutation symmetry, all conductances, and every expander lower bound `IsExpander W₀ φ₀`.
+**Main theorem.** `equivariantHebbianFlowDecayExpanderFloor`: under any activity stream whose
+pairwise squared spread decays geometrically as `(r ^ 2) ^ t * D` (`0 ≤ r < 1`, `0 ≤ D`), the
+block-free permutation-equivariant local Hebbian flow preserves a uniform expander floor
+`exp (-(γH * D / (1 - r ^ 2))) * φ₀` for all `T` with no index-map or partition assumption
+(supporting world-coupled flows such as `WorldCoupledGenesisBridge`).
 **Main theorem.** `equivariantHebbianFlowCondensation`: given a separated upstream activity stream
 `ActivityClusterSeparated (actSeq s) B ε δ` with `0 ≤ ε < δ`, the exact same block-free
 permutation-equivariant local rule exponentially drives `conductance (W_t) B`,
@@ -2646,6 +2651,190 @@ theorem equivariantHebbianFlowConstPreservesExpander {V : Type*} [Fintype V] [De
   intro B hB hC
   rw [equivariantHebbianFlowConstPreservesConductance hκ W₀ hConst t B]
   exact hExp B hB hC
+
+/-- Pointwise upper bound on `equivariantHebbianFlow`: since every local Hebbian attenuation
+factor is at most `κ`, weights grow by at most `κ ^ T`. -/
+theorem equivariantHebbianFlowUpper {V : Type*} {κ γH : ℝ}
+    (hκ : 0 ≤ κ) (hγH : 0 ≤ γH) {W₀ : V → V → ℝ} (hNonneg : ∀ u v, 0 ≤ W₀ u v)
+    (actSeq : ℕ → V → ℝ) (T : ℕ) (u v : V) :
+    equivariantHebbianFlow κ γH W₀ actSeq T u v ≤ κ ^ T * W₀ u v := by
+  induction T with
+  | zero =>
+    unfold equivariantHebbianFlow
+    simp
+  | succ k ih =>
+    unfold equivariantHebbianFlow equivariantHebbianStep
+    have hDenGe : 1 ≤ 1 + γH * (actSeq k u - actSeq k v) ^ 2 := by
+      have hProd : 0 ≤ γH * (actSeq k u - actSeq k v) ^ 2 := mul_nonneg hγH (sq_nonneg _)
+      linarith
+    have hFacLe : κ / (1 + γH * (actSeq k u - actSeq k v) ^ 2) ≤ κ :=
+      div_le_self hκ hDenGe
+    have hPrevNonneg : 0 ≤ equivariantHebbianFlow κ γH W₀ actSeq k u v :=
+      equivariantHebbianFlowNonneg hκ hγH hNonneg actSeq k u v
+    calc
+      (κ / (1 + γH * (actSeq k u - actSeq k v) ^ 2)) *
+          equivariantHebbianFlow κ γH W₀ actSeq k u v
+          ≤ κ * equivariantHebbianFlow κ γH W₀ actSeq k u v :=
+            mul_le_mul_of_nonneg_right hFacLe hPrevNonneg
+      _ ≤ κ * (κ ^ k * W₀ u v) := mul_le_mul_of_nonneg_left ih hκ
+      _ = κ ^ (k + 1) * W₀ u v := by rw [pow_succ']; ring
+
+/-- Pointwise exponential lower bound on `equivariantHebbianFlow`: if the pairwise squared
+activity spread at step `t` is bounded uniformly by `b t`, then every weight stays above
+`κ ^ T * exp (-(γH * ∑ t < T, b t)) * W₀ u v`. -/
+theorem equivariantHebbianFlowLowerExp {V : Type*} {κ γH : ℝ}
+    (hκ : 0 < κ) (hγH : 0 ≤ γH) {W₀ : V → V → ℝ} (hNonneg : ∀ u v, 0 ≤ W₀ u v)
+    (actSeq : ℕ → V → ℝ) (b : ℕ → ℝ)
+    (hb : ∀ t u v, (actSeq t u - actSeq t v) ^ 2 ≤ b t) (T : ℕ) (u v : V) :
+    κ ^ T * Real.exp (-(γH * ∑ t ∈ Finset.range T, b t)) * W₀ u v ≤
+      equivariantHebbianFlow κ γH W₀ actSeq T u v := by
+  induction T with
+  | zero =>
+    unfold equivariantHebbianFlow
+    simp
+  | succ k ih =>
+    unfold equivariantHebbianFlow equivariantHebbianStep
+    have hDenPos : 0 < 1 + γH * (actSeq k u - actSeq k v) ^ 2 := by
+      have hP : 0 ≤ γH * (actSeq k u - actSeq k v) ^ 2 := mul_nonneg hγH (sq_nonneg _)
+      linarith
+    have hDenLeExp : 1 + γH * (actSeq k u - actSeq k v) ^ 2 ≤ Real.exp (γH * b k) := by
+      have h1 : 1 + γH * (actSeq k u - actSeq k v) ^ 2 ≤ 1 + γH * b k := by
+        linarith [mul_le_mul_of_nonneg_left (hb k u v) hγH]
+      have h2 : 1 + γH * b k ≤ Real.exp (γH * b k) := by
+        linarith [Real.add_one_le_exp (γH * b k)]
+      exact le_trans h1 h2
+    have hFacGe : κ * Real.exp (-(γH * b k)) ≤
+        κ / (1 + γH * (actSeq k u - actSeq k v) ^ 2) := by
+      rw [Real.exp_neg, ← div_eq_mul_inv]
+      exact div_le_div_of_nonneg_left hκ.le hDenPos hDenLeExp
+    have hPrevNonneg :
+        0 ≤ κ ^ k * Real.exp (-(γH * ∑ t ∈ Finset.range k, b t)) * W₀ u v :=
+      mul_nonneg (mul_nonneg (pow_nonneg hκ.le k) (Real.exp_pos _).le) (hNonneg u v)
+    have hProd := mul_le_mul hFacGe ih hPrevNonneg
+      (div_nonneg hκ.le hDenPos.le)
+    have hLhsEq :
+        κ ^ (k + 1) * Real.exp (-(γH * ∑ t ∈ Finset.range (k + 1), b t)) * W₀ u v =
+        (κ * Real.exp (-(γH * b k))) *
+          (κ ^ k * Real.exp (-(γH * ∑ t ∈ Finset.range k, b t)) * W₀ u v) := by
+      rw [Finset.sum_range_succ, mul_add, neg_add, Real.exp_add, pow_succ']
+      ring
+    rw [hLhsEq]
+    exact hProd
+
+/-- **Geometrically decaying activity spread preserves a uniform expander floor forever:**
+for any finite vertex type `V`, any non-negative initial expander `IsExpander W₀ φ₀` (`φ₀ > 0`),
+and any activity stream `actSeq : ℕ → V → ℝ` whose pairwise squared spread decays as
+`(actSeq t u - actSeq t v) ^ 2 ≤ (r ^ 2) ^ t * D` (`0 ≤ r < 1`, `0 ≤ D`), the cumulative
+Hebbian attenuation across all steps `T : ℕ` is bounded by `exp (γH * D / (1 - r ^ 2))`.
+Consequently, `equivariantHebbianFlow κ γH W₀ actSeq T` remains a strict `c * φ₀`-expander
+for all `T`, with `c = exp (-(γH * D / (1 - r ^ 2))) > 0`, and never condenses a low-leakage
+spectral blanket. Partition-free and index-map-free, suitable for direct reuse by
+`WorldCoupledGenesisBridge` and other coupled dynamics. -/
+theorem equivariantHebbianFlowDecayExpanderFloor {V : Type*} [Fintype V] [DecidableEq V]
+    {W₀ : V → V → ℝ} (hNonneg : ∀ u v, 0 ≤ W₀ u v)
+    {φ₀ : ℝ} (hφ₀ : 0 < φ₀) (hExp : IsExpander W₀ φ₀)
+    {κ γH r D : ℝ} (hκ : 0 < κ) (hγH : 0 ≤ γH)
+    (hr0 : 0 ≤ r) (hr1 : r < 1) (hD : 0 ≤ D)
+    {actSeq : ℕ → V → ℝ}
+    (hDecay : ∀ t u v, (actSeq t u - actSeq t v) ^ 2 ≤ (r ^ 2) ^ t * D) :
+    let c := Real.exp (-(γH * D / (1 - r ^ 2)))
+    0 < c ∧
+    ∀ T : ℕ, IsExpander (equivariantHebbianFlow κ γH W₀ actSeq T) (c * φ₀) := by
+  intro c
+  have hr2Nonneg : 0 ≤ r ^ 2 := sq_nonneg r
+  have hr2_lt1 : r ^ 2 < 1 := by nlinarith
+  have h1mr2_pos : 0 < 1 - r ^ 2 := by linarith
+  have hcPos : 0 < c := Real.exp_pos _
+  refine ⟨hcPos, fun T S hS hSc => ?_⟩
+  let b : ℕ → ℝ := fun t => (r ^ 2) ^ t * D
+  have hGeomLe : ∑ t ∈ Finset.range T, b t ≤ D / (1 - r ^ 2) := by
+    have hFactor : ∑ t ∈ Finset.range T, b t =
+        (∑ t ∈ Finset.range T, (r ^ 2) ^ t) * D := by
+      dsimp only [b]
+      rw [Finset.sum_mul]
+    rw [hFactor, geom_sum_eq (ne_of_lt hr2_lt1)]
+    have hFrac : ((r ^ 2) ^ T - 1) / (r ^ 2 - 1) ≤ 1 / (1 - r ^ 2) := by
+      have hRew : ((r ^ 2) ^ T - 1) / (r ^ 2 - 1) = (1 - (r ^ 2) ^ T) / (1 - r ^ 2) := by
+        have hNe1 : r ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr (ne_of_lt hr2_lt1)
+        have hNe2 : 1 - r ^ 2 ≠ 0 := h1mr2_pos.ne'
+        field_simp [hNe1, hNe2]
+        ring
+      rw [hRew]
+      exact div_le_div_of_nonneg_right (by linarith [pow_nonneg hr2Nonneg T]) h1mr2_pos.le
+    calc
+      ((r ^ 2) ^ T - 1) / (r ^ 2 - 1) * D
+          ≤ (1 / (1 - r ^ 2)) * D := mul_le_mul_of_nonneg_right hFrac hD
+      _ = D / (1 - r ^ 2) := by ring
+  have hcLeExp : c ≤ Real.exp (-(γH * ∑ t ∈ Finset.range T, b t)) := by
+    apply Real.exp_le_exp.mpr
+    have hMul : γH * ∑ t ∈ Finset.range T, b t ≤ γH * (D / (1 - r ^ 2)) :=
+      mul_le_mul_of_nonneg_left hGeomLe hγH
+    have hEq : γH * (D / (1 - r ^ 2)) = γH * D / (1 - r ^ 2) := by ring
+    linarith
+  have hPointLow : ∀ u v : V,
+      c * κ ^ T * W₀ u v ≤ equivariantHebbianFlow κ γH W₀ actSeq T u v := by
+    intro u v
+    have hL := equivariantHebbianFlowLowerExp hκ hγH hNonneg actSeq b hDecay T u v
+    have hM : c * κ ^ T * W₀ u v ≤
+        κ ^ T * Real.exp (-(γH * ∑ t ∈ Finset.range T, b t)) * W₀ u v := by
+      have h1 : c * κ ^ T ≤ κ ^ T * Real.exp (-(γH * ∑ t ∈ Finset.range T, b t)) := by
+        rw [mul_comm (κ ^ T)]
+        exact mul_le_mul_of_nonneg_right hcLeExp (pow_nonneg hκ.le T)
+      exact mul_le_mul_of_nonneg_right h1 (hNonneg u v)
+    exact le_trans hM hL
+  have hPointUp : ∀ u v : V,
+      equivariantHebbianFlow κ γH W₀ actSeq T u v ≤ κ ^ T * W₀ u v :=
+    equivariantHebbianFlowUpper hκ.le hγH hNonneg actSeq T
+  have hCutLow : c * κ ^ T * cutFlux W₀ S ≤
+      cutFlux (equivariantHebbianFlow κ γH W₀ actSeq T) S := by
+    unfold cutFlux
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun u _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun v _ => hPointLow u v
+  have hVolUp : vol (equivariantHebbianFlow κ γH W₀ actSeq T) S ≤ κ ^ T * vol W₀ S := by
+    unfold vol deg
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun u _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun v _ => hPointUp u v
+  have hVolLow : c * κ ^ T * vol W₀ S ≤ vol (equivariantHebbianFlow κ γH W₀ actSeq T) S := by
+    unfold vol deg
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun u _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun v _ => hPointLow u v
+  have hCond0 : φ₀ ≤ conductance W₀ S := hExp S hS hSc
+  have hVol0Pos : 0 < vol W₀ S := by
+    by_contra hLe
+    have hNonnegVol : 0 ≤ vol W₀ S :=
+      Finset.sum_nonneg fun u _ => Finset.sum_nonneg fun v _ => hNonneg u v
+    have hZero : vol W₀ S = 0 := le_antisymm (not_lt.mp hLe) hNonnegVol
+    unfold conductance at hCond0
+    rw [hZero, div_zero] at hCond0
+    linarith
+  have hκTPos : 0 < κ ^ T := pow_pos hκ T
+  have hVolTPos : 0 < vol (equivariantHebbianFlow κ γH W₀ actSeq T) S := by
+    have hP : 0 < c * κ ^ T * vol W₀ S := mul_pos (mul_pos hcPos hκTPos) hVol0Pos
+    linarith
+  have hCutTNonneg : 0 ≤ cutFlux (equivariantHebbianFlow κ γH W₀ actSeq T) S :=
+    cutFluxNonneg (equivariantHebbianFlowNonneg hκ.le hγH hNonneg actSeq T) S
+  have hStep1 :
+      (c * κ ^ T * cutFlux W₀ S) / (κ ^ T * vol W₀ S) ≤
+        cutFlux (equivariantHebbianFlow κ γH W₀ actSeq T) S / (κ ^ T * vol W₀ S) :=
+    div_le_div_of_nonneg_right hCutLow (mul_pos hκTPos hVol0Pos).le
+  have hStep2 :
+      cutFlux (equivariantHebbianFlow κ γH W₀ actSeq T) S / (κ ^ T * vol W₀ S) ≤
+        cutFlux (equivariantHebbianFlow κ γH W₀ actSeq T) S /
+          vol (equivariantHebbianFlow κ γH W₀ actSeq T) S :=
+    div_le_div_of_nonneg_left hCutTNonneg hVolTPos hVolUp
+  have hSimp : (c * κ ^ T * cutFlux W₀ S) / (κ ^ T * vol W₀ S) = c * conductance W₀ S := by
+    unfold conductance
+    field_simp [hκTPos.ne', hVol0Pos.ne']
+  have hMulCond : c * φ₀ ≤ c * conductance W₀ S :=
+    mul_le_mul_of_nonneg_left hCond0 hcPos.le
+  unfold conductance
+  linarith
 
 /-- Cluster-separation predicate on an upstream activity profile `act : V → ℝ`:
 within-cluster spread is at most `ε` on both `B` and `Bᶜ`, while cross-cluster separation is at
