@@ -1,0 +1,520 @@
+name: Test
+
+permissions:
+  contents: read
+  id-token: write
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        required: true
+        description: "GitHub ref to use"
+        type: string
+      version:
+        required: true
+        description: "Version to produce"
+        type: string
+      platform:
+        description: "OS to run tests on, e.g.: ubuntu-latest"
+        required: true
+        type: string
+
+      test-name:
+        description: "Name of the test to run"
+        required: true
+        type: string
+      test-command:
+        description: Test command to run
+        required: true
+        type: string
+      is-integration-test:
+        description: Whether to download and install build artifacts
+        required: false
+        default: false
+        type: boolean
+      is-performance-test:
+        description: Whether to download and install build artifacts for performance tests
+        required: false
+        default: false
+        type: boolean
+      enable-coverage:
+        description: "Collects coverage stats; requires cov-enabled builds"
+        default: false
+        required: false
+        type: boolean
+      test-retries:
+        description: "How often tests are retried"
+        default: 0
+        required: false
+        type: number
+
+      version-set:
+        required: false
+        description: "Set of language versions to use for builds, lints, releases, etc."
+        type: string
+        # Example provided for illustration, this value is derived by scripts/get-job-matrix.py build
+        default: |
+          {
+            "dotnet": "8.0.x",
+            "go": "1.18.x",
+            "nodejs": "20.x",
+            "python": "3.9.x"
+          }
+      continue-on-error:
+        description: "Whether to continue running the job if the step fails"
+        required: false
+        default: false
+        type: boolean
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PULUMI_VERSION: ${{ inputs.version }}
+  PULUMI_TEST_OWNER: "moolumi"
+  PULUMI_TEST_ORG: "moolumi"
+  PULUMI_TEST_USE_NPM: "true"
+  # Release builds use the service, PR checks and snapshots will use the local backend if possible.
+  PULUMI_TEST_USE_SERVICE: ${{ !contains(inputs.version, '-') }}
+  # We're hitting a lot of github limits because of deploytest trying to auto install plugins, skip that for now.
+  PULUMI_DISABLE_AUTOMATIC_PLUGIN_ACQUISITION: "true"
+  PYTHON: python
+  UV_PYTHON_PREFERENCE: only-system
+  GO_TEST_PARALLELISM: 8
+  GO_TEST_PKG_PARALLELISM: 2
+  GO_TEST_SHUFFLE: off
+  PULUMI_TEST_RETRIES: ${{ inputs.test-retries }}
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+  DOTNET_ROLL_FORWARD: "Major"
+  SEGMENT_DOWNLOAD_TIMEOUT_MIN: 10
+  ESC_ACTION_ENVIRONMENT: pulumi/github-secrets/pulumi-pulumi
+  ESC_ACTION_EXPORT_ENVIRONMENT_VARIABLES: PULUMI_ACCESS_TOKEN=PULUMI_PROD_ACCESS_TOKEN,OTEL_EXPORTER_OTLP_ENDPOINT
+  # Pull requests from forks get no OIDC token, so they cannot fetch secrets from ESC. Tests that
+  # need a secret skip when this is true and fail when it is not.
+  PULUMI_CI_SECRETS_UNAVAILABLE: ${{ github.event.pull_request.head.repo.fork == true }}
+
+jobs:
+  test:
+    name: ${{ inputs.test-name }}
+    env:
+      PULUMI_HOME: ${{ github.workspace }}/home
+      TEST_ALL_DEPS: ""
+      # Point $TMP and $TEMP to the value of `runner.temp` on Windows. This ensures that our Go tests which use
+      # os.MkdirTemp create their test environments in this directory. This directory is on the D: drive, as opposed to
+      # the C: drive for the default temp directory, and IO seems to be massively faster on that drive.
+      # Note: Windows will first use $TMP, then fallback to $TEMP. We set both here for consistency.
+      # Similarly, we set GOPATH and GOCACHE to be on the D: drive, so ProgramTest with the Go language runtime will
+      # also run on the D: drive, see pkg/testing/integration/program.go#L1990.
+      TMP: ${{ contains(inputs.platform, 'windows') && 'D:/a/_temp' || '' }}
+      TEMP: ${{ contains(inputs.platform, 'windows') && 'D:/a/_temp' || '' }}
+      GOPATH: ${{ contains(inputs.platform, 'windows') && 'D:/go' || '' }}
+      GOCACHE: ${{ contains(inputs.platform, 'windows') && 'D:/go-build-cache' || '' }}
+
+    runs-on: ${{ inputs.platform }}
+
+    timeout-minutes: 70
+    continue-on-error: ${{ inputs.continue-on-error }}
+    steps:
+      - name: Authenticate with Pulumi Cloud
+        id: pulumi-auth
+        if: env.PULUMI_CI_SECRETS_UNAVAILABLE != 'true'
+        uses: pulumi/auth-actions@40602447438aac90bca2b87b4528a81120a388b1 # main
+        with:
+          organization: pulumi
+          requested-token-type: urn:pulumi:token-type:access_token:organization
+          export-environment-variables: false
+      - name: Fetch secrets from ESC
+        id: esc-secrets
+        if: env.PULUMI_CI_SECRETS_UNAVAILABLE != 'true'
+        uses: pulumi/esc-action@eec71a90d9989af7ff14bd700b83fc72fae36119 # v4
+        with:
+          pulumi-access-token: ${{ steps.pulumi-auth.outputs.pulumi-access-token }}
+      # Create a coverage file to register a testing job was started.
+      # This artifact will be overwritten with "OK" at the end of the job.
+      - name: Write test started file
+        shell: bash
+        run: |
+          HASH=$(echo '${{ inputs.test-name }}-${{ inputs.is-integration-test && 'integration' || 'unit' }}' | git hash-object --literally --stdin | awk '{ print $1 }')
+          echo "TEST_HASH_ID=${HASH}" >> "$GITHUB_ENV"
+      - name: "Windows cache workaround"
+        # https://github.com/actions/cache/issues/752#issuecomment-1222415717
+        # but only modify the path by adding tar.exe
+        if: ${{ runner.os == 'Windows' }}
+        env:
+          TOOL_BIN: ${{ runner.temp }}/tar-bin
+        run: |
+          set -x
+          mkdir -p "${TOOL_BIN}"
+          cp "C:/Program Files/Git/usr/bin/tar.exe" "${TOOL_BIN}"
+          PATH="${TOOL_BIN}:${PATH}"
+          echo "$TOOL_BIN" | tee -a "$GITHUB_PATH"
+          command -v tar
+          tar --version
+      - name: Reduce Windows test parallelism
+        if: ${{ runner.os == 'Windows' }}
+        run: |
+          {
+            echo "GO_TEST_PARALLELISM=4"
+            echo "GO_TEST_PKG_PARALLELISM=1"
+            echo "GO_TEST_RACE=false"
+          } >> "$GITHUB_ENV"
+          # For debugging:
+          ps aux
+      - name: Install tsc on windows and macos
+        if: ${{ runner.os == 'windows' || runner.os == 'macOS' }}
+        run: |
+          npm install typescript -g
+      - name: "macOS use coreutils"
+        if: ${{ runner.os == 'macOS' }}
+        run: |
+          set -x
+          brew install coreutils
+          echo "/usr/local/opt/coreutils/libexec/gnubin" | tee -a "$GITHUB_PATH"
+          command -v bash
+          bash --version
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Configure dependency cooldown
+        uses: ./.github/actions/dependency-cooldown
+      # Frees ~24GiB; test jobs run out of disk otherwise (#17470). The bulk of
+      # the cleanup runs in the background, overlapping the setup steps below.
+      # The "Wait for disk cleanup" step joins it before tests run.
+      - if: contains(inputs.platform, 'ubuntu')
+        name: Free Disk Space (Ubuntu)
+        run: ./.github/scripts/free-disk-space start
+      - name: Setup versioning env vars
+        env:
+          version: ${{ inputs.version }}
+        run: |
+          ./scripts/versions.sh | tee -a "$GITHUB_ENV"
+      - name: Enable code coverage
+        if: ${{ inputs.enable-coverage }}
+        run: |
+          echo "PULUMI_TEST_COVERAGE_PATH=$(pwd)/coverage" >> "$GITHUB_ENV"
+          # Post integration test coverage to a temporary directory.
+          # This will be merged at a later step. Note that we can't
+          # use $GOCOVERDIR here, because Go overwrites that env
+          # variable when the '-cover' flag is used. Use
+          # $PULUMI_GOCOVERDIR instead, which the integration tests
+          # then turn into $GOCOVERDIR.  See also https://github.com/golang/go/issues/66225.
+          #
+          # Also set `GOCOVERDIR` for tests that don't use `go test` (e.g.
+          # automation API tests)
+          coverdir="$(mktemp -d)"
+          echo "PULUMI_GOCOVERDIR=$coverdir" >> "$GITHUB_ENV"
+          echo "GOCOVERDIR=$coverdir" >> "$GITHUB_ENV"
+      - name: Configure Go Cache Key
+        env:
+          CACHE_KEY: "${{ fromJson(inputs.version-set).go }}-${{ runner.os }}-${{ runner.arch }}"
+        run: echo "$CACHE_KEY" > .gocache.tmp
+      - uses: actions/setup-go@v6
+        id: setup-go
+        env:
+          SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+        with:
+          go-version: ${{ fromJson(inputs.version-set).go }}
+          check-latest: true
+          cache: true
+          cache-dependency-path: |
+            pkg/go.sum
+            .gocache.tmp
+      - name: Prime Go cache
+        if: ${{ ! steps.setup-go.outputs.cache-hit }}
+        # Compile every test to ensure we populate a good cache entry. The
+        # sdk is also built with -trimpath: the Go language host compiles
+        # test programs with -trimpath (see compileProgram in
+        # sdk/go/pulumi-language-go), and Go's build cache keys entries on
+        # build flags — without these entries the first program build in a
+        # job rebuilds the SDK's whole dependency graph mid-test. Persisted
+        # caches saved before this line existed lack the entries and never
+        # heal on their own; delete them (or otherwise rotate the cache key)
+        # so every matrix cell re-primes.
+        run: |
+          ( cd sdk && go test -run "_________" ./... )
+          ( cd pkg && go test -run "_________" ./... )
+          ( cd sdk && go build -trimpath ./... )
+      - name: Install delve
+        run: |
+          go install github.com/go-delve/delve/cmd/dlv@latest
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: sdk/python/uv.lock
+      - name: Set up Python ${{ fromJson(inputs.version-set).python }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ fromJson(inputs.version-set).python }}
+      - name: Set up DotNet ${{ fromJson(inputs.version-set).dotnet }}
+        uses: ./.github/actions/retry
+        with:
+          action: actions/setup-dotnet@v5
+          with: |
+            dotnet-version: ${{ fromJson(inputs.version-set).dotnet }}
+            dotnet-quality: ga
+      - name: Set up Node ${{ fromJson(inputs.version-set).nodejs }}
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ fromJson(inputs.version-set).nodejs }}
+          cache: npm
+          cache-dependency-path: sdk/nodejs/package-lock.json
+      - name: Set up JDK 11
+        uses: actions/setup-java@v5
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+      - name: Uninstall pre-installed Pulumi (windows)
+        if: inputs.platform == 'windows-latest'
+        run: |
+          if command -v pulumi.exe; then
+            echo "Deleting pulumi"
+            rm -rf "$(command -v pulumi.exe)/../pulumi*"
+          fi
+      - name: Install npm, yarn and pnpm
+        run: |
+          # npm added min-release-age-exclude in 11.17.0. Use a compatible npm 11 version so the
+          # cooldown and first-party exceptions work across every Node.js version in the matrix.
+          npm install -g yarn pnpm@11 npm@^11.17.0
+      - name: Install bun
+        uses: ./.github/actions/retry
+        with:
+          action: oven-sh/setup-bun@v2
+          with: |
+            bun-version: 1.4.3
+      - name: Install Python deps
+        run: |
+          python -m pip install --upgrade pip requests wheel urllib3 chardet build
+      - name: Install Poetry
+        run: python -m pip install poetry
+      - name: Setup git
+        run: |
+          git config --global user.email "you@example.com"
+          git config --global user.name "Your Name"
+      - name: Set Go Dep path
+        run: |
+          echo "PULUMI_GO_DEP_ROOT=$(dirname "$(pwd)")" | tee -a "${GITHUB_ENV}"
+      - name: Install gotestsum
+        uses: ./.github/actions/retry
+        with:
+          action: jaxxstorm/action-install-gh-release@v3.0.0
+          with: |
+            repo: gotestyourself/gotestsum
+            tag: v1.13.0
+            cache: enable
+          attempt_limit: 3
+          attempt_delay: 5000
+      - name: Install goteststats
+        uses: ./.github/actions/retry
+        with:
+          action: jaxxstorm/action-install-gh-release@v3.0.0
+          with: |
+            repo: pulumi/goteststats
+            tag: v0.0.7
+            cache: enable
+          attempt_limit: 3
+          attempt_delay: 5000
+      - name: Generate artifact name
+        if: ${{ inputs.is-integration-test || inputs.is-performance-test }}
+        id: goenv
+        shell: bash
+        run: |
+          echo "CLI-TARGET=$(go env GOOS)-$(go env GOARCH)" >> "${GITHUB_OUTPUT}"
+
+      # Ensure tests do not rely on pre-installed packages in CI. Unit tests must run absent a local
+      # Pulumi install, and integration tests must only test the version built by CI.
+      - name: Remove Pre-installed Pulumi
+        env:
+          RUNNER_OS: ${{ runner.os }}
+        run: |
+          EXT=""
+          if [ "$RUNNER_OS" == "Windows" ]; then
+            EXT=".exe"
+          fi
+
+          if command -v "pulumi${EXT}"; then
+            PULUMI_INSTALL_DIR=$(dirname "$(command -v "pulumi${EXT}")")
+            echo "Deleting Pulumi"
+            rm -v "$PULUMI_INSTALL_DIR"/pulumi*
+          fi
+
+      # Integration and performance test only steps:
+      - name: Download pulumi-${{ steps.goenv.outputs.cli-target }}
+        if: ${{ inputs.is-integration-test }}
+        uses: ./.github/actions/retry
+        with:
+          action: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+          with: |
+            name: artifacts-cli-${{ steps.goenv.outputs.cli-target }}-integration
+            path: artifacts/cli
+      - name: Download pulumi-${{ steps.goenv.outputs.cli-target }}
+        if: ${{ inputs.is-performance-test }}
+        uses: ./.github/actions/retry
+        with:
+          action: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+          with: |
+            name: artifacts-cli-${{ steps.goenv.outputs.cli-target }}-perf
+            path: artifacts/cli
+      - name: Install Pulumi Go Binaries
+        if: ${{ inputs.is-integration-test || inputs.is-performance-test }}
+        run: |
+          echo "Checking contents of $PWD/artifacts/cli"
+          find "$PWD/artifacts/cli"
+          TMPDIR="$(mktemp -d)"
+
+          mkdir -p bin
+
+          # Extract files to temporary directory.
+          #
+          # TODO[https://github.com/actions/runner-images/issues/15504]: Windows runner images do not ship `unzip`.
+          find "$PWD/artifacts/cli" -name '*.zip' -print0 -exec python -m zipfile -e {} "$TMPDIR" \;
+          find "$PWD/artifacts/cli" -name '*.tar.gz' -print0 -exec tar -xzvf {} -C "$TMPDIR" \;
+
+          # Windows .zip files have an extra "bin" path part, support both:
+          if [ -d "$TMPDIR/pulumi/bin" ]; then
+            mv "${TMPDIR}/pulumi/bin/"* "$PWD/bin/"
+          else
+            mv "${TMPDIR}/pulumi/"* "$PWD/bin/"
+          fi
+
+          echo "Checking contents of $PWD/bin"
+          find "$PWD/bin"
+
+          LOCAL_PATH=$(./scripts/normpath "${{ github.workspace }}/bin")
+          echo "Adding LOCAL_PATH=$LOCAL_PATH to PATH"
+          echo "$LOCAL_PATH" >> "$GITHUB_PATH"
+
+        # /end integration and performance test steps
+      - name: Verify Pulumi Version
+        run: |
+          command -v pulumi || echo "no pulumi"
+          pulumi version    || echo "no pulumi"
+      - name: Ensure dependencies for the Node SDK
+        run: |
+          cd sdk/nodejs
+          make ensure
+      - name: Build the Node SDK
+        run: |
+          cd sdk/nodejs
+          make build_package
+          cd bin
+          npm link
+          yarn link
+          bun link
+      - name: Ensure dependencies for the Python SDK
+        run: |
+          cd sdk/python
+          make ensure
+      - name: Set PULUMI_ACCEPT if version-set is not current
+        if: ${{ fromJson(inputs.version-set).name != 'current' }}
+        run: echo "PULUMI_ACCEPT=TRUE" >> "${GITHUB_ENV}"
+      - name: Create GCP service account key file
+        run: |
+          echo -n '${{ steps.esc-secrets.outputs.GCP_SERVICE_ACCOUNT }}' > '${{ runner.temp }}/application_default_credentials.json'
+      - if: contains(inputs.platform, 'ubuntu')
+        name: Wait for disk cleanup (Ubuntu)
+        run: ./.github/scripts/free-disk-space wait
+      - name: run tests "${{ inputs.test-command }}"
+        id: test
+        run: ${{ inputs.test-command }}
+        continue-on-error: ${{ inputs.continue-on-error }}
+        env:
+          AZURE_TENANT_ID: ${{ steps.esc-secrets.outputs.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ steps.esc-secrets.outputs.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ steps.esc-secrets.outputs.AZURE_CLIENT_SECRET }}
+          AZURE_STORAGE_SAS_TOKEN: ${{ steps.esc-secrets.outputs.AZURE_STORAGE_SAS_TOKEN }}
+          PULUMI_NODE_MODULES: ${{ runner.temp }}/opt/pulumi/node_modules
+          PULUMI_ROOT: ${{ runner.temp }}/opt/pulumi
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/application_default_credentials.json
+          AWS_ACCESS_KEY: ${{ steps.esc-secrets.outputs.AWS_CI_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ steps.esc-secrets.outputs.AWS_CI_ACCESS_SECRET }}
+          DOTNET_VERSION: ${{ fromJson(inputs.version-set).dotnet }}
+      - name: Convert Node coverage data
+        if: ${{ inputs.platform != 'windows-latest' }}
+        run: |
+          cd sdk/nodejs
+          if [ -e .nyc_output ]; then
+            UUID=$(python -c "import uuid; print(str(uuid.uuid4()).replace('-', '').lower())")
+            COVERAGE_PATH="${PULUMI_TEST_COVERAGE_PATH:-./coverage}"
+            npx nyc report -r cobertura --report-dir "$COVERAGE_PATH"
+            mv "$COVERAGE_PATH/cobertura-coverage.xml" "$COVERAGE_PATH/cobertura-coverage-$UUID.xml"
+          fi
+      - name: Merge integration test code coverage
+        if: ${{ inputs.enable-coverage }}
+        continue-on-error: true
+        run: |
+          # Merge coverage data from coverage-instrumented binaries
+          # if available.
+          if [ -n "$(ls -A "$PULUMI_GOCOVERDIR")" ]; then
+            # Cross-platform way to get milliseconds since Unix epoch.
+            UUID=$(python -c "import uuid; print(str(uuid.uuid4()).replace('-', '').lower())")
+
+            # First merge coverage data to resolve incompatibilities between different coverage files
+            MERGED_DIR=$(mktemp -d)
+            if go tool covdata merge -i="$PULUMI_GOCOVERDIR" -o="$MERGED_DIR" 2>/dev/null; then
+              # If merge succeeds, convert merged data to text format
+              go tool covdata textfmt -i="$MERGED_DIR" -o="$PULUMI_TEST_COVERAGE_PATH/integration-$UUID.cov"
+            else
+              # If merge fails (e.g., incompatible coverage data), try direct conversion
+              # and if that also fails, skip coverage collection for this run
+              go tool covdata textfmt -i="$PULUMI_GOCOVERDIR" -o="$PULUMI_TEST_COVERAGE_PATH/integration-$UUID.cov" 2>/dev/null
+            fi
+            rm -rf "$MERGED_DIR"
+          fi
+      - name: Upload code coverage
+        uses: ./.github/actions/retry
+        if: ${{ inputs.enable-coverage }}
+        continue-on-error: true
+        with:
+          action: actions/upload-artifact@v7
+          with: |
+            name: coverage-${{ env.TEST_HASH_ID }}
+            overwrite: true
+            path: |
+              coverage/*
+              !coverage/.gitkeep
+      - name: Upload codecov test results
+        uses: codecov/test-results-action@47f89e9acb64b76debcd5ea40642d25a4adced9f # v1
+        continue-on-error: true
+        with:
+          directory: junit/
+          fail_ci_if_error: false
+          # Codecov accepts uploads without a token only for "<owner>:<branch>" branches.
+          override_branch: ${{ github.event_name == 'merge_group' && 'master' || (github.event.pull_request.head.repo.fork && github.event.pull_request.head.label) || github.head_ref }}
+          verbose: true
+          token: ${{ steps.esc-secrets.outputs.CODECOV_TOKEN }}
+      - name: Summarize Test Time by Package
+        continue-on-error: true
+        env:
+          RUNNER_OS: ${{ runner.os }}
+        run: |
+          mkdir -p test-results
+          touch test-results/empty.json # otherwise goteststats fails below when no files match
+          # Remove output lines, they make analysis slower & could leak logs:
+          if [ "$RUNNER_OS" == "macOS" ]; then
+            # It's just another case of BSD sed, GNU sed.
+            sed -i '' -e '/"Action":"output"/d' ./test-results/*.json
+          else
+            sed -i'' -e '/"Action":"output"/d' ./test-results/*.json
+          fi
+
+          goteststats -statistic pkg-time test-results/*.json
+      - name: Summarize Test Times by Individual Test
+        continue-on-error: true
+        run: |
+          goteststats -statistic test-time test-results/*.json | head -n 100
+          exit_status=$?
+          # Ignore SIGPIPE (exit status 141)
+          if [[ exit_status -eq 0 || exit_status -eq 141 ]]; then true; else exit $exit_status; fi
+      - name: Upload artifacts
+        if: ${{ always() }}
+        uses: ./.github/actions/retry
+        with:
+          action: actions/upload-artifact@v7
+          with: |
+            name: gotestsum-test-results-${{ env.TEST_HASH_ID }}
+            overwrite: true
+            path: test-results/*.json

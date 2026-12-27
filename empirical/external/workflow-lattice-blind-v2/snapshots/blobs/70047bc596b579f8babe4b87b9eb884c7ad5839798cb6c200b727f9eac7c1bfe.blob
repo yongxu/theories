@@ -1,0 +1,41 @@
+name: Direct build
+
+on:
+  schedule:
+  # 1030 UTC every weekday
+  - cron: "30 10 * * 1-5"
+
+jobs:
+  pkg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.24"
+      - uses: jdx/mise-action@v2
+        with:
+          experimental: true
+      - name: Build
+        shell: bash
+        run: GOPROXY=direct SDKS="" make build
+  sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.24"
+
+      - uses: pulumi/actions@v6
+        with:
+          pulumi-version: dev
+
+      - name: Build
+        shell: bash
+        run: |
+          mkdir test
+          cd test
+          pulumi new random-go --generate-only --yes
+          go mod edit -replace github.com/pulumi/pulumi/sdk/v3=../sdk
+          GOPROXY=direct pulumi install

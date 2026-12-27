@@ -1,0 +1,47 @@
+name: autofix.ci # For security reasons, the workflow in which the autofix.ci action is used must be named "autofix.ci".
+
+permissions: {}
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths-ignore:
+      - "!.github/workflows/ci.yml"
+      - "!.github/actions/clone-submodules/action.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.ref_name != 'main' }}
+
+jobs:
+  autofix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: taiki-e/checkout-action@afad4df3ab3122b166e8226ac83be4d981fb64e8 # v1.3.2
+
+      - uses: oxc-project/setup-node@8958a8e040102244b619c4a94fccb657a44b1c21 # v1.0.6
+
+      - uses: oxc-project/setup-rust@c8224157c0bf235aabc633e8cd50d344f087a7de # v1.0.12
+        with:
+          restore-cache: true
+          cache-key: warm
+          tools: just,cargo-shear@1.9.0
+          components: rustfmt
+
+      - name: cargo-shear
+        id: shear
+        shell: bash
+        run: |
+          if ! cargo shear --fix; then
+            echo "shear=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Check and update lock file
+        run: cargo check --all-features --all-targets
+        if: ${{ steps.shear.outputs.shear == 'true' }}
+
+      - run: just fmt
+
+      - uses: autofix-ci/action@635ffb0c9798bd160680f18fd73371e355b85f27 # v1.3.2
+        with:
+          fail-fast: false

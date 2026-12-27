@@ -1,0 +1,78 @@
+name: Create or Update Release PR
+
+on:
+  workflow_dispatch:
+    inputs:
+      stable_sdk_release:
+        type: choice
+        description: 'Stable SDK packages (./packages/*)'
+        default: 'inherit'
+        options:
+          - inherit # no release unless required by other settings
+          - patch
+          - minor
+      experimental_release:
+        type: choice
+        description: 'Experimental packages (./experimental/packages/*)'
+        default: 'inherit'
+        options:
+          - inherit # matches stable SDK if released, otherwise no release
+          - patch
+          - minor
+      api_release:
+        type: choice
+        description: 'API package (./api) - makes stable SDK and experimental inherit the bump'
+        default: 'inherit'
+        options:
+          - inherit # no release
+          - patch
+          - minor
+      semconv_release:
+        type: choice
+        description: 'Semantic Conventions package (./semantic-conventions)'
+        default: 'inherit'
+        options:
+          - inherit # no release
+          - patch
+          - minor
+
+permissions:
+  contents: read
+
+jobs:
+  create-or-update-release-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
+        id: otelbot-token
+        with:
+          app-id: ${{ vars.OTELBOT_JS_APP_ID }}
+          private-key: ${{ secrets.OTELBOT_JS_PRIVATE_KEY }}
+
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          token: ${{ steps.otelbot-token.outputs.token }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        with:
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+          node-version: "22.22.1" # pin to avoid bug in 22.22.2
+      - run: npm install -g npm@latest
+
+      - run: npm ci --ignore-scripts
+
+      - name: Create/Update Release PR
+        run: |
+          git config user.name otelbot
+          git config user.email 197425009+otelbot@users.noreply.github.com
+          npm run github:create_or_update_release_pr
+        env:
+          GITHUB_TOKEN: ${{ steps.otelbot-token.outputs.token }}
+          STABLE_SDK_RELEASE: ${{ github.event.inputs.stable_sdk_release }}
+          EXPERIMENTAL_RELEASE: ${{ github.event.inputs.experimental_release }}
+          API_RELEASE: ${{ github.event.inputs.api_release }}
+          SEMCONV_RELEASE: ${{ github.event.inputs.semconv_release }}
+          RELEASE_PR_REMOTE: origin

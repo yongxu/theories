@@ -1,0 +1,110 @@
+name: Pull Request
+
+permissions:
+  # To create a draft release.
+  contents: write
+  # To comment on PRs.
+  pull-requests: write
+  # To sign artifacts.
+  id-token: write
+
+on:
+  pull_request:
+    paths-ignore:
+      - "pkg/cmd/pulumi/neo/**"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      code: ${{ steps.changes.outputs.code }}
+    steps:
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
+        id: changes
+        with:
+          predicate-quantifier: every
+          filters: |
+            code:
+              - '!sdk/.version'
+              - '!CHANGELOG.md'
+              - '!changelog/**'
+
+  info:
+    name: info
+    needs: [changes]
+    if: ${{ needs.changes.outputs.code == 'true' }}
+    uses: ./.github/workflows/ci-info.yml
+    permissions:
+      contents: read
+    with:
+      ref: ${{ github.event.pull_request.head.sha }}
+      is-snapshot: true
+    secrets: inherit
+
+  ci:
+    name: CI
+    needs: [info]
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+      # To sign artifacts.
+      id-token: write
+      # To comment changelog style findings on PRs.
+      pull-requests: write
+    with:
+      ref: ${{ github.event.pull_request.head.sha }}
+      version: ${{ needs.info.outputs.version }}
+      lint: true
+      # codegen tests are not the fastest, but we want to run them
+      # on PR to get correct coverage numbers.
+      test-version-sets: >- # No newlines or trailing newline.
+        ${{
+          contains(github.event.pull_request.labels.*.name, 'ci/test')
+          && 'minimum current'
+          || 'current'
+        }}
+      integration-test-platforms: ubuntu-latest
+      acceptance-test-platforms: >- # No newlines or trailing newline.
+        ${{
+          contains(github.event.pull_request.labels.*.name, 'ci/test')
+          && 'macos-latest windows-latest'
+          || 'windows-latest'
+        }}
+      enable-coverage: true
+    secrets: inherit
+
+  performance-gate:
+    name: Performance Gate
+    needs: [info]
+    uses: ./.github/workflows/ci-performance-gate.yml
+    permissions:
+      contents: read
+      # To fetch secrets from ESC with OIDC.
+      id-token: write
+    with:
+      ref: ${{ github.ref }}
+      version: ${{ needs.info.outputs.version }}
+      test-version-sets: 'minimum current'
+      performance-test-platforms: ubuntu-latest
+    secrets: inherit
+
+  ci-ok:
+    name: ci-ok
+    needs: [changes, ci, performance-gate]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: File filter failed
+        if: needs.changes.result != 'success'
+        run: exit 1
+      - name: CI failed
+        if: ${{ needs.changes.outputs.code == 'true' && needs.ci.result != 'success' }}
+        run: exit 1
+      - name: CI succeeded
+        run: exit 0

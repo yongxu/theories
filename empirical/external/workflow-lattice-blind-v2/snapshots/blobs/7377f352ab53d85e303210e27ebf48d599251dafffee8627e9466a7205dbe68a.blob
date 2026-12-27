@@ -1,0 +1,30 @@
+# Run `cargo-llvm-lines` for finding out bloat generic functions
+
+name: Cargo LLVM Lines
+
+permissions: {}
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  bloat:
+    name: Cargo LLVM Lines
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1.4.2
+
+      - uses: oxc-project/setup-rust@23f38cfb0c04af97a055f76acee94d5be71c7c82 # v1.0.16
+
+      - name: Install cargo-llvm-lines
+        uses: taiki-e/install-action@055f5df8c3f65ea01cd41e9dc855becd88953486 # v2.75.18
+        with:
+          tool: cargo-llvm-lines
+
+      - name: Run
+        run: cargo llvm-lines -p oxc_parser | head -20 > $GITHUB_STEP_SUMMARY

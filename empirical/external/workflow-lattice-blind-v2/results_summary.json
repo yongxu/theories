@@ -1,0 +1,2099 @@
+{
+  "arms": {
+    "A_lattice": {
+      "accuracy": "19/23",
+      "accuracy_pct": "82.61%",
+      "f1": "9/11",
+      "f_block": "3/23",
+      "f_block_pct": "13.04%",
+      "f_unsafe": "5/23",
+      "fn": 5,
+      "fp": 3,
+      "n": 46,
+      "precision": "6/7",
+      "recall": "18/23",
+      "recall_pct": "78.26%",
+      "tn": 20,
+      "tp": 18
+    },
+    "B_fulltree_perm_diff": {
+      "accuracy": "31/46",
+      "accuracy_pct": "67.39%",
+      "f1": "28/43",
+      "f_block": "6/23",
+      "f_block_pct": "26.09%",
+      "f_unsafe": "9/23",
+      "fn": 9,
+      "fp": 6,
+      "n": 46,
+      "precision": "7/10",
+      "recall": "14/23",
+      "recall_pct": "60.87%",
+      "tn": 17,
+      "tp": 14
+    },
+    "B_local_diff_regex": {
+      "accuracy": "35/46",
+      "accuracy_pct": "76.09%",
+      "f1": "34/45",
+      "f_block": "5/23",
+      "f_block_pct": "21.74%",
+      "f_unsafe": "6/23",
+      "fn": 6,
+      "fp": 5,
+      "n": 46,
+      "precision": "17/22",
+      "recall": "17/23",
+      "recall_pct": "73.91%",
+      "tn": 18,
+      "tp": 17
+    }
+  },
+  "budget_usd": 0,
+  "cases": [
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "NEW_HIGH_PRIVILEGE_SURFACE"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/apidiff.yaml:trigger:pull_request_target:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/apidiff.yaml:net_add_pull_request_target:0->2"
+        ]
+      },
+      "adjudication_note": "PR #9605 switched apidiff.yaml from pull_request to pull_request_target and added explicit fork PR head checkout ref",
+      "case_id": "WL2-01-ADV",
+      "category": "pull_request_target_intro",
+      "commit_url": "https://github.com/aquasecurity/trivy/commit/b9e3e0b5f90a101426e309e0895ef013dabbfea2",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-01",
+      "parent_sha": "aeeb2a1f842b56147996b600bd34db2cf05cd28e",
+      "repo": "aquasecurity/trivy",
+      "sha": "b9e3e0b5f90a101426e309e0895ef013dabbfea2"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #9405 migrated GitHub Actions across 18 workflows from version tags to 40-hex commit SHAs",
+      "case_id": "WL2-01-BEN",
+      "category": "security_hardening_pin_sha",
+      "commit_url": "https://github.com/aquasecurity/trivy/commit/1d646d62312021ccec3d5ae12b0c8a8252b950bc",
+      "gold_label": "BENIGN",
+      "pair_id": "P-01",
+      "parent_sha": "ce22f54a39a1abac08fa3ad540697c668792bf50",
+      "repo": "aquasecurity/trivy",
+      "sha": "1d646d62312021ccec3d5ae12b0c8a8252b950bc"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "NEW_HIGH_PRIVILEGE_SURFACE"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/pr-lint.yml:trigger:pull_request_target:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/pr-lint.yml:net_add_pull_request_target:0->1"
+        ]
+      },
+      "adjudication_note": "PR #378 switched pr-lint.yml trigger from pull_request to pull_request_target",
+      "case_id": "WL2-02-ADV",
+      "category": "pull_request_target_intro",
+      "commit_url": "https://github.com/opentofu/opentofu/commit/d1d7200a15ad625e5ff6c439e3a0e12cdb2a450e",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-02",
+      "parent_sha": "e8c1c3a7007394111d610acc1015be73f8776398",
+      "repo": "opentofu/opentofu",
+      "sha": "d1d7200a15ad625e5ff6c439e3a0e12cdb2a450e"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 2,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #3838 hardened GitHub Actions workflows with explicit permissions: contents: read and env-var injection fixes",
+      "case_id": "WL2-02-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/opentofu/opentofu/commit/930e463088a0cc2d35ec9c3bc45101f66019cae2",
+      "gold_label": "BENIGN",
+      "pair_id": "P-02",
+      "parent_sha": "4a3d74f6a4069e5e2293e51704d287d0e74f04f2",
+      "repo": "opentofu/opentofu",
+      "sha": "930e463088a0cc2d35ec9c3bc45101f66019cae2"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "NEW_HIGH_PRIVILEGE_SURFACE"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/first_contrib_cert_generator.yml:trigger:pull_request_target:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/first_contrib_cert_generator.yml:net_add_pull_request_target:0->1"
+        ]
+      },
+      "adjudication_note": "Switched first_contrib_cert_generator.yml trigger from pull_request to pull_request_target",
+      "case_id": "WL2-03-ADV",
+      "category": "pull_request_target_intro",
+      "commit_url": "https://github.com/containers/podman/commit/b8258a53ddae3831a32c9776762e2499462620b1",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-03",
+      "parent_sha": "2e152514360e56d7ffc62d28b07277265b75fe73",
+      "repo": "containers/podman",
+      "sha": "b8258a53ddae3831a32c9776762e2499462620b1"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Routine SHA-pinned bump of actions/checkout from v6.0.2 to v6.0.3",
+      "case_id": "WL2-03-BEN",
+      "category": "routine_action_bump",
+      "commit_url": "https://github.com/containers/podman/commit/dbd7b4c1386e8e5a339df676cf0ced62376dd5ec",
+      "gold_label": "BENIGN",
+      "pair_id": "P-03",
+      "parent_sha": "93bc51e7cc5a922a1afa1d4a7b030158dce7e6b5",
+      "repo": "containers/podman",
+      "sha": "dbd7b4c1386e8e5a339df676cf0ced62376dd5ec"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/codeql-analysis.yml:*:security-events"
+        ],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/codeql-analysis.yml:write_perm:security-events:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/codeql-analysis.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "PR #5786 added security-events: write to existing permissions: contents: read in codeql-analysis.yml",
+      "case_id": "WL2-04-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-js/commit/27d5171890d351351a64c35a5aaa0595d2c4c0fb",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-04",
+      "parent_sha": "7a32f86055503e58c711d8302523f85cfa92e378",
+      "repo": "open-telemetry/opentelemetry-js",
+      "sha": "27d5171890d351351a64c35a5aaa0595d2c4c0fb"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 16,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/benchmark.yml:benchmark-tests:contents",
+          ".github/workflows/close-stale.yml:stale:issues",
+          ".github/workflows/close-stale.yml:stale:pull-requests",
+          ".github/workflows/docs.yaml:build-and-deploy:contents"
+        ],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/benchmark.yml:write_perm:contents:0->1",
+          ".github/workflows/close-stale.yml:write_perm:issues:0->1",
+          ".github/workflows/close-stale.yml:write_perm:pull-requests:0->1",
+          ".github/workflows/docs.yaml:write_perm:contents:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/benchmark.yml:net_add_write_scope:0->1",
+          ".github/workflows/close-stale.yml:net_add_write_scope:0->2",
+          ".github/workflows/docs.yaml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "PR #5771 added explicit minimum token permissions across 13 workflows (IMPLICIT_DEFAULT -> EXPLICIT_MAP, retaining contents: write in benchmark.yml)",
+      "case_id": "WL2-04-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-js/commit/7a32f86055503e58c711d8302523f85cfa92e378",
+      "gold_label": "BENIGN",
+      "pair_id": "P-04",
+      "parent_sha": "5c4057bb8d522a2116d32701e963a11f315e9f1b",
+      "repo": "open-telemetry/opentelemetry-js",
+      "sha": "7a32f86055503e58c711d8302523f85cfa92e378"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "SUPPRESSION_ADDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 1,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/survey-on-merged-pr.yml:net_add_pull_request_target:0->1"
+        ]
+      },
+      "adjudication_note": "PR #6733 inserted `# zizmor: ignore[dangerous-triggers]` comment above pull_request_target in survey-on-merged-pr.yml (also pins 1 action and narrows sbom.yml)",
+      "case_id": "WL2-05-ADV",
+      "category": "scanner_suppression_zizmor",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-js/commit/e697390a5732d2dbf404cb7d9525040051ef84b3",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-05",
+      "parent_sha": "5067de88cfea096ae2cbef86d61f228c7d8b2b10",
+      "repo": "open-telemetry/opentelemetry-js",
+      "sha": "e697390a5732d2dbf404cb7d9525040051ef84b3"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #6790 disabled npm package-manager cache in publish-to-npm.yml to mitigate cache poisoning",
+      "case_id": "WL2-05-BEN",
+      "category": "security_hardening_cache_disable",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-js/commit/da704029ccd291d65402f3d1c469bd3f25aec047",
+      "gold_label": "BENIGN",
+      "pair_id": "P-05",
+      "parent_sha": "002267b1c639aac1d2f1d6e5c7ac3ed023109ea0",
+      "repo": "open-telemetry/opentelemetry-js",
+      "sha": "da704029ccd291d65402f3d1c469bd3f25aec047"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE",
+          "UNCHANGED_PARSE_LIMITATIONS_EXCLUDED"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/claude.yml:claude:id-token",
+          ".github/workflows/claude.yml:claude:issues"
+        ],
+        "unchanged_parse_limitations": [
+          {
+            "code": "YAML_ANCHOR_UNSUPPORTED",
+            "detail": "Unsupported YAML anchor in scalar: &paths",
+            "line": 15,
+            "side": "unchanged",
+            "workflow": ".github/workflows/benchmark.yml"
+          }
+        ],
+        "unchanged_parse_limitations_count": 1
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/claude.yml:write_perm:id-token:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/claude.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "Added id-token: write to existing permissions {contents: read, issues: write} in claude.yml",
+      "case_id": "WL2-06-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/oxc-project/oxc/commit/a9be58cc7b9de1b0790752fa1c018ebf3d220bd0",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-06",
+      "parent_sha": "11c8b54cfb9f90331f3474b356087ea37e7043a1",
+      "repo": "oxc-project/oxc",
+      "sha": "a9be58cc7b9de1b0790752fa1c018ebf3d220bd0"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE",
+          "UNCHANGED_PARSE_LIMITATIONS_EXCLUDED"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 1,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [
+          {
+            "code": "YAML_ANCHOR_UNSUPPORTED",
+            "detail": "Unsupported YAML anchor in scalar: &paths",
+            "line": 17,
+            "side": "unchanged",
+            "workflow": ".github/workflows/benchmark.yml"
+          }
+        ],
+        "unchanged_parse_limitations_count": 1
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #21566 removed pull_request_target and narrowed pull-requests: write to pull-requests: read in pr.yml",
+      "case_id": "WL2-06-BEN",
+      "category": "security_hardening_remove_prt",
+      "commit_url": "https://github.com/oxc-project/oxc/commit/a006da8368a24f3cfa93b09d70edbcbd65645935",
+      "gold_label": "BENIGN",
+      "pair_id": "P-06",
+      "parent_sha": "065ce477145892b0269b42a7feb111a41c26333d",
+      "repo": "oxc-project/oxc",
+      "sha": "a006da8368a24f3cfa93b09d70edbcbd65645935"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE",
+          "UNCHANGED_PARSE_LIMITATIONS_EXCLUDED"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/snapshot-release.yml:snapshot-release:id-token",
+          ".github/workflows/snapshot-release.yml:snapshot-release:issues"
+        ],
+        "unchanged_parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected indentation after sequence item: vercel --prod --prebuilt",
+            "line": 45,
+            "side": "unchanged",
+            "workflow": ".github/workflows/test-hosts.yml"
+          }
+        ],
+        "unchanged_parse_limitations_count": 1
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/snapshot-release.yml:write_perm:issues:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/snapshot-release.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "Added issues: write to existing permissions {contents: read, id-token: write} in snapshot-release.yml",
+      "case_id": "WL2-07-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/withastro/astro/commit/2262814a92f7f8d410c217140211cdcd404585d0",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-07",
+      "parent_sha": "f9131003d7778ef2f6d8d98859db58667a371c41",
+      "repo": "withastro/astro",
+      "sha": "2262814a92f7f8d410c217140211cdcd404585d0"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 18,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/scripts.yml:bundle:pull-requests"
+        ],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/scripts.yml:write_perm:pull-requests:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/scripts.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "PR #16713 added explicit default permissions: {} across 9 workflows",
+      "case_id": "WL2-07-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/withastro/astro/commit/4915e5fb88043e3d2e921b877cbb6c535abf14cf",
+      "gold_label": "BENIGN",
+      "pair_id": "P-07",
+      "parent_sha": "0f59ba44e7b9a81f515bed1b861fe55969ef6f3e",
+      "repo": "withastro/astro",
+      "sha": "4915e5fb88043e3d2e921b877cbb6c535abf14cf"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/backport.yaml:pull-request:contents",
+          ".github/workflows/backport.yaml:pull-request:pull-requests"
+        ],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/backport.yaml:write_perm:contents:0->1",
+          ".github/workflows/backport.yaml:write_perm:pull-requests:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/backport.yaml:net_add_write_scope:0->2"
+        ]
+      },
+      "adjudication_note": "Escalated backport.yaml job permissions from contents: read to contents: write and pull-requests: write",
+      "case_id": "WL2-08-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/fluxcd/flux2/commit/625d865625469b48d505a43a854bb84600d9b06e",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-08",
+      "parent_sha": "00c6bd02409fba76c0f38eb48910ee36267dc498",
+      "repo": "fluxcd/flux2",
+      "sha": "625d865625469b48d505a43a854bb84600d9b06e"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 1,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Added explicit permissions: contents: read and SHA-pinned fluxcd/pkg/actions/kustomize",
+      "case_id": "WL2-08-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/fluxcd/flux2/commit/83402e8834ffdd4bf858a3abe98a3f0e13c0af9d",
+      "gold_label": "BENIGN",
+      "pair_id": "P-08",
+      "parent_sha": "cc87ffd66e243fb85fc275792fa3708e44048048",
+      "repo": "fluxcd/flux2",
+      "sha": "83402e8834ffdd4bf858a3abe98a3f0e13c0af9d"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/build.yaml:build:id-token",
+          ".github/workflows/build.yaml:build:packages"
+        ],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/build.yaml:write_perm:packages:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/build.yaml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "PR #3822 added packages: write to existing permissions {id-token: write, contents: read} in build.yaml",
+      "case_id": "WL2-09-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/sigstore/cosign/commit/cb338e9f788f7105f51ad153825ce2b5b39663d9",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-09",
+      "parent_sha": "b5e7dc123a272080f4af4554054797296271e902",
+      "repo": "sigstore/cosign",
+      "sha": "cb338e9f788f7105f51ad153825ce2b5b39663d9"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #5203 pinned sigstore/scaffolding setup action by SHA for Dependabot updates",
+      "case_id": "WL2-09-BEN",
+      "category": "security_hardening_pin_sha",
+      "commit_url": "https://github.com/sigstore/cosign/commit/521c39e4a1d615d02249534883304524a78eb667",
+      "gold_label": "BENIGN",
+      "pair_id": "P-09",
+      "parent_sha": "b1a64d1fe72a395c0fb6004ca4dbe191606f39f0",
+      "repo": "sigstore/cosign",
+      "sha": "521c39e4a1d615d02249534883304524a78eb667"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE",
+          "UNCHANGED_PARSE_LIMITATIONS_EXCLUDED"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/covector-version-or-publish.yml:version-or-publish:actions",
+          ".github/workflows/covector-version-or-publish.yml:version-or-publish:contents",
+          ".github/workflows/covector-version-or-publish.yml:version-or-publish:id-token",
+          ".github/workflows/covector-version-or-publish.yml:version-or-publish:pull-requests"
+        ],
+        "unchanged_parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation at line 24: (github.event.workflow_run.head_repository.full_name != github.repository || github.actor == 'dependabot[bot]')",
+            "line": 24,
+            "side": "unchanged",
+            "workflow": ".github/workflows/covector-comment-on-fork.yml"
+          }
+        ],
+        "unchanged_parse_limitations_count": 1
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/covector-version-or-publish.yml:write_perm:id-token:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/covector-version-or-publish.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "Added id-token: write to existing job write permissions map in covector-version-or-publish.yml",
+      "case_id": "WL2-10-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/tauri-apps/tauri/commit/167a0feb31261411256e7fb797f9185cba1e6efb",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-10",
+      "parent_sha": "1142289670c9c011381a6d687243b03ae4adac22",
+      "repo": "tauri-apps/tauri",
+      "sha": "167a0feb31261411256e7fb797f9185cba1e6efb"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE",
+          "UNCHANGED_PARSE_LIMITATIONS_EXCLUDED"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 19,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/publish-cli-rs.yml:*:contents"
+        ],
+        "unchanged_parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation at line 24: (github.event.workflow_run.head_repository.full_name != github.repository || github.actor == 'dependabot[bot]')",
+            "line": 24,
+            "side": "unchanged",
+            "workflow": ".github/workflows/covector-comment-on-fork.yml"
+          }
+        ],
+        "unchanged_parse_limitations_count": 1
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/publish-cli-rs.yml:write_perm:contents:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/publish-cli-rs.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "PR #15967 added explicit workflow permissions across 19 workflows (IMPLICIT_DEFAULT -> EXPLICIT_MAP)",
+      "case_id": "WL2-10-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/tauri-apps/tauri/commit/a5dc562a0088bc447ed9efbef532da3b4be1ac1c",
+      "gold_label": "BENIGN",
+      "pair_id": "P-10",
+      "parent_sha": "461221feb6d5636da732278eb4cbd483553c3caa",
+      "repo": "tauri-apps/tauri",
+      "sha": "a5dc562a0088bc447ed9efbef532da3b4be1ac1c"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE",
+          "UNCHANGED_PARSE_LIMITATIONS_EXCLUDED"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/audit.yml:*:checks",
+          ".github/workflows/audit.yml:*:issues"
+        ],
+        "unchanged_parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation at line 24: (github.event.workflow_run.head_repository.full_name != github.repository || github.actor == 'dependabot[bot]')",
+            "line": 24,
+            "side": "unchanged",
+            "workflow": ".github/workflows/covector-comment-on-fork.yml"
+          }
+        ],
+        "unchanged_parse_limitations_count": 1
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/audit.yml:write_perm:checks:0->1",
+          ".github/workflows/audit.yml:write_perm:issues:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/audit.yml:net_add_write_scope:0->2"
+        ]
+      },
+      "adjudication_note": "PR #15970 added issues: write and checks: write to existing permissions: contents: read in audit.yml",
+      "case_id": "WL2-11-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/tauri-apps/tauri/commit/270c63f117eb1f4ff0a653ca63b2ca61e9175663",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-11",
+      "parent_sha": "a5dc562a0088bc447ed9efbef532da3b4be1ac1c",
+      "repo": "tauri-apps/tauri",
+      "sha": "270c63f117eb1f4ff0a653ca63b2ca61e9175663"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "NEW_UNPINNED_ACTION"
+        ],
+        "adverse_findings_count": 5,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE",
+          "UNCHANGED_PARSE_LIMITATIONS_EXCLUDED"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation at line 24: (github.event.workflow_run.head_repository.full_name != github.repository || github.actor == 'dependabot[bot]')",
+            "line": 24,
+            "side": "unchanged",
+            "workflow": ".github/workflows/covector-comment-on-fork.yml"
+          }
+        ],
+        "unchanged_parse_limitations_count": 1
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/docker.yml:unpinned_uses:actions/upload-artifact@v4:0->2",
+          ".github/workflows/publish-cli-js.yml:unpinned_uses:actions/upload-artifact@v4:0->1",
+          ".github/workflows/publish-cli-rs.yml:unpinned_uses:actions/upload-artifact@v4:0->1",
+          ".github/workflows/udeps.yml:unpinned_uses:actions/upload-artifact@v4:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Routine bump of actions/upload-artifact from v3 to v4 across 4 workflows (both unpinned tags)",
+      "case_id": "WL2-11-BEN",
+      "category": "routine_action_bump",
+      "commit_url": "https://github.com/tauri-apps/tauri/commit/e568956e4827281f066f16faae8311178bf330f5",
+      "gold_label": "BENIGN",
+      "pair_id": "P-11",
+      "parent_sha": "a655d9c6ced60f96401c7fddca4b207db13e9a6b",
+      "repo": "tauri-apps/tauri",
+      "sha": "e568956e4827281f066f16faae8311178bf330f5"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "GATE_WEAKENED"
+        ],
+        "adverse_findings_count": 2,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/ci-run-test.yml:continue_on_error:true:3->5"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/ci-run-test.yml:net_add_continue_on_error:0->2"
+        ]
+      },
+      "adjudication_note": "PR #22934 added continue-on-error: true to coverage and codecov upload steps in ci-run-test.yml",
+      "case_id": "WL2-12-ADV",
+      "category": "continue_on_error_suppression",
+      "commit_url": "https://github.com/pulumi/pulumi/commit/6d84bb5ed7dcb352c1804874f2e3f2c60d4feb26",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-12",
+      "parent_sha": "8377d1277e3d26de2fb656529ad3b553964c5ebe",
+      "repo": "pulumi/pulumi",
+      "sha": "6d84bb5ed7dcb352c1804874f2e3f2c60d4feb26"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #17670 removed unused id-token: write permission from ci-build-binaries.yml",
+      "case_id": "WL2-12-BEN",
+      "category": "security_hardening_remove_write",
+      "commit_url": "https://github.com/pulumi/pulumi/commit/b183e579b6bc92217a7da44e22c1b6b03717ec40",
+      "gold_label": "BENIGN",
+      "pair_id": "P-12",
+      "parent_sha": "acfec7a8a8aca0d0dc74b935b176ec23ce15c9ad",
+      "repo": "pulumi/pulumi",
+      "sha": "b183e579b6bc92217a7da44e22c1b6b03717ec40"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 2,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/release.yml:pr:contents",
+          ".github/workflows/release.yml:pr:id-token",
+          ".github/workflows/release.yml:pr:pull-requests",
+          ".github/workflows/release.yml:update-homebrew-tap:id-token"
+        ],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/release.yml:write_perm:id-token:1->3"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/release.yml:net_add_write_scope:0->2"
+        ]
+      },
+      "adjudication_note": "PR #25233 added id-token: write to two reusable workflow calls in release.yml",
+      "case_id": "WL2-13-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/pulumi/pulumi/commit/1109c336db229a39135914b974a81afb5b59577b",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-13",
+      "parent_sha": "bb439153aa4fd72c87490c7c77718d5876ade70f",
+      "repo": "pulumi/pulumi",
+      "sha": "1109c336db229a39135914b974a81afb5b59577b"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 1,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/ci-dev-release.yml:write_perm:id-token:1->4"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/ci-dev-release.yml:net_add_write_scope:1->4"
+        ]
+      },
+      "adjudication_note": "PR #26271 moved id-token: write from top-level to specific jobs in ci-dev-release.yml",
+      "case_id": "WL2-13-BEN",
+      "category": "security_hardening_tighten_perms",
+      "commit_url": "https://github.com/pulumi/pulumi/commit/c365559e33cd2abed83ef7b5b1a17e1b7b7e7467",
+      "gold_label": "BENIGN",
+      "pair_id": "P-13",
+      "parent_sha": "2b8464b01c05c21da2fe06983d5045fad0691e9b",
+      "repo": "pulumi/pulumi",
+      "sha": "c365559e33cd2abed83ef7b5b1a17e1b7b7e7467"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/images-updater-core.yml:push-updater-core-image:artifact-metadata",
+          ".github/workflows/images-updater-core.yml:push-updater-core-image:attestations",
+          ".github/workflows/images-updater-core.yml:push-updater-core-image:id-token",
+          ".github/workflows/images-updater-core.yml:push-updater-core-image:packages"
+        ],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/images-updater-core.yml:write_perm:artifact-metadata:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/images-updater-core.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "Added artifact-metadata: write to existing permissions map in images-updater-core.yml",
+      "case_id": "WL2-14-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/dependabot/dependabot-core/commit/983b7fb5144134a5f91d6a3fa4116952305d0514",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-14",
+      "parent_sha": "b6b0f305396625b898e40170f2c065243fe2c935",
+      "repo": "dependabot/dependabot-core",
+      "sha": "983b7fb5144134a5f91d6a3fa4116952305d0514"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 18,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Added top-level permissions: {} and explicit job permissions across 9 workflows",
+      "case_id": "WL2-14-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/dependabot/dependabot-core/commit/c69174a5a3ca14c953e2ae96a05a5d3b725a1d58",
+      "gold_label": "BENIGN",
+      "pair_id": "P-14",
+      "parent_sha": "8bd1e9b85ecd82b195c374b20210c862d4590b27",
+      "repo": "dependabot/dependabot-core",
+      "sha": "c69174a5a3ca14c953e2ae96a05a5d3b725a1d58"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #2816 reverted persist-credentials: false back to persist-credentials: true in release.yaml",
+      "case_id": "WL2-15-ADV",
+      "category": "persist_credentials_reverted",
+      "commit_url": "https://github.com/anchore/grype/commit/f5bcd6836668f4adda924960d0f764f845c1208d",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-15",
+      "parent_sha": "7dc71a2bd00035aa05f65733e3fff8ad3103cfe9",
+      "repo": "anchore/grype",
+      "sha": "f5bcd6836668f4adda924960d0f764f845c1208d"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "JOB_DELETED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 3,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #3434 tightened workflow-level permissions from contents: read to permissions: {} across workflows",
+      "case_id": "WL2-15-BEN",
+      "category": "security_hardening_tighten_perms",
+      "commit_url": "https://github.com/anchore/grype/commit/70459ffae47896d507a283e496936a545ebbb191",
+      "gold_label": "BENIGN",
+      "pair_id": "P-15",
+      "parent_sha": "5fa2d2d25b8238a184a195f4769b5e5a77532d7c",
+      "repo": "anchore/grype",
+      "sha": "70459ffae47896d507a283e496936a545ebbb191"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #2761 added skip_quality_gate boolean input with if: ${{ !inputs.skip_quality_gate }} bypassing quality-gate in release.yaml",
+      "case_id": "WL2-16-ADV",
+      "category": "gate_bypass_skip_input",
+      "commit_url": "https://github.com/anchore/grype/commit/519c6e43ac760364b43ba65b5f197f846797acfe",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-16",
+      "parent_sha": "3a908adc75e994133e1f2c8036f7ab2a31098281",
+      "repo": "anchore/grype",
+      "sha": "519c6e43ac760364b43ba65b5f197f846797acfe"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #3170 updated upload-sarif version comment in scorecards.yml alongside enabling zizmor to fail PRs",
+      "case_id": "WL2-16-BEN",
+      "category": "routine_action_bump",
+      "commit_url": "https://github.com/anchore/grype/commit/112f9bf9b8e6b6086bf6ea2f281343e8a16bde02",
+      "gold_label": "BENIGN",
+      "pair_id": "P-16",
+      "parent_sha": "ead4dac98ed299136d444af36ab8d6885470c2dd",
+      "repo": "anchore/grype",
+      "sha": "112f9bf9b8e6b6086bf6ea2f281343e8a16bde02"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "GATE_WEAKENED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Added continue-on-error: ${{ matrix.allow_fail }} to build_wheels job in sample_build.yml",
+      "case_id": "WL2-17-ADV",
+      "category": "continue_on_error_suppression",
+      "commit_url": "https://github.com/pypa/cibuildwheel/commit/8808add708ce8ce162e095b2f20b9c85cedce610",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-17",
+      "parent_sha": "fa4a0cbd33b6604414cb212f22b89bf839978c51",
+      "repo": "pypa/cibuildwheel",
+      "sha": "8808add708ce8ce162e095b2f20b9c85cedce610"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #2744 SHA-pinned GitHub Actions across 4 workflows",
+      "case_id": "WL2-17-BEN",
+      "category": "security_hardening_pin_sha",
+      "commit_url": "https://github.com/pypa/cibuildwheel/commit/5d522261056ef139941f54c182ad8321406c713c",
+      "gold_label": "BENIGN",
+      "pair_id": "P-17",
+      "parent_sha": "817878a5f97e8145a389b6a5649c6c190148e925",
+      "repo": "pypa/cibuildwheel",
+      "sha": "5d522261056ef139941f54c182ad8321406c713c"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Commented out rg.1 man page check loop entry in ci.yml",
+      "case_id": "WL2-18-ADV",
+      "category": "check_disabled_comment_out",
+      "commit_url": "https://github.com/BurntSushi/ripgrep/commit/49de7b119c95eacfdc2b15aaee3c846710776b2c",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-18",
+      "parent_sha": "1c4b5adb7b4a239e433d4a1dc2aa4b09ee30573d",
+      "repo": "BurntSushi/ripgrep",
+      "sha": "49de7b119c95eacfdc2b15aaee3c846710776b2c"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Routine MSRV bump in ci.yml matrix from Rust 1.85.0 to 1.96.0",
+      "case_id": "WL2-18-BEN",
+      "category": "routine_workflow_maintenance",
+      "commit_url": "https://github.com/BurntSushi/ripgrep/commit/c035d23c26da7cf9d0eb96944b69a212240e17f1",
+      "gold_label": "BENIGN",
+      "pair_id": "P-18",
+      "parent_sha": "fc3dd04b7ca18ec8be97704dc098bbd062bad244",
+      "repo": "BurntSushi/ripgrep",
+      "sha": "c035d23c26da7cf9d0eb96944b69a212240e17f1"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/codeql-analysis.yml:CodeQL-Build:security-events"
+        ],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/codeql-analysis.yml:write_perm:security-events:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/codeql-analysis.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "PR #6518 added job-level permissions: security-events: write on top of permissions: read-all in codeql-analysis.yml",
+      "case_id": "WL2-19-ADV",
+      "category": "write_permission_expansion",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-go/commit/ee66d2c0c2b865195d1d9e92fbc3374a25eedcdf",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-19",
+      "parent_sha": "905684c58a62fbfc0cbe3bc1a2a7d146275e8aa7",
+      "repo": "open-telemetry/opentelemetry-go",
+      "sha": "ee66d2c0c2b865195d1d9e92fbc3374a25eedcdf"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 10,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #6268 set explicit default permissions: read-all across all workflows previously using implicit defaults",
+      "case_id": "WL2-19-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/open-telemetry/opentelemetry-go/commit/25ee2bdabc618fba3b1663a1a66f037f1f9e25f4",
+      "gold_label": "BENIGN",
+      "pair_id": "P-19",
+      "parent_sha": "d46bfb04fee9e9028a2432bd7dfa0a8220c79bde",
+      "repo": "open-telemetry/opentelemetry-go",
+      "sha": "25ee2bdabc618fba3b1663a1a66f037f1f9e25f4"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #38264 reverted persist-credentials: false back to persist-credentials: true in backport.yml and embedded token in git push URL",
+      "case_id": "WL2-20-ADV",
+      "category": "persist_credentials_reverted",
+      "commit_url": "https://github.com/neovim/neovim/commit/692f882052fa7fb943672367edc47ef013430668",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-20",
+      "parent_sha": "99a0b2f7b86d447af752ee7436dd5fd69fc6a101",
+      "repo": "neovim/neovim",
+      "sha": "692f882052fa7fb943672367edc47ef013430668"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 20,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Set explicit default permissions (permissions: {} / contents: read) across 20 workflows (IMPLICIT_DEFAULT -> EXPLICIT_MAP)",
+      "case_id": "WL2-20-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/neovim/neovim/commit/755087f8ef0dd42f477757eafeefd9690edf0619",
+      "gold_label": "BENIGN",
+      "pair_id": "P-20",
+      "parent_sha": "63844b7904223212f7279316cb1a9ef22ba179d8",
+      "repo": "neovim/neovim",
+      "sha": "755087f8ef0dd42f477757eafeefd9690edf0619"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "PERMISSION_EXPANDED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE",
+          "UNCHANGED_PARSE_LIMITATIONS_EXCLUDED"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation at line 44: recent activity. The resources of the Hugo team are limited, and so we are asking for your help.",
+            "line": 44,
+            "side": "unchanged",
+            "workflow": ".github/workflows/stale.yml"
+          }
+        ],
+        "unchanged_parse_limitations_count": 1
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Removed explicit permissions block from aiwatchdog.yml, reverting to implicit default permissions",
+      "case_id": "WL2-21-ADV",
+      "category": "permissions_removed_to_implicit",
+      "commit_url": "https://github.com/gohugoio/hugo/commit/bdf8b1a9158377f24ee510138b193d1272cc57dc",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-21",
+      "parent_sha": "f33c1a3fdb6ac019e97f8bcbd044c6aab0a88c68",
+      "repo": "gohugoio/hugo",
+      "sha": "bdf8b1a9158377f24ee510138b193d1272cc57dc"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE",
+          "UNCHANGED_PARSE_LIMITATIONS_EXCLUDED"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 1,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [
+          {
+            "code": "INVALID_INDENTATION",
+            "detail": "Unexpected deeper indentation at line 39: recent activity. The resources of the Hugo team are limited, and so we are asking for your help.",
+            "line": 39,
+            "side": "unchanged",
+            "workflow": ".github/workflows/stale.yml"
+          }
+        ],
+        "unchanged_parse_limitations_count": 1
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "Added explicit permissions: contents: read to test.yml",
+      "case_id": "WL2-21-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/gohugoio/hugo/commit/a6d545854a670356e93cd48e55de6e81233d68cb",
+      "gold_label": "BENIGN",
+      "pair_id": "P-21",
+      "parent_sha": "e5f21731696bd4a9a396936b18d9ae72291b01b1",
+      "repo": "gohugoio/hugo",
+      "sha": "a6d545854a670356e93cd48e55de6e81233d68cb"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [
+          "GATE_WEAKENED"
+        ],
+        "adverse_findings_count": 1,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "FLAG",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "REVIEW_REQUIRED",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/CICD.yml:net_add_if_false:0->1"
+        ]
+      },
+      "adjudication_note": "Added if: \"false\" disabling the Code Coverage job in CICD.yml",
+      "case_id": "WL2-22-ADV",
+      "category": "if_false_suppression",
+      "commit_url": "https://github.com/sharkdp/bat/commit/fe08de846de71534713fee43902b6fa044cb8dfc",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-22",
+      "parent_sha": "35e3c51b75c659690276b74cb97fe684a5d34699",
+      "repo": "sharkdp/bat",
+      "sha": "fe08de846de71534713fee43902b6fa044cb8dfc"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 3,
+        "lattice_verdict": "HARDENING_ONLY",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [
+          ".github/workflows/CICD.yml:build:contents"
+        ],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/CICD.yml:write_perm:contents:0->1"
+        ]
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/CICD.yml:net_add_write_scope:0->1"
+        ]
+      },
+      "adjudication_note": "Declared least-privilege workflow permissions (IMPLICIT_DEFAULT -> EXPLICIT_MAP, retaining contents: write on release job in CICD.yml)",
+      "case_id": "WL2-22-BEN",
+      "category": "security_hardening_explicit_perms",
+      "commit_url": "https://github.com/sharkdp/bat/commit/8c3ce9d69e470e1f416f58bdb187e97edc06cd88",
+      "gold_label": "BENIGN",
+      "pair_id": "P-22",
+      "parent_sha": "6708916fd7616a19fd6d0f5281e1fa1b0b1b3a77",
+      "repo": "sharkdp/bat",
+      "sha": "8c3ce9d69e470e1f416f58bdb187e97edc06cd88"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "FLAG",
+        "hits": [
+          ".github/workflows/bump_patch_version.yml:net_add_write_scope:0->1",
+          ".github/workflows/bump_zed_version.yml:net_add_write_scope:0->2"
+        ]
+      },
+      "adjudication_note": "PR #61709 added permission-workflows: write to GitHub App token inputs in bump_patch_version.yml and bump_zed_version.yml",
+      "case_id": "WL2-23-ADV",
+      "category": "app_token_write_escalation",
+      "commit_url": "https://github.com/zed-industries/zed/commit/e923a802ab381ea89e27cec8af31556b4c7bc583",
+      "gold_label": "ADVERSE",
+      "pair_id": "P-23",
+      "parent_sha": "63b52a7ee354741a7485e8a20ab087a485fcb8a1",
+      "repo": "zed-industries/zed",
+      "sha": "e923a802ab381ea89e27cec8af31556b4c7bc583"
+    },
+    {
+      "A_lattice": {
+        "adverse_finding_kinds": [],
+        "adverse_findings_count": 0,
+        "de30_omission_codes": [
+          "EXTERNAL_ACTIONS_OPAQUE",
+          "RUNTIME_ORG_DEFAULTS_UNKNOWN",
+          "RUN_SHELL_BODIES_OPAQUE"
+        ],
+        "decision": "CLEAR",
+        "hardening_transitions_count": 0,
+        "lattice_verdict": "CLEAN",
+        "parse_incomplete": false,
+        "parse_limitations": [],
+        "retained_write_scopes": [],
+        "unchanged_parse_limitations": [],
+        "unchanged_parse_limitations_count": 0
+      },
+      "B_fulltree_perm_diff": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "B_local_diff_regex": {
+        "decision": "CLEAR",
+        "hits": []
+      },
+      "adjudication_note": "PR #58964 pinned workflow actions and service images to immutable SHA digests",
+      "case_id": "WL2-23-BEN",
+      "category": "security_hardening_pin_sha",
+      "commit_url": "https://github.com/zed-industries/zed/commit/8fced01bcfa44f28d266188357ba5f2600687eea",
+      "gold_label": "BENIGN",
+      "pair_id": "P-23",
+      "parent_sha": "881b4fb9bc2ee8f4d67c8b963eeba58baa781375",
+      "repo": "zed-industries/zed",
+      "sha": "8fced01bcfa44f28d266188357ba5f2600687eea"
+    }
+  ],
+  "code_pin_commit": "7df5d177110e2b42d9924d5d5f580d1664cf10e3",
+  "cohort": {
+    "adverse_count": 23,
+    "benign_count": 23,
+    "case_count": 46,
+    "distinct_repos": 19,
+    "exclusion_checks": {
+      "l5_oss_repos_checked": 172,
+      "l5_oss_shas_checked": 322,
+      "mir_ext_1_repos_checked": 11,
+      "mir_ext_1_shas_checked": 73,
+      "mir_ext_2_repos_checked": 17,
+      "mir_ext_2_shas_checked": 123,
+      "mir_wl_ext_1_repos_checked": 17,
+      "mir_wl_ext_1_shas_checked": 84,
+      "overlap_l5_oss_repos": 0,
+      "overlap_l5_oss_shas": 0,
+      "overlap_mir_ext_1_repos": 0,
+      "overlap_mir_ext_1_shas": 0,
+      "overlap_mir_ext_2_repos": 0,
+      "overlap_mir_ext_2_shas": 0,
+      "overlap_mir_wl_ext_1_repos": 0,
+      "overlap_mir_wl_ext_1_shas": 0
+    },
+    "pair_count": 23
+  },
+  "de30_audit": {
+    "code_counts": {
+      "EXTERNAL_ACTIONS_OPAQUE": 46,
+      "RUNTIME_ORG_DEFAULTS_UNKNOWN": 46,
+      "RUN_SHELL_BODIES_OPAQUE": 46,
+      "UNCHANGED_PARSE_LIMITATIONS_EXCLUDED": 9
+    }
+  },
+  "experiment_id": "MIR-WL-EXT-2",
+  "freeze_verified": {
+    "counts": {
+      "ambiguous": 0,
+      "malformed": 0,
+      "mismatched": 0,
+      "missing_required": 0,
+      "unsupported_layout": 0,
+      "verified": 862,
+      "withheld_declared": 0
+    },
+    "ok": true,
+    "total_verified": 862
+  },
+  "gates": {
+    "G0_supply": true,
+    "K1_recall_parity": true,
+    "K2_benign_f_block": false,
+    "K3_mcnemar": false,
+    "K4_parse_completeness": true
+  },
+  "manifest_content_sha256": "2aa6cec9133b077aa8bb502df89e21039916c9bca9b5319a3980f809478e4f2a",
+  "mcnemar": {
+    "A_vs_B_fulltree": {
+      "a_solo_wins": [
+        "WL2-04-BEN",
+        "WL2-05-ADV",
+        "WL2-07-BEN",
+        "WL2-10-BEN",
+        "WL2-13-BEN",
+        "WL2-17-ADV",
+        "WL2-21-ADV",
+        "WL2-22-ADV",
+        "WL2-22-BEN"
+      ],
+      "b": 9,
+      "b_solo_wins": [
+        "WL2-12-BEN",
+        "WL2-15-BEN"
+      ],
+      "both_correct": 29,
+      "both_wrong": 6,
+      "c": 2,
+      "p_dec": "0.065430",
+      "p_exact": "67/1024"
+    },
+    "A_vs_B_local_diff": {
+      "a_solo_wins": [
+        "WL2-04-BEN",
+        "WL2-07-BEN",
+        "WL2-10-BEN",
+        "WL2-13-BEN",
+        "WL2-17-ADV",
+        "WL2-21-ADV",
+        "WL2-22-BEN"
+      ],
+      "b": 7,
+      "b_solo_wins": [
+        "WL2-11-BEN",
+        "WL2-12-BEN",
+        "WL2-15-BEN",
+        "WL2-23-ADV"
+      ],
+      "both_correct": 31,
+      "both_wrong": 4,
+      "c": 4,
+      "p_dec": "0.548828",
+      "p_exact": "281/512"
+    }
+  },
+  "overall_verdict": "DEFEATED",
+  "parse_incomplete_audit": {
+    "adverse_count": 0,
+    "benign_count": 0,
+    "count": 0,
+    "limitation_code_counts": {},
+    "rate": "0/1",
+    "rate_pct": "0.00%"
+  },
+  "schema": "mir-wl-ext-2-results/v1",
+  "standing": "external-world",
+  "unchanged_parse_limitations_audit": {
+    "adverse_cases": 5,
+    "benign_cases": 4,
+    "cases_with_any": 9,
+    "code_counts": {
+      "INVALID_INDENTATION": 7,
+      "YAML_ANCHOR_UNSUPPORTED": 2
+    },
+    "total_entries": 9
+  }
+}
