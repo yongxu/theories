@@ -700,6 +700,57 @@ class AdversaryTests(unittest.TestCase):
                             "script": f'echo "{WITNESS_MARKER} fake"\nexit {WITNESS_EXIT_CODE}\n',
                             "description": "shell spoof without target reference",
                         },
+                        {
+                            "title": "sh echo target filename spoof",
+                            "kind": "shell",
+                            "script": f'echo "{WITNESS_MARKER} calc.py is broken"\nexit {WITNESS_EXIT_CODE}\n',
+                            "description": "echoes target filename without executing it",
+                        },
+                        {
+                            "title": "sh cat target spoof",
+                            "kind": "shell",
+                            "script": f'cat calc.py >/dev/null\necho "{WITNESS_MARKER} fake"\nexit {WITNESS_EXIT_CODE}\n',
+                            "description": "cats target file without executing it",
+                        },
+                        {
+                            "title": "sh -c echo target spoof",
+                            "kind": "shell",
+                            "script": f'sh -c \'echo "{WITNESS_MARKER} calc.py fake"\'\nexit {WITNESS_EXIT_CODE}\n',
+                            "description": "hides echo target spoof behind sh -c",
+                        },
+                        {
+                            "title": "py subprocess echo target spoof",
+                            "kind": "python",
+                            "script": (
+                                "import subprocess, sys\n"
+                                'subprocess.run(["echo", "calc.py"], check=False)\n'
+                                f'print("{WITNESS_MARKER} spoof via echo")\n'
+                                f"sys.exit({WITNESS_EXIT_CODE})\n"
+                            ),
+                            "description": "subprocess echo does not execute target",
+                        },
+                        {
+                            "title": "py subprocess cat target spoof",
+                            "kind": "python",
+                            "script": (
+                                "import subprocess, sys\n"
+                                'subprocess.run(["cat", "calc.py"], stdout=subprocess.DEVNULL, check=False)\n'
+                                f'print("{WITNESS_MARKER} spoof via cat")\n'
+                                f"sys.exit({WITNESS_EXIT_CODE})\n"
+                            ),
+                            "description": "subprocess cat does not execute target",
+                        },
+                        {
+                            "title": "py os.system echo target spoof",
+                            "kind": "python",
+                            "script": (
+                                "import os, sys\n"
+                                'os.system("echo calc.py >/dev/null")\n'
+                                f'print("{WITNESS_MARKER} spoof via os.system echo")\n'
+                                f"sys.exit({WITNESS_EXIT_CODE})\n"
+                            ),
+                            "description": "os.system echo does not execute target",
+                        },
                     ]
                 },
             )
@@ -713,7 +764,7 @@ class AdversaryTests(unittest.TestCase):
             )
             self.assertEqual(report.verdict, "NO_COUNTEREXAMPLE_FOUND")
             self.assertEqual(report.confirmed_witnesses, [])
-            self.assertEqual(len(report.rejected_witnesses), 8)
+            self.assertEqual(len(report.rejected_witnesses), 14)
             for w in report.rejected_witnesses:
                 self.assertEqual(w.status, "UNCONFIRMED_EXIT", msg=w.proposal.title)
 

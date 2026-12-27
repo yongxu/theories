@@ -14,6 +14,7 @@ import json
 import os
 import re
 import secrets
+import shlex
 import shutil
 import signal
 import stat
@@ -82,7 +83,7 @@ _UNISOLATED_LEVELS = frozenset(
 _SEATBELT_LEVEL_PREFIX = "seatbelt"
 
 _PYTHON_HARNESS_SOURCE = r"""
-import json, os, re, runpy, sys, traceback
+import json, os, re, runpy, shlex, sys, traceback
 
 _witness_path = sys.argv[1]
 _witness_real = os.path.realpath(_witness_path)
@@ -91,38 +92,159 @@ _targets = json.loads(sys.argv[2])
 _exit_code = int(sys.argv[3])
 _prefix = sys.argv[4]
 
+_NON_EXEC_CMDS = frozenset({
+    "echo", "printf", "cat", "head", "tail", "less", "more", "grep", "egrep", "fgrep", "rg",
+    "sed", "awk", "ls", "dir", "stat", "file", "wc", "du", "find", "test", "[", "true", "false",
+    "sleep", "pwd", "basename", "dirname", "realpath", "readlink", "sha256sum", "shasum", "md5",
+    "cksum", "diff", "cmp", "tr", "cut", "sort", "uniq", "tee", "touch", "rm", "cp", "mv", "ln",
+    "chmod", "chown", "mkdir", "rmdir", "exit", "return", "export", "unset", "cd", ":"})
+_SHELL_CMDS = frozenset({"sh", "bash", "zsh", "dash", "ksh", "ash"})
+_WRAPPER_CMDS = frozenset({"env", "command", "exec", "nohup", "timeout", "time"})
+_PY_INTERP_RE = re.compile(r"^(?:python(?:\d+(?:\.\d+)*)?|pypy(?:\d+(?:\.\d+)*)?|pytest)$")
+_ENV_ASSIGN_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=.*$")
+_SUBSHELL_RE = re.compile(r"\$\(([^()]*)\)|`([^`]*)`")
+
+def _split_shell_segments(text):
+    segs, cur, q, i, n = [], [], None, 0, len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "\\" and q != "'" and i + 1 < n:
+            cur.append(ch)
+            cur.append(text[i + 1])
+            i += 2
+            continue
+        if q is not None:
+            cur.append(ch)
+            if ch == q:
+                q = None
+            i += 1
+            continue
+        if ch in ("'", '"'):
+            q = ch
+            cur.append(ch)
+            i += 1
+            continue
+        if ch in ("\n", "\r", ";"):
+            if cur:
+                segs.append("".join(cur))
+                cur = []
+            i += 1
+            continue
+        if ch in ("&", "|"):
+            if cur:
+                segs.append("".join(cur))
+                cur = []
+            i += 2 if i + 1 < n and text[i + 1] == ch else 1
+            continue
+        cur.append(ch)
+        i += 1
+    if cur:
+        segs.append("".join(cur))
+    return segs
+
 _py_reals = set()
 _non_py_reals = set()
 _non_py_lower = set()
-_proc_patterns = []
+_all_target_reals = set()
+_py_patterns = []
+_non_py_patterns = []
 
 for _rel in _targets:
     _full = os.path.realpath(os.path.join(_work_real, _rel))
+    _all_target_reals.add(_full)
     _base = os.path.basename(_rel)
+    _pats = [re.compile(re.escape(_rel)), re.compile(re.escape(_base))]
     if _rel.endswith(".py"):
         _py_reals.add(_full)
         _stem = os.path.splitext(_base)[0]
         if len(_stem) >= 2:
-            _proc_patterns.append(re.compile(r"\b" + re.escape(_stem) + r"\b"))
+            _pats.append(re.compile(r"\b" + re.escape(_stem) + r"\b"))
         elif _stem:
-            _proc_patterns.append(re.compile(r"\b(?:import|from)\s+" + re.escape(_stem) + r"\b"))
+            _pats.append(re.compile(r"\b(?:import|from)\s+" + re.escape(_stem) + r"\b"))
+        _py_patterns.extend(_pats)
     else:
         _non_py_reals.add(_full)
         if sys.platform == "darwin":
             _non_py_lower.add(_full.lower())
-    _proc_patterns.append(re.compile(re.escape(_base)))
-    _proc_patterns.append(re.compile(re.escape(_rel)))
+        _non_py_patterns.extend(_pats)
 
 _targets_expected = bool(_targets)
 _hit = [False]
 
-def _mark_proc(text):
-    if _hit[0] or not text:
-        return
-    for _pat in _proc_patterns:
-        if _pat.search(text):
-            _hit[0] = True
-            return
+def _matches_any(text, pats):
+    return any(p.search(text) for p in pats)
+
+def _resolve_cmd_hit(cmd_tok):
+    if not cmd_tok:
+        return False
+    try:
+        cand = os.path.realpath(os.path.join(_work_real, cmd_tok) if not os.path.isabs(cmd_tok) else cmd_tok)
+        return cand in _all_target_reals
+    except OSError:
+        return False
+
+def _argv_exercises_target(argv, depth=0):
+    if depth > 4 or not argv:
+        return False
+    toks = [str(x) for x in argv if x is not None]
+    i = 0
+    while i < len(toks):
+        t = toks[i]
+        if _ENV_ASSIGN_RE.match(t):
+            i += 1
+            continue
+        base = os.path.basename(t).lower()
+        if base in _WRAPPER_CMDS:
+            i += 1
+            while i < len(toks) and (toks[i].startswith("-") or _ENV_ASSIGN_RE.match(toks[i])):
+                i += 1
+            continue
+        break
+    if i >= len(toks):
+        return False
+    cmd_tok = toks[i]
+    rest = toks[i + 1:]
+    base = os.path.basename(cmd_tok).lower()
+    if _resolve_cmd_hit(cmd_tok):
+        return True
+    if base in _NON_EXEC_CMDS:
+        return False
+    if base in _SHELL_CMDS:
+        for j, arg in enumerate(rest):
+            if arg == "-c" and j + 1 < len(rest):
+                return _shell_str_exercises_target(rest[j + 1], depth + 1)
+            if arg.startswith("-") and "c" in arg[1:] and j + 1 < len(rest):
+                return _shell_str_exercises_target(rest[j + 1], depth + 1)
+        joined = " ".join(rest)
+        return bool(_non_py_patterns and _matches_any(joined, _non_py_patterns)) or any(
+            _resolve_cmd_hit(a) for a in rest
+        )
+    if _PY_INTERP_RE.match(base):
+        joined = " ".join(rest)
+        return _matches_any(joined, _py_patterns) or _matches_any(joined, _non_py_patterns)
+    if _non_py_patterns and _matches_any(" ".join(rest), _non_py_patterns):
+        return True
+    return any(_resolve_cmd_hit(a) for a in rest)
+
+def _shell_str_exercises_target(text, depth=0):
+    if depth > 4 or not text:
+        return False
+    for m in _SUBSHELL_RE.finditer(text):
+        inner = m.group(1) if m.group(1) is not None else m.group(2)
+        if inner and _shell_str_exercises_target(inner, depth + 1):
+            return True
+    stripped = _SUBSHELL_RE.sub(" ", text)
+    for seg in _split_shell_segments(stripped):
+        s = seg.strip()
+        if not s or s.startswith("#"):
+            continue
+        try:
+            parts = shlex.split(s, comments=True)
+        except ValueError:
+            parts = s.split()
+        if parts and _argv_exercises_target(parts, depth + 1):
+            return True
+    return False
 
 def _audit(event, args):
     if _hit[0] or not _targets_expected:
@@ -139,14 +261,13 @@ def _audit(event, args):
                 _rp = os.path.realpath(os.fsdecode(_p))
                 if _rp in _non_py_reals or (sys.platform == "darwin" and _rp.lower() in _non_py_lower):
                     _hit[0] = True
-        elif event == "subprocess.Popen" and len(args) >= 2:
-            _joined = " ".join(str(x) for x in (args[1] if isinstance(args[1], (list, tuple)) else [args[1]]))
-            _mark_proc(_joined)
-        elif event in ("os.posix_spawn", "os.exec") and len(args) >= 2:
-            _joined = " ".join(str(x) for x in (args[1] if isinstance(args[1], (list, tuple)) else [args[1]]))
-            _mark_proc(_joined)
+        elif event in ("subprocess.Popen", "os.posix_spawn", "os.exec") and len(args) >= 2:
+            _argv = args[1] if isinstance(args[1], (list, tuple)) else [args[1]]
+            if _argv_exercises_target(_argv):
+                _hit[0] = True
         elif event == "os.system" and args:
-            _mark_proc(str(args[0]))
+            if _shell_str_exercises_target(str(args[0])):
+                _hit[0] = True
     except Exception:
         pass
 
@@ -951,23 +1072,164 @@ def _has_strict_assertion_traceback(stderr: str, witness_filename: str) -> bool:
     return bool(re.match(r"^AssertionError(?::.*)?$", last_line))
 
 
-def _shell_script_references_target(script: str, target_files: tuple[str, ...]) -> bool:
-    if not target_files:
-        return True
-    code_lines = [line for line in script.splitlines() if not line.lstrip().startswith("#")]
-    body = "\n".join(code_lines)
-    if not body.strip():
-        return False
+_NON_EXEC_SHELL_CMDS = frozenset(
+    {
+        "echo", "printf", "cat", "head", "tail", "less", "more", "grep", "egrep",
+        "fgrep", "rg", "sed", "awk", "ls", "dir", "stat", "file", "wc", "du",
+        "find", "test", "[", "true", "false", "sleep", "pwd", "basename",
+        "dirname", "realpath", "readlink", "sha256sum", "shasum", "md5", "cksum",
+        "diff", "cmp", "tr", "cut", "sort", "uniq", "tee", "touch", "rm", "cp",
+        "mv", "ln", "chmod", "chown", "mkdir", "rmdir", "exit", "return",
+        "export", "unset", "cd", ":",
+    }
+)
+_SHELL_INTERP_CMDS = frozenset({"sh", "bash", "zsh", "dash", "ksh", "ash"})
+_SHELL_WRAPPER_CMDS = frozenset({"env", "command", "exec", "nohup", "timeout", "time"})
+_SHELL_PY_INTERP_RE = re.compile(r"^(?:python(?:\d+(?:\.\d+)*)?|pypy(?:\d+(?:\.\d+)*)?|pytest)$")
+_SHELL_ENV_ASSIGN_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=.*$")
+_SHELL_SUBSHELL_RE = re.compile(r"\$\(([^()]*)\)|`([^`]*)`")
+
+
+def _split_shell_segments(text: str) -> list[str]:
+    segs: list[str] = []
+    cur: list[str] = []
+    quote: str | None = None
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "\\" and quote != "'" and i + 1 < n:
+            cur.append(ch)
+            cur.append(text[i + 1])
+            i += 2
+            continue
+        if quote is not None:
+            cur.append(ch)
+            if ch == quote:
+                quote = None
+            i += 1
+            continue
+        if ch in ("'", '"'):
+            quote = ch
+            cur.append(ch)
+            i += 1
+            continue
+        if ch in ("\n", "\r", ";"):
+            if cur:
+                segs.append("".join(cur))
+                cur = []
+            i += 1
+            continue
+        if ch in ("&", "|"):
+            if cur:
+                segs.append("".join(cur))
+                cur = []
+            i += 2 if i + 1 < n and text[i + 1] == ch else 1
+            continue
+        cur.append(ch)
+        i += 1
+    if cur:
+        segs.append("".join(cur))
+    return segs
+
+
+def _shell_token_matches_target(token: str, target_files: tuple[str, ...]) -> bool:
+    norm = os.path.normpath(token)
+    for rel in target_files:
+        norm_rel = os.path.normpath(rel)
+        if norm == norm_rel or os.path.basename(norm) == os.path.basename(norm_rel):
+            return True
+    return False
+
+
+def _shell_args_match_targets(
+    args: list[str], target_files: tuple[str, ...], *, include_py: bool
+) -> bool:
+    joined = " ".join(args)
     for rel in target_files:
         base = os.path.basename(rel)
-        if rel in body or base in body:
+        is_py = rel.endswith(".py")
+        if is_py and not include_py:
+            continue
+        if rel in joined or base in joined:
             return True
-        if rel.endswith(".py"):
+        if is_py:
             stem = os.path.splitext(base)[0]
-            if len(stem) >= 2 and re.search(rf"\b{re.escape(stem)}\b", body):
+            if len(stem) >= 2 and re.search(rf"\b{re.escape(stem)}\b", joined):
                 return True
-            if len(stem) == 1 and re.search(rf"\b(?:import|from)\s+{re.escape(stem)}\b", body):
+            if len(stem) == 1 and re.search(rf"\b(?:import|from)\s+{re.escape(stem)}\b", joined):
                 return True
+    return False
+
+
+def _shell_script_references_target(
+    script: str, target_files: tuple[str, ...], _depth: int = 0
+) -> bool:
+    if not target_files:
+        return True
+    if _depth > 4:
+        return False
+
+    for match in _SHELL_SUBSHELL_RE.finditer(script):
+        inner = match.group(1) if match.group(1) is not None else match.group(2)
+        if inner and _shell_script_references_target(inner, target_files, _depth + 1):
+            return True
+
+    stripped = _SHELL_SUBSHELL_RE.sub(" ", script)
+    for seg in _split_shell_segments(stripped):
+        line = seg.strip()
+        if not line or line.startswith("#"):
+            continue
+        try:
+            parts = shlex.split(line, comments=True)
+        except ValueError:
+            parts = line.split()
+        idx = 0
+        while idx < len(parts):
+            tok = parts[idx]
+            if _SHELL_ENV_ASSIGN_RE.match(tok):
+                idx += 1
+                continue
+            if os.path.basename(tok).lower() in _SHELL_WRAPPER_CMDS:
+                idx += 1
+                while idx < len(parts) and (
+                    parts[idx].startswith("-") or _SHELL_ENV_ASSIGN_RE.match(parts[idx])
+                ):
+                    idx += 1
+                continue
+            break
+        if idx >= len(parts):
+            continue
+        cmd_tok = parts[idx]
+        rest = parts[idx + 1 :]
+        base = os.path.basename(cmd_tok).lower()
+        if _shell_token_matches_target(cmd_tok, target_files):
+            return True
+        if base in _NON_EXEC_SHELL_CMDS:
+            continue
+        if base in _SHELL_INTERP_CMDS:
+            handled_c = False
+            for j, arg in enumerate(rest):
+                if (arg == "-c" or (arg.startswith("-") and "c" in arg[1:])) and j + 1 < len(rest):
+                    handled_c = True
+                    if _shell_script_references_target(rest[j + 1], target_files, _depth + 1):
+                        return True
+                    break
+            if handled_c:
+                continue
+            if _shell_args_match_targets(rest, target_files, include_py=False):
+                return True
+            if any(_shell_token_matches_target(a, target_files) for a in rest):
+                return True
+            continue
+        if _SHELL_PY_INTERP_RE.match(base):
+            if _shell_args_match_targets(rest, target_files, include_py=True):
+                return True
+            continue
+        if _shell_args_match_targets(rest, target_files, include_py=False):
+            return True
+        if any(_shell_token_matches_target(a, target_files) for a in rest):
+            return True
     return False
 
 
