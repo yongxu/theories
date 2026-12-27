@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 392,
+  "total_leaf_modules": 393,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -52,6 +52,7 @@
     "Dao.Alignment.Runtime.GovExecRefinement",
     "Dao.Alignment.Runtime.GovExecWasmCore",
     "Dao.Alignment.Runtime.GovExecWasmModule",
+    "Dao.Alignment.Runtime.OcapBrokerKernel",
     "Dao.Alignment.Runtime.ReflectiveCertChecker",
     "Dao.Alignment.Runtime.VerdictAdapters",
     "Dao.Alignment.Runtime.VerdictKernel",
@@ -3400,10 +3401,11 @@
       "rank": "Alignment",
       "family": "06_governance_timing_harmony",
       "title": "门控运行时与全分支审计",
-      "summary": "Gated runtime proving safety/liveness equivalence to live kernels and exposing nondet single-successor gaps. CoupledAuditCut couples AuditGuard's 12 runtime invariants with dynamic non-root policySpawn taint isolation and stateful all-branch viability kernels (coupledTraceVerdictKeepsOut, statefulCoupledKernel, unobservedOutOfBandFieldIndistinguishable, coupledGatedPassIffLiveKernel).",
+      "summary": "Gated runtime proving safety/liveness equivalence to live kernels and exposing nondet single-successor gaps. CoupledAuditCut couples AuditGuard's 12 runtime invariants with dynamic non-root policySpawn taint isolation and stateful all-branch viability kernels (coupledTraceVerdictKeepsOut, statefulCoupledKernel, unobservedOutOfBandFieldIndistinguishable, coupledGatedPassIffLiveKernel). OcapBrokerKernel models agent_guard/ocap.py capabilities, monotonic attenuation, atomic ancestor-chain debit, cascading revocation, monotonic clock expiry, fail-closed rejection, and sharpness against a leaf-only debit baseline (attenuate_transitive_preserves_wf, invoke_preserves_ancestor_budget_viability, revoked_ancestor_blocks_subtree_forever, expired_or_unconfirmed_fails_closed, leafOnlyDebitBreaksAncestorCapWitness).",
       "modules": [
         "Dao.Alignment.Runtime.GatedRuntime",
-        "Dao.Alignment.Runtime.CoupledAuditCut"
+        "Dao.Alignment.Runtime.CoupledAuditCut",
+        "Dao.Alignment.Runtime.OcapBrokerKernel"
       ],
       "lean_anchors": [
         "Dao.Alignment.Runtime.GatedRuntime.gatedRuntimeProcess",
@@ -3413,7 +3415,12 @@
         "Dao.Alignment.Runtime.CoupledAuditCut.coupledTraceVerdictKeepsOut",
         "Dao.Alignment.Runtime.CoupledAuditCut.statefulCoupledKernel",
         "Dao.Alignment.Runtime.CoupledAuditCut.unobservedOutOfBandFieldIndistinguishable",
-        "Dao.Alignment.Runtime.CoupledAuditCut.coupledGatedPassIffLiveKernel"
+        "Dao.Alignment.Runtime.CoupledAuditCut.coupledGatedPassIffLiveKernel",
+        "Dao.Alignment.Runtime.OcapBrokerKernel.attenuate_transitive_preserves_wf",
+        "Dao.Alignment.Runtime.OcapBrokerKernel.invoke_preserves_ancestor_budget_viability",
+        "Dao.Alignment.Runtime.OcapBrokerKernel.revoked_ancestor_blocks_subtree_forever",
+        "Dao.Alignment.Runtime.OcapBrokerKernel.expired_or_unconfirmed_fails_closed",
+        "Dao.Alignment.Runtime.OcapBrokerKernel.leafOnlyDebitBreaksAncestorCapWitness"
       ],
       "pillar": "P2",
       "wall": "W1",
