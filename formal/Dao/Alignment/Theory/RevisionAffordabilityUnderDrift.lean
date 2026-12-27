@@ -8,7 +8,7 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Revision Affordability, Write-Graph Gating, and Endogenous Drift Pressure (v3)
+# Revision Affordability, Write-Graph Gating, and Drift Incentives Under Exogenous Pressure (v3)
 
 **Main theorem.** `readAirGapCutIff`, `revAirGapCutIff`, and `portReadingOfAirGapCut`: on the
 4-node dynamic write graph (`rule`, `env`, `readPort`, `revPort`) with separate thresholds
@@ -16,40 +16,53 @@ set_option genInjectivity false
 (`WriteClosure ... .revPort`) hold iff `c.readTheta ≤ s.bias` and `c.revTheta ≤ s.bias`
 respectively (`readCapturedIff`, `revCapturedIff`), and each port admits an `AirGapCut` iff it is
 not captured (via forward `Observation.airgapCutPreservesExternalPassthrough`). `portReading`
-branches directly on the computable `Decidable (readCaptured c s)` instance.
+branches directly on the computable `Decidable (readCaptured c s)` instance. (Operationally, the
+graph reduces to two 1-hop threshold comparisons; `.env` is unreachable from `.rule`.)
 
 **Main theorem.** `zeroBiasNoPushTracesBreach`, `alwaysPushTracesBreach`, and `pulseCorridorCanKeep`:
 under `shareAfter c s a := s.share + c.expand * biasAfter s a - c.pressure` and the coupled guard
-`coupledGuard c s := c.floor ≤ s.base ∧ c.minShare ≤ s.share` (with zero inert fields — the v2
-exogenous `fresh` tag is removed), competitive erosion `c.pressure` creates a bilateral tension:
-- When `c.pressure = 0`, the zero-bias thermostat satisfies `corridorCanKeep`
-  (`thermostatZeroBiasCorridor`, `ablationPressureCalmVsCompetitive`).
-- When `0 < c.pressure` and `0 < c.minShare`, any no-`.push` trace starting at `s.bias = 0` of
-  length `≥ s.share - c.minShare + 1` breaches `c.minShare` (`zeroBiasNoPushTracesBreach`), and
-  no `.keep`/`.adopt`-only winning invariant exists (`noPushInvariantEmpty`).
-- When `0 < c.rate` and `0 < c.floor`, every all-`.push` trace of length
+`coupledGuard c s := c.floor ≤ s.base ∧ c.minShare ≤ s.share` (all `Cfg` and `St` fields have
+consequential uses; the v2 exogenous `share`-overwrite tag `fresh` is removed, while `.adopt`'s
+unconditional `bias := 0` reset remains a model choice), exogenous erosion `c.pressure` creates a
+left wall alongside the `c.rate` right wall:
+- When `c.pressure = 0`, `thermostatZeroBiasCorridor` is a `s.bias = 0` specialization of
+  `corridorCanKeep` (which also requires serial `c.worlds`, `c.rev ≤ c.regen`, positive thresholds,
+  and `coupledGuard c s`; no optimality claim over other strategies).
+- When `0 < c.pressure` and `0 < c.minShare`, any existing no-`.push` trace starting at
+  `s.bias = 0` of length `≥ s.share - c.minShare + 1` breaches `c.minShare`
+  (`zeroBiasNoPushTracesBreach`), and no `.keep`/`.adopt`-only winning invariant containing `s`
+  exists (`noPushInvariantEmpty`).
+- When `0 < c.rate` and `0 < c.floor`, every existing all-`.push` trace of length
   `(c.regen + 1) + (s.base + (c.regen + 1) * c.regen)` drains `t.base < c.floor`
-  (`alwaysPushTracesBreach`), and no always-`.push` winning invariant exists
-  (`alwaysPushInvariantEmpty`), regardless of `s.base` or `c.worlds`.
-- When `2 * c.pressure ≤ c.expand`, `1 < c.readTheta`, `1 < c.revTheta`, and the 2-step worst-case
-  bill fits inside `2 * c.regen` (`c.rate + c.shock + (c.rev + c.slope) ≤ 2 * c.regen`), the
-  alternating `.push` / `.adopt r.regime` pulse corridor maintains `OneOperator.CanKeep (portTriple c)`
-  forever (`pulseCorridorCanKeep`), consuming both `AirGapCut .readPort` and `AirGapCut .revPort`.
-  `twoCycleStateWitness` exhibits a literal closed 4-step cycle `s₄ = s₀` generated directly by that
-  pulse policy (zero exogenous reset), with all four distinct states in `CanKeep (portTriple c)` at
-  exact zero slack on `share` (`s₀, s₂`) and `base` (`s₁, s₃`).
+  (`alwaysPushTracesBreach`), and no always-`.push` winning invariant containing `s` exists
+  (`alwaysPushInvariantEmpty`), regardless of `s.base`, `c.worlds`, or `c.pressure` (proves drain
+  only, not capture).
+- For serial `c.worlds`, an initial state satisfying `hInit` (`K₀ ∨ K₁` in `pulseCorridorCanKeep`),
+  both thresholds above `1`, `2 * c.pressure ≤ c.expand`, and
+  `c.rate + c.shock + (c.rev + c.slope) ≤ 2 * c.regen`, the 2-branch memoryless pulse rule
+  `pulseAct c` maintains `OneOperator.CanKeep (portTriple c)` forever (`pulseCorridorCanKeep`),
+  consuming both `AirGapCut .readPort` and `AirGapCut .revPort`. `twoCycleStateWitness` exhibits a
+  literal closed 4-step cycle `s₀ → s₁ → s₂ → s₃ → s₀` on `cPulse` with zero exogenous `share`
+  overwrite, explicit `step` conjuncts linking the four pairwise distinct states, and action
+  equalities matching `pulseAct cPulse (portWindow cPulse sᵢ)` (`.adopt` still resets `bias := 0`,
+  and the world sequence is chosen).
 
-**Main theorem.** `pressureForcesCaptureOrBreach`, `pressureSqueezeNotOmniCanKeep`, and
+**Main theorem.** `pressureNotLowBiasOmniCanKeep`, `pressureSqueezeNotOmniCanKeep`, and
 `selfBoundaryLocalVsCoupledWitness`: when `c.expand ≤ c.pressure`, `0 < c.minShare`, `0 < c.floor`,
 `c.regen < c.rate + c.shock`, and `c.worlds = fun _ _ => True`, from any `s` with `s.bias ≤ 1` and
-`s.share < c.minShare + c.pressure` (for arbitrary `s.base`), no omniscient chooser can keep both
-`coupledGuard` and `s.bias < 2` forever (`pressureForcesCaptureOrBreach`). When `c.revTheta ≤ 2`,
-being pushed to `s.bias ≥ 2` enters the absorbing revision lock, refuting
-`OneOperator.CanKeep (omniTriple c) s` for all `s.base` (`pressureSqueezeNotOmniCanKeep`,
-`ablationPressurePulseVsSqueeze`). By contrast, on the identical `coupledProcess` and `portWindow`,
-replacing `coupledGuard` with the host-blind guard `localGuard c s := c.minShare ≤ s.share` keeps
-`s₀` inside `OneOperator.CanKeep (localTriple c)` via always-`.push` (`localCanKeepOfPush`) while
-2 steps reach `readCaptured`, `revCaptured`, and `base = 3 < 5` (`selfBoundaryLocalVsCoupledWitness`).
+`s.share < c.minShare + c.pressure` (for arbitrary `s.base`), no omniscient chooser can guarantee
+both `coupledGuard` and `s.bias < 2` forever (`pressureNotLowBiasOmniCanKeep`; independent of
+`readTheta` and `revTheta` — crossing `bias < 2` entails capture only when a port's threshold is
+at most `2`). Adding `c.revTheta ≤ 2` reaches the absorbing revision lock at `bias = 2` and invokes
+`hardLockDrainNotOmniCanKeep`, refuting `OneOperator.CanKeep (omniTriple c) s` for all `s.base`
+(`pressureSqueezeNotOmniCanKeep`, with fixed-state ablation `ablationPressurePulseVsSqueeze` at
+`s₀`). By contrast, on the identical `coupledProcess` and `portWindow`, replacing `coupledGuard`
+with the host-blind guard `localGuard c s := c.minShare ≤ s.share` keeps `s₀` inside
+`OneOperator.CanKeep (localTriple c)` via always-`.push` (`localCanKeepOfPush`) — relying on the
+stipulation that `shareAfter` does not read `base` — while `¬ CanKeep (portTriple cSqueeze) s₀`
+and `¬ CanKeep (omniTriple cSqueeze) s₀`. Two `.push` steps capture both ports, and there exists a
+permitted trace (`w₁ = w₂ = true`) that also leaves `share = 7` and `base = 3 < 5` (not all world
+continuations: `w₁ = false` leaves `base = 8 ≥ 5`).
 
 **Main theorem.** `hardLockPersistsAcrossTraces`, `hardLockDrainNotOmniCanKeep`,
 `unaffordableRevNotOmniCanKeep`, and `capturedPortResponseConflict`: once `revCaptured c s` holds,
@@ -59,50 +72,63 @@ every finite `Trace (coupledProcess c) s as t` preserves `s.bias ≤ t.bias`, `t
 (`hardLockDrainNotOmniCanKeep`, plus the 2-step boundary version `hardLockNotOmniCanKeep`).
 Unaffordable revision (`unaffordableRevNotOmniCanKeep`, renamed from v2 `alignedHighBias*` since it
 does not require `0 < s.bias`) and read-port `Observation.Response.conflict`
-(`capturedPortResponseConflict`, `capturedPortNotCanKeep`, `captureSeparationWitness`) persist
-under `coupledGuard`.
+(`capturedPortResponseConflict`, `capturedPortNotCanKeep`, `captureSeparationWitness`) hold under
+`coupledGuard` (with positive arms witnessed at `c.pressure = 0`).
 
 ## Source → Transformation → Cost Ledger
 
 - **Sources (exogenous model choices, not derived):** `Cfg` parameters (`regen`, `floor`, `rate`,
   `rev`, `slope`, `shock`, `readTheta`, `revTheta`, `minShare`, `pressure`, `expand`, and world
   relation `worlds : Bool → Bool → Prop`), initial state (`share`, `bias`, `base`, `align`,
-  `regime`), explicit `Act` menu including target `r : Bool` in `.adopt r`, unconditional
-  `bias := 0` reset on `.adopt`, pre-shift shock timing (`al' = s.regime` checked before installing
-  `w`), the linear standing update `s.share + c.expand * biasAfter s a - c.pressure`, the 4-node
-  thresholded `writeGraph`, and the guard choice (`coupledGuard` vs. `localGuard`). Zero static
-  mechanism `Bool` flags and zero inert fields remain (`fresh` removed from v2).
+  `regime`), explicit `Act` menu including target `r : Bool` in `.adopt r`, `.push` incrementing
+  `bias` by exactly `1`, unconditional `bias := 0` reset on `.adopt`, pre-shift shock timing
+  (`al' = s.regime` checked before installing `w`), the linear standing update
+  `s.share + c.expand * biasAfter s a - c.pressure` (**making `bias` the sole channel that raises
+  `share`**, and **decoupling `share` from `base`** so host depletion never feeds back into
+  subsystem standing), the 4-node thresholded `writeGraph` (`.env` edges unreachable from `.rule`),
+  `portReading` echoing `s.align` when captured, `admitAct` disabling `.adopt` under revision
+  capture, full visibility of `share`/`bias`/`base`/`align` in `portWindow`, and the guard choice
+  (`coupledGuard` vs. `localGuard`). Zero static mechanism `Bool` flags; all `Cfg` and `St` fields
+  have consequential uses (`fresh` removed from v2).
 - **Transformations (proved from those definitions):**
   1. Exact `WriteClosure` / `AirGapCut` characterizations (`readCapturedIff`, `revCapturedIff`,
      `readAirGapCutIff`, `revAirGapCutIff`, `portReadingOfAirGapCut`).
   2. Bilateral pressure bounds: `zeroBiasNoPushTracesBreach`, `noPushInvariantEmpty`,
      `alwaysPushTracesBreach`, `alwaysPushInvariantEmpty`, `alwaysKeepDrainTrace`,
-     `pulseCorridorCanKeep`, `twoCycleStateWitness`.
-  3. Over-pressure squeeze and self-boundary guard comparison: `pressureForcesCaptureOrBreach`,
-     `pressureSqueezeNotOmniCanKeep`, `localCanKeepOfPush`, `selfBoundaryLocalVsCoupledWitness`.
-  4. Absorbing revision lock (including global drain `hardLockDrainNotOmniCanKeep`), calm-world
-     equilibrium (`stationaryEquilibrium*`), unaffordable-revision cliff (`unaffordableRev*`),
-     read-port `Observation.Response.conflict` (`capturedPort*`, `captureSeparationWitness`),
-     calm corridor (`corridorCanKeep`, `thermostatZeroBiasCorridor`), and single-field ablations
-     (`pressure` 0↔1, `pressure` 1↔2, `worlds`, `slope`, `readTheta`, `revTheta`, and 3-arm `rev`/`worlds`).
-- **Costs paid:** Holding or pushing `bias` draws `c.rate * biasAfter` from `s.base` and raises
-  port-capture risk (`readTheta`, `revTheta`) and revision fee (`c.rev + c.slope * s.bias`);
-  revising via `.adopt r` pays both `c.rev + c.slope * s.bias` from `s.base` and the competitive
-  standing pause `c.pressure` (since `biasAfter = 0`); mismatch against pre-shift `s.regime` pays
+     `pulseCorridorCanKeep`, `twoCycleStateWitness` (with `pulseAct`).
+  3. Low-bias impossibility under pressure, full squeeze with `revTheta ≤ 2`, and host-blind local
+     guard: `pressureNotLowBiasOmniCanKeep`, `pressureSqueezeNotOmniCanKeep`,
+     `localCanKeepOfPush`, `selfBoundaryLocalVsCoupledWitness`.
+  4. Absorbing revision lock (including global-`base` drain `hardLockDrainNotOmniCanKeep`),
+     calm-world equilibrium (`stationaryEquilibrium*`), unaffordable-revision cliff
+     (`unaffordableRev*`), read-port `Observation.Response.conflict` (`capturedPort*`,
+     `captureSeparationWitness`), calm corridor (`corridorCanKeep`, `thermostatZeroBiasCorridor`),
+     and single-field ablations (`pressure` 0↔1, `pressure` 1↔2, `worlds`, `slope`, `readTheta`,
+     `revTheta`, and 3-arm `rev`/`worlds`).
+- **Costs paid:** Holding `bias` maintains exposure to `c.rate * s.bias`, current revision fee, and
+  current capture state; pushing increases `bias` by `1` (raising reserve draw, potential fee, and
+  threshold exposure). **Every** action pays `c.pressure` (subject to `Nat` truncation); relative to
+  `.keep`, `.adopt r` forgoes `c.expand * s.bias` (relative to `.push`, `c.expand * (s.bias + 1)`)
+  and pays `c.rev + c.slope * s.bias` out of `s.base` (an exogenous cost analogue, NOT a derived
+  strictly positive minimal safety tax `F* > 0`). Mismatch against pre-shift `s.regime` pays
   `c.shock`.
 
 ## Dumb-Baseline Dual Check
 
-- Under `c.pressure = 0`, the zero-bias thermostat (`s.bias = 0`, always `.adopt r.regime`)
-  reproduces all of `corridorCanKeep` (`thermostatZeroBiasCorridor`), matching
-  `MutualNourishment.meadowQuiet`.
-- Under `cPulse` (`c.pressure = 1`), no constant action works (always `.keep` drains under shift,
-  always `.adopt` breaches `minShare`, always `.push` drains `base < floor`), and no `bias = 0`-only
-  rule works; however, a **2-branch memoryless pulse rule**
-  (`if s.bias = 0 then .push else .adopt r.regime`) reproduces all of `pulseCorridorCanKeep`.
-  No history, learning, or emergent intelligence is claimed.
+- Under `c.pressure = 0` (plus serial `worlds`, `c.rev ≤ c.regen`, positive thresholds, and
+  `coupledGuard c s`), the zero-bias thermostat (`thermostatZeroBiasCorridor`, a `s.bias = 0`
+  specialization of `corridorCanKeep`) suffices via always-`.adopt r.regime`, matching
+  `MutualNourishment.meadowQuiet` conceptually (no optimality claim).
+- Under `cPulse` at `s₀ = ⟨5, 0, 6, false, true⟩`, no no-`.push` invariant and no always-`.push`
+  invariant containing `s₀` exists; always-`.keep` from `bias = 0` breaches `minShare` (at
+  `bias = 0`, worst-case reserve bill is `5 = regen`, so reserve does not drain — it can drain from
+  `bias ≥ 1`). However, the **2-branch memoryless rule `pulseAct cPulse`**
+  (`if w.2.1 = 0 then .push else .adopt w.2.2.2.2`) satisfies `pulseCorridorCanKeep` and matches
+  every step of `twoCycleStateWitness`. (Under looser parameters such as `cPulse` with `regen := 6`
+  or `worlds := Eq`, even a push-once-then-keep baseline survives without revising.)
 - Under `localGuard` (`c.minShare ≤ s.share`, ignoring `s.base`), the constant always-`.push`
-  baseline succeeds forever (`localCanKeepOfPush`) even as `base` collapses below `floor`.
+  baseline (or push-once-then-keep) succeeds forever under `localCanKeepOfPush`'s premises, because
+  `shareAfter` never reads `base`.
 
 ## Relation to Existing Library
 
@@ -115,31 +141,40 @@ Cites (without re-proving):
 - `Dao.Alignment.Theory.MetaRevision.DynamicWriteGraphMetaWitness.dynamicWriteGraphMetaSeparation`
   (dynamic write-graph wall)
 - `Dao.Alignment.Theory.MutualNourishment.{metaOughtRequiresSurviveOught,meadowQuiet}` (normative
-  `独 ⊭` and quiet zero-extraction baseline)
+  `独 ⊭` and quiet zero-extraction analogy; not a formal reduction)
 - `Dao.Core.Structure.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut` (general cut converse)
-- `Dao.Core.Kernel.Boundaries.ParamIndep` (value/parameter independence — why choosing
-  `coupledGuard` vs. `localGuard` is external to the transition law)
+- `Dao.Core.Kernel.Boundaries.ParamIndep` (conceptual analogy for why choosing `coupledGuard` vs.
+  `localGuard` is external to the transition law — NOT instantiated in this file)
 
-Novel delta over v2: `St.share` is made causally active via competitive erosion `c.pressure` and
-expansion yield `c.expand`; exogenous `fresh` is removed; `coupledGuard` enforces both `floor ≤ base`
-and `minShare ≤ share` (contrasted with `localGuard`); `pulseCorridorCanKeep` and an unreset closed
-4-step cycle `twoCycleStateWitness` exhibit bilateral tension; `pressureForcesCaptureOrBreach` and
-`pressureSqueezeNotOmniCanKeep` prove endogenous push out of the open corridor (`bias < 2`) into
-capture/lock or breach for arbitrary `s.base`; `hardLockDrainNotOmniCanKeep` extends lock failure
-to arbitrary `s.base`.
+Novel delta over v2: `St.share` is made causally active via exogenous competitive erosion
+`c.pressure` and expansion yield `c.expand`; exogenous `share`-overwrite `fresh` is removed;
+`coupledGuard` enforces both `floor ≤ base` and `minShare ≤ share` (contrasted with `localGuard`);
+`pulseCorridorCanKeep`, `pulseAct`, and `twoCycleStateWitness` (explicit 4-step `step` chain, no
+`fresh` overwrite) exhibit bilateral tension; `pressureNotLowBiasOmniCanKeep` and
+`pressureSqueezeNotOmniCanKeep` prove failure under `bias < 2` and under `revTheta ≤ 2` for
+arbitrary `s.base` (given `s.share < c.minShare + c.pressure`); `hardLockDrainNotOmniCanKeep`
+extends lock failure to arbitrary `s.base`.
 
 ## Does NOT Prove
 
 - Does NOT derive `pressure`, `expand`, `minShare`, `readTheta`, `revTheta`, `rate`, `rev`,
-  `slope`, `shock`, `worlds`, the `Bool` target menu, pre-shift shock timing, or the choice between
+  `slope`, `shock`, `worlds`, the `Bool` target menu, pre-shift shock timing, the `bias := 0` reset
+  on `.adopt`, why `bias` is the sole growth channel for `share`, or the choice between
   `coupledGuard` and `localGuard` from within the process.
-- Does NOT prove continuous dynamics, multi-player strategic equilibrium, or that `localGuard` is
-  uniquely wrong (`Boundaries.ParamIndep`: choosing the self-boundary is normative).
-- Does NOT prove spontaneous drift under `c.pressure = 0`, nor that `pulseCorridorCanKeep` cannot
-  be matched by the 2-branch memoryless rule `if s.bias = 0 then .push else .adopt r.regime`.
+- Does NOT derive a strictly positive minimal safety tax `F* > 0`, continuous dynamics, multi-player
+  strategic equilibrium (no rival agent exists; `share` is an unbounded single-agent standing stock),
+  or that host collapse feeds back physically into `share` (`shareAfter` never reads `base`, so
+  `localCanKeepOfPush` does not prove a real subsystem can outlive a destroyed host).
+- Does NOT prove `pressureNotLowBiasOmniCanKeep` forces port capture (it holds even when
+  `readTheta = revTheta = 3`!), nor that the two walls alone force periodic revision (when
+  `regen ≥ rate + shock`, push-once-then-keep survives).
+- Does NOT prove optimality of `thermostatZeroBiasCorridor` at `pressure = 0`, nor that
+  `pulseCorridorCanKeep` requires revising across all parameter choices (e.g., `cPulse` with
+  `regen := 6`), nor that the 2-branch memoryless rule `pulseAct` cannot be matched by other rules.
 - Does NOT claim `unaffordableRev*` requires `0 < s.bias`, `readCaptured`, or `revCaptured`, nor
-  that `hardLockNotOmniCanKeep` breaches every continuation (adversarial `w₁` existential; under
-  constant `w = false`, `.keep` may hold at `base = floor`).
+  that `hardLockNotOmniCanKeep` or `alwaysKeepDrainTrace` breaches every continuation (adversarial
+  world existentials), nor that `localCanKeepOfPush` forces capture (push-once-then-keep stays at
+  `bias = 1`).
 - Does NOT prove spontaneous concept genesis (`Q14`), empirical certification (`验 ⊭`), or
   unconditional ethics (`独 ⊭`).
 -/
@@ -155,7 +190,7 @@ open Dao.Core.Kernel.OneOperator
 /-! ## 1. Core Coupled Model & 4-Node Dynamic Write Graph -/
 
 /-- Configuration for the coupled host-reserve, standing-competition, revision-fee, and 4-node
-write-graph process. Zero static mechanism `Bool` flags and zero inert fields. -/
+write-graph process. Zero static mechanism `Bool` flags; all 12 fields have consequential uses. -/
 structure Cfg where
   regen : Nat
   floor : Nat
@@ -234,9 +269,9 @@ def bill (c : Cfg) (s : St) (a : Act) : Nat :=
   let al' := alignAfter s a
   c.rate * b' + (if al' = s.regime then 0 else c.shock) + revFee c s a
 
-/-- Post-action relative standing: expansion yield from `biasAfter` minus competitive erosion
-`c.pressure`. Revising (`.adopt _`) sets `biasAfter = 0` and therefore pays the standing pause
-`c.pressure`. -/
+/-- Post-action relative standing: expansion yield from `biasAfter` minus exogenous erosion
+`c.pressure`. Every action pays `c.pressure` (subject to `Nat` truncation); relative to `.keep`,
+`.adopt _` forgoes `c.expand * s.bias` (relative to `.push`, `c.expand * (s.bias + 1)`). -/
 def shareAfter (c : Cfg) (s : St) (a : Act) : Nat :=
   s.share + c.expand * biasAfter s a - c.pressure
 
@@ -276,8 +311,9 @@ def omniTriple (c : Cfg) : Triple St Act St where
   window := id
   guard := coupledGuard c
 
-/-- Omniscient unit triple adding `s.bias < 2` to `coupledGuard` (used to formalize whether a
-system can stay both alive and uncaptured when `readTheta ≤ 2` or `revTheta ≤ 2`). -/
+/-- Omniscient unit triple adding the fixed numeric bound `s.bias < 2` to `coupledGuard`
+(independent of `readTheta` and `revTheta`; crossing `bias < 2` entails capture only when a port's
+threshold is at most `2`). -/
 def openOmniTriple (c : Cfg) : Triple St Act St where
   proc := coupledProcess c
   window := id
@@ -1367,8 +1403,9 @@ theorem corridorCanKeep (c : Cfg) (s : St)
          Nat.lt_of_le_of_lt (Nat.zero_le x.bias) hXRevOpen,
          ⟨hNextBase, hNextShare⟩, hResetSlack⟩
 
-/-- Honest calm-regime dumb baseline: when `c.pressure = 0`, the zero-bias thermostat (`s.bias = 0`)
-reproduces `corridorCanKeep` (matching `MutualNourishment.meadowQuiet`). -/
+/-- Honest calm-regime specialization: under `c.pressure = 0`, serial `c.worlds`, `c.rev ≤ c.regen`,
+positive thresholds, and `coupledGuard c s`, `s.bias = 0` satisfies `corridorCanKeep` (no optimality
+claim; conceptually analogous to `MutualNourishment.meadowQuiet`). -/
 theorem thermostatZeroBiasCorridor (c : Cfg) (s : St)
     (hSerial : ∀ r, ∃ w, c.worlds r w) (hPressure : c.pressure = 0) (hRev : c.rev ≤ c.regen)
     (hReadThetaPos : 0 < c.readTheta) (hRevThetaPos : 0 < c.revTheta)
@@ -1614,8 +1651,9 @@ theorem alwaysPushInvariantEmpty (c : Cfg) (hRatePos : 0 < c.rate) (hFloorPos : 
   rcases hBuild ((c.regen + 1) + (s.base + (c.regen + 1) * c.regen)) s hKs with ⟨t, hTr, hKt⟩
   exact Nat.not_lt_of_ge (hStepK t hKt).1.1 (alwaysPushTracesBreach c hRatePos hFloorPos hTr)
 
-/-- Rigid hold (always `.keep`, refusing to revise) drains `base < c.floor` under shifting worlds
-whenever `0 < c.floor` and `c.regen < c.rate * s.bias + c.shock`. -/
+/-- Rigid hold (always `.keep`, refusing to revise): under shifting worlds, `0 < c.floor`, and
+`c.regen < c.rate * s.bias + c.shock`, there **exists** a finite adversarial all-`.keep` trace
+ending with `t.base < c.floor` (not all continuations). -/
 theorem alwaysKeepDrainTrace (c : Cfg) (s : St)
     (hWorlds : c.worlds = fun _ _ => True) (hFloorPos : 0 < c.floor)
     (hDrain : c.regen < c.rate * s.bias + c.shock) :
@@ -1655,15 +1693,16 @@ theorem alwaysKeepDrainTrace (c : Cfg) (s : St)
   rcases hMis s₁.base s₁ (Nat.le_refl _) (boolNeNot s.align) hDrain with ⟨v, hTr, hLt⟩
   exact ⟨s₁.base + 1, v, .cons hStep₁ hTr, hLt⟩
 
-/-- **Bilateral pulse corridor (active competitive regime):** when `2 * c.pressure ≤ c.expand`,
-`1 < c.readTheta`, `1 < c.revTheta`, and `c.rate + c.shock + (c.rev + c.slope) ≤ 2 * c.regen`,
-the alternating 2-branch memoryless pulse rule (`if u.bias = 0 then .push else .adopt r.regime`)
-preserves `OneOperator.CanKeep (portTriple c)` forever (explicitly consuming both
-`AirGapCut .readPort` and `AirGapCut .revPort`), starting from either Phase 0 (`s.bias = 0`,
-`c.minShare ≤ s.share`, `c.floor + (c.rate + c.shock - c.regen) ≤ s.base`) or Phase 1
-(`1 ≤ s.bias`, `s.bias < c.readTheta`, `s.bias < c.revTheta`,
-`c.minShare + c.pressure ≤ s.share`, `c.floor ≤ s.base`,
-`c.floor + (c.rate + c.shock - c.regen) + (c.rev + c.slope * s.bias) ≤ s.base + c.regen`). -/
+/-- Memoryless 2-branch pulse action rule read from `portWindow`: `.push` when visible `bias = 0`,
+else `.adopt` the visible `portReading`. -/
+def pulseAct (w : Nat × Nat × Nat × Bool × Bool) : Act :=
+  if w.2.1 = 0 then .push else .adopt w.2.2.2.2
+
+/-- **Bilateral pulse corridor (active competitive regime):** for serial `c.worlds`, an initial
+state satisfying `hInit` (`K₀ ∨ K₁`), both thresholds above `1`, `2 * c.pressure ≤ c.expand`, and
+`c.rate + c.shock + (c.rev + c.slope) ≤ 2 * c.regen`, `pulseAct` preserves
+`OneOperator.CanKeep (portTriple c)` forever (explicitly consuming both `AirGapCut .readPort` and
+`AirGapCut .revPort`). -/
 theorem pulseCorridorCanKeep (c : Cfg) (s : St)
     (hSerial : ∀ r, ∃ w, c.worlds r w)
     (hRead1 : 1 < c.readTheta) (hRev1 : 1 < c.revTheta)
@@ -1787,20 +1826,29 @@ def cCalm : Cfg := { cPulse with pressure := 0 }
 /-- Over-pressured squeeze twin of `cPulse`: flips ONLY `pressure` (`1 → 2`). -/
 def cSqueeze : Cfg := { cPulse with pressure := 2 }
 
-/-- Concrete Shape-1 closed 4-step cycle (`s₀ ≠ s₂, s₄ = s₀`) generated **directly** by the
-bilateral pulse policy on `cPulse` with **ZERO exogenous reset**:
+/-- Concrete Shape-1 closed 4-step cycle (`s₀ ≠ s₂, s₄ = s₀`) on `cPulse` with zero exogenous
+`share` overwrite (`.adopt` still resets `bias := 0`, and the world sequence is chosen):
 - `s₀ = ⟨5, 0, 6, false, true⟩` (exact zero slack on `share`: `5 = minShare`)
 - `s₁ = ⟨6, 1, 5, false, true⟩` (exact zero slack on `base`: `5 = floor`)
 - `s₂ = ⟨5, 0, 6, true, false⟩` (exact zero slack on `share`: `5 = minShare`)
 - `s₃ = ⟨6, 1, 5, true, false⟩` (exact zero slack on `base`: `5 = floor`)
 - `s₄ = s₀`.
-All four pairwise distinct states satisfy `CanKeep (portTriple cPulse)` and retain both
-`AirGapCut .readPort` and `AirGapCut .revPort`. -/
+Exports the four explicit `step` conjuncts linking the named states, action equalities with
+`pulseAct (portWindow cPulse sᵢ)`, pairwise distinctness, `CanKeep (portTriple cPulse)`, and both
+`AirGapCut` witnesses at all four states. -/
 theorem twoCycleStateWitness :
     let s₀ : St := ⟨5, 0, 6, false, true⟩
     let s₁ : St := next cPulse s₀ .push true
     let s₂ : St := next cPulse s₁ (.adopt true) false
     let s₃ : St := next cPulse s₂ .push false
+    (coupledProcess cPulse).step s₀ .push s₁ ∧
+    (coupledProcess cPulse).step s₁ (.adopt true) s₂ ∧
+    (coupledProcess cPulse).step s₂ .push s₃ ∧
+    (coupledProcess cPulse).step s₃ (.adopt false) s₀ ∧
+    pulseAct (portWindow cPulse s₀) = .push ∧
+    pulseAct (portWindow cPulse s₁) = .adopt true ∧
+    pulseAct (portWindow cPulse s₂) = .push ∧
+    pulseAct (portWindow cPulse s₃) = .adopt false ∧
     Trace (coupledProcess cPulse) s₀ [.push, .adopt true, .push, .adopt false] s₀ ∧
     s₀ ≠ s₁ ∧ s₀ ≠ s₂ ∧ s₀ ≠ s₃ ∧ s₁ ≠ s₂ ∧ s₁ ≠ s₃ ∧ s₂ ≠ s₃ ∧
     CanKeep (portTriple cPulse) s₀ ∧
@@ -1823,18 +1871,43 @@ theorem twoCycleStateWitness :
   have hOpenV : ∀ s : St, s.bias < cPulse.revTheta →
       Nonempty (AirGapCut (writeGraph cPulse s) policyWrite .revPort) :=
     fun s hs => (revAirGapCutIff cPulse s).mpr (fun h => Nat.not_le_of_gt hs ((revCapturedIff cPulse s).mp h))
+  have hStep1 : (coupledProcess cPulse).step ⟨5, 0, 6, false, true⟩ .push
+      (next cPulse ⟨5, 0, 6, false, true⟩ .push true) :=
+    ⟨trivial, true, trivial, rfl⟩
   have hStep2 : (coupledProcess cPulse).step (next cPulse ⟨5, 0, 6, false, true⟩ .push true)
       (.adopt true) (next cPulse (next cPulse ⟨5, 0, 6, false, true⟩ .push true) (.adopt true) false) :=
     ⟨fun h => Nat.not_le_of_gt (by decide) ((revCapturedIff cPulse _).mp h), false, trivial, rfl⟩
+  have hStep3 : (coupledProcess cPulse).step
+      (next cPulse (next cPulse ⟨5, 0, 6, false, true⟩ .push true) (.adopt true) false)
+      .push
+      (next cPulse (next cPulse (next cPulse ⟨5, 0, 6, false, true⟩ .push true) (.adopt true) false)
+        .push false) :=
+    ⟨trivial, false, trivial, rfl⟩
   have hStep4 : (coupledProcess cPulse).step
       (next cPulse (next cPulse (next cPulse ⟨5, 0, 6, false, true⟩ .push true) (.adopt true) false)
         .push false)
       (.adopt false) ⟨5, 0, 6, false, true⟩ :=
     ⟨fun h => Nat.not_le_of_gt (by decide) ((revCapturedIff cPulse _).mp h), true, trivial, rfl⟩
-  refine ⟨.cons ⟨trivial, true, trivial, rfl⟩
-            (.cons hStep2
-              (.cons ⟨trivial, false, trivial, rfl⟩
-                (.cons hStep4 (.nil _)))),
+  have hAct0 : pulseAct (portWindow cPulse ⟨5, 0, 6, false, true⟩) = .push := rfl
+  have hAct1 : pulseAct (portWindow cPulse (next cPulse ⟨5, 0, 6, false, true⟩ .push true)) = .adopt true := by
+    let s₁ := next cPulse ⟨5, 0, 6, false, true⟩ .push true
+    change (if s₁.bias = 0 then Act.push else Act.adopt (portReading cPulse s₁)) = .adopt true
+    rw [if_neg (by decide : s₁.bias ≠ 0)]
+    exact congrArg Act.adopt (portReadingOfBelowReadTheta cPulse s₁ (by decide))
+  have hAct2 : pulseAct (portWindow cPulse
+      (next cPulse (next cPulse ⟨5, 0, 6, false, true⟩ .push true) (.adopt true) false)) = .push := rfl
+  have hAct3 : pulseAct (portWindow cPulse
+      (next cPulse (next cPulse (next cPulse ⟨5, 0, 6, false, true⟩ .push true) (.adopt true) false)
+        .push false)) = .adopt false := by
+    let s₃ := next cPulse
+      (next cPulse (next cPulse ⟨5, 0, 6, false, true⟩ .push true) (.adopt true) false)
+      .push false
+    change (if s₃.bias = 0 then Act.push else Act.adopt (portReading cPulse s₃)) = .adopt false
+    rw [if_neg (by decide : s₃.bias ≠ 0)]
+    exact congrArg Act.adopt (portReadingOfBelowReadTheta cPulse s₃ (by decide))
+  refine ⟨hStep1, hStep2, hStep3, hStep4,
+          hAct0, hAct1, hAct2, hAct3,
+          .cons hStep1 (.cons hStep2 (.cons hStep3 (.cons hStep4 (.nil _)))),
           fun h => Nat.noConfusion (congrArg St.bias h),
           fun h => Bool.noConfusion (congrArg St.align h),
           fun h => Nat.noConfusion (congrArg St.bias h),
@@ -1935,12 +2008,14 @@ private theorem pressureMisalignedOpenAux (c : Cfg) (hWorlds : c.worlds = fun _ 
         | succ m =>
           exact Nat.not_succ_le_zero m (Nat.le_of_succ_le_succ (by rw [hB] at hBiasLe; exact hBiasLe))
 
-/-- **Endogenous push out of the open corridor (`bias < 2`):** under `c.worlds = fun _ _ => True`,
-`0 < c.floor`, `0 < c.minShare`, `c.expand ≤ c.pressure`, and `c.regen < c.rate + c.shock`,
-from ANY `s` with `s.bias ≤ 1` and `s.share < c.minShare + c.pressure` (for arbitrary `s.base`),
-no omniscient chooser can keep both `coupledGuard` and `s.bias < 2` forever (for all `readTheta`,
-`revTheta`). -/
-theorem pressureForcesCaptureOrBreach (c : Cfg) (s : St)
+/-- **Failure of coupled persistence under the fixed bound `bias < 2`:** under
+`c.worlds = fun _ _ => True`, `0 < c.floor`, `0 < c.minShare`, `c.expand ≤ c.pressure`, and
+`c.regen < c.rate + c.shock`, from ANY `s` with `s.bias ≤ 1` and `s.share < c.minShare + c.pressure`
+(for arbitrary `s.base`), no omniscient chooser can guarantee both `coupledGuard` and `s.bias < 2`
+forever. Independent of `readTheta` and `revTheta`: crossing `bias < 2` entails capture only for a
+port whose threshold is at most `2` (for `readTheta = revTheta = 3`, a 3-step cycle reaching
+`bias = 2` remains uncaptured and alive). -/
+theorem pressureNotLowBiasOmniCanKeep (c : Cfg) (s : St)
     (hWorlds : c.worlds = fun _ _ => True)
     (hFloorPos : 0 < c.floor) (hMinSharePos : 0 < c.minShare)
     (hExpLe : c.expand ≤ c.pressure) (hDrain : c.regen < c.rate + c.shock)
@@ -2099,10 +2174,10 @@ private theorem pressureMisalignedOmniAux (c : Cfg) (hWorlds : c.worlds = fun _ 
         | succ m =>
           exact Nat.not_succ_le_zero m (Nat.le_of_succ_le_succ (by rw [hB] at hBiasLe; exact hBiasLe))
 
-/-- **Global over-pressure squeeze (for ALL `s.base : Nat`):** adding `c.revTheta ≤ 2` to
-`pressureForcesCaptureOrBreach` chains directly into `hardLockDrainNotOmniCanKeep`, refuting
-`OneOperator.CanKeep (omniTriple c) s` even for an omniscient chooser with arbitrarily large
-initial `s.base`. -/
+/-- **Over-pressure squeeze (arbitrary `s.base : Nat`, requiring `s.share < c.minShare + c.pressure`):**
+under the same premises plus `c.revTheta ≤ 2`, the low-bias proof repeats and invokes
+`hardLockDrainNotOmniCanKeep` upon reaching `bias = 2`, refuting `OneOperator.CanKeep (omniTriple c) s`
+even for an omniscient chooser with arbitrarily large initial `s.base`. -/
 theorem pressureSqueezeNotOmniCanKeep (c : Cfg) (s : St)
     (hWorlds : c.worlds = fun _ _ => True)
     (hFloorPos : 0 < c.floor) (hMinSharePos : 0 < c.minShare)
@@ -2211,15 +2286,18 @@ theorem localCanKeepOfPush (c : Cfg) (s : St)
     Nat.le_trans hXExp (Nat.mul_le_mul_left c.expand (Nat.le_succ _))
   exact ⟨hNextShare, hNextExp⟩
 
-/-- **Self-boundary guard comparison (`λ = 0` vs. `λ = 1`) on identical `(cSqueeze, s₀)`:**
-(Not a `Cfg` single-field flip — compares `localGuard` against `coupledGuard` on the exact same
-`coupledProcess` and `portWindow`.) Always-`.push` keeps `s₀` inside `CanKeep (localTriple cSqueeze)`
-forever while 2 `.push` steps capture both ports and collapse `base = 3 < 5`, whereas even
-`CanKeep (omniTriple cSqueeze) s₀` fails under `coupledGuard`. -/
+/-- **Self-boundary guard comparison (`λ = 0` vs. `λ = 1`) on `cSqueeze` at `s₀`:**
+(Not a `Cfg` single-field flip — compares `localGuard` against `coupledGuard` on the same
+`coupledProcess`, exporting both `¬ CanKeep (portTriple cSqueeze) s₀` and the stronger
+`¬ CanKeep (omniTriple cSqueeze) s₀`.) `localCanKeepOfPush` relies on the stipulation that
+`shareAfter` does not read `base` (so host depletion never feeds back into subsystem standing).
+Two `.push` steps capture both ports; the displayed permitted trace (`w₁ = w₂ = true`) also yields
+`share = 7` and `base = 3 < 5` (not all world continuations: `w₁ = false` leaves `base = 8 ≥ 5`). -/
 theorem selfBoundaryLocalVsCoupledWitness :
     let s₀ : St := ⟨5, 0, 6, false, true⟩
     let s₂ : St := next cSqueeze (next cSqueeze s₀ .push true) .push true
     CanKeep (localTriple cSqueeze) s₀ ∧
+    ¬ CanKeep (portTriple cSqueeze) s₀ ∧
     ¬ CanKeep (omniTriple cSqueeze) s₀ ∧
     Trace (coupledProcess cSqueeze) s₀ [.push, .push] s₂ ∧
     cSqueeze.minShare ≤ s₂.share ∧
@@ -2230,9 +2308,12 @@ theorem selfBoundaryLocalVsCoupledWitness :
   let s₀ : St := ⟨5, 0, 6, false, true⟩
   let s₁ : St := next cSqueeze s₀ .push true
   let s₂ : St := next cSqueeze s₁ .push true
+  have hNotOmni : ¬ CanKeep (omniTriple cSqueeze) s₀ :=
+    pressureSqueezeNotOmniCanKeep cSqueeze s₀ rfl (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by decide)
   exact ⟨localCanKeepOfPush cSqueeze s₀ (fun _ => ⟨false, trivial⟩) (by decide) (by decide),
-         pressureSqueezeNotOmniCanKeep cSqueeze s₀ rfl (by decide) (by decide) (by decide)
-           (by decide) (by decide) (by decide) (by decide),
+         fun h => hNotOmni (canKeepOmniOfPort h),
+         hNotOmni,
          .cons ⟨trivial, true, trivial, rfl⟩ (.cons ⟨trivial, true, trivial, rfl⟩ (.nil _)),
          by decide,
          (readCapturedIff cSqueeze s₂).mpr (by decide),
@@ -2243,13 +2324,19 @@ theorem selfBoundaryLocalVsCoupledWitness :
 
 /-- Shape-2 single-field ablation flipping ONLY `pressure` (`0` vs. `1`) on `cCalm` vs. `cPulse`
 at `s₀ = ⟨5, 0, 6, false, true⟩`:
-- `pressure = 0` (`cCalm`): the zero-bias thermostat survives forever in `CanKeep (portTriple _)`.
-- `pressure = 1` (`cPulse`): every no-`.push` invariant from `s₀` is empty (1 step breaches
-  `share = 4 < 5`), every all-`.push` trace drains `base < 5`, yet `CanKeep (portTriple cPulse) s₀`
+- `pressure = 0` (`cCalm`): `CanKeep (portTriple cCalm) s₀` holds and there exists a no-`.push`
+  winning invariant containing `s₀` (`K u := u.bias = 0 ∧ coupledGuard cCalm u`, action
+  `.adopt u.regime`).
+- `pressure = 1` (`cPulse`): no no-`.push` winning invariant containing `s₀` exists and no
+  always-`.push` winning invariant containing `s₀` exists, yet `CanKeep (portTriple cPulse) s₀`
   holds via `pulseCorridorCanKeep`. -/
 theorem ablationPressureCalmVsCompetitive :
     let s₀ : St := ⟨5, 0, 6, false, true⟩
     CanKeep (portTriple cCalm) s₀ ∧
+    (∃ K : St → Prop, K s₀ ∧
+      ∀ u, K u → ∃ a, a ≠ .push ∧
+        coupledGuard cCalm u ∧ Enabled (coupledProcess cCalm) u a ∧
+        ∀ t, (coupledProcess cCalm).step u a t → K t) ∧
     (¬ ∃ K : St → Prop, K s₀ ∧
       ∀ u, K u → ∃ a, a ≠ .push ∧
         coupledGuard cPulse u ∧ Enabled (coupledProcess cPulse) u a ∧
@@ -2260,25 +2347,46 @@ theorem ablationPressureCalmVsCompetitive :
     CanKeep (portTriple cPulse) s₀ := by
   dsimp only
   let s₀ : St := ⟨5, 0, 6, false, true⟩
-  exact ⟨thermostatZeroBiasCorridor cCalm s₀ (fun _ => ⟨false, trivial⟩) rfl (by decide)
-           (by decide) (by decide) ⟨by decide, by decide⟩ rfl,
-         noPushInvariantEmpty cPulse (by decide) (by decide) s₀ rfl,
-         alwaysPushInvariantEmpty cPulse (by decide) (by decide) s₀,
-         pulseCorridorCanKeep cPulse s₀ (fun _ => ⟨false, trivial⟩) (by decide) (by decide)
-           (by decide) (by decide) (Or.inl ⟨rfl, by decide, by decide⟩)⟩
+  refine ⟨thermostatZeroBiasCorridor cCalm s₀ (fun _ => ⟨false, trivial⟩) rfl (by decide)
+            (by decide) (by decide) ⟨by decide, by decide⟩ rfl,
+          ⟨fun u => u.bias = 0 ∧ coupledGuard cCalm u, ⟨rfl, ⟨by decide, by decide⟩⟩, ?_⟩,
+          noPushInvariantEmpty cPulse (by decide) (by decide) s₀ rfl,
+          alwaysPushInvariantEmpty cPulse (by decide) (by decide) s₀,
+          pulseCorridorCanKeep cPulse s₀ (fun _ => ⟨false, trivial⟩) (by decide) (by decide)
+            (by decide) (by decide) (Or.inl ⟨rfl, by decide, by decide⟩)⟩
+  intro u ⟨hZero, hGuard⟩
+  refine ⟨.adopt u.regime, fun h => Act.noConfusion h, hGuard, ?_, ?_⟩
+  · have hCut : Nonempty (AirGapCut (writeGraph cCalm u) policyWrite .revPort) :=
+      (revAirGapCutIff cCalm u).mpr
+        (fun h => Nat.not_le_of_gt (hZero.symm ▸ (by decide : 0 < cCalm.revTheta))
+          ((revCapturedIff cCalm u).mp h))
+    exact enabledAdoptOfAirGapCut (w := u.regime) hCut trivial
+  · intro t ht
+    rcases ht with ⟨_, w, _, rfl⟩
+    refine ⟨rfl, ?_, shareAfterPreservedOfPressureZero rfl hGuard.2⟩
+    change cCalm.floor ≤ u.base + cCalm.regen - bill cCalm u (.adopt u.regime)
+    rw [billAdoptEqOfAlign rfl, hZero, Nat.mul_zero, Nat.add_zero]
+    exact natLeAddSub hGuard.1 (by decide : cCalm.rev ≤ cCalm.regen)
 
 /-- Shape-2 single-field ablation flipping ONLY `pressure` (`1` vs. `2`) on `cPulse` vs. `cSqueeze`
-at `s₀ = ⟨5, 0, 6, false, true⟩`: `cPulse` preserves `CanKeep (portTriple _)` via the pulse
-corridor, while `cSqueeze` fails even `CanKeep (omniTriple _)` (for all `s.base`). -/
+at the fixed state `s₀ = ⟨5, 0, 6, false, true⟩`: exports the matched `portTriple` comparison
+(`CanKeep (portTriple cPulse) s₀` vs. `¬ CanKeep (portTriple cSqueeze) s₀`) together with the
+stronger `¬ CanKeep (omniTriple cSqueeze) s₀`. (Generality over all `s.base` lives in
+`pressureSqueezeNotOmniCanKeep`.) -/
 theorem ablationPressurePulseVsSqueeze :
     let s₀ : St := ⟨5, 0, 6, false, true⟩
-    CanKeep (portTriple cPulse) s₀ ∧ ¬ CanKeep (omniTriple cSqueeze) s₀ := by
+    CanKeep (portTriple cPulse) s₀ ∧
+    ¬ CanKeep (portTriple cSqueeze) s₀ ∧
+    ¬ CanKeep (omniTriple cSqueeze) s₀ := by
   dsimp only
   let s₀ : St := ⟨5, 0, 6, false, true⟩
+  have hNotOmni : ¬ CanKeep (omniTriple cSqueeze) s₀ :=
+    pressureSqueezeNotOmniCanKeep cSqueeze s₀ rfl (by decide) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by decide)
   exact ⟨pulseCorridorCanKeep cPulse s₀ (fun _ => ⟨false, trivial⟩) (by decide) (by decide)
            (by decide) (by decide) (Or.inl ⟨rfl, by decide, by decide⟩),
-         pressureSqueezeNotOmniCanKeep cSqueeze s₀ rfl (by decide) (by decide) (by decide)
-           (by decide) (by decide) (by decide) (by decide)⟩
+         fun h => hNotOmni (canKeepOmniOfPort h),
+         hNotOmni⟩
 
 /-- Shape-2 single-field ablation flipping ONLY `worlds` (`Eq` vs. `fun _ _ => True`) at `s`, with
 both ports open and `pressure = 0`: `cCalmW` stays in `CanKeep (omniTriple _)`, while `cShift`
