@@ -254,7 +254,8 @@ structure AdmissibleGenesisWitness
     historyOf witnessB = preHistory ∧
     qOld witnessA = qOld witnessB
   /-- Gate 3 (non-author generator): the distinction generator is distinct from the
-  evaluator/author scoring the witness. -/
+  evaluator/author scoring the witness. This is a nominal provenance hook requiring
+  external audit, not a self-verifying mathematical barrier. -/
   nonAuthorGenerator : generator ≠ evalAuthor
   /-- Gate 4 (separation from fixed-feature selection): `qNew` genuinely separates the
   witness pair where `qOld` and every classifier in `preMenu` fail. -/

@@ -1,3 +1,12 @@
+/- STATUS 2026-12-22: RETRACTED as external-world evidence for CVE-introducing commit splits;
+kept as a checked finite arithmetic witness over the quarantined 16-row table.
+What broke: OSS-PAIR-25 is a prior security hardening fix rather than vulnerability introduction
+(sole witness behind all 4/4 within-stratum splits; removing it leaves 0/7), and all 54/54
+metadata rows copied buggy v1 dict.get() AST features mislabeled as net_ssrf_sink.
+A clean 12-pair manual-diff follow-up (l5-oss-commit-split-v3) observed no W1 splits.
+See empirical/agents/l5-oss-commit-split-v2/RESULTS.md and
+history/archaeology/ledgers/dead-ends-and-retractions.zh.md.
+-/
 import Dao.Core.Kernel.FiniteLog
 
 set_option autoImplicit false

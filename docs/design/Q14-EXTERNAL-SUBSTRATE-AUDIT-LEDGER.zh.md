@@ -134,7 +134,7 @@
    - **`W2-AST-03`（ZTF / Fink / ALeRCE）**：真实物理实时流，适合前瞻冻结 `QOld` 新奇度探测；
    - **`W2-NET-08`（RouteViews / RIPE RIS）**：最强的 **`Q14-Alignment` 外部异议/带外探测端口**真实类比（`arXiv:2408.09622` 逃逸监测盲区）；
    - **`EXT-BA-02`（流感 / SARS-CoV-2 DMS）**：时间隔离最干净的事前生物测定（2020-09 DMS 早于 Omicron）；
-   - **`CAND-13` / `EXT-BA-01`（酵母 *eLife* 2020 CC-BY 4.0 表格）**：唯一低下载体积且可对接已冻结前瞻评估器 [`q14-prospective-qold-benchmark-v2`](../../empirical/external/q14-prospective-qold-benchmark-v2/RESULTS.md)（当前 `WEI / FROZEN_AWAITING_EXTERNAL_DATA`）的生物试点；
+   - **`CAND-13` / `EXT-BA-01`（酵母 *eLife* 2020 CC-BY 4.0 表格）**：唯一低下载体积且可对接前瞻评估器 [`q14-prospective-qold-benchmark-v2`](../../empirical/external/q14-prospective-qold-benchmark-v2/RESULTS.md)（当前 `WEI / FROZEN_AWAITING_EXTERNAL_DATA`；**警示：严禁原样复用冻结 `evaluator.py`**，见 [`ERRATUM.md`](../../empirical/external/q14-prospective-qold-benchmark-v2/ERRATUM.md)——非严格 `_check_refinement` 放行 `qnew := qold`、`pred_qold`/`pred_qnew` 未绑定到读出、`extra_observers` 可静默覆盖保留键 `OBS_MAJ`/`OBS_QOLD`/`OBS_QNEW`）的生物试点；
    - **独立非 `Q14` 校准线**：Track B 就绪项 `CAND-18`、`CAND-20`。
 
 **配套锚点**：[`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md) · [`EXTERNAL-SUBSTRATE-AND-QOLD-BENCHMARK.zh.md`](EXTERNAL-SUBSTRATE-AND-QOLD-BENCHMARK.zh.md) · [`OpenOntologyBoundary.lean`](../../formal/Dao/Alignment/Theory/OpenOntologyBoundary.lean) · 条件重开宪章 [`Q14-REOPENING-CHARTER-2026-12-27.zh.md`](Q14-REOPENING-CHARTER-2026-12-27.zh.md)（`Option E-C` 停跑修订已合入 `main`，含提交 `cb75d45e6a` 的 `q14-open-probe-v1` 控制弃权与 LLM 分离消歧注记）。
