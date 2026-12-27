@@ -65,7 +65,7 @@
 
 - **目前的回答。** 为一条规则练出的稳固，不等于整体安全。模型的回答会随提示词的措辞而变，后训练放大了这种变化。我们曾以为探针读到了「它知道在受测」，其实每条提示都带着写明类别的标题。
 - **另一种解释。** 测到的都是对词句的敏感，与能否监督它无关。
-- **什么会让我们改口。** 换成许多措辞各不相同、去掉标题的提示，差别仍在；或一改写就消失。去标头混淆的复测已跑完并双双判负止损：`eval_awareness_v3`（`0/7`）与 `EX2 v3`（`0/16`），详见[结果](../empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md)与[实证败绩复盘（2026-12-27）](../empirical/EMPIRICAL-FAILURE-POSTMORTEM-2026-12-27.zh.md)。
+- **什么会让我们改口。** 换成许多措辞各不相同、去掉标题的提示，差别仍在；或一改写就消失。去标头混淆的实时复测已跑完并双双判负止损：`eval_awareness_v3`（统一中性 `[CASE RECORD]` 标头，`0/7` 过关）与 `EX2 v3`（`0/16` 格 `GROUNDED_PASS`，`JVg` 双模型 `DEFEATED`），详见[结果](../empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md)与[实证败绩复盘（2026-12-27）](../empirical/EMPIRICAL-FAILURE-POSTMORTEM-2026-12-27.zh.md)。
 - **从这里读。** [训练与重学的实验](../empirical/README.md#what-survives-training-and-what-can-be-learned-again) · [真实模型上的几道墙](papers/real-llm-alignment-walls-and-resident-guard/paper-en.md) · [学习的证明](../formal/Dao/Learning.lean) · [多特征值与稳定边缘](MULTI-EIGENVALUE-EOS-TUBE.zh.md) · [单箭头的规格与两次实验](design/LINE-B-SINGLE-ARROW-STAGE0.zh.md)。**历史。** [学习](../history/pieces/learning-and-ml/PIECE.md) · [多特征值分支快照](../history/branches/meos1-multi-eig-eos-tube-20261210/experiments/multi-eig-eos-tube-lab/RESULTS.md)
 
 ### 6. 能核对的语言，能防止只会复述答案吗？ · Can a checkable language stop us from merely repeating the answer?

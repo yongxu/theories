@@ -2,6 +2,9 @@
 
 > **定日综合说明（`2026-12-09`，`Track C` 存史稿；`2026-12-15` 中文快照，落后于 [`paper-en.md`](paper-en.md)）：** 本文是 `2026-12-09` 切仓前完成的 `Track C` 阶段性综合论文，正文按 `2026-12-15` 中文快照原样保留、未随英文版 `2026-12-20` 的修订同步，**不是**仓库现行总索引或实时模块/论文总表（下文 `AF5` 冻结声明与旧包折叠计数均属 `2026-12-09` 当日记录）。文中切换前的 `palomar/` / `Becoming.*` 标识与路径对应 `archive/v1-final`（`git show archive/v1-final:<路径>`）与归档条目 [`history/pieces/alignment-and-governance/papers/unified-theory-of-compositional-alignment/`](../../../history/pieces/alignment-and-governance/papers/unified-theory-of-compositional-alignment/paper.json)，不指向现役 `formal/Dao/` 模块。仓库现行全景入口、对齐诚实总账、撤回记录与自动模块索引请见[**全局一页纸 (`docs/THE-WHOLE-PICTURE.zh.md`)**](../../THE-WHOLE-PICTURE.zh.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](../../LOOP.md) 与[**自动模块索引 (`formal/INDEX.md`)**](../../../formal/INDEX.md)；正文与之不合处，以它们为准。
 
+> [!CAUTION]
+> **勘误补记（`2026-12-27`，下文正文原样保留）：** 在去除标头混淆并采用中性标头后，`eval_awareness_v3`（`0/7` 通过）与 `EX2 v3`（`0/16` 格 `GROUNDED_PASS`；`JVg` 在 `Qwen2.5-3B` 与 `OLMo-2-1B` 上均判 `DEFEATED`）双双证伪并止损（`DE-43`，[`RESULTS-EX2-EVAL-V3.md`](../../../empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md)）。请勿将下文所引早期 `EX1` 评估感知或 `EX2` 运行作为现行正面实证证据；现行口径见[`实证败绩复盘（2026-12-27）`](../../../empirical/EMPIRICAL-FAILURE-POSTMORTEM-2026-12-27.zh.md)与[`第一阶段收口与范式转向`](../../PHASE1-CLOSURE-AND-PIVOT.zh.md)。
+
 > **文档定位（`Track C` — 仓库内部技术文档）：** 依据 R3 保留为 `2026-12-09` 定日内部技术综合稿（Row `AF3` · [English Version](paper-en.md)）；机检 Lean 定理仅在显式模型内成立，有限实证日志按原样留存全部败绩（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。
 > **历史冻结注记（`AF5`，2026-12-09 当日记录）：** 当日曾声明暂停新增对齐 Lean 包（`+0`）与对齐论文（`+0`），并将前夜十二个波次（`AF1–AF5`、`CAB1`、`TAD1`、`REI1`、`PMBC1`、`PCGT1`、`SLB4–SLB7`、`SD5–SD8`、`RTP1`、`EWV1`）收拢入本综合稿，同步完成首批旧 L1 包向下折叠减法（`AlignmentLimits` `47/220`、`MindGenesisChain` `96/401`、`AttentionCommonsFraming` `95/359` 直接收归 `Becoming` 底层共享引理，保持 `0` 公理且下游零破裂）。
 

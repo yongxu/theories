@@ -33,10 +33,9 @@
   - `daoli_verified_verdict.wasm`（**运行时交叉校验**）：`4,329 B`，零导入、零浮点、`#[]` 精化证明；`89/89` 三方逐位一致，`98/98` 探针，`71/71` 内核对拍（[`verified_verdict_wasm_manifest.json`](../wen/spec/verified_verdict_wasm_manifest.json)）。
   - `daoli_verified_gov_exec.wasm`（**权威运行时路径**）：`5,965 B`，零导入、零浮点、`#[]` 精化证明；`38/38` 场景 / `272/272` 步覆盖全部 `21` 个 `GovAction` 构造子、`14/14` 闭锁探针，在 Lean `GovExec`、Lean-WASM、Rust `daoli-wen-m0` 与 Python `mirror` 四方逐位一致（[`verified_gov_exec_wasm_manifest.json`](../wen/spec/verified_gov_exec_wasm_manifest.json)）。
   - *已归档（2026-12-27，见 [`history/verified-wasm-experimental-20261227/README.md`](../history/verified-wasm-experimental-20261227/README.md)）：* `daoli_verified_dcert_parser.wasm`（遗留 `DCERT\x01`、`3,110 B`）与 `daoli_verified_xing.wasm`（P3-A、`5,858 B`；详见历史设计页 [`p3-verified-xing-wasm.zh.md`](design/p3-verified-xing-wasm.zh.md)）。
-- **`nanoda-v3` 独立内核复核**（以 [`strict_module_receipts.json`](../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 实时 `summary` 字段为准）：
-  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `409` 个 `.lean` 文件（`254` strict `#[]`、`0` 旧 `.injEq` 豁免、`1` Meta std 3-ax、`7` Init 3-ax、`123` Mathlib 3-ax、`14` 隔离区 strict `#[]`、`10` tooling 审计/CLI；`27` 条 `[[declaration_contracts]]`；`22` 条 `spine_comparator_manifest.json` Tier-S + `48` 条 `extension_comparator_manifest.json` Tier-E 锁定绑定，共 `70` 条），标有 **`281`** 个当前有效的 `nanoda-v3` 标记。
-  - `strict_module_receipts.json` 当前统计（共 `285` 条：`281 VERIFIED`、`4 IMPORT_ONLY`）：`spine_modules = 83`（`79 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 254`（`251 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）；`Dao.Alignment.Spine` 本身在 `105` 个闭包模块 / `4,200` 项已检声明上 `VERIFIED` 且当前有效（`generate_receipts.py --check`: `PASS`, `1 not covered`：`Dao.Alignment` 导入桶源变更）。
-  - **覆盖范围说明**：Wave 1–2 新增的 4 个 `#[]` 模块（`CoupledAuditCut`、`GuardOverturnLoop`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`）均已刷新为 `VERIFIED` 且当前有效；Wave 3 两个 `Dao.Alignment.Quantitative.*` 模块属 Mathlib 3-ax 定量扩展，不在 `nanoda-v3` 收据范围内。
+- **`nanoda-v3` 独立内核复核**（实时计数以单一事实源 [`formal/INDEX.md`](../formal/INDEX.md#summary) 与 [`strict_module_receipts.json`](../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 的 `summary` 字段为准）：
+  - 全库 `.lean` 文件分层、公理等级、`[[declaration_contracts]]`、`nanoda-v3` 当前有效标记以及 Tier-S/Tier-E 锁定绑定计数均以 [`formal/INDEX.md`](../formal/INDEX.md) 自动生成摘要为准，不再在此页硬编码快照数字。
+  - `strict_module_receipts.json` 的 `strict_modules`、`spine_modules`、`VERIFIED`/`IMPORT_ONLY` 细分及 `generate_receipts.py --check` 状态随提交自动刷新；Wave 1–2 新增的 4 个 `#[]` 模块（`CoupledAuditCut`、`GuardOverturnLoop`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`）均已纳入 `nanoda-v3` 收据范围，Wave 3 两个 `Dao.Alignment.Quantitative.*` 模块属 Mathlib 3-ax 定量扩展，不在 `nanoda-v3` 收据范围内。
 
 ### 1.3 确定性结构核
 
@@ -102,7 +101,7 @@
 - **`B5c` 与 `Q11 A6_Layered` 微调**：不再对 `B5c_provenance_only` 阈值或 `A6` 委员会层级做小修小补去追逐外部基准过关。
 - **`EX2 v3` 换校准裁判重跑与标头式评估感知探针**：直给真值梯度 `G` 仍过不了 `7/10`，重跑不改变判断（见 [`LOOP-NOTES.md` `L8`](LOOP-NOTES.md#l8)）。
 - **文言语言学优势检验**：`CGG4`、`SHARED-ROOTS-CODE-V1` 等多轮证伪后正式退休（见 [`LOOP-NOTES.md` `L10`](LOOP-NOTES.md#l10)）；《文》保留的是形式核验与开放组合结构价值，而非词类压缩优势。
-- **AI 冒充人类审阅试验与无实质载体的人类负荷待办**：`MIR-HW-1-AI` 已证明未限时 AI 满天花板测不出人类注意力负荷；真人与真实机构试验目前明确不做（`LOOP.md` `L10/L11`）。
+- **AI 冒充人类审阅试验与无实质载体的人类负荷待办**：`MIR-HW-1-AI` 已证明未限时 AI 满天花板测不出人类注意力负荷；真人与真实机构试验目前明确不做（`LOOP.md` `L10/L11–L13`）。
 - **`Q14` 开放正半边外部实验保持暂停/冻结（`Option E-C`）**：经跨线去重审计确认 **`0/29` 通过 `G1–G4`（`G4: 0/29`，`SUPPLY_LIMITED`；[`Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md`](design/Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md)）**，含 `T1-09 v1/v2`、`Q14-LTEE`、`T16`、`q14-prospective-qold` 均无可用外部载体。按 Ren 确认的 [`Q14-REOPENING-CHARTER-2026-12-27.zh.md`](design/Q14-REOPENING-CHARTER-2026-12-27.zh.md) **`Option E-C` 停跑修订**，保持 `Q14-Mechanism` 实证运行与推测性外部档案海选停止、**Option B** 休眠；在同时满足[二阶过家家三条硬判据](HOW-WE-INQUIRE.zh.md#second-order-playhouse)（热力学式转化账本、笨基线对偶检查、开放组合与不可擦除外部接入端口）及前瞻性 `F₀(B)` 准入门之前，不重启正向生成实验。
 
 ### 3.2 第二阶段四条工程原语
