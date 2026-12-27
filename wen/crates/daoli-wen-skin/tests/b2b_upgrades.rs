@@ -1460,6 +1460,36 @@ fn match_convoy_rejects_invalid_and_preserves_prop_gate() {
         matches!(e_prop.code, "E-GEN-KERNEL" | "E-GEN-MATCH"),
         "Prop large elim via convoy must be refused, got {e_prop}"
     );
+
+    // 8. Convoy variable coinciding with an indexed scrutinee's index variable (`idx_tm`)
+    //    must be rejected cleanly with `E-GEN-MATCH` on both direct and pattern-matrix paths.
+    let e_idx_direct = compile_document(
+        r#"
+篇 CV-N8A。
+引 通用记法。
+立型 标箱|IdxBox 归 标箱归|IdxBox.rec : 数 → Type 0
+  | 构 标装|IdxBox.mk (n : 数) : 标箱 n。
+定义 bad (n : 数) (d : 标箱 n) : 数 :=
+  析 d 携 n 归 (λ (k : 数) (_ : 标箱 k) => 数) { | 标装 (k) => k }。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_idx_direct.code, "E-GEN-MATCH", "got {e_idx_direct}");
+    assert!(e_idx_direct.msg.contains("索引变量"), "got {e_idx_direct}");
+
+    let e_idx_pat = compile_document(
+        r#"
+篇 CV-N8B。
+引 通用记法。
+立型 标箱|IdxBox 归 标箱归|IdxBox.rec : 数 → Type 0
+  | 构 标装|IdxBox.mk (n : 数) : 标箱 n。
+定义 bad (n : 数) (d : 标箱 n) : 数 :=
+  析 d 携 n { | 标装 (k) => k }。
+"#,
+    )
+    .unwrap_err();
+    assert_eq!(e_idx_pat.code, "E-GEN-MATCH", "got {e_idx_pat}");
+    assert!(e_idx_pat.msg.contains("索引变量"), "got {e_idx_pat}");
 }
 
 #[test]

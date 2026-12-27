@@ -38,12 +38,13 @@ use super::instances::InstanceEntry;
 type R<T> = Result<T, GeneralError>;
 
 /// The native files, in admission order. The first is the preloaded bootstrap.
+/// Slimmed deterministically at build time by `build.rs` (comments/blank lines/redundant whitespace stripped).
 pub const NATIVE_LIBRARY: [&str; 5] = [
     BOOTSTRAP_WENZ,
-    include_str!("../../../../../wen-native/01_c1_four_laws.wenz"),
-    include_str!("../../../../../wen-native/02_c2_emergence_and_genesis.wenz"),
-    include_str!("../../../../../wen-native/03_c3_compression_and_iso.wenz"),
-    include_str!("../../../../../wen-native/04_c4_complete_tree.wenz"),
+    include_str!(concat!(env!("OUT_DIR"), "/native_1.wenz")),
+    include_str!(concat!(env!("OUT_DIR"), "/native_2.wenz")),
+    include_str!(concat!(env!("OUT_DIR"), "/native_3.wenz")),
+    include_str!(concat!(env!("OUT_DIR"), "/native_4.wenz")),
 ];
 
 /// Public chapters, each allowed to import the native units and the chapters before it.

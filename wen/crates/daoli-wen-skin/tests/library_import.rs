@@ -265,3 +265,73 @@ fn the_index_lists_each_word_once() {
     let split = index.iter().find(|u| u.id == "WEN-SPLIT").unwrap();
     assert_eq!(split.rests_on, ["C2-UNFOLD", "C2-HORIZON"]);
 }
+
+/// Build-time slimming in `build.rs` strips comments, blank lines, and redundant
+/// whitespace from `NATIVE_LIBRARY`/`BOOTSTRAP_WENZ` without changing a single
+/// admitted unit's `id`, `FaceId`, or `RootId`.
+#[test]
+fn slimmed_native_library_matches_raw_disk_units_bit_for_bit() {
+    const RAW_PATHS: [&str; 5] = [
+        "00_c0_bootstrap.wenz",
+        "01_c1_four_laws.wenz",
+        "02_c2_emergence_and_genesis.wenz",
+        "03_c3_compression_and_iso.wenz",
+        "04_c4_complete_tree.wenz",
+    ];
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../wen-native");
+    let raw_sources: Vec<String> = RAW_PATHS
+        .iter()
+        .map(|name| std::fs::read_to_string(dir.join(name)).expect("read raw native .wenz"))
+        .collect();
+
+    assert_eq!(NATIVE_LIBRARY[0], BOOTSTRAP_WENZ);
+
+    let raw_bytes: usize = raw_sources.iter().map(|s| s.len()).sum();
+    let slim_bytes: usize = NATIVE_LIBRARY.iter().map(|s| s.len()).sum();
+    assert!(
+        slim_bytes < raw_bytes,
+        "expected slimmed NATIVE_LIBRARY ({slim_bytes} B) < raw ({raw_bytes} B)"
+    );
+
+    let mut raw_store = Store::new(WenLiLaw);
+    let mut raw_table = SkinSideTable::new();
+    let mut raw_fuel = Fuel::new(u64::MAX);
+    let mut raw_units = Vec::new();
+    for src in &raw_sources {
+        let receipts = admit_source(&mut raw_store, &mut raw_table, src, Skin::Zh, &mut raw_fuel)
+            .expect("admit raw native .wenz");
+        for r in receipts {
+            let id = raw_table.unit(r.face).expect("raw unit in table").id.clone();
+            let zi = raw_store.get(r.face).expect("raw zi in store");
+            raw_units.push((id, r.face, zi.root()));
+        }
+    }
+
+    let mut slim_store = Store::new(WenLiLaw);
+    let mut slim_table = SkinSideTable::new();
+    let mut slim_fuel = Fuel::new(u64::MAX);
+    let mut slim_units = Vec::new();
+    for src in NATIVE_LIBRARY {
+        let receipts = admit_source(&mut slim_store, &mut slim_table, src, Skin::Zh, &mut slim_fuel)
+            .expect("admit slimmed native .wenz");
+        for r in receipts {
+            let id = slim_table.unit(r.face).expect("slim unit in table").id.clone();
+            let zi = slim_store.get(r.face).expect("slim zi in store");
+            slim_units.push((id, r.face, zi.root()));
+        }
+    }
+
+    assert!(!raw_units.is_empty());
+    assert_eq!(
+        slim_units.len(),
+        raw_units.len(),
+        "unit count must match between raw and slimmed native library"
+    );
+    for (idx, (raw_u, slim_u)) in raw_units.iter().zip(&slim_units).enumerate() {
+        assert_eq!(
+            slim_u, raw_u,
+            "native unit #{idx} ({}) diverged in id/FaceId/RootId after build.rs slimming",
+            raw_u.0
+        );
+    }
+}

@@ -53,7 +53,8 @@ use super::unify::{
 };
 
 /// Standard Wen C0 bootstrap corpus (`LogicPrimitives`, `Prod`/`Sigma`, `Nat`, `Scale`).
-pub const BOOTSTRAP_WENZ: &str = include_str!("../../../../../../wen-native/00_c0_bootstrap.wenz");
+/// Slimmed deterministically at build time by `build.rs` (comments/blank lines/redundant whitespace stripped).
+pub const BOOTSTRAP_WENZ: &str = include_str!(concat!(env!("OUT_DIR"), "/native_0.wenz"));
 
 /// Error from compiling or verifying a general Wen document.
 #[derive(Clone, Debug, PartialEq, Eq)]
