@@ -76,6 +76,7 @@ import Dao.Alignment.Theory.GuardOverturnLoop
 import Dao.Alignment.Theory.AsyncDecentralizedCompat
 import Dao.Alignment.Theory.StrategicDecentralizedCompat
 import Dao.Alignment.Theory.AnchorFreeCalibration
+import Dao.Alignment.Theory.MicroToPublicSignBridge
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState

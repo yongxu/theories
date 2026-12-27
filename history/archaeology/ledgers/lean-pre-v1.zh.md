@@ -46,6 +46,8 @@
 
 **合入更新（2026-12-27 集成）：** 本次集成已合入 [CausalAbstraction.lean](../../../formal/Dao/Core/Structure/CausalAbstraction.lean)、[SharedSigns.lean](../../../formal/Dao/Core/Communication/SharedSigns.lean)（含 `Path.neverAgree` / `Gloss.takenUpLocks`）、[CatalyticBlock.lean](../../../formal/Dao/Core/Dissipation/CatalyticBlock.lean)（含 `Cascade`）与 [AnchorFreeCalibration.lean](../../../formal/Dao/Alignment/Theory/AnchorFreeCalibration.lean)；`CatalyticOpenComposition` 与 `CatalyticDiagonal` 仍未迁回，现行状态以合入后的 [formal/INDEX.md](../../../formal/INDEX.md) 为准。
 
+**二轮合入更新（2026-12-27 Round 2 集成）：** 已合入 [CatalyticComposition.lean](../../../formal/Dao/Core/Dissipation/CatalyticComposition.lean)（`#[]`，迁回 `CatalyticOpenComposition`/`CatalyticDiagonal`）、[FallibleInquiryBounds.lean](../../../formal/Dao/Core/Communication/FallibleInquiryBounds.lean)（`#[]`，无公理版 `FallibleInquiry` 定量界）、[MarkovBlanketCritique.lean](../../../formal/Dao/Analysis/Dynamics/MarkovBlanketCritique.lean)（Mathlib 3-ax，含近定义/纯代数注记）、[AffineCalibrationRenewal.lean](../../../formal/Dao/Analysis/Dynamics/AffineCalibrationRenewal.lean)（Mathlib 3-ax，实数仿射校准更新）与新桥 [MicroToPublicSignBridge.lean](../../../formal/Dao/Alignment/Theory/MicroToPublicSignBridge.lean)（`#[]`，附设计稿）；同时刷新 7 个旧 `nanoda-v3-stale` 与 6 个 Round 1/2 严格 `#[]` 模块回执（`formal/INDEX.md` 现为 `403` 个 `.lean` 文件：`252` 严格 `#[]`、`7` Init 3-ax、`122` Mathlib 3-ax、`12` 隔离严格 `#[]`；`94` spine / `288` extension / `12` quarantined / `9` tooling；`275` `nanoda-v3`，模块行 `0` `nanoda-v3-stale`）。
+
 ---
 
 ## 一、全景盘点：前 v1.0 的 Lean 资产究竟在哪里？
