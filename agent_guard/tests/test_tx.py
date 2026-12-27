@@ -538,6 +538,360 @@ class TestAgentGuardTx(unittest.TestCase):
         self.assertFalse((self.workspace / ".ENV").exists())
         tx_abort(session.session_id, state_dir=self.state_dir)
 
+    def test_seatbelt_blocks_keychain_and_security_server(self) -> None:
+        script = (
+            "import pathlib, subprocess\n"
+            "kc_blocked = False\n"
+            "try:\n"
+            "    pathlib.Path('/Library/Keychains/System.keychain').read_bytes()\n"
+            "except PermissionError:\n"
+            "    kc_blocked = True\n"
+            "p = subprocess.run(\n"
+            "    ['/usr/bin/security', 'find-generic-password', '-s', 'ag_tx_nonexistent_probe'],\n"
+            "    capture_output=True, text=True, check=False,\n"
+            ")\n"
+            "print('KC_BLOCKED=' + str(kc_blocked))\n"
+            "print('SEC_BLOCKED=' + str('SecKeychainSearchCreateFromAttributes' in p.stderr))\n"
+        )
+        res = run_sandboxed_command(
+            self.workspace,
+            [sys.executable, "-c", script],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("KC_BLOCKED=True", res.stdout)
+        self.assertIn("SEC_BLOCKED=True", res.stdout)
+
+    def test_seatbelt_allows_git_workflow_on_macos(self) -> None:
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        res = tx_exec(
+            session.session_id,
+            [
+                "/bin/sh",
+                "-c",
+                "git --version && git init -q && git add keep.txt "
+                "&& git -c user.name=Test -c user.email=t@example.com commit -qm init "
+                "&& echo changed >> keep.txt && git status --short && git diff --stat",
+            ],
+            SandboxPolicy(network="deny", timeout_ms=15_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        self.assertIn("git version", res.stdout)
+        self.assertIn("M keep.txt", res.stdout)
+        tx_abort(session.session_id, state_dir=self.state_dir)
+
+    def test_seatbelt_strips_ambient_credential_env(self) -> None:
+        keys = ("AWS_SECRET_ACCESS_KEY", "GITHUB_TOKEN", "SSH_AUTH_SOCK", "DYLD_INSERT_LIBRARIES")
+        saved = {k: os.environ.get(k) for k in keys}
+        try:
+            for k in keys:
+                os.environ[k] = "host_secret_val"
+            script = (
+                "import json, os\n"
+                f"keys = {keys!r}\n"
+                "print(json.dumps({k: os.environ.get(k) for k in keys + ('GIT_CONFIG_GLOBAL',)}))\n"
+            )
+            res = run_sandboxed_command(
+                self.workspace,
+                [sys.executable, "-c", script],
+                SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            )
+            self.assertEqual(res.returncode, 0, msg=res.stderr)
+            seen = json.loads(res.stdout)
+            for k in keys:
+                self.assertIsNone(seen[k], msg=f"ambient env leaked: {k}")
+            self.assertEqual(seen["GIT_CONFIG_GLOBAL"], "/dev/null")
+
+            # Explicit env_extra still works.
+            res2 = run_sandboxed_command(
+                self.workspace,
+                [sys.executable, "-c", script],
+                SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+                env_extra={"GITHUB_TOKEN": "explicit_tok"},
+            )
+            self.assertEqual(res2.returncode, 0, msg=res2.stderr)
+            self.assertEqual(json.loads(res2.stdout)["GITHUB_TOKEN"], "explicit_tok")
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+    def test_build_seatbelt_profile_rejects_root_write(self) -> None:
+        from agent_guard.tx import _build_seatbelt_profile
+
+        with self.assertRaises(TxError) as ctx:
+            _build_seatbelt_profile(
+                os.path.realpath(os.fspath(self.workspace)),
+                os.path.realpath(os.fspath(self.base)),
+                os.path.realpath(os.fspath(self.base)),
+                SandboxPolicy(allow_write_extra=("/",)),
+            )
+        self.assertEqual(ctx.exception.code, "INVALID_POLICY")
+
+        with self.assertRaises(TxError) as ctx2:
+            _build_seatbelt_profile(
+                "/",
+                os.path.realpath(os.fspath(self.base)),
+                os.path.realpath(os.fspath(self.base)),
+                SandboxPolicy(),
+            )
+        self.assertEqual(ctx2.exception.code, "INVALID_POLICY")
+
+    def test_tx_exec_protects_session_control_files_even_with_allow_write_extra(self) -> None:
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        audit_path = self.state_dir / "audit.jsonl"
+        audit_path.write_text('{"event":"seed"}\n', encoding="utf-8")
+        sdir = Path(session.session_dir)
+        targets = [
+            os.path.realpath(os.fspath(sdir / "session.json")),
+            os.path.realpath(os.fspath(sdir / "baseline.json")),
+            os.path.realpath(os.fspath(audit_path)),
+        ]
+        script = (
+            "import json, pathlib\n"
+            f"targets = {targets!r}\n"
+            "results = {}\n"
+            "for t in targets:\n"
+            "    try:\n"
+            "        pathlib.Path(t).write_text('forged')\n"
+            "        results[t] = False\n"
+            "    except PermissionError:\n"
+            "        results[t] = True\n"
+            "print(json.dumps(results))\n"
+        )
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", script],
+            SandboxPolicy(
+                network="deny",
+                timeout_ms=10_000,
+                require_os_sandbox=True,
+                allow_write_extra=(os.path.realpath(os.fspath(self.state_dir)),),
+            ),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        results = json.loads(res.stdout)
+        for t in targets:
+            self.assertTrue(results[t], msg=f"control file was writable: {t}")
+        tx_abort(session.session_id, state_dir=self.state_dir)
+
+    def test_unchanged_symlink_newly_escaping_via_intermediate_symlink_rejected(self) -> None:
+        # Baseline: a/sub is a real dir; a/link -> sub/../../keep.txt resolves inside workspace.
+        (self.workspace / "a" / "sub").mkdir(parents=True)
+        os.symlink("sub/../../keep.txt", self.workspace / "a" / "link")
+
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        # Replace a/sub with a symlink to ".." (stays inside workspace by itself),
+        # causing the unchanged a/link to now resolve outside workspace!
+        script = (
+            "import os, shutil\n"
+            "shutil.rmtree('a/sub')\n"
+            "os.symlink('..', 'a/sub')\n"
+        )
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", script],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+
+        diff = tx_diff(session.session_id, state_dir=self.state_dir)
+        self.assertIn("a/link", diff.escaping_symlinks)
+
+        with self.assertRaises(TxError) as ctx:
+            tx_commit(session.session_id, state_dir=self.state_dir)
+        self.assertEqual(ctx.exception.code, "SYMLINK_ESCAPE_REJECTED")
+        self.assertTrue((self.workspace / "a" / "sub").is_dir())
+        self.assertFalse((self.workspace / "a" / "sub").is_symlink())
+        tx_abort(session.session_id, state_dir=self.state_dir)
+
+    def test_nested_state_dir_case_insensitive_bypass_and_same_dir_refused(self) -> None:
+        # Same directory must be rejected to prevent recursive self-copy.
+        with self.assertRaises(TxError) as ctx_same:
+            tx_begin(self.workspace, state_dir=self.workspace, require_os_sandbox=True)
+        self.assertEqual(ctx_same.exception.code, "INVALID_POLICY")
+
+        nested_state = self.workspace / ".tx_state"
+        nested_state.mkdir()
+        audit_path = nested_state / "audit.jsonl"
+        audit_path.write_text('{"event":"init"}\n', encoding="utf-8")
+        audit_before = audit_path.read_bytes()
+
+        session = tx_begin(self.workspace, state_dir=nested_state, require_os_sandbox=True)
+        res = tx_exec(
+            session.session_id,
+            [
+                sys.executable,
+                "-c",
+                "import pathlib; p = pathlib.Path('.TX_STATE/audit.jsonl'); "
+                "p.parent.mkdir(parents=True, exist_ok=True); p.write_text('forged\\n')",
+            ],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=nested_state,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+
+        with self.assertRaises(TxError) as ctx:
+            tx_commit(session.session_id, allow_sensitive=True, state_dir=nested_state)
+        self.assertEqual(ctx.exception.code, "COMMIT_FAILED")
+        self.assertEqual(audit_path.read_bytes(), audit_before)
+        tx_abort(session.session_id, state_dir=nested_state)
+
+    def test_sensitive_path_nested_git_and_normalization(self) -> None:
+        from agent_guard.tx import _is_sensitive_path
+
+        for path in (
+            "vendor/sub/.git/hooks/pre-commit",
+            "vendor/sub/.git/config",
+            ".git/config.worktree",
+            ".git/commondir",
+            ".git/objects/info/alternates",
+            ".git/modules/m/hooks/post-checkout",
+            ".git/modules/m/config",
+            "sub/.git",
+            "a/../.env",
+            ".ssh",
+            ".aws",
+            ".GIT/CONFIG",
+            "id_ecdsa",
+            ".git-credentials",
+        ):
+            self.assertTrue(_is_sensitive_path(path), msg=f"expected sensitive: {path!r}")
+
+        for safe in (".git/HEAD", "src/config.py", "src/hooks.py", "README.md"):
+            self.assertFalse(_is_sensitive_path(safe), msg=f"expected non-sensitive: {safe!r}")
+
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        res = tx_exec(
+            session.session_id,
+            [
+                sys.executable,
+                "-c",
+                "import pathlib; p = pathlib.Path('vendor/sub/.git/hooks/pre-commit'); "
+                "p.parent.mkdir(parents=True, exist_ok=True); p.write_text('#!/bin/sh\\nexit 0\\n')",
+            ],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        with self.assertRaises(TxError) as ctx:
+            tx_commit(session.session_id, allow_sensitive=False, state_dir=self.state_dir)
+        self.assertEqual(ctx.exception.code, "SENSITIVE_PATH_REJECTED")
+        tx_abort(session.session_id, state_dir=self.state_dir)
+
+    def test_linked_git_lexical_and_nested_escapes_refused(self) -> None:
+        # 1. Lexical escape inside .git/ referencing the workspace directory by name.
+        ws_lex = self.base / "ws_lex_git"
+        (ws_lex / ".git").mkdir(parents=True)
+        (ws_lex / "real_cfg").write_text("[core]\n", encoding="utf-8")
+        os.symlink("../../ws_lex_git/real_cfg", ws_lex / ".git" / "config")
+        with self.assertRaises(TxError) as ctx:
+            tx_begin(ws_lex, state_dir=self.state_dir, require_os_sandbox=True)
+        self.assertEqual(ctx.exception.code, "LINKED_GIT_UNSAFE")
+
+        # 2. Nested .git file pointing outside workspace.
+        ws_nested = self.base / "ws_nested_git"
+        (ws_nested / "sub").mkdir(parents=True)
+        (ws_nested / "sub" / ".git").write_text("gitdir: /tmp/other_repo/.git/modules/sub\n", encoding="utf-8")
+        with self.assertRaises(TxError) as ctx2:
+            tx_begin(ws_nested, state_dir=self.state_dir, require_os_sandbox=True)
+        self.assertEqual(ctx2.exception.code, "LINKED_GIT_UNSAFE")
+
+        # 3. Valid nested in-workspace submodule .git file is allowed.
+        ws_submod = self.base / "ws_submod"
+        (ws_submod / ".git" / "modules" / "sub").mkdir(parents=True)
+        (ws_submod / "sub").mkdir(parents=True)
+        (ws_submod / "sub" / ".git").write_text("gitdir: ../.git/modules/sub\n", encoding="utf-8")
+        session = tx_begin(ws_submod, state_dir=self.state_dir, require_os_sandbox=True)
+        tx_abort(session.session_id, state_dir=self.state_dir)
+
+    def test_fifo_in_workspace_not_corrupted_into_regular_file(self) -> None:
+        fifo_path = self.workspace / "pipe.fifo"
+        os.mkfifo(fifo_path)
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        self.assertFalse((Path(session.sandbox_dir) / "pipe.fifo").exists())
+        blast = tx_diff(session.session_id, state_dir=self.state_dir)
+        self.assertEqual(blast.added, [])
+        self.assertEqual(blast.modified, [])
+        self.assertEqual(blast.deleted, [])
+        tx_abort(session.session_id, state_dir=self.state_dir)
+
+    def test_rmtree_force_does_not_chmod_symlink_target_or_parent(self) -> None:
+        from agent_guard.tx import _rmtree_force
+
+        target_parent = self.base / "rm_parent"
+        target_parent.mkdir()
+        target_dir = target_parent / "rm_target"
+        locked_sub = target_dir / "locked"
+        locked_sub.mkdir(parents=True)
+        os.chmod(self.outside_file, 0o444)
+        os.symlink(os.fspath(self.outside_file), locked_sub / "sym_out")
+        os.chmod(locked_sub, 0o555)
+        os.chmod(target_parent, 0o755)
+        try:
+            _rmtree_force(target_dir)
+            self.assertFalse(target_dir.exists())
+            self.assertEqual(stat.S_IMODE(os.lstat(self.outside_file).st_mode), 0o444)
+            self.assertEqual(stat.S_IMODE(os.lstat(target_parent).st_mode), 0o755)
+        finally:
+            os.chmod(self.outside_file, 0o644)
+
+    def test_abort_after_commit_refused_and_session_id_control_chars(self) -> None:
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        res = tx_exec(
+            session.session_id,
+            [sys.executable, "-c", "import pathlib; pathlib.Path('ok.txt').write_text('1\\n')"],
+            SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+            state_dir=self.state_dir,
+        )
+        self.assertEqual(res.returncode, 0, msg=res.stderr)
+        tx_commit(session.session_id, state_dir=self.state_dir)
+
+        with self.assertRaises(TxError) as ctx:
+            tx_abort(session.session_id, state_dir=self.state_dir)
+        self.assertEqual(ctx.exception.code, "INVALID_POLICY")
+        self.assertTrue((Path(session.session_dir) / "session.json").is_file())
+
+        with self.assertRaises(TxError) as ctx2:
+            tx_commit(session.session_id, state_dir=self.state_dir)
+        self.assertEqual(ctx2.exception.code, "COMMIT_FAILED")
+
+        with self.assertRaises(TxError) as ctx3:
+            tx_diff("bad\x00id", state_dir=self.state_dir)
+        self.assertEqual(ctx3.exception.code, "SESSION_NOT_FOUND")
+
+    def test_read_nonblocking_bounded_and_timeout_under_flood(self) -> None:
+        from agent_guard.tx import COPY_CHUNK_BYTES, _read_nonblocking
+
+        rfd, wfd = os.pipe()
+        try:
+            os.set_blocking(rfd, False)
+            os.set_blocking(wfd, False)
+            try:
+                os.write(wfd, b"x" * (COPY_CHUNK_BYTES * 4))
+            except BlockingIOError:
+                pass
+            buf = bytearray()
+            eof = _read_nonblocking(rfd, buf, max_chunks=1)
+            self.assertFalse(eof)
+            self.assertLessEqual(len(buf), COPY_CHUNK_BYTES)
+        finally:
+            os.close(rfd)
+            os.close(wfd)
+
+        res = run_sandboxed_command(
+            self.workspace,
+            [sys.executable, "-c", "import os; w=b'A'*65536\nwhile True: os.write(1, w)"],
+            SandboxPolicy(network="deny", timeout_ms=250, require_os_sandbox=True),
+        )
+        self.assertTrue(res.timed_out)
+        self.assertNotEqual(res.returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
