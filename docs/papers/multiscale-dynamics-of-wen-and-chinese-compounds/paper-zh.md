@@ -3,6 +3,9 @@
 > **认识论地位与阅读声明（遵循 [`AGENTS.md`](../../../AGENTS.md) 规则 1、2 与 [`THEWAY.md`](../../../THEWAY.md)）：**
 > 本文系统整合汉语符号系统的四重尺度动力学与自证形式语言《文 4.0》，严格区分五类命题地位：**`[模内已证]`**（Lean 4 `v4.30.0-rc2` `Init`-only 零公理核心 [`Dao.Core.Extensions.CompoundDynamics`](../../../formal/Dao/Core/Extensions/CompoundDynamics.lean) 及同级核模块机检通过，`#print axioms` 严格为 `[]`）、**`[实测]`**（`CCD1` 预注册离线语料审计 `N = 210`，含主动纳入之反例控制组与如实 **`DEFEATED`** 之 `H6` 判决）、**`[论证]`**（结构同构与机制推演）、**`[开放]`**（历时语言演化与人类理解实验 `HVW1` 前沿）以及 **`【立】`**（公开规范立场，独立置于 [`THEWAY.md`](../../../THEWAY.md)）。全文严守两道永久边界：**`验 ⊭`**（`NEVER_CERTIFIED_BY_FINITE_LOGS`，有限词例永远不能替整个自然语言或未来新词签发永恒完备证书）与 **`独 ⊭`**（`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`，词汇与动力学结构永不推出“应当如何选择”）。**诚实是地板，不是目标。**
 
+> [!NOTE]
+> **勘误补记（`2026-12-27`，下文正文原样保留）：** 经多轮公平基线实测证伪，**文言/汉语词类与功能槽的统计压缩或消歧优势假设**（`CGG4`、`SHARED-ROOTS-CODE-V1`、`COMPOSITIONAL-DISAMBIGUATION-V1`、`WHICH-READING-V1`、`SITUATION-WORDS-PROBE-V1`）已正式退休。《文》现行保留的价值是受控可执行形式核验与 `.gwen → Lean` 零公理桥，而非自然语言词类优势。详见[`第一阶段收口与范式转向`](../../PHASE1-CLOSURE-AND-PIVOT.zh.md)与[`实证败绩复盘（2026-12-27）`](../../../empirical/EMPIRICAL-FAILURE-POSTMORTEM-2026-12-27.zh.md)。
+
 ---
 
 ## 摘要

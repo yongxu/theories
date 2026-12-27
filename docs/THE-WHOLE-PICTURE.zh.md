@@ -46,9 +46,9 @@
 - **对外来数据的预测多数失败**，鱼群、雪蟹、甲虫、经济和软件都是如此。
 - **为评判散文多加的一层，没有显出好处。** 那句话已经撤回（[结果](../empirical/mirror/real-repo-incidents-v6/RESULTS.md)）。
 - **一项安全漏洞的研究建立在错误的标签上。** 文件锁好了，重放也分毫不差，标签却是错的（[撤回](../empirical/agents/l5-oss-commit-split-v2/RESULTS.md)）。
-- **三项未开封的外部复测都没过关。** 来源追踪、未改的敞镜自动抽取、以及真实开源代码上的多层审阅委员会，在公平基线前分别被判负或中止（[来源追踪](../empirical/agents/b5c-agentdojo-multisuite-v1/RESULTS.md)、[敞镜](../empirical/external/mir-ext-2/RESULTS.md)、[审阅委员会](../empirical/agents/q11-real-oss-v1/RESULTS.md)）；此前一份看似通过的报告也被降级为描述性供给审计与模板回放（[勘误](../empirical/external/meta-revision-contact2-v1/ERRATUM.md)）。
+- **三项未开封的外部复测都没过关。** 来源追踪、未改的敞镜自动抽取、以及真实开源代码上的多层审阅委员会，在公平基线前分别被判负或中止（[来源追踪](../empirical/agents/b5c-agentdojo-multisuite-v1/RESULTS.md)、[敞镜 v1](../empirical/external/mir-ext-1/RESULTS.md)/[v2](../empirical/external/mir-ext-2/RESULTS.md)、[审阅委员会](../empirical/agents/q11-real-oss-v1/RESULTS.md)）；此前一份看似通过的报告也被降级为描述性供给审计与模板回放（[勘误](../empirical/external/meta-revision-contact2-v1/ERRATUM.md)）。**2026-12-27 补记：** 去标头混淆后的 `eval_awareness_v3`（`0/7`）与 `EX2 v3`（`0/16`）双双判负并止损（[结果](../empirical/llm/deconfound-v3/RESULTS-EX2-EVAL-V3.md)），文言词类与功能槽优势检验（`CGG4`、`SHARED-ROOTS-CODE-V1`、`COMPOSITIONAL-DISAMBIGUATION-V1` 等）正式退休。
 
-第一阶段的完整收口与第二阶段范式转向见[第一阶段收口与范式转向](PHASE1-CLOSURE-AND-PIVOT.zh.md)。[实验教会了我们什么](../empirical/README.md)（英文）按问题把这些逐一讲完。[对齐账本](LOOP.md)（英文）给每条对齐论断写明答案。[不再重提的说法](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)记着我们已经收回了什么。
+第一阶段的完整收口与第二阶段范式转向见[第一阶段收口与范式转向](PHASE1-CLOSURE-AND-PIVOT.zh.md)，全史败绩深挖见[实证败绩复盘（2026-12-27）](../empirical/EMPIRICAL-FAILURE-POSTMORTEM-2026-12-27.zh.md)。[实验教会了我们什么](../empirical/README.md)（英文）按问题把这些逐一讲完。[对齐账本](LOOP.md)（英文）给每条对齐论断写明答案。[不再重提的说法](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)记着我们已经收回了什么。
 
 **几条线现在停在哪里。** 以下是到目前为止的结果，或 Ren 作出的决定。它们不是禁令，有了新的根据都可以重开。寻找成对安全漏洞的那条线，由 Ren 决定停在第六版。眼下没有理由再为散文加一层审阅。暂不做真人和真实机构的试验，这也是 Ren 的决定；这里的机器日志都不能说明有人看懂了。
 
