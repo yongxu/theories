@@ -87,7 +87,7 @@ OLD_WORKING_COPIES_RE: re.Pattern[str] = re.compile(
     r"/runs?/|-runs/|/history/(?!becoming/)|/development/|/sources/|-verification/"
 )
 
-RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2}$")
+RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2,}$")
 
 # Bilingual / spelling aliases: a query equal (case-insensitive) to any member searches all members.
 ALIAS_GROUPS: tuple[tuple[str, ...], ...] = (
@@ -130,7 +130,7 @@ _SCAN_SKIP_FILES: frozenset[str] = frozenset(
 _SCAN_SKIP_PATHS: frozenset[str] = frozenset({"history/query.py", "history/test_query.py"})
 _SCAN_MAX_BYTES: int = 3_000_000
 _DEFAULT_SKIP_DIRS: tuple[str, ...] = (".git", ".lake", "target", "node_modules", "__pycache__", "dist")
-_DEFAULT_SCAN_ROOTS: tuple[str, ...] = ("docs", "formal", "empirical", "wen", "mirror", "history")
+_DEFAULT_SCAN_ROOTS: tuple[str, ...] = ("docs", "formal", "empirical", "wen", "mirror", "agent_guard", "history")
 _LEAN_DECL_RE: re.Pattern[str] = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe)\s+)*"
     r"(theorem|lemma|def|abbrev|structure|inductive|class|instance|axiom|opaque)\s+([^\s:({\[]+)"
@@ -1454,6 +1454,27 @@ def _format_human_output(
                 if note:
                     suffix = f" (as of {as_of})" if as_of else ""
                     lines.append(f"  Status note: {note}{suffix}")
+
+            fclass = str(item.get("failure_class") or "")
+            item_rules = item.get("rules") or []
+            if fclass or item_rules:
+                meta_parts: list[str] = []
+                if fclass:
+                    meta_parts.append(f"class={fclass}")
+                if item_rules:
+                    meta_parts.append(f"rules={', '.join(str(r) for r in item_rules)}")
+                lines.append(f"  Governance:  {' · '.join(meta_parts)}")
+            item_log = item.get("log") or []
+            if isinstance(item_log, list) and item_log:
+                latest = item_log[-1]
+                if isinstance(latest, dict):
+                    l_date = str(latest.get("date") or "")
+                    l_kind = str(latest.get("kind") or "")
+                    l_commit = str(latest.get("commit") or "")
+                    l_note = str(latest.get("note") or "")
+                    if len(l_note) > 140:
+                        l_note = l_note[:137] + "..."
+                    lines.append(f"  Latest log:  [{l_date} {l_kind} @ {l_commit}] {l_note} ({len(item_log)} entries)")
 
             history_path = str(item.get("history_path") or "")
             if history_path.startswith("history/pieces/"):

@@ -71,7 +71,7 @@ python3 -B -O history/archaeology/build_atlas.py --strict
 
 ## 5. JSON 数据契约
 
-### 5.1 六份分域资产源数据
+### 5.1 七份分域资产源数据
 
 适用于：
 - `data/papers.json`（`section: "papers"`）
@@ -80,6 +80,7 @@ python3 -B -O history/archaeology/build_atlas.py --strict
 - `data/experiments.json`（`section: "experiments"`）
 - `data/subsystems.json`（`section: "subsystems"`）
 - `data/dead_ends.json`（`section: "dead_ends"`）
+- `data/lean_retired.json`（`section: "lean_retired"`）
 
 顶层封装对象：
 
@@ -118,9 +119,9 @@ python3 -B -O history/archaeology/build_atlas.py --strict
 #### 字段约束与合法枚举值
 
 1. **必填字段（14 项）**：`id`、`title`、`era`、`date`、`domain`、`kind`、`grade`、`action`、`location`、`metrics`、`what_it_did`、`value_verdict`、`lenses`、`evidence`。
-2. **唯一性**：`id` 在**全部六份资产文件合并后**必须全局唯一。推荐使用稳定前缀（`paper-`、`lean-pre-`、`lean-post-`、`exp-`、`sub-`、`dead-`）。
+2. **唯一性**：`id` 在**全部七份资产文件合并后**必须全局唯一。推荐使用稳定前缀（`paper-`、`lean-pre-`、`lean-post-`、`exp-`、`sub-`、`DE-`、`RET-`）。
 3. **合法枚举**：
-   - `era`（10 项）：`pre-repo` | `E1` | `E2` | `E3` | `E4` | `E5` | `E6` | `cutover` | `post-v1-early` | `astra-era`
+   - `era`（11 项）：`pre-repo` | `E1` | `E2` | `E3` | `E4` | `E5` | `E6` | `cutover` | `post-v1-early` | `astra-era` | `post-cutover`
    - `domain`（12 项）：`alignment` | `foundation` | `formal-core` | `learning-ml` | `physics-quantum` | `physics-spacetime` | `biology-ecology` | `cognition-affect` | `language-wen` | `mirror-runtime` | `methodology` | `meta-process`
    - `kind`（8 项）：`paper` | `lean-pkg` | `lean-module` | `shadow-dir` | `experiment` | `subsystem` | `salvage` | `dead-end`
    - `grade`（4 项）：`A` | `B` | `C` | `D`
@@ -132,7 +133,14 @@ python3 -B -O history/archaeology/build_atlas.py --strict
    - 抢救分支对象：`refs/salvage/<ref>:<path>`
    - 其他分支/工作树：`branch:<branch-name>` 或 `branch:<branch-name>:<path>`
 5. **`evidence`**：非空字符串数组，列出可核验的提交哈希、标签名、`git show` 路径或 `file:line` 锚点。
-6. **可选扩展字段**：允许按需附加领域元信息（如 `lineage`、`species`、`pass_defeat`、`notes`），`build_atlas.py` 在校验必填项与枚举后会完整透传至 `atlas.json`。
+6. **红牌新鲜度、分类、规则映射与追加式日志（`status*` / `failure_class` / `rules` / `log[]`）**：
+   - `status`（编号红牌 `^DE-\d{2,}$` 必填）：`standing` | `narrowed` | `resolved`（`resolved` 必带 `resolved_by`；`narrowed` 必带 `status_detail`）。
+   - `status_as_of`（可选）：必须为本地可解析的不可变小写十六进制 git commit SHA（7–40 位），禁止使用浮动分支名如 `"main"` 或未解析标签。
+   - `status_note` / `resolved_by` / `status_detail` / `rules_note`（可选非空字符串）。
+   - `failure_class`（可选，纯治理卡如 `DE-32`/`DE-33` 可省略或为 `null`）：`A`、`B`、`C` 或其 `+` 组合（如 `B+C`、`C+A`）。
+   - `rules`（可选，与 `docs/RED-LINES.zh.md` 双向对应）：`^RL-\d{2,}$` 字符串数组。
+   - `log`（可选，**只追加不删改**）：对象数组，每项含必填 `date`（非空字符串）、`commit`（7–40 位小写十六进制 commit SHA）、`kind`（`fold` | `correction` | `counterevidence` | `status`）、`note`（非空字符串），以及可选 `ref`、`class`、`residual_defect`。**硬约束**：当 `kind == "correction"` 时，必须提供非空 `residual_defect`（反免疫必答题：剥离一切不可能性定理引用后，仍存在的经验失败或测量缺陷是什么）。
+7. **可选扩展字段**：允许按需附加领域元信息（如 `lineage`、`species`、`pass_defeat`、`notes`、`related_paths`、`history_path`），`build_atlas.py` 在校验必填项与枚举后会完整透传至 `atlas.json`。
 
 ### 5.2 分期时间线文件（`data/epochs.json`）
 

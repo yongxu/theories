@@ -96,12 +96,18 @@ ASSET_SOURCES: tuple[tuple[str, str], ...] = (
 # Optional per-card freshness fields (red-card / historical verdict status overlay).
 STATUSES: tuple[str, ...] = ("standing", "narrowed", "resolved")
 STATUS_SET: frozenset[str] = frozenset(STATUSES)
-RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2}$")
+RED_CARD_ID_RE: re.Pattern[str] = re.compile(r"^DE-\d{2,}$")
+RULE_ID_RE: re.Pattern[str] = re.compile(r"^RL-\d{2,}$")
+COMMIT_HEX_RE: re.Pattern[str] = re.compile(r"^[0-9a-f]{7,40}$")
+FAILURE_CLASS_RE: re.Pattern[str] = re.compile(r"^[ABC](?:\+[ABC])*$")
+LOG_KINDS: tuple[str, ...] = ("fold", "correction", "counterevidence", "status")
+LOG_KIND_SET: frozenset[str] = frozenset(LOG_KINDS)
 OPTIONAL_STRING_ITEM_FIELDS: tuple[str, ...] = (
     "resolved_by",
     "status_detail",
     "status_note",
     "status_as_of",
+    "rules_note",
 )
 
 REQUIRED_ITEM_FIELDS: tuple[str, ...] = (
@@ -787,6 +793,63 @@ def validate_asset_section(
             ov = item.get(opt)
             if ov is not None and (not isinstance(ov, str) or not ov.strip()):
                 errors.append(f"{ctx} ({id_label}): '{opt}' must be a non-empty string when present")
+
+        fclass = item.get("failure_class")
+        if fclass is not None:
+            if not isinstance(fclass, str) or not FAILURE_CLASS_RE.fullmatch(fclass.strip()):
+                errors.append(
+                    f"{ctx} ({id_label}): invalid failure_class {fclass!r} (expected A/B/C or '+' combination)"
+                )
+
+        rules_raw = item.get("rules")
+        if rules_raw is not None:
+            if not isinstance(rules_raw, list):
+                errors.append(f"{ctx} ({id_label}): 'rules' must be a list")
+            else:
+                for r_idx, rv in enumerate(rules_raw):
+                    if not isinstance(rv, str) or not RULE_ID_RE.fullmatch(rv.strip()):
+                        errors.append(f"{ctx} ({id_label}): invalid rules[{r_idx}] {rv!r} (expected RL-xx)")
+
+        log_raw = item.get("log")
+        if log_raw is not None:
+            if not isinstance(log_raw, list):
+                errors.append(f"{ctx} ({id_label}): 'log' must be a list")
+            else:
+                for l_idx, entry in enumerate(log_raw):
+                    lctx = f"{ctx} ({id_label}).log[{l_idx}]"
+                    if not isinstance(entry, dict):
+                        errors.append(f"{lctx}: entry must be an object")
+                        continue
+                    l_date = entry.get("date")
+                    if not isinstance(l_date, str) or not l_date.strip():
+                        errors.append(f"{lctx}: 'date' must be a non-empty string")
+                    l_commit = entry.get("commit")
+                    if not isinstance(l_commit, str) or not COMMIT_HEX_RE.fullmatch(l_commit.strip()):
+                        errors.append(
+                            f"{lctx}: 'commit' must be a lowercase hex commit hash (7-40 chars), got {l_commit!r}"
+                        )
+                    l_kind = entry.get("kind")
+                    if not isinstance(l_kind, str) or l_kind not in LOG_KIND_SET:
+                        errors.append(
+                            f"{lctx}: invalid kind {l_kind!r} (expected one of {', '.join(LOG_KINDS)})"
+                        )
+                    l_note = entry.get("note")
+                    if not isinstance(l_note, str) or not l_note.strip():
+                        errors.append(f"{lctx}: 'note' must be a non-empty string")
+                    l_ref = entry.get("ref")
+                    if l_ref is not None and (not isinstance(l_ref, str) or not l_ref.strip()):
+                        errors.append(f"{lctx}: 'ref' must be a non-empty string when present")
+                    l_cls = entry.get("class")
+                    if l_cls is not None and (
+                        not isinstance(l_cls, str) or not FAILURE_CLASS_RE.fullmatch(l_cls.strip())
+                    ):
+                        errors.append(f"{lctx}: invalid class {l_cls!r}")
+                    if l_kind == "correction":
+                        res_def = entry.get("residual_defect")
+                        if not isinstance(res_def, str) or not res_def.strip():
+                            errors.append(
+                                f"{lctx}: kind 'correction' requires non-empty 'residual_defect'"
+                            )
 
         related_raw = item.get("related_paths")
         related_clean: list[str] = []
@@ -3245,8 +3308,15 @@ def build_atlas(
             continue
         if isinstance(raw.get("summary"), dict):
             source_summaries[section_name] = raw["summary"]
-        if isinstance(raw.get("status_as_of"), str) and raw["status_as_of"].strip():
-            status_as_of = raw["status_as_of"].strip()
+        raw_as_of = raw.get("status_as_of")
+        if isinstance(raw_as_of, str):
+            cand_as_of = raw_as_of.strip()
+            if cand_as_of and COMMIT_HEX_RE.fullmatch(cand_as_of):
+                status_as_of = cand_as_of
+            elif cand_as_of:
+                warnings.append(
+                    f"{filename}: ignoring non-hex top-level status_as_of {cand_as_of!r}"
+                )
         items = validate_asset_section(
             section_name,
             filename,

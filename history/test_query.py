@@ -94,6 +94,8 @@ class HistoryQueryRegressionTests(unittest.TestCase):
             "DE-33",
             "DE-34",
             "DE-40",
+            "DE-45",
+            "DE-100",
             "EX1",
             "EX9",
             "TR2",
@@ -222,18 +224,35 @@ class HistoryQueryRegressionTests(unittest.TestCase):
         self.assertIn("diff overlays relative to each branch's merge-base", human_k)
         self.assertIn("Local recovery only", human_k)
 
-    def test_red_cards_numbered_40_and_status_freshness(self) -> None:
-        numbered = _run_json(["--red-cards", "--numbered", "--limit", "100"])
-        self.assertEqual(numbered["atlas_total_matched"], 40)
+    def test_red_cards_numbered_dynamic_and_status_freshness(self) -> None:
+        dead_ends_data = json.loads(
+            (HISTORY_DIR / "archaeology" / "data" / "dead_ends.json").read_text(encoding="utf-8")
+        )
+        expected_numbered_ids = [
+            str(it["id"])
+            for it in dead_ends_data["items"]
+            if QUERY_MOD.RED_CARD_ID_RE.fullmatch(str(it.get("id") or ""))
+        ]
+        atlas_data = json.loads(
+            (HISTORY_DIR / "archaeology" / "data" / "atlas.json").read_text(encoding="utf-8")
+        )
+        expected_all_red = sum(1 for it in atlas_data["items"] if it.get("grade") == "D")
+
+        numbered = _run_json(["--red-cards", "--numbered", "--limit", "200"])
+        self.assertEqual(numbered["atlas_total_matched"], len(expected_numbered_ids))
         ids = [it["id"] for it in numbered["items"]]
+        self.assertEqual(ids, expected_numbered_ids)
         self.assertEqual(ids[0], "DE-01")
-        self.assertEqual(ids[-1], "DE-40")
+        self.assertGreaterEqual(len(ids), 44)
 
-        all_red = _run_json(["--red-cards", "--limit", "100"])
-        self.assertEqual(all_red["atlas_total_matched"], 67)
+        self.assertIsNotNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-100"))
+        self.assertIsNotNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-999"))
+        self.assertIsNone(QUERY_MOD.RED_CARD_ID_RE.fullmatch("DE-1"))
 
-        for num in range(34, 41):
-            de_id = f"DE-{num:02d}"
+        all_red = _run_json(["--red-cards", "--limit", "200"])
+        self.assertEqual(all_red["atlas_total_matched"], expected_all_red)
+
+        for de_id in expected_numbered_ids[-7:]:
             with self.subTest(de_id=de_id):
                 rc_de, out_de, err_de = _run_cli([de_id, "--limit", "1"])
                 self.assertEqual(rc_de, 0, err_de)
@@ -313,8 +332,11 @@ class HistoryQueryRegressionTests(unittest.TestCase):
                 self.assertEqual(missing, [], f"Linked cards missing from --domain {dir_dom}: {missing}")
 
     def test_bare_all_json_populates_piece_files(self) -> None:
+        atlas_data = json.loads(
+            (HISTORY_DIR / "archaeology" / "data" / "atlas.json").read_text(encoding="utf-8")
+        )
         res = _run_json(["--all", "--limit", "10"])
-        self.assertEqual(res["atlas_total_matched"], 254)
+        self.assertEqual(res["atlas_total_matched"], len(atlas_data["items"]))
         self.assertEqual(res["piece_files_total_matched"], 642)
         self.assertEqual(len(res["piece_files"]), 10)
         self.assertGreater(res["exploration_files_total_matched"], 0)
