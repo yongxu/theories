@@ -1,6 +1,6 @@
 # L4 机器级 WASM32 认证发射器与上游提取保守精化说明
 
-> **定位：** 接续 [`l4-lock-a-decoupling.zh.md`](l4-lock-a-decoupling.zh.md)，记录 **`L4` 方向 A（Lean 4 `#[]` 零公理 WASM32 机器级精化 + 上游结构化提取单调保守精化）** 在 `main` 上的落地架构、实际验证结果与严格不可夸大的 `DE-30` 信任边界（[`DE-30`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）。
+> **定位：** 接续 [`l4-lock-a-decoupling.zh.md`](l4-lock-a-decoupling.zh.md)，记录 **`L4` 方向 A（Lean 4 `#[]` 零公理 WASM32 机器级精化 + 上游结构化提取单调保守精化）** 在 `main` 上的落地架构、实际验证结果与严格不可夸大的 [`B-TCB` / `B-INPUT`](../TCB-ASSUMPTIONS.zh.md) 信任边界。
 
 ---
 
@@ -44,11 +44,11 @@
 1. **受护靶域防漂白支配（`protectedTargetDominance`）：** 在含 `bit 0`（停机边界）或 `bit 1`（审计正账）的子句上叠加临时/容器位（`bit 3`/`6`/`7`），绝不会拉低 `dominantTargetIdx`、`evalAirgapCut` 或 `evalClauseVerdict`。
 2. **单调保守提升（`conservativeClauseRefinement`、`conservativeRequestRefinement`、`conservativeOverflowAbstention`）：** 高估污源标记、可逆性等级、`actionMode`、绕过/受护位或保守留缺（`OPEN_LOCUS`），在判决格 `0 ≤ 1 ≤ 2` 上单调保持或趋严，绝不将 `OBSTRUCTED`/`OPEN_LOCUS` 降为 `GROUNDED`，亦不将 `cutIntact = false` 翻为 `true`。
 3. **不可信 S2 提案隔离（`s2ProposalCannotLowerVerdict`、`s2ProposalCannotCertifyGrounded`）：** 任意对抗性 `rawProposals`（含未知或伪造机制码）仅可维持或抬升严重度（缺省触发留缺），绝不能拉低判定。
-4. **双面 `DE-30` 合题（`de30ExtractorRefinementSynthesis`、`concreteNlOmissionBlindspot`、`de30PrefixImpossibilityCompanion`）：** 将上述正面保守精化定理与 [`extractorBlindspotRefinementWall`](../../formal/Dao/Alignment/Runtime/AuditGuard.lean) / [`refinementPrefixNeverCertifies`](../../formal/Dao/Alignment/Runtime/AuditGuard.lean) 显式配对——**形式证明的是「保守上逼近与不可逆隔界传递」，而不是「自由文本提取不会遗漏现实语义」**。
+4. **双面 [`B-INPUT`](../TCB-ASSUMPTIONS.zh.md) 合题（历史定理名前缀沿用 `de30*`：`de30ExtractorRefinementSynthesis`、`concreteNlOmissionBlindspot`、`de30PrefixImpossibilityCompanion`）：** 将上述正面保守精化定理与 [`extractorBlindspotRefinementWall`](../../formal/Dao/Alignment/Runtime/AuditGuard.lean) / [`refinementPrefixNeverCertifies`](../../formal/Dao/Alignment/Runtime/AuditGuard.lean) 显式配对——**形式证明的是「保守上逼近与不可逆隔界传递」，而不是「自由文本提取不会遗漏现实语义」**。
 
 ---
 
-## 四、诚实留界（`DE-30`，仍不宣称已证的部分）
+## 四、诚实留界（[`B-TCB` / `B-INPUT`](../TCB-ASSUMPTIONS.zh.md)，仍不宣称已证的部分）
 
 即使 `Lock A-Verified` 已将 `rustc`/LLVM 移出验证内核的可信计算基（TCB），以下边界**永久或暂留于形式精化之外**：
 

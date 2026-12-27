@@ -1,6 +1,6 @@
 # 活探究全史综合快照（2026-12-23）：六环回收、三线加过渡期谱系与真断口盘点
 
-> **定日历史综合快照（`2026-12-23`，路径冻结、正文存史）：** 本页保存 `2026-12-23` 当日完成的 2022–2026 六环全史回收与 Path-A 断口盘点，**不是**全仓现行总览或动态总账。全仓现行规范入口与实时计数请见[**全局一页纸 (`docs/THE-WHOLE-PICTURE.zh.md`)**](../THE-WHOLE-PICTURE.zh.md)、[**文档与全景地图 (`docs/README.md`)**](../README.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](../LOOP.md) 与[**自动模块索引 (`formal/INDEX.md`)**](../../formal/INDEX.md)；文中模块数、回执数与实证条目数均按 `2026-12-23` 快照口径阅读。  
+> **定日历史综合快照（`2026-12-23`，路径冻结、正文存史）：** 本页保存 `2026-12-23` 当日完成的 2022–2026 六环全史回收与 Path-A 断口盘点，**不是**全仓现行总览或动态总账。全仓现行规范入口、实时计数与红牌/边界标签请见[**全局一页纸 (`docs/THE-WHOLE-PICTURE.zh.md`)**](../THE-WHOLE-PICTURE.zh.md)、[**文档与全景地图 (`docs/README.md`)**](../README.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](../LOOP.md)、[**现役操作红线 (`docs/RED-LINES.zh.md`)**](../RED-LINES.zh.md)（`RL-01..RL-10`；历史红牌已扩展至 [`DE-01..DE-47`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）、[**TCB 与边界标签 (`docs/TCB-ASSUMPTIONS.zh.md`)**](../TCB-ASSUMPTIONS.zh.md)（`B-TCB` / `B-INPUT` / `B-ORACLE`）与[**自动模块索引 (`formal/INDEX.md`)**](../../formal/INDEX.md)；文中模块数、回执数、红牌范围（`DE-01..DE-40`）与 `DE-30` 双义写法均按 `2026-12-23` 快照口径保留存史。  
 > **性质与基线**：`2026-12-23` 本地 `main` 只读回收综合（只综合、不新增玩具构造、不新增 `.lean`；`formal/` 与 `docs/LOOP.md` 当时保持未改）。  
 > **署名与证据铁律**：严格区分四类标签——**`[REN 原话]`**（仅限逐字引文）、**`[REN 原意·转述]`**（对 Ren 发言的概括转述）、**`[REN 确认]`**（对 AI 草案/方向的显式认可）与 **`[AI 阐发]`**（形式化、章稿、诊断、综合与推演）。**一切败绩、勘误、红牌 `DE-01..DE-40` 与作者预给前提和成果并列，绝不抹除。**
 
@@ -57,7 +57,7 @@
 | **6. 共行、《文》、《敞镜》与对齐边界** | **`[REN 原话]`**：`2026-10-19` 求非英文符号系统；`2026-11-18` 《大同未来》防零和复利传入 AI；`2026-12-03` 跨物种三条件（`:31–33`）。**`[AI 阐发]`**：「单拉智轴不生良知」定理标签（`:39`）、`P03/P05/P15/P36/P37`、`ONE-WEN.zh.md`、`CoAlignment`/`BrakeReview`、`L1–L11`。 | **内部工程（author-built）**：`30+59` `#[]` 桥（`449` 锥）；`4,329 B` WASM32（`89/89`、`98/98`、`71/71`）；[`action_boundary_gate.py`](../../mirror/guards/action_boundary_gate/__init__.py) `7/8`、`GovExec 38/272`、Seatbelt 沙盒 `13/13`；[`EX9 ERRATUM`](../../empirical/llm/real-llm-gpu-followup/ERRATUM.md) `36/36`。**外部**：历史回滚 `SUPPLY_LIMITED`；`L11` `Q5/B1–B4/Q14`。 | `DE-27` 保真 `84/256` vs `172/256`（`files_failed=9/52`）；`DE-28` 丢弃 `368/4,038`（`compile_errors=1`，测试集 `E-TOTALITY-LEAK`）；[`MIR-RRI-6`](../../empirical/mirror/real-repo-incidents-v6/RESULTS.md)（**author-built**）Track 2B 撤回（纯散文 14 对 `b=0, c=1`）；[`L8 B5`](../../empirical/llm/deconfound-v3/RESULTS.md) `INCONCLUSIVE × 2`；`DE-29/30/31` 与 `P05/15/36/37` 各自败绩。 | 确定性结构/中间件（`MIR-RRI-6` 10 独胜 = `7+2+1`；`B2_v2` 实测 Python 过滤器且未胜改版提示词）；`BrakeReview` 仅日落到期；`B1` 仅 `1/3` 模型显著。**断口**：`DE-30` 宿主机/编译器/NL 盲区；外部优胜与人类腿 **`open` / `不做`（`0 B`）**。 |
 
 > **反借用声望脚注（一阶数学 ≠ 对齐证据）**：历史物理与量子 Mathlib 包（`UmegakiDPI`、`PalatiniVariation`、`PowersTypeIIIFactors`、`QuantumUniqueness` 及探索分支 `Observers.lean`）以及 `StatisticalLearningBounds` / `FreeEnergyReals` 均属**第一阶独立数学**（其中 `NonPerturbative2DJTAndPageCurve.lean` 已因过度命名退役），**绝不借作第二阶 Alignment、监控或规范结论的证明**；另见 `DE-13` 对 `propagation/` 935 文件策略漂移的冻结。  
-> **`DE-30` 双义注明**：下文引用 `DE-30` 时，分别指 (i) 「100% 收束」式夸大禁令（`ONTOLOGY-100`）与 (ii) 证明范围外的宿主机 / Rust 编译器 / 上游自然语言抽取盲区。
+> **`DE-30` 双义注明（`2026-12-23` 快照存史；现行规范拆分见 [`TCB-ASSUMPTIONS.zh.md`](../TCB-ASSUMPTIONS.zh.md)）**：下文引用 `DE-30` 时，分别指 (i) 「100% 收束」式夸大禁令（`ONTOLOGY-100`，现仍记 `DE-30`）与 (ii) 证明范围外的宿主机 / Rust 编译器 / 上游自然语言抽取盲区（现改记 `B-TCB` / `B-INPUT` / `B-ORACLE`）。
 
 ---
 
@@ -116,7 +116,7 @@
 | **Era 2 · Antigravity Q14 / Open-Probe / 解除暂停** | `cca877c4d1` → `737726b9f5`（v1 撤回）→ `fb993bf45d`（v2 Gate 0）→ `8ff1d77915`（`416` 轮盲测，`K1`/`K3` 判杀）→ `c4cc194dee`（`OpenProbeWall` + [`q14-open-probe-v1`](../../empirical/agents/q14-open-probe-v1/RESULTS.md)）→ `ec8467e617`（收窄 + 停机线）→ `d8a3412638`（解除审阅暂停）。 | `q14-open-probe-v1` 确定性 `32/32` 依赖人工预给 **`240` 条候选电路**，对照弃权 `0/8`；外部模型 `gpt-4o-mini 2/8`、`deepseek 0/8`。`ec8467e617` 当时写下「不再新增合成 `Q14` 模块」的停机线；Ren 已于 2026-12-23 把停机线整体删去。 |
 | **Dec 21–22 · 含 Ren 直接对话谱系的时间窗** | `554e19c4dc..6001fb0dbe`（左开右闭 **`214`** 提交；含首提交 `554e19c4dc^..6001fb0dbe` 为 **`215`** 提交，首父与全量一致；该窗口内含其它无关提交如 `48bdb41225`）+ `b441d55d96`（`23` 文件、`+244/-77`）。 | 回收「非二元信号–环境互塑」「不盲目堆补丁」「严分前提与涌现」。 |
 
-### 红牌禁区速查（[`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) `DE-01..DE-40`）
+### 红牌禁区速查（`2026-12-23` 快照：[`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md) `DE-01..DE-40`；现役请查 [`docs/RED-LINES.zh.md`](../RED-LINES.zh.md) 与 <!-- auto:de_range -->DE-01..DE-47<!-- /auto:de_range -->）
 
 | 类别 | ID | 不可逾越底线 |
 | :--- | :--- | :--- |

@@ -1,6 +1,6 @@
 # L4 治理步进器 `GovExec` 自证 WASM32 发射器与四端逐位精化说明
 
-> **定位：** 接续 [`l4-verified-wasm-refinement.zh.md`](l4-verified-wasm-refinement.zh.md)，记录 **`GovExec`（全部 21 个 `GovAction` 构造子）的 Lean 4 `#[]` 零公理 WASM32 机器级发射器** 与四端逐位差分核验结果，以及严格不可夸大的 `DE-30` 信任边界（[`DE-30`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）。
+> **定位：** 接续 [`l4-verified-wasm-refinement.zh.md`](l4-verified-wasm-refinement.zh.md)，记录 **`GovExec`（全部 21 个 `GovAction` 构造子）的 Lean 4 `#[]` 零公理 WASM32 机器级发射器** 与四端逐位差分核验结果，以及严格不可夸大的 [`B-TCB` / `B-INPUT`](../TCB-ASSUMPTIONS.zh.md) 信任边界。
 
 ---
 
@@ -77,7 +77,7 @@
 
 ---
 
-## 五、诚实留界（`DE-30`）
+## 五、诚实留界（[`B-TCB` / `B-INPUT`](../TCB-ASSUMPTIONS.zh.md)）
 
 1. **有界 ABI 域限制：** 形式精化定理覆盖的是满足 `memHasGovState`、`memHasGovAction`、`govActionNoOverflow` 与不重叠条件的全部有界状态与全部 21 个构造子；超界输入由 `verifiedGovExecWasm_overflow_fails_closed` 保证以返回码 `0` 闭锁，而非无界动态内存语义。
 2. **TCB 外组件：** Node/V8 WebAssembly 执行引擎、操作系统、CPU 硬件、独立由 `rustc`/LLVM 编译的 `daoli-wen-m0` 二进制、Python 运行时以及 Lean 4 内核自身（需另由独立第二内核交叉检查）均不在对象层形式证明之内。

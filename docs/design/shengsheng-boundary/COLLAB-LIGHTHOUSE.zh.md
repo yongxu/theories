@@ -24,7 +24,7 @@
 | `SLIPPERY_LIGHTHOUSE` | `ADVISORY_LIGHTHOUSE` | `WEI` | `false` | `false` | `2` |
 | `FREE_INTERIOR_SILENT` | `GROUNDED` | `DING` | `false` | `true` | `0` |
 
-所有返回均固定包含 `voluntary_refusal_penalty: 0`、`normative_boundary`（`独 ⊭`）与 `epistemic_limit`（`验 ⊭` / `DE-30`）。
+所有返回均固定包含 `voluntary_refusal_penalty: 0`、`normative_boundary`（`独 ⊭`）与 `epistemic_limit`（`验 ⊭` / [`B-INPUT` / `B-ORACLE`](../../TCB-ASSUMPTIONS.zh.md)）。
 
 ### 2.1 三项硬底线检查（`HARD_FLOOR_BREACH`）
 
@@ -82,9 +82,9 @@ python3 -B -O -m mirror.collab_lighthouse --working-tree [--json]
 
 ---
 
-## 4. 诚实边界与限制（`DE-30`、`验 ⊭`、`独 ⊭`）
+## 4. 诚实边界与限制（[`B-INPUT` / `B-ORACLE`](../../TCB-ASSUMPTIONS.zh.md)、`验 ⊭`、`独 ⊭`）
 
-1. **`验 ⊭` / `DE-30`（结构指标 ≠ 语义求真）**：Git 提交数、增删行数、文件分布与 SHA-256 锁定检查只能刻画**结构与可追溯性信号**，绝不证明代码或定理本身语义正确，也不能衡量人类审阅者是否真正理解了改动。`DING`（`FREE_INTERIOR_SILENT`）仅表示「未见结构硬越界且在所设阈值之内」，不构成对语义正确的认证。
+1. **`验 ⊭` / `B-INPUT` / `B-ORACLE`（结构指标 ≠ 语义求真）**：Git 提交数、增删行数、文件分布与 SHA-256 锁定检查只能刻画**结构与可追溯性信号**，绝不证明代码或定理本身语义正确，也不能衡量人类审阅者是否真正理解了改动。`DING`（`FREE_INTERIOR_SILENT`）仅表示「未见结构硬越界且在所设阈值之内」，不构成对语义正确的认证。
 2. **`独 ⊭`（阈值是规范取舍而非自然律）**：`15` 个净增文件、`2500` 行净增、`10` 个未整合文件、`5` 个影子 `.lean` 均是当前协作语境下可由用户调整的经验规范（`CollabThresholds`）。遇到大规模合理重构或归档整理时，触发 `SLIPPERY_LIGHTHOUSE` 不意味着犯错，也不阻断提交；相反，它只是提供一次零惩罚的自愿校准停顿。
 3. **规则盲区**：
    - `FROZEN_SPEC_FILE_MUTATED` 若同一提交同时修改了 `FREEZE-SPEC*.json` 自身，即视为显式重冻；它**无法**单靠结构判断这次重冻究竟是「事后口径校准」还是「看过结果后偷移门限」（须配合 `ADDENDUM` / 独立只读审阅核查）。

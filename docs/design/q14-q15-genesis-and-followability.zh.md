@@ -38,7 +38,7 @@
 | `timelyProbeLiftBridge` | [L585](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L585) | 给定 `ProbeSpec`，复用 `TimelyObservation` 判别同一格中何时可按答复及时纠偏。未推导探针从何而来 |
 | `concreteUnlabelledDistinctionWitness` | [L708](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L708) | [预先写好的策略](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L654)根据余迹选择 `keep` 或 `adapt`，对两个起点都能守住并恢复。这里没有寻找新探针 |
 | `concreteTraceErasedStaysBlind` | [L754](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L754) | 抹去余迹后，只对同一输入反复改写分不开这两个起点，依此选首步也不能两边都成功。若另能读出行动成败，`keep` 的成败已经分开两态，但失败一边无法恢复。见[失败之后](WHO-CAN-CORRECT-WHOM.zh.md#first) |
-| `concreteRefinedDistinctionStillFailsUnderNewShift` | [L782](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L782) | `DE-30` 非完备见证：一次提升后的新商 `q' = (q, m)` 遇到第三维正交新漂移时依然失灵 |
+| `concreteRefinedDistinctionStillFailsUnderNewShift` | [L782](../../formal/Dao/Alignment/Theory/DistinctionGenesis.lean#L782) | 定理范围 / [`B-INPUT`](../TCB-ASSUMPTIONS.zh.md) 非完备见证：一次提升后的新商 `q' = (q, m)` 遇到第三维正交新漂移时依然失灵 |
 
 ### 2.3 Part III — `独 ⊭` 边界
 

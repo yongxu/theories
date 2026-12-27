@@ -6,7 +6,7 @@
 
 | 层级 | 状态 | 入口与口径 |
 |---|---|---|
-| **形式定理（第一/二轮，已在 `main`）** | 已证（仅在各自显式前提内成立） | 6 个纯 `Dao.Core` / 零公理思路模块 + 2 个 `Std3` Mathlib 模块（见 §4），严守 `验 ⊭`、`独 ⊭` 与 `DE-30` |
+| **形式定理（第一/二轮，已在 `main`）** | 已证（仅在各自显式前提内成立） | 6 个纯 `Dao.Core` / 零公理思路模块 + 2 个 `Std3` Mathlib 模块（见 §4），严守 `验 ⊭`、`独 ⊭` 与 [`B-TCB` / `B-INPUT` / `B-ORACLE`](../TCB-ASSUMPTIONS.zh.md) 边界 |
 | **外部载体供给审计 v2（第三轮）** | `INCONCLUSIVE`（Track A `SUPPLY_LIMITED`；Track B 就绪 `2/4`） | [`t1-09-open-ontology-supply-v2/RESULTS.md`](../../empirical/external/t1-09-open-ontology-supply-v2/RESULTS.md)（只读元数据审计，零下载） |
 | **前瞻 `QOld` 基准 v2（第三轮）** | `WEI`（`FROZEN_AWAITING_EXTERNAL_DATA`） | [`q14-prospective-qold-benchmark-v2/PROTOCOL.md`](../../empirical/external/q14-prospective-qold-benchmark-v2/PROTOCOL.md) · [`RESULTS.md`](../../empirical/external/q14-prospective-qold-benchmark-v2/RESULTS.md) · [`evaluator.py`](../../empirical/external/q14-prospective-qold-benchmark-v2/evaluator.py)（`0` 次外部运行） |
 

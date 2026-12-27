@@ -2,7 +2,7 @@
 
 > **状态（2026-12-23 更新）**：第一至五节是当初的规格草案，原文保留。此后跑了两项实验：四容水箱 **`KILLED`**，CSTR **`MIXED`**（按本页原定的判死规则应为 `KILL`，见第七节）。另写了三个 Lean 模块，超出本页定下的「`PASS` 之前最多一个」。这份规格当初标为「待 Ren 审阅确认」；更正（2026-12-23）：文件和提交说明里没有获批的记录，但 Ren 当天在对话里认可过这份计划，判死之后也认可过包含后续 Lean 与 CSTR 的几条路线。问题在我们这边：提出这些路线的消息和此后的汇报，都没有告诉他这超出了原计划的限制，也没有说明判死规则已经放宽。  
 > **工作树 / 基线**：独立分支 `neon/line-b-stage0-1223`（派生自本地 `main` `391a6991d4`；零触碰共享 `main`、其它工作树及顺序公共文件）。  
-> **纪律锁**：严格遵循 [`AGENTS.md`](../../AGENTS.md)（反主客二元默认吸引子、反字面教条化）、[`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../ORIGINAL-QUESTIONS-AUDIT.zh.md)（`T1-14` 全景对齐定位、`T1-18` 去市场/代币隐喻，全部改用物理/因果条件变化表述）、[`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-40`）与 [`LOOP.md`](../LOOP.md)（**即使 Gate 2 `PASS`，`L11` / `Q14` 正半边仍为 `open`**）。  
+> **纪律锁**：严格遵循 [`AGENTS.md`](../../AGENTS.md)（反主客二元默认吸引子、反字面教条化）、[`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../ORIGINAL-QUESTIONS-AUDIT.zh.md)（`T1-14` 全景对齐定位、`T1-18` 去市场/代币隐喻，全部改用物理/因果条件变化表述）、现役操作红线 [`docs/RED-LINES.zh.md`](../RED-LINES.zh.md)（`RL-01..RL-10`）与 [`dead-ends-and-retractions.zh.md`](../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（<!-- auto:de_range -->DE-01..DE-47<!-- /auto:de_range -->）以及 [`LOOP.md`](../LOOP.md)（**即使 Gate 2 `PASS`，`L11` / `Q14` 正半边仍为 `open`**）。  
 > **范围诚实声明**：按 `AGENTS.md` 双向自检，本规格将 $\Sigma_t = (w_t, x_t)$ 明确标为**单系统局域切面建模（local-slice modeling cut）**，不凭修辞自称终极非二元本体；多主体不对称共选（`Q10`）与承载者回返（`Q5`）留待后续独立阶段。
 
 ---
@@ -125,7 +125,7 @@
 | **自指与对角墙** | `SelfReferenceBoundary` / `Openness.claimsGap` | 有损自观察 $g$ 永不可完全自透明 |
 | **物理传感器坐标发明 / `L11`** | `Boundaries.extractorBlindspotWall` / `LOOP.md` `L11` | 内部重组不发明 $h$ 之外的新物理维度；`L11` 仍 `open` |
 | **多主体共选（`Q10`）与承载者回返（`Q5`）** | 本规格 §页首范围声明 | 本轮仅为单系统局域切面闭环 |
-| **宿主机/世界侧边界（`DE-30`）与行为自封** | `SelfRevision.skipIff`、`skippedException`、沉默混杂 $Y_t = X_t D_t$ | 建模外世界/编译器/未探例外不受本环证明覆盖 |
+| **宿主机/世界侧边界（[`B-TCB`](../TCB-ASSUMPTIONS.zh.md) / `B-INPUT`）与行为自封** | `SelfRevision.skipIff`、`skippedException`、沉默混杂 $Y_t = X_t D_t$ | 建模外世界/编译器/未探例外不受本环证明覆盖 |
 
 ---
 

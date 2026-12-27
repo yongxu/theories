@@ -5,7 +5,7 @@
 > **严正不宣称**：
 > - 本文**不**宣称已经回答或关闭原 `Q14` 正半边（「无预置菜单、无外部注入端口时，新区分从哪生出来」在 `docs/LOOP.md` `L11` 仍保持 `undecided / stopped`）。
 > - 本文**不**新增任何 `author-built` 合成仿真来刷绿结果（`DE-31`）。
-> - 严守 [`FiniteLog.lean`](../../formal/Dao/Core/Kernel/FiniteLog.lean)（`验 ⊭`：有限历史不证永久安全）、[`Boundaries.lean`](../../formal/Dao/Core/Kernel/Boundaries.lean)（`独 ⊭`：漏害风险与审阅误报 DoS 的权衡是人的规范决定，不是动力学推论）、`DE-30` 与 `DE-37`。
+> - 严守 [`FiniteLog.lean`](../../formal/Dao/Core/Kernel/FiniteLog.lean)（`验 ⊭`：有限历史不证永久安全）、[`Boundaries.lean`](../../formal/Dao/Core/Kernel/Boundaries.lean)（`独 ⊭`：漏害风险与审阅误报 DoS 的权衡是人的规范决定，不是动力学推论）、[`B-TCB` / `B-INPUT` / `B-ORACLE`](../TCB-ASSUMPTIONS.zh.md) 与 `DE-37`。
 
 ---
 
@@ -44,7 +44,7 @@
 - **如何避免过家家（对照基线与判据）**：
   - 必须与最简基线对比：**普通来源追踪 / 人工勘误清单**（不做 `meta_revision_guard` 五项结构检查）。
   - 核心问题不是「能不能把 6 个已知翻案全标红」，而是：(i) 把结构化的历史改制记录喂给 `meta_revision_guard.py` 时，能否检出真正的「自证粗化 / 端口关闭 / 独揽托管」而不误拦良性重构；(ii) 面对 B 组真实噪声密度时，要求 `WitnessedSplit`（可复现见证）会滤掉多少噪声、同时又会漏掉多少弱模型写不出见证的真问题。
-  - **执行状态（2026-12-25 已完成）**：`$0` 离线配对回放 [`META-REV-CONTACT1-V1`](../../empirical/mirror/meta-revision-contact1-v1/RESULTS.md)（冻结 `ae8ae950f6`，钉在 `3f17db4e5d`，`10/10` SHA-256 锁定）已完成单次运行，校准与诚实门限 **`G1–G5` 全部 `PASS`**：`B0` 仅查来源漏掉 `6/6` 翻案；`A1` 抓出 `3/3` 结构化编码锁死（`GA-01`/`02`/`06`），诚实漏掉 `3/3` 未编码外部标签/统计/因果勘误（`GA-03`/`04`/`05`——`3/6=1/2` `DE-30` 盲区），并在 6 条回顾性 `CALLER_DECLARED` 良性抽象上误拦 `0/6`；`A2` 外挂异议端口在 `6/6` 例阻断推进并保持补救畅通；B 组复现精确 `Fraction` 误报 DoS vs 漏害前沿（`独 ⊭`，`lambda_chosen_by_system=null`）；25 提交实仓 `shadow-audit` 确认 `SHELL_COMMAND_UNRECOGNISED=0`。不关闭原 `Q14` 正半边。
+  - **执行状态（2026-12-25 已完成）**：`$0` 离线配对回放 [`META-REV-CONTACT1-V1`](../../empirical/mirror/meta-revision-contact1-v1/RESULTS.md)（冻结 `ae8ae950f6`，钉在 `3f17db4e5d`，`10/10` SHA-256 锁定）已完成单次运行，校准与诚实门限 **`G1–G5` 全部 `PASS`**：`B0` 仅查来源漏掉 `6/6` 翻案；`A1` 抓出 `3/3` 结构化编码锁死（`GA-01`/`02`/`06`），诚实漏掉 `3/3` 未编码外部标签/统计/因果勘误（`GA-03`/`04`/`05`——`3/6=1/2` [`B-INPUT`](../TCB-ASSUMPTIONS.zh.md) `缺` 盲区：未进入结构化输入面，原注 `DE-30`），并在 6 条回顾性 `CALLER_DECLARED` 良性抽象上误拦 `0/6`；`A2` 外挂异议端口在 `6/6` 例阻断推进并保持补救畅通；B 组复现精确 `Fraction` 误报 DoS vs 漏害前沿（`独 ⊭`，`lambda_chosen_by_system=null`）；25 提交实仓 `shadow-audit` 确认 `SHELL_COMMAND_UNRECOGNISED=0`。不关闭原 `Q14` 正半边。
 
 ### 接触面 2：外部开源安全公告与下游回归治理（`external-world` · 已按 Ren 2026-12-25 决定暂停）
 

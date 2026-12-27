@@ -1,7 +1,7 @@
 # 46 · `Q2` 真实语料定义依赖图审计：原生《文》`.wenz` 语料与 `formal/Dao/` 模块依赖
 
 > **日期：** 2026-12-18  
-> **定位：** 针对 [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../../ORIGINAL-QUESTIONS-AUDIT.zh.md#L48-L52) 中 `Q2`（「概念不可能都无循环地定义，自指是否不可避免？」「什么会迫使改口：有人证明《文》核心词汇的定义依赖图有良基，或者给出一处不可消除的循环」）的**真实全量语料实证审计**。本文件只记录实测统计与严格 `DE-30` 边界，**未修改** `ORIGINAL-QUESTIONS-AUDIT.zh.md` 与任何 `.wenz` / `.lean` 源文件，亦未运行 `lake` 或 `cargo`。
+> **定位：** 针对 [`ORIGINAL-QUESTIONS-AUDIT.zh.md`](../../ORIGINAL-QUESTIONS-AUDIT.zh.md#L48-L52) 中 `Q2`（「概念不可能都无循环地定义，自指是否不可避免？」「什么会迫使改口：有人证明《文》核心词汇的定义依赖图有良基，或者给出一处不可消除的循环」）的**真实全量语料实证审计**。本文件只记录实测统计与严格 [`B-INPUT` / `B-ORACLE`](../../TCB-ASSUMPTIONS.zh.md) 边界（兼防 `DE-30` 过度宣称），**未修改** `ORIGINAL-QUESTIONS-AUDIT.zh.md` 与任何 `.wenz` / `.lean` 源文件，亦未运行 `lake` 或 `cargo`。
 
 ---
 
@@ -52,7 +52,7 @@
 
 ---
 
-## 四、`DE-30` 诚实边界与 `Q2` 回答范围（必须拆开说的三件事）
+## 四、诚实边界（[`B-INPUT` / `B-ORACLE`](../../TCB-ASSUMPTIONS.zh.md) 与防过度宣称 `DE-30`）与 `Q2` 回答范围（必须拆开说的三件事）
 
 1. **词法/AST 符号引用图 ≠ 内核类型检查依赖图：**
    - 本文脚本 [`audit_native_def_graph.py`](../../../wen/scripts/audit_native_def_graph.py) 审计的是剥离注释与字符串字面量后的 **`.wenz` 表面语法 AST 自由符号引用图**（以及 Lean `import Dao.*` 模块图），**不是** `kernel-v2`（`daoli-wen-referee`）的完整依赖类型归约/宇宙多态/正格性检查；内核类型验证锚点由 [`native_port_ledger.json`](../../../wen/spec/native_port_ledger.json) 的 `second_key` 记录。
@@ -70,4 +70,4 @@
 
 - 引用 [`audit_native_def_graph.py`](../../../wen/scripts/audit_native_def_graph.py) 与 [`native_def_graph_audit.json`](../../../wen/spec/native_def_graph_audit.json) 及本审计报告 [`46-q2-native-def-graph-audit.zh.md`](46-q2-native-def-graph-audit.zh.md)：
   - **已实证部分：** 原生《文》全部 `5` 份 `.wenz`（`31` 单元、`1097` 声明、`1275` 命名符号）在剥离 `65` 处归纳构造自引用（含 `4` 处字段递归 + `61` 处返回类型自指，`空` 无构造子）后，**`0` 个多节点 SCC、`0` 个非归纳自环**，形成 `15` 层（`0..14`）良基 `RankedDef` 依赖图（`44` 个语料内基元）；同期 `formal/Dao/`（`114` 模块、`600` 边）同样严格无环（`5` 根模块，含 `2` 个纯 `Init` 根 `Dao.Core.Arithmetic` 与 `Dao.Core.LocalDependence`）。
-  - **仍未消解的边界（`DE-30`）：** 本核对仅覆盖 AST 符号引用图与 Lean 模块导入图（内核类型验证仍以 `daoli-wen-referee` `second_key` 为准）；且语料内部的无环依赖以 `44` 个 `IsPrimitive` 基元、`2` 个带壁预设与内置类型论构造子为底——这些底层记号如何在无外部定义时「被读者明白」（`Q2` 后半句与 `Q14`），不因语料内部无环而自动解决。
+  - **仍未消解的边界（[`B-INPUT` / `B-ORACLE`](../../TCB-ASSUMPTIONS.zh.md)）：** 本核对仅覆盖 AST 符号引用图与 Lean 模块导入图（内核类型验证仍以 `daoli-wen-referee` `second_key` 为准）；且语料内部的无环依赖以 `44` 个 `IsPrimitive` 基元、`2` 个带壁预设与内置类型论构造子为底——这些底层记号如何在无外部定义时「被读者明白」（`Q2` 后半句与 `Q14`），不因语料内部无环而自动解决。
