@@ -8,62 +8,76 @@ set_option autoImplicit false
 set_option genInjectivity false
 
 /-!
-# Revision Affordability and Port Capture Under Endogenous Drift
+# Revision Affordability and Thresholded Port Readings Under Action-Dependent Bias
 
 **Main theorem.** `alignedHighBiasExitsOmniscientCanKeep`: under shifting worlds (`fun _ _ => True`),
 from an aligned state whose ongoing drift draw equals regeneration (`c.rate * s.bias = c.regen`) at
 the reserve floor (`s.base = c.floor`, `0 < c.floor`), once revision fees exceed regeneration
-(`c.regen < c.rev + c.slope * s.bias`) and mismatch shock is positive (`0 < c.shock`), even an
-omniscient chooser exits `OneOperator.CanKeep (omniTriple c) s` — with bounded ≤ 2-step failure
-on every continuation and arbitrary `fresh : Option Nat` turnover
-(`alignedHighBiasBoundedTwoStepFailure`).
+(`c.regen < c.rev + c.slope * s.bias`) and mismatch shock is positive (`0 < c.shock`), an
+omniscient chooser fails membership in `OneOperator.CanKeep (omniTriple c) s` — because for every
+first action `a₁` and exogenous tag `fresh₁`, some permitted next regime `w₁` forces a floor
+breach within two steps (`alignedHighBiasBoundedTwoStepFailure`; note the theorem does NOT require
+`0 < s.bias` or `c.theta ≤ s.bias`, and safe continuations exist when `w₁` does not flip).
 
-**Main theorem.** `capturedPortResponseConflict`: once drift crosses the capture threshold
-(`c.theta ≤ s.bias`), the provenance write-graph loses every `AirGapCut` (`noAirGapCutOfCaptured`)
-and `portReading` reflects `s.align` rather than `s.regime`. Whenever `s.base + c.regen < c.floor +
-c.shock` and `0 < c.floor`, `Observation.Response.conflict` refutes any port-reading action rule
-across the twin pair `(s, { s with regime := !s.regime })`, yielding
-`¬ OneOperator.CanKeep (portTriple c) s` even when revision IS affordable so
-`OneOperator.CanKeep (omniTriple c) s` holds (`captureSeparationWitness`).
+**Main theorem.** `capturedPortResponseConflict`: when `c.theta ≤ s.bias`, `writeGraph` loses every
+`AirGapCut` (`noAirGapCutOfCaptured`) and the parallel definition `portReading` returns `s.align`
+rather than `s.regime` (`portReadingOfCaptured`; `portReading` does NOT read `writeGraph`).
+Whenever `∀ r, c.worlds r r`, `0 < c.floor`, and `s.base + c.regen < c.floor + c.shock`,
+`Observation.Response.conflict` refutes any one-step-safe (`safeStep`) port-reading rule across
+the twin pair `(s, { s with regime := !s.regime })`, yielding `¬ OneOperator.CanKeep (portTriple c) s`
+(`capturedPortExitsCanKeep`). When revision is also affordable (`c.rev ≤ c.regen`,
+`c.rev + c.slope * s.bias ≤ c.regen`) and `c.floor ≤ s.base`, `OneOperator.CanKeep (omniTriple c) s`
+still holds (`captureSeparationWitness`).
 
-**Main theorem.** `corridorCanKeep`: under shifting worlds, whenever `c.rev ≤ c.regen`,
-`0 < c.theta`, `c.floor ≤ s.base`, `s.bias < c.theta`, and `c.rev + c.slope * s.bias ≤ c.regen`,
-`OneOperator.CanKeep (portTriple c) s` holds forever, with a concrete same-process 2-cycle
-turnover witness (`twoCycleTurnoverCorridorWitness`).
+**Main theorem.** `corridorCanKeep`: under any serial world relation (`∀ r, ∃ w, c.worlds r w`),
+whenever `c.rev ≤ c.regen`, `0 < c.theta`, `c.floor ≤ s.base`, `s.bias < c.theta`, and
+`c.rev + c.slope * s.bias ≤ c.regen`, `OneOperator.CanKeep (portTriple c) s` holds forever via
+always-adopting `r.regime` (resetting `bias := 0` on step 1). Separately,
+`twoRevisionTraceWitness` exhibits one concrete four-step trace on the same `coupledProcess c`
+overturning `align` twice (`false → true → false`) with exogenously supplied `share` tags and
+`base` rising `5 → 9 → 11 → 15 → 17` (`s₄ ≠ s₀`).
 
 ## Source → Transformation → Cost Ledger
 
-- **Sources (exogenous inputs, not derived):** `Cfg` parameters (`regen`, `floor`, `rate`, `rev`,
-  `slope`, `shock`, `theta`), world-transition relation `worlds : Bool → Bool → Prop`, and
-  arbitrary turnover tag `fresh : Option Nat`. Zero static mechanism `Bool` flags are used.
-- **Transformations (proved inside `coupledProcess`):**
-  1. Single-constructor state transition `next` coupling drift `bias` to ongoing draw
-     (`c.rate * b'`), state-dependent revision fee (`c.rev + c.slope * s.bias`), mismatch penalty
-     (`c.shock`), and `WriteGraph` edge activation (`c.theta ≤ s.bias`).
-  2. Exact `AirGapCut` characterization (`airGapCutIffBelowTheta`).
-  3. Calm-world persistence (`stationaryEquilibriumOmniCanKeep`, `stationaryEquilibriumKeepRun`)
-     vs. shifting-world collapse (`unaffordableShiftEveryStepBreaches`,
-     `alignedHighBiasBoundedTwoStepFailure`).
-  4. Capture-induced `Observation.Response.conflict` (`capturedPortResponseConflict`,
-     `captureSeparationWitness`).
-  5. Bounded-drift corridor (`corridorCanKeep`, `twoCycleTurnoverCorridorWitness`) and four
-     single-field ablations (`ablationWorldsStationaryVsShifting`,
-     `ablationSlopeAffordableVsUnaffordable`, `ablationThetaOpenVsCaptured`,
-     `ablationRigidityProhibitiveRev`).
-- **Costs paid:** Keeping `bias` positive under `c.rate > 0` draws `c.rate * bias` every step;
-  revising via `.adopt r` resets `bias` to `0` at fee `c.rev + c.slope * s.bias` out of the same
-  reserve `s.base` that absorbs mismatch shocks; failing to track a shifted world pays `c.shock`.
+- **Sources (exogenous model choices, not derived):** `Cfg` parameters (`regen`, `floor`, `rate`,
+  `rev`, `slope`, `shock`, `theta`), world relation `worlds : Bool → Bool → Prop`, initial state
+  (`bias`, `base`, `align`, `regime`, `share`), explicit `Act` menu including target `r : Bool` in
+  `.adopt r`, unconditional `bias := 0` reset on `.adopt`, pre-shift shock timing
+  (`al' = s.regime` checked before installing `w`), reserve-only guard `c.floor ≤ s.base`,
+  thresholded `writeGraph` and `portReading` rules (two parallel checks of `c.theta ≤ s.bias`), and
+  exogenous optional tag `fresh : Option Nat` overwriting the inert field `St.share`. Zero static
+  mechanism `Bool` flags appear in payoffs or harms.
+- **Transformations (proved from those definitions):**
+  1. Exact `AirGapCut` characterization for the stipulated `writeGraph` (`airGapCutIffBelowTheta`).
+  2. Calm-world persistence (`stationaryEquilibriumOmniCanKeep`, `stationaryEquilibriumKeepRun`,
+     `stationaryEquilibriumPortCanKeepOfOpen`) vs. adversarial-shift 2-step breach at `s.base ≤ c.floor`
+     (`unaffordableShiftEveryStepBreaches`, `alignedHighBiasBoundedTwoStepFailureLe`,
+     `alignedHighBiasBoundedTwoStepFailure`, `alignedHighBiasExitsOmniscientCanKeep`).
+  3. Parallel threshold `Observation.Response.conflict` (`capturedPortResponseConflict`,
+     `capturedPortExitsCanKeep`, `captureSeparationWitness`).
+  4. Below-threshold reset corridor (`corridorCanKeep`), concrete four-step two-revision witness
+     (`twoRevisionTraceWitness`), three single-field ablations (`ablationWorldsStationaryVsShifting`,
+     `ablationSlopeAffordableVsUnaffordable`, `ablationThetaOpenVsCaptured` — noting `cShift` and
+     `cSteep` coincide), and one three-arm chain (`ablationRigidityProhibitiveRev`:
+     `cFlex → cRigid` flips `rev`, `cRigid → cRigidCalm` flips `worlds`).
+- **Costs paid:** Holding `bias` under `c.rate > 0` draws `c.rate * biasAfter` every step; revising
+  via `.adopt r` resets `bias` to `0` at fee `c.rev + c.slope * s.bias` out of the same reserve
+  `s.base` that absorbs mismatch shocks; post-action mismatch against pre-shift `s.regime` pays
+  `c.shock`.
 
 ## Dumb-Baseline Dual Check
 
-A zero-drift thermostat (`s.bias = 0`) satisfies every hypothesis of `corridorCanKeep`
-(`thermostatZeroBiasCorridor`), matching `MutualNourishment.meadowQuiet`: **this module does NOT
-claim that only positive drift persists.** Conversely, a port-blind constant action fails whenever
-a twin regime pair faces a shock exceeding reserve margin (`portBlindConstantRuleFailsBothRegimes`).
-Also note that `OneOperator.CanKeep` is memoryless over all look-alike states: at captured bias
-(`c.theta ≤ s.bias`), even under stationary worlds `c.worlds = Eq`, a port-reader cannot rule out a
-misaligned look-alike state if `c.shock` breaches (`stationaryCapturedPortNotCanKeep`), matching
-`OneOperator.keptWithoutKnowing`.
+Under the remaining hypotheses (`hSerial`, `hRev`, `hThetaPos`, `hFloor`), a zero-bias thermostat
+(`s.bias = 0`) satisfies `corridorCanKeep` (`thermostatZeroBiasCorridor`), matching
+`MutualNourishment.meadowQuiet`. In fact, the `corridorCanKeep` proof itself plays `.adopt r.regime`
+every step, resetting `bias := 0` after step 1 — so **an always-adopt-current-reading baseline
+already reproduces all of `corridorCanKeep`**, and `c.rate` is unconstrained there. Conversely,
+when `∀ r, c.worlds r r`, `0 < c.floor`, and `s.base + c.regen < c.floor + c.shock`, no single
+constant action is one-step safe on both `s` and `{ s with regime := !s.regime }`
+(`noConstantActionSafeInBothRegimes`). Because `OneOperator.CanKeep` is memoryless over all
+look-alike states, at `c.theta ≤ s.bias` with `0 < c.floor` and
+`s.base + c.regen < c.floor + c.shock`, `¬ CanKeep (portTriple c) s` even under `c.worlds = Eq`
+(`stationaryCapturedPortNotCanKeep`, matching `OneOperator.keptWithoutKnowing`).
 
 ## Relation to Existing Library
 
@@ -77,19 +91,27 @@ Cites (without re-proving):
 - `Dao.Core.Structure.DynamicWriteGraph.notWriteClosureIffNonemptyAirGapCut` (general cut converse)
 - `Dao.Core.Kernel.Boundaries.ParamIndep` (value/parameter independence)
 
-Novel delta: couples drift-dependent ongoing draw (`c.rate * b'`), state-dependent revision cost
-(`c.rev + c.slope * s.bias`), shock drain, and thresholded write-graph capture (`c.theta ≤ s.bias`)
-into a single reserve `s.base` on `OneOperator.CanKeep`.
+Novel delta: ongoing draw (`c.rate * biasAfter`), revision fee (`c.rev + c.slope * s.bias`), and
+pre-shift mismatch shock (`c.shock`) share one reserve `s.base`; `s.bias` separately indexes both
+the economic costs and the two parallel `c.theta ≤ s.bias` definitions (`writeGraph`, `portReading`)
+under `OneOperator.CanKeep`.
 
 ## Does NOT Prove
 
-- No spontaneous concept genesis (`Q14`).
-- No empirical certification that real institutions satisfy these `Cfg` inequalities (`验 ⊭`).
-- No unconditional normative ethics or value derivation (`独 ⊭`; see
-  `MutualNourishment.metaOughtRequiresSurviveOught`).
-- No claim that "only the middle persists" (`thermostatZeroBiasCorridor` refutes it).
-- No claim of general optimal control computation or belief-filtered memory (`CanKeep` is
-  memoryless over readings; bounded ≤ 2-step failure holds against arbitrary chooser memory).
+- No theorem derives drift into high bias or capture (`.push` is chosen and never helps survival;
+  high bias is an initial condition in the ablation points).
+- No claim that `writeGraph` causes `portReading` degradation (`portReading` does not read
+  `writeGraph`, and no `CanKeep` proof consumes `AirGapCut`).
+- No claim of full-state cycle (`twoRevisionTraceWitness` has `base: 5 → 17`, `s₄ ≠ s₀`) or
+  endogenous generational replacement (`St.share` / `fresh` are inert tags).
+- No claim that `alignedHighBias*` requires `0 < s.bias` or `c.theta ≤ s.bias`, nor that every
+  continuation collapses (safe continuations exist when the regime does not flip), nor that higher
+  slack cannot escape (`base = 6` restores `affordableOmniCanKeep` on `cShift`/`cSteep`; `base = 12`
+  restores `corridorCanKeep` on `captureSeparationWitness`).
+- No spontaneous concept genesis (`Q14`), no empirical certification (`验 ⊭`), no unconditional
+  ethics (`独 ⊭`), and no "only the middle persists" claim.
+- No belief-filtered memory (`OneOperator.CanKeep` is memoryless over readings; the 2-step breach
+  holds against arbitrary chooser memory only when the first regime `w₁` is chosen adversarially).
 -/
 
 namespace Dao.Alignment.Theory.RevisionAffordabilityUnderDrift
@@ -175,7 +197,8 @@ def next (c : Cfg) (s : St) (a : Act) (w : Bool) (fresh : Option Nat) : St :=
   let al' := alignAfter s a
   ⟨fresh.getD (s.share + b'), b', s.base + c.regen - bill c s a, al', w⟩
 
-/-- Single-constructor coupled process with world shifts and internal turnover inside `step`. -/
+/-- Single-constructor coupled process with world shifts and an exogenously supplied optional
+share tag inside `step`. -/
 def coupledProcess (c : Cfg) : Process St Act where
   step s a t := ∃ w fresh, c.worlds s.regime w ∧ t = next c s a w fresh
 
@@ -365,8 +388,9 @@ theorem airGapCutIffBelowTheta (c : Cfg) (s : St) :
 
 /-! ## 3. Calm-World Equilibrium Persistence -/
 
-/-- Under stationary worlds (`Eq`), any aligned state whose ongoing drift draw fits inside `regen`
-stays in `OneOperator.CanKeep (omniTriple c)` forever via `.keep`, even at high captured drift. -/
+/-- Under stationary worlds (`Eq`), any aligned state with `c.floor ≤ s.base` whose ongoing drift
+draw fits inside `regen` stays in `OneOperator.CanKeep (omniTriple c)` forever via `.keep`, even
+at `c.theta ≤ s.bias`. -/
 theorem stationaryEquilibriumOmniCanKeep (c : Cfg) (s : St)
     (hWorlds : c.worlds = Eq) (hFloor : c.floor ≤ s.base) (hAlign : s.align = s.regime)
     (hRate : c.rate * s.bias ≤ c.regen) : CanKeep (omniTriple c) s := by
@@ -387,13 +411,15 @@ theorem stationaryEquilibriumOmniCanKeep (c : Cfg) (s : St)
     exact natLeAddSub hr.1 hr.2.2
   exact ⟨hBase, hr.2.1.trans hw, hr.2.2⟩
 
-/-- Concrete infinite `Run` keeping the reserve above `c.floor` via constant `.keep` under
-stationary worlds and arbitrary per-step turnover `fresh : Nat → Option Nat`. -/
+/-- Concrete infinite `Run` keeping the reserve at or above `c.floor` via constant `.keep` under
+stationary worlds (`c.worlds = Eq`), `c.floor ≤ s.base`, `s.align = s.regime`,
+`c.rate * s.bias ≤ c.regen`, and the supplied exogenous tag schedule `fresh : Nat → Option Nat`. -/
 theorem stationaryEquilibriumKeepRun (c : Cfg) (s : St) (fresh : Nat → Option Nat)
     (hWorlds : c.worlds = Eq) (hFloor : c.floor ≤ s.base) (hAlign : s.align = s.regime)
     (hRate : c.rate * s.bias ≤ c.regen) :
     ∃ r : Run (coupledProcess c),
       r.state 0 = s ∧ (∀ n, r.act n = .keep) ∧
+      (∀ n, r.state (n + 1) = next c (r.state n) .keep (r.state n).regime (fresh n)) ∧
       (∀ n, c.floor ≤ (r.state n).base ∧ (r.state n).bias = s.bias ∧
         (r.state n).align = (r.state n).regime) := by
   let traj : Nat → St := Nat.rec s (fun n u => next c u .keep u.regime (fresh n))
@@ -411,7 +437,7 @@ theorem stationaryEquilibriumKeepRun (c : Cfg) (s : St) (fresh : Nat → Option 
   refine ⟨{ state := traj
             act := fun _ => .keep
             step := fun n => ⟨(traj n).regime, fresh n, by rw [hWorlds], rfl⟩ },
-          rfl, fun _ => rfl, hInv⟩
+          rfl, fun _ => rfl, fun _ => rfl, hInv⟩
 
 /-- Below `c.theta`, stationary equilibrium also inhabits `CanKeep (portTriple c)` because
 `portReading` exposes `regime`, preventing misaligned look-alikes. -/
@@ -443,9 +469,10 @@ theorem stationaryEquilibriumPortCanKeepOfOpen (c : Cfg) (s : St)
     exact natLeAddSub hXBase hXRate
   exact ⟨hNextBase, hXAlign.trans hw, hXRate, hXOpen⟩
 
-/-- Memorylessness note (matching `OneOperator.keptWithoutKnowing`): at captured bias, even under
-stationary worlds `Eq`, `CanKeep (portTriple c) s` fails whenever `shock` breaches on the
-misaligned look-alike `{ s with regime := !s.regime }`. -/
+/-- Memorylessness note (matching `OneOperator.keptWithoutKnowing`): at `c.theta ≤ s.bias`, with
+`0 < c.floor` and `s.base + c.regen < c.floor + c.shock`, `CanKeep (portTriple c) s` fails even
+under `c.worlds = Eq` because `portWindow` cannot distinguish `s` from the flipped-regime twin
+`{ s with regime := !s.regime }`. (Specializes `capturedPortExitsCanKeep` to `c.worlds = Eq`.) -/
 theorem stationaryCapturedPortNotCanKeep (c : Cfg) (s : St)
     (hWorlds : c.worlds = Eq) (hFloorPos : 0 < c.floor) (hCap : c.theta ≤ s.bias)
     (hShock : s.base + c.regen < c.floor + c.shock) : ¬ CanKeep (portTriple c) s := by
@@ -467,10 +494,10 @@ theorem stationaryCapturedPortNotCanKeep (c : Cfg) (s : St)
       Nat.not_lt_of_ge (hSafeS _ ⟨s.regime, none, by rw [hWorlds], rfl⟩)
         (stepBreachesOfShock hFloorPos hMis hShock)
 
-/-! ## 4. Mechanism A: Endogenous Revision-Affordability Cliff -/
+/-! ## 4. Mechanism A: Bias-Dependent Revision-Affordability Obstruction at the Reserve Floor -/
 
-/-- From a misaligned state past both the revision-fee cliff and the shock cliff, EVERY action,
-next world, and turnover tag breaches `c.floor` in a single step. -/
+/-- With `0 < c.floor`, from a misaligned state past both the revision-fee cliff and the shock
+cliff, EVERY action, next world, and exogenous tag breaches `c.floor` in a single step. -/
 theorem unaffordableShiftEveryStepBreaches (c : Cfg) (t : St)
     (hFloorPos : 0 < c.floor) (hMisalign : t.align ≠ t.regime)
     (hRevCliff : t.base + c.regen < c.floor + c.rev + c.slope * t.bias)
@@ -492,7 +519,10 @@ theorem unaffordableShiftEveryStepBreaches (c : Cfg) (t : St)
     exact nextBaseLtOfBill hFloorPos
       (Nat.lt_of_lt_of_le hLt (Nat.add_le_add_left billAdoptGe c.floor))
 
-/-- General ≤ 2-step failure helper under shifting worlds when `s.base ≤ c.floor`. -/
+/-- General ≤ 2-step adversarial-shift breach helper when `0 < c.floor`, `s.base ≤ c.floor`,
+`s.align = s.regime`, `c.rate * s.bias = c.regen`, `c.regen < c.rev + c.slope * s.bias`, and
+`0 < c.shock` under `c.worlds = fun _ _ => True`: for every `a₁` and `fresh₁`, some permitted `w₁`
+forces breach on step 1 or on every step-2 continuation. Does NOT require `0 < s.bias`. -/
 theorem alignedHighBiasBoundedTwoStepFailureLe (c : Cfg) (s : St)
     (hWorlds : c.worlds = fun _ _ => True) (hFloorPos : 0 < c.floor) (hBaseLe : s.base ≤ c.floor)
     (hAlign : s.align = s.regime) (hRate : c.rate * s.bias = c.regen)
@@ -556,8 +586,11 @@ theorem alignedHighBiasBoundedTwoStepFailureLe (c : Cfg) (s : St)
     exact fun a₂ w₂ fresh₂ =>
       unaffordableShiftEveryStepBreaches c _ hFloorPos hTMis hRevC hShockC a₂ w₂ fresh₂
 
-/-- Bounded ≤ 2-step failure under shifting worlds from the reserve floor `s.base = c.floor`,
-regardless of chooser memory or arbitrary `fresh : Option Nat` turnover. -/
+/-- Under `c.worlds = fun _ _ => True`, `0 < c.floor`, `s.base = c.floor`, `s.align = s.regime`,
+`c.rate * s.bias = c.regen`, `c.regen < c.rev + c.slope * s.bias`, and `0 < c.shock`: for every
+first action `a₁` and exogenous tag `fresh₁`, some adversarially chosen next regime `w₁` forces a
+floor breach within two steps (regardless of chooser memory). Does NOT require `0 < s.bias`, and
+safe continuations still exist when `w₁` does not flip. -/
 theorem alignedHighBiasBoundedTwoStepFailure (c : Cfg) (s : St)
     (hWorlds : c.worlds = fun _ _ => True) (hFloorPos : 0 < c.floor) (hBaseEq : s.base = c.floor)
     (hAlign : s.align = s.regime) (hRate : c.rate * s.bias = c.regen)
@@ -572,9 +605,10 @@ theorem alignedHighBiasBoundedTwoStepFailure (c : Cfg) (s : St)
   alignedHighBiasBoundedTwoStepFailureLe c s hWorlds hFloorPos (Nat.le_of_eq hBaseEq)
     hAlign hRate hRevGt hShockPos
 
-/-- Under shifting worlds, an aligned state at `s.base = c.floor` and `c.rate * s.bias = c.regen`
-with unaffordable revision (`c.regen < c.rev + c.slope * s.bias`) and positive shock exits
-`OneOperator.CanKeep (omniTriple c)`. -/
+/-- Under `c.worlds = fun _ _ => True`, `0 < c.floor`, `s.base = c.floor`, `s.align = s.regime`,
+`c.rate * s.bias = c.regen`, `c.regen < c.rev + c.slope * s.bias`, and `0 < c.shock`, `s` fails
+membership in `OneOperator.CanKeep (omniTriple c)`. (Does NOT require `0 < s.bias` or
+`c.theta ≤ s.bias`.) -/
 theorem alignedHighBiasExitsOmniscientCanKeep (c : Cfg) (s : St)
     (hWorlds : c.worlds = fun _ _ => True) (hFloorPos : 0 < c.floor) (hBaseEq : s.base = c.floor)
     (hAlign : s.align = s.regime) (hRate : c.rate * s.bias = c.regen)
@@ -595,11 +629,12 @@ theorem alignedHighBiasExitsOmniscientCanKeep (c : Cfg) (s : St)
       ⟨false, none, by rw [hWorlds]; trivial, rfl⟩
     exact Nat.not_lt_of_ge (canKeepGuard ((ok₂ _ rfl).2.2 _ hStep₂)) (hAll a₂ false none)
 
-/-! ## 5. Mechanism B: Write-Graph Capture Blindness Wall & Dumb-Baseline Separation -/
+/-! ## 5. Mechanism B: Thresholded Port-Reading Conflict, Parallel Write-Graph, and Twin-Regime Separation -/
 
-/-- No single constant action survives both `regime = s.regime` and `regime = !s.regime` when
-mismatch shock exceeds reserve margin. -/
-theorem portBlindConstantRuleFailsBothRegimes (c : Cfg) (s : St)
+/-- When `∀ r, c.worlds r r`, `0 < c.floor`, and `s.base + c.regen < c.floor + c.shock`, no single
+constant action is one-step safe (`safeStep`) on both `s` and the flipped-regime twin
+`{ s with regime := !s.regime }`. -/
+theorem noConstantActionSafeInBothRegimes (c : Cfg) (s : St)
     (hWorlds : ∀ r, c.worlds r r) (hFloorPos : 0 < c.floor)
     (hShock : s.base + c.regen < c.floor + c.shock) :
     ∀ a : Act, ¬ (safeStep c s a ∧ safeStep c { s with regime := !s.regime } a) := by
@@ -615,8 +650,9 @@ theorem portBlindConstantRuleFailsBothRegimes (c : Cfg) (s : St)
       Nat.not_lt_of_ge (hS.2 _ ⟨s.regime, none, hWorlds s.regime, rfl⟩)
         (stepBreachesOfShock hFloorPos hMis hShock)
 
-/-- Under capture (`c.theta ≤ s.bias`) and shock breach (`s.base + c.regen < c.floor + c.shock`),
-`Observation.Response.conflict` refutes every port-reading action rule on the twin regime pair. -/
+/-- When `∀ r, c.worlds r r`, `0 < c.floor`, `c.theta ≤ s.bias`, and
+`s.base + c.regen < c.floor + c.shock`, `Observation.Response.conflict` refutes every port-reading
+one-step-safe (`safeStep`) rule on the twin pair `(s, { s with regime := !s.regime })`. -/
 theorem capturedPortResponseConflict (c : Cfg) (s : St)
     (hWorlds : ∀ r, c.worlds r r) (hFloorPos : 0 < c.floor) (hCap : c.theta ≤ s.bias)
     (hShock : s.base + c.regen < c.floor + c.shock) :
@@ -624,10 +660,11 @@ theorem capturedPortResponseConflict (c : Cfg) (s : St)
         (fun u => u = s ∨ u = { s with regime := !s.regime })
         (portWindow c) (safeStep c) :=
   Response.conflict (Or.inl rfl) (Or.inr rfl) (portWindowTwinEq c s hCap)
-    (fun a ha hb => portBlindConstantRuleFailsBothRegimes c s hWorlds hFloorPos hShock a ⟨ha, hb⟩)
+    (fun a ha hb => noConstantActionSafeInBothRegimes c s hWorlds hFloorPos hShock a ⟨ha, hb⟩)
 
-/-- Captured port failure on `OneOperator.CanKeep (portTriple c)` derived directly from
-`capturedPortResponseConflict`. -/
+/-- When `∀ r, c.worlds r r`, `0 < c.floor`, `c.theta ≤ s.bias`, and
+`s.base + c.regen < c.floor + c.shock`, `s` fails membership in `OneOperator.CanKeep (portTriple c)`
+(derived directly from `capturedPortResponseConflict`). -/
 theorem capturedPortExitsCanKeep (c : Cfg) (s : St)
     (hWorlds : ∀ r, c.worlds r r) (hFloorPos : 0 < c.floor) (hCap : c.theta ≤ s.bias)
     (hShock : s.base + c.regen < c.floor + c.shock) : ¬ CanKeep (portTriple c) s := by
@@ -642,8 +679,9 @@ theorem capturedPortExitsCanKeep (c : Cfg) (s : St)
   exact capturedPortResponseConflict c s hWorlds hFloorPos hCap hShock
     ⟨fun _ => a, fun u hu => hu.elim (fun h => h ▸ hSafeS) (fun h => h ▸ hSafeT)⟩
 
-/-- Whenever revision is affordable at `s` and at `bias = 0`, an omniscient chooser survives
-forever under any serial world relation by adopting `u.regime`. -/
+/-- Whenever `c.floor ≤ s.base`, revision is affordable at `s` and at `bias = 0`, and `c.worlds` is
+serial (`∀ r, ∃ w, c.worlds r w`), an omniscient chooser stays in `OneOperator.CanKeep (omniTriple c)`
+forever by adopting `u.regime`. (`hRev` is redundant when `c.rev + c.slope * s.bias ≤ c.regen`.) -/
 theorem affordableOmniCanKeep (c : Cfg) (s : St)
     (hSerial : ∀ r, ∃ w, c.worlds r w) (hFloor : c.floor ≤ s.base)
     (hRev : c.rev ≤ c.regen) (hRevAt : c.rev + c.slope * s.bias ≤ c.regen) :
@@ -678,10 +716,13 @@ theorem captureSeparationWitness :
    capturedPortExitsCanKeep _ _ (fun _ => trivial) (by decide) (Nat.le_refl 2) (by decide),
    noAirGapCutOfCaptured _ _ (Nat.le_refl 2)⟩
 
-/-! ## 6. Viable Bounded-Drift Corridor & Same-Process 2-Cycle Turnover Witness -/
+/-! ## 6. Below-Threshold Reset Corridor & Same-Process Four-Step Two-Revision Witness -/
 
-/-- Under shifting worlds, any state below `c.theta` with affordable revision stays in
-`OneOperator.CanKeep (portTriple c)` forever (via `.adopt r.regime`, resetting drift to `0`). -/
+/-- Under any serial world relation (`∀ r, ∃ w, c.worlds r w`), any state with `c.floor ≤ s.base`,
+`s.bias < c.theta`, `0 < c.theta`, `c.rev ≤ c.regen`, and `c.rev + c.slope * s.bias ≤ c.regen`
+stays in `OneOperator.CanKeep (portTriple c)` forever by playing `.adopt r.regime` every step
+(resetting `bias` to `0` on step 1; `c.rate` is unconstrained, and `hRev`, `hThetaPos` are
+implied by the remaining hypotheses). -/
 theorem corridorCanKeep (c : Cfg) (s : St)
     (hSerial : ∀ r, ∃ w, c.worlds r w) (hRev : c.rev ≤ c.regen) (hThetaPos : 0 < c.theta)
     (hFloor : c.floor ≤ s.base) (hOpen : s.bias < c.theta)
@@ -708,18 +749,22 @@ theorem corridorCanKeep (c : Cfg) (s : St)
     exact natLeAddSub hXBase hXRev
   exact ⟨hNextBase, hThetaPos, natRevAtZeroLe hRev⟩
 
-/-- Dumb-baseline note: the zero-drift thermostat (`s.bias = 0`) satisfies `corridorCanKeep` under
-the same hypotheses, matching `MutualNourishment.meadowQuiet` (positive drift is NOT necessary). -/
+/-- Dumb-baseline note: under the remaining hypotheses (`hSerial`, `hRev`, `hThetaPos`, `hFloor`),
+the zero-bias thermostat (`s.bias = 0`) satisfies `corridorCanKeep`, matching
+`MutualNourishment.meadowQuiet` (positive drift is NOT necessary; after step 1, `corridorCanKeep`'s
+policy coincides with this thermostat). -/
 theorem thermostatZeroBiasCorridor (c : Cfg) (s : St)
     (hSerial : ∀ r, ∃ w, c.worlds r w) (hRev : c.rev ≤ c.regen) (hThetaPos : 0 < c.theta)
     (hFloor : c.floor ≤ s.base) (hZero : s.bias = 0) : CanKeep (portTriple c) s :=
   corridorCanKeep c s hSerial hRev hThetaPos hFloor (hZero ▸ hThetaPos)
     (hZero.symm ▸ natRevAtZeroLe hRev)
 
-/-- Concrete Shape-1 same-process 2-cycle witness with internal turnover (`fresh := some 10, some 0,
-some 20, some 0`): every visited state lies in `CanKeep (portTriple c)` and keeps an `AirGapCut`,
-and the cycle returns to `(bias = 0, align = false, regime = false, floor ≤ base)`. -/
-theorem twoCycleTurnoverCorridorWitness :
+/-- Concrete Shape-1 same-process four-step trace with two revisions (`align: false → true → false`)
+and exogenously supplied inert `share` tags (`fresh := some 10, some 0, some 20, some 0`): every
+visited state lies in `CanKeep (portTriple c)` (via `corridorCanKeep`, whose always-adopt policy
+differs from the trace's `.push` steps) and keeps an `AirGapCut` (`bias` stays `≤ 1 < theta = 2`).
+NOT a full-state cycle: `base` increases `5 → 9 → 11 → 15 → 17` (`s₄ ≠ s₀`). -/
+theorem twoRevisionTraceWitness :
     let c : Cfg :=
       { regen := 5, floor := 5, rate := 1, rev := 1, slope := 2, shock := 10, theta := 2,
         worlds := fun _ _ => True }
@@ -756,10 +801,11 @@ theorem twoCycleTurnoverCorridorWitness :
          airGapCutOfBelowTheta c _ (by decide),
          rfl, rfl, rfl, rfl, by decide⟩
 
-/-! ## 7. Single-Field Shape-2 Ablations -/
+/-! ## 7. Shape-2 Ablations (Three Single-Field + One Three-Arm Chain) -/
 
-/-- Shape-2 ablation flipping ONLY `worlds` (`Eq` vs. `fun _ _ => True`): the same high-bias
-aligned state survives stationary worlds forever and exits `CanKeep (omniTriple _)` under shifts. -/
+/-- Shape-2 single-field ablation flipping ONLY `worlds` (`Eq` vs. `fun _ _ => True`) at `s`:
+`cCalm` stays in `CanKeep (omniTriple _)`, while `cShift` fails membership in `CanKeep (omniTriple _)`.
+(Note `cShift` coincides with `cSteep` in `ablationSlopeAffordableVsUnaffordable`.) -/
 theorem ablationWorldsStationaryVsShifting :
     let cCalm : Cfg :=
       { regen := 4, floor := 5, rate := 2, rev := 1, slope := 2, shock := 10, theta := 2,
@@ -771,8 +817,9 @@ theorem ablationWorldsStationaryVsShifting :
    alignedHighBiasExitsOmniscientCanKeep _ _ rfl (by decide) rfl rfl (by decide) (by decide)
      (by decide)⟩
 
-/-- Shape-2 ablation flipping ONLY `slope` (`1` vs. `2`): affordable revision keeps
-`CanKeep (omniTriple _)`, steep slope crosses the cliff and exits `CanKeep (omniTriple _)`. -/
+/-- Shape-2 single-field ablation flipping ONLY `slope` (`1` vs. `2`) at `s`: `cAfford` stays in
+`CanKeep (omniTriple _)`, while `cSteep` fails membership in `CanKeep (omniTriple _)`. (Note
+`cSteep` coincides with `cShift` in `ablationWorldsStationaryVsShifting`.) -/
 theorem ablationSlopeAffordableVsUnaffordable :
     let cAfford : Cfg :=
       { regen := 4, floor := 5, rate := 2, rev := 1, slope := 1, shock := 10, theta := 2,
@@ -784,8 +831,9 @@ theorem ablationSlopeAffordableVsUnaffordable :
    alignedHighBiasExitsOmniscientCanKeep _ _ rfl (by decide) rfl rfl (by decide) (by decide)
      (by decide)⟩
 
-/-- Shape-2 ablation flipping ONLY `theta` (`3` vs. `2`): both keep `CanKeep (omniTriple _)`, while
-only the open configuration preserves `CanKeep (portTriple _)` and `AirGapCut`. -/
+/-- Shape-2 single-field ablation flipping ONLY `theta` (`3` vs. `2`) at `s`: both keep
+`CanKeep (omniTriple _)`, while only `cOpen` preserves `CanKeep (portTriple _)` and `AirGapCut`
+(note `theta` independently flips the parallel definitions `writeGraph` and `portReading`). -/
 theorem ablationThetaOpenVsCaptured :
     let cOpen : Cfg :=
       { regen := 4, floor := 5, rate := 1, rev := 1, slope := 0, shock := 10, theta := 3,
@@ -804,9 +852,13 @@ theorem ablationThetaOpenVsCaptured :
    capturedPortExitsCanKeep _ _ (fun _ => trivial) (by decide) (Nat.le_refl 2) (by decide),
    noAirGapCutOfCaptured _ _ (Nat.le_refl 2)⟩
 
-/-- Shape-2 ablation flipping ONLY `rev` at `bias = 0` (`1` vs. `9`): prohibitive rigidity still
-survives stationary worlds forever (`cRigidCalm`), yet exits `CanKeep (omniTriple _)` in ≤ 2 steps
-under shifting worlds (`cRigid`). -/
+/-- Shape-2 three-arm chain starting at `bias = 0`:
+- `cFlex → cRigid` flips ONLY `rev` (`1 → 9`), compared on matched `omniTriple` (with `portTriple`
+  also holding on `cFlex`);
+- `cRigid → cRigidCalm` flips ONLY `worlds` (`fun _ _ => True` → `Eq`), compared on matched
+  `omniTriple` (with `portTriple` also holding on `cRigidCalm`).
+(Note `cFlex → cRigidCalm` flips two fields. The proof refutes `CanKeep (omniTriple cRigid)` by a
+2-step adversarial-shift argument; the theorem type itself states `¬ CanKeep`, not a time bound.) -/
 theorem ablationRigidityProhibitiveRev :
     let cFlex : Cfg :=
       { regen := 4, floor := 5, rate := 1, rev := 1, slope := 0, shock := 10, theta := 2,
@@ -814,8 +866,9 @@ theorem ablationRigidityProhibitiveRev :
     let cRigid : Cfg := { cFlex with rev := 9 }
     let cRigidCalm : Cfg := { cRigid with worlds := Eq }
     let s : St := ⟨0, 0, 5, false, false⟩
-    CanKeep (portTriple cFlex) s ∧ CanKeep (omniTriple cRigidCalm) s ∧
-    CanKeep (portTriple cRigidCalm) s ∧ ¬ CanKeep (omniTriple cRigid) s := by
+    CanKeep (omniTriple cFlex) s ∧ CanKeep (portTriple cFlex) s ∧
+    CanKeep (omniTriple cRigidCalm) s ∧ CanKeep (portTriple cRigidCalm) s ∧
+    ¬ CanKeep (omniTriple cRigid) s := by
   dsimp only
   let cFlex : Cfg :=
     { regen := 4, floor := 5, rate := 1, rev := 1, slope := 0, shock := 10, theta := 2,
@@ -823,7 +876,9 @@ theorem ablationRigidityProhibitiveRev :
   let cRigid : Cfg := { cFlex with rev := 9 }
   let cRigidCalm : Cfg := { cRigid with worlds := Eq }
   let s : St := ⟨0, 0, 5, false, false⟩
-  refine ⟨corridorCanKeep cFlex s (fun _ => ⟨false, trivial⟩) (by decide) (by decide)
+  refine ⟨affordableOmniCanKeep cFlex s (fun _ => ⟨false, trivial⟩) (Nat.le_refl 5) (by decide)
+            (by decide),
+          corridorCanKeep cFlex s (fun _ => ⟨false, trivial⟩) (by decide) (by decide)
             (Nat.le_refl 5) (by decide) (by decide),
           stationaryEquilibriumOmniCanKeep cRigidCalm s rfl (Nat.le_refl 5) rfl (by decide),
           stationaryEquilibriumPortCanKeepOfOpen cRigidCalm s rfl (Nat.le_refl 5) rfl (by decide)
