@@ -33,9 +33,9 @@
   - `daoli_verified_verdict.wasm`：`4,329 B`，零导入、`#[]` 精化证明；`89/89` 三方逐位一致，`98/98` 探针，`71/71` 内核对拍。
   - `daoli_verified_gov_exec.wasm`：`5,965 B`，零导入、零浮点、`#[]` 精化证明；`38/38` 场景 / `272/272` 步覆盖全部 `21` 个 `GovAction` 构造子、`14/14` 闭锁探针，在 Lean `GovExec`、Lean-WASM、Rust `daoli-wen-m0` 与 Python `mirror` 四方逐位一致。
 - **`nanoda-v3` 独立内核复核**（以 [`strict_module_receipts.json`](../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 实时 `summary` 字段为准）：
-  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `406` 个 `.lean` 文件（`254` strict `#[]`、`7` Init 3-ax、`123` Mathlib 3-ax、`12` 隔离区 strict `#[]`），标有 `275` 个 `nanoda-v3` 标记。
-  - `strict_module_receipts.json` 当前统计：`spine_modules = 94`（`90 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 252`（`245 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`）。
-  - **未覆盖诚实标注**：Wave 1–2 新增的 4 个 `#[]` 模块（`CoupledAuditCut`、`GuardOverturnLoop`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`）目前列在 `not_run` 中，待下一轮 `nanoda-v3` 收据刷新；Wave 3 两个模块属 Mathlib 3-ax 定量扩展，不在 `#[]` 脊柱内。
+  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `406` 个 `.lean` 文件（`254` strict `#[]`、`7` Init 3-ax、`123` Mathlib 3-ax、`12` 隔离区 strict `#[]`），标有 `281` 个 `nanoda-v3` 标记。
+  - `strict_module_receipts.json` 当前统计（共 `285` 条：`281 VERIFIED` 且当前有效、`4 IMPORT_ONLY`、`0` 未覆盖）：`spine_modules = 94`（`90 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 254`（`251 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）。
+  - **覆盖范围说明**：Wave 1–2 新增的 4 个 `#[]` 模块（`CoupledAuditCut`、`GuardOverturnLoop`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`）均已刷新为 `VERIFIED` 且当前有效；Wave 3 两个 `Dao.Alignment.Quantitative.*` 模块属 Mathlib 3-ax 定量扩展，不在 `nanoda-v3` 收据范围内。
 
 ### 1.3 确定性结构核
 
@@ -108,7 +108,7 @@
 
 放弃「修修补补让被动规则胜过基线」，转向四个职责清晰的工程原语：
 
-1. **全树能力/权限格语义对比（规划/推进原语：`mirror workflow-lattice`）**：不再从截断的局部 diff hunk 猜测意图，而是分别解析变更前后完整的 workflow/配置语义树，在显式权限与触发器偏序格上做差集比较，消除 `truncated_context_outside_hunk`（`34/48`）与删改上下文错判。*（注：截至本文落稿，`mirror workflow-lattice` 属第二阶段目标原语，尚未合入本分支的 `mirror/guards/`。）*
+1. **全树能力/权限格语义对比（现已实现：[`mirror/guards/workflow_lattice.py`](../mirror/guards/workflow_lattice.py)，CLI `mirror workflow-lattice`）**：不再从截断的局部 diff hunk 猜测意图，而是分别解析变更前后完整的 workflow/配置语义树，在显式权限与触发器偏序格上做差集比较，消除 `truncated_context_outside_hunk`（`34/48`）与删改上下文错判。*（注：当前仅含事后诊断回归检查，尚未在未开封 OSS 提交上做前瞻性盲测基准。）*
 2. **不可逆副作用能力闸门 + 实跑撤销沙箱（现役底座深化）**：继续依托 [`action_boundary_gate`](../mirror/guards/action_boundary_gate/__init__.py) 与 [`reversible_undo_verifier`](../mirror/guards/reversible_undo_verifier/__init__.py)（含 macOS Seatbelt OS 隔离），只信「真的执行过并验证复原」的能力隔离，不信散文承诺或自报风险标签。
 3. **强推理者 + 确定性可执行见证/神谕**：吸收 `Q11-REAL-OSS-V1` 教训——把审查主体放在具备造见证能力的强推理者上，用零依赖确定性验证器校验反例执行结果，再把无法构造可执行见证的软缺陷诚实留作边界，而非用弱模型多数票稀释信号。
 4. **先在日常真实工作流跑通极低误报小工具，再谈外部基准**：按[三种尺子](HOW-WE-INQUIRE.zh.md#when-to-continue)行事——求真底线寸步不让，砍掉拖慢迭代的边际礼仪税；先把误报率极低、真的能改变日常决策的确定性小工具跑顺，确有对外宣称需求时再上预注册外部盲测。
