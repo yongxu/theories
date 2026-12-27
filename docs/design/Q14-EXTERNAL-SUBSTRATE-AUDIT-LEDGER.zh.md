@@ -137,4 +137,4 @@
    - **`CAND-13` / `EXT-BA-01`（酵母 *eLife* 2020 CC-BY 4.0 表格）**：唯一低下载体积且可对接已冻结前瞻评估器 [`q14-prospective-qold-benchmark-v2`](../../empirical/external/q14-prospective-qold-benchmark-v2/RESULTS.md)（当前 `WEI / FROZEN_AWAITING_EXTERNAL_DATA`）的生物试点；
    - **独立非 `Q14` 校准线**：Track B 就绪项 `CAND-18`、`CAND-20`。
 
-**配套锚点**：[`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md) · [`EXTERNAL-SUBSTRATE-AND-QOLD-BENCHMARK.zh.md`](EXTERNAL-SUBSTRATE-AND-QOLD-BENCHMARK.zh.md) · [`OpenOntologyBoundary.lean`](../../formal/Dao/Alignment/Theory/OpenOntologyBoundary.lean) · Session 2 待合入条件重开宪章 `docs/design/Q14-REOPENING-CHARTER-2026-12-27.zh.md`（提交 `cb75d45e6a`）。
+**配套锚点**：[`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md) · [`EXTERNAL-SUBSTRATE-AND-QOLD-BENCHMARK.zh.md`](EXTERNAL-SUBSTRATE-AND-QOLD-BENCHMARK.zh.md) · [`OpenOntologyBoundary.lean`](../../formal/Dao/Alignment/Theory/OpenOntologyBoundary.lean) · [`Q14-REOPENING-CHARTER-2026-12-27.zh.md`](Q14-REOPENING-CHARTER-2026-12-27.zh.md)（`Option E-C` 停跑修订已合入）。

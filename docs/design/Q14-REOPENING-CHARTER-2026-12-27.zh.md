@@ -115,10 +115,6 @@
 
 ---
 
-## 七、供整合者粘贴进 `docs/design/README.md` 的单行链接片段
+## 七、索引落地记录
 
-> 按本波次单文件写入纪律，本文**未**修改 `docs/design/README.md`。整合者可将其直接插入 `(A1)` 表中紧邻 `Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md` 之后：
-
-```markdown
-| **`Q14-REOPENING-CHARTER-2026-12-27.zh.md`** | [`Q14-REOPENING-CHARTER-2026-12-27.zh.md`](Q14-REOPENING-CHARTER-2026-12-27.zh.md) | **`Q14` 有条件重开宪章（2026-12-27 · Route C）**：记录 Ren 授权「重审并开放 + 大规模执行 A+B」的严格边界（不覆写路径 B/`T1-09` 历史）；列明重开的四项 Route A 结构缺口与非 `T1-09` 的 Route B `G1–G4` 筛查范围、永久封死路线、`LOOP.md` `L11` 五条必要准入前置与 Kill/Stop 决策表（不改动 `LOOP.md`，`L11` 正半边仍 `open`） |
-```
+本文已按 `Option E-C` 停跑修订口径正式登记至 [`docs/design/README.md`](README.md) `(A1)` 表（紧邻 `Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md` 之后），并与去重总账 [`Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md`](Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md)（`0/29`）及现行总览/账本互链。

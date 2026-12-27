@@ -1,3 +1,5 @@
+> **2026-12-27 `Option E-C` 休眠注记（不改动本目录任何 `FREEZE-SPEC.json` 锁定文件）**：按去重总账 [`Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md`](../../../docs/design/Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md)（`0/29` 通过 `G1–G4`，`G4: 0/29`，`SUPPLY_LIMITED`）与 Ren 书面确认的 [`Q14-REOPENING-CHARTER-2026-12-27.zh.md`](../../../docs/design/Q14-REOPENING-CHARTER-2026-12-27.zh.md) **`Option E-C`** 修订，**下文 §4 授权菜单当前处于休眠/停跑状态**：暂不启动 `CAND-13` 酵母试点、外部数据集下载或推测性档案海选；`q14_positive_half_closed = false`，`LOOP.md` `L11` 维持 `open`。仅在 Ren 另行明确授权且满足前瞻性 `F₀(B)` 与新版本 harness 修复前提下才可重启。
+
 # T1-09 Open Ontology Gate-0 External Supply Audit Results (v2)
 
 - **Experiment ID**: `T1-09-OPEN-ONTOLOGY-SUPPLY-V2`

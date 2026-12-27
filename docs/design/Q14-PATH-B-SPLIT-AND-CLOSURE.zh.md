@@ -102,36 +102,6 @@
 
 ---
 
-## 六、供统一整合使用的公共账本更新草稿（本工作树未改以下三文件）
+## 六、公共账本同步记录（已合入）
 
-> 为避免并行工作树修改公共文件引发覆盖冲突，以下三份精确草稿留待整合阶段一次性并入 `main`：
-
-### 6.1 `docs/LOOP.md`（仅更新 `Answers` 表与 `Active Alignment Loop` 表的 `L11` 行）
-
-- **`Answers` 表 `L11` 行建议替换文本**：
-```markdown
-| [L11](LOOP-NOTES.md#l11) | How does cooperation wear down its own conditions, what protects it, and can an agent come to draw a distinction nobody gave it? | **Proved** in models. Tests are **mixed**, several **defeated**. Original `Q14` positive half (unprompted distinction genesis) is **undecided** and **stopped** on synthetic runs; per Ren's 2026-12-25 Path B ruling, `Q14` is split into foundational `Q14-Mechanism` (outside Alignment closure) and `Q14-Alignment` (un-erasable external dissent/new-distinction port, linked to Stage 3) | Open (for `Q11` real capture & `Q14-Alignment` / Stage 3; synthetic `Q14` stopped) | The anti-capture checks have not been tried on reviewers who were really captured. Path B does **not** claim to have answered the original `Q14` positive half. |
-```
-
-- **`Active Alignment Loop` 表 `L11` 行建议替换文本**：
-```markdown
-| **L11** | Cooperation, capture and new distinctions | `evidential` | `pass` | `contested` | `pass` | `pass` | `open` (tests mixed; original `Q14` positive half undecided/stopped on synthetic runs, split via Path B into `Q14-Mechanism` + `Q14-Alignment`; `Q11` untested on real capture) | [Path B closure](design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md), [`OpenOntologyBoundary`](../formal/Dao/Alignment/Theory/OpenOntologyBoundary.lean), [outside models](../empirical/agents/l11-external-llm-v1/RESULTS.md), [capture pilot](../empirical/agents/q11-anticapture-canary-v1/RESULTS.md), [crab data](../empirical/ecological/ebs-snow-crab-v1/phase2/RESULTS-PHASE2.md) (defeated), [erratum on `Q14/Q15`](../empirical/agents/q14-q15-genesis-followability-v1/ERRATUM.md) |
-```
-
-### 6.2 `docs/LOOP-NOTES.md`（在 `#l11` 节 `Q14, distinction genesis.` 末尾及 `Not established.` 中追加）
-
-- **在 `Q14, distinction genesis.` 列表末尾追加一条**：
-```markdown
-- **Path B split & synthetic stop ruling (Ren, 2026-12-25; [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`](design/Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md))**: After reviewing all eight Q14 rounds and the four playhouse failure modes (pre-fed menus, hardcoded splitting rules, label oracles, external supply wall), Ren approved Path B: synthetic Q14 mechanism runs (`E1`) and tautological `Ker(QOld)` self-tests (`Gate-0.5`) are cancelled, and no new standalone Q14 Lean module is created. Three `#[]` corollaries (`metaRuleMenuBlindness`, `equivariantStepsKeepDiagonal`, `externalDissentPortNecessaryForDecoupled`) were appended to [`OpenOntologyBoundary.lean`](../formal/Dao/Alignment/Theory/OpenOntologyBoundary.lean). `Q14` is explicitly split into `Q14-Mechanism` (continuous symmetry breaking / open-substrate differentiation, moved out of Alignment closure to foundational learning research) and `Q14-Alignment` (preserving an un-erasable external dissent/new-distinction injection port for decoupled bearers, merged into Stage 3 `MetaRevision`). This split explicitly **does not** claim to have closed the original `Q14` positive half, which remains `undecided / stopped` until genuine prospective external-world data meeting `G1`–`G4` exists.
-```
-
-- **在 `Not established.` 首句补充**：
-```markdown
-That a distinction can arise without a menu, circuits or probes given in advance. This original positive half of `Q14` stays **`undecided / stopped`** on synthetic runs (Path B splits off `Q14-Mechanism` and routes `Q14-Alignment`'s external dissent port into Stage 3 without claiming closure of the original genesis question).
-```
-
-### 6.3 `docs/design/README.md`（在 `(A1) 现役核心架构与工具规格` 表中紧邻 `OPEN-ONTOLOGY-BOUNDARY.zh.md` 后追加一行）
-
-```markdown
-| **`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`** | [`Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md`](Q14-PATH-B-SPLIT-AND-CLOSURE.zh.md) | **`Q14` 路径 B 裁定、拆分边界与止损收口（2026-12-25）**：记录 Ren 拍板取消合成 `E1` 与自证型 `Gate-0.5`、四类过家家病根总账、将 `Q14` 拆分为 `Q14-Mechanism`（移出对齐闭合门槛）与 `Q14-Alignment`（不可擦除的外部新区分/异议接入端口，对接 Stage 3 `MetaRevision`）并明确不宣称闭合原 `Q14` 正半边；配套 [`OpenOntologyBoundary.lean`](../../formal/Dao/Alignment/Theory/OpenOntologyBoundary.lean) 第 4 节三条 `#[]` 推论 |
-```
+> 本节原草稿对应内容已合并至 [`docs/LOOP.md`](../LOOP.md)（`L11`）、[`docs/LOOP-NOTES.md`](../LOOP-NOTES.md)（`#l11`）与 [`docs/design/README.md`](README.md)（`(A1)` 表），后续 2026-12-27 去重审计 **`0/29` `SUPPLY_LIMITED`** 与 **`Option E-C` 停跑修订**见 [`Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md`](Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md) 与 [`Q14-REOPENING-CHARTER-2026-12-27.zh.md`](Q14-REOPENING-CHARTER-2026-12-27.zh.md)。本页不再重复保留过期草稿片段；现行判定一律以上述权威账本为准。

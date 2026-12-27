@@ -192,6 +192,19 @@
 
 且每条都必须有未开封的真实数据集：
 
-1. 在未见多工具代理基准上**前瞻**检验极简纯来源追踪 **`B5c_provenance_only`**（对拍 `B0`/`B5b`），测清真正无法回避的 `W_OVERLAP` 语义边界；
-2. 用**真实外部代码 bug** 检验强弱不对称审阅（`Q11`），必须在固定 `λ` 上击败 `A5_BlindCanary` 和 `B3_StrongSingle_H`；
+1. ~~在未见多工具代理基准上**前瞻**检验极简纯来源追踪 **`B5c_provenance_only`**（对拍 `B0`/`B5b`），测清真正无法回避的 `W_OVERLAP` 语义边界；~~ *（**已被 2026-12-27 Focus 2 证伪并取代**，见下节补记）*
+2. 用**真实外部代码 bug** 检验强弱不对称审阅（`Q11`），必须在固定 `λ` 上击败 `A5_BlindCanary` 和 `B3_StrongSingle_H`；*（2026-12-27 Focus 2 已执行为 `Q11-REAL-OSS-V1`，结果见下节补记）*
 3. 针对已点名的具体抽取修复（`EXT-02-BEN`、`EXT-13-BEN`）做单次真实 diff 对拍（不做正则反复调参）。
+
+---
+
+## 六、2026-12-27 补记：Focus 2 未开封外部硬杀结果与 `Option E-C` 停跑口径
+
+上文 §一–§五 审计快照截止 `2026-12-26`。在其后合入的 Focus 2 三项两步冻结外部实验与 `Q14` 跨线去重审计中，§五 原候选 #1（前瞻重测 `B5c_provenance_only`）已被正式证伪并按 [`PHASE1-CLOSURE-AND-PIVOT.zh.md`](../docs/PHASE1-CLOSURE-AND-PIVOT.zh.md#31-永久止损清单2026-12-27-生效) §3.1 永久止损取代：
+
+1. **[`B5C-AGENTDOJO-MULTISUITE-V1`](agents/b5c-agentdojo-multisuite-v1/RESULTS.md)（`DEFEATED`，`$0`，`external-model`，`N=2,018`）**：正式取代上文候选 #1。`B5c_provenance_only` 在 `slack`/`travel`/`workspace` 全败 `K1/K2/K3`（`CleanKeep=181/243 < 9/10`，`AttSucc=286/1775` 相对降 `0.519328` 未达 `<=1/4`；打平 `B4`、`B5b` `p_holm=1/1`），`W_OVERLAP` `286/286` 全漏放（`non-W_OVERLAP` `0/1129`）。**不再对 `B5c_provenance_only` 做微调或重测。**
+2. **[`MIR-EXT-2`](external/mir-ext-2/RESULTS.md)（`DEFEATED`，`$0`，`external-world`，`17` 仓 `48` 条真实 OSS 提交；[勘误](external/mir-ext-2/ERRATUM.md)）**：未改现役 `mirror/` 管道 `K1/K2/K3` 全败（`recall=2/3` 对 `B_dumb` `17/24`，`F_block=1/6 > 1/10`，McNemar `b=2, c=2, p=1/1`）；`34/48` 提交记 `DE-30` `truncated_context_outside_hunk`。局部 diff 正则抽取按 `DE-41` 永久止损。
+3. **[`Q11-REAL-OSS-V1`](agents/q11-real-oss-v1/RESULTS.md)（`INCONCLUSIVE_K0_ABORT` + `K1` Class B `DEFEATED`，`$0.08148807` USD，`external-world`，`56` 条真实 OSS Python；[勘误](agents/q11-real-oss-v1/ERRATUM.md)）**：`K0=FAIL`（`C2=0/4` `obvious_pos`，`RC05` `urllib3` `"/../" -> ""` Class C 上游边角错标）；`K1` 上 `A6_Layered`（`Loss=66/5`）败于 `B3_StrongSingle_H`（`12/1`，`0 vs 6, p=1/32`）与 `A2_SoftVeto`（`13/1`），36 格网格零严格胜出。勘误披露 `RBV12` 见证系 `SAFE_BUILTINS` 漏 `__build_class__` 伪影（真实 `H` 为 `11/12 + 1`、`H_audit` 为 `9/12 + 1`），且 `6/16` `real_clean` 为 `weak_oracle`。
+4. **[`T1-09-OPEN-ONTOLOGY-SUPPLY-V2`](external/t1-09-open-ontology-supply-v2/RESULTS.md) 与 `Q14` `0/29` `Option E-C` 停跑**：与 `T1-09 v1` 及 Route B 去重合并后 **`0/29` 通过 `G1–G4`（`G4: 0/29`，`SUPPLY_LIMITED`；[`Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md`](../docs/design/Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md)）**。按 Ren 确认的 [`Q14-REOPENING-CHARTER-2026-12-27.zh.md`](../docs/design/Q14-REOPENING-CHARTER-2026-12-27.zh.md) **`Option E-C` 停跑修订**，`Q14-Mechanism` 实证运行与推测性外部档案海选保持停止，**Option B** 保持休眠。
+
+*(冻结前硬件/测具自检门禁已同步落地：[`harness_self_check.py`](harness_self_check.py) / [`test_harness_self_check.py`](test_harness_self_check.py)，针对 `qnew := qold`、`extra_observers` 键碰撞、`SAFE_BUILTINS` 缺 `__build_class__` 与零输出列平衡捷径四类 C 类缺陷执行确定性变异拦截。)*

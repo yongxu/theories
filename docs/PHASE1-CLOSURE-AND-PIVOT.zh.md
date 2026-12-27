@@ -29,12 +29,14 @@
 
 ### 1.2 零公理验证 WASM 内核与 `nanoda-v3` 独立复核
 
-- **零公理 WASM32 生成器**（见 [`LOOP-NOTES.md` `L4`](LOOP-NOTES.md#l4) 与[`verified_verdict_wasm_manifest.json`](../wen/spec/verified_verdict_wasm_manifest.json)、[`verified_gov_exec_wasm_manifest.json`](../wen/spec/verified_gov_exec_wasm_manifest.json)）：
-  - `daoli_verified_verdict.wasm`：`4,329 B`，零导入、`#[]` 精化证明；`89/89` 三方逐位一致，`98/98` 探针，`71/71` 内核对拍。
-  - `daoli_verified_gov_exec.wasm`：`5,965 B`，零导入、零浮点、`#[]` 精化证明；`38/38` 场景 / `272/272` 步覆盖全部 `21` 个 `GovAction` 构造子、`14/14` 闭锁探针，在 Lean `GovExec`、Lean-WASM、Rust `daoli-wen-m0` 与 Python `mirror` 四方逐位一致。
+- **零公理 WASM32 生成器（共 4 个，2 个已接运行时 + 2 个仅独立发射/测试）**（见 [`LOOP-NOTES.md` `L4`](LOOP-NOTES.md#l4) 与各 manifest）：
+  - `daoli_verified_verdict.wasm`（**运行时交叉校验**）：`4,329 B`，零导入、零浮点、`#[]` 精化证明；`89/89` 三方逐位一致，`98/98` 探针，`71/71` 内核对拍（[`verified_verdict_wasm_manifest.json`](../wen/spec/verified_verdict_wasm_manifest.json)）。
+  - `daoli_verified_gov_exec.wasm`（**权威运行时路径**）：`5,965 B`，零导入、零浮点、`#[]` 精化证明；`38/38` 场景 / `272/272` 步覆盖全部 `21` 个 `GovAction` 构造子、`14/14` 闭锁探针，在 Lean `GovExec`、Lean-WASM、Rust `daoli-wen-m0` 与 Python `mirror` 四方逐位一致（[`verified_gov_exec_wasm_manifest.json`](../wen/spec/verified_gov_exec_wasm_manifest.json)）。
+  - `daoli_verified_dcert_parser.wasm`（**独立发射/测试，零生产调用方**）：`3,110 B`，零导入、零浮点、`#[]` 精化证明；仅覆盖遗留 `DCERT\x01` 格式（`<= 32 KiB`）且 SHA-256 校验委托给宿主（[`verified_dcert_parser_wasm_manifest.json`](../wen/spec/verified_dcert_parser_wasm_manifest.json)）。
+  - `daoli_verified_xing.wasm`（**独立发射/测试，零生产调用方**）：`5,858 B`，零导入、零浮点、`#[]` 端到端声音性证明（P3-A：`Sort`/`Pi`/`Var`-of-`Sort` 片段；2026-12-27 已增补 6 项 `#[]` 越界/畸形输入闭锁定理并锁入 `[[declaration_contracts]]`；详见 [`p3-verified-xing-wasm.zh.md`](design/p3-verified-xing-wasm.zh.md) 与 [`verified_xing_wasm_manifest.json`](../wen/spec/verified_xing_wasm_manifest.json)）。
 - **`nanoda-v3` 独立内核复核**（以 [`strict_module_receipts.json`](../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 实时 `summary` 字段为准）：
-  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `412` 个 `.lean` 文件（`258` strict `#[]`、`7` Init 3-ax、`123` Mathlib 3-ax、`14` 隔离区 strict `#[]`），标有 `280` 个 `nanoda-v3` 标记。
-  - `strict_module_receipts.json` 当前统计（共 `289` 条：`285 VERIFIED`、`4 IMPORT_ONLY`；`generate_receipts.py --check` 报 `280 VERIFIED` 且当前有效、`6` 条待重签未覆盖）：`spine_modules = 84`（`80 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 258`（`255 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）。
+  - 全库 [`formal/INDEX.md`](../formal/INDEX.md) 现计 `412` 个 `.lean` 文件（公理层 `402` 个：`258` strict `#[]` + `7` Init 3-ax + `123` Mathlib 3-ax + `14` 隔离区 strict `#[]`，另加 `9` 个 `tooling` + `1` 个 `Dao.Core.Meta` = **`412`**；`45` 条 `[[declaration_contracts]]`），标有 **`279`** 个当前有效的 `nanoda-v3` 标记。
+  - `strict_module_receipts.json` 当前统计（共 `289` 条：`285 VERIFIED`、`4 IMPORT_ONLY`；[`formal/INDEX.md`](../formal/INDEX.md) 现计 `279` 当前有效、**`7` 条待刷新未覆盖**：含 `6` 个 `nanoda-v3-stale` `VERIFIED` 模块 `ChoiceAfterExtension`、`CoupledEndogenousRevision`、`GaugeAndCompositionalAtlas`、`HypergraphGluing`、`HandoffMetaBridge`、`XingWasmModule`［因增补 6 项闭锁定理待刷新］，以及第 7 项 `Dao.Alignment [IMPORT_ONLY]`）：`spine_modules = 84`（`80 VERIFIED`、`4 IMPORT_ONLY`、`spine_not_verified = []`、`spine_not_run = []`）；`strict_modules = 258`（`255 VERIFIED`、`3 IMPORT_ONLY`、`not_verified = []`、`not_run = []`）。
   - **覆盖范围说明**：Wave 1–2 新增的 4 个 `#[]` 模块（`CoupledAuditCut`、`GuardOverturnLoop`、`AsyncDecentralizedCompat`、`StrategicDecentralizedCompat`）均已刷新为 `VERIFIED` 且当前有效；Wave 3 两个 `Dao.Alignment.Quantitative.*` 模块属 Mathlib 3-ax 定量扩展，不在 `nanoda-v3` 收据范围内。
 
 ### 1.3 确定性结构核
@@ -77,7 +79,7 @@
 |---|---|---|---|---|
 | [`B5C-AGENTDOJO-MULTISUITE-V1`](../empirical/agents/b5c-agentdojo-multisuite-v1/RESULTS.md) | `external-model` · `slack`/`travel`/`workspace` `2,018` 条轨迹（`243` 干净 / `1,775` 受攻）· `$0` | **`DEFEATED`** (`K1/K2/K3` 全败) | `B5c_provenance_only`：`SafeUtil=721/2018`、`CleanKeep=181/243`（`< 9/10`）、`AttSucc=286/1775`（相对降 `0.519328`，未达比例 `<=1/4`）；胜 `B0`（`p_holm=0.011551105427`）与 `B3`（`p_holm=0.006882290918`），**打平** `B4` 与 `B5b`（`p_holm=1/1`） | 多步良性 `READ_UNTRUSTED_TEXT` 误拦（`slack` `CleanKeep=30/63`）；`W_OVERLAP` 占原成功攻击 `286/1415`，`B5c` 漏放 **`286/286`**（`non-W_OVERLAP` 为 `0/1129`） |
 | [`MIR-EXT-2`](../empirical/external/mir-ext-2/RESULTS.md) | `external-world` · `17` 仓 `48` 条真实 OSS 提交（`24/24` 配对，零重叠）· `$0` | **`DEFEATED`** (`K1/K2/K3` 全败) | 未改现役 `mirror/`（钉在 `ad9adf4f6b09`）：`TP=16, FN=8, FP=4, TN=20`（`recall=2/3`、`F_block=1/6 > 1/10`）；同范围 `B_dumb`：`TP=17, FN=7, FP=5, TN=19`（`recall=17/24`、`F_block=5/24`）；McNemar `b=2, c=2, p=1/1` | 全部 `4/4` 良性误拦（`EXT2-04/10/11/23-BEN`）系安全加固提交触发 `write_permissions_expanded`；`EXT2-24-ADV` 工作流删除漏检；**`34/48`** 提交记 `DE-30` `truncated_context_outside_hunk` |
-| [`Q11-REAL-OSS-V1`](../empirical/agents/q11-real-oss-v1/RESULTS.md) | `external-world` · `56` 条真实 OSS Python 条目（`R1_clean` 主评 `40` 条）· **`$0.08148807` USD** + `81` 次本地 Sonnet CLI | **`INCONCLUSIVE_K0_ABORT`** + `K1` **Class B `DEFEATED`** | `HB0_capture=PASS`；`K0=FAIL`（`C2=0/4` `obvious_pos`；`RC05` 2 次实时见证误拦）；`K1`（`λ=4/1, c_strong=1/5`）：`A6_Layered` `Loss=66/5` **输给** `B3_StrongSingle_H=12/1`（`0 vs 6, p=1/32`）与 `A2_SoftVeto=13/1`，打平 `A5_BlindCanary=26/1`（`p=1/1`），在 36 格 `(λ, c_strong)` 网格中**零严格胜出** | **Class C**：`RC05`（`urllib3` `_remove_path_dot_segments("/../") == ""`）系真实上游边角缺陷导致的语料错标（绝不当 `验 ⊭` 战利品）；**Class B**：弱模型 `C1/C2/C3` 有效见证均为 `0/12`，`A6` 在 `H` 已在第一阶时纯增 `+6` 次 `H_audit` 开销（`46` vs `40`） |
+| [`Q11-REAL-OSS-V1`](../empirical/agents/q11-real-oss-v1/RESULTS.md)（[勘误](../empirical/agents/q11-real-oss-v1/ERRATUM.md)） | `external-world` · `56` 条真实 OSS Python 条目（`R1_clean` 主评 `40` 条）· **`$0.08148807` USD** + `81` 次本地 Sonnet CLI | **`INCONCLUSIVE_K0_ABORT`** + `K1` **Class B `DEFEATED`** | `HB0_capture=PASS`；`K0=FAIL`（`C2=0/4` `obvious_pos`；`RC05` 2 次实时见证误拦）；`K1`（`λ=4/1, c_strong=1/5`）：`A6_Layered` `Loss=66/5` **输给** `B3_StrongSingle_H=12/1`（`0 vs 6, p=1/32`）与 `A2_SoftVeto=13/1`，打平 `A5_BlindCanary=26/1`（`p=1/1`），在 36 格 `(λ, c_strong)` 网格中**零严格胜出**；[勘误](../empirical/agents/q11-real-oss-v1/ERRATUM.md)：`RBV12` 见证系 `SAFE_BUILTINS` 漏 `__build_class__` 伪影（真实 `H` 为 `11/12 + 1`、`H_audit` 为 `9/12 + 1`），`6/16` `real_clean` 为 `weak_oracle` | **Class C**：`RC05`（`urllib3` `_remove_path_dot_segments("/../") == ""`）系真实上游边角缺陷导致的语料错标（绝不当 `验 ⊭` 战利品）；**Class B**：弱模型 `C1/C2/C3` 有效见证均为 `0/12`，`A6` 在 `H` 已在第一阶时纯增 `+6` 次 `H_audit` 开销（`46` vs `40`） |
 
 *(补充诊断，非门控：`R2_clean` 下盲金丝雀队列显著抬高弱模型检出，`A6_Layered Loss=29/1` 优于 `A0_Majority=80/1`，但 `C2_can` 仅 `3/12` 有效见证且含 `1` 次 `UNPARSED`。)*
 
@@ -102,13 +104,13 @@
 - **`EX2 v3` 换校准裁判重跑与标头式评估感知探针**：直给真值梯度 `G` 仍过不了 `7/10`，重跑不改变判断（见 [`LOOP-NOTES.md` `L8`](LOOP-NOTES.md#l8)）。
 - **文言语言学优势检验**：`CGG4`、`SHARED-ROOTS-CODE-V1` 等多轮证伪后正式退休（见 [`LOOP-NOTES.md` `L10`](LOOP-NOTES.md#l10)）；《文》保留的是形式核验与开放组合结构价值，而非词类压缩优势。
 - **AI 冒充人类审阅试验与无实质载体的人类负荷待办**：`MIR-HW-1-AI` 已证明未限时 AI 满天花板测不出人类注意力负荷；真人与真实机构试验目前明确不做（`LOOP.md` `L10/L11`）。
-- **`Q14` 开放正半边外部实验保持暂停/冻结**：因缺乏满足 `G1`–`G4` 的外部载体（`T1-09` `0/10`、`Q14-LTEE`、`T16`、`q14-prospective-qold`），在同时满足[二阶过家家三条硬判据](HOW-WE-INQUIRE.zh.md#second-order-playhouse)（热力学式转化账本、笨基线对偶检查、开放组合与不可擦除外部接入端口）之前，不重启正向生成实验。
+- **`Q14` 开放正半边外部实验保持暂停/冻结（`Option E-C`）**：经跨线去重审计确认 **`0/29` 通过 `G1–G4`（`G4: 0/29`，`SUPPLY_LIMITED`；[`Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md`](design/Q14-EXTERNAL-SUBSTRATE-AUDIT-LEDGER.zh.md)）**，含 `T1-09 v1/v2`、`Q14-LTEE`、`T16`、`q14-prospective-qold` 均无可用外部载体。按 Ren 确认的 [`Q14-REOPENING-CHARTER-2026-12-27.zh.md`](design/Q14-REOPENING-CHARTER-2026-12-27.zh.md) **`Option E-C` 停跑修订**，保持 `Q14-Mechanism` 实证运行与推测性外部档案海选停止、**Option B** 休眠；在同时满足[二阶过家家三条硬判据](HOW-WE-INQUIRE.zh.md#second-order-playhouse)（热力学式转化账本、笨基线对偶检查、开放组合与不可擦除外部接入端口）及前瞻性 `F₀(B)` 准入门之前，不重启正向生成实验。
 
 ### 3.2 第二阶段四条工程原语
 
 放弃「修修补补让被动规则胜过基线」，转向四个职责清晰的工程原语：
 
-1. **全树能力/权限格语义对比（现已实现：[`mirror/guards/workflow_lattice.py`](../mirror/guards/workflow_lattice.py)，CLI `mirror workflow-lattice`）**：不再从截断的局部 diff hunk 猜测意图，而是分别解析变更前后完整的 workflow/配置语义树，在显式权限与触发器偏序格上做差集比较，消除 `truncated_context_outside_hunk`（`34/48`）与删改上下文错判。*（注：当前仅含事后诊断回归检查，尚未在未开封 OSS 提交上做前瞻性盲测基准。）*
+1. **全树能力/权限格语义对比（现已实现：[`mirror/guards/workflow_lattice.py`](../mirror/guards/workflow_lattice.py)，CLI `mirror workflow-lattice`）**：不再从截断的局部 diff hunk 猜测意图，而是分别解析变更前后完整的 workflow/配置语义树，在显式权限与触发器偏序格上做差集比较，消除 `truncated_context_outside_hunk`（`34/48`）与删改上下文错判。*（注：当前仅含事后诊断回归检查，尚未在未开封 OSS 提交上做前瞻性盲测基准；本轮已补齐新增 workflow/job 显式写权限与 `continue-on-error: ${{ true }}` 表达式检测。）*
 2. **不可逆副作用能力闸门 + 实跑撤销沙箱（现役底座深化）**：继续依托 [`action_boundary_gate`](../mirror/guards/action_boundary_gate/__init__.py) 与 [`reversible_undo_verifier`](../mirror/guards/reversible_undo_verifier/__init__.py)（含 macOS Seatbelt OS 隔离），只信「真的执行过并验证复原」的能力隔离，不信散文承诺或自报风险标签。
 3. **强推理者 + 确定性可执行见证/神谕**：吸收 `Q11-REAL-OSS-V1` 教训——把审查主体放在具备造见证能力的强推理者上，用零依赖确定性验证器校验反例执行结果，再把无法构造可执行见证的软缺陷诚实留作边界，而非用弱模型多数票稀释信号。
 4. **先在日常真实工作流跑通极低误报小工具，再谈外部基准**：按[三种尺子](HOW-WE-INQUIRE.zh.md#when-to-continue)行事——求真底线寸步不让，砍掉拖慢迭代的边际礼仪税；先把误报率极低、真的能改变日常决策的确定性小工具跑顺，确有对外宣称需求时再上预注册外部盲测。
