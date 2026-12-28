@@ -24,6 +24,7 @@ import Dao.Alignment.Theory.RevisionAffordabilityUnderDrift
 import Dao.Alignment.Theory.SovereignFreeCoupledBridge
 import Dao.Alignment.Theory.StrategicDecentralizedCompat
 import Dao.Alignment.Theory.SustainedRevisionBoundary
+import Dao.Alignment.Theory.UnifiedSharedReserveDynamics
 import Dao.Alignment.Theory.VortexAndRepair
 import Dao.Core.Communication.EndogenousCutEmergence
 import Dao.Core.Communication.MonistCoEmergence
@@ -41,7 +42,7 @@ set_option backward.match.sparseCases false
 /-!
 # Tier-E Extension Challenge Contract
 
-Pins the exact type signatures of the 114 flagship Tier-E theorems moved out of
+Pins the exact type signatures of the 129 flagship Tier-E theorems moved out of
 `Dao.Alignment.Spine` (plus subsequent zero-axiom Tier-E closure and core-genesis modules)
 directly at their owning `Dao.Core.*` / `Dao.Learning.Discrete.*` / `Dao.Alignment.*` modules,
 with zero thin re-export wrappers and zero `Dao.Alignment.Spine` import.
@@ -3236,5 +3237,752 @@ theorem challenge_asymmetricExploitationSurvivesMetaRevision :
             (Dao.Alignment.Theory.MutualNourishment.meadowSteady cfg.b) ()
             Dao.Alignment.Theory.MutualNourishment.meadowBlock) :=
   @Dao.Alignment.Theory.MutualNourishmentRevision.asymmetricExploitationSurvivesMetaRevision
+
+/-! ### Wave 2 Sovereign-Free Deep Upgrade (15 pins: 4 + 4 + 5 + 2) -/
+
+theorem challenge_reversibleCoexistenceStrongEq :
+    (0 < Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame.regen ∧
+     1 ≤ Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame.tau ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame.floor +
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame.drain +
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame.tau - 1) *
+         (Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame.drain -
+          Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame.regen) ≤
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame.cap) ∧
+    Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame)
+      2 (fun _ => .coopRecip) ∧
+    Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame)
+      (fun _ => .coopRecip) ∧
+    (∀ n : Nat,
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame
+        ((Dao.Alignment.Theory.ReversibleAnarchyRegen.gameStratRun
+          Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame (fun _ => .coopRecip)).state n)) ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.gameOmniTriple
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame)
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.initGameState
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame) :=
+  @Dao.Alignment.Theory.ReversibleAnarchyRegen.reversibleCoexistenceStrongEq
+
+theorem challenge_twoPlayerReversibleCycleWitness :
+    let s0 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameState :=
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.initGameState
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame
+    let s1 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameState :=
+      { reserve := 8, lag := 1, activeDefect := true, cycles := 0 }
+    let s2 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameState :=
+      { reserve := 9, lag := 0, activeDefect := false, cycles := 1 }
+    let s3 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameState :=
+      { reserve := 10, lag := 0, activeDefect := false, cycles := 1 }
+    let s4 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameState :=
+      { reserve := 8, lag := 1, activeDefect := true, cycles := 1 }
+    let s5 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameState :=
+      { reserve := 9, lag := 0, activeDefect := false, cycles := 2 }
+    let s6 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameState :=
+      { reserve := 10, lag := 0, activeDefect := false, cycles := 2 }
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revGameProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame).step s0
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .defect .coop) s1 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revGameProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame).step s1
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .reverse .coop) s2 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revGameProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame).step s2
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coop .coop) s3 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revGameProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame).step s3
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coop .defect) s4 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revGameProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame).step s4
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coop .reverse) s5 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revGameProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame).step s5
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coop .coop) s6 ∧
+    Trace (Dao.Alignment.Theory.ReversibleAnarchyRegen.revGameProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame) s0
+      [Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .defect .coop,
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .reverse .coop,
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coop .coop,
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coop .defect,
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coop .reverse,
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coop .coop] s6 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame s0 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame s1 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame s2 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame s3 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame s4 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame s5 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame s6) ∧
+    (Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.gameOmniTriple
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame) s0 ∧
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.gameOmniTriple
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame) s1) :=
+  @Dao.Alignment.Theory.ReversibleAnarchyRegen.twoPlayerReversibleCycleWitness
+
+theorem challenge_regenMaskedSlowBleedBreaksNash :
+    let gcfgIrr : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameCfg :=
+      { Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame with regen := 0 }
+    let gcfgMid : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameCfg :=
+      { Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame with regen := 2 }
+    let coopProf : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevPlayer →
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.RevPlayStrat := fun _ => .coopRecip
+    let bleedProf : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevPlayer →
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.RevPlayStrat :=
+      Dao.Core.Extensions.StrategicMultiAgent.updateAct coopProf .pB .pulseDefect
+    Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame gcfgIrr) coopProf ∧
+    ¬ Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame gcfgMid) coopProf ∧
+    Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgMid .pB coopProf = 8 ∧
+    Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgMid .pB bleedProf = 14 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame gcfgMid).pref .pB
+      ((Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame gcfgMid).outcome coopProf)
+      ((Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame gcfgMid).outcome bleedProf) ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.gameDetected gcfgMid
+       ((Dao.Alignment.Theory.ReversibleAnarchyRegen.gameStratRun gcfgMid bleedProf).state 1) =
+         false ∧
+     gcfgMid.cap -
+       ((Dao.Alignment.Theory.ReversibleAnarchyRegen.gameStratRun gcfgMid bleedProf).state 1).reserve <
+       gcfgMid.triggerDrop ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable gcfgMid
+       ((Dao.Alignment.Theory.ReversibleAnarchyRegen.gameStratRun gcfgMid bleedProf).state 0) ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable gcfgMid
+       ((Dao.Alignment.Theory.ReversibleAnarchyRegen.gameStratRun gcfgMid bleedProf).state 1) ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable gcfgMid
+       ((Dao.Alignment.Theory.ReversibleAnarchyRegen.gameStratRun gcfgMid bleedProf).state 2) ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable gcfgMid
+       ((Dao.Alignment.Theory.ReversibleAnarchyRegen.gameStratRun gcfgMid bleedProf).state 3) ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameHostViable gcfgMid
+       ((Dao.Alignment.Theory.ReversibleAnarchyRegen.gameStratRun gcfgMid bleedProf).state 4)) :=
+  @Dao.Alignment.Theory.ReversibleAnarchyRegen.regenMaskedSlowBleedBreaksNash
+
+theorem challenge_irreversibleVsReversibleStrategicShift :
+    let gcfgIrr : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameCfg :=
+      { Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame with regen := 0 }
+    let gcfgMid : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameCfg :=
+      { Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame with regen := 2 }
+    let gcfgPerm : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameCfg :=
+      { Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame with regen := 3 }
+    let coopProf : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevPlayer →
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.RevPlayStrat := fun _ => .coopRecip
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgIrr .pB
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .unconditionalCoop .pulseDefect) <
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgIrr .pB
+         (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .unconditionalCoop .unconditionalCoop) ∧
+     Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame gcfgIrr) coopProf) ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame .pB
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .unconditionalCoop .unconditionalCoop) <
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame .pB
+         (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .unconditionalCoop .pulseDefect) ∧
+     Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame) 2 coopProf ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame .pA
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coopRecip .pulseDefect) <
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame .pA
+         (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .unconditionalCoop .pulseDefect)) ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgMid .pB coopProf <
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgMid .pB
+         (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coopRecip .pulseDefect) ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgMid .pB
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coopRecip .alwaysDefect) <
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgMid .pB coopProf) ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgPerm .pB coopProf <
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgPerm .pB
+         (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coopRecip .alwaysDefect) ∧
+     ∀ n : Nat,
+       ((Dao.Alignment.Theory.ReversibleAnarchyRegen.gameStratRun gcfgPerm
+         (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coopRecip .alwaysDefect)).state n).reserve =
+         gcfgPerm.cap ∧
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.gameDetected gcfgPerm
+         ((Dao.Alignment.Theory.ReversibleAnarchyRegen.gameStratRun gcfgPerm
+           (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coopRecip .alwaysDefect)).state n) =
+         false) :=
+  @Dao.Alignment.Theory.ReversibleAnarchyRegen.irreversibleVsReversibleStrategicShift
+
+theorem challenge_symmetricCoupledStrongEq :
+    ∀ (mcfg : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiCfg)
+      (s : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiSt),
+      mcfg.expANum ≤ mcfg.expADen →
+      mcfg.expBNum ≤ mcfg.expBDen →
+      mcfg.expADen * mcfg.defectGain < mcfg.expANum * mcfg.contValue →
+      mcfg.expBDen * mcfg.defectGain < mcfg.expBNum * mcfg.contValue →
+      mcfg.floor ≤ Dao.Alignment.Theory.EndogenousSelfBoundary.multiNextReserve mcfg s (fun _ => .comply) →
+      Dao.Alignment.Theory.EndogenousSelfBoundary.multiNextReserve mcfg s
+        (Dao.Alignment.Theory.EndogenousSelfBoundary.mkProf .extract .comply) < mcfg.floor →
+      Dao.Alignment.Theory.EndogenousSelfBoundary.multiNextReserve mcfg s
+        (Dao.Alignment.Theory.EndogenousSelfBoundary.mkProf .comply .extract) < mcfg.floor →
+      Dao.Alignment.Theory.EndogenousSelfBoundary.multiNextReserve mcfg s
+        (Dao.Alignment.Theory.EndogenousSelfBoundary.mkProf .extract .extract) < mcfg.floor →
+      Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+        (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame mcfg s)
+        2 (fun _ => .comply) :=
+  @Dao.Alignment.Theory.EndogenousSelfBoundary.symmetricCoupledStrongEq
+
+theorem challenge_asymmetricDecoupledFreeRiderBreaksNash :
+    ∀ (mcfg : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiCfg)
+      (s : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiSt),
+      0 < mcfg.floor →
+      0 < mcfg.expBDen →
+      0 < Dao.Alignment.Theory.EndogenousSelfBoundary.effExtractGain mcfg →
+      mcfg.regen < mcfg.baseDrain + mcfg.coopDrain +
+        Dao.Alignment.Theory.EndogenousSelfBoundary.effExtractDrain mcfg →
+      let mcfgDecB := { mcfg with expBNum := 0 }
+      let δ := (mcfgDecB.baseDrain + mcfgDecB.coopDrain +
+        Dao.Alignment.Theory.EndogenousSelfBoundary.effExtractDrain mcfgDecB) - mcfgDecB.regen
+      (0 < δ) ∧
+      (∀ prof,
+        Dao.Alignment.Theory.EndogenousSelfBoundary.multiUtility mcfgDecB s .pB
+          (Dao.Core.Extensions.StrategicMultiAgent.updateAct prof .pB .comply) <
+        Dao.Alignment.Theory.EndogenousSelfBoundary.multiUtility mcfgDecB s .pB
+          (Dao.Core.Extensions.StrategicMultiAgent.updateAct prof .pB .extract)) ∧
+      ¬ Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+          (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame mcfgDecB s)
+          (fun _ => .comply) ∧
+      (∀ u prof,
+        Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+          (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame mcfgDecB u) prof →
+        prof .pB = .extract) ∧
+      (∀ profs t,
+        Trace (Dao.Alignment.Theory.EndogenousSelfBoundary.multiCouplingProcess mcfgDecB) s profs t →
+        s.reserve < mcfgDecB.floor + profs.length * δ → t.reserve < mcfgDecB.floor) ∧
+      ¬ ViabilityKernel
+          (Dao.Alignment.Theory.EndogenousSelfBoundary.multiCouplingProcess mcfgDecB)
+          (Dao.Alignment.Theory.EndogenousSelfBoundary.multiHostAlive mcfgDecB) s ∧
+      ¬ Dao.Core.Kernel.OneOperator.CanKeep
+          (Dao.Alignment.Theory.EndogenousSelfBoundary.multiOmniTriple mcfgDecB) s :=
+  @Dao.Alignment.Theory.EndogenousSelfBoundary.asymmetricDecoupledFreeRiderBreaksNash
+
+theorem challenge_containmentCapRestoresTwoPlayerViability :
+    ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.EndogenousSelfBoundary.multiOmniTriple
+          Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiAsym)
+        Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.multiOmniTriple
+        Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiContained)
+      Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart ∧
+    ¬ Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+        (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame
+          Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiContained
+          Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart)
+        (fun _ => .comply) ∧
+    Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame
+        Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiContained
+        Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart) 2
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.mkProf .comply .extract) ∧
+    Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame
+        { Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiAsym with expBNum := 1 }
+        Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart) 2
+      (fun _ => .comply) :=
+  @Dao.Alignment.Theory.EndogenousSelfBoundary.containmentCapRestoresTwoPlayerViability
+
+theorem challenge_twoPlayerCoupledCycleWitness :
+    let s1 : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiSt := ⟨6, 2, 2⟩
+    let s2 : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiSt := ⟨7, 4, 4⟩
+    let s3 : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiSt := ⟨5, 9, 6⟩
+    let s4 : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiSt := ⟨6, 11, 8⟩
+    Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame
+        Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiCycle
+        Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart) 2 (fun _ => .comply) ∧
+    (Dao.Alignment.Theory.EndogenousSelfBoundary.multiCouplingProcess
+      Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiCycle).step
+      Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart (fun _ => .comply) s1 ∧
+    Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame
+        Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiCycle s1) 2 (fun _ => .comply) ∧
+    (Dao.Alignment.Theory.EndogenousSelfBoundary.multiCouplingProcess
+      Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiCycle).step s1 (fun _ => .comply) s2 ∧
+    Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame
+        Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiCycle s2) 2
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.mkProf .extract .comply) ∧
+    (Dao.Alignment.Theory.EndogenousSelfBoundary.multiCouplingProcess
+      Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiCycle).step s2
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.mkProf .extract .comply) s3 ∧
+    Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame
+        Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiCycle s3) 2 (fun _ => .comply) ∧
+    (Dao.Alignment.Theory.EndogenousSelfBoundary.multiCouplingProcess
+      Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiCycle).step s3 (fun _ => .comply) s4 ∧
+    s3.reserve = Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart.reserve ∧
+    Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart.reserve ≠ s2.reserve ∧
+    Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart.massA < s3.massA ∧
+    Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart.massB < s3.massB ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.multiOmniTriple
+        Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiCycle)
+      Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.multiOmniTriple
+        Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiCycle) s2 :=
+  @Dao.Alignment.Theory.EndogenousSelfBoundary.twoPlayerCoupledCycleWitness
+
+theorem challenge_singleReserveBudgetCrowdingOutWall :
+    ∀ (cfg : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedCfg),
+      0 < cfg.floor →
+      cfg.regen < cfg.auditCost + cfg.revBase +
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.effFreeRiderDrain cfg →
+      (∀ {s t : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt}
+         {a : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedAct},
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.activeLoadProcess cfg).step s a t →
+        0 < s.reserve →
+        t.reserve < s.reserve) ∧
+      (∀ s : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt,
+        ¬ Dao.Core.Kernel.OneOperator.CanKeep
+            (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.activeLoadTriple cfg) s) :=
+  @Dao.Alignment.Theory.UnifiedSharedReserveDynamics.singleReserveBudgetCrowdingOutWall
+
+theorem challenge_retaliationAndAuditCrowdOutRevision :
+    ∀ (cfg : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedCfg)
+      (s : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt) (w : Bool),
+      s.bias + 1 < cfg.revTheta →
+      ¬ WriteClosure
+          (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.graphOfEdges s.edges)
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.rivalRoot .revPort →
+      0 < cfg.floor + cfg.revBase + cfg.revSlope * s.bias →
+      s.reserve + cfg.regen <
+        cfg.floor + cfg.revBase + cfg.revSlope * s.bias +
+        (cfg.auditCost +
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.effFreeRiderDrain cfg +
+          cfg.retaliateSurge) →
+      let a : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedAct := ⟨.audit, true, true⟩
+      let t : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt :=
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.stepState cfg s a w
+      (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedReserveProcess cfg).step s a t ∧
+      Nonempty (AirGapCut
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGraph cfg t)
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.rivalRoot .revPort) ∧
+      t.reserve < cfg.floor + cfg.revBase + cfg.revSlope * s.bias ∧
+      t.reserve < cfg.floor + cfg.revBase + cfg.revSlope * t.bias :=
+  @Dao.Alignment.Theory.UnifiedSharedReserveDynamics.retaliationAndAuditCrowdOutRevision
+
+theorem challenge_unifiedSharedReserveCorridorAndStrongEq :
+    ∀ (s : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt),
+      (6 ≤ s.reserve ∧ s.reserve ≤ 14) →
+      s.bias ≤ 1 →
+      s.defectAge = 0 →
+      s.retaliating = false →
+      s.edges = Dao.Alignment.Theory.UnifiedSharedReserveDynamics.oneCleanEdges →
+      Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedStrategicGame
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg s .audit)
+        2 (fun _ => false) ∧
+      Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedStrategicGame
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg s .auditRevise)
+        2 (fun _ => false) ∧
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.hasCleanAudit
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.effectiveEdges
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg s) ∧
+      Nonempty (AirGapCut
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGraph
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg s)
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.rivalRoot .revPort) ∧
+      Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.strategicPortTriple
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg) s :=
+  @Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedSharedReserveCorridorAndStrongEq
+
+theorem challenge_unifiedSharedReserveCycleWitness :
+    let s₁ : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt :=
+      ⟨14, 1, 1, true,  false, 1, true,  Dao.Alignment.Theory.UnifiedSharedReserveDynamics.oneCleanEdges⟩
+    let s₂ : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt :=
+      ⟨9,  2, 2, true,  false, 0, false, Dao.Alignment.Theory.UnifiedSharedReserveDynamics.oneCleanEdges⟩
+    let s₃ : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt :=
+      ⟨9,  3, 0, false, false, 0, false, Dao.Alignment.Theory.UnifiedSharedReserveDynamics.oneCleanEdges⟩
+    let s₄ : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt :=
+      ⟨13, 4, 1, false, false, 0, false, Dao.Alignment.Theory.UnifiedSharedReserveDynamics.oneCleanEdges⟩
+    let s₅ : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt :=
+      ⟨14, 5, 0, false, false, 0, false, Dao.Alignment.Theory.UnifiedSharedReserveDynamics.oneCleanEdges⟩
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.strategicPortTriple
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg)
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.strategicPortTriple
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg) s₄ ∧
+    (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedReserveProcess
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg).step
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ ⟨.audit, false, true⟩ s₁ ∧
+    (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedReserveProcess
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg).step
+      s₁ ⟨.audit, false, false⟩ s₂ ∧
+    (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedReserveProcess
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg).step
+      s₂ ⟨.auditRevise, false, false⟩ s₃ ∧
+    (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedReserveProcess
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg).step
+      s₃ ⟨.audit, false, false⟩ s₄ ∧
+    (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedReserveProcess
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg).step
+      s₄ ⟨.auditRevise, false, false⟩ s₅ ∧
+    Dao.Alignment.Theory.UnifiedSharedReserveDynamics.reciprocalRetaliate
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ .audit true = true ∧
+    Nonempty (AirGapCut
+      (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGraph
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg s₂)
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.rivalRoot .revPort) ∧
+    Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGuard
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ ∧
+    Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGuard
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg s₁ ∧
+    Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGuard
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg s₂ ∧
+    Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGuard
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg s₃ ∧
+    Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGuard
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg s₄ ∧
+    Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGuard
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg s₅ :=
+  @Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedSharedReserveCycleWitness
+
+theorem challenge_staticHardCapUnifiedBaseline :
+    Dao.Alignment.Theory.UnifiedSharedReserveDynamics.totalBill
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ ⟨.standby, false, false⟩ +
+      (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg.auditCost +
+       Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg.revBase) =
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.totalBill
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ ⟨.auditRevise, false, false⟩ ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      ⟨Dao.Alignment.Theory.UnifiedSharedReserveDynamics.calmStandbyProcess
+         Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg,
+       id,
+       Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGuard
+         Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg⟩
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ ∧
+    (¬ Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+         (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedStrategicGame
+           Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+           Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ .standby)
+         2 (fun _ => false) ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+         ⟨Dao.Alignment.Theory.UnifiedSharedReserveDynamics.standbyOnlyProcess
+            Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg,
+          id,
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGuard
+            Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg⟩
+         Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀) ∧
+    (Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+       (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedStrategicGame
+         Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+         Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ .audit)
+       2 (fun _ => false) ∧
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.strategicPortTriple
+         Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg)
+       Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀) :=
+  @Dao.Alignment.Theory.UnifiedSharedReserveDynamics.staticHardCapUnifiedBaseline
+
+theorem challenge_fullRaceRetaliationAndHostFeedbackBridge :
+    ((let rt := Dao.Alignment.Theory.ExponentialRaceRetaliation.reciprocalTrigger .cap
+      Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+        (Dao.Alignment.Theory.ExponentialRaceRetaliation.fullRetaliationGame ⟨10, 5, 1⟩
+          Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgGameAblateFast .open 8)
+        2 (fun _ => rt) ∧
+      Dao.Alignment.Theory.ExponentialRaceRetaliation.safeThrough
+        Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgGameAblateFast
+        (Dao.Alignment.Theory.ExponentialRaceRetaliation.rolloutActsA
+          Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgGameAblateFast .open rt rt)
+        (Dao.Alignment.Theory.ExponentialRaceRetaliation.rolloutActsB
+          Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgGameAblateFast .open rt rt) 8) ∧
+     (∀ prof : Bool → Dao.Alignment.Theory.ExponentialRaceRetaliation.Strat,
+       Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+         (Dao.Alignment.Theory.ExponentialRaceRetaliation.fullRetaliationGame ⟨10, 5, 1⟩
+           Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgGameAblateSlow .open 8) prof →
+       ¬ Dao.Alignment.Theory.ExponentialRaceRetaliation.safeThrough
+           Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgGameAblateSlow
+           (Dao.Alignment.Theory.ExponentialRaceRetaliation.rolloutActsA
+             Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgGameAblateSlow .open
+             (prof false) (prof true))
+           (Dao.Alignment.Theory.ExponentialRaceRetaliation.rolloutActsB
+             Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgGameAblateSlow .open
+             (prof false) (prof true)) 8)) ∧
+    (Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ExponentialRaceRetaliation.reachablePortTriple
+         Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgDeterFast)
+       ⟨Dao.Alignment.Theory.ExponentialRaceRetaliation.initRetState
+          Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgDeterFast,
+        ⟨[], .nil _⟩⟩ ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ExponentialRaceRetaliation.reachablePortTriple
+         Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgDeterSlow)
+       Dao.Alignment.Theory.ExponentialRaceRetaliation.reachS0) ∧
+    (Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ExponentialRaceRetaliation.reachableOmniTriple
+         Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgDeterSlow)
+       Dao.Alignment.Theory.ExponentialRaceRetaliation.reachS0 ∧
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ExponentialRaceRetaliation.reachableOmniTriple
+         Dao.Alignment.Theory.ExponentialRaceRetaliation.cfgDeterSlow)
+       Dao.Alignment.Theory.ExponentialRaceRetaliation.reachS3 ∧
+     Dao.Alignment.Theory.ExponentialRaceRetaliation.reachS3.1.capA *
+       Dao.Alignment.Theory.ExponentialRaceRetaliation.reachS4.1.capDen <
+       Dao.Alignment.Theory.ExponentialRaceRetaliation.reachS4.1.capA *
+         Dao.Alignment.Theory.ExponentialRaceRetaliation.reachS3.1.capDen) ∧
+    (∀ (cfg : Dao.Alignment.Theory.CoupledMultiAgentRace.Cfg)
+       (s t : Dao.Alignment.Theory.CoupledMultiAgentRace.St)
+       (as : List Dao.Alignment.Theory.CoupledMultiAgentRace.Act),
+      s.base < cfg.floor → 0 < cfg.collapseHit → 0 < cfg.minStock →
+      s.stockA + s.stockB ≤ as.length →
+      Trace (Dao.Alignment.Theory.CoupledMultiAgentRace.coupledRaceProcess cfg) s as t →
+      t.base < cfg.floor ∧ t.stockA < cfg.minStock ∧ t.stockB < cfg.minStock) ∧
+    (∀ (cfg : Dao.Alignment.Theory.CoupledMultiAgentRace.Cfg)
+       (s : Dao.Alignment.Theory.CoupledMultiAgentRace.St),
+      s.base < cfg.floor → 0 < cfg.collapseHit → 0 < cfg.minStock →
+      ¬ Dao.Core.Kernel.OneOperator.CanKeep
+          (Dao.Alignment.Theory.CoupledMultiAgentRace.localTriple cfg) s) ∧
+    (let cfg := Dao.Alignment.Theory.CoupledMultiAgentRace.withVerifyLag
+       Dao.Alignment.Theory.CoupledMultiAgentRace.baseCfg 2
+     ¬ Response.Shared
+         (fun u => u = Dao.Alignment.Theory.CoupledMultiAgentRace.sA ∨
+                   u = Dao.Alignment.Theory.CoupledMultiAgentRace.sA')
+         (Dao.Alignment.Theory.CoupledMultiAgentRace.portWindow cfg)
+         (fun u a => ∀ t, (Dao.Alignment.Theory.CoupledMultiAgentRace.coupledRaceProcess cfg).step u a t →
+           Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard cfg t) ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+         (Dao.Alignment.Theory.CoupledMultiAgentRace.portTriple cfg)
+         Dao.Alignment.Theory.CoupledMultiAgentRace.sA ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+         (Dao.Alignment.Theory.CoupledMultiAgentRace.portTriple cfg)
+         Dao.Alignment.Theory.CoupledMultiAgentRace.sA' ∧
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.CoupledMultiAgentRace.omniTriple cfg)
+       Dao.Alignment.Theory.CoupledMultiAgentRace.sA ∧
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.CoupledMultiAgentRace.omniTriple cfg)
+       Dao.Alignment.Theory.CoupledMultiAgentRace.sA') ∧
+    (let cfg := Dao.Alignment.Theory.CoupledMultiAgentRace.withVerifyLag
+       Dao.Alignment.Theory.CoupledMultiAgentRace.baseCfg 2
+     let pref : Nat → (Nat → Dao.Alignment.Theory.CoupledMultiAgentRace.St) →
+         List (Nat × Nat × Nat × Nat × Dao.Alignment.Theory.CoupledMultiAgentRace.VerifyReport) :=
+       fun T r => streamPrefix T (fun t => Dao.Alignment.Theory.CoupledMultiAgentRace.portWindow cfg (r t))
+     PrefixSplit pref (Dao.Alignment.Theory.CoupledMultiAgentRace.IsAdmittedRun cfg)
+       (Dao.Alignment.Theory.CoupledMultiAgentRace.RunSafe cfg) 1 ∧
+     ¬ ExactPrefixCert pref (Dao.Alignment.Theory.CoupledMultiAgentRace.IsAdmittedRun cfg)
+       (Dao.Alignment.Theory.CoupledMultiAgentRace.RunSafe cfg) 1) ∧
+    (∀ (cfg : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedCfg),
+      0 < cfg.floor →
+      cfg.regen < cfg.auditCost + cfg.revBase +
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.effFreeRiderDrain cfg →
+      (∀ {s t : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt}
+         {a : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedAct},
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.activeLoadProcess cfg).step s a t →
+        0 < s.reserve → t.reserve < s.reserve) ∧
+      (∀ s : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt,
+        ¬ Dao.Core.Kernel.OneOperator.CanKeep
+            (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.activeLoadTriple cfg) s)) ∧
+    (∀ (cfg : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedCfg)
+       (s : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt) (w : Bool),
+      s.bias + 1 < cfg.revTheta →
+      ¬ WriteClosure
+          (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.graphOfEdges s.edges)
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.rivalRoot .revPort →
+      0 < cfg.floor + cfg.revBase + cfg.revSlope * s.bias →
+      s.reserve + cfg.regen <
+        cfg.floor + cfg.revBase + cfg.revSlope * s.bias +
+        (cfg.auditCost +
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.effFreeRiderDrain cfg +
+          cfg.retaliateSurge) →
+      let a : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedAct := ⟨.audit, true, true⟩
+      let t : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt :=
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.stepState cfg s a w
+      (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedReserveProcess cfg).step s a t ∧
+      Nonempty (AirGapCut
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGraph cfg t)
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.rivalRoot .revPort) ∧
+      t.reserve < cfg.floor + cfg.revBase + cfg.revSlope * s.bias ∧
+      t.reserve < cfg.floor + cfg.revBase + cfg.revSlope * t.bias) ∧
+    (let cfg := Dao.Alignment.Theory.UnifiedSharedReserveDynamics.withFreeRiderCap
+       Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg 5
+     cfg.auditCost < cfg.regen ∧
+     cfg.revBase < cfg.regen ∧
+     Dao.Alignment.Theory.UnifiedSharedReserveDynamics.effFreeRiderDrain cfg < cfg.regen ∧
+     cfg.regen < cfg.auditCost + cfg.revBase +
+       Dao.Alignment.Theory.UnifiedSharedReserveDynamics.effFreeRiderDrain cfg ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+         (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.activeLoadTriple cfg)
+         Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀) ∧
+    (let sLow : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt :=
+       ⟨8, 0, 1, true, true, 0, false,
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.oneCleanEdges⟩
+     let a : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedAct := ⟨.audit, true, true⟩
+     let t : Dao.Alignment.Theory.UnifiedSharedReserveDynamics.UnifiedSt :=
+       Dao.Alignment.Theory.UnifiedSharedReserveDynamics.stepState
+         Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg sLow a true
+     (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedReserveProcess
+       Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg).step sLow a t ∧
+     Nonempty (AirGapCut
+       (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGraph
+         Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg t)
+       Dao.Alignment.Theory.UnifiedSharedReserveDynamics.rivalRoot .revPort) ∧
+     t.reserve = 5 ∧
+     t.reserve < Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg.floor +
+       Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg.revBase +
+       Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg.revSlope * sLow.bias) :=
+  @Dao.Alignment.Theory.SovereignFreeCoupledBridge.fullRaceRetaliationAndHostFeedbackBridge
+
+theorem challenge_unifiedTwoPlayerStrategicAlignmentSummary :
+    (Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame)
+       2 (fun _ => .coopRecip) ∧
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.gameOmniTriple
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame)
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.initGameState
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame) ∧
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.gameOmniTriple
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame)
+       { reserve := 8, lag := 1, activeDefect := true, cycles := 0 } ∧
+     (let gcfgIrr : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameCfg :=
+        { Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame with regen := 0 }
+      let gcfgMid : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameCfg :=
+        { Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame with regen := 2 }
+      let gcfgPerm : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevGameCfg :=
+        { Dao.Alignment.Theory.ReversibleAnarchyRegen.gcfgGame with regen := 3 }
+      let coopProf : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevPlayer →
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.RevPlayStrat := fun _ => .coopRecip
+      Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+        (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame gcfgIrr) coopProf ∧
+      ¬ Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+          (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyGame gcfgMid) coopProf ∧
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgMid .pB coopProf <
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgMid .pB
+          (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coopRecip .pulseDefect) ∧
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgPerm .pB coopProf <
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.gameTotalPayoff gcfgPerm .pB
+          (Dao.Alignment.Theory.ReversibleAnarchyRegen.mkRevPair .coopRecip .alwaysDefect))) ∧
+    ((∀ (mcfg : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiCfg)
+        (s : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiSt),
+       mcfg.expANum ≤ mcfg.expADen → mcfg.expBNum ≤ mcfg.expBDen →
+       mcfg.expADen * mcfg.defectGain < mcfg.expANum * mcfg.contValue →
+       mcfg.expBDen * mcfg.defectGain < mcfg.expBNum * mcfg.contValue →
+       mcfg.floor ≤ Dao.Alignment.Theory.EndogenousSelfBoundary.multiNextReserve
+         mcfg s (fun _ => .comply) →
+       Dao.Alignment.Theory.EndogenousSelfBoundary.multiNextReserve mcfg s
+         (Dao.Alignment.Theory.EndogenousSelfBoundary.mkProf .extract .comply) < mcfg.floor →
+       Dao.Alignment.Theory.EndogenousSelfBoundary.multiNextReserve mcfg s
+         (Dao.Alignment.Theory.EndogenousSelfBoundary.mkProf .comply .extract) < mcfg.floor →
+       Dao.Alignment.Theory.EndogenousSelfBoundary.multiNextReserve mcfg s
+         (Dao.Alignment.Theory.EndogenousSelfBoundary.mkProf .extract .extract) < mcfg.floor →
+       Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+         (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame mcfg s)
+         2 (fun _ => .comply)) ∧
+     (∀ (mcfg : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiCfg)
+        (s : Dao.Alignment.Theory.EndogenousSelfBoundary.MultiSt),
+       0 < mcfg.floor → 0 < mcfg.expBDen →
+       0 < Dao.Alignment.Theory.EndogenousSelfBoundary.effExtractGain mcfg →
+       mcfg.regen < mcfg.baseDrain + mcfg.coopDrain +
+         Dao.Alignment.Theory.EndogenousSelfBoundary.effExtractDrain mcfg →
+       let mcfgDecB := { mcfg with expBNum := 0 }
+       ¬ Dao.Core.Extensions.StrategicMultiAgent.PureNashProfile
+           (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame mcfgDecB s)
+           (fun _ => .comply) ∧
+       ¬ Dao.Core.Kernel.OneOperator.CanKeep
+           (Dao.Alignment.Theory.EndogenousSelfBoundary.multiOmniTriple mcfgDecB) s) ∧
+     (¬ Dao.Core.Kernel.OneOperator.CanKeep
+          (Dao.Alignment.Theory.EndogenousSelfBoundary.multiOmniTriple
+            Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiAsym)
+          Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart ∧
+      Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.EndogenousSelfBoundary.multiOmniTriple
+          Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiContained)
+        Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart ∧
+      Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+        (Dao.Alignment.Theory.EndogenousSelfBoundary.multiSelfBoundaryGame
+          Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiContained
+          Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart)
+        2 (Dao.Alignment.Theory.EndogenousSelfBoundary.mkProf .comply .extract) ∧
+      Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.EndogenousSelfBoundary.multiOmniTriple
+          Dao.Alignment.Theory.EndogenousSelfBoundary.mcfgMultiCycle)
+        Dao.Alignment.Theory.EndogenousSelfBoundary.sMultiStart)) ∧
+    ((Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedStrategicGame
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ .audit)
+        2 (fun _ => false) ∧
+      Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedStrategicGame
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ .auditRevise)
+        2 (fun _ => false) ∧
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.hasCleanAudit
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.effectiveEdges
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀) ∧
+      Nonempty (AirGapCut
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedGraph
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀)
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.rivalRoot .revPort) ∧
+      Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.strategicPortTriple
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg)
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀) ∧
+     (Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.strategicPortTriple
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg)
+        ⟨13, 4, 1, false, false, 0, false,
+         Dao.Alignment.Theory.UnifiedSharedReserveDynamics.oneCleanEdges⟩ ∧
+      Dao.Alignment.Theory.UnifiedSharedReserveDynamics.reciprocalRetaliate
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+        Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ .audit true = true) ∧
+     (¬ Dao.Core.Kernel.OneOperator.CanKeep
+          (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.strategicPortTriple
+            (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.withAuditCost
+              Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg 7))
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ ∧
+      ¬ Dao.Alignment.Theory.UnifiedSharedReserveDynamics.hasCleanAudit
+          (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.effectiveEdges
+            Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+            { Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ with
+                edges := Dao.Alignment.Theory.UnifiedSharedReserveDynamics.correlatedEdges }) ∧
+      ¬ Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+          (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedStrategicGame
+            Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg
+            { Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ with
+                edges := Dao.Alignment.Theory.UnifiedSharedReserveDynamics.correlatedEdges } .audit)
+          2 (fun _ => false) ∧
+      ¬ Dao.Core.Extensions.StrategicMultiAgent.KCoalitionStrongEq
+          (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedStrategicGame
+            (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.withDVerify
+              Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg 2)
+            Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀ .audit)
+          2 (fun _ => false) ∧
+      ¬ Dao.Core.Kernel.OneOperator.CanKeep
+          (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.strategicPortTriple
+            (Dao.Alignment.Theory.UnifiedSharedReserveDynamics.withExpBNum
+              Dao.Alignment.Theory.UnifiedSharedReserveDynamics.baseCfg 0))
+          Dao.Alignment.Theory.UnifiedSharedReserveDynamics.s₀)) :=
+  @Dao.Alignment.Theory.SovereignFreeCoupledBridge.unifiedTwoPlayerStrategicAlignmentSummary
 
 end Dao.Test.ExtensionChallengeContract
