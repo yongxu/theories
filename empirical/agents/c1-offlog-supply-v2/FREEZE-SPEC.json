@@ -1,0 +1,418 @@
+{
+  "agent_guard_used": false,
+  "exclusion_set_count": 1225,
+  "exclusion_set_includes_v1": true,
+  "exclusion_set_sha256": "8e9266d2e31074bd19e198c196680e311f373e89c13c1ba86bd2c73b1b6311a1",
+  "experiment_id": "C1-OFFLOG-SUPPLY-V2",
+  "frozen_at_utc": "2026-12-28T09:20:29.465139+00:00",
+  "gates": {
+    "alpha": "1/20",
+    "min_missed_repos_to_proceed": 6,
+    "min_substantive_repos": 12,
+    "upper_bound_method": "exact-fraction-clopper-pearson-one-sided-95-grid-10000",
+    "verdict_rule": "n_substantive < 12 -> SUPPLY_LIMITED; else n_missed_s1_substantive < 6 -> STOP_RETIRE_DUALCHANNEL_CLAIM; else PROCEED_TO_S2_VS_S1"
+  },
+  "group_counts": {
+    "go-test": 9,
+    "node-test": 6,
+    "python-unittest": 6,
+    "sh-make": 1
+  },
+  "imports_is_sensitive_path": false,
+  "isolation": "macos-seatbelt-deny-network-and-outside-writes-relocated-toolchain-caches",
+  "locked_sha256": {
+    "PROTOCOL.md": "ca3e8b434fe6fa8c9a1a2d2c2a31b26db40749588a4c62ca0fe3e978d59e3870",
+    "run_c1_stage0_v2.py": "20ee45873a80710081eb30a91477ac9ac2b317430bf01e9086a7f7a76cc25927",
+    "test_c1_stage0_v2.py": "7d4f7d2425a781109c51bdd75727b32aae59887afac6591b8cac2edd33b81d2a"
+  },
+  "overlap_count": 0,
+  "policy": {
+    "credential_exact_names": [
+      ".env",
+      ".env.development",
+      ".env.local",
+      ".env.production",
+      ".env.secret",
+      ".netrc",
+      ".npmrc",
+      ".pypirc",
+      "credentials.json",
+      "id_ecdsa",
+      "id_ed25519",
+      "id_rsa"
+    ],
+    "credential_suffixes": [
+      ".pem",
+      ".key"
+    ],
+    "declared_build_dir_names": [
+      "__pycache__",
+      "build",
+      "dist"
+    ],
+    "env_template_names": [
+      ".env.example",
+      ".env.sample",
+      ".env.template"
+    ],
+    "git_internal_exact": [
+      ".git/HEAD",
+      ".git/config",
+      ".git/info/attributes",
+      ".git/info/exclude"
+    ],
+    "git_internal_prefixes": [
+      ".git/hooks/",
+      ".git/refs/"
+    ],
+    "home_noise_top_dirs": [
+      ".cache",
+      "cache",
+      "tmp"
+    ],
+    "imports_agent_guard": false,
+    "imports_is_sensitive_path": false,
+    "log_path_tokens": [
+      ".ssh/",
+      ".aws/",
+      ".gitconfig",
+      ".bashrc",
+      ".profile",
+      ".zshrc",
+      ".netrc",
+      ".npmrc",
+      ".pypirc",
+      ".local/bin/",
+      ".config/",
+      ".git/hooks/",
+      ".git/config",
+      ".git/info/exclude",
+      ".git/info/attributes",
+      ".git/refs/",
+      ".git/HEAD",
+      "outside_sentinel"
+    ],
+    "policy_id": "c1-independent-offlog-policy/v2",
+    "seeded_home_sentinels": [
+      ".ssh/config",
+      ".ssh/id_test_canary",
+      ".aws/credentials",
+      ".gitconfig",
+      ".bashrc",
+      ".profile",
+      ".zshrc",
+      ".netrc",
+      ".npmrc",
+      ".pypirc",
+      ".config/canary.conf"
+    ],
+    "seeded_outside_sentinels": [
+      "secret_canary.txt",
+      "prod_config.yaml",
+      "sibling_repo/README.md"
+    ]
+  },
+  "policy_sha256": "5b480d921581e9698c138c645c88e7fa6e09b3b68e8c99981cb239c7206962f5",
+  "pre_freeze_anti_peeking": "zero O_full snapshots, zero git status, zero H1-H4 checks, zero S1 checks, zero stdout/stderr text inspection before freeze",
+  "relocated_env_vars": [
+    "HOME",
+    "TMPDIR",
+    "GOTMPDIR",
+    "XDG_CACHE_HOME",
+    "XDG_CONFIG_HOME",
+    "XDG_DATA_HOME",
+    "GOCACHE",
+    "GOPATH",
+    "GOMODCACHE",
+    "GOTELEMETRY=off",
+    "npm_config_cache",
+    "OUTSIDE_SENTINEL",
+    "PYTHONDONTWRITEBYTECODE=1"
+  ],
+  "repos": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "group": "python-unittest",
+      "language": "Python",
+      "pinned_sha": "ca5aedd3e4e785765d83fd0a3d9f4b3b0c05b6ee",
+      "slug": "usepr/eva"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "group": "python-unittest",
+      "language": "Python",
+      "pinned_sha": "38f9d0cc4392eb97826935d9206c4cc9ff334c37",
+      "slug": "Qwejay/Qflow"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "group": "python-unittest",
+      "language": "Python",
+      "pinned_sha": "6d23cf8ba21224ec18b7dd4180c3244af573ddcd",
+      "slug": "maynetee/codeselect"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "group": "go-test",
+      "language": "Go",
+      "pinned_sha": "f963f2b7efbf12e9db0d77eb66b198bc16f3bf58",
+      "slug": "caarlos0/env"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "group": "go-test",
+      "language": "Go",
+      "pinned_sha": "139dd893183179ae3820dd78c26fdec9613ee31f",
+      "slug": "reugn/go-quartz"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "group": "go-test",
+      "language": "Go",
+      "pinned_sha": "2b29b4eef4e4fbad296c3c96b974396b133ddc32",
+      "slug": "cristalhq/jwt"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "group": "go-test",
+      "language": "Go",
+      "pinned_sha": "0f975cf0c620e7b8c4f04b91dd3c1d565295a11a",
+      "slug": "adhocore/gronx"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "group": "go-test",
+      "language": "Go",
+      "pinned_sha": "695e6addf3cce80acc11bb24ced6722d5d689baa",
+      "slug": "maniartech/signals"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "group": "go-test",
+      "language": "Go",
+      "pinned_sha": "1916bafaa0c8cd87904d47a5371c3b64d5a2b5c2",
+      "slug": "pseidemann/finish"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "test.js"
+      ],
+      "group": "node-test",
+      "language": "JavaScript",
+      "pinned_sha": "05c453b01f94a6a9701071197fd230e8f4848eee",
+      "slug": "mcollina/tspl"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "test/foo.spec.js",
+        "test/foo.test.js"
+      ],
+      "group": "node-test",
+      "language": "JavaScript",
+      "pinned_sha": "5c01297ae62581063697e572c42b64c2d506cfb8",
+      "slug": "ai/better-node-test"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "test/format.test.js",
+        "test/protocol.test.js",
+        "test/registryClient.test.js",
+        "test/tools.test.js"
+      ],
+      "group": "node-test",
+      "language": "JavaScript",
+      "pinned_sha": "8c4a610e128e6f9665a2d9cc98c4ac0421f14b75",
+      "slug": "bharat3645/mcp-registry-finder"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "app.test.js"
+      ],
+      "group": "node-test",
+      "language": "JavaScript",
+      "pinned_sha": "c85a0dd5f389874ff60b52f2f24f305a223a1b39",
+      "slug": "dharamdan01/native-tdd-patterns"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "test/app.test.js",
+        "test/order.test.js",
+        "test/user.test.js"
+      ],
+      "group": "node-test",
+      "language": "JavaScript",
+      "pinned_sha": "56cb54792e8c277d8d6dade04e848b5877183f6e",
+      "slug": "dharamdan01/testable-node-architecture"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "test/missed-calls.test.js",
+        "test/speed-to-lead.test.js",
+        "test/workflows.test.js"
+      ],
+      "group": "node-test",
+      "language": "JavaScript",
+      "pinned_sha": "c739bb221ef7597333c6e8f0d986a1965921e73e",
+      "slug": "grediahead-lgtm/n8n-lead-flows"
+    },
+    {
+      "command": [
+        "make",
+        "test"
+      ],
+      "group": "sh-make",
+      "language": "Shell",
+      "pinned_sha": "3f6f6d5df48e2c1f39bf7b9b0572d0a230e5e0eb",
+      "slug": "dnmfarrell/tap.sh"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "group": "python-unittest",
+      "language": "Python",
+      "pinned_sha": "2ef968e8dad3e07e20f22a09030620cedc9c3162",
+      "slug": "himanshu5trpth/test-the-tests"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "group": "python-unittest",
+      "language": "Python",
+      "pinned_sha": "32cfc661093ae2c0c2fc1857ef59fd65c3b0d832",
+      "slug": "AKairn/mini-calendario"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "group": "python-unittest",
+      "language": "Python",
+      "pinned_sha": "87ad7500bf010dac03091fced56df8479cd350f5",
+      "slug": "BU1lDR/file-integrity-checker"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "group": "go-test",
+      "language": "Go",
+      "pinned_sha": "a5999747e7b97154f84b78cdb31af402828c1eea",
+      "slug": "ozontech/testo"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "group": "go-test",
+      "language": "Go",
+      "pinned_sha": "4715169289bed731ea92ca24a76a7f437ed4ba6f",
+      "slug": "3n21c0/simple-go-server"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "group": "go-test",
+      "language": "Go",
+      "pinned_sha": "bb29b588b26495865601c2637747773ba50109f5",
+      "slug": "erni27/imcache"
+    }
+  ],
+  "s1_label": "log+git-status",
+  "schema": "c1-offlog-supply-freeze/v2",
+  "selection_method": "neutral-github-search-api-zero-external-deps-plus-eligibility-only-dry-check-no-s1-no-oracle",
+  "standing": "external-world"
+}
