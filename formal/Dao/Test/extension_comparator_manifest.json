@@ -21,10 +21,13 @@
     "Dao.Alignment.Theory.MicroToPublicSignBridge",
     "Dao.Alignment.Theory.MutualNourishment",
     "Dao.Alignment.Theory.MutualNourishmentRevision",
+    "Dao.Alignment.Theory.NPlayerDynamicAnarchy",
     "Dao.Alignment.Theory.OpenCoupledEscrow",
     "Dao.Alignment.Theory.OversightGameBoundaries",
+    "Dao.Alignment.Theory.ParametricSharedReservePhase",
     "Dao.Alignment.Theory.ReversibleAnarchyRegen",
     "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift",
+    "Dao.Alignment.Theory.SovereignFreeCore",
     "Dao.Alignment.Theory.SovereignFreeCoupledBridge",
     "Dao.Alignment.Theory.StrategicDecentralizedCompat",
     "Dao.Alignment.Theory.SustainedRevisionBoundary",
@@ -40,7 +43,7 @@
   ],
   "allowed_axioms": [],
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "contract_sha256": "0b3e6d7a2ac8e50d9ad4aad2161e6bf08464ca0586ea2fc383074888078a9f21",
+  "contract_sha256": "bfa471fd1dc80e7bbdad58ef39a05390fb645302b0fa24fb4990ecbaac56852b",
   "theorems": [
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_landedCatchConservationLaw",
@@ -815,6 +818,120 @@
       "target_decl": "Dao.Alignment.Theory.SovereignFreeCoupledBridge.unifiedTwoPlayerStrategicAlignmentSummary",
       "target_module": "Dao.Alignment.Theory.SovereignFreeCoupledBridge",
       "signature_sha256": "eccf93f5d4d2e186327d10e0cfef1ae218e2ef38e9cfab807bcd57f3fd63c660"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_paramSingleReserveCorridorAndIff",
+      "target_decl": "Dao.Alignment.Theory.ParametricSharedReservePhase.paramSingleReserveCorridorAndIff",
+      "target_module": "Dao.Alignment.Theory.ParametricSharedReservePhase",
+      "signature_sha256": "8e7574abc8e059d6a9dbc96de13e74ea22dc36b3b3452604931e85fc94bff471"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_paramUnifiedSingleFieldFlips",
+      "target_decl": "Dao.Alignment.Theory.ParametricSharedReservePhase.paramUnifiedSingleFieldFlips",
+      "target_module": "Dao.Alignment.Theory.ParametricSharedReservePhase",
+      "signature_sha256": "fa2f887e0d4259a44353cfcfa4c6c0bc37ebaaa85929422d82becff3e29de3ad"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_paramReversibleMaskingPhaseDiagram",
+      "target_decl": "Dao.Alignment.Theory.ParametricSharedReservePhase.paramReversibleMaskingPhaseDiagram",
+      "target_module": "Dao.Alignment.Theory.ParametricSharedReservePhase",
+      "signature_sha256": "43233e5c0fc03e1e272ef1c8e7ebea620b28268c6cd37cf8b5dfbf5f60da2db9"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_paramStaticHardCapComparison",
+      "target_decl": "Dao.Alignment.Theory.ParametricSharedReservePhase.paramStaticHardCapComparison",
+      "target_module": "Dao.Alignment.Theory.ParametricSharedReservePhase",
+      "signature_sha256": "51408743d6c2158f04f38fba613f9e04dca9e925b74785be468bc2204e190b6f"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_paramUnifiedPrefixSplit",
+      "target_decl": "Dao.Alignment.Theory.ParametricSharedReservePhase.paramUnifiedPrefixSplit",
+      "target_module": "Dao.Alignment.Theory.ParametricSharedReservePhase",
+      "signature_sha256": "0c00ad2a94a94b756c60ad99480e2176665723310f66bf5a6dad8095525dc15c"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_paramUnifiedBoundariesIndep",
+      "target_decl": "Dao.Alignment.Theory.ParametricSharedReservePhase.paramUnifiedBoundariesIndep",
+      "target_module": "Dao.Alignment.Theory.ParametricSharedReservePhase",
+      "signature_sha256": "d760b8aae8dc2430bdbdc343dc6b0837e8ba29b323eab0c5e35e773e8b92f8d3"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_criticalFreeRiderThresholdIff",
+      "target_decl": "Dao.Alignment.Theory.NPlayerDynamicAnarchy.criticalFreeRiderThresholdIff",
+      "target_module": "Dao.Alignment.Theory.NPlayerDynamicAnarchy",
+      "signature_sha256": "d227171ab92d1bbf00e3acdef026a7f69e5b5c8b118d74ca0301061deafa6531"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_nPlayerInfiniteHorizonTriggerEquilibrium",
+      "target_decl": "Dao.Alignment.Theory.NPlayerDynamicAnarchy.nPlayerInfiniteHorizonTriggerEquilibrium",
+      "target_module": "Dao.Alignment.Theory.NPlayerDynamicAnarchy",
+      "signature_sha256": "42a886e3829b1d3a48506d4858a227d5d5acfa1b263501739e6e71e3f86510c5"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_slowLagDestroysTriggerEquilibrium",
+      "target_decl": "Dao.Alignment.Theory.NPlayerDynamicAnarchy.slowLagDestroysTriggerEquilibrium",
+      "target_module": "Dao.Alignment.Theory.NPlayerDynamicAnarchy",
+      "signature_sha256": "f1516ed1dd71a483756709ffad566be6912283dec96650341c6d88e0e8919b09"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_mixedAuditDefectionPhaseLawIff",
+      "target_decl": "Dao.Alignment.Theory.NPlayerDynamicAnarchy.mixedAuditDefectionPhaseLawIff",
+      "target_module": "Dao.Alignment.Theory.NPlayerDynamicAnarchy",
+      "signature_sha256": "1083174d84050c75343993a4e45b171a7be34e97bc01f0abfb86f11220bb2b16"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_nPlayerExcursionRecoveryCycle",
+      "target_decl": "Dao.Alignment.Theory.NPlayerDynamicAnarchy.nPlayerExcursionRecoveryCycle",
+      "target_module": "Dao.Alignment.Theory.NPlayerDynamicAnarchy",
+      "signature_sha256": "d136f2c8d5755c2097f740acf303f0f68464c88713f01587df8704903337bede"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_finiteLogLagPrefixSplit",
+      "target_decl": "Dao.Alignment.Theory.NPlayerDynamicAnarchy.finiteLogLagPrefixSplit",
+      "target_module": "Dao.Alignment.Theory.NPlayerDynamicAnarchy",
+      "signature_sha256": "ab31c853c3d231629c7939e521833475b05342a2cfed86605a2e1438732da7e5"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_masterBudgetCrowdingOutWall",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCore.masterBudgetCrowdingOutWall",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCore",
+      "signature_sha256": "791e8db4e57e575b9fd2750580397bc585286414dd099e645b0e986c52b0c2ac"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_masterDelayAndMaskingWall",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCore.masterDelayAndMaskingWall",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCore",
+      "signature_sha256": "73564ec01d9e2aad29feba3af7b28176e45bbbc50703bbb2b657e9e94e35992a"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_masterBribeAndAuditWall",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCore.masterBribeAndAuditWall",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCore",
+      "signature_sha256": "93972904dab4c04523446f3fc498cdadf03bf18c7585cec9ba3b43b11d286e94"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_masterExposureVsFreeRiderWall",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCore.masterExposureVsFreeRiderWall",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCore",
+      "signature_sha256": "7a87a9c22dea723faaf8779ed6d9248dd1f1658a82c95d92c36ca7c36be8d759"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_masterCorridorSufficiency",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCore.masterCorridorSufficiency",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCore",
+      "signature_sha256": "2f5c63d98327176bab10662fc848f8ec7147f79a6535ad149f7d57c2c7b85410"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_masterNormativeUnderdetermination",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCore.masterNormativeUnderdetermination",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCore",
+      "signature_sha256": "dbdd8fbf7480027af5e9adc359e55723d9c5febfe56f780df19419918f7805fc"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_specUnifiedSharedReserveCore",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCore.specUnifiedSharedReserveCore",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCore",
+      "signature_sha256": "6b31f6ee70adfc91ea690f2833beb2aded0c1965b040cca024ea768233e8ea34"
     }
   ]
 }
