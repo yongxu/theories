@@ -241,7 +241,7 @@ def plug : List (Frame P) → Tree P → Tree P
   | [], t => t
   | e :: c, t => plug c (e.put t)
 
-theorem plug_append (b c : List (Frame P)) (x : Tree P) :
+theorem plugAppend (b c : List (Frame P)) (x : Tree P) :
     plug (b ++ c) x = plug c (plug b x) := by
   induction b generalizing x with
   | nil => rfl
@@ -281,60 +281,60 @@ def Compositional (L : Tree P → Prop) : Prop :=
 def FinitePorts (P : S → Type u) : Prop :=
   ∀ a : S, ∃ l : List (P a), ∀ i : P a, i ∈ l
 
-theorem equiv_refl (L : Tree P → Prop) (x : Tree P) : Equiv L x x :=
+theorem equivRefl (L : Tree P → Prop) (x : Tree P) : Equiv L x x :=
   fun _ => Iff.rfl
 
-theorem equiv_symm {L : Tree P → Prop} {x y : Tree P} (h : Equiv L x y) : Equiv L y x :=
+theorem equivSymm {L : Tree P → Prop} {x y : Tree P} (h : Equiv L x y) : Equiv L y x :=
   fun c => (h c).symm
 
-theorem equiv_trans {L : Tree P → Prop} {x y z : Tree P}
+theorem equivTrans {L : Tree P → Prop} {x y z : Tree P}
     (hxy : Equiv L x y) (hyz : Equiv L y z) : Equiv L x z :=
   fun c => (hxy c).trans (hyz c)
 
-theorem equiv_now {L : Tree P → Prop} {x y : Tree P} (h : Equiv L x y) : L x ↔ L y :=
+theorem equivNow {L : Tree P → Prop} {x y : Tree P} (h : Equiv L x y) : L x ↔ L y :=
   h []
 
-theorem equiv_put {L : Tree P → Prop} {x y : Tree P} (h : Equiv L x y) (e : Frame P) :
+theorem equivPut {L : Tree P → Prop} {x y : Tree P} (h : Equiv L x y) (e : Frame P) :
     Equiv L (e.put x) (e.put y) :=
   fun c => h (e :: c)
 
-theorem equiv_of_treeEq {L : Tree P → Prop} (hExt : ExtPred L) {x y : Tree P} (h : TreeEq x y) :
+theorem equivOfTreeEq {L : Tree P → Prop} (hExt : ExtPred L) {x y : Tree P} (h : TreeEq x y) :
     Equiv L x y :=
   fun c => hExt (treeEq_plug c h)
 
-theorem not_equiv_of_contextApart {L : Tree P → Prop} {x y : Tree P}
+theorem notEquivOfContextApart {L : Tree P → Prop} {x y : Tree P}
     (h : ContextApart L x y) : ¬ Equiv L x y := by
   intro heq
   rcases h with ⟨c, ⟨hx, hny⟩ | ⟨hy, hnx⟩⟩
   · exact hny ((heq c).mp hx)
   · exact hnx ((heq c).mpr hy)
 
-theorem live_put {L : Tree P → Prop} (hL : Hereditary L) (e : Frame P) {x : Tree P}
+theorem livePut {L : Tree P → Prop} (hL : Hereditary L) (e : Frame P) {x : Tree P}
     (hx : L (e.put x)) : L x := by
   have h := hL hx e.port
   rw [replace_self] at h
   exact h
 
-theorem live_rest_of_put {L : Tree P → Prop} (hL : Hereditary L) {e : Frame P} {x : Tree P}
+theorem liveRestOfPut {L : Tree P → Prop} (hL : Hereditary L) {e : Frame P} {x : Tree P}
     (hx : L (e.put x)) {i : P e.op} (hi : i ≠ e.port) : L (e.rest i) := by
   have h := hL hx i
   rw [replace_other e.rest x hi] at h
   exact h
 
-theorem live_plug {L : Tree P → Prop} (hL : Hereditary L) (c : List (Frame P)) {x : Tree P}
+theorem livePlug {L : Tree P → Prop} (hL : Hereditary L) (c : List (Frame P)) {x : Tree P}
     (hx : L (plug c x)) : L x := by
   induction c generalizing x with
   | nil => exact hx
-  | cons e c ih => exact live_put hL e (ih hx)
+  | cons e c ih => exact livePut hL e (ih hx)
 
-theorem equiv_node_of_diff_list {L : Tree P → Prop} (hExt : ExtPred L)
+theorem equivNodeOfDiffList {L : Tree P → Prop} (hExt : ExtPred L)
     {a : S} {f g : P a → Tree P} (l : List (P a))
     (hdiff : ∀ i, i ∉ l → f i = g i)
     (heq : ∀ i, i ∈ l → Equiv L (f i) (g i)) :
     Equiv L (.node a f) (.node a g) := by
   induction l generalizing f with
   | nil =>
-    exact equiv_of_treeEq hExt (TreeEq.node fun i => by rw [hdiff i (fun h => nomatch h)]; exact treeEq_refl _)
+    exact equivOfTreeEq hExt (TreeEq.node fun i => by rw [hdiff i (fun h => nomatch h)]; exact treeEq_refl _)
   | cons k ks ih =>
     have hnoop : TreeEq (.node a f) (.node a (replace f k (f k))) :=
       TreeEq.node fun i => by
@@ -342,8 +342,8 @@ theorem equiv_node_of_diff_list {L : Tree P → Prop} (hExt : ExtPred L)
         | isTrue hEq => rw [hEq, replace_self]; exact treeEq_refl _
         | isFalse hne => rw [replace_other f (f k) hne]; exact treeEq_refl _
     have hstep : Equiv L (.node a f) (.node a (replace f k (g k))) :=
-      equiv_trans (equiv_of_treeEq hExt hnoop)
-        (equiv_put (heq k (List.Mem.head ks)) ⟨a, k, f⟩)
+      equivTrans (equivOfTreeEq hExt hnoop)
+        (equivPut (heq k (List.Mem.head ks)) ⟨a, k, f⟩)
     have hrest : Equiv L (.node a (replace f k (g k))) (.node a g) := by
       apply ih
       · intro i hi
@@ -357,18 +357,18 @@ theorem equiv_node_of_diff_list {L : Tree P → Prop} (hExt : ExtPred L)
             | tail _ hks => exact hi hks
       · intro i hi
         cases decEq i k with
-        | isTrue hEq => rw [hEq, replace_self]; exact equiv_refl L _
+        | isTrue hEq => rw [hEq, replace_self]; exact equivRefl L _
         | isFalse hne =>
           rw [replace_other f (g k) hne]
           exact heq i (List.Mem.tail k hi)
-    exact equiv_trans hstep hrest
+    exact equivTrans hstep hrest
 
 /-- Every finite-port signature makes every extensional `L` automatically compositional. -/
 theorem compositionalOfFinitePorts {L : Tree P → Prop} (hExt : ExtPred L) (hf : FinitePorts P) :
     Compositional L := by
   intro a f g heq
   rcases hf a with ⟨l, hl⟩
-  exact equiv_node_of_diff_list hExt l (fun i hi => False.elim (hi (hl i))) (fun i _ => heq i)
+  exact equivNodeOfDiffList hExt l (fun i hi => False.elim (hi (hl i))) (fun i _ => heq i)
 
 /-- Free recombination: every enabled operator succeeds on every tuple of feasible inputs. -/
 def FreeRecombination (L : Tree P → Prop) : Prop :=
@@ -384,7 +384,7 @@ theorem allLiveEquivIffFreeRecombination {L : Tree P → Prop}
     (∀ x y, L x → L y → Equiv L x y) ↔ FreeRecombination L := by
   constructor
   · intro hall a f g hf hg
-    exact (equiv_now (hC a f g fun i => hall (f i) (g i) (hL hf i) (hg i))).mp hf
+    exact (equivNow (hC a f g fun i => hall (f i) (g i) (hL hf i) (hg i))).mp hf
   · intro hfree
     have hstep : ∀ (c : List (Frame P)) (x y : Tree P), L y → L (plug c x) → L (plug c y) := by
       intro c
@@ -392,11 +392,11 @@ theorem allLiveEquivIffFreeRecombination {L : Tree P → Prop}
       | nil => intro _ _ hy _; exact hy
       | cons e rest ih =>
         intro x y hy hplug
-        have hex : L (e.put x) := live_plug hL rest hplug
+        have hex : L (e.put x) := livePlug hL rest hplug
         have hey : L (e.put y) := hfree e.op (replace e.rest e.port x) (replace e.rest e.port y) hex fun i => by
           cases decEq i e.port with
           | isTrue hEq => rw [hEq, replace_self]; exact hy
-          | isFalse hne => rw [replace_other e.rest y hne]; exact live_rest_of_put hL hex hne
+          | isFalse hne => rw [replace_other e.rest y hne]; exact liveRestOfPut hL hex hne
         exact ih (e.put x) (e.put y) hey hplug
     intro x y hx hy c
     exact ⟨hstep c x y hy, hstep c y x hx⟩
@@ -409,7 +409,7 @@ theorem firstSeparationSplit {L : Tree P → Prop} (hL : Hereditary L) [decL : D
   induction c generalizing x y with
   | nil => exact False.elim (hsep.2 hy)
   | cons e rest ih =>
-    have hex : L (e.put x) := live_plug hL rest hsep.1
+    have hex : L (e.put x) := livePlug hL rest hsep.1
     cases decL (e.put y) with
     | isFalse hny => exact ⟨e, x, y, hx, hy, hex, hny⟩
     | isTrue hey => exact ih hex hey hsep
@@ -467,7 +467,7 @@ theorem localIncompatIffContextApart {L : Tree P → Prop} (hL : Hereditary L) (
     refine ⟨e.op, replace e.rest e.port u, replace e.rest e.port v, h1, fun i => ?_, h2⟩
     cases decEq i e.port with
     | isTrue hEq => rw [hEq, replace_self]; exact hv
-    | isFalse hne => rw [replace_other e.rest v hne]; exact live_rest_of_put hL h1 hne
+    | isFalse hne => rw [replace_other e.rest v hne]; exact liveRestOfPut hL h1 hne
   · rintro ⟨a, f, g, hf, hg_live, hng⟩
     rcases pivotalOfFinitePorts hL hExt hfp hf hg_live hng with ⟨e, x, y, hx, hy, h1, h2⟩
     exact ⟨x, y, hx, hy, [e], Or.inl ⟨h1, h2⟩⟩
@@ -490,7 +490,7 @@ def Incompatible {V : Type v} (R : Law P V) : Prop :=
     (∃ v, Image R a B v) ∧ ¬ ∃ v, Image R a C v
 
 omit [∀ a, DecidableEq (P a)] in
-private theorem image_iff_builds_node {V : Type v} (R : Law P V) {a : S}
+private theorem imageIffBuildsNode {V : Type v} (R : Law P V) {a : S}
     {B : P a → V → Prop} {f : P a → Tree P}
     (h : ∀ i v, B i v ↔ Builds R (f i) v) (v : V) :
     Image R a B v ↔ Builds R (.node a f) v :=
@@ -504,7 +504,7 @@ theorem offerToTree {V : Type v} (R : Law P V) (hfp : FinitePorts P) {B : V → 
     rcases hfp a with ⟨l, hl⟩
     rcases finiteChoice l hl ih with ⟨f, hf⟩
     have hiff : ∀ v, Image R a Bs v ↔ Builds R (.node a f) v :=
-      image_iff_builds_node R fun i => (hf i).2
+      imageIffBuildsNode R fun i => (hf i).2
     rcases hne with ⟨v, hv⟩
     exact ⟨.node a f, ⟨v, (hiff v).mp hv⟩, hiff⟩
 
@@ -516,7 +516,7 @@ theorem treeToOffer {V : Type v} (R : Law P V) (hfp : FinitePorts P) :
       fun i => treeToOffer R hfp (f i) (hereditary_possible R ht i)
     rcases finiteChoice l hl hkids with ⟨Bs, hBs⟩
     have hiff : ∀ v, Image R a Bs v ↔ Builds R (.node a f) v :=
-      image_iff_builds_node R fun i => (hBs i).2
+      imageIffBuildsNode R fun i => (hBs i).2
     rcases ht with ⟨v, hv⟩
     exact ⟨Image R a Bs, Offer.make (fun i => (hBs i).1) ⟨v, (hiff v).mpr hv⟩, hiff⟩
 
@@ -532,8 +532,8 @@ theorem questionFreeDistinctionIffIncompat {V : Type v} (R : Law P V)
     rcases hfp a with ⟨l, hl⟩
     rcases finiteChoice l hl (fun i => treeToOffer R hfp (f i) (hereditary_possible R hf i)) with ⟨Bs, hBs⟩
     rcases finiteChoice l hl (fun i => treeToOffer R hfp (g i) (hg_live i)) with ⟨Cs, hCs⟩
-    have hBiff := image_iff_builds_node R fun i => (hBs i).2
-    have hCiff := image_iff_builds_node R fun i => (hCs i).2
+    have hBiff := imageIffBuildsNode R fun i => (hBs i).2
+    have hCiff := imageIffBuildsNode R fun i => (hCs i).2
     rcases hf with ⟨v, hv⟩
     refine ⟨a, Bs, Cs, fun i => (hBs i).1, fun i => (hCs i).1, ⟨v, (hBiff v).mpr hv⟩, ?_⟩
     rintro ⟨w, hw⟩
@@ -542,8 +542,8 @@ theorem questionFreeDistinctionIffIncompat {V : Type v} (R : Law P V)
     rcases hfp a with ⟨l, hl⟩
     rcases finiteChoice l hl (fun i => offerToTree R hfp (hB i)) with ⟨f, hf⟩
     rcases finiteChoice l hl (fun i => offerToTree R hfp (hC i)) with ⟨g, hg⟩
-    have hBiff := image_iff_builds_node R fun i => (hf i).2
-    have hCiff := image_iff_builds_node R fun i => (hg i).2
+    have hBiff := imageIffBuildsNode R fun i => (hf i).2
+    have hCiff := imageIffBuildsNode R fun i => (hg i).2
     refine ⟨a, f, g, ⟨v, (hBiff v).mp hv⟩, fun i => (hg i).1, ?_⟩
     rintro ⟨w, hw⟩
     exact hCnv ⟨w, (hCiff w).mpr hw⟩
@@ -602,12 +602,12 @@ theorem buildsQuotientLaw {L : Tree P → Prop} (hL : Hereditary L) (hC : Compos
     constructor
     · rintro ⟨g, ⟨f', hf', hgf', hvf'⟩, hkids⟩
       have hff' : ∀ i, Equiv L (f' i) (f i) := fun i =>
-        equiv_trans (equiv_symm (hgf' i)) ((buildsQuotientLaw hL hC (f i) (g i)).mp (hkids i)).2
+        equivTrans (equivSymm (hgf' i)) ((buildsQuotientLaw hL hC (f i) (g i)).mp (hkids i)).2
       have hnode : Equiv L (.node a f') (.node a f) := hC a f' f hff'
-      exact ⟨(equiv_now hnode).mp hf', equiv_trans hvf' hnode⟩
+      exact ⟨(equivNow hnode).mp hf', equivTrans hvf' hnode⟩
     · rintro ⟨ht, hv⟩
-      exact ⟨f, ⟨f, ht, fun i => equiv_refl L (f i), hv⟩,
-        fun i => (buildsQuotientLaw hL hC (f i) (f i)).mpr ⟨hL ht i, equiv_refl L (f i)⟩⟩
+      exact ⟨f, ⟨f, ht, fun i => equivRefl L (f i), hv⟩,
+        fun i => (buildsQuotientLaw hL hC (f i) (f i)).mpr ⟨hL ht i, equivRefl L (f i)⟩⟩
 
 /-- **Exact Local Deterministic Realization iff Compositional (`quotientExactRealizationIffCompositional`):**
 for any hereditary `L`, simultaneous port congruence holds if and only if `L` admits an exact
@@ -619,33 +619,33 @@ theorem quotientExactRealizationIffCompositional {L : Tree P → Prop} (hL : Her
   · intro hC
     refine ⟨Tree P, Equiv L, quotientLaw L, ?_⟩
     exact
-      { eqv := ⟨equiv_refl L, fun h => equiv_symm h, fun h1 h2 => equiv_trans h1 h2⟩
+      { eqv := ⟨equivRefl L, fun h => equivSymm h, fun h1 h2 => equivTrans h1 h2⟩
         respIn := fun _ _ _ _ hg ⟨f, hf, hgf, hvf⟩ =>
-          ⟨f, hf, fun i => equiv_trans (equiv_symm (hg i)) (hgf i), hvf⟩
+          ⟨f, hf, fun i => equivTrans (equivSymm (hg i)) (hgf i), hvf⟩
         respOut := fun _ _ _ _ hvw ⟨f, hf, hgf, hvf⟩ =>
-          ⟨f, hf, hgf, equiv_trans (equiv_symm hvw) hvf⟩
+          ⟨f, hf, hgf, equivTrans (equivSymm hvw) hvf⟩
         det := fun a _ _ _ _ hg ⟨f₁, _, hg₁, hv⟩ ⟨f₂, _, hg₂, hw⟩ =>
           have h12 : ∀ i, Equiv L (f₁ i) (f₂ i) := fun i =>
-            equiv_trans (equiv_symm (hg₁ i)) (equiv_trans (hg i) (hg₂ i))
-          equiv_trans hv (equiv_trans (hC a f₁ f₂ h12) (equiv_symm hw))
+            equivTrans (equivSymm (hg₁ i)) (equivTrans (hg i) (hg₂ i))
+          equivTrans hv (equivTrans (hC a f₁ f₂ h12) (equivSymm hw))
         realizes := fun t =>
           ⟨fun ⟨v, hv⟩ => ((buildsQuotientLaw hL hC t v).mp hv).1,
-           fun ht => ⟨t, (buildsQuotientLaw hL hC t t).mpr ⟨ht, equiv_refl L t⟩⟩⟩
+           fun ht => ⟨t, (buildsQuotientLaw hL hC t t).mpr ⟨ht, equivRefl L t⟩⟩⟩
         exact := fun t u ht hu =>
-          ⟨fun heq => ⟨t, u, (buildsQuotientLaw hL hC t t).mpr ⟨ht, equiv_refl L t⟩,
-            (buildsQuotientLaw hL hC u u).mpr ⟨hu, equiv_refl L u⟩, heq⟩,
+          ⟨fun heq => ⟨t, u, (buildsQuotientLaw hL hC t t).mpr ⟨ht, equivRefl L t⟩,
+            (buildsQuotientLaw hL hC u u).mpr ⟨hu, equivRefl L u⟩, heq⟩,
            fun ⟨v, w, htv, huw, hvw⟩ =>
-            equiv_trans (equiv_symm ((buildsQuotientLaw hL hC t v).mp htv).2)
-              (equiv_trans hvw ((buildsQuotientLaw hL hC u w).mp huw).2)⟩ }
+            equivTrans (equivSymm ((buildsQuotientLaw hL hC t v).mp htv).2)
+              (equivTrans hvw ((buildsQuotientLaw hL hC u w).mp huw).2)⟩ }
   · rintro ⟨_, eqV, R, hR⟩ a f g hfg
     have hdir : ∀ (f₁ f₂ : P a → Tree P), (∀ i, Equiv L (f₁ i) (f₂ i)) →
         ∀ c, L (plug c (.node a f₁)) → L (plug c (.node a f₂)) := by
       intro f₁ f₂ h12 c hlive
-      have hnode1 : L (.node a f₁) := live_plug hL c hlive
+      have hnode1 : L (.node a f₁) := livePlug hL c hlive
       have hkids : ∀ i w, Builds R (f₁ i) w ↔ Builds R (f₂ i) w := by
         intro i w
         have h1 : L (f₁ i) := hL hnode1 i
-        have h2 : L (f₂ i) := (equiv_now (h12 i)).mp h1
+        have h2 : L (f₂ i) := (equivNow (h12 i)).mp h1
         rcases (hR.exact (f₁ i) (f₂ i) h1 h2).mp (h12 i) with ⟨v₁, v₂, hv₁, hv₂, hv12⟩
         exact ⟨fun hw => builds_respOut hR (hR.eqv.trans (hR.eqv.symm hv12) (builds_det hR hv₁ hw)) hv₂,
                fun hw => builds_respOut hR (hR.eqv.trans hv12 (builds_det hR hv₂ hw)) hv₁⟩
@@ -653,7 +653,7 @@ theorem quotientExactRealizationIffCompositional {L : Tree P → Prop} (hL : Her
       exact (hR.realizes (plug c (.node a f₂))).mp
         ⟨v, (builds_plug_congr (builds_node_congr hkids) c v).mp hv⟩
     intro c
-    exact ⟨hdir f g hfg c, hdir g f (fun i => equiv_symm (hfg i)) c⟩
+    exact ⟨hdir f g hfg c, hdir g f (fun i => equivSymm (hfg i)) c⟩
 
 /-- Finite-port automatic exact local deterministic realization corollary. -/
 theorem exactRealizationOfFinitePorts {L : Tree P → Prop}
@@ -783,15 +783,15 @@ theorem encounterStageSameFromFeasibility :
     intro S P _ L hExt feas hFeas meet leftF rightF hLeft hRight G₀ n x y hxy
     refine sameOfClosed (Equiv L)
       (fun p q hpq o => by
-        have heq : feas p = feas q := hBoolEq hFeas (equiv_now hpq)
+        have heq : feas p = feas q := hBoolEq hFeas (equivNow hpq)
         exact ⟨fun hp => heq.symm.trans hp, fun hq => heq.trans hq⟩)
       (fun p q hpq act => match act with
         | .inl ⟨u, _⟩ =>
-          equiv_trans (equiv_of_treeEq hExt (treeEq_symm (hLeft p u)))
-            (equiv_trans (equiv_put hpq (leftF u)) (equiv_of_treeEq hExt (hLeft q u)))
+          equivTrans (equivOfTreeEq hExt (treeEq_symm (hLeft p u)))
+            (equivTrans (equivPut hpq (leftF u)) (equivOfTreeEq hExt (hLeft q u)))
         | .inr ⟨u, _⟩ =>
-          equiv_trans (equiv_of_treeEq hExt (treeEq_symm (hRight p u)))
-            (equiv_trans (equiv_put hpq (rightF u)) (equiv_of_treeEq hExt (hRight q u))))
+          equivTrans (equivOfTreeEq hExt (treeEq_symm (hRight p u)))
+            (equivTrans (equivPut hpq (rightF u)) (equivOfTreeEq hExt (hRight q u))))
       x y hxy
   refine ⟨hPart1, ?_⟩
   intro A L hExt feas hFeas x y
@@ -901,15 +901,15 @@ namespace Inquiry
 
 variable {H : Type u} {C : Type v} {I : Type w} (F : Inquiry H C I)
 
-theorem same_refl (x : H) : F.Same x x :=
+theorem sameRefl (x : H) : F.Same x x :=
   ⟨Eq, ⟨fun _ => rfl, ⟨fun _ _ _ h => h ▸ Iff.rfl, fun _ _ _ _ _ h => h ▸ Iff.rfl⟩⟩, rfl⟩
 
-theorem same_symm {x y : H} (h : F.Same x y) : F.Same y x := by
+theorem sameSymm {x y : H} (h : F.Same x y) : F.Same y x := by
   rcases h with ⟨R, ⟨hrefl, hAsk, hPre⟩, hxy⟩
   refine ⟨fun a b => R b a, ⟨hrefl, fun c a b hab => (hAsk c hab).symm, fun i p hp a b hab => ?_⟩, hxy⟩
   exact (hPre i p (fun _ _ h' => (hp h').symm) hab).symm
 
-theorem same_trans {x y z : H} (hxy : F.Same x y) (hyz : F.Same y z) : F.Same x z := by
+theorem sameTrans {x y z : H} (hxy : F.Same x y) (hyz : F.Same y z) : F.Same x z := by
   rcases hxy with ⟨R₁, ⟨hr₁, hA₁, hP₁⟩, h1⟩
   rcases hyz with ⟨R₂, ⟨hr₂, hA₂, hP₂⟩, h2⟩
   let R : H → H → Prop := fun a c => ∃ b, R₁ a b ∧ R₂ b c
@@ -927,7 +927,7 @@ theorem stable_same : F.Stable F.Same := by
   exact hP i p (fun u v huv => hp ⟨R, ⟨hr, ‹_›, hP⟩, huv⟩) hxy
 
 theorem invariant_sameClass (y : H) : PredInvariant F.Same (F.Same y) :=
-  fun _ _ hxz => ⟨fun hyx => F.same_trans hyx hxz, fun hyz => F.same_trans hyz (F.same_symm hxz)⟩
+  fun _ _ hxz => ⟨fun hyx => F.sameTrans hyx hxz, fun hyz => F.sameTrans hyz (F.sameSymm hxz)⟩
 
 /-- Well-founded derivation closure under allowed local rules `J : I → Prop`. -/
 inductive Derives (J : I → Prop) (p : H → Prop) : H → Prop where
@@ -961,9 +961,9 @@ theorem invariant_derives (J : I → Prop) {p : H → Prop} (hp : PredInvariant 
     cases hx with
     | done hpx => exact Derives.done ((hp hxy).mp hpx)
     | @use i _ _ hi hq hpre hsub => exact Derives.use hi hq ((F.stable_same.2 i _ hq hxy).mp hpre) hsub
-  exact fun _ _ hxy => ⟨step hxy, step (F.same_symm hxy)⟩
+  exact fun _ _ hxy => ⟨step hxy, step (F.sameSymm hxy)⟩
 
-theorem cut_derives (J : I → Prop) {p : H → Prop} (hp : PredInvariant F.Same p) :
+theorem cutDerives (J : I → Prop) {p : H → Prop} (hp : PredInvariant F.Same p) :
     F.Cut J (F.Derives J p) :=
   ⟨F.invariant_derives J hp, fun _ hi _ hq hsub _ hx => Derives.use hi hq hx hsub⟩
 
@@ -975,13 +975,13 @@ theorem derives_iff_cuts (J : I → Prop) {p : H → Prop} (hp : PredInvariant F
     | done hy => exact hpK _ hy
     | use hi hq hpre _ ih => exact hK.2 _ hi _ hq ih _ hpre
   · intro hall
-    exact hall (F.Derives J p) (F.cut_derives J hp) (fun _ hy => Derives.done hy)
+    exact hall (F.Derives J p) (F.cutDerives J hp) (fun _ hy => Derives.done hy)
 
 theorem derives_class_iff (J : I → Prop) (x y : H) :
     F.Derives J (F.Same y) x ↔ ∀ K, F.Cut J K → K y → K x :=
   (F.derives_iff_cuts J (F.invariant_sameClass y) x).trans
     ⟨fun h K hK hKy => h K hK (fun _ hyz => (hK.1 hyz).mp hKy),
-     fun h K hK hsub => h K hK (hsub y (F.same_refl y))⟩
+     fun h K hK hsub => h K hK (hsub y (F.sameRefl y))⟩
 
 theorem derives_iff_single (J : I → Prop) (hs : F.SingleTarget J)
     {p : H → Prop} (hp : PredInvariant F.Same p) (x : H) :
@@ -989,7 +989,7 @@ theorem derives_iff_single (J : I → Prop) (hs : F.SingleTarget J)
   constructor
   · intro h
     induction h with
-    | done hx => exact ⟨_, hx, Derives.done (F.same_refl _)⟩
+    | done hx => exact ⟨_, hx, Derives.done (F.sameRefl _)⟩
     | use hi hq hpre _ ih =>
       rcases hs _ hi _ hq _ hpre with ⟨y, hqy, hxy⟩
       rcases ih y hqy with ⟨z, hpz, hyz⟩
@@ -1011,10 +1011,10 @@ theorem singleTargetIffUnionClosed (J : I → Prop) : F.SingleTarget J ↔ F.Uni
     let B : (H → Prop) → Prop := fun K => ∃ y, q y ∧ K = F.Derives J (F.Same y)
     have hB : ∀ K, B K → F.Cut J K := by
       rintro K ⟨y, _, rfl⟩
-      exact F.cut_derives J (F.invariant_sameClass y)
+      exact F.cutDerives J (F.invariant_sameClass y)
     have hmem : ∃ K, B K ∧ K x :=
       (huc B hB).2 i hi q hq
-        (fun y hqy => ⟨F.Derives J (F.Same y), ⟨y, hqy, rfl⟩, Derives.done (F.same_refl y)⟩) x hx
+        (fun y hqy => ⟨F.Derives J (F.Same y), ⟨y, hqy, rfl⟩, Derives.done (F.sameRefl y)⟩) x hx
     rcases hmem with ⟨_, ⟨y, hqy, rfl⟩, hder⟩
     exact ⟨y, hqy, hder⟩
 
@@ -1077,7 +1077,7 @@ theorem exactCausalOrderIffUnionClosedCuts {H : Type u} {C : Type v} {I : Type w
       intro i hi q hq x hx
       have hder : F.Derives J q x := Inquiry.Derives.use hi hq hx (fun _ hy => Inquiry.Derives.done hy)
       rcases (hO.realizes q hq x).mp hder with ⟨y, hxy, hqy⟩
-      exact ⟨y, hqy, (hO.realizes (F.Same y) (F.invariant_sameClass y) x).mpr ⟨y, hxy, F.same_refl y⟩⟩
+      exact ⟨y, hqy, (hO.realizes (F.Same y) (F.invariant_sameClass y) x).mpr ⟨y, hxy, F.sameRefl y⟩⟩
     refine ⟨(F.singleTargetIffUnionClosed J).mp hST, ?_, ?_⟩
     · intro K hK ⟨x, hKx⟩
       have hder : F.Derives J K o := (hO.realizes K hK.1 o).mpr ⟨x, hO.rooted x, hKx⟩
@@ -1087,8 +1087,8 @@ theorem exactCausalOrderIffUnionClosedCuts {H : Type u} {C : Type v} {I : Type w
       have hyx : F.Derives J (F.Same x) y := (F.derives_class_iff J y x).mpr fun K hK hKx => (hcut K hK).mp hKx
       rcases (hO.realizes (F.Same y) (F.invariant_sameClass y) x).mp hxy with ⟨y', hxy', hyy'⟩
       rcases (hO.realizes (F.Same x) (F.invariant_sameClass x) y).mp hyx with ⟨x', hyx', hxx'⟩
-      exact hO.antisymm ((hO.respects (F.same_refl x) (F.same_symm hyy')).mp hxy')
-                        ((hO.respects (F.same_refl y) (F.same_symm hxx')).mp hyx')
+      exact hO.antisymm ((hO.respects (F.sameRefl x) (F.sameSymm hyy')).mp hxy')
+                        ((hO.respects (F.sameRefl y) (F.sameSymm hxx')).mp hyx')
   · rintro ⟨huc, hroot, hsep⟩
     have hST : F.SingleTarget J := (F.singleTargetIffUnionClosed J).mpr huc
     refine ⟨fun x y => F.Derives J (F.Same y) x, ?_⟩
@@ -1098,7 +1098,7 @@ theorem exactCausalOrderIffUnionClosedCuts {H : Type u} {C : Type v} {I : Type w
               (hK.1 hx).mp ((F.derives_class_iff J x y).mp h K hK ((hK.1 hy).mpr hKy')),
            fun h => (F.derives_class_iff J x y).mpr fun K hK hKy =>
               (hK.1 hx).mpr ((F.derives_class_iff J x' y').mp h K hK ((hK.1 hy).mp hKy))⟩
-        refl := fun x => Inquiry.Derives.done (F.same_refl x)
+        refl := fun x => Inquiry.Derives.done (F.sameRefl x)
         trans := fun _ _ _ hxy hyz => (F.derives_class_iff J _ _).mpr fun K hK hKz =>
           (F.derives_class_iff J _ _).mp hxy K hK ((F.derives_class_iff J _ _).mp hyz K hK hKz)
         antisymm := fun x y hxy hyx => hsep x y fun K hK =>
@@ -1122,16 +1122,16 @@ theorem exactCausalDagIffUnionClosedCuts {H : Type u} {C : Type v} {I : Type w}
     ⟨fun ⟨step, hD⟩ =>
       ⟨ClassReach F.Same step,
         { respects := fun x x' y y' hx hy =>
-            ⟨classReach_resp hD.respects F.same_refl (fun _ _ h => F.same_symm h) (fun _ _ _ h1 h2 => F.same_trans h1 h2) hx hy,
-             classReach_resp hD.respects F.same_refl (fun _ _ h => F.same_symm h) (fun _ _ _ h1 h2 => F.same_trans h1 h2) (F.same_symm hx) (F.same_symm hy)⟩
-          refl := fun x => ClassReach.refl (F.same_refl x)
-          trans := fun _ _ _ h1 h2 => classReach_trans hD.respects (fun _ _ _ a b => F.same_trans a b) F.same_refl h1 h2
+            ⟨classReach_resp hD.respects F.sameRefl (fun _ _ h => F.sameSymm h) (fun _ _ _ h1 h2 => F.sameTrans h1 h2) hx hy,
+             classReach_resp hD.respects F.sameRefl (fun _ _ h => F.sameSymm h) (fun _ _ _ h1 h2 => F.sameTrans h1 h2) (F.sameSymm hx) (F.sameSymm hy)⟩
+          refl := fun x => ClassReach.refl (F.sameRefl x)
+          trans := fun _ _ _ h1 h2 => classReach_trans hD.respects (fun _ _ _ a b => F.sameTrans a b) F.sameRefl h1 h2
           antisymm := fun x y hxy hyx => by
             cases hxy with
             | refl h => exact h
             | tail hxz hzy =>
               exact False.elim (hD.acyclic hzy
-                (classReach_trans hD.respects (fun _ _ _ a b => F.same_trans a b) F.same_refl hyx hxz))
+                (classReach_trans hD.respects (fun _ _ _ a b => F.sameTrans a b) F.sameRefl hyx hxz))
           rooted := hD.rooted
           realizes := hD.realizes }⟩,
      fun ⟨le, hO⟩ => by
@@ -1139,20 +1139,20 @@ theorem exactCausalDagIffUnionClosedCuts {H : Type u} {C : Type v} {I : Type w}
       have hResp : ∀ ⦃x x' y y'⦄, F.Same x x' → F.Same y y' → (step x y ↔ step x' y') :=
         fun x x' y y' hx hy =>
           ⟨fun ⟨hle, hne⟩ => ⟨(hO.respects hx hy).mp hle,
-              fun hs => hne (F.same_trans hx (F.same_trans hs (F.same_symm hy)))⟩,
+              fun hs => hne (F.sameTrans hx (F.sameTrans hs (F.sameSymm hy)))⟩,
            fun ⟨hle, hne⟩ => ⟨(hO.respects hx hy).mpr hle,
-              fun hs => hne (F.same_trans (F.same_symm hx) (F.same_trans hs hy))⟩⟩
+              fun hs => hne (F.sameTrans (F.sameSymm hx) (F.sameTrans hs hy))⟩⟩
       have hReachIff : ∀ x y, ClassReach F.Same step x y ↔ le x y := by
         intro x y
         constructor
         · intro hr
           induction hr with
-          | refl hs => exact (hO.respects (F.same_refl _) hs).mp (hO.refl _)
+          | refl hs => exact (hO.respects (F.sameRefl _) hs).mp (hO.refl _)
           | tail _ hst ih => exact hO.trans ih hst.1
         · intro hle
           cases decSame x y with
           | isTrue hs => exact ClassReach.refl hs
-          | isFalse hne => exact ClassReach.tail (ClassReach.refl (F.same_refl x)) ⟨hle, hne⟩
+          | isFalse hne => exact ClassReach.tail (ClassReach.refl (F.sameRefl x)) ⟨hle, hne⟩
       refine ⟨step, ?_⟩
       exact
         { respects := hResp
@@ -1234,7 +1234,7 @@ theorem generates_congr {r₁ r₂ : H → H → Prop} (heq : ∀ x y, r₁ x y 
    fun h x y => ⟨fun hr => (h x y).mp (stepReach_mono (fun _ _ huv => (heq _ _).mp huv) hr),
                   fun hle => stepReach_mono (fun _ _ huv => (heq _ _).mpr huv) ((h x y).mpr hle)⟩⟩
 
-theorem step_le_of_generates {r : H → H → Prop} (hr : L.Generates r) {x y : H} (h : r x y) :
+theorem stepLeOfGenerates {r : H → H → Prop} (hr : L.Generates r) {x y : H} (h : r x y) :
     L.le x y :=
   (hr x y).mp (stepReach_of_step h)
 
@@ -1246,23 +1246,23 @@ theorem coverSubsetOfGenerates {r : H → H → Prop} (hr : L.Generates r) {x y 
   | refl => exact False.elim (hc.2.1 rfl)
   | @tail u z hxu huz ih =>
     have hxz : L.le x u := (hr x u).mp hxu
-    have hzy : L.le u z := L.step_le_of_generates hr huz
+    have hzy : L.le u z := L.stepLeOfGenerates hr huz
     rcases hc.2.2 u hxz hzy with rfl | rfl
     · exact huz
     · exact ih hc
 
-private theorem reach_erase_of_le_right {r : H → H → Prop} (hr : L.Generates r)
+private theorem reachEraseOfLeRight {r : H → H → Prop} (hr : L.Generates r)
     {a b z : H} (hzb : L.le z b) (hzbNe : z ≠ b) {u v : H} (huv : StepReach r u v) :
     L.le v z → StepReach (erase r a b) u v := by
   induction huv with
   | refl => intro _; exact StepReach.refl _
   | tail _ hstep ih =>
     intro hvz
-    refine StepReach.tail (ih (L.trans (L.step_le_of_generates hr hstep) hvz)) ⟨hstep, ?_⟩
+    refine StepReach.tail (ih (L.trans (L.stepLeOfGenerates hr hstep) hvz)) ⟨hstep, ?_⟩
     rintro ⟨rfl, rfl⟩
     exact hzbNe (L.antisymm hzb hvz)
 
-private theorem reach_erase_of_le_left {r : H → H → Prop} (hr : L.Generates r)
+private theorem reachEraseOfLeLeft {r : H → H → Prop} (hr : L.Generates r)
     {a b z : H} (haz : L.le a z) (hzaNe : z ≠ a) {u v : H} (hzu : L.le z u) (huv : StepReach r u v) :
     StepReach (erase r a b) u v := by
   induction huv with
@@ -1293,8 +1293,8 @@ theorem generatesEraseOfHasMid [DecidableEq H] {r : H → H → Prop} (hr : L.Ge
     {a b : H} (hmid : L.HasMid a b) : L.Generates (erase r a b) := by
   rcases hmid with ⟨z, haz, hzb, hzaNe, hzbNe⟩
   have hdetour : StepReach (erase r a b) a b :=
-    stepReach_trans (L.reach_erase_of_le_right hr hzb hzbNe ((hr a z).mpr haz) (L.refl z))
-                    (L.reach_erase_of_le_left hr haz hzaNe (L.refl z) ((hr z b).mpr hzb))
+    stepReach_trans (L.reachEraseOfLeRight hr hzb hzbNe ((hr a z).mpr haz) (L.refl z))
+                    (L.reachEraseOfLeLeft hr haz hzaNe (L.refl z) ((hr z b).mpr hzb))
   intro x y
   refine ⟨fun h => (hr x y).mp (stepReach_mono (fun _ _ h' => h'.1) h), fun hxy => ?_⟩
   have hreach := (hr x y).mpr hxy
@@ -1318,7 +1318,7 @@ theorem minimalGeneratorIffCover [DecidableEq H]
     have heq : ∀ x y, r x y ↔ L.Cover x y := by
       intro x y
       refine ⟨fun hxy => ?_, L.coverSubsetOfGenerates hr⟩
-      rcases hSplit x y (L.step_le_of_generates hr hxy) with rfl | hc | hmid
+      rcases hSplit x y (L.stepLeOfGenerates hr hxy) with rfl | hc | hmid
       · exact False.elim ((hmin (erase r x x) (L.generatesEraseOfEq hr x) (fun _ _ h => h.1) x x hxy).2 ⟨rfl, rfl⟩)
       · exact hc
       · exact False.elim ((hmin (erase r x y) (L.generatesEraseOfHasMid hr hmid) (fun _ _ h => h.1) x y hxy).2 ⟨rfl, rfl⟩)
@@ -1344,7 +1344,7 @@ private def toBool (p : Prop) [d : Decidable p] : Bool :=
 private theorem toBool_true {p : Prop} [d : Decidable p] (h : p) : toBool p = true := by
   dsimp only [toBool]; cases d with | isTrue _ => rfl | isFalse hn => exact False.elim (hn h)
 
-private theorem of_toBool_true {p : Prop} [d : Decidable p] (h : toBool p = true) : p := by
+private theorem ofToBoolTrue {p : Prop} [d : Decidable p] (h : toBool p = true) : p := by
   dsimp only [toBool] at h; cases d with | isTrue hp => exact hp | isFalse _ => exact Bool.noConfusion h
 
 private def memBool {α : Type u} [DecidableEq α] (a : α) : List α → Bool
@@ -1365,14 +1365,14 @@ private def keep {α : Type u} (p : α → Bool) : List α → List α
   | [] => []
   | a :: as => match p a with | true => a :: keep p as | false => keep p as
 
-private theorem mem_keep {α : Type u} (p : α → Bool) {a : α} :
+private theorem memKeep {α : Type u} (p : α → Bool) {a : α} :
     ∀ {xs : List α}, a ∈ keep p xs ↔ a ∈ xs ∧ p a = true
   | [] => ⟨fun h => (nomatch h), fun ⟨h, _⟩ => (nomatch h)⟩
   | b :: bs => by
     dsimp only [keep]
     cases hpb : p b with
     | false =>
-      refine (mem_keep p).trans ⟨fun ⟨hm, hpa⟩ => ⟨List.Mem.tail b hm, hpa⟩, ?_⟩
+      refine (memKeep p).trans ⟨fun ⟨hm, hpa⟩ => ⟨List.Mem.tail b hm, hpa⟩, ?_⟩
       rintro ⟨hm, hpa⟩
       cases hm with
       | head => exact False.elim (Bool.noConfusion (hpa.symm.trans hpb))
@@ -1381,10 +1381,10 @@ private theorem mem_keep {α : Type u} (p : α → Bool) {a : α} :
       refine ⟨fun h => ?_, fun ⟨hm, hpa⟩ => ?_⟩
       · cases h with
         | head => exact ⟨List.Mem.head bs, hpb⟩
-        | tail _ ht => have ⟨h1, h2⟩ := (mem_keep p).mp ht; exact ⟨List.Mem.tail b h1, h2⟩
+        | tail _ ht => have ⟨h1, h2⟩ := (memKeep p).mp ht; exact ⟨List.Mem.tail b h1, h2⟩
       · cases hm with
         | head => exact List.Mem.head _
-        | tail _ ht => exact List.Mem.tail b ((mem_keep p).mpr ⟨ht, hpa⟩)
+        | tail _ ht => exact List.Mem.tail b ((memKeep p).mpr ⟨ht, hpa⟩)
 
 private def allBool {α : Type u} (p : α → Bool) : List α → Bool
   | [] => true
@@ -1411,7 +1411,7 @@ private def dedup {α : Type u} [DecidableEq α] : List α → List α
     let rest := dedup as
     match memBool a rest with | true => rest | false => a :: rest
 
-private theorem mem_dedup {α : Type u} [DecidableEq α] {a : α} :
+private theorem memDedup {α : Type u} [DecidableEq α] {a : α} :
     ∀ {xs : List α}, a ∈ dedup xs ↔ a ∈ xs
   | [] => Iff.rfl
   | b :: bs => by
@@ -1419,35 +1419,35 @@ private theorem mem_dedup {α : Type u} [DecidableEq α] {a : α} :
     cases hb : memBool b (dedup bs) with
     | true =>
       have hbm : b ∈ dedup bs := (memBool_true_iff b (dedup bs)).mp hb
-      refine ⟨fun h => List.Mem.tail b (mem_dedup.mp h), fun h => ?_⟩
+      refine ⟨fun h => List.Mem.tail b (memDedup.mp h), fun h => ?_⟩
       cases h with
       | head => exact hbm
-      | tail _ h' => exact mem_dedup.mpr h'
+      | tail _ h' => exact memDedup.mpr h'
     | false =>
-      refine ⟨fun h => by cases h with | head => exact .head _ | tail _ h' => exact .tail _ (mem_dedup.mp h'),
-              fun h => by cases h with | head => exact .head _ | tail _ h' => exact .tail _ (mem_dedup.mpr h')⟩
+      refine ⟨fun h => by cases h with | head => exact .head _ | tail _ h' => exact .tail _ (memDedup.mp h'),
+              fun h => by cases h with | head => exact .head _ | tail _ h' => exact .tail _ (memDedup.mpr h')⟩
 
 private inductive Nodup {α : Type u} : List α → Prop where
   | nil : Nodup []
   | cons {a : α} {as : List α} : a ∉ as → Nodup as → Nodup (a :: as)
 
-private theorem nodup_dedup {α : Type u} [DecidableEq α] : ∀ xs : List α, Nodup (dedup xs)
+private theorem nodupDedup {α : Type u} [DecidableEq α] : ∀ xs : List α, Nodup (dedup xs)
   | [] => Nodup.nil
   | a :: as => by
     dsimp only [dedup]
     cases ha : memBool a (dedup as) with
-    | true => exact nodup_dedup as
+    | true => exact nodupDedup as
     | false =>
       exact Nodup.cons (fun hm => Bool.noConfusion (((memBool_true_iff a (dedup as)).mpr hm).symm.trans ha))
-        (nodup_dedup as)
+        (nodupDedup as)
 
-private theorem nodup_keep {α : Type u} (p : α → Bool) : ∀ {xs : List α}, Nodup xs → Nodup (keep p xs)
+private theorem nodupKeep {α : Type u} (p : α → Bool) : ∀ {xs : List α}, Nodup xs → Nodup (keep p xs)
   | [], Nodup.nil => Nodup.nil
   | a :: as, Nodup.cons ha hnd => by
     dsimp only [keep]
     cases p a
-    · exact nodup_keep p hnd
-    · exact Nodup.cons (fun h => ha ((mem_keep p).mp h).1) (nodup_keep p hnd)
+    · exact nodupKeep p hnd
+    · exact Nodup.cons (fun h => ha ((memKeep p).mp h).1) (nodupKeep p hnd)
 
 private def eraseOne {α : Type u} [DecidableEq α] (a : α) : List α → List α
   | [] => []
@@ -1465,7 +1465,7 @@ private theorem eraseOne_len {α : Type u} [DecidableEq α] (a : α) :
       | head => exact False.elim (hca rfl)
       | tail _ hcs => exact congrArg Nat.succ (eraseOne_len a cs hcs)
 
-private theorem mem_eraseOne {α : Type u} [DecidableEq α] {a c : α} :
+private theorem memEraseOne {α : Type u} [DecidableEq α] {a c : α} :
     ∀ {zs : List α}, c ∈ zs → c ≠ a → c ∈ eraseOne a zs
   | [], h, _ => nomatch h
   | d :: ds, hc, hca => by
@@ -1478,9 +1478,9 @@ private theorem mem_eraseOne {α : Type u} [DecidableEq α] {a c : α} :
     | isFalse _ =>
       cases hc with
       | head => exact List.Mem.head _
-      | tail _ hds => exact List.Mem.tail d (mem_eraseOne hds hca)
+      | tail _ hds => exact List.Mem.tail d (memEraseOne hds hca)
 
-private theorem nodup_length_lt {α : Type u} [DecidableEq α] :
+private theorem nodupLengthLt {α : Type u} [DecidableEq α] :
     ∀ {xs ys : List α}, Nodup xs → (∀ a, a ∈ xs → a ∈ ys) →
       (∃ b, b ∈ ys ∧ b ∉ xs) → xs.length < ys.length := by
   intro xs
@@ -1497,9 +1497,9 @@ private theorem nodup_length_lt {α : Type u} [DecidableEq α] :
       have hay : a ∈ ys := hsub a (List.Mem.head as)
       have hlen : (eraseOne a ys).length + 1 = ys.length := eraseOne_len a ys hay
       have hsub' : ∀ c, c ∈ as → c ∈ eraseOne a ys := fun c hc =>
-        mem_eraseOne (hsub c (List.Mem.tail a hc)) (fun hEq => ha (hEq ▸ hc))
+        memEraseOne (hsub c (List.Mem.tail a hc)) (fun hEq => ha (hEq ▸ hc))
       have hbNe : b ≠ a := fun hEq => hbn (hEq ▸ List.Mem.head as)
-      have hlt := ih hnd' hsub' ⟨b, mem_eraseOne hby hbNe, fun h => hbn (List.Mem.tail a h)⟩
+      have hlt := ih hnd' hsub' ⟨b, memEraseOne hby hbNe, fun h => hbn (List.Mem.tail a h)⟩
       exact Nat.lt_of_lt_of_eq (Nat.succ_lt_succ hlt) hlen
 
 /-- Constructive search for a maximal element in a nonempty list for a decidable partial order. -/
@@ -1542,7 +1542,7 @@ theorem finitePastSplit [DecidableEq H] [decLe : ∀ x y : H, Decidable (L.le x 
     match hfilt : keep isMid xs with
     | z :: _ =>
       have hmem : z ∈ keep isMid xs := hfilt ▸ List.Mem.head _
-      have hm : L.le x z ∧ L.le z y ∧ z ≠ x ∧ z ≠ y := of_toBool_true ((mem_keep isMid).mp hmem).2
+      have hm : L.le x z ∧ L.le z y ∧ z ≠ x ∧ z ≠ y := ofToBoolTrue ((memKeep isMid).mp hmem).2
       exact Or.inr (Or.inr ⟨z, hm⟩)
     | [] =>
       refine Or.inr (Or.inl ⟨hxy, hne, fun z hxz hzy => ?_⟩)
@@ -1553,7 +1553,7 @@ theorem finitePastSplit [DecidableEq H] [decLe : ∀ x y : H, Decidable (L.le x 
         | isTrue h => exact Or.inr h
         | isFalse hzy' =>
           have hmem : z ∈ keep isMid xs :=
-            (mem_keep isMid).mpr ⟨hxs z hzy, toBool_true ⟨hxz, hzy, hzx, hzy'⟩⟩
+            (memKeep isMid).mpr ⟨hxs z hzy, toBool_true ⟨hxz, hzy, hzx, hzy'⟩⟩
           rw [hfilt] at hmem
           nomatch hmem
 
@@ -1575,8 +1575,8 @@ theorem finitePastDiscrete [DecidableEq H] [decLe : ∀ x y : H, Decidable (L.le
     cases decEq x u with
     | isTrue hEq => exact hEq ▸ StepReach.refl x
     | isFalse hne =>
-      have hmem : x ∈ pastList u := (mem_keep _).mpr
-        ⟨mem_dedup.mpr (hys x (L.trans hxu huy)), toBool_true ⟨L.refl x, hxu, hne⟩⟩
+      have hmem : x ∈ pastList u := (memKeep _).mpr
+        ⟨memDedup.mpr (hys x (L.trans hxu huy)), toBool_true ⟨L.refl x, hxu, hne⟩⟩
       cases hp : pastList u with
       | nil => rw [hp] at hmem; nomatch hmem
       | cons _ _ => rw [hp] at hlen; exact False.elim (Nat.not_succ_le_zero _ hlen)
@@ -1585,26 +1585,26 @@ theorem finitePastDiscrete [DecidableEq H] [decLe : ∀ x y : H, Decidable (L.le
     cases decEq x u with
     | isTrue hEq => exact hEq ▸ StepReach.refl x
     | isFalse hne =>
-      have hxMem : x ∈ pastList u := (mem_keep _).mpr
-        ⟨mem_dedup.mpr (hys x (L.trans hxu huy)), toBool_true ⟨L.refl x, hxu, hne⟩⟩
+      have hxMem : x ∈ pastList u := (memKeep _).mpr
+        ⟨memDedup.mpr (hys x (L.trans hxu huy)), toBool_true ⟨L.refl x, hxu, hne⟩⟩
       rcases L.existsMaxInList (pastList u) ⟨x, hxMem⟩ with ⟨w, hwMem, hwMax⟩
-      have hwP : L.le x w ∧ L.le w u ∧ w ≠ u := of_toBool_true ((mem_keep _).mp hwMem).2
+      have hwP : L.le x w ∧ L.le w u ∧ w ≠ u := ofToBoolTrue ((memKeep _).mp hwMem).2
       have hcov : L.Cover w u := by
         refine ⟨hwP.2.1, hwP.2.2, fun z hwz hzu => ?_⟩
         cases decEq z u with
         | isTrue h => exact Or.inr h
         | isFalse hzuNe =>
-          have hzMem : z ∈ pastList u := (mem_keep _).mpr
-            ⟨mem_dedup.mpr (hys z (L.trans hzu huy)), toBool_true ⟨L.trans hwP.1 hwz, hzu, hzuNe⟩⟩
+          have hzMem : z ∈ pastList u := (memKeep _).mpr
+            ⟨memDedup.mpr (hys z (L.trans hzu huy)), toBool_true ⟨L.trans hwP.1 hwz, hzu, hzuNe⟩⟩
           exact Or.inl (hwMax z hzMem hwz)
       have hlt : (pastList w).length < (pastList u).length := by
-        refine nodup_length_lt (nodup_keep _ (nodup_dedup ys)) (fun z hz => ?_) ⟨w, hwMem, ?_⟩
-        · have hz1 := (mem_keep _).mp hz
-          have hzP : L.le x z ∧ L.le z w ∧ z ≠ w := of_toBool_true hz1.2
+        refine nodupLengthLt (nodupKeep _ (nodupDedup ys)) (fun z hz => ?_) ⟨w, hwMem, ?_⟩
+        · have hz1 := (memKeep _).mp hz
+          have hzP : L.le x z ∧ L.le z w ∧ z ≠ w := ofToBoolTrue hz1.2
           have hzuNe : z ≠ u := fun hEq => hwP.2.2 (L.antisymm hwP.2.1 (hEq ▸ hzP.2.1))
-          exact (mem_keep _).mpr ⟨hz1.1, toBool_true ⟨hzP.1, L.trans hzP.2.1 hwP.2.1, hzuNe⟩⟩
+          exact (memKeep _).mpr ⟨hz1.1, toBool_true ⟨hzP.1, L.trans hzP.2.1 hwP.2.1, hzuNe⟩⟩
         · intro hwIn
-          exact (of_toBool_true ((mem_keep _).mp hwIn).2).2.2 rfl
+          exact (ofToBoolTrue ((memKeep _).mp hwIn).2).2.2 rfl
       have hreachW : StepReach L.Cover x w :=
         ih w hwP.1 (L.trans hwP.2.1 huy) (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hlt hlen))
       exact StepReach.tail hreachW hcov
@@ -1651,9 +1651,9 @@ private theorem irrIffUniquePre [DecidableEq H] [decLe : ∀ x y : H, Decidable 
     rcases hc.finite e with ⟨xs, hxs⟩
     let strict := keep (fun a => toBool (L.le a e ∧ a ≠ e)) xs
     have hrootMem : L.root ∈ strict :=
-      (mem_keep _).mpr ⟨hxs L.root (L.least e), toBool_true ⟨L.least e, fun h => hne h.symm⟩⟩
+      (memKeep _).mpr ⟨hxs L.root (L.least e), toBool_true ⟨L.least e, fun h => hne h.symm⟩⟩
     rcases L.existsMaxInList strict ⟨L.root, hrootMem⟩ with ⟨p, hpMem, hpMax⟩
-    have hpP : L.le p e ∧ p ≠ e := of_toBool_true ((mem_keep _).mp hpMem).2
+    have hpP : L.le p e ∧ p ≠ e := ofToBoolTrue ((memKeep _).mp hpMem).2
     refine ⟨p, hpP.1, hpP.2, fun a hae hane => ?_⟩
     rcases hc.joins ⟨e, hae, hpP.1⟩ with ⟨z, hJ⟩
     have hze : L.le z e := hJ.2.2 e hae hpP.1
@@ -1663,7 +1663,7 @@ private theorem irrIffUniquePre [DecidableEq H] [decLe : ∀ x y : H, Decidable 
       · exact False.elim (hane rfl)
       · exact False.elim (hpP.2 rfl)
     | isFalse hzne =>
-      have hzMem : z ∈ strict := (mem_keep _).mpr ⟨hxs z hze, toBool_true ⟨hze, hzne⟩⟩
+      have hzMem : z ∈ strict := (memKeep _).mpr ⟨hxs z hze, toBool_true ⟨hze, hzne⟩⟩
       exact (hpMax z hzMem hJ.2.1) ▸ hJ.1
   · rintro ⟨p, hpe, hpne, htop⟩
     refine ⟨fun hEq => hpne (L.antisymm hpe (hEq ▸ L.least p)), fun a b hJ => ?_⟩
@@ -1685,20 +1685,20 @@ private theorem irrOrNot [DecidableEq H] [decLe : ∀ x y : H, Decidable (L.le x
   match hfilt : keep isTop strict with
   | p :: _ =>
     have hpMem : p ∈ keep isTop strict := hfilt ▸ List.Mem.head _
-    have hpStrict := ((mem_keep isTop).mp hpMem).1
-    have hpP : L.le p e ∧ p ≠ e := of_toBool_true ((mem_keep _).mp hpStrict).2
+    have hpStrict := ((memKeep isTop).mp hpMem).1
+    have hpP : L.le p e ∧ p ≠ e := ofToBoolTrue ((memKeep _).mp hpStrict).2
     have hpAll : ∀ a, a ∈ strict → L.le a p := fun a ha =>
-      of_toBool_true ((allBool_true_iff _).mp ((mem_keep isTop).mp hpMem).2 a ha)
+      ofToBoolTrue ((allBool_true_iff _).mp ((memKeep isTop).mp hpMem).2 a ha)
     refine Or.inl ((L.irrIffUniquePre hc e).mpr ⟨p, hpP.1, hpP.2, fun a hae hane => ?_⟩)
-    exact hpAll a ((mem_keep _).mpr ⟨hxs a hae, toBool_true ⟨hae, hane⟩⟩)
+    exact hpAll a ((memKeep _).mpr ⟨hxs a hae, toBool_true ⟨hae, hane⟩⟩)
   | [] =>
     refine Or.inr fun hirr => ?_
     rcases (L.irrIffUniquePre hc e).mp hirr with ⟨p, hpe, hpne, htop⟩
-    have hpStrict : p ∈ strict := (mem_keep _).mpr ⟨hxs p hpe, toBool_true ⟨hpe, hpne⟩⟩
+    have hpStrict : p ∈ strict := (memKeep _).mpr ⟨hxs p hpe, toBool_true ⟨hpe, hpne⟩⟩
     have hpTop : isTop p = true := (allBool_true_iff _).mpr fun a ha =>
-      have haP : L.le a e ∧ a ≠ e := of_toBool_true ((mem_keep _).mp ha).2
+      have haP : L.le a e ∧ a ≠ e := ofToBoolTrue ((memKeep _).mp ha).2
       toBool_true (htop a haP.1 haP.2)
-    have hmem : p ∈ keep isTop strict := (mem_keep isTop).mpr ⟨hpStrict, hpTop⟩
+    have hmem : p ∈ keep isTop strict := (memKeep isTop).mpr ⟨hpStrict, hpTop⟩
     rw [hfilt] at hmem
     nomatch hmem
 
@@ -1727,7 +1727,7 @@ private theorem leIffIrrBelow [DecidableEq H] [decLe : ∀ x y : H, Decidable (L
   induction n with
   | zero =>
     intro u hux hlen _
-    have huMem : u ∈ below u := (mem_keep _).mpr ⟨mem_dedup.mpr (hxs u hux), toBool_true (L.refl u)⟩
+    have huMem : u ∈ below u := (memKeep _).mpr ⟨memDedup.mpr (hxs u hux), toBool_true (L.refl u)⟩
     cases hb : below u with
     | nil => rw [hb] at huMem; nomatch huMem
     | cons _ _ => rw [hb] at hlen; exact False.elim (Nat.not_succ_le_zero _ hlen)
@@ -1739,10 +1739,10 @@ private theorem leIffIrrBelow [DecidableEq H] [decLe : ∀ x y : H, Decidable (L
       rcases L.irrOrNot hc u with hIrr | hNotIrr
       · exact huAll ⟨u, hIrr⟩ (L.refl u)
       · let strict := keep (fun z => toBool (L.le z u ∧ z ≠ u)) (dedup xs)
-        have hrootMem : L.root ∈ strict := (mem_keep _).mpr
-          ⟨mem_dedup.mpr (hxs L.root (L.least x)), toBool_true ⟨L.least u, fun h => huRoot h.symm⟩⟩
+        have hrootMem : L.root ∈ strict := (memKeep _).mpr
+          ⟨memDedup.mpr (hxs L.root (L.least x)), toBool_true ⟨L.least u, fun h => huRoot h.symm⟩⟩
         rcases L.existsMaxInList strict ⟨L.root, hrootMem⟩ with ⟨a, haMem, haMax⟩
-        have haP : L.le a u ∧ a ≠ u := of_toBool_true ((mem_keep _).mp haMem).2
+        have haP : L.le a u ∧ a ≠ u := ofToBoolTrue ((memKeep _).mp haMem).2
         let notBelowA := keep (fun b => toBool (¬ L.le b a)) strict
         match hnb : notBelowA with
         | [] =>
@@ -1752,34 +1752,34 @@ private theorem leIffIrrBelow [DecidableEq H] [decLe : ∀ x y : H, Decidable (L
           cases decLe b a with
           | isTrue hba => exact hba
           | isFalse hn =>
-            have hbS : b ∈ strict := (mem_keep _).mpr
-              ⟨mem_dedup.mpr (hxs b (L.trans hbu hux)), toBool_true ⟨hbu, hbne⟩⟩
-            have hbN : b ∈ notBelowA := (mem_keep _).mpr ⟨hbS, toBool_true hn⟩
+            have hbS : b ∈ strict := (memKeep _).mpr
+              ⟨memDedup.mpr (hxs b (L.trans hbu hux)), toBool_true ⟨hbu, hbne⟩⟩
+            have hbN : b ∈ notBelowA := (memKeep _).mpr ⟨hbS, toBool_true hn⟩
             rw [hnb] at hbN
             nomatch hbN
         | b :: _ =>
           have hbMem : b ∈ notBelowA := hnb ▸ List.Mem.head _
-          have hbStrict := ((mem_keep _).mp hbMem).1
-          have hbP : L.le b u ∧ b ≠ u := of_toBool_true ((mem_keep _).mp hbStrict).2
-          have hbNotA : ¬ L.le b a := of_toBool_true ((mem_keep _).mp hbMem).2
+          have hbStrict := ((memKeep _).mp hbMem).1
+          have hbP : L.le b u ∧ b ≠ u := ofToBoolTrue ((memKeep _).mp hbStrict).2
+          have hbNotA : ¬ L.le b a := ofToBoolTrue ((memKeep _).mp hbMem).2
           rcases hc.joins ⟨u, haP.1, hbP.1⟩ with ⟨z, hJ⟩
           have hzu : L.le z u := hJ.2.2 u haP.1 hbP.1
           have hEqZU : z = u := by
             cases decEq z u with
             | isTrue hEq => exact hEq
             | isFalse hzne =>
-              have hzS : z ∈ strict := (mem_keep _).mpr
-                ⟨mem_dedup.mpr (hxs z (L.trans hzu hux)), toBool_true ⟨hzu, hzne⟩⟩
+              have hzS : z ∈ strict := (memKeep _).mpr
+                ⟨memDedup.mpr (hxs z (L.trans hzu hux)), toBool_true ⟨hzu, hzne⟩⟩
               have hza : z = a := haMax z hzS hJ.1
               exact False.elim (hbNotA (hza ▸ hJ.2.1))
           have hJ' : L.Join a b u := hEqZU ▸ hJ
           have hlt : ∀ v, L.le v u → v ≠ u → (below v).length < (below u).length := fun v hvu hvne =>
-            nodup_length_lt (nodup_keep _ (nodup_dedup xs))
+            nodupLengthLt (nodupKeep _ (nodupDedup xs))
               (fun w hw =>
-                have hw1 := (mem_keep _).mp hw
-                (mem_keep _).mpr ⟨hw1.1, toBool_true (L.trans (of_toBool_true hw1.2) hvu)⟩)
-              ⟨u, (mem_keep _).mpr ⟨mem_dedup.mpr (hxs u hux), toBool_true (L.refl u)⟩,
-               fun huIn => hvne (L.antisymm hvu (of_toBool_true ((mem_keep _).mp huIn).2))⟩
+                have hw1 := (memKeep _).mp hw
+                (memKeep _).mpr ⟨hw1.1, toBool_true (L.trans (ofToBoolTrue hw1.2) hvu)⟩)
+              ⟨u, (memKeep _).mpr ⟨memDedup.mpr (hxs u hux), toBool_true (L.refl u)⟩,
+               fun huIn => hvne (L.antisymm hvu (ofToBoolTrue ((memKeep _).mp huIn).2))⟩
           have hay : L.le a y := ih a (L.trans haP.1 hux)
             (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le (hlt a haP.1 haP.2) hlen))
             (fun e hea => huAll e (L.trans hea haP.1))
@@ -1794,7 +1794,7 @@ private def allSublists {α : Type u} : List α → List (List α)
     let rest := allSublists as
     rest ++ rest.map (a :: ·)
 
-private theorem mem_append_left {α : Type u} {a : α} {xs : List α} (ys : List α) (h : a ∈ xs) :
+private theorem memAppendLeft {α : Type u} {a : α} {xs : List α} (ys : List α) (h : a ∈ xs) :
     a ∈ xs ++ ys := by
   induction xs with
   | nil => nomatch h
@@ -1803,13 +1803,13 @@ private theorem mem_append_left {α : Type u} {a : α} {xs : List α} (ys : List
     | head => exact List.Mem.head _
     | tail _ ht => exact List.Mem.tail x (ih ht)
 
-private theorem mem_append_right {α : Type u} {a : α} (xs : List α) {ys : List α} (h : a ∈ ys) :
+private theorem memAppendRight {α : Type u} {a : α} (xs : List α) {ys : List α} (h : a ∈ ys) :
     a ∈ xs ++ ys := by
   induction xs with
   | nil => exact h
   | cons x xs ih => exact List.Mem.tail x ih
 
-private theorem mem_map_of_mem {α : Type u} {β : Type v} (f : α → β) {a : α} {xs : List α}
+private theorem memMapOfMem {α : Type u} {β : Type v} (f : α → β) {a : α} {xs : List α}
     (h : a ∈ xs) : f a ∈ xs.map f := by
   induction xs with
   | nil => nomatch h
@@ -1818,14 +1818,14 @@ private theorem mem_map_of_mem {α : Type u} {β : Type v} (f : α → β) {a : 
     | head => exact List.Mem.head _
     | tail _ ht => exact List.Mem.tail (f x) (ih ht)
 
-private theorem keep_mem_allSublists {α : Type u} (p : α → Bool) :
+private theorem keepMemAllSublists {α : Type u} (p : α → Bool) :
     ∀ xs : List α, keep p xs ∈ allSublists xs
   | [] => List.Mem.head []
   | a :: as => by
     dsimp only [keep, allSublists]
     cases p a
-    · exact mem_append_left _ (keep_mem_allSublists p as)
-    · exact mem_append_right _ (mem_map_of_mem (a :: ·) (keep_mem_allSublists p as))
+    · exact memAppendLeft _ (keepMemAllSublists p as)
+    · exact memAppendRight _ (memMapOfMem (a :: ·) (keepMemAllSublists p as))
 
 /-- **Concurrent Event Structure iff Finite Past + Bounded Joins + Join Decomposition
 (`eventStructureIffFinitePastJoinDecomp`):**
@@ -1872,9 +1872,9 @@ theorem eventStructureIffFinitePastJoinDecomp [DecidableEq H]
       let us := keep (fun e => toBool (U e)) es
       suffices fold : ∀ (zs : List E), (∀ e, e ∈ zs → U e) →
           ∃ y : H, L.le y x ∧ ∀ f : E, L.le f.val y ↔ ∃ e, e ∈ zs ∧ L.le f.val e.val by
-        rcases fold us (fun e he => of_toBool_true ((mem_keep _).mp he).2) with ⟨y, _, hy⟩
-        refine ⟨y, fun f => (hy f).trans ⟨fun ⟨e, he, hfe⟩ => hdown e f hfe (of_toBool_true ((mem_keep _).mp he).2),
-          fun hUf => ⟨f, (mem_keep _).mpr ⟨hes f (hsub f hUf), toBool_true hUf⟩, L.refl f.val⟩⟩⟩
+        rcases fold us (fun e he => ofToBoolTrue ((memKeep _).mp he).2) with ⟨y, _, hy⟩
+        refine ⟨y, fun f => (hy f).trans ⟨fun ⟨e, he, hfe⟩ => hdown e f hfe (ofToBoolTrue ((memKeep _).mp he).2),
+          fun hUf => ⟨f, (memKeep _).mpr ⟨hes f (hsub f hUf), toBool_true hUf⟩, L.refl f.val⟩⟩⟩
       intro zs
       induction zs with
       | nil =>
@@ -1902,12 +1902,12 @@ theorem eventStructureIffFinitePastJoinDecomp [DecidableEq H]
             match decLe e.val x with
             | isTrue h => h
             | isFalse hnx =>
-              have hm : e ∈ fresh := (mem_keep _).mpr ⟨hes e hey, toBool_true ⟨hey, hnx⟩⟩
+              have hm : e ∈ fresh := (memKeep _).mpr ⟨hes e hey, toBool_true ⟨hey, hnx⟩⟩
               by rw [hf] at hm; nomatch hm
           exact False.elim (hcov.2.1 (L.antisymm hcov.1 hyx))
         | e :: _ =>
           have heMem : e ∈ fresh := hf ▸ List.Mem.head _
-          have heP : L.le e.val y ∧ ¬ L.le e.val x := of_toBool_true ((mem_keep _).mp heMem).2
+          have heP : L.le e.val y ∧ ¬ L.le e.val x := ofToBoolTrue ((memKeep _).mp heMem).2
           have hJoin : ∀ g : E, L.le g.val y → ¬ L.le g.val x → L.Join x g.val y := by
             intro g hgy hngx
             rcases hc.joins ⟨y, hcov.1, hgy⟩ with ⟨z, hJ⟩
@@ -2013,9 +2013,9 @@ theorem eventStructureIffFinitePastJoinDecomp [DecidableEq H]
         rcases collect (allSublists es) with ⟨xs, hxs⟩
         refine ⟨xs, fun x hxy => ?_⟩
         let sx := keep (fun e => toBool (P.seen x e)) es
-        refine hxs sx x (keep_mem_allSublists _ es) hxy fun e => ?_
-        exact ⟨fun hxe => (mem_keep _).mpr ⟨hes e ((P.order_iff x y).mp hxy e hxe), toBool_true hxe⟩,
-               fun hm => of_toBool_true ((mem_keep _).mp hm).2⟩
+        refine hxs sx x (keepMemAllSublists _ es) hxy fun e => ?_
+        exact ⟨fun hxe => (memKeep _).mpr ⟨hes e ((P.order_iff x y).mp hxy e hxe), toBool_true hxe⟩,
+               fun hm => ofToBoolTrue ((memKeep _).mp hm).2⟩
       intro subs
       induction subs with
       | nil => exact ⟨[], fun _ _ h => nomatch h⟩
@@ -2049,10 +2049,10 @@ theorem eventStructureIffFinitePastJoinDecomp [DecidableEq H]
             | tail _ ht => exact hxs s' x ht hxy hseen
           | true =>
             have hsub : ∀ e, e ∈ s → P.seen y e := fun e he =>
-              of_toBool_true ((allBool_true_iff _).mp hp1 e he)
+              ofToBoolTrue ((allBool_true_iff _).mp hp1 e he)
             have hdown : ∀ e f, P.cause f e → e ∈ s → f ∈ s := fun e f hfe he =>
               have hfy : P.seen y f := P.down y e f hfe (hsub e he)
-              of_toBool_true ((allBool_true_iff _).mp ((allBool_true_iff _).mp hp2 e he) f (hes f hfy)) hfe
+              ofToBoolTrue ((allBool_true_iff _).mp ((allBool_true_iff _).mp hp2 e he) f (hes f hfy)) hfe
             rcases @P.realize y (fun e => e ∈ s) decMemS hsub hdown with ⟨x0, hx0⟩
             refine ⟨x0 :: xs, fun s' x hm hxy hseen => ?_⟩
             cases hm with
