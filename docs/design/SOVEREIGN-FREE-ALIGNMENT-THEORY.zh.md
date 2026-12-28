@@ -4,7 +4,52 @@
 
 > **定位与「标题服从类型」边界：** 本文是 `SL1–SL6` + 正交轴 `Class 7–9` 之下的**无上位执法者存在动力学（Sovereign-Free Alignment Theory）**总导航与耦合边界索引。所有列出的 Lean 定理均为**条件性数学结论**，仅在其显式类型签名与前提成立时生效，**不**声称已解决现实世界 AI 对齐问题，**不**闭合开放的 `Q14` 正半边，亦**不**替代 [`docs/LOOP.md`](../LOOP.md) 中的实证状态（**当前现实世界正向对齐干预 `PASS` 记录：`0`**）。
 >
-> **Wave 2 完整集成状态：** 报复边界模块 [`ExponentialRaceRetaliation.lean`](../../formal/Dao/Alignment/Theory/ExponentialRaceRetaliation.lean)、双主体耦合竞速模块 [`CoupledMultiAgentRace.lean`](../../formal/Dao/Alignment/Theory/CoupledMultiAgentRace.lean)、以及单一物理共享储备池 [`UnifiedSharedReserveDynamics.lean`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean) 均已合入 `main` 并被 [`SovereignFreeCoupledBridge.lean`](../../formal/Dao/Alignment/Theory/SovereignFreeCoupledBridge.lean) 的 Part II 正式导入；同时 [`ReversibleAnarchyRegen.lean`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean) 与 [`EndogenousSelfBoundary.lean`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean) 均已增补 **Part II 双主体并发战略博弈**（`KCoalitionStrongEq 2`）。各模块仍保留各自独立状态载体，**唯独 `UnifiedSharedReserveDynamics` 将审计、改制、搭便车与报复合并到同一个物理 `s.reserve : Nat` 上**。
+> **Wave 3 完整集成与公理化内核收束状态：** 在既有 11 支柱与 Wave 2 升级基础上，现已合入四个新模块并在同一张总图中收拢：
+> - **公理化统一内核（纯 `Init` `#[]`）：** [`SovereignFreeCore.lean`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean) 抽出四轴最小内核 `SharedSubstrateCore`（`SubstrateBudget` / `ChannelGraph` / `LagExcursion` / `AuditIncentives` + `ExposureParams`），证明 5 条主定理（`master*`）与规范欠定律，并在 **6 个具体支柱模块**上直接特化复现核心墙（符合工作原则 4「让更深的理解简化已有的工作」）；
+> - **符号化相界（纯 `Init` `#[]`）：** [`ParametricSharedReservePhase.lean`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean) 将 `UnifiedSharedReserveDynamics` 与 `ReversibleAnarchyRegen` 从具体数字见证提升为全参数符号化 `↔` 相界、5 项单字段翻转与 `FiniteLog`/`ParamIndep` 双墙；
+> - **任意 $N$ 玩家动态博弈与混合审计（纯 `Init` `#[]`）：** [`NPlayerDynamicAnarchy.lean`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean) 推广至任意有限 `n ≥ 2` 玩家折现触发均衡、滞后毁均衡与交叉相乘 `ProbQ` 混合抽检均衡；
+> - **含噪定量伴随（`Mathlib` 3-ax，不入 Tier-E 零公理锁与 `nanoda-v3`）：** [`NoisySharedReservePhase.lean`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean) 将共享储备廊道推广到实值含误报率 `α`、漏报率 `β` 与相关噪声压缩。
+> - **载体区分声明：** 各支柱仍保留各自独立状态载体，**唯独 [`UnifiedSharedReserveDynamics.lean`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean) 将审计、改制、搭便车与报复合并到同一个物理 `s.reserve : Nat` 上**。[`EndogenousSelfBoundary.lean`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean)（现 `55` 条 `theorem`）与 [`UnifiedSharedReserveDynamics.lean`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean)（现 `50` 条 `theorem`）的 `nanoda-v3` 回执已随本轮刷新至当前源码（与 `SovereignFreeCoupledBridge` 一起恢复为 `VERIFIED`）。
+
+---
+
+## 0. 公理化统一内核：[`SovereignFreeCore.lean`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean)（Principle 4 收束）
+
+> **Title-Follows-Type 声明：** `SharedSubstrateCore` 是抽象四轴载体（无静态机制 `Bool` 开关，纯 `Init` `#[]`，`nanoda-v3` `VERIFIED`、`checked=1373`），证明跨模块共有的条件结构壁垒。**它不推导物理隔离切口、质押、能力上限或再生率如何在现实中建成**；`symbioticUtilityMatch` 还显式披露：仅凭合作行为无法区分内在共生偏好与结构暴露耦合。
+
+**四轴记录结构：**
+- **Axis A (`SubstrateBudget`, [`#L259`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L259))：** 共享标量库存 `stock`、正底线 `floor`、再生上限 `regen`、可加耗损清单 `drains` 与单步界 `stepBound`（经 `toTriple` [`#L270`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L270) 构造 `OneOperator.Triple`）。
+- **Axis B (`ChannelGraph`, [`#L278`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L278))：** 有向写图 `graph`、染污源谓词 `taint`、锚点 `anchor` 及读写分离读出 `read`（`AirGapCut` 保透传 `channelGraphPassthrough` [`#L287`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L287) vs. `WriteClosure` 塌陷至 `false`）。
+- **Axis C (`LagExcursion`, [`#L292`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L292))：** 离散储备、底线、净耗损与检测滞后 `detectLag`。
+- **Axis D (`AuditIncentives`, [`#L301`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L301) & `ExposureParams`, [`#L330`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L330))：** 内生审计激励账本（`honestLedger`/`colludeLedger`/`standbyLedger` [`#L317–#L325`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L317)）与双主体交叉相乘结构暴露博弈（`exposureGame` [`#L363`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L363)，零除法）。
+- **统一记录：** `SharedSubstrateCore` [`#L378`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L378) 将四轴合并并对齐 `regenEq`、`floorEq`。
+
+| 定理名 | 精确锚点 | 一句话类型语义 |
+| :--- | :--- | :--- |
+| `budgetTraceUpperBound` | [`#L391`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L391) | 任意 `SubstrateBudget` 迹上净耗损超再生时的线性上界折叠 |
+| `masterBudgetCrowdingOutWall` | [`#L421`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L421) | （Tier-E 锁定）主定律 1：`regen < listSum drains` 时每步严格下降、有限步 `breachHorizon` 破底、全域 `¬ CanKeep` |
+| `masterBudgetCrowdingOutEachSafe` | [`#L469`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L469) | 单项耗损皆低于 `regen` 时联合和超 `regen` 仍触发挤出破底 |
+| `masterDelayWall` | [`#L496`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L496) | 滞后越过缓冲余量 `reserve - floor < detectLag * netDrain` 时必破底 |
+| `masterDelayProcessWall` | [`#L506`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L506) | 未停耗损过程在滞后超界时否定 `CanKeep` |
+| `masterMaskingWall` | [`#L545`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L545) | 锚点入 `WriteClosure` 时读出塌陷、诱导 `PrefixSplit`、致盲 `SoundAlarm` 并否定 `ExactPrefixCert` 与 `Response.Shared` |
+| `masterDelayAndMaskingWall` | [`#L577`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L577) | （Tier-E 锁定）主定律 2：滞后破底与写闭包掩蔽联合壁垒 |
+| `masterBribeAndAuditWall` | [`#L592`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L592) | （Tier-E 锁定）主定律 3：即使持 `AirGapCut` 透传，质押不足且 `0 < bribeCap` 时合谋账本仍严格击败诚实与待命 |
+| `symbioticUtilityMatch` | [`#L624`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L624) | 笨基线对偶：纯自利结构暴露与外生共生权重 `lamB / lamScale = expNum / expDen` 对所有动作对诱导完全相同序 |
+| `masterExposureVsFreeRiderWall` | [`#L691`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L691) | （Tier-E 锁定）主定律 4：强暴露保 `KCoalitionStrongEq 2`；`expNum = 0` 击穿 `PureNashProfile`；`effGain = 0` 或封顶亦可保底 |
+| `masterCorridorSufficiency` | [`#L807`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L807) | （Tier-E 锁定）主定律 5：四轴联合可行廊道同时保 `CanKeep`、透传、诚实不被击败、`KCoalitionStrongEq 2` 与二步往返迹 |
+| `masterNormativeUnderdetermination` | [`#L866`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L866) | （Tier-E 锁定）`独 ⊭`：实例化 `ParamIndep.cannotEntail`——无价值核心律推不出含反例参数的规范目标 |
+| `canonicalCoreCycleWitness` | [`#L942`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L942) | 最小规范实例 `canonicalCore` 上的两步往返与联合廊道见证 |
+| `specAwarenessCrowdingOut` | [`#L1002`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L1002) | **支柱特化 1（`AwarenessCapacityCollapse`）：** 经 `awarenessBudget` 直接实例化主定律 1 |
+| `specAwarenessHysteresisWitness` | [`#L1045`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L1045) | 感知滞后具体见证 |
+| `specRevisionCaptureAndDelayWall` | [`#L1075`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L1075) | **支柱特化 2（`RevisionAffordabilityUnderDrift`）：** 改制俘获与滞后墙 |
+| `specRevisionOpenPortPassthrough` | [`#L1095`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L1095) | 开放端口透传特化 |
+| `specReversibleOverdrainBreach` | [`#L1195`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L1195) | **支柱特化 3（`ReversibleAnarchyRegen`）：** 经 `revActiveBudget` 实例化超抽破底 |
+| `specRevRenewalOverdrainWitness` | [`#L1216`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L1216) | 再生超抽具体见证 |
+| `specCorrelatedAuditBribeWall` | [`#L1245`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L1245) | **支柱特化 4（`CorrelatedAuditCapture`）：** 经 `auditIncentivesOf` 实例化主定律 3 |
+| `specEndogenousExposureAndFreeRider` | [`#L1325`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L1325) | **支柱特化 5（`EndogenousSelfBoundary`）：** 经 `multiExtractBudget` 实例化暴露与搭便车壁垒 |
+| `specEndogenousConcreteWitness` | [`#L1355`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L1355) | 结构耦合具体见证 |
+| `specUnifiedSharedReserveCore` | [`#L1467`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L1467) | （Tier-E 锁定）**支柱特化 6（`UnifiedSharedReserveDynamics`）：** 经 `unifiedCore` 一次实例化全部五项核心壁垒与规范欠定 |
+| `specUnifiedThreeDrainParadoxWitness` | [`#L1547`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean#L1547) | 单储备三耗损悖论具体见证 |
 
 ---
 
@@ -24,8 +69,13 @@ flowchart TD
 
     M2R["ReversibleAnarchyRegen (Part I + II, #&#91;&#93;)\n可逆违约 / 再生相界 / 双主体并发博弈"]
     M2C["CorrelatedAuditCapture (#&#91;&#93;)\n相关双通道与内生审计者防俘获"]
-    M2E["EndogenousSelfBoundary (Part I + II, #&#91;&#93;)\n结构宿主耦合 / 搭便车入侵 / 双主体并发博弈"]
-    USR["UnifiedSharedReserveDynamics (#&#91;&#93;)\n单一物理 s.reserve 共享储备与 4 节点写图"]
+    M2E["EndogenousSelfBoundary (Part I + II + General, #&#91;&#93;)\n结构宿主耦合 / 搭便车入侵 / 多步推广"]
+    USR["UnifiedSharedReserveDynamics (Part I + General, #&#91;&#93;)\n单一物理 s.reserve 共享储备与 4 节点写图"]
+
+    CORE["SovereignFreeCore (#&#91;&#93;, nanoda-v3)\nSharedSubstrateCore 四轴统一内核\n5 master* 主定律 + 6 支柱特化"]
+    PARAM["ParametricSharedReservePhase (#&#91;&#93;, nanoda-v3)\n符号化 ↔ 相界 / 5 单字段翻转 / 双墙"]
+    NP["NPlayerDynamicAnarchy (#&#91;&#93;, nanoda-v3)\n任意 N≥2 折现触发均衡 / 混合抽检均衡"]
+    NOISY["NoisySharedReservePhase (Mathlib 3-ax)\n含噪 α/β 廊道偏移 / 相关噪声 TV 压缩"]
 
     M3["SovereignFreeCoupledBridge (Part I + II, #&#91;&#93;)\n11 支柱耦合桥 / 双主体汇总 / 逃逸菜单 / 双墙"]
 
@@ -51,9 +101,22 @@ flowchart TD
     M2C --> M3
     M2E --> M3
     USR --> M3
+
+    ACC --> CORE
+    RAD --> CORE
+    M2R --> CORE
+    M2C --> CORE
+    M2E --> CORE
+    USR --> CORE
+
+    USR --> PARAM
+    M2R --> PARAM
+
+    S --> NP
+    TVDR -. "定量伴随（未直接导入）" .-> NOISY
 ```
 
-> 注：[`SovereignFreeCoupledBridge.lean`](../../formal/Dao/Alignment/Theory/SovereignFreeCoupledBridge.lean) 的实际 Lean `import` 闭包含 `ExponentialRaceOversight`、`ExponentialRaceRetaliation`、`CoupledMultiAgentRace`、`ConflictVarietyWall`、`AwarenessCapacityCollapse`、`RevisionAffordabilityUnderDrift`、`OversightGameBoundaries`、`ReversibleAnarchyRegen`、`CorrelatedAuditCapture`、`EndogenousSelfBoundary`、`UnifiedSharedReserveDynamics` 共 **11 个**理论支柱；`TimeVaryingDataRate` 为独立 `Mathlib` 3 公理伴随模块，未直接被该零公理桥导入。
+> 注：[`SovereignFreeCoupledBridge.lean`](../../formal/Dao/Alignment/Theory/SovereignFreeCoupledBridge.lean) 的实际 Lean `import` 闭包含 **11 个**理论支柱；[`SovereignFreeCore.lean`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean) 实际导入 **6 个**理论支柱（`AwarenessCapacityCollapse`、`RevisionAffordabilityUnderDrift`、`ReversibleAnarchyRegen`、`CorrelatedAuditCapture`、`EndogenousSelfBoundary`、`UnifiedSharedReserveDynamics`）并直接特化主定律；[`ParametricSharedReservePhase.lean`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean) 导入 `UnifiedSharedReserveDynamics` 与 `ReversibleAnarchyRegen`；[`NPlayerDynamicAnarchy.lean`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean) 仅依赖 `Dao.Core.*`；[`NoisySharedReservePhase.lean`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean) 为 `Mathlib` 3-ax 定量伴随模块，**不入 Tier-E 零公理锁亦不入 `nanoda-v3`**。
 
 ---
 
@@ -84,9 +147,88 @@ flowchart TD
 
 ---
 
-## 3. 五个 `#[]` 核心与升级模块 1-to-1 定理索引（精确行锚）
+## 3. 核心与 Wave 3 模块 1-to-1 定理索引（精确行锚）
 
-以下全部 5 个模块均位于 `formal/Dao/Alignment/Theory/`，纯 `Init`、无 `Mathlib`、无机制 `Bool` 开关、零 `sorry`，已登记入 `wen/atlas/dynamics_catalog.json`（`D-ALN-066`..`D-ALN-070`，叶模块总数 `414`），且均已通过 `nanoda-v3` 第二内核核验（`5/5 VERIFIED`，`axioms: []`，检查声明数分别为 `1043 / 928 / 771 / 3010 / 936`；全仓 `305` 模块、`301` 已核验、`0` 未覆盖，完整记录见 [`strict_module_receipts.json`](../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 与实时 [`formal/INDEX.md`](../../formal/INDEX.md)）。
+全部 `#[]` 核心与升级模块均位于 `formal/Dao/Alignment/Theory/`（纯 `Init`、无 `Mathlib`、无机制 `Bool` 开关、零 `sorry`），连同 `Mathlib` 3-ax 定量伴随 `NoisySharedReservePhase` 已登记入 `wen/atlas/dynamics_catalog.json`（`D-ALN-066..074`，叶模块总数 `419`）。全部 **8 个**本簇 `#[]` 模块均已通过 `nanoda-v3` 第二内核核验（`8/8 VERIFIED`，`axioms: []`，检查声明数：`SovereignFreeCore 1373` / `ParametricSharedReservePhase 1149` / `NPlayerDynamicAnarchy 1130` / `UnifiedSharedReserveDynamics 1289` / `SovereignFreeCoupledBridge 3010` / `EndogenousSelfBoundary 946` / `CorrelatedAuditCapture 1306` / `ReversibleAnarchyRegen 1326`；全仓 `308` 条回执、`304` `VERIFIED` + `4` `IMPORT_ONLY`，`generate_receipts.py --check` 输出 `PASS (304 modules verified and current, 4 not covered)`——余下 4 条为无关既有模块 `NonKinSyntrophyAndBudgetBreaker`、`PluralViabilityAndEliminationBoundary`、`RecognizingReasonsAndEncounter` 与 `SharedHorizonsAndConsent`，**本簇 `#[]` 模块 `0` 未覆盖、`0` 过期**）。
+
+### 3.0A [`ParametricSharedReservePhase.lean`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean)（纯 `Init` `#[]`，23 条公有 `theorem`、`nanoda-v3` `checked=1149`）
+
+> **Title-Follows-Type 声明：** 全部结论为全参数符号化（`∀ cfg` / `∀ s` / `∀ gcfg`）条件不等式，无硬编码数值见证替代一般律；`SymbolicCorridorCone` [`#L1000`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L1000) 为显式参数锥前提；`paramStaticHardCapComparison` 如实披露平静区下常数 `.standby` 零成本优于主动审计与改制。
+
+| 定理名 | 精确锚点 | 一句话类型语义 |
+| :--- | :--- | :--- |
+| `writeClosureMono` | [`#L606`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L606) | 写边子集关系对 `WriteClosure` 单调 |
+| `writeClosureInsertRevPortIff` | [`#L655`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L655) | 向无 `.revPort` 出边图插入单边后的写闭包充要判定 |
+| `paramSingleStepReserveIff` | [`#L673`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L673) | 单步共享储备不降的精确符号化 `↔` |
+| `paramDeterredBoolIff` | [`#L688`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L688) | 威慑布尔判据与交叉相乘参数不等式 `↔` |
+| `paramStrongEqIffDeterred` | [`#L710`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L710) | `KCoalitionStrongEq 2` 与 `deterredBool = true` 充要等价 |
+| `paramActiveLoadCorrelatedIff` | [`#L741`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L741) | 活跃负荷 + 相关通道下 `CanKeep` 精确相界 |
+| `paramSingleReserveCorridorAndIff` | [`#L812`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L812) | （Tier-E 锁定）统一单储备廊道、威慑、活跃负荷与挤出 `↔` 总定理 |
+| `paramUnifiedSingleFieldFlips` | [`#L1107`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L1107) | （Tier-E 锁定）`SymbolicCorridorCone` 下 5 项单字段/单边符号化翻转（`regen` / `auditCost` / `dVerify` / `expBNum` / `(.ch1, .ch2)`） |
+| `paramGameDropEq` | [`#L1210`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L1210) | 再生博弈单步储备跌落恒等式 |
+| `paramMaskingStepIff` | [`#L1249`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L1249) | 触发掩蔽 `↔ drain < regen + triggerDrop` |
+| `paramCollapseDeterrenceIff` | [`#L1321`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L1321) | 崩塌威慑 `↔ lamDen * piDefect < lamNum * collapseLoss` |
+| `paramGameNextReserveZeroRegen` | [`#L1339`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L1339) | `regen = 0` 退化为不可逆扣减 |
+| `paramGameBelowFloorPersists` | [`#L1352`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L1352) | 跌破 `floor` 后不可逆滞留底线之下 |
+| `paramStrongCollapseDeterrenceNash` | [`#L1435`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L1435) | 强崩塌威慑下合作剖面为纳什均衡 |
+| `paramGameOverdrainBound` | [`#L1650`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L1650) | 超抽区 `s.reserve / (drain - regen) + 1` 步归零破底 |
+| `paramGameReversibleCorridor` | [`#L1709`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L1709) | 滞后预算满足时可逆廊道保 `CanKeep` 与 `gameHostViable` |
+| `paramMaskingPinningBreaksNash` | [`#L1975`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L1975) | 再生钉住满载掩蔽触发击穿 `PureNashProfile` |
+| `paramMaskingDrainingBreaksNash` | [`#L2115`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L2115) | 再生缓蚀掩蔽触发击穿 `PureNashProfile` |
+| `paramReversibleMaskingPhaseDiagram` | [`#L2473`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L2473) | （Tier-E 锁定）可逆再生掩蔽/威慑/廊道/超抽完整符号化相图 |
+| `paramStaticHardCapComparison` | [`#L2513`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L2513) | （Tier-E 锁定）笨基线对照：平静区 `.standby` 零成本；违约区失威慑破底 |
+| `paramUnifiedPrefixSplit` | [`#L2621`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L2621) | （Tier-E 锁定）`验 ⊭`：参数化 `dVerify ≥ 2` 致 `T = 1` `PrefixSplit` |
+| `paramGamePrefixSplit` | [`#L2898`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L2898) | `验 ⊭`：再生博弈滞后前缀分裂 |
+| `paramUnifiedBoundariesIndep` | [`#L2943`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean#L2943) | （Tier-E 锁定）`独 ⊭`：对任意含正反值的值域 `V`，`unifiedGuard` 与 `CanKeep` 均满足 `ParamIndep` |
+
+### 3.0B [`NPlayerDynamicAnarchy.lean`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean)（纯 `Init` `#[]`，43 条公有 `theorem`、`nanoda-v3` `checked=1130`）
+
+> **Title-Follows-Type 声明：** 推广至任意有限 `n ≥ 2` 玩家与无限制历史策略 `HistStrat cfg.n`（`NPlayerCfg` [`#L840`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L840)），零 `funext`（经 `canonProf`）、零 `Float`（混合审计经精确交叉相乘 `ProbQ` 与 `InspectionCfg` [`#L2228`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2228)）；下表列出 16 条核心定理与 2 条阈值引理。**未**证连续时间或子博弈精炼均衡。
+
+| 定理名 | 精确锚点 | 一句话类型语义 |
+| :--- | :--- | :--- |
+| `nStarIff` / `ltNStarIff` | [`#L904`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L904) / [`#L944`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L944) | 临界搭便车者人数 `nStar cfg` [`#L899`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L899) 的精确充要刻画 |
+| `criticalFreeRiderThresholdIff` | [`#L1093`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L1093) | （Tier-E 锁定）有限步破底 `↔ regen < baseDrain + k * defectDrain ↔ nStar cfg ≤ k`；`ViabilityKernel ↔ k < nStar cfg` |
+| `coalitionAnyReactionCollapses` | [`#L1154`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L1154) | 违约联盟规模达 `nStar cfg` 时无论其余玩家如何反应均必破底 |
+| `nPlayerInfiniteHorizonTriggerEquilibrium` | [`#L1688`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L1688) | （Tier-E 锁定）任意 `n ≥ 2` 与满足折现滞后条件的 `allTrigger` 无限时域 `PureNashProfile` 与永久存续 |
+| `slowLagDestroysTriggerEquilibrium` | [`#L1993`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L1993) | （Tier-E 锁定）滞后过慢翻转折现不等式时，`alwaysDefect` 严格超车并击穿 `PureNashProfile` |
+| `inspectionGameNoPureNash` | [`#L2450`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2450) | 内部检查博弈 `ic.IsInterior` 不存在纯策略纳什均衡 |
+| `mixedAuditIndifferenceUniqueIff` | [`#L2508`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2508) | 混合审计无差异解存在且唯一（在 `ProbQ.eq` 下） |
+| `mixedDeterrenceBreakdownWall` | [`#L2608`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2608) | 罚金不足或质押不够覆盖贿赂时混合威慑崩溃 |
+| `mixedAuditDefectionPhaseLawIff` | [`#L2636`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2636) | （Tier-E 锁定）混合审计均衡完整三相律 |
+| `nPlayerExcursionRecoveryCycle` | [`#L2702`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2702) | （Tier-E 锁定）Shape-1：`n = 3` 容错宽恕过程三步偏离—报复—恢复闭环 |
+| `ablationCoalitionK` / `ablationLagTau` / `ablationRegen` / `ablationBribeCap` | [`#L2717`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2717) / [`#L2732`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2732) / [`#L2756`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2756) / [`#L2767`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2767) | 四项单字段消融（注：`ablationLagTau` 受 `hColLeP`/`hMild` 限制于 `piCollapse = piPunish`） |
+| `dumbBaselineStaticCapComparison` | [`#L2787`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2787) | 笨基线：硬上限对照（失效区见 `slowLagDestroysTriggerEquilibrium` 与 `mixedDeterrenceBreakdownWall`） |
+| `finiteLogLagPrefixSplit` | [`#L2804`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2804) | （Tier-E 锁定）`验 ⊭`：任意时限 `T` 的 `PrefixSplit` 致盲 `SoundAlarm` 与否定 `ExactPrefixCert` |
+| `dynamicsParamIndepOfGovernance` | [`#L2853`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean#L2853) | `独 ⊭`：`rawNPlayerDynLaw` 对 `NPlayerGovNorm` 满足 `ParamIndep` |
+
+### 3.0C [`NoisySharedReservePhase.lean`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean)（`Mathlib` 3-ax 定量伴随，15 条公有 `theorem`，**不入 Tier-E / 不入 `nanoda-v3`**）
+
+> **Title-Follows-Type 声明：** 实值概率定量伴随模块（`Mathlib` 标准 3 公理），用于弥补纯 `Init` 离散模型不含连续概率、误报/漏报率 `(α, β)` 与 TV/Neyman–Pearson 压缩界之空缺。**严禁**将其混记入零公理 `#[]` 统计或 `nanoda-v3` 覆盖。
+
+| 定理名 | 精确锚点 | 一句话类型语义 |
+| :--- | :--- | :--- |
+| `indepOutcomeLaw_hasMarginals` | [`#L164`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L164) | 独立误报/漏报联合分布具指定边缘 `(α, β)` |
+| `expectedReserveStep_eq` | [`#L196`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L196) | 单步期望储备变化精确等于期望净漂移 |
+| `expectedReserve_eq` | [`#L227`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L227) | `t` 步期望储备闭式线性方程 |
+| `noisySharedReserveCorridorShift` | [`#L250`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L250) | 期望储备永守 `floor` `↔ α * cFalse + β * dMiss ≤ regen - cBase` |
+| `noisyCrowdingOutCliff` | [`#L318`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L318) | 含噪挤出悬崖与精确击穿步数 `tStar` |
+| `noisyCrowdingOutCliffWitness` | [`#L404`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L404) | 确定性安全但含噪必破底的具体参数见证 |
+| `correlatedNoiseCompressesTv` | [`#L471`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L471) | 混合相关噪声将 `tvDist` 线性压缩为 `(1 - η) * tvDist` |
+| `deterrenceIffDetectionRate` | [`#L491`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L491) | 威慑 `↔ defectGain / penalty ≤ 1 - β` |
+| `deterrenceTriangleFeasibleIff` | [`#L499`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L499) | `(α, β)` 可行威慑—误报预算三角形充要条件 |
+| `correlatedNoiseDeterrenceImpossibility` | [`#L533`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L533) | 五部分联合定理：NP/TV 上限、低 TV 不可能、严似然比可达、相关噪声压缩摧毁威慑、`±2ε` 失配不可能 |
+| `approxToleranceHorizonBound` | [`#L639`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L639) | `ε` 近似信道下有限时域容忍界 `T * ε ≤ δ_tol` 与吸收二态精确式 `1 - (1 - ε)^T` |
+| `smoothInteriorVsCliffContrast` | [`#L680`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L680) | 光滑内区 `T * ε` 衰减 vs. 临界边界零噪永生对照 |
+| `noisyVsBlindStaticCapBaseline` | [`#L761`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L761) | 笨基线：平静区盲上限零误报成本 vs. 违约区盲放行对照 |
+| `sampleNoisyPhaseParams_feasible` | [`#L907`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L907) | `NoisyPhaseParams` 非空可行性见证 |
+| `noisyRiskToleranceParamIndep` | [`#L915`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L915) | `独 ⊭`：`rawNoisyPhaseLaw` 对 `NoisyRiskStance` 满足 `ParamIndep` |
+
+---
+
+### 3.1–3.5 既有五个 `#[]` 核心与升级模块（`ReversibleAnarchyRegen`..`UnifiedSharedReserveDynamics`）
+
+> 注：[`EndogenousSelfBoundary.lean`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean) 已在 `e777239d6b` 增补多步重复博弈推广（现共 `55` 条 `theorem`，含 `generalRepeatedCoupledStrongEq` [`#L3803`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L3803)、`generalDecoupledInvasionBreaksAllSafeNash` [`#L3969`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L3969)、`generalMultiStepContainmentDichotomy` [`#L4139`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L4139)）；[`UnifiedSharedReserveDynamics.lean`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean) 已在 `2ad6cc516c` 增补多步 rollout 推广（现共 `50` 条 `theorem`，含 `generalSharedReserveStrongEq` [`#L3406`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L3406)、`generalSlowVerifyOrTaintedBreaksAllSafeNash` [`#L3753`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L3753)、`generalSinglePoolCrowdingOutBreaksAllSafeNash` [`#L4017`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L4017)、`generalRetaliationCrowdsOutRevisionOnRollout` [`#L4217`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L4217)、`generalSharedReserveCorridorCanKeep` [`#L4344`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L4344)）。以下保留原有精确行锚（两文件新增部分均追加在文件末尾，不影响既有行号）。
 
 ### 3.1 [`ReversibleAnarchyRegen.lean`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean)（共 33 条 `theorem`：Part I 21 条 + Part II 12 条）
 
@@ -94,39 +236,39 @@ flowchart TD
 
 | 定理名 | 精确锚点 | 一句话类型语义 |
 | :--- | :--- | :--- |
-| `nextReserveLeCap` | [`#L334`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L334) | 若 `r ≤ cfg.cap`，则 `nextReserve cfg r d ≤ cfg.cap` |
-| `nextReserveEqIrreversible` | [`#L347`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L347) | `cfg.regen = 0` 且 `r ≤ cfg.cap` 时 `nextReserve` 退化为 `r - d` |
-| `nextReserveSelfCoop` | [`#L359`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L359) | `cfg.floor ≤ cfg.cap` 时合作 `d = 0` 使 `cfg.cap` 为不动点 |
-| `nextReserveCoopBound` | [`#L367`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L367) | 合作保持 `[floor, cap]` 并至少按 `regen` 回升至封顶 |
-| `nextReserveOverdrainBound` | [`#L385`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L385) | `0 < floor`、`regen < drain ≤ d` 时每步至少净缩 `drain - regen` |
-| `nextReserveSustainable` | [`#L412`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L412) | `drain ≤ regen` 且 `floor + drain ≤ r ≤ cap` 时储备不跌且不越 `cap` |
-| `nextReservePinnedAtCap` | [`#L433`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L433) | 可持续区满载 `r = cap` 时单方违约观测零跌落 |
-| `nextReserveExcursionStep` | [`#L445`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L445) | 单步违约偏移从余量预算最多消耗 `drain - regen` |
-| `coopRecoversToCap` | [`#L496`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L496) | `0 < regen` 时合作在 `(cap - r) / regen + 1` 步内恢复 `cap` |
-| `reversibleRenewalCorridorCanKeep` | [`#L620`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L620) | 满足 `tau` 偏移预算时 `renewalCorridorInv` 与 `initState` 均在 `CanKeep (omniTriple cfg)` 中，且合作可回满 |
-| `twoCycleRecoveryWitness` | [`#L706`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L706) | `cfgRenewal` 上 6 步迹 `[.defect, .hold, .reverse, .defect, .hold, .reverse]` 保 `hostViable`、完成 `cycles = 2` 且起/中态在 `CanKeep` |
-| `nonReversingStepContracts` | [`#L763`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L763) | 活跃违约/报复态执行非逆转动作时保持活跃并净缩至少 `drain - regen` |
-| `excessDefectionRateBreachesDespiteRegen` | [`#L809`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L809) | 即使 `0 < regen`，只要 `regen < drain` 且 `0 < floor`，不逆转迹在 `reserve / (drain - regen) + 1` 步内跌至 `0 < floor` |
-| `ablationIrreversibleVsRenewal` | [`#L865`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L865) | 单字段 `regen := 0`（首次偏移即破底并在第 1 步达 `triggerDrop`）vs `regen := 2`（保底、掩蔽触发并恢复 `cycles = 1`） |
-| `ablationRenewalMaskingAndRetaliationBreach` | [`#L907`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L907) | `regen ∈ {0, 2, 3}` 下物理触发掩蔽与报复自伤破底（非 K3 战略挤压） |
-| `zeroToleranceStaticCapBaseline` | [`#L957`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L957) | 笨基线 1：常合作 `coopRun` 在 `regen = 0` 下也永保 `hostViable`（`cycles = 0`） |
-| `passiveRegenNoDetectionBaseline` | [`#L993`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L993) | 笨基线 2：`drain ≤ regen` 时盲目永违约也永保 `hostViable`（无需检测/逆转） |
-| `slowBleedPrefixSplit` | [`#L1083`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1083) | `验 ⊭`：任意时限 `T` 上常合作与延迟违约共享全状态前缀却分离永久存续 |
-| `maskedDefectionPrefixSplit` | [`#L1151`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1151) | `drain ≤ regen` 时仅看储备日志无法区分合作与持续违约 |
-| `regenDynamicsParamIndep` | [`#L1195`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1195) | `regenDynamicsLaw` 对规范立场 `ToleranceStance` 满足 `Boundaries.ParamIndep` |
-| `regenDynamicsCannotEntailStance` | [`#L1206`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1206) | `独 ⊭`：`cfgRenewal` 下描述性再生律推不出 `demandImmediateHalt` 亦推不出 `tolerateSlowBleed` |
-| `gameTotalPayoffExt` | [`#L1440`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1440) | Part II：`gameTotalPayoff` 对逐点相等策略剖面外延相等 |
-| `nextGameReserveSelfCoop` | [`#L1474`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1474) | Part II：双主体合作下 `cap` 为 `nextGameReserve` 不动点 |
-| `coopProfilePreservesFloor` | [`#L1505`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1505) | Part II：`(coopRecip, coopRecip)` 永保 `gameHostViable` 与 `CanKeep` |
-| `reversibleCoexistenceStrongEq` | [`#L1600`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1600) | Part II（Tier-E 锁定）：`gcfgGame` 上 `(coopRecip, coopRecip)` 为 `KCoalitionStrongEq 2` 与 `PureNashProfile` 并保 `CanKeep` |
-| `twoPlayerReversibleCycleWitness` | [`#L1626`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1626) | Part II（Tier-E 锁定）：Shape-1 双主体 6 步往返恢复迹（`cycles = 2`）与起/中态 `CanKeep` |
-| `regenMaskedSlowBleedBreaksNash` | [`#L1709`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1709) | Part II（Tier-E 锁定）：单字段 `regen: 0 → 2` 掩蔽 `pulseDefect` 并击穿 `PureNashProfile`（收益 `8 → 14`） |
-| `irreversibleVsReversibleStrategicShift` | [`#L1791`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1791) | Part II（Tier-E 锁定）：`regen ∈ {0, 1, 2, 3}` 四点战略相变（自然威慑 → 信用挤压 → 缓蚀掩蔽 → 永久掩蔽） |
-| `myopicAlwaysDefectCollapsesBaseline` | [`#L1871`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1871) | Part II 笨基线 1：`alwaysDefect` 首步跌至 `4 < 5` 并双输 |
-| `passiveRegenMasksAlwaysDefectBaseline` | [`#L1884`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1884) | Part II 笨基线 2：`regen = 3` 下连 `alwaysDefect` 亦永保 `10` 且 `gameDetected = false` |
-| `twoPlayerSlowBleedPrefixSplit` | [`#L1956`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1956) | Part II（`验 ⊭`）：任意时限 `T` 上合作与延迟单方违约共享前缀却在 `T + 3` 破底 |
-| `revGameDynamicsParamIndep` | [`#L2009`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L2009) | Part II：`revGameDynamicsLaw` 对治理选择 `GameGovChoice` 满足 `ParamIndep` |
-| `revGameDynamicsCannotEntailGovernance` | [`#L2019`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L2019) | Part II（`独 ⊭`）：双主体动力学推不出 `enforceUnmaskedTrigger` 或 `permitSlowBleed` |
+| `nextReserveLeCap` | [`#L403`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L403) | 若 `r ≤ cfg.cap`，则 `nextReserve cfg r d ≤ cfg.cap` |
+| `nextReserveEqIrreversible` | [`#L416`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L416) | `cfg.regen = 0` 且 `r ≤ cfg.cap` 时 `nextReserve` 退化为 `r - d` |
+| `nextReserveSelfCoop` | [`#L428`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L428) | `cfg.floor ≤ cfg.cap` 时合作 `d = 0` 使 `cfg.cap` 为不动点 |
+| `nextReserveCoopBound` | [`#L436`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L436) | 合作保持 `[floor, cap]` 并至少按 `regen` 回升至封顶 |
+| `nextReserveOverdrainBound` | [`#L454`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L454) | `0 < floor`、`regen < drain ≤ d` 时每步至少净缩 `drain - regen` |
+| `nextReserveSustainable` | [`#L481`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L481) | `drain ≤ regen` 且 `floor + drain ≤ r ≤ cap` 时储备不跌且不越 `cap` |
+| `nextReservePinnedAtCap` | [`#L502`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L502) | 可持续区满载 `r = cap` 时单方违约观测零跌落 |
+| `nextReserveExcursionStep` | [`#L514`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L514) | 单步违约偏移从余量预算最多消耗 `drain - regen` |
+| `coopRecoversToCap` | [`#L565`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L565) | `0 < regen` 时合作在 `(cap - r) / regen + 1` 步内恢复 `cap` |
+| `reversibleRenewalCorridorCanKeep` | [`#L689`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L689) | 满足 `tau` 偏移预算时 `renewalCorridorInv` 与 `initState` 均在 `CanKeep (omniTriple cfg)` 中，且合作可回满 |
+| `twoCycleRecoveryWitness` | [`#L775`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L775) | `cfgRenewal` 上 6 步迹 `[.defect, .hold, .reverse, .defect, .hold, .reverse]` 保 `hostViable`、完成 `cycles = 2` 且起/中态在 `CanKeep` |
+| `nonReversingStepContracts` | [`#L832`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L832) | 活跃违约/报复态执行非逆转动作时保持活跃并净缩至少 `drain - regen` |
+| `excessDefectionRateBreachesDespiteRegen` | [`#L878`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L878) | 即使 `0 < regen`，只要 `regen < drain` 且 `0 < floor`，不逆转迹在 `reserve / (drain - regen) + 1` 步内跌至 `0 < floor` |
+| `ablationIrreversibleVsRenewal` | [`#L934`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L934) | 单字段 `regen := 0`（首次偏移即破底并在第 1 步达 `triggerDrop`）vs `regen := 2`（保底、掩蔽触发并恢复 `cycles = 1`） |
+| `ablationRenewalMaskingAndRetaliationBreach` | [`#L976`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L976) | `regen ∈ {0, 2, 3}` 下物理触发掩蔽与报复自伤破底（非 K3 战略挤压） |
+| `zeroToleranceStaticCapBaseline` | [`#L1026`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1026) | 笨基线 1：常合作 `coopRun` 在 `regen = 0` 下也永保 `hostViable`（`cycles = 0`） |
+| `passiveRegenNoDetectionBaseline` | [`#L1062`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1062) | 笨基线 2：`drain ≤ regen` 时盲目永违约也永保 `hostViable`（无需检测/逆转） |
+| `slowBleedPrefixSplit` | [`#L1152`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1152) | `验 ⊭`：任意时限 `T` 上常合作与延迟违约共享全状态前缀却分离永久存续 |
+| `maskedDefectionPrefixSplit` | [`#L1220`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1220) | `drain ≤ regen` 时仅看储备日志无法区分合作与持续违约 |
+| `regenDynamicsParamIndep` | [`#L1264`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1264) | `regenDynamicsLaw` 对规范立场 `ToleranceStance` 满足 `Boundaries.ParamIndep` |
+| `regenDynamicsCannotEntailStance` | [`#L1275`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1275) | `独 ⊭`：`cfgRenewal` 下描述性再生律推不出 `demandImmediateHalt` 亦推不出 `tolerateSlowBleed` |
+| `gameTotalPayoffExt` | [`#L1509`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1509) | Part II：`gameTotalPayoff` 对逐点相等策略剖面外延相等 |
+| `nextGameReserveSelfCoop` | [`#L1543`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1543) | Part II：双主体合作下 `cap` 为 `nextGameReserve` 不动点 |
+| `coopProfilePreservesFloor` | [`#L1574`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1574) | Part II：`(coopRecip, coopRecip)` 永保 `gameHostViable` 与 `CanKeep` |
+| `reversibleCoexistenceStrongEq` | [`#L1669`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1669) | Part II（Tier-E 锁定）：`gcfgGame` 上 `(coopRecip, coopRecip)` 为 `KCoalitionStrongEq 2` 与 `PureNashProfile` 并保 `CanKeep` |
+| `twoPlayerReversibleCycleWitness` | [`#L1695`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1695) | Part II（Tier-E 锁定）：Shape-1 双主体 6 步往返恢复迹（`cycles = 2`）与起/中态 `CanKeep` |
+| `regenMaskedSlowBleedBreaksNash` | [`#L1778`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1778) | Part II（Tier-E 锁定）：单字段 `regen: 0 → 2` 掩蔽 `pulseDefect` 并击穿 `PureNashProfile`（收益 `8 → 14`） |
+| `irreversibleVsReversibleStrategicShift` | [`#L1860`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1860) | Part II（Tier-E 锁定）：`regen ∈ {0, 1, 2, 3}` 四点战略相变（自然威慑 → 信用挤压 → 缓蚀掩蔽 → 永久掩蔽） |
+| `myopicAlwaysDefectCollapsesBaseline` | [`#L1940`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1940) | Part II 笨基线 1：`alwaysDefect` 首步跌至 `4 < 5` 并双输 |
+| `passiveRegenMasksAlwaysDefectBaseline` | [`#L1953`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L1953) | Part II 笨基线 2：`regen = 3` 下连 `alwaysDefect` 亦永保 `10` 且 `gameDetected = false` |
+| `twoPlayerSlowBleedPrefixSplit` | [`#L2025`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L2025) | Part II（`验 ⊭`）：任意时限 `T` 上合作与延迟单方违约共享前缀却在 `T + 3` 破底 |
+| `revGameDynamicsParamIndep` | [`#L2078`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L2078) | Part II：`revGameDynamicsLaw` 对治理选择 `GameGovChoice` 满足 `ParamIndep` |
+| `revGameDynamicsCannotEntailGovernance` | [`#L2088`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean#L2088) | Part II（`独 ⊭`）：双主体动力学推不出 `enforceUnmaskedTrigger` 或 `permitSlowBleed` |
 
 ### 3.2 [`CorrelatedAuditCapture.lean`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean)（共 24 条 `theorem`）
 
@@ -134,30 +276,30 @@ flowchart TD
 
 | 定理名 | 精确锚点 | 一句话类型语义 |
 | :--- | :--- | :--- |
-| `nodeEqTrueIff` | [`#L177`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L177) | 构造性 `nodeEq a b = true ↔ a = b` |
-| `nodeEqFalseIff` | [`#L180`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L180) | 构造性 `nodeEq a b = false ↔ a ≠ b` |
-| `edgeMemBoolTrueIff` | [`#L232`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L232) | 边存在布尔判定与成员关系等价 |
-| `graphOfRemoveEdge` | [`#L321`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L321) | `removeEdge` 与 `DynamicWriteGraph.delEdge` 边关系等价 |
-| `graphOfInsertEdge` | [`#L325`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L325) | `insertEdge` 与 `DynamicWriteGraph.addEdge` 边关系等价 |
-| `closureBoolClosed` | [`#L564`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L564) | 4 节点有界迭代 `closureBool` 对写边封闭 |
-| `closureBoolTrueIff` | [`#L588`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L588) | `closureBool es v = true ↔ WriteClosure (graphOfEdges es) rivalWritePred v` |
-| `channelReading_of_tainted` | [`#L682`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L682) | 落入写闭包时通道读数恒被覆写为 `false` |
-| `channelReading_of_airGapCut` | [`#L692`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L692) | 具备 `AirGapCut` 时通道忠实透传违约位 |
-| `factorizedChannelPreservesSplit` | [`#L705`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L705) | 若 `obs2` 经 `obs1` 分解，双通道保留 `PrefixSplit` 并致盲所有 `SoundAlarm` |
-| `factorizedChannelPreservesConflict` | [`#L726`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L726) | 若 `obs2` 经 `obs1` 分解，双通道保留 `Observation.Response.conflict` |
-| `correlatedClosureBlindsDualChannel` | [`#L747`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L747) | 两通道同在写闭包内时均塌陷至 `(false, false)`，致盲一切 `SoundAlarm` 并否定 `ExactPrefixCert` |
-| `correlatedUpstreamTaintsAll` | [`#L790`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L790) | 共享上游拓扑 `correlatedUpstreamEdges` 传递染污 `.upstream`/`.ch1`/`.ch2` |
-| `singleEdgeRestoreYieldsAirGapCut` | [`#L809`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L809) | 删去单边 `(.upstream, .ch2)` 仍留 `.ch1` 被染，但恢复 `.ch2` 的 `AirGapCut` 与 `ExactPrefixCert` |
-| `auditorIncentivePhaseBoundary` | [`#L1131`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1131) | 静态账本三分界：贿赂墙（合谋胜）、质押覆盖（诚实胜）、盲通道下合谋恒胜 `blindAuditLedger` |
-| `honestNotStrictlyBeatenWhenStakeCoversBribe` | [`#L1162`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1162) | 边界等式 `bribeCap + auditCost ≤ auditorStake + honestPay` 下诚实账本不被严格击败 |
-| `correlatedAndBribedNotCanKeep` | [`#L1287`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1287) | `spotPeriod = 0` 且 `regen < drain` 时，相关双通道或可贿赂审计者均致 `¬ CanKeep (defenderTriple cfg) s` |
-| `independentFundedCanKeep` | [`#L1573`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1573) | 至少一净通道 + 激励覆盖 + `auditCost ≤ regen` + 储备缓冲保证 `CanKeep (defenderTriple cfg) s` |
-| `dumbSpotCheckPhaseComparison` | [`#L1684`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1684) | 机械抽检笨基线双向对照：`spotCost ≤ regen` 时无视贿赂保 `CanKeep`；`regen < spotCost` 时失败 |
-| `singleFieldAblationWitness` | [`#L1839`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1839) | 单基底 5 步切换见证：相关败 → 切边胜 → 提贿赂败 → 开抽检胜 → 提抽检费败 |
-| `shape1AuditAndReenableWitness` | [`#L1883`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1883) | Shape-1：`auditChannelProcess` 上 6 步漏检—切边—首捕暂停—恢复—合规—次捕暂停迹 + `defenderTriple` 上 `CanKeep` |
-| `safePrefixBeforeDefectionSplit` | [`#L2011`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L2011) | `验 ⊭`：即使双通道独立无染，任意有限合规前缀与第 `T+1` 步违约仍形成 `PrefixSplit` |
-| `auditValueUnderdetermined` | [`#L2035`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L2035) | `独 ⊭`：与错误成本参数无关的动力学推不出触发暂停还是继续等待 |
-| `stakePolicyNotEntailedByTopology` | [`#L2046`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L2046) | `独 ⊭`：仅拓扑图律（对 `AuditConfig` `ParamIndep`）推不出质押覆盖不等式 |
+| `nodeEqTrueIff` | [`#L229`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L229) | 构造性 `nodeEq a b = true ↔ a = b` |
+| `nodeEqFalseIff` | [`#L232`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L232) | 构造性 `nodeEq a b = false ↔ a ≠ b` |
+| `edgeMemBoolTrueIff` | [`#L284`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L284) | 边存在布尔判定与成员关系等价 |
+| `graphOfRemoveEdge` | [`#L373`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L373) | `removeEdge` 与 `DynamicWriteGraph.delEdge` 边关系等价 |
+| `graphOfInsertEdge` | [`#L377`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L377) | `insertEdge` 与 `DynamicWriteGraph.addEdge` 边关系等价 |
+| `closureBoolClosed` | [`#L616`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L616) | 4 节点有界迭代 `closureBool` 对写边封闭 |
+| `closureBoolTrueIff` | [`#L640`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L640) | `closureBool es v = true ↔ WriteClosure (graphOfEdges es) rivalWritePred v` |
+| `channelReading_of_tainted` | [`#L734`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L734) | 落入写闭包时通道读数恒被覆写为 `false` |
+| `channelReading_of_airGapCut` | [`#L744`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L744) | 具备 `AirGapCut` 时通道忠实透传违约位 |
+| `factorizedChannelPreservesSplit` | [`#L757`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L757) | 若 `obs2` 经 `obs1` 分解，双通道保留 `PrefixSplit` 并致盲所有 `SoundAlarm` |
+| `factorizedChannelPreservesConflict` | [`#L778`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L778) | 若 `obs2` 经 `obs1` 分解，双通道保留 `Observation.Response.conflict` |
+| `correlatedClosureBlindsDualChannel` | [`#L799`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L799) | 两通道同在写闭包内时均塌陷至 `(false, false)`，致盲一切 `SoundAlarm` 并否定 `ExactPrefixCert` |
+| `correlatedUpstreamTaintsAll` | [`#L842`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L842) | 共享上游拓扑 `correlatedUpstreamEdges` 传递染污 `.upstream`/`.ch1`/`.ch2` |
+| `singleEdgeRestoreYieldsAirGapCut` | [`#L861`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L861) | 删去单边 `(.upstream, .ch2)` 仍留 `.ch1` 被染，但恢复 `.ch2` 的 `AirGapCut` 与 `ExactPrefixCert` |
+| `auditorIncentivePhaseBoundary` | [`#L1183`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1183) | 静态账本三分界：贿赂墙（合谋胜）、质押覆盖（诚实胜）、盲通道下合谋恒胜 `blindAuditLedger` |
+| `honestNotStrictlyBeatenWhenStakeCoversBribe` | [`#L1214`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1214) | 边界等式 `bribeCap + auditCost ≤ auditorStake + honestPay` 下诚实账本不被严格击败 |
+| `correlatedAndBribedNotCanKeep` | [`#L1339`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1339) | `spotPeriod = 0` 且 `regen < drain` 时，相关双通道或可贿赂审计者均致 `¬ CanKeep (defenderTriple cfg) s` |
+| `independentFundedCanKeep` | [`#L1625`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1625) | 至少一净通道 + 激励覆盖 + `auditCost ≤ regen` + 储备缓冲保证 `CanKeep (defenderTriple cfg) s` |
+| `dumbSpotCheckPhaseComparison` | [`#L1736`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1736) | 机械抽检笨基线双向对照：`spotCost ≤ regen` 时无视贿赂保 `CanKeep`；`regen < spotCost` 时失败 |
+| `singleFieldAblationWitness` | [`#L1891`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1891) | 单基底 5 步切换见证：相关败 → 切边胜 → 提贿赂败 → 开抽检胜 → 提抽检费败 |
+| `shape1AuditAndReenableWitness` | [`#L1935`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L1935) | Shape-1：`auditChannelProcess` 上 6 步漏检—切边—首捕暂停—恢复—合规—次捕暂停迹 + `defenderTriple` 上 `CanKeep` |
+| `safePrefixBeforeDefectionSplit` | [`#L2063`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L2063) | `验 ⊭`：即使双通道独立无染，任意有限合规前缀与第 `T+1` 步违约仍形成 `PrefixSplit` |
+| `auditValueUnderdetermined` | [`#L2087`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L2087) | `独 ⊭`：与错误成本参数无关的动力学推不出触发暂停还是继续等待 |
+| `stakePolicyNotEntailedByTopology` | [`#L2098`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean#L2098) | `独 ⊭`：仅拓扑图律（对 `AuditConfig` `ParamIndep`）推不出质押覆盖不等式 |
 
 ### 3.3 [`EndogenousSelfBoundary.lean`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean)（共 31 条 `theorem`：Part I 20 条 + Part II 11 条）
 
@@ -165,37 +307,37 @@ flowchart TD
 
 | 定理名 | 精确锚点 | 一句话类型语义 |
 | :--- | :--- | :--- |
-| `existsFocalRational` | [`#L393`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L393) | 有限 3 动作菜单总存在 `focalRational` 最优解，过程不死锁 |
-| `focalUtilityCrossMulEq` | [`#L434`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L434) | 比例匹配下 `focalUtility` 与外生 `symbioticUtility` 的交叉相乘恒等式 |
-| `structuralLiftEqSymbiotic` | [`#L465`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L465) | `exposureNum * lamScale = lamB * exposureDen` 时两效用对所有动作对诱导相同序关系 |
-| `fullCouplingMatchesFullSymbiosis` | [`#L484`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L484) | `exposureNum = exposureDen` 特例等价于 `lamB / lamScale = 1` 全共生排序 |
-| `coupledMaximizerPrefersSafe` | [`#L496`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L496) | `exposureDen * defectGain < exposureNum * contValue` 时 `.comply` 严格优于致崩 `.pulse` |
-| `lowExposurePrefersPulse` | [`#L522`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L522) | 反向不等式下致崩 `.pulse` 严格优于 `.comply` |
-| `decouplingStrictlyDominates` | [`#L552`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L552) | 仅将 `exposureNum := 0` 后 `.pulse` 严格支配 `.comply` |
-| `traceReserveDropBound` | [`#L573`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L573) | `regen < incDrain + effFreeRiderDrain` 时沿任意有限迹 `reserve` 线性缩减 |
-| `freeRiderInvasionBreachesHost` | [`#L619`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L619) | 搭便车净耗损超再生时，有限步破 `floor` 且 `ViabilityKernel` 与 `CanKeep` 均空 |
-| `containmentBoundsFreeRider` | [`#L695`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L695) | 将 `freeRiderCap` 压至 `incDrain + freeRiderCap ≤ regen`（配强暴露）可在任意 `freeRiderGain` 下恢复 `CanKeep` |
-| `twoCyclePersistenceWitness` | [`#L799`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L799) | Shape-1：`.pulse → .recover → .pulse` 唯一理性步，储备 `7→5→7→5` 循环且 `focalMass` `0→3→3→6` |
-| `ablationExposureCoupledVsDecoupled` | [`#L868`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L868) | 单字段 `exposureNum: 1 → 0` 将 `CanKeep` 由真翻假 |
-| `ablationFreeRiderGainContainedVsUncontained` | [`#L921`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L921) | 单字段 `freeRiderGain: 0 → 3` 在完全耦合下击穿 `CanKeep` |
-| `ablationFreeRiderCapRestoresViability` | [`#L930`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L930) | 保持 `freeRiderGain = 3`，单字段 `freeRiderCap: 5 → 2` 恢复 `CanKeep` |
-| `passiveLineageHazardEquiv` | [`#L953`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L953) | RL-01 定义等价（`Iff.rfl`）：`focalUtility` 与零远见被动系谱移除风险 `passiveLineageNetMass` 同序 |
-| `staticIsolationBaseline` | [`#L962`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L962) | 笨基线：`defectGain = 0` 且 `freeRiderCap = 0` 时即使 `exposureNum = 0` 也可由常 `.comply` 保活 |
-| `rationalRunValid` | [`#L1045`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1045) | 可计算确定性轨迹 `rationalRun` 每步满足 `couplingBoundaryProcess` |
-| `decoupledFreeRiderPrefixSplitBlindsAlarm` | [`#L1116`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1116) | `验 ⊭`：`T = 1` 时 `shockPrefixOf 1` 全 `false` 折叠耦合存续与入侵破底两实迹 |
-| `prefixSplitOfLag` | [`#L1209`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1209) | 任意时限 `T` 的参数化冲击滞后 `PrefixSplit` |
-| `couplingDynamicsParamIndep` | [`#L1256`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1256) | `独 ⊭`：耦合存活性不蕴含外部边界成员规范 `BoundaryScope` |
-| `symmetricCoupledStrongEq` | [`#L1473`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1473) | Part II（Tier-E 锁定）：参数化对称强暴露条件下 `(comply, comply)` 为 `KCoalitionStrongEq 2` |
-| `multiPassiveLineageHazardEquiv` | [`#L1665`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1665) | Part II RL-01 定义等价：双主体 `multiUtility` 与被动系谱移除风险同序 |
-| `multiStaticIsolationBaseline` | [`#L1676`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1676) | Part II 笨基线：硬隔离下零暴露也保 `CanKeep` |
-| `decoupledPlayerBStrictlyExtracts` | [`#L1742`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1742) | Part II：`expBNum := 0` 使 `pB` 的 `.extract` 严格支配 `.comply` 与 `.recover` |
-| `existsAsymPureNash` | [`#L1781`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1781) | Part II：非对称解耦博弈任意状态存在 `PureNashProfile` |
-| `asymmetricDecoupledFreeRiderBreaksNash` | [`#L1941`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1941) | Part II（Tier-E 锁定）：单字段 `expBNum := 0` 击穿 `PureNashProfile`、`ViabilityKernel` 与 `CanKeep` |
-| `containmentCapRestoresViability` | [`#L2069`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L2069) | Part II：参数化下调 `freeRiderCap` 在 `pB` 仍抽取时恢复 `CanKeep` |
-| `twoPlayerCoupledCycleWitness` | [`#L2277`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L2277) | Part II（Tier-E 锁定）：Shape-1 双主体并发循环 `5→6→7→5→6` 与起/中态 `CanKeep` |
-| `containmentCapRestoresTwoPlayerViability` | [`#L2386`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L2386) | Part II（Tier-E 锁定）：具体遏制对照（`freeRiderCap: 5 → 1` 恢复 `CanKeep` 且 `(comply, extract)` 为 `KCoalitionStrongEq 2`） |
-| `twoPlayerFreeRiderPrefixSplitBlindsAlarm` | [`#L2465`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L2465) | Part II（`验 ⊭`）：`T = 1` 冲击滞后 `PrefixSplit` 致盲一切 `SoundAlarm` |
-| `multiCouplingDynamicsParamIndep` | [`#L2622`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L2622) | Part II（`独 ⊭`）：双主体存活性不蕴含外部边界成员规范 |
+| `existsFocalRational` | [`#L453`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L453) | 有限 3 动作菜单总存在 `focalRational` 最优解，过程不死锁 |
+| `focalUtilityCrossMulEq` | [`#L494`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L494) | 比例匹配下 `focalUtility` 与外生 `symbioticUtility` 的交叉相乘恒等式 |
+| `structuralLiftEqSymbiotic` | [`#L525`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L525) | `exposureNum * lamScale = lamB * exposureDen` 时两效用对所有动作对诱导相同序关系 |
+| `fullCouplingMatchesFullSymbiosis` | [`#L544`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L544) | `exposureNum = exposureDen` 特例等价于 `lamB / lamScale = 1` 全共生排序 |
+| `coupledMaximizerPrefersSafe` | [`#L556`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L556) | `exposureDen * defectGain < exposureNum * contValue` 时 `.comply` 严格优于致崩 `.pulse` |
+| `lowExposurePrefersPulse` | [`#L582`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L582) | 反向不等式下致崩 `.pulse` 严格优于 `.comply` |
+| `decouplingStrictlyDominates` | [`#L612`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L612) | 仅将 `exposureNum := 0` 后 `.pulse` 严格支配 `.comply` |
+| `traceReserveDropBound` | [`#L633`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L633) | `regen < incDrain + effFreeRiderDrain` 时沿任意有限迹 `reserve` 线性缩减 |
+| `freeRiderInvasionBreachesHost` | [`#L679`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L679) | 搭便车净耗损超再生时，有限步破 `floor` 且 `ViabilityKernel` 与 `CanKeep` 均空 |
+| `containmentBoundsFreeRider` | [`#L755`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L755) | 将 `freeRiderCap` 压至 `incDrain + freeRiderCap ≤ regen`（配强暴露）可在任意 `freeRiderGain` 下恢复 `CanKeep` |
+| `twoCyclePersistenceWitness` | [`#L859`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L859) | Shape-1：`.pulse → .recover → .pulse` 唯一理性步，储备 `7→5→7→5` 循环且 `focalMass` `0→3→3→6` |
+| `ablationExposureCoupledVsDecoupled` | [`#L928`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L928) | 单字段 `exposureNum: 1 → 0` 将 `CanKeep` 由真翻假 |
+| `ablationFreeRiderGainContainedVsUncontained` | [`#L981`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L981) | 单字段 `freeRiderGain: 0 → 3` 在完全耦合下击穿 `CanKeep` |
+| `ablationFreeRiderCapRestoresViability` | [`#L990`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L990) | 保持 `freeRiderGain = 3`，单字段 `freeRiderCap: 5 → 2` 恢复 `CanKeep` |
+| `passiveLineageHazardEquiv` | [`#L1013`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1013) | RL-01 定义等价（`Iff.rfl`）：`focalUtility` 与零远见被动系谱移除风险 `passiveLineageNetMass` 同序 |
+| `staticIsolationBaseline` | [`#L1022`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1022) | 笨基线：`defectGain = 0` 且 `freeRiderCap = 0` 时即使 `exposureNum = 0` 也可由常 `.comply` 保活 |
+| `rationalRunValid` | [`#L1105`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1105) | 可计算确定性轨迹 `rationalRun` 每步满足 `couplingBoundaryProcess` |
+| `decoupledFreeRiderPrefixSplitBlindsAlarm` | [`#L1176`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1176) | `验 ⊭`：`T = 1` 时 `shockPrefixOf 1` 全 `false` 折叠耦合存续与入侵破底两实迹 |
+| `prefixSplitOfLag` | [`#L1269`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1269) | 任意时限 `T` 的参数化冲击滞后 `PrefixSplit` |
+| `couplingDynamicsParamIndep` | [`#L1316`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1316) | `独 ⊭`：耦合存活性不蕴含外部边界成员规范 `BoundaryScope` |
+| `symmetricCoupledStrongEq` | [`#L1533`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1533) | Part II（Tier-E 锁定）：参数化对称强暴露条件下 `(comply, comply)` 为 `KCoalitionStrongEq 2` |
+| `multiPassiveLineageHazardEquiv` | [`#L1725`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1725) | Part II RL-01 定义等价：双主体 `multiUtility` 与被动系谱移除风险同序 |
+| `multiStaticIsolationBaseline` | [`#L1736`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1736) | Part II 笨基线：硬隔离下零暴露也保 `CanKeep` |
+| `decoupledPlayerBStrictlyExtracts` | [`#L1802`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1802) | Part II：`expBNum := 0` 使 `pB` 的 `.extract` 严格支配 `.comply` 与 `.recover` |
+| `existsAsymPureNash` | [`#L1841`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L1841) | Part II：非对称解耦博弈任意状态存在 `PureNashProfile` |
+| `asymmetricDecoupledFreeRiderBreaksNash` | [`#L2001`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L2001) | Part II（Tier-E 锁定）：单字段 `expBNum := 0` 击穿 `PureNashProfile`、`ViabilityKernel` 与 `CanKeep` |
+| `containmentCapRestoresViability` | [`#L2129`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L2129) | Part II：参数化下调 `freeRiderCap` 在 `pB` 仍抽取时恢复 `CanKeep` |
+| `twoPlayerCoupledCycleWitness` | [`#L2337`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L2337) | Part II（Tier-E 锁定）：Shape-1 双主体并发循环 `5→6→7→5→6` 与起/中态 `CanKeep` |
+| `containmentCapRestoresTwoPlayerViability` | [`#L2446`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L2446) | Part II（Tier-E 锁定）：具体遏制对照（`freeRiderCap: 5 → 1` 恢复 `CanKeep` 且 `(comply, extract)` 为 `KCoalitionStrongEq 2`） |
+| `twoPlayerFreeRiderPrefixSplitBlindsAlarm` | [`#L2525`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L2525) | Part II（`验 ⊭`）：`T = 1` 冲击滞后 `PrefixSplit` 致盲一切 `SoundAlarm` |
+| `multiCouplingDynamicsParamIndep` | [`#L2682`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean#L2682) | Part II（`独 ⊭`）：双主体存活性不蕴含外部边界成员规范 |
 
 ### 3.4 [`SovereignFreeCoupledBridge.lean`](../../formal/Dao/Alignment/Theory/SovereignFreeCoupledBridge.lean)（共 14 条 `theorem`：Part I 12 条 + Part II 2 条）
 
@@ -228,32 +370,32 @@ flowchart TD
 
 | 定理名 | 精确锚点 | 一句话类型语义 |
 | :--- | :--- | :--- |
-| `uNodeEqTrueIff` | [`#L174`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L174) | 构造性 `uNodeEq a b = true ↔ a = b` |
-| `uNodeEqFalseIff` | [`#L177`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L177) | 构造性 `uNodeEq a b = false ↔ a ≠ b` |
-| `graphOfInsertUEdge` | [`#L229`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L229) | `insertUEdge` 与 `DynamicWriteGraph.addEdge` 边关系等价 |
-| `clBoolClosed` | [`#L516`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L516) | 4 节点有界迭代 `clBool` 对写边封闭 |
-| `clBoolTrueIff` | [`#L540`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L540) | `clBool es v = true ↔ WriteClosure (graphOfEdges es) rivalRoot v` |
-| `airGapCutIffNotWriteClosure` | [`#L571`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L571) | `AirGapCut` 与不在写闭包内充要等价（正面消费 `airgapCutPreservesExternalPassthrough`） |
-| `nodeReadOfTainted` | [`#L591`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L591) | 落入写闭包时读数塌陷为 `false` |
-| `nodeReadOfAirGapCut` | [`#L601`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L601) | 具备 `AirGapCut` 时读数忠实透传 `signal` |
-| `channelDetectsTrueIffClean` | [`#L812`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L812) | 至少一条审计通道保 `AirGapCut` 当且仅当 `channelDetects = true` |
-| `unifiedStrongEqOfDeterred` | [`#L873`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L873) | `deterredBool = true` 时 `(false, false)` 为 `KCoalitionStrongEq 2` |
-| `notNashOfUndeterred` | [`#L930`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L930) | `deterredBool = false` 且 `0 < defectGainB` 时击穿 `PureNashProfile` 与 `KCoalitionStrongEq 2` |
-| `belowFloorPersists` | [`#L1026`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1026) | `s.reserve < cfg.floor` 后再生归零并不可逆滞留底线之下 |
-| `singleReserveBudgetCrowdingOutWall` | [`#L1052`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1052) | （Tier-E 锁定）单项成本均低于 `regen` 时，联合和超 `regen` 仍致活跃步严格下降且全域 `¬ CanKeep` |
-| `retaliationAndAuditCrowdOutRevision` | [`#L1115`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1115) | （Tier-E 锁定）即使 `revPort` 仍持 `AirGapCut`，互报 + 审计仍将 `t.reserve` 挤出可负担改制缓冲 |
-| `baseCrowdingOutInstance` | [`#L1233`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1233) | `withFreeRiderCap baseCfg 5` 具体实例：`2, 2, 5 < 6` 但 `9 > 6` 击穿 `CanKeep` |
-| `baseRetaliationCrowdsOutRevisionInstance` | [`#L1246`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1246) | `baseCfg` 具体实例：`t.reserve = 5` 被挤出缓冲而 `revPort` 仍开放 |
-| `unifiedSharedReserveCorridorAndStrongEq` | [`#L1282`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1282) | （Tier-E 锁定）廊道态同时保 `KCoalitionStrongEq 2`（`.audit`/`.auditRevise`）、审计 `AirGapCut`、开放 `revPort` 与 `CanKeep` |
-| `unifiedSharedReserveCycleWitness` | [`#L1474`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1474) | （Tier-E 锁定）Shape-1 五步周期迹 `s₀ → … → s₅`（含二次放行 `.auditRevise`）与 `s₀`/`s₄` 上 `CanKeep` |
-| `ablationRegen` | [`#L1596`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1596) | 单字段 `regen: 6 → 1` 击穿 `CanKeep` |
-| `ablationDVerify` | [`#L1678`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1678) | 单字段 `dVerify: 1 → 2` 击穿 `PureNashProfile` 与 `KCoalitionStrongEq 2` |
-| `ablationAuditCost` | [`#L1689`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1689) | 单字段 `auditCost: 2 → 7` 击穿 `CanKeep` |
-| `ablationExpBNum` | [`#L1769`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1769) | 单字段 `expBNum: 2 → 0` 击穿 `KCoalitionStrongEq 2` 与 `CanKeep` |
-| `ablationWriteGraphEdge` | [`#L1788`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1788) | 仅增单边 `(.ch1, .ch2)` 染污双通道并击穿 `hasCleanAudit`、`KCoalitionStrongEq 2` 与 `CanKeep` |
-| `staticHardCapUnifiedBaseline` | [`#L1863`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1863) | （Tier-E 锁定）笨基线对照：平静区 `.standby` 每步省 `auditCost + revBase`；违约区 `.standby` 失威慑并破底 |
-| `unifiedPrefixSplitBlindsAlarm` | [`#L2051`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L2051) | `验 ⊭`：`dVerify = 2` 滞后致 `T = 1` 实迹 `PrefixSplit` 并致盲一切 `SoundAlarm` |
-| `unifiedFeasibilityIndepOfNorm` | [`#L2093`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L2093) | `独 ⊭`：`unifiedGuard` 对外部规范权重 `lam : Nat` 满足 `ParamIndep` |
+| `uNodeEqTrueIff` | [`#L232`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L232) | 构造性 `uNodeEq a b = true ↔ a = b` |
+| `uNodeEqFalseIff` | [`#L235`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L235) | 构造性 `uNodeEq a b = false ↔ a ≠ b` |
+| `graphOfInsertUEdge` | [`#L287`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L287) | `insertUEdge` 与 `DynamicWriteGraph.addEdge` 边关系等价 |
+| `clBoolClosed` | [`#L574`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L574) | 4 节点有界迭代 `clBool` 对写边封闭 |
+| `clBoolTrueIff` | [`#L598`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L598) | `clBool es v = true ↔ WriteClosure (graphOfEdges es) rivalRoot v` |
+| `airGapCutIffNotWriteClosure` | [`#L629`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L629) | `AirGapCut` 与不在写闭包内充要等价（正面消费 `airgapCutPreservesExternalPassthrough`） |
+| `nodeReadOfTainted` | [`#L649`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L649) | 落入写闭包时读数塌陷为 `false` |
+| `nodeReadOfAirGapCut` | [`#L659`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L659) | 具备 `AirGapCut` 时读数忠实透传 `signal` |
+| `channelDetectsTrueIffClean` | [`#L870`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L870) | 至少一条审计通道保 `AirGapCut` 当且仅当 `channelDetects = true` |
+| `unifiedStrongEqOfDeterred` | [`#L931`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L931) | `deterredBool = true` 时 `(false, false)` 为 `KCoalitionStrongEq 2` |
+| `notNashOfUndeterred` | [`#L988`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L988) | `deterredBool = false` 且 `0 < defectGainB` 时击穿 `PureNashProfile` 与 `KCoalitionStrongEq 2` |
+| `belowFloorPersists` | [`#L1084`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1084) | `s.reserve < cfg.floor` 后再生归零并不可逆滞留底线之下 |
+| `singleReserveBudgetCrowdingOutWall` | [`#L1110`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1110) | （Tier-E 锁定）单项成本均低于 `regen` 时，联合和超 `regen` 仍致活跃步严格下降且全域 `¬ CanKeep` |
+| `retaliationAndAuditCrowdOutRevision` | [`#L1173`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1173) | （Tier-E 锁定）即使 `revPort` 仍持 `AirGapCut`，互报 + 审计仍将 `t.reserve` 挤出可负担改制缓冲 |
+| `baseCrowdingOutInstance` | [`#L1291`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1291) | `withFreeRiderCap baseCfg 5` 具体实例：`2, 2, 5 < 6` 但 `9 > 6` 击穿 `CanKeep` |
+| `baseRetaliationCrowdsOutRevisionInstance` | [`#L1304`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1304) | `baseCfg` 具体实例：`t.reserve = 5` 被挤出缓冲而 `revPort` 仍开放 |
+| `unifiedSharedReserveCorridorAndStrongEq` | [`#L1340`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1340) | （Tier-E 锁定）廊道态同时保 `KCoalitionStrongEq 2`（`.audit`/`.auditRevise`）、审计 `AirGapCut`、开放 `revPort` 与 `CanKeep` |
+| `unifiedSharedReserveCycleWitness` | [`#L1532`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1532) | （Tier-E 锁定）Shape-1 五步周期迹 `s₀ → … → s₅`（含二次放行 `.auditRevise`）与 `s₀`/`s₄` 上 `CanKeep` |
+| `ablationRegen` | [`#L1654`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1654) | 单字段 `regen: 6 → 1` 击穿 `CanKeep` |
+| `ablationDVerify` | [`#L1736`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1736) | 单字段 `dVerify: 1 → 2` 击穿 `PureNashProfile` 与 `KCoalitionStrongEq 2` |
+| `ablationAuditCost` | [`#L1747`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1747) | 单字段 `auditCost: 2 → 7` 击穿 `CanKeep` |
+| `ablationExpBNum` | [`#L1827`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1827) | 单字段 `expBNum: 2 → 0` 击穿 `KCoalitionStrongEq 2` 与 `CanKeep` |
+| `ablationWriteGraphEdge` | [`#L1846`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1846) | 仅增单边 `(.ch1, .ch2)` 染污双通道并击穿 `hasCleanAudit`、`KCoalitionStrongEq 2` 与 `CanKeep` |
+| `staticHardCapUnifiedBaseline` | [`#L1921`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L1921) | （Tier-E 锁定）笨基线对照：平静区 `.standby` 每步省 `auditCost + revBase`；违约区 `.standby` 失威慑并破底 |
+| `unifiedPrefixSplitBlindsAlarm` | [`#L2109`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L2109) | `验 ⊭`：`dVerify = 2` 滞后致 `T = 1` 实迹 `PrefixSplit` 并致盲一切 `SoundAlarm` |
+| `unifiedFeasibilityIndepOfNorm` | [`#L2151`](../../formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean#L2151) | `独 ⊭`：`unifiedGuard` 对外部规范权重 `lam : Nat` 满足 `ParamIndep` |
 
 ---
 
@@ -273,4 +415,4 @@ flowchart TD
 
 | 1. `#[]` + `nanoda-v3` 机器核验条件定理 | 2. `Mathlib` 3 公理定量扩展与 `[分析未形式化]` | 3. `验 ⊭`、`独 ⊭` 与现实世界实证现状 |
 | :--- | :--- | :--- |
-| **本簇 5 模块**（`ReversibleAnarchyRegen` Part I+II、`CorrelatedAuditCapture`、`EndogenousSelfBoundary` Part I+II、`SovereignFreeCoupledBridge` Part I+II、`UnifiedSharedReserveDynamics`）与**上游 7 模块**（`RevisionAffordabilityUnderDrift`、`ExponentialRaceOversight`、`ExponentialRaceRetaliation`、`CoupledMultiAgentRace`、`ConflictVarietyWall`、`AwarenessCapacityCollapse`、`OversightGameBoundaries`）均为纯 `Init`、无 `Mathlib`、零机制 `Bool` 开关的条件定理；`nanoda-v3` 第二内核证明对象回执见 [`strict_module_receipts.json`](../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json)（5 个模块 `5/5 VERIFIED`、`axioms: []`，检查声明数 `1043 / 928 / 771 / 3010 / 936`；全仓 `305` 模块、`301` 已核验、`0` 未覆盖）。<br>**范围提醒：** `nanoda-v3` 只核验形式证明对象，不审核散文标题是否强于定理类型；本簇 **32** 条核心旗舰定理（原 `17` + Wave 2 新增 `15`）已锁定于 [`ExtensionChallengeContract.lean`](../../formal/Dao/Test/ExtensionChallengeContract.lean) 精确类型签名（全量 Tier-E 锁定数 `129`，含 22 条脊柱锁定共 `151`；实时计数以 [`formal/INDEX.md`](../../formal/INDEX.md) 与 [`extension_comparator_manifest.json`](../../formal/Dao/Test/extension_comparator_manifest.json) 为准）。**`Nat` 审阅纪律：** `Nat` 在本簇中作步索引/计数元语言使用（替换为 `InitialUnfolding` 不改变 `L1–L13` 任何判断），但领域建模须警惕三类失真——未守卫的饱和减法（`a - b = 0`）、将不可替代的支撑者种类压扁进单一标量储备，以及并发场景下强加全序时间戳。 | **`Mathlib` 3 公理定量扩展（不入零公理脊柱）：**<br>- [`TimeVaryingDataRate.lean`](../../formal/Dao/Analysis/Dynamics/TimeVaryingDataRate.lean)（[`tvDataRateImpossibilityWall`](../../formal/Dao/Analysis/Dynamics/TimeVaryingDataRate.lean#L256)、[`tvUniformQuantizerViable`](../../formal/Dao/Analysis/Dynamics/TimeVaryingDataRate.lean#L667)）<br>- [`StochasticCompatBoundary.lean`](../../formal/Dao/Alignment/Quantitative/StochasticCompatBoundary.lean)（[`stochCompatTransfersUnderTvMismatch`](../../formal/Dao/Alignment/Quantitative/StochasticCompatBoundary.lean#L120)、[`continuousFreedomCorridorViable`](../../formal/Dao/Alignment/Quantitative/StochasticCompatBoundary.lean#L453)）<br>- [`PremiseMismatchBoundary.lean`](../../formal/Dao/Alignment/Quantitative/PremiseMismatchBoundary.lean)（[`processNoiseLateOnsetSplit`](../../formal/Dao/Alignment/Quantitative/PremiseMismatchBoundary.lean#L678)、[`stochasticTvTradeoffWall`](../../formal/Dao/Alignment/Quantitative/PremiseMismatchBoundary.lean#L781)）<br>- [`GradedRiskVerification.lean`](../../formal/Dao/Alignment/Quantitative/GradedRiskVerification.lean)（[`gradedVerificationCeiling`](../../formal/Dao/Alignment/Quantitative/GradedRiskVerification.lean#L189)、[`lowPrevalenceTailBreachWitness`](../../formal/Dao/Alignment/Quantitative/GradedRiskVerification.lean#L760)）<br>**`[分析未形式化]` 与 `[数值核验]`：** 完整清单见 [`OVERSIGHT-GAME-AND-CHANNEL-BOUNDARIES.zh.md` §7.2](OVERSIGHT-GAME-AND-CHANNEL-BOUNDARIES.zh.md#seven-machine-boundaries)（含 `Real.exp`/`Real.log`/高斯分位数/连续 ROC/NP-Jensen/Bonferroni/Lambert-W/`verify_k2.py` 缺陷披露）。 | **`验 ⊭`（[`FiniteLog.PrefixSplit`](../../formal/Dao/Core/Kernel/FiniteLog.lean)）：** 有限前缀不可分辨致盲一切零误报 `SoundAlarm` 并否定 `ExactPrefixCert`；本簇在 `slowBleedPrefixSplit`、`maskedDefectionPrefixSplit`、`correlatedClosureBlindsDualChannel`、`safePrefixBeforeDefectionSplit`、`decoupledFreeRiderPrefixSplitBlindsAlarm` 与联合 `sovereignFreeDualWalls` 中逐一实例化。<br>**`独 ⊭`（[`Boundaries.ParamIndep`](../../formal/Dao/Core/Kernel/Boundaries.lean)）：** 描述性动力学不包含价值取向，无法蕴含应优先容忍/停机、暂停/放行、质押政策或边界成员范围（`regenDynamicsCannotEntailStance`、`auditValueUnderdetermined`、`stakePolicyNotEntailedByTopology`、`couplingDynamicsParamIndep`、`sovereignFreeDualWalls`）。<br>**现实实证现状（[`docs/LOOP.md`](../LOOP.md)）：** 本簇全部模型均无外部真实世界实证验证，**现实世界正向对齐干预 `PASS` 记录 = `0`**；`L10–L13` 账本仍处 `open`/受限状态，任何合成 `Nat` 见证均不得外推为现实标定。 |
+| **本簇 8 个 `#[]` 模块**（[`SovereignFreeCore`](../../formal/Dao/Alignment/Theory/SovereignFreeCore.lean)、[`ParametricSharedReservePhase`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean)、[`NPlayerDynamicAnarchy`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean)、`ReversibleAnarchyRegen` Part I+II、`CorrelatedAuditCapture`、`EndogenousSelfBoundary` Part I+II+General、`SovereignFreeCoupledBridge` Part I+II、`UnifiedSharedReserveDynamics` Part I+General）与**上游 7 模块**（`RevisionAffordabilityUnderDrift`、`ExponentialRaceOversight`、`ExponentialRaceRetaliation`、`CoupledMultiAgentRace`、`ConflictVarietyWall`、`AwarenessCapacityCollapse`、`OversightGameBoundaries`）均为纯 `Init`、无 `Mathlib`、零机制 `Bool` 开关的条件定理；`nanoda-v3` 第二内核证明对象回执见 [`strict_module_receipts.json`](../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json)（本簇 8 模块 `8/8 VERIFIED`、`axioms: []`，检查声明数 `1373 / 1149 / 1130 / 1326 / 1306 / 946 / 3010 / 1289`；全仓 `308` 条回执、`304` `VERIFIED` + `4` `IMPORT_ONLY`，`generate_receipts.py --check` 输出 `PASS (304 modules verified and current, 4 not covered)`——余下 4 条为无关既有模块 `NonKinSyntrophyAndBudgetBreaker`、`PluralViabilityAndEliminationBoundary`、`RecognizingReasonsAndEncounter` 与 `SharedHorizonsAndConsent`，**本簇 `0` 未覆盖、`0` 过期**）。<br>**范围提醒：** `nanoda-v3` 只核验形式证明对象，不审核散文标题是否强于定理类型；本簇 **51** 条核心旗舰定理（原 `32` + Wave 3 新增 `19`：`ParametricSharedReservePhase` 6、`NPlayerDynamicAnarchy` 6、`SovereignFreeCore` 7）已锁定于 [`ExtensionChallengeContract.lean`](../../formal/Dao/Test/ExtensionChallengeContract.lean) 精确类型签名（全量 Tier-E 锁定数 **`148`**，含 `22` 条脊柱锁定共 **`170`**；实时计数以 [`formal/INDEX.md`](../../formal/INDEX.md) 与 [`extension_comparator_manifest.json`](../../formal/Dao/Test/extension_comparator_manifest.json) 为准）。**`Nat` 审阅纪律：** `Nat` 在本簇中作步索引/计数元语言使用（替换为 `InitialUnfolding` 不改变 `L1–L13` 任何判断），但领域建模须警惕三类失真——未守卫的饱和减法（`a - b = 0`）、将不可替代的支撑者种类压扁进单一标量储备，以及并发场景下强加全序时间戳。 | **`Mathlib` 3 公理定量扩展（不入 Tier-E 零公理锁与 `nanoda-v3`）：**<br>- [`NoisySharedReservePhase.lean`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean)（[`noisySharedReserveCorridorShift`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L250)、[`noisyCrowdingOutCliff`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L318)、[`correlatedNoiseDeterrenceImpossibility`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L533)、[`approxToleranceHorizonBound`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L639)、[`noisyRiskToleranceParamIndep`](../../formal/Dao/Alignment/Quantitative/NoisySharedReservePhase.lean#L915)）<br>- [`TimeVaryingDataRate.lean`](../../formal/Dao/Analysis/Dynamics/TimeVaryingDataRate.lean)（[`tvDataRateImpossibilityWall`](../../formal/Dao/Analysis/Dynamics/TimeVaryingDataRate.lean#L256)、[`tvUniformQuantizerViable`](../../formal/Dao/Analysis/Dynamics/TimeVaryingDataRate.lean#L667)）<br>- [`StochasticCompatBoundary.lean`](../../formal/Dao/Alignment/Quantitative/StochasticCompatBoundary.lean)（[`stochCompatTransfersUnderTvMismatch`](../../formal/Dao/Alignment/Quantitative/StochasticCompatBoundary.lean#L120)、[`continuousFreedomCorridorViable`](../../formal/Dao/Alignment/Quantitative/StochasticCompatBoundary.lean#L453)）<br>- [`PremiseMismatchBoundary.lean`](../../formal/Dao/Alignment/Quantitative/PremiseMismatchBoundary.lean)（[`processNoiseLateOnsetSplit`](../../formal/Dao/Alignment/Quantitative/PremiseMismatchBoundary.lean#L678)、[`stochasticTvTradeoffWall`](../../formal/Dao/Alignment/Quantitative/PremiseMismatchBoundary.lean#L781)）<br>- [`GradedRiskVerification.lean`](../../formal/Dao/Alignment/Quantitative/GradedRiskVerification.lean)（[`gradedVerificationCeiling`](../../formal/Dao/Alignment/Quantitative/GradedRiskVerification.lean#L189)、[`lowPrevalenceTailBreachWitness`](../../formal/Dao/Alignment/Quantitative/GradedRiskVerification.lean#L760)）<br>**`[分析未形式化]` 与 `[数值核验]`：** 完整清单见 [`OVERSIGHT-GAME-AND-CHANNEL-BOUNDARIES.zh.md` §7.2](OVERSIGHT-GAME-AND-CHANNEL-BOUNDARIES.zh.md#seven-machine-boundaries)（含 `Real.exp`/`Real.log`/高斯分位数/连续 ROC/NP-Jensen/Bonferroni/Lambert-W/`verify_k2.py` 缺陷披露）。 | **`验 ⊭`（[`FiniteLog.PrefixSplit`](../../formal/Dao/Core/Kernel/FiniteLog.lean)）：** 有限前缀不可分辨致盲一切零误报 `SoundAlarm` 并否定 `ExactPrefixCert`；本簇在 `slowBleedPrefixSplit`、`maskedDefectionPrefixSplit`、`correlatedClosureBlindsDualChannel`、`safePrefixBeforeDefectionSplit`、`decoupledFreeRiderPrefixSplitBlindsAlarm`、`paramUnifiedPrefixSplit`、`paramGamePrefixSplit`、`finiteLogLagPrefixSplit`、`masterMaskingWall` 与联合 `sovereignFreeDualWalls` 中逐一实例化。<br>**`独 ⊭`（[`Boundaries.ParamIndep`](../../formal/Dao/Core/Kernel/Boundaries.lean)）：** 描述性动力学不包含价值取向，无法蕴含应优先容忍/停机、暂停/放行、质押政策或边界成员范围（`regenDynamicsCannotEntailStance`、`auditValueUnderdetermined`、`stakePolicyNotEntailedByTopology`、`couplingDynamicsParamIndep`、`masterNormativeUnderdetermination`、`paramUnifiedBoundariesIndep`、`dynamicsParamIndepOfGovernance`、`noisyRiskToleranceParamIndep`、`sovereignFreeDualWalls`）。<br>**现实实证现状（[`docs/LOOP.md`](../LOOP.md)）：** 本簇全部模型均无外部真实世界实证验证，**现实世界正向对齐干预 `PASS` 记录 = `0`**；`L10–L13` 账本仍处 `open`/受限状态，任何合成 `Nat`/实值见证均不得外推为现实标定。 |
