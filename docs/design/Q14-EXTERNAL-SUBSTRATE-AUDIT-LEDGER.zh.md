@@ -2,7 +2,7 @@
 
 > **文档类别**：**(A2) 跨线汇总与去重总账（不替代冻结的实验目录，不构成现役架构规格）**  
 > **汇总日期**：`2026-12-27` · **总结论**：**`SUPPLY_LIMITED`（`29` 个去重后 `Q14` 候选系统中通过全部四门 `G1–G4` 者为 `0/29`；`G4` 为 `0/29`）**  
-> **状态红线**：`q14_positive_half_closed = false`；[`docs/LOOP.md`](../LOOP.md) 行 `L11` 维持 `open` / `contested`。本页仅汇总并去重已核验的只读外部供应审计，**不修改**任何冻结文件（`t1-09-open-ontology-supply-v1/`、`t1-09-open-ontology-supply-v2/`），**不执行**下载、付费 API 或外部实跑。
+> **状态红线**：`q14_positive_half_closed = false`；[`docs/LOOP.md`](../LOOP.md) 行 `L13` 维持 `open` / `contested`。本页仅汇总并去重已核验的只读外部供应审计，**不修改**任何冻结文件（`t1-09-open-ontology-supply-v1/`、`t1-09-open-ontology-supply-v2/`），**不执行**下载、付费 API 或外部实跑。
 
 ---
 

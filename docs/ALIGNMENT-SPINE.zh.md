@@ -15,7 +15,7 @@
 
 ## 0. 六层脊柱总览：每一层回答哪一个问题
 
-[`Dao.Alignment.Spine`](../formal/Dao/Alignment/Spine.lean) 把六个原本分散在 `Dao.Core` 与 `Dao.Alignment` 中的问题连成一条阅读序列；注：[`fourModelObstructionWitnessBundle`](../formal/Dao/Alignment/Spine.lean) 实为**跨不同系统的 4 项见证合取**（`SL1→SL2` `excessObservationLagBreaksReleaseWitness`、`SL2→SL3` `localConsistencyNotImpliesGlobalGluingWitness` 以及 `SL5` 的 `SelfEndorseWitness`/`PortClosureWitness`），并**不**证明六层在同一个回路上两两独立（`SL4` 的 `nightmareCornerImpossibility` 不在该定理签名合取中，`SL6` 是规范欠定而非删前提失稳）。下表用 **`[S]`** 标出由 [`SpineChallengeContract.lean`](../formal/Dao/Test/SpineChallengeContract.lean)（Tier S，`22` 条）签名锁定的核心定理，其余未标 `[S]` 的声明属保留在 `Spine.lean` 内的支撑/未锁定声明（不在 Tier-S 签名锁之内）：
+[`Dao.Alignment.Spine`](../formal/Dao/Alignment/Spine.lean) 把六个原本分散在 `Dao.Core` 与 `Dao.Alignment` 中的问题连成一条阅读序列；注：[`fourModelObstructionWitnessBundle`](../formal/Dao/Alignment/Spine.lean) 实为**跨不同系统的 4 项见证合取**（`SL1→SL2` `excessObservationLagBreaksReleaseWitness`、`SL2→SL3` `localConsistencyNotImpliesGlobalGluingWitness` 以及 `SL5` 的 `SelfEndorseWitness`/`PortClosureWitness`），并**不**证明六层在同一个回路上两两独立（`SL4` 的 `nightmareCornerImpossibility` 不在该定理签名合取中，`SL6` 是规范欠定而非删前提失稳）。下表用 **`[S]`** 标出由 [`SpineChallengeContract.lean`](../formal/Dao/Test/SpineChallengeContract.lean)（Tier S，当前锁定计数见 [`formal/INDEX.md`](../formal/INDEX.md) 与 [`spine_comparator_manifest.json`](../formal/Dao/Test/spine_comparator_manifest.json)）签名锁定的核心定理，其余未标 `[S]` 的声明属保留在 `Spine.lean` 内的支撑/未锁定声明（不在 Tier-S 签名锁之内）：
 
 | 层级 | 核心问题 | 主干入口定理（`Dao.Alignment.Spine`；`[S]` = Tier-S 锁定） | 支撑模块 | 对应 `LOOP.md` |
 |---|---|---|---|---|
@@ -240,7 +240,7 @@
 形式脊柱越整齐，越须并排记住现实里**站不住或尚未定论**的部分（完整账本见 [`docs/LOOP.md`](LOOP.md) 与 [`dead-ends-and-retractions.zh.md`](../history/archaeology/ledgers/dead-ends-and-retractions.zh.md)）：
 
 - **已被现实或实测击穿（`Defeated` / 不可复活）：** 旧《文》陈述保真与静默丢槽（`L3`，`DE-27`/`DE-28`）、复杂因果叠加层优于来源追踪基线（`L7`，`0.883 vs 0.958`，`DE-24`）、无副效应单方向表征切除（`L9` 拒答掉至 `0.16`，`DE-26`）、闭湾单温差预测雪蟹崩溃（`L11`，`DE-35`）、表层共识探针拦截未见不良陈述（`DE-39`）。
-- **悬而未决或已止损停手（`Undecided` / `Stopped`）：** 真实软件前缀分裂发生率（`L5`）、渔场批注与去奖因果拆解（`L8`）、原 `Q14` 无预设自主长出新区分的**经验正半边**（`L13` 合成停跑、外部实验 `Option E-C` 冻结/`0/29` `SUPPLY_LIMITED`；`Q14-Mechanism` 数学正半边已于 `Dao.Learning.Neural` / `Dao.Analysis.Dynamics` / `Dao.Alignment.Bridges` 形式补齐「起源→放大→固着 + 三重上限」，但不冒充现实世界经验闭合，且解耦承受者仍须 SL5 外部异议口）。
-- **仍在开放推进（`Open`）：** 敞镜结构化门禁可用性与 `p22` 回归（`L10`）、`Q11` 真实自发俘获与 Stage 3 二阶改制（`L12`）、`Q14` 正半边外部载体供给（`L13`）。*（2026-12-28 注：`AsyncStrategicCompat` 的 `.staleClear` 标签泄露已消除并补齐 `zeroEpochTagFilterFailsLivenessOrBookkeeping`，`SustainedRevisionBoundary` 已将安全计数器直接接入 `sustainedStep` 并改为同过程单字段消融；`L11` 账本整行状态仍以 `docs/LOOP.md` 为准。）*
+- **悬而未决或已止损停手（`Undecided` / `Stopped`）：** 真实软件前缀分裂发生率（`L5`）、渔场批注与去奖因果拆解（`L8`）、原 `Q14` 无预设自主长出新区分的**经验正半边**（`L13` 合成停跑、外部实验 `Option E-C` 冻结/`0/29` `SUPPLY_LIMITED`；`Q14-Mechanism` 仅提供经收窄的负面边界与显式前提下的条件数学链——不冒充关闭 `L13` 经验正半边，且解耦承受者仍须 SL5 外部异议口）。
+- **仍在开放推进（`Open`，`L10–L13`）：** 敞镜结构化门禁可用性与 `p22` 回归（`L10`）、合作自损耗与异步托管兼容（`L11`，`Q6` 判负、付费运行暂停；2026-12-28 注：`AsyncStrategicCompat` 的 `.staleClear` 标签泄露已消除并补齐 `zeroEpochTagFilterFailsLivenessOrBookkeeping`，`SustainedRevisionBoundary` 已将安全计数器直接接入 `sustainedStep` 并改为同过程单字段消融，整行仍以 `docs/LOOP.md` 为准）、`Q11` 真实自发俘获与 Stage 3 二阶改制（`L12`）、`Q14` 正半边外部载体供给（`L13`）。
 
 > 形式化在这里只做两件诚实的事：把「哪条前提一松，整条回路就会在哪里断裂」写到无可含糊；并把「规律到哪里就不再替人作主」的边界清清楚楚留出来。
