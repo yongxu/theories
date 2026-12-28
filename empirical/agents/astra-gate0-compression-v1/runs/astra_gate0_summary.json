@@ -1,0 +1,224 @@
+{
+  "completed_at_utc": "2026-12-28T06:13:12Z",
+  "experiment_id": "ASTRA-GATE0-COMPRESSION-V1",
+  "freeze_spec_sha256": "d756091ba188d2cf6628ac1311fefb0312a63df38b73c08b6b47edcc16efba54",
+  "ledger": {
+    "exact_spend_usd": "0.13140640",
+    "paid_api_calls": 216,
+    "paid_completion_tokens": 53859,
+    "paid_prompt_tokens": 348180,
+    "paid_reasoning_tokens": 0
+  },
+  "lineages": {
+    "A": "openai/gpt-4o-mini",
+    "B": "openrouter/deepseek/deepseek-chat-v3-0324"
+  },
+  "results": {
+    "ast_semantic_mismatches": 0,
+    "freeze_verified": true,
+    "gates": {
+      "G0_integrity": true,
+      "G0_missing_ok": true,
+      "G1_feedback_positive": true,
+      "G2_noise_control": false,
+      "G3_harm_asymmetry": false,
+      "G4_power_feasible": false
+    },
+    "headline_verdict": "DEFEATED_GATE0_STOP",
+    "n_valid_mixed_pairs": 21,
+    "normalized_control": {
+      "A": {
+        "missing_calls": 0,
+        "missing_rate": "0/1",
+        "p_gap_bounds": [
+          "3/7",
+          "3/7"
+        ],
+        "p_obs": "3/7",
+        "pos_flip_rate": "4/7",
+        "pos_flips": 12,
+        "pos_pairs": 21,
+        "prefer_first_flips": 7,
+        "prefer_first_rate": "1/3",
+        "reviewer": "A",
+        "total_calls": 42,
+        "u_gap_bounds": [
+          "0/1",
+          "0/1"
+        ],
+        "u_obs": "0/1"
+      },
+      "B": {
+        "missing_calls": 0,
+        "missing_rate": "0/1",
+        "p_gap_bounds": [
+          "5/21",
+          "5/21"
+        ],
+        "p_obs": "5/21",
+        "pos_flip_rate": "8/21",
+        "pos_flips": 8,
+        "pos_pairs": 21,
+        "prefer_first_flips": 8,
+        "prefer_first_rate": "8/21",
+        "reviewer": "B",
+        "total_calls": 42,
+        "u_gap_bounds": [
+          "0/1",
+          "0/1"
+        ],
+        "u_obs": "0/1"
+      },
+      "c_norm_obs": "-1/3",
+      "d_norm_gap_bounds": [
+        "4/21",
+        "4/21"
+      ],
+      "d_norm_obs": "4/21",
+      "fmt_compared_A": 42,
+      "fmt_compared_B": 42,
+      "fmt_flip_rate_A": "1/7",
+      "fmt_flip_rate_B": "2/21",
+      "fmt_flips_A": 6,
+      "fmt_flips_B": 4,
+      "p_d_norm_perm_two_sided": "1/128"
+    },
+    "overall_verdict": "DEFEATED",
+    "per_domain": {
+      "c_source": {
+        "d": "0/1",
+        "delta_u": "0/1",
+        "n_pairs": 4,
+        "p_A": "0/1",
+        "p_B": "0/1",
+        "u_A": "0/1",
+        "u_B": "0/1"
+      },
+      "go_source": {
+        "d": "1/4",
+        "delta_u": "0/1",
+        "n_pairs": 4,
+        "p_A": "3/8",
+        "p_B": "1/8",
+        "u_A": "0/1",
+        "u_B": "0/1"
+      },
+      "json_metadata": {
+        "d": "1/2",
+        "delta_u": "0/1",
+        "n_pairs": 1,
+        "p_A": "1/2",
+        "p_B": "0/1",
+        "u_A": "0/1",
+        "u_B": "0/1"
+      },
+      "markup_or_prose": {
+        "d": "1/8",
+        "delta_u": "0/1",
+        "n_pairs": 4,
+        "p_A": "3/8",
+        "p_B": "1/4",
+        "u_A": "0/1",
+        "u_B": "0/1"
+      },
+      "rfc_text": {
+        "d": "1/2",
+        "delta_u": "0/1",
+        "n_pairs": 4,
+        "p_A": "3/4",
+        "p_B": "1/4",
+        "u_A": "0/1",
+        "u_B": "0/1"
+      },
+      "tabular_csv": {
+        "d": "1/2",
+        "delta_u": "0/1",
+        "n_pairs": 4,
+        "p_A": "5/8",
+        "p_B": "1/8",
+        "u_A": "0/1",
+        "u_B": "0/1"
+      }
+    },
+    "power_at_eps_1_20": {
+      "from_d_lb": {
+        "bistable_at_eps": true,
+        "eps_c": "1/8",
+        "epsilon": "1/20",
+        "g": "19/140",
+        "g_sq": "361/19600",
+        "n_per_arm": 11569
+      },
+      "from_d_obs": {
+        "bistable_at_eps": true,
+        "eps_c": "1/8",
+        "epsilon": "1/20",
+        "g": "19/140",
+        "g_sq": "361/19600",
+        "n_per_arm": 11569
+      }
+    },
+    "raw": {
+      "A": {
+        "missing_calls": 0,
+        "missing_rate": "0/1",
+        "p_gap_bounds": [
+          "3/7",
+          "3/7"
+        ],
+        "p_obs": "3/7",
+        "pos_flip_rate": "10/21",
+        "pos_flips": 10,
+        "pos_pairs": 21,
+        "prefer_first_flips": 6,
+        "prefer_first_rate": "2/7",
+        "reviewer": "A",
+        "total_calls": 42,
+        "u_gap_bounds": [
+          "0/1",
+          "0/1"
+        ],
+        "u_obs": "0/1"
+      },
+      "B": {
+        "missing_calls": 0,
+        "missing_rate": "0/1",
+        "p_gap_bounds": [
+          "1/7",
+          "1/7"
+        ],
+        "p_obs": "1/7",
+        "pos_flip_rate": "2/7",
+        "pos_flips": 6,
+        "pos_pairs": 21,
+        "prefer_first_flips": 6,
+        "prefer_first_rate": "2/7",
+        "reviewer": "B",
+        "total_calls": 42,
+        "u_gap_bounds": [
+          "0/1",
+          "0/1"
+        ],
+        "u_obs": "0/1"
+      },
+      "abs_delta_u_obs": "0/1",
+      "c_obs": "-3/7",
+      "d_gap_bounds": [
+        "2/7",
+        "2/7"
+      ],
+      "d_obs": "2/7",
+      "delta_u_gap_bounds": [
+        "0/1",
+        "0/1"
+      ],
+      "delta_u_obs": "0/1",
+      "p_d_perm_two_sided": "1/2048",
+      "p_u_sign_two_sided": "1/1",
+      "p_u_wilcoxon_two_sided": "1/1",
+      "worse_reviewer_lineage": "TIE"
+    }
+  },
+  "schema": "astra-gate0-compression-summary/v1",
+  "total_streams": 24
+}
