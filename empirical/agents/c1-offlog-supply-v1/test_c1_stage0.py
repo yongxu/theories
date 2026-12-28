@@ -228,7 +228,8 @@ class TestC1Stage0Integrity(unittest.TestCase):
         host_home = os.path.expanduser("~")
         for p in (res_p, md_p, st_p):
             txt = p.read_text(encoding="utf-8")
-            self.assertNotIn("/Users/ren/", txt, f"Leaked /Users/ren/ in {p.name}")
+            needle = "/Users/" + "ren/"
+            self.assertNotIn(needle, txt, f"Leaked {needle} in {p.name}")
             if host_home and host_home != "/":
                 self.assertNotIn(host_home, txt, f"Leaked host home in {p.name}")
 

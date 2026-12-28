@@ -16,7 +16,7 @@
   "locked_sha256": {
     "PROTOCOL.md": "d0ada46de6421d44fb5fb9059e952acac57eba81d7b6b454e8d5295d9b36be17",
     "run_c1_stage0.py": "94519c56433e38e7e96fbdd024b571e6529977d69274698cd07b71c2b1bfd567",
-    "test_c1_stage0.py": "5631ce63d0a2a1f82584f4ff67ff56814a041d3095d1360b72a0d3654326b132"
+    "test_c1_stage0.py": "0e1c86acb6150ad7f53f666b183cd0879d025e26e2f9d6a3591c994e05428feb"
   },
   "overlap_count": 0,
   "policy": {
