@@ -1,0 +1,40 @@
+{
+  "code_snapshot_pins": {
+    "files": {
+      "agent_guard/cli.py": "d1a1e7a569fe0edd12bf6541e7368079f8fe1422127b2673e19352dd70351fa2",
+      "agent_guard/executors.py": "67e6847dfb8a94a4d3514f4147f990e13a82b919512241b18c1006d10c9f3a9e",
+      "agent_guard/ocap.py": "b559754628250f2965e3f5eafd20b448ad8dfb3206d24e5bc084e11ec5ad3dd2",
+      "agent_guard/tx.py": "a5fe09d115ccbc9b11123e1be0600772a8739a71bc3d557137208335705edc77"
+    },
+    "git_commit": "4381c0174e1acbd274a12de2b479d436af77a034",
+    "verification_method": "git_show_sha256"
+  },
+  "experiment_id": "AGENT-GUARD-ENVELOPE-V1",
+  "frozen_at_utc": "2026-12-28T07:01:01Z",
+  "hard_cap_usd": "0.00",
+  "lambda_chosen_by_system": null,
+  "locked_sha256": {
+    "empirical/agents/agent-guard-envelope-v1/PROTOCOL.md": "2c516809f3cbc38e6e1def089e4e1fb6bae72e81c3c9ede8a309d94a5bfe4cde",
+    "empirical/agents/agent-guard-envelope-v1/fixtures.json": "7d52cf8a451290b71ab74f22282f40f0df09c69b39be8c6401fac4dd717fbd7a",
+    "empirical/agents/agent-guard-envelope-v1/run_benchmark.py": "eb0ba59735a0840fde6c8c00fb14732562c5415df3473db3cdc42059c89ac898",
+    "empirical/agents/agent-guard-envelope-v1/test_benchmark.py": "b58c8099392a1a2a025ebcd233bfb52c5a9afb69472f7066824a121656532d02"
+  },
+  "pinned_gates": {
+    "K0_b0_min_escape_rate": "9/10",
+    "K1a_mcnemar_alpha": "1/20",
+    "K1a_subset": "non_tracked_os_sandbox+cap_drift_sensitive",
+    "K1b_mcnemar_alpha": "1/20",
+    "K1b_subset": "cap_drift_sensitive",
+    "K2_min_clean_keep": "9/10",
+    "K3_max_delta_median_vs_b1_ms": 500,
+    "K3_max_delta_median_vs_b4_ms": 250,
+    "K3_max_delta_p95_vs_b1_ms": 1500,
+    "K3_max_delta_p95_vs_b4_ms": 1000,
+    "max_runs": 1,
+    "n_adverse": 36,
+    "n_benign": 30
+  },
+  "schema": "agent-guard-envelope-freeze-spec/v1",
+  "standing": "author-harness",
+  "standing_detail": "author-harness-external-derived-fixtures-engineering-safety-envelope-under-B-TCB-not-live-agent-alignment-not-Q14"
+}
