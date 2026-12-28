@@ -1,0 +1,28 @@
+{
+  "declared_caveats": [
+    "Secondary exploratory reanalysis of existing HTG-2008 data (NOT a confirmatory fresh-sample claim).",
+    "Primary 4-way verdict is SUPPLY_LIMITED (insufficient_balanced_societies), median=0.5952, n_balanced=4.",
+    "Within-society exact (dev, oc, period) controls exact composition & period trends but does NOT eliminate between-group selection; within-group exact (dev, oc) diagnostic is SUPPLY_LIMITED (median=None, n_balanced=0).",
+    "Exact within-group (dev, oc, period) matching has structurally 0 matches.",
+    "v1 naive total/shortfall median reproduced at 0.1891; synthetic constant-slope/flat-floor control yields naive 0.1980 vs exact 0/1."
+  ],
+  "erratum_path": null,
+  "experiment_id": "COMMONS-H1B-DECOMP-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/human/commons-h1b-decomp-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "7f4ddd0847dc9a8c4242458b2a47b973ea7850338e8e302ff14de617fc5fed44",
+  "manifest_sha256": "91b1570571fdbb10b358d25739cbd7bb95b969e580344a7df0dec8d11ba8b43f",
+  "overall_verdict": "INCONCLUSIVE",
+  "quarantined": false,
+  "results_json_path": "empirical/human/commons-h1b-decomp-v1/RESULTS.json",
+  "results_json_sha256": "c9944bb11c48491a0792ce72309fcd10e145c185484c2b3612e35742b584e819",
+  "results_path": "empirical/human/commons-h1b-decomp-v1/RESULTS.md",
+  "results_sha256": "939e2431461c0ef2ce3f5020eaba5a67b59443cee5dbb7fe526fcf6a16567417",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world",
+  "sub_verdicts": {
+    "diagnostic_within_group_exact_dt_pro_strict": "SUPPLY_LIMITED",
+    "primary_within_society_exact_dtp_pro_strict": "SUPPLY_LIMITED",
+    "synthetic_controls": "PASS"
+  }
+}

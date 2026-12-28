@@ -1,0 +1,47 @@
+{
+  "dataset_doi": "doi:10.5061/dryad.87301",
+  "design_constants": {
+    "endowment": 20,
+    "expected_periods": 10,
+    "group_size": 4,
+    "high_buffer_mean_ge": "15/1",
+    "low_buffer_mean_lt": "10/1"
+  },
+  "experiment_id": "COMMONS-H1B-DECOMP-V1",
+  "exploratory_secondary_reanalysis": true,
+  "frozen_before_scoring_utc": "2026-12-28",
+  "locked_files_sha256": {
+    "PROTOCOL.md": "96f2ee461192347bc4bdc3ef60d35e39b94127ff988dc0d83740bda0a3d2ae41",
+    "empirical/human/commons-oversight-v1/data/HerrmannThoeniGaechter.zip": "eb78d1128787355734ce05db8a9e0912a6eec5637adf00d278917f5a9dc4b2b0",
+    "run_h1b_decomp.py": "7d59c42ece6a77d22a35717b8bd09dd3107e6804b68931aa78c42966f797c6c0",
+    "test_commons_h1b_decomp.py": "bdfe83063f97846c0e398042779846cf4292399d10657637e95a6c2eefa1ef4d"
+  },
+  "no_live_code_reason": "Pure Python 3.11+ stdlib script imports no live repository modules (mirror/, formal/Dao/, wen/); only reads read-only published HTG-2008 zip locked in locked_files_sha256.",
+  "outcome_peeking_before_freeze": false,
+  "paper_doi": "doi:10.1126/science.1153808",
+  "parent_experiment_id": "COMMONS-OVERSIGHT-V1",
+  "rules": {
+    "alpha_one_sided": "1/20",
+    "antisocial_primary_repo_def": "otherscontribution >= senderscontribution (commons-oversight-v1/FREEZE-SPEC.json:55)",
+    "diagnostic_estimand": "within_group_exact_dt_pro_strict (strict group FE, pooling periods; exact within-group (dev, target_contrib, period) has structurally 0 matches)",
+    "equiv_band": "1/5",
+    "min_balanced_societies": 6,
+    "min_matched_trans_per_regime": 5,
+    "primary_estimand": "within_society_exact_dtp_pro_strict (equal-weighted matched cell mean across (dev, target_contrib, period), balanced >=5 matched transitions/regime)",
+    "prosocial_primary_repo_def": "otherscontribution < senderscontribution (run_commons_audit.py:722-726)",
+    "status_manifest_mapping": {
+      "CONTRAST_VIGILANCE": "PARTIAL",
+      "MASKING_COMPLACENCY": "PARTIAL",
+      "PURE_OPPORTUNITY_ARTIFACT": "DEFEATED",
+      "SUPPLY_LIMITED": "INCONCLUSIVE"
+    },
+    "verdict_labels": [
+      "CONTRAST_VIGILANCE",
+      "MASKING_COMPLACENCY",
+      "PURE_OPPORTUNITY_ARTIFACT",
+      "SUPPLY_LIMITED"
+    ]
+  },
+  "schema": "COMMONS-H1B-DECOMP-V1-FREEZE-SPEC",
+  "standing": "external-world"
+}

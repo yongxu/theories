@@ -1,0 +1,95 @@
+{
+  "baseline_v1_reference_unmodified": {
+    "freeze_spec_path": "empirical/external/wall2-paired-ref-v1/FREEZE-SPEC.json",
+    "freeze_spec_sha256": "3c8917e3a1324f510b058735f5a9d9203ca6642547de284a4fef90cf8cc38f76",
+    "results_json_path": "empirical/external/wall2-paired-ref-v1/RESULTS.json",
+    "results_json_sha256": "58c56e38b30a8978dcebad1a43a841e60155ef08f6ef11dc1cd3e741d703e250"
+  },
+  "experiment_id": "WALL2-PAIRED-REF-V2-IV",
+  "frozen_at_utc": "2026-12-28T09:37:38Z",
+  "locked_sha256": {
+    "empirical/external/wall2-paired-ref-v2-iv/PROTOCOL.md": "a4c0d16d09ab120e8ee33b803c3afcc57771afd09b1e0e664429891aec4b3030",
+    "empirical/external/wall2-paired-ref-v2-iv/run_wall2_v2.py": "fe8bed1037facfe4c85995f461ffa718cd4f9d9622ef3af9aca765c9da188317",
+    "empirical/external/wall2-paired-ref-v2-iv/test_wall2_v2.py": "6e6a7ade4474b3aeba2cb106b61f79dfd38e4712dfa58869c889d2e063eee32d"
+  },
+  "no_live_code_reason": "Standalone single-host timing benchmark using pure Python 3.11+ stdlib only (run_wall2_v2.py imports none of formal/, mirror/, or wen/).",
+  "parameters": {
+    "b_kill": "1/2500",
+    "c_fit_values": [
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "c_values_all": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "delayed_block_pause_s": 1.0,
+    "estimators": [
+      "iv_two_ref",
+      "shrunk_per_depth",
+      "unit_sub",
+      "ratio_baseline",
+      "c1_ols_v1"
+    ],
+    "inter_repeat_sleep_s": 0.001,
+    "iv_min_r12_sq": "1/100",
+    "kappa_grid": [
+      "1/100",
+      "1/50",
+      "1/20",
+      "1/10",
+      "1/4",
+      "1/2",
+      "1/1",
+      "2/1",
+      "5/1",
+      "10/1"
+    ],
+    "mad_consistency_scale": "7413/5000",
+    "n_heldout": 128,
+    "n_sig": 48,
+    "n_train": 96,
+    "perm_seed": 20261330,
+    "primary_estimator": "iv_two_ref",
+    "quiet_load_per_cpu": "1/1",
+    "seed": 20261229,
+    "shrink_tau_sq": "1/4",
+    "sig_c": 16,
+    "signal_band": [
+      "4/5",
+      "6/5"
+    ],
+    "strict_quiet_load_diag": "2/1",
+    "workloads": {
+      "int_hash_mix": {
+        "base_iters": 600,
+        "extra_iters": 150
+      },
+      "mem_stream_checksum": {
+        "base_passes": 2,
+        "buf_size_bytes": 524288,
+        "extra_passes": 1,
+        "stride_bytes": 256
+      }
+    }
+  },
+  "schema": "wall2-paired-ref-freeze/v2",
+  "standing": "external-world single-host macOS CPU/OS hardware timing benchmark ($0 GPU); NOT GPU/FlexHEG power telemetry",
+  "verdict_rule": {
+    "DEFEATED": "NOT host_load_confounded AND otherwise",
+    "HOST_LOAD_CONFOUNDED": "max(load_1m_samples) > cpu_count (mapped to INCONCLUSIVE in status.json)",
+    "MIXED": "NOT host_load_confounded AND gate_a AND gate_b AND (gate_c(int_hash_mix) OR gate_c(mem_stream_checksum))",
+    "PASS": "NOT host_load_confounded AND gate_a AND gate_b AND gate_c(int_hash_mix) AND gate_c(mem_stream_checksum)",
+    "primary_estimator": "iv_two_ref"
+  }
+}

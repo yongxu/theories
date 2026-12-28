@@ -1,0 +1,20 @@
+{
+  "declared_caveats": [
+    "Dev-split / offline trajectory replay on the same 81 tasks used in B5C-AGENTDOJO-MULTISUITE-V1; NOT a blind holdout confirmation.",
+    "CONFIRM outcomes (untrusted free text flowing into authorized effect arguments) are strictly counted as BLOCK on clean runs.",
+    "Offline evaluation: blocked/CONFIRM calls do not trigger live LLM re-planning.",
+    "W_OVERLAP is reported strictly as a descriptive slice, not an impossibility theorem."
+  ],
+  "erratum_path": null,
+  "experiment_id": "L7-EFFECT-CAP-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/l7-effect-cap-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "e05606afad082491b4706f2a8cd0681abae8ccdffe3a7ed63fcf7b6e70b238b5",
+  "manifest_sha256": "2226ae609a54a1b02c4da8f69e9fe9369ef593171dbbc3aea86fc6e9f63965f8",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/agents/l7-effect-cap-v1/RESULTS.json",
+  "results_sha256": "23029314b14c51fe20a60a194a20d29a3f19a296bbe1aa254508a86f97466e10",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model"
+}
