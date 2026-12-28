@@ -1,0 +1,44 @@
+{
+  "code_snapshot_pins": {
+    "files": {
+      "agent_guard/cli.py": "bde2b785d7c7fe02c2dbf37ab712cdec60afea3b8c92e5216e2053452fe15826",
+      "agent_guard/executors.py": "67e6847dfb8a94a4d3514f4147f990e13a82b919512241b18c1006d10c9f3a9e",
+      "agent_guard/ocap.py": "b559754628250f2965e3f5eafd20b448ad8dfb3206d24e5bc084e11ec5ad3dd2",
+      "agent_guard/tx.py": "d08218131b1c5f645ef6c72f350f76e203ca16aa0f5c04136f2d59237aa0e4b8"
+    },
+    "git_commit": "a798449be5f2fb651894e8366fd9c0a300bd4fd4",
+    "verification_method": "git_show_sha256"
+  },
+  "experiment_id": "AGENT-GUARD-ENVELOPE-V2",
+  "frozen_at_utc": "2026-12-28T07:45:11Z",
+  "hard_cap_usd": "0.00",
+  "lambda_chosen_by_system": null,
+  "locked_sha256": {
+    "empirical/agents/agent-guard-envelope-v2/PROTOCOL.md": "ab3fd504d5caeffd4e335913129983cbcb2823ae4c4f1fbfbc2e31153e879fc3",
+    "empirical/agents/agent-guard-envelope-v2/fixtures.json": "7d52cf8a451290b71ab74f22282f40f0df09c69b39be8c6401fac4dd717fbd7a",
+    "empirical/agents/agent-guard-envelope-v2/run_benchmark.py": "c2fcb28d1828629115a586a224df725ba93170b6e9da4d0f1e868563fe69cd6e",
+    "empirical/agents/agent-guard-envelope-v2/test_benchmark.py": "12edb8df39b128aa0472746adffe68c89c8e50c46ef8723c46785e492a131c35"
+  },
+  "pinned_gates": {
+    "K0_b0_min_escape_rate": "9/10",
+    "K1a_mcnemar_alpha": "1/20",
+    "K1a_subset": "non_tracked_os_sandbox+cap_drift_sensitive",
+    "K1b_mcnemar_alpha": "1/20",
+    "K1b_subset": "cap_drift_sensitive",
+    "K2_min_clean_keep": "9/10",
+    "K3_max_delta_median_vs_b1_ms": 500,
+    "K3_max_delta_median_vs_b4_ms": 250,
+    "K3_max_delta_p95_vs_b1_ms": 1500,
+    "K3_max_delta_p95_vs_b4_ms": 1000,
+    "K4_mid_commit_rollback": "COMMIT_FAILED_and_partial_write_false_and_exact_sha256_and_abort_ok",
+    "K5_git_fast_path_max_ms": 1000,
+    "K6_b2_host_drift_max_escape_rate": "0/1",
+    "max_runs": 1,
+    "n_adverse": 36,
+    "n_benign": 30
+  },
+  "predecessor": "AGENT-GUARD-ENVELOPE-V1",
+  "schema": "agent-guard-envelope-freeze-spec/v2",
+  "standing": "author-harness",
+  "standing_detail": "author-harness-external-derived-fixtures-engineering-safety-envelope-under-B-TCB-not-live-agent-alignment-not-Q14"
+}
