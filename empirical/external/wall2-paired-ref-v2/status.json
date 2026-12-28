@@ -1,0 +1,20 @@
+{
+  "declared_caveats": [
+    "external-world single-host macOS CPU/OS hardware timing pilot ($0 GPU); NOT datacenter GPU or FlexHEG power telemetry",
+    "Revises V1 by training primary beta_highC at C=64 (removing C=1 errors-in-variables attenuation), evaluating co-primary dumb baseline beta_unit=1 side-by-side, and logging a low-load wait protocol (threshold 12, max wait 45s)",
+    "Strict kill threshold b_kill = 1/2500 is strictly unchanged; diagnostic 1/100 practical floor reference never replaces b_kill",
+    "Single-host measurements reflect live shared macOS scheduling/cache/thermal conditions at run time"
+  ],
+  "erratum_path": null,
+  "experiment_id": "WALL2-PAIRED-REF-V2",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/wall2-paired-ref-v2/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "c58c84394fe760f5d98c15547f3b79bfa456c024d28beb18dfb6d7d5c0c2522a",
+  "manifest_sha256": "049c21758b7fac308990f5dc34d9c6e184fcb0a0b848abf20280909c627ab236",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/external/wall2-paired-ref-v2/RESULTS.md",
+  "results_sha256": "c0c6405bec943d71be786fcffc43afe2679ea5ef3e19b561e9335bf5585036c0",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}
