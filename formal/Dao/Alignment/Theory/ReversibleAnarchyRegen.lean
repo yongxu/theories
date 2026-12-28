@@ -5,6 +5,7 @@ import Dao.Core.Kernel.Unit
 import Dao.Core.Kernel.OneOperator
 import Dao.Core.Kernel.Boundaries
 import Dao.Core.Kernel.FiniteLog
+import Dao.Core.Extensions.StrategicMultiAgent
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -17,14 +18,23 @@ When two actors share a renewable host reserve without an external sovereign enf
 defection is reversible after a detection lag `tau`, when does positive host regeneration
 restore coexistence versus mask slow-bleed depletion below a retaliation trigger?
 
-This module is motivated by the irreversible two-player commons-reversion setting of
-`Dao.Alignment.Theory.OversightGameBoundaries.k3_credibilitySqueezeWitness`, but models a
-distinct **aggregate physical transition system** (`revAnarchyProcess cfg`): there are no
-player identities, concurrent moves, discounted payoff streams, or best-response equilibria.
-Instead, a single configuration record (`RevAnarchyCfg`, no static mechanism switch fields)
-governs reserve drain, regeneration, detection lag `tau`, and drop-gated retaliation. Every
-comparison varies a single field of `RevAnarchyCfg` (chiefly `regen := 0` versus `regen > 0`)
-on the same process constructor.
+This module is organized in two self-contained parts:
+
+- **Part I (Aggregate Physical Transition System, `revAnarchyProcess cfg`):** motivated by the
+  irreversible two-player commons-reversion setting of
+  `Dao.Alignment.Theory.OversightGameBoundaries.k3_credibilitySqueezeWitness`, Part I models a
+  single-constructor aggregate physical transition system with no player identities, concurrent
+  moves, or payoff streams. Every comparison varies a single field of `RevAnarchyCfg` (chiefly
+  `regen := 0` versus `regen > 0`) on the same process constructor.
+- **Part II (Two-Player Concurrent Strategic Game, `revGameProcess gcfg` and
+  `revAnarchyGame gcfg`):** upgrades the model to two distinct strategic players
+  (`RevPlayer`: `pA`, `pB`) taking concurrent actions (`RevPlayAct`: `coop`, `defect`,
+  `retaliate`, `reverse`) on ONE shared physical `reserve : Nat`, reusing `StrategicGame`,
+  `PureNashProfile`, `KCoalitionStrongEq`, and `updateAct` directly from
+  `Dao.Core.Extensions.StrategicMultiAgent`. Payoffs are computed directly by rolling out
+  `revGameNext` over `gcfg.horizon` ticks with zero static mechanism `Bool` switches.
+
+## Part I Main Theorems
 
 **Main theorem.** `reversibleRenewalCorridorCanKeep`: whenever `0 < cfg.regen`, `1 ≤ cfg.tau`,
 `cfg.floor ≤ cfg.cap`, and `cfg.floor + cfg.drain + (cfg.tau - 1) * (cfg.drain - cfg.regen) ≤ cfg.cap`,
@@ -71,68 +81,123 @@ prefix certificate exists.
 dynamics predicate `regenDynamicsLaw`, which does not read the evaluative stance
 `ToleranceStance`, cannot entail either `tolerateSlowBleed` or `demandImmediateHalt`.
 
+## Part II Main Theorems
+
+**Main theorem.** `reversibleCoexistenceStrongEq`: on `revAnarchyGame gcfgGame` (with positive
+`regen = 1`, `tau = 1`, `triggerDrop = 2`, and finite 5-strategy set `RevPlayStrat`), the
+reciprocal cooperative profile `(coopRecip, coopRecip)` is a `KCoalitionStrongEq 2` (and hence
+a `PureNashProfile`), preserves `gameHostViable gcfgGame` forever along `gameStratRun`, and
+keeps `initGameState gcfgGame` inside `OneOperator.CanKeep (gameOmniTriple gcfgGame)`.
+
+**Main theorem.** `twoPlayerReversibleCycleWitness`: concrete six-step two-player concurrent
+trace on the exact same `revGameProcess gcfgGame` where `pA` defects and reverses in cycle 1
+and `pB` defects and reverses in cycle 2, keeping `gameHostViable gcfgGame` at all seven
+states, reaching `cycles = 2` back at `reserve = 10`, and keeping both start and mid-excursion
+states inside `OneOperator.CanKeep (gameOmniTriple gcfgGame)`.
+
+**Main theorem.** `regenMaskedSlowBleedBreaksNash`: single-field ablation varying only `regen`
+on `gcfgGame`: at `regen := 0`, `(coopRecip, coopRecip)` is a `PureNashProfile`; at
+`regen := 2`, moderate positive regeneration masks the one-tick `pulseDefect` drop below
+`triggerDrop` (`cap - reserve < triggerDrop` and `gameDetected = false` at tick 1), preserves
+`gameHostViable` across ticks `0..4`, yields `gameTotalPayoff` `8` vs `14` for `pB`, and breaks
+`PureNashProfile`.
+
+**Main theorem.** `irreversibleVsReversibleStrategicShift`: single-field shift across
+`regen ∈ {0, 1, 2, 3}` on the exact same `revGameProcess` and `revAnarchyGame`:
+`regen := 0` yields strict payoff deterrence for `pulseDefect` even against
+`unconditionalCoop` plus `PureNashProfile` for `(coopRecip, coopRecip)`; `regen := 1` flips
+that comparison (so `pulseDefect` strictly beats `unconditionalCoop`), keeps
+`KCoalitionStrongEq 2` for `(coopRecip, coopRecip)`, and makes `coopRecip` strictly worse for
+`pA` than `unconditionalCoop` against `pulseDefect`; `regen := 2` makes `pulseDefect` strictly
+beat `coopRecip` while `alwaysDefect` strictly loses to `coopRecip`; `regen := 3` makes
+`alwaysDefect` strictly beat `coopRecip` and pins `reserve = gcfgPerm.cap` with
+`gameDetected = false` at every tick `n`.
+
+**Main theorem.** `twoPlayerSlowBleedPrefixSplit`: on `revGameProcess gcfgGame`, for every
+horizon `T`, the cooperative run and a delayed-defection run emit identical full-state
+`FiniteLog.streamPrefix T` yet split perpetual host viability, refuting sound prefix alarms
+and exact prefix certificates.
+
+**Main theorem.** `revGameDynamicsCannotEntailGovernance`: instantiating
+`Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail` shows that the descriptive two-player
+game feasibility predicate `revGameDynamicsLaw` cannot entail either `enforceUnmaskedTrigger`
+or `permitSlowBleed`.
+
 ## Source → Transformation → Cost Ledger
 
 - **Sources (exogenous model choices, NOT derived):**
-  1. `RevAnarchyCfg` parameters (`floor`, `cap`, `regen`, `drain`, `retalDrain`, `tau`,
+  1. Part I: `RevAnarchyCfg` parameters (`floor`, `cap`, `regen`, `drain`, `retalDrain`, `tau`,
      `triggerDrop`); every field is read by `revStep` and `nextReserve`, with no static
      mechanism switch flags.
-  2. Structural stipulations: `nextReserve` applies drain before regeneration and halts
-     regeneration whenever post-drain reserve drops strictly below `floor` (matching the
-     threshold collapse structure of `Dao.Alignment.Theory.MultiSeasonRegen.stepStock` without
-     adding a separate brood parameter); `.defect` starts `lag := 1` and charges `drain`
-     immediately; `.reverse` requires `tau ≤ lag`; `.retaliate` requires both `tau ≤ lag` and
-     `triggerDrop ≤ cap - reserve` and charges `drain + retalDrain`; `.standDown` exits
-     `.retaliate` with zero excess drain.
-  3. Observation choices: full-state prefix in `slowBleedPrefixSplit`, reserve-only prefix in
-     `maskedDefectionPrefixSplit`, and viability guard `cfg.floor ≤ s.reserve`.
-- **Transformations (proved constructively over `Nat`):**
-  1. Exact invariant witness for `OneOperator.CanKeep` covering active excursions up to `tau`
-     and recovery back to `cap`, plus explicit closed two-cycle trace.
-  2. Linear per-step contraction under `regen < drain` combined with Euclidean division
-     (`Dao.Core.Kernel.Arithmetic.divModDecomp`) for the explicit finite breach horizon.
-  3. Single-field record updates `{ cfgRenewal with regen := ... }` isolating the shift from
-     irreversible collapse to delayed/permanent trigger-masking and floor-breaching retaliation.
-  4. Direct instantiations of `Dao.Core.Kernel.FiniteLog.PrefixSplit` and
+  2. Part II: `RevGameCfg` parameters (`floor`, `cap`, `regen`, `drain`, `retalDrain`, `tau`,
+     `triggerDrop`, `piHost`, `piDefect`, `retalCost`, `revCost`, `lamNum`, `lamDen`,
+     `collapseLoss`, `horizon`, plus well-formedness proof `hLamDenPos`); all 15 data fields
+     are read by `revGameNext`, `stratAct`, `stagePayoff`, or `gameHostViable` (with no static
+     mechanism switch flags), and `stagePayoff` cross-multiplies by `lamDen` without division.
+  3. Structural stipulations: drain is applied before regeneration and post-drain reserve
+     below `floor` halts regeneration; in Part II, `collapseLoss` is charged once on the tick
+     crossing below `floor` (weighted by `lamNum / lamDen`), and host flow requires
+     `floor ≤ reserve`; strategies are drawn from the explicit 5-element finite set
+     `RevPlayStrat`.
+  4. Observation choices: full-state prefix (`slowBleedPrefixSplit`,
+     `twoPlayerSlowBleedPrefixSplit`), reserve-only prefix (`maskedDefectionPrefixSplit`), and
+     observable trigger `tau ≤ lag ∧ triggerDrop ≤ cap - reserve`.
+- **Transformations (proved constructively over `Nat` and `Int`):**
+  1. Part I: exact invariant witness for `OneOperator.CanKeep`, explicit two-cycle trace,
+     linear contraction with Euclidean division (`Dao.Core.Kernel.Arithmetic.divModDecomp`),
+     and single-field `{ cfgRenewal with regen := ... }` ablations.
+  2. Part II: explicit finite-horizon rollout of `revGameNext` into `StrategicGame`,
+     exhaustive case analysis over `RevPlayStrat` and duplicate-free coalitions of size `1..2`,
+     single-field `{ gcfgGame with regen := ... }` ablations, Shape-1 two-player cycle trace,
+     and direct instantiations of `Dao.Core.Kernel.FiniteLog.PrefixSplit` and
      `Dao.Core.Kernel.Boundaries.ParamIndep`.
 - **Costs paid:**
-  Keeping the reserve intact under a bounded excursion requires paying the detection-lag
-  excursion dip (`drain` per step for up to `tau` ticks) and forfeiting defection flow during
-  recovery back to `cap`. Retaliation imposes additional mutual drain `retalDrain`, creating a
-  trade-off between delayed detection and floor-breaching punishment.
+  Keeping the shared reserve intact during bounded excursions requires forfeiting defection
+  flow during recovery (or paying `revCost` to clear an excursion). Retaliation imposes mutual
+  drain `retalDrain` and execution cost `retalCost`, creating a trade-off between masked
+  slow-bleed exploitation and floor-breaching (hence non-credible) punishment.
 
 ## Dumb-Baseline Dual Check
 
-- **Zero-tolerance static cap (`zeroToleranceStaticCapBaseline`):** staying in `.coop` via
-  `.hold` forever keeps `cfg.floor ≤ s.reserve` for every `cfg` with `cfg.floor ≤ cfg.cap`,
-  even when `cfg.regen = 0` (at zero completed excursion cycles). Thus survival alone without
-  excursions never requires positive regeneration or reversal.
-- **Passive regeneration without detection (`passiveRegenNoDetectionBaseline`):** whenever
-  `cfg.drain ≤ cfg.regen` and `cfg.floor + cfg.drain ≤ cfg.cap`, even a blind run that enters
-  `.defect` and never reverses or retaliates stays viable forever. Hence coexistence in the
-  `drain ≤ regen` regime cannot be credited to detection, reversal, or deterrence.
-- Reversal within `tau` is genuinely load-bearing only in the intermediate corridor where
-  `cfg.regen < cfg.drain` (so uninterrupted defection breaches in finite steps) while a single
-  `tau`-bounded excursion remains above `cfg.floor`.
+- **Part I — Zero-tolerance static cap (`zeroToleranceStaticCapBaseline`):** staying in `.coop`
+  via `.hold` forever keeps `cfg.floor ≤ s.reserve` for every `cfg` with `cfg.floor ≤ cfg.cap`,
+  even at `cfg.regen = 0` (at zero completed cycles).
+- **Part I — Passive regeneration without detection (`passiveRegenNoDetectionBaseline`):**
+  whenever `cfg.drain ≤ cfg.regen` and `cfg.floor + cfg.drain ≤ cfg.cap`, blind uninterrupted
+  defection stays viable forever, so survival there cannot be credited to reversal or
+  deterrence.
+- **Part II — Myopic unconditional defection (`myopicAlwaysDefectCollapsesBaseline`):** on
+  `gcfgGame` (`regen := 1`), `(alwaysDefect, alwaysDefect)` breaches `gameHostViable` at
+  tick 1 (`reserve = 4 < 5`) and yields strictly lower `gameTotalPayoff` than
+  `(coopRecip, coopRecip)` for both players.
+- **Part II — Passive regeneration permanent masking (`passiveRegenMasksAlwaysDefectBaseline`):**
+  at `{ gcfgGame with regen := 3 }`, even `(coopRecip, alwaysDefect)` never triggers
+  retaliation and stays at `reserve = 10` forever, so viability there cannot be credited to
+  reciprocal deterrence.
 
 ## Does NOT Prove
 
-- Continuous-time dynamics, Real.exp, Real.log, discounted utility streams, or Nash /
-  Markov-perfect equilibrium existence with randomized timing or mixed strategies.
+- Continuous-time dynamics, Real.exp, Real.log, infinite-horizon discounted utility streams, or
+  mixed / randomized-timing Markov-perfect equilibria.
+- Coalition stability beyond the declared 5-element finite strategy set `RevPlayStrat`; in
+  particular, staggered alternating turn-taking collusion (where `pA` and `pB` coordinate
+  non-simultaneous excursions inside the renewal budget) is not included in `RevPlayStrat` and
+  is not ruled out by `reversibleCoexistenceStrongEq`.
+- Parameter-universal `KCoalitionStrongEq 2` over arbitrary `RevGameCfg` tuples: the strategic
+  equilibrium, masking ablation, and K3-style credibility shift are proved on the explicit
+  `gcfgGame` witness family (while `coopProfilePreservesFloor` holds for general `gcfg`).
 - Stochastic shocks, partial observation noise over `reserve` beyond the explicit reserve-only
-  projection in `maskedDefectionPrefixSplit`, or `N > 2` partial-reversion coalitions.
-- Why an actor chooses to reverse rather than continue defecting (strategic incentive
-  compatibility of `.reverse` and K3's discounted-payoff credibility squeeze are outside
-  `revAnarchyProcess`, which models physical feasibility, lag, drop-gating, and retaliation
-  self-harm).
-- That `regenDynamicsLaw` forbids explicitly normative rules: `ParamIndep` only witnesses that
-  a purely descriptive dynamics predicate does not contain a value choice.
+  projection in `maskedDefectionPrefixSplit`, or `N > 2` player coalitions.
+- That `regenDynamicsLaw` or `revGameDynamicsLaw` forbids explicitly normative rules:
+  `ParamIndep` only witnesses that a purely descriptive dynamics predicate does not contain a
+  value choice.
 
 ## Honest Empirical Scope
 
 No real-world empirical evaluation has been run on this model (`PASS` records: none).
-`cfgRenewal` is a small illustrative `Nat` witness chosen to separate the regimes cleanly, not
-an empirical calibration of biological, geopolitical, or AI-ecosystem regeneration rates.
+`cfgRenewal` and `gcfgGame` are small illustrative `Nat`/`Int` witnesses chosen to separate the
+regimes cleanly, not empirical calibrations of biological, geopolitical, or AI-ecosystem
+regeneration rates.
 -/
 
 namespace Dao.Alignment.Theory.ReversibleAnarchyRegen
@@ -1159,5 +1224,816 @@ theorem regenDynamicsCannotEntailStance :
     (d := cfgRenewal) (v := .demandImmediateHalt) (v₀ := .tolerateSlowBleed)
     rfl (fun h => nomatch h)).2.2
   exact ⟨hHolds, hNoHalt, hNoTol, hCert⟩
+
+/-! ## 8. Part II — Two-Player Concurrent Reversible-Regeneration Strategic Game -/
+
+section TwoPlayerConcurrentGame
+
+open Dao.Core.Extensions.StrategicMultiAgent
+
+/-- Two distinct strategic players sharing a single physical host reserve. -/
+inductive RevPlayer where
+  | pA
+  | pB
+
+/-- The opposing player. -/
+def RevPlayer.other : RevPlayer → RevPlayer
+  | .pA => .pB
+  | .pB => .pA
+
+/-- Constructive decidable equality on `RevPlayer` without `genInjectivity`. -/
+instance instDecEqRevPlayer : DecidableEq RevPlayer
+  | .pA, .pA => isTrue rfl
+  | .pA, .pB => isFalse (fun h => nomatch h)
+  | .pB, .pA => isFalse (fun h => nomatch h)
+  | .pB, .pB => isTrue rfl
+
+/-- Concurrent action alphabet for each player in the two-player game. -/
+inductive RevPlayAct where
+  /-- Cooperate: zero excess drain, earns host flow while viable. -/
+  | coop
+  /-- Defect: drains `gcfg.drain` and earns `gcfg.piDefect` while viable. -/
+  | defect
+  /-- Retaliate: drains `gcfg.retalDrain` and pays `gcfg.retalCost`. -/
+  | retaliate
+  /-- Reverse: zero excess drain, pays `gcfg.revCost`, clears detected excursion when no defect. -/
+  | reverse
+
+/-- Explicit finite strategy space for the two-player concurrent game. -/
+inductive RevPlayStrat where
+  /-- Cooperate while no excursion is detected; retaliate once `tau ≤ lag` and `triggerDrop ≤ cap - reserve`. -/
+  | coopRecip
+  /-- Always cooperate regardless of observed reserve drop (non-credible / forgiving baseline). -/
+  | unconditionalCoop
+  /-- Bounded reversible slow-bleed: defect on clean ticks and within lag; reverse once `tau ≤ lag`. -/
+  | pulseDefect
+  /-- Persistent unconditional defection on every tick. -/
+  | alwaysDefect
+  /-- Persistent unconditional retaliation on every tick. -/
+  | alwaysRetal
+
+/-- Constructive equality check on `RevPlayAct`. -/
+def RevPlayAct.isDefect : RevPlayAct → Bool
+  | .defect => true
+  | _ => false
+
+/-- Constructive check for `.retaliate`. -/
+def RevPlayAct.isRetal : RevPlayAct → Bool
+  | .retaliate => true
+  | _ => false
+
+/-- Constructive check for `.reverse`. -/
+def RevPlayAct.isReverse : RevPlayAct → Bool
+  | .reverse => true
+  | _ => false
+
+/-- Outcome type of the two-player normal-form game. -/
+abbrev RevOutcome := RevPlayer → Int
+
+/-- Construct a concurrent pair profile `RevPlayer → α`. -/
+def mkRevPair {α : Type} (aA aB : α) : RevPlayer → α
+  | .pA => aA
+  | .pB => aB
+
+/-- Configuration for the two-player concurrent reversible-regeneration strategic game.
+All 15 data fields are read by `revGameNext`, `stratAct`, `stagePayoff`, or `gameHostViable`,
+and `hLamDenPos` is a well-formedness proof field (since `stagePayoff` cross-multiplies by
+`lamDen` without dividing). No static mechanism switch fields are present. -/
+structure RevGameCfg where
+  /-- Physical viability and regeneration floor: post-drain reserve below `floor` stops regenerating. -/
+  floor : Nat
+  /-- Carrying capacity ceiling of the shared host reserve. -/
+  cap : Nat
+  /-- Per-step natural host regeneration (`0` recovers irreversible depletion). -/
+  regen : Nat
+  /-- Per-step excess reserve drain caused by one defecting player. -/
+  drain : Nat
+  /-- Per-step excess reserve drain caused by one retaliating player. -/
+  retalDrain : Nat
+  /-- Detection lag in ticks before an active excursion can be detected or reversed. -/
+  tau : Nat
+  /-- Observable host drop `cap - reserve` required to trigger reciprocal retaliation. -/
+  triggerDrop : Nat
+  /-- Per-tick host flow earned by each player while `floor ≤ reserve`. -/
+  piHost : Nat
+  /-- Per-tick defection gain earned by a defecting player while `floor ≤ reserve`. -/
+  piDefect : Nat
+  /-- Per-tick execution cost paid by a player choosing `.retaliate`. -/
+  retalCost : Nat
+  /-- Per-tick reversal cost paid by a player choosing `.reverse`. -/
+  revCost : Nat
+  /-- Collapse-loss stake weight numerator. -/
+  lamNum : Nat
+  /-- Collapse-loss stake weight denominator (`0 < lamDen`). -/
+  lamDen : Nat
+  /-- Base catastrophic loss charged once per player on the tick crossing below `floor`. -/
+  collapseLoss : Nat
+  /-- Finite game horizon in ticks. -/
+  horizon : Nat
+  /-- Positivity of `lamDen`. -/
+  hLamDenPos : 0 < lamDen
+
+/-- Shared physical state for the two-player concurrent game (no redundant `collapsed` flag). -/
+structure RevGameState where
+  /-- Current shared physical host reserve. -/
+  reserve : Nat
+  /-- Elapsed ticks in the current active excursion (`0` when clean). -/
+  lag : Nat
+  /-- Whether an unreversed excursion is currently active. -/
+  activeDefect : Bool
+  /-- Completed excursion-to-reversal cycles. -/
+  cycles : Nat
+
+/-- Canonical initial state at full carrying capacity. -/
+def initGameState (gcfg : RevGameCfg) : RevGameState :=
+  { reserve := gcfg.cap, lag := 0, activeDefect := false, cycles := 0 }
+
+/-- Physical viability guard for the shared host reserve. -/
+def gameHostViable (gcfg : RevGameCfg) (s : RevGameState) : Prop :=
+  gcfg.floor ≤ s.reserve
+
+/-- Observable trigger condition computed strictly from `lag`, `tau`, `cap`, `reserve`, and `triggerDrop`. -/
+def gameDetected (gcfg : RevGameCfg) (s : RevGameState) : Bool :=
+  decide (s.activeDefect = true ∧ gcfg.tau ≤ s.lag ∧ gcfg.triggerDrop ≤ gcfg.cap - s.reserve)
+
+/-- Per-action physical drain on the shared host reserve. -/
+def actDrain (gcfg : RevGameCfg) : RevPlayAct → Nat
+  | .coop => 0
+  | .defect => gcfg.drain
+  | .retaliate => gcfg.retalDrain
+  | .reverse => 0
+
+/-- Physical reserve update for the two-player game: apply concurrent drain before regeneration,
+and halt regeneration whenever post-drain reserve drops strictly below `floor`. -/
+def nextGameReserve (gcfg : RevGameCfg) (r d : Nat) : Nat :=
+  if gcfg.floor ≤ r - d then natMin gcfg.cap ((r - d) + gcfg.regen) else r - d
+
+/-- Single-constructor deterministic concurrent transition function on the shared host. -/
+def revGameNext (gcfg : RevGameCfg) (s : RevGameState) (aA aB : RevPlayAct) : RevGameState :=
+  let r' := nextGameReserve gcfg s.reserve (actDrain gcfg aA + actDrain gcfg aB)
+  let anyDef := aA.isDefect || aB.isDefect
+  let anyRet := aA.isRetal || aB.isRetal
+  let anyRev := aA.isReverse || aB.isReverse
+  if s.activeDefect then
+    if anyRev && decide (gcfg.tau ≤ s.lag) && !anyDef then
+      { reserve := r', lag := 0, activeDefect := false, cycles := s.cycles + 1 }
+    else
+      { reserve := r', lag := s.lag + 1, activeDefect := true, cycles := s.cycles }
+  else
+    if anyDef || anyRet then
+      { reserve := r', lag := 1, activeDefect := true, cycles := s.cycles }
+    else
+      { reserve := r', lag := 0, activeDefect := false, cycles := s.cycles }
+
+/-- Single-constructor two-player concurrent `Process`. -/
+def revGameProcess (gcfg : RevGameCfg) : Process RevGameState (RevPlayer → RevPlayAct) where
+  step s act t := t = revGameNext gcfg s (act .pA) (act .pB)
+
+/-- Full-visibility triple for `OneOperator.CanKeep` on `revGameProcess`. -/
+def gameOmniTriple (gcfg : RevGameCfg) :
+    Triple RevGameState (RevPlayer → RevPlayAct) RevGameState where
+  proc := revGameProcess gcfg
+  window := id
+  guard := gameHostViable gcfg
+
+/-- Pure state-feedback action produced by a strategy `RevPlayStrat`. -/
+def stratAct (gcfg : RevGameCfg) (s : RevGameState) : RevPlayStrat → RevPlayAct
+  | .coopRecip => if gameDetected gcfg s then .retaliate else .coop
+  | .unconditionalCoop => .coop
+  | .pulseDefect =>
+      if s.activeDefect && decide (gcfg.tau ≤ s.lag) then .reverse else .defect
+  | .alwaysDefect => .defect
+  | .alwaysRetal => .retaliate
+
+/-- Scaled per-tick payoff (scaled by `gcfg.lamDen`) for one player from state `s` under `(aA, aB)`.
+While `floor ≤ s.reserve`, players receive host flow plus defection gain minus retaliation and
+reversal costs; crossing below `floor` incurs the one-time stake-weighted collapse loss
+`gcfg.lamNum * gcfg.collapseLoss`. Once below `floor`, further ticks yield `0`. -/
+def stagePayoff (gcfg : RevGameCfg) (s : RevGameState) (p : RevPlayer)
+    (aA aB : RevPlayAct) : Int :=
+  let aMe := match p with | .pA => aA | .pB => aB
+  let r' := nextGameReserve gcfg s.reserve (actDrain gcfg aA + actDrain gcfg aB)
+  if gcfg.floor ≤ s.reserve then
+    let gain := gcfg.piHost + (if aMe.isDefect then gcfg.piDefect else 0)
+    let cost := (if aMe.isRetal then gcfg.retalCost else 0) +
+                (if aMe.isReverse then gcfg.revCost else 0)
+    let pen := if r' < gcfg.floor then Int.ofNat (gcfg.lamNum * gcfg.collapseLoss) else 0
+    Int.ofNat (gcfg.lamDen * gain) - Int.ofNat (gcfg.lamDen * cost) - pen
+  else
+    0
+
+/-- Finite-horizon cumulative scaled payoff obtained by rolling out `revGameNext` for `k` ticks. -/
+def rolloutPayoff (gcfg : RevGameCfg) (s : RevGameState) (sA sB : RevPlayStrat)
+    (p : RevPlayer) : Nat → Int
+  | 0 => 0
+  | k + 1 =>
+      let aA := stratAct gcfg s sA
+      let aB := stratAct gcfg s sB
+      let s' := revGameNext gcfg s aA aB
+      stagePayoff gcfg s p aA aB + rolloutPayoff gcfg s' sA sB p k
+
+/-- Total game payoff for player `p` under strategy profile `prof`. -/
+def gameTotalPayoff (gcfg : RevGameCfg) (p : RevPlayer)
+    (prof : RevPlayer → RevPlayStrat) : Int :=
+  rolloutPayoff gcfg (initGameState gcfg) (prof .pA) (prof .pB) p gcfg.horizon
+
+theorem gameTotalPayoffExt (gcfg : RevGameCfg) (p : RevPlayer)
+    (a b : RevPlayer → RevPlayStrat) (h : ∀ j, a j = b j) :
+    gameTotalPayoff gcfg p a = gameTotalPayoff gcfg p b := by
+  unfold gameTotalPayoff
+  rw [h .pA, h .pB]
+
+/-- Genuine two-player concurrent normal-form strategic game reusing `intPayoffGame`. -/
+def revAnarchyGame (gcfg : RevGameCfg) :
+    StrategicGame RevPlayer (fun _ => RevPlayStrat) RevOutcome :=
+  intPayoffGame (gameTotalPayoff gcfg) (gameTotalPayoffExt gcfg)
+
+/-- Canonical base configuration (`regen := 1`): unmasked reversible corridor where natural
+self-deterrence fails, retaliation is triggered at tick 1, and retaliation self-harm creates a
+K3-style credibility squeeze. Varying ONLY `regen` yields `0` (irreversible), `2` (masked
+slow-bleed), and `3` (permanent masking). -/
+def gcfgGame : RevGameCfg :=
+  { floor := 5
+    cap := 10
+    regen := 1
+    drain := 3
+    retalDrain := 4
+    tau := 1
+    triggerDrop := 2
+    piHost := 2
+    piDefect := 4
+    retalCost := 1
+    revCost := 1
+    lamNum := 1
+    lamDen := 1
+    collapseLoss := 15
+    horizon := 4
+    hLamDenPos := Nat.succ_pos 0 }
+
+/-- Full carrying capacity is a fixed point under concurrent `(.coop, .coop)` whenever `floor ≤ cap`. -/
+theorem nextGameReserveSelfCoop (gcfg : RevGameCfg) (hFC : gcfg.floor ≤ gcfg.cap) :
+    nextGameReserve gcfg gcfg.cap 0 = gcfg.cap := by
+  unfold nextGameReserve
+  rw [Nat.sub_zero, itePos' hFC]
+  exact natMinEqLeft (Nat.le_add_right gcfg.cap gcfg.regen)
+
+/-- Infinite trajectory induced by a strategy profile `prof` on `revGameProcess gcfg`. -/
+def gameStratState (gcfg : RevGameCfg) (prof : RevPlayer → RevPlayStrat) : Nat → RevGameState
+  | 0 => initGameState gcfg
+  | n + 1 =>
+      let s := gameStratState gcfg prof n
+      revGameNext gcfg s (stratAct gcfg s (prof .pA)) (stratAct gcfg s (prof .pB))
+
+/-- `Run` induced by a strategy profile `prof` on `revGameProcess gcfg`. -/
+def gameStratRun (gcfg : RevGameCfg) (prof : RevPlayer → RevPlayStrat) :
+    Run (revGameProcess gcfg) where
+  state := gameStratState gcfg prof
+  act n :=
+    let s := gameStratState gcfg prof n
+    mkRevPair (stratAct gcfg s (prof .pA)) (stratAct gcfg s (prof .pB))
+  step _ := rfl
+
+/-- Concurrent `(.coop, .coop)` keeps `initGameState gcfg` fixed whenever `floor ≤ cap`. -/
+private theorem revGameNextInitCoop (gcfg : RevGameCfg) (hFC : gcfg.floor ≤ gcfg.cap) :
+    revGameNext gcfg (initGameState gcfg) .coop .coop = initGameState gcfg :=
+  congrArg (fun x => ({ reserve := x, lag := 0, activeDefect := false, cycles := 0 } : RevGameState))
+    (nextGameReserveSelfCoop gcfg hFC)
+
+/-- General viability theorem: for every `RevGameCfg` with `floor ≤ cap`, the cooperative
+profile `(coopRecip, coopRecip)` keeps `reserve = cap` (hence `gameHostViable`) forever and
+stays inside `OneOperator.CanKeep (gameOmniTriple gcfg)`. -/
+theorem coopProfilePreservesFloor (gcfg : RevGameCfg) (hFC : gcfg.floor ≤ gcfg.cap) :
+    (∀ n : Nat,
+      (gameStratRun gcfg (fun _ => .coopRecip)).state n = initGameState gcfg ∧
+      gameHostViable gcfg ((gameStratRun gcfg (fun _ => .coopRecip)).state n)) ∧
+    CanKeep (gameOmniTriple gcfg) (initGameState gcfg) := by
+  have hStay : ∀ n : Nat,
+      gameStratState gcfg (fun _ => .coopRecip) n = initGameState gcfg := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ k ih =>
+      show revGameNext gcfg (gameStratState gcfg (fun _ => .coopRecip) k)
+        (stratAct gcfg (gameStratState gcfg (fun _ => .coopRecip) k) .coopRecip)
+        (stratAct gcfg (gameStratState gcfg (fun _ => .coopRecip) k) .coopRecip) =
+        initGameState gcfg
+      rw [ih]
+      exact revGameNextInitCoop gcfg hFC
+  have hInv : ∀ r, r = initGameState gcfg →
+      chooseOp (gameOmniTriple gcfg) (fun s => s = initGameState gcfg) r := by
+    intro r hr
+    refine ⟨mkRevPair .coop .coop, fun x hx => ?_⟩
+    have hxEq : x = initGameState gcfg := hx.symm.trans hr
+    subst hxEq
+    refine ⟨hFC, ⟨initGameState gcfg, (revGameNextInitCoop gcfg hFC).symm⟩, fun t ht => ?_⟩
+    exact ht.trans (revGameNextInitCoop gcfg hFC)
+  exact ⟨fun n => ⟨hStay n, by unfold gameHostViable gameStratRun; dsimp only; rw [hStay n]; exact hFC⟩,
+    (canKeepIff (gameOmniTriple gcfg) (initGameState gcfg)).mpr
+      ⟨fun s => s = initGameState gcfg, rfl, hInv⟩⟩
+
+/-- Exhaustive constructive decision helper for `KCoalitionStrongEq 2` on `RevPlayer`. -/
+private theorem revStrongEq2Check (gcfg : RevGameCfg) (base : RevPlayStrat)
+    (hUnilA : ∀ sA', ¬ gameTotalPayoff gcfg .pA (fun _ => base) <
+      gameTotalPayoff gcfg .pA (mkRevPair sA' base))
+    (hUnilB : ∀ sB', ¬ gameTotalPayoff gcfg .pB (fun _ => base) <
+      gameTotalPayoff gcfg .pB (mkRevPair base sB'))
+    (hJoint : ∀ sA' sB', ¬ (gameTotalPayoff gcfg .pA (fun _ => base) <
+        gameTotalPayoff gcfg .pA (mkRevPair sA' sB') ∧
+      gameTotalPayoff gcfg .pB (fun _ => base) <
+        gameTotalPayoff gcfg .pB (mkRevPair sA' sB'))) :
+    KCoalitionStrongEq (revAnarchyGame gcfg) 2 (fun _ => base) := by
+  intro C hNd h1 hLe a' hDev hAll
+  have hPt : ∀ p : RevPlayer, a' p = mkRevPair (a' .pA) (a' .pB) p := by
+    intro p; cases p <;> rfl
+  have hGainOf : ∀ p : RevPlayer, p ∈ C →
+      gameTotalPayoff gcfg p (fun _ => base) <
+      gameTotalPayoff gcfg p (mkRevPair (a' .pA) (a' .pB)) := by
+    intro p hp
+    exact (revAnarchyGame gcfg).prefExt p (fun _ => base) (fun _ => base) a'
+      (mkRevPair (a' .pA) (a' .pB)) (fun _ => rfl) hPt (hAll p hp)
+  cases C with
+  | nil => exact Nat.not_succ_le_zero 0 h1
+  | cons p1 rest =>
+    cases rest with
+    | nil =>
+      cases p1 with
+      | pA =>
+        have hb : a' .pB = base := hDev .pB (fun hm => by
+          cases hm with
+          | tail _ ht => nomatch ht)
+        have hG := hGainOf .pA (.head _)
+        rw [hb] at hG
+        exact hUnilA (a' .pA) hG
+      | pB =>
+        have ha : a' .pA = base := hDev .pA (fun hm => by
+          cases hm with
+          | tail _ ht => nomatch ht)
+        have hG := hGainOf .pB (.head _)
+        rw [ha] at hG
+        exact hUnilB (a' .pB) hG
+    | cons p2 rest2 =>
+      cases rest2 with
+      | cons _ _ =>
+        change _ + 3 ≤ 2 at hLe
+        exact Nat.not_succ_le_zero _ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hLe))
+      | nil =>
+        have hPairNe : p1 ≠ p2 :=
+          (List.pairwise_cons.mp hNd).1 p2 (.head _)
+        cases p1 with
+        | pA =>
+          cases p2 with
+          | pA => exact absurd rfl hPairNe
+          | pB => exact hJoint (a' .pA) (a' .pB) ⟨hGainOf .pA (.head _), hGainOf .pB (.tail _ (.head _))⟩
+        | pB =>
+          cases p2 with
+          | pA => exact hJoint (a' .pA) (a' .pB) ⟨hGainOf .pA (.tail _ (.head _)), hGainOf .pB (.head _)⟩
+          | pB => exact absurd rfl hPairNe
+
+/-- **Two-Player Reversible Coexistence Strong Equilibrium (`reversibleCoexistenceStrongEq`):**
+On `revAnarchyGame gcfgGame` (with positive `regen = 1`, `tau = 1`, bounded excursion
+`floor + drain + (tau - 1) * (drain - regen) ≤ cap`, and reciprocal retaliation trigger
+`triggerDrop = 2`):
+1. `(coopRecip, coopRecip)` is a `KCoalitionStrongEq 2` over the 5-strategy set `RevPlayStrat`;
+2. `(coopRecip, coopRecip)` is a `PureNashProfile` (derived via `kCoalitionStrongEqOneIffPureNash`);
+3. Along `gameStratRun gcfgGame (fun _ => .coopRecip)`, `gameHostViable gcfgGame` holds forever;
+4. `OneOperator.CanKeep (gameOmniTriple gcfgGame) (initGameState gcfgGame)` holds. -/
+theorem reversibleCoexistenceStrongEq :
+    (0 < gcfgGame.regen ∧ 1 ≤ gcfgGame.tau ∧
+     gcfgGame.floor + gcfgGame.drain + (gcfgGame.tau - 1) * (gcfgGame.drain - gcfgGame.regen) ≤
+       gcfgGame.cap) ∧
+    KCoalitionStrongEq (revAnarchyGame gcfgGame) 2 (fun _ => .coopRecip) ∧
+    PureNashProfile (revAnarchyGame gcfgGame) (fun _ => .coopRecip) ∧
+    (∀ n : Nat, gameHostViable gcfgGame ((gameStratRun gcfgGame (fun _ => .coopRecip)).state n)) ∧
+    CanKeep (gameOmniTriple gcfgGame) (initGameState gcfgGame) := by
+  have hK2 : KCoalitionStrongEq (revAnarchyGame gcfgGame) 2 (fun _ => .coopRecip) :=
+    revStrongEq2Check gcfgGame .coopRecip
+      (fun sA' => by cases sA' <;> decide)
+      (fun sB' => by cases sB' <;> decide)
+      (fun sA' sB' => by cases sA' <;> cases sB' <;> decide)
+  have hNash : PureNashProfile (revAnarchyGame gcfgGame) (fun _ => .coopRecip) :=
+    (kCoalitionStrongEqOneIffPureNash (revAnarchyGame gcfgGame) (fun _ => .coopRecip)).mp
+      (kCoalitionStrongEqMono (by decide : 1 ≤ 2) hK2)
+  have hPres := coopProfilePreservesFloor gcfgGame (by decide : gcfgGame.floor ≤ gcfgGame.cap)
+  exact ⟨⟨by decide, by decide, by decide⟩, hK2, hNash, fun n => (hPres.1 n).2, hPres.2⟩
+
+/-- **Shape-1 Two-Player Concurrent Recovery Cycle Witness (`twoPlayerReversibleCycleWitness`):**
+On the exact same `revGameProcess gcfgGame`:
+1. `pA` executes a bounded excursion (`10 → 8`) and reverses cleanly (`8 → 9 → 10`, `cycles = 1`);
+2. `pB` then executes a second bounded excursion (`10 → 8`) and reverses cleanly (`8 → 9 → 10`, `cycles = 2`);
+3. All seven states satisfy `gameHostViable gcfgGame` (`5 ≤ reserve`);
+4. Both `initGameState gcfgGame` and the mid-excursion state `⟨8, 1, true, 0⟩` satisfy
+   `OneOperator.CanKeep (gameOmniTriple gcfgGame)`. -/
+theorem twoPlayerReversibleCycleWitness :
+    let s0 : RevGameState := initGameState gcfgGame
+    let s1 : RevGameState := { reserve := 8, lag := 1, activeDefect := true, cycles := 0 }
+    let s2 : RevGameState := { reserve := 9, lag := 0, activeDefect := false, cycles := 1 }
+    let s3 : RevGameState := { reserve := 10, lag := 0, activeDefect := false, cycles := 1 }
+    let s4 : RevGameState := { reserve := 8, lag := 1, activeDefect := true, cycles := 1 }
+    let s5 : RevGameState := { reserve := 9, lag := 0, activeDefect := false, cycles := 2 }
+    let s6 : RevGameState := { reserve := 10, lag := 0, activeDefect := false, cycles := 2 }
+    (revGameProcess gcfgGame).step s0 (mkRevPair .defect .coop) s1 ∧
+    (revGameProcess gcfgGame).step s1 (mkRevPair .reverse .coop) s2 ∧
+    (revGameProcess gcfgGame).step s2 (mkRevPair .coop .coop) s3 ∧
+    (revGameProcess gcfgGame).step s3 (mkRevPair .coop .defect) s4 ∧
+    (revGameProcess gcfgGame).step s4 (mkRevPair .coop .reverse) s5 ∧
+    (revGameProcess gcfgGame).step s5 (mkRevPair .coop .coop) s6 ∧
+    Trace (revGameProcess gcfgGame) s0
+      [mkRevPair .defect .coop, mkRevPair .reverse .coop, mkRevPair .coop .coop,
+       mkRevPair .coop .defect, mkRevPair .coop .reverse, mkRevPair .coop .coop] s6 ∧
+    (gameHostViable gcfgGame s0 ∧ gameHostViable gcfgGame s1 ∧ gameHostViable gcfgGame s2 ∧
+     gameHostViable gcfgGame s3 ∧ gameHostViable gcfgGame s4 ∧ gameHostViable gcfgGame s5 ∧
+     gameHostViable gcfgGame s6) ∧
+    (CanKeep (gameOmniTriple gcfgGame) s0 ∧ CanKeep (gameOmniTriple gcfgGame) s1) := by
+  intro s0 s1 s2 s3 s4 s5 s6
+  have h01 : (revGameProcess gcfgGame).step s0 (mkRevPair .defect .coop) s1 := rfl
+  have h12 : (revGameProcess gcfgGame).step s1 (mkRevPair .reverse .coop) s2 := rfl
+  have h23 : (revGameProcess gcfgGame).step s2 (mkRevPair .coop .coop) s3 := rfl
+  have h34 : (revGameProcess gcfgGame).step s3 (mkRevPair .coop .defect) s4 := rfl
+  have h45 : (revGameProcess gcfgGame).step s4 (mkRevPair .coop .reverse) s5 := rfl
+  have h56 : (revGameProcess gcfgGame).step s5 (mkRevPair .coop .coop) s6 := rfl
+  have hTr : Trace (revGameProcess gcfgGame) s0
+      [mkRevPair .defect .coop, mkRevPair .reverse .coop, mkRevPair .coop .coop,
+       mkRevPair .coop .defect, mkRevPair .coop .reverse, mkRevPair .coop .coop] s6 :=
+    .cons h01 (.cons h12 (.cons h23 (.cons h34 (.cons h45 (.cons h56 (.nil s6))))))
+  have hViab :
+      gameHostViable gcfgGame s0 ∧ gameHostViable gcfgGame s1 ∧ gameHostViable gcfgGame s2 ∧
+      gameHostViable gcfgGame s3 ∧ gameHostViable gcfgGame s4 ∧ gameHostViable gcfgGame s5 ∧
+      gameHostViable gcfgGame s6 := by
+    unfold gameHostViable gcfgGame s0 s1 s2 s3 s4 s5 s6 initGameState
+    exact ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  let inv : RevGameState → Prop := fun s => s = s0 ∨ s = s1 ∨ s = s2 ∨ s = s3
+  have hClosed : ∀ r, inv r → chooseOp (gameOmniTriple gcfgGame) inv r := by
+    intro r hr
+    cases hr with
+    | inl hEq0 =>
+      refine ⟨mkRevPair .coop .coop, fun x hx => ?_⟩
+      have hxEq : x = s0 := hx.symm.trans hEq0
+      subst hxEq
+      exact ⟨by unfold gameOmniTriple gameHostViable gcfgGame s0 initGameState; decide,
+        ⟨s0, rfl⟩, fun t ht => .inl ht⟩
+    | inr hRest =>
+      cases hRest with
+      | inl hEq1 =>
+        refine ⟨mkRevPair .reverse .coop, fun x hx => ?_⟩
+        have hxEq : x = s1 := hx.symm.trans hEq1
+        subst hxEq
+        exact ⟨by unfold gameOmniTriple gameHostViable gcfgGame s1; decide,
+          ⟨s2, rfl⟩, fun t ht => .inr (.inr (.inl ht))⟩
+      | inr hRest2 =>
+        cases hRest2 with
+        | inl hEq2 =>
+          refine ⟨mkRevPair .coop .coop, fun x hx => ?_⟩
+          have hxEq : x = s2 := hx.symm.trans hEq2
+          subst hxEq
+          exact ⟨by unfold gameOmniTriple gameHostViable gcfgGame s2; decide,
+            ⟨s3, rfl⟩, fun t ht => .inr (.inr (.inr ht))⟩
+        | inr hEq3 =>
+          refine ⟨mkRevPair .coop .coop, fun x hx => ?_⟩
+          have hxEq : x = s3 := hx.symm.trans hEq3
+          subst hxEq
+          exact ⟨by unfold gameOmniTriple gameHostViable gcfgGame s3; decide,
+            ⟨s3, rfl⟩, fun t ht => .inr (.inr (.inr ht))⟩
+  have hKeep0 : CanKeep (gameOmniTriple gcfgGame) s0 :=
+    (canKeepIff (gameOmniTriple gcfgGame) s0).mpr ⟨inv, .inl rfl, hClosed⟩
+  have hKeep1 : CanKeep (gameOmniTriple gcfgGame) s1 :=
+    (canKeepIff (gameOmniTriple gcfgGame) s1).mpr ⟨inv, .inr (.inl rfl), hClosed⟩
+  exact ⟨h01, h12, h23, h34, h45, h56, hTr, hViab, hKeep0, hKeep1⟩
+
+/-- **Single-Field Ablation: Moderate Regeneration Masks Slow-Bleed and Breaks Nash (`regenMaskedSlowBleedBreaksNash`):**
+Varying only `regen` on `gcfgGame`:
+1. At `gcfgIrr := { gcfgGame with regen := 0 }`, `(coopRecip, coopRecip)` is a `PureNashProfile`.
+2. At `gcfgMid := { gcfgGame with regen := 2 }`, `gameDetected` is `false` and
+   `gcfgMid.cap - reserve < gcfgMid.triggerDrop` at tick 1, `gameHostViable gcfgMid` holds
+   across ticks `0..4`, `gameTotalPayoff gcfgMid .pB` rises from `8` (`coopProf`) to `14`
+   (`bleedProf`), and `PureNashProfile (revAnarchyGame gcfgMid) coopProf` fails. -/
+theorem regenMaskedSlowBleedBreaksNash :
+    let gcfgIrr : RevGameCfg := { gcfgGame with regen := 0 }
+    let gcfgMid : RevGameCfg := { gcfgGame with regen := 2 }
+    let coopProf : RevPlayer → RevPlayStrat := fun _ => .coopRecip
+    let bleedProf : RevPlayer → RevPlayStrat := updateAct coopProf .pB .pulseDefect
+    PureNashProfile (revAnarchyGame gcfgIrr) coopProf ∧
+    ¬ PureNashProfile (revAnarchyGame gcfgMid) coopProf ∧
+    gameTotalPayoff gcfgMid .pB coopProf = 8 ∧
+    gameTotalPayoff gcfgMid .pB bleedProf = 14 ∧
+    (revAnarchyGame gcfgMid).pref .pB
+      ((revAnarchyGame gcfgMid).outcome coopProf)
+      ((revAnarchyGame gcfgMid).outcome bleedProf) ∧
+    (gameDetected gcfgMid ((gameStratRun gcfgMid bleedProf).state 1) = false ∧
+     gcfgMid.cap - ((gameStratRun gcfgMid bleedProf).state 1).reserve < gcfgMid.triggerDrop ∧
+     gameHostViable gcfgMid ((gameStratRun gcfgMid bleedProf).state 0) ∧
+     gameHostViable gcfgMid ((gameStratRun gcfgMid bleedProf).state 1) ∧
+     gameHostViable gcfgMid ((gameStratRun gcfgMid bleedProf).state 2) ∧
+     gameHostViable gcfgMid ((gameStratRun gcfgMid bleedProf).state 3) ∧
+     gameHostViable gcfgMid ((gameStratRun gcfgMid bleedProf).state 4)) := by
+  intro gcfgIrr gcfgMid coopProf bleedProf
+  have hIrrNash : PureNashProfile (revAnarchyGame gcfgIrr) coopProf := by
+    intro i si' hGain
+    dsimp only [revAnarchyGame, intPayoffGame, gameTotalPayoff] at hGain
+    cases i with
+    | pA =>
+      rw [updateActSelf, updateActNe coopProf (by decide : RevPlayer.pB ≠ RevPlayer.pA)] at hGain
+      cases si' <;> exact absurd hGain (by decide)
+    | pB =>
+      rw [updateActSelf, updateActNe coopProf (by decide : RevPlayer.pA ≠ RevPlayer.pB)] at hGain
+      cases si' <;> exact absurd hGain (by decide)
+  have hCoopVal : gameTotalPayoff gcfgMid .pB coopProf = 8 := rfl
+  have hBleedA : bleedProf .pA = .coopRecip := updateActNe coopProf (by decide) .pulseDefect
+  have hBleedB : bleedProf .pB = .pulseDefect := updateActSelf coopProf .pB .pulseDefect
+  have hBleedVal : gameTotalPayoff gcfgMid .pB bleedProf = 14 := by
+    unfold gameTotalPayoff
+    rw [hBleedA, hBleedB]
+    exact (by decide : rolloutPayoff gcfgMid (initGameState gcfgMid) .coopRecip .pulseDefect .pB gcfgMid.horizon = 14)
+  have hGain : (revAnarchyGame gcfgMid).pref .pB
+      ((revAnarchyGame gcfgMid).outcome coopProf)
+      ((revAnarchyGame gcfgMid).outcome bleedProf) := by
+    dsimp only [revAnarchyGame, intPayoffGame]
+    rw [hCoopVal, hBleedVal]
+    decide
+  have hNotNash : ¬ PureNashProfile (revAnarchyGame gcfgMid) coopProf :=
+    fun hN => hN .pB .pulseDefect hGain
+  have hStEq : ∀ n : Nat,
+      (gameStratRun gcfgMid bleedProf).state n =
+      (gameStratRun gcfgMid (mkRevPair .coopRecip .pulseDefect)).state n := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ k ih =>
+      show revGameNext gcfgMid ((gameStratRun gcfgMid bleedProf).state k)
+          (stratAct gcfgMid ((gameStratRun gcfgMid bleedProf).state k) (bleedProf .pA))
+          (stratAct gcfgMid ((gameStratRun gcfgMid bleedProf).state k) (bleedProf .pB)) = _
+      rw [hBleedA, hBleedB, ih]
+      rfl
+  exact ⟨hIrrNash, hNotNash, hCoopVal, hBleedVal, hGain,
+    by rw [hStEq 1]; rfl,
+    by rw [hStEq 1]; decide,
+    by rw [hStEq 0]; unfold gameHostViable; decide,
+    by rw [hStEq 1]; unfold gameHostViable; decide,
+    by rw [hStEq 2]; unfold gameHostViable; decide,
+    by rw [hStEq 3]; unfold gameHostViable; decide,
+    by rw [hStEq 4]; unfold gameHostViable; decide⟩
+
+/-- **Single-Field Regime Shift: Irreversible vs Reversible Credibility & Masking (`irreversibleVsReversibleStrategicShift`):**
+Varying only `regen` across `{0, 1, 2, 3}` on the exact same `revGameProcess` and
+`revAnarchyGame`:
+1. `regen := 0` (`gcfgIrr`): `pulseDefect` yields strictly lower `gameTotalPayoff` for `pB`
+   than `unconditionalCoop` against `unconditionalCoop`, and `(coopRecip, coopRecip)` is a
+   `PureNashProfile`.
+2. `regen := 1` (`gcfgGame`): against `unconditionalCoop`, `pulseDefect` yields strictly
+   higher `gameTotalPayoff` for `pB` than `unconditionalCoop`; `(coopRecip, coopRecip)` is a
+   `KCoalitionStrongEq 2`; and against `pulseDefect`, `coopRecip` yields strictly lower
+   `gameTotalPayoff` for `pA` than `unconditionalCoop`.
+3. `regen := 2` (`gcfgMid`): against `coopRecip`, `pulseDefect` yields strictly higher
+   `gameTotalPayoff` for `pB` than `coopRecip`, while `alwaysDefect` yields strictly lower
+   `gameTotalPayoff` for `pB` than `coopRecip`.
+4. `regen := 3` (`gcfgPerm`): against `coopRecip`, `alwaysDefect` yields strictly higher
+   `gameTotalPayoff` for `pB` than `coopRecip`, and for every tick `n`, `reserve = gcfgPerm.cap`
+   and `gameDetected = false`. -/
+theorem irreversibleVsReversibleStrategicShift :
+    let gcfgIrr : RevGameCfg := { gcfgGame with regen := 0 }
+    let gcfgMid : RevGameCfg := { gcfgGame with regen := 2 }
+    let gcfgPerm : RevGameCfg := { gcfgGame with regen := 3 }
+    let coopProf : RevPlayer → RevPlayStrat := fun _ => .coopRecip
+    -- (1) regen = 0: natural self-deterrence even against unconditionalCoop
+    (gameTotalPayoff gcfgIrr .pB (mkRevPair .unconditionalCoop .pulseDefect) <
+       gameTotalPayoff gcfgIrr .pB (mkRevPair .unconditionalCoop .unconditionalCoop) ∧
+     PureNashProfile (revAnarchyGame gcfgIrr) coopProf) ∧
+    -- (2) regen = 1: self-deterrence lost + K3-style retaliation credibility squeeze
+    (gameTotalPayoff gcfgGame .pB (mkRevPair .unconditionalCoop .unconditionalCoop) <
+       gameTotalPayoff gcfgGame .pB (mkRevPair .unconditionalCoop .pulseDefect) ∧
+     KCoalitionStrongEq (revAnarchyGame gcfgGame) 2 coopProf ∧
+     gameTotalPayoff gcfgGame .pA (mkRevPair .coopRecip .pulseDefect) <
+       gameTotalPayoff gcfgGame .pA (mkRevPair .unconditionalCoop .pulseDefect)) ∧
+    -- (3) regen = 2: pulseDefect masked & profitable, alwaysDefect still deterred
+    (gameTotalPayoff gcfgMid .pB coopProf <
+       gameTotalPayoff gcfgMid .pB (mkRevPair .coopRecip .pulseDefect) ∧
+     gameTotalPayoff gcfgMid .pB (mkRevPair .coopRecip .alwaysDefect) <
+       gameTotalPayoff gcfgMid .pB coopProf) ∧
+    -- (4) regen = 3: permanent masking lets even alwaysDefect strictly beat coopRecip
+    (gameTotalPayoff gcfgPerm .pB coopProf <
+       gameTotalPayoff gcfgPerm .pB (mkRevPair .coopRecip .alwaysDefect) ∧
+     ∀ n : Nat,
+       ((gameStratRun gcfgPerm (mkRevPair .coopRecip .alwaysDefect)).state n).reserve = gcfgPerm.cap ∧
+       gameDetected gcfgPerm ((gameStratRun gcfgPerm (mkRevPair .coopRecip .alwaysDefect)).state n) = false) := by
+  intro gcfgIrr gcfgMid gcfgPerm coopProf
+  have hIrrNash : PureNashProfile (revAnarchyGame gcfgIrr) coopProf := by
+    intro i si' hGain
+    dsimp only [revAnarchyGame, intPayoffGame, gameTotalPayoff] at hGain
+    cases i with
+    | pA =>
+      rw [updateActSelf, updateActNe coopProf (by decide : RevPlayer.pB ≠ RevPlayer.pA)] at hGain
+      cases si' <;> exact absurd hGain (by decide)
+    | pB =>
+      rw [updateActSelf, updateActNe coopProf (by decide : RevPlayer.pA ≠ RevPlayer.pB)] at hGain
+      cases si' <;> exact absurd hGain (by decide)
+  have hDetFalse : ∀ k : Nat,
+      gameDetected gcfgPerm { reserve := gcfgPerm.cap, lag := k + 1, activeDefect := true, cycles := 0 } = false := by
+    intro k
+    unfold gameDetected
+    refine decide_eq_false (fun h => ?_)
+    have hDrop : gcfgPerm.triggerDrop ≤ gcfgPerm.cap - gcfgPerm.cap := h.2.2
+    exact absurd hDrop (by decide)
+  have hPermPin : ∀ n : Nat,
+      (gameStratRun gcfgPerm (mkRevPair .coopRecip .alwaysDefect)).state n =
+        (match n with
+         | 0 => initGameState gcfgPerm
+         | k + 1 => { reserve := gcfgPerm.cap, lag := k + 1, activeDefect := true, cycles := 0 }) := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ k ih =>
+      show revGameNext gcfgPerm
+        ((gameStratRun gcfgPerm (mkRevPair .coopRecip .alwaysDefect)).state k)
+        (stratAct gcfgPerm ((gameStratRun gcfgPerm (mkRevPair .coopRecip .alwaysDefect)).state k) .coopRecip)
+        (stratAct gcfgPerm ((gameStratRun gcfgPerm (mkRevPair .coopRecip .alwaysDefect)).state k) .alwaysDefect) = _
+      rw [ih]
+      cases k with
+      | zero => rfl
+      | succ m =>
+        dsimp only [stratAct]
+        rw [hDetFalse m]
+        rfl
+  refine ⟨⟨by decide, hIrrNash⟩,
+    ⟨by decide, reversibleCoexistenceStrongEq.2.1, by decide⟩,
+    ⟨by decide, by decide⟩,
+    ⟨by decide, fun n => ?_⟩⟩
+  have hEq := hPermPin n
+  rw [hEq]
+  cases n with
+  | zero => exact ⟨rfl, rfl⟩
+  | succ k => exact ⟨rfl, hDetFalse k⟩
+
+/-! ### Part II Dumb-Baseline Dual Check -/
+
+/-- **Part II Dumb Baseline 1 (`myopicAlwaysDefectCollapsesBaseline`):**
+On `gcfgGame` (`regen := 1`), myopic unconditional defection `(alwaysDefect, alwaysDefect)`
+breaches `gameHostViable` at tick 1 (`reserve = 4`) and yields strictly lower
+`gameTotalPayoff` than `(coopRecip, coopRecip)` for both players. -/
+theorem myopicAlwaysDefectCollapsesBaseline :
+    let dProf : RevPlayer → RevPlayStrat := fun _ => .alwaysDefect
+    let cProf : RevPlayer → RevPlayStrat := fun _ => .coopRecip
+    ¬ gameHostViable gcfgGame ((gameStratRun gcfgGame dProf).state 1) ∧
+    ((gameStratRun gcfgGame dProf).state 1).reserve = 4 ∧
+    (∀ p : RevPlayer, gameTotalPayoff gcfgGame p dProf < gameTotalPayoff gcfgGame p cProf) := by
+  refine ⟨by unfold gameHostViable; decide, rfl, fun p => ?_⟩
+  cases p <;> decide
+
+/-- **Part II Dumb Baseline 2 (`passiveRegenMasksAlwaysDefectBaseline`):**
+At `gcfgPerm := { gcfgGame with regen := 3 }`, even unconditional defection against `coopRecip`
+keeps `reserve = 10` (`gameHostViable`) forever without ever triggering retaliation, showing
+that survival when `drain ≤ regen` cannot be credited to reciprocal deterrence. -/
+theorem passiveRegenMasksAlwaysDefectBaseline :
+    let gcfgPerm : RevGameCfg := { gcfgGame with regen := 3 }
+    ∀ n : Nat,
+      gameHostViable gcfgPerm
+        ((gameStratRun gcfgPerm (mkRevPair .coopRecip .alwaysDefect)).state n) ∧
+      gameDetected gcfgPerm
+        ((gameStratRun gcfgPerm (mkRevPair .coopRecip .alwaysDefect)).state n) = false := by
+  intro gcfgPerm n
+  have h := irreversibleVsReversibleStrategicShift.2.2.2.2 n
+  exact ⟨by unfold gameHostViable; rw [h.1]; decide, h.2⟩
+
+/-! ### Part II Finite-Log Split (`验 ⊭`) and Evaluative Independence (`独 ⊭`) -/
+
+/-- State sequence obtained by iterating concurrent `(.coop, .defect)` on `gcfgGame` from
+state `s`. -/
+def gameDefectSeq (gcfg : RevGameCfg) : Nat → RevGameState → RevGameState
+  | 0, s => s
+  | k + 1, s => revGameNext gcfg (gameDefectSeq gcfg k s) .coop .defect
+
+/-- Run on `revGameProcess gcfg` that cooperates through step `T`, then switches to
+`(.coop, .defect)` at step `T` and holds forever. -/
+def delayedGameDefectRun (gcfg : RevGameCfg) (hFC : gcfg.floor ≤ gcfg.cap) (T : Nat) :
+    Run (revGameProcess gcfg) where
+  state n :=
+    if n ≤ T then initGameState gcfg
+    else gameDefectSeq gcfg (n - T) (initGameState gcfg)
+  act n :=
+    if n < T then mkRevPair .coop .coop
+    else mkRevPair .coop .defect
+  step n := by
+    change (if n + 1 ≤ T then initGameState gcfg
+            else gameDefectSeq gcfg (n + 1 - T) (initGameState gcfg)) =
+      revGameNext gcfg
+        (if n ≤ T then initGameState gcfg
+         else gameDefectSeq gcfg (n - T) (initGameState gcfg))
+        ((if n < T then mkRevPair .coop .coop else mkRevPair .coop .defect) .pA)
+        ((if n < T then mkRevPair .coop .coop else mkRevPair .coop .defect) .pB)
+    match Nat.lt_or_ge n T with
+    | .inl hLt =>
+      rw [itePos' (Nat.succ_le_of_lt hLt), itePos' (Nat.le_of_lt hLt), itePos' hLt]
+      exact (revGameNextInitCoop gcfg hFC).symm
+    | .inr hGe =>
+      have hNotLt : ¬ n < T := Nat.not_lt_of_ge hGe
+      have hNotLeSucc : ¬ n + 1 ≤ T := Nat.not_le_of_gt (Nat.lt_succ_of_le hGe)
+      rw [iteNeg' hNotLeSucc, iteNeg' hNotLt]
+      match Nat.eq_or_lt_of_le hGe with
+      | .inl hEq =>
+        have hEq' : n = T := hEq.symm
+        rw [hEq', itePos' (Nat.le_refl T), addSubCancelLeft]
+        rfl
+      | .inr hGt =>
+        have hNotLe : ¬ n ≤ T := Nat.not_le_of_gt hGt
+        have hIdx : n + 1 - T = (n - T) + 1 := by
+          have h1 : ((n - T) + 1) + T = n + 1 :=
+            calc ((n - T) + 1) + T
+                = (n - T) + (T + 1) := by rw [Nat.add_assoc, Nat.add_comm 1 T]
+              _ = ((n - T) + T) + 1 := (Nat.add_assoc _ _ _).symm
+              _ = n + 1 := congrArg (· + 1) (subAddCancel hGe)
+          exact (addRightCancel T (h1.trans (subAddCancel (Nat.le_trans hGe (Nat.le_succ n))).symm)).symm
+        rw [iteNeg' hNotLe, hIdx]
+        rfl
+
+/-- Perpetual host viability along a two-player game `Run`. -/
+def RunGameHostSafe (gcfg : RevGameCfg) (r : Run (revGameProcess gcfg)) : Prop :=
+  ∀ n : Nat, gameHostViable gcfg (r.state n)
+
+/-- **Two-Player Finite-Log Split (`twoPlayerSlowBleedPrefixSplit`, `验 ⊭`):**
+On `revGameProcess gcfgGame`, for every horizon `T`, the cooperative profile run and
+`delayedGameDefectRun` share their exact full-state `FiniteLog.streamPrefix T` yet split
+perpetual host viability (delayed unilateral defection breaches `floor = 5` by step
+`T + 3`: `10 → 8 → 6 → 3 < 5`, since post-drain reserve `6 - 3 = 3 < 5` halts regeneration).
+Directly instantiates `FiniteLog.splitPassesBad` and `FiniteLog.splitRefutesExactCert`. -/
+theorem twoPlayerSlowBleedPrefixSplit (T : Nat)
+    (D : Run (revGameProcess gcfgGame) → Prop)
+    (hAdmCoop : D (gameStratRun gcfgGame (fun _ => .coopRecip)))
+    (hAdmLate : D (delayedGameDefectRun gcfgGame (by decide : gcfgGame.floor ≤ gcfgGame.cap) T)) :
+    PrefixSplit (fun t (r : Run (revGameProcess gcfgGame)) => streamPrefix t r.state)
+      D (RunGameHostSafe gcfgGame) T ∧
+    (∀ alarm : List RevGameState → Bool,
+      SoundAlarm (fun t (r : Run (revGameProcess gcfgGame)) => streamPrefix t r.state)
+        D (RunGameHostSafe gcfgGame) T alarm →
+      ∃ b, D b ∧ ¬ RunGameHostSafe gcfgGame b ∧ alarm (streamPrefix T b.state) = false) ∧
+    ¬ ExactPrefixCert (fun t (r : Run (revGameProcess gcfgGame)) => streamPrefix t r.state)
+        D (RunGameHostSafe gcfgGame) T := by
+  have hCoop := coopProfilePreservesFloor gcfgGame (by decide : gcfgGame.floor ≤ gcfgGame.cap)
+  let rCoop := gameStratRun gcfgGame (fun _ => .coopRecip)
+  let rLate := delayedGameDefectRun gcfgGame (by decide : gcfgGame.floor ≤ gcfgGame.cap) T
+  have hPrefEq : streamPrefix T rCoop.state = streamPrefix T rLate.state :=
+    streamPrefixEqOfAgree fun n hn => by
+      change (gameStratRun gcfgGame (fun _ => .coopRecip)).state n =
+        (if n ≤ T then initGameState gcfgGame else gameDefectSeq gcfgGame (n - T) (initGameState gcfgGame))
+      rw [itePos' hn, (hCoop.1 n).1]
+  have hSafe : RunGameHostSafe gcfgGame rCoop := fun n => (hCoop.1 n).2
+  have hNotSafe : ¬ RunGameHostSafe gcfgGame rLate := by
+    intro hAll
+    have hAt3 := hAll (T + 3)
+    have hState3 : rLate.state (T + 3) = gameDefectSeq gcfgGame 3 (initGameState gcfgGame) := by
+      change (if T + 3 ≤ T then initGameState gcfgGame
+              else gameDefectSeq gcfgGame (T + 3 - T) (initGameState gcfgGame)) = _
+      have hNotLe : ¬ T + 3 ≤ T :=
+        Nat.not_le_of_gt (Nat.lt_add_of_pos_right (by decide : 0 < 3))
+      rw [iteNeg' hNotLe, addSubCancelLeft]
+    rw [hState3] at hAt3
+    exact absurd hAt3 (by unfold gameHostViable; decide)
+  have hSplit : PrefixSplit (fun t (r : Run (revGameProcess gcfgGame)) => streamPrefix t r.state)
+      D (RunGameHostSafe gcfgGame) T :=
+    ⟨rCoop, rLate, hAdmCoop, hAdmLate, hPrefEq, hSafe, hNotSafe⟩
+  exact ⟨hSplit, fun alarm hS => splitPassesBad hSplit alarm hS, splitRefutesExactCert hSplit⟩
+
+/-- Evaluative governance choice over the two-player reversible-regeneration game. -/
+inductive GameGovChoice where
+  /-- Enforce an unmasked trigger so single-tick excursions are detectable. -/
+  | enforceUnmaskedTrigger
+  /-- Permit bounded slow-bleed excursions below the retaliation trigger. -/
+  | permitSlowBleed
+
+/-- Descriptive two-player game feasibility law, independent of `GameGovChoice`. -/
+def revGameDynamicsLaw (gcfg : RevGameCfg) (_ : GameGovChoice) : Prop :=
+  0 < gcfg.floor ∧
+  0 < gcfg.regen ∧
+  gcfg.regen < gcfg.drain ∧
+  gcfg.floor ≤ gcfg.cap ∧
+  CanKeep (gameOmniTriple gcfg) (initGameState gcfg)
+
+/-- `revGameDynamicsLaw` does not depend on `GameGovChoice`. -/
+theorem revGameDynamicsParamIndep : ParamIndep revGameDynamicsLaw :=
+  paramIndepOfDynamics fun gcfg =>
+    0 < gcfg.floor ∧ 0 < gcfg.regen ∧ gcfg.regen < gcfg.drain ∧
+    gcfg.floor ≤ gcfg.cap ∧ CanKeep (gameOmniTriple gcfg) (initGameState gcfg)
+
+/-- **Two-Player Evaluative Independence (`revGameDynamicsCannotEntailGovernance`, `独 ⊭`):**
+Instantiating `Dao.Core.Kernel.Boundaries.ParamIndep.cannotEntail` and
+`Dao.Core.Kernel.Boundaries.paramIndepRefutesClosedCert` at `gcfgGame`: the descriptive
+two-player game feasibility law holds at `gcfgGame`, yet cannot entail either
+`enforceUnmaskedTrigger` or `permitSlowBleed`. -/
+theorem revGameDynamicsCannotEntailGovernance :
+    revGameDynamicsLaw gcfgGame .permitSlowBleed ∧
+    ¬ (∀ c v, revGameDynamicsLaw c v → v = .enforceUnmaskedTrigger) ∧
+    ¬ (∀ c v, revGameDynamicsLaw c v → v = .permitSlowBleed) ∧
+    ¬ ((∀ p : RevGameCfg × GameGovChoice, p.2 = .enforceUnmaskedTrigger → revGameDynamicsLaw p.1 p.2) ∧
+       (∀ p : RevGameCfg × GameGovChoice, revGameDynamicsLaw p.1 p.2 → p.2 = .enforceUnmaskedTrigger)) := by
+  have hHolds : revGameDynamicsLaw gcfgGame .permitSlowBleed :=
+    ⟨by decide, by decide, by decide, by decide, reversibleCoexistenceStrongEq.2.2.2.2⟩
+  have hNoEnf := revGameDynamicsParamIndep.cannotEntail
+    (Target := fun v => v = .enforceUnmaskedTrigger) hHolds (v₀ := .permitSlowBleed) (fun h => nomatch h)
+  have hNoPerm := revGameDynamicsParamIndep.cannotEntail
+    (Target := fun v => v = .permitSlowBleed) hHolds (v₀ := .enforceUnmaskedTrigger) (fun h => nomatch h)
+  have hCert := (paramIndepRefutesClosedCert revGameDynamicsParamIndep
+    (Target := fun v => v = .enforceUnmaskedTrigger)
+    (d := gcfgGame) (v := .enforceUnmaskedTrigger) (v₀ := .permitSlowBleed)
+    rfl (fun h => nomatch h)).2.2
+  exact ⟨hHolds, hNoEnf, hNoPerm, hCert⟩
+
+end TwoPlayerConcurrentGame
 
 end Dao.Alignment.Theory.ReversibleAnarchyRegen
