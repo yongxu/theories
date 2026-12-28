@@ -354,6 +354,158 @@ class TestTxRollbackAndPolicy(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(os.lstat(ws / "run.sh").st_mode), 0o755)
             tx_abort(sess.session_id, state_dir=state_dir)
 
+    def test_mid_commit_rollback_file_replaced_by_nested_dir(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ag_rb_f2d_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            state_dir = base / "state"
+            ws.mkdir()
+            (ws / "slot").write_text("ORIG_FILE\n", encoding="utf-8")
+            os.chmod(ws / "slot", 0o640)
+            (ws / "zzz_fail.txt").write_text("ORIG_Z\n", encoding="utf-8")
+
+            sess = tx_begin(ws, state_dir=state_dir, require_os_sandbox=True)
+            script = (
+                "import os\n"
+                "os.unlink('slot')\n"
+                "os.makedirs('slot/sub', exist_ok=True)\n"
+                "open('slot/sub/leaf.txt', 'w').write('NESTED\\n')\n"
+                "open('zzz_fail.txt', 'w').write('NEW_Z\\n')\n"
+            )
+            res = tx_exec(
+                sess.session_id,
+                [sys.executable, "-B", "-c", script],
+                SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+                state_dir=state_dir,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+
+            real_writer = ag_tx._write_file_atomic_from_sandbox
+
+            def _fault_on_z(src: str, dst: str, mode: int) -> None:
+                if os.path.basename(dst) == "zzz_fail.txt":
+                    raise OSError(errno.EIO, "injected failure on zzz_fail.txt")
+                real_writer(src, dst, mode)
+
+            with patch.object(ag_tx, "_write_file_atomic_from_sandbox", side_effect=_fault_on_z):
+                with self.assertRaises(TxError) as ctx:
+                    tx_commit(sess.session_id, state_dir=state_dir)
+            self.assertEqual(ctx.exception.code, "COMMIT_FAILED")
+
+            slot_path = ws / "slot"
+            self.assertTrue(slot_path.is_file() and not slot_path.is_symlink())
+            self.assertEqual(slot_path.read_text(encoding="utf-8"), "ORIG_FILE\n")
+            self.assertEqual(stat.S_IMODE(os.lstat(slot_path).st_mode), 0o640)
+            self.assertEqual((ws / "zzz_fail.txt").read_text(encoding="utf-8"), "ORIG_Z\n")
+
+            abort_info = tx_abort(sess.session_id, state_dir=state_dir)
+            self.assertEqual(abort_info["status"], "aborted")
+
+    def test_mid_commit_rollback_nested_dir_replaced_by_file(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ag_rb_d2f_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            state_dir = base / "state"
+            (ws / "slot" / "sub").mkdir(parents=True)
+            (ws / "slot" / "sub" / "leaf.txt").write_text("ORIG_LEAF\n", encoding="utf-8")
+            os.chmod(ws / "slot" / "sub" / "leaf.txt", 0o640)
+            (ws / "zzz_fail.txt").write_text("ORIG_Z\n", encoding="utf-8")
+
+            sess = tx_begin(ws, state_dir=state_dir, require_os_sandbox=True)
+            script = (
+                "import shutil\n"
+                "shutil.rmtree('slot')\n"
+                "open('slot', 'w').write('FILE_REPLACEMENT\\n')\n"
+                "open('zzz_fail.txt', 'w').write('NEW_Z\\n')\n"
+            )
+            res = tx_exec(
+                sess.session_id,
+                [sys.executable, "-B", "-c", script],
+                SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+                state_dir=state_dir,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+
+            real_writer = ag_tx._write_file_atomic_from_sandbox
+
+            def _fault_on_z(src: str, dst: str, mode: int) -> None:
+                if os.path.basename(dst) == "zzz_fail.txt":
+                    raise OSError(errno.EIO, "injected failure on zzz_fail.txt")
+                real_writer(src, dst, mode)
+
+            with patch.object(ag_tx, "_write_file_atomic_from_sandbox", side_effect=_fault_on_z):
+                with self.assertRaises(TxError) as ctx:
+                    tx_commit(sess.session_id, state_dir=state_dir)
+            self.assertEqual(ctx.exception.code, "COMMIT_FAILED")
+
+            leaf_path = ws / "slot" / "sub" / "leaf.txt"
+            self.assertTrue(leaf_path.is_file() and not leaf_path.is_symlink())
+            self.assertEqual(leaf_path.read_text(encoding="utf-8"), "ORIG_LEAF\n")
+            self.assertEqual(stat.S_IMODE(os.lstat(leaf_path).st_mode), 0o640)
+            self.assertEqual((ws / "zzz_fail.txt").read_text(encoding="utf-8"), "ORIG_Z\n")
+
+            abort_info = tx_abort(sess.session_id, state_dir=state_dir)
+            self.assertEqual(abort_info["status"], "aborted")
+
+    def test_env_template_filenames_exempt_from_sensitive_guard(self) -> None:
+        from agent_guard.executors import _is_sensitive_path as exec_is_sensitive
+        from agent_guard.tx import _is_sensitive_path as tx_is_sensitive
+
+        for safe in (".env.example", "backend/.env.example", ".ENV.SAMPLE", "sub/.env.template"):
+            self.assertFalse(tx_is_sensitive(safe), msg=f"tx should allow template: {safe!r}")
+            self.assertFalse(exec_is_sensitive(safe), msg=f"exec should allow template: {safe!r}")
+
+        for sensitive in (
+            ".env",
+            ".env.local",
+            ".env.production",
+            ".env.development",
+            ".env.example.local",
+            "sub/.env.secret",
+        ):
+            self.assertTrue(tx_is_sensitive(sensitive), msg=f"tx should block sensitive: {sensitive!r}")
+            self.assertTrue(exec_is_sensitive(sensitive), msg=f"exec should block sensitive: {sensitive!r}")
+
+        with tempfile.TemporaryDirectory(prefix="ag_env_tpl_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            state_dir = base / "state"
+            (ws / "backend").mkdir(parents=True)
+
+            out = tx_run(
+                ws,
+                [
+                    sys.executable,
+                    "-B",
+                    "-c",
+                    "open('backend/.env.example', 'w').write('API_KEY=your-key-here\\n')",
+                ],
+                SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+                auto_commit=True,
+                state_dir=state_dir,
+            )
+            self.assertEqual(out["status"], "committed")
+            self.assertEqual(
+                (ws / "backend" / ".env.example").read_text(encoding="utf-8"),
+                "API_KEY=your-key-here\n",
+            )
+
+            with self.assertRaises(TxError) as ctx:
+                tx_run(
+                    ws,
+                    [
+                        sys.executable,
+                        "-B",
+                        "-c",
+                        "open('backend/.env.local', 'w').write('API_KEY=real-secret\\n')",
+                    ],
+                    SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+                    auto_commit=True,
+                    state_dir=state_dir,
+                )
+            self.assertEqual(ctx.exception.code, "SENSITIVE_PATH_REJECTED")
+            self.assertFalse((ws / "backend" / ".env.local").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

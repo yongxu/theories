@@ -223,6 +223,13 @@ _SENSITIVE_BASENAMES = frozenset(
         ".git-credentials",
     }
 )
+_NON_SENSITIVE_ENV_TEMPLATES = frozenset(
+    {
+        ".env.example",
+        ".env.sample",
+        ".env.template",
+    }
+)
 _SENSITIVE_DIRS = frozenset({".ssh", ".aws"})
 _SENSITIVE_GIT_ENTRIES = frozenset({"hooks", "config", "config.worktree", "commondir"})
 
@@ -458,7 +465,7 @@ def _is_sensitive_path(rel_path: str) -> bool:
     basename_lower = parts_lower[-1]
     if basename_lower in _SENSITIVE_BASENAMES:
         return True
-    if basename_lower.startswith(".env."):
+    if basename_lower.startswith(".env.") and basename_lower not in _NON_SENSITIVE_ENV_TEMPLATES:
         return True
     if basename_lower.endswith(".pem") or basename_lower.endswith(".key"):
         return True
@@ -1808,7 +1815,7 @@ def _backup_host_for_rollback(
         dst = os.path.normpath(os.path.join(workspace_real, rel_path))
         try:
             st = os.lstat(dst)
-        except FileNotFoundError:
+        except (FileNotFoundError, NotADirectoryError):
             records[rel_path] = {"kind": "missing"}
             continue
         if stat.S_ISLNK(st.st_mode):
@@ -1845,45 +1852,85 @@ def _rollback_host_mutations(
     pruned_dirs: list[tuple[str, int]],
 ) -> None:
     """Restore host workspace entries from undo journal after a mid-commit error."""
-    # Recreate pruned directories first (shallowest first) so deleted paths can be restored into them.
-    pruned_modes: dict[str, int] = {}
-    for rel_dir, dmode in sorted(pruned_dirs, key=lambda item: item[0].count("/")):
-        full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
-        if not _is_within(full_dir, workspace_real):
-            raise TxError("COMMIT_ROLLBACK_FAILED", f"Rollback directory escapes workspace: {rel_dir}")
-        pruned_modes[rel_dir] = dmode
-        if not os.path.lexists(full_dir):
-            os.makedirs(full_dir, exist_ok=True)
-            os.chmod(full_dir, dmode | 0o700)
-
-    seen_restore: set[str] = set()
     parent_restore_modes: dict[str, int] = {}
-    for rel_path in reversed(mutated_paths):
-        if rel_path in seen_restore:
-            continue
-        seen_restore.add(rel_path)
-        rec = backup_records.get(rel_path)
-        if rec is None:
-            continue
-        dst = os.path.normpath(os.path.join(workspace_real, rel_path))
-        if not _is_within(dst, workspace_real):
-            raise TxError("COMMIT_ROLLBACK_FAILED", f"Rollback path escapes workspace: {rel_path}")
-        parent = os.path.dirname(dst)
-        if rec["kind"] in {"file", "symlink", "dir"} and os.path.isdir(parent) and not os.path.islink(parent):
+
+    def _ensure_parent_writable(path: str) -> None:
+        parent = os.path.dirname(path)
+        if os.path.isdir(parent) and not os.path.islink(parent):
             pmode = stat.S_IMODE(os.lstat(parent).st_mode)
             if (pmode & 0o700) != 0o700:
                 if parent not in parent_restore_modes:
                     parent_restore_modes[parent] = pmode
                 os.chmod(parent, pmode | 0o700)
 
+    reversed_mutated: list[str] = []
+    seen_mutated: set[str] = set()
+    for rel_path in reversed(mutated_paths):
+        if rel_path in seen_mutated:
+            continue
+        seen_mutated.add(rel_path)
+        reversed_mutated.append(rel_path)
+
+    # Phase 1: remove newly added paths & unlink files/symlinks blocking directory restoration.
+    for rel_path in reversed_mutated:
+        rec = backup_records.get(rel_path)
+        if rec is None:
+            continue
+        dst = os.path.normpath(os.path.join(workspace_real, rel_path))
+        if not _is_within(dst, workspace_real):
+            raise TxError("COMMIT_ROLLBACK_FAILED", f"Rollback path escapes workspace: {rel_path}")
         kind = rec["kind"]
         if kind == "missing":
             if os.path.lexists(dst):
+                _ensure_parent_writable(dst)
                 if os.path.islink(dst) or not os.path.isdir(dst):
                     os.unlink(dst)
                 else:
                     _rmtree_force(dst)
-        elif kind == "file":
+        elif kind == "dir":
+            if os.path.lexists(dst) and (os.path.islink(dst) or not os.path.isdir(dst)):
+                _ensure_parent_writable(dst)
+                os.unlink(dst)
+
+    for rel_dir, _ in sorted(pruned_dirs, key=lambda item: item[0].count("/")):
+        full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
+        if not _is_within(full_dir, workspace_real):
+            raise TxError("COMMIT_ROLLBACK_FAILED", f"Rollback directory escapes workspace: {rel_dir}")
+        if os.path.lexists(full_dir) and (os.path.islink(full_dir) or not os.path.isdir(full_dir)):
+            _ensure_parent_writable(full_dir)
+            os.unlink(full_dir)
+
+    # Phase 2: remove newly created empty directories deepest-first.
+    for rel_dir in sorted(set(created_dirs), key=lambda p: p.count("/"), reverse=True):
+        full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
+        if not _is_within(full_dir, workspace_real):
+            continue
+        if os.path.isdir(full_dir) and not os.path.islink(full_dir):
+            _ensure_parent_writable(full_dir)
+            try:
+                os.rmdir(full_dir)
+            except OSError:
+                pass
+
+    # Phase 3: recreate pruned directories shallowest-first with writable mode.
+    pruned_modes: dict[str, int] = {}
+    for rel_dir, dmode in sorted(pruned_dirs, key=lambda item: item[0].count("/")):
+        full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
+        pruned_modes[rel_dir] = dmode
+        if not os.path.lexists(full_dir):
+            _ensure_parent_writable(full_dir)
+            os.makedirs(full_dir, exist_ok=True)
+            os.chmod(full_dir, dmode | 0o700)
+
+    # Phase 4: restore pre-existing file, symlink, and dir backups.
+    for rel_path in reversed_mutated:
+        rec = backup_records.get(rel_path)
+        if rec is None or rec["kind"] == "missing":
+            continue
+        dst = os.path.normpath(os.path.join(workspace_real, rel_path))
+        _ensure_parent_writable(dst)
+        kind = rec["kind"]
+        if kind == "file":
             if os.path.isdir(dst) and not os.path.islink(dst):
                 os.rmdir(dst)
             _write_file_atomic_direct(rec["backup"], dst, int(rec["mode"]))
@@ -1895,29 +1942,19 @@ def _rollback_host_mutations(
             if os.path.lexists(dst) and (os.path.islink(dst) or not os.path.isdir(dst)):
                 os.unlink(dst)
             os.makedirs(dst, exist_ok=True)
-            os.chmod(dst, int(rec["mode"]))
+            dmode = int(rec["mode"])
+            os.chmod(dst, dmode | 0o700)
+            pruned_modes[rel_path] = dmode
 
-    # Restore exact modes on recreated pruned dirs (deepest first).
+    # Phase 5: restore exact directory modes deepest-first.
     for rel_dir, dmode in sorted(pruned_modes.items(), key=lambda item: item[0].count("/"), reverse=True):
         full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
         if os.path.isdir(full_dir) and not os.path.islink(full_dir):
             os.chmod(full_dir, dmode)
 
-    # Restore modes on any temporarily loosened parent directories.
     for parent_path, pmode in sorted(parent_restore_modes.items(), key=lambda item: item[0].count("/"), reverse=True):
         if os.path.isdir(parent_path) and not os.path.islink(parent_path):
             os.chmod(parent_path, pmode)
-
-    # Remove newly created empty directories (deepest first).
-    for rel_dir in sorted(set(created_dirs), key=lambda p: p.count("/"), reverse=True):
-        full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
-        if not _is_within(full_dir, workspace_real):
-            continue
-        if os.path.isdir(full_dir) and not os.path.islink(full_dir):
-            try:
-                os.rmdir(full_dir)
-            except OSError:
-                pass
 
 
 def tx_begin(

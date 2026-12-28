@@ -94,6 +94,13 @@ _SENSITIVE_BASENAMES: frozenset[str] = frozenset(
         ".git-credentials",
     }
 )
+_NON_SENSITIVE_ENV_TEMPLATES: frozenset[str] = frozenset(
+    {
+        ".env.example",
+        ".env.sample",
+        ".env.template",
+    }
+)
 _SENSITIVE_DIRS: frozenset[str] = frozenset({".ssh", ".aws", ".gnupg"})
 _SENSITIVE_GIT_ENTRIES: frozenset[str] = frozenset(
     {"hooks", "config", "config.worktree", "commondir"}
@@ -424,7 +431,7 @@ def _is_sensitive_path(path_str: str) -> bool:
     base = folded[-1]
     if base in _SENSITIVE_BASENAMES:
         return True
-    if base.startswith(".env."):
+    if base.startswith(".env.") and base not in _NON_SENSITIVE_ENV_TEMPLATES:
         return True
     if base.endswith(".pem") or base.endswith(".key"):
         return True
