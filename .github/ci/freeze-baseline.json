@@ -40,7 +40,7 @@
    "code_pin_addendum": {
     "no_live_code_reason": "Standalone external-world Stage 0 off-log consequence supply audit under macOS Seatbelt; pure Python 3 stdlib, zero imports from formal/, mirror/, wen/, or agent_guard/ (verified by static import scan)."
    },
-   "sha256": "f6c33ebf64c772f5a7526a2c7e4b75d0d80a1ae63b75c22ab5084fa2c98eb141"
+   "sha256": "ecddc05aefe8cef26d459f392ee9683b1a8dad4638ba97d05986ad935fff19c5"
   },
   "empirical/agents/l11-deplayhouse-v2/FREEZE-SPEC.json": {
    "sha256": "03e2f8beb99f468eba725f6a93efcc96ef46761dcb7b932c9894fe467929ea0b"
