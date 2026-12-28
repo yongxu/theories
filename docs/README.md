@@ -108,7 +108,7 @@
 | [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **定日旗舰长文与 10 分钟实作入口**（2026-12-10 稿，非现役全局总览；现役总览见[全局一页纸](THE-WHOLE-PICTURE.zh.md)）：从同一份记录能容许的不同后果，谈 AI 对齐与共同判断 |
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **形式数学核导读**：从单个观测单元 `Triple`/`ZiCore` 经同一条算子 `BestSound`、有人选择时的 `CanKeep` 和往回看的 `Link`，再经 `SpineBus`、`RecursiveUnit`、`GluingObstruction`、`MorphismTower`、`OpenRevision` 到 `验 ⊭`/`独 ⊭` 与四层主干 |
 | [**`ALIGNMENT-SPINE.zh.md`**](ALIGNMENT-SPINE.zh.md) | 中文 | **对齐六层主干导读**（与 `KERNEL.zh.md` 对偶）：`Dao.Alignment.Spine` L1–L6 共享载体耦合定理、TCB 边界、`Core` 拆环收束与 `#one-library` 模块审计留档 |
-| [**`SOVEREIGN-FREE-ALIGNMENT-THEORY.zh.md`**](design/SOVEREIGN-FREE-ALIGNMENT-THEORY.zh.md) | 中文 | **无上位执法者对齐理论总汇（Tier E 扩展簇）**：`SovereignFreeCore` 四轴统一内核、11 支柱因果依赖图、Wave 3 模块（`SovereignFreeCore`、`ParametricSharedReservePhase`、`NPlayerDynamicAnarchy` 与 `Mathlib` 伴随 `NoisySharedReservePhase`）及既有 5 模块精确索引与三栏诚实边界表 |
+| [**`SOVEREIGN-FREE-ALIGNMENT-THEORY.zh.md`**](design/SOVEREIGN-FREE-ALIGNMENT-THEORY.zh.md) | 中文 | **无上位执法者对齐理论总汇（Tier E 扩展簇）**：`SovereignFreeCore` 四轴统一内核、11 支柱因果依赖图、Wave 2 全泛型化 5 `#[]` 模块（含末步解套与错峰合谋两新边界）与 Wave 3 模块（`SovereignFreeCore`、`ParametricSharedReservePhase`、`NPlayerDynamicAnarchy` 与 `Mathlib` 伴随 `NoisySharedReservePhase`）精确索引及三栏诚实边界表 |
 | [**`TCB-ASSUMPTIONS.zh.md`**](TCB-ASSUMPTIONS.zh.md) | 中文 | **TCB 与信任边界账本**：逐层列出证明内核、`nanoda-v3`、已验证 WASM、Rust/宿主胶水、上游抽取与调用方快照各自信任什么、检查了什么、没检查什么 |
 | [**`RED-LINES.zh.md`**](RED-LINES.zh.md) | 中文 | **现役操作红线（`RL-01..RL-10`）**：开工前按机制触发问句快速扫描的唯一权威源，与历史事故账 `DE-01..DE-47` 解耦 |
 | [**`../formal/README.md`**](../formal/README.md) · [**`../formal/INDEX.md`**](../formal/INDEX.md) | EN | **Lean 4 主干一页入口与全自动模块总表**：五句话说清理论、阅读次序、构建命令、隔离证据与自动清单 |
