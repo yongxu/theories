@@ -940,6 +940,89 @@ class TestTxRollbackAndPolicy(unittest.TestCase):
                 ag_tx._backup_host_for_rollback(str(ws), rb, ["sym_parent/file.txt"], expected_host={})
             self.assertEqual(ctx.exception.code, "SYMLINK_ESCAPE_REJECTED")
 
+    def test_rollback_pruned_dir_preserves_concurrent_file_symlink_and_case_variant(self) -> None:
+        # Trace A: concurrent host file or symlink created at pruned dir `d` after `d/a.txt` deletion.
+        for label, use_symlink in (("file", False), ("symlink", True)):
+            with self.subTest(blocker=label), tempfile.TemporaryDirectory(prefix="ag_pruned_a_") as td:
+                base = Path(os.path.realpath(td))
+                ws = base / "ws"
+                state_dir = base / "state"
+                (ws / "d").mkdir(parents=True)
+                (ws / "d" / "a.txt").write_text("ORIG_DA\n", encoding="utf-8")
+                (ws / "zzz_fail.txt").write_text("ORIG_Z\n", encoding="utf-8")
+                ext = base / "ext.txt"
+                ext.write_text("EXT\n", encoding="utf-8")
+
+                sess = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+                sbx = Path(sess.sandbox_dir)
+                os.unlink(sbx / "d" / "a.txt")
+                (sbx / "zzz_fail.txt").write_text("SBX_Z\n", encoding="utf-8")
+
+                def _inject_blocker(_src: str, dst: str, _mode: int) -> None:
+                    if os.path.basename(dst) == "zzz_fail.txt":
+                        if use_symlink:
+                            os.symlink(ext, ws / "d")
+                        else:
+                            (ws / "d").write_text("HOST_BLOCKER\n", encoding="utf-8")
+                        raise OSError(errno.EIO, "injected fault on zzz_fail.txt")
+
+                with patch.object(ag_tx, "_write_file_atomic_from_sandbox", side_effect=_inject_blocker):
+                    with self.assertRaises(TxError) as ctx:
+                        tx_commit(sess.session_id, state_dir=state_dir)
+                self.assertEqual(ctx.exception.code, "COMMIT_ROLLBACK_FAILED")
+                if use_symlink:
+                    self.assertTrue(os.path.islink(ws / "d"))
+                    self.assertEqual(os.readlink(ws / "d"), str(ext))
+                else:
+                    self.assertEqual((ws / "d").read_text(encoding="utf-8"), "HOST_BLOCKER\n")
+                self.assertTrue((Path(sess.session_dir) / "rollback" / "journal.json").is_file())
+
+        # Trace B (APFS): concurrent host-edited file `Foo` replacing pruned host dir `foo/`.
+        with tempfile.TemporaryDirectory(prefix="ag_pruned_b_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            state_dir = base / "state"
+            (ws / "foo").mkdir(parents=True)
+            (ws / "foo" / "sub.txt").write_text("ORIG_SUB\n", encoding="utf-8")
+            (ws / "zzz_fail.txt").write_text("ORIG_Z\n", encoding="utf-8")
+
+            sess = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            sbx = Path(sess.sandbox_dir)
+            os.unlink(sbx / "foo" / "sub.txt")
+            os.rmdir(sbx / "foo")
+            (sbx / "Foo").write_text("SBX_FOO\n", encoding="utf-8")
+            (sbx / "zzz_fail.txt").write_text("SBX_Z\n", encoding="utf-8")
+
+            real_writer = ag_tx._write_file_atomic_from_sandbox
+
+            def _concurrent_edit_case_variant(src: str, dst: str, mode: int) -> None:
+                if os.path.basename(dst) == "zzz_fail.txt":
+                    (ws / "Foo").write_text("HOST_EDITED_FOO\n", encoding="utf-8")
+                    raise OSError(errno.EIO, "injected fault on zzz_fail.txt")
+                real_writer(src, dst, mode)
+
+            with patch.object(ag_tx, "_write_file_atomic_from_sandbox", side_effect=_concurrent_edit_case_variant):
+                with self.assertRaises(TxError) as ctx:
+                    tx_commit(sess.session_id, state_dir=state_dir)
+            self.assertEqual(ctx.exception.code, "COMMIT_ROLLBACK_FAILED")
+            self.assertEqual((ws / "Foo").read_text(encoding="utf-8"), "HOST_EDITED_FOO\n")
+
+            # m1: existing rollback/journal.json prevents overwrite in _backup_host_for_rollback
+            # and prevents deletion in tx_abort even if session state were still "open".
+            rb_dir = Path(sess.session_dir) / "rollback"
+            self.assertTrue((rb_dir / "journal.json").is_file())
+            with self.assertRaises(TxError) as bak_ctx:
+                ag_tx._backup_host_for_rollback(str(ws), rb_dir, [], expected_host={})
+            self.assertEqual(bak_ctx.exception.code, "COMMIT_ROLLBACK_FAILED")
+            meta_path = Path(sess.session_dir) / "session.json"
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            meta["state"] = "open"
+            meta_path.write_text(json.dumps(meta), encoding="utf-8")
+            with self.assertRaises(TxError) as abort_ctx:
+                tx_abort(sess.session_id, state_dir=state_dir)
+            self.assertEqual(abort_ctx.exception.code, "INVALID_POLICY")
+            self.assertTrue((rb_dir / "journal.json").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

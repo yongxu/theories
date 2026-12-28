@@ -2459,6 +2459,11 @@ def _backup_host_for_rollback(
     case_rename_writes: set[str] | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Snapshot pre-commit host entries for all affected paths into rollback_dir."""
+    if (rollback_dir / "journal.json").exists():
+        raise TxError(
+            "COMMIT_ROLLBACK_FAILED",
+            f"Refusing to overwrite existing rollback journal at {rollback_dir}",
+        )
     if rollback_dir.exists():
         _rmtree_force(rollback_dir)
     rollback_dir.mkdir(parents=True, exist_ok=False)
@@ -2662,16 +2667,10 @@ def _rollback_host_mutations(
             _ensure_parent_writable(full_dir)
             st = _safe_stat_for_rollback(full_dir, rel_dir)
             if st is not None and (stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode)):
-                if expected_written is not None and rel_dir in expected_written:
-                    ok_w, _reason_w = _verify_host_entry_matches(
-                        workspace_real, rel_dir, expected_written[rel_dir]
-                    )
-                    if not ok_w:
-                        rollback_errors.append(
-                            f"{rel_dir}: concurrent host entry blocking pruned dir restore; left intact"
-                        )
-                        continue
-                _unlink_nofollow(full_dir, root_dir=workspace_real)
+                rollback_errors.append(
+                    f"{rel_dir}: concurrent host entry blocking pruned dir restore; left intact"
+                )
+                continue
         except BaseException as exc:
             rollback_errors.append(f"{rel_dir}: phase1 pruned-dir blocker failed: {exc}")
 
@@ -3524,7 +3523,7 @@ def tx_abort(
         _state_dir_real, sdir, meta = _load_session_record(session_id, state_dir)
         if meta.get("state") == "committed":
             raise TxError("INVALID_POLICY", f"Cannot abort already committed session {session_id}")
-        if meta.get("state") == "rollback_failed":
+        if meta.get("state") == "rollback_failed" or (sdir / "rollback" / "journal.json").exists():
             raise TxError(
                 "INVALID_POLICY",
                 f"Cannot abort session {session_id} after failed rollback; backup preserved at {sdir / 'rollback'}",
