@@ -461,7 +461,8 @@ def _cmd_tx_commit(args: argparse.Namespace, as_json: bool) -> int:
     if as_json:
         _emit_json(payload)
     else:
-        print(f"committed {info['session_id']} -> {info['workspace']}")
+        suffix = " (0 files changed; no-op)" if info.get("noop") else ""
+        print(f"committed {info['session_id']} -> {info['workspace']}{suffix}")
         ignored = info.get("ignored_unrelated_drift") or []
         if ignored:
             print(f"ignored_unrelated_drift: {len(ignored)}")

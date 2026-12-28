@@ -108,16 +108,27 @@ class TestTxScopedDrift(unittest.TestCase):
         with self.assertRaises(TxError) as ctx_default:
             tx_commit(session.session_id, state_dir=self.state_dir)
         self.assertEqual(ctx_default.exception.code, "HOST_DRIFT_CONFLICT")
+        self.assertIn("Host workspace changed since tx_begin", ctx_default.exception.message)
+        self.assertIn(
+            "; re-base from updated host or retry with drift_mode='touched' for unrelated drift",
+            ctx_default.exception.message,
+        )
         self.assertEqual((self.workspace / "app.py").read_text(encoding="utf-8"), "VALUE = 1\n")
 
         # Explicit whole mode MUST reject.
         with self.assertRaises(TxError) as ctx_whole:
             tx_commit(session.session_id, drift_mode="whole", state_dir=self.state_dir)
         self.assertEqual(ctx_whole.exception.code, "HOST_DRIFT_CONFLICT")
+        self.assertIn("Host workspace changed since tx_begin", ctx_whole.exception.message)
+        self.assertIn(
+            "; re-base from updated host or retry with drift_mode='touched' for unrelated drift",
+            ctx_whole.exception.message,
+        )
 
         # Touched mode allows strictly disjoint commit and preserves every host edit.
         info = tx_commit(session.session_id, drift_mode="touched", state_dir=self.state_dir)
         self.assertEqual(info["status"], "committed")
+        self.assertIs(info["noop"], False)
         self.assertEqual(info["drift_mode"], "touched")
         self.assertEqual(
             info["ignored_unrelated_drift"],
@@ -145,6 +156,8 @@ class TestTxScopedDrift(unittest.TestCase):
         with self.assertRaises(TxError) as ctx1:
             tx_commit(s1.session_id, drift_mode="touched", state_dir=self.state_dir)
         self.assertEqual(ctx1.exception.code, "HOST_DRIFT_CONFLICT")
+        self.assertIn("Host workspace drifted on conflicting path(s)", ctx1.exception.message)
+        self.assertIn("; re-base from updated host file", ctx1.exception.message)
         self.assertEqual((self.workspace / "app.py").read_text(encoding="utf-8"), "HOST\n")
         tx_abort(s1.session_id, state_dir=self.state_dir)
 
@@ -181,6 +194,8 @@ class TestTxScopedDrift(unittest.TestCase):
         with self.assertRaises(TxError) as ctx1:
             tx_commit(s1.session_id, drift_mode="touched", state_dir=self.state_dir)
         self.assertEqual(ctx1.exception.code, "HOST_DRIFT_CONFLICT")
+        self.assertIn("Host workspace drifted on conflicting path(s)", ctx1.exception.message)
+        self.assertIn("; re-base from updated host file", ctx1.exception.message)
         self.assertTrue((self.workspace / "sub").is_file())
         self.assertEqual((self.workspace / "sub").read_text(encoding="utf-8"), "host-file-replaced-dir\n")
         tx_abort(s1.session_id, state_dir=self.state_dir)
@@ -238,6 +253,8 @@ class TestTxScopedDrift(unittest.TestCase):
         with self.assertRaises(TxError) as ctx1:
             tx_commit(s1.session_id, drift_mode="touched", state_dir=self.state_dir)
         self.assertEqual(ctx1.exception.code, "HOST_DRIFT_CONFLICT")
+        self.assertIn("Host workspace drifted on conflicting path(s)", ctx1.exception.message)
+        self.assertIn("; re-base from updated host file", ctx1.exception.message)
         self.assertFalse((self.workspace / "link_to_target").exists())
         tx_abort(s1.session_id, state_dir=self.state_dir)
 

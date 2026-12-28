@@ -392,6 +392,7 @@ class TestAgentGuardTx(unittest.TestCase):
 
         commit = tx_commit(session.session_id, state_dir=self.state_dir)
         self.assertEqual(commit["status"], "committed")
+        self.assertIs(commit["noop"], False)
         self.assertEqual((self.workspace / "added.txt").read_text(encoding="utf-8"), "new file\n")
         self.assertEqual((self.workspace / "keep.txt").read_text(encoding="utf-8"), "updated\n")
         self.assertFalse((self.workspace / "sub" / "data.txt").exists())
@@ -403,6 +404,12 @@ class TestAgentGuardTx(unittest.TestCase):
         record = json.loads(audit_lines[-1])
         self.assertEqual(record["event"], "commit")
         self.assertEqual(record["session_id"], session.session_id)
+
+    def test_tx_commit_noop_flag_on_empty_commit(self) -> None:
+        session = tx_begin(self.workspace, state_dir=self.state_dir, require_os_sandbox=True)
+        commit = tx_commit(session.session_id, state_dir=self.state_dir)
+        self.assertEqual(commit["status"], "committed")
+        self.assertIs(commit["noop"], True)
 
     def test_tx_run_auto_commit_false_and_true(self) -> None:
         r_abort = tx_run(

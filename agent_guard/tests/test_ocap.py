@@ -1098,6 +1098,39 @@ class TestSecurityAuditRegressions(unittest.TestCase):
                 broker.invoke(parent, {"path": str(base / "OUTSIDE" / "x.txt")})
             self.assertEqual(out_ctx.exception.code, "SCOPE_VIOLATION")
 
+    def test_fs_write_scope_violation_lists_allowed_roots_preview(self) -> None:
+        broker = CapBroker()
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            roots = [base / f"r{i}" for i in range(7)]
+            for r in roots:
+                r.mkdir()
+            outside = base / "outside" / "x.txt"
+
+            tok_small = broker.mint(
+                CapabilitySpec(effect="fs.write", allowed_roots=(str(roots[0]), str(roots[1])))
+            )
+            with self.assertRaises(OcapError) as ctx_small:
+                broker.invoke(tok_small, {"path": str(outside)})
+            self.assertEqual(ctx_small.exception.code, "SCOPE_VIOLATION")
+            self.assertEqual(
+                ctx_small.exception.message,
+                f"Write path outside allowed_roots ({roots[0]}, {roots[1]}): {outside}",
+            )
+
+            tok_many = broker.mint(
+                CapabilitySpec(effect="fs.write", allowed_roots=tuple(str(r) for r in roots))
+            )
+            with self.assertRaises(OcapError) as ctx_many:
+                broker.invoke(tok_many, {"path": str(outside)})
+            self.assertEqual(ctx_many.exception.code, "SCOPE_VIOLATION")
+            preview = ", ".join(str(r) for r in roots[:5]) + ", ..."
+            self.assertEqual(
+                ctx_many.exception.message,
+                f"Write path outside allowed_roots ({preview}): {outside}",
+            )
+            self.assertNotIn(str(roots[5]), ctx_many.exception.message)
+
     def test_git_push_flags_args_and_refspec_bypasses(self) -> None:
         broker = CapBroker()
         tok = broker.mint(

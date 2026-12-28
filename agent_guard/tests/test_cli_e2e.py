@@ -123,8 +123,24 @@ class TestAgentGuardCliE2E(unittest.TestCase):
             "tx", "commit", "--session", session_id, "--state-dir", str(self.state_dir), "--json"
         )
         self.assertEqual(commit.returncode, 0, msg=commit.stderr)
+        self.assertIs(json.loads(commit.stdout)["noop"], False)
         self.assertEqual((self.workspace / "app.py").read_text(encoding="utf-8"), "VALUE = 2\n")
         self.assertEqual((self.workspace / "added.txt").read_text(encoding="utf-8"), "new\n")
+
+    def test_tx_commit_noop_human_output(self) -> None:
+        begin = _run_cli(
+            "tx", "begin", "--workspace", str(self.workspace), "--state-dir", str(self.state_dir), "--json"
+        )
+        self.assertEqual(begin.returncode, 0, msg=begin.stderr)
+        session_id = json.loads(begin.stdout)["session_id"]
+
+        commit = _run_cli(
+            "tx", "commit", "--session", session_id, "--state-dir", str(self.state_dir)
+        )
+        self.assertEqual(commit.returncode, 0, msg=commit.stderr)
+        first_line = commit.stdout.splitlines()[0]
+        self.assertIn(f"committed {session_id} -> ", first_line)
+        self.assertIn("(0 files changed; no-op)", first_line)
 
     def test_tx_run_auto_commit_false_and_git_config_sensitive(self) -> None:
         r_abort = _run_cli(

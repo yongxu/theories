@@ -1212,10 +1212,15 @@ def _validate_request_scope(
             ]
         )
         if not roots or not any(_is_within_root(target, root) for root in roots):
-            raise OcapError(
-                "SCOPE_VIOLATION",
-                f"Write path outside allowed_roots: {raw_path}",
+            allowed_preview = ", ".join(spec.allowed_roots[:5])
+            if len(spec.allowed_roots) > 5:
+                allowed_preview = f"{allowed_preview}, ..."
+            msg = (
+                f"Write path outside allowed_roots ({allowed_preview}): {raw_path}"
+                if allowed_preview
+                else f"Write path outside allowed_roots: {raw_path}"
             )
+            raise OcapError("SCOPE_VIOLATION", msg)
         return
 
     if effect == "git.push":

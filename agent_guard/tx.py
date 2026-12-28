@@ -3043,7 +3043,8 @@ def tx_commit(
                 preview = ", ".join(drifted_paths[:5])
                 raise TxError(
                     "HOST_DRIFT_CONFLICT",
-                    f"Host workspace changed since tx_begin ({len(drifted_paths)} path(s): {preview})",
+                    f"Host workspace changed since tx_begin ({len(drifted_paths)} path(s): {preview})"
+                    "; re-base from updated host or retry with drift_mode='touched' for unrelated drift",
                 )
             sandbox_specials: list[str] = []
             sandbox_now = _snapshot_tree(
@@ -3118,7 +3119,8 @@ def tx_commit(
                     preview = ", ".join(conflicting_paths[:5])
                     raise TxError(
                         "HOST_DRIFT_CONFLICT",
-                        f"Host workspace drifted on conflicting path(s) ({len(conflicting_paths)}): {preview}",
+                        f"Host workspace drifted on conflicting path(s) ({len(conflicting_paths)}): {preview}"
+                        "; re-base from updated host file",
                     )
                 ignored_unrelated_drift = drifted_paths
 
@@ -3496,10 +3498,19 @@ def tx_commit(
         _rmtree_force(meta["home_dir"])
         _rmtree_force(meta["tmp_dir"])
 
+        noop = not (
+            blast.added
+            or blast.modified
+            or blast.deleted
+            or blast.permission_changes
+            or blast.symlink_changes
+        )
+
         return {
             "session_id": session_id,
             "workspace": workspace_real,
             "status": "committed",
+            "noop": noop,
             "isolation_level": meta["isolation_level"],
             "blast_radius": blast.to_dict(),
             "audit_log": os.fspath(audit_path),
