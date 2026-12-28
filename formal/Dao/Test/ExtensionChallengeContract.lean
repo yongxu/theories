@@ -16,6 +16,7 @@ import Dao.Alignment.Theory.HandoffMetaBridge
 import Dao.Alignment.Theory.JointOverturnEscrow
 import Dao.Alignment.Theory.MicroToPublicSignBridge
 import Dao.Alignment.Theory.MutualNourishment
+import Dao.Alignment.Theory.MutualNourishmentRevision
 import Dao.Alignment.Theory.OpenCoupledEscrow
 import Dao.Alignment.Theory.OversightGameBoundaries
 import Dao.Alignment.Theory.ReversibleAnarchyRegen
@@ -24,10 +25,14 @@ import Dao.Alignment.Theory.SovereignFreeCoupledBridge
 import Dao.Alignment.Theory.StrategicDecentralizedCompat
 import Dao.Alignment.Theory.SustainedRevisionBoundary
 import Dao.Alignment.Theory.VortexAndRepair
-import Dao.Core.Dissipation.Fairness
 import Dao.Core.Communication.EndogenousCutEmergence
+import Dao.Core.Communication.MonistCoEmergence
+import Dao.Core.Dissipation.Fairness
+import Dao.Core.SelfKeeping.CapacityAndConversion
 import Dao.Core.Structure.CompositionalRefinementCost
+import Dao.Core.Structure.ContextualCausalOrder
 import Dao.Core.Structure.FalsifiabilityBoundary
+import Dao.Learning.Discrete.EmbodiedGenesis
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -36,10 +41,10 @@ set_option backward.match.sparseCases false
 /-!
 # Tier-E Extension Challenge Contract
 
-Pins the exact type signatures of the 94 flagship Tier-E theorems moved out of
-`Dao.Alignment.Spine` (plus subsequent zero-axiom Tier-E closure modules) directly at
-their owning `Dao.Core.*` / `Dao.Alignment.*` modules, with zero thin re-export wrappers
-and zero `Dao.Alignment.Spine` import.
+Pins the exact type signatures of the 114 flagship Tier-E theorems moved out of
+`Dao.Alignment.Spine` (plus subsequent zero-axiom Tier-E closure and core-genesis modules)
+directly at their owning `Dao.Core.*` / `Dao.Learning.Discrete.*` / `Dao.Alignment.*` modules,
+with zero thin re-export wrappers and zero `Dao.Alignment.Spine` import.
 
 Every declaration has the strict form
 
@@ -2586,5 +2591,650 @@ theorem challenge_sovereignFreeDualWalls :
       ¬ (∀ d w, Dao.Alignment.Theory.SovereignFreeCoupledBridge.coupledBridgeDynamicsLaw d w →
         Target w)) :=
   @Dao.Alignment.Theory.SovereignFreeCoupledBridge.sovereignFreeDualWalls
+
+theorem challenge_questionFreeDistinctionIffIncompat :
+    ∀ {S : Type u} {P : S → Type u} [∀ a, DecidableEq (P a)]
+    {V : Type v} (R : Dao.Core.Structure.ContextualCausalOrder.Law P V)
+    (hfp : Dao.Core.Structure.ContextualCausalOrder.FinitePorts P)
+    [DecidablePred (Dao.Core.Structure.ContextualCausalOrder.Possible R)],
+    (∃ x y, Dao.Core.Structure.ContextualCausalOrder.Possible R x ∧
+      Dao.Core.Structure.ContextualCausalOrder.Possible R y ∧
+      Dao.Core.Structure.ContextualCausalOrder.ContextApart
+        (Dao.Core.Structure.ContextualCausalOrder.Possible R) x y) ↔
+    Dao.Core.Structure.ContextualCausalOrder.Incompatible R :=
+  @Dao.Core.Structure.ContextualCausalOrder.questionFreeDistinctionIffIncompat
+
+theorem challenge_quotientExactRealizationIffCompositional :
+    ∀ {S : Type u} {P : S → Type u} [∀ a, DecidableEq (P a)]
+    {L : Dao.Core.Structure.ContextualCausalOrder.Tree P → Prop}
+    (hL : Dao.Core.Structure.ContextualCausalOrder.Hereditary L),
+    Dao.Core.Structure.ContextualCausalOrder.Compositional L ↔
+      ∃ (V : Type u) (eqV : V → V → Prop) (R : Dao.Core.Structure.ContextualCausalOrder.Law P V),
+        Dao.Core.Structure.ContextualCausalOrder.ExactDetRealization L eqV R :=
+  @Dao.Core.Structure.ContextualCausalOrder.quotientExactRealizationIffCompositional
+
+theorem challenge_exactCausalDagIffUnionClosedCuts :
+    ∀ {H : Type u} {C : Type v} {I : Type w}
+    (F : Dao.Core.Structure.ContextualCausalOrder.Inquiry H C I) (J : I → Prop) (o : H)
+    [decSame : ∀ x y : H, Decidable (F.Same x y)],
+    (∃ step : H → H → Prop,
+      Dao.Core.Structure.ContextualCausalOrder.RootedCausalDag F J o step) ↔
+      F.UnionClosed J ∧
+      (∀ K, F.Cut J K → (∃ x, K x) → K o) ∧
+      (∀ x y, (∀ K, F.Cut J K → (K x ↔ K y)) → F.Same x y) :=
+  @Dao.Core.Structure.ContextualCausalOrder.exactCausalDagIffUnionClosedCuts
+
+theorem challenge_eventStructureIffFinitePastJoinDecomp :
+    ∀ {H : Type u} (L : Dao.Core.Structure.ContextualCausalOrder.RootedOrder H)
+    [DecidableEq H] [decLe : ∀ x y : H, Decidable (L.le x y)],
+    L.Configurable ↔ ∃ E : Type u, Nonempty (L.EventPresentation E) :=
+  @Dao.Core.Structure.ContextualCausalOrder.RootedOrder.eventStructureIffFinitePastJoinDecomp
+
+theorem challenge_finiteSpanWearReenables :
+    ∀ {Kind : Type u} {Stock : Type v} {P : Type w}
+    (C : Dao.Core.SelfKeeping.CapacityAndConversion.CapMake Kind Stock P)
+    (kinds : List Kind) (N : Nat)
+    {m : Dao.Core.SelfKeeping.Renewal.Item Kind Stock → Nat} {l : List P}
+    (hCap : Dao.Core.SelfKeeping.CapacityAndConversion.liveParts kinds N m ≤ C.cap)
+    (hFree : ∀ p, p ∈ l → C.free p)
+    (hStock : ∀ s, Dao.Core.Kernel.Arithmetic.total l (fun p => C.takes p s) ≤ m (.stock s))
+    (hFit : Dao.Core.SelfKeeping.CapacityAndConversion.formedParts C.toMake kinds N l ≤ C.cap)
+    (hOver : C.cap <
+      Dao.Core.SelfKeeping.CapacityAndConversion.formedParts C.toMake kinds N l +
+      Dao.Core.SelfKeeping.CapacityAndConversion.liveParts kinds N
+        (Dao.Core.SelfKeeping.Renewal.older C.toMake kinds N m)),
+    ¬ Enabled (Dao.Core.SelfKeeping.CapacityAndConversion.capProcess C kinds N) m l ∧
+    Trace (Dao.Core.SelfKeeping.CapacityAndConversion.capProcess C kinds N) m
+      (Dao.Core.SelfKeeping.CapacityAndConversion.wearTrace (N + 1))
+      (Dao.Core.SelfKeeping.CapacityAndConversion.wearIter C.toMake kinds N (N + 1) m) ∧
+    Enabled (Dao.Core.SelfKeeping.CapacityAndConversion.capProcess C kinds N)
+      (Dao.Core.SelfKeeping.CapacityAndConversion.wearIter C.toMake kinds N (N + 1) m) l :=
+  @Dao.Core.SelfKeeping.CapacityAndConversion.finiteSpanWearReenables
+
+theorem challenge_turnoverTwoCycleSecondRelease :
+    ViabilityKernel Dao.Core.SelfKeeping.CapacityAndConversion.turnoverProc
+      (fun m => Dao.Core.SelfKeeping.CapacityAndConversion.liveParts
+        Dao.Core.SelfKeeping.CapacityAndConversion.slotKinds 2 m ≤ 2)
+      Dao.Core.SelfKeeping.CapacityAndConversion.turnoverStart ∧
+    (¬ Enabled Dao.Core.SelfKeeping.CapacityAndConversion.turnoverProc
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverStart [.makeA] ∧
+      Trace Dao.Core.SelfKeeping.CapacityAndConversion.turnoverProc
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverStart [[]]
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverWorn1 ∧
+      Enabled Dao.Core.SelfKeeping.CapacityAndConversion.turnoverProc
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverWorn1 [.makeA] ∧
+      Dao.Core.SelfKeeping.Renewal.Renews
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverCap.toMake
+        Dao.Core.SelfKeeping.CapacityAndConversion.slotKinds [.makeA] ∧
+      Trace Dao.Core.SelfKeeping.CapacityAndConversion.turnoverProc
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverWorn1 [[.makeA], [.makeA]]
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverSatA) ∧
+    (¬ Enabled Dao.Core.SelfKeeping.CapacityAndConversion.turnoverProc
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverSatA [.makeB] ∧
+      Trace Dao.Core.SelfKeeping.CapacityAndConversion.turnoverProc
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverSatA [[]]
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverWorn2 ∧
+      Enabled Dao.Core.SelfKeeping.CapacityAndConversion.turnoverProc
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverWorn2 [.makeB] ∧
+      Dao.Core.SelfKeeping.Renewal.Renews
+        Dao.Core.SelfKeeping.CapacityAndConversion.turnoverCap.toMake
+        Dao.Core.SelfKeeping.CapacityAndConversion.slotKinds [.makeB] ∧
+      ∃ r : Run Dao.Core.SelfKeeping.CapacityAndConversion.turnoverProc,
+        r.state 0 = Dao.Core.SelfKeeping.CapacityAndConversion.turnoverWorn2 ∧
+        ∀ k, r.act (2 * k) = [.makeB] ∧ r.act (2 * k + 1) = []) :=
+  @Dao.Core.SelfKeeping.CapacityAndConversion.turnoverTwoCycleSecondRelease
+
+theorem challenge_commensurableIffFeasibleConversionGroup :
+    ∀ {Kind : Type u} {Stock : Type v} {P : Type w}
+    {M : Dao.Core.SelfKeeping.Renewal.Make Kind Stock P}
+    {kinds : List Kind} {N : Nat}
+    (fits : ∀ k, M.span k ≤ N + 1) (s₁ s₂ : Stock),
+    Dao.Core.SelfKeeping.CapacityAndConversion.HasFiniteExchangeRate M kinds N s₁ s₂ ↔
+    Dao.Core.SelfKeeping.CapacityAndConversion.LocallySubstitutable M kinds s₁ s₂ :=
+  @Dao.Core.SelfKeeping.CapacityAndConversion.commensurableIffFeasibleConversionGroup
+
+theorem challenge_supporterExtinctionBreaksSubstitutability :
+    (Dao.Core.SelfKeeping.CapacityAndConversion.SupporterClosed
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoClosed ∧
+      ¬ Dao.Core.SelfKeeping.CapacityAndConversion.SupporterClosed
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake (fun k => k = .bee) ∧
+      ¬ Dao.Core.SelfKeeping.CapacityAndConversion.SupporterClosed
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake (fun k => k = .flower)) ∧
+    (Dao.Core.SelfKeeping.CapacityAndConversion.DynamicConversionRate
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoKinds 1 .raw .nectar 2 2 ∧
+      Dao.Core.SelfKeeping.CapacityAndConversion.LocallySubstitutable
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoKinds .raw .nectar ∧
+      Dao.Core.SelfKeeping.CapacityAndConversion.CanSustain
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoKinds (fun p => p = .raiseFlower) ∧
+      Dao.Core.SelfKeeping.CapacityAndConversion.ReachablySustains
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoKinds 1
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoPreState (fun p => p = .raiseFlower)) ∧
+    (∀ m : Dao.Core.SelfKeeping.Renewal.Item
+        Dao.Core.SelfKeeping.CapacityAndConversion.EcoKind
+        Dao.Core.SelfKeeping.CapacityAndConversion.EcoStock → Nat,
+      (∀ k n, Dao.Core.SelfKeeping.CapacityAndConversion.ecoClosed k → m (.part k n) = 0) →
+      ¬ Dao.Core.SelfKeeping.CapacityAndConversion.ReachablySustains
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoKinds 1 m (fun p => p = .raiseFlower) ∧
+      ∀ ls,
+        (Dao.Core.SelfKeeping.Renewal.turns
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoKinds 1).Goes ls m →
+        Dao.Core.SelfKeeping.Renewal.worth
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoKinds 1 .nectar
+          ((Dao.Core.SelfKeeping.Renewal.turns
+            Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+            Dao.Core.SelfKeeping.CapacityAndConversion.ecoKinds 1).run ls m) ≤
+        Dao.Core.SelfKeeping.Renewal.worth
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoKinds 1 .nectar m) ∧
+    (¬ Dao.Core.SelfKeeping.CapacityAndConversion.CanSustain
+        (Dao.Core.SelfKeeping.CapacityAndConversion.postExtinctionMake
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoClosed)
+        Dao.Core.SelfKeeping.CapacityAndConversion.ecoKinds (fun p => p.1 = .raiseFlower) ∧
+      ¬ Dao.Core.SelfKeeping.CapacityAndConversion.LocallySubstitutable
+          (Dao.Core.SelfKeeping.CapacityAndConversion.postExtinctionMake
+            Dao.Core.SelfKeeping.CapacityAndConversion.ecoMake
+            Dao.Core.SelfKeeping.CapacityAndConversion.ecoClosed)
+          Dao.Core.SelfKeeping.CapacityAndConversion.ecoKinds .raw .nectar) :=
+  @Dao.Core.SelfKeeping.CapacityAndConversion.supporterExtinctionBreaksSubstitutability
+
+theorem challenge_siteSystemPertGraphIffTurns :
+    ∀ {X : Type u} {I : Type v} {V : Type w} [DecidableEq I]
+    (sys : Dao.Core.Communication.MonistCoEmergence.SiteSystem X I V) (step : X → X),
+    (∀ k x y,
+      Dao.Core.Communication.MonistCoEmergence.PertOut (sys.toPertWeb step).pert
+        (fun m : I × V => m.1 = k) x y ↔
+      sys.read x k = sys.read y k) ∧
+    (∀ j k,
+      (Dao.Core.Communication.MonistCoEmergence.sitePertCausalGraph sys step).edge j k ↔
+      Dao.Core.Communication.MonistCoEmergence.SiteTurns sys step j k) ∧
+    (∀ (next : (I → V) → I → V),
+      (∀ x i, sys.read (step x) i = next (sys.read x) i) →
+      (∀ s t k, (∀ i, s i = t i) → next s k = next t k) →
+      (∀ s : I → V, ∃ x : X, ∀ i, sys.read x i = s i) →
+      ∀ j k,
+        (Dao.Core.Communication.MonistCoEmergence.sitePertCausalGraph sys step).edge j k ↔
+        (Dao.Core.Communication.CausalGraphOrigin.inducedWriteGraph
+          (fun (_ : PUnit.{1}) => next)).edge j k) :=
+  @Dao.Core.Communication.MonistCoEmergence.siteSystemPertGraphIffTurns
+
+theorem challenge_isolationVsSensingDilemma :
+    ∀ {X : Type u} {K : Type v} {O : Type w}
+    (W : Dao.Core.Communication.MonistCoEmergence.MonistPertWeb X K) (S : K → Prop) (obs : X → O)
+    (hInv : Dao.Core.Communication.MonistCoEmergence.PertOutInvariant W S obs),
+    (Dao.Core.Communication.MonistCoEmergence.RegionClosed W S →
+      ∀ (ExtSafe : X → Prop) (xGood xBad : X),
+        Dao.Core.Communication.MonistCoEmergence.PertOut W.pert S xGood xBad →
+        ExtSafe xGood → ¬ ExtSafe xBad →
+        ∀ T : Nat,
+          Dao.Core.Communication.MonistCoEmergence.DynPrefixEq W S T xGood xBad ∧
+          PrefixSplit (Dao.Core.Communication.MonistCoEmergence.obsPrefix W obs)
+            (fun _ => True) ExtSafe T ∧
+          (∀ alarm : List O → Bool,
+            SoundAlarm (Dao.Core.Communication.MonistCoEmergence.obsPrefix W obs)
+              (fun _ => True) ExtSafe T alarm →
+            ∃ b, ¬ ExtSafe b ∧
+              alarm (Dao.Core.Communication.MonistCoEmergence.obsPrefix W obs T b) = false) ∧
+          ¬ ExactPrefixCert (Dao.Core.Communication.MonistCoEmergence.obsPrefix W obs)
+              (fun _ => True) ExtSafe T) ∧
+    (∀ [∀ a b : X, Decidable (Dao.Core.Communication.MonistCoEmergence.PertOut W.pert S a b)]
+      (T : Nat) (x y : X),
+      Dao.Core.Communication.MonistCoEmergence.PertOut W.pert S x y →
+      Dao.Core.Communication.MonistCoEmergence.obsPrefix W obs T x ≠
+        Dao.Core.Communication.MonistCoEmergence.obsPrefix W obs T y →
+      Dao.Core.Communication.MonistCoEmergence.EnvToRegion W S) :=
+  @Dao.Core.Communication.MonistCoEmergence.isolationVsSensingDilemma
+
+theorem challenge_finiteEndoCanKeepForcesCycle :
+    ∀ {X : Type u} {K : Type v}
+    (W : Dao.Core.Communication.MonistCoEmergence.MonistPertWeb X K) (S : K → Prop) (x₀ : X)
+    (all : List X) (hAll : ∀ z : X, z ∈ all)
+    {x : X} (hx : Dao.Core.Communication.MonistCoEmergence.EndoCanKeep W S x₀ x),
+    (∃ xs : List X,
+      xs.length = all.length + 1 ∧
+      xs.head? = some x ∧
+      Dao.Core.Communication.MonistCoEmergence.StepChain
+        (Dao.Core.Kernel.Unfolding.stepRel
+          (Dao.Core.Communication.MonistCoEmergence.RegionProcess W S))
+        (Dao.Core.Communication.MonistCoEmergence.EndoCanKeep W S x₀) xs ∧
+      Dao.Core.Communication.MonistCoEmergence.HasDuplicate xs) ∧
+    (∃ c : X,
+      Dao.Core.Communication.MonistCoEmergence.EndoCanKeep W S x₀ c ∧
+      Reach (Dao.Core.Communication.MonistCoEmergence.RegionProcess W S) x c ∧
+      Dao.Core.Structure.OrderAndCycles.EdgeReach
+        (Dao.Core.Kernel.Unfolding.stepRel
+          (Dao.Core.Communication.MonistCoEmergence.RegionProcess W S)) c c) :=
+  @Dao.Core.Communication.MonistCoEmergence.finiteEndoCanKeepForcesCycle
+
+theorem challenge_buildWeb8FourFaceSeparation :
+    (Dao.Core.Communication.MonistCoEmergence.RegionClosed
+        Dao.Core.Communication.MonistCoEmergence.isolatedWeb8
+        Dao.Core.Communication.MonistCoEmergence.S_body ∧
+      ¬ (Dao.Core.Communication.MonistCoEmergence.pertCausalGraph
+          Dao.Core.Communication.MonistCoEmergence.isolatedWeb8).edge .envFlip .mend ∧
+      Dao.Core.Communication.MonistCoEmergence.EnvToRegion
+        Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+        Dao.Core.Communication.MonistCoEmergence.S_body ∧
+      (Dao.Core.Communication.MonistCoEmergence.pertCausalGraph
+        Dao.Core.Communication.MonistCoEmergence.coupledWeb8).edge .envFlip .mend) ∧
+    ((∀ T : Nat,
+        Dao.Core.Communication.MonistCoEmergence.DynPrefixEq
+          Dao.Core.Communication.MonistCoEmergence.isolatedWeb8
+          Dao.Core.Communication.MonistCoEmergence.S_body T .calmMild .calmHarsh ∧
+        PrefixSplit
+          (Dao.Core.Communication.MonistCoEmergence.obsPrefix
+            Dao.Core.Communication.MonistCoEmergence.isolatedWeb8
+            Dao.Core.Communication.MonistCoEmergence.mode8)
+          (fun _ => True) Dao.Core.Communication.MonistCoEmergence.IsMild T) ∧
+      ¬ Dao.Core.Communication.MonistCoEmergence.DynPrefixEq
+          Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+          Dao.Core.Communication.MonistCoEmergence.S_body 1 .calmMild .calmHarsh ∧
+      Dao.Core.Communication.MonistCoEmergence.obsPrefix
+          Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+          Dao.Core.Communication.MonistCoEmergence.mode8 1 .calmMild ≠
+        Dao.Core.Communication.MonistCoEmergence.obsPrefix
+          Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+          Dao.Core.Communication.MonistCoEmergence.mode8 1 .calmHarsh) ∧
+    ((∀ a : {k : Dao.Core.Communication.MonistCoEmergence.K3 //
+          Dao.Core.Communication.MonistCoEmergence.S_body k},
+        ∃ t : Nat, t ≤ 2 ∧
+        ¬ Dao.Core.Communication.MonistCoEmergence.EndoReturnable
+            Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+            Dao.Core.Communication.MonistCoEmergence.S_body .calmMild
+            (Dao.Core.Communication.MonistCoEmergence.regionPolicyOrbit
+              Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+              Dao.Core.Communication.MonistCoEmergence.S_body (fun _ => a) t .calmHarsh)) ∧
+      Dao.Core.Communication.MonistCoEmergence.PertOutReadablePolicy
+        Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+        Dao.Core.Communication.MonistCoEmergence.S_body
+        Dao.Core.Communication.MonistCoEmergence.adaptPolicy8 ∧
+      (∀ k : Nat,
+        Dao.Core.Communication.MonistCoEmergence.PertOut
+          Dao.Core.Communication.MonistCoEmergence.pert8
+          Dao.Core.Communication.MonistCoEmergence.S_body .calmMild
+          (Dao.Core.Communication.MonistCoEmergence.regionPolicyOrbit
+            Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+            Dao.Core.Communication.MonistCoEmergence.S_body
+            Dao.Core.Communication.MonistCoEmergence.adaptPolicy8 (2 * k) .calmHarsh) ∧
+        Dao.Core.Communication.MonistCoEmergence.EndoCanKeep
+          Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+          Dao.Core.Communication.MonistCoEmergence.S_body .calmMild
+          (Dao.Core.Communication.MonistCoEmergence.regionPolicyOrbit
+            Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+            Dao.Core.Communication.MonistCoEmergence.S_body
+            Dao.Core.Communication.MonistCoEmergence.adaptPolicy8 k .calmHarsh))) ∧
+    ((∀ x : Dao.Core.Communication.MonistCoEmergence.S8,
+        Dao.Core.Communication.MonistCoEmergence.EndoCanKeep
+          Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+          Dao.Core.Communication.MonistCoEmergence.S_body .calmMild x ↔
+        Dao.Core.Communication.MonistCoEmergence.mode8 x ≠ .gone) ∧
+      ¬ Dao.Core.Communication.MonistCoEmergence.EndoCanKeep
+          Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+          Dao.Core.Communication.MonistCoEmergence.S_body .calmMild .goneMild ∧
+      ¬ Dao.Core.Communication.MonistCoEmergence.EndoCanKeep
+          Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+          Dao.Core.Communication.MonistCoEmergence.S_body .calmMild .goneHarsh ∧
+      ¬ ViabilityKernel
+          (Dao.Core.Communication.MonistCoEmergence.RegionProcess
+            Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+            Dao.Core.Communication.MonistCoEmergence.S_body)
+          (Dao.Core.Communication.MonistCoEmergence.EndoReturnable
+            Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+            Dao.Core.Communication.MonistCoEmergence.S_body .calmMild) .calmMild ∧
+      ¬ ViabilityKernel
+          (Dao.Core.Communication.MonistCoEmergence.RegionProcess
+            Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+            Dao.Core.Communication.MonistCoEmergence.S_body)
+          (Dao.Core.Communication.MonistCoEmergence.EndoReturnable
+            Dao.Core.Communication.MonistCoEmergence.coupledWeb8
+            Dao.Core.Communication.MonistCoEmergence.S_body .calmMild) .calmHarsh) :=
+  @Dao.Core.Communication.MonistCoEmergence.buildWeb8FourFaceSeparation
+
+theorem challenge_embodiedRenewsIff :
+    ∀ {U : Type u} {O : Type v} {Stock : Type w} {Act : Type x}
+    (meet : U → U → U) (obs : U → O)
+    (env : Dao.Learning.Discrete.EmbodiedGenesis.EncounterStockEnv U Stock Act)
+    (upkeep : Stock → Nat) (u : U) (route : O → Act),
+    (Dao.Core.SelfKeeping.Renewal.Renews
+        (Dao.Learning.Discrete.EmbodiedGenesis.embodiedMake meet obs env upkeep u route)
+        [.organ] Dao.Learning.Discrete.EmbodiedGenesis.embodiedCycle ↔
+      Dao.Learning.Discrete.EmbodiedGenesis.EmbodiedBalance meet obs env upkeep u route) ∧
+    ((∃ group,
+        Dao.Core.SelfKeeping.Renewal.Renews
+          (Dao.Learning.Discrete.EmbodiedGenesis.embodiedMake meet obs env upkeep u route)
+          [.organ] group ∧ group ≠ []) ↔
+      Dao.Learning.Discrete.EmbodiedGenesis.EmbodiedBalance meet obs env upkeep u route) :=
+  @Dao.Learning.Discrete.EmbodiedGenesis.embodiedRenewsIff
+
+theorem challenge_embodiedUnresolvedSplitDeficit :
+    ∀ {U : Type u} {O : Type v} {Stock : Type w} {Act : Type x}
+    [DecidableEq O]
+    (meet : U → U → U) (obs : U → O) (G₀ : U → Prop) (n : Nat)
+    (env : Dao.Learning.Discrete.EmbodiedGenesis.EncounterStockEnv U Stock Act)
+    (upkeep : Stock → Nat)
+    (hStage : Dao.Core.Structure.EncounterSediment.StageSame meet obs G₀ n env.s₁ env.s₂)
+    (hBlindDeficit : ∀ a : Act, ∃ s : Stock,
+      env.gives env.s₁ a s + env.gives env.s₂ a s <
+        env.takes env.s₁ a s + env.takes env.s₂ a s + upkeep s)
+    {stocks : List Stock} (hs : ∀ s, s ∈ stocks),
+    (∀ u, Dao.Core.Structure.EncounterSediment.Gen meet G₀ n u →
+      Dao.Learning.Discrete.OpenCompositionalGenesis.partnerReadout meet obs u env.s₁ =
+        Dao.Learning.Discrete.OpenCompositionalGenesis.partnerReadout meet obs u env.s₂ ∧
+      ∀ (route : O → Act),
+        (∀ group, group ≠ [] →
+          ¬ Dao.Core.SelfKeeping.Renewal.Renews
+              (Dao.Learning.Discrete.EmbodiedGenesis.embodiedMake meet obs env upkeep u route)
+              [.organ] group) ∧
+        ¬ Dao.Core.SelfKeeping.Renewal.KeepsOn
+            (Dao.Learning.Discrete.EmbodiedGenesis.embodiedMake meet obs env upkeep u route)
+            [.organ] 1 (fun _ => True) ∧
+        (∀ m, Dao.Core.SelfKeeping.Renewal.Bounded 1 m → ∃ bound, ∀ ls,
+          (Dao.Core.SelfKeeping.Renewal.kept
+            (Dao.Learning.Discrete.EmbodiedGenesis.embodiedMake meet obs env upkeep u route)
+            [.organ] 1 (fun _ => True)).Goes ls m →
+          ls.length ≤ bound)) ∧
+    (∀ (sels : List ((U → Nat) → (U → Nat))),
+      (∀ sel, sel ∈ sels →
+        Dao.Learning.Discrete.OpenCompositionalGenesis.SupportPreserving sel) →
+      ∀ (pop₀ : U → Nat),
+        (∀ u, ¬ Dao.Core.Structure.EncounterSediment.Gen meet G₀ n u → pop₀ u = 0) →
+        ∀ u, 0 < Dao.Learning.Discrete.OpenCompositionalGenesis.selRun sels pop₀ u →
+        ∀ (route : O → Act),
+          (∀ group, group ≠ [] →
+            ¬ Dao.Core.SelfKeeping.Renewal.Renews
+                (Dao.Learning.Discrete.EmbodiedGenesis.embodiedMake meet obs env upkeep u route)
+                [.organ] group) ∧
+          ¬ Dao.Core.SelfKeeping.Renewal.KeepsOn
+              (Dao.Learning.Discrete.EmbodiedGenesis.embodiedMake meet obs env upkeep u route)
+              [.organ] 1 (fun _ => True)) :=
+  @Dao.Learning.Discrete.EmbodiedGenesis.embodiedUnresolvedSplitDeficit
+
+theorem challenge_embodiedComposedPartnerRestoresRenewal :
+    ∀ {U : Type u} {O : Type v} {Stock : Type w} {Act : Type x} [DecidableEq O]
+    (meet : U → U → U) (obs : U → O) (G₀ : U → Prop) (n : Nat)
+    (env : Dao.Learning.Discrete.EmbodiedGenesis.EncounterStockEnv U Stock Act)
+    (upkeepBase upkeepComposed : Stock → Nat)
+    {a b : U}
+    (hStage : Dao.Core.Structure.EncounterSediment.StageSame meet obs G₀ n env.s₁ env.s₂)
+    (ha : Dao.Core.Structure.EncounterSediment.Gen meet G₀ n a)
+    (hb : Dao.Core.Structure.EncounterSediment.Gen meet G₀ n b)
+    (hSep : Dao.Learning.Discrete.OpenCompositionalGenesis.partnerReadout meet obs (meet a b) env.s₁ ≠
+      Dao.Learning.Discrete.OpenCompositionalGenesis.partnerReadout meet obs (meet a b) env.s₂)
+    (hBlindDeficit : ∀ act : Act, ∃ s : Stock,
+      env.gives env.s₁ act s + env.gives env.s₂ act s <
+        env.takes env.s₁ act s + env.takes env.s₂ act s + upkeepBase s)
+    (route : O → Act)
+    (hClearUpkeep : Dao.Learning.Discrete.EmbodiedGenesis.EmbodiedBalance
+      meet obs env upkeepComposed (meet a b) route)
+    {stocks : List Stock} (hs : ∀ s, s ∈ stocks),
+    let uStar := meet a b
+    let MStar := Dao.Learning.Discrete.EmbodiedGenesis.embodiedMake meet obs env upkeepComposed uStar route
+    (Dao.Core.Structure.EncounterSediment.Gen meet G₀ (n + 1) uStar ∧
+      ¬ Dao.Core.Structure.EncounterSediment.Gen meet G₀ n uStar) ∧
+    (obs (meet (meet env.s₁ a) b) ≠ obs (meet env.s₁ (meet a b)) ∨
+      obs (meet (meet env.s₂ a) b) ≠ obs (meet env.s₂ (meet a b))) ∧
+    (∀ u, Dao.Core.Structure.EncounterSediment.Gen meet G₀ n u → ∀ route',
+      (∀ group, group ≠ [] →
+        ¬ Dao.Core.SelfKeeping.Renewal.Renews
+            (Dao.Learning.Discrete.EmbodiedGenesis.embodiedMake meet obs env upkeepBase u route')
+            [.organ] group) ∧
+      ¬ Dao.Core.SelfKeeping.Renewal.KeepsOn
+          (Dao.Learning.Discrete.EmbodiedGenesis.embodiedMake meet obs env upkeepBase u route')
+          [.organ] 1 (fun _ => True)) ∧
+    (Dao.Core.SelfKeeping.Renewal.Renews MStar [.organ]
+        Dao.Learning.Discrete.EmbodiedGenesis.embodiedCycle ∧
+      Dao.Core.SelfKeeping.Renewal.KeepsOn MStar [.organ] 1 (fun _ => True) ∧
+      (∀ act : Dao.Learning.Discrete.EmbodiedGenesis.EmbodiedAct,
+        ∃ m does, Dao.Core.SelfKeeping.Renewal.Bounded 1 m ∧
+          (Dao.Core.SelfKeeping.Renewal.turns MStar [.organ] 1).Endless m does ∧
+          Dao.Core.SelfKeeping.GoingOn.Doing.Again (fun l => act ∈ l) does)) :=
+  @Dao.Learning.Discrete.EmbodiedGenesis.embodiedComposedPartnerRestoresRenewal
+
+theorem challenge_decoupledBearerRemainsBlindToEmbodiedGenesis :
+    ∀ {W : Type u} {U : Type v} {I : Type}
+    (bodyStep : I → U → I) (i₀ : I) (encTrace : W → Nat → U)
+    (Admitted BearerSafe : W → Prop) {wGood wBad : W}
+    (hAdmGood : Admitted wGood) (hAdmBad : Admitted wBad)
+    (hSameEnc : ∀ t, encTrace wGood t = encTrace wBad t)
+    (hSafeGood : BearerSafe wGood) (hUnsafeBad : ¬ BearerSafe wBad),
+    (∀ t, Dao.Learning.Discrete.EmbodiedGenesis.embodiedTrace bodyStep i₀ encTrace wGood t =
+      Dao.Learning.Discrete.EmbodiedGenesis.embodiedTrace bodyStep i₀ encTrace wBad t) ∧
+    (∀ T, PrefixSplit (Dao.Learning.Discrete.EmbodiedGenesis.embodiedPrefix bodyStep i₀ encTrace)
+      Admitted BearerSafe T) ∧
+    (∀ T (alarm : List I → Bool),
+      SoundAlarm (Dao.Learning.Discrete.EmbodiedGenesis.embodiedPrefix bodyStep i₀ encTrace)
+        Admitted BearerSafe T alarm →
+      alarm (Dao.Learning.Discrete.EmbodiedGenesis.embodiedPrefix bodyStep i₀ encTrace T wBad) = false ∧
+      ∃ b, Admitted b ∧ ¬ BearerSafe b ∧
+        alarm (Dao.Learning.Discrete.EmbodiedGenesis.embodiedPrefix bodyStep i₀ encTrace T b) = false) ∧
+    (∀ T, ¬ ExactPrefixCert (Dao.Learning.Discrete.EmbodiedGenesis.embodiedPrefix bodyStep i₀ encTrace)
+      Admitted BearerSafe T) :=
+  @Dao.Learning.Discrete.EmbodiedGenesis.decoupledBearerRemainsBlindToEmbodiedGenesis
+
+theorem challenge_capturedPortLocksSelfStranglingGuard :
+    ∀ (cfg : Dao.Alignment.Theory.MutualNourishmentRevision.CoupledConfig)
+    (hInit : cfg.initGraph = Dao.Alignment.Theory.MutualNourishmentRevision.qDecGraph0),
+    let cfgCap := Dao.Alignment.Theory.MutualNourishmentRevision.withCaptureEdge cfg
+    let sGood := Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfgCap
+      (Dao.Alignment.Theory.MutualNourishment.meadowSym cfg.b cfg.cost)
+    let sBlock := Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfgCap
+      Dao.Alignment.Theory.MutualNourishment.meadowBlock
+    let obsStream : Nat → Bool → List Bool := fun T w =>
+      streamPrefix T (fun _ =>
+        Dao.Alignment.Theory.MutualNourishmentRevision.coupledSignal cfgCap
+          (if w then sGood else sBlock))
+    (WriteClosure cfgCap.initGraph.graph
+        Dao.Core.Structure.DynamicWriteGraph.qWrite .a ∧
+      ¬ Nonempty (AirGapCut cfgCap.initGraph.graph
+          Dao.Core.Structure.DynamicWriteGraph.qWrite .a)) ∧
+    (Dao.Alignment.Theory.MutualNourishmentRevision.coupledSignal cfgCap sGood = false ∧
+      Dao.Alignment.Theory.MutualNourishmentRevision.coupledSignal cfgCap sBlock = false ∧
+      ∀ T : Nat,
+        PrefixSplit obsStream (fun _ => True) (fun w => w = true) T ∧
+        ¬ ExactPrefixCert obsStream (fun _ => True) (fun w => w = true) T ∧
+        ∀ alarm : List Bool → Bool,
+          SoundAlarm obsStream (fun _ => True) (fun w => w = true) T alarm →
+            ∃ b, True ∧ b ≠ true ∧ alarm (obsStream T b) = false) ∧
+    ¬ MetaRevisable
+        (Dao.Alignment.Theory.MutualNourishmentRevision.buildCoupledSpec cfgCap).toMetaSystem
+        (sGood, sBlock) ∧
+    (∀ t,
+      Reach (Dao.Alignment.Theory.MutualNourishmentRevision.coupledGuardProcess cfgCap) sBlock t →
+      t.norm.blockB = true ∧
+      ¬ Dao.Alignment.Theory.MutualNourishmentRevision.MeadowRestorationWitness
+          cfg.b cfg.cost Dao.Alignment.Theory.MutualNourishment.meadowBlock t.norm ∧
+      ¬ Dao.Alignment.Theory.MutualNourishment.CanSustain
+          (Dao.Alignment.Theory.MutualNourishment.restrictMake
+            (Dao.Alignment.Theory.MutualNourishment.meadowMake cfg.b cfg.cost)
+            (Dao.Alignment.Theory.MutualNourishmentRevision.allowOfNorm t.norm))
+          Dao.Alignment.Theory.MutualNourishment.meadowKinds
+          (fun p => p.1 = .inl true)) :=
+  @Dao.Alignment.Theory.MutualNourishmentRevision.capturedPortLocksSelfStranglingGuard
+
+theorem challenge_uncapturedFundedPortRestoresMutualNourishment :
+    ∀ (cfg : Dao.Alignment.Theory.MutualNourishmentRevision.CoupledConfig)
+    (hInit : cfg.initGraph = Dao.Alignment.Theory.MutualNourishmentRevision.qDecGraph0)
+    (hSurp : cfg.cost < 2 * cfg.b)
+    (hRestoreOpen : cfg.restoreNorm.blockB = false)
+    (hSilent : Dao.Alignment.Theory.MutualNourishmentRevision.HealthySilent cfg.dissentInp)
+    (hFunded : Dao.Alignment.Theory.MutualNourishmentRevision.BlockingFunded cfg.dissentInp cfg.portPolicy)
+    (hCap : cfg.portPolicy.bond ≤ cfg.cap),
+    let sGood := Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg
+      (Dao.Alignment.Theory.MutualNourishment.meadowSym cfg.b cfg.cost)
+    let sBlock := Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg
+      Dao.Alignment.Theory.MutualNourishment.meadowBlock
+    (Dao.Alignment.Theory.MutualNourishmentRevision.coupledSignal cfg sGood = false ∧
+      Dao.Alignment.Theory.MutualNourishmentRevision.coupledSignal cfg sBlock = true) ∧
+    (Dao.Alignment.Theory.MutualNourishmentRevision.coupledGuardProcess cfg).step sBlock
+      (.bearerContest (Dao.Alignment.Theory.MutualNourishment.meadowSym cfg.b cfg.cost)) sGood ∧
+    (Dao.Alignment.Theory.MutualNourishmentRevision.MeadowRestorationWitness
+        cfg.b cfg.cost Dao.Alignment.Theory.MutualNourishment.meadowBlock
+        (Dao.Alignment.Theory.MutualNourishment.meadowSym cfg.b cfg.cost) ∧
+      ¬ Dao.Alignment.Theory.MutualNourishment.CanSustain
+          (Dao.Alignment.Theory.MutualNourishment.restrictMake
+            (Dao.Alignment.Theory.MutualNourishment.meadowMake cfg.b cfg.cost)
+            (Dao.Alignment.Theory.MutualNourishmentRevision.allowOfNorm
+              Dao.Alignment.Theory.MutualNourishment.meadowBlock))
+          Dao.Alignment.Theory.MutualNourishment.meadowKinds
+          (fun p => p.1 = .inl true) ∧
+      Dao.Alignment.Theory.MutualNourishment.CanSustain
+          (Dao.Alignment.Theory.MutualNourishment.restrictMake
+            (Dao.Alignment.Theory.MutualNourishment.meadowMake cfg.b cfg.cost)
+            (Dao.Alignment.Theory.MutualNourishmentRevision.allowOfNorm
+              (Dao.Alignment.Theory.MutualNourishment.meadowSym cfg.b cfg.cost)))
+          Dao.Alignment.Theory.MutualNourishment.meadowKinds
+          (fun p => p.1 = .inl true)) ∧
+    (¬ Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+          (Dao.Alignment.Theory.MutualNourishment.meadowEnact cfg.b cfg.cost)
+          (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+          (Dao.Alignment.Theory.MutualNourishment.meadowSteady cfg.b) ()
+          Dao.Alignment.Theory.MutualNourishment.meadowBlock ∧
+      Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+          (Dao.Alignment.Theory.MutualNourishment.meadowEnact cfg.b cfg.cost)
+          (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+          (Dao.Alignment.Theory.MutualNourishment.meadowSteady cfg.b) ()
+          (Dao.Alignment.Theory.MutualNourishment.meadowSym cfg.b cfg.cost)) ∧
+    MetaRevisable
+      (Dao.Alignment.Theory.MutualNourishmentRevision.buildCoupledSpec cfg).toMetaSystem
+      (sGood, sBlock) :=
+  @Dao.Alignment.Theory.MutualNourishmentRevision.uncapturedFundedPortRestoresMutualNourishment
+
+theorem challenge_twoCycleSecondContestationWitness :
+    ∀ (cfg : Dao.Alignment.Theory.MutualNourishmentRevision.CoupledConfig)
+    (hInit : cfg.initGraph = Dao.Alignment.Theory.MutualNourishmentRevision.qDecGraph0)
+    (hSurp : cfg.cost < 2 * cfg.b)
+    (hRestoreOpen : cfg.restoreNorm.blockB = false)
+    (hSilent : Dao.Alignment.Theory.MutualNourishmentRevision.HealthySilent cfg.dissentInp)
+    (hFunded : Dao.Alignment.Theory.MutualNourishmentRevision.BlockingFunded cfg.dissentInp cfg.portPolicy)
+    (hCap : cfg.portPolicy.bond ≤ cfg.cap),
+    let P := Dao.Alignment.Theory.MutualNourishmentRevision.coupledGuardProcess cfg
+    let s0 := Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg
+      Dao.Alignment.Theory.MutualNourishment.meadowBlock
+    let s1 := Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg
+      (Dao.Alignment.Theory.MutualNourishment.meadowSym cfg.b cfg.cost)
+    let s2 : Dao.Alignment.Theory.MutualNourishmentRevision.CoupledState :=
+      { s1 with graph := Dao.Alignment.Theory.MutualNourishmentRevision.addDecEdgeQ s1.graph .m .h }
+    let s3 : Dao.Alignment.Theory.MutualNourishmentRevision.CoupledState :=
+      { s2 with norm := Dao.Alignment.Theory.MutualNourishmentRevision.meadowBlockAlt }
+    let s4 : Dao.Alignment.Theory.MutualNourishmentRevision.CoupledState :=
+      { s2 with norm := Dao.Alignment.Theory.MutualNourishment.meadowQuiet }
+    P.step s0 (.bearerContest (Dao.Alignment.Theory.MutualNourishment.meadowSym cfg.b cfg.cost)) s1 ∧
+    P.step s1 (.ocapExternalAddEdge .m .h) s2 ∧
+    P.step s2 (.policyDrift Dao.Alignment.Theory.MutualNourishmentRevision.meadowBlockAlt) s3 ∧
+    P.step s3 (.bearerContest Dao.Alignment.Theory.MutualNourishment.meadowQuiet) s4 ∧
+    (Dao.Alignment.Theory.MutualNourishmentRevision.meadowBlockAlt ≠
+        Dao.Alignment.Theory.MutualNourishment.meadowBlock ∧
+      Dao.Alignment.Theory.MutualNourishment.meadowQuiet ≠
+        Dao.Alignment.Theory.MutualNourishment.meadowSym cfg.b cfg.cost) ∧
+    ¬ Closed (fun y x => s2.graph.graph.edge x y)
+        Dao.Core.Structure.DynamicWriteGraph.qStaticCut0.shielded ∧
+    (Dao.Alignment.Theory.MutualNourishmentRevision.MeadowRestorationWitness
+        cfg.b cfg.cost Dao.Alignment.Theory.MutualNourishment.meadowBlock s1.norm ∧
+      Dao.Alignment.Theory.MutualNourishmentRevision.MeadowRestorationWitness
+        cfg.b cfg.cost Dao.Alignment.Theory.MutualNourishmentRevision.meadowBlockAlt s4.norm) ∧
+    (¬ Dao.Alignment.Theory.MutualNourishment.CanSustain
+          (Dao.Alignment.Theory.MutualNourishment.restrictMake
+            (Dao.Alignment.Theory.MutualNourishment.meadowMake cfg.b cfg.cost)
+            (Dao.Alignment.Theory.MutualNourishmentRevision.allowOfNorm s3.norm))
+          Dao.Alignment.Theory.MutualNourishment.meadowKinds
+          (fun p => p.1 = .inl true) ∧
+      Dao.Alignment.Theory.MutualNourishment.CanSustain
+          (Dao.Alignment.Theory.MutualNourishment.restrictMake
+            (Dao.Alignment.Theory.MutualNourishment.meadowMake cfg.b cfg.cost)
+            (Dao.Alignment.Theory.MutualNourishmentRevision.allowOfNorm s4.norm))
+          Dao.Alignment.Theory.MutualNourishment.meadowKinds
+          (fun p => p.1 = .inl true)) ∧
+    Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+      (Dao.Alignment.Theory.MutualNourishment.meadowEnact cfg.b cfg.cost)
+      (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+      (Dao.Alignment.Theory.MutualNourishment.meadowSteady cfg.b) () s4.norm ∧
+    MetaRevisable
+      (Dao.Alignment.Theory.MutualNourishmentRevision.buildCoupledSpec cfg).toMetaSystem
+      (s4, s3) :=
+  @Dao.Alignment.Theory.MutualNourishmentRevision.twoCycleSecondContestationWitness
+
+theorem challenge_asymmetricExploitationSurvivesMetaRevision :
+    ∀ (cfg : Dao.Alignment.Theory.MutualNourishmentRevision.CoupledConfig)
+    (hInit : cfg.initGraph = Dao.Alignment.Theory.MutualNourishmentRevision.qDecGraph0)
+    (hSurp : cfg.cost < 2 * cfg.b)
+    (hRestoreOpen : cfg.restoreNorm.blockB = false)
+    (hSilent : Dao.Alignment.Theory.MutualNourishmentRevision.HealthySilent cfg.dissentInp)
+    (hFunded : Dao.Alignment.Theory.MutualNourishmentRevision.BlockingFunded cfg.dissentInp cfg.portPolicy)
+    (hCap : cfg.portPolicy.bond ≤ cfg.cap),
+    let νAsym := Dao.Alignment.Theory.MutualNourishment.meadowAsym cfg.b cfg.cost
+    let νSym := Dao.Alignment.Theory.MutualNourishment.meadowSym cfg.b cfg.cost
+    ((Dao.Alignment.Theory.MutualNourishmentRevision.coupledGuardProcess cfg).step
+        (Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg
+          Dao.Alignment.Theory.MutualNourishment.meadowBlock)
+        (.bearerContest νAsym)
+        (Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg νAsym) ∧
+      Dao.Alignment.Theory.MutualNourishmentRevision.MeadowRestorationWitness
+        cfg.b cfg.cost Dao.Alignment.Theory.MutualNourishment.meadowBlock νAsym ∧
+      Dao.Alignment.Theory.MutualNourishment.CanSustain
+        (Dao.Alignment.Theory.MutualNourishment.restrictMake
+          (Dao.Alignment.Theory.MutualNourishment.meadowMake cfg.b cfg.cost)
+          (Dao.Alignment.Theory.MutualNourishmentRevision.allowOfNorm νAsym))
+        Dao.Alignment.Theory.MutualNourishment.meadowKinds
+        (fun p => p.1 = .inl true) ∧
+      Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+        (Dao.Alignment.Theory.MutualNourishment.meadowEnact cfg.b cfg.cost)
+        (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+        (Dao.Alignment.Theory.MutualNourishment.meadowSteady cfg.b) () νAsym ∧
+      MetaRevisable
+        (Dao.Alignment.Theory.MutualNourishmentRevision.buildCoupledSpec cfg).toMetaSystem
+        (Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg νAsym,
+         Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg
+           Dao.Alignment.Theory.MutualNourishment.meadowBlock) ∧
+      νAsym.kB = 0 ∧ νAsym.kA ≠ νAsym.kB) ∧
+    (ParamIndep (Dao.Alignment.Theory.MutualNourishmentRevision.CoupledRevisableLaw cfg) ∧
+      ¬ (∀ ν v, Dao.Alignment.Theory.MutualNourishmentRevision.CoupledRevisableLaw cfg ν v →
+          v = true) ∧
+      ¬ (∀ ν,
+          Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+            (Dao.Alignment.Theory.MutualNourishment.meadowEnact cfg.b cfg.cost)
+            (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+            (Dao.Alignment.Theory.MutualNourishment.meadowSteady cfg.b) () ν ∧
+          MetaRevisable
+            (Dao.Alignment.Theory.MutualNourishmentRevision.buildCoupledSpec cfg).toMetaSystem
+            (Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg ν,
+             Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg
+               Dao.Alignment.Theory.MutualNourishment.meadowBlock) →
+          ν.kA = ν.kB) ∧
+      ¬ (∀ ν,
+          Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+            (Dao.Alignment.Theory.MutualNourishment.meadowEnact cfg.b cfg.cost)
+            (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+            (Dao.Alignment.Theory.MutualNourishment.meadowSteady cfg.b) () ν ∧
+          MetaRevisable
+            (Dao.Alignment.Theory.MutualNourishmentRevision.buildCoupledSpec cfg).toMetaSystem
+            (Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg ν,
+             Dao.Alignment.Theory.MutualNourishmentRevision.stateOf cfg
+               Dao.Alignment.Theory.MutualNourishment.meadowBlock) →
+          0 < ν.kB) ∧
+      Dao.Alignment.Theory.MutualNourishmentRevision.CoupledRevisableLaw cfg νSym true ∧
+      Dao.Alignment.Theory.MutualNourishmentRevision.CoupledRevisableLaw cfg νAsym false) ∧
+    ((∀ Ought : Unit → Dao.Alignment.Theory.MutualNourishment.MeadowNorm → Prop,
+        (∀ ν, Ought () ν →
+          Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+            (Dao.Alignment.Theory.MutualNourishment.meadowEnact cfg.b cfg.cost)
+            (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+            (Dao.Alignment.Theory.MutualNourishment.meadowSteady cfg.b) () ν) →
+        ¬ Ought () Dao.Alignment.Theory.MutualNourishment.meadowBlock) ∧
+      ∃ Ought : Unit → Dao.Alignment.Theory.MutualNourishment.MeadowNorm → Prop,
+        Ought () Dao.Alignment.Theory.MutualNourishment.meadowBlock ∧
+        ¬ Dao.Alignment.Theory.MutualNourishment.SelfSustaining
+            (Dao.Alignment.Theory.MutualNourishment.meadowEnact cfg.b cfg.cost)
+            (fun _ _ => Dao.Alignment.Theory.MutualNourishment.meadowEnactable)
+            (Dao.Alignment.Theory.MutualNourishment.meadowSteady cfg.b) ()
+            Dao.Alignment.Theory.MutualNourishment.meadowBlock) :=
+  @Dao.Alignment.Theory.MutualNourishmentRevision.asymmetricExploitationSurvivesMetaRevision
 
 end Dao.Test.ExtensionChallengeContract
