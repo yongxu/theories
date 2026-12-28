@@ -812,13 +812,22 @@ def _close_fd_quiet(fd: int) -> None:
 
 def _normalize_command(cmd: list[str] | str, shell: bool) -> list[str]:
     if shell:
-        if isinstance(cmd, str):
+        if isinstance(cmd, str) and "\x00" not in cmd:
             return ["/bin/sh", "-c", cmd]
-        if isinstance(cmd, list) and cmd and all(isinstance(part, str) for part in cmd):
+        if (
+            isinstance(cmd, list)
+            and cmd
+            and all(isinstance(part, str) and "\x00" not in part for part in cmd)
+        ):
             return ["/bin/sh", "-c", " ".join(cmd)]
-        raise TxError("INVALID_POLICY", "With shell=True, cmd must be a string or non-empty list of strings")
-    if not isinstance(cmd, list) or not cmd or not all(isinstance(part, str) and part for part in cmd):
-        raise TxError("INVALID_POLICY", "With shell=False, cmd must be a non-empty list of non-empty strings")
+        raise TxError("INVALID_POLICY", "With shell=True, cmd must be a NUL-free string or non-empty list of NUL-free strings")
+    if (
+        not isinstance(cmd, list)
+        or not cmd
+        or not all(isinstance(part, str) and "\x00" not in part for part in cmd)
+        or not cmd[0]
+    ):
+        raise TxError("INVALID_POLICY", "With shell=False, cmd must be a non-empty list of NUL-free strings with a non-empty executable")
     return list(cmd)
 
 

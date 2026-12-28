@@ -672,6 +672,38 @@ class TestTxRollbackAndPolicy(unittest.TestCase):
                     ag_tx._open_parent_dir_fd_nofollow(str(root / "no_perm" / "f.txt"), root_dir=str(root))
             self.assertTrue(closed_fds, "expected cur_fd to be closed on os.mkdir failure")
 
+    def test_normalize_command_allows_empty_args_like_macos_sed(self) -> None:
+        self.assertEqual(
+            ag_tx._normalize_command(["sed", "-i", "", "s/old/new/", "note.txt"], shell=False),
+            ["sed", "-i", "", "s/old/new/", "note.txt"],
+        )
+        for bad in ([], [""], ["", "arg"], ["echo", "a\x00b"]):
+            with self.assertRaises(TxError) as ctx:
+                ag_tx._normalize_command(bad, shell=False)
+            self.assertEqual(ctx.exception.code, "INVALID_POLICY")
+        for bad_shell in ("echo a\x00b", ["echo", "a\x00b"]):
+            with self.assertRaises(TxError) as ctx:
+                ag_tx._normalize_command(bad_shell, shell=True)
+            self.assertEqual(ctx.exception.code, "INVALID_POLICY")
+
+        if sys.platform != "darwin":
+            return
+        with tempfile.TemporaryDirectory(prefix="ag_sed_empty_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            state_dir = base / "state"
+            ws.mkdir()
+            (ws / "note.txt").write_text("status = old\n", encoding="utf-8")
+            out = tx_run(
+                ws,
+                ["sed", "-i", "", "s/old/new/", "note.txt"],
+                SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
+                auto_commit=True,
+                state_dir=state_dir,
+            )
+            self.assertEqual(out["status"], "committed")
+            self.assertEqual((ws / "note.txt").read_text(encoding="utf-8"), "status = new\n")
+
 
 if __name__ == "__main__":
     unittest.main()
