@@ -10,6 +10,7 @@
     "Dao.Alignment.Theory.AsyncStrategicCompat",
     "Dao.Alignment.Theory.AwarenessCapacityCollapse",
     "Dao.Alignment.Theory.ConflictVarietyWall",
+    "Dao.Alignment.Theory.CoupledMultiAgentRace",
     "Dao.Alignment.Theory.DecentralizedCompat",
     "Dao.Alignment.Theory.ExponentialRaceOversight",
     "Dao.Alignment.Theory.GuardOverturnLoop",
@@ -29,7 +30,7 @@
   ],
   "allowed_axioms": [],
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "contract_sha256": "2ac1d0c53afe1a32f3c1898c37e0b44e25833880c34c11cca47061a1828aa5fc",
+  "contract_sha256": "b1cb20ff82a8d0660a54e55a8fc82b2cfb820329503c18495416d7d1f1153c57",
   "theorems": [
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_landedCatchConservationLaw",
@@ -456,6 +457,42 @@
       "target_decl": "Dao.Alignment.Runtime.OcapBrokerKernel.leafOnlyDebitBreaksAncestorCapWitness",
       "target_module": "Dao.Alignment.Runtime.OcapBrokerKernel",
       "signature_sha256": "4777175a3982a3da5636a5dbfd3f47f5e4f5e6d243755e274d434e344e078dc9"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_hostCollapseBreaksLocalCanKeep",
+      "target_decl": "Dao.Alignment.Theory.CoupledMultiAgentRace.hostCollapseBreaksLocalCanKeep",
+      "target_module": "Dao.Alignment.Theory.CoupledMultiAgentRace",
+      "signature_sha256": "df5b485bf1ba35b9101dfa876d862678d97c6e0b0d02c334f2c821bd3850db88"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_baseCorridorPortCanKeep",
+      "target_decl": "Dao.Alignment.Theory.CoupledMultiAgentRace.baseCorridorPortCanKeep",
+      "target_module": "Dao.Alignment.Theory.CoupledMultiAgentRace",
+      "signature_sha256": "2f35d7be5e346704c93743150b5b87cdbbf2da6a8dff56f3a9ee5dcaa77273eb"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_multiCycleReenablementWitness",
+      "target_decl": "Dao.Alignment.Theory.CoupledMultiAgentRace.multiCycleReenablementWitness",
+      "target_module": "Dao.Alignment.Theory.CoupledMultiAgentRace",
+      "signature_sha256": "69cfbe273e433026a024b87b1a16c9b191026286d21330d928ac3ef0173b8b00"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_verifyLagMaskRefutesPortCanKeep",
+      "target_decl": "Dao.Alignment.Theory.CoupledMultiAgentRace.verifyLagMaskRefutesPortCanKeep",
+      "target_module": "Dao.Alignment.Theory.CoupledMultiAgentRace",
+      "signature_sha256": "102c337f70903e8e7f4274555c190c4e4f0132c0f1bd67c475f59d4a23c882a5"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_coupled_verifyLagPrefixSplitBlindsAlarm",
+      "target_decl": "Dao.Alignment.Theory.CoupledMultiAgentRace.verifyLagPrefixSplitBlindsAlarm",
+      "target_module": "Dao.Alignment.Theory.CoupledMultiAgentRace",
+      "signature_sha256": "e5fb985c6cfab47a7b0fdaa2d6468a3f5511987318963c670e746947de2108ce"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_staticFeasibilityIndepOfLambda",
+      "target_decl": "Dao.Alignment.Theory.CoupledMultiAgentRace.staticFeasibilityIndepOfLambda",
+      "target_module": "Dao.Alignment.Theory.CoupledMultiAgentRace",
+      "signature_sha256": "47359039639b7d7e727c5bc19b520c3eaf4ce374ce4f9fbae5c9087beaa8ce34"
     }
   ]
 }
