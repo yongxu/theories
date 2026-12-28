@@ -1116,10 +1116,15 @@ def _find_child_ci(directory: str, name_lower: str) -> str | None:
     return None
 
 
+def _norm_exact_rel_key(rel_posix: str) -> str:
+    parts = [seg for seg in rel_posix.split("/") if seg and seg != "."]
+    return "/".join(_fold_name(p) for p in parts)
+
+
 def _is_rel_excluded(rel_posix: str, excluded_key: str | None) -> bool:
     if not excluded_key:
         return False
-    rel_key = _norm_rel_key(rel_posix)
+    rel_key = _norm_exact_rel_key(rel_posix)
     return rel_key == excluded_key or rel_key.startswith(excluded_key + "/")
 
 
@@ -1199,7 +1204,7 @@ def _check_single_git_entry(
                     f"{rel_git}/objects/info/alternates detected; refusing to clone repository with shared object store",
                 )
 
-    excluded_key = _norm_rel_key(exclude_rel) if exclude_rel else None
+    excluded_key = _norm_exact_rel_key(exclude_rel) if exclude_rel else None
 
     def _walk_onerror(err: OSError) -> None:
         raise TxError("SNAPSHOT_UNREADABLE", f"Cannot traverse git metadata directory: {err}") from err
@@ -1263,7 +1268,7 @@ def _check_git_safety(
                 exclude_rel=exclude_rel,
             )
 
-    excluded_key = _norm_rel_key(exclude_rel) if exclude_rel else None
+    excluded_key = _norm_exact_rel_key(exclude_rel) if exclude_rel else None
 
     def _walk_onerror(err: OSError) -> None:
         raise TxError("SNAPSHOT_UNREADABLE", f"Cannot traverse workspace during git safety check: {err}") from err
@@ -2451,6 +2456,7 @@ def _backup_host_for_rollback(
     affected_paths: list[str],
     *,
     expected_host: dict[str, dict[str, Any]] | None = None,
+    case_rename_writes: set[str] | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Snapshot pre-commit host entries for all affected paths into rollback_dir."""
     if rollback_dir.exists():
@@ -2460,14 +2466,27 @@ def _backup_host_for_rollback(
 
     records: dict[str, dict[str, Any]] = {}
     for idx, rel_path in enumerate(affected_paths):
+        if case_rename_writes and rel_path in case_rename_writes:
+            records[rel_path] = {"kind": "missing"}
+            continue
         dst = os.path.normpath(os.path.join(workspace_real, rel_path))
         try:
             dir_fd, leaf = _open_parent_dir_fd_nofollow(dst, root_dir=workspace_real, create_parents=False)
-        except (FileNotFoundError, NotADirectoryError):
+        except FileNotFoundError:
             if expected_host is not None and rel_path in expected_host:
                 raise TxError("HOST_DRIFT_CONFLICT", f"Host entry vanished before backup: {rel_path}")
             records[rel_path] = {"kind": "missing"}
             continue
+        except NotADirectoryError as exc:
+            _ensure_no_symlink_parents(workspace_real, rel_path)
+            if expected_host is not None and rel_path in expected_host:
+                raise TxError("HOST_DRIFT_CONFLICT", f"Host entry parent is not a directory before backup: {rel_path}") from exc
+            records[rel_path] = {"kind": "missing"}
+            continue
+        except OSError as exc:
+            if exc.errno == errno.ELOOP:
+                raise TxError("SYMLINK_ESCAPE_REJECTED", f"Symlink parent encountered during backup: {rel_path}") from exc
+            raise
         try:
             try:
                 st = os.stat(leaf, dir_fd=dir_fd, follow_symlinks=False)
@@ -2537,9 +2556,25 @@ def _rollback_host_mutations(
     mutated_paths: list[str],
     created_dirs: list[str],
     pruned_dirs: list[tuple[str, int]],
+    *,
+    expected_host: dict[str, dict[str, Any]] | None = None,
+    expected_written: dict[str, dict[str, Any]] | None = None,
 ) -> None:
-    """Restore host workspace entries from undo journal after a mid-commit error."""
+    """Restore host workspace entries from undo journal after a mid-commit error.
+
+    Collects per-path errors and conflicts so one bad path never prevents other
+    paths from restoring, and never clobbers concurrent host edits or removes
+    unexpected host directories.
+    """
     parent_restore_modes: dict[str, int] = {}
+    rollback_errors: list[str] = []
+
+    def _safe_stat_for_rollback(dst: str, rel_path: str) -> os.stat_result | None:
+        try:
+            return _stat_nofollow_dirfd(dst, root_dir=workspace_real)
+        except NotADirectoryError:
+            _ensure_no_symlink_parents(workspace_real, rel_path)
+            return None
 
     def _ensure_parent_writable(path: str) -> None:
         parent = os.path.dirname(path)
@@ -2575,56 +2610,100 @@ def _rollback_host_mutations(
         rec = backup_records.get(rel_path)
         if rec is None:
             continue
+        kind = rec["kind"]
+        if kind not in ("missing", "dir"):
+            continue
         dst = os.path.normpath(os.path.join(workspace_real, rel_path))
         if not _is_within(dst, workspace_real):
-            raise TxError("COMMIT_ROLLBACK_FAILED", f"Rollback path escapes workspace: {rel_path}")
-        kind = rec["kind"]
-        st = _stat_nofollow_dirfd(dst, root_dir=workspace_real)
-        if st is None:
+            rollback_errors.append(f"{rel_path}: rollback path escapes workspace")
             continue
-        if kind == "missing":
+        try:
             _ensure_parent_writable(dst)
-            if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+            st = _safe_stat_for_rollback(dst, rel_path)
+            if st is None:
+                continue
+            if kind == "missing":
+                if stat.S_ISDIR(st.st_mode) and not stat.S_ISLNK(st.st_mode):
+                    rollback_errors.append(
+                        f"{rel_path}: unexpected directory at added path during rollback; left intact"
+                    )
+                    continue
+                if expected_written is not None and rel_path in expected_written:
+                    ok_w, _reason_w = _verify_host_entry_matches(
+                        workspace_real, rel_path, expected_written[rel_path]
+                    )
+                    if not ok_w:
+                        rollback_errors.append(
+                            f"{rel_path}: concurrent host edit at added path during rollback; left intact"
+                        )
+                        continue
                 _unlink_nofollow(dst, root_dir=workspace_real)
-            else:
-                _rmtree_force(dst)
-        elif kind == "dir":
-            if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
-                _ensure_parent_writable(dst)
-                _unlink_nofollow(dst, root_dir=workspace_real)
+            elif kind == "dir":
+                if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+                    if expected_written is not None and rel_path in expected_written:
+                        ok_w, _reason_w = _verify_host_entry_matches(
+                            workspace_real, rel_path, expected_written[rel_path]
+                        )
+                        if not ok_w:
+                            rollback_errors.append(
+                                f"{rel_path}: concurrent host entry blocking dir restore; left intact"
+                            )
+                            continue
+                    _unlink_nofollow(dst, root_dir=workspace_real)
+        except BaseException as exc:
+            rollback_errors.append(f"{rel_path}: phase1 failed: {exc}")
 
     for rel_dir, _ in sorted(pruned_dirs, key=lambda item: item[0].count("/")):
         full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
         if not _is_within(full_dir, workspace_real):
-            raise TxError("COMMIT_ROLLBACK_FAILED", f"Rollback directory escapes workspace: {rel_dir}")
-        st = _stat_nofollow_dirfd(full_dir, root_dir=workspace_real)
-        if st is not None and (stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode)):
+            rollback_errors.append(f"{rel_dir}: rollback directory escapes workspace")
+            continue
+        try:
             _ensure_parent_writable(full_dir)
-            _unlink_nofollow(full_dir, root_dir=workspace_real)
+            st = _safe_stat_for_rollback(full_dir, rel_dir)
+            if st is not None and (stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode)):
+                if expected_written is not None and rel_dir in expected_written:
+                    ok_w, _reason_w = _verify_host_entry_matches(
+                        workspace_real, rel_dir, expected_written[rel_dir]
+                    )
+                    if not ok_w:
+                        rollback_errors.append(
+                            f"{rel_dir}: concurrent host entry blocking pruned dir restore; left intact"
+                        )
+                        continue
+                _unlink_nofollow(full_dir, root_dir=workspace_real)
+        except BaseException as exc:
+            rollback_errors.append(f"{rel_dir}: phase1 pruned-dir blocker failed: {exc}")
 
     # Phase 2: remove newly created empty directories deepest-first.
     for rel_dir in sorted(set(created_dirs), key=lambda p: p.count("/"), reverse=True):
         full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
         if not _is_within(full_dir, workspace_real):
             continue
-        st = _stat_nofollow_dirfd(full_dir, root_dir=workspace_real)
-        if st is not None and stat.S_ISDIR(st.st_mode):
+        try:
             _ensure_parent_writable(full_dir)
-            try:
-                _rmdir_nofollow(full_dir, root_dir=workspace_real)
-            except OSError:
-                pass
+            st = _safe_stat_for_rollback(full_dir, rel_dir)
+            if st is not None and stat.S_ISDIR(st.st_mode):
+                try:
+                    _rmdir_nofollow(full_dir, root_dir=workspace_real)
+                except OSError:
+                    pass
+        except BaseException as exc:
+            rollback_errors.append(f"{rel_dir}: phase2 failed: {exc}")
 
     # Phase 3: recreate pruned directories shallowest-first with writable mode.
     pruned_modes: dict[str, int] = {}
     for rel_dir, dmode in sorted(pruned_dirs, key=lambda item: item[0].count("/")):
         full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
         pruned_modes[rel_dir] = dmode
-        st = _stat_nofollow_dirfd(full_dir, root_dir=workspace_real)
-        if st is None:
+        try:
             _ensure_parent_writable(full_dir)
-            _mkdir_nofollow(full_dir, dmode | 0o700, root_dir=workspace_real)
-            _chmod_nofollow(full_dir, dmode | 0o700, root_dir=workspace_real, allow_dir=True)
+            st = _safe_stat_for_rollback(full_dir, rel_dir)
+            if st is None:
+                _mkdir_nofollow(full_dir, dmode | 0o700, root_dir=workspace_real)
+                _chmod_nofollow(full_dir, dmode | 0o700, root_dir=workspace_real, allow_dir=True)
+        except BaseException as exc:
+            rollback_errors.append(f"{rel_dir}: phase3 failed: {exc}")
 
     # Phase 4: restore pre-existing file, symlink, and dir backups.
     for rel_path in reversed_mutated:
@@ -2632,48 +2711,101 @@ def _rollback_host_mutations(
         if rec is None or rec["kind"] == "missing":
             continue
         dst = os.path.normpath(os.path.join(workspace_real, rel_path))
-        _ensure_parent_writable(dst)
         kind = rec["kind"]
-        st = _stat_nofollow_dirfd(dst, root_dir=workspace_real)
-        if kind == "file":
-            if st is not None and stat.S_ISDIR(st.st_mode):
-                _rmdir_nofollow(dst, root_dir=workspace_real)
-            _write_file_atomic_direct(
-                rec["backup"],
-                dst,
-                int(rec["mode"]),
-                parent_root=workspace_real,
-            )
-        elif kind == "symlink":
-            if st is not None and stat.S_ISDIR(st.st_mode):
-                _rmdir_nofollow(dst, root_dir=workspace_real)
-            _replace_symlink_atomic(dst, rec["target"], root_dir=workspace_real)
-        elif kind == "dir":
-            if st is not None and (stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode)):
-                _unlink_nofollow(dst, root_dir=workspace_real)
-                st = None
-            dmode = int(rec["mode"])
-            if st is None:
-                _mkdir_nofollow(dst, dmode | 0o700, root_dir=workspace_real)
-            _chmod_nofollow(dst, dmode | 0o700, root_dir=workspace_real, allow_dir=True)
-            pruned_modes[rel_path] = dmode
+        try:
+            _ensure_parent_writable(dst)
+            st = _safe_stat_for_rollback(dst, rel_path)
+            if kind == "file":
+                if st is not None:
+                    if stat.S_ISDIR(st.st_mode) and not stat.S_ISLNK(st.st_mode):
+                        _rmdir_nofollow(dst, root_dir=workspace_real)
+                    else:
+                        orig_entry = expected_host.get(rel_path) if expected_host is not None else None
+                        if orig_entry is not None:
+                            ok_orig, _ = _verify_host_entry_matches(workspace_real, rel_path, orig_entry)
+                            if ok_orig:
+                                continue
+                        written_entry = expected_written.get(rel_path) if expected_written is not None else None
+                        if orig_entry is not None or written_entry is not None:
+                            ok_written = False
+                            if written_entry is not None:
+                                ok_written, _ = _verify_host_entry_matches(workspace_real, rel_path, written_entry)
+                            if not ok_written:
+                                rollback_errors.append(
+                                    f"{rel_path}: concurrent host modification detected during rollback; left intact"
+                                )
+                                continue
+                _write_file_atomic_direct(
+                    rec["backup"],
+                    dst,
+                    int(rec["mode"]),
+                    parent_root=workspace_real,
+                )
+            elif kind == "symlink":
+                if st is not None:
+                    if stat.S_ISDIR(st.st_mode) and not stat.S_ISLNK(st.st_mode):
+                        _rmdir_nofollow(dst, root_dir=workspace_real)
+                    else:
+                        orig_entry = expected_host.get(rel_path) if expected_host is not None else None
+                        if orig_entry is not None:
+                            ok_orig, _ = _verify_host_entry_matches(workspace_real, rel_path, orig_entry)
+                            if ok_orig:
+                                continue
+                        written_entry = expected_written.get(rel_path) if expected_written is not None else None
+                        if orig_entry is not None or written_entry is not None:
+                            ok_written = False
+                            if written_entry is not None:
+                                ok_written, _ = _verify_host_entry_matches(workspace_real, rel_path, written_entry)
+                            if not ok_written:
+                                rollback_errors.append(
+                                    f"{rel_path}: concurrent host symlink modification detected during rollback; left intact"
+                                )
+                                continue
+                _replace_symlink_atomic(dst, rec["target"], root_dir=workspace_real)
+            elif kind == "dir":
+                if st is not None and (stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode)):
+                    if expected_written is not None and rel_path in expected_written:
+                        ok_w, _ = _verify_host_entry_matches(workspace_real, rel_path, expected_written[rel_path])
+                        if not ok_w:
+                            rollback_errors.append(
+                                f"{rel_path}: concurrent host entry blocking dir restore; left intact"
+                            )
+                            continue
+                    _unlink_nofollow(dst, root_dir=workspace_real)
+                    st = None
+                dmode = int(rec["mode"])
+                if st is None:
+                    _mkdir_nofollow(dst, dmode | 0o700, root_dir=workspace_real)
+                _chmod_nofollow(dst, dmode | 0o700, root_dir=workspace_real, allow_dir=True)
+                pruned_modes[rel_path] = dmode
+        except BaseException as exc:
+            rollback_errors.append(f"{rel_path}: phase4 failed: {exc}")
 
     # Phase 5: restore exact directory modes deepest-first.
     for rel_dir, dmode in sorted(pruned_modes.items(), key=lambda item: item[0].count("/"), reverse=True):
         full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
-        st = _stat_nofollow_dirfd(full_dir, root_dir=workspace_real)
-        if st is not None and stat.S_ISDIR(st.st_mode):
-            _chmod_nofollow(full_dir, dmode, root_dir=workspace_real, allow_dir=True)
+        try:
+            st = _safe_stat_for_rollback(full_dir, rel_dir)
+            if st is not None and stat.S_ISDIR(st.st_mode):
+                _chmod_nofollow(full_dir, dmode, root_dir=workspace_real, allow_dir=True)
+        except BaseException as exc:
+            rollback_errors.append(f"{rel_dir}: phase5 dir mode restore failed: {exc}")
 
     for parent_path, pmode in sorted(parent_restore_modes.items(), key=lambda item: item[0].count("/"), reverse=True):
-        if parent_path == workspace_real:
-            pst = os.lstat(parent_path)
-            if stat.S_ISDIR(pst.st_mode):
-                os.chmod(parent_path, pmode)
-            continue
-        pst = _stat_nofollow_dirfd(parent_path, root_dir=workspace_real)
-        if pst is not None and stat.S_ISDIR(pst.st_mode):
-            _chmod_nofollow(parent_path, pmode, root_dir=workspace_real, allow_dir=True)
+        try:
+            if parent_path == workspace_real:
+                pst = os.lstat(parent_path)
+                if stat.S_ISDIR(pst.st_mode):
+                    os.chmod(parent_path, pmode)
+                continue
+            pst = _stat_nofollow_dirfd(parent_path, root_dir=workspace_real)
+            if pst is not None and stat.S_ISDIR(pst.st_mode):
+                _chmod_nofollow(parent_path, pmode, root_dir=workspace_real, allow_dir=True)
+        except BaseException as exc:
+            rollback_errors.append(f"{parent_path}: phase5 parent mode restore failed: {exc}")
+
+    if rollback_errors:
+        raise TxError("COMMIT_ROLLBACK_FAILED", "; ".join(rollback_errors[:10]))
 
 
 def tx_begin(
@@ -3066,14 +3198,19 @@ def tx_commit(
             )
 
         deleted_parent_dirs: set[str] = set()
-        to_write = sorted(set(blast.added) | set(blast.modified) | (set(blast.symlink_changes) & set(sandbox_now.keys())))
-        handled_writes = set(to_write)
-        chmod_only = sorted(p for p in blast.permission_changes if p not in handled_writes and p in sandbox_now)
-        affected_paths = sorted(set(blast.deleted) | set(to_write) | set(chmod_only))
-
-        # Capture which write targets are existing empty dirs being replaced before running commit_gate.
-        deleted_set = set(blast.deleted)
+        # Freeze plan tuples before running commit_gate so callback mutations cannot desync checks.
+        deleted = tuple(blast.deleted)
+        deleted_set = set(deleted)
         deleted_keys = {_norm_rel_key(p) for p in deleted_set}
+        to_write = tuple(
+            sorted(set(blast.added) | set(blast.modified) | (set(blast.symlink_changes) & set(sandbox_now.keys())))
+        )
+        handled_writes = set(to_write)
+        chmod_only = tuple(sorted(p for p in blast.permission_changes if p not in handled_writes and p in sandbox_now))
+        affected_paths = sorted(deleted_set | handled_writes | set(chmod_only))
+        case_rename_writes = {
+            p for p in to_write if p not in host_now and _norm_rel_key(p) in deleted_keys
+        }
 
         def _has_deleted_ancestor(rel_path: str) -> bool:
             parts = rel_path.split("/")[:-1]
@@ -3084,17 +3221,22 @@ def tx_commit(
                     return True
             return False
 
-        expected_dirs_to_replace: set[str] = set()
+        expected_dir_keys_to_replace: set[str] = set()
         for rel_path in to_write:
             dst = os.path.normpath(os.path.join(workspace_real, rel_path))
             if not _is_within(dst, workspace_real):
                 continue
             _ensure_no_symlink_parents(workspace_real, rel_path)
-            if _has_deleted_ancestor(rel_path):
+            if rel_path in case_rename_writes or _has_deleted_ancestor(rel_path):
                 continue
-            st_pre = _stat_nofollow_dirfd(dst, root_dir=workspace_real)
+            try:
+                st_pre = _stat_nofollow_dirfd(dst, root_dir=workspace_real)
+            except (NotADirectoryError, OSError) as exc:
+                if isinstance(exc, NotADirectoryError) or exc.errno == errno.ELOOP:
+                    raise TxError("COMMIT_FAILED", f"Invalid or symlink parent for write target: {rel_path}") from exc
+                raise
             if st_pre is not None and stat.S_ISDIR(st_pre.st_mode):
-                expected_dirs_to_replace.add(rel_path)
+                expected_dir_keys_to_replace.add(_norm_rel_key(rel_path))
 
         if commit_gate is not None:
             try:
@@ -3135,13 +3277,13 @@ def tx_commit(
                     )
             gate_mismatches: list[str] = []
             for rel_path in affected_paths:
-                if rel_path in handled_writes and _has_deleted_ancestor(rel_path):
+                if rel_path in case_rename_writes or (rel_path in handled_writes and _has_deleted_ancestor(rel_path)):
                     continue
                 ok, reason = _verify_host_entry_matches(
                     workspace_real,
                     rel_path,
                     host_now.get(rel_path),
-                    expected_is_dir=(rel_path in expected_dirs_to_replace),
+                    expected_is_dir=(_norm_rel_key(rel_path) in expected_dir_keys_to_replace),
                 )
                 if not ok:
                     gate_mismatches.append(reason)
@@ -3152,7 +3294,7 @@ def tx_commit(
                 )
 
         # Pre-validate every path before mutating the host workspace so failures never leave partial deletes.
-        for rel_path in blast.deleted:
+        for rel_path in deleted:
             dst = os.path.normpath(os.path.join(workspace_real, rel_path))
             if not _is_within(dst, workspace_real):
                 raise TxError("COMMIT_FAILED", f"Resolved delete path escapes workspace: {rel_path}")
@@ -3162,9 +3304,14 @@ def tx_commit(
             if not _is_within(dst, workspace_real):
                 raise TxError("COMMIT_FAILED", f"Resolved write path escapes workspace: {rel_path}")
             _ensure_no_symlink_parents(workspace_real, rel_path)
-            if _has_deleted_ancestor(rel_path):
+            if rel_path in case_rename_writes or _has_deleted_ancestor(rel_path):
                 continue
-            st_check = _stat_nofollow_dirfd(dst, root_dir=workspace_real)
+            try:
+                st_check = _stat_nofollow_dirfd(dst, root_dir=workspace_real)
+            except (NotADirectoryError, OSError) as exc:
+                if isinstance(exc, NotADirectoryError) or exc.errno == errno.ELOOP:
+                    raise TxError("COMMIT_FAILED", f"Invalid or symlink parent for write target: {rel_path}") from exc
+                raise
             if st_check is not None and stat.S_ISDIR(st_check.st_mode):
                 # Only safe if all remaining direct/nested entries are scheduled for deletion.
                 prefix = _norm_rel_key(rel_path) + "/"
@@ -3186,6 +3333,7 @@ def tx_commit(
             rollback_dir,
             affected_paths,
             expected_host=host_now,
+            case_rename_writes=case_rename_writes,
         )
         mutated_paths: list[str] = []
         created_dirs: list[str] = []
@@ -3193,7 +3341,7 @@ def tx_commit(
 
         try:
             # 1. Remove deleted files and symlinks first (handles file -> dir replacements).
-            for rel_path in blast.deleted:
+            for rel_path in deleted:
                 dst = os.path.normpath(os.path.join(workspace_real, rel_path))
                 _ensure_no_symlink_parents(workspace_real, rel_path)
                 ok, reason = _verify_host_entry_matches(
@@ -3212,17 +3360,18 @@ def tx_commit(
             # 2. Prune directories emptied by deletions (handles dir -> file/symlink replacements).
             if deleted_parent_dirs:
                 _prune_empty_dirs(workspace_real, deleted_parent_dirs, pruned_out=pruned_dirs)
-            pruned_dir_set = {rel_dir for rel_dir, _ in pruned_dirs}
+            pruned_dir_keys = {_norm_rel_key(rel_dir) for rel_dir, _ in pruned_dirs}
 
             # 3. Also handle case where a new file/symlink replaces an existing empty directory.
             for rel_path in to_write:
                 dst = os.path.normpath(os.path.join(workspace_real, rel_path))
                 _ensure_no_symlink_parents(workspace_real, rel_path)
+                rk = _norm_rel_key(rel_path)
                 ok, reason = _verify_host_entry_matches(
                     workspace_real,
                     rel_path,
                     host_now.get(rel_path),
-                    expected_is_dir=(rel_path in expected_dirs_to_replace and rel_path not in pruned_dir_set),
+                    expected_is_dir=(rk in expected_dir_keys_to_replace and rk not in pruned_dir_keys),
                 )
                 if not ok:
                     raise TxError("HOST_DRIFT_CONFLICT", f"Host target changed before write: {reason}")
@@ -3267,8 +3416,19 @@ def tx_commit(
                     _chmod_nofollow(dst, int(entry["mode"]), root_dir=workspace_real)
         except BaseException as exc:
             try:
-                _rollback_host_mutations(workspace_real, backup_records, mutated_paths, created_dirs, pruned_dirs)
+                _rollback_host_mutations(
+                    workspace_real,
+                    backup_records,
+                    mutated_paths,
+                    created_dirs,
+                    pruned_dirs,
+                    expected_host=host_now,
+                    expected_written=sandbox_now,
+                )
             except BaseException as rb_exc:
+                meta["state"] = "rollback_failed"
+                meta["rollback_failed_at_ms"] = _now_ms()
+                _write_json_atomic(sdir / "session.json", meta)
                 _append_audit_record(
                     state_dir_real,
                     {
@@ -3282,7 +3442,7 @@ def tx_commit(
                 )
                 raise TxError(
                     "COMMIT_ROLLBACK_FAILED",
-                    f"Commit failed ({exc}) and rollback encountered error: {rb_exc}",
+                    f"Commit failed ({exc}) and rollback encountered error (backup preserved at {rollback_dir}): {rb_exc}",
                 ) from rb_exc
             _rmtree_force(rollback_dir)
             _append_audit_record(
@@ -3364,6 +3524,11 @@ def tx_abort(
         _state_dir_real, sdir, meta = _load_session_record(session_id, state_dir)
         if meta.get("state") == "committed":
             raise TxError("INVALID_POLICY", f"Cannot abort already committed session {session_id}")
+        if meta.get("state") == "rollback_failed":
+            raise TxError(
+                "INVALID_POLICY",
+                f"Cannot abort session {session_id} after failed rollback; backup preserved at {sdir / 'rollback'}",
+            )
         workspace_real = meta["workspace"]
         isolation_level = meta["isolation_level"]
         aborted_at_ms = _now_ms()

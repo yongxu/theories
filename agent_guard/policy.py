@@ -48,7 +48,7 @@ _SECRET_KEY_SUBSTRINGS: tuple[str, ...] = (
     "AUTH",
 )
 
-_NON_SECRET_TEMPLATE_KEYS: frozenset[str] = frozenset(
+_NON_SECRET_NUMERIC_KEYS: frozenset[str] = frozenset(
     {
         "MAX_TOKENS",
         "MAX_INPUT_TOKENS",
@@ -56,8 +56,6 @@ _NON_SECRET_TEMPLATE_KEYS: frozenset[str] = frozenset(
         "MAX_COMPLETION_TOKENS",
         "TOKEN_LIMIT",
         "TOKENS_LIMIT",
-        "AWS_REGION",
-        "AWS_DEFAULT_REGION",
     }
 )
 
@@ -99,7 +97,7 @@ _PREFIX_PLACEHOLDERS: tuple[str, ...] = (
 )
 
 _PRIVATE_KEY_HEADER_RE = re.compile(
-    r"-----BEGIN\s+[A-Z0-9 ]*PRIVATE KEY-----",
+    r"-----BEGIN\s[A-Z0-9 ]*PRIVATE KEY-----",
     re.IGNORECASE,
 )
 
@@ -132,7 +130,7 @@ _JWT_RE = re.compile(
 _COMMENT_ASSIGN_KEY_RE = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)([ \t]*=[ \t]*)?")
 _URI_CREDS_RE = re.compile(r"://([^:@/\s'\"]+):([^@/\s'\"]+)@([^:/\s'\"]+)")
 _EXPORT_PREFIX_RE = re.compile(r"^export\s+")
-_INLINE_COMMENT_RE = re.compile(r"\s+#.*$")
+_INLINE_COMMENT_RE = re.compile(r"(?<!\s)\s+#.*$")
 _SK_PLACEHOLDER_RE = re.compile(r"^sk-(?:your[-_]|placeholder|example|xxx+)", re.IGNORECASE)
 _LOCAL_HOSTS: frozenset[str] = frozenset({"localhost", "127.0.0.1", "::1", "[::1]"})
 
@@ -280,9 +278,9 @@ def _scan_raw_text_for_secrets(text: str) -> tuple[bool, str]:
     return False, ""
 
 
-def _is_secret_key_name(key: str) -> bool:
+def _is_secret_key_name(key: str, val: str) -> bool:
     key_upper = key.upper()
-    if key_upper in _NON_SECRET_TEMPLATE_KEYS:
+    if key_upper in _NON_SECRET_NUMERIC_KEYS and val.isdigit():
         return False
     return any(tok in key_upper for tok in _SECRET_KEY_SUBSTRINGS)
 
@@ -316,6 +314,13 @@ def _iter_comment_assignments(comment_body: str) -> list[tuple[str, str]]:
         val_end = val_start
         while val_end < n and comment_body[val_end] not in wrap_stops:
             val_end += 1
+        if (
+            comment_body.startswith("${", val_start)
+            and val_end < n
+            and comment_body[val_end] == "}"
+            and (val_end + 1 >= n or comment_body[val_end + 1] in wrap_stops)
+        ):
+            val_end += 1
         out.append((key, comment_body[val_start:val_end]))
         min_pos = val_end
     return out
@@ -342,7 +347,7 @@ def has_secret_like_content(content: bytes) -> tuple[bool, str]:
             for key, val in _iter_comment_assignments(comment_body):
                 if _is_placeholder_value(val):
                     continue
-                if _is_secret_key_name(key) and _is_high_entropy_secret_value(val):
+                if _is_secret_key_name(key, val) and _is_high_entropy_secret_value(val):
                     return True, f"secret-like value assigned to {key} in comment"
             continue
         if _EXPORT_PREFIX_RE.match(line):
@@ -360,7 +365,7 @@ def has_secret_like_content(content: bytes) -> tuple[bool, str]:
             val, _ = _strip_matching_quotes(val)
         if _is_placeholder_value(val):
             continue
-        if _is_secret_key_name(key) and _is_high_entropy_secret_value(val):
+        if _is_secret_key_name(key, val) and _is_high_entropy_secret_value(val):
             return True, f"secret-like value assigned to {key}"
 
     return False, ""

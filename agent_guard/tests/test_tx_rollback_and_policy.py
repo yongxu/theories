@@ -845,6 +845,101 @@ class TestTxRollbackAndPolicy(unittest.TestCase):
             self.assertTrue(ag_tx._rmdir_nofollow(str(real_sub), root_dir=str(ws)))
             self.assertFalse(real_sub.exists())
 
+    def test_case_only_rename_commits_cleanly_on_apfs(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ag_case_mv_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            state_dir = base / "state"
+            (ws / "Dir").mkdir(parents=True)
+            (ws / "Foo.txt").write_text("HELLO\n", encoding="utf-8")
+            (ws / "Dir" / "Item.txt").write_text("WORLD\n", encoding="utf-8")
+
+            sess = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            sbx = Path(sess.sandbox_dir)
+            os.rename(sbx / "Foo.txt", sbx / "foo_tmp.txt")
+            os.rename(sbx / "foo_tmp.txt", sbx / "foo.txt")
+            os.rename(sbx / "Dir", sbx / "dir_tmp")
+            os.rename(sbx / "dir_tmp", sbx / "dir")
+
+            gate_called = False
+
+            def _noop_gate(_blast: BlastRadius) -> None:
+                nonlocal gate_called
+                gate_called = True
+
+            out = tx_commit(sess.session_id, commit_gate=_noop_gate, state_dir=state_dir)
+            self.assertEqual(out["status"], "committed")
+            self.assertTrue(gate_called)
+            self.assertEqual((ws / "foo.txt").read_text(encoding="utf-8"), "HELLO\n")
+            self.assertEqual((ws / "dir" / "Item.txt").read_text(encoding="utf-8"), "WORLD\n")
+            self.assertIn("foo.txt", os.listdir(ws))
+            self.assertIn("dir", os.listdir(ws))
+
+    def test_rollback_preserves_concurrent_edit_and_dir_and_restores_others(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ag_rb_m2m3_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            state_dir = base / "state"
+            ws.mkdir()
+            (ws / "a_concurrent.txt").write_text("ORIG_A\n", encoding="utf-8")
+            (ws / "b_restore.txt").write_text("ORIG_B\n", encoding="utf-8")
+            (ws / "zzz_fail.txt").write_text("ORIG_Z\n", encoding="utf-8")
+
+            sess = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            sbx = Path(sess.sandbox_dir)
+            (sbx / "a_concurrent.txt").write_text("SBX_A\n", encoding="utf-8")
+            (sbx / "b_restore.txt").write_text("SBX_B\n", encoding="utf-8")
+            (sbx / "new_item").write_text("SBX_NEW\n", encoding="utf-8")
+            (sbx / "zzz_fail.txt").write_text("SBX_Z\n", encoding="utf-8")
+
+            real_writer = ag_tx._write_file_atomic_from_sandbox
+
+            def _fault_with_concurrent_edits(src: str, dst: str, mode: int) -> None:
+                if os.path.basename(dst) == "zzz_fail.txt":
+                    # Concurrent edit on already-mutated file AND dir replacing added file.
+                    (ws / "a_concurrent.txt").write_text("HOST_CONCURRENT_A\n", encoding="utf-8")
+                    os.unlink(ws / "new_item")
+                    (ws / "new_item").mkdir()
+                    (ws / "new_item" / "keep.txt").write_text("HOST_DIR_KEEP\n", encoding="utf-8")
+                    raise OSError(errno.EIO, "injected fault on zzz_fail.txt")
+                real_writer(src, dst, mode)
+
+            with patch.object(ag_tx, "_write_file_atomic_from_sandbox", side_effect=_fault_with_concurrent_edits):
+                with self.assertRaises(TxError) as ctx:
+                    tx_commit(sess.session_id, state_dir=state_dir)
+            self.assertEqual(ctx.exception.code, "COMMIT_ROLLBACK_FAILED")
+
+            # Concurrent edits and unexpected dir MUST be preserved intact.
+            self.assertEqual((ws / "a_concurrent.txt").read_text(encoding="utf-8"), "HOST_CONCURRENT_A\n")
+            self.assertEqual((ws / "new_item" / "keep.txt").read_text(encoding="utf-8"), "HOST_DIR_KEEP\n")
+            # Unrelated mutated file MUST still be restored.
+            self.assertEqual((ws / "b_restore.txt").read_text(encoding="utf-8"), "ORIG_B\n")
+            self.assertEqual((ws / "zzz_fail.txt").read_text(encoding="utf-8"), "ORIG_Z\n")
+
+            # Backup dir preserved and tx_abort refuses to delete it.
+            rollback_dir = Path(sess.session_dir) / "rollback"
+            self.assertTrue(rollback_dir.is_dir())
+            with self.assertRaises(TxError) as abort_ctx:
+                tx_abort(sess.session_id, state_dir=state_dir)
+            self.assertEqual(abort_ctx.exception.code, "INVALID_POLICY")
+            self.assertTrue(rollback_dir.is_dir())
+
+    def test_is_rel_excluded_does_not_fold_backslash_and_backup_rejects_symlink_parent(self) -> None:
+        self.assertTrue(ag_tx._is_rel_excluded(".git/ag_state/sub", ".git/ag_state"))
+        self.assertFalse(ag_tx._is_rel_excluded(".git/ag_state\\evil", ".git/ag_state"))
+
+        with tempfile.TemporaryDirectory(prefix="ag_bak_sym_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            outside = base / "outside"
+            rb = base / "rb"
+            ws.mkdir()
+            outside.mkdir()
+            os.symlink(outside, ws / "sym_parent")
+            with self.assertRaises(TxError) as ctx:
+                ag_tx._backup_host_for_rollback(str(ws), rb, ["sym_parent/file.txt"], expected_host={})
+            self.assertEqual(ctx.exception.code, "SYMLINK_ESCAPE_REJECTED")
+
 
 if __name__ == "__main__":
     unittest.main()

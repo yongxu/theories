@@ -158,6 +158,8 @@ class TestTemplateSecretScan(unittest.TestCase):
                 "AWS_REGION=us-east-1",
                 "AWS_DEFAULT_REGION=ap-southeast-1",
                 "# (API_KEY=your_api_key_here)",
+                "# API_KEY=${VAULT_API_KEY_PROD}",
+                "# (API_KEY=${VAULT_API_KEY_PROD})",
                 "# (MAX_TOKENS=4096)",
                 "# e.g. AWS_REGION=us-east-1",
                 "DBPASS=changeme",
@@ -206,6 +208,7 @@ class TestTemplateSecretScan(unittest.TestCase):
             ("uri_creds_prod", "DATABASE_URL=postgres://admin:S3cr3tPass@db.prod.internal:5432/app\n"),
             ("high_entropy_classes", "API_SECRET=" + "aB3$eF7!" + "iJ1@mN5#qR\n"),
             ("high_entropy_distinct", "API_SECRET=" + "01234567" + "89abcdef\n"),
+            ("max_tokens_non_numeric_secret", "MAX_TOKENS=" + "aB3$eF7!" + "iJ1@mN5#qR9Z\n"),
             ("api_token_real", "API_TOKEN=" + "tok_9f8e7d6c" + "5b4a3210ZYXW\n"),
             ("aws_secret_access_key_real", "AWS_SECRET_ACCESS_KEY=" + "wJalrXUtnFEMI/" + "K7MDENG/bPxRfiCY\n"),
             ("dbpass_indicator", "DB" + "PASS=" + "aB3$eF7!" + "iJ1@mN5#qR\n"),
@@ -240,6 +243,8 @@ class TestTemplateSecretScan(unittest.TestCase):
             "comment_huge_kv": ("# (" + "A" * (128 * 1024) + "=" + "B" * (128 * 1024 - 4) + ")").encode("utf-8"),
             "comment_unclosed_quotes": ("# " + 'a="x ' * 45_000).encode("utf-8")[: 256 * 1024],
             "sendgrid_no_second_dot": ("SG." + "a" * (256 * 1024 - 3)).encode("utf-8"),
+            "begin_spaces": ("-----BEGIN" + " " * (256 * 1024 - 10)).encode("utf-8"),
+            "inline_comment_spaces": ("A=x" + " " * (256 * 1024 - 4) + "y").encode("utf-8"),
         }
         for label, payload in adversarial_inputs.items():
             with self.subTest(case=label):
