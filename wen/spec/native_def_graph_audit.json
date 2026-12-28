@@ -777,8 +777,8 @@
     "exact_match": true
   },
   "formal_dao_dag": {
-    "modules_count": 420,
-    "leaf_modules_count": 414,
+    "modules_count": 421,
+    "leaf_modules_count": 415,
     "barrel_modules": [
       "Dao.Alignment",
       "Dao.Analysis",
@@ -787,7 +787,7 @@
       "Dao.Core.Spine",
       "Dao.Learning"
     ],
-    "internal_edges_count": 2276,
+    "internal_edges_count": 2288,
     "unresolved_imports_count": 0,
     "unresolved_imports": [],
     "cycles": {
@@ -882,7 +882,7 @@
         "3": 21,
         "4": 45,
         "5": 36,
-        "6": 51,
+        "6": 52,
         "7": 51,
         "8": 45,
         "9": 47,
@@ -901,7 +901,7 @@
         "3": 21,
         "4": 45,
         "5": 36,
-        "6": 51,
+        "6": 52,
         "7": 50,
         "8": 45,
         "9": 46,
@@ -980,7 +980,7 @@
         "max_rank": 11
       },
       "Alignment": {
-        "modules_count": 154,
+        "modules_count": 155,
         "min_rank": 0,
         "max_rank": 14
       }
@@ -1079,7 +1079,7 @@
       "formal/Dao/Alignment/Theory/DynamicAntiCapture.lean": "a79b83170dbb2958ee069d99f0930c73bbd63c8814ab9d38ca705318584c2a16",
       "formal/Dao/Alignment/Theory/EndogenousAndApproxCollapse.lean": "743bedb91ae1b131015219e05e5511039f56c5b2b7b96de0e89eb5735549c29b",
       "formal/Dao/Alignment/Theory/EndogenousLockIn.lean": "219cb714f8113bf49eb81a7f744e55886bd1e72a4ed09c104e450a4cc3ec006c",
-      "formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean": "9576ea9a409cab4fb37a965cf11942821001e8939d08c3ef030e5cbb9a45cc34",
+      "formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean": "9a2e015f5aae739022d516a69568e1eb3111522d7dd3aa66a791e3b0afe8f895",
       "formal/Dao/Alignment/Theory/EndogenousSplittingBoundary.lean": "57b511f90ced484192ba7866ac887ea9d5d706e143dbea97684415f6c2570336",
       "formal/Dao/Alignment/Theory/ExitObligationAndEscape.lean": "4fc04093d0e83b1bb5bd814287920c704feac8196014d355854b38ea5ca4a0cc",
       "formal/Dao/Alignment/Theory/ExponentialRaceOversight.lean": "cbc9094ff24176985cd976bfdabb00bf1aae59fa14d4cbcd123efd3bf0e0b020",
@@ -1122,7 +1122,7 @@
       "formal/Dao/Alignment/Theory/RaceExitComparison.lean": "8b6c681b2b3519c07b5e283b66abbb3a671a07d18389f991aad32f718b2595c2",
       "formal/Dao/Alignment/Theory/RelativeAlignmentArchitecture.lean": "9685ba12f42d0b82a2cd0442a8bc4362a4a89272a08062e2031161e4299de679",
       "formal/Dao/Alignment/Theory/ResponseAndService.lean": "1302c5be22e9a9d0e8e5ffdfaf39b0c07021ffc06cca082100ba66daa00fc659",
-      "formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean": "36436cc9a3fcda5689c9272c5fac4762325e838e4c7325a903ca3316cf106c10",
+      "formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean": "6df68544e131ab61bfbc25013b3cf0b888b9c20e64aa70e1e731aa26ba091f4c",
       "formal/Dao/Alignment/Theory/ReviewDepth.lean": "06ce4f0c1095dc77c8b079b741ad9e3cae94f284d5474f3e72f21afb489a3554",
       "formal/Dao/Alignment/Theory/Revision.lean": "7c33c89a2e6a4d7bfde43ad36a401d8c9a620ecc5ca14f4a0cd025b91bee51d3",
       "formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean": "21b270b40d91ada5b726d527535c7135d6a99f847c3ce8306f1beda70a0b075e",
@@ -1136,6 +1136,7 @@
       "formal/Dao/Alignment/Theory/TimelyObservation.lean": "6c93e873726bd575bc20a42d86da183c825158e509fa8187c012ab6a42213e51",
       "formal/Dao/Alignment/Theory/TrayFeedback.lean": "d2e27303d71c878e704595d729fea24335d2e0d25c2b16ae216d202eaf72f0c4",
       "formal/Dao/Alignment/Theory/TrayLearning.lean": "c26ecf068b4b5c275002a8581e657d5945c1daa6cd40b5bcc2295e9a23385b18",
+      "formal/Dao/Alignment/Theory/UnifiedSharedReserveDynamics.lean": "e9a78870af7d0a9d687fd0239ed32fe82c8ec94f284eed1706f395b1a4a7c1c5",
       "formal/Dao/Alignment/Theory/UnitFormation.lean": "86641b34a5674154a93dc3b085864a2d1a8876726827369a9403e90bf34283e8",
       "formal/Dao/Alignment/Theory/VoluntaryRelease.lean": "69ec2f32d514b68554411ec68ee3dfe8b46660de28695dd67dc6f819d0284759",
       "formal/Dao/Alignment/Theory/VortexAndRepair.lean": "ac9a175dfb7c549b384f8671794a1b61b47c4d998675c4bdb230befcda162529",
