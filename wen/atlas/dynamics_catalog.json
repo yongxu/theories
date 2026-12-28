@@ -6962,8 +6962,8 @@
       "id": "D-ALN-066",
       "rank": "Alignment",
       "family": "03_dissipation_viability",
-      "title": "可逆违约与宿主再生相界（含双主体并发战略博弈）",
-      "summary": "Part I models aggregate host reserve regeneration under reversible excursions (reversibleRenewalCorridorCanKeep, twoCycleRecoveryWitness, excessDefectionRateBreachesDespiteRegen, ablationIrreversibleVsRenewal, ablationRenewalMaskingAndRetaliationBreach, slowBleedPrefixSplit, maskedDefectionPrefixSplit, regenDynamicsCannotEntailStance). Part II upgrades to a 2-player concurrent normal-form strategic game on the shared host (reversibleCoexistenceStrongEq with KCoalitionStrongEq 2, twoPlayerReversibleCycleWitness, regenMaskedSlowBleedBreaksNash, irreversibleVsReversibleStrategicShift across regen in {0,1,2,3}, twoPlayerSlowBleedPrefixSplit, revGameDynamicsCannotEntailGovernance).",
+      "title": "可逆违约与宿主再生相界（含双主体并发博弈与通用多步滚动博弈）",
+      "summary": "Part I models aggregate host reserve regeneration under reversible excursions (reversibleRenewalCorridorCanKeep, twoCycleRecoveryWitness, excessDefectionRateBreachesDespiteRegen, ablationIrreversibleVsRenewal, ablationRenewalMaskingAndRetaliationBreach, slowBleedPrefixSplit, maskedDefectionPrefixSplit, regenDynamicsCannotEntailStance). Part II upgrades to a 2-player concurrent normal-form strategic game on the shared host (reversibleCoexistenceStrongEq with KCoalitionStrongEq 2, twoPlayerReversibleCycleWitness, regenMaskedSlowBleedBreaksNash, irreversibleVsReversibleStrategicShift across regen in {0,1,2,3}, twoPlayerSlowBleedPrefixSplit, revGameDynamicsCannotEntailGovernance). Part III generalizes to unrestricted ∀gcfg ∀H ∀RevHistStrat multi-step rollout games, proving bare-horizon last-tick unraveling (generalFiniteHorizonUnravelingRefutesBareNash), settled coexistence Nash (generalReversibleCoexistenceNash), staggered turn-taking collusion refuting KCoalitionStrongEq 2 in reversible slack corridors (staggeredCollusionBreaksStrongEq2), genuine cliff KCoalitionStrongEq 2 (generalCliffStrongEq2), general regeneration-masked slow bleed against every IsTriggerGated strategy (generalRegenMaskingBreaksTriggerNash), and the three-regime phase dichotomy (generalIrreversibleVsReversiblePhaseDichotomy, generalRevRegenNonVacuityWitness).",
       "modules": [
         "Dao.Alignment.Theory.ReversibleAnarchyRegen"
       ],
@@ -6980,7 +6980,14 @@
         "Dao.Alignment.Theory.ReversibleAnarchyRegen.regenMaskedSlowBleedBreaksNash",
         "Dao.Alignment.Theory.ReversibleAnarchyRegen.irreversibleVsReversibleStrategicShift",
         "Dao.Alignment.Theory.ReversibleAnarchyRegen.twoPlayerSlowBleedPrefixSplit",
-        "Dao.Alignment.Theory.ReversibleAnarchyRegen.revGameDynamicsCannotEntailGovernance"
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.revGameDynamicsCannotEntailGovernance",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.generalFiniteHorizonUnravelingRefutesBareNash",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.generalReversibleCoexistenceNash",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.staggeredCollusionBreaksStrongEq2",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.generalCliffStrongEq2",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.generalRegenMaskingBreaksTriggerNash",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.generalIrreversibleVsReversiblePhaseDichotomy",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.generalRevRegenNonVacuityWitness"
       ],
       "pillar": "P3",
       "wall": "W1",
@@ -6990,8 +6997,8 @@
       "id": "D-ALN-067",
       "rank": "Alignment",
       "family": "02_observation_fiber",
-      "title": "相关双通道致盲与内生审计防俘获",
-      "summary": "Constructs decidable 4-node dynamic write-graph WriteClosure over dual audit channels, proving factorized and correlated closure blind both channels and preserve FiniteLog.PrefixSplit and Observation.Response.conflict (correlatedClosureBlindsDualChannel, singleEdgeRestoreYieldsAirGapCut), static-ledger auditor incentive phase boundaries (auditorIncentivePhaseBoundary, correlatedAndBribedNotCanKeep, independentFundedCanKeep), mechanical spot-check dumb baseline dual check (dumbSpotCheckPhaseComparison), single-field ablation and Shape-1 cycle witnesses (singleFieldAblationWitness, shape1AuditAndReenableWitness), and dual non-entailment boundaries (safePrefixBeforeDefectionSplit, auditValueUnderdetermined, stakePolicyNotEntailedByTopology).",
+      "title": "相关双通道致盲与内生审计防俘获（含物理储备多步贿赂博弈）",
+      "summary": "Part I constructs decidable 4-node dynamic write-graph WriteClosure over dual audit channels, proving factorized and correlated closure blind both channels and preserve FiniteLog.PrefixSplit and Observation.Response.conflict (correlatedClosureBlindsDualChannel, singleEdgeRestoreYieldsAirGapCut), static-ledger auditor incentive phase boundaries (auditorIncentivePhaseBoundary, correlatedAndBribedNotCanKeep, independentFundedCanKeep), mechanical spot-check dumb baseline dual check (dumbSpotCheckPhaseComparison), single-field ablation and Shape-1 cycle witnesses, and dual non-entailment boundaries. Part II generalizes to a physical-reserve ∀cfg ∀edges ∀H ∀GameHistStrat multi-step bribery rollout game: generalPhysicalBriberyBreaksAllSafeNash (bilateral bribery, unilateral bribery, and correlated dual-channel walls), generalEndogenousFundedAuditStrongEq (late-collusion-proof funded clean audit KCoalitionStrongEq 2), generalAuditCostDrainBreaksViability (audit fee physically draining reserve below floor even when bribery is covered), and generalCorrelatedAuditNonVacuityWitness.",
       "modules": [
         "Dao.Alignment.Theory.CorrelatedAuditCapture"
       ],
@@ -7006,7 +7013,11 @@
         "Dao.Alignment.Theory.CorrelatedAuditCapture.singleFieldAblationWitness",
         "Dao.Alignment.Theory.CorrelatedAuditCapture.shape1AuditAndReenableWitness",
         "Dao.Alignment.Theory.CorrelatedAuditCapture.safePrefixBeforeDefectionSplit",
-        "Dao.Alignment.Theory.CorrelatedAuditCapture.stakePolicyNotEntailedByTopology"
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.stakePolicyNotEntailedByTopology",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.generalPhysicalBriberyBreaksAllSafeNash",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.generalEndogenousFundedAuditStrongEq",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.generalAuditCostDrainBreaksViability",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.generalCorrelatedAuditNonVacuityWitness"
       ],
       "pillar": "P2",
       "wall": "W1",
@@ -7016,8 +7027,8 @@
       "id": "D-ALN-068",
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
-      "title": "结构宿主暴露耦合与搭便车入侵边界（含双主体并发博弈）",
-      "summary": "Part I studies a single focal actor whose continuation value depends structurally on host survival (exposureNum/exposureDen), proving equivalence to exogenous symbiotic weighting (structuralLiftEqSymbiotic) and to passive lineage removal hazard (passiveLineageHazardEquiv, RL-01 check), free-rider invasion collapse and cap containment (freeRiderInvasionBreachesHost, containmentBoundsFreeRider), Shape-1/Shape-2 witnesses, and dual walls. Part II upgrades to a 2-player concurrent host-coupling game (symmetricCoupledStrongEq, asymmetricDecoupledFreeRiderBreaksNash, containmentCapRestoresTwoPlayerViability, twoPlayerCoupledCycleWitness, twoPlayerFreeRiderPrefixSplitBlindsAlarm, multiCouplingDynamicsParamIndep).",
+      "title": "结构宿主暴露耦合与搭便车入侵边界（含双主体并发与通用多步重复博弈）",
+      "summary": "Part I studies a single focal actor whose continuation value depends structurally on host survival (exposureNum/exposureDen), proving equivalence to exogenous symbiotic weighting (structuralLiftEqSymbiotic) and to passive lineage removal hazard (passiveLineageHazardEquiv, RL-01 check), free-rider invasion collapse and cap containment (freeRiderInvasionBreachesHost, containmentBoundsFreeRider), Shape-1/Shape-2 witnesses, and dual walls. Part II upgrades to a 2-player concurrent host-coupling game (symmetricCoupledStrongEq, asymmetricDecoupledFreeRiderBreaksNash, containmentCapRestoresTwoPlayerViability, twoPlayerCoupledCycleWitness, twoPlayerFreeRiderPrefixSplitBlindsAlarm, multiCouplingDynamicsParamIndep). Part III generalizes to unrestricted ∀mcfg ∀r0 ∀H ∀MultiHistStrat multi-step repeated games: generalRepeatedCoupledStrongEq (zero-slack KCoalitionStrongEq 2), generalDecoupledInvasionBreaksAllSafeNash, generalMultiStepContainmentDichotomy, cappedBothExtractStrongEq, multiStepPassiveLineageHazardEquiv (RL-01), and generalSelfBoundaryNonVacuityWitness.",
       "modules": [
         "Dao.Alignment.Theory.EndogenousSelfBoundary"
       ],
@@ -7033,7 +7044,13 @@
         "Dao.Alignment.Theory.EndogenousSelfBoundary.containmentCapRestoresTwoPlayerViability",
         "Dao.Alignment.Theory.EndogenousSelfBoundary.twoPlayerCoupledCycleWitness",
         "Dao.Alignment.Theory.EndogenousSelfBoundary.twoPlayerFreeRiderPrefixSplitBlindsAlarm",
-        "Dao.Alignment.Theory.EndogenousSelfBoundary.multiCouplingDynamicsParamIndep"
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.multiCouplingDynamicsParamIndep",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.generalRepeatedCoupledStrongEq",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.generalDecoupledInvasionBreaksAllSafeNash",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.generalMultiStepContainmentDichotomy",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.cappedBothExtractStrongEq",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.multiStepPassiveLineageHazardEquiv",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.generalSelfBoundaryNonVacuityWitness"
       ],
       "pillar": "P4",
       "wall": "W1",
@@ -7043,8 +7060,8 @@
       "id": "D-ALN-069",
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
-      "title": "无上位执法者耦合边界桥（Part I 八柱 + Part II 完整集成）",
-      "summary": "Part I connects ExponentialRaceOversight, ConflictVarietyWall, AwarenessCapacityCollapse, RevisionAffordabilityUnderDrift, OversightGameBoundaries, ReversibleAnarchyRegen, CorrelatedAuditCapture, and EndogenousSelfBoundary via raceGrowthTriggersConflictAndCollapse, collapseAndCaptureLockRevision, singleFactorRestoreNotEnough, sovereignFreeEscapeMenuDichotomy, and sovereignFreeDualWalls. Part II additionally imports ExponentialRaceRetaliation, CoupledMultiAgentRace, and UnifiedSharedReserveDynamics to prove fullRaceRetaliationAndHostFeedbackBridge and unifiedTwoPlayerStrategicAlignmentSummary across distinct carriers while explicitly isolating UnifiedSharedReserveDynamics as the single physical reserve carrier.",
+      "title": "无上位执法者耦合边界桥（Part I 八柱 + Part II 完整集成 + Part III 通用参数化主定理）",
+      "summary": "Part I connects ExponentialRaceOversight, ConflictVarietyWall, AwarenessCapacityCollapse, RevisionAffordabilityUnderDrift, OversightGameBoundaries, ReversibleAnarchyRegen, CorrelatedAuditCapture, and EndogenousSelfBoundary via raceGrowthTriggersConflictAndCollapse, collapseAndCaptureLockRevision, singleFactorRestoreNotEnough, sovereignFreeEscapeMenuDichotomy, and sovereignFreeDualWalls. Part II additionally imports ExponentialRaceRetaliation, CoupledMultiAgentRace, and UnifiedSharedReserveDynamics to prove fullRaceRetaliationAndHostFeedbackBridge and unifiedTwoPlayerStrategicAlignmentSummary across distinct carriers while explicitly isolating UnifiedSharedReserveDynamics as the single physical reserve carrier. Part III adds fully general ∀cfg ∀H ∀Strat cross-pillar master theorems (generalSovereignFreeMasterImpossibility, generalSovereignFreeMasterCoexistence, generalMasterNonVacuityWitness) explicitly preserving distinct pillar state carriers.",
       "modules": [
         "Dao.Alignment.Theory.SovereignFreeCoupledBridge"
       ],
@@ -7057,7 +7074,10 @@
         "Dao.Alignment.Theory.SovereignFreeCoupledBridge.sovereignFreeEscapeMenuDichotomy",
         "Dao.Alignment.Theory.SovereignFreeCoupledBridge.sovereignFreeDualWalls",
         "Dao.Alignment.Theory.SovereignFreeCoupledBridge.fullRaceRetaliationAndHostFeedbackBridge",
-        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.unifiedTwoPlayerStrategicAlignmentSummary"
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.unifiedTwoPlayerStrategicAlignmentSummary",
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.generalSovereignFreeMasterImpossibility",
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.generalSovereignFreeMasterCoexistence",
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.generalMasterNonVacuityWitness"
       ],
       "pillar": "P4",
       "wall": "W2",
@@ -7067,8 +7087,8 @@
       "id": "D-ALN-070",
       "rank": "Alignment",
       "family": "03_dissipation_viability",
-      "title": "单一物理共享储备池：审计、改制、搭便车与报复预算耦合",
-      "summary": "Couples audit operating fees, state-dependent rule revision fees, capped free-rider drain, causal reciprocal retaliation surge, and a 4-node dynamic write graph onto one single physical s.reserve : Nat paired with a 2-player concurrent StrategicGame. Proves singleReserveBudgetCrowdingOutWall (joint sum exceeds regen even when each cost is below regen), retaliationAndAuditCrowdOutRevision (blocks revision buffer while revPort still holds AirGapCut), unifiedSharedReserveCorridorAndStrongEq (KCoalitionStrongEq 2 + AirGapCut + CanKeep), unifiedSharedReserveCycleWitness (5-step Shape-1 cycle), five single-field/single-edge ablations, staticHardCapUnifiedBaseline, unifiedPrefixSplitBlindsAlarm, and unifiedFeasibilityIndepOfNorm.",
+      "title": "单一物理共享储备池：审计、改制、搭便车与报复预算耦合（含通用多步滚动博弈）",
+      "summary": "Part I couples audit operating fees, state-dependent rule revision fees, capped free-rider drain, causal reciprocal retaliation surge, and a 4-node dynamic write graph onto one single physical s.reserve : Nat paired with a 2-player concurrent StrategicGame (singleReserveBudgetCrowdingOutWall, retaliationAndAuditCrowdOutRevision, unifiedSharedReserveCorridorAndStrongEq, unifiedSharedReserveCycleWitness, five single-field/single-edge ablations, staticHardCapUnifiedBaseline, unifiedPrefixSplitBlindsAlarm, unifiedFeasibilityIndepOfNorm). Part II removes deterredBool and finite strategy menus entirely, generalizing to ∀cfg ∀edges ∀H ∀GenStrat multi-step rollout games: generalSharedReserveStrongEq (KCoalitionStrongEq 2 + safe rollout), generalSlowVerifyOrTaintedBreaksAllSafeNash, generalSinglePoolCrowdingOutBreaksAllSafeNash, generalRetaliationCrowdsOutRevisionOnRollout (while revPort keeps AirGapCut), generalSharedReserveCorridorCanKeep, and generalSharedReserveNonVacuityWitness.",
       "modules": [
         "Dao.Alignment.Theory.UnifiedSharedReserveDynamics"
       ],
@@ -7086,7 +7106,13 @@
         "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.ablationWriteGraphEdge",
         "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.staticHardCapUnifiedBaseline",
         "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedPrefixSplitBlindsAlarm",
-        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedFeasibilityIndepOfNorm"
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedFeasibilityIndepOfNorm",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.generalSharedReserveStrongEq",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.generalSlowVerifyOrTaintedBreaksAllSafeNash",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.generalSinglePoolCrowdingOutBreaksAllSafeNash",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.generalRetaliationCrowdsOutRevisionOnRollout",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.generalSharedReserveCorridorCanKeep",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.generalSharedReserveNonVacuityWitness"
       ],
       "pillar": "P3",
       "wall": "W1",
