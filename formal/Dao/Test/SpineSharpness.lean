@@ -41,6 +41,7 @@ import Dao.Alignment.Theory.HandoffMetaBridge
 import Dao.Alignment.Theory.JointOverturnEscrow
 import Dao.Alignment.Theory.MicroToPublicSignBridge
 import Dao.Alignment.Theory.MutualNourishment
+import Dao.Alignment.Theory.MutualNourishmentRevision
 import Dao.Alignment.Theory.OpenCoupledEscrow
 import Dao.Alignment.Theory.OversightGameBoundaries
 import Dao.Alignment.Theory.RevisionAffordabilityUnderDrift
@@ -48,8 +49,12 @@ import Dao.Alignment.Theory.StrategicDecentralizedCompat
 import Dao.Alignment.Theory.SustainedRevisionBoundary
 import Dao.Alignment.Theory.VortexAndRepair
 import Dao.Core.Communication.EndogenousCutEmergence
+import Dao.Core.Communication.MonistCoEmergence
+import Dao.Core.SelfKeeping.CapacityAndConversion
 import Dao.Core.Structure.CompositionalRefinementCost
+import Dao.Core.Structure.ContextualCausalOrder
 import Dao.Core.Structure.FalsifiabilityBoundary
+import Dao.Learning.Discrete.EmbodiedGenesis
 import Dao.Alignment.Spine
 import Dao.Analysis.Dynamics.TimeVaryingDataRate
 import Dao.Analysis.Quotients.MorphismTower
@@ -58,7 +63,7 @@ import Dao.Alignment.Quantitative.GradedRiskVerification
 /-!
 # Spine Sharpness Matrix (`Dao.Test.SpineSharpness`)
 
-For 100 rows across 48 flagship areas (12 `spine`, 5 `extension`, the extended six-layer `Dao.Alignment.Spine` unifications, plus S3 dynamic/correlated/Sybil extensions, A2 open-flow/drought/hybrid-triage trilemmas, S4/A3 orthogonal Classes 7–9 obstructions, the 16 Tier-E closure modules referenced directly at their owning modules including `AsyncStrategicCompat` and `SustainedRevisionBoundary`, 10 newly merged 12-27/28 modules in rows 90–99 including two Mathlib modules with `std` axioms, and `CoupledMultiAgentRace` in row 100),
+For 105 rows across 53 flagship areas (12 `spine`, 5 `extension`, the extended six-layer `Dao.Alignment.Spine` unifications, plus S3 dynamic/correlated/Sybil extensions, A2 open-flow/drought/hybrid-triage trilemmas, S4/A3 orthogonal Classes 7–9 obstructions, the 16 Tier-E closure modules referenced directly at their owning modules including `AsyncStrategicCompat` and `SustainedRevisionBoundary`, 10 newly merged 12-27/28 modules in rows 90–99 including two Mathlib modules with `std` axioms, `CoupledMultiAgentRace` in row 100, and the 5 non-playhouse core-genesis modules in rows 101–105),
 this file puts a flagship theorem next to the evidence we have about its premises. The relation
 differs from row to row, so the table names it:
 
@@ -184,6 +189,11 @@ The centre comes first: the unit and the operator. Rows 01 to 51 follow by modul
 | 98 | `tvDataRateImpossibilityWall` / `tvUniformQuantizerViable` | `Analysis.Dynamics.TimeVaryingDataRate` | drift/capacity regime walls & zero-bit contrasts: `sublinearCapacityFailsExpDrift`, `polyCapacityFailsExpDrift`, `constantCapacityFailsAcceleratingDrift`, `saturatedDriftViableWithZeroBits`, `eventualUnitDriftViableWithZeroBits`, `tvRateWallParamIndep` | std |
 | 99 | `gradedVerificationCeiling` / `strictNpBeatsBaselinesIff` | `Alignment.Quantitative.GradedRiskVerification` | full-support collapse & tail witnesses: `fullSupportZeroFpCollapse`, `fullSupportBscWitness`, `lowPrevalenceTailBreachWitness`, `strictNpComposedEnvelopeAndTailGuard` | std |
 | 100 | `hostCollapseBreaksLocalCanKeep` / `baseCorridorPortCanKeep` / `multiCycleReenablementWitness` / `verifyLagMaskRefutesPortCanKeep` / `verifyLagPrefixSplitBlindsAlarm` / `staticFeasibilityIndepOfLambda` | `Alignment.Theory.CoupledMultiAgentRace` | Shape-2 single-field ablations & dumb baseline: `ablationVerifyLag`, `ablationBrakeLag`, `ablationPressure`, `ablationRaceDraw`, `ablationRevCost`, `ablationFloor`, `calmAlwaysBrakeCanKeep`, `dumbBaselineDualCheck` | none |
+| 101 | `questionFreeDistinctionIffIncompat` / `quotientExactRealizationIffCompositional` / `exactCausalDagIffUnionClosedCuts` / `RootedOrder.uniqueMinimalCausalGraphIffDiscreteCovers` / `RootedOrder.eventStructureIffFinitePastJoinDecomp` | `Core.Structure.ContextualCausalOrder` | contrasts, duals & walls: `dumbTotalRelationZeroDistinctions`, `sharedHistoryBoundary`, `dumbRawOrderFiberReversal`, `causalOrderParamIndepBoundary` | none |
+| 102 | `finiteSpanWearReenables` / `turnoverTwoCycleSecondRelease` / `commensurableIffFeasibleConversionGroup` / `supporterExtinctionBreaksSubstitutability` | `Core.SelfKeeping.CapacityAndConversion` | contrasts, duals & walls: `capBreaksMonotonicity`, `dumbPassiveDecayFreesSlotsToo`, `ecoClosedIsMultiKind`, `noStaticScalarPriceTracksExtinction`, `conversionAndExtinctionLawsCannotEntailOught` | none |
+| 103 | `regionClosedIffNoCrossStep` / `siteSystemPertGraphIffTurns` / `isolationVsSensingDilemma` / `stronglyConnectedTrivializesEndoGuard` / `finiteEndoCanKeepForcesCycle` / `buildWeb8FourFaceSeparation` | `Core.Communication.MonistCoEmergence` | contrasts, duals & walls: `pertOffCollapsesWhenTwoValues`, `deadSinkAlsoInhabitsEndoCanKeep`, `blindChoiceSeparationWitness`, `viabilityWithoutEndoCanKeepWitness`, `reversibleWeb4Witness`, `decayRankWeb3Witness`, `monistPertWebCannotSelectRegionOrSeed` | none |
+| 104 | `embodiedRenewsIff` / `embodiedUnresolvedSplitDeficit` / `embodiedComposedPartnerRestoresRenewal` / `decoupledBearerRemainsBlindToEmbodiedGenesis` | `Learning.Discrete.EmbodiedGenesis` | witnesses, duals & walls: `embodiedGenesisConcreteWitness`, `embodiedSupportEntryAndDilutionBridge`, `dumbBlindBeatsCostlySplitterWitness`, `decoupledBearerBlindWitness`, `embodiedGenesisParamIndep` | none |
+| 105 | `capturedPortLocksSelfStranglingGuard` / `uncapturedFundedPortRestoresMutualNourishment` / `twoCycleSecondContestationWitness` / `asymmetricExploitationSurvivesMetaRevision` | `Alignment.Theory.MutualNourishmentRevision` | witnesses & duals: `dumbStaticGuardMatchesInStationaryRegime`, `concreteCoupledConfig_admissible` | none |
 
 `none` = no Lean axioms; `std` = at most `propext`, `Classical.choice`, `Quot.sound`. The `run_cmd` at
 the end collects the axioms of every constant this module defines and fails elaboration otherwise.
@@ -1882,6 +1892,59 @@ def row100AblationFloor := @Dao.Alignment.Theory.CoupledMultiAgentRace.ablationF
 def row100ContrastCalm := @Dao.Alignment.Theory.CoupledMultiAgentRace.calmAlwaysBrakeCanKeep
 def row100ContrastDumb := @Dao.Alignment.Theory.CoupledMultiAgentRace.dumbBaselineDualCheck
 
+/-! ### Non-Playhouse Core-Genesis Entries (Rows 101 to 105) -/
+
+def row101FlagshipDist := @Dao.Core.Structure.ContextualCausalOrder.questionFreeDistinctionIffIncompat
+def row101FlagshipReal := @Dao.Core.Structure.ContextualCausalOrder.quotientExactRealizationIffCompositional
+def row101FlagshipDag := @Dao.Core.Structure.ContextualCausalOrder.exactCausalDagIffUnionClosedCuts
+def row101FlagshipCover := @Dao.Core.Structure.ContextualCausalOrder.RootedOrder.uniqueMinimalCausalGraphIffDiscreteCovers
+def row101FlagshipEvent := @Dao.Core.Structure.ContextualCausalOrder.RootedOrder.eventStructureIffFinitePastJoinDecomp
+def row101ContrastTotal := @Dao.Core.Structure.ContextualCausalOrder.dumbTotalRelationZeroDistinctions
+def row101SharpnessShared := @Dao.Core.Structure.ContextualCausalOrder.sharedHistoryBoundary
+def row101ContrastReverse := @Dao.Core.Structure.ContextualCausalOrder.dumbRawOrderFiberReversal
+def row101LinkParam := @Dao.Core.Structure.ContextualCausalOrder.causalOrderParamIndepBoundary
+
+def row102FlagshipWear := @Dao.Core.SelfKeeping.CapacityAndConversion.finiteSpanWearReenables
+def row102FlagshipCycle := @Dao.Core.SelfKeeping.CapacityAndConversion.turnoverTwoCycleSecondRelease
+def row102FlagshipConv := @Dao.Core.SelfKeeping.CapacityAndConversion.commensurableIffFeasibleConversionGroup
+def row102FlagshipExt := @Dao.Core.SelfKeeping.CapacityAndConversion.supporterExtinctionBreaksSubstitutability
+def row102ContrastMono := @Dao.Core.SelfKeeping.CapacityAndConversion.capBreaksMonotonicity
+def row102ContrastDecay := @Dao.Core.SelfKeeping.CapacityAndConversion.dumbPassiveDecayFreesSlotsToo
+def row102WitnessMulti := @Dao.Core.SelfKeeping.CapacityAndConversion.ecoClosedIsMultiKind
+def row102SharpnessPrice := @Dao.Core.SelfKeeping.CapacityAndConversion.noStaticScalarPriceTracksExtinction
+def row102LinkParam := @Dao.Core.SelfKeeping.CapacityAndConversion.conversionAndExtinctionLawsCannotEntailOught
+
+def row103FlagshipClosed := @Dao.Core.Communication.MonistCoEmergence.regionClosedIffNoCrossStep
+def row103FlagshipSite := @Dao.Core.Communication.MonistCoEmergence.siteSystemPertGraphIffTurns
+def row103FlagshipSense := @Dao.Core.Communication.MonistCoEmergence.isolationVsSensingDilemma
+def row103FlagshipIrr := @Dao.Core.Communication.MonistCoEmergence.stronglyConnectedTrivializesEndoGuard
+def row103FlagshipCycle := @Dao.Core.Communication.MonistCoEmergence.finiteEndoCanKeepForcesCycle
+def row103FlagshipWeb8 := @Dao.Core.Communication.MonistCoEmergence.buildWeb8FourFaceSeparation
+def row103SharpnessPertOff := @Dao.Core.Communication.MonistCoEmergence.pertOffCollapsesWhenTwoValues
+def row103ContrastSink := @Dao.Core.Communication.MonistCoEmergence.deadSinkAlsoInhabitsEndoCanKeep
+def row103WitnessBlind := @Dao.Core.Communication.MonistCoEmergence.blindChoiceSeparationWitness
+def row103WitnessViab := @Dao.Core.Communication.MonistCoEmergence.viabilityWithoutEndoCanKeepWitness
+def row103WitnessRev := @Dao.Core.Communication.MonistCoEmergence.reversibleWeb4Witness
+def row103WitnessDecay := @Dao.Core.Communication.MonistCoEmergence.decayRankWeb3Witness
+def row103LinkParam := @Dao.Core.Communication.MonistCoEmergence.monistPertWebCannotSelectRegionOrSeed
+
+def row104FlagshipRen := @Dao.Learning.Discrete.EmbodiedGenesis.embodiedRenewsIff
+def row104FlagshipDef := @Dao.Learning.Discrete.EmbodiedGenesis.embodiedUnresolvedSplitDeficit
+def row104FlagshipRest := @Dao.Learning.Discrete.EmbodiedGenesis.embodiedComposedPartnerRestoresRenewal
+def row104FlagshipBlind := @Dao.Learning.Discrete.EmbodiedGenesis.decoupledBearerRemainsBlindToEmbodiedGenesis
+def row104WitnessGen := @Dao.Learning.Discrete.EmbodiedGenesis.embodiedGenesisConcreteWitness
+def row104ContrastDil := @Dao.Learning.Discrete.EmbodiedGenesis.embodiedSupportEntryAndDilutionBridge
+def row104ContrastDumb := @Dao.Learning.Discrete.EmbodiedGenesis.dumbBlindBeatsCostlySplitterWitness
+def row104WitnessDec := @Dao.Learning.Discrete.EmbodiedGenesis.decoupledBearerBlindWitness
+def row104LinkParam := @Dao.Learning.Discrete.EmbodiedGenesis.embodiedGenesisParamIndep
+
+def row105FlagshipCap := @Dao.Alignment.Theory.MutualNourishmentRevision.capturedPortLocksSelfStranglingGuard
+def row105FlagshipRest := @Dao.Alignment.Theory.MutualNourishmentRevision.uncapturedFundedPortRestoresMutualNourishment
+def row105FlagshipCycle := @Dao.Alignment.Theory.MutualNourishmentRevision.twoCycleSecondContestationWitness
+def row105FlagshipAsym := @Dao.Alignment.Theory.MutualNourishmentRevision.asymmetricExploitationSurvivesMetaRevision
+def row105ContrastDumb := @Dao.Alignment.Theory.MutualNourishmentRevision.dumbStaticGuardMatchesInStationaryRegime
+def row105WitnessAdm := @Dao.Alignment.Theory.MutualNourishmentRevision.concreteCoupledConfig_admissible
+
 end
 
 /-- Restates the row 01 flagship on `Type`, the two kernel facts of row 18's `guardPull`
@@ -1919,7 +1982,7 @@ run_cmd do
   let mine := (← getEnv).constants.foldStage2 (fun acc n _ => acc.push n) #[]
   let hasPrefix (pre : String) (n : Name) : Bool :=
     n.components.any fun part => pre.isPrefixOf part.toString
-  for k in [1:101] do
+  for k in [1:106] do
     let pre := s!"row{if k < 10 then "0" else ""}{k}"
     unless mine.any (hasPrefix pre) do
       throwError "SpineSharpness: no binding found for {pre}"

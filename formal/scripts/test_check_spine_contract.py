@@ -44,7 +44,7 @@ class TestCheckSpineContract(unittest.TestCase):
         )
         self.assertEqual(e_errs, [])
         self.assertIsNotNone(ext_pin)
-        self.assertEqual(len(ext_pin["declarations"]), 48)
+        self.assertEqual(len(ext_pin["declarations"]), 114)
 
         self.assertEqual(csc.main(["--root", str(REPO_ROOT), "--quiet"]), 0)
         out = io.StringIO()
@@ -53,7 +53,7 @@ class TestCheckSpineContract(unittest.TestCase):
             rc = csc.main(["--root", str(REPO_ROOT), "--require-extension"])
         self.assertEqual(rc, 0, f"stderr={err.getvalue()!r}")
         self.assertIn("22 pinned flagship spine bindings", out.getvalue())
-        self.assertIn("48 pinned extension bindings", out.getvalue())
+        self.assertIn("114 pinned extension bindings", out.getvalue())
 
     def test_injected_sorry_fails(self) -> None:
         tampered = self.real_text.replace(
@@ -705,6 +705,83 @@ class TestExtensionChallengeContract(unittest.TestCase):
                 rc2 = csc.main(["--root", str(root), "--extension-only", "--require-extension"])
             self.assertEqual(rc2, 1)
             self.assertIn("missing extension challenge contract file", err2.getvalue())
+
+    def test_extension_allows_learning_discrete_rejects_learning_neural(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            disc_file = root / "formal" / "Dao" / "Learning" / "Discrete" / "FakeDisc.lean"
+            disc_file.parent.mkdir(parents=True, exist_ok=True)
+            disc_file.write_text(
+                "namespace Dao.Learning.Discrete.FakeDisc\n"
+                "theorem okThm : True := trivial\n"
+                "end Dao.Learning.Discrete.FakeDisc\n",
+                encoding="utf-8",
+            )
+            neural_file = root / "formal" / "Dao" / "Learning" / "Neural" / "FakeNeural.lean"
+            neural_file.parent.mkdir(parents=True, exist_ok=True)
+            neural_file.write_text(
+                "namespace Dao.Learning.Neural.FakeNeural\n"
+                "theorem badThm : True := trivial\n"
+                "end Dao.Learning.Neural.FakeNeural\n",
+                encoding="utf-8",
+            )
+            ok_text = (
+                "import Dao.Learning.Discrete.FakeDisc\n"
+                "namespace Dao.Test.ExtensionChallengeContract\n"
+                "theorem challenge_okThm : True := @Dao.Learning.Discrete.FakeDisc.okThm\n"
+                "end Dao.Test.ExtensionChallengeContract\n"
+            )
+            ok_manifest, ok_parse_errs = csc.build_extension_manifest(ok_text)
+            self.assertEqual(ok_parse_errs, [])
+            ok_errs = csc.check_extension_contract_text(ok_text, manifest=ok_manifest, repo_root=root)
+            self.assertEqual(ok_errs, [], f"expected Dao.Learning.Discrete accepted, got: {ok_errs}")
+            mod_ok, path_ok = csc.resolve_owning_module(root, "Dao.Learning.Discrete.FakeDisc.okThm")
+            self.assertEqual(mod_ok, "Dao.Learning.Discrete.FakeDisc")
+            self.assertEqual(path_ok, disc_file.resolve())
+            self.assertEqual(
+                csc.resolve_owning_module(root, "Dao.Learning.Neural.FakeNeural.badThm"),
+                (None, None),
+            )
+            self.assertEqual(
+                csc.resolve_owning_module(root, "Dao.Learning.badThm"),
+                (None, None),
+            )
+            self.assertEqual(
+                csc.resolve_owning_module(root, "Dao.Learning.Discrete.okThm"),
+                (None, None),
+            )
+
+            for label, bad_imp, bad_target in (
+                (
+                    "neural",
+                    "Dao.Learning.Neural.FakeNeural",
+                    "@Dao.Learning.Neural.FakeNeural.badThm",
+                ),
+                (
+                    "bare_learning",
+                    "Dao.Learning",
+                    "@Dao.Learning.badThm",
+                ),
+            ):
+                with self.subTest(case=label):
+                    bad_text = (
+                        f"import {bad_imp}\n"
+                        "namespace Dao.Test.ExtensionChallengeContract\n"
+                        f"theorem challenge_bad : True := {bad_target}\n"
+                        "end Dao.Test.ExtensionChallengeContract\n"
+                    )
+                    bad_manifest, _ = csc.build_extension_manifest(bad_text)
+                    bad_errs = csc.check_extension_contract_text(
+                        bad_text, manifest=bad_manifest, repo_root=root
+                    )
+                    self.assertTrue(
+                        any("forbidden import" in e for e in bad_errs),
+                        f"[{label}] expected forbidden import error, got: {bad_errs}",
+                    )
+                    self.assertTrue(
+                        any("body must be exact" in e for e in bad_errs),
+                        f"[{label}] expected target regex rejection, got: {bad_errs}",
+                    )
 
 
 if __name__ == "__main__":

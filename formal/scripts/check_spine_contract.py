@@ -60,6 +60,7 @@ ALLOWED_IMPORT_PREFIXES = (
     "Init",
     "Dao.Alignment.Spine",
     "Dao.Core.",
+    "Dao.Learning.Discrete.",
     "Dao.Alignment.Theory.",
     "Dao.Alignment.Governance.",
     "Dao.Alignment.Runtime.",
@@ -81,7 +82,7 @@ THEOREM_HEADER_RE = re.compile(r"^theorem\s+([A-Za-z_][A-Za-z0-9_']*)\s*:(.*)$",
 THEOREM_NAME_ONLY_RE = re.compile(r"^theorem\s+([A-Za-z_][A-Za-z0-9_']*)\b")
 TARGET_EXPR_RE = re.compile(r"^@Dao\.Alignment\.Spine\.([A-Za-z_][A-Za-z0-9_']*)$")
 EXTENSION_TARGET_EXPR_RE = re.compile(
-    r"^@(Dao\.(?:Core|Alignment)\.[A-Za-z0-9_.']+\.[A-Za-z_][A-Za-z0-9_']*)$"
+    r"^@(Dao\.(?:Core|Alignment|Learning\.Discrete)\.[A-Za-z0-9_.']+\.[A-Za-z_][A-Za-z0-9_']*)$"
 )
 NS_OPEN_RE = re.compile(r"^namespace\s+([A-Za-z_][A-Za-z0-9_.']*)\s*$")
 SEC_OPEN_RE = re.compile(r"^section(?:\s+([A-Za-z_][A-Za-z0-9_.']*))?\s*$")
@@ -440,12 +441,18 @@ def _collect_public_theorems(scrubbed: str) -> set[str]:
 
 
 def resolve_owning_module(repo_root: Path, target_fqn: str) -> tuple[str | None, Path | None]:
-    """Resolve a Lean target FQN (`Dao.(Core|Alignment)...`) to its owning `(module, .lean Path)`."""
+    """Resolve a Lean target FQN (`Dao.(Core|Alignment|Learning.Discrete)...`) to its owning `(module, .lean Path)`."""
     parts = target_fqn.split(".")
-    if len(parts) < 4 or parts[0] != "Dao" or parts[1] not in ("Core", "Alignment"):
+    if len(parts) < 4 or parts[0] != "Dao":
+        return None, None
+    if parts[1] in ("Core", "Alignment"):
+        min_mod_len = 3
+    elif parts[1] == "Learning" and len(parts) >= 5 and parts[2] == "Discrete":
+        min_mod_len = 4
+    else:
         return None, None
     dao_root = (repo_root / "formal" / "Dao").resolve()
-    for k in range(len(parts) - 1, 2, -1):
+    for k in range(len(parts) - 1, min_mod_len - 1, -1):
         mod_parts = parts[:k]
         cand = (repo_root / "formal" / Path(*mod_parts).with_suffix(".lean")).resolve()
         try:
@@ -509,7 +516,7 @@ def parse_extension_contract(
             elif not _is_allowed_import(imp):
                 errors.append(
                     f"{rel_path}:{lineno}: forbidden import '{imp}' in extension challenge contract "
-                    "(only zero-axiom Init/Dao.Core/Dao.Alignment modules allowed)"
+                    "(only zero-axiom Init/Dao.Core/Dao.Learning.Discrete/Dao.Alignment modules allowed)"
                 )
     if not seen_dao:
         errors.append(
@@ -559,7 +566,7 @@ def parse_extension_contract(
         if assign_idx == -1:
             errors.append(
                 f"{rel_path}:{start_line}: theorem '{decl_name}' is missing "
-                "':= @Dao.(Core|Alignment).<module>.<name>'"
+                "':= @Dao.(Core|Learning.Discrete|Alignment).<module>.<name>'"
             )
             continue
 
@@ -573,7 +580,7 @@ def parse_extension_contract(
         if tm is None:
             errors.append(
                 f"{rel_path}:{start_line}: theorem '{decl_name}' body must be exact "
-                f"'@Dao.(Core|Alignment).<module>.<name>', got {body_text!r}"
+                f"'@Dao.(Core|Learning.Discrete|Alignment).<module>.<name>', got {body_text!r}"
             )
             continue
         target_fqn = tm.group(1)
