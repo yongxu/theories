@@ -24,13 +24,29 @@ import time
 import unicodedata
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+from .policy import (
+    _NON_SENSITIVE_ENV_TEMPLATES,
+    _SENSITIVE_BASENAMES,
+    _SENSITIVE_DIRS,
+    _SENSITIVE_GIT_ENTRIES,
+    PathDecision,
+    classify_sensitive_touch,
+    has_secret_like_content,
+    is_env_template_path,
+    is_sensitive_path as _is_sensitive_path,
+)
 
 SANDBOX_EXEC_PATH = "/usr/bin/sandbox-exec"
 DEFAULT_TIMEOUT_MS = 30_000
 MAX_CAPTURE_BYTES = 16 * 1024 * 1024
+MAX_TEMPLATE_SCAN_BYTES = 256 * 1024
+_TELEMETRY_META_ALLOWED_KEYS = frozenset(
+    {"override_decision", "guard_bypassed", "second_correction_needed"}
+)
 POLL_SLICE_MS = 50
 EXIT_DRAIN_MS = 20
 REAP_WAIT_SECONDS = 2
@@ -209,29 +225,6 @@ def _is_sensitive_env_key(key: str) -> bool:
     if upper.endswith(_STRIPPED_ENV_SUFFIXES):
         return True
     return any(sub in upper for sub in _STRIPPED_ENV_SUBSTRINGS)
-
-_SENSITIVE_BASENAMES = frozenset(
-    {
-        ".env",
-        "id_rsa",
-        "id_ed25519",
-        "id_dsa",
-        "id_ecdsa",
-        "id_ed25519_sk",
-        "id_ecdsa_sk",
-        ".netrc",
-        ".git-credentials",
-    }
-)
-_NON_SENSITIVE_ENV_TEMPLATES = frozenset(
-    {
-        ".env.example",
-        ".env.sample",
-        ".env.template",
-    }
-)
-_SENSITIVE_DIRS = frozenset({".ssh", ".aws"})
-_SENSITIVE_GIT_ENTRIES = frozenset({"hooks", "config", "config.worktree", "commondir"})
 
 
 class TxError(RuntimeError):
@@ -436,42 +429,6 @@ def _validate_exclude_rel(exclude_rel: str | None) -> str | None:
     return "/".join(parts)
 
 
-def _is_sensitive_path(rel_path: str) -> bool:
-    parts = _normalize_rel_posix(rel_path)
-    if not parts:
-        return False
-    parts_lower = [_fold_name(p) for p in parts]
-    # A leaf named ".git" is a regular file or symlink (e.g. gitdir: injection);
-    # real ".git" directories are never entries in snapshots.
-    if parts_lower[-1] == ".git":
-        return True
-    n = len(parts_lower)
-    for i, part in enumerate(parts_lower):
-        if part in _SENSITIVE_DIRS:
-            return True
-        if part == ".git" and i + 1 < n:
-            nxt = parts_lower[i + 1]
-            if nxt in _SENSITIVE_GIT_ENTRIES:
-                return True
-            if nxt == "objects" and i + 3 < n and parts_lower[i + 2] == "info" and parts_lower[i + 3] == "alternates":
-                return True
-            if nxt == "modules" and i + 2 < n:
-                rest = parts_lower[i + 2 :]
-                if any(seg in _SENSITIVE_GIT_ENTRIES for seg in rest):
-                    return True
-                for j in range(len(rest) - 2):
-                    if rest[j] == "objects" and rest[j + 1] == "info" and rest[j + 2] == "alternates":
-                        return True
-    basename_lower = parts_lower[-1]
-    if basename_lower in _SENSITIVE_BASENAMES:
-        return True
-    if basename_lower.startswith(".env.") and basename_lower not in _NON_SENSITIVE_ENV_TEMPLATES:
-        return True
-    if basename_lower.endswith(".pem") or basename_lower.endswith(".key"):
-        return True
-    return False
-
-
 @dataclass(frozen=True)
 class SandboxPolicy:
     """Execution policy for a sandboxed command."""
@@ -538,6 +495,10 @@ class BlastRadius:
     escaping_symlinks: list[str]
     sensitive_paths_touched: list[str]
     bytes_delta: int
+    sensitive_deletions_allowed: list[str] = field(default_factory=list)
+    sensitive_confirm_paths: list[str] = field(default_factory=list)
+    template_secret_paths: list[str] = field(default_factory=list)
+    policy_notices: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -549,6 +510,10 @@ class BlastRadius:
             "escaping_symlinks": list(self.escaping_symlinks),
             "sensitive_paths_touched": list(self.sensitive_paths_touched),
             "bytes_delta": self.bytes_delta,
+            "sensitive_deletions_allowed": list(self.sensitive_deletions_allowed),
+            "sensitive_confirm_paths": list(self.sensitive_confirm_paths),
+            "template_secret_paths": list(self.template_secret_paths),
+            "policy_notices": list(self.policy_notices),
         }
 
 
@@ -1473,9 +1438,121 @@ def _clone_tree_copytree(
     shutil.copytree(src_real, dst_real, symlinks=True, ignore=_ignore)
 
 
+def _get_tracked_paths(workspace_real: str) -> set[str]:
+    """Return normalized case-folded keys of git-tracked paths, or empty set on non-git/error."""
+    clean_env = {
+        k: v
+        for k, v in os.environ.items()
+        if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"}
+    }
+    try:
+        proc = subprocess.run(
+            ["git", "-C", workspace_real, "ls-files", "-z"],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            env=clean_env,
+            check=False,
+            timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    if proc.returncode != 0:
+        return set()
+    tracked: set[str] = set()
+    for raw_entry in proc.stdout.split(b"\x00"):
+        if not raw_entry:
+            continue
+        rel = raw_entry.decode("utf-8", errors="replace")
+        key = _norm_rel_key(rel)
+        if key:
+            tracked.add(key)
+    return tracked
+
+
+def _read_template_bytes_bounded(
+    sandbox_root: str,
+    rel_path: str,
+    max_bytes: int = MAX_TEMPLATE_SCAN_BYTES,
+) -> tuple[bytes | None, str | None]:
+    """Safely read a regular template file from the sandbox with a strict byte cap."""
+    root_real = os.path.realpath(sandbox_root)
+    candidate = os.path.normpath(os.path.join(root_real, rel_path))
+    if not _is_within_case(candidate, root_real):
+        return None, "template path escapes sandbox root"
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    try:
+        fd = os.open(candidate, flags)
+    except OSError as exc:
+        return None, f"template file unreadable: {exc}"
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode):
+            return None, "template file is not a regular file"
+        if st.st_size > max_bytes:
+            return None, f"template file exceeds {max_bytes}-byte scan limit"
+        buf = bytearray()
+        while True:
+            remaining = max_bytes + 1 - len(buf)
+            if remaining <= 0:
+                return None, f"template file exceeds {max_bytes}-byte scan limit"
+            chunk = os.read(fd, min(COPY_CHUNK_BYTES, remaining))
+            if not chunk:
+                break
+            buf.extend(chunk)
+        if len(buf) > max_bytes:
+            return None, f"template file exceeds {max_bytes}-byte scan limit"
+        return bytes(buf), None
+    except OSError as exc:
+        return None, f"template file read error: {exc}"
+    finally:
+        _close_fd_quiet(fd)
+
+
+def _validate_telemetry_meta(telemetry_meta: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Validate optional opt-in telemetry metadata for audit records."""
+    if telemetry_meta is None:
+        return None
+    if type(telemetry_meta) is not dict:
+        raise TxError("INVALID_POLICY", "telemetry_meta must be a dict or None")
+    unknown = set(telemetry_meta.keys()) - _TELEMETRY_META_ALLOWED_KEYS
+    if unknown:
+        raise TxError(
+            "INVALID_POLICY",
+            f"Unknown telemetry_meta field(s): {sorted(unknown)}",
+        )
+    cleaned: dict[str, Any] = {}
+    if "override_decision" in telemetry_meta:
+        val = telemetry_meta["override_decision"]
+        if val is not None:
+            cleaned["override_decision"] = _validate_no_control_chars(
+                val, "telemetry_meta.override_decision"
+            )
+    if "guard_bypassed" in telemetry_meta:
+        val = telemetry_meta["guard_bypassed"]
+        if val is not None:
+            if not isinstance(val, bool):
+                raise TxError("INVALID_POLICY", "telemetry_meta.guard_bypassed must be a bool")
+            cleaned["guard_bypassed"] = val
+    if "second_correction_needed" in telemetry_meta:
+        val = telemetry_meta["second_correction_needed"]
+        if val is not None:
+            if not isinstance(val, bool):
+                raise TxError(
+                    "INVALID_POLICY",
+                    "telemetry_meta.second_correction_needed must be a bool",
+                )
+            cleaned["second_correction_needed"] = val
+    return cleaned
+
+
 def _diff_snapshots(
     baseline: dict[str, dict[str, Any]],
     current: dict[str, dict[str, Any]],
+    *,
+    sandbox_root: str | None = None,
+    tracked_paths: set[str] | None = None,
+    workspace_root: str | None = None,
 ) -> BlastRadius:
     base_keys = set(baseline.keys())
     curr_keys = set(current.keys())
@@ -1521,8 +1598,74 @@ def _diff_snapshots(
 
     symlink_changes = sorted(set(symlink_changes))
     escaping_symlinks = sorted(set(escaping_symlinks))
-    all_touched = set(added) | set(modified) | set(deleted) | set(permission_changes) | set(symlink_changes)
-    sensitive_paths_touched = sorted(p for p in all_touched if _is_sensitive_path(p))
+    added_set = set(added)
+    modified_set = set(modified)
+    deleted_set = set(deleted)
+    perm_set = set(permission_changes)
+    all_touched = sorted(added_set | modified_set | deleted_set | perm_set | set(symlink_changes))
+
+    resolved_tracked: set[str] | None = tracked_paths
+    if resolved_tracked is None and workspace_root is not None:
+        if any(_is_sensitive_path(p) for p in deleted_set):
+            resolved_tracked = _get_tracked_paths(workspace_root)
+        else:
+            resolved_tracked = set()
+
+    sensitive_paths_touched: list[str] = []
+    sensitive_deletions_allowed: list[str] = []
+    sensitive_confirm_paths: list[str] = []
+    template_secret_paths: list[str] = []
+    policy_notices: list[str] = []
+
+    for path in all_touched:
+        if path in added_set:
+            op = "symlink" if current[path]["kind"] == "symlink" else "add"
+        elif path in modified_set:
+            op = "symlink" if current[path]["kind"] == "symlink" else "modify"
+        elif path in deleted_set:
+            op = "delete"
+        elif path in perm_set:
+            op = "chmod"
+        else:
+            op = "symlink"
+
+        is_tracked = bool(resolved_tracked) and (_norm_rel_key(path) in resolved_tracked)
+        content: bytes | None = None
+        if (
+            sandbox_root is not None
+            and op in ("add", "modify")
+            and not _is_sensitive_path(path)
+            and is_env_template_path(path)
+            and current.get(path, {}).get("kind") == "file"
+        ):
+            data, read_err = _read_template_bytes_bounded(sandbox_root, path)
+            if read_err is not None:
+                decision = PathDecision(
+                    action="block",
+                    reason="TEMPLATE_SECRET_CONTENT_DETECTED",
+                    notice=read_err,
+                )
+            else:
+                content = data
+                decision = classify_sensitive_touch(path, op, tracked=is_tracked, content=content)
+        else:
+            decision = classify_sensitive_touch(path, op, tracked=is_tracked, content=content)
+
+        if decision.action == "block":
+            sensitive_paths_touched.append(path)
+            if decision.reason == "TEMPLATE_SECRET_CONTENT_DETECTED":
+                template_secret_paths.append(path)
+                if decision.notice:
+                    policy_notices.append(f"{path}: {decision.notice}")
+        elif decision.action == "confirm":
+            sensitive_paths_touched.append(path)
+            sensitive_confirm_paths.append(path)
+            if decision.notice:
+                policy_notices.append(f"{path}: {decision.notice}")
+        elif decision.reason == "TRACKED_SENSITIVE_DELETE_ALLOWED":
+            sensitive_deletions_allowed.append(path)
+            if decision.notice:
+                policy_notices.append(f"{path}: {decision.notice}")
 
     base_bytes = sum(int(e["size"]) for e in baseline.values() if e["kind"] == "file")
     curr_bytes = sum(int(e["size"]) for e in current.values() if e["kind"] == "file")
@@ -1537,6 +1680,10 @@ def _diff_snapshots(
         escaping_symlinks=escaping_symlinks,
         sensitive_paths_touched=sensitive_paths_touched,
         bytes_delta=bytes_delta,
+        sensitive_deletions_allowed=sensitive_deletions_allowed,
+        sensitive_confirm_paths=sensitive_confirm_paths,
+        template_secret_paths=template_secret_paths,
+        policy_notices=policy_notices,
     )
 
 
@@ -2104,7 +2251,12 @@ def tx_diff(
         exclude_rel=None,
         exclude_root_git=stripped_root_gitfile,
     )
-    return _diff_snapshots(baseline, sandbox_now)
+    return _diff_snapshots(
+        baseline,
+        sandbox_now,
+        sandbox_root=os.path.realpath(meta["sandbox_dir"]),
+        workspace_root=os.path.realpath(meta["workspace"]),
+    )
 
 
 def tx_commit(
@@ -2116,6 +2268,7 @@ def tx_commit(
     allow_permission_changes: bool = True,
     commit_gate: Callable[[BlastRadius], None] | None = None,
     state_dir: Path | str | None = None,
+    telemetry_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Validate and apply sandbox changes back to the host workspace.
 
@@ -2126,6 +2279,7 @@ def tx_commit(
     """
     _validate_drift_mode(drift_mode)
     validated_protected = _validate_protected_paths(protected_paths)
+    validated_telemetry = _validate_telemetry_meta(telemetry_meta)
     if not isinstance(allow_permission_changes, bool):
         raise TxError("INVALID_POLICY", "allow_permission_changes must be a bool")
     if commit_gate is not None and not callable(commit_gate):
@@ -2172,14 +2326,24 @@ def tx_commit(
                 exclude_rel=None,
                 exclude_root_git=stripped_root_gitfile,
             )
-            blast = _diff_snapshots(baseline, sandbox_now)
+            blast = _diff_snapshots(
+                baseline,
+                sandbox_now,
+                sandbox_root=sandbox_real,
+                workspace_root=workspace_real,
+            )
         else:
             sandbox_now = _snapshot_tree(
                 sandbox_real,
                 exclude_rel=None,
                 exclude_root_git=stripped_root_gitfile,
             )
-            blast = _diff_snapshots(baseline, sandbox_now)
+            blast = _diff_snapshots(
+                baseline,
+                sandbox_now,
+                sandbox_root=sandbox_real,
+                workspace_root=workspace_real,
+            )
             if host_now != baseline:
                 drift = _diff_snapshots(baseline, host_now)
                 drifted_paths = sorted(
@@ -2430,22 +2594,23 @@ def tx_commit(
         meta["committed_at_ms"] = committed_at_ms
         _write_json_atomic(sdir / "session.json", meta)
 
-        audit_path = _append_audit_record(
-            state_dir_real,
-            {
-                "event": "commit",
-                "session_id": session_id,
-                "workspace": workspace_real,
-                "isolation_level": meta["isolation_level"],
-                "allow_sensitive": allow_sensitive,
-                "drift_mode": drift_mode,
-                "protected_paths": list(validated_protected),
-                "allow_permission_changes": allow_permission_changes,
-                "ignored_unrelated_drift": list(ignored_unrelated_drift),
-                "timestamp_ms": committed_at_ms,
-                "blast_radius": blast.to_dict(),
-            },
-        )
+        commit_audit_record: dict[str, Any] = {
+            "event": "commit",
+            "session_id": session_id,
+            "workspace": workspace_real,
+            "isolation_level": meta["isolation_level"],
+            "allow_sensitive": allow_sensitive,
+            "drift_mode": drift_mode,
+            "protected_paths": list(validated_protected),
+            "allow_permission_changes": allow_permission_changes,
+            "ignored_unrelated_drift": list(ignored_unrelated_drift),
+            "timestamp_ms": committed_at_ms,
+            "blast_radius": blast.to_dict(),
+        }
+        if validated_telemetry is not None:
+            commit_audit_record.update(validated_telemetry)
+            commit_audit_record["policy_notices"] = list(blast.policy_notices)
+        audit_path = _append_audit_record(state_dir_real, commit_audit_record)
 
         _rmtree_force(rollback_dir)
         _rmtree_force(meta["sandbox_dir"])
@@ -2470,8 +2635,10 @@ def tx_abort(
     session_id: str,
     *,
     state_dir: Path | str | None = None,
+    telemetry_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Discard an ephemeral transaction session without touching the host workspace."""
+    validated_telemetry = _validate_telemetry_meta(telemetry_meta)
     state_dir_real, sdir, _meta_initial = _load_session_record(session_id, state_dir)
     with _session_lock(sdir):
         _state_dir_real, sdir, meta = _load_session_record(session_id, state_dir)
@@ -2483,16 +2650,17 @@ def tx_abort(
 
     _rmtree_force(sdir)
 
-    audit_path = _append_audit_record(
-        state_dir_real,
-        {
-            "event": "abort",
-            "session_id": session_id,
-            "workspace": workspace_real,
-            "isolation_level": isolation_level,
-            "timestamp_ms": aborted_at_ms,
-        },
-    )
+    abort_audit_record: dict[str, Any] = {
+        "event": "abort",
+        "session_id": session_id,
+        "workspace": workspace_real,
+        "isolation_level": isolation_level,
+        "timestamp_ms": aborted_at_ms,
+    }
+    if validated_telemetry is not None:
+        abort_audit_record.update(validated_telemetry)
+        abort_audit_record["policy_notices"] = []
+    audit_path = _append_audit_record(state_dir_real, abort_audit_record)
 
     return {
         "session_id": session_id,

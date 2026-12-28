@@ -55,6 +55,15 @@ from .ocap import (
     _strict_json_loads,
     _validate_fs_path_syntax,
 )
+from .policy import (
+    _NON_SENSITIVE_ENV_TEMPLATES,
+    _SENSITIVE_BASENAMES,
+    _SENSITIVE_DIRS,
+    _SENSITIVE_GIT_ENTRIES,
+    _fold_name,
+    _normalize_parts,
+    is_sensitive_path as _is_sensitive_path,
+)
 from .tx import (
     MAX_CAPTURE_BYTES as _TX_MAX_CAPTURE_BYTES,
     SandboxPolicy,
@@ -80,31 +89,6 @@ _MAX_READ_CHUNKS_PER_TICK = 16
 _MAX_FS_MODE = 0o777
 _MAX_AUDIT_READ_BYTES = 64 * 1024 * 1024
 _UMASK_LOCK = threading.Lock()
-
-_SENSITIVE_BASENAMES: frozenset[str] = frozenset(
-    {
-        ".env",
-        "id_rsa",
-        "id_ed25519",
-        "id_dsa",
-        "id_ecdsa",
-        "id_ed25519_sk",
-        "id_ecdsa_sk",
-        ".netrc",
-        ".git-credentials",
-    }
-)
-_NON_SENSITIVE_ENV_TEMPLATES: frozenset[str] = frozenset(
-    {
-        ".env.example",
-        ".env.sample",
-        ".env.template",
-    }
-)
-_SENSITIVE_DIRS: frozenset[str] = frozenset({".ssh", ".aws", ".gnupg"})
-_SENSITIVE_GIT_ENTRIES: frozenset[str] = frozenset(
-    {"hooks", "config", "config.worktree", "commondir"}
-)
 
 _SYSTEM_WRITE_DENY_PREFIXES: tuple[tuple[str, ...], ...] = (
     ("etc",),
@@ -344,16 +328,6 @@ def _now_ms() -> int:
     return time.time_ns() // 1_000_000
 
 
-def _fold_name(segment: str) -> str:
-    """Unicode NFC + casefold normalization for APFS-safe comparisons."""
-    return unicodedata.normalize("NFC", segment).casefold()
-
-
-def _normalize_parts(path_str: str) -> list[str]:
-    normalized = path_str.replace("\\", "/")
-    return [seg for seg in normalized.split("/") if seg and seg != "."]
-
-
 def _validate_no_control_chars(value: str, label: str, *, error_code: str = "SCOPE_VIOLATION") -> str:
     if type(value) is not str or not value:
         raise OcapError(error_code, f"{label} must be a non-empty string")
@@ -392,50 +366,6 @@ def _close_fd_quiet(fd: int) -> None:
         os.close(fd)
     except OSError:
         pass
-
-
-def _is_sensitive_path(path_str: str) -> bool:
-    """Return True if any segment or leaf matches sensitive path rules (case-insensitive)."""
-    parts = _normalize_parts(path_str)
-    if not parts:
-        return False
-    folded = [_fold_name(p) for p in parts]
-    if folded[-1] == ".git":
-        return True
-    n = len(folded)
-    for i, part in enumerate(folded):
-        if part in _SENSITIVE_DIRS:
-            return True
-        if part == ".git" and i + 1 < n:
-            nxt = folded[i + 1]
-            if nxt in _SENSITIVE_GIT_ENTRIES:
-                return True
-            if (
-                nxt == "objects"
-                and i + 3 < n
-                and folded[i + 2] == "info"
-                and folded[i + 3] == "alternates"
-            ):
-                return True
-            if nxt == "modules" and i + 2 < n:
-                rest = folded[i + 2 :]
-                if any(seg in _SENSITIVE_GIT_ENTRIES for seg in rest):
-                    return True
-                for j in range(len(rest) - 2):
-                    if (
-                        rest[j] == "objects"
-                        and rest[j + 1] == "info"
-                        and rest[j + 2] == "alternates"
-                    ):
-                        return True
-    base = folded[-1]
-    if base in _SENSITIVE_BASENAMES:
-        return True
-    if base.startswith(".env.") and base not in _NON_SENSITIVE_ENV_TEMPLATES:
-        return True
-    if base.endswith(".pem") or base.endswith(".key"):
-        return True
-    return False
 
 
 def _is_system_write_path(path: Path) -> bool:
