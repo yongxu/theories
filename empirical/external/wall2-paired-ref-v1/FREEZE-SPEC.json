@@ -1,0 +1,61 @@
+{
+  "experiment_id": "WALL2-PAIRED-REF-V1",
+  "frozen_at_utc": "2026-12-28T08:30:04Z",
+  "parameters": {
+    "b_kill": "1/2500",
+    "c_values": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "delayed_block_pause_s": 1.0,
+    "inter_repeat_sleep_s": 0.001,
+    "kappa_grid": [
+      "1/100",
+      "1/50",
+      "1/20",
+      "1/10",
+      "1/4",
+      "1/2",
+      "1/1",
+      "2/1",
+      "5/1",
+      "10/1"
+    ],
+    "n_heldout": 128,
+    "n_sig": 48,
+    "n_train": 96,
+    "perm_seed": 20261329,
+    "seed": 20261228,
+    "sig_c": 16,
+    "signal_band": [
+      "4/5",
+      "6/5"
+    ],
+    "workloads": {
+      "int_hash_mix": {
+        "base_iters": 600,
+        "extra_iters": 150
+      },
+      "mem_stream_checksum": {
+        "base_passes": 2,
+        "buf_size_bytes": 524288,
+        "extra_passes": 1,
+        "stride_bytes": 256
+      }
+    }
+  },
+  "schema": "wall2-paired-ref-freeze/v1",
+  "sha256": {
+    "PROTOCOL.md": "c4a3d3c63bcfdfdd2c2a4b4848c43f464f75be03a71ec33440b00acafc8d60e0",
+    "run_wall2_killtest.py": "e0778a1a2a01e78fe93312b6330824a2d094d7d8024e4a4c34f036460fe38444",
+    "test_wall2_paired_ref.py": "5fa4b52fd54a0407edbd3201f13287804414bd2ffd01de35dd2aba24ffe0de1c"
+  },
+  "standing": "external-world single-host macOS CPU/OS hardware timing pilot ($0 GPU); NOT GPU/FlexHEG power telemetry",
+  "verdict_rule": {
+    "DEFEATED": "otherwise",
+    "MIXED": "gate_a AND gate_b AND gate_d AND (gate_c(int_hash_mix) OR gate_c(mem_stream_checksum))",
+    "PASS": "gate_a AND gate_b AND gate_d AND gate_c(int_hash_mix) AND gate_c(mem_stream_checksum)"
+  }
+}
