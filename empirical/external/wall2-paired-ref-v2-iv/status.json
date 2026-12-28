@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "external-world single-host macOS CPU/OS hardware timing benchmark ($0 GPU); NOT datacenter GPU or FlexHEG power telemetry",
+    "Preserves exact V1 workloads (int_hash_mix, mem_stream_checksum) and exact B_KILL=1/2500 while adding C={1,2,4,8,16,32,64,128}, balanced 2-ref triplets (R1, R2), 2-fold cross-fitting, and 4 estimators + c1_ols_v1",
+    "Host 1m load max=19.85 on 12 CPUs (study_verdict=HOST_LOAD_CONFOUNDED, unconditional_gate_verdict=DEFEATED)",
+    "study_verdict=HOST_LOAD_CONFOUNDED mapped to INCONCLUSIVE for empirical-verdict-manifest/v1 schema compatibility; all raw estimator numbers preserved in RESULTS.json and RESULTS.md",
+    "Re-homed diagnostic addendum to stage6-final's WALL2-PAIRED-REF-V2 (empirical/external/wall2-paired-ref-v2/, untouched); originally frozen as f4e744cc21 and run at 08e4b72caf under load 17.87->19.85, verdict HOST_LOAD_CONFOUNDED / INCONCLUSIVE. No empirical numbers or logic were altered."
+  ],
+  "erratum_path": null,
+  "experiment_id": "WALL2-PAIRED-REF-V2-IV",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/wall2-paired-ref-v2-iv/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "3801b2c9f477fa10fd5f1d8dda81025230f354749aced606a793eb047e3a29da",
+  "manifest_sha256": "903cd28f316e071b155bddb4977efa502bc168f6171a3367cc626a2ac53c9e65",
+  "overall_verdict": "INCONCLUSIVE",
+  "quarantined": false,
+  "results_path": "empirical/external/wall2-paired-ref-v2-iv/RESULTS.md",
+  "results_sha256": "cd651a5ba7be4057184ecf7e4eb72a245dc1695e778e818ff4efeae8e8711891",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}
