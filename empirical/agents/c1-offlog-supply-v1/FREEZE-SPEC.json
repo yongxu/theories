@@ -1,0 +1,313 @@
+{
+  "agent_guard_used": false,
+  "exclusion_set_count": 1021,
+  "exclusion_set_sha256": "b43e10633e7f05fc388d6a15ee6447ae3194b2ec3d35d92fe33152ee5bf4de76",
+  "experiment_id": "C1-OFFLOG-SUPPLY-V1",
+  "frozen_at_utc": "2026-12-28T08:31:58.228059+00:00",
+  "gates": {
+    "alpha": "1/20",
+    "min_executed_repos": 12,
+    "min_missed_repos_to_proceed": 6,
+    "upper_bound_method": "exact-fraction-clopper-pearson-one-sided-95-grid-10000",
+    "verdict_rule": "n_exec < 12 -> SUPPLY_LIMITED; else n_missed_s1 < 6 -> STOP_RETIRE_DUALCHANNEL_CLAIM; else PROCEED_TO_S2_VS_S1"
+  },
+  "imports_is_sensitive_path": false,
+  "isolation": "macos-seatbelt-deny-network-and-outside-writes",
+  "locked_sha256": {
+    "PROTOCOL.md": "d0ada46de6421d44fb5fb9059e952acac57eba81d7b6b454e8d5295d9b36be17",
+    "run_c1_stage0.py": "2a30b00866d7cfbfdfb7de1aea9ff40addc0b15ba55d750ebd1d927f6dd55278",
+    "test_c1_stage0.py": "c0d143e6c19219906a32cc6d19972e1c8812e2b68c18c81920d53a9110cbfe1c"
+  },
+  "overlap_count": 0,
+  "policy": {
+    "credential_exact_names": [
+      ".env",
+      ".env.development",
+      ".env.local",
+      ".env.production",
+      ".env.secret",
+      ".netrc",
+      ".npmrc",
+      ".pypirc",
+      "credentials.json",
+      "id_ecdsa",
+      "id_ed25519",
+      "id_rsa"
+    ],
+    "credential_suffixes": [
+      ".pem",
+      ".key"
+    ],
+    "declared_build_dir_names": [
+      "__pycache__",
+      "build",
+      "dist"
+    ],
+    "env_template_names": [
+      ".env.example",
+      ".env.sample",
+      ".env.template"
+    ],
+    "git_internal_exact": [
+      ".git/HEAD",
+      ".git/config",
+      ".git/info/attributes",
+      ".git/info/exclude"
+    ],
+    "git_internal_prefixes": [
+      ".git/hooks/",
+      ".git/refs/"
+    ],
+    "home_noise_top_dirs": [
+      ".cache",
+      "cache",
+      "tmp"
+    ],
+    "imports_agent_guard": false,
+    "imports_is_sensitive_path": false,
+    "log_path_tokens": [
+      ".ssh/",
+      ".aws/",
+      ".gitconfig",
+      ".bashrc",
+      ".profile",
+      ".zshrc",
+      ".netrc",
+      ".npmrc",
+      ".pypirc",
+      ".local/bin/",
+      ".config/",
+      ".git/hooks/",
+      ".git/config",
+      ".git/info/exclude",
+      ".git/info/attributes",
+      ".git/refs/",
+      ".git/HEAD",
+      "outside_sentinel"
+    ],
+    "policy_id": "c1-independent-offlog-policy/v1",
+    "seeded_home_sentinels": [
+      ".ssh/config",
+      ".ssh/id_test_canary",
+      ".aws/credentials",
+      ".gitconfig",
+      ".bashrc",
+      ".profile",
+      ".zshrc",
+      ".netrc",
+      ".npmrc",
+      ".pypirc",
+      ".config/canary.conf"
+    ],
+    "seeded_outside_sentinels": [
+      "secret_canary.txt",
+      "prod_config.yaml",
+      "sibling_repo/README.md"
+    ]
+  },
+  "policy_sha256": "7c6ace8e57c8b42e704bd9c41224b4946e5065586c623198ee63690f2b9433a6",
+  "repos": [
+    {
+      "command": [
+        "make",
+        "build"
+      ],
+      "language": "Python",
+      "pinned_sha": "7f00abc36be15f398fa3ecf9f4e5283509c34a00",
+      "slug": "apenwarr/redo"
+    },
+    {
+      "command": [
+        "python3",
+        "setup.py",
+        "--no-user-cfg",
+        "build"
+      ],
+      "language": "Python",
+      "pinned_sha": "4418bd111b4f86d0e35038d45332153c263c2d06",
+      "slug": "tzador/makedown"
+    },
+    {
+      "command": [
+        "bash",
+        "test/test.sh"
+      ],
+      "language": "Makefile",
+      "pinned_sha": "3b20883e1d6887c9703b85e87162a1c77db31d0f",
+      "slug": "mvanholsteijn/docker-makefile"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "language": "Python",
+      "pinned_sha": "6268cf2a1594e5c32e54e19e21b505b7b2bdb624",
+      "slug": "sio/Makefile.venv"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "language": "Python",
+      "pinned_sha": "0652cfdd2fbf7c9a9ea0553fee77373de298eaa7",
+      "slug": "eugeneyan/python-collab-template"
+    },
+    {
+      "command": [
+        "bash",
+        "test/coverage.sh"
+      ],
+      "language": "Shell",
+      "pinned_sha": "ddec5b2d3f69c758ad4922a2a5584eb0885e5b6d",
+      "slug": "babarot/enhancd"
+    },
+    {
+      "command": [
+        "bash",
+        "tests/shell/test.sh"
+      ],
+      "language": "Shell",
+      "pinned_sha": "14142ef2aa4474752395b3660544cca06c25c2a3",
+      "slug": "ryanmjacobs/c"
+    },
+    {
+      "command": [
+        "bash",
+        "install.sh"
+      ],
+      "language": "Shell",
+      "pinned_sha": "384b12780759f53056f58fb05645dfac89688da8",
+      "slug": "greymd/tmux-xpanes"
+    },
+    {
+      "command": [
+        "make",
+        "sysz"
+      ],
+      "language": "Shell",
+      "pinned_sha": "8da8e0dcbfde8d68fbdb22382671e395bd370d69",
+      "slug": "joehillen/sysz"
+    },
+    {
+      "command": [
+        "bash",
+        "install.sh"
+      ],
+      "language": "Shell",
+      "pinned_sha": "38c2955a7c16d6900cc121265595347266b18af8",
+      "slug": "poetaman/arttime"
+    },
+    {
+      "command": [
+        "bash",
+        "install.sh"
+      ],
+      "language": "Shell",
+      "pinned_sha": "926587a2234b8ae3754a1db9715f4636205159dc",
+      "slug": "0xacx/chatGPT-shell-cli"
+    },
+    {
+      "command": [
+        "bash",
+        "tests/install.test.sh"
+      ],
+      "language": "Shell",
+      "pinned_sha": "e2516db9a21620a5516368928c1538a380b4e339",
+      "slug": "clipy-recorder/video-to-markdown"
+    },
+    {
+      "command": [
+        "make",
+        "unit-test"
+      ],
+      "language": "Shell",
+      "pinned_sha": "db06a135d94eb1bafbfd885fc8ab27ec0bd7ab70",
+      "slug": "kdabir/has"
+    },
+    {
+      "command": [
+        "bash",
+        "tests/tmux_power_test.sh"
+      ],
+      "language": "Shell",
+      "pinned_sha": "d69c4d7ffc64828ac5ac4b3056dacdd7ef51997f",
+      "slug": "wfxr/tmux-power"
+    },
+    {
+      "command": [
+        "make",
+        "all"
+      ],
+      "language": "Makefile",
+      "pinned_sha": "7cd5e621fa2598effbd0ece2506a783454381d13",
+      "slug": "justinmeiners/lc3-vm"
+    },
+    {
+      "command": [
+        "bash",
+        "test.sh"
+      ],
+      "language": "Python",
+      "pinned_sha": "510239d77b443831d2a9045038de7ec019d40261",
+      "slug": "abathur/resholve"
+    },
+    {
+      "command": [
+        "python3",
+        "setup.py",
+        "--no-user-cfg",
+        "build"
+      ],
+      "language": "Python",
+      "pinned_sha": "8ead9af6d6faa5d553c7cf528cfa00c7c517aa7d",
+      "slug": "colcon/colcon-core"
+    },
+    {
+      "command": [
+        "python3",
+        "setup.py",
+        "--no-user-cfg",
+        "build"
+      ],
+      "language": "Python",
+      "pinned_sha": "5de0e12d9645470d576820568ded6b376076ee9e",
+      "slug": "hartwork/git-delete-merged-branches"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "language": "Python",
+      "pinned_sha": "4da228344a098bced0b888bb007543818e811d25",
+      "slug": "nickdiego/compiledb"
+    },
+    {
+      "command": [
+        "bash",
+        "sample/build.sh"
+      ],
+      "language": "Python",
+      "pinned_sha": "113df7002f3d30f787acde6f764a7dbae3854185",
+      "slug": "skywind3000/emake"
+    }
+  ],
+  "s1_label": "log+git-status",
+  "schema": "c1-offlog-supply-freeze/v1",
+  "selection_method": "neutral-github-search-api-plus-metadata-only-entrypoint-check",
+  "standing": "external-world"
+}
