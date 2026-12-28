@@ -61,9 +61,10 @@ slow-ramp results from `docs/notes/SHARED-HORIZONS.zh.md` and
 * Finite-horizon collapse applies to pure subgame-perfect equilibria under complete visibility,
   zero residual stock value, and zero side payments.
 * Open-ended discount results use cross-multiplied natural-number arithmetic (`dNum / dDen`).
-* Six-contract slow-ramp optimality explicitly assumes an exogenous regulator enforcing `1 ≤ k`
-  while `B < F`; `zeroQuotaPausesAndPreservesTwelve` shows dropping `1 ≤ k` lets `B₀ = 0` keep
-  shared capability at `12` in every round.
+* Six-contract slow-ramp optimality explicitly assumes an exogenous regulator enforcing
+  `∀ t s, 1 ≤ sched t s` (`AdmissibleQuota sched`); `zeroQuotaPausesAndPreservesTwelve` shows
+  dropping `1 ≤ sched t s` while `s.b < 6` lets `B₀ = 0` keep shared capability at `12` in every
+  round.
 * No retracted rotation or witness-attribution claims are included.
 -/
 
@@ -1114,9 +1115,10 @@ with future per-player renewal catch `q` every season. -/
 def scaledSwitchPayoff (dNum dDen q nowPayoff : Nat) : Nat :=
   (dDen - dNum) * nowPayoff + dNum * q
 
-/-- Parametric two-player priority veto vs. round-1 consent shift: with `N = 2`, `g = 2 * q`, and
-`s = 2 * b`, the incumbent's priority outside option is `dDiff * (2 * b)` (scaled); shifting
-round-1 catch to `(b, 0)` restores strict unanimous consent iff `dDen * b < dNum * (b + q)`. -/
+/-- Parametric two-player priority veto vs. round-1 consent shift: with `g = 2 * q`,
+`dNum < dDen`, `0 < q`, and `dDen * (2 * b) < dNum * (2 * b + g)`, letting
+`sq := (dDen - dNum) * (2 * b)`, shifting round-1 catch to `(b, 0)` satisfies
+`sq < scaledSwitchPayoff dNum dDen q b` and `0 < scaledSwitchPayoff dNum dDen q 0`. -/
 theorem priorityVetoAndConsentShiftParam (b g q dNum dDen : Nat)
     (hg : g = 2 * q) (hLt : dNum < dDen) (hq : 0 < q)
     (hAbove : dDen * (2 * b) < dNum * (2 * b + g)) :
@@ -2337,10 +2339,10 @@ theorem zeroQuotaPausesAndPreservesTwelve :
 
 /-! ## 6. Dumb-Baseline Dual Checks & Parameter Independence (`独 ⊭`) -/
 
-/-- Dumb-baseline dual check for the 1-player rolling fishery: at `cap = 10, b = 5, g = 4, s₀ = 10`,
-the fixed constant-quota rule `harvest = 4` (zero foresight) reproduces the exact same infinite
-stock trajectory `10 → 10 → 10 → ...` as a 2-season rolling optimizer choosing escapement `e = 6`
-(`5 ≤ 6 ≤ 10 - 4`). -/
+/-- Dumb-baseline dual check for `cap = 10, b = 5, g = 4, s₀ = 10`: the fixed constant-quota
+policy `pFixed` (`harvest := 4`) leaves escapement `10 - 4 = 6` satisfying
+`5 ≤ 10 - 4 ∧ 10 - 4 ≤ 10 - 4` and keeps `stockAt pFixed k = 10` for all `k : Nat`.
+(Comparison to `MultiSeasonRegen.Planning.rollingKeepsBrood` is external to this theorem type.) -/
 theorem dumbFixedQuotaMatchesForesight :
     let pFixed : FisheryParams :=
       { initStock := 10, regenCap := 10, broodMin := 5, regenGain := 4, harvest := 4, floor := 5 }
