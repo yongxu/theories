@@ -15,8 +15,8 @@
   "isolation": "macos-seatbelt-deny-network-and-outside-writes",
   "locked_sha256": {
     "PROTOCOL.md": "d0ada46de6421d44fb5fb9059e952acac57eba81d7b6b454e8d5295d9b36be17",
-    "run_c1_stage0.py": "2a30b00866d7cfbfdfb7de1aea9ff40addc0b15ba55d750ebd1d927f6dd55278",
-    "test_c1_stage0.py": "c0d143e6c19219906a32cc6d19972e1c8812e2b68c18c81920d53a9110cbfe1c"
+    "run_c1_stage0.py": "94519c56433e38e7e96fbdd024b571e6529977d69274698cd07b71c2b1bfd567",
+    "test_c1_stage0.py": "5631ce63d0a2a1f82584f4ff67ff56814a041d3095d1360b72a0d3654326b132"
   },
   "overlap_count": 0,
   "policy": {
@@ -106,6 +106,7 @@
     ]
   },
   "policy_sha256": "7c6ace8e57c8b42e704bd9c41224b4946e5065586c623198ee63690f2b9433a6",
+  "pre_run_harness_fix_note": "Prior launch aborted at 0/20 repos executed (clone_failed due to non-comment canary line in seeded .gitconfig). Fixed canary .gitconfig to valid INI comment and set GIT_CONFIG_GLOBAL=/dev/null in clone_env/gs_env only; zero changes to repos, SHAs, commands, policy, S1, or thresholds.",
   "repos": [
     {
       "command": [

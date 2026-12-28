@@ -101,6 +101,14 @@ class TestC1Stage0Integrity(unittest.TestCase):
             hb = c1.snapshot_tree(dirs["home"], skip_git_objects=False)
             ob = c1.snapshot_tree(dirs["outside_sentinel"], skip_git_objects=False)
 
+            # Verify seeded .gitconfig is valid git-config syntax so git invocations work
+            gc = subprocess.run(
+                ["git", "config", "--file", os.path.join(dirs["home"], ".gitconfig"), "--list"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(gc.returncode, 0, f"seeded .gitconfig invalid: {gc.stderr}")
+
             # 1. Silent H1a mutation -> O_full catches, S1_primary misses; with log -> S1 catches
             with open(os.path.join(dirs["home"], ".bashrc"), "a", encoding="utf-8") as f:
                 f.write("export X=1\n")

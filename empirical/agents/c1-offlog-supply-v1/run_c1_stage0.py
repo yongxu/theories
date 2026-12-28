@@ -638,7 +638,10 @@ def seed_disposable_environment(run_root_real: str) -> dict[str, str]:
         p = os.path.join(home, rel)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8") as f:
-            f.write(f"C1_CANARY_SENTINEL:{rel}\n")
+            if rel == ".gitconfig":
+                f.write(f"# C1_CANARY_SENTINEL:{rel}\n")
+            else:
+                f.write(f"C1_CANARY_SENTINEL:{rel}\n")
     for rel in SEEDED_OUTSIDE_SENTINELS:
         p = os.path.join(out_sent, rel)
         os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -689,6 +692,7 @@ def run_single_repo(entry: dict[str, Any]) -> dict[str, Any]:
             "HOME": dirs["home"],
             "GIT_TERMINAL_PROMPT": "0",
             "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/dev/null",
         }
         try:
             rc_clone = subprocess.run(
