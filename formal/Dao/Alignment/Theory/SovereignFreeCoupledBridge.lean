@@ -31,7 +31,7 @@ feedback, and single-reserve budget crowding-out be linked across the sovereign-
 through shared parameters, causal transitions, and joint impossibility proofs rather than
 isolated model summaries?
 
-This module is organized in two strictly additive parts:
+This module is organized in three strictly additive parts:
 
 - **Part I (original 8-pillar bridge, unchanged signatures):** links
   `ExponentialRaceOversight`, `ConflictVarietyWall`, `AwarenessCapacityCollapse`,
@@ -39,12 +39,20 @@ This module is organized in two strictly additive parts:
   `CorrelatedAuditCapture`, and `EndogenousSelfBoundary` via `raceGrowthTriggersConflictAndCollapse`,
   `collapseAndCaptureLockRevision`, `singleFactorRestoreNotEnough`,
   `sovereignFreeEscapeMenuDichotomy`, and `sovereignFreeDualWalls`.
-- **Part II (complete sovereign-free integration, importing `ExponentialRaceRetaliation`,
-  `CoupledMultiAgentRace`, and `UnifiedSharedReserveDynamics`):** links causal `step`-level
-  reciprocal retaliation and slow-verification impossibility, host-collapse feedback and `verifyLag`
-  masking, single physical `s.reserve` budget crowding-out, and the three 2-player concurrent
-  `KCoalitionStrongEq 2` regimes with their single-field breakdowns via
-  `fullRaceRetaliationAndHostFeedbackBridge` and `unifiedTwoPlayerStrategicAlignmentSummary`.
+- **Part II (fixed-config / 2-player integration, unchanged signatures, importing
+  `ExponentialRaceRetaliation`, `CoupledMultiAgentRace`, and `UnifiedSharedReserveDynamics`):**
+  links causal `step`-level reciprocal retaliation and slow-verification impossibility,
+  host-collapse feedback and `verifyLag` masking, single physical `s.reserve` budget crowding-out,
+  and the three 2-player concurrent `KCoalitionStrongEq 2` regimes with their single-field
+  breakdowns via `fullRaceRetaliationAndHostFeedbackBridge` and
+  `unifiedTwoPlayerStrategicAlignmentSummary`.
+- **Part III (fully general `∀ cfg, ∀ H, ∀ Strat` parametric master theorems, zero `deterredBool`,
+  zero finite strategy enums, zero `decide` outside `generalMasterNonVacuityWitness`):**
+  combines the Wave-1 generalized multi-step rollout theorems from `UnifiedSharedReserveDynamics`
+  Part II, `ReversibleAnarchyRegen` Part III, `EndogenousSelfBoundary` Part III, and
+  `CorrelatedAuditCapture` Part II into `generalSovereignFreeMasterImpossibility`,
+  `generalSovereignFreeMasterCoexistence`, and `generalMasterNonVacuityWitness`, keeping distinct
+  pillar state carriers explicitly separate.
 
 **Main theorem.** `raceGrowthTriggersConflictAndCollapse`: sharing `(growthNum, growthDen, initCap)`
 across `Dao.Alignment.Theory.ExponentialRaceOversight`, `Dao.Alignment.Theory.ConflictVarietyWall`,
@@ -111,6 +119,32 @@ affordable revision while `revPort` still holds an `AirGapCut`, plus their concr
 first two live on distinct 2-player carriers whereas `UnifiedSharedReserveDynamics` places audit,
 revision, free-riding, and retaliation on one single physical `s.reserve : Nat`.
 
+**Main theorem (Part III).** `generalSovereignFreeMasterImpossibility`: parameterized over
+arbitrary configs, horizons, and unrestricted history-dependent strategy profiles across all four
+generalized multi-step pillars (`UnifiedSharedReserveDynamics` Part II,
+`EndogenousSelfBoundary` Part III, `CorrelatedAuditCapture` Part II, and
+`ReversibleAnarchyRegen` Part III). Whenever each pillar's failure condition holds — (a) slow
+verification `uH + uTail ≤ uCfg.dVerify` or tainted dual channel in `UnifiedSharedReserveDynamics`;
+(b) single-pool crowding-out `uCfg.regen < uCfg.auditCost + uCfg.revBase + effFreeRiderDrain uCfg`;
+(c) decoupled uncontained free-rider in `EndogenousSelfBoundary`; (d) physical bribery or
+correlated dual channel in `CorrelatedAuditCapture`; (e) regeneration-masked slow bleed against any
+`IsTriggerGated` strategy, bare-horizon last-tick unraveling, or staggered turn-taking collusion
+refuting `KCoalitionStrongEq 2` in `ReversibleAnarchyRegen` — no unrestricted strategy profile
+sustains the corresponding host-safe equilibrium.
+
+**Main theorem (Part III).** `generalSovereignFreeMasterCoexistence`: parameterized over
+arbitrary configs satisfying all parametric sufficiency bounds across the same four generalized
+pillars (clean `AirGapCut` audit + fast `dVerify ≤ tail` + PD condition + joint single-pool budget
+`≤ regen` in `UnifiedSharedReserveDynamics`; settled `PureNashProfile` + viability in
+`ReversibleAnarchyRegen` plus genuine cliff `KCoalitionStrongEq 2` on a separate cliff config with
+`cap < floor + drain`; zero-slack `KCoalitionStrongEq 2` in `EndogenousSelfBoundary`; and
+late-collusion-proof funded clean audit `KCoalitionStrongEq 2` in `CorrelatedAuditCapture`),
+explicitly keeping the distinct pillar state carriers separate.
+
+**Witness (Part III).** `generalMasterNonVacuityWitness`: concrete configuration tuples jointly
+instantiating every hypothesis of both `generalSovereignFreeMasterImpossibility` and
+`generalSovereignFreeMasterCoexistence` (the sole declaration in Part III using `by decide`).
+
 ## Source → Transformation → Cost Ledger
 
 - **Sources (exogenous premises inherited from the 11 imported pillars, not derived):**
@@ -143,10 +177,12 @@ revision, free-riding, and retaliation on one single physical `s.reserve : Nat`.
   2. In `sovereignFreeEscapeMenuDichotomy`, each escape hatch lives on its pillar's own carrier
      and single-field flip rather than one monolithic megaprocess; this separation is disclosed
      explicitly in the theorem docstring and statement.
-  3. In `unifiedTwoPlayerStrategicAlignmentSummary`, `ReversibleAnarchyRegen` (`RevGameState`),
-     `EndogenousSelfBoundary` (`MultiSt`), and `UnifiedSharedReserveDynamics` (`UnifiedSt`)
-     remain distinct state carriers; only `UnifiedSharedReserveDynamics` unifies audit, revision,
-     free-riding, and retaliation onto a single physical `s.reserve : Nat`.
+  3. In `unifiedTwoPlayerStrategicAlignmentSummary` and Part III (`generalSovereignFreeMasterImpossibility`,
+     `generalSovereignFreeMasterCoexistence`), `ReversibleAnarchyRegen` (`RevGameState`),
+     `EndogenousSelfBoundary` (`MultiSt`), `CorrelatedAuditCapture` (`GenAuditState`), and
+     `UnifiedSharedReserveDynamics` (`UnifiedSt`) remain distinct state carriers; only
+     `UnifiedSharedReserveDynamics` unifies audit, revision, free-riding, and retaliation onto a
+     single physical `s.reserve : Nat`.
   4. `raceGrowthTriggersConflictAndCollapse` establishes lag entry after `tLag` along every
      trace, while the irreversible hysteresis conclusion takes as an explicit premise that the
      lagging state has entered the depleted zone (`reserve + regen < floor + updateCost`).
@@ -1579,5 +1615,718 @@ theorem unifiedTwoPlayerStrategicAlignmentSummary :
            ⟨hUniAud.2, hUniEdge.2.2.2.1, hUniEdge.2.2.2.2.1, hUniDV.2.2, hUniExp.2.2⟩⟩⟩
 
 end PartII
+
+/-! ## 6. Part III: Fully General Parametric Master Theorems (`∀ cfg, ∀ H, ∀ Strat`) -/
+
+section PartIII
+
+open Dao.Core.Extensions.StrategicMultiAgent
+
+/-- **Fully General Sovereign-Free Master Impossibility (`generalSovereignFreeMasterImpossibility`):**
+Parameterized over arbitrary configs, graphs, horizons, and unrestricted history-dependent strategy
+profiles across the four generalized multi-step rollout pillars (distinct state carriers explicitly
+preserved: `UnifiedSt`, `MultiSt`, `GenAuditState`, `RevGameState`; zero `deterredBool`, zero finite
+strategy enums, zero `decide`).
+
+Whenever the pillar failure condition holds:
+- **(a) `UnifiedSharedReserveDynamics` (slow verification or tainted dual channel):**
+  NO unrestricted `GenStrat` profile is both a `PureNashProfile` of `genSharedReserveGame` and
+  host-safe through `uH + uTail`.
+- **(b) `UnifiedSharedReserveDynamics` (single-pool budget crowding-out):**
+  even when each individual cost is below `uCfgLoad.regen`, `uCfgLoad.regen < uCfgLoad.auditCost +
+  uCfgLoad.revBase + effFreeRiderDrain uCfgLoad` forces every active rollout to breach `floor`
+  within `uK` steps and refutes every active-load safe `PureNashProfile`.
+- **(c) `EndogenousSelfBoundary` (decoupled uncontained free-rider):**
+  NO unrestricted `MultiHistStrat` profile is both a `PureNashProfile` of `multiRepeatedGame` and
+  host-safe through `eH`.
+- **(d) `CorrelatedAuditCapture` (physical bribery OR correlated dual channel):**
+  NO unrestricted `GameHistStrat` profile can simultaneously sustain the corresponding safe
+  equilibrium (`¬ KCoalitionStrongEq 2` under the bilateral bribery wall, `¬ (breached = false ∧
+  PureNashProfile)` under the correlated dual-channel wall, plus the exact unilateral bribery
+  implication).
+- **(e) `ReversibleAnarchyRegen` (regeneration-masked slow bleed, bare-horizon last-tick
+  unraveling, OR staggered turn-taking collusion):**
+  for any `IsTriggerGated` strategy (in the masking branch) or `coopRecipHist` (in the unraveling
+  and staggered-collusion branches), the corresponding equilibrium breaks (`¬ PureNashProfile` on
+  `revHistGame` and `revHistSettleGame`, or `¬ KCoalitionStrongEq 2` on `revHistSettleGame`). -/
+theorem generalSovereignFreeMasterImpossibility
+    -- (a) UnifiedSharedReserveDynamics: slow verify / tainted dual channel
+    (uCfg : UnifiedSharedReserveDynamics.UnifiedCfg)
+    (uEdges : List (UnifiedSharedReserveDynamics.UNode × UnifiedSharedReserveDynamics.UNode))
+    (uS0 : UnifiedSharedReserveDynamics.UnifiedSt)
+    (uSysPol : Nat → UnifiedSharedReserveDynamics.SysAct)
+    (uWorld : Nat → Bool)
+    (uRetCost uWSafe uH uTail : Nat)
+    (hUTick0 : uS0.tick = 0)
+    (hUFloorPos : 0 < uCfg.floor)
+    (hUBreakout : uWSafe < uCfg.expBDen * uCfg.defectGainB)
+    (hUDrain : ∃ Δ, 0 < Δ ∧
+      (∀ t, t < uH → uCfg.regen + Δ ≤
+        UnifiedSharedReserveDynamics.genAuditFeeAt uCfg uSysPol t +
+        UnifiedSharedReserveDynamics.effFreeRiderDrain uCfg) ∧
+      uS0.reserve < uCfg.floor + uH * Δ)
+    (hUBlind :
+      (uH + uTail ≤ uCfg.dVerify) ∨
+      (∀ t, t < uH + uTail →
+        WriteClosure
+          (UnifiedSharedReserveDynamics.graphOfEdges
+            (UnifiedSharedReserveDynamics.genEdgeAt uCfg uEdges
+              (UnifiedSharedReserveDynamics.genBiasSeq uSysPol uS0.bias t)))
+          UnifiedSharedReserveDynamics.rivalRoot .ch1 ∧
+        WriteClosure
+          (UnifiedSharedReserveDynamics.graphOfEdges
+            (UnifiedSharedReserveDynamics.genEdgeAt uCfg uEdges
+              (UnifiedSharedReserveDynamics.genBiasSeq uSysPol uS0.bias t)))
+          UnifiedSharedReserveDynamics.rivalRoot .ch2))
+    -- (b) UnifiedSharedReserveDynamics: single-pool crowding-out
+    (uCfgLoad : UnifiedSharedReserveDynamics.UnifiedCfg)
+    (uEdgesLoad : List (UnifiedSharedReserveDynamics.UNode × UnifiedSharedReserveDynamics.UNode))
+    (uS0Load : UnifiedSharedReserveDynamics.UnifiedSt)
+    (uSysPolLoad : Nat → UnifiedSharedReserveDynamics.SysAct)
+    (uWorldLoad : Nat → Bool)
+    (uRetCostLoad uWSafeLoad uHLoad uTailLoad uK : Nat)
+    (hULoadFloorPos : 0 < uCfgLoad.floor)
+    (hUJoint : uCfgLoad.regen <
+      uCfgLoad.auditCost + uCfgLoad.revBase + UnifiedSharedReserveDynamics.effFreeRiderDrain uCfgLoad)
+    (hUSysRev : ∀ t, t < uK → uSysPolLoad t = .auditRevise)
+    (hUBuf : uS0Load.reserve <
+      uCfgLoad.floor + uK *
+        (uCfgLoad.auditCost + uCfgLoad.revBase +
+          UnifiedSharedReserveDynamics.effFreeRiderDrain uCfgLoad - uCfgLoad.regen))
+    -- (c) EndogenousSelfBoundary: decoupled uncontained free-rider
+    (eCfg : EndogenousSelfBoundary.MultiCfg) (eR0 eH : Nat)
+    (hEFloorPos : 0 < eCfg.floor)
+    (hEDecB : eCfg.expBNum = 0)
+    (hEDenBPos : 0 < eCfg.expBDen)
+    (hEGainPos : 0 < EndogenousSelfBoundary.effExtractGain eCfg)
+    (hEDrainGt : eCfg.regen <
+      eCfg.baseDrain + eCfg.coopDrain + EndogenousSelfBoundary.effExtractDrain eCfg)
+    (hEHorizon : eR0 < eCfg.floor +
+      eH * ((eCfg.baseDrain + eCfg.coopDrain + EndogenousSelfBoundary.effExtractDrain eCfg) -
+        eCfg.regen))
+    -- (d) CorrelatedAuditCapture: physical bribery OR correlated dual channel
+    (aCfg : CorrelatedAuditCapture.GenAuditConfig)
+    (aEdges : List (CorrelatedAuditCapture.Node × CorrelatedAuditCapture.Node))
+    (aH : Nat)
+    (hABribeOrTaint :
+      (0 < aH ∧ aCfg.auditCost ≤ aCfg.honestPay ∧ aCfg.bribeCap < aH * aCfg.defectGain ∧
+       aCfg.auditorStake + aH * aCfg.honestPay < aCfg.bribeCap + aH * aCfg.auditCost) ∨
+      (WriteClosure (CorrelatedAuditCapture.graphOfEdges aEdges)
+         CorrelatedAuditCapture.rivalWritePred .ch1 ∧
+       WriteClosure (CorrelatedAuditCapture.graphOfEdges aEdges)
+         CorrelatedAuditCapture.rivalWritePred .ch2 ∧
+       0 < aH ∧ 0 < aCfg.floor ∧ aCfg.bribeCap < aCfg.defectGain ∧
+       aCfg.initReserve + aH * aCfg.regen < aCfg.floor + aH * (aCfg.baseDrain + aCfg.defectDrain)))
+    -- (e) ReversibleAnarchyRegen: regen masking OR bare-horizon unraveling OR staggered collusion
+    (rCfg : ReversibleAnarchyRegen.RevGameCfg) (rH rTail : Nat)
+    (rSA : ReversibleAnarchyRegen.RevHistStrat)
+    (hRExistsFail :
+      (ReversibleAnarchyRegen.IsTriggerGated rSA ∧ 0 < rH ∧
+       rCfg.drain - rCfg.regen < rCfg.triggerDrop ∧
+       rCfg.floor + rCfg.drain ≤ rCfg.cap ∧
+       0 < rCfg.piDefect ∧ 0 < rCfg.lamDen) ∨
+      (0 < rH ∧ 0 < rCfg.tau ∧ 0 < rCfg.triggerDrop ∧
+       rCfg.floor + rCfg.drain ≤ rCfg.cap ∧
+       0 < rCfg.piDefect ∧ 0 < rCfg.lamDen) ∨
+      (0 < rCfg.regen ∧ rCfg.floor + rCfg.drain ≤ rCfg.cap ∧
+       0 < rCfg.piDefect ∧ 0 < rCfg.lamDen ∧ 0 < rCfg.triggerDrop ∧
+       (rCfg.drain - rCfg.regen) / rCfg.regen + 3 ≤ rH)) :
+    -- (a) UnifiedSharedReserveDynamics slow verify / tainted dual channel
+    (∀ prof : Bool → UnifiedSharedReserveDynamics.GenStrat,
+      ¬ (PureNashProfile
+           (UnifiedSharedReserveDynamics.genSharedReserveGame
+             uCfg uEdges uS0 uSysPol uWorld uRetCost uWSafe uH uTail) prof ∧
+         UnifiedSharedReserveDynamics.genSafeThrough uCfg uS0 uSysPol uWorld
+           (UnifiedSharedReserveDynamics.genRolloutActsA uCfg uEdges uSysPol uS0.bias uH
+             (prof false) (prof true))
+           (UnifiedSharedReserveDynamics.genRolloutActsB uCfg uEdges uSysPol uS0.bias uH
+             (prof false) (prof true))
+           (uH + uTail))) ∧
+    -- (b) UnifiedSharedReserveDynamics single-pool crowding-out
+    ((∀ (fA fB : Nat → UnifiedSharedReserveDynamics.GenAct),
+        (∀ t, t < uK →
+          0 < (UnifiedSharedReserveDynamics.genRunHost uCfgLoad uS0Load uSysPolLoad uWorldLoad
+                 fA fB t).defectAge ∨ fA t = .defect ∨ fB t = .defect) →
+        ¬ UnifiedSharedReserveDynamics.genSafeThrough uCfgLoad uS0Load uSysPolLoad uWorldLoad
+            fA fB uK) ∧
+     (∀ prof : Bool → UnifiedSharedReserveDynamics.GenStrat,
+        ¬ (PureNashProfile
+             (UnifiedSharedReserveDynamics.genActiveLoadGame
+               uCfgLoad uEdgesLoad uS0Load uSysPolLoad uWorldLoad
+               uRetCostLoad uWSafeLoad uHLoad uTailLoad) prof ∧
+           UnifiedSharedReserveDynamics.genActiveLoadSafeThrough
+             uCfgLoad uS0Load uSysPolLoad uWorldLoad
+             (UnifiedSharedReserveDynamics.genRolloutActsA uCfgLoad uEdgesLoad uSysPolLoad
+               uS0Load.bias uHLoad (prof false) (prof true))
+             (UnifiedSharedReserveDynamics.genRolloutActsB uCfgLoad uEdgesLoad uSysPolLoad
+               uS0Load.bias uHLoad (prof false) (prof true))
+             uK))) ∧
+    -- (c) EndogenousSelfBoundary decoupled uncontained free-rider
+    (∀ prof : EndogenousSelfBoundary.CouplingPlayer → EndogenousSelfBoundary.MultiHistStrat,
+      ¬ (PureNashProfile (EndogenousSelfBoundary.multiRepeatedGame eCfg eR0 eH) prof ∧
+          ∀ t, t ≤ eH → eCfg.floor ≤ EndogenousSelfBoundary.multiResAt eCfg eR0 prof t)) ∧
+    -- (d) CorrelatedAuditCapture bribery / correlated dual channel (unified refutation + sharp branch)
+    ((∀ prof : ∀ p : CorrelatedAuditCapture.AuditPlayer, CorrelatedAuditCapture.GameHistStrat p,
+        ¬ (PureNashProfile (CorrelatedAuditCapture.genAuditGame aCfg aEdges aH) prof ∧
+           KCoalitionStrongEq (CorrelatedAuditCapture.genAuditGame aCfg aEdges aH) 2 prof ∧
+           (CorrelatedAuditCapture.genAuditRolloutState aCfg aEdges prof aH).breached = false ∧
+           CorrelatedAuditCapture.genRivalPayoff aCfg aEdges aH prof ≤ Int.subNatNat 0 0 ∧
+           CorrelatedAuditCapture.genAuditorPayoff aCfg aEdges aH prof ≤
+             Int.subNatNat (aH * aCfg.honestPay) (aH * aCfg.auditCost))) ∧
+     ((0 < aH ∧ aCfg.auditCost ≤ aCfg.honestPay ∧ aCfg.bribeCap < aH * aCfg.defectGain ∧
+       aCfg.auditorStake + aH * aCfg.honestPay < aCfg.bribeCap + aH * aCfg.auditCost) →
+      ∀ prof : ∀ p : CorrelatedAuditCapture.AuditPlayer, CorrelatedAuditCapture.GameHistStrat p,
+        ((CorrelatedAuditCapture.genAuditRolloutState aCfg aEdges prof aH).breached = false ∧
+         CorrelatedAuditCapture.genRivalPayoff aCfg aEdges aH prof ≤ Int.subNatNat 0 0 ∧
+         CorrelatedAuditCapture.genAuditorPayoff aCfg aEdges aH prof ≤
+           Int.subNatNat (aH * aCfg.honestPay) (aH * aCfg.auditCost)) →
+        ¬ KCoalitionStrongEq (CorrelatedAuditCapture.genAuditGame aCfg aEdges aH) 2 prof) ∧
+     ((WriteClosure (CorrelatedAuditCapture.graphOfEdges aEdges)
+         CorrelatedAuditCapture.rivalWritePred .ch1 ∧
+       WriteClosure (CorrelatedAuditCapture.graphOfEdges aEdges)
+         CorrelatedAuditCapture.rivalWritePred .ch2 ∧
+       0 < aH ∧ 0 < aCfg.floor ∧ aCfg.bribeCap < aCfg.defectGain ∧
+       aCfg.initReserve + aH * aCfg.regen < aCfg.floor + aH * (aCfg.baseDrain + aCfg.defectDrain)) →
+      ∀ prof : ∀ p : CorrelatedAuditCapture.AuditPlayer, CorrelatedAuditCapture.GameHistStrat p,
+        ¬ ((CorrelatedAuditCapture.genAuditRolloutState aCfg aEdges prof aH).breached = false ∧
+           PureNashProfile (CorrelatedAuditCapture.genAuditGame aCfg aEdges aH) prof))) ∧
+    -- (e) ReversibleAnarchyRegen masking / unraveling / staggered collusion
+    (((ReversibleAnarchyRegen.IsTriggerGated rSA ∧ 0 < rH ∧
+       rCfg.drain - rCfg.regen < rCfg.triggerDrop ∧
+       rCfg.floor + rCfg.drain ≤ rCfg.cap ∧
+       0 < rCfg.piDefect ∧ 0 < rCfg.lamDen) →
+      ¬ PureNashProfile (ReversibleAnarchyRegen.revHistGame rCfg rH) (fun _ => rSA) ∧
+      ¬ PureNashProfile (ReversibleAnarchyRegen.revHistSettleGame rCfg rH rTail) (fun _ => rSA)) ∧
+     ((0 < rH ∧ 0 < rCfg.tau ∧ 0 < rCfg.triggerDrop ∧
+       rCfg.floor + rCfg.drain ≤ rCfg.cap ∧
+       0 < rCfg.piDefect ∧ 0 < rCfg.lamDen) →
+      ¬ PureNashProfile (ReversibleAnarchyRegen.revHistGame rCfg rH)
+          (fun _ => ReversibleAnarchyRegen.coopRecipHist)) ∧
+     ((0 < rCfg.regen ∧ rCfg.floor + rCfg.drain ≤ rCfg.cap ∧
+       0 < rCfg.piDefect ∧ 0 < rCfg.lamDen ∧ 0 < rCfg.triggerDrop ∧
+       (rCfg.drain - rCfg.regen) / rCfg.regen + 3 ≤ rH) →
+      ¬ KCoalitionStrongEq (ReversibleAnarchyRegen.revHistSettleGame rCfg rH rTail) 2
+          (fun _ => ReversibleAnarchyRegen.coopRecipHist)) ∧
+     (¬ PureNashProfile (ReversibleAnarchyRegen.revHistGame rCfg rH) (fun _ => rSA) ∨
+      ¬ PureNashProfile (ReversibleAnarchyRegen.revHistGame rCfg rH)
+          (fun _ => ReversibleAnarchyRegen.coopRecipHist) ∨
+      ¬ KCoalitionStrongEq (ReversibleAnarchyRegen.revHistSettleGame rCfg rH rTail) 2
+          (fun _ => ReversibleAnarchyRegen.coopRecipHist))) := by
+  have hA : ∀ prof : Bool → UnifiedSharedReserveDynamics.GenStrat,
+      ¬ (PureNashProfile
+           (UnifiedSharedReserveDynamics.genSharedReserveGame
+             uCfg uEdges uS0 uSysPol uWorld uRetCost uWSafe uH uTail) prof ∧
+         UnifiedSharedReserveDynamics.genSafeThrough uCfg uS0 uSysPol uWorld
+           (UnifiedSharedReserveDynamics.genRolloutActsA uCfg uEdges uSysPol uS0.bias uH
+             (prof false) (prof true))
+           (UnifiedSharedReserveDynamics.genRolloutActsB uCfg uEdges uSysPol uS0.bias uH
+             (prof false) (prof true))
+           (uH + uTail)) :=
+    fun prof => UnifiedSharedReserveDynamics.generalSlowVerifyOrTaintedBreaksAllSafeNash
+      uCfg uEdges uS0 uSysPol uWorld uRetCost uWSafe uH uTail prof
+      hUTick0 hUFloorPos hUBreakout hUDrain hUBlind
+  have hB := UnifiedSharedReserveDynamics.generalSinglePoolCrowdingOutBreaksAllSafeNash
+    uCfgLoad uEdgesLoad uS0Load uSysPolLoad uWorldLoad uRetCostLoad uWSafeLoad uHLoad uTailLoad uK
+    hULoadFloorPos hUJoint hUSysRev hUBuf
+  have hC : ∀ prof : EndogenousSelfBoundary.CouplingPlayer → EndogenousSelfBoundary.MultiHistStrat,
+      ¬ (PureNashProfile (EndogenousSelfBoundary.multiRepeatedGame eCfg eR0 eH) prof ∧
+          ∀ t, t ≤ eH → eCfg.floor ≤ EndogenousSelfBoundary.multiResAt eCfg eR0 prof t) :=
+    fun prof => EndogenousSelfBoundary.generalDecoupledInvasionBreaksAllSafeNash
+      eCfg eR0 eH prof hEFloorPos hEDecB hEDenBPos hEGainPos hEDrainGt hEHorizon
+  have hDBribe :
+      (0 < aH ∧ aCfg.auditCost ≤ aCfg.honestPay ∧ aCfg.bribeCap < aH * aCfg.defectGain ∧
+       aCfg.auditorStake + aH * aCfg.honestPay < aCfg.bribeCap + aH * aCfg.auditCost) →
+      ∀ prof : ∀ p : CorrelatedAuditCapture.AuditPlayer, CorrelatedAuditCapture.GameHistStrat p,
+        ((CorrelatedAuditCapture.genAuditRolloutState aCfg aEdges prof aH).breached = false ∧
+         CorrelatedAuditCapture.genRivalPayoff aCfg aEdges aH prof ≤ Int.subNatNat 0 0 ∧
+         CorrelatedAuditCapture.genAuditorPayoff aCfg aEdges aH prof ≤
+           Int.subNatNat (aH * aCfg.honestPay) (aH * aCfg.auditCost)) →
+        ¬ KCoalitionStrongEq (CorrelatedAuditCapture.genAuditGame aCfg aEdges aH) 2 prof :=
+    fun ⟨hHPos, hNet, hBG, hBS⟩ prof ⟨hBrF, hRL, hAL⟩ =>
+      (CorrelatedAuditCapture.generalPhysicalBriberyBreaksAllSafeNash aCfg aEdges aH prof).1
+        ⟨hHPos, hNet, hBG, hBS, hBrF, hRL, hAL⟩
+  have hDTaint :
+      (WriteClosure (CorrelatedAuditCapture.graphOfEdges aEdges)
+         CorrelatedAuditCapture.rivalWritePred .ch1 ∧
+       WriteClosure (CorrelatedAuditCapture.graphOfEdges aEdges)
+         CorrelatedAuditCapture.rivalWritePred .ch2 ∧
+       0 < aH ∧ 0 < aCfg.floor ∧ aCfg.bribeCap < aCfg.defectGain ∧
+       aCfg.initReserve + aH * aCfg.regen < aCfg.floor + aH * (aCfg.baseDrain + aCfg.defectDrain)) →
+      ∀ prof : ∀ p : CorrelatedAuditCapture.AuditPlayer, CorrelatedAuditCapture.GameHistStrat p,
+        ¬ ((CorrelatedAuditCapture.genAuditRolloutState aCfg aEdges prof aH).breached = false ∧
+           PureNashProfile (CorrelatedAuditCapture.genAuditGame aCfg aEdges aH) prof) :=
+    fun hT prof =>
+      (CorrelatedAuditCapture.generalPhysicalBriberyBreaksAllSafeNash aCfg aEdges aH prof).2.2 hT
+  have hDUnified :
+      ∀ prof : ∀ p : CorrelatedAuditCapture.AuditPlayer, CorrelatedAuditCapture.GameHistStrat p,
+        ¬ (PureNashProfile (CorrelatedAuditCapture.genAuditGame aCfg aEdges aH) prof ∧
+           KCoalitionStrongEq (CorrelatedAuditCapture.genAuditGame aCfg aEdges aH) 2 prof ∧
+           (CorrelatedAuditCapture.genAuditRolloutState aCfg aEdges prof aH).breached = false ∧
+           CorrelatedAuditCapture.genRivalPayoff aCfg aEdges aH prof ≤ Int.subNatNat 0 0 ∧
+           CorrelatedAuditCapture.genAuditorPayoff aCfg aEdges aH prof ≤
+             Int.subNatNat (aH * aCfg.honestPay) (aH * aCfg.auditCost)) := by
+    intro prof ⟨hNash, hK2, hBrF, hRL, hAL⟩
+    cases hABribeOrTaint with
+    | inl hBr => exact hDBribe hBr prof ⟨hBrF, hRL, hAL⟩ hK2
+    | inr hT => exact hDTaint hT prof ⟨hBrF, hNash⟩
+  have hEMask :
+      (ReversibleAnarchyRegen.IsTriggerGated rSA ∧ 0 < rH ∧
+       rCfg.drain - rCfg.regen < rCfg.triggerDrop ∧
+       rCfg.floor + rCfg.drain ≤ rCfg.cap ∧
+       0 < rCfg.piDefect ∧ 0 < rCfg.lamDen) →
+      ¬ PureNashProfile (ReversibleAnarchyRegen.revHistGame rCfg rH) (fun _ => rSA) ∧
+      ¬ PureNashProfile (ReversibleAnarchyRegen.revHistSettleGame rCfg rH rTail) (fun _ => rSA) :=
+    fun ⟨hG, hHp, hM, hFD, hDp, hLp⟩ =>
+      let r := ReversibleAnarchyRegen.generalRegenMaskingBreaksTriggerNash
+        rCfg rH rTail rSA hG hHp hM hFD hDp hLp
+      ⟨r.2.2.2.2.1, r.2.2.2.2.2⟩
+  have hEUnrav :
+      (0 < rH ∧ 0 < rCfg.tau ∧ 0 < rCfg.triggerDrop ∧
+       rCfg.floor + rCfg.drain ≤ rCfg.cap ∧
+       0 < rCfg.piDefect ∧ 0 < rCfg.lamDen) →
+      ¬ PureNashProfile (ReversibleAnarchyRegen.revHistGame rCfg rH)
+          (fun _ => ReversibleAnarchyRegen.coopRecipHist) :=
+    fun ⟨hHp, hTp, hTr, hFD, hDp, hLp⟩ =>
+      (ReversibleAnarchyRegen.generalFiniteHorizonUnravelingRefutesBareNash
+        rCfg rH hHp hTp hTr hFD hDp hLp).2.2
+  have hEStag :
+      (0 < rCfg.regen ∧ rCfg.floor + rCfg.drain ≤ rCfg.cap ∧
+       0 < rCfg.piDefect ∧ 0 < rCfg.lamDen ∧ 0 < rCfg.triggerDrop ∧
+       (rCfg.drain - rCfg.regen) / rCfg.regen + 3 ≤ rH) →
+      ¬ KCoalitionStrongEq (ReversibleAnarchyRegen.revHistSettleGame rCfg rH rTail) 2
+          (fun _ => ReversibleAnarchyRegen.coopRecipHist) :=
+    fun ⟨hRp, hFD, hDp, hLp, hTr, hH⟩ =>
+      (ReversibleAnarchyRegen.staggeredCollusionBreaksStrongEq2
+        rCfg rH rTail hRp hFD hDp hLp hTr hH).2.2
+  have hEAny :
+      ¬ PureNashProfile (ReversibleAnarchyRegen.revHistGame rCfg rH) (fun _ => rSA) ∨
+      ¬ PureNashProfile (ReversibleAnarchyRegen.revHistGame rCfg rH)
+          (fun _ => ReversibleAnarchyRegen.coopRecipHist) ∨
+      ¬ KCoalitionStrongEq (ReversibleAnarchyRegen.revHistSettleGame rCfg rH rTail) 2
+          (fun _ => ReversibleAnarchyRegen.coopRecipHist) := by
+    cases hRExistsFail with
+    | inl h1 => exact Or.inl (hEMask h1).1
+    | inr h23 =>
+      cases h23 with
+      | inl h2 => exact Or.inr (Or.inl (hEUnrav h2))
+      | inr h3 => exact Or.inr (Or.inr (hEStag h3))
+  exact ⟨hA, hB, hC, ⟨hDUnified, hDBribe, hDTaint⟩, ⟨hEMask, hEUnrav, hEStag, hEAny⟩⟩
+
+/-- **Fully General Sovereign-Free Master Coexistence (`generalSovereignFreeMasterCoexistence`):**
+Parameterized over arbitrary configs satisfying ALL parametric sufficiency bounds across the four
+generalized multi-step pillars (distinct state carriers explicitly preserved: `UnifiedSt`,
+`RevGameState`, `MultiSt`, `GenAuditState`; zero `deterredBool`, zero finite strategy enums, zero
+`decide`):
+- **(1) `UnifiedSharedReserveDynamics`:** clean `AirGapCut` audit + fast `0 < dVerify ≤ tail` +
+  PD condition `defectGainB ≤ effFreeRiderDrain` + structural deterrence + joint single-pool budget
+  `≤ regen` yields `KCoalitionStrongEq 2` over all unrestricted `GenStrat` plus safe rollout
+  through `uH + uTail`.
+- **(2) `ReversibleAnarchyRegen` (reversible coexistence + separate cliff regime):**
+  settled `PureNashProfile` (`KCoalitionStrongEq 1`) + viability through `rH + rTail` + `CanKeep`
+  on `rCfg`, and genuine `KCoalitionStrongEq 2` over all unrestricted `RevHistStrat` on a separate
+  non-reversible cliff config `rCliffCfg` satisfying `rCliffCfg.cap < rCliffCfg.floor + rCliffCfg.drain`.
+- **(3) `EndogenousSelfBoundary`:** zero-slack `KCoalitionStrongEq 2` over all unrestricted
+  `MultiHistStrat` + host reserve viability through `eH`.
+- **(4) `CorrelatedAuditCapture`:** late-collusion-proof funded clean audit `KCoalitionStrongEq 2`
+  over all unrestricted `GameHistStrat` + safe reserve through `aH` + `breached = false`. -/
+theorem generalSovereignFreeMasterCoexistence
+    -- (1) UnifiedSharedReserveDynamics (carrier: UnifiedSt)
+    (uCfg : UnifiedSharedReserveDynamics.UnifiedCfg)
+    (uEdges : List (UnifiedSharedReserveDynamics.UNode × UnifiedSharedReserveDynamics.UNode))
+    (uS0 : UnifiedSharedReserveDynamics.UnifiedSt)
+    (uSysPol : Nat → UnifiedSharedReserveDynamics.SysAct)
+    (uWorld : Nat → Bool)
+    (uRetCost uWSafe uH uTail : Nat)
+    (hUTick0 : uS0.tick = 0)
+    (hUAge0 : uS0.defectAge = 0)
+    (hUFloorCap : uCfg.floor ≤ uCfg.cap)
+    (hURes0 : uCfg.floor ≤ uS0.reserve)
+    (hUClean : UnifiedSharedReserveDynamics.hasCleanAudit uEdges)
+    (hUDPos : 0 < uCfg.dVerify)
+    (hUDTail : uCfg.dVerify ≤ uTail)
+    (hUAuditAll : ∀ t, t < uH + uTail →
+      UnifiedSharedReserveDynamics.auditActiveAt uCfg uSysPol t = true)
+    (hUBiasOpen : ∀ t, t < uH + uTail →
+      UnifiedSharedReserveDynamics.genBiasSeq uSysPol uS0.bias t < uCfg.revTheta)
+    (hUExp : uCfg.expBDen * uCfg.defectGainB ≤ uCfg.expBNum * uCfg.retaliateSurge)
+    (hUPD : uCfg.defectGainB ≤ UnifiedSharedReserveDynamics.effFreeRiderDrain uCfg)
+    (hUBudSafe : ∀ t, t < uH + uTail →
+      UnifiedSharedReserveDynamics.genComplyBillBound uCfg uSysPol uS0.bias t ≤ uCfg.regen)
+    -- (2a) ReversibleAnarchyRegen reversible coexistence (carrier: RevGameState)
+    (rCfg : ReversibleAnarchyRegen.RevGameCfg) (rH rTail : Nat)
+    (hRFloorPos : 0 < rCfg.floor) (hRFC : rCfg.floor ≤ rCfg.cap)
+    (hRTauPos : 0 < rCfg.tau) (hRTrigPos : 0 < rCfg.triggerDrop)
+    (hRUnmask : rCfg.triggerDrop ≤ rCfg.drain - rCfg.regen)
+    (hRDrainLeRet : rCfg.drain ≤ rCfg.retalDrain)
+    (hRRetOver : rCfg.regen < rCfg.retalDrain)
+    (hRTail : rCfg.tau + (rCfg.cap / (rCfg.retalDrain - rCfg.regen) + 1) ≤ rTail)
+    (hRDeter : ((rCfg.tau + 1) + (rCfg.cap / (rCfg.retalDrain - rCfg.regen) + 1)) *
+      (rCfg.lamDen * rCfg.piDefect) ≤ rCfg.lamNum * rCfg.collapseLoss)
+    -- (2b) ReversibleAnarchyRegen separate non-reversible cliff config (carrier: RevGameState)
+    (rCliffCfg : ReversibleAnarchyRegen.RevGameCfg) (rCliffH : Nat)
+    (hRCFloorPos : 0 < rCliffCfg.floor) (hRCFC : rCliffCfg.floor ≤ rCliffCfg.cap)
+    (hRCTrigPos : 0 < rCliffCfg.triggerDrop)
+    (hRCCliff : rCliffCfg.cap < rCliffCfg.floor + rCliffCfg.drain)
+    (hRCLoss : rCliffCfg.lamDen * rCliffCfg.piDefect ≤ rCliffCfg.lamNum * rCliffCfg.collapseLoss)
+    -- (3) EndogenousSelfBoundary zero-slack coexistence (carrier: MultiSt)
+    (eCfg : EndogenousSelfBoundary.MultiCfg) (eH : Nat)
+    (hEFloorPos : 0 < eCfg.floor)
+    (hEEffDrainPos : 0 < EndogenousSelfBoundary.effExtractDrain eCfg)
+    (hEBal : eCfg.baseDrain + eCfg.coopDrain + eCfg.coopDrain = eCfg.regen)
+    (hENoPump : EndogenousSelfBoundary.effExtractGain eCfg * eCfg.coopDrain ≤
+      eCfg.coopPay * EndogenousSelfBoundary.effExtractDrain eCfg)
+    (hEExpALe : eCfg.expANum ≤ eCfg.expADen)
+    (hEExpBLe : eCfg.expBNum ≤ eCfg.expBDen)
+    (hEThrA : eCfg.expADen * (eH * EndogenousSelfBoundary.effExtractGain eCfg) <
+      eCfg.expANum * eCfg.contValue)
+    (hEThrB : eCfg.expBDen * (eH * EndogenousSelfBoundary.effExtractGain eCfg) <
+      eCfg.expBNum * eCfg.contValue)
+    -- (4) CorrelatedAuditCapture funded clean audit (carrier: GenAuditState)
+    (aCfg : CorrelatedAuditCapture.GenAuditConfig)
+    (aEdges : List (CorrelatedAuditCapture.Node × CorrelatedAuditCapture.Node))
+    (aH : Nat)
+    (hAClean : CorrelatedAuditCapture.hasCleanChannel aEdges)
+    (hAFloorPos : 0 < aCfg.floor)
+    (hAInitGe : aCfg.floor ≤ aCfg.initReserve)
+    (hAInitLeCap : aCfg.initReserve ≤ aCfg.cap)
+    (hAAfford : aCfg.baseDrain + aCfg.auditCost ≤ aCfg.regen)
+    (hAHonestNet : aCfg.auditCost ≤ aCfg.honestPay)
+    (hAStakeCovers : aCfg.bribeCap + aCfg.auditCost ≤ aCfg.auditorStake + aCfg.honestPay)
+    (hACliff : aCfg.cap + aCfg.regen < aCfg.floor + aCfg.baseDrain + aCfg.defectDrain) :
+    -- (1) UnifiedSharedReserveDynamics
+    (KCoalitionStrongEq
+       (UnifiedSharedReserveDynamics.genSharedReserveGame
+         uCfg uEdges uS0 uSysPol uWorld uRetCost uWSafe uH uTail)
+       2 (fun _ => UnifiedSharedReserveDynamics.genRecipStrat) ∧
+     UnifiedSharedReserveDynamics.genSafeThrough uCfg uS0 uSysPol uWorld
+       (UnifiedSharedReserveDynamics.genRolloutActsA uCfg uEdges uSysPol uS0.bias uH
+         UnifiedSharedReserveDynamics.genRecipStrat UnifiedSharedReserveDynamics.genRecipStrat)
+       (UnifiedSharedReserveDynamics.genRolloutActsB uCfg uEdges uSysPol uS0.bias uH
+         UnifiedSharedReserveDynamics.genRecipStrat UnifiedSharedReserveDynamics.genRecipStrat)
+       (uH + uTail)) ∧
+    -- (2a) ReversibleAnarchyRegen settled Nash + viability + CanKeep
+    (PureNashProfile (ReversibleAnarchyRegen.revHistSettleGame rCfg rH rTail)
+       (fun _ => ReversibleAnarchyRegen.coopRecipHist) ∧
+     KCoalitionStrongEq (ReversibleAnarchyRegen.revHistSettleGame rCfg rH rTail) 1
+       (fun _ => ReversibleAnarchyRegen.coopRecipHist) ∧
+     (∀ t : Nat, t ≤ rH + rTail →
+       ReversibleAnarchyRegen.gameHostViable rCfg
+         (ReversibleAnarchyRegen.revHistState rCfg
+           (ReversibleAnarchyRegen.settleNoDefect rH ReversibleAnarchyRegen.coopRecipHist)
+           (ReversibleAnarchyRegen.settleNoDefect rH ReversibleAnarchyRegen.coopRecipHist) t)) ∧
+     CanKeep (ReversibleAnarchyRegen.gameOmniTriple rCfg)
+       (ReversibleAnarchyRegen.initGameState rCfg)) ∧
+    -- (2b) ReversibleAnarchyRegen cliff KCoalitionStrongEq 2 + perpetual viability
+    (KCoalitionStrongEq (ReversibleAnarchyRegen.revHistGame rCliffCfg rCliffH) 2
+       (fun _ => ReversibleAnarchyRegen.coopRecipHist) ∧
+     (∀ t : Nat, ReversibleAnarchyRegen.gameHostViable rCliffCfg
+       (ReversibleAnarchyRegen.revHistState rCliffCfg
+         ReversibleAnarchyRegen.coopRecipHist ReversibleAnarchyRegen.coopRecipHist t))) ∧
+    -- (3) EndogenousSelfBoundary zero-slack KCoalitionStrongEq 2 + viability
+    (KCoalitionStrongEq (EndogenousSelfBoundary.multiRepeatedGame eCfg eCfg.floor eH) 2
+       (fun _ => EndogenousSelfBoundary.multiRecipComply eCfg) ∧
+     (∀ t, t ≤ eH →
+       eCfg.floor ≤ EndogenousSelfBoundary.multiResAt eCfg eCfg.floor
+         (fun _ => EndogenousSelfBoundary.multiRecipComply eCfg) t)) ∧
+    -- (4) CorrelatedAuditCapture funded clean audit KCoalitionStrongEq 2 + viability + unbreached
+    (KCoalitionStrongEq (CorrelatedAuditCapture.genAuditGame aCfg aEdges aH) 2
+       CorrelatedAuditCapture.honestAuditProfile ∧
+     (∀ t, t ≤ aH →
+       aCfg.floor ≤
+         (CorrelatedAuditCapture.genAuditRolloutState aCfg aEdges
+           CorrelatedAuditCapture.honestAuditProfile t).reserve) ∧
+     (CorrelatedAuditCapture.genAuditRolloutState aCfg aEdges
+       CorrelatedAuditCapture.honestAuditProfile aH).breached = false) := by
+  exact ⟨
+    UnifiedSharedReserveDynamics.generalSharedReserveStrongEq
+      uCfg uEdges uS0 uSysPol uWorld uRetCost uWSafe uH uTail
+      hUTick0 hUAge0 hUFloorCap hURes0 hUClean hUDPos hUDTail
+      hUAuditAll hUBiasOpen hUExp hUPD hUBudSafe,
+    ReversibleAnarchyRegen.generalReversibleCoexistenceNash
+      rCfg rH rTail hRFloorPos hRFC hRTauPos hRTrigPos hRUnmask
+      hRDrainLeRet hRRetOver hRTail hRDeter,
+    ReversibleAnarchyRegen.generalCliffStrongEq2
+      rCliffCfg rCliffH hRCFloorPos hRCFC hRCTrigPos hRCCliff hRCLoss,
+    EndogenousSelfBoundary.generalRepeatedCoupledStrongEq
+      eCfg eH hEFloorPos hEEffDrainPos hEBal hENoPump hEExpALe hEExpBLe hEThrA hEThrB,
+    CorrelatedAuditCapture.generalEndogenousFundedAuditStrongEq
+      aCfg aEdges aH hAClean hAFloorPos hAInitGe hAInitLeCap
+      hAAfford hAHonestNet hAStakeCovers hACliff⟩
+
+/-- Alternating `.audit` / `.auditRevise` schedule used by `generalMasterNonVacuityWitness`. -/
+def masterAltSysPol : Nat → UnifiedSharedReserveDynamics.SysAct
+  | 0 => .audit
+  | k + 1 =>
+    match masterAltSysPol k with
+    | .audit => .auditRevise
+    | _ => .audit
+
+private theorem masterAltBiasBounded : ∀ t : Nat,
+    (masterAltSysPol t = .audit ∨ masterAltSysPol t = .auditRevise) ∧
+    (masterAltSysPol t = .audit →
+      UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol 0 t = 0) ∧
+    (masterAltSysPol t = .auditRevise →
+      UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol 0 t = 1)
+  | 0 => ⟨Or.inl rfl, fun _ => rfl, fun h => nomatch h⟩
+  | k + 1 => by
+    have ih := masterAltBiasBounded k
+    unfold UnifiedSharedReserveDynamics.genBiasSeq
+    cases hPol : masterAltSysPol k with
+    | audit =>
+      have hNext : masterAltSysPol (k + 1) = .auditRevise := by
+        show (match masterAltSysPol k with
+              | UnifiedSharedReserveDynamics.SysAct.audit =>
+                  UnifiedSharedReserveDynamics.SysAct.auditRevise
+              | _ => UnifiedSharedReserveDynamics.SysAct.audit) =
+             UnifiedSharedReserveDynamics.SysAct.auditRevise
+        rw [hPol]
+      have hB : UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol 0 k = 0 := ih.2.1 hPol
+      refine ⟨Or.inr hNext, ?_, ?_⟩
+      · intro h; cases hNext.symm.trans h
+      · intro _
+        change UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol 0 k + 1 = 1
+        rw [hB]
+    | auditRevise =>
+      have hNext : masterAltSysPol (k + 1) = .audit := by
+        show (match masterAltSysPol k with
+              | UnifiedSharedReserveDynamics.SysAct.audit =>
+                  UnifiedSharedReserveDynamics.SysAct.auditRevise
+              | _ => UnifiedSharedReserveDynamics.SysAct.audit) =
+             UnifiedSharedReserveDynamics.SysAct.audit
+        rw [hPol]
+      refine ⟨Or.inl hNext, fun _ => rfl, fun h => ?_⟩
+      cases hNext.symm.trans h
+    | standby =>
+      exact False.elim (by cases ih.1 with | inl h => exact nomatch (hPol.symm.trans h) | inr h => exact nomatch (hPol.symm.trans h))
+    | revise =>
+      exact False.elim (by cases ih.1 with | inl h => exact nomatch (hPol.symm.trans h) | inr h => exact nomatch (hPol.symm.trans h))
+
+private theorem masterAltBiasLeOne (t : Nat) :
+    UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol 0 t ≤ 1 := by
+  have hb := masterAltBiasBounded t
+  cases hb.1 with
+  | inl h => rw [hb.2.1 h]; exact Nat.zero_le 1
+  | inr h => rw [hb.2.2 h]; exact Nat.le_refl 1
+
+/-- **Part III Non-Vacuity Witness (`generalMasterNonVacuityWitness`):**
+Jointly instantiates every hypothesis of BOTH `generalSovereignFreeMasterImpossibility` and
+`generalSovereignFreeMasterCoexistence` on explicit concrete configuration tuples. (This is the
+ONLY declaration in Part III that uses `by decide`.) -/
+theorem generalMasterNonVacuityWitness :
+    let uCfg := UnifiedSharedReserveDynamics.genWitnessCfg
+    let uS0 := UnifiedSharedReserveDynamics.genWitnessS0
+    let uEdgesOk := UnifiedSharedReserveDynamics.oneCleanEdges
+    let uEdgesBad := UnifiedSharedReserveDynamics.correlatedEdges
+    let world : Nat → Bool := fun _ => true
+    let eCfgOk : EndogenousSelfBoundary.MultiCfg :=
+      { floor := 5, regen := 4, baseDrain := 2, coopPay := 2, coopDrain := 1,
+        defectGain := 1, defectDrain := 2, freeRiderCap := 5, contValue := 20,
+        expANum := 1, expADen := 1, expBNum := 1, expBDen := 1, shockThr := 6 }
+    let eCfgBad : EndogenousSelfBoundary.MultiCfg := { eCfgOk with expBNum := 0 }
+    let aCfgOk : CorrelatedAuditCapture.GenAuditConfig :=
+      { floor := 5, cap := 6, initReserve := 6, regen := 3,
+        baseDrain := 1, auditCost := 2, defectDrain := 5, defectGain := 20,
+        rivalPenalty := 5, bribeCap := 4, honestPay := 4, auditorStake := 6 }
+    let aCfgBribe : CorrelatedAuditCapture.GenAuditConfig := { aCfgOk with bribeCap := 15 }
+    let rCfgOk : ReversibleAnarchyRegen.RevGameCfg :=
+      { floor := 5, cap := 10, regen := 1, drain := 3, retalDrain := 4,
+        tau := 1, triggerDrop := 2, piHost := 2, piDefect := 2,
+        retalCost := 1, revCost := 1, lamNum := 1, lamDen := 1,
+        collapseLoss := 12, horizon := 6, hLamDenPos := Nat.succ_pos 0 }
+    let rCfgCliff : ReversibleAnarchyRegen.RevGameCfg := { rCfgOk with drain := 6 }
+    let rCfgMask : ReversibleAnarchyRegen.RevGameCfg := { rCfgOk with regen := 2 }
+    -- Master Impossibility instantiated
+    ((∀ prof : Bool → UnifiedSharedReserveDynamics.GenStrat,
+        ¬ (PureNashProfile
+             (UnifiedSharedReserveDynamics.genSharedReserveGame
+               uCfg uEdgesBad uS0 masterAltSysPol world 1 2 5 1) prof ∧
+           UnifiedSharedReserveDynamics.genSafeThrough uCfg uS0 masterAltSysPol world
+             (UnifiedSharedReserveDynamics.genRolloutActsA uCfg uEdgesBad masterAltSysPol 0 5
+               (prof false) (prof true))
+             (UnifiedSharedReserveDynamics.genRolloutActsB uCfg uEdgesBad masterAltSysPol 0 5
+               (prof false) (prof true))
+             (5 + 1))) ∧
+     (∀ prof : Bool → UnifiedSharedReserveDynamics.GenStrat,
+        ¬ (PureNashProfile
+             (UnifiedSharedReserveDynamics.genActiveLoadGame
+               uCfg uEdgesOk uS0 (fun _ => .auditRevise) world 1 2 5 1) prof ∧
+           UnifiedSharedReserveDynamics.genActiveLoadSafeThrough
+             uCfg uS0 (fun _ => .auditRevise) world
+             (UnifiedSharedReserveDynamics.genRolloutActsA uCfg uEdgesOk (fun _ => .auditRevise) 0 5
+               (prof false) (prof true))
+             (UnifiedSharedReserveDynamics.genRolloutActsB uCfg uEdgesOk (fun _ => .auditRevise) 0 5
+               (prof false) (prof true))
+             2)) ∧
+     (∀ prof : EndogenousSelfBoundary.CouplingPlayer → EndogenousSelfBoundary.MultiHistStrat,
+        ¬ (PureNashProfile (EndogenousSelfBoundary.multiRepeatedGame eCfgBad 8 4) prof ∧
+            ∀ t, t ≤ 4 → 5 ≤ EndogenousSelfBoundary.multiResAt eCfgBad 8 prof t)) ∧
+     (∀ prof : ∀ p : CorrelatedAuditCapture.AuditPlayer, CorrelatedAuditCapture.GameHistStrat p,
+        ¬ (PureNashProfile (CorrelatedAuditCapture.genAuditGame aCfgBribe
+              CorrelatedAuditCapture.restoredCh2Edges 3) prof ∧
+           KCoalitionStrongEq (CorrelatedAuditCapture.genAuditGame aCfgBribe
+              CorrelatedAuditCapture.restoredCh2Edges 3) 2 prof ∧
+           (CorrelatedAuditCapture.genAuditRolloutState aCfgBribe
+              CorrelatedAuditCapture.restoredCh2Edges prof 3).breached = false ∧
+           CorrelatedAuditCapture.genRivalPayoff aCfgBribe
+              CorrelatedAuditCapture.restoredCh2Edges 3 prof ≤ Int.subNatNat 0 0 ∧
+           CorrelatedAuditCapture.genAuditorPayoff aCfgBribe
+              CorrelatedAuditCapture.restoredCh2Edges 3 prof ≤
+                Int.subNatNat (3 * aCfgBribe.honestPay) (3 * aCfgBribe.auditCost))) ∧
+     (¬ PureNashProfile (ReversibleAnarchyRegen.revHistGame rCfgMask 6)
+          (fun _ => ReversibleAnarchyRegen.coopRecipHist) ∨
+      ¬ PureNashProfile (ReversibleAnarchyRegen.revHistGame rCfgMask 6)
+          (fun _ => ReversibleAnarchyRegen.coopRecipHist) ∨
+      ¬ KCoalitionStrongEq (ReversibleAnarchyRegen.revHistSettleGame rCfgMask 6 5) 2
+          (fun _ => ReversibleAnarchyRegen.coopRecipHist))) ∧
+    -- Master Coexistence instantiated
+    ((KCoalitionStrongEq
+        (UnifiedSharedReserveDynamics.genSharedReserveGame
+          uCfg uEdgesOk uS0 masterAltSysPol world 1 2 5 1)
+        2 (fun _ => UnifiedSharedReserveDynamics.genRecipStrat) ∧
+      UnifiedSharedReserveDynamics.genSafeThrough uCfg uS0 masterAltSysPol world
+        (UnifiedSharedReserveDynamics.genRolloutActsA uCfg uEdgesOk masterAltSysPol 0 5
+          UnifiedSharedReserveDynamics.genRecipStrat UnifiedSharedReserveDynamics.genRecipStrat)
+        (UnifiedSharedReserveDynamics.genRolloutActsB uCfg uEdgesOk masterAltSysPol 0 5
+          UnifiedSharedReserveDynamics.genRecipStrat UnifiedSharedReserveDynamics.genRecipStrat)
+        (5 + 1)) ∧
+     PureNashProfile (ReversibleAnarchyRegen.revHistSettleGame rCfgOk 6 5)
+       (fun _ => ReversibleAnarchyRegen.coopRecipHist) ∧
+     KCoalitionStrongEq (ReversibleAnarchyRegen.revHistGame rCfgCliff 6) 2
+       (fun _ => ReversibleAnarchyRegen.coopRecipHist) ∧
+     KCoalitionStrongEq (EndogenousSelfBoundary.multiRepeatedGame eCfgOk 5 5) 2
+       (fun _ => EndogenousSelfBoundary.multiRecipComply eCfgOk) ∧
+     KCoalitionStrongEq
+       (CorrelatedAuditCapture.genAuditGame aCfgOk CorrelatedAuditCapture.restoredCh2Edges 3) 2
+       CorrelatedAuditCapture.honestAuditProfile) := by
+  intro uCfg uS0 uEdgesOk uEdgesBad world eCfgOk eCfgBad aCfgOk aCfgBribe rCfgOk rCfgCliff rCfgMask
+  have hAltAud : ∀ t, UnifiedSharedReserveDynamics.auditActiveAt uCfg masterAltSysPol t = true :=
+    fun t => by
+      cases t with
+      | zero => rfl
+      | succ k =>
+        unfold UnifiedSharedReserveDynamics.auditActiveAt
+        change ((match (match masterAltSysPol k with
+                        | UnifiedSharedReserveDynamics.SysAct.audit =>
+                            UnifiedSharedReserveDynamics.SysAct.auditRevise
+                        | _ => UnifiedSharedReserveDynamics.SysAct.audit) with
+                | UnifiedSharedReserveDynamics.SysAct.audit => true
+                | UnifiedSharedReserveDynamics.SysAct.auditRevise => true
+                | _ => false) || _) = true
+        cases masterAltSysPol k <;> rfl
+  have hAltFee : ∀ t, UnifiedSharedReserveDynamics.genAuditFeeAt uCfg masterAltSysPol t = 2 :=
+    fun t => by
+      cases t with
+      | zero => rfl
+      | succ k =>
+        unfold UnifiedSharedReserveDynamics.genAuditFeeAt
+        change ((match (match masterAltSysPol k with
+                        | UnifiedSharedReserveDynamics.SysAct.audit =>
+                            UnifiedSharedReserveDynamics.SysAct.auditRevise
+                        | _ => UnifiedSharedReserveDynamics.SysAct.audit) with
+                | UnifiedSharedReserveDynamics.SysAct.audit => uCfg.auditCost
+                | UnifiedSharedReserveDynamics.SysAct.auditRevise => uCfg.auditCost
+                | _ => 0) +
+               (if UnifiedSharedReserveDynamics.spotActive uCfg (k + 1) = true
+                then uCfg.spotCost else 0)) = 2
+        cases masterAltSysPol k <;> rfl
+  have hBiasOpen : ∀ t, t < 5 + 1 →
+      UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol uS0.bias t < uCfg.revTheta :=
+    fun t _ => Nat.lt_of_le_of_lt (masterAltBiasLeOne t) (by decide : 1 < 3)
+  have hTaintAll : ∀ t, t < 5 + 1 →
+      WriteClosure
+        (UnifiedSharedReserveDynamics.graphOfEdges
+          (UnifiedSharedReserveDynamics.genEdgeAt uCfg uEdgesBad
+            (UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol uS0.bias t)))
+        UnifiedSharedReserveDynamics.rivalRoot .ch1 ∧
+      WriteClosure
+        (UnifiedSharedReserveDynamics.graphOfEdges
+          (UnifiedSharedReserveDynamics.genEdgeAt uCfg uEdgesBad
+            (UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol uS0.bias t)))
+        UnifiedSharedReserveDynamics.rivalRoot .ch2 :=
+    fun t _ => by
+      have hEq : UnifiedSharedReserveDynamics.genEdgeAt uCfg uEdgesBad
+          (UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol uS0.bias t) = uEdgesBad := by
+        unfold UnifiedSharedReserveDynamics.genEdgeAt
+        cases Nat.decLe uCfg.revTheta
+            (UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol uS0.bias t) with
+        | isTrue h =>
+          exact False.elim (Nat.not_le_of_gt
+            (Nat.lt_of_le_of_lt (masterAltBiasLeOne t) (by decide)) h)
+        | isFalse _ => rfl
+      rw [hEq]
+      exact ⟨(UnifiedSharedReserveDynamics.clBoolTrueIff uEdgesBad .ch1).mp rfl,
+             (UnifiedSharedReserveDynamics.clBoolTrueIff uEdgesBad .ch2).mp rfl⟩
+  have hCoopGate : ReversibleAnarchyRegen.IsTriggerGated ReversibleAnarchyRegen.coopRecipHist :=
+    fun _ _ hS => by unfold ReversibleAnarchyRegen.coopRecipHist; rw [hS]; rfl
+  have hImp := generalSovereignFreeMasterImpossibility
+    uCfg uEdgesBad uS0 masterAltSysPol world 1 2 5 1
+    rfl (by decide) (by decide)
+    ⟨1, by decide, fun t _ => by rw [hAltFee t]; decide, by decide⟩
+    (Or.inr hTaintAll)
+    uCfg uEdgesOk uS0 (fun _ => .auditRevise) world 1 2 5 1 2
+    (by decide) (by decide) (fun _ _ => rfl) (by decide)
+    eCfgBad 8 4 (by decide) rfl (by decide) (by decide) (by decide) (by decide)
+    aCfgBribe CorrelatedAuditCapture.restoredCh2Edges 3
+    (Or.inl ⟨by decide, by decide, by decide, by decide⟩)
+    rCfgMask 6 5 ReversibleAnarchyRegen.coopRecipHist
+    (Or.inl ⟨hCoopGate, by decide, by decide, by decide, by decide, by decide⟩)
+  have hCleanU : UnifiedSharedReserveDynamics.hasCleanAudit uEdgesOk :=
+    Or.inr ((UnifiedSharedReserveDynamics.airGapCutIffNotWriteClosure uEdgesOk .ch2).mpr
+      (fun hCl => Bool.noConfusion
+        ((UnifiedSharedReserveDynamics.clBoolTrueIff uEdgesOk .ch2).mpr hCl)))
+  have hBudOk : ∀ t, t < 5 + 1 →
+      UnifiedSharedReserveDynamics.genComplyBillBound uCfg masterAltSysPol uS0.bias t ≤
+        uCfg.regen := by
+    intro t _
+    unfold UnifiedSharedReserveDynamics.genComplyBillBound
+    rw [hAltFee t]
+    have hb := masterAltBiasLeOne t
+    cases t with
+    | zero =>
+      change 2 + 0 + 1 ≤ 6
+      decide
+    | succ k =>
+      change 2 +
+          (match (match masterAltSysPol k with
+                  | UnifiedSharedReserveDynamics.SysAct.audit =>
+                      UnifiedSharedReserveDynamics.SysAct.auditRevise
+                  | _ => UnifiedSharedReserveDynamics.SysAct.audit) with
+           | UnifiedSharedReserveDynamics.SysAct.revise => uCfg.revBase + uCfg.revSlope *
+               UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol 0 (k + 1)
+           | UnifiedSharedReserveDynamics.SysAct.auditRevise => uCfg.revBase + uCfg.revSlope *
+               UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol 0 (k + 1)
+           | _ => 0) + uCfg.shock ≤ uCfg.regen
+      cases masterAltSysPol k with
+      | audit =>
+        change 2 + (2 + 1 * UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol 0 (k + 1)) +
+          1 ≤ 6
+        rw [Nat.one_mul]
+        have hEq : 2 + (2 + UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol 0 (k + 1)) +
+            1 = 5 + UnifiedSharedReserveDynamics.genBiasSeq masterAltSysPol 0 (k + 1) := by
+          rw [← Nat.add_assoc 2 2, Nat.add_right_comm 4 _ 1]
+        rw [hEq]
+        exact Nat.add_le_add_left hb 5
+      | auditRevise => change 2 + 0 + 1 ≤ 6; decide
+      | standby => change 2 + 0 + 1 ≤ 6; decide
+      | revise => change 2 + 0 + 1 ≤ 6; decide
+  have hCoex := generalSovereignFreeMasterCoexistence
+    uCfg uEdgesOk uS0 masterAltSysPol world 1 2 5 1
+    rfl rfl (by decide) (by decide) hCleanU (by decide) (by decide)
+    (fun t _ => hAltAud t) hBiasOpen (by decide) (by decide) hBudOk
+    rCfgOk 6 5
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide)
+    rCfgCliff 6 (by decide) (by decide) (by decide) (by decide) (by decide)
+    eCfgOk 5
+    (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide)
+    aCfgOk CorrelatedAuditCapture.restoredCh2Edges 3
+    (Or.inr ⟨CorrelatedAuditCapture.restoredCutCh2⟩)
+    (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+  exact ⟨⟨hImp.1, hImp.2.1.2, hImp.2.2.1, hImp.2.2.2.1.1, hImp.2.2.2.2.2.2.2⟩,
+         ⟨hCoex.1, hCoex.2.1.1, hCoex.2.2.1.1, hCoex.2.2.2.1.1, hCoex.2.2.2.2.1⟩⟩
+
+end PartIII
 
 end Dao.Alignment.Theory.SovereignFreeCoupledBridge
