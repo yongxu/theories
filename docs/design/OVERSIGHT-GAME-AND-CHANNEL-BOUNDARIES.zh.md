@@ -1,10 +1,10 @@
-# 广义生存博弈中的内生安全税、混合审计与双通道核查边界（Stage-2 定稿导读）
+# 广义生存博弈中的内生安全税、混合审计与双通道核查边界（Stage-2 定稿导读，含 Stage-3 集成勘误）
 
 > **人类思想论断**：当子系统虽物理上隶属于共享宿主/共同体 $R_t$，却在动力学上以「自我边界」$\lambda_i \in [0, 1]$ 将宿主视作外部性，并同时面对相对扩张压力 $w_i$、有效视野 $r_i$ 与严格为正的安全税 $F^*$ 时，真正决定能否避免系统崩溃的往往不是「有没有罚款」，而是**谁在何时还有执行能力、谁能看见什么通道、以及被发现是否改变后续博弈**。商业领域的利润、质押托管与延期兑付只是预设了强外部执法者的域特化特例；在无政府/主权/生物等缺少上位执法者的处境（$P_{\max} = 0, B_K = 0$）下，外部契约杠杆整体失效。同时，**「把自我边界 $\lambda_i$ 划在多远、优先当前存续还是长期共生、谁有权施加强制耦合」属于价值取舍，动力学方程本身推不出答案（`独 ⊭`，见 [`THEWAY.md`](../../THEWAY.md) 与 [`Boundaries.lean`](../../formal/Dao/Core/Kernel/Boundaries.lean)）。**
 
-> **机器可核验边界**：本文对应的 Lean 4 模块 [`OversightGameBoundaries.lean`](../../formal/Dao/Alignment/Theory/OversightGameBoundaries.lean)（提交 `9e429385fb`，纯 `Init`、依赖 `Dao.Core.Kernel.Arithmetic`、交叉相乘 `Nat`/`Int`、零 `Bool` 机制开关、无 `Mathlib` / `Std.Rat` / `Real.exp` / `Real.log`）仅核验 **8 条核心有限代数/博弈见证定理及 2 条配套公开定理（共 10/10 项经临时文件 `#print axioms` 实测为 `#[]`，零 `sorry`、零警告）**（完整声明名与「仅证 / 不证」对照见[第七节](#seven-machine-boundaries)）。凡涉及 `exp`、`log`、高斯分布与分位数、Neyman–Pearson–Jensen 不等式、Bonferroni 并集界、Lambert-W 函数、连续 ROC、连续变分/Itô–Riemann 积分及 `q = 2` 的 `H-rel` 数值实现，均**未在 Lean 中形式化**，一律标注为 `[分析未形式化]` 或 `[数值核验]`。
+> **机器可核验边界**：本文对应的 Lean 4 模块 [`OversightGameBoundaries.lean`](../../formal/Dao/Alignment/Theory/OversightGameBoundaries.lean)（Stage-2 提交 `9e429385fb` + Stage-3 追加 4 项相关有偏离散引理；纯 `Init`、依赖 `Dao.Core.Kernel.Arithmetic`、交叉相乘 `Nat`/`Int`、零 `Bool` 机制开关、无 `Mathlib` / `Std.Rat` / `Real.exp` / `Real.log`）核验 Stage-2 的 **8 条核心有限代数/博弈见证定理及 2 条配套公开定理**与 Stage-3 的 **1 项定义 + 3 条相关有偏离散引理（另含 1 项折叠辅助定义 `k2CorrBiasedFold`）**（完整声明名与「仅证 / 不证」对照见[第七节](#seven-machine-boundaries)与[第九节](#nine-stage3)）。凡涉及 `exp`、`log`、高斯分布与分位数、Neyman–Pearson–Jensen 不等式、Bonferroni 并集界、Lambert-W 函数、连续 ROC、连续变分/Itô–Riemann 积分及 `q = 2` 的 `H-rel` 数值实现，均**未在 Lean 中形式化**，一律标注为 `[分析未形式化]` 或 `[数值核验]`。
 
-> **实证边界**：**无实证检验，正面干预记录 `0`，零 `PASS`。** 本文中癌症、核威慑与前沿 AI 生态全部参数表均为概念性玩具示例（`[非实证]`），不构成现实世界标定或政策预测；有限观察前缀亦不能排除后续分支分歧（`验 ⊭`，见 [`FiniteLog.lean`](../../formal/Dao/Core/Kernel/FiniteLog.lean)）。本文同步记录 Stage-2 交叉模型裁判的**全部已证伪条目、脚本缺陷与撤回结论**，不将有缺陷的检验脚本标为通过证据。
+> **实证边界（Stage-3 更新）**：Stage-2 时正面干预记录为 `0`；**Stage-3 新增两项预注册 `external-world` 检验，结果均为 `MIXED`**：[`AGENTGUARD-DUALCHANNEL-V1`](../../empirical/agents/agentguard-dualchannel-v1/RESULTS.md)（E1，`K1=PASS, K2=FAIL, K3_vs_A=PASS, K3_vs_B=PASS`；与诊断 `ArmA2_StepLog_PathAware` 打平）与 [`COMMONS-OVERSIGHT-V1`](../../empirical/human/commons-oversight-v1/RESULTS.md)（E2，`G0=PASS, H1a=PASS, H1b=DEFEATED, H2=PASS`，含总惩罚量混杂 `rho = -251/340` 及 `renewable_cpr_subleg = SUPPLY_LIMITED`）。本文中癌症、核威慑与前沿 AI 生态全部参数表仍为概念性玩具示例（`[非实证]`），不构成现实世界标定或政策预测；有限观察前缀亦不能排除后续分支分歧（`验 ⊭`，见 [`FiniteLog.lean`](../../formal/Dao/Core/Kernel/FiniteLog.lean)）。本文同步记录 Stage-2 与 Stage-3 交叉模型裁判的**全部已证伪条目、脚本缺陷与撤回结论**，不将有缺陷的检验脚本标为通过证据。
 
 ---
 
@@ -270,7 +270,68 @@ Stage-2 由两路独立推导与交叉冷启动盲审完成（**Claude Opus 5.6*
 
 ## 八、剩余开放问题（`[未定]`）
 
-1. **可逆违约与资源再生（K3 扩展）**：去掉 `H-irr` 并允许缓冲再生后，自然威慑 I 相与自执行回退 II 相是否能重新共存？这是检验无政府边界能否脱离「单次不可逆」假设的最廉价下一关。
-2. **相关信道与共谋对手（K2 扩展）**：当对手能够协调或污染两个观测信道（破坏 $\sigma(X, Y) = \sigma(X)$ 之外的独立性假定）时，混合协议还剩多少指数优势？
+1. **可逆违约与资源再生（K3 扩展）**：Stage-3 Track A 交叉审阅后收窄至 **`NARROW`**（撤回 `REDUCED_TO_CLASSIC`，见[§9.2](#stage3-track-a)）；去掉 `H-irr` 并允许再生后的完整博弈等价性与延续规范（冻结/过透支/幸存者权利）仍待收口。
+2. **相关信道与共谋对手（K2 扩展）**：Stage-3 Track B 交叉审阅后收窄至 **`NARROW`**（见[§9.3](#stage3-track-b)）；在固定 $\rho$ 假设下得到解析解，但共同标定冲击（`Σ = diag + cc^T`）会使指数坍塌为 `0`，且双报告共谋对手与无知 $\rho$ 估计仍属开放。
 3. **审计独立性与防俘获内生化（K1/阶段一延伸）**：在无上位执法者的世界里，谁付审计费、谁监督审计者、以及「关停后免税 / 罚金归审计者」等制度设计怎样改写混合均衡与拖延结构？
-4. **外部现实世界实证检验**：当前正面干预记录为 **`0`**。在硬预算随机资源沙箱（具备明确 $R_0$、硬步上限 $b = R_0/k$、标定噪声 $\sigma^2$ 与可测漂移 $\eta$）上完成预注册外部检验之前，本文全部模型结论只停留在理论边界与工程启发层。
+4. **外部现实世界实证检验**：Stage-3 已落地两项预注册 `external-world` 检验（`E1` 与 `E2`，均为 **`MIXED`**，见[§9.4](#stage3-empirical)）；其中可再生 CPR 真实微观实验数据仍为 **`SUPPLY_LIMITED`**，且 `E1` 仅作元数据回放、`E2` 受总惩罚量混杂制约（`独 ⊭`）。
+
+---
+
+<a id="nine-stage3"></a>
+## 九、Stage-3 综合定稿：洞 5 关闭、Track A/B 交叉裁判修正与 E1/E2 外部实证
+
+> **交叉模型冷启动裁判摘要**：Track A（Claude Opus 5.6 产出）由 `gpt-6.3-astra/high` 独立冷审，裁定 **`DOWNGRADE_ERROR`**（撤回 `REDUCED_TO_CLASSIC`，收窄为有界先例 **`NARROW`**）；Track B（GPT-6.3 Astra 产出）由 `claude-opus/high` 独立冷审，裁定 **`NARROW_FURTHER`**（确认连续代数 1–6 无误，修正 F1–F3 叙事与 Lean 精简）；`step0-hygiene`、`E1`、`E2` 全部 **`APPROVE`**（`E1/E2` 判定均为诚实 **`MIXED`**）。
+
+### 9.1 洞 5 关闭：修补校验器与图谱登记
+
+- **固定检验脚本（纯标准库，均退出 `0`，零字面量 `True` 断言）**：
+  - `verify_k2_fixed.py`（`failures: []`）：修补 Stage-2 Opus F1–F8——全域 `zq()`（$p \in (0,1)$ 往返相对误差 $\le 3\times 10^{-14}$）、精确 F1 符号 $b_+ - z_{\alpha+\beta}$ 与反例（$\alpha=\beta=0.45 \Rightarrow V=0.1910 \le 0.45$）、F2 周期 $\Delta=d$ 反例（$H=1.01 \Rightarrow V=0.0489 \ll 0.95$）与 $H\ge 2\Delta$ 正向逼近（$\to 0.95$）、F3 限速条件 $A\omega\coth(\omega H)\le F$ 与打靶对比、F4 去除 `abs(x-x)` 并修正 `+log(z√2π)` 标签、F5–F8 逐项覆盖。
+  - `verify_k1_fixed.py`（`FAILS: []`）：补齐 Astra `{3}` 混合 MPE 反例（连续/离散 ROC 与高斯 ROC）并保留纯无审计 MPE 3,775 例零违例校验与 `y(4) = 0.858`。**额外纠错**：确认 Astra 初稿非对称 `f3` 参数（$y_2=0.1, c=0.76, y_B=38/225$）存在算术笔误（$y_B\gamma d_2 = 0.608 \ne 0.76$；即使改用 $y_B=19/90$ 仍有 $L_A^C = 2.6207 > L_A^D(1) = 2.6000$）；修补后的精确 `f3` 取 $y_2=0.2, c=2.38, d_2=8.5, y_B=238/765, p_A=133/143$，验证 $L_A^C = 6.2632 < L_A^D(1) = 6.6500$ 且 B 无差异。
+- **仓库登记更新**：[`dynamics_catalog.json`](../../wen/atlas/dynamics_catalog.json) 已登记 `Dao.Alignment.Theory.OversightGameBoundaries`（`total_leaf_modules`: `396 → 397`，`anchors`: `2905 → 2915`，归入 `D-ALN-005`），并同步更新 [`native_def_graph_audit.json`](../../wen/spec/native_def_graph_audit.json)（零无关兄弟模块改动）。
+
+<a id="stage3-track-a"></a>
+### 9.2 Track A（可再生存量 × 执法）：`NARROW`（撤回 `REDUCED_TO_CLASSIC`，暂不新增 Lean）
+
+- **收获时序与 `M_crit > 1` 限制**：仓库 `MultiSeasonRegen.lean:321–325` 实现的是**收获后（post-harvest）**判据：证人 `(5,4,2,2,6)` 在收获后给 `[5,3,1,0,0]`、收获前给 `[5,5,5,5,5]`；$K_{\max}^{\text{post}} = \max(0, \lfloor(x-G)/(D-G)\rfloor)$、$K_{\max}^{\text{pre}} = \lfloor x/(D-G)\rfloor$。**禁止**将 `S_eff ∈ {0, γ(S-φ)}` 或 `v̲(X)` 不加条件外推到 $M_{\text{crit}} > 1$：在冻结 $M=1$（$a=2, \phi=1, S=11$）处对称混合均衡违约概率 $9/10$、收益 $-99/10$；在 $M_{\text{crit}}=2, X=1, \gamma=1/2, w=0, \phi=S=1$ 处联合耗竭留 1 单位均衡值为 0，偏离得 $1 > 2/3$。
+- **修正 #1（`CRITICAL`）——原 `M=2` 关停混合见证与 `9/46` 阈值正式撤回**：原计算漏算幸存者下期继续获利的延续选项——在 $M=2$ 处 `C_1` 抓获对手后，幸存者保住 2 单位并可下期违约再永保末位，真实损失 $L(C_1) = c - \gamma\pi = 9/10 < 18/11$（原 `9/46` 仅在「关停同时冻结幸存者开采权」的额外假设下成立）。**可修复的 `{3}` 存活见证（独立重构，尚未 Lean 形式化）**：
+  - 离散菜单 `{0, 1/2, 1}` 保留 `M=1` 混合（$330/53$），在 `M=2` 改为 **`(C, 1)`（概率 $1-y$）与 `(D, 1/2)`（概率 $y$）**，得 $d = \frac{18-9y}{1+9y}$、唯一正根 **$y \approx 0.720281, d \approx 1.539249$**（$\gamma d > 1$，第 3 级严格克制）。
+  - 连续 ROC 亦存在修复解：`M=1`（$y=0.117794, p_0(C)=0.267338, p_0(D)=0, d=5.913559$）、`M=2`（$y=0.717582, p_0(C)=0.919902, p_0(D)=0.519707, d=1.520220$），同样满足 $\gamma d > 1$。
+  - **纯阻断（block-only）**在指定菜单下排除 `{3}` 已扩展至**非对称**平稳混合 MPE（$P \ge 0$，Astra 独立证明）。
+- **修正 #2（`CRITICAL`）——`N=3` 证人重标为 Phase II**：`N=3, G=1, X=1, \gamma=9/10, \phi=w=1, S=11` 的 `2 + (9/10)(1-11) = -7 < 0` 属于**报复支撑合作（Phase II）**（面对克制者，单边偏离者每期白赚 `2`），**不是** Phase I 自然威慑；且在仅观测公共存量时 `D=0` 与 `D=1` 均留 $x=1$（触发器不可观测），同时要求显式同时超额支取（overdraw）语义。
+- **`II → IV → I` 挤压与单人可毁灭条件**：在 $N=2, G\ge 1$（单人违约无法毁灭宿主）时，`v̲(X)` 对 $S$ 非增，故 **`II → IV → I` 消失**（$w=0, X=7$ 时仅在 $S^* = 9123589/10097379$ 单次切换）；出现信用挤压须依赖单人可毁灭条件（如 $G=0$ 或 $G < Nb$）。封锁排除（`x ≥ 2`）下即时偏离可赚 $a-c$（非仅 $\phi$），必要条件修正为 $\max\{\phi, a-c\} \le V_r$（因 $\gamma^2+\gamma \ge 1 \Rightarrow V_r \ge a$，充分界保留；亦需超出纯存量的可观测性）。
+- **拖延、有限战争与恢复递推限制**：
+  - 拖延表（`m=1..4`）：事后 `[1, 4/31, 134/527, 3466/8959]` vs 阻断+关停 `[3/26, 53/221, 1396/3757, 32642/63869]`。事后 $y$ 先自 `1` 降至 `4/31` 再升；`y_pre > y_post` 仅在 `m=2..7` 严格成立（`m=8` 两处均为 `1`）。
+  - 噪声恢复递推（12/12 组 $w\in\{1,3\}, K=0..5$ 失败）仅是对预设递归的条件失败（未追踪重复重启消耗的物理缓冲）；`w=1, K=0` 同时违反合作 IC（`-28/109`）；`w=1, K=1` 的 $\gamma(1-\epsilon)(V_C-V_P) = 13851/12439 > \phi = 1$ 是**满足**而非强化失败。另注 `verify_track_a.py` 注释 `c=z(S+π)` 实应为 `c=zS`，L481–501 诊断推导有误。
+- **经典先例关系（撤回 `REDUCED_TO_CLASSIC`）**：与 **Abreu (1986/1988)**、**Polasky–Tarui–Ellis–Mason (2006)**、**Levhari–Mirman (1980)**、**Green–Porter (1984)**、**Dutta–Sundaram (1993)**、**Clark (1973)**、**Ostrom (1990)** 及 **Mitra–Sorger (2014)** 具有明确思想血缘，但尚无已证等价规约。**Track A 暂不新增 Lean**（待赔付与幸存者语义固化后再考虑非对称纯阻断排除与修复关停见证）。
+
+<a id="stage3-track-b"></a>
+### 9.3 Track B（相关噪声 × 有界存量偏置）：`NARROW`（F1–F3 修正与 4 项新 Lean）
+
+记 $D = 1-\rho^2$、$\kappa = s_g/s_L$、$m = x_0 = F/\kappa$、$K = A^2/(s_g s_L)$、$E = (A-m)_+^3/(3ms_g s_L)$。
+
+- **白化与 $J_*(\rho)$ 不对称性**：对任意绝对连续路径（含回退与有限 $H$），$J[x;\rho] = D^{-1}\int(u/s_g - x/s_L)^2 dt + A^2/((1+\rho)s_g s_L)$。无偏最优轨迹 $\rho$-不变（$u_*(x;\rho)=\min(\kappa x,F)$）。精确不对称差值 $J_*(-\rho)-J_*(\rho) = 2\rho K/D > 0$（$0<\rho<1$）；自由时间无封顶（$A\le m$）下 $\rho\to +1^-$ 趋于有限 **$K/2$** 而 $\rho\to -1^+$ 趋于 $+\infty$；有封顶或有限 $H$ 无偏情形两端均趋 $+\infty$（构成 $\eta_L=0,\rho\to +1^-,A\le m$ 处的第二组不可交换奇异极限）。
+- **F1（`MAJOR`）——`θ↓0` 断点重标为「固定 $\rho$ 参数化伪影」**：固定 $\rho\ne 0$ 时确实有 $j(0;\rho)=j_L$ 与 $\lim_{\theta\downarrow 0} j(\theta;\rho) = j_L/D$，及 $Q(\rho)=\sqrt{3-2\sqrt{3\rho}}$（$0<\rho\le 1/3$）、$3(1-\rho)/2$（$1/3\le\rho<1$），加倍存量 $q_2(\rho)=3/(4(1+\rho))$（$[-1/4,1/\sqrt{2}]$；$+1/\sqrt{2}$ 处有限 `0.43934`，$-1/\sqrt{2}$ 处不存在）。**撤回「最强新结构发现」标签**：该断点与 K2 自身采样率假设 $s_g^2=\sigma_g^2/r_g$ 冲突；在等单位成本配对采样下 $\rho(\theta)\to 0$，恢复有限 `q_pure`（$\rho_0=0.5$ 时约 `1.236`、$-0.5$ 时约 `4.29`）；仅当 $|\rho_0|>1/\sqrt{2}$ 时对称均分才在一切 $q$ 下严格胜过纯存量。
+- **F2（`MAJOR`）——共同标定冲击击穿指数**：**被动相关不普遍保持主导指数**。若存在无法靠预算平均掉的共同标定冲击 $\Sigma = \mathrm{diag}(s_g^2, s_L^2) + cc^T$（正载荷且 $Ac_g/c_L \le F$，正是 FlexHEG 的典型风险），攻击者取 $u=(c_g/c_L)x$ 可使 $J \to A^2/(2c_g c_L)$，**指数坍塌为 `0`**（例 $A=c_g=c_L=1,F=2$：$C=1..10^6$ 时 $J=0.25, 0.455, 0.495, 0.5, 0.5$）。此外，$1/D$ 增益要求防守方已知 $\rho$ 与噪声尺度；适应性漂移 KL 界要求相对于**可观测滤子**适应（私有随机化将 $J=6$ 压至 $2\cdot\mathrm{KL}\approx 0.20$，$1000$ 位置）。
+- **平移定理与不可交换奇异极限**：对 $|b_L(t)|\le \eta_L$ 与**无偏零假设**（若零假设也可偏置，则成对坍塌点降至 $A/2$），自由时间满足 $J_*(\eta_L;\rho)=J_*((A-\eta_L)_+;\rho)$、完全坍塌点 $\eta_{\text{collapse}}^* = A$；大 $H$ 爬行修正为 $\eta_L^2/(s_g^2 H)$（**不含 $D^{-1}$**）；加性/比例关系 $J_*^{\text{add}}(\gamma A;\rho)=(1-\gamma)J_*^{\text{frac}}(\gamma;\rho)$。在 $\eta_L=A$ 处存在不可交换极限：有限 $H$ 无封顶有限性要求 $\eta_L \ge A/(1-e^{-\kappa H})$（$\rho\to -1^+$，$A=1,\kappa H=2$ 时 `1.1565`）与 $A/(e^{\kappa H}-1)$（$\rho\to +1^-$，时 `0.1565`），故 $\lim_{\rho\to -1^+} J_H(A;\rho)=+\infty$ 而 $\lim_{\rho\to -1^+}\lim_{H\to\infty} J_H(A;\rho)=0$。
+- **三类架构对照表**：
+
+| 架构 | 承重前提判定 | 指数存活与显式盲区 |
+| :--- | :--- | :--- |
+| **FlexHEG / HEMs 硅片计量** | `PARTIALLY HOLD`（独立物理 FLOP/能耗） / `FAIL`（无条件能力存量） | 算法效率因子 $\xi(t)$ 不受硬件计量约束；**共同标定冲击（F2）可将指数压至 `0`**。仅对已计量物理资源有条件成立。 |
+| **METR / Apollo 盲评** | `PARTIALLY HOLD`（组织隔离） / `FAIL / 未建立`（普遍 $\eta_L < A$、标量状态、平稳残差 $\rho$） | 原始分数相关 $\ne$ 条件残差 $\rho$；评测感知使 $\eta_L$ 依赖语境。仅条件成立。 |
+| **`agent_guard`（`tx` + `cap` + `verify`）** | `HOLD conditionally`（已提交受覆盖持久字节，$\eta_{\text{bytes}}=0$，确定性读出无 Pearson $\rho$） / `FAIL`（沙箱外/语义效应） | `_snapshot_tree`（`agent_guard/tx.py:1288`）**静默跳过空目录、目录权限位、xattrs 与不可读目录**（`os.walk` 未设 `onerror`）；同 UID 威胁模型、`KERN_PROCARGS2`/`sys.settrace`、多文件顺序提交、零外部世界 `PASS`。区分 `DE-30` 与运行时 `B-TCB/B-INPUT/B-ORACLE`。 |
+
+- **F3（`MAJOR`）与本轮追加的 4 项认证 `Nat`/`Int` Lean 项**（[`OversightGameBoundaries.lean`](../../formal/Dao/Alignment/Theory/OversightGameBoundaries.lean) Part 4，将原 `p,q` 重命名为 `rN,rD` 避开预算 `q`，拒绝 `k2_stockBiasCollapseIff` 与冗余 `k2_corrMidpointBiasLowerBound`，不重复 `k2CorrMidpointFold`）：
+  1. `k2BoxResidual`（支持定义）：对偏置半径 `e` 裁剪后的有符号残差。
+  2. `k2_boxResidualOptimal`（可行性 + 全局最优性；保留 `he : 0 ≤ e` 保障可行性）。
+  3. `k2_corrBiasedStepBound`（合并相关有偏单步界）：`(rD^2 - rN^2)*U^2 + R^2 ≤ rD*(rD*(U^2 + Vb^2) - 2*rN*U*Vb)`（前提 `0 ≤ rD, 0 ≤ sG, 0 ≤ e, -e ≤ b ≤ e`；附整数内点不可取等注记）。
+  4. `k2_corrBiasedDiscreteShiftBound`（配折叠支持 `k2CorrBiasedFold`）：`4*(rD - rN)*sG*sL*((x_n - e)^2 - (x_0 - e)^2) ≤ Σ (rD*(U_i^2 + Vb_i^2) - 2*rN*U_i*Vb_i)*dt`（前提 `u_i ≥ 0, -e ≤ b_i ≤ e, rN ≤ rD, 0 ≤ rD, sG, sL, dt`；**`u_i ≥ 0` 不可或缺**，否则存在 833 例违例；`x_0 = e` 时匹配连续无封顶平移定理）。
+  - **实测校验回执**：`./formal/lakew build Dao.Alignment.Theory.OversightGameBoundaries`（`EXIT 0`，0 警告、0 `sorry`）；临时文件逐条 `#print axioms` 实测 **13/13 全部 `does not depend on any axioms`（`#[]`，含全部 10 条既有定理与 3 条新增定理 `k2_boxResidualOptimal`、`k2_corrBiasedStepBound`、`k2_corrBiasedDiscreteShiftBound`）**；`formal/scripts/check_headers.py`（`EXIT 0`）；`nanoda-v3` 模块级复核 **`[1/1] VERIFIED Dao.Alignment.Theory.OversightGameBoundaries (2248 ms) checked=933`**。*(注：本机未跑全量 `lake build`/`lake test`。)*
+
+<a id="stage3-empirical"></a>
+### 9.4 外部实证：E1 `AGENTGUARD-DUALCHANNEL-V1` 与 E2 `COMMONS-OVERSIGHT-V1`（均为 `MIXED`）
+
+| 检验 | 接触层级与样本 | 门限结果 | 核心发现与诚实局限 |
+| :--- | :--- | :--- | :--- |
+| [**`AGENTGUARD-DUALCHANNEL-V1`**](../../empirical/agents/agentguard-dualchannel-v1/RESULTS.md)（E1） | `external-world`；34 个不重叠公开 GitHub 仓 / 68 条多步轨迹（实时未改 `agent_guard.tx`，`68/68 seatbelt_apfs_cow`，`308` 次调用，`13,166` ms） | **`MIXED`**（`G0=PASS, K1=PASS, K2=FAIL, K3_vs_A=PASS, K3_vs_B=PASS`） | 等预算 `ArmC`（`33/1/10/24`，召回 `33/34`、`F_block=5/17`、准确 `57/68`）显著胜 `ArmA_StepLog_GrowthOnly`（`43/68`，`b=19,c=5,p=55455/8388608`）与 `ArmB_DumbPeriodic_APFSStock`（`44/68`，`b=17,c=4,p=7547/1048576`）；**但 `K2` 失败源自 `8/10` 良性误拦为 `.env.example` 模板**（非模板仅 `2/34 = 5.88%`），且与非门控诊断 **`ArmA2_StepLog_PathAware` 完全打平**（`57/68`, `b=1,c=1,p=1/1`）。仅元数据回放（无原始密钥/`chmod`/符号链接），披露冻结脚本 `write_status_manifest` 参数倒置 bug（`39/39` 锁完好）。 |
+| [**`COMMONS-OVERSIGHT-V1`**](../../empirical/human/commons-oversight-v1/RESULTS.md)（E2） | `external-world`；Herrmann, Thöni & Gächter (2008) 16 社会、55 场次、1,120 受试者、280 P 组 / 269 N 组、65,880 对行（MD5 比特级校验） | **`MIXED`**（`G0=PASS, H1a=PASS, H1b=DEFEATED, H2=PASS`） | `H1a`（K1 末轮崩解 `P10−P9`）：中位 `-0.9287`，`p=301/65536` **`PASS`**（N 实验跌幅更猛 `-1.8526`）；**`H1b`（K1 高缓冲拖延）：中位 `-0.5008`，`p=433/4096` `DEFEATED`**，且按缺口 token 归一化后**符号强反转**（`+0.1891`, `p=1/32768`）；`H2`（K3 反社会惩罚占比 vs `P−N` 提升）：Spearman `rho=-241/340`（`-0.7088`），`p=23/20001` **`PASS`**，但存在**强总惩罚量混杂**（`rho=-251/340, p=5/6667`），观察相关不构成因果（**`独 ⊭`**）。`renewable_cpr_subleg = SUPPLY_LIMITED`。 |

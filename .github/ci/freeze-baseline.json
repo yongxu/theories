@@ -7,6 +7,21 @@
    ],
    "sha256": "0f4587ee6e1c79524e401a83e12f11f2710db61c6d2999dc90e8f40df7b78de5"
   },
+  "empirical/agents/agentguard-dualchannel-v1/FREEZE-SPEC.json": {
+   "check_order": true,
+   "code_pin_addendum": {
+    "code_snapshot_pins": {
+     "files": {
+      "agent_guard/tx.py": "a5fe09d115ccbc9b11123e1be0600772a8739a71bc3d557137208335705edc77",
+      "mirror/verifiers/empirical_status.py": "183b227594b4d98db4326cb1a3b20b1d110499b49863fe79ba7c44787ed29d1a",
+      "mirror/verifiers/freeze_locks.py": "c5ecb4ee405796af80fa2c6bbf9d56e1e01c648a8d136706fdadeda7285508df"
+     },
+     "git_commit": "3b0b0019210101bb040ff62875150ec9a990a789",
+     "verification_method": "git_show_sha256"
+    }
+   },
+   "sha256": "84b0ad43c70218af5cb6f2f72886486344ec884912e8715e33d3ab8f6d9ddc66"
+  },
   "empirical/agents/b5c-agentdojo-multisuite-v1/FREEZE-SPEC.json": {
    "check_order": true,
    "code_pin_addendum": {
@@ -160,6 +175,13 @@
     "empirical/external/t16-platform-return-v1/data/heldout_validation/stage1_exante/rosters/so2017_20171201_raw.html"
    ],
    "sha256": "a153d833d35bee291363283fee497defe0c162436f109aaef7711444366d3119"
+  },
+  "empirical/human/commons-oversight-v1/FREEZE-SPEC.json": {
+   "check_order": true,
+   "code_pin_addendum": {
+    "no_live_code_reason": "Standalone external-world real human public-goods microdata analysis (HTG 2008); pure Python 3 stdlib, zero imports from formal/, mirror/, wen/, or agent_guard/ (verified by static import scan)."
+   },
+   "sha256": "7ec8beb1171884da254c45048a874542fb5eee7f76fe9531420c719b4d5e6186"
   },
   "empirical/human/q5-bearer-return-v1/FREEZE-SPEC.json": {
    "sha256": "8a2a2bf6b0716cfaf0033ec2b300dc1f4b5d54a3bc513b39b251a1a43eb15514"
