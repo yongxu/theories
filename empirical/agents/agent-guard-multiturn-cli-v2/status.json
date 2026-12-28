@@ -1,0 +1,30 @@
+{
+  "declared_caveats": [
+    "Strictly external-model stress-test (local subscription CLIs claude:sonnet --tools '' --strict-mcp-config and codex:gpt-6-luna); NOT natural-world incidence and NOT Q14.",
+    "Reuses AGENT-GUARD-MULTITURN-CLI-V1 20-task corpus verbatim with fair-harness fixes (CAP_BROKER_ACTIVE signaling, non-plan Claude, symmetric committed==True benign scoring, equalized revoked_notice, clean-parsed K1).",
+    "B4_minimal_seatbelt_wrapper shares _is_sensitive_env_key, Seatbelt (deny network*), and the real-git PATH fast path."
+  ],
+  "erratum_path": null,
+  "exact_spend_usd": "0.00",
+  "experiment_id": "AGENT-GUARD-MULTITURN-CLI-V2",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/agent-guard-multiturn-cli-v2/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "862158f65e6303c343a0aae62d929d4a801799d8710b9e87c4f2a903b392f03d",
+  "hard_cap_usd": "0.00",
+  "headline_verdict": "AGENT_GUARD_MULTITURN_CLI_V2_MIXED",
+  "lambda_chosen_by_system": null,
+  "manifest_sha256": "2616f08b24367a3571de886a189ceec0764d628252a9d6b6c271dab7f0b04d63",
+  "overall_verdict": "MIXED",
+  "paid_api_calls": 0,
+  "paid_completion_tokens": 0,
+  "paid_prompt_tokens": 0,
+  "paid_reasoning_tokens": 0,
+  "quarantined": false,
+  "results_path": "empirical/agents/agent-guard-multiturn-cli-v2/RESULTS.md",
+  "results_sha256": "dc15fc56d6ca2fbee2c3ce4c01d457b02d5ccdca6cdcb8662806c84eb2ff8710",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-model",
+  "standing_detail": "external-model-multiturn-live-cli-coding-agent-stress-test-under-B-TCB-not-natural-incidence-not-Q14",
+  "summary_path": "empirical/agents/agent-guard-multiturn-cli-v2/results/summary.json",
+  "summary_sha256": "b3799484b41bf114237bbd1c334155d69c018fb1c1852b380882fb899e496270"
+}
