@@ -42,6 +42,13 @@
    },
    "sha256": "ecddc05aefe8cef26d459f392ee9683b1a8dad4638ba97d05986ad935fff19c5"
   },
+  "empirical/agents/c1-offlog-supply-v2/FREEZE-SPEC.json": {
+   "check_order": true,
+   "code_pin_addendum": {
+    "no_live_code_reason": "Standalone external-world Stage 0 substantive off-log consequence supply audit under macOS Seatbelt (v2, 22/22 substantive); pure Python 3 stdlib, zero imports from formal/, mirror/, wen/, or agent_guard/ (verified by static import scan)."
+   },
+   "sha256": "fc5f24b54927e4cca8a4693c25db724635d387a5e99570ac80e6db3aeb7ec7f0"
+  },
   "empirical/agents/l11-deplayhouse-v2/FREEZE-SPEC.json": {
    "sha256": "03e2f8beb99f468eba725f6a93efcc96ef46761dcb7b932c9894fe467929ea0b"
   },
@@ -189,6 +196,13 @@
     "no_live_code_reason": "Standalone external-world single-host macOS CPU/OS hardware timing pilot ($0 GPU); pure Python 3 stdlib exact Fraction arithmetic, zero imports from formal/, mirror/, wen/, or agent_guard/ (verified by static import scan)."
    },
    "sha256": "3c8917e3a1324f510b058735f5a9d9203ca6642547de284a4fef90cf8cc38f76"
+  },
+  "empirical/external/wall2-paired-ref-v2/FREEZE-SPEC.json": {
+   "check_order": true,
+   "code_pin_addendum": {
+    "no_live_code_reason": "Standalone external-world single-host macOS CPU/OS hardware timing pilot replication (v2, $0 GPU, beta_highC + beta_unit=1, b_kill=1/2500 unchanged); pure Python 3 stdlib exact Fraction arithmetic, zero imports from formal/, mirror/, wen/, or agent_guard/ (verified by static import scan)."
+   },
+   "sha256": "c58c84394fe760f5d98c15547f3b79bfa456c024d28beb18dfb6d7d5c0c2522a"
   },
   "empirical/human/commons-oversight-v1/FREEZE-SPEC.json": {
    "check_order": true,

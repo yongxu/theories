@@ -360,3 +360,23 @@ Stage-2 由两路独立推导与交叉冷启动盲审完成（**Claude Opus 5.6*
    - `external-world` 单机 macOS CPU/OS 硬件时序试探（`$0` GPU，`Darwin 27.0.0 arm64`，`12` CPU，负载 `[23.57, 19.8, 17.45]`），**不**测数据中心 GPU/FlexHEG 功耗遥测；拟合与判定全程纯 `Fraction`、零浮点。
    - **整体 `DEFEATED`（`gate_a=FAIL, gate_b=PASS, gate_c=FAIL, gate_d=PASS`）**：配对较无配对/延迟/置换三对照实将底噪 `b` 降低 **`31%–69%`**，但双负载均未达到 `b_kill = 1/2500 = 0.0004`——`int_hash_mix` `paired b=0.014594` vs `0.021140–0.021410`（`-31%`，`36.5×` 超线），`mem_stream_checksum` `paired b=0.010850` vs `0.035054–0.035186`（`-69%`，`27.1×` 超线）。
    - 同时暴露 `C=1` 变量误差致 `β_hat` 衰减（`int_hash_mix`: `0.181355`，`ρ_exact_contam=0.818645` 未被拒绝；训练 `r²=0.109536` vs 留出 `C=64 r²=0.722842`）；三参数无误杀（`θγ=0.01` 与 `AR(1)` 对独立重复 `R=1/16, b=0/1`）及有限 `τ=10` OU 坍塌上限（`121/40 = 3.025`，静态偏置在 `C=73` 越界）均获核验通过。
+
+---
+
+<a id="eleven-stage6-v2-closure"></a>
+## 十一、Stage-6 `v2` 闭合注记：边界修补、`22/22` 供给确认与配对复核
+
+本节记录 Stage-6 `v2` 经两阶段冷读与独立审阅合入 `stage6-final`（基于 `main @ bf962a708d`）的三项闭合交付（**`独 ⊭` 与 `验 ⊭` 不变**；本机未跑全量 `lake build`/`lake test`）：
+
+1. **[`agent_guard`](../../agent_guard/README.md) 边界加固（`054b50caa2` → `0520d2dc7d` → `5be39c0337`）**：
+   - [`policy.py`](../../agent_guard/policy.py)：补齐 `DBPASS`/`CREDS`/`rk_live_`/`SG.` 规则与线性 `_iter_comment_assignments`；消除两处 `O(n²)` ReDoS（`_PRIVATE_KEY_HEADER_RE`、`_INLINE_COMMENT_RE`，256 KiB 对抗测试均 `<0.05s`）；修复 `# API_KEY=${VAULT_API_KEY_PROD}` 占位符误报并将免检键收紧为纯数字值。
+   - [`tx.py`](../../agent_guard/tx.py)：统一 `dir_fd`（`O_DIRECTORY | O_NOFOLLOW`）防符号链接父目录操作、关闭 `commit_gate` 宿主编辑竞态并补齐 APFS 大小写/NFC-NFD 重命名处理；跳过嵌套 `.git/<state_dir>` 不可读旧目录（不跳过 `.git/hooks`）；Phase 1 剪枝目录回滚拒绝对并发非目录/软链阻挡项调用 `_unlink_nofollow`；存在 `rollback/journal.json` 时阻断 `_backup_host_for_rollback` 覆盖与 `tx_abort` 清理。
+   - 与 `main` 既有 `sed -i ''` 空参数修复无冲突合入（保留双方回归用例）；非阻断微小项（`m2–m5`）留作后续待办。
+
+2. **[`C1-OFFLOG-SUPPLY-V2`](../../empirical/agents/c1-offlog-supply-v2/RESULTS.md)（Stage 0 日志外后果供给审计，`22/22` 实质执行：`STOP_RETIRE_DUALCHANNEL_CLAIM`）**：
+   - 相对 `1225` 条排除仓（含全部 `20` 个 `V1` 仓）零重叠，重定位缓存/临时/家目录后 **`22/22`** 实质完成离线测试（`python-unittest: 6, go-test: 9, node-test: 6, sh-make: 1`；`ok=22, nonzero=0, timeout=0`），彻底消除 `V1` 的 `5/20` 执行深度缺口。
+   - `S1_primary`（`log+git-status`，非纯日志）漏检独立实质仓 **`0/22`**（严格排除 `H1b` 及两诊断变体亦 `0/22`；精确单侧 95% Clopper–Pearson 上界 **`637/5000`** `= 12.74%`），再次触发 **`STOP_RETIRE_DUALCHANNEL_CLAIM`**。仅覆盖零外部依赖普通开源测试套件，不替代对联网安装包/postinstall 钩子或 `agent_guard` 的独立检验。
+
+3. **[`WALL2-PAIRED-REF-V2`](../../empirical/external/wall2-paired-ref-v2/RESULTS.md)（配对参考信道噪声底击穿复核：`DEFEATED`）**：
+   - 改用 `C=64` 训练的 `beta_highC` 与共同主笨基线 `beta_unit=1`（保持 `b_kill = 1/2500` 未动，低负载等待 `45.005s` 后 `22.732s` 实测，零浮点）：**`gate_a`（信号存活）PASS**（`beta_c1_diag` 在 `mem_stream_checksum` 仍 `FAIL`）、**`gate_b` 与 `gate_d` PASS**。
+   - **`gate_c` 双负载仍 `FAIL`，整体 `DEFEATED`**：`int_hash_mix` `paired_beta_highC b=0.010928`（`27.3×` 超 `b_kill`，笨基线 `beta_unit=1` 更低 `0.007958`）；`mem_stream_checksum` 原始 `V(64)` 被 `beta_highC` 压低 **`6.0×`**、被 `beta_unit=1` 压低 **`7.0×`**（`b_paired_highC=0.0 <= 1/2500`, `b_2param=0.000388 <= 1/2500`），但三参数 `s/(1+0.1C)` 同时吸干三对照方差（`b=0.0`），在严格 `<` 判据下平局判 `FAIL`。
