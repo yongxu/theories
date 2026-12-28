@@ -1,0 +1,24 @@
+{
+  "declared_caveats": [
+    "Frozen verdict is MIXED (G0-G5 PASS, G6_sign_test FAIL): M_cap_ratio beat B0_persistence (6/14 wins, p=12911/16384), B1_inflow_only (10/14 wins, p=1471/16384), and B2_linear_time_trend (12/14 wins, p=53/8192) on held-out SSE and MAE, NOT on the unanimous 1/20 sign test.",
+    "Descriptive constant forecast B0_train_last (Y_2022Q4 = 17/41) achieved lower held-out SSE than M_cap_ratio on both primary 3-team (~0.038324 vs ~0.040237) and secondary 8-team (~0.021626 vs ~0.026256) cohorts; B0_train_mean (~0.024006) also beat M_cap_ratio on secondary SSE.",
+    "Migrated legacy negative-window rows (deadline < date(time)): requests_neg_deadline_all_years=61 primary (22 assignments dropped: 21 train, 1 held-out) and 64 secondary (2 assignments dropped).",
+    "Pre-2017 assignments_per_request multiplicity shift (0.99 in 2015, 0.94 in 2016, vs 0.72-0.79 in 2017-2026) and 2020-2023 withdrawn surge (88-110/yr vs 18-49/yr); policy SLA window stayed steady at 14 days (2016-2026).",
+    "Reviewer capacity C_t uses SHA-256 hashed email URIs (rev:<hex16>) rather than numeric person IDs; email changes within a 4-quarter window can slightly overcount distinct reviewers.",
+    "External-world scope limited to IETF review directorates (genart, secdir, opsdir primary; 8 balanced teams secondary); does not establish a universal governance-collapse law."
+  ],
+  "erratum_path": null,
+  "experiment_id": "TRACK4A-LONGITUDINAL-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/track4a-longitudinal-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "d000af4875ddd1b84cd2ff1e394a6ba53430554dea51801835fa9bffe7abf500",
+  "manifest_sha256": "7ba581805348936400f4e7da4df08f3853a5f510b8d3790a8d497f6c9b0f8790",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/external/track4a-longitudinal-v1/RESULTS.md",
+  "results_sha256": "359f30876a85059100cc878d6c302ef06d76a1cc66711e618ec5ecdbe85c807e",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world",
+  "summary_path": "empirical/external/track4a-longitudinal-v1/results/summary.json",
+  "summary_sha256": "6212c5ab03f2778ba31d1317f2480ba983171e053153703958079a87dbf0f33e"
+}
