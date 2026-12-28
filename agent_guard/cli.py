@@ -453,6 +453,8 @@ def _cmd_tx_commit(args: argparse.Namespace, as_json: bool) -> int:
         args.session,
         allow_sensitive=args.allow_sensitive,
         drift_mode=args.drift_mode,
+        protected_paths=args.protected_path,
+        allow_permission_changes=not args.deny_permission_changes,
         state_dir=args.state_dir,
     )
     payload = {"ok": True, **info}
@@ -493,6 +495,8 @@ def _cmd_tx_run(args: argparse.Namespace, cmd_parts: list[str] | None, as_json: 
         auto_commit=args.auto_commit,
         allow_sensitive=args.allow_sensitive,
         drift_mode=args.drift_mode,
+        protected_paths=args.protected_path,
+        allow_permission_changes=not args.deny_permission_changes,
         state_dir=args.state_dir,
         shell=args.shell,
         allow_linked_worktree=args.allow_worktree,
@@ -845,10 +849,21 @@ def _build_parser() -> argparse.ArgumentParser:
     p_tx_diff.add_argument("--state-dir", default=None, help="Directory for session state and audit logs.")
     p_tx_diff.add_argument("--json", action="store_true", help="Emit JSON output.")
 
-    p_tx_commit = tx_sub.add_parser("commit", help="Validate and commit sandbox changes (per-file atomic os.replace, sequential best-effort across files).")
+    p_tx_commit = tx_sub.add_parser("commit", help="Validate and commit sandbox changes (per-file atomic os.replace with automatic undo-journal rollback on mid-commit failure).")
     p_tx_commit.add_argument("--session", "--session-id", dest="session", required=True, help="Transaction session id.")
     p_tx_commit.add_argument("--state-dir", default=None, help="Directory for session state and audit logs.")
     p_tx_commit.add_argument("--allow-sensitive", action="store_true", help="Permit committing sensitive paths (e.g. .env, .git/config).")
+    p_tx_commit.add_argument(
+        "--protected-path",
+        action="append",
+        default=None,
+        help="Reject commits touching this relative path, directory prefix, or glob (repeatable).",
+    )
+    p_tx_commit.add_argument(
+        "--deny-permission-changes",
+        action="store_true",
+        help="Reject commits that modify file permission modes.",
+    )
     p_tx_commit.add_argument(
         "--drift-mode",
         choices=("whole", "touched"),
@@ -876,6 +891,17 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Commit changes automatically when true (supports --auto-commit or --auto-commit=true|false).",
     )
     p_tx_run.add_argument("--allow-sensitive", action="store_true", help="Permit committing sensitive paths.")
+    p_tx_run.add_argument(
+        "--protected-path",
+        action="append",
+        default=None,
+        help="Reject commits touching this relative path, directory prefix, or glob (repeatable).",
+    )
+    p_tx_run.add_argument(
+        "--deny-permission-changes",
+        action="store_true",
+        help="Reject commits that modify file permission modes.",
+    )
     p_tx_run.add_argument(
         "--drift-mode",
         choices=("whole", "touched"),

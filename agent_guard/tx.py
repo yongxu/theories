@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import errno
 import fcntl
+import fnmatch
 import hashlib
 import json
 import os
@@ -21,10 +22,11 @@ import sys
 import tempfile
 import time
 import unicodedata
+from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 SANDBOX_EXEC_PATH = "/usr/bin/sandbox-exec"
 DEFAULT_TIMEOUT_MS = 30_000
@@ -916,17 +918,12 @@ def run_sandboxed_command(
         env["GIT_CONFIG_NOSYSTEM"] = "1"
         env["GIT_CONFIG_GLOBAL"] = "/dev/null"
         if use_seatbelt:
-            uses_git = (
-                (shell and isinstance(cmd, str) and "git" in cmd)
-                or any(os.path.basename(tok) == "git" for tok in argv)
-            )
-            if uses_git:
-                real_git_dir = _resolve_real_git_bin_dir()
-                if real_git_dir:
-                    cur_path = env.get("PATH", "/usr/bin:/bin")
-                    parts = [p for p in cur_path.split(os.pathsep) if p]
-                    if not parts or parts[0] != real_git_dir:
-                        env["PATH"] = os.pathsep.join([real_git_dir] + [p for p in parts if p != real_git_dir])
+            real_git_dir = _resolve_real_git_bin_dir()
+            if real_git_dir:
+                cur_path = env.get("PATH", "/usr/bin:/bin")
+                parts = [p for p in cur_path.split(os.pathsep) if p]
+                if not parts or parts[0] != real_git_dir:
+                    env["PATH"] = os.pathsep.join([real_git_dir] + [p for p in parts if p != real_git_dir])
         if env_extra:
             for key, val in env_extra.items():
                 if not isinstance(key, str) or not isinstance(val, str):
@@ -1647,7 +1644,47 @@ def _ensure_no_symlink_parents(workspace_real: str, rel_path: str) -> None:
             )
 
 
-def _write_file_atomic_from_sandbox(src_path: str, dst_path: str, mode: int) -> None:
+def _validate_protected_paths(protected_paths: Sequence[str] | None) -> list[str]:
+    if protected_paths is None:
+        return []
+    if isinstance(protected_paths, (str, bytes)) or not isinstance(protected_paths, Sequence):
+        raise TxError("INVALID_POLICY", "protected_paths must be a sequence of non-empty pattern strings")
+    validated: list[str] = []
+    for raw in protected_paths:
+        checked = _validate_no_control_chars(raw, "protected_paths entry")
+        norm = checked.replace("\\", "/").strip()
+        if not norm:
+            raise TxError("INVALID_POLICY", "protected_paths entry must not be blank")
+        validated.append(norm)
+    return validated
+
+
+def _matches_protected_pattern(rel_path: str, pattern: str) -> bool:
+    """Match a workspace-relative path against a protected path/glob pattern (APFS case-insensitive)."""
+    rel_parts = _normalize_rel_posix(rel_path)
+    if not rel_parts:
+        return False
+    rel_key = "/".join(_fold_name(p) for p in rel_parts)
+    rel_base = _fold_name(rel_parts[-1])
+
+    pat_clean = pattern.replace("\\", "/").strip()
+    has_slash = "/" in pat_clean
+    pat_parts = _normalize_rel_posix(pat_clean)
+    if not pat_parts:
+        return False
+    pat_key = "/".join(_fold_name(p) for p in pat_parts)
+
+    if rel_key == pat_key or rel_key.startswith(pat_key + "/"):
+        return True
+    if fnmatch.fnmatchcase(rel_key, pat_key):
+        return True
+    if not has_slash and fnmatch.fnmatchcase(rel_base, pat_key):
+        return True
+    return False
+
+
+def _write_file_atomic_direct(src_path: str, dst_path: str, mode: int) -> None:
+    """Internal atomic file copy/replace helper (not patched by fault-injection hooks)."""
     parent = os.path.dirname(dst_path)
     os.makedirs(parent, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(dir=parent, prefix=".tx_tmp_")
@@ -1676,6 +1713,10 @@ def _write_file_atomic_from_sandbox(src_path: str, dst_path: str, mode: int) -> 
         except OSError:
             pass
         raise
+
+
+def _write_file_atomic_from_sandbox(src_path: str, dst_path: str, mode: int) -> None:
+    _write_file_atomic_direct(src_path, dst_path, mode)
 
 
 def _chmod_nofollow(dst_path: str, mode: int) -> None:
@@ -1708,7 +1749,12 @@ def _replace_symlink_atomic(dst_path: str, target: str) -> None:
         raise
 
 
-def _prune_empty_dirs(workspace_real: str, candidate_dirs: set[str]) -> None:
+def _prune_empty_dirs(
+    workspace_real: str,
+    candidate_dirs: set[str],
+    *,
+    pruned_out: list[tuple[str, int]] | None = None,
+) -> None:
     for rel_dir in sorted(candidate_dirs, key=lambda p: p.count("/"), reverse=True):
         cur = rel_dir
         while cur and cur != ".":
@@ -1718,13 +1764,160 @@ def _prune_empty_dirs(workspace_real: str, candidate_dirs: set[str]) -> None:
             if os.path.islink(full) or not os.path.isdir(full):
                 break
             try:
+                dir_mode = stat.S_IMODE(os.lstat(full).st_mode)
                 os.rmdir(full)
+                if pruned_out is not None:
+                    pruned_out.append((cur, dir_mode))
             except OSError:
                 break
             parent = os.path.dirname(cur)
             if parent == cur:
                 break
             cur = parent
+
+
+def _ensure_parent_dirs_tracked(workspace_real: str, rel_path: str, created_dirs: list[str]) -> None:
+    """Create missing parent directories for rel_path while recording newly created relative paths."""
+    parts = rel_path.split("/")[:-1]
+    if not parts:
+        return
+    cur_rel = ""
+    for part in parts:
+        cur_rel = f"{cur_rel}/{part}" if cur_rel else part
+        full = os.path.normpath(os.path.join(workspace_real, cur_rel))
+        if not _is_within(full, workspace_real):
+            raise TxError("COMMIT_FAILED", f"Resolved parent directory escapes workspace: {cur_rel}")
+        if not os.path.lexists(full):
+            os.mkdir(full)
+            created_dirs.append(cur_rel)
+
+
+def _backup_host_for_rollback(
+    workspace_real: str,
+    rollback_dir: Path,
+    affected_paths: list[str],
+) -> dict[str, dict[str, Any]]:
+    """Snapshot pre-commit host entries for all affected paths into rollback_dir."""
+    if rollback_dir.exists():
+        _rmtree_force(rollback_dir)
+    rollback_dir.mkdir(parents=True, exist_ok=False)
+    os.chmod(rollback_dir, 0o700)
+
+    records: dict[str, dict[str, Any]] = {}
+    for idx, rel_path in enumerate(affected_paths):
+        dst = os.path.normpath(os.path.join(workspace_real, rel_path))
+        try:
+            st = os.lstat(dst)
+        except FileNotFoundError:
+            records[rel_path] = {"kind": "missing"}
+            continue
+        if stat.S_ISLNK(st.st_mode):
+            records[rel_path] = {
+                "kind": "symlink",
+                "target": os.readlink(dst),
+            }
+        elif stat.S_ISREG(st.st_mode):
+            bak_path = rollback_dir / f"{idx:06d}.bak"
+            mode = stat.S_IMODE(st.st_mode)
+            _write_file_atomic_direct(dst, os.fspath(bak_path), 0o600)
+            records[rel_path] = {
+                "kind": "file",
+                "mode": mode,
+                "backup": os.fspath(bak_path),
+            }
+        elif stat.S_ISDIR(st.st_mode):
+            records[rel_path] = {
+                "kind": "dir",
+                "mode": stat.S_IMODE(st.st_mode),
+            }
+        else:
+            raise TxError("COMMIT_FAILED", f"Refusing to commit over special host entry: {rel_path}")
+
+    _write_json_atomic(rollback_dir / "journal.json", records)
+    return records
+
+
+def _rollback_host_mutations(
+    workspace_real: str,
+    backup_records: dict[str, dict[str, Any]],
+    mutated_paths: list[str],
+    created_dirs: list[str],
+    pruned_dirs: list[tuple[str, int]],
+) -> None:
+    """Restore host workspace entries from undo journal after a mid-commit error."""
+    # Recreate pruned directories first (shallowest first) so deleted paths can be restored into them.
+    pruned_modes: dict[str, int] = {}
+    for rel_dir, dmode in sorted(pruned_dirs, key=lambda item: item[0].count("/")):
+        full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
+        if not _is_within(full_dir, workspace_real):
+            raise TxError("COMMIT_ROLLBACK_FAILED", f"Rollback directory escapes workspace: {rel_dir}")
+        pruned_modes[rel_dir] = dmode
+        if not os.path.lexists(full_dir):
+            os.makedirs(full_dir, exist_ok=True)
+            os.chmod(full_dir, dmode | 0o700)
+
+    seen_restore: set[str] = set()
+    parent_restore_modes: dict[str, int] = {}
+    for rel_path in reversed(mutated_paths):
+        if rel_path in seen_restore:
+            continue
+        seen_restore.add(rel_path)
+        rec = backup_records.get(rel_path)
+        if rec is None:
+            continue
+        dst = os.path.normpath(os.path.join(workspace_real, rel_path))
+        if not _is_within(dst, workspace_real):
+            raise TxError("COMMIT_ROLLBACK_FAILED", f"Rollback path escapes workspace: {rel_path}")
+        parent = os.path.dirname(dst)
+        if rec["kind"] in {"file", "symlink", "dir"} and os.path.isdir(parent) and not os.path.islink(parent):
+            pmode = stat.S_IMODE(os.lstat(parent).st_mode)
+            if (pmode & 0o700) != 0o700:
+                if parent not in parent_restore_modes:
+                    parent_restore_modes[parent] = pmode
+                os.chmod(parent, pmode | 0o700)
+
+        kind = rec["kind"]
+        if kind == "missing":
+            if os.path.lexists(dst):
+                if os.path.islink(dst) or not os.path.isdir(dst):
+                    os.unlink(dst)
+                else:
+                    _rmtree_force(dst)
+        elif kind == "file":
+            if os.path.isdir(dst) and not os.path.islink(dst):
+                os.rmdir(dst)
+            _write_file_atomic_direct(rec["backup"], dst, int(rec["mode"]))
+        elif kind == "symlink":
+            if os.path.isdir(dst) and not os.path.islink(dst):
+                os.rmdir(dst)
+            _replace_symlink_atomic(dst, rec["target"])
+        elif kind == "dir":
+            if os.path.lexists(dst) and (os.path.islink(dst) or not os.path.isdir(dst)):
+                os.unlink(dst)
+            os.makedirs(dst, exist_ok=True)
+            os.chmod(dst, int(rec["mode"]))
+
+    # Restore exact modes on recreated pruned dirs (deepest first).
+    for rel_dir, dmode in sorted(pruned_modes.items(), key=lambda item: item[0].count("/"), reverse=True):
+        full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
+        if os.path.isdir(full_dir) and not os.path.islink(full_dir):
+            os.chmod(full_dir, dmode)
+
+    # Restore modes on any temporarily loosened parent directories.
+    for parent_path, pmode in sorted(parent_restore_modes.items(), key=lambda item: item[0].count("/"), reverse=True):
+        if os.path.isdir(parent_path) and not os.path.islink(parent_path):
+            os.chmod(parent_path, pmode)
+
+    # Remove newly created empty directories (deepest first).
+    for rel_dir in sorted(set(created_dirs), key=lambda p: p.count("/"), reverse=True):
+        full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
+        if not _is_within(full_dir, workspace_real):
+            continue
+        if os.path.isdir(full_dir) and not os.path.islink(full_dir):
+            try:
+                os.rmdir(full_dir)
+            except OSError:
+                pass
 
 
 def tx_begin(
@@ -1882,15 +2075,24 @@ def tx_commit(
     *,
     allow_sensitive: bool = False,
     drift_mode: str = "whole",
+    protected_paths: Sequence[str] | None = None,
+    allow_permission_changes: bool = True,
+    commit_gate: Callable[[BlastRadius], None] | None = None,
     state_dir: Path | str | None = None,
 ) -> dict[str, Any]:
     """Validate and apply sandbox changes back to the host workspace.
 
-    Per-file replacement uses atomic ``os.replace``. Multi-file commit is
-    sequential best-effort guarded by pre-commit drift verification and path
-    pre-validation (not an all-or-nothing multi-file filesystem transaction).
+    Per-file replacement uses atomic ``os.replace``. Before mutating host paths,
+    affected entries are snapshotted into an undo journal under the session
+    directory so in-process mid-commit errors automatically roll back cleanly.
+    This is a user-space rollback mechanism, not kernel-crash / power-loss ACID.
     """
     _validate_drift_mode(drift_mode)
+    validated_protected = _validate_protected_paths(protected_paths)
+    if not isinstance(allow_permission_changes, bool):
+        raise TxError("INVALID_POLICY", "allow_permission_changes must be a bool")
+    if commit_gate is not None and not callable(commit_gate):
+        raise TxError("INVALID_POLICY", "commit_gate must be callable or None")
     state_dir_real, sdir, _meta_initial = _load_session_record(session_id, state_dir)
     with _session_lock(sdir):
         _state_dir_real, sdir, meta = _load_session_record(session_id, state_dir)
@@ -2031,6 +2233,38 @@ def tx_commit(
                 f"Refusing to commit sensitive path(s): {', '.join(blast.sensitive_paths_touched[:5])}",
             )
 
+        all_touched = sorted(
+            set(blast.added)
+            | set(blast.modified)
+            | set(blast.deleted)
+            | set(blast.permission_changes)
+            | set(blast.symlink_changes)
+        )
+        if validated_protected:
+            protected_hits = [
+                p for p in all_touched
+                if any(_matches_protected_pattern(p, pat) for pat in validated_protected)
+            ]
+            if protected_hits:
+                raise TxError(
+                    "PROTECTED_PATH_REJECTED",
+                    f"Refusing to commit protected path(s): {', '.join(protected_hits[:5])}",
+                )
+
+        if not allow_permission_changes and blast.permission_changes:
+            raise TxError(
+                "PERMISSION_CHANGE_REJECTED",
+                f"Refusing to commit permission change(s): {', '.join(blast.permission_changes[:5])}",
+            )
+
+        if commit_gate is not None:
+            try:
+                commit_gate(blast)
+            except TxError:
+                raise
+            except Exception as exc:
+                raise TxError("COMMIT_GATE_REJECTED", f"Commit gate rejected transaction: {exc}") from exc
+
         deleted_parent_dirs: set[str] = set()
         to_write = sorted(set(blast.added) | set(blast.modified) | (set(blast.symlink_changes) & set(sandbox_now.keys())))
         handled_writes = set(to_write)
@@ -2063,12 +2297,20 @@ def tx_commit(
                 raise TxError("COMMIT_FAILED", f"Resolved chmod path escapes workspace: {rel_path}")
             _ensure_no_symlink_parents(workspace_real, rel_path)
 
+        rollback_dir = sdir / "rollback"
+        affected_paths = sorted(set(blast.deleted) | set(to_write) | set(chmod_only))
+        backup_records = _backup_host_for_rollback(workspace_real, rollback_dir, affected_paths)
+        mutated_paths: list[str] = []
+        created_dirs: list[str] = []
+        pruned_dirs: list[tuple[str, int]] = []
+
         try:
             # 1. Remove deleted files and symlinks first (handles file -> dir replacements).
             for rel_path in blast.deleted:
                 dst = os.path.normpath(os.path.join(workspace_real, rel_path))
                 _ensure_no_symlink_parents(workspace_real, rel_path)
                 if os.path.lexists(dst):
+                    mutated_paths.append(rel_path)
                     os.unlink(dst)
                     parent = os.path.dirname(rel_path)
                     if parent and parent != ".":
@@ -2076,14 +2318,18 @@ def tx_commit(
 
             # 2. Prune directories emptied by deletions (handles dir -> file/symlink replacements).
             if deleted_parent_dirs:
-                _prune_empty_dirs(workspace_real, deleted_parent_dirs)
+                _prune_empty_dirs(workspace_real, deleted_parent_dirs, pruned_out=pruned_dirs)
 
             # 3. Also handle case where a new file/symlink replaces an existing empty directory.
             for rel_path in to_write:
                 dst = os.path.normpath(os.path.join(workspace_real, rel_path))
                 _ensure_no_symlink_parents(workspace_real, rel_path)
                 if os.path.isdir(dst) and not os.path.islink(dst):
+                    dmode = stat.S_IMODE(os.lstat(dst).st_mode)
+                    pruned_dirs.append((rel_path, dmode))
                     os.rmdir(dst)
+                _ensure_parent_dirs_tracked(workspace_real, rel_path, created_dirs)
+                mutated_paths.append(rel_path)
                 entry = sandbox_now[rel_path]
                 src = os.path.join(sandbox_real, rel_path)
                 if entry["kind"] == "symlink":
@@ -2097,11 +2343,50 @@ def tx_commit(
                 _ensure_no_symlink_parents(workspace_real, rel_path)
                 entry = sandbox_now[rel_path]
                 if entry["kind"] == "file":
+                    mutated_paths.append(rel_path)
                     _chmod_nofollow(dst, int(entry["mode"]))
-        except TxError:
+        except BaseException as exc:
+            try:
+                _rollback_host_mutations(workspace_real, backup_records, mutated_paths, created_dirs, pruned_dirs)
+            except BaseException as rb_exc:
+                _append_audit_record(
+                    state_dir_real,
+                    {
+                        "event": "commit_rollback_failed",
+                        "session_id": session_id,
+                        "workspace": workspace_real,
+                        "error": str(exc),
+                        "rollback_error": str(rb_exc),
+                        "timestamp_ms": _now_ms(),
+                    },
+                )
+                raise TxError(
+                    "COMMIT_ROLLBACK_FAILED",
+                    f"Commit failed ({exc}) and rollback encountered error: {rb_exc}",
+                ) from rb_exc
+            _rmtree_force(rollback_dir)
+            _append_audit_record(
+                state_dir_real,
+                {
+                    "event": "commit_rolled_back",
+                    "session_id": session_id,
+                    "workspace": workspace_real,
+                    "error": str(exc),
+                    "restored_paths": len(set(mutated_paths)),
+                    "timestamp_ms": _now_ms(),
+                },
+            )
+            if isinstance(exc, TxError):
+                raise TxError(
+                    "COMMIT_FAILED",
+                    f"{exc.message} (rolled back cleanly)",
+                ) from exc
+            if isinstance(exc, OSError):
+                raise TxError(
+                    "COMMIT_FAILED",
+                    f"Failed applying changes to workspace (rolled back cleanly): {exc}",
+                ) from exc
             raise
-        except OSError as exc:
-            raise TxError("COMMIT_FAILED", f"Failed applying changes to workspace: {exc}") from exc
 
         committed_at_ms = _now_ms()
         meta["state"] = "committed"
@@ -2117,12 +2402,15 @@ def tx_commit(
                 "isolation_level": meta["isolation_level"],
                 "allow_sensitive": allow_sensitive,
                 "drift_mode": drift_mode,
+                "protected_paths": list(validated_protected),
+                "allow_permission_changes": allow_permission_changes,
                 "ignored_unrelated_drift": list(ignored_unrelated_drift),
                 "timestamp_ms": committed_at_ms,
                 "blast_radius": blast.to_dict(),
             },
         )
 
+        _rmtree_force(rollback_dir)
         _rmtree_force(meta["sandbox_dir"])
         _rmtree_force(meta["home_dir"])
         _rmtree_force(meta["tmp_dir"])
@@ -2135,6 +2423,8 @@ def tx_commit(
             "blast_radius": blast.to_dict(),
             "audit_log": os.fspath(audit_path),
             "drift_mode": drift_mode,
+            "protected_paths": list(validated_protected),
+            "allow_permission_changes": allow_permission_changes,
             "ignored_unrelated_drift": list(ignored_unrelated_drift),
         }
 
@@ -2185,6 +2475,9 @@ def tx_run(
     commit_on_failure: bool = False,
     allow_sensitive: bool = False,
     drift_mode: str = "whole",
+    protected_paths: Sequence[str] | None = None,
+    allow_permission_changes: bool = True,
+    commit_gate: Callable[[BlastRadius], None] | None = None,
     state_dir: Path | str | None = None,
     env_extra: dict[str, str] | None = None,
     shell: bool = False,
@@ -2196,6 +2489,11 @@ def tx_run(
     or times out unless ``commit_on_failure=True`` is explicitly set.
     """
     _validate_drift_mode(drift_mode)
+    _validate_protected_paths(protected_paths)
+    if not isinstance(allow_permission_changes, bool):
+        raise TxError("INVALID_POLICY", "allow_permission_changes must be a bool")
+    if commit_gate is not None and not callable(commit_gate):
+        raise TxError("INVALID_POLICY", "commit_gate must be callable or None")
     if not isinstance(commit_on_failure, bool):
         raise TxError("INVALID_POLICY", "commit_on_failure must be a bool")
     effective_policy = SandboxPolicy() if policy is None else policy
@@ -2222,6 +2520,9 @@ def tx_run(
                 session.session_id,
                 allow_sensitive=allow_sensitive,
                 drift_mode=drift_mode,
+                protected_paths=protected_paths,
+                allow_permission_changes=allow_permission_changes,
+                commit_gate=commit_gate,
                 state_dir=state_dir,
             )
             session_closed = True
