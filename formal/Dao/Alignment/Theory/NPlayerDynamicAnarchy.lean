@@ -51,11 +51,12 @@ We compare adaptive reciprocal trigger / mixed auditing against static dumb base
 (`dumbBaselineStaticCapComparison`):
 - Static always-curtail (`retal`) or always-audit (`p = 1`) pays `piCoop - piPunish` or
   `auditCost` on every calm step, whereas calm trigger compliance pays `0` retaliation loss and
-  interior mixed auditing pays strictly less than `auditCost` per step when `qNum < qDen`
-  (equivalently `auditCost < auditorStake + honestPay`).
-- Conversely, when lag `tau` is too slow, `penalty < defectGain`, or bribe capture exceeds
-  `auditorStake + honestPay - auditCost`, adaptive trigger/mixed mechanisms fail and only an
-  exogenous hard cap (if externally enforceable) keeps the reserve safe.
+  interior mixed auditing pays strictly less than `auditCost` per step when `pNum < pDen`
+  (equivalently `defectGain < penalty`).
+- Conversely, inside the interior regime bribe capture is excluded
+  (`¬ (auditorStake + honestPay < bribeCap + auditCost)`); outside it, lag breakdown is proved by
+  `slowLagDestroysTriggerEquilibrium` and under-penalization / bribe-capture breakdown walls are
+  proved by `mixedDeterrenceBreakdownWall`.
 
 ## Does NOT Prove
 
@@ -2724,7 +2725,10 @@ theorem ablationCoalitionK (cfg : NPlayerCfg) (r0 kSafe kBad : Nat)
     Nat.not_lt_of_ge hBad ((criticalFreeRiderThresholdIff cfg r0 kBad hStartSafe hStartCap hBadLe).2.2.mp hK)
   exact ⟨h1, h2⟩
 
-/-- **Shape-2 Single-Field Ablation on Detection Lag `tau`** (only `cfg.tau` changes!). -/
+/-- **Shape-2 Single-Field Ablation on Detection Lag `tau`** (only `cfg.tau` changes!).
+Note: requiring both `hColLeP : cfg.piCollapse ≤ cfg.piPunish` and
+`hMild : cfg.piPunish ≤ cfg.piCollapse` restricts this ablation to the slice
+`cfg.piCollapse = cfg.piPunish` (avoiding the separate post-retaliation survival premise). -/
 theorem ablationLagTau (cfg : NPlayerCfg) (r0 tauFast tauSlow : Nat)
     (hStartSafe : cfg.floor ≤ r0) (hStartCap : r0 ≤ cfg.cap)
     (hColLeP : cfg.piCollapse ≤ cfg.piPunish)
@@ -2775,9 +2779,11 @@ theorem ablationBribeCap (ic : InspectionCfg) (bLow bHigh : Nat)
 /-- **Dumb-Baseline Dual Check (`dumbBaselineStaticCapComparison`):**
 1. In calm play, reciprocal trigger saves strictly `piCoop - piPunish > 0` per step over a static
    always-curtail shutdown baseline;
-2. Interior mixed auditing saves strictly vs always-auditing (`pNum * auditCost < pDen * auditCost`);
-3. Yet in the slow-lag / bribe-capture regime, trigger/mixed mechanisms fail and cannot substitute
-   for an exogenous hard cap. -/
+2. Interior mixed auditing saves strictly vs always-auditing (`pStar.num * auditCost < pStar.den * auditCost`,
+   i.e., `pNum < pDen` / `defectGain < penalty`);
+3. Inside `ic.IsInterior`, bribe capture is excluded (`¬ (auditorStake + honestPay < bribeCap + auditCost)`).
+   For the failure regimes themselves, see `slowLagDestroysTriggerEquilibrium` and
+   `mixedDeterrenceBreakdownWall`. -/
 theorem dumbBaselineStaticCapComparison (cfg : NPlayerCfg) (ic : InspectionCfg)
     (hPLtC : cfg.piPunish < cfg.piCoop) (hInt : ic.IsInterior) :
     let pStar : ProbQ :=
