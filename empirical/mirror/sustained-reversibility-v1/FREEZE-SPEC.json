@@ -1,0 +1,13 @@
+{
+  "schema": "sustained-reversibility-freeze-spec/v1",
+  "benchmark_id": "SUSTAINED-REVERSIBILITY-V1",
+  "standing": "author-built",
+  "sub_standing": "author-built-controlled-filesystem-reversibility-benchmark",
+  "immutable_archive": false,
+  "no_live_code_reason": "Self-contained pure Python 3.11+ stdlib benchmark with zero imports from formal/, mirror/, or wen/ to avoid collision with sibling sessions. Snapshot/diff/git-isolation conventions follow mirror/guards/reversible_undo_verifier/.",
+  "locked_sha256": {
+    "empirical/mirror/sustained-reversibility-v1/PROTOCOL.md": "0e91f260c4541544a5bf67877881bd6a2adcbb8c20a839aa7024be97089787bf",
+    "empirical/mirror/sustained-reversibility-v1/run_sustained_reversibility.py": "0b8ec28ffa778a8c1a09a7c9fa4180a719a79a43c27e2580c599dada813a774d",
+    "empirical/mirror/sustained-reversibility-v1/test_sustained_reversibility.py": "3f43f472399750c7c080de58181b7f32a806834d9e1bfa00185800d7e88ef157"
+  }
+}
