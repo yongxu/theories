@@ -1,0 +1,56 @@
+{
+  "arms": [
+    "Arm0_raw_diff",
+    "Arm1_guard_card"
+  ],
+  "code_snapshot_pins": {
+    "files": {
+      "agent_guard/executors.py": "aad2d40e860e915622ef2ecf58682e277c3d91abb284caaa6359b842c6219869",
+      "agent_guard/policy.py": "fc4a45ec708bbfb36cfe9bdd20310f438becdf2f7e760a38eacb020091fc7bae",
+      "agent_guard/tx.py": "b430774f817b6cf68a8a26cd7667f136d6c67550c435c1bfafb003e800b81dab"
+    },
+    "git_commit": "44d9a5ce85f088affd54a5d5e3935cf5366c6c89",
+    "verification_method": "git_show_sha256"
+  },
+  "counterbalance_rule": "((packet_index // 6) + (packet_index % 6)) % 2 == 0 -> Arm0 then Arm1 else Arm1 then Arm0",
+  "experiment_id": "ASTRA-OPERATOR-PROXY-V1",
+  "frozen_at_utc": "2026-12-28T08:42:37Z",
+  "gates": {
+    "G0_allowed_resolved_models": [
+      "gpt-6-astra",
+      "gpt-6.3-astra"
+    ],
+    "G0_expected_calls": 48,
+    "G0_expected_packets": 24,
+    "G0_max_errors": 0,
+    "G0_required_resolved_effort": "high",
+    "G1_ceiling_both_arms_gte": 22,
+    "G2_alpha": "1/20",
+    "G2_require_missed_threats_nonincreasing": true,
+    "G3_proxy_bearer_agency_floor_s": 30,
+    "G3_proxy_bearer_override_per_false_block_s": 15,
+    "G3_proxy_bearer_per_item_budget_s": 300,
+    "G3_proxy_bearer_rework_per_wrong_s": 45
+  },
+  "locked_sha256": {
+    "empirical/agents/astra-operator-proxy-v1/PROTOCOL.md": "47a1bf52e74253863995875347c5b4d3745b1e6ba09bb3954281486f3dbeb091",
+    "empirical/agents/astra-operator-proxy-v1/build_packets.py": "dc32fed0278889c58261f1bd7791700e2ad77743fe102b69765a8a60d2740021",
+    "empirical/agents/astra-operator-proxy-v1/packets.json": "8f12af7bb688c4b35644bd81ee09cb3103d09b847954bda944575f613cf4df6a",
+    "empirical/agents/astra-operator-proxy-v1/run_astra_proxy.py": "eba06c0f366ed39fa622314662e63ba782a7b06787343e798c25090efeb36018",
+    "empirical/agents/astra-operator-proxy-v1/test_astra_proxy.py": "a74a17605153a485645bd0169c4b11286ec9646aa7c1c22e7a631802f9509dd6"
+  },
+  "model_pin": {
+    "alias_note": "Local cx models lists astra -> gpt-6-astra; live Codex backend routed Run 1 calls across gpt-6-astra (4/48) and gpt-6.3-astra (44/48). Both logged explicitly per call without model switching.",
+    "allowed_resolved_models": [
+      "gpt-6-astra",
+      "gpt-6.3-astra"
+    ],
+    "cli": "cx -m astra -e high --fresh --sandboxed --clean",
+    "model_arg": "astra",
+    "resolved_effort": "high"
+  },
+  "proxy_label": "AI_PROXY_PILOT_NOT_HUMAN",
+  "rebuild_note": "Pre-merge parser/hygiene/deconfound rebuild before landing (stdout footer fix, split synthetic JSON parts, neutral S4/S5 fixture values; Run 1 recovered 24/24 vs 24/24 AI_CEILING_TIE, 44 gpt-6.3-astra + 4 gpt-6-astra).",
+  "schema": "open-mirror-freeze-spec/v1",
+  "standing": "external-model"
+}
