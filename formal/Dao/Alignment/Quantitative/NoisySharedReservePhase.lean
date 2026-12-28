@@ -12,10 +12,11 @@ import Mathlib.Tactic
 # Noisy Shared-Reserve Phase Boundaries and Correlated-Noise Deterrence Limits
 
 **Main theorem.** `noisySharedReserveCorridorShift`: on a real-valued shared reserve with
-regeneration, base cost, false-alarm rate `α` (cost `cFalse`), and miss rate `β` (drain `dMiss`),
-any binary-outcome step law with marginals `(α, β)` (including arbitrarily correlated outcomes)
-yields exact expected net drift `regen - (cBase + α * cFalse + β * dMiss)` and preserves
-`floor ≤ E[reserve_t]` for all `t` if and only if total expected cost does not exceed `regen`.
+`floor ≤ r0`, regeneration, base cost, false-alarm rate `α` (cost `cFalse`), and miss rate `β`
+(drain `dMiss`), any binary-outcome step law with marginals `(α, β)` (including arbitrarily
+correlated outcomes) yields exact expected net drift `regen - (cBase + α * cFalse + β * dMiss)`
+and preserves `floor ≤ E[reserve_t]` for all `t` if and only if total expected cost does not
+exceed `regen`.
 
 **Main theorem.** `noisyCrowdingOutCliff`: whenever `regen < cBase + α * cFalse + β * dMiss` —
 even when deterministic `cBase < regen` (`α = β = 0` is strictly viable forever) — expected
@@ -29,11 +30,11 @@ and `GradedRiskVerification`) with the deterrence requirement `defectGain / pena
 `tv < defectGain / penalty - α_budget`, no randomized detector within false-alarm budget
 `α_budget` can sustain deterrence.
 
-**Main theorem.** `approxToleranceHorizonBound`: extending zero-tolerance survival to
+**Main theorem.** `approxToleranceHorizonBound`: extends zero-tolerance survival to
 `ε`-approximate `T`-step breach probability `≤ T * ε` (via
-`StochasticCompatBoundary.stochCompatTransfersUnderTvMismatch`), contrasting smooth linear-in-`T * ε`
-degradation inside the slack interior against the discontinuous cliff collapse at the crowding-out
-boundary.
+`StochasticCompatBoundary.stochCompatTransfersUnderTvMismatch`), with exact absorbing 2-state
+sharpness `1 - (1 - ε)^T ≤ T * ε` (see `smoothInteriorVsCliffContrast` for the juxtaposition
+against the `cBase = regen` expected-reserve crowding-out cliff).
 
 **Main theorem.** `noisyVsBlindStaticCapBaseline`: compares a blind static cap baseline
 (zero false-alarm cost, zero detection cost, miss rate `1`) against a noisy detector across calm
@@ -369,8 +370,6 @@ theorem noisyCrowdingOutCliff {μ : FinDist (Bool × Bool)} (p : NoisyReservePar
     intro hGt tStar
     refine (hHitIff hGt tStar).mpr ?_
     have hDef : 0 < expectedStepCost p - p.regen := sub_pos.mpr hGt
-    have hNonneg : 0 ≤ (p.r0 - p.floor) / (expectedStepCost p - p.regen) :=
-      div_nonneg (sub_nonneg.mpr hInit) hDef.le
     dsimp only [tStar]
     exact_mod_cast Nat.lt_floor_add_one ((p.r0 - p.floor) / (expectedStepCost p - p.regen))
   have hDetVsNoisy : p.cBase < p.regen → p.regen < expectedStepCost p →
@@ -498,13 +497,12 @@ satisfying both the TV/Neyman–Pearson ceiling `1 - α - β ≤ tv` and the det
 `defectGain / penalty ≤ 1 - β` **if and only if** `defectGain / penalty ≤ 1` and
 `defectGain / penalty ≤ α_budget + tv`. -/
 theorem deterrenceTriangleFeasibleIff {tv defectGain penalty α_budget : ℝ}
-    (hPen : 0 < penalty) (hGain0 : 0 ≤ defectGain) (hαB0 : 0 ≤ α_budget) (hTv0 : 0 ≤ tv) :
+    (hPen : 0 < penalty) (hGain0 : 0 ≤ defectGain) (hαB0 : 0 ≤ α_budget) :
     (∃ α β : ℝ,
       0 ≤ α ∧ α ≤ α_budget ∧ 0 ≤ β ∧ β ≤ 1 ∧
       1 - α - β ≤ tv ∧
       defectGain / penalty ≤ 1 - β) ↔
     (defectGain / penalty ≤ 1 ∧ defectGain / penalty ≤ α_budget + tv) := by
-  have _ := hTv0
   constructor
   · rintro ⟨α, β, _, hαLe, hβ0, _, hNp, hDet⟩
     exact ⟨by linarith, by linarith⟩
@@ -634,11 +632,10 @@ extends zero-tolerance compatibility `StochCompatAt chModel floor R T 0 μ` to r
    `StochCompatAt chReal floor R T δ_tol μ` (explicit safe horizon `T ≤ δ_tol / ε` for `0 < ε`);
 3. **explicit sharpness** via `StochasticCompatBoundary.stochMismatchTstepTightWitness`:
    for `1 ≤ T` and `ε ∈ [0, 1]`, the absorbing 2-state channel attains exact breach probability
-   `1 - (1 - ε)^T ≤ T * ε` (strictly `< T * ε` when `2 ≤ T ∧ 0 < ε`, collapsing to `0` at `ε = 0`);
-4. **smooth interior vs. cliff contrast** on the shared reserve: inside the slack interior
-   (`p.α * p.cFalse + p.β * p.dMiss ≤ p.regen - p.cBase`), zero extra breach occurs on `E[reserve_t]`;
-   at the crowding-out boundary (`p.cBase = p.regen`), ANY positive noise cost `Δ > 0`
-   discontinuously flips perpetual survival into guaranteed finite-time breach below `p.floor`. -/
+   `1 - (1 - ε)^T ≤ T * ε` (strictly `< T * ε` when `2 ≤ T ∧ 0 < ε`).
+
+For the juxtaposition of this finite-horizon `≤ T * ε` bound against the discontinuous
+`cBase = regen` expected-reserve crowding-out cliff, see `smoothInteriorVsCliffContrast`. -/
 theorem approxToleranceHorizonBound {S W O : Type*} [Fintype S] [Fintype O]
     (chReal chModel : StochPeerChannel S W O)
     (floor : S → Prop) (R : DialogueTree W O → Prop) {T : ℕ} {ε δ_tol : ℝ} {μ : FinDist S}
@@ -673,8 +670,13 @@ theorem approxToleranceHorizonBound {S W O : Type*} [Fintype S] [Fintype O]
     exact ⟨hW.2.2.2.2.2.1, hW.2.2.2.2.2.2.2.1, hW.2.2.2.2.2.2.2.2⟩
   exact ⟨hTransfer, hTol, hHorizon, hSharp⟩
 
-/-- Explicit contrast between smooth linear-in-`T * ε` tolerance degradation inside the slack
-interior and discontinuous cliff collapse on the crowding-out reserve boundary. -/
+/-- Juxtaposes the finite-horizon `≤ T * ε` breach bound on the absorbing 2-state channel
+`twoStateAbsorbBreachRealCh` (which vanishes at `ε = 0` by
+`StochasticCompatBoundary.stochMismatchTstepTightWitness`) against the discontinuous
+expected-reserve crowding-out cliff at the boundary `p.cBase = p.regen` (where the zero-noise
+`α = β = 0` reserve survives forever, whereas any positive excess noise cost
+`p.α * p.cFalse + p.β * p.dMiss = Δ > 0` forces finite-time breach strictly beyond
+`(p.r0 - p.floor) / Δ`). -/
 theorem smoothInteriorVsCliffContrast
     {p : NoisyReserveParams} {μ : FinDist (Bool × Bool)}
     (hMarg : HasMarginals μ p.α p.β) (hInit : p.floor ≤ p.r0)
@@ -682,7 +684,7 @@ theorem smoothInteriorVsCliffContrast
     {Δ : ℝ} (hΔ : 0 < Δ)
     (hExcess : p.α * p.cFalse + p.β * p.dMiss = Δ)
     {T : ℕ} (hT1 : 1 ≤ T) {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) :
-    -- Smooth finite-horizon degradation on the absorbing 2-state channel (≤ T * ε, = 0 at ε = 0)
+    -- Smooth finite-horizon breach bound on the absorbing 2-state channel (≤ T * ε)
     (eventProb (fun s => ¬ (s = true))
       (evalDialogueDist (twoStateAbsorbBreachRealCh ε hε0 hε1)
         (seqSendTree T) (diracDist true)) ≤ (T : ℝ) * ε) ∧
