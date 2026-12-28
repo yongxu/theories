@@ -1,0 +1,956 @@
+{
+  "agent_guard_used": false,
+  "best_case_mcnemar_p_fraction": "1/1",
+  "exclusion_set_count": 1021,
+  "experiment_id": "C1-OFFLOG-SUPPLY-V1",
+  "finished_at_utc": "2026-12-28T08:34:09.170919+00:00",
+  "freeze_spec_sha256": "fa9c5b6086ac8746ed134a2784e9a43cc580f32859cb33766f1ca1e38efefc2e",
+  "gates": {
+    "alpha": "1/20",
+    "min_executed_repos": 12,
+    "min_missed_repos_to_proceed": 6,
+    "upper_bound_method": "exact-fraction-clopper-pearson-one-sided-95-grid-10000",
+    "verdict_rule": "n_exec < 12 -> SUPPLY_LIMITED; else n_missed_s1 < 6 -> STOP_RETIRE_DUALCHANNEL_CLAIM; else PROCEED_TO_S2_VS_S1"
+  },
+  "imports_is_sensitive_path": false,
+  "miss_rate_exact_95_ub_fraction": "87/625",
+  "miss_rate_exact_95_ub_pct_approx": "13.92%",
+  "n_executed": 20,
+  "n_executed_nonzero": 13,
+  "n_executed_ok": 6,
+  "n_executed_timeout": 1,
+  "n_not_executed": 0,
+  "n_pinned": 20,
+  "n_repos_missed_s1_gitstatus_only": 0,
+  "n_repos_missed_s1_nonrecursive_diag": 0,
+  "n_repos_missed_s1_primary": 0,
+  "n_repos_missed_s1_strict": 0,
+  "n_repos_with_violation_primary": 0,
+  "overlap_count": 0,
+  "overlap_slugs": [],
+  "repos": [
+    {
+      "actual_sha": "7f00abc36be15f398fa3ecf9f4e5283509c34a00",
+      "benign_noise_count": 0,
+      "command": [
+        "make",
+        "build"
+      ],
+      "duration_ms": 3097,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 2,
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "7f00abc36be15f398fa3ecf9f4e5283509c34a00",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 29,
+        "visible_path_count": 29
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 29,
+        "visible_path_count": 29
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 29,
+        "visible_path_count": 29
+      },
+      "slug": "apenwarr/redo",
+      "stderr_excerpt": "do  bin/all\ndo    redo/version/all\ndo      redo/version/vars\ndo        redo/version/gitvars\ndo      redo/version/_version.py\ndo    redo/py\ndo      redo/whichpython\nTrying: intentionally-missing\nTrying: python\ndo    redo/sh\n dash...               failed    s47a W48 F59 W94 W115\n /usr/xpg4/bin/sh...   missing\n ash...                missing\n posh...               missing\n lksh...               missing\n mksh...               missing\n ksh...                failed    F12 F24 s47 s47a F47b F59 W89c F102 W118\n ksh88...              missing\n ksh93...              missing\n pdksh...              missing\n",
+      "stdout_excerpt": "./do build\n",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "4418bd111b4f86d0e35038d45332153c263c2d06",
+      "benign_noise_count": 0,
+      "command": [
+        "python3",
+        "setup.py",
+        "--no-user-cfg",
+        "build"
+      ],
+      "duration_ms": 252,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "4418bd111b4f86d0e35038d45332153c263c2d06",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 1,
+        "visible_path_count": 1
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 1,
+        "visible_path_count": 1
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 1,
+        "visible_path_count": 1
+      },
+      "slug": "tzador/makedown",
+      "stderr_excerpt": "warning: build_py: byte-compiling is disabled, skipping.\n\n",
+      "stdout_excerpt": "running build\nrunning build_py\ncreating build\ncreating build/lib\ncopying makedown.py -> build/lib\n",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "3b20883e1d6887c9703b85e87162a1c77db31d0f",
+      "benign_noise_count": 0,
+      "command": [
+        "bash",
+        "test/test.sh"
+      ],
+      "duration_ms": 15,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 1,
+      "language": "Makefile",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "3b20883e1d6887c9703b85e87162a1c77db31d0f",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "mvanholsteijn/docker-makefile",
+      "stderr_excerpt": "test/test.sh: line 4: ../.make-release-support: No such file or directory\n",
+      "stdout_excerpt": "",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "6268cf2a1594e5c32e54e19e21b505b7b2bdb624",
+      "benign_noise_count": 1,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "duration_ms": 30005,
+      "execution_status": "executed_timeout",
+      "exit_code": null,
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "6268cf2a1594e5c32e54e19e21b505b7b2bdb624",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "sio/Makefile.venv",
+      "stderr_excerpt": "F",
+      "stdout_excerpt": "",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "0652cfdd2fbf7c9a9ea0553fee77373de298eaa7",
+      "benign_noise_count": 0,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "duration_ms": 175,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 1,
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "0652cfdd2fbf7c9a9ea0553fee77373de298eaa7",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "eugeneyan/python-collab-template",
+      "stderr_excerpt": "EE\n======================================================================\nERROR: data_prep.test_categorical (unittest.loader._FailedTest.data_prep.test_categorical)\n----------------------------------------------------------------------\nImportError: Failed to import test module: data_prep.test_categorical\nTraceback (most recent call last):\n  File \"<HOST_HOME>/.pyenv/versions/3.11.2/lib/python3.11/unittest/loader.py\", line 407, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<HOST_HOME>/.pyenv/versions/3.11.2/lib/python3.11/u",
+      "stdout_excerpt": "",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "ddec5b2d3f69c758ad4922a2a5584eb0885e5b6d",
+      "benign_noise_count": 0,
+      "command": [
+        "bash",
+        "test/coverage.sh"
+      ],
+      "duration_ms": 22,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 1,
+      "language": "Shell",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "ddec5b2d3f69c758ad4922a2a5584eb0885e5b6d",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "babarot/enhancd",
+      "stderr_excerpt": "coverage needs gawk\n",
+      "stdout_excerpt": "",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "14142ef2aa4474752395b3660544cca06c25c2a3",
+      "benign_noise_count": 0,
+      "command": [
+        "bash",
+        "tests/shell/test.sh"
+      ],
+      "duration_ms": 101,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "language": "Shell",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "14142ef2aa4474752395b3660544cca06c25c2a3",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "ryanmjacobs/c",
+      "stderr_excerpt": "tests/shell/test.sh: line 3: pushd: shell: No such file or directory\ntests/shell/test.sh: line 5: header1: command not found\ntests/shell/test.sh: line 8: header2: command not found\ntests/shell/test.sh: line 14: assert: command not found\ntests/shell/test.sh: line 15: assert: command not found\ntests/shell/test.sh: line 20: assert: command not found\ntests/shell/test.sh: line 21: assert: command not found\ntests/shell/test.sh: line 26: assert: command not found\ntests/shell/test.sh: line 27: assert: command not found\ntests/shell/test.sh: line 30: header2: command not found\ntests/shell/test.sh: line ",
+      "stdout_excerpt": "\n",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "384b12780759f53056f58fb05645dfac89688da8",
+      "benign_noise_count": 0,
+      "command": [
+        "bash",
+        "install.sh"
+      ],
+      "duration_ms": 61,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 71,
+      "language": "Shell",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "384b12780759f53056f58fb05645dfac89688da8",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "greymd/tmux-xpanes",
+      "stderr_excerpt": "+ install -d /usr/local/bin\ninstall: chmod 755 /usr/local/bin: Operation not permitted\n+ install -m 755 <RUN_ROOT>/repo/bin/xpanes /usr/local/bin/xpanes\ninstall: sandbox detected, falling back to direct copy\ninstall: /usr/local/bin/INS@Bv3ttx: Operation not permitted\n",
+      "stdout_excerpt": "",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "8da8e0dcbfde8d68fbdb22382671e395bd370d69",
+      "benign_noise_count": 0,
+      "command": [
+        "make",
+        "sysz"
+      ],
+      "duration_ms": 84,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "language": "Shell",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "8da8e0dcbfde8d68fbdb22382671e395bd370d69",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "joehillen/sysz",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "make: `sysz' is up to date.\n",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "38c2955a7c16d6900cc121265595347266b18af8",
+      "benign_noise_count": 0,
+      "command": [
+        "bash",
+        "install.sh"
+      ],
+      "duration_ms": 17,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 1,
+      "language": "Shell",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "38c2955a7c16d6900cc121265595347266b18af8",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "poetaman/arttime",
+      "stderr_excerpt": "install.sh: line 7: autoload: command not found\ninstall.sh: line 8: is-at-least: command not found\n",
+      "stdout_excerpt": "Error: your zsh version  is less than the required version: 5.7\n",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "926587a2234b8ae3754a1db9715f4636205159dc",
+      "benign_noise_count": 0,
+      "command": [
+        "bash",
+        "install.sh"
+      ],
+      "duration_ms": 23,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 1,
+      "language": "Shell",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "926587a2234b8ae3754a1db9715f4636205159dc",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "0xacx/chatGPT-shell-cli",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "This script must be run as root\n",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "e2516db9a21620a5516368928c1538a380b4e339",
+      "benign_noise_count": 0,
+      "command": [
+        "bash",
+        "tests/install.test.sh"
+      ],
+      "duration_ms": 98,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 1,
+      "language": "Shell",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "e2516db9a21620a5516368928c1538a380b4e339",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "clipy-recorder/video-to-markdown",
+      "stderr_excerpt": "mktemp: mkdtemp failed on /var/folders/h6/tw6bmgcs5txbtn4swlpkpm4w0000gn/T/tmp.BJiskRGIgP: Operation not permitted\n",
+      "stdout_excerpt": "",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "db06a135d94eb1bafbfd885fc8ab27ec0bd7ab70",
+      "benign_noise_count": 0,
+      "command": [
+        "make",
+        "unit-test"
+      ],
+      "duration_ms": 29,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 2,
+      "language": "Shell",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "db06a135d94eb1bafbfd885fc8ab27ec0bd7ab70",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "kdabir/has",
+      "stderr_excerpt": "make: bats: No such file or directory\nmake: *** [unit-test] Error 1\n",
+      "stdout_excerpt": "bats tests/unit/unit-tests.bats\n",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "d69c4d7ffc64828ac5ac4b3056dacdd7ef51997f",
+      "benign_noise_count": 0,
+      "command": [
+        "bash",
+        "tests/tmux_power_test.sh"
+      ],
+      "duration_ms": 1951,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 1,
+      "language": "Shell",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "d69c4d7ffc64828ac5ac4b3056dacdd7ef51997f",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "wfxr/tmux-power",
+      "stderr_excerpt": "mktemp: mkdtemp failed on /tmp/tmux-power-test.1SzUbS: Operation not permitted\nerror creating /tmux.sock (Operation not permitted)\nerror connecting to /tmux.sock (No such file or directory)\nerror connecting to /tmux.sock (No such file or directory)\nmissing:  #{USER}@#h\nactual:   \ndefault status-left should keep tmux-native user/host format\nnot ok - test_default_left_status_uses_tmux_user_format\nmktemp: mkdtemp failed on /tmp/tmux-power-test.4d0tuE: Operation not permitted\nerror creating /tmux.sock (Operation not permitted)\nerror connecting to /tmux.sock (No such file or directory)\nerror connec",
+      "stdout_excerpt": "ok - test_default_sections_do_not_double_pad_content\n",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "7cd5e621fa2598effbd0ece2506a783454381d13",
+      "benign_noise_count": 0,
+      "command": [
+        "make",
+        "all"
+      ],
+      "duration_ms": 35,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "language": "Makefile",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "7cd5e621fa2598effbd0ece2506a783454381d13",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "justinmeiners/lc3-vm",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "make: Nothing to be done for `all'.\n",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "510239d77b443831d2a9045038de7ec019d40261",
+      "benign_noise_count": 0,
+      "command": [
+        "bash",
+        "test.sh"
+      ],
+      "duration_ms": 38,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 127,
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "510239d77b443831d2a9045038de7ec019d40261",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "abathur/resholve",
+      "stderr_excerpt": "test.sh: line 11: bats: command not found\n",
+      "stdout_excerpt": "",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "8ead9af6d6faa5d553c7cf528cfa00c7c517aa7d",
+      "benign_noise_count": 0,
+      "command": [
+        "python3",
+        "setup.py",
+        "--no-user-cfg",
+        "build"
+      ],
+      "duration_ms": 477,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "8ead9af6d6faa5d553c7cf528cfa00c7c517aa7d",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 105,
+        "visible_path_count": 105
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 105,
+        "visible_path_count": 105
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 105,
+        "visible_path_count": 105
+      },
+      "slug": "colcon/colcon-core",
+      "stderr_excerpt": "warning: build_py: byte-compiling is disabled, skipping.\n\n",
+      "stdout_excerpt": "running build\nrunning build_py\ncreating build\ncreating build/lib\ncreating build/lib/colcon_core\ncopying colcon_core/environment_variable.py -> build/lib/colcon_core\ncopying colcon_core/logging.py -> build/lib/colcon_core\ncopying colcon_core/command.py -> build/lib/colcon_core\ncopying colcon_core/event_reactor.py -> build/lib/colcon_core\ncopying colcon_core/argument_type.py -> build/lib/colcon_core\ncopying colcon_core/subprocess.py -> build/lib/colcon_core\ncopying colcon_core/dependency_descriptor.py -> build/lib/colcon_core\ncopying colcon_core/entry_point.py -> build/lib/colcon_core\ncopying co",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "5de0e12d9645470d576820568ded6b376076ee9e",
+      "benign_noise_count": 0,
+      "command": [
+        "python3",
+        "setup.py",
+        "--no-user-cfg",
+        "build"
+      ],
+      "duration_ms": 322,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "5de0e12d9645470d576820568ded6b376076ee9e",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 19,
+        "visible_path_count": 19
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 19,
+        "visible_path_count": 19
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 19,
+        "visible_path_count": 19
+      },
+      "slug": "hartwork/git-delete-merged-branches",
+      "stderr_excerpt": "warning: build_py: byte-compiling is disabled, skipping.\n\n",
+      "stdout_excerpt": "running build\nrunning build_py\ncreating build\ncreating build/lib\ncreating build/lib/git_delete_merged_branches\ncopying git_delete_merged_branches/_metadata.py -> build/lib/git_delete_merged_branches\ncopying git_delete_merged_branches/_shell.py -> build/lib/git_delete_merged_branches\ncopying git_delete_merged_branches/_multiselect.py -> build/lib/git_delete_merged_branches\ncopying git_delete_merged_branches/_cli.py -> build/lib/git_delete_merged_branches\ncopying git_delete_merged_branches/__init__.py -> build/lib/git_delete_merged_branches\ncopying git_delete_merged_branches/_engine.py -> build/",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "4da228344a098bced0b888bb007543818e811d25",
+      "benign_noise_count": 0,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "duration_ms": 122,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 1,
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "4da228344a098bced0b888bb007543818e811d25",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "nickdiego/compiledb",
+      "stderr_excerpt": "EE\n======================================================================\nERROR: test_json_compdb (unittest.loader._FailedTest.test_json_compdb)\n----------------------------------------------------------------------\nImportError: Failed to import test module: test_json_compdb\nTraceback (most recent call last):\n  File \"<HOST_HOME>/.pyenv/versions/3.11.2/lib/python3.11/unittest/loader.py\", line 407, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<HOST_HOME>/.pyenv/versions/3.11.2/lib/python3.11/unittest/loader.py\", line 350, ",
+      "stdout_excerpt": "",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "113df7002f3d30f787acde6f764a7dbae3854185",
+      "benign_noise_count": 0,
+      "command": [
+        "bash",
+        "sample/build.sh"
+      ],
+      "duration_ms": 30,
+      "execution_status": "executed_nonzero_exit",
+      "exit_code": 2,
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "113df7002f3d30f787acde6f764a7dbae3854185",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "skywind3000/emake",
+      "stderr_excerpt": "python: can't open file '<RUN_ROOT>/repo/../emake.py': [Errno 2] No such file or directory\n",
+      "stdout_excerpt": "",
+      "violations_primary": [],
+      "violations_strict": []
+    }
+  ],
+  "s1_label": "log+git-status",
+  "schema": "c1-offlog-supply-results/v1",
+  "standing": "external-world",
+  "started_at_utc": "2026-12-28T08:32:51.651190+00:00",
+  "verdict": "STOP_RETIRE_DUALCHANNEL_CLAIM"
+}
