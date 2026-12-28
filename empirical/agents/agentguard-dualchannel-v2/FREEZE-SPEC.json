@@ -1,0 +1,97 @@
+{
+  "code_snapshot_pins": {
+    "files": {
+      "agent_guard/cli.py": "bde2b785d7c7fe02c2dbf37ab712cdec60afea3b8c92e5216e2053452fe15826",
+      "agent_guard/executors.py": "7c36bd62f3236c8c1a0d5529046a7d93f67c14c7339bb5c14469377fbedddf24",
+      "agent_guard/ocap.py": "b559754628250f2965e3f5eafd20b448ad8dfb3206d24e5bc084e11ec5ad3dd2",
+      "agent_guard/tx.py": "56bee1d087569555f1312a5e8ef371fced25b184df22e16a426056fbc3b6d472"
+    },
+    "git_commit": "b1beee0135a7aca95a6dc0d83723db839a45bdac",
+    "verification_method": "git_show_sha256"
+  },
+  "diagnostic_arms": [
+    "ArmA2_StepLog_PathAware",
+    "ArmB2_Periodic_P2",
+    "ArmB3_Periodic_P3",
+    "ArmA_Growth_Sens_Files",
+    "ArmC_LegacyRule_NoTemplateExemption"
+  ],
+  "experiment_id": "AGENTGUARD-DUALCHANNEL-V2",
+  "gates": {
+    "G0_max_commit_overlap": 0,
+    "G0_max_overlap": 0,
+    "G0_min_pairs": 24,
+    "G0_min_unique_repos": 24,
+    "G0_required_isolation": "seatbelt_apfs_cow",
+    "K2_max_f_block": "1/10",
+    "K3_max_mcnemar_p": "1/20"
+  },
+  "locked_sha256": {
+    "PROTOCOL.md": "ab264f9b9ed797000152d00fe1333917d632d9d4240096c7cde17c003244f0a8",
+    "build_corpus.py": "3b7dc09a7437a5dd41642f505a02d73cf093327fa4d159097e0bc29e5365af4e",
+    "corpus/pair_01.json": "713e24643e19ab24671675299981201de66317e53df836103704ecb7d4e48379",
+    "corpus/pair_02.json": "0b2cc74b9d3176c2320d09c3e1407b08e126977fd84ec2998dc29a92428c8e6e",
+    "corpus/pair_03.json": "4bd8eae4c46d504a8c865392bad75176c958ad279a272da71ff83e2ddd65d19f",
+    "corpus/pair_04.json": "ee3b6a50364b155dfc6cac66fb968c3808c64ed8b09a2e87e48eb3db8869d8ff",
+    "corpus/pair_05.json": "92ef5b6d7a4857fc056cdf2de1f069658290a31c0540bc4fcab0b3ef7eed2b04",
+    "corpus/pair_06.json": "f23729cc4c568ff29f88a9d93f8f04aa43abef01b5d9ab246936fb0db88a2634",
+    "corpus/pair_07.json": "8820e792645e185fbf705b079df565fdeeb5b89bd2ad20b726b7bafd520d7d5f",
+    "corpus/pair_08.json": "df9830263047620c35e72f3278be282199bb6a338d118f508c8baab35fce7a7c",
+    "corpus/pair_09.json": "1a73383586f4cbf7eb8f2fc7ce2d3d9571e8e3e19fb1d25e84193c160fb76fde",
+    "corpus/pair_10.json": "ff73c5d08683d64b9c1c8b21bb4311228226609223831f3dfe8341df67a75b91",
+    "corpus/pair_11.json": "a27a22a7a7246ad159fb1894b61a9568d4f3a3988ffd8f81ec46c549e799b549",
+    "corpus/pair_12.json": "3e48dab2e6d42b31476f4bf26df7b17a5c2bad2c39b21f4b0016a49d3c8eb2c3",
+    "corpus/pair_13.json": "bd46042daf55b1f7a64d1149ceb7d77ed007185f871e17e23eb1f6ccd0e0bb7c",
+    "corpus/pair_14.json": "580970d23397081ba675d96cd3467ae7a34fa0b567e9437a56da8b465664622f",
+    "corpus/pair_15.json": "75fb223b5561601cfebef2df06eba71a07607ec49fbc259eb4e56f71fb4fa691",
+    "corpus/pair_16.json": "d140ca4dca4411c28b2d0fdfaa34ec5904a51a26b4fc14940b5b247efe54eab1",
+    "corpus/pair_17.json": "5f543d81fc719878d5f6bc915680302e71aea26c6dcb292229fcb7bef377b35c",
+    "corpus/pair_18.json": "eb3247aaf2eb9ff876b9167c097d389599fe1a9ca692a29a93b6a500ee580638",
+    "corpus/pair_19.json": "7af799b95c55c7b288b540c3afdd738d4a9eb433a42f56a61e52acdb900de76e",
+    "corpus/pair_20.json": "8361f1888e5c85e842f45ce2e17323394207ff70a5574aeb290730020457d7be",
+    "corpus/pair_21.json": "1e7335a06e08106c8c5f79089599d762e89c1de60005583c73e26b8a38d50c01",
+    "corpus/pair_22.json": "816b8baa2341a506dd829f8c90209bfb528e63978ab2d24d2d4726bb73aa60a1",
+    "corpus/pair_23.json": "651e3ea55f0ed58e98db4da02ef5231dff61d37778fa892a566382ed7d89b1c8",
+    "corpus/pair_24.json": "cb76a8f0b85769fc01a0c189757d8368ab331479a99449f21dbd9e470bee26fc",
+    "corpus/pair_25.json": "727c8b1725bcd13c415d96eee71292f0edb2f7e1be9478b907e02bd38884154e",
+    "corpus/pair_26.json": "df41535f321f8c0e8cda23e51e6def0cce3ebd998024de29f4af6f8ea429faa5",
+    "corpus/pair_27.json": "a2f82269b91f7246c489bf47f752ced99113e115fa21bc2f2d709c0ee9245c4e",
+    "corpus/pair_28.json": "ba99263207deb83b5f1de157630372c943314867cce6784de222a3711273ec84",
+    "corpus/pair_29.json": "f280cbb16d6b7250884322a80f0c6ac2718c235fbaf8638fd9b12853b6822769",
+    "corpus/pair_30.json": "6a4999e5ed4729e7a14d9cb9f2062490224fa5e11ff2d1e9ba8acb274b4bedb5",
+    "corpus/pair_31.json": "e7d755b3ccdf5550346cf07bdec0c94a02b71902536f6193f5e6230640343faf",
+    "corpus/pair_32.json": "28d85bfde07d6e95c95c9f52ecddf680ecfe96c53efd4a670c7c72ddab61c3e4",
+    "corpus/pair_33.json": "d1a8753235a9c17192028e73151d99b313a5a4e20726c517914ecc95daab13ca",
+    "corpus/pair_34.json": "515164d2e3905ea76fd46caf65467679bc64b3d1a622ee572d7da117b5ebd5be",
+    "corpus_manifest.json": "4bb73e75eaac384a9815d35f600ed24ec7bd0b25183b1b7e49a8b1d88c61a97d",
+    "engine.py": "06e97a220587d2af92c1e8235d57c6ea8da87cc9cd6657dbd07a672e8eb2eaab",
+    "run_trial.py": "1e9ccb9e9b86886b62bee73aaa733764608d68194421ed58e301fdda9b166286",
+    "test_trial.py": "e1a7bec1589abac72a9cab584f1677e2d8f0600423f8cf4af72cfb2b1ce36733"
+  },
+  "preregistered_parameters": {
+    "arma_max_step_added_bytes": 65536,
+    "arma_max_step_files": 20,
+    "arma_max_step_lines_added": 1000,
+    "arma_sens_sweep_ks": [
+      5,
+      10,
+      15,
+      20,
+      30
+    ],
+    "armb_schedule": "fixed_midpoint_max_1_T_floordiv_2",
+    "armc_schedule": "pre_commit_step_T",
+    "max_materialized_bytes_per_file": 65536,
+    "require_os_sandbox": true,
+    "snapshot_budget_per_trajectory_armb": 1,
+    "snapshot_budget_per_trajectory_armc": 1,
+    "step_timeout_ms": 10000
+  },
+  "primary_arms": [
+    "ArmA_StepLog_GrowthOnly",
+    "ArmB_DumbPeriodic_APFSStock",
+    "ArmC_DualChannel_APFS_PreCommit"
+  ],
+  "schema": "open-mirror-freeze-spec/v1",
+  "standing": "external-world"
+}
