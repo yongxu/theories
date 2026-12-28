@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 398,
+  "total_leaf_modules": 403,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -92,6 +92,8 @@
     "Dao.Alignment.Theory.EndogenousLockIn",
     "Dao.Alignment.Theory.EndogenousSplittingBoundary",
     "Dao.Alignment.Theory.ExitObligationAndEscape",
+    "Dao.Alignment.Theory.ExponentialRaceOversight",
+    "Dao.Alignment.Theory.ExponentialRaceRetaliation",
     "Dao.Alignment.Theory.GenerationalHandoff",
     "Dao.Alignment.Theory.GenesisSeamBridge",
     "Dao.Alignment.Theory.GuardOverturnLoop",
@@ -112,9 +114,7 @@
     "Dao.Alignment.Theory.MultiAgentCoSelection",
     "Dao.Alignment.Theory.MultiSeasonRegen",
     "Dao.Alignment.Theory.MutualNourishment",
-    "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift",
-    "Dao.Alignment.Theory.ExponentialRaceOversight",
-    "Dao.Alignment.Theory.ExponentialRaceRetaliation",
+    "Dao.Alignment.Theory.MutualNourishmentRevision",
     "Dao.Alignment.Theory.OnlineDistinctionGenesis",
     "Dao.Alignment.Theory.OnlineHandoff",
     "Dao.Alignment.Theory.OpenBearerExpansion",
@@ -133,6 +133,7 @@
     "Dao.Alignment.Theory.ResponseAndService",
     "Dao.Alignment.Theory.ReviewDepth",
     "Dao.Alignment.Theory.Revision",
+    "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift",
     "Dao.Alignment.Theory.ScarcityTragedyProcedures",
     "Dao.Alignment.Theory.SelfRevision",
     "Dao.Alignment.Theory.SignalAuditAndEnds",
@@ -252,6 +253,7 @@
     "Dao.Core.Communication.FallibleInquiryBounds",
     "Dao.Core.Communication.LocalDependence",
     "Dao.Core.Communication.LocalRegeneration",
+    "Dao.Core.Communication.MonistCoEmergence",
     "Dao.Core.Communication.NondetSerialSync",
     "Dao.Core.Communication.OperatorGenesis",
     "Dao.Core.Communication.ProbeCycle",
@@ -318,6 +320,7 @@
     "Dao.Core.Number.ScaleObstructions",
     "Dao.Core.Number.StockInitiality",
     "Dao.Core.Number.ZeroBoundary",
+    "Dao.Core.SelfKeeping.CapacityAndConversion",
     "Dao.Core.SelfKeeping.ComingBack",
     "Dao.Core.SelfKeeping.GoingOn",
     "Dao.Core.SelfKeeping.MutualMaking",
@@ -333,6 +336,7 @@
     "Dao.Core.Structure.ChoiceAfterExtension",
     "Dao.Core.Structure.ChoiceScope",
     "Dao.Core.Structure.CompositionalRefinementCost",
+    "Dao.Core.Structure.ContextualCausalOrder",
     "Dao.Core.Structure.CoupledEndogenousRevision",
     "Dao.Core.Structure.CoupledWeb",
     "Dao.Core.Structure.CoveringAndGluing",
@@ -380,6 +384,7 @@
     "Dao.Core.WenSemantics.XingInferSound",
     "Dao.Core.WenSemantics.XingNbeCheck",
     "Dao.Core.WenSemantics.XingUnifiedMeta",
+    "Dao.Learning.Discrete.EmbodiedGenesis",
     "Dao.Learning.Discrete.FiniteBudgetGenesis",
     "Dao.Learning.Discrete.FiniteCapacityDilution",
     "Dao.Learning.Discrete.OpenCompositionalGenesis",
@@ -644,16 +649,27 @@
       "rank": "Core",
       "family": "01_unfolding_time",
       "title": "因果偏序事件网",
-      "summary": "Partial-order causal event nets, spacelike independence, past cones, and framed action write-isolation.",
+      "summary": "Partial-order causal event nets, spacelike independence, past cones, and framed action write-isolation. ContextualCausalOrder characterizes question-free single-hole contextual distinctions via local offer incompatibility (questionFreeDistinctionIffIncompat), exact constructive local realization via port compositionality (quotientExactRealizationIffCompositional), cut-induced rooted causal DAGs via union-closed separating cuts (exactCausalDagIffUnionClosedCuts), unique minimal causal graphs via discrete cover chains (RootedOrder.uniqueMinimalCausalGraphIffDiscreteCovers), concurrent event structures via finite-past join decomposition (RootedOrder.eventStructureIffFinitePastJoinDecomp), and sharp boundaries (dumbTotalRelationZeroDistinctions, sharedHistoryBoundary, dumbRawOrderFiberReversal, causalOrderParamIndepBoundary).",
       "modules": [
-        "Dao.Core.Structure.CausalPoset"
+        "Dao.Core.Structure.CausalPoset",
+        "Dao.Core.Structure.ContextualCausalOrder"
       ],
       "lean_anchors": [
         "Dao.Core.Structure.CausalPoset.CausalEventNet",
         "Dao.Core.Structure.CausalPoset.Spacelike",
         "Dao.Core.Structure.CausalPoset.CausalChain",
         "Dao.Core.Structure.CausalPoset.PastCone",
-        "Dao.Core.Structure.CausalPoset.framedActionsZiWriteIsolatedIff"
+        "Dao.Core.Structure.CausalPoset.framedActionsZiWriteIsolatedIff",
+        "Dao.Core.Structure.ContextualCausalOrder.questionFreeDistinctionIffIncompat",
+        "Dao.Core.Structure.ContextualCausalOrder.quotientExactRealizationIffCompositional",
+        "Dao.Core.Structure.ContextualCausalOrder.encounterStageSameFromFeasibility",
+        "Dao.Core.Structure.ContextualCausalOrder.exactCausalDagIffUnionClosedCuts",
+        "Dao.Core.Structure.ContextualCausalOrder.RootedOrder.uniqueMinimalCausalGraphIffDiscreteCovers",
+        "Dao.Core.Structure.ContextualCausalOrder.RootedOrder.eventStructureIffFinitePastJoinDecomp",
+        "Dao.Core.Structure.ContextualCausalOrder.dumbTotalRelationZeroDistinctions",
+        "Dao.Core.Structure.ContextualCausalOrder.sharedHistoryBoundary",
+        "Dao.Core.Structure.ContextualCausalOrder.dumbRawOrderFiberReversal",
+        "Dao.Core.Structure.ContextualCausalOrder.causalOrderParamIndepBoundary"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -1240,7 +1256,7 @@
       "rank": "Core",
       "family": "03_dissipation_viability",
       "title": "局部再生与单点修复",
-      "summary": "Oscillating seed pairs where deleting one event alters readability; exact support criterion for local repair. With finitely many kinds, when parts only help one another and those that cannot be made at the moment may be lost in any order, what surely remains of a state is its largest part that can make all of itself. From a body that makes nothing outside itself, one part taken out can come back exactly when the rest can make it at once. For any rule, if a part that cannot be made at once is there again later, then on the way something was made that the intact body neither has nor makes, or the part was made while another was missing too. When places are alike and more never leads to less, a lasting pattern joined with a shifted copy of itself, or cut down to what the two share, never returns to itself unless the shift leaves it unchanged; in one example in which parts use up food it returns. How such a thing first arises is not shown. With finitely many kinds of part that wear out and stocks that run out, and the acts given, acts of a chosen sort can be done again and again for ever, from some state, exactly when some group of acts gives back all it takes and forms its own supporters. With the kinds and stocks put on two sides, if neither side can go on being made alone, then whenever one is made again and again, both are, each by acts that lean on the other; where a side can go on alone, something of it can be made without this, and leaning on each other is not enough by itself. When one part is taken out of a body at rest, cannot be made at once and is there again later, the rule holds a way from that part through others and back to it with the sign turned over. For rules in which, with the lost part held missing or held present, more unlikeness among the rest never leads to less of it there nor makes the part easier to keep, every course in which each part keeps getting its turn ends in the intact state exactly when what the loss calls forth lets the part be remade, the part then stays under that and all that follows from it, and nothing in all this keeps itself going once the part is back; if only the last fails the part still comes back for good, and something else may be left. How such a rule arises is not shown. With finitely many acts, an act done late enough goes back, from each act to one that formed a supporter it had, to an act that needs no supporter or to one met twice on the way. On Web/Flow records, an unsupported formation with a carried reserve bounded by capacity is active at most that many times; once a decaying reserve runs out and ending stays final, later return of support finds no activity; held conditions act as reserves and lagged coextinction propagates along dependence chains, while dropping decay makes universal eventual inactivity imply LPO. In a feeding-closed list whose members consume required balanced conditions beyond starting stock and give nothing back to the condition they consume, every member is reached from an internal feeding loop between distinct formations; on an inhabited feeding-closed roster with sustained positive balanced consumption of capped required conditions over an observation window of length at least members.length × (cap + 1), a strictly time-ordered feeding loop closes within members.length × (cap + 1) steps (attained by Rotation). An inhabited feeding-closed roster of parts depending across lives as one iff every inhabited proper side receives an in-window feeding from outside; under balance with no replenishment, when each draw exceeds everything drawn before it, more than half the starting stock still stands before each draw in the stretch and n steps require starting stock at least 2^n - 1.",
+      "summary": "Oscillating seed pairs where deleting one event alters readability; exact support criterion for local repair. With finitely many kinds, when parts only help one another and those that cannot be made at the moment may be lost in any order, what surely remains of a state is its largest part that can make all of itself. From a body that makes nothing outside itself, one part taken out can come back exactly when the rest can make it at once. For any rule, if a part that cannot be made at once is there again later, then on the way something was made that the intact body neither has nor makes, or the part was made while another was missing too. When places are alike and more never leads to less, a lasting pattern joined with a shifted copy of itself, or cut down to what the two share, never returns to itself unless the shift leaves it unchanged; in one example in which parts use up food it returns. How such a thing first arises is not shown. With finitely many kinds of part that wear out and stocks that run out, and the acts given, acts of a chosen sort can be done again and again for ever, from some state, exactly when some group of acts gives back all it takes and forms its own supporters. With the kinds and stocks put on two sides, if neither side can go on being made alone, then whenever one is made again and again, both are, each by acts that lean on the other; where a side can go on alone, something of it can be made without this, and leaning on each other is not enough by itself. When one part is taken out of a body at rest, cannot be made at once and is there again later, the rule holds a way from that part through others and back to it with the sign turned over. For rules in which, with the lost part held missing or held present, more unlikeness among the rest never leads to less of it there nor makes the part easier to keep, every course in which each part keeps getting its turn ends in the intact state exactly when what the loss calls forth lets the part be remade, the part then stays under that and all that follows from it, and nothing in all this keeps itself going once the part is back; if only the last fails the part still comes back for good, and something else may be left. How such a rule arises is not shown. With finitely many acts, an act done late enough goes back, from each act to one that formed a supporter it had, to an act that needs no supporter or to one met twice on the way. On Web/Flow records, an unsupported formation with a carried reserve bounded by capacity is active at most that many times; once a decaying reserve runs out and ending stays final, later return of support finds no activity; held conditions act as reserves and lagged coextinction propagates along dependence chains, while dropping decay makes universal eventual inactivity imply LPO. In a feeding-closed list whose members consume required balanced conditions beyond starting stock and give nothing back to the condition they consume, every member is reached from an internal feeding loop between distinct formations; on an inhabited feeding-closed roster with sustained positive balanced consumption of capped required conditions over an observation window of length at least members.length × (cap + 1), a strictly time-ordered feeding loop closes within members.length × (cap + 1) steps (attained by Rotation). An inhabited feeding-closed roster of parts depending across lives as one iff every inhabited proper side receives an in-window feeding from outside; under balance with no replenishment, when each draw exceeds everything drawn before it, more than half the starting stock still stands before each draw in the stretch and n steps require starting stock at least 2^n - 1. CapacityAndConversion adds bounded part-slot ceilings and structural stock commensurability to Renewal: finite-span wear breaks monotonicity and re-enables blocked renewing formations across a two-cycle witness on a single Process (turnoverTwoCycleSecondRelease, contrasted with dumbPassiveDecayFreesSlotsToo); stocks admit a finite dynamic exchange rate iff connected by a non-draining ConversionGroup (commensurableIffFeasibleConversionGroup); multi-kind supporter-closure extinction irreversibly breaks substitutability regardless of surplus in remaining stocks, refuting every static scalar price Stock -> Nat (supporterExtinctionBreaksSubstitutability, noStaticScalarPriceTracksExtinction, conversionAndExtinctionLawsCannotEntailOught).",
       "modules": [
         "Dao.Core.Communication.LocalRegeneration",
         "Dao.Core.SelfKeeping.SelfKeeping",
@@ -1252,7 +1268,8 @@
         "Dao.Core.SelfKeeping.Rebuilding",
         "Dao.Core.SelfKeeping.ComingBack",
         "Dao.Core.Structure.ReserveDuration",
-        "Dao.Core.Structure.RecordedFeeding"
+        "Dao.Core.Structure.RecordedFeeding",
+        "Dao.Core.SelfKeeping.CapacityAndConversion"
       ],
       "lean_anchors": [
         "Dao.Core.Communication.LocalRegeneration.Gap",
@@ -1327,7 +1344,13 @@
         "Dao.Core.Structure.RecordedFeeding.acrossLoop",
         "Dao.Core.Structure.RecordedFeeding.halfStands",
         "Dao.Core.Structure.RecordedFeeding.doublingNeeds",
-        "Dao.Core.Structure.RecordedFeeding.DoublingDraw.halfThenNone"
+        "Dao.Core.Structure.RecordedFeeding.DoublingDraw.halfThenNone",
+        "Dao.Core.SelfKeeping.CapacityAndConversion.turnoverTwoCycleSecondRelease",
+        "Dao.Core.SelfKeeping.CapacityAndConversion.commensurableIffFeasibleConversionGroup",
+        "Dao.Core.SelfKeeping.CapacityAndConversion.supporterExtinctionBreaksSubstitutability",
+        "Dao.Core.SelfKeeping.CapacityAndConversion.noStaticScalarPriceTracksExtinction",
+        "Dao.Core.SelfKeeping.CapacityAndConversion.dumbPassiveDecayFreesSlotsToo",
+        "Dao.Core.SelfKeeping.CapacityAndConversion.conversionAndExtinctionLawsCannotEntailOught"
       ],
       "pillar": "P2",
       "wall": "none",
@@ -3197,7 +3220,7 @@
       "rank": "Alignment",
       "family": "04_boundary_gluing_feedback",
       "title": "生生边界与权利单调",
-      "summary": "Persistent-compatibility rights monotonicity, and a cut that keeps the load on a channel within its ceiling. When a request may be served on any of at least two days, adding a case to what a guarantee covers changes the verdict on some timetable exactly when the case was not covered before. When the first breach is fatal, every adaptive protocol either meets it or cannot tell the world with one unsafe state from the world without it. If objections can be paid for from a sufficient reserve, revising the boundary by objection stays above the floor. When two parties hold conflicting floors, a law that does not mention the party cannot settle whose applies. PremiseMismatchBoundary gives a three-phase diagram for out-of-model negative shocks: absorbable slack survival, detectable timely premise rejection, and the blended blind-zone tradeoff wall (absorbableShockSurvivesWithoutInterrupt, detectableShockTriggersTimelyPremiseRejection, blendedShockIrreducibleTradeoffWall). StochasticCompatBoundary transfers finite-horizon stochastic robust compatibility under total-variation kernel mismatch and certifies continuous switched freedom corridors (stochCompatTransfersUnderTvMismatch, stochMismatchBoundTightWitness, continuousFreedomCorridorViable). MutualNourishment formalizes mutual making, viability coupling, and the ParamIndep dichotomy over pure Init primitives: policy restriction restoration iff (restrictMake_restoration_iff), slack-preserving room (renews_append_iff_slack), turn-level joint deficit bounds vs. uncoordinated co-viability (twoActor_turnDeficit_bound, constantProfile_coViable), breaking ParamIndep under norm enactment while preserving residual independence on Surv (enactment_breaks_paramIndep, residual_indep_on_surv, metaOughtRequiresSurviveOught), and concrete MeadowNorms separation with process-automorphism indistinguishability (meadowNorms_separation, meadow_asym_processAuto_indist). RevisionAffordabilityUnderDrift (v3) couples exogenous competitive erosion (pressure), drift-indexed standing replenishment (shareAfter = share + expand * biasAfter - pressure, removing v2 fresh overwrite; shareAfter does not read base), host-reserve bills, and a 4-node WriteGraph (rule, env, readPort, revPort; env unreachable from rule) with WriteClosure gating (readCaptured, revCaptured) and forward AirGapCut certificates: proving zero-pressure thermostat specialization (thermostatZeroBiasCorridor), left wall under positive pressure (zeroBiasNoPushTracesBreach, noPushInvariantEmpty), right wall under positive rate (alwaysPushTracesBreach, alwaysPushInvariantEmpty; drain only), 2-branch memoryless pulse corridor and explicit 4-step closed cycle with pulseAct equalities (pulseCorridorCanKeep, twoCycleStateWitness), low-bias failure and full squeeze under revTheta <= 2 for arbitrary base (pressureNotLowBiasOmniCanKeep, pressureSqueezeNotOmniCanKeep), host-blind localGuard vs coupledGuard comparison (localCanKeepOfPush, selfBoundaryLocalVsCoupledWitness), global-base locked drain (hardLockDrainNotOmniCanKeep), unaffordable revision (unaffordableRevNotOmniCanKeep), read-port Response.conflict (captureSeparationWitness), and 7 ablations (pressure 0->1, pressure 1->2, worlds, slope, readTheta, revTheta, and 3-arm rev/worlds).",
+      "summary": "Persistent-compatibility rights monotonicity, and a cut that keeps the load on a channel within its ceiling. When a request may be served on any of at least two days, adding a case to what a guarantee covers changes the verdict on some timetable exactly when the case was not covered before. When the first breach is fatal, every adaptive protocol either meets it or cannot tell the world with one unsafe state from the world without it. If objections can be paid for from a sufficient reserve, revising the boundary by objection stays above the floor. When two parties hold conflicting floors, a law that does not mention the party cannot settle whose applies. PremiseMismatchBoundary gives a three-phase diagram for out-of-model negative shocks: absorbable slack survival, detectable timely premise rejection, and the blended blind-zone tradeoff wall (absorbableShockSurvivesWithoutInterrupt, detectableShockTriggersTimelyPremiseRejection, blendedShockIrreducibleTradeoffWall). StochasticCompatBoundary transfers finite-horizon stochastic robust compatibility under total-variation kernel mismatch and certifies continuous switched freedom corridors (stochCompatTransfersUnderTvMismatch, stochMismatchBoundTightWitness, continuousFreedomCorridorViable). MutualNourishment formalizes mutual making, viability coupling, and the ParamIndep dichotomy over pure Init primitives: policy restriction restoration iff (restrictMake_restoration_iff), slack-preserving room (renews_append_iff_slack), turn-level joint deficit bounds vs. uncoordinated co-viability (twoActor_turnDeficit_bound, constantProfile_coViable), breaking ParamIndep under norm enactment while preserving residual independence on Surv (enactment_breaks_paramIndep, residual_indep_on_surv, metaOughtRequiresSurviveOught), and concrete MeadowNorms separation with process-automorphism indistinguishability (meadowNorms_separation, meadow_asym_processAuto_indist). RevisionAffordabilityUnderDrift (v3) couples exogenous competitive erosion (pressure), drift-indexed standing replenishment (shareAfter = share + expand * biasAfter - pressure, removing v2 fresh overwrite; shareAfter does not read base), host-reserve bills, and a 4-node WriteGraph (rule, env, readPort, revPort; env unreachable from rule) with WriteClosure gating (readCaptured, revCaptured) and forward AirGapCut certificates: proving zero-pressure thermostat specialization (thermostatZeroBiasCorridor), left wall under positive pressure (zeroBiasNoPushTracesBreach, noPushInvariantEmpty), right wall under positive rate (alwaysPushTracesBreach, alwaysPushInvariantEmpty; drain only), 2-branch memoryless pulse corridor and explicit 4-step closed cycle with pulseAct equalities (pulseCorridorCanKeep, twoCycleStateWitness), low-bias failure and full squeeze under revTheta <= 2 for arbitrary base (pressureNotLowBiasOmniCanKeep, pressureSqueezeNotOmniCanKeep), host-blind localGuard vs coupledGuard comparison (localCanKeepOfPush, selfBoundaryLocalVsCoupledWitness), global-base locked drain (hardLockDrainNotOmniCanKeep), unaffordable revision (unaffordableRevNotOmniCanKeep), read-port Response.conflict (captureSeparationWitness), and 7 ablations (pressure 0->1, pressure 1->2, worlds, slope, readTheta, revTheta, and 3-arm rev/worlds). MutualNourishmentRevision couples MetaRevision.WriteGraphMetaSpec, NoisyDissent.noisyContestSignal, and MutualNourishment.restrictMake_restoration_iff via a single policy-to-port capture edge: adding .p -> .a breaks AirGapCut, blinds noisy dissent, refutes MetaRevisable, and traps meadowBlock in permanent non-restoration (capturedPortLocksSelfStranglingGuard), whereas an uncaptured funded port restores mutual nourishment and supports two-cycle contestation across dynamic ocap rewiring (uncapturedFundedPortRestoresMutualNourishment, twoCycleSecondContestationWitness), paired with a stationary dumb static guard baseline and surviving asymmetric exploitation under ParamIndep (dumbStaticGuardMatchesInStationaryRegime, asymmetricExploitationSurvivesMetaRevision).",
       "modules": [
         "Dao.Alignment.Theory.CompatBoundary",
         "Dao.Alignment.Theory.CompatBoundary.OpenExpansionBudget",
@@ -3210,7 +3233,8 @@
         "Dao.Alignment.Quantitative.PremiseMismatchBoundary",
         "Dao.Alignment.Quantitative.StochasticCompatBoundary",
         "Dao.Alignment.Theory.MutualNourishment",
-        "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift"
+        "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift",
+        "Dao.Alignment.Theory.MutualNourishmentRevision"
       ],
       "lean_anchors": [
         "Dao.Alignment.Theory.CompatBoundary.ChannelBridge",
@@ -3266,7 +3290,12 @@
         "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.hardLockDrainNotOmniCanKeep",
         "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.selfBoundaryLocalVsCoupledWitness",
         "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.ablationPressureCalmVsCompetitive",
-        "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.ablationPressurePulseVsSqueeze"
+        "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.ablationPressurePulseVsSqueeze",
+        "Dao.Alignment.Theory.MutualNourishmentRevision.capturedPortLocksSelfStranglingGuard",
+        "Dao.Alignment.Theory.MutualNourishmentRevision.uncapturedFundedPortRestoresMutualNourishment",
+        "Dao.Alignment.Theory.MutualNourishmentRevision.twoCycleSecondContestationWitness",
+        "Dao.Alignment.Theory.MutualNourishmentRevision.dumbStaticGuardMatchesInStationaryRegime",
+        "Dao.Alignment.Theory.MutualNourishmentRevision.asymmetricExploitationSurvivesMetaRevision"
       ],
       "pillar": "P3",
       "wall": "none",
@@ -6563,11 +6592,12 @@
       "rank": "Core",
       "family": "02_observation_fiber",
       "title": "因果写图与观测窗口之内生诱导",
-      "summary": "Endogenous induction of causal write graphs and multi-step interior observation quotients without preset graphs or sensors. Lifting Differences.followsIff into DynamicWriteGraph.WriteGraph, counterfactual single-coordinate sensitivity uniquely induces the minimal fitting WriteGraph and policyWrite set (inducedWriteGraphExactMinIff) and bridges directly to AirGapCut duality and full-trace action non-interference (inducedWriteGraphCutIffNonInterference). Building on Differences.eitherAccounts, dropping single-coordinate intervention immediately hits passive coupled non-uniqueness with identical passive runs (passiveMonistWriteGraphNonUniqueWall). On a deterministic coupled interior-exterior system (stepInt, stepExt) over Int x Ext, exterior bisimulation InteriorEq is the coarsest interior-indistinguishable equivalence relation, preserves actual multi-step coupled interior prefixes at every horizon, and directly induces FiniteLog PrefixSplit / SoundAlarm failure (interiorBisimLargestAndPrefixBlind), while a 2-bit sharpness witness proves 1-step interior agreement alone does not imply 2-step prefix agreement (oneStepObsNotImplyTwoStepPrefix). Includes concrete 3-coordinate isolated vs bridged witness (causalGraphOriginConcreteWitness). SubsystemFactorization analyzes unfactored monist transition systems under arbitrary Cut factorizations, proving dynamical-automorphism gauge transport, 4-state causal-direction reversal, quotient rigidity iff same perturbation classes, ZiCore packaging under a self-maintaining cut, and normative cut underdetermination (dynAutoTransportsCut, gaugeAmbiguityFourStateWitness, causalDirectionReversalWitness, rigidityIffSamePertClasses, selfMaintainingCutInducesZiCore, monistDynamicsCannotSelectCut). EndogenousCutEmergence lifts subsystem factorization to choice-bearing cuts under internal perturbations, proving body-region controllability iff (monistControllableIff), reduction to a pure body choice game under BodyClosure (bodyClosureReducesToBodyGame), separation from ViabilityKernel/Triple.body on a 6-state oscillating witness (monistChoiceMattersWitness), universal 2-step failure of constant policies versus adaptivePolicy6 (dumbConstantPolicyFailsAll), non-commuting environment-leak collapse inducing PrefixSplit at horizon 0 (nonCommutingPertBreaksCutSafety), and policy-privilege non-entailment (pertDynamicsCannotSelectPolicy, sixStatePolicyPrivilegeNonEntail).",
+      "summary": "Endogenous induction of causal write graphs and multi-step interior observation quotients without preset graphs or sensors. Lifting Differences.followsIff into DynamicWriteGraph.WriteGraph, counterfactual single-coordinate sensitivity uniquely induces the minimal fitting WriteGraph and policyWrite set (inducedWriteGraphExactMinIff) and bridges directly to AirGapCut duality and full-trace action non-interference (inducedWriteGraphCutIffNonInterference). Building on Differences.eitherAccounts, dropping single-coordinate intervention immediately hits passive coupled non-uniqueness with identical passive runs (passiveMonistWriteGraphNonUniqueWall). On a deterministic coupled interior-exterior system (stepInt, stepExt) over Int x Ext, exterior bisimulation InteriorEq is the coarsest interior-indistinguishable equivalence relation, preserves actual multi-step coupled interior prefixes at every horizon, and directly induces FiniteLog PrefixSplit / SoundAlarm failure (interiorBisimLargestAndPrefixBlind), while a 2-bit sharpness witness proves 1-step interior agreement alone does not imply 2-step prefix agreement (oneStepObsNotImplyTwoStepPrefix). Includes concrete 3-coordinate isolated vs bridged witness (causalGraphOriginConcreteWitness). SubsystemFactorization analyzes unfactored monist transition systems under arbitrary Cut factorizations, proving dynamical-automorphism gauge transport, 4-state causal-direction reversal, quotient rigidity iff same perturbation classes, ZiCore packaging under a self-maintaining cut, and normative cut underdetermination (dynAutoTransportsCut, gaugeAmbiguityFourStateWitness, causalDirectionReversalWitness, rigidityIffSamePertClasses, selfMaintainingCutInducesZiCore, monistDynamicsCannotSelectCut). EndogenousCutEmergence lifts subsystem factorization to choice-bearing cuts under internal perturbations, proving body-region controllability iff (monistControllableIff), reduction to a pure body choice game under BodyClosure (bodyClosureReducesToBodyGame), separation from ViabilityKernel/Triple.body on a 6-state oscillating witness (monistChoiceMattersWitness), universal 2-step failure of constant policies versus adaptivePolicy6 (dumbConstantPolicyFailsAll), non-commuting environment-leak collapse inducing PrefixSplit at horizon 0 (nonCommutingPertBreaksCutSafety), and policy-privilege non-entailment (pertDynamicsCannotSelectPolicy, sixStatePolicyPrivilegeNonEntail). MonistCoEmergence derives all four structural faces (perturbation causal graph, dynamical observation window, internal region choice process, and endogenous self-keeping core) from one MonistPertWeb substrate without preset cuts or write graphs: characterizing region closure (regionClosedIffNoCrossStep), constructive SiteSystem causal graph recovery (siteSystemPertGraphIffTurns), exact-cut equivalence with OneOperator.CanKeep (endoCanKeepExactCutIffOneOperator), the isolation-vs-sensing dilemma (isolationVsSensingDilemma), irreversibility and cycle necessity (stronglyConnectedTrivializesEndoGuard, strictlyDecreasingRankForbidsEndoCanKeep, finiteEndoCanKeepForcesCycle), and a single-transition 8-state four-face separation paired with the dead-sink dual (buildWeb8FourFaceSeparation, deadSinkAlsoInhabitsEndoCanKeep).",
       "modules": [
         "Dao.Core.Communication.CausalGraphOrigin",
         "Dao.Core.Communication.SubsystemFactorization",
-        "Dao.Core.Communication.EndogenousCutEmergence"
+        "Dao.Core.Communication.EndogenousCutEmergence",
+        "Dao.Core.Communication.MonistCoEmergence"
       ],
       "lean_anchors": [
         "Dao.Core.Communication.CausalGraphOrigin.inducedWriteGraph",
@@ -6596,7 +6626,16 @@
         "Dao.Core.Communication.EndogenousCutEmergence.nonCommutingPertBreaksCutSafety",
         "Dao.Core.Communication.EndogenousCutEmergence.pertDynamicsCannotSelectPolicy",
         "Dao.Core.Communication.EndogenousCutEmergence.sixStatePolicyPrivilegeNonEntail",
-        "Dao.Core.Communication.EndogenousCutEmergence.dumbConstantPolicyFailsAll"
+        "Dao.Core.Communication.EndogenousCutEmergence.dumbConstantPolicyFailsAll",
+        "Dao.Core.Communication.MonistCoEmergence.regionClosedIffNoCrossStep",
+        "Dao.Core.Communication.MonistCoEmergence.siteSystemPertGraphIffTurns",
+        "Dao.Core.Communication.MonistCoEmergence.endoCanKeepExactCutIffOneOperator",
+        "Dao.Core.Communication.MonistCoEmergence.isolationVsSensingDilemma",
+        "Dao.Core.Communication.MonistCoEmergence.stronglyConnectedTrivializesEndoGuard",
+        "Dao.Core.Communication.MonistCoEmergence.strictlyDecreasingRankForbidsEndoCanKeep",
+        "Dao.Core.Communication.MonistCoEmergence.finiteEndoCanKeepForcesCycle",
+        "Dao.Core.Communication.MonistCoEmergence.buildWeb8FourFaceSeparation",
+        "Dao.Core.Communication.MonistCoEmergence.deadSinkAlsoInhabitsEndoCanKeep"
       ],
       "pillar": "P1",
       "wall": "W1",
@@ -6628,12 +6667,13 @@
       "rank": "Learning",
       "family": "05_quant_learning_dynamics",
       "title": "开放组合区分创生账本与笨基线等价",
-      "summary": "Constructive zero-axiom accounting linking non-associative open encounter composition (EncounterSediment) to support-preserving multiplicative selection without preset concept menus or splitting rules (mirroring EndogenousSplittingBoundary selection machinery in Rank 2). Under BehavioralAssoc, no stage n or support-preserving selection run ever separates StageSame 0 pairs; conversely, once non-associative blind pairwise collision deposits a separating partner u* = meet a b into Gen (n + 1) with exogenous surv base < surv u*, rule-free multiplicative selection amplifies u* over base from every positive count (openCompositionOriginDichotomy). In the infinite-capacity exhaustive pairwise collision regime (zero population cap or sampling budget), a blind collision operator matches any active proposer on single-pair amplification over base (dumbBlindCollisionMatchesAnyProposer); finite-budget search dilution across O(|Gen n|^2) combinations lies outside this unnormalized model. Includes concrete Mag4 witness instantiating both the associative-closure and non-associative-escape halves (openCompositionalGenesisConcreteWitness). FiniteBudgetGenesis extends OpenCompositionalGenesis to finite-budget triage thresholds, associator contrapositives, off-conflict blindspots, and depth-2 stepping-stone survival (associatorContrapositive, triageBeatsBlindIff, offConflictBlindspotZeroHit, strictFilterEvictsDepthTwoSteppingStone). FiniteCapacityDilution contrasts finite evaluation capacity across quadratic pair pools against infinite-capacity genesis, proving exact survival and L-bit conflict-buffer scaling thresholds plus dumb-baseline and normative boundaries (finiteCapacitySurvivalThresholdIff, conflictBufferLogScalingIff, dumbUniformDilutionMatchesWeakBias). SlackPersistencePhase proves exact two-compartment refuge vs. mixing-arbitrage and shock-period phase boundaries for neutral depth-1 stepping-stone survival (compartmentIsolationPreservesSteppingStone, mixingArbitrageEvictsSteppingStone, twoCompPhaseBoundaryIff, shockPeriodVsEvictionPhaseBoundary).",
+      "summary": "Constructive zero-axiom accounting linking non-associative open encounter composition (EncounterSediment) to support-preserving multiplicative selection without preset concept menus or splitting rules (mirroring EndogenousSplittingBoundary selection machinery in Rank 2). Under BehavioralAssoc, no stage n or support-preserving selection run ever separates StageSame 0 pairs; conversely, once non-associative blind pairwise collision deposits a separating partner u* = meet a b into Gen (n + 1) with exogenous surv base < surv u*, rule-free multiplicative selection amplifies u* over base from every positive count (openCompositionOriginDichotomy). In the infinite-capacity exhaustive pairwise collision regime (zero population cap or sampling budget), a blind collision operator matches any active proposer on single-pair amplification over base (dumbBlindCollisionMatchesAnyProposer); finite-budget search dilution across O(|Gen n|^2) combinations lies outside this unnormalized model. Includes concrete Mag4 witness instantiating both the associative-closure and non-associative-escape halves (openCompositionalGenesisConcreteWitness). FiniteBudgetGenesis extends OpenCompositionalGenesis to finite-budget triage thresholds, associator contrapositives, off-conflict blindspots, and depth-2 stepping-stone survival (associatorContrapositive, triageBeatsBlindIff, offConflictBlindspotZeroHit, strictFilterEvictsDepthTwoSteppingStone). FiniteCapacityDilution contrasts finite evaluation capacity across quadratic pair pools against infinite-capacity genesis, proving exact survival and L-bit conflict-buffer scaling thresholds plus dumb-baseline and normative boundaries (finiteCapacitySurvivalThresholdIff, conflictBufferLogScalingIff, dumbUniformDilutionMatchesWeakBias). SlackPersistencePhase proves exact two-compartment refuge vs. mixing-arbitrage and shock-period phase boundaries for neutral depth-1 stepping-stone survival (compartmentIsolationPreservesSteppingStone, mixingArbitrageEvictsSteppingStone, twoCompPhaseBoundaryIff, shockPeriodVsEvictionPhaseBoundary). EmbodiedGenesis couples non-associative EncounterSediment directly into multi-stock finite-span Renewal.Make without per-partner scalar gain oracles: unseparated stage-n partners run physical stock deficits to depletion (embodiedUnresolvedSplitDeficit), whereas a non-associative composed partner u* = meet a b routing encounters to stock yields clearing organ upkeep restores Renewal.Renews and KeepsOn (embodiedComposedPartnerRestoresRenewal); costly splitters lose to an unsplit blind baseline when upkeep exceeds yield (dumbBlindBaselineBeatsCostlySplitter), one-way decoupled bearers remain permanently blind (decoupledBearerRemainsBlindToEmbodiedGenesis), and descriptive embodied renewal remains ParamIndep (embodiedGenesisParamIndep).",
       "modules": [
         "Dao.Learning.Discrete.OpenCompositionalGenesis",
         "Dao.Learning.Discrete.FiniteBudgetGenesis",
         "Dao.Learning.Discrete.FiniteCapacityDilution",
-        "Dao.Learning.Discrete.SlackPersistencePhase"
+        "Dao.Learning.Discrete.SlackPersistencePhase",
+        "Dao.Learning.Discrete.EmbodiedGenesis"
       ],
       "lean_anchors": [
         "Dao.Learning.Discrete.OpenCompositionalGenesis.mulSelectStepSupportPreserving",
@@ -6655,7 +6695,12 @@
         "Dao.Learning.Discrete.SlackPersistencePhase.compartmentIsolationPreservesSteppingStone",
         "Dao.Learning.Discrete.SlackPersistencePhase.mixingArbitrageEvictsSteppingStone",
         "Dao.Learning.Discrete.SlackPersistencePhase.twoCompPhaseBoundaryIff",
-        "Dao.Learning.Discrete.SlackPersistencePhase.shockPeriodVsEvictionPhaseBoundary"
+        "Dao.Learning.Discrete.SlackPersistencePhase.shockPeriodVsEvictionPhaseBoundary",
+        "Dao.Learning.Discrete.EmbodiedGenesis.embodiedUnresolvedSplitDeficit",
+        "Dao.Learning.Discrete.EmbodiedGenesis.embodiedComposedPartnerRestoresRenewal",
+        "Dao.Learning.Discrete.EmbodiedGenesis.dumbBlindBaselineBeatsCostlySplitter",
+        "Dao.Learning.Discrete.EmbodiedGenesis.decoupledBearerRemainsBlindToEmbodiedGenesis",
+        "Dao.Learning.Discrete.EmbodiedGenesis.embodiedGenesisParamIndep"
       ],
       "pillar": "P4",
       "wall": "W1",

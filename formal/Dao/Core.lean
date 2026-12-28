@@ -7,6 +7,7 @@ import Dao.Core.Structure.CausalPoset
 import Dao.Core.Structure.ChoiceAfterExtension
 import Dao.Core.Structure.ChoiceScope
 import Dao.Core.Structure.CompositionalRefinementCost
+import Dao.Core.Structure.ContextualCausalOrder
 import Dao.Core.Structure.CoupledEndogenousRevision
 import Dao.Core.Structure.CoupledWeb
 import Dao.Core.Structure.FalsifiabilityBoundary
@@ -23,6 +24,7 @@ import Dao.Core.Structure.RecursiveUnit
 import Dao.Core.Structure.RefinementDelayPhase
 import Dao.Core.Structure.ReserveDuration
 import Dao.Core.Structure.StandardSoundness
+import Dao.Core.SelfKeeping.CapacityAndConversion
 import Dao.Core.SelfKeeping.ComingBack
 import Dao.Core.SelfKeeping.GoingOn
 import Dao.Core.SelfKeeping.MutualMaking
@@ -40,6 +42,7 @@ import Dao.Core.Communication.Completion
 import Dao.Core.Communication.EndogenousCutEmergence
 import Dao.Core.Communication.FallibleInquiryBounds
 import Dao.Core.Communication.LocalRegeneration
+import Dao.Core.Communication.MonistCoEmergence
 import Dao.Core.Communication.NondetSerialSync
 import Dao.Core.Communication.OperatorGenesis
 import Dao.Core.Communication.ProbeCycle

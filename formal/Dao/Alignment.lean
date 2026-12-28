@@ -93,6 +93,7 @@ import Dao.Alignment.Theory.ReversibleAnarchyRegen
 import Dao.Alignment.Theory.CorrelatedAuditCapture
 import Dao.Alignment.Theory.EndogenousSelfBoundary
 import Dao.Alignment.Theory.SovereignFreeCoupledBridge
+import Dao.Alignment.Theory.MutualNourishmentRevision
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState

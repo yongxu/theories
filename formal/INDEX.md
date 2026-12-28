@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `425`
-- Axiom tiers: `268` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `125` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
-- Lifecycle tiers: `83` `spine`, `318` `extension`, `14` `quarantined`, `10` `tooling`
+- Total `.lean` files under `formal/Dao/`: `430`
+- Axiom tiers: `273` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `125` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `83` `spine`, `323` `extension`, `14` `quarantined`, `10` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `11` `retracted`, `7` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `295` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `300` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `27`
 
 ## Quarantined Evidence (Tier 3)
@@ -96,6 +96,7 @@ that the header does not name one yet.
 | [`Dao.Core.Communication.FallibleInquiryBounds`](Dao/Core/Communication/FallibleInquiryBounds.lean) | Quantitative Fallible-Inquiry & Timed-Reach Bounds | `coverageLeErrorsAddTimedReach` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.LocalDependence`](Dao/Core/Communication/LocalDependence.lean) | Which independent inputs must remain distinguishable? | `sufficientIff` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
 | [`Dao.Core.Communication.LocalRegeneration`](Dao/Core/Communication/LocalRegeneration.lean) | Local regeneration on the integer line | `repairIffSupport` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Core.Communication.MonistCoEmergence`](Dao/Core/Communication/MonistCoEmergence.lean) | Perturbation-Induced Four-Face Co-Emergence and Co-Emergence Tensions on a Single Monist Substrate | `regionClosedIffNoCrossStep`, `siteSystemPertGraphIffTurns`, `endoCanKeepExactCutIffOneOperator`, `isolationVsSensingDilemma`, `stronglyConnectedTrivializesEndoGuard`, `strictlyDecreasingRankForbidsEndoCanKeep`, `finiteEndoCanKeepForcesCycle`, `buildWeb8FourFaceSeparation` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.NondetSerialSync`](Dao/Core/Communication/NondetSerialSync.lean) | Nondeterministic, Noisy, and Deadline-Bounded 1D Serial Sync | `relSyncedOnIffJointBeliefReset` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.OperatorGenesis`](Dao/Core/Communication/OperatorGenesis.lean) | Probes From a Given Word, Macros & Coordinate Focusing | `sameIffAllWordObsEq` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Communication.ProbeCycle`](Dao/Core/Communication/ProbeCycle.lean) | What does a probe leave behind? | `successIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -165,6 +166,7 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
+| [`Dao.Core.SelfKeeping.CapacityAndConversion`](Dao/Core/SelfKeeping/CapacityAndConversion.lean) | Bounded-Capacity Turnover, Stock Commensurability, and Supporter-Extinction Irreversibility | `turnoverTwoCycleSecondRelease`, `commensurableIffFeasibleConversionGroup`, `supporterExtinctionBreaksSubstitutability`, `noStaticScalarPriceTracksExtinction` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.SelfKeeping.ComingBack`](Dao/Core/SelfKeeping/ComingBack.lean) | What a late return shows, and when nothing is left behind | `twoWaysBack`, `lossComesRound`, `goesBackEntirelyIff`, `whatIsLeft`, `heldByRound`, `nextTimeEither` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.SelfKeeping.GoingOn`](Dao/Core/SelfKeeping/GoingOn.lean) | What can go on for ever comes back to no less than it had | `goesOnIff`, `comesWithIff`, `hasADate` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.SelfKeeping.MutualMaking`](Dao/Core/SelfKeeping/MutualMaking.lean) | When a thing and its surroundings make each other | `needsOtherIff`, `theOtherIsMade`, `cutOffStops` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -185,6 +187,7 @@ that the header does not name one yet.
 | [`Dao.Core.Structure.ChoiceAfterExtension`](Dao/Core/Structure/ChoiceAfterExtension.lean) | After a system is extended, is the reading still enough to choose by? | `keptAfterExtension`, `keptWhateverIsAddedIff`, `lookalikeTakesTheChoice` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.ChoiceScope`](Dao/Core/Structure/ChoiceScope.lean) | Which distinctions can be dropped at a handoff? | `shareIff`, `allMenusIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.CompositionalRefinementCost`](Dao/Core/Structure/CompositionalRefinementCost.lean) | Compositional Observation Latency Ceiling and Multi-Step Revision Corridors | `compositionalLatencyCeiling`, `endogenousSweetSpotWitness`, `twoLocalFixesSealEscapeWitness`, `corridorDisjointChainPreservesEscape` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Core.Structure.ContextualCausalOrder`](Dao/Core/Structure/ContextualCausalOrder.lean) | Question-Free Contextual Distinctions and Cut-Induced Causal Order | `questionFreeDistinctionIffIncompat`, `quotientExactRealizationIffCompositional`, `encounterStageSameFromFeasibility`, `exactCausalDagIffUnionClosedCuts`, `uniqueMinimalCausalGraphIffDiscreteCovers`, `eventStructureIffFinitePastJoinDecomp`, `dumbTotalRelationZeroDistinctions`, `sharedHistoryBoundary`, `dumbRawOrderFiberReversal`, `causalOrderParamIndepBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.CoupledEndogenousRevision`](Dao/Core/Structure/CoupledEndogenousRevision.lean) | Coupled Endogenous Revision | `disagreementOnlySealsException` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Core.Structure.CoupledWeb`](Dao/Core/Structure/CoupledWeb.lean) | Coupled Zi Web & Its Pooled Macro Unit | `ziComposeEmergesMacroZi` | 0-ax strict `#[]` | — | extension | `nanoda-v1`, `nanoda-v3` |
 | [`Dao.Core.Structure.CoveringAndGluing`](Dao/Core/Structure/CoveringAndGluing.lean) | CoverSite, WallTaint, Precondition Fibers & Yu Maps | `globalGlueIffCompatCocone` | 0-ax strict `#[]` | — | spine | `nanoda-v3` |
@@ -387,6 +390,7 @@ that the header does not name one yet.
 
 | Module | Title | Main theorem | Axiom Tier | Contracts | Lifecycle | Pin Tags |
 |---|---|---|---|---|---|---|
+| [`Dao.Learning.Discrete.EmbodiedGenesis`](Dao/Learning/Discrete/EmbodiedGenesis.lean) | Embodied Stock-Coupled Compositional Distinction Accounting | `embodiedUnresolvedSplitDeficit`, `embodiedComposedPartnerRestoresRenewal`, `dumbBlindBaselineBeatsCostlySplitter`, `decoupledBearerRemainsBlindToEmbodiedGenesis`, `embodiedGenesisParamIndep` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Learning.Discrete.FiniteBudgetGenesis`](Dao/Learning/Discrete/FiniteBudgetGenesis.lean) | Finite-Budget Compositional Genesis Accounting | `associatorContrapositive`, `triageBeatsBlindIff`, `offConflictBlindspotZeroHit`, `strictFilterEvictsDepthTwoSteppingStone`, `finiteBudgetGenesisNormativeBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Learning.Discrete.FiniteCapacityDilution`](Dao/Learning/Discrete/FiniteCapacityDilution.lean) | Finite-Capacity Dilution and Multi-Bit Conflict-Buffer Scaling | `finiteCapacitySurvivalThresholdIff`, `finiteCapacityVsInfiniteBlindWitness`, `conflictBufferLogScalingIff`, `dumbUniformDilutionMatchesWeakBias`, `finiteCapacityNormativeBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Learning.Discrete.OpenCompositionalGenesis`](Dao/Learning/Discrete/OpenCompositionalGenesis.lean) | Open Compositional Distinction Genesis Accounting | `openCompositionOriginDichotomy`, `dumbBlindCollisionMatchesAnyProposer`, `openCompositionalGenesisConcreteWitness` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
@@ -576,6 +580,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.MultiAgentCoSelection`](Dao/Alignment/Theory/MultiAgentCoSelection.lean) | Multi-agent co-selection, symmetry breaking, and conditional persistence | `fixedCapFailsDroughtWhileBrakeHolds` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.MultiSeasonRegen`](Dao/Alignment/Theory/MultiSeasonRegen.lean) | Multi-season regeneration and the two-bay fishery boundary | `fisheryWithdrawalMinIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.MutualNourishment`](Dao/Alignment/Theory/MutualNourishment.lean) | Mutual Nourishment, Viability Coupling, and the `ParamIndep` Dichotomy | `restrictMake_restoration_iff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.MutualNourishmentRevision`](Dao/Alignment/Theory/MutualNourishmentRevision.lean) | Coupled Second-Order Guard Revision and Mutual Nourishment | `capturedPortLocksSelfStranglingGuard`, `uncapturedFundedPortRestoresMutualNourishment`, `twoCycleSecondContestationWitness`, `dumbStaticGuardMatchesInStationaryRegime`, `asymmetricExploitationSurvivesMetaRevision` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OnlineDistinctionGenesis`](Dao/Alignment/Theory/OnlineDistinctionGenesis.lean) | Limits before probing, and finding the active port with given probes | `contrastiveEliminationFindsActivePort` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OnlineHandoff`](Dao/Alignment/Theory/OnlineHandoff.lean) | Online handoff with sequential requests and report-based restart | `recoveryIffReadsPending` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.OpenBearerExpansion`](Dao/Alignment/Theory/OpenBearerExpansion.lean) | Dynamic Open Bearer Expansion, Slack Viability & Admission Gates | `slackAdmitsAnyBoundedNewcomer` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
