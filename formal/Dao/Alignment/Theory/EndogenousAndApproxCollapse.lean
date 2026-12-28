@@ -56,10 +56,11 @@ prefix split; when `regen < lagDrain` and `regen < fallbackDrain` and `satBits` 
 this breaks `OneOperator.CanKeep` on `coupledTriple`, while both `{ c with lagDrain := 0 }` (still
 colliding) and the omniscient window `id` preserve `OneOperator.CanKeep`.
 
-**Main theorem.** `depletedCollisionIrreversible`: once a colliding state sits in the depleted
-zone (`reserve + regen < floor + bitStepCost c bits`), even freezing environmental growth leaves
-every bit-expansion action permanently disabled, keeps zero-expansion tracking colliding and
-draining, and traps the state outside `OneOperator.CanKeep` (while the omniscient window still
+**Main theorem.** `depletedCollisionIrreversible`: at a colliding state in the depleted zone
+(`reserve + regen < floor + bitStepCost c bits`), every bit-expansion action `.track m _`
+(`1 ≤ m`) is disabled, and because every window-consistent policy faces a colliding look-alike
+that drains `reserve` by at least `min(lagDrain, fallbackDrain) - regen`, the state is trapped
+outside `OneOperator.CanKeep` even with growth frozen (while the omniscient window still
 survives).
 
 **Main theorem.** `coupledEscapeHatchesSingleField`: single-field numeric flips on
@@ -588,7 +589,6 @@ theorem approxConflictDoomedOrSplit {E A : Type}
   | false, false =>
     let b := q (env i)
     have hbC : b < C := hBound i hiK
-    let scan := fun x => x < K ∧ q (env x) = b ∧ Safe x
     -- Check whether any safe scenario exists in bucket `b`.
     let hasSafeB : Nat → Bool := fun n =>
       (upto n).any (fun x => Nat.beq (q (env x)) b && safeB x)
@@ -1394,7 +1394,7 @@ theorem endogenousSlopeWallAndCollision (c : CoupledCfg) (s₀ s : CoupledState)
   have hCapPos : 0 < awarenessCap s := natPowPos (Nat.succ_pos 1) s.bits
   have hBd : ∀ i, i < varietyCount c s → i % awarenessCap s < awarenessCap s :=
     fun i _ => (divModDecomp hCapPos i).2
-  obtain ⟨i, j, hij, hjK, hEq, _, hNoShared, _, hSplitFn⟩ :=
+  obtain ⟨_, _, _, _, _, _, hNoShared, _, _⟩ :=
     conflictVarietyPigeonholeWall (fun e a : Nat => a = e) id (fun k => k % awarenessCap s)
       (awarenessCap s) (varietyCount c s) hConf hBd hCapLt
   -- Explicit prefix split between `0` and `awarenessCap s`.
@@ -1738,11 +1738,13 @@ theorem endogenousCollapseBreaksCanKeep (c : CoupledCfg) (s₀ : AdmissibleCoupl
     canKeepOmniscient c hGDenPos s₀ hGuard⟩
 
 /-- **Irreversibility in the Depleted Collision Zone (`depletedCollisionIrreversible`):**
-once `s.bits < conflictBits c s` and `s.reserve + c.regen < c.floor + bitStepCost c s.bits`,
+when `s.bits < conflictBits c s` and `s.reserve + c.regen < c.floor + bitStepCost c s.bits`,
 even with growth frozen (`gNum = gDen`, `0 < gDen`, `addBits = 0`) and unaffordable lag/fallback
 drains (`regen < lagDrain`, `regen < fallbackDrain`, `0 < floor`):
-1. every bit-expansion action `.track m _` with `1 ≤ m` is permanently disabled;
-2. `s` lies outside `OneOperator.CanKeep (coupledTriple c)`;
+1. at `s`, every bit-expansion action `.track m _` with `1 ≤ m` is disabled;
+2. because every window-consistent policy faces a colliding look-alike that drains `reserve`,
+   `s` is trapped outside `OneOperator.CanKeep (coupledTriple c)` (a single non-adversarial lucky
+   guess is not ruled out);
 3. under the omniscient window `id`, `s` still survives forever (`CanKeep`). -/
 theorem depletedCollisionIrreversible (c : CoupledCfg) (s : AdmissibleCoupled c)
     (hFrozen : c.gNum = c.gDen) (hGDenPos : 0 < c.gDen) (hAdd0 : c.addBits = 0)
