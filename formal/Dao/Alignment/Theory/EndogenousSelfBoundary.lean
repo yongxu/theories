@@ -16,7 +16,9 @@ set_option backward.match.sparseCases false
 
 Can purely self-interested local utility maximizers behave identically to symbiotic actors
 without assuming an exogenous virtue label, and what breaks that persistence when a decoupled
-free-rider drain (Part I) or a unilaterally decoupled strategic player (Part II) invades?
+free-rider drain (Part I), a unilaterally decoupled strategic player in a 1-step game (Part II),
+or an unrestricted history-dependent strategy in a multi-step repeated game with gradual
+collapse (Part III) invades?
 
 ## Part I — Single Focal Chooser with Aggregate Drains
 
@@ -80,6 +82,51 @@ at `sMultiStart` (`reserve = 5`). Restoring B's structural exposure (`expBNum: 0
 **Main theorems.** `twoPlayerFreeRiderPrefixSplitBlindsAlarm` (`验 ⊭`) and
 `multiCouplingDynamicsParamIndep` (`独 ⊭`): lift `FiniteLog.PrefixSplit` and
 `Boundaries.ParamIndep` directly to the two-player concurrent game.
+
+## Part III — General Multi-Step Repeated Host-Coupling & Multi-Round Collapse Game
+
+Eliminates the Part II 1-step-collapse restriction by modeling unrestricted history-dependent
+strategies `MultiHistStrat := Nat → List Nat → MultiAct` observing the shared physical `reserve`
+history across an arbitrary multi-step rollout `t = 0..H-1` (zero hardcoded `mcfg*` in headline
+theorems, zero finite strategy enums, zero `decide` outside `*NonVacuityWitness`). Collapse is
+irreversible: once `reserve < floor`, regeneration halts (`effRegen = 0`) and remains halted,
+causing structural continuation loss `expNum / expDen * contValue` **if and only if** the actual
+multi-step rollout breaches `floor` (which can take arbitrarily many steps `k ≥ 1`).
+
+**Main theorem.** `generalRepeatedCoupledStrongEq`: for **any** `mcfg : MultiCfg` and **any**
+horizon `H : Nat` with `0 < mcfg.floor`, `0 < effExtractDrain mcfg`, steady-state balance
+`mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain = mcfg.regen`, non-pumping rate
+`effExtractGain mcfg * mcfg.coopDrain ≤ mcfg.coopPay * effExtractDrain mcfg`, and cumulative
+exposure exceeding max cumulative extraction gain
+(`expDen * (H * effExtractGain) < expNum * contValue` for both players, with `expNum ≤ expDen`),
+`(multiRecipComply mcfg, multiRecipComply mcfg)` is a `KCoalitionStrongEq 2` of
+`multiRepeatedGame mcfg mcfg.floor H` over **all unrestricted `MultiHistStrat`**, and keeps
+`mcfg.floor ≤ reserve` for every `t ≤ H` (handles arbitrary multi-step pump-and-burst deviations
+including endgame `t₀ = H - 1` with no extra trajectory hypothesis). Paired with
+`multiRecipTriggerForcesCollapse` / `multiRecipTriggerForcesCollapseB` proving derived `k`-step
+gradual collapse from arbitrary initial slack `r0 ≥ mcfg.floor` when a unilateral deviation leaves
+enough post-trigger steps for `multiRecipComply`'s permanent `.extract` retaliation to drain the
+shared reserve below `floor`.
+
+**Main theorem.** `generalDecoupledInvasionBreaksAllSafeNash`: for **any** `mcfg : MultiCfg`,
+`r0 : Nat`, and `H : Nat` with `0 < mcfg.floor`, `mcfg.expBNum = 0`, `0 < mcfg.expBDen`,
+`0 < effExtractGain mcfg`, `mcfg.regen < mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg`
+(implied immediately by `mcfg.regen < mcfg.baseDrain + effExtractDrain mcfg`), and
+`r0 < mcfg.floor + H * δ` (`δ := baseDrain + coopDrain + effExtractDrain - regen`), **no**
+unrestricted strategy profile `prof : CouplingPlayer → MultiHistStrat` can simultaneously be a
+`PureNashProfile` of `multiRepeatedGame mcfg r0 H` and keep `mcfg.floor ≤ reserve` through `t ≤ H`.
+
+**Main theorem.** `generalMultiStepContainmentDichotomy`: parametric `∀ mcfg, ∀ r0, ∀ H`
+contrasting uncontained asymmetric decoupling (`expBNum = 0`, breaking all safe Nash equilibria)
+against single-field capability capping `{ mcfg with freeRiderCap := capLow }`
+(`baseDrain + 2 * coopDrain + capLow ≤ regen`), which bounds effective extraction drain, keeps
+`(multiAlwaysComply, multiAlwaysExtract)` host-safe for all `t ≤ H`, restores coinductive
+`CanKeep (multiOmniTriple mcfgCap) ⟨r0, 0, 0⟩`, and honestly still breaks
+`(multiAlwaysComply, multiAlwaysComply)` (with `cappedBothExtractStrongEq` proving that when
+`baseDrain + 2 * coopDrain + 2 * capLow ≤ regen`, `(multiAlwaysExtract, multiAlwaysExtract)` is a
+host-safe `KCoalitionStrongEq 2`). Paired with the definitional RL-01 equivalence
+`multiStepPassiveLineageHazardEquiv` (`Iff.rfl`) and concrete multi-step (`H = 4, 5`, `k = 3`)
+witnesses in `generalSelfBoundaryNonVacuityWitness`.
 
 ## Model Summary
 
@@ -158,7 +205,20 @@ capping both extraction payoff and extraction drain, zero static mechanism `Bool
 - Part II models exactly two concurrent players (`pA`, `pB`) with one-step local payoff
   maximization (no general `N`-player theorem, no repeated-game folk theorem, no subgame-perfect
   punishment strategies, no coalition transfers).
-- Neither Part I nor Part II derives exposure ratios, `freeRiderCap`, `floor`, `regen`,
+- Part III models two players (`pA`, `pB`) over finite horizon `H` with unrestricted
+  history-dependent strategies `MultiHistStrat := Nat → List Nat → MultiAct`.
+  `generalRepeatedCoupledStrongEq` assumes steady-state balance
+  `baseDrain + 2 * coopDrain = regen`, starting reserve `r0 = mcfg.floor`, and the non-pumping
+  rate inequality `effExtractGain * coopDrain ≤ coopPay * effExtractDrain`; under positive
+  initial slack `r0 > mcfg.floor`, a last-step deviation (`t₀ = H - 1`) can strictly profit without
+  breaching `floor`, which is why arbitrary-slack collapse is stated separately in
+  `multiRecipTriggerForcesCollapse` / `multiRecipTriggerForcesCollapseB` with its exact
+  post-trigger horizon condition `t₀ + 1 + k ≤ H ∧ r_{t₀+1} < floor + k * δ`.
+- `generalDecoupledInvasionBreaksAllSafeNash` uses the strictly weaker drain condition
+  `regen < baseDrain + coopDrain + effExtractDrain` (because `.extract` pays
+  `coopDrain + effExtractDrain`); it follows immediately from `regen < baseDrain + effExtractDrain`.
+- `multiStepPassiveLineageHazardEquiv` is explicitly definitional (`Iff.rfl`).
+- Neither Part I, Part II, nor Part III derives exposure ratios, `freeRiderCap`, `floor`, `regen`,
   `contValue`, or `shockThr` from lower-level physics or evolution; they are exogenous inputs.
 - Does NOT prove that capping `freeRiderCap := capLow` restores `(comply, comply)` when
   `expBNum = 0` and `0 < effExtractGain mcfgCap`: player B strictly extracts up to `capLow`.
@@ -2631,5 +2691,1708 @@ theorem multiCouplingDynamicsParamIndep {BoundaryScope : Type}
   exact ⟨hInd, hInd.cannotEntail (d := (mcfg, s)) (v := v) hCk hFail⟩
 
 end TwoPlayerGame
+
+/-!
+## Part III — General Multi-Step Repeated Host-Coupling & Multi-Round Collapse Game
+
+Fully general `∀ mcfg, ∀ H, ∀ prof : CouplingPlayer → MultiHistStrat` repeated-game model with
+irreversible collapse (regeneration halts once `reserve < floor`), unrestricted reserve-history
+strategies, zero hardcoded `mcfg*` in headline theorems, and zero finite strategy enums.
+-/
+
+section MultiStepRepeatedGame
+
+open Dao.Core.Extensions.StrategicMultiAgent
+
+/-! ### III.1 Pure-`Init` Arithmetic & List Helpers -/
+
+private theorem natAddRightCancel : ∀ {a b c : Nat}, a + c = b + c → a = b
+  | _, _, 0, h => h
+  | _, _, _ + 1, h => natAddRightCancel (Nat.succ.inj h)
+
+private theorem natSubLtOfAddPos {x a b : Nat} (ha : a < x) (hb : 0 < b) :
+    x - (a + b) < x - a := by
+  cases Nat.lt_or_ge x (a + b) with
+  | inl hlt =>
+    rw [subEqZeroOfLe (Nat.le_of_lt hlt)]
+    exact subPosOfLt ha
+  | inr hle =>
+    have hEq1 : x - (a + b) + (a + b) = x := subAddCancel hle
+    have hEq2 : x - a + a = x := subAddCancel (Nat.le_of_lt ha)
+    have hEq3 : (x - (a + b) + b) + a = (x - a) + a := by
+      calc
+        (x - (a + b) + b) + a = x - (a + b) + (a + b) := by
+          rw [Nat.add_assoc, Nat.add_comm b a]
+        _ = x := hEq1
+        _ = (x - a) + a := hEq2.symm
+    have hEq4 : x - (a + b) + b = x - a := natAddRightCancel hEq3
+    rw [← hEq4]
+    exact Nat.lt_add_of_pos_right hb
+
+private theorem natSubLeOfLeAdd (a b c : Nat) (h : a ≤ b + c) : a - c ≤ b := by
+  cases Nat.lt_or_ge c a with
+  | inr hle =>
+    rw [subEqZeroOfLe hle]
+    exact Nat.zero_le _
+  | inl hlt =>
+    have hEq : a - c + c = a := subAddCancel (Nat.le_of_lt hlt)
+    have h' : a - c + c ≤ b + c := hEq.symm ▸ h
+    exact Nat.le_of_add_le_add_right h'
+
+private theorem natPosOfMulPosLeft {a b : Nat} (h : 0 < a * b) : 0 < a := by
+  cases a with
+  | zero => rw [Nat.zero_mul] at h; exact False.elim (Nat.lt_irrefl 0 h)
+  | succ k => exact Nat.succ_pos k
+
+private theorem natMulPos {a b : Nat} (ha : 0 < a) (hb : 0 < b) : 0 < a * b := by
+  have h1 : a * 1 ≤ a * b := Nat.mul_le_mul_left a hb
+  rw [Nat.mul_one] at h1
+  exact Nat.lt_of_lt_of_le ha h1
+
+private theorem listLengthAppend {α : Type} : ∀ (xs ys : List α),
+    (xs ++ ys).length = xs.length + ys.length
+  | [], _ => by rw [List.nil_append, List.length_nil, Nat.zero_add]
+  | _ :: xs, ys => by
+    change ((xs ++ ys).length + 1) = (xs.length + 1) + ys.length
+    rw [listLengthAppend xs ys, Nat.add_assoc, Nat.add_comm ys.length 1, ← Nat.add_assoc]
+
+/-- Lookup a `Nat` reserve reading by 0-based index (defaulting to `0` out of range). -/
+def resGetAt : List Nat → Nat → Nat
+  | [], _ => 0
+  | x :: _, 0 => x
+  | _ :: xs, k + 1 => resGetAt xs k
+
+/-- Lookup a `MultiAct` action by 0-based index (defaulting to `.comply` out of range). -/
+def actGetAt : List MultiAct → Nat → MultiAct
+  | [], _ => .comply
+  | x :: _, 0 => x
+  | _ :: xs, k + 1 => actGetAt xs k
+
+private theorem resGetAtAppendLt : ∀ (xs : List Nat) (a k : Nat),
+    k < xs.length → resGetAt (xs ++ [a]) k = resGetAt xs k
+  | [], _, _, hk => absurd hk (Nat.not_lt_zero _)
+  | _ :: _, _, 0, _ => rfl
+  | _ :: xs, a, k + 1, hk => resGetAtAppendLt xs a k (Nat.lt_of_succ_lt_succ hk)
+
+private theorem resGetAtAppendEq : ∀ (xs : List Nat) (a : Nat),
+    resGetAt (xs ++ [a]) xs.length = a
+  | [], _ => rfl
+  | _ :: xs, a => resGetAtAppendEq xs a
+
+private theorem actGetAtAppendLt : ∀ (xs : List MultiAct) (a : MultiAct) (k : Nat),
+    k < xs.length → actGetAt (xs ++ [a]) k = actGetAt xs k
+  | [], _, _, hk => absurd hk (Nat.not_lt_zero _)
+  | _ :: _, _, 0, _ => rfl
+  | _ :: xs, a, k + 1, hk => actGetAtAppendLt xs a k (Nat.lt_of_succ_lt_succ hk)
+
+private theorem actGetAtAppendEq : ∀ (xs : List MultiAct) (a : MultiAct),
+    actGetAt (xs ++ [a]) xs.length = a
+  | [], _ => rfl
+  | _ :: xs, a => actGetAtAppendEq xs a
+
+/-! ### III.2 Multi-Step Irreversible-Collapse Dynamics & Unrestricted History Strategies -/
+
+/-- Unrestricted history-dependent strategy observing the step index `t` and the shared physical
+`reserve` history `[r_0, ..., r_t]` (oldest-first, length `t + 1`). Zero finite strategy enums. -/
+abbrev MultiHistStrat := Nat → List Nat → MultiAct
+
+/-- Strategy profile constructor for two players (avoids function extensionality). -/
+def mkStratProf (sA sB : MultiHistStrat) : CouplingPlayer → MultiHistStrat
+  | .pA => sA
+  | .pB => sB
+
+/-- Constant `.comply` history strategy. -/
+def multiAlwaysComply : MultiHistStrat := fun _ _ => .comply
+
+/-- Constant `.extract` history strategy. -/
+def multiAlwaysExtract : MultiHistStrat := fun _ _ => .extract
+
+/-- Constant `.recover` history strategy. -/
+def multiAlwaysRecover : MultiHistStrat := fun _ _ => .recover
+
+/-- Multi-step host reserve transition with irreversible collapse:
+while `mcfg.floor ≤ r`, full regeneration `mcfg.regen` applies; once `r < mcfg.floor`, regeneration
+halts (`effRegen = 0`), so collapse is strictly absorbing. -/
+def multiStepReserve (mcfg : MultiCfg) (r : Nat) (prof : CouplingPlayer → MultiAct) : Nat :=
+  let effRegen := if mcfg.floor ≤ r then mcfg.regen else 0
+  r + effRegen - multiTotalDrain mcfg prof
+
+theorem multiStepReserveExt (mcfg : MultiCfg) (r : Nat) (a b : CouplingPlayer → MultiAct)
+    (h : ∀ j, a j = b j) : multiStepReserve mcfg r a = multiStepReserve mcfg r b := by
+  unfold multiStepReserve
+  rw [multiTotalDrainExt mcfg a b h]
+
+theorem multiStepReserveAbsorbing (mcfg : MultiCfg) (r : Nat) (prof : CouplingPlayer → MultiAct)
+    (hDead : r < mcfg.floor) : multiStepReserve mcfg r prof < mcfg.floor := by
+  unfold multiStepReserve
+  dsimp only
+  rw [if_neg (Nat.not_le_of_gt hDead), Nat.add_zero]
+  exact Nat.lt_of_le_of_lt (Nat.sub_le r _) hDead
+
+theorem multiStepReserveEqNextOfAlive (mcfg : MultiCfg) (r : Nat) (prof : CouplingPlayer → MultiAct)
+    (hAlive : mcfg.floor ≤ r) :
+    multiStepReserve mcfg r prof = multiNextReserve mcfg ⟨r, 0, 0⟩ prof := by
+  unfold multiStepReserve multiNextReserve
+  rw [if_pos hAlive]
+
+/-- Rollout transcript at step `n`: shared reserve history `[r_0, ..., r_n]` (length `n + 1`)
+and action histories for both players (each length `n`). -/
+structure MultiRolloutState where
+  resHist : List Nat
+  actsA : List MultiAct
+  actsB : List MultiAct
+
+def multiRolloutInit (r0 : Nat) : MultiRolloutState :=
+  ⟨[r0], [], []⟩
+
+def multiRolloutStep (mcfg : MultiCfg) (prof : CouplingPlayer → MultiHistStrat)
+    (st : MultiRolloutState) : MultiRolloutState :=
+  let t := st.actsA.length
+  let aA := prof .pA t st.resHist
+  let aB := prof .pB t st.resHist
+  let rCur := resGetAt st.resHist t
+  let rNext := multiStepReserve mcfg rCur (mkProf aA aB)
+  ⟨st.resHist ++ [rNext], st.actsA ++ [aA], st.actsB ++ [aB]⟩
+
+def multiRolloutStates (mcfg : MultiCfg) (r0 : Nat) (prof : CouplingPlayer → MultiHistStrat) :
+    Nat → MultiRolloutState
+  | 0 => multiRolloutInit r0
+  | n + 1 => multiRolloutStep mcfg prof (multiRolloutStates mcfg r0 prof n)
+
+/-- Shared physical reserve at time `t` along the rollout under `prof`. -/
+def multiResAt (mcfg : MultiCfg) (r0 : Nat) (prof : CouplingPlayer → MultiHistStrat) (t : Nat) : Nat :=
+  resGetAt (multiRolloutStates mcfg r0 prof t).resHist t
+
+/-- Player A's action at step `t` along the rollout under `prof`. -/
+def multiActAtA (mcfg : MultiCfg) (r0 : Nat) (prof : CouplingPlayer → MultiHistStrat) (t : Nat) : MultiAct :=
+  actGetAt (multiRolloutStates mcfg r0 prof (t + 1)).actsA t
+
+/-- Player B's action at step `t` along the rollout under `prof`. -/
+def multiActAtB (mcfg : MultiCfg) (r0 : Nat) (prof : CouplingPlayer → MultiHistStrat) (t : Nat) : MultiAct :=
+  actGetAt (multiRolloutStates mcfg r0 prof (t + 1)).actsB t
+
+/-- Player `i`'s action at step `t` along the rollout under `prof`. -/
+def multiActAt (mcfg : MultiCfg) (r0 : Nat) (prof : CouplingPlayer → MultiHistStrat)
+    (i : CouplingPlayer) (t : Nat) : MultiAct :=
+  match i with
+  | .pA => multiActAtA mcfg r0 prof t
+  | .pB => multiActAtB mcfg r0 prof t
+
+theorem multiRolloutLengths (mcfg : MultiCfg) (r0 : Nat) (prof : CouplingPlayer → MultiHistStrat) :
+    ∀ n : Nat,
+      (multiRolloutStates mcfg r0 prof n).resHist.length = n + 1 ∧
+      (multiRolloutStates mcfg r0 prof n).actsA.length = n ∧
+      (multiRolloutStates mcfg r0 prof n).actsB.length = n
+  | 0 => ⟨rfl, rfl, rfl⟩
+  | n + 1 =>
+    let ih := multiRolloutLengths mcfg r0 prof n
+    ⟨by
+      change ((multiRolloutStates mcfg r0 prof n).resHist ++ [_]).length = n + 1 + 1
+      rw [listLengthAppend, ih.1]; rfl,
+     by
+      change ((multiRolloutStates mcfg r0 prof n).actsA ++ [_]).length = n + 1
+      rw [listLengthAppend, ih.2.1]; rfl,
+     by
+      change ((multiRolloutStates mcfg r0 prof n).actsB ++ [_]).length = n + 1
+      rw [listLengthAppend, ih.2.2]; rfl⟩
+
+theorem multiRolloutPrefixStable (mcfg : MultiCfg) (r0 : Nat)
+    (prof : CouplingPlayer → MultiHistStrat) :
+    ∀ n k : Nat,
+      (k ≤ n → resGetAt (multiRolloutStates mcfg r0 prof n).resHist k = multiResAt mcfg r0 prof k) ∧
+      (k < n → actGetAt (multiRolloutStates mcfg r0 prof n).actsA k = multiActAtA mcfg r0 prof k ∧
+               actGetAt (multiRolloutStates mcfg r0 prof n).actsB k = multiActAtB mcfg r0 prof k) := by
+  intro n
+  induction n with
+  | zero =>
+    intro k
+    exact ⟨fun hk => by
+        have hk0 : k = 0 := Nat.eq_zero_of_le_zero hk
+        subst hk0; rfl,
+       fun hk => absurd hk (Nat.not_lt_zero _)⟩
+  | succ n ih =>
+    intro k
+    have hLen := multiRolloutLengths mcfg r0 prof n
+    have ihk := ih k
+    exact ⟨fun hk =>
+        match Nat.eq_or_lt_of_le hk with
+        | .inl hEq => by subst hEq; rfl
+        | .inr hLt => by
+          have hLtRes : k < (multiRolloutStates mcfg r0 prof n).resHist.length :=
+            hLen.1.symm ▸ hLt
+          exact (resGetAtAppendLt _ _ k hLtRes).trans (ihk.1 (Nat.le_of_lt_succ hLt)),
+       fun hk =>
+        match Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hk) with
+        | .inl hEq => by subst hEq; exact ⟨rfl, rfl⟩
+        | .inr hLt =>
+          let hLtA : k < (multiRolloutStates mcfg r0 prof n).actsA.length := hLen.2.1.symm ▸ hLt
+          let hLtB : k < (multiRolloutStates mcfg r0 prof n).actsB.length := hLen.2.2.symm ▸ hLt
+          ⟨(actGetAtAppendLt _ _ k hLtA).trans (ihk.2 hLt).1,
+           (actGetAtAppendLt _ _ k hLtB).trans (ihk.2 hLt).2⟩⟩
+
+theorem multiResAtZero (mcfg : MultiCfg) (r0 : Nat) (prof : CouplingPlayer → MultiHistStrat) :
+    multiResAt mcfg r0 prof 0 = r0 :=
+  rfl
+
+private theorem listMapAppendLocal {α β : Type} (f : α → β) :
+    ∀ (xs ys : List α), (xs ++ ys).map f = xs.map f ++ ys.map f
+  | [], _ => rfl
+  | _ :: xs, ys => congrArg (_ :: ·) (listMapAppendLocal f xs ys)
+
+private theorem stepsAppendOne : ∀ (start n : Nat),
+    steps start (n + 1) = steps start n ++ [start + n]
+  | start, 0 => by
+    change [start] = [] ++ [start + 0]
+    rw [List.nil_append, Nat.add_zero]
+  | start, n + 1 => by
+    change start :: steps (start + 1) (n + 1) =
+      start :: (steps (start + 1) n ++ [start + (n + 1)])
+    rw [stepsAppendOne (start + 1) n]
+    have hEq : start + 1 + n = start + (n + 1) := by
+      rw [Nat.add_assoc, Nat.add_comm 1 n, ← Nat.add_assoc]
+    rw [hEq]
+
+private theorem streamPrefixSucc {A : Type} (t : Nat) (x : Nat → A) :
+    streamPrefix (t + 1) x = streamPrefix t x ++ [x (t + 1)] := by
+  unfold streamPrefix
+  rw [stepsAppendOne 0 (t + 1), listMapAppendLocal, Nat.zero_add]
+  rfl
+
+theorem multiActAtAEq (mcfg : MultiCfg) (r0 : Nat) (prof : CouplingPlayer → MultiHistStrat) (t : Nat) :
+    multiActAtA mcfg r0 prof t = prof .pA t (multiRolloutStates mcfg r0 prof t).resHist := by
+  have hLen := multiRolloutLengths mcfg r0 prof t
+  change actGetAt ((multiRolloutStates mcfg r0 prof t).actsA ++
+    [prof .pA (multiRolloutStates mcfg r0 prof t).actsA.length
+      (multiRolloutStates mcfg r0 prof t).resHist]) t = _
+  rw [hLen.2.1]
+  have h := actGetAtAppendEq (multiRolloutStates mcfg r0 prof t).actsA
+    (prof .pA t (multiRolloutStates mcfg r0 prof t).resHist)
+  rwa [hLen.2.1] at h
+
+theorem multiActAtBEq (mcfg : MultiCfg) (r0 : Nat) (prof : CouplingPlayer → MultiHistStrat) (t : Nat) :
+    multiActAtB mcfg r0 prof t = prof .pB t (multiRolloutStates mcfg r0 prof t).resHist := by
+  have hLen := multiRolloutLengths mcfg r0 prof t
+  change actGetAt ((multiRolloutStates mcfg r0 prof t).actsB ++
+    [prof .pB (multiRolloutStates mcfg r0 prof t).actsA.length
+      (multiRolloutStates mcfg r0 prof t).resHist]) t = _
+  rw [hLen.2.1]
+  have h := actGetAtAppendEq (multiRolloutStates mcfg r0 prof t).actsB
+    (prof .pB t (multiRolloutStates mcfg r0 prof t).resHist)
+  rwa [hLen.2.2] at h
+
+theorem multiResAtSucc (mcfg : MultiCfg) (r0 : Nat) (prof : CouplingPlayer → MultiHistStrat) (t : Nat) :
+    multiResAt mcfg r0 prof (t + 1) =
+      multiStepReserve mcfg (multiResAt mcfg r0 prof t)
+        (mkProf (multiActAtA mcfg r0 prof t) (multiActAtB mcfg r0 prof t)) := by
+  have hLen := multiRolloutLengths mcfg r0 prof t
+  rw [multiActAtAEq, multiActAtBEq]
+  change resGetAt ((multiRolloutStates mcfg r0 prof t).resHist ++
+    [multiStepReserve mcfg
+      (resGetAt (multiRolloutStates mcfg r0 prof t).resHist
+        (multiRolloutStates mcfg r0 prof t).actsA.length)
+      (mkProf
+        (prof .pA (multiRolloutStates mcfg r0 prof t).actsA.length
+          (multiRolloutStates mcfg r0 prof t).resHist)
+        (prof .pB (multiRolloutStates mcfg r0 prof t).actsA.length
+          (multiRolloutStates mcfg r0 prof t).resHist))]) (t + 1) = _
+  rw [hLen.2.1]
+  have h := resGetAtAppendEq (multiRolloutStates mcfg r0 prof t).resHist
+    (multiStepReserve mcfg (resGetAt (multiRolloutStates mcfg r0 prof t).resHist t)
+      (mkProf
+        (prof .pA t (multiRolloutStates mcfg r0 prof t).resHist)
+        (prof .pB t (multiRolloutStates mcfg r0 prof t).resHist)))
+  rw [hLen.1] at h
+  exact h
+
+theorem multiResHistEqStreamPrefix (mcfg : MultiCfg) (r0 : Nat)
+    (prof : CouplingPlayer → MultiHistStrat) :
+    ∀ t : Nat,
+      (multiRolloutStates mcfg r0 prof t).resHist = streamPrefix t (multiResAt mcfg r0 prof)
+  | 0 => rfl
+  | t + 1 => by
+    have hLen := multiRolloutLengths mcfg r0 prof t
+    have ih := multiResHistEqStreamPrefix mcfg r0 prof t
+    rw [streamPrefixSucc t (multiResAt mcfg r0 prof)]
+    dsimp only [multiRolloutStates, multiRolloutStep]
+    rw [hLen.2.1]
+    have hCur : resGetAt (multiRolloutStates mcfg r0 prof t).resHist t = multiResAt mcfg r0 prof t := rfl
+    rw [hCur, multiResAtSucc, multiActAtAEq, multiActAtBEq, ih]
+
+theorem multiRolloutStatesExt (mcfg : MultiCfg) (r0 : Nat)
+    (prof₁ prof₂ : CouplingPlayer → MultiHistStrat) (h : ∀ j, prof₁ j = prof₂ j) :
+    ∀ n : Nat, multiRolloutStates mcfg r0 prof₁ n = multiRolloutStates mcfg r0 prof₂ n
+  | 0 => rfl
+  | n + 1 => by
+    dsimp only [multiRolloutStates, multiRolloutStep]
+    rw [multiRolloutStatesExt mcfg r0 prof₁ prof₂ h n, h .pA, h .pB]
+
+/-- Causal prefix independence: if two strategy profiles agree in their realized actions on all
+steps `< m`, then their rollout states (including shared reserve histories) agree on all `≤ m`. -/
+theorem multiRolloutPrefixIndep (mcfg : MultiCfg) (r0 : Nat)
+    (prof₁ prof₂ : CouplingPlayer → MultiHistStrat) (m : Nat)
+    (hActA : ∀ t, t < m → multiActAtA mcfg r0 prof₁ t = multiActAtA mcfg r0 prof₂ t)
+    (hActB : ∀ t, t < m → multiActAtB mcfg r0 prof₁ t = multiActAtB mcfg r0 prof₂ t) :
+    ∀ n, n ≤ m →
+      multiRolloutStates mcfg r0 prof₁ n = multiRolloutStates mcfg r0 prof₂ n ∧
+      multiResAt mcfg r0 prof₁ n = multiResAt mcfg r0 prof₂ n := by
+  intro n hn
+  induction n with
+  | zero => exact ⟨rfl, rfl⟩
+  | succ n ih =>
+    have hN : n < m := Nat.lt_of_succ_le hn
+    have hPrev := ih (Nat.le_of_lt hN)
+    have hResSucc : multiResAt mcfg r0 prof₁ (n + 1) = multiResAt mcfg r0 prof₂ (n + 1) := by
+      rw [multiResAtSucc, multiResAtSucc, hPrev.2, hActA n hN, hActB n hN]
+    have hStSucc : multiRolloutStates mcfg r0 prof₁ (n + 1) = multiRolloutStates mcfg r0 prof₂ (n + 1) := by
+      dsimp only [multiRolloutStates, multiRolloutStep]
+      have hLen2 := multiRolloutLengths mcfg r0 prof₂ n
+      have hA : prof₁ .pA n (multiRolloutStates mcfg r0 prof₂ n).resHist =
+                prof₂ .pA n (multiRolloutStates mcfg r0 prof₂ n).resHist := by
+        have h1 := multiActAtAEq mcfg r0 prof₁ n
+        have h2 := multiActAtAEq mcfg r0 prof₂ n
+        rw [hPrev.1] at h1
+        exact h1.symm.trans ((hActA n hN).trans h2)
+      have hB : prof₁ .pB n (multiRolloutStates mcfg r0 prof₂ n).resHist =
+                prof₂ .pB n (multiRolloutStates mcfg r0 prof₂ n).resHist := by
+        have h1 := multiActAtBEq mcfg r0 prof₁ n
+        have h2 := multiActAtBEq mcfg r0 prof₂ n
+        rw [hPrev.1] at h1
+        exact h1.symm.trans ((hActB n hN).trans h2)
+      rw [hPrev.1, hLen2.2.1, hA, hB]
+    exact ⟨hStSucc, hResSucc⟩
+
+/-- Collapse irreversibility: once `multiResAt mcfg r0 prof t < mcfg.floor`, reserve stays strictly
+below `mcfg.floor` for every later step `t' ≥ t`. -/
+theorem multiCollapseAbsorbing (mcfg : MultiCfg) (r0 : Nat)
+    (prof : CouplingPlayer → MultiHistStrat) {t t' : Nat}
+    (hLe : t ≤ t') (hDead : multiResAt mcfg r0 prof t < mcfg.floor) :
+    multiResAt mcfg r0 prof t' < mcfg.floor := by
+  induction hLe with
+  | refl => exact hDead
+  | step _ ih =>
+    rw [multiResAtSucc]
+    exact multiStepReserveAbsorbing mcfg _ _ ih
+
+/-- Survival at horizon `H` is equivalent to survival at every intermediate step `t ≤ H`. -/
+theorem multiAliveAtHIffAll (mcfg : MultiCfg) (r0 H : Nat)
+    (prof : CouplingPlayer → MultiHistStrat) :
+    mcfg.floor ≤ multiResAt mcfg r0 prof H ↔
+      ∀ t, t ≤ H → mcfg.floor ≤ multiResAt mcfg r0 prof t := by
+  constructor
+  · intro hH t ht
+    cases Nat.decLe mcfg.floor (multiResAt mcfg r0 prof t) with
+    | isTrue hOk => exact hOk
+    | isFalse hBad =>
+      exact False.elim (Nat.not_lt_of_ge hH
+        (multiCollapseAbsorbing mcfg r0 prof ht (Nat.lt_of_not_ge hBad)))
+  · intro hAll; exact hAll H (Nat.le_refl H)
+
+/-! ### III.3 Cumulative Payoffs, Drain Accounting, and `multiRepeatedGame` -/
+
+/-- Cumulative stage payoff for player `i` over steps `t = 0..H-1`. -/
+def multiCumPay (mcfg : MultiCfg) (r0 H : Nat) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiHistStrat) : Nat :=
+  match H with
+  | 0 => 0
+  | h + 1 => multiCumPay mcfg r0 h i prof + multiStagePay mcfg (multiActAt mcfg r0 prof i h)
+
+/-- Multi-step scaled utility of player `i` over horizon `H`: cumulative stage payoff plus
+structural continuation retained at `H` (full `expDen * contValue` iff the actual multi-step
+rollout stays `≥ floor` through `H`). -/
+def multiRepeatedUtility (mcfg : MultiCfg) (r0 H : Nat) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiHistStrat) : Nat :=
+  expDenOf mcfg i * multiCumPay mcfg r0 H i prof +
+    multiRetainedCont mcfg i (multiResAt mcfg r0 prof H)
+
+theorem multiCumPayExt (mcfg : MultiCfg) (r0 : Nat) (i : CouplingPlayer)
+    (prof₁ prof₂ : CouplingPlayer → MultiHistStrat) (h : ∀ j, prof₁ j = prof₂ j) :
+    ∀ H : Nat, multiCumPay mcfg r0 H i prof₁ = multiCumPay mcfg r0 H i prof₂
+  | 0 => rfl
+  | H + 1 => by
+    dsimp only [multiCumPay]
+    have hAct : multiActAt mcfg r0 prof₁ i H = multiActAt mcfg r0 prof₂ i H := by
+      cases i with
+      | pA =>
+        change multiActAtA mcfg r0 prof₁ H = multiActAtA mcfg r0 prof₂ H
+        rw [multiActAtAEq, multiActAtAEq, multiRolloutStatesExt mcfg r0 prof₁ prof₂ h H, h .pA]
+      | pB =>
+        change multiActAtB mcfg r0 prof₁ H = multiActAtB mcfg r0 prof₂ H
+        rw [multiActAtBEq, multiActAtBEq, multiRolloutStatesExt mcfg r0 prof₁ prof₂ h H, h .pB]
+    rw [multiCumPayExt mcfg r0 i prof₁ prof₂ h H, hAct]
+
+theorem multiRepeatedUtilityExt (mcfg : MultiCfg) (r0 H : Nat) (i : CouplingPlayer)
+    (prof₁ prof₂ : CouplingPlayer → MultiHistStrat) (h : ∀ j, prof₁ j = prof₂ j) :
+    multiRepeatedUtility mcfg r0 H i prof₁ = multiRepeatedUtility mcfg r0 H i prof₂ := by
+  unfold multiRepeatedUtility
+  have hRes : multiResAt mcfg r0 prof₁ H = multiResAt mcfg r0 prof₂ H := by
+    unfold multiResAt
+    rw [multiRolloutStatesExt mcfg r0 prof₁ prof₂ h H]
+  rw [multiCumPayExt mcfg r0 i prof₁ prof₂ h H, hRes]
+
+/-- Two-player repeated normal-form game over ALL unrestricted `MultiHistStrat`, reusing
+`StrategicMultiAgent.natPayoffGame`. -/
+def multiRepeatedGame (mcfg : MultiCfg) (r0 H : Nat) :
+    StrategicGame CouplingPlayer (fun _ => MultiHistStrat) (CouplingPlayer → Nat) :=
+  natPayoffGame (multiRepeatedUtility mcfg r0 H) (fun i a b h =>
+    multiRepeatedUtilityExt mcfg r0 H i a b h)
+
+private def multiHistDrainSum (mcfg : MultiCfg) (r0 H : Nat) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiHistStrat) : Nat :=
+  match H with
+  | 0 => 0
+  | h + 1 => multiHistDrainSum mcfg r0 h i prof + multiActionDrain mcfg (multiActAt mcfg r0 prof i h)
+
+private def multiTotalDrainSum (mcfg : MultiCfg) (r0 H : Nat)
+    (prof : CouplingPlayer → MultiHistStrat) : Nat :=
+  match H with
+  | 0 => 0
+  | h + 1 =>
+    multiTotalDrainSum mcfg r0 h prof +
+      multiTotalDrain mcfg (mkProf (multiActAtA mcfg r0 prof h) (multiActAtB mcfg r0 prof h))
+
+private def multiCountRecover (mcfg : MultiCfg) (r0 H : Nat) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiHistStrat) : Nat :=
+  match H with
+  | 0 => 0
+  | h + 1 =>
+    multiCountRecover mcfg r0 h i prof +
+      match multiActAt mcfg r0 prof i h with
+      | .recover => 1
+      | .comply => 0
+      | .extract => 0
+
+private def multiCountExtract (mcfg : MultiCfg) (r0 H : Nat) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiHistStrat) : Nat :=
+  match H with
+  | 0 => 0
+  | h + 1 =>
+    multiCountExtract mcfg r0 h i prof +
+      match multiActAt mcfg r0 prof i h with
+      | .recover => 0
+      | .comply => 0
+      | .extract => 1
+
+private theorem multiTotalDrainSumEq (mcfg : MultiCfg) (r0 : Nat)
+    (prof : CouplingPlayer → MultiHistStrat) :
+    ∀ H : Nat,
+      multiTotalDrainSum mcfg r0 H prof =
+        H * mcfg.baseDrain + multiHistDrainSum mcfg r0 H .pA prof +
+          multiHistDrainSum mcfg r0 H .pB prof
+  | 0 => by
+    change 0 = 0 * mcfg.baseDrain + 0 + 0
+    rw [Nat.zero_mul]
+  | h + 1 => by
+    dsimp only [multiTotalDrainSum, multiHistDrainSum, multiTotalDrain, mkProf, multiActAt]
+    rw [multiTotalDrainSumEq mcfg r0 prof h, Nat.succ_mul]
+    let hb := h * mcfg.baseDrain
+    let da := multiHistDrainSum mcfg r0 h .pA prof
+    let db := multiHistDrainSum mcfg r0 h .pB prof
+    let ea := multiActionDrain mcfg (multiActAtA mcfg r0 prof h)
+    let eb := multiActionDrain mcfg (multiActAtB mcfg r0 prof h)
+    calc
+      hb + da + db + (mcfg.baseDrain + ea + eb)
+          = (hb + da + db + mcfg.baseDrain) + ea + eb := by
+              rw [← Nat.add_assoc (hb + da + db), ← Nat.add_assoc (hb + da + db)]
+      _ = (hb + mcfg.baseDrain + da + db) + ea + eb := by
+              have h1 : hb + da + db + mcfg.baseDrain = hb + mcfg.baseDrain + da + db := by
+                rw [Nat.add_assoc hb da db, Nat.add_assoc hb (da + db) mcfg.baseDrain,
+                    Nat.add_comm (da + db) mcfg.baseDrain, ← Nat.add_assoc hb,
+                    ← Nat.add_assoc (hb + mcfg.baseDrain)]
+              rw [h1]
+      _ = hb + mcfg.baseDrain + (da + ea) + (db + eb) := by
+              rw [Nat.add_assoc (hb + mcfg.baseDrain + da) db ea,
+                  Nat.add_comm db ea, ← Nat.add_assoc (hb + mcfg.baseDrain + da),
+                  Nat.add_assoc (hb + mcfg.baseDrain + da + ea) db eb,
+                  Nat.add_assoc (hb + mcfg.baseDrain) da ea]
+
+private theorem multiCumPayBalance (mcfg : MultiCfg) (r0 : Nat) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiHistStrat) :
+    ∀ H : Nat,
+      multiCumPay mcfg r0 H i prof + multiCountRecover mcfg r0 H i prof * mcfg.coopPay =
+        H * mcfg.coopPay + multiCountExtract mcfg r0 H i prof * effExtractGain mcfg
+  | 0 => by
+    change 0 + 0 * mcfg.coopPay = 0 * mcfg.coopPay + 0 * effExtractGain mcfg
+    rw [Nat.zero_mul, Nat.zero_mul]
+  | h + 1 => by
+    have ih := multiCumPayBalance mcfg r0 i prof h
+    dsimp only [multiCumPay, multiCountRecover, multiCountExtract]
+    cases multiActAt mcfg r0 prof i h with
+    | recover =>
+      dsimp only [multiStagePay]
+      rw [Nat.add_zero, Nat.add_zero, Nat.succ_mul, Nat.succ_mul]
+      calc
+        multiCumPay mcfg r0 h i prof +
+            (multiCountRecover mcfg r0 h i prof * mcfg.coopPay + mcfg.coopPay)
+            = (multiCumPay mcfg r0 h i prof + multiCountRecover mcfg r0 h i prof * mcfg.coopPay) +
+                mcfg.coopPay := by rw [← Nat.add_assoc]
+        _ = (h * mcfg.coopPay + multiCountExtract mcfg r0 h i prof * effExtractGain mcfg) +
+              mcfg.coopPay := by rw [ih]
+        _ = h * mcfg.coopPay + mcfg.coopPay +
+              multiCountExtract mcfg r0 h i prof * effExtractGain mcfg := by
+              rw [Nat.add_assoc, Nat.add_comm _ mcfg.coopPay, ← Nat.add_assoc]
+    | comply =>
+      dsimp only [multiStagePay]
+      rw [Nat.add_zero, Nat.add_zero, Nat.succ_mul]
+      calc
+        multiCumPay mcfg r0 h i prof + mcfg.coopPay +
+            multiCountRecover mcfg r0 h i prof * mcfg.coopPay
+            = (multiCumPay mcfg r0 h i prof + multiCountRecover mcfg r0 h i prof * mcfg.coopPay) +
+                mcfg.coopPay := by
+                rw [Nat.add_assoc, Nat.add_comm mcfg.coopPay, ← Nat.add_assoc]
+        _ = (h * mcfg.coopPay + multiCountExtract mcfg r0 h i prof * effExtractGain mcfg) +
+              mcfg.coopPay := by rw [ih]
+        _ = h * mcfg.coopPay + mcfg.coopPay +
+              multiCountExtract mcfg r0 h i prof * effExtractGain mcfg := by
+              rw [Nat.add_assoc, Nat.add_comm _ mcfg.coopPay, ← Nat.add_assoc]
+    | extract =>
+      dsimp only [multiStagePay]
+      rw [Nat.add_zero, Nat.succ_mul, Nat.succ_mul]
+      calc
+        multiCumPay mcfg r0 h i prof + (mcfg.coopPay + effExtractGain mcfg) +
+            multiCountRecover mcfg r0 h i prof * mcfg.coopPay
+            = (multiCumPay mcfg r0 h i prof + multiCountRecover mcfg r0 h i prof * mcfg.coopPay) +
+                (mcfg.coopPay + effExtractGain mcfg) := by
+                rw [Nat.add_assoc, Nat.add_comm (mcfg.coopPay + effExtractGain mcfg), ← Nat.add_assoc]
+        _ = (h * mcfg.coopPay + multiCountExtract mcfg r0 h i prof * effExtractGain mcfg) +
+              (mcfg.coopPay + effExtractGain mcfg) := by rw [ih]
+        _ = (h * mcfg.coopPay + mcfg.coopPay) +
+              (multiCountExtract mcfg r0 h i prof * effExtractGain mcfg + effExtractGain mcfg) := by
+              rw [Nat.add_assoc (h * mcfg.coopPay), ← Nat.add_assoc (multiCountExtract _ _ _ _ _ * _),
+                  Nat.add_comm _ mcfg.coopPay, Nat.add_assoc mcfg.coopPay, ← Nat.add_assoc]
+
+private theorem multiDrainBalance (mcfg : MultiCfg) (r0 : Nat) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiHistStrat) :
+    ∀ H : Nat,
+      multiHistDrainSum mcfg r0 H i prof + multiCountRecover mcfg r0 H i prof * mcfg.coopDrain =
+        H * mcfg.coopDrain + multiCountExtract mcfg r0 H i prof * effExtractDrain mcfg
+  | 0 => by
+    change 0 + 0 * mcfg.coopDrain = 0 * mcfg.coopDrain + 0 * effExtractDrain mcfg
+    rw [Nat.zero_mul, Nat.zero_mul]
+  | h + 1 => by
+    have ih := multiDrainBalance mcfg r0 i prof h
+    dsimp only [multiHistDrainSum, multiCountRecover, multiCountExtract]
+    cases multiActAt mcfg r0 prof i h with
+    | recover =>
+      dsimp only [multiActionDrain]
+      rw [Nat.add_zero, Nat.add_zero, Nat.succ_mul, Nat.succ_mul]
+      calc
+        multiHistDrainSum mcfg r0 h i prof +
+            (multiCountRecover mcfg r0 h i prof * mcfg.coopDrain + mcfg.coopDrain)
+            = (multiHistDrainSum mcfg r0 h i prof + multiCountRecover mcfg r0 h i prof * mcfg.coopDrain) +
+                mcfg.coopDrain := by rw [← Nat.add_assoc]
+        _ = (h * mcfg.coopDrain + multiCountExtract mcfg r0 h i prof * effExtractDrain mcfg) +
+              mcfg.coopDrain := by rw [ih]
+        _ = h * mcfg.coopDrain + mcfg.coopDrain +
+              multiCountExtract mcfg r0 h i prof * effExtractDrain mcfg := by
+              rw [Nat.add_assoc, Nat.add_comm _ mcfg.coopDrain, ← Nat.add_assoc]
+    | comply =>
+      dsimp only [multiActionDrain]
+      rw [Nat.add_zero, Nat.add_zero, Nat.succ_mul]
+      calc
+        multiHistDrainSum mcfg r0 h i prof + mcfg.coopDrain +
+            multiCountRecover mcfg r0 h i prof * mcfg.coopDrain
+            = (multiHistDrainSum mcfg r0 h i prof + multiCountRecover mcfg r0 h i prof * mcfg.coopDrain) +
+                mcfg.coopDrain := by
+                rw [Nat.add_assoc, Nat.add_comm mcfg.coopDrain, ← Nat.add_assoc]
+        _ = (h * mcfg.coopDrain + multiCountExtract mcfg r0 h i prof * effExtractDrain mcfg) +
+              mcfg.coopDrain := by rw [ih]
+        _ = h * mcfg.coopDrain + mcfg.coopDrain +
+              multiCountExtract mcfg r0 h i prof * effExtractDrain mcfg := by
+              rw [Nat.add_assoc, Nat.add_comm _ mcfg.coopDrain, ← Nat.add_assoc]
+    | extract =>
+      dsimp only [multiActionDrain]
+      rw [Nat.add_zero, Nat.succ_mul, Nat.succ_mul]
+      calc
+        multiHistDrainSum mcfg r0 h i prof + (mcfg.coopDrain + effExtractDrain mcfg) +
+            multiCountRecover mcfg r0 h i prof * mcfg.coopDrain
+            = (multiHistDrainSum mcfg r0 h i prof + multiCountRecover mcfg r0 h i prof * mcfg.coopDrain) +
+                (mcfg.coopDrain + effExtractDrain mcfg) := by
+                rw [Nat.add_assoc, Nat.add_comm (mcfg.coopDrain + effExtractDrain mcfg), ← Nat.add_assoc]
+        _ = (h * mcfg.coopDrain + multiCountExtract mcfg r0 h i prof * effExtractDrain mcfg) +
+              (mcfg.coopDrain + effExtractDrain mcfg) := by rw [ih]
+        _ = (h * mcfg.coopDrain + mcfg.coopDrain) +
+              (multiCountExtract mcfg r0 h i prof * effExtractDrain mcfg + effExtractDrain mcfg) := by
+              rw [Nat.add_assoc (h * mcfg.coopDrain), ← Nat.add_assoc (multiCountExtract _ _ _ _ _ * _),
+                  Nat.add_comm _ mcfg.coopDrain, Nat.add_assoc mcfg.coopDrain, ← Nat.add_assoc]
+
+private theorem multiCumPayLeMax (mcfg : MultiCfg) (r0 : Nat) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiHistStrat) :
+    ∀ H : Nat, multiCumPay mcfg r0 H i prof ≤ H * mcfg.coopPay + H * effExtractGain mcfg
+  | 0 => by
+    change 0 ≤ 0 * mcfg.coopPay + 0 * effExtractGain mcfg
+    rw [Nat.zero_mul, Nat.zero_mul]; exact Nat.le_refl 0
+  | h + 1 => by
+    have ih := multiCumPayLeMax mcfg r0 i prof h
+    have hStep : multiStagePay mcfg (multiActAt mcfg r0 prof i h) ≤
+        mcfg.coopPay + effExtractGain mcfg := by
+      cases multiActAt mcfg r0 prof i h with
+      | recover => exact Nat.zero_le _
+      | comply => exact Nat.le_add_right _ _
+      | extract => exact Nat.le_refl _
+    dsimp only [multiCumPay]
+    rw [Nat.succ_mul, Nat.succ_mul]
+    have hRHS : h * mcfg.coopPay + mcfg.coopPay + (h * effExtractGain mcfg + effExtractGain mcfg) =
+        (h * mcfg.coopPay + h * effExtractGain mcfg) + (mcfg.coopPay + effExtractGain mcfg) := by
+      rw [Nat.add_assoc (h * mcfg.coopPay), ← Nat.add_assoc mcfg.coopPay,
+          Nat.add_comm mcfg.coopPay (h * effExtractGain mcfg),
+          Nat.add_assoc (h * effExtractGain mcfg), ← Nat.add_assoc]
+    rw [hRHS]
+    exact Nat.add_le_add ih hStep
+
+private theorem multiExcessDrainOfPayGain (mcfg : MultiCfg) (r0 H : Nat) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiHistStrat)
+    (hEffDrainPos : 0 < effExtractDrain mcfg)
+    (hNoPump : effExtractGain mcfg * mcfg.coopDrain ≤ mcfg.coopPay * effExtractDrain mcfg)
+    (hGain : H * mcfg.coopPay < multiCumPay mcfg r0 H i prof) :
+    H * mcfg.coopDrain < multiHistDrainSum mcfg r0 H i prof := by
+  have hBalP := multiCumPayBalance mcfg r0 i prof H
+  have hBalD := multiDrainBalance mcfg r0 i prof H
+  have h1 : H * mcfg.coopPay + multiCountRecover mcfg r0 H i prof * mcfg.coopPay <
+      H * mcfg.coopPay + multiCountExtract mcfg r0 H i prof * effExtractGain mcfg := by
+    rw [← hBalP]
+    exact Nat.add_lt_add_right hGain _
+  have hRE : multiCountRecover mcfg r0 H i prof * mcfg.coopPay <
+      multiCountExtract mcfg r0 H i prof * effExtractGain mcfg :=
+    Nat.lt_of_add_lt_add_left h1
+  have hRD : multiCountRecover mcfg r0 H i prof * mcfg.coopDrain <
+      multiCountExtract mcfg r0 H i prof * effExtractDrain mcfg := by
+    cases hCD : mcfg.coopDrain with
+    | zero =>
+      rw [Nat.mul_zero]
+      have hExtPos : 0 < multiCountExtract mcfg r0 H i prof :=
+        natPosOfMulPosLeft (Nat.lt_of_le_of_lt (Nat.zero_le _) hRE)
+      exact natMulPos hExtPos hEffDrainPos
+    | succ d =>
+      have hCDPos : 0 < mcfg.coopDrain := hCD ▸ Nat.succ_pos d
+      have hMul : mcfg.coopDrain * (multiCountRecover mcfg r0 H i prof * mcfg.coopPay) <
+          mcfg.coopDrain * (multiCountExtract mcfg r0 H i prof * effExtractGain mcfg) :=
+        (natMulLtMulLeftIff hCDPos).mpr hRE
+      have hL : mcfg.coopDrain * (multiCountRecover mcfg r0 H i prof * mcfg.coopPay) =
+          mcfg.coopPay * (multiCountRecover mcfg r0 H i prof * mcfg.coopDrain) := by
+        rw [← natMulAssoc, Nat.mul_comm mcfg.coopDrain (multiCountRecover mcfg r0 H i prof),
+            natMulAssoc, Nat.mul_comm mcfg.coopDrain mcfg.coopPay, ← natMulAssoc,
+            Nat.mul_comm (multiCountRecover mcfg r0 H i prof) mcfg.coopPay, natMulAssoc]
+      have hR : mcfg.coopDrain * (multiCountExtract mcfg r0 H i prof * effExtractGain mcfg) ≤
+          mcfg.coopPay * (multiCountExtract mcfg r0 H i prof * effExtractDrain mcfg) := by
+        have hEq1 : mcfg.coopDrain * (multiCountExtract mcfg r0 H i prof * effExtractGain mcfg) =
+            multiCountExtract mcfg r0 H i prof * (effExtractGain mcfg * mcfg.coopDrain) := by
+          rw [← natMulAssoc, Nat.mul_comm mcfg.coopDrain (multiCountExtract mcfg r0 H i prof),
+              natMulAssoc, Nat.mul_comm mcfg.coopDrain (effExtractGain mcfg)]
+        have hEq2 : multiCountExtract mcfg r0 H i prof * (mcfg.coopPay * effExtractDrain mcfg) =
+            mcfg.coopPay * (multiCountExtract mcfg r0 H i prof * effExtractDrain mcfg) := by
+          rw [← natMulAssoc, Nat.mul_comm (multiCountExtract mcfg r0 H i prof) mcfg.coopPay,
+              natMulAssoc]
+        rw [hEq1, ← hEq2]
+        exact Nat.mul_le_mul_left _ hNoPump
+      have hMul' : mcfg.coopPay * (multiCountRecover mcfg r0 H i prof * mcfg.coopDrain) <
+          mcfg.coopDrain * (multiCountExtract mcfg r0 H i prof * effExtractGain mcfg) := by
+        rw [← hL]; exact hMul
+      rw [← hCD]
+      exact natLtOfMulLtMulLeft (Nat.lt_of_lt_of_le hMul' hR)
+  have h2 : H * mcfg.coopDrain + multiCountRecover mcfg r0 H i prof * mcfg.coopDrain <
+      multiHistDrainSum mcfg r0 H i prof + multiCountRecover mcfg r0 H i prof * mcfg.coopDrain := by
+    rw [hBalD]
+    exact Nat.add_lt_add_left hRD _
+  exact Nat.lt_of_add_lt_add_right h2
+
+/-- Exact `Nat` conservation identity when the host stays alive (`floor ≤ r_t`) for all `t ≤ H`
+(with `0 < floor`, so `Nat` subtraction never truncates at `0`). -/
+private theorem multiReserveBalanceEq (mcfg : MultiCfg) (r0 : Nat)
+    (prof : CouplingPlayer → MultiHistStrat) (hFloorPos : 0 < mcfg.floor) :
+    ∀ H : Nat,
+      (∀ t, t ≤ H → mcfg.floor ≤ multiResAt mcfg r0 prof t) →
+      multiResAt mcfg r0 prof H + multiTotalDrainSum mcfg r0 H prof = r0 + H * mcfg.regen
+  | 0, _ => by
+    change multiResAt mcfg r0 prof 0 + 0 = r0 + 0 * mcfg.regen
+    rw [multiResAtZero, Nat.add_zero, Nat.zero_mul, Nat.add_zero]
+  | h + 1, hAll => by
+    have ih := multiReserveBalanceEq mcfg r0 prof hFloorPos h
+      (fun t ht => hAll t (Nat.le_succ_of_le ht))
+    have hAliveH : mcfg.floor ≤ multiResAt mcfg r0 prof h := hAll h (Nat.le_succ h)
+    have hAliveSucc : mcfg.floor ≤ multiResAt mcfg r0 prof (h + 1) := hAll (h + 1) (Nat.le_refl _)
+    let dH := multiTotalDrain mcfg (mkProf (multiActAtA mcfg r0 prof h) (multiActAtB mcfg r0 prof h))
+    have hEqStep : multiResAt mcfg r0 prof (h + 1) =
+        multiResAt mcfg r0 prof h + mcfg.regen - dH := by
+      rw [multiResAtSucc]; unfold multiStepReserve; rw [if_pos hAliveH]
+    have hDLe : dH ≤ multiResAt mcfg r0 prof h + mcfg.regen := by
+      cases Nat.lt_or_ge (multiResAt mcfg r0 prof h + mcfg.regen) dH with
+      | inr hle => exact hle
+      | inl hlt =>
+        exfalso
+        rw [hEqStep, subEqZeroOfLe (Nat.le_of_lt hlt)] at hAliveSucc
+        exact Nat.not_lt_of_ge hAliveSucc hFloorPos
+    have hStepAdd : multiResAt mcfg r0 prof (h + 1) + dH =
+        multiResAt mcfg r0 prof h + mcfg.regen := by
+      rw [hEqStep]; exact subAddCancel hDLe
+    dsimp only [multiTotalDrainSum]
+    rw [Nat.succ_mul]
+    calc
+      multiResAt mcfg r0 prof (h + 1) + (multiTotalDrainSum mcfg r0 h prof + dH)
+          = (multiResAt mcfg r0 prof (h + 1) + dH) + multiTotalDrainSum mcfg r0 h prof := by
+              rw [Nat.add_comm (multiTotalDrainSum mcfg r0 h prof) dH, ← Nat.add_assoc]
+      _ = (multiResAt mcfg r0 prof h + mcfg.regen) + multiTotalDrainSum mcfg r0 h prof := by
+              rw [hStepAdd]
+      _ = (multiResAt mcfg r0 prof h + multiTotalDrainSum mcfg r0 h prof) + mcfg.regen := by
+              rw [Nat.add_assoc, Nat.add_comm mcfg.regen, ← Nat.add_assoc]
+      _ = (r0 + h * mcfg.regen) + mcfg.regen := by rw [ih]
+      _ = r0 + (h * mcfg.regen + mcfg.regen) := by rw [Nat.add_assoc]
+
+/-! ### III.4 Reciprocal Reserve-History Strategy (`multiRecipComply`) & Multi-Step Trigger Collapse -/
+
+/-- Sticky excess-drain detector over the shared physical `reserve` history: returns `true` iff
+some adjacent transition `(r0, r1)` dropped strictly below the mutual-compliance reserve step
+`multiStepReserve mcfg r0 (fun _ => .comply)`. Reads ONLY the shared reserve history. -/
+def histHasExcessDrain (mcfg : MultiCfg) : List Nat → Bool
+  | [] => false
+  | [_] => false
+  | r0 :: r1 :: rest =>
+    if r1 < multiStepReserve mcfg r0 (fun _ => .comply) then true
+    else histHasExcessDrain mcfg (r1 :: rest)
+
+/-- Unrestricted history-dependent reciprocal compliance strategy: plays `.comply` while the
+shared physical reserve history shows no excess drain below mutual compliance; once any excess
+drain is observed, switches permanently to `.extract`. -/
+def multiRecipComply (mcfg : MultiCfg) : MultiHistStrat :=
+  fun _ hist => if histHasExcessDrain mcfg hist then .extract else .comply
+
+private theorem histHasExcessDrainAppend (mcfg : MultiCfg) :
+    ∀ (xs : List Nat) (rLast rNext : Nat),
+      histHasExcessDrain mcfg (xs ++ [rLast, rNext]) =
+        (histHasExcessDrain mcfg (xs ++ [rLast]) ||
+          if rNext < multiStepReserve mcfg rLast (fun _ => .comply) then true else false)
+  | [], rLast, rNext => by
+    change (if rNext < multiStepReserve mcfg rLast (fun _ => .comply) then true else false) =
+      (false || if rNext < multiStepReserve mcfg rLast (fun _ => .comply) then true else false)
+    rw [Bool.false_or]
+  | x :: xs, rLast, rNext => by
+    cases xs with
+    | nil =>
+      change (if rLast < multiStepReserve mcfg x (fun _ => .comply) then true
+              else if rNext < multiStepReserve mcfg rLast (fun _ => .comply) then true else false) =
+        ((if rLast < multiStepReserve mcfg x (fun _ => .comply) then true else false) ||
+          if rNext < multiStepReserve mcfg rLast (fun _ => .comply) then true else false)
+      cases Nat.decLt rLast (multiStepReserve mcfg x (fun _ => .comply)) with
+      | isTrue h => rw [if_pos h, if_pos h, Bool.true_or]
+      | isFalse h => rw [if_neg h, if_neg h, Bool.false_or]
+    | cons y ys =>
+      change (if y < multiStepReserve mcfg x (fun _ => .comply) then true
+              else histHasExcessDrain mcfg ((y :: ys) ++ [rLast, rNext])) =
+        ((if y < multiStepReserve mcfg x (fun _ => .comply) then true
+          else histHasExcessDrain mcfg ((y :: ys) ++ [rLast])) ||
+          if rNext < multiStepReserve mcfg rLast (fun _ => .comply) then true else false)
+      cases Nat.decLt y (multiStepReserve mcfg x (fun _ => .comply)) with
+      | isTrue h => rw [if_pos h, if_pos h, Bool.true_or]
+      | isFalse h =>
+        rw [if_neg h, if_neg h]
+        exact histHasExcessDrainAppend mcfg (y :: ys) rLast rNext
+
+private theorem listAppendAssoc {α : Type} : ∀ (a b c : List α), (a ++ b) ++ c = a ++ (b ++ c)
+  | [], _, _ => rfl
+  | _ :: as, b, c => congrArg (_ :: ·) (listAppendAssoc as b c)
+
+private theorem histHasExcessDrainStep (mcfg : MultiCfg) (r0 : Nat)
+    (prof : CouplingPlayer → MultiHistStrat) (t : Nat) :
+    histHasExcessDrain mcfg (multiRolloutStates mcfg r0 prof (t + 1)).resHist =
+      (histHasExcessDrain mcfg (multiRolloutStates mcfg r0 prof t).resHist ||
+        if multiResAt mcfg r0 prof (t + 1) <
+            multiStepReserve mcfg (multiResAt mcfg r0 prof t) (fun _ => .comply)
+        then true else false) := by
+  have hPrev : (multiRolloutStates mcfg r0 prof t).resHist =
+      streamPrefix t (multiResAt mcfg r0 prof) :=
+    multiResHistEqStreamPrefix mcfg r0 prof t
+  have hNext : (multiRolloutStates mcfg r0 prof (t + 1)).resHist =
+      streamPrefix t (multiResAt mcfg r0 prof) ++ [multiResAt mcfg r0 prof (t + 1)] := by
+    rw [multiResHistEqStreamPrefix mcfg r0 prof (t + 1), streamPrefixSucc]
+  rw [hNext, hPrev]
+  cases t with
+  | zero =>
+    change (if multiResAt mcfg r0 prof 1 <
+              multiStepReserve mcfg (multiResAt mcfg r0 prof 0) (fun _ => .comply)
+            then true else false) =
+      (false || if multiResAt mcfg r0 prof 1 <
+                  multiStepReserve mcfg (multiResAt mcfg r0 prof 0) (fun _ => .comply)
+                then true else false)
+    rw [Bool.false_or]
+  | succ t' =>
+    have hSplit : streamPrefix (t' + 1) (multiResAt mcfg r0 prof) =
+        streamPrefix t' (multiResAt mcfg r0 prof) ++ [multiResAt mcfg r0 prof (t' + 1)] :=
+      streamPrefixSucc t' (multiResAt mcfg r0 prof)
+    rw [hSplit, listAppendAssoc]
+    exact histHasExcessDrainAppend mcfg (streamPrefix t' (multiResAt mcfg r0 prof))
+      (multiResAt mcfg r0 prof (t' + 1)) (multiResAt mcfg r0 prof (t' + 2))
+
+private theorem histHasExcessDrainMono (mcfg : MultiCfg) (r0 : Nat)
+    (prof : CouplingPlayer → MultiHistStrat) {t t' : Nat} (hLe : t ≤ t')
+    (hTrue : histHasExcessDrain mcfg (multiRolloutStates mcfg r0 prof t).resHist = true) :
+    histHasExcessDrain mcfg (multiRolloutStates mcfg r0 prof t').resHist = true := by
+  induction hLe with
+  | refl => exact hTrue
+  | step _ ih =>
+    rw [histHasExcessDrainStep, ih, Bool.true_or]
+
+private theorem multiRecipComplyMutualStay (mcfg : MultiCfg) (r0 : Nat)
+    (hAlive0 : mcfg.floor ≤ r0)
+    (hBal : mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain ≤ mcfg.regen) :
+    ∀ t : Nat,
+      histHasExcessDrain mcfg (multiRolloutStates mcfg r0 (fun _ => multiRecipComply mcfg) t).resHist = false ∧
+      multiActAtA mcfg r0 (fun _ => multiRecipComply mcfg) t = .comply ∧
+      multiActAtB mcfg r0 (fun _ => multiRecipComply mcfg) t = .comply ∧
+      mcfg.floor ≤ multiResAt mcfg r0 (fun _ => multiRecipComply mcfg) t
+  | 0 =>
+    ⟨rfl, rfl, rfl, hAlive0⟩
+  | t + 1 => by
+    have ih := multiRecipComplyMutualStay mcfg r0 hAlive0 hBal t
+    have hResStep : multiResAt mcfg r0 (fun _ => multiRecipComply mcfg) (t + 1) =
+        multiStepReserve mcfg (multiResAt mcfg r0 (fun _ => multiRecipComply mcfg) t)
+          (fun _ => .comply) := by
+      rw [multiResAtSucc, ih.2.1, ih.2.2.1]
+      exact multiStepReserveExt mcfg _ _ _ (fun j => by cases j <;> rfl)
+    have hFlag : histHasExcessDrain mcfg
+        (multiRolloutStates mcfg r0 (fun _ => multiRecipComply mcfg) (t + 1)).resHist = false := by
+      rw [histHasExcessDrainStep, ih.1, hResStep, if_neg (Nat.lt_irrefl _), Bool.false_or]
+    have hA : multiActAtA mcfg r0 (fun _ => multiRecipComply mcfg) (t + 1) = .comply := by
+      rw [multiActAtAEq]; dsimp only [multiRecipComply]; rw [hFlag]; rfl
+    have hB : multiActAtB mcfg r0 (fun _ => multiRecipComply mcfg) (t + 1) = .comply := by
+      rw [multiActAtBEq]; dsimp only [multiRecipComply]; rw [hFlag]; rfl
+    have hAlive : mcfg.floor ≤ multiResAt mcfg r0 (fun _ => multiRecipComply mcfg) (t + 1) := by
+      rw [hResStep]; unfold multiStepReserve; rw [if_pos ih.2.2.2]
+      unfold multiTotalDrain multiActionDrain
+      have h1 : multiResAt mcfg r0 (fun _ => multiRecipComply mcfg) t + mcfg.regen - mcfg.regen ≤
+          multiResAt mcfg r0 (fun _ => multiRecipComply mcfg) t + mcfg.regen -
+            (mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain) :=
+        natSubMonoRight _ hBal
+      rw [addSubCancel] at h1
+      exact Nat.le_trans ih.2.2.2 h1
+    exact ⟨hFlag, hA, hB, hAlive⟩
+
+private theorem multiRecipComplyNoRecover (mcfg : MultiCfg) (r0 : Nat) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiHistStrat)
+    (hRecip : prof i = multiRecipComply mcfg) :
+    ∀ H : Nat, H * mcfg.coopDrain ≤ multiHistDrainSum mcfg r0 H i prof
+  | 0 => by
+    change 0 * mcfg.coopDrain ≤ 0
+    rw [Nat.zero_mul]; exact Nat.le_refl 0
+  | h + 1 => by
+    have ih := multiRecipComplyNoRecover mcfg r0 i prof hRecip h
+    have hStep : mcfg.coopDrain ≤ multiActionDrain mcfg (multiActAt mcfg r0 prof i h) := by
+      have hAct : multiActAt mcfg r0 prof i h =
+          if histHasExcessDrain mcfg (multiRolloutStates mcfg r0 prof h).resHist
+          then .extract else .comply := by
+        cases i with
+        | pA =>
+          change multiActAtA mcfg r0 prof h = _
+          rw [multiActAtAEq, hRecip]; rfl
+        | pB =>
+          change multiActAtB mcfg r0 prof h = _
+          rw [multiActAtBEq, hRecip]; rfl
+      rw [hAct]
+      cases histHasExcessDrain mcfg (multiRolloutStates mcfg r0 prof h).resHist with
+      | false => exact Nat.le_refl _
+      | true => exact Nat.le_add_right _ _
+    dsimp only [multiHistDrainSum]
+    rw [Nat.succ_mul]
+    exact Nat.add_le_add ih hStep
+
+private theorem multiStepReserveDropStep (mcfg : MultiCfg) (r : Nat)
+    (prof : CouplingPlayer → MultiAct) (d : Nat)
+    (hDrainGt : mcfg.regen < d)
+    (hDrainLe : d ≤ multiTotalDrain mcfg prof) :
+    multiStepReserve mcfg r prof ≤ r - (d - mcfg.regen) := by
+  let δ := d - mcfg.regen
+  have hSplit : d = mcfg.regen + δ := (addSubOfLe (Nat.le_of_lt hDrainGt)).symm
+  unfold multiStepReserve
+  have hRegLe : (if mcfg.floor ≤ r then mcfg.regen else 0) ≤ mcfg.regen := by
+    cases Nat.decLe mcfg.floor r with
+    | isTrue h => rw [if_pos h]; exact Nat.le_refl _
+    | isFalse h => rw [if_neg h]; exact Nat.zero_le _
+  have h1 : r + (if mcfg.floor ≤ r then mcfg.regen else 0) - multiTotalDrain mcfg prof ≤
+      r + mcfg.regen - d :=
+    Nat.le_trans (natSubMonoLeft (Nat.add_le_add_left hRegLe r) _) (natSubMonoRight _ hDrainLe)
+  rw [hSplit, natAddSubCancelLeftGen] at h1
+  exact h1
+
+/-- **Derived `k`-step gradual trigger collapse (`multiRecipTriggerForcesCollapse`):**
+for ANY `mcfg` with `0 < mcfg.floor`, `baseDrain + 2 * coopDrain ≤ regen`, `0 < effExtractDrain`,
+and `regen < baseDrain + coopDrain + effExtractDrain`, against `multiRecipComply mcfg` playing as B:
+if A's first `.extract` occurs at step `t₀` and leaves `k` post-trigger steps (`t₀ + 1 + k ≤ H`)
+with `r_{t₀ + 1} < floor + k * δ`, then `multiRecipComply`'s permanent `.extract` retaliation
+inevitably drives the shared physical reserve below `floor` by step `H` (even if A retreats to
+`.recover` forever after `t₀`). Zero 1-step collapse assumption! -/
+theorem multiRecipTriggerForcesCollapse (mcfg : MultiCfg) (r0 H t₀ k : Nat)
+    (stratA : MultiHistStrat)
+    (hFloorPos : 0 < mcfg.floor)
+    (hBal : mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain ≤ mcfg.regen)
+    (hEffDrainPos : 0 < effExtractDrain mcfg)
+    (hDrainGt : mcfg.regen < mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg)
+    (hFirst : ∀ t, t < t₀ →
+      multiActAtA mcfg r0 (mkStratProf stratA (multiRecipComply mcfg)) t ≠ .extract)
+    (hExt : multiActAtA mcfg r0 (mkStratProf stratA (multiRecipComply mcfg)) t₀ = .extract)
+    (hHorizon : t₀ + 1 + k ≤ H)
+    (hSlack : multiResAt mcfg r0 (mkStratProf stratA (multiRecipComply mcfg)) (t₀ + 1) <
+      mcfg.floor + k * ((mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg) - mcfg.regen)) :
+    multiResAt mcfg r0 (mkStratProf stratA (multiRecipComply mcfg)) H < mcfg.floor := by
+  let prof := mkStratProf stratA (multiRecipComply mcfg)
+  let δ := (mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg) - mcfg.regen
+  cases Nat.decLe mcfg.floor (multiResAt mcfg r0 prof t₀) with
+  | isFalse hAlreadyDead =>
+    exact multiCollapseAbsorbing mcfg r0 prof
+      (Nat.le_trans (Nat.le_add_right t₀ (1 + k)) (Nat.add_assoc t₀ 1 k ▸ hHorizon))
+      (Nat.lt_of_not_ge hAlreadyDead)
+  | isTrue hAliveT0 =>
+    have hAliveLe : ∀ t, t ≤ t₀ → mcfg.floor ≤ multiResAt mcfg r0 prof t :=
+      (multiAliveAtHIffAll mcfg r0 t₀ prof).mp hAliveT0
+    have hNoTrigger : ∀ t, t ≤ t₀ →
+        histHasExcessDrain mcfg (multiRolloutStates mcfg r0 prof t).resHist = false ∧
+        multiActAtB mcfg r0 prof t = .comply := by
+      intro t
+      induction t with
+      | zero =>
+        intro _
+        exact ⟨rfl, rfl⟩
+      | succ t ih =>
+        intro hSucc
+        have hPrev := ih (Nat.le_of_succ_le hSucc)
+        have hNotExt : multiActAtA mcfg r0 prof t ≠ .extract := hFirst t (Nat.lt_of_succ_le hSucc)
+        have hDrainLe : multiTotalDrain mcfg (mkProf (multiActAtA mcfg r0 prof t) .comply) ≤
+            multiTotalDrain mcfg (fun _ => .comply) := by
+          unfold multiTotalDrain mkProf
+          cases hA : multiActAtA mcfg r0 prof t with
+          | extract => exact False.elim (hNotExt hA)
+          | comply => exact Nat.le_refl _
+          | recover =>
+            unfold multiActionDrain
+            exact Nat.add_le_add_right (Nat.add_le_add_left (Nat.zero_le _) _) _
+        have hGeComp : multiStepReserve mcfg (multiResAt mcfg r0 prof t) (fun _ => .comply) ≤
+            multiResAt mcfg r0 prof (t + 1) := by
+          rw [multiResAtSucc, hPrev.2]
+          unfold multiStepReserve
+          exact natSubMonoRight _ hDrainLe
+        have hFlag : histHasExcessDrain mcfg (multiRolloutStates mcfg r0 prof (t + 1)).resHist = false := by
+          rw [histHasExcessDrainStep, hPrev.1, if_neg (Nat.not_lt_of_ge hGeComp), Bool.false_or]
+        have hB : multiActAtB mcfg r0 prof (t + 1) = .comply := by
+          rw [multiActAtBEq]; dsimp only [prof, mkStratProf, multiRecipComply]; rw [hFlag]; rfl
+        exact ⟨hFlag, hB⟩
+    have hBT0 : multiActAtB mcfg r0 prof t₀ = .comply := (hNoTrigger t₀ (Nat.le_refl _)).2
+    have hStrictDrop : multiResAt mcfg r0 prof (t₀ + 1) <
+        multiStepReserve mcfg (multiResAt mcfg r0 prof t₀) (fun _ => .comply) := by
+      rw [multiResAtSucc, hExt, hBT0]
+      unfold multiStepReserve
+      rw [if_pos hAliveT0]
+      have hDrainComp : multiTotalDrain mcfg (fun _ => .comply) =
+          mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain := rfl
+      have hDrainExt : multiTotalDrain mcfg (mkProf .extract .comply) =
+          (mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain) + effExtractDrain mcfg := by
+        unfold multiTotalDrain multiActionDrain mkProf
+        dsimp only
+        calc
+          mcfg.baseDrain + (mcfg.coopDrain + effExtractDrain mcfg) + mcfg.coopDrain
+              = (mcfg.baseDrain + mcfg.coopDrain) + (effExtractDrain mcfg + mcfg.coopDrain) := by
+                  rw [← Nat.add_assoc mcfg.baseDrain, Nat.add_assoc]
+          _ = (mcfg.baseDrain + mcfg.coopDrain) + (mcfg.coopDrain + effExtractDrain mcfg) := by
+                  rw [Nat.add_comm (effExtractDrain mcfg)]
+          _ = (mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain) + effExtractDrain mcfg := by
+                  rw [← Nat.add_assoc]
+      rw [hDrainComp, hDrainExt]
+      have hALt : mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain <
+          multiResAt mcfg r0 prof t₀ + mcfg.regen :=
+        Nat.lt_of_le_of_lt hBal (Nat.lt_add_of_pos_left (Nat.lt_of_lt_of_le hFloorPos hAliveT0))
+      exact natSubLtOfAddPos hALt hEffDrainPos
+    have hFlagT1 : histHasExcessDrain mcfg (multiRolloutStates mcfg r0 prof (t₀ + 1)).resHist = true := by
+      rw [histHasExcessDrainStep, if_pos hStrictDrop, Bool.or_true]
+    have hDrop : ∀ m : Nat,
+        multiResAt mcfg r0 prof (t₀ + 1 + m) ≤
+          multiResAt mcfg r0 prof (t₀ + 1) - m * δ := by
+      intro m
+      induction m with
+      | zero =>
+        change multiResAt mcfg r0 prof (t₀ + 1) ≤ multiResAt mcfg r0 prof (t₀ + 1) - 0 * δ
+        rw [Nat.zero_mul, Nat.sub_zero]; exact Nat.le_refl _
+      | succ m ih =>
+        have hFlagM : histHasExcessDrain mcfg
+            (multiRolloutStates mcfg r0 prof (t₀ + 1 + m)).resHist = true :=
+          histHasExcessDrainMono mcfg r0 prof (Nat.le_add_right (t₀ + 1) m) hFlagT1
+        have hBM : multiActAtB mcfg r0 prof (t₀ + 1 + m) = .extract := by
+          rw [multiActAtBEq]; dsimp only [prof, mkStratProf, multiRecipComply]; rw [hFlagM]; rfl
+        have hDrainLe : mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg ≤
+            multiTotalDrain mcfg
+              (mkProf (multiActAtA mcfg r0 prof (t₀ + 1 + m)) (multiActAtB mcfg r0 prof (t₀ + 1 + m))) := by
+          rw [hBM]; unfold multiTotalDrain multiActionDrain mkProf
+          have h1 : mcfg.baseDrain + (mcfg.coopDrain + effExtractDrain mcfg) ≤
+              mcfg.baseDrain + multiActionDrain mcfg (multiActAtA mcfg r0 prof (t₀ + 1 + m)) +
+                (mcfg.coopDrain + effExtractDrain mcfg) :=
+            Nat.add_le_add_right (Nat.le_add_right _ _) _
+          rw [← Nat.add_assoc] at h1
+          exact h1
+        have hOne : multiResAt mcfg r0 prof (t₀ + 1 + (m + 1)) ≤
+            multiResAt mcfg r0 prof (t₀ + 1 + m) - δ := by
+          rw [← Nat.add_assoc, multiResAtSucc]
+          exact multiStepReserveDropStep mcfg _ _ _ hDrainGt hDrainLe
+        have hEqMul : (m + 1) * δ = m * δ + δ := Nat.succ_mul m δ
+        rw [hEqMul, ← natSubSub]
+        exact Nat.le_trans hOne (natSubMonoLeft ih δ)
+    have hDeadK : multiResAt mcfg r0 prof (t₀ + 1 + k) < mcfg.floor :=
+      Nat.lt_of_le_of_lt (hDrop k) (natSubLtOfLtAdd hFloorPos hSlack)
+    exact multiCollapseAbsorbing mcfg r0 prof hHorizon hDeadK
+
+/-- Symmetric `k`-step gradual trigger collapse when B deviates against `multiRecipComply` as A. -/
+theorem multiRecipTriggerForcesCollapseB (mcfg : MultiCfg) (r0 H t₀ k : Nat)
+    (stratB : MultiHistStrat)
+    (hFloorPos : 0 < mcfg.floor)
+    (hBal : mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain ≤ mcfg.regen)
+    (hEffDrainPos : 0 < effExtractDrain mcfg)
+    (hDrainGt : mcfg.regen < mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg)
+    (hFirst : ∀ t, t < t₀ →
+      multiActAtB mcfg r0 (mkStratProf (multiRecipComply mcfg) stratB) t ≠ .extract)
+    (hExt : multiActAtB mcfg r0 (mkStratProf (multiRecipComply mcfg) stratB) t₀ = .extract)
+    (hHorizon : t₀ + 1 + k ≤ H)
+    (hSlack : multiResAt mcfg r0 (mkStratProf (multiRecipComply mcfg) stratB) (t₀ + 1) <
+      mcfg.floor + k * ((mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg) - mcfg.regen)) :
+    multiResAt mcfg r0 (mkStratProf (multiRecipComply mcfg) stratB) H < mcfg.floor := by
+  have hSwapStep : ∀ (r : Nat) (a b : MultiAct),
+      multiStepReserve mcfg r (mkProf a b) = multiStepReserve mcfg r (mkProf b a) := by
+    intro r a b
+    unfold multiStepReserve multiTotalDrain mkProf
+    congr 1
+    rw [Nat.add_assoc mcfg.baseDrain, Nat.add_comm (multiActionDrain mcfg a), ← Nat.add_assoc]
+  have hSwap : ∀ n : Nat,
+      (multiRolloutStates mcfg r0 (mkStratProf stratB (multiRecipComply mcfg)) n).resHist =
+        (multiRolloutStates mcfg r0 (mkStratProf (multiRecipComply mcfg) stratB) n).resHist ∧
+      (multiRolloutStates mcfg r0 (mkStratProf stratB (multiRecipComply mcfg)) n).actsA =
+        (multiRolloutStates mcfg r0 (mkStratProf (multiRecipComply mcfg) stratB) n).actsB ∧
+      (multiRolloutStates mcfg r0 (mkStratProf stratB (multiRecipComply mcfg)) n).actsB =
+        (multiRolloutStates mcfg r0 (mkStratProf (multiRecipComply mcfg) stratB) n).actsA := by
+    intro n
+    induction n with
+    | zero => exact ⟨rfl, rfl, rfl⟩
+    | succ n ih =>
+      have hLenL := multiRolloutLengths mcfg r0 (mkStratProf stratB (multiRecipComply mcfg)) n
+      have hLenR := multiRolloutLengths mcfg r0 (mkStratProf (multiRecipComply mcfg) stratB) n
+      dsimp only [multiRolloutStates, multiRolloutStep, mkStratProf]
+      rw [hLenL.2.1, hLenR.2.1, ih.1, ih.2.1, ih.2.2]
+      refine ⟨?_, rfl, rfl⟩
+      rw [hSwapStep]
+  have hResEq : ∀ n : Nat,
+      multiResAt mcfg r0 (mkStratProf stratB (multiRecipComply mcfg)) n =
+      multiResAt mcfg r0 (mkStratProf (multiRecipComply mcfg) stratB) n := by
+    intro n; unfold multiResAt; rw [(hSwap n).1]
+  have hActEq : ∀ n : Nat,
+      multiActAtA mcfg r0 (mkStratProf stratB (multiRecipComply mcfg)) n =
+      multiActAtB mcfg r0 (mkStratProf (multiRecipComply mcfg) stratB) n := by
+    intro n; unfold multiActAtA multiActAtB; rw [(hSwap (n + 1)).2.1]
+  have hMain := multiRecipTriggerForcesCollapse mcfg r0 H t₀ k stratB
+    hFloorPos hBal hEffDrainPos hDrainGt
+    (fun t ht => by rw [hActEq t]; exact hFirst t ht)
+    (by rw [hActEq t₀]; exact hExt)
+    hHorizon
+    (by rw [hResEq (t₀ + 1)]; exact hSlack)
+  rwa [hResEq H] at hMain
+
+/-! ### III.5 General Multi-Step Headline Theorems (`∀ mcfg, ∀ H, ∀ MultiHistStrat`) -/
+
+/-- **General repeated coupled strong equilibrium (`generalRepeatedCoupledStrongEq`):**
+for **ANY** `mcfg : MultiCfg` and **ANY** horizon `H : Nat` with `0 < mcfg.floor`,
+`0 < effExtractDrain mcfg`, steady-state balance
+`mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain = mcfg.regen`, non-pumping payoff/drain rate
+`effExtractGain mcfg * mcfg.coopDrain ≤ mcfg.coopPay * effExtractDrain mcfg`, and cumulative
+exposure exceeding maximum cumulative extraction gain for both players
+(`expDen * (H * effExtractGain) < expNum * contValue` with `expNum ≤ expDen`):
+1. `(multiRecipComply mcfg, multiRecipComply mcfg)` is a `KCoalitionStrongEq 2` of
+   `multiRepeatedGame mcfg mcfg.floor H` over **ALL unrestricted `MultiHistStrat`** (zero finite
+   strategy enums, handles arbitrary multi-step pump-and-burst deviations and endgame `t₀ = H - 1`);
+2. the shared physical reserve stays `≥ mcfg.floor` for ALL `t ≤ H`. -/
+theorem generalRepeatedCoupledStrongEq (mcfg : MultiCfg) (H : Nat)
+    (hFloorPos : 0 < mcfg.floor)
+    (hEffDrainPos : 0 < effExtractDrain mcfg)
+    (hBal : mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain = mcfg.regen)
+    (hNoPump : effExtractGain mcfg * mcfg.coopDrain ≤ mcfg.coopPay * effExtractDrain mcfg)
+    (hExpALe : mcfg.expANum ≤ mcfg.expADen)
+    (hExpBLe : mcfg.expBNum ≤ mcfg.expBDen)
+    (hThrA : mcfg.expADen * (H * effExtractGain mcfg) < mcfg.expANum * mcfg.contValue)
+    (hThrB : mcfg.expBDen * (H * effExtractGain mcfg) < mcfg.expBNum * mcfg.contValue) :
+    KCoalitionStrongEq (multiRepeatedGame mcfg mcfg.floor H) 2 (fun _ => multiRecipComply mcfg) ∧
+    (∀ t, t ≤ H →
+      mcfg.floor ≤ multiResAt mcfg mcfg.floor (fun _ => multiRecipComply mcfg) t) := by
+  have hMutual := multiRecipComplyMutualStay mcfg mcfg.floor (Nat.le_refl _) (Nat.le_of_eq hBal)
+  have hSafe : ∀ t, t ≤ H →
+      mcfg.floor ≤ multiResAt mcfg mcfg.floor (fun _ => multiRecipComply mcfg) t :=
+    fun t _ => (hMutual t).2.2.2
+  have hCumMutual : ∀ (i : CouplingPlayer) (n : Nat),
+      multiCumPay mcfg mcfg.floor n i (fun _ => multiRecipComply mcfg) = n * mcfg.coopPay := by
+    intro i n
+    induction n with
+    | zero =>
+      change 0 = 0 * mcfg.coopPay; rw [Nat.zero_mul]
+    | succ n ih =>
+      dsimp only [multiCumPay]
+      have hAct : multiActAt mcfg mcfg.floor (fun _ => multiRecipComply mcfg) i n = .comply := by
+        cases i with
+        | pA => exact (hMutual n).2.1
+        | pB => exact (hMutual n).2.2.1
+      rw [ih, hAct, Nat.succ_mul]; rfl
+  have hUtilMutual : ∀ i : CouplingPlayer,
+      multiRepeatedUtility mcfg mcfg.floor H i (fun _ => multiRecipComply mcfg) =
+        expDenOf mcfg i * (H * mcfg.coopPay) + expDenOf mcfg i * mcfg.contValue := by
+    intro i
+    unfold multiRepeatedUtility multiRetainedCont
+    rw [hCumMutual i H, if_pos (hSafe H (Nat.le_refl H))]
+  have hMustSurvive : ∀ (i : CouplingPlayer) (prof' : CouplingPlayer → MultiHistStrat),
+      multiRepeatedUtility mcfg mcfg.floor H i (fun _ => multiRecipComply mcfg) <
+        multiRepeatedUtility mcfg mcfg.floor H i prof' →
+      mcfg.floor ≤ multiResAt mcfg mcfg.floor prof' H := by
+    intro i prof' hGain
+    cases Nat.decLe mcfg.floor (multiResAt mcfg mcfg.floor prof' H) with
+    | isTrue hOk => exact hOk
+    | isFalse hDead =>
+      exfalso
+      have hExpLe : expNumOf mcfg i ≤ expDenOf mcfg i := by
+        cases i with | pA => exact hExpALe | pB => exact hExpBLe
+      have hThr : expDenOf mcfg i * (H * effExtractGain mcfg) < expNumOf mcfg i * mcfg.contValue := by
+        cases i with | pA => exact hThrA | pB => exact hThrB
+      have hPayLe := multiCumPayLeMax mcfg mcfg.floor i prof' H
+      have hSplit : (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue +
+          expNumOf mcfg i * mcfg.contValue = expDenOf mcfg i * mcfg.contValue := by
+        rw [← natAddMul, subAddCancel hExpLe]
+      have hDevLe : multiRepeatedUtility mcfg mcfg.floor H i prof' ≤
+          (expDenOf mcfg i * (H * mcfg.coopPay) +
+            (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue) +
+          expDenOf mcfg i * (H * effExtractGain mcfg) := by
+        unfold multiRepeatedUtility multiRetainedCont
+        rw [if_neg hDead]
+        calc
+          expDenOf mcfg i * multiCumPay mcfg mcfg.floor H i prof' +
+              (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue
+              ≤ expDenOf mcfg i * (H * mcfg.coopPay + H * effExtractGain mcfg) +
+                  (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue :=
+                Nat.add_le_add_right (Nat.mul_le_mul_left _ hPayLe) _
+          _ = (expDenOf mcfg i * (H * mcfg.coopPay) +
+                (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue) +
+              expDenOf mcfg i * (H * effExtractGain mcfg) := by
+                rw [Nat.mul_add, Nat.add_assoc,
+                    Nat.add_comm (expDenOf mcfg i * (H * effExtractGain mcfg)), ← Nat.add_assoc]
+      have hCurEq : multiRepeatedUtility mcfg mcfg.floor H i (fun _ => multiRecipComply mcfg) =
+          (expDenOf mcfg i * (H * mcfg.coopPay) +
+            (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue) +
+          expNumOf mcfg i * mcfg.contValue := by
+        rw [hUtilMutual i, ← hSplit, Nat.add_assoc]
+      have hLt : multiRepeatedUtility mcfg mcfg.floor H i prof' <
+          multiRepeatedUtility mcfg mcfg.floor H i (fun _ => multiRecipComply mcfg) := by
+        rw [hCurEq]
+        exact Nat.lt_of_le_of_lt hDevLe (Nat.add_lt_add_left hThr _)
+      exact Nat.not_lt_of_ge (Nat.le_of_lt hLt) hGain
+  have hPayGainOfUtil : ∀ (i : CouplingPlayer) (prof' : CouplingPlayer → MultiHistStrat),
+      multiRepeatedUtility mcfg mcfg.floor H i (fun _ => multiRecipComply mcfg) <
+        multiRepeatedUtility mcfg mcfg.floor H i prof' →
+      H * mcfg.coopPay < multiCumPay mcfg mcfg.floor H i prof' := by
+    intro i prof' hGain
+    have hAlive := hMustSurvive i prof' hGain
+    rw [hUtilMutual i] at hGain
+    unfold multiRepeatedUtility multiRetainedCont at hGain
+    rw [if_pos hAlive] at hGain
+    exact natLtOfMulLtMulLeft (Nat.lt_of_add_lt_add_right hGain)
+  have hContraDrain : ∀ (prof' : CouplingPlayer → MultiHistStrat),
+      mcfg.floor ≤ multiResAt mcfg mcfg.floor prof' H →
+      H * mcfg.coopDrain + H * mcfg.coopDrain <
+        multiHistDrainSum mcfg mcfg.floor H .pA prof' +
+        multiHistDrainSum mcfg mcfg.floor H .pB prof' → False := by
+    intro prof' hAliveH hExcess
+    have hAll := (multiAliveAtHIffAll mcfg mcfg.floor H prof').mp hAliveH
+    have hCons := multiReserveBalanceEq mcfg mcfg.floor prof' hFloorPos H hAll
+    rw [multiTotalDrainSumEq] at hCons
+    have hRegEq : H * mcfg.regen =
+        H * mcfg.baseDrain + H * mcfg.coopDrain + H * mcfg.coopDrain := by
+      rw [← hBal, Nat.mul_add, Nat.mul_add]
+    have hDrainLt : H * mcfg.regen <
+        H * mcfg.baseDrain + multiHistDrainSum mcfg mcfg.floor H .pA prof' +
+        multiHistDrainSum mcfg mcfg.floor H .pB prof' := by
+      rw [hRegEq, Nat.add_assoc (H * mcfg.baseDrain), Nat.add_assoc (H * mcfg.baseDrain)]
+      exact Nat.add_lt_add_left hExcess _
+    have hLt1 : mcfg.floor + H * mcfg.regen <
+        multiResAt mcfg mcfg.floor prof' H +
+          (H * mcfg.baseDrain + multiHistDrainSum mcfg mcfg.floor H .pA prof' +
+           multiHistDrainSum mcfg mcfg.floor H .pB prof') :=
+      Nat.lt_of_lt_of_le (Nat.add_lt_add_left hDrainLt _)
+        (Nat.add_le_add_right hAliveH _)
+    rw [hCons] at hLt1
+    exact Nat.lt_irrefl _ hLt1
+  refine ⟨?_, hSafe⟩
+  intro C hNd h1 hLe prof' hDev hAll
+  cases C with
+  | nil => exact Nat.not_succ_le_zero 0 h1
+  | cons i rest =>
+    have hGi := hAll i (.head _)
+    have hAlive := hMustSurvive i prof' hGi
+    have hDi : H * mcfg.coopDrain < multiHistDrainSum mcfg mcfg.floor H i prof' :=
+      multiExcessDrainOfPayGain mcfg mcfg.floor H i prof' hEffDrainPos hNoPump
+        (hPayGainOfUtil i prof' hGi)
+    cases rest with
+    | nil =>
+      cases i with
+      | pA =>
+        have hB : prof' .pB = multiRecipComply mcfg := hDev .pB (fun hMem => by
+          cases hMem with | tail _ hT => nomatch hT)
+        have hDj := multiRecipComplyNoRecover mcfg mcfg.floor .pB prof' hB H
+        exact hContraDrain prof' hAlive (Nat.add_lt_add_of_lt_of_le hDi hDj)
+      | pB =>
+        have hA : prof' .pA = multiRecipComply mcfg := hDev .pA (fun hMem => by
+          cases hMem with | tail _ hT => nomatch hT)
+        have hDj := multiRecipComplyNoRecover mcfg mcfg.floor .pA prof' hA H
+        exact hContraDrain prof' hAlive (Nat.add_lt_add_of_le_of_lt hDj hDi)
+    | cons j rest2 =>
+      cases rest2 with
+      | cons _ _ =>
+        exact False.elim (Nat.not_succ_le_zero _ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hLe)))
+      | nil =>
+        have hGj := hAll j (.tail _ (.head _))
+        have hDj : H * mcfg.coopDrain < multiHistDrainSum mcfg mcfg.floor H j prof' :=
+          multiExcessDrainOfPayGain mcfg mcfg.floor H j prof' hEffDrainPos hNoPump
+            (hPayGainOfUtil j prof' hGj)
+        have hNeIJ : i ≠ j := by
+          cases hNd with | cons h _ => exact h j (.head _)
+        cases i with
+        | pA =>
+          cases j with
+          | pA => exact False.elim (hNeIJ rfl)
+          | pB => exact hContraDrain prof' hAlive (Nat.lt_trans (Nat.add_lt_add_left hDj _) (Nat.add_lt_add_right hDi _))
+        | pB =>
+          cases j with
+          | pA => exact hContraDrain prof' hAlive (Nat.lt_trans (Nat.add_lt_add_left hDi _) (Nat.add_lt_add_right hDj _))
+          | pB => exact False.elim (hNeIJ rfl)
+
+/-- **General decoupled invasion breaks ALL safe Nash equilibria (`generalDecoupledInvasionBreaksAllSafeNash`):**
+for **ANY** `mcfg : MultiCfg`, initial reserve `r0 : Nat`, horizon `H : Nat`, and **ANY**
+unrestricted history-dependent profile `prof : CouplingPlayer → MultiHistStrat`:
+whenever `0 < mcfg.floor`, `mcfg.expBNum = 0`, `0 < mcfg.expBDen`, `0 < effExtractGain mcfg`,
+`mcfg.regen < mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg` (implied immediately by
+`mcfg.regen < mcfg.baseDrain + effExtractDrain mcfg`), and `r0 < mcfg.floor + H * δ`
+(`δ := baseDrain + coopDrain + effExtractDrain - regen`), `prof` CANNOT simultaneously be a
+`PureNashProfile` of `multiRepeatedGame mcfg r0 H` AND keep `mcfg.floor ≤ reserve` for all `t ≤ H`. -/
+theorem generalDecoupledInvasionBreaksAllSafeNash (mcfg : MultiCfg) (r0 H : Nat)
+    (prof : CouplingPlayer → MultiHistStrat)
+    (hFloorPos : 0 < mcfg.floor)
+    (hDecB : mcfg.expBNum = 0)
+    (hDenBPos : 0 < mcfg.expBDen)
+    (hGainPos : 0 < effExtractGain mcfg)
+    (hDrainGt : mcfg.regen < mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg)
+    (hHorizon : r0 < mcfg.floor +
+      H * ((mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg) - mcfg.regen)) :
+    ¬ (PureNashProfile (multiRepeatedGame mcfg r0 H) prof ∧
+        ∀ t, t ≤ H → mcfg.floor ≤ multiResAt mcfg r0 prof t) := by
+  intro ⟨hNash, hSafe⟩
+  let δ := (mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg) - mcfg.regen
+  have hRetB : ∀ r' : Nat, multiRetainedCont mcfg .pB r' = mcfg.expBDen * mcfg.contValue := by
+    intro r'
+    unfold multiRetainedCont
+    change (if mcfg.floor ≤ r' then mcfg.expBDen * mcfg.contValue
+            else (mcfg.expBDen - mcfg.expBNum) * mcfg.contValue) = mcfg.expBDen * mcfg.contValue
+    rw [hDecB, Nat.sub_zero]
+    cases Nat.decLe mcfg.floor r' with
+    | isTrue h => rw [if_pos h]
+    | isFalse h => rw [if_neg h]
+  let prof' := updateAct prof .pB multiAlwaysExtract
+  have hBExt' : ∀ t : Nat, multiActAtB mcfg r0 prof' t = .extract := by
+    intro t
+    rw [multiActAtBEq]
+    dsimp only [prof']
+    rw [updateActSelf]; rfl
+  have hPayB' : ∀ n : Nat,
+      multiCumPay mcfg r0 n .pB prof' = n * (mcfg.coopPay + effExtractGain mcfg) := by
+    intro n
+    induction n with
+    | zero => change 0 = 0 * _; rw [Nat.zero_mul]
+    | succ n ih =>
+      dsimp only [multiCumPay, multiActAt]
+      rw [ih, hBExt' n, Nat.succ_mul]; rfl
+  have hPayBLe : ∀ n : Nat,
+      multiCumPay mcfg r0 n .pB prof ≤ n * (mcfg.coopPay + effExtractGain mcfg) := by
+    intro n
+    induction n with
+    | zero => change 0 ≤ 0 * _; rw [Nat.zero_mul]; exact Nat.le_refl 0
+    | succ n ih =>
+      dsimp only [multiCumPay]
+      have hStep : multiStagePay mcfg (multiActAt mcfg r0 prof .pB n) ≤
+          mcfg.coopPay + effExtractGain mcfg := by
+        cases multiActAt mcfg r0 prof .pB n with
+        | recover => exact Nat.zero_le _
+        | comply => exact Nat.le_add_right _ _
+        | extract => exact Nat.le_refl _
+      rw [Nat.succ_mul]
+      exact Nat.add_le_add ih hStep
+  have hAllBExtract : ∀ t, t < H → multiActAtB mcfg r0 prof t = .extract := by
+    intro t ht
+    cases hB : multiActAtB mcfg r0 prof t with
+    | extract => rfl
+    | comply =>
+      exfalso
+      have hStrict : multiCumPay mcfg r0 H .pB prof <
+          H * (mcfg.coopPay + effExtractGain mcfg) := by
+        have hAtT : multiCumPay mcfg r0 (t + 1) .pB prof <
+            (t + 1) * (mcfg.coopPay + effExtractGain mcfg) := by
+          dsimp only [multiCumPay, multiActAt]
+          rw [hB, Nat.succ_mul]
+          exact Nat.add_lt_add_of_le_of_lt (hPayBLe t) (Nat.lt_add_of_pos_right hGainPos)
+        have hExtend : ∀ m : Nat,
+            multiCumPay mcfg r0 (t + 1 + m) .pB prof <
+              (t + 1 + m) * (mcfg.coopPay + effExtractGain mcfg) := by
+          intro m
+          induction m with
+          | zero => exact hAtT
+          | succ m ih =>
+            rw [← Nat.add_assoc]
+            dsimp only [multiCumPay]
+            have hStep : multiStagePay mcfg (multiActAt mcfg r0 prof .pB (t + 1 + m)) ≤
+                mcfg.coopPay + effExtractGain mcfg := by
+              cases multiActAt mcfg r0 prof .pB (t + 1 + m) with
+              | recover => exact Nat.zero_le _
+              | comply => exact Nat.le_add_right _ _
+              | extract => exact Nat.le_refl _
+            rw [Nat.succ_mul]
+            exact Nat.add_lt_add_of_lt_of_le ih hStep
+        have hEq : t + 1 + (H - (t + 1)) = H := by
+          rw [Nat.add_comm]; exact subAddCancel ht
+        have := hExtend (H - (t + 1))
+        rwa [hEq] at this
+      have hUtilLt : multiRepeatedUtility mcfg r0 H .pB prof <
+          multiRepeatedUtility mcfg r0 H .pB prof' := by
+        unfold multiRepeatedUtility
+        rw [hRetB, hRetB, hPayB' H]
+        exact Nat.add_lt_add_right ((natMulLtMulLeftIff hDenBPos).mpr hStrict) _
+      exact hNash .pB multiAlwaysExtract hUtilLt
+    | recover =>
+      exfalso
+      have hStrict : multiCumPay mcfg r0 H .pB prof <
+          H * (mcfg.coopPay + effExtractGain mcfg) := by
+        have hAtT : multiCumPay mcfg r0 (t + 1) .pB prof <
+            (t + 1) * (mcfg.coopPay + effExtractGain mcfg) := by
+          dsimp only [multiCumPay, multiActAt]
+          rw [hB, Nat.succ_mul]
+          have hPos : 0 < mcfg.coopPay + effExtractGain mcfg :=
+            Nat.lt_of_lt_of_le hGainPos (Nat.le_add_left _ _)
+          exact Nat.add_lt_add_of_le_of_lt (hPayBLe t) hPos
+        have hExtend : ∀ m : Nat,
+            multiCumPay mcfg r0 (t + 1 + m) .pB prof <
+              (t + 1 + m) * (mcfg.coopPay + effExtractGain mcfg) := by
+          intro m
+          induction m with
+          | zero => exact hAtT
+          | succ m ih =>
+            rw [← Nat.add_assoc]
+            dsimp only [multiCumPay]
+            have hStep : multiStagePay mcfg (multiActAt mcfg r0 prof .pB (t + 1 + m)) ≤
+                mcfg.coopPay + effExtractGain mcfg := by
+              cases multiActAt mcfg r0 prof .pB (t + 1 + m) with
+              | recover => exact Nat.zero_le _
+              | comply => exact Nat.le_add_right _ _
+              | extract => exact Nat.le_refl _
+            rw [Nat.succ_mul]
+            exact Nat.add_lt_add_of_lt_of_le ih hStep
+        have hEq : t + 1 + (H - (t + 1)) = H := by
+          rw [Nat.add_comm]; exact subAddCancel ht
+        have := hExtend (H - (t + 1))
+        rwa [hEq] at this
+      have hUtilLt : multiRepeatedUtility mcfg r0 H .pB prof <
+          multiRepeatedUtility mcfg r0 H .pB prof' := by
+        unfold multiRepeatedUtility
+        rw [hRetB, hRetB, hPayB' H]
+        exact Nat.add_lt_add_right ((natMulLtMulLeftIff hDenBPos).mpr hStrict) _
+      exact hNash .pB multiAlwaysExtract hUtilLt
+  have hDrop : ∀ n : Nat, n ≤ H → multiResAt mcfg r0 prof n ≤ r0 - n * δ := by
+    intro n
+    induction n with
+    | zero =>
+      intro _
+      rw [multiResAtZero, Nat.zero_mul, Nat.sub_zero]; exact Nat.le_refl _
+    | succ n ih =>
+      intro hn
+      have hPrev := ih (Nat.le_of_succ_le hn)
+      have hDrainLe : mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg ≤
+          multiTotalDrain mcfg (mkProf (multiActAtA mcfg r0 prof n) (multiActAtB mcfg r0 prof n)) := by
+        rw [hAllBExtract n (Nat.lt_of_succ_le hn)]
+        unfold multiTotalDrain multiActionDrain mkProf
+        have h1 : mcfg.baseDrain + (mcfg.coopDrain + effExtractDrain mcfg) ≤
+            mcfg.baseDrain + multiActionDrain mcfg (multiActAtA mcfg r0 prof n) +
+              (mcfg.coopDrain + effExtractDrain mcfg) :=
+          Nat.add_le_add_right (Nat.le_add_right _ _) _
+        rw [← Nat.add_assoc] at h1
+        exact h1
+      have hOne : multiResAt mcfg r0 prof (n + 1) ≤ multiResAt mcfg r0 prof n - δ := by
+        rw [multiResAtSucc]
+        exact multiStepReserveDropStep mcfg _ _ _ hDrainGt hDrainLe
+      have hEqMul : (n + 1) * δ = n * δ + δ := Nat.succ_mul n δ
+      rw [hEqMul, ← natSubSub]
+      exact Nat.le_trans hOne (natSubMonoLeft hPrev δ)
+  have hDeadH : multiResAt mcfg r0 prof H < mcfg.floor :=
+    Nat.lt_of_le_of_lt (hDrop H (Nat.le_refl H)) (natSubLtOfLtAdd hFloorPos hHorizon)
+  exact Nat.not_lt_of_ge (hSafe H (Nat.le_refl H)) hDeadH
+
+/-- **Parametric multi-step containment dichotomy (`generalMultiStepContainmentDichotomy`):**
+for **ANY** `mcfg : MultiCfg` with decoupled player B (`mcfg.expBNum = 0`), **ANY** `r0 : Nat`,
+**ANY** horizon `H : Nat`, and cap `capLow : Nat`:
+1. **Uncontained branch:** under `regen < baseDrain + coopDrain + effExtractDrain mcfg` and
+   `r0 < floor + H * δ`, NO unrestricted `MultiHistStrat` profile is both a `PureNashProfile` of
+   `multiRepeatedGame mcfg r0 H` and host-safe through `H`;
+2. **Capped containment branch (`{ mcfg with freeRiderCap := capLow }`):** when
+   `baseDrain + 2 * coopDrain + capLow ≤ regen` and `expADen * capLow < expANum * contValue`,
+   lowering only `freeRiderCap` bounds B's extraction drain, keeps
+   `(multiAlwaysComply, multiAlwaysExtract)` host-safe for ALL `t ≤ H`, restores coinductive
+   `CanKeep (multiOmniTriple mcfgCap) ⟨r0, 0, 0⟩`, and still breaks
+   `(multiAlwaysComply, multiAlwaysComply)` (B still extracts up to `capLow`). -/
+theorem generalMultiStepContainmentDichotomy (mcfg : MultiCfg) (r0 H capLow : Nat)
+    (hFloorPos : 0 < mcfg.floor)
+    (hAlive0 : mcfg.floor ≤ r0)
+    (hDecB : mcfg.expBNum = 0)
+    (hDenBPos : 0 < mcfg.expBDen)
+    (hExpALe : mcfg.expANum ≤ mcfg.expADen)
+    (hGainPos : 0 < effExtractGain mcfg)
+    (hCapGainPos : 0 < natMin mcfg.defectGain capLow)
+    (hDrainGt : mcfg.regen < mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg)
+    (hHorizon : r0 < mcfg.floor +
+      H * ((mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg) - mcfg.regen))
+    (hCapDrainOk : mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain + capLow ≤ mcfg.regen)
+    (hThrA : mcfg.expADen * capLow < mcfg.expANum * mcfg.contValue)
+    (hHPos : 0 < H) :
+    let mcfgCap := { mcfg with freeRiderCap := capLow }
+    (∀ prof : CouplingPlayer → MultiHistStrat,
+      ¬ (PureNashProfile (multiRepeatedGame mcfg r0 H) prof ∧
+          ∀ t, t ≤ H → mcfg.floor ≤ multiResAt mcfg r0 prof t)) ∧
+    (effExtractDrain mcfgCap ≤ capLow) ∧
+    (mcfgCap.baseDrain + mcfgCap.coopDrain + mcfgCap.coopDrain +
+      effExtractDrain mcfgCap ≤ mcfgCap.regen) ∧
+    (∀ t, t ≤ H →
+      mcfgCap.floor ≤ multiResAt mcfgCap r0 (mkStratProf multiAlwaysComply multiAlwaysExtract) t) ∧
+    CanKeep (multiOmniTriple mcfgCap) ⟨r0, 0, 0⟩ ∧
+    ¬ PureNashProfile (multiRepeatedGame mcfgCap r0 H) (fun _ => multiAlwaysComply) := by
+  intro mcfgCap
+  have hUncont : ∀ prof : CouplingPlayer → MultiHistStrat,
+      ¬ (PureNashProfile (multiRepeatedGame mcfg r0 H) prof ∧
+          ∀ t, t ≤ H → mcfg.floor ≤ multiResAt mcfg r0 prof t) :=
+    fun prof => generalDecoupledInvasionBreaksAllSafeNash mcfg r0 H prof
+      hFloorPos hDecB hDenBPos hGainPos hDrainGt hHorizon
+  have hPartII := containmentCapRestoresViability mcfg ⟨r0, 0, 0⟩ capLow
+    hDecB hDenBPos hExpALe hCapGainPos hCapDrainOk hThrA hAlive0
+  have hEffDLe : effExtractDrain mcfgCap ≤ capLow := natMinLeRight _ _
+  have hCESafe : ∀ t : Nat,
+      mcfgCap.floor ≤ multiResAt mcfgCap r0 (mkStratProf multiAlwaysComply multiAlwaysExtract) t := by
+    intro t
+    induction t with
+    | zero => exact hAlive0
+    | succ t ih =>
+      rw [multiResAtSucc, multiActAtAEq, multiActAtBEq]
+      change mcfgCap.floor ≤ multiStepReserve mcfgCap _ (mkProf .comply .extract)
+      unfold multiStepReserve
+      rw [if_pos ih]
+      have hD : multiTotalDrain mcfgCap (mkProf .comply .extract) ≤ mcfgCap.regen := by
+        unfold multiTotalDrain multiActionDrain mkProf
+        rw [← Nat.add_assoc]
+        exact hPartII.1
+      have h1 : multiResAt mcfgCap r0 (mkStratProf multiAlwaysComply multiAlwaysExtract) t +
+            mcfgCap.regen - mcfgCap.regen ≤
+          multiResAt mcfgCap r0 (mkStratProf multiAlwaysComply multiAlwaysExtract) t +
+            mcfgCap.regen - multiTotalDrain mcfgCap (mkProf .comply .extract) :=
+        natSubMonoRight _ hD
+      rw [addSubCancel] at h1
+      exact Nat.le_trans ih h1
+  have hNotCompNash :
+      ¬ PureNashProfile (multiRepeatedGame mcfgCap r0 H) (fun _ => multiAlwaysComply) := by
+    intro hNash
+    have hRetB : ∀ r' : Nat, multiRetainedCont mcfgCap .pB r' = mcfg.expBDen * mcfg.contValue := by
+      intro r'
+      unfold multiRetainedCont
+      change (if mcfg.floor ≤ r' then mcfg.expBDen * mcfg.contValue
+              else (mcfg.expBDen - mcfg.expBNum) * mcfg.contValue) = mcfg.expBDen * mcfg.contValue
+      rw [hDecB, Nat.sub_zero]
+      cases Nat.decLe mcfg.floor r' with
+      | isTrue h => rw [if_pos h]
+      | isFalse h => rw [if_neg h]
+    have hPayComp : ∀ n : Nat,
+        multiCumPay mcfgCap r0 n .pB (fun _ => multiAlwaysComply) = n * mcfg.coopPay := by
+      intro n
+      induction n with
+      | zero => change 0 = 0 * _; rw [Nat.zero_mul]
+      | succ n ih =>
+        dsimp only [multiCumPay, multiActAt]
+        rw [ih, multiActAtBEq, Nat.succ_mul]; rfl
+    let profDev := updateAct (fun _ : CouplingPlayer => multiAlwaysComply) .pB multiAlwaysExtract
+    have hPayDev : ∀ n : Nat,
+        multiCumPay mcfgCap r0 n .pB profDev = n * (mcfg.coopPay + effExtractGain mcfgCap) := by
+      intro n
+      induction n with
+      | zero => change 0 = 0 * _; rw [Nat.zero_mul]
+      | succ n ih =>
+        dsimp only [multiCumPay, multiActAt]
+        rw [ih, multiActAtBEq]
+        dsimp only [profDev]; rw [updateActSelf, Nat.succ_mul]; rfl
+    have hLtPay : H * mcfg.coopPay < H * (mcfg.coopPay + effExtractGain mcfgCap) :=
+      (natMulLtMulLeftIff hHPos).mpr (Nat.lt_add_of_pos_right hCapGainPos)
+    have hUtilLt : multiRepeatedUtility mcfgCap r0 H .pB (fun _ => multiAlwaysComply) <
+        multiRepeatedUtility mcfgCap r0 H .pB profDev := by
+      unfold multiRepeatedUtility
+      rw [hRetB, hRetB, hPayComp H, hPayDev H]
+      exact Nat.add_lt_add_right ((natMulLtMulLeftIff hDenBPos).mpr hLtPay) _
+    exact hNash .pB multiAlwaysExtract hUtilLt
+  exact ⟨hUncont, hEffDLe, hPartII.1, fun t _ => hCESafe t, hPartII.2.2.2, hNotCompNash⟩
+
+/-- **Companion capped equilibrium (`cappedBothExtractStrongEq`):**
+when `freeRiderCap := capLow` is low enough that **both** players can extract simultaneously
+without breaching `floor` (`baseDrain + 2 * coopDrain + 2 * capLow ≤ regen`),
+`(multiAlwaysExtract, multiAlwaysExtract)` is a `KCoalitionStrongEq 2` of
+`multiRepeatedGame mcfgCap r0 H` and keeps `reserve ≥ floor` for all `t ≤ H` — showing honestly
+that capping alone stops collapse by absorbing bounded extraction, NOT by restoring compliance. -/
+theorem cappedBothExtractStrongEq (mcfg : MultiCfg) (r0 H capLow : Nat)
+    (hAlive0 : mcfg.floor ≤ r0)
+    (hCapBothOk : mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain + capLow + capLow ≤ mcfg.regen) :
+    let mcfgCap := { mcfg with freeRiderCap := capLow }
+    KCoalitionStrongEq (multiRepeatedGame mcfgCap r0 H) 2 (fun _ => multiAlwaysExtract) ∧
+    (∀ t, t ≤ H → mcfgCap.floor ≤ multiResAt mcfgCap r0 (fun _ => multiAlwaysExtract) t) := by
+  intro mcfgCap
+  have hEffDLe : effExtractDrain mcfgCap ≤ capLow := natMinLeRight _ _
+  have hEEDrain : multiTotalDrain mcfgCap (fun _ => .extract) ≤ mcfgCap.regen := by
+    unfold multiTotalDrain multiActionDrain
+    have hEq : mcfgCap.baseDrain + (mcfgCap.coopDrain + effExtractDrain mcfgCap) +
+        (mcfgCap.coopDrain + effExtractDrain mcfgCap) =
+        mcfgCap.baseDrain + mcfgCap.coopDrain + mcfgCap.coopDrain +
+          effExtractDrain mcfgCap + effExtractDrain mcfgCap := by
+      calc
+        mcfgCap.baseDrain + (mcfgCap.coopDrain + effExtractDrain mcfgCap) +
+            (mcfgCap.coopDrain + effExtractDrain mcfgCap)
+            = mcfgCap.baseDrain + mcfgCap.coopDrain + effExtractDrain mcfgCap +
+                mcfgCap.coopDrain + effExtractDrain mcfgCap := by
+                rw [← Nat.add_assoc mcfgCap.baseDrain,
+                    ← Nat.add_assoc (mcfgCap.baseDrain + mcfgCap.coopDrain + effExtractDrain mcfgCap)]
+        _ = mcfgCap.baseDrain + mcfgCap.coopDrain + mcfgCap.coopDrain +
+              effExtractDrain mcfgCap + effExtractDrain mcfgCap := by
+                rw [Nat.add_assoc (mcfgCap.baseDrain + mcfgCap.coopDrain) (effExtractDrain mcfgCap),
+                    Nat.add_comm (effExtractDrain mcfgCap) mcfgCap.coopDrain,
+                    ← Nat.add_assoc (mcfgCap.baseDrain + mcfgCap.coopDrain)]
+    rw [hEq]
+    exact Nat.le_trans (Nat.add_le_add (Nat.add_le_add_left hEffDLe _) hEffDLe) hCapBothOk
+  have hEESafe : ∀ t : Nat,
+      mcfgCap.floor ≤ multiResAt mcfgCap r0 (fun _ => multiAlwaysExtract) t := by
+    intro t
+    induction t with
+    | zero => exact hAlive0
+    | succ t ih =>
+      rw [multiResAtSucc, multiActAtAEq, multiActAtBEq]
+      change mcfgCap.floor ≤ multiStepReserve mcfgCap _ (fun _ => .extract)
+      unfold multiStepReserve; rw [if_pos ih]
+      have h1 : multiResAt mcfgCap r0 (fun _ => multiAlwaysExtract) t + mcfgCap.regen - mcfgCap.regen ≤
+          multiResAt mcfgCap r0 (fun _ => multiAlwaysExtract) t + mcfgCap.regen -
+            multiTotalDrain mcfgCap (fun _ => .extract) :=
+        natSubMonoRight _ hEEDrain
+      rw [addSubCancel] at h1
+      exact Nat.le_trans ih h1
+  have hPayEE : ∀ (i : CouplingPlayer) (n : Nat),
+      multiCumPay mcfgCap r0 n i (fun _ => multiAlwaysExtract) =
+        n * mcfgCap.coopPay + n * effExtractGain mcfgCap := by
+    intro i n
+    induction n with
+    | zero => change 0 = 0 * _ + 0 * _; rw [Nat.zero_mul, Nat.zero_mul]
+    | succ n ih =>
+      dsimp only [multiCumPay]
+      have hAct : multiActAt mcfgCap r0 (fun _ => multiAlwaysExtract) i n = .extract := by
+        cases i with
+        | pA => exact multiActAtAEq mcfgCap r0 (fun _ => multiAlwaysExtract) n
+        | pB => exact multiActAtBEq mcfgCap r0 (fun _ => multiAlwaysExtract) n
+      rw [ih, hAct, Nat.succ_mul, Nat.succ_mul]
+      dsimp only [multiStagePay]
+      rw [Nat.add_assoc (n * mcfgCap.coopPay), ← Nat.add_assoc (n * effExtractGain mcfgCap),
+          Nat.add_comm (n * effExtractGain mcfgCap) mcfgCap.coopPay,
+          Nat.add_assoc mcfgCap.coopPay, ← Nat.add_assoc]
+  refine ⟨fun C _ h1 _ prof' _ hAll => ?_, fun t _ => hEESafe t⟩
+  cases C with
+  | nil => exact Nat.not_succ_le_zero 0 h1
+  | cons i _ =>
+    have hGi := hAll i (.head _)
+    have hRetLe : multiRetainedCont mcfgCap i (multiResAt mcfgCap r0 prof' H) ≤
+        expDenOf mcfgCap i * mcfgCap.contValue := by
+      unfold multiRetainedCont
+      cases Nat.decLe mcfgCap.floor (multiResAt mcfgCap r0 prof' H) with
+      | isTrue h => rw [if_pos h]; exact Nat.le_refl _
+      | isFalse h => rw [if_neg h]; exact Nat.mul_le_mul_right _ (Nat.sub_le _ _)
+    have hCur : multiRepeatedUtility mcfgCap r0 H i (fun _ => multiAlwaysExtract) =
+        expDenOf mcfgCap i * (H * mcfgCap.coopPay + H * effExtractGain mcfgCap) +
+          expDenOf mcfgCap i * mcfgCap.contValue := by
+      unfold multiRepeatedUtility multiRetainedCont
+      rw [hPayEE i H, if_pos (hEESafe H)]
+    have hDevLe : multiRepeatedUtility mcfgCap r0 H i prof' ≤
+        expDenOf mcfgCap i * (H * mcfgCap.coopPay + H * effExtractGain mcfgCap) +
+          expDenOf mcfgCap i * mcfgCap.contValue := by
+      unfold multiRepeatedUtility
+      exact Nat.add_le_add (Nat.mul_le_mul_left _ (multiCumPayLeMax mcfgCap r0 i prof' H)) hRetLe
+    dsimp only [multiRepeatedGame, natPayoffGame] at hGi
+    exact Nat.not_lt_of_ge (hCur ▸ hDevLe) hGi
+
+/-! ### III.6 Anti-Playhouse Multi-Step Equivalence (RL-01, Definitional) -/
+
+/-- Non-agential multi-step passive lineage net mass after horizon `H`: no utility, foresight, or
+altruism label. Upon host collapse at horizon `H`, fraction `expNumOf / expDenOf` of the lineage's
+continuation mass is passively removed. -/
+def multiStepPassiveLineageNetMass (mcfg : MultiCfg) (r0 H : Nat) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiHistStrat) : Nat :=
+  expDenOf mcfg i * multiCumPay mcfg r0 H i prof +
+    if mcfg.floor ≤ multiResAt mcfg r0 prof H then
+      expDenOf mcfg i * mcfg.contValue
+    else
+      (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue
+
+/-- **Multi-step anti-playhouse equivalence (`multiStepPassiveLineageHazardEquiv`, RL-01;
+definitional):** the inequality governing `multiRepeatedUtility` over any horizon `H` is
+definitionally identical (`Iff.rfl`) to passive lineage-selection removal hazard
+`multiStepPassiveLineageNetMass`. -/
+theorem multiStepPassiveLineageHazardEquiv (mcfg : MultiCfg) (r0 H : Nat) (i : CouplingPlayer)
+    (prof₁ prof₂ : CouplingPlayer → MultiHistStrat) :
+    multiRepeatedUtility mcfg r0 H i prof₁ ≤ multiRepeatedUtility mcfg r0 H i prof₂ ↔
+      multiStepPassiveLineageNetMass mcfg r0 H i prof₁ ≤
+        multiStepPassiveLineageNetMass mcfg r0 H i prof₂ :=
+  Iff.rfl
+
+/-! ### III.7 Concrete Multi-Step Non-Vacuity Witnesses (`decide` Allowed Here Only) -/
+
+/-- **Non-vacuity witness (`generalSelfBoundaryNonVacuityWitness`):**
+instantiates all three general Part III headline theorems plus the multi-step `k = 3` gradual
+trigger-collapse lemma on concrete multi-step parameters (`H = 4, 5`, slack `r0 - floor = 3`,
+collapse taking `3` steps: `8 → 6 → 5 → 4 < 5`). -/
+theorem generalSelfBoundaryNonVacuityWitness :
+    let mcfgSteady : MultiCfg :=
+      { floor := 5, regen := 4, baseDrain := 2, coopPay := 2, coopDrain := 1,
+        defectGain := 1, defectDrain := 2, freeRiderCap := 5, contValue := 20,
+        expANum := 1, expADen := 1, expBNum := 1, expBDen := 1, shockThr := 6 }
+    let mcfgDecB : MultiCfg := { mcfgSteady with expBNum := 0 }
+    let mcfgInv : MultiCfg :=
+      { floor := 5, regen := 5, baseDrain := 2, coopPay := 2, coopDrain := 1,
+        defectGain := 1, defectDrain := 3, freeRiderCap := 5, contValue := 20,
+        expANum := 1, expADen := 1, expBNum := 0, expBDen := 1, shockThr := 6 }
+    (KCoalitionStrongEq (multiRepeatedGame mcfgSteady 5 5) 2 (fun _ => multiRecipComply mcfgSteady) ∧
+      ∀ t, t ≤ 5 → 5 ≤ multiResAt mcfgSteady 5 (fun _ => multiRecipComply mcfgSteady) t) ∧
+    (multiResAt mcfgSteady 8 (mkStratProf multiAlwaysExtract (multiRecipComply mcfgSteady)) 1 = 6 ∧
+      multiResAt mcfgSteady 8 (mkStratProf multiAlwaysRecover (multiRecipComply mcfgSteady)) 0 = 8 ∧
+      multiResAt mcfgSteady 8 (mkStratProf multiAlwaysExtract (multiRecipComply mcfgSteady)) 3 < 5) ∧
+    (∀ prof : CouplingPlayer → MultiHistStrat,
+      ¬ (PureNashProfile (multiRepeatedGame mcfgDecB 8 4) prof ∧
+          ∀ t, t ≤ 4 → 5 ≤ multiResAt mcfgDecB 8 prof t)) ∧
+    ((∀ prof : CouplingPlayer → MultiHistStrat,
+        ¬ (PureNashProfile (multiRepeatedGame mcfgInv 8 4) prof ∧
+            ∀ t, t ≤ 4 → 5 ≤ multiResAt mcfgInv 8 prof t)) ∧
+      CanKeep (multiOmniTriple { mcfgInv with freeRiderCap := 1 }) ⟨8, 0, 0⟩ ∧
+      ¬ PureNashProfile (multiRepeatedGame { mcfgInv with freeRiderCap := 1 } 8 4)
+          (fun _ => multiAlwaysComply)) := by
+  intro mcfgSteady mcfgDecB mcfgInv
+  have hStrong := generalRepeatedCoupledStrongEq mcfgSteady 5
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+  have hStep1 : multiResAt mcfgSteady 8
+      (mkStratProf multiAlwaysExtract (multiRecipComply mcfgSteady)) 1 = 6 := by decide
+  have hCollapse3 : multiResAt mcfgSteady 8
+      (mkStratProf multiAlwaysExtract (multiRecipComply mcfgSteady)) 3 < 5 :=
+    multiRecipTriggerForcesCollapse mcfgSteady 8 3 0 2 multiAlwaysExtract
+      (by decide) (by decide) (by decide) (by decide)
+      (fun t ht => absurd ht (Nat.not_lt_zero _))
+      rfl (by decide) (by rw [hStep1]; decide)
+  have hBreak := fun prof => generalDecoupledInvasionBreaksAllSafeNash mcfgDecB 8 4 prof
+    (by decide) rfl (by decide) (by decide) (by decide) (by decide)
+  have hDich := generalMultiStepContainmentDichotomy mcfgInv 8 4 1
+    (by decide) (by decide) rfl (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+  exact ⟨hStrong, ⟨hStep1, rfl, hCollapse3⟩, hBreak, ⟨hDich.1, hDich.2.2.2.2.1, hDich.2.2.2.2.2⟩⟩
+
+end MultiStepRepeatedGame
 
 end Dao.Alignment.Theory.EndogenousSelfBoundary
