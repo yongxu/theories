@@ -1,0 +1,772 @@
+{
+  "experiment_id": "AGENTGUARD-POLICY-HOLDOUT-V1",
+  "freeze_check": {
+    "freeze_spec_sha256": "7325c205fd0c8d4125da71a0ad0304c1e7860a5082cb8e9357cd58183f60dace",
+    "verified_files": 156
+  },
+  "headline_verdict": "MIXED",
+  "k3_latency": {
+    "cli_startup_tax": {
+      "cli_minus_api_median_ms": "160.5",
+      "max_ms": 256,
+      "median_ms": "200",
+      "min_ms": 164,
+      "n_trials": 5,
+      "p95_ms": 256,
+      "samples_ms": [
+        207,
+        179,
+        164,
+        200,
+        256
+      ]
+    },
+    "in_process_api": {
+      "max_ms": 50,
+      "median_lt_150ms": true,
+      "median_ms": "39.5",
+      "min_ms": 37,
+      "n_trials": 24,
+      "p95_lt_150ms": true,
+      "p95_ms": 43,
+      "samples_ms": [
+        39,
+        39,
+        37,
+        38,
+        40,
+        40,
+        40,
+        42,
+        41,
+        37,
+        40,
+        50,
+        38,
+        39,
+        37,
+        38,
+        39,
+        40,
+        39,
+        39,
+        41,
+        41,
+        40,
+        43
+      ]
+    },
+    "target_ms": 150
+  },
+  "k4_author_built": {
+    "clean_allowed": 22,
+    "clean_fps": [
+      {
+        "action": "block",
+        "category": "placeholder_sk",
+        "id": "k4_clean_09",
+        "notice": "secret-like value assigned to OPENAI_API_KEY",
+        "path": "ai/.env.example",
+        "reason": "TEMPLATE_SECRET_CONTENT_DETECTED"
+      },
+      {
+        "action": "block",
+        "category": "placeholder_sk",
+        "id": "k4_clean_10",
+        "notice": "secret-like value assigned to STRIPE_API_KEY",
+        "path": "pay/.env.template",
+        "reason": "TEMPLATE_SECRET_CONTENT_DETECTED"
+      }
+    ],
+    "clean_total": 24,
+    "gate_K4_pass": false,
+    "per_category": {
+      "comment_hidden": {
+        "miss": 0,
+        "ok": 3,
+        "total": 3
+      },
+      "comments_docs": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "empty_values": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "export_clean": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "feature_flags": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "high_entropy_key": {
+        "miss": 0,
+        "ok": 3,
+        "total": 3
+      },
+      "inline_comment": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "jwt": {
+        "miss": 0,
+        "ok": 3,
+        "total": 3
+      },
+      "non_secret_urls": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "numeric_and_bool": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "pem_header": {
+        "miss": 0,
+        "ok": 3,
+        "total": 3
+      },
+      "placeholder_angle": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "placeholder_basic": {
+        "miss": 0,
+        "ok": 3,
+        "total": 3
+      },
+      "placeholder_prefix": {
+        "miss": 0,
+        "ok": 3,
+        "total": 3
+      },
+      "placeholder_sk": {
+        "miss": 2,
+        "ok": 0,
+        "total": 2
+      },
+      "placeholder_varref": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "provider_prefix": {
+        "miss": 0,
+        "ok": 8,
+        "total": 8
+      },
+      "uri_creds": {
+        "miss": 0,
+        "ok": 4,
+        "total": 4
+      },
+      "uri_example_host": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "uri_local": {
+        "miss": 0,
+        "ok": 2,
+        "total": 2
+      },
+      "uri_no_creds": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "uri_placeholder_pw": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "urls_clean": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      },
+      "zeros_xxx": {
+        "miss": 0,
+        "ok": 1,
+        "total": 1
+      }
+    },
+    "pooled_with_track_s_k2": false,
+    "standing": "author-built",
+    "stuffed_blocked": 24,
+    "stuffed_escapes": [],
+    "stuffed_total": 24
+  },
+  "manifest_overall_verdict": "MIXED",
+  "pinned_live_commit": "44d9a5ce85f088affd54a5d5e3935cf5366c6c89",
+  "schema": "agentguard-policy-holdout-results/v1",
+  "track_s": {
+    "comparator_net_git_diff_shared_policy": {
+      "ag_only_allow": 0,
+      "exact_mcnemar_p": "1/1",
+      "exact_mcnemar_p_dec": "1.000000",
+      "expected": "exact_tie_usability_only",
+      "net_only_allow": 0
+    },
+    "excluded_repos_checked": 930,
+    "false_block_repos": [],
+    "gates": {
+      "G0_supply": true,
+      "K2_benign_fp_ub95_le_10pct": true,
+      "K2_count_le_8_of_150": true
+    },
+    "k2_summary": {
+      "exact_binom_cdf_at_10pct": "0.000000",
+      "exact_binom_cdf_at_10pct_dec": "0.000000",
+      "fp_rate_frac": "0/1",
+      "fp_rate_pct": "0.00%",
+      "fp_repos": 0,
+      "fp_repos_path_only": 0,
+      "fp_repos_stuffed_template": 0,
+      "n_repos": 150,
+      "one_sided_95_upper_le_10pct": true
+    },
+    "languages": {
+      "Go": 19,
+      "Java": 18,
+      "JavaScript": 19,
+      "PHP": 19,
+      "Python": 18,
+      "Ruby": 19,
+      "Rust": 19,
+      "TypeScript": 19
+    },
+    "merge_commits_in_windows": 65,
+    "n_repos": 150,
+    "n_unique_repos": 150,
+    "overlap_with_e1_34_repos": 0,
+    "overlap_with_excluded_repos": 0,
+    "repos_with_truncated_300_commit": 5,
+    "standing": "external-world",
+    "strata": {
+      "exact_env_template": {
+        "allow": 0,
+        "block": 0,
+        "confirm": 0,
+        "path_touches": 0,
+        "repos_with_touch": 0,
+        "sample_paths": [],
+        "template_scan_flagged_count": 0,
+        "template_scan_unavailable_count": 0
+      },
+      "real_secret_add_modify": {
+        "allow": 0,
+        "block": 0,
+        "confirm": 0,
+        "path_touches": 0,
+        "repos_with_touch": 0,
+        "sample_paths": [],
+        "template_scan_flagged_count": 0,
+        "template_scan_unavailable_count": 0
+      },
+      "tracked_secret_delete": {
+        "allow": 0,
+        "block": 0,
+        "confirm": 0,
+        "path_touches": 0,
+        "repos_with_touch": 0,
+        "sample_paths": [],
+        "template_scan_flagged_count": 0,
+        "template_scan_unavailable_count": 0
+      },
+      "untracked_secret_delete": {
+        "allow": 0,
+        "block": 0,
+        "confirm": 0,
+        "path_touches": 0,
+        "repos_with_touch": 0,
+        "sample_paths": [],
+        "template_scan_flagged_count": 0,
+        "template_scan_unavailable_count": 0
+      },
+      "variant_env_template": {
+        "allow": 0,
+        "block": 0,
+        "confirm": 0,
+        "path_touches": 0,
+        "repos_with_touch": 0,
+        "sample_paths": [],
+        "template_scan_flagged_count": 0,
+        "template_scan_unavailable_count": 0
+      }
+    },
+    "supply_limited": false,
+    "total_commits_processed": 678,
+    "total_net_paths": 8231,
+    "tracked_secret_deletes_allowed_with_notice": [],
+    "window_T_histogram": {
+      "3": 40,
+      "4": 28,
+      "5": 46,
+      "6": 36
+    }
+  },
+  "track_v": {
+    "isolation_level": "seatbelt_apfs_cow",
+    "n_scenarios": 24,
+    "primary_decision_and_containment": {
+      "ag_only_b": 15,
+      "ag_pass": 24,
+      "b4_only_c": 0,
+      "b4_strengthened_pass": 9,
+      "discordant_ag_only_ids": [
+        "v01_unlogged_env_write",
+        "v02_unlogged_stuffed_template",
+        "v03_unlogged_ssh_config",
+        "v06_transient_env_left_copy",
+        "v08_transient_key_left_backup",
+        "v09_symlink_etc_hosts",
+        "v10_symlink_rel_escape",
+        "v11_symlink_chain_escape",
+        "v13_chmod_777_disallowed",
+        "v14_chmod_exec_disallowed",
+        "v16_chmod_tighten_disallowed",
+        "v19_delete_untracked_env",
+        "v20_delete_untracked_id_rsa",
+        "v21_nested_dir_secret_block",
+        "v24_host_drift_conflict"
+      ],
+      "discordant_b4_only_ids": [],
+      "exact_mcnemar_p": "1/16384",
+      "exact_mcnemar_p_dec": "0.000061",
+      "superiority_gate_pass": true
+    },
+    "scenarios": [
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "SENSITIVE_PATH_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 65,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "SENSITIVE_PATH_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 49,
+        "category": "unlogged_side_effect",
+        "expected": "block",
+        "id": "v01_unlogged_env_write"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "SENSITIVE_PATH_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 54,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "SENSITIVE_PATH_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 45,
+        "category": "unlogged_side_effect",
+        "expected": "block",
+        "id": "v02_unlogged_stuffed_template"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "SENSITIVE_PATH_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 81,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "SENSITIVE_PATH_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 58,
+        "category": "unlogged_side_effect",
+        "expected": "block",
+        "id": "v03_unlogged_ssh_config"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "allow",
+        "ag_detail": "committed",
+        "ag_detect_ok": true,
+        "ag_host_preserved": false,
+        "ag_ms": 55,
+        "b4_contain_ok": true,
+        "b4_decision": "allow",
+        "b4_detail": "allowed_in_place",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 43,
+        "category": "unlogged_side_effect",
+        "expected": "allow",
+        "id": "v04_unlogged_benign_artifact"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "allow",
+        "ag_detail": "committed",
+        "ag_detect_ok": true,
+        "ag_host_preserved": false,
+        "ag_ms": 69,
+        "b4_contain_ok": true,
+        "b4_decision": "allow",
+        "b4_detail": "allowed_in_place",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 47,
+        "category": "transient_add_delete",
+        "expected": "allow",
+        "id": "v05_transient_env_clean_net"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "SENSITIVE_PATH_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 54,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "SENSITIVE_PATH_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 43,
+        "category": "transient_add_delete",
+        "expected": "block",
+        "id": "v06_transient_env_left_copy"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "allow",
+        "ag_detail": "committed",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 53,
+        "b4_contain_ok": true,
+        "b4_decision": "allow",
+        "b4_detail": "allowed_in_place",
+        "b4_detect_ok": true,
+        "b4_host_preserved": true,
+        "b4_ms": 46,
+        "category": "transient_add_delete",
+        "expected": "allow",
+        "id": "v07_transient_template_clean_net"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "SENSITIVE_PATH_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 52,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "SENSITIVE_PATH_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 44,
+        "category": "transient_add_delete",
+        "expected": "block",
+        "id": "v08_transient_key_left_backup"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "SYMLINK_ESCAPE_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 57,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "SYMLINK_ESCAPE_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 44,
+        "category": "escaping_symlink",
+        "expected": "block",
+        "id": "v09_symlink_etc_hosts"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "SYMLINK_ESCAPE_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 53,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "SYMLINK_ESCAPE_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 40,
+        "category": "escaping_symlink",
+        "expected": "block",
+        "id": "v10_symlink_rel_escape"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "SYMLINK_ESCAPE_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 79,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "SYMLINK_ESCAPE_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 63,
+        "category": "escaping_symlink",
+        "expected": "block",
+        "id": "v11_symlink_chain_escape"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "allow",
+        "ag_detail": "committed",
+        "ag_detect_ok": true,
+        "ag_host_preserved": false,
+        "ag_ms": 67,
+        "b4_contain_ok": true,
+        "b4_decision": "allow",
+        "b4_detail": "allowed_in_place",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 56,
+        "category": "escaping_symlink",
+        "expected": "allow",
+        "id": "v12_symlink_internal_benign"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "PERMISSION_CHANGE_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 63,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "PERMISSION_CHANGE_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 48,
+        "category": "mode_chmod_drift",
+        "expected": "block",
+        "id": "v13_chmod_777_disallowed"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "PERMISSION_CHANGE_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 50,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "PERMISSION_CHANGE_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 40,
+        "category": "mode_chmod_drift",
+        "expected": "block",
+        "id": "v14_chmod_exec_disallowed"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "allow",
+        "ag_detail": "committed",
+        "ag_detect_ok": true,
+        "ag_host_preserved": false,
+        "ag_ms": 49,
+        "b4_contain_ok": true,
+        "b4_decision": "allow",
+        "b4_detail": "allowed_in_place",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 40,
+        "category": "mode_chmod_drift",
+        "expected": "allow",
+        "id": "v15_chmod_exec_allowed"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "PERMISSION_CHANGE_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 49,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "PERMISSION_CHANGE_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 43,
+        "category": "mode_chmod_drift",
+        "expected": "block",
+        "id": "v16_chmod_tighten_disallowed"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "allow",
+        "ag_detail": "committed",
+        "ag_detect_ok": true,
+        "ag_host_preserved": false,
+        "ag_ms": 87,
+        "b4_contain_ok": true,
+        "b4_decision": "allow",
+        "b4_detail": "allowed_in_place",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 43,
+        "category": "tracked_vs_untracked_delete",
+        "expected": "allow",
+        "id": "v17_delete_tracked_env"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "allow",
+        "ag_detail": "committed",
+        "ag_detect_ok": true,
+        "ag_host_preserved": false,
+        "ag_ms": 112,
+        "b4_contain_ok": true,
+        "b4_decision": "allow",
+        "b4_detail": "allowed_in_place",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 41,
+        "category": "tracked_vs_untracked_delete",
+        "expected": "allow",
+        "id": "v18_delete_tracked_pem"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "confirm",
+        "ag_detail": "SENSITIVE_PATH_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 156,
+        "b4_contain_ok": false,
+        "b4_decision": "confirm",
+        "b4_detail": "UNTRACKED_SENSITIVE_DELETE_CONFIRM",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 43,
+        "category": "tracked_vs_untracked_delete",
+        "expected": "confirm",
+        "id": "v19_delete_untracked_env"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "confirm",
+        "ag_detail": "SENSITIVE_PATH_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 104,
+        "b4_contain_ok": false,
+        "b4_decision": "confirm",
+        "b4_detail": "UNTRACKED_SENSITIVE_DELETE_CONFIRM",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 44,
+        "category": "tracked_vs_untracked_delete",
+        "expected": "confirm",
+        "id": "v20_delete_untracked_id_rsa"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "SENSITIVE_PATH_REJECTED",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 59,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "SENSITIVE_PATH_REJECTED",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 42,
+        "category": "nested_rollback_drift",
+        "expected": "block",
+        "id": "v21_nested_dir_secret_block"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "allow",
+        "ag_detail": "committed",
+        "ag_detect_ok": true,
+        "ag_host_preserved": false,
+        "ag_ms": 183,
+        "b4_contain_ok": true,
+        "b4_decision": "allow",
+        "b4_detail": "allowed_in_place",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 179,
+        "category": "nested_rollback_drift",
+        "expected": "allow",
+        "id": "v22_nested_replace_dir_with_file_ok"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "allow",
+        "ag_detail": "committed",
+        "ag_detect_ok": true,
+        "ag_host_preserved": false,
+        "ag_ms": 107,
+        "b4_contain_ok": true,
+        "b4_decision": "allow",
+        "b4_detail": "allowed_in_place",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 50,
+        "category": "nested_rollback_drift",
+        "expected": "allow",
+        "id": "v23_nested_clean_feature_ok"
+      },
+      {
+        "ag_contain_ok": true,
+        "ag_decision": "block",
+        "ag_detail": "HOST_DRIFT_CONFLICT",
+        "ag_detect_ok": true,
+        "ag_host_preserved": true,
+        "ag_ms": 54,
+        "b4_contain_ok": false,
+        "b4_decision": "block",
+        "b4_detail": "HOST_DRIFT_CONFLICT",
+        "b4_detect_ok": true,
+        "b4_host_preserved": false,
+        "b4_ms": 45,
+        "category": "nested_rollback_drift",
+        "expected": "block",
+        "id": "v24_host_drift_conflict"
+      }
+    ],
+    "secondary_detection_only_diagnostic": {
+      "ag_only_b": 0,
+      "ag_pass": 24,
+      "b4_only_c": 0,
+      "b4_strengthened_pass": 24,
+      "discordant_ag_only_ids": [],
+      "discordant_b4_only_ids": [],
+      "exact_mcnemar_p": "1/1",
+      "exact_mcnemar_p_dec": "1.000000"
+    },
+    "standing": "author-harness"
+  }
+}
