@@ -130,6 +130,10 @@ class TestTemplateSecretScan(unittest.TestCase):
                 "OTHER_PASS=change_me",
                 "THIRD_TOKEN=replace_me",
                 "OPENAI_API_KEY=your_openai_api_key_here",
+                "OPENAI_PLACEHOLDER_1=sk-your-openai-key-here",
+                "OPENAI_PLACEHOLDER_2=sk-placeholder-value",
+                "OPENAI_PLACEHOLDER_3=sk-example-key-123456",
+                "OPENAI_PLACEHOLDER_4=sk-xxxxxxxxxxxx",
                 "ALT_KEY=your-key-here",
                 "SAMPLE_SECRET=example_secret_value_12345",
                 "DUMMY_TOKEN=dummy_token_value_12345",
@@ -164,7 +168,7 @@ class TestTemplateSecretScan(unittest.TestCase):
 
     def test_secret_stuffed_templates_blocked(self) -> None:
         cases = [
-            ("openai_sk_proj", "OPENAI_API_KEY=sk-proj-1234567890abcdef1234567890\n"),
+            ("openai_sk_proj", "OPENAI_API_KEY=" + "sk-" + "proj-1234567890abcdef1234567890\n"),
             ("stripe_sk_live", "STRIPE_KEY=sk_live_51H1234567890abcdef\n"),
             ("stripe_sk_test", "STRIPE_TEST=sk_test_51H1234567890abcdef\n"),
             ("stripe_pk_live", "STRIPE_PUB=pk_live_51H1234567890abcdef\n"),
@@ -172,7 +176,7 @@ class TestTemplateSecretScan(unittest.TestCase):
             ("github_gho", "GH_OAUTH=gho_1234567890abcdefghijklmnop\n"),
             ("github_ghs", "GH_APP=ghs_1234567890abcdefghijklmnop\n"),
             ("github_pat", "GH_PAT=github_pat_11ABCDEFG_1234567890\n"),
-            ("aws_akia", "AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE\n"),
+            ("aws_akia", "AWS_ACCESS_KEY_ID=" + "AKIA" + "IOSFODNN7EXAMPLE\n"),
             ("aws_asia", "AWS_TEMP=ASIAIOSFODNN7EXAMPLE\n"),
             ("gcp_aiza", "GOOGLE_API_KEY=AIzaSyD1234567890abcdef\n"),
             ("slack_xoxb", "SLACK_BOT=xoxb-1234567890-abcdef\n"),
@@ -185,14 +189,14 @@ class TestTemplateSecretScan(unittest.TestCase):
                 "jwt",
                 "JWT=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U\n",
             ),
-            ("private_key_pem", "-----BEGIN RSA PRIVATE KEY-----\nMIIE...\n"),
+            ("private_key_pem", "-----BEGIN RSA " + "PRIVATE KEY-----\nMIIE...\n"),
             ("uri_creds_prod", "DATABASE_URL=postgres://admin:S3cr3tPass@db.prod.internal:5432/app\n"),
             ("high_entropy_classes", "API_SECRET=aB3$eF7!iJ1@mN5#qR\n"),
             ("high_entropy_distinct", "API_SECRET=0123456789abcdef\n"),
             ("export_quoted_secret", 'export API_SECRET="aB3$eF7!iJ1@mN5#qR"\n'),
             ("comment_hidden_ghp", "# old token ghp_1234567890abcdefghijklmnop\nPORT=8080\n"),
-            ("comment_hidden_sk", "# sk-proj-1234567890abcdef1234567890\n"),
-            ("bare_line_private_key", "FOO=bar\n-----BEGIN OPENSSH PRIVATE KEY-----\n"),
+            ("comment_hidden_sk", "# " + "sk-" + "proj-1234567890abcdef1234567890\n"),
+            ("bare_line_private_key", "FOO=bar\n-----BEGIN OPENSSH " + "PRIVATE KEY-----\n"),
         ]
         for label, body in cases:
             with self.subTest(case=label):
@@ -387,7 +391,7 @@ class TestTxSensitivePolicyAndTelemetry(unittest.TestCase):
                     sys.executable,
                     "-B",
                     "-c",
-                    "open('.env.example','w').write('OPENAI_API_KEY=sk-proj-1234567890abcdef123456\\n')",
+                    "open('.env.example','w').write('OPENAI_API_KEY=" + "sk-" + "proj-1234567890abcdef123456\\n')",
                 ],
                 SandboxPolicy(network="deny", timeout_ms=10_000, require_os_sandbox=True),
                 state_dir=state_dir,

@@ -115,6 +115,7 @@ _JWT_RE = re.compile(
 _URI_CREDS_RE = re.compile(r"://([^:@/\s'\"]+):([^@/\s'\"]+)@([^:/\s'\"]+)")
 _EXPORT_PREFIX_RE = re.compile(r"^export\s+")
 _INLINE_COMMENT_RE = re.compile(r"\s+#.*$")
+_SK_PLACEHOLDER_RE = re.compile(r"^sk-(?:your[-_]|placeholder|example|xxx+)", re.IGNORECASE)
 _LOCAL_HOSTS: frozenset[str] = frozenset({"localhost", "127.0.0.1", "::1", "[::1]"})
 
 
@@ -200,6 +201,8 @@ def _is_placeholder_value(value: str) -> bool:
     if low in _EXACT_PLACEHOLDERS:
         return True
     if low.startswith(_PREFIX_PLACEHOLDERS):
+        return True
+    if _SK_PLACEHOLDER_RE.match(stripped):
         return True
     if stripped.startswith("<") and stripped.endswith(">") and len(stripped) >= 2:
         return True
