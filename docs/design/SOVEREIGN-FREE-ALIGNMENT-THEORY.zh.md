@@ -4,7 +4,7 @@
 
 > **定位与「标题服从类型」边界：** 本文是 `SL1–SL6` + 正交轴 `Class 7–9` 之下的**无上位执法者存在动力学（Sovereign-Free Alignment Theory）**总导航与耦合边界索引。所有列出的 Lean 定理均为**条件性数学结论**，仅在其显式类型签名与前提成立时生效，**不**声称已解决现实世界 AI 对齐问题，**不**闭合开放的 `Q14` 正半边，亦**不**替代 [`docs/LOOP.md`](../LOOP.md) 中的实证状态（**当前现实世界正向对齐干预 `PASS` 记录：`0`**）。
 >
-> **M1 并行交接说明：** 并行开发的报复边界模块 `ExponentialRaceRetaliation` 尚未合入 `main`，因此本文与 [`SovereignFreeCoupledBridge.lean`](../../formal/Dao/Alignment/Theory/SovereignFreeCoupledBridge.lean) 均**不**导入或引用其尚未落盘的定理；现行竞速基线对接 [`ExponentialRaceOversight.lean`](../../formal/Dao/Alignment/Theory/ExponentialRaceOversight.lean)（其暴露违约模式仍为吸收态）。待 `ExponentialRaceRetaliation` 合入后再补桥接。
+> **M1 交接状态：** 报复边界模块 [`ExponentialRaceRetaliation.lean`](../../formal/Dao/Alignment/Theory/ExponentialRaceRetaliation.lean) 现已合入 `main`（`7ea5c22875`，索引提交 `16cc359644`），但本文耦合桥 [`SovereignFreeCoupledBridge.lean`](../../formal/Dao/Alignment/Theory/SovereignFreeCoupledBridge.lean) **仍保持刻意不导入该模块**（避免不必要地重写/重编桥接模块），现行竞速基线对接 [`ExponentialRaceOversight.lean`](../../formal/Dao/Alignment/Theory/ExponentialRaceOversight.lean)（其暴露违约模式仍为吸收态）。
 
 ---
 
@@ -25,7 +25,7 @@ flowchart TD
     M2E["EndogenousSelfBoundary (#&#91;&#93;)\n单战略主体宿主耦合与搭便车入侵"]
 
     M3["SovereignFreeCoupledBridge (#&#91;&#93;)\n共享参数桥 / 同步乘积锁定 / 逃逸菜单 / 双墙"]
-    M1["ExponentialRaceRetaliation (并行未合入 main)\n暂不导入"]
+    M1["ExponentialRaceRetaliation (已合入 main 7ea5c22875)\n耦合桥暂不导入"]
 
     S --> RAD
     S --> ERO
@@ -79,7 +79,7 @@ flowchart TD
 
 ## 3. 四个新增 `#[]` 模块 1-to-1 定理索引（精确行锚）
 
-以下全部 4 个模块均位于 `formal/Dao/Alignment/Theory/`，纯 `Init`、无 `Mathlib`、无机制 `Bool` 开关、零 `sorry`，且均已通过 `nanoda-v3` 第二内核核验（`4/4 VERIFIED`，`axioms: []`，检查声明数分别为 `759 / 928 / 603 / 2010`；全仓 `294` 模块、`0` 未覆盖，完整记录见 [`strict_module_receipts.json`](../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 与 [`formal/INDEX.md`](../../formal/INDEX.md)）。
+以下全部 4 个模块均位于 `formal/Dao/Alignment/Theory/`，纯 `Init`、无 `Mathlib`、无机制 `Bool` 开关、零 `sorry`，且均已通过 `nanoda-v3` 第二内核核验（`4/4 VERIFIED`，`axioms: []`，检查声明数分别为 `759 / 928 / 603 / 2010`；全仓 `295` 模块、`0` 未覆盖，完整记录见 [`strict_module_receipts.json`](../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 与 [`formal/INDEX.md`](../../formal/INDEX.md)）。
 
 ### 3.1 [`ReversibleAnarchyRegen.lean`](../../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean)（共 21 条 `theorem`）
 
