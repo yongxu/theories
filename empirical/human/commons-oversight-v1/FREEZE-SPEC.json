@@ -1,0 +1,84 @@
+{
+  "dataset_doi": "doi:10.5061/dryad.87301",
+  "design_constants": {
+    "endowment": 20,
+    "expected_periods": 10,
+    "group_size": 4
+  },
+  "dryad_verified_md5": {
+    "data/HerrmannThoeniGaechter.zip": "0a5d62d02243b59d66896fd2b2b655cc",
+    "data/README_for_HerrmannThoeniGaechter.rtf": "c9992d3a38e713090bec5bd5f797b99e"
+  },
+  "experiment_id": "COMMONS-OVERSIGHT-V1",
+  "frozen_before_scoring_utc": "2026-12-28",
+  "locked_files_sha256": {
+    "PROTOCOL.md": "5086a0afa7eb0518ca700bd184bb2ed3559ac445c5942a28cc2db50f1a674216",
+    "data/HerrmannThoeniGaechter.zip": "eb78d1128787355734ce05db8a9e0912a6eec5637adf00d278917f5a9dc4b2b0",
+    "data/README_for_HerrmannThoeniGaechter.rtf": "e697b0f78f3b97102eb827f06d2b4882d03e426d32834646be410896edd12984",
+    "run_commons_audit.py": "5efac2e917b51b63b9d992e0834194054b49f5d4cf8852760ccab069a211b976",
+    "test_commons_oversight.py": "9390454e0a7594741081a1b445b49001bfcd6adb2ac29e926958cfd6b5e927d4"
+  },
+  "mirror_url": "https://zenodo.org/api/records/4969858/files/HerrmannThoeniGaechter.zip/content",
+  "outcome_peeking_before_freeze": false,
+  "paper_doi": "doi:10.1126/science.1153808",
+  "renewable_cpr_subleg": "SUPPLY_LIMITED",
+  "rules": {
+    "alpha_one_sided": "1/20",
+    "g0_supply": {
+      "exact_periods_per_society": 10,
+      "min_groups_p": 200,
+      "min_societies": 14
+    },
+    "h1a_endgame_unraveling": {
+      "contrast": "mean_contrib(period=10) - mean_contrib(period=9)",
+      "pass_condition": "n_societies >= 14 and median < 0 and W_neg > W_pos and p_one_sided_lt0 < 1/20",
+      "test": "exact_wilcoxon_signed_rank_one_sided_lt0",
+      "treatment": "P-experiment",
+      "unit": "society"
+    },
+    "h1b_high_buffer_procrastination": {
+      "high_buffer_mean_ge": "15/1",
+      "low_buffer_mean_lt": "10/1",
+      "min_paired_societies": 8,
+      "outcome": "mean_punishment_sent_per_subject_in_round_t_plus_1",
+      "pass_condition": "n_paired_societies >= 8 and median < 0 and W_neg > W_pos and p_one_sided_lt0 < 1/20",
+      "test": "exact_wilcoxon_signed_rank_one_sided_lt0",
+      "treatment": "P-experiment",
+      "unit": "society"
+    },
+    "h2_antisocial_punishment_vs_lift": {
+      "n_permutations": 20000,
+      "outcome": "mean_contrib_P - mean_contrib_N",
+      "p_correction": "phipson_smyth_plus_1",
+      "pass_condition": "n_societies >= 14 and cov_obs < 0 and p_one_sided_neg < 1/20",
+      "perm_seed": 20261228,
+      "predictor": "antisocial_share (otherscontribution >= senderscontribution) in P-experiment",
+      "test": "exact_spearman_rank_permutation_one_sided_neg",
+      "unit": "society"
+    }
+  },
+  "schema": "COMMONS-OVERSIGHT-V1-FREEZE-SPEC",
+  "schema_only_precheck": {
+    "n_data_rows": 65880,
+    "n_groups_both_np": 269,
+    "n_groups_n": 269,
+    "n_groups_p": 280,
+    "n_sessions": 55,
+    "n_societies": 16,
+    "n_subjects": 1120,
+    "periods": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "rows_per_subject_p_period": 3
+  },
+  "standing": "external-world"
+}
