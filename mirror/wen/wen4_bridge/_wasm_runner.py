@@ -596,7 +596,13 @@ def check_wire_cert_v2(
     node_bin: str | Path | None = None,
 ) -> dict[str, Any]:
     """Check a `WireNodeCertV2`-shaped dict (`num_nodes`, `anchor`, `policy_mask`,
-    `tainted_mask`, `shield_mask`, `edges`) inside `daoli_verdict_wasm.wasm` (`Op 5`)."""
+    `tainted_mask`, `shield_mask`, `edges`) inside `daoli_verdict_wasm.wasm` (`Op 5`).
+
+    Scope & TCB note (`B-TCB`): Rust-to-Lean refinement remains outside Lean's TCB (this
+    is an unproved runtime mirror, not a formally verified refinement). The `CoupledAuditCut`
+    12-check `AuditRecord` coupling, snapshot-to-host fidelity, and unmodeled out-of-band
+    edges remain outside this pure bitmask check.
+    """
     return invoke_verdict_wasm_op(
         5,
         wire_cert_v2,
@@ -615,7 +621,13 @@ def check_dynamic_trace_cut_v2(
     node_bin: str | Path | None = None,
 ) -> dict[str, Any]:
     """Check a sequence of `WireNodeCertV2`-shaped dicts inside `daoli_verdict_wasm.wasm`
-    (`Op 6`, matching `AuditGuard.checkDynamicTraceCutV2`)."""
+    (`Op 6`), implementing an unproved runtime mirror of `AuditGuard.checkDynamicTraceCutV2`
+    (not a formal refinement guarantee).
+
+    Scope & TCB note (`B-TCB`): Rust-to-Lean refinement remains outside Lean's TCB. The
+    `CoupledAuditCut` 12-check `AuditRecord` coupling, snapshot-to-host fidelity, and
+    unmodeled out-of-band edges remain outside this pure bitmask check.
+    """
     payload: dict[str, Any] = {"certs": list(certs)}
     if isinstance(prev_taint_mask, (bool, float)):
         raise ValueError(f"prev_taint_mask must be int or decimal str, got {prev_taint_mask!r}")
