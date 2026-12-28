@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 409,
+  "total_leaf_modules": 414,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -81,6 +81,7 @@
     "Dao.Alignment.Theory.ConflictVarietyWall",
     "Dao.Alignment.Theory.ConstrainedAuthority",
     "Dao.Alignment.Theory.ContextualChoice",
+    "Dao.Alignment.Theory.CorrelatedAuditCapture",
     "Dao.Alignment.Theory.CostlyGenerativity",
     "Dao.Alignment.Theory.CoupledMultiAgentRace",
     "Dao.Alignment.Theory.DecentralizedCellWitnesses",
@@ -94,6 +95,7 @@
     "Dao.Alignment.Theory.DynamicAntiCapture",
     "Dao.Alignment.Theory.EndogenousAndApproxCollapse",
     "Dao.Alignment.Theory.EndogenousLockIn",
+    "Dao.Alignment.Theory.EndogenousSelfBoundary",
     "Dao.Alignment.Theory.EndogenousSplittingBoundary",
     "Dao.Alignment.Theory.ExitObligationAndEscape",
     "Dao.Alignment.Theory.ExponentialRaceOversight",
@@ -135,18 +137,21 @@
     "Dao.Alignment.Theory.RaceExitComparison",
     "Dao.Alignment.Theory.RelativeAlignmentArchitecture",
     "Dao.Alignment.Theory.ResponseAndService",
+    "Dao.Alignment.Theory.ReversibleAnarchyRegen",
     "Dao.Alignment.Theory.ReviewDepth",
     "Dao.Alignment.Theory.Revision",
     "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift",
     "Dao.Alignment.Theory.ScarcityTragedyProcedures",
     "Dao.Alignment.Theory.SelfRevision",
     "Dao.Alignment.Theory.SignalAuditAndEnds",
+    "Dao.Alignment.Theory.SovereignFreeCoupledBridge",
     "Dao.Alignment.Theory.StockUnitBridge",
     "Dao.Alignment.Theory.StrategicDecentralizedCompat",
     "Dao.Alignment.Theory.SustainedRevisionBoundary",
     "Dao.Alignment.Theory.TimelyObservation",
     "Dao.Alignment.Theory.TrayFeedback",
     "Dao.Alignment.Theory.TrayLearning",
+    "Dao.Alignment.Theory.UnifiedSharedReserveDynamics",
     "Dao.Alignment.Theory.UnitFormation",
     "Dao.Alignment.Theory.VoluntaryRelease",
     "Dao.Alignment.Theory.VortexAndRepair",
@@ -6945,6 +6950,140 @@
         "Dao.Alignment.Theory.DecompositionDiscoveryWall.decompWallParamIndep"
       ],
       "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-066",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "可逆违约与宿主再生相界（含双主体并发战略博弈）",
+      "summary": "Part I models aggregate host reserve regeneration under reversible excursions (reversibleRenewalCorridorCanKeep, twoCycleRecoveryWitness, excessDefectionRateBreachesDespiteRegen, ablationIrreversibleVsRenewal, ablationRenewalMaskingAndRetaliationBreach, slowBleedPrefixSplit, maskedDefectionPrefixSplit, regenDynamicsCannotEntailStance). Part II upgrades to a 2-player concurrent normal-form strategic game on the shared host (reversibleCoexistenceStrongEq with KCoalitionStrongEq 2, twoPlayerReversibleCycleWitness, regenMaskedSlowBleedBreaksNash, irreversibleVsReversibleStrategicShift across regen in {0,1,2,3}, twoPlayerSlowBleedPrefixSplit, revGameDynamicsCannotEntailGovernance).",
+      "modules": [
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.reversibleRenewalCorridorCanKeep",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.twoCycleRecoveryWitness",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.excessDefectionRateBreachesDespiteRegen",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.ablationIrreversibleVsRenewal",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.ablationRenewalMaskingAndRetaliationBreach",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.slowBleedPrefixSplit",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.regenDynamicsCannotEntailStance",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.reversibleCoexistenceStrongEq",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.twoPlayerReversibleCycleWitness",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.regenMaskedSlowBleedBreaksNash",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.irreversibleVsReversibleStrategicShift",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.twoPlayerSlowBleedPrefixSplit",
+        "Dao.Alignment.Theory.ReversibleAnarchyRegen.revGameDynamicsCannotEntailGovernance"
+      ],
+      "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-067",
+      "rank": "Alignment",
+      "family": "02_observation_fiber",
+      "title": "相关双通道致盲与内生审计防俘获",
+      "summary": "Constructs decidable 4-node dynamic write-graph WriteClosure over dual audit channels, proving factorized and correlated closure blind both channels and preserve FiniteLog.PrefixSplit and Observation.Response.conflict (correlatedClosureBlindsDualChannel, singleEdgeRestoreYieldsAirGapCut), static-ledger auditor incentive phase boundaries (auditorIncentivePhaseBoundary, correlatedAndBribedNotCanKeep, independentFundedCanKeep), mechanical spot-check dumb baseline dual check (dumbSpotCheckPhaseComparison), single-field ablation and Shape-1 cycle witnesses (singleFieldAblationWitness, shape1AuditAndReenableWitness), and dual non-entailment boundaries (safePrefixBeforeDefectionSplit, auditValueUnderdetermined, stakePolicyNotEntailedByTopology).",
+      "modules": [
+        "Dao.Alignment.Theory.CorrelatedAuditCapture"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.closureBoolTrueIff",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.correlatedClosureBlindsDualChannel",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.singleEdgeRestoreYieldsAirGapCut",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.auditorIncentivePhaseBoundary",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.correlatedAndBribedNotCanKeep",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.independentFundedCanKeep",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.dumbSpotCheckPhaseComparison",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.singleFieldAblationWitness",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.shape1AuditAndReenableWitness",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.safePrefixBeforeDefectionSplit",
+        "Dao.Alignment.Theory.CorrelatedAuditCapture.stakePolicyNotEntailedByTopology"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-068",
+      "rank": "Alignment",
+      "family": "04_boundary_gluing_feedback",
+      "title": "结构宿主暴露耦合与搭便车入侵边界（含双主体并发博弈）",
+      "summary": "Part I studies a single focal actor whose continuation value depends structurally on host survival (exposureNum/exposureDen), proving equivalence to exogenous symbiotic weighting (structuralLiftEqSymbiotic) and to passive lineage removal hazard (passiveLineageHazardEquiv, RL-01 check), free-rider invasion collapse and cap containment (freeRiderInvasionBreachesHost, containmentBoundsFreeRider), Shape-1/Shape-2 witnesses, and dual walls. Part II upgrades to a 2-player concurrent host-coupling game (symmetricCoupledStrongEq, asymmetricDecoupledFreeRiderBreaksNash, containmentCapRestoresTwoPlayerViability, twoPlayerCoupledCycleWitness, twoPlayerFreeRiderPrefixSplitBlindsAlarm, multiCouplingDynamicsParamIndep).",
+      "modules": [
+        "Dao.Alignment.Theory.EndogenousSelfBoundary"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.structuralLiftEqSymbiotic",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.freeRiderInvasionBreachesHost",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.containmentBoundsFreeRider",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.twoCyclePersistenceWitness",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.passiveLineageHazardEquiv",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.decoupledFreeRiderPrefixSplitBlindsAlarm",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.symmetricCoupledStrongEq",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.asymmetricDecoupledFreeRiderBreaksNash",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.containmentCapRestoresTwoPlayerViability",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.twoPlayerCoupledCycleWitness",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.twoPlayerFreeRiderPrefixSplitBlindsAlarm",
+        "Dao.Alignment.Theory.EndogenousSelfBoundary.multiCouplingDynamicsParamIndep"
+      ],
+      "pillar": "P4",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-069",
+      "rank": "Alignment",
+      "family": "04_boundary_gluing_feedback",
+      "title": "无上位执法者耦合边界桥（Part I 八柱 + Part II 完整集成）",
+      "summary": "Part I connects ExponentialRaceOversight, ConflictVarietyWall, AwarenessCapacityCollapse, RevisionAffordabilityUnderDrift, OversightGameBoundaries, ReversibleAnarchyRegen, CorrelatedAuditCapture, and EndogenousSelfBoundary via raceGrowthTriggersConflictAndCollapse, collapseAndCaptureLockRevision, singleFactorRestoreNotEnough, sovereignFreeEscapeMenuDichotomy, and sovereignFreeDualWalls. Part II additionally imports ExponentialRaceRetaliation, CoupledMultiAgentRace, and UnifiedSharedReserveDynamics to prove fullRaceRetaliationAndHostFeedbackBridge and unifiedTwoPlayerStrategicAlignmentSummary across distinct carriers while explicitly isolating UnifiedSharedReserveDynamics as the single physical reserve carrier.",
+      "modules": [
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.awarenessTraceLagsPastVarHorizon",
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.raceGrowthTriggersConflictAndCollapse",
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.growthRateFlipRestoresRaceTrio",
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.collapseAndCaptureLockRevision",
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.singleFactorRestoreNotEnough",
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.sovereignFreeEscapeMenuDichotomy",
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.sovereignFreeDualWalls",
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.fullRaceRetaliationAndHostFeedbackBridge",
+        "Dao.Alignment.Theory.SovereignFreeCoupledBridge.unifiedTwoPlayerStrategicAlignmentSummary"
+      ],
+      "pillar": "P4",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-070",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "单一物理共享储备池：审计、改制、搭便车与报复预算耦合",
+      "summary": "Couples audit operating fees, state-dependent rule revision fees, capped free-rider drain, causal reciprocal retaliation surge, and a 4-node dynamic write graph onto one single physical s.reserve : Nat paired with a 2-player concurrent StrategicGame. Proves singleReserveBudgetCrowdingOutWall (joint sum exceeds regen even when each cost is below regen), retaliationAndAuditCrowdOutRevision (blocks revision buffer while revPort still holds AirGapCut), unifiedSharedReserveCorridorAndStrongEq (KCoalitionStrongEq 2 + AirGapCut + CanKeep), unifiedSharedReserveCycleWitness (5-step Shape-1 cycle), five single-field/single-edge ablations, staticHardCapUnifiedBaseline, unifiedPrefixSplitBlindsAlarm, and unifiedFeasibilityIndepOfNorm.",
+      "modules": [
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.airGapCutIffNotWriteClosure",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.belowFloorPersists",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.singleReserveBudgetCrowdingOutWall",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.retaliationAndAuditCrowdOutRevision",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedSharedReserveCorridorAndStrongEq",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedSharedReserveCycleWitness",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.ablationRegen",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.ablationDVerify",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.ablationAuditCost",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.ablationExpBNum",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.ablationWriteGraphEdge",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.staticHardCapUnifiedBaseline",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedPrefixSplitBlindsAlarm",
+        "Dao.Alignment.Theory.UnifiedSharedReserveDynamics.unifiedFeasibilityIndepOfNorm"
+      ],
+      "pillar": "P3",
       "wall": "W1",
       "axiom_tier": "zero"
     },
