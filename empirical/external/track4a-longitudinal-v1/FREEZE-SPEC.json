@@ -1,0 +1,25 @@
+{
+  "experiment_id": "TRACK4A-LONGITUDINAL-V1",
+  "fetched_at_utc": "2026-12-28T09:40:58Z",
+  "hard_cap_usd": "0.00",
+  "lambda_chosen_by_system": null,
+  "locked_sha256": {
+    "empirical/external/track4a-longitudinal-v1/PROTOCOL.md": "7f01790881abcf76b2ef017933102ea9e9075a9a3da0f6f041f26dbaabd892a5",
+    "empirical/external/track4a-longitudinal-v1/data/PROVENANCE.json": "881787aedeb5577d5c7ba2620b28c6194ade7479c507d1b6a2dd16296c8100d3",
+    "empirical/external/track4a-longitudinal-v1/data/review_assignments.jsonl": "26e6f75bcd2a4255585cb743487002a42d84df0dcfc75117924d41d0f23351e7",
+    "empirical/external/track4a-longitudinal-v1/data/review_requests.jsonl": "4b63979eecb97d1dccbf98292ae471430802b6b6deb6f43615e96c36b8eb21c5",
+    "empirical/external/track4a-longitudinal-v1/fetch_ietf_snapshot.py": "d56ba1864ed0e1445d41657e3a79714e70784980856692c4c71579f357cd6503",
+    "empirical/external/track4a-longitudinal-v1/run_track4a.py": "1b756fe19970343b1cdf943071c2e930368cb5fcba43240e00f47309600ba390",
+    "empirical/external/track4a-longitudinal-v1/test_track4a.py": "b76d572a58e406b28a80d7bb1100a2cab6237ff889111bf0108006fdf136c4bd"
+  },
+  "no_live_code_reason": "Pure Python 3.11+ stdlib external longitudinal empirical study; imports none of formal/, mirror/, wen/, or agent_guard.",
+  "note": "Locks ONLY pre-run experiment-local inputs and anonymized pinned snapshot committed BEFORE executing run_track4a.py --write-results on the held-out split (2023Q1-2026Q2).",
+  "schema": "track4a-freeze-spec/v1",
+  "snapshot_total_bytes": 5032740,
+  "standing": "external-world",
+  "upstream_sources": {
+    "review_assignments": "https://datatracker.ietf.org/api/v1/review/reviewassignment/?format=json&limit=500&review_request__team__in=1261,1970,1972,1974,1975,1976,1982,2174&assigned_on__gte=2014-01-01&order_by=id",
+    "review_requests": "https://datatracker.ietf.org/api/v1/review/reviewrequest/?format=json&limit=500&team__in=1261,1970,1972,1974,1975,1976,1982,2174&time__gte=2013-10-01&time__lt=2026-07-01&order_by=id",
+    "teams_metadata": "https://datatracker.ietf.org/api/v1/group/group/?type=review&format=json&limit=50"
+  }
+}

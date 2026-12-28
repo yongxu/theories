@@ -1,0 +1,41 @@
+{
+  "core_teams": {
+    "1261": "secdir",
+    "1972": "genart",
+    "1976": "opsdir"
+  },
+  "excluded_teams_note": "Newer or sparse directorate teams excluded to prevent mid-series onboarding step-changes: httpdir (2351), dnsdir (2342), artart (2196), perfmetrdir (1979), bgpdir (2570), rpkidoctors (2651), i18ndir (2232, concluded).",
+  "experiment_id": "TRACK4A-LONGITUDINAL-V1",
+  "fetched_at_utc": "2026-12-28T09:40:58Z",
+  "files": {
+    "review_assignments.jsonl": {
+      "bytes": 2343289,
+      "pages_fetched": 28,
+      "raw_rows_fetched": 13790,
+      "rows": 13322,
+      "sha256": "26e6f75bcd2a4255585cb743487002a42d84df0dcfc75117924d41d0f23351e7"
+    },
+    "review_requests.jsonl": {
+      "bytes": 2689451,
+      "pages_fetched": 35,
+      "rows": 17471,
+      "sha256": "4b63979eecb97d1dccbf98292ae471430802b6b6deb6f43615e96c36b8eb21c5"
+    }
+  },
+  "privacy_transform": "Raw reviewer URI (/api/v1/person/email/<addr>/) replaced with 'rev:' + sha256(unquote(addr).strip().lower())[:16]. No raw emails, comments, doc titles, or mailarch URLs stored.",
+  "queries": {
+    "review_assignments": "https://datatracker.ietf.org/api/v1/review/reviewassignment/?format=json&limit=500&review_request__team__in=1261,1970,1972,1974,1975,1976,1982,2174&assigned_on__gte=2014-01-01&order_by=id",
+    "review_requests": "https://datatracker.ietf.org/api/v1/review/reviewrequest/?format=json&limit=500&team__in=1261,1970,1972,1974,1975,1976,1982,2174&time__gte=2013-10-01&time__lt=2026-07-01&order_by=id",
+    "teams_metadata": "https://datatracker.ietf.org/api/v1/group/group/?type=review&format=json&limit=50"
+  },
+  "schema": "track4a-provenance/v1",
+  "secondary_teams": {
+    "1970": "yangdoctors",
+    "1974": "intdir",
+    "1975": "iotdir",
+    "1982": "rtgdir",
+    "2174": "tsvart"
+  },
+  "source": "IETF Datatracker Public REST API v1 (zero paywall, $0.00 USD)",
+  "total_snapshot_bytes": 5032740
+}
