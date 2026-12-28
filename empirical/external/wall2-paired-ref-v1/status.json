@@ -1,0 +1,19 @@
+{
+  "declared_caveats": [
+    "external-world single-host macOS CPU/OS hardware timing pilot ($0 GPU); NOT datacenter GPU or FlexHEG power telemetry",
+    "Replaces rejected R=V(64)/V(4) kill-test (#111/#113) with known offset signal-survival, exact Fraction 3-param model V(C)=a/C+s/(1+kappa*C)+b, delayed/permuted controls, and finite-tau OU cap",
+    "Single-host measurements reflect live shared macOS scheduling/cache/thermal conditions at run time"
+  ],
+  "erratum_path": null,
+  "experiment_id": "WALL2-PAIRED-REF-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/external/wall2-paired-ref-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "3c8917e3a1324f510b058735f5a9d9203ca6642547de284a4fef90cf8cc38f76",
+  "manifest_sha256": "58c56e38b30a8978dcebad1a43a841e60155ef08f6ef11dc1cd3e741d703e250",
+  "overall_verdict": "DEFEATED",
+  "quarantined": false,
+  "results_path": "empirical/external/wall2-paired-ref-v1/RESULTS.md",
+  "results_sha256": "e7e0fe575e72084007fee7ab0963106088231a5aa02659538be409af7a2b6787",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}
