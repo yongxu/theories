@@ -10,9 +10,9 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `437`
-- Axiom tiers: `279` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `126` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
-- Lifecycle tiers: `83` `spine`, `330` `extension`, `14` `quarantined`, `10` `tooling`
+- Total `.lean` files under `formal/Dao/`: `438`
+- Axiom tiers: `280` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `126` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `83` `spine`, `331` `extension`, `14` `quarantined`, `10` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `11` `retracted`, `7` `narrowed`
 - External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `301` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `27`
@@ -599,6 +599,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.PhaseAlignmentWalls`](Dao/Alignment/Theory/PhaseAlignmentWalls.lean) | Phase interference and two-agent relative chirality walls | `localRealMonitorBlindToRelativeChirality` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.PlatformReturn`](Dao/Alignment/Theory/PlatformReturn.lean) | Platform return-channel identifiability and normative boundaries | `confounderProducesIdenticalPrediction` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.PlatformReturnDynamics`](Dao/Alignment/Theory/PlatformReturnDynamics.lean) | Conditional platform return-path dynamics | `conditionalReturnPathDichotomy` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.PluralViabilityAndEliminationBoundary`](Dao/Alignment/Theory/PluralViabilityAndEliminationBoundary.lean) | Shared-Host Viability Outer Barrier and Burn Outcomes under Delayed Strike Observation | `jensenSquareUpperBound`, `monotoneSaturationRatio`, `pluralOuterEnvelopeSound`, `outerBarrierRefutesAllPluralControls`, `strikePrefixHiddenBeforeSignal`, `burnScriptElimBeforeHostZero`, `burnScriptHostZeroWhileRivalSurvives` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RaceExitComparison`](Dao/Alignment/Theory/RaceExitComparison.lean) | Race Exit Comparison, E2/E3 Non-Equivalence, Deterrence Scaling, and Capture-on-Pause | `highCaptureTraceLocked` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.RecognizingReasonsAndEncounter`](Dao/Alignment/Theory/RecognizingReasonsAndEncounter.lean) | Recognizing Reasons, Equal-Cost Auditability, and Structured Encounter | `fourCellSeparatesReasonFromDumbBaselines`, `preciseSensingDoesNotEntailCare`, `dissentPreservationUnderUnequalCost`, `privateQueryEqualCostPublicAuditSeparation`, `confoundedEncounterBreaksMutualNourishment` | 0-ax strict `#[]` | — | extension | — |
 | [`Dao.Alignment.Theory.RelativeAlignmentArchitecture`](Dao/Alignment/Theory/RelativeAlignmentArchitecture.lean) | Relative offsets, a loop audit and a first-speaker tie-break: separate results | `loopHolonomyAuditStrictlyStrongerThanPairwiseAudit` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |

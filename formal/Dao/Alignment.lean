@@ -95,6 +95,7 @@ import Dao.Alignment.Theory.EndogenousSelfBoundary
 import Dao.Alignment.Theory.SovereignFreeCoupledBridge
 import Dao.Alignment.Theory.UnifiedSharedReserveDynamics
 import Dao.Alignment.Theory.MutualNourishmentRevision
+import Dao.Alignment.Theory.PluralViabilityAndEliminationBoundary
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
