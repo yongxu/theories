@@ -81,7 +81,7 @@ class TestAuditComparatorReadiness(unittest.TestCase):
         self.assertEqual(e_errs, [])
         self.assertIsNotNone(ext_pin)
         expected_ext_count = len(ext_pin["declarations"])
-        self.assertEqual(expected_ext_count, 48)
+        self.assertEqual(expected_ext_count, 114)
 
         errors, expected = acr.audit_repo(REPO_ROOT)
         self.assertEqual(errors, [], f"expected zero errors on real repo, got: {errors}")
