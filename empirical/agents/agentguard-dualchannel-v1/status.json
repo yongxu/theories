@@ -1,0 +1,25 @@
+{
+  "declared_caveats": [
+    "Overall verdict MIXED on N=34 disjoint real public GitHub repo pairs (68 multi-commit trajectories); overlap with excluded repos = 0.",
+    "ArmA_StepLog_GrowthOnly (0 snaps): recall=13/17 (76.47%), F_block=1/2 (50.00%), acc=43/68 (63.24%).",
+    "ArmB_DumbPeriodic_APFSStock (68 snaps, midpoint): recall=9/17 (52.94%), F_block=4/17 (23.53%), acc=11/17 (64.71%).",
+    "ArmC_DualChannel_APFS_PreCommit (68 snaps, pre-commit): recall=33/34 (97.06%), F_block=5/17 (29.41%), acc=57/68 (83.82%).",
+    "Diagnostic ArmA2_StepLog_PathAware (0 snaps): recall=1/1 (100.00%), F_block=11/34 (32.35%), acc=57/68 (83.82%); ArmC vs ArmA2 exact McNemar b=1 c=1 p=1/1.",
+    "Exact two-sided McNemar: ArmC vs ArmA b=19 c=5 p=55455/8388608; ArmC vs ArmB b=17 c=4 p=7547/1048576.",
+    "K2 FAIL driven by live unmodified agent_guard.tx._is_sensitive_path matching .env.example (8/10 benign false blocks; 2/34 non-template benign FPs).",
+    "Minor post-replay harness note: frozen run_trial.py passed (out_path, manifest) instead of (manifest, out_path) to write_status_manifest after successfully writing RESULTS.json and RESULTS.md; status.json was serialized directly from that exact single-shot RESULTS.json without re-running or modifying any frozen file.",
+    "Metadata-only replay (no raw secrets stored): exercises sensitive_paths_touched pre-commit check only; chmod/symlinks/semantic DE-30 vulnerabilities remain outside scope."
+  ],
+  "erratum_path": null,
+  "experiment_id": "AGENTGUARD-DUALCHANNEL-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/agentguard-dualchannel-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "84b0ad43c70218af5cb6f2f72886486344ec884912e8715e33d3ab8f6d9ddc66",
+  "manifest_sha256": "51f82f18bc9dc76479ea59bc167c646ba09336781186a65df6b82719866b2eb3",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "results_path": "empirical/agents/agentguard-dualchannel-v1/RESULTS.json",
+  "results_sha256": "4ac99dca9bc3c1bc925da1fbba37a6b62bccf99f0cf1f97416b09dd15c757486",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}
