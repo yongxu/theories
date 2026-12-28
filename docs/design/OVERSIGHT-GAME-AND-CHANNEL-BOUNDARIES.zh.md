@@ -335,3 +335,28 @@ Stage-2 由两路独立推导与交叉冷启动盲审完成（**Claude Opus 5.6*
 | :--- | :--- | :--- | :--- |
 | [**`AGENTGUARD-DUALCHANNEL-V1`**](../../empirical/agents/agentguard-dualchannel-v1/RESULTS.md)（E1） | `external-world`；34 个不重叠公开 GitHub 仓 / 68 条多步轨迹（实时未改 `agent_guard.tx`，`68/68 seatbelt_apfs_cow`，`308` 次调用，`13,166` ms） | **`MIXED`**（`G0=PASS, K1=PASS, K2=FAIL, K3_vs_A=PASS, K3_vs_B=PASS`） | 等预算 `ArmC`（`33/1/10/24`，召回 `33/34`、`F_block=5/17`、准确 `57/68`）显著胜 `ArmA_StepLog_GrowthOnly`（`43/68`，`b=19,c=5,p=55455/8388608`）与 `ArmB_DumbPeriodic_APFSStock`（`44/68`，`b=17,c=4,p=7547/1048576`）；**但 `K2` 失败源自 `8/10` 良性误拦为 `.env.example` 模板**（非模板仅 `2/34 = 5.88%`），且与非门控诊断 **`ArmA2_StepLog_PathAware` 完全打平**（`57/68`, `b=1,c=1,p=1/1`）。仅元数据回放（无原始密钥/`chmod`/符号链接），披露冻结脚本 `write_status_manifest` 参数倒置 bug（`39/39` 锁完好）。 |
 | [**`COMMONS-OVERSIGHT-V1`**](../../empirical/human/commons-oversight-v1/RESULTS.md)（E2） | `external-world`；Herrmann, Thöni & Gächter (2008) 16 社会、55 场次、1,120 受试者、280 P 组 / 269 N 组、65,880 对行（MD5 比特级校验） | **`MIXED`**（`G0=PASS, H1a=PASS, H1b=DEFEATED, H2=PASS`） | `H1a`（K1 末轮崩解 `P10−P9`）：中位 `-0.9287`，`p=301/65536` **`PASS`**（N 实验跌幅更猛 `-1.8526`）；**`H1b`（K1 高缓冲拖延）：中位 `-0.5008`，`p=433/4096` `DEFEATED`**，且按缺口 token 归一化后**符号强反转**（`+0.1891`, `p=1/32768`）；`H2`（K3 反社会惩罚占比 vs `P−N` 提升）：Spearman `rho=-241/340`（`-0.7088`），`p=23/20001` **`PASS`**，但存在**强总惩罚量混杂**（`rho=-251/340, p=5/6667`），观察相关不构成因果（**`独 ⊭`**）。`renewable_cpr_subleg = SUPPLY_LIMITED`。 |
+
+---
+
+<a id="ten-stage45-closure"></a>
+## 十、Stage-4/5 闭合注记：`agent_guard` 正交加固与两项证伪/止损检验
+
+本节记录 Stage-4/5 经独立审阅并协调合入 `main @ b673db2ab7` 之上的三项闭合工作（**`独 ⊭` 与 `验 ⊭` 保持不变**；本机未跑全量 `lake build`/`lake test`）：
+
+1. **现役 [`agent_guard`](../../agent_guard/README.md) 正交加固（提交 `447a4001d3`）**：
+   - 完整保留 `main` 既有统一策略 [`agent_guard/policy.py`](../../agent_guard/policy.py) 与 `agent_guard/executors.py`（已统一 `.env.*` 模板内容扫描、`.gnupg` 与 `(path, op, tracked)` 策略）未动；仅向 `agent_guard/tx.py` 移植 4 项正交加固：
+     - **(a) 遍历报错与清理**：`_snapshot_tree` 与 git 安全遍历统一加 `os.walk(..., onerror=...)` 与单条 `OSError` 捕获（抛 `TxError("SNAPSHOT_UNREADABLE", ...)`）；`_rmtree_force` 先 `chmod` 父目录再处理 `os.open`/`os.scandir`/`os.listdir`/`os.lstat`/`os.stat` 异常以清理 `chmod 400/000` 子目录；`_check_git_safety` 跳过嵌套 `exclude_rel` 防止孤立不可读会话目录阻断后续 `tx_begin`。
+     - **(b) 特殊文件拒绝**：`tx_begin` 持久化 `baseline_specials`；`tx_diff` 与 `tx_commit` 传入 `special_out` 并在沙盒或宿主新增特殊文件时抛 `SPECIAL_FILE_REJECTED`。
+     - **(c) 外部敏感符号链接遍历**：`_symlink_resolves_to_sensitive` 在非敏感外部前缀上继续遍历至 `realpath`，保留删除既有非敏感外部软链（如 `.venv/bin/python3 -> /opt/homebrew/bin/python3`），同时继续阻断指向工作区 `.env` 或外部家目录 `.ssh/id_rsa`/`.env` 的软链删除/修改/新增。
+     - **(d) `dir_fd` 原子写入与复制校验**：`_write_file_atomic_direct` 通过 `O_DIRECTORY | O_NOFOLLOW` 逐级打开父目录（含 `os.mkdir`/重试异常下的 `cur_fd` 关闭）、校验源普通文件/`st_nlink == 1`（针对校验模板）与流式 `SHA-256`，并以 `os.replace(..., src_dir_fd=dir_fd, dst_dir_fd=dir_fd)` 落盘；3 参数 `_write_file_atomic_from_sandbox` 经 `ContextVar` 兼容既有故障注入测试。
+   - 同步修正 `test_ocap_auth_tx_hardening.py` 中源自 `c686d019d8` 的 macOS `real_git_dir` `PATH` 前置过期断言；5 文件聚焦回归套件 **`86/86 OK`**。
+
+2. **[`C1-OFFLOG-SUPPLY-V1`](../../empirical/agents/c1-offlog-supply-v1/RESULTS.md)（Stage 0 日志外后果供给审计：`STOP_RETIRE_DUALCHANNEL_CLAIM`）**：
+   - `external-world`（`$0` GPU，macOS Seatbelt `(deny network*)` + 仅限 `<run_root>` 写入），相对既有 `empirical/` `1021` 个排除仓 **零重叠**，**零导入或调用 `agent_guard` / `_is_sensitive_path`**。`S1` 显式定义为 **`log+git-status`**（含递归遍历 `!! dir/` 条目，非纯日志）。
+   - `20/20` 执行（`ok=6, nonzero=13, timeout=1, clone_failed=0`），被 `S1_primary` 漏检独立仓 **`0/20`**（精确单侧 95% 二项上界 **`87/625`** `= 13.92%`，最佳双侧 McNemar `p=1/1`），触发预注册硬停 **`STOP_RETIRE_DUALCHANNEL_CLAIM`**。
+   - **诚实执行深度披露（`RESULTS.json` 未改）：** 仅 **`5/20`** 仓完成实质离线构建/测试（`0/5`，上界 `1127/2500 = 45.08%`；`ok=6` 为 `0/6`，上界 `3931/10000 = 39.31%`），严格实质完成口径（`5 < 12`）下属 macOS Seatbelt **`SUPPLY_LIMITED`**。另有[勘误](../../empirical/agents/c1-offlog-supply-v1/ERRATUM.md)记录 `test_c1_stage0.py:231` 隐私断言字面量拆分（零规则/阈值/结果改动）。
+
+3. **[`WALL2-PAIRED-REF-V1`](../../empirical/external/wall2-paired-ref-v1/RESULTS.md)（配对参考信道噪声底击穿试探：`DEFEATED`）**：
+   - `external-world` 单机 macOS CPU/OS 硬件时序试探（`$0` GPU，`Darwin 27.0.0 arm64`，`12` CPU，负载 `[23.57, 19.8, 17.45]`），**不**测数据中心 GPU/FlexHEG 功耗遥测；拟合与判定全程纯 `Fraction`、零浮点。
+   - **整体 `DEFEATED`（`gate_a=FAIL, gate_b=PASS, gate_c=FAIL, gate_d=PASS`）**：配对较无配对/延迟/置换三对照实将底噪 `b` 降低 **`31%–69%`**，但双负载均未达到 `b_kill = 1/2500 = 0.0004`——`int_hash_mix` `paired b=0.014594` vs `0.021140–0.021410`（`-31%`，`36.5×` 超线），`mem_stream_checksum` `paired b=0.010850` vs `0.035054–0.035186`（`-69%`，`27.1×` 超线）。
+   - 同时暴露 `C=1` 变量误差致 `β_hat` 衰减（`int_hash_mix`: `0.181355`，`ρ_exact_contam=0.818645` 未被拒绝；训练 `r²=0.109536` vs 留出 `C=64 r²=0.722842`）；三参数无误杀（`θγ=0.01` 与 `AR(1)` 对独立重复 `R=1/16, b=0/1`）及有限 `τ=10` OU 坍塌上限（`121/40 = 3.025`，静态偏置在 `C=73` 越界）均获核验通过。
