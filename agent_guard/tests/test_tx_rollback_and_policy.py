@@ -26,6 +26,7 @@ from agent_guard.tx import (  # noqa: E402
     tx_abort,
     tx_begin,
     tx_commit,
+    tx_diff,
     tx_exec,
     tx_run,
 )
@@ -505,6 +506,171 @@ class TestTxRollbackAndPolicy(unittest.TestCase):
                 )
             self.assertEqual(ctx.exception.code, "SENSITIVE_PATH_REJECTED")
             self.assertFalse((ws / "backend" / ".env.local").exists())
+
+    def test_snapshot_unreadable_chmod400_cleanup_and_nested_state_dir(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ag_unreadable_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            state_dir = ws / ".ag_state"
+            sub = ws / "locked" / "inner"
+            sub.mkdir(parents=True)
+            (sub / "data.txt").write_text("hi\n", encoding="utf-8")
+
+            # (a1) chmod 400 dir with child dir cleans up cleanly via _rmtree_force
+            locked_dir = ws / "locked"
+            os.chmod(locked_dir, 0o400)
+            try:
+                with self.assertRaises(TxError) as ctx:
+                    tx_begin(ws, state_dir=base / "ext_state", require_os_sandbox=False)
+                self.assertEqual(ctx.exception.code, "SNAPSHOT_UNREADABLE")
+            finally:
+                ag_tx._rmtree_force(locked_dir)
+            self.assertFalse(locked_dir.exists())
+
+            # (a2) nested state_dir with an unreadable sibling session does not block new tx_begin
+            (state_dir / "old_session" / "bad").mkdir(parents=True)
+            bad_state = state_dir / "old_session" / "bad"
+            os.chmod(bad_state, 0o000)
+            try:
+                sess = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+                tx_abort(sess.session_id, state_dir=state_dir)
+            finally:
+                os.chmod(bad_state, 0o700)
+
+    def test_special_file_rejected_in_diff_and_commit(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ag_special_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            state_dir = base / "state"
+            ws.mkdir()
+            (ws / "a.txt").write_text("ok\n", encoding="utf-8")
+
+            sess = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            os.mkfifo(Path(sess.sandbox_dir) / "pipe_in_sandbox")
+            with self.assertRaises(TxError) as ctx_diff:
+                tx_diff(sess.session_id, state_dir=state_dir)
+            self.assertEqual(ctx_diff.exception.code, "SPECIAL_FILE_REJECTED")
+            with self.assertRaises(TxError) as ctx_commit:
+                tx_commit(sess.session_id, state_dir=state_dir)
+            self.assertEqual(ctx_commit.exception.code, "SPECIAL_FILE_REJECTED")
+            tx_abort(sess.session_id, state_dir=state_dir)
+
+            sess2 = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            os.mkfifo(ws / "new_host_pipe")
+            with self.assertRaises(TxError) as ctx_host:
+                tx_commit(sess2.session_id, state_dir=state_dir)
+            self.assertEqual(ctx_host.exception.code, "SPECIAL_FILE_REJECTED")
+            tx_abort(sess2.session_id, state_dir=state_dir)
+
+    def test_external_symlink_walk_preserves_safe_delete_and_blocks_sensitive(self) -> None:
+        ext_ssh = "/" + "Users/" + "someone/.ssh/id_rsa"
+        ext_home_env = "/" + "home/" + "member/.env"
+        with tempfile.TemporaryDirectory(prefix="ag_ext_sym_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            state_dir = base / "state"
+            (ws / ".venv" / "bin").mkdir(parents=True)
+            (ws / ".env").write_text("K=V\n", encoding="utf-8")
+            os.symlink("/opt/homebrew/bin/python3", ws / ".venv" / "bin" / "python3")
+
+            self.assertFalse(
+                ag_tx._symlink_resolves_to_sensitive(str(ws), ".venv/bin/python3", "/opt/homebrew/bin/python3")
+            )
+            self.assertTrue(ag_tx._symlink_resolves_to_sensitive(str(ws), "link_ws_env", str(ws / ".env")))
+            self.assertTrue(ag_tx._symlink_resolves_to_sensitive(str(ws), "link_ssh", ext_ssh))
+            self.assertTrue(ag_tx._symlink_resolves_to_sensitive(str(ws), "link_home_env", ext_home_env))
+
+            # Deleting existing non-sensitive external symlink succeeds.
+            sess_ok = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            os.unlink(Path(sess_ok.sandbox_dir) / ".venv" / "bin" / "python3")
+            out = tx_commit(sess_ok.session_id, state_dir=state_dir)
+            self.assertEqual(out["status"], "committed")
+            self.assertFalse((ws / ".venv" / "bin" / "python3").exists())
+
+            # Deleting existing external sensitive symlink stays blocked.
+            os.symlink(ext_ssh, ws / "old_ssh_link")
+            sess_blk = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            os.unlink(Path(sess_blk.sandbox_dir) / "old_ssh_link")
+            with self.assertRaises(TxError) as ctx_blk:
+                tx_commit(sess_blk.session_id, state_dir=state_dir)
+            self.assertEqual(ctx_blk.exception.code, "SENSITIVE_PATH_REJECTED")
+            tx_abort(sess_blk.session_id, state_dir=state_dir)
+
+            # Deleting existing absolute symlink pointing back into workspace .env stays blocked.
+            os.unlink(ws / "old_ssh_link")
+            os.symlink(str(ws / ".env"), ws / "old_env_link")
+            sess_env = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            os.unlink(Path(sess_env.sandbox_dir) / "old_env_link")
+            with self.assertRaises(TxError) as ctx_env:
+                tx_commit(sess_env.session_id, state_dir=state_dir)
+            self.assertEqual(ctx_env.exception.code, "SENSITIVE_PATH_REJECTED")
+            tx_abort(sess_env.session_id, state_dir=state_dir)
+
+    def test_dirfd_atomic_write_verifies_sha256_single_link_and_closes_fd(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ag_dirfd_") as td:
+            base = Path(os.path.realpath(td))
+            root = base / "root"
+            root.mkdir()
+            src = base / "src.txt"
+            src.write_bytes(b"hello dirfd\n")
+            dst = root / "nested" / "out.txt"
+
+            # SHA-256 mismatch aborts without creating destination file.
+            with self.assertRaises(TxError) as ctx_sha:
+                ag_tx._write_file_atomic_direct(
+                    str(src),
+                    str(dst),
+                    0o644,
+                    expected_sha256="0" * 64,
+                    parent_root=str(root),
+                )
+            self.assertEqual(ctx_sha.exception.code, "COMMIT_FAILED")
+            self.assertFalse(dst.exists())
+
+            # Hardlinked template fails when require_single_link=True.
+            hard = base / "src_hard.txt"
+            os.link(src, hard)
+            with self.assertRaises(TxError) as ctx_link:
+                ag_tx._write_file_atomic_direct(
+                    str(hard),
+                    str(dst),
+                    0o644,
+                    parent_root=str(root),
+                    require_single_link=True,
+                )
+            self.assertEqual(ctx_link.exception.code, "COMMIT_FAILED")
+            self.assertFalse(dst.exists())
+
+            # Valid single-link copy with matching SHA-256 succeeds.
+            os.unlink(hard)
+            import hashlib
+
+            good_sha = hashlib.sha256(b"hello dirfd\n").hexdigest()
+            ag_tx._write_file_atomic_direct(
+                str(src),
+                str(dst),
+                0o644,
+                expected_sha256=good_sha,
+                parent_root=str(root),
+                require_single_link=True,
+            )
+            self.assertEqual(dst.read_bytes(), b"hello dirfd\n")
+
+            # os.mkdir failure in _open_parent_dir_fd_nofollow closes cur_fd.
+            closed_fds: list[int] = []
+            real_close = ag_tx._close_fd_quiet
+
+            def _track_close(fd: int) -> None:
+                closed_fds.append(fd)
+                real_close(fd)
+
+            with (
+                patch.object(ag_tx.os, "mkdir", side_effect=OSError(errno.EACCES, "denied")),
+                patch.object(ag_tx, "_close_fd_quiet", side_effect=_track_close),
+            ):
+                with self.assertRaises(OSError):
+                    ag_tx._open_parent_dir_fd_nofollow(str(root / "no_perm" / "f.txt"), root_dir=str(root))
+            self.assertTrue(closed_fds, "expected cur_fd to be closed on os.mkdir failure")
 
 
 if __name__ == "__main__":

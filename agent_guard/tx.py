@@ -24,6 +24,7 @@ import time
 import unicodedata
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -34,10 +35,17 @@ from .policy import (
     _SENSITIVE_DIRS,
     _SENSITIVE_GIT_ENTRIES,
     PathDecision,
+    _fold_name,
     classify_sensitive_touch,
     has_secret_like_content,
     is_env_template_path,
     is_sensitive_path as _is_sensitive_path,
+)
+
+_ACTIVE_COPY_SHA256: ContextVar[str | None] = ContextVar("_ACTIVE_COPY_SHA256", default=None)
+_ACTIVE_WRITE_ROOT: ContextVar[str | None] = ContextVar("_ACTIVE_WRITE_ROOT", default=None)
+_ACTIVE_COPY_REQUIRE_SINGLE_LINK: ContextVar[bool] = ContextVar(
+    "_ACTIVE_COPY_REQUIRE_SINGLE_LINK", default=False
 )
 
 SANDBOX_EXEC_PATH = "/usr/bin/sandbox-exec"
@@ -1055,18 +1063,34 @@ def _rmtree_force(path: Path | str) -> None:
         return
     target_real = os.path.realpath(target)
 
-    def _on_error(func: Any, fpath: str, _exc_info: Any) -> None:
-        if not os.path.islink(fpath):
-            try:
-                os.chmod(fpath, 0o700)
-            except OSError:
-                pass
+    retrying: set[str] = set()
+
+    def _on_error(func: Any, fpath: str, exc_info: Any) -> None:
+        # Chmod parent directory first so child chmod/lstat/unlink succeed on chmod 400/000 dirs.
         parent = os.path.dirname(fpath)
         if parent and _is_within_case(os.path.realpath(parent), target_real):
             try:
                 os.chmod(parent, 0o700)
             except OSError:
                 pass
+        if not os.path.islink(fpath):
+            try:
+                os.chmod(fpath, 0o700)
+            except OSError:
+                pass
+        if func in (os.open, os.scandir, os.listdir, os.lstat, os.stat):
+            if fpath in retrying:
+                raise exc_info[1]
+            retrying.add(fpath)
+            try:
+                if os.path.lexists(fpath):
+                    if os.path.islink(fpath) or not os.path.isdir(fpath):
+                        os.unlink(fpath)
+                    else:
+                        shutil.rmtree(fpath, onerror=_on_error)
+                return
+            finally:
+                retrying.discard(fpath)
         func(fpath)
 
     shutil.rmtree(target, onerror=_on_error)
@@ -1153,7 +1177,12 @@ def _check_single_git_entry(workspace_real: str, git_path: str, *, allow_in_work
                     f"{rel_git}/objects/info/alternates detected; refusing to clone repository with shared object store",
                 )
 
-    for dirpath, dirnames, filenames in os.walk(git_path, topdown=True, followlinks=False):
+    def _walk_onerror(err: OSError) -> None:
+        raise TxError("SNAPSHOT_UNREADABLE", f"Cannot traverse git metadata directory: {err}") from err
+
+    for dirpath, dirnames, filenames in os.walk(
+        git_path, topdown=True, followlinks=False, onerror=_walk_onerror
+    ):
         for name in list(dirnames) + list(filenames):
             full = os.path.join(dirpath, name)
             if os.path.islink(full):
@@ -1169,7 +1198,12 @@ def _check_single_git_entry(workspace_real: str, git_path: str, *, allow_in_work
                     dirnames.remove(name)
 
 
-def _check_git_safety(workspace_real: str, *, allow_linked_worktree: bool = False) -> bool:
+def _check_git_safety(
+    workspace_real: str,
+    *,
+    allow_linked_worktree: bool = False,
+    exclude_rel: str | None = None,
+) -> bool:
     """Validate git metadata safety; return True when a root linked-worktree .git file is allowed."""
     root_gitfile_allowed = False
     root_git = _find_child_ci(workspace_real, ".git")
@@ -1183,10 +1217,32 @@ def _check_git_safety(workspace_real: str, *, allow_linked_worktree: bool = Fals
         else:
             _check_single_git_entry(workspace_real, root_git, allow_in_workspace_gitfile=False)
 
-    # Also check nested .git entries (submodules / subrepos) without descending into root .git.
-    for dirpath, dirnames, filenames in os.walk(workspace_real, topdown=True, followlinks=False):
+    excluded_key = _norm_rel_key(exclude_rel) if exclude_rel else None
+
+    def _is_excluded(rel_posix: str) -> bool:
+        if not excluded_key:
+            return False
+        rel_key = _norm_rel_key(rel_posix)
+        return rel_key == excluded_key or rel_key.startswith(excluded_key + "/")
+
+    def _walk_onerror(err: OSError) -> None:
+        raise TxError("SNAPSHOT_UNREADABLE", f"Cannot traverse workspace during git safety check: {err}") from err
+
+    # Also check nested .git entries (submodules / subrepos) without descending into root .git
+    # or an excluded nested state_dir (so one session's chmod 000 dir cannot block tx_begin).
+    for dirpath, dirnames, filenames in os.walk(
+        workspace_real, topdown=True, followlinks=False, onerror=_walk_onerror
+    ):
+        kept_dirs: list[str] = []
+        for d in dirnames:
+            if dirpath == workspace_real and d.lower() == ".git":
+                continue
+            rel_d = os.path.relpath(os.path.join(dirpath, d), workspace_real).replace(os.sep, "/")
+            if _is_excluded(rel_d):
+                continue
+            kept_dirs.append(d)
+        dirnames[:] = kept_dirs
         if dirpath == workspace_real:
-            dirnames[:] = [d for d in dirnames if d.lower() != ".git"]
             continue
         for name in list(dirnames) + list(filenames):
             if name.lower() == ".git":
@@ -1254,6 +1310,94 @@ def _hash_file_nofollow(path: str) -> tuple[str, int] | None:
         _close_fd_quiet(fd)
 
 
+def _symlink_resolves_to_sensitive(
+    root_real: str,
+    rel_path: str,
+    raw_target: str,
+    *,
+    max_hops: int = 32,
+) -> bool:
+    """Return True if a symlink (or any hop in its bounded resolution chain) targets a sensitive path.
+
+    Continues walking past non-sensitive external segments so absolute targets that
+    re-enter ``root_real`` or point to external sensitive locations (e.g. ``.ssh/id_rsa``,
+    ``.env``) are still flagged, while non-sensitive external symlinks (e.g.
+    ``.venv/bin/python3 -> /opt/homebrew/bin/python3``) return False.
+    """
+    if _is_sensitive_path(rel_path):
+        return True
+    link_full = os.path.normpath(os.path.join(root_real, rel_path))
+    base = os.path.dirname(link_full)
+    pending = raw_target
+    hops = 0
+    visited_links: set[str] = {_fold_name(link_full)}
+
+    while True:
+        target_norm = pending.replace("\\", "/")
+        cur = "/" if target_norm.startswith("/") else base
+        segs = [s for s in target_norm.split("/") if s and s != "."]
+
+        restarted = False
+        for idx, seg in enumerate(segs):
+            if seg == "..":
+                cur = os.path.dirname(cur)
+                continue
+            cur = os.path.join(cur, seg)
+            if not _is_within_case(cur, root_real):
+                if _is_sensitive_path(cur):
+                    return True
+                continue
+            if _same_path_case(cur, root_real):
+                continue
+            cur_rel = os.path.relpath(cur, root_real).replace(os.sep, "/")
+            if _is_sensitive_path(cur_rel):
+                return True
+            try:
+                is_link = os.path.islink(cur)
+            except OSError:
+                return True
+            if is_link:
+                cur_key = _fold_name(os.path.normpath(cur))
+                if cur_key in visited_links or hops >= max_hops:
+                    return True
+                visited_links.add(cur_key)
+                try:
+                    next_target = os.readlink(cur)
+                except OSError:
+                    return True
+                hops += 1
+                rest = segs[idx + 1 :]
+                base = os.path.dirname(cur)
+                if rest:
+                    sep = "" if next_target.endswith("/") else "/"
+                    pending = next_target + sep + "/".join(rest)
+                else:
+                    pending = next_target
+                restarted = True
+                break
+        if not restarted:
+            norm_cur = os.path.normpath(cur)
+            if not _is_within_case(norm_cur, root_real):
+                if _is_sensitive_path(norm_cur):
+                    return True
+            elif not _same_path_case(norm_cur, root_real):
+                cur_rel = os.path.relpath(norm_cur, root_real).replace(os.sep, "/")
+                if _is_sensitive_path(cur_rel):
+                    return True
+            break
+
+    try:
+        resolved = os.path.realpath(link_full)
+    except OSError:
+        return True
+    if _is_within_case(resolved, root_real):
+        if _same_path_case(resolved, root_real):
+            return False
+        res_rel = os.path.relpath(resolved, root_real).replace(os.sep, "/")
+        return _is_sensitive_path(res_rel)
+    return _is_sensitive_path(resolved)
+
+
 def _snapshot_tree(
     root_real: str,
     exclude_rel: str | None = None,
@@ -1272,7 +1416,12 @@ def _snapshot_tree(
         rel_key = _norm_rel_key(rel_posix)
         return rel_key == excluded_key or rel_key.startswith(excluded_key + "/")
 
-    for dirpath, dirnames, filenames in os.walk(root_real, topdown=True, followlinks=False):
+    def _walk_onerror(err: OSError) -> None:
+        raise TxError("SNAPSHOT_UNREADABLE", f"Cannot traverse directory while snapshotting: {err}") from err
+
+    for dirpath, dirnames, filenames in os.walk(
+        root_real, topdown=True, followlinks=False, onerror=_walk_onerror
+    ):
         dirnames.sort()
         filenames.sort()
 
@@ -1282,18 +1431,21 @@ def _snapshot_tree(
             rel_posix = os.path.relpath(full, root_real).replace(os.sep, "/")
             if _is_excluded(rel_posix):
                 continue
-            st = os.lstat(full)
-            if stat.S_ISLNK(st.st_mode):
-                raw_target = os.readlink(full)
-                snapshot[rel_posix] = {
-                    "kind": "symlink",
-                    "target": raw_target,
-                    "escapes": _symlink_escapes(root_real, rel_posix, raw_target),
-                    "mode": stat.S_IMODE(st.st_mode),
-                    "size": len(os.fsencode(raw_target)),
-                }
-            else:
-                kept_dirs.append(dname)
+            try:
+                st = os.lstat(full)
+                if stat.S_ISLNK(st.st_mode):
+                    raw_target = os.readlink(full)
+                    snapshot[rel_posix] = {
+                        "kind": "symlink",
+                        "target": raw_target,
+                        "escapes": _symlink_escapes(root_real, rel_posix, raw_target),
+                        "mode": stat.S_IMODE(st.st_mode),
+                        "size": len(os.fsencode(raw_target)),
+                    }
+                else:
+                    kept_dirs.append(dname)
+            except OSError as exc:
+                raise TxError("SNAPSHOT_UNREADABLE", f"Cannot inspect directory entry {rel_posix}: {exc}") from exc
         dirnames[:] = kept_dirs
 
         for fname in filenames:
@@ -1301,31 +1453,34 @@ def _snapshot_tree(
             rel_posix = os.path.relpath(full, root_real).replace(os.sep, "/")
             if _is_excluded(rel_posix):
                 continue
-            st = os.lstat(full)
-            if stat.S_ISLNK(st.st_mode):
-                raw_target = os.readlink(full)
-                snapshot[rel_posix] = {
-                    "kind": "symlink",
-                    "target": raw_target,
-                    "escapes": _symlink_escapes(root_real, rel_posix, raw_target),
-                    "mode": stat.S_IMODE(st.st_mode),
-                    "size": len(os.fsencode(raw_target)),
-                }
-            elif stat.S_ISREG(st.st_mode):
-                hashed = _hash_file_nofollow(full)
-                if hashed is None:
-                    if special_out is not None:
-                        special_out.append(rel_posix)
-                    continue
-                sha256_hex, size = hashed
-                snapshot[rel_posix] = {
-                    "kind": "file",
-                    "sha256": sha256_hex,
-                    "mode": stat.S_IMODE(st.st_mode),
-                    "size": size,
-                }
-            elif special_out is not None:
-                special_out.append(rel_posix)
+            try:
+                st = os.lstat(full)
+                if stat.S_ISLNK(st.st_mode):
+                    raw_target = os.readlink(full)
+                    snapshot[rel_posix] = {
+                        "kind": "symlink",
+                        "target": raw_target,
+                        "escapes": _symlink_escapes(root_real, rel_posix, raw_target),
+                        "mode": stat.S_IMODE(st.st_mode),
+                        "size": len(os.fsencode(raw_target)),
+                    }
+                elif stat.S_ISREG(st.st_mode):
+                    hashed = _hash_file_nofollow(full)
+                    if hashed is None:
+                        if special_out is not None:
+                            special_out.append(rel_posix)
+                        continue
+                    sha256_hex, size = hashed
+                    snapshot[rel_posix] = {
+                        "kind": "file",
+                        "sha256": sha256_hex,
+                        "mode": stat.S_IMODE(st.st_mode),
+                        "size": size,
+                    }
+                elif special_out is not None:
+                    special_out.append(rel_posix)
+            except OSError as exc:
+                raise TxError("SNAPSHOT_UNREADABLE", f"Cannot read file entry {rel_posix}: {exc}") from exc
     return snapshot
 
 
@@ -1667,6 +1822,19 @@ def _diff_snapshots(
             if decision.notice:
                 policy_notices.append(f"{path}: {decision.notice}")
 
+        # Flag symlinks (added/modified/changed/deleted) whose resolution chain reaches a sensitive path.
+        if path not in sensitive_paths_touched:
+            if path in deleted_set and baseline.get(path, {}).get("kind") == "symlink" and workspace_root is not None:
+                if _symlink_resolves_to_sensitive(workspace_root, path, baseline[path]["target"]):
+                    sensitive_paths_touched.append(path)
+            elif path in current and current[path].get("kind") == "symlink":
+                sym_target = current[path]["target"]
+                if (
+                    (workspace_root is not None and _symlink_resolves_to_sensitive(workspace_root, path, sym_target))
+                    or (sandbox_root is not None and _symlink_resolves_to_sensitive(sandbox_root, path, sym_target))
+                ):
+                    sensitive_paths_touched.append(path)
+
     base_bytes = sum(int(e["size"]) for e in baseline.values() if e["kind"] == "file")
     curr_bytes = sum(int(e["size"]) for e in current.values() if e["kind"] == "file")
     bytes_delta = curr_bytes - base_bytes
@@ -1837,36 +2005,122 @@ def _matches_protected_pattern(rel_path: str, pattern: str) -> bool:
     return False
 
 
-def _write_file_atomic_direct(src_path: str, dst_path: str, mode: int) -> None:
-    """Internal atomic file copy/replace helper (not patched by fault-injection hooks)."""
-    parent = os.path.dirname(dst_path)
+def _open_parent_dir_fd_nofollow(dst_path: str, *, root_dir: str | None = None) -> tuple[int, str]:
+    """Walk destination parent segments using ``O_DIRECTORY | O_NOFOLLOW`` and return ``(dir_fd, leaf)``."""
+    o_directory = getattr(os, "O_DIRECTORY", 0)
+    o_nofollow = getattr(os, "O_NOFOLLOW", 0)
+    o_cloexec = getattr(os, "O_CLOEXEC", 0)
+    flags = os.O_RDONLY | o_directory | o_nofollow | o_cloexec
+
+    dst_norm = os.path.normpath(dst_path)
+    leaf = os.path.basename(dst_norm)
+    if not leaf or leaf in (".", ".."):
+        raise TxError("COMMIT_FAILED", f"Invalid atomic write destination: {dst_path}")
+    parent = os.path.dirname(dst_norm)
+
+    if root_dir is not None and _is_within(dst_norm, root_dir):
+        rel_parent = os.path.relpath(parent, root_dir).replace(os.sep, "/")
+        parts = [] if rel_parent in ("", ".") else [seg for seg in rel_parent.split("/") if seg and seg != "."]
+        if any(seg == ".." for seg in parts):
+            raise TxError("COMMIT_FAILED", f"Destination escapes write root: {dst_path}")
+        cur_fd = os.open(root_dir, flags)
+        for seg in parts:
+            try:
+                try:
+                    next_fd = os.open(seg, flags, dir_fd=cur_fd)
+                except FileNotFoundError:
+                    try:
+                        os.mkdir(seg, 0o755, dir_fd=cur_fd)
+                    except FileExistsError:
+                        pass
+                    next_fd = os.open(seg, flags, dir_fd=cur_fd)
+            except BaseException:
+                _close_fd_quiet(cur_fd)
+                raise
+            _close_fd_quiet(cur_fd)
+            cur_fd = next_fd
+        return cur_fd, leaf
+
     os.makedirs(parent, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(dir=parent, prefix=".tx_tmp_")
+    return os.open(parent, flags), leaf
+
+
+def _write_file_atomic_direct(
+    src_path: str,
+    dst_path: str,
+    mode: int,
+    *,
+    expected_sha256: str | None = None,
+    parent_root: str | None = None,
+    require_single_link: bool | None = None,
+) -> None:
+    """Internal atomic file copy/replace helper (not patched by fault-injection hooks).
+
+    Opens the destination parent directory with ``O_DIRECTORY | O_NOFOLLOW``,
+    stages a temp file via ``dir_fd``, verifies source regular-file/nlink/SHA-256
+    invariants on copy, and replaces atomically via ``os.replace(..., dir_fd=...)``.
+    """
+    eff_expected_sha = expected_sha256 if expected_sha256 is not None else _ACTIVE_COPY_SHA256.get()
+    eff_root = parent_root if parent_root is not None else _ACTIVE_WRITE_ROOT.get()
+    eff_single_link = (
+        require_single_link if require_single_link is not None else _ACTIVE_COPY_REQUIRE_SINGLE_LINK.get()
+    )
+
+    o_nofollow = getattr(os, "O_NOFOLLOW", 0)
+    o_nonblock = getattr(os, "O_NONBLOCK", 0)
+    o_cloexec = getattr(os, "O_CLOEXEC", 0)
+
+    dir_fd, leaf = _open_parent_dir_fd_nofollow(dst_path, root_dir=eff_root)
+    tmp_name = f".tx_tmp_{secrets.token_hex(8)}"
+    tmp_created = False
     try:
-        src_flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        src_flags = os.O_RDONLY | o_nofollow | o_nonblock | o_cloexec
         src_fd = os.open(src_path, src_flags)
         try:
             st = os.fstat(src_fd)
             if not stat.S_ISREG(st.st_mode):
                 raise TxError("COMMIT_FAILED", f"Refusing to commit non-regular sandbox file: {src_path}")
-            with os.fdopen(fd, "wb") as dst_fh:
+            if eff_single_link and st.st_nlink != 1:
+                raise TxError(
+                    "COMMIT_FAILED",
+                    f"Refusing to commit hardlinked verified template (st_nlink={st.st_nlink}): {src_path}",
+                )
+            tmp_flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | o_nofollow | o_cloexec
+            dst_fd = os.open(tmp_name, tmp_flags, 0o600, dir_fd=dir_fd)
+            tmp_created = True
+            digest = hashlib.sha256()
+            with os.fdopen(dst_fd, "wb") as dst_fh:
                 while True:
                     chunk = os.read(src_fd, COPY_CHUNK_BYTES)
                     if not chunk:
                         break
+                    digest.update(chunk)
                     dst_fh.write(chunk)
                 dst_fh.flush()
                 os.fsync(dst_fh.fileno())
+                if eff_expected_sha is not None and digest.hexdigest() != eff_expected_sha:
+                    raise TxError(
+                        "COMMIT_FAILED",
+                        f"Source SHA-256 mismatch during commit copy: {src_path}",
+                    )
+                os.fchmod(dst_fh.fileno(), mode)
         finally:
             _close_fd_quiet(src_fd)
-        os.chmod(tmp_name, mode)
-        os.replace(tmp_name, dst_path)
-    except BaseException:
+        os.replace(tmp_name, leaf, src_dir_fd=dir_fd, dst_dir_fd=dir_fd)
+        tmp_created = False
         try:
-            os.unlink(tmp_name)
+            os.fsync(dir_fd)
         except OSError:
             pass
+    except BaseException:
+        if tmp_created:
+            try:
+                os.unlink(tmp_name, dir_fd=dir_fd)
+            except OSError:
+                pass
         raise
+    finally:
+        _close_fd_quiet(dir_fd)
 
 
 def _write_file_atomic_from_sandbox(src_path: str, dst_path: str, mode: int) -> None:
@@ -2124,8 +2378,6 @@ def tx_begin(
     if require_os_sandbox and not seatbelt_usable:
         raise TxError("SANDBOX_UNAVAILABLE", f"macOS Seatbelt ({SANDBOX_EXEC_PATH}) is unavailable or unusable")
 
-    stripped_root_gitfile = _check_git_safety(workspace_real, allow_linked_worktree=allow_linked_worktree)
-
     state_dir_real = _resolve_state_dir(state_dir)
     if _same_path_case(state_dir_real.as_posix(), workspace_real):
         raise TxError("INVALID_POLICY", "state_dir cannot be the same directory as workspace")
@@ -2133,6 +2385,12 @@ def tx_begin(
     if _is_within_case(state_dir_real.as_posix(), workspace_real):
         rel = os.path.relpath(state_dir_real.as_posix(), workspace_real)
         exclude_rel = _validate_exclude_rel(rel.replace(os.sep, "/"))
+
+    stripped_root_gitfile = _check_git_safety(
+        workspace_real,
+        allow_linked_worktree=allow_linked_worktree,
+        exclude_rel=exclude_rel,
+    )
 
     session_id = f"tx_{_now_ms()}_{secrets.token_hex(6)}"
     sdir = _session_dir(state_dir_real, session_id)
@@ -2191,6 +2449,7 @@ def tx_begin(
             "state": session.state,
             "exclude_rel": exclude_rel,
             "stripped_root_gitfile": stripped_root_gitfile,
+            "baseline_specials": sorted(set(special_rels)),
         }
         _write_json_atomic(sdir / "baseline.json", baseline)
         _write_json_atomic(sdir / "session.json", meta)
@@ -2246,11 +2505,18 @@ def tx_diff(
         raise TxError("INVALID_POLICY", f"Session {session_id} is not open (state={meta.get('state')!r})")
     baseline = json.loads((sdir / "baseline.json").read_text(encoding="utf-8"))
     stripped_root_gitfile = bool(meta.get("stripped_root_gitfile", False))
+    sandbox_specials: list[str] = []
     sandbox_now = _snapshot_tree(
         meta["sandbox_dir"],
         exclude_rel=None,
+        special_out=sandbox_specials,
         exclude_root_git=stripped_root_gitfile,
     )
+    if sandbox_specials:
+        raise TxError(
+            "SPECIAL_FILE_REJECTED",
+            f"Refusing special file(s) in sandbox: {', '.join(sorted(set(sandbox_specials))[:5])}",
+        )
     return _diff_snapshots(
         baseline,
         sandbox_now,
@@ -2300,11 +2566,20 @@ def tx_commit(
         stripped_root_gitfile = bool(meta.get("stripped_root_gitfile", False))
         baseline = json.loads((sdir / "baseline.json").read_text(encoding="utf-8"))
 
+        baseline_specials = set(meta.get("baseline_specials") or [])
+        host_specials: list[str] = []
         host_now = _snapshot_tree(
             workspace_real,
             exclude_rel=exclude_rel,
+            special_out=host_specials,
             exclude_root_git=stripped_root_gitfile,
         )
+        new_host_specials = sorted(set(host_specials) - baseline_specials)
+        if new_host_specials:
+            raise TxError(
+                "SPECIAL_FILE_REJECTED",
+                f"Refusing commit due to new special file(s) in host workspace: {', '.join(new_host_specials[:5])}",
+            )
         ignored_unrelated_drift: list[str] = []
         if drift_mode == "whole":
             if host_now != baseline:
@@ -2321,11 +2596,18 @@ def tx_commit(
                     "HOST_DRIFT_CONFLICT",
                     f"Host workspace changed since tx_begin ({len(drifted_paths)} path(s): {preview})",
                 )
+            sandbox_specials: list[str] = []
             sandbox_now = _snapshot_tree(
                 sandbox_real,
                 exclude_rel=None,
+                special_out=sandbox_specials,
                 exclude_root_git=stripped_root_gitfile,
             )
+            if sandbox_specials:
+                raise TxError(
+                    "SPECIAL_FILE_REJECTED",
+                    f"Refusing to commit special file(s) from sandbox: {', '.join(sorted(set(sandbox_specials))[:5])}",
+                )
             blast = _diff_snapshots(
                 baseline,
                 sandbox_now,
@@ -2333,11 +2615,18 @@ def tx_commit(
                 workspace_root=workspace_real,
             )
         else:
+            sandbox_specials = []
             sandbox_now = _snapshot_tree(
                 sandbox_real,
                 exclude_rel=None,
+                special_out=sandbox_specials,
                 exclude_root_git=stripped_root_gitfile,
             )
+            if sandbox_specials:
+                raise TxError(
+                    "SPECIAL_FILE_REJECTED",
+                    f"Refusing to commit special file(s) from sandbox: {', '.join(sorted(set(sandbox_specials))[:5])}",
+                )
             blast = _diff_snapshots(
                 baseline,
                 sandbox_now,
@@ -2536,7 +2825,17 @@ def tx_commit(
                 if entry["kind"] == "symlink":
                     _replace_symlink_atomic(dst, entry["target"])
                 else:
-                    _write_file_atomic_from_sandbox(src, dst, int(entry["mode"]))
+                    tok_sha = _ACTIVE_COPY_SHA256.set(str(entry["sha256"]))
+                    tok_root = _ACTIVE_WRITE_ROOT.set(workspace_real)
+                    tok_link = _ACTIVE_COPY_REQUIRE_SINGLE_LINK.set(
+                        not _is_sensitive_path(rel_path) and is_env_template_path(rel_path)
+                    )
+                    try:
+                        _write_file_atomic_from_sandbox(src, dst, int(entry["mode"]))
+                    finally:
+                        _ACTIVE_COPY_REQUIRE_SINGLE_LINK.reset(tok_link)
+                        _ACTIVE_WRITE_ROOT.reset(tok_root)
+                        _ACTIVE_COPY_SHA256.reset(tok_sha)
 
             # 4. Apply permission-only updates without following symlinks.
             for rel_path in chmod_only:

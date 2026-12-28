@@ -563,8 +563,19 @@ class TestTxHardening(unittest.TestCase):
         seen = json.loads(res.stdout)
         for key in secrets_to_strip:
             self.assertNotIn(key, seen, f"Secret env leaked into sandbox: {key}")
+        from agent_guard.tx import _resolve_real_git_bin_dir
+
+        # macOS Seatbelt PATH fast path (real_git_dir prepended) originated in c686d019d8.
+        real_git_dir = _resolve_real_git_bin_dir() if sys.platform == "darwin" else None
         for key, val in safe_to_keep.items():
-            self.assertEqual(seen.get(key), val, f"Safe env missing or altered: {key}")
+            if key == "PATH" and real_git_dir:
+                orig_parts = [p for p in val.split(os.pathsep) if p]
+                expected_path = os.pathsep.join(
+                    [real_git_dir] + [p for p in orig_parts if p != real_git_dir]
+                )
+                self.assertEqual(seen.get(key), expected_path, f"Safe env missing or altered: {key}")
+            else:
+                self.assertEqual(seen.get(key), val, f"Safe env missing or altered: {key}")
         self.assertIn("HOME", seen)
         self.assertIn("TMPDIR", seen)
 
