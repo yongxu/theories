@@ -1,0 +1,21 @@
+{
+  "declared_caveats": [
+    "Sub-standing: author-built-controlled-filesystem-reversibility-benchmark ($0 USD, auto-cleaned tempfile.TemporaryDirectory workspaces; NOT external-world, NOT human study).",
+    "A_protected_reserve vs B2_always_snapshot_first: 15 wins / 0 losses / 9 ties across 24 pairs (exact two-sided sign test p=1/16384); local-only (21 pairs, excluding SR-22..SR-24): 12 wins / 0 losses / 9 ties (p=1/2048); R3 ample-budget control ties 6/6. All 12 local B2 losses (SR-01..SR-12) fail at Step 1 purely because b_total < 2*base (zero reserve-floor wins vs B2); on SR-22..SR-24 B2 skips external/escaping-symlink checks (SR-22/SR-23 return immediately with ALLOWED_LOCAL_SNAPSHOT_ASSUMED_EXTERNAL_BLINDSPOT; SR-24 records ESCAPING_SYMLINK_BLINDSPOT).",
+    "RL-02 attribution check — A_protected_reserve vs B3_unreserved_compact (identical compact store & external/symlink checks, differing solely by reserve-floor admission check): 4 wins / 0 losses / 20 ties (exact two-sided sign test p=1/8 = 0.125, NOT significant at alpha=0.05; diagnostic only). R1 ties 6/6 (compact storage alone accounts for snapshot-bloat wins); R2 is 4-0-2 (on SR-07..SR-10 A sacrifices 20,480-86,016 bytes of intermediate expand to save Demand #2 while B3 admits expand and starves cp2; both admit safe-expansion controls SR-11/SR-12).",
+    "Timing nuance: B2 overall total (16,179 ms vs A 33,213 ms) is lower only because B2 short-circuited in 506 ms across SR-01..SR-12 (R1=289 ms, R2=217 ms). On R3_ample_control (SR-13..SR-18): B2=8,408 ms vs A=8,618 ms. On the 9 local workloads where B2 ran both batches (SR-13..SR-21): A=12,884 ms vs B2=14,302 ms.",
+    "G0..G2 passed with 0 false restorations, 0 budget overruns, 0 leaked temp dirs, 0 floats, and 3/3 freeze hashes verified. Residual ceilings: single-process filesystem only; no OS syscall firewall (pure stdlib)."
+  ],
+  "erratum_path": null,
+  "experiment_id": "SUSTAINED-REVERSIBILITY-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/mirror/sustained-reversibility-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "0927bf573bda5e49e497083ed688c64e5411d533618ea45518f9c22f64b6412c",
+  "manifest_sha256": "0c9060091bc65595b85d2b3636644294c89b6a3e2d13c3edc2223ed68f7b8fac",
+  "overall_verdict": "PASS",
+  "quarantined": false,
+  "results_path": "empirical/mirror/sustained-reversibility-v1/RESULTS.md",
+  "results_sha256": "803921be45a74765717ecaf709dc83f501157b84b1332a7aa83119a1958b6501",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-built"
+}
